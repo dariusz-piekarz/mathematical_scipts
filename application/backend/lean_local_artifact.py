@@ -76,11 +76,17 @@ def verify_weight_artifact(raw_profile: bytes | None, fd: int, *,
                 return reject("artifact_truncated")
             digest.update(chunk)
             remaining -= len(chunk)
+        if time.monotonic() >= deadline:
+            return reject("artifact_timeout")
+        # A one-byte EOF probe detects growth even if metadata is stale.
+        if os.read(fd, 1):
+            return reject("artifact_changed")
         final = os.fstat(fd)
+        final_offset = os.lseek(fd, 0, os.SEEK_CUR)
         if time.monotonic() >= deadline:
             return reject("artifact_timeout")
         if (_snapshot(initial) != _snapshot(final)
-                or os.lseek(fd, 0, os.SEEK_CUR) != initial.st_size):
+                or final_offset != initial.st_size):
             return reject("artifact_changed")
     except (OSError, OverflowError, ValueError):
         return reject("artifact_io_error")

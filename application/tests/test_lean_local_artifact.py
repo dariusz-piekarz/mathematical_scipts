@@ -118,3 +118,35 @@ class LocalWeightArtifactTests(unittest.TestCase):
             r = artifact.verify_weight_artifact(b"invalid", 0)
         self.assertEqual(r["error"], "profile_invalid")
         self.assert_no_authority(r)
+
+    def test_real_append_during_hash(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "fixture.bin")
+            with open(path, "wb") as stream:
+                stream.write(b"abc")
+            original_read = os.read
+            appended = False
+
+            def read_then_append(fd, count):
+                nonlocal appended
+                chunk = original_read(fd, count)
+                if not appended:
+                    with open(path, "ab") as writer:
+                        writer.write(b"d")
+                    appended = True
+                return chunk
+
+            with open(path, "rb", buffering=0) as stream:
+                with patch.object(artifact.os, "read", side_effect=read_then_append):
+                    r = artifact.verify_weight_artifact(profile(b"abc"), stream.fileno())
+            self.assertTrue(appended)
+            self.assertEqual(r["error"], "artifact_changed")
+            self.assertIs(r["artifact_integrity_verified"], False)
+            self.assert_no_authority(r)
+
+    def test_deadline_after_eof_and_final_metadata(self):
+        raw = profile(b"abc")
+        with patch.object(artifact.time, "monotonic", side_effect=[0, 0, 0, 120]):
+            r = self.verify_file(b"abc", raw)
+        self.assertEqual(r["error"], "artifact_timeout")
+        self.assertIs(r["artifact_integrity_verified"], False)
