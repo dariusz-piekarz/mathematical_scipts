@@ -22,3 +22,7 @@ Wydzielono część I: cztery pochodne Diniego, relacje z pochodną zwykłą i p
 ## Iteracja 3 — BV, AC, ACG i ACG*
 
 W części I dodano wspólny rozdział o oscylacji i wahaniu, rozkładzie Jordana, reprezentacji AC przez całkę Lebesgue'a, przestrzeniach Banacha BV/AC oraz klasach ACG/ACG*. Przeniesiono definicje i dowody z AM I 36–38 i 41. Rozdzielono kryterium AC od jego konsekwencji dla KH; historyczne etykiety zachowano przy twierdzeniu w części KH, a podstawowe twierdzenie otrzymało nową etykietę. W części Denjoya pozostawiono dowody wymagające wcześniej zbudowanej teorii całek. Nie usunięto źródeł aktywnych; brak kompilacji i pełnego audytu.
+
+## Iteracja 4 — osobna część całek Stieltjesa
+
+Wydzielono część Riemann–Stieltjes, Lebesgue–Stieltjes, Kurzweil–Stieltjes, następnie rachunek całek skalarnych (zależny od KS). Nowy rozdział LS: konwencja końców, atomy, miary ze znakiem dla prawostronnie ciągłych BV, rozkład na część bezwzględnie ciągłą, osobliwą bezatomową i atomową, całkowanie przez części z poprawką skokową, porównania i kontrprzykłady. Konstrukcja miary pozostaje w ME04. Uzupełnienia do wykonania: podstawienie LS, wersje wektorowe, kontrola odsyłaczy i pełny audyt.
