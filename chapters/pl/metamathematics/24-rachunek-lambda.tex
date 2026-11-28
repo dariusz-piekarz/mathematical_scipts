@@ -202,6 +202,14 @@ $\mathsf{If}\,\mathsf T\,U\,V\to_\beta^* U$ i
 $\mathsf{If}\,\mathsf F\,U\,V\to_\beta^* V$, a także
 $\mathsf{fst}(\mathsf{Pair}\,U\,V)\to_\beta^* U$ i analogicznie drugie rzutowanie do $V$. W porządku normalnym nie trzeba redukować niewybranej gałęzi warunku.
 \end{definicja}
+\begin{lemat}[Wybór gałęzi w porządku normalnym]\label{lem:mmt-lambda-branch}
+Jeśli $b\to_\beta^*\mathsf T$, to porządek normalny redukuje $\mathsf{If}\,b\,U\,V$ do $U$ w skończonym prefiksie obliczenia, nie wykonując kroków wewnątrz $U,V$. Jeśli $b\to_\beta^*\mathsf F$, analogicznie osiąga $V$. Nie zakładamy normalizowalności $U,V$.
+\end{lemat}
+\begin{proof}
+Najpierw trzy kroki w porządku normalnym dają $bUV$. Wybieramy różne zmienne $u,v$ świeże względem $b,U,V$. Term $buv$ ma postać normalną $u$ (w przypadku prawdy) albo $v$ (w przypadku fałszu), przez redukcję $b$ do odpowiedniej wartości logicznej i dwa podstawienia. Na mocy Twierdzenia~\ref{thm:mmt-lambda-normal-order} porządek normalny osiąga tę zmienną.
+Każdy term jest albo abstrakcją, albo ma postać $W A_1\cdots A_m$, gdzie $W$ jest zmienną lub abstrakcją; w drugim przypadku rozkład otrzymujemy, idąc w lewo po drzewie aplikacji. Jeśli $W$ jest zmienną, żadna redukcja wewnątrz argumentów nie zmieni zmiennej głowowej ani liczby argumentów. Jeśli cały term jest abstrakcją, redukcje w jego ciele nie usuną zewnętrznej abstrakcji. Zatem na drodze do pojedynczej zmiennej, przed ostatnim termem, każdy term ma postać $(\lambda x.P)A_1\cdots A_m$ z $m\ge1$. Pierwszym redeksem w porządku normalnym jest wtedy $(\lambda x.P)A_1$. Podstawienie $[u:=U,v:=V]$, z przemianowaniem zmiennych związanych w razie potrzeby, nie zmienia położenia tego redeksu ani nie tworzy wcześniejszego redeksu: wszystkie jego przodki to aplikacje na lewym grzbiecie drzewa. Kontrakcja komutuje z tym podstawieniem na mocy Lematu~\ref{lem:mmt-lambda-subst-composition}, zastosowanego kolejno ze świeżymi nazwami wiązanymi (można użyć podstawienia równoczesnego, aby nie podstawiać w już wstawionych termach). Każdy krok przed końcem jest więc odtwarzany w $bUV$ bez redukowania wnętrza wstawionych termów. Ostatni term przechodzi w $U$ albo $V$.
+\end{proof}
+
 \begin{przyklad}[Test zera i poprzednik]\label{ex:mmt-lambda-pred}
 Niech $Z=\lambda n.n(\lambda u.\mathsf F)\mathsf T$. Dla $n=0$ otrzymujemy $\mathsf T$, a dla $n>0$ przynajmniej jedno zastosowanie stałej funkcji $\lambda u.\mathsf F$ daje $\mathsf F$.
 Definiujemy
@@ -238,7 +246,13 @@ Niech
 \[
  F=\lambda u c.\mathsf{If}\,(hc)\,(oc)\,(u(Tc)),\qquad R=YF.
 \]
-Korzystając z dowodu Twierdzenia~\ref{thm:mmt-lambda-fixed-point}, redukujemy $Rc$ do warunku, którego gałąź zatrzymania zwraca $oc$, a druga zawiera ponowne wywołanie na następnej konfiguracji. Jeżeli program zatrzymuje się po $t$ instrukcjach, indukcja po $t$ daje redukcję do liczby Churcha reprezentującej wynik. Jeżeli nie zatrzymuje się, porządek normalny rozwija kolejne wywołania: najpierw redukuje operator i test $h$, wybiera gałąź rekurencyjną bez redukowania niewybranej gałęzi, a następnie powtarza ten proces. Po każdym skończonym rozwinięciu testu kod argumentu reprezentuje właściwą konfigurację, ponieważ skończone złożenia $T$ na kodzie wejściowym mają postać normalną i wszystkie potrzebne rzutowania oraz testy kończą się w porządku normalnym na mocy Twierdzenia~\ref{thm:mmt-lambda-normal-order}. W przypadku nieskończonego biegu proces nigdy nie osiąga postaci normalnej, więc na mocy tego samego twierdzenia żadna postać normalna nie istnieje. Term reprezentujący funkcję programu otrzymujemy, wiążąc $k$ zmiennych wejściowych i budując z nich konfigurację początkową, z ustalonym numerem instrukcji oraz zerami w pozostałych rejestrach.
+Niech $D=\lambda x.F(xx)$ i $W=DD$, z nazwami zmiennych wybranymi tak, aby nie przechwytywać zmiennych. Pierwszy krok z $Rc$ prowadzi do $Wc$. Następnie porządek normalny daje kolejno
+\[
+ Wc\to_\beta F Wc
+ \to_\beta (\lambda c.\mathsf{If}\,(hc)\,(oc)\,(W(Tc)))c
+ \to_\beta \mathsf{If}\,(hc)\,(oc)\,(W(Tc)),
+\]
+gdzie nazwę zmiennej wiązanej $c$ w środkowym termie w razie potrzeby zmieniamy na świeżą; argument $c$ oznacza tu dowolny term kodujący konfigurację. Niech $c_0$ będzie termem konfiguracji początkowej i $c_{j+1}=Tc_j$. Dla każdego $j$ term $c_j$ redukuje się do normalnego kodu rzeczywistej konfiguracji po $j$ instrukcjach: wynika to z indukcji, zamknięcia redukcji na konteksty i poprawności termu $T$. Tym samym $hc_j$ redukuje się do $\mathsf T$ lub $\mathsf F$ zgodnie z rzeczywistym stanem programu. Lemat~\ref{lem:mmt-lambda-branch} pokazuje, że powyższy prefiks porządku normalnego, zaczynający się od $Wc_j$, kończy się dokładnie w $oc_j$ przy zatrzymaniu lub w $Wc_{j+1}$ w przeciwnym przypadku. Każdy taki prefiks ma dodatnią skończoną długość. Jeśli program zatrzymuje się po $t$ instrukcjach, po $t$ wyborach gałęzi rekurencyjnej i jednym wyborze gałęzi końcowej dochodzimy do $oc_t$, które ma postać normalną będącą właściwą liczbą Churcha. Jeśli program się nie zatrzymuje, otrzymujemy nieskończony ciąg kroków deterministycznego porządku normalnego, więc Twierdzenie~\ref{thm:mmt-lambda-normal-order} wyklucza istnienie jakiejkolwiek postaci normalnej. Term reprezentujący funkcję programu otrzymujemy, wiążąc $k$ zmiennych wejściowych i budując z nich konfigurację początkową, z ustalonym numerem instrukcji oraz zerami w pozostałych rejestrach.
 \end{proof}
 
 \begin{wniosek}
