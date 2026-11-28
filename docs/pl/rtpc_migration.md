@@ -34,3 +34,7 @@ Dodano zmianę parametryzacji LS dla rosnącego homeomorfizmu, zgodność miar w
 ## Iteracja 6 — wielowymiarowa KH i Mawhin
 
 Dodano osobną część: KH na prostopadłościanach, Cousin, kryterium Cauchy'ego, liniowość, zgodność z Lebesgue'em z dowodem dla L1. Drugi rozdział: regularność boków, M_alpha i M w konwencji Kurzweila–Jarníka (1992), regularny Cousin, zgodność z KH, pełny dowód wzoru Gaussa dla wszędzie różniczkowalnego pola na otoczeniu prostopadłościanu. Wskazano niepełną własność sklejania M i literaturę. Pfeffer na BV, modyfikacje addytywne i dalsze twierdzenia pozostają otwarte. Brak kompilacji, CI i pełnego audytu.
+
+## Iteracja 7 — Pfeffer i zbiory BV
+
+Dodano osobny rozdział: Pf i wPf na prostopadłościanach, równoważność z przedłużeniem M przez zero (twierdzenie przywołane z pracy 1992), funkcje zbioru typu charge, ciągłość względem zbieżności BV, definicje R i R*, zgodność R z Lebesgue'em i dowód Gaussa–Greena dla wszędzie różniczkowalnych pól z odsyłaczami do ME29, silna regularność i kontrprzykład dwóch kul. Przywołano twierdzenia o jednoznaczności, addytywności i Gaussie–Greenie z osobliwościami (Malý–Pfeffer 2016). Pełne dowody lematu prawie wypełniającego, równoważności Pf i silniejszych twierdzeń R* oraz kompilacja/CI pozostają otwarte.
