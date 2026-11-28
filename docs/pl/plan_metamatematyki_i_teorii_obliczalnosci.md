@@ -11,3 +11,15 @@
 
 ## Dalszy rozwój po stabilizacji LST
 Audyt pokrycia: modele obliczeń i równoważność modeli, funkcje rekurencyjne, redukcje, twierdzenia Rice'a i Kleene'ego, hierarchia arytmetyczna, stopnie Turinga, teoria dowodu (rachunki sekwentów, eliminacja cięcia, normalizacja), arytmetyka formalna i metamatematyka. Nie zakładać braków bez porównania istniejących źródeł. Dedukcja naturalna, składnia i pełność pierwszego rzędu pozostają w MOD; podstawy rachunku zdań w LST; logiki nieklasyczne w NCL. Zachować wszystkie etykiety i unikać dublowania dowodów.
+
+## Zatwierdzony zakres podstawowy (28.11.2026)
+Priorytet: pełne pokrycie poniższych bloków z dowodami, przykładami i audytami stabilizacyjnymi. Tematy średnie i opcjonalne odłożone.
+
+1. MMT-23: równoważność maszyn Turinga, programów rejestrowych i funkcji częściowo rekurencyjnych; redukcje wiele do jednego i Turinga, zupełność problemu stopu, twierdzenie Rice'a (dodano; do audytu).
+2. Rachunek lambda: podstawienia, redukcje, twierdzenie Churcha--Rossera, kodowanie liczb i równoważność obliczeniowa.
+3. Twierdzenie s-m-n, twierdzenie Kleene'ego o rekursji, zastosowania.
+4. Hierarchia arytmetyczna i twierdzenie Churcha o nierozstrzygalności logiki pierwszego rzędu; odsyłacze do istniejącej arytmetyzacji i reprezentowalności.
+5. Rachunek sekwentów Gentzena i eliminacja cięcia; najpierw ustalić wersję rachunku oraz udowodnić reguły strukturalne i lematy pomocnicze.
+6. Normalizacja dedukcji naturalnej i korespondencja Curry'ego--Howarda; cross-check MOD i NCL, bez powtarzania podstaw.
+
+MMT-23 jest umieszczony po MMT-17 (zależność od kodowania i programów rejestrowych), przed reprezentowalnością. Zachowujemy dotychczasowe etykiety; numeracja plików jest identyfikatorem, nie kolejnością druku. Po ukończeniu materiału: audyt integralności i kompilacja PDF.
