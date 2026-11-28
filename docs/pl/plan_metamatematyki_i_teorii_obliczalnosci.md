@@ -17,7 +17,7 @@ Priorytet: pełne pokrycie poniższych bloków z dowodami, w pełni rozwiązanym
 
 1. MMT-23: równoważność maszyn Turinga, programów rejestrowych i funkcji częściowo rekurencyjnych; redukcje wiele do jednego i Turinga, zupełność problemu stopu, twierdzenie Rice'a (dodano; drugi audyt stabilizacyjny: konwencja wyjścia maszyny Turinga, odczyt wyniku i numeracja programów; audyt kontrolny źródeł bez nowych usterek; kompilacja PDF i CI niezweryfikowane).
 2. MMT-24 (audyt stabilizacyjny 01: bezpośredni dowód normalizacji w porządku normalnym, lemat wyboru gałęzi i ścisłe zachowanie rozbieżności; audyt kontrolny źródeł bez nowych usterek; pełna standaryzacja poza zakresem tego dowodu; kompilacja PDF i CI niezweryfikowane): rachunek lambda: podstawienia, redukcje, twierdzenie Churcha--Rossera, kodowanie liczb i równoważność obliczeniowa.
-3. MMT-25 (audyt stabilizacyjny 01: uściślono odczyt śladu, kompilację p.r. oraz dodano jednostajną konstrukcję punktów stałych; do audytu kontrolnego): postać normalna Kleene'ego, twierdzenie s-m-n, twierdzenie Kleene'ego o rekursji, wersja z parametrami, zastosowania.
+3. MMT-25 (audyt stabilizacyjny 01 i audyt kontrolny źródeł bez nowych usterek; kompilacja PDF i CI niezweryfikowane): postać normalna Kleene'ego, twierdzenie s-m-n, twierdzenie Kleene'ego o rekursji, wersja z parametrami, zastosowania.
 4. Hierarchia arytmetyczna i twierdzenie Churcha o nierozstrzygalności logiki pierwszego rzędu; odsyłacze do istniejącej arytmetyzacji i reprezentowalności.
 5. Rachunek sekwentów Gentzena i eliminacja cięcia; najpierw ustalić wersję rachunku oraz udowodnić reguły strukturalne i lematy pomocnicze.
 6. Normalizacja dedukcji naturalnej i korespondencja Curry'ego--Howarda; cross-check MOD i NCL, bez powtarzania podstaw.
