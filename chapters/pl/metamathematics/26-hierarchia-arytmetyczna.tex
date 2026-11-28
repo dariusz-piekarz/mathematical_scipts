@@ -1,0 +1,190 @@
+\chapter{Hierarchia arytmetyczna}\label{ch:mmt-arithmetic-hierarchy}
+
+\section{Kwantyfikatory a złożoność definicji}
+Problem stopu ma postać egzystencjalną: istnieje skończony ślad zakończonego obliczenia (Twierdzenie~\ref{thm:mmt-kleene-normal-form}). Natomiast całkowitość programu wymaga, aby dla każdego wejścia istniał taki ślad. Zmiana kolejności kwantyfikatorów prowadzi do istotnie różnych klas zbiorów.
+
+\begin{definicja}[Hierarchia arytmetyczna zbiorów]\label{def:mmt-arith-hierarchy}
+Niech $k\geq1$. Przyjmujemy, że $\Sigma^0_0=\Pi^0_0=\Delta^0_0$ oznacza klasę zbiorów rekurencyjnych w $\N^k$ (konwencja obliczeniowa). Dla $n\geq1$ zbiór $A\subseteq\N^k$ należy do $\Sigma^0_n$, jeśli istnieje relacja rekurencyjna $R$ taka, że
+\[
+ \vec x\in A\iff
+ \exists u_1\,\forall u_2\,\exists u_3\cdots Q_nu_n\,
+ R(\vec x,u_1,\ldots,u_n),
+\]
+gdzie kwantyfikatory są nieograniczone i występują na przemian. Klasa $\Pi^0_n$ jest zdefiniowana analogicznie, z pierwszym kwantyfikatorem ogólnym. Kładziemy $\Delta^0_n=\Sigma^0_n\cap\Pi^0_n$. Kwantyfikatory przebiegają $\N$, a arność relacji bazowej jest skończona.
+\end{definicja}
+
+Blok kilku kolejnych kwantyfikatorów tego samego rodzaju można zastąpić jednym, kodując krotkę przez $\pi_k$ z rozdziału~\ref{ch:mmt-kleene-recursion}. Rzutowania odwrotne są całkowite rekurencyjne, a bijektywność zapewnia, że kwantyfikator nad kodami przebiega wszystkie krotki. W szczególności liczba bloków, a nie liczba zmiennych, wyznacza poziom hierarchii.
+
+\begin{uwaga}[Dwie konwencje poziomu zerowego]
+Klasy $\Delta_0$ formuł ograniczonych w języku arytmetyki (Definicja~\ref{res:4:6}) nie utożsamiamy z klasą wszystkich relacji rekurencyjnych. Każda formuła ograniczona definiuje relację rekurencyjną, ale ogólna relacja rekurencyjna nie musi mieć takiej definicji. Dla poziomów dodatnich pokażemy zgodność konwencji obliczeniowej z definicjami przez formuły o odpowiednim prefiksie i ograniczonej macierzy.
+\end{uwaga}
+
+\section{Pierwszy poziom i własności domknięcia}
+\begin{twierdzenie}[Charakterystyka pierwszego poziomu]\label{thm:mmt-arith-level-one}
+Zbiory $\Sigma^0_1$ to dokładnie zbiory rekurencyjnie przeliczalne, zbiory $\Pi^0_1$ to dokładnie ich dopełnienia, a $\Delta^0_1$ to dokładnie zbiory rekurencyjne.
+\end{twierdzenie}
+\begin{proof}
+Jeśli $A$ jest dziedziną funkcji częściowo rekurencyjnej, to po zakodowaniu wejścia przez $\pi_k$ postać normalna Kleene'ego (Twierdzenie~\ref{thm:mmt-kleene-normal-form}) daje $\vec x\in A$ wtedy i tylko wtedy, gdy istnieje kod poprawnego śladu. Relacja śladu jest p.r. w kodach, a złożenie z $\pi_k$ zachowuje tę własność.
+Odwrotnie, dla $A=\{\vec x:\exists t\,R(\vec x,t)\}$ z rekurencyjnym $R$ przeszukujemy kolejno $t=0,1,\ldots$ i zatrzymujemy się na pierwszym świadku. Każdy test kończy się, a procedura zatrzymuje się dokładnie na $A$. Negacja zamienia $\exists$ na $\forall$ i relację rekurencyjną na jej dopełnienie, co daje drugą tezę.
+Jeśli $A$ i jego dopełnienie są rekurencyjnie przeliczalne, uruchamiamy ich procedury rozpoznające naprzemiennie po jednym kroku. Dokładnie jedna z nich kiedyś się zatrzyma; jej wybór rozstrzyga przynależność do $A$. Odwrotnie, dla zbioru rekurencyjnego oba rozpoznawania otrzymujemy z funkcji charakterystycznej. To dowodzi trzeciej tezy.
+\end{proof}
+
+\begin{twierdzenie}[Własności klas hierarchii]\label{thm:mmt-arith-closure}
+Dla $n\geq1$ klasy $\Sigma^0_n,\Pi^0_n,\Delta^0_n$ są zamknięte na skończone sumy i przecięcia oraz na przeciwobrazy względem całkowitych funkcji rekurencyjnych. Dopełnienie zamienia $\Sigma^0_n$ z $\Pi^0_n$ i zachowuje $\Delta^0_n$. Ponadto
+\[
+ \Sigma^0_n\cup\Pi^0_n\subseteq\Delta^0_{n+1}
+ \subseteq\Sigma^0_{n+1}\cap\Pi^0_{n+1}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Negując prefiks, zamieniamy każdy kwantyfikator na przeciwny i negujemy relację bazową; dowodzi to stwierdzenia o dopełnieniu. Przy przeciwobrazie podstawiamy wartość funkcji rekurencyjnej do argumentów relacji bazowej; wynik nadal jest rekurencyjny.
+
+Dla dwóch definicji z tym samym prefiksem przemianowujemy zmienne związane na rozłączne. Zarówno dla $\land$, jak i dla $\lor$, kwantyfikatory tego samego rodzaju można łączyć w pary, jeśli zmienne jednej formuły nie występują w drugiej. Na przykład
+\[
+ (\forall u\,P(u))\lor(\forall v\,Q(v))
+ \iff\forall u\,\forall v\,(P(u)\lor Q(v)).
+\]
+Jeżeli lewa strona jest fałszywa, istnieją jednocześnie kontrprzykład dla $P$ i kontrprzykład dla $Q$, co obala prawą stronę; druga implikacja jest bezpośrednia. Pozostałe trzy przypadki ($\forall$ z koniunkcją, $\exists$ z koniunkcją lub alternatywą) wynikają przez wybór świadków lub przez negację; wykorzystujemy niepustość $\N$ przy kwantyfikowaniu zmiennej niewystępującej w formule. Stosujemy te równoważności kolejno do bloków prefiksu, a pary zmiennych kodujemy przez $\pi$. Macierze rekurencyjne są zamknięte na spójniki. Otrzymujemy zamkniętość $\Sigma^0_n$ i $\Pi^0_n$, a stąd również ich przecięcia.
+
+Dodanie nieużywanego kwantyfikatora na końcu daje definicję o jeden blok dłuższą tego samego rodzaju. Dodanie nieużywanego kwantyfikatora przeciwnego rodzaju na początku daje definicję przeciwnego rodzaju o jeden blok dłuższą. Zatem każdy zbiór z $\Sigma^0_n$ lub $\Pi^0_n$ należy do obu klas następnego poziomu. Ostatnie zawieranie jest równością z definicji $\Delta^0_{n+1}$.
+\end{proof}
+
+\begin{twierdzenie}[Kwantyfikowanie]\label{thm:mmt-arith-quantification}
+Dla $n\geq1$ kwantyfikator egzystencjalny nad relacją $\Sigma^0_n$ zachowuje $\Sigma^0_n$, a ogólny nad relacją $\Pi^0_n$ zachowuje $\Pi^0_n$. Kwantyfikator ogólny nad relacją $\Sigma^0_n$ daje relację $\Pi^0_{n+1}$, a egzystencjalny nad relacją $\Pi^0_n$ daje relację $\Sigma^0_{n+1}$.
+\end{twierdzenie}
+\begin{proof}
+Pierwsze dwa przypadki polegają na złączeniu pierwszego bloku kwantyfikatorów za pomocą kodowania par. W dwóch pozostałych przypadkach dopisujemy na początku blok przeciwnego rodzaju. Relacja bazowa nie zmienia się poza ewentualnym dekodowaniem argumentu.
+\end{proof}
+
+\section{Związek z językiem arytmetyki}
+\begin{twierdzenie}[Ograniczona macierz dla poziomów dodatnich]\label{thm:mmt-arith-syntax}
+Dla $n\geq1$ zbiór należy do $\Sigma^0_n$ (odpowiednio $\Pi^0_n$) wtedy i tylko wtedy, gdy w standardowym modelu arytmetyki definiuje go formuła z $n$ naprzemiennymi blokami nieograniczonych kwantyfikatorów, rozpoczynająca się od $\exists$ (odpowiednio $\forall$), o macierzy $\Delta_0$.
+\end{twierdzenie}
+\begin{proof}
+Macierz $\Delta_0$ można rozstrzygać przez obliczenie termów arytmetycznych i skończone przeszukiwanie przy kwantyfikatorach ograniczonych. Indukcja po budowie formuły daje rekurencyjność relacji. Kodowanie każdego bloku krotką daje definicję obliczeniową.
+
+Odwrotnie, niech $R$ będzie rekurencyjną macierzą definicji. Wybieramy ustalony program obliczający jej funkcję charakterystyczną, której wartości są $0,1$. Lemat~\ref{res:7:5} daje ograniczoną formułę opisującą zakończone obliczenie tego programu. Po podstawieniu wyniku $1$ i egzystencjalnym skwantyfikowaniu kodów śladu oraz czasu otrzymujemy definicję $R$ postaci $\exists\vec v\,D_1(\vec x,\vec v)$ z ograniczoną macierzą. Analogicznie wynik $0$ daje definicję dopełnienia przez $\exists\vec v\,D_0(\vec x,\vec v)$. Ponieważ program jest całkowity i oblicza funkcję charakterystyczną, $R$ jest również równoważna $\forall\vec v\,\neg D_0(\vec x,\vec v)$ w modelu standardowym. Wybieramy pierwszą reprezentację, gdy ostatni blok prefiksu jest egzystencjalny, drugą, gdy jest ogólny. Nowe kwantyfikatory łączą się z ostatnim blokiem, a macierz jest ograniczona. Nie zwiększamy zatem liczby bloków.
+\end{proof}
+\begin{uwaga}
+W tym twierdzeniu chodzi o równoważność w $\N$, a nie automatycznie o dowodliwość równoważności w $Q$ lub PA. W szczególności całkowitość ustalonego programu w modelu standardowym nie musi być dowodliwa w wybranej teorii arytmetycznej.
+\end{uwaga}
+
+\section{Zbiory uniwersalne i ścisłość hierarchii}
+\begin{twierdzenie}[Relacje uniwersalne]\label{thm:mmt-arith-universal}
+Dla każdego $n\geq1$ istnieje relacja $S_n\subseteq\N^2$ klasy $\Sigma^0_n$ taka, że dla każdego zbioru $A\subseteq\N$ klasy $\Sigma^0_n$ istnieje $e$ z
+\[
+ A=\{x:S_n(e,x)\}.
+\]
+Analogiczna relacja uniwersalna $P_n$ istnieje dla $\Pi^0_n$.
+\end{twierdzenie}
+\begin{proof}
+Korzystamy z numeracji programów jednoargumentowych i kodowania $\pi_{n+1}$ z rozdziału~\ref{ch:mmt-kleene-recursion}. Niech $T,V$ będą relacją śladu i odczytem wyniku z Twierdzenia~\ref{thm:mmt-kleene-normal-form}. Dla $w=\pi_{n+1}(x,u_1,\ldots,u_n)$ definiujemy relacje p.r.
+\[
+ B_+(e,w,t)\iff T(e,w,t)\land V(t)=1,\qquad
+ B_-(e,w,t)\iff T(e,w,t)\land V(t)=0.
+\]
+Gdy $n$ jest nieparzyste, definiujemy $S_n(e,x)$ przez prefiks
+$\exists u_1\,\forall u_2\cdots\exists u_n\,\exists t$ i macierz $B_+(e,w,t)$. Gdy $n$ jest parzyste, stosujemy prefiks
+$\exists u_1\,\forall u_2\cdots\forall u_n\,\forall t$ i macierz $\neg B_-(e,w,t)$. Ostatni dodatkowy kwantyfikator zlewa się z poprzednim blokiem. Relacja $S_n$ należy zatem do $\Sigma^0_n$ dla wszystkich indeksów, nawet niepoprawnych lub opisujących programy częściowe.
+
+Jeśli $A$ ma definicję $\Sigma^0_n$ z rekurencyjną macierzą $R(x,u_1,\ldots,u_n)$, wybieramy indeks $e$ programu obliczającego funkcję charakterystyczną $R$ na kodach krotek. Dla tego indeksu zachodzi
+\[
+ R(x,\vec u)\iff\exists t\,B_+(e,w,t)
+ \iff\forall t\,\neg B_-(e,w,t),
+\]
+ponieważ obliczenie kończy się i ma dokładnie jedną z wartości $0,1$. W obu przypadkach parzystości otrzymujemy $A$ jako przekrój $S_n$. Wreszcie $P_n(e,x)\iff\neg S_n(e,x)$ należy do $\Pi^0_n$ i ma wszystkie przekroje wymagane dla tej klasy, na mocy dualności.
+\end{proof}
+\begin{twierdzenie}[Ścisłość hierarchii arytmetycznej]\label{thm:mmt-arith-strict}
+Dla każdego $n\geq1$ zachodzą
+\[
+ \Sigma^0_n\not\subseteq\Pi^0_n,\qquad
+ \Pi^0_n\not\subseteq\Sigma^0_n.
+\]
+W szczególności oba zawierania $\Delta^0_n\subsetneq\Sigma^0_n$, $\Delta^0_n\subsetneq\Pi^0_n$ są ścisłe, podobnie jak $\Sigma^0_n\subsetneq\Delta^0_{n+1}$ i $\Pi^0_n\subsetneq\Delta^0_{n+1}$.
+\end{twierdzenie}
+\begin{proof}
+Niech $D_n=\{x:\neg S_n(x,x)\}$. Jest to zbiór $\Pi^0_n$ dzięki zamkniętości na rekurencyjne przeciwobrazy i dopełnienie (Twierdzenie~\ref{thm:mmt-arith-closure}). Gdyby należał do $\Sigma^0_n$, istniałby indeks $d$ z $x\in D_n$ wtedy i tylko wtedy, gdy $S_n(d,x)$, zgodnie z Twierdzeniem~\ref{thm:mmt-arith-universal}. Dla $x=d$ otrzymujemy $S_n(d,d)\iff\neg S_n(d,d)$, sprzeczność. Dopełnienie $D_n$ daje zbiór w $\Sigma^0_n\setminus\Pi^0_n$. Ścisłość pozostałych zawierań wynika z istnienia obu zbiorów rozdzielających klasy i z Twierdzenia~\ref{thm:mmt-arith-closure}.
+\end{proof}
+
+\section{Zupełność względem redukcji wiele do jednego}
+\begin{definicja}[Zbiory zupełne]\label{def:mmt-arith-complete}
+Dla klasy $\mathcal C$ zbiorów w $\N$ zbiór $B$ jest $\mathcal C$-zupełny względem $\leq_m$, jeśli $B\in\mathcal C$ i dla każdego $A\in\mathcal C$ zachodzi $A\leq_m B$ (Definicja~\ref{def:mmt-many-one}). Zbiory wieloargumentowe traktujemy przez ich bijektywne kodowanie.
+\end{definicja}
+\begin{twierdzenie}[Zupełność na każdym poziomie]\label{thm:mmt-arith-complete}
+Dla każdego $n\geq1$ istnieją zbiory $\Sigma^0_n$-zupełne i $\Pi^0_n$-zupełne.
+\end{twierdzenie}
+\begin{proof}
+Niech $C_n=\{\pi(e,x):S_n(e,x)\}$. Rzutowania odwrotne $\pi$ są rekurencyjne, więc $C_n\in\Sigma^0_n$. Dla każdego $A\in\Sigma^0_n$ wybieramy jego przekrój $e$ z Twierdzenia~\ref{thm:mmt-arith-universal}; funkcja $x\mapsto\pi(e,x)$ redukuje $A$ do $C_n$. Dopełnienie $C_n$ jest $\Pi^0_n$-zupełne, ponieważ dopełnienia przenoszą redukcję wiele do jednego z zachowaniem funkcji redukującej (Przykład~\ref{ex:mmt-complement-reduction}).
+\end{proof}
+\begin{wniosek}
+Żaden zbiór $\Sigma^0_n$-zupełny nie należy do $\Pi^0_n$, a żaden zbiór $\Pi^0_n$-zupełny do $\Sigma^0_n$.
+\end{wniosek}
+\begin{proof}
+Gdyby zbiór zupełny należał także do klasy przeciwnej, zamkniętość tej klasy na rekurencyjne przeciwobrazy przenosiłaby przynależność do niej na wszystkie zbiory pierwszej klasy. Przeczy to Twierdzeniu~\ref{thm:mmt-arith-strict}.
+\end{proof}
+
+\section{Klasyfikacja konkretnych problemów}
+Piszemy $W_e=\{x:\varphi_e(x)\downarrow\}$. Przyjmujemy relację śladu $T$ z postaci normalnej Kleene'ego. Zbiory $H,K$ z Definicji~\ref{def:mmt-halting-sets} są $\Sigma^0_1$-zupełne: wynika to z Twierdzeń~\ref{thm:mmt-arith-level-one} i~\ref{thm:mmt-halting-complete}. Ich dopełnienia są $\Pi^0_1$-zupełne.
+
+\begin{twierdzenie}[Całkowitość programów]\label{thm:mmt-arith-tot}
+Zbiór $\operatorname{TOT}=\{e:W_e=\N\}$ jest $\Pi^0_2$-zupełny.
+\end{twierdzenie}
+\begin{proof}
+Mamy $e\in\operatorname{TOT}\iff\forall x\,\exists t\,T(e,x,t)$, stąd przynależność do $\Pi^0_2$. Niech $A\in\Pi^0_2$ i $a\in A\iff\forall x\,\exists y\,R(a,x,y)$ z rekurencyjnym $R$. Budujemy funkcję częściowo rekurencyjną $G(a,x)$, która sprawdza kolejno $y=0,1,\ldots$ aż znajdzie świadka $R(a,x,y)$, i zwraca $0$. Każdy test się kończy, więc $G(a,x)$ jest określona dokładnie wtedy, gdy świadek istnieje. Niech $d$ będzie jej indeksem dwuargumentowym. Z Twierdzenia~\ref{thm:mmt-smn} funkcja $g(a)=s^1_1(d,a)$ jest p.r. oraz $\varphi_{g(a)}(x)\simeq G(a,x)$. Otrzymujemy $a\in A\iff g(a)\in\operatorname{TOT}$.
+\end{proof}
+
+\begin{twierdzenie}[Skończoność dziedziny]\label{thm:mmt-arith-fin}
+Zbiór $\operatorname{FIN}=\{e:W_e\text{ jest skończony}\}$ jest $\Sigma^0_2$-zupełny, a $\operatorname{INF}=\N\setminus\operatorname{FIN}$ jest $\Pi^0_2$-zupełny.
+\end{twierdzenie}
+\begin{proof}
+Podzbiór $\N$ jest skończony dokładnie wtedy, gdy jest ograniczony. Mamy
+\[
+ e\in\operatorname{FIN}\iff
+ \exists b\,\forall x\,\forall t\,(x<b\lor\neg T(e,x,t)).
+\]
+Dwa ostatnie kwantyfikatory tworzą jeden blok ogólny. Zatem $\operatorname{FIN}\in\Sigma^0_2$.
+
+Niech $A\in\Sigma^0_2$ i $a\in A\iff\exists u\,\forall v\,R(a,u,v)$ dla rekurencyjnej relacji $R$. W etapie $s$ szukamy najmniejszego $u\leq s$ spełniającego $R(a,u,v)$ dla wszystkich $v\leq s$. Jeśli nie ma takiego $u$, przyjmujemy $s+1$. Oznaczamy wynik przez $c(a,s)$. Jest to funkcja całkowita rekurencyjna, gdyż wykonuje skończenie wiele całkowitych testów.
+
+Jeżeli $a\in A$, wybierzmy świadka $u_0$ spełniającego $R(a,u_0,v)$ dla wszystkich $v$. Dla $s\geq u_0$ mamy $c(a,s)\leq u_0$, a dla $s<u_0$ mamy $c(a,s)\leq s+1\leq u_0$. Jeżeli natomiast $a\notin A$, to dla każdego $b$ i każdego $u\leq b$ istnieje kontrprzykład $v_u$. Dla wszystkich $s\geq\max(b,v_0,\ldots,v_b)$ żaden $u\leq b$ nie przechodzi testu, więc $c(a,s)>b$.
+
+Niech $G(a,x)$ przeszukuje etapy $s=0,1,\ldots$, zwracając $0$, gdy $x<c(a,s)$. Jest częściowo rekurencyjna. Dla jej indeksu dwuargumentowego $d$ kładziemy $g(a)=s^1_1(d,a)$. Jeżeli $a\in A$, dziedzina $\varphi_{g(a)}$ jest zawarta w $\{x:x<u_0\}$, więc jest skończona (także dla $u_0=0$). Jeżeli $a\notin A$, każdy $x$ znajdzie etap z $c(a,s)>x$, więc dziedzina jest całą $\N$. Stąd $a\in A\iff g(a)\in\operatorname{FIN}$. Zupełność dopełnienia wynika z dualności i zachowania redukcji przy dopełnianiu.
+\end{proof}
+
+\begin{twierdzenie}[Równość funkcji częściowych]\label{thm:mmt-arith-eq}
+Zbiór $\operatorname{EQ}=\{\pi(e,d):\varphi_e=\varphi_d\}$ jest $\Pi^0_2$-zupełny.
+\end{twierdzenie}
+\begin{proof}
+Z Twierdzenia~\ref{thm:mmt-kleene-normal-form} wynika, że zawieranie wykresu $\varphi_e$ w wykresie $\varphi_d$ jest równoważne warunkowi
+\[
+ \forall x\,\forall t\,\exists s\,
+ \bigl(\neg T(e,x,t)\lor
+ (T(d,x,s)\land V(s)=V(t))\bigr).
+\]
+Jeżeli $T(e,x,t)$ nie zachodzi, dowolne $s$ jest świadkiem; jeśli zachodzi, wymagamy zakończonego obliczenia drugiego programu z tą samą wartością. Równość wykresów jest koniunkcją tego warunku i warunku z zamienionymi $e,d$. Zamkniętość na przecięcia daje przynależność do $\Pi^0_2$. Niech $z$ będzie indeksem całkowitej funkcji stale równej zeru. Z twierdzenia s-m-n otrzymujemy całkowitą funkcję rekurencyjną $g(e)$ kodującą program, który na wejściu $x$ symuluje $\varphi_e(x)$, a po zatrzymaniu zwraca $0$. Wówczas $e\in\operatorname{TOT}$ wtedy i tylko wtedy, gdy $\varphi_{g(e)}=\varphi_z$. Funkcja $e\mapsto\pi(g(e),z)$ jest redukcją $\operatorname{TOT}$ do $\operatorname{EQ}$. Twierdzenie~\ref{thm:mmt-arith-tot} oraz przechodniość redukcji dają zupełność.
+\end{proof}
+
+\begin{przyklad}[Porównanie poziomów]
+Powyższe dowody pozwalają zestawić klasyfikacje bez zakładania, że każda własność nierozstrzygalna ma złożoność problemu stopu:
+\[
+\begin{array}{c|c}
+\text{Problem}&\text{Klasa zupełności}\\ \hline
+H,\ K&\Sigma^0_1\\
+\N\setminus H,\ \N\setminus K&\Pi^0_1\\
+\operatorname{FIN}&\Sigma^0_2\\
+\operatorname{TOT},\ \operatorname{INF},\ \operatorname{EQ}&\Pi^0_2
+\end{array}
+\]
+Na przykład $\operatorname{TOT}$ nie jest rekurencyjnie przeliczalny ani współrekurencyjnie przeliczalny: obie klasy poziomu pierwszego zawierają się w $\Sigma^0_2$, a zbiór $\Pi^0_2$-zupełny nie należy do $\Sigma^0_2$. Podobne rozumowanie daje ten sam wniosek dla $\operatorname{FIN}$, zamieniając klasy przeciwne. Jest to informacja silniejsza od samej nierozstrzygalności.
+\end{przyklad}
+
+\section{Zbiory arytmetyczne i prawda}
+\begin{twierdzenie}[Charakterystyka zbiorów arytmetycznych]\label{thm:mmt-arith-union}
+Zbiór $A\subseteq\N^k$ jest definiowalny formułą pierwszego rzędu w standardowym modelu arytmetyki wtedy i tylko wtedy, gdy należy do $\Sigma^0_n$ lub $\Pi^0_n$ dla pewnego skończonego $n$.
+\end{twierdzenie}
+\begin{proof}
+Dla $n\geq1$ implikacja od hierarchii do definiowalności wynika z Twierdzenia~\ref{thm:mmt-arith-syntax}; poziom zerowy zawiera się w pierwszym na mocy Twierdzenia~\ref{thm:mmt-arith-level-one}. Odwrotnie, dowolną formułę pierwszego rzędu sprowadzamy do postaci preneksowej: usuwamy implikacje, przenosimy negacje do atomów i przemianowujemy zmienne związane, tak aby wyciągać kwantyfikatory przez spójniki bez przechwytywania zmiennych. Każdy krok zachowuje równoważność w $\N$; dla przykładu $\psi\land\exists y\,\theta$ jest równoważna $\exists y(\psi\land\theta)$, gdy $y$ nie występuje wolno w $\psi$. Pozostałe przypadki uzyskujemy analogicznie, używając niepustości dziedziny. Macierz bez kwantyfikatorów jest rekurencyjna. Grupując kwantyfikatory tego samego rodzaju i kodując bloki, otrzymujemy jeden ze skończonych poziomów.
+\end{proof}
+\begin{uwaga}
+Twierdzenie Tarskiego (Twierdzenie~\ref{thm:tarski-semantic}) oznacza w szczególności, że zbiór kodów wszystkich prawdziwych zdań arytmetyki nie należy do żadnego skończonego poziomu hierarchii. Gdyby należał, Twierdzenie~\ref{thm:mmt-arith-union} dawałoby formułę definiującą prawdę w standardowym modelu. Nie przeczy to istnieniu zbiorów uniwersalnych dla każdego ustalonego poziomu: nie ma tu jednej formuły arytmetycznej obsługującej wszystkie poziomy bez ograniczenia.
+\end{uwaga}
