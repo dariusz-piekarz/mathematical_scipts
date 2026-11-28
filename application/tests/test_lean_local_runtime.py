@@ -88,3 +88,33 @@ class LocalRuntimeProfileTests(unittest.TestCase):
             f = fixture()
             del f[key]
             self.assertEqual(runtime.validate_profile(encode(f))["error"], "invalid_profile_fields")
+
+    def test_explicit_model_tag_and_release_version(self):
+        for model in ("fixture", "fixture:", "fixture:bad/tag", "fixture:tag:extra"):
+            r = runtime.validate_profile(encode({**fixture(), "model": model}))
+            self.assertEqual(r["error"], "invalid_model_name")
+            self.assert_no_authority(r)
+        for version in ("1", "1foo", "0.01.2", "0.1.2-",
+                        "0.1.2+" + "a" * 50):
+            r = runtime.validate_profile(encode({**fixture(), "runtime_version": version}))
+            self.assertEqual(r["error"], "invalid_runtime_version")
+            self.assert_no_authority(r)
+        for version in ("0.1.2", "0.1.2-rc.1", "0.1.2+local"):
+            r = runtime.validate_profile(encode({**fixture(), "runtime_version": version}))
+            self.assertEqual(r["status"], "profile_validated")
+            self.assert_no_authority(r)
+
+    def test_inclusive_limit_and_profile_byte_boundaries(self):
+        for boundary in (0, 1):
+            f = fixture()
+            f["limits"] = {key: pair[boundary] for key, pair in runtime._LIMITS.items()}
+            r = runtime.validate_profile(encode(f))
+            self.assertEqual(r["status"], "profile_validated")
+            self.assert_no_authority(r)
+        raw = encode(fixture())
+        exact = raw + b" " * (runtime.MAX_PROFILE_BYTES - len(raw))
+        r = runtime.validate_profile(exact)
+        self.assertEqual(r["status"], "profile_validated")
+        self.assert_no_authority(r)
+        self.assertEqual(runtime.validate_profile(exact + b" ")["error"],
+                         "invalid_profile_bytes")

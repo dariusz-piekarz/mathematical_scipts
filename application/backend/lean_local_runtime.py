@@ -13,8 +13,10 @@ VERSION = "0.1.0"
 MAX_PROFILE_BYTES = 4096
 ENDPOINT = "http://127.0.0.1:11434/v1/responses"
 _SHA = re.compile(r"[0-9a-f]{64}")
-_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,95}(?::[A-Za-z0-9][A-Za-z0-9_.-]{0,63})?")
-_VERSION = re.compile(r"[0-9][A-Za-z0-9.+-]{0,47}")
+# Explicit tag avoids the runtime silently adding a default tag. The tag is
+# still mutable; actual model identity must be verified separately.
+_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,95}:[A-Za-z0-9][A-Za-z0-9_.-]{0,63}")
+_VERSION = re.compile(r"(?:0|[1-9][0-9]{0,8})\.(?:0|[1-9][0-9]{0,8})\.(?:0|[1-9][0-9]{0,8})(?:-[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*)?(?:\+[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*)?")
 _LICENSE = re.compile(r"[A-Za-z0-9][A-Za-z0-9.+-]{0,63}")
 _LIMITS = {
     "ram_mib": (512, 65536),
@@ -76,7 +78,8 @@ def validate_profile(raw: bytes | None) -> dict:
         return reject("unsupported_runtime")
     if profile["endpoint"] != ENDPOINT or type(profile["endpoint"]) is not str:
         return reject("endpoint_not_allowed")
-    if not _match(_VERSION, profile["runtime_version"]):
+    if (not _match(_VERSION, profile["runtime_version"])
+            or len(profile["runtime_version"]) > 48):
         return reject("invalid_runtime_version")
     if not _match(_NAME, profile["model"]):
         return reject("invalid_model_name")

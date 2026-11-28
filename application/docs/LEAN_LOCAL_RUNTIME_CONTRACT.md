@@ -9,3 +9,5 @@ Przejście walidacji oznacza wyłącznie profile_validated. Wszystkie flagi dost
 Kolejny fragment po stabilizacji: rzeczywisty lokalny preflight w izolacji, kontrola artefaktu i wersji, licencji oraz egzekwowalnych limitów i braku egress. Dopiero potem ograniczony bezstanowy transport Responses bez narzędzi, a następnie pilot LeanFlow/Lemex. Żadne źródło nie jest wysyłane, żadna waga pobierana i żaden model uruchamiany przez ten moduł.
 
 Testy: poprawny profil bez nadania uprawnień, wadliwe bajty i JSON, duplikaty kluczy, ścisły endpoint, typy, limity i nieznane pola. Dane testowe są atrapami, nie zweryfikowanym modelem.
+
+Faza B: wymagamy jawnego tagu modelu (bez niejawnego wyboru domyślnego) i składni trzyczęściowej wersji runtime, opcjonalnie z oznaczeniem wydania przedpremierowego lub kompilacji. To deklaracje, nie dowód pochodzenia; tag może się zmieniać i nie zastępuje SHA. Regresje obejmują również obie domknięte granice limitów i dokładny limit 4096 bajtów.
