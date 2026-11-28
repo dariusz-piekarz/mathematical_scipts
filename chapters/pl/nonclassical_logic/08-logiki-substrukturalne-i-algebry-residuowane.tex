@@ -678,3 +678,302 @@ $a\to b$, $b\to a$ jest równe $e$,
 na mocy
 Stwierdzenia~\ref{prop:ncl-substructural-currying}
 i całkowitości. Stąd ich kres górny jest $e$.
+
+\section{Rachunek Lambeka z elementem neutralnym}
+
+\subsection{Reguły logiczne i dowody}
+
+Będziemy używać łącznej wersji rachunku Lambeka
+z pustymi kontekstami i stałą monoidalną $e$.
+W klasycznym sformułowaniu rachunku Lambeka
+konteksty poprzedników były niepuste.
+Tutaj dopuszczamy kontekst pusty, zgodnie
+z Definicją~\ref{def:ncl-substructural-context-value}.
+Nie dopuszczamy wymiany, osłabiania ani kontrakcji.
+W pierwszej kolejności uwzględnimy cięcie;
+jego eliminowalność będzie wymagała osobnego dowodu.
+
+\begin{definicja}[Rachunek $\mathrm L_e$]
+\label{def:ncl-substructural-lambek}
+Język i sekwenty są określone w
+Definicji~\ref{def:ncl-substructural-sequent}.
+Rachunek $\mathrm L_e$ ma aksjomaty
+\[
+ \dfrac{}{A\Rightarrow A}\ (\mathrm{id}),
+ \qquad
+ \dfrac{}{\varepsilon\Rightarrow e}\ (eR),
+\]
+gdzie $A$ jest dowolną formułą.
+Reguły iloczynu i elementu neutralnego mają postać
+\[
+\begin{gathered}
+ \dfrac{\Gamma\Rightarrow A\qquad\Delta\Rightarrow B}
+       {\Gamma,\Delta\Rightarrow A\cdot B}\ (\cdot R),
+ \qquad
+ \dfrac{\Gamma,A,B,\Delta\Rightarrow C}
+       {\Gamma,A\cdot B,\Delta\Rightarrow C}\ (\cdot L),
+ \\[1.2ex]
+ \dfrac{\Gamma,\Delta\Rightarrow C}
+       {\Gamma,e,\Delta\Rightarrow C}\ (eL).
+\end{gathered}
+Dla spójnika $\backslash$ bierzemy reguły
+\[
+\begin{gathered}
+ \dfrac{A,\Gamma\Rightarrow B}
+       {\Gamma\Rightarrow A\backslash B}\ (\backslash R),
+ \\[1.2ex]
+ \dfrac{\Gamma\Rightarrow A\qquad\Delta,B,\Pi\Rightarrow C}
+       {\Delta,\Gamma,A\backslash B,\Pi\Rightarrow C}\
+       (\backslash L).
+\end{gathered}
+Dla spójnika $/$ bierzemy reguły
+\[
+\begin{gathered}
+ \dfrac{\Gamma,A\Rightarrow B}
+       {\Gamma\Rightarrow B/A}\ (/R),
+ \\[1.2ex]
+ \dfrac{\Gamma\Rightarrow A\qquad\Delta,B,\Pi\Rightarrow C}
+       {\Delta,B/A,\Gamma,\Pi\Rightarrow C}\ (/L).
+\end{gathered}
+Ponadto dopuszczamy regułę cięcia
+z Definicji~\ref{def:ncl-substructural-structural-rules}:
+\[
+ \dfrac{\Gamma\Rightarrow A\qquad\Delta,A,\Pi\Rightarrow B}
+       {\Delta,\Gamma,\Pi\Rightarrow B}\ (\mathrm{cut}).
+\]
+Dowód jest skończonym ukorzenionym drzewem sekwentów,
+którego liście są aksjomatami, a każdy pozostały
+węzeł jest wnioskiem jednej z wymienionych reguł,
+z poprzednikami odpowiadającymi jej przesłankom.
+Wysokość dowodu to największa liczba krawędzi
+na drodze od korzenia do liścia.
+Piszemy $\vdash_{\mathrm L_e}\Gamma\Rightarrow B$,
+jeśli istnieje dowód tego sekwentu.
+\end{definicja}
+
+Litery $R$ i $L$ przy nazwie reguły oznaczają,
+że spójnik główny pojawia się odpowiednio
+po prawej lub lewej stronie sekwentu.
+W regule $(\backslash L)$ kontekst $\Gamma$ musi
+znajdować się przed $A\backslash B$, ponieważ
+$A$ ma być dostarczone z lewej strony.
+W regule $(/L)$ kolejność jest odwrotna.
+Reguła $(eL)$ nie jest osłabianiem dla dowolnej
+formuły: wstawia tylko stałą neutralną $e$.
+
+\begin{przyklad}[Dwa sposoby odrywania]
+\label{ex:ncl-substructural-lambek-application}
+Podstawiając $\Gamma=(A)$, $\Delta=\Pi=\varepsilon$,
+$C=B$ do reguły $(\backslash L)$, otrzymujemy dowód
+\[
+ \dfrac{A\Rightarrow A\qquad B\Rightarrow B}
+       {A,A\backslash B\Rightarrow B}\ (\backslash L).
+\]
+Dla $(/L)$ te same podstawienia dają
+\[
+ \dfrac{A\Rightarrow A\qquad B\Rightarrow B}
+       {B/A,A\Rightarrow B}\ (/L).
+\]
+Oba dowody mają wysokość jeden i nie używają cięcia.
+Nie wolno zamienić kolejności formuł w ich wnioskach
+bez dodatkowego uzasadnienia.
+\end{przyklad}
+
+\begin{przyklad}[Kolejność ma znaczenie]
+\label{ex:ncl-substructural-lambek-order}
+W kracie języków formalnych z
+Przykładu~\ref{ex:ncl-substructural-language-model}
+przyjmijmy $v(p)=\{a\}$, $v(q)=\{ab\}$.
+Z definicji residuów otrzymujemy
+$v(p\backslash q)=\{b\}$, więc
+\[
+ v(p,p\backslash q)=\{ab\}=v(q).
+\]
+Natomiast $v(p\backslash q,p)=\{ba\}$
+nie zawiera się w $\{ab\}$, ponieważ $a,b$
+są różnymi literami. Sekwent z odwróconą
+kolejnością nie jest ważny w tej kracie.
+
+Dla prawego residuum wybierzmy inne wartościowanie:
+$v(p)=\{b\}$, $v(q)=\{ab\}$. Wówczas
+$v(q/p)=\{a\}$, ponieważ $ub=ab$ wtedy
+i tylko wtedy, gdy $u=a$. Stąd
+$v(q/p,p)=\{ab\}$, ale $v(p,q/p)=\{ba\}$.
+Także w drugim przypadku odwrócenie kolejności
+niszczy spełnienie sekwentu.
+\end{przyklad}
+
+\begin{przyklad}[Złożenie dwóch implikacji lewostronnych]
+\label{ex:ncl-substructural-lambek-composition}
+Bez użycia cięcia można wyprowadzić
+\[
+ A\backslash B,\ B\backslash C\Rightarrow A\backslash C.
+\]
+Najpierw z dwóch aksjomatów otrzymujemy dowód
+\[
+ \dfrac{B\Rightarrow B\qquad C\Rightarrow C}
+       {B,B\backslash C\Rightarrow C}\ (\backslash L).
+\]
+Używamy go jako drugiej przesłanki następnej
+instancji $(\backslash L)$, z
+$\Gamma=(A)$, $\Delta=\varepsilon$,
+$\Pi=(B\backslash C)$:
+\[
+ \dfrac{A\Rightarrow A\qquad B,B\backslash C\Rightarrow C}
+       {A,A\backslash B,B\backslash C\Rightarrow C}\
+       (\backslash L).
+\]
+Reguła $(\backslash R)$ usuwa pierwsze wystąpienie
+$A$ z kontekstu i przenosi je do residuum:
+\[
+ \dfrac{A,A\backslash B,B\backslash C\Rightarrow C}
+       {A\backslash B,B\backslash C\Rightarrow A\backslash C}\
+       (\backslash R).
+\]
+Pełne drzewo dowodu ma wysokość trzy.
+\end{przyklad}
+
+\subsection{Twierdzenie o poprawności}
+
+\begin{twierdzenie}[Poprawność rachunku Lambeka]
+\label{thm:ncl-substructural-lambek-soundness}
+Jeśli $\vdash_{\mathrm L_e}\Gamma\Rightarrow B$,
+to sekwent $\Gamma\Rightarrow B$ jest ważny
+w każdym uporządkowanym monoidzie residuowanym.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy dowolny uporządkowany monoid residuowany
+$M$ i wartościowanie $v$. Pokażemy indukcyjnie
+względem wysokości dowodu, że jego korzeń
+jest spełniony przez $v$.
+Dla wysokości zero sekwent jest aksjomatem.
+W przypadku $(\mathrm{id})$ mamy $v(A)\leq v(A)$
+przez zwrotność porządku, a dla $(eR)$ mamy
+$v(\varepsilon)=e=v(e)$.
+
+Załóżmy, że wszystkie przesłanki ostatniej reguły
+są spełnione, co wynika z założenia indukcyjnego.
+Oznaczmy wartości kontekstów $\Gamma,\Delta,\Pi$
+przez $g,d,t$, a formuł $A,B,C$ przez $a,b,c$.
+Na mocy Definicji~\ref{def:ncl-substructural-context-value}
+wartość konkatenacji jest iloczynem wartości
+kontekstów, również gdy którykolwiek jest pusty.
+
+Dla $(\cdot R)$ przesłanki dają $g\leq a$ i $d\leq b$.
+Z monotoniczności obu argumentów iloczynu mamy
+\[
+ g\cdot d\leq a\cdot d\leq a\cdot b.
+\]
+Jest to dokładnie warunek spełnienia wniosku.
+Dla $(\cdot L)$ przesłanka daje
+$g\cdot a\cdot b\cdot d\leq c$.
+Łączność pozwala zapisać ten sam element jako
+$g\cdot(a\cdot b)\cdot d$, więc wniosek jest
+spełniony.
+Dla $(eL)$ przesłanka daje $g\cdot d\leq c$,
+a neutralność daje $g\cdot e\cdot d=g\cdot d$.
+
+Dla $(\backslash R)$ przesłanka oznacza
+$a\cdot g\leq b$. Residuacja daje
+$g\leq a\backslash b$, czyli warunek spełnienia
+wniosku. Dla $({/}R)$ przesłanka oznacza
+$g\cdot a\leq b$, a residuacja daje $g\leq b/a$.
+
+Dla $(\backslash L)$ przesłanki oznaczają
+$g\leq a$ oraz $d\cdot b\cdot t\leq c$.
+Korzystamy z nierówności sprzężenia
+$a\cdot(a\backslash b)\leq b$ ze
+Stwierdzenia~\ref{prop:ncl-substructural-residua-laws}.
+Monotoniczność i łączność dają kolejno
+\[
+\begin{aligned}
+ d\cdot g\cdot(a\backslash b)\cdot t
+ &\leq d\cdot a\cdot(a\backslash b)\cdot t\\
+ &\leq d\cdot b\cdot t\leq c .
+\end{aligned}
+\]
+Pierwsze przejście wykorzystuje $g\leq a$,
+drugie wykorzystuje nierówność sprzężenia,
+a ostatnie jest drugą przesłanką reguły.
+Otrzymaliśmy spełnienie wniosku.
+
+Dla $({/}L)$ przesłanki ponownie oznaczają
+$g\leq a$ oraz $d\cdot b\cdot t\leq c$.
+Tym razem stosujemy nierówność
+$(b/a)\cdot a\leq b$ z tego samego stwierdzenia:
+\[
+\begin{aligned}
+ d\cdot(b/a)\cdot g\cdot t
+ &\leq d\cdot(b/a)\cdot a\cdot t\\
+ &\leq d\cdot b\cdot t\leq c.
+\end{aligned}
+\]
+Każda nierówność wynika odpowiednio
+z monotoniczności, nierówności sprzężenia
+i drugiej przesłanki reguły.
+
+Poprawność cięcia wykazano już w
+Twierdzeniu~\ref{thm:ncl-substructural-structural-soundness},
+którego jedyne wymaganie algebraiczne spełnia $M$.
+Wszystkie możliwe ostatnie reguły zostały sprawdzone,
+więc indukcja dowodzi spełnienia korzenia.
+Ponieważ $M$ i $v$ były dowolne, korzeń jest ważny
+we wszystkich rozważanych monoidach.
+\end{proof}
+
+\begin{wniosek}[Niedowodliwość i kontrmodele]
+\label{cor:ncl-substructural-lambek-nonderivability}
+Żaden z sekwentów
+\[
+ q,p\Rightarrow p\cdot q,\qquad
+ p\Rightarrow e,\qquad p\Rightarrow p\cdot p
+\]
+nie jest dowodliwy w $\mathrm L_e$.
+\end{wniosek}
+\begin{proof}
+W modelu języków formalnych z
+Przykładu~\ref{ex:ncl-substructural-language-model}
+przyjmijmy $v(p)=\{a\}$, $v(q)=\{b\}$.
+Pierwszy sekwent wymaga $\{ba\}\subseteq\{ab\}$,
+drugi $\{a\}\subseteq\{\epsilon\}$, a trzeci
+$\{a\}\subseteq\{aa\}$. Wszystkie trzy inkluzje
+są fałszywe, gdyż odpowiednie słowa są różne.
+Twierdzenie~\ref{thm:ncl-substructural-lambek-soundness}
+wyklucza zatem dowodliwość każdego sekwentu.
+\end{proof}
+
+\subsection{Warianty strukturalne}
+
+\begin{wniosek}[Poprawność rozszerzeń strukturalnych]
+\label{cor:ncl-substructural-lambek-extensions}
+Niech $S\subseteq\{\mathrm E,\mathrm W,\mathrm C\}$.
+Rachunek $\mathrm L_e+S$ powstaje przez dodanie
+do $\mathrm L_e$ reguł należących do $S$.
+Jest poprawny względem klasy uporządkowanych
+monoidów residuowanych spełniających wszystkie
+warunki algebraiczne przypisane regułom z $S$
+w Twierdzeniu~\ref{thm:ncl-substructural-structural-soundness}.
+\end{wniosek}
+\begin{proof}
+Ustalmy monoid z tej klasy. Aksjomaty i wszystkie
+reguły $\mathrm L_e$ zachowują spełnienie
+na mocy dowodu
+Twierdzenia~\ref{thm:ncl-substructural-lambek-soundness}.
+Każda dodatkowa reguła zachowuje spełnienie
+na mocy
+Twierdzenia~\ref{thm:ncl-substructural-structural-soundness},
+ponieważ monoid spełnia przypisany jej warunek.
+Indukcja względem wysokości dowodu, z tymi
+dwoma rodzajami reguł w kroku indukcyjnym,
+daje spełnienie sekwentu końcowego przez każde
+wartościowanie. Dowodzi to ważności w całej klasie.
+\end{proof}
+
+Poprawność jest tylko jednym kierunkiem
+związku między składnią a semantyką.
+Do udowodnienia pełności skonstruujemy monoid
+z klas formuł względem wzajemnej dowodliwości.
+W nim brak dowodu będzie prowadził do
+konkretnego kontrmodelu. Konstrukcja będzie
+korzystała z cięcia, natomiast jego eliminację
+przeprowadzimy później na poziomie drzew dowodowych.
