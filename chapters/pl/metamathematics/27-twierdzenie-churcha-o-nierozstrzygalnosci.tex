@@ -1,0 +1,152 @@
+\chapter{Twierdzenie Churcha o nierozstrzygalności logiki pierwszego rzędu}\label{ch:mmt-church-undecidability}
+
+\section{Trzy problemy decyzyjne}
+W teorii modeli udowodniliśmy poprawność dedukcji naturalnej (Twierdzenie~\ref{thm:soundness}) i twierdzenie Gödla o pełności (Twierdzenie~\ref{thm:godel-completeness}). Tutaj pytamy o istnienie algorytmu rozstrzygającego, czy dane zdanie jest prawdziwe we wszystkich strukturach. Pełność dostarcza skończonych dowodów zdań logicznie prawdziwych, ale sama nie zapewnia algorytmu, który zatrzyma się również dla zdań niebędących logicznie prawdziwymi.
+
+\begin{definicja}[Problemy decyzyjne logiki pierwszego rzędu]\label{def:mmt-fol-decision}
+Ustalamy skończoną sygnaturę $\mathcal L$ z równością i efektywne kodowanie jej zdań. Struktury mają niepuste dziedziny. Niech
+\[
+\begin{aligned}
+ \operatorname{VAL}_{\mathcal L}&=\{\ulcorner\sigma\urcorner:\models\sigma\},\\
+ \operatorname{SAT}_{\mathcal L}&=\{\ulcorner\sigma\urcorner:\sigma\text{ ma model}\},\\
+ \operatorname{UNSAT}_{\mathcal L}&=\{\ulcorner\sigma\urcorner:\sigma\text{ nie ma modelu}\}.
+\end{aligned}
+\]
+Wszystkie trzy zbiory zawierają wyłącznie poprawne kody zdań. Nie ograniczamy modeli do struktur skończonych.
+\end{definicja}
+
+\begin{lemat}[Negacja i problemy decyzyjne]\label{lem:mmt-fol-negation}
+Dla każdego zdania $\sigma$ zachodzą równoważności
+\[
+ \models\sigma\iff\neg\sigma\text{ nie ma modelu},
+ \qquad
+ \sigma\text{ ma model}\iff\not\models\neg\sigma.
+\]
+Rozstrzygalność któregokolwiek z trzech zbiorów z Definicji~\ref{def:mmt-fol-decision} jest więc równoważna rozstrzygalności pozostałych.
+\end{lemat}
+\begin{proof}
+Zdanie $\sigma$ jest logicznie prawdziwe dokładnie wtedy, gdy żadna struktura nie spełnia $\neg\sigma$. Druga równoważność wynika z zastosowania pierwszej do $\neg\sigma$ i klasycznej semantyki negacji. Negację zdania można skonstruować efektywnie, a poprawność kodu zdania jest rozstrzygalna. Aby użyć algorytmu dla jednego problemu do rozstrzygania drugiego, najpierw sprawdzamy poprawność kodu, następnie w razie potrzeby negujemy zdanie i odwracamy odpowiedź. Kody niepoprawne odrzucamy.
+\end{proof}
+
+\section{Wyliczalność logicznej prawdziwości}
+\begin{twierdzenie}[Logiczna prawdziwość jest rekurencyjnie przeliczalna]\label{thm:mmt-fol-val-ce}
+Dla skończonej sygnatury $\mathcal L$ zbiór $\operatorname{VAL}_{\mathcal L}$ jest rekurencyjnie przeliczalny.
+\end{twierdzenie}
+\begin{proof}
+Wszystkie skończone napisy nad efektywnie kodowanym alfabetem można wyliczać. W szczególności wyliczamy wszystkie skończone drzewa potencjalnych dowodów w rachunku dedukcji naturalnej dla $\mathcal L$. Sprawdzamy składnię formuł, reguły w każdym węźle, rozładowanie założeń i warunki dotyczące zmiennych własnych. Są to skończone, efektywne testy składniowe. Nie należy do nich sprawdzanie prawdziwości formuły we wszystkich modelach. Dla danego zdania $\sigma$ przeszukujemy poprawne dowody bez otwartych założeń i zatrzymujemy się wtedy, gdy znajdziemy dowód o konkluzji $\sigma$. Poprawność i pełność (Twierdzenia~\ref{thm:soundness} i~\ref{thm:godel-completeness} w teorii modeli) zapewniają, że procedura zatrzyma się dokładnie wtedy, gdy $\models\sigma$. Na niepoprawnych kodach przechodzimy do nieskończonej pętli. Wobec Twierdzenia~\ref{thm:mmt-arith-level-one} jest to również dowód przynależności do $\Sigma^0_1$.
+\end{proof}
+
+\section{Redukcja do logicznej prawdziwości}
+Niech $\mathcal L_{\mathrm{ar}}$ będzie językiem arytmetyki z Definicji~\ref{def:arith-language}. Arytmetyka Robinsona $Q$ ma osiem aksjomatów (Definicja~\ref{res:4:1}). Niech $\theta_Q$ oznacza ich koniunkcję. Jest to jedno ustalone zdanie języka $\mathcal L_{\mathrm{ar}}$; dla każdej struktury $\mathfrak M$ zachodzi $\mathfrak M\models\theta_Q$ dokładnie wtedy, gdy $\mathfrak M$ jest modelem $Q$.
+
+\begin{twierdzenie}[Twierdzenie Churcha]\label{thm:mmt-church-undecidability}
+Zbiór $\operatorname{VAL}_{\mathcal L_{\mathrm{ar}}}$ jest $\Sigma^0_1$-zupełny względem redukcji wiele do jednego, a w szczególności jest nierozstrzygalny. Nie istnieje algorytm rozstrzygający logiczną prawdziwość wszystkich zdań logiki pierwszego rzędu.
+\end{twierdzenie}
+\begin{proof}
+Niech $A\subseteq\N$ będzie dowolnym zbiorem rekurencyjnie przeliczalnym. Istnieje ustalony program rejestrowy $e$, który zatrzymuje się dokładnie na wejściach z $A$ (Definicja~\ref{res:5:5}, Lemat~\ref{res:6:3}). Lemat~\ref{res:7:5} dostarcza ograniczonej formuły $C_e(x,y,t,\vec a,\vec b)$ opisującej zakończony ślad tego programu. Kładziemy
+\[
+ \alpha(x):=\exists y\,\exists t\,\exists\vec a\,\exists\vec b\,
+ C_e(x,y,t,\vec a,\vec b).
+\]
+Jest to formuła klasy $\Sigma_1$ (Definicja~\ref{res:4:6}), spełniająca
+\[
+ n\in A\iff\mathfrak N\models\alpha(\overline n).
+\]
+Konstruujemy zdanie
+\[
+ \sigma_n:=\theta_Q\to\alpha(\overline n).
+\]
+Funkcja $n\mapsto\ulcorner\sigma_n\urcorner$ jest całkowita rekurencyjna: budujemy numerał przez $n$ zastosowań symbolu następnika do zera, podstawiamy go za wolną zmienną $x$ i dodajemy ustaloną koniunkcję aksjomatów $Q$. Są to efektywne operacje składniowe (Lemat~\ref{res:6:5}). Nie uruchamiamy programu $e$ podczas budowania zdania.
+
+Jeżeli $n\in A$, zdanie $\alpha(\overline n)$ jest prawdziwym zdaniem $\Sigma_1$, więc $Q\vdash\alpha(\overline n)$ na mocy Lematu~\ref{res:4:7}. Poprawność rachunku daje $Q\models\alpha(\overline n)$. Każdy model $\theta_Q$ spełnia zatem następnik implikacji $\sigma_n$, a każda pozostała struktura spełnia implikację ze względu na fałszywość jej poprzednika. Stąd $\models\sigma_n$.
+
+Jeżeli $n\notin A$, standardowa struktura $\mathfrak N$ spełnia wszystkie aksjomaty $Q$, lecz nie spełnia $\alpha(\overline n)$. Jest więc kontrmodelem dla $\sigma_n$ i $\not\models\sigma_n$.
+
+Otrzymujemy
+\[
+ n\in A\iff \ulcorner\sigma_n\urcorner\in
+ \operatorname{VAL}_{\mathcal L_{\mathrm{ar}}}.
+\]
+Wraz z Twierdzeniem~\ref{thm:mmt-fol-val-ce} daje to zupełność. Nierozstrzygalność wynika z istnienia nierozstrzygalnego zbioru rekurencyjnie przeliczalnego $K$ (Twierdzenie~\ref{thm:mmt-halting-complete}) lub ze ścisłości hierarchii (Twierdzenie~\ref{thm:mmt-arith-strict}). Algorytm dla wszystkich sygnatur rozstrzygałby również problem dla tej jednej sygnatury.
+\end{proof}
+
+\begin{uwaga}[Rola arytmetyki Robinsona]
+W dowodzie nie korzystamy z twierdzeń Gödla o niezupełności ani z niesprzeczności PA jako osobnego założenia. Istotna jest skończona aksjomatyzacja $Q$, prawdziwość jej aksjomatów w $\mathfrak N$ oraz $\Sigma_1$-zupełność $Q$. Gdyby teoria miała nieskończenie wiele aksjomatów, nie można byłoby po prostu zastąpić ich jedną skończoną koniunkcją. Prawdziwość w modelu standardowym nie oznacza również logicznej prawdziwości samej formuły $\alpha(\overline n)$; konieczny jest poprzednik $\theta_Q$.
+\end{uwaga}
+
+\begin{przyklad}[Przypadek zatrzymania i rozbieżności]
+Rozważmy program, który na wejściu $x=0$ zatrzymuje się z wynikiem $0$, a na każdym dodatnim wejściu działa w nieskończonej pętli. W języku rejestrowym można go zrealizować przez $\operatorname{Dec}(0,1,2)$ w instrukcji $0$, $\operatorname{Halt}$ w instrukcji $1$ i $\operatorname{Inc}(0,2)$ w instrukcji $2$. Dla niego zdanie $\alpha(\overline0)$ jest prawdziwe w $\mathfrak N$, a $\alpha(\overline1)$ jest fałszywe. Z powyższej redukcji pierwsza implikacja $\theta_Q\to\alpha(\overline0)$ jest logicznie prawdziwa, druga zaś ma kontrmodel $\mathfrak N$. W obu przypadkach zdania powstają przez tę samą procedurę składniową; jej wykonanie nie wymaga rozstrzygnięcia problemu stopu.
+\end{przyklad}
+
+\section{Konsekwencje dla spełnialności i dowodliwości}
+\begin{wniosek}[Klasyfikacja problemów decyzyjnych]\label{cor:mmt-fol-sat}
+Dla $\mathcal L=\mathcal L_{\mathrm{ar}}$ zbiór $\operatorname{UNSAT}_{\mathcal L}$ jest $\Sigma^0_1$-zupełny, a $\operatorname{SAT}_{\mathcal L}$ jest $\Pi^0_1$-zupełny. Zbiór $\operatorname{SAT}_{\mathcal L}$ nie jest rekurencyjnie przeliczalny.
+\end{wniosek}
+\begin{proof}
+Dla poprawnego kodu zdania $\sigma$ mamy $\sigma$ niespełnialne wtedy i tylko wtedy, gdy $\neg\sigma$ jest logicznie prawdziwe. To daje rozpoznawanie niespełnialności za pomocą rozpoznawania prawdziwości logicznej; niepoprawne kody powodują rozbieżność. Redukcja z dowodu Twierdzenia~\ref{thm:mmt-church-undecidability}, po dołączeniu negacji, daje $\Sigma^0_1$-zupełność niespełnialności. Spełnialność jest przecięciem rozstrzygalnego zbioru kodów zdań z dopełnieniem zbioru niespełnialności. Należy więc do $\Pi^0_1$. Dla dowolnego zbioru $B\in\Pi^0_1$ stosujemy dowód Twierdzenia~\ref{thm:mmt-church-undecidability} do $\N\setminus B$; wszystkie jego wyjścia są poprawnymi kodami zdań $\sigma_n$. Mamy $n\in B$ wtedy i tylko wtedy, gdy $\neg\sigma_n$ jest spełnialne. Jest to redukcja do spełnialności, a ścisłość hierarchii wyklucza przynależność do $\Sigma^0_1$.
+\end{proof}
+
+\begin{wniosek}[Nierozstrzygalność arytmetyki Robinsona]\label{cor:mmt-church-q}
+Zbiór kodów twierdzeń $Q$ jest $\Sigma^0_1$-zupełny.
+\end{wniosek}
+\begin{proof}
+Z poprawności i pełności dla zbiorów zdań (Twierdzenie~\ref{thm:henkin-completeness-sentences} w teorii modeli) otrzymujemy dla każdego zdania $\sigma$:
+\[
+ Q\vdash\sigma\iff Q\models\sigma
+ \iff\models(\theta_Q\to\sigma).
+\]
+Zbiór twierdzeń $Q$ jest zatem rekurencyjnie przeliczalny. Dla dowolnego zbioru rekurencyjnie przeliczalnego $A$ używamy formuły $\alpha$ z dowodu twierdzenia Churcha. Jeśli $n\in A$, to $Q\vdash\alpha(\overline n)$ z $\Sigma_1$-zupełności. Jeśli $n\notin A$, to $\mathfrak N\models Q$ i $\mathfrak N\not\models\alpha(\overline n)$, więc z poprawności $Q\nvdash\alpha(\overline n)$. Funkcja przypisująca kod $\alpha(\overline n)$ jest redukcją do zbioru twierdzeń $Q$.
+\end{proof}
+
+\section{Usuwanie symboli funkcyjnych}
+Nierozstrzygalność nie wynika z obecności symboli funkcyjnych jako takich. Pokażemy, że wystarcza ustalona skończona sygnatura relacyjna.
+
+\begin{twierdzenie}[Wersja w języku relacyjnym]\label{thm:mmt-church-relational}
+Istnieje skończona sygnatura zawierająca jedynie symbole relacyjne i równość, w której problem logicznej prawdziwości jest $\Sigma^0_1$-zupełny.
+\end{twierdzenie}
+\begin{proof}
+Zastępujemy każdy $k$-argumentowy symbol funkcyjny $f$ języka $\mathcal L_{\mathrm{ar}}$ przez $(k+1)$-argumentowy symbol relacyjny $G_f$. Stałą traktujemy jako funkcję zeroargumentową. Zachowujemy dotychczasowe symbole relacyjne i równość. Niech $\eta$ będzie koniunkcją zdań
+\[
+ \forall \vec x\,\exists y\,G_f(\vec x,y),\qquad
+ \forall\vec x\,\forall y\,\forall z\,
+ ((G_f(\vec x,y)\land G_f(\vec x,z))\to y=z)
+\]
+dla wszystkich symboli funkcyjnych i stałych. Dla stałych krotka $\vec x$ jest pusta. W strukturze spełniającej $\eta$ każda relacja $G_f$ wyznacza dokładnie jedną funkcję całkowitą; odwrotnie, każda struktura funkcyjna wyznacza taką strukturę relacyjną przez wykresy funkcji.
+
+Definiujemy rekurencyjnie formułę $E_t(y)$ wyrażającą, że term $t$ ma wartość $y$. Dla zmiennej $x$ przyjmujemy $E_x(y):=(y=x)$, a dla $t=f(t_1,\ldots,t_k)$ kładziemy
+\[
+ E_t(y):=\exists y_1\cdots\exists y_k\,
+ \left(\bigwedge_{i=1}^k E_{t_i}(y_i)\land
+ G_f(y_1,\ldots,y_k,y)\right).
+\]
+Dla $k=0$ otrzymujemy $G_f(y)$. Wszystkie pomocnicze zmienne są świeże. Indukcja po termie, korzystająca z istnienia i jednoznaczności wartości funkcji w $\eta$, dowodzi, że dla każdego wartościowania istnieje dokładnie jedna wartość $y$ spełniająca $E_t(y)$ i jest to wartość termu w odtworzonej strukturze funkcyjnej.
+
+Atom $R(t_1,\ldots,t_k)$ zastępujemy formułą
+\[
+ \exists y_1\cdots\exists y_k\,
+ \left(\bigwedge_{i=1}^k E_{t_i}(y_i)\land R(y_1,\ldots,y_k)\right),
+\]
+a równość $t_1=t_2$ analogiczną formułą z $y_1=y_2$. Przez spójniki i kwantyfikatory przechodzimy rekurencyjnie, unikając przechwytywania zmiennych. Oznaczamy wynik przez $\sigma^{\mathrm r}$. Indukcja po budowie formuły dowodzi zachowania spełniania: przypadek atomu wynika z lematu o wartościach termów, spójniki zachowują wartości logiczne, a kwantyfikatory przebiegają tę samą dziedzinę w obu strukturach. Konstrukcja jest efektywna.
+
+Jeżeli $\models\sigma$, to każda struktura relacyjna spełniająca $\eta$ spełnia $\sigma^{\mathrm r}$, ponieważ odtwarza strukturę funkcyjną. Pozostałe struktury spełniają implikację $\eta\to\sigma^{\mathrm r}$ z fałszywym poprzednikiem. Jeżeli $\not\models\sigma$, wykresy funkcji dowolnego kontrmodelu dają strukturę relacyjną spełniającą $\eta$, ale niespełniającą $\sigma^{\mathrm r}$. Otrzymujemy
+\[
+ \models\sigma\iff\models(\eta\to\sigma^{\mathrm r}).
+\]
+Jest to efektywna redukcja logicznej prawdziwości dla $\mathcal L_{\mathrm{ar}}$ do logicznej prawdziwości dla ustalonej sygnatury relacyjnej. Dla niepoprawnych kodów wejściowych możemy zwracać kod ustalonego zdania fałszywego w każdej niepustej strukturze, np. $\exists x\,(x\ne x)$. Twierdzenia~\ref{thm:mmt-church-undecidability} i~\ref{thm:mmt-fol-val-ce} dają żądaną zupełność.
+\end{proof}
+
+\section{Pełność, niezupełność i nierozstrzygalność}
+\begin{uwaga}[Rozróżnienie trzech twierdzeń]\label{rem:mmt-church-vs-godel}
+Twierdzenie Gödla o pełności logiki pierwszego rzędu mówi, że $\Gamma\models\sigma$ wtedy i tylko wtedy, gdy $\Gamma\vdash\sigma$ (Twierdzenie~\ref{thm:godel-completeness} w teorii modeli). Twierdzenie Churcha mówi, że nie istnieje algorytm rozstrzygający tę relację nawet przy pustym zbiorze założeń i ustalonej odpowiednio bogatej sygnaturze. Pierwsze twierdzenie Gödla o niezupełności i wzmocnienie Rossera (rozdział~\ref{ch:first-incompleteness}) dotyczą natomiast braku syntaktycznej zupełności niesprzecznych efektywnie aksjomatyzowalnych rozszerzeń arytmetyki Robinsona. Drugie twierdzenie o niezupełności dotyczy formalnej dowodliwości własnej niesprzeczności przy odpowiednich założeniach. Nie ma sprzeczności między tymi wynikami: dotyczą różnych własności.
+\end{uwaga}
+\begin{przyklad}[Dlaczego poszukiwanie kontrmodeli nie wystarcza]
+Zdanie w języku z funkcją jednoargumentową $f$ i stałą $c$
+\[
+ \forall x\,\forall y\,(f(x)=f(y)\to x=y)
+ \ \land\ \forall x\,f(x)\ne c
+\]
+jest spełnialne w $\N$, gdy $f(n)=n+1$ i $c=0$. Nie ma jednak modelu skończonego: różnowartościowa funkcja skończonego zbioru w siebie musi być surjekcją, więc pewne $x$ musiałoby spełniać $f(x)=c$. Negacja tego zdania jest prawdziwa we wszystkich modelach skończonych, ale nie jest logicznie prawdziwa. Wyliczanie struktur skończonych nie daje zatem ogólnej procedury rozpoznającej wszystkie zdania, które nie są logicznie prawdziwe.
+\end{przyklad}
+\begin{uwaga}
+Twierdzenie Churcha nie głosi, że każdy fragment logiki pierwszego rzędu jest nierozstrzygalny. Przykładowo rachunek zdań można rozstrzygać przez skończone tablice wartościowań. Własności poszczególnych fragmentów zależą od dopuszczalnych sygnatur i postaci formuł; problem spełnialności w modelach skończonych również jest odrębnym problemem.
+\end{uwaga}
