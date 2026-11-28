@@ -230,6 +230,8 @@ P0 w wątku AM ma ścisłą kolejność AM II → AM I → RTPC. FSG i inne rozp
 - V. Rachunek ułamkowy: Riemanna–Liouville'a, Caputo, Grünwalda–Letnikova, Riesz, warunki równoważności, kompozycje i przykłady; DT/PDE odsyłacze do operatorów i zastosowań.
 - Dodać tabelę klas całkowalności, inkluzje wraz z hipotezami, kontrprzykłady i indeks metod. Nie tworzyć duplikatu wycofanej Teorii całki.
 
+**29.11.2026 — rozpoczęto RTPC na nowe polecenie użytkownika.** [Plan migracji](rtpc_migration.md), [manifest](../../catalog/extended_differentiation_integration_migration.json), [kandydat](../../books/pl/extended_differentiation_integration.tex). Źródła AM I 36–43 i AF14–15B przygotowano w wersji migracyjnej; nowe opracowanie rachunku ułamkowego jest robocze. Uzgodnienie AF14–15 z FSG: RTPC rachunek, FSG geometria; nie wycofano żadnego źródła, nie zarejestrowano kandydata i nie zweryfikowano kompilacji ani CI.
+
 **FSG — Geometria różniczkowa przestrzeni Banacha:** istniejący kandydat, jeszcze niezarejestrowany w sprawdzonym katalogu. Gâteaux/Fréchet, Bastiani, wyższe pochodne, lokalne twierdzenia, podrozmaitości Banacha, wiązki, koneksje, metryki słabe/silne, przestrzenie odwzorowań, rozkłady jedności przy odpowiednich hipotezach, rachunek wariacyjny. AF zachowuje funkcjonalne podstawy; AM II elementarny pomost.
 
 ### 5.1. Zatwierdzone nowe kierunki (28.11.2026)

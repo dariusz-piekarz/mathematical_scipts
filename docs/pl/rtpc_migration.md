@@ -1,0 +1,16 @@
+# RTPC — plan i stan migracji (29.11.2026)
+
+Źródło: d29eaba62338388c331201a4c46f020b13818eb5. Kandydat: [skrypt](../../books/pl/extended_differentiation_integration.tex), [manifest](../../catalog/extended_differentiation_integration_migration.json). Nie zarejestrowano w Atlasie. Zachowano 12 jednostek źródłowych i 402 różnych etykiet; duplikaty wewnętrzne: 0. Odsyłacze bez celu lokalnego: 9; wymagają ustalenia właściciela, kompilacji i kontroli. Dodano roboczy rozdział o całkach ułamkowych.
+
+## Docelowa kolejność
+
+1. Pochodne klasyczne i uogólnione: Dini, aproksymatywna, BV/AC, różniczkowanie miar (ME25), Rademacher (ME28). Rozdzielić wyniki skalarne i wektorowe.
+2. Całki skalarne: AM I 36–43, KH, McShane, Denjoy wąska/szeroka, Perron, Riemann–Stieltjes, Kurzweil–Stieltjes, rachunek całek cechowanych. AM I zachowuje Riemanna, Darboux, Lebesgue'a w wymiarze 1, elementarne BV/AC i całki niewłaściwe.
+3. Wielowymiarowe całki cechowane: zwykła KH, Mawhina (interpretacja niejednoznacznego zapisu użytkownika), Pfeffera. ME26/29 zachowują miarę Hausdorffa i zbiory o skończonym obwodzie; w RTPC wyłącznie wymagane pomosty i dowody swoiste. Literatura: W. F. Pfeffer, Derivation and Integration, Cambridge Tracts 140; J. Mawhin, The origin and developments of Kurzweil's generalized Riemann integral, doi:10.21136/CMJ.2023.0196-23. Nie utożsamiać różnych wariantów wielowymiarowych całek.
+4. AF14–15: rachunek Gâteaux/Frécheta/Bastianiego, wyższe pochodne, twierdzenia lokalne. Nowsze polecenie użytkownika wskazuje RTPC jako miejsce rachunku; FSG kandydacki zachować, uzgodnić granicę: RTPC rachunek, FSG geometria rozmaitości i odsyłacze zamiast powtarzania dowodów.
+5. AF15A/B: całki Riemanna, Bochnera, Birkhoffa, Pettisa, Dunforda, Gelfanda, całki w przestrzeniach lokalnie wypukłych. Uzgodnić AM II 10/25 i ME30, zachować w ME miary wektorowe, wariację, półwariację i RNP, w AM II elementarny lemat przyrostu. ME32 pozostaje właścicielem konstrukcji Daniella–Stone'a; RTPC porównania.
+6. Rachunek ułamkowy: całki i pochodne Riemanna–Liouville'a, Caputo, Grünwalda–Letnikova, Riesz, zakresy równoważności. Rozdział roboczy rozpoczyna własność półgrupową całek; wymaga audytu i odsyłaczy do funkcji gamma/beta i Tonellego.
+
+## Warunki odbioru
+
+Rozliczyć archiwalne IT i testy; wyodrębnić wspólne twierdzenia bez utraty dowodów; zachować oryginalne etykiety; zastąpić historyczne odsyłacze kwalifikowane AM1/AF/ME po rejestracji; sprawdzić zależności AM II/FSG/DT/ME. Audyt każdego rozdziału do stabilizacji i audyt kontrolny; kompilacja PDF, kontrola wizualna, indeks i CI; dopiero potem usunięcie starych aktywnych jednostek i aktualizacja katalogu/inwentarza. Wersja kandydacka ma świadomie zachowane źródła, nie stanowi zakończonej migracji.
