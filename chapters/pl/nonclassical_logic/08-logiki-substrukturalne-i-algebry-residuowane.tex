@@ -1346,3 +1346,453 @@ przechodniości preporządku i w lemacie
 o kontekstach. Nie wynika stąd, że cięcie
 można usunąć z dowodów; tym problemem
 zajmiemy się osobno.
+
+\section{Eliminacja cięcia}
+
+\subsection{Sformułowanie lematu o cięciu}
+
+W tej sekcji pracujemy wyłącznie w podstawowym
+rachunku $\mathrm L_e$ z
+Definicji~\ref{def:ncl-substructural-lambek},
+bez wymiany, osłabiania i kontrakcji.
+W szczególności nie będziemy przenosić
+poniższego dowodu automatycznie na wszystkie
+rozszerzenia strukturalne. Kontrakcja
+wymagałaby uwzględnienia powielania
+wystąpień formuły cięcia.
+
+\begin{definicja}[Dowód bez cięcia i złożoność formuły]
+\label{def:ncl-substructural-cut-free}
+Piszemy $\vdash_0\Gamma\Rightarrow B$,
+jeśli sekwent ma dowód w $\mathrm L_e$
+bez żadnego zastosowania reguły cięcia.
+Przez $h(D)$ oznaczamy wysokość dowodu $D$,
+a przez $c(A)$ liczbę wystąpień spójników
+binarnych w formule $A$.
+Zatem dla zmiennej $p$ oraz stałej $e$
+mamy $c(p)=c(e)=0$, natomiast
+\[
+ c(U\circ V)=1+c(U)+c(V)
+ \quad\text{dla }\circ\in\{\cdot,\backslash,/\}.
+\]
+W szczególności każdy bezpośredni argument
+spójnika ma mniejszą złożoność od całej formuły.
+\end{definicja}
+
+W dowodzie będziemy odróżniać poszczególne
+wystąpienia tej samej formuły w kontekście.
+Jeżeli kontekst ma postać $\Delta,A,\Pi$,
+to zaznaczamy wystąpienie $A$ na pozycji
+$|\Delta|+1$. Nie zaznaczamy automatycznie
+innych wystąpień tej samej formuły.
+Dla reguły lewej formułą główną nazywamy
+wystąpienie spójnika lub stałej w jej wniosku,
+które zostało utworzone przez tę regułę.
+Dla reguły prawej główną formułą jest
+następnik sekwentu.
+
+\begin{lemat}[Dopuszczalność pojedynczego cięcia]
+\label{lem:ncl-substructural-cut-admissibility}
+Jeżeli istnieją dowody bez cięcia
+\[
+ D_1:\Gamma\Rightarrow A,\qquad
+ D_2:\Delta,A,\Pi\Rightarrow B,
+\]
+to istnieje dowód bez cięcia
+$\Delta,\Gamma,\Pi\Rightarrow B$.
+Konteksty $\Gamma,\Delta,\Pi$ mogą być puste.
+\end{lemat}
+\begin{proof}
+Przeprowadzamy indukcję względem pary
+\[
+ (c(A),h(D_1)+h(D_2))
+\]
+w porządku leksykograficznym na
+$\mathbb N\times\mathbb N$: mniejsza jest
+para o mniejszej pierwszej współrzędnej
+lub o tej samej pierwszej i mniejszej drugiej.
+Porządek ten jest dobrze ufundowany,
+ponieważ w każdej niepustej rodzinie par
+można wybrać najmniejszą pierwszą współrzędną,
+a wśród par z tą współrzędną najmniejszą drugą.
+Wolno zatem stosować założenie indukcyjne
+do dowolnych dowodów bez cięcia o mniejszej
+parze, niekoniecznie będących poddrzewami
+wyjściowych dowodów.
+
+\medskip
+\noindent\textbf{1. Aksjomaty identyczności.}
+Jeżeli $D_1$ jest aksjomatem identyczności,
+to $\Gamma=(A)$ i wystarczy wziąć $D_2$.
+Jeżeli $D_2$ jest aksjomatem identyczności,
+to jego jednoelementowy kontekst składa się
+z zaznaczonego $A$, a następnik $B=A$.
+Oba otoczenia $\Delta,\Pi$ są puste,
+więc wystarczy $D_1$.
+Dowód $D_2$ nie może być aksjomatem $(eR)$,
+bo w jego poprzedniku występuje $A$,
+podczas gdy poprzednik $(eR)$ jest pusty.
+
+\medskip
+\noindent\textbf{2. Ostatnia reguła w $D_1$ jest lewa.}
+W tym przypadku nie tworzy ona następnika $A$.
+Przenosimy cięcie do jej przesłanki,
+której następnikiem jest $A$.
+
+Jeżeli jest to $(\cdot L)$, to dla pewnych
+$X,Y,U,V$ dowód $D_1$ kończy się
+\[
+ \dfrac{X,U,V,Y\Rightarrow A}
+       {X,U\cdot V,Y\Rightarrow A}\ (\cdot L).
+\]
+Przez założenie indukcyjne zastosowane
+do dowodu przesłanki i do $D_2$
+otrzymujemy dowód bez cięcia
+$\Delta,X,U,V,Y,\Pi\Rightarrow B$.
+Jego końcowa reguła $(\cdot L)$
+daje $\Delta,X,U\cdot V,Y,\Pi\Rightarrow B$,
+czyli żądany sekwent.
+
+Jeżeli ostatnią regułą jest $(eL)$, ma postać
+\[
+ \dfrac{X,Y\Rightarrow A}{X,e,Y\Rightarrow A}\ (eL).
+\]
+Cięcie na poziomie przesłanki zastępujemy
+przez dowód bez cięcia
+$\Delta,X,Y,\Pi\Rightarrow B$,
+po czym stosujemy $(eL)$ w tym samym miejscu.
+
+Jeżeli ostatnią regułą jest $(\backslash L)$,
+piszemy ją jako
+\[
+ \dfrac{X\Rightarrow U\qquad Y,V,Z\Rightarrow A}
+       {Y,X,U\backslash V,Z\Rightarrow A}\
+       (\backslash L).
+\]
+Założenie indukcyjne dla drugiej przesłanki
+i $D_2$ daje dowód
+$\Delta,Y,V,Z,\Pi\Rightarrow B$.
+Zachowujemy pierwszą przesłankę i stosujemy
+$(\backslash L)$:
+\[
+ \dfrac{X\Rightarrow U\qquad
+        \Delta,Y,V,Z,\Pi\Rightarrow B}
+       {\Delta,Y,X,U\backslash V,Z,\Pi\Rightarrow B}.
+\]
+Jeżeli ostatnią regułą jest $(/L)$, to
+\[
+ \dfrac{X\Rightarrow U\qquad Y,V,Z\Rightarrow A}
+       {Y,V/U,X,Z\Rightarrow A}\ (/L).
+\]
+Założenie indukcyjne ponownie daje
+$\Delta,Y,V,Z,\Pi\Rightarrow B$.
+Z pierwszą przesłanką stosujemy $(/L)$
+i uzyskujemy
+$\Delta,Y,V/U,X,Z,\Pi\Rightarrow B$.
+
+W każdym z czterech przypadków formuła
+cięcia pozostaje $A$, a wysokość dowodu
+wybranej przesłanki jest ściśle mniejsza
+od $h(D_1)$. Zatem para indukcyjna maleje.
+Odtworzone reguły są regułami logicznymi
+i nie wprowadzają cięcia.
+
+\medskip
+\noindent\textbf{3. Ostatnia reguła w $D_2$ nie tworzy
+zaznaczonego wystąpienia $A$.}
+Możemy założyć, że poprzednie przypadki
+nie zachodzą. Przeniesiemy cięcie do
+odpowiedniej przesłanki $D_2$.
+Zapiszmy $\mathcal R(K)$ dla ciągu uzyskanego
+z kontekstu $K$ przez zastąpienie dokładnie
+jednego zaznaczonego wystąpienia $A$
+całym ciągiem $\Gamma$.
+Operację tę stosujemy tylko do ciągu,
+który zawiera zaznaczone wystąpienie.
+
+Dla $(\cdot R)$ ostatnia reguła ma postać
+\[
+ \dfrac{X\Rightarrow U\qquad Y\Rightarrow V}
+       {X,Y\Rightarrow U\cdot V}.
+\]
+Zaznaczone wystąpienie należy dokładnie
+do jednego z bloków $X,Y$, nawet jeśli
+formuły na różnych pozycjach są równe.
+Jeśli należy do $X$, założenie indukcyjne
+dla pierwszej przesłanki daje
+$\mathcal R(X)\Rightarrow U$;
+pozostawiając drugą przesłankę, stosujemy
+$(\cdot R)$ i uzyskujemy
+$\mathcal R(X),Y\Rightarrow U\cdot V$.
+Jeśli należy do $Y$, stosujemy założenie
+indukcyjne do drugiej przesłanki i otrzymujemy
+przez $(\cdot R)$
+$X,\mathcal R(Y)\Rightarrow U\cdot V$.
+W obu przypadkach kontekst wyniku to
+$\Delta,\Gamma,\Pi$.
+
+Dla $(\backslash R)$ mamy
+\[
+ \dfrac{U,X\Rightarrow V}{X\Rightarrow U\backslash V}.
+\]
+Zaznaczone wystąpienie należy do $X$,
+a nie do usuniętej formuły $U$.
+Przenosząc cięcie do przesłanki, otrzymujemy
+$U,\mathcal R(X)\Rightarrow V$,
+a przez $(\backslash R)$ żądany wynik
+$\mathcal R(X)\Rightarrow U\backslash V$.
+Dla $(/R)$ mamy
+\[
+ \dfrac{X,U\Rightarrow V}{X\Rightarrow V/U}.
+\]
+Przenosząc cięcie do przesłanki, otrzymujemy
+$\mathcal R(X),U\Rightarrow V$,
+a przez $(/R)$ wynik
+$\mathcal R(X)\Rightarrow V/U$.
+
+Dla $(\cdot L)$ postać ostatniej reguły to
+\[
+ \dfrac{X,U,V,Y\Rightarrow B}
+       {X,U\cdot V,Y\Rightarrow B}.
+\]
+Ponieważ zaznaczone wystąpienie nie jest
+główne, należy do $X$ albo $Y$.
+W pierwszym przypadku założenie indukcyjne
+daje $\mathcal R(X),U,V,Y\Rightarrow B$,
+a zastosowanie $(\cdot L)$ daje
+$\mathcal R(X),U\cdot V,Y\Rightarrow B$.
+W drugim daje $X,U,V,\mathcal R(Y)\Rightarrow B$,
+a zastosowanie $(\cdot L)$ daje
+$X,U\cdot V,\mathcal R(Y)\Rightarrow B$.
+W obu przypadkach główne formuły pozostają
+sąsiednie w odpowiedniej przesłance.
+
+Dla $(eL)$ mamy
+\[
+ \dfrac{X,Y\Rightarrow B}{X,e,Y\Rightarrow B}.
+\]
+Zaznaczone wystąpienie należy do $X$ albo $Y$.
+W pierwszym przypadku po zastosowaniu
+założenia indukcyjnego dostajemy
+$\mathcal R(X),Y\Rightarrow B$, po czym
+$(eL)$ daje $\mathcal R(X),e,Y\Rightarrow B$.
+W drugim dostajemy $X,\mathcal R(Y)\Rightarrow B$,
+po czym $(eL)$ daje $X,e,\mathcal R(Y)\Rightarrow B$.
+
+Dla $(\backslash L)$ mamy
+\[
+ \dfrac{X\Rightarrow U\qquad Y,V,Z\Rightarrow B}
+       {Y,X,U\backslash V,Z\Rightarrow B}.
+\]
+Zaznaczone wystąpienie należy do dokładnie
+jednego z bloków $X,Y,Z$.
+Jeśli należy do $X$, stosujemy założenie
+indukcyjne do pierwszej przesłanki,
+otrzymując $\mathcal R(X)\Rightarrow U$.
+Jeśli należy do $Y$, stosujemy je do drugiej
+przesłanki, otrzymując $\mathcal R(Y),V,Z\Rightarrow B$.
+Jeśli należy do $Z$, otrzymujemy
+$Y,V,\mathcal R(Z)\Rightarrow B$.
+W każdym przypadku zachowujemy
+niezmienioną przesłankę (to znaczy tę,
+w której nie było zaznaczonego wystąpienia)
+i odtwarzamy $(\backslash L)$.
+Kolejno wyniki mają postać
+\[
+\begin{aligned}
+ Y,\mathcal R(X),U\backslash V,Z&\Rightarrow B,\\
+ \mathcal R(Y),X,U\backslash V,Z&\Rightarrow B,\\
+ Y,X,U\backslash V,\mathcal R(Z)&\Rightarrow B.
+\end{aligned}
+\]
+Każdy z nich ma kontekst $\Delta,\Gamma,\Pi$
+dla rozważanego położenia wystąpienia.
+
+Dla $(/L)$ postać reguły to
+\[
+ \dfrac{X\Rightarrow U\qquad Y,V,Z\Rightarrow B}
+       {Y,V/U,X,Z\Rightarrow B}.
+\]
+Jeśli zaznaczone wystąpienie należy do $X$,
+założenie indukcyjne daje
+$\mathcal R(X)\Rightarrow U$.
+Jeśli należy do $Y$, daje
+$\mathcal R(Y),V,Z\Rightarrow B$,
+a jeśli do $Z$, daje
+$Y,V,\mathcal R(Z)\Rightarrow B$.
+Po zachowaniu niezmienionej przesłanki
+i zastosowaniu $(/L)$ otrzymujemy odpowiednio
+\[
+\begin{aligned}
+ Y,V/U,\mathcal R(X),Z&\Rightarrow B,\\
+ \mathcal R(Y),V/U,X,Z&\Rightarrow B,\\
+ Y,V/U,X,\mathcal R(Z)&\Rightarrow B.
+\end{aligned}
+\]
+Są to dokładnie żądane wyniki w trzech przypadkach.
+
+We wszystkich przypadkach punktu 3 zaznaczone
+wystąpienie ma dokładnie jednego poprzednika
+w jednej przesłance. Wysokość tej przesłanki
+jest mniejsza od $h(D_2)$, przy niezmienionym
+$c(A)$ i $D_1$. To uzasadnia każde użycie
+założenia indukcyjnego. Ponieważ reguły
+dopuszczają puste konteksty, zastąpienie
+przez $\Gamma=\varepsilon$ również jest
+legalne i nie wymaga dodatkowej reguły.
+
+\medskip
+\noindent\textbf{4. Oba wystąpienia formuły cięcia są główne.}
+Pozostała sytuacja, w której ostatnia reguła
+$D_1$ tworzy $A$ po prawej stronie,
+a ostatnia reguła $D_2$ tworzy zaznaczone
+$A$ po lewej. Są cztery możliwości,
+odpowiadające trzem spójnikom i stałej.
+
+Jeżeli $A=U\cdot V$, to dane dowody kończą się
+\[
+\begin{gathered}
+ \dfrac{X\Rightarrow U\qquad Y\Rightarrow V}
+       {X,Y\Rightarrow U\cdot V}\ (\cdot R),\\[1ex]
+ \dfrac{\Delta,U,V,\Pi\Rightarrow B}
+       {\Delta,U\cdot V,\Pi\Rightarrow B}\ (\cdot L).
+\end{gathered}
+W szczególności $\Gamma=(X,Y)$.
+Stosujemy założenie indukcyjne do
+$X\Rightarrow U$ oraz
+$\Delta,U,V,\Pi\Rightarrow B$, z formułą
+cięcia $U$. Otrzymujemy bez cięcia
+$\Delta,X,V,\Pi\Rightarrow B$.
+Następnie stosujemy założenie indukcyjne
+do $Y\Rightarrow V$ oraz otrzymanego dowodu,
+tym razem z formułą cięcia $V$.
+Dostajemy $\Delta,X,Y,\Pi\Rightarrow B$.
+Oba zastosowania są uzasadnione, ponieważ
+$c(U),c(V)<c(U\cdot V)$, niezależnie od
+wysokości dowodu po pierwszej operacji.
+
+Jeżeli $A=U\backslash V$, to dowody kończą się
+\[
+\begin{gathered}
+ \dfrac{U,\Gamma\Rightarrow V}
+       {\Gamma\Rightarrow U\backslash V}\ (\backslash R),\\[1ex]
+ \dfrac{X\Rightarrow U\qquad Y,V,Z\Rightarrow B}
+       {Y,X,U\backslash V,Z\Rightarrow B}\
+       (\backslash L).
+\end{gathered}
+Tutaj $\Delta=(Y,X)$ i $\Pi=Z$.
+Stosując założenie indukcyjne do
+$X\Rightarrow U$ i $U,\Gamma\Rightarrow V$
+z formułą cięcia $U$, otrzymujemy bez cięcia
+$X,\Gamma\Rightarrow V$.
+Następnie stosujemy je do tego dowodu
+i $Y,V,Z\Rightarrow B$ z formułą cięcia $V$.
+Uzyskujemy $Y,X,\Gamma,Z\Rightarrow B$,
+czyli dokładnie $\Delta,\Gamma,\Pi\Rightarrow B$.
+Obie formuły cięcia mają mniejszą złożoność
+niż $U\backslash V$.
+
+Jeżeli $A=V/U$, to dowody kończą się
+\[
+\begin{gathered}
+ \dfrac{\Gamma,U\Rightarrow V}
+       {\Gamma\Rightarrow V/U}\ (/R),\\[1ex]
+ \dfrac{X\Rightarrow U\qquad Y,V,Z\Rightarrow B}
+       {Y,V/U,X,Z\Rightarrow B}\ (/L).
+\end{gathered}
+Tutaj $\Delta=Y$ i $\Pi=(X,Z)$.
+Najpierw założenie indukcyjne dla
+$X\Rightarrow U$ i $\Gamma,U\Rightarrow V$
+z formułą cięcia $U$ daje
+$\Gamma,X\Rightarrow V$ bez cięcia.
+Następnie założenie indukcyjne dla
+tego dowodu i $Y,V,Z\Rightarrow B$,
+z formułą cięcia $V$, daje
+$Y,\Gamma,X,Z\Rightarrow B$.
+Kolejność kontekstów jest zachowana,
+a złożoności obu nowych formuł cięcia
+są mniejsze od $c(V/U)$.
+
+Jeżeli $A=e$, to ostatnią regułą $D_1$
+jest aksjomat $(eR)$, więc $\Gamma=\varepsilon$.
+Ostatnia reguła $D_2$ ma postać
+\[
+ \dfrac{\Delta,\Pi\Rightarrow B}
+       {\Delta,e,\Pi\Rightarrow B}\ (eL).
+\]
+Wystarczy wziąć dowód jej przesłanki,
+który jest bez cięcia i ma dokładnie
+żądany sekwent końcowy.
+
+Jeżeli $A$ jest zmienną, nie ma reguły
+logicznej wprowadzającej ją jako formułę
+główną. Przypadek ten musiał więc zostać
+objęty punktem 1, 2 lub 3.
+Lista przypadków jest wyczerpująca:
+dowody nie zawierają cięcia ani dodatkowych
+reguł strukturalnych, a wszystkie aksjomaty
+i reguły z Definicji~\ref{def:ncl-substructural-lambek}
+zostały rozpatrzone. To kończy indukcję.
+\end{proof}
+
+\subsection{Twierdzenie o eliminacji cięcia}
+
+\begin{twierdzenie}[Eliminacja cięcia w $\mathrm L_e$]
+\label{thm:ncl-substructural-cut-elimination}
+Dla każdego sekwentu $\Gamma\Rightarrow B$
+zachodzi
+\[
+ \vdash_{\mathrm L_e}\Gamma\Rightarrow B
+ \iff \vdash_0\Gamma\Rightarrow B.
+\]
+\end{twierdzenie}
+\begin{proof}
+Kierunek od prawej do lewej wynika
+z definicji, ponieważ wszystkie reguły
+dowodu bez cięcia należą do $\mathrm L_e$.
+Dla kierunku odwrotnego przeprowadzamy
+indukcję względem wysokości dowodu
+w $\mathrm L_e$.
+Jeżeli wysokość jest równa zero,
+dowód jest aksjomatem i nie zawiera cięcia.
+Niech wysokość będzie dodatnia.
+Każdy dowód przesłanki ostatniej reguły
+ma mniejszą wysokość, więc na mocy
+założenia indukcyjnego można go zastąpić
+dowodem bez cięcia o tym samym sekwencie
+końcowym.
+Jeżeli ostatnia reguła nie jest cięciem,
+stosujemy ją do uzyskanych dowodów;
+wynik również nie zawiera cięcia.
+Jeżeli ostatnia reguła jest cięciem,
+mamy dwa dowody bez cięcia jej przesłanek.
+Lemat~\ref{lem:ncl-substructural-cut-admissibility}
+daje wtedy dowód bez cięcia jej wniosku.
+Oba przypadki dają dowód bez cięcia
+wyjściowego sekwentu, co kończy indukcję.
+\end{proof}
+
+\begin{wniosek}[Pełność rachunku bez cięcia]
+\label{cor:ncl-substructural-cut-free-completeness}
+Sekwent ma dowód bez cięcia w $\mathrm L_e$
+wtedy i tylko wtedy, gdy jest ważny
+we wszystkich uporządkowanych monoidach
+residuowanych.
+\end{wniosek}
+\begin{proof}
+Twierdzenie~\ref{thm:ncl-substructural-lambek-completeness}
+dla $S=\varnothing$ daje równoważność
+ważności i dowodliwości z cięciem.
+Twierdzenie~\ref{thm:ncl-substructural-cut-elimination}
+daje równoważność tej ostatniej z istnieniem
+dowodu bez cięcia. Złożenie obu równoważności
+daje tezę.
+\end{proof}
+
+Eliminacja cięcia będzie podstawą analitycznego
+przeszukiwania dowodów. Nie oznacza ona,
+że transformacja zachowuje wysokość lub
+rozmiar wyjściowego dowodu: indukcja dla
+głównych wystąpień korzysta ze spadku
+złożoności formuły, nawet gdy wysokość
+nowego dowodu jest większa.
