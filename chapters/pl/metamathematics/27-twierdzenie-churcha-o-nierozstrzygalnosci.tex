@@ -71,7 +71,7 @@ Wraz z Twierdzeniem~\ref{thm:mmt-fol-val-ce} daje to zupełność. Nierozstrzyga
 \end{proof}
 
 \begin{uwaga}[Rola arytmetyki Robinsona]
-W dowodzie nie korzystamy z twierdzeń Gödla o niezupełności ani z niesprzeczności PA jako osobnego założenia. Istotna jest skończona aksjomatyzacja $Q$, prawdziwość jej aksjomatów w $\mathfrak N$ oraz $\Sigma_1$-zupełność $Q$. Gdyby teoria miała nieskończenie wiele aksjomatów, nie można byłoby po prostu zastąpić ich jedną skończoną koniunkcją. Prawdziwość w modelu standardowym nie oznacza również logicznej prawdziwości samej formuły $\alpha(\overline n)$; konieczny jest poprzednik $\theta_Q$.
+W dowodzie nie korzystamy z twierdzeń Gödla o niezupełności ani z niesprzeczności PA jako osobnego założenia. Istotna jest skończona aksjomatyzacja $Q$, prawdziwość jej aksjomatów w $\mathfrak N$ oraz $\Sigma_1$-zupełność $Q$. Gdyby teoria miała nieskończenie wiele aksjomatów, nie można byłoby po prostu zastąpić ich jedną skończoną koniunkcją. Prawdziwość w modelu standardowym nie oznacza również logicznej prawdziwości samej formuły $\alpha(\overline n)$; poprzednik $\theta_Q$ zapewnia poprawność redukcji we wszystkich strukturach.
 \end{uwaga}
 
 \begin{przyklad}[Przypadek zatrzymania i rozbieżności]
@@ -98,6 +98,21 @@ Z poprawności i pełności dla zbiorów zdań (Twierdzenie~\ref{thm:henkin-comp
 Zbiór twierdzeń $Q$ jest zatem rekurencyjnie przeliczalny. Dla dowolnego zbioru rekurencyjnie przeliczalnego $A$ używamy formuły $\alpha$ z dowodu twierdzenia Churcha. Jeśli $n\in A$, to $Q\vdash\alpha(\overline n)$ z $\Sigma_1$-zupełności. Jeśli $n\notin A$, to $\mathfrak N\models Q$ i $\mathfrak N\not\models\alpha(\overline n)$, więc z poprawności $Q\nvdash\alpha(\overline n)$. Funkcja przypisująca kod $\alpha(\overline n)$ jest redukcją do zbioru twierdzeń $Q$.
 \end{proof}
 
+\begin{wniosek}[Skończone zbiory przesłanek i formuły otwarte]\label{cor:mmt-church-finite-entailment}
+W języku $\mathcal L_{\mathrm{ar}}$ problem rozstrzygania, czy skończony zbiór formuł $\Gamma$ semantycznie pociąga formułę $\varphi$, jest $\Sigma^0_1$-zupełny względem redukcji wiele do jednego. To samo zachodzi dla problemu $\Gamma\vdash_{\mathrm{ND}}\varphi$.
+\end{wniosek}
+\begin{proof}
+Dla poprawnie zakodowanego skończonego zbioru $\Gamma=\{\gamma_1,\ldots,\gamma_m\}$ i formuły $\varphi$ budujemy zdanie
+\[
+ \tau=\forall x_1\cdots\forall x_k
+ ((\gamma_1\land\cdots\land\gamma_m)\to\varphi),
+\]
+gdzie $x_1,\ldots,x_k$ to wszystkie wolne zmienne implikacji. Dla $m=0$ bierzemy uniwersalne domknięcie samej $\varphi$, a dla $k=0$ nie dodajemy kwantyfikatorów. Zmienne związane przemianowujemy w razie potrzeby, aby uniknąć przechwytywania. Dla każdej struktury i wartościowania implikacja jest prawdziwa dokładnie wtedy, gdy prawdziwość wszystkich przesłanek pociąga prawdziwość konkluzji; uniwersalne domknięcie wymaga tego dla wszystkich wartościowań. Stąd $\Gamma\models\varphi$ wtedy i tylko wtedy, gdy $\models\tau$. Konstrukcja jest efektywna. Na niepoprawnych kodach par zwracamy kod zdania $\exists x\,(x\ne x)$, które nie jest logicznie prawdziwe. To jest redukcja do $\operatorname{VAL}_{\mathcal L_{\mathrm{ar}}}$, więc rozważany problem należy do $\Sigma^0_1$. W drugą stronę redukujemy prawdziwość logiczną zdań do wynikania przez $\sigma\mapsto(\varnothing,\sigma)$; dla niepoprawnych kodów zdań wybieramy ustaloną parę z fałszywą konkluzją i pustymi przesłankami. Twierdzenie~\ref{thm:mmt-church-undecidability} daje zupełność. Twierdzenie Gödla o pełności (Twierdzenie~\ref{thm:godel-completeness}) utożsamia oba problemy na poprawnych kodach par, a niepoprawne kody odrzucamy w obu przypadkach.
+\end{proof}
+\begin{uwaga}
+Nie należy utożsamiać tego problemu z pytaniem o dowodliwość w dowolnej zadanej nieskończonej teorii. Dla ustalonej efektywnie aksjomatyzowalnej teorii dowody można wyliczać, ale nie zawsze da się zredukować jej wynikanie do jednej implikacji z koniunkcją wszystkich aksjomatów.
+\end{uwaga}
+
 \section{Usuwanie symboli funkcyjnych}
 Nierozstrzygalność nie wynika z obecności symboli funkcyjnych jako takich. Pokażemy, że wystarcza ustalona skończona sygnatura relacyjna.
 
@@ -105,7 +120,7 @@ Nierozstrzygalność nie wynika z obecności symboli funkcyjnych jako takich. Po
 Istnieje skończona sygnatura zawierająca jedynie symbole relacyjne i równość, w której problem logicznej prawdziwości jest $\Sigma^0_1$-zupełny.
 \end{twierdzenie}
 \begin{proof}
-Zastępujemy każdy $k$-argumentowy symbol funkcyjny $f$ języka $\mathcal L_{\mathrm{ar}}$ przez $(k+1)$-argumentowy symbol relacyjny $G_f$. Stałą traktujemy jako funkcję zeroargumentową. Zachowujemy dotychczasowe symbole relacyjne i równość. Niech $\eta$ będzie koniunkcją zdań
+Zastępujemy każdy $k$-argumentowy symbol funkcyjny $f$ języka $\mathcal L_{\mathrm{ar}}$ przez $(k+1)$-argumentowy symbol relacyjny $G_f$. Stałą traktujemy jako funkcję zeroargumentową. Zachowujemy dotychczasowe symbole relacyjne i równość. W przypadku $\mathcal L_{\mathrm{ar}}=\{0,S,+,\cdot,<\}$ otrzymujemy więc sygnaturę z jednym nowym symbolem jednoargumentowym $G_0$, jednym dwuargumentowym $G_S$, dwoma trójargumentowymi $G_+,G_{\cdot}$ oraz dwuargumentowym symbolem $<$. Wszystkie symbole wykresów są świeże i różne. Niech $\eta$ będzie koniunkcją zdań
 \[
  \forall \vec x\,\exists y\,G_f(\vec x,y),\qquad
  \forall\vec x\,\forall y\,\forall z\,
@@ -135,9 +150,18 @@ Jeżeli $\models\sigma$, to każda struktura relacyjna spełniająca $\eta$ spe�
 Jest to efektywna redukcja logicznej prawdziwości dla $\mathcal L_{\mathrm{ar}}$ do logicznej prawdziwości dla ustalonej sygnatury relacyjnej. Dla niepoprawnych kodów wejściowych możemy zwracać kod ustalonego zdania fałszywego w każdej niepustej strukturze, np. $\exists x\,(x\ne x)$. Twierdzenia~\ref{thm:mmt-church-undecidability} i~\ref{thm:mmt-fol-val-ce} dają żądaną zupełność.
 \end{proof}
 
+\begin{przyklad}[Przekład termu złożonego]
+W języku arytmetyki atom $S(0)=x$ ma przekład
+\[
+ \exists u\,\exists v\,
+ (G_0(u)\land G_S(u,v)\land v=x).
+\]
+Przy aksjomatach $\eta$ istnieje dokładnie jeden $u$ spełniający $G_0$ i dokładnie jeden $v$ spełniający $G_S(u,v)$. Dlatego przekład jest prawdziwy przy danym wartościowaniu dokładnie wtedy, gdy wartość $x$ jest następnikiem interpretacji stałej $0$. Bez $\eta$ ta równoważność nie musi zachodzić, ponieważ relacje wykresów mogą nie wyznaczać funkcji.
+\end{przyklad}
+
 \section{Pełność, niezupełność i nierozstrzygalność}
 \begin{uwaga}[Rozróżnienie trzech twierdzeń]\label{rem:mmt-church-vs-godel}
-Twierdzenie Gödla o pełności logiki pierwszego rzędu mówi, że $\Gamma\models\sigma$ wtedy i tylko wtedy, gdy $\Gamma\vdash\sigma$ (Twierdzenie~\ref{thm:godel-completeness} w teorii modeli). Twierdzenie Churcha mówi, że nie istnieje algorytm rozstrzygający tę relację nawet przy pustym zbiorze założeń i ustalonej odpowiednio bogatej sygnaturze. Pierwsze twierdzenie Gödla o niezupełności i wzmocnienie Rossera (rozdział~\ref{ch:first-incompleteness}) dotyczą natomiast braku syntaktycznej zupełności niesprzecznych efektywnie aksjomatyzowalnych rozszerzeń arytmetyki Robinsona. Drugie twierdzenie o niezupełności dotyczy formalnej dowodliwości własnej niesprzeczności przy odpowiednich założeniach. Nie ma sprzeczności między tymi wynikami: dotyczą różnych własności.
+Twierdzenie Gödla o pełności logiki pierwszego rzędu mówi, że $\Gamma\models\sigma$ wtedy i tylko wtedy, gdy $\Gamma\vdash\sigma$ (Twierdzenie~\ref{thm:godel-completeness} w teorii modeli). Twierdzenie Churcha mówi, że nie istnieje algorytm rozstrzygający tę relację nawet przy pustym zbiorze założeń i ustalonej odpowiednio bogatej sygnaturze. Pierwsze twierdzenie Gödla o niezupełności i wzmocnienie Rossera (rozdział~\ref{ch:first-incompleteness}) dotyczą natomiast braku syntaktycznej zupełności niesprzecznych efektywnie aksjomatyzowalnych rozszerzeń arytmetyki Robinsona. Drugie twierdzenie o niezupełności (Twierdzenie~\ref{thm:godel-second}) dotyczy niedowodliwości własnej formalnej niesprzeczności w niesprzecznej teorii spełniającej odpowiednie założenia. Nie ma sprzeczności między tymi wynikami: dotyczą różnych własności.
 \end{uwaga}
 \begin{przyklad}[Dlaczego poszukiwanie kontrmodeli nie wystarcza]
 Zdanie w języku z funkcją jednoargumentową $f$ i stałą $c$
