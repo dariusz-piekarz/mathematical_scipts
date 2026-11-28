@@ -31,7 +31,7 @@ Tutaj $\chi_{\{u:\neg T(e,x,u)\}}(t)=0$ wtedy i tylko wtedy, gdy $T(e,x,t)$ zach
 \begin{proof}
 Niech $T(e,x,t)$ oznacza, że $e$ jest poprawnym kodem programu, a $t$ kodem skończonego śladu jego zakończonego obliczenia na wejściu $x$. Ślad zawiera konfigurację początkową, każdą kolejną konfigurację i konfigurację końcową z instrukcją $\operatorname{Halt}$. Wymagamy także poprawności wszystkich kodów. Na mocy dowodu Lematu~\ref{res:6:3} testy te są p.r.: sprawdzamy skończoną listę instrukcji, konfigurację początkową i każdą parę sąsiednich konfiguracji przez ograniczony iloczyn testów jednostkowych. Niepoprawny kod programu nie ma żadnego zaakceptowanego śladu, zgodnie z konwencją numeracji.
 
-Funkcja $V$ odczytuje z ostatniej konfiguracji rejestr $r_0$; dla niepoprawnego kodu śladu przyjmuje wartość $0$. Jest p.r. dzięki efektywnemu kodowaniu ciągów i ograniczonym operacjom z Lematu~\ref{res:6:3}. Determinizm programu zapewnia, że wszystkie zakończone ślady dla ustalonego $e,x$ dają ten sam wynik, nawet jeśli dopuszczamy powtórzenie końcowej konfiguracji. Jeżeli obliczenie się kończy, ma skończony ślad o pewnym kodzie; minimalizacja znajduje najmniejszy kod spełniający $T$. Jeżeli się nie kończy, nie ma takiego kodu i minimalizacja pozostaje nieokreślona. To daje oba stwierdzenia oraz wzór.
+Funkcja $V$ nie otrzymuje kodu programu ani wejścia. Odczytuje ostatni element niepustej zakodowanej listy konfiguracji, następnie listę rejestrów tej konfiguracji i jej pierwszy element $r_0$. Jeżeli któryś z tych odczytów nie jest możliwy (niepoprawny kod listy, lista pusta lub brak rejestru), zwraca $0$. Sprawdza więc jedynie poprawność składni potrzebnych danych, a nie poprawność przejść danego programu. Wszystkie odczyty oraz warunki są p.r. na mocy kodowania ciągów i ograniczonych operacji z Lematu~\ref{res:6:3}; w szczególności $V$ jest totalna, niezależnie od tego, czy $T(e,x,t)$ zachodzi. Determinizm programu zapewnia, że wszystkie zakończone ślady dla ustalonego $e,x$ dają ten sam wynik, nawet jeśli dopuszczamy powtórzenie końcowej konfiguracji. Jeżeli obliczenie się kończy, ma skończony ślad o pewnym kodzie; minimalizacja znajduje najmniejszy kod spełniający $T$. Jeżeli się nie kończy, nie ma takiego kodu i minimalizacja pozostaje nieokreślona. To daje oba stwierdzenia oraz wzór.
 \end{proof}
 \begin{wniosek}[Uniwersalna funkcja częściowo rekurencyjna]\label{cor:mmt-kleene-universal}
 Funkcja $U(e,x)\simeq\varphi_e(x)$ jest częściowo rekurencyjna. Jej dziedzina, kodowana bijekcją $\pi$, jest rekurencyjnie przeliczalna.
@@ -40,7 +40,12 @@ Funkcja $U(e,x)\simeq\varphi_e(x)$ jest częściowo rekurencyjna. Jej dziedzina,
 Pierwsza teza wynika z postaci normalnej jako złożenie minimalizacji całkowitego testu p.r. z funkcją $V$. Drugą otrzymujemy, dekodując parę i stosując definicję zbioru rekurencyjnie przeliczalnego (Definicja~\ref{res:5:5}).
 \end{proof}
 \begin{uwaga}
-Zmienna $t$ jest kodem całego śladu, niekoniecznie czasem wykonania. Istnienie świadectwa zatrzymania nie implikuje istnienia obliczalnego ograniczenia na najmniejsze świadectwo. Gdyby takie ograniczenie istniało dla wszystkich zatrzymujących się par $(e,x)$, ograniczone przeszukiwanie rozstrzygałoby problem $H$ z Definicji~\ref{def:mmt-halting-sets}, sprzecznie z Twierdzeniem~\ref{thm:mmt-halting-complete}.
+Zmienna $t$ jest kodem całego śladu, niekoniecznie czasem wykonania. Z postaci normalnej otrzymujemy również opis wykresu funkcji:
+\[
+ \varphi_e(x)\downarrow=y
+ \iff \exists t\,\bigl(T(e,x,t)\land V(t)=y\bigr).
+\]
+Implikacja w prawo korzysta z istnienia śladu zakończonego obliczenia, a implikacja odwrotna z determinizmu i poprawności śladu. Relacja pod kwantyfikatorem jest p.r. W dalszej teorii hierarchii arytmetycznej ważna będzie właśnie ta postać egzystencjalna. Istnienie świadectwa zatrzymania nie implikuje istnienia obliczalnego ograniczenia na najmniejsze świadectwo. Gdyby istniała całkowita funkcja obliczalna $b(e,x)$ ograniczająca z góry najmniejszy kod śladu dla każdej zatrzymującej się pary $(e,x)$, obliczenie $b(e,x)$ i sprawdzenie $T(e,x,t)$ dla wszystkich $t\leq b(e,x)$ rozstrzygałoby problem $H$ z Definicji~\ref{def:mmt-halting-sets}, sprzecznie z Twierdzeniem~\ref{thm:mmt-halting-complete}.
 \end{uwaga}
 
 \section{Twierdzenie o parametryzacji}
@@ -65,7 +70,7 @@ Ustalamy $m,n$. Z kodu $e$ oraz liczb $a_1,\ldots,a_m$ budujemy kod jednoargumen
 \end{enumerate}
 Kroki pierwsze i drugie są całkowite. Krok trzeci kończy się z wartością dokładnie wtedy, gdy program $e$ kończy się na $w$; zatem otrzymujemy wymaganą równość częściową, także dla niepoprawnych kodów $e$.
 
-Uzasadnijmy pierwotną rekurencyjność kompilatora, a nie tylko obliczalność jego wyniku. Kody instrukcji i skończonych list zapisujemy zgodnie z Definicjami~\ref{res:6:1} i~\ref{res:6:2}; odczyt i budowanie takich list jest p.r. (dowód Lematu~\ref{res:6:3}). Dla ustalonych $m,n$ program dekodujący i program dla $U$ są stałymi blokami instrukcji, z ustaloną liczbą rejestrów. Rejestry dla zmiennych i dla danych roboczych można raz na zawsze rozdzielić. Stałą $a$ wpisujemy do początkowo zerowego rejestru przez listę $a$ instrukcji $\operatorname{Inc}$; dla $a=0$ lista jest pusta. Kod listy powstaje przez rekursję prostą po $a$, dołączając kolejne instrukcje. Tak samo wprowadzamy $e$. Długości bloków są więc p.r., a adresy skoków otrzymujemy przez dodawanie odpowiednich przesunięć; bloki o długości zero pomijamy, kierując skok do następnego bloku. Przenumerowanie rejestrów i odczyt instrukcji są operacjami p.r.; złączenie bloków uzyskujemy przez rekursję prostą po długości listy, z przekodowaniem adresów i zastąpieniem końców bloków przejściami do następnych. Ostatni blok zachowuje instrukcję zatrzymania. Wszystkie te działania wykonuje się na kodach, bez uruchamiania symulowanego programu. Są złożeniami funkcji p.r., więc wynikowy kod $s^m_n(e,\vec a)$ jest funkcją p.r.
+Uzasadnijmy pierwotną rekurencyjność kompilatora, a nie tylko obliczalność jego wyniku. Kody instrukcji i skończonych list zapisujemy zgodnie z Definicjami~\ref{res:6:1} i~\ref{res:6:2}; odczyt i budowanie takich list jest p.r. (dowód Lematu~\ref{res:6:3}). Dla ustalonych $m,n$ program dekodujący i program dla $U$ są stałymi blokami instrukcji, z ustaloną liczbą rejestrów. Rejestry dla zmiennych i dla danych roboczych można raz na zawsze rozdzielić. Stałą $a$ wpisujemy do początkowo zerowego rejestru przez listę $a$ instrukcji $\operatorname{Inc}$; dla $a=0$ lista jest pusta. Kod listy powstaje przez rekursję prostą po $a$, dołączając kolejne instrukcje. Tak samo wprowadzamy $e$. Długości bloków są więc p.r., a adresy skoków otrzymujemy przez dodawanie odpowiednich przesunięć; bloki o długości zero pomijamy, kierując skok do następnego bloku. Aby przejść bezwarunkowo do instrukcji $j$, rezerwujemy osobny rejestr $r_b$, początkowo zerowy i nigdy niezwiększany, oraz używamy $\operatorname{Dec}(b,j,j)$. Wywołania bloków mają ustalone interfejsy: argumenty przenosimy lub kopiujemy do ich rejestrów wejściowych, pozostałe rejestry danego bloku pozostają zerowe, a wynik kopiujemy z przenumerowanego rejestru wyjściowego. Kopiowanie i zerowanie realizujemy przez ustalone pętle z dowodu Lematu~\ref{res:6:3}. Dla bloku niekońcowego każdą instrukcję $\operatorname{Halt}$ zastępujemy bezwarunkowym skokiem do bloku obsługującego wynik; ostatni blok, po przekazaniu wyniku do fizycznego $r_0$, kończy się właściwą instrukcją $\operatorname{Halt}$. Przenumerowanie rejestrów i odczyt instrukcji są operacjami p.r. Złączenie bloków uzyskujemy przez rekursję prostą po długości listy, z przekodowaniem adresów. Przykładowo, dołączenie kodu $c$ jako $(\ell+1)$-szego elementu listy o kodzie $u$ i długości $\ell$ daje kod $u p_{\ell+1}^{c+1}$ (Definicja~\ref{res:6:1}), a wszystkie działania w tym wzorze są p.r. na mocy Lematu~\ref{res:5:8}. Wszystkie te działania wykonuje się na kodach, bez uruchamiania symulowanego programu. Są złożeniami funkcji p.r., więc wynikowy kod $s^m_n(e,\vec a)$ jest funkcją p.r.
 \end{proof}
 \begin{przyklad}[Specjalizacja programu dodawania]
 Niech $e$ będzie indeksem funkcji $\varphi_e^{(2)}(a,x)=a+x$. Dla każdego $a$ indeks $s^1_1(e,a)$ opisuje program dodający ustaloną liczbę $a$. Na przykład dla $a=7$ i $x=4$ twierdzenie daje $\varphi_{s^1_1(e,7)}(4)=11$. Nie oznacza to, że $s^1_1(e,7)$ jest liczbą $11$ ani że potrafimy rozpoznać wszystkie programy dodające $7$: jest kodem jednego z nich.
@@ -134,9 +139,25 @@ Niech $S(d,z,a)=s^2_1(d,z,a)$. Funkcja
 jest częściowo rekurencyjna, ponieważ $S$ jest całkowita i p.r. Wybierzmy indeks $d$ funkcji $L$ w numeracji trójargumentowej. Definiujemy $q(a)=S(d,d,a)$; jest to funkcja p.r., bo $d$ jest ustaloną stałą. Stosując twierdzenie s-m-n, dostajemy
 \[
  \varphi_{q(a)}(x)\simeq L(d,a,x)
- \simeq G(a,S(d,d,a),x)=G(a,q(a),x),
+ \simeq G(a,S(d,d,a),x)\simeq G(a,q(a),x),
 \]
 gdzie ostatni zapis rozumiemy jako identyczność wyrażeń częściowych. To kończy dowód.
+\end{proof}
+
+\begin{wniosek}[Jednostajna konstrukcja punktów stałych]\label{cor:mmt-kleene-uniform}
+Istnieje funkcja p.r. $q:\N\to\N$ taka, że jeśli $\varphi_a$ jest całkowita, to
+\[
+ \varphi_{q(a)}=\varphi_{\varphi_a(q(a))}.
+\]
+\end{wniosek}
+\begin{proof}
+W Twierdzeniu~\ref{thm:mmt-kleene-parametric} wybieramy
+$G(a,e,x)\simeq U(U(a,e),x)$. Jest to funkcja częściowo rekurencyjna jako złożenie uniwersalnej funkcji $U$ (Wniosek~\ref{cor:mmt-kleene-universal}). Otrzymujemy jedną funkcję p.r. $q$, niezależną od wybranego indeksu $a$. Jeżeli $\varphi_a$ jest całkowita, to $U(a,q(a))$ istnieje i jest równa $\varphi_a(q(a))$, a więc dla każdego $x$ mamy
+\[
+ \varphi_{q(a)}(x)\simeq U(\varphi_a(q(a)),x)
+ \simeq \varphi_{\varphi_a(q(a))}(x).
+\]
+Nie trzeba rozstrzygać całkowitości $\varphi_a$, aby obliczyć $q(a)$. Jeżeli $\varphi_a(q(a))$ nie istnieje, otrzymane równanie częściowe oznacza, że $\varphi_{q(a)}$ ma pustą dziedzinę.
 \end{proof}
 
 \section{Zastosowania i ograniczenia}
