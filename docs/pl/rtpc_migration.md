@@ -30,3 +30,7 @@ Wydzielono część Riemann–Stieltjes, Lebesgue–Stieltjes, Kurzweil–Stielt
 ## Iteracja 5 — podstawienie LS i całki Stieltjesa wektorowe
 
 Dodano zmianę parametryzacji LS dla rosnącego homeomorfizmu, zgodność miar wahania, podstawienie przez ciągłą ściśle rosnącą funkcję całkującą i kontrprzykład skokowy. Nowy rozdział po AF15B: sumy RS/KS w przestrzeni Banacha, istnienie dla ciągłej funkcji podcałkowej i BV, zgodność Bochner–KS, całkowanie skalarne względem miary wektorowej o skończonej wariacji, konstrukcja miary wektorowej Stieltjesa i równość jej wariacji z miarą wahania, zgodność KS z całką miarową. Całki słabe odróżniono od granic sum w normie. Nie wykonano kompilacji, CI ani pełnego audytu. Miary o nieskończonej wariacji nie są objęte tym rozszerzeniem.
+
+## Iteracja 6 — wielowymiarowa KH i Mawhin
+
+Dodano osobną część: KH na prostopadłościanach, Cousin, kryterium Cauchy'ego, liniowość, zgodność z Lebesgue'em z dowodem dla L1. Drugi rozdział: regularność boków, M_alpha i M w konwencji Kurzweila–Jarníka (1992), regularny Cousin, zgodność z KH, pełny dowód wzoru Gaussa dla wszędzie różniczkowalnego pola na otoczeniu prostopadłościanu. Wskazano niepełną własność sklejania M i literaturę. Pfeffer na BV, modyfikacje addytywne i dalsze twierdzenia pozostają otwarte. Brak kompilacji, CI i pełnego audytu.
