@@ -119,11 +119,11 @@ P0 w wątku AM ma ścisłą kolejność AM II → AM I → RTPC. FSG i inne rozp
 - **Audyt:** 7 aktywnych rozdziałów; stan audytów na nowych ścieżkach nieustalony. [Dokument](../../docs/pl/plan_metamatematyki_i_teorii_obliczalnosci.md).
 - [Aktywny katalog rozdziałów](../../books/pl/metamathematics.tex).
 
-### NL — Logika niestandardowa (3)
+### NL — Logika niestandardowa (7 aktywnych; 11 planowanych)
 
-- **Rdzeń:** Logiki rozmyte, wielowartościowe, intuicjonistyczne oraz inne alternatywne systemy.
-- **Plan / granice:** Uzupełnić modalne i Kripkego, parakonsystentne, liniowe i sub-strukturalne, temporalne, logiki wyższych rzędów w odpowiednim zakresie; porównać semantykę i systemy dowodzenia. CAT semantyka kategorialna, LTM klasyka, MOD model teoria.
-- **Audyt:** 3 aktywne rozdziały; brak osobnego zweryfikowanego rejestru audytów w tej inwentaryzacji. [Dokument](../../docs/pl/plan_logiki_niestandardowej.md).
+- **Rdzeń:** Logiki rozmyte, wielowartościowe, intuicjonistyczne, modalne i semantyka Kripkego.
+- **Plan / granice (zatwierdzone 2026-11-28):** NCL-07 parakonsystentne i relewantne; NCL-08 substrukturalne i algebry residuowane; NCL-09 liniowa i semantyka kategorialna; NCL-10 temporalne; NCL-11 dynamiczna. Bez osobnych rozdziałów o deontycznych, epistemicznych, niemonotonicznych, kwantowych i probabilistycznych. Wyższe rzędy i logiki infinitarne uzgodnić z MOD, LTM, MM oraz teorią typów. CAT pozostaje właścicielem ogólnej teorii kategorii.
+- **Audyt:** NCL-06 odebrany na blobie `96f18e679642ace3773c47406886734e856fab3f`, CI 46191946666 PASS; NCL-07 rozpoczęty, nieaudytowany. Inne statusy zgodnie z lokalnymi raportami. [Plan i dowody audytu](../../docs/pl/plan_logiki_niestandardowej.md).
 - [Aktywny katalog rozdziałów](../../books/pl/nonclassical_logic.tex).
 
 ### ME — Miara i całka (32)

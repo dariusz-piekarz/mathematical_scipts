@@ -2,19 +2,29 @@
 
 NCL jest osobnym skryptem logik nieklasycznych, nie synonimem analizy niestandardowej. Klasyczna składnia, semantyka i pełność pozostają kanonicznie w MOD; podstawowe pojęcia zbiorowe i rachunek zdań w LST.
 
-## Kolejność robocza
-1. NCL-01: Logika rozmyta i zbiory rozmyte — dotychczasowy LST-40, audyty I–VIII zachowane, dokończyć reprezentacje Changa, Aglianò–Montagni i Jeneiego–Montagni oraz stabilizację. Możliwy późniejszy podział tego obszernego rozdziału.
-2. Logika intuicjonistyczna: BHK, rachunek, semantyka Kripkego, algebry Heytinga, poprawność i pełność, własność alternatywy, tłumaczenia negatywne.
-3. Logika modalna: K, T, D, B, S4, S5; ramy i modele Kripkego, korespondencja, filtracja, pełność; modalności epistemiczne i deontyczne jako dalsze rozwinięcie.
-4. Logiki wielowartościowe: Kleene, Łukasiewicz, Post, Belnap; macierze logiczne, wartości wyróżnione, relacje z logiką rozmytą bez dublowania NCL-01.
-5. Logiki parakonsystentne i relewantne: eksplozja, LP, FDE, konsekwencja i kontrmodele.
-6. Logiki substrukturalne: rachunki sekwentów, logika liniowa, brak kontrakcji lub osłabiania, residuacja; odsyłacze do teorii dowodu.
-7. Logiki temporalne i dynamiczne: LTL, CTL, PDL, semantyka ścieżek i programów; rozstrzygalność w odpowiednim zakresie.
-8. Logiki niemonotoniczne: logika domyślna, minimalizacja, modele stabilne.
-9. Logiki wyższego rzędu i infinitarne: granice z MOD i teorią mnogości, bez przenoszenia twierdzeń o dużych kardynałach bez analizy zależności.
-10. Rozszerzenia opcjonalne: logika kwantowa, logiki epistemiczne wieloagentowe, logiki probabilistyczne (odróżnić od stopni prawdy).
+## Zatwierdzony zakres końcowy (2026-11-28)
 
-Każdy blok: definicje, intuicje, semantyka, rachunki, poprawność i pełność w odpowiednim zakresie, przykłady, kontrprzykłady, odsyłacze, rysunki, testy, audyty do stabilizacji i audyt kontrolny. Priorytet użytkownika: elementarna LST przed dalszym rozwojem NCL.
+Priorytet: znaczenie matematyczne, teoria dowodu, algebra i zastosowania w informatyce teoretycznej, a nie encyklopedyczny katalog logik.
+
+| Rozdział | Zakres | Status |
+|---|---|---|
+| NCL-01 | Logika rozmyta i zbiory rozmyte | istnieje |
+| NCL-02 | Logiki wielowartościowe | istnieje |
+| NCL-03 | Logika intuicjonistyczna | istnieje |
+| NCL-04 | Algebry Heytinga | istnieje |
+| NCL-05 | Logika modalna | istnieje |
+| NCL-06 | Semantyka Kripkego i pełność logik modalnych | odebrany |
+| NCL-07 | Logiki parakonsystentne i relewantne | rozpoczęty |
+| NCL-08 | Logiki substrukturalne i algebry residuowane | plan |
+| NCL-09 | Logika liniowa i semantyka kategorialna | plan |
+| NCL-10 | Logiki temporalne (LTL, CTL, CTL*) | plan |
+| NCL-11 | Logika dynamiczna (PDL) | plan |
+
+NCL-07: 15–25 stron orientacyjnie; eksplozja, LP i FDE na podstawie NCL-02, implikacja, odzyskiwanie wnioskowań klasycznych, podstawy relewancji. NCL-08 i NCL-09: po 30–40 stron; rachunki sekwentów, reguły strukturalne, residuacja, eliminacja cięcia w określonym zakresie, powiązania z kategoriami monoidalnymi i teorią typów. NCL-10: 25–35 stron; NCL-11: 20–30 stron. Docelowo około 310–360 stron, orientacyjnie.
+
+Logiki wyższego rzędu i infinitarne: sprawdzić pokrycie przez MOD, LTM, MM i teorię typów, nie dublować. Nie planujemy odrębnych rozdziałów o logikach deontycznych, epistemicznych, niemonotonicznych, kwantowych ani probabilistycznych; ewentualne krótkie wzmianki tylko w uzasadnionych miejscach. Rozdziały 01–05 zachowują dotychczasowe statusy audytów, których ten wpis nie rozstrzyga.
+
+Każdy nowy rozdział: definicje, intuicje, semantyka, dowody, przykłady, kontrprzykłady, odsyłacze, audyty do stabilizacji i osobny odbiór kontrolny.
 
 ## NCL-06 — audyt stabilizacyjny, 2026-11-28
 
