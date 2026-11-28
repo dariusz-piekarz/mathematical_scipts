@@ -157,7 +157,11 @@ jobs:
                                   if n not in moved and not 16 <= n <= 22]
           assert [Path(p).name for p in book["chapters"]][:23] == expected_logic_names
           assert [Path(p).name for p in models["chapters"]][:9] == expected_model_names
-          assert [Path(p).name for p in meta["chapters"]] == expected_names[15:22]
+          # Preserve the historical MM core while allowing newly registered chapters.
+          assert [Path(p).name for p in meta["chapters"] if Path(p).name in expected_names[15:22]] == expected_names[15:22]
+          meta_text = Path(meta["entrypoint"]).read_text(encoding="utf-8")
+          assert re.findall(r"\\input\{\.\./\.\./([^}]+)\}", meta_text) == meta["chapters"], "MM catalog/entrypoint mismatch"
+          assert all(Path(p).is_file() for p in meta["chapters"]), "Missing MM chapter"
           sources = []
           for n, name in enumerate(expected_names, 1):
               owner = models if n in moved else meta if 16 <= n <= 22 else book
