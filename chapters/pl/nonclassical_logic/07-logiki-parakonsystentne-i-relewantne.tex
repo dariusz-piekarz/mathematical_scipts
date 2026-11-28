@@ -274,3 +274,273 @@ dokładnie $\mathsf T,\mathsf F$; ten sam
 argument daje analogiczne odzyskiwanie
 konsekwencji klasycznej w FDE.
 
+\section{Rachunek dowodowy FDE i LP}
+
+Ogólny rachunek dla skończonych macierzy
+z Definicji~\ref{def:ncl-matrix-sequent-calculus}
+oraz Twierdzenia~\ref{thm:ncl-sequent-sound-complete}
+stosuje się bezpośrednio do FDE i LP.
+Dzięki parowej reprezentacji wartości możemy
+jednak podać prostszy rachunek tablicowy:
+zamiast narzucać całe wartości logiczne,
+nakładamy warunki na pojedyncze współrzędne.
+
+\begin{definicja}[Ograniczenia współrzędnych]
+\label{def:ncl-paraconsistent-bit-tableau}
+Dla $i\in\{+,-\}$ i $\varepsilon\in\{0,1\}$
+zapis $i_\varepsilon A$ oznacza warunek
+$v(A)^i=\varepsilon$, gdzie $v(A)^+$ i
+$v(A)^-$ oznaczają pierwszą i drugą
+współrzędną wartości $v(A)$.
+Gałąź tablicy jest skończonym zbiorem
+takich warunków, interpretowanych łącznie.
+Dla skończonego zbioru przesłanek $\Gamma$
+i wniosku $B$ początkowa gałąź ma postać
+\[
+ G_{\Gamma,B}=\{+_1 A:A\in\Gamma\}
+                 \cup\{+_0 B\}.
+\]
+\end{definicja}
+
+Warunek $-_1 A$ oznacza obecność informacji
+przeciwko $A$, a nie brak informacji za $A$.
+W szczególności nie jest równoważny
+warunkowi $+_0 A$. Wartościowanie spełnia
+gałąź początkową dokładnie wtedy, gdy jest
+kontrmodelem konsekwencji $\Gamma\models B$:
+pierwsze współrzędne przesłanek wynoszą $1$,
+a pierwsza współrzędna wniosku wynosi $0$.
+
+\begin{definicja}[Reguły rozkładu i zamykania gałęzi]
+\label{def:ncl-paraconsistent-bit-rules}
+W każdym z poniższych wierszy usuwamy
+warunek w lewej kolumnie i zastępujemy
+go warunkami wskazanymi po prawej.
+Przecinek oznacza dopisanie obu warunków
+do jednej gałęzi, a pionowa kreska
+oznacza rozgałęzienie na dwie gałęzie,
+z których każda dziedziczy pozostałe
+warunki gałęzi wyjściowej.
+\[
+\begin{array}{c|l}
+ \text{warunek}&\text{zastąpienie}\\\hline
+ +_\varepsilon\neg A&-_\varepsilon A\\
+ -_\varepsilon\neg A&+_\varepsilon A\\\hline
+ +_1(A\wedge B)&+_1 A,\ +_1 B\\
+ +_0(A\wedge B)&+_0 A\mid+_0 B\\
+ -_1(A\wedge B)&-_1 A\mid-_1 B\\
+ -_0(A\wedge B)&-_0 A,\ -_0 B\\\hline
+ +_1(A\vee B)&+_1 A\mid+_1 B\\
+ +_0(A\vee B)&+_0 A,\ +_0 B\\
+ -_1(A\vee B)&-_1 A,\ -_1 B\\
+ -_0(A\vee B)&-_0 A\mid-_0 B
+\end{array}
+\]
+W obu rachunkach zamykamy gałąź, gdy
+dla pewnej formuły $A$ i współrzędnej $i$
+zawiera ona jednocześnie $i_0 A$ i $i_1 A$.
+W rachunku LP zamykamy ponadto gałąź
+zawierającą $+_0 A$ i $-_0 A$.
+Rachunek FDE nie ma tej dodatkowej reguły.
+Tablicę nazywamy zamkniętą, jeśli
+wszystkie jej końcowe gałęzie są zamknięte.
+\end{definicja}
+Warunki $+_1 A$ i $-_1 A$ nie zamykają
+gałęzi w żadnym z tych rachunków.
+Oznaczają wartość $\mathsf B$, która
+jest dopuszczalna zarówno w FDE, jak i LP.
+
+\begin{lemat}[Zachowanie spełnialności]
+\label{lem:ncl-paraconsistent-bit-rules}
+Dla każdego ustalonego wartościowania
+spełnienie gałęzi przed zastosowaniem
+reguły rozkładu jest równoważne
+spełnieniu co najmniej jednej uzyskanej
+gałęzi. Zamknięta gałąź nie ma wartościowania
+w odpowiedniej macierzy.
+\end{lemat}
+\begin{proof}
+Niech $v(A)=(a,b)$ i $v(B)=(c,d)$.
+W negacji współrzędne zamieniają się
+miejscami, więc oba warunki dla negacji
+są równoważne warunkom po prawej stronie.
+Z Definicji~\ref{def:ncl-four-values}
+mamy
+\[
+\begin{array}{ll}
+ v(A\wedge B)^+=\min(a,c),&
+ v(A\wedge B)^-=\max(b,d),\\
+ v(A\vee B)^+=\max(a,c),&
+ v(A\vee B)^-=\min(b,d).
+\end{array}
+\]
+Dla $u,v\in\{0,1\}$ minimum wynosi $1$
+dokładnie wtedy, gdy oba argumenty
+wynoszą $1$, a wynosi $0$ dokładnie wtedy,
+gdy co najmniej jeden argument wynosi $0$.
+Maksimum wynosi $1$ dokładnie wtedy,
+gdy co najmniej jeden argument wynosi $1$,
+a wynosi $0$ dokładnie wtedy, gdy oba
+argumenty wynoszą $0$.
+Stosując te cztery równoważności
+do czterech wyświetlonych współrzędnych,
+uzasadniamy wszystkie osiem reguł
+dla koniunkcji i alternatywy.
+Pozostałe warunki są wspólne dla gałęzi
+wyjściowej i jej następców, więc można
+dołączyć je do obu stron równoważności.
+
+Sprzeczne warunki $i_0 A,i_1 A$ nie mogą
+być jednocześnie spełnione, ponieważ
+współrzędna jest jednoznacznie określona.
+W LP wartość $(0,0)=\mathsf N$ jest
+wykluczona, więc także warunki
+$+_0 A,-_0 A$ są niespełnialne.
+\end{proof}
+
+\begin{twierdzenie}[Poprawność i pełność tablic FDE i LP]
+\label{thm:ncl-paraconsistent-bit-complete}
+Niech $\mathcal M$ oznacza FDE lub LP
+w języku $\neg,\wedge,\vee$.
+Dla skończonego $\Gamma$ zachodzi
+$\Gamma\models_{\mathcal M} B$ dokładnie
+wtedy, gdy z gałęzi $G_{\Gamma,B}$
+można otrzymać zamkniętą tablicę
+w odpowiednim rachunku.
+Rozwój tablicy, w którym za każdym razem
+usuwamy rozkładany warunek, kończy się
+po skończonej liczbie kroków.
+Z każdej otwartej gałęzi atomowej
+można odczytać kontrmodel.
+\end{twierdzenie}
+\begin{proof}
+Poprawność wynika z
+Lematu~\ref{lem:ncl-paraconsistent-bit-rules}:
+jeżeli istniałby kontrmodel, spełniałby
+gałąź początkową i co najmniej jedną
+gałąź na każdym kolejnym rozgałęzieniu,
+a więc pewną końcową gałąź zamkniętą.
+To jest niemożliwe.
+
+Dla zakończenia procedury niech $c(A)$
+oznacza liczbę wystąpień spójników w $A$,
+a wagą gałęzi niech będzie
+\[
+ W(G)=\sum_{i_\varepsilon A\in G}c(A).
+\]
+Przy rozkładzie negacji usuwamy warunek
+o wadze $1+c(A)$ i dodajemy warunek
+o wadze $c(A)$. Dla spójnika dwuargumentowego
+usuwamy warunek o wadze $1+c(A)+c(B)$,
+a do każdej gałęzi potomnej dodajemy
+warunki o łącznej wadze co najwyżej
+$c(A)+c(B)$. Powtórzone warunki są
+liczone tylko raz, więc mogą jedynie
+zmniejszyć nową wagę.
+Waga maleje ściśle na każdej rozwijanej
+gałęzi, co ogranicza jej długość przez
+wagę gałęzi początkowej.
+Każdy węzeł ma najwyżej dwóch następców,
+a zatem cała tablica jest skończona.
+
+Dla pełności rozwijamy każdą niezamkniętą
+gałąź, aż będą w niej wyłącznie warunki
+dotyczące zmiennych. Załóżmy, że istnieje
+otwarta gałąź atomowa $G$.
+W FDE dla każdej zmiennej $p$ osobno
+ustalamy obie współrzędne zgodnie
+z występującymi warunkami, a współrzędne
+nieokreślone przyjmujemy równe $0$.
+Brak sprzecznych warunków zapewnia,
+że konstrukcja jest dobrze określona.
+W LP postępujemy tak samo dla współrzędnych
+określonych, lecz każdą nieokreśloną
+przyjmujemy równą $1$.
+Jeżeli obie współrzędne były określone,
+nie mogą obie wynosić $0$, ponieważ
+gałąź jest otwarta. Jeżeli co najmniej
+jedna była nieokreślona, z wyboru
+wartości $1$ również wykluczamy $(0,0)$.
+Otrzymujemy zatem dopuszczalne
+wartościowanie LP.
+W obu przypadkach wartościowanie
+przedłużamy na formuły zgodnie
+z operacjami macierzy.
+Spełnia ono $G$, więc przez kolejne
+zastosowania
+Lematu~\ref{lem:ncl-paraconsistent-bit-rules}
+od gałęzi potomnej ku jej poprzednikowi
+spełnia gałąź początkową.
+Jest to kontrmodel dla konsekwencji.
+Jeżeli konsekwencja zachodzi, wszystkie
+gałęzie końcowe muszą być zamknięte.
+\end{proof}
+
+\begin{wniosek}[Pełność dla dowolnych zbiorów przesłanek]
+\label{cor:ncl-paraconsistent-bit-compact}
+Dla dowolnego zbioru formuł $\Gamma$
+zachodzi $\Gamma\models_{\mathcal M} B$
+wtedy i tylko wtedy, gdy istnieje
+skończony $\Gamma_0\subseteq\Gamma$,
+dla którego tablica $G_{\Gamma_0,B}$
+jest zamknięta.
+\end{wniosek}
+\begin{proof}
+Macierze FDE i LP są skończone.
+Twierdzenie~\ref{thm:ncl-finite-matrix-compactness}
+daje skończony zbiór wystarczających
+przesłanek, a
+Twierdzenie~\ref{thm:ncl-paraconsistent-bit-complete}
+daje zamkniętą tablicę.
+Odwrotnie stosujemy poprawność tablicy
+i monotoniczność konsekwencji macierzowej.
+\end{proof}
+
+\begin{przyklad}[Tablica rozróżniająca FDE i LP]
+\label{ex:ncl-paraconsistent-bit-excluded-middle}
+Rozważmy formułę $p\vee\neg p$.
+Początkowa gałąź to $\{+_0(p\vee\neg p)\}$.
+Rozkład alternatywy i negacji daje
+kolejno
+\[
+ \{+_0 p,+_0\neg p\}
+ \quad\longmapsto\quad
+ \{+_0 p,-_0 p\}.
+\]
+W FDE gałąź pozostaje otwarta
+i daje kontrmodel $v(p)=\mathsf N$.
+W LP dodatkowa reguła zamykania
+zamyka tę gałąź, więc otrzymujemy dowód
+prawa wyłączonego środka.
+\end{przyklad}
+
+\begin{przyklad}[Dowód przez rozkład koniunkcji]
+\label{ex:ncl-paraconsistent-bit-proof}
+Sprawdzimy konsekwencję
+$p\wedge(q\vee r),\neg p\models_{\mathrm{FDE}}q\vee r$.
+W tablicy pomijamy zapis niezmieniającego się
+warunku $+_1\neg p$, który nie jest potrzebny
+do zamknięcia żadnej gałęzi.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,
+ b/.style={draw,rounded corners=3pt,align=center,inner sep=5pt}]
+ \node[b] (root) at (0,0)
+ {$+_1(p\wedge(q\vee r)),\quad +_0(q\vee r)$};
+ \node[b] (mid) at (0,-1.3)
+ {$+_1p,\quad +_1(q\vee r),\quad +_0(q\vee r)$};
+ \node[b] (end) at (0,-2.6)
+ {zamknięcie: $+_1(q\vee r)$ i $+_0(q\vee r)$};
+ \draw[->] (root)--(mid);
+ \draw[->] (mid)--(end);
+\end{tikzpicture}
+\end{center}
+Pierwsza reguła jest rozkładem dodatniego
+warunku koniunkcji. W uzyskanej gałęzi
+ta sama współrzędna formuły $q\vee r$
+musiałaby mieć dwie różne wartości.
+Tablica jest więc zamknięta w obu
+rachunkach. Sprzeczne informacje
+o $p$ nie przeszkadzają w poprawnym
+wyprowadzeniu tego wniosku.
+\end{przyklad}
+
