@@ -977,3 +977,369 @@ W nim brak dowodu będzie prowadził do
 konkretnego kontrmodelu. Konstrukcja będzie
 korzystała z cięcia, natomiast jego eliminację
 przeprowadzimy później na poziomie drzew dowodowych.
+
+\section{Monoid Lindenbauma i pełność}
+
+Ustalmy $S\subseteq\{\mathrm E,\mathrm W,\mathrm C\}$.
+W całej sekcji symbol $\vdash_S$ oznacza dowodliwość
+w rachunku $\mathrm L_e+S$ z
+Wniosku~\ref{cor:ncl-substructural-lambek-extensions},
+a więc z dopuszczonym cięciem. Konstrukcja obejmuje
+również $S=\varnothing$.
+
+\subsection{Porządek na formułach}
+
+\begin{definicja}[Preporządek dowodliwości]
+\label{def:ncl-substructural-lindenbaum-preorder}
+Dla formuł $A,B$ piszemy
+\[
+ A\preceq B\iff\vdash_S A\Rightarrow B,
+ \qquad
+ A\sim B\iff A\preceq B\text{ i }B\preceq A.
+\]
+Przez $[A]$ oznaczamy klasę równoważności $A$
+względem $\sim$.
+\end{definicja}
+
+Aksjomat identyczności daje $A\preceq A$.
+Jeżeli $A\preceq B$ i $B\preceq C$, to
+\[
+ \dfrac{A\Rightarrow B\qquad B\Rightarrow C}
+       {A\Rightarrow C}\ (\mathrm{cut})
+\]
+daje $A\preceq C$. Zatem $\preceq$ jest
+preporządkiem. Relacja $\sim$ jest zwrotna
+i symetryczna z definicji, a jej przechodniość
+wynika z przechodniości $\preceq$ w obu
+kierunkach. Jest więc relacją równoważności.
+
+\begin{lemat}[Zastępowanie formuł i monotoniczność]
+\label{lem:ncl-substructural-lindenbaum-monotonicity}
+Jeżeli $A'\preceq A$ i $B\preceq B'$, to
+\[
+ A'\cdot B\preceq A\cdot B',
+ \qquad
+ A\backslash B\preceq A'\backslash B',
+ \qquad
+ B/A\preceq B'/A'.
+\]
+W szczególności $\sim$ jest kongruencją
+względem wszystkich trzech spójników.
+\end{lemat}
+\begin{proof}
+Dla iloczynu stosujemy kolejno reguły
+$(\cdot R)$ i $(\cdot L)$:
+\[
+ \dfrac{
+ \dfrac{A'\Rightarrow A\qquad B\Rightarrow B'}
+       {A',B\Rightarrow A\cdot B'}\ (\cdot R)}
+ {A'\cdot B\Rightarrow A\cdot B'}\ (\cdot L).
+\]
+Przesłanki górne są dowodliwe z założenia.
+
+Dla lewego residuum używamy reguły $(\backslash L)$
+z pierwszą przesłanką $A'\Rightarrow A$
+i drugą $B\Rightarrow B'$. Następnie stosujemy
+$(\backslash R)$:
+\[
+ \dfrac{
+ \dfrac{A'\Rightarrow A\qquad B\Rightarrow B'}
+       {A',A\backslash B\Rightarrow B'}\ (\backslash L)}
+ {A\backslash B\Rightarrow A'\backslash B'}\
+       (\backslash R).
+\]
+Dla prawego residuum te same przesłanki
+dają przez $(/L)$ i $(/R)$ dowód
+\[
+ \dfrac{
+ \dfrac{A'\Rightarrow A\qquad B\Rightarrow B'}
+       {B/A,A'\Rightarrow B'}\ (/L)}
+ {B/A\Rightarrow B'/A'}\ (/R).
+\]
+
+Jeżeli $A\sim A'$ i $B\sim B'$, możemy
+zastosować wszystkie trzy uzyskane nierówności
+zarówno w podanej kolejności, jak i po
+jednoczesnej zamianie primowanych i nieprimowanych
+formuł. Daje to wzajemną dowodliwość wyników
+każdej operacji na równoważnych argumentach,
+czyli warunek kongruencji.
+\end{proof}
+
+\subsection{Iloczyn kontekstu}
+
+\begin{definicja}[Formuła iloczynowa kontekstu]
+\label{def:ncl-substructural-context-product}
+Dla kontekstu $\Gamma$ określamy formułę
+$P(\Gamma)$ rekurencyjnie:
+\[
+ P(\varepsilon)=e,\qquad P(A)=A,
+ \qquad P(\Gamma,A)=P(\Gamma)\cdot A
+ \quad(\Gamma\ne\varepsilon).
+\]
+Przy dwóch lub większej liczbie formuł
+iloczyn jest zatem nawiasowany od lewej.
+\end{definicja}
+
+\begin{lemat}[Zamiana kontekstu na jedną formułę]
+\label{lem:ncl-substructural-context-fold}
+Dla dowolnych kontekstów $\Gamma,\Delta,\Pi$
+i formuły $C$ zachodzą:
+\[
+ \vdash_S\Gamma\Rightarrow P(\Gamma),
+\]
+\[
+ \vdash_S\Delta,\Gamma,\Pi\Rightarrow C
+ \iff
+ \vdash_S\Delta,P(\Gamma),\Pi\Rightarrow C.
+\]
+\end{lemat}
+\begin{proof}
+Pierwsze stwierdzenie dowodzimy indukcyjnie
+względem długości $\Gamma$. Dla długości zero
+jest to aksjomat $(eR)$, a dla długości jeden
+aksjomat $(\mathrm{id})$. Dla długości co najmniej
+dwa piszemy $\Gamma=(\Gamma',A)$, gdzie
+$\Gamma'\ne\varepsilon$. Z założenia indukcyjnego
+mamy $\Gamma'\Rightarrow P(\Gamma')$.
+Reguła $(\cdot R)$ z drugą przesłanką
+$A\Rightarrow A$ daje
+$\Gamma',A\Rightarrow P(\Gamma')\cdot A$,
+czyli żądany sekwent.
+
+Dla kierunku prostego drugiej równoważności
+również przeprowadzamy indukcję względem długości
+$\Gamma$. Dla $\Gamma=\varepsilon$ stosujemy
+$(eL)$, a dla jednoelementowego kontekstu nic
+nie zmieniamy. Jeżeli $\Gamma=(\Gamma',A)$
+i $\Gamma'\ne\varepsilon$, to z dowodu
+$\Delta,\Gamma',A,\Pi\Rightarrow C$
+przez założenie indukcyjne dla kontekstu
+$\Gamma'$ z prawym otoczeniem $(A,\Pi)$
+otrzymujemy
+$\Delta,P(\Gamma'),A,\Pi\Rightarrow C$.
+Stosując $(\cdot L)$ do wskazanych dwóch
+sąsiednich formuł, uzyskujemy
+$\Delta,P(\Gamma')\cdot A,\Pi\Rightarrow C$.
+
+Dla kierunku odwrotnego korzystamy z pierwszej
+tezy i cięcia:
+\[
+ \dfrac{\Gamma\Rightarrow P(\Gamma)
+ \qquad\Delta,P(\Gamma),\Pi\Rightarrow C}
+ {\Delta,\Gamma,\Pi\Rightarrow C}\ (\mathrm{cut}).
+\]
+Reguła jest dopuszczona również dla pustego
+$\Gamma$, dlatego dowód obejmuje wszystkie
+długości kontekstu.
+\end{proof}
+
+\subsection{Konstrukcja modelu kanonicznego}
+
+\begin{twierdzenie}[Monoid Lindenbauma]
+\label{thm:ncl-substructural-lindenbaum}
+Niech $M_S$ będzie zbiorem klas formuł względem
+relacji $\sim$. Określamy
+\[
+\begin{aligned}
+ [A]\leq[B]&\iff A\preceq B,\\
+ [A]\cdot[B]&=[A\cdot B],\qquad e_S=[e],\\
+ [A]\backslash[B]&=[A\backslash B],&
+ [B]/[A]&=[B/A].
+\end{aligned}
+\]
+Wówczas $M_S$ jest uporządkowanym monoidem
+residuowanym, spełniającym wszystkie warunki
+algebraiczne odpowiadające regułom z $S$.
+\end{twierdzenie}
+\begin{proof}
+Zacznijmy od dobrego określenia porządku.
+Jeżeli $A'\sim A$, $B'\sim B$ i $A\preceq B$,
+to $A'\preceq A\preceq B\preceq B'$,
+skąd $A'\preceq B'$ przez przechodniość.
+Zamiana primowanych i nieprimowanych formuł
+dowodzi kierunku odwrotnego. Zatem porządek
+nie zależy od reprezentantów. Zwrotność
+i przechodniość dziedziczymy z $\preceq$.
+Jeżeli $[A]\leq[B]$ i $[B]\leq[A]$, to
+$A\sim B$, czyli $[A]=[B]$; daje to
+antysymetrię. Operacje na klasach są dobrze
+określone na mocy
+Lematu~\ref{lem:ncl-substructural-lindenbaum-monotonicity},
+który daje również monotoniczność iloczynu
+w obu argumentach.
+
+Sprawdzimy teraz łączność. Z trzech aksjomatów
+identyczności przez dwa zastosowania $(\cdot R)$
+otrzymujemy sekwenty
+\[
+ A,B,C\Rightarrow (A\cdot B)\cdot C,
+ \qquad
+ A,B,C\Rightarrow A\cdot(B\cdot C).
+\]
+W pierwszym przypadku najpierw łączymy
+$A,B$, a potem wynik z $C$; w drugim
+najpierw łączymy $B,C$, a potem $A$
+z wynikiem. W obu przypadkach kontekst
+pozostaje $(A,B,C)$.
+W pierwszym sekwencie stosujemy $(\cdot L)$
+najpierw do $B,C$, a następnie do $A,B\cdot C$.
+W drugim stosujemy $(\cdot L)$ najpierw do
+$A,B$, a następnie do $A\cdot B,C$.
+Otrzymujemy
+\[
+\begin{aligned}
+ A\cdot(B\cdot C)&\Rightarrow (A\cdot B)\cdot C,\\
+ (A\cdot B)\cdot C&\Rightarrow A\cdot(B\cdot C).
+\end{aligned}
+\]
+Formuły są równoważne, więc iloczyn klas
+jest łączny.
+
+Z aksjomatu $A\Rightarrow A$ przez $(eL)$
+otrzymujemy $e,A\Rightarrow A$ i $A,e\Rightarrow A$.
+Reguła $(\cdot L)$ daje
+$e\cdot A\Rightarrow A$ i $A\cdot e\Rightarrow A$.
+Odwrotnie, z $\varepsilon\Rightarrow e$
+i $A\Rightarrow A$ przez $(\cdot R)$
+otrzymujemy $A\Rightarrow e\cdot A$,
+a zamieniając kolejność tych przesłanek
+otrzymujemy $A\Rightarrow A\cdot e$.
+W obu przypadkach konkatenacja pustego kontekstu
+z $(A)$ pozostawia $(A)$, bez korzystania z wymiany.
+Zatem $[e]$ jest obustronnym elementem neutralnym.
+
+Pozostaje residuacja. Z
+Lematu~\ref{lem:ncl-substructural-context-fold}
+dla $\Gamma=(A,B)$ mamy
+\[
+ [A]\cdot[B]\leq[C]
+ \iff \vdash_S A,B\Rightarrow C.
+\]
+Jeżeli prawy warunek zachodzi, to
+$(\backslash R)$ daje $B\Rightarrow A\backslash C$,
+a $(/R)$ daje $A\Rightarrow C/B$.
+Odwrotnie, jeżeli $\vdash_S B\Rightarrow A\backslash C$,
+to z dowodliwego sekwentu
+$A,A\backslash C\Rightarrow C$
+(Przykład~\ref{ex:ncl-substructural-lambek-application})
+przez cięcie otrzymujemy $A,B\Rightarrow C$.
+Jeżeli $\vdash_S A\Rightarrow C/B$, to
+przez cięcie z $C/B,B\Rightarrow C$
+otrzymujemy ponownie $A,B\Rightarrow C$.
+Daje to
+\[
+ [A]\cdot[B]\leq[C]
+ \iff[B]\leq[A]\backslash[C]
+ \iff[A]\leq[C]/[B].
+\]
+
+Sprawdźmy dodatkowe warunki dla $S$.
+Jeżeli $\mathrm E\in S$, to sekwent
+$A,B\Rightarrow A\cdot B$ otrzymujemy przez
+$(\cdot R)$ z aksjomatów, następnie wymiana
+daje $B,A\Rightarrow A\cdot B$, a $(\cdot L)$
+daje $B\cdot A\Rightarrow A\cdot B$.
+Zamiana ról $A,B$ daje przeciwną nierówność.
+W konsekwencji iloczyn klas jest przemienny.
+
+Jeżeli $\mathrm W\in S$, to z aksjomatu
+$\varepsilon\Rightarrow e$ przez osłabianie
+otrzymujemy $A\Rightarrow e$, czyli $[A]\leq[e]$.
+
+Jeżeli $\mathrm C\in S$, to z dwóch aksjomatów
+$A\Rightarrow A$ przez $(\cdot R)$ otrzymujemy
+$A,A\Rightarrow A\cdot A$.
+Kontrakcja daje $A\Rightarrow A\cdot A$,
+czyli $[A]\leq[A]\cdot[A]$.
+W każdym przypadku uzyskaliśmy odpowiedni
+warunek dla wszystkich elementów $M_S$,
+ponieważ każdy element jest klasą pewnej formuły.
+\end{proof}
+
+\begin{twierdzenie}[Pełność rachunku Lambeka i jego rozszerzeń]
+\label{thm:ncl-substructural-lambek-completeness}
+Niech $\mathcal M_S$ oznacza klasę wszystkich
+uporządkowanych monoidów residuowanych
+spełniających warunki algebraiczne odpowiadające
+regułom z $S$. Dla każdego sekwentu
+$\Gamma\Rightarrow B$ zachodzi
+\[
+ \vdash_S\Gamma\Rightarrow B
+ \iff
+ \Gamma\Rightarrow B\text{ jest ważny w }\mathcal M_S.
+\]
+W szczególności dla $S=\varnothing$ otrzymujemy
+pełność $\mathrm L_e$ względem wszystkich
+uporządkowanych monoidów residuowanych.
+\end{twierdzenie}
+\begin{proof}
+Kierunek prosty to
+Wniosek~\ref{cor:ncl-substructural-lambek-extensions}.
+Dla kierunku odwrotnego stosujemy monoid $M_S$
+z Twierdzenia~\ref{thm:ncl-substructural-lindenbaum}.
+Z twierdzenia wynika $M_S\in\mathcal M_S$.
+Definiujemy wartościowanie kanoniczne
+$v_0(p)=[p]$ dla każdej zmiennej $p$.
+Indukcja po budowie formuły daje $v_0(A)=[A]$:
+dla zmiennej jest to definicja, dla $e$
+wynika z $e_S=[e]$, a dla spójników z definicji
+operacji w $M_S$. Przykładowo
+\[
+ v_0(A\backslash B)
+ =v_0(A)\backslash v_0(B)
+ =[A]\backslash[B]=[A\backslash B].
+\]
+Dla iloczynu i prawego residuum odpowiednie
+równości to
+\[
+ v_0(A\cdot B)=[A]\cdot[B]=[A\cdot B],
+ \qquad v_0(B/A)=[B]/[A]=[B/A].
+\]
+Korzystając z definicji iloczynu kontekstu
+i indukcji względem jego długości, otrzymujemy
+$v_0(\Gamma)=[P(\Gamma)]$.
+Istotnie dla pustego kontekstu obie strony
+są równe $[e]$, dla jednoelementowego wynika
+to z obliczenia wartości formuły, a przy
+dopisaniu formuły do niepustego kontekstu
+obliczamy iloczyn klas według definicji $P$.
+
+Jeżeli sekwent jest ważny w całej klasie,
+to w szczególności jest spełniony przez $v_0$.
+Stąd
+\[
+ [P(\Gamma)]\leq[B],
+\]
+czyli $\vdash_S P(\Gamma)\Rightarrow B$.
+Stosując kierunek odwrotny
+Lematu~\ref{lem:ncl-substructural-context-fold}
+z pustymi otoczeniami, dostajemy
+$\vdash_S\Gamma\Rightarrow B$.
+\end{proof}
+
+\begin{wniosek}[Kanoniczny kontrmodel]
+\label{cor:ncl-substructural-lambek-countermodel}
+Jeżeli sekwent $\Gamma\Rightarrow B$
+nie jest dowodliwy w $\mathrm L_e+S$, to
+w monoidzie $M_S$ dla wartościowania $v_0$
+z poprzedniego dowodu zachodzi
+$v_0(\Gamma)\not\leq v_0(B)$.
+\end{wniosek}
+\begin{proof}
+Gdyby zachodziła nierówność przeciwna,
+to zgodnie z definicją porządku
+$\vdash_S P(\Gamma)\Rightarrow B$.
+Lemat~\ref{lem:ncl-substructural-context-fold}
+dawałby dowód $\Gamma\Rightarrow B$,
+sprzecznie z założeniem.
+\end{proof}
+
+Konstrukcja nie zakłada skończoności $M_S$.
+W szczególności pełność nie jest jeszcze
+dowodem rozstrzygalności dowodliwości.
+Ponadto używaliśmy cięcia przy dowodzeniu
+przechodniości preporządku i w lemacie
+o kontekstach. Nie wynika stąd, że cięcie
+można usunąć z dowodów; tym problemem
+zajmiemy się osobno.
