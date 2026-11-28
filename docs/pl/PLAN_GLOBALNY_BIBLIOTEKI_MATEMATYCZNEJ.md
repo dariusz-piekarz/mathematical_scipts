@@ -84,6 +84,8 @@ P0 w wątku AM ma ścisłą kolejność AM II → AM I → RTPC. FSG i inne rozp
 - **Audyt:** AF15B kontrolnie zakończony według raportu; CI modułu i pełnego AF PASS dla wskazanej rewizji, bez nowej kontroli wizualnej. Cały AF niecertyfikowany tutaj. [Dokument](../../audits/functional_analysis/15B-audyt-kontrolny-reorganizacja-2026-11-28.md).
 - [Aktywny katalog rozdziałów](../../books/pl/functional_analysis.tex).
 
+**Decyzja 29.11.2026 — teoria operatorów (OP):** użytkownik zatwierdził osobny, ograniczony zakres: podstawy, teoria spektralna, dylatacje i operatory wielu zmiennych. Skrót OP rozróżnia nowy skrypt od istniejącej topologii ogólnej (TO). AF29–33 pozostają aktywne do bezpiecznej migracji; nie rozszerzać zakresu o samodzielną teorię algebr operatorowych ani półgrup. [Plan OP i mapa migracji](plan_teorii_operatorow.md). Pierwszy fragment kandydacki OP01 w `sources/pl/operator_theory_candidate/`; nie jest jeszcze aktywnym rozdziałem ani zweryfikowanym wydaniem.
+
 ### TO — Topologia ogólna (26)
 
 - **Rdzeń:** Aksjomaty, konstrukcje, zwartość, spójność, metryzacja, jednostajność, uzwarcenia, przestrzenie odwzorowań, opisowa teoria zbiorów.

@@ -1,0 +1,66 @@
+# Teoria operatorów (OP) — zatwierdzony zakres i plan migracji
+
+29.11.2026. Gałąź robocza biblioteka-matematyczna-iteracja-6. OP jest skrótem roboczym; TO pozostaje topologią ogólną. Bez nowych samodzielnych części o algebrach operatorowych, półgrupach, przestrzeniach operatorowych i teorii modularnej. Potrzebne podstawy algebr Banacha i przemiennych C*-algebr zachować jako narzędzia rachunku funkcyjnego.
+
+## Plan docelowy (28 rozdziałów)
+
+### I. Podstawy
+1. Operatory ograniczone, sprzężenie i topologie operatorowe.
+2. Operatory samosprzężone, normalne, dodatnie, unitarne i rzuty.
+3. Dodatni pierwiastek, izometrie częściowe i rozkład polarny.
+4. Operatory zwarte i skończonego rzędu.
+5. Operatory Fredholma, indeks i alternatywa Fredholma.
+6. Operatory Hilberta–Schmidta i klasy śladowej.
+7. Operatory nieograniczone: dziedzina, domknięcie, sprzężenie.
+8. Operatory symetryczne, samosprzężone i ich rozszerzenia.
+
+### II. Teoria spektralna
+9. Algebry Banacha, widmo, rezolwenta i promień spektralny.
+10. Rodzaje widma, widmo istotne i przybliżone widmo punktowe.
+11. Teoria Riesza–Schaudera i widmo operatorów zwartych.
+12. Holomorficzny rachunek funkcyjny i rzuty Riesza.
+13. Ciągły rachunek funkcyjny i przemienne C*-algebry.
+14. Miary spektralne, twierdzenie spektralne i rachunek borelowski.
+15. Twierdzenie spektralne dla operatorów nieograniczonych.
+
+### III. Dylatacje
+16. Kontrakcje, operatory defektu i przesunięcia.
+17. Rozkład Wolda.
+18. Minimalna dylatacja izometryczna i unitarna; twierdzenie Sz.-Nagy'ego.
+19. Nierówność von Neumanna i zbiory spektralne.
+20. Podnoszenie komutantu i modele Sz.-Nagy'ego–Foiaşa.
+21. Rachunek H-infinity i związki z interpolacją Nevanlinny–Picka.
+
+### IV. Wiele zmiennych
+22. Układy komutujące i twierdzenie Andô.
+23. Wielowymiarowa nierówność von Neumanna; przykłady Parrotta i Kaijsera–Varopoulosa (odróżnić brak dylatacji od zawodności nierówności).
+24. Kompleks Koszula, widmo Taylora i wielowymiarowy rachunek funkcyjny.
+25. Przestrzenie Hilberta z jądrem reprodukującym; mnożniki i przestrzenie Hardy'ego.
+26. Przestrzeń Drury'ego–Arvesona; kontrakcje wierszowe i dylatacje.
+27. Klasa Schura–Aglera, rozkłady Aglera i interpolacja.
+28. Nierówności dla kuli i polidysku; macierze skończonego wymiaru (odróżnić normy supremum i mnożnikową).
+
+Kolejność dowodów może wymagać przesunięcia części OP03 (istnienie i jednoznaczność pierwiastka) po OP13 albo niezależnego dowodu bez rachunku spektralnego; nie dopuszczać do cyklu zależności.
+
+## Inwentaryzacja wstępna
+
+Źródło: migawka 9442c624777cd7c10689980b9d16f5f7bfd9c016. Odczytano strukturę, etykiety, wybrane fragmenty oraz historyczne raporty 159 i 170; nie zweryfikowano wszystkich dowodów i zgodności wszystkich blobów z raportami. Brak plików o nazwie dylatacji/Wolda/Aglera w drzewie nie dowodzi braku treści w innych plikach.
+
+| Źródło | Blob | Docelowy zakres OP |
+|---|---|---|
+| AF04 | do potwierdzenia | topologia punktowa i jednostajna na ograniczonych: AF pozostaje właścicielem ogólnej teorii TVS |
+| AF13 | 72a07e6fd1deafa5c928dfaeb10df1728168ad59 | sprzężenie, ortogonalność i reprezentacja Riesza: AF zachowuje podstawy |
+| AF29 | 3170f46d2594cc2693678d2425b28a94c95199e8 | 04, 06: zwartość, ideały, Hilbert–Schmidt |
+| AF30 | 0f92ee77ec7c17e1ede38cec361ce55667a7f8a4 | 05, 11: Fredholm, Atkinson, Riesza–Schaudera |
+| AF31 | 267c801da9af823de5f018ebd9c3e24ffd365e67 | 09, 12, 13: widmo, rachunek holomorficzny, przemienne C*-algebry |
+| AF32 | 42164826cae471ebcdbb01f9d76cf23a2be479c9 | 02, 03, 13, 14: normalność, miary, rachunek, rozkład polarny |
+| AF33 | 5c288110dfe19f938e73e6a00c181f9018655c6d | 07, 08, 15: domknięcie, rozszerzenia, widmo; zachować istniejące twierdzenie Stone'a |
+| RRC12 | c673beaec26ce80dc4af0d4cf1b7bbef9819d43a | sprawdzić pokrycie teorii ogólnej, zachować zastosowania PDE |
+
+AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktualnego bloba. Zweryfikować rzeczywistą treść i zachować etykiety. AF31 zawiera już przykład przesunięcia jednostronnego. AF29–33 mają historyczne raporty 138–165, globalny 170; nie przenosić statusu automatycznie.
+
+## Stan i bramki
+
+- OP01: pierwszy fragment kandydacki w sources/pl/operator_theory_candidate/01-topologie-operatorowe.tex. Nowe uzupełnienie o WOT, SOT*, sprzężeniu i mnożeniu; nie jest jeszcze kompletnym rozdziałem.
+- Przed aktywacją: pełny cross-check archiwalnych i aktywnych źródeł, sprawdzenie etykiet i zależności; wykonać mapę migracji i utworzyć entrypoint oraz wpis katalogowy dopiero wraz z użytecznym, kompletnym modułem. Nie usuwać AF29–33 i nie dublować ich etykiet.
+- Audyt: stabilizacja do zera usterek, niezależna kontrola, testy, CI i rzeczywisty PDF przed odebraniem rozdziału. Na tym etapie brak potwierdzonej kompilacji, CI i PDF OP.
