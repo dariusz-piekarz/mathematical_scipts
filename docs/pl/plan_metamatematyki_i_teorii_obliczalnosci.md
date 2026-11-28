@@ -16,7 +16,7 @@ Audyt pokrycia: modele obliczeń i równoważność modeli, funkcje rekurencyjne
 Priorytet: pełne pokrycie poniższych bloków z dowodami, w pełni rozwiązanymi przykładami i audytami stabilizacyjnymi. Bez ćwiczeń lub zadań pozostawionych czytelnikowi do samodzielnego rozwiązania; istniejące ćwiczenia zamieniać na rozwiązane przykłady, zachowując ewentualne etykiety. Tematy średnie i opcjonalne odłożone.
 
 1. MMT-23: równoważność maszyn Turinga, programów rejestrowych i funkcji częściowo rekurencyjnych; redukcje wiele do jednego i Turinga, zupełność problemu stopu, twierdzenie Rice'a (dodano; drugi audyt stabilizacyjny: konwencja wyjścia maszyny Turinga, odczyt wyniku i numeracja programów; audyt kontrolny źródeł bez nowych usterek; kompilacja PDF i CI niezweryfikowane).
-2. Rachunek lambda: podstawienia, redukcje, twierdzenie Churcha--Rossera, kodowanie liczb i równoważność obliczeniowa.
+2. MMT-24 (dodano wersję do audytu; dowód standaryzacji wymaga uzupełnienia): rachunek lambda: podstawienia, redukcje, twierdzenie Churcha--Rossera, kodowanie liczb i równoważność obliczeniowa.
 3. Twierdzenie s-m-n, twierdzenie Kleene'ego o rekursji, zastosowania.
 4. Hierarchia arytmetyczna i twierdzenie Churcha o nierozstrzygalności logiki pierwszego rzędu; odsyłacze do istniejącej arytmetyzacji i reprezentowalności.
 5. Rachunek sekwentów Gentzena i eliminacja cięcia; najpierw ustalić wersję rachunku oraz udowodnić reguły strukturalne i lematy pomocnicze.

@@ -1,0 +1,209 @@
+\chapter{Rachunek lambda}\label{ch:mmt-lambda-calculus}
+\section{Abstrakcja i aplikacja}
+W poprzednim rozdziale (Twierdzenie~\ref{thm:mmt-model-equivalence}) porównaliśmy trzy modele obliczeń. Rachunek lambda opisuje obliczenia bez taśmy i bez jawnej pamięci: program jest wyrażeniem, a wykonanie programu polega na przekształcaniu wyrażeń. Rozpatrujemy najpierw rachunek bez typów.
+
+\begin{definicja}[Termy lambda]\label{def:mmt-lambda-terms}
+Ustalamy przeliczalny zbiór zmiennych. Zbiór termów jest najmniejszym zbiorem zawierającym zmienne i zamkniętym na dwa konstruktory: aplikację $(MN)$ oraz abstrakcję $(\lambda x.M)$. Aplikacje wiążemy w lewo, a ciało abstrakcji rozciąga się możliwie daleko w prawo. Na przykład $MNP=(MN)P$ oraz $\lambda x y.M=\lambda x.(\lambda y.M)$.
+\end{definicja}
+\begin{definicja}[Zmienne wolne]\label{def:mmt-lambda-free}
+Zbiór zmiennych wolnych $\operatorname{FV}(M)$ określamy rekurencyjnie:
+\[
+ \operatorname{FV}(x)=\{x\},\quad
+ \operatorname{FV}(MN)=\operatorname{FV}(M)\cup\operatorname{FV}(N),\quad
+ \operatorname{FV}(\lambda x.M)=\operatorname{FV}(M)\setminus\{x\}.
+\]
+Wystąpienie zmiennej jest związane, jeżeli znajduje się w zakresie wiążącej je abstrakcji; w przypadku kilku abstrakcji o tej samej zmiennej wiąże najbliższa. Term bez zmiennych wolnych nazywamy domkniętym.
+\end{definicja}
+\begin{przyklad}[Zakres abstrakcji]
+W termie $(\lambda x.xy)x$ pierwsze wystąpienie $x$ w ciele jest związane, lecz ostatnie $x$ i wystąpienie $y$ są wolne. Zbiór zmiennych wolnych całego termu to $\{x,y\}$.
+\end{przyklad}
+
+\section{Konwersja alfa i podstawienie}
+\begin{definicja}[Konwersja $\alpha$ i podstawienie]\label{def:mmt-lambda-substitution}
+Konwersja $\alpha$ zmienia nazwę zmiennej związanej i wszystkich wystąpień wiązanych przez tę samą abstrakcję, używając świeżej nazwy (niewystępującej w termie). Równoważność $\alpha$ jest kongruencją generowaną przez takie zmiany nazw. Dalej termy utożsamiamy modulo tę równoważność.
+Podstawienie $M[x:=N]$ zastępuje wolne wystąpienia $x$ w $M$ termem $N$. Rekurencja ma postać
+\[
+ x[x:=N]=N,\qquad y[x:=N]=y\ (y\ne x),\qquad
+ (PQ)[x:=N]=(P[x:=N])(Q[x:=N]).
+\]
+Dla abstrakcji $\lambda y.P$ obowiązują przypadki:
+\begin{itemize}
+\item jeżeli $y=x$, pozostawiamy abstrakcję bez zmian;
+\item jeżeli $y\ne x$ i $y\notin\operatorname{FV}(N)$, otrzymujemy $\lambda y.(P[x:=N])$;
+\item w pozostałym przypadku zmieniamy najpierw nazwę wiązaną na świeżą, a potem stosujemy poprzedni przypadek.
+\end{itemize}
+Nieskończoność zbioru zmiennych i skończoność termów zapewniają dostępność świeżej nazwy. Wybór świeżych nazw daje ten sam wynik modulo $\alpha$: indukcja po strukturze termu pozwala w przypadku abstrakcji przemianować obie porównywane nazwy na wspólną świeżą nazwę, a następnie zastosować założenie indukcyjne do ciał.
+\end{definicja}
+\begin{przyklad}[Unikanie przechwycenia zmiennej]
+Podstawienie $(\lambda y.x)[x:=y]$ nie jest równe $\lambda y.y$: ta druga abstrakcja nie ma zmiennych wolnych. Najpierw wykonujemy konwersję do $\lambda z.x$, a następnie podstawienie, uzyskując $\lambda z.y$. Zmienna $y$ pozostaje wolna.
+\end{przyklad}
+
+\begin{lemat}[Złożenie podstawień]\label{lem:mmt-lambda-subst-composition}
+Jeżeli $x\ne y$ i $x\notin\operatorname{FV}(L)$, to
+\[
+ (M[x:=N])[y:=L]
+ =_\alpha (M[y:=L])[x:=N[y:=L]].
+\]
+\end{lemat}
+\begin{proof}
+Indukcja po budowie $M$. Dla $M=x$ obie strony są $N[y:=L]$, dla $M=y$ obie są $L$, ponieważ $x$ nie jest wolna w $L$. Inna zmienna pozostaje bez zmian. Dla aplikacji stosujemy założenie indukcyjne do obu podtermów. Dla abstrakcji wybieramy jej nazwę wiązaną świeżą względem $x,y,N,L$ oraz ciała, po czym oba podstawienia przechodzą pod abstrakcję i wystarcza założenie indukcyjne dla ciała.
+\end{proof}
+
+\section{Redukcja i postacie normalne}
+\begin{definicja}[Redukcja $\beta$]\label{def:mmt-lambda-beta}
+Jednokrokowa redukcja $\to_\beta$ zastępuje dowolny podterm postaci $(\lambda x.M)N$ przez $M[x:=N]$. Taki podterm nazywamy redeksem $\beta$. Piszemy $\to_\beta^*$ na domknięcie zwrotno-przechodnie, a $=_\beta$ na najmniejszą relację równoważności zawierającą $\to_\beta$. Postać normalna $\beta$ to term niezawierający redeksu $\beta$.
+\end{definicja}
+\begin{przyklad}[Obliczenie i rozbieżność]\label{ex:mmt-lambda-omega}
+Niech $I=\lambda x.x$, $D=\lambda x.xx$ i $\Omega=DD$. Wtedy $Ia\to_\beta a$ oraz $\Omega\to_\beta\Omega$. Term $\Omega$ nie ma postaci normalnej, gdyż jedyny jego redeks jest całym termem, a redukcja odtwarza go. Term $(\lambda x.a)\Omega$ ma jednak postać normalną $a$: redukcja zewnętrznego redeksu usuwa argument. Strategia zawsze redukująca najpierw $\Omega$ nigdy nie dochodzi do tego wyniku.
+\end{przyklad}
+\begin{definicja}[Redukcja $\eta$]\label{def:mmt-lambda-eta}
+Redukcja $\eta$ zastępuje $\lambda x.Mx$ przez $M$, pod warunkiem $x\notin\operatorname{FV}(M)$. Wyraża zasadę, że funkcję stosującą $M$ do swojego argumentu można utożsamić z $M$. Warunek o zmiennych wolnych jest niezbędny: na przykład $\lambda x.xx$ nie może być w ten sposób zredukowany do $x$. W dalszych dowodach rozpatrujemy wyłącznie redukcję $\beta$, chyba że wyraźnie zaznaczono inaczej.
+\end{definicja}
+
+\section{Twierdzenie Churcha--Rossera}
+Zwykła jednokrokowa redukcja nie musi mieć własności diamentu. Przy redukcji zewnętrznego redeksu argument może zostać powielony, a wtedy odtworzenie redukcji dokonanej wcześniej w argumencie wymaga kilku kroków. Wprowadzimy redukcję równoległą, która obejmuje wszystkie takie kopie.
+
+\begin{definicja}[Redukcja równoległa]\label{def:mmt-lambda-parallel}
+Relacja $M\Rightarrow N$ jest generowana przez reguły
+\[
+\frac{}{x\Rightarrow x},\quad
+\frac{M\Rightarrow M'}{\lambda x.M\Rightarrow\lambda x.M'},\quad
+\frac{M\Rightarrow M'\quad N\Rightarrow N'}{MN\Rightarrow M'N'},\quad
+\frac{M\Rightarrow M'\quad N\Rightarrow N'}{(\lambda x.M)N\Rightarrow M'[x:=N']}.
+\]
+\end{definicja}
+\begin{lemat}[Porównanie redukcji]\label{lem:mmt-lambda-parallel-closure}
+Mamy $\to_\beta\ \subseteq\ \Rightarrow\ \subseteq\ \to_\beta^*$. W szczególności domknięcia zwrotno-przechodnie obu relacji są równe.
+\end{lemat}
+\begin{proof}
+Indukcja po termie daje $M\Rightarrow M$. Redukcja pojedynczego redeksu jest więc przypadkiem ostatniej reguły, z niezmienionymi przesłankami, a umieszczanie jej w kontekście wynika z reguł aplikacji i abstrakcji. Odwrotne zawieranie otrzymujemy przez indukcję po wyprowadzeniu $\Rightarrow$: dla ostatniej reguły najpierw redukujemy ciało i argument do $M',N'$, a następnie kontraktujemy zewnętrzny redeks. Pozostałe reguły korzystają jedynie z zamknięcia redukcji na konteksty.
+\end{proof}
+\begin{lemat}[Podstawienie i redukcja równoległa]\label{lem:mmt-lambda-parallel-substitution}
+Jeśli $M\Rightarrow M'$ i $N\Rightarrow N'$, to
+$M[x:=N]\Rightarrow M'[x:=N']$.
+\end{lemat}
+\begin{proof}
+Indukcja po wyprowadzeniu $M\Rightarrow M'$. Przypadek zmiennej $x$ jest dokładnie założeniem $N\Rightarrow N'$, innej zmiennej --- zwrotnością. Dla abstrakcji wybieramy wiązaną zmienną świeżą względem $x,N,N'$ i stosujemy indukcję do ciała; dla aplikacji stosujemy ją do obu przesłanek. W ostatnim przypadku $M=(\lambda y.P)Q$ i $M'=P'[y:=Q']$, przy czym $P\Rightarrow P'$ i $Q\Rightarrow Q'$. Wybieramy $y\ne x$ świeżą względem $N,N'$. Założenia indukcyjne i ostatnia reguła dają
+\[
+ (\lambda y.P[x:=N])(Q[x:=N])
+ \Rightarrow P'[x:=N'][y:=Q'[x:=N']].
+\]
+Z Lematu~\ref{lem:mmt-lambda-subst-composition} (z zamienionymi rolami zmiennych) prawa strona jest równa modulo $\alpha$ termowi $(P'[y:=Q'])[x:=N']$.
+\end{proof}
+
+\begin{lemat}[Pełne rozwinięcie]\label{lem:mmt-lambda-complete-development}
+Definiujemy $M^\star$ rekurencyjnie:
+\[
+ x^\star=x,\qquad (\lambda x.P)^\star=\lambda x.P^\star,\qquad
+ ((\lambda x.P)Q)^\star=P^\star[x:=Q^\star],
+\]
+a dla aplikacji $PQ$, której lewy podterm nie jest abstrakcją, $(PQ)^\star=P^\star Q^\star$. Jeżeli $M\Rightarrow N$, to $N\Rightarrow M^\star$.
+\end{lemat}
+\begin{proof}
+Indukcja po wyprowadzeniu $M\Rightarrow N$. Przypadki zmiennej i abstrakcji wynikają natychmiast z definicji. Dla reguły aplikacji mamy $M=PQ$, $N=P'Q'$, $P\Rightarrow P'$, $Q\Rightarrow Q'$. Jeśli $P$ nie jest abstrakcją, założenia indukcyjne i reguła aplikacji dają $P'Q'\Rightarrow P^\star Q^\star$. Jeśli $P=\lambda x.R$, to $P'=\lambda x.R'$ i $R\Rightarrow R'$. Indukcja dla przesłanki dotyczącej ciała daje $R'\Rightarrow R^\star$; ostatnia reguła daje $(\lambda x.R')Q'\Rightarrow R^\star[x:=Q^\star]$.
+W przypadku ostatniej reguły mamy $M=(\lambda x.P)Q$, $N=P'[x:=Q']$ oraz $P'\Rightarrow P^\star$, $Q'\Rightarrow Q^\star$ z indukcji. Lemat~\ref{lem:mmt-lambda-parallel-substitution} daje $N\Rightarrow P^\star[x:=Q^\star]=M^\star$.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Churcha--Rossera dla redukcji $\beta$]\label{thm:mmt-lambda-church-rosser}
+Jeżeli $M=_\beta N$, to istnieje term $P$ taki, że $M\to_\beta^* P$ i $N\to_\beta^* P$. W szczególności redukcja $\beta$ jest konfluentna: dwie skończone redukcje wychodzące z tego samego termu można przedłużyć do wspólnego termu.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $M\Rightarrow N_1$ oraz $M\Rightarrow N_2$, to z Lematu~\ref{lem:mmt-lambda-complete-development} mamy $N_1\Rightarrow M^\star$ i $N_2\Rightarrow M^\star$. Relacja $\Rightarrow$ ma więc własność diamentu. Dla dwóch ciągów redukcji równoległych długości $m,n$ wypełniamy prostokątną siatkę $m\times n$ kolejnymi diamentami: górny i lewy brzeg to dane ciągi, a każdy kwadrat dostarcza wspólnego następnika dwóch wierzchołków. Dolny prawy wierzchołek jest wspólnym następnikiem obu końców. Z Lematu~\ref{lem:mmt-lambda-parallel-closure} otrzymujemy konfluencję $\to_\beta^*$.
+
+Równość $=_\beta$ oznacza istnienie skończonego ciągu kroków w przód lub w tył. Indukcyjnie utrzymujemy wspólny następnik pierwszego i aktualnego termu. Dla kroku w przód stosujemy konfluencję do dwóch redukcji wychodzących z aktualnego termu, a dla kroku w tył nowy term redukuje się do poprzedniego, a następnie do dotychczasowego wspólnego następnika. To daje żądany term $P$.
+\end{proof}
+\begin{wniosek}[Jednoznaczność postaci normalnej]\label{cor:mmt-lambda-normal-unique}
+Jeśli $M\to_\beta^* N_1$ i $M\to_\beta^* N_2$, gdzie $N_1,N_2$ są normalne, to $N_1=_\alpha N_2$.
+\end{wniosek}
+\begin{proof}
+Konfluencja daje wspólnego następnika. Term normalny nie ma nietrywialnego kroku redukcji, więc oba termy są tym samym termem modulo $\alpha$.
+\end{proof}
+
+\section{Strategie redukcji}
+Porządek normalny wybiera redeks najbardziej zewnętrzny i najbardziej na lewo (w porządku przejścia drzewa termu od korzenia, najpierw przez lewy podterm); redukuje także pod abstrakcjami. Przykład~\ref{ex:mmt-lambda-omega} pokazuje, dlaczego samo istnienie postaci normalnej nie oznacza zakończenia każdej strategii.
+\begin{twierdzenie}[Normalizacja przez porządek normalny]\label{thm:mmt-lambda-normal-order}
+Jeżeli term ma postać normalną $\beta$, to redukcja w porządku normalnym osiąga ją po skończonej liczbie kroków.
+\end{twierdzenie}
+Jest to konsekwencja twierdzenia o standaryzacji redukcji. Pełny dowód standaryzacji pozostaje do uzupełnienia w tym rozdziale; w dalszej części korzystamy z tego wyniku wprost. Klasyczne źródło: H.~P.~Barendregt, \emph{The Lambda Calculus: Its Syntax and Semantics}, wydanie poprawione, North-Holland, 1984, część dotycząca standaryzacji. Nie wynika on z samej konfluencji.
+
+\section{Kodowanie wartości i operacji}
+\begin{definicja}[Liczby Churcha]\label{def:mmt-lambda-church-numerals}
+Liczbie $n\in\N$ przypisujemy domknięty term
+\[
+ \underline n=\lambda f x.f^n x,\qquad f^0x=x,\quad
+ f^{n+1}x=f(f^nx).
+\]
+Jest on w postaci normalnej $\beta$. Różne liczby dają różne postacie normalne, ponieważ liczba aplikacji w ciele jest niezmiennikiem konwersji $\alpha$.
+\end{definicja}
+\begin{przyklad}[Następnik i dodawanie]
+Niech $S=\lambda n f x.f(nfx)$ oraz $A=\lambda m n f x.mf(nfx)$. Z definicji redukcji,
+\[
+ S\underline n\to_\beta^*\lambda f x.f(f^nx)=\underline{n+1},
+\]
+\[
+ A\underline m\,\underline n
+ \to_\beta^*\lambda f x.f^m(f^nx)=\underline{m+n}.
+\]
+Ostatnia równość wynika z indukcji po $m$ i definicji iteracji. Na przykład $A\underline 2\,\underline 3$ redukuje się do $\lambda f x.f(f(f(f(fx))))$, czyli $\underline5$.
+\end{przyklad}
+\begin{przyklad}[Mnożenie]
+Niech $B=\lambda m n f x.m(nf)x$. Po podstawieniu $\underline m,\underline n$ otrzymujemy iterację $m$ razy funkcji, która stosuje $f$ dokładnie $n$ razy. Indukcja po liczbie iteracji daje $f^{mn}x$, stąd $B\underline m\,\underline n\to_\beta^*\underline{mn}$.
+\end{przyklad}
+
+\begin{definicja}[Wartości logiczne, warunek i pary]\label{def:mmt-lambda-data}
+Ustalamy
+\[
+ \mathsf T=\lambda a b.a,\quad \mathsf F=\lambda a b.b,\quad
+ \mathsf{If}=\lambda b u v.buv,\quad
+ \mathsf{Pair}=\lambda a b p.pab.
+\]
+Rzutowania to $\mathsf{fst}=\lambda p.p\mathsf T$ i $\mathsf{snd}=\lambda p.p\mathsf F$. Bezpośrednie podstawienia dają
+$\mathsf{If}\,\mathsf T\,U\,V\to_\beta^* U$ i
+$\mathsf{If}\,\mathsf F\,U\,V\to_\beta^* V$, a także
+$\mathsf{fst}(\mathsf{Pair}\,U\,V)\to_\beta^* U$ i analogicznie drugie rzutowanie do $V$. W porządku normalnym nie trzeba redukować niewybranej gałęzi warunku.
+\end{definicja}
+\begin{przyklad}[Test zera i poprzednik]\label{ex:mmt-lambda-pred}
+Niech $Z=\lambda n.n(\lambda u.\mathsf F)\mathsf T$. Dla $n=0$ otrzymujemy $\mathsf T$, a dla $n>0$ przynajmniej jedno zastosowanie stałej funkcji $\lambda u.\mathsf F$ daje $\mathsf F$.
+Definiujemy
+\[
+ G=\lambda p.\mathsf{Pair}\,(\mathsf{snd}\,p)\,(S(\mathsf{snd}\,p)),
+ \qquad P=\lambda n.\mathsf{fst}(nG(\mathsf{Pair}\,\underline0\,\underline0)).
+\]
+Po $j$ iteracjach $G$ para reprezentuje $(\max(j-1,0),j)$. Dla $j=0$ jest to para $(0,0)$; krok indukcyjny wynika z rzutowania drugiej współrzędnej i zastosowania następnika. Pierwsze rzutowanie daje zatem $P\underline n\to_\beta^*\underline{\max(n-1,0)}$. Jest to obcięty poprzednik, a nie funkcja odejmująca do liczb całkowitych.
+\end{przyklad}
+
+\section{Punkty stałe i obliczalność}
+\begin{twierdzenie}[Kombinator punktu stałego]\label{thm:mmt-lambda-fixed-point}
+Term $Y=\lambda f.(\lambda x.f(xx))(\lambda x.f(xx))$ spełnia $YF=_\beta F(YF)$ dla każdego termu $F$.
+\end{twierdzenie}
+\begin{proof}
+Po przemianowaniu zmiennych związanych tak, aby uniknąć przechwycenia, niech $D_F=\lambda x.F(xx)$. Mamy $YF\to_\beta D_FD_F\to_\beta F(D_FD_F)$, a także $F(YF)\to_\beta F(D_FD_F)$. Obie strony są więc $\beta$-równoważne.
+\end{proof}
+\begin{uwaga}
+Jest to równość termów modulo konwersję $\beta$, a nie twierdzenie o istnieniu punktu stałego dowolnej funkcji na liczbach naturalnych. Rachunek bez typów dopuszcza samostosowanie, które nie zawsze jest dopuszczalne w rachunku z typami.
+\end{uwaga}
+
+\begin{definicja}[Reprezentacja funkcji częściowej]\label{def:mmt-lambda-representable}
+Domknięty term $F$ reprezentuje funkcję częściową $f:\N^k\rightharpoonup\N$, jeżeli $F\underline{x_1}\cdots\underline{x_k}$ redukuje się do $\underline y$, gdy $f(\vec x)=y$, i nie ma postaci normalnej $\beta$, gdy $f(\vec x)$ jest nieokreślona.
+\end{definicja}
+\begin{twierdzenie}[Równoważność obliczeniowa rachunku lambda]\label{thm:mmt-lambda-computability}
+Funkcje reprezentowalne w sensie Definicji~\ref{def:mmt-lambda-representable} są dokładnie funkcjami częściowo rekurencyjnymi.
+\end{twierdzenie}
+\begin{proof}
+\emph{Od termów do algorytmów.} Termy mają efektywne skończone kody; konwersję $\alpha$ można rozstrzygać, zapisując każde wystąpienie związane przez liczbę abstrakcji pomiędzy nim a wiążącą je abstrakcją (wystąpienie wiązane przez najbliższą abstrakcję ma indeks zero), zachowując nazwy wystąpień wolnych. Podstawienie z Definicji~\ref{def:mmt-lambda-substitution} jest efektywne, wybierając pierwszą niewykorzystaną nazwę z ustalonej numeracji. Przeszukujemy wszerz drzewo skończonych redukcji termu wejściowego. Każdy term ma skończenie wiele redeksów; dla każdego wybieramy deterministyczną reprezentację wyniku modulo $\alpha$. Rozpoznanie liczby Churcha polega na sprawdzeniu dwóch abstrakcji i liczby powtórzeń pierwszej zmiennej związanej w ciele kończącym się drugą zmienną. Jeśli wynik istnieje, przeszukiwanie znajdzie go po skończonej liczbie kroków i zwróci $y$; jednoznaczność wynika z Wniosku~\ref{cor:mmt-lambda-normal-unique}. Poza dziedziną wyniku nie znajdzie. Otrzymujemy algorytm, a z Twierdzenia~\ref{thm:mmt-model-equivalence} funkcję częściowo rekurencyjną.
+
+\emph{Od programów rejestrowych do termów.} Na mocy Lematu~\ref{res:6:3} wystarczy zasymulować program rejestrowy. Dla ustalonej liczby rejestrów kodujemy konfigurację jako zagnieżdżone pary z liczb Churcha, zawierające numer instrukcji i zawartość wszystkich rejestrów. Rzutowania odczytują każdą współrzędną po skończonej liczbie redukcji. Test, czy numer instrukcji jest równy ustalonej liczbie $j$, budujemy ze skończonej liczby zastosowań $P$ i $Z$: dla $j=0$ wystarczy $Z$; dla $j>0$ wymagamy, by $P^j n$ było zerem, a $P^{j-1}n$ nie było zerem. Warunek złożony tworzymy przez zagnieżdżenie $\mathsf{If}$. Zatem skończona tablica instrukcji daje domknięte termy $h,T,o$ działające na poprawnych konfiguracjach: $h$ sprawdza zatrzymanie, $T$ wykonuje pojedynczą instrukcję, a $o$ odczytuje $r_0$. Instrukcje zwiększenia i zmniejszenia realizujemy przez $S,P$, test rejestru przez $Z$, a nową konfigurację budujemy z nowych lub zachowanych współrzędnych. Po zatrzymaniu możemy przyjąć $T c=c$. Każda z tych operacji na zakodowanej konfiguracji ma postać normalną odpowiedniego kodu, na mocy obliczeń z poprzedniego podrozdziału.
+
+Niech
+\[
+ F=\lambda u c.\mathsf{If}\,(hc)\,(oc)\,(u(Tc)),\qquad R=YF.
+\]
+Korzystając z dowodu Twierdzenia~\ref{thm:mmt-lambda-fixed-point}, redukujemy $Rc$ do warunku, którego gałąź zatrzymania zwraca $oc$, a druga zawiera ponowne wywołanie na następnej konfiguracji. Jeżeli program zatrzymuje się po $t$ instrukcjach, indukcja po $t$ daje redukcję do liczby Churcha reprezentującej wynik. Jeżeli nie zatrzymuje się, porządek normalny rozwija kolejne wywołania: najpierw redukuje operator i test $h$, wybiera gałąź rekurencyjną bez redukowania niewybranej gałęzi, a następnie powtarza ten proces. Po każdym skończonym rozwinięciu testu kod argumentu reprezentuje właściwą konfigurację, ponieważ skończone złożenia $T$ na kodzie wejściowym mają postać normalną i wszystkie potrzebne rzutowania oraz testy kończą się w porządku normalnym na mocy Twierdzenia~\ref{thm:mmt-lambda-normal-order}. W przypadku nieskończonego biegu proces nigdy nie osiąga postaci normalnej, więc na mocy tego samego twierdzenia żadna postać normalna nie istnieje. Term reprezentujący funkcję programu otrzymujemy, wiążąc $k$ zmiennych wejściowych i budując z nich konfigurację początkową, z ustalonym numerem instrukcji oraz zerami w pozostałych rejestrach.
+\end{proof}
+
+\begin{wniosek}
+Problem istnienia postaci normalnej $\beta$ dla domkniętego termu jest nierozstrzygalny.
+\end{wniosek}
+\begin{proof}
+Dla ustalonej uniwersalnej funkcji częściowo rekurencyjnej $U(e,x)=\varphi_e(x)$ wybieramy reprezentujący ją term $F$ na mocy Twierdzenia~\ref{thm:mmt-lambda-computability}. Funkcja przypisująca parze $(e,x)$ kod termu $F\underline e\,\underline x$ jest całkowita i obliczalna. Term ma postać normalną dokładnie wtedy, gdy $\varphi_e(x)\downarrow$. Algorytm rozpoznający istnienie postaci normalnej rozstrzygałby więc problem $H$ z Definicji~\ref{def:mmt-halting-sets}, wbrew Twierdzeniu~\ref{thm:mmt-halting-complete}.
+\end{proof}
