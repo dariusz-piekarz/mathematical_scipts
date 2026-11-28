@@ -18,3 +18,7 @@ Rozliczyć archiwalne IT i testy; wyodrębnić wspólne twierdzenia bez utraty d
 ## Iteracja 2 — uogólnione pochodne
 
 Wydzielono część I: cztery pochodne Diniego, relacje z pochodną zwykłą i przykład; przeniesiono bez zmiany etykiet cały blok pochodnej aproksymatywnej z szerokiej całki Denjoya (definicja, jednoznaczność, liniowość, reguły rachunku i kontrprzykład). Definicja Perrona odsyła do nowej części; zachowano historyczne etykiety definicji i lematu Perrona. Dodano pomost ME25/28: punkty Lebesgue'a, odtworzenie pochodnej pierwotnej, różniczkowanie dwóch miar, przykład atomu, Rademacher. Pełne dowody miarowe pozostają w ME. BV/AC i ACG/ACG* nadal wymagają rozdzielenia, audyt i kompilacja nie wykonane.
+
+## Iteracja 3 — BV, AC, ACG i ACG*
+
+W części I dodano wspólny rozdział o oscylacji i wahaniu, rozkładzie Jordana, reprezentacji AC przez całkę Lebesgue'a, przestrzeniach Banacha BV/AC oraz klasach ACG/ACG*. Przeniesiono definicje i dowody z AM I 36–38 i 41. Rozdzielono kryterium AC od jego konsekwencji dla KH; historyczne etykiety zachowano przy twierdzeniu w części KH, a podstawowe twierdzenie otrzymało nową etykietę. W części Denjoya pozostawiono dowody wymagające wcześniej zbudowanej teorii całek. Nie usunięto źródeł aktywnych; brak kompilacji i pełnego audytu.
