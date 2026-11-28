@@ -760,7 +760,9 @@ W klasycznym sformułowaniu rachunku Lambeka
 konteksty poprzedników były niepuste.
 Tutaj dopuszczamy kontekst pusty, zgodnie
 z Definicją~\ref{def:ncl-substructural-context-value}.
-Nie dopuszczamy wymiany, osłabiania ani kontrakcji.
+Nie przyjmujemy wymiany, osłabiania ani kontrakcji
+jako reguł tego rachunku. Poniżej wykażemy,
+że nie są one nawet dopuszczalne w jego obrębie.
 W pierwszej kolejności uwzględnimy cięcie;
 jego eliminowalność będzie wymagała osobnego dowodu.
 
@@ -774,7 +776,11 @@ Rachunek $\mathrm L_e$ ma aksjomaty
  \qquad
  \dfrac{}{\varepsilon\Rightarrow e}\ (eR),
 \]
-gdzie $A$ jest dowolną formułą.
+gdzie $A$ jest dowolną formułą. W poniższych
+schematach $A,B,C$ oznaczają dowolne formuły,
+a $\Gamma,\Delta,\Pi$ dowolne skończone konteksty,
+w tym kontekst pusty. Każda instancja reguły
+musi zachowywać wskazaną kolejność konkatenacji.
 Reguły iloczynu i elementu neutralnego mają postać
 \[
 \begin{gathered}
@@ -815,10 +821,14 @@ z Definicji~\ref{def:ncl-substructural-structural-rules}:
  \dfrac{\Gamma\Rightarrow A\qquad\Delta,A,\Pi\Rightarrow B}
        {\Delta,\Gamma,\Pi\Rightarrow B}\ (\mathrm{cut}).
 \]
-Dowód jest skończonym ukorzenionym drzewem sekwentów,
-którego liście są aksjomatami, a każdy pozostały
-węzeł jest wnioskiem jednej z wymienionych reguł,
-z poprzednikami odpowiadającymi jej przesłankom.
+Dowód jest skończonym ukorzenionym drzewem,
+którego węzły są oznaczone sekwentami. Liście
+są oznaczone aksjomatami, a każdy pozostały węzeł
+jest oznaczony wnioskiem jednej instancji reguły.
+Jego bezpośredni potomkowie, w kolejności
+przesłanek tej instancji, są oznaczeni dokładnie
+jej przesłankami. Różne węzły mogą mieć ten sam
+sekwent jako oznaczenie.
 Wysokość dowodu to największa liczba krawędzi
 na drodze od korzenia do liścia.
 Piszemy $\vdash_{\mathrm L_e}\Gamma\Rightarrow B$,
@@ -826,8 +836,9 @@ jeśli istnieje dowód tego sekwentu.
 \end{definicja}
 
 Litery $R$ i $L$ przy nazwie reguły oznaczają,
-że spójnik główny pojawia się odpowiednio
-po prawej lub lewej stronie sekwentu.
+że nowa formuła główna (ze wskazanym spójnikiem
+lub stałą $e$) pojawia się odpowiednio po prawej
+lub lewej stronie sekwentu.
 W regule $(\backslash L)$ kontekst $\Gamma$ musi
 znajdować się przed $A\backslash B$, ponieważ
 $A$ ma być dostarczone z lewej strony.
@@ -858,8 +869,9 @@ bez dodatkowego uzasadnienia.
 W kracie języków formalnych z
 Przykładu~\ref{ex:ncl-substructural-language-model}
 przyjmijmy $v(p)=\{a\}$, $v(q)=\{ab\}$.
-Z definicji residuów otrzymujemy
-$v(p\backslash q)=\{b\}$, więc
+Z definicji residuów oraz obliczenia w końcowej
+części Przykładu~\ref{ex:ncl-substructural-language-model}
+otrzymujemy $v(p\backslash q)=\{b\}$, więc
 \[
  v(p,p\backslash q)=\{ab\}=v(q).
 \]
@@ -891,7 +903,9 @@ Najpierw z dwóch aksjomatów otrzymujemy dowód
 Używamy go jako drugiej przesłanki następnej
 instancji $(\backslash L)$, z
 $\Gamma=(A)$, $\Delta=\varepsilon$,
-$\Pi=(B\backslash C)$:
+$\Pi=(B\backslash C)$; za parametry $A,B,C$
+w schemacie $(\backslash L)$ podstawiamy
+odpowiednio $A,B,C$:
 \[
  \dfrac{A\Rightarrow A\qquad B,B\backslash C\Rightarrow C}
        {A,A\backslash B,B\backslash C\Rightarrow C}\
@@ -904,7 +918,11 @@ $A$ z kontekstu i przenosi je do residuum:
        {A\backslash B,B\backslash C\Rightarrow A\backslash C}\
        (\backslash R).
 \]
-Pełne drzewo dowodu ma wysokość trzy.
+Pierwszy krok ma wysokość jeden, drugi
+wysokość $1+\max(0,1)=2$, a ostatni
+wysokość $1+2=3$. Każdy krok jest regułą
+logiczną; żadna z instancji nie wymaga
+przestawienia ani powielenia kontekstu.
 \end{przyklad}
 
 \subsection{Twierdzenie o poprawności}
@@ -923,10 +941,14 @@ jest spełniony przez $v$.
 Dla wysokości zero sekwent jest aksjomatem.
 W przypadku $(\mathrm{id})$ mamy $v(A)\leq v(A)$
 przez zwrotność porządku, a dla $(eR)$ mamy
-$v(\varepsilon)=e=v(e)$.
+$v(\varepsilon)=e=v(e)$, a więc także
+$v(\varepsilon)\leq v(e)$ przez zwrotność.
 
-Załóżmy, że wszystkie przesłanki ostatniej reguły
-są spełnione, co wynika z założenia indukcyjnego.
+W kroku indukcyjnym rozważmy dowód o dodatniej
+wysokości. Dowód każdej przesłanki ostatniej
+reguły ma wysokość ściśle mniejszą, dlatego
+z założenia indukcyjnego wszystkie przesłanki
+tej reguły są spełnione przez to samo $v$.
 Oznaczmy wartości kontekstów $\Gamma,\Delta,\Pi$
 przez $g,d,t$, a formuł $A,B,C$ przez $a,b,c$.
 Na mocy Definicji~\ref{def:ncl-substructural-context-value}
@@ -946,6 +968,8 @@ $g\cdot(a\cdot b)\cdot d$, więc wniosek jest
 spełniony.
 Dla $(eL)$ przesłanka daje $g\cdot d\leq c$,
 a neutralność daje $g\cdot e\cdot d=g\cdot d$.
+Stąd $g\cdot e\cdot d\leq c$, czyli spełnienie
+wniosku.
 
 Dla $(\backslash R)$ przesłanka oznacza
 $a\cdot g\leq b$. Residuacja daje
@@ -984,7 +1008,10 @@ $(b/a)\cdot a\leq b$ z tego samego stwierdzenia:
 \]
 Każda nierówność wynika odpowiednio
 z monotoniczności, nierówności sprzężenia
-i drugiej przesłanki reguły.
+i drugiej przesłanki reguły. Lewa strona
+jest wartością kontekstu wniosku, a prawa
+wartością jego następnika, więc wniosek
+jest spełniony.
 
 Poprawność cięcia wykazano już w
 Twierdzeniu~\ref{thm:ncl-substructural-structural-soundness},
@@ -997,7 +1024,8 @@ we wszystkich rozważanych monoidach.
 
 \begin{wniosek}[Niedowodliwość i kontrmodele]
 \label{cor:ncl-substructural-lambek-nonderivability}
-Żaden z sekwentów
+Dla różnych zmiennych zdaniowych $p,q$
+żaden z sekwentów
 \[
  q,p\Rightarrow p\cdot q,\qquad
  p\Rightarrow e,\qquad p\Rightarrow p\cdot p
@@ -1015,6 +1043,22 @@ są fałszywe, gdyż odpowiednie słowa są różne.
 Twierdzenie~\ref{thm:ncl-substructural-lambek-soundness}
 wyklucza zatem dowodliwość każdego sekwentu.
 \end{proof}
+
+W konsekwencji żadna z reguł $\mathrm E,\mathrm W,\mathrm C$
+nie jest dopuszczalna w podstawowym rachunku,
+to znaczy nie zachowuje dowodliwości wszystkich
+swoich instancji. Dla wymiany dowodliwą przesłanką
+jest $p,q\Rightarrow p\cdot q$ (dwa aksjomaty
+identyczności i $(\cdot R)$), a niedowodliwym
+wnioskiem pierwszy sekwent z wniosku powyżej.
+Dla osłabiania przesłanką jest aksjomat
+$\varepsilon\Rightarrow e$, a wnioskiem drugi
+sekwent. Dla kontrakcji przesłanką jest
+$p,p\Rightarrow p\cdot p$ (dwa aksjomaty
+identyczności i $(\cdot R)$), a wnioskiem trzeci
+sekwent. Wszystkie trzy kontrprzykłady dotyczą
+zatem dowodliwości, nie tylko zachowania
+spełnienia w ustalonym modelu.
 
 \subsection{Warianty strukturalne}
 
