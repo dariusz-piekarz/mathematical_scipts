@@ -14,7 +14,7 @@ Priorytet: znaczenie matematyczne, teoria dowodu, algebra i zastosowania w infor
 | NCL-04 | Algebry Heytinga | istnieje |
 | NCL-05 | Logika modalna | istnieje |
 | NCL-06 | Semantyka Kripkego i pełność logik modalnych | odebrany |
-| NCL-07 | Logiki parakonsystentne i relewantne | po stabilizacji; odbiór kontrolny otwarty |
+| NCL-07 | Logiki parakonsystentne i relewantne | odebrany |
 | NCL-08 | Logiki substrukturalne i algebry residuowane | plan |
 | NCL-09 | Logika liniowa i semantyka kategorialna | plan |
 | NCL-10 | Logiki temporalne (LTL, CTL, CTL*) | plan |
@@ -46,3 +46,9 @@ Każdy nowy rozdział: definicje, intuicje, semantyka, dowody, przykłady, kontr
 - Audyty matematyczne I–III: commity aa85037, 1e3b8a6, eedc631; 11, 10 i 4 poprawki. Audyt językowy: 25469af; 21 poprawek. Audyt struktury i diagramów: a0ea812; 3 poprawki. Kontrola statyczna stabilizacyjna: 1374 wiersze, 33 etykiety, 26 odsyłaczy z istniejącymi celami, bez wewnętrznych odsyłaczy do późniejszych wyników; 556 unikatowych etykiet w siedmiu rozdziałach. Bilans środowisk i klamer poprawny. Testy skończonych przykładów nie zastępują dowodów.
 - [CI 46197713449](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46197713449) — sukces na commicie da877b7, po synchronizacji katalogu MM oraz zachowujących testy historycznej migracji poprawkach walidatorów 6b53b44 i da877b7. [Artefakt 15284486881](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46197713449/artifacts/15284486881): zweryfikowany SHA-256 archiwum `8ba5a0c1064cbc5951f718da28ef2f2d292eb6094cea7a17b2be8c54060c94ac`. NCL: 201 stron, NCL-07 na stronach PDF 189–201 (drukowanych 184–196); SHA-256 PDF `b6c0fff6f0b8c612bbfe6dee62e5f85fff60c46a7ee2a96a625a3667b0cae82a`. Końcowy log nie zawiera ostrzeżeń, błędów ani komunikatów Overfull/Underfull. Oględziny 13 stron w układzie przeglądowym oraz dwóch diagramów w powiększeniu nie ujawniły usterek graficznych.
 - Stabilizacja zakończona na wskazanym źródle; osobny audyt kontrolny pozostaje otwarty. Kolejny blok po odbiorze: NCL-08.
+
+## NCL-07 — audyt kontrolny, 2026-11-29
+
+- Źródło identyczne z wersją odebraną w CI 46197713449: blob `ec66b0454a4a98263e0397fa72a0d431d765d3cf`, 1374 wiersze. Zgodność katalogu z plikiem głównym, 556/556 unikatowych etykiet skryptu, 33 etykiety rozdziału, 26/26 rozwiązanych odsyłaczy rozdziału, brak wewnętrznych odsyłaczy do późniejszych wyników i poprawne zagnieżdżenie środowisk.
+- Dodatkowa niezależna kontrola skończonych przykładów: 5908 konsekwencji tablicowych porównanych z wartościowaniami LP/FDE, 5908 przypadków odzyskiwania konsekwencji klasycznej i 25 par wartości dla implikacji z testem wyróżnienia; łącznie 11841 przypadków bez rozbieżności. Kontrola obejmuje zbiory przesłanek puste, jedno- i dwuelementowe z ustalonej rodziny 14 formuł. Testy są kontrolą regresji, nie zastępują ogólnych dowodów.
+- Odbiór wizualny i logi z poprzedniego audytu zachowują ważność dla identycznego źródła. Nie zmieniano rozdziału ani nie uruchamiano dodatkowego CI. Audyt kontrolny: bez wykrytych usterek, rozdział zamknięty. Kolejny etap: NCL-08 — logiki substrukturalne i algebry residuowane.
