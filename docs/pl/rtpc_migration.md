@@ -14,3 +14,7 @@
 ## Warunki odbioru
 
 Rozliczyć archiwalne IT i testy; wyodrębnić wspólne twierdzenia bez utraty dowodów; zachować oryginalne etykiety; zastąpić historyczne odsyłacze kwalifikowane AM1/AF/ME po rejestracji; sprawdzić zależności AM II/FSG/DT/ME. Audyt każdego rozdziału do stabilizacji i audyt kontrolny; kompilacja PDF, kontrola wizualna, indeks i CI; dopiero potem usunięcie starych aktywnych jednostek i aktualizacja katalogu/inwentarza. Wersja kandydacka ma świadomie zachowane źródła, nie stanowi zakończonej migracji.
+
+## Iteracja 2 — uogólnione pochodne
+
+Wydzielono część I: cztery pochodne Diniego, relacje z pochodną zwykłą i przykład; przeniesiono bez zmiany etykiet cały blok pochodnej aproksymatywnej z szerokiej całki Denjoya (definicja, jednoznaczność, liniowość, reguły rachunku i kontrprzykład). Definicja Perrona odsyła do nowej części; zachowano historyczne etykiety definicji i lematu Perrona. Dodano pomost ME25/28: punkty Lebesgue'a, odtworzenie pochodnej pierwotnej, różniczkowanie dwóch miar, przykład atomu, Rademacher. Pełne dowody miarowe pozostają w ME. BV/AC i ACG/ACG* nadal wymagają rozdzielenia, audyt i kompilacja nie wykonane.
