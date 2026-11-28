@@ -1796,3 +1796,416 @@ rozmiar wyjściowego dowodu: indukcja dla
 głównych wystąpień korzysta ze spadku
 złożoności formuły, nawet gdy wysokość
 nowego dowodu jest większa.
+
+\section{Własność podformuły i rozstrzygalność}
+
+\subsection{Analityczność dowodów}
+
+\begin{definicja}[Podformuły i rozmiar sekwentu]
+\label{def:ncl-substructural-subformula-size}
+Zbiór podformuł $\operatorname{Sub}(A)$ definiujemy
+rekurencyjnie. Dla zmiennej $p$ oraz stałej $e$ mamy
+$\operatorname{Sub}(p)=\{p\}$ i
+$\operatorname{Sub}(e)=\{e\}$. Dla każdego
+$\circ\in\{\cdot,\backslash,/\}$ przyjmujemy
+\[
+ \operatorname{Sub}(U\circ V)=
+ \{U\circ V\}\cup\operatorname{Sub}(U)
+                  \cup\operatorname{Sub}(V).
+\]
+Podformułami sekwentu nazywamy wszystkie podformuły
+jego formuł, po obu stronach znaku $\Rightarrow$.
+
+Rozmiar formuły liczy wszystkie węzły jej drzewa
+składniowego:
+\[
+ |p|=|e|=1,\qquad
+ |U\circ V|=1+|U|+|V|.
+\]
+Dla kontekstu $\Gamma=(A_1,\ldots,A_n)$ piszemy
+$|\Gamma|_{\mathrm f}=\sum_{i=1}^n|A_i|$,
+w szczególności $|\varepsilon|_{\mathrm f}=0$.
+Rozmiar sekwentu to
+\[
+ w(\Gamma\Rightarrow B)=|\Gamma|_{\mathrm f}+|B|.
+\]
+\end{definicja}
+
+Rozmiar $|A|$ nie jest tym samym co złożoność $c(A)$
+z Definicji~\ref{def:ncl-substructural-cut-free}.
+W szczególności stała $e$ ma rozmiar jeden,
+mimo że nie zawiera spójnika binarnego.
+To rozróżnienie jest potrzebne, aby wsteczne
+zastosowanie $(eL)$ także zmniejszało miarę.
+
+\begin{twierdzenie}[Własność podformuły]
+\label{thm:ncl-substructural-subformula}
+Każda formuła występująca w dowodzie bez cięcia
+w $\mathrm L_e$ jest podformułą pewnej formuły
+sekwentu końcowego.
+\end{twierdzenie}
+\begin{proof}
+Najpierw zauważmy, że relacja bycia podformułą
+jest przechodnia. Jeżeli $A$ jest podformułą $B$,
+to $\operatorname{Sub}(A)\subseteq\operatorname{Sub}(B)$:
+dowodzimy tego indukcją po budowie $B$.
+Dla zmiennej i stałej jedynym przypadkiem jest
+$A=B$. Dla $B=U\circ V$ mamy albo $A=B$,
+albo $A\in\operatorname{Sub}(U)$, albo
+$A\in\operatorname{Sub}(V)$.
+W dwóch ostatnich przypadkach stosujemy
+założenie indukcyjne odpowiednio do $U$ lub $V$
+oraz definicję $\operatorname{Sub}(B)$.
+
+Sprawdźmy teraz każdą regułę inną niż cięcie.
+Formuły kontekstowe pozostają podformułami
+wniosku, ponieważ każda z nich występuje
+bez zmiany w jego kontekście.
+Dla $(\cdot R)$ następniki przesłanek $U,V$
+są podformułami następnika $U\cdot V$ wniosku.
+Dla $(\cdot L)$ wyróżnione formuły poprzednika
+$U,V$ stają się argumentami $U\cdot V$,
+a następnik pozostaje niezmieniony.
+Dla $(eL)$ wszystkie formuły przesłanki
+pozostają we wniosku; dodawana jest tylko $e$.
+Dla $(\backslash R)$ usuwane z kontekstu $U$
+oraz następnik $V$ są podformułami $U\backslash V$.
+Dla $(/R)$ odpowiadające formuły są podformułami
+$V/U$.
+Dla $(\backslash L)$ następnik pierwszej przesłanki
+$U$ i wyróżniona formuła $V$ z drugiej przesłanki
+są podformułami $U\backslash V$ we wniosku.
+Dla $(/L)$ są one podformułami $V/U$.
+Aksjomaty nie mają przesłanek.
+
+Zatem każda formuła dowolnej przesłanki
+jest podformułą pewnej formuły wniosku.
+Idąc od dowolnego węzła dowodu w stronę
+korzenia i stosując przechodniość relacji
+bycia podformułą na każdej krawędzi,
+otrzymujemy żądane stwierdzenie.
+\end{proof}
+
+\begin{wniosek}[Istnienie dowodów analitycznych]
+\label{cor:ncl-substructural-analytic-proof}
+Każdy sekwent dowodliwy w $\mathrm L_e$
+ma dowód wykorzystujący wyłącznie
+podformuły sekwentu końcowego.
+\end{wniosek}
+\begin{proof}
+Twierdzenie~\ref{thm:ncl-substructural-cut-elimination}
+daje dowód bez cięcia, a
+Twierdzenie~\ref{thm:ncl-substructural-subformula}
+zapewnia żądaną własność tego dowodu.
+\end{proof}
+
+\subsection{Przeszukiwanie reguł wstecz}
+
+\begin{lemat}[Ścisły spadek rozmiaru]
+\label{lem:ncl-substructural-search-decrease}
+Niech sekwenty $Q_1,\ldots,Q_k$ będą przesłankami
+nieaksjomatycznej reguły logicznej bez cięcia,
+a $Q$ jej wnioskiem. Wówczas
+\[
+ w(Q)=1+\sum_{i=1}^k w(Q_i).
+\]
+W szczególności każda przesłanka ma rozmiar
+ściśle mniejszy od rozmiaru wniosku.
+\end{lemat}
+\begin{proof}
+Dla $(\cdot R)$ rozmiar wniosku wynosi
+\[
+ |\Gamma|_{\mathrm f}+|\Delta|_{\mathrm f}
+ +1+|U|+|V|,
+\]
+natomiast suma rozmiarów przesłanek wynosi
+$|\Gamma|_{\mathrm f}+|U|+
+ |\Delta|_{\mathrm f}+|V|$.
+Różnica wynosi jeden.
+Dla $(\cdot L)$ rozmiar wniosku wynosi
+\[
+ |\Gamma|_{\mathrm f}+1+|U|+|V|
+ +|\Delta|_{\mathrm f}+|C|,
+\]
+a rozmiar przesłanki różni się od niego
+tylko brakiem składnika $1$.
+Dla $(eL)$ rozmiar wniosku jest równy
+rozmiarowi przesłanki powiększonemu o $|e|=1$.
+
+Dla $(\backslash R)$ rozmiar wniosku to
+$|\Gamma|_{\mathrm f}+1+|U|+|V|$,
+a rozmiar przesłanki
+$|U|+|\Gamma|_{\mathrm f}+|V|$.
+Dla $(/R)$ rozmiar wniosku to
+$|\Gamma|_{\mathrm f}+1+|V|+|U|$,
+a rozmiar przesłanki
+$|\Gamma|_{\mathrm f}+|U|+|V|$.
+W obu przypadkach różnica wynosi jeden.
+
+Dla $(\backslash L)$ rozmiar wniosku to
+\[
+ |\Delta|_{\mathrm f}+|\Gamma|_{\mathrm f}
+ +1+|U|+|V|+|\Pi|_{\mathrm f}+|C|,
+\]
+natomiast suma rozmiarów dwóch przesłanek wynosi
+\[
+ (|\Gamma|_{\mathrm f}+|U|)
+ +(|\Delta|_{\mathrm f}+|V|+|\Pi|_{\mathrm f}+|C|).
+\]
+Dla $(/L)$ rozmiar wniosku jest równy
+\[
+ |\Delta|_{\mathrm f}+1+|V|+|U|
+ +|\Gamma|_{\mathrm f}+|\Pi|_{\mathrm f}+|C|,
+\]
+a suma rozmiarów przesłanek jest taka sama
+jak w przypadku $(\backslash L)$.
+Ponownie różnica wynosi jeden.
+Wszystkie rozmiary sekwentów są dodatnie,
+ponieważ następnik jest formułą o rozmiarze
+co najmniej jeden. Stąd każda przesłanka
+ma rozmiar mniejszy niż wniosek.
+\end{proof}
+
+\begin{definicja}[Kandydaci na ostatnią regułę]
+\label{def:ncl-substructural-backward-rules}
+Dla zadanego sekwentu $Q=\Gamma\Rightarrow B$
+tworzymy skończoną rodzinę list przesłanek
+według następujących zasad.
+Każda lista odpowiada jednej instancji
+reguły logicznej o wniosku $Q$.
+\begin{enumerate}
+ \item Jeśli $B=U\cdot V$, bierzemy wszystkie
+       rozcięcia $\Gamma=(X,Y)$ na dwa kolejne bloki
+       i listy $(X\Rightarrow U,\ Y\Rightarrow V)$.
+ \item Jeśli $B=U\backslash V$, bierzemy jednoelementową
+       listę $(U,\Gamma\Rightarrow V)$.
+       Jeśli $B=V/U$, bierzemy listę
+       $(\Gamma,U\Rightarrow V)$.
+ \item Dla każdego wystąpienia $U\cdot V$ w $\Gamma$
+       zapisujemy $\Gamma=(X,U\cdot V,Y)$
+       i bierzemy listę $(X,U,V,Y\Rightarrow B)$.
+ \item Dla każdego wystąpienia $e$ zapisujemy
+       $\Gamma=(X,e,Y)$ i bierzemy listę
+       $(X,Y\Rightarrow B)$.
+ \item Dla każdego wystąpienia $U\backslash V$
+       zapisujemy $\Gamma=(K,U\backslash V,Z)$.
+       Dla każdego rozcięcia $K=(Y,X)$
+       bierzemy listę
+       $(X\Rightarrow U,\ Y,V,Z\Rightarrow B)$.
+ \item Dla każdego wystąpienia $V/U$ zapisujemy
+       $\Gamma=(Y,V/U,K)$. Dla każdego rozcięcia
+       $K=(X,Z)$ bierzemy listę
+       $(X\Rightarrow U,\ Y,V,Z\Rightarrow B)$.
+\end{enumerate}
+W każdym rozcięciu dopuszczamy puste bloki.
+Aksjomaty $(\mathrm{id})$ oraz $(eR)$
+sprawdzamy osobno.
+\end{definicja}
+
+\begin{lemat}[Zupełność listy kandydatów]
+\label{lem:ncl-substructural-backward-exhaustive}
+Jeżeli $Q$ nie jest aksjomatem i jest wnioskiem
+reguły rachunku bez cięcia, to lista jej przesłanek
+należy do rodziny z
+Definicji~\ref{def:ncl-substructural-backward-rules}.
+Każda lista z tej rodziny jest listą przesłanek
+pewnej poprawnej instancji reguły o wniosku $Q$.
+\end{lemat}
+\begin{proof}
+Reguły prawe są wyznaczone przez główny spójnik
+następnika. Dla $(\cdot R)$ konteksty przesłanek
+muszą tworzyć rozcięcie poprzednika wniosku
+na dwa kolejne bloki. Właśnie wszystkie takie
+rozcięcia występują w punkcie 1.
+Dla obu residuów reguła prawa ma jednoznacznie
+określoną przesłankę z punktu 2.
+
+Dla reguły lewej należy wybrać wystąpienie
+jej formuły głównej. Dla $(\cdot L)$ i $(eL)$
+otoczenia tej formuły są jednoznacznie wyznaczone
+przez jej pozycję; przesłanki podano w punktach 3 i 4.
+Dla $(\backslash L)$ kontekst bezpośrednio
+przed główną formułą ma postać $(Y,X)$,
+gdzie $X$ jest poprzednikiem pierwszej przesłanki.
+Wszystkie możliwości odpowiadają rozcięciom
+w punkcie 5. Dla $(/L)$ analogiczny wybór
+dotyczy bloku po głównej formule:
+musi mieć postać $(X,Z)$.
+Punkt 6 wylicza wszystkie jego rozcięcia.
+Nie ma innych reguł w rachunku bez cięcia.
+
+Odwrotnie, dla każdej listy z punktów 1--6
+podstawienie wybranych formuł i bloków
+do odpowiedniej reguły z
+Definicji~\ref{def:ncl-substructural-lambek}
+daje dokładnie sekwent $Q$ jako wniosek.
+W szczególności w punktach 5 i 6
+konkatenacje odtwarzają odpowiednio
+$(Y,X,U\backslash V,Z)$ i $(Y,V/U,X,Z)$,
+zgodnie z wybranymi rozcięciami.
+\end{proof}
+
+\subsection{Algorytm rozstrzygający}
+
+\begin{twierdzenie}[Rozstrzygalność rachunku Lambeka]
+\label{thm:ncl-substructural-lambek-decidability}
+Istnieje algorytm, który dla każdego sekwentu
+$\Gamma\Rightarrow B$ kończy działanie i rozstrzyga
+jego dowodliwość w $\mathrm L_e$.
+Jeżeli odpowiedź jest twierdząca, algorytm
+może zwrócić konkretny dowód bez cięcia.
+\end{twierdzenie}
+\begin{proof}
+Dla sekwentu $Q$ wykonujemy następującą procedurę:
+\begin{enumerate}
+ \item Jeśli $Q$ jest aksjomatem, zwracamy odpowiedź
+       twierdzącą i dowód jednoelementowy.
+ \item Wyliczamy wszystkie listy przesłanek
+       z Definicji~\ref{def:ncl-substructural-backward-rules}.
+ \item Dla każdej listy wywołujemy procedurę
+       rekurencyjnie dla jej przesłanek.
+       Jeśli wszystkie odpowiedzi dla pewnej listy
+       są twierdzące, zwracamy odpowiedź twierdzącą.
+       Dowód otrzymujemy przez dołączenie
+       uzyskanych dowodów pod odpowiednią regułą.
+ \item Jeżeli dla każdej listy co najmniej jedna
+       odpowiedź jest przecząca (lub nie ma żadnej
+       listy), zwracamy odpowiedź przeczącą.
+\end{enumerate}
+Liczba kandydatów jest skończona: kontekst
+ma skończenie wiele pozycji, a ciąg długości
+$n$ ma dokładnie $n+1$ rozcięć na dwa kolejne
+bloki, w tym dwa rozcięcia skrajne, jeśli $n>0$.
+Dla $n=0$ istnieje jedno rozcięcie
+$(\varepsilon,\varepsilon)$.
+Równość formuł i ich głównych symboli
+można sprawdzić syntaktycznie na skończonych
+drzewach składniowych.
+Na mocy Lematu~\ref{lem:ncl-substructural-search-decrease}
+każde wywołanie rekurencyjne dotyczy sekwentu
+o mniejszym dodatnim rozmiarze.
+Indukcja względem tego rozmiaru dowodzi
+zakończenia procedury: wszystkie wywołania
+dla przesłanek kończą się z założenia indukcyjnego,
+a ich liczba jest skończona.
+
+Poprawność odpowiedzi dowodzimy również
+indukcyjnie względem $w(Q)$.
+Jeśli algorytm zwraca odpowiedź twierdzącą
+w punkcie 1, sekwent ma dowód bez cięcia.
+Jeśli zwraca ją w punkcie 3, każda przesłanka
+ma dowód bez cięcia na mocy założenia indukcyjnego.
+Lemat~\ref{lem:ncl-substructural-backward-exhaustive}
+zapewnia, że można zastosować odpowiednią regułę
+i otrzymać dowód $Q$ bez cięcia.
+
+Odwrotnie, załóżmy, że $Q$ ma dowód bez cięcia.
+Jeżeli jest aksjomatem, algorytm wykrywa to
+w punkcie 1. Jeżeli nie jest aksjomatem,
+ostatnia reguła dowodu wyznacza jedną z list
+z punktu 2 na mocy tego samego lematu.
+Każda jej przesłanka ma dowód bez cięcia
+i mniejszy rozmiar, więc na mocy założenia
+indukcyjnego procedura zwróci dla niej odpowiedź
+twierdzącą. Zatem procedura dla $Q$ albo
+zakończyła się już wcześniej odpowiedzią
+twierdzącą, albo wykryje tę listę i zwróci
+taką odpowiedź w punkcie 3.
+Odpowiedź przecząca jest więc równoważna
+brakowi dowodu bez cięcia.
+Twierdzenie~\ref{thm:ncl-substructural-cut-elimination}
+utożsamia istnienie takiego dowodu z dowodliwością
+w $\mathrm L_e$.
+\end{proof}
+
+\begin{przyklad}[Przeszukiwanie z rozcięciem kontekstu]
+\label{ex:ncl-substructural-search-split}
+Dla sekwentu $p,p\backslash q\Rightarrow q\cdot e$
+jednym z kandydatów jest $(\cdot R)$.
+Rozcięcie po ostatniej formule poprzednika daje
+przesłanki $p,p\backslash q\Rightarrow q$
+oraz $\varepsilon\Rightarrow e$.
+Druga jest aksjomatem, a w pierwszej stosujemy
+wstecz $(\backslash L)$, wybierając cały blok
+$(p)$ jako poprzednik pierwszej przesłanki.
+Powstają aksjomaty $p\Rightarrow p$ i $q\Rightarrow q$.
+Odtworzenie reguł daje dowód
+\[
+ \dfrac{
+ \dfrac{p\Rightarrow p\qquad q\Rightarrow q}
+       {p,p\backslash q\Rightarrow q}
+ \qquad \varepsilon\Rightarrow e}
+ {p,p\backslash q\Rightarrow q\cdot e}.
+\]
+Inne rozcięcia mogłyby prowadzić do niepowodzenia;
+do dowodu wystarczy jeden udany wybór.
+
+W przypadku sekwentu $q,p\Rightarrow p\cdot q$,
+gdzie $p,q$ są różnymi zmiennymi, nie ma reguły
+lewej ani aksjomatu. Jedynymi kandydatami są trzy
+rozcięcia dla $(\cdot R)$:
+\[
+\begin{array}{ll}
+ \varepsilon\Rightarrow p,&q,p\Rightarrow q,\\
+ q\Rightarrow p,&p\Rightarrow q,\\
+ q,p\Rightarrow p,&\varepsilon\Rightarrow q.
+\end{array}
+\]
+W każdym wierszu obie przesłanki zawierają
+tylko zmienne, żadna nie jest aksjomatem
+i żadna nie ma kandydatów na ostatnią regułę.
+Algorytm odrzuca zatem sekwent, zgodnie
+z Wnioskiem~\ref{cor:ncl-substructural-lambek-nonderivability}.
+\end{przyklad}
+
+\begin{stwierdzenie}[Ograniczenie rozmiaru dowodu bez cięcia]
+\label{prop:ncl-substructural-proof-size-bound}
+Jeżeli dowód bez cięcia ma korzeń $Q$,
+to ma co najwyżej $w(Q)$ węzłów.
+\end{stwierdzenie}
+\begin{proof}
+Przeprowadzamy indukcję względem struktury dowodu.
+Aksjomat ma jeden węzeł, a rozmiar jego sekwentu
+jest co najmniej jeden. Dla węzła o przesłankach
+$Q_1,\ldots,Q_k$ liczba węzłów poddrzew
+jest na mocy założenia indukcyjnego ograniczona
+przez $\sum_i w(Q_i)$.
+Po dodaniu węzła korzenia otrzymujemy ograniczenie
+$1+\sum_i w(Q_i)=w(Q)$ na mocy
+Lematu~\ref{lem:ncl-substructural-search-decrease}.
+\end{proof}
+
+Ograniczenie dotyczy pojedynczego dowodu,
+nie całego drzewa przeszukiwania alternatywnych
+instancji reguł. W szczególności z liniowego
+ograniczenia liczby węzłów dowodu nie wynika
+wielomianowy czas wyczerpującego przeszukiwania.
+Własność podformuły pozwala jednak ograniczyć
+symbole formuł używanych podczas wyszukiwania,
+a ścisły spadek rozmiaru wyklucza zapętlenie.
+
+W rachunku rozszerzonym o kontrakcję reguła
+czytana wstecz może zwiększać rozmiar sekwentu.
+Powyższego argumentu o zakończeniu nie można
+więc bez zmian zastosować do takiego rozszerzenia.
+Nie wyprowadzamy też rozstrzygalności innych
+rachunków substrukturalnych jedynie z ich
+pełności algebraicznej.
+
+\section{Podsumowanie}
+
+Uporządkowane konteksty i residuacja nieprzemienna
+pozwalają rozdzielić trzy reguły strukturalne,
+które w klasycznej logice zdań są zwykle
+wbudowane w sposób rozumienia przesłanek.
+Algebraicznie odpowiadają one przemienności,
+całkowitości oraz nierówności $a\leq a\cdot a$.
+W podstawowym rachunku Lambeka otrzymaliśmy
+poprawność, pełność, eliminację cięcia
+i rozstrzygalność. Pełność rozszerzeń strukturalnych
+wykazaliśmy niezależnie od eliminacji cięcia,
+której w tej sekcji dla nich nie dowodziliśmy.
+W następnym rozdziale przejdziemy do logiki liniowej,
+w której systematycznie rozróżnia się spójniki
+addytywne i multiplikatywne oraz kontroluje
+użycie reguł strukturalnych.
