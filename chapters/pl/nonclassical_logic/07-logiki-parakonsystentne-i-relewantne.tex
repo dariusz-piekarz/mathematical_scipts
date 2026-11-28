@@ -83,9 +83,15 @@ Wówczas $v(\neg p)=\mathsf B$,
 a obie przesłanki są wyróżnione,
 podczas gdy $v(q)$ nie jest wyróżniona.
 W LP można zamiast tego przyjąć
-$v(q)=\mathsf F$; jest to dopuszczalne
-wartościowanie w podmacierzy LP
-ze Stwierdzenia~\ref{prop:ncl-four-reducts}.
+$v(q)=\mathsf F$; obie użyte wartości
+należą do podmacierzy LP ze
+Stwierdzenia~\ref{prop:ncl-four-reducts}.
+Wartość $\mathsf F$ oznacza w tym przypadku
+obecność informacji przeciwko $q$, a nie
+brak informacji w obu kierunkach.
+W obu przykładach $p,q$ są różnymi
+zmiennymi, a pozostałym zmiennym
+można nadać dowolne dopuszczalne wartości.
 Obie logiki są zatem parakonsystentne.
 \end{przyklad}
 
@@ -185,6 +191,24 @@ Gdyby równoważność zachodziła, dla
 $\Gamma=\{A\Rightarrow_{\mathrm m}B\}$
 zwrotność konsekwencji dawałaby jej prawą
 stronę, a więc również modus ponens.
+Dokładniej, w LP zachodzi kierunek
+\[
+ \Gamma,A\models_{\mathrm{LP}} B
+ \quad\Longrightarrow\quad
+ \Gamma\models_{\mathrm{LP}} A\Rightarrow_{\mathrm m}B.
+\]
+Jeżeli wartościowanie wyróżnia $\Gamma$,
+to albo $A$ jest wyróżniona i wówczas
+z założenia $B$ jest wyróżniona,
+albo $v(A)=\mathsf F$ i wtedy
+$v(\neg A)=\mathsf T$.
+W obu przypadkach alternatywa $\neg A\vee B$
+jest wyróżniona. Kierunek odwrotny zawodzi,
+jak pokazuje powyższy argument.
+W FDE zawodzi również kierunek prosty:
+$p\models_{\mathrm{FDE}}p$ przez zwrotność,
+ale $\not\models_{\mathrm{FDE}}\neg p\vee p$,
+co wykazano w poprzednim stwierdzeniu.
 Nie wyklucza to wprowadzenia innych
 spójników implikacji, których semantyka
 zapewnia odrywanie.
@@ -249,9 +273,9 @@ Jest to dokładnie warunek wyróżnienia $B$.
 
 \begin{twierdzenie}[Odzyskiwanie konsekwencji klasycznej w LP]
 \label{thm:ncl-paraconsistent-classical-recovery}
-Niech $\Gamma$ będzie zbiorem formuł,
-a $A$ formułą podstawowego języka
-$\neg,\wedge,\vee$.
+Niech $\Gamma$ będzie dowolnym zbiorem formuł
+podstawowego języka $\neg,\wedge,\vee$,
+a $A$ formułą tego samego języka.
 Niech $P$ będzie zbiorem wszystkich zmiennych
 w $\Gamma\cup\{A\}$. W rozszerzeniu LP o $\circ$
 zachodzi
@@ -268,12 +292,32 @@ $\circ p$ dla $p\in P$, to żadna z tych
 zmiennych nie przyjmuje $\mathsf B$.
 Pozostają dokładnie $\mathsf T,\mathsf F$.
 Te dwie wartości tworzą podalgebrę
-dla negacji, koniunkcji i alternatywy;
-wprost ze wzorów w
+dla negacji, koniunkcji i alternatywy.
+Istotnie, pisząc $j(t)=(t,1-t)$ dla
+$t\in\{0,1\}$, na mocy
 Definicji~\ref{def:ncl-four-values}
-otrzymujemy zwykłe klasyczne tablice tych
-spójników. Indukcja po budowie formuł daje
-zatem klasyczne wartości wszystkich formuł
+otrzymujemy
+\[
+\begin{aligned}
+ \neg j(t)&=j(1-t),\\
+ j(t)\wedge j(u)
+ &=(\min(t,u),\max(1-t,1-u))
+ =j(\min(t,u)),\\
+ j(t)\vee j(u)
+ &=(\max(t,u),\min(1-t,1-u))
+ =j(\max(t,u)).
+\end{aligned}
+\]
+Definiujemy klasyczne wartościowanie $w$
+na $P$ przez $v(p)=j(w(p))$ i przedłużamy
+je poza $P$ dowolnie. Dla każdej formuły
+$C$ o zmiennych z $P$ indukcja daje
+$v(C)=j(w(C))$: dla zmiennej jest to
+definicja $w$, a dla każdego z trzech
+spójników stosujemy odpowiednią równość
+powyżej do argumentów, dla których
+zachodzi założenie indukcyjne.
+Dotyczy to wszystkich formuł
 w $\Gamma\cup\{A\}$. Wyróżnienie w tej
 podalgebrze oznacza wartość $\mathsf T$.
 Klasyczna konsekwencja daje więc prawą stronę.
@@ -400,8 +444,17 @@ zawiera ona jednocześnie $i_0 A$ i $i_1 A$.
 W rachunku LP zamykamy ponadto gałąź
 zawierającą $+_0 A$ i $-_0 A$.
 Rachunek FDE nie ma tej dodatkowej reguły.
+Tablicą jest skończone drzewo, którego
+korzeń jest gałęzią początkową, a następniki
+każdego rozwiniętego węzła są dokładnie
+gałęziami otrzymanymi z jednej reguły
+rozkładu. Zamkniętych gałęzi nie rozwijamy.
 Tablicę nazywamy zamkniętą, jeśli
 wszystkie jej końcowe gałęzie są zamknięte.
+Tablica nierozwinięta do końca nie musi
+rozstrzygać konsekwencji: otwartą gałąź
+z warunkami złożonymi trzeba jeszcze
+rozłożyć albo zamknąć.
 \end{definicja}
 Sama obecność warunków $+_1 A$ i $-_1 A$
 nie jest podstawą zamknięcia gałęzi
@@ -684,9 +737,14 @@ również implikację; z dowiedzionego
 modus ponens wyróżnia $B$.
 Argument nie wymaga skończoności $\Gamma$.
 
-Wartościowanie $v(p)=\mathsf B$,
-$v(q)=\mathsf F$ pozostaje dopuszczalne
-po rozszerzeniu języka. Wyróżnia $p$
+Wartościowanie określone na zmiennych
+przez $v(p)=\mathsf B$,
+$v(q)=\mathsf F$ (dla różnych $p,q$)
+i dowolne dopuszczalne wartości dla
+pozostałych zmiennych można przedłużyć
+na rozszerzony język: operacja
+$\Rightarrow_{\mathrm d}$ jest określona
+na całym nośniku i nie wyprowadza poza niego. Wyróżnia $p$
 oraz $\neg p$, lecz nie $q$.
 Dlatego zasada eksplozji nadal zawodzi.
 \end{proof}
@@ -835,7 +893,8 @@ Relację spełniania definiujemy przez
 \end{aligned}
 \]
 W rozważanej klasie demonstracyjnej
-wymagamy jedynie $(x^*)^*=x$ oraz
+wymagamy jedynie $(x^*)^*=x$ dla każdego
+$x\in W$ oraz, dla wszystkich $y,z\in W$,
 \[
  R o y z\iff y=z.
 \]
@@ -1023,8 +1082,10 @@ Dla $X,Y,Z\subseteq W$ określamy
                        (Rxyz\Rightarrow z\in Z)\}.
 \end{aligned}
 \]
-Kwantyfikatory nieoznaczone ograniczeniem
-przebiegają po $W$. Dla formuły $A$
+Wszystkie zmienne po prawej stronie
+definicji przebiegają po $W$, w tym zmienna
+wyznaczająca element zbioru wynikowego.
+Dla ustalonego modelu i formuły $A$
 piszemy $\llbracket A\rrbracket
 =\{x\in W:x\Vdash A\}$.
 \end{definicja}
@@ -1215,6 +1276,13 @@ osłabianie zawodzi dla $Y=\{1\}$,
 bo $Y\not\subseteq\{0\}$.
 Kontrakcja zawodzi również dla $Y=\{1\}$,
 bo $\{1\}\not\subseteq\{2\}$.
+Konkretnie dla pierwszego schematu
+bierzemy $X=Z=E=\{0\}$: wówczas $X\subseteq Z$,
+lecz $X\star Y=\{1\}\not\subseteq Z$.
+Dla drugiego schematu bierzemy $X=E$,
+$Y=\{1\}$ i $Z=\{2\}$. Mamy
+$X\star Y\star Y=\{2\}\subseteq Z$,
+lecz $X\star Y=\{1\}\not\subseteq Z$.
 Nie oznacza to, że każda logika relewantna
 odrzuca kontrakcję: w szczególności
 standardowy rachunek $\mathrm R$
@@ -1223,6 +1291,17 @@ Przykład dowodzi, że sama residuacja
 nie wymusza ani osłabiania, ani kontrakcji.
 Nie jest natomiast dowodem wzajemnej
 niezależności obu reguł.
+Należy rozróżnić osłabianie kontekstu
+iloczynowego od monotoniczności zwykłej
+konsekwencji określonej przez zachowanie
+prawdziwości w wyróżnionym stanie.
+Jeżeli każda ocena spełniająca $\Gamma$
+w wyróżnionym stanie spełnia również $B$,
+to tym bardziej każda ocena spełniająca
+$\Delta\supseteq\Gamma$ spełnia $B$.
+Monotoniczność tej relacji zachodzi
+niezależnie od powyższych nierówności
+dla $\star$.
 Systematyczne badanie rachunków
 z wybranymi regułami strukturalnymi
 pozostawiamy do kolejnego rozdziału.
