@@ -1,0 +1,96 @@
+"""L1.5.8b: local runtime profile validation, not runtime attestation.
+
+No I/O, subprocess, HTTP, model discovery, installation or authority grants.
+The configured identity and resource limits are declarations only.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+
+VERSION = "0.1.0"
+MAX_PROFILE_BYTES = 4096
+ENDPOINT = "http://127.0.0.1:11434/v1/responses"
+_SHA = re.compile(r"[0-9a-f]{64}")
+_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,95}(?::[A-Za-z0-9][A-Za-z0-9_.-]{0,63})?")
+_VERSION = re.compile(r"[0-9][A-Za-z0-9.+-]{0,47}")
+_LICENSE = re.compile(r"[A-Za-z0-9][A-Za-z0-9.+-]{0,63}")
+_LIMITS = {
+    "ram_mib": (512, 65536),
+    "cpu_threads": (1, 16),
+    "timeout_seconds": (1, 600),
+    "max_input_bytes": (1, 32768),
+    "max_output_tokens": (1, 4096),
+}
+_FIELDS = {"schema_version", "runtime", "runtime_version", "endpoint",
+           "model", "model_sha256", "license_id", "limits"}
+
+
+def _unique_pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate key")
+        result[key] = value
+    return result
+
+
+def _invalid_constant(_):
+    raise ValueError("nonfinite number")
+
+
+def _match(pattern, value):
+    return type(value) is str and pattern.fullmatch(value) is not None
+
+
+def validate_profile(raw: bytes | None) -> dict:
+    """Validate a bounded JSON document, without probing any local service."""
+    base = {"schema_version": 1, "validator_version": VERSION,
+            "status": "blocked", "profile": None, "profile_sha256": None,
+            "runtime_verified": False, "model_verified": False,
+            "license_verified": False, "limits_enforced": False,
+            "offline_verified": False, "transport_available": False,
+            "available": False, "model_called": False,
+            "automatic_fallback": False, "external_transfer_allowed": False,
+            "external_cost_minor_units": 0, "execution_allowed": False,
+            "certificate": False}
+
+    def reject(error):
+        return {**base, "error": error}
+
+    if raw is None:
+        return reject("profile_not_configured")
+    if type(raw) is not bytes or not 1 <= len(raw) <= MAX_PROFILE_BYTES:
+        return reject("invalid_profile_bytes")
+    try:
+        profile = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_pairs,
+                             parse_constant=_invalid_constant)
+    except (ValueError, RecursionError):
+        return reject("invalid_profile_json")
+    if type(profile) is not dict or set(profile) != _FIELDS:
+        return reject("invalid_profile_fields")
+    if type(profile["schema_version"]) is not int or profile["schema_version"] != 1:
+        return reject("unsupported_profile_schema")
+    if profile["runtime"] != "ollama" or type(profile["runtime"]) is not str:
+        return reject("unsupported_runtime")
+    if profile["endpoint"] != ENDPOINT or type(profile["endpoint"]) is not str:
+        return reject("endpoint_not_allowed")
+    if not _match(_VERSION, profile["runtime_version"]):
+        return reject("invalid_runtime_version")
+    if not _match(_NAME, profile["model"]):
+        return reject("invalid_model_name")
+    if not _match(_SHA, profile["model_sha256"]):
+        return reject("invalid_model_digest")
+    if not _match(_LICENSE, profile["license_id"]):
+        return reject("invalid_license_id")
+    limits = profile["limits"]
+    if type(limits) is not dict or set(limits) != set(_LIMITS):
+        return reject("invalid_limit_fields")
+    for key, (lower, upper) in _LIMITS.items():
+        value = limits[key]
+        if type(value) is not int or not lower <= value <= upper:
+            return reject("invalid_resource_limit")
+    return {**base, "status": "profile_validated",
+            "profile": profile, "profile_sha256": hashlib.sha256(raw).hexdigest(),
+            "error": "runtime_attestation_required"}

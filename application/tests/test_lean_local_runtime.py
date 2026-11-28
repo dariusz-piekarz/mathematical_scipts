@@ -1,0 +1,90 @@
+"""L1.5.8b profile tests; no local service or model is required."""
+import hashlib
+import json
+import unittest
+from backend import lean_local_runtime as runtime
+
+
+def fixture():
+    return {"schema_version": 1, "runtime": "ollama",
+            "runtime_version": "0.0.0", "endpoint": runtime.ENDPOINT,
+            "model": "fixture:q4", "model_sha256": "a" * 64,
+            "license_id": "Apache-2.0",
+            "limits": {"ram_mib": 8192, "cpu_threads": 4,
+                       "timeout_seconds": 120, "max_input_bytes": 4096,
+                       "max_output_tokens": 1024}}
+
+
+def encode(value):
+    return json.dumps(value).encode("utf-8")
+
+
+class LocalRuntimeProfileTests(unittest.TestCase):
+    def assert_no_authority(self, result):
+        for key in ("runtime_verified", "model_verified", "license_verified",
+                    "limits_enforced", "offline_verified", "transport_available",
+                    "available", "model_called", "automatic_fallback",
+                    "external_transfer_allowed", "execution_allowed", "certificate"):
+            self.assertIs(result[key], False, key)
+        self.assertEqual(result["external_cost_minor_units"], 0)
+
+    def test_valid_declaration_does_not_enable_runtime(self):
+        raw = encode(fixture())
+        r = runtime.validate_profile(raw)
+        self.assertEqual(r["status"], "profile_validated")
+        self.assertEqual(r["profile"], fixture())
+        self.assertEqual(r["profile_sha256"], hashlib.sha256(raw).hexdigest())
+        self.assertEqual(r["error"], "runtime_attestation_required")
+        self.assert_no_authority(r)
+        self.assertNotEqual(runtime.validate_profile(raw + b" ")["profile_sha256"],
+                            r["profile_sha256"])
+
+    def test_malformed_bytes_and_json(self):
+        for raw in (None, "", b"", b"\xff", b"{" * 4097, b"[" * 1500,
+                    b'{"a":1,"a":2}', b'{"a":NaN}', b"null", b"[]"):
+            with self.subTest(raw_type=type(raw), size=len(raw) if raw is not None else 0):
+                r = runtime.validate_profile(raw)
+                self.assertEqual(r["status"], "blocked")
+                self.assertIsNone(r["profile"])
+                self.assert_no_authority(r)
+
+    def test_only_exact_loopback_endpoint(self):
+        for endpoint in ("https://127.0.0.1:11434/v1/responses",
+                         "http://localhost:11434/v1/responses",
+                         "http://127.0.0.1:11434/v1/responses?cloud=1",
+                         "http://127.0.0.1@remote.invalid/v1/responses",
+                         "http://[::1]:11434/v1/responses", runtime.ENDPOINT + "/"):
+            r = runtime.validate_profile(encode({**fixture(), "endpoint": endpoint}))
+            self.assertEqual(r["error"], "endpoint_not_allowed")
+            self.assert_no_authority(r)
+
+    def test_schema_identity_and_unknown_fields(self):
+        for change in ({"schema_version": True}, {"schema_version": 1.0},
+                       {"runtime": "other"}, {"runtime_version": ""},
+                       {"model": "bad/model"}, {"model": "a\nb"},
+                       {"model_sha256": "A" * 64}, {"license_id": ""},
+                       {"offline_verified": True}, {"api_key": "fixture"}):
+            r = runtime.validate_profile(encode({**fixture(), **change}))
+            self.assertEqual(r["status"], "blocked")
+            self.assert_no_authority(r)
+
+    def test_exact_limit_fields_and_types(self):
+        for key, (lo, hi) in runtime._LIMITS.items():
+            for value in (True, float(lo), str(lo), lo - 1, hi + 1):
+                f = fixture()
+                f["limits"][key] = value
+                r = runtime.validate_profile(encode(f))
+                self.assertEqual(r["error"], "invalid_resource_limit", (key, value))
+                self.assert_no_authority(r)
+        f = fixture()
+        f["limits"]["extra"] = 1
+        self.assertEqual(runtime.validate_profile(encode(f))["error"], "invalid_limit_fields")
+
+    def test_duplicate_nested_fields_and_missing_fields(self):
+        raw = encode(fixture()).replace(b'"ram_mib": 8192',
+                                        b'"ram_mib": 8192, "ram_mib": 4096')
+        self.assertEqual(runtime.validate_profile(raw)["error"], "invalid_profile_json")
+        for key in fixture():
+            f = fixture()
+            del f[key]
+            self.assertEqual(runtime.validate_profile(encode(f))["error"], "invalid_profile_fields")
