@@ -3,7 +3,7 @@
 W poprzednim rozdziale (Twierdzenie~\ref{thm:mmt-model-equivalence}) porównaliśmy trzy modele obliczeń. Rachunek lambda opisuje obliczenia bez taśmy i bez jawnej pamięci: program jest wyrażeniem, a wykonanie programu polega na przekształcaniu wyrażeń. Rozpatrujemy najpierw rachunek bez typów.
 
 \begin{definicja}[Termy lambda]\label{def:mmt-lambda-terms}
-Ustalamy przeliczalny zbiór zmiennych. Zbiór termów jest najmniejszym zbiorem zawierającym zmienne i zamkniętym na dwa konstruktory: aplikację $(MN)$ oraz abstrakcję $(\lambda x.M)$. Aplikacje wiążemy w lewo, a ciało abstrakcji rozciąga się możliwie daleko w prawo. Na przykład $MNP=(MN)P$ oraz $\lambda x y.M=\lambda x.(\lambda y.M)$.
+Ustalamy przeliczalnie nieskończony zbiór zmiennych. Zbiór termów jest najmniejszym zbiorem zawierającym zmienne i zamkniętym na dwa konstruktory: aplikację $(MN)$ oraz abstrakcję $(\lambda x.M)$. Aplikacje wiążemy w lewo, a ciało abstrakcji rozciąga się możliwie daleko w prawo. Na przykład $MNP=(MN)P$ oraz $\lambda x y.M=\lambda x.(\lambda y.M)$.
 \end{definicja}
 \begin{definicja}[Zmienne wolne]\label{def:mmt-lambda-free}
 Zbiór zmiennych wolnych $\operatorname{FV}(M)$ określamy rekurencyjnie:
@@ -30,7 +30,7 @@ Dla abstrakcji $\lambda y.P$ obowiązują przypadki:
 \begin{itemize}
 \item jeżeli $y=x$, pozostawiamy abstrakcję bez zmian;
 \item jeżeli $y\ne x$ i $y\notin\operatorname{FV}(N)$, otrzymujemy $\lambda y.(P[x:=N])$;
-\item w pozostałym przypadku zmieniamy najpierw nazwę wiązaną na świeżą, a potem stosujemy poprzedni przypadek.
+\item w pozostałym przypadku zmieniamy najpierw nazwę wiązaną na świeżą względem całej abstrakcji, termu $N$ oraz zmiennej $x$, a potem stosujemy poprzedni przypadek.
 \end{itemize}
 Nieskończoność zbioru zmiennych i skończoność termów zapewniają dostępność świeżej nazwy. Wybór świeżych nazw daje ten sam wynik modulo $\alpha$: indukcja po strukturze termu pozwala w przypadku abstrakcji przemianować obie porównywane nazwy na wspólną świeżą nazwę, a następnie zastosować założenie indukcyjne do ciał.
 \end{definicja}
@@ -124,7 +124,47 @@ Porządek normalny wybiera redeks najbardziej zewnętrzny i najbardziej na lewo 
 \begin{twierdzenie}[Normalizacja przez porządek normalny]\label{thm:mmt-lambda-normal-order}
 Jeżeli term ma postać normalną $\beta$, to redukcja w porządku normalnym osiąga ją po skończonej liczbie kroków.
 \end{twierdzenie}
-Jest to konsekwencja twierdzenia o standaryzacji redukcji. Pełny dowód standaryzacji pozostaje do uzupełnienia w tym rozdziale; w dalszej części korzystamy z tego wyniku wprost. Klasyczne źródło: H.~P.~Barendregt, \emph{The Lambda Calculus: Its Syntax and Semantics}, wydanie poprawione, North-Holland, 1984, część dotycząca standaryzacji. Nie wynika on z samej konfluencji.
+\begin{proof}
+Udowodnimy bezpośrednio potrzebny przypadek normalizacji, nie zakładając ogólnego twierdzenia o standaryzacji. Niech $\nu_x(M)$ oznacza liczbę wolnych wystąpień zmiennej $x$ w $M$. Każdemu konkretnemu wyprowadzeniu redukcji równoległej (Definicja~\ref{def:mmt-lambda-parallel}) przypisujemy wagę $w\in\N$. Dla reguły zmiennej jest to $0$, dla abstrakcji waga przesłanki, dla aplikacji suma wag przesłanek, a dla kontrakcji redeksu
+\[
+ \frac{P\Rightarrow P'\quad Q\Rightarrow Q'}
+ {(\lambda y.P)Q\Rightarrow P'[y:=Q']}
+\]
+przyjmujemy $w=1+w_P+\nu_y(P')w_Q$. Waga dotyczy wyprowadzenia, a nie tylko pary termów. Współczynnik $\nu_y(P')$ uwzględnia liczbę kopii argumentu w wyniku. Piszemy $M\Rightarrow_a M'$ dla istnienia wyprowadzenia o wadze $a$.
+
+Najpierw wzmacniamy Lemat~\ref{lem:mmt-lambda-parallel-substitution}:
+\[
+ M\Rightarrow_a M',\quad N\Rightarrow_b N'
+ \quad\Longrightarrow\quad
+ M[x:=N]\Rightarrow_{a+\nu_x(M')b}M'[x:=N'].
+ \tag{*}\label{eq:mmt-lambda-weighted-substitution}
+\]
+Dowód przebiega indukcyjnie po pierwszym wyprowadzeniu. W przypadku zmiennej $x$ otrzymujemy wagę $b$, a innej zmiennej wagę $0$. Dla aplikacji liczby wystąpień i wagi dodają się; dla abstrakcji wybieramy jej zmienną świeżą względem $x,N,N'$ i przechodzimy do ciała. Dla ostatniej reguły niech $M=(\lambda y.P)Q$ i $M'=P'[y:=Q']$, a wagi przesłanek wynoszą $p,q$. Wybieramy $y\ne x$ świeżą względem $N,N'$ oraz $Q,Q'$. Indukcja daje wagi $p+\nu_x(P')b$ i $q+\nu_x(Q')b$. Ponieważ $y\notin\operatorname{FV}(N')$, podstawienie $[x:=N']$ nie zmienia liczby wolnych wystąpień $y$ w $P'$. Waga po kontrakcji wynosi więc
+\[
+ \begin{aligned}
+ &1+p+\nu_x(P')b+\nu_y(P')(q+\nu_x(Q')b)\\
+ &\quad=a+\bigl(\nu_x(P')+\nu_y(P')\nu_x(Q')\bigr)b\\
+ &\quad=a+\nu_x(M')b.
+ \end{aligned}
+\]
+Ostatnia równość wynika z policzenia wolnych wystąpień $x$ przed i po podstawieniu $Q'$ za $y$: każde wolne wystąpienie $y$ w $P'$ zastępujemy kopią $Q'$, bez przechwytywania zmiennych. Tożsamość wyników podstawień jest dokładnie Lematem~\ref{lem:mmt-lambda-subst-composition}, z zamienionymi rolami zmiennych. Dowodzi to \eqref{eq:mmt-lambda-weighted-substitution}.
+
+Niech $L(M)$ będzie wynikiem jednego kroku w porządku normalnym, jeśli $M$ nie jest normalny. Dla każdego wyprowadzenia $M\Rightarrow_a N$ z nienormalnego $M$ zachodzi co najmniej jedna z możliwości:
+\begin{enumerate}[label=(\roman*)]
+\item $L(M)\Rightarrow_{a'}N$ dla pewnego $a'<a$;
+\item $N$ nie jest normalny i $L(M)\Rightarrow_{a'}L(N)$ dla pewnej wagi $a'$.
+\end{enumerate}
+Dowodzimy tego indukcją po budowie $M$, rozpatrując ostatnią regułę danego wyprowadzenia. Jeżeli $M=(\lambda x.P)Q$, jego pierwszy redeks leży w korzeniu. Gdy wyprowadzenie kontraktuje ten redeks, mamy $N=P'[x:=Q']$ i $a=1+p+\nu_x(P')q$. Z \eqref{eq:mmt-lambda-weighted-substitution} dostajemy $L(M)=P[x:=Q]\Rightarrow_{a-1}N$, czyli (i). Gdy wyprowadzenie używa reguły aplikacji bez kontrakcji korzenia, to $N=(\lambda x.P')Q'$ także ma pierwszy redeks w korzeniu; ten sam lemat daje redukcję $P[x:=Q]\Rightarrow P'[x:=Q']$, czyli (ii).
+
+Jeżeli $M=\lambda x.P$, pierwszy redeks leży w ciele i obie możliwości przechodzą pod abstrakcję bez zmiany wagi. Pozostaje aplikacja $M=PQ$, w której $P$ nie jest abstrakcją. Ostatnią regułą jest wtedy reguła aplikacji, z wagami $p,q$. Jeżeli $P$ nie jest normalny, pierwszy redeks leży w $P$. Dla możliwości (i) w przesłance $P\Rightarrow_p P'$ składamy otrzymane wyprowadzenie z niezmienionym $Q\Rightarrow_q Q'$; suma wag ściśle maleje. Dla możliwości (ii) w przesłance trzeba upewnić się, że $P'$ nie stał się abstrakcją. W tym przypadku wybieramy (ii) wyłącznie wtedy, gdy pierwszy redeks nie został zakontraktowany w danym wyprowadzeniu. Jeśli $P$ jest aplikacją będącą redeksem w korzeniu, jego pozostawienie oznacza użycie reguły aplikacji, więc $P'$ nadal jest aplikacją. Jeśli $P$ jest aplikacją niebędącą redeksem w korzeniu, jedyną możliwą regułą jest również reguła aplikacji. Innych postaci nienormalnego $P$ niebędącego abstrakcją nie ma. Zatem pierwszy redeks $N=P'Q'$ leży w $P'$ i składamy wyprowadzenie do $L(P')$ z wyprowadzeniem do $Q'$, otrzymując (ii). Jeżeli natomiast $P$ jest normalny, $P'=P$ (indukcja po jego budowie), pierwszy redeks leży w $Q$ i analogicznie stosujemy indukcję do $Q\Rightarrow_q Q'$. Ściśle rzecz biorąc, indukcja dowodzi mocniejszego stwierdzenia: możliwość (i) zachodzi, gdy wyprowadzenie kontraktuje pierwszy redeks $M$, a (ii), gdy go pozostawia. W każdym przypadku aplikacji lub abstrakcji, w którym pierwszy redeks leży w podtermie, decyzję tę dziedziczymy z właściwej przesłanki. Wzrost liczby kopii nie występuje nad pierwszym redeksem, ponieważ jego przodkowie nie są kontraktowani.
+
+Wykażemy teraz, że jeżeli $M\Rightarrow_a N$ oraz porządek normalny kończy się dla $N$ po $n$ krokach, to kończy się także dla $M$. Stosujemy indukcję względem porządku leksykograficznego na parze $(n,a)\in\N^2$, z pierwszeństwem pierwszej współrzędnej. Jeśli $M$ jest normalny, teza jest oczywista. W przeciwnym razie w przypadku (i) stosujemy indukcję do $L(M)\Rightarrow_{a'}N$, ponieważ $(n,a')<(n,a)$. W przypadku (ii) mamy $n\ge1$ i $L(N)$ normalizuje się po $n-1$ krokach, więc stosujemy indukcję do $L(M)\Rightarrow_{a'}L(N)$, niezależnie od nowej wagi. W obu przypadkach $L(M)$ normalizuje się w porządku normalnym, a $M$ dochodzi do niego jednym krokiem tej strategii.
+
+Jeżeli $M\to_\beta^* V$, gdzie $V$ jest normalny, Lemat~\ref{lem:mmt-lambda-parallel-closure} daje skończony ciąg redukcji równoległych od $M$ do $V$. Idąc od końca tego ciągu i stosując właśnie dowiedzione stwierdzenie, otrzymujemy normalizację w porządku normalnym dla $M$. Jednoznaczność otrzymanej postaci normalnej wynika z Wniosku~\ref{cor:mmt-lambda-normal-unique}.
+\end{proof}
+\begin{uwaga}
+Udowodniliśmy twierdzenie o normalizacji przez porządek normalny. Ogólne twierdzenie o standaryzacji dotyczy porządkowania redukcji również do termów, które nie są normalne; powyższy dowód nie rości sobie pretensji do udowodnienia tej silniejszej wersji. Sama konfluencja nie wystarcza do uzasadnienia skuteczności wybranej strategii.
+\end{uwaga}
 
 \section{Kodowanie wartości i operacji}
 \begin{definicja}[Liczby Churcha]\label{def:mmt-lambda-church-numerals}
@@ -190,7 +230,7 @@ Domknięty term $F$ reprezentuje funkcję częściową $f:\N^k\rightharpoonup\N$
 Funkcje reprezentowalne w sensie Definicji~\ref{def:mmt-lambda-representable} są dokładnie funkcjami częściowo rekurencyjnymi.
 \end{twierdzenie}
 \begin{proof}
-\emph{Od termów do algorytmów.} Termy mają efektywne skończone kody; konwersję $\alpha$ można rozstrzygać, zapisując każde wystąpienie związane przez liczbę abstrakcji pomiędzy nim a wiążącą je abstrakcją (wystąpienie wiązane przez najbliższą abstrakcję ma indeks zero), zachowując nazwy wystąpień wolnych. Podstawienie z Definicji~\ref{def:mmt-lambda-substitution} jest efektywne, wybierając pierwszą niewykorzystaną nazwę z ustalonej numeracji. Przeszukujemy wszerz drzewo skończonych redukcji termu wejściowego. Każdy term ma skończenie wiele redeksów; dla każdego wybieramy deterministyczną reprezentację wyniku modulo $\alpha$. Rozpoznanie liczby Churcha polega na sprawdzeniu dwóch abstrakcji i liczby powtórzeń pierwszej zmiennej związanej w ciele kończącym się drugą zmienną. Jeśli wynik istnieje, przeszukiwanie znajdzie go po skończonej liczbie kroków i zwróci $y$; jednoznaczność wynika z Wniosku~\ref{cor:mmt-lambda-normal-unique}. Poza dziedziną wyniku nie znajdzie. Otrzymujemy algorytm, a z Twierdzenia~\ref{thm:mmt-model-equivalence} funkcję częściowo rekurencyjną.
+\emph{Od termów do algorytmów.} Termy mają efektywne skończone kody; konwersję $\alpha$ można rozstrzygać, zapisując każde wystąpienie związane przez liczbę abstrakcji pomiędzy nim a wiążącą je abstrakcją (wystąpienie wiązane przez najbliższą abstrakcję ma indeks zero), zachowując nazwy wystąpień wolnych. Podstawienie z Definicji~\ref{def:mmt-lambda-substitution} jest efektywne, wybierając pierwszą niewykorzystaną nazwę z ustalonej numeracji. Przeszukujemy wszerz drzewo skończonych redukcji termu wejściowego. Każdy term ma skończenie wiele redeksów; dla każdego wybieramy deterministyczną reprezentację wyniku modulo $\alpha$. Rozpoznanie liczby Churcha polega na sprawdzeniu dwóch abstrakcji i liczby powtórzeń pierwszej zmiennej związanej w ciele kończącym się drugą zmienną. Jeśli wynik istnieje, przeszukiwanie znajdzie go po skończonej liczbie kroków i zwróci $y$; jednoznaczność wynika z Wniosku~\ref{cor:mmt-lambda-normal-unique}. Poza dziedziną wyniku nie znajdzie; jeśli kolejka przeszukiwania opróżni się bez wyniku, jawnie przechodzimy do nieskończonej pętli. Otrzymujemy algorytm, a z Twierdzenia~\ref{thm:mmt-model-equivalence} funkcję częściowo rekurencyjną.
 
 \emph{Od programów rejestrowych do termów.} Na mocy Lematu~\ref{res:6:3} wystarczy zasymulować program rejestrowy. Dla ustalonej liczby rejestrów kodujemy konfigurację jako zagnieżdżone pary z liczb Churcha, zawierające numer instrukcji i zawartość wszystkich rejestrów. Rzutowania odczytują każdą współrzędną po skończonej liczbie redukcji. Test, czy numer instrukcji jest równy ustalonej liczbie $j$, budujemy ze skończonej liczby zastosowań $P$ i $Z$: dla $j=0$ wystarczy $Z$; dla $j>0$ wymagamy, by $P^j n$ było zerem, a $P^{j-1}n$ nie było zerem. Warunek złożony tworzymy przez zagnieżdżenie $\mathsf{If}$. Zatem skończona tablica instrukcji daje domknięte termy $h,T,o$ działające na poprawnych konfiguracjach: $h$ sprawdza zatrzymanie, $T$ wykonuje pojedynczą instrukcję, a $o$ odczytuje $r_0$. Instrukcje zwiększenia i zmniejszenia realizujemy przez $S,P$, test rejestru przez $Z$, a nową konfigurację budujemy z nowych lub zachowanych współrzędnych. Po zatrzymaniu możemy przyjąć $T c=c$. Każda z tych operacji na zakodowanej konfiguracji ma postać normalną odpowiedniego kodu, na mocy obliczeń z poprzedniego podrozdziału.
 
