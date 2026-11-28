@@ -42,7 +42,12 @@ class TestLogicModelSplit(unittest.TestCase):
     def test_metamathematics_migration(self):
         moves = MANIFEST["metamathematics_moves"]
         self.assertEqual(len(moves), 7)
-        self.assertEqual([m["dest"] for m in moves], MMT["chapters"])
+        migrated = [m["dest"] for m in moves]
+        # The migration manifest describes the historical core, not future additions.
+        self.assertEqual([p for p in MMT["chapters"] if p in migrated], migrated)
+        self.assertEqual(len(MMT["chapters"]), len(set(MMT["chapters"])))
+        for path in MMT["chapters"]:
+            self.assertTrue((ROOT / path).is_file(), path)
         for moved in moves:
             self.assertFalse((ROOT / moved["src"]).exists())
             self.assertNotIn(moved["src"], LST["chapters"])
