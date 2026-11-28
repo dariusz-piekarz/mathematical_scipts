@@ -15,7 +15,7 @@ Priorytet: znaczenie matematyczne, teoria dowodu, algebra i zastosowania w infor
 | NCL-05 | Logika modalna | istnieje |
 | NCL-06 | Semantyka Kripkego i pełność logik modalnych | odebrany |
 | NCL-07 | Logiki parakonsystentne i relewantne | odebrany |
-| NCL-08 | Logiki substrukturalne i algebry residuowane | plan |
+| NCL-08 | Logiki substrukturalne i algebry residuowane | rozpoczęty |
 | NCL-09 | Logika liniowa i semantyka kategorialna | plan |
 | NCL-10 | Logiki temporalne (LTL, CTL, CTL*) | plan |
 | NCL-11 | Logika dynamiczna (PDL) | plan |
@@ -52,3 +52,8 @@ Każdy nowy rozdział: definicje, intuicje, semantyka, dowody, przykłady, kontr
 - Źródło identyczne z wersją odebraną w CI 46197713449: blob `ec66b0454a4a98263e0397fa72a0d431d765d3cf`, 1374 wiersze. Zgodność katalogu z plikiem głównym, 556/556 unikatowych etykiet skryptu, 33 etykiety rozdziału, 26/26 rozwiązanych odsyłaczy rozdziału, brak wewnętrznych odsyłaczy do późniejszych wyników i poprawne zagnieżdżenie środowisk.
 - Dodatkowa niezależna kontrola skończonych przykładów: 5908 konsekwencji tablicowych porównanych z wartościowaniami LP/FDE, 5908 przypadków odzyskiwania konsekwencji klasycznej i 25 par wartości dla implikacji z testem wyróżnienia; łącznie 11841 przypadków bez rozbieżności. Kontrola obejmuje zbiory przesłanek puste, jedno- i dwuelementowe z ustalonej rodziny 14 formuł. Testy są kontrolą regresji, nie zastępują ogólnych dowodów.
 - Odbiór wizualny i logi z poprzedniego audytu zachowują ważność dla identycznego źródła. Nie zmieniano rozdziału ani nie uruchamiano dodatkowego CI. Audyt kontrolny: bez wykrytych usterek, rozdział zamknięty. Kolejny etap: NCL-08 — logiki substrukturalne i algebry residuowane.
+
+## NCL-08 — rozpoczęcie, 2026-11-29
+
+- Zakres: konteksty ciągowe, uporządkowane monoidy i kraty rezyduowane (także nieprzemienne i niecałkowite), rachunek Lambeka z elementem neutralnym i pustym kontekstem, poprawność i pełność względem monoidów residuowanych, eliminacja cięcia dla określonego rachunku, warianty strukturalne i związki z Heytingiem, MV i BL. Nie powtarzać szczegółowej teorii MTL/BL/MV z NCL-01 ani ogólnej teorii kategorii.
+- Pierwsza iteracja (8c22db3): konteksty, reguły strukturalne, oba residua, podstawowe prawa, semantyka sekwentów i charakterystyka reguł, model języków formalnych. Kompilacja i audyty jeszcze otwarte.
