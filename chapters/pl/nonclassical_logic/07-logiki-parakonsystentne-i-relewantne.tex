@@ -17,6 +17,13 @@ Nie będziemy powtarzać konstrukcji macierzy.
 \label{def:ncl-paraconsistency}
 Niech $\vdash$ będzie relacją konsekwencji
 w języku zawierającym negację.
+Piszemy $A\vdash B$ zamiast $\{A\}\vdash B$.
+Przez regułę cięcia dla relacji konsekwencji
+rozumiemy warunek: jeśli $\Gamma\vdash C$
+dla każdego $C\in\Delta$ oraz $\Delta\vdash B$,
+to $\Gamma\vdash B$.
+W poniższych zastosowaniach wystarczy
+jego wersja dla skończonego $\Delta$.
 Zasadą eksplozji nazywamy warunek
 \[
  \{A,\neg A\}\vdash B
@@ -133,9 +140,10 @@ Ani w FDE, ani w LP nie zachodzi ogólnie
 \[
  A,\ A\Rightarrow_{\mathrm m} B\models B.
 \]
-Ponadto w FDE formuła $A\Rightarrow_{\mathrm m}A$
-nie jest tautologią dla dowolnego $A$,
-podczas gdy w LP jest tautologią.
+Ponadto dla każdej formuły $A$ podstawowego
+języka bez stałych formuła $A\Rightarrow_{\mathrm m}A$
+nie jest tautologią w FDE, podczas gdy
+w LP jest tautologią.
 \end{stwierdzenie}
 \begin{proof}
 W obu logikach przyjmujemy
@@ -149,8 +157,14 @@ Definicji~\ref{def:ncl-four-values}, otrzymujemy
 \]
 Przesłanki $p$ oraz $p\Rightarrow_{\mathrm m}q$
 są wyróżnione, lecz wniosek $q$ nie jest.
-Dla $A=p$ przy $v(p)=\mathsf N$ w FDE
-wartość $\neg p\vee p$ to $\mathsf N$.
+W FDE wartościowanie nadające wszystkim
+zmiennym wartość $\mathsf N$ nadaje tę samą
+wartość każdej formule podstawowego języka,
+jak wykazano we
+Wniosku~\ref{cor:ncl-four-nnf}.
+W szczególności nadaje $\mathsf N$
+formule $\neg A\vee A$, więc nie jest ona
+tautologią.
 W LP każda wartość $v(A)$ należy do
 $\{\mathsf F,\mathsf B,\mathsf T\}$.
 W przypadku wartości $\mathsf F$ i $\mathsf T$
@@ -196,6 +210,16 @@ jednocześnie informacji pozytywnej i negatywnej.
 W FDE brak sprzeczności nie oznacza jeszcze
 dwuwartościowości: wartość $\mathsf N$
 również spełnia warunek $\circ$.
+Rozszerzenia obu macierzy zachowują ich
+dotychczasowe relacje konsekwencji w języku
+$\neg,\wedge,\vee$: każdemu przypisaniu
+wartości zmiennym odpowiada dokładnie jedno
+wartościowanie rozszerzonego języka, a na
+formułach pierwotnego języka wartości są
+niezmienione przez indukcję po budowie formuł.
+W szczególności kontrmodel dla eksplozji
+z Przykładu~\ref{ex:ncl-paraconsistent-data}
+pozostaje kontrmodelem po dodaniu $\circ$.
 
 \begin{stwierdzenie}[Eksplozja warunkowa]
 \label{prop:ncl-paraconsistent-controlled-explosion}
@@ -263,16 +287,50 @@ $\Gamma$, prawa strona daje wyróżnienie $A$,
 czyli jego klasyczną prawdziwość.
 \end{proof}
 W FDE potrzebny jest jeszcze warunek
-wykluczający $\mathsf N$.
-Można go wyrazić przez $p\vee\neg p$:
-wartość tej formuły jest wyróżniona
-dokładnie wtedy, gdy co najmniej jedna
-współrzędna $v(p)$ wynosi $1$.
-Dodanie zarówno $\circ p$, jak i $p\vee\neg p$
-dla wszystkich $p\in P$ pozostawia więc
-dokładnie $\mathsf T,\mathsf F$; ten sam
-argument daje analogiczne odzyskiwanie
-konsekwencji klasycznej w FDE.
+wykluczający $\mathsf N$. Sama niesprzeczność
+wszystkich zmiennych nie wystarcza: przy
+$v(p)=\mathsf N$ formuła $\circ p$ jest
+wyróżniona, natomiast $p\vee\neg p$ nie.
+
+\begin{wniosek}[Odzyskiwanie konsekwencji klasycznej w FDE]
+\label{cor:ncl-paraconsistent-fde-recovery}
+Przy oznaczeniach
+Twierdzenia~\ref{thm:ncl-paraconsistent-classical-recovery}
+zachodzi
+\[
+\begin{aligned}
+ \Gamma\models_{\mathrm{CL}} A
+ \iff{}&\Gamma\cup\{\circ p:p\in P\}\\
+ &{}\cup\{p\vee\neg p:p\in P\}
+ \models_{\mathrm{FDE}+\circ} A .
+\end{aligned}
+\]
+\end{wniosek}
+\begin{proof}
+Dla $v(p)=(a,b)$ wyróżnienie $\circ p$
+oznacza $(a,b)\ne(1,1)$, a wyróżnienie
+$p\vee\neg p$ oznacza $\max(a,b)=1$.
+Razem wykluczają one dokładnie wartości
+$\mathsf B$ i $\mathsf N$.
+Zatem każde wartościowanie wyróżniające
+dodatkowe przesłanki przypisuje zmiennym
+z $P$ wyłącznie $\mathsf T,\mathsf F$.
+Te wartości tworzą klasyczną podalgebrę
+dla wszystkich trzech spójników, jak
+w dowodzie poprzedniego twierdzenia.
+Jeżeli zachodzi konsekwencja klasyczna,
+wyróżnienie $\Gamma$ wymusza więc
+wyróżnienie $A$ w FDE.
+Odwrotnie, dowolne klasyczne wartościowanie
+przedłużamy na rozszerzony język FDE
+przez identyfikację $1$ z $\mathsf T$
+i $0$ z $\mathsf F$ oraz zastosowanie
+operacji $\circ$ zgodnie z jej definicją.
+Wszystkie dodatkowe przesłanki są
+wyróżnione, więc prawa strona równoważności
+wymusza klasyczną prawdziwość $A$,
+gdy prawdziwe są wszystkie formuły $\Gamma$.
+\end{proof}
 
 \section{Rachunek dowodowy FDE i LP}
 
@@ -345,10 +403,13 @@ Rachunek FDE nie ma tej dodatkowej reguły.
 Tablicę nazywamy zamkniętą, jeśli
 wszystkie jej końcowe gałęzie są zamknięte.
 \end{definicja}
-Warunki $+_1 A$ i $-_1 A$ nie zamykają
-gałęzi w żadnym z tych rachunków.
-Oznaczają wartość $\mathsf B$, która
+Sama obecność warunków $+_1 A$ i $-_1 A$
+nie jest podstawą zamknięcia gałęzi
+w żadnym z tych rachunków.
+Oznaczają one wartość $\mathsf B$, która
 jest dopuszczalna zarówno w FDE, jak i LP.
+Nie przesądza to o spełnialności
+pozostałych warunków danej gałęzi.
 
 \begin{lemat}[Zachowanie spełnialności]
 \label{lem:ncl-paraconsistent-bit-rules}
@@ -478,6 +539,8 @@ gałęzie końcowe muszą być zamknięte.
 
 \begin{wniosek}[Pełność dla dowolnych zbiorów przesłanek]
 \label{cor:ncl-paraconsistent-bit-compact}
+Niech $\mathcal M$ oznacza FDE lub LP
+w podstawowym języku $\neg,\wedge,\vee$.
 Dla dowolnego zbioru formuł $\Gamma$
 zachodzi $\Gamma\models_{\mathcal M} B$
 wtedy i tylko wtedy, gdy istnieje
@@ -539,9 +602,13 @@ warunku koniunkcji. W uzyskanej gałęzi
 ta sama współrzędna formuły $q\vee r$
 musiałaby mieć dwie różne wartości.
 Tablica jest więc zamknięta w obu
-rachunkach. Sprzeczne informacje
-o $p$ nie przeszkadzają w poprawnym
-wyprowadzeniu tego wniosku.
+rachunkach. Pomijany warunek można dopisać do każdego
+węzła przedstawionej tablicy: nie jest
+rozkładany, a oba warunki zamykające
+pozostają obecne. Uzyskujemy w ten sposób
+tablicę dla pełnej gałęzi początkowej.
+Sprzeczne informacje o $p$ nie przeszkadzają
+w poprawnym wyprowadzeniu tego wniosku.
 \end{przyklad}
 
 \section{Implikacja zachowująca modus ponens}
@@ -681,6 +748,9 @@ Implikacja z testem wyróżnienia
 rozwiązuje problem odrywania, ale nie
 realizuje postulatu współdzielenia zmiennych
 w logikach relewantnych.
+W szczególności sama parakonsystencja
+nie wyklucza semantycznego twierdzenia
+o dedukcji.
 \end{uwaga}
 
 \section{Logiki relewantne}
@@ -878,6 +948,19 @@ Wobec $R011$ otrzymujemy
 \]
 Implikacja wyrażająca eksplozję nie jest
 więc ważna w rozważanej klasie.
+Co więcej, w stanie $0$ mamy
+$0\not\Vdash p\wedge\neg p$,
+ponieważ $0\notin V(p)$.
+Ponieważ $0^*=0$, otrzymujemy
+$0\Vdash\neg(p\wedge\neg p)$, skąd
+\[
+ 0\Vdash\neg(p\wedge\neg p)\vee q.
+\]
+Zatem w tym samym modelu i stanie
+implikacja materialna jest prawdziwa,
+a relewantna jest fałszywa.
+Klauzula trójargumentowa nie definiuje
+więc skrótu $\neg A\vee B$.
 
 Zmieńmy teraz wartościowanie na
 $V(p)=\{1\}$ i $V(q)=\{0\}$.
@@ -1136,8 +1219,10 @@ Nie oznacza to, że każda logika relewantna
 odrzuca kontrakcję: w szczególności
 standardowy rachunek $\mathrm R$
 dopuszcza odpowiednią postać kontrakcji.
-Przykład obrazuje jedynie niezależność
-tych warunków od samej residuacji.
+Przykład dowodzi, że sama residuacja
+nie wymusza ani osłabiania, ani kontrakcji.
+Nie jest natomiast dowodem wzajemnej
+niezależności obu reguł.
 Systematyczne badanie rachunków
 z wybranymi regułami strukturalnymi
 pozostawiamy do kolejnego rozdziału.
