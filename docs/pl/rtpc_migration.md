@@ -26,3 +26,7 @@ W części I dodano wspólny rozdział o oscylacji i wahaniu, rozkładzie Jordan
 ## Iteracja 4 — osobna część całek Stieltjesa
 
 Wydzielono część Riemann–Stieltjes, Lebesgue–Stieltjes, Kurzweil–Stieltjes, następnie rachunek całek skalarnych (zależny od KS). Nowy rozdział LS: konwencja końców, atomy, miary ze znakiem dla prawostronnie ciągłych BV, rozkład na część bezwzględnie ciągłą, osobliwą bezatomową i atomową, całkowanie przez części z poprawką skokową, porównania i kontrprzykłady. Konstrukcja miary pozostaje w ME04. Uzupełnienia do wykonania: podstawienie LS, wersje wektorowe, kontrola odsyłaczy i pełny audyt.
+
+## Iteracja 5 — podstawienie LS i całki Stieltjesa wektorowe
+
+Dodano zmianę parametryzacji LS dla rosnącego homeomorfizmu, zgodność miar wahania, podstawienie przez ciągłą ściśle rosnącą funkcję całkującą i kontrprzykład skokowy. Nowy rozdział po AF15B: sumy RS/KS w przestrzeni Banacha, istnienie dla ciągłej funkcji podcałkowej i BV, zgodność Bochner–KS, całkowanie skalarne względem miary wektorowej o skończonej wariacji, konstrukcja miary wektorowej Stieltjesa i równość jej wariacji z miarą wahania, zgodność KS z całką miarową. Całki słabe odróżniono od granic sum w normie. Nie wykonano kompilacji, CI ani pełnego audytu. Miary o nieskończonej wariacji nie są objęte tym rozszerzeniem.
