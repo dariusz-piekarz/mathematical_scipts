@@ -40,8 +40,12 @@ class Chapter30(unittest.TestCase):
                 self.assertLessEqual(mass((T-P)^B), mass(T^B)+mass(P^A))
                 self.assertFalse(P & (T-P))
         s = SOURCE.read_text(encoding="utf-8")
-        self.assertIn(r"\nu(\{0\})=0", s)
-        self.assertIn("Sprawdzamy najpierw skończoną addytywność", s)
+        self.assertIn(r"\atlasref{RTPC-28::thm:ac-curve-representation15b}", s)
+        proof = rtpc_block('chapters/pl/extended_differentiation_integration/28-rozniczkowanie-calek-wektorowych.tex', "thm:ac-curve-representation15b")
+        self.assertIn(r"m_0(\{a\})=0", proof)
+        self.assertIn("Dla rozłącznych $A,B$ aproksymujące zbiory możemy rozłącznić", proof)
+        self.assertIn("Przejście do granicy daje skończoną addytywność.", proof)
+        self.assertIn("więc $m$ jest miarą wektorową.", proof)
 
     def test_mt30_003_change_of_measure(self):
         mu0 = [Q(1,2), Q(1,3), Q(1,6)]
