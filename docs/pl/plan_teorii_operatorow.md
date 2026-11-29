@@ -174,3 +174,6 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 - OP12, stabilizacja 01: rozpisano konstrukcję konturów, normę całki, tożsamość rezolwenty i całkę podwójną, odwzorowanie widma, eksponentę i funkcje wymierne, rozdzielenie części widma i przykład rzutu. Kandydat nieaktywny, 0 czystych stabilizacji. Raport `audits/operator_theory/OP12-audyt-stabilizacyjny-01-2026-11-29.md`.
 
 - OP12, stabilizacja 02: aktywne źródło `chapters/pl/operator_theory/12-holomorficzny-rachunek-funkcyjny-i-rzuty-riesza.tex`, master, katalog i regresja parsera; dodatkowe uściślenia dowodów. CI/PDF niezweryfikowane, 0 czystych stabilizacji. Raport `audits/operator_theory/OP12-audyt-stabilizacyjny-02-2026-11-29.md`.
+
+- OP13: kandydat `sources/pl/operator_theory_candidate/13-ciagly-rachunek-funkcyjny-i-przemienne-cstar-algebry.tex`; charaktery, Gelfand--Mazur, Gelfand--Naimark w przypadku przemiennym, zgodność widma, ciągły rachunek funkcyjny i zgodność z OP12, dodatniość i rzuty ortogonalne. AF31/32 zachowane. Raport `audits/operator_theory/OP13-audyt-wstepny-2026-11-29.md`. Kandydat nieaktywny, CI/PDF niezweryfikowane.
+- OP12: CI książki 46278918087 PASS i terminologia 46278918107 PASS; CI Atlasu 46278918246 w toku, kontrola wizualna otwarta.
