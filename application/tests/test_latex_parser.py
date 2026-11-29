@@ -43,6 +43,9 @@ class ParserTests(unittest.TestCase):
         self.assertIn("FA-04::def:operator-topologies", targets)
         self.assertIn("FA-13::thm:adjoint13", targets)
         self.assertIn("FA-13::thm:orth-decomposition13", targets)
+        self.assertIn("AM2-01::prop:operator-norm12", targets)
+        self.assertIn("LA-21::def:lin21-commutant", targets)
+        self.assertIn("FA-28::def:topologies-ap28", targets)
 
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
