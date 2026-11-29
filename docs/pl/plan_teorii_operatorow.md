@@ -129,3 +129,6 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP06, stabilizacja 04: ponowny CI OP i Atlasu PASS, PDF 38 stron sprawdzony; 1/2 czystych stabilizacji. Raport `audits/operator_theory/OP06-audyt-stabilizacyjny-04-2026-11-29.md`.
 - OP07: kandydat `sources/pl/operator_theory_candidate/07-operatory-nieograniczone-dziedziny-i-sprzezenie.tex` na podstawie AF33; dodano kryterium ciągowe, rdzeń, rozszerzenia i przykłady. OP08 i OP15 przejmą dalsze twierdzenia AF33. Raport `audits/operator_theory/OP07-audyt-wstepny-2026-11-29.md`.
+
+- OP06, stabilizacja 05: druga czysta stabilizacja, bez zmian bloba, wcześniejsze CI/PDF potwierdzone; raport `audits/operator_theory/OP06-audyt-stabilizacyjny-05-2026-11-29.md`. Kontrola matematyczna i migracja otwarte.
+- OP07, stabilizacja 01: rozpisano normę wykresową, rezolwentę, sprzężenie, domykalność i przykład diagonalny; potwierdzono odsyłacze AF11/PDE12. Raport `audits/operator_theory/OP07-audyt-stabilizacyjny-01-2026-11-29.md`. Kandydat nieaktywny, CI/PDF oczekują.
