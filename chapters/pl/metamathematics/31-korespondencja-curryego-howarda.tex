@@ -1,0 +1,355 @@
+\chapter{Korespondencja Curry'ego--Howarda}\label{ch:mmt-curry-howard}
+
+\section{Formuły jako typy}
+W rozdziale~\ref{ch:mmt-lambda-calculus} badaliśmy rachunek lambda bez typów, a w rozdziale~\ref{ch:mmt-nd-normalization} zapisaliśmy drzewa intuicjonistycznej dedukcji naturalnej za pomocą termów. Korespondencja Curry'ego--Howarda wyjaśnia, dlaczego te konstrukcje są ze sobą związane: formuła logiczna odpowiada typowi, wyprowadzenie odpowiada termowi tego typu, a usuwanie objazdu w dowodzie odpowiada redukcji termu.
+
+Nie utożsamiamy prawdziwości klasycznej z istnieniem programu w czystym rachunku intuicjonistycznym. Najpierw ustalimy dokładne systemy formalne i dowiedziemy odpowiedniości. Następnie omówimy kwantyfikatory, typy zależne i zastosowanie w systemie Lean.
+
+\section{Rachunek lambda z typami prostymi}
+\begin{definicja}[Typy proste i konteksty]\label{def:mmt-stlc-types}
+Ustalamy zbiór symboli typów bazowych $p,q,\ldots$. Typy proste budujemy według gramatyki
+\[
+ A,B::=p\mid A\to B.
+\]
+Kontekst typowania $\Gamma$ jest skończonym przypisaniem różnych nazw zmiennych dowodowych do typów. Zapis $\Gamma,u:A$ oznacza rozszerzenie o świeżą nazwę $u$. Nie wymaga się, aby każda zmienna kontekstu została użyta. Typ $A\to B$ oznacza typ funkcji przyjmującej argument typu $A$ i zwracającej wynik typu $B$.
+\end{definicja}
+Strzałka wiąże w prawo: $A\to B\to C$ oznacza $A\to(B\to C)$. Aplikację zapisujemy lewostronnie: $LMN=(LM)N$.
+
+\begin{definicja}[Reguły typowania w stylu Churcha]\label{def:mmt-stlc-typing}
+Termy z adnotowanymi abstrakcjami mają postać
+\[
+ M,N::=u\mid\lambda u^A.M\mid MN.
+\]
+Termy rozpatrujemy modulo przemianowanie zmiennych związanych. Relacja typowania $\Gamma\vdash M:A$ jest najmniejszą relacją spełniającą reguły
+\[
+ \frac{u:A\in\Gamma}{\Gamma\vdash u:A}
+ \qquad
+ \frac{\Gamma,u:A\vdash M:B}
+      {\Gamma\vdash\lambda u^A.M:A\to B}
+ \qquad
+ \frac{\Gamma\vdash M:A\to B\quad\Gamma\vdash N:A}
+      {\Gamma\vdash MN:B}.
+\]
+W ostatniej regule ten sam kontekst jest dostępny dla obu przesłanek. Nie jest to ograniczenie liniowe: zmienne można kopiować i pomijać. W abstrakcji zmienna $u$ jest związana w $M$.
+\end{definicja}
+
+\begin{lemat}[Osłabienie i ograniczenie kontekstu]\label{lem:mmt-stlc-context}
+Jeżeli $\Gamma\vdash M:A$, to każde zgodne rozszerzenie $\Gamma'$ kontekstu $\Gamma$ spełnia $\Gamma'\vdash M:A$. Można również usunąć z $\Gamma$ wszystkie przypisania dla zmiennych niewystępujących wolno w $M$, zachowując typowanie.
+\end{lemat}
+\begin{proof}
+Dowodzimy obu własności przez indukcję po drzewie typowania. Dla zmiennej potrzebne jest wyłącznie jej przypisanie, które należy do każdego dopuszczalnego kontekstu. Dla aplikacji wolne zmienne są sumą zbiorów wolnych zmiennych obu podtermów; stosujemy indukcję do obu przesłanek i odtwarzamy aplikację. Dla abstrakcji wybieramy nazwę związaną świeżą względem rozważanych kontekstów. W przesłance zachowujemy także przypisanie dla tej nazwy, a indukcja zapewnia typowanie ciała. Odtworzenie abstrakcji usuwa dodatkowe przypisanie z kontekstu konkluzji. W każdym przypadku typ pozostaje ten sam.
+\end{proof}
+
+\begin{twierdzenie}[Jednoznaczność i sprawdzanie typowania]\label{thm:mmt-stlc-typechecking}
+Przy ustalonym kontekście $\Gamma$ każdy term w stylu Churcha ma co najwyżej jeden typ. Dla efektywnie kodowanych typów bazowych istnieje algorytm, który dla $\Gamma,M$ wyznacza ten typ albo stwierdza, że term nie ma typu w tym kontekście.
+\end{twierdzenie}
+\begin{proof}
+Wykonujemy rekursję po termie. Dla $u$ odczytujemy przypisanie z $\Gamma$ lub odrzucamy term, jeśli przypisanie nie istnieje. Dla $\lambda u^A.M$ obliczamy typ ciała w kontekście $\Gamma,u:A$ (po przemianowaniu $u$, jeśli potrzeba); jeśli wynik to $B$, zwracamy $A\to B$. Jeżeli ciało nie ma typu, odrzucamy abstrakcję. Dla $MN$ obliczamy typy obu podtermów. Pierwszy musi mieć postać $A\to B$, a drugi musi być dokładnie $A$; wtedy zwracamy $B$, w przeciwnym razie odrzucamy term. Równość typów jest rozstrzygalna przez porównanie ich skończonych drzew składniowych.
+
+Każde wywołanie dotyczy właściwego podtermu, więc algorytm kończy się. Indukcja po termie pokazuje, że zwrócony typ ma wyprowadzenie przez odpowiednią regułę, a każde wyprowadzenie musi kończyć się tą właśnie regułą i dać ten sam wynik. Odrzucenie oznacza więc rzeczywisty brak typowania, a nie tylko niepowodzenie przy wybranej strategii.
+\end{proof}
+\begin{uwaga}
+Sprawdzanie typowania danego termu, odtwarzanie brakujących adnotacji w rachunku bez adnotacji i pytanie o istnienie jakiegokolwiek termu danego typu to różne problemy. Twierdzenie~\ref{thm:mmt-stlc-typechecking} dotyczy pierwszego z nich. Nie wyprowadza z samego sprawdzania typów rozstrzygalności dowolnego problemu matematycznego.
+\end{uwaga}
+
+\begin{przyklad}[Identyczność, stała funkcja i składanie]\label{ex:mmt-stlc-combinators}
+Z pustego kontekstu wyprowadzamy
+\[
+\begin{aligned}
+ \lambda u^A.u &: A\to A,\\
+ \lambda u^A.\lambda v^B.u &: A\to(B\to A),\\
+ \lambda f^{B\to C}.\lambda g^{A\to B}.\lambda u^A.f(gu)
+   &: (B\to C)\to((A\to B)\to(A\to C)).
+\end{aligned}
+\]
+W pierwszym przypadku liść $u:A$ daje ciało typu $A$. W drugim $u$ ma typ $A$ także w rozszerzeniu kontekstu o nieużywane $v:B$, więc dwie abstrakcje dają wskazany typ. W trzecim $gu:B$, następnie $f(gu):C$; trzy abstrakcje rozładowują kolejno $u,g,f$. Ostatni term jest programem składającym dwie funkcje. Z perspektywy logiki jest dowodem przechodniości implikacji.
+\end{przyklad}
+
+\section{Typy produktowe, sumowe i typ pusty}
+Rozszerzymy gramatykę typów o $A\times B$, $A+B$ oraz $0$. Symbol $0$ oznacza tutaj typ pusty, a nie liczbę naturalną. W zapisie typów $+$ nie oznacza sumy arytmetycznej, lecz sumę rozłączną z informacją o wybranym składniku.
+
+\begin{definicja}[Reguły dla dodatkowych typów]\label{def:mmt-stlc-products-sums}
+Dla produktu przyjmujemy reguły
+\[
+ \frac{\Gamma\vdash M:A\quad\Gamma\vdash N:B}
+      {\Gamma\vdash\langle M,N\rangle:A\times B},
+ \qquad
+ \frac{\Gamma\vdash M:A_1\times A_2}
+      {\Gamma\vdash\operatorname{pr}_i M:A_i}\quad(i=1,2).
+\]
+Dla sumy używamy konstruktorów $\operatorname{in}_1^{A+B}$ i $\operatorname{in}_2^{A+B}$ z adnotacją typu docelowego oraz eliminatora rozpatrywania przypadków:
+\[
+ \frac{\Gamma\vdash M:A_i}
+      {\Gamma\vdash\operatorname{in}_i^{A_1+A_2} M:A_1+A_2}
+ \quad(i=1,2),
+\]
+\[
+ \frac{\Gamma\vdash M:A+B\quad
+       \Gamma,u:A\vdash N:C\quad
+       \Gamma,v:B\vdash K:C}
+      {\Gamma\vdash\operatorname{case}(M;u.N;v.K):C}.
+\]
+W pierwszej z tych reguł symbol $A_i$ oznacza $A_1$ lub $A_2$ zgodnie z wartością $i$; typ sumy jest częścią składni konstruktora. Zmienne $u,v$ są świeże w $\Gamma$ i związane wyłącznie w odpowiednich gałęziach.
+
+Dla typu pustego nie ma konstruktora wprowadzenia. Przyjmujemy eliminator
+\[
+ \frac{\Gamma\vdash M:0}
+      {\Gamma\vdash\operatorname{abort}_C(M):C},
+\]
+z jawnym typem docelowym $C$.
+\end{definicja}
+
+Reguły wyrażają dane operacje na obiektach: para przechowuje obie składowe, wstrzyknięcie przechowuje znacznik i jeden składnik, rozpatrywanie przypadków wykorzystuje znacznik, a eliminacja typu pustego wyraża brak przypadku do obsłużenia. Nie zakładamy na tym etapie istnienia elementu każdego typu.
+
+\begin{wniosek}[Sprawdzanie typowania w rozszerzeniu]\label{cor:mmt-stlc-extended-check}
+Twierdzenie~\ref{thm:mmt-stlc-typechecking} zachodzi również dla typów produktowych, sumowych i pustego przy adnotacjach z Definicji~\ref{def:mmt-stlc-products-sums}.
+\end{wniosek}
+\begin{proof}
+Rozszerzamy rekursję o nowe konstruktory. Dla pary obliczamy oba typy i tworzymy produkt. Dla projekcji wymagamy typu produktowego i wybieramy odpowiedni składnik. Dla wstrzyknięcia obliczony typ argumentu musi zgadzać się z odpowiednim składnikiem adnotowanej sumy. Dla $\operatorname{case}$ obliczamy typ głównej przesłanki, wymagamy sumy i z jej składników tworzymy dwa rozszerzone konteksty; obliczone typy gałęzi muszą być równe. Dla $\operatorname{abort}_C$ argument musi mieć typ $0$, a wynik to zapisany $C$. Wszystkie wywołania dotyczą właściwych podtermów. Jak poprzednio indukcja po termie daje poprawność i jednoznaczność.
+\end{proof}
+
+\section{Formalna odpowiedniość z logiką zdaniową}
+\begin{definicja}[Przekład formuł na typy]\label{def:mmt-ch-translation}
+Niech formuły intuicjonistycznej logiki zdaniowej będą zbudowane z atomów, $\to,\land,\lor,\bot$. Definiujemy odwzorowanie $T$:
+\[
+\begin{array}{c|c}
+\text{formuła}&\text{typ}\\ \hline
+ p&p\\
+ A\to B&T(A)\to T(B)\\
+ A\land B&T(A)\times T(B)\\
+ A\lor B&T(A)+T(B)\\
+ \bot&0
+\end{array}
+\]
+Ustalamy bijekcję między symbolami atomów i symbolami bazowymi. Kontekst etykietowanych założeń $\Gamma$ przekładamy przez zachowanie nazw i zastosowanie $T$ do przypisanych formuł. Negacja $\neg A=A\to\bot$ odpowiada typowi $T(A)\to0$.
+\end{definicja}
+
+\begin{twierdzenie}[Korespondencja Curry'ego--Howarda dla logiki zdaniowej]\label{thm:mmt-ch-prop}
+Dla etykietowanego kontekstu $\Gamma$ i formuły $C$ istnieje intuicjonistyczny dowód ND z dostępnych założeń $\Gamma$ wtedy i tylko wtedy, gdy istnieje term $M$ taki, że
+\[
+ T(\Gamma)\vdash M:T(C).
+\]
+Dokładniej, drzewa ND z oznaczonymi klasami rozładowywanych założeń odpowiadają drzewom typowania, z dokładnością do przemianowania związanych etykiet i konwencji dotyczącej dostępnych nieużywanych założeń.
+\end{twierdzenie}
+\begin{proof}
+W kierunku od ND do typowania stosujemy indukcję po drzewie ND. Każdy liść oznaczony $u:A$ zamieniamy na zmienną $u:T(A)$. Regułę $\to I$ zamieniamy na abstrakcję związaną z rozładowywaną klasą założeń; $\to E$ staje się aplikacją. Reguła $\land I$ tworzy parę, a $\land E_i$ jest projekcją. Reguła $\lor I_i$ tworzy wstrzyknięcie z adnotacją typu całej alternatywy. Reguła $\lor E$ daje $\operatorname{case}$: główny dowód ma typ sumy, a dwie gałęzie mają wspólny typ wyniku i dodatkowe etykiety, które konstruktor wiąże. Reguła $\bot E$ daje $\operatorname{abort}_C$ z odpowiednią adnotacją. Każda z tych operacji jest instancją dokładnie jednej reguły typowania. Jeżeli poddowody mają różne dostępne konteksty, poszerzamy je do ich zgodnej sumy, zachowując świeżość etykiet związanych.
+
+W kierunku odwrotnym indukujemy po drzewie typowania. Każdemu typowi przypisujemy formułę przez odwrotność $T$: produkt staje się koniunkcją, suma alternatywą, typ pusty sprzecznością. Reguła zmiennej daje otwarte założenie, abstrakcja rozładowuje przypisaną jej klasę przez $\to I$, aplikacja jest $\to E$. Para i projekcje dają odpowiednio wprowadzenie i eliminację koniunkcji. Wstrzyknięcie daje odpowiednie wprowadzenie alternatywy, a $\operatorname{case}$ eliminuje alternatywę z rozładowaniem etykiet obu gałęzi. Eliminator typu pustego jest $\bot E$. Założenie indukcyjne dostarcza właściwych poddowodów w każdym przypadku, więc otrzymujemy dowód $C$.
+
+Obie konstrukcje są lokalne i odwrotne na każdej regule oraz na klasach związanych etykiet. Przez indukcję po drzewie złożenia odzyskują wyjściowe drzewo modulo ustalone konwencje. Nie twierdzimy, że dwie różne dedukcje tej samej formuły są jednym drzewem ani że wszelkie dodatkowe pojęcia równości dowodów są zachowane bez ich wcześniejszego zdefiniowania.
+\end{proof}
+
+\begin{przyklad}[Rozdzielność jako transformacja danych]\label{ex:mmt-ch-distributivity}
+Konstruktywnie udowodnimy
+\[
+ A\land(B\lor C)\to((A\land B)\lor(A\land C)).
+\]
+Po przekładzie niech $z:T(A)\times(T(B)+T(C))$. Projekcje dają $\operatorname{pr}_1 z:T(A)$ oraz $\operatorname{pr}_2 z:T(B)+T(C)$. Definiujemy
+\[
+ \lambda z.\operatorname{case}\bigl(\operatorname{pr}_2z;\
+ b.\operatorname{in}_1\langle\operatorname{pr}_1z,b\rangle;\
+ c.\operatorname{in}_2\langle\operatorname{pr}_1z,c\rangle\bigr).
+\]
+Dla czytelności pominięto adnotacje, które wyznacza podany typ. W pierwszej gałęzi $b:T(B)$, więc para ma typ $T(A)\times T(B)$, w drugiej analogicznie para ma typ $T(A)\times T(C)$. Wstrzyknięcia mają ten sam docelowy typ sumy, stąd $\operatorname{case}$ ma żądany typ. Abstrakcja kończy dowód. Dla argumentu $\langle a,\operatorname{in}_2 c\rangle$ redukcje projekcji i wybór drugiej gałęzi dają $\operatorname{in}_2\langle a,c\rangle$.
+\end{przyklad}
+
+\section{Redukcja jako obliczenie}
+W typach prostych redukcją beta nazywamy
+\[
+ (\lambda u^A.M)N\longrightarrow M[N/u],
+\]
+z podstawieniem wolnym od przechwytywania. Rozszerzenie dopuszcza redukcje projekcji, rozpatrywania przypadków oraz permutacje opisane w Definicjach~\ref{def:mmt-nd-beta} i~\ref{def:mmt-nd-permutation}, po przekładzie typów. Wykonujemy je również w podtermach. Nie wprowadzamy tu dodatkowej redukcji eta do relacji, której normalizację badaliśmy w poprzednim rozdziale.
+
+\begin{lemat}[Lemat o podstawieniu typowanego termu]\label{lem:mmt-ch-substitution}
+Jeśli $\Gamma,u:A\vdash M:B$ i $\Pi\vdash N:A$ przy zgodnych typach wspólnych wolnych zmiennych, to $\Gamma\cup\Pi\vdash M[N/u]:B$. Z kontekstu $\Gamma$ wyłączono etykietę $u$; jeżeli jest ona wolna w $N$, zachowujemy jej przypisanie z $\Pi$.
+\end{lemat}
+\begin{proof}
+Dla czystych typów prostych jest to indukcja po typowaniu $M$: w przypadku zmiennej $u$ korzystamy z typowania $N$ i osłabienia, dla innej zmiennej z odpowiedniego przypisania w $\Gamma$. Dla abstrakcji wybieramy związaną nazwę świeżą względem $N,\Gamma,\Pi$, stosujemy indukcję do ciała i odtwarzamy regułę abstrakcji. Dla aplikacji stosujemy indukcję do obu podtermów i odtwarzamy aplikację. Dla produktu i projekcji indukcja zachowuje typy składników. Dla wstrzyknięcia zachowujemy adnotację sumy; dla $\operatorname{case}$ przemianowujemy związane etykiety obu gałęzi przed podstawieniem, a następnie stosujemy indukcję do głównej przesłanki i gałęzi w odpowiednich rozszerzonych kontekstach. Dla typu pustego odtwarzamy eliminator z tym samym typem docelowym. Są to typowe przypadki Lematu~\ref{lem:mmt-nd-proof-subst}, zapisane po przekładzie $T$.
+\end{proof}
+
+\begin{twierdzenie}[Zachowanie typu i normalizacja]\label{thm:mmt-ch-reduction}
+Jeżeli $\Gamma\vdash M:A$ i $M\to N$ jest jedną z przyjętych redukcji, to $\Gamma\vdash N:A$. W rozszerzonym rachunku z produktami, sumami i typem pustym każdy poprawnie typowany term ma postać normalną osiągalną przez skończony ciąg przyjętych redukcji. W fragmencie implikacyjno-produktowym bez eliminatora typu pustego każdy ciąg redukcji beta i projekcji jest skończony.
+\end{twierdzenie}
+\begin{proof}
+Redukcja beta zachowuje typ z Lematu~\ref{lem:mmt-ch-substitution}. Dla projekcji wybrany składnik ma właśnie typ projekcji; dla przypadku sumy lemat o podstawieniu zapewnia typ wybranej gałęzi. Redukcje permutacyjne zachowują typ przez Lemat~\ref{lem:mmt-nd-subject-reduction} i lokalną odpowiedniość reguł z Twierdzenia~\ref{thm:mmt-ch-prop}. Reguły typowania są zamknięte na zastępowanie podtermu termem o tym samym typie i z dostępnych założeń, co pozwala przenieść argument na dowolny kontekst redukcji.
+
+Dla normalizacji słabej stosujemy Twierdzenie~\ref{thm:mmt-nd-weak-normalization} do dowodu odpowiadającego termowi. Dowód tego twierdzenia w fragmencie zdaniowym używa tylko redukcji zdaniowych i nie wprowadza kwantyfikatorów. Każda jego redukcja odpowiada redukcji termu, a gramatyka postaci normalnych pozostaje taka sama po przekładzie typów. Dla silnej normalizacji implikacji i produktów stosujemy Twierdzenie~\ref{thm:mmt-nd-strong-imp}. Nie powtarzamy dowodu redukowalności: typy proste z produktami są dokładnie obrazem tego fragmentu logiki.
+\end{proof}
+
+\begin{wniosek}[Postacie kanoniczne i niezamieszkałość typu pustego]\label{cor:mmt-ch-canonical}
+W czystym rozszerzonym rachunku każdy zamknięty poprawnie typowany term redukuje się do termu normalnego. Zamknięty term normalny typu funkcyjnego jest abstrakcją, typu produktowego jest parą, a typu sumowego jest jednym z dwóch wstrzyknięć. Nie istnieje zamknięty term typu $0$.
+\end{wniosek}
+\begin{proof}
+Normalizację daje Twierdzenie~\ref{thm:mmt-ch-reduction}. Przez Twierdzenie~\ref{thm:mmt-ch-prop} zamknięty term normalny odpowiada normalnemu dowodowi bez otwartych założeń. Wniosek~\ref{cor:mmt-nd-canonical} wskazuje jedyną możliwą ostatnią regułę dla każdego z tych typów i wyklucza dowód $\bot$. W szczególności gdyby istniał zamknięty term typu $0$, jego normalizacja dawałaby niemożliwą postać normalną tego typu.
+\end{proof}
+\begin{uwaga}
+Typowanie wyklucza niektóre obliczenia dopuszczalne w rachunku lambda bez typów. Samo zachowanie typu podczas redukcji nie gwarantuje zakończenia: jest to odrębna własność, udowodniona powyżej dla wskazanych systemów i relacji redukcji. Nie wnioskujemy silnej normalizacji pełnego rachunku z sumami i permutacjami z dowodu dla implikacji i produktów.
+\end{uwaga}
+
+\begin{przyklad}[Dlaczego samostosowanie nie ma typu prostego]\label{ex:mmt-ch-selfapplication}
+W rachunku bez typów term $\lambda u.uu$ jest poprawnym termem składniowym. Gdyby jego ciało miało typ w rachunku prostym, kontekst przypisywałby $u$ jeden typ $D$. W aplikacji $uu$ pierwsze wystąpienie wymaga typu $E\to F$, drugie typu $E$. Z jednoznaczności przypisania wynikałyby równania $D=E\to F$ oraz $D=E$, czyli $D=D\to F$. Jest to niemożliwe dla skończonych drzew typów, ponieważ prawa strona ma więcej węzłów niż $D$. Dlatego żadna adnotacja abstrakcji nie daje typowania tego termu. W szczególności zwykły kombinator $\Omega$ z Przykładu~\ref{ex:mmt-lambda-omega} oraz kombinator punktu stałego $Y$ z Twierdzenia~\ref{thm:mmt-lambda-fixed-point} (zawierające samostosowania) nie mają typów prostych w tej składni.
+\end{przyklad}
+
+\begin{przyklad}[Liczby Churcha w ustalonym typie]\label{ex:mmt-ch-typed-numerals}
+Dla dowolnego ustalonego typu $A$ oznaczmy $N_A=(A\to A)\to A\to A$. Term
+\[
+ \underline n_A=\lambda f^{A\to A}.\lambda x^A.f^n x
+\]
+ma typ $N_A$, gdzie $f^0x=x$ i $f^{n+1}x=f(f^nx)$. Indukcja po $n$ daje typ $A$ dla ciała, a dwie abstrakcje dają typ $N_A$. Definiujemy
+\[
+ \mathrm{add}_A=\lambda m^{N_A}.\lambda n^{N_A}.
+     \lambda f^{A\to A}.\lambda x^A.mf(nfx).
+\]
+Ponieważ $nf:A\to A$, $nfx:A$ i $mf:A\to A$, term ma typ $N_A\to N_A\to N_A$. Redukując $\mathrm{add}_A\,\underline m_A\,\underline n_A$, otrzymujemy $\lambda f.\lambda x.f^m(f^nx)$, czyli $\underline{m+n}_A$. Równość $f^m(f^nx)=f^{m+n}x$ jako termów rozwiniętej iteracji wynika z indukcji po $m$. Są to typowane wersje niektórych kodowań z Definicji~\ref{def:mmt-lambda-church-numerals}. Nie twierdzimy, że dowolny program rachunku lambda bez typów można nadać temu samemu typowi $N_A$.
+\end{przyklad}
+
+\section{Kwantyfikatory i typy zależne}
+Typ prosty funkcji $A\to B$ ma stały typ wyniku $B$. W typie zależnym rodzina typów wyniku może zależeć od argumentu. Podobnie w parze zależnej typ drugiej składowej zależy od wartości pierwszej.
+
+\begin{definicja}[Iloczyn i suma zależna: reguły formowania i konstrukcji]\label{def:mmt-ch-dependent}
+Niech $D$ będzie typem, a $B(x)$ rodziną typów w kontekście $x:D$. Symbole
+\[
+ \prod_{x:D}B(x),\qquad \sum_{x:D}B(x)
+\]
+oznaczają odpowiednio typ funkcji zależnych i typ par zależnych. W przyjętym schemacie wszystkie typy są dobrze uformowane w swoich kontekstach, a podstawienie jest wolne od przechwytywania. Reguły funkcji zależnych to
+\[
+ \frac{\Gamma,x:D\vdash M:B(x)}
+      {\Gamma\vdash\lambda x.M:\prod_{x:D}B(x)}
+ \qquad
+ \frac{\Gamma\vdash F:\prod_{x:D}B(x)\quad\Gamma\vdash t:D}
+      {\Gamma\vdash F(t):B(t)}.
+\]
+Dla par zależnych mamy wprowadzenie i projekcje
+\[
+ \frac{\Gamma\vdash t:D\quad\Gamma\vdash M:B(t)}
+      {\Gamma\vdash(t,M):\sum_{x:D}B(x)},
+ \qquad
+ \frac{\Gamma\vdash P:\sum_{x:D}B(x)}
+      {\Gamma\vdash\pi_1P:D},
+\]
+\[
+ \frac{\Gamma\vdash P:\sum_{x:D}B(x)}
+      {\Gamma\vdash\pi_2P:B(\pi_1P)}.
+\]
+Przyjmujemy w tym schemacie reguły obliczeniowe $(\lambda x.M)(t)\to M[t/x]$, $\pi_1(t,M)\to t$, $\pi_2(t,M)\to M$ i możliwość konwersji typów równych definicyjnie. W szczególności typ $B(\pi_1(t,M))$ redukuje się do $B(t)$, dzięki czemu druga projekcja zachowuje typ z dokładnością do konwersji.
+\end{definicja}
+
+Te reguły są fragmentem intuicji teorii typów zależnych, a nie kompletną aksjomatyzacją takiej teorii. Nie zdefiniowaliśmy tu hierarchii uniwersów, całej równości definicyjnej, typów induktywnych ani ogólnej reguły zależnej eliminacji. W szczególności nie dowodzimy rozstrzygalności sprawdzania typowania czy normalizacji pełnej teorii typów zależnych na podstawie Twierdzenia~\ref{thm:mmt-ch-reduction}.
+
+\begin{twierdzenie}[Odpowiedniość dla kwantyfikatorów pierwszego rzędu]\label{thm:mmt-ch-first-order}
+Dla ustalonej sygnatury pierwszego rzędu bez wbudowanych reguł równości przyjmijmy osobny typ indywiduów $D$, symbole funkcji indywiduowych oraz rodziny typów dowodowych dla predykatów. W ograniczonym rachunku dowodowym, w którym termy indywiduowe są dokładnie termami języka pierwszego rzędu, a kwantyfikatory są reprezentowane przez
+\[
+ T(\forall x A)=\prod_{x:D}T(A),
+ \qquad
+ T(\exists x A)=\sum_{x:D}T(A),
+\]
+intuicjonistycznej dedukcji naturalnej odpowiada typowanie konstruktorów z Definicji~\ref{def:mmt-nd-proof-terms}, z następującymi ograniczeniami: abstrakcja po zmiennej indywiduowej ma warunek zmiennej własnej, a suma zależna jest eliminowana przez $\operatorname{unpack}$ do typu wyniku niezależnego od lokalnego świadka i lokalnego dowodu. Typy i termy dowodowe nie mogą występować jako nowe termy indywiduowe.
+\end{twierdzenie}
+\begin{proof}
+Rozszerzamy przekład $T$ przez $T(P(t_1,\ldots,t_k))=P^\ast(t_1,\ldots,t_k)$, gdzie $P^\ast$ jest ustaloną rodziną typów o $k$ argumentach indywiduowych. Dla formuły $A$ i termu $t$ zachodzi
+\[
+ T(A[t/x])=T(A)[t/x]
+\]
+modulo konwersja alfa. Indukcja po formule daje tę tożsamość: dla atomu obie strony podstawiają w argumentach rodziny; dla spójnika stosują tę samą konstrukcję typu do podstawionych składników; pod kwantyfikatorem przemianowujemy zmienną związaną na świeżą względem $t,x$ i stosujemy indukcję do macierzy.
+
+W dowodzie ND reguła $\forall I$ przekształca dowód $A$ z parametrem $x$ w abstrakcję indywiduową $\Lambda x.M$; warunek, by $x$ nie występowała wolno w otwartych założeniach, gwarantuje, że można związać parametr bez zmiany kontekstu dowodowego. $\forall E$ odpowiada instancji $M[t]$ o typie $T(A)[t/x]$, który z tożsamości jest typem wniosku. $\exists I$ odpowiada $\operatorname{pack}(t,M)$ z dowodem macierzy po podstawieniu świadka. $\exists E$ odpowiada $\operatorname{unpack}(M;y,u.N)$: w gałęzi mamy świeży parametr $y:D$ i dowód $u:T(A)[y/x]$, a typ wyniku oraz pozostałe założenia nie zależą od $y$. Wszystkie konstrukcje są dokładnie regułami typowania ustalonego ograniczonego rachunku.
+
+Indukcja po drzewie dowodu daje typowanie. Indukcja odwrotna po drzewie typowania odtwarza każdą z reguł kwantyfikatorowych oraz zdaniowych z Twierdzenia~\ref{thm:mmt-ch-prop}. W obu kierunkach zachowujemy termy indywiduowe i rozładowywane etykiety. Redukcje bezpośrednie i permutacyjne kwantyfikatorów odpowiadają dokładnie redukcjom z rozdziału~\ref{ch:mmt-nd-normalization}. W szczególności otrzymujemy zachowanie typu i słabą normalizację w tym ograniczonym rachunku z Lematu~\ref{lem:mmt-nd-subject-reduction} i Twierdzenia~\ref{thm:mmt-nd-weak-normalization}.
+\end{proof}
+
+\begin{uwaga}
+Pełna teoria typów zależnych pozwala zwykle na więcej, na przykład na użycie projekcji zależnej pary w innych termach oraz na zależność typów od obiektów, które same mogą być funkcjami lub dowodami. Odpowiedniość z logiką pierwszego rzędu w powyższym twierdzeniu dotyczy tylko podanego rachunku z osobną składnią indywiduów. Nie wolno utożsamiać wszystkich termów dowolnej teorii typów zależnych z dowodami logiki pierwszego rzędu.
+\end{uwaga}
+
+\begin{przyklad}[Przenoszenie świadka]
+Dla predykatów $P,Q$ formuła
+\[
+ (\forall x(P(x)\to Q(x)))\to
+ ((\exists xP(x))\to\exists xQ(x))
+\]
+ma dowód
+\[
+ \lambda f.\lambda e.
+ \operatorname{unpack}(e;x,u.\operatorname{pack}(x,f[x]u)).
+\]
+Przy świeżym $x$ i $u:P(x)$ mamy $f[x]:P(x)\to Q(x)$, następnie $f[x]u:Q(x)$, a konstruktor pary dowodowej daje $\exists xQ(x)$. Typ wyniku nie zawiera wolnego lokalnego $x$, więc eliminacja egzystencjalna jest poprawna. Dla argumentu $e=\operatorname{pack}(t,p)$ redukcja daje $\operatorname{pack}(t,f[t]p)$. Ten sam świadek $t$ jest zachowany, a dowód jego własności zmienia się z $P(t)$ na $Q(t)$.
+\end{przyklad}
+
+\section{Logika klasyczna i granice interpretacji}
+\begin{wniosek}[Brak ogólnego operatora podwójnej negacji]\label{cor:mmt-ch-no-dne}
+Jeżeli $p$ jest atomem bez dodatkowych stałych dowodowych, w czystym rachunku intuicjonistycznym nie istnieje zamknięty term typu
+\[
+ ((p\to0)\to0)\to p.
+\]
+\end{wniosek}
+\begin{proof}
+Przypuśćmy, że taki term istnieje. Zamieńmy każdy typ bazowy $p$ w hipotetycznym drzewie typowania na typ $S=q+(q\to0)$ dla świeżego atomu $q$. Każda reguła typowania pozostaje instancją tego samego schematu; indukcja po drzewie daje zamknięty term $d:((S\to0)\to0)\to S$. Term
+\[
+ n=\lambda k^{S\to0}.
+       k\bigl(\operatorname{in}_2(\lambda x^q.k(\operatorname{in}_1 x))\bigr)
+\]
+ma typ $(S\to0)\to0$: dla $x:q$ pierwszy zastrzyk ma typ $S$, zatem ciało wewnętrznej abstrakcji ma typ $0$, a drugi zastrzyk ponownie typ $S$. Wobec tego $dn:S$ jest zamknięty. Na mocy Wniosku~\ref{cor:mmt-ch-canonical} jego postać normalna musi zawierać zamknięty dowód typu $q$ albo $q\to0$. Żadnego z tych typów nie można zamieszkać: przez Twierdzenie~\ref{thm:mmt-ch-prop} i równoważność LJ z ND (Twierdzenie~\ref{thm:mmt-lj-nd}) dowód dawałby sekwent LK, który na mocy poprawności LK (Twierdzenie~\ref{thm:mmt-lk-soundness}) byłby klasycznie prawdziwy. Dla $q$ wybieramy wartościowanie fałszywe, dla $q\to0$ prawdziwe $q$, uzyskując kontrmodele. Sprzeczność dowodzi tezy.
+\end{proof}
+Dodanie stałej o typie eliminacji podwójnej negacji lub prawa wyłączonego środka zmienia system. Sama deklaracja typu takiej stałej nie dostarcza reguły obliczeniowej, która realizuje odpowiednią operację na danych. Istnieją interpretacje klasycznych dowodów z wykorzystaniem operatorów sterowania, ale wymagają zmienionego rachunku i jego własnej teorii redukcji. Nie przypisujemy im automatycznie własności kanoniczności wykazanych dla czystego rachunku intuicjonistycznego.
+
+\section{Przykłady w systemie Lean}
+Lean jest systemem opartym na teorii typów zależnych. Poniższe przykłady pokazują konkretne realizacje wcześniejszych schematów; nie są formalną weryfikacją ogólnych twierdzeń o normalizacji z tego skryptu.
+
+\begin{przyklad}[Dowody jako termy]
+Przemienność koniunkcji i składanie implikacji można zapisać bez taktyk:
+\begin{verbatim}
+example (A B : Prop) : And A B -> And B A :=
+  fun h => And.intro h.right h.left
+
+example (A B C : Prop) :
+    (B -> C) -> (A -> B) -> A -> C :=
+  fun f g a => f (g a)
+\end{verbatim}
+Pierwszy term tworzy nowy dowód koniunkcji z dwóch projekcji w odwrotnej kolejności. Drugi odpowiada dokładnie kombinatorowi składania z Przykładu~\ref{ex:mmt-stlc-combinators}.
+\end{przyklad}
+
+\begin{przyklad}[Dane i redukcja]
+Produkty i sumy typów danych realizują operacje obliczeniowe:
+\begin{verbatim}
+def mmtSwap {A B : Type} : Prod A B -> Prod B A :=
+  fun p => (p.2, p.1)
+
+example : mmtSwap (3, true) = (true, 3) := rfl
+
+def mmtTag (s : Sum Nat Bool) : Nat :=
+  match s with
+  | Sum.inl n => n
+  | Sum.inr _ => 0
+
+example : mmtTag (Sum.inl 7) = 7 := rfl
+example : mmtTag (Sum.inr true) = 0 := rfl
+\end{verbatim}
+Pierwsza funkcja zamienia składowe pary. Druga rozpoznaje znacznik sumy i w odpowiedniej gałęzi zwraca liczbę. Dowody przez \texttt{rfl} wykorzystują równość definicyjną: obie strony równania redukują się do tego samego wyniku.
+\end{przyklad}
+
+\begin{przyklad}[Kwantyfikacja i zależny świadek]
+\begin{verbatim}
+example {D : Type} {P Q : D -> Prop}
+    (f : forall x, P x -> Q x) :
+    Exists P -> Exists Q :=
+  fun e =>
+    Exists.elim e (fun x h => Exists.intro x (f x h))
+
+def mmtWitness {D : Type} {B : D -> Type}
+    (x : D) (b : B x) : Sigma B :=
+  Sigma.mk x b
+
+example {D : Type} {B : D -> Type}
+    (x : D) (b : B x) :
+    (mmtWitness x b).1 = x := rfl
+\end{verbatim}
+W pierwszym przykładzie eliminujemy dowód egzystencjalny do innego zdania egzystencjalnego. W drugim budujemy parę zależną typu \texttt{Sigma B}; pierwsza projekcja daje element $D$, a druga ma typ zależny od tej wartości.
+\end{przyklad}
+
+\begin{uwaga}[Rozróżnienie \texttt{Prop} i \texttt{Type}]
+W Lean zdania należą do sortu \texttt{Prop}; dowody tego samego zdania są nierozróżnialne przez równość definicyjną (proof irrelevance). Natomiast \texttt{Type} służy między innymi do reprezentowania danych, które mogą się od siebie obliczeniowo różnić. Dlatego \texttt{And}, \texttt{Or} i \texttt{Exists} nie są dosłownie tymi samymi typami co \texttt{Prod}, \texttt{Sum} i \texttt{Sigma}. Eliminacja dowodu \texttt{Exists} do dowolnego typu danych jest ogólnie niedostępna w czystym rachunku Lean; nie możemy po prostu odczytać świadka dowodu egzystencjalnego jako programu zwracającego dane. Aby zachować świadka jako dane, stosujemy odpowiednią parę zależną lub podtyp. Klasyczne zasady, w szczególności wybór, pozwalają na inne konstrukcje, lecz nie gwarantują obliczalności otrzymanego termu. Rozróżnienie to jest istotne przy interpretowaniu korespondencji Curry'ego--Howarda w praktyce formalizacji.
+\end{uwaga}
+
+\begin{uwaga}[Sprawdzanie a wyszukiwanie dowodu]
+Jądro systemu formalizacji sprawdza poprawność termu dowodowego względem deklarowanego typu i przyjętych aksjomatów. Taktyki i elaborator pomagają skonstruować taki term; samo ich niepowodzenie nie jest dowodem fałszywości zdania. Twierdzenie Churcha (Twierdzenie~\ref{thm:mmt-church-undecidability}) wyklucza uniwersalny algorytm rozstrzygający klasyczną prawdziwość logiczną pierwszego rzędu, nie zaś sprawdzanie danego poprawnie zakodowanego skończonego dowodu. Twierdzenia o niezupełności dotyczą natomiast ograniczeń ustalonych systemów formalnych zdolnych do wyrażania arytmetyki. Korespondencja dowodów i programów nie usuwa żadnego z tych ograniczeń.
+\end{uwaga}
