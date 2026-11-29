@@ -125,6 +125,83 @@ def migrate_surviving_contexts(root, targets):
     path.write_text(s, encoding="utf-8")
 
 
+def reconcile_vector_proof_contracts(root, targets):
+    """Match strengthened proofs and explicitly follow the ME30 proof links."""
+    tests = root / "tools/tests"
+    path = tests / "test_functional_analysis_ch15b.py"
+    s = path.read_text(encoding="utf-8")
+    s = replace_once(s, '"Borela--Cantellego daje"', '"Z lematu Borela--Cantellego"')
+    s = replace_once(s, r'q_f(A)\\le4p(A)', r'q_f(E)\\le C_\\K d_f(E)')
+    s = replace_once(s, r'\\int_T k\\,\\mathrm d\\lambda=\\infty',
+                     r'\\int_T k\\,\\mathrm d\\lambda(t)=\\infty')
+    marker = '    def test_extended_vector_integral_properties(self):'
+    s = replace_once(s, marker, '''    def test_scalar_set_norm_constants(self):
+        source = read_module("RTPC-27")
+        self.assertIn(r"$C_\\R=2$ i $C_\\C=4$", source)
+        self.assertIn(r"\\le 2d_f(E)", source)
+        self.assertIn(r"przez $4d_f(E)$", source)
+
+''' + marker)
+    compile(s, str(path), "exec")
+    path.write_text(s, encoding="utf-8")
+
+    path = tests / "test_measure_theory_ch30.py"
+    s = path.read_text(encoding="utf-8")
+    helper = '''ROOT = Path(__file__).resolve().parents[2]
+
+def rtpc_block(path, label):
+    text = (ROOT / path).read_text(encoding="utf-8")
+    marker = r"\\label{" + label + "}"
+    if text.count(marker) != 1:
+        raise AssertionError(f"Nonunique canonical target: {label}")
+    start = text.index(marker)
+    # Result plus its immediately following proof, or a single example.
+    rest = text[start:]
+    end = rest.index(r"\\end{proof}") + len(r"\\end{proof}") if r"\\begin{proof}" in rest and (r"\\end{przyklad}" not in rest or rest.index(r"\\begin{proof}") < rest.index(r"\\end{przyklad}")) else rest.index(r"\\end{przyklad}") + len(r"\\end{przyklad}")
+    return " ".join(rest[:end].split())
+
+'''
+    s = replace_once(s, "class Chapter30(unittest.TestCase):", helper + "class Chapter30(unittest.TestCase):")
+    a = s.index('        for step in ("mierzalnego przedstawiciela"')
+    b = s.index("\n    def test_mt30_002", a)
+    s = s[:a] + '''        for step in ("mierzalnego przedstawiciela", "Zbiór zbieżności jest mierzalny"):
+            self.assertIn(step, s)
+        self.assertIn(r"\\atlasref{RTPC-22::rtpc:thm:bochner-arbitrary-measure}", s)
+        proof = rtpc_block(''' + repr(targets["RTPC-22"]) + ''', "rtpc:thm:bochner-arbitrary-measure")
+        for step in ("będzie ciągiem Cauchy'ego", "szereg norm różnic jest skończony prawie wszędzie",
+                     "Stąd $f\\in L^1$ i zbieżność całego ciągu"):
+            self.assertIn(step, proof)
+''' + s[b:]
+    s = replace_once(s, 'for step in ("ogona zbieżnego szeregu miar", "sumę wszystkich otrzymanych zbiorów zerowych",',
+                     'for step in ("sumę wszystkich otrzymanych zbiorów zerowych",')
+    marker = '        self.assertIn(r"2\\delta+M\\omega_\\phi(m_n)",s)'
+    s = replace_once(s, marker, marker + '''
+        self.assertIn(r"\\atlasref{RTPC-22::rtpc:cor:bochner-arbitrary-variation}", s)
+        proof = rtpc_block(''' + repr(targets["RTPC-22"]) + ''', "rtpc:cor:bochner-arbitrary-variation")
+        self.assertIn(r"\\le\\int_{R_N}\\|f(s)\\|\\,\\mathrm d\\mu(s)", proof)
+        self.assertIn("prawa strona dąży do zera", proof)''')
+    s = replace_once(s, '"Wszystkie odejmowane wariacje są skończone", "Równość dla funkcji prostych przechodzi"',
+                     '"Równość dla funkcji prostych przechodzi"')
+    marker = '            self.assertIn(step,s)\n\n\n\n    def test_mt30_012'
+    s = replace_once(s, marker, '''            self.assertIn(step,s)
+        self.assertIn(r"\\atlasref{RTPC-22::rtpc:cor:bochner-arbitrary-variation}", s)
+        proof = rtpc_block(''' + repr(targets["RTPC-22"]) + ''', "rtpc:cor:bochner-arbitrary-variation")
+        self.assertIn(r"|\\nu_f|(A)=\\int_A\\|f\\|\\,\\mathrm d\\mu", proof)
+        self.assertIn(r"\\|f-s\\|_1<\\varepsilon", proof)
+
+
+    def test_mt30_012''')
+    s = replace_once(s, r'        self.assertIn(r"\lambda_1(J)=0", s)' + "\n" + r'        self.assertIn(r"F\subseteq I\setminus H", s)',
+                     '''        self.assertIn(r"\\atlasref{RTPC-27::ex:birkhoff-not-strong15b}", s)
+        proof = rtpc_block(''' + repr(targets["RTPC-27"]) + ''', "ex:birkhoff-not-strong15b")
+        self.assertIn("wektory $e_{t_j}$ są parami ortogonalne", proof)
+        self.assertIn(r"\\sum_j\\mu(A_j)^2\\le\\delta", proof)
+        self.assertIn(r"\\delta<\\varepsilon^2", proof)
+        self.assertIn("mimo braku silnej mierzalności", proof)''')
+    compile(s, str(path), "exec")
+    path.write_text(s, encoding="utf-8")
+
+
 def migrate(root):
     root = root.resolve()
     structure = json.loads((Path(__file__).resolve().parents[2] /
@@ -169,6 +246,7 @@ def migrate(root):
 
     migrate_vector_integrals(root, targets)
     migrate_surviving_contexts(root, targets)
+    reconcile_vector_proof_contracts(root, targets)
 
 
 if __name__ == "__main__":
