@@ -1,6 +1,7 @@
 """Native process observation with a synthetic TCP server; no Ollama."""
 import hashlib
 import os
+from pathlib import Path
 import socket
 import subprocess
 import sys
@@ -16,7 +17,7 @@ from tests.test_lean_local_version_transport import reply
 
 class ProcessVersionTests(unittest.TestCase):
     def exchange(self, *, pid=None, digest=None, after_reply=None, outer_deadline=None,
-                 host_netns_fd=None, runtime_netns_fd=None):
+                 host_netns_fd=None, runtime_netns_fd=None, memory_group_path=None):
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
             listener.bind(("127.0.0.1", 0))
             listener.listen(1)
@@ -55,7 +56,7 @@ class ProcessVersionTests(unittest.TestCase):
                         profile(b"weights"), connection, pid=os.getpid() if pid is None else pid,
                         expected_runtime_sha256="0" * 64 if digest is None else digest,
                         outer_deadline=outer_deadline, host_netns_fd=host_netns_fd,
-                        runtime_netns_fd=runtime_netns_fd)
+                        runtime_netns_fd=runtime_netns_fd, memory_group_path=memory_group_path)
                 self.assertEqual(connection.fileno(), -1)
             finally:
                 connection.close()
@@ -76,6 +77,9 @@ class ProcessVersionTests(unittest.TestCase):
             self.assertIsNone(result["peer_socket_inode"])
             self.assertFalse(result["network_namespace_observed_across_exchange"])
             self.assertIsNone(result["network_namespace_identity"])
+            self.assertFalse(result["memory_group_observed_across_exchange"])
+            self.assertIsNone(result["memory_group_identity"])
+            self.assertIsNone(result["memory_limit_bytes"])
         return result, requests
 
     def digest(self):
@@ -175,6 +179,39 @@ class ProcessVersionTests(unittest.TestCase):
                 self.assertEqual(sample.call_count, 2)
                 self.assertEqual([x.kwargs["outer_deadline"] for x in sample.call_args_list],
                                  [outer, outer])
+
+    def test_memory_snapshot_before_and_after_http(self):
+        if sys.platform != "linux":
+            self.assertEqual(self.exchange()[0]["error"], "process_platform_unsupported")
+            return
+        group = Path("/fixture/matlib-lean-test")
+        initial = {"status": "memory_group_snapshot_observed",
+                   "memory_group_identity": (1, 2), "memory_limit_bytes": 8192 * 1024**2}
+        rejected = {"status": "blocked", "error": "memory_group_membership_mismatch"}
+        changed = {**initial, "memory_group_identity": (1, 3)}
+        for samples, expected, sent in (
+                ([rejected], "memory_group_membership_mismatch", b""),
+                ([initial, rejected], "memory_group_membership_mismatch", observe.wire._REQUEST),
+                ([initial, changed], "memory_group_snapshot_changed", observe.wire._REQUEST),
+                ([initial, {**initial, "memory_limit_bytes": 512}], "memory_group_snapshot_changed",
+                 observe.wire._REQUEST),
+                ([initial, initial], "runtime_attestation_required", observe.wire._REQUEST)):
+            with self.subTest(expected=expected, samples=samples):
+                deadline = time.monotonic() + 30
+                with patch.object(observe.cgroup, "observe_process_memory_group",
+                                  side_effect=samples) as sample:
+                    result, requests = self.exchange(digest=self.digest(), outer_deadline=deadline,
+                                                     memory_group_path=group)
+                self.assertEqual(result["error"], expected)
+                self.assertEqual(requests, [sent])
+                self.assertEqual(sample.call_count, len(samples))
+                for call in sample.call_args_list:
+                    self.assertEqual(call.args, (os.getpid(), group, 8192))
+                    self.assertEqual(call.kwargs["outer_deadline"], deadline)
+                if expected == "runtime_attestation_required":
+                    self.assertTrue(result["memory_group_observed_across_exchange"])
+                    self.assertEqual(result["memory_group_identity"], (1, 2))
+                    self.assertEqual(result["memory_limit_bytes"], 8192 * 1024**2)
 
     def test_real_process_observation_does_not_bind_peer(self):
         if sys.platform != "linux":

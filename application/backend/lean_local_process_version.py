@@ -13,7 +13,9 @@ import os
 import socket
 import time
 from contextlib import ExitStack
+from pathlib import Path
 
+from backend import lean_cgroup as cgroup
 from backend import lean_local_process_identity as identity
 from backend import lean_local_network_namespace as network
 from backend import lean_local_runtime as runtime
@@ -26,13 +28,16 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
                     pid: int, expected_runtime_sha256: str,
                     outer_deadline: float | None = None,
                     host_netns_fd: int | None = None,
-                    runtime_netns_fd: int | None = None) -> dict:
+                    runtime_netns_fd: int | None = None,
+                    memory_group_path: Path | None = None) -> dict:
     """Consume the connection; suppress evidence on failure.
 
     A finite supervisor deadline may shorten, never extend, the profile budget.
     No hard interruption of blocking OS operations is promised.
     Optional paired trusted namespace descriptors add leader snapshots before
     and after HTTP, not proof of continuous isolation or socket provenance.
+    An optional trusted cgroup path adds membership and memory snapshots,
+    using the profile RAM limit. No CPU/GPU or continuous containment proof.
     """
     base = version.validate_version_reply(raw_profile, b"", http_status=0,
                                           content_type="")
@@ -40,7 +45,9 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
                 process_executable_sha256=None, peer_process_bound=False,
                 peer_descriptor_observed_before_exchange=False, peer_socket_inode=None,
                 network_namespace_observed_across_exchange=False,
-                network_namespace_identity=None)
+                network_namespace_identity=None,
+                memory_group_observed_across_exchange=False,
+                memory_group_identity=None, memory_limit_bytes=None)
 
     def reject(error):
         return {**base, "error": error}
@@ -87,6 +94,15 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
                     raw_profile, pid=pid, host_netns_fd=host, runtime_netns_fd=target,
                     outer_deadline=deadline)
 
+            memory_requested = memory_group_path is not None
+            memory_key = None
+            memory_bytes = None
+
+            def memory_snapshot():
+                return cgroup.observe_process_memory_group(
+                    pid, memory_group_path, checked["profile"]["limits"]["ram_mib"],
+                    outer_deadline=deadline)
+
             def guard():
                 if identity._exited(pidfd):
                     return "process_exited"
@@ -123,6 +139,15 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
                 error = guard()
                 if error:
                     return reject(error)
+            if memory_requested:
+                before_memory = memory_snapshot()
+                if before_memory["status"] != "memory_group_snapshot_observed":
+                    return reject(before_memory["error"])
+                memory_key = before_memory["memory_group_identity"]
+                memory_bytes = before_memory["memory_limit_bytes"]
+                error = guard()
+                if error:
+                    return reject(error)
             # The wire layer consumes the socket and requires EOF. ESTABLISHED
             # cannot honestly be sampled after EOF; retain only pre-request evidence.
             observed = wire.read_connected_version(raw_profile, connection,
@@ -145,6 +170,13 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
                     return reject(after_namespace["error"])
                 if after_namespace["network_namespace_identity"] != namespace_key:
                     return reject("namespace_snapshot_changed")
+            if memory_requested:
+                after_memory = memory_snapshot()
+                if after_memory["status"] != "memory_group_snapshot_observed":
+                    return reject(after_memory["error"])
+                if (after_memory["memory_group_identity"] != memory_key
+                        or after_memory["memory_limit_bytes"] != memory_bytes):
+                    return reject("memory_group_snapshot_changed")
             error = guard()
             if error:
                 return reject(error)
@@ -159,4 +191,6 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
             "peer_socket_inode": descriptor["peer_socket_inode"],
             "network_namespace_observed_across_exchange": namespace_requested,
             "network_namespace_identity": namespace_key,
+            "memory_group_observed_across_exchange": memory_requested,
+            "memory_group_identity": memory_key, "memory_limit_bytes": memory_bytes,
             "peer_process_bound": False, "error": "runtime_attestation_required"}
