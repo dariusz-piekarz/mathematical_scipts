@@ -33,6 +33,8 @@ Before adding, moving, splitting, merging, auditing or retiring mathematical mat
 
 ### Mandatory proof-detail standard (all manuscripts and audits)
 
+- The global detail re-audit registry is `catalog/global_detail_audit.json`; follow `docs/pl/AUDYT_SZCZEGOLOWOSCI_GLOBALNY.md`. A historical PASS, proof count, or successful build cannot substitute for explicit proof/example coverage at the current source blob. Report uncovered units and keep the detail audit open. This applies also to remarks containing mathematical arguments, counterexamples and previously accepted chapters. Update the registry when a chapter is added or an audited source changes.
+
 - Write complete, detailed proofs, at the level of chapter 01 of the differential geometry manuscript. Every mathematically substantive implication, intermediate estimate, construction, change of variables, limit, case distinction and application of a theorem must be written out and justified. Do not leave essential intermediate steps as exercises or omit them on the grounds that they are standard, analogous, obvious, or straightforward.
 - When applying a previously established theorem, identify it, verify all hypotheses in the current setting, and explain exactly how its conclusion gives the desired step. Provide a stable cross-reference when available. Reuse proved results rather than unnecessarily repeating their entire proofs.
 - For nontrivial calculations, display intermediate equalities or inequalities, identify the objects and domains involved, and explain why the transitions are valid. For existence constructions, justify existence, well-definedness, and every property used subsequently.

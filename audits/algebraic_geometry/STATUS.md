@@ -1,5 +1,7 @@
 # Geometria algebraiczna — rejestr statusów audytów
 
+> **29.11.2026: ponowny audyt szczegółowości.** ALG-12 ponownie OTWARTY ([raport](2026-11-29-ALG-12-detail-reopen.md)); ALG-11 i roboczy ALG-13 wymagają pełnej ponownej kontroli DG-01. Historyczne statusy poniżej opisują wcześniejsze wersje, nie zaliczenie nowego globalnego przeglądu. [Zakres globalny](../../docs/pl/AUDYT_SZCZEGOLOWOSCI_GLOBALNY.md).
+
 > **Aktualizacja 2026-11-22 — po globalnym audycie IV:** ALG-00–ALG-10 oraz cała książka zostały ocenione jako **STABILNE / ZAMKNIĘTE** zgodnie z kryterium dwóch bezusterkowych, niezależnych audytów globalnych III i IV na niezmienionych źródłach. **„Dywizor” jest poprawnym terminem** i nie wymaga zamiany na „dzielnik”; przeciwny wniosek z audytu II został sprostowany. [Globalny III](2026-11-22-ALG-GLOBAL-iteration-03.md) · [Globalny IV](2026-11-22-ALG-GLOBAL-iteration-04.md).
 
 

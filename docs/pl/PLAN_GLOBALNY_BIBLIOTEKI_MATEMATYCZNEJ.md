@@ -4,6 +4,10 @@
 
 To plan żywy, nie certyfikat ukończenia całej biblioteki. Inwentaryzacja obejmuje katalog i nazwy wszystkich aktywnych rozdziałów oraz wybrane raporty i plany. Nie przeczytano ponownie wszystkich dowodów ani wszystkich raportów; propozycje uzupełnień są zadaniami sprawdzenia pokrycia, a nie stwierdzeniem braku. Statusy historyczne dotyczą wersji wskazanych w raportach. Brak raportu w standardowym katalogu nie oznacza braku przeprowadzonego audytu.
 
+## Ponowny audyt szczegółowości — decyzja 29.11.2026
+
+Obowiązuje wszystkie skrypty, wszystkie dowody i przykłady, także historycznie zamknięte. Wzorzec DG-01. [Procedura i stan](AUDYT_SZCZEGOLOWOSCI_GLOBALNY.md) · [rejestr zakresu](../../catalog/global_detail_audit.json). Nie utożsamiać wcześniejszych wyników CI z zaliczeniem ponownej kontroli.
+
 ## 1. Reguła obowiązująca przed każdą zmianą
 
 1. Odczytać ten plan, katalog, indeks rozdziałów i właściwy plan lokalny.
