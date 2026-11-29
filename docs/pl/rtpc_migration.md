@@ -122,3 +122,7 @@ CI 46252584919 dla 65be674: pełny PASS. Audyt pierwszej części: uzupełniono 
 ## Iteracja 27 — audyt KH i McShane'a (rozdziały 4–5)
 
 CI 46254389941 dla bab46e5: pełny PASS. Poprawiono odsyłacz w przykładzie funkcji Cantora do klasycznego twierdzenia AC, zmieniono tytuł rozdziału McShane'a po wydzieleniu BV/AC i powiązano dowód mierzalności KH z rozdziałem 1. Dodano twierdzenie KH o wspólnym cechowaniu i jednostajnej zbieżności funkcji pierwotnych, wniosek o granicy jednostajnej i kontrprzykład dla granicy punktowej. Zweryfikowano siedem kwalifikowanych odsyłaczy ME, rozszerzono regresję. Raport audits/extended_differentiation_integration/04-chapters-04-05-audit-2026-11-29.md. Pierwszy audyt całościowy: rozdziały 1–5 z 34. Ponowne CI i kontrola niezależna pozostają otwarte.
+
+## Iteracja 28 — audyt zasadniczy Denjoy/Perron (6–8)
+
+CI 46254704153 dla 1ac783d: pełny PASS. Wspólny ogólny dowód przedłużenia afinicznego AC(E) przeniesiono do rozdziału wąskiej całki; szczególny AC*(E) odsyła do niego. Zachowano etykiety, naprawiono odsyłacze do klasycznego kryterium AC, zastąpiono powtórzenie mierzalności wynikiem rozdziału 1. Dodano jednostajną aproksymację pierwotnej Perrona przez funkcje porównawcze oraz monotoniczność różnic. Sprawdzono 15 różnych odsyłaczy ME i rozszerzono test. Raport audits/extended_differentiation_integration/05-chapters-06-08-audit-2026-11-29.md. Audyt rozdziałów 6–8 obejmuje zasadnicze dowody; końcowe przykłady parametryczne i pozostałe szczegóły wymagają osobnego przejścia, nowa wersja wymaga CI.

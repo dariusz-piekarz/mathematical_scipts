@@ -98,30 +98,82 @@ ponieważ suma wszystkich przyrostów $F$ jest teleskopowa. Definicja daje całk
 \end{proof}
 
 \subsection{Różniczkowalność prawie wszędzie}
+\begin{lemat}[Przedłużenie ze zbioru domkniętego]\label{it:lem:ac-affine-extension}
+Jeśli $E\subset[a,b]$ jest domknięty, $F:[a,b]\to\R$ jest ciągła i $F\in\AC(E)$, to $F|_E$ ma bezwzględnie ciągłe przedłużenie $u:[a,b]\to\R$. Ponadto dla każdego zbioru borelowskiego $B\subset E$ zachodzi
+\[
+ \lambda_1^*(F(B))\le\int_B|u'(x)|\,\mathrm d\lambda_1(x).
+\]
+W szczególności dla $B=E$ obraz jest zwarty, więc można użyć miary zamiast miary zewnętrznej.
+\end{lemat}
+\begin{proof}
+Dla pustego $E$ bierzemy $u=0$, a dla $E=\{c\}$ bierzemy $u=F(c)$. W obu przypadkach przedłużenie jest bezwzględnie ciągłe, a obraz każdego $B\subset E$ ma miarę zero, więc zachodzi również nierówność z tezy. W pozostałych przypadkach oznaczamy luki wewnętrzne przez $(l_k,r_k)$ i przedłużamy $F$ afinicznie na ich domknięciach, a poza $[\min E,\max E]$ stale. Najpierw sprawdzimy ciągłość tego przedłużenia.
+Poza $E$ funkcja $u$ jest lokalnie afiniczna lub stała.
+Ustalmy $x\in E$ i $\varepsilon>0$. Z jednostajnej
+ciągłości $F$ wybieramy $\rho>0$ tak, aby
+$|F(z)-F(x)|<\varepsilon$ dla $|z-x|<2\rho$.
+Jeżeli $|y-x|<\rho$ i $y$ leży w luce wewnętrznej
+długości mniejszej niż $\rho$, to oba jej końce są
+w odległości mniejszej niż $2\rho$ od $x$.
+Wartość $u(y)$ jest kombinacją wypukłą wartości $F$
+w tych końcach, więc $|u(y)-F(x)|<\varepsilon$.
+Luk o długości co najmniej $\rho$ jest skończenie
+wiele, gdyż ich wnętrza są rozłączne i suma długości
+nie przekracza $b-a$. Dla każdej z tych luk, której
+domknięcie nie zawiera $x$, zmniejszamy otoczenie
+$x$, aby nie przecinało jej domknięcia. Dla pozostałych
+korzystamy z ciągłości interpolacji afinicznej na
+domknięciu luki, która w końcu $x$ przyjmuje wartość
+$F(x)$. Analogicznie postępujemy z co najwyżej dwiema
+lukami brzegowymi, na których przedłużenie jest stałe.
+Dla $y\in E$ korzystamy bezpośrednio z ciągłości $F$.
+Skończony wybór dodatkowych ograniczeń na promień
+otoczenia daje $|u(y)-u(x)|<\varepsilon$ dla wszystkich
+dostatecznie bliskich $y$. Zatem $u$ jest ciągła.
+
+Najpierw wykażemy, że $\sum_k|F(r_k)-F(l_k)|<\infty$. Wybieramy $\eta_0$ z warunku $\AC(E)$ dla błędu $1$. Ponieważ suma długości luk nie przekracza $b-a$, po odrzuceniu skończenie wielu luk suma pozostałych długości jest mniejsza od $\eta_0$. Dla każdej skończonej podrodziny ogona warunek $\AC(E)$ ogranicza sumę modułów przyrostów przez $1$. Supremum po podrodzinach daje zbieżność szeregu.
+Stąd funkcja
+\[
+ w(x)=\sum_k\frac{|F(r_k)-F(l_k)|}{r_k-l_k}\chi_{(l_k,r_k)}(x)
+\]
+należy do $\mathcal L^1$: jest nieujemna, mierzalna, a z twierdzenia \atlasref{ME-08::thm:sum-nonnegative-integrals}{ME-08: twierdzenie o szeregach nieujemnych funkcji} wynika $\int_{[a,b]}w\,\mathrm d\lambda_1=\sum_k|F(r_k)-F(l_k)|<\infty$.
+
+Dla przedziału $[s,t]$ przecinającego $E$ połóżmy
+$p=\min(E\cap[s,t])$ i $q=\max(E\cap[s,t])$.
+Ekstrema istnieją, ponieważ przecięcie jest niepuste
+i zwarte. Jeśli $s<p$, odcinek $[s,p)$ mieści się
+w jednej luce zbioru $E$; na nim $u$ jest afiniczna
+lub stała, więc $|u(p)-u(s)|=\int_{[s,p]}w\,\mathrm d\lambda_1$.
+Dla $s=p$ obie strony tej równości są zerowe.
+Analogicznie $|u(t)-u(q)|=\int_{[q,t]}w\,\mathrm d\lambda_1$.
+Ponieważ $u(p)=F(p)$ i $u(q)=F(q)$, z nierówności
+trójkąta otrzymujemy
+\[
+ |u(t)-u(s)|\le |F(q)-F(p)|+
+ \int_{[s,p]\cup[q,t]}w\,\mathrm d\lambda_1.
+\]
+Gdy przedział nie przecina $E$, moduł przyrostu jest równy całce $w$ po nim (również w luce brzegowej, gdzie oba są zerowe).
+Dla skończonej rodziny przedziałów o rozłącznych wnętrzach środkowe odcinki $[p,q]$ mają końce w $E$, rozłączne wnętrza i sumę długości nie większą od długości całej rodziny. Przy dostatecznie małej tej sumie ich przyrosty są ograniczone przez $\varepsilon/2$ z warunku $\AC(E)$. Wszystkie pozostałe odcinki mają rozłączne wnętrza i łączną długość nie większą od długości rodziny. Bezwzględna ciągłość całki $w$ (lemat \ref{ma1:kh:lem:integral-ac}) daje dla dostatecznie małej długości ich łączny wkład mniejszy od $\varepsilon/2$. Dowodzi to $u\in\AC[a,b]$.
+
+Z twierdzenia \ref{rtpc:thm:ac-lebesgue} wynika $\operatorname{diam}u(J)\le\int_J|u'|\,\mathrm d\lambda_1$ dla każdego przedziału $J\subset[a,b]$ (także względnie otwartego, przez supremum po jego punktach).
+Dla $\varepsilon>0$ z lematu \ref{ma1:kh:lem:integral-ac} wybieramy próg $\eta>0$ dla funkcji $|u'|$ i błędu $\varepsilon$. Ponieważ $B$ jest borelowski i ma skończoną miarę, regularność zewnętrzna (\atlasref{ME-04::thm:lebesgue-outer-regular}{ME-04}) daje względnie otwarty $O\supset B$ z $\lambda_1(O\setminus B)<\eta$. Wówczas $\int_{O\setminus B}|u'|\,\mathrm d\lambda_1<\varepsilon$. Rozkładamy $O$ na jego rozłączne składowe przedziałowe $J_k$, względnie otwarte w $[a,b]$. W rozważanym przypadku $E$ ma co najmniej dwa punkty, więc $a<b$; każda niepusta składowa ma dodatnią długość i zawiera liczbę wymierną w swoim wnętrzu, co daje przeliczalność rodziny. Obrazy $u(J_k)$ są przedziałami z ciągłości $u$, a ich długości (także dla przedziałów niedomkniętych) są równe ich średnicom i nie przekraczają całek $|u'|$ po $J_k$. Ponieważ $F(B)=u(B)\subset\bigcup_k u(J_k)$, podaddytywność miary zewnętrznej daje
+\[
+ \lambda_1^*(F(B))\le\sum_k\int_{J_k}|u'|\,\mathrm d\lambda_1
+ =\int_O|u'|\,\mathrm d\lambda_1
+ <\int_B|u'|\,\mathrm d\lambda_1+\varepsilon.
+\]
+Dowolność $\varepsilon$ kończy dowód.
+\end{proof}
 \begin{lemat}[Przedłużenie afiniczne przez luki]
 \label{ma1:kh:lem:acstar-affine-extension}\label{it:lem:acstar-affine-extension}
 Niech $E\subset[a,b]$ będzie niepustym zbiorem domkniętym, a $F:[a,b]\to\R$ funkcją ciągłą należącą do $\AC_*(E)$. Istnieje funkcja $G\in\AC[a,b]$, równa $F$ na $E$, afiniczna na każdej wewnętrznej składowej dopełnienia $E$ i stała na każdej składowej brzegowej dopełnienia.
 \end{lemat}
 \begin{proof}
-Niech $(l_k,r_k)$ będą wewnętrznymi składowymi dopełnienia $E$; obydwa ich końce należą do $E$. Na $E$ przyjmujemy $G=F$, na $[l_k,r_k]$ kładziemy
-\[
- G(x)=F(l_k)+\frac{x-l_k}{r_k-l_k}(F(r_k)-F(l_k)).
-\]
-Na $[a,\min E]$ i $[\max E,b]$ przyjmujemy wartości stałe, odpowiednio $F(\min E)$ i $F(\max E)$. Definicje są zgodne na końcach. Funkcja $G$ jest ciągła: we wnętrzu luk jest afiniczna lub stała, a dla $x\in E$ rozważamy $y\to x$. Jeżeli $y\in E$, korzystamy z ciągłości $F$. Jeżeli $y$ należy do wewnętrznej luki długości mniejszej od $\eta$, jej oba końce są oddalone od $x$ o mniej niż $|x-y|+\eta$, a $G(y)$ jest kombinacją wypukłą ich wartości. Jednostajna ciągłość $F$ pozwala uczynić różnicę $|G(y)-F(x)|$ dowolnie małą przez wybór $\eta$ i $|x-y|$. Luk długości co najmniej $\eta$ jest skończenie wiele; przy $y\to x$ możemy spośród nich rozpatrywać tylko luki, których domknięcia zawierają $x$, i na nich ciągłość w końcu wynika bezpośrednio ze wzoru afinicznego. To samo dotyczy co najwyżej dwóch luk brzegowych.
-
-Z dowodu lematu \ref{ma1:kh:lem:acstar-null-variation} wiemy, że $\sum_k\osc_{[l_k,r_k]}F<\infty$. W szczególności funkcja
-\[
- w(t)=\sum_k\frac{|F(r_k)-F(l_k)|}{r_k-l_k}
-             \chi_{(l_k,r_k)}(t)
-\]
-jest nieujemna, mierzalna i całkowalna w sensie Lebesgue'a: z twierdzenia \atlasref{ME-08::thm:sum-nonnegative-integrals}{ME-08} jej całka jest sumą $|F(r_k)-F(l_k)|$, ograniczoną przez sumę oscylacji. Jeśli $[u,v]$ leży w domknięciu jednej luki, to $|G(v)-G(u)|=\int_u^v w\,\mathrm d\lambda_1$; w luce brzegowej obie strony są zerowe.
-
-Dla dowolnego $[u,v]$ przecinającego $E$ oznaczamy $p=\min(E\cap[u,v])$, $q=\max(E\cap[u,v])$. Przedziały skrajne $[u,p]$ i $[q,v]$ leżą w domknięciach luk lub są jednopunktowe. Jeśli $p=q$, środkowy przyrost wynosi zero, a oba odcinki skrajne mają rozłączne wnętrza. Zatem
-\[
- |G(v)-G(u)|\le |F(q)-F(p)|
-       +\int_{[u,p]\cup[q,v]} w\,\mathrm d\lambda_1.
-\]
-Rozważmy teraz skończoną rodzinę przedziałów o rozłącznych wnętrzach. Dla tych przecinających $E$ środkowe przedziały $[p,q]$ także mają rozłączne wnętrza i końce w $E$. Przy dostatecznie małej łącznej długości całej rodziny suma $|F(q)-F(p)|$ jest mniejsza od $\varepsilon/2$ przez $\AC_*(E)$. Wszystkie odcinki skrajne i przedziały leżące w lukach mają rozłączne wnętrza, a ich suma długości nie przekracza sumy długości całej rodziny. Bezwzględna ciągłość całki Lebesgue'a funkcji $w\in L^1$ (lemat \ref{ma1:kh:lem:integral-ac}, wynik ME-17) daje dla dostatecznie małej tej sumy łączny wkład całek mniejszy od $\varepsilon/2$. Otrzymujemy warunek bezwzględnej ciągłości $G$.
+Warunek $\AC_*(E)$ implikuje $\AC(E)$, ponieważ
+moduł przyrostu nie przekracza oscylacji.
+Stosujemy ogólny lemat~\ref{it:lem:ac-affine-extension}.
+W jego dowodzie przedłużenie zbudowano właśnie
+przez interpolację afiniczną w lukach wewnętrznych
+i przedłużenie stałe w lukach brzegowych.
 \end{proof}
 
 \begin{twierdzenie}[Różniczkowalność prawie wszędzie na zbiorach $\AC_*$]
@@ -132,7 +184,7 @@ Jeśli $F$ jest ciągła na $[a,b]$ i $F\in\AC_*(E)$ dla domkniętego $E\subset[
 Jeżeli $E=\varnothing$ lub $a=b$, zbiór $E\cap(a,b)$
 jest pusty, a teza zachodzi. Dalej zakładamy $a<b$
 i $E\ne\varnothing$. Niech $G$ będzie przedłużeniem
-z lematu \ref{ma1:kh:lem:acstar-affine-extension} i $H=F-G$. Na $E$ mamy $H=0$. Ponieważ $G$ jest bezwzględnie ciągła, istnieje $g\in\mathcal L^1[a,b]$ z $G(x)=G(a)+\int_a^x g\,\mathrm d\lambda_1$ (twierdzenie \ref{ma1:kh:thm:ac-lebesgue-primitive}). To samo twierdzenie \ref{ma1:kh:thm:ac-lebesgue-primitive} daje $G'=g$ prawie wszędzie. Wystarczy wykazać, że $H'=0$ prawie wszędzie na $E$.
+z lematu \ref{ma1:kh:lem:acstar-affine-extension} i $H=F-G$. Na $E$ mamy $H=0$. Ponieważ $G$ jest bezwzględnie ciągła, istnieje $g\in\mathcal L^1[a,b]$ z $G(x)=G(a)+\int_a^x g\,\mathrm d\lambda_1$ (twierdzenie \ref{rtpc:thm:ac-lebesgue}). To samo twierdzenie \ref{rtpc:thm:ac-lebesgue} daje $G'=g$ prawie wszędzie. Wystarczy wykazać, że $H'=0$ prawie wszędzie na $E$.
 
 Dla wewnętrznej luki $(l_k,r_k)$ połóżmy $d_k=\osc_{[l_k,r_k]}F$. Z konstrukcji $G$ obie wartości $F(y),G(y)$ leżą pomiędzy minimum i maksimum $F$ na $[l_k,r_k]$. Wobec tego $|H(y)|\le d_k$ dla $y\in[l_k,r_k]$. Ponadto $\sum_k d_k<\infty$ z dowodu lematu \ref{ma1:kh:lem:acstar-null-variation}.
 
@@ -413,13 +465,13 @@ $F(x)=(\mathrm D_*)\int_a^x f$, to $F$ ma ograniczone wahanie wtedy i tylko wted
 W takim przypadku $V_a^b(F)=\int_a^b|f|\,\mathrm d\lambda_1$, gdzie $V_a^b$ oznacza wahanie całkowite.
 \end{twierdzenie}
 \begin{proof}
-Absolutna ciągłość pociąga $\AC G_*$ przez pokrycie całym przedziałem, a ograniczone wahanie wynika z twierdzenia \ref{ma1:kh:thm:ac-lebesgue-primitive}.
+Absolutna ciągłość pociąga $\AC G_*$ przez pokrycie całym przedziałem, a ograniczone wahanie wynika z twierdzenia \ref{rtpc:thm:ac-lebesgue}.
 Odwrotnie, niech $F\in\AC G_*\cap\BV$. Rozkład Jordana przedstawia $F$ jako różnicę dwóch niemalejących funkcji. Ich pochodne istnieją prawie wszędzie i są całkowalne Lebesgue'a, jak w dowodzie lematu \ref{ma1:kh:lem:bvstar-null-to-acstar}. Zatem $F'\in\mathcal L^1$, po nadaniu skończonych wartości na zbiorze wyjątkowym.
 Z twierdzenia \ref{ma1:kh:thm:acgstar-derivative-integrable}, zgodności całek McShane'a i Lebesgue'a (twierdzenie \ref{it:thm:mcshane-lebesgue}) oraz inkluzji McShane'a w KH otrzymujemy
 \[
  F(x)=F(a)+\int_a^x F'(t)\,\mathrm d\lambda_1(t).
 \]
-Twierdzenie \ref{ma1:kh:thm:ac-lebesgue-primitive} daje $F\in\AC$.
+Twierdzenie \ref{rtpc:thm:ac-lebesgue} daje $F\in\AC$.
 Dla funkcji $f$ całkowalnej w wąskim sensie Denjoya
 wniosek \ref{it:cor:denjoy-hk} daje $f\in\HK[a,b]$
 oraz zgodność całek na każdym podprzedziale $[a,x]$,
