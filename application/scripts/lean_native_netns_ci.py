@@ -274,6 +274,18 @@ def check_gpu_device_paths(root):
     require(not unexpected, "GPU device paths visible: " + repr(unexpected))
 
 
+def check_smoke_filesystem(root, executable, directory):
+    """Observe selected mount write flags, not comprehensive filesystem isolation."""
+    def inside(path):
+        return root / str(path).lstrip("/")
+    for path in ("/etc", "/usr", executable, Path(__file__).resolve().parents[1]):
+        require(os.statvfs(inside(path)).f_flag & os.ST_RDONLY,
+                "expected read-only smoke mount: " + str(path))
+    for path in (directory, directory / "home", directory / "models"):
+        require(not os.statvfs(inside(path)).f_flag & os.ST_RDONLY,
+                "expected writable private smoke mount: " + str(path))
+
+
 def exercise_ollama_version(executable, pin, version, directory, host_pid, memory_group):
     """Opt-in, trusted local binary only. Empty model store, GET /api/version."""
     from backend import lean_local_process_version as observe
@@ -287,6 +299,9 @@ def exercise_ollama_version(executable, pin, version, directory, host_pid, memor
     require(runtime.validate_profile(raw)["status"] == "profile_validated",
             "invalid expected Ollama version")
     check_gpu_device_paths(Path("/"))
+    check_smoke_filesystem(Path("/"), executable, directory)
+    with tempfile.TemporaryFile(dir=directory / "home") as probe:
+        require(probe.write(b"private") == 7, "private home write failed")
     deadline = time.monotonic() + 60
     child_code = r"""
 import sys
@@ -358,7 +373,9 @@ sys.exit(23)
                         memory_group_path=memory_group, outer_deadline=deadline)
                 require(result["status"] == "version_reply_with_process_observation",
                         "Ollama version exchange failed: " + str(result["error"]))
-                check_gpu_device_paths(Path("/proc") / str(child.pid) / "root")
+                process_root = Path("/proc") / str(child.pid) / "root"
+                check_gpu_device_paths(process_root)
+                check_smoke_filesystem(process_root, executable, directory)
                 require(result["reported_version"] == version
                         and result["network_namespace_observed_across_exchange"]
                         and result["memory_group_observed_across_exchange"],
@@ -584,6 +601,7 @@ with subprocess.Popen(
     if smoke is not None:
         print("ATLAS_NATIVE_OLLAMA_VERSION_OBSERVED: supplied binary, empty model store, version only; offline unverified")
         print("ATLAS_NATIVE_OLLAMA_GPU_PATHS_ABSENT: common GPU device paths absent before and during version smoke")
+        print("ATLAS_NATIVE_OLLAMA_FS_WRITE_FLAGS_OBSERVED: selected host mounts read-only, private workspace writable")
 
 
 if __name__ == "__main__":
