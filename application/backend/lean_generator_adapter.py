@@ -6,6 +6,7 @@ network, installation, provider callbacks or automatic fallback.
 from __future__ import annotations
 
 import hashlib
+from copy import deepcopy
 from backend import lean_draft_generator as rules
 
 VERSION = "0.1.0"
@@ -71,7 +72,15 @@ def generate(source: str, *, generator: str, expected_source_sha256: str,
         return {**base, "error": "external_provider_disabled"}
     if generator == "local_model":
         return {**base, "error": "local_model_not_integrated"}
-    result = rules.generate(source, segments=segments, consent=True)
+    # Establish the expected selection before dispatch. The provider must not
+    # be able to change mutable segment boundaries and then authenticate them
+    # against its own altered input.
+    parsed = deepcopy(rules.lean_parser.parse_formula(source) if segments is None
+                      else rules.lean_parser.parse_pilot_statement(source, segments))
+    dispatched_segments = segments
+    if segments is not None and parsed["status"] == "parsed_pilot_statement":
+        dispatched_segments = deepcopy(parsed["trace"]["segments"])
+    result = rules.generate(source, segments=dispatched_segments, consent=True)
     # A provider result is not an authority grant. Reject malformed or
     # contradictory envelopes instead of propagating arbitrary extra fields.
     common = {"generator_version", "status", "candidate_status",
@@ -115,8 +124,6 @@ def generate(source: str, *, generator: str, expected_source_sha256: str,
             return reject("candidate_identity_mismatch")
         # Reparse the exact selection, including its segment roles. A digest
         # of arbitrary code alone cannot establish source/AST correspondence.
-        parsed = (rules.lean_parser.parse_formula(source) if segments is None
-                  else rules.lean_parser.parse_pilot_statement(source, segments))
         if (parsed["status"] not in ("parsed_formula", "parsed_pilot_statement")
                 or parsed["ast_sha256"] != result["ast_sha256"]
                 or not _same_tree(parsed["trace"], result["trace"])):
@@ -140,8 +147,6 @@ def generate(source: str, *, generator: str, expected_source_sha256: str,
             return reject()
         # A negative result is also deterministic. Reconstruct the diagnostic
         # from the parser, never forward unchecked nested provider fields.
-        parsed = (rules.lean_parser.parse_formula(source) if segments is None
-                  else rules.lean_parser.parse_pilot_statement(source, segments))
         if parsed["status"] in ("parsed_formula", "parsed_pilot_statement"):
             signature, _ = rules._render(parsed["ast"])
             expected_code = (rules.IMPORT_HEADER + "\nset_option maxHeartbeats 100000\n"

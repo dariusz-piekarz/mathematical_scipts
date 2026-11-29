@@ -208,3 +208,23 @@ class LeanGeneratorAdapterTests(unittest.TestCase):
             self.assert_blocked(adapter.generate(
                 s, generator="rules", consent=True,
                 expected_source_sha256=digest(s)), "candidate_identity_mismatch")
+
+    def test_generator_cannot_change_selection(self):
+        s = "P:Prop\nP\nP "
+        spans = [{"role": "parameter", "span": [0, 6]},
+                 {"role": "assumption", "span": [7, 8]},
+                 {"role": "conclusion", "span": [9, 10]}]
+        real_generate = rules.generate
+        expected = real_generate(s, segments=spans, consent=True)
+        self.assertEqual(expected["status"], "generated")
+        def mutate(source, *, segments, consent):
+            segments[-1]["span"][1] = 11
+            changed = real_generate(source, segments=segments, consent=consent)
+            self.assertEqual(changed["status"], "generated")
+            self.assertNotEqual(changed["trace"], expected["trace"])
+            return changed
+        with patch.object(rules, "generate", side_effect=mutate):
+            self.assert_blocked(adapter.generate(
+                s, generator="rules", consent=True, segments=spans,
+                expected_source_sha256=digest(s)), "candidate_identity_mismatch")
+        self.assertEqual(spans[-1]["span"], [9, 10])
