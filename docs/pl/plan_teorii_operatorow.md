@@ -117,3 +117,6 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP05: po aktywacji CI OP 46259817238 jeszcze nieukończone, CI Atlasu 46259817274 anulowane; nie zaliczono czystej stabilizacji.
 - OP06: kandydat `sources/pl/operator_theory_candidate/06-operatory-hilberta-schmidta-i-klasy-sladowej.tex`, klasy S2/S1 i ślad bez twierdzenia spektralnego, na razie ośrodkowe przestrzenie Hilberta. Zachowano dowód AF29 i dodano dokładną normę operatora całkowego. Raport `audits/operator_theory/OP06-audyt-wstepny-2026-11-29.md`.
+
+- OP05, stabilizacja 03: CI OP i późniejszy CI Atlasu dla identycznego źródła i testów PASS; PDF 30 stron sprawdzony; pierwsza czysta stabilizacja. Raport `audits/operator_theory/OP05-audyt-stabilizacyjny-03-2026-11-29.md`.
+- OP06, stabilizacja 01: iloczyn skalarny S2, sprzężenie i porównanie norm S1/S2, wariacyjna postać normy śladowej przez ślad, doprecyzowanie dowodów. Raport `audits/operator_theory/OP06-audyt-stabilizacyjny-01-2026-11-29.md`. Kandydat nieaktywny, CI/PDF oczekują.
