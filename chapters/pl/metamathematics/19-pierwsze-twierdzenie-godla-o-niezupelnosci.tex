@@ -1,7 +1,7 @@
 \chapter{Pierwsze twierdzenie Gödla o niezupełności}\label{ch:first-incompleteness}
 
 \section{Dlaczego mechaniczne wyliczanie dowodów nie wystarcza?}
-W rozdziałach~\ref{ch:arithmetization}--\ref{ch:representability-diagonal}
+W rozdziałach~\ref{ch:arithmetization} i~\ref{ch:representability-diagonal}
 zakodowaliśmy dowody jako liczby naturalne, a potem skonstruowaliśmy
 formułę arytmetyczną mówiącą, że pewna liczba jest kodem poprawnego
 dowodu. Pozwala nam to zadać bardzo szczególne pytanie: czy teoria
@@ -39,7 +39,7 @@ Niech $T$ będzie teorią w języku pierwszego rzędu
 zawierającym język arytmetyki $\mathcal L_{\mathrm{ar}}$.
 Teoria $T$ jest \emph{$\omega$-niesprzeczna},
 jeżeli nie istnieje formuła $\theta(x)$ jej języka,
-której jedyną zmienną wolną jest $x$, taka, że jednocześnie
+której jedyną możliwą zmienną wolną jest $x$, taka, że jednocześnie
 \[
  T\vdash\exists x\,\theta(x)
  \quad\text{oraz}\quad
@@ -66,10 +66,31 @@ Przypomnijmy konstrukcję z Lematu~\ref{res:7:7}.
 Jeżeli aksjomaty teorii $T$ w efektywnie kodowanym języku
 można algorytmicznie wyliczać (bez zakładania rozstrzygalności
 samego zbioru aksjomatów), przyjmujemy kod pełnego dowodu $p$,
-zawierający również certyfikaty pochodzenia jego aksjomatów. Wtedy
+zawierający również certyfikaty pochodzenia jego aksjomatów
+i ślad weryfikatora z Lematu~\ref{res:7:7}. Wtedy
 $\operatorname{Prf}_T(p,x)$ jest formułą arytmetyczną
 $\Delta_0$, która w strukturze standardowej opisuje
 weryfikację dowodu o kodzie $p$ i ostatnim zdaniu o kodzie $x$.
+
+W przypadku języka rozszerzającego $\mathcal L_{\mathrm{ar}}$
+utrzymujemy ustaloną numerację zdań arytmetycznych jako argumentu
+predykatu dowodu. Pełne drzewa dowodowe w rozszerzonym języku
+kodujemy osobno za pomocą efektywnego kodowania jego symboli.
+Weryfikator dla wejścia $(d,x)$ sprawdza dowód $d$ w tym języku,
+rozpoznaje poprawny arytmetyczny kod $x$, odczytuje odpowiadające mu
+zdanie i sprawdza zgodność z konkluzją dowodu w rozszerzonym języku.
+Przyjmujemy efektywną identyfikację symboli arytmetycznych w tym
+języku oraz rozstrzygalne testy składni i reguł. Certyfikaty
+pochodzenia aksjomatów zapewniają totalność tego testu także dla
+wyliczalnego zbioru aksjomatów. Nawet jeśli test jest tylko
+rekurencyjny, dołączamy do kodu skończony ślad całego weryfikatora,
+jak w Lemacie~\ref{res:7:7}; jego konstrukcja formuły $\Delta_0$
+działa dla każdego ustalonego totalnego programu weryfikującego.
+Nie trzeba zmieniać numeracji arytmetycznych formuł stosowanej w
+lemacie diagonalnym. Predykat wystarcza do wszystkich argumentów
+niniejszego rozdziału, także gdy w dowodach zdań arytmetycznych
+występują dodatkowe symbole.
+
 Definiujemy
 \[
 \operatorname{Bew}_T(x):=\exists p\,\operatorname{Prf}_T(p,x).
@@ -205,8 +226,73 @@ Nie wolno stąd bez dodatkowego dowodu wnioskować,
 że $T\vdash\forall p\,\neg\operatorname{Prf}_T(p,\overline g)$.
 Właśnie ta luka między \emph{wszystkimi konkretnymi testami}
 a \emph{jednym zdaniem ogólnym} tłumaczy, dlaczego
-punkt (b) wymaga silniejszego założenia.
+w dowodzie punktu (b) użyliśmy dodatkowego założenia.
+Nie twierdzimy, że pełna $\omega$-niesprzeczność jest konieczna:
+poniżej wskażemy inny warunek wystarczający.
 \end{przyklad}
+
+\begin{definicja}[$\Sigma_1$-poprawność arytmetyczna]\label{def:mmt-sigma1-soundness}
+Teoria $T$ zawierająca $Q$ jest $\Sigma_1$-poprawna arytmetycznie,
+jeśli każde zdanie arytmetyczne $\sigma$ klasy $\Sigma_1$,
+dla którego $T\vdash\sigma$, jest prawdziwe w $\mathfrak N$.
+Nie żądamy prawdziwości wszystkich aksjomatów ani wszystkich
+twierdzeń $T$ w modelu standardowym.
+\end{definicja}
+
+\begin{lemat}[Związek z ograniczoną $\omega$-niesprzecznością]\label{lem:mmt-sigma1-omega}
+Dla teorii $T\supseteq Q$ $\Sigma_1$-poprawność arytmetyczna
+jest równoważna następującemu warunkowi: nie istnieje
+formuła arytmetyczna $\Delta_0$ $\theta(x_1,\ldots,x_k)$,
+$k\ge1$, bez innych zmiennych wolnych, dla której jednocześnie
+\[
+ T\vdash\exists\vec x\,\theta(\vec x)
+ \quad\text{oraz}\quad
+ T\vdash\neg\theta(\overline{\vec n})\quad(\vec n\in\N^k).
+\]
+W szczególności $\Sigma_1$-poprawność implikuje niesprzeczność
+i wystarcza zamiast $\omega$-niesprzeczności w punkcie (b)
+Twierdzenia~\ref{thm:godel-first-original}.
+\end{lemat}
+\begin{proof}
+Załóżmy $\Sigma_1$-poprawność. Implikuje ona niesprzeczność,
+gdyż teoria sprzeczna dowodzi fałszywego zdania $0\ne0$
+klasy $\Delta_0\subseteq\Sigma_1$. Gdyby zachodziła opisana
+sytuacja, z prawdziwości zdania $\exists\vec x\,\theta(\vec x)$
+wynikałoby istnienie krotki $\vec n$ z
+$\mathfrak N\models\theta(\overline{\vec n})$.
+Na mocy Lematu~\ref{res:4:7} mamy wtedy
+$Q\vdash\theta(\overline{\vec n})$, a więc również
+$T\vdash\theta(\overline{\vec n})$, co przeczy niesprzeczności.
+
+Odwrotnie, załóżmy brak takiej formuły i przypuśćmy, że $T$
+dowodzi fałszywego zdania
+$\exists u_1\cdots\exists u_r\,\delta(\vec u)$ klasy $\Sigma_1$.
+Jeżeli $r\ge1$, dla każdej standardowej krotki $\vec n$
+zdanie $\delta(\overline{\vec n})$ jest fałszywe w $\mathfrak N$,
+więc $Q$, a tym bardziej $T$, dowodzi jego negacji
+na mocy Lematu~\ref{res:4:7}. Formuła $\delta$ narusza
+zatem założony warunek. Jeżeli $r=0$, otrzymujemy sprzeczność
+w $T$, ponieważ $Q$ dowodzi negacji $\delta$. Teoria sprzeczna
+narusza warunek dla $\theta(x):=(x=x)$.
+W obu przypadkach uzyskujemy sprzeczność z założeniem.
+
+Wreszcie przy $\Sigma_1$-poprawności teoria $T$ jest niesprzeczna,
+więc na mocy punktu (a) nie dowodzi $G_T$.
+Zdanie $\operatorname{Bew}_T(\overline g)$ jest wtedy fałszywym
+zdaniem $\Sigma_1$. Gdyby $T\vdash\neg G_T$, równoważność
+diagonalna i logika klasyczna dawałyby
+$T\vdash\operatorname{Bew}_T(\overline g)$,
+wbrew $\Sigma_1$-poprawności. Otrzymujemy punkt (b).
+\end{proof}
+
+\begin{uwaga}
+W powyższej charakterystyce stosujemy dowolną skończoną krotkę,
+aby nie zakładać bez dowodu w $Q$ istnienia wspólnego ograniczenia
+dowolnych elementów modelu ani własności kodowania krotek
+w modelach niestandardowych. Dla dowodu punktu (b) wystarcza
+nawet szczególny przypadek warunku dla jednej zmiennej,
+gdyż $\operatorname{Prf}_T(p,\overline g)$ jest $\Delta_0$.
+\end{uwaga}
 
 \section{Rosser: jak osłabić założenie do zwykłej niesprzeczności?}
 Idea polega na porównaniu \emph{dwóch} rodzajów dowodów:
@@ -231,8 +317,7 @@ Definiujemy formułę
 \left(N(x,z)\land\operatorname{Prf}_T(p,x)
 \land\forall q<p\,\neg\operatorname{Prf}_T(q,z)\right).
 \]
-Kwantyfikator $\forall q<p$ jest ograniczony:
-przebiega tylko po liczbach mniejszych od $p$.
+Kwantyfikator $\forall q<p$ jest ograniczony w sensie Definicji~\ref{res:4:6}. Dla standardowego $p$ obejmuje dokładnie skończenie wiele standardowych liczb; nie zakładamy tego dla dowolnego elementu modelu niestandardowego. Porównujemy pełne kody z Lematu~\ref{res:7:7}, nie surowe numery dowodów.
 \end{definicja}
 
 \begin{uwaga}[Co daje reprezentacja negacji?]
@@ -241,7 +326,7 @@ a $r^-:=\operatorname{neg}(r)=\ulcorner\neg R\urcorner$,
 to $Q$ dowodzi
 $\forall z\,(N(\overline r,z)\leftrightarrow z=\overline{r^-})$.
 Dlatego instancja $\operatorname{RosPr}_T(\overline r)$
-jest w $Q$ równoważna formułce
+jest w $Q$ równoważna formule
 \[
 \exists p\,\bigl(\operatorname{Prf}_T(p,\overline r)
 \land\forall q<p\,\neg\operatorname{Prf}_T(q,\overline{r^-})\bigr).
@@ -375,6 +460,22 @@ ani $\omega$-niesprzeczności. Samo zdanie Rossera nie musi
 mieć tak prostej interpretacji słownej jak zdanie Gödla.
 \end{uwaga}
 
+\begin{wniosek}[Prawdziwość zdania Rossera]\label{cor:mmt-rosser-truth}
+Dla niesprzecznej teorii $T$ spełniającej założenia
+Twierdzenia~\ref{thm:rosser-first} zdanie $R_T$ otrzymane
+w jego dowodzie jest prawdziwe w $\mathfrak N$.
+\end{wniosek}
+\begin{proof}
+Z twierdzenia Rossera wynika $T\nvdash R_T$.
+Nie istnieje zatem standardowy pełny kod $p$ dowodu $R_T$,
+więc w $\mathfrak N$ formuła
+$\operatorname{Prf}_T(p,\overline r)$ jest fałszywa dla każdego $p$.
+Prawa strona~\eqref{eq:rosser-instance} jest wobec tego prawdziwa.
+Równoważność została dowiedziona w $Q$, a $\mathfrak N\models Q$,
+zatem $\mathfrak N\models R_T$. Nie jest wymagana prawdziwość
+wszystkich aksjomatów $T$ w modelu standardowym.
+\end{proof}
+
 \section{Dwie konsekwencje obliczeniowe}
 \begin{wniosek}[Zbiór zdań prawdziwych nie jest efektywnie wyliczalny]
 Zbiór kodów wszystkich zdań języka arytmetyki prawdziwych
@@ -395,13 +496,19 @@ $T$ zawierałaby $Q$. Przeczyłoby to Twierdzeniu~\ref{thm:rosser-first}.
 
 \begin{wniosek}[Zbiór zdań dowodliwych jest nierozstrzygalny]\label{cor:undecidability-theorems}
 Dla każdej niesprzecznej i efektywnie aksjomatyzowalnej
-teorii $T\supseteq Q$ zbiór kodów jej twierdzeń nie jest rozstrzygalny.
+teorii $T\supseteq Q$ w efektywnie kodowanym języku
+zbiór kodów jej twierdzeń nie jest rozstrzygalny.
+Co więcej, już zbiór kodów jej twierdzeń arytmetycznych,
+w ustalonej numeracji języka $\mathcal L_{\mathrm{ar}}$,
+nie jest rozstrzygalny.
 \end{wniosek}
 \begin{proof}
 Przypuśćmy, że istnieje algorytm rozstrzygający,
-czy dane zdanie $\sigma$ jest dowodliwe w $T$.
-Ponieważ język $T$ jest efektywnie kodowany,
-algorytmicznie rozpoznajemy poprawne kody zdań.
+czy dane zdanie arytmetyczne $\sigma$ jest dowodliwe w $T$.
+Algorytm rozstrzygający dowodliwość wszystkich zdań języka $T$
+dawałby taki algorytm przez efektywne tłumaczenie kodów
+z języka arytmetyki do języka $T$.
+Algorytmicznie rozpoznajemy poprawne arytmetyczne kody zdań.
 Definiujemy zatem totalną relację rekurencyjną $D(n)$:
 ma ona wartość prawdziwą dokładnie wtedy, gdy $n$
 jest kodem zdania dowodliwego w $T$; dla kodów
