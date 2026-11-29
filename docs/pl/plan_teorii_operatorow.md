@@ -42,6 +42,24 @@
 
 Kolejność dowodów może wymagać przesunięcia części OP03 (istnienie i jednoznaczność pierwiastka) po OP13 albo niezależnego dowodu bez rachunku spektralnego; nie dopuszczać do cyklu zależności.
 
+## Priorytet końcowy i odłożona rozbudowa widm wspólnych (29.11.2026)
+
+Decyzja: najpierw zakończyć migrację AF29–33, dokończyć OP28 i odebrać audytowo dotychczasowe 28 rozdziałów. Nie rozpoczynać nowych rozdziałów o widmach wspólnych przed tym odbiorem. Zachować już dodany materiał o układach normalnych w OP24 (00ba76b).
+
+- AF29 i AF30 wydzielone; AF31 w preflight, AF32–33 jeszcze aktywne. Przy usuwaniu zachować kopie archiwalne, aliasy kwalifikowane, odsyłacze LaTeX i Atlasu, regresje oraz sprawdzić pełne pokrycie wypowiedzi, dowodów i przykładów, nie tylko etykiet. Ogólne podstawy przestrzeni Banacha/Hilberta i operatorów liniowych pozostają w AF/AM2. Zachować twierdzenie Stone'a w OP15.
+- AF32–33: mapa 16 + 15 etykiet w `catalog/operator_theory_af32_af33_preflight.json`; wszystkie źródłowe etykiety i docelowe cele sprawdzono na aktywnych plikach. Test diagnostyczny `application/tests/test_operator_theory_af32_af33_migration.py` raportuje konsumentów; przed wyłączeniem wymagać ich przekierowania. OP02 i OP03 uniezależniono od AF32. Nie oznacza to jeszcze pełnej migracji, kompilacji ani odbioru.
+
+### Rozszerzenie po odbiorze OP i przygotowaniu AZ/SCV
+
+Nie powtarzać istniejących OP09–15 i OP24: widmo, rezolwenta, wzór Gelfanda, rachunek Dunforda, rachunki ciągły i borelowski, twierdzenie spektralne, kompleks Koszula, kryterium Diraca, projekcja i wielomianowe odwzorowanie spektralne, rachunek holomorficzny na polidysku, ogólny rachunek Taylora przytoczony z literatury oraz wspólny ciągły rachunek normalnych układów.
+
+- AZ (jedna zmienna) powinien być właścicielem twierdzeń Cauchy'ego, całek po cyklach, teorii residuów, twierdzeń Rungego i funkcji holomorficznych; OP wykorzystuje je do rachunku Dunforda, zamiast odtwarzać teorię.
+- SCV (wiele zmiennych) powinien być właścicielem holomorficzności, wzorów Cauchy'ego na polidyskach, wypukłości holomorficznej i wielomianowej, dziedzin holomorficzności, problemu Gleasona i potrzebnych wyników dotyczących kompleksów Dolbeaulta, snopów i przestrzeni Steina. Ustal faktyczny zakres narzędzi po wyborze dowodu pełnego rachunku Taylora; nie wymagaj kompletnej geometrii analitycznej zespolonej.
+- W OP pozostaną porównanie widm wspólnych (punktowe, przybliżone, Hartego, Taylora, Słodkowskiego), wspólna miara spektralna i borelowski rachunek normalnych układów, wielowymiarowa teoria Fredholma, indeks i widmo istotne oraz pełny dowód ogólnego rachunku Taylora w wybranym ujęciu. Uzupełnienia dokładać do istniejących rozdziałów lub wydzielać dopiero po audycie objętości i zależności.
+- Dylatacje, RKHS, mnożniki i interpolacja operatorowa pozostają w OP21–28; geometryczne i funkcjoteoretyczne aspekty interpolacji należą do AZ/SCV, z odsyłaczami zamiast dublowania dowodów.
+
+Rekomendowana kolejność: dokończenie obecnego OP → podstawowy AZ → potrzebny rdzeń SCV → rozbudowa widm wspólnych w OP. Wspólne miary spektralne i Fredholm nie wymagają ukończenia SCV, ale zgodnie z priorytetem odłożyć ich rozbudowę do kolejnego etapu.
+
 ## Inwentaryzacja wstępna
 
 Źródło: migawka 9442c624777cd7c10689980b9d16f5f7bfd9c016. Odczytano strukturę, etykiety, wybrane fragmenty oraz historyczne raporty 159 i 170; nie zweryfikowano wszystkich dowodów i zgodności wszystkich blobów z raportami. Brak plików o nazwie dylatacji/Wolda/Aglera w drzewie nie dowodzi braku treści w innych plikach.
