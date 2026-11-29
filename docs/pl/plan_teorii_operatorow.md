@@ -167,3 +167,6 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 - OP09/10: późniejszy CI Atlasu 46271060649 PASS przy zgodnych blobach i obecności obu regresji parsera; kontrola wizualna PDF nadal otwarta.
 
 - OP11, stabilizacja 02: aktywne źródło `chapters/pl/operator_theory/11-teoria-riesza-schaudera-i-widmo-operatorow-zwartych.tex`, master, katalog i regresja parsera; dodatkowe uściślenia dowodów. CI/PDF niezweryfikowane, 0 czystych stabilizacji. Raport `audits/operator_theory/OP11-audyt-stabilizacyjny-02-2026-11-29.md`.
+
+- OP12: kandydat `sources/pl/operator_theory_candidate/12-holomorficzny-rachunek-funkcyjny-i-rzuty-riesza.tex`; rachunek Dunforda z AF31, holomorficzne odwzorowanie widma, rzuty Riesza i rozkład spektralny, identyfikacja z OP11, przykład nieortogonalny. AF31 zachowane. Raport `audits/operator_theory/OP12-audyt-wstepny-2026-11-29.md`. Kandydat nieaktywny, CI/PDF niezweryfikowane.
+- OP11: CI książki 46272316684 PASS, terminologia 46272316594 PASS i Atlas 46272316759 PASS dla aktywacji; kontrola wizualna PDF otwarta.
