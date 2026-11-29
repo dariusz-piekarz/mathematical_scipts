@@ -8,6 +8,12 @@ To plan żywy, nie certyfikat ukończenia całej biblioteki. Inwentaryzacja obej
 
 Obowiązuje wszystkie skrypty, wszystkie dowody i przykłady, także historycznie zamknięte. Wzorzec DG-01. [Procedura i stan](AUDYT_SZCZEGOLOWOSCI_GLOBALNY.md) · [rejestr zakresu](../../catalog/global_detail_audit.json). Nie utożsamiać wcześniejszych wyników CI z zaliczeniem ponownej kontroli.
 
+## Rozdzielenie audytów merytorycznych i CI — decyzja 29.11.2026
+
+Dla wszystkich skryptów pozostaje **2+1 merytorycznie**: dwa kolejne pełne czyste audyty niezmienionego zakresu i jego istotnych zależności matematycznych, następnie niezależnie przeprowadzony sceptyczny audyt kontrolny. Każda konieczna poprawka zeruje licznik czystych audytów dotkniętego zakresu; opcjonalne propozycje go nie zerują. Wymogi szczegółowości DG-01 i odrębny rejestr przykładów pozostają w mocy.
+
+Technicznie wystarczy **jeden udany właściwy CI kompilacji finalnej wersji TeX** oraz kontrola diagnostyki odsyłaczy i wizualna PDF. Ten sam wynik można wykorzystać we wszystkich audytach na niezmienionych danych wejściowych i zależnościach kompilacji; ponowić po zmianie wpływającej na wynik lub po błędzie, nie mechanicznie trzy razy. Nie ograniczać wymaganych wewnętrznych przebiegów LaTeX (np. dla odsyłaczy). Zapisuj oddzielnie dowody odbioru technicznego i merytorycznego, zgodnie z [AGENTS.md](../../AGENTS.md). Reguła rozwoju kodu aplikacji pozostaje odrębna.
+
 ## 1. Reguła obowiązująca przed każdą zmianą
 
 1. Odczytać ten plan, katalog, indeks rozdziałów i właściwy plan lokalny.
