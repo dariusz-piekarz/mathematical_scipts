@@ -11,6 +11,71 @@ PLAN = ROOT / "catalog/distribution_theory_structure_plan.json"
 MIGRATION = ROOT / "catalog/distribution_theory_migration.json"
 
 
+class SecondaryRelocationTest(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        from audit_distribution_harmonic_split import validated_relocations
+        self.validate = validated_relocations
+        self.rows = [
+            {"new_document": "HA-10", "target_path": "source.tex"},
+            {"new_document": "HA-19", "target_path": "target.tex"},
+        ]
+        self.history = [
+            {"old_document": "DT-42", "new_document": "HA-10",
+             "sha": "original", "labels": ["moved", "retained"]},
+        ]
+        self.owners = {"moved": "HA-19", "retained": "HA-10"}
+        self.record = {
+            "status": "active", "source_document": "HA-10",
+            "target_document": "HA-19", "historical_document": "DT-42",
+            "source_path": "source.tex", "target_path": "target.tex",
+            "source_blob": "original", "labels": ["moved"],
+            "retarget_existing_aliases": [
+                {"old_document": "DT-42", "old_label": "moved",
+                 "target_document": "HA-19", "target_label": "moved"}],
+            "additional_aliases": [
+                {"old_document": "HA-10", "old_label": "moved",
+                 "target_document": "HA-19", "target_label": "moved"}],
+        }
+
+    def check(self):
+        return self.validate(self.record, self.rows, self.history, self.owners)
+
+    def test_registered_move(self):
+        self.assertEqual(self.check(), {("HA-10", "moved"): "HA-19"})
+
+    def test_draft_does_not_authorize_move(self):
+        self.record["status"] = "draft"
+        self.assertEqual(self.check(), {})
+
+    def test_missing_manifest_is_no_move(self):
+        self.assertEqual(self.validate(None, self.rows, self.history, self.owners), {})
+
+    def test_invalid_moves_are_rejected(self):
+        cases = [
+            ("source_blob", "wrong"),
+            ("labels", ["moved", "moved"]),
+            ("labels", ["invented"]),
+            ("target_path", "unregistered.tex"),
+            ("additional_aliases", []),
+            ("retarget_existing_aliases", []),
+        ]
+        for key, value in cases:
+            with self.subTest(key=key):
+                original = self.record[key]
+                self.record[key] = value
+                try:
+                    with self.assertRaises(AssertionError):
+                        self.check()
+                finally:
+                    self.record[key] = original
+
+    def test_wrong_actual_owner_rejected(self):
+        self.owners["moved"] = "HA-10"
+        with self.assertRaises(AssertionError):
+            self.check()
+
+
 class DistributionRestructureTest(unittest.TestCase):
     def active_split_audit(self):
         split = json.loads((ROOT / "catalog/distribution_harmonic_split_plan.json").read_text(encoding="utf-8"))
