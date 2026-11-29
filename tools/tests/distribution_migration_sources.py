@@ -20,8 +20,17 @@ class _JoinedSource:
 
 
 def _structure_plan():
-    return json.loads((ROOT / "catalog/distribution_theory_structure_plan.json")
+    plan = json.loads((ROOT / "catalog/distribution_theory_structure_plan.json")
                       .read_text(encoding="utf-8"))
+    split_path = ROOT / "catalog/distribution_harmonic_split_plan.json"
+    if split_path.exists():
+        split = json.loads(split_path.read_text(encoding="utf-8"))
+        if split["status"] == "active":
+            paths = {r["old_document"]: r["target_path"] for r in split["chapters"]}
+            for row in plan["chapters"]:
+                if row.get("target_path"):
+                    row["target_path"] = paths[f"DT-{row['number']:02d}"]
+    return plan
 
 
 def _restructured():

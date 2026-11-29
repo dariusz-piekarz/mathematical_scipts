@@ -26,7 +26,7 @@ class DistributionRestructureGraphTest(unittest.TestCase):
                 if not row.get(key):
                     continue
                 src = ROOT / row[key]
-                dest = root / "distribution_theory" / src.name
+                dest = root / (src.parent.name if row.get("new_document") else "distribution_theory") / src.name
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(src, dest)
 

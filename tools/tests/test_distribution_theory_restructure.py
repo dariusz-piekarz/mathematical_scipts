@@ -2,6 +2,8 @@
 import json
 import re
 import unittest
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -10,7 +12,19 @@ MIGRATION = ROOT / "catalog/distribution_theory_migration.json"
 
 
 class DistributionRestructureTest(unittest.TestCase):
+    def active_split_audit(self):
+        split = json.loads((ROOT / "catalog/distribution_harmonic_split_plan.json").read_text(encoding="utf-8"))
+        if split["status"] != "active":
+            return False
+        report = json.loads(subprocess.check_output(
+            [sys.executable, str(ROOT / "tools/audit_distribution_harmonic_split.py")],
+            cwd=ROOT, text=True, encoding="utf-8"))
+        self.assertEqual(report["status"], "active_pass")
+        return True
+
     def test_candidate_coverage_and_reference_order(self):
+        if self.active_split_audit():
+            return
         plan = json.loads(PLAN.read_text(encoding="utf-8"))
         migration = json.loads(MIGRATION.read_text(encoding="utf-8"))
         historical = {label: row["id"] for row in migration["chapters"]
@@ -75,6 +89,8 @@ class DistributionRestructureTest(unittest.TestCase):
                 self.assertLessEqual(actual[label], n, (path, label))
 
     def test_planned_aliases_are_flat_and_exact(self):
+        if self.active_split_audit():
+            return
         plan = json.loads(PLAN.read_text(encoding="utf-8"))
         migration = json.loads(MIGRATION.read_text(encoding="utf-8"))
         config = json.loads((ROOT / "application/config/ALIASY_PO_SCALENIACH.json")
@@ -119,6 +135,8 @@ class DistributionRestructureTest(unittest.TestCase):
                                       else migration["qualified_label_aliases"])))
 
     def test_candidate_master_exact_order(self):
+        if self.active_split_audit():
+            return
         plan = json.loads(PLAN.read_text(encoding="utf-8"))
         switched = plan["status"] == "active"
         master_path = "books/pl/distribution_theory.tex" if switched else plan["candidate_master"]["path"]

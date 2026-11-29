@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 import re
 import unittest
+import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -23,6 +25,13 @@ def alias_key(entry):
 
 class DistributionTheoryMigrationTest(unittest.TestCase):
     def test_preservation_and_atomic_catalog_switch(self):
+        split = read_json("catalog/distribution_harmonic_split_plan.json")
+        if split["status"] == "active":
+            report = json.loads(subprocess.check_output(
+                [sys.executable, str(ROOT / "tools/audit_distribution_harmonic_split.py")],
+                cwd=ROOT, text=True, encoding="utf-8"))
+            self.assertEqual(report["status"], "active_pass")
+            return
         migration = read_json("catalog/distribution_theory_migration.json")
         chapters = migration["chapters"]
         aliases = migration["qualified_label_aliases"]

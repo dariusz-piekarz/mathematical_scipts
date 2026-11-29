@@ -18,8 +18,25 @@ def active(catalog):
 
 
 def structure_plan():
-    return json.loads((ROOT / "catalog/distribution_theory_structure_plan.json")
+    plan = json.loads((ROOT / "catalog/distribution_theory_structure_plan.json")
                       .read_text(encoding="utf-8"))
+    split_path = ROOT / "catalog/distribution_harmonic_split_plan.json"
+    if split_path.exists():
+        split = json.loads(split_path.read_text(encoding="utf-8"))
+        if split["status"] == "active":
+            mapping = {r["old_document"]: r for r in split["chapters"]}
+            for row in plan["chapters"]:
+                if row.get("target_path"):
+                    target = mapping[f"DT-{row['number']:02d}"]
+                    row["target_path"] = target["target_path"]
+                    row["new_document"] = target["new_document"]
+            config = json.loads((ROOT / "application/config/ALIASY_PO_SCALENIACH.json")
+                                .read_text(encoding="utf-8"))
+            aliases = {(a["old_document"], a["old_label"]): a for a in config["qualified_label_aliases"]}
+            plan["planned_qualified_aliases"] = [
+                aliases[(a["old_document"], a["old_label"])]
+                for a in plan["planned_qualified_aliases"]]
+    return plan
 
 
 def restructured():
@@ -42,7 +59,7 @@ def successor_source(source, qualified):
             continue
         text = (ROOT / row[key]).read_text(encoding="utf-8")
         if r"\atlasref{" + qualified + "}" in text:
-            candidates.append(f"DT-{row['number']:02d}")
+            candidates.append(row.get("new_document", f"DT-{row['number']:02d}"))
     if len(candidates) != 1:
         raise AssertionError((source, qualified, candidates))
     return candidates[0]
@@ -55,9 +72,15 @@ def migrated_source(source, qualified):
 
 def migrated_target(target, label):
     if restructured():
-        plan = structure_plan()
-        mapped = {(a["old_document"], a["old_label"]): a["target_document"]
-                  for a in plan["planned_qualified_aliases"]}
+        split_path = ROOT / "catalog/distribution_harmonic_split_plan.json"
+        if split_path.exists() and json.loads(split_path.read_text(encoding="utf-8"))["status"] == "active":
+            config = json.loads((ROOT / "application/config/ALIASY_PO_SCALENIACH.json").read_text(encoding="utf-8"))
+            mapped = {(a["old_document"], a["old_label"]): a["target_document"]
+                      for a in config["qualified_label_aliases"]}
+        else:
+            plan = structure_plan()
+            mapped = {(a["old_document"], a["old_label"]): a["target_document"]
+                      for a in plan["planned_qualified_aliases"]}
         return mapped.get((target, label), target)
     migration = json.loads((ROOT / "catalog/distribution_theory_migration.json")
                            .read_text(encoding="utf-8"))

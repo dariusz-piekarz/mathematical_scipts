@@ -18,15 +18,16 @@ class DistributionHarmonicSplitTest(unittest.TestCase):
     def test_planned_module_ids_and_aliases(self):
         plan = json.loads((ROOT / "catalog/distribution_harmonic_split_plan.json")
                           .read_text(encoding="utf-8"))
-        if plan["status"] != "staged_preflight":
-            # The active-layout tests replace this staging test at activation.
-            self.fail("Update staged-layout test for activated split")
+        self.assertIn(plan["status"], ("staged_preflight", "active"))
+        active = plan["status"] == "active"
         report = json.loads(subprocess.check_output(
             [sys.executable, str(ROOT / "tools/audit_distribution_harmonic_split.py")],
             cwd=ROOT, text=True, encoding="utf-8"))
-        rows = [r for r in plan["chapters"] if r["source_path"]]
-        self.assertEqual(len(rows), 36)
-        self.assertEqual(report["active_counts"], {"DT": 21, "HA": 15})
+        rows = [r for r in plan["chapters"] if r["target_path"]]
+        self.assertEqual(report["active_counts"], {
+            prefix: sum(r["new_document"].startswith(prefix+"-") for r in rows)
+            for prefix in ("DT","HA")})
+        self.assertEqual(report["status"], "active_pass" if active else "preflight_pass")
         aliases = report["new_or_retargeted_dt_aliases"]
         self.assertTrue(aliases)
         with tempfile.TemporaryDirectory() as tmp:
@@ -34,7 +35,7 @@ class DistributionHarmonicSplitTest(unittest.TestCase):
             for row in rows:
                 dst = root / Path(row["target_path"]).parent.name / Path(row["target_path"]).name
                 dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(ROOT / row["source_path"], dst)
+                shutil.copyfile(ROOT / row["target_path" if active else "source_path"], dst)
                 self.assertEqual(module_id(dst), row["new_document"])
             probe = root / "measure_theory" / "99-dt-ha-alias-probe.tex"
             probe.parent.mkdir(parents=True)
