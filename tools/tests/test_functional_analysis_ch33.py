@@ -112,7 +112,7 @@ class Chapter33(unittest.TestCase):
     def test_FA33_resolvent_convention_03(self):
         earlier = next(DIR.glob("31-*.tex")).read_text(encoding="utf-8")
         self.assertIn(r"R_a(z)=(z1_A-a)^{-1}", earlier)
-        for token in (r"\ref{def:spectrum31}", r"R_A(z)=(zI-A)^{-1}",
+        for token in (r"\atlasref{OP-09::def:op09-spectrum}", r"R_A(z)=(zI-A)^{-1}",
                       r"(A-zI)^{-1}=-R_A(z)",
                       r"R_A(z)=\int_\R(z-t)^{-1}\,\mathrm dE(t)"):
             self.assertIn(token,S)
