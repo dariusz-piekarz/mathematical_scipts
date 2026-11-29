@@ -1,80 +1,23 @@
-name: Functional analysis - chapter 16 audit
-
+name: Functional analysis - chapter 16 audit (migrated)
 on:
   push:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'chapters/pl/functional_analysis/16-*.tex'
+      - 'chapters/pl/function_space_geometry/**'
+      - 'books/pl/function_space_geometry.tex'
       - 'tools/tests/test_functional_analysis_ch16.py'
-      - 'books/pl/functional_analysis.tex'
       - '.github/workflows/functional-analysis-ch16.yml'
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   audit-ch16:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Check chapter 16 convexity and variational regressions
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run historical mathematical regressions on canonical successor
         run: python3 tools/tests/test_functional_analysis_ch16.py
-      - name: Verify chapter 16 is active in the actual master
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          book = Path('books/pl/functional_analysis.tex').read_text(encoding='utf-8')
-          inputs = re.findall(r'\\input\{(\.\./\.\./chapters/pl/functional_analysis/[^}]+)\}', book)
-          ids = [Path(name).name.split('-', 1)[0] for name in inputs]
-          assert ids[:18] == [f'{i:02d}' for i in range(1,16)] + ['15A','15B','16'], ids
-          assert ids.count('16') == 1, ids
-          PY
-      - name: Compile actual AF master
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: functional_analysis.tex
-          working_directory: books/pl
-          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
-      - name: Compile DT for cross-volume references
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: distribution_theory.tex
-          working_directory: books/pl
-          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
-      - name: Recompile AF with DT reference context
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: functional_analysis.tex
-          working_directory: books/pl
-          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
-      - name: Verify PDF, chapter heading, mathematical content and cross-references
-        run: |
-          if ! command -v pdfinfo >/dev/null || ! command -v pdftotext >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq poppler-utils
-          fi
-          test -s books/pl/functional_analysis.pdf
-          test -s books/pl/functional_analysis.log
-          if grep -E 'Undefined control sequence|There were undefined references|LaTeX Warning: (Reference|Citation).*undefined|Overfull \\hbox|Missing character' books/pl/functional_analysis.log; then
-            echo 'Chapter 16 LaTeX diagnostics failed.'
-            exit 1
-          fi
-          pdfinfo books/pl/functional_analysis.pdf
-          pdftotext -layout books/pl/functional_analysis.pdf books/pl/functional_analysis.txt
-          grep -q 'Funkcjonały wypukłe' books/pl/functional_analysis.txt
-          grep -q 'Metoda bezpośrednia' books/pl/functional_analysis.txt
-          grep -q 'Odwzorowanie proksymalne' books/pl/functional_analysis.txt
-      - name: Upload PDF and diagnostic logs
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: functional-analysis-ch16-pdf
-          path: |
-            books/pl/functional_analysis.pdf
-            books/pl/functional_analysis.log
-            books/pl/functional_analysis.txt
-          if-no-files-found: warn

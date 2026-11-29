@@ -1,0 +1,91 @@
+name: RTPC and FSG - integrated validation
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'books/pl/extended_differentiation_integration.tex'
+      - 'books/pl/function_space_geometry.tex'
+      - 'chapters/pl/extended_differentiation_integration/**'
+      - 'chapters/pl/function_space_geometry/**'
+      - 'chapters/pl/functional_analysis/**'
+      - 'chapters/pl/mathematical_analysis_i/**'
+      - 'chapters/pl/mathematical_analysis_ii/**'
+      - 'chapters/pl/measure_theory/**'
+      - 'catalog/books.json'
+      - 'tools/tests/test_functional_analysis_ch1*.py'
+      - '.github/workflows/rtpc-fsg-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run migrated AF regressions
+        run: |
+          set -e
+          for n in 14 15 15a 15b 16; do
+            python3 "tools/tests/test_functional_analysis_ch$n.py"
+          done
+      - name: Bootstrap dependencies
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            functional_analysis.tex
+            measure_theory.tex
+            mathematical_analysis_i.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile RTPC
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: extended_differentiation_integration.tex
+          working_directory: books/pl
+          args: -g -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile affected books
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            mathematical_analysis_i.tex
+            mathematical_analysis_ii.tex
+            functional_analysis.tex
+            measure_theory.tex
+            function_space_geometry.tex
+          working_directory: books/pl
+          args: -g -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Refresh RTPC
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: extended_differentiation_integration.tex
+          working_directory: books/pl
+          args: -g -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Check final six PDFs
+        run: |
+          cd books/pl
+          for book in mathematical_analysis_i mathematical_analysis_ii functional_analysis measure_theory extended_differentiation_integration function_space_geometry; do
+            test -s "$book.pdf"
+            test -s "$book.log"
+            if grep -E 'Undefined control sequence|There were undefined references|There were multiply-defined labels|LaTeX Warning: (Reference|Citation).*undefined|Overfull \\hbox|Missing character|destination with the same identifier|Missing (AF|RTPC) reference' "$book.log"; then
+              exit 1
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtpc-fsg-integrated-pdfs
+          path: |
+            books/pl/mathematical_analysis_i.pdf
+            books/pl/mathematical_analysis_ii.pdf
+            books/pl/functional_analysis.pdf
+            books/pl/measure_theory.pdf
+            books/pl/extended_differentiation_integration.pdf
+            books/pl/function_space_geometry.pdf
+            books/pl/*.log
+            books/pl/*.aux
+          if-no-files-found: warn

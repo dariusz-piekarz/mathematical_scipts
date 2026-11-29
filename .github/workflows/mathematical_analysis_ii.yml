@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'books/pl/mathematical_analysis_ii.tex'
+      - 'books/pl/extended_differentiation_integration.tex'
+      - 'chapters/pl/extended_differentiation_integration/**'
       - 'chapters/pl/mathematical_analysis_ii/**'
       - 'tests/mathematical/mathematical_analysis_ii/**'
       - 'application/config/preambles/AM2.tex'
@@ -14,6 +16,8 @@ on:
     types: [opened, reopened, synchronize, ready_for_review]
     paths:
       - 'books/pl/mathematical_analysis_ii.tex'
+      - 'books/pl/extended_differentiation_integration.tex'
+      - 'chapters/pl/extended_differentiation_integration/**'
       - 'chapters/pl/mathematical_analysis_ii/**'
       - 'tests/mathematical/mathematical_analysis_ii/**'
       - 'application/config/preambles/AM2.tex'
@@ -38,6 +42,21 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install LaTeX
         run: sudo apt-get update && sudo apt-get install -y texlive-latex-extra texlive-fonts-recommended texlive-lang-polish texlive-science lmodern poppler-utils python3-pil
+      - name: Bootstrap RTPC auxiliary reference context
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            functional_analysis.tex
+            measure_theory.tex
+            mathematical_analysis_i.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Generate RTPC external labels
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: extended_differentiation_integration.tex
+          working_directory: books/pl
+          args: -g -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Compile book
         working-directory: books/pl
         # PGFPlots 3D surfaces need additional TeX memory; retain full resolution.
