@@ -20,13 +20,13 @@ class LinearAnalysisGeometryGraphTest(unittest.TestCase):
             ("LA-11", "DG-03", "thm:wedge-algebra-universal"),
             ("LA-12", "FA-13", "thm:riesz-hilbert13"),
             ("LA-13", "FA-13", "thm:projection-convex13"),
-            ("LA-14", "FA-32", "thm:spectral-normal32"),
-            ("LA-15", "FA-32", "thm:polar-decomp32"),
+            ("LA-14", "OP-14", "thm:op14-spectral-normal"),
+            ("LA-15", "OP-03", "thm:op03-polar"),
             ("DG-03", "LA-10", "thm:lin10-istnienie"),
             ("DG-03", "LA-11", "thm:lin11-zew-uniwersalna"),
             ("FA-13", "LA-12", "thm:lin12-riesz"),
-            ("FA-32", "LA-14", "thm:lin14-normal-spectral"),
-            ("FA-32", "LA-15", "thm:lin15-polar"),
+            ("OP-13", "LA-14", "thm:lin14-normal-spectral"),
+            ("OP-03", "LA-15", "thm:lin15-polar"),
         )
         needed = {doc for source, target, _ in expected for doc in (source, target)}
         needed.update("LA-%02d" % n for n in range(1, 33))
@@ -48,20 +48,28 @@ class LinearAnalysisGeometryGraphTest(unittest.TestCase):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(source_path.read_bytes())
             db = Path(tmp) / "index.db"
-            build_database(root, db, recursive=True)
+            build_database(root, db, repository / "application/config/ALIASY_PO_SCALENIACH.json", recursive=True)
             with sqlite3.connect(db) as con:
                 edges = {(e["source"], e["target"]): e for e in graph_coverage(con)["edges"]}
                 for source, target, label in expected:
                     with self.subTest(source=source, target=target, label=label):
+                        # Legacy qualified spelling is checked against the exact
+                        # migrated entity; the inventory test rejects stale consumers.
+                        qualified = target + "::" + label
+                        legacy = {
+                            ("LA-14", "OP-14", "thm:op14-spectral-normal"): "FA-32::thm:spectral-normal32",
+                            ("LA-15", "OP-03", "thm:op03-polar"): "FA-32::thm:polar-decomp32",
+                        }.get((source, target, label), qualified)
                         rows = con.execute(
                             "SELECT status,target_document,target_entity "
                             "FROM references_tex WHERE source_document=? "
-                            "AND command='atlasref' AND target_label=?",
-                            (source, target + "::" + label),
+                            "AND command='atlasref' AND target_label IN (?,?)",
+                            (source, qualified, legacy),
                         ).fetchall()
                         self.assertEqual(len(rows), 1)
                         status, owner, entity = rows[0]
-                        self.assertEqual(status, "external_resolved")
+                        self.assertIn(status, ("external_resolved", "alias_resolved")
+                                      if legacy != qualified else ("external_resolved",))
                         self.assertEqual(owner, target)
                         self.assertIsNotNone(entity)
                         self.assertEqual(con.execute(
