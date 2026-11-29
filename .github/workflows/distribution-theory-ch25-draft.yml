@@ -1,10 +1,10 @@
-name: Distribution theory DT-25 draft audit
+name: Distribution theory DT-25 chapter audit
 on:
   push:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'drafts/pl/distribution_theory/25-*.tex'
+      - 'chapters/pl/distribution_theory/25-*.tex'
       - '.github/workflows/distribution-theory-ch25-draft.yml'
   workflow_dispatch:
 
@@ -21,7 +21,7 @@ jobs:
           python3 - <<'PY'
           import re
           from pathlib import Path
-          draft = Path("drafts/pl/distribution_theory/25-odwracanie-transformacji-laplacea.tex")
+          draft = Path("chapters/pl/distribution_theory/25-odwracanie-transformacji-laplacea.tex")
           s = draft.read_text(encoding="utf-8")
           labels = re.findall(r'\\label\{([^}]+)\}', s)
           refs = re.findall(r'\\(?:ref|eqref|pageref)\{([^}]+)\}', s)
@@ -37,7 +37,7 @@ jobs:
                   assert stack and stack.pop() == env, env
           assert not stack, stack
           assert s.count(r'\begin{proof}') >= 1
-          assert s.count(r'\begin{tikzpicture}') >= 1
+          assert s.count(r'\begin{tikzpicture}') == 3
           master = Path("books/pl/distribution_theory.tex").read_text(encoding="utf-8")
           marker = "% AF pozostaje odrębnym źródłem"
           assert marker in master
@@ -45,7 +45,7 @@ jobs:
           driver = preamble + r"""
           \begin{document}
           \setcounter{section}{24}
-          \input{../../drafts/pl/distribution_theory/25-odwracanie-transformacji-laplacea.tex}
+          \input{../../chapters/pl/distribution_theory/25-odwracanie-transformacji-laplacea.tex}
           \end{document}
           """
           Path("books/pl/dt25_draft.tex").write_text(driver, encoding="utf-8")

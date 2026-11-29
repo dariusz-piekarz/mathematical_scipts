@@ -162,7 +162,7 @@ Jednostronna i dwustronna transformacja Laplace'a, obszar zbieżności, holomorf
 
 #### DT-25 — Odwracanie transformacji Laplace'a i całka Bromwicha
 
-**NOWY.** Dawny DT-36.
+**AKTYWNY — audyt szczegółowy i kontrolny, samodzielna kompilacja oraz kontrola PDF zakończone; walidacja integracyjna oczekuje.** [Źródło](../../chapters/pl/distribution_theory/25-odwracanie-transformacji-laplacea.tex).
 
 Wzór odwrotny, całka Bromwicha z hipotezami, odwracanie Fouriera, przesuwanie konturu i przykłady.
 
