@@ -22,36 +22,36 @@ class MeasureIntegrationGraphTest(unittest.TestCase):
         migrated_targets = (
             ("AM1-29", "ma1:thm:darboux-criterion"),
             ("AM1-29", "ma1:thm:riemann-darboux-equivalence"),
-            ("AM1-40", "it:thm:rs-integrator-substitution"),
-            ("AM1-36", "ma1:kh:thm:kh-hake"),
-            ("AM1-39", "it:thm:perron-hk"),
-            ("AM1-42", "tw:ks-cauchy"),
-            ("AM1-37", "it:thm:mcshane-absolute"),
-            ("AM1-38", "ma1:kh:thm:kh-acgstar-characterization"),
-            ("AM1-41", "tw:denjoy-szeroka-ftc"),
+            ("RTPC-09", "it:thm:rs-integrator-substitution"),
+            ("RTPC-04", "ma1:kh:thm:kh-hake"),
+            ("RTPC-07", "it:thm:perron-hk"),
+            ("RTPC-11", "tw:ks-cauchy"),
+            ("RTPC-05", "it:thm:mcshane-absolute"),
+            ("RTPC-06", "ma1:kh:thm:kh-acgstar-characterization"),
+            ("RTPC-08", "tw:denjoy-szeroka-ftc"),
             ("ME-26", "thm:hausdorff-borel-26"),
-            ("ME-32", "ch:daniell-stone-32"),
-            ("ME-32", "it:thm:daniell-stone"),
+            ("RTPC-13", "ch:daniell-stone-32"),
+            ("RTPC-13", "it:thm:daniell-stone"),
             ("ME-07", "ch:calkowanie-lebesgue"),
             ("ME-23", "thm:haar-main-23"),
             ("ME-23", "ch:haar-23"),
             ("ME-23", "cor:haar-finiteness-23"),
         )
         expected = (
-            ("ME-07", "AM1-37", "it:thm:mcshane-lebesgue"),
-            ("AM1-37", "ME-07", "thm:ae-integral-invariance"),
-            ("ME-32", "ME-21", "thm:riesz-positive-21"),
-            ("ME-21", "ME-32", "it:thm:daniell-stone"),
-            ("ME-21", "ME-32", "it:thm:daniell-stone-general"),
-            ("ME-21", "ME-32", "it:ex:daniell-cc"),
-            ("ME-21", "ME-32", "it:thm:daniell-radon-comparison"),
-            ("ME-32", "ME-03", "thm:caratheodory"),
+            ("ME-07", "RTPC-05", "it:thm:mcshane-lebesgue"),
+            ("RTPC-05", "ME-07", "thm:ae-integral-invariance"),
+            ("RTPC-13", "ME-21", "thm:riesz-positive-21"),
+            ("ME-21", "RTPC-13", "it:thm:daniell-stone"),
+            ("ME-21", "RTPC-13", "it:thm:daniell-stone-general"),
+            ("ME-21", "RTPC-13", "it:ex:daniell-cc"),
+            ("ME-21", "RTPC-13", "it:thm:daniell-radon-comparison"),
+            ("RTPC-13", "ME-03", "thm:caratheodory"),
             ("ME-23", "GT-24", "def:topog24-group"),
             ("ME-23", "GT-14", "def:topog-baire-lokalna-zwartosc"),
         )
         needed = {doc for source, target, _ in expected for doc in (source, target)}
         needed.update(doc for doc, _ in migrated_targets)
-        needed.update("ME-%02d" % n for n in range(1, 33))
+        needed.update("ME-%02d" % n for n in range(1, 32) if n != 30)
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
         for book in catalog["books"]:

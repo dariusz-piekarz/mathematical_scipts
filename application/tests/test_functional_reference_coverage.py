@@ -64,8 +64,21 @@ class FunctionalReferenceCoverageTest(unittest.TestCase):
                 successors = set(row["target_paths"])
                 self.assertLessEqual(successors, paths.keys())
                 groups.append(successors)
+        # Five retired FA modules have explicit active successors; preserve
+        # their cross-volume reading coverage as separate groups.
+        redistributed = {
+            "FA-14": {"RTPC-17"},
+            "FA-15": {"RTPC-18"},
+            "FA-15A": {"RTPC-21"},
+            "FA-15B": {f"RTPC-{n:02d}" for n in range(22, 30)},
+            "FA-16": {"FSG-04"},
+        }
+        for old, successors in redistributed.items():
+            self.assertNotIn(old, fa_ids)
+            self.assertLessEqual(successors, paths.keys())
+            groups.append(successors)
         if active(catalog):
-            self.assertGreaterEqual(len(fa_ids), 26 - int(migrated) - int(migrated30) - int(migrated31) - migrated_spectral)
+            self.assertGreaterEqual(len(fa_ids) + len(redistributed), 26 - int(migrated) - int(migrated30) - int(migrated31) - migrated_spectral)
             inherited = {f"DT-{n:02d}" for n in (1, 2, 3, 4, 5, 7, 8, 9, 10, 11)}
             if restructured():
                 plan = structure_plan()
@@ -80,7 +93,7 @@ class FunctionalReferenceCoverageTest(unittest.TestCase):
                 self.assertLessEqual(inherited, paths.keys())
                 groups.extend({mid} for mid in sorted(inherited))
         else:
-            self.assertGreaterEqual(len(fa_ids), 35 - int(migrated) - int(migrated30) - int(migrated31) - migrated_spectral)
+            self.assertGreaterEqual(len(fa_ids) + len(redistributed), 35 - int(migrated) - int(migrated30) - int(migrated31) - migrated_spectral)
 
         config = json.loads((ROOT / "application/config/ALIASY_PO_SCALENIACH.json")
                             .read_text(encoding="utf-8"))

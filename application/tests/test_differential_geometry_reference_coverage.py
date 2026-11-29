@@ -61,12 +61,12 @@ class DifferentialGeometryReferenceCoverageTest(unittest.TestCase):
         # Preserve the audited baseline without inventing links to meet a quota.
         self.assertTrue({f"DG-{i:02d}" for i in range(1, 21)} <= linked)
         self.assertGreaterEqual(count, 35)
-        self.assertTrue({"AA", "FA", "KAT", "LA", "ME", "TOP"} <= domains)
+        self.assertTrue({"AA", "RTPC", "KAT", "LA", "ME", "TOP"} <= domains)
 
         reciprocal = (
             ("AA-57", "DG-02", "fakt:nawias-wlasnosci"),
-            ("FA-14", "DG-12", "def:pochodna-wzdluz-krzywej"),
-            ("FA-15", "DG-13", "thm:wspolrzedne-normalne"),
+            ("RTPC-17", "DG-12", "def:pochodna-wzdluz-krzywej"),
+            ("RTPC-18", "DG-13", "thm:wspolrzedne-normalne"),
             ("ME-27", "DG-14", "thm:bishop-gromov"),
         )
         for source, target, label in reciprocal:

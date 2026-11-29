@@ -1,4 +1,4 @@
-"""Protect all 128 audited source labels after CAL redistribution into AM1 36–43."""
+"""Protect all 128 audited source labels after CAL and AM1 redistribution into RTPC."""
 from collections import Counter
 import json
 from pathlib import Path
@@ -144,10 +144,10 @@ class AM1IntegrationSyncTest(unittest.TestCase):
     def test_synchronized_source_labels_and_local_dependencies(self):
         catalog = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))
         book = next(b for b in catalog["books"]
-                    if b["id"] == "mathematical_analysis_i" and b["language"] == "pl")
+                    if b["id"] == "extended_differentiation_integration" and b["language"] == "pl")
         chapters = [path for path in book["chapters"]
-                    if re.match(r"(?:3[6-9]|4[0-3])-", Path(path).name)]
-        self.assertEqual(len(chapters), 8)
+                    if re.match(r"(?:0[1-9]|1[0-3])-", Path(path).name)]
+        self.assertEqual(len(chapters), 13)
         self.assertEqual(len(BASELINE), 128)
         counts = Counter()
         refs = set()
@@ -155,9 +155,9 @@ class AM1IntegrationSyncTest(unittest.TestCase):
             content = (ROOT / path).read_text(encoding="utf-8-sig")
             counts.update(LABEL.findall(content))
             refs.update(REF.findall(content))
-        self.assertFalse(BASELINE - counts.keys(), "missing migrated AM1 integration labels")
+        self.assertFalse(BASELINE - counts.keys(), "missing migrated RTPC integration labels")
         self.assertEqual({label: n for label, n in counts.items() if n > 1}, {})
-        self.assertFalse(refs - counts.keys(), "unresolved local AM1 integration dependencies")
+        self.assertFalse(refs - counts.keys(), "unresolved local RTPC integration dependencies")
 
 
 if __name__ == "__main__":
