@@ -7,6 +7,7 @@ Never modifies the parent's controller configuration.
 """
 from __future__ import annotations
 
+import math
 import os
 from pathlib import Path
 import re
@@ -131,3 +132,95 @@ class ProcessGroup:
             except OSError:
                 time.sleep(0.05)
         raise CgroupUnavailable("Nie można usunąć cgroup Lean po zatrzymaniu procesu.")
+
+
+def observe_process_memory_group(pid: int, group_path: Path, limit_mb: int, *,
+                                 outer_deadline: float | None = None) -> dict:
+    """Read-only leader and memory-control snapshots of a dedicated cgroup.
+
+    Trusted supervisor controls the mount, path, writers and group lifetime.
+    Not proof of continuous containment, CPU/GPU limits or authorization.
+    """
+    base = {"status": "blocked", "memory_group_snapshot_observed": False,
+            "memory_group_identity": None, "memory_limit_bytes": None,
+            "limits_enforced": False, "execution_allowed": False}
+
+    def reject(error):
+        return {**base, "error": error}
+
+    if type(pid) is not int or not 1 <= pid <= 2**31 - 1:
+        return reject("invalid_process_id")
+    if type(limit_mb) is not int or not MIN_MEMORY_MB <= limit_mb <= MAX_MEMORY_MB:
+        return reject("invalid_memory_limit")
+    if outer_deadline is not None:
+        try:
+            if type(outer_deadline) not in (int, float) or not math.isfinite(outer_deadline):
+                return reject("invalid_deadline")
+        except (ValueError, OverflowError):
+            return reject("invalid_deadline")
+    from backend import lean_local_process_identity as identity
+    if not identity.supported():
+        return reject("memory_group_platform_unsupported")
+
+    def expired():
+        return outer_deadline is not None and time.monotonic() >= outer_deadline
+
+    def read_at(directory, name, maximum):
+        fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory)
+        with os.fdopen(fd, "rb") as stream:
+            raw = stream.read(maximum + 1)
+        if len(raw) > maximum:
+            raise ValueError("oversized control")
+        return raw
+
+    from contextlib import ExitStack
+    expected = limit_mb * 1024 * 1024
+    try:
+        if expired():
+            return reject("memory_group_timeout")
+        root = CGROUP_MOUNT.resolve(strict=True)
+        path = Path(group_path)
+        if not path.is_absolute() or path.resolve(strict=True) != path:
+            return reject("memory_group_path_invalid")
+        relative = path.relative_to(root)
+        if not relative.parts or not path.name.startswith("matlib-lean-"):
+            return reject("memory_group_path_invalid")
+        entry = b"0::/" + os.fsencode(relative.as_posix())
+        with ExitStack() as stack:
+            pidfd = os.pidfd_open(pid, 0)
+            stack.callback(os.close, pidfd)
+            group = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+            stack.callback(os.close, group)
+            process = os.open("/proc/" + str(pid), os.O_RDONLY | os.O_DIRECTORY
+                              | os.O_NOFOLLOW | os.O_CLOEXEC)
+            stack.callback(os.close, process)
+            info = os.fstat(group)
+            key = info.st_dev, info.st_ino
+            for _ in range(2):
+                if identity._exited(pidfd):
+                    return reject("process_exited")
+                if expired():
+                    return reject("memory_group_timeout")
+                if read_at(process, "cgroup", 4096).splitlines() != [entry]:
+                    return reject("memory_group_membership_mismatch")
+                members = read_at(group, "cgroup.procs", 65536).splitlines()
+                if any(not x.isdigit() or len(x) > 10 for x in members):
+                    return reject("memory_group_members_invalid")
+                if str(pid).encode("ascii") not in members:
+                    return reject("memory_group_membership_mismatch")
+                for name, value in (("memory.max", str(expected).encode("ascii")),
+                                    ("memory.swap.max", b"0"), ("memory.oom.group", b"1")):
+                    if read_at(group, name, 64).strip() != value:
+                        return reject("memory_group_control_mismatch")
+                current = os.stat(path, follow_symlinks=False)
+                if (current.st_dev, current.st_ino) != key:
+                    return reject("memory_group_identity_changed")
+            if identity._exited(pidfd):
+                return reject("process_exited")
+        if expired():
+            return reject("memory_group_timeout")
+    except (OSError, ValueError, TypeError, OverflowError):
+        return reject("memory_group_snapshot_io_error")
+    return {**base, "status": "memory_group_snapshot_observed", "error": None,
+            "memory_group_snapshot_observed": True, "memory_group_identity": key,
+            "memory_limit_bytes": expected}

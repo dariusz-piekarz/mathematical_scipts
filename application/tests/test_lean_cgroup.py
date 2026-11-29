@@ -152,6 +152,17 @@ class LeanCgroupTests(unittest.TestCase):
                     ["lake"], Path.cwd(), timeout=10, total_memory_mb=1024)
         group.kill_and_remove.assert_called_once()
 
+    def test_memory_group_observer_rejects_bad_inputs(self):
+        for pid, limit, error in ((True, 512, "invalid_process_id"),
+                                  (1, 0, "invalid_memory_limit")):
+            result = lean_cgroup.observe_process_memory_group(pid, Path("/unused"), limit)
+            self.assertEqual(result["error"], error)
+            self.assertFalse(result["limits_enforced"])
+            self.assertFalse(result["execution_allowed"])
+        result = lean_cgroup.observe_process_memory_group(1, Path("/unused"), 512,
+                                                          outer_deadline=float("nan"))
+        self.assertEqual(result["error"], "invalid_deadline")
+
     @unittest.skipUnless(sys.platform.startswith("linux"), "Linux cgroup v2 only")
     def test_real_cgroup_is_used_when_delegated(self):
         if not lean_cgroup.available():
@@ -167,14 +178,26 @@ class LeanCgroupTests(unittest.TestCase):
             "pathlib.Path('/proc/self/cgroup').read_text().splitlines() "
             "if line.startswith('0::'));"
             "print((pathlib.Path('/sys/fs/cgroup')/group.lstrip('/')/"
-            "'memory.max').read_text().strip())"
+            "'memory.max').read_text().strip());"
+            "from backend import lean_cgroup;"
+            "import os,time;"
+            "path=pathlib.Path('/sys/fs/cgroup')/group.lstrip('/');"
+            "result=lean_cgroup.observe_process_memory_group(os.getpid(),path,512,"
+            "outer_deadline=time.monotonic()+3);"
+            "assert result['status']=='memory_group_snapshot_observed',result;"
+            "assert result['memory_limit_bytes']==512*1024*1024,result;"
+            "assert not result['limits_enforced'] and not result['execution_allowed'],result;"
+            "negative=lean_cgroup.observe_process_memory_group(os.getpid(),path,1024);"
+            "assert negative['error']=='memory_group_control_mismatch',negative;"
+            "print('ATLAS_NATIVE_CGROUP_MEMORY_SNAPSHOT')"
         )
         status, log, timed_out = lean_process.execute_registered(
             [sys.executable, "-c", code], Path.cwd(),
             timeout=10, total_memory_mb=512)
         self.assertEqual(status, 0, log)
         self.assertFalse(timed_out)
-        self.assertEqual(log.strip(), str(512 * 1024 * 1024))
+        self.assertEqual(log.strip().splitlines(),
+                         [str(512 * 1024 * 1024), "ATLAS_NATIVE_CGROUP_MEMORY_SNAPSHOT"])
 
 
 if __name__ == "__main__":
