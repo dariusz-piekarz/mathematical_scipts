@@ -66,3 +66,7 @@ Dodano dowód zachowania regularności przecięcia komórki z ustalonym zbiorem 
 ## Iteracja 14 — równoważność Pf, wPf i przedłużenia Mawhina
 
 Dodano lokalność M_alpha i lemat Saksa–Henstocka dla częściowych podziałów oraz kontrolę sum na zbiorach zerowych. Uzupełniono dowód równoważności dla ustalonego alpha, przez przecięcie z Q i algebraiczne rozkłady regularnych prostopadłościanów na większym L, oraz dowód sklejania Pf. Źródło: Kurzweil–Jarník 1992, tw. 1–2, prop. 1–4 (DOI 10.21136/CMJ.1992.128325); odczytano tekst i poprawnie wyświetlono obraz strony 370. Dowody opracowane w notacji skryptu. Pozostaje audyt stabilizacyjny, kompilacja i CI.
+
+## Iteracja 15 — pierwsze przejście audytu części wielowymiarowej
+
+Dodano dowód jednowymiarowej równoważności R* i KH, korekty zapisu modułów i rozłączności modulo zbiory zerowe, odsyłacz do dowodu sklejania Pf. Potwierdzono 4 etykiety ME-29 w źródle; lokalnie 50 etykiet, zero duplikatów i nierozwiązanych zwykłych odsyłaczy, środowiska poprawnie zagnieżdżone. Raport: audits/extended_differentiation_integration/01-multidimensional-stabilization-2026-11-29.md. Brak kompilacji i CI; konieczny dalszy audyt matematyczny i wizualny.
