@@ -7,6 +7,7 @@ No HTTP, connect, process launch, model calls, or permission grants.
 """
 from __future__ import annotations
 
+import math
 import os
 import socket
 import stat
@@ -52,7 +53,9 @@ def _match_rows(data, local, remote, client_inode):
     return peers[0]
 
 
-def observe_tcp_peer(raw_profile: bytes | None, connection: socket.socket, *, pid: int) -> dict:
+def observe_tcp_peer(raw_profile: bytes | None, connection: socket.socket, *, pid: int,
+                     outer_deadline: float | None = None) -> dict:
+    """Observe without consuming the socket; outer deadline can only shorten the budget."""
     checked = runtime.validate_profile(raw_profile)
     base = {**checked, "status": "blocked", "profile": None,
             "peer_descriptor_observed": False, "peer_socket_inode": None,
@@ -70,6 +73,17 @@ def observe_tcp_peer(raw_profile: bytes | None, connection: socket.socket, *, pi
     if type(connection) is not socket.socket:
         return reject("peer_socket_required")
     deadline = time.monotonic() + checked["profile"]["limits"]["timeout_seconds"]
+    if outer_deadline is not None:
+        if type(outer_deadline) not in (int, float):
+            return reject("invalid_deadline")
+        try:
+            if not math.isfinite(outer_deadline):
+                return reject("invalid_deadline")
+        except (ValueError, OverflowError):
+            return reject("invalid_deadline")
+        deadline = min(deadline, outer_deadline)
+    if time.monotonic() >= deadline:
+        return reject("peer_snapshot_timeout")
     try:
         with ExitStack() as stack:
             pidfd = os.pidfd_open(pid, 0)
@@ -141,7 +155,8 @@ def observe_tcp_peer(raw_profile: bytes | None, connection: socket.socket, *, pi
                 return reject("peer_descriptor_not_found")
             if (_match_rows(read_table(net), local, remote, client.st_ino) != peer
                     or os.readlink(matched, dir_fd=descriptors) != target
-                    or os.fstat(connection.fileno()).st_ino != client.st_ino
+                    or identity.artifact._snapshot(os.fstat(connection.fileno()))
+                       != identity.artifact._snapshot(client)
                     or (connection.getsockname(), connection.getpeername()) != endpoints):
                 return reject("peer_snapshot_changed")
             guard()

@@ -11,8 +11,8 @@ from tests.test_lean_local_artifact import profile
 
 
 class TcpPeerTests(unittest.TestCase):
-    def observe(self, connection, pid):
-        result = peer.observe_tcp_peer(profile(b"weights"), connection, pid=pid)
+    def observe(self, connection, pid, **kwargs):
+        result = peer.observe_tcp_peer(profile(b"weights"), connection, pid=pid, **kwargs)
         for flag in ("peer_process_bound", "runtime_verified", "runtime_version_verified",
                      "model_verified", "license_verified", "limits_enforced",
                      "offline_verified", "transport_available", "available",
@@ -73,3 +73,18 @@ class TcpPeerTests(unittest.TestCase):
                      client + row(b, a, b"06", b"34")):
             with self.subTest(data=data), self.assertRaises(peer._Rejected):
                 peer._match_rows(header + data, a, b, 12)
+
+    def test_outer_deadline_blocks_before_pidfd(self):
+        if sys.platform != "linux":
+            with socket.socket() as connection:
+                self.assertEqual(self.observe(connection, os.getpid())["error"],
+                                 "peer_platform_unsupported")
+            return
+        with socket.socket() as connection, patch.object(peer.os, "pidfd_open") as opener:
+            for bad in (True, "1", float("nan"), float("inf"), 10**400):
+                self.assertEqual(self.observe(connection, os.getpid(),
+                                              outer_deadline=bad)["error"], "invalid_deadline")
+            self.assertEqual(self.observe(connection, os.getpid(), outer_deadline=0)["error"],
+                             "peer_snapshot_timeout")
+            opener.assert_not_called()
+            self.assertGreaterEqual(connection.fileno(), 0)

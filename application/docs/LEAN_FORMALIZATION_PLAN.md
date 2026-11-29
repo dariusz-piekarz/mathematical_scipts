@@ -1,5 +1,8 @@
 # Lean Formalization — plan wdrożenia do Atlasu matematycznego
 
+**Aktualizacja zasad rozwoju 29.11.2026:** [kanoniczny plan Atlasu](ATLAS_DEVELOPMENT_ROADMAP.md) zastępuje wymóg 2+1 i obowiązkowych osobnych iteracji A/B dla kodu aplikacji. Jeden adekwatny CI i przegląd; dla bezpieczeństwa dodatkowa kontrola sceptyczna i negatywne testy. Dawne wpisy dziennika pozostają historyczne. Nie zmienia się audytu matematycznego, wymogów rzeczywistego Lean w odpowiednim zakresie, formalnego niezależnego odbioru ani blokad wykonania/certyfikacji.
+
+
 **Data przyjęcia:** 2026-11-22  
 **Repozytorium:** `dariusz-piekarz/mathematical_scipts`  
 **Gałąź robocza:** `biblioteka-matematyczna-iteracja-6`  
