@@ -194,7 +194,7 @@ def rtpc_block(path, label):
         self.assertIn(r"|\\nu_f|(A)=\\int_A\\|f\\|\\,\\mathrm d\\mu", proof)
         self.assertIn(r"\\|f-s\\|_1<\\varepsilon", proof)
         self.assertIn(r"\\int_A\\|f\\|\\,\\mathrm d\\mu-2\\varepsilon", proof)
-        self.assertIn("Dowolność $\\varepsilon$ daje tezę", proof)
+        self.assertIn(r"Dowolność $\\varepsilon$ daje tezę", proof)
 
 
     def test_mt30_012''')
