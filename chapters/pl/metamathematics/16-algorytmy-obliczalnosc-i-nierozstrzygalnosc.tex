@@ -2,8 +2,9 @@
 \label{ch:computability-intro}
 
 \section{Pytanie inne niż prawdziwość}
-We wcześniejszych rozdziałach poznaliśmy zdania prawdziwe
-w strukturach i zdania posiadające formalne dowody.
+W teorii modeli (por. rozdział~\ref{ch:natural-deduction}) odróżniliśmy zdania prawdziwe
+w strukturach od zdań posiadających formalne dowody.
+W niniejszym skrypcie rozpoczynamy od zagadnień obliczalności.
 Teraz zadamy inne pytanie: czy istnieje \emph{jedna skończona procedura},
 która dla dowolnych danych rozstrzyga określoną własność?
 Możemy na przykład sprawdzić, czy dany napis jest poprawnie zbudowanym
@@ -52,7 +53,7 @@ a następnie oba słowa.
 \begin{przyklad}[Jak odczytać kod pary]
 Dla $u=10$ i $v=01$ otrzymujemy
 $\operatorname{code}(u,v)=0011001$.
-Dwie początkowe zera oznaczają, że pierwszy składnik
+Dwa początkowe zera oznaczają, że pierwszy składnik
 ma długość dwa. Po pierwszej jedynce oddzielającej
 odczytujemy więc dwa następne bity $10$; pozostałe bity $01$
 tworzą drugi składnik. Kod daje się jednoznacznie odczytać.
@@ -371,7 +372,11 @@ Dla poprawnego kodu symulujemy działanie $M_e$ na $w$
 za pomocą maszyny uniwersalnej z
 Twierdzenia~\ref{thm:computability-universal}.
 Jeżeli symulowana maszyna zatrzyma się,
-rozpoznający akceptuje. Jeżeli się nie zatrzyma,
+rozpoznający akceptuje, także wtedy, gdy maszyna symulowana
+odrzuciła wejście. Osiągnięcie któregokolwiek z dwóch stanów
+końcowych symulatora przekierowujemy zatem do stanu akceptującego
+rozpoznającego. Nie przyjmujemy samej odpowiedzi symulowanej maszyny
+jako odpowiedzi na pytanie o zatrzymanie. Jeżeli się nie zatrzyma,
 symulacja trwa w nieskończoność, ale definicja
 rozpoznawalności na to pozwala.
 \end{proof}
@@ -461,6 +466,53 @@ Jeśli nie istnieje, przegląd może trwać bez końca;
 to dokładnie odpowiada definicji rozpoznawalności.
 \end{proof}
 
+\begin{wniosek}[Rozpoznawalny zbiór aksjomatów]\label{cor:mmt-ce-axioms}
+W Twierdzeniu~\ref{thm:computability-proof-recognizable} można osłabić
+założenie o rozstrzygalności $T$ do rozpoznawalności $T$.
+Zbiór kodów zdań dowodliwych pozostaje rozpoznawalny.
+\end{wniosek}
+\begin{proof}
+Niech $R$ rozpoznaje kody zdań należących do $T$.
+Dla wejścia będącego kodem zdania $\sigma$ przeglądamy
+wszystkie skończone kody drzew. Sprawdzamy składnię,
+reguły wnioskowania, warunki uboczne i zgodność konkluzji
+z $\sigma$, ale nie wymagamy natychmiastowego rozstrzygnięcia
+przynależności otwartych założeń do $T$.
+Dla każdego poprawnego pod tym względem drzewa uruchamiamy
+osobne symulacje $R$ na kodach jego skończenie wielu
+otwartych założeń (w przypadku założenia niebędącego zdaniem
+odrzucamy dane drzewo).
+
+W etapie $n$ sprawdzamy $n$-ty kod drzewa oraz wykonujemy
+po jednym kroku każdej z dotychczas uruchomionych,
+niezakończonych symulacji. Akceptujemy, gdy dla któregoś
+drzewa wszystkie jego otwarte założenia zostaną zaakceptowane
+przez $R$; dla drzewa bez otwartych założeń warunek jest
+spełniony od razu. Jeżeli któraś symulacja odrzuci, możemy
+porzucić odpowiednie drzewo. Każdy etap ma skończenie wiele
+operacji, a każda nieporzucona symulacja otrzymuje kolejne kroki.
+
+Akceptacja świadczy o istnieniu dowodu z założeń należących
+do $T$. Jeżeli istnieje dowód $\sigma$ z $T$, jego kod zostanie
+w końcu sprawdzony i wszystkie jego symulacje zakończą się
+akceptacją po skończonej liczbie kroków. Jeśli dowód nie istnieje,
+procedura nigdy nie zaakceptuje. Kody niebędące kodami zdań
+odrzucamy na początku, co kończy dowód.
+\end{proof}
+
+\begin{uwaga}
+Dla rozpoznawalnego, lecz nierozstrzygalnego zbioru aksjomatów
+nie wynika stąd rozstrzygalność poprawności dowolnego
+nieuzupełnionego drzewa dowodowego. Możemy jednak dołączyć
+do każdego otwartego założenia skończony ślad akceptującego
+obliczenia $R$. Poprawność takiego śladu sprawdzamy krok po kroku,
+uzyskując rozstrzygalny predykat poprawności rozszerzonych
+certyfikatów dowodu. Istnienie certyfikatu jest równoważne
+istnieniu dowodu z $T$: każdy prawidłowy ślad potwierdza
+przynależność do $T$, a każde otwarte założenie rzeczywistego
+dowodu ma skończony ślad akceptujący.
+\end{uwaga}
+
 \begin{przyklad}[Nie mylmy sprawdzenia dowodu ze znalezieniem dowodu]
 Gdy ktoś poda nam \emph{konkretne} drzewo dowodu,
 możemy krok po kroku skontrolować jego poprawność.
@@ -542,5 +594,11 @@ może nie zakończyć pracy.
 
 W dalszych rozdziałach zakodujemy formuły i dowody liczbami
 naturalnymi oraz wykorzystamy to w twierdzeniach Gödla
-o niezupełności. Przed włączeniem istniejącego opracowania
-sprawdzimy jego dowody i spójność notacji.
+o niezupełności. Do twierdzeń o niezupełności prowadzą rozdziały~\ref{ch:arithmetization}
+i dalsze rozdziały o reprezentowalności i diagonalizacji.
+W rozdziale~\ref{ch:mmt-computation-reductions} rozwiniemy
+równoważność modeli obliczeń oraz teorię redukcji.
+Problem stopu dla słów binarnych z niniejszego rozdziału
+oraz jego wersje dla kodów liczbowych i programów rejestrowych
+są związane efektywnym kodowaniem i symulacją; nie utożsamiamy
+ich dosłownie jako podzbiorów tej samej przestrzeni danych.
