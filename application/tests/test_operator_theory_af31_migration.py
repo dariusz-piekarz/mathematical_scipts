@@ -33,12 +33,18 @@ class AF31MigrationPreflight(unittest.TestCase):
         shared = set(manifest["shared_raw_labels"])
         self.assertEqual(shared, set(old) & set(labels(manifest["target_paths"]["AM2-07"])))
         refs = re.compile(r"\\(?:ref|eqref|pageref|autoref|cref|Cref|hyperref)\s*[\{\[]([^{}\[\]]+)[\}\]]")
+        consumers = []
         for path in sorted(registered - {manifest["source_path"]}):
             for number, line in enumerate(read(path).splitlines(), 1):
                 raw = set(refs.findall(line)) & set(old)
+                if path == manifest["target_paths"]["AM2-07"]:
+                    raw -= shared
+                    # Explicit historical commentary in AM2 is not a reference.
+                    if "FA-31::" not in line and "AF-31::" not in line and not raw:
+                        continue
                 if raw or "FA-31" in line or "AF-31" in line:
-                    kind = "shared" if raw and raw <= shared else "direct"
-                    print(f"AF31 consumer [{kind}] {path}:{number}: {line.strip()}")
+                    consumers.append(f"{path}:{number}: {line.strip()}")
+        self.assertEqual(consumers, [], "Remaining AF31 references:\n" + "\n".join(consumers))
 
 
 if __name__ == "__main__":
