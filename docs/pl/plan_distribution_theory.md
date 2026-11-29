@@ -30,7 +30,7 @@ Zachować istniejące wyniki; zweryfikować kompletność i szczegółowość do
 
 #### DT-04 — Lokalność, nośniki, rząd i sklejanie dystrybucji
 
-**AKTYWNY — rozpoczęto ponowny audyt szczegółowości według standardu DG-01; kompilacja i kontrola niezależna oczekują.** Dawny DT-04. [Źródło](../../chapters/pl/distribution_theory/04-lokalnosc-nosniki-i-przedluzanie.tex).
+**ZWERYFIKOWANY — dwa audyty szczegółowe i audyt kontrolny według standardu DG-01, kompilacja w kontekście DT-01–03 i AF, kontrola wizualna 10 stron oraz integracja DT/HA zakończone.** [CI](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46315619431). Dawny DT-04. [Źródło](../../chapters/pl/distribution_theory/04-lokalnosc-nosniki-i-przedluzanie.tex).
 
 Gładkie partycje jedności, sklejanie dystrybucji, nośnik osobliwy, lokalność rzędu, kryterium przedłużania i struktura dystrybucji jednopunktowych; po poprawkach audytu kontrolnego wymaga ponownej stabilizacji.
 
