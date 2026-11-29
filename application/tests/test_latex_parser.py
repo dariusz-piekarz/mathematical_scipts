@@ -477,6 +477,31 @@ class ParserTests(unittest.TestCase):
         ):
             self.assertIn(target, targets)
 
+    def test_operator_theory_twenty_fourth_chapter_references(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/24-kompleks-koszula-i-widmo-taylora.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-24")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        targets = {r.target for r in doc.references}
+        for target in (
+            "lem:op24-exterior",
+            "lem:op24-homotopy",
+            "thm:op24-dirac",
+            "thm:op24-bezout",
+            "thm:op24-finite-spectrum",
+            "cor:op24-finite-mapping",
+            "lem:op24-cone-exact",
+            "thm:op09-spectrum-nonempty",
+            "lem:op24-cone-inverse",
+            "thm:op24-projection",
+            "lem:op24-cone-homotopy",
+            "cor:op24-nonempty",
+            "thm:op24-power-calculus",
+            "thm:op24-polydisk-mapping",
+        ):
+            self.assertIn(target, targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))
