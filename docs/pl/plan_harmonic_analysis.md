@@ -124,7 +124,7 @@ Istniejące potencjały Bessela, Sobolew, zanurzenia, dualność i nieoznaczono�
 
 #### HA-19 — Przestrzenie Lorentza i przestrzenie interpolacyjne
 
-**KANDYDAT MIGRACJI — nieaktywny, audyt częściowy.** Dawny DT-51. [Kandydat HA-19](../../drafts/pl/harmonic_analysis/19-przestrzenie-lorentza-i-interpolacyjne.tex), [skrócony HA-10](../../drafts/pl/harmonic_analysis/10-interpolacja-rzeczywista.tex), [mapa 28 etykiet](../../catalog/ha19_relocation_draft.json), [audyt 01](../../audits/harmonic_analysis/ha19_audyt_01_lorentz_2026-11-29.md). Przestawienia, normy i zupełność sprawdzone z poprawkami; pozostałe dowody, walidator, kompilacja i aktywacja otwarte. Aktywny HA10 pozostaje bez zmian.
+**KANDYDAT MIGRACJI — nieaktywny, audyt częściowy.** Dawny DT-51. [Kandydat HA-19](../../drafts/pl/harmonic_analysis/19-przestrzenie-lorentza-i-interpolacyjne.tex), [skrócony HA-10](../../drafts/pl/harmonic_analysis/10-interpolacja-rzeczywista.tex), [mapa 28 etykiet](../../catalog/ha19_relocation_draft.json), [audyt 01](../../audits/harmonic_analysis/ha19_audyt_01_lorentz_2026-11-29.md). Przestawienia, normy i zupełność oraz pary interpolacyjne, metody K i J sprawdzone z poprawkami ([audyt 02](../../audits/harmonic_analysis/ha19_audyt_02_KJ_2026-11-29.md)). Pozostały Holmstedt, identyfikacja Lorentza i ogólny Marcinkiewicz, walidator, kompilacja i aktywacja. Aktywny HA10 pozostaje bez zmian.
 
 Funkcja rozkładu, przestawienie malejące, L^{p,q}, relacje z Lp i słabym Lp, zanurzenia, nierówności i interpolacja metodą K.
 
