@@ -86,3 +86,7 @@ CI 46247626735 dla f0a287a: pełny PASS. Rozbudowano rozdział całek RL o Lp, p
 ## Iteracja 19 — różnice Grünwalda–Letnikova i całkowanie przez części
 
 Dodano rozdział z definicją GL, tożsamością sum częściowych wag i asymptotyką gamma, dowodem zbieżności w L1 i p.w. dla AC przy 0<alpha<1 (punktowo wszędzie dla C1), wersją wyższego rzędu w L1 przy zerowych śladach do m-2, aproksymacją Caputo po odjęciu wielomianu początkowego oraz wzorami całkowania przez części dla RL i Caputo na jawnie określonych dziedzinach. Zaktualizowano master i manifest. CI iteracji 18 w toku w chwili kontroli; nowy rozdział wymaga testów, kompilacji i audytu. Nie zmieniono źródeł aktywnych.
+
+### Korekta diagnostyki iteracji 18
+
+Run 46248533411: statyczny PASS, kompilacja zależności i RTPC PASS, końcowa diagnostyka FAIL z jedynym Overfull hbox 12.04608pt w nagłówku rozdziału RL (linia 38). Skrócono nagłówek; ponowna kompilacja wymagana.
