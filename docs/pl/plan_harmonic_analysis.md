@@ -1,6 +1,6 @@
 # Plan rozbudowy: Analiza harmoniczna (HA)
 
-Stan bazowy 29.11.2026 po podziale: 15 aktywnych, 10 nowych, 25 docelowo. [Pierwotny plan wspólny](../../catalog/distribution_theory_structure_plan.json); [manifest migracji](../../catalog/distribution_harmonic_split_plan.json).
+Stan bazowy 29.11.2026 po podziale: 15 aktywnych, 10 nowych, 25 docelowo. Obecnie 16 aktywnych, 9 do opracowania; HA17 po aktywacji wymaga potwierdzenia regresji. [Pierwotny plan wspólny](../../catalog/distribution_theory_structure_plan.json); [manifest migracji](../../catalog/distribution_harmonic_split_plan.json).
 
 ## Zasady
 
@@ -112,7 +112,7 @@ Michlin–Hörmander, kryterium dyadyczne, zastosowania eliptyczne, ciepło i re
 
 #### HA-17 — Potencjały Riesza i twierdzenie Hardy'ego–Littlewooda–Sobolewa
 
-**WERSJA ROBOCZA — pierwsza czysta stabilizacja zakończona, druga rozpoczęta; nieaktywna.** Dawny DT-49. [Źródło robocze](../../drafts/pl/harmonic_analysis/17-potencjaly-riesza-i-hls.tex), blob `470bd424433b17c8f04dd8f4f000569393a395e9`; [audyt 01](../../audits/harmonic_analysis/ha17_audyt_01_2026-11-29.md), [stabilizacja 01](../../audits/harmonic_analysis/ha17_stabilizacja_01_2026-11-29.md). [CI pierwszej stabilizacji 46281957642](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46281957642) PASS, PDF 166 stron; kontrola wizualna HA17 (s. 102–106) zaliczona. [Drugi przebieg CI 46282475502](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46282475502) uruchomiony na niezmienionym źródle z dodatkową kontrolą kwalifikowanych odsyłaczy i globalnych kolizji etykiet; wynik jeszcze niepotwierdzony. Czysty audyt kontrolny i aktywacja pozostają otwarte.
+**AKTYWNY — dwa przebiegi stabilizacji i audyt kontrolny zakończone; CI po aktywacji oczekuje.** Dawny DT-49. [Źródło](../../chapters/pl/harmonic_analysis/17-potencjaly-riesza-i-hls.tex). [Audyt kontrolny](../../audits/harmonic_analysis/ha17_audyt_kontrolny_2026-11-29.md). CI kandydata: [pierwszy PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46281957642), [drugi PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46282475502). PDF kandydata 166 stron; kontrola wizualna HA17 zaliczona.
 
 Jądro Riesza, transformata, skalowanie, HLS z dowodem (np. oszacowanie Hedberga), słaby typ dla p=1, warunki wykładników i zastosowania do Sobolewa; bez ostrych stałych.
 
@@ -168,7 +168,7 @@ Kontrola istniejącej analizy na grupach lokalnie zwartych: Haar (ME), splot, re
 
 ## Kolejność
 
-1. HA17 — potencjały Riesza i HLS.
+1. HA17 — aktywowany, regresje po aktywacji do potwierdzenia.
 2. HA19 — Lorentz i interpolacja.
 3. HA22–24 — wagi, Littlewood–Paley, Besow i Triebel–Lizorkin.
 4. HA01–08 — domknięcie teorii klasycznej, następnie DFT i FFT, w porządku numeracji.
