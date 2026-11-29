@@ -144,3 +144,6 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP07: kontrola matematyczna bez nowych usterek; raport `audits/operator_theory/OP07-audyt-kontrolny-matematyczny-2026-11-29.md`. Odbiór globalny i migracja otwarte.
 - OP08, stabilizacja 02: aktywne źródło `chapters/pl/operator_theory/08-operatory-symetryczne-i-rozszerzenia-samosprzezone.tex`; doprecyzowano klasyfikację rozszerzeń, przykład półprostej i transformację Cayleya w obu kierunkach. Master, katalog i regresja; CI/PDF niezweryfikowane. Raport `audits/operator_theory/OP08-audyt-stabilizacyjny-02-2026-11-29.md`.
+
+- OP08: CI OP PASS, PDF 49 stron sprawdzony; CI Atlasu completed/success; 1/2 czystych stabilizacji. Raport `audits/operator_theory/OP08-audyt-stabilizacyjny-03-2026-11-29.md`.
+- OP09: kandydat `sources/pl/operator_theory_candidate/09-algebry-banacha-widmo-i-promien-spektralny.tex`, podstawy algebry przez AM2-07, teoria widma i promienia z AF31, nowe dowody Volterry i wielomianowego odwzorowania widma. Raport `audits/operator_theory/OP09-audyt-wstepny-2026-11-29.md`.
