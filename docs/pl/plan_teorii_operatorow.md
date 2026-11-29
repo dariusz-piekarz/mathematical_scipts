@@ -205,3 +205,5 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP16, stabilizacja 01: doprecyzowano defekty, przeplatanie, operator Julii, przesunięcia oraz tożsamość teleskopową. Kandydat nieaktywny, 0 czystych stabilizacji. Raport `audits/operator_theory/OP16-audyt-stabilizacyjny-01-2026-11-29.md`.
 - OP15 po korekcie nagłówka: Mathematical library application checks 46283175236: pending; Polish mathematical terminology 46283175230: success; Operator theory book 46283175213: success; kontrola wizualna otwarta.
+
+- OP16, stabilizacja 02: aktywne źródło `chapters/pl/operator_theory/16-kontrakcje-operatory-defektu-i-przesuniecia.tex`, część III, master, katalog i regresja parsera. Dodatkowe uściślenia dowodów. CI/PDF niezweryfikowane, 0 czystych stabilizacji. Raport `audits/operator_theory/OP16-audyt-stabilizacyjny-02-2026-11-29.md`.

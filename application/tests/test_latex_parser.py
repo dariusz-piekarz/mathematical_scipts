@@ -319,6 +319,27 @@ class ParserTests(unittest.TestCase):
         ):
             self.assertIn(target, targets)
 
+    def test_operator_theory_sixteenth_chapter_references(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/16-kontrakcje-operatory-defektu-i-przesuniecia.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-16")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        targets = {r.target for r in doc.references}
+        for target in (
+            "thm:op03-positive-root",
+            "cor:op14-spectral-types",
+            "thm:op09-spectrum-nonempty",
+            "lem:op13-stone-weierstrass",
+            "thm:op13-continuous-calculus",
+            "cor:op13-positive-projections",
+            "thm:op16-defect-intertwining",
+            "thm:op16-julia",
+            "ex:op10-unilateral-shift",
+            "prop:op16-defect",
+        ):
+            self.assertIn(target, targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))
