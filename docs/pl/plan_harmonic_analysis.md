@@ -1,6 +1,6 @@
 # Plan rozbudowy: Analiza harmoniczna (HA)
 
-Stan bazowy 29.11.2026 po podziale: 15 aktywnych, 10 nowych, 25 docelowo. Obecnie 17 aktywnych, 8 do opracowania; HA17 i HA19: kompilacja książek i CI aplikacji po aktywacji HA19 zaliczone (46287732605, 46287732475). [Pierwotny plan wspólny](../../catalog/distribution_theory_structure_plan.json); [manifest migracji](../../catalog/distribution_harmonic_split_plan.json).
+Stan bazowy 29.11.2026 po podziale: 15 aktywnych, 10 nowych, 25 docelowo. Obecnie 18 aktywnych, 7 do opracowania; HA17 i HA19: kompilacja książek i CI aplikacji po aktywacji HA19 zaliczone (46287732605, 46287732475). [Pierwotny plan wspólny](../../catalog/distribution_theory_structure_plan.json); [manifest migracji](../../catalog/distribution_harmonic_split_plan.json).
 
 ## Zasady
 
@@ -144,7 +144,7 @@ BMO modulo stałe, John–Nirenberg, sprzężenie z H1, przypadki końcowe Hilbe
 
 #### HA-22 — Wagi Muckenhoupta i ważone przestrzenie Lp
 
-**KANDYDAT TREŚCIOWY — nieaktywny, do audytu.** Dawny DT-54. [Źródło robocze](../../drafts/pl/harmonic_analysis/22-wagi-muckenhoupta.tex), 1682 wiersze, 23 etykiety. Opracowano klasy A1/Ap, wagi potęgowe, ważone oszacowania maksymalne, odwrotną nierówność Höldera, potęgową kontrolę podzbiorów A∞, otwartość skali Ap, funkcję maksymalną ostrą, dobre lambda, ważoną nierówność Feffermana–Steina oraz ważone oszacowania CZ i transformat Hilberta/Riesza. Dowód CZ zawiera niezależną kontrolę obciętych całek i wspólną aproksymację w L2 i Lp(w). Zakres planowanego podstawowego materiału opracowany; [Audyt 01](../../audits/harmonic_analysis/ha22_audyt_01_wagi_maksymalne_2026-11-29.md) definicji, klas wag, wag potęgowych i maksymalnych zakończony z poprawkami (pierwsze 684 wiersze). [Audyt 02](../../audits/harmonic_analysis/ha22_audyt_02_Ainfty_2026-11-29.md) odwrotnej nierówności Höldera, A-infty i otwartości Ap zakończony z poprawkami. [Audyt 03](../../audits/harmonic_analysis/ha22_audyt_03_CZ_2026-11-29.md) dobrego lambda, Feffermana–Steina i CZ zakończony z poprawkami. Pierwszy audyt matematyczny całego HA22 zakończony. Pozostały kompilacja, kontrola PDF, stabilizacja, audyt kontrolny i aktywacja.
+**AKTYWNY — dwa czyste przebiegi i audyt kontrolny; regresje po aktywacji oczekują.** Dawny DT-54. [Źródło](../../chapters/pl/harmonic_analysis/22-wagi-muckenhoupta.tex), 1684 wiersze, 23 etykiety. Opracowano klasy A1/Ap, wagi potęgowe, ważone oszacowania maksymalne, odwrotną nierówność Höldera, potęgową kontrolę podzbiorów A∞, otwartość skali Ap, funkcję maksymalną ostrą, dobre lambda, ważoną nierówność Feffermana–Steina oraz ważone oszacowania CZ i transformat Hilberta/Riesza. Dowód CZ zawiera niezależną kontrolę obciętych całek i wspólną aproksymację w L2 i Lp(w). Zakres planowanego podstawowego materiału opracowany; [Audyt 01](../../audits/harmonic_analysis/ha22_audyt_01_wagi_maksymalne_2026-11-29.md) definicji, klas wag, wag potęgowych i maksymalnych zakończony z poprawkami (pierwsze 684 wiersze). [Audyt 02](../../audits/harmonic_analysis/ha22_audyt_02_Ainfty_2026-11-29.md) odwrotnej nierówności Höldera, A-infty i otwartości Ap zakończony z poprawkami. [Audyt 03](../../audits/harmonic_analysis/ha22_audyt_03_CZ_2026-11-29.md) dobrego lambda, Feffermana–Steina i CZ zakończony z poprawkami. Pierwszy audyt matematyczny całego HA22 zakończony. [Stabilizacja](../../audits/harmonic_analysis/ha22_stabilizacja_01_2026-11-29.md): [CI 1 PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46291415255), [CI 2 PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46291779761), [audyt kontrolny](../../audits/harmonic_analysis/ha22_audyt_kontrolny_2026-11-29.md). Regresje po aktywacji pozostają do potwierdzenia.
 
 Wagi A_p, A_1 i potrzebny zakres A_infty, przykłady, ważona nierówność maksymalna i podstawowe ważone oszacowania CZ; bez ostrych zależności od charakterystyk.
 
@@ -170,8 +170,9 @@ Kontrola istniejącej analizy na grupach lokalnie zwartych: Haar (ME), splot, re
 
 1. HA17 — aktywowany; późniejsze CI książek i aplikacji PASS.
 2. HA19 — aktywowany; CI książek i aplikacji PASS.
-3. HA22–24 — wagi, Littlewood–Paley, Besow i Triebel–Lizorkin.
-4. HA01–08 — domknięcie teorii klasycznej, następnie DFT i FFT, w porządku numeracji.
+3. HA22 — aktywowany, regresje po aktywacji do potwierdzenia.
+4. HA23–24 — Littlewood–Paley, Besow i Triebel–Lizorkin.
+5. HA01–08 — domknięcie teorii klasycznej, następnie DFT i FFT, w porządku numeracji.
 5. Kontrola istniejących HA09–16, HA18, HA20–21 i HA25; nie powtarzać wykonanej rozbudowy.
 
 ## Uzgodnione ograniczenia
