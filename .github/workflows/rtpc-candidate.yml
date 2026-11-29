@@ -8,6 +8,7 @@ on:
       - 'shared/pl/extended_differentiation_integration/candidate/**'
       - 'tools/tests/test_rtpc_candidate.py'
       - 'tools/scripts/rtpc_migration_references.py'
+      - 'tools/scripts/rtpc_migration_plan.py'
       - 'catalog/extended_differentiation_integration_migration.json'
       - '.github/workflows/rtpc-candidate.yml'
   workflow_dispatch:
@@ -38,11 +39,20 @@ jobs:
           python-version: '3.12'
       - name: Inventory historical labels and incoming references
         run: python tools/scripts/rtpc_migration_references.py --source-root migration-source --output rtpc-migration-references.json
+      - name: Prepare and check qualified-reference patch
+        run: |
+          python tools/scripts/rtpc_migration_plan.py --source-root migration-source --inventory rtpc-migration-references.json --output rtpc-migration-plan.json --patch rtpc-qualified-references.patch
+          if test -s rtpc-qualified-references.patch; then
+            git -C migration-source apply --check ../rtpc-qualified-references.patch
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: rtpc-migration-references
-          path: rtpc-migration-references.json
+          path: |
+            rtpc-migration-references.json
+            rtpc-migration-plan.json
+            rtpc-qualified-references.patch
           if-no-files-found: error
   latex:
     runs-on: ubuntu-latest
