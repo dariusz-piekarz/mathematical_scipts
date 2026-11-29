@@ -142,7 +142,7 @@ I_\varepsilon(x)=\int_{\R^d}f(y)
 \]
 Oznaczmy $G_\varepsilon(z)=(2\pi\varepsilon)^{-d/2}
 e^{-|z|^2/(2\varepsilon)}$. Podstawienie $z=\sqrt\varepsilon w$
-daje $\int G_\varepsilon\,\mathrm d\lambda_d=1$ oraz
+daje $\int_{\R^d}G_\varepsilon(z)\,\mathrm d\lambda_d(z)=1$ oraz
 $\int_{|z|\ge\delta}G_\varepsilon(z)\,\mathrm d\lambda_d(z)
 =\int_{|w|\ge\delta/\sqrt\varepsilon}G_1(w)\,\mathrm d\lambda_d(w)
 \to0$ dla każdego $\delta>0$, z całkowalności $G_1$.
@@ -160,9 +160,18 @@ Z drugiej strony $\widehat f\in L^1$, zatem
 z twierdzenia o zbieżności zmajoryzowanej
 $I_\varepsilon(x)$ dąży do całki ze wzoru odwrotnego.
 Otrzymujemy $\mathcal G\mathcal Ff=f$.
-Ten sam argument, ze zmienionymi znakami obu
-wykładników (jądro Gaussa jest parzyste), daje
-$\mathcal F\mathcal Gg=g$ dla $g\in\mathcal S$.
+Aby uzyskać drugą tożsamość bez powtarzania argumentu,
+oznaczmy przez $R$ odbicie $(Rg)(x)=g(-x)$.
+Z definicji całek $\mathcal G=R\mathcal F$ oraz
+$\mathcal F R=R\mathcal F$ (podstawienie $y=-x$;
+jakobian ma moduł $1$). Odbicie zachowuje $\mathcal S$,
+gdyż $\partial^\beta(Rg)(x)=(-1)^{|\beta|}
+(\partial^\beta g)(-x)$, a $|{-x}|=|x|$.
+Zatem dla $g\in\mathcal S$ mamy
+\[
+ \mathcal F\mathcal Gg=\mathcal F R\mathcal Fg
+ =R\mathcal F^2g=\mathcal G\mathcal Fg=g.
+\]
 Zatem $\mathcal G=\mathcal F^{-1}$, a ciągłość obu
 operatorów wykazano już wcześniej.
 \end{proof}
@@ -361,8 +370,8 @@ $d$ jednowymiarowych całek (ich moduły są całkowalne).
 Z Przykładu~\ref{ex:fourier-gauss17} otrzymujemy
 \[
  \widehat f_A(\xi)
- =\prod_{j=1}^d a_j^{-1/2}
- \exp\left(-\frac{(U\xi)_j^2}{2a_j}\right).
+ =\prod_{j=1}^d
+ \left(a_j^{-1/2}\exp\left(-\frac{(U\xi)_j^2}{2a_j}\right)\right).
 \]
 Ponieważ $\det A=\prod_j a_j$ i
 $A^{-1}=U^T\operatorname{diag}(a_1^{-1},\ldots,a_d^{-1})U$,
@@ -469,9 +478,24 @@ oraz $\partial_\xi^\beta\widehat f=(-i)^{|\beta|}
 \end{stwierdzenie}
 \begin{proof}
 Pierwsza tożsamość wystąpiła w dowodzie
-Twierdzenia~\ref{thm:dt-fourier-l1-rl}; druga wynika z
-połączenia wykładników. W trzeciej stosujemy podstawienie
-$y=Ax$, dla którego $x\cdot\xi=y\cdot A^{-T}\xi$.
+Twierdzenia~\ref{thm:dt-fourier-l1-rl}.
+Mnożenie przez $e^{i\eta\cdot x}$ zachowuje normę $L^1$,
+ponieważ ten czynnik ma moduł $1$, i daje
+\[
+ c_d\int_{\R^d}e^{-ix\cdot\xi}e^{i\eta\cdot x}f(x)
+ \,\mathrm d\lambda_d(x)=\widehat f(\xi-\eta).
+\]
+W trzeciej tożsamości podstawiamy $y=Ax$.
+Ponieważ $A$ jest odwracalna, $x=A^{-1}y$ i
+$x\cdot\xi=y\cdot A^{-T}\xi$.
+Wzór na zmianę zmiennych daje
+$\|f(A\,\cdot)\|_1=|\det A|^{-1}\|f\|_1<\infty$ oraz
+\[
+ \mathcal F(f(A\,\cdot))(\xi)
+ =c_d|\det A|^{-1}\int_{\R^d}e^{-iy\cdot A^{-T}\xi}
+ f(y)\,\mathrm d\lambda_d(y)
+ =|\det A|^{-1}\widehat f(A^{-T}\xi).
+\]
 W ostatniej całkowalność modułu funkcji podcałkowej
 wynika z
 \[
@@ -488,9 +512,18 @@ Zmiana reprezentantki nie zmienia splotu prawie
 wszędzie, ponieważ zmiana o funkcję zerową prawie
 wszędzie ma, z tego samego oszacowania, splot o normie
 $L^1$ równej zeru.
-Twierdzenie Fubiniego i podstawienie $z=x-y$ pozwalają
-rozłożyć całkę na iloczyn dwóch całek. Czynnik wynosi
-$c_d/c_d^2=c_d^{-1}$.
+Twierdzenie Fubiniego i podstawienie $z=x-y$ dają
+\[
+ \begin{aligned}
+ \widehat{f*g}(\xi)
+ &=c_d\int_{\R^d}f(y)e^{-iy\cdot\xi}
+ \left(\int_{\R^d}g(z)e^{-iz\cdot\xi}
+ \,\mathrm d\lambda_d(z)\right)\mathrm d\lambda_d(y)\\
+ &=c_d^{-1}\widehat f(\xi)\widehat g(\xi).
+ \end{aligned}
+\]
+Obie całki jednoczynnikowe są bezwzględnie zbieżne,
+a stała wynosi $c_d/c_d^2=c_d^{-1}$.
 Dla pochodnych różniczkujemy pod całką, korzystając z
 $|(e^{-itx_j}-1)/t|\le |x_j|$. Na każdym kolejnym etapie
 majorantą jest $|x^{\beta+e_j}f(x)|$; ciągłość
@@ -620,7 +653,7 @@ jest ograniczona na całej przestrzeni.
 \begin{proof}
 Dla $\eta>0$ wybieramy $\delta>0$ tak, aby
 $|f(x_0-y)-f(x_0)|<\eta$ dla $|y|<\delta$.
-Korzystamy z $\int G_\varepsilon\,\mathrm d\lambda_d=1$.
+Korzystamy z $\int_{\R^d}G_\varepsilon(y)\,\mathrm d\lambda_d(y)=1$.
 Nierówność trójkąta i rozbicie całki dają
 \[
  \begin{aligned}
@@ -869,16 +902,16 @@ Twierdzenia~\ref{thm:dt-fourier-l1-inversion} są spełnione
 i wzór odwrotny obowiązuje w każdym punkcie.
 \end{przyklad}
 
-\begin{uwaga}[Zgodność z normalizacją RRC]
+\begin{uwaga}[Zgodność z normalizacją PDE]
 \label{rem:dt-fourier-normalization-rrc}
-W skrypcie RRC-08 stosowana jest transformata
-$\mathcal F_0f(\xi)=\int e^{-ix\cdot\xi}f(x)
+W rozdziale PDE-08 stosowana jest transformata
+$\mathcal F_0f(\xi)=\int_{\R^d} e^{-ix\cdot\xi}f(x)
 \,\mathrm d\lambda_d(x)$. Mamy $\mathcal F=c_d\mathcal F_0$;
 we wzorze odwrotnym dla $\mathcal F_0$ występuje
 $(2\pi)^{-d}$, a we wzorze na splot nie ma dodatkowego
 czynnika. To nie są odmienne twierdzenia, lecz różne
 normalizacje tego samego operatora. Por.
-\atlasref{PDE-08::prop:pde8-RL}{RRC-08: lemat Riemanna--Lebesgue'a}
+\atlasref{PDE-08::prop:pde8-RL}{PDE-08: lemat Riemanna--Lebesgue'a}
 oraz
-\atlasref{PDE-08::thm:pde8-inversion}{RRC-08: odwrócenie transformaty}.
+\atlasref{PDE-08::thm:pde8-inversion}{PDE-08: odwrócenie transformaty}.
 \end{uwaga}
