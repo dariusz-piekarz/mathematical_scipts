@@ -45,8 +45,11 @@ jobs:
           test "$binary" = "$root/dist/bin/ollama"
           test -f "$binary" && test -x "$binary"
           pin="$(sha256sum "$binary" | cut -d' ' -f1)"
+          test "$pin" = 73af1097ab335a18600a3937b4e41f16fd29ee341978fa5b3b9ef220f3ec04cd
+          stat --printf="Executable bytes: %s\n" "$binary"
           printf 'ATLAS_OLLAMA_BINARY=%s\nATLAS_OLLAMA_PIN=%s\n' "$binary" "$pin" >> "$GITHUB_ENV"
           printf 'Verified distribution, derived executable SHA-256: %s\n' "$pin"
+      # Retry startup with bounded diagnostics; fixed release and identical controls.
       - name: Observe only local version inside dedicated namespace and cgroup
         working-directory: application
         shell: bash

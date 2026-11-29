@@ -16,6 +16,7 @@ import sys
 import tempfile
 import threading
 import time
+from collections import deque
 from contextlib import ExitStack
 from pathlib import Path
 
@@ -298,15 +299,27 @@ sys.exit(23)
                str(Path(__file__).resolve().parents[1]), str(directory),
                executable, pin, str(host_pid), str(memory_group),
                raw.decode("utf-8"), str(deadline)]
+    # Drain output continuously into a fixed-size ring. Never let a verbose
+    # runtime block on a full pipe or accumulate an unbounded log.
+    chunks = deque(maxlen=16)
+    def drain(stream):
+        while True:
+            data = stream.read1(1024)
+            if not data:
+                return
+            chunks.append(data)
+
     with subprocess.Popen(command, cwd=directory / "home", stdin=subprocess.DEVNULL,
-                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as child:
+                          stdout=subprocess.DEVNULL, stderr=subprocess.PIPE) as child:
+        reader = threading.Thread(target=drain, args=(child.stderr,), daemon=True)
+        reader.start()
         try:
             with ExitStack() as stack:
                 host = stack.enter_context(open(f"/proc/{host_pid}/ns/net", "rb"))
                 target = stack.enter_context(open("/proc/self/ns/net", "rb"))
                 client = None
                 while time.monotonic() < deadline:
-                    require(child.poll() is None, "Ollama exited before version exchange")
+                    require(child.poll() is None, f"Ollama exited before version exchange: {child.returncode}")
                     try:
                         client = socket.create_connection(("127.0.0.1", 11434),
                                                           timeout=min(0.5, max(0.001, deadline-time.monotonic())))
@@ -318,7 +331,7 @@ sys.exit(23)
                     # accept() can lag behind connect(); only sample, send no
                     # HTTP until the actual peer descriptor has been observed.
                     while time.monotonic() < deadline:
-                        require(child.poll() is None, "Ollama exited before accepting connection")
+                        require(child.poll() is None, f"Ollama exited before accepting connection: {child.returncode}")
                         sampled = peer.observe_tcp_peer(raw, client, pid=child.pid,
                                                         outer_deadline=deadline)
                         if sampled["status"] == "peer_descriptor_snapshot_observed":
@@ -350,6 +363,12 @@ sys.exit(23)
                 except subprocess.TimeoutExpired:
                     child.kill()
                     child.wait(timeout=5)
+            reader.join(timeout=2)
+            # repr escapes control characters and newlines from runtime output;
+            # CI cannot interpret them as commands. Empty model store only.
+            print("OLLAMA_SMOKE_DIAGNOSTIC:", repr(b"".join(list(chunks))[-8192:]),
+                  file=sys.stderr, flush=True)
+            require(not reader.is_alive(), "Ollama retained diagnostic pipe after exit")
 
 
 def main():
