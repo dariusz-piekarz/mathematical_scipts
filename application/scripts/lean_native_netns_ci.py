@@ -6,6 +6,7 @@ must fail if namespace creation or real procfs observation is unavailable.
 """
 import errno
 import hashlib
+import json
 import os
 import select
 import shutil
@@ -19,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from backend import lean_cgroup
 from backend import lean_local_network_namespace as network
 from tests.test_lean_local_artifact import profile
 
@@ -75,7 +77,16 @@ def check_process_snapshot(pid, target):
                 "network namespace changed during status inspection")
 
 
-def exercise_local_http(expected_runtime_sha256, host_pid):
+MEMORY_MIB = 512
+
+
+def fixture_profile():
+    raw = json.loads(profile(b"weights"))
+    raw["limits"]["ram_mib"] = MEMORY_MIB
+    return json.dumps(raw).encode("utf-8")
+
+
+def exercise_local_http(expected_runtime_sha256, host_pid, memory_group_path=None):
     """Synthetic response with real TCP and pinned process observation."""
     from backend import lean_local_process_version as observe
     from backend import lean_local_version_transport as wire
@@ -121,10 +132,11 @@ def exercise_local_http(expected_runtime_sha256, host_pid):
             with socket.create_connection(("127.0.0.1", 11434), timeout=3) as client:
                 require(accepted.wait(3), "fixture peer did not accept connection")
                 result = observe.observe_version(
-                    profile(b"weights"), client, pid=os.getpid(),
+                    fixture_profile(), client, pid=os.getpid(),
                     expected_runtime_sha256=expected_runtime_sha256,
                     host_netns_fd=host.fileno(), runtime_netns_fd=target.fileno(),
-                    outer_deadline=time.monotonic() + 5)
+                    outer_deadline=time.monotonic() + 5,
+                    memory_group_path=memory_group_path)
                 require(client.fileno() == -1, "observer did not consume connection")
             require(result["status"] == "version_reply_with_process_observation",
                     "isolated pinned version response failed: " + str(result["error"]))
@@ -139,6 +151,13 @@ def exercise_local_http(expected_runtime_sha256, host_pid):
             require(network._namespace_key(host.fileno()) == host_key and
                     network._namespace_key(target.fileno()) == target_key,
                     "namespace descriptor identity changed")
+            if memory_group_path is not None:
+                info = memory_group_path.stat()
+                require(result["memory_group_observed_across_exchange"] is True and
+                        result["memory_group_identity"] == (info.st_dev, info.st_ino) and
+                        result["memory_limit_bytes"] == MEMORY_MIB * 1024**2,
+                        "missing integrated cgroup evidence")
+                require(result["limits_enforced"] is False, "unexpected limits authority")
             require(result["reported_version"] == "0.1.2", "wrong fixture version")
             for flag in ("offline_verified", "runtime_verified", "runtime_version_verified",
                          "available", "execution_allowed", "model_called", "certificate",
@@ -150,6 +169,8 @@ def exercise_local_http(expected_runtime_sha256, host_pid):
 
 
 def main():
+    require(sys.argv[1:] in ([], ["--memory-group"]), "invalid fixture options")
+    use_memory_group = sys.argv[1:] == ["--memory-group"]
     require(sys.platform == "linux" and os.getuid() != 0,
             "native namespace test requires non-root Linux")
     require(network.identity.supported(), "pidfd/procfs unavailable")
@@ -159,12 +180,16 @@ def main():
     # runs after setpriv drops uid/gid, supplementary groups and capabilities.
     child_code = """
 import os, socket, subprocess, sys
+from pathlib import Path
 sys.path.insert(0, sys.argv[2])
 from scripts.lean_native_netns_ci import exercise_local_http
+memory_group = Path(sys.argv[5]) if sys.argv[5] else None
+if memory_group is not None:
+    (memory_group / "cgroup.procs").write_text(str(os.getpid()), encoding="ascii")
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
     probe.settimeout(2)
     probe_result = probe.connect_ex(('127.0.0.1', int(sys.argv[1])))
-exercise_local_http(sys.argv[3], int(sys.argv[4]))
+exercise_local_http(sys.argv[3], int(sys.argv[4]), memory_group)
 with subprocess.Popen(
     [sys.executable, "-I", "-c", "import sys; sys.stdin.buffer.read()"],
     stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
@@ -195,6 +220,11 @@ with subprocess.Popen(
     with open("/proc/self/exe", "rb") as executable:
         expected_runtime_sha256 = hashlib.file_digest(executable, "sha256").hexdigest()
     with ExitStack() as stack:
+        group = lean_cgroup.ProcessGroup.create(MEMORY_MIB) if use_memory_group else None
+        if group is not None:
+            def clean_group():
+                require(not group.kill_and_remove(), "unexpected surviving cgroup processes")
+            stack.callback(clean_group)
         host = os.open("/proc/self/ns/net", os.O_RDONLY | os.O_CLOEXEC)
         stack.callback(os.close, host)
         listener = stack.enter_context(socket.socket(socket.AF_INET, socket.SOCK_STREAM))
@@ -209,7 +239,8 @@ with subprocess.Popen(
         # Deliberately pass a live host listener to sudo. It must not survive
         # into the restricted Python processes. This is a fixed CI fixture.
         with subprocess.Popen(command + [str(port), str(Path(__file__).resolve().parents[1]),
-                                             expected_runtime_sha256, str(os.getpid())],
+                                             expected_runtime_sha256, str(os.getpid()),
+                                             str(group.path) if group is not None else ""],
                               stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, stderr=None, text=False,
                               pass_fds=(listener.fileno(),)) as child:
@@ -231,7 +262,7 @@ with subprocess.Popen(
                 target = os.open("/proc/" + str(pid) + "/ns/net",
                                  os.O_RDONLY | os.O_CLOEXEC)
                 stack.callback(os.close, target)
-                raw = profile(b"weights")
+                raw = fixture_profile()
                 positive = network.observe_network_namespace(
                     raw, pid=pid, host_netns_fd=host, runtime_netns_fd=target)
                 require(positive["status"] == "network_namespace_snapshot_observed",
@@ -261,6 +292,18 @@ with subprocess.Popen(
                 require(descendant_result["status"] == "network_namespace_snapshot_observed",
                         "descendant escaped namespace")
                 check_process_snapshot(descendant_pid, target)
+                if group is not None:
+                    info = group.path.stat()
+                    for member in (pid, descendant_pid):
+                        observed = lean_cgroup.observe_process_memory_group(
+                            member, group.path, MEMORY_MIB, outer_deadline=time.monotonic() + 5)
+                        require(observed["status"] == "memory_group_snapshot_observed" and
+                                observed["memory_group_identity"] == (info.st_dev, info.st_ino),
+                                "cgroup member observation failed: " + str(observed["error"]))
+                    outside = lean_cgroup.observe_process_memory_group(
+                        os.getpid(), group.path, MEMORY_MIB)
+                    require(outside["error"] == "memory_group_membership_mismatch",
+                            "outside process accepted in cgroup")
                 require(not network.identity._exited(descendant_fd), "descendant exited early")
                 for result in (positive, negative, descendant_result):
                     for flag in ("offline_verified", "available", "execution_allowed",
@@ -286,6 +329,8 @@ with subprocess.Popen(
     print("ATLAS_NATIVE_NETNS_HTTP_OBSERVED: real loopback wire reader, synthetic version response; offline unverified")
     print("ATLAS_NATIVE_NETNS_PINNED_HTTP_OBSERVED: fixture executable pin and TCP descriptor sampled; offline unverified")
     print("ATLAS_NATIVE_NETNS_BRACKETED_HTTP_OBSERVED: namespace sampled before and after version exchange; offline unverified")
+    if use_memory_group:
+        print("ATLAS_NATIVE_NETNS_CGROUP_HTTP_OBSERVED: same fixture process, network and memory snapshots; offline unverified")
 
 
 if __name__ == "__main__":

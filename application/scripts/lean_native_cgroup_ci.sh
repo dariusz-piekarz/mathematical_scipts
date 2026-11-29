@@ -13,7 +13,10 @@ mkdir "$parent/client"
 echo "$$" > "$parent/client/cgroup.procs"
 echo '+memory' > "$parent/cgroup.subtree_control"
 export MATLIB_LEAN_CGROUP_PARENT="$parent"
-exec "$1" -c 'import sys, unittest
+"$1" -c 'import sys, unittest
 suite = unittest.defaultTestLoader.loadTestsFromName("tests.test_lean_cgroup.LeanCgroupTests.test_real_cgroup_is_used_when_delegated")
 result = unittest.TextTestRunner(verbosity=2).run(suite)
 sys.exit(0 if result.wasSuccessful() and result.testsRun == 1 and not result.skipped else 1)'
+
+# Exercise integrated network and memory snapshots under the same delegation.
+exec "$1" scripts/lean_native_netns_ci.py --memory-group
