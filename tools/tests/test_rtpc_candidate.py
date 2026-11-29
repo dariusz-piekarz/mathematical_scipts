@@ -21,6 +21,8 @@ SOURCE_DIR = {
     "AM1": "mathematical_analysis_i",
     "AMII": "mathematical_analysis_ii",
     "AF": "functional_analysis",
+    "FA": "functional_analysis",
+    "PDE": "partial_differential_equations",
 }
 # All declared external documents are also built by the candidate workflow.
 EXTERNAL_BOOKS = (
@@ -74,8 +76,11 @@ class Candidate(unittest.TestCase):
             external.update(labels(read(ROOT / "books/pl" / (book + ".tex"))))
         self.assertEqual(imports - external, set())
 
-    def test_multidimensional_external_atlas_refs(self):
-        for p in sorted(BASE.glob("new-0[456]-*.tex")):
+    def test_audited_external_atlas_refs(self):
+        audited = list(BASE.glob("new-0[456]-*.tex"))
+        audited += list(BASE.glob("new-00*.tex"))
+        audited += list(BASE.glob("new-11-*.tex"))
+        for p in sorted(audited):
             for prefix,num,label in ATLAS.findall(read(p)):
                 with self.subTest(file=p.name, label=label):
                     matches = list((ROOT / "chapters/pl" / SOURCE_DIR[prefix]).glob(num + "-*.tex"))

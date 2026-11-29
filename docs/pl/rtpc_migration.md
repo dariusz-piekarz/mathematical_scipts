@@ -114,3 +114,7 @@ CI 46251537645 dla 3cd0fc8: pełny PASS. AF-15B podzielono na siedem rozdziałó
 ## Iteracja 25 — Daniell–Stone i konsekwencje operatorowe
 
 CI 46252009280 dla 647eec9: pełny PASS. Dodano rozdział porównawczy: uzupełnienie kraty w normie Daniella, gęstość w Lp dla 1<=p<infty (także wektorowym), rozszerzenie do operatora Bochnera, identyfikacja miary dla całki Riemanna i RS z niemalejącym prawostronnie ciągłym integratorem, kontrprzykład dla L-infty i ograniczenia konstrukcji wobec KH. Sprawdzono rzeczywiste etykiety ME-32. Pełna konstrukcja Daniella–Stone'a pozostaje w ME-32, bez powielania dowodu reprezentacji. Źródła aktywne niezmienione. Nowy materiał wymaga ponownego CI i audytu.
+
+## Iteracja 26 — audyt rozdziałów 1–3
+
+CI 46252584919 dla 65be674: pełny PASS. Audyt pierwszej części: uzupełniono mierzalność pochodnych Diniego i aproksymatywnych, powiązano dowód AC z lokalnym dowodem różniczkowania całki. Zweryfikowano 13 odsyłaczy kwalifikowanych; dodano regresję dla rozdziałów 1–3 i ME-32. Raport audits/extended_differentiation_integration/03-chapters-01-03-audit-2026-11-29.md. Nowa wersja wymaga CI, niezależnej kontroli i wizualnego audytu. Źródła aktywne niezmienione.
