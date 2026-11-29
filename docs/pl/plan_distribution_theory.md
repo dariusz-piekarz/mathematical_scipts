@@ -42,7 +42,7 @@ Zachować istniejące wyniki; zweryfikować kompletność i szczegółowość do
 
 #### DT-06 — Dystrybucje o zwartym nośniku
 
-**ISTNIEJE — audyt pokrycia.** Dawny DT-06. [Źródło](../../chapters/pl/distribution_theory/06-dystrybucje-o-zwartym-nosniku.tex).
+**AKTYWNY — rozpoczęto ponowny audyt szczegółowości według standardu DG-01; kompilacja i kontrola niezależna oczekują.** Dawny DT-06. [Źródło](../../chapters/pl/distribution_theory/06-dystrybucje-o-zwartym-nosniku.tex).
 
 Identyfikacja E' z dystrybucjami o zwartym nośniku bez powielania DT-04, topologie słaba-* i silna, zgodność topologii przy ustalonym nośniku, kontrprzykład uciekających delt, charakterystyka rodzin ograniczonych.
 
