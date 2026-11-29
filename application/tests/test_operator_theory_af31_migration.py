@@ -22,15 +22,27 @@ class AF31MigrationPreflight(unittest.TestCase):
         old = [a["old_label"] for a in aliases]
         self.assertEqual(len(old), 19)
         self.assertEqual(len(set(old)), len(old))
-        self.assertCountEqual(old, labels(manifest["source_path"]))
-        if manifest.get("archive_path"):
+        active = manifest["status"] in {"active_pending_validation", "active"}
+        source = manifest["archive_path"] if active else manifest["source_path"]
+        self.assertCountEqual(old, labels(source))
+        if not active:
             self.assertEqual(read(manifest["source_path"]), read(manifest["archive_path"]))
         for alias in aliases:
             self.assertIn(alias["target_label"],
                           labels(manifest["target_paths"][alias["target_document"]]))
         registered = {p for b in json.loads(read("catalog/books.json"))["books"]
                       for p in b["chapters"]}
-        self.assertIn(manifest["source_path"], registered)
+        if active:
+            self.assertNotIn(manifest["source_path"], registered)
+            self.assertFalse((ROOT / manifest["source_path"]).exists())
+            self.assertNotIn(manifest["archive_path"], registered)
+            config = json.loads(read("application/config/ALIASY_PO_SCALENIACH.json"))
+            keys = {(a["old_document"], a["old_label"], a["target_document"], a["target_label"])
+                    for a in config["qualified_label_aliases"]}
+            for a in aliases:
+                self.assertIn((a["old_document"], a["old_label"], a["target_document"], a["target_label"]), keys)
+        else:
+            self.assertIn(manifest["source_path"], registered)
         self.assertLessEqual(set(manifest["target_paths"].values()), registered)
         shared = set(manifest["shared_raw_labels"])
         self.assertEqual(shared, set(old) & set(labels(manifest["target_paths"]["AM2-07"])))
