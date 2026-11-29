@@ -9,6 +9,10 @@ on:
       - 'tools/tests/test_rtpc_candidate.py'
       - 'tools/scripts/rtpc_migration_references.py'
       - 'tools/scripts/rtpc_migration_plan.py'
+      - 'tools/scripts/rtpc_registration_payload.py'
+      - 'catalog/extended_differentiation_integration_structure.json'
+      - 'application/backend/latex_parser.py'
+      - 'application/config/preambles/RTPC.tex'
       - 'catalog/extended_differentiation_integration_migration.json'
       - '.github/workflows/rtpc-candidate.yml'
   workflow_dispatch:
@@ -53,6 +57,19 @@ jobs:
             rtpc-migration-references.json
             rtpc-migration-plan.json
             rtpc-qualified-references.patch
+          if-no-files-found: error
+  registration-payload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/scripts/rtpc_registration_payload.py --output rtpc-registration
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtpc-registration-payload
+          path: rtpc-registration/
           if-no-files-found: error
   latex:
     runs-on: ubuntu-latest

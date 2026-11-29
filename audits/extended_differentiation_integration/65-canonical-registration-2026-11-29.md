@@ -1,0 +1,5 @@
+# RTPC — przygotowanie kanonicznej rejestracji
+
+Baza 822ceb734b236150a90ade4c2573eb4ccba65158. Job migration-map 141446338469 PASS: 50 zmian kwalifikowanych w 15 plikach, git apply --check PASS; 23 zwykłe odsyłacze i 30 FSG pozostają do uzgodnienia. Job static PASS; latex w toku przy sprawdzaniu.
+
+Zdefiniowano kanoniczne ścieżki 34 rozdziałów i identyfikatory RTPC-01–RTPC-34 w osobnym planie struktury. Dodano obsługę prefiksu RTPC w parserze oraz przenośną preambułę RTPC bez kandydackich importów aux. Generator tworzy poza aktywnym drzewem pakiet rejestracyjny: 34 kopie bajtowo identyczne, master ze zmienionymi ścieżkami, proponowany wpis books.json, preambuła, sumy SHA-256. Weryfikuje kolejność, identyfikatory parsera, unikalność i liczbę 682 etykiet. Nowy job CI zachowuje pakiet jako artefakt. Nie tworzy drugiego kompletu aktywnych rozdziałów ani nie zmienia books.json. Wynik joba niepotwierdzony. Następny etap: zastosowanie pakietu i uzgodnionych zmian odsyłaczy w spójnej transakcji migracyjnej, z pomostami dla odsyłaczy numerycznych i kontrolą właścicieli ME-30/FSG. Nie zmieniano aktywnych skryptów.
