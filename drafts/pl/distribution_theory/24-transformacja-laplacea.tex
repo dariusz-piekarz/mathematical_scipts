@@ -357,3 +357,286 @@ Przechodząc do granicy pod całką na mocy
 twierdzenia o zbieżności zmajoryzowanej,
 otrzymujemy żądane rozwinięcie.
 \end{proof}
+
+\subsection{Związek z transformatą Fouriera}
+
+\begin{twierdzenie}[Transformata na prostej pionowej]
+\label{thm:dt-laplace-fourier}
+Niech $a\in A(f)$ i $g_a(t)=e^{-at}f(t)$.
+Wówczas $g_a\in L^1(\R;\C)$ i dla każdego
+$\xi\in\R$ zachodzi
+\[
+ \mathcal Lf(a+i\xi)=\sqrt{2\pi}\,\widehat{g_a}(\xi).
+\]
+W szczególności funkcja $\xi\mapsto\mathcal Lf(a+i\xi)$
+jest ograniczona, jednostajnie ciągła i dąży do zera
+dla $|\xi|\to\infty$.
+W przypadku jednostronnym stosujemy ten sam wzór
+do przedłużenia $f$ zerem na ujemną półprostą.
+\end{twierdzenie}
+\begin{proof}
+Całkowalność $g_a$ wynika z definicji $A(f)$.
+Z przyjętej normalizacji transformaty Fouriera mamy
+\[
+ \begin{aligned}
+ \sqrt{2\pi}\,\widehat{g_a}(\xi)
+ &=\int_\R g_a(t)e^{-it\xi}\,\mathrm d\lambda_1(t)\\
+ &=\int_\R e^{-(a+i\xi)t}f(t)\,\mathrm d\lambda_1(t)
+ =\mathcal Lf(a+i\xi).
+ \end{aligned}
+\]
+Nierówność trójkąta daje oszacowanie
+$|\mathcal Lf(a+i\xi)|\le\|g_a\|_{L^1}$.
+Dla $h\in\R$ mamy ponadto
+\[
+ |\mathcal Lf(a+i(\xi+h))-\mathcal Lf(a+i\xi)|
+ \le\int_\R |e^{-iht}-1||g_a(t)|
+                         \,\mathrm d\lambda_1(t).
+\]
+Prawa strona jest niezależna od $\xi$.
+Ponieważ $|e^{-iht}-1|\le2$ i dla każdego $t$
+czynnik ten dąży do zera przy $h\to0$,
+twierdzenie o zbieżności zmajoryzowanej daje
+jednostajną ciągłość.
+Zanikanie w nieskończoności wynika z twierdzenia
+Riemanna--Lebesgue'a zastosowanego do $g_a$.
+\end{proof}
+
+\begin{wniosek}[Jednoznaczność transformaty]
+\label{cor:dt-laplace-injective}
+Jeżeli $a\in A(f)\cap A(g)$ i
+$\mathcal Lf(a+i\xi)=\mathcal Lg(a+i\xi)$
+dla wszystkich $\xi\in\R$, to $f=g$ prawie wszędzie.
+Analogiczne twierdzenie obowiązuje dla transformaty
+jednostronnej.
+\end{wniosek}
+\begin{proof}
+Funkcja $v(t)=e^{-at}(f(t)-g(t))$ należy do $L^1$,
+gdyż jej moduł jest ograniczony przez sumę
+$e^{-at}|f(t)|+e^{-at}|g(t)|$.
+Z Twierdzenia~\ref{thm:dt-laplace-fourier}
+otrzymujemy $\widehat v=0$.
+Z różnowartościowości transformaty Fouriera
+na $L^1(\R;\C)$ wynika $v=0$ prawie wszędzie.
+Czynnik $e^{-at}$ jest dodatni dla każdego $t$,
+więc $f=g$ prawie wszędzie.
+Dla transformaty jednostronnej stosujemy ten argument
+do przedłużeń obu funkcji zerem.
+\end{proof}
+
+\begin{stwierdzenie}[Jednostajne zanikanie w domkniętym podpasie]
+\label{prop:dt-laplace-uniform-decay}
+Jeżeli $[a,b]\subseteq A(f)$, gdzie $a,b\in\R$
+i $a\le b$, to
+\[
+ \lim_{|\xi|\to\infty}\sup_{c\in[a,b]}
+                 |\mathcal Lf(c+i\xi)|=0.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla wszystkich $c\in[a,b]$ zachodzi
+\[
+ |e^{-ct}f(t)|\le G(t),\qquad
+ G(t)=
+ \begin{cases}
+ e^{-at}|f(t)|,&t\ge0,\\
+ e^{-bt}|f(t)|,&t<0.
+ \end{cases}
+\]
+Funkcja $G$ jest całkowalna.
+Jeżeli $c_n\to c$ w $[a,b]$, to
+$e^{-c_nt}f(t)\to e^{-ct}f(t)$ punktowo
+i moduł różnicy jest ograniczony przez $2G(t)$.
+Z twierdzenia o zbieżności zmajoryzowanej wynika
+$\|g_{c_n}-g_c\|_{L^1}\to0$.
+Mapa $c\mapsto g_c$ jest więc ciągła jako mapa
+z $[a,b]$ do $L^1(\R;\C)$.
+Jej obraz jest zwarty, ponieważ dziedzina jest zwarta.
+
+Dla dowolnego $\varepsilon>0$ pokrywamy ten obraz
+kulami w normie $L^1$ o promieniu $\varepsilon/2$,
+o środkach w obrazie. Wybieramy skończone podpokrycie,
+którego środki oznaczymy przez
+$g_{c_1},\ldots,g_{c_k}$.
+Z Twierdzenia~\ref{thm:dt-laplace-fourier}
+dla każdego $j$ istnieje $R_j>0$ takie, że
+$|\mathcal Lf(c_j+i\xi)|<\varepsilon/2$
+dla $|\xi|>R_j$.
+Kładziemy $R=\max_jR_j$.
+Dla dowolnego $c\in[a,b]$ wybieramy $j$
+takie, że $\|g_c-g_{c_j}\|_{L^1}<\varepsilon/2$.
+Wówczas dla $|\xi|>R$ mamy
+\[
+ \begin{aligned}
+ |\mathcal Lf(c+i\xi)|
+ &\le|\mathcal Lf(c_j+i\xi)|
+      +\|g_c-g_{c_j}\|_{L^1}\\
+ &<\varepsilon.
+ \end{aligned}
+\]
+Dowodzi to żądanej jednostajnej zbieżności.
+\end{proof}
+
+\subsection{Podstawowe reguły rachunkowe}
+
+\begin{stwierdzenie}[Liniowość i przesunięcie argumentu zespolonego]
+\label{prop:dt-laplace-linear-modulation}
+Dla funkcji mierzalnych $f,g:\R\to\C$,
+liczb $u,v,z\in\C$ i $f_z(t)=e^{zt}f(t)$
+zachodzą
+\[
+ \begin{gathered}
+ A(f)\cap A(g)\subseteq A(uf+vg),\\
+ \mathcal L(uf+vg)(s)=u\mathcal Lf(s)+v\mathcal Lg(s)
+ \quad\text{dla }\operatorname{Re}s\in A(f)\cap A(g),\\
+ A(f_z)=A(f)+\operatorname{Re}z,\qquad
+ \mathcal Lf_z(s)=\mathcal Lf(s-z)
+ \quad\text{dla }\operatorname{Re}s\in A(f_z).
+ \end{gathered}
+\]
+Te same reguły obowiązują dla transformaty jednostronnej.
+\end{stwierdzenie}
+\begin{proof}
+Dla $a\in A(f)\cap A(g)$ nierówność
+\[
+ e^{-at}|uf(t)+vg(t)|
+ \le |u|e^{-at}|f(t)|+|v|e^{-at}|g(t)|
+\]
+daje całkowalność lewej strony.
+Wzór na transformatę sumy wynika z liniowości
+całki Lebesgue'a funkcji zespolonych.
+Dla przesunięcia argumentu mamy punktowo
+$e^{-at}|f_z(t)|=e^{-(a-\operatorname{Re}z)t}|f(t)|$,
+więc $a\in A(f_z)$ wtedy i tylko wtedy,
+gdy $a-\operatorname{Re}z\in A(f)$.
+Równość transformat wynika z tożsamości
+$e^{-st}e^{zt}=e^{-(s-z)t}$.
+Argument dla całek jednostronnych jest identyczny.
+\end{proof}
+
+\begin{stwierdzenie}[Przesunięcie i skalowanie czasu]
+\label{prop:dt-laplace-time-shift}
+Niech $f:\R\to\C$ będzie mierzalna,
+$h\in\R$, $r>0$ i
+$(\tau_hf)(t)=f(t-h)$, $f_r(t)=f(rt)$.
+Wówczas
+\[
+ \begin{gathered}
+ A(\tau_hf)=A(f),\qquad
+ \mathcal L(\tau_hf)(s)=e^{-hs}\mathcal Lf(s),\\
+ A(f_r)=rA(f),\qquad
+ \mathcal L f_r(s)=\frac1r\mathcal Lf(s/r),
+ \end{gathered}
+\]
+na odpowiednich obszarach zbieżności.
+Dla odbicia $\check f(t)=f(-t)$ zachodzą
+$A(\check f)=-A(f)$ oraz
+$\mathcal L\check f(s)=\mathcal Lf(-s)$.
+\end{stwierdzenie}
+\begin{proof}
+Dla przesunięcia, podstawiając $u=t-h$,
+otrzymujemy także dla całek nieskończonych
+\[
+ \int_\R e^{-at}|f(t-h)|\,\mathrm d\lambda_1(t)
+ =e^{-ah}\int_\R e^{-au}|f(u)|\,\mathrm d\lambda_1(u).
+\]
+Czynnik $e^{-ah}$ jest dodatni i skończony.
+Stąd równość zbiorów zbieżności.
+Na tym zbiorze analogiczne podstawienie
+w bezwzględnie zbieżnej całce zespolonej daje
+czynnik $e^{-hs}$.
+
+Przy skalowaniu podstawienie $u=rt$ daje
+\[
+ \int_\R e^{-at}|f(rt)|\,\mathrm d\lambda_1(t)
+ =\frac1r\int_\R e^{-(a/r)u}|f(u)|\,\mathrm d\lambda_1(u).
+\]
+Zbieżność zachodzi wtedy i tylko wtedy,
+gdy $a/r\in A(f)$.
+W całce zespolonej otrzymujemy analogiczny wzór
+z $s/r$ zamiast $a/r$.
+Przy odbiciu podstawiamy $u=-t$;
+moduł jakobianu jest równy $1$.
+Zastąpienie $t$ przez $-u$ zmienia znak
+w wykładniku i daje oba wzory dla odbicia.
+\end{proof}
+
+\begin{wniosek}[Opóźnienie w transformacji jednostronnej]
+\label{cor:dt-laplace-delay}
+Niech $f:(0,\infty)\to\C$ będzie mierzalna,
+$h\ge0$ i
+\[
+ f_h(t)=
+ \begin{cases}
+ 0,&0<t\le h,\\
+ f(t-h),&t>h.
+ \end{cases}
+\]
+Wówczas $A_+(f_h)=A_+(f)$ i
+$\mathcal L_+f_h(s)=e^{-hs}\mathcal L_+f(s)$.
+Dla $r>0$ zachodzą także
+$A_+(f_r)=rA_+(f)$ oraz
+$\mathcal L_+f_r(s)=r^{-1}\mathcal L_+f(s/r)$.
+\end{wniosek}
+\begin{proof}
+Przedłużmy $f$ zerem na $(-\infty,0]$.
+Ponieważ $h\ge0$, przesunięcie tego przedłużenia
+jest zerowe dla $t\le0$ i pokrywa się z $f_h$
+dla $t>0$. Stosujemy
+Stwierdzenie~\ref{prop:dt-laplace-time-shift}
+do przedłużenia przez zero.
+Skalowanie przez dodatnie $r$ również zachowuje
+zerowość na ujemnej półprostej, więc wzory
+dwustronne dają żądane wzory jednostronne.
+\end{proof}
+
+\begin{przyklad}[Ten sam wzór analityczny, różne funkcje]
+\label{ex:dt-laplace-roc-ambiguity}
+Niech $c\in\R$ i
+\[
+ f(t)=e^{ct}\chi_{(0,\infty)}(t),\qquad
+ g(t)=-e^{ct}\chi_{(-\infty,0)}(t).
+\]
+Z Przykładu~\ref{ex:dt-laplace-endpoint}
+mamy $A(f)=(c,\infty)$ i
+$\mathcal Lf(s)=1/(s-c)$.
+Dla $g$, podstawiając $u=-t$, dostajemy
+\[
+ \mathcal Lg(s)=-\int_0^\infty e^{-(c-s)u}
+                 \,\mathrm d\lambda_1(u)
+ =-\frac1{c-s}=\frac1{s-c},
+ \qquad\operatorname{Re}s<c.
+\]
+Całka z modułu na ujemnej półprostej jest skończona
+dokładnie wtedy, gdy $c-\operatorname{Re}s>0$;
+stąd $A(g)=(-\infty,c)$.
+Funkcje $f$ i $g$ nie są równe prawie wszędzie.
+Nie ma jednak sprzeczności z
+Wnioskiem~\ref{cor:dt-laplace-injective}:
+zbiory zbieżności obu funkcji są rozłączne.
+Sam wzór meromorficzny $1/(s-c)$ bez informacji
+o obszarze zbieżności nie wyznacza jednoznacznie
+oryginału transformaty dwustronnej.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.85]
+ \begin{scope}[xshift=-3.3cm]
+  \fill[blue!12] (0,-1.2) rectangle (2.1,1.2);
+  \draw[->,gray] (-2.1,0)--(2.4,0) node[right] {$\operatorname{Re}s$};
+  \draw[blue!70!black,dashed,thick] (0,-1.3)--(0,1.3);
+  \node[below] at (0,-1.3) {$c$};
+  \node at (1.1,0.65) {$A(f)$};
+ \end{scope}
+ \begin{scope}[xshift=3.3cm]
+  \fill[orange!15] (-2.1,-1.2) rectangle (0,1.2);
+  \draw[->,gray] (-2.1,0)--(2.4,0) node[right] {$\operatorname{Re}s$};
+  \draw[orange!85!black,dashed,thick] (0,-1.3)--(0,1.3);
+  \node[below] at (0,-1.3) {$c$};
+  \node at (-1.1,0.65) {$A(g)$};
+ \end{scope}
+\end{tikzpicture}
+
+\small Dwa rozłączne obszary zbieżności odpowiadające
+temu samemu wyrażeniu $1/(s-c)$.
+\end{center}
