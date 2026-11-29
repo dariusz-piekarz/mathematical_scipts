@@ -10,6 +10,8 @@ on:
       - 'shared/pl/distribution_theory/candidate/**'
       - 'shared/pl/distribution_theory/restructure/**'
       - 'catalog/distribution_theory_structure_plan.json'
+      - 'catalog/distribution_harmonic_split_plan.json'
+      - 'tools/audit_distribution_harmonic_split.py'
       - 'tools/tests/test_distribution_theory_restructure.py'
       - 'chapters/pl/distribution_theory/**'
       - 'catalog/distribution_theory_migration.json'
@@ -59,6 +61,8 @@ jobs:
               print('Failed:', failed, flush=True)
               sys.exit(1)
           PY
+      - name: Audit staged DT/HA migration
+        run: python3 tools/audit_distribution_harmonic_split.py > dt-ha-preflight.json
       - name: Compile actual master with title and table of contents
         if: always()
         uses: xu-cheng/latex-action@v3
@@ -132,6 +136,7 @@ jobs:
           name: functional-analysis-full-book
           path: |
             fa-regressions.log
+            dt-ha-preflight.json
             books/pl/functional_analysis.pdf
             books/pl/functional_analysis.log
             books/pl/functional_analysis.toc
