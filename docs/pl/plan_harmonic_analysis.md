@@ -1,6 +1,6 @@
 # Plan rozbudowy: Analiza harmoniczna (HA)
 
-Stan bazowy 29.11.2026 po podziale: 15 aktywnych, 10 nowych, 25 docelowo. Obecnie 21 aktywnych, 4 do opracowania; HA17 i HA19: kompilacja książek i CI aplikacji po aktywacji HA19 zaliczone (46287732605, 46287732475). [Pierwotny plan wspólny](../../catalog/distribution_theory_structure_plan.json); [manifest migracji](../../catalog/distribution_harmonic_split_plan.json).
+Stan bazowy 29.11.2026 po podziale: 15 aktywnych, 10 nowych, 25 docelowo. Obecnie 22 aktywne, 3 do opracowania; HA17 i HA19: kompilacja książek i CI aplikacji po aktywacji HA19 zaliczone (46287732605, 46287732475). [Pierwotny plan wspólny](../../catalog/distribution_theory_structure_plan.json); [manifest migracji](../../catalog/distribution_harmonic_split_plan.json).
 
 ## Zasady
 
@@ -36,7 +36,7 @@ Zbieżność jednostajna i bezwzględna, warunki wynikające z regularności fun
 
 #### HA-05 — Sumowalność i zbieżność średnich w Lp
 
-**NOWY.** Dawny DT-28.
+**AKTYWNY — dwa przebiegi stabilizacji i kontrola PDF PASS; regresja po aktywacji oczekuje.** Dawny DT-28. [Źródło](../../chapters/pl/harmonic_analysis/05-sumowalnosc-i-zbieznosc-srednich.tex). [Audyt](../../audits/harmonic_analysis/ha05_audyt_kontrolny_2026-11-29.md). CI: [pierwszy PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46317045310), [drugi PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46317434472).
 
 Zbieżność średnich Fejéra i Poissona w Lp, rozróżnienie średnich i zwykłych sum częściowych; M. Riesz przez odsyłacz do HA15, sformułowanie i konsekwencje Carlesona–Hunta bez pełnego dowodu (dawny DT58).
 
