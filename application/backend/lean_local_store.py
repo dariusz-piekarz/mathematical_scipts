@@ -94,10 +94,13 @@ def verify_store(raw_profile: bytes | None, *, expected_manifest_sha256: str,
             return reject("root_not_directory")
         with ExitStack() as stack:
             parent = root_fd
+            directory_links = []
             for part in ("manifests", "registry.ollama.ai", "library", name):
                 if time.monotonic() >= deadline:
                     return reject("store_timeout")
-                parent = _directory(stack, parent, part)
+                child = _directory(stack, parent, part)
+                directory_links.append((parent, part, child))
+                parent = child
             fd, initial = _regular(stack, parent, tag)
             if not 1 <= initial.st_size <= manifest.MAX_MANIFEST_BYTES:
                 return reject("manifest_size_out_of_bounds")
@@ -117,26 +120,54 @@ def verify_store(raw_profile: bytes | None, *, expected_manifest_sha256: str,
             if result["status"] != "manifest_validated":
                 return reject("manifest_invalid")
             blob_dir = _directory(stack, root_fd, "blobs")
+            directory_links.append((root_fd, "blobs", blob_dir))
             descriptors = {}
+            blob_snapshots = {}
             for item in result["descriptors"]:
                 if time.monotonic() >= deadline:
                     return reject("store_timeout")
                 digest = item["sha256"]
-                blob_fd, _ = _regular(stack, blob_dir, "sha256-" + digest)
+                blob_fd, info = _regular(stack, blob_dir, "sha256-" + digest)
                 descriptors[digest] = blob_fd
+                blob_snapshots[digest] = artifact._snapshot(info)
             if time.monotonic() >= deadline:
                 return reject("store_timeout")
             verified = blobs.verify_manifest_blobs(raw_profile, raw,
                                                    expected_manifest_sha256=expected_manifest_sha256,
-                                                   descriptors=descriptors)
+                                                   descriptors=descriptors, outer_deadline=deadline)
+            if verified.get("error") == "blob_timeout":
+                return reject("store_timeout")
             if verified["status"] != "blobs_integrity_verified":
                 return reject("blob_verification_failed")
             if (artifact._snapshot(os.fstat(fd)) != artifact._snapshot(initial)
                     or artifact._snapshot(os.stat(tag, dir_fd=parent, follow_symlinks=False))
-                    != artifact._snapshot(initial)):
+                    != artifact._snapshot(initial)
+                    or os.fstat(fd).st_nlink != 1):
                 return reject("manifest_changed")
+            # Recheck directory names and each blob name relative to the
+            # original open parents; a renamed/replaced entry cannot pass
+            # solely because its old file descriptor still hashes correctly.
+            for parent_fd, part, child_fd in directory_links:
+                if time.monotonic() >= deadline:
+                    return reject("store_timeout")
+                live = os.stat(part, dir_fd=parent_fd, follow_symlinks=False)
+                held = os.fstat(child_fd)
+                if (not stat.S_ISDIR(live.st_mode)
+                        or (live.st_dev, live.st_ino) != (held.st_dev, held.st_ino)):
+                    return reject("store_directory_changed")
+            for digest, blob_fd in descriptors.items():
+                if time.monotonic() >= deadline:
+                    return reject("store_timeout")
+                live = os.stat("sha256-" + digest, dir_fd=blob_dir, follow_symlinks=False)
+                held = os.fstat(blob_fd)
+                if (artifact._snapshot(live) != blob_snapshots[digest]
+                        or artifact._snapshot(held) != blob_snapshots[digest]
+                        or live.st_nlink != 1 or held.st_nlink != 1):
+                    return reject("store_blob_changed")
             if time.monotonic() >= deadline:
                 return reject("store_timeout")
+        if time.monotonic() >= deadline:
+            return reject("store_timeout")
         return {**base, "status": "store_snapshot_verified",
                 "manifest_sha256": verified["manifest_sha256"],
                 "store_snapshot_verified": True, "manifest_validated": True,

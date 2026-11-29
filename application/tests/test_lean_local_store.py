@@ -98,3 +98,40 @@ class LocalStoreTests(unittest.TestCase):
         raw = json.loads(profile(b"weights"))
         raw["model"] = "Fixture:q4"
         self.assertEqual(self.verify(json.dumps(raw).encode())["error"], "unsupported_store_model_name")
+
+    def test_outer_deadline_is_propagated(self):
+        original = store.blobs.verify_manifest_blobs
+        with patch.object(store.blobs, "verify_manifest_blobs", wraps=original) as spy:
+            self.assertEqual(self.verify()["status"], "store_snapshot_verified")
+        self.assertIn("outer_deadline", spy.call_args.kwargs)
+
+    def test_blob_timeout_uses_store_diagnostic(self):
+        with patch.object(store.blobs, "verify_manifest_blobs",
+                          return_value={"status": "blocked", "error": "blob_timeout"}):
+            self.assertEqual(self.verify()["error"], "store_timeout")
+
+    def test_replaced_blob_path_rejected_after_hashing(self):
+        original = store.blobs.verify_manifest_blobs
+        path = self.blob_dir / ("sha256-" + hashlib.sha256(b"weights").hexdigest())
+
+        def replace(*args, **kwargs):
+            result = original(*args, **kwargs)
+            path.rename(self.root / "old-weights")
+            path.write_bytes(b"weights")
+            return result
+
+        with patch.object(store.blobs, "verify_manifest_blobs", side_effect=replace):
+            self.assertEqual(self.verify()["error"], "store_blob_changed")
+
+    def test_replaced_directory_rejected_after_hashing(self):
+        original = store.blobs.verify_manifest_blobs
+
+        def replace(*args, **kwargs):
+            result = original(*args, **kwargs)
+            self.blob_dir.rename(self.root / "old-blobs")
+            self.blob_dir.mkdir()
+            return result
+
+        with patch.object(store.blobs, "verify_manifest_blobs", side_effect=replace):
+            self.assertEqual(self.verify()["error"], "store_directory_changed")
+

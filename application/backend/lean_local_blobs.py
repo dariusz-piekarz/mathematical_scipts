@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import math
 import os
 import stat
 import time
@@ -20,7 +21,8 @@ VERSION = "0.1.0"
 
 def verify_manifest_blobs(raw_profile: bytes | None, raw_manifest: bytes | None,
                           *, expected_manifest_sha256: str,
-                          descriptors: dict[str, int]) -> dict:
+                          descriptors: dict[str, int],
+                          outer_deadline: float | None = None) -> dict:
     """Consume all supplied descriptors, under one cooperative deadline.
 
     Caller must hold exclusive control of read-only binary descriptors at
@@ -63,6 +65,15 @@ def verify_manifest_blobs(raw_profile: bytes | None, raw_manifest: bytes | None,
         return reject("duplicate_descriptor")
     profile = runtime.validate_profile(raw_profile)["profile"]
     deadline = time.monotonic() + profile["limits"]["timeout_seconds"]
+    if outer_deadline is not None:
+        if type(outer_deadline) not in (int, float):
+            return reject("invalid_deadline")
+        try:
+            if not math.isfinite(outer_deadline):
+                return reject("invalid_deadline")
+        except OverflowError:
+            return reject("invalid_deadline")
+        deadline = min(deadline, outer_deadline)
     snapshots = {}
     identities = set()
 
