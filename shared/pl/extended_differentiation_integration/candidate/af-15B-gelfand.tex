@@ -1,4 +1,5 @@
 \chapter{Całka Gelfanda}
+\label{rtpc:ch:gelfand}
 
 Jeżeli przestrzeń wartości jest przestrzenią sprzężoną $Y'$,
 można testować funkcję jedynie za pomocą ewaluacji na $Y$.
@@ -80,8 +81,11 @@ całkowalność skalarna zapewnia
 $\sum_n|g_{A_n}(y)|\le\int_A|f(s)(y)|\,\mathrm d\mu(s)<\infty$.
 Skalarna addytywność całki daje
 $g_A(y)=\sum_{n\ge1}g_{A_n}(y)$.
-Z definicji topologii $\sigma(Y',Y)$ oznacza to, że
-$\sum_{n=1}^N g_{A_n}\to g_A$ w tej topologii.
+Z bezwzględnej zbieżności każdej skalaryzacji
+wynika zbieżność sieci sum po skończonych podzbiorach
+indeksów do $g_A$ w topologii $\sigma(Y',Y)$.
+W szczególności $\sum_{n=1}^N g_{A_n}\to g_A$
+w tej topologii.
 Brak addytywności normowej pokaże następny przykład.
 \end{proof}
 
@@ -160,13 +164,67 @@ Nie wynika stąd ciągłość do topologii słabej
 $\sigma(Y',Y'')$ ani $\sigma(X'',X''')$.
 \end{proof}
 
+\begin{uwaga}[Zakres założeń o mierze]
+\label{rtpc:rem:gelfand-arbitrary-measure}
+Tak jak w przypadku całki Dunforda
+(uwaga \ref{rtpc:rem:dunford-arbitrary-measure}),
+definicja całki Gelfanda, twierdzenie o jej istnieniu,
+addytywność słaba gwiazdkowa oraz twierdzenie
+o operatorze całkowania zachowują ważność na dowolnej
+przestrzeni z dodatnią miarą.
+Wystarczy mierzalność wszystkich ewaluacji na $Y$
+względem danej $\sigma$-algebry i ich całkowalność.
+Dowód z wykresem domkniętym, oszacowania norm
+oraz przeliczalna addytywność całki skalarnej
+nie wykorzystują skończoności ani zupełności miary.
+\end{uwaga}
+
+\begin{stwierdzenie}[Przemienność z operatorem sprzężonym]
+\label{rtpc:prop:gelfand-adjoint}
+Niech $h:S\to Y'$ będzie całkowalna Gelfanda,
+$Z$ przestrzenią Banacha i $L:Z\to Y$ ograniczonym
+operatorem liniowym. Wówczas $L'h:S\to Z'$
+jest całkowalna Gelfanda, a
+\[
+ \int_A^{\mathrm G}L'h\,\mathrm d\mu
+ =L'\left(\int_A^{\mathrm G}h\,\mathrm d\mu\right)
+ \qquad(A\in\Sigma).
+\]
+Ponadto dla $\varphi\in L^\infty(S,\mu;\K)$
+funkcja $\varphi h$ jest całkowalna Gelfanda i
+$\int_A^{\mathrm G}\varphi h\,\mathrm d\mu
+=V_h(\chi_A\varphi)$.
+\end{stwierdzenie}
+\begin{proof}
+Dla każdego $z\in Z$ zachodzi
+$(L'h(s))(z)=h(s)(Lz)$, więc ewaluacja jest mierzalna
+i całkowalna z założenia o $h$. Całkując tę równość
+po $A$ i korzystając z definicji operatora sprzężonego,
+otrzymujemy żądaną tożsamość po ewaluacji na dowolnym
+$z\in Z$. Analogicznie, dla mierzalnego reprezentanta
+$\varphi$ każda ewaluacja $\varphi(s)h(s)(y)$
+jest mierzalna i całkowalna, ponieważ jej norma
+$L^1$ nie przekracza
+$\|\varphi\|_\infty\|Q_h(y)\|_1$.
+Definicja $V_h$ daje ostatnią równość.
+\end{proof}
+\begin{uwaga}
+Przemienność nie jest tu twierdzeniem o dowolnych
+operatorach ograniczonych $Y'\to Z'$. Powyższy
+dowód wymaga, aby operator przenosił ewaluację
+na $Z$ w ewaluację na $Y$, co zapewnia postać
+$L'$. Sama ciągłość normowa operatora na przestrzeni
+sprzężonej nie gwarantuje zachowania mierzalności
+słabej gwiazdkowej.
+\end{uwaga}
+
 \subsection{Kontrprzykład dotyczący addytywności}
 
 \begin{przyklad}[Słaba-* addytywność bez addytywności normowej]
 \label{ex:gelfand-weakstar15b}
 Niech $\K\in\{\R,\C\}$, $Y=\ell^1(\N;\K)$,
 a $Y'=\ell^\infty(\N;\K)$ przez parowanie
-$z(y)=\sum_{n\ge1}z_ny_n$ (Twierdzenie~\ref{thm:dual-sequences12}).
+$z(y)=\sum_{n\ge1}z_ny_n$ (\atlasref{FA-12::thm:dual-sequences12}{twierdzenie o przestrzeniach sprzężonych do przestrzeni ciągowych}).
 Na $S=\N=\{1,2,\ldots\}$ przyjmujemy
 $\Sigma=\mathcal P(\N)$ i $\mu(A)=\sum_{n\in A}2^{-n}$
 dla $A\in\Sigma$. Jest to zupełna miara probabilistyczna.
@@ -189,3 +247,92 @@ Ponieważ $g_S-\sum_{n=1}^N g_{\{n\}}=g_{A_{N+1}}$,
 szereg wartości na singletonach nie zbiega w normie do $g_S$.
 \end{przyklad}
 
+
+\subsection{Kontrola normy i twierdzenia graniczne}
+
+\begin{twierdzenie}[Całka Gelfanda przy całkowalnej majorancie]
+\label{rtpc:thm:gelfand-norm-majorant}
+Niech $h:S\to Y'$ będzie słabo gwiazdkowo mierzalna,
+a $0\le g\in L^1(S,\mu)$ spełnia
+$\|h(s)\|\le g(s)$ prawie wszędzie.
+Wówczas $h$ jest całkowalna Gelfanda i
+\[
+ \left\|\int_A^{\mathrm G}h\,\mathrm d\mu\right\|
+ \le\int_A g\,\mathrm d\mu .
+\]
+Odwzorowanie $A\mapsto\int_A^{\mathrm G}h\,\mathrm d\mu$
+jest przeliczalnie addytywne w normie.
+Nie zakładamy mierzalności funkcji $s\mapsto\|h(s)\|$.
+\end{twierdzenie}
+\begin{proof}
+Dla każdego $y\in Y$ funkcja $h(\cdot)(y)$ jest
+mierzalna i jej moduł jest prawie wszędzie ograniczony
+przez $\|y\|g$. Jest więc całkowalna.
+Twierdzenie \ref{thm:gelfand-exists15b} zapewnia
+istnienie całki, a biorąc supremum po $\|y\|\le1$
+w oszacowaniu jej wartości na $y$, dostajemy
+nierówność z tezy.
+Dla parami rozłącznych $A_n$ i $A=\bigcup_n A_n$
+skończona addytywność daje
+\[
+ \left\|\int_A^{\mathrm G}h\,\mathrm d\mu-
+ \sum_{n=1}^N\int_{A_n}^{\mathrm G}h\,\mathrm d\mu\right\|
+ \le\int_{\bigcup_{n>N}A_n}g\,\mathrm d\mu\to0.
+\]
+Ostatnia granica wynika z twierdzenia o zbieżności
+zmajoryzowanej zastosowanego do funkcji $g$ razy
+funkcje charakterystyczne malejących ogonów.
+\end{proof}
+
+\begin{twierdzenie}[Zbieżność słaba gwiazdkowa przy majorancie]
+\label{rtpc:thm:gelfand-dominated-weakstar}
+Niech $\mu$ będzie zupełna, a $h_n:S\to Y'$
+słabo gwiazdkowo mierzalne. Załóżmy, że dla prawie
+każdego $s$ ciąg $h_n(s)$ zbiega do $h(s)$ w
+topologii $\sigma(Y',Y)$ oraz
+$\|h_n(s)\|\le g(s)$ dla wszystkich $n$,
+gdzie $0\le g\in L^1(S,\mu)$.
+Wtedy $h_n$ i $h$ są całkowalne Gelfanda, a dla
+każdego $y\in Y$
+\[
+ \sup_{A\in\Sigma}
+ \left|\left(\int_A^{\mathrm G}h_n\,\mathrm d\mu
+ -\int_A^{\mathrm G}h\,\mathrm d\mu\right)(y)\right|
+ \longrightarrow0.
+\]
+Jeżeli ponadto $h_n\to h$ w normie prawie wszędzie
+i normy różnic $\|h_n-h\|$ są mierzalne, to
+\[
+ \sup_{A\in\Sigma}\left\|\int_A^{\mathrm G}h_n\,\mathrm d\mu
+ -\int_A^{\mathrm G}h\,\mathrm d\mu\right\|
+ \longrightarrow0.
+\]
+\end{twierdzenie}
+\begin{proof}
+Poza wspólnym mierzalnym zbiorem zerowym dla każdego
+$y$ mamy $h_n(s)(y)\to h(s)(y)$ i
+$|h_n(s)(y)|\le g(s)\|y\|$.
+Z zupełności miary wynika mierzalność ewaluacji $h$,
+a przejście do granicy daje $|h(s)(y)|\le g(s)\|y\|$,
+więc także $\|h(s)\|\le g(s)$.
+Poprzednie twierdzenie zapewnia całkowalność.
+Dla ustalonego $y$ skalarne twierdzenie o zbieżności
+zmajoryzowanej daje
+$\int_S|(h_n(s)-h(s))(y)|\,\mathrm d\mu(s)\to0$.
+Wielkość ta ogranicza moduł różnicy całek
+po dowolnym $A$. Przy dodatkowych założeniach
+stosujemy to samo twierdzenie do mierzalnych funkcji
+$\|h_n-h\|\le2g$, a poprzednie oszacowanie normy
+całki z majorantą $\|h_n-h\|$ daje drugą tezę.
+\end{proof}
+\begin{przyklad}[Brak zbieżności normowej całek]
+\label{rtpc:ex:gelfand-weakstar-not-norm-limit}
+Niech $Y=\ell^1(\N;\R)$, $Y'=\ell^\infty(\N;\R)$
+i $S=[0,1]$ z miarą Lebesgue'a.
+Funkcje stałe $h_n(s)=e_n$ zbiegają do zera słabo
+gwiazdkowo, ponieważ dla $y\in\ell^1$ mamy $y_n\to0$.
+Są ograniczone wspólną całkowalną majorantą $g=1$.
+Jednak $\int_S^{\mathrm G}h_n\,\mathrm d\lambda_1=e_n$,
+a $\|e_n\|_\infty=1$. Zbieżność słaba gwiazdkowa
+całek nie pociąga więc zbieżności normowej.
+\end{przyklad}
