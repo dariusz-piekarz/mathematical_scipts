@@ -65,6 +65,66 @@ def read_vector_integrals():
     print(f"{path.name} -> RTPC-22–28")
 
 
+def migrate_surviving_contexts(root, targets):
+    """Check only the known RTPC imports, not arbitrary cross-book labels."""
+    tests = root / "tools/tests"
+    for old in ("16", "29", "30", "31"):
+        path = tests / f"test_functional_analysis_ch{old}.py"
+        s = path.read_text(encoding="utf-8")
+        var = "context" if old == "16" else "ctx"
+        selected = ("RTPC-17", "RTPC-18") if old == "16" else ("RTPC-18",)
+        labels = ("thm:chain14", "ex:positive-hessian15") if old == "16" else ("lem:neumann15",)
+        files = [targets[m] for m in selected]
+        marker = "        for a,b in refs:" if old == "16" else (
+            '        for ref in re.findall' if old in ("29", "30") else '        for label in re.findall')
+        position = s.index(marker)
+        snippet = (
+            '        rtpc_paths = ' + repr(files) + '\n'
+            '        rtpc_labels = ' + repr(labels) + '\n'
+            '        rtpc_root = Path(__file__).resolve().parents[2]\n'
+            '        rtpc_text = "\\n".join((rtpc_root / p).read_text(encoding="utf-8") for p in rtpc_paths)\n'
+            '        for imported in rtpc_labels:\n'
+            '            definition = r"\\label{" + imported + "}"\n'
+            '            self.assertEqual(rtpc_text.count(definition), 1)\n'
+            '            ' + var + ' += "\\n" + definition\n'
+        )
+        s = s[:position] + snippet + s[position:]
+        compile(s, str(path), "exec")
+        path.write_text(s, encoding="utf-8")
+        print(f"{path.name}: validated selective RTPC references")
+
+    path = tests / "test_measure_theory_ch17.py"
+    s = path.read_text(encoding="utf-8")
+    for old, module in (("37", "RTPC-05"), ("40", "RTPC-09"), ("42", "RTPC-11")):
+        s = replace_once(s, f'"AM1-{old}": "mathematical_analysis_i/{old}-*.tex",',
+                         f'"{module}": "extended_differentiation_integration/{module[-2:]}-*.tex",')
+    compile(s, str(path), "exec")
+    path.write_text(s, encoding="utf-8")
+
+    path = tests / "test_functional_analysis_book_integrity.py"
+    s = path.read_text(encoding="utf-8")
+    marker = '        self.assertEqual([p.name.split("-")[0] for p in paths], expected)'
+    s = replace_once(s, marker, '''        if any(b["id"] == "extended_differentiation_integration" for b in catalog()["books"]):
+            expected = [i for i in expected if i not in {"14", "15", "15A", "15B"}]
+''' + marker)
+    marker = '        self.assertFalse([(p,r) for p,r in refs if r not in labels and r not in external])'
+    s = replace_once(s, marker, '''        rtpc = set(re.findall(r"\\\\afimportRTPC\\{([^}]+)\\}", book))
+        if any(b["id"] == "extended_differentiation_integration" for b in catalog()["books"]):
+            _, _, rtpc_texts = sources(ROOT / "books/pl/extended_differentiation_integration.tex")
+            rtpc_labels = Counter(label for t in rtpc_texts for label in
+                                  re.findall(r"\\\\label\\{([^}]+)\\}", without_comments_and_code(t)))
+            self.assertEqual(rtpc, {"thm:chain14", "ex:positive-hessian15", "lem:neumann15"})
+            for label in rtpc:
+                self.assertEqual(rtpc_labels[label], 1)
+            self.assertFalse(rtpc.intersection(labels))
+        else:
+            self.assertFalse(rtpc)
+        external.update(rtpc)
+''' + marker)
+    compile(s, str(path), "exec")
+    path.write_text(s, encoding="utf-8")
+
+
 def migrate(root):
     root = root.resolve()
     structure = json.loads((Path(__file__).resolve().parents[2] /
@@ -108,6 +168,7 @@ def migrate(root):
         print(f"{path.name} -> {module}")
 
     migrate_vector_integrals(root, targets)
+    migrate_surviving_contexts(root, targets)
 
 
 if __name__ == "__main__":
