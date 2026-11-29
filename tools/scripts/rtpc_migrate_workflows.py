@@ -61,6 +61,36 @@ jobs:
     path.write_text(body, encoding="utf-8")
 
 
+    # AM1/AM2 have their own PDF artifacts; build the auxiliary context
+    # rather than disable their existing independent validation.
+    for book in ("mathematical_analysis_i", "mathematical_analysis_ii"):
+        path = workflows / (book + ".yml")
+        body = path.read_text(encoding="utf-8")
+        marker = "      - name: Compile book\n"
+        if body.count(marker) != 1:
+            raise ValueError(f"Unexpected compilation step in {path}")
+        bootstrap = """      - name: Bootstrap RTPC auxiliary reference context
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            functional_analysis.tex
+            measure_theory.tex
+            mathematical_analysis_i.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Generate RTPC external labels
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: extended_differentiation_integration.tex
+          working_directory: books/pl
+          args: -g -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+"""
+        body = body.replace(marker, bootstrap + marker, 1)
+        # Revalidate the source books if their RTPC targets change.
+        anchor = f"      - 'books/pl/{book}.tex'"
+        body = body.replace(anchor, anchor + "\n      - 'books/pl/extended_differentiation_integration.tex'\n      - 'chapters/pl/extended_differentiation_integration/**'")
+        path.write_text(body, encoding="utf-8")
+
     gate = workflows / "rtpc-fsg-validation.yml"
     if gate.exists():
         raise ValueError("Successor gate already exists")
