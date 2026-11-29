@@ -200,9 +200,9 @@ class TestMeasureTheoryChapter17(unittest.TestCase):
         self.assertFalse(set(refs) - known)
         atlas_targets = {
             "P3-08": "probability_volume_iii/08-*.tex",
-            "AM1-37": "mathematical_analysis_i/37-*.tex",
-            "AM1-40": "mathematical_analysis_i/40-*.tex",
-            "AM1-42": "mathematical_analysis_i/42-*.tex",
+            "RTPC-05": "extended_differentiation_integration/05-*.tex",
+            "RTPC-09": "extended_differentiation_integration/09-*.tex",
+            "RTPC-11": "extended_differentiation_integration/11-*.tex",
             "ME-08": "measure_theory/08-*.tex",
         }
         for code, label in re.findall(r"\\atlasref\{([^{}:]+)::([^{}]+)\}", src):

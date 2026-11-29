@@ -45,7 +45,7 @@ class Chapter15ARegressionTests(unittest.TestCase):
     def test_audit30_source_contracts(self):
         from pathlib import Path
         root = Path(__file__).resolve().parents[2]
-        source = (root / "chapters/pl/functional_analysis/15A-calkowanie-funkcji-w-przestrzeniach-lokalnie-wypuklych.tex").read_text(encoding="utf-8")
+        source = (root / "chapters/pl/extended_differentiation_integration/21-calkowanie-funkcji-w-przestrzeniach-lokalnie-wypuklych.tex").read_text(encoding="utf-8")
         for fragment in (
             "p(I-S(f,P))<\\varepsilon/2",
             "f(t,s+h)-f(t,s)=\\int_s^{s+h}\\partial_s f(t,u)\\,\\mathrm du",

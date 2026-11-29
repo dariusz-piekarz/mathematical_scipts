@@ -6,7 +6,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 DIR = ROOT / "chapters/pl/functional_analysis"
-SOURCE = DIR / "16-funkcjonaly-wypukle-i-podstawy-rachunku-wariacyjnego.tex"
+SOURCE = ROOT / "chapters/pl/function_space_geometry/04-funkcjonaly-wypukle-i-podstawy-rachunku-wariacyjnego.tex"
 
 class Chapter16(unittest.TestCase):
     def test_environment_balance(self):
@@ -28,6 +28,15 @@ class Chapter16(unittest.TestCase):
         context = "\n".join(p.read_text(encoding="utf-8") for p in DIR.glob("*.tex")
                             if int(p.name[:2]) <= 17)
         refs = re.findall(r"\\(?:ref|eqref|pageref)\{([^}]+)\}|\\hyperref\[([^\]]+)\]", source)
+        rtpc_paths = ['chapters/pl/extended_differentiation_integration/17-pochodne-gateaux-i-frecheta-w-przestrzeniach-banacha-i-hilberta.tex', 'chapters/pl/extended_differentiation_integration/18-pochodne-wyzszych-rzedow-i-lokalne-twierdzenia-analizy-nieliniowej.tex']
+        rtpc_labels = ('thm:chain14', 'ex:positive-hessian15')
+        rtpc_root = Path(__file__).resolve().parents[2]
+        rtpc_text = "\n".join((rtpc_root / p).read_text(encoding="utf-8") for p in rtpc_paths)
+        for imported in rtpc_labels:
+            definition = r"\label{" + imported + "}"
+            self.assertEqual(rtpc_text.count(definition), 1)
+            context += "\n" + definition
+        context += "\n" + source
         for a,b in refs:
             self.assertIn(r"\label{" + (a or b) + "}", context)
 
