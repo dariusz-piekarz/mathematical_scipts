@@ -1,0 +1,5 @@
+# RTPC — audyt kontrolny rozdziału 33
+
+Baza 99c8ac18eb294a3a1253ad006bd23a0122180fd6. Ponownie odczytano pełne źródło rozdziału i pierwszy raport. Sprawdzono pochodne Marchauda, oszacowania Lp, zgodność RL/GL/Caputo, transformatę Fouriera, potencjał Riesza, stałą ułamkowego laplasjanu, wartość główną, półgrupę cieplną, formę energii i realizację samosprzężoną. Rozwinięto 17 fragmentów dowodów: stałą interpolacyjną, składnik brzegowy, transformację przesunięcia, holomorficzność i wybór gałęzi, przejście do brzegu półpłaszczyzny, sprzężenie, ograniczoność potencjału, obie normalizacje gamma, całkowy wzór Taylora w Lp, PV, moment Gaussa, całkę Bochnera, symetryzację formy energii, gęstość dziedziny, test sprzężenia i równoważność norm wykresu. Nie wykryto błędnych twierdzeń.
+
+Kontrola statyczna: 15 etykiet zachowanych, 7 wystąpień zwykłych odsyłaczy rozwiązywalnych w sprawdzonych źródłach, brak duplikatów i błędów zagnieżdżenia. CI rozdziału 31 PASS, rozdziału 32 w toku podczas rozpoczęcia. CI nowego commitu i kontrola wizualna PDF niepotwierdzone. Nie zmieniano aktywnych skryptów i katalogu. Następny rozdział 34.
