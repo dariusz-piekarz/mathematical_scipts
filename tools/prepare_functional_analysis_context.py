@@ -25,6 +25,9 @@ def prepare(chapter):
     af30 = json.loads((ROOT / "catalog/operator_theory_af30_preflight.json").read_text(encoding="utf-8"))
     if af30["status"] in {"active_pending_validation", "active"}:
         ids.remove("30")
+    af31 = json.loads((ROOT / "catalog/operator_theory_af31_preflight.json").read_text(encoding="utf-8"))
+    if af31["status"] in {"active_pending_validation", "active"}:
+        ids.remove("31")
     actual = [Path(p).name.split("-", 1)[0] for p in inputs]
     assert actual == ids, (actual, ids)
     # The last three historical audits deliberately use the full book.
