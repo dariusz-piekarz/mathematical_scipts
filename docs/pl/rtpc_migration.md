@@ -78,3 +78,7 @@ Dodano test strukturalny tools/tests/test_rtpc_candidate.py oraz osobny workflow
 ## Iteracja 17 — pierwsza kompilacja i poprawki diagnostyki
 
 Run 46246978417: test statyczny PASS, kompilacja RTPC PASS i artefakt 15304531194, diagnostyka FAIL (powtórzone page.i oraz Overfull hbox 2.92207pt w nagłówku sekcji Pfeffera), kompilacja zależności FAIL na AMII, rozdz. 36, linia 186, TeX capacity exceeded main memory size=5000000 (PGFPlots). Sprawdzono wszystkich dziewięć importów: cztery pochodzą z AMI29/32, pięć z AF07/12/16. AMII nie jest potrzebna do pliku aux RTPC; wyłączono ją z kompilacji zależności i listy importów kandydata, bez zmieniania AMII ani ukrywania jej błędu. Wyłączono kotwicę strony tytułowej do jej wysłania i skrócono nagłówek sekcji. Ponowny wynik CI pozostaje do sprawdzenia. Błąd AMII wymaga osobnego naprawienia na właściwej gałęzi.
+
+## Iteracja 18 — rachunek ułamkowy: całki Lp, pochodne RL i Caputo
+
+CI 46247626735 dla f0a287a: pełny PASS. Rozbudowano rozdział całek RL o Lp, prawostronną całkę, wzór dualności i injektywność. Dodano rozdział pochodnych RL i Caputo z dziedzinami W^{m,1}, obiema odwrotnościami RL, jądrem i obrazem, wzorem Newtona–Leibniza Caputo, porównaniem dziedzin, kontrprzykładem lewej odwrotności Caputo bez zerowych śladów i wersjami prawostronnymi. Nowy materiał wymaga ponownego CI i audytu; dalej Grünwald–Letnikov, całkowanie przez części, równania i Riesz. Nie zmieniono źródeł aktywnych.
