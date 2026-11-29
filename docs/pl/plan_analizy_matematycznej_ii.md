@@ -19,7 +19,32 @@ Obowiązuje zamiast wcześniejszej kolejności części 5–6; pozostałe częś
 11. Związek z całkami pierwszego rodzaju: składowa styczna i normalna, miara Hausdorffa, zmiana orientacji, krotność; szczegółowe przykłady, masa drutu i praca siły (AM2-31/32/34).
 12. Ogólne twierdzenie Stokesa i Newtona–Leibniza, klasyczny Stokes, Gauss–Ostrogradski, twierdzenie i tożsamości Greena (AM2-35). Zachować teorię naroży i składania powierzchni.
 
-Zachować wszystkie dotychczasowe dowody, przykłady, etykiety, pliki ilustracji i odsyłacze; przed przeniesieniem etykiety między rozdziałami sprawdzić również kwalifikowane odsyłacze Atlasu. Aktualizować jednocześnie entrypoint, katalog i plan kolejności, a następnie audyty zmienionych źródeł (2+1), CI i wizualny PDF. Nie zaliczać wcześniejszych audytów na nowych blobach. Kwadratury, jeśli zostaną dodane, na końcu. Etap pierwszy: przestawiono istniejące sekcje AM2-35 i tożsamości Greena bez zmiany etykiet; audyty i CI pozostają otwarte. Pozostałe przeniesienia są jeszcze do wykonania.
+Zachować wszystkie dotychczasowe dowody, przykłady, etykiety, pliki ilustracji i odsyłacze; przed przeniesieniem etykiety między rozdziałami sprawdzić również kwalifikowane odsyłacze Atlasu. Aktualizować jednocześnie entrypoint, katalog i plan kolejności, a następnie audyt spójności reorganizacji, CI i wizualny PDF. Nie zaliczać wcześniejszych audytów na nowych blobach. Kwadratury, jeśli zostaną dodane, na końcu. Wykonano reorganizację źródeł i kolejności książki oraz katalogu. Dodano AM2-39 (Hausdorff) i AM2-40 (całki skierowane i zorientowane). Zgodnie z decyzją użytkownika z 30.11.2026 nie powtarzać audytów matematycznych przeniesionego materiału; przeprowadzić audyt spójności, kontrolę odsyłaczy i CI/PDF. Zachować historyczne wyniki audytów, nie nadawać nowego statusu matematycznego.
+
+
+### Aktualna kolejność części całkowej (po przeniesieniach)
+
+**Rachunek całkowy pełnowymiarowy w przestrzeni euklidesowej**
+
+- AM2-24: 24-calka-riemanna.tex
+- AM2-26: 26-calka-lebesguea-w-rn.tex
+- AM2-30: 30-calki-wielokrotne-i-zamiana-zmiennych.tex
+- AM2-27: 27-calki-na-zbiorach-nieograniczonych-i-z-osobliwosciami.tex
+- AM2-28: 28-calki-zalezne-od-parametrow.tex
+- AM2-32: 32-zastosowania-geometryczne-i-fizyczne-calek.tex
+
+**Miara Hausdorffa i całki pierwszego rodzaju**
+
+- AM2-39: 39-miara-hausdorffa-i-calkowanie.tex
+- AM2-29: 29-krzywe-dlugosc-i-prostowalnosc.tex
+- AM2-31: 31-calki-krzywoliniowe.tex
+- AM2-33: 33-calki-powierzchniowe-i-miara-hausdorffa.tex
+
+**Formy różniczkowe i całki zorientowane**
+
+- AM2-34: 34-formy-rozniczkowe-i-calkowanie-form.tex
+- AM2-40: 40-calki-skierowane-i-zorientowane.tex
+- AM2-35: 35-twierdzenie-stokesa-i-twierdzenia-calkowe.tex
 
 ## Dotychczasowa struktura AM II (przed reorganizacją części całkowej)
 
