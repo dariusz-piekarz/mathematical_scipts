@@ -2080,3 +2080,9 @@ Odczytany `atlas_validation_status.json`: `candidate_sha=02190e107a6305bc7b73334
 ### 2026-11-29 — odbiór techniczny L1.5.8a po poprawce integralności segmentów
 
 - Kandydat 58416be7befd8abe9e7216a20dbdac23deeb43dd: CI #46250579955 completed/success, 3/3 rund po 1216 testów (11 sklasyfikowanych pominięć), 0 problemów, aplikacja, Linux/Windows, przypięty Lean/Mathlib i sceptyczne regresje PASS. Agregacja: status stabilizing, independent review pending, certificate=false. Kolejny etap techniczny może być rozwijany po tym odbiorze; nie nadano stable i nie uruchomiono modelu.
+
+### 2026-11-29 — L1.5.8b, faza B: odbiór regresji binarki i przypięta stabilizacja
+
+- Fast #46254479549 PASS na 7f48da31f7480df745b549a648c69c91d2e98bd8: 11/11 metod RuntimeBinaryTests na Linux i Windows; Linux 308 testów/7 skip, Windows 193/19 skip; natywna kontrola trybu deskryptora tylko na POSIX. Standalone app cancelled. Kandydat d2116341747f18546989bb4e896b17afac18763f ma niezmienione pliki aplikacji i #46254699226 PASS: 1220 testów w tym 11 sklasyfikowanych pominięć, 0 unreviewed, Chromium 635 rozdziałów, 23 dziedziny, 0 JS errors.
+- Przypięte 2+1 na d2116341 zlecono w 9494dbd5ef07afda1b90062359aeea6c496a2da4, #46256523751 in_progress. Licznik 0/3 do potwierdzenia, review pending, certificate=false. Bez uruchomienia binarki/modelu, zmian main i harmonogramu.
+- CI logiki: 2bd632209e94285459eedfc4e54ce3eb0b06599e synchronizuje 806→811 odsyłaczy MMT-18/21; #46256555927 nadal failure, wymaga diagnostyki. Następny krok: rozliczenie 2+1 i usunięcie defektów CI przed kolejnym fragmentem runtime.
