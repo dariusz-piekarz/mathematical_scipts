@@ -1,7 +1,9 @@
 """L1.5.8b profile tests; no local service or model is required."""
 import hashlib
 import json
+import os
 import unittest
+from unittest.mock import patch
 from backend import lean_local_runtime as runtime
 
 
@@ -118,3 +120,50 @@ class LocalRuntimeProfileTests(unittest.TestCase):
         self.assert_no_authority(r)
         self.assertEqual(runtime.validate_profile(exact + b" ")["error"],
                          "invalid_profile_bytes")
+
+
+    def test_fixed_linux_launch_plan_does_not_inherit_environment(self):
+        with patch.dict(os.environ, {"HTTP_PROXY": "http://example.invalid",
+                                     "OLLAMA_HOST": "0.0.0.0",
+                                     "LD_PRELOAD": "/untrusted.so",
+                                     "OLLAMA_MODELS": "/wrong",
+                                     "HOME": "/user"}, clear=True):
+            result = runtime.build_ollama_launch_plan(
+                encode(fixture()), executable="/opt/atlas/ollama",
+                models="/srv/atlas/models", private_home="/run/atlas/private")
+        self.assertEqual(result["status"], "launch_plan_prepared")
+        self.assert_no_authority(result)
+        plan = result["launch_plan"]
+        self.assertEqual(plan["argv"], ["/opt/atlas/ollama", "serve"])
+        self.assertEqual(plan["cwd"], "/run/atlas/private")
+        self.assertFalse(plan["shell"])
+        self.assertTrue(plan["close_fds"])
+        self.assertEqual(plan["env"]["OLLAMA_HOST"], "127.0.0.1:11434")
+        self.assertEqual(plan["env"]["OLLAMA_MODELS"], "/srv/atlas/models")
+        self.assertEqual(plan["env"]["OLLAMA_NO_CLOUD"], "1")
+        self.assertEqual(plan["env"]["HOME"], "/run/atlas/private")
+        self.assertFalse({"HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "LD_PRELOAD",
+                          "LD_LIBRARY_PATH", "PATH"} & plan["env"].keys())
+        self.assertEqual(plan["resource_request"], {"ram_mib": 8192,
+                         "cpu_equivalents": 4, "timeout_seconds": 120})
+
+    def test_launch_plan_rejects_bad_paths_and_overlaps(self):
+        defaults = {"executable": "/opt/atlas/ollama", "models": "/srv/models",
+                    "private_home": "/run/atlas/private"}
+        for path in ("relative", "/", "//server/ollama", "/x/../y", "/x//y",
+                     "/x/./y", "/x\x00y", "/x\ny", "/x/", True):
+            with self.subTest(path=path):
+                result = runtime.build_ollama_launch_plan(
+                    encode(fixture()), **{**defaults, "executable": path})
+                self.assertEqual(result["error"], "invalid_launch_path")
+                self.assertIsNone(result["launch_plan"])
+                self.assert_no_authority(result)
+        for override in ({"models": "/run/atlas/private/models"},
+                         {"executable": "/srv/models/ollama"},
+                         {"private_home": "/opt/atlas"}):
+            result = runtime.build_ollama_launch_plan(
+                encode(fixture()), **{**defaults, **override})
+            self.assertEqual(result["error"], "overlapping_launch_paths")
+            self.assert_no_authority(result)
+        self.assertEqual(runtime.build_ollama_launch_plan(b"{}", **defaults)["error"],
+                         "profile_invalid")

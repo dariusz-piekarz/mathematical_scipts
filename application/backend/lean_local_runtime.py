@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from pathlib import PurePosixPath
 
 VERSION = "0.1.0"
 MAX_PROFILE_BYTES = 4096
@@ -97,3 +98,61 @@ def validate_profile(raw: bytes | None) -> dict:
     return {**base, "status": "profile_validated",
             "profile": profile, "profile_sha256": hashlib.sha256(raw).hexdigest(),
             "error": "runtime_attestation_required"}
+
+
+def build_ollama_launch_plan(raw: bytes | None, *, executable: str,
+                             models: str, private_home: str) -> dict:
+    """Pure Linux launch declaration for an already trusted supervisor.
+
+    The caller must establish real filesystem identity, private directories,
+    binary/library integrity, resource controls and OS isolation separately.
+    These environment hints target current Ollama, not arbitrary releases.
+    Never launch a process here; no inherited environment or shell arguments.
+    """
+    checked = validate_profile(raw)
+    base = {**checked, "status": "blocked", "profile": None,
+            "launch_plan": None, "launch_plan_prepared": False}
+
+    def reject(error):
+        return {**base, "error": error}
+
+    if checked["status"] != "profile_validated":
+        return reject("profile_invalid")
+    for value in (executable, models, private_home):
+        if (type(value) is not str or not 1 <= len(value) <= 4096
+                or not value.startswith("/") or value.startswith("//")
+                or any(ord(char) < 32 or ord(char) == 127 for char in value)
+                or ".." in PurePosixPath(value).parts
+                or str(PurePosixPath(value)) != value or value == "/"):
+            return reject("invalid_launch_path")
+    exe, store, home = map(PurePosixPath, (executable, models, private_home))
+    if (store.is_relative_to(home) or home.is_relative_to(store)
+            or exe.is_relative_to(store) or exe.is_relative_to(home)
+            or store.is_relative_to(exe) or home.is_relative_to(exe)):
+        return reject("overlapping_launch_paths")
+    limits = checked["profile"]["limits"]
+    plan = {
+        "argv": [executable, "serve"],
+        "cwd": private_home,
+        "env": {
+            "HOME": private_home,
+            "TMPDIR": private_home,
+            "LANG": "C",
+            "LC_ALL": "C",
+            "OLLAMA_HOST": "127.0.0.1:11434",
+            "OLLAMA_MODELS": models,
+            "OLLAMA_NO_CLOUD": "1",
+            "OLLAMA_NOPRUNE": "1",
+            "OLLAMA_NUM_PARALLEL": "1",
+            "OLLAMA_MAX_LOADED_MODELS": "1",
+            "OLLAMA_KEEP_ALIVE": "0",
+            "OLLAMA_DEBUG_LOG_REQUESTS": "0",
+        },
+        "resource_request": {"ram_mib": limits["ram_mib"],
+                             "cpu_equivalents": limits["cpu_threads"],
+                             "timeout_seconds": limits["timeout_seconds"]},
+        "shell": False,
+        "close_fds": True,
+    }
+    return {**base, "status": "launch_plan_prepared", "launch_plan": plan,
+            "launch_plan_prepared": True, "error": "runtime_attestation_required"}
