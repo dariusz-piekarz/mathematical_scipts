@@ -296,6 +296,50 @@ class NonclassicalLogicTests(unittest.TestCase):
         self.assertIn((1, 2), quotient)
         self.assertNotIn((0, 2), quotient)
 
+    def test_paraconsistent_classical_recovery(self):
+        from itertools import product
+
+        fde = tuple(product((0, 1), repeat=2))
+        lp = tuple(v for v in fde if v != (0, 0))
+
+        def neg(v):
+            return v[::-1]
+
+        def consistent(v):
+            return v != (1, 1)
+
+        for values in (fde, lp):
+            for p, q in product(values, repeat=2):
+                implication_designated = not p[0] or bool(q[0])
+                self.assertEqual(implication_designated,
+                                 not (p[0] and not q[0]))
+                if p[0] and implication_designated:
+                    self.assertEqual(q[0], 1)
+                if consistent(p) and (values == lp or any(p)):
+                    self.assertIn(p, ((1, 0), (0, 1)))
+                    self.assertFalse(p[0] and neg(p)[0])
+            self.assertIn((1, 1), values)
+            self.assertIn((0, 1), values)
+            self.assertTrue(consistent((0, 1)))
+            self.assertFalse(consistent((1, 1)))
+
+    def test_relational_residuation(self):
+        from itertools import product
+
+        points = (0, 1)
+        triples = list(product(points, repeat=3))
+        subsets = [set(), {0}, {1}, {0, 1}]
+        for mask in range(1 << len(triples)):
+            relation = {t for i, t in enumerate(triples) if mask & (1 << i)}
+            for x, y, z in product(subsets, repeat=3):
+                fusion = {c for a, b, c in relation if a in x and b in y}
+                right = {a for a in points
+                         if all(c in z for u, b, c in relation if u == a and b in y)}
+                left = {b for b in points
+                        if all(c in z for a, v, c in relation if a in x and v == b)}
+                self.assertEqual(fusion <= z, x <= right)
+                self.assertEqual(fusion <= z, y <= left)
+
     def test_peres_mermin_square(self):
         identity = ((1, 0), (0, 1))
         x = ((0, 1), (1, 0))
