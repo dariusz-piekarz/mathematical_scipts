@@ -309,20 +309,20 @@ Lean jest systemem opartym na teorii typów zależnych. Poniższe przykłady zap
 
 \begin{przyklad}[Dowody jako termy]
 Przemienność koniunkcji i składanie implikacji można zapisać bez taktyk:
-\begin{verbatim}
+\begin{lstlisting}[style=lean]
 example (A B : Prop) : And A B -> And B A :=
   fun h => And.intro h.right h.left
 
 example (A B C : Prop) :
     (B -> C) -> (A -> B) -> A -> C :=
   fun f g a => f (g a)
-\end{verbatim}
+\end{lstlisting}
 Pierwszy term tworzy nowy dowód koniunkcji z dwóch projekcji w odwrotnej kolejności. Drugi odpowiada dokładnie kombinatorowi składania z Przykładu~\ref{ex:mmt-stlc-combinators}.
 \end{przyklad}
 
 \begin{przyklad}[Dane i redukcja]
 Produkty i sumy typów danych realizują operacje obliczeniowe:
-\begin{verbatim}
+\begin{lstlisting}[style=lean]
 def mmtSwap {A B : Type} : Prod A B -> Prod B A :=
   fun p => (p.2, p.1)
 
@@ -335,13 +335,12 @@ def mmtTag (s : Sum Nat Bool) : Nat :=
 
 example : mmtTag (Sum.inl 7) = 7 := rfl
 example : mmtTag (Sum.inr true) = 0 := rfl
-\end{verbatim}
+\end{lstlisting}
 Pierwsza funkcja zamienia składowe pary. Druga rozpoznaje znacznik sumy i w odpowiedniej gałęzi zwraca liczbę. Dowody przez \texttt{rfl} wykorzystują równość definicyjną: obie strony równania redukują się do tego samego wyniku.
 \end{przyklad}
 
 \begin{przyklad}[Kwantyfikacja i zależny świadek]
-\begingroup\footnotesize
-\begin{verbatim}
+\begin{lstlisting}[style=lean]
 example {D : Type}
     {P Q : D -> Prop}
     (f : forall x, P x -> Q x) :
@@ -356,8 +355,7 @@ def mmtWitness {D : Type} {B : D -> Type}
 example {D : Type} {B : D -> Type}
     (x : D) (b : B x) :
     (mmtWitness x b).1 = x := rfl
-\end{verbatim}
-\endgroup
+\end{lstlisting}
 W pierwszym przykładzie eliminujemy dowód egzystencjalny do innego zdania egzystencjalnego. W drugim budujemy parę zależną typu \texttt{Sigma B}; pierwsza projekcja daje element $D$, a druga ma typ zależny od tej wartości.
 \end{przyklad}
 
