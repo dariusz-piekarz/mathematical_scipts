@@ -2,11 +2,19 @@ import unittest
 from pathlib import Path
 from fractions import Fraction
 
-SOURCE = Path(__file__).resolve().parents[2] / "chapters/pl/functional_analysis/15B-calki-bochnera-pettisa-dunforda-i-gelfanda-oraz-miary-wektorowe.tex"
+ROOT = Path(__file__).resolve().parents[2]
+RTPC_PATHS = {'RTPC-17': 'chapters/pl/extended_differentiation_integration/17-pochodne-gateaux-i-frecheta-w-przestrzeniach-banacha-i-hilberta.tex', 'RTPC-18': 'chapters/pl/extended_differentiation_integration/18-pochodne-wyzszych-rzedow-i-lokalne-twierdzenia-analizy-nieliniowej.tex', 'RTPC-21': 'chapters/pl/extended_differentiation_integration/21-calkowanie-funkcji-w-przestrzeniach-lokalnie-wypuklych.tex', 'RTPC-22': 'chapters/pl/extended_differentiation_integration/22-calki-bochnera-pettisa-dunforda-i-gelfanda-oraz-miary-wektorowe.tex', 'RTPC-23': 'chapters/pl/extended_differentiation_integration/23-birkhoff.tex', 'RTPC-24': 'chapters/pl/extended_differentiation_integration/24-dunford.tex', 'RTPC-25': 'chapters/pl/extended_differentiation_integration/25-pettis.tex', 'RTPC-26': 'chapters/pl/extended_differentiation_integration/26-gelfand.tex', 'RTPC-27': 'chapters/pl/extended_differentiation_integration/27-miary-i-porownanie-calek.tex', 'RTPC-28': 'chapters/pl/extended_differentiation_integration/28-rozniczkowanie-calek-wektorowych.tex'}
+
+def read_module(module):
+    return (ROOT / RTPC_PATHS[module]).read_text(encoding="utf-8")
+
+def read_vector_integrals():
+    return "\n".join(read_module(f"RTPC-{i}") for i in range(22, 29))
+
 
 class TestChapter15B(unittest.TestCase):
     def test_latex_relations(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for relation in (r"u_n\to f", r"s_n\to f", r"f(s)\ne0"):
             self.assertIn(relation, source)
         self.assertNotIn("u_n\t" + "o f", source)
@@ -17,7 +25,7 @@ class TestChapter15B(unittest.TestCase):
         for n in range(1, 20):
             tail = sum((Fraction(1, 2**k) for k in range(n, 40)), Fraction(0))
             self.assertLess(tail, Fraction(1, 2**(n-1)))
-        self.assertIn("Borela--Cantellego daje", SOURCE.read_text(encoding="utf-8"))
+        self.assertIn("Z lematu Borela--Cantellego", read_vector_integrals())
 
 
     def test_fubini_rectangular_vector_integral(self):
@@ -90,14 +98,14 @@ class TestChapter15B(unittest.TestCase):
             self.assertEqual(value, integral_norm)
 
     def test_variation_lemma_and_fubini_cross_sections_present(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         self.assertIn(r"\label{prop:variation-measure15b}", source)
         self.assertIn("przekroje\n$N$ mają miarę zero", source)
         self.assertIn(r"\int_S\sum_{n=1}^\infty", source)
 
 
     def test_dunford_and_gelfand_theorems_are_self_contained(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for label, symbols in (
             ("thm:dunford-closedgraph15b", ("$f:S", "$x'\circ f", "$D_A(x')", r"\in X''")),
             ("thm:gelfand-exists15b", ("$f:S", "$g_A(y)", "$Y'$", r"\sigma(Y',Y)")),
@@ -116,7 +124,7 @@ class TestChapter15B(unittest.TestCase):
 
     def test_audit06_proof_details(self):
         # Source contracts, not a formal proof of the general theorems.
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for fragment in (
             r"Jeżeli $Y=\{0\}$",
             "więc jest silnie mierzalna",
@@ -130,7 +138,7 @@ class TestChapter15B(unittest.TestCase):
 
 
     def test_audit07_representative_and_counterexamples(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for fragment in (
             "\\bigcap_{k\\ge1}\\bigcup_{M\\ge1}\\bigcap_{i,j\\ge M}",
             "Jeżeli $X\\ne\\{0\\}$",
@@ -144,7 +152,7 @@ class TestChapter15B(unittest.TestCase):
 
 
     def test_audit08_explicit_hypotheses(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for label in (
             "thm:pettis-meas15b", "thm:bochner-criterion15b",
             "thm:bochner-dct15b", "thm:bochner-fubini15b",
@@ -159,7 +167,7 @@ class TestChapter15B(unittest.TestCase):
 
 
     def test_audit09_definitions_and_construction(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for label in (
             "def:measurability15b", "def:bochner15b", "def:dunford-pettis15b",
             "def:gelfand15b", "def:vector-measure15b", "def:rnp15b",
@@ -181,7 +189,7 @@ class TestChapter15B(unittest.TestCase):
 
 
     def test_integral_definitions_have_separate_environments(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for title, label in (
             ("Mierzalność silna", "def:measurability15b"),
             ("Mierzalność słaba", "def:weak-measurable15b"),
@@ -207,18 +215,17 @@ class TestChapter15B(unittest.TestCase):
             self.assertEqual(source.count(r"\label{" + label + "}"), 1)
 
     def test_vector_integral_order_and_independent_birkhoff_construction(self):
-        source = SOURCE.read_text(encoding="utf-8")
-        headings = [
-            r"\subsection{Mierzalność funkcji wektorowych}",
-            r"\subsection{Całka Bochnera}",
-            r"\subsection{Całka Birkhoffa}",
-            r"\subsection{Całka Dunforda}",
-            r"\subsection{Całka Pettisa}",
-            r"\subsection{Całka Gelfanda}",
-        ]
-        positions = [source.index(heading) for heading in headings]
+        source = read_vector_integrals()
+        ordered_definitions = (
+            "def:measurability15b", "def:bochner15b", "def:birkhoff15b",
+            "def:dunford15b", "def:pettis15b", "def:weakstar-measurable15b",
+        )
+        positions = [source.index(r"\label{" + label + "}") for label in ordered_definitions]
         self.assertEqual(positions, sorted(positions))
-        core = source[positions[2]:positions[3]]
+        for module, label in zip(("RTPC-22", "RTPC-22", "RTPC-23", "RTPC-24", "RTPC-25", "RTPC-26"),
+                                 ordered_definitions):
+            self.assertIn(r"\label{" + label + "}", read_module(module))
+        core = read_module("RTPC-23")
         for label in (
             "def:birkhoff15b", "thm:bochner-implies-birkhoff15b",
             "thm:birkhoff-limit15b", "cor:birkhoff-dct15b",
@@ -228,7 +235,7 @@ class TestChapter15B(unittest.TestCase):
         self.assertNotIn(r"\ref{def:pettis15b}", core)
 
     def test_vector_integral_extensions_and_sobolev_structure(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for label in (
             "def:weakstar-measurable15b",
             "thm:gelfand-integration-operator15b",
@@ -254,7 +261,7 @@ class TestChapter15B(unittest.TestCase):
                         source.index(r"\label{thm:bochner-sobolev-banach-traces15b}"))
 
     def test_audit10_completion_and_total_integral(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for fragment in (
             "$D_{S_*}=0\\in J_{c_0}(c_0)$",
             "$D_A=(1/2,1/2,\\ldots)\\notin J_{c_0}(c_0)$",
@@ -268,7 +275,7 @@ class TestChapter15B(unittest.TestCase):
 
 
     def test_strongly_measurable_pettis_not_bochner(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         start = source.index(r"\label{ex:pettis-strong-not-bochner15b}")
         end = source.index(r"\end{przyklad}", start)
         example = source[start:end]
@@ -301,7 +308,7 @@ class TestChapter15B(unittest.TestCase):
 
 
     def test_pettis_vector_measure_infinite_variation(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for fragment in (
             "\\label{ex:pettis-infinite-variation15b}",
             "\\hyperref[ex:pettis-strong-not-bochner15b]",
@@ -336,8 +343,14 @@ class TestChapter15B(unittest.TestCase):
                                  Fraction(1, 2**k))
 
 
+    def test_scalar_set_norm_constants(self):
+        source = read_module("RTPC-27")
+        self.assertIn(r"$C_\R=2$ i $C_\C=4$", source)
+        self.assertIn(r"\le 2d_f(E)", source)
+        self.assertIn(r"przez $4d_f(E)$", source)
+
     def test_extended_vector_integral_properties(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for fragment in (
             "\\label{thm:vector-integral-multipliers15b}",
             "D_A(Tf)=T''D_A(f)",
@@ -347,7 +360,7 @@ class TestChapter15B(unittest.TestCase):
             "\\|\\sum_{n\\in H}u_n\\|\\le2\\varepsilon/3",
             "\\label{thm:pettis-vector-measure15b}",
             "\\|m_f\\|_{\\mathrm{sv}}(A)=q_f(A)",
-            "q_f(A)\\le4p(A)",
+            "q_f(E)\\le C_\\K d_f(E)",
             "\\mu(A_n\\triangle A)\\to0",
             "G_A(h)=J_Y' D_A(h)",
             "\\Phi(e_n)=0",
@@ -375,7 +388,7 @@ class TestChapter15B(unittest.TestCase):
 
 
     def test_vector_integral_convergence_distinctions(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for fragment in (
             "\\label{thm:vector-integral-convergence15b}",
             "q_{f_n-f}(S)\\to0",
@@ -394,7 +407,7 @@ class TestChapter15B(unittest.TestCase):
 
 
     def test_weak_fubini_section_conditions(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for fragment in (
             "\\label{thm:gelfand-fubini15b}",
             "\\label{thm:dunford-fubini15b}",
@@ -405,7 +418,7 @@ class TestChapter15B(unittest.TestCase):
             "D_C(F_B)=D_{C\\times B}(f)",
             "f(s,t)=k(t)e_s",
             "C_a\\times T",
-            "\\int_T k\\,\\mathrm d\\lambda=\\infty",
+            "\\int_T k\\,\\mathrm d\\lambda(t)=\\infty",
         ):
             self.assertIn(fragment, source)
         # Finite atomic scalarization: both iterated sums agree.
@@ -428,7 +441,7 @@ class TestChapter15B(unittest.TestCase):
 
 
     def test_audit18_common_exception_and_norm_measurability(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for fragment in (
             "\\|h(s,t)\\|=\\sup_k|h(s,t)(y_k)|",
             "\\|y_{k_j}-y/\\|y\\|\\|<1/j",
@@ -441,7 +454,7 @@ class TestChapter15B(unittest.TestCase):
 
 
     def test_vitali_weak_and_uniform_conditions(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for fragment in (
             "\\label{def:uniform-integrability15b}",
             "\\label{lem:scalar-vitali15b}",
@@ -469,24 +482,24 @@ class TestChapter15B(unittest.TestCase):
 
     def test_derivative_integration_expansion_contracts(self):
         for name, fragments in (
-            ("14-pochodne-gateaux-i-frecheta-w-przestrzeniach-banacha-i-hilberta.tex", (
+            ("RTPC-17", (
                 "\\label{def:weak-curve-derivative14}",
                 "\\label{thm:scalar-curve-derivative14}",
                 "\\label{ex:scalar-not-weak-derivative14}",
                 "\\label{def:bastiani14}",
             )),
-            ("15-pochodne-wyzszych-rzedow-i-lokalne-twierdzenia-analizy-nieliniowej.tex", (
+            ("RTPC-18", (
                 "\\label{thm:inverse-derivatives15}",
                 "\\label{thm:exp-derivatives15}",
                 "\\label{ex:noncommuting-exp15}",
                 "(m+k_0+\\cdots+k_m)!",
             )),
-            ("15A-calkowanie-funkcji-w-przestrzeniach-lokalnie-wypuklych.tex", (
+            ("RTPC-21", (
                 "\\label{thm:leibniz-moving15a}",
                 "\\label{thm:higher-parametric15a}",
                 "f(b(s),s)b'(s)-f(a(s),s)a'(s)",
             )),
-            ("15B-calki-bochnera-pettisa-dunforda-i-gelfanda-oraz-miary-wektorowe.tex", (
+            ("RTPC-22–28", (
                 "\\label{thm:bochner-lebesgue-differentiation15b}",
                 "\\label{thm:ac-curve-representation15b}",
                 "\\label{thm:rnp-lipschitz15b}",
@@ -501,7 +514,7 @@ class TestChapter15B(unittest.TestCase):
                 "2^{1-n}L",
             )),
         ):
-            source = (SOURCE.parent / name).read_text(encoding="utf-8")
+            source = read_vector_integrals() if name == "RTPC-22–28" else read_module(name)
             for fragment in fragments:
                 self.assertIn(fragment, source)
 
@@ -537,7 +550,7 @@ class TestChapter15B(unittest.TestCase):
 
 
     def test_chapter14_audit21_proof_details(self):
-        source = (SOURCE.parent / "14-pochodne-gateaux-i-frecheta-w-przestrzeniach-banacha-i-hilberta.tex").read_text(encoding="utf-8")
+        source = read_module("RTPC-17")
         for fragment in (
             "2(b-a)\\omega(\\delta)",
             "x_n=(2\\pi n)^{-1/2}",
@@ -555,7 +568,7 @@ class TestChapter15B(unittest.TestCase):
 
 
     def test_audit34_measurability_and_completeness_contracts(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for fragment in (
             "B_{n,j}=C_{n,j}\\setminus\\bigcup_{i<j}C_{n,i}",
             "\\mu(E_n)<2^{-n}",
@@ -592,7 +605,7 @@ class TestChapter15B(unittest.TestCase):
 
 
     def test_audit35_dunford_pettis_contracts(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for fragment in (
             "\\int_S|x_{n_k}'(f(s))-h(s)|\\,\\mathrm d\\mu(s)\\le 2^{-k}",
             "D_A(a)=\\sum_{n\\in A}a_n",
@@ -623,7 +636,7 @@ class TestChapter15B(unittest.TestCase):
 
 
     def test_audit36_gelfand_variation_contracts(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for fragment in (
             "\\|g_A\\|\\le\\|Q\\|",
             "\\sum_n|g_{A_n}(y)|\\le\\int_A",
@@ -665,7 +678,7 @@ class TestChapter15B(unittest.TestCase):
 
 
     def test_audit37_semivariation_contracts(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for fragment in (
             "\\varphi_n=\\chi_{A_n}-\\chi_A",
             "\\le q_f(A_n\\triangle A)\\longrightarrow0",
@@ -696,7 +709,7 @@ class TestChapter15B(unittest.TestCase):
 
 
     def test_audit38_vitali_independent_controls(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for fragment in (
             "M_h(A)<\\varepsilon/4",
             "\\eta_h\\mu(S)<\\varepsilon/2",
@@ -728,7 +741,7 @@ class TestChapter15B(unittest.TestCase):
 
 
     def test_audit39_weak_fubini_and_completion_contracts(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for fragment in (
             "S\\setminus(N_S\\cup N_y)",
             "\\mu(N_S)=\\nu(N_T)=0",
@@ -762,7 +775,7 @@ class TestChapter15B(unittest.TestCase):
 
 
     def test_audit40_rnp_and_weak_derivative_contracts(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for fragment in (
             "\\|\\gamma(t)-\\gamma(s)\\|<\\varepsilon",
             "\\{t:\\|q_i(t)-q_j(t)\\|\\le1/k\\}",
@@ -804,7 +817,7 @@ class TestChapter15B(unittest.TestCase):
 
 
     def test_audit41_parameter_sobolev_contracts(self):
-        source = SOURCE.read_text(encoding="utf-8")
+        source = read_vector_integrals()
         for fragment in (
             "$R_\\tau\\le g$ prawie wszędzie",
             "$|D_A(z_\\tau)(x')|\\le\\int_A R_\\tau\\,\\mathrm d\\mu$",
@@ -854,15 +867,15 @@ class TestChapter15B(unittest.TestCase):
                                      sum(l*sum(map(abs,s)) for l,s in zip(lengths,slopes)))
 
     def test_birkhoff_measure_theory_cross_references(self):
-        source = SOURCE.read_text(encoding="utf-8")
-        measure_source = (SOURCE.parent.parent / "measure_theory" /
+        source = read_vector_integrals()
+        measure_source = (ROOT / "chapters/pl/measure_theory" /
                           "30-miary-wektorowe-calka-bochnera-i-wlasnosc-radona-nikodyma.tex")
         measure = measure_source.read_text(encoding="utf-8")
         for label in ("sec:birkhoff-30", "thm:birkhoff-measure-30",
                       "thm:birkhoff-seminorm-30"):
             self.assertIn(r"\atlasref{ME-30::" + label + "}", source)
             self.assertEqual(measure.count(r"\label{" + label + "}"), 1)
-        self.assertIn(r"\atlasref{FA-15B::sec:birkhoff15b}", measure)
+        self.assertIn(r"\atlasref{RTPC-23::sec:birkhoff15b}", measure)
         self.assertIn(r"\label{sec:birkhoff15b}", source)
 
 if __name__ == "__main__":

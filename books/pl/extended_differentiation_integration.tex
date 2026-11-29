@@ -1,0 +1,166 @@
+\documentclass[11pt,a4paper,oneside,openany]{book}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{array,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{xr-hyper}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black]{hyperref}
+% Odsyłacze Atlasu: samodzielny PDF zachowuje opis, a źródło identyfikator.
+\providecommand{\atlasref}[2]{#2}
+\theoremstyle{plain}
+\newtheorem{twierdzenie}{Twierdzenie}[section]
+\newtheorem{lemat}[twierdzenie]{Lemat}
+\newtheorem{stwierdzenie}[twierdzenie]{Stwierdzenie}
+\newtheorem{fakt}[twierdzenie]{Fakt}
+\newtheorem{wniosek}[twierdzenie]{Wniosek}
+\theoremstyle{definition}
+\newtheorem{definicja}[twierdzenie]{Definicja}
+\newtheorem{przyklad}[twierdzenie]{Przykład}
+\theoremstyle{remark}
+\newtheorem{uwaga}[twierdzenie]{Uwaga}
+\renewcommand{\proofname}{Dowód}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathbb K}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dd}{\mathrm d}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Rozszerzona teoria pochodnej i całki}
+\fancyhead[R]{\small\ifnum\value{chapter}>0 Rozdział \thechapter\else Spis treści\fi}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% BEGIN GLOBAL CODE LISTINGS (generated from latex/pl/code-listings.tex)
+\usepackage{xcolor}
+\usepackage{listings}
+\definecolor{codebg}{RGB}{248,249,251}
+\definecolor{codeborder}{RGB}{180,191,203}
+\definecolor{codecomment}{RGB}{61,113,79}
+\definecolor{codekeyword}{RGB}{41,78,132}
+\lstdefinelanguage{Julia}{
+  morekeywords={abstract,baremodule,begin,break,catch,const,continue,do,else,elseif,
+    end,export,false,finally,for,function,global,if,import,in,isa,let,local,macro,
+    module,mutable,primitive,quote,return,struct,true,try,type,using,where,while,
+    missing,nothing,println,print},
+  sensitive=true,morecomment=[l]{\#},morecomment=[n]{\#=}{=\#},
+  morestring=[b]",
+}
+\lstdefinestyle{skrypt}{
+  backgroundcolor=\color{codebg},frame=single,rulecolor=\color{codeborder},
+  framesep=5pt,frameround=tttt,framerule=.5pt,
+  basicstyle=\ttfamily\footnotesize,keywordstyle=\color{codekeyword}\bfseries,
+  commentstyle=\color{codecomment}\itshape,stringstyle=\color{purple!65!black},
+  numbers=left,numberstyle=\tiny\color{gray!75!black},numbersep=8pt,
+  stepnumber=1,breaklines=true,breakatwhitespace=false,
+  columns=fullflexible,keepspaces=true,showstringspaces=false,tabsize=4,
+  linewidth=.90\linewidth,captionpos=b,aboveskip=11pt,belowskip=12pt,
+  xleftmargin=12pt,xrightmargin=2pt,
+}
+\lstdefinestyle{pythonpde}{style=skrypt,language=Python}
+\lstdefinestyle{python}{style=skrypt,language=Python}
+\lstdefinestyle{julia}{style=skrypt,language=Julia}
+\lstset{style=skrypt}
+\renewcommand{\lstlistingname}{Kod}
+\renewcommand{\lstlistlistingname}{Spis kodów}
+% END GLOBAL CODE LISTINGS
+
+\providecommand{\cl}[1]{\overline{#1}}
+\providecommand{\TVS}{\mathrm{TVS}}
+\providecommand{\lin}{\operatorname{lin}}
+\providecommand{\supp}{\operatorname{supp}}
+\externaldocument[rtpcAM-]{mathematical_analysis_i}
+\externaldocument[rtpcAF-]{functional_analysis}
+\externaldocument[rtpcME-]{measure_theory}
+\makeatletter
+\newcommand{\rtpcimport}[1]{%
+  \@for\rtpcprefix:=rtpcAM-,rtpcAF-,rtpcME-\do{%
+    \@ifundefined{r@#1}{\@ifundefined{r@\rtpcprefix#1}{}{%
+      \expandafter\let\expandafter\rtpcref\csname r@\rtpcprefix#1\endcsname
+      \expandafter\let\csname r@#1\endcsname\rtpcref}}{}}}
+\makeatother
+\rtpcimport{cor:point-closed-convex}
+\rtpcimport{lem:realification}
+\rtpcimport{ma1:thm:riemann-additivity}
+\rtpcimport{ma1:thm:riemann-algebra}
+\rtpcimport{ma1:thm:riemann-darboux-equivalence}
+\rtpcimport{ma1:thm:riemann-uniform-limit}
+\rtpcimport{thm:dual-sequences12}
+\rtpcimport{thm:lp-banach12}
+\begin{document}
+\frontmatter
+\title{Rozszerzona teoria pochodnej i całki}
+\author{}
+\date{Wersja migracyjna -- po obu audytach merytorycznych}
+\hypersetup{pageanchor=false}
+\maketitle
+\clearpage
+\hypersetup{pageanchor=true}
+\tableofcontents
+\chapter*{Zakres i zależności}
+Skrypt łączy uogólnione całki skalarne, rachunek różniczkowy w przestrzeniach
+funkcyjnych i całki wektorowe. Zakładamy znajomość klasycznej analizy
+matematycznej, teorii miary i podstaw analizy funkcjonalnej.
+Rozdziały migracyjne zachowują historyczne etykiety. Oba audyty
+merytoryczne wszystkich 34 rozdziałów zostały zakończone. Końcowa
+stabilizacja, kontrola spójności i uzgodnienie struktury migracji
+poprzedzają włączenie skryptu do katalogu.
+\mainmatter
+\part{Uogólnione pochodne}
+\input{../../chapters/pl/extended_differentiation_integration/01-pochodne-uogolnione.tex}
+\input{../../chapters/pl/extended_differentiation_integration/02-rozniczkowanie-a-teoria-miary.tex}
+\input{../../chapters/pl/extended_differentiation_integration/03-bv-ac-acg.tex}
+\part{Uogólnione całki skalarne}
+\input{../../chapters/pl/extended_differentiation_integration/04-calka-kurzweila-henstocka.tex}
+\input{../../chapters/pl/extended_differentiation_integration/05-calka-mcshane-a-i-przestrzenie-bv-ac.tex}
+\input{../../chapters/pl/extended_differentiation_integration/06-waska-calka-denjoya.tex}
+\input{../../chapters/pl/extended_differentiation_integration/07-calka-perrona.tex}
+\input{../../chapters/pl/extended_differentiation_integration/08-szeroka-calka-denjoya.tex}
+\part{Całki Stieltjesa}
+\input{../../chapters/pl/extended_differentiation_integration/09-calka-riemanna-stieltjesa.tex}
+\input{../../chapters/pl/extended_differentiation_integration/10-calka-lebesguea-stieltjesa.tex}
+\input{../../chapters/pl/extended_differentiation_integration/11-calka-kurzweila-stieltjesa.tex}
+\part{Rachunek uogólnionych całek skalarnych}
+\input{../../chapters/pl/extended_differentiation_integration/12-rachunek-calek-cechowanych.tex}
+\input{../../chapters/pl/extended_differentiation_integration/13-daniell-stone-i-porownanie-calek.tex}
+\part{Wielowymiarowe całki cechowane}
+\input{../../chapters/pl/extended_differentiation_integration/14-wielowymiarowa-calka-kh.tex}
+\input{../../chapters/pl/extended_differentiation_integration/15-calka-mawhina.tex}
+\input{../../chapters/pl/extended_differentiation_integration/16-calki-pfeffera.tex}
+\part{Rachunek różniczkowy w przestrzeniach funkcyjnych}
+\input{../../chapters/pl/extended_differentiation_integration/17-pochodne-gateaux-i-frecheta-w-przestrzeniach-banacha-i-hilberta.tex}
+\input{../../chapters/pl/extended_differentiation_integration/18-pochodne-wyzszych-rzedow-i-lokalne-twierdzenia-analizy-nieliniowej.tex}
+\input{../../chapters/pl/extended_differentiation_integration/19-granice-calek-i-pochodnych.tex}
+\part{Całki wektorowe}
+\input{../../chapters/pl/extended_differentiation_integration/20-funkcje-pierwotne.tex}
+\input{../../chapters/pl/extended_differentiation_integration/21-calkowanie-funkcji-w-przestrzeniach-lokalnie-wypuklych.tex}
+\input{../../chapters/pl/extended_differentiation_integration/22-calki-bochnera-pettisa-dunforda-i-gelfanda-oraz-miary-wektorowe.tex}
+\input{../../chapters/pl/extended_differentiation_integration/23-birkhoff.tex}
+\input{../../chapters/pl/extended_differentiation_integration/24-dunford.tex}
+\input{../../chapters/pl/extended_differentiation_integration/25-pettis.tex}
+\input{../../chapters/pl/extended_differentiation_integration/26-gelfand.tex}
+\input{../../chapters/pl/extended_differentiation_integration/27-miary-i-porownanie-calek.tex}
+\input{../../chapters/pl/extended_differentiation_integration/28-rozniczkowanie-calek-wektorowych.tex}
+\input{../../chapters/pl/extended_differentiation_integration/29-wektorowe-calki-stieltjesa.tex}
+\part{Rachunek ułamkowy}
+\input{../../chapters/pl/extended_differentiation_integration/30-calki-ulamkowe-riemanna-liouvillea.tex}
+\input{../../chapters/pl/extended_differentiation_integration/31-pochodne-ulamkowe-rl-caputo.tex}
+\input{../../chapters/pl/extended_differentiation_integration/32-grunwald-letnikov-i-calkowanie-przez-czesci.tex}
+\input{../../chapters/pl/extended_differentiation_integration/33-marchaud-riesz-fourier.tex}
+\input{../../chapters/pl/extended_differentiation_integration/34-rownania-ulamkowe.tex}
+\end{document}

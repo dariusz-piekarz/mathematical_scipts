@@ -48,6 +48,10 @@ class FunctionalAnalysisBook(unittest.TestCase):
         for row in spectral["migrations"]:
             if row["status"] in {"active_pending_validation", "active"}:
                 expected.remove(row["source_document"].split("-")[1])
+        if any(b["id"] == "extended_differentiation_integration" for b in catalog()["books"]):
+            expected = [i for i in expected if i not in {"14", "15", "15A", "15B"}]
+        if any(b["id"] == "function_space_geometry" for b in catalog()["books"]):
+            expected.remove("16")
         self.assertEqual([p.name.split("-")[0] for p in paths], expected)
         self.assertEqual(len(set(paths)), len(expected))
         self.assertEqual(set(paths), set(CHAPTERS.glob("*.tex")))
@@ -89,6 +93,19 @@ class FunctionalAnalysisBook(unittest.TestCase):
             self.assertFalse(external.intersection(labels))
         else:
             self.assertFalse(external)
+        rtpc = set(re.findall(r"\\afimportRTPC\{([^}]+)\}", book))
+        if any(b["id"] == "extended_differentiation_integration" for b in catalog()["books"]):
+            _, _, rtpc_texts = sources(ROOT / "books/pl/extended_differentiation_integration.tex")
+            rtpc_labels = Counter(label for t in rtpc_texts for label in
+                                  re.findall(r"\\label\{([^}]+)\}", without_comments_and_code(t)))
+            possible = {"thm:chain14", "ex:positive-hessian15", "lem:neumann15"}
+            self.assertEqual(rtpc, {r for _, r in refs} & possible)
+            for label in rtpc:
+                self.assertEqual(rtpc_labels[label], 1)
+            self.assertFalse(rtpc.intersection(labels))
+        else:
+            self.assertFalse(rtpc)
+        external.update(rtpc)
         self.assertFalse([(p,r) for p,r in refs if r not in labels and r not in external])
         proofs = sum(s.count(r"\begin{proof}") for s in all_sources)
         print(f"FA inventory: units={len(paths)}, unique_labels={len(labels)}, reference_occurrences={len(refs)}, proofs={proofs}")

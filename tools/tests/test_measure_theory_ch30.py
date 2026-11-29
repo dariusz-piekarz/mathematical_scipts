@@ -7,12 +7,29 @@ import unittest
 
 SOURCE = Path(__file__).resolve().parents[2] / "chapters/pl/measure_theory/30-miary-wektorowe-calka-bochnera-i-wlasnosc-radona-nikodyma.tex"
 
+ROOT = Path(__file__).resolve().parents[2]
+
+def rtpc_block(path, label):
+    text = (ROOT / path).read_text(encoding="utf-8")
+    marker = r"\label{" + label + "}"
+    if text.count(marker) != 1:
+        raise AssertionError(f"Nonunique canonical target: {label}")
+    start = text.index(marker)
+    # Result plus its immediately following proof, or a single example.
+    rest = text[start:]
+    end = rest.index(r"\end{proof}") + len(r"\end{proof}") if r"\begin{proof}" in rest and (r"\end{przyklad}" not in rest or rest.index(r"\begin{proof}") < rest.index(r"\end{przyklad}")) else rest.index(r"\end{przyklad}") + len(r"\end{przyklad}")
+    return " ".join(rest[:end].split())
+
 class Chapter30(unittest.TestCase):
     def test_mt30_001_measurable_representative_and_completeness(self):
         s = " ".join(SOURCE.read_text(encoding="utf-8").split())
-        for step in ("mierzalnego przedstawiciela", "Zbiór zbieżności jest mierzalny",
-                     "dowolnego ciągu Cauchy'ego", "Zbieżność prawie wszędzie zostaje zachowana"):
+        for step in ("mierzalnego przedstawiciela", "Zbiór zbieżności jest mierzalny"):
             self.assertIn(step, s)
+        self.assertIn(r"\atlasref{RTPC-22::rtpc:thm:bochner-arbitrary-measure}", s)
+        proof = rtpc_block('chapters/pl/extended_differentiation_integration/22-calki-bochnera-pettisa-dunforda-i-gelfanda-oraz-miary-wektorowe.tex', "rtpc:thm:bochner-arbitrary-measure")
+        for step in ("będzie ciągiem Cauchy'ego", "szereg norm różnic jest skończony prawie wszędzie",
+                     "Stąd $f\in L^1$ i zbieżność całego ciągu"):
+            self.assertIn(step, proof)
 
     def test_mt30_002_disjoint_approximation(self):
         sets = [{i for i,b in enumerate(bits) if b} for bits in product((0,1), repeat=3)]
@@ -82,11 +99,20 @@ class Chapter30(unittest.TestCase):
 
     def test_mt30_008_maximal_and_partition_proof_steps(self):
         s = " ".join(SOURCE.read_text(encoding="utf-8").split())
-        for step in ("ogona zbieżnego szeregu miar", "sumę wszystkich otrzymanych zbiorów zerowych",
+        for step in (
                      "porządek częściowy na klasach", "rzeczywiście rosnące zbiory",
                      "zbieżności całej sieci", "atomem dla", "niezależną od wyboru ciągu"):
             self.assertIn(step,s)
         self.assertIn(r"2\delta+M\omega_\phi(m_n)",s)
+        self.assertIn(r"\atlasref{RTPC-22::rtpc:cor:bochner-arbitrary-variation}", s)
+        proof = rtpc_block('chapters/pl/extended_differentiation_integration/22-calki-bochnera-pettisa-dunforda-i-gelfanda-oraz-miary-wektorowe.tex', "rtpc:cor:bochner-arbitrary-variation")
+        self.assertIn(r"\le\int_{R_N}\|f(s)\|\,\mathrm d\mu(s)", proof)
+        self.assertIn("prawa strona dąży do zera", proof)
+        self.assertIn(r"\atlasref{RTPC-28::thm:bochner-lebesgue-differentiation15b}", s)
+        diff = rtpc_block('chapters/pl/extended_differentiation_integration/28-rozniczkowanie-calek-wektorowych.tex', "thm:bochner-lebesgue-differentiation15b")
+        self.assertIn("Jest to przeliczalna rodzina funkcji całkowalnych", diff)
+        self.assertIn("Usuwamy sumę ich zbiorów wyjątkowych", diff)
+        self.assertIn(r"niż $2\|f(t)-f_n(t)\|$ dla każdego $n$", diff)
 
 
 
@@ -121,9 +147,14 @@ class Chapter30(unittest.TestCase):
         s = " ".join(SOURCE.read_text(encoding="utf-8").split())
         for step in ("Nie potrzeba separowalności całego", "części rzeczywistej i urojonej",
                      "własności podsieci", "bez założenia separowalności", 
-                     "Wszystkie odejmowane wariacje są skończone", "Równość dla funkcji prostych przechodzi"):
+                     ):
             self.assertIn(step,s)
-
+        self.assertIn(r"\atlasref{RTPC-22::rtpc:cor:bochner-arbitrary-variation}", s)
+        proof = rtpc_block('chapters/pl/extended_differentiation_integration/22-calki-bochnera-pettisa-dunforda-i-gelfanda-oraz-miary-wektorowe.tex', "rtpc:cor:bochner-arbitrary-variation")
+        self.assertIn(r"|\nu_f|(A)=\int_A\|f\|\,\mathrm d\mu", proof)
+        self.assertIn(r"\|f-s\|_1<\varepsilon", proof)
+        self.assertIn(r"\int_A\|f\|\,\mathrm d\mu-2\varepsilon", proof)
+        self.assertIn(r"Dowolność $\varepsilon$ daje tezę", proof)
 
 
     def test_mt30_012_l1_difference_quotients(self):
@@ -176,8 +207,12 @@ class Chapter30(unittest.TestCase):
             self.assertLessEqual(sum(w*w for w in weights), Q(1, m))
         s = SOURCE.read_text(encoding="utf-8")
         self.assertIn(r"\label{ex:birkhoff-not-strong-30}", s)
-        self.assertIn(r"\lambda_1(J)=0", s)
-        self.assertIn(r"F\subseteq I\setminus H", s)
+        self.assertIn(r"\atlasref{RTPC-27::ex:birkhoff-not-strong15b}", s)
+        proof = rtpc_block('chapters/pl/extended_differentiation_integration/27-miary-i-porownanie-calek.tex', "ex:birkhoff-not-strong15b")
+        self.assertIn("wektory $e_{t_j}$ są parami ortogonalne", proof)
+        self.assertIn(r"\sum_j\mu(A_j)^2\le\delta", proof)
+        self.assertIn(r"\delta<\varepsilon^2", proof)
+        self.assertIn("mimo braku silnej mierzalności", proof)
 
 
     def test_mt30_016_birkhoff_convex_refinement_and_majorants(self):

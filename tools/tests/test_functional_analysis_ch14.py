@@ -5,8 +5,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CHAPTERS = ROOT / "chapters/pl/functional_analysis"
-SOURCE = CHAPTERS / "14-pochodne-gateaux-i-frecheta-w-przestrzeniach-banacha-i-hilberta.tex"
+CHAPTERS = ROOT / "chapters/pl/extended_differentiation_integration"
+SOURCE = ROOT / "chapters/pl/extended_differentiation_integration/17-pochodne-gateaux-i-frecheta-w-przestrzeniach-banacha-i-hilberta.tex"
 
 
 def not_frechet_example(x, y):
@@ -28,8 +28,8 @@ class Chapter14Audit(unittest.TestCase):
 
     def test_environment_balancing(self):
         counts = {
-            "proof": 15, "twierdzenie": 8, "stwierdzenie": 6,
-            "lemat": 1, "definicja": 8, "przyklad": 10, "uwaga": 4,
+            "proof": 18, "twierdzenie": 9, "stwierdzenie": 8,
+            "lemat": 1, "definicja": 8, "przyklad": 11, "uwaga": 4,
             "tikzpicture": 1,
         }
         for name, count in counts.items():
@@ -37,20 +37,18 @@ class Chapter14Audit(unittest.TestCase):
             self.assertEqual(self.source.count(r"\end{" + name + "}"), count, name)
 
     def test_14_references_across_complete_context(self):
-        texts = [
-            next(CHAPTERS.glob(f"{i:02d}-*.tex")).read_text(encoding="utf-8")
-            for i in range(1, 15)
-        ]
-        texts.append((CHAPTERS / "15B-calki-bochnera-pettisa-dunforda-i-gelfanda-oraz-miary-wektorowe.tex").read_text(encoding="utf-8"))
+        paths = sorted(CHAPTERS.glob("*.tex"))
+        self.assertEqual(len(paths), 34)
+        texts = [p.read_text(encoding="utf-8") for p in paths]
         labels = [
             item for text in texts
             for item in re.findall(r"\\label\{([^}]+)\}", text)
         ]
         self.assertEqual(len(labels), len(set(labels)))
-        self.assertEqual(len(re.findall(r"\\label\{([^}]+)\}", self.source)), 36)
+        self.assertEqual(len(re.findall(r"\\label\{([^}]+)\}", self.source)), 40)
         refs = re.findall(r"\\(?:ref|eqref|pageref)\{([^}]+)\}", self.source)
         refs += re.findall(r"\\hyperref\[([^\]]+)\]", self.source)
-        self.assertEqual(len(refs), 5)
+        self.assertEqual(len(refs), 7)
         self.assertEqual(set(refs) - set(labels), set())
 
     def test_polish_terminology(self):

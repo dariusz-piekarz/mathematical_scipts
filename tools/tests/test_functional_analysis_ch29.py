@@ -24,6 +24,14 @@ class Chapter29(unittest.TestCase):
         self.assertFalse(stack)
         ctx = "\n".join(p.read_text(encoding="utf-8") for p in DIR.glob("*.tex")
                         if p.name[:2].isdigit() and int(p.name[:2]) <= 29) + "\n" + S
+        rtpc_paths = ['chapters/pl/extended_differentiation_integration/18-pochodne-wyzszych-rzedow-i-lokalne-twierdzenia-analizy-nieliniowej.tex']
+        rtpc_labels = ('lem:neumann15',)
+        rtpc_root = Path(__file__).resolve().parents[2]
+        rtpc_text = "\n".join((rtpc_root / p).read_text(encoding="utf-8") for p in rtpc_paths)
+        for imported in rtpc_labels:
+            definition = r"\label{" + imported + "}"
+            self.assertEqual(rtpc_text.count(definition), 1)
+            ctx += "\n" + definition
         for ref in re.findall(r"\\ref\{([^}]+)\}", S):
             self.assertIn(r"\label{" + ref + "}", ctx)
 

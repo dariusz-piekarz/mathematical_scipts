@@ -50,7 +50,7 @@ class Chapter15RegressionTests(unittest.TestCase):
 
     def test_audit26_source_contracts(self):
         root = Path(__file__).resolve().parents[2]
-        source = (root / "chapters/pl/functional_analysis/15-pochodne-wyzszych-rzedow-i-lokalne-twierdzenia-analizy-nieliniowej.tex").read_text(encoding="utf-8")
+        source = (root / "chapters/pl/extended_differentiation_integration/18-pochodne-wyzszych-rzedow-i-lokalne-twierdzenia-analizy-nieliniowej.tex").read_text(encoding="utf-8")
         for fragment in (
             "D^2f(x+\\alpha sh+\\beta tk)[k,h]",
             "\\frac{\\gamma^{(m)}(0)}{m!}",
