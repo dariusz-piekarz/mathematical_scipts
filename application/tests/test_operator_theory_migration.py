@@ -1,0 +1,49 @@
+"""Preflight for AF29 -> OP04/05/06: preserve all labels and locate consumers."""
+import json
+from pathlib import Path
+import re
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def read(path):
+    return (ROOT / path).read_text(encoding="utf-8-sig")
+
+
+def labels(path):
+    return re.findall(r"\\label\s*\{([^{}]+)\}", read(path))
+
+
+class OperatorTheoryMigrationTest(unittest.TestCase):
+    def test_af29_preflight(self):
+        manifest = json.loads(read("catalog/operator_theory_migration.json"))
+        aliases = manifest["qualified_label_aliases"]
+        old = [a["old_label"] for a in aliases]
+        self.assertEqual(len(old), 23)
+        self.assertEqual(len(set(old)), len(old))
+        self.assertCountEqual(old, labels(manifest["source_path"]))
+        for alias in aliases:
+            target = manifest["target_paths"][alias["target_document"]]
+            self.assertIn(alias["target_label"], labels(target))
+        books = json.loads(read("catalog/books.json"))["books"]
+        registered = {p for b in books for p in b["chapters"]}
+        self.assertIn(manifest["source_path"], registered)
+        self.assertTrue(set(manifest["target_paths"].values()) <= registered)
+
+        # Report actual consumers in the checked-out revision, not search-index
+        # results from another branch. No source is modified at preflight.
+        legacy = set(old)
+        refs = re.compile(r"\\(?:ref|eqref|pageref|autoref|cref|Cref)\s*\{([^{}]+)\}")
+        for path in sorted(registered):
+            if path == manifest["source_path"]:
+                continue
+            for number, line in enumerate(read(path).splitlines(), 1):
+                matches = set(refs.findall(line)) & legacy
+                qualified = "FA-29" in line or "AF-29" in line
+                if matches or qualified:
+                    print(f"AF29 consumer {path}:{number}: {line.strip()}")
+
+
+if __name__ == "__main__":
+    unittest.main()
