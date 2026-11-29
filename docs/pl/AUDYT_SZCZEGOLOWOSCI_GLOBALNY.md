@@ -12,7 +12,7 @@ Migawka `c193f0abc4295a591301b59bfeffb8713652d949`: 25 skryptów katalogowych, 6
 - Dla każdej jednostki: wskazać założenia, cel, konstrukcję, dobrze określoność, przejścia rachunkowe, przypadki, hipotezy cytowanych twierdzeń, wniosek. Sprawdzać konkretną treść; długość, liczba wzorów i automatyczne testy nie rozstrzygają kompletności.
 - Dopuszczalne odwołanie do wcześniej udowodnionego twierdzenia zamiast powtarzania dowodu; wymagane wskazanie wyniku i sprawdzenie hipotez. Wynik zewnętrzny oznaczyć jawnie, z dokładnym źródłem.
 - Raportować zakres rzeczywiście przeczytany (etykiety lub numery sekcji, także nieoznaczone przykłady), wykryte luki, poprawki, aktualny blob i zakres jeszcze nieprzejrzany.
-- Odbiór dopiero po pełnym audycie wszystkich jednostek, niezależnej kontroli na niezmienionym blobie, CI i inspekcji PDF. Status CI PASS nie jest statusem audytu merytorycznego.
+- Odbiór dopiero po pełnym audycie wszystkich jednostek i stabilizacji merytorycznej 2+1 zgodnie z AGENTS.md. Pełne CI zasadniczo po stabilizacji; poprawki techniczne i ponowienia do PASS, następnie kontrola finalnego PDF. Podczas audytów lekkie kontrole statyczne; wcześniejszy build tylko gdy uzasadniony. Czysto techniczna poprawka nie zeruje audytów jedynie po udokumentowanej kontroli niezmienności znaczenia i celu odsyłaczy między blobami; zmiana merytoryczna zeruje licznik dotkniętego zakresu. Status CI PASS nie jest statusem audytu merytorycznego.
 - Priorytet: wykryte luki w bieżących rozdziałach, następnie pozostałe rozdziały wszystkich skryptów; zachować istniejące identyfikatory i kanonicznych właścicieli. Nie rozszerzać tematyki w trakcie tej kontroli bez zgody.
 
 ## Aktualny stan
