@@ -146,3 +146,13 @@ class LocalManifestTests(unittest.TestCase):
         self.assertEqual(r["error"], "invalid_manifest_json")
         self.assert_no_authority(r)
 
+    def test_nesting_bound_ignores_quoted_brackets_and_escapes(self):
+        raw = json.dumps({"text": '["\\' * 100}).encode()
+        self.assertTrue(manifest._bounded_nesting(raw))
+        for depth in (manifest.MAX_JSON_DEPTH, manifest.MAX_JSON_DEPTH + 1):
+            raw = b"[" * depth + b"]" * depth
+            self.assertEqual(manifest._bounded_nesting(raw),
+                             depth == manifest.MAX_JSON_DEPTH)
+        raw = b'{"a":' + b"[" * manifest.MAX_JSON_DEPTH + b"]" * manifest.MAX_JSON_DEPTH + b"}"
+        self.assertFalse(manifest._bounded_nesting(raw))
+

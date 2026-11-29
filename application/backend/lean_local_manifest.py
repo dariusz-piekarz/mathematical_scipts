@@ -16,6 +16,7 @@ from backend import lean_local_artifact as artifact
 VERSION = "0.1.0"
 MAX_MANIFEST_BYTES = 64 * 1024
 MAX_LAYERS = 32
+MAX_JSON_DEPTH = 8
 MAX_METADATA_BYTES = 16 * 1024**2
 MANIFEST_TYPE = "application/vnd.docker.distribution.manifest.v2+json"
 CONFIG_TYPE = "application/vnd.docker.container.image.v1+json"
@@ -24,6 +25,35 @@ METADATA_TYPES = frozenset("application/vnd.ollama.image." + name for name in
                            ("template", "system", "license", "params", "messages"))
 _DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
 _SHA = re.compile(r"[0-9a-f]{64}")
+
+
+def _bounded_nesting(raw):
+    """Bound JSON container nesting independently of Python decoder limits.
+
+    Strings and their escapes do not contribute to nesting. Syntax validation
+    remains the responsibility of the JSON decoder.
+    """
+    depth = 0
+    quoted = escaped = False
+    for byte in raw:
+        if quoted:
+            if escaped:
+                escaped = False
+            elif byte == 92:
+                escaped = True
+            elif byte == 34:
+                quoted = False
+        elif byte == 34:
+            quoted = True
+        elif byte in (91, 123):
+            depth += 1
+            if depth > MAX_JSON_DEPTH:
+                return False
+        elif byte in (93, 125):
+            depth -= 1
+            if depth < 0:
+                return False
+    return depth == 0 and not quoted
 
 
 def _descriptor(value, allowed):
@@ -72,6 +102,8 @@ def validate_manifest(raw_profile: bytes | None, raw_manifest: bytes | None, *,
     digest = hashlib.sha256(raw_manifest).hexdigest()
     if not hmac.compare_digest(digest, expected_manifest_sha256):
         return reject("manifest_digest_mismatch")
+    if not _bounded_nesting(raw_manifest):
+        return reject("invalid_manifest_json")
     try:
         manifest = json.loads(raw_manifest.decode("utf-8"),
                               object_pairs_hook=runtime._unique_pairs,
