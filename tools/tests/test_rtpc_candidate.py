@@ -96,6 +96,7 @@ class Candidate(unittest.TestCase):
         audited += list(BASE.glob("am2-25-*.tex"))
         audited += list(BASE.glob("af-15A-*.tex"))
         audited += list(BASE.glob("af-15B-calki-*.tex"))
+        audited += list(BASE.glob("af-15B-birkhoff.tex"))
         for p in sorted(audited):
             for prefix,num,label in ATLAS.findall(read(p)):
                 with self.subTest(file=p.name, label=label):
