@@ -1,0 +1,258 @@
+\chapter{Normalizacja dedukcji naturalnej}\label{ch:mmt-nd-normalization}
+
+\section{Objazdy w dowodach}
+W rozdziale~\ref{ch:mmt-cut-elimination} wyeliminowaliśmy cięcie z rachunków sekwentów. Teraz badamy bezpośrednio przekształcenia drzew dedukcji naturalnej. Przyjmujemy intuicjonistyczną wersję ND z rozdziału~\ref{ch:mmt-sequent-calculus}, bez wbudowanych reguł równości i bez klasycznej reguły RAA. Negację zapisujemy jako implikację do $\bot$. Reguły wprowadzenia i eliminacji są tymi z teorii modeli (Definicje~\ref{def:nd-rules-conj-imp},~\ref{def:nd-rules-prop} i~\ref{def:nd-rules-quant}), z pominięciem RAA i z rozwinięciem skrótów dla negacji i równoważności. Klasyczna ND wymaga osobnego twierdzenia, które omówimy pod koniec rozdziału.
+
+\begin{definicja}[Formuła maksymalna]\label{def:mmt-nd-maximal}
+Wystąpienie formuły jest maksymalne, jeśli jest jednocześnie konkluzją reguły wprowadzenia danego spójnika lub kwantyfikatora oraz główną przesłanką reguły eliminacji tego samego symbolu. Przez główną przesłankę eliminacji rozumiemy formułę rozkładaną: implikację w $\to E$, koniunkcję w $\land E$, alternatywę w $\lor E$, formułę skwantyfikowaną w $\forall E,\exists E$, a w $\bot E$ samą sprzeczność.
+\end{definicja}
+\begin{przyklad}[Objazd z implikacją]
+Jeżeli z założenia $A$ wyprowadzamy $B$, rozładowujemy to założenie przez $\to I$, a następnie stosujemy $\to E$ do $A\to B$ i niezależnego dowodu $A$, to można bezpośrednio podstawić ten ostatni dowód za rozładowywane wystąpienia założenia $A$. Formuła pośrednia $A\to B$ znika. Jeżeli założenie nie zostało użyte, dowód argumentu staje się zbędny; jeżeli użyto go wielokrotnie, dowód argumentu może zostać powielony.
+\end{przyklad}
+
+\section{Zapisywanie drzew dowodowych przez termy}
+Wprowadzimy oznaczenia składniowe dla drzew, aby jednoznacznie opisywać podstawienia i redukcje. Nie zakładamy jeszcze korespondencji Curry'ego--Howarda jako twierdzenia o systemach typów. Zmienne dowodowe $u,v,w$ oznaczają klasy otwartych założeń, natomiast $x,y,z$ oznaczają zmienne indywiduowe języka pierwszego rzędu. Są to dwa rozłączne zbiory nazw. Term indywiduowy $t$ nie jest drzewem dowodowym.
+
+\begin{definicja}[Oznaczenia dowodów ND]\label{def:mmt-nd-proof-terms}
+Zapis $\Gamma\vdash M:A$ znaczy, że drzewo $M$ ma konkluzję $A$ i dostępne założenia z etykietowanego kontekstu $\Gamma$. Każdej zmiennej dowodowej w kontekście przypisujemy jedną formułę; tę samą zmienną można użyć wielokrotnie albo wcale. Dla dowodów przyjmujemy następujące konstruktory:
+\[
+\begin{array}{c|c|c}
+\text{symbol logiczny}&\text{wprowadzenie}&\text{eliminacja}\\ \hline
+\to&\lambda u^A.M&M\,N\\
+\land&\langle M,N\rangle&\operatorname{pr}_i M\\
+\lor&\operatorname{in}_i M&\operatorname{case}(M;u.N;v.K)\\
+\forall&\Lambda x.M&M[t]\\
+\exists&\operatorname{pack}(t,M)&\operatorname{unpack}(M;x,u.N)\\
+\bot&\text{brak}&\operatorname{abort}_C(M)
+\end{array}
+\]
+W przypadku alternatywy oraz egzystencjalności do konstruktorów dołączamy, jeśli to potrzebne, adnotacje pełnej formuły wprowadzanej. Każdy term rozumiemy wraz z jego poprawną dedukcją typów; formuły adnotacji nie są nowymi dowodami.
+
+W $\lambda u^A.M$ wiążemy zmienną dowodową $u$ w $M$, w $\operatorname{case}(M;u.N;v.K)$ wiążemy $u$ tylko w $N$, a $v$ tylko w $K$. W $\Lambda x.M$ wiążemy zmienną indywiduową $x$ w $M$. W $\operatorname{unpack}(M;x,u.N)$ wiążemy $x,u$ w $N$, nie w $M$. Utożsamiamy zapisy różniące się przemianowaniem zmiennych związanych.
+\end{definicja}
+
+Przypominamy warunki typowania mniej oczywistych konstruktorów. Jeżeli $M:A\lor B$, to $\operatorname{case}(M;u.N;v.K):C$, gdy $N:C$ przy dodatkowym założeniu $u:A$, a $K:C$ przy $v:B$. Jeżeli $M:B$ i zmienna $x$ nie występuje wolno w dostępnych otwartych założeniach dowodu, to $\Lambda x.M:\forall x B$. Dla $M:\forall x B$ mamy $M[t]:B[t/x]$. Jeżeli $M:B[t/x]$, to $\operatorname{pack}(t,M):\exists x B$. Dla $M:\exists x B$ oraz poddowodu $N:C$ z dodatkowym $u:B[y/x]$ przy świeżej zmiennej własnej $y$ mamy $\operatorname{unpack}(M;y,u.N):C$. Zmienna $y$ nie występuje wolno w $C$, w otwartych założeniach poza rozładowywanym $u$ ani w formule egzystencjalnej. Można ją wybrać świeżą także względem całego dowodu głównej przesłanki. Wreszcie $\operatorname{abort}_C(M):C$, gdy $M:\bot$. Reguły dla pozostałych konstruktorów to zwykłe reguły $\to I,\to E,\land I,\land E,\lor I$.
+
+\begin{lemat}[Podstawienia w drzewach ND]\label{lem:mmt-nd-proof-subst}
+Jeżeli $\Gamma,u:A\vdash M:B$ i $\Pi\vdash N:A$, to podstawienie $M[N/u]$ bez przechwytywania nazw jest dowodem $B$ z założeń $\Gamma,\Pi$ (przy zgodnych przypisaniach wspólnych etykiet). Podstawienie termu indywiduowego za zmienną wolną w całym dowodzie daje dowód odpowiednio podstawionej konkluzji z odpowiednio podstawionych założeń.
+\end{lemat}
+\begin{proof}
+Dla podstawienia dowodu stosujemy indukcję po drzewie $M$. W liściu oznaczonym $u$ wstawiamy $N$, a inne liście pozostają bez zmian. Każda reguła z poddowodami jest odtwarzana po wykonaniu podstawienia w poddowodach. Przed przejściem pod konstruktor wiążący wybieramy nowe nazwy związane różne od $u$ i od wolnych nazw $N$, dzięki czemu ani rozładowanie założenia, ani wiązanie zmiennej indywiduowej nie przechwytuje wstawionego dowodu. W $\forall I$ i $\exists E$ wybieramy zmienną własną również świeżą względem założeń $\Pi$; warunek reguły pozostaje wtedy spełniony. W przypadku $\exists E$ zmiana nazwy dotyczy tylko poddowodu ze świadkiem i jego dodatkowego założenia. Pozostałe reguły nie mają warunków zmiennych własnych. Jeżeli $u$ nie występuje w danej gałęzi, pozostawiamy ją bez zmian i traktujemy $\Pi$ jako dostępne, niekoniecznie użyte założenia.
+
+Dla podstawienia indywiduowego argument jest analogiczny: w liściach podstawiamy w formułach, a w każdym konstruktorze także w termach indywiduowych i adnotacjach. Zmienne własne najpierw przemianowujemy na świeże względem podstawienia. W regułach kwantyfikatorowych korzystamy z tożsamości złożenia podstawień po wyborze świeżej nazwy zmiennej związanej, tak jak w Lemacie~\ref{lem:mmt-sequent-substitution}. W pozostałych regułach podstawienie zachowuje główny spójnik i wszystkie zależności typowania. Indukcja daje żądaną poprawność.
+\end{proof}
+
+\section{Redukcje bezpośrednie i permutacyjne}
+\begin{definicja}[Redukcje bezpośrednie]\label{def:mmt-nd-beta}
+Przyjmujemy następujące lokalne przekształcenia (po lewej stronie występuje formuła maksymalna):
+\[
+\begin{aligned}
+ (\lambda u^A.M)N&\longrightarrow M[N/u],\\
+ \operatorname{pr}_1\langle M,N\rangle&\longrightarrow M,\qquad
+ \operatorname{pr}_2\langle M,N\rangle\longrightarrow N,\\
+ \operatorname{case}(\operatorname{in}_1 M;u.N;v.K)
+   &\longrightarrow N[M/u],\\
+ \operatorname{case}(\operatorname{in}_2 M;u.N;v.K)
+   &\longrightarrow K[M/v],\\
+ (\Lambda x.M)[t]&\longrightarrow M[t/x],\\
+ \operatorname{unpack}(\operatorname{pack}(t,M);x,u.N)
+   &\longrightarrow N[t/x][M/u].
+\end{aligned}
+\]
+W ostatnim wzorze wybieramy $x$ świeżą względem $t,M$ i pozostałych założeń. Wszystkie podstawienia są bez przechwytywania. Redukcja może być wykonana w dowolnym poddrzewie, również pod konstruktorem wiążącym.
+\end{definicja}
+
+Usunięcie tylko formuł maksymalnych nie wystarcza: na przykład wynik eliminacji alternatywy może stać się główną przesłanką kolejnej eliminacji, choć w żadnym miejscu bezpośrednio nie poprzedza jej wprowadzenie. Wówczas należy przesunąć kolejną eliminację do obu gałęzi.
+
+\begin{definicja}[Segment i redukcje permutacyjne]\label{def:mmt-nd-permutation}
+Segmentem nazywamy ciąg wystąpień tej samej formuły, w którym każde następne wystąpienie jest konkluzją $\lor E$ albo $\exists E$, a poprzednie jest konkluzją odpowiedniego poddowodu (gałęzi). Segment jest maksymalny w sensie normalizacji, jeśli zaczyna się od konkluzji reguły wprowadzenia, a kończy jako główna przesłanka eliminacji; pojedyncze wystąpienie maksymalne jest przypadkiem zdegenerowanym. Będziemy używać nieco silniejszej konwencji postaci normalnej, wykluczającej każde użycie konkluzji $\lor E,\exists E$ jako głównej przesłanki następnej eliminacji.
+
+Niech $F[-]$ oznacza pojedynczy konstruktor eliminacji z otworem w miejscu głównej przesłanki: $[-]N$, $\operatorname{pr}_i[-]$, $[-][t]$, $\operatorname{case}([-];u.N;v.K)$, $\operatorname{unpack}([-];x,u.N)$ lub $\operatorname{abort}_C([-])$. Pozostałe argumenty $F$ są ustalonymi dowodami lub termami indywiduowymi. Przyjmujemy
+\[
+\begin{aligned}
+ F[\operatorname{case}(M;u.N;v.K)]
+ &\longrightarrow
+ \operatorname{case}(M;u.F[N];v.F[K]),\\
+ F[\operatorname{unpack}(M;x,u.N)]
+ &\longrightarrow\operatorname{unpack}(M;x,u.F[N]),\\
+ F[\operatorname{abort}_B(M)]
+ &\longrightarrow\operatorname{abort}_C(M),
+\end{aligned}
+\]
+gdzie $C$ jest typem całej eliminacji po lewej. Przed powieleniem $F$ przemianowujemy zmienne związane i własne na świeże względem przenoszonego kontekstu; w szczególności w drugiej regule zmienna $x$ nie występuje wolno w $F$, jego typie wyniku ani nowych otwartych założeniach.
+\end{definicja}
+\begin{lemat}[Zachowanie konkluzji]\label{lem:mmt-nd-subject-reduction}
+Redukcje bezpośrednie i permutacyjne zachowują konkluzję i nie dodają nowych otwartych założeń poza dostępnymi w pierwotnym dowodzie.
+\end{lemat}
+\begin{proof}
+Dla redukcji bezpośrednich dotyczących implikacji, alternatywy i egzystencjalności korzystamy z Lematu~\ref{lem:mmt-nd-proof-subst}; dla $\forall$ z podstawienia indywiduowego, a dla projekcji zachowujemy jeden z dowodów składników. W permutacji alternatywy każdy z poddowodów dostarcza formułę wejściową dla tej samej eliminacji $F$, więc oba po przekształceniu mają konkluzję $C$. Reguła $\lor E$ rozładowuje te same klasy założeń co poprzednio. W permutacji egzystencjalnej argument jest ten sam dla jedynego poddowodu, a świeżość zmiennej własnej względem $F$ i $C$ zapewnia poprawność $\exists E$. W permutacji sprzeczności dowód $M:\bot$ pozwala bezpośrednio uzyskać $C$. Reguły zewnętrzne pozostają poprawne; jeśli nowy poddowód nie używa części wcześniejszych założeń, nadal są one dostępne. Zmienne własne można zawsze przemianować przed zastąpieniem poddrzewa.
+\end{proof}
+
+\begin{przyklad}[Redukcja permutacyjna]
+Z założenia $p:A\lor B$ oraz dowodów $N:C\land D$ przy $u:A$ i $K:C\land D$ przy $v:B$ otrzymujemy dowód $C$ w postaci
+\[
+ \operatorname{pr}_1\operatorname{case}(p;u.N;v.K).
+\]
+Przesuwamy projekcję do obu gałęzi, otrzymując
+\[
+ \operatorname{case}(p;u.\operatorname{pr}_1N;
+                         v.\operatorname{pr}_1K).
+\]
+Jeżeli $N=\langle N_1,N_2\rangle$ i $K=\langle K_1,K_2\rangle$, dwie dalsze redukcje dają $\operatorname{case}(p;u.N_1;v.K_1)$. Początkowo żadna z dwóch koniunkcji w gałęziach nie była bezpośrednio główną przesłanką projekcji; permutacja ujawniła obie redukcje.
+\end{przyklad}
+
+\section{Postacie normalne}
+\begin{definicja}[Dowód neutralny i normalny]\label{def:mmt-nd-normal}
+Dowody neutralne $E$ oraz dowody normalne $V$ opisujemy wzajemnie rekurencyjnie:
+\[
+\begin{aligned}
+ E&::=u\mid E\,V\mid\operatorname{pr}_i E\mid E[t],\\
+ V&::=E\mid\lambda u^A.V\mid\langle V,V\rangle
+      \mid\operatorname{in}_i V\mid\Lambda x.V
+      \mid\operatorname{pack}(t,V)\\
+  &\quad\mid\operatorname{case}(E;u.V;v.V)
+      \mid\operatorname{unpack}(E;x,u.V)
+      \mid\operatorname{abort}_C(E).
+\end{aligned}
+\]
+Uwzględniamy wyłącznie poprawnie typowane instancje. Głową dowodu neutralnego nazywamy zmienną dowodową, od której zaczyna się jego ciąg eliminacji.
+\end{definicja}
+\begin{lemat}[Charakterystyka postaci normalnej]\label{lem:mmt-nd-normal-iff}
+Poprawnie typowany dowód jest normalny wtedy i tylko wtedy, gdy nie zawiera żadnego poddrzewa redukowalnego przez Definicje~\ref{def:mmt-nd-beta} i~\ref{def:mmt-nd-permutation}.
+\end{lemat}
+\begin{proof}
+Indukcja po drzewie. Wprowadzenia są normalne dokładnie wtedy, gdy normalne są ich poddowody. W eliminacji najpierw wymagamy normalności wszystkich argumentów. Główna przesłanka nie może być wprowadzeniem, gdyż typowanie narzuca wprowadzenie odpowiadające tej eliminacji i powstaje redukcja bezpośrednia. Nie może też być wynikiem eliminacji alternatywy, egzystencjalności lub sprzeczności, gdyż powstaje redukcja permutacyjna. Zostaje dowód neutralny. Każda eliminacja o neutralnej głównej przesłance i normalnych pozostałych argumentach jest jednym z konstruktorów neutralnych lub trzema końcowymi konstruktorami normalnymi z definicji. Odwrotnie, w tych konstruktorach nie występuje redukcja na korzeniu, a w poddowodach nie występuje na mocy indukcji.
+\end{proof}
+
+\section{Normalizacja przez podstawienie dziedziczne}
+Dla formuły $A$ niech $r(A)$ oznacza liczbę spójników i kwantyfikatorów, jak w Definicji~\ref{def:mmt-sequent-rank}. Każdy składnik spójnika oraz każda instancja macierzy kwantyfikatora ma ściśle mniejszy rząd niż cała formuła. Podstawienie indywiduowe zachowuje rząd, a zastosowane do normalnego dowodu zachowuje również jego normalność: nie zmienia żadnego konstruktora drzewa dowodowego, tylko formuły i termy indywiduowe, z ewentualną konwersją alfa. W szczególności neutralność i głowa dowodu neutralnego pozostają niezmienione.
+
+\begin{lemat}[Eliminacja normalna i podstawienie dziedziczne]\label{lem:mmt-nd-hereditary}
+Zachodzą dwie własności:
+\begin{enumerate}
+\item Jeżeli $V:A$ jest normalny, a $F[-]$ jest poprawnie typowaną pojedynczą eliminacją z normalnymi dodatkowymi poddowodami, to $F[V]$ redukuje się w skończenie wielu krokach do dowodu normalnego tej samej konkluzji.
+\item Jeżeli $V:A$ oraz $W:B$ są normalne, a $u:A$ jest dostępnym założeniem $W$, to $W[V/u]$ redukuje się w skończenie wielu krokach do dowodu normalnego.
+\end{enumerate}
+W przypadku 2, jeśli $W$ jest neutralny o głowie różnej od $u$, wynik jest neutralny o tej samej głowie. Jeśli głową $W$ jest $u$, to $r(B)\leq r(A)$.
+\end{lemat}
+\begin{proof}
+Nazwijmy konstrukcję z punktu 1 operacją $E_r$ dla rzędu typu głównej przesłanki, a z punktu 2 operacją $H_r$ dla rzędu typu podstawianego dowodu. Wykonujemy indukcję po $r$. Zakładając obie własności dla wszystkich mniejszych rzędów, najpierw dowodzimy 1 dla rzędu $r$, a następnie 2 dla rzędu $r$. Wewnątrz tych dwóch etapów indukujemy odpowiednio po rozmiarze $V$ oraz po rozmiarze $W$ (liczbie konstruktorów dowodowych, bez rozmiarów termów indywiduowych). Wykażemy, że każdy krok konstrukcji odwołuje się do jednej z już udowodnionych własności.
+
+\medskip
+\noindent\textbf{Etap 1: operacja $E_r$.}
+Jeżeli $V$ jest neutralny, to $F[V]$ jest normalny zgodnie z gramatyką: dla aplikacji, projekcji i instancji ogólnej jest neutralny, a dla pozostałych eliminacji jest normalnym konstruktorem końcowym. Nie wykonujemy żadnej redukcji.
+
+Jeżeli $V$ jest wprowadzeniem, to zgodność typów pozwala na dokładnie odpowiednią redukcję bezpośrednią. Dla implikacji $V=\lambda u^B.L$ i $F[-]=[-]N$ otrzymujemy $L[N/u]$. Typ podstawianego dowodu $B$ ma rząd mniejszy niż $r(B\to D)=r$, więc stosujemy $H_{r(B)}$. Dla koniunkcji wybieramy odpowiedni składnik, który jest normalny. Dla alternatywy wybieramy gałąź i podstawiamy jej argument o typie jednego ze składników alternatywy, znów o mniejszym rzędzie. Dla $\forall$ podstawienie indywiduowe w normalnym poddowodzie nie zmienia normalności. Dla $\exists$ najpierw podstawiamy term świadka w normalnej gałęzi, a następnie podstawiamy dowód macierzy; rząd instancji macierzy jest mniejszy od $r$. W żadnym z tych przypadków nie trzeba odwoływać się do $H_r$.
+
+Jeżeli $V=\operatorname{case}(M;u.L;v.K)$, to wykonujemy redukcję permutacyjną. Normalny dowód $V$ ma neutralne $M$ i normalne gałęzie $L,K$ tego samego typu $A$ co $V$. Wywołujemy $E_r$ na $L$ i $K$ z kopią eliminacji $F$. Obie gałęzie są właściwymi poddrzewami $V$, więc ich rozmiary są mniejsze. Po tych wywołaniach $\operatorname{case}$ ma neutralną główną przesłankę i normalne gałęzie, a zatem jest normalny. W przypadku $V=\operatorname{unpack}(M;x,u.L)$ postępujemy tak samo z jedną gałęzią $L$. Przed przesunięciem eliminacji zapewniamy świeżość związanych nazw względem $F$ i jego konkluzji, jak w Definicji~\ref{def:mmt-nd-permutation}. Dla $V=\operatorname{abort}_A(M)$ redukcja daje $\operatorname{abort}_C(M)$, który jest normalny, ponieważ $M$ jest neutralny. Wyczerpaliśmy gramatykę $V$. Wszystkie kroki są konkretnymi redukcjami lub skończonymi ciągami redukcji w poddrzewach; indukcja po rozmiarze kończy etap 1.
+
+\medskip
+\noindent\textbf{Etap 2: operacja $H_r$.}
+Indukujemy po rozmiarze normalnego $W$, przy ustalonym rzędzie $r(A)=r$, lecz dla dowolnego normalnego podstawianego dowodu $V:A$. Dla zmiennej dowodowej $u$ zwracamy $V$, dla innej zmiennej ją samą. W przypadku wprowadzenia stosujemy indukcję do właściwych poddowodów i odtwarzamy wprowadzenie. Przedtem przemianowujemy związane nazwy na świeże względem $V$, dzięki czemu podstawienie jest dozwolone pod $\lambda,\Lambda$ i pod pozostałymi konstruktorami.
+
+Jeżeli $W$ jest neutralny i kończy się aplikacją, projekcją lub instancją $\forall$, to jego główna przesłanka $M:D$ jest neutralna, a pozostałe poddowody są normalne. Stosujemy indukcję do wszystkich poddowodów. Gdy głową $M$ nie jest $u$, z dodatkowej tezy indukcyjnej otrzymujemy neutralny wynik o tej samej głowie; odtworzona eliminacja jest neutralna. Jeżeli głową $M$ jest $u$, to z typu $A$ dochodzimy do typu $D$ przez ciąg eliminacji neutralnych. Każda z nich przechodzi od implikacji do jej następnika, od koniunkcji do składnika albo od kwantyfikatora do instancji macierzy; rząd maleje na każdym kroku. Stąd $r(D)\leq r(A)$. Po normalizacji głównej przesłanki i dodatkowych argumentów stosujemy operację $E_{r(D)}$, która jest już udowodniona (również gdy $r(D)=r$). Dostajemy normalny wynik całego podstawienia. Dodatkowa teza o rzędzie typu neutralnego $W$ o głowie $u$ wynika z tego samego ciągu typów, niezależnie od kształtu znormalizowanego wyniku.
+
+Pozostają $\operatorname{case}(M;v.L;w.K)$, $\operatorname{unpack}(M;x,v.L)$ oraz $\operatorname{abort}_B(M)$ z neutralnym $M:D$. Wybieramy świeże nazwy związane, stosujemy indukcję do $M$ i wszystkich dodatkowych poddowodów. Jeżeli głową $M$ nie jest $u$, pozostaje ono neutralne i odtworzony konstruktor jest normalny. Jeśli głową jest $u$, to jak wyżej $r(D)\leq r(A)$ i stosujemy już udowodnione $E_{r(D)}$ do znormalizowanej głównej przesłanki i normalnych gałęzi. To obejmuje także przypadek $D=\bot$ o rzędzie $0$. Wszystkie odwołania do $H_r$ w tym etapie dotyczą właściwych poddrzew $W$; nie ma odwołania do nieudowodnionego $H_r$ w etapie 1.
+
+Podstawienia w poddrzewach i odtwarzanie konstruktorów oznaczają wykonanie redukcji w kontekstach, więc otrzymany dowód jest rzeczywiście osiągalny przez redukcje z $W[V/u]$, a nie tylko dowodem tej samej formuły. Dobre ufundowanie indukcji po $r$ i obu indukcji po rozmiarze kończy dowód.
+\end{proof}
+
+\begin{twierdzenie}[Normalizacja intuicjonistycznej dedukcji naturalnej]\label{thm:mmt-nd-weak-normalization}
+Każde skończone wyprowadzenie w ustalonym intuicjonistycznym rachunku ND pierwszego rzędu bez wbudowanej równości ma skończony ciąg redukcji bezpośrednich i permutacyjnych prowadzący do postaci normalnej. Konkluzja i dostępne założenia pozostają zachowane.
+\end{twierdzenie}
+\begin{proof}
+Indukcja po rozmiarze drzewa. Liść jest neutralny. Dla reguły wprowadzenia normalizujemy wszystkie poddowody na mocy indukcji i odtwarzamy wprowadzenie. Dla reguły eliminacji normalizujemy główną przesłankę i wszystkie dodatkowe poddowody na mocy indukcji, również pod związaniami. Otrzymujemy $F[V]$ z normalnym $V$ i normalnymi dodatkowymi poddowodami. Punkt 1 Lematu~\ref{lem:mmt-nd-hereditary} daje skończony ciąg redukcji do postaci normalnej. Zachowanie typowania wynika z Lematu~\ref{lem:mmt-nd-subject-reduction}. Konstrukcja jest efektywna przy efektywnym kodowaniu składni: korzysta ze skończonych drzew, podstawień i dobrze ufundowanych rekursji opisanych w lemacie.
+\end{proof}
+
+\section{Normalizacja słaba i silna}
+\begin{definicja}[Dwa pojęcia normalizacji]\label{def:mmt-nd-weak-strong}
+Dowód jest słabo normalizujący, jeśli istnieje skończony ciąg dopuszczalnych redukcji prowadzący do postaci normalnej. Jest silnie normalizujący, jeśli nie istnieje nieskończony ciąg dopuszczalnych redukcji wychodzący z tego dowodu. Przy naszej relacji redukcji silna normalizacja implikuje słabą: wybierając kolejne redukowalne poddrzewo, nie możemy działać nieskończenie długo, zatem osiągamy postać nieredukowalną.
+\end{definicja}
+
+Twierdzenie~\ref{thm:mmt-nd-weak-normalization} dotyczy słabej normalizacji pełnego przyjętego rachunku intuicjonistycznego. Nie dowodzi, że każda strategia redukcji kończy się. Podamy teraz pełny dowód silnej normalizacji fragmentu implikacyjnego, który wykorzystamy również przy rachunku lambda z typami.
+
+\begin{twierdzenie}[Silna normalizacja fragmentu implikacyjnego]\label{thm:mmt-nd-strong-imp}
+Każdy poprawnie typowany dowód zbudowany ze zmiennych dowodowych, $\lambda$ i aplikacji, o typach złożonych z formuł atomowych (oraz ewentualnie $\bot$ jako typu bazowego) i implikacji, jest silnie normalizujący względem redukcji bezpośredniej $(\lambda u.M)N\longrightarrow M[N/u]$ w dowolnym poddrzewie.
+\end{twierdzenie}
+\begin{proof}
+Pracujemy na termach z adnotowanymi typami, dopuszczając wolne zmienne dowodowe z ustalonymi typami. Niech $\mathrm{SN}$ oznacza zbiór termów, z których nie wychodzi nieskończony ciąg redukcji. Dla termu $M\in\mathrm{SN}$ istnieje skończona największa długość redukcji $\ell(M)$: w każdym termie jest skończenie wiele miejsc redukcji (z dokładnością do konwersji alfa), więc drzewo wszystkich ciągów redukcji jest skończenie rozgałęzione. Gdyby miało dowolnie długie gałęzie, lemat Königa dawałby gałąź nieskończoną. Każda pojedyncza redukcja $M\to M'$ zmniejsza $\ell$.
+
+Rekurencyjnie po typie definiujemy zbiory termów redukowalnych:
+\[
+ \mathcal R_p=\{M:p:M\in\mathrm{SN}\},\qquad
+ \mathcal R_{A\to B}
+ =\{M:A\to B:\ \forall N\in\mathcal R_A,\ MN\in\mathcal R_B\}.
+\]
+Typ $p$ jest bazowy. W aplikacjach wspólne wolne zmienne mają zgodne typy; można pracować w jednym nieskończonym zasobie nazw z ustalonymi typami, z dowolnie wieloma świeżymi nazwami każdego typu.
+
+Następujące trzy własności dowodzimy równocześnie indukcyjnie po typie $T$:
+\begin{enumerate}
+\item $\mathcal R_T\subseteq\mathrm{SN}$.
+\item Jeśli $M\in\mathcal R_T$ i $M\to M'$, to $M'\in\mathcal R_T$.
+\item Jeśli $M:T$ nie jest abstrakcją i wszystkie jego bezpośrednie redukty należą do $\mathcal R_T$, to $M\in\mathcal R_T$.
+\end{enumerate}
+Dla typu bazowego 1 jest definicją, 2 wynika z domknięcia $\mathrm{SN}$ na redukty, a 3 z faktu, że ewentualny nieskończony ciąg miałby pierwszy krok do jednego z tych reduktów.
+
+Dla $T=A\to B$ świeża zmienna $v:A$ należy do $\mathcal R_A$ na mocy 3 dla mniejszego typu (nie ma reduktów). Jeżeli $M\in\mathcal R_T$, to $Mv\in\mathcal R_B\subseteq\mathrm{SN}$; nieskończona redukcja $M$ dawałaby nieskończoną redukcję $Mv$. To dowodzi 1. Dla 2, dla dowolnego $N\in\mathcal R_A$ mamy $MN\in\mathcal R_B$ i $MN\to M'N$, więc z 2 dla $B$ dostajemy $M'N\in\mathcal R_B$. Dla 3 ustalmy $N\in\mathcal R_A$. Dowodzimy $MN\in\mathcal R_B$ przez indukcję po $\ell(N)$, istniejącej dzięki 1 dla $A$. Bezpośrednie redukty $MN$ mają postać $M'N$ z $M\to M'$ lub $MN'$ z $N\to N'$; redukcji na korzeniu nie ma, ponieważ $M$ nie jest abstrakcją. Pierwsze należą do $\mathcal R_B$ z założenia 3 dla $T$ i definicji $\mathcal R_T$, drugie przez 2 dla $A$ i indukcję po $\ell(N)$. Term $MN$ jest aplikacją, więc 3 dla $B$ daje żądaną tezę. W konsekwencji wszystkie zmienne należą do odpowiednich zbiorów $\mathcal R_T$.
+
+Potrzebujemy jeszcze własności rozwinięcia beta. Jeżeli $L,N\in\mathrm{SN}$ i $L[N/u]\in\mathcal R_B$, to $(\lambda u.L)N\in\mathcal R_B$ (przy poprawnym typowaniu). Dowodzimy jej indukcyjnie po $\ell(L)+\ell(N)$. Redukt na korzeniu należy do $\mathcal R_B$ z założenia. Jeżeli redukujemy $L$ do $L'$, to $L[N/u]\to L'[N/u]$ z dokładnością do konwersji alfa, ponieważ podstawienie zachowuje redex beta; z 2 mamy redukowalność wyniku, a indukcja daje redukowalność $(\lambda u.L')N$. Jeżeli redukujemy $N$ do $N'$, to $L[N/u]\to^* L[N'/u]$ przez redukcję każdej wstawionej kopii (zero kroków, gdy $u$ nie występuje wolno). Ponownie stosujemy 2 i indukcję, uzyskując redukowalność $(\lambda u.L)N'$. Wszystkie bezpośrednie redukty aplikacji należą do $\mathcal R_B$, więc 3 daje tezę.
+
+Dowodzimy teraz lematu fundamentalnego: jeżeli $M:T$ jest poprawnie typowany, a każdą wolną zmienną $u_i:A_i$ podstawiamy przez term $N_i\in\mathcal R_{A_i}$, to wynik należy do $\mathcal R_T$. Indukcja po typowaniu. Dla zmiennej jest to założenie. Dla aplikacji wynika z definicji $\mathcal R_{A\to B}$ oraz indukcji dla obu podtermów. Dla abstrakcji $\lambda u^A.L$ oznaczmy przez $L_0$ wynik podstawienia w jej ciele (po wyborze świeżej nazwy $u$). Z indukcji dla ciała z dodatkowym podstawieniem $u$ przez siebie mamy $L_0\in\mathcal R_B\subseteq\mathrm{SN}$. Dla dowolnego $N\in\mathcal R_A$ ta sama indukcja z dodatkowym podstawieniem $u$ przez $N$ daje $L_0[N/u]\in\mathcal R_B$. Ponieważ $N\in\mathrm{SN}$, własność rozwinięcia beta daje $(\lambda u.L_0)N\in\mathcal R_B$. To właśnie warunek $\lambda u.L_0\in\mathcal R_{A\to B}$.
+
+Na koniec podstawiamy każdą wolną zmienną przez nią samą; są one redukowalne na mocy 3. Lemat fundamentalny daje $M\in\mathcal R_T$, a 1 daje $M\in\mathrm{SN}$. Dowód nie wymaga wyboru strategii redukcji.
+\end{proof}
+
+\begin{uwaga}
+Silna normalizacja dla pełnej intuicjonistycznej ND z alternatywą, kwantyfikatorami, sprzecznością i wszystkimi redukcjami permutacyjnymi jest mocniejszym wynikiem. Nie wynika z powyższego dowodu dla implikacji ani z samego istnienia procedury podstawienia dziedzicznego. Nie przedstawiamy tutaj dowodu tej silniejszej wersji.
+\end{uwaga}
+
+\section{Własność podformuły dla normalnych dowodów}
+\begin{twierdzenie}[Własność podformuły ND]\label{thm:mmt-nd-subformula}
+Jeżeli $\Gamma\vdash V:C$ jest normalnym dowodem, to każda formuła występująca w jego drzewie dedukcji należy do domknięcia $\mathcal A(S)$ z Definicji~\ref{def:mmt-extended-subformula}, gdzie $S$ zawiera $C$ i formuły dostępnych założeń $\Gamma$.
+\end{twierdzenie}
+\begin{proof}
+Wykażemy dwie tezy wzajemną indukcją po drzewach: dla normalnego dowodu wszystkie formuły należą do domknięcia formuł założeń i konkluzji; dla neutralnego dowodu wszystkie formuły, łącznie z konkluzją, należą już do domknięcia formuł założeń.
+
+Dla neutralnego liścia teza jest bezpośrednia. W neutralnej aplikacji główna przesłanka ma z indukcji typ $A\to B$ w domknięciu założeń; stąd $A,B$ należą do tego domknięcia, a teza normalna dla argumentu typu $A$ daje wszystkie jego formuły. Dla projekcji i instancji ogólnej analogicznie korzystamy z domknięcia na składniki i instancje. To dowodzi tezy neutralnej na podstawie mniejszych drzew.
+
+Dla normalnego wprowadzenia implikacji ciało ma konkluzję będącą składnikiem $C$ i dodatkowe założenie również będące składnikiem $C$. Dla koniunkcji i alternatywy konkluzje poddowodów są składnikami $C$. Dla $\forall,\exists$ są instancjami macierzy $C$. We wszystkich przypadkach teza normalna dla poddowodów daje wynik dzięki monotoniczności i idempotentności domknięcia $\mathcal A$.
+
+W normalnej eliminacji alternatywy teza neutralna daje typ głównej przesłanki $A\lor B$ w domknięciu założeń. Dodatkowe założenia obu gałęzi $A,B$ należą więc do tego samego domknięcia, a ich konkluzje są równe $C$. W eliminacji egzystencjalnej teza neutralna daje $\exists x A$, a dodatkowe założenie gałęzi jest instancją $A[y/x]$. W eliminacji sprzeczności teza neutralna daje $\bot$ w domknięciu założeń; konkluzja jest właśnie $C$. We wszystkich trzech przypadkach teza dla mniejszych drzew daje żądane zawieranie. Normalny dowód neutralny spełnia tezę dzięki silniejszemu twierdzeniu dla neutralnych. Indukcja jest zakończona.
+\end{proof}
+
+\section{Konsekwencje i związek z rachunkiem sekwentów}
+\begin{wniosek}[Postacie kanoniczne dowodów domkniętych]\label{cor:mmt-nd-canonical}
+Normalny dowód bez otwartych założeń nie może być neutralny ani kończyć się eliminacją alternatywy, egzystencjalności lub sprzeczności. Jeżeli jego konkluzją jest implikacja, koniunkcja, alternatywa, formuła ogólna lub egzystencjalna, to ostatnią regułą jest odpowiednia reguła wprowadzenia. Nie istnieje normalny dowód $\bot$ bez założeń.
+\end{wniosek}
+\begin{proof}
+Każdy neutralny dowód ma głowę będącą wolną zmienną dowodową, czyli używa otwartego założenia. Trzy końcowe eliminatory w gramatyce normalnej wymagają neutralnej głównej przesłanki; jej głowa nie zostaje związana przez ten eliminator (wiązania dotyczą wyłącznie gałęzi). Nie mogą więc wystąpić jako całe domknięte dowody. Pozostają wprowadzenia, których typy wyznaczają odpowiednie spójniki i kwantyfikatory; $\bot$ nie ma reguły wprowadzenia.
+\end{proof}
+W połączeniu z Twierdzeniem~\ref{thm:mmt-nd-weak-normalization} otrzymujemy niesprzeczność czystej intuicjonistycznej ND, własność alternatywy i własność świadka. Odpowiada to Wnioskom~\ref{cor:mmt-cut-consistency} i~\ref{cor:mmt-cut-disjunction} dla LJ. W przypadku świadka domkniętego indywiduowo obowiązują te same warunki dotyczące języka i wolnych zmiennych co w rachunku sekwentów.
+
+\begin{uwaga}[Eliminacja cięcia a normalizacja]
+Równoważność LJ i intuicjonistycznej ND (Twierdzenie~\ref{thm:mmt-lj-nd}) przenosi wyprowadzalność między systemami. Nie jest jednak sama w sobie dowodem normalizacji konkretnego drzewa ND: przekład może wprowadzić nowe objazdy. Twierdzenie~\ref{thm:mmt-nd-weak-normalization} podaje redukcje na pierwotnym drzewie, a Twierdzenie~\ref{thm:mmt-cut-elimination} działa na drzewach sekwentów. Oba wyniki prowadzą do własności analitycznych dowodów, ale ich konstrukcje są różne.
+\end{uwaga}
+\begin{uwaga}[Wariant klasyczny]
+W klasycznej ND występuje dodatkowa reguła RAA. Bezpośrednie redukcje wprowadzenie--eliminacja i wymienione permutacje nie dają jeszcze twierdzenia o normalizacji tej reguły. Przykładowo dowód prawa wyłączonego środka może kończyć się RAA, a nie wprowadzeniem alternatywy. Własność alternatywy dla dowodów bez założeń nie przenosi się więc na logikę klasyczną. Eliminacja cięcia dla LK została udowodniona w rozdziale~\ref{ch:mmt-cut-elimination}; klasyczna normalizacja bezpośrednio w ND wymaga innych reguł redukcji i odpowiedniego pojęcia postaci normalnej. Nie utożsamiamy tych dwóch twierdzeń ani nie przypisujemy klasycznej ND powyższego dowodu intuicjonistycznego.
+\end{uwaga}
+
+\begin{przyklad}[Podstawienie z wielokrotnym użyciem założenia]
+Rozważmy dowód
+\[
+ (\lambda u^A.\langle u,u\rangle)N:A\land A,
+\]
+gdzie $N:A$ jest dowodem normalnym. Jedna redukcja daje $\langle N,N\rangle$, które jest normalne. Rozmiar dowodu może wzrosnąć, jeśli $N$ jest długie. Dodając projekcję, otrzymujemy
+\[
+ \operatorname{pr}_2((\lambda u^A.\langle u,u\rangle)N)
+ \longrightarrow\operatorname{pr}_2\langle N,N\rangle
+ \longrightarrow N.
+\]
+To przykład, w którym redukcja usuwa formułę maksymalną, a następnie tworzy możliwość drugiej redukcji.
+\end{przyklad}
+\begin{przyklad}[Normalizacja z kwantyfikatorem egzystencjalnym]
+Niech $N:P(t)$ oraz $K:C$ przy dodatkowym założeniu $u:P(x)$, gdzie $x$ jest świeża względem $N,t,C$ i pozostałych otwartych założeń. Dowód
+\[
+ \operatorname{unpack}(\operatorname{pack}(t,N);x,u.K)
+\]
+redukuje się do $K[t/x][N/u]$. Jeżeli $K$ jest na przykład parą $\langle u,u\rangle$ typu $P(x)\land P(x)$, to warunek świeżości względem konkluzji nie byłby spełniony, a reguła $\exists E$ w tej postaci byłaby niedozwolona. Poprawnym konkretnym przypadkiem jest $C=\exists y P(y)$ i $K=\operatorname{pack}(x,u)$. Wtedy redukcja daje $\operatorname{pack}(t,N):\exists y P(y)$, normalny dowód, jeśli $N$ jest normalny.
+\end{przyklad}
