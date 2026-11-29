@@ -148,7 +148,7 @@ Dystrybucje na rozmaitościach: gęstości, mapy, lokalizacja, podział jednośc
 
 #### DT-23 — Zbiory falowe i podstawy analizy mikrolokalnej
 
-**NOWY.** Dawny DT-23.
+**AKTYWNY — audyt szczegółowy i kontrolny, samodzielna kompilacja oraz kontrola PDF zakończone; walidacja integracyjna oczekuje.** [Źródło](../../chapters/pl/distribution_theory/23-zbiory-falowe.tex).
 
 Nośnik osobliwy, zbiór falowy, lokalizacja Fouriera, przykłady, podstawowe kryterium iloczynu; bez rozbudowanej teorii pseudoróżniczkowej.
 
