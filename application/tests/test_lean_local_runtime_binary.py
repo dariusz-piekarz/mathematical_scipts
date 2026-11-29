@@ -1,0 +1,88 @@
+"""Synthetic runtime binary integrity cases; no model/runtime execution."""
+import hashlib
+import os
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from backend import lean_local_runtime_binary as binary
+from tests.test_lean_local_artifact import profile
+
+
+class RuntimeBinaryTests(unittest.TestCase):
+    def setUp(self):
+        self.payload = b"synthetic executable bytes"
+        self.pin = hashlib.sha256(self.payload).hexdigest()
+        self.raw = profile(b"weights")
+        f = tempfile.NamedTemporaryFile(delete=False)
+        self.addCleanup(os.unlink, f.name)
+        with f:
+            f.write(self.payload)
+        self.fd = os.open(f.name, os.O_RDONLY | getattr(os, "O_BINARY", 0))
+        self.addCleanup(os.close, self.fd)
+
+    def verify(self, **kwargs):
+        options = {"expected_runtime_sha256": self.pin, **kwargs}
+        result = binary.verify_runtime_binary(self.raw, self.fd, **options)
+        for flag in ("runtime_verified", "runtime_version_verified", "model_verified",
+                     "license_verified", "limits_enforced", "offline_verified",
+                     "transport_available", "available", "model_called",
+                     "automatic_fallback", "external_transfer_allowed",
+                     "execution_allowed", "certificate"):
+            self.assertFalse(result[flag], flag)
+        self.assertEqual(result["external_cost_minor_units"], 0)
+        if result["status"] == "blocked":
+            self.assertFalse(result["runtime_binary_integrity_verified"])
+            self.assertIsNone(result["runtime_binary_sha256"])
+        return result
+
+    def test_exact_independent_pin_and_caller_retains_descriptor(self):
+        result = self.verify()
+        self.assertEqual(result["status"], "runtime_binary_integrity_verified")
+        self.assertTrue(result["runtime_binary_integrity_verified"])
+        self.assertEqual(result["runtime_binary_sha256"], self.pin)
+        self.assertEqual(result["runtime_binary_bytes"], len(self.payload))
+        self.assertEqual(result["profile_sha256"], hashlib.sha256(self.raw).hexdigest())
+        self.assertEqual(os.fstat(self.fd).st_size, len(self.payload))
+
+    def test_model_digest_is_not_runtime_pin(self):
+        self.assertEqual(self.verify(expected_runtime_sha256=hashlib.sha256(b"weights").hexdigest())["error"],
+                         "runtime_binary_digest_mismatch")
+
+    def test_missing_pin_is_rejected_without_read(self):
+        for pin in (None, "", "A" * 64, True):
+            with self.subTest(pin=pin):
+                self.assertEqual(self.verify(expected_runtime_sha256=pin)["error"], "runtime_digest_required")
+                self.assertEqual(os.lseek(self.fd, 0, os.SEEK_CUR), 0)
+
+    def test_size_bound_and_nonzero_offset(self):
+        self.assertEqual(self.verify(max_bytes=1)["error"], "binary_size_out_of_bounds")
+        os.lseek(self.fd, 1, os.SEEK_SET)
+        self.assertEqual(self.verify()["error"], "descriptor_not_at_start")
+
+    def test_invalid_profile_and_descriptor(self):
+        self.raw = b"{}"
+        self.assertEqual(self.verify()["error"], "profile_invalid")
+        self.raw = profile(b"weights")
+        result = binary.verify_runtime_binary(self.raw, True, expected_runtime_sha256=self.pin)
+        self.assertEqual(result["error"], "invalid_descriptor")
+        self.assertFalse(result["execution_allowed"])
+
+    def test_premature_eof_and_growth_probe(self):
+        with patch.object(binary.os, "read", return_value=b""):
+            self.assertEqual(self.verify()["error"], "runtime_binary_truncated")
+        with patch.object(binary.os, "read", side_effect=[self.payload, b"x"]):
+            self.assertEqual(self.verify()["error"], "runtime_binary_changed")
+
+    def test_deadline_before_read(self):
+        with patch.object(binary.time, "monotonic", side_effect=[0, 1000]):
+            self.assertEqual(self.verify()["error"], "runtime_binary_timeout")
+
+    def test_non_regular_file(self):
+        read_fd, write_fd = os.pipe()
+        try:
+            result = binary.verify_runtime_binary(self.raw, read_fd, expected_runtime_sha256=self.pin)
+            self.assertEqual(result["error"], "not_regular_file")
+        finally:
+            os.close(read_fd)
+            os.close(write_fd)
