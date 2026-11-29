@@ -144,13 +144,13 @@ BMO modulo stałe, John–Nirenberg, sprzężenie z H1, przypadki końcowe Hilbe
 
 #### HA-22 — Wagi Muckenhoupta i ważone przestrzenie Lp
 
-**AKTYWNY — dwa czyste przebiegi i audyt kontrolny; regresje po aktywacji oczekują.** Dawny DT-54. [Źródło](../../chapters/pl/harmonic_analysis/22-wagi-muckenhoupta.tex), 1684 wiersze, 23 etykiety. Opracowano klasy A1/Ap, wagi potęgowe, ważone oszacowania maksymalne, odwrotną nierówność Höldera, potęgową kontrolę podzbiorów A∞, otwartość skali Ap, funkcję maksymalną ostrą, dobre lambda, ważoną nierówność Feffermana–Steina oraz ważone oszacowania CZ i transformat Hilberta/Riesza. Dowód CZ zawiera niezależną kontrolę obciętych całek i wspólną aproksymację w L2 i Lp(w). Zakres planowanego podstawowego materiału opracowany; [Audyt 01](../../audits/harmonic_analysis/ha22_audyt_01_wagi_maksymalne_2026-11-29.md) definicji, klas wag, wag potęgowych i maksymalnych zakończony z poprawkami (pierwsze 684 wiersze). [Audyt 02](../../audits/harmonic_analysis/ha22_audyt_02_Ainfty_2026-11-29.md) odwrotnej nierówności Höldera, A-infty i otwartości Ap zakończony z poprawkami. [Audyt 03](../../audits/harmonic_analysis/ha22_audyt_03_CZ_2026-11-29.md) dobrego lambda, Feffermana–Steina i CZ zakończony z poprawkami. Pierwszy audyt matematyczny całego HA22 zakończony. [Stabilizacja](../../audits/harmonic_analysis/ha22_stabilizacja_01_2026-11-29.md): [CI 1 PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46291415255), [CI 2 PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46291779761), [audyt kontrolny](../../audits/harmonic_analysis/ha22_audyt_kontrolny_2026-11-29.md). Regresje po aktywacji pozostają do potwierdzenia.
+**AKTYWNY — dwa czyste przebiegi, audyt kontrolny i regresje po aktywacji PASS.** Dawny DT-54. [Źródło](../../chapters/pl/harmonic_analysis/22-wagi-muckenhoupta.tex), 1684 wiersze, 23 etykiety. Opracowano klasy A1/Ap, wagi potęgowe, ważone oszacowania maksymalne, odwrotną nierówność Höldera, potęgową kontrolę podzbiorów A∞, otwartość skali Ap, funkcję maksymalną ostrą, dobre lambda, ważoną nierówność Feffermana–Steina oraz ważone oszacowania CZ i transformat Hilberta/Riesza. Dowód CZ zawiera niezależną kontrolę obciętych całek i wspólną aproksymację w L2 i Lp(w). Zakres planowanego podstawowego materiału opracowany; [Audyt 01](../../audits/harmonic_analysis/ha22_audyt_01_wagi_maksymalne_2026-11-29.md) definicji, klas wag, wag potęgowych i maksymalnych zakończony z poprawkami (pierwsze 684 wiersze). [Audyt 02](../../audits/harmonic_analysis/ha22_audyt_02_Ainfty_2026-11-29.md) odwrotnej nierówności Höldera, A-infty i otwartości Ap zakończony z poprawkami. [Audyt 03](../../audits/harmonic_analysis/ha22_audyt_03_CZ_2026-11-29.md) dobrego lambda, Feffermana–Steina i CZ zakończony z poprawkami. Pierwszy audyt matematyczny całego HA22 zakończony. [Stabilizacja](../../audits/harmonic_analysis/ha22_stabilizacja_01_2026-11-29.md): [CI 1 PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46291415255), [CI 2 PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46291779761), [audyt kontrolny](../../audits/harmonic_analysis/ha22_audyt_kontrolny_2026-11-29.md). Kompilacja książek 46292342924 PASS. CI aplikacji 46292342920 anulowane, późniejszy przebieg 46292380815 PASS na identycznym aktywnym blobie HA22.
 
 Wagi A_p, A_1 i potrzebny zakres A_infty, przykłady, ważona nierówność maksymalna i podstawowe ważone oszacowania CZ; bez ostrych zależności od charakterystyk.
 
 #### HA-23 — Teoria Littlewooda–Paleya
 
-**NOWY.** Dawny DT-55.
+**KANDYDAT CZĘŚCIOWY — nieaktywny.** Dawny DT-55. [Źródło robocze](../../drafts/pl/harmonic_analysis/23-teoria-littlewooda-paleya.tex), 431 wierszy, 9 etykiet. Rozkłady jednorodny i niejednorodny, jądra, rekonstrukcja w Lp, różnica na końcu p=1, funkcje kwadratowe, pełne oszacowania L2 i nierówności Chinczyna dla niezależnych znaków. Wykorzystano istniejącą konstrukcję rozkładu jedności w HA16, bez powielania. Pozostały nierówności dla 1<p<∞, rekonstrukcja bezwarunkowa i zastosowania, następnie audyty i stabilizacja.
 
 Rozkład dyadyczny, funkcje kwadratowe, nierówności Littlewooda–Paleya dla 1<p<∞, rekonstrukcja i zastosowania do mnożników i Sobolewa.
 
@@ -170,8 +170,8 @@ Kontrola istniejącej analizy na grupach lokalnie zwartych: Haar (ME), splot, re
 
 1. HA17 — aktywowany; późniejsze CI książek i aplikacji PASS.
 2. HA19 — aktywowany; CI książek i aplikacji PASS.
-3. HA22 — aktywowany, regresje po aktywacji do potwierdzenia.
-4. HA23–24 — Littlewood–Paley, Besow i Triebel–Lizorkin.
+3. HA22 — aktywowany, regresje po aktywacji PASS.
+4. HA23 — rozpoczęty; następnie HA24 (Besow i Triebel–Lizorkin).
 5. HA01–08 — domknięcie teorii klasycznej, następnie DFT i FFT, w porządku numeracji.
 5. Kontrola istniejących HA09–16, HA18, HA20–21 i HA25; nie powtarzać wykonanej rozbudowy.
 
