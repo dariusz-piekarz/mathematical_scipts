@@ -25,12 +25,16 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("ALG-03", "AA-12", "aa:def:localization"),
             ("ALG-03", "AA-14", "aa:tw:nakayama-minimal-generators"),
             ("ALG-03", "AA-40", "aa:prz:integral-cusp-normalization"),
+            ("ALG-13", "AA-18", "aa:ch:module-tensor-product"),
+            ("ALG-13", "AA-18", "aa:def:flat-module"),
+            ("ALG-13", "ALG-11", "ga:thm:scheme-gluing"),
+            ("ALG-13", "ALG-12", "ga:st:affine-separated"),
             ("TOP-28", "ALG-05", "tw:ga5-smooth-center-model"),
             ("TOP-28", "ALG-09", "tw:ga9-hard-lefschetz"),
             ("TOP-28", "ALG-10", "tw:ga10-index"),
         )
         needed = {doc for source, target, _ in expected for doc in (source, target)}
-        needed.update("ALG-%02d" % n for n in range(11))
+        needed.update("ALG-%02d" % n for n in range(14))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
         for book in catalog["books"]:
