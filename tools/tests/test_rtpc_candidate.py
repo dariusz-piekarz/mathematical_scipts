@@ -25,7 +25,7 @@ SOURCE_DIR = {
 # All declared external documents are also built by the candidate workflow.
 EXTERNAL_BOOKS = (
     "mathematical_analysis_i", "functional_analysis",
-    "measure_theory", "mathematical_analysis_ii",
+    "measure_theory",
 )
 
 def uncomment(s):
