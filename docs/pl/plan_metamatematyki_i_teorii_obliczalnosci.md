@@ -42,3 +42,8 @@ MMT-23 jest umieszczony po MMT-17 (zależność od kodowania i programów rejest
 
 ## Globalna kontrola strukturalna po MMT-22
 - 16 rozdziałów włączonych dokładnie raz, 252 unikalne etykiety, 420 wystąpień odsyłaczy, 12 różnych celów zewnętrznych znalezionych w MOD; brak brakujących celów, duplikatów etykiet MMT, błędów zagnieżdżenia środowisk i sekcji ćwiczeń. Sprawdzono włączenie rozdziałów docelowych MOD i deklaracje externaldocument obu książek. Nie przeprowadzono pełnego audytu odsyłaczy zwrotnych wszystkich skryptów (limit zbiorczego pobrania), konfiguracji aplikacji, kompilacji PDF, CI ani Lean. Pozostaje weryfikacja integracyjna i kompilacyjna.
+
+## Walidacja CI po audytach
+- Naprawiono regresje MMT-18 (bbe0207056fd7d168102d07a4b037c0b1bbfe8ac), MMT-20 (851ad6c8f48eef960100517ee72fe4b9b6b0f3f2), MMT-21 (c12289f5fc3abdb56969c5bd47d4113309caf633) i MMT-22 (38be3d15b0a0103c78d73b58d1179b64165eace2). Wszystkie etapy testów regresyjnych workflow Logic and model theory validation przeszły w run 46257796605.
+- Dodano pięć testów integracji całego MMT (3fae1eb83bc2dce6508cff1c7c162d4fbb369e2b), włączonych do workflow (650ac1a170878d6d492825ab107e5fda97e830e4). Etap Verify complete metamathematics integration and portable preamble: success w run 46257938081. Potwierdzono również odsyłacze zwrotne LST/MOD do MMT i zgodność przenośnej preambuły Atlasu.
+- W run 46257796605 oba etapy kompilacji MMT (pierwsza kompilacja i ponowna kompilacja z odsyłaczami między książkami) zakończyły się sukcesem. W chwili kontroli cały workflow, końcowa bramka logów oraz archiwizacja PDF były jeszcze w toku; nie potwierdzono audytu wizualnego PDF, globalnego CI aplikacji ani formalizacji Lean.
