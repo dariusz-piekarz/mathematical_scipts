@@ -68,7 +68,10 @@ class NonclassicalLogicTests(unittest.TestCase):
                         self.assertTrue(stack, (path, env))
                         self.assertEqual(stack.pop(), env)
                 self.assertFalse(stack)
-                self.assertEqual(source.count(r"\["), source.count(r"\]"))
+                # A line break with optional spacing (\\[2pt]) is not
+                # a display-math opener. Tokenize odd backslash runs.
+                delimiters = re.findall(r"(?<!\\)\\(?:\\\\)*([\[\]])", source)
+                self.assertEqual(delimiters, ["[", "]"] * (len(delimiters) // 2))
 
     def test_core_theorem_anchors(self):
         linear, quantum = (read(next(p for p in NCL["chapters"]
