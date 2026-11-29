@@ -106,3 +106,6 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 - OP04, stabilizacja 02: aktywne źródło `chapters/pl/operator_theory/04-operatory-zwarte-i-skonczonego-rzedu.tex`; dodano reprezentację operatora skończonego rzędu, uściślono Volterrę, Schauder, kryterium ogonów i diagonalne, odsyłacz do twierdzenia Riesza. Dodano wpisy master/katalog i regresję. AF29 bez zmian; CI/PDF niezweryfikowane, 0 czystych stabilizacji. Raport `audits/operator_theory/OP04-audyt-stabilizacyjny-02-2026-11-29.md`.
 
 - OP04, stabilizacja 03: pierwsza czysta kontrola, bez zmian bloba; CI OP 46256756621 i Atlasu 46256756645 PASS, terminologia i styl PASS; PDF 24 strony, kontrola renderu i logu. Raport `audits/operator_theory/OP04-audyt-stabilizacyjny-03-2026-11-29.md`.
+
+- OP04, stabilizacja 04: druga czysta stabilizacja bez zmian bloba, raport `audits/operator_theory/OP04-audyt-stabilizacyjny-04-2026-11-29.md`. Kontrola matematyczna i migracja otwarte.
+- OP05: kandydat `sources/pl/operator_theory_candidate/05-operatory-fredholma-indeks-i-alternatywa.tex`, na podstawie AF30 i lematu AF29; dodano addytywność indeksu, wydzielono materiał OP09/OP11. Mapa historycznych etykiet w `audits/operator_theory/OP05-audyt-wstepny-2026-11-29.md`. AF29/30 bez zmian.
