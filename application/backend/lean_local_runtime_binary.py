@@ -11,6 +11,7 @@ import hmac
 import math
 import os
 import stat
+import sys
 import time
 
 if os.name == "posix":
@@ -112,3 +113,103 @@ def verify_runtime_binary(raw_profile: bytes | None, fd: int, *,
             "runtime_binary_sha256": actual, "runtime_binary_bytes": initial.st_size,
             "runtime_binary_integrity_verified": True,
             "error": "runtime_attestation_required"}
+
+
+def exec_pinned_ollama(raw_profile: bytes | None, fd: int, *,
+                       expected_runtime_sha256: str, executable: str,
+                       models: str, private_home: str,
+                       host_netns_fd: int, runtime_netns_fd: int,
+                       memory_group_path, outer_deadline: float | None = None) -> dict:
+    """Internal Linux exec primitive, never an API/GUI entry point.
+
+    Call only in a dedicated, trusted single-threaded supervisor child,
+    after OS isolation, descriptor cleanup and filesystem/store preparation.
+    Caller must prevent hostile writers and verify libraries and store.
+    On success execve replaces the child; failure returns blocked evidence.
+    No inference authorization or offline attestation is granted here.
+    """
+    from backend import lean_cgroup as cgroup
+    from backend import lean_local_network_namespace as network
+    checked = runtime.build_ollama_launch_plan(
+        raw_profile, executable=executable, models=models, private_home=private_home)
+    base = {**checked, "status": "blocked", "launch_plan": None,
+            "launch_plan_prepared": False, "runtime_binary_integrity_verified": False}
+
+    def reject(error):
+        return {**base, "error": error}
+
+    if checked["status"] != "launch_plan_prepared":
+        return reject(checked["error"])
+    if sys.platform != "linux" or os.execve not in os.supports_fd:
+        return reject("descriptor_exec_unsupported")
+    if type(fd) is not int or fd < 3:
+        return reject("invalid_descriptor")
+    plan = checked["launch_plan"]
+    request = plan["resource_request"]
+    deadline = time.monotonic() + request["timeout_seconds"]
+    if outer_deadline is not None:
+        try:
+            if type(outer_deadline) not in (int, float) or not math.isfinite(outer_deadline):
+                return reject("invalid_deadline")
+        except (ValueError, OverflowError):
+            return reject("invalid_deadline")
+        deadline = min(deadline, outer_deadline)
+    try:
+        if time.monotonic() >= deadline:
+            return reject("runtime_exec_timeout")
+        if os.getuid() == 0 or os.getuid() != os.geteuid() or os.getgid() != os.getegid():
+            return reject("runtime_exec_identity_unsafe")
+        with open("/proc/self/status", "rb") as stream:
+            status = stream.read(65537)
+        if len(status) > 65536:
+            return reject("runtime_exec_identity_unsafe")
+        fields = {}
+        wanted = {b"CapInh", b"CapPrm", b"CapEff", b"CapBnd", b"CapAmb", b"NoNewPrivs", b"Threads"}
+        for line in status.splitlines():
+            key, sep, value = line.partition(b":")
+            if sep and key in wanted:
+                if key in fields:
+                    return reject("runtime_exec_identity_unsafe")
+                fields[key] = value.strip()
+        if (set(fields) != wanted or fields[b"NoNewPrivs"] != b"1"
+                or fields[b"Threads"] != b"1"
+                or any(fields[key] != b"0000000000000000"
+                       for key in wanted - {b"NoNewPrivs", b"Threads"})):
+            return reject("runtime_exec_identity_unsafe")
+        ns = network.observe_network_namespace(
+            raw_profile, pid=os.getpid(), host_netns_fd=host_netns_fd,
+            runtime_netns_fd=runtime_netns_fd, outer_deadline=deadline)
+        if ns["status"] != "network_namespace_snapshot_observed":
+            return reject(ns["error"])
+        mem = cgroup.observe_process_memory_group(
+            os.getpid(), memory_group_path, request["ram_mib"],
+            cpu_equivalents=request["cpu_equivalents"], outer_deadline=deadline)
+        if mem["status"] != "memory_group_snapshot_observed":
+            return reject(mem["error"])
+        initial = os.fstat(fd)
+        if (not stat.S_ISREG(initial.st_mode) or initial.st_mode & (stat.S_ISUID | stat.S_ISGID)
+                or not initial.st_mode & 0o111):
+            return reject("runtime_exec_file_unsafe")
+        if os.pread(fd, 4, 0) != b"\x7fELF":
+            return reject("runtime_exec_not_elf")
+        verified = verify_runtime_binary(
+            raw_profile, fd, expected_runtime_sha256=expected_runtime_sha256,
+            outer_deadline=deadline)
+        if verified["status"] != "runtime_binary_integrity_verified":
+            return reject(verified["error"])
+        if (artifact._snapshot(os.fstat(fd)) != artifact._snapshot(initial)
+                or artifact._snapshot(os.stat(executable, follow_symlinks=False))
+                != artifact._snapshot(initial)):
+            return reject("runtime_exec_file_changed")
+        # Child must already have the private working directory and all
+        # non-stdio descriptors marked close-on-exec (including fd).
+        if os.getcwd() != private_home:
+            return reject("runtime_exec_cwd_mismatch")
+        if os.get_inheritable(fd):
+            return reject("runtime_exec_inheritable_descriptor")
+        if time.monotonic() >= deadline:
+            return reject("runtime_exec_timeout")
+        os.execve(fd, plan["argv"], plan["env"])
+    except (OSError, ValueError, OverflowError, TypeError):
+        return reject("runtime_exec_io_error")
+    return reject("runtime_exec_unexpected_return")

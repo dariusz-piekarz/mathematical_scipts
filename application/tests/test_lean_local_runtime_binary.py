@@ -2,6 +2,7 @@
 import hashlib
 import os
 import tempfile
+import sys
 import unittest
 from unittest.mock import patch
 
@@ -134,3 +135,36 @@ class RuntimeBinaryTests(unittest.TestCase):
         finally:
             os.close(read_fd)
             os.close(write_fd)
+
+
+    def test_exec_primitive_rejects_bad_profile_without_exec(self):
+        with patch.object(binary.os, "execve") as execute:
+            result = binary.exec_pinned_ollama(
+                b"{}", self.fd, expected_runtime_sha256=self.pin,
+                executable="/opt/atlas/ollama", models="/srv/models",
+                private_home="/run/private", host_netns_fd=3, runtime_netns_fd=4,
+                memory_group_path="/unused")
+            self.assertEqual(result["error"], "profile_invalid")
+            self.assertFalse(result["execution_allowed"])
+            execute.assert_not_called()
+
+    def test_exec_primitive_refuses_unprepared_platform_or_identity(self):
+        with patch.object(binary.os, "execve") as execute, \
+             patch.object(binary.sys, "platform", "win32"):
+            result = binary.exec_pinned_ollama(
+                self.raw, self.fd, expected_runtime_sha256=self.pin,
+                executable="/opt/atlas/ollama", models="/srv/models",
+                private_home="/run/private", host_netns_fd=3, runtime_netns_fd=4,
+                memory_group_path="/unused")
+            self.assertEqual(result["error"], "descriptor_exec_unsupported")
+            self.assertFalse(result["execution_allowed"])
+            execute.assert_not_called()
+        if sys.platform == "linux":
+            with patch.object(binary.os, "getuid", return_value=0):
+                result = binary.exec_pinned_ollama(
+                    self.raw, self.fd, expected_runtime_sha256=self.pin,
+                    executable="/opt/atlas/ollama", models="/srv/models",
+                    private_home="/run/private", host_netns_fd=3, runtime_netns_fd=4,
+                    memory_group_path="/unused")
+                self.assertEqual(result["error"], "runtime_exec_identity_unsafe")
+                self.assertFalse(result["execution_allowed"])
