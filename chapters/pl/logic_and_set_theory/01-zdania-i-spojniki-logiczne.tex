@@ -17,8 +17,11 @@ ale wniosek fałszywy. Zobaczymy, że nie są to te same pytania.
 \begin{przyklad}[Prawdziwa implikacja z fałszywym poprzednikiem]
 „Jeżeli $2$ jest liczbą nieparzystą, to $2+2=4$”. Cała wypowiedź
 jest prawdziwa w logice klasycznej, mimo że jej poprzednik jest
-fałszywy. Znaczenie tego pozornie dziwnego faktu wyjaśnimy przy
-implikacji, zamiast przyjmować go bez komentarza.
+fałszywy: $2=2\cdot1$ jest parzyste, a $2+2=4$.
+Wartości obu członów wynoszą więc odpowiednio $0$ i $1$.
+Z tablicy implikacji (Definicja~\ref{def:implication})
+odczytujemy wynik $1$. Nie twierdzimy przy tym, że między
+tymi dwiema wypowiedziami zachodzi związek przyczynowy.
 \end{przyklad}
 
 \section{Zdania, pytania i wypowiedzi ze zmiennymi}\label{sec:statements}
@@ -159,8 +162,14 @@ Ustalmy liczbę całkowitą $n$. Niech $p$ oznacza zdanie „$n$ jest
 liczbą dodatnią”, a $q$ zdanie „$n$ jest liczbą parzystą”. Negacja
 zdania „$n$ jest liczbą dodatnią i parzystą” nie brzmi „$n$ jest
 liczbą niedodatnią i nieparzystą”. Wystarczy, że zawiedzie
-\emph{jeden} z dwóch warunków: $n$ nie jest liczbą dodatnią
-\emph{lub} nie jest liczbą parzystą. Za chwilę uzasadnimy to formalnie.
+\emph{co najmniej jeden} z dwóch warunków: $n$ nie jest liczbą dodatnią
+\emph{lub} nie jest liczbą parzystą. Dla $n=3$ mamy
+$p=1$, $q=0$, a zatem $\neg(p\land q)$ ma wartość $1$,
+podczas gdy $\neg p\land\neg q$ ma wartość $0$, bo
+$\neg p$ jest fałszywa. Natomiast $\neg p\lor\neg q$
+ma wartość $1$. To obala pierwszą, błędną interpretację
+negacji; poprawność drugiej dla wszystkich wartościowań
+wynika z praw de Morgana (Twierdzenie~\ref{thm:de-morgan-logic}).
 \end{przyklad}
 
 
@@ -281,7 +290,18 @@ Zdanie „liczba całkowita $n$ jest parzysta wtedy i tylko wtedy,
 gdy $n$ da się zapisać jako $2k$ dla pewnej liczby całkowitej $k$”
 to w istocie definicja parzystości. Aby udowodnić \emph{inną}
 równoważność, często trzeba odrębnie przeprowadzić dowody
-$p\Rightarrow q$ oraz $q\Rightarrow p$.
+$p\Rightarrow q$ oraz $q\Rightarrow p$. Na przykład dla
+$n\in\mathbb Z$ wykażemy, że $n$ jest parzyste wtedy i tylko
+wtedy, gdy $n^2$ jest parzyste.
+Jeśli $n=2k$ dla pewnego $k\in\mathbb Z$, to
+$n^2=4k^2=2(2k^2)$, więc $n^2$ jest parzyste.
+Odwrotnie, jeśli $n$ jest nieparzyste, to $n=2k+1$
+dla pewnego $k\in\mathbb Z$, stąd
+$n^2=4k^2+4k+1=2(2k^2+2k)+1$ jest nieparzyste.
+Zatem, jeśli $n^2$ jest parzyste, $n$ nie może być
+nieparzyste i musi być parzyste. Wykazaliśmy oba kierunki;
+drugi został udowodniony przez przeciwstawienie
+(Twierdzenie~\ref{thm:implication-laws}).
 \end{przyklad}
 
 \begin{uwaga}[Umowa dotycząca nawiasów]
@@ -665,8 +685,24 @@ z liter $p,q$ ma wartość $1$.
 Z wierszy prawdziwych odczytujemy
 $(\neg p\land q)\lor(p\land\neg q)$,
 a z fałszywych $(p\lor q)\land(\neg p\lor\neg q)$.
-Obie formuły wyrażają tę samą funkcję alternatywy
-rozłącznej. W drugim zapisie pierwszy nawias wymaga
+Przykładowo wiersz $(p,q)=(0,1)$ daje człon
+$\neg p\land q$, prawdziwy tylko w tym wierszu;
+wiersz $(0,0)$ daje klauzulę $p\lor q$, fałszywą
+tylko w tym wierszu. Sprawdzając otrzymane formuły,
+mamy w kolejności wierszy z tablicy:
+\[
+\begin{array}{cc|cc|cc}
+p&q&\neg p\land q&p\land\neg q&p\lor q&\neg p\lor\neg q\\\hline
+0&0&0&0&0&1\\
+0&1&1&0&1&1\\
+1&0&0&1&1&1\\
+1&1&0&0&1&0
+\end{array}
+\]
+Alternatywa pierwszych dwóch kolumn wynikowych oraz
+koniunkcja ostatnich dwóch dają w obu przypadkach
+ciąg wartości $(0,1,1,0)$. Obie formuły wyrażają
+zatem tę samą funkcję alternatywy rozłącznej. W drugim zapisie pierwszy nawias wymaga
 co najmniej jednej prawdy, a drugi wyklucza dwie prawdy.
 \end{przyklad}
 
@@ -801,9 +837,14 @@ Twierdzenia~\ref{thm:lst-canonical-normal-forms}.
 Dwie formuły są równoważne dokładnie wtedy, gdy
 mają tę samą tablicę prawdy. Stąd podana liczba klas.
 \end{proof}
-Przykładowo dla dwóch liter istnieje $16$ funkcji
-prawdziwościowych, chociaż samych formuł jest
-nieskończenie wiele. Zupełność funkcyjna dotyczy
+Przykładowo dla dwóch liter tablica ma $2^2=4$ wiersze,
+więc każda funkcja odpowiada jednemu z $2^4=16$
+ciągów czterech wartości logicznych.
+Samych formuł jest jednak nieskończenie wiele:
+$p,\neg\neg p,\neg\neg\neg\neg p,\ldots$ są różnymi
+napisami (mają różną liczbę symboli negacji), ale
+wszystkie należą do tej samej klasy równoważności
+na mocy prawa podwójnej negacji. Zupełność funkcyjna dotyczy
 reprezentowania funkcji prawdziwościowych; nie jest
 tym samym co pełność rachunku dowodów, która dotyczy
 przejścia od konsekwencji semantycznej do dowodliwości.
@@ -1142,16 +1183,36 @@ Kierunek odwrotny wynika z monotoniczności
 \begin{przyklad}[Nieskończony łańcuch implikacji]
 \label{ex:lst-propositional-chain}
 Rozważmy $\Gamma=\{p_1\}\cup\{p_i\Rightarrow p_{i+1}:i\geq1\}$.
-Dla każdego ustalonego $n$ mamy $\Gamma\models p_n$:
-od $p_1$ przechodzimy kolejno do $p_2,\ldots,p_n$.
-Wystarcza skończony podzbiór złożony z $p_1$ i pierwszych
-$n-1$ implikacji. Nie istnieje jednak jeden skończony
+Dla każdego ustalonego $n\ge1$ połóżmy
+\[
+ \Gamma_n=\{p_1\}\cup\{p_i\Rightarrow p_{i+1}:1\le i<n\}.
+\]
+Ustalmy dowolne wartościowanie spełniające $\Gamma_n$.
+Z pierwszej przesłanki mamy $v(p_1)=1$.
+Jeżeli $1\le i<n$ i $v(p_i)=1$, to
+$v(p_i\Rightarrow p_{i+1})=1$ wymusza
+$v(p_{i+1})=1$ na mocy tablicy implikacji.
+Indukcja daje $v(p_n)=1$, a dla $n=1$ wystarcza
+pierwsza przesłanka. Stąd $\Gamma_n\models p_n$.
+Ponieważ $\Gamma_n\subseteq\Gamma$, z monotoniczności
+(Stwierdzenie~\ref{prop:lst-propositional-consequence-properties})
+wynika $\Gamma\models p_n$. Podzbiór $\Gamma_n$ jest
+skończony, zawiera dokładnie $n$ formuł. Nie istnieje jednak jeden skończony
 podzbiór $\Gamma_0$ wystarczający do wyprowadzenia wszystkich $p_n$.
 Wybierzmy $N\geq1$ tak, by wszystkie litery występujące
 w $\Gamma_0$ miały indeks co najwyżej $N$.
+Taki $N$ istnieje, ponieważ $\Gamma_0$ jest skończony
+i każda formuła ma skończoną budowę; dla $\Gamma_0=\varnothing$
+możemy wziąć $N=1$.
 Wartościowanie nadające $p_1,\ldots,p_N$ wartość $1$
-i pozostałym literom wartość $0$ spełnia $\Gamma_0$,
-lecz nie spełnia $p_{N+1}$.
+i pozostałym literom wartość $0$ spełnia $\Gamma_0$:
+jeśli $p_1$ należy do $\Gamma_0$, jest prawdziwe;
+jeśli $p_i\Rightarrow p_{i+1}$ należy do $\Gamma_0$,
+to $i+1\le N$, a oba człony mają wartość $1$.
+Jednocześnie $v(p_{N+1})=0$.
+Zatem $\Gamma_0\not\models p_{N+1}$, co dowodzi,
+że nie istnieje jeden skończony podzbiór wystarczający
+do wszystkich tych wniosków.
 \end{przyklad}
 Zwartość nie daje algorytmu rozstrzygającego spełnialność
 dowolnie zadanego nieskończonego zbioru formuł.
