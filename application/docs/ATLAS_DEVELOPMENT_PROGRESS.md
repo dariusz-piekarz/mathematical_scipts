@@ -2112,3 +2112,9 @@ Odczytany `atlas_validation_status.json`: `candidate_sha=02190e107a6305bc7b73334
 
 - Fast #46286164929 PASS na 1be3c95d8638bcb67ade2e793d71f4c0dfd9086d, 7/7 metod RuntimeVersionTests na Linux i Windows; Linux 322 testy/7 skip, Windows 207/19 skip. App #46286164912 pending przy pierwszym odczycie. HA #46285980050 FAIL: Overfull hbox, źródło HA10 poprawiane równolegle (ba0d440b007c451958c2bb9d5b864fb193f66a02); nie dublowano edycji.
 - Dodano niezależny od interpretera limit głębokości JSON, ścisły ASCII typu mediów i dwie metody regresji (łącznie 9). Pliki lean_local_runtime_version.py i test_lean_local_runtime_version.py; stan testing, 0/3 do potwierdzenia, review pending, certificate=false. Brak HTTP, modelu, nowych funkcjonalności poza poprawkami B, zmian main i harmonogramu.
+
+### 2026-11-29 — L1.5.8b, faza B: odbiór regresji wersji i przypięta stabilizacja
+
+- Kandydat 6d31d20e9058e1ca6d1a251890fe97049e983492: fast #46286387146 PASS, wszystkie 9 metod RuntimeVersionTests na Linux i Windows; Linux 324 testy/7 skip, Windows 209/19 skip. Pełne CI #46286387082 PASS na tym samym SHA: 1252 testy w tym 11 sklasyfikowanych pominięć, 0 unreviewed, Chromium 659 rozdziałów, 24 dziedziny, 0 błędów JS; obie nowe regresje ok.
+- HA10/HA19 #46286346220 PASS po równoległej naprawie składu, AF #46286672746, OP #46286672610, TO #46286672663, AT #46286672650 oraz audyty GA i zależności między tomami PASS. Nie dublowano poprawek.
+- Przypięte 2+1 na 6d31d20 zlecono w a420520f7232e331a0ca7faa53992f63df16c25c, #46286898627 queued. Licznik 0/3 do potwierdzenia; review pending, certificate=false. Stan stabilizing. Bez zmian kodu produkcyjnego, main, harmonogramu, HTTP lub uruchamiania modelu. Następny krok: rozliczenie 2+1, następnie zaufany izolowany transport odczytu wersji.
