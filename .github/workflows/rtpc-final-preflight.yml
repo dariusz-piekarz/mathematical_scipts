@@ -17,12 +17,12 @@ permissions:
 jobs:
   integration:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          ref: 78ae1aceb2dbdfd23ae439df536fb42cdbc4b323
+          ref: ea5258dbc314e514c54ab9c41d5be6ddfb2e72ef
           path: integration-source
       - uses: actions/setup-python@v5
         with:
@@ -66,6 +66,63 @@ jobs:
           print("Failed:", failed)
           sys.exit(bool(failed))
           PY
+      - name: Bootstrap auxiliary labels for RTPC dependencies
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            functional_analysis.tex
+            measure_theory.tex
+            mathematical_analysis_i.tex
+          working_directory: integration-source/books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile registered RTPC
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: extended_differentiation_integration.tex
+          working_directory: integration-source/books/pl
+          args: -g -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile reduced source books and FSG
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            mathematical_analysis_i.tex
+            mathematical_analysis_ii.tex
+            functional_analysis.tex
+            measure_theory.tex
+            function_space_geometry.tex
+          working_directory: integration-source/books/pl
+          args: -g -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Refresh RTPC labels after final dependency compilation
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: extended_differentiation_integration.tex
+          working_directory: integration-source/books/pl
+          args: -g -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Check final six PDFs and diagnostics
+        run: |
+          cd integration-source/books/pl
+          for book in mathematical_analysis_i mathematical_analysis_ii functional_analysis measure_theory extended_differentiation_integration function_space_geometry; do
+            test -s "$book.pdf"
+            test -s "$book.log"
+            if grep -E 'Undefined control sequence|There were undefined references|There were multiply-defined labels|LaTeX Warning: (Reference|Citation).*undefined|Overfull \\hbox|Missing character|destination with the same identifier|Missing (AF|RTPC) reference' "$book.log"; then
+              exit 1
+            fi
+          done
+      - name: Upload compiled migration PDFs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtpc-fsg-integrated-pdfs
+          path: |
+            integration-source/books/pl/mathematical_analysis_i.pdf
+            integration-source/books/pl/mathematical_analysis_ii.pdf
+            integration-source/books/pl/functional_analysis.pdf
+            integration-source/books/pl/measure_theory.pdf
+            integration-source/books/pl/extended_differentiation_integration.pdf
+            integration-source/books/pl/function_space_geometry.pdf
+            integration-source/books/pl/*.log
+            integration-source/books/pl/*.aux
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         if: always()
         with:
