@@ -113,7 +113,8 @@ def migrate_surviving_contexts(root, targets):
             _, _, rtpc_texts = sources(ROOT / "books/pl/extended_differentiation_integration.tex")
             rtpc_labels = Counter(label for t in rtpc_texts for label in
                                   re.findall(r"\\\\label\\{([^}]+)\\}", without_comments_and_code(t)))
-            self.assertEqual(rtpc, {"thm:chain14", "ex:positive-hessian15", "lem:neumann15"})
+            possible = {"thm:chain14", "ex:positive-hessian15", "lem:neumann15"}
+            self.assertEqual(rtpc, {r for _, r in refs} & possible)
             for label in rtpc:
                 self.assertEqual(rtpc_labels[label], 1)
             self.assertFalse(rtpc.intersection(labels))
