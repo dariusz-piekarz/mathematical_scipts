@@ -177,3 +177,6 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP13: kandydat `sources/pl/operator_theory_candidate/13-ciagly-rachunek-funkcyjny-i-przemienne-cstar-algebry.tex`; charaktery, Gelfand--Mazur, Gelfand--Naimark w przypadku przemiennym, zgodność widma, ciągły rachunek funkcyjny i zgodność z OP12, dodatniość i rzuty ortogonalne. AF31/32 zachowane. Raport `audits/operator_theory/OP13-audyt-wstepny-2026-11-29.md`. Kandydat nieaktywny, CI/PDF niezweryfikowane.
 - OP12: CI książki 46278918087 PASS i terminologia 46278918107 PASS; CI Atlasu 46278918246 w toku, kontrola wizualna otwarta.
+
+- OP13, stabilizacja 01: usunięto powtórzenie rzeczywistego twierdzenia Stone'a--Weierstrassa z AM2-38, pozostawiono redukcję zespoloną; doprecyzowano charaktery, inwolucję, zgodność widma i konstrukcję rachunku. Odsyłacze AM2-38 i FA-09 sprawdzone. Kandydat nieaktywny, 0 czystych stabilizacji. Raport `audits/operator_theory/OP13-audyt-stabilizacyjny-01-2026-11-29.md`.
+- OP12: CI Atlasu 46278918246 PASS dla aktywacji; kontrola wizualna PDF nadal otwarta.
