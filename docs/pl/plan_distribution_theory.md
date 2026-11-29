@@ -18,7 +18,7 @@ Zachować istniejące wyniki; zweryfikować kompletność i szczegółowość do
 
 #### DT-02 — Funkcje testowe i ścisłe granice induktywne
 
-**ISTNIEJE — audyt pokrycia.** Dawny DT-02. [Źródło](../../chapters/pl/distribution_theory/02-funkcje-testowe-i-scisle-granice-induktywne.tex).
+**AKTYWNY — rozpoczęto ponowny audyt szczegółowości według standardu DG-01; kompilacja i kontrola niezależna oczekują.** Dawny DT-02. [Źródło](../../chapters/pl/distribution_theory/02-funkcje-testowe-i-scisle-granice-induktywne.tex).
 
 Zachować istniejące wyniki; zweryfikować kompletność i szczegółowość dowodów, przykłady i odsyłacze.
 
