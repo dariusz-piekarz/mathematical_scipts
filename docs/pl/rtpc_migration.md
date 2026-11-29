@@ -138,3 +138,7 @@ CI 46257502317: pełny PASS. Wzmocniono tożsamość wahania miary LS i udowodni
 ## Iteracja 31 — audyt KS, część I
 
 CI 46258055643: pełny PASS. Sprawdzono definicję, lokalność, kryteria miarowe, defekt wahania, impulsy i granice miarowe. Dodano kryterium impulsów przy przeliczalnym zbiorze skupienia, odsyłacz do tożsamości LS-BV oraz etykietę regulowania. Zweryfikowano 11 odsyłaczy ME, rozszerzono regresję. Raport audits/extended_differentiation_integration/07-chapter-11-audit-2026-11-29.md. Rozdział 11 pozostaje w audycie; ukończone pierwsze przejście 10/34. Ponowny CI i niezależny audyt otwarte.
+
+## Iteracja 32 — domknięcie audytu KS
+
+CI 46258468958 dla 0a09dbd: pełny PASS. Sprawdzono pozostałe dowody rozdziału 11, poprawiono odsyłacz AC i terminologię. Dodano wniosek o jednostajnej zbieżności pierwotnych KS dla ograniczonego integratora przy wspólnym cechowaniu i dokładny wzór utraty wahania po prawostronnej normalizacji. Raport audits/extended_differentiation_integration/07-chapter-11-audit-2026-11-29.md. Pierwsze przejście 11/34, dalej rachunek całek cechowanych i Daniell–Stone. Ponowny CI i niezależna kontrola pozostają otwarte.
