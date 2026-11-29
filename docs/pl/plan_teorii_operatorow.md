@@ -180,3 +180,5 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP13, stabilizacja 01: usunięto powtórzenie rzeczywistego twierdzenia Stone'a--Weierstrassa z AM2-38, pozostawiono redukcję zespoloną; doprecyzowano charaktery, inwolucję, zgodność widma i konstrukcję rachunku. Odsyłacze AM2-38 i FA-09 sprawdzone. Kandydat nieaktywny, 0 czystych stabilizacji. Raport `audits/operator_theory/OP13-audyt-stabilizacyjny-01-2026-11-29.md`.
 - OP12: CI Atlasu 46278918246 PASS dla aktywacji; kontrola wizualna PDF nadal otwarta.
+
+- OP13, stabilizacja 02: aktywne źródło `chapters/pl/operator_theory/13-ciagly-rachunek-funkcyjny-i-przemienne-cstar-algebry.tex`, master, katalog i regresja parsera; dodatkowe uściślenia dowodów. CI/PDF niezweryfikowane, 0 czystych stabilizacji. Raport `audits/operator_theory/OP13-audyt-stabilizacyjny-02-2026-11-29.md`.

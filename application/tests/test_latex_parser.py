@@ -240,6 +240,33 @@ class ParserTests(unittest.TestCase):
         ):
             self.assertIn(target, targets)
 
+    def test_operator_theory_thirteenth_chapter_references(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/13-ciagly-rachunek-funkcyjny-i-przemienne-cstar-algebry.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-13")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        targets = {r.target for r in doc.references}
+        for target in (
+            "thm:op09-spectrum-nonempty",
+            "lem:op09-neumann",
+            "lem:op13-gelfand-mazur",
+            "thm:op09-spectral-radius",
+            "thm:op12-holomorphic-calculus",
+            "lem:op13-normal-radius",
+            "thm:op13-gelfand-spectrum",
+            "lem:op13-stone-weierstrass",
+            "thm:op02-selfadjoint-norm",
+            "lem:op13-spectral-permanence",
+            "thm:op13-commutative-cstar",
+            "thm:op13-continuous-calculus",
+            "def:op12-holomorphic-calculus",
+            "def:op12-riesz-projection",
+            "FA-09::cor:alaoglu-norm",
+            "AM2-38::ma2:thm:approx-stone-weierstrass",
+        ):
+            self.assertIn(target, targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))
