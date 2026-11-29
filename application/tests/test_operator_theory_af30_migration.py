@@ -31,10 +31,12 @@ class AF30MigrationPreflight(unittest.TestCase):
         self.assertIn(manifest["source_path"], registered)
         self.assertLessEqual(set(manifest["target_paths"].values()), registered)
         refs = re.compile(r"\\(?:ref|eqref|pageref|autoref|cref|Cref)\s*\{([^{}]+)\}")
+        consumers = []
         for path in sorted(registered - {manifest["source_path"]}):
             for number, line in enumerate(read(path).splitlines(), 1):
                 if set(refs.findall(line)).intersection(old) or "FA-30" in line or "AF-30" in line:
-                    print(f"AF30 consumer {path}:{number}: {line.strip()}")
+                    consumers.append(f"{path}:{number}: {line.strip()}")
+        self.assertEqual(consumers, [], "Remaining AF30 references:\n" + "\n".join(consumers))
 
 
 if __name__ == "__main__":
