@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -43,7 +44,8 @@ class LocalStoreTests(unittest.TestCase):
     def verify(self, raw=None, **kwargs):
         r = store.verify_store(profile(b"weights") if raw is None else raw,
                                expected_manifest_sha256=kwargs.get("pin", self.pin),
-                               root_fd=kwargs.get("fd", self.fd))
+                               root_fd=kwargs.get("fd", self.fd),
+                               outer_deadline=kwargs.get("deadline"))
         for flag in ("model_verified", "runtime_verified", "license_verified",
                      "offline_verified", "limits_enforced", "available", "model_called",
                      "execution_allowed", "certificate", "external_transfer_allowed",
@@ -104,6 +106,45 @@ class LocalStoreTests(unittest.TestCase):
         with patch.object(store.blobs, "verify_manifest_blobs", wraps=original) as spy:
             self.assertEqual(self.verify()["status"], "store_snapshot_verified")
         self.assertIn("outer_deadline", spy.call_args.kwargs)
+
+    def test_expired_or_invalid_outer_deadline(self):
+        for deadline, error in ((time.monotonic() - 1, "store_timeout"),
+                                (float("nan"), "invalid_deadline"),
+                                (True, "invalid_deadline")):
+            with self.subTest(deadline=deadline), patch.object(store, "_directory") as opened:
+                self.assertEqual(self.verify(deadline=deadline)["error"], error)
+                opened.assert_not_called()
+
+    def test_combined_artifact_preflight(self):
+        payload = b"synthetic runtime"
+        path = self.root / "runtime"
+        path.write_bytes(payload)
+        digest = hashlib.sha256(payload).hexdigest()
+        with path.open("rb") as stream:
+            def preflight(pin=self.pin):
+                return store.preflight_local_artifacts(
+                    profile(b"weights"), runtime_fd=stream.fileno(), root_fd=self.fd,
+                    expected_runtime_sha256=digest, expected_manifest_sha256=pin)
+            with patch.object(store.binary, "verify_runtime_binary",
+                              wraps=store.binary.verify_runtime_binary) as b, \
+                 patch.object(store, "verify_store", wraps=store.verify_store) as s:
+                result = preflight()
+                self.assertEqual(b.call_args.kwargs["outer_deadline"],
+                                 s.call_args.kwargs["outer_deadline"])
+            self.assertEqual(result["status"], "artifact_preflight_observed")
+            self.assertEqual(result["runtime_binary_sha256"], digest)
+            self.assertEqual(result["manifest_sha256"], self.pin)
+            self.assertEqual(result["verified_blob_count"], 3)
+            for flag in ("available", "execution_allowed", "offline_verified",
+                         "runtime_verified", "model_verified", "license_verified"):
+                self.assertFalse(result[flag])
+            stream.seek(0)
+            rejected = preflight("0" * 64)
+            self.assertEqual(rejected["status"], "blocked")
+            self.assertFalse(rejected["artifact_preflight_observed"])
+            self.assertIsNone(rejected["runtime_binary_sha256"])
+            self.assertFalse(stream.closed)
+            self.assertTrue(os.fstat(self.fd).st_ino)
 
     def test_blob_timeout_uses_store_diagnostic(self):
         with patch.object(store.blobs, "verify_manifest_blobs",

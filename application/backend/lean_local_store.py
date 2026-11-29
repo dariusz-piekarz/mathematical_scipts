@@ -5,6 +5,7 @@ inference, path input from GUI, or claim about the runtime's actual store.
 """
 from __future__ import annotations
 
+import math
 import os
 import re
 import stat
@@ -16,6 +17,7 @@ from backend import lean_local_artifact as artifact
 from backend import lean_local_blobs as blobs
 from backend import lean_local_manifest as manifest
 from backend import lean_local_runtime as runtime
+from backend import lean_local_runtime_binary as binary
 
 VERSION = "0.1.0"
 _COMPONENT = re.compile(r"[a-z0-9][a-z0-9_.-]*")
@@ -50,7 +52,7 @@ def _regular(stack, parent, component):
 
 
 def verify_store(raw_profile: bytes | None, *, expected_manifest_sha256: str,
-                 root_fd: int) -> dict:
+                 root_fd: int, outer_deadline: float | None = None) -> dict:
     """Verify a snapshot of legacy library/model:tag under caller-owned root.
 
     The caller must open and trust the local models root, control it and its
@@ -88,6 +90,15 @@ def verify_store(raw_profile: bytes | None, *, expected_manifest_sha256: str,
     if not all(_COMPONENT.fullmatch(x) for x in (name, tag)):
         return reject("unsupported_store_model_name")
     deadline = time.monotonic() + profile["limits"]["timeout_seconds"]
+    if outer_deadline is not None:
+        try:
+            if type(outer_deadline) not in (int, float) or not math.isfinite(outer_deadline):
+                return reject("invalid_deadline")
+        except (ValueError, OverflowError):
+            return reject("invalid_deadline")
+        deadline = min(deadline, outer_deadline)
+    if time.monotonic() >= deadline:
+        return reject("store_timeout")
 
     try:
         if not stat.S_ISDIR(os.fstat(root_fd).st_mode):
@@ -177,3 +188,63 @@ def verify_store(raw_profile: bytes | None, *, expected_manifest_sha256: str,
                 "error": "runtime_attestation_required"}
     except (OSError, ValueError, OverflowError):
         return reject("store_io_error")
+
+
+def preflight_local_artifacts(raw_profile: bytes | None, *, runtime_fd: int,
+                              root_fd: int, expected_runtime_sha256: str,
+                              expected_manifest_sha256: str) -> dict:
+    """Combine independent local artifact snapshots under one deadline.
+
+    Trusted caller owns both descriptors and controls writers. Binary reads
+    advance the caller's offset. No path launch, download, model execution,
+    signature or license attestation, or guarantee of later immutability.
+    """
+    checked = runtime.validate_profile(raw_profile)
+    base = {**checked, "status": "blocked", "profile": None,
+            "artifact_preflight_observed": False,
+            "runtime_binary_sha256": None, "manifest_sha256": None,
+            "verified_blob_count": 0, "verified_bytes": 0}
+
+    def reject(error):
+        return {**base, "error": error}
+
+    if checked["status"] != "profile_validated":
+        return reject("profile_invalid")
+    if not supported():
+        return reject("store_platform_unsupported")
+    if any(type(fd) is not int or fd < 0 for fd in (runtime_fd, root_fd)):
+        return reject("invalid_descriptor")
+    if not runtime._match(runtime._SHA, expected_runtime_sha256):
+        return reject("runtime_digest_required")
+    if type(expected_manifest_sha256) is not str or not manifest._SHA.fullmatch(expected_manifest_sha256):
+        return reject("manifest_digest_required")
+    deadline = time.monotonic() + checked["profile"]["limits"]["timeout_seconds"]
+    try:
+        initial = artifact._snapshot(os.fstat(runtime_fd))
+        initial_root = artifact._snapshot(os.fstat(root_fd))
+        verified_binary = binary.verify_runtime_binary(
+            raw_profile, runtime_fd, expected_runtime_sha256=expected_runtime_sha256,
+            outer_deadline=deadline)
+        if verified_binary["status"] != "runtime_binary_integrity_verified":
+            return reject(verified_binary["error"])
+        if time.monotonic() >= deadline:
+            return reject("artifact_preflight_timeout")
+        verified_store = verify_store(raw_profile, root_fd=root_fd,
+                                      expected_manifest_sha256=expected_manifest_sha256,
+                                      outer_deadline=deadline)
+        if verified_store["status"] != "store_snapshot_verified":
+            return reject(verified_store["error"])
+        if (artifact._snapshot(os.fstat(runtime_fd)) != initial
+                or artifact._snapshot(os.fstat(root_fd)) != initial_root):
+            return reject("artifact_preflight_changed")
+        if time.monotonic() >= deadline:
+            return reject("artifact_preflight_timeout")
+        return {**base, "status": "artifact_preflight_observed",
+                "artifact_preflight_observed": True,
+                "runtime_binary_sha256": verified_binary["runtime_binary_sha256"],
+                "manifest_sha256": verified_store["manifest_sha256"],
+                "verified_blob_count": verified_store["verified_blob_count"],
+                "verified_bytes": verified_store["verified_bytes"],
+                "error": "runtime_attestation_required"}
+    except (OSError, ValueError, OverflowError):
+        return reject("artifact_preflight_io_error")
