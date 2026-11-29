@@ -1,0 +1,54 @@
+name: RTPC - publish validated integration
+on:
+  push:
+    branches:
+      - rtpc-migracja-kandydat
+    paths:
+      - '.github/workflows/rtpc-publish-validated.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ea5258dbc314e514c54ab9c41d5be6ddfb2e72ef
+      - name: Confirm the approved integrated run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/$GITHUB_REPOSITORY/actions/runs/46305349252 | python3 -c 'import json,sys; r=json.load(sys.stdin); assert r["conclusion"]=="success" and r["head_sha"]=="e5b0da50fbdbef6004a61c41187a0fe978b02df9",r'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rtpc-final-integration-preflight
+          path: validated-payload
+          run-id: 46305349252
+          github-token: ${{ github.token }}
+      - name: Publish only the validated changes to a review branch
+        run: |
+          set -euo pipefail
+          test -s validated-payload/integration.patch
+          git apply --check --index validated-payload/integration.patch
+          git apply --index validated-payload/integration.patch
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "RTPC/FSG: verified migration (CI 46305349252)"
+          target=rtpc-integracja-zweryfikowana
+          if git push origin "HEAD:refs/heads/$target"; then
+            echo "Full validated branch: $target" >> "$GITHUB_STEP_SUMMARY"
+          else
+            # Some installations deny GITHUB_TOKEN permission to modify workflows.
+            # Preserve the exact validated source changes on a separate branch;
+            # never merge the partial branch automatically.
+            git reset --soft HEAD^
+            git restore --source=HEAD --staged --worktree .github/workflows
+            git diff --cached --check
+            git commit -m "RTPC/FSG: validated source changes; CI files require separate authorization"
+            git push origin "HEAD:refs/heads/$target-source"
+            echo "Source-only branch: $target-source (requires validated workflow patch)" >> "$GITHUB_STEP_SUMMARY"
+          fi
