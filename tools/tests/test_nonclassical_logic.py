@@ -141,6 +141,53 @@ class NonclassicalLogicTests(unittest.TestCase):
             self.assertEqual(visited, set(range(6)))
             self.assertEqual(len(edges), len(visited) - 1)
 
+    def test_triangular_positive_cuts(self):
+        from fractions import Fraction as Q
+
+        a, b, c = Q(-2), Q(1), Q(5)
+        grid = [Q(i, 12) for i in range(-48, 85)]
+        for alpha in (Q(1, 4), Q(1, 2), Q(3, 4), Q(1)):
+            for x in grid:
+                membership = max(Q(0), min((x-a)/(b-a), (c-x)/(c-b)))
+                self.assertEqual(membership >= alpha,
+                                 a+alpha*(b-a) <= x <= c-alpha*(c-b))
+        self.assertEqual(max(Q(0), min(Q(-1), Q(2))), Q(0))
+
+    def test_finite_mv_noncompactness_witness(self):
+        from fractions import Fraction as Q
+
+        for n_max in range(1, 33):
+            p, q = Q(1, 2), 1-Q(1, 2*n_max)
+            for n in range(1, n_max+1):
+                power = max(Q(0), 1-n*(1-q))
+                self.assertEqual(min(Q(1), 1-p+power), 1)
+            self.assertLess(max(q, 1-p), 1)
+            for k in range(2*n_max+1):
+                x = Q(k, 2*n_max)
+                m = 2*n_max
+                self.assertEqual(max(Q(0), 1-m*(1-x)),
+                                 max(Q(0), 1-(m+1)*(1-x)))
+
+    def test_signed_sequent_rule_boundary_cases(self):
+        from itertools import product
+
+        values = (0, 1, 2)
+        operations = (
+            (0, lambda args: 1),
+            (1, lambda args: 2-args[0]),
+            (2, lambda args: min(args)),
+            (2, lambda args: max(args)),
+        )
+        for arity, operation in operations:
+            tuples = list(product(values, repeat=arity))
+            for sign, actual, context in product(values, tuples, (False, True)):
+                conclusion = context or operation(actual) == sign
+                premises = [
+                    context or any(x != y for x, y in zip(actual, forbidden))
+                    for forbidden in tuples if operation(forbidden) != sign
+                ]
+                self.assertEqual(conclusion, all(premises))
+
     def test_peres_mermin_square(self):
         identity = ((1, 0), (0, 1))
         x = ((0, 1), (1, 0))
