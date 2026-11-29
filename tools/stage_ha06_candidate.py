@@ -35,7 +35,7 @@ def main():
     pattern = re.compile(r"\\label\{([^}]+)\}")
     labels = pattern.findall(candidate)
     moved = [label for row in (a, b, c) for label in row["labels"] + row["post_split_labels"]]
-    assert len(labels) == len(set(labels)) == 33
+    assert len(labels) == len(set(labels)) == 34
     assert set(labels) == set(moved + manifest["new_labels"])
     for row in (a, b, c):
         path = Path(row["source_path"])
@@ -103,7 +103,7 @@ def main():
     save(ap, cfg)
     manifest["status"] = "active"
     save(mp, manifest)
-    print("HA06 temporary relocation: 32 moved labels, 1 new label, 61 aliases")
+    print("HA06 temporary relocation: 32 moved labels, 2 new labels, 61 aliases")
 
 if __name__ == "__main__":
     main()
