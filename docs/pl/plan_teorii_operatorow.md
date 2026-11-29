@@ -182,3 +182,6 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 - OP12: CI Atlasu 46278918246 PASS dla aktywacji; kontrola wizualna PDF nadal otwarta.
 
 - OP13, stabilizacja 02: aktywne źródło `chapters/pl/operator_theory/13-ciagly-rachunek-funkcyjny-i-przemienne-cstar-algebry.tex`, master, katalog i regresja parsera; dodatkowe uściślenia dowodów. CI/PDF niezweryfikowane, 0 czystych stabilizacji. Raport `audits/operator_theory/OP13-audyt-stabilizacyjny-02-2026-11-29.md`.
+
+- OP14: kandydat `sources/pl/operator_theory_candidate/14-miary-spektralne-i-borelowski-rachunek-funkcyjny.tex`; miary spektralne, model cykliczny, twierdzenie spektralne, rachunek borelowski, rodzina spektralna, przypadek zwarty; rozkład polarny bez dublowania OP03, przykład mnożenia bez dublowania OP10. AF32 zachowane. Raport `audits/operator_theory/OP14-audyt-wstepny-2026-11-29.md`. Kandydat nieaktywny, CI/PDF niezweryfikowane.
+- OP13: Polish mathematical terminology 46279759078: success; Mathematical library application checks 46279759166: in_progress; Operator theory book 46279759189: success; kontrola wizualna otwarta.
