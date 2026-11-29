@@ -1,4 +1,4 @@
-% DT-25: szkic nieaktywny.
+% DT-25: szkic nieaktywny, audyt szczegółowy w toku.
 \section{Odwracanie transformacji Laplace'a i całka Bromwicha}
 \label{sec:dt-laplace-inversion}
 \providecommand{\atlasref}[2]{#2}
@@ -46,7 +46,10 @@ w punkcie $0$ nie wpływa na transformatę.
 
 \begin{definicja}[Symetrycznie obcięta całka Bromwicha]
 \label{def:dt-bromwich-truncation}
-Niech $a\in A(f)$ i $R>0$.
+Niech $a\in\R$, $R>0$ i niech $F$ będzie
+funkcją ciągłą na prostej $a+i\R$.
+W szczególności możemy przyjąć $F=\mathcal Lf$
+oraz $a\in A(f)$.
 Dla $t\in\R$ definiujemy
 \[
  B_{a,R}F(t)=\frac{1}{2\pi i}
@@ -59,6 +62,23 @@ oznaczamy ją przez $B_aF(t)$ i nazywamy
 symetryczną całką Bromwicha.
 \end{definicja}
 
+\begin{uwaga}[Różne znaczenia całki po prostej]
+\label{rem:dt-bromwich-convergence}
+W zapisie $\int_{a-i\infty}^{a+i\infty}$
+trzeba określić sposób przejścia do granicy.
+Zbieżność bezwzględna odpowiada całkowalności
+modułu funkcji podcałkowej po parametryzacji
+prostej. Implikacja od zbieżności bezwzględnej
+do zbieżności symetrycznej wynika z twierdzenia
+o zbieżności zmajoryzowanej.
+Istnienie granicy symetrycznej nie oznacza jednak
+istnienia dwóch niezależnych granic całek po
+półprostych $a+i[0,\infty)$ i $a+i(-\infty,0]$.
+W dalszej części zobaczymy przykład, w którym
+obie całki jednostronne po parametryzacji
+są rozbieżne, chociaż granica symetryczna istnieje.
+\end{uwaga}
+
 Parametryzacja $s=a+i\xi$, $-R\le\xi\le R$,
 daje $\mathrm ds=i\,\mathrm d\xi$ oraz
 \[
@@ -66,7 +86,9 @@ daje $\mathrm ds=i\,\mathrm d\xi$ oraz
           \int_{-R}^R e^{it\xi}F(a+i\xi)\,
                                      \mathrm d\lambda_1(\xi).
 \]
-Funkcja podcałkowa jest ciągła względem $\xi$:
+Dla $F=\mathcal Lf$, $a\in A(f)$,
+ciągłość funkcji podcałkowej względem $\xi$
+wynika z definicji transformaty:
 dla ciągu $\xi_n\to\xi$ stosujemy twierdzenie
 o zbieżności zmajoryzowanej do całek definiujących
 $F(a+i\xi_n)$, z majorantą $|g_a|$.
@@ -133,7 +155,13 @@ otrzymujemy
 \]
 dla prawie każdego $t$.
 Po podstawieniu wzoru na $\widehat{g_a}$
-i pomnożeniu obu stron przez $e^{at}$
+w prawej stronie mamy
+\[
+ e^{-at}f(t)=\frac1{2\pi}\int_\R
+                    e^{it\xi}F(a+i\xi)\,\mathrm d\lambda_1(\xi)
+\]
+dla prawie każdego $t$.
+Mnożąc obie strony przez dodatnią liczbę $e^{at}$,
 otrzymujemy $f=b$ prawie wszędzie.
 Całka określająca $b(t)$ jest bezwzględnie zbieżna
 dla każdego $t$, ponieważ
@@ -216,9 +244,13 @@ Dla każdego $a>-p$ mamy
  \int_\R|F(a+i\xi)|\,\mathrm d\lambda_1(\xi)
  =\frac{\pi}{a+p}.
 \]
-Ostatnią równość otrzymujemy przez podstawienie
-$\xi=(a+p)u$ i obliczenie całki funkcji
-$(1+u^2)^{-1}$ za pomocą funkcji $\arctan u$.
+Istotnie, po podstawieniu $\xi=(a+p)u$
+dla $q=a+p>0$ otrzymujemy
+\[
+ \int_\R\frac{\mathrm d\lambda_1(\xi)}{q^2+\xi^2}
+ =\frac1q\lim_{M\to\infty}
+      [\arctan u]_{-M}^M=\frac{\pi}{q}.
+\]
 Funkcja $f$ jest ciągła również w zerze, ponieważ
 $t e^{-pt}\to0$ przy $t\downarrow0$.
 Wszystkie założenia Twierdzenia~\ref{thm:dt-bromwich-l1}
@@ -247,7 +279,7 @@ Wtedy
 \]
 Jeżeli $\xi\ge q$, to $q^2+\xi^2\le2\xi^2$,
 a więc $|F(a+i\xi)|\ge1/(\sqrt2\,\xi)$.
-Całka z tej dolnej majoranty po $[q,\infty)$
+Całka z tego dolnego ograniczenia po $[q,\infty)$
 jest nieskończona. Dla dowolnego ustalonego $t$
 czynnik $|e^{(a+i\xi)t}|=e^{at}$ jest dodatnią
 stałą względem $\xi$. Całka Bromwicha nie jest
@@ -277,7 +309,11 @@ Dla $T>M>0$ całkowanie przez części daje
 \]
 Moduł prawej strony nie przekracza
 $1/M+1/T+(1/M-1/T)=2/M$.
-Z kryterium Cauchy'ego wynika istnienie granicy.
+Z kryterium Cauchy'ego wynika istnienie granicy:
+dla dowolnego $\epsilon>0$ wybieramy $M_0>2/\epsilon$,
+a wtedy różnica całek obciętych w punktach
+$T_1,T_2\ge M_0$ ma moduł nie większy
+niż $2/M_0<\epsilon$.
 
 Aby ją obliczyć, dla $\varepsilon>0$ kładziemy
 \[
@@ -287,11 +323,20 @@ Aby ją obliczyć, dla $\varepsilon>0$ kładziemy
 Całka jest bezwzględnie zbieżna: na $(0,1)$
 moduł ilorazu nie przekracza $1$, a na ogonie
 stosujemy majorantę $e^{-\varepsilon v}$.
-Dla $\varepsilon$ w zwartym podprzedziale
-$(0,\infty)$ można różniczkować pod całką,
-bo moduł pochodnej funkcji podcałkowej
-jest ograniczony przez $e^{-cv}$, gdzie $c>0$
-jest dolnym końcem tego podprzedziału.
+Ustalmy $\varepsilon>0$.
+Dla rzeczywistego przyrostu $h$ takiego, że
+$0<|h|<\varepsilon/2$, twierdzenie o wartości
+średniej zastosowane do wykładnika daje
+\[
+ \left|\frac{e^{-(\varepsilon+h)v}
+                -e^{-\varepsilon v}}h\frac{\sin v}v\right|
+ \le e^{-\varepsilon v/2},\qquad v>0.
+\]
+Prawa strona jest całkowalna, a iloraz
+różnicowy dąży punktowo do
+$-e^{-\varepsilon v}\sin v$.
+Twierdzenie o zbieżności zmajoryzowanej
+uzasadnia różniczkowanie pod całką.
 Zatem
 \[
  I'(\varepsilon)=-\int_0^\infty e^{-\varepsilon v}
@@ -350,10 +395,17 @@ Całka z modułu funkcji podcałkowej wynosi
 $2R\|g\|_{L^1}<\infty$, więc twierdzenie Fubiniego
 pozwala zamienić kolejność całkowania.
 Dla $v\ne t$ całka wewnętrzna po $\xi$ wynosi
-$2\sin(R(t-v))/(t-v)$, a w punkcie $v=t$
-przyjmuje wartość $2R$.
-Po podstawieniu $u=v-t$ i rozdzieleniu
-całki na obie półproste dostajemy
+\[
+ \int_{-R}^R e^{i(t-v)\xi}\,\mathrm d\lambda_1(\xi)
+ =\frac{e^{iR(t-v)}-e^{-iR(t-v)}}{i(t-v)}
+ =\frac{2\sin(R(t-v))}{t-v}.
+\]
+W punkcie $v=t$ całkujemy stałą $1$,
+więc wartość jest równa $2R$.
+Po podstawieniu $u=v-t$ jądro ma postać
+$\sin(Ru)/u$ i jest parzyste.
+W całce po ujemnej półprostej podstawiamy
+jeszcze $u\mapsto -u$. Dostajemy
 \[
  e^{-at}B_{a,R}F(t)=\frac1\pi
  \int_0^\infty [g(t+u)+g(t-u)]
@@ -468,6 +520,21 @@ Część urojona znika przez nieparzystość,
 a część rzeczywista dąży do $1/2$.
 Zgodnie z wcześniejszym przykładem całka
 nie jest bezwzględnie zbieżna.
+Co więcej, przy $t=0$ nie istnieją oddzielne
+całki po dodatniej i ujemnej półosi parametru.
+Dla dodatniej półosi mamy
+\[
+ \operatorname{Im}\int_0^R\frac1{q+i\xi}\,
+                               \mathrm d\lambda_1(\xi)
+ =-\int_0^R\frac{\xi}{q^2+\xi^2}\,\mathrm d\lambda_1(\xi)
+ =-\frac12\log\frac{q^2+R^2}{q^2}.
+\]
+Wyrażenie dąży do $-\infty$.
+Na ujemnej półosi część urojona dąży do $+\infty$
+przez nieparzystość. To przykład sytuacji
+z Uwagi~\ref{rem:dt-bromwich-convergence}:
+istnieje granica symetryczna pomimo braku
+zbieżności obu osobno rozpatrywanych całek.
 \end{przyklad}
 
 
@@ -560,9 +627,21 @@ Pokażemy najpierw potrzebne własności funkcji
 o ograniczonym wahaniu. Dla rzeczywistej funkcji
 $k$ na $[0,d]$ oznaczmy przez $V(u)$ jej wahanie
 całkowite na $[0,u]$, z $V(0)=0$.
-Dla $0\le x<y\le d$ przez dołączenie punktu $x$
-do podziału i łączenie podziałów otrzymujemy
-$V(y)-V(x)=\operatorname{Var}_{[x,y]}k$.
+Dla $0\le x<y\le d$ wykażemy addytywność
+wahania. Do dowolnego podziału $[0,y]$
+dołączamy punkt $x$. Nierówność trójkąta
+pokazuje, że suma przyrostów modułów nie maleje,
+a po dołączeniu $x$ rozdziela się na sumy
+dla $[0,x]$ i $[x,y]$. Po wzięciu supremum
+otrzymujemy $V(y)\le V(x)+\operatorname{Var}_{[x,y]}k$.
+Odwrotnie, dla dowolnego $\epsilon>0$
+wybieramy podziały obu przedziałów,
+których sumy są większe od odpowiednich
+wahań pomniejszonych o $\epsilon$.
+Łącząc je, dostajemy podział $[0,y]$,
+a stąd $V(y)\ge V(x)+\operatorname{Var}_{[x,y]}k-2\epsilon$.
+Przechodząc do granicy $\epsilon\downarrow0$,
+otrzymujemy $V(y)-V(x)=\operatorname{Var}_{[x,y]}k$.
 Stąd $V(y)-V(x)\ge|k(y)-k(x)|$.
 Funkcje $(V+k)/2$ oraz $(V-k)/2$ są niemalejące,
 ograniczone i ich różnica jest równa $k$.
@@ -672,6 +751,51 @@ Suma tych dolnych oszacowań jest nieskończona
 przez porównanie z szeregiem harmonicznym.
 Zatem dla prostej $a=0$ zbieżność symetryczna
 nie jest zbieżnością bezwzględną.
+\end{przyklad}
+
+\begin{przyklad}[Ograniczone wahanie bez warunku Diniego]
+\label{ex:dt-bromwich-bv-not-dini}
+Niech $d=e^{-2}$ oraz
+\[
+ f(u)=
+ \begin{cases}
+ 1/\log(1/u),&0<u\le d,\\
+ 0,&u\le0\text{ lub }u>d.
+ \end{cases}
+\]
+Na $(0,d]$ funkcja jest niemalejąca,
+ponieważ jej pochodna wynosi
+$1/(u(\log(1/u))^2)>0$.
+Jej granica w zerze jest równa $0$,
+a wartość w $d$ wynosi $1/2$.
+Funkcja rośnie od $0$ do $1/2$, po czym
+ma skok do $0$, więc jej wahanie na $\R$
+jest równe $1$.
+Jest też ograniczona i ma zwarty nośnik,
+zatem dla każdego $a\in\R$
+\[
+ \int_\R e^{-au}|f(u)|\,\mathrm d\lambda_1(u)
+ \le \frac d2 e^{|a|d}<\infty.
+\]
+Stąd $A(f)=\R$.
+
+Dla $a=0$ oraz $t=0$ warunek Diniego
+nie jest spełniony. Dla $0<\epsilon<d$
+podstawiamy $v=\log(1/u)$:
+\[
+ \int_\epsilon^d\frac{f(u)}u\,\mathrm d\lambda_1(u)
+ =\int_2^{\log(1/\epsilon)}\frac{\mathrm d\lambda_1(v)}v
+ =\log\log(1/\epsilon)-\log 2.
+\]
+Granica przy $\epsilon\downarrow0$ wynosi $+\infty$.
+Całka w warunku Diniego jest zatem nieskończona
+na każdym prawostronnym otoczeniu zera.
+Mimo to z Twierdzenia~\ref{thm:dt-bromwich-jordan}
+mamy $B_a(\mathcal Lf)(0)=0$ dla każdego $a\in\R$,
+gdyż obie granice jednostronne funkcji $f$ są zerowe.
+Twierdzenie Dirichleta--Jordana obejmuje więc
+także funkcje, do których lokalne kryterium
+Diniego nie ma zastosowania.
 \end{przyklad}
 
 
