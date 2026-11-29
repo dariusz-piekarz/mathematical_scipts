@@ -110,3 +110,7 @@ CI 46250833454 dla 5eac165: pełny PASS. Włączono dwa rozdziały migracyjne AM
 ## Iteracja 24 — rozdzielenie całek wektorowych i uzgodnienie ME-30
 
 CI 46251537645 dla 3cd0fc8: pełny PASS. AF-15B podzielono na siedem rozdziałów: Bochner i mierzalność, Birkhoff, Dunford, Pettis, Gelfand, miary i porównania całek, różniczkowanie i RNP. Zachowano wszystkie 118 etykiet, dodano dwie (Bochner dla dowolnej miary, wariacja miary generowanej). Mapa 23 odpowiedników ME-30 w docs/pl/rtpc_me30_reconciliation.md; hipotezy wymagają jeszcze szczegółowego uzgodnienia przed wycofaniem powtórzeń. Źródła aktywne niezmienione. Nowy układ wymaga ponownego CI i wizualnego audytu.
+
+## Iteracja 25 — Daniell–Stone i konsekwencje operatorowe
+
+CI 46252009280 dla 647eec9: pełny PASS. Dodano rozdział porównawczy: uzupełnienie kraty w normie Daniella, gęstość w Lp dla 1<=p<infty (także wektorowym), rozszerzenie do operatora Bochnera, identyfikacja miary dla całki Riemanna i RS z niemalejącym prawostronnie ciągłym integratorem, kontrprzykład dla L-infty i ograniczenia konstrukcji wobec KH. Sprawdzono rzeczywiste etykiety ME-32. Pełna konstrukcja Daniella–Stone'a pozostaje w ME-32, bez powielania dowodu reprezentacji. Źródła aktywne niezmienione. Nowy materiał wymaga ponownego CI i audytu.
