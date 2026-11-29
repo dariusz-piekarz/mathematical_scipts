@@ -70,3 +70,12 @@ W każdym audycie sprawdzamy konsekwentnie te terminy w treści, twierdzeniach, 
 
 - Angielskie *hyperreal numbers* tłumaczymy wyłącznie jako **liczby hiperrzeczywiste**. Stosujemy formy „liczba hiperrzeczywista”, „liczb hiperrzeczywistych”, „ciało liczb hiperrzeczywistych”, „liczbami hiperrzeczywistymi”. Nie stosujemy form „hiperrealny”, „hiperrealne” ani ich odmian.
 - Zasada globalna, obowiązująca we wszystkich polskojęzycznych skryptach, planach, podpisach i audytach. Zachowujemy stabilne etykiety LaTeX i angielskie identyfikatory.
+
+
+## Notacja miary Lebesgue'a
+
+- Zupełną miarę Lebesgue'a na $\mathbb R^n$ oznaczamy przez $\lambda_n$ (w szczególności $\lambda_1$ na prostej); indeks odpowiada przyjętemu symbolowi wymiaru, np. $\lambda_d$.
+- Miarę zewnętrzną oznaczamy przez $\lambda_n^*$, miarę borelowską przez $\lambda_n^B$, a sigma-ciało zbiorów mierzalnych w sensie Lebesgue'a przez $\mathcal L_n$.
+- Całki Lebesgue'a zapisujemy jako $\int_A f(x)\,\mathrm d\lambda_n(x)$ lub bezargumentowo $\int_A f\,\mathrm d\lambda_n$. Zachowujemy $\mathrm dx$ w klasycznym rachunku Riemanna i odpowiednią notację całek stochastycznych oraz form różniczkowych.
+- Nie zastępujemy mechanicznie symboli $\lambda$, $m$, $\mathcal L^n$ ani różniczek: mogą oznaczać inne obiekty matematyczne.
+- Kontrola: `python tools/check_lebesgue_notation.py`; testy skanera: `python tools/check_lebesgue_notation.py --self-test`. Niepewne przypadki wymagają odczytania kontekstu; wynik skanera nie jest pełnym audytem semantycznym.
