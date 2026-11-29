@@ -15,7 +15,7 @@ Priorytet: znaczenie matematyczne, teoria dowodu, algebra i zastosowania w infor
 | NCL-05 | Logika modalna | istnieje |
 | NCL-06 | Semantyka Kripkego i pełność logik modalnych | odebrany |
 | NCL-07 | Logiki parakonsystentne i relewantne | odebrany |
-| NCL-08 | Logiki substrukturalne i algebry residuowane | rozpoczęty |
+| NCL-08 | Logiki substrukturalne i algebry residuowane | zamknięty po audycie kontrolnym |
 | NCL-09 | Logika liniowa i semantyka kategorialna | plan |
 | NCL-10 | Logiki temporalne (LTL, CTL, CTL*) | plan |
 | NCL-11 | Logika dynamiczna (PDL) | plan |
@@ -69,3 +69,9 @@ Każdy nowy rozdział: definicje, intuicje, semantyka, dowody, przykłady, kontr
 - Ponowna kontrola zależności wyników, zakresu twierdzeń i integralności: blob `221f7b416af9d5d261ce51e5fbd7db0a4875dadc` identyczny ze źródłem odebranym w CI 46236383747; 2505 wierszy, 44 etykiety, 58/58 odsyłaczy rozdziału, 600 unikatowych etykiet skryptu, brak wewnętrznych odsyłaczy do późniejszych wyników, zgodność ośmiu rozdziałów z katalogiem, poprawny bilans klamer, środowisk i 101 bloków matematycznych.
 - Niezależna kontrola algorytmiczna: 516 formuł nad zmiennymi p,q i stałą e o rozmiarze co najwyżej 5, 41862 sekwenty o łącznym rozmiarze co najwyżej 7 z formułami z tej rodziny. Przeszukiwanie wsteczne porównano z niezależnym generowaniem dowodów w przód od aksjomatów, według rosnącego rozmiaru sekwentów: 2230 odpowiedzi twierdzących, 39632 przeczących, zero rozbieżności. Sprawdzono równość miar dla 100461 instancji reguł wstecz oraz dopuszczalność 20370 cięć o przesłankach i wnioskach w badanym zakresie. Skończone testy nie stanowią dowodu ogólnych twierdzeń.
 - Nie wykryto usterek wymagających zmian źródła. Odbiór graficzny i logi dla identycznego źródła pozostają ważne; nie uruchamiano dodatkowego CI. Stabilizacja zakończona, osobny audyt kontrolny pozostaje otwarty.
+
+## NCL-08 — audyt kontrolny, 2026-11-29
+
+- Źródło niezmienione względem stabilizacji i odbioru PDF: blob `221f7b416af9d5d261ce51e5fbd7db0a4875dadc`, 2505 wierszy, 44 etykiety, 58/58 odsyłaczy rozdziału, 600 unikatowych etykiet skryptu, brak odsyłaczy wewnętrznych do późniejszych wyników, zgodność katalogu z plikiem głównym. CI 46236383747 potwierdzone jako zakończone sukcesem.
+- Niezależna kontrola pięciu skończonych krat rezyduowanych (kraty podzbiorów monoidu lewozerowego z dołączonym elementem neutralnym, monoidu maksimum i grupy cyklicznej rzędu 3, pięcioelementowa krata Łukasiewicza oraz sześci­oelementowa krata nierozdzielna): 248594 sprawdzenia bez rozbieżności. Sprawdzono łączność, neutralność, residuację, zagnieżdżanie residuów, zachowanie kresów, charakterystyki wymiany, osłabiania i kontrakcji oraz równoważność całkowitości z kontrakcją i iloczynu równego kresowi dolnemu. Testy są kontrolą uzupełniającą dowody ogólne.
+- Nie wykryto usterek wymagających zmian źródła. Nie uruchamiano dodatkowego CI. Wcześniejszy odbiór graficzny 25 stron rozdziału i logi zachowują ważność dla identycznego źródła. Audyt kontrolny zakończony, NCL-08 zamknięty. Kolejny etap: NCL-09 — logika liniowa i semantyka kategorialna.
