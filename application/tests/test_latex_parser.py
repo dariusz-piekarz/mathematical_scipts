@@ -221,6 +221,25 @@ class ParserTests(unittest.TestCase):
         ):
             self.assertIn(target, targets)
 
+    def test_operator_theory_twelfth_chapter_references(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/12-holomorficzny-rachunek-funkcyjny-i-rzuty-riesza.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-12")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        targets = {r.target for r in doc.references}
+        for target in (
+            "def:op09-spectrum",
+            "thm:op09-spectrum-nonempty",
+            "def:op12-holomorphic-calculus",
+            "lem:op09-neumann",
+            "thm:op12-holomorphic-calculus",
+            "thm:op11-generalized-eigenspace",
+            "thm:op11-riesz-schauder",
+            "cor:op11-local-resolvent",
+        ):
+            self.assertIn(target, targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))
