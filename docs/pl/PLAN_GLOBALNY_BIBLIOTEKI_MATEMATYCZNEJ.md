@@ -81,10 +81,10 @@ P0 w wątku AM ma ścisłą kolejność AM II → AM I → RTPC. FSG i inne rozp
 - **Audyt:** Podział aktywny; pełne CI książek AF/DT/HA PASS (46279890204), 38/38 plików regresji; PDF 150 stron. Nie oznacza to pełnego audytu matematycznego wszystkich rozdziałów. [Manifest podziału](../../catalog/distribution_harmonic_split_plan.json), [kontrola PDF](../../audits/distribution_harmonic_split_pdf_control_2026-11-29.md).
 - [Aktywny skrypt](../../books/pl/distribution_theory.tex).
 
-### HA — Analiza harmoniczna (16 aktywnych, 25 docelowo)
+### HA — Analiza harmoniczna (17 aktywnych, 25 docelowo)
 
 - **Rdzeń:** Szeregi Fouriera, operatory maksymalne, interpolacja rzeczywista, całki osobliwe, transformaty Hilberta i Riesza, mnożniki Fouriera, potencjały i przestrzenie funkcyjne, analiza harmoniczna na grupach.
-- **Plan / granice:** Uzupełnić HA02, HA05–08 (szeregi, DFT/FFT), HA19 (Lorentz), HA22–24 (wagi Muckenhoupta, Littlewood–Paley, Besow i Triebel–Lizorkin). Nie powielać teorii dystrybucji i podstaw transformacji Fouriera z DT.
+- **Plan / granice:** Uzupełnić HA02, HA05–08 (szeregi, DFT/FFT), HA22–24 (wagi Muckenhoupta, Littlewood–Paley, Besow i Triebel–Lizorkin). Nie powielać teorii dystrybucji i podstaw transformacji Fouriera z DT.
 - **Audyt:** Fizycznie przeniesiono 15 rozdziałów bez zmiany ich treści; zachowano historyczne etykiety i aliasy. Kompilacja HA PASS, PDF 160 stron. Audyty dawnego DT46–48 i DT52–53 dotyczą obecnie HA14–16 i HA20–21. Kontrola PDF wyrywkowa; nie oznacza to audytu wszystkich rozdziałów. HA17 dodano po dwóch kompilacjach kandydata PASS, kontroli wizualnej i audycie kontrolnym; regresje po aktywacji jeszcze niepotwierdzone. [Raport](../../audits/harmonic_analysis/ha17_audyt_kontrolny_2026-11-29.md).
 - [Aktywny skrypt](../../books/pl/harmonic_analysis.tex).
 

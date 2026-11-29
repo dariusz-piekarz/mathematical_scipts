@@ -1,6 +1,6 @@
 # Plan rozbudowy: Analiza harmoniczna (HA)
 
-Stan bazowy 29.11.2026 po podziale: 15 aktywnych, 10 nowych, 25 docelowo. Obecnie 16 aktywnych, 9 do opracowania; HA17 po aktywacji wymaga potwierdzenia regresji. [Pierwotny plan wspólny](../../catalog/distribution_theory_structure_plan.json); [manifest migracji](../../catalog/distribution_harmonic_split_plan.json).
+Stan bazowy 29.11.2026 po podziale: 15 aktywnych, 10 nowych, 25 docelowo. Obecnie 17 aktywnych, 8 do opracowania; HA17 po aktywacji wymaga potwierdzenia regresji. [Pierwotny plan wspólny](../../catalog/distribution_theory_structure_plan.json); [manifest migracji](../../catalog/distribution_harmonic_split_plan.json).
 
 ## Zasady
 
@@ -72,7 +72,7 @@ Kontrola twierdzeń pokryciowych, słabego typu (1,1), silnego typu (p,p), róż
 
 **ISTNIEJE — sprawdzić i uzupełnić.** Dawny DT-42. [Źródło](../../chapters/pl/harmonic_analysis/10-interpolacja-rzeczywista.tex).
 
-Kontrola interpolacji rzeczywistej, funkcji rozkładu i twierdzenia Marcinkiewicza; właściwy rachunek Lorentza w HA19.
+Po wydzieleniu materiału do HA19: podstawowa interpolacja, funkcje rozkładu, diagonalne twierdzenie Marcinkiewicza i lemat CZ. Dwa czyste przebiegi wspólnego kandydata i audyt kontrolny; regresje po aktywacji oczekują.
 
 #### HA-11 — Wartości główne, jądra całek osobliwych i mnożniki L2
 
@@ -124,7 +124,7 @@ Istniejące potencjały Bessela, Sobolew, zanurzenia, dualność i nieoznaczono�
 
 #### HA-19 — Przestrzenie Lorentza i przestrzenie interpolacyjne
 
-**KANDYDAT MIGRACJI — nieaktywny, pierwsze audyty matematyczne zakończone, stabilizacja trwa.** Dawny DT-51. [Kandydat HA-19](../../drafts/pl/harmonic_analysis/19-przestrzenie-lorentza-i-interpolacyjne.tex), [skrócony HA-10](../../drafts/pl/harmonic_analysis/10-interpolacja-rzeczywista.tex), [mapa 28 etykiet](../../catalog/ha19_relocation_draft.json), [audyt 01](../../audits/harmonic_analysis/ha19_audyt_01_lorentz_2026-11-29.md). Przestawienia, normy i zupełność oraz pary interpolacyjne, metody K i J sprawdzone z poprawkami ([audyt 02](../../audits/harmonic_analysis/ha19_audyt_02_KJ_2026-11-29.md)). Holmstedt, identyfikacja Lorentza i ogólny Marcinkiewicz sprawdzone z poprawkami ([audyt 03](../../audits/harmonic_analysis/ha19_audyt_03_Holmstedt_2026-11-29.md)). Pierwsze audyty HA10 i HA19 zakończone z poprawkami ([HA10](../../audits/harmonic_analysis/ha10_audyt_kandydata_2026-11-29.md)). Walidator relokacji i globalny indeks Atlasu PASS na tymczasowej aktywacji, naprawiono przepełnienie HA10; [raport stabilizacji](../../audits/harmonic_analysis/ha10_ha19_stabilizacja_01_2026-11-29.md). [CI 46286346220](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46286346220) nadal trwa. Pozostały końcowa diagnostyka, PDF, drugi czysty przebieg, audyt kontrolny i aktywacja. Aktywny HA10 pozostaje bez zmian.
+**AKTYWNY — dwa czyste przebiegi i audyt kontrolny; regresje po aktywacji oczekują.** Dawny DT-51. [Źródło](../../chapters/pl/harmonic_analysis/19-przestrzenie-lorentza-i-interpolacyjne.tex). [Raport audytu kontrolnego](../../audits/harmonic_analysis/ha10_ha19_audyt_kontrolny_2026-11-29.md). [Mapa relokacji](../../catalog/ha19_relocation_draft.json). Zachowano 28 etykiet przeniesionych, 6 pozostałych w HA10 oraz nową etykietę sekcji. [CI 1 PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46286346220), [CI 2 PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46286746828). Kontrola wizualna 18 stron według raportu stabilizacji; drugi przebieg: 661 rozdziałów, 1063 poprawne odsyłacze czytelnicze, 8 testów migracji.
 
 Funkcja rozkładu, przestawienie malejące, L^{p,q}, relacje z Lp i słabym Lp, zanurzenia, nierówności i interpolacja metodą K.
 
@@ -169,7 +169,7 @@ Kontrola istniejącej analizy na grupach lokalnie zwartych: Haar (ME), splot, re
 ## Kolejność
 
 1. HA17 — aktywowany, regresje po aktywacji do potwierdzenia.
-2. HA19 — Lorentz i interpolacja.
+2. HA19 — aktywowany, regresje po aktywacji do potwierdzenia.
 3. HA22–24 — wagi, Littlewood–Paley, Besow i Triebel–Lizorkin.
 4. HA01–08 — domknięcie teorii klasycznej, następnie DFT i FFT, w porządku numeracji.
 5. Kontrola istniejących HA09–16, HA18, HA20–21 i HA25; nie powtarzać wykonanej rozbudowy.
