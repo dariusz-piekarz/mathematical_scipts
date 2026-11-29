@@ -13,6 +13,10 @@ MASTER = ROOT / "books/pl/extended_differentiation_integration.tex"
 BASE = ROOT / "shared/pl/extended_differentiation_integration/candidate"
 LABEL = re.compile(r"\\label\{([^}]+)\}")
 REF = re.compile(r"\\(?:ref|eqref|pageref)\{([^}]+)\}")
+HYPERREF = re.compile(r"\\hyperref\[([^\]]+)\]")
+CHAPTER = re.compile(r"\\chapter\{")
+GROUP = re.compile(r"\\(begingroup|endgroup)\b")
+COUNTER = re.compile(r"\\(?:addtocounter|setcounter)\{(?:chapter|section)\}")
 INPUT = re.compile(r"\\input\{([^}]+)\}")
 ATLAS = re.compile(r"\\atlasref\{([A-Z0-9]+)-([0-9]+)::([^}]+)\}")
 ENV = re.compile(r"\\(begin|end)\{([^}]+)\}")
@@ -55,7 +59,7 @@ class Candidate(unittest.TestCase):
 
     def test_inputs(self):
         self.assertEqual(len(self.paths), len(set(self.paths)))
-        self.assertGreaterEqual(len(self.paths), 21)
+        self.assertEqual(len(self.paths), 34)
         self.assertEqual(set(self.paths), set(BASE.glob("*.tex")))
 
     def test_unique_labels(self):
@@ -69,7 +73,7 @@ class Candidate(unittest.TestCase):
         imports = set(re.findall(r"\\rtpcimport\{([^}]+)\}", self.master))
         missing = {}
         for p,s in self.sources.items():
-            unresolved = set(REF.findall(s)) - self.local - imports
+            unresolved = (set(REF.findall(s)) | set(HYPERREF.findall(s))) - self.local - imports
             if unresolved:
                 missing[p.name] = sorted(unresolved)
         self.assertEqual(missing, {})
@@ -80,37 +84,25 @@ class Candidate(unittest.TestCase):
             external.update(labels(read(ROOT / "books/pl" / (book + ".tex"))))
         self.assertEqual(imports - external, set())
 
-    def test_audited_external_atlas_refs(self):
-        audited = list(BASE.glob("new-0[456]-*.tex"))
-        audited += list(BASE.glob("new-00*.tex"))
-        audited += list(BASE.glob("new-11-*.tex"))
-        audited += list(BASE.glob("am1-3[67]-*.tex"))
-        audited += list(BASE.glob("am1-3[89]-*.tex"))
-        audited += list(BASE.glob("am1-41-*.tex"))
-        audited += list(BASE.glob("am1-40-*.tex"))
-        audited += list(BASE.glob("new-02-*.tex"))
-        audited += list(BASE.glob("am1-42-*.tex"))
-        audited += list(BASE.glob("am1-43-*.tex"))
-        audited += list(BASE.glob("af-14-*.tex"))
-        audited += list(BASE.glob("af-15-*.tex"))
-        audited += list(BASE.glob("am2-10-*.tex"))
-        audited += list(BASE.glob("am2-25-*.tex"))
-        audited += list(BASE.glob("af-15A-*.tex"))
-        audited += list(BASE.glob("af-15B-calki-*.tex"))
-        audited += list(BASE.glob("af-15B-birkhoff.tex"))
-        audited += list(BASE.glob("af-15B-dunford.tex"))
-        audited += list(BASE.glob("af-15B-pettis.tex"))
-        audited += list(BASE.glob("af-15B-gelfand.tex"))
-        audited += list(BASE.glob("af-15B-miary-i-porownanie-calek.tex"))
-        audited += list(BASE.glob("af-15B-rozniczkowanie-calek-wektorowych.tex"))
-        audited += list(BASE.glob("new-01-*.tex"))
-        for p in sorted(audited):
+    def test_all_external_atlas_refs(self):
+        for p in self.paths:
             for prefix,num,label in ATLAS.findall(read(p)):
                 with self.subTest(file=p.name, label=label):
                     self.assertIn(prefix, SOURCE_DIR, f"Unknown atlas prefix: {prefix}")
                     matches = list((ROOT / "chapters/pl" / SOURCE_DIR[prefix]).glob(num + "-*.tex"))
                     self.assertEqual(len(matches), 1)
                     self.assertIn(label, labels(read(matches[0])))
+
+    def test_chapter_structure(self):
+        for p, s in self.sources.items():
+            with self.subTest(file=p.name):
+                self.assertEqual(len(CHAPTER.findall(s)), 1)
+                self.assertFalse(COUNTER.search(s), "Manual chapter/section counter change")
+                depth = 0
+                for action in GROUP.findall(s):
+                    depth += 1 if action == "begingroup" else -1
+                    self.assertGreaterEqual(depth, 0)
+                self.assertEqual(depth, 0)
 
     def test_balanced_environments(self):
         for p,s in self.sources.items():
