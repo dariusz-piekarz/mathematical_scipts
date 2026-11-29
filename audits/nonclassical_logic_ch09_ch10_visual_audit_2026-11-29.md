@@ -21,3 +21,13 @@ Rozdział 10 obejmuje kraty ortomodularne, projekcję Sasakiego, poprawność i 
 Status: **walidacja techniczna i wizualna rozdziałów 09–10 pozytywna dla wskazanego artefaktu**. Nie utożsamiamy wyniku CI ani kontroli układu z niezależnym formalnym sprawdzeniem wszystkich dowodów. Wspólny workflow logiki jest osobnym zadaniem; jego wynik należy sprawdzić dla aktualnej rewizji.
 
 Nie rozszerzano zakresu o zadania do samodzielnego rozwiązania.
+
+## Kontrola po poprawkach matematycznych
+
+- Rewizja NCL: `210d7e1ab00c0dc2bb6d34fc6db2ed5ab9c9f39f`, [CI NCL 46258485853](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46258485853): 6/6 testów, kompilacja, kontrola końcowego logu i publikacja artefaktu — sukces.
+- [Wspólny CI logiki 46258459987](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46258459987) i [Atlas 46258460013](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46258460013): sukces na rewizji `456c38855a597228a3744f7b59e29891ec733467` zawierającej ostatnie zmiany treści NCL. Następna zmiana dotyczyła testów NCL.
+- [Najnowszy artefakt 15309521119](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46258485853/artifacts/15309521119): 269 stron, PDF 1738228 bajtów.
+- Ponowny przegląd miniatur stron pliku 229–269 i powiększeń diagramów na stronach 248, 251 i 258: bez widocznych usterek układu. Kontrola pobranego logu nie wykazała wskazanych wyżej błędów.
+- Kontrola matematyczna domknęła dowód przemienności par, usunęła zbędną hipotezę o ciele w twierdzeniu o braku naturalnego kopiowania, ujednoliciła zakres wartościowań OL/OML i doprecyzowała hipotezy jednoznaczności Wignera. Testy obejmują kwadrat Peresa–Mermina, kratę sześciokątną i przełączenia sieci dowodowych.
+
+Status: **NCL-09 i NCL-10 zaakceptowane technicznie i redakcyjnie w ramach ustalonego zakresu, z odnotowanymi wcześniej ograniczeniami dowodowymi.** Audyt matematyczny obejmował ręczne przeglądy i poprawki wybranych dowodów, a nie formalną weryfikację każdego twierdzenia w niezależnym asystencie dowodów. Wynik nie oznacza nowego audytu szczegółowego rozdziałów 01–08. Nie scalano gałęzi z main.
