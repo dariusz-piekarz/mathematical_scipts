@@ -20,12 +20,13 @@ Przypomnijmy oznaczenia z
 \atlasref{DT-24::def:dt-laplace-two}{definicji transformaty dwustronnej}.
 Dla mierzalnej funkcji $f:\R\to\C$ określamy
 \[
+ \begin{gathered}
  A(f)=\left\{a\in\R:\int_\R e^{-at}|f(t)|
-                       \,\mathrm d\lambda_1(t)<\infty\right\},
- \qquad
+                       \,\mathrm d\lambda_1(t)<\infty\right\},\\
  F(s)=\mathcal Lf(s)=\int_\R e^{-st}f(t)
                        \,\mathrm d\lambda_1(t),
  \quad \operatorname{Re}s\in A(f).
+ \end{gathered}
 \]
 Dla $a\in A(f)$ funkcja $g_a(t)=e^{-at}f(t)$
 należy do $L^1(\R;\C)$ i zachodzi
@@ -255,3 +256,293 @@ Ten przykład wymaga innej wersji twierdzenia
 o odwracaniu; brak bezwzględnej zbieżności
 nie przesądza o istnieniu granicy symetrycznej.
 \end{przyklad}
+
+\subsection{Symetryczne odwracanie w punktach nieciągłości}
+
+\begin{lemat}[Całka Dirichleta]
+\label{lem:dt-bromwich-dirichlet}
+Zachodzi
+\[
+ \lim_{T\to\infty}\int_0^T\frac{\sin v}{v}\,
+                       \mathrm d\lambda_1(v)=\frac{\pi}{2}.
+\]
+\end{lemat}
+\begin{proof}
+W zerze funkcję podcałkową uzupełniamy wartością $1$.
+Dla $T>M>0$ całkowanie przez części daje
+\[
+ \int_M^T\frac{\sin v}{v}\,\mathrm d\lambda_1(v)
+ =\left[-\frac{\cos v}{v}\right]_M^T
+   -\int_M^T\frac{\cos v}{v^2}\,\mathrm d\lambda_1(v).
+\]
+Moduł prawej strony nie przekracza
+$1/M+1/T+(1/M-1/T)=2/M$.
+Z kryterium Cauchy'ego wynika istnienie granicy.
+
+Aby ją obliczyć, dla $\varepsilon>0$ kładziemy
+\[
+ I(\varepsilon)=\int_0^\infty e^{-\varepsilon v}
+               \frac{\sin v}{v}\,\mathrm d\lambda_1(v).
+\]
+Całka jest bezwzględnie zbieżna: na $(0,1)$
+moduł ilorazu nie przekracza $1$, a na ogonie
+stosujemy majorantę $e^{-\varepsilon v}$.
+Dla $\varepsilon$ w zwartym podprzedziale
+$(0,\infty)$ można różniczkować pod całką,
+bo moduł pochodnej funkcji podcałkowej
+jest ograniczony przez $e^{-cv}$, gdzie $c>0$
+jest dolnym końcem tego podprzedziału.
+Zatem
+\[
+ I'(\varepsilon)=-\int_0^\infty e^{-\varepsilon v}
+                      \sin v\,\mathrm d\lambda_1(v)
+                 =-\frac1{1+\varepsilon^2}.
+\]
+Ostatni wzór wynika z całkowania funkcji
+$e^{(-\varepsilon+i)v}$ i wzięcia części urojonej.
+Ponadto $|I(\varepsilon)|\le1/\varepsilon$,
+więc $I(\varepsilon)\to0$ przy $\varepsilon\to\infty$.
+Całkując pochodną od $\varepsilon$ do nieskończoności,
+otrzymujemy $I(\varepsilon)=\pi/2-\arctan\varepsilon$.
+
+Pozostaje uzasadnić przejście $\varepsilon\downarrow0$.
+Dla $w(v)=e^{-\varepsilon v}/v$ na $[M,T]$
+mamy $w'\le0$. Całkowanie przez części daje
+\[
+ \left|\int_M^T w(v)\sin v\,\mathrm d\lambda_1(v)\right|
+ \le w(M)+w(T)+\int_M^T|w'(v)|\,\mathrm d\lambda_1(v)
+ =2w(M)\le2/M.
+\]
+To oszacowanie jest niezależne od $\varepsilon>0$.
+Na $[0,M]$ twierdzenie o zbieżności zmajoryzowanej
+pozwala przejść do granicy $\varepsilon\downarrow0$.
+Oba ogony, z tłumieniem i bez niego, mają moduł
+nie większy niż $2/M$. Wybierając najpierw duże
+$M$, a następnie małe $\varepsilon$, dostajemy
+żądaną wartość granicy $\pi/2$.
+\end{proof}
+
+\begin{twierdzenie}[Odwracanie przy lokalnym warunku Diniego]
+\label{thm:dt-bromwich-dini}
+Niech $a\in A(f)$, $t\in\R$ i $g=e^{-a(\cdot)}f$.
+Załóżmy, że istnieją skończone granice jednostronne
+$g(t+)$, $g(t-)$ oraz liczba $\delta>0$ taka, że
+\[
+ \int_0^\delta
+ \frac{|g(t+u)-g(t+)|+|g(t-u)-g(t-)|}{u}
+                                      \,\mathrm d\lambda_1(u)<\infty.
+\]
+Wówczas istnieje granica symetryczna i
+\[
+ B_aF(t)=e^{at}\frac{g(t+)+g(t-)}2
+                  =\frac{f(t+)+f(t-)}2.
+\]
+\end{twierdzenie}
+\begin{proof}
+Z tożsamości łączącej transformaty Fouriera i Laplace'a
+otrzymujemy dla $R>0$
+\[
+ e^{-at}B_{a,R}F(t)
+ =\frac1{2\pi}\int_{-R}^R\int_\R e^{i(t-v)\xi}
+             g(v)\,\mathrm d\lambda_1(v)\,\mathrm d\lambda_1(\xi).
+\]
+Całka z modułu funkcji podcałkowej wynosi
+$2R\|g\|_{L^1}<\infty$, więc twierdzenie Fubiniego
+pozwala zamienić kolejność całkowania.
+Dla $v\ne t$ całka wewnętrzna po $\xi$ wynosi
+$2\sin(R(t-v))/(t-v)$, a w punkcie $v=t$
+przyjmuje wartość $2R$.
+Po podstawieniu $u=v-t$ i rozdzieleniu
+całki na obie półproste dostajemy
+\[
+ e^{-at}B_{a,R}F(t)=\frac1\pi
+ \int_0^\infty [g(t+u)+g(t-u)]
+                 \frac{\sin(Ru)}u\,\mathrm d\lambda_1(u).
+\]
+Oznaczmy $L=g(t+)+g(t-)$.
+Rozkładamy całkę po prawej na trzy składniki:
+\[
+ \begin{aligned}
+ I_1(R)&=\int_0^\delta
+  \frac{g(t+u)+g(t-u)-L}{u}\sin(Ru)\,\mathrm d\lambda_1(u),\\
+ I_2(R)&=\int_\delta^\infty
+  \frac{g(t+u)+g(t-u)}{u}\sin(Ru)\,\mathrm d\lambda_1(u),\\
+ I_3(R)&=L\int_0^\delta\frac{\sin(Ru)}u\,\mathrm d\lambda_1(u).
+ \end{aligned}
+\]
+Funkcja występująca w $I_1$ przed sinusem
+jest całkowalna na $(0,\delta)$ dzięki
+warunkowi Diniego.
+W $I_2$ całkowalność wynika z oszacowania
+\[
+ \int_\delta^\infty \frac{|g(t+u)|+|g(t-u)|}{u}
+                   \,\mathrm d\lambda_1(u)
+ \le\delta^{-1}\|g\|_{L^1}.
+\]
+Po przedłużeniu obu funkcji zerem poza ich przedziały
+całkowania stosujemy twierdzenie Riemanna--Lebesgue'a:
+całki przeciw $\sin(Ru)=(e^{iRu}-e^{-iRu})/(2i)$
+dążą do zera, także dla funkcji zespolonych.
+Zatem $I_1(R),I_2(R)\to0$.
+W $I_3$ podstawiamy $v=Ru$ i stosujemy
+Lemat~\ref{lem:dt-bromwich-dirichlet}, otrzymując
+$I_3(R)\to L\pi/2$.
+Stąd $e^{-at}B_{a,R}F(t)\to L/2$.
+Ponieważ czynnik wykładniczy jest ciągły,
+$f(t\pm)=e^{at}g(t\pm)$, co kończy dowód.
+\end{proof}
+
+\begin{wniosek}[Jednostronny warunek H\"oldera]
+\label{cor:dt-bromwich-holder}
+Niech $a\in A(f)$, a w pewnym punkcie $t$
+niech istnieją skończone granice jednostronne $f(t\pm)$.
+Jeżeli istnieją $C\ge0$, $\gamma>0$, $\delta>0$
+takie, że dla $0<u<\delta$ zachodzi
+\[
+ |f(t+u)-f(t+)|+|f(t-u)-f(t-)|\le Cu^\gamma,
+\]
+to $B_aF(t)=(f(t+)+f(t-))/2$.
+\end{wniosek}
+\begin{proof}
+Niech $g(v)=e^{-av}f(v)$ i zmniejszmy $\delta$,
+jeżeli potrzeba, tak aby $\delta\le1$.
+Dla obu znaków mamy
+\[
+ \begin{aligned}
+ |g(t\pm u)-g(t\pm)|
+ &\le e^{-a(t\pm u)}|f(t\pm u)-f(t\pm)|\\
+ &\quad+|f(t\pm)|\,|e^{-a(t\pm u)}-e^{-at}|.
+ \end{aligned}
+\]
+Czynnik wykładniczy jest ograniczony na
+$[t-\delta,t+\delta]$, a jego pochodna
+ma na tym przedziale ograniczony moduł.
+Z twierdzenia o wartości średniej suma modułów
+po lewej jest więc ograniczona przez
+$C_1u^\gamma+C_2u$ dla pewnych $C_1,C_2\ge0$.
+Dzieląc przez $u$ i całkując, otrzymujemy
+skończoną wartość nie większą niż
+$C_1\delta^\gamma/\gamma+C_2\delta$.
+Stosujemy Twierdzenie~\ref{thm:dt-bromwich-dini}.
+\end{proof}
+
+\begin{przyklad}[Odwracanie funkcji z pojedynczym skokiem]
+\label{ex:dt-bromwich-single-jump}
+Wróćmy do Przykładu~\ref{ex:dt-bromwich-not-l1},
+w którym $f(t)=e^{-pt}\chi_{(0,\infty)}(t)$, $p>0$,
+i $F(s)=(s+p)^{-1}$ dla $\operatorname{Re}s>-p$.
+Poza zerem $f$ jest gładka na pewnym otoczeniu
+każdego punktu. W zerze $f(0-)=0$ i $f(0+)=1$.
+Dla $u>0$ z twierdzenia o wartości średniej
+otrzymujemy $|e^{-pu}-1|\le pu$,
+natomiast $f(-u)=0$.
+Warunek z Wniosku~\ref{cor:dt-bromwich-holder}
+jest spełniony z $\gamma=1$ w zerze oraz
+w każdym innym punkcie (lokalnie ograniczona
+pochodna daje odpowiednie oszacowanie).
+Wobec tego dla $a>-p$
+\[
+ \lim_{R\to\infty}\frac1{2\pi i}
+   \int_{a-iR}^{a+iR}\frac{e^{st}}{s+p}\,\mathrm ds
+ =\begin{cases}
+ 0,&t<0,\\
+ 1/2,&t=0,\\
+ e^{-pt},&t>0.
+ \end{cases}
+\]
+W szczególności wynik w zerze nie zależy od
+dowolnie przypisanej wartości $f(0)$.
+Możemy również obliczyć tę wartość bezpośrednio.
+Dla $q=a+p>0$ mamy
+\[
+ \begin{aligned}
+ B_{a,R}F(0)
+ &=\frac1{2\pi}\int_{-R}^R
+       \frac{q-i\xi}{q^2+\xi^2}\,\mathrm d\lambda_1(\xi)\\
+ &=\frac1{\pi}\int_0^R\frac{q}{q^2+\xi^2}\,
+                 \mathrm d\lambda_1(\xi)
+ =\frac1\pi\arctan(R/q).
+ \end{aligned}
+\]
+Część urojona znika przez nieparzystość,
+a część rzeczywista dąży do $1/2$.
+Zgodnie z wcześniejszym przykładem całka
+nie jest bezwzględnie zbieżna.
+\end{przyklad}
+
+\subsection{Odwracanie w normie przestrzeni $L^2$}
+
+\begin{twierdzenie}[Odwracanie w przestrzeni z wagą wykładniczą]
+\label{thm:dt-bromwich-l2}
+Niech $a\in A(f)$ i niech
+$g=e^{-a(\cdot)}f\in L^2(\R;\C)$.
+Wówczas $F(a+i\cdot)\in L^2(\R;\C)$ oraz
+\[
+ \int_\R |F(a+i\xi)|^2\,\mathrm d\lambda_1(\xi)
+ =2\pi\int_\R e^{-2at}|f(t)|^2\,\mathrm d\lambda_1(t).
+\]
+Ponadto dla $R>0$ zachodzi dokładna tożsamość
+\[
+ \int_\R e^{-2at}|B_{a,R}F(t)-f(t)|^2
+                                    \,\mathrm d\lambda_1(t)
+ =\frac1{2\pi}\int_{|\xi|>R}|F(a+i\xi)|^2
+                                    \,\mathrm d\lambda_1(\xi).
+\]
+W szczególności całki obcięte zbiegają do $f$
+w normie $L^2(\R,e^{-2at}\,\mathrm d\lambda_1(t))$.
+\end{twierdzenie}
+\begin{proof}
+Z założeń $g\in L^1\cap L^2$.
+Z
+\atlasref{DT-11::prop:dt-fourier-l1-l2-compat}{twierdzenia o zgodności transformat w $L^1$ i $L^2$}
+wynika, że punktowo określona transformata
+$\widehat g$ jest reprezentantem transformaty
+$\mathcal F_2g$ zdefiniowanej w $L^2$.
+Z
+\atlasref{DT-11::thm:plancherel22}{twierdzenia Plancherela}
+mamy $\|\mathcal F_2g\|_{L^2}=\|g\|_{L^2}$.
+Ponieważ $F(a+i\xi)=\sqrt{2\pi}\,\widehat g(\xi)$,
+otrzymujemy pierwszą tożsamość.
+
+Niech $H_R=\chi_{[-R,R]}\widehat g$.
+Funkcja $H_R$ należy do $L^2$.
+Z nierówności Cauchy'ego--Schwarza wynika
+$\|H_R\|_{L^1}\le\sqrt{2R}\|H_R\|_{L^2}$,
+więc $H_R\in L^1\cap L^2$.
+Jej odwrotna transformata Fouriera jest
+reprezentowana przez bezwzględnie zbieżną całkę
+\[
+ \mathcal F_2^{-1}H_R(t)
+ =\frac1{\sqrt{2\pi}}\int_{-R}^R
+                e^{it\xi}\widehat g(\xi)\,\mathrm d\lambda_1(\xi)
+ =e^{-at}B_{a,R}F(t).
+\]
+Korzystając z unitarności odwrotnej transformacji
+Fouriera i równości $\mathcal F_2^{-1}\mathcal F_2g=g$,
+otrzymujemy
+\[
+ \begin{aligned}
+ \|e^{-a(\cdot)}(B_{a,R}F-f)\|_{L^2}^2
+ &=\|\mathcal F_2^{-1}(H_R-\widehat g)\|_{L^2}^2\\
+ &=\|H_R-\widehat g\|_{L^2}^2\\
+ &=\int_{|\xi|>R}|\widehat g(\xi)|^2\,\mathrm d\lambda_1(\xi).
+ \end{aligned}
+\]
+Podstawienie $\widehat g=F(a+i\cdot)/\sqrt{2\pi}$
+daje drugą tożsamość.
+Jej prawa strona dąży do zera z całkowalności
+kwadratu modułu transformaty.
+\end{proof}
+
+\begin{uwaga}
+Zbieżność w normie z
+Twierdzenia~\ref{thm:dt-bromwich-l2}
+nie jest twierdzeniem o zbieżności punktowej
+całej rodziny obcięć dla każdego $t$.
+W szczególności nie rozstrzyga o wartości
+odzyskanej w ustalonym punkcie skoku.
+Dla jednostronnej transformaty stosujemy powyższe
+twierdzenie do przedłużenia funkcji zerem na
+ujemną półprostą; norma obejmuje wówczas
+również błąd odtworzenia na tej półprostej.
+\end{uwaga}
