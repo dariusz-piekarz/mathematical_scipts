@@ -688,3 +688,265 @@ Eliminację cięcia udowodniliśmy dla MLL z jednostkami,
 bez reguły mieszania i bez eksponentów. Rozstrzygalności
 tego fragmentu nie należy automatycznie przenosić
 na jego rozszerzenia.
+
+\section{Fragment multiplikatywno-addytywny}
+
+\begin{definicja}[Rachunek MALL]
+\label{def:ncl-linear-mall}
+Rachunek MALL otrzymujemy z MLL, dopuszczając
+spójniki $\mathbin{\&},\oplus$, stałe $\top,0$
+oraz następujące reguły:
+\[
+ \dfrac{\vdash\Gamma,A\qquad\vdash\Gamma,B}
+       {\vdash\Gamma,A\mathbin{\&}B}\ (\mathbin{\&}),
+ \qquad
+ \dfrac{\vdash\Gamma,A_i}
+       {\vdash\Gamma,A_1\oplus A_2}\ (\oplus_i)
+       \quad(i=1,2),
+\]
+\[
+ \dfrac{}{\vdash\Gamma,\top}\ (\top).
+\]
+Dla stałej $0$ nie ma osobnej reguły wprowadzania.
+W regule $\mathbin{\&}$ konteksty obu przesłanek
+są równe jako multizbiory, a nie tylko jako zbiory.
+\end{definicja}
+
+Reguła $\mathbin{\&}$ różni się od reguły
+$\otimes$: w pierwszej ten sam kontekst
+służy do dwóch alternatywnych wyprowadzeń,
+w drugiej kontekst dzielimy pomiędzy przesłanki.
+Nie jest to ogólna reguła kontrakcji.
+
+\begin{lemat}[Rozwinięcie identyczności w MALL]
+\label{lem:ncl-linear-mall-identity}
+Dla każdej formuły $A$ języka MALL sekwent
+$\vdash A^\perp,A$ ma dowód bez cięcia.
+\end{lemat}
+\begin{proof}
+Indukcję względem budowy formuły rozpoczynamy
+jak w Lemacie~\ref{lem:ncl-linear-mll-identity}.
+Przypadki spójników multiplikatywnych przebiegają
+tak samo, przy czym ich argumenty mogą już zawierać
+spójniki addytywne.
+Dla $0$ i $\top$ korzystamy z aksjomatu
+$\vdash 0,\top$.
+Niech $A=U\mathbin{\&}V$. Z indukcyjnych dowodów
+$\vdash U^\perp,U$ i $\vdash V^\perp,V$
+przez odpowiednie reguły $\oplus_1$ i $\oplus_2$
+otrzymujemy
+\[
+ \vdash U^\perp\oplus V^\perp,U,\qquad
+ \vdash U^\perp\oplus V^\perp,V.
+\]
+Kontekst $U^\perp\oplus V^\perp$ jest w obu
+sekwentach taki sam, więc stosujemy $\mathbin{\&}$
+i uzyskujemy $\vdash A^\perp,A$.
+Dla $A=U\oplus V$ przeprowadzamy tę samą
+konstrukcję dla $A^\perp=U^\perp\mathbin{\&}V^\perp$,
+używając dowodów identyczności argumentów $U,V$
+oraz inwolucyjności negacji. Nie odwołujemy się
+tu do hipotezy indukcyjnej dla $A^\perp$,
+lecz jedynie do już udowodnionych przypadków
+argumentów i do opisanej konstrukcji.
+\end{proof}
+
+\begin{twierdzenie}[Eliminacja cięcia w MALL z jednostkami]
+\label{thm:ncl-linear-mall-cut-elimination}
+Każdy sekwent dowodliwy w MALL ma dowód bez cięcia.
+\end{twierdzenie}
+\begin{proof}
+Najpierw dowodzimy dopuszczalności pojedynczego
+cięcia na dwóch dowodach bez cięcia. Stosujemy
+indukcję leksykograficzną względem liczby spójników
+binarnych formuły cięcia oraz sumy wysokości dowodów,
+jak w Lemacie~\ref{lem:ncl-linear-mll-cut-admissible}.
+Rozpatrujemy konkretne wyróżnione wystąpienia
+$A$ i $A^\perp$ w sekwentach
+$\vdash\Gamma,A$ i $\vdash\Delta,A^\perp$.
+
+Przypadki atomowego aksjomatu oraz przesuwania cięcia
+przez reguły multiplikatywne pozostają takie same.
+Jeżeli ostatnią regułą jest $\oplus_i$, a formuła
+cięcia należy do kontekstu, wykonujemy cięcie
+na jedynej przesłance i ponownie stosujemy
+$\oplus_i$. Suma wysokości maleje.
+Jeżeli ostatnia reguła ma postać
+\[
+ \dfrac{\vdash\Gamma',A,U\qquad\vdash\Gamma',A,V}
+       {\vdash\Gamma',A,U\mathbin{\&}V},
+\]
+a wyróżnione wystąpienie $A$ jest kontekstowe,
+stosujemy hipotezę indukcyjną oddzielnie do
+obu przesłanek i dowodu $\vdash\Delta,A^\perp$.
+Otrzymujemy $\vdash\Gamma',\Delta,U$ oraz
+$\vdash\Gamma',\Delta,V$. Reguła $\mathbin{\&}$
+daje $\vdash\Gamma',\Delta,U\mathbin{\&}V$.
+W obu zastosowaniach indukcji suma wysokości
+jest mniejsza; w kontekście wniosku $\Delta$
+występuje tylko z pierwotnymi krotnościami.
+Jeżeli wyróżnione wystąpienie jest kontekstowe
+w aksjomacie $\top$, wniosek cięcia nadal
+zawiera wystąpienie $\top$ wprowadzone przez
+ten aksjomat. Jest więc sam aksjomatem $\top$.
+Te argumenty działają symetrycznie dla drugiego dowodu.
+
+Pozostaje przypadek, w którym oba ostatnie kroki
+wprowadzają wyróżnione formuły. Dla pary spójników
+$\otimes,\bindnasrepma$ oraz pary jednostek $1,\bot$
+stosujemy redukcje multiplikatywne.
+Jeżeli $A=U_1\mathbin{\&}U_2$, drugi dowód
+wprowadza $U_1^\perp\oplus U_2^\perp$
+przez pewną regułę $\oplus_i$.
+Jego przesłanka ma postać $\vdash\Delta,U_i^\perp$.
+Spośród dwóch przesłanek reguły $\mathbin{\&}$
+wybieramy $\vdash\Gamma,U_i$. Hipoteza indukcyjna
+dla formuły $U_i$ daje $\vdash\Gamma,\Delta$,
+ponieważ $U_i$ zawiera mniej spójników niż $A$.
+Przypadek $A=U_1\oplus U_2$ jest symetryczny.
+Para $\top,0$ nie może być równocześnie główna
+w obu ostatnich krokach, ponieważ $0$ nie ma
+reguły wprowadzania. Atomowy aksjomat został już
+rozpatrzony. To kończy dowód dopuszczalności cięcia.
+
+Na koniec stosujemy indukcję względem wysokości
+dowolnego dowodu: najpierw usuwamy cięcia
+z dowodów wszystkich przesłanek ostatniej reguły,
+a następnie, jeśli ostatnia reguła jest cięciem,
+stosujemy udowodnioną dopuszczalność.
+Jeżeli nie jest cięciem, odtwarzamy ją bez zmian.
+\end{proof}
+
+\begin{wniosek}[Rozstrzygalność MALL]
+\label{cor:ncl-linear-mall-decidable}
+Dowodliwość w MALL jest rozstrzygalna.
+\end{wniosek}
+\begin{proof}
+Korzystając z eliminacji cięcia, przeszukujemy
+wyłącznie dowody bez cięcia. Miara rozmiaru sekwentu
+z Wniosku~\ref{cor:ncl-linear-mll-decidable}
+jest określona także dla spójników i stałych
+addytywnych. Wsteczne użycie $\oplus_i$
+usuwa spójnik i niewybrany argument;
+wsteczne użycie $\mathbin{\&}$ w każdej
+z dwóch przesłanek usuwa spójnik i jeden
+argument. Zatem rozmiar każdej przesłanki
+jest mniejszy od rozmiaru wniosku.
+Aksjomat $\top$ rozpoznajemy po obecności
+$\top$ w sekwencie, a pozostałe aksjomaty
+jak w MLL. Każdy krok ma skończenie wiele
+możliwości, zaś głębokość przeszukiwania jest
+ograniczona rozmiarem sekwentu początkowego.
+Przeszukiwanie kończy się i jest zupełne.
+\end{proof}
+
+\begin{przyklad}[Projekcje i włożenia addytywne]
+\label{ex:ncl-linear-mall-projections}
+Dla dowolnych $A,B$ języka MALL formuły
+\[
+ (A\mathbin{\&}B)\multimap A,\qquad
+ (A\mathbin{\&}B)\multimap B,\qquad
+ A\multimap(A\oplus B),\qquad
+ B\multimap(A\oplus B)
+\]
+są dowodliwe. Dla pierwszej stosujemy kolejno
+identyczność $\vdash A^\perp,A$, regułę
+$\oplus_1$ do $A^\perp$ oraz $\bindnasrepma$.
+Otrzymujemy
+$\vdash (A^\perp\oplus B^\perp)\bindnasrepma A$,
+czyli żądaną formułę.
+Dla drugiej używamy identyczności dla $B$
+i reguły $\oplus_2$.
+Dla trzeciej stosujemy $\oplus_1$ do $A$
+w identyczności $\vdash A^\perp,A$,
+a następnie $\bindnasrepma$.
+Dla czwartej analogicznie wybieramy drugi argument.
+\end{przyklad}
+
+\section{Eksponenty i kontrolowane reguły strukturalne}
+
+\begin{definicja}[Rachunek z eksponentami]
+\label{def:ncl-linear-exponential-rules}
+Do MALL dodajemy następujące reguły:
+\[
+ \dfrac{\vdash\Gamma,A}{\vdash\Gamma,?A}
+       \ (\mathrm{der}),
+ \qquad
+ \dfrac{\vdash\Gamma}{\vdash\Gamma,?A}
+       \ (\mathrm{weak}),
+ \qquad
+ \dfrac{\vdash\Gamma,?A,?A}{\vdash\Gamma,?A}
+       \ (\mathrm{contr}),
+\]
+\[
+ \dfrac{\vdash?\Gamma,A}{\vdash?\Gamma,!A}
+       \ (\mathrm{prom}).
+\]
+Zapis $?\Gamma$ oznacza kontekst złożony wyłącznie
+z formuł postaci $?B$, otrzymany przez zastosowanie
+$?$ do każdego wystąpienia w $\Gamma$.
+Warunek ten dotyczy całego kontekstu promocji;
+w szczególności dopuszcza kontekst pusty.
+\end{definicja}
+
+Pierwszą regułę nazywamy derelikcją, drugą
+osłabianiem, trzecią kontrakcją, czwartą promocją.
+W zapisie jednostronnym osłabianie i kontrakcja
+dotyczą wyłącznie formuł zaczynających się od $?$.
+Po przeniesieniu formuł na lewą stronę sekwentu
+odpowiadają one formułom zaczynającym się od $!$.
+
+\begin{lemat}[Identyczność dla języka z eksponentami]
+\label{lem:ncl-linear-exponential-identity}
+Dla każdej formuły $A$ pełnego języka z
+Definicji~\ref{def:ncl-linear-formulas} sekwent
+$\vdash A^\perp,A$ ma dowód bez cięcia.
+\end{lemat}
+\begin{proof}
+Powtarzamy indukcję dla MALL, rozpatrując dodatkowo
+dwa przypadki. Dla $A=!U$ z dowodu identyczności
+dla $U$ otrzymujemy
+\[
+ \dfrac{
+ \dfrac{\vdash U^\perp,U}{\vdash ?(U^\perp),U}
+       \ (\mathrm{der})}
+ {\vdash ?(U^\perp),!U}\ (\mathrm{prom}).
+\]
+Promocja jest legalna, bo jedyną formułą kontekstu
+jest $?(U^\perp)$. Dla $A=?U$ stosujemy derelikcję
+do $U$ i promocję do $U^\perp$, otrzymując
+$\vdash ?U,!(U^\perp)$. Multizbiorowość kontekstu
+oraz definicja negacji dają wymaganą identyczność.
+\end{proof}
+
+\begin{przyklad}[Usuwanie i powielanie zasobu oznaczonego eksponentem]
+\label{ex:ncl-linear-exponential-copy}
+Dla dowolnego $A$ można wyprowadzić formuły
+$!A\multimap1$, $!A\multimap A$ oraz
+$!A\multimap(!A\otimes !A)$.
+Pierwszą otrzymujemy z aksjomatu $\vdash1$,
+dodając przez osłabianie $?(A^\perp)$
+i stosując $\bindnasrepma$.
+Drugą uzyskujemy z identyczności dla $A$,
+derelikcji względem $A^\perp$ i reguły
+$\bindnasrepma$.
+Dla trzeciej dwie kopie dowodu identyczności
+$\vdash ?(A^\perp),!A$ łączymy przez $\otimes$.
+Dostajemy
+\[
+ \vdash ?(A^\perp),?(A^\perp),!A\otimes !A.
+\]
+Kontrakcja redukuje dwie kopie $?(A^\perp)$
+do jednej, a reguła $\bindnasrepma$ daje
+wymaganą implikację. Wszystkie trzy konstrukcje
+są bez cięcia.
+\end{przyklad}
+
+\begin{uwaga}
+Dowody rozstrzygalności MLL i MALL nie stosują się
+bezpośrednio do rachunku z eksponentami:
+kontrakcja czytana od wniosku do przesłanki zwiększa
+rozmiar sekwentu. Także dowód dopuszczalności cięcia
+wymaga nowych redukcji, w szczególności dla interakcji
+promocji z kontrakcją. Nie zakładamy ich bez dowodu.
+\end{uwaga}
