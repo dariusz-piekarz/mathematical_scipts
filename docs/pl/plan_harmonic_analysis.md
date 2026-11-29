@@ -112,7 +112,7 @@ Michlin–Hörmander, kryterium dyadyczne, zastosowania eliptyczne, ciepło i re
 
 #### HA-17 — Potencjały Riesza i twierdzenie Hardy'ego–Littlewooda–Sobolewa
 
-**WERSJA ROBOCZA — pierwszy audyt z poprawkami, nieaktywna.** Dawny DT-49. [Źródło robocze](../../drafts/pl/harmonic_analysis/17-potencjaly-riesza-i-hls.tex), commit `90c0461`; [raport audytu](../../audits/harmonic_analysis/ha17_audyt_01_2026-11-29.md). Uzupełniono dowody, przypadek graniczny p=d/α i odsyłacze. Sprawdzono plan historyczny i wybrane moduły; pełna kompilacja, kontrola PDF i czysty audyt kontrolny pozostają otwarte.
+**WERSJA ROBOCZA — pierwszy audyt z poprawkami, nieaktywna.** Dawny DT-49. [Źródło robocze](../../drafts/pl/harmonic_analysis/17-potencjaly-riesza-i-hls.tex), commit `90c0461`; [raport audytu](../../audits/harmonic_analysis/ha17_audyt_01_2026-11-29.md). Uzupełniono dowody, przypadek graniczny p=d/α i odsyłacze. Sprawdzono plan historyczny i wybrane moduły; pełna kompilacja, kontrola PDF i czysty audyt kontrolny pozostają otwarte. [CI wersji kandydującej, uruchomienie 46281957642](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46281957642): przygotowanie pełnego mastera z HA17 i kontrola strukturalna PASS, kompilacja w toku w chwili zapisu; nie jest to potwierdzenie PDF ani aktywacji.
 
 Jądro Riesza, transformata, skalowanie, HLS z dowodem (np. oszacowanie Hedberga), słaby typ dla p=1, warunki wykładników i zastosowania do Sobolewa; bez ostrych stałych.
 
