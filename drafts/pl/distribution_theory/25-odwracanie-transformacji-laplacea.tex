@@ -1,0 +1,257 @@
+% DT-25: szkic nieaktywny.
+\section{Odwracanie transformacji Laplace'a i całka Bromwicha}
+\label{sec:dt-laplace-inversion}
+\providecommand{\atlasref}[2]{#2}
+
+Celem rozdziału jest odzyskiwanie funkcji z jej
+transformaty Laplace'a. Punktem wyjścia jest
+związek transformacji Laplace'a z transformacją Fouriera,
+a następnie interpretacja wzoru odwrotnego jako całki
+po pionowej prostej w płaszczyźnie zespolonej.
+Nie utożsamiamy zbieżności bezwzględnej tej całki
+ze zbieżnością symetrycznie obcinanych całek
+ani ze zbieżnością w normie przestrzeni $L^2$.
+Każdy z tych sposobów odwracania wymaga osobnych
+hipotez.
+
+\subsection{Redukcja do odwracania transformacji Fouriera}
+
+Przypomnijmy oznaczenia z
+\atlasref{DT-24::def:dt-laplace-two}{definicji transformaty dwustronnej}.
+Dla mierzalnej funkcji $f:\R\to\C$ określamy
+\[
+ A(f)=\left\{a\in\R:\int_\R e^{-at}|f(t)|
+                       \,\mathrm d\lambda_1(t)<\infty\right\},
+ \qquad
+ F(s)=\mathcal Lf(s)=\int_\R e^{-st}f(t)
+                       \,\mathrm d\lambda_1(t),
+ \quad \operatorname{Re}s\in A(f).
+\]
+Dla $a\in A(f)$ funkcja $g_a(t)=e^{-at}f(t)$
+należy do $L^1(\R;\C)$ i zachodzi
+\[
+ F(a+i\xi)=\sqrt{2\pi}\,\widehat{g_a}(\xi),
+ \qquad \xi\in\R,
+\]
+przy normalizacji
+$\widehat g(\xi)=(2\pi)^{-1/2}\int_\R
+e^{-it\xi}g(t)\,\mathrm d\lambda_1(t)$.
+Tożsamość wynika bezpośrednio z podstawienia
+$s=a+i\xi$ do definicji $F$.
+Transformację jednostronną traktujemy jako dwustronną
+transformatę przedłużenia funkcji zerem na
+$(-\infty,0]$. W szczególności wartość przedłużenia
+w punkcie $0$ nie wpływa na transformatę.
+
+\begin{definicja}[Symetrycznie obcięta całka Bromwicha]
+\label{def:dt-bromwich-truncation}
+Niech $a\in A(f)$ i $R>0$.
+Dla $t\in\R$ definiujemy
+\[
+ B_{a,R}F(t)=\frac{1}{2\pi i}
+             \int_{a-iR}^{a+iR}e^{st}F(s)\,\mathrm ds.
+\]
+Całka jest całką krzywoliniową po pionowym
+odcinku zorientowanym w górę.
+Jeżeli istnieje skończona granica przy $R\to\infty$,
+oznaczamy ją przez $B_aF(t)$ i nazywamy
+symetryczną całką Bromwicha.
+\end{definicja}
+
+Parametryzacja $s=a+i\xi$, $-R\le\xi\le R$,
+daje $\mathrm ds=i\,\mathrm d\xi$ oraz
+\[
+ B_{a,R}F(t)=\frac{e^{at}}{2\pi}
+          \int_{-R}^R e^{it\xi}F(a+i\xi)\,
+                                     \mathrm d\lambda_1(\xi).
+\]
+Funkcja podcałkowa jest ciągła względem $\xi$:
+dla ciągu $\xi_n\to\xi$ stosujemy twierdzenie
+o zbieżności zmajoryzowanej do całek definiujących
+$F(a+i\xi_n)$, z majorantą $|g_a|$.
+Zatem każda całka po skończonym odcinku istnieje.
+
+\begin{center}
+\begin{minipage}{0.95\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+ \fill[blue!10] (-2,-2.1) rectangle (2.5,2.1);
+ \draw[blue!55!black,dashed] (-2,-2.1)--(-2,2.1);
+ \draw[blue!55!black,dashed] (2.5,-2.1)--(2.5,2.1);
+ \draw[->,gray] (-3.1,0)--(3.2,0) node[right] {$\operatorname{Re}s$};
+ \draw[->,gray] (0,-2.4)--(0,2.5) node[above] {$\operatorname{Im}s$};
+ \draw[orange!85!black,very thick,->] (1,-1.7)--(1,1.7);
+ \fill[orange!85!black] (1,-1.7) circle(1.7pt);
+ \node[right] at (1,1.7) {$a+iR$};
+ \node[right] at (1,-1.7) {$a-iR$};
+ \node[below right] at (1,0) {$a$};
+ \node[below] at (-2,-2.1) {$\alpha$};
+ \node[below] at (2.5,-2.1) {$\beta$};
+\end{tikzpicture}
+
+\small Pionowy odcinek całkowania wewnątrz pasa
+zbieżności; granica symetryczna odpowiada
+jednoczesnemu przesuwaniu obu końców do nieskończoności.
+\end{minipage}
+\end{center}
+
+\begin{twierdzenie}[Bezwzględnie zbieżny wzór Bromwicha]
+\label{thm:dt-bromwich-l1}
+Niech $a\in A(f)$ i niech
+$\xi\mapsto F(a+i\xi)$ należy do $L^1(\R;\C)$.
+Wówczas dla każdego $t\in\R$ istnieje bezwzględnie
+zbieżna całka
+\[
+ b(t)=\frac{e^{at}}{2\pi}\int_\R
+          e^{it\xi}F(a+i\xi)\,\mathrm d\lambda_1(\xi).
+\]
+Funkcja $b$ jest ciągła i równa $f$ prawie wszędzie.
+W każdym punkcie ciągłości $f$ zachodzi
+\[
+ f(t)=b(t)=\frac1{2\pi i}
+             \int_{a-i\infty}^{a+i\infty}e^{st}F(s)\,\mathrm ds.
+\]
+Ponadto
+\[
+ \sup_{t\in\R}e^{-at}|B_{a,R}F(t)-b(t)|
+ \le\frac1{2\pi}\int_{|\xi|>R}|F(a+i\xi)|
+                                      \,\mathrm d\lambda_1(\xi).
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech $g_a=e^{-a(\cdot)}f$.
+Mamy $g_a\in L^1$ oraz
+$\widehat{g_a}(\xi)=(2\pi)^{-1/2}F(a+i\xi)$,
+więc $\widehat{g_a}\in L^1$.
+Z
+\atlasref{DT-09::thm:dt-fourier-l1-inversion}{twierdzenia o odwracaniu transformacji Fouriera w przestrzeni $L^1$}
+otrzymujemy
+\[
+ g_a(t)=(2\pi)^{-1/2}\int_\R e^{it\xi}
+                    \widehat{g_a}(\xi)\,\mathrm d\lambda_1(\xi)
+\]
+dla prawie każdego $t$.
+Po podstawieniu wzoru na $\widehat{g_a}$
+i pomnożeniu obu stron przez $e^{at}$
+otrzymujemy $f=b$ prawie wszędzie.
+Całka określająca $b(t)$ jest bezwzględnie zbieżna
+dla każdego $t$, ponieważ
+\[
+ \int_\R |e^{it\xi}F(a+i\xi)|\,\mathrm d\lambda_1(\xi)
+ =\int_\R|F(a+i\xi)|\,\mathrm d\lambda_1(\xi)<\infty.
+\]
+Jeżeli $t_n\to t$, to $e^{it_n\xi}\to e^{it\xi}$
+dla każdego $\xi$, a funkcje podcałkowe mają
+wspólną całkowalną majorantę $|F(a+i\xi)|$.
+Twierdzenie o zbieżności zmajoryzowanej dowodzi
+ciągłości funkcji $e^{-at}b(t)$, a więc także $b$.
+
+Niech teraz $f$ będzie ciągła w punkcie $t_0$.
+Zbiór punktów, w których $f=b$, ma pełną miarę,
+jest więc gęsty w $\R$. Możemy wybrać ciąg
+$t_n$ z tego zbioru, zbieżny do $t_0$.
+Z ciągłości $f$ w $t_0$ oraz ciągłości $b$
+wynika $f(t_0)=\lim_n f(t_n)=\lim_n b(t_n)=b(t_0)$.
+
+Wreszcie, odejmując całkę po $[-R,R]$ od całki
+po całej prostej, mamy
+\[
+ e^{-at}(b(t)-B_{a,R}F(t))
+ =\frac1{2\pi}\int_{|\xi|>R}e^{it\xi}
+                    F(a+i\xi)\,\mathrm d\lambda_1(\xi).
+\]
+Nierówność trójkąta daje oszacowanie niezależne
+od $t$. Jego prawa strona dąży do zera
+przez całkowalność $F(a+i\cdot)$.
+\end{proof}
+
+\begin{wniosek}[Niezależność od prostej całkowania]
+\label{cor:dt-bromwich-line-independence}
+Jeżeli $a,b\in A(f)$ oraz obie funkcje
+$F(a+i\cdot)$ i $F(b+i\cdot)$ należą do $L^1(\R;\C)$,
+to bezwzględnie zbieżne całki Bromwicha
+po prostych $a+i\R$ i $b+i\R$ są równe
+dla każdego $t\in\R$.
+\end{wniosek}
+\begin{proof}
+Z Twierdzenia~\ref{thm:dt-bromwich-l1}
+obie całki określają funkcje ciągłe, równe
+$f$ prawie wszędzie.
+Ich różnica jest funkcją ciągłą równą zero
+prawie wszędzie. Gdyby była niezerowa
+w pewnym punkcie, z ciągłości jej moduł
+byłby dodatni w pewnym otwartym przedziale,
+mającym dodatnią miarę Lebesgue'a.
+Stąd różnica jest identycznie zerowa.
+\end{proof}
+
+\begin{przyklad}[Odwracanie transformaty z biegunem podwójnym]
+\label{ex:dt-bromwich-double-pole}
+Niech $p>0$ i $f(t)=te^{-pt}\chi_{(0,\infty)}(t)$.
+Dla $a>-p$ funkcja $e^{-at}f(t)$ jest całkowalna,
+gdyż
+\[
+ \int_0^\infty te^{-(a+p)t}\,\mathrm d\lambda_1(t)
+ =\frac1{(a+p)^2}.
+\]
+Dla $a\le-p$ funkcja podcałkowa jest
+nie mniejsza niż $t$, więc całka jest nieskończona.
+Zatem $A(f)=(-p,\infty)$.
+Dla $\operatorname{Re}s>-p$ całkowanie przez części
+na $[0,M]$ daje
+\[
+ \int_0^M te^{-(s+p)t}\,\mathrm d\lambda_1(t)
+ =-\frac{Me^{-(s+p)M}}{s+p}
+       +\frac{1-e^{-(s+p)M}}{(s+p)^2}.
+\]
+Oba wyrazy zawierające $e^{-(s+p)M}$ zanikają
+przy $M\to\infty$: dla $q=\operatorname{Re}s+p>0$
+mamy $Me^{-qM}\le2/(q^2 M)$ dla $M>0$.
+Stąd $F(s)=(s+p)^{-2}$.
+Dla każdego $a>-p$ mamy
+\[
+ |F(a+i\xi)|=\frac1{(a+p)^2+\xi^2},
+ \qquad
+ \int_\R|F(a+i\xi)|\,\mathrm d\lambda_1(\xi)
+ =\frac{\pi}{a+p}.
+\]
+Ostatnią równość otrzymujemy przez podstawienie
+$\xi=(a+p)u$ i obliczenie całki funkcji
+$(1+u^2)^{-1}$ za pomocą funkcji $\arctan u$.
+Funkcja $f$ jest ciągła również w zerze, ponieważ
+$t e^{-pt}\to0$ przy $t\downarrow0$.
+Wszystkie założenia Twierdzenia~\ref{thm:dt-bromwich-l1}
+są spełnione i otrzymujemy
+\[
+ \frac1{2\pi i}
+ \int_{a-i\infty}^{a+i\infty}\frac{e^{st}}{(s+p)^2}\,\mathrm ds
+ =\begin{cases}
+ te^{-pt},&t>0,\\
+ 0,&t\le0.
+ \end{cases}
+\]
+Równość obowiązuje dla każdej prostej $a>-p$.
+\end{przyklad}
+
+\begin{przyklad}[Hipoteza całkowalności transformaty nie jest automatyczna]
+\label{ex:dt-bromwich-not-l1}
+Niech $p>0$ i $f(t)=e^{-pt}\chi_{(0,\infty)}(t)$.
+Bezpośrednie całkowanie wykładnika daje
+$F(s)=1/(s+p)$ dla $\operatorname{Re}s>-p$,
+a zbiór $A(f)$ jest równy $(-p,\infty)$.
+Dla $a>-p$ oznaczmy $q=a+p>0$.
+Wtedy
+\[
+ |F(a+i\xi)|=\frac1{\sqrt{q^2+\xi^2}}.
+\]
+Jeżeli $\xi\ge q$, to $q^2+\xi^2\le2\xi^2$,
+a więc $|F(a+i\xi)|\ge1/(\sqrt2\,\xi)$.
+Całka z tej dolnej majoranty po $[q,\infty)$
+jest nieskończona. Dla dowolnego ustalonego $t$
+czynnik $|e^{(a+i\xi)t}|=e^{at}$ jest dodatnią
+stałą względem $\xi$. Całka Bromwicha nie jest
+więc bezwzględnie zbieżna dla żadnego $t$.
+Ten przykład wymaga innej wersji twierdzenia
+o odwracaniu; brak bezwzględnej zbieżności
+nie przesądza o istnieniu granicy symetrycznej.
+\end{przyklad}
