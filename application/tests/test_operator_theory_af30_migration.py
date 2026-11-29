@@ -23,6 +23,8 @@ class AF30MigrationPreflight(unittest.TestCase):
         self.assertEqual(len(old), 16)
         self.assertEqual(len(set(old)), len(old))
         self.assertCountEqual(old, labels(manifest["source_path"]))
+        if manifest.get("archive_path"):
+            self.assertEqual(read(manifest["source_path"]), read(manifest["archive_path"]))
         for alias in aliases:
             path = manifest["target_paths"][alias["target_document"]]
             self.assertIn(alias["target_label"], labels(path))
