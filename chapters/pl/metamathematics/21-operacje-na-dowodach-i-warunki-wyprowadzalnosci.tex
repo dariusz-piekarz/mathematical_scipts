@@ -238,11 +238,11 @@ Na niepoprawnych wejściach algorytm oddaje ustalony
 kod zastępczy. Odczyty, przepisanie wierszy oraz
 przesunięcia wskaźników wykonuje się przez rekursję
 ograniczoną długością wejściowych list; są to operacje
-pierwotnie rekurencyjne. Weryfikator $V_T$ z Lematu~\ref{res:6:5} jest
-funkcją pierwotnie rekurencyjną. \emph{Wybieramy}
-realizujący go program otrzymany konstrukcyjnie z jego
-schematu pierwotnie rekurencyjnego, a nie dowolny
-program obliczający tę samą funkcję. Dla funkcji
+pierwotnie rekurencyjne. Weryfikator $V_T$ z Lematów~\ref{res:6:5} i~\ref{res:7:7} jest
+funkcją pierwotnie rekurencyjną. \emph{Korzystamy}
+z ustalonego już w drugim z tych lematów programu,
+otrzymanego konstrukcyjnie ze schematu pierwotnie
+rekurencyjnego weryfikatora. Dla funkcji
 bazowych czas działania takiej realizacji ma oszacowanie
 pierwotnie rekurencyjne; przy składaniu sumujemy
 oszacowania wykonywanych podprogramów, a przy rekursji
@@ -270,9 +270,19 @@ jego świadectwo pochodzenia z wyliczenia aksjomatów,
 a w drugim wykorzystujemy założoną poprawność
 jego przesłanek i przesunięcie ich wskaźników.
 Ostatni nowy wiersz przechodzi test eliminacji implikacji.
-Weryfikator wybieramy jako ograniczoną pętlę po wierszach,
-z akumulatorem będącym koniunkcją wyników lokalnych testów.
-PA dowodzi przez indukcję po liczniku pętli, że akumulator
+Ustalony weryfikator najpierw sprawdza poprawność
+kodowania niepustej listy oraz jej wierszy, a następnie
+wykonuje ograniczoną pętlę po wierszach z akumulatorem
+będącym koniunkcją wyników lokalnych testów.
+Kopiowanie i konkatenacja zachowują poprawność kodowania:
+indukcja po liczbie dołączonych elementów potwierdza
+odczyty starego prefiksu i nowego elementu.
+Dla modus ponens oba przesunięte indeksy nadal są
+mniejsze od indeksu bieżącego wiersza, a wskazane
+formuły pozostają identyczne; dla generalizacji
+zachowujemy przesłankę i nazwę wiązanej zmiennej.
+Nie ma otwartych założeń, których zakres należałoby
+przy tym zmieniać. PA dowodzi przez indukcję po liczniku pętli, że akumulator
 ma wartość $1$ dokładnie wtedy, gdy wszystkie dotąd
 przeczytane wiersze przechodzą test, a końcowy test
 sprawdza także zgodność ostatniego wiersza z żądanym kodem.
@@ -405,15 +415,33 @@ W każdym kroku uzasadniamy jednolicie poprawność programu
 numerałów do termów obliczamy ich wartości,
 a następnie produkujemy skończone uzasadnienie
 z aksjomatów dodawania, mnożenia i następnika.
-Jeżeli atomem jest równość, rozstrzygamy ją
-przez porównanie wynikowych numerałów; jeśli
-jest relacją $<$, korzystamy z definicji porządku.
-Dla nierównej pary wartości program tworzy dowód
-nierówności, a dla nieprawdziwego porównania
-program tworzy dowód jego negacji. W PA poprawność
-tych \emph{obu} procedur dla wszystkich parametrów
-wynika z indukcji po liczbie wykonywanych operacji,
-a nie z osobnych sprawdzeń.
+Dla dodawania konstruujemy kod dowodu
+$\overline a+\overline b=\overline{a+b}$ rekursją
+po $b$: w bazie używamy aksjomatu $x+0=x$, a w kroku
+aksjomatu $x+S(y)=S(x+y)$ oraz podstawienia równości
+z poprzedniego dowodu. Dla mnożenia analogicznie
+stosujemy aksjomaty mnożenia i powyższy konstruktor
+dodawania. Indukcja po budowie ustalonego termu
+składa te dowody, z użyciem kongruencji równości.
+Dla atomu równości wartości $a=b$ dają dowód przez
+refleksyjność. Jeżeli $a\ne b$, generator usuwa
+wspólne następniki, stosując w dowodzie implikacje
+wynikające z injektywności następnika; na końcu
+używa aksjomatu, że zero nie jest następnikiem.
+Formalna poprawność tej pętli wynika z indukcji po
+$\min(a,b)$. Dla atomu porządku korzystamy z definicji
+$x<y$ oraz ustalonych twierdzeń PA o porządku:
+jeśli $a<b$, świadkiem równania $z+S(\overline a)=
+\overline b$ jest numerał $b-a-1$, a jego poprawność
+potwierdza konstruktor dodawania. Jeśli $a\ge b$,
+dla $a=b$ używamy irrefleksyjności, a dla $a>b$
+wytwarzamy dowód $\overline b<\overline a$ tym samym
+konstruktorem dodatnim i stosujemy asymetrię.
+Podstawianie równych termów przenosi wynik porównania
+na oryginalny atom lub jego negację. Indukcje dotyczą
+kodów produkowanych przez te procedury i lokalnych
+testów dowodu, a nie tylko prawdziwości otrzymanych
+równości w modelu standardowym.
 
 \emph{Spójniki.} Przy negacji zamieniamy role
 kompilatorów dodatniego i ujemnego, dołączając
@@ -506,8 +534,12 @@ Podobnie z listy dowodów $\eta(\overline{\vec n},
 \overline i)$ budujemy kolejno dowody
 $\forall u\,(D_k(u)\to\eta(\overline{\vec n},u))$:
 krok używa podstawienia równych w nowej instancji
-i eliminacji alternatywy, a przypadek $k=0$ zasady
-eksplozji. Następnie składamy obie implikacje.
+i eliminacji alternatywy, a przypadek $k=0$ ustalonego
+dowodu PA zdania $\neg(0=S(0))$ oraz instancji
+tautologii $\neg A\to(A\to B)$. Instancje tautologii
+i reguł podstawienia równości produkujemy w ustalonym
+rachunku Hilberta, z przemianowaniem zmiennych związanych,
+gdy jest potrzebne. Następnie składamy obie implikacje.
 Tak samo postępujemy dla negacji $\eta$.
 Indukcja w PA formalizuje poprawność obu konstruktorów
 dla zmiennego $k$;
@@ -550,9 +582,12 @@ Dla danych $\vec x,\vec u$ załóżmy
 $\delta(\vec x,\vec u)$. Poprzedni lemat
 dostarcza kod poprawnego dowodu
 $\delta(\overline{\vec x},\overline{\vec u})$.
-Kolejno dołączamy do niego wprowadzenia
-kwantyfikatorów egzystencjalnych po wszystkich
-zmiennych $\vec u$, otrzymując kod dowodu
+Dołączamy instancje logicznego schematu
+$\theta(t)\to\exists v\,\theta(v)$ (term $t$ jest
+domkniętym numerałem) i modus ponens, poczynając
+od najbardziej wewnętrznego kwantyfikatora.
+Po każdym kroku pozostałe podstawione numerały
+nie zmieniają zakresu kwantyfikatorów; otrzymujemy kod dowodu
 $\sigma(\overline{\vec x})$. Ta operacja kodowa
 jest pierwotnie rekurencyjna, a PA dowodzi jej
 poprawności, zatem
