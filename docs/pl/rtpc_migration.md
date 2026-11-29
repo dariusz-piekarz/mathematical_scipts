@@ -134,3 +134,7 @@ CI 46256757644 dla 428f317: pełny PASS. Sprawdzono pozostałe dowody i przykła
 ## Iteracja 30 — audyt RS i LS (9–10)
 
 CI 46257502317: pełny PASS. Wzmocniono tożsamość wahania miary LS i udowodniono kryterium RS dla prawostronnie ciągłych integratorów BV ze znakiem. Sprawdzono 7 odsyłaczy kwalifikowanych, rozszerzono test, raport audits/extended_differentiation_integration/06-chapters-09-10-audit-2026-11-29.md. Pierwsze przejście 10/34; dalej KS, w tym normalizacja i defekty punktowe. Nowa wersja wymaga CI.
+
+## Iteracja 31 — audyt KS, część I
+
+CI 46258055643: pełny PASS. Sprawdzono definicję, lokalność, kryteria miarowe, defekt wahania, impulsy i granice miarowe. Dodano kryterium impulsów przy przeliczalnym zbiorze skupienia, odsyłacz do tożsamości LS-BV oraz etykietę regulowania. Zweryfikowano 11 odsyłaczy ME, rozszerzono regresję. Raport audits/extended_differentiation_integration/07-chapter-11-audit-2026-11-29.md. Rozdział 11 pozostaje w audycie; ukończone pierwsze przejście 10/34. Ponowny CI i niezależny audyt otwarte.
