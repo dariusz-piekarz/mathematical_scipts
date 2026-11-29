@@ -5,8 +5,10 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'chapters/pl/algebraic_geometry/11-*.tex'
+      - 'chapters/pl/algebraic_geometry/**'
       - 'books/pl/algebraic_geometry_volume_ii.tex'
+      - 'catalog/books.json'
+      - 'tools/tests/test_algebraic_geometry_monolith_sync.py'
       - '.github/workflows/algebraic-geometry-ch11-draft.yml'
   workflow_dispatch:
 
@@ -41,6 +43,8 @@ jobs:
           assert str(path) in driver.read_text(encoding="utf-8")
           print(f"Draft: {len(labels)} labels, {len(refs)} references; structural check PASS")
           PY
+      - name: Validate volume I and II integration
+        run: python3 -m unittest discover -s tools/tests -p test_algebraic_geometry_monolith_sync.py
       - name: Compile the canonical volume II
         uses: xu-cheng/latex-action@v3
         with:

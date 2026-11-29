@@ -1,10 +1,10 @@
-name: Algebraic geometry ALG-12 draft audit
+name: Algebraic geometry ALG-12 chapter audit
 on:
   push:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'drafts/pl/algebraic_geometry/12-*.tex'
+      - 'chapters/pl/algebraic_geometry/12-*.tex'
       - 'books/pl/algebraic_geometry_volume_ii.tex'
       - 'chapters/pl/algebraic_geometry/**'
       - '.github/workflows/algebraic-geometry-ch12-draft.yml'
@@ -19,7 +19,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import re
-          p = Path("drafts/pl/algebraic_geometry/12-morfizmy-schematow.tex")
+          p = Path("chapters/pl/algebraic_geometry/12-morfizmy-schematow.tex")
           s = p.read_text(encoding="utf-8")
           labels = re.findall(r'\\label\{([^}]+)\}', s)
           refs = re.findall(r'\\(?:ref|eqref|pageref)\{([^}]+)\}', s)
@@ -45,13 +45,13 @@ jobs:
           assert sep
           driver = preamble + sep + '\n' + r'\setcounter{chapter}{11}' + '\n'
           driver += r'\input{../../' + str(p) + '}\n' + r'\end{document}' + '\n'
-          Path("books/pl/algebraic_geometry_ch12_draft_audit.tex").write_text(driver, encoding="utf-8")
+          Path("books/pl/algebraic_geometry_ch12_audit.tex").write_text(driver, encoding="utf-8")
           print(f"ALG-12: {len(labels)} labels, {len(refs)} references; PASS")
           PY
       - name: Compile chapter
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: algebraic_geometry_ch12_draft_audit.tex
+          root_file: algebraic_geometry_ch12_audit.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Check final PDF and log
@@ -59,7 +59,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import re
-          p = Path("books/pl/algebraic_geometry_ch12_draft_audit")
+          p = Path("books/pl/algebraic_geometry_ch12_audit")
           assert p.with_suffix(".pdf").stat().st_size > 10000
           s = p.with_suffix(".log").read_text(encoding="utf-8", errors="replace")
           for pat in (r'LaTeX Warning: Reference .* undefined',
@@ -74,8 +74,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: algebraic-geometry-alg-12-draft-audit
+          name: algebraic-geometry-alg-12-audit
           path: |
-            books/pl/algebraic_geometry_ch12_draft_audit.pdf
-            books/pl/algebraic_geometry_ch12_draft_audit.log
+            books/pl/algebraic_geometry_ch12_audit.pdf
+            books/pl/algebraic_geometry_ch12_audit.log
           if-no-files-found: warn
