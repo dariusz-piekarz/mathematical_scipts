@@ -159,3 +159,6 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 - OP09: CI książki 46269608068 PASS i artefakt PDF dostępny, ale bez kontroli wizualnej; CI Atlasu dla aktywacji anulowany. Czysta stabilizacja jeszcze niezaliczona.
 
 - OP10, stabilizacja 02: aktywne źródło `chapters/pl/operator_theory/10-rodzaje-widma-i-widmo-istotne.tex`, master, katalog i regresja parsera; dodatkowe uściślenia dowodów i składu. CI/PDF niezweryfikowane, 0 czystych stabilizacji. Raport `audits/operator_theory/OP10-audyt-stabilizacyjny-02-2026-11-29.md`.
+
+- OP11: kandydat `sources/pl/operator_theory_candidate/11-teoria-riesza-schaudera-i-widmo-operatorow-zwartych.tex`; twierdzenie Riesza--Schaudera, stabilizacja jąder i obrazów, rozkład topologiczny i lokalna postać rezolwenty, widmo istotne, przykłady diagonalny i Volterry. AF30 zachowane. Raport `audits/operator_theory/OP11-audyt-wstepny-2026-11-29.md`. Kandydat nieaktywny, CI/PDF niezweryfikowane.
+- OP10: CI książki 46270939150 PASS i artefakt PDF dostępny, ale bez kontroli wizualnej; CI Atlasu dla aktywacji anulowany. Czysta stabilizacja jeszcze niezaliczona.
