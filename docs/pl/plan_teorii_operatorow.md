@@ -215,3 +215,7 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 - OP16 po korekcie składu: Polish mathematical terminology 46284130696: success; Mathematical library application checks 46284130682: in_progress; Operator theory book 46284130751: success; kontrola wizualna otwarta.
 
 - OP17, stabilizacja 02: aktywne źródło `chapters/pl/operator_theory/17-rozklad-wolda.tex`, master, katalog i regresja parsera. Rozpisano przykład sumy części unitarnej i przesunięcia, przeciwobrazy, granicę silną oraz brak zbieżności w normie operatorowej. CI/PDF niezweryfikowane, 0 czystych stabilizacji. Raport `audits/operator_theory/OP17-audyt-stabilizacyjny-02-2026-11-29.md`.
+
+- OP17: CI książki 46286129881 i terminologia 46286129905 PASS; Atlas 46286129886 cancelled; kontrola wizualna otwarta, 0 czystych stabilizacji.
+
+- OP18: kandydat `sources/pl/operator_theory_candidate/18-minimalne-dylatacje-i-twierdzenie-sz-nagyego.tex`; definicja dylatacji, konstrukcja izometryczna, momenty i jednoznaczność, rozszerzenie unitarne przez rozkład Wolda, twierdzenie Sz.-Nagy'ego, ujemne potęgi i przykłady. Raport `audits/operator_theory/OP18-audyt-wstepny-2026-11-29.md`. Kandydat nieaktywny, CI/PDF niezweryfikowane.
