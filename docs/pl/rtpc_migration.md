@@ -82,3 +82,7 @@ Run 46246978417: test statyczny PASS, kompilacja RTPC PASS i artefakt 1530453119
 ## Iteracja 18 — rachunek ułamkowy: całki Lp, pochodne RL i Caputo
 
 CI 46247626735 dla f0a287a: pełny PASS. Rozbudowano rozdział całek RL o Lp, prawostronną całkę, wzór dualności i injektywność. Dodano rozdział pochodnych RL i Caputo z dziedzinami W^{m,1}, obiema odwrotnościami RL, jądrem i obrazem, wzorem Newtona–Leibniza Caputo, porównaniem dziedzin, kontrprzykładem lewej odwrotności Caputo bez zerowych śladów i wersjami prawostronnymi. Nowy materiał wymaga ponownego CI i audytu; dalej Grünwald–Letnikov, całkowanie przez części, równania i Riesz. Nie zmieniono źródeł aktywnych.
+
+## Iteracja 19 — różnice Grünwalda–Letnikova i całkowanie przez części
+
+Dodano rozdział z definicją GL, tożsamością sum częściowych wag i asymptotyką gamma, dowodem zbieżności w L1 i p.w. dla AC przy 0<alpha<1 (punktowo wszędzie dla C1), wersją wyższego rzędu w L1 przy zerowych śladach do m-2, aproksymacją Caputo po odjęciu wielomianu początkowego oraz wzorami całkowania przez części dla RL i Caputo na jawnie określonych dziedzinach. Zaktualizowano master i manifest. CI iteracji 18 w toku w chwili kontroli; nowy rozdział wymaga testów, kompilacji i audytu. Nie zmieniono źródeł aktywnych.
