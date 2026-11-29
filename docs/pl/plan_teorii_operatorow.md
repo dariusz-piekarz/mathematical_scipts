@@ -99,3 +99,6 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP03, stabilizacja 04: druga czysta stabilizacja na niezmienionym blobie, raport `audits/operator_theory/OP03-audyt-stabilizacyjny-04-2026-11-29.md`. Kontrola matematyczna i migracja otwarte.
 - OP04: kandydat `sources/pl/operator_theory_candidate/04-operatory-zwarte-i-skonczonego-rzedu.tex`, na podstawie AF29; rozdzielono materiał OP05/OP06, dodano aproksymację na przestrzeni Hilberta bez ośrodkowości i zwartość sprzężenia. Mapa historycznych etykiet i ograniczenia w `audits/operator_theory/OP04-audyt-wstepny-2026-11-29.md`. AF29 bez zmian.
+
+- OP03: kontrola matematyczna bez nowych usterek; raport `audits/operator_theory/OP03-audyt-kontrolny-matematyczny-2026-11-29.md`. Odbiór globalny i migracja otwarte.
+- OP04, stabilizacja 01: poprawiono makra, dowody zwartości i słabej zbieżności, usunięto powtórzenie dowodu MAP/AP przez odsyłacze AF28, dodano związek transpozycji i sprzężenia Hilberta. Raport `audits/operator_theory/OP04-audyt-stabilizacyjny-01-2026-11-29.md`. Kandydat nieaktywny, CI/PDF niezweryfikowane.
