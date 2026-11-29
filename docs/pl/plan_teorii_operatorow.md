@@ -94,3 +94,5 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 - OP03, stabilizacja 01: doprecyzowano zbieżność na brzegu, normową zbieżność i iloczyn Cauchy'ego, przypadek zerowy, charakterystyki izometrii i przedłużenie w rozkładzie polarnym. Raport `audits/operator_theory/OP03-audyt-stabilizacyjny-01-2026-11-29.md`. Kandydat nieaktywny, CI i PDF jeszcze niezweryfikowane.
 
 - OP03, stabilizacja 02: aktywne źródło `chapters/pl/operator_theory/03-dodatni-pierwiastek-izometrie-czesciowe-i-rozklad-polarny.tex`; doprecyzowano różniczkowanie szeregu, przypadki brzegowe, zbieżność iloczynu, komutowanie i normę izometrii częściowej. Dodano wpisy master/katalog i regresję parsera. Kandydat zachowany w archiwum, AF32 bez zmian. CI/PDF jeszcze niezweryfikowane, licznik czystych stabilizacji 0. Raport `audits/operator_theory/OP03-audyt-stabilizacyjny-02-2026-11-29.md`.
+
+- OP03, stabilizacja 03: pierwsza czysta kontrola, bez zmian bloba; CI OP 46251337202 i Atlasu 46251337193 PASS, terminologia i styl PASS; rzeczywisty PDF 17 stron zweryfikowany. Raport `audits/operator_theory/OP03-audyt-stabilizacyjny-03-2026-11-29.md`.
