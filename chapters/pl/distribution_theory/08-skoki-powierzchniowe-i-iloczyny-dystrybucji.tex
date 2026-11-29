@@ -5,7 +5,7 @@
 \providecommand{\atlasref}[2]{#2}
 Rozwijamy wzór skoku z rozdziału \ref{sec:pochodne20}
 na przypadek hiperpowierzchni. Por.
-\atlasref{PDE-07::thm:pde7-jump}{RRC-07: wzór skoku}.
+\atlasref{PDE-07::thm:pde7-jump}{PDE-07: wzór skoku}.
 \subsection{Pochodne przez hiperpowierzchnię}
 \begin{twierdzenie}[Wzór skoku przez hiperpowierzchnię]
 \label{thm:dt-hypersurface-jump}
@@ -155,6 +155,7 @@ wiele równości, otrzymujemy tezę dla $\varphi$.
 \end{proof}
 
 \begin{wniosek}[Skok strumienia i równanie ciągłości]
+\label{cor:dt-interface-flux}
 Niech $F=(F_1,\ldots,F_d)$ będzie polem rzeczywistym,
 którego każda składowa spełnia założenia
 twierdzenia~\ref{thm:dt-hypersurface-jump}. Wtedy
@@ -190,6 +191,62 @@ warunki zachodzą, oba składniki wzoru znikają.
 Jest to mechanizm stojący za warunkiem
 Rankine'a--Hugoniota w teorii praw zachowania.
 \end{proof}
+
+\begin{przyklad}[Skok styczny i skok normalny pola wektorowego]
+\label{ex:dt-interface-flux}
+W $\R^2$ rozważmy prostą $S=\{(x,y):y=0\}$
+z orientacją $\nu=e_2$. Dla stałych $a,b,c,d\in\R$
+definiujemy pole
+\[
+ F(x,y)=
+ \begin{cases}
+ (a,b),&y<0,\\
+ (c,d),&y>0.
+ \end{cases}
+\]
+Wartości na $S$ można przyjąć dowolnie,
+gdyż $S$ ma dwuwymiarową miarę Lebesgue'a zero.
+Ślady pola są stałe, więc $[F]=(c-a,d-b)$.
+Klasyczna dywergencja poza $S$ jest zerowa.
+Z Wniosku~\ref{cor:dt-interface-flux} otrzymujemy
+\[
+ \operatorname{div}T_F=(d-b)\delta_S.
+\]
+Zweryfikujmy ten wynik bezpośrednio. Dla dowolnego
+$\varphi\in\mathcal D(\R^2)$ z definicji mamy
+\[
+ \langle\operatorname{div}T_F,\varphi\rangle
+ =-\int_{\R^2}F(x,y)\cdot\nabla\varphi(x,y)
+                            \,\mathrm d\lambda_2(x,y).
+\]
+Całka składnika zawierającego $\partial_x\varphi$
+jest zerowa, ponieważ dla każdego ustalonego $y$
+całka $\int_\R\partial_x\varphi(x,y)
+\,\mathrm d\lambda_1(x)$ znika dzięki zwartemu
+nośnikowi testu. Z twierdzenia Fubiniego oraz
+całkowania po zmiennej $y$ pozostaje
+\[
+ \begin{aligned}
+ \langle\operatorname{div}T_F,\varphi\rangle
+ &=-b\int_\R\varphi(x,0)\,\mathrm d\lambda_1(x)\\
+ &\quad+d\int_\R\varphi(x,0)\,\mathrm d\lambda_1(x)\\
+ &=(d-b)\int_\R\varphi(x,0)\,\mathrm d\lambda_1(x).
+ \end{aligned}
+\]
+Wszystkie całki są bezwzględnie zbieżne, gdyż
+pochodne testu są ograniczone i mają zwarty nośnik.
+Przy całkowaniu względem $y$ wyrazy brzegowe
+w nieskończoności znikają z tego samego powodu.
+Stąd $\operatorname{div}T_F=0$ dokładnie wtedy,
+gdy $d=b$: konieczność wynika z niezerowości
+$\delta_S$, a wystarczalność z otrzymanego wzoru.
+
+Na przykład pole o wartościach $(1,2)$ poniżej
+prostej i $(5,2)$ powyżej niej ma niezerowy skok
+styczny, ale zerową dywergencję dystrybucyjną.
+Zmiana wartości powyżej prostej na $(5,3)$ daje
+natomiast $\operatorname{div}T_F=\delta_S$.
+\end{przyklad}
 
 \subsection{Funkcje charakterystyczne i pochodne drugiego rzędu}
 
@@ -371,6 +428,79 @@ rzutem $\pi(K)$ i jej moduł nie przekracza $p_1(\varphi)$.
 Miara tego rzutu jest skończona.
 Z Definicji~\ref{def:order19} rząd globalny wynosi
 więc dokładnie $1$.
+\end{przyklad}
+
+\begin{przyklad}[Laplasjan ciągłego profilu na brzegu kuli]
+\label{ex:dt-ball-laplacian}
+Niech $a\in\R^d$, $R>0$ i
+$u(x)=\max\{R^2-|x-a|^2,0\}$.
+Oznaczmy $G=B(a,R)$ oraz $S=\partial G$,
+a normalną skierujmy z $G$ na zewnątrz.
+Wewnątrz $G$ mamy
+\[
+ \partial_j u(x)=-2(x_j-a_j),
+ \qquad \Delta u(x)=-2d.
+\]
+Na zewnątrz $\overline G$ funkcja $u$ i wszystkie
+jej pochodne znikają. Obie funkcje określające
+$u$ po stronach $S$ mają gładkie przedłużenia
+na $\R^d$, zatem spełnione są założenia
+Twierdzenia~\ref{thm:dt-second-interface}.
+Na $S$ obie wartości brzegowe $u$ wynoszą zero.
+Dla $s\in S$ otrzymujemy
+\[
+ [u](s)=0,\qquad
+ [\nabla u](s)=2(s-a),\qquad
+ [\nabla u](s)\cdot\nu(s)=2R,
+\]
+ponieważ $\nu(s)=(s-a)/R$.
+Stąd
+\[
+ \Delta T_u=-2dT_{\chi_G}+2R\delta_S.
+\]
+W szczególności dla każdej funkcji testowej
+$\varphi$ mamy
+\[
+ \langle\Delta T_u,\varphi\rangle
+ =-2d\int_G\varphi(x)\,\mathrm d\lambda_d(x)
+  +2R\int_S\varphi(s)\,\mathrm d\mathcal H^{d-1}(s).
+\]
+Możemy również sprawdzić znak składnika
+powierzchniowego bez użycia wzoru drugiego rzędu.
+Ponieważ $[u]=0$, wzór pierwszego rzędu daje
+$\nabla T_u=T_{-2(x-a)\chi_G}$. Z definicji
+dywergencji otrzymujemy
+\[
+ \langle\Delta T_u,\varphi\rangle
+ =2\int_G(x-a)\cdot\nabla\varphi(x)
+                               \,\mathrm d\lambda_d(x).
+\]
+Stosując wzór Gaussa do pola $(x-a)\varphi(x)$,
+którego dywergencja to
+$d\varphi+(x-a)\cdot\nabla\varphi$, otrzymujemy
+\[
+ \begin{aligned}
+ \int_G(x-a)\cdot\nabla\varphi(x)\,\mathrm d\lambda_d(x)
+ &=R\int_S\varphi(s)\,\mathrm d\mathcal H^{d-1}(s)\\
+ &\quad-d\int_G\varphi(x)\,\mathrm d\lambda_d(x).
+ \end{aligned}
+\]
+Po pomnożeniu przez $2$ odzyskujemy ten sam wynik.
+Dla $d=1$ wzór Gaussa oznacza tu twierdzenie
+Newtona--Leibniza na przedziale $(a-R,a+R)$.
+
+Oba składniki laplasjanu mają rząd co najwyżej
+zero i zwarty nośnik w $\overline G$.
+Laplasjan nie jest dystrybucją regularną:
+gdyby był regularny, to po dodaniu regularnej
+dystrybucji $2dT_{\chi_G}$ również $\delta_S$
+byłaby regularna. Jej reprezentant musiałby
+znikać prawie wszędzie poza $S$ z
+Stwierdzenia~\ref{prop:regular-injective19},
+a ponieważ $\lambda_d(S)=0$, znikałby
+prawie wszędzie na całej $\R^d$. Jest to
+sprzeczne z dodatnim działaniem $\delta_S$
+na teście równym $1$ w otoczeniu $S$.
 \end{przyklad}
 
 \subsection{Przeszkoda Schwartza i kwadrat delty}
