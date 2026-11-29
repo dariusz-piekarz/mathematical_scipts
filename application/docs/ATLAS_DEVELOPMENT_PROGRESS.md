@@ -2204,3 +2204,9 @@ Odczytany `atlas_validation_status.json`: `candidate_sha=02190e107a6305bc7b73334
 
 - Fast [#46308185050](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46308185050) PASS na 2835b4b, Linux 351/7 skip, Windows 236/19 skip, rzeczywisty ATLAS_NATIVE_NETNS_OBSERVED. Pełne #46308185091 cancelled, #46308226146 pending przy odczycie. Nie przypisano pełnego odbioru.
 - Rozszerzono próbę CI o /proc/PID/status (UID/GID, grupy, CapInh/Prm/Eff/Bnd/Amb, NoNewPrivs), /proc/PID/net/dev (tylko lo), ponowną kontrolę tożsamości namespace. Nowy marker ATLAS_NATIVE_NETNS_RESTRICTED_SNAPSHOT dopiero po zaliczeniu. Próba dotyczy nieuprzywilejowanego procesu testowego, nie Ollama ani egress. Bez zmian produkcyjnych, TeX, main, harmonogramu i 2+1. Kolejny krok: rzeczywisty potomny proces i kontrola dziedziczenia ograniczeń, następnie dalszy kontrakt nadzorcy.
+
+
+### 2026-11-29 — L1.5.8b: dziedziczenie ograniczeń w rzeczywistej próbie
+
+- Fast [#46308458964](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46308458964) PASS na 2dcabfa (351/7 skip Linux, 236/19 Windows), marker ATLAS_NATIVE_NETNS_RESTRICTED_SNAPSHOT rzeczywisty. Pełne #46308459045 cancelled; nowsze pełne w toku/oczekują.
+- Rozszerzono lean_native_netns_ci.py o potomka uruchomionego po zrzuceniu uprawnień, weryfikację PPid i pidfd, tego samego namespace, wszystkich masek capabilities, tożsamości i loopback-only, zakończenie potomka przed rodzicem i kontrolę pidfd po cleanup. Oczekuje CI, marker ATLAS_NATIVE_NETNS_DESCENDANT_OBSERVED. Nie dowodzi izolacji dowolnego drzewa, wątków, odziedziczonych socketów ani egress. Nie uruchomiono Ollama/modelu, bez zmian produkcyjnych, TeX, main, harmonogramu i 2+1.

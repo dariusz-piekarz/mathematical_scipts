@@ -70,10 +70,26 @@ def main():
     require(all((sudo, unshare, setpriv)), "missing native test prerequisites")
     # Only the fixed utility commands run with elevated privileges; Python
     # runs after setpriv drops uid/gid, supplementary groups and capabilities.
-    child_code = (
-        "import os,sys; print(os.getpid(), os.getuid(), os.geteuid(), flush=True); "
-        "sys.stdin.buffer.read()"
-    )
+    child_code = """
+import os, subprocess, sys
+with subprocess.Popen(
+    [sys.executable, "-I", "-c", "import sys; sys.stdin.buffer.read()"],
+    stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
+) as descendant:
+    try:
+        print(os.getpid(), os.getuid(), os.geteuid(), descendant.pid, flush=True)
+        sys.stdin.buffer.read()
+    finally:
+        descendant.stdin.close()
+        try:
+            descendant.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            descendant.kill()
+            descendant.wait(timeout=5)
+            raise
+    if descendant.returncode != 0:
+        raise RuntimeError("descendant failed")
+"""
     command = [sudo, "-n", unshare, "--net", "--", setpriv,
                "--reuid", str(os.getuid()), "--regid", str(os.getgid()),
                "--clear-groups", "--bounding-set=-all", "--inh-caps=-all",
@@ -88,9 +104,9 @@ def main():
                 require(bool(select.select([child.stdout], [], [], 10)[0]),
                         "namespace child did not report readiness")
                 fields = child.stdout.readline(128).split()
-                require(len(fields) == 3 and all(x.isdigit() for x in fields),
+                require(len(fields) == 4 and all(x.isdigit() for x in fields),
                         "invalid readiness message")
-                pid, uid, euid = map(int, fields)
+                pid, uid, euid, descendant_pid = map(int, fields)
                 require(pid > 0 and uid == euid == os.getuid() and uid != 0,
                         "namespace child did not drop privileges")
                 target = os.open("/proc/" + str(pid) + "/ns/net",
@@ -110,7 +126,24 @@ def main():
                 require(negative["error"] == "namespace_process_mismatch",
                         "host process incorrectly accepted")
                 check_process_snapshot(pid, target)
-                for result in (positive, negative):
+                require(descendant_pid > 0 and descendant_pid != pid,
+                        "invalid descendant PID")
+                descendant_fd = os.pidfd_open(descendant_pid, 0)
+                stack.callback(os.close, descendant_fd)
+                require(not network.identity._exited(descendant_fd), "descendant exited")
+                with (Path("/proc") / str(descendant_pid) / "status").open("rb") as stream:
+                    status = stream.read(65537)
+                require(len(status) <= 65536, "oversized descendant status")
+                parents = [line.partition(b":")[2].split() for line in status.splitlines()
+                           if line.startswith(b"PPid:")]
+                require(parents == [[str(pid).encode("ascii")]], "wrong descendant parent")
+                descendant_result = network.observe_network_namespace(
+                    raw, pid=descendant_pid, host_netns_fd=host, runtime_netns_fd=target)
+                require(descendant_result["status"] == "network_namespace_snapshot_observed",
+                        "descendant escaped namespace")
+                check_process_snapshot(descendant_pid, target)
+                require(not network.identity._exited(descendant_fd), "descendant exited early")
+                for result in (positive, negative, descendant_result):
                     for flag in ("offline_verified", "available", "execution_allowed",
                                  "model_called", "external_transfer_allowed", "certificate"):
                         require(result[flag] is False, "unexpected authority: " + flag)
@@ -123,8 +156,13 @@ def main():
                     child.wait(timeout=5)
                     raise
             require(child.returncode == 0, "native namespace child failed")
+            poller = select.poll()
+            poller.register(descendant_fd, select.POLLIN)
+            require(bool(poller.poll(1000)) and network.identity._exited(descendant_fd),
+                    "descendant was not cleaned up")
     print("ATLAS_NATIVE_NETNS_OBSERVED: separate namespace, host mismatch rejected; offline unverified")
     print("ATLAS_NATIVE_NETNS_RESTRICTED_SNAPSHOT: loopback only, zero capabilities, no-new-privs; offline unverified")
+    print("ATLAS_NATIVE_NETNS_DESCENDANT_OBSERVED: same namespace, restrictions, cleanup; offline unverified")
 
 
 if __name__ == "__main__":
