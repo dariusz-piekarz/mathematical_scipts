@@ -82,3 +82,5 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP01: kontrola matematyczna po dwóch czystych stabilizacjach bez nowych usterek; raport `audits/operator_theory/OP01-audyt-kontrolny-matematyczny-2026-11-29.md`. Pełny cross-check archiwalny i formalny odbiór nadal otwarte.
 - OP02, stabilizacja 01: poprawiono szczegółowość dowodów i dodano potęgi operatorów dodatnich oraz nierówność A² ≤ ||A|| A, przydatną w OP03. Odsyłacze do LA13. Nadal kandydat; raport `audits/operator_theory/OP02-audyt-stabilizacyjny-01-2026-11-29.md`.
+
+- OP02, stabilizacja 02: aktywne źródło `chapters/pl/operator_theory/02-operatory-samosprzezone-normalne-dodatnie-unitarne-i-rzuty.tex`; uściślono przypadek przestrzeni zerowej, rozwinięcia iloczynów, potęgi i dowody o rzutach, dodano regresję oraz wpisy master/katalog. AF32 pozostaje właścicielem historycznych etykiet. Kandydat pozostaje migawką archiwalną. CI i PDF jeszcze niezweryfikowane; licznik czystych stabilizacji 0. Raport `audits/operator_theory/OP02-audyt-stabilizacyjny-02-2026-11-29.md`.

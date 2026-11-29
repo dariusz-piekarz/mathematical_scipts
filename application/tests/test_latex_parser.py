@@ -47,6 +47,20 @@ class ParserTests(unittest.TestCase):
         self.assertIn("LA-21::def:lin21-commutant", targets)
         self.assertIn("FA-28::def:topologies-ap28", targets)
 
+    def test_operator_theory_second_chapter_references(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/02-operatory-samosprzezone-normalne-dodatnie-unitarne-i-rzuty.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-02")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        targets = {r.target for r in doc.references}
+        for target in ("prop:op01-reducing", "ex:op01-shifts",
+                       "FA-13::thm:orth-decomposition13", "FA-32::def:normal32",
+                       "FA-32::lem:spectral-permanence32", "LA-14::def:lin14-normal",
+                       "LA-13::thm:lin13-projection-characterization",
+                       "LA-13::thm:lin13-commuting-projections"):
+            self.assertIn(target, targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))
