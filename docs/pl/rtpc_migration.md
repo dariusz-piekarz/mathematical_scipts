@@ -102,3 +102,7 @@ CI 46250038815 dla 2386007: pełny PASS. Dodano funkcje Mittag–Lefflera, całk
 ## Iteracja 22 — audyt rachunku ułamkowego I i rysunki
 
 Dodano trzy rysunki TikZ (całki stałej, RL i Caputo dla funkcji afinicznej, relaksacja Mittag–Lefflera), przykład i dowód tożsamości E_{1/2}. Kontrola pięciu rozdziałów: 53 etykiet, 36 odsyłaczy, brak powtórzeń/brakujących odsyłaczy wewnętrznych, poprawne środowiska. Raport audits/extended_differentiation_integration/02-fractional-calculus-stabilization-2026-11-29.md. CI iteracji 21 było w toku w chwili pierwszej kontroli; nowa wersja wymaga kompilacji i wizualnego audytu. Nadal konieczna migracja i uzgodnienie materiałów AMII/ME/AF.
+
+## Iteracja 23 — migracja AMII 10 i 25
+
+CI 46250833454 dla 5eac165: pełny PASS. Włączono dwa rozdziały migracyjne AMII: granice całek i pochodnych wektorowych (bez ogólnej zamiany granic oraz powtórzonych fragmentów skalarnych AMI) i wektorowe funkcje pierwotne. Zachowano 30 etykiet; trzy etykiety pozostawiono wyłącznie w źródłach w tym etapie (ogólna zamiana granic oraz dwa wyniki skalarne). Odsyłacze AMII do różniczkowania zastąpiono lokalnymi odsyłaczami AF14 i krótkimi uzasadnieniami. Dwa wykresy PGFPlots zamieniono na lekkie TikZ z punktami z wzorów, zachowując etykiety; trzeci rysunek pozostawiono. Wszystkie lokalne odsyłacze obu rozdziałów rozwiązano względem znanych etykiet/importu. Nie usunięto żadnej treści z aktywnych książek. Konieczny ponowny CI i audyt, następnie uzgodnienie ME30 i ME32.
