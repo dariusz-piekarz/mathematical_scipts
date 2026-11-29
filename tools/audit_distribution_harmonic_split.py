@@ -91,9 +91,23 @@ def audit_active(plan, catalog, config, migration):
             assert label not in owners, label
             owners[label] = owner
     # A declared secondary move changes current ownership, not the historical snapshot.
-    relocation_path = ROOT / "catalog/ha19_relocation_draft.json"
-    relocation = json.loads(relocation_path.read_text(encoding="utf-8")) if relocation_path.exists() else None
-    relocations = validated_relocations(relocation, rows, moved, owners)
+    relocations = {}
+    for filename in ("ha19_relocation_draft.json", "ha02_relocation_draft.json"):
+        relocation_path = ROOT / "catalog" / filename
+        if not relocation_path.exists():
+            continue
+        manifest = json.loads(relocation_path.read_text(encoding="utf-8"))
+        assert manifest["status"] in ("draft", "active"), filename
+        if "relocations" in manifest:
+            entries = manifest["relocations"]
+            assert entries, filename
+            assert all(entry["status"] == manifest["status"] for entry in entries), filename
+        else:
+            entries = [manifest]
+        for entry in entries:
+            resolved = validated_relocations(entry, rows, moved, owners)
+            assert not set(relocations).intersection(resolved), filename
+            relocations.update(resolved)
 
     def current_owner(historical_owner, label):
         return relocations.get((historical_owner, label), historical_owner)
