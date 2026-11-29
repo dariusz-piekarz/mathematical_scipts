@@ -12,6 +12,7 @@ on:
       - 'catalog/distribution_theory_structure_plan.json'
       - 'catalog/distribution_harmonic_split_plan.json'
       - 'tools/audit_distribution_harmonic_split.py'
+      - 'tools/prepare_distribution_harmonic_split.py'
       - 'tools/tests/test_distribution_theory_restructure.py'
       - 'chapters/pl/distribution_theory/**'
       - 'catalog/distribution_theory_migration.json'
@@ -84,6 +85,36 @@ jobs:
           root_file: functional_analysis.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Prepare independent DT and HA staging masters
+        run: python3 tools/prepare_distribution_harmonic_split.py
+      - name: Compile independent DT staging master
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: distribution_theory_split_candidate.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile independent HA staging master
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: harmonic_analysis_split_candidate.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Verify independent DT and HA staging PDFs
+        run: |
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          plan = json.loads(Path('catalog/distribution_harmonic_split_plan.json').read_text())
+          for prefix, name in [('DT','distribution_theory_split_candidate'),('HA','harmonic_analysis_split_candidate')]:
+              base = Path('books/pl') / name
+              assert base.with_suffix('.pdf').stat().st_size > 0
+              ids = re.findall(r'\\contentsline\s*\{section\}\s*\{\\numberline\s*\{([^}]+)\}', base.with_suffix('.toc').read_text())
+              expected = [str(int(r['new_document'].split('-')[1])) for r in plan['chapters'] if r['source_path'] and r['new_document'].startswith(prefix+'-')]
+              assert ids == expected, (prefix, ids, expected)
+              log = base.with_suffix('.log').read_text()
+              assert not re.search(r'Undefined control sequence|There were undefined references|There were multiply-defined labels|LaTeX Warning: (Reference|Citation).*undefined|Overfull \\hbox|Missing character|destination with the same identifier|Missing DT reference', log), prefix
+              print(prefix, 'TOC:', ids)
+          PY
       - name: Verify PDF and final diagnostics
         if: always()
         run: |
@@ -137,6 +168,14 @@ jobs:
           path: |
             fa-regressions.log
             dt-ha-preflight.json
+            books/pl/distribution_theory_split_candidate.tex
+            books/pl/distribution_theory_split_candidate.pdf
+            books/pl/distribution_theory_split_candidate.log
+            books/pl/distribution_theory_split_candidate.toc
+            books/pl/harmonic_analysis_split_candidate.tex
+            books/pl/harmonic_analysis_split_candidate.pdf
+            books/pl/harmonic_analysis_split_candidate.log
+            books/pl/harmonic_analysis_split_candidate.toc
             books/pl/functional_analysis.pdf
             books/pl/functional_analysis.log
             books/pl/functional_analysis.toc
