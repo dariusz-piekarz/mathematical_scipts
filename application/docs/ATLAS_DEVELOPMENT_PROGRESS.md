@@ -2192,3 +2192,9 @@ Odczytany `atlas_validation_status.json`: `candidate_sha=02190e107a6305bc7b73334
 
 - Odbiór TCP: [#46305059817](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46305059817) PASS 1289/11 skip, zero unreviewed, reader-ui PASS, bez zmian runtime/testów TCP od 7abc667. #46305500012 późniejszy FAIL terminologii AT, nie TCP.
 - Dodano lean_local_network_namespace z kontrolą typu i tożsamości dwóch przypiętych deskryptorów namespace, odrębności od hosta, dwukrotnej obserwacji lidera PID przy pidfd i wspólnym terminie. 4 testy w istniejącym fast Linux/Windows; pozytywna gałąź syntetyczna, natywne blokady, rzeczywisty osobny namespace jeszcze niezweryfikowany. Brak dowodu egress, brak uprawnień, Windows blocked. Oczekuje CI, potem rzeczywisty izolowany pilot. Nie uruchomiono Ollama/modelu, bez zmian main/harmonogramu.
+
+
+### 2026-11-29 — L1.5.8b: rzeczywisty test odrębnej przestrzeni sieciowej
+
+- Fast [#46306547735](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46306547735) PASS na 0d30cb2, Linux 351/7 skip i Windows 236/19 skip; 4/4 NetworkNamespaceTests. Pełne #46306547719 cancelled, #46306787939 FAIL (18 failures, 2 errors, 11 skip, 1293 testy) w równoległych migracjach i terminologii, poza runtime. Nie zaliczać pełnego CI.
+- Dodano scripts/lean_native_netns_ci.py i krok w istniejącym fast Linux: rzeczywisty odrębny namespace, proces Python po zrzuceniu uprawnień, pozytywna obserwacja i negatywny PID hosta, zakończenie przez EOF. Bez wywołań sieciowych/Ollama/modelu, uprawnienia false; wymagany marker ATLAS_NATIVE_NETNS_OBSERVED w faktycznym CI. Nie jest to dowód braku egress. Nowy test oczekuje CI, kod produkcyjny bez zmian; brak 2+1, main, nowych workflow i harmonogramów. Następnie kontrola rzeczywistego izolowanego środowiska, w tym interfejsów, uprawnień i procesów potomnych.
