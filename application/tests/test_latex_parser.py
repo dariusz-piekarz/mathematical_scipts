@@ -87,7 +87,7 @@ class ParserTests(unittest.TestCase):
             "thm:op04-tails", "FA-28::def:compact-approximable28",
             "FA-28::thm:hilbert-map28", "FA-28::thm:ap-compact-operators28",
             "FA-13::thm:riesz-hilbert13", "FA-13::thm:adjoint13",
-            "FA-29::thm:hilbert-schmidt29", "FA-29::lem:compact-eigenvalue29",
+            "OP-06::thm:op06-integral-compact", "OP-05::lem:op05-compact-eigenvalue",
             "FA-26::thm:schur-l1-26", "GT-07::thm:topog-zwartosc-sieci",
             "AA-15::aa:def:nc-ideals", "LA-07::thm:lin7-jadro-obraz-dualnego",
         ):
@@ -122,7 +122,7 @@ class ParserTests(unittest.TestCase):
             "thm:op03-positive-root", "thm:op03-polar",
             "thm:op06-hs-ideal", "thm:op06-hs-product",
             "thm:op06-trace-variation", "thm:op06-trace-linear",
-            "FA-29::thm:hilbert-schmidt29",
+            "thm:op06-integral-compact",
         ):
             self.assertIn(target, targets)
 

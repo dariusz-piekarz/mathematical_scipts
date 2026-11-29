@@ -249,3 +249,5 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 - AF29: CI Atlasu 46288922612 PASS, index-and-test 141428374911: test preflight PASS, 1256 testów wykonanych; wykryto 11 konsumentów (6 AF30, 2 OP04, 2 AM2-15, 1 OP06). Ostatnie trzy przekierowano; test preflight wymaga teraz braku konsumentów w aktywnych rozdziałach. AF29 jeszcze aktywny; weryfikacja nowego CI, migracja aliasów, testów historycznych i kontrola PDF otwarte.
 
 - OP22: kandydat `sources/pl/operator_theory_candidate/22-twierdzenie-ando-i-dylatacje-par.tex`; konstrukcyjny dowód twierdzenia Andô, uzgodnienie defektów, komutujące mnożniki, wspólne rozszerzenie unitarne przez granicę induktywną, nierówność na bidysku. Raport `audits/operator_theory/OP22-audyt-wstepny-2026-11-29.md`. Kandydat nieaktywny, CI/PDF niezweryfikowane.
+
+- CI Atlasu 46289571821: FAIL (jedyna usterka: regresja OP04 oczekiwała historycznych odsyłaczy FA-29 po ich przekierowaniu). Uaktualniono oczekiwane cele w testach OP04 i OP06, poprawiono opis lokalnego odsyłacza OP06. Ponowne CI wymagane. CI AF 46289571680 PASS, CI OP21 46289571640 PASS.
