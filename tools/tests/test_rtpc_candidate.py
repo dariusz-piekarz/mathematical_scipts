@@ -5,6 +5,7 @@ This deliberately does not require active catalogue registration.
 """
 from pathlib import Path
 import collections
+import json
 import re
 import unittest
 
@@ -68,6 +69,21 @@ class Candidate(unittest.TestCase):
             count.update(labels(s))
         self.assertEqual({k:v for k,v in count.items() if v>1}, {})
         print("RTPC unique labels:", len(count))
+
+    def test_migration_labels_preserved(self):
+        manifest = json.loads(
+            (ROOT / "catalog/extended_differentiation_integration_migration.json")
+            .read_text(encoding="utf-8")
+        )
+        historical = set()
+        for item in manifest["staged"]:
+            historical.update(item["labels"])
+        for item in manifest["added"]:
+            historical.update(item.get("moved_labels", []))
+            historical.update(item.get("preserved_labels", []))
+        self.assertFalse(historical - self.local,
+                         sorted(historical - self.local))
+        print("RTPC preserved migration labels:", len(historical))
 
     def test_internal_and_imported_refs(self):
         imports = set(re.findall(r"\\rtpcimport\{([^}]+)\}", self.master))
