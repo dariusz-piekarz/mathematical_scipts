@@ -86,6 +86,14 @@ jobs:
           assert master.count(anchor)==1
           master=master.replace(anchor,r'\setcounter{section}{18}'+'\n'+r'\input{../../'+str(p19)+'}'+'\n'+anchor)
           (root/'harmonic_analysis_ha19_candidate.tex').write_text(master)
+          expected_blobs = {
+              str(p10): 'cf8f9dccb8c454fc53f702f0466a97880451ccb9',
+              str(p19): 'f0bceae64740ab523ff71b96614a08541c6fc8ed',
+          }
+          for filename, expected in expected_blobs.items():
+              actual = subprocess.check_output(['git','hash-object',filename],text=True).strip()
+              assert actual == expected, (filename, actual, expected)
+          print('Second stabilization: both audited source blobs unchanged')
           print('Conservation PASS: 34 original labels, one new label, 56 alias operations')
           print('Candidate driver created without activating or duplicating source in catalog')
           PY
