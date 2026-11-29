@@ -7,6 +7,7 @@ on:
       - '.github/workflows/rtpc-final-preflight.yml'
       - 'tools/scripts/rtpc_finalize_registration.py'
       - 'tools/scripts/rtpc_migrate_regressions.py'
+      - 'tools/scripts/rtpc_fsg_activation_inventory.py'
       - 'tools/scripts/rtpc_af_cutover.py'
       - 'shared/pl/extended_differentiation_integration/candidate/**'
   workflow_dispatch:
@@ -38,6 +39,7 @@ jobs:
           cp -a fsg-preview/catalog/. integration-source/catalog/
           python -c 'import json; from pathlib import Path; root=Path("integration-source"); [(root / p).unlink() for p in json.loads(Path("fsg-preview/retired-files.json").read_text())]'
           python tools/scripts/rtpc_finalize_registration.py --source-root integration-source --inventory inventory.json --output registration.json
+          python tools/scripts/rtpc_fsg_activation_inventory.py --source-root integration-source --output fsg-activation.json
           python tools/scripts/rtpc_migrate_regressions.py --source-root integration-source
           git -C integration-source add -N .
           git -C integration-source diff --binary > integration.patch
@@ -71,6 +73,7 @@ jobs:
             af.json
             me30.json
             registration.json
+            fsg-activation.json
             fsg-preview/rtpc-fsg-preview-report.json
             integration.patch
             legacy-regressions.json
