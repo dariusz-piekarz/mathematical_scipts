@@ -20,3 +20,10 @@ Audyt matematyczny obejmował ręczne przeglądy wybranych dowodów, a nie forma
 ## Ostatnia korekta wizualna
 Na stronie pliku 44 wykryto nakładanie się prostokątów etykiet -1 i 0 na osi wykresu arytmetyki liczb trójkątnych (ok. 1,24 pt). W rewizji `1109dcb5dd12496c5d1bb3b464417b7c1cc6ccd2` etykietę 0 wyśrodkowano, ujednolicono odstępy od osi i dodano kreski podziałki. Zmiana jest lokalna; wymaga potwierdzenia nowego CI i podglądu zmienionego rysunku. Nie oznaczamy najnowszej rewizji jako ostatecznie zwalidowanej przed tą kontrolą.
 Nie scalano z main.
+
+## Potwierdzenie ostatniej korekty
+- Rewizja `1109dcb5dd12496c5d1bb3b464417b7c1cc6ccd2`: [NCL CI 46265054477](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46265054477), zakończony sukcesem, 16 testów.
+- [Wspólny CI logiki 46265054493](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46265054493) oraz [terminologia 46265054449](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46265054449): sukces.
+- [Artefakt 15311543027](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46265054477/artifacts/15311543027): PDF 269 stron, 1748787 bajtów.
+- Ponownie wyrenderowano i obejrzano stronę pliku 44 w 180 dpi. Etykiety -1, 0 i 1 są rozdzielone, a kreski podziałki odpowiadają ich pozycjom. Sprawdzono pobrany log: brak przepełnionych poziomych pudełek, niezdefiniowanych odsyłaczy, powielonych etykiet, brakujących znaków, niezdefiniowanych poleceń i zduplikowanych celów hiperłączy.
+- Status: etap stabilizacji NCL zamknięty w przyjętym zakresie. Ograniczenia audytu matematycznego opisane powyżej pozostają aktualne. Nie scalano gałęzi z main.
