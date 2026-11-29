@@ -394,7 +394,7 @@ class TestChapter15B(unittest.TestCase):
             "q_{f_n-f}(S)\\to0",
             "r_{h_n-h}(S)\\to0",
             "\\|e_n\\|=1",
-            "=\\left(\\sum_{n\\in A}\\frac1{n^2}\\right)^{1/2}",
+            "=\\left(\\sum_{n\\in A}n^{-2}\\right)^{1/2}",
         ):
             self.assertIn(fragment, source)
         # For constant functions on a one-atom probability space,
@@ -867,16 +867,14 @@ class TestChapter15B(unittest.TestCase):
                                      sum(l*sum(map(abs,s)) for l,s in zip(lengths,slopes)))
 
     def test_birkhoff_measure_theory_cross_references(self):
-        source = read_vector_integrals()
-        measure_source = (ROOT / "chapters/pl/measure_theory" /
-                          "30-miary-wektorowe-calka-bochnera-i-wlasnosc-radona-nikodyma.tex")
-        measure = measure_source.read_text(encoding="utf-8")
-        for label in ("sec:birkhoff-30", "thm:birkhoff-measure-30",
-                      "thm:birkhoff-seminorm-30"):
-            self.assertIn(r"\atlasref{ME-30::" + label + "}", source)
-            self.assertEqual(measure.count(r"\label{" + label + "}"), 1)
-        self.assertIn(r"\atlasref{RTPC-23::sec:birkhoff15b}", measure)
-        self.assertIn(r"\label{sec:birkhoff15b}", source)
+        birkhoff = read_module("RTPC-23")
+        measures = read_module("RTPC-27")
+        for label in ("thm:birkhoff-vector-measure15b", "prop:birkhoff-seminorm15b"):
+            self.assertIn(r"\ref{" + label + "}", birkhoff)
+            self.assertEqual(measures.count(r"\label{" + label + "}"), 1)
+        self.assertEqual(birkhoff.count(r"\label{sec:birkhoff15b}"), 1)
+        self.assertNotIn(r"\atlasref{ME-30::", read_vector_integrals())
+
 
 if __name__ == "__main__":
     unittest.main()
