@@ -11,6 +11,8 @@ import shutil
 import socket
 import subprocess
 import sys
+import threading
+import time
 from contextlib import ExitStack
 from pathlib import Path
 
@@ -72,25 +74,75 @@ def check_process_snapshot(pid, target):
                 "network namespace changed during status inspection")
 
 
+def exercise_local_http():
+    """Fixed synthetic Ollama version response, using the real wire reader."""
+    from backend import lean_local_version_transport as wire
+
+    errors = []
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
+        listener.bind(("127.0.0.1", 11434))
+        listener.listen(1)
+        listener.settimeout(3)
+
+        def server():
+            try:
+                connection, _ = listener.accept()
+                with connection:
+                    connection.settimeout(3)
+                    request = bytearray()
+                    while b"\\r\\n\\r\\n" not in request:
+                        part = connection.recv(256)
+                        require(bool(part), "incomplete fixture request")
+                        request.extend(part)
+                        require(len(request) <= 1024, "oversized fixture request")
+                    require(bytes(request) == wire._REQUEST, "unexpected version request")
+                    body = b'{"version":"0.1.2"}'
+                    response = (b"HTTP/1.1 200 OK\\r\\nContent-Type: application/json\\r\\n"
+                                + b"Content-Length: " + str(len(body)).encode("ascii")
+                                + b"\\r\\nConnection: close\\r\\n\\r\\n" + body)
+                    connection.sendall(response)
+            except Exception as exc:
+                errors.append(str(exc))
+
+        worker = threading.Thread(target=server, daemon=True)
+        worker.start()
+        try:
+            with socket.create_connection(("127.0.0.1", 11434), timeout=3) as client:
+                result = wire.read_connected_version(
+                    profile(b"weights"), client, outer_deadline=time.monotonic() + 3)
+            require(result["status"] == "version_reply_matches_profile",
+                    "isolated HTTP version response failed: " + str(result["error"]))
+            require(result["reported_version"] == "0.1.2", "wrong fixture version")
+            for flag in ("offline_verified", "runtime_verified", "runtime_version_verified",
+                         "available", "execution_allowed", "model_called", "certificate"):
+                require(result[flag] is False, "unexpected authority: " + flag)
+        finally:
+            worker.join(timeout=4)
+        require(not worker.is_alive() and not errors, "fixture server failed: " + repr(errors))
+
+
 def main():
     require(sys.platform == "linux" and os.getuid() != 0,
             "native namespace test requires non-root Linux")
     require(network.identity.supported(), "pidfd/procfs unavailable")
-    sudo, unshare, setpriv = (shutil.which(name) for name in ("sudo", "unshare", "setpriv"))
-    require(all((sudo, unshare, setpriv)), "missing native test prerequisites")
+    sudo, unshare, setpriv, ip = (shutil.which(name) for name in ("sudo", "unshare", "setpriv", "ip"))
+    require(all((sudo, unshare, setpriv, ip)), "missing native test prerequisites")
     # Only the fixed utility commands run with elevated privileges; Python
     # runs after setpriv drops uid/gid, supplementary groups and capabilities.
     child_code = """
 import os, socket, subprocess, sys
+sys.path.insert(0, sys.argv[2])
+from scripts.lean_native_netns_ci import exercise_local_http
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
     probe.settimeout(2)
     probe_result = probe.connect_ex(('127.0.0.1', int(sys.argv[1])))
+exercise_local_http()
 with subprocess.Popen(
     [sys.executable, "-I", "-c", "import sys; sys.stdin.buffer.read()"],
     stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
 ) as descendant:
     try:
-        print(os.getpid(), os.getuid(), os.geteuid(), descendant.pid, probe_result, flush=True)
+        print(os.getpid(), os.getuid(), os.geteuid(), descendant.pid, probe_result, 1, flush=True)
         sys.stdin.buffer.read()
     finally:
         descendant.stdin.close()
@@ -103,7 +155,10 @@ with subprocess.Popen(
     if descendant.returncode != 0:
         raise RuntimeError("descendant failed")
 """
-    command = [sudo, "-n", unshare, "--net", "--", setpriv,
+    # Bring up only loopback in the new namespace before dropping privileges.
+    # The shell source is fixed; command paths and arguments remain positional.
+    command = [sudo, "-n", unshare, "--net", "--", "/bin/sh", "-ec",
+               '"$1" link set dev lo up; shift; exec "$@"', "atlas-netns", ip, setpriv,
                "--reuid", str(os.getuid()), "--regid", str(os.getgid()),
                "--clear-groups", "--bounding-set=-all", "--inh-caps=-all",
                "--ambient-caps=-all", "--no-new-privs",
@@ -122,16 +177,18 @@ with subprocess.Popen(
             accepted.close()
         # Deliberately pass a live host listener to sudo. It must not survive
         # into the restricted Python processes. This is a fixed CI fixture.
-        with subprocess.Popen(command + [str(port)], stdin=subprocess.PIPE,
+        with subprocess.Popen(command + [str(port), str(Path(__file__).resolve().parents[1])],
+                              stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, stderr=None, text=False,
                               pass_fds=(listener.fileno(),)) as child:
             try:
                 require(bool(select.select([child.stdout], [], [], 10)[0]),
                         "namespace child did not report readiness")
                 fields = child.stdout.readline(128).split()
-                require(len(fields) == 5 and all(x.isdigit() for x in fields),
+                require(len(fields) == 6 and all(x.isdigit() for x in fields),
                         "invalid readiness message")
-                pid, uid, euid, descendant_pid, probe_result = map(int, fields)
+                pid, uid, euid, descendant_pid, probe_result, http_ok = map(int, fields)
+                require(http_ok == 1, "isolated version HTTP not confirmed")
                 require(probe_result in (errno.ECONNREFUSED, errno.ENETUNREACH,
                                          errno.EHOSTUNREACH),
                         "host loopback probe did not fail as expected")
@@ -194,6 +251,7 @@ with subprocess.Popen(
     print("ATLAS_NATIVE_NETNS_RESTRICTED_SNAPSHOT: loopback only, zero capabilities, no-new-privs; offline unverified")
     print("ATLAS_NATIVE_NETNS_DESCENDANT_OBSERVED: same namespace, restrictions, cleanup; offline unverified")
     print("ATLAS_NATIVE_NETNS_HOST_SOCKET_REJECTED: no socket descriptors, host listener unreachable; offline unverified")
+    print("ATLAS_NATIVE_NETNS_HTTP_OBSERVED: real loopback wire reader, synthetic version response; offline unverified")
 
 
 if __name__ == "__main__":

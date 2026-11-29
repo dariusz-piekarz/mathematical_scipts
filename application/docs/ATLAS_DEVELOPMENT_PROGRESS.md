@@ -2216,3 +2216,9 @@ Odczytany `atlas_validation_status.json`: `candidate_sha=02190e107a6305bc7b73334
 
 - Fast [#46308788865](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46308788865) PASS na 5a72a7d, rzeczywisty ATLAS_NATIVE_NETNS_DESCENDANT_OBSERVED, 351/7 skip Linux i 236/19 skip Windows. Pełne tego SHA cancelled, #46309900840 FAIL (18 failures, 2 errors integracji skryptów i terminologii).
 - Rozszerzono lean_native_netns_ci.py: rzeczywisty listener hosta z pozytywną kontrolą, przekazanie deskryptora do sudo, próba TCP do 127.0.0.1:port w namespace dziecka, wymagana odmowa/brak trasy i brak połączenia hosta, inwentaryzacja wszystkich fd rodzica i potomka (limit 4096, brak socketów). Oczekuje CI, marker ATLAS_NATIVE_NETNS_HOST_SOCKET_REJECTED. Bez zewnętrznej komunikacji, modelu, kodu produkcyjnego, nowych workflow, main, harmonogramu i 2+1; offline_verified=false, nie dowód całkowitego braku egress. Następnie rzeczywisty loopback wewnątrz namespace i kontrakt uruchomienia nadzorcy.
+
+
+### 2026-11-29 — L1.5.8b: rzeczywisty HTTP wewnątrz namespace
+
+- Fast [#46310862982](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46310862982) PASS na 14c276f (351/7 skip Linux, 236/19 skip Windows), rzeczywisty ATLAS_NATIVE_NETNS_HOST_SOCKET_REJECTED. Pełne #46310862975 FAIL (18 failures, 2 errors integracji skryptów, reader-ui PASS).
+- Rozszerzono lean_native_netns_ci.py: podniesienie lo w osobnym namespace przed zrzuceniem uprawnień, pozytywna kontrola HTTP na 127.0.0.1:11434 z rzeczywistym wire reader i syntetyczną odpowiedzią wersji 0.1.2, dokładny request, timeout, EOF, brak uprawnień, zamknięcie gniazd przed inwentaryzacją. Negatywna próba hosta i pozostałe kontrole zachowane. Oczekuje CI, marker ATLAS_NATIVE_NETNS_HTTP_OBSERVED. Nie uruchomiono Ollama ani modelu; kod produkcyjny bez zmian, bez nowych workflow, main, harmonogramu i 2+1.
