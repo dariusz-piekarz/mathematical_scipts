@@ -8,6 +8,7 @@ on:
       - 'tools/scripts/rtpc_finalize_registration.py'
       - 'tools/scripts/rtpc_migrate_regressions.py'
       - 'tools/scripts/rtpc_fsg_activation_inventory.py'
+      - 'tools/scripts/rtpc_fsg_activate.py'
       - 'tools/scripts/rtpc_af_cutover.py'
       - 'shared/pl/extended_differentiation_integration/candidate/**'
   workflow_dispatch:
@@ -41,6 +42,7 @@ jobs:
           python tools/scripts/rtpc_finalize_registration.py --source-root integration-source --inventory inventory.json --output registration.json
           python tools/scripts/rtpc_fsg_activation_inventory.py --source-root integration-source --output fsg-activation.json
           python tools/scripts/rtpc_migrate_regressions.py --source-root integration-source
+          python tools/scripts/rtpc_fsg_activate.py --source-root integration-source --output fsg-final.json
           git -C integration-source add -N .
           git -C integration-source diff --binary > integration.patch
       - name: Check existing chapter regression suites without skipping failed tests
@@ -74,6 +76,7 @@ jobs:
             me30.json
             registration.json
             fsg-activation.json
+            fsg-final.json
             fsg-preview/rtpc-fsg-preview-report.json
             integration.patch
             legacy-regressions.json
