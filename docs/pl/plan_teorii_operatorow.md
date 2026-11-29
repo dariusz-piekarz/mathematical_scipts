@@ -48,7 +48,7 @@ Kolejność dowodów może wymagać przesunięcia części OP03 (istnienie i jed
 
 | Źródło | Blob | Docelowy zakres OP |
 |---|---|---|
-| AF04 | do potwierdzenia | topologia punktowa i jednostajna na ograniczonych: AF pozostaje właścicielem ogólnej teorii TVS |
+| AF04 | 21ff42044412aee42b43dc497bcd36e713e9fc4a | topologia punktowa i jednostajna na ograniczonych: AF pozostaje właścicielem ogólnej teorii TVS |
 | AF13 | 72a07e6fd1deafa5c928dfaeb10df1728168ad59 | sprzężenie, ortogonalność i reprezentacja Riesza: AF zachowuje podstawy |
 | AF29 | 3170f46d2594cc2693678d2425b28a94c95199e8 | 04, 06: zwartość, ideały, Hilbert–Schmidt |
 | AF30 | 0f92ee77ec7c17e1ede38cec361ce55667a7f8a4 | 05, 11: Fredholm, Atkinson, Riesza–Schaudera |
@@ -61,6 +61,8 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 ## Stan i bramki
 
-- OP01: pierwszy fragment kandydacki w sources/pl/operator_theory_candidate/01-topologie-operatorowe.tex. Nowe uzupełnienie o WOT, SOT*, sprzężeniu i mnożeniu; nie jest jeszcze kompletnym rozdziałem.
+- OP01: rozszerzony rozdział kandydacki w sources/pl/operator_theory_candidate/01-topologie-operatorowe.tex. Obejmuje normę i zupełność, sprzężenie, jądro i obraz, podprzestrzenie niezmiennicze, komutant oraz WOT/SOT/SOT*. Wstępna kontrola statyczna wykonana; aktywacja i niezależny audyt pozostają otwarte.
 - Przed aktywacją: pełny cross-check archiwalnych i aktywnych źródeł, sprawdzenie etykiet i zależności; wykonać mapę migracji i utworzyć entrypoint oraz wpis katalogowy dopiero wraz z użytecznym, kompletnym modułem. Nie usuwać AF29–33 i nie dublować ich etykiet.
 - Audyt: stabilizacja do zera usterek, niezależna kontrola, testy, CI i rzeczywisty PDF przed odebraniem rozdziału. Na tym etapie brak potwierdzonej kompilacji, CI i PDF OP.
+
+- Raport wstępny OP01: `audits/operator_theory/OP01-audyt-wstepny-2026-11-29.md`.
