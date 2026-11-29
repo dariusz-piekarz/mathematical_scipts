@@ -191,3 +191,6 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP14, stabilizacja 02: aktywne źródło `chapters/pl/operator_theory/14-miary-spektralne-i-borelowski-rachunek-funkcyjny.tex`, master, katalog i regresja parsera; dodatkowe uściślenia dowodów. CI/PDF niezweryfikowane, 0 czystych stabilizacji. Raport `audits/operator_theory/OP14-audyt-stabilizacyjny-02-2026-11-29.md`.
 - OP13: regresja parsera PASS w CI Atlasu 46279759166, ale cały workflow FAIL z powodu brakującej konfiguracji HA; nie naprawiano HA w partii OP14.
+
+- OP15: kandydat `sources/pl/operator_theory_candidate/15-twierdzenie-spektralne-dla-operatorow-nieograniczonych.tex`; całka nieograniczona, twierdzenie spektralne samosprzężonych, widmo i rezolwenta, przykład mnożenia i różniczkowania, twierdzenie Stone'a. Odsyłacze do OP08 i OP14 zamiast powtarzania dowodów. AF33 zachowane. Raport `audits/operator_theory/OP15-audyt-wstepny-2026-11-29.md`. Kandydat nieaktywny, CI/PDF niezweryfikowane.
+- OP14: CI książki 46280530275 PASS, terminologia 46280530210 PASS, Atlas 46280530240 cancelled; kontrola wizualna otwarta.
