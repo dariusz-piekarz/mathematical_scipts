@@ -54,7 +54,7 @@ class Chapter13Audit(unittest.TestCase):
         self.assertEqual(len(re.findall(r"\\label\{([^}]+)\}", self.source)), 30)
         refs = re.findall(r"\\(?:ref|eqref|pageref)\{([^}]+)\}", self.source)
         refs += re.findall(r"\\hyperref\[([^\]]+)\]", self.source)
-        self.assertEqual(len(refs), 13)
+        self.assertEqual(len(refs), 15)
         self.assertEqual(sorted(set(refs) - set(labels)), [])
 
     def test_polish_terminology(self):
