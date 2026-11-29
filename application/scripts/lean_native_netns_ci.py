@@ -264,9 +264,109 @@ sys.exit(23)
         require(child.returncode == 0, "ELF fixture failed")
 
 
+def exercise_ollama_version(executable, pin, version, directory, host_pid, memory_group):
+    """Opt-in, trusted local binary only. Empty model store, GET /api/version."""
+    from backend import lean_local_process_version as observe
+    from backend import lean_local_tcp_peer as peer
+    from backend import lean_local_runtime as runtime
+
+    raw = json.loads(fixture_profile())
+    raw["runtime_version"] = version
+    raw["limits"]["timeout_seconds"] = 60
+    raw = json.dumps(raw).encode("utf-8")
+    require(runtime.validate_profile(raw)["status"] == "profile_validated",
+            "invalid expected Ollama version")
+    deadline = time.monotonic() + 60
+    child_code = r"""
+import sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from backend import lean_local_runtime_binary as binary
+directory = Path(sys.argv[2])
+exe = Path(sys.argv[3])
+with exe.open("rb") as f, open("/proc/" + sys.argv[5] + "/ns/net", "rb") as host, open("/proc/self/ns/net", "rb") as target:
+    result = binary.exec_pinned_ollama(
+        sys.argv[7].encode("utf-8"), f.fileno(), expected_runtime_sha256=sys.argv[4],
+        executable=str(exe), models=str(directory / "models"),
+        private_home=str(directory / "home"), host_netns_fd=host.fileno(),
+        runtime_netns_fd=target.fileno(), memory_group_path=Path(sys.argv[6]),
+        outer_deadline=float(sys.argv[8]))
+    print(result["error"], file=sys.stderr, flush=True)
+sys.exit(23)
+"""
+    command = [sys.executable, "-I", "-c", child_code,
+               str(Path(__file__).resolve().parents[1]), str(directory),
+               executable, pin, str(host_pid), str(memory_group),
+               raw.decode("utf-8"), str(deadline)]
+    with subprocess.Popen(command, cwd=directory / "home", stdin=subprocess.DEVNULL,
+                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as child:
+        try:
+            with ExitStack() as stack:
+                host = stack.enter_context(open(f"/proc/{host_pid}/ns/net", "rb"))
+                target = stack.enter_context(open("/proc/self/ns/net", "rb"))
+                client = None
+                while time.monotonic() < deadline:
+                    require(child.poll() is None, "Ollama exited before version exchange")
+                    try:
+                        client = socket.create_connection(("127.0.0.1", 11434),
+                                                          timeout=min(0.5, max(0.001, deadline-time.monotonic())))
+                        break
+                    except (ConnectionRefusedError, TimeoutError):
+                        time.sleep(0.05)
+                require(client is not None, "Ollama listener startup timeout")
+                with client:
+                    # accept() can lag behind connect(); only sample, send no
+                    # HTTP until the actual peer descriptor has been observed.
+                    while time.monotonic() < deadline:
+                        require(child.poll() is None, "Ollama exited before accepting connection")
+                        sampled = peer.observe_tcp_peer(raw, client, pid=child.pid,
+                                                        outer_deadline=deadline)
+                        if sampled["status"] == "peer_descriptor_snapshot_observed":
+                            break
+                        if sampled["error"] not in ("peer_inode_missing", "peer_descriptor_not_found",
+                                                     "peer_tuple_not_unique", "peer_snapshot_changed"):
+                            raise RuntimeError("Ollama peer check: " + str(sampled["error"]))
+                        time.sleep(0.02)
+                    else:
+                        raise RuntimeError("Ollama accept timeout")
+                    result = observe.observe_version(
+                        raw, client, pid=child.pid, expected_runtime_sha256=pin,
+                        host_netns_fd=host.fileno(), runtime_netns_fd=target.fileno(),
+                        memory_group_path=memory_group, outer_deadline=deadline)
+                require(result["status"] == "version_reply_with_process_observation",
+                        "Ollama version exchange failed: " + str(result["error"]))
+                require(result["reported_version"] == version
+                        and result["network_namespace_observed_across_exchange"]
+                        and result["memory_group_observed_across_exchange"],
+                        "missing Ollama version or isolation snapshots")
+                for flag in ("offline_verified", "available", "execution_allowed",
+                             "model_called", "external_transfer_allowed", "certificate"):
+                    require(result[flag] is False, "unexpected authority: " + flag)
+        finally:
+            if child.poll() is None:
+                child.terminate()
+                try:
+                    child.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    child.kill()
+                    child.wait(timeout=5)
+
+
 def main():
-    require(sys.argv[1:] in ([], ["--memory-group"]), "invalid fixture options")
-    use_memory_group = sys.argv[1:] == ["--memory-group"]
+    args = sys.argv[1:]
+    smoke = None
+    if len(args) == 4 and args[0] == "--ollama-smoke":
+        from backend import lean_local_runtime as runtime
+        exe, pin, version = args[1:]
+        require(Path(exe).is_absolute() and Path(exe).resolve(strict=True) == Path(exe),
+                "provide canonical absolute Ollama binary path")
+        require(runtime._match(runtime._SHA, pin), "independent SHA-256 pin required")
+        require(runtime._match(runtime._VERSION, version) and len(version) <= 48,
+                "exact expected Ollama version required")
+        smoke = (exe, pin, version)
+    else:
+        require(args in ([], ["--memory-group"]), "invalid fixture options")
+    use_memory_group = args == ["--memory-group"] or smoke is not None
     require(sys.platform == "linux" and os.getuid() != 0,
             "native namespace test requires non-root Linux")
     require(network.identity.supported(), "pidfd/procfs unavailable")
@@ -278,7 +378,7 @@ def main():
 import os, socket, subprocess, sys
 from pathlib import Path
 sys.path.insert(0, sys.argv[2])
-from scripts.lean_native_netns_ci import exercise_local_http, exercise_pinned_exec
+from scripts.lean_native_netns_ci import exercise_local_http, exercise_pinned_exec, exercise_ollama_version
 memory_group = Path(sys.argv[5]) if sys.argv[5] else None
 if memory_group is not None:
     (memory_group / "cgroup.procs").write_text(str(os.getpid()), encoding="ascii")
@@ -288,6 +388,8 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
 exercise_local_http(sys.argv[3], int(sys.argv[4]), memory_group)
 if memory_group is not None:
     exercise_pinned_exec(Path(sys.argv[6]), sys.argv[7], int(sys.argv[4]), memory_group)
+    if len(sys.argv) == 11:
+        exercise_ollama_version(*sys.argv[8:11], Path(sys.argv[6]), int(sys.argv[4]), memory_group)
 with subprocess.Popen(
     [sys.executable, "-I", "-c", "import sys; sys.stdin.buffer.read()"],
     stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
@@ -345,12 +447,13 @@ with subprocess.Popen(
         with subprocess.Popen(command + [str(port), str(Path(__file__).resolve().parents[1]),
                                              expected_runtime_sha256, str(os.getpid()),
                                              str(group.path) if group is not None else "",
-                                             str(fixture_dir) if fixture_dir is not None else "", fixture_pin],
+                                             str(fixture_dir) if fixture_dir is not None else "", fixture_pin]
+                              + (list(smoke) if smoke is not None else []),
                               stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, stderr=None, text=False,
                               pass_fds=(listener.fileno(),)) as child:
             try:
-                require(bool(select.select([child.stdout], [], [], 10)[0]),
+                require(bool(select.select([child.stdout], [], [], 80 if smoke is not None else 10)[0]),
                         "namespace child did not report readiness")
                 fields = child.stdout.readline(128).split()
                 require(len(fields) == 6 and all(x.isdigit() for x in fields),
@@ -440,6 +543,8 @@ with subprocess.Popen(
         print("ATLAS_NATIVE_NETNS_CGROUP_HTTP_OBSERVED: same fixture process, network and memory snapshots; offline unverified")
         print("ATLAS_NATIVE_NETNS_CPU_HTTP_OBSERVED: CPU bandwidth sampled across HTTP; offline unverified")
         print("ATLAS_NATIVE_PINNED_ELF_EXEC_OBSERVED: synthetic ELF, wrong digest rejected, post-exec identity and controls observed")
+    if smoke is not None:
+        print("ATLAS_NATIVE_OLLAMA_VERSION_OBSERVED: supplied binary, empty model store, version only; offline unverified")
 
 
 if __name__ == "__main__":
