@@ -92,7 +92,7 @@ def audit_active(plan, catalog, config, migration):
             owners[label] = owner
     # A declared secondary move changes current ownership, not the historical snapshot.
     relocations = {}
-    for filename in ("ha19_relocation_draft.json", "ha02_relocation_draft.json"):
+    for filename in ("ha19_relocation_draft.json", "ha02_relocation_draft.json", "ha05_relocation_draft.json"):
         relocation_path = ROOT / "catalog" / filename
         if not relocation_path.exists():
             continue
