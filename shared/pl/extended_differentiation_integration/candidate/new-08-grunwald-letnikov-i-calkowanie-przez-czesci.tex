@@ -19,7 +19,13 @@ istnieje. Osobno rozważamy granicę w normie $L^1$.
 Suma jest równoważna zastosowaniu operatora różnicowego
 do funkcji przedłużonej przez zero na lewo od $a$.
 Dla klasy $L^1$ każdy ustalony operator $G_h^\alpha$
-jest dobrze określony jako klasa równości prawie wszędzie;
+jest dobrze określony jako klasa równości prawie wszędzie:
+jeżeli przedstawiciele różnią się na zbiorze zerowym $N$,
+to ich sumy mogą różnić się jedynie na
+$\bigcup_{k=0}^{\lfloor(b-a)/h\rfloor}(N+kh)$,
+który jest zbiorem zerowym. Każda suma jest mierzalna
+i całkowalna jako skończona kombinacja przesunięć
+zerowego przedłużenia;
 nie wnioskujemy stąd o niezależności dowolnej granicy
 punktowej od wyboru przedstawiciela.
 \begin{przyklad}[Zależność od przedstawiciela]
@@ -53,19 +59,46 @@ oraz istnieje $C_\alpha$ takie, że
 $b_k\le C_\alpha(k+1)^{-\alpha}$ dla każdego $k$.
 \end{lemat}
 \begin{proof}
-Tożsamość Pascala dla uogólnionych współczynników
-dwumianowych wynika przez sprowadzenie obu iloczynów
-do wspólnego mianownika. Daje ona teleskopowanie sumy
-i pierwszą równość. Rozpisanie iloczynu
-$(1-\alpha)\cdots(k-\alpha)/k!$ oraz użycie wzoru
-rekurencyjnego dla $\Gamma$ daje drugą.
+Dla $j\ge1$ mamy
+\[
+ \binom{\alpha-1}{j}+\binom{\alpha-1}{j-1}
+ =\frac{(\alpha-1)\cdots(\alpha-j+1)}{j!}
+   ((\alpha-j)+j)=\binom{\alpha}{j}.
+\]
+Dla $j=1$ pusty iloczyn jest równy $1$.
+Po pomnożeniu przez $(-1)^j$ i zsumowaniu
+od $j=1$ do $k$ wyrazy pośrednie redukują się,
+a wyraz początkowy redukuje się z $b_0=1$.
+Pozostaje $(-1)^k\binom{\alpha-1}{k}$.
+Dla $k\ge1$ jest to
+\[
+ \prod_{j=1}^k\frac{j-\alpha}{j}
+ =\frac{\Gamma(k+1-\alpha)}
+        {\Gamma(1-\alpha)\Gamma(k+1)}.
+\]
+Równość wynika z kolejnych zastosowań
+$\Gamma(r+1)=r\Gamma(r)$; dla $k=0$
+obie strony są równe $1$. Wszystkie czynniki
+są dodatnie, bo $0<\alpha<1$.
 Ze wzoru Stirlinga
 $\Gamma(k+u)/\Gamma(k+v)\sim k^{u-v}$
-dla ustalonych rzeczywistych $u,v$ (wystarczy podzielić
-obie asymptotyki i użyć
-$(1+c/k)^k\to e^c$) otrzymujemy granicę.
-Zbieżność i dodatniość skończenie wielu początkowych
-wyrazów pozwalają wybrać wspólne $C_\alpha$.
+dla ustalonych rzeczywistych $u,v$ otrzymujemy
+granicę, podstawiając $u=1-\alpha$, $v=1$.
+Dokładniej, po podzieleniu asymptotyk Stirlinga
+i przez $k^{u-v}$ otrzymujemy czynnik asymptotycznie
+równy
+\[
+ e^{v-u}
+ \frac{(1+u/k)^{k+u-1/2}}
+      {(1+v/k)^{k+v-1/2}},
+\]
+który dąży do $1$, ponieważ
+$(1+c/k)^k\to e^c$ dla ustalonego $c$.
+W konsekwencji również $(k+1)^\alpha b_k$
+ma skończoną granicę. Ten ciąg jest ograniczony:
+ogon zbieżnego ciągu jest ograniczony, a pozostałe
+wyrazy tworzą zbiór skończony. Możemy przyjąć
+$C_\alpha=\sup_{k\ge0}(k+1)^\alpha b_k$.
 \end{proof}
 \section{Zbieżność różnic do pochodnej RL}
 \begin{twierdzenie}
@@ -89,8 +122,13 @@ Z lematu~\ref{rtpc:lem:gl-weights} dla każdego $t>0$
  \longrightarrow K(t):=\frac{t^{-\alpha}}{\Gamma(1-\alpha)},
  \qquad 0<K_h(t)\le C_\alpha t^{-\alpha}.
 \]
-Ostatnia nierówność wynika z
-$h(\lfloor t/h\rfloor+1)>t$.
+Dla $n=\lfloor t/h\rfloor$ mamy $nh\to t$
+przy $h\downarrow0$, a $n\to\infty$.
+Dla dostatecznie małych $h$ zachodzi $n>0$ i
+$h^{-\alpha}b_n=(nh)^{-\alpha}n^\alpha b_n$,
+co daje granicę punktową. Natomiast
+$h^{-\alpha}b_n\le C_\alpha(h(n+1))^{-\alpha}
+\le C_\alpha t^{-\alpha}$, ponieważ $h(n+1)>t$.
 Ponieważ $\alpha<1$, twierdzenie o zbieżności
 zmajoryzowanej daje $K_h\to K$ w $L^1(0,b-a)$.
 Stąd różnice stałej funkcji zbiegają do składnika
@@ -100,7 +138,20 @@ Przedłużmy $u$ przez zero na lewo od $a$, a jego
 pochodną przez zero poza $(a,b)$. Na każdym odcinku
 zawartym w $(-\infty,b]$ przedłużenie $u$ pozostaje
 bezwzględnie ciągłe, bo $u(a)=0$.
-Sumowanie przez części, z $b_{-1}=0$, daje
+Oznaczmy $w_k=(-1)^k\binom{\alpha}{k}$.
+Z definicji $b_k$ mamy $w_k=b_k-b_{k-1}$
+przy $b_{-1}=0$. Dla każdego $N$ zachodzi
+\[
+ \begin{aligned}
+ \sum_{k=0}^N w_k u(x-kh)
+ &=\sum_{k=0}^{N-1}b_k
+       (u(x-kh)-u(x-(k+1)h))\\
+ &\quad+b_Nu(x-Nh).
+ \end{aligned}
+\]
+Wybierając $N$ tak, aby $x-Nh<a$, zerujemy
+ostatni wyraz i wszystkie dalsze składniki.
+Po pomnożeniu przez $h^{-\alpha}$ otrzymujemy
 \[
  G_h^\alpha u(x)=h^{-\alpha}\sum_{k\ge0}b_k
        \bigl(u(x-kh)-u(x-(k+1)h)\bigr).
@@ -110,7 +161,12 @@ składników: dla $x-kh<a$ oba argumenty są poza
 przedziałem, a wartość w $a$ wynosi zero.
 Z twierdzenia Newtona--Leibniza różnica w nawiasie
 jest całką $u'$ po odcinku
-$[x-(k+1)h,x-kh]$. Dlatego
+$[x-(k+1)h,x-kh]$. Na wnętrzu tego przedziału
+mamy $\lfloor(x-t)/h\rfloor=k$, więc
+$K_h(x-t)=h^{-\alpha}b_k$.
+Końce przedziałów są zbiorem miary zero.
+Ponieważ przedłużona pochodna znika na lewo od $a$,
+sumowanie całek daje
 \[
  G_h^\alpha u(x)=\int_a^x K_h(x-t)f'(t)
  \,\mathrm d\lambda_1(t).
@@ -124,8 +180,18 @@ jąder, obciętych do $(0,b-a)$, daje
 \]
 Dla prawie każdego $x$ funkcja
 $(x-t)^{-\alpha}|f'(t)|$ jest całkowalna na $(a,x)$:
-wynika to z twierdzenia Tonellego, tak jak w dowodzie
-twierdzenia~\ref{rtpc:thm:fractional-semigroup}.
+z twierdzenia Tonellego wynika bowiem
+\[
+ \begin{aligned}
+ \int_a^b\int_a^x (x-t)^{-\alpha}|f'(t)|
+        \,\mathrm d\lambda_1(t)\,\mathrm d\lambda_1(x)
+ &=\int_a^b |f'(t)|\frac{(b-t)^{1-\alpha}}{1-\alpha}
+       \,\mathrm d\lambda_1(t)\\
+ &\le\frac{(b-a)^{1-\alpha}}{1-\alpha}\|f'\|_1<\infty.
+ \end{aligned}
+\]
+Całka wewnętrzna jest więc skończona prawie wszędzie
+(por. dowód twierdzenia \ref{rtpc:thm:fractional-semigroup}).
 Dla każdego takiego $x$ zbieżność zmajoryzowana
 daje także granicę punktową. Przy ciągłym $f'$
 całkowalność majoranty zachodzi dla każdego $x>a$.
@@ -163,8 +229,15 @@ jest jednostajna: dla $n=\lfloor t/h\rfloor$
 mamy $n\ge\lfloor\delta/h\rfloor\to\infty$,
 $n^\alpha b_n\to1/\Gamma(1-\alpha)$
 oraz $nh/t\to1$ jednostajnie, gdyż
-$0\le t-nh<h$. Wstawiając te zależności
-do $K_h=h^{-\alpha}b_n$ otrzymujemy tezę.
+$0\le t-nh<h$. Dla $h<\delta/2$ mamy $nh\ge\delta/2$ oraz
+$|nh-t|<h$. Funkcja $r\mapsto r^{-\alpha}$
+jest jednostajnie ciągła na $[\delta/2,b-a]$.
+W rozkładzie $K_h(t)=(nh)^{-\alpha}n^\alpha b_n$
+pierwszy czynnik zbiega jednostajnie do $t^{-\alpha}$,
+a drugi do $1/\Gamma(1-\alpha)$, gdyż
+najmniejszy możliwy indeks $n$ dąży do nieskończoności.
+Oba czynniki są jednostajnie ograniczone,
+więc ich iloczyn zbiega jednostajnie do $K$.
 Dla $p=\infty$ oszacowanie splotowe jest
 jednostajne również punktowo, a dodanie
 składnika brzegowego na wskazanym przedziale
@@ -194,19 +267,34 @@ przedłużeniem na lewo od $a$.
 Założenia o śladach zapewniają, że przedłużenie
 $f$ ma na każdym ograniczonym przedziale
 $(-\infty,b)$ słabą pochodną rzędu $q$
-równą zerowemu przedłużeniu $g$. Nie powstają
-pochodne dystrybucyjne skupione w $a$,
-ponieważ wszystkie ślady niższych rzędów znikają.
+równą zerowemu przedłużeniu $g$. Istotnie, dla $0\le j<q$ przedłużenie
+$f^{(j)}$ przez zero jest bezwzględnie ciągłe
+na każdym zwartym przedziale przecinającym $a$:
+przyrost przez $a$ jest całką zerowego przedłużenia
+$f^{(j+1)}$, ponieważ $f^{(j)}(a)=0$.
+Twierdzenie Newtona--Leibniza identyfikuje więc
+jego słabą pochodną z przedłużeniem $f^{(j+1)}$.
+Iteracja od $j=0$ do $q-1$ daje żądaną pochodną
+rzędu $q$, bez dodatkowych składników w $a$.
 W szczególności, przez $q$-krotne zastosowanie
 twierdzenia Newtona--Leibniza,
 \[
  h^{-q}(1-T_h)^qf=A_h^q g,\qquad
  A_h v(x)=h^{-1}\int_0^h v(x-t)\,\mathrm d\lambda_1(t).
 \]
-Operator $A_h$ jest kontrakcją $L^1(a,b)$;
-z ciągłości przesunięć w $L^1$ wynika
-$A_hv\to v$, a przez teleskopowanie potęg
-także $A_h^qv\to v$ dla ustalonego $q$.
+Z nierówności całkowej Minkowskiego i zerowego
+przedłużenia otrzymujemy $\|A_hv\|_1\le\|v\|_1$.
+Ponadto
+\[
+ \|A_hv-v\|_1\le
+ \frac1h\int_0^h\|v(\cdot-t)-v\|_{L^1(\R)}
+      \,\mathrm d\lambda_1(t)\longrightarrow0,
+\]
+gdzie w normie na $\R$ używamy zerowego przedłużenia.
+Z tożsamości
+$A_h^q-\mathrm{id}=\sum_{j=0}^{q-1}A_h^j(A_h-\mathrm{id})$
+i kontraktywności wynika
+$\|A_h^qv-v\|_1\le q\|A_hv-v\|_1\to0$.
 Ciągłość przesunięć otrzymujemy przez przedłużenie
 przez zero na $\R$, gęstość funkcji ciągłych
 o zwartym nośniku i izometryczność przesunięć.
@@ -231,8 +319,15 @@ Pierwszy składnik znika z twierdzenia
 Na mocy zerowych śladów $f=I_{a+}^q g$.
 Własność półgrupowa daje
 $I_{a+}^{1-\beta}f=I_{a+}^q I_{a+}^{1-\beta}g$.
-Po zróżniczkowaniu $m=q+1$ razy otrzymujemy
-$D_{a+}^\alpha f=D_{a+}^\beta g$, co kończy dowód.
+Ponieważ $g\in W^{1,1}$, z twierdzenia
+\ref{rtpc:thm:rl-caputo-domain} dla rzędu $\beta$
+funkcja $w=I_{a+}^{1-\beta}g$ należy do $W^{1,1}$.
+Kolejne całkowania $I_{a+}^q w$ mają słabe pochodne
+do rzędu $q$ równe odpowiednio
+$I_{a+}^{q-j}w$ dla $0\le j\le q$.
+Pochodna rzędu $q+1$ jest zatem równa $w'\in L^1$.
+To sprawdza przynależność do dziedziny RL
+i daje $D_{a+}^\alpha f=w'=D_{a+}^\beta g$.
 \end{proof}
 Dla całkowitego $\alpha=m$ i $f\in W^{m,1}$
 z zerowymi śladami do rzędu $m-1$ analogiczny
@@ -263,10 +358,20 @@ Wystarczalność została wykazana powyżej
 \ref{rtpc:thm:gl-rl-ac}).
 Dla konieczności niech $j$ będzie najmniejszym
 indeksem niezerowego śladu w wymaganym zakresie.
-Z ciągłości pochodnych do rzędu $m-1$ i
-wielokrotnego wzoru Newtona--Leibniza mamy
-$f(a+t)=ct^j+o(t^j)$ przy $t\downarrow0$,
-gdzie $c=f^{(j)}(a)/j!\ne0$.
+Dla $j=0$ ciągłość $f$ daje
+$f(a+t)=f(a)+o(1)$. Dla $j\ge1$ wszystkie
+niższe ślady znikają, więc wielokrotny wzór
+Newtona--Leibniza daje
+\[
+ f(a+t)=\frac{1}{(j-1)!}
+    \int_0^t(t-r)^{j-1}f^{(j)}(a+r)
+       \,\mathrm d\lambda_1(r).
+\]
+Zastępując $f^{(j)}(a+r)$ przez $f^{(j)}(a)$,
+otrzymujemy $ct^j$, gdzie $c=f^{(j)}(a)/j!\ne0$.
+Moduł błędu nie przekracza
+$t^j\sup_{0\le r\le t}|f^{(j)}(a+r)-f^{(j)}(a)|/j!$,
+czyli jest $o(t^j)$ dzięki ciągłości pochodnej.
 W szczególności istnieje $\delta>0$ taka, że
 $|f(a+t)|\ge |c|t^j/2$ dla $0<t<\delta$.
 Na $(a,a+h)$ różnica GL ma tylko składnik
@@ -333,8 +438,13 @@ Przyjmijmy $N=\lfloor(b-a)/h\rfloor$ i
 przedłużmy funkcje zerem poza $(a,b)$.
 Obie sumy można liczyć po $0\le k\le N$,
 gdyż dodatkowe składniki znikają prawie wszędzie.
-Każdy składnik jest całkowalny z nierówności
-H\"oldera i ograniczoności przesunięcia w $L^p$.
+Dla każdego $k$ norma $L^p(a,b)$ funkcji
+$f(\cdot-kh)$ nie przekracza $\|f\|_{L^p(a,b)}$,
+bo przesunięcie zerowego przedłużenia jest izometrią
+na $\R$, a ograniczenie do przedziału nie zwiększa normy.
+Z nierówności H\"oldera całka modułu iloczynu
+$f(\cdot-kh)v$ nie przekracza $\|f\|_p\|v\|_q$.
+Analogicznie dla przesunięcia $v$.
 Dla $kh<b-a$ podstawienie $t=x-kh$ daje
 \[
  \int_{a+kh}^b f(x-kh)v(x)\,\mathrm d\lambda_1(x)
@@ -379,10 +489,22 @@ gdzie $P_u(x)=\sum_{j=0}^{m-1}u^{(j)}(a)(x-a)^j/j!$.
 Niech $w=D_{\mathrm C,a+}^\alpha u\in L^1$.
 Z twierdzenia~\ref{rtpc:thm:caputo-inversion}
 mamy $I_{a+}^\alpha w=u-P_u$.
-Stosujemy wzór~\ref{rtpc:thm:fractional-adjoint}
-dla $p=1$, $q=\infty$, a następnie
-$D_{b-}^\alpha v=g$. To dowodzi równości,
-łącznie z istnieniem obu całek.
+Z ograniczoności $I_{b-}^\alpha$ na $L^\infty$
+wynika $v\in L^\infty$, więc $wv\in L^1$.
+Wzór \ref{rtpc:thm:fractional-adjoint}
+dla $p=1$, $q=\infty$ daje
+\[
+ \begin{aligned}
+ \int_a^b w(x)v(x)\,\mathrm d\lambda_1(x)
+ &=\int_a^b(I_{a+}^\alpha w)(x)g(x)
+          \,\mathrm d\lambda_1(x)\\
+ &=\int_a^b(u(x)-P_u(x))g(x)\,\mathrm d\lambda_1(x).
+ \end{aligned}
+\]
+Druga całka istnieje, ponieważ $u-P_u\in L^1$
+i $g\in L^\infty$. Prawostronna tożsamość lewej
+odwrotności daje $D_{b-}^\alpha v=g$,
+co kończy dowód.
 \end{proof}
 Nie jest to wzór dla dowolnych funkcji z dziedzin
 operatorów RL: warunki przynależności do obrazów

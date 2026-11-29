@@ -1,0 +1,5 @@
+# RTPC — audyt kontrolny rozdziału 32
+
+Baza 365e70501eb5ea60e0f88ac319f412d2994db7a5. Ponownie odczytano pełne źródło rozdziału oraz pierwszy raport. Sprawdzono definicję GL, zależność od przedstawiciela, współczynniki, asymptotykę Stirlinga, zbieżność L1 i punktową, Lp, rzędy wyższe, konieczność warunków śladowych, Caputo, odbicie i całkowanie przez części. Rozwinięto 14 fragmentów dowodów: niezależność klasy, Pascal i gamma, Stirling, granicę i majorantę jąder, sumowanie przez części, reprezentację splotową, Tonellego, jednostajną zbieżność poza brzegiem, przedłużenie Sobolewa, kontraktywność średnich, dziedzinę RL i identyfikację granicy, asymptotykę Taylora, całkowalność dyskretnych składników i wzór dla Caputo. Nie wykryto błędnych twierdzeń.
+
+Kontrola statyczna: 13 etykiet zachowanych, 14 wystąpień zwykłych odsyłaczy rozwiązywalnych w sprawdzonych źródłach, brak duplikatów i błędów zagnieżdżenia. CI rozdziału 30 PASS, rozdziału 31 w toku podczas rozpoczęcia. CI nowego commitu i kontrola wizualna PDF niepotwierdzone. Nie zmieniano aktywnych skryptów i katalogu. Następny rozdział 33.
