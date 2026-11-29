@@ -197,3 +197,5 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP15, stabilizacja 01: rozpisano obcięcia, sprzężenie, dziedziny iloczynów, miarę obrazową i dowód Stone'a. Kandydat nieaktywny, 0 czystych stabilizacji. Raport `audits/operator_theory/OP15-audyt-stabilizacyjny-01-2026-11-29.md`.
 - OP14: Późniejszy CI Atlasu 46281476982 PASS dla niezmienionego źródła OP14 i obecnej regresji parsera (migawka 4095dbb41f53d623457ecbed63f55f99e716cdb7).
+
+- OP15, stabilizacja 02: aktywne źródło `chapters/pl/operator_theory/15-twierdzenie-spektralne-dla-operatorow-nieograniczonych.tex`, master, katalog i regresja parsera; dodatkowe uściślenia dowodów. CI/PDF niezweryfikowane, 0 czystych stabilizacji. Raport `audits/operator_theory/OP15-audyt-stabilizacyjny-02-2026-11-29.md`. Część II aktywna roboczo w całości; następna OP16.

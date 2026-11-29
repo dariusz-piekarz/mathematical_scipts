@@ -294,6 +294,31 @@ class ParserTests(unittest.TestCase):
         ):
             self.assertIn(target, targets)
 
+    def test_operator_theory_fifteenth_chapter_references(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/15-twierdzenie-spektralne-dla-operatorow-nieograniczonych.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-15")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        targets = {r.target for r in doc.references}
+        for target in (
+            "def:op14-pvm",
+            "lem:op14-pvm-integral",
+            "lem:op15-unbounded-integral",
+            "thm:op08-cayley",
+            "thm:op14-spectral-normal",
+            "cor:op14-spectral-types",
+            "thm:op14-spectral-support",
+            "def:op07-resolvent",
+            "thm:op08-selfadjoint-range",
+            "thm:op15-spectral-selfadjoint",
+            "ex:op08-mult-unbounded",
+            "ME-07::def:integral-positive",
+            "DT-10::sec:temperowane22",
+            "DT-11::thm:plancherel22",
+        ):
+            self.assertIn(target, targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))
