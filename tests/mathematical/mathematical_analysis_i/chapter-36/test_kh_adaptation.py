@@ -53,7 +53,9 @@ class Chapter36(unittest.TestCase):
         lebesgue="chapters/pl/mathematical_analysis_i/44-calka-lebesguea.tex"
         riemann="chapters/pl/mathematical_analysis_i/29-calka-riemanna.tex"
         self.assertEqual(chapters.count(lebesgue),1)
-        self.assertEqual(chapters.index(lebesgue),chapters.index(riemann)+1)
+        quadrature="chapters/pl/mathematical_analysis_i/35-kwadratury-numeryczne.tex"
+        self.assertEqual(chapters[-2:], [lebesgue, quadrature])
+        self.assertLess(chapters.index(riemann), chapters.index(lebesgue))
         self.assertEqual(re.findall(r"\\input\{\.\./\.\./([^}]+)\}",book),chapters)
         book=(ROOT/"books/pl/extended_differentiation_integration.tex").read_text(encoding="utf8")
         chapters=rtpc["chapters"]
