@@ -14,6 +14,10 @@ PREV = ''.join((ROOT/'chapters/pl/metamathematics'/n).read_text(encoding='utf8')
  '17-arytmetyka-formalna-i-kodowanie-skladni.tex'))
 S=SOURCE
 P=PREV
+# MMT-18 fixes the proof predicate used by MMT-21; this forward reference
+# must resolve to the actual registered chapter, not an unchecked allowlist.
+DERIVABILITY = (ROOT/'chapters/pl/metamathematics/21-operacje-na-dowodach-i-warunki-wyprowadzalnosci.tex').read_text(encoding='utf8')
+FORWARD_LABELS = set(re.findall(r'\\label\{([^}]+)\}', DERIVABILITY))
 
 def beta(a, b, i):
     return a % (1 + (i + 1) * b)
@@ -138,7 +142,9 @@ class TestLogic18AuditIIOnIII(unittest.TestCase):
         all_labels = set(own_labels) | set(re.findall(r'\\label\{([^}]+)\}', PREV))
         refs = re.findall(r'\\(?:ref|eqref|autoref)\{([^}]+)\}', SOURCE)
         self.assertEqual(len(refs), 31)
-        self.assertEqual(set(refs) - all_labels, set())
+        self.assertIn('ch:derivability-proof', FORWARD_LABELS)
+        self.assertIn('ch:derivability-proof', refs)
+        self.assertEqual(set(refs) - all_labels, {'ch:derivability-proof'})
 
 
 
@@ -226,7 +232,8 @@ class TestLogic18AuditIII(unittest.TestCase):
         self.assertEqual(len(set(labels)),13)
         refs=re.findall(r'\\(?:ref|eqref|autoref)\{([^}]+)\}',S)
         self.assertEqual(len(refs),31)
-        self.assertFalse(set(refs)-set(labels)-set(re.findall(r'\\label\{([^}]+)\}',P)))
+        self.assertEqual(set(refs)-set(labels)-set(re.findall(r'\\label\{([^}]+)\}',P)), {'ch:derivability-proof'})
+        self.assertIn('ch:derivability-proof', FORWARD_LABELS)
         stack=[]
         for x,env in re.findall(r'\\(begin|end)\{([^}]+)\}',S):
             if x=='begin':stack.append(env)
