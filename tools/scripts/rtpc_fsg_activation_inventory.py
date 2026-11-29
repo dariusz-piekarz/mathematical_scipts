@@ -24,7 +24,8 @@ def inspect(source):
     staged = (source / rows[1]["staged_path"]).read_text(encoding="utf-8")
     # Only the obsolete section counter and explicit Lebesgue notation differ.
     normalized = active.replace(r"\setcounter{section}{15}", "").replace(r"\mathrm d\lambda_1(t)", r"\mathrm dt")
-    if normalized.split() != staged.split():
+    staged_normalized = staged.replace(r"\mathrm d\lambda_1(t)", r"\mathrm dt")
+    if normalized.split() != staged_normalized.split():
         raise ValueError("AF16/FSG04 content drift needs review")
     owners = {label: row["id"] for row in rows for label in row["labels"]}
     if len(owners) != 54:
