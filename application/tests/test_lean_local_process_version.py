@@ -15,7 +15,8 @@ from tests.test_lean_local_version_transport import reply
 
 
 class ProcessVersionTests(unittest.TestCase):
-    def exchange(self, *, pid=None, digest=None, after_reply=None, outer_deadline=None):
+    def exchange(self, *, pid=None, digest=None, after_reply=None, outer_deadline=None,
+                 host_netns_fd=None, runtime_netns_fd=None):
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
             listener.bind(("127.0.0.1", 0))
             listener.listen(1)
@@ -53,7 +54,8 @@ class ProcessVersionTests(unittest.TestCase):
                     result = observe.observe_version(
                         profile(b"weights"), connection, pid=os.getpid() if pid is None else pid,
                         expected_runtime_sha256="0" * 64 if digest is None else digest,
-                        outer_deadline=outer_deadline)
+                        outer_deadline=outer_deadline, host_netns_fd=host_netns_fd,
+                        runtime_netns_fd=runtime_netns_fd)
                 self.assertEqual(connection.fileno(), -1)
             finally:
                 connection.close()
@@ -72,6 +74,8 @@ class ProcessVersionTests(unittest.TestCase):
             self.assertIsNone(result["version_reply_sha256"])
             self.assertFalse(result["peer_descriptor_observed_before_exchange"])
             self.assertIsNone(result["peer_socket_inode"])
+            self.assertFalse(result["network_namespace_observed_across_exchange"])
+            self.assertIsNone(result["network_namespace_identity"])
         return result, requests
 
     def digest(self):
@@ -131,6 +135,46 @@ class ProcessVersionTests(unittest.TestCase):
                 else:
                     self.assertGreaterEqual(deadlines[0], start + 120)
                     self.assertLessEqual(deadlines[0], time.monotonic() + 120)
+
+    def test_namespace_pair_is_required_and_same_namespace_blocks_http(self):
+        if sys.platform != "linux":
+            self.assertEqual(self.exchange()[0]["error"], "process_platform_unsupported")
+            return
+        with open("/proc/self/ns/net", "rb") as namespace:
+            fd = namespace.fileno()
+            for other, expected in ((None, "namespace_descriptor_required"),
+                                    (fd, "namespace_not_separate")):
+                with self.subTest(other=other):
+                    result, requests = self.exchange(digest=self.digest(), host_netns_fd=fd,
+                                                     runtime_netns_fd=other)
+                    self.assertEqual(result["error"], expected)
+                    self.assertEqual(requests, [b""])
+            self.assertFalse(namespace.closed)
+
+    def test_namespace_after_http_failure_suppresses_evidence(self):
+        if sys.platform != "linux":
+            self.assertEqual(self.exchange()[0]["error"], "process_platform_unsupported")
+            return
+        # Synthetic namespace result only; HTTP and executable sampling are real.
+        # Native namespace integration is covered separately in the CI fixture.
+        for final, error in (({"status": "blocked", "error": "namespace_process_mismatch"},
+                              "namespace_process_mismatch"),
+                             ({"status": "network_namespace_snapshot_observed",
+                               "network_namespace_identity": (1, 3)}, "namespace_snapshot_changed")):
+            with self.subTest(error=error), open("/proc/self/ns/net", "rb") as ns:
+                initial = {"status": "network_namespace_snapshot_observed",
+                           "network_namespace_identity": (1, 2)}
+                with patch.object(observe.network, "observe_network_namespace",
+                                  side_effect=[initial, final]) as sample:
+                    outer = time.monotonic() + 30
+                    result, requests = self.exchange(digest=self.digest(), outer_deadline=outer,
+                                                     host_netns_fd=ns.fileno(),
+                                                     runtime_netns_fd=ns.fileno())
+                self.assertEqual(result["error"], error)
+                self.assertEqual(requests, [observe.wire._REQUEST])
+                self.assertEqual(sample.call_count, 2)
+                self.assertEqual([x.kwargs["outer_deadline"] for x in sample.call_args_list],
+                                 [outer, outer])
 
     def test_real_process_observation_does_not_bind_peer(self):
         if sys.platform != "linux":

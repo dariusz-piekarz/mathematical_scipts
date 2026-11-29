@@ -15,6 +15,7 @@ import time
 from contextlib import ExitStack
 
 from backend import lean_local_process_identity as identity
+from backend import lean_local_network_namespace as network
 from backend import lean_local_runtime as runtime
 from backend import lean_local_tcp_peer as peer
 from backend import lean_local_runtime_version as version
@@ -23,17 +24,23 @@ from backend import lean_local_version_transport as wire
 
 def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
                     pid: int, expected_runtime_sha256: str,
-                    outer_deadline: float | None = None) -> dict:
+                    outer_deadline: float | None = None,
+                    host_netns_fd: int | None = None,
+                    runtime_netns_fd: int | None = None) -> dict:
     """Consume the connection; suppress evidence on failure.
 
     A finite supervisor deadline may shorten, never extend, the profile budget.
     No hard interruption of blocking OS operations is promised.
+    Optional paired trusted namespace descriptors add leader snapshots before
+    and after HTTP, not proof of continuous isolation or socket provenance.
     """
     base = version.validate_version_reply(raw_profile, b"", http_status=0,
                                           content_type="")
     base.update(process_observed_across_exchange=False,
                 process_executable_sha256=None, peer_process_bound=False,
-                peer_descriptor_observed_before_exchange=False, peer_socket_inode=None)
+                peer_descriptor_observed_before_exchange=False, peer_socket_inode=None,
+                network_namespace_observed_across_exchange=False,
+                network_namespace_identity=None)
 
     def reject(error):
         return {**base, "error": error}
@@ -64,6 +71,21 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
                 return reject("process_version_timeout")
             pidfd = os.pidfd_open(pid, 0)
             stack.callback(os.close, pidfd)
+            namespace_requested = host_netns_fd is not None or runtime_netns_fd is not None
+            namespace_key = None
+            if namespace_requested:
+                if any(type(fd) is not int or not 0 <= fd <= 2**31 - 1
+                       for fd in (host_netns_fd, runtime_netns_fd)):
+                    return reject("namespace_descriptor_required")
+                host = os.dup(host_netns_fd)
+                stack.callback(os.close, host)
+                target = os.dup(runtime_netns_fd)
+                stack.callback(os.close, target)
+
+            def namespace_snapshot():
+                return network.observe_network_namespace(
+                    raw_profile, pid=pid, host_netns_fd=host, runtime_netns_fd=target,
+                    outer_deadline=deadline)
 
             def guard():
                 if identity._exited(pidfd):
@@ -93,6 +115,14 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
             error = guard()
             if error:
                 return reject(error)
+            if namespace_requested:
+                before_namespace = namespace_snapshot()
+                if before_namespace["status"] != "network_namespace_snapshot_observed":
+                    return reject(before_namespace["error"])
+                namespace_key = before_namespace["network_namespace_identity"]
+                error = guard()
+                if error:
+                    return reject(error)
             # The wire layer consumes the socket and requires EOF. ESTABLISHED
             # cannot honestly be sampled after EOF; retain only pre-request evidence.
             observed = wire.read_connected_version(raw_profile, connection,
@@ -109,6 +139,12 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
                     or first["process_executable_bytes"] != last["process_executable_bytes"]
                     or first["process_executable_file_identity"] != last["process_executable_file_identity"]):
                 return reject("process_executable_changed")
+            if namespace_requested:
+                after_namespace = namespace_snapshot()
+                if after_namespace["status"] != "network_namespace_snapshot_observed":
+                    return reject(after_namespace["error"])
+                if after_namespace["network_namespace_identity"] != namespace_key:
+                    return reject("namespace_snapshot_changed")
             error = guard()
             if error:
                 return reject(error)
@@ -121,4 +157,6 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
             "process_executable_sha256": first["process_executable_sha256"],
             "peer_descriptor_observed_before_exchange": True,
             "peer_socket_inode": descriptor["peer_socket_inode"],
+            "network_namespace_observed_across_exchange": namespace_requested,
+            "network_namespace_identity": namespace_key,
             "peer_process_bound": False, "error": "runtime_attestation_required"}
