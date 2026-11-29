@@ -67,8 +67,11 @@ class TestChapter21(unittest.TestCase):
         for n in range(10):
             a, b = 97 + n * 13, n + 1
             vals = [beta(a, b, i) for i in range(n)] + [3*n + 4]
-            bound = max(vals)
-            bp = math.factorial(n + 1) * (bound + 1)
+            bound = a + vals[-1]
+            multiple = 1
+            for j in range(1, n + 2):
+                multiple *= j
+            bp = multiple * (bound + 1)
             moduli = [1 + (i + 1) * bp for i in range(n + 1)]
             self.assertTrue(all(z < m for z, m in zip(vals, moduli)))
             self.assertTrue(all(math.gcd(moduli[i], moduli[j]) == 1
@@ -77,13 +80,17 @@ class TestChapter21(unittest.TestCase):
             self.assertEqual([beta(ap, bp, i) for i in range(n + 1)], vals)
 
     def test_beta_remainder_step(self):
-        self.assertIn(r'a_{k+1}:=a_k+P_kv', self.s)
+        self.assertIn(r"A':=A+Pv", self.s)
+        self.assertIn(r"P':=Pm_k", self.s)
+        self.assertIn(r"m_i\mid P", self.s)
         self.assertIn(r'0\le v<m_k', self.s)
-        self.assertIn(r'$r_i\le R$', self.s)
+        self.assertIn(r'r_i\le R<m_i', self.s)
+        self.assertIn(r'R:=a+c', self.s)
         self.assertNotIn(r'm_i\ge M+1', self.s)
 
     def test_pa_induction_not_q(self):
-        self.assertIn('indukcję po liczbie $k$', self.s)
+        self.assertIn('indukcyjnie po $k', self.s)
+        self.assertIn('Nie używamy tu jeszcze totalności', self.s)
         self.assertIn('Nie', self.s)
         self.assertIn(r'\ref{lem:xi-append-beta}', self.s)
         self.assertIn(r'\mathrm{PA}\vdash\forall\vec x\,\exists!y', self.s)
@@ -95,8 +102,9 @@ class TestChapter21(unittest.TestCase):
         self.assertIn('Na niepoprawnych wejściach', self.s)
 
     def test_verifier_program_selected_constructively(self):
-        self.assertIn('Wybieramy}', self.s)
-        self.assertIn('z jego\nschematu pierwotnie rekurencyjnego', self.s)
+        self.assertIn('Korzystamy}', self.s)
+        self.assertIn('ustalonego już w drugim z tych lematów programu', self.s)
+        self.assertIn('schematu pierwotnie\nrekurencyjnego weryfikatora', self.s)
         self.assertIn('czas działania nie musi być pierwotnie rekurencyjny', self.s)
         self.assertIn('pierwotnie rekurencyjne\nograniczenie liczby kroków', self.s)
 
@@ -141,7 +149,7 @@ class TestChapter21(unittest.TestCase):
         self.assertIn('dla $k=0$', self.s)
 
     def test_compiler_pr_and_pa_induction(self):
-        self.assertIn('Indukcja w PA formalizuje jej poprawność', self.s)
+        self.assertIn('Indukcja w PA formalizuje poprawność obu konstruktorów', self.s)
         self.assertIn('pierwotnie rekurencyjna', self.s)
         self.assertIn('Lemat~\\ref{lem:xi-append-beta}', self.s)
 
