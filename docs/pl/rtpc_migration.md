@@ -62,3 +62,7 @@ Dodano dowody: cienkości zbioru dodatniej górnej gęstości obwodu, kontroli o
 ## Iteracja 13 — inkluzja R w R* i całkowanie niewłaściwe
 
 Dodano dowód zachowania regularności przecięcia komórki z ustalonym zbiorem BV poza cienkim zbiorem wyjątkowym, dowód R subset R* ze zgodnością charge, lemat cienkości reszty wyczerpania BV (względna nierówność izoperymetryczna, pokrycie 5r), dowód twierdzenia o całce niewłaściwej przy wspólnej charge oraz przykład radialny warunkowo zbieżny poza L1. Porównano z Malý–Pfeffer 2016, wniosek 3.18 i twierdzenie 3.20; obraz PDF zwrócił 502. Jawne zależności: Federer, względna nierówność izoperymetryczna i lemat 5r. Pozostaje dowód równoważności Pf i wPf, audyt poprawności i kompilacja/CI. Nie dokonano migracji źródeł aktywnych.
+
+## Iteracja 14 — równoważność Pf, wPf i przedłużenia Mawhina
+
+Dodano lokalność M_alpha i lemat Saksa–Henstocka dla częściowych podziałów oraz kontrolę sum na zbiorach zerowych. Uzupełniono dowód równoważności dla ustalonego alpha, przez przecięcie z Q i algebraiczne rozkłady regularnych prostopadłościanów na większym L, oraz dowód sklejania Pf. Źródło: Kurzweil–Jarník 1992, tw. 1–2, prop. 1–4 (DOI 10.21136/CMJ.1992.128325); odczytano tekst i poprawnie wyświetlono obraz strony 370. Dowody opracowane w notacji skryptu. Pozostaje audyt stabilizacyjny, kompilacja i CI.
