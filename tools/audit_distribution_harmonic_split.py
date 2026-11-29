@@ -34,14 +34,20 @@ def validated_relocations(relocation, rows, historical_moves, owners):
     labels = relocation["labels"]
     assert labels and len(labels) == len(set(labels))
     assert set(labels) <= set(matches[0]["labels"])
+    post_split = relocation.get("post_split_labels", [])
+    assert len(post_split) == len(set(post_split))
+    assert not set(post_split).intersection(labels)
+    historical_labels = {label for row in historical_moves for label in row["labels"]}
+    assert not set(post_split).intersection(historical_labels)
     result = {}
-    for label in labels:
+    for label in labels + post_split:
         assert owners.get(label) == target, (label, target)
         result[source, label] = target
     for field, former in (("retarget_existing_aliases", history),
                           ("additional_aliases", source)):
         entries = relocation[field]
-        expected = {(former, label, target, label) for label in labels}
+        expected = {(former, label, target, label) for label in
+                    (labels if field == "retarget_existing_aliases" else labels + post_split)}
         actual = {(a["old_document"], a["old_label"], a["target_document"],
                    a["target_label"]) for a in entries}
         assert len(entries) == len(expected) and actual == expected, field
@@ -92,7 +98,7 @@ def audit_active(plan, catalog, config, migration):
             owners[label] = owner
     # A declared secondary move changes current ownership, not the historical snapshot.
     relocations = {}
-    for filename in ("ha19_relocation_draft.json", "ha02_relocation_draft.json", "ha05_relocation_draft.json"):
+    for filename in ("ha19_relocation_draft.json", "ha02_relocation_draft.json", "ha05_relocation_draft.json", "ha06_relocation_draft.json"):
         relocation_path = ROOT / "catalog" / filename
         if not relocation_path.exists():
             continue
