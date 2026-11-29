@@ -5,6 +5,7 @@ The child runs as the original non-root CI user, not as root. The test
 must fail if namespace creation or real procfs observation is unavailable.
 """
 import errno
+import hashlib
 import os
 import select
 import shutil
@@ -12,7 +13,6 @@ import socket
 import subprocess
 import sys
 import threading
-import time
 from contextlib import ExitStack
 from pathlib import Path
 
@@ -74,11 +74,13 @@ def check_process_snapshot(pid, target):
                 "network namespace changed during status inspection")
 
 
-def exercise_local_http():
-    """Fixed synthetic Ollama version response, using the real wire reader."""
+def exercise_local_http(expected_runtime_sha256):
+    """Synthetic response with real TCP and pinned process observation."""
+    from backend import lean_local_process_version as observe
     from backend import lean_local_version_transport as wire
 
     errors = []
+    accepted = threading.Event()
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
         listener.bind(("127.0.0.1", 11434))
         listener.listen(1)
@@ -88,7 +90,8 @@ def exercise_local_http():
             try:
                 connection, _ = listener.accept()
                 with connection:
-                    connection.settimeout(3)
+                    connection.settimeout(5)
+                    accepted.set()
                     request = bytearray()
                     while b"\\r\\n\\r\\n" not in request:
                         part = connection.recv(256)
@@ -108,13 +111,22 @@ def exercise_local_http():
         worker.start()
         try:
             with socket.create_connection(("127.0.0.1", 11434), timeout=3) as client:
-                result = wire.read_connected_version(
-                    profile(b"weights"), client, outer_deadline=time.monotonic() + 3)
-            require(result["status"] == "version_reply_matches_profile",
-                    "isolated HTTP version response failed: " + str(result["error"]))
+                require(accepted.wait(3), "fixture peer did not accept connection")
+                result = observe.observe_version(
+                    profile(b"weights"), client, pid=os.getpid(),
+                    expected_runtime_sha256=expected_runtime_sha256)
+                require(client.fileno() == -1, "observer did not consume connection")
+            require(result["status"] == "version_reply_with_process_observation",
+                    "isolated pinned version response failed: " + str(result["error"]))
+            require(result["process_executable_sha256"] == expected_runtime_sha256,
+                    "unexpected executable digest")
+            require(result["process_observed_across_exchange"] is True and
+                    result["peer_descriptor_observed_before_exchange"] is True and
+                    result["peer_socket_inode"] > 0, "missing process or TCP evidence")
             require(result["reported_version"] == "0.1.2", "wrong fixture version")
             for flag in ("offline_verified", "runtime_verified", "runtime_version_verified",
-                         "available", "execution_allowed", "model_called", "certificate"):
+                         "available", "execution_allowed", "model_called", "certificate",
+                         "peer_process_bound", "external_transfer_allowed"):
                 require(result[flag] is False, "unexpected authority: " + flag)
         finally:
             worker.join(timeout=4)
@@ -136,7 +148,7 @@ from scripts.lean_native_netns_ci import exercise_local_http
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
     probe.settimeout(2)
     probe_result = probe.connect_ex(('127.0.0.1', int(sys.argv[1])))
-exercise_local_http()
+exercise_local_http(sys.argv[3])
 with subprocess.Popen(
     [sys.executable, "-I", "-c", "import sys; sys.stdin.buffer.read()"],
     stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
@@ -163,6 +175,9 @@ with subprocess.Popen(
                "--clear-groups", "--bounding-set=-all", "--inh-caps=-all",
                "--ambient-caps=-all", "--no-new-privs",
                sys.executable, "-I", "-c", child_code]
+    # Pin the trusted fixture interpreter on the host before launching it.
+    with open("/proc/self/exe", "rb") as executable:
+        expected_runtime_sha256 = hashlib.file_digest(executable, "sha256").hexdigest()
     with ExitStack() as stack:
         host = os.open("/proc/self/ns/net", os.O_RDONLY | os.O_CLOEXEC)
         stack.callback(os.close, host)
@@ -177,7 +192,8 @@ with subprocess.Popen(
             accepted.close()
         # Deliberately pass a live host listener to sudo. It must not survive
         # into the restricted Python processes. This is a fixed CI fixture.
-        with subprocess.Popen(command + [str(port), str(Path(__file__).resolve().parents[1])],
+        with subprocess.Popen(command + [str(port), str(Path(__file__).resolve().parents[1]),
+                                             expected_runtime_sha256],
                               stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, stderr=None, text=False,
                               pass_fds=(listener.fileno(),)) as child:
@@ -252,6 +268,7 @@ with subprocess.Popen(
     print("ATLAS_NATIVE_NETNS_DESCENDANT_OBSERVED: same namespace, restrictions, cleanup; offline unverified")
     print("ATLAS_NATIVE_NETNS_HOST_SOCKET_REJECTED: no socket descriptors, host listener unreachable; offline unverified")
     print("ATLAS_NATIVE_NETNS_HTTP_OBSERVED: real loopback wire reader, synthetic version response; offline unverified")
+    print("ATLAS_NATIVE_NETNS_PINNED_HTTP_OBSERVED: fixture executable pin and TCP descriptor sampled; offline unverified")
 
 
 if __name__ == "__main__":
