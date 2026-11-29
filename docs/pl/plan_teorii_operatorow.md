@@ -89,3 +89,6 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP02, stabilizacja 04: druga czysta stabilizacja, bez zmian bloba; CI Atlasu 46248495896 PASS na rewizji z OP02 i jego regresją. Audyt kontrolny i migracja otwarte. Raport `audits/operator_theory/OP02-audyt-stabilizacyjny-04-2026-11-29.md`.
 - OP03: kandydat `sources/pl/operator_theory_candidate/03-dodatni-pierwiastek-izometrie-czesciowe-i-rozklad-polarny.tex`, konstrukcja pierwiastka szeregiem dwumianowym, izometrie częściowe i rozkład polarny bez twierdzenia spektralnego. Raport `audits/operator_theory/OP03-audyt-wstepny-2026-11-29.md`.
+
+- OP02: kontrola matematyczna po dwóch czystych stabilizacjach bez nowych usterek; raport `audits/operator_theory/OP02-audyt-kontrolny-matematyczny-2026-11-29.md`. Formalny odbiór i migracja otwarte.
+- OP03, stabilizacja 01: doprecyzowano zbieżność na brzegu, normową zbieżność i iloczyn Cauchy'ego, przypadek zerowy, charakterystyki izometrii i przedłużenie w rozkładzie polarnym. Raport `audits/operator_theory/OP03-audyt-stabilizacyjny-01-2026-11-29.md`. Kandydat nieaktywny, CI i PDF jeszcze niezweryfikowane.

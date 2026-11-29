@@ -28,7 +28,8 @@ Szereg jest jednostajnie zbieżny na $[0,1]$.
 Przyjmujemy $c_1=1/2$ i
 $c_{n+1}=(2n-1)c_n/(2n+2)$ dla $n\ge1$.
 Z rekurencji wszystkie współczynniki są dodatnie,
-a ponieważ ilorazy są mniejsze od jedności, mamy $c_n\le1/2$.
+a ponieważ dla $n\ge1$ mamy $0<2n-1<2n+2$,
+ciąg współczynników jest malejący i $c_n\le1/2$.
 Szereg $\sum c_nt^n$ jest zatem bezwzględnie zbieżny
 dla $|t|<1$. Niech $g(t)=1-\sum_{n\ge1}c_nt^n$.
 Różniczkując szereg potęgowy wewnątrz przedziału zbieżności
@@ -52,8 +53,14 @@ Sumy częściowe są rosnące i ograniczone, a więc ich granica
 $s=\sum c_n$ istnieje i $s\le1$.
 Dla $0\le t<1$ mamy $1-\sqrt{1-t}\le s$,
 więc $t\uparrow1$ daje $1\le s$. Zatem $s=1$.
-Oszacowanie $|c_nt^n|\le c_n$ na $[0,1]$ dowodzi
-jednostajnej zbieżności i tożsamości również dla $t=1$.
+Dla $t\in[0,1]$ i $M>N$ mamy
+\[
+ \left|\sum_{n=N+1}^M c_nt^n\right|
+ \le\sum_{n=N+1}^{\infty}c_n\longrightarrow0
+ \quad(N\to\infty).
+\]
+Jednostajny warunek Cauchy'ego daje jednostajną zbieżność,
+a dla $t=1$ obie strony żądanej tożsamości wynoszą $1$.
 \end{proof}
 
 \begin{twierdzenie}[Istnienie i jednoznaczność dodatniego pierwiastka]
@@ -71,7 +78,10 @@ Ponadto
 \begin{proof}
 Jeżeli $A=0$, wybieramy $B=0$. Gdy $C\ge0$ i $C^2=0$,
 to $\|Cx\|^2=\langle C^2x,x\rangle=0$ dla każdego $x$,
-czyli $C=0$. Obejmuje to również $H=\{0\}$.
+czyli $C=0$. W tym przypadku każdy operator komutuje z $B$,
+obie normy są zerowe, oba jądra są równe $H$ i obie strony
+tożsamości formy kwadratowej są zerowe.
+Obejmuje to również przypadek $H=\{0\}$.
 
 Niech $a=\|A\|>0$ i $D=I_H-A/a$.
 Ze stwierdzenia \ref{prop:op02-positive} wynika $0\le D\le I_H$,
@@ -83,8 +93,14 @@ Definiujemy
 \]
 gdzie $(c_n)$ pochodzi z lematu \ref{lem:op03-binomial}.
 Ponieważ $\|c_nD^n\|\le c_n$ i $\sum c_n=1$,
-szereg jest bezwzględnie zbieżny w przestrzeni Banacha
-$\mathcal B(H)$ (stwierdzenie \ref{prop:op01-banach}).
+dla $M>N$ zachodzi
+\[
+ \left\|\sum_{n=N+1}^{M}c_nD^n\right\|
+ \le\sum_{n=N+1}^\infty c_n\longrightarrow0.
+\]
+Sumy częściowe tworzą więc ciąg Cauchy'ego w przestrzeni Banacha
+$\mathcal B(H)$ (stwierdzenie \ref{prop:op01-banach}),
+a szereg jest zbieżny bezwzględnie w normie.
 Z twierdzenia o dodatniości potęg
 (\ref{prop:op02-positive-powers}) mamy $D^n\ge0$.
 Ponadto $\|D^n\|\le1$ i stwierdzenie \ref{prop:op02-positive}
@@ -110,14 +126,27 @@ Dla operatorów podwójny szereg jest bezwzględnie zbieżny, bo
  \sum_{k,l\ge0}\|b_k b_lD^{k+l}\|
  \le\left(\sum_{k\ge0}|b_k|\right)^2=4.
 \]
-Zbieżność bezwzględna w przestrzeni Banacha pozwala grupować
-wyrazy według $k+l$; ciągłość mnożenia daje
+Dla $S_N=\sum_{k=0}^N b_kD^k$ mamy
+$S_N^2=\sum_{0\le k,l\le N}b_kb_lD^{k+l}$.
+Różnica tej sumy i sumy po trójkącie $k+l\le N$
+ma normę nie większą niż
 \[
- S^2=\sum_{n\ge0}d_nD^n=I_H-D=A/a.
+ \sum_{\substack{k,l\ge0\\k+l>N}}|b_k||b_l|
+ \le 2\left(\sum_{k>N/2}|b_k|\right)
+       \left(\sum_{l\ge0}|b_l|\right)\longrightarrow0.
+\]
+Istotnie, $k+l>N$ wymusza $k>N/2$ lub $l>N/2$.
+Suma trójkątna po zgrupowaniu jest równa
+$\sum_{n=0}^N d_nD^n$.
+Ponieważ $S_N\to S$ w normie i mnożenie jest ciągłe w normie,
+otrzymujemy
+\[
+ S^2=\lim_{N\to\infty}\sum_{n=0}^N d_nD^n=I_H-D=A/a.
 \]
 Stąd $B^2=A$. Jeżeli $X A=A X$, to $XD=DX$,
-więc $X$ komutuje z każdą sumą częściową oraz z jej granicą
-(z ciągłości mnożenia w normie). Zatem $XB=BX$.
+więc z indukcji $XD^n=D^nX$ dla każdego $n\ge0$.
+W konsekwencji $XS_N=S_NX$, a z ciągłości mnożenia
+w normie $XS=SX$. Zatem $XB=BX$.
 
 Niech teraz $C\ge0$ i $C^2=A$. Wówczas $CA=AC$,
 a wykazana własność daje $CB=BC$. Zatem
@@ -176,7 +205,9 @@ Warunek dodatniości jest zatem istotny dla jednoznaczności.
 Operator $U$ jest izometrią częściową, jeżeli jego ograniczenie
 do $M=(\ker U)^\perp$ jest izometrią liniową.
 Przestrzeń $M$ nazywamy przestrzenią początkową, a
-$N=U(M)=\operatorname{ran}U$ przestrzenią końcową.
+$N=U(M)$ przestrzenią końcową. Ponieważ $\ker U$ jest
+domknięte, rozkład ortogonalny $H=M\oplus\ker U$ daje
+$U(m+k)=Um$, a zatem $N=\operatorname{ran}U$.
 Zerowy operator jest izometrią częściową o obu przestrzeniach
 równych $\{0\}$.
 \end{definicja}
@@ -207,7 +238,9 @@ Zatem $\ker U=\ker P$, a $U(I_H-P)x=0$ dla każdego $x$,
 ponieważ $(I_H-P)x\in\ker P$. Stąd $U=UP=UU^*U$.
 Zakładając (3), mamy
 $(U^*U)^2=U^*(UU^*U)=U^*U$,
-a $U^*U$ jest samosprzężony. To daje (2).
+a $U^*U$ jest samosprzężony. Na mocy charakterystyki
+rzutów ze stwierdzenia \ref{prop:op02-projection}
+otrzymujemy (2).
 Z (2) i $\ker U=\ker P$ wynika $M=\operatorname{ran}P$,
 a dla $m\in M$ mamy $\|Um\|=\|Pm\|=\|m\|$.
 Zatem (1) jest spełniony.
@@ -222,7 +255,9 @@ więc $U^*$ jest izometrią częściową. Mamy
 $(UU^*)^2=UU^*$ i $(UU^*)^*=UU^*$, a
 $\operatorname{ran}(UU^*)\subseteq\operatorname{ran}U$.
 Odwrotnie, dla $y=Ux$ zachodzi $(UU^*)y=UU^*Ux=Ux=y$.
-Zatem $UU^*$ jest rzutem na $N$.
+Zatem $UU^*$ jest rzutem ortogonalnym na $N$.
+Jeżeli $U^*y=0$, to $UU^*y=0$; odwrotnie,
+$UU^*y=0$ daje $\|U^*y\|^2=\langle UU^*y,y\rangle=0$.
 Z $\ker U^*=\ker(UU^*)=N^\perp$ wynika, że przestrzeń
 początkowa $U^*$ jest równa $N$. Jeżeli $y=Um$ dla $m\in M$,
 to $U^*y=U^*Um=P_Mm=m$, więc $U^*(N)=M$.
@@ -253,16 +288,28 @@ Stąd $\ker B=\ker T$. Ponieważ $B=B^*$, stwierdzenie
 $M=\overline{\operatorname{ran}B}=(\ker T)^\perp$.
 Na $\operatorname{ran}B$ określamy $U_0(Bx)=Tx$.
 Jeżeli $Bx=By$, to $x-y\in\ker B=\ker T$, zatem $Tx=Ty$.
-To dowodzi poprawności określenia; liniowość wynika
-z liniowości $B,T$, a zachowanie normy z równości $\|Bx\|=\|Tx\|$.
+To dowodzi poprawności określenia. Dla $z=Bx$, $w=By$
+oraz $\alpha,\beta\in\mathbb C$ mamy
+\[
+ U_0(\alpha z+\beta w)
+ =U_0(B(\alpha x+\beta y))
+ =T(\alpha x+\beta y)=\alpha U_0z+\beta U_0w.
+\]
+Ponadto $\|U_0z\|=\|Tx\|=\|Bx\|=\|z\|$.
 
 Dla $m\in M$ wybieramy ciąg $(Bx_j)$ zbieżny do $m$.
 Ponieważ $U_0$ jest izometrią, ciąg $(Tx_j)$ jest ciągiem
 Cauchy'ego i ma granicę w $H$. Dla innego ciągu $By_j\to m$
 różnica obrazów ma normę $\|Bx_j-By_j\|\to0$.
 Możemy więc jednoznacznie zdefiniować $V(m)=\lim_jTx_j$.
-Ciągłość działań liniowych i normy daje liniowość $V$
-oraz $\|V(m)\|=\|m\|$. Rozkład ortogonalny $H=M\oplus\ker T$
+Dla $m,m'\in M$ oraz ciągów $Bx_j\to m$, $By_j\to m'$
+mamy $B(\alpha x_j+\beta y_j)\to\alpha m+\beta m'$,
+więc
+\[
+ V(\alpha m+\beta m')=\lim_j(\alpha Tx_j+\beta Ty_j)
+ =\alpha V(m)+\beta V(m').
+\]
+Ponadto $\|V(m)\|=\lim_j\|Tx_j\|=\lim_j\|Bx_j\|=\|m\|$. Rozkład ortogonalny $H=M\oplus\ker T$
 pozwala określić $U(m+k)=V(m)$. Operator jest liniowy
 i $\|U(m+k)\|=\|m\|\le\|m+k\|$.
 Jego jądro jest dokładnie $\ker T$, bo $V$ jest izometrią.
@@ -281,7 +328,7 @@ Jeżeli $T$ jest normalny, to
 $\ker T=\ker T^*$ (stwierdzenie \ref{prop:op02-normal}),
 więc $\overline{\operatorname{ran}T}=(\ker T^*)^\perp=M$.
 Wobec tego $U^*U=UU^*=P_M$. Z normalności mamy
-$T(T^*T)=(T^*T)T$, więc twierdzenie
+$T(T^*T)=(TT^*)T=(T^*T)T$, więc twierdzenie
 \ref{thm:op03-positive-root} daje $TB=BT$.
 Dla $y=Bx$ mamy $UBy=UB^2x=TBx$
 oraz $BUy=BTx$, zatem $UBy=BUy$.
@@ -306,7 +353,10 @@ To dowodzi normalności.
 Dla przesunięcia jednostronnego $S$ z przykładu
 \ref{ex:op01-shifts} mamy $S^*S=I$, więc $|S|=I$ i $U=S$.
 Przestrzeń początkowa to całe $\ell^2(\mathbb N)$,
-a końcowa to $e_1^\perp$. Pokazuje to, że samo komutowanie
+a końcowa to $e_1^\perp$, ponieważ obraz przesunięcia składa
+się dokładnie z ciągów o pierwszej współrzędnej zerowej
+i jest domknięty. Operator $S$ nie jest normalny
+(przykład \ref{ex:op02-shift}). Pokazuje to, że samo komutowanie
 czynników rozkładu polarnego nie wystarcza do normalności.
 Dla macierzy $T=\left(\begin{smallmatrix}0&2\\0&0\end{smallmatrix}\right)$
 na $\mathbb C^2$ obliczamy
