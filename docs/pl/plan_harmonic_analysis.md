@@ -112,7 +112,7 @@ Michlin–Hörmander, kryterium dyadyczne, zastosowania eliptyczne, ciepło i re
 
 #### HA-17 — Potencjały Riesza i twierdzenie Hardy'ego–Littlewooda–Sobolewa
 
-**NOWY.** Dawny DT-49.
+**WERSJA ROBOCZA — nieaktywna.** Dawny DT-49. [Źródło robocze](../../drafts/pl/harmonic_analysis/17-potencjaly-riesza-i-hls.tex), commit `c94737e`. Opracowano jądro, symbol, skalowanie, oszacowanie Hedberga, HLS, słaby typ i zastosowanie do Sobolewa. Kompilacja, kontrola PDF, porównanie archiwalne oraz audyt kontrolny pozostają otwarte.
 
 Jądro Riesza, transformata, skalowanie, HLS z dowodem (np. oszacowanie Hedberga), słaby typ dla p=1, warunki wykładników i zastosowania do Sobolewa; bez ostrych stałych.
 
