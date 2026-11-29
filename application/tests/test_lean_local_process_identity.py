@@ -27,6 +27,7 @@ class ProcessIdentityTests(unittest.TestCase):
         if result["status"] == "blocked":
             self.assertIs(result["process_executable_snapshot_verified"], False)
             self.assertIsNone(result["process_executable_sha256"])
+            self.assertIsNone(result["process_executable_file_identity"])
         return result
 
     def test_invalid_inputs(self):
@@ -95,6 +96,8 @@ class ProcessIdentityTests(unittest.TestCase):
             self.assertEqual(result["status"], "process_executable_snapshot_verified")
             self.assertEqual(result["process_executable_sha256"], digest)
             self.assertEqual(result["process_executable_bytes"], size)
+            self.assertEqual(result["process_executable_file_identity"],
+                             identity.artifact._snapshot(os.stat("/proc/self/exe")))
         with self.subTest(case="wrong pin"):
             self.assertEqual(self.verify()["error"], "runtime_binary_digest_mismatch")
         with self.subTest(case="exit during observation"):

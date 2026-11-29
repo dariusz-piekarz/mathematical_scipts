@@ -2143,3 +2143,9 @@ Odczytany `atlas_validation_status.json`: `candidate_sha=02190e107a6305bc7b73334
 
 - #46296188527 completed/success, 18/18, 3/3 po 1271 testów (11 sklasyfikowanych pominięć), 0 problemów na 6b4d4d1b06a8f6298f8b424b86e7cece812b0b3a. Niezależny odbiór pending, certificate=false.
 - Dodano lean_local_process_version.py i test_lean_local_process_version.py, stały pidfd, obserwacja binarki przed/po, wspólny termin i odrzucanie odpowiedzi po wykryciu wyjścia. Nie dowodzi, że gniazdo należy do PID (peer_process_bound=false), ani izolacji. Trzy metody z syntetycznym TCP i rzeczywistym potomkiem oraz regresja terminu identity, fast CI rozszerzony. Stan testing, 0/3 do potwierdzenia, bez main i harmonogramu, bez Ollama/modelu.
+
+
+### 2026-11-29 — L1.5.8b, faza B: identyczne bajty a tożsamość pliku
+
+- Fast #46298287179 PASS na 20e4749f7fb7331c5a37bd03a63b855af871b876: Linux 338 testów/7 skip, Windows 223/19 skip; trzy metody ProcessVersionTests oraz test terminu identity PASS. Pełne app #46298287110 pending przy odczycie.
+- Sceptyczna kontrola: porównanie SHA i rozmiaru rozszerzone o snapshot tożsamości i metadanych pliku, dwie regresje z realnym TCP i symulowaną zmianą snapshotu lub błędem drugiej obserwacji. Pięć metod ProcessVersionTests. Nie dowodzi ciągłości exec ani powiązania gniazda z PID. Nowy stan testing, 0/3 do potwierdzenia, review pending, certificate=false. Bez Ollama/modelu, zmian main i harmonogramu.

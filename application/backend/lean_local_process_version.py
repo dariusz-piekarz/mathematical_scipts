@@ -79,7 +79,8 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
             if last["status"] != "process_executable_snapshot_verified":
                 return reject(last["error"])
             if (first["process_executable_sha256"] != last["process_executable_sha256"]
-                    or first["process_executable_bytes"] != last["process_executable_bytes"]):
+                    or first["process_executable_bytes"] != last["process_executable_bytes"]
+                    or first["process_executable_file_identity"] != last["process_executable_file_identity"]):
                 return reject("process_executable_changed")
             error = guard()
             if error:

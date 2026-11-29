@@ -108,3 +108,48 @@ class ProcessVersionTests(unittest.TestCase):
                 if child.poll() is None:
                     child.kill()
                     child.wait(timeout=5)
+
+    def test_equal_bytes_but_different_file_identity_suppresses_reply(self):
+        if sys.platform != "linux":
+            self.assertEqual(self.exchange()[0]["error"], "process_platform_unsupported")
+            return
+        original = observe.identity.verify_process_executable
+        calls = 0
+
+        def changed(*args, **kwargs):
+            nonlocal calls
+            result = original(*args, **kwargs)
+            calls += 1
+            if calls == 2:
+                self.assertEqual(result["status"], "process_executable_snapshot_verified")
+                dev, ino, *rest = result["process_executable_file_identity"]
+                result["process_executable_file_identity"] = (dev, ino + 1, *rest)
+            return result
+
+        with patch.object(observe.identity, "verify_process_executable",
+                          side_effect=changed):
+            result, requests = self.exchange(digest=self.digest())
+        self.assertEqual(calls, 2)
+        self.assertEqual(requests, [observe.wire._REQUEST])
+        self.assertEqual(result["error"], "process_executable_changed")
+
+    def test_failed_second_snapshot_suppresses_reply(self):
+        if sys.platform != "linux":
+            self.assertEqual(self.exchange()[0]["error"], "process_platform_unsupported")
+            return
+        original = observe.identity.verify_process_executable
+        calls = 0
+
+        def failed(*args, **kwargs):
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                return {"status": "blocked", "error": "process_snapshot_io_error"}
+            return original(*args, **kwargs)
+
+        with patch.object(observe.identity, "verify_process_executable",
+                          side_effect=failed):
+            result, requests = self.exchange(digest=self.digest())
+        self.assertEqual(calls, 2)
+        self.assertEqual(requests, [observe.wire._REQUEST])
+        self.assertEqual(result["error"], "process_snapshot_io_error")
