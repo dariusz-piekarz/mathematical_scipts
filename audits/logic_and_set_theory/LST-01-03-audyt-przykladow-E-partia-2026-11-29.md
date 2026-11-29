@@ -1,0 +1,15 @@
+# LST-01–03 — partia audytu szczegółowości przykładów
+
+29.11.2026. Zakres wyłącznie przykłady, kontrprzykłady, uwagi i zastosowania. Łącznie 63 przykłady, 27 uwag, dwa źródła TikZ. Każdy rozdział ma odrębny licznik 2+1. Nie wykonano niezależnego odbioru zewnętrznego ani pełnego audytu dowodów poza zakresem przykładów.
+
+## LST-01 — pierwszy czysty odczyt
+Blob 9a8da2e9e28037c860e549f004823728b9144568 bez zmian. Ponownie odczytano wszystkie 20 przykładów i 7 uwag, sprawdzono obliczenia oraz przykłady w tekście ciągłym w kontekście odczytanej wcześniej reszty rozdziału. W szczególności sprawdzono kontrwartościowania, DNF/CNF, rozróżnienie składni i semantyki, parzystość i nieskończony łańcuch przesłanek. Brak koniecznych poprawek. Pierwszy czysty odczyt (1/3), nie niezależne potwierdzenie. Zależności: MOD-24 (etykieta ch:syntax-fol) 5015a7b838bebef105ccbe915c2e986e801e0c46; LST-02 6a55f9ca1931744afceba197a0225dd74bc3fdf0 (elementarna arytmetyka parzystości, niezmieniona w tej partii); entrypoint 3c07ca3ad34aefc1994b19a80032cbbc561476d2. 13 lokalnych i 1 zewnętrzny odsyłacz.
+
+## LST-02 — stabilizacja
+Blob 000ad4c0185eb2296ad7af3523ad30b08dfeebaf → 6a55f9ca1931744afceba197a0225dd74bc3fdf0, commit c1e88ba83c91e5a339936c809a2019afc6bc92d8. Przeczytano 28 przykładów i 12 uwag oraz resztę tekstu. Siedem lokalnych edycji: faktoryzacja x²−1 i ograniczenie dziedziny; wartościowanie zmiennej wolnej i świadek; dowód podzielności; kontrprzykład z dwiema osobami; rozróżnienie niepustej i pustej dziedziny przy negacji zdania o wszystkich studentach; dowód prawdziwości implikacji pod kwantyfikatorem; jawne dwa kroki negowania kwantyfikatorów. 4 lokalne i 3 zewnętrzne odsyłacze (LST-01 i MOD-25). E2, 0/3.
+
+## LST-03 — stabilizacja
+Blob cc06948aae17dc6af7980cbfe63389a1b1ade201 → 59b3626ff1dd36bd10194762026ecb9bdd66c8b5, commit 54392f6fe4f1a2d31d06d7a64c4187ba3ae94fe9. Przeczytano 15 przykładów i 8 uwag oraz tekst ciągły. Sześć lokalnych edycji: rachunek czterech operacji na przedziałach wraz z końcami; cztery decyzje w zbiorze potęgowym i przypadek a=b; różność a,b i sprawdzenie przecięcia rodziny z powtórzeniami; różność a,b w przykładzie pustego przecięcia; wyprowadzenie granic mnogościowych z sum i przecięć ogonów. 6 lokalnych i 4 zewnętrzne odsyłacze (LST-01,02,25). E2, 0/3.
+
+## Kontrole
+Faktycznie uruchomiono w JavaScript 10 grup testów, wszystkie PASS: 4 wartościowania spójników, 64 przypadki kanonicznych DNF/CNF, 510 wartościowań łańcuchów, 201 liczb całkowitych (parzystość, iloczyn kolejnych, pierwiastki), 689 skończonych relacji na dziedzinach rozmiaru 0–3 (zamiana i negacja kwantyfikatorów), 101 sum indukcyjnych i implikacji liczbowych, 81 punktów dla działań na przedziałach, 512 trójek zbiorów (różnica i XOR), 9 liczebności zbioru potęgowego oraz 100 par indeksów ogonów naprzemiennych. Sprawdzono strukturę środowisk, brak powtórzonych etykiet, wszystkie 31 różnych odsyłaczy liczonych per rozdział (23 lokalne, 8 zewnętrznych); import xr-hyper do MOD istnieje. Nie sprawdzono renderu PDF ani pełnej kompilacji, zgodnie z odroczeniem CI do stabilizacji 2+1. Nie przypisujemy wyniku tych testów do niezależnego odbioru. 
