@@ -49,7 +49,7 @@ class TestLogicChapter22(unittest.TestCase):
         own = re.findall(r"\\label\{([^}]+)\}", SOURCE)
         self.assertEqual(len(own), 15)
         self.assertTrue({'cor:mmt-godel-con', 'cor:mmt-local-reflection'} <= set(own))
-        self.assertEqual(len(refs), 31)
+        self.assertEqual(len(refs), 33)
         self.assertEqual(len(labels), len(set(labels)))
         self.assertFalse(set(refs) - set(labels))
 
@@ -115,6 +115,8 @@ class TestLogicChapter22(unittest.TestCase):
         witness = SOURCE.split(r"\begin{uwaga}[Skąd bierze się niestandardowy świadek?]", 1)[1].split(r"\end{uwaga}", 1)[0]
         self.assertIn(r"\overline n", witness)
         self.assertIn(r"\ref{lem:incomp-proof-check}", witness)
+        self.assertIn(r"[x\mapsto p]", witness)
+        self.assertIn(r"\ref{res:4:4}", witness)
 
     def test_not_any_provability_predicate(self):
         self.assertIn(r"\ref{def:rosser-predicate}", SOURCE)
