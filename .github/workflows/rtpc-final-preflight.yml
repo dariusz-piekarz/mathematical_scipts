@@ -51,6 +51,10 @@ jobs:
               proc = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tools/tests", "-p", path.name, "-v"], capture_output=True, text=True)
               results.append({"path": str(path), "returncode": proc.returncode, "output": (proc.stdout + proc.stderr)[-6000:]})
               print(path, proc.returncode, flush=True)
+              if proc.returncode:
+                  for line in (proc.stdout + proc.stderr).splitlines():
+                      if line.startswith(("FAIL:", "ERROR:", "AssertionError:", "FileNotFoundError:", "ValueError:", "TypeError:", "ModuleNotFoundError:")):
+                          print(line[:800], flush=True)
           Path("../legacy-regressions.json").write_text(json.dumps(results, ensure_ascii=False, indent=2))
           failed = [r["path"] for r in results if r["returncode"]]
           print("Failed:", failed)
