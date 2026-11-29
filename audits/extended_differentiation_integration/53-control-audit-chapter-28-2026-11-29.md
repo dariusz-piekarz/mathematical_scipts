@@ -1,0 +1,5 @@
+# RTPC — audyt kontrolny rozdziału 28, etap I/II
+
+Baza 23d521d9c19e6356d43b71e4da5e59b07d4f27d2. Sprawdzono pierwszą część rozdziału (35 tys. znaków), od definicji RNP do różniczkowania całek słabych. Rozwinięto 17 fragmentów: uzupełnienie miary i niezależność reprezentanta, przycięcie funkcji prostych, porównanie gęstości, dobór współczynników i przeliczalność nośników miar Hilberta, współrzędne l1, punkty Lebesgue'a, wariację krzywej, rozszerzenie miary, addytywność, ograniczenie pochodnej, konstrukcję partycji i zachowanie średnich w dowodzie RNP. Nie wykryto błędnych twierdzeń. Pozostałe sekcje niezmienione.
+
+Kontrola statyczna: 29 etykiet całego rozdziału zachowanych, 11 wystąpień ref/eqref/hyperref etapu rozwiązywalnych w sprawdzonych źródłach, brak duplikatów i błędów zagnieżdżenia. 4 odsyłacze kwalifikowane bez zmian, sprawdzone w pierwszym audycie. CI etapu III rozdziału 27 PASS; etap IV w toku podczas sprawdzenia. CI tego commitu i kontrola wizualna PDF niepotwierdzone. Nie zmieniano aktywnych skryptów i katalogu. Etap II: całki słabe, parametr i przestrzenie Sobolewa.
