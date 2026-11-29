@@ -15,7 +15,7 @@ tych metod.
 \begin{definicja}[Nierosnące przestawienie]
 \label{def:dt-decreasing-rearrangement}
 Niech $(X,\mu)$ będzie przestrzenią z miarą
-$\sigma$-skończoną. Dla funkcji mierzalnej $f$
+$\sigma$-skończoną. Dla funkcji mierzalnej $f:X\to\K$ (gdzie $\K=\R$ lub $\C$)
 i $s\ge0$ kładziemy $d_f(s)=\mu(\{|f|>s\})$.
 Dla $t>0$ definiujemy
 \[
@@ -24,7 +24,9 @@ Dla $t>0$ definiujemy
 \]
 Funkcja $f^*$ jest nieujemna i nierosnąca,
 gdyż zbiór, po którym bierzemy infimum,
-rośnie wraz ze wzrostem $t$.
+rośnie wraz ze wzrostem $t$. Jako funkcja monotoniczna
+$f^*$ jest borelowsko mierzalna. Zmiana $f$ na zbiorze
+miary zero nie zmienia $d_f$, a zatem również $f^*$.
 \end{definicja}
 
 \begin{stwierdzenie}[Równość funkcji rozkładu]
@@ -54,34 +56,56 @@ Dla każdego $v\le u$ mamy $d_f(v)>t$,
 więc $f^*(t)\ge u>s$.
 Zbiór $\{t>0:f^*(t)>s\}$ jest zatem
 przedziałem $(0,d_f(s))$.
-Równość całek wynika z dwukrotnego zastosowania
-Lematu~\ref{lem:dt-interpolation-layer}.
+Stosując Lemat~\ref{lem:dt-interpolation-layer} do obu
+funkcji (miara Lebesgue'a na $(0,\infty)$ jest $\sigma$-skończona),
+otrzymujemy
+\[
+ \int_X |f|^p\,\mathrm d\mu
+ =p\int_0^\infty s^{p-1}d_f(s)\,\mathrm d\lambda_1(s)
+ =\int_0^\infty f^*(t)^p\,\mathrm d\lambda_1(t).
+\]
+Obie równości zachodzą także dla wartości $+\infty$.
+Ponadto $f^*$ jest prawostronnie ciągła w sensie
+wartości rozszerzonych: dla $t_n\downarrow t>0$ mamy
+$f^*(t_n)\le f^*(t)$, a dla każdego $0<s<f^*(t)$
+nierówność $d_f(s)>t$ daje $t_n<d_f(s)$ od pewnego
+indeksu, więc $f^*(t_n)>s$. Przechodząc $s\uparrow f^*(t)$
+(uwzględniając wartość nieskończoną), otrzymujemy tezę;
+dla $f^*(t)=0$ wynika ona z nieujemności.
 
 Jeżeli $0<t<d_f(s)$, to $t^{1/p}f^*(t)\ge t^{1/p}s$.
 Przechodząc $t\uparrow d_f(s)$, również gdy
 $d_f(s)=+\infty$, otrzymujemy pierwszą
 nierówność między supremami.
-Przypadek $d_f(s)=0$ jest oczywisty.
+Dla $d_f(s)=0$ iloczyn $s\,d_f(s)^{1/p}$ jest zerowy
+i nie zwiększa supremum.
 Odwrotnie, dla $0<s<f^*(t)$ mamy
 $s\,d_f(s)^{1/p}\ge st^{1/p}$.
-Przejście $s\uparrow f^*(t)$ i wzięcie
-supremum po $t$ daje drugą nierówność.
+Jeżeli $f^*(t)>0$, przejście $s\uparrow f^*(t)$
+(również do $+\infty$) daje drugą nierówność dla ustalonego $t$;
+gdy $f^*(t)=0$, wynika ona z nieujemności. Bierzemy supremum
+po $t>0$.
 \end{proof}
 
 \begin{definicja}[Przestrzenie Lorentza]
 \label{def:dt-lorentz}
-Dla $0<p,q<\infty$ kładziemy
+Dla $0<p<\infty$ i $0<q<\infty$ kładziemy
 \[
  \|f\|_{p,q}=
  \left(\int_0^\infty
  [t^{1/p}f^*(t)]^q\,\frac{\mathrm d\lambda_1(t)}t
  \right)^{1/q},
 \]
-a dla $q=\infty$ kładziemy
+a dla $0<p<\infty$ i $q=\infty$ kładziemy
 $\|f\|_{p,\infty}=\sup_{t>0}t^{1/p}f^*(t)$.
+Ze stwierdzonej prawostronnej ciągłości wynika,
+że to supremum jest równe supremum istotnemu względem
+miary $\mathrm d\lambda_1(t)/t$: każda wartość
+ściśle mniejsza od supremum jest przekroczona
+na pewnym prawostronnym przedziale o dodatniej mierze.
 Przez $L^{p,q}(X,\mu)$ rozumiemy klasy funkcji
 równych prawie wszędzie, dla których odpowiednia
-wielkość jest skończona. Jest to na ogół quasi-norma.
+wielkość jest skończona. Poniżej wykażemy, że jest to quasi-norma; nie musi być normą.
 Nie wprowadzamy $L^{\infty,q}$ dla skończonego $q$.
 \end{definicja}
 
@@ -130,8 +154,9 @@ $(f+g)^*(2t)\le f^*(t)+g^*(t)$.
 Jeżeli prawa strona jest skończona,
 dla $\epsilon>0$ bierzemy $a=f^*(t)+\epsilon$
 oraz $b=g^*(t)+\epsilon$.
-Z definicji infimum i monotoniczności
-$d_f(a),d_g(b)\le t$.
+Z definicji infimum istnieje próg $u<a$ z $d_f(u)\le t$;
+monotoniczność $d_f$ daje $d_f(a)\le t$. Analogicznie
+$d_g(b)\le t$.
 Nierówność trójkąta daje
 $d_{f+g}(a+b)\le d_f(a)+d_g(b)$,
 więc $(f+g)^*(2t)\le a+b$.
@@ -154,7 +179,9 @@ $\|f+g\|_{p,q}^q\le
 Z wklęsłości potęgi $q$ otrzymujemy
 quasi-nierówność trójkąta ze stałą
 $2^{1/p+1/q-1}$.
-Jednorodność wynika z definicji przestawienia.
+Dla skalara $c\ne0$ mamy $d_{cf}(s)=d_f(s/|c|)$,
+więc $(cf)^*(t)=|c|f^*(t)$ i stąd jednorodność.
+Dla $c=0$ przestawienie jest zerowe.
 Jeżeli quasi-norma znika, $f^*=0$ prawie
 wszędzie, a równość funkcji rozkładu
 daje $f=0$ prawie wszędzie.
@@ -238,7 +265,10 @@ Obie strony mogą przyjmować wartość nieskończoną.
 \end{twierdzenie}
 \begin{proof}
 Przedstawiamy moduły funkcji za pomocą całek
-z funkcji charakterystycznych zbiorów poziomicowych.
+z funkcji charakterystycznych zbiorów poziomicowych:
+$|f(x)|=\int_0^\infty\chi_{\{|f(x)|>a\}}\,\mathrm d\lambda_1(a)$
+i analogicznie dla $g$. W iloczynach nieujemnych
+stosujemy konwencję $0\cdot(+\infty)=0$.
 Twierdzenie Tonellego daje
 \[
  \int_X|fg|\,\mathrm d\mu
@@ -300,7 +330,8 @@ $(f+g)^{**}(t)\le f^{**}(t)+g^{**}(t)$.
 \begin{proof}
 Pierwsza nierówność wynika z monotoniczności $f^*$.
 Ze Stwierdzenia~\ref{prop:dt-rearrangement-equimeasurable}
-i twierdzenia Tonellego otrzymujemy
+i twierdzenia Tonellego (dla nieujemnej funkcji
+$\chi_{\{f^*(u)>s\}}$ na $(0,t)\times(0,\infty)$) otrzymujemy
 \[
  F_f(t)=\int_0^\infty\min(t,d_f(s))\,
  \mathrm d\lambda_1(s).
@@ -343,10 +374,14 @@ Dokładniej,
 \]
 \end{twierdzenie}
 \begin{proof}
-Pierwsza nierówność i podaddytywność
-wynikają z Lematu~\ref{lem:dt-rearrangement-integrated}
-oraz nierówności Minkowskiego (dla $q=\infty$
-z nierówności dla supremum istotnego).
+Pierwsza nierówność wynika z $f^*\le f^{**}$
+w Lemacie~\ref{lem:dt-rearrangement-integrated}.
+Podaddytywność $f^{**}$ z tego lematu, monotoniczność
+normy $L^q$ dla funkcji nieujemnych oraz nierówność Minkowskiego
+(dla $q=\infty$ nierówność dla supremum istotnego)
+dają nierówność trójkąta dla $\|\cdot\|_{p,q}^{**}$.
+Z pierwszej nierówności i dodatniej określoności quasi-normy
+wynika dodatnia określoność nowego funkcjonału.
 Jednorodność wynika z jednorodności przestawienia.
 Pozostaje oszacować normę z góry.
 Po podstawieniu $u=tv$ otrzymujemy
@@ -418,8 +453,12 @@ gdyż nie przekracza ogona sumy miar
 dla dowolnego indeksu początkowego.
 Poza tym zbiorem kolejne różnice są od pewnego
 indeksu ograniczone przez $2^{-j}$.
-Podciąg ma więc skończoną granicę punktową $f$
-prawie wszędzie.
+Po odrzuceniu także przeliczalnej sumy zbiorów miary zero,
+na których reprezentantki nie są skończone, szereg kolejnych
+różnic jest bezwzględnie zbieżny. Podciąg ma zatem
+skończoną granicę punktową prawie wszędzie.
+Definiujemy $f$ jako tę granicę na zbiorze zbieżności
+i zero poza nim; jest to funkcja mierzalna.
 
 Dla każdego $\epsilon>0$ wybieramy $N$ takie,
 że $\|f_n-f_m\|_{p,q}\le\epsilon$ dla $n,m\ge N$.
