@@ -150,7 +150,7 @@ Wagi A_p, A_1 i potrzebny zakres A_infty, przykłady, ważona nierówność maks
 
 #### HA-23 — Teoria Littlewooda–Paleya
 
-**KANDYDAT CZĘŚCIOWY — nieaktywny.** Dawny DT-55. [Źródło robocze](../../drafts/pl/harmonic_analysis/23-teoria-littlewooda-paleya.tex), 431 wierszy, 9 etykiet. Rozkłady jednorodny i niejednorodny, jądra, rekonstrukcja w Lp, różnica na końcu p=1, funkcje kwadratowe, pełne oszacowania L2 i nierówności Chinczyna dla niezależnych znaków. Wykorzystano istniejącą konstrukcję rozkładu jedności w HA16, bez powielania. Pozostały nierówności dla 1<p<∞, rekonstrukcja bezwarunkowa i zastosowania, następnie audyty i stabilizacja.
+**KANDYDAT CZĘŚCIOWY — nieaktywny.** Dawny DT-55. [Źródło robocze](../../drafts/pl/harmonic_analysis/23-teoria-littlewooda-paleya.tex), 825 wierszy, 14 etykiet. Rozkłady jednorodny i niejednorodny, jądra, rekonstrukcja w Lp, różnica na końcu p=1, funkcje kwadratowe, pełne oszacowania L2 i nierówności Chinczyna dla niezależnych znaków. Wykorzystano istniejącą konstrukcję rozkładu jedności w HA16, bez powielania. Dodano jednostajne oszacowania mnożników z losowymi znakami przez twierdzenie Michlina, obustronne nierówności Littlewooda–Paleya dla obu rozkładów i 1<p<∞, bloki pomocnicze, oszacowanie ogona oraz bezwarunkową rekonstrukcję z ograniczonymi współczynnikami. Pozostały zastosowania do mnożników i Sobolewa, następnie audyty i stabilizacja.
 
 Rozkład dyadyczny, funkcje kwadratowe, nierówności Littlewooda–Paleya dla 1<p<∞, rekonstrukcja i zastosowania do mnożników i Sobolewa.
 
