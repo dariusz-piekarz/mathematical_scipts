@@ -13,6 +13,41 @@ def read(path):
     return (ROOT / path).read_text(encoding="utf-8")
 
 
+def validated_relocations(relocation, rows, historical_moves, owners):
+    """Allow only explicitly registered, label-preserving chapter relocations."""
+    if relocation is None:
+        return {}
+    assert relocation["status"] in ("draft", "active")
+    if relocation["status"] == "draft":
+        return {}
+    source = relocation["source_document"]
+    target = relocation["target_document"]
+    history = relocation["historical_document"]
+    assert source != target
+    by_document = {row["new_document"]: row for row in rows}
+    assert by_document[source]["target_path"] == relocation["source_path"]
+    assert by_document[target]["target_path"] == relocation["target_path"]
+    matches = [row for row in historical_moves if row["old_document"] == history
+               and row["new_document"] == source]
+    assert len(matches) == 1, (history, source)
+    assert matches[0]["sha"] == relocation["source_blob"]
+    labels = relocation["labels"]
+    assert labels and len(labels) == len(set(labels))
+    assert set(labels) <= set(matches[0]["labels"])
+    result = {}
+    for label in labels:
+        assert owners.get(label) == target, (label, target)
+        result[source, label] = target
+    for field, former in (("retarget_existing_aliases", history),
+                          ("additional_aliases", source)):
+        entries = relocation[field]
+        expected = {(former, label, target, label) for label in labels}
+        actual = {(a["old_document"], a["old_label"], a["target_document"],
+                   a["target_label"]) for a in entries}
+        assert len(entries) == len(expected) and actual == expected, field
+    return result
+
+
 def audit_active(plan, catalog, config, migration):
     """Check the activated layout and preserve the original migration invariants."""
     rows = [r for r in plan["chapters"] if r["target_path"]]
@@ -55,13 +90,21 @@ def audit_active(plan, catalog, config, migration):
         for label in labels:
             assert label not in owners, label
             owners[label] = owner
+    # A declared secondary move changes current ownership, not the historical snapshot.
+    relocation_path = ROOT / "catalog/ha19_relocation_draft.json"
+    relocation = json.loads(relocation_path.read_text(encoding="utf-8")) if relocation_path.exists() else None
+    relocations = validated_relocations(relocation, rows, moved, owners)
+
+    def current_owner(historical_owner, label):
+        return relocations.get((historical_owner, label), historical_owner)
+
     # Preserve all historical labels, including later additions to HA.
     for row in historical["chapters"]:
         old = f"DT-{row['number']:02d}"
-        assert all(owners.get(l) == by_old[old]["new_document"] for l in row["labels"]), old
+        assert all(owners.get(l) == current_owner(by_old[old]["new_document"], l) for l in row["labels"]), old
     for row in moved:
         assert not (ROOT / row["source_path"]).exists(), row["source_path"]
-        assert all(owners.get(l) == row["new_document"] for l in row["labels"]), row["old_document"]
+        assert all(owners.get(l) == current_owner(row["new_document"], l) for l in row["labels"]), row["old_document"]
     aliases = {}
     for a in config["qualified_label_aliases"]:
         key = (a["old_document"], a["old_label"])
@@ -78,7 +121,9 @@ def audit_active(plan, catalog, config, migration):
         assert aliases.get(key) == target, (key, target)
     for row in moved:
         for label in row["labels"]:
-            assert aliases.get((row["old_document"], label)) == (row["new_document"], label)
+            assert aliases.get((row["old_document"], label)) == (current_owner(row["new_document"], label), label)
+    for (source, label), target in relocations.items():
+        assert aliases.get((source, label)) == (target, label), (source, label, target)
     external = set(migration["external_unqualified_labels"])
     cross = defaultdict(set)
     ordinary_external = defaultdict(set)
@@ -111,6 +156,9 @@ def audit_active(plan, catalog, config, migration):
             {"source": source, "target": target, "labels": sorted(labels)}
             for (source,target),labels in sorted(cross.items())],
         "ordinary_external_af_labels": {k: sorted(v) for k,v in ordinary_external.items()},
+        "secondary_relocations": [
+            {"source_document": source, "label": label, "target_document": target}
+            for (source, label), target in sorted(relocations.items())],
         "flat_alias_count": len(aliases),
         "new_or_retargeted_dt_aliases": [
             {"old_document":k[0], "old_label":k[1], "target_document":v[0], "target_label":v[1]}
