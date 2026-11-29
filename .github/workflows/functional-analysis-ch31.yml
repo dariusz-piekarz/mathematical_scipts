@@ -1,72 +1,47 @@
-name: Functional analysis - chapter 31 audit
-
+name: Operator theory - AF31 migration audit
 on:
   push:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
       - 'chapters/pl/functional_analysis/31-*.tex'
+      - 'chapters/pl/operator_theory/09-*.tex'
+      - 'chapters/pl/operator_theory/10-*.tex'
+      - 'chapters/pl/operator_theory/12-*.tex'
+      - 'chapters/pl/operator_theory/13-*.tex'
+      - 'chapters/pl/mathematical_analysis_ii/07-*.tex'
+      - 'chapters/pl/mathematical_analysis_ii/38-*.tex'
+      - 'sources/pl/operator_theory_migration_archive/31-*.tex'
+      - 'catalog/operator_theory_af31_preflight.json'
+      - 'application/tests/test_operator_theory_af31_migration.py'
       - 'tools/tests/test_functional_analysis_ch31.py'
+      - '.github/workflows/functional-analysis-ch31.yml'
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   audit-ch31:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Check chapter 31 Banach algebra regressions
+      - name: Historical AF31 regressions
         run: python3 tools/tests/test_functional_analysis_ch31.py
-      - name: Prepare chapter context from the current AF inventory
-        id: context
-        run: python3 tools/prepare_functional_analysis_context.py 31
-      - name: Generate AF reference context after DT activation
-        if: steps.context.outputs.dt_active == 'true'
+      - name: Verify migration inventory and references
+        run: python3 application/tests/test_operator_theory_af31_migration.py
+      - name: Compile actual OP master
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: functional_analysis.tex
+          root_file: operator_theory.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
-      - name: Generate DT reference context after DT activation
-        if: steps.context.outputs.dt_active == 'true'
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: distribution_theory.tex
-          working_directory: books/pl
-          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
-      - name: Compile chapter 31 with complete 01-33 reference context
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: functional_analysis_ch31_context_ci.tex
-          working_directory: books/pl
-          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
-      - name: Verify PDF, chapter heading, mathematical content and cross-references
+      - name: Check OP diagnostics
         run: |
-          if ! command -v pdfinfo >/dev/null || ! command -v pdftotext >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq poppler-utils
-          fi
-          test -s books/pl/functional_analysis_ch31_context_ci.pdf
-          test -s books/pl/functional_analysis_ch31_context_ci.log
-          if grep -E 'Undefined control sequence|There were undefined references|LaTeX Warning: (Reference|Citation).*undefined|Overfull \\hbox|Missing character' books/pl/functional_analysis_ch31_context_ci.log; then
-            echo 'Chapter 31 LaTeX diagnostics failed.'
-            exit 1
-          fi
-          pdfinfo books/pl/functional_analysis_ch31_context_ci.pdf
-          pdftotext -layout books/pl/functional_analysis_ch31_context_ci.pdf books/pl/functional_analysis_ch31_context_ci.txt
-          grep -q 'Algebry Banacha, widmo' books/pl/functional_analysis_ch31_context_ci.txt
-          grep -q 'Wzór na promień spektralny' books/pl/functional_analysis_ch31_context_ci.txt
-          grep -q 'Własności holomorficznego rachunku' books/pl/functional_analysis_ch31_context_ci.txt
-      - name: Upload PDF and diagnostic logs
-        if: always()
-        uses: actions/upload-artifact@v4
+          test -s books/pl/operator_theory.pdf
+          if grep -Ei 'Undefined control sequence|undefined references|multiply defined labels|Overfull \\hbox|Missing character' books/pl/operator_theory.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
         with:
-          name: functional-analysis-ch31-pdf
+          name: migrated-af31-op-pdf
           path: |
-            books/pl/functional_analysis_ch31_context_ci.pdf
-            books/pl/functional_analysis_ch31_context_ci.log
-            books/pl/functional_analysis_ch31_context_ci.txt
-          if-no-files-found: warn
+            books/pl/operator_theory.pdf
+            books/pl/operator_theory.log
