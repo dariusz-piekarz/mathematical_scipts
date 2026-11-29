@@ -18,8 +18,8 @@ class TestChapter19(unittest.TestCase):
         cls.t = SRC.read_text(encoding='utf-8')
 
     def test_environments_and_bibliography(self):
-        for name, count in {'definicja':3,'twierdzenie':2,'lemat':2,'wniosek':2,'proof':6,
-                            'przyklad':3,'uwaga':6}.items():
+        for name, count in {'definicja':4,'twierdzenie':2,'lemat':3,'wniosek':3,'proof':8,
+                            'przyklad':3,'uwaga':7}.items():
             with self.subTest(env=name):
                 self.assertEqual(self.t.count('\\begin{'+name+'}'), count)
                 self.assertEqual(self.t.count('\\end{'+name+'}'), count)
@@ -34,9 +34,11 @@ class TestChapter19(unittest.TestCase):
     def test_labels_and_local_crossrefs(self):
         local=re.findall(r'\\label\{([^}]+)\}',self.t)
         refs=re.findall(r'\\(?:ref|eqref|autoref)\{([^}]+)\}',self.t)
-        self.assertEqual(len(local),10)
+        self.assertEqual(len(local),14)
         self.assertEqual(len(local),len(set(local)))
-        self.assertEqual(len(refs),22)
+        self.assertTrue({'lem:mmt-omega-consistency', 'def:mmt-sigma1-soundness',
+                         'lem:mmt-sigma1-omega', 'cor:mmt-rosser-truth'} <= set(local))
+        self.assertEqual(len(refs),32)
         external=set()
         for f in logic_model_sources(CHAPTERS):
             if f.name.startswith('19-'): continue

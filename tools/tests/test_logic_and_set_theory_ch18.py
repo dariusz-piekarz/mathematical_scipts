@@ -137,7 +137,7 @@ class TestLogic18AuditIIOnIII(unittest.TestCase):
         self.assertEqual(len(set(own_labels)), 13)
         all_labels = set(own_labels) | set(re.findall(r'\\label\{([^}]+)\}', PREV))
         refs = re.findall(r'\\(?:ref|eqref|autoref)\{([^}]+)\}', SOURCE)
-        self.assertEqual(len(refs), 29)
+        self.assertEqual(len(refs), 30)
         self.assertEqual(set(refs) - all_labels, set())
 
 
@@ -225,7 +225,7 @@ class TestLogic18AuditIII(unittest.TestCase):
         self.assertEqual(len(labels),13)
         self.assertEqual(len(set(labels)),13)
         refs=re.findall(r'\\(?:ref|eqref|autoref)\{([^}]+)\}',S)
-        self.assertEqual(len(refs),29)
+        self.assertEqual(len(refs),30)
         self.assertFalse(set(refs)-set(labels)-set(re.findall(r'\\label\{([^}]+)\}',P)))
         stack=[]
         for x,env in re.findall(r'\\(begin|end)\{([^}]+)\}',S):
