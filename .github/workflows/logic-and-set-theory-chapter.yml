@@ -177,9 +177,13 @@ jobs:
           labels = [name for source in sources for name in re.findall(r"\\label\{([^}]+)\}", source)]
           refs = [name for source in sources for name in re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}", source)]
           assert len(labels) == len(set(labels)), "Duplicate LaTeX labels"
-          assert len(labels) == 993, f"Unexpected labels: {len(labels)}"
-          assert len(refs) == 772, f"Unexpected references: {len(refs)}"
-          forward = set()
+          assert len(labels) == 994, f"Unexpected labels: {len(labels)}"
+          assert len(refs) == 776, f"Unexpected references: {len(refs)}"
+          # MMT-16 now points to a registered chapter outside the historical 39.
+          target = "chapters/pl/metamathematics/23-rownowaznosc-modeli-obliczen-i-redukcje.tex"
+          assert target in meta["chapters"], target
+          assert Path(target).read_text(encoding="utf-8").count(r"\label{ch:mmt-computation-reductions}") == 1
+          forward = {"ch:mmt-computation-reductions"}
           assert set(refs) - set(labels) == forward, "Unexpected unresolved targets in partial book"
           inventories = [
               (sources[5], {"twierdzenie": 15, "wniosek": 1, "proof": 16,
@@ -211,9 +215,9 @@ jobs:
                              "wniosek": 0, "proof": 6,
                              "definicja": 7, "przyklad": 7, "uwaga": 4}),
               (sources[15], {"twierdzenie": 5, "lemat": 2,
-                             "wniosek": 1, "proof": 8,
+                             "wniosek": 2, "proof": 9,
                              "definicja": 5, "przyklad": 6,
-                             "uwaga": 4, "figure": 1}),
+                             "uwaga": 5, "figure": 1}),
               (sources[16], {"twierdzenie": 0, "lemat": 5,
                              "wniosek": 0, "proof": 5,
                              "definicja": 10, "przyklad": 5, "uwaga": 11,

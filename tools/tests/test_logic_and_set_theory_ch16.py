@@ -91,13 +91,14 @@ class Chapter16Tests(unittest.TestCase):
         self.assertIn('szczególną klasą funkcji', t)
         self.assertNotIn('Nie jest to inny rodzaj obliczalności', t)
         self.assertIn(r'\label{fig:computability-diagonal}', t)
-        expected = {'twierdzenie':5,'lemat':2,'wniosek':1,'proof':8,'definicja':5,'przyklad':6,'uwaga':4,'figure':1}
+        expected = {'twierdzenie':5,'lemat':2,'wniosek':2,'proof':9,'definicja':5,'przyklad':6,'uwaga':5,'figure':1}
         for env, count in expected.items():
             self.assertEqual(t.count(r'\begin{'+env+'}'), count, env)
             self.assertEqual(t.count(r'\end{'+env+'}'), count, env)
         labels = re.findall(r'\\label\{([^}]+)\}', t)
         self.assertEqual(len(labels),len(set(labels)))
-        self.assertEqual(len(labels),13)
+        self.assertEqual(len(labels),14)
+        self.assertIn('cor:mmt-ce-axioms', labels)
 
 
 def encode(digits, base):
@@ -157,14 +158,15 @@ class AuditII(unittest.TestCase):
         self.assertIn('w przeciwnym razie go odrzucamy',txt)
     def test_source_inventory_and_links(self):
         txt=SOURCE.read_text()
-        expected={'twierdzenie':5,'lemat':2,'wniosek':1,'proof':8,'definicja':5,'przyklad':6,'uwaga':4,'figure':1}
+        expected={'twierdzenie':5,'lemat':2,'wniosek':2,'proof':9,'definicja':5,'przyklad':6,'uwaga':5,'figure':1}
         for env,n in expected.items():
             self.assertEqual(txt.count(r'\begin{'+env+'}'),n)
             self.assertEqual(txt.count(r'\end{'+env+'}'),n)
         labels=re.findall(r'\\label\{([^}]+)\}',txt)
-        self.assertEqual(len(labels),13)
+        self.assertEqual(len(labels),14)
+        self.assertIn('cor:mmt-ce-axioms', labels)
         self.assertEqual(len(labels),len(set(labels)))
-        self.assertEqual(len(re.findall(r'\\(?:ref|eqref|autoref)\{([^}]+)\}',txt)),9)
+        self.assertEqual(len(re.findall(r'\\(?:ref|eqref|autoref)\{([^}]+)\}',txt)),13)
 
 class AuditIII(unittest.TestCase):
     def test_explicit_effectivity_of_language(self):
