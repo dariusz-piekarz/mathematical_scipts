@@ -378,6 +378,27 @@ class ParserTests(unittest.TestCase):
         ):
             self.assertIn(target, targets)
 
+    def test_operator_theory_nineteenth_chapter_references(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/19-nierownosc-von-neumanna-i-zbiory-spektralne.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-19")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        targets = {r.target for r in doc.references}
+        for target in (
+            "thm:op18-sz-nagy",
+            "lem:op09-neumann",
+            "thm:op13-continuous-calculus",
+            "thm:op19-von-neumann",
+            "thm:op09-polynomial-mapping",
+            "thm:op12-holomorphic-calculus",
+            "thm:op19-disk-spectral",
+            "prop:op19-normal-spectral",
+            "lem:op19-matrix-calculus",
+            "def:op19-complete",
+        ):
+            self.assertIn(target, targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))
