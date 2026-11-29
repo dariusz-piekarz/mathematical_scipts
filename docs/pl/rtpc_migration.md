@@ -94,3 +94,7 @@ Run 46248533411: statyczny PASS, kompilacja zależności i RTPC PASS, końcowa d
 ## Iteracja 20 — Marchaud, Riesz i Fourier
 
 CI 46249050446 dla 08660c9: pełny PASS. Dodano rozdział: Marchaud na całej prostej, zgodność z RL dla AC i zerowego przedłużenia oraz z Caputo dla stałego przedłużenia po właściwej stronie, symbole Fouriera, potencjały Riesza dla 0<alpha<n (normalizacja przez jądro Gaussa i dowód dystrybucyjny), ułamkowy laplasjan 0<s<1 (mnożnik, całka symetryczna, PV, jawna stała), związek z Marchaudem w wymiarze 1 i forma energii. Rozróżniono konwencje znaku pochodnej Riesza oraz realizacje na ograniczonych obszarach. Zakres dowodów: AC na przedziale i Schwartz na całej przestrzeni; nie twierdzimy ogólnego HLS ani równoważności dowolnych dziedzin. Nowy materiał wymaga ponownego CI i audytu. Dalej równania ułamkowe i przegląd rachunku ułamkowego.
+
+## Iteracja 21 — równania ułamkowe
+
+CI 46250038815 dla 2386007: pełny PASS. Dodano funkcje Mittag–Lefflera, całkowitość i wzór całkowania ułamkowego, liniowe zagadnienie Caputo z dowodem regularności W^{m,1}, rezolwentę i wymuszenie w L1 (rozwiązanie całkowe), wystarczający warunek klasycznej regularności dla 0<alpha<1 i g w W^{1,1}, globalne twierdzenie o punkcie stałym dla równania Volterry, ułamkową nierówność Gronwalla i stabilność względem danych początkowych. Jawnie rozdzielono rozwiązania całkowe i klasyczne. Nowy materiał wymaga ponownego CI i audytu. Nie zmieniono źródeł aktywnych.
