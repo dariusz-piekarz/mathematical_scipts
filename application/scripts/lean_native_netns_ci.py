@@ -93,16 +93,16 @@ def exercise_local_http(expected_runtime_sha256):
                     connection.settimeout(5)
                     accepted.set()
                     request = bytearray()
-                    while b"\\r\\n\\r\\n" not in request:
+                    while b"\r\n\r\n" not in request:
                         part = connection.recv(256)
                         require(bool(part), "incomplete fixture request")
                         request.extend(part)
                         require(len(request) <= 1024, "oversized fixture request")
                     require(bytes(request) == wire._REQUEST, "unexpected version request")
                     body = b'{"version":"0.1.2"}'
-                    response = (b"HTTP/1.1 200 OK\\r\\nContent-Type: application/json\\r\\n"
+                    response = (b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n"
                                 + b"Content-Length: " + str(len(body)).encode("ascii")
-                                + b"\\r\\nConnection: close\\r\\n\\r\\n" + body)
+                                + b"\r\nConnection: close\r\n\r\n" + body)
                     connection.sendall(response)
             except Exception as exc:
                 errors.append(str(exc))
