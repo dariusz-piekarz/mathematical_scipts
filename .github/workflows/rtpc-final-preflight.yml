@@ -68,6 +68,17 @@ jobs:
           print("Failed:", failed)
           sys.exit(bool(failed))
           PY
+      - name: Run existing AM1 and AM2 chapter-directory regression suites
+        working-directory: integration-source
+        run: |
+          set -e
+          for book in mathematical_analysis_i mathematical_analysis_ii; do
+            for chapter in tests/mathematical/$book/chapter-*; do
+              [ -d "$chapter" ] || continue
+              echo "RUN $chapter"
+              python3 -m unittest discover -s "$chapter" -p 'test_*.py' -v
+            done
+          done
       - name: Bootstrap auxiliary labels for RTPC dependencies
         uses: xu-cheng/latex-action@v3
         with:
