@@ -13,6 +13,7 @@ import socket
 import subprocess
 import sys
 import threading
+import time
 from contextlib import ExitStack
 from pathlib import Path
 
@@ -74,14 +75,21 @@ def check_process_snapshot(pid, target):
                 "network namespace changed during status inspection")
 
 
-def exercise_local_http(expected_runtime_sha256):
+def exercise_local_http(expected_runtime_sha256, host_pid):
     """Synthetic response with real TCP and pinned process observation."""
     from backend import lean_local_process_version as observe
     from backend import lean_local_version_transport as wire
 
     errors = []
     accepted = threading.Event()
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
+    # The host supervisor remains alive throughout the fixture. The descriptors
+    # are opened from its procfs entry and the child's own network namespace.
+    with open(f"/proc/{host_pid}/ns/net", "rb") as host, \
+         open("/proc/self/ns/net", "rb") as target, \
+         socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
+        host_key = network._namespace_key(host.fileno())
+        target_key = network._namespace_key(target.fileno())
+        require(host_key != target_key, "fixture namespace is not separate")
         listener.bind(("127.0.0.1", 11434))
         listener.listen(1)
         listener.settimeout(3)
@@ -114,7 +122,9 @@ def exercise_local_http(expected_runtime_sha256):
                 require(accepted.wait(3), "fixture peer did not accept connection")
                 result = observe.observe_version(
                     profile(b"weights"), client, pid=os.getpid(),
-                    expected_runtime_sha256=expected_runtime_sha256)
+                    expected_runtime_sha256=expected_runtime_sha256,
+                    host_netns_fd=host.fileno(), runtime_netns_fd=target.fileno(),
+                    outer_deadline=time.monotonic() + 5)
                 require(client.fileno() == -1, "observer did not consume connection")
             require(result["status"] == "version_reply_with_process_observation",
                     "isolated pinned version response failed: " + str(result["error"]))
@@ -123,6 +133,12 @@ def exercise_local_http(expected_runtime_sha256):
             require(result["process_observed_across_exchange"] is True and
                     result["peer_descriptor_observed_before_exchange"] is True and
                     result["peer_socket_inode"] > 0, "missing process or TCP evidence")
+            require(result["network_namespace_observed_across_exchange"] is True and
+                    result["network_namespace_identity"] == target_key,
+                    "missing namespace evidence around HTTP")
+            require(network._namespace_key(host.fileno()) == host_key and
+                    network._namespace_key(target.fileno()) == target_key,
+                    "namespace descriptor identity changed")
             require(result["reported_version"] == "0.1.2", "wrong fixture version")
             for flag in ("offline_verified", "runtime_verified", "runtime_version_verified",
                          "available", "execution_allowed", "model_called", "certificate",
@@ -148,7 +164,7 @@ from scripts.lean_native_netns_ci import exercise_local_http
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
     probe.settimeout(2)
     probe_result = probe.connect_ex(('127.0.0.1', int(sys.argv[1])))
-exercise_local_http(sys.argv[3])
+exercise_local_http(sys.argv[3], int(sys.argv[4]))
 with subprocess.Popen(
     [sys.executable, "-I", "-c", "import sys; sys.stdin.buffer.read()"],
     stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
@@ -193,7 +209,7 @@ with subprocess.Popen(
         # Deliberately pass a live host listener to sudo. It must not survive
         # into the restricted Python processes. This is a fixed CI fixture.
         with subprocess.Popen(command + [str(port), str(Path(__file__).resolve().parents[1]),
-                                             expected_runtime_sha256],
+                                             expected_runtime_sha256, str(os.getpid())],
                               stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, stderr=None, text=False,
                               pass_fds=(listener.fileno(),)) as child:
@@ -269,6 +285,7 @@ with subprocess.Popen(
     print("ATLAS_NATIVE_NETNS_HOST_SOCKET_REJECTED: no socket descriptors, host listener unreachable; offline unverified")
     print("ATLAS_NATIVE_NETNS_HTTP_OBSERVED: real loopback wire reader, synthetic version response; offline unverified")
     print("ATLAS_NATIVE_NETNS_PINNED_HTTP_OBSERVED: fixture executable pin and TCP descriptor sampled; offline unverified")
+    print("ATLAS_NATIVE_NETNS_BRACKETED_HTTP_OBSERVED: namespace sampled before and after version exchange; offline unverified")
 
 
 if __name__ == "__main__":
