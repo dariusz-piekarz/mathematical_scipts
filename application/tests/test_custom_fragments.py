@@ -150,6 +150,18 @@ class CustomScriptTests(unittest.TestCase):
                 name = PROJECT_TEMPLATE_KEYS[prefix]
                 self.assertTrue((ROOT / "config" / "preambles" / f"{name}.tex").is_file())
 
+    def test_harmonic_analysis_project_generation(self):
+        row = self.con.execute(
+            "SELECT id,path FROM documents WHERE id='HA-01'").fetchone()
+        if row is None:
+            self.fail("HA-01 missing from active split")
+        self.assertIn("harmonic_analysis/", row["path"])
+        files, manifest = self.build([
+            {"kind": "lines", "module": "HA-01", "start_line": 1, "end_line": 2}
+        ])
+        self.assertEqual(manifest["modules"], ["HA-01"])
+        self.assertIn("rozdzialy/HA-01-001.tex", files)
+
     def test_am2_canonical_id_domain_and_generation(self):
         row = self.con.execute(
             "SELECT id,domain,path FROM documents WHERE id='AM2-01'").fetchone()

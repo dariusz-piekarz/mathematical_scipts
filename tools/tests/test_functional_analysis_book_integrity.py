@@ -113,6 +113,54 @@ class FunctionalAnalysisBook(unittest.TestCase):
 class DistributionTheoryBook(unittest.TestCase):
     def test_DT_inventory_and_references(self):
         manifest = migration()
+        split = json.loads((ROOT / "catalog/distribution_harmonic_split_plan.json").read_text(encoding="utf-8"))
+        if split["status"] == "active":
+            historical = json.loads((ROOT / "catalog/distribution_theory_structure_plan.json").read_text(encoding="utf-8"))
+            expected_labels = {f"DT-{r['number']:02d}": set(r["labels"])
+                               for r in historical["chapters"]}
+            all_labels = set()
+            _, _, af_texts = sources()
+            af_labels = {l for t in af_texts for l in
+                         re.findall(r"\\label\{([^}]+)\}", without_comments_and_code(t))}
+            for prefix, master, command in (
+                ("DT", DT_BOOK, "importFAreference"),
+                ("HA", ROOT / "books/pl/harmonic_analysis.tex", "importDTreference"),
+            ):
+                rows = [r for r in split["chapters"] if r["target_path"]
+                        and r["new_document"].startswith(prefix + "-")]
+                book, paths, texts = sources(master)
+                self.assertEqual(paths, [(ROOT / r["target_path"]).resolve() for r in rows])
+                self.assertEqual(len(set(paths)), len(rows))
+                self.assertIn(r"\maketitle", book)
+                self.assertIn(r"\tableofcontents", book)
+                external = set(re.findall(r"\\" + command + r"\{([^}]+)\}", book))
+                if prefix == "DT":
+                    self.assertEqual(external, set(manifest["external_unqualified_labels"]))
+                    self.assertLessEqual(external, af_labels)
+                else:
+                    self.assertLessEqual(external, all_labels)
+                seen = set(external)
+                for row, path, text in zip(rows, paths, texts):
+                    clean = without_comments_and_code(text)
+                    current = re.findall(r"\\label\{([^}]+)\}", clean)
+                    self.assertTrue(clean.strip(), path)
+                    self.assertEqual(len(current), len(set(current)), path)
+                    self.assertLessEqual(expected_labels[row["old_document"]], set(current), path)
+                    self.assertFalse(all_labels.intersection(current), path)
+                    all_labels.update(current)
+                    seen.update(current)
+                    refs = (re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^}]+)\}", clean)
+                            + re.findall(r"\\hyperref\[([^\]]+)\]", clean))
+                    self.assertFalse(set(refs) - seen, (path, set(refs) - seen))
+                    stack = []
+                    for op, env in re.findall(r"\\(begin|end)\{([^}]+)\}", clean):
+                        if op == "begin":
+                            stack.append(env)
+                        else:
+                            self.assertTrue(stack, (path, env))
+                            self.assertEqual(stack.pop(), env, path)
+                    self.assertFalse(stack, path)
+            return
         book, paths, texts = sources(DT_BOOK)
         key = "target_path" if dt_active() else "staged_path"
         plan = json.loads((ROOT / "catalog/distribution_theory_structure_plan.json")
