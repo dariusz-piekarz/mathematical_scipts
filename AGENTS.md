@@ -43,6 +43,12 @@ Before adding, moving, splitting, merging, auditing or retiring mathematical mat
 - Do not broaden an approved chapter's topical coverage merely to add material: focus audits on mathematical correctness, missing justifications, precise examples, language, reference integrity and build quality.
 - For LaTeX chapters under `chapters/pl/`, keep chapter files independent of external graphics or code when self-contained TikZ can be used.
 
+### Mandatory independent example-detail audit
+
+- For all existing and new Polish manuscripts, follow [the example and counterexample standard](docs/pl/AUDYT_PRZYKLADOW.md) and maintain [the independent E0–E3 registry](catalog/example_detail_audit.json). This is separate from the general mathematical and proof-detail audit.
+- Inspect every example and counterexample (including inline examples and worked calculations) against DG-01; record concrete omissions, reviewed scope and source blob. Prior PASS, example length and environment counts are not evidence of E3. New chapters start at E0; a changed E3 source must be revalidated. Full independent example review, CI and PDF inspection are required before awarding E3. Do not mark the general audit complete solely on the basis of E3.
+- Do not add optional material without approval; fix necessary gaps in existing examples. Apply the standard to every branch and reconcile the registry with the canonical catalog on merges.
+
 ## Suggested additions during audits
 
 - When auditing any mathematical manuscript, if a potentially valuable missing theorem, lemma, example, counterexample, explanation, drawing or connection is identified, **flag it separately as a proposal for the user to decide**. State why it would help and where it would fit; distinguish an essential omission from an optional enrichment.
