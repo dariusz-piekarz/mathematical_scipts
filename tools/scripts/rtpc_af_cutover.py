@@ -117,7 +117,9 @@ def cutover(source, data):
     if r"\usepackage{xr-hyper}" not in master:
         master = replace_exact(master, r"\usepackage[unicode]{hyperref}", r"\usepackage{xr-hyper}" + "\n" + r"\usepackage[unicode]{hyperref}")
     # Import only targets that are referenced by surviving AF chapters.
-    numeric_imports = set(expected)
+    numeric_imports = {row["label"] for row in ordinary}
+    if not numeric_imports <= NUMERIC or any("::" in x for x in numeric_imports):
+        raise ValueError("Nonlocal label in AF numeric imports")
     imports = r"""
 % RTPC: selective external numeric references.
 \externaldocument[rtpc-]{extended_differentiation_integration}
