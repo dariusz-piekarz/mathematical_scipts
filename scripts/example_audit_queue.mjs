@@ -71,7 +71,10 @@ export function planQueue(catalog,registry,config,blobs=null) {
     const items=technical.filter(x=>x.book===book);
     if(items.length) groups.push({book,items:items.slice(0,batchSize),ready:items.length>=batchSize||!material.some(x=>x.book===book)});
   }
-  return {verified_current_blobs:verified,counts:{total:paths.size,active:ordered.length,deferred:deferred.length,material:material.length,technical:technical.length,blocked:blocked.length,closed:closed.length,unregistered:[...paths.keys()].filter(p=>!registered.has(p)).length},next_material:material[0]||null,next_technical_batch:groups.find(g=>g.ready)||null,material,technical,blocked,closed,deferred,removed_registry_paths:[...registered.keys()].filter(p=>!paths.has(p))};
+  const materialBatchSize=config.max_material_batch_per_book??1;
+  if(!Number.isInteger(materialBatchSize)||materialBatchSize<1||materialBatchSize>3)throw Error("Invalid material batch size");
+  const next_material_batch=material.length?material.filter(x=>x.book===material[0].book).slice(0,materialBatchSize):[];
+  return {verified_current_blobs:verified,counts:{total:paths.size,active:ordered.length,deferred:deferred.length,material:material.length,technical:technical.length,blocked:blocked.length,closed:closed.length,unregistered:[...paths.keys()].filter(p=>!registered.has(p)).length},next_material:material[0]||null,next_material_batch,next_technical_batch:groups.find(g=>g.ready)||null,material,technical,blocked,closed,deferred,removed_registry_paths:[...registered.keys()].filter(p=>!paths.has(p))};
 }
 
 if (process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
