@@ -19,10 +19,11 @@ Priorytet: znaczenie matematyczne, teoria dowodu, algebra i zastosowania w infor
 | NCL-09 | Logika liniowa i semantyka kategorialna | rozpoczęty |
 | NCL-10 | Logiki temporalne (LTL, CTL, CTL*) | plan |
 | NCL-11 | Logika dynamiczna (PDL) | plan |
+| NCL-12 | Logika kwantowa | zatwierdzony 2026-11-29 |
 
-NCL-07: 15–25 stron orientacyjnie; eksplozja, LP i FDE na podstawie NCL-02, implikacja, odzyskiwanie wnioskowań klasycznych, podstawy relewancji. NCL-08 i NCL-09: po 30–40 stron; rachunki sekwentów, reguły strukturalne, residuacja, eliminacja cięcia w określonym zakresie, powiązania z kategoriami monoidalnymi i teorią typów. NCL-10: 25–35 stron; NCL-11: 20–30 stron. Docelowo około 310–360 stron, orientacyjnie.
+NCL-07: 15–25 stron orientacyjnie; eksplozja, LP i FDE na podstawie NCL-02, implikacja, odzyskiwanie wnioskowań klasycznych, podstawy relewancji. NCL-08 i NCL-09: po 30–40 stron; rachunki sekwentów, reguły strukturalne, residuacja, eliminacja cięcia w określonym zakresie, powiązania z kategoriami monoidalnymi i teorią typów. NCL-10: 25–35 stron; NCL-11: 20–30 stron. Docelowo około 335–395 stron, orientacyjnie.
 
-Logiki wyższego rzędu i infinitarne: sprawdzić pokrycie przez MOD, LTM, MM i teorię typów, nie dublować. Nie planujemy odrębnych rozdziałów o logikach deontycznych, epistemicznych, niemonotonicznych, kwantowych ani probabilistycznych; ewentualne krótkie wzmianki tylko w uzasadnionych miejscach. Rozdziały 01–05 zachowują dotychczasowe statusy audytów, których ten wpis nie rozstrzyga.
+Logiki wyższego rzędu i infinitarne: sprawdzić pokrycie przez MOD, LTM, MM i teorię typów, nie dublować. Nie planujemy odrębnych rozdziałów o logikach deontycznych, epistemicznych, niemonotonicznych ani probabilistycznych; ewentualne krótkie wzmianki tylko w uzasadnionych miejscach. Rozdziały 01–05 zachowują dotychczasowe statusy audytów, których ten wpis nie rozstrzyga.
 
 Każdy nowy rozdział: definicje, intuicje, semantyka, dowody, przykłady, kontrprzykłady, odsyłacze, audyty do stabilizacji i osobny odbiór kontrolny.
 
@@ -84,3 +85,7 @@ Każdy nowy rozdział: definicje, intuicje, semantyka, dowody, przykłady, kontr
 
 - Zakres: klasyczna logika liniowa zdań, negacja liniowa, MLL i MALL z jednostkami, eksponenty i ograniczone reguły strukturalne, eliminacja cięcia w wyraźnie określonym fragmencie, intuicjonistyczny rachunek jednownioskowy i interpretacja w kategoriach symetrycznych monoidalnie domkniętych, podstawy kategorii *-autonomicznych oraz przykłady semantyczne. Ogólna teoria monoidalna i dualności pozostaje w CAT-19–21, logika wewnętrzna toposów w CAT-48, kategorie tensorowe w CAT-49. Nie powtarzać tych rozdziałów.
 - Pierwsza iteracja (3e7f1bb): język, negacja liniowa, inwolucja, implikacja liniowa, multizbiorowe konteksty, MLL z jednostkami, rozwinięcie identyczności dla dowolnej formuły MLL i przykłady dowodów. Kompilacja i audyty pozostają otwarte.
+
+## NCL-12 — rozszerzenie zatwierdzone 2026-11-29
+
+Zakres (25–35 stron orientacyjnie): logika Birkhoffa–von Neumanna, kraty ortokomplementarne i ortomodularne, krata domkniętych podprzestrzeni Hilberta, kontrprzykłady rozdzielności, rzuty ortogonalne i zgodność zdań, podkraty boolowskie, implikacja i iloczyn Sasakiego, stany i reguła Borna. Twierdzenia Gleasona i Kochena–Speckera z precyzyjnymi hipotezami, dowodami lub odsyłaczami do kanonicznych źródeł. Nie dublować ogólnej teorii operatorów ani mechaniki kwantowej. Zachować kolejność NCL-09–12 i pełny cykl audytów. Rozdział jeszcze nie istnieje.
