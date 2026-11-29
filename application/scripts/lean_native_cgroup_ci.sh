@@ -24,6 +24,8 @@ if [ "$#" -eq 1 ]; then
   exec "$1" scripts/lean_native_netns_ci.py --memory-group
 fi
 if [ "$#" -eq 5 ] && [ "$2" = "--ollama-smoke" ]; then
+  # The synthetic and real listeners run in separate network namespaces.
+  "$1" scripts/lean_native_netns_ci.py --memory-group
   exec "$1" scripts/lean_native_netns_ci.py "$2" "$3" "$4" "$5"
 fi
 echo "Invalid native fixture arguments" >&2

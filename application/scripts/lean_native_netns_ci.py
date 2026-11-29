@@ -404,11 +404,14 @@ if memory_group is not None:
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
     probe.settimeout(2)
     probe_result = probe.connect_ex(('127.0.0.1', int(sys.argv[1])))
-exercise_local_http(sys.argv[3], int(sys.argv[4]), memory_group)
-if memory_group is not None:
-    exercise_pinned_exec(Path(sys.argv[6]), sys.argv[7], int(sys.argv[4]), memory_group)
-    if len(sys.argv) == 11:
-        exercise_ollama_version(*sys.argv[8:11], Path(sys.argv[6]), int(sys.argv[4]), memory_group)
+# Never bind the synthetic HTTP listener in the real Ollama namespace:
+# closing its TCP connection can leave port 11434 in TIME_WAIT.
+if len(sys.argv) == 11:
+    exercise_ollama_version(*sys.argv[8:11], Path(sys.argv[6]), int(sys.argv[4]), memory_group)
+else:
+    exercise_local_http(sys.argv[3], int(sys.argv[4]), memory_group)
+    if memory_group is not None:
+        exercise_pinned_exec(Path(sys.argv[6]), sys.argv[7], int(sys.argv[4]), memory_group)
 with subprocess.Popen(
     [sys.executable, "-I", "-c", "import sys; sys.stdin.buffer.read()"],
     stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
@@ -443,7 +446,11 @@ with subprocess.Popen(
         fixture_pin = ""
         if use_memory_group:
             fixture_dir = Path(stack.enter_context(tempfile.TemporaryDirectory())).resolve()
-            fixture_pin = build_exec_fixture(fixture_dir)
+            if smoke is None:
+                fixture_pin = build_exec_fixture(fixture_dir)
+            else:
+                (fixture_dir / "home").mkdir(mode=0o700)
+                (fixture_dir / "models").mkdir(mode=0o700)
         group = (lean_cgroup.ProcessGroup.create(MEMORY_MIB, cpu_equivalents=CPU_EQUIVALENTS)
                  if use_memory_group else None)
         if group is not None:
@@ -555,13 +562,14 @@ with subprocess.Popen(
     print("ATLAS_NATIVE_NETNS_RESTRICTED_SNAPSHOT: loopback only, zero capabilities, no-new-privs; offline unverified")
     print("ATLAS_NATIVE_NETNS_DESCENDANT_OBSERVED: same namespace, restrictions, cleanup; offline unverified")
     print("ATLAS_NATIVE_NETNS_HOST_SOCKET_REJECTED: no socket descriptors, host listener unreachable; offline unverified")
-    print("ATLAS_NATIVE_NETNS_HTTP_OBSERVED: real loopback wire reader, synthetic version response; offline unverified")
-    print("ATLAS_NATIVE_NETNS_PINNED_HTTP_OBSERVED: fixture executable pin and TCP descriptor sampled; offline unverified")
-    print("ATLAS_NATIVE_NETNS_BRACKETED_HTTP_OBSERVED: namespace sampled before and after version exchange; offline unverified")
-    if use_memory_group:
-        print("ATLAS_NATIVE_NETNS_CGROUP_HTTP_OBSERVED: same fixture process, network and memory snapshots; offline unverified")
-        print("ATLAS_NATIVE_NETNS_CPU_HTTP_OBSERVED: CPU bandwidth sampled across HTTP; offline unverified")
-        print("ATLAS_NATIVE_PINNED_ELF_EXEC_OBSERVED: synthetic ELF, wrong digest rejected, post-exec identity and controls observed")
+    if smoke is None:
+        print("ATLAS_NATIVE_NETNS_HTTP_OBSERVED: real loopback wire reader, synthetic version response; offline unverified")
+        print("ATLAS_NATIVE_NETNS_PINNED_HTTP_OBSERVED: fixture executable pin and TCP descriptor sampled; offline unverified")
+        print("ATLAS_NATIVE_NETNS_BRACKETED_HTTP_OBSERVED: namespace sampled before and after version exchange; offline unverified")
+        if use_memory_group:
+            print("ATLAS_NATIVE_NETNS_CGROUP_HTTP_OBSERVED: same fixture process, network and memory snapshots; offline unverified")
+            print("ATLAS_NATIVE_NETNS_CPU_HTTP_OBSERVED: CPU bandwidth sampled across HTTP; offline unverified")
+            print("ATLAS_NATIVE_PINNED_ELF_EXEC_OBSERVED: synthetic ELF, wrong digest rejected, post-exec identity and controls observed")
     if smoke is not None:
         print("ATLAS_NATIVE_OLLAMA_VERSION_OBSERVED: supplied binary, empty model store, version only; offline unverified")
 
