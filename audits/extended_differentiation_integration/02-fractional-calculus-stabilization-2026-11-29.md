@@ -1,0 +1,5 @@
+# RTPC — audyt stabilizacyjny rachunku ułamkowego, przejście I
+
+Baza: dd0b2fa4277c707eeb9de11f611ec73d84cf0636. Zakres: pięć rozdziałów RL, Caputo, GL, Marchaud/Riesz, równania.
+
+Sprawdzono warunki: półgrupa i ograniczoność Lp, dziedziny RL i Caputo i niecałkowite rzędy, zerowe ślady w dowodzie GL wyższego rzędu, niezmienniczość normowa vs punktowa, jednostronne przedłużenia Marchauda, normalizację Fouriera i stałą laplasjanu, rozróżnienie rozwiązania Volterry i W^{m,1}, warunek W^{1,1} dla wymuszenia. Dodano przykład afiniczny RL/Caputo oraz dowód E_{1/2} przez ODE szeregu potęgowego. Trzy rysunki TikZ z punktami obliczonymi z dokładnych wzorów i szeregu; dla E_{1/2} sprawdzono dwa punkty odniesienia, nie jest to certyfikowane oszacowanie błędu wszystkich punktów. Kontrola statyczna pięciu rozdziałów po zmianach: 53 etykiet, 36 odsyłaczy, brak duplikatów i brak nierozwiązanych lokalnych odsyłaczy, poprawne zagnieżdżenie środowisk. Niezależny audyt matematyczny, kompilacja i kontrola wizualna po zmianach pozostają otwarte. Nie uznano materiału za finalny.

@@ -98,3 +98,7 @@ CI 46249050446 dla 08660c9: pełny PASS. Dodano rozdział: Marchaud na całej pr
 ## Iteracja 21 — równania ułamkowe
 
 CI 46250038815 dla 2386007: pełny PASS. Dodano funkcje Mittag–Lefflera, całkowitość i wzór całkowania ułamkowego, liniowe zagadnienie Caputo z dowodem regularności W^{m,1}, rezolwentę i wymuszenie w L1 (rozwiązanie całkowe), wystarczający warunek klasycznej regularności dla 0<alpha<1 i g w W^{1,1}, globalne twierdzenie o punkcie stałym dla równania Volterry, ułamkową nierówność Gronwalla i stabilność względem danych początkowych. Jawnie rozdzielono rozwiązania całkowe i klasyczne. Nowy materiał wymaga ponownego CI i audytu. Nie zmieniono źródeł aktywnych.
+
+## Iteracja 22 — audyt rachunku ułamkowego I i rysunki
+
+Dodano trzy rysunki TikZ (całki stałej, RL i Caputo dla funkcji afinicznej, relaksacja Mittag–Lefflera), przykład i dowód tożsamości E_{1/2}. Kontrola pięciu rozdziałów: 53 etykiet, 36 odsyłaczy, brak powtórzeń/brakujących odsyłaczy wewnętrznych, poprawne środowiska. Raport audits/extended_differentiation_integration/02-fractional-calculus-stabilization-2026-11-29.md. CI iteracji 21 było w toku w chwili pierwszej kontroli; nowa wersja wymaga kompilacji i wizualnego audytu. Nadal konieczna migracja i uzgodnienie materiałów AMII/ME/AF.
