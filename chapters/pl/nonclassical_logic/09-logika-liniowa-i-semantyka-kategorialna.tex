@@ -544,3 +544,147 @@ Nie przesądzamy tu jeszcze niedowodliwości pustego
 sekwentu w rachunku z cięciem; wymaga ona osobnego
 argumentu, na przykład eliminacji cięcia.
 \end{uwaga}
+
+\section{Eliminacja cięcia w rachunku multiplikatywnym}
+
+\begin{lemat}[Dopuszczalność cięcia dla dowodów bez cięcia]
+\label{lem:ncl-linear-mll-cut-admissible}
+Jeżeli sekwenty $\vdash\Gamma,A$ oraz
+$\vdash\Delta,A^\perp$ mają dowody bez cięcia w MLL,
+to $\vdash\Gamma,\Delta$ również ma taki dowód.
+\end{lemat}
+\begin{proof}
+W obu sekwentach wyróżniamy konkretne wystąpienie
+formuły cięcia, nawet gdy w kontekście występują
+inne jej kopie. Indukcję prowadzimy względem pary
+$(c(A),h_1+h_2)$ uporządkowanej leksykograficznie,
+gdzie $c(A)$ jest liczbą spójników binarnych w $A$,
+a $h_1,h_2$ są wysokościami danych dowodów.
+Negacja zachowuje liczbę spójników.
+
+Jeżeli jeden z dowodów kończy się aksjomatem atomowym
+i zawiera wyróżnione wystąpienie, jego pozostałym
+kontekstem jest przeciwny literał. Drugi dowód jest
+wtedy dokładnie dowodem żądanego wniosku (z uwzględnieniem
+multizbiorowego charakteru kontekstów).
+
+Załóżmy, że ostatnia reguła jednego z dowodów
+nie wprowadza wyróżnionego wystąpienia. W przypadku
+reguły $\bindnasrepma$ lub $\bot$ wystąpienie to należy
+do kontekstu jedynej przesłanki. Stosujemy hipotezę
+indukcyjną do dowodu tej przesłanki i drugiego
+danego dowodu, a następnie odtwarzamy ostatnią
+regułę, której formuły głównej nie zmieniliśmy.
+W przypadku $\otimes$ wyróżnione wystąpienie należy
+do dokładnie jednej z dwóch przesłanek. Stosujemy
+hipotezę indukcyjną do tej przesłanki i drugiego
+danego dowodu, po czym łączymy uzyskany dowód
+z niezmienionym dowodem drugiej przesłanki przez
+$\otimes$. Kontekst z drugiego danego dowodu
+zostaje wprowadzony tylko raz. W obu przypadkach
+rozmiar formuły cięcia pozostaje stały, a suma
+wysokości maleje. Aksjomat $1$ nie ma wystąpień
+kontekstowych, więc nie wymaga takiej redukcji.
+Argument działa symetrycznie dla obu dowodów.
+
+Pozostaje przypadek, w którym oba ostatnie kroki
+wprowadzają formuły cięcia. Dla pary $1,\bot$
+dowody kończą się odpowiednio aksjomatem $\vdash1$
+i regułą $\bot$ zastosowaną do $\vdash\Delta$.
+Po usunięciu obu stałych wnioskiem jest właśnie
+$\vdash\Delta$, którego dowód już mamy.
+Dla pary $\bot,1$ rozumowanie jest symetryczne.
+
+Jeżeli $A=U\otimes V$, to dane dowody kończą się
+regułami $\otimes$ oraz $\bindnasrepma$:
+\[
+\begin{array}{c}
+\vdash\Gamma_1,U\qquad\vdash\Gamma_2,V\\
+\hline
+\vdash\Gamma_1,\Gamma_2,U\otimes V
+\end{array}
+\qquad
+\begin{array}{c}
+\vdash\Delta,U^\perp,V^\perp\\
+\hline
+\vdash\Delta,U^\perp\bindnasrepma V^\perp .
+\end{array}
+\]
+Najpierw stosujemy hipotezę indukcyjną do cięcia
+względem $U$ i otrzymujemy dowód bez cięcia
+$\vdash\Gamma_1,\Delta,V^\perp$.
+Następnie stosujemy ją do cięcia względem $V$
+z dowodem $\vdash\Gamma_2,V$, otrzymując
+$\vdash\Gamma_1,\Gamma_2,\Delta$.
+Obie formuły cięcia mają mniej spójników niż $A$,
+więc wysokość pośredniego dowodu nie ma znaczenia.
+Jeżeli $A=U\bindnasrepma V$, zamieniamy role
+dwóch dowodów i stosujemy tę samą redukcję
+do $A^\perp=U^\perp\otimes V^\perp$.
+Wyczerpaliśmy wszystkie reguły rachunku bez cięcia.
+\end{proof}
+
+\begin{twierdzenie}[Eliminacja cięcia w MLL z jednostkami]
+\label{thm:ncl-linear-mll-cut-elimination}
+Każdy sekwent dowodliwy w MLL jest dowodliwy
+bez reguły cięcia.
+\end{twierdzenie}
+\begin{proof}
+Przeprowadzamy indukcję względem wysokości dowodu.
+Aksjomaty nie wymagają zmiany. Jeżeli ostatnia reguła
+nie jest cięciem, zastępujemy dowody jej przesłanek
+dowodami bez cięcia, otrzymanymi z hipotezy indukcyjnej,
+i stosujemy tę samą regułę. Jeżeli ostatnia reguła
+jest cięciem, hipoteza indukcyjna daje dowody bez cięcia
+obu jej przesłanek, a Lemat~\ref{lem:ncl-linear-mll-cut-admissible}
+daje dowód bez cięcia wniosku.
+\end{proof}
+
+\begin{wniosek}[Niedowodliwość pustego sekwentu]
+\label{cor:ncl-linear-mll-empty-sequent}
+Pusty sekwent $\vdash$ nie jest dowodliwy w MLL.
+\end{wniosek}
+\begin{proof}
+Każdy dowód bez cięcia ma niepusty sekwent w korzeniu,
+ponieważ wszystkie aksjomaty oraz wszystkie wnioski
+reguł bez cięcia zawierają co najmniej jedną formułę.
+Twierdzenie~\ref{thm:ncl-linear-mll-cut-elimination}
+przenosi tę własność na dowolny sekwent dowodliwy.
+\end{proof}
+
+\begin{wniosek}[Własność podformuły i rozstrzygalność MLL]
+\label{cor:ncl-linear-mll-decidable}
+Każdy dowodliwy sekwent MLL ma dowód, w którym
+wszystkie formuły są podformułami formuł sekwentu
+końcowego. Dowodliwość w MLL jest rozstrzygalna.
+\end{wniosek}
+\begin{proof}
+Wybieramy dowód bez cięcia. Czytając każdą regułę
+od wniosku do przesłanek, zachowujemy formuły kontekstu
+albo zastępujemy formułę główną jej bezpośrednimi
+podformułami, albo usuwamy $\bot$. Iteracja daje
+własność podformuły.
+
+Niech rozmiar formuły będzie liczbą wszystkich
+wystąpień literałów, stałych i spójników binarnych,
+a rozmiar sekwentu sumą rozmiarów jego formuł
+z uwzględnieniem krotności. Wsteczne użycie
+$\bindnasrepma$, $\otimes$ lub $\bot$ zmniejsza
+rozmiar każdej przesłanki względem wniosku:
+w pierwszym przypadku usuwamy jeden spójnik,
+w drugim rozdzielamy kontekst i usuwamy spójnik
+$\otimes$, w trzecim usuwamy stałą.
+Dla ustalonego skończonego multizbioru istnieje
+skończenie wiele wyborów formuły głównej oraz,
+w przypadku $\otimes$, rozdziałów kontekstu.
+Możemy więc rekurencyjnie sprawdzić wszystkie
+możliwe ostatnie reguły bez cięcia i rozpoznać
+liście będące aksjomatami. Ścisły spadek rozmiaru
+zapewnia zakończenie, a eliminacja cięcia zapewnia,
+że nie pomijamy dowodliwych sekwentów.
+\end{proof}
+
+Eliminację cięcia udowodniliśmy dla MLL z jednostkami,
+bez reguły mieszania i bez eksponentów. Rozstrzygalności
+tego fragmentu nie należy automatycznie przenosić
+na jego rozszerzenia.
