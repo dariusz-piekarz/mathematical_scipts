@@ -41,8 +41,15 @@ class FunctionalReferenceCoverageTest(unittest.TestCase):
             successors = set(migration["target_paths"])
             self.assertLessEqual(successors, paths.keys())
             groups.append(successors)
+        af30 = json.loads((ROOT / "catalog/operator_theory_af30_preflight.json").read_text(encoding="utf-8"))
+        migrated30 = af30["status"] in {"active_pending_validation", "active"}
+        if migrated30:
+            self.assertNotIn("FA-30", fa_ids)
+            successors = set(af30["target_paths"])
+            self.assertLessEqual(successors, paths.keys())
+            groups.append(successors)
         if active(catalog):
-            self.assertGreaterEqual(len(fa_ids), 26 - int(migrated))
+            self.assertGreaterEqual(len(fa_ids), 26 - int(migrated) - int(migrated30))
             inherited = {f"DT-{n:02d}" for n in (1, 2, 3, 4, 5, 7, 8, 9, 10, 11)}
             if restructured():
                 plan = structure_plan()
@@ -57,7 +64,7 @@ class FunctionalReferenceCoverageTest(unittest.TestCase):
                 self.assertLessEqual(inherited, paths.keys())
                 groups.extend({mid} for mid in sorted(inherited))
         else:
-            self.assertGreaterEqual(len(fa_ids), 35 - int(migrated))
+            self.assertGreaterEqual(len(fa_ids), 35 - int(migrated) - int(migrated30))
 
         config = json.loads((ROOT / "application/config/ALIASY_PO_SCALENIACH.json")
                             .read_text(encoding="utf-8"))

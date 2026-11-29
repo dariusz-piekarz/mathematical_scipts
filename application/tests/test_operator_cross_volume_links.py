@@ -14,7 +14,7 @@ EXPECTED = {
     "FA-28": {"GT-18::def:topog-odwzorowania-jednostajna-zwarte", "LA-03::def:lin3-rzad-nullity"},
     "OP-04": {"GT-07::thm:topog-zwartosc-sieci", "LA-07::thm:lin7-jadro-obraz-dualnego",
               "AA-15::aa:def:nc-ideals"},
-    "FA-30": {"LA-03::thm:lin3-rzad-nullity", "LA-13::thm:lin13-kernel-image",
+    "OP-05": {"LA-03::thm:lin3-rzad-nullity", "LA-13::thm:lin13-kernel-image",
               "PDE-12::thm:pde12-general-fredholm"},
     "FA-31": {"LA-03::prop:lin3-end-algebra", "AA-09::aa:def:prime-max-ideal",
               "LA-18::thm:lin18-analytic-calculus"},

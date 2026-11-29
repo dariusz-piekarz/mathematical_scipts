@@ -38,6 +38,9 @@ class FunctionalAnalysisBook(unittest.TestCase):
         op_migration = json.loads((ROOT / "catalog/operator_theory_migration.json").read_text(encoding="utf-8"))
         if op_migration["status"] in {"active_pending_validation", "active"}:
             expected.remove("29")
+        af30 = json.loads((ROOT / "catalog/operator_theory_af30_preflight.json").read_text(encoding="utf-8"))
+        if af30["status"] in {"active_pending_validation", "active"}:
+            expected.remove("30")
         self.assertEqual([p.name.split("-")[0] for p in paths], expected)
         self.assertEqual(len(set(paths)), len(expected))
         self.assertEqual(set(paths), set(CHAPTERS.glob("*.tex")))

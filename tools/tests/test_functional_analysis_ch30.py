@@ -4,7 +4,9 @@ import unittest
 from pathlib import Path
 from fractions import Fraction as F
 DIR = Path(__file__).resolve().parents[2] / "chapters/pl/functional_analysis"
-S = next(DIR.glob("30-*.tex")).read_text(encoding="utf-8")
+# Historical source regression; the active successor labels are checked by
+# application/tests/test_operator_theory_af30_migration.py.
+S = (Path(__file__).resolve().parents[2] / "sources/pl/operator_theory_migration_archive/30-teoria-fredholma-i-twierdzenie-riesza-schaudera.tex").read_text(encoding="utf-8")
 
 class Chapter30(unittest.TestCase):
     def test_structure(self):
@@ -18,7 +20,7 @@ class Chapter30(unittest.TestCase):
                 self.assertEqual(stack.pop(),env)
         self.assertFalse(stack)
         ctx="\n".join(p.read_text(encoding="utf-8") for p in DIR.glob("*.tex")
-                      if p.name[:2].isdigit() and int(p.name[:2])<=30)
+                      if p.name[:2].isdigit() and int(p.name[:2])<=30) + "\n" + S
         for ref in re.findall(r"\\ref\{([^}]+)\}",S):
             self.assertIn(r"\label{"+ref+"}",ctx)
 

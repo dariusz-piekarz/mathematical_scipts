@@ -22,15 +22,25 @@ class AF30MigrationPreflight(unittest.TestCase):
         old = [a["old_label"] for a in aliases]
         self.assertEqual(len(old), 16)
         self.assertEqual(len(set(old)), len(old))
-        self.assertCountEqual(old, labels(manifest["source_path"]))
-        if manifest.get("archive_path"):
+        active = manifest["status"] in {"active_pending_validation", "active"}
+        source = manifest["archive_path"] if active else manifest["source_path"]
+        self.assertCountEqual(old, labels(source))
+        if not active and manifest.get("archive_path"):
             self.assertEqual(read(manifest["source_path"]), read(manifest["archive_path"]))
         for alias in aliases:
             path = manifest["target_paths"][alias["target_document"]]
             self.assertIn(alias["target_label"], labels(path))
         registered = {p for b in json.loads(read("catalog/books.json"))["books"]
                       for p in b["chapters"]}
-        self.assertIn(manifest["source_path"], registered)
+        if active:
+            self.assertNotIn(manifest["source_path"], registered)
+            self.assertFalse((ROOT / manifest["source_path"]).exists())
+            self.assertNotIn(manifest["archive_path"], registered)
+            config = json.loads(read("application/config/ALIASY_PO_SCALENIACH.json"))
+            for alias in aliases:
+                self.assertIn(alias, config["qualified_label_aliases"])
+        else:
+            self.assertIn(manifest["source_path"], registered)
         self.assertLessEqual(set(manifest["target_paths"].values()), registered)
         refs = re.compile(r"\\(?:ref|eqref|pageref|autoref|cref|Cref)\s*\{([^{}]+)\}")
         consumers = []
