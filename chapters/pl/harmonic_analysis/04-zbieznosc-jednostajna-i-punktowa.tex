@@ -610,9 +610,17 @@ zbieżny dla każdej $\varphi\in C^\infty(\mathbb T^d)$.
 Z ciągłości $T$ względem rosnących seminorm $p_m$
 wynika istnienie $C,m$ z
 $|\langle T,\varphi\rangle|\le Cp_m(\varphi)$:
-otoczenie zera ograniczające moduł funkcjonału
-zawiera pewną kulę seminormy, a jednorodność
-daje oszacowanie na całej przestrzeni.
+istnieją $m$ i $\varepsilon>0$ takie, że
+$p_m(\varphi)<\varepsilon$ implikuje
+$|\langle T,\varphi\rangle|<1$.
+Istotnie, skończony układ warunków na rosnące
+seminormy można zastąpić jednym takim warunkiem.
+Jeśli $\varphi\ne0$, to $p_m(\varphi)>0$;
+stosujemy powyższą implikację do
+$\varepsilon\varphi/(2p_m(\varphi))$.
+Otrzymujemy
+$|\langle T,\varphi\rangle|\le(2/\varepsilon)p_m(\varphi)$.
+Dla $\varphi=0$ nierówność również zachodzi.
 Dla $\varphi=e^{-ik\cdot x}$ mamy
 $p_m(\varphi)\le(1+|k|)^m$,
 co daje konieczny warunek wzrostu.
@@ -729,7 +737,16 @@ skierowanych przez inkluzję, zatem zachodzi
 bezwarunkowa zbieżność silna.
 Wzór na pochodną współczynnika otrzymujemy,
 testując definicję pochodnej na $e^{-ik\cdot x}$:
-$\partial^\alpha e^{-ik\cdot x}=(-ik)^\alpha e^{-ik\cdot x}$.
+\begin{align*}
+ \widehat{\partial^\alpha T}(k)
+ &=(-1)^{|\alpha|}\langle T,
+       \partial^\alpha e^{-ik\cdot x}\rangle\\
+ &=(-1)^{|\alpha|}(-ik)^\alpha
+       \langle T,e^{-ik\cdot x}\rangle\\
+ &=(ik)^\alpha\widehat T(k).
+\end{align*}
+Ostatnia równość wynika z
+$(-ik)^\alpha=(-1)^{|\alpha|}(ik)^\alpha$.
 Różniczkowanie na funkcjach testowych jest ciągłe,
 gdyż $p_m(\partial^\alpha\varphi)\le p_{m+|\alpha|}(\varphi)$,
 a więc przenosi zbiory ograniczone na ograniczone.
@@ -937,10 +954,25 @@ daje rekonstrukcję w topologii $C^\infty$.
 Dla ogólnego $L>0$ stosujemy wynik do
 $g(u)=\varphi(Lu/(2\pi))$, a następnie
 podstawiamy $u=2\pi x/L$.
-Zmiana zmiennej w całce Fouriera daje
-$(\mathcal Fg)(k)=(2\pi/L)^d
-(\mathcal F\varphi)(2\pi k/L)$.
-To daje tezę wraz z podanymi rodzajami zbieżności.
+W całce Fouriera podstawiamy $z=Lu/(2\pi)$,
+zatem $u=2\pi z/L$ i czynnik Jacobiego wynosi
+$(2\pi/L)^d$. Dostajemy
+\begin{align*}
+ (\mathcal Fg)(k)
+ &=\frac1{(2\pi)^{d/2}}
+ \int_{\R^d}\varphi(Lu/(2\pi))e^{-ik\cdot u}
+       \,\mathrm d\lambda_d(u)\\
+ &=\left(\frac{2\pi}{L}\right)^d
+ (\mathcal F\varphi)(2\pi k/L).
+\end{align*}
+Wstawiając ten wzór do tożsamości dla okresu $2\pi$,
+otrzymujemy czynnik
+$(2\pi)^{-d/2}(2\pi/L)^d=(2\pi)^{d/2}/L^d$
+oraz wykładnik $e^{2\pi i k\cdot x/L}$.
+Lewa strona staje się sumą
+$\sum_n\varphi(x+Ln)$.
+Zbieżność lokalnie jednostajna wszystkich pochodnych
+przechodzi przez liniową zmianę zmiennej.
 \end{proof}
 
 \begin{wniosek}[Transformacja Fouriera grzebienia Diraca]
@@ -1014,8 +1046,17 @@ daje
 \]
 We wzorze sumacyjnym Poissona
 (Twierdzenie~\ref{thm:dt-poisson-summation})
-bierzemy $L=1$ i $x=0$. Po uproszczeniu
-czynników otrzymujemy żądaną tożsamość.
+bierzemy $L=1$ i $x=0$. Wówczas
+\begin{align*}
+ \Theta_d(a)
+ &=(2\pi)^{d/2}\sum_{k\in\mathbb Z^d}
+                 (\mathcal F\varphi)(2\pi k)\\
+ &=(2\pi)^{d/2}(2\pi a)^{-d/2}
+ \sum_{k\in\mathbb Z^d}
+ \exp\left(-\frac{4\pi^2|k|^2}{4\pi a}\right)\\
+ &=a^{-d/2}\sum_{k\in\mathbb Z^d}e^{-\pi|k|^2/a}
+ =a^{-d/2}\Theta_d(1/a).
+\end{align*}
 W szczególności $\Theta_d(a)\sim a^{-d/2}$
 przy $a\downarrow0$, ponieważ
 $\Theta_d(b)\to1$ przy $b\to\infty$.
@@ -1144,6 +1185,60 @@ Lemat~\ref{lem:dt-lattice-summability}.
 Dla jądra Fejéra współczynniki $b_\nu$
 mają skończony nośnik, co daje ostatnie twierdzenie.
 \end{proof}
+
+\begin{przyklad}[Regularyzacja pochodnej delty na okręgu]
+\label{ex:ha-periodic-delta-smoothing}
+Niech $d=1$ i $T=\partial_x\delta_0$.
+Dla każdej funkcji testowej $\varphi$ mamy
+$\langle T,\varphi\rangle=-\varphi'(0)$,
+a więc
+\[
+ \widehat T(k)
+ =-\left[\frac{\mathrm d}{\mathrm dx}e^{-ikx}\right]_{x=0}
+ =ik.
+\]
+Dla $N=1$ jądro Fejéra ma postać
+$F_1(x)=1+\cos x$. Korzystając z definicji
+splotu dystrybucji z funkcją gładką, dostajemy
+\begin{align*}
+ (T*T_{F_1})(x)
+ &=-\left[\frac{\mathrm d}{\mathrm dy}F_1(x-y)\right]_{y=0}\\
+ &=F_1'(x)=-\sin x,
+\end{align*}
+gdzie po lewej zapisujemy gładkiego reprezentanta
+dystrybucji regularnej.
+To samo obliczenie za pomocą współczynników daje
+$\widehat T(1)\widehat F_1(1)=i/2$ i
+$\widehat T(-1)\widehat F_1(-1)=-i/2$,
+a pozostałe współczynniki są zerowe.
+Zatem odpowiadający wielomian to
+$(i/2)(e^{ix}-e^{-ix})=-\sin x$.
+
+Dla $0<r<1$ analogicznie otrzymujemy
+$T*T_{P_r}=T_{P_r'}$. Różniczkując wzór wymierny,
+dostajemy
+\[
+ P_r'(x)=
+ -\frac{2r(1-r^2)\sin x}{(1-2r\cos x+r^2)^2}.
+\]
+Dla dowolnej funkcji testowej $\varphi$ całkowanie
+przez części (wyraz brzegowy znika przez okresowość)
+daje
+\[
+ \langle T_{P_r'},\varphi\rangle
+ =-\int_{\mathbb T}P_r(x)\varphi'(x)\,\mathrm dm(x).
+\]
+Jądro $P_r$ jest parzyste, więc ostatnia całka
+bez znaku minus jest równa $(P_r*\varphi')(0)$.
+Ponieważ $\varphi'$ jest ciągła, wynika stąd
+\[
+ \lim_{r\uparrow1}\langle T_{P_r'},\varphi\rangle
+ =-\varphi'(0)=\langle T,\varphi\rangle.
+\]
+Uzyskaliśmy zbieżność słabą dystrybucyjną bezpośrednio;
+zbieżność silna wynika z
+Twierdzenia~\ref{thm:dt-periodic-distribution-regularization}.
+\end{przyklad}
 
 \subsection{Granice klasycznej teorii zbieżności punktowej}
 
