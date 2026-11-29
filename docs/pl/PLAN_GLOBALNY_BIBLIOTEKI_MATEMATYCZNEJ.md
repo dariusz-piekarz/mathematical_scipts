@@ -614,3 +614,7 @@ Indeks JSON zawiera wszystkie aktywne pliki z blobami w migawce i ścieżki rapo
 ## 9. Dokumenty lokalne i techniczne
 
 Niniejszy plan ma pierwszeństwo przy sprzecznościach zakresu, plany lokalne pozostają szczegółowymi listami roboczymi. [AM I](plan_analizy_matematycznej_i.md), [AM II](plan_analizy_matematycznej_ii.md), [AA](plan_algebry_abstrakcyjnej_aa43_plus.md), [LA](plan_algebry_liniowej.md), [ALG](plan_geometrii_algebraicznej.md), [TO](plan_topologii_ogolnej.md), [DT](plan_uzupelnien_teorii_dystrybucji_fourier.md), [LTM/MOD](plan_rozdzielenia_logiki_i_teorii_modeli.md), [NL](plan_logiki_niestandardowej.md), [MM](plan_metamatematyki_i_teorii_obliczalnosci.md), [graf odsyłaczy](plan_globalnego_grafu_odsylaczy.md), [Atlas](../../application/docs/ATLAS_DEVELOPMENT_ROADMAP.md), [Lean](../../application/docs/LEAN_FORMALIZATION_PLAN.md).
+
+
+### AM I — rozpoczęcie uzupełnienia całki Lebesgue’a (29.11.2026)
+Dodano zakres AM1-44: miara na prostej, mierzalność, konstrukcja całki, twierdzenia graniczne, porównanie Riemann/Lebesgue i absolutna ciągłość. Stabilne ID 44 umieszczono po AM1-29 w książce i katalogu. ME zachowuje ogólną konstrukcję miary; AM2-26 pozostaje wersją wielowymiarową. Pozostałe rozszerzenia (zamiana zmiennych, całki parametryczne, całkowanie przez części, L1, pełna kontrola BV/AC) oraz CI, wizualny PDF i niezależny audyt pozostają otwarte. Nie usunięto AM1-36–43.
