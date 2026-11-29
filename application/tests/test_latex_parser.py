@@ -399,6 +399,30 @@ class ParserTests(unittest.TestCase):
         ):
             self.assertIn(target, targets)
 
+    def test_operator_theory_twentieth_chapter_references(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/20-podnoszenie-komutantu-i-modele-funkcyjne.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-20")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        targets = {r.target for r in doc.references}
+        for target in (
+            "thm:op03-positive-root",
+            "thm:op18-isometric",
+            "thm:op18-uniqueness",
+            "prop:op16-defect",
+            "lem:op20-one-step",
+            "thm:op20-pure-model",
+            "prop:op18-adjoint",
+            "cor:op17-pure",
+            "lem:op17-wandering",
+            "thm:op17-wold",
+            "cor:op17-projections",
+            "thm:op16-defect-intertwining",
+            "thm:op20-characteristic",
+        ):
+            self.assertIn(target, targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))
