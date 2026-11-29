@@ -441,6 +441,25 @@ class ParserTests(unittest.TestCase):
         ):
             self.assertIn(target, targets)
 
+    def test_operator_theory_twenty_second_chapter_references(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/22-twierdzenie-ando-i-dylatacje-par.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-22")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        targets = {r.target for r in doc.references}
+        for target in (
+            "thm:op18-sz-nagy",
+            "prop:op16-defect",
+            "lem:op22-multipliers",
+            "lem:op22-defect-unitary",
+            "thm:op22-isometric-ando",
+            "lem:op22-unitary-extension",
+            "thm:op22-ando",
+            "thm:op13-commutative-cstar",
+        ):
+            self.assertIn(target, targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))
