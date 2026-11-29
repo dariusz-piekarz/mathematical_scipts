@@ -165,3 +165,5 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP11, stabilizacja 01: doprecyzowano dowody izolowania widma, stabilizacji jąder, rozkładu, rzutu i rzędu bieguna rezolwenty, przykład diagonalny. Kandydat nieaktywny, 0 czystych stabilizacji. Raport `audits/operator_theory/OP11-audyt-stabilizacyjny-01-2026-11-29.md`.
 - OP09/10: późniejszy CI Atlasu 46271060649 PASS przy zgodnych blobach i obecności obu regresji parsera; kontrola wizualna PDF nadal otwarta.
+
+- OP11, stabilizacja 02: aktywne źródło `chapters/pl/operator_theory/11-teoria-riesza-schaudera-i-widmo-operatorow-zwartych.tex`, master, katalog i regresja parsera; dodatkowe uściślenia dowodów. CI/PDF niezweryfikowane, 0 czystych stabilizacji. Raport `audits/operator_theory/OP11-audyt-stabilizacyjny-02-2026-11-29.md`.

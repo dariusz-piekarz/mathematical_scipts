@@ -195,6 +195,32 @@ class ParserTests(unittest.TestCase):
         ):
             self.assertIn(target, targets)
 
+    def test_operator_theory_eleventh_chapter_references(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/11-teoria-riesza-schaudera-i-widmo-operatorow-zwartych.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-11")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        targets = {r.target for r in doc.references}
+        for target in (
+            "cor:op05-fredholm-banach",
+            "lem:op04-riesz",
+            "def:op09-spectrum",
+            "def:op10-spectral-types",
+            "thm:op04-ideal-compact",
+            "thm:op04-identity-compact",
+            "thm:op09-spectrum-nonempty",
+            "thm:op11-generalized-eigenspace",
+            "lem:op09-neumann",
+            "thm:op10-essential-quotient",
+            "prop:op04-finite-rank",
+            "thm:op11-riesz-schauder",
+            "ex:op04-volterra",
+            "ex:op09-volterra-radius",
+            "cor:op11-compact-essential",
+        ):
+            self.assertIn(target, targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))
