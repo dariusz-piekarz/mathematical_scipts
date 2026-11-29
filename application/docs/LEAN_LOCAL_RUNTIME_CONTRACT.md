@@ -77,3 +77,6 @@ lean_local_version_transport: pierwszy fragment warstwy przewodowej na świeżym
 
 
 Faza B: audyt własny wykrył restart budżetu przy przejściu od nadzorcy do HTTP. Opcjonalny skończony outer_deadline może tylko skrócić termin profilu; błędny lub upłynięty termin blokuje wysłanie żądania, a przekroczenie terminu sprawdzamy także po zamknięciu gniazda. Dodano trzy metody regresji (łącznie 10): błędny/upłynięty termin, skrócenie i zakaz wydłużenia budżetu oraz dokładne granice nagłówka i ciała. Zaufany nadzorca nadal odpowiada za własność i tryb gniazda, w tym brak blokującego zamykania; nie jest to twarde przerwanie operacji systemowych ani dowód izolacji. Wyniki CI kandydata A niedostępne w odczycie workflow dla commitu (tylko pominięte AM1/AM2); nie zaliczono testów. Kandydat B wymaga CI i 2+1.
+
+
+Odbiór fazy B: fast #46295138211 PASS (10/10 metod transportu Linux/Windows), pełne CI #46295376963 PASS na kandydacie 6b4d4d1b06a8f6298f8b424b86e7cece812b0b3a z niezmienionym transportem i testami runtime; 1271 testów (11 sklasyfikowanych pominięć), 0 unreviewed. Zlecono 2+1 na tym SHA, niezależna recenzja pending. Nie uruchomiono Ollama ani modelu.

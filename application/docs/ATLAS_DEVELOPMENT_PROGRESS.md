@@ -2130,3 +2130,10 @@ Odczytany `atlas_validation_status.json`: `candidate_sha=02190e107a6305bc7b73334
 
 - Kandydat A c3b1c10eec19739f8ce68bf4c089cfb232e5b73d: API workflow dla SHA zwróciło tylko skipped AM1/AM2, brak potwierdzonego fast/app PASS. Nie zaliczono testów.
 - Sceptyczna kontrola: dodano outer_deadline, skończony, może wyłącznie skrócić profil; walidacja przed wysłaniem, kontrola po zamknięciu. Trzy regresje (10 metod transportu): niepoprawne i upłynięte terminy bez żądania, skracanie i zakaz wydłużania, dokładne granice 4096/1024 B. Nie dowodzi izolacji, procesu ani twardego limitu operacji OS. Stan testing, 0/3, review pending, certificate=false. Bez zmian main, workflow i harmonogramu; bez wywołania Ollama/modelu.
+
+
+### 2026-11-29 — L1.5.8b, faza B: odbiór transportu i przypięta stabilizacja
+
+- Fast [#46295138211](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46295138211) PASS na e3b2e87e1aa8d8ce7811826ecdb04e8d5420a81b: 10/10 metod RuntimeVersionTransportTests na Linux i Windows; Linux 334 testy/7 skip, Windows 219/19 skip. Standalone app #46295138173 cancelled, nie zaliczono.
+- Pełne CI [#46295376963](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46295376963) PASS na 6b4d4d1b06a8f6298f8b424b86e7cece812b0b3a: 1271 testów (11 sklasyfikowanych pominięć), 0 unreviewed, 668 rozdziałów, 24 dziedziny, 1080/1080 odsyłaczy kwalifikowanych, JS errors=[]. Porównanie SHA nie wykazało zmian modułów transportu/runtime ani ich testów. Wszystkie 10 metod transportu PASS także w pełnym CI.
+- Zlecono przypięte 2+1 na 6b4d4d1, licznik 0/3 do potwierdzenia, review pending, certificate=false. Bez zmian kodu produkcyjnego, main, workflow ani harmonogramu. Następny etap dopiero po stabilizacji: nadzorca połączenia i tożsamości procesu. Bez uruchomienia Ollama/modelu.
