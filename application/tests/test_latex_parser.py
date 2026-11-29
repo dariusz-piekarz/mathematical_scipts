@@ -423,6 +423,24 @@ class ParserTests(unittest.TestCase):
         ):
             self.assertIn(target, targets)
 
+    def test_operator_theory_twenty_first_chapter_references(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/21-rachunek-h-infinity-i-interpolacja-nevanlinny-picka.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-21")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        targets = {r.target for r in doc.references}
+        for target in (
+            "thm:op19-von-neumann",
+            "lem:op21-hardy-multiplier",
+            "thm:op20-general-model",
+            "lem:op21-bilateral-multiplier",
+            "thm:op20-lifting",
+            "prop:op21-shift-commutant",
+            "thm:op21-pick",
+        ):
+            self.assertIn(target, targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))

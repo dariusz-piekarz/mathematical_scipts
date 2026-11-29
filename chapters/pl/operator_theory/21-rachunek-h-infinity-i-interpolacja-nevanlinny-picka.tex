@@ -1,0 +1,475 @@
+% OP21 — aktywna wersja robocza; rachunek H-infinity i interpolacja.
+\chapter[Rachunek $H^\infty$ i interpolacja]{Rachunek funkcyjny $H^\infty$ i interpolacja Nevanlinny--Picka}
+\label{ch:op21}
+
+Pracujemy nad ciałem liczb zespolonych. Iloczyny skalarne
+są liniowe w pierwszym argumencie. Symbol $\mathbb D$
+oznacza otwarty dysk jednostkowy, a $\mathbb T$ jego brzeg.
+Korzystamy z nierówności von Neumanna (OP19) oraz
+podnoszenia komutantu i modelu funkcyjnego (OP20).
+
+\section{Algebry funkcji holomorficznych}
+
+\begin{definicja}[Algebra dyskowa i algebra funkcji ograniczonych]
+\label{def:op21-function-algebras}
+Przez $A(\mathbb D)$ oznaczamy algebrę funkcji ciągłych
+na $\overline{\mathbb D}$ i holomorficznych na $\mathbb D$,
+a przez $H^\infty(\mathbb D)$ algebrę ograniczonych funkcji
+holomorficznych na $\mathbb D$.
+W obu przypadkach używamy normy
+$\|f\|_\infty=\sup_{z\in\mathbb D}|f(z)|$.
+\end{definicja}
+
+Obie przestrzenie są algebrami Banacha z jedynką.
+Rzeczywiście, norma iloczynu jest co najwyżej iloczynem norm.
+Ciąg Cauchy'ego w normie supremum ma granicę jednostajną
+na odpowiednim zbiorze, a lokalnie jednostajna granica
+funkcji holomorficznych jest holomorficzna.
+W przypadku algebry dyskowej ciągłość na domkniętym
+dysku wynika z jednostajnej zbieżności na tym zbiorze.
+Dla funkcji $f\in A(\mathbb D)$ norma na otwartym dysku
+jest równa maksimum na domkniętym dysku przez ciągłość.
+
+\begin{twierdzenie}[Rachunek algebry dyskowej]
+\label{thm:op21-disk-algebra}
+Jeżeli $T$ jest kontrakcją na niezerowej przestrzeni Hilberta $H$,
+to istnieje dokładnie jeden kontrakcyjny homomorfizm
+$\Phi_T:A(\mathbb D)\to\mathcal L(H,H)$ z jedynką,
+spełniający $\Phi_T(z\mapsto z)=T$.
+\end{twierdzenie}
+\begin{proof}
+Najpierw wykażemy gęstość wielomianów.
+Dla $0<r<1$ i $f\in A(\mathbb D)$ niech $f_r(z)=f(rz)$.
+Jednostajna ciągłość $f$ na dysku domkniętym daje
+$\|f_r-f\|_\infty\to0$, ponieważ $|rz-z|\le1-r$.
+Funkcja $f_r$ jest holomorficzna na dysku o promieniu $1/r$,
+więc jej szereg Taylora zbiega jednostajnie na dysku
+domkniętym, na mocy oszacowań Cauchy'ego na okręgu
+o promieniu pomiędzy $1$ a $1/r$.
+Dla dowolnego $\varepsilon>0$ wybieramy najpierw $r$ tak,
+aby $\|f_r-f\|_\infty<\varepsilon/2$, a następnie wielomian
+Taylora $p$ tak, aby $\|f_r-p\|_\infty<\varepsilon/2$.
+Wtedy $\|f-p\|_\infty<\varepsilon$.
+
+Dla ciągu wielomianów $p_n\to f$ jednostajnie,
+nierówność von Neumanna \ref{thm:op19-von-neumann} daje
+$\|p_n(T)-p_m(T)\|\le\|p_n-p_m\|_\infty$.
+Zupełność przestrzeni operatorów pozwala określić
+$\Phi_T(f)=\lim_n p_n(T)$ w normie operatorowej.
+Jeśli $q_n\to f$ jest innym ciągiem, to
+$\|p_n(T)-q_n(T)\|\le\|p_n-q_n\|_\infty\to0$.
+Definicja nie zależy od przybliżenia.
+Liniowość i zachowanie jedynki wynikają z własności
+rachunku wielomianowego i przejścia do granicy.
+Jeżeli $p_n\to f$ i $q_n\to g$, to
+$p_nq_n\to fg$ jednostajnie: ciąg $(p_n)$ jest ograniczony
+i $\|p_nq_n-fg\|\le\|p_n\|\|q_n-g\|+\|p_n-f\|\|g\|$
+w normie supremum.
+Ciągłość mnożenia operatorów w normie daje
+$\Phi_T(fg)=\Phi_T(f)\Phi_T(g)$.
+Przejście do granicy w $\|p_n(T)\|\le\|p_n\|_\infty$
+daje kontrakcyjność. Jednoznaczność wynika z gęstości
+wielomianów i z tego, że wartość homomorfizmu na nich
+jest wyznaczona przez $T$ i jedynkę.
+\end{proof}
+
+Piszemy $f(T)=\Phi_T(f)$. Dla każdej funkcji wymiernej
+bez biegunów w dysku domkniętym rachunek ten jest zgodny
+z OP19: jeśli $f=p/q$, to z zachowania iloczynu wynika
+$q(T)\Phi_T(f)=p(T)$, a $q(T)$ jest odwracalny.
+
+\section{Rachunek na przesunięciu}
+
+Dla przestrzeni Hilberta $F$ używamy przestrzeni
+$H^2(F)$ z OP20, której normę wyznacza suma kwadratów
+norm współczynników. Niech $S_F$ będzie mnożeniem przez $z$.
+
+\begin{lemat}[Mnożenie przez funkcję z $H^\infty$]
+\label{lem:op21-hardy-multiplier}
+Dla $f\in H^\infty(\mathbb D)$ mnożenie przez $f$
+definiuje operator $M_f$ na $H^2(F)$ i
+$\|M_f\|\le\|f\|_\infty$. Jeżeli $F\ne\{0\}$, zachodzi
+równość norm. Ponadto $M_{f_r}\to M_f$ silnie dla $r\uparrow1$.
+\end{lemat}
+\begin{proof}
+Niech $f(z)=\sum_{n\ge0}a_nz^n$, $c=\|f\|_\infty$.
+Dla $0<r<1$ i wielomianu $g$ o współczynnikach w $F$
+funkcja $f_r g$ ma szereg jednostajnie zbieżny
+na okręgu jednostkowym. Dla dowolnego wielomianu
+$u(z)=\sum_{j=0}^N u_jz^j$ z ortogonalności
+funkcji $\mathrm e^{ijt}$ otrzymujemy
+\[
+ \frac1{2\pi}\int_0^{2\pi}
+ \|u(\mathrm e^{it})\|^2\,\mathrm dt
+ =\sum_{j=0}^N\|u_j\|^2.
+\]
+Dla szeregu jednostajnie zbieżnego przechodzimy
+do granicy: normy kwadratowe sum częściowych zbiegają
+jednostajnie do normy kwadratowej funkcji, a sumy
+kwadratów współczynników są niemalejące.
+Stosując tę równość do $f_rg$ i $g$, dostajemy
+$\|f_rg\|_{H^2(F)}\le c\|g\|_{H^2(F)}$.
+Dla ustalonego $N$ pierwsze $N+1$ współczynników
+$f_rg$ zbiegają do odpowiednich współczynników $fg$,
+gdy $r\uparrow1$. Zatem suma ich kwadratów norm
+jest ograniczona przez $c^2\|g\|^2$, niezależnie od $N$.
+Biorąc supremum po $N$, otrzymujemy
+$fg\in H^2(F)$ i $\|fg\|\le c\|g\|$.
+Wielomiany są gęste przez obcinanie współczynników,
+więc operator mnożenia przedłuża się do ograniczonego
+operatora $M_f$ o normie co najwyżej $c$.
+Istotnie, obrazy wielomianowych przybliżeń wektora
+tworzą ciąg Cauchy'ego na mocy oszacowania z normą $c$;
+to samo oszacowanie zastosowane do różnic dwóch ciągów
+gwarantuje niezależność granicy od przybliżenia.
+Ograniczoność ewaluacji w punkcie (OP20) gwarantuje,
+że przedłużony operator nadal działa przez mnożenie punktowe.
+
+Dla $w\in\mathbb D$ i $v\in F$ określmy
+$k_wv(z)=(1-\overline w z)^{-1}v$.
+Jego współczynniki to $\overline w^{\,n}v$, a suma
+kwadratów ich norm wynosi $\|v\|^2/(1-|w|^2)$.
+Z definicji iloczynu skalarnego
+$\langle g,k_wv\rangle=\langle g(w),v\rangle$.
+Wobec tego
+$\langle M_fg,k_wv\rangle
+=f(w)\langle g,k_wv\rangle
+=\langle g,\overline{f(w)}k_wv\rangle$,
+czyli $M_f^*k_wv=\overline{f(w)}k_wv$.
+Dla $v\ne0$ daje to $\|M_f\|\ge|f(w)|$,
+a supremum po $w$ daje równość norm.
+
+Dla $F=\mathbb C$ i $g=1$ udowodnione oszacowanie daje
+$\sum_n|a_n|^2\le c^2$.
+W konsekwencji
+$\sum_n|a_n|^2|r^n-1|^2\to0$: dla ustalonego odcięcia
+skończona suma dąży do zera, a ogon jest ograniczony
+przez $\sum_{n>N}|a_n|^2$, niezależnie od $r$.
+Dla $g=z^jv$ norma $(M_{f_r}-M_f)g$ jest zatem
+równa $\|v\|(\sum_n|a_n|^2|r^n-1|^2)^{1/2}$ i dąży do zera.
+Liniowość daje zbieżność na wielomianach,
+a oszacowanie $\|M_{f_r}-M_f\|\le2c$ rozszerza ją
+na wszystkie $g$ przez gęstość.
+\end{proof}
+
+\begin{lemat}[Mnożnik na przestrzeni dwustronnej]
+\label{lem:op21-bilateral-multiplier}
+Dla $f\in H^\infty(\mathbb D)$ istnieje dokładnie jeden
+operator $L_f$ na $\ell^2(\mathbb Z;F)$ komutujący
+z przesunięciem dwustronnym $B_F$, którego ograniczenie
+do podprzestrzeni $H^2(F)$ jest równe $M_f$.
+Zachodzi $\|L_f\|\le\|f\|_\infty$ oraz
+$L_{f_r}\to L_f$ silnie dla $r\uparrow1$.
+Przyporządkowanie $f\mapsto L_f$ jest homomorfizmem z jedynką.
+\end{lemat}
+\begin{proof}
+Na ciągu $p$ o skończonym nośniku wybieramy $k\ge0$
+tak, aby $B_F^kp\in H^2(F)$, i określamy
+$L_fp=B_F^{-k}M_fB_F^kp$.
+Jeżeli $k$ zastąpimy większą liczbą, wartość pozostaje
+ta sama, ponieważ $M_f$ komutuje z przesunięciem
+jednostronnym. Dwa dopuszczalne wybory porównujemy
+z ich maksimum. Liniowość wynika z wyboru wspólnego
+$k$ dla dwóch argumentów.
+Mamy $\|L_fp\|\le\|f\|_\infty\|p\|$,
+więc przez gęstość otrzymujemy ograniczony operator
+na całej przestrzeni.
+Na ciągach o skończonym nośniku bezpośrednio
+$L_fB_F=B_FL_f$, stosując wspólne przesunięcie.
+Przez ciągłość równość zachodzi wszędzie.
+Dla jednostronnych ciągów o skończonym nośniku
+można wybrać $k=0$, a gęstość daje ograniczenie $M_f$.
+Każdy operator o żądanych własnościach musi
+spełniać powyższy wzór na ciągach o skończonym nośniku,
+co daje jednoznaczność.
+
+Dla takiego $p$ i ustalonego $k$ mamy
+\[
+ \|(L_{f_r}-L_f)p\|
+ =\|(M_{f_r}-M_f)B_F^kp\|\longrightarrow0
+\]
+na mocy lematu \ref{lem:op21-hardy-multiplier}.
+Ograniczenie norm różnic przez $2\|f\|_\infty$
+i gęstość dają silną zbieżność na całej przestrzeni.
+Suma i iloczyn dwóch operatorów $L_f,L_g$ komutują
+z $B_F$ i na $H^2(F)$ ograniczają się do $M_{f+g}$
+oraz $M_{fg}$. Jednoznaczność daje
+$L_{f+g}=L_f+L_g$ i $L_{fg}=L_fL_g$.
+Tak samo otrzymujemy zgodność ze skalowaniem i $L_1=I$.
+\end{proof}
+
+\section{Rachunek $H^\infty$ dla kontrakcji}
+
+\begin{twierdzenie}[Silny rachunek radialny]
+\label{thm:op21-hinf-calculus}
+Niech $T$ będzie kontrakcją całkowicie nieunitarną
+na niezerowej przestrzeni Hilberta.
+Dla każdego $f\in H^\infty(\mathbb D)$ istnieje
+silna granica
+\[
+ f(T)=\lim_{r\uparrow1} f_r(T),\qquad f_r(z)=f(rz),
+\]
+gdzie po prawej używamy rachunku algebry dyskowej.
+Mapa $f\mapsto f(T)$ jest kontrakcyjnym homomorfizmem
+z jedynką, zgodnym z rachunkiem algebry dyskowej.
+\end{twierdzenie}
+\begin{proof}
+Na mocy twierdzenia \ref{thm:op20-general-model}
+możemy utożsamić $H$ z podprzestrzenią modelową
+$\mathcal H_\Theta\subseteq H^2(F)\oplus R_\Delta$,
+a $T$ z kompresją izometrii
+$A=S_F\oplus B_E|_{R_\Delta}$.
+W dowodzie tego twierdzenia $A$ otrzymano przez
+unitarną równoważność minimalnej dylatacji izometrycznej
+$T$. Stąd $p(T)=P_Hp(A)|_H$ dla wielomianów
+i $H^\perp$ jest niezmiennicza względem $A$,
+bo w modelu dylatacji z OP18 dopełnienie $H$ jest
+niezmiennicze względem przesunięcia.
+
+Podprzestrzeń $R_\Delta$ redukuje $B_E$.
+Każdy $L_f$ z lematu \ref{lem:op21-bilateral-multiplier}
+zachowuje $R_\Delta$: dla $f_r$ szeregi potęgowe
+zbiegają w normie operatorowej do $L_{f_r}$,
+gdyż $f_r$ ma jednostajnie zbieżny szereg Taylora
+na dysku domkniętym i z oszacowania normy $L_g$ wynika
+zbieżność normowa odpowiednich wielomianów w $B_E$.
+Wielomiany te zachowują $R_\Delta$, a więc
+$L_{f_r}$ również. Silna zbieżność $L_{f_r}\to L_f$
+i domkniętość $R_\Delta$ dają żądaną niezmienniczość.
+Określmy $C_f=M_f\oplus L_f|_{R_\Delta}$.
+Z lematów \ref{lem:op21-hardy-multiplier}
+i \ref{lem:op21-bilateral-multiplier} wynika
+$\|C_f\|\le\|f\|_\infty$ oraz $C_{f_r}\to C_f$ silnie.
+Rachunek $f\mapsto C_f$ jest homomorfizmem z jedynką:
+mnożenie funkcji jest zgodne z mnożeniem operatorów
+na każdym składniku, a $R_\Delta$ jest niezmiennicza.
+
+Dla wielomianu $p$ mamy $C_p=p(A)$.
+Dla $f_r$ z gęstości wielomianów w algebrze dyskowej
+i oszacowania $\|C_g\|\le\|g\|_\infty$ otrzymujemy
+$C_{f_r}=f_r(A)$. Kompresja jest ciągła w normie
+operatorowej, zatem $f_r(T)=P_H C_{f_r}|_H$,
+a przejście do silnej granicy daje
+$f(T)=P_H C_f|_H$ i $\|f(T)\|\le\|f\|_\infty$.
+Podprzestrzeń $H^\perp$ jest niezmiennicza względem
+$C_f$: najpierw dla wielomianów w $A$, potem dla
+$f_r$ przez zbieżność normową, wreszcie dla $f$
+przez silną zbieżność. W konsekwencji
+$P_HC_f=P_HC_fP_H$, gdy rozpatrujemy rzut jako operator
+na całej przestrzeni modelu.
+Dla $f,g\in H^\infty$ otrzymujemy
+\[
+\begin{aligned}
+ (fg)(T)&=P_HC_fC_g|_H\\
+ &=P_HC_fP_HC_g|_H=f(T)g(T).
+\end{aligned}
+\]
+Liniowość i zachowanie jedynki wynikają z odpowiednich
+własności $C_f$. Dla $f\in A(\mathbb D)$ mamy
+$\|f_r-f\|_\infty\to0$, więc granica silna zgadza się
+z granicą normową rachunku algebry dyskowej.
+\end{proof}
+
+\begin{uwaga}[Ograniczenie hipotez]
+\label{rem:op21-boundary}
+Nie twierdzimy, że rachunek radialny istnieje dla
+dowolnej kontrakcji. Na przykład dla $T=I$ funkcja
+$f(z)=\exp(i\log(1-z))$, gdzie używamy holomorficznej
+gałęzi logarytmu w prawej półpłaszczyźnie, jest ograniczona:
+$|\arg(1-z)|<\pi/2$ i $|f(z)|=\exp(-\arg(1-z))$.
+Jednak dla $r\uparrow1$ liczba $f(r)=\exp(i\log(1-r))$
+nie ma granicy. Dla $r_n=1-\exp(-2\pi n)$ wynosi $1$,
+a dla $s_n=1-\exp(-(2n+1)\pi)$ wynosi $-1$.
+Wobec tego $f_r(I)=f(r)I$ nie ma granicy silnej
+na niezerowej przestrzeni.
+\end{uwaga}
+
+\section{Komutant przesunięcia i jądro Hardy'ego}
+
+\begin{stwierdzenie}[Komutant przesunięcia skalarnego]
+\label{prop:op21-shift-commutant}
+Każdy operator ograniczony $Y$ na $H^2(\mathbb C)$
+komutujący z $S=S_{\mathbb C}$ jest mnożnikiem $M_f$
+dla pewnej funkcji $f\in H^\infty(\mathbb D)$
+oraz $\|Y\|=\|f\|_\infty$.
+\end{stwierdzenie}
+\begin{proof}
+Niech $f=Y1\in H^2(\mathbb C)$. Dla $n\ge0$
+z przeplatania mamy $Yz^n=YS^n1=S^nY1=z^nf$.
+Zatem dla wielomianu $p$ mamy $Yp=fp$.
+Dla dowolnego $g$ obcięcia wielomianowe $p_n$
+zbiegają do $g$ w normie przestrzeni Hardy'ego.
+Z ciągłości $Y$ oraz ograniczoności ewaluacji
+$(Yg)(w)=\lim_n f(w)p_n(w)=f(w)g(w)$.
+Dla $k_w(z)=(1-\overline w z)^{-1}$ i dowolnego $g$
+mamy $\langle Yg,k_w\rangle=f(w)g(w)$,
+co daje $Y^*k_w=\overline{f(w)}k_w$.
+Ponieważ $k_w\ne0$, otrzymujemy $|f(w)|\le\|Y\|$.
+Stąd $f\in H^\infty$, a lemat
+\ref{lem:op21-hardy-multiplier} daje równość norm.
+\end{proof}
+
+\section{Interpolacja Nevanlinny--Picka}
+
+\begin{twierdzenie}[Twierdzenie Nevanlinny--Picka]
+\label{thm:op21-pick}
+Niech $\lambda_1,\ldots,\lambda_n\in\mathbb D$
+będą parami różne, $n\ge1$, a $w_1,\ldots,w_n\in\mathbb C$.
+Istnieje $f\in H^\infty(\mathbb D)$ z $\|f\|_\infty\le1$
+i $f(\lambda_i)=w_i$ dla wszystkich $i$ wtedy i tylko wtedy,
+gdy macierz Picka
+\[
+ P=\left[\frac{1-w_i\overline{w_j}}
+ {1-\lambda_i\overline{\lambda_j}}\right]_{i,j=1}^n
+\]
+jest dodatnio półokreślona.
+\end{twierdzenie}
+\begin{proof}
+Niech $k_i=k_{\lambda_i}$ i
+$M=\operatorname{span}\{k_1,\ldots,k_n\}\subseteq H^2(\mathbb C)$.
+Wektory $k_i$ są liniowo niezależne. Istotnie,
+jeżeli $\sum_i c_i k_i=0$, to dla dowolnego wielomianu
+$p$ mamy
+$0=\langle p,\sum_i c_i k_i\rangle
+=\sum_i\overline{c_i}p(\lambda_i)$.
+Dla każdego $j$ wielomian Lagrange'a
+$p_j(z)=\prod_{i\ne j}(z-\lambda_i)/(\lambda_j-\lambda_i)$
+spełnia $p_j(\lambda_i)=\delta_{ij}$, więc $c_j=0$.
+Podprzestrzeń $M$ jest skończenie wymiarowa i domknięta.
+
+Jeśli $f$ rozwiązuje problem, to z lematu
+\ref{lem:op21-hardy-multiplier} mamy $\|M_f\|\le1$
+i $M_f^*k_i=\overline{w_i}k_i$.
+Dla $h=\sum_i c_i k_i$ otrzymujemy
+\[
+\begin{aligned}
+ \|h\|^2-\|M_f^*h\|^2
+ &=\sum_{i,j=1}^n
+ c_i\overline{c_j}(1-\overline{w_i}w_j)
+ \langle k_i,k_j\rangle\\
+ &=\sum_{i,j=1}^n
+ c_i\overline{c_j}
+ \frac{1-\overline{w_i}w_j}
+ {1-\overline{\lambda_i}\lambda_j}
+ =c^*Pc\ge0.
+\end{aligned}
+\]
+W ostatnim kroku zamieniliśmy indeksy $i,j$.
+Otrzymujemy dodatnią półokreśloność macierzy.
+
+Odwrotnie, załóżmy $P\ge0$. Na bazie $(k_i)$
+definiujemy liniowy operator $R$ na $M$ przez
+$Rk_i=\overline{w_i}k_i$.
+Powyższe obliczenie, z $R$ zamiast $M_f^*$,
+daje $\|h\|^2-\|Rh\|^2=c^*Pc\ge0$,
+więc $R$ jest kontrakcją.
+Ponieważ $S^*k_i=\overline{\lambda_i}k_i$,
+przestrzeń $M$ jest niezmiennicza względem $S^*$,
+a $R$ komutuje z $S^*|_M$ na bazie, czyli na całej $M$.
+Niech $T=P_MS|_M$ oraz $X=R^*$.
+Wówczas $T^*=S^*|_M$, więc po wzięciu sprzężenia
+otrzymujemy $XT=TX$.
+Ponadto $P_MS=TP_M$, gdyż $M^\perp$ jest niezmiennicza
+względem $S$. Indukcja daje $P_MS^k=T^kP_M$
+i $S$ jest dylatacją izometryczną $T$.
+
+Ta dylatacja jest minimalna. Wystarczy ustalony
+$i$; ponieważ
+$(1-\overline{\lambda_i}z)k_i(z)=1$,
+wektor $1=k_i-\overline{\lambda_i}Sk_i$ należy
+do liniowej otoczki potęg $S$ działających na $M$.
+Otoczka jest niezmiennicza względem $S$, więc
+zawiera wszystkie $z^j$, a ich otoczka jest gęsta.
+Twierdzenie o podnoszeniu komutantu
+\ref{thm:op20-lifting} daje operator $Y$ na $H^2$
+komutujący z $S$, spełniający $P_MY=XP_M$
+i $\|Y\|=\|X\|\le1$.
+Ze stwierdzenia \ref{prop:op21-shift-commutant}
+mamy $Y=M_f$ z $f\in H^\infty$ oraz $\|f\|_\infty\le1$.
+Po wzięciu sprzężeń w warunku kompresji dostajemy
+$Y^*|_M=X^*=R$.
+Zatem dla każdego $i$
+$\overline{f(\lambda_i)}k_i=Y^*k_i
+=Rk_i=\overline{w_i}k_i$.
+Ponieważ $k_i\ne0$, mamy $f(\lambda_i)=w_i$.
+\end{proof}
+
+\begin{przyklad}[Dwa węzły]
+\label{ex:op21-two-points}
+Dla dwóch różnych węzłów $\lambda_1,\lambda_2$
+i wartości $w_1,w_2\in\mathbb D$ macierz Picka
+ma dodatnie elementy diagonalne.
+Macierz hermitowska $\begin{pmatrix}a&b\\\overline b&d\end{pmatrix}$
+z $a>0$ jest dodatnio półokreślona dokładnie wtedy,
+gdy $ad-|b|^2\ge0$: jej forma kwadratowa jest sumą
+$a|x+(b/a)y|^2+(d-|b|^2/a)|y|^2$.
+Warunek interpolacji jest więc równoważny
+\[
+ \frac{(1-|w_1|^2)(1-|w_2|^2)}
+ {|1-w_1\overline{w_2}|^2}
+ \ge
+ \frac{(1-|\lambda_1|^2)(1-|\lambda_2|^2)}
+ {|1-\lambda_1\overline{\lambda_2}|^2}.
+\]
+Wykorzystując tożsamość
+$|1-u\overline v|^2-|u-v|^2=(1-|u|^2)(1-|v|^2)$,
+otrzymujemy równoważnie
+\[
+ \left|\frac{w_1-w_2}{1-\overline{w_2}w_1}\right|
+ \le
+ \left|\frac{\lambda_1-\lambda_2}
+ {1-\overline{\lambda_2}\lambda_1}\right|.
+\]
+To jest dwupunktowy warunek Schwarza--Picka.
+W przypadku $|w_i|=1$ funkcja spełniająca
+$\|f\|_\infty\le1$ musi być stała na mocy
+zasady maksimum modułu. Wówczas interpolacja
+jest możliwa dokładnie wtedy, gdy wszystkie wartości
+są równe temu samemu $w_i$.
+\end{przyklad}
+
+\begin{wniosek}[Osobliwa macierz Picka a jednoznaczność]
+\label{cor:op21-singular-pick}
+Przy założeniach twierdzenia \ref{thm:op21-pick},
+jeżeli macierz Picka jest dodatnio półokreślona i osobliwa,
+istnieje dokładnie jedna funkcja rozwiązująca problem
+interpolacyjny z normą co najwyżej $1$. Jest ona wymierna.
+\end{wniosek}
+\begin{proof}
+Istnienie wynika z twierdzenia \ref{thm:op21-pick}.
+Wybierzmy niezerowy wektor $c=(c_i)_{i=1}^n$ z jądra $P$.
+W oznaczeniach jego dowodu niech $h=\sum_i c_i k_i$,
+a $Rk_i=\overline{w_i}k_i$. Liniowa niezależność $k_i$
+daje $h\ne0$. Dla każdego rozwiązania $f$ mamy
+$M_f^*h=Rh$ oraz
+\[
+ \|h\|^2-\|M_f^*h\|^2=c^*Pc=0.
+\]
+Operator $I-M_fM_f^*$ jest dodatni, ponieważ $M_f$
+jest kontrakcją. Dla jego dodatniego pierwiastka $D$
+otrzymujemy $\|Dh\|^2=0$, a zatem $Dh=0$ i
+$(I-M_fM_f^*)h=D^2h=0$. Stąd
+$h=M_fM_f^*h=M_f Rh$.
+W szczególności $Rh\ne0$, bo w przeciwnym razie $h=0$.
+W zapisie funkcyjnym mamy $h(z)=f(z)(Rh)(z)$.
+Obie funkcje $h$ i $Rh$ są skończonymi kombinacjami
+funkcji $k_i$, a więc są wymierne i holomorficzne na dysku.
+Na niepustym otwartym zbiorze, na którym $Rh$ nie zeruje się,
+otrzymujemy
+\[
+ f(z)=\frac{\sum_i c_i/(1-\overline{\lambda_i}z)}
+ {\sum_i c_i\overline{w_i}/(1-\overline{\lambda_i}z)}.
+\]
+Prawa strona jest niezależna od rozwiązania.
+Twierdzenie o identyczności dla funkcji holomorficznych
+na spójnym dysku daje jednoznaczność na całym dysku.
+Punkty zerowe mianownika w dysku są usuwalnymi
+osobliwościami ilorazu, gdyż iloraz zgadza się poza nimi
+z holomorficznym $f$. Po skróceniu czynników otrzymujemy
+funkcję wymierną reprezentującą rozwiązanie.
+\end{proof}
+
+Wynik wiąże zagadnienie interpolacji z normą operatora
+na podprzestrzeni rozpiętej przez funkcje reprodukujące.
+W dalszych rozdziałach rozważymy układy komutujących
+operatorów i wersje wielowymiarowe tych zależności.
