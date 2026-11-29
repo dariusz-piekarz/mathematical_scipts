@@ -12,7 +12,7 @@ Zachować etykiety, aliasy, dowody i istniejące źródła. Nie dublować DT, HA
 
 #### DT-01 — Przestrzenie funkcji gładkich i przestrzeń Schwartza
 
-**AKTYWNY — rozpoczęto ponowny audyt szczegółowości według standardu DG-01; kompilacja i kontrola niezależna po poprawkach oczekują.** Dawny DT-01. [Źródło](../../chapters/pl/distribution_theory/01-przestrzenie-funkcji-gladkich-i-schwartza.tex).
+**ZWERYFIKOWANY — audyt szczegółowy i kontrolny według standardu DG-01, kompilacja samodzielna, kontrola wizualna 8 stron i integracja DT/HA zakończone.** [CI](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46308930583). Dawny DT-01. [Źródło](../../chapters/pl/distribution_theory/01-przestrzenie-funkcji-gladkich-i-schwartza.tex).
 
 Zachować istniejące wyniki; zweryfikować kompletność i szczegółowość dowodów, przykłady i odsyłacze.
 
