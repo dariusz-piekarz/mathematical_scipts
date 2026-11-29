@@ -76,3 +76,6 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 - OP01, stabilizacja 04: cross-check ukierunkowany ujawnił pełne powtórzenie dowodu zupełności z AM2-01. Zastąpiono je odsyłaczem przy zachowaniu etykiety OP, dodano odsyłacze LA21 i AF28. W AM2-07 i AF31 istnieją wspólne historyczne etykiety algebr Banacha: rozwiązać przy migracji OP09, nie zmieniać ich teraz. Licznik czystych stabilizacji wyzerowany, nowe CI wymagane. Raport `audits/operator_theory/OP01-audyt-stabilizacyjny-04-2026-11-29.md`.
 
 - OP01, stabilizacja 05: pierwsza czysta stabilizacja po deduplikacji, bez zmian źródła; CI OP 46236946342 PASS, terminologia PASS, 7-stronicowy PDF skontrolowany. CI Atlasu completed/success. Raport `audits/operator_theory/OP01-audyt-stabilizacyjny-05-2026-11-29.md`.
+
+- OP01, stabilizacja 06: druga czysta stabilizacja po deduplikacji na niezmienionym blobie. Odbiór pozostaje otwarty do niezależnego audytu i pełnego cross-checku archiwum. Raport `audits/operator_theory/OP01-audyt-stabilizacyjny-06-2026-11-29.md`.
+- OP02: pełny kandydat roboczy `sources/pl/operator_theory_candidate/02-operatory-samosprzezone-normalne-dodatnie-unitarne-i-rzuty.tex`; wykorzystano AF32, AF13, LA14, nie przeniesiono jeszcze etykiet historycznych. Dowody bez twierdzenia spektralnego. Raport `audits/operator_theory/OP02-audyt-wstepny-2026-11-29.md`.
