@@ -256,6 +256,7 @@ REPOSITORY_CATEGORIES = {
     "functional_analysis": "FA",
     "operator_theory": "OP",
     "distribution_theory": "DT",
+    "harmonic_analysis": "HA",
     "measure_theory": "ME",
     "partial_differential_equations": "PDE",
     "linear_algebra": "LA",
