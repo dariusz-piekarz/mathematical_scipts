@@ -13,6 +13,7 @@ import shutil
 import socket
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from contextlib import ExitStack
@@ -172,6 +173,97 @@ def exercise_local_http(expected_runtime_sha256, host_pid, memory_group_path=Non
         require(not worker.is_alive() and not errors, "fixture server failed: " + repr(errors))
 
 
+def build_exec_fixture(directory):
+    """Compile a tiny CI-only ELF; never download or execute Ollama."""
+    compiler = shutil.which("cc")
+    require(compiler is not None, "missing fixture C compiler")
+    source = directory / "fixture.c"
+    executable = directory / "fixture"
+    source.write_text(r'''
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+int main(int argc, char **argv) {
+    const char *host = getenv("OLLAMA_HOST");
+    const char *cloud = getenv("OLLAMA_NO_CLOUD");
+    if (argc != 2 || strcmp(argv[1], "serve") || !host ||
+        strcmp(host, "127.0.0.1:11434") || !cloud || strcmp(cloud, "1") ||
+        getenv("HTTP_PROXY") || getenv("LD_PRELOAD")) return 21;
+    puts("ATLAS_EXEC_READY");
+    fflush(stdout);
+    return getchar() == EOF ? 0 : 22;
+}
+''', encoding="ascii")
+    subprocess.run([compiler, "-O2", "-o", str(executable), str(source)],
+                   check=True, timeout=15)
+    with executable.open("rb") as stream:
+        pin = hashlib.file_digest(stream, "sha256").hexdigest()
+    (directory / "home").mkdir(mode=0o700)
+    (directory / "models").mkdir(mode=0o700)
+    return pin
+
+
+def exercise_pinned_exec(directory, pin, host_pid, memory_group):
+    """Actually replace a child image and observe the resulting ELF."""
+    from backend import lean_local_process_identity as identity
+    child_code = r"""
+import os, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from backend import lean_local_runtime_binary as binary
+from scripts.lean_native_netns_ci import fixture_profile
+directory = Path(sys.argv[2])
+exe = directory / "fixture"
+with exe.open("rb") as f, open("/proc/" + sys.argv[4] + "/ns/net", "rb") as host, \
+     open("/proc/self/ns/net", "rb") as target:
+    result = binary.exec_pinned_ollama(
+        fixture_profile(), f.fileno(), expected_runtime_sha256=sys.argv[3],
+        executable=str(exe), models=str(directory / "models"),
+        private_home=str(directory / "home"), host_netns_fd=host.fileno(),
+        runtime_netns_fd=target.fileno(), memory_group_path=Path(sys.argv[5]))
+    print(result["error"], flush=True)
+sys.exit(23)
+"""
+    command = [sys.executable, "-I", "-c", child_code,
+               str(Path(__file__).resolve().parents[1]), str(directory)]
+    args = [str(host_pid), str(memory_group)]
+    bad = subprocess.run(command + ["0" * 64] + args, cwd=directory / "home",
+                         input=b"", stdout=subprocess.PIPE, timeout=10)
+    require(bad.returncode == 23 and bad.stdout.strip() == b"runtime_binary_digest_mismatch",
+            "wrong ELF pin not rejected: " + repr(bad.stdout))
+    with subprocess.Popen(command + [pin] + args, cwd=directory / "home",
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as child:
+        try:
+            require(bool(select.select([child.stdout], [], [], 10)[0]), "ELF not ready")
+            require(child.stdout.readline(128).strip() == b"ATLAS_EXEC_READY",
+                    "descriptor exec did not reach ELF")
+            result = identity.verify_process_executable(
+                fixture_profile(), pid=child.pid, expected_runtime_sha256=pin,
+                outer_deadline=time.monotonic() + 5)
+            require(result["status"] == "process_executable_snapshot_verified",
+                    "post-exec identity failed: " + str(result["error"]))
+            with open(f"/proc/{host_pid}/ns/net", "rb") as host, \
+                 open("/proc/self/ns/net", "rb") as target:
+                observed = network.observe_network_namespace(
+                    fixture_profile(), pid=child.pid, host_netns_fd=host.fileno(),
+                    runtime_netns_fd=target.fileno())
+                require(observed["status"] == "network_namespace_snapshot_observed",
+                        "post-exec namespace mismatch")
+            memory = lean_cgroup.observe_process_memory_group(
+                child.pid, memory_group, MEMORY_MIB, cpu_equivalents=CPU_EQUIVALENTS)
+            require(memory["status"] == "memory_group_snapshot_observed",
+                    "post-exec cgroup mismatch")
+        finally:
+            child.stdin.close()
+            try:
+                child.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                child.kill()
+                child.wait(timeout=5)
+                raise
+        require(child.returncode == 0, "ELF fixture failed")
+
+
 def main():
     require(sys.argv[1:] in ([], ["--memory-group"]), "invalid fixture options")
     use_memory_group = sys.argv[1:] == ["--memory-group"]
@@ -186,7 +278,7 @@ def main():
 import os, socket, subprocess, sys
 from pathlib import Path
 sys.path.insert(0, sys.argv[2])
-from scripts.lean_native_netns_ci import exercise_local_http
+from scripts.lean_native_netns_ci import exercise_local_http, exercise_pinned_exec
 memory_group = Path(sys.argv[5]) if sys.argv[5] else None
 if memory_group is not None:
     (memory_group / "cgroup.procs").write_text(str(os.getpid()), encoding="ascii")
@@ -194,6 +286,8 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
     probe.settimeout(2)
     probe_result = probe.connect_ex(('127.0.0.1', int(sys.argv[1])))
 exercise_local_http(sys.argv[3], int(sys.argv[4]), memory_group)
+if memory_group is not None:
+    exercise_pinned_exec(Path(sys.argv[6]), sys.argv[7], int(sys.argv[4]), memory_group)
 with subprocess.Popen(
     [sys.executable, "-I", "-c", "import sys; sys.stdin.buffer.read()"],
     stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
@@ -224,6 +318,11 @@ with subprocess.Popen(
     with open("/proc/self/exe", "rb") as executable:
         expected_runtime_sha256 = hashlib.file_digest(executable, "sha256").hexdigest()
     with ExitStack() as stack:
+        fixture_dir = None
+        fixture_pin = ""
+        if use_memory_group:
+            fixture_dir = Path(stack.enter_context(tempfile.TemporaryDirectory())).resolve()
+            fixture_pin = build_exec_fixture(fixture_dir)
         group = (lean_cgroup.ProcessGroup.create(MEMORY_MIB, cpu_equivalents=CPU_EQUIVALENTS)
                  if use_memory_group else None)
         if group is not None:
@@ -245,7 +344,8 @@ with subprocess.Popen(
         # into the restricted Python processes. This is a fixed CI fixture.
         with subprocess.Popen(command + [str(port), str(Path(__file__).resolve().parents[1]),
                                              expected_runtime_sha256, str(os.getpid()),
-                                             str(group.path) if group is not None else ""],
+                                             str(group.path) if group is not None else "",
+                                             str(fixture_dir) if fixture_dir is not None else "", fixture_pin],
                               stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, stderr=None, text=False,
                               pass_fds=(listener.fileno(),)) as child:
@@ -339,6 +439,7 @@ with subprocess.Popen(
     if use_memory_group:
         print("ATLAS_NATIVE_NETNS_CGROUP_HTTP_OBSERVED: same fixture process, network and memory snapshots; offline unverified")
         print("ATLAS_NATIVE_NETNS_CPU_HTTP_OBSERVED: CPU bandwidth sampled across HTTP; offline unverified")
+        print("ATLAS_NATIVE_PINNED_ELF_EXEC_OBSERVED: synthetic ELF, wrong digest rejected, post-exec identity and controls observed")
 
 
 if __name__ == "__main__":
