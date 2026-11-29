@@ -112,3 +112,5 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP04: kontrola matematyczna bez nowych usterek; raport `audits/operator_theory/OP04-audyt-kontrolny-matematyczny-2026-11-29.md`. Odbiór globalny i migracja otwarte.
 - OP05, stabilizacja 01: rozpisano dopełnienia, anihilator, dowody alternatywy i Atkinsona, addytywność indeksu i domkniętość obrazu. Potwierdzono zewnętrzne cele. Raport `audits/operator_theory/OP05-audyt-stabilizacyjny-01-2026-11-29.md`. Kandydat nieaktywny, CI/PDF niezweryfikowane.
+
+- OP05, stabilizacja 02: aktywne źródło `chapters/pl/operator_theory/05-operatory-fredholma-indeks-i-alternatywa.tex`; doprecyzowano dopełnienia, rozkłady blokowe i odwracalność; dodano ilorazową postać twierdzenia Atkinsona. Dodano wpisy master/katalog i regresję. AF29/30 bez zmian; CI/PDF niezweryfikowane, 0 czystych stabilizacji. Raport `audits/operator_theory/OP05-audyt-stabilizacyjny-02-2026-11-29.md`.

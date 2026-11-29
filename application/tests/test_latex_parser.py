@@ -93,6 +93,23 @@ class ParserTests(unittest.TestCase):
         ):
             self.assertIn(target, targets)
 
+    def test_operator_theory_fifth_chapter_references(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/05-operatory-fredholma-indeks-i-alternatywa.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-05")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        targets = {r.target for r in doc.references}
+        for target in (
+            "thm:op04-ideal-compact", "thm:op04-schauder-adjoint",
+            "thm:op04-hilbert-approximation", "thm:op04-ideals",
+            "thm:op05-atkinson", "thm:op05-fredholm-compatibility",
+            "LA-03::thm:lin3-rzad-nullity", "LA-13::thm:lin13-kernel-image",
+            "FA-11::thm:open-mapping11", "FA-15::lem:neumann15",
+            "FA-30::thm:riesz-schauder30", "PDE-12::thm:pde12-general-fredholm",
+        ):
+            self.assertIn(target, targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))
