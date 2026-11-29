@@ -6,6 +6,7 @@ It does not open a path, invoke a program, use HTTP or authorize inference.
 """
 from __future__ import annotations
 
+import errno
 import hashlib
 import hmac
 import math
@@ -115,6 +116,36 @@ def verify_runtime_binary(raw_profile: bytes | None, fd: int, *,
             "error": "runtime_attestation_required"}
 
 
+def _exec_descriptor_error():
+    """Inspect a single-threaded Linux child immediately before exec.
+
+    listdir temporarily opens its own descriptor, which has already closed
+    when fstat runs. No other thread or signal handler may mutate descriptors.
+    This is not a general IPC or filesystem isolation guarantee.
+    """
+    names = os.listdir("/proc/self/fd")
+    if len(names) > 4096 or any(not x.isascii() or not x.isdecimal() for x in names):
+        return "runtime_exec_descriptor_inventory_invalid"
+    for name in sorted(names, key=int):
+        number = int(name)
+        try:
+            info = os.fstat(number)
+        except OSError as exc:
+            if number >= 3 and exc.errno == errno.EBADF:
+                continue
+            raise
+        if stat.S_ISSOCK(info.st_mode):
+            return "runtime_exec_socket_descriptor"
+        if number >= 3 and os.get_inheritable(number):
+            return "runtime_exec_inheritable_descriptor"
+    for number in (0, 1, 2):
+        try:
+            os.fstat(number)
+        except OSError:
+            return "runtime_exec_stdio_invalid"
+    return None
+
+
 def exec_pinned_ollama(raw_profile: bytes | None, fd: int, *,
                        expected_runtime_sha256: str, executable: str,
                        models: str, private_home: str,
@@ -205,8 +236,9 @@ def exec_pinned_ollama(raw_profile: bytes | None, fd: int, *,
         # non-stdio descriptors marked close-on-exec (including fd).
         if os.getcwd() != private_home:
             return reject("runtime_exec_cwd_mismatch")
-        if os.get_inheritable(fd):
-            return reject("runtime_exec_inheritable_descriptor")
+        descriptor_error = _exec_descriptor_error()
+        if descriptor_error:
+            return reject(descriptor_error)
         if time.monotonic() >= deadline:
             return reject("runtime_exec_timeout")
         os.execve(fd, plan["argv"], plan["env"])

@@ -137,6 +137,34 @@ class RuntimeBinaryTests(unittest.TestCase):
             os.close(write_fd)
 
 
+    @unittest.skipUnless(sys.platform == "linux", "Linux procfs only")
+    def test_exec_descriptor_inventory_rejects_inherited_pipe_and_socket(self):
+        import subprocess
+        import socket
+
+        code = ("from backend import lean_local_runtime_binary as binary;"
+                "print(binary._exec_descriptor_error())")
+        r, w = os.pipe()
+        try:
+            result = subprocess.run([sys.executable, "-c", code], pass_fds=(r,),
+                                    stdin=subprocess.DEVNULL, capture_output=True,
+                                    text=True, timeout=5, check=True)
+            self.assertEqual(result.stdout.strip(), "runtime_exec_inheritable_descriptor")
+        finally:
+            os.close(r)
+            os.close(w)
+        with socket.socket() as sock:
+            result = subprocess.run([sys.executable, "-c", code], pass_fds=(sock.fileno(),),
+                                    stdin=subprocess.DEVNULL, capture_output=True,
+                                    text=True, timeout=5, check=True)
+            self.assertEqual(result.stdout.strip(), "runtime_exec_socket_descriptor")
+            result = subprocess.run([sys.executable, "-c", code], stdin=sock,
+                                    capture_output=True, text=True, timeout=5, check=True)
+            self.assertEqual(result.stdout.strip(), "runtime_exec_socket_descriptor")
+        result = subprocess.run([sys.executable, "-c", code], stdin=subprocess.DEVNULL,
+                                capture_output=True, text=True, timeout=5, check=True)
+        self.assertEqual(result.stdout.strip(), "None")
+
     def test_exec_primitive_rejects_bad_profile_without_exec(self):
         with patch.object(binary.os, "execve") as execute:
             result = binary.exec_pinned_ollama(
