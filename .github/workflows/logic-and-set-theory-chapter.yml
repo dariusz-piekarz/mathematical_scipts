@@ -177,13 +177,19 @@ jobs:
           labels = [name for source in sources for name in re.findall(r"\\label\{([^}]+)\}", source)]
           refs = [name for source in sources for name in re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}", source)]
           assert len(labels) == len(set(labels)), "Duplicate LaTeX labels"
-          assert len(labels) == 998, f"Unexpected labels: {len(labels)}"
-          assert len(refs) == 791, f"Unexpected references: {len(refs)}"
+          assert len(labels) == 1001, f"Unexpected labels: {len(labels)}"
+          assert len(refs) == 806, f"Unexpected references: {len(refs)}"
           # MMT-16 now points to a registered chapter outside the historical 39.
           target = "chapters/pl/metamathematics/23-rownowaznosc-modeli-obliczen-i-redukcje.tex"
           assert target in meta["chapters"], target
           assert Path(target).read_text(encoding="utf-8").count(r"\label{ch:mmt-computation-reductions}") == 1
-          forward = {"ch:mmt-computation-reductions"}
+          hierarchy = "chapters/pl/metamathematics/26-hierarchia-arytmetyczna.tex"
+          assert hierarchy in meta["chapters"], hierarchy
+          hierarchy_source = Path(hierarchy).read_text(encoding="utf-8")
+          hierarchy_targets = {"ch:mmt-arithmetic-hierarchy", "def:mmt-arith-hierarchy", "thm:mmt-arith-syntax", "thm:mmt-arith-level-one", "thm:mmt-arith-union"}
+          for label in hierarchy_targets:
+              assert hierarchy_source.count("\\label{" + label + "}") == 1, label
+          forward = {"ch:mmt-computation-reductions"} | hierarchy_targets
           assert set(refs) - set(labels) == forward, "Unexpected unresolved targets in partial book"
           inventories = [
               (sources[5], {"twierdzenie": 15, "wniosek": 1, "proof": 16,
@@ -228,9 +234,9 @@ jobs:
               (sources[18], {"twierdzenie": 2, "lemat": 3, "wniosek": 3,
                              "proof": 8, "definicja": 4,
                              "przyklad": 3, "uwaga": 7}),
-              (sources[19], {"twierdzenie": 3, "lemat": 1, "wniosek": 0,
-                             "proof": 4, "definicja": 3,
-                             "przyklad": 5, "uwaga": 7}),
+              (sources[19], {"twierdzenie": 4, "lemat": 1, "wniosek": 0,
+                             "proof": 5, "definicja": 4,
+                             "przyklad": 6, "uwaga": 8}),
               (sources[20], {"twierdzenie": 2, "lemat": 5, "wniosek": 0,
                              "proof": 7, "definicja": 0,
                              "przyklad": 3, "uwaga": 4}),

@@ -23,15 +23,15 @@ class TestChapter20(unittest.TestCase):
         self.assertEqual(stack, [])
 
     def test_inventory_unchanged(self):
-        for name,count in {'twierdzenie':3,'lemat':1,'proof':4,'definicja':3,
-                           'przyklad':5,'uwaga':7}.items():
+        for name,count in {'twierdzenie':4,'lemat':1,'proof':5,'definicja':4,
+                           'przyklad':6,'uwaga':8}.items():
             self.assertEqual(SOURCE.count('\\begin{'+name+'}'),count,name)
 
     def test_labels_unique(self):
         files=list(logic_model_sources(FIXTURE))
         labels=[lab for file in files for lab in re.findall(r'\\label\{([^}]+)\}',file.read_text(encoding='utf8'))]
         self.assertEqual(len(labels),len(set(labels)))
-        self.assertEqual(len(re.findall(r'\\label\{([^}]+)\}',SOURCE)),8)
+        self.assertEqual(len(re.findall(r'\\label\{([^}]+)\}',SOURCE)),11)
 
     def test_internal_refs_resolved_against_actual_chapters(self):
         labels=set()
@@ -41,7 +41,7 @@ class TestChapter20(unittest.TestCase):
         self.assertFalse((set(refs)-labels)-FORWARD)
         for k in ('res:8:1','res:7:7','lem:incomp-proof-check'):
             self.assertIn(k,labels)
-        self.assertEqual(len(refs),14)
+        self.assertEqual(len(refs),29)
 
     def test_tarski_semantic_diagonal_contradiction(self):
         # Truth definition would require L <=> Tr, while fixed point requires L <=> not Tr.
@@ -180,9 +180,9 @@ class TestChapter20(unittest.TestCase):
             self.assertEqual(any(7==c and v for c,v in zip(codes,values)),value)
 
     def test_all_tarski_proofs_end_and_no_new_envs(self):
-        self.assertEqual(SOURCE.count(r'\begin{proof}'),4)
-        self.assertEqual(SOURCE.count(r'\end{proof}'),4)
-        self.assertEqual(SOURCE.count(r'\begin{twierdzenie}'),3)
+        self.assertEqual(SOURCE.count(r'\begin{proof}'),5)
+        self.assertEqual(SOURCE.count(r'\end{proof}'),5)
+        self.assertEqual(SOURCE.count(r'\begin{twierdzenie}'),4)
 
     def test_chapter20_labels_not_reused_elsewhere(self):
         here=set(re.findall(r'\\label\{([^}]+)\}', SOURCE))
