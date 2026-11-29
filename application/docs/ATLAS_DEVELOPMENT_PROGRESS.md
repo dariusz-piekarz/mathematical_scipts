@@ -2107,3 +2107,8 @@ Odczytany `atlas_validation_status.json`: `candidate_sha=02190e107a6305bc7b73334
 
 - #46264458081 completed/success na 47ee809746512e6a252402610ddc02186d312fb3: 18/18, 3/3 rund po 1230 testów/11 sklasyfikowanych pominięć, 0 problemów, review pending, certificate=false. Najnowsze sprawdzone CI aplikacji #46285385843, GA i cross-volume, AA, OP PASS.
 - Dodano application/backend/lean_local_runtime_version.py i application/tests/test_lean_local_runtime_version.py: ścisły, ograniczony kontrakt odpowiedzi GET /api/version bez I/O, zgodność dokładnej wersji z profilem, SHA odpowiedzi, siedem metod regresji. Wszystkie flagi uprawnień i runtime_version_verified false; odpowiedź nie jest powiązana z procesem. Rozszerzono istniejący fast CI, bez nowych workflow i harmonogramów. Stan testing, nowy kandydat 0/3 do potwierdzenia. Faktyczny odczyt wersji dopiero w izolowanym transporcie, bez uruchamiania modelu. Bez main.
+
+### 2026-11-29 — L1.5.8b, faza B: sceptyczna kontrola kontraktu wersji
+
+- Fast #46286164929 PASS na 1be3c95d8638bcb67ade2e793d71f4c0dfd9086d, 7/7 metod RuntimeVersionTests na Linux i Windows; Linux 322 testy/7 skip, Windows 207/19 skip. App #46286164912 pending przy pierwszym odczycie. HA #46285980050 FAIL: Overfull hbox, źródło HA10 poprawiane równolegle (ba0d440b007c451958c2bb9d5b864fb193f66a02); nie dublowano edycji.
+- Dodano niezależny od interpretera limit głębokości JSON, ścisły ASCII typu mediów i dwie metody regresji (łącznie 9). Pliki lean_local_runtime_version.py i test_lean_local_runtime_version.py; stan testing, 0/3 do potwierdzenia, review pending, certificate=false. Brak HTTP, modelu, nowych funkcjonalności poza poprawkami B, zmian main i harmonogramu.

@@ -14,6 +14,32 @@ from backend import lean_local_runtime as runtime
 VERSION = "0.1.0"
 VERSION_PATH = "/api/version"
 MAX_REPLY_BYTES = 1024
+MAX_JSON_DEPTH = 8
+
+
+def _bounded_nesting(raw: bytes) -> bool:
+    """Reject excessive JSON nesting before using the platform decoder."""
+    depth = 0
+    quoted = escaped = False
+    for byte in raw:
+        if quoted:
+            if escaped:
+                escaped = False
+            elif byte == 92:
+                escaped = True
+            elif byte == 34:
+                quoted = False
+        elif byte == 34:
+            quoted = True
+        elif byte in (91, 123):
+            depth += 1
+            if depth > MAX_JSON_DEPTH:
+                return False
+        elif byte in (93, 125):
+            depth -= 1
+            if depth < 0:
+                return False
+    return depth == 0 and not quoted
 
 
 def validate_version_reply(raw_profile: bytes | None, body: bytes, *,
@@ -45,7 +71,8 @@ def validate_version_reply(raw_profile: bytes | None, body: bytes, *,
     base["profile_sha256"] = checked["profile_sha256"]
     if type(http_status) is not int or http_status != 200:
         return reject("version_http_status_invalid")
-    if type(content_type) is not str or len(content_type) > 64:
+    if (type(content_type) is not str or len(content_type) > 64
+            or not content_type.isascii()):
         return reject("version_content_type_invalid")
     # Conservative pilot: accept the media type used by the API and its
     # conventional UTF-8 parameter. Do not silently accept other encodings.
@@ -53,6 +80,8 @@ def validate_version_reply(raw_profile: bytes | None, body: bytes, *,
         return reject("version_content_type_invalid")
     if type(body) is not bytes or not 1 <= len(body) <= MAX_REPLY_BYTES:
         return reject("version_reply_bytes_invalid")
+    if not _bounded_nesting(body):
+        return reject("version_reply_json_invalid")
     try:
         reply = json.loads(body.decode("utf-8"),
                            object_pairs_hook=runtime._unique_pairs,

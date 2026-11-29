@@ -84,5 +84,25 @@ class RuntimeVersionTests(unittest.TestCase):
                 body = json.dumps({"version": value}).encode()
                 self.assertEqual(self.verify(body)["error"], "reported_version_invalid")
 
+    def test_nesting_boundary_is_independent_of_decoder(self):
+        def nested(count):
+            return b'{"version":' + b"[" * count + b"0" + b"]" * count + b"}"
+        self.assertEqual(self.verify(nested(version.MAX_JSON_DEPTH - 1))["error"],
+                         "reported_version_invalid")
+        for count in (version.MAX_JSON_DEPTH, 400):
+            with self.subTest(count=count):
+                self.assertEqual(self.verify(nested(count))["error"],
+                                 "version_reply_json_invalid")
+
+    def test_escaped_strings_and_duplicate_keys(self):
+        self.assertEqual(self.verify(b'{"ver\\u0073ion":"0.1.\\u0032"}')["status"],
+                         "version_reply_matches_profile")
+        self.assertEqual(self.verify(b'{"version":"0.1.2","ver\\u0073ion":"0.1.2"}')["error"],
+                         "version_reply_json_invalid")
+        body = json.dumps({"version": 'x"\\' + "[" * 100}).encode()
+        self.assertEqual(self.verify(body)["error"], "reported_version_invalid")
+        self.assertEqual(self.verify(content_type="application/json; charset=utf-\uff18")["error"],
+                         "version_content_type_invalid")
+
     def test_invalid_profile_blocks(self):
         self.assertEqual(self.verify(raw_profile=b"{}")["error"], "profile_invalid")
