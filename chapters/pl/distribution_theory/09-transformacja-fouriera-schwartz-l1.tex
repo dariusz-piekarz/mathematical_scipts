@@ -202,11 +202,26 @@ zbieżnej całki, co daje ostatnią tożsamość.
 \begin{przyklad}[Funkcja Gaussa i wizualizacja w Plotly]
 \label{ex:fourier-gauss17}
 Dla $a>0$ oraz $f_a(x)=e^{-ax^2/2}$, $x\in\R$,
-stosując obliczoną w poprzednim dowodzie całkę $I(u)$
+każda pochodna $f_a$ jest iloczynem wielomianu i $f_a$:
+jeśli $f_a^{(k)}=P_k f_a$, to
+$f_a^{(k+1)}=(P_k'-axP_k)f_a$. Zaczynamy od $P_0=1$.
+Ponieważ Gauss maleje szybciej niż dowolna potęga,
+$f_a\in\mathcal S(\R;\C)$.
+Stosując całkę $I(u)$ obliczoną w dowodzie
+Twierdzenia~\ref{thm:fourier-schwartz17}
 z $\varepsilon=a$ i $u=-\xi$, otrzymujemy
-$\widehat f_a(\xi)=a^{-1/2}e^{-\xi^2/(2a)}$.
-W szczególności zwiększenie skupienia funkcji $f_a$
-odpowiada rozszerzeniu jej transformaty Fouriera.
+\[
+ \widehat f_a(\xi)
+ =c_1 I(-\xi)
+ =(2\pi)^{-1/2}\sqrt{2\pi/a}\,e^{-\xi^2/(2a)}
+ =a^{-1/2}e^{-\xi^2/(2a)}.
+\]
+Punkty, w których funkcje osiągają połowę swoich wartości
+maksymalnych, spełniają odpowiednio
+$|x|=\sqrt{2\log 2/a}$ i $|\xi|=\sqrt{2a\log 2}$.
+Pierwsza z tych wielkości maleje, druga rośnie z $a$.
+Zwiększenie skupienia funkcji $f_a$ odpowiada więc
+rozszerzeniu jej transformaty Fouriera.
 Poniższy kod Python rysuje obie funkcje z użyciem biblioteki Plotly.
 \begin{lstlisting}[language=Python,caption={Para funkcji Gaussa: funkcja i transformata Fouriera}]
 import numpy as np
@@ -560,7 +575,8 @@ wzorem Gaussa z dowodu Twierdzenia~\ref{thm:fourier-schwartz17};
 łącznie z czynnikiem $c_d^2$ daje to $G_\varepsilon(x-y)$.
 Splot po prawej stronie jest określony dla każdego $x$,
 ponieważ $G_\varepsilon$ jest ograniczona i $f\in L^1$.
-Z tego samego dowodu wiemy, że $\int G_\varepsilon=1$
+Z tego samego dowodu wiemy, że
+$\int_{\R^d}G_\varepsilon(y)\,\mathrm d\lambda_d(y)=1$
 oraz całka $G_\varepsilon$ poza dowolną kulą o dodatnim
 promieniu dąży do zera. Po podstawieniu $z=x-y$
 możemy więc zapisać
@@ -580,7 +596,7 @@ $G_\varepsilon(y)|f(x-y)-f(x)|$ dają
 Dla dowolnego $\delta>0$ część po $|y|<\delta$ nie
 przekracza $\sup_{|y|<\delta}\|\tau_yf-f\|_1$,
 a pozostała nie przekracza
-$2\|f\|_1\int_{|y|\ge\delta}G_\varepsilon\,\mathrm d\lambda_d$.
+$2\|f\|_1\int_{|y|\ge\delta}G_\varepsilon(y)\,\mathrm d\lambda_d(y)$.
 Ciągłość translacji z dowodu Twierdzenia~\ref{thm:dt-approx-lp}
 pozwala najpierw wybrać $\delta$,
 a następnie zmniejszyć $\varepsilon$, tak aby obie
@@ -795,18 +811,62 @@ Dla $a>0$ w wymiarze jeden mamy
  \mathcal F(e^{-a|x|})(\xi)
  =\sqrt{\frac{2}{\pi}}\frac{a}{a^2+\xi^2}.
 \]
-Pierwszą wartość przy $\xi=0$ rozumiemy jako
-$\sqrt{2/\pi}\,a$. Pierwszy wzór wynika z całkowania
-$e^{-ix\xi}$ po $[-a,a]$. W drugim rozdzielamy całkę
-na półproste, otrzymując
-$c_1((a+i\xi)^{-1}+(a-i\xi)^{-1})$.
-Transformata prostokąta nie należy do $L^1$: na
-przedziałach $a\xi\in[n\pi+\pi/6,n\pi+5\pi/6]$
-dla $n\ge1$ licznik ma moduł co najmniej $1/2$,
-więc suma całek jest ograniczona z dołu przez
-dodatnią stałą razy $\sum_{n\ge1}(n+1)^{-1}$.
-W drugim przypadku obie funkcje należą do $L^1$,
-a wzór odwrotny obowiązuje w każdym punkcie.
+Obie funkcje wyjściowe należą do $L^1(\R)$:
+ich normy wynoszą odpowiednio $2a$ oraz $2/a$.
+Dla $\xi\ne0$ bezpośrednio otrzymujemy
+\[
+ \begin{aligned}
+ \mathcal F\chi_{[-a,a]}(\xi)
+ &=c_1\int_{-a}^a e^{-ix\xi}\,\mathrm d\lambda_1(x)\\
+ &=c_1\frac{e^{-ia\xi}-e^{ia\xi}}{-i\xi}
+ =2c_1\frac{\sin(a\xi)}{\xi}.
+ \end{aligned}
+\]
+Dla $\xi=0$ całka wynosi $2ac_1=\sqrt{2/\pi}\,a$,
+zgodnie z granicą powyższego wyrażenia.
+W drugim przypadku, podstawiając $t=-x$ na ujemnej
+półprostej, dostajemy
+\[
+ \begin{aligned}
+ \mathcal F(e^{-a|x|})(\xi)
+ &=c_1\int_0^\infty e^{-(a-i\xi)t}\,\mathrm d\lambda_1(t)
+   +c_1\int_0^\infty e^{-(a+i\xi)t}\,\mathrm d\lambda_1(t)\\
+ &=c_1\left(\frac1{a-i\xi}+\frac1{a+i\xi}\right)
+ =\frac{2ac_1}{a^2+\xi^2}.
+ \end{aligned}
+\]
+Obliczenie obu całek przez funkcję pierwotną jest
+dozwolone, gdyż $a>0$, więc moduł wyrazu wykładniczego
+na górnym krańcu dąży do zera.
+
+Transformata prostokąta nie należy do $L^1$. Po
+podstawieniu $t=a\xi$ na dodatniej półprostej mamy
+\[
+ \int_0^\infty|\mathcal F\chi_{[-a,a]}(\xi)|
+ \,\mathrm d\lambda_1(\xi)
+ =2c_1\int_0^\infty\frac{|\sin t|}{t}\,\mathrm d\lambda_1(t).
+\]
+Dla $n\ge1$ przedziały
+$J_n=[n\pi+\pi/6,n\pi+5\pi/6]$ są parami rozłączne.
+Na każdym z nich $|\sin t|\ge1/2$ oraz $t\le(n+1)\pi$,
+a jego długość wynosi $2\pi/3$. Stąd
+\[
+ \int_{J_n}\frac{|\sin t|}{t}\,\mathrm d\lambda_1(t)
+ \ge \frac{1}{3(n+1)}.
+\]
+Twierdzenie o zbieżności monotonicznej i rozbieżność
+szeregu harmonicznego dowodzą niecałkowalności.
+Natomiast dla drugiej transformaty, po podstawieniu
+$\xi=at$, otrzymujemy
+\[
+ \int_\R\frac{2ac_1}{a^2+\xi^2}\,\mathrm d\lambda_1(\xi)
+ =2c_1\int_\R\frac{1}{1+t^2}\,\mathrm d\lambda_1(t)
+ =2\pi c_1<\infty.
+\]
+Ostatnią całkę obliczamy z funkcji pierwotnej $\arctan t$.
+Ponieważ $e^{-a|x|}$ jest ciągła, wszystkie założenia
+Twierdzenia~\ref{thm:dt-fourier-l1-inversion} są spełnione
+i wzór odwrotny obowiązuje w każdym punkcie.
 \end{przyklad}
 
 \begin{uwaga}[Zgodność z normalizacją RRC]
