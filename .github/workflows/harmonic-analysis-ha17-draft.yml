@@ -61,6 +61,25 @@ jobs:
                   assert ref in imports, ref
               else:
                   assert int(Path(src).name[:2]) < 17, (ref, src)
+          # Qualified references also have to resolve to their declared chapter,
+          # including the forward reference to HA-18 and the external RRC book.
+          prefixes = {'DT': 'distribution_theory', 'HA': 'harmonic_analysis',
+                      'RRC': 'partial_differential_equations'}
+          books = {b['id']: b for b in catalog['books']}
+          for document, label in re.findall(r'\\atlasref\{([^}]+)::([^}]+)\}', draft):
+              prefix, number = document.rsplit('-', 1)
+              matches = [p for p in books[prefixes[prefix]]['chapters']
+                         if Path(p).name.startswith(number + '-')]
+              assert len(matches) == 1, (document, matches)
+              target = Path(matches[0]).read_text(encoding='utf-8')
+              assert label in re.findall(r'\\label\{([^}]+)\}', target), (document, label)
+              print('Qualified reference PASS:', document, label)
+          # Check that none of the new labels collides with any active book.
+          for book in catalog['books']:
+              for src in book['chapters']:
+                  existing = set(re.findall(r'\\label\{([^}]+)\}',
+                                             Path(src).read_text(encoding='utf-8')))
+                  assert not set(labels) & existing, (src, set(labels) & existing)
           anchor = r'\setcounter{section}{17}' + '\n'
           assert master.count(anchor) == 1
           insertion = r'\setcounter{section}{16}' + '\n' + r'\input{../../' + str(path) + '}' + '\n'
