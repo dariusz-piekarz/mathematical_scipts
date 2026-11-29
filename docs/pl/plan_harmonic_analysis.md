@@ -1,6 +1,6 @@
 # Plan rozbudowy: Analiza harmoniczna (HA)
 
-Stan bazowy 29.11.2026 po podziale: 15 aktywnych, 10 nowych, 25 docelowo. Obecnie 17 aktywnych, 8 do opracowania; HA17 po aktywacji wymaga potwierdzenia regresji. [Pierwotny plan wspólny](../../catalog/distribution_theory_structure_plan.json); [manifest migracji](../../catalog/distribution_harmonic_split_plan.json).
+Stan bazowy 29.11.2026 po podziale: 15 aktywnych, 10 nowych, 25 docelowo. Obecnie 17 aktywnych, 8 do opracowania; HA17 i HA19: kompilacja książek i CI aplikacji po aktywacji HA19 zaliczone (46287732605, 46287732475). [Pierwotny plan wspólny](../../catalog/distribution_theory_structure_plan.json); [manifest migracji](../../catalog/distribution_harmonic_split_plan.json).
 
 ## Zasady
 
@@ -72,7 +72,7 @@ Kontrola twierdzeń pokryciowych, słabego typu (1,1), silnego typu (p,p), róż
 
 **ISTNIEJE — sprawdzić i uzupełnić.** Dawny DT-42. [Źródło](../../chapters/pl/harmonic_analysis/10-interpolacja-rzeczywista.tex).
 
-Po wydzieleniu materiału do HA19: podstawowa interpolacja, funkcje rozkładu, diagonalne twierdzenie Marcinkiewicza i lemat CZ. Dwa czyste przebiegi wspólnego kandydata i audyt kontrolny; regresje po aktywacji oczekują.
+Po wydzieleniu materiału do HA19: podstawowa interpolacja, funkcje rozkładu, diagonalne twierdzenie Marcinkiewicza i lemat CZ. Dwa czyste przebiegi wspólnego kandydata, audyt kontrolny i regresje po aktywacji PASS.
 
 #### HA-11 — Wartości główne, jądra całek osobliwych i mnożniki L2
 
@@ -112,7 +112,7 @@ Michlin–Hörmander, kryterium dyadyczne, zastosowania eliptyczne, ciepło i re
 
 #### HA-17 — Potencjały Riesza i twierdzenie Hardy'ego–Littlewooda–Sobolewa
 
-**AKTYWNY — dwa przebiegi stabilizacji i audyt kontrolny zakończone; CI książek PASS; regresje aplikacji wymagają ponowienia po korekcie prefiksu PDE-10.** Dawny DT-49. [Źródło](../../chapters/pl/harmonic_analysis/17-potencjaly-riesza-i-hls.tex). [Audyt kontrolny](../../audits/harmonic_analysis/ha17_audyt_kontrolny_2026-11-29.md). CI kandydata: [pierwszy PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46281957642), [drugi PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46282475502). PDF kandydata 166 stron; kontrola wizualna HA17 zaliczona. CI książek po aktywacji 46283035583 PASS. CI aplikacji 46283035696 wykrył błędny prefiks RRC-10; poprawka `d2251ee` na PDE-10, ponowne CI książek 46283745142 PASS, CI aplikacji 46283745231 nadal niepotwierdzone.
+**AKTYWNY — dwa przebiegi stabilizacji i audyt kontrolny zakończone; CI książek PASS; regresje aplikacji wymagają ponowienia po korekcie prefiksu PDE-10.** Dawny DT-49. [Źródło](../../chapters/pl/harmonic_analysis/17-potencjaly-riesza-i-hls.tex). [Audyt kontrolny](../../audits/harmonic_analysis/ha17_audyt_kontrolny_2026-11-29.md). CI kandydata: [pierwszy PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46281957642), [drugi PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46282475502). PDF kandydata 166 stron; kontrola wizualna HA17 zaliczona. CI książek po aktywacji 46283035583 PASS. CI aplikacji 46283035696 wykrył błędny prefiks RRC-10; poprawka `d2251ee` na PDE-10, ponowne CI książek 46283745142 PASS, CI aplikacji 46283745231 niepotwierdzone odrębnie; późniejsze CI 46287732475 PASS.
 
 Jądro Riesza, transformata, skalowanie, HLS z dowodem (np. oszacowanie Hedberga), słaby typ dla p=1, warunki wykładników i zastosowania do Sobolewa; bez ostrych stałych.
 
@@ -124,7 +124,7 @@ Istniejące potencjały Bessela, Sobolew, zanurzenia, dualność i nieoznaczono�
 
 #### HA-19 — Przestrzenie Lorentza i przestrzenie interpolacyjne
 
-**AKTYWNY — dwa czyste przebiegi i audyt kontrolny; regresje po aktywacji oczekują.** Dawny DT-51. [Źródło](../../chapters/pl/harmonic_analysis/19-przestrzenie-lorentza-i-interpolacyjne.tex). [Raport audytu kontrolnego](../../audits/harmonic_analysis/ha10_ha19_audyt_kontrolny_2026-11-29.md). [Mapa relokacji](../../catalog/ha19_relocation_draft.json). Zachowano 28 etykiet przeniesionych, 6 pozostałych w HA10 oraz nową etykietę sekcji. [CI 1 PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46286346220), [CI 2 PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46286746828). Kontrola wizualna 18 stron według raportu stabilizacji; drugi przebieg: 661 rozdziałów, 1063 poprawne odsyłacze czytelnicze, 8 testów migracji.
+**AKTYWNY — dwa czyste przebiegi, audyt kontrolny i regresje po aktywacji PASS.** Dawny DT-51. [Źródło](../../chapters/pl/harmonic_analysis/19-przestrzenie-lorentza-i-interpolacyjne.tex). [Raport audytu kontrolnego](../../audits/harmonic_analysis/ha10_ha19_audyt_kontrolny_2026-11-29.md). [Mapa relokacji](../../catalog/ha19_relocation_draft.json). Zachowano 28 etykiet przeniesionych, 6 pozostałych w HA10 oraz nową etykietę sekcji. [CI 1 PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46286346220), [CI 2 PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46286746828). Kontrola wizualna 18 stron według raportu stabilizacji; drugi przebieg: 661 rozdziałów, 1063 poprawne odsyłacze czytelnicze, 8 testów migracji.
 
 Funkcja rozkładu, przestawienie malejące, L^{p,q}, relacje z Lp i słabym Lp, zanurzenia, nierówności i interpolacja metodą K.
 
@@ -144,7 +144,7 @@ BMO modulo stałe, John–Nirenberg, sprzężenie z H1, przypadki końcowe Hilbe
 
 #### HA-22 — Wagi Muckenhoupta i ważone przestrzenie Lp
 
-**KANDYDAT CZĘŚCIOWY — nieaktywny.** Dawny DT-54. [Źródło robocze](../../drafts/pl/harmonic_analysis/22-wagi-muckenhoupta.tex), 508 wierszy, 11 etykiet. Opracowano definicje, klasy A1/Ap, ich podstawowe własności, wagi potęgowe oraz pełne dowody ważonych oszacowań maksymalnych. Pozostały potrzebny zakres A∞ i ważone oszacowania CZ, następnie audyty, stabilizacja i aktywacja.
+**KANDYDAT CZĘŚCIOWY — nieaktywny.** Dawny DT-54. [Źródło robocze](../../drafts/pl/harmonic_analysis/22-wagi-muckenhoupta.tex), 753 wiersze, 15 etykiet. Opracowano definicje, klasy A1/Ap, ich podstawowe własności, wagi potęgowe, pełne dowody ważonych oszacowań maksymalnych, odwrotną nierówność Höldera (diadyczny dowód), potęgową kontrolę podzbiorów dla A∞ oraz otwartość skali Ap. Pozostały ważone oszacowania CZ, następnie audyty, stabilizacja i aktywacja.
 
 Wagi A_p, A_1 i potrzebny zakres A_infty, przykłady, ważona nierówność maksymalna i podstawowe ważone oszacowania CZ; bez ostrych zależności od charakterystyk.
 
@@ -168,8 +168,8 @@ Kontrola istniejącej analizy na grupach lokalnie zwartych: Haar (ME), splot, re
 
 ## Kolejność
 
-1. HA17 — aktywowany, regresje po aktywacji do potwierdzenia.
-2. HA19 — aktywowany, regresje po aktywacji do potwierdzenia.
+1. HA17 — aktywowany; późniejsze CI książek i aplikacji PASS.
+2. HA19 — aktywowany; CI książek i aplikacji PASS.
 3. HA22–24 — wagi, Littlewood–Paley, Besow i Triebel–Lizorkin.
 4. HA01–08 — domknięcie teorii klasycznej, następnie DFT i FFT, w porządku numeracji.
 5. Kontrola istniejących HA09–16, HA18, HA20–21 i HA25; nie powtarzać wykonanej rozbudowy.
