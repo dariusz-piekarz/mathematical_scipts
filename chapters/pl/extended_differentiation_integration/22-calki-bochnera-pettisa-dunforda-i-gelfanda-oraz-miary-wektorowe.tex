@@ -739,6 +739,52 @@ nie wystarczają do całkowalności Bochnera.
 \end{przyklad}
 
 \section{Miara dowolna: całka Bochnera}
+\label{rtpc:sec:bochner-arbitrary-measure}
+
+\begin{definicja}[Całka Bochnera względem dowolnej miary dodatniej]
+\label{rtpc:def:bochner-arbitrary-measure}
+Niech $(S,\Sigma,\mu)$ będzie przestrzenią z dodatnią miarą,
+a $X$ przestrzenią Banacha. Nie zakładamy skończoności,
+$\sigma$-skończoności ani zupełności $\mu$.
+Funkcja $f:S\to X$ jest silnie mierzalna, gdy istnieje
+ciąg $\Sigma$-mierzalnych funkcji prostych zbieżny do $f$
+w normie poza pewnym mierzalnym zbiorem miary zero.
+Przy mierze niezupełnej wszystkie całki rozumiemy dla
+mierzalnego przedstawiciela tej funkcji, równego jej prawie
+wszędzie. Konstrukcję przedstawiciela uzasadnimy w dowodzie
+następnego twierdzenia.
+
+Silnie mierzalną funkcję $f$ nazywamy całkowalną w sensie
+Bochnera, gdy
+\[
+ \int_S\|f(s)\|\,\mathrm d\mu(s)<\infty.
+\]
+Dla funkcji prostej $h=\sum_{j=1}^m\chi_{B_j}v_j$
+na skończonym mierzalnym podziale $S$, w której
+$\mu(B_j)<\infty$ dla wszystkich $j$ z $v_j\ne0$, kładziemy
+\[
+ \int_A^{\mathrm B}h(s)\,\mathrm d\mu(s)
+ =\sum_{j:v_j\ne0}\mu(A\cap B_j)v_j
+ \qquad(A\in\Sigma).
+\]
+Komórki z wartością zero pomijamy, aby nie używać
+nieokreślonego iloczynu nieskończonej miary przez wektor zerowy.
+Niezależność od przedstawienia wynika ze wspólnego
+rozdrobnienia obu podziałów: każda niezerowa komórka
+ma skończoną miarę, więc jej wkład można rozdzielić
+na sumę wkładów z przecięć; komórki zerowe nie wnoszą wkładu.
+Dla ogólnej funkcji całkowalnej kładziemy
+\[
+ \int_A^{\mathrm B}f(s)\,\mathrm d\mu(s)
+ =\lim_{n\to\infty}\int_A^{\mathrm B}h_n(s)\,\mathrm d\mu(s),
+ \qquad \|f-h_n\|_{L^1(\mu;X)}\longrightarrow0,
+\]
+gdzie $h_n$ są funkcjami prostymi powyższego rodzaju.
+Istnienie i niezależność granicy wykażemy poniżej.
+Przez $L^1(\mu;X)$ oznaczamy klasy tych funkcji
+modulo równość prawie wszędzie.
+\end{definicja}
+
 \begin{twierdzenie}
 \label{rtpc:thm:bochner-arbitrary-measure}
 Niech $(S,\Sigma,\mu)$ będzie dowolną przestrzenią
@@ -750,7 +796,10 @@ prostych i $\int_S\|f\|\,\mathrm d\mu<\infty$
 aproksymować $f$ w $L^1(\mu;X)$ funkcjami prostymi
 o nośnikach skończonej miary. Granica całek tych
 funkcji istnieje w $X$ i nie zależy od aproksymacji.
-Przestrzeń $L^1(\mu;X)$ jest zupełna.
+Przestrzeń $L^1(\mu;X)$ jest zupełna. Dla każdego
+$A\in\Sigma$ operator całkowania
+$I_A:L^1(\mu;X)\to X$ jest liniowy i ciągły,
+a jego norma nie przekracza $1$.
 \end{twierdzenie}
 \begin{proof}
 Na mierzalnym zbiorze zbieżności ciągu funkcji prostych
@@ -794,7 +843,41 @@ wynika z nierówności trójkąta dla skończonej sumy.
 Jej zastosowanie do różnicy przybliżeń pokazuje,
 że całki tworzą ciąg Cauchy'ego oraz że dwie
 aproksymacje mają tę samą granicę. Zupełność $X$
-daje istnienie całki.
+daje istnienie całki. Dla $A\in\Sigma$ ten sam argument
+stosujemy do $\chi_A f$, ponieważ
+$\|\chi_A(f-h_n)\|_1\le\|f-h_n\|_1$.
+Jeżeli $f,g\in L^1(\mu;X)$ i $\alpha,\beta\in\K$,
+to kombinacja $\alpha f+\beta g$ jest silnie mierzalna
+jako granica odpowiednich kombinacji funkcji prostych
+poza sumą dwóch zbiorów zerowych. Jej norma jest
+całkowalna na mocy nierówności
+$\|\alpha f+\beta g\|\le|\alpha|\|f\|+|\beta|\|g\|$.
+Dla aproksymacji $h_n\to f$ oraz $k_n\to g$ w $L^1$
+mamy
+\[
+ \|\alpha f+\beta g-(\alpha h_n+\beta k_n)\|_1
+ \le|\alpha|\|f-h_n\|_1+|\beta|\|g-k_n\|_1\longrightarrow0.
+\]
+Nośnik kombinacji funkcji prostych zawiera się w sumie
+dwóch zbiorów skończonej miary. Liniowość całki funkcji
+prostych na wspólnym rozdrobnieniu podziałów i przejście
+do granicy dają liniowość $I_A$. Ponadto
+\[
+ \left|\int_A\|h_n(s)\|\,\mathrm d\mu(s)
+ -\int_A\|f(s)\|\,\mathrm d\mu(s)\right|
+ \le\|h_n-f\|_1.
+\]
+Przechodząc do granicy w oszacowaniu normy całki
+funkcji prostej, otrzymujemy
+\[
+ \|I_A(f)\|\le\int_A\|f(s)\|\,\mathrm d\mu(s)
+ \le\|f\|_1.
+\]
+Jeżeli dwie funkcje są równe prawie wszędzie,
+norma ich różnicy w $L^1$ wynosi zero i z tego
+oszacowania wynika równość ich całek. Operator
+na klasach jest więc dobrze określony i ma normę
+nie większą niż $1$.
 
 Wreszcie niech $(f_n)$ będzie ciągiem Cauchy'ego
 w $L^1(\mu;X)$. Wybieramy podciąg $(f_{n_k})$
@@ -833,11 +916,9 @@ $\sum_j\|\nu_f(A_j)\|$ po wszystkich skończonych
 mierzalnych podziałach $A$.
 \end{wniosek}
 \begin{proof}
-Liniowość i oszacowanie normy całki na dowolnej
-mierze wynikają z odpowiednich własności całek
-prostych o nośnikach skończonej miary i przejścia
-do granicy w $L^1$, tak samo jak w twierdzeniu
-\ref{thm:bochner-criterion15b}.
+Stosujemy liniowość i oszacowanie normy całki
+dla dowolnej miary z twierdzenia
+\ref{rtpc:thm:bochner-arbitrary-measure}.
 W szczególności $\nu_f$ jest skończenie addytywna.
 Dla parami rozłącznych zbiorów $A_j\in\Sigma$ niech
 $A=\bigcup_{j\ge1}A_j$ i $R_N=\bigcup_{j>N}A_j$.
