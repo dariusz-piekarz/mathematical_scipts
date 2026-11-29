@@ -123,3 +123,6 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP05, stabilizacja 04: ponowna kontrola dowodów na niezmienionym blobie, 2/2 czystych stabilizacji; raport `audits/operator_theory/OP05-audyt-stabilizacyjny-04-2026-11-29.md`. Kontrola matematyczna i migracja otwarte.
 - OP06, stabilizacja 02: uogólniono na dowolne zespolone przestrzenie Hilberta, dodano sumy rodzin, zupełność i aproksymację bez ośrodkowości. Aktywacja `chapters/pl/operator_theory/06-operatory-hilberta-schmidta-i-klasy-sladowej.tex`, master, katalog i regresja; CI/PDF niezweryfikowane. Raport `audits/operator_theory/OP06-audyt-stabilizacyjny-02-2026-11-29.md`.
+
+- OP05: kontrola matematyczna bez nowych usterek; raport `audits/operator_theory/OP05-audyt-kontrolny-matematyczny-2026-11-29.md`. Migracja otwarta.
+- OP06, stabilizacja 03: CI OP i Atlasu PASS, PDF 37 stron sprawdzony dla wersji wejściowej. Uściślono l2(J;G), język i dodano reprezentację wszystkich operatorów HS na L2 przez jądra kwadratowalne. Zmiana źródła, 0 czystych stabilizacji; nowy CI/PDF oczekuje. Raport `audits/operator_theory/OP06-audyt-stabilizacyjny-03-2026-11-29.md`.
