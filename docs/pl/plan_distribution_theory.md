@@ -18,7 +18,7 @@ Zachować istniejące wyniki; zweryfikować kompletność i szczegółowość do
 
 #### DT-02 — Funkcje testowe i ścisłe granice induktywne
 
-**AKTYWNY — rozpoczęto ponowny audyt szczegółowości według standardu DG-01; kompilacja i kontrola niezależna oczekują.** Dawny DT-02. [Źródło](../../chapters/pl/distribution_theory/02-funkcje-testowe-i-scisle-granice-induktywne.tex).
+**ZWERYFIKOWANY — dwa audyty szczegółowe i audyt kontrolny według standardu DG-01, kompilacja w kontekście DT-01, kontrola wizualna 9 stron oraz integracja DT/HA zakończone.** [CI](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46312317679). Dawny DT-02. [Źródło](../../chapters/pl/distribution_theory/02-funkcje-testowe-i-scisle-granice-induktywne.tex).
 
 Zachować istniejące wyniki; zweryfikować kompletność i szczegółowość dowodów, przykłady i odsyłacze.
 
