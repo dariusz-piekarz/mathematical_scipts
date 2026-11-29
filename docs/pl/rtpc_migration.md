@@ -126,3 +126,7 @@ CI 46254389941 dla bab46e5: pełny PASS. Poprawiono odsyłacz w przykładzie fun
 ## Iteracja 28 — audyt zasadniczy Denjoy/Perron (6–8)
 
 CI 46254704153 dla 1ac783d: pełny PASS. Wspólny ogólny dowód przedłużenia afinicznego AC(E) przeniesiono do rozdziału wąskiej całki; szczególny AC*(E) odsyła do niego. Zachowano etykiety, naprawiono odsyłacze do klasycznego kryterium AC, zastąpiono powtórzenie mierzalności wynikiem rozdziału 1. Dodano jednostajną aproksymację pierwotnej Perrona przez funkcje porównawcze oraz monotoniczność różnic. Sprawdzono 15 różnych odsyłaczy ME i rozszerzono test. Raport audits/extended_differentiation_integration/05-chapters-06-08-audit-2026-11-29.md. Audyt rozdziałów 6–8 obejmuje zasadnicze dowody; końcowe przykłady parametryczne i pozostałe szczegóły wymagają osobnego przejścia, nowa wersja wymaga CI.
+
+## Iteracja 29 — domknięcie pierwszego audytu Denjoy/Perron
+
+CI 46256757644 dla 428f317: pełny PASS. Sprawdzono pozostałe dowody i przykłady rozdziałów 6–8; poprawiono odsyłacz do rozdziału BV/AC i dodano kontrprzykład dla zbieżności KH mimo jednostajnej zbieżności pierwotnych. Raport audits/extended_differentiation_integration/05-chapters-06-08-audit-2026-11-29.md. Pierwsze przejście 8/34; dalej Stieltjes. Nowe zmiany wymagają CI i audytu kontrolnego.
