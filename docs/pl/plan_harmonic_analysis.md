@@ -1,6 +1,6 @@
 # Plan rozbudowy: Analiza harmoniczna (HA)
 
-Stan bazowy 29.11.2026 po podziale: 15 aktywnych, 10 nowych, 25 docelowo. Obecnie 22 aktywne, 3 do opracowania; HA17 i HA19: kompilacja książek i CI aplikacji po aktywacji HA19 zaliczone (46287732605, 46287732475). [Pierwotny plan wspólny](../../catalog/distribution_theory_structure_plan.json); [manifest migracji](../../catalog/distribution_harmonic_split_plan.json).
+Stan bazowy 29.11.2026 po podziale: 15 aktywnych, 10 nowych, 25 docelowo. Obecnie 23 aktywne, 2 do aktywacji; HA17 i HA19: kompilacja książek i CI aplikacji po aktywacji HA19 zaliczone (46287732605, 46287732475). [Pierwotny plan wspólny](../../catalog/distribution_theory_structure_plan.json); [manifest migracji](../../catalog/distribution_harmonic_split_plan.json).
 
 ## Zasady
 
@@ -42,7 +42,7 @@ Zbieżność średnich Fejéra i Poissona w Lp, rozróżnienie średnich i zwyk�
 
 #### HA-06 — Wielowymiarowe szeregi Fouriera i dystrybucje okresowe
 
-**NOWY.** Dawny DT-29.
+**AKTYWNY — dwa przebiegi stabilizacji PASS.** Dawny DT-29. [Źródło](../../chapters/pl/harmonic_analysis/06-wielowymiarowe-szeregi-fouriera-i-dystrybucje-okresowe.tex).
 
 Szeregi Fouriera na torusie wielowymiarowym i dystrybucje okresowe, po uprzednim rozwinięciu klasycznej teorii jednowymiarowej.
 
@@ -50,13 +50,13 @@ Szeregi Fouriera na torusie wielowymiarowym i dystrybucje okresowe, po uprzednim
 
 #### HA-07 — Dyskretna transformacja Fouriera
 
-**NOWY.** Dawny DT-30.
+**KANDYDAT.** Dawny DT-30. [Źródło](../../audits/harmonic_analysis/candidates/ha07-discrete-fourier.tex).
 
 DFT, odwrotność, ortogonalność, Parseval, splot dyskretny i cykliczny oraz twierdzenie o splocie; przykłady.
 
 #### HA-08 — Algorytmy szybkiej transformacji Fouriera
 
-**NOWY.** Dawny DT-31.
+**KANDYDAT.** Dawny DT-31. [Źródło](../../audits/harmonic_analysis/candidates/ha08-fast-fourier.tex).
 
 FFT Cooleya–Tukeya, złożoność, odwrotna FFT, kod; zwięźle próbkowanie, Shannon, aliasing i okna.
 
