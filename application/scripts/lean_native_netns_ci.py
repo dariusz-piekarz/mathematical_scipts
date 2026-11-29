@@ -265,6 +265,15 @@ sys.exit(23)
         require(child.returncode == 0, "ELF fixture failed")
 
 
+def check_gpu_device_paths(root):
+    """Reject common GPU device paths; not a comprehensive device attestation."""
+    names = {path.name for path in (root / "dev").iterdir()}
+    unexpected = sorted(name for name in names
+                        if name in {"dri", "kfd", "dxg", "accel"}
+                        or name.startswith(("nvidia", "nvgpu", "amdgpu")))
+    require(not unexpected, "GPU device paths visible: " + repr(unexpected))
+
+
 def exercise_ollama_version(executable, pin, version, directory, host_pid, memory_group):
     """Opt-in, trusted local binary only. Empty model store, GET /api/version."""
     from backend import lean_local_process_version as observe
@@ -277,6 +286,7 @@ def exercise_ollama_version(executable, pin, version, directory, host_pid, memor
     raw = json.dumps(raw).encode("utf-8")
     require(runtime.validate_profile(raw)["status"] == "profile_validated",
             "invalid expected Ollama version")
+    check_gpu_device_paths(Path("/"))
     deadline = time.monotonic() + 60
     child_code = r"""
 import sys
@@ -348,6 +358,7 @@ sys.exit(23)
                         memory_group_path=memory_group, outer_deadline=deadline)
                 require(result["status"] == "version_reply_with_process_observation",
                         "Ollama version exchange failed: " + str(result["error"]))
+                check_gpu_device_paths(Path("/proc") / str(child.pid) / "root")
                 require(result["reported_version"] == version
                         and result["network_namespace_observed_across_exchange"]
                         and result["memory_group_observed_across_exchange"],
@@ -572,6 +583,7 @@ with subprocess.Popen(
             print("ATLAS_NATIVE_PINNED_ELF_EXEC_OBSERVED: synthetic ELF, wrong digest rejected, post-exec identity and controls observed")
     if smoke is not None:
         print("ATLAS_NATIVE_OLLAMA_VERSION_OBSERVED: supplied binary, empty model store, version only; offline unverified")
+        print("ATLAS_NATIVE_OLLAMA_GPU_PATHS_ABSENT: common GPU device paths absent before and during version smoke")
 
 
 if __name__ == "__main__":
