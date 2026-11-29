@@ -285,7 +285,9 @@ funkcji pierwotnej o jedną wspólną stałą.
 
 \section{Całka po podprzedziale}
 
-W tej sekcji ustalamy $a<b$.
+W tej sekcji i w następnych ustalamy rzeczywistą
+lub zespoloną przestrzeń Banacha $E$ (o ile nie
+wskazano innych przestrzeni) oraz $a<b$.
 Przypomnijmy, że całkowalność Riemanna
 $f:[a,b]\to E$ oznacza zbieżność w normie
 wszystkich sum
@@ -572,7 +574,14 @@ są równe.
 Powyższy dowód nie wymaga wektorowego
 odpowiednika równości Lagrange'a w jednym
 punkcie pośrednim. Taka równość na ogół
-nie zachodzi (rozdział \ref{sec:gateaux-frechet14}).
+nie zachodzi. Na przykład dla krzywej
+$G(t)=(\cos t,\sin t)$ na $[0,2\pi]$
+mamy $G(2\pi)-G(0)=0$, natomiast
+$\|G'(t)\|_2=1$ w każdym punkcie.
+Nie istnieje zatem punkt $c$, dla którego
+$G(2\pi)-G(0)=2\pi G'(c)$.
+Zastępujemy tę równość oszacowaniem
+\ref{ma2:lem:vector-increment}.
 Jeżeli $G$ jest klasy $C^1$ na $[a,b]$
 z ciągłymi pochodnymi jednostronnymi na
 końcach, to jej pochodna jest całkowalna
@@ -621,6 +630,31 @@ Przykład pokazuje, że ciągłość funkcji
 podcałkowej jest warunkiem dostatecznym,
 ale nie koniecznym istnienia funkcji pierwotnej.
 \end{przyklad}
+
+\begin{stwierdzenie}[Charakterystyka istnienia funkcji pierwotnej]
+\label{rtpc:prop:riemann-primitive-characterization}
+Niech $f:J\to E$ będzie całkowalna w sensie
+Riemanna na każdym zwartym podprzedziale otwartego
+przedziału $J$. Funkcja $f$ ma funkcję pierwotną
+na $J$ wtedy i tylko wtedy, gdy dla każdego $x\in J$
+\[
+ \lim_{h\to0,\,h\ne0}
+ \left\|\frac1h\int_x^{x+h}f(t)\,\mathrm dt-f(x)\right\|=0 .
+\]
+\end{stwierdzenie}
+\begin{proof}
+Ustalamy $t_0\in J$. Jeśli $G$ jest funkcją
+pierwotną, stosujemy twierdzenie
+\ref{ma2:thm:primitive-newton-leibniz} na przedziale
+o końcach $x,x+h$ z uwzględnieniem orientacji.
+Średnia całkowa jest wtedy ilorazem różnicowym $G$,
+który dąży do $G'(x)=f(x)$.
+Odwrotnie, definiujemy $G(x)=\int_{t_0}^x f(t)\,\mathrm dt$.
+Z addytywności całki jej iloraz różnicowy jest
+dokładnie średnią występującą w warunku.
+Warunek ten daje istnienie $G'(x)=f(x)$
+dla każdego $x\in J$.
+\end{proof}
 
 \section{Operator całkowania i operator różniczkowania}
 
@@ -734,6 +768,44 @@ $\|F(a)\|+\|F'\|_\infty\le\|F\|_{C^1}$,
 a drugiego z
 $\|v+Vf\|_{C^1}\le\|v\|+(L+1)\|f\|_\infty$.
 Opis ten oddziela stałą całkowania od pochodnej.
+
+\begin{wniosek}[Iteracje operatora całkowania]
+\label{rtpc:cor:volterra-iterates}
+Dla $m\ge1$ i $f\in C([a,b],E)$ traktujmy $V$
+jako operator na $C([a,b],E)$. Zachodzi
+\[
+ (V^mf)(x)=\frac1{(m-1)!}
+       \int_a^x(x-t)^{m-1}f(t)\,\mathrm dt.
+\]
+Jeżeli $E\ne\{0\}$, to
+$\|V^m\|_{C\to C}=L^m/m!$.
+\end{wniosek}
+\begin{proof}
+Dla $m=1$ wzór jest definicją $V$.
+Z podstawowego twierdzenia rachunku całkowego
+wynika przez indukcję, że $G=V^mf$ jest klasy $C^m$,
+$G^{(m)}=f$ oraz $G^{(j)}(a)=0$ dla $0\le j<m$.
+Stosujemy wzór Taylora z resztą całkową
+\ref{thm:taylor15} do krzywej $G$ na odcinku
+od $a$ do $x$ (dla zespolonego $E$ używamy
+struktury rzeczywistej). Wzór ten obowiązuje także
+dla pochodnych jednostronnych na końcach:
+dowód dla krzywej wykorzystuje tylko całkowanie
+przez części i twierdzenie Newtona--Leibniza na
+domkniętym przedziale. Dla $x>a$ podstawienie
+$t=a+s(x-a)$ daje wskazany wzór; dla $x=a$
+obie strony są zerowe.
+Z oszacowania normy całki przez całkę normy,
+wynikającego z nierówności trójkąta dla sum Riemanna,
+otrzymujemy
+\[
+ \|(V^mf)(x)\|
+ \le\frac{\|f\|_\infty}{(m-1)!}\int_a^x(x-t)^{m-1}\,\mathrm dt
+ =\frac{(x-a)^m}{m!}\|f\|_\infty.
+\]
+Dla stałej funkcji $f(t)=e$ z $\|e\|=1$ równość
+zachodzi przy $x=b$. Stąd dokładna norma.
+\end{proof}
 
 \section{Całkowanie przez części}
 
@@ -958,4 +1030,12 @@ Nie jest ona całkowalna w sensie Riemanna
 w rozdziale \ref{ma2:ch:limits-calculus}).
 \end{przyklad}
 
-Ogólniejsze całki funkcji wektorowych rozwijamy w kolejnych rozdziałach RTPC.
+Ogólniejsze całki funkcji wektorowych rozwijamy
+w kolejnych rozdziałach RTPC. W szczególności
+dla rzeczywistych funkcji skalarnych całka KH
+odzyskuje przyrost każdej wszędzie różniczkowalnej
+funkcji pierwotnej, również gdy jej pochodna
+nie jest całkowalna Riemanna (przykład
+\ref{ma1:kh:ex:all-derivatives}).
+Nie przenosimy automatycznie tego wyniku na
+wszystkie rodzaje całek wektorowych.
