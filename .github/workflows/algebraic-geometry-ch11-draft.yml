@@ -1,0 +1,79 @@
+name: Algebraic geometry ALG-11 draft audit
+
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'drafts/pl/algebraic_geometry/11-*.tex'
+      - '.github/workflows/algebraic-geometry-ch11-draft.yml'
+  workflow_dispatch:
+
+jobs:
+  audit-alg11-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate source and generate independent chapter driver
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          path = Path("drafts/pl/algebraic_geometry/11-schematy-sklejanie-i-wlasnosci-lokalne.tex")
+          s = path.read_text(encoding="utf-8")
+          labels = re.findall(r'\\label\{([^}]+)\}', s)
+          refs = re.findall(r'\\(?:ref|eqref|pageref)\{([^}]+)\}', s)
+          assert len(labels) == len(set(labels)), "Duplicate draft labels"
+          assert not set(refs) - set(labels), "Unresolved internal references"
+          assert s.count(r'\chapter{') == 1
+          assert s.count(r'\begin{proof}') >= 10
+          stack = []
+          for m in re.finditer(r'\\(begin|end)\{([^}]+)\}', s):
+              kind, env = m.groups()
+              if kind == 'begin':
+                  stack.append(env)
+              else:
+                  assert stack and stack.pop() == env, env
+          assert not stack, stack
+          volume1 = Path("books/pl/algebraic_geometry.tex").read_text(encoding="utf-8")
+          preamble, sep, _ = volume1.partition(r'\begin{document}')
+          assert sep
+          driver = preamble + sep + '\n' + r'\setcounter{chapter}{10}' + '\n'
+          driver += r'\input{../../' + str(path) + '}\n' + r'\end{document}' + '\n'
+          Path("books/pl/algebraic_geometry_ch11_draft_audit.tex").write_text(driver, encoding="utf-8")
+          print(f"Draft: {len(labels)} labels, {len(refs)} references; structural check PASS")
+          PY
+      - name: Compile the draft with the canonical GA preamble
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: algebraic_geometry_ch11_draft_audit.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Validate PDF and final LaTeX log
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          p = Path("books/pl/algebraic_geometry_ch11_draft_audit")
+          assert p.with_suffix(".pdf").stat().st_size > 10000
+          s = p.with_suffix(".log").read_text(encoding="utf-8", errors="replace")
+          for pattern in (
+              r'LaTeX Warning: Reference .* undefined',
+              r'LaTeX Warning: Citation .* undefined',
+              r'There were undefined references',
+              r'Rerun to get cross-references right',
+              r'Label\(s\) may have changed',
+              r'(?m)^! ',
+          ):
+              assert not re.search(pattern, s), pattern
+          print("PDF and final reference check PASS")
+          PY
+      - name: Archive draft PDF and log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: algebraic-geometry-alg-11-draft-audit
+          path: |
+            books/pl/algebraic_geometry_ch11_draft_audit.pdf
+            books/pl/algebraic_geometry_ch11_draft_audit.log
+          if-no-files-found: warn
