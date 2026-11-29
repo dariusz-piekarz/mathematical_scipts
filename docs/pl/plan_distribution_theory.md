@@ -48,7 +48,7 @@ Identyfikacja E' z dystrybucjami o zwartym nośniku bez powielania DT-04, topolo
 
 #### DT-07 — Splot dystrybucji i regularyzacja
 
-**ISTNIEJE — audyt pokrycia.** Dawny DT-07. [Źródło](../../chapters/pl/distribution_theory/07-splot-dystrybucji-i-regularyzacja.tex).
+**AKTYWNY — rozpoczęto ponowny audyt szczegółowości według standardu DG-01; kompilacja i kontrola niezależna oczekują.** Dawny DT-07. [Źródło](../../chapters/pl/distribution_theory/07-splot-dystrybucji-i-regularyzacja.tex).
 
 Splot przy właściwym dodawaniu nośników: konstrukcja przez iterowane działanie i odcięcia, niezależność, ciągłość na funkcjach testowych, zgodność ze splotem ze zwartym czynnikiem, przemienność, nośniki, pochodne, przykład na półprostej; silna regularyzacja w E'.
 
