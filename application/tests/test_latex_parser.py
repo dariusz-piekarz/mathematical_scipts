@@ -359,6 +359,25 @@ class ParserTests(unittest.TestCase):
         ):
             self.assertIn(target, targets)
 
+    def test_operator_theory_eighteenth_chapter_references(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/18-minimalne-dylatacje-i-twierdzenie-sz-nagyego.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-18")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        targets = {r.target for r in doc.references}
+        for target in (
+            "def:op16-contraction",
+            "prop:op16-defect",
+            "thm:op18-isometric",
+            "lem:op18-moments",
+            "thm:op17-wold",
+            "thm:op18-uniqueness",
+            "prop:op18-necessary",
+            "thm:op18-unitary-extension",
+        ):
+            self.assertIn(target, targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))
