@@ -950,3 +950,281 @@ rozmiar sekwentu. Także dowód dopuszczalności cięcia
 wymaga nowych redukcji, w szczególności dla interakcji
 promocji z kontrakcją. Nie zakładamy ich bez dowodu.
 \end{uwaga}
+
+\section{Intuicjonistyczny fragment multiplikatywny}
+
+\begin{definicja}[Rachunek IMLL]
+\label{def:ncl-linear-imll}
+Formuły intuicjonistycznej logiki liniowej
+multiplikatywnej budujemy ze zmiennych, jednostki
+$1$ oraz spójników $\otimes,\multimap$.
+Sekwent ma postać $\Gamma\Rightarrow A$,
+gdzie $\Gamma$ jest skończonym multizbiorem,
+a następnik składa się z jednej formuły.
+Przyjmujemy reguły
+\[
+ \dfrac{}{A\Rightarrow A}\ (\mathrm{id}),\qquad
+ \dfrac{\Gamma\Rightarrow A\qquad\Delta,A\Rightarrow B}
+       {\Gamma,\Delta\Rightarrow B}\ (\mathrm{cut}),
+\]
+\[
+ \dfrac{}{\varepsilon\Rightarrow 1}\ (1R),\qquad
+ \dfrac{\Gamma\Rightarrow B}{\Gamma,1\Rightarrow B}\ (1L),
+\]
+\[
+ \dfrac{\Gamma\Rightarrow A\qquad\Delta\Rightarrow B}
+       {\Gamma,\Delta\Rightarrow A\otimes B}\ (\otimes R),
+ \qquad
+ \dfrac{\Gamma,A,B\Rightarrow C}
+       {\Gamma,A\otimes B\Rightarrow C}\ (\otimes L),
+\]
+\[
+ \dfrac{\Gamma,A\Rightarrow B}
+       {\Gamma\Rightarrow A\multimap B}\ (\multimap R),
+ \qquad
+ \dfrac{\Gamma\Rightarrow A\qquad\Delta,B\Rightarrow C}
+       {\Gamma,\Delta,A\multimap B\Rightarrow C}\
+       (\multimap L).
+\]
+Nie ma ogólnych reguł osłabiania ani kontrakcji.
+\end{definicja}
+
+\begin{stwierdzenie}[Przejście do rachunku klasycznego]
+\label{prop:ncl-linear-imll-translation}
+Jeżeli $\Gamma\Rightarrow A$ jest dowodliwy w IMLL,
+to jego tłumaczenie $\vdash\Gamma^\perp,A$ jest
+dowodliwe w MLL. Formuły tłumaczymy zachowując
+zmienne, $1$ i $\otimes$, a $\multimap$ zastępując
+skrótem z Definicji~\ref{def:ncl-linear-implication}.
+Zapis $\Gamma^\perp$ oznacza multizbiór negacji
+przetłumaczonych formuł kontekstu.
+\end{stwierdzenie}
+\begin{proof}
+Stosujemy indukcję względem dowodu IMLL.
+Identyczność tłumaczy się na rozwiniętą
+identyczność MLL z
+Lematu~\ref{lem:ncl-linear-mll-identity}.
+Cięcie tłumaczy się na cięcie względem
+odpowiedniej formuły. Reguła $1R$ przechodzi
+na aksjomat $\vdash1$, a $1L$ na regułę $\bot$,
+bo $1^\perp=\bot$.
+Reguła $\otimes R$ przechodzi na $\otimes$,
+natomiast $\otimes L$ na $\bindnasrepma$,
+gdyż $(A\otimes B)^\perp
+=A^\perp\bindnasrepma B^\perp$.
+Dla $\multimap R$ z przesłanki
+$\vdash\Gamma^\perp,A^\perp,B$ otrzymujemy
+przez $\bindnasrepma$ sekwent
+$\vdash\Gamma^\perp,A^\perp\bindnasrepma B$.
+Dla $\multimap L$ przetłumaczone przesłanki to
+$\vdash\Gamma^\perp,A$ i
+$\vdash\Delta^\perp,B^\perp,C$.
+Reguła $\otimes$ daje
+\[
+ \vdash\Gamma^\perp,\Delta^\perp,C,A\otimes B^\perp,
+\]
+co jest tłumaczeniem wniosku, ponieważ
+$(A\multimap B)^\perp=A\otimes B^\perp$.
+Wyczerpuje to wszystkie reguły IMLL.
+\end{proof}
+
+\section{Semantyka w kategoriach symetrycznych monoidalnie domkniętych}
+
+Przypominamy tylko te elementy teorii kategorii,
+które są potrzebne do interpretacji rachunku.
+Ogólne twierdzenia o koherencji kategorii
+monoidalnych i konstrukcje funktorów sprzężonych
+należą do skryptu \emph{Teoria kategorii}.
+
+\begin{definicja}[Model monoidalnie domknięty IMLL]
+\label{def:ncl-linear-imll-model}
+Modelem IMLL jest lokalnie mała kategoria
+symetryczna monoidalna $(\mathcal C,\otimes,I)$
+wraz z obiektem $[A,B]$ dla każdej pary obiektów
+$A,B$ i naturalnymi bijekcjami
+\[
+ \operatorname{Hom}_{\mathcal C}(X\otimes A,B)
+ \simeq
+ \operatorname{Hom}_{\mathcal C}(X,[A,B]).
+\]
+Prawy argument $A$ tensora jest tutaj ustalony;
+funktor $-\otimes A$ jest lewym sprzężonym
+funktora $[A,-]$. Przypisanie zmiennym obiektów
+rozszerzamy przez
+\[
+ \llbracket 1\rrbracket=I,\qquad
+ \llbracket A\otimes B\rrbracket
+ =\llbracket A\rrbracket\otimes\llbracket B\rrbracket,
+ \qquad
+ \llbracket A\multimap B\rrbracket
+ =[\llbracket A\rrbracket,\llbracket B\rrbracket].
+\]
+Kontekst interpretujemy jako tensor jego wystąpień,
+a kontekst pusty jako $I$. Wybieramy dla każdego
+multizbioru reprezentanta uporządkowanego i
+nawiasowanie; przy stosowaniu reguł wybieramy
+potrzebne izomorfizmy strukturalne. Nie utożsamiamy
+różnych permutacji identycznych wystąpień na poziomie
+morfizmów. Do poprawności w sensie istnienia
+morfizmu wystarcza możliwość dokonania takich wyborów.
+\end{definicja}
+
+\begin{stwierdzenie}[Ewaluacja i transpozycja]
+\label{prop:ncl-linear-imll-evaluation}
+Dla dowolnych obiektów $A,B$ istnieje morfizm
+$\mathrm{ev}_{A,B}:[A,B]\otimes A\to B$.
+Dla każdego morfizmu $f:X\otimes A\to B$
+istnieje dokładnie jeden morfizm
+$\widehat f:X\to[A,B]$ spełniający
+\[
+ f=\mathrm{ev}_{A,B}\circ
+ (\widehat f\otimes\operatorname{id}_A).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Morfizm ewaluacji jest obrazem odwrotnym
+$\operatorname{id}_{[A,B]}$ względem bijekcji
+dla $X=[A,B]$. Niech $\widehat f$ będzie obrazem
+$f$ względem bijekcji dla $X$.
+Naturalność bijekcji w $X$ oznacza, że obraz
+$\mathrm{ev}_{A,B}\circ(\widehat f\otimes
+\operatorname{id}_A)$ jest równy
+$\operatorname{id}_{[A,B]}\circ\widehat f=\widehat f$.
+Injektywność daje żądaną równość, a bijektywność
+daje jednoznaczność $\widehat f$.
+\end{proof}
+
+\begin{twierdzenie}[Poprawność IMLL]
+\label{thm:ncl-linear-imll-categorical-soundness}
+Jeśli sekwent $\Gamma\Rightarrow A$ ma dowód w IMLL,
+to dla każdego modelu i wartościowania zmiennych
+istnieje morfizm
+$\llbracket\Gamma\rrbracket\to\llbracket A\rrbracket$.
+\end{twierdzenie}
+\begin{proof}
+Dla czytelności zapisujemy obiekty odpowiadające
+formułom tymi samymi literami, a obiekty kontekstów
+literami $G,D$. Indukcję prowadzimy po drzewie dowodu.
+W identyczności wybieramy morfizm identycznościowy.
+Cięcie, dla morfizmów przesłanek $f:G\to A$
+i $g:D\otimes A\to B$, interpretujemy złożeniem
+\[
+ G\otimes D
+ \longrightarrow D\otimes G
+ \xrightarrow{\operatorname{id}_D\otimes f}
+ D\otimes A\xrightarrow{g}B,
+\]
+gdzie pierwsza strzałka jest symetrią.
+Regułę $1R$ interpretujemy przez $\operatorname{id}_I$,
+a $1L$ przez złożenie izomorfizmu
+$G\otimes I\to G$ z morfizmem przesłanki.
+Dla $\otimes R$ bierzemy tensor
+$f\otimes g:G\otimes D\to A\otimes B$.
+Dla $\otimes L$ używamy izomorfizmu
+$G\otimes(A\otimes B)\simeq(G\otimes A)\otimes B$
+i morfizmu przesłanki.
+Regułę $\multimap R$ interpretujemy przez
+transpozycję z poprzedniego stwierdzenia.
+
+Dla $\multimap L$ niech $f:G\to A$ oraz
+$g:D\otimes B\to C$ będą morfizmami przesłanek.
+Morfizmem wniosku jest złożenie
+\[
+\begin{aligned}
+ (G\otimes D)\otimes[A,B]
+ &\longrightarrow D\otimes([A,B]\otimes G)\\
+ &\xrightarrow{\operatorname{id}_D\otimes
+   (\operatorname{id}_{[A,B]}\otimes f)}
+ D\otimes([A,B]\otimes A)\\
+ &\xrightarrow{\operatorname{id}_D\otimes\mathrm{ev}_{A,B}}
+ D\otimes B\xrightarrow{g}C.
+\end{aligned}
+\]
+Pierwszą strzałkę konstruujemy z symetrii
+i łączności tensora. W każdym przypadku
+dodatkowe uporządkowanie i nawiasowanie
+reprezentantów kontekstów realizujemy
+izomorfizmami strukturalnymi.
+Konstrukcje obejmują wszystkie reguły,
+co kończy indukcję.
+\end{proof}
+
+\begin{przyklad}[Krata rezyduowana jako model]
+\label{ex:ncl-linear-imll-posetal-model}
+Niech $(L,\le,\cdot,e,\to)$ będzie uporządkowanym
+przemiennym monoidem z residuum spełniającym
+\[
+ x\cdot a\le b\quad\Longleftrightarrow\quad
+ x\le a\to b.
+\]
+Traktujemy $L$ jako kategorię, w której istnieje
+dokładnie jeden morfizm $x\to y$ dla $x\le y$,
+a w przeciwnym przypadku nie ma morfizmu.
+Monotoniczność mnożenia zapewnia bifunktorialność,
+a prawa monoidu dają strukturę symetryczną
+monoidalną z jednostką $e$.
+Obiektem wewnętrznych morfizmów jest $[a,b]=a\to b$.
+Residuum daje bijekcje odpowiednich zbiorów morfizmów,
+które są jednocześnie puste albo jednoelementowe.
+Ich naturalność wynika z tego, że w kategorii
+porządkowej między ustalonymi obiektami istnieje
+co najwyżej jeden morfizm. Otrzymujemy zatem model
+monoidalnie domknięty.
+\end{przyklad}
+
+\begin{przyklad}[Przestrzenie wektorowe]
+\label{ex:ncl-linear-imll-vector-spaces}
+Dla ustalonego ciała $K$ kategoria przestrzeni
+wektorowych nad $K$ z mapami liniowymi jest
+symetryczna monoidalnie domknięta względem
+algebraicznego iloczynu tensorowego, jednostki $K$
+i przestrzeni $\operatorname{Hom}_K(A,B)$
+wszystkich map liniowych $A\to B$.
+Istotnie, mapa liniowa $f:X\otimes A\to B$
+wyznacza mapę liniową
+$\widehat f:X\to\operatorname{Hom}_K(A,B)$ przez
+$\widehat f(x)(a)=f(x\otimes a)$.
+Odwrotnie, dla mapy liniowej $g:X\to
+\operatorname{Hom}_K(A,B)$ przyporządkowanie
+$(x,a)\mapsto g(x)(a)$ jest dwuliniowe.
+Własność uniwersalna tensora wyznacza dokładnie
+jedną mapę liniową $X\otimes A\to B$ o tych
+wartościach na tensorach prostych.
+Obie konstrukcje są wzajemnie odwrotne;
+naturalność wynika z podstawienia map liniowych
+w argumenty. Ewaluacja ma postać $T\otimes a\mapsto T(a)$.
+\end{przyklad}
+
+\begin{stwierdzenie}[Brak naturalnego kopiowania wektorów]
+\label{prop:ncl-linear-imll-no-natural-copy}
+Niech $K$ będzie ciałem zawierającym element
+$\lambda\notin\{0,1\}$. Każda transformacja naturalna
+$\delta:\operatorname{Id}\to(-\otimes-)\circ\Delta$
+w kategorii przestrzeni wektorowych nad $K$,
+gdzie $\Delta(V)=(V,V)$ i $\Delta(T)=(T,T)$,
+ma wszystkie składowe zerowe.
+\end{stwierdzenie}
+\begin{proof}
+Naturalność względem mapy $\lambda\operatorname{id}_V$
+daje
+\[
+ (\lambda\operatorname{id}_V\otimes
+ \lambda\operatorname{id}_V)\circ\delta_V
+ =\delta_V\circ(\lambda\operatorname{id}_V).
+\]
+Ponieważ $\delta_V$ jest liniowa, lewa strona
+jest równa $\lambda^2\delta_V$, prawa
+$\lambda\delta_V$. Liczba $\lambda^2-\lambda$
+jest niezerowa i odwracalna w $K$, zatem
+$\delta_V=0$ dla każdego $V$.
+\end{proof}
+
+Wniosek o braku naturalnego kopiowania nie jest
+twierdzeniem o braku jakichkolwiek map $V\to V\otimes V$.
+Dotyczy naturalności względem wszystkich map liniowych.
+Sam model przestrzeni wektorowych nie wystarcza też
+do wykazania niedowodliwości sekwentu w semantyce
+rozumianej jedynie jako istnienie morfizmu, gdyż między
+dowolnymi dwiema przestrzeniami istnieje mapa zerowa.
+Do pełności potrzebna jest odpowiednio bogata klasa
+modeli lub model syntaktyczny.
