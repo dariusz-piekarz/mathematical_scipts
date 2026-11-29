@@ -75,6 +75,24 @@ class ParserTests(unittest.TestCase):
                        "FA-32::thm:polar-decomp32", "LA-15::thm:lin15-polar"):
             self.assertIn(target, targets)
 
+    def test_operator_theory_fourth_chapter_references(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/04-operatory-zwarte-i-skonczonego-rzedu.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-04")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        targets = {r.target for r in doc.references}
+        for target in (
+            "thm:op04-compact-criteria", "thm:op04-schauder-adjoint",
+            "thm:op04-tails", "FA-28::def:compact-approximable28",
+            "FA-28::thm:hilbert-map28", "FA-28::thm:ap-compact-operators28",
+            "FA-13::thm:riesz-hilbert13", "FA-13::thm:adjoint13",
+            "FA-29::thm:hilbert-schmidt29", "FA-29::lem:compact-eigenvalue29",
+            "FA-26::thm:schur-l1-26", "GT-07::thm:topog-zwartosc-sieci",
+            "AA-15::aa:def:nc-ideals", "LA-07::thm:lin7-jadro-obraz-dualnego",
+        ):
+            self.assertIn(target, targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))
