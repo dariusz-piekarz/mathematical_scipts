@@ -32,8 +32,8 @@ class TestLogicChapter22(unittest.TestCase):
 
     def test_inventory_preserved_from_existing_chapter(self):
         expected = {
-            "definicja": 1, "przyklad": 2, "lemat": 2, "proof": 6,
-            "uwaga": 5, "twierdzenie": 3, "wniosek": 1
+            "definicja": 1, "przyklad": 3, "lemat": 2, "proof": 8,
+            "uwaga": 7, "twierdzenie": 3, "wniosek": 3
         }
         for env, count in expected.items():
             with self.subTest(env=env):
@@ -47,8 +47,9 @@ class TestLogicChapter22(unittest.TestCase):
             labels.extend(re.findall(r"\\label\{([^}]+)\}", path.read_text(encoding="utf-8")))
         refs = re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}", SOURCE)
         own = re.findall(r"\\label\{([^}]+)\}", SOURCE)
-        self.assertEqual(len(own), 13)
-        self.assertEqual(len(refs), 24)
+        self.assertEqual(len(own), 15)
+        self.assertTrue({'cor:mmt-godel-con', 'cor:mmt-local-reflection'} <= set(own))
+        self.assertEqual(len(refs), 31)
         self.assertEqual(len(labels), len(set(labels)))
         self.assertFalse(set(refs) - set(labels))
 

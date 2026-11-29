@@ -41,7 +41,7 @@ class TestChapter20(unittest.TestCase):
         self.assertFalse((set(refs)-labels)-FORWARD)
         for k in ('res:8:1','res:7:7','lem:incomp-proof-check'):
             self.assertIn(k,labels)
-        self.assertEqual(len(refs),29)
+        self.assertEqual(len(refs),30)
 
     def test_tarski_semantic_diagonal_contradiction(self):
         # Truth definition would require L <=> Tr, while fixed point requires L <=> not Tr.
