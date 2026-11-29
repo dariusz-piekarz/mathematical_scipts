@@ -185,3 +185,6 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP14: kandydat `sources/pl/operator_theory_candidate/14-miary-spektralne-i-borelowski-rachunek-funkcyjny.tex`; miary spektralne, model cykliczny, twierdzenie spektralne, rachunek borelowski, rodzina spektralna, przypadek zwarty; rozkład polarny bez dublowania OP03, przykład mnożenia bez dublowania OP10. AF32 zachowane. Raport `audits/operator_theory/OP14-audyt-wstepny-2026-11-29.md`. Kandydat nieaktywny, CI/PDF niezweryfikowane.
 - OP13: Polish mathematical terminology 46279759078: success; Mathematical library application checks 46279759166: in_progress; Operator theory book 46279759189: success; kontrola wizualna otwarta.
+
+- OP14, stabilizacja 01: doprecyzowano model cykliczny, całkę spektralną i dowody przejścia do granicy, redukujące dopełnienie oraz własności rodziny spektralnej. Kandydat nieaktywny, 0 czystych stabilizacji. Raport `audits/operator_theory/OP14-audyt-stabilizacyjny-01-2026-11-29.md`.
+- OP13: pobrano artefakt PDF 15317482558, 72 strony; kontrola miniatur 49–72 i logu, bez pełnego audytu wizualnego. PDF udostępniono użytkownikowi.
