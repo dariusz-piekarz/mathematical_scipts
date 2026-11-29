@@ -38,3 +38,7 @@ Dodano osobną część: KH na prostopadłościanach, Cousin, kryterium Cauchy'e
 ## Iteracja 7 — Pfeffer i zbiory BV
 
 Dodano osobny rozdział: Pf i wPf na prostopadłościanach, równoważność z przedłużeniem M przez zero (twierdzenie przywołane z pracy 1992), funkcje zbioru typu charge, ciągłość względem zbieżności BV, definicje R i R*, zgodność R z Lebesgue'em i dowód Gaussa–Greena dla wszędzie różniczkowalnych pól z odsyłaczami do ME29, silna regularność i kontrprzykład dwóch kul. Przywołano twierdzenia o jednoznaczności, addytywności i Gaussie–Greenie z osobliwościami (Malý–Pfeffer 2016). Pełne dowody lematu prawie wypełniającego, równoważności Pf i silniejszych twierdzeń R* oraz kompilacja/CI pozostają otwarte.
+
+## Iteracja 8 — weryfikacja źródłowa i rachunek Pfeffera
+
+Sprawdzono definicje Pf/M w pracy Kurzweila–Jarníka (1992) oraz R/R* w pracy Malý'ego–Pfeffera (2016), poprawiono numery odsyłaczy (addytywność 3.14, wymiar jeden 3.6), rozróżniono sklejanie od addytywności charge. Wyodrębniono lemat prawie wypełniający jako wynik z literatury i podano dowód jednoznaczności R*, liniowości, dodatniości, warunkowego przechodzenia do granicy przy wspólnym cechowaniu, postaci Stokesa na zbiorach BV. Przywołano dokładne twierdzenie o podstawieniu bi-Lipschitzowskim. Nadal brak pełnych dowodów geometrycznych, ogólnego podstawienia i silniejszego Gaussa–Greena, kompilacji oraz CI.
