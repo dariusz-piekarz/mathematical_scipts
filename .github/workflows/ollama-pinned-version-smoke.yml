@@ -1,0 +1,63 @@
+name: Ollama pinned release version smoke
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - ".github/workflows/ollama-pinned-version-smoke.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-ollama-version-smoke
+  cancel-in-progress: false
+
+jobs:
+  version-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Fetch and verify a fixed official distribution, never a model
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          root="$(mktemp -d "$RUNNER_TEMP/atlas-ollama.XXXXXXXX")"
+          archive="$root/ollama-linux-amd64.tar.zst"
+          # Official release asset digest, not a signature or independent publisher attestation.
+          curl --fail --location --silent --show-error --proto '=https' --proto-redir '=https' \
+            --connect-timeout 20 --max-time 600 --max-filesize 2000000000 \
+            -o "$archive" https://github.com/ollama/ollama/releases/download/v0.40.18/ollama-linux-amd64.tar.zst
+          echo "b82649006cb5b54ed1237fa2d1a26a7f939a4fd03150033759acbff7ff315adf  $archive" | sha256sum --check --strict
+          mkdir "$root/dist"
+          tar --zstd --extract --file "$archive" --directory "$root/dist" --no-same-owner --no-same-permissions
+          rm "$archive"
+          binary="$(realpath -e "$root/dist/bin/ollama")"
+          test "$binary" = "$root/dist/bin/ollama"
+          test -f "$binary" && test -x "$binary"
+          pin="$(sha256sum "$binary" | cut -d' ' -f1)"
+          printf 'ATLAS_OLLAMA_BINARY=%s\nATLAS_OLLAMA_PIN=%s\n' "$binary" "$pin" >> "$GITHUB_ENV"
+          printf 'Verified distribution, derived executable SHA-256: %s\n' "$pin"
+      - name: Observe only local version inside dedicated namespace and cgroup
+        working-directory: application
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo systemd-run --wait --pipe --collect \
+            --unit="atlas-lean-cgroup-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            --uid="$(id -u)" --gid="$(id -g)" \
+            --property=Delegate=yes --property=MemoryAccounting=yes \
+            --working-directory="$PWD" \
+            /bin/bash "$PWD/scripts/lean_native_cgroup_ci.sh" "$(command -v python)" \
+            --ollama-smoke "$ATLAS_OLLAMA_BINARY" "$ATLAS_OLLAMA_PIN" 0.40.18
+      - name: State limited scope
+        run: echo "Version observation only; no model, inference, offline certification or GUI access."

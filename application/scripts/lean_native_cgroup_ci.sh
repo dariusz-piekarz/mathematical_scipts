@@ -20,4 +20,11 @@ result = unittest.TextTestRunner(verbosity=2).run(suite)
 sys.exit(0 if result.wasSuccessful() and result.testsRun == 2 and not result.skipped else 1)'
 
 # Exercise integrated network and memory snapshots under the same delegation.
-exec "$1" scripts/lean_native_netns_ci.py --memory-group
+if [ "$#" -eq 1 ]; then
+  exec "$1" scripts/lean_native_netns_ci.py --memory-group
+fi
+if [ "$#" -eq 5 ] && [ "$2" = "--ollama-smoke" ]; then
+  exec "$1" scripts/lean_native_netns_ci.py "$2" "$3" "$4" "$5"
+fi
+echo "Invalid native fixture arguments" >&2
+exit 2
