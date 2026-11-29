@@ -1,0 +1,79 @@
+name: HA05 candidate relocation and PDF audit
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'audits/harmonic_analysis/candidates/ha05-mean-convergence.tex'
+      - 'catalog/ha05_relocation_draft.json'
+      - 'tools/stage_ha05_candidate.py'
+      - '.github/workflows/harmonic-analysis-ha05-draft.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ha05-draft-pdf
+  cancel-in-progress: false
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Stage HA05 in disposable checkout
+        run: python tools/stage_ha05_candidate.py
+      - name: Validate active catalog and reference invariants
+        run: python3 tools/audit_distribution_harmonic_split.py
+      - name: Validate resolver regression
+        run: |
+          python -m pip install -r application/requirements.txt
+          python -m unittest discover -s application/tests -p test_distribution_harmonic_split.py
+      - name: Compile AF reference context
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: functional_analysis.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile DT reference context
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: distribution_theory.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile active HA
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: harmonic_analysis.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Verify PDF, dynamic TOC and final log
+        run: |
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          p = Path('books/pl/harmonic_analysis')
+          assert p.with_suffix('.pdf').stat().st_size > 10000
+          plan = json.loads(Path('catalog/distribution_harmonic_split_plan.json').read_text())
+          expected = [str(int(r['new_document'].split('-')[1])) for r in plan['chapters'] if r['new_document'] and r['new_document'].startswith('HA-') and r['target_path']]
+          ids = re.findall(r'\\contentsline\s*\{section\}\s*\{\\numberline\s*\{([^}]+)\}', p.with_suffix('.toc').read_text())
+          assert ids == expected, (ids, expected)
+          log = p.with_suffix('.log').read_text(errors='replace')
+          for pattern in (r'Undefined control sequence', r'There were undefined references', r'There were multiply-defined labels', r'LaTeX Warning: (Reference|Citation).*undefined', r'Overfull \\hbox', r'Overfull \\vbox', r'Missing character', r'destination with the same identifier', r'Missing DT reference', r'Rerun to get cross-references right', r'Label\(s\) may have changed', r'(?m)^! '):
+              hits = [line for line in log.splitlines() if re.search(pattern, line)]
+              assert not hits, (pattern, hits[:15])
+          print('HA PDF, TOC and final log PASS')
+          PY
+      - name: Archive PDF and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harmonic-analysis-ha05-candidate
+          path: |
+            books/pl/harmonic_analysis.pdf
+            books/pl/harmonic_analysis.log
+            books/pl/harmonic_analysis.toc
+            books/pl/harmonic_analysis.aux
+          if-no-files-found: warn
