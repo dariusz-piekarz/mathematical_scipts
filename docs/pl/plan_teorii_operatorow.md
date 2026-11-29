@@ -74,3 +74,5 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 - OP01, stabilizacja 03: pierwsza czysta kontrola na poprawionym blobie e46f702eaadb195e84dbba5efbc6cc237f2e0372; CI OP 46236383713 PASS, pobrany i sprawdzony PDF 7 stron. CI Atlasu 46204804155 PASS na poprzedniej rewizji. Raport `audits/operator_theory/OP01-audyt-stabilizacyjny-03-2026-11-29.md`. Niezależny audyt i cross-check archiwum pozostają otwarte.
 
 - OP01, stabilizacja 04: cross-check ukierunkowany ujawnił pełne powtórzenie dowodu zupełności z AM2-01. Zastąpiono je odsyłaczem przy zachowaniu etykiety OP, dodano odsyłacze LA21 i AF28. W AM2-07 i AF31 istnieją wspólne historyczne etykiety algebr Banacha: rozwiązać przy migracji OP09, nie zmieniać ich teraz. Licznik czystych stabilizacji wyzerowany, nowe CI wymagane. Raport `audits/operator_theory/OP01-audyt-stabilizacyjny-04-2026-11-29.md`.
+
+- OP01, stabilizacja 05: pierwsza czysta stabilizacja po deduplikacji, bez zmian źródła; CI OP 46236946342 PASS, terminologia PASS, 7-stronicowy PDF skontrolowany. CI Atlasu completed/success. Raport `audits/operator_theory/OP01-audyt-stabilizacyjny-05-2026-11-29.md`.
