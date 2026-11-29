@@ -65,5 +65,35 @@ class OP28Candidate(unittest.TestCase):
             self.assertEqual(mul(A,A), [[e*x for x in row] for row in A])
             self.assertEqual(mul(B,B), [[e*x for x in row] for row in B])
 
+
+    def test_interpolants_and_orthogonal_basis(self):
+        points = [F(4,5), F(1,5), F(2,5)]
+        polynomials = [
+            lambda z: F(25,6)*(z-F(1,5))*(z-F(2,5)),
+            lambda z: F(25,3)*(z-F(4,5))*(z-F(2,5)),
+            lambda z: -F(25,2)*(z-F(4,5))*(z-F(1,5)),
+        ]
+        self.assertEqual([[p(z) for z in points] for p in polynomials],
+                         [[1,0,0],[0,1,0],[0,0,1]])
+        K = [[F(25,8),F(25,17),F(5,3)],
+             [F(25,17),F(25,8),F(5,3)],
+             [F(5,3),F(5,3),F(25,17)]]
+        a = F(34,15)
+        basis = [[0,0,1],[1,-1,0],[1,1,-a]]
+        def gram(u,v):
+            return sum(u[i]*K[i][j]*v[j] for i in range(3) for j in range(3))
+        self.assertEqual([[gram(u,v) for v in basis] for u in basis],
+                         [[F(25,17),0,0],[0,F(225,68),0],[0,0,F(1001,612)]])
+        for eps, diag in [(1,[F(4,5),F(1,5),F(2,5)]),
+                          (-1,[F(1,5),F(4,5),F(2,5)])]:
+            # Matrices of the adjoints before normalizing the basis.
+            M = [[F(2,5),eps*3*a/10,a/10],
+                 [0,F(1,2),F(eps*3,10)],
+                 [0,F(eps*3,10),F(1,2)]]
+            for j in range(3):
+                self.assertEqual([diag[i]*basis[j][i] for i in range(3)],
+                                 [sum(basis[k][i]*M[k][j] for k in range(3))
+                                  for i in range(3)])
+
 if __name__ == "__main__":
     unittest.main()
