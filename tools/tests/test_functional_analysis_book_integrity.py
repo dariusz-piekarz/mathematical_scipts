@@ -35,6 +35,9 @@ class FunctionalAnalysisBook(unittest.TestCase):
         book, paths, texts = sources()
         expected = [i for i in IDS if not (dt_active() and i.isdigit()
                                           and 17 <= int(i) <= 25)]
+        op_migration = json.loads((ROOT / "catalog/operator_theory_migration.json").read_text(encoding="utf-8"))
+        if op_migration["status"] in {"active_pending_validation", "active"}:
+            expected.remove("29")
         self.assertEqual([p.name.split("-")[0] for p in paths], expected)
         self.assertEqual(len(set(paths)), len(expected))
         self.assertEqual(set(paths), set(CHAPTERS.glob("*.tex")))

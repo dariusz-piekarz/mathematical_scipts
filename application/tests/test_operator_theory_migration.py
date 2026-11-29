@@ -22,13 +22,25 @@ class OperatorTheoryMigrationTest(unittest.TestCase):
         old = [a["old_label"] for a in aliases]
         self.assertEqual(len(old), 23)
         self.assertEqual(len(set(old)), len(old))
-        self.assertCountEqual(old, labels(manifest["source_path"]))
+        active = manifest["status"] in {"active_pending_validation", "active"}
+        source = manifest["archive_path"] if active else manifest["source_path"]
+        self.assertCountEqual(old, labels(source))
         for alias in aliases:
             target = manifest["target_paths"][alias["target_document"]]
             self.assertIn(alias["target_label"], labels(target))
         books = json.loads(read("catalog/books.json"))["books"]
         registered = {p for b in books for p in b["chapters"]}
-        self.assertIn(manifest["source_path"], registered)
+        if active:
+            self.assertNotIn(manifest["source_path"], registered)
+            self.assertFalse((ROOT / manifest["source_path"]).exists())
+            self.assertNotIn(manifest["archive_path"], registered)
+            config = json.loads(read("application/config/ALIASY_PO_SCALENIACH.json"))
+            keys = {(a["old_document"], a["old_label"], a["target_document"], a["target_label"])
+                    for a in config["qualified_label_aliases"]}
+            for a in aliases:
+                self.assertIn((a["old_document"], a["old_label"], a["target_document"], a["target_label"]), keys)
+        else:
+            self.assertIn(manifest["source_path"], registered)
         self.assertTrue(set(manifest["target_paths"].values()) <= registered)
 
         # Report actual consumers in the checked-out revision, not search-index

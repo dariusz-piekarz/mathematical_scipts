@@ -1,12 +1,18 @@
-name: Functional analysis - chapter 29 audit
+name: Operator theory - migrated AF29 audit
 
 on:
   push:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'chapters/pl/functional_analysis/29-*.tex'
+      - 'chapters/pl/operator_theory/04-*.tex'
+      - 'chapters/pl/operator_theory/05-*.tex'
+      - 'chapters/pl/operator_theory/06-*.tex'
+      - 'sources/pl/operator_theory_migration_archive/29-operatory-ograniczone-i-zwarte-kryteria-i-idealy.tex'
+      - 'catalog/operator_theory_migration.json'
+      - 'application/tests/test_operator_theory_migration.py'
       - 'tools/tests/test_functional_analysis_ch29.py'
+      - '.github/workflows/functional-analysis-ch29.yml'
   workflow_dispatch:
 
 permissions:
@@ -18,41 +24,23 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Check chapter 29 compact operator regressions
+      - name: Historical numerical and proof regressions
         run: python3 tools/tests/test_functional_analysis_ch29.py
-      - name: Prepare chapter context from the current AF inventory
-        id: context
-        run: python3 tools/prepare_functional_analysis_context.py 29
-      - name: Compile chapter 29 with complete 01-29 reference context
+      - name: Verify active migration and consumers
+        run: python3 application/tests/test_operator_theory_migration.py
+      - name: Compile actual OP master
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: functional_analysis_ch29_context_ci.tex
+          root_file: operator_theory.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
-      - name: Verify PDF, chapter heading, mathematical content and cross-references
+      - name: Verify OP diagnostics
         run: |
-          if ! command -v pdfinfo >/dev/null || ! command -v pdftotext >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq poppler-utils
-          fi
-          test -s books/pl/functional_analysis_ch29_context_ci.pdf
-          test -s books/pl/functional_analysis_ch29_context_ci.log
-          if grep -E 'Undefined control sequence|There were undefined references|LaTeX Warning: (Reference|Citation).*undefined|Overfull \\hbox|Missing character' books/pl/functional_analysis_ch29_context_ci.log; then
-            echo 'Chapter 29 LaTeX diagnostics failed.'
-            exit 1
-          fi
-          pdfinfo books/pl/functional_analysis_ch29_context_ci.pdf
-          pdftotext -layout books/pl/functional_analysis_ch29_context_ci.pdf books/pl/functional_analysis_ch29_context_ci.txt
-          grep -q 'Operatory ograniczone i zwarte' books/pl/functional_analysis_ch29_context_ci.txt
-          grep -q 'Trzy kryteria zwartości' books/pl/functional_analysis_ch29_context_ci.txt
-          grep -q 'Norma istotna identyczności' books/pl/functional_analysis_ch29_context_ci.txt
-      - name: Upload PDF and diagnostic logs
-        if: always()
-        uses: actions/upload-artifact@v4
+          test -s books/pl/operator_theory.pdf
+          if grep -Ei 'Undefined control sequence|undefined references|multiply defined labels|Overfull \\hbox|Missing character' books/pl/operator_theory.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
         with:
-          name: functional-analysis-ch29-pdf
+          name: migrated-af29-op-pdf
           path: |
-            books/pl/functional_analysis_ch29_context_ci.pdf
-            books/pl/functional_analysis_ch29_context_ci.log
-            books/pl/functional_analysis_ch29_context_ci.txt
-          if-no-files-found: warn
+            books/pl/operator_theory.pdf
+            books/pl/operator_theory.log

@@ -5,7 +5,10 @@ from pathlib import Path
 from fractions import Fraction as F
 
 DIR = Path(__file__).resolve().parents[2] / "chapters/pl/functional_analysis"
-S = next(DIR.glob("29-*.tex")).read_text(encoding="utf-8")
+# Historical regression suite: keep the exact pre-migration snapshot, while
+# the application migration suite checks the active successor labels.
+ARCHIVE = Path(__file__).resolve().parents[2] / "sources/pl/operator_theory_migration_archive/29-operatory-ograniczone-i-zwarte-kryteria-i-idealy.tex"
+S = ARCHIVE.read_text(encoding="utf-8")
 
 class Chapter29(unittest.TestCase):
     def test_structure(self):
@@ -20,7 +23,7 @@ class Chapter29(unittest.TestCase):
                 self.assertEqual(stack.pop(), env)
         self.assertFalse(stack)
         ctx = "\n".join(p.read_text(encoding="utf-8") for p in DIR.glob("*.tex")
-                        if p.name[:2].isdigit() and int(p.name[:2]) <= 29)
+                        if p.name[:2].isdigit() and int(p.name[:2]) <= 29) + "\n" + S
         for ref in re.findall(r"\\ref\{([^}]+)\}", S):
             self.assertIn(r"\label{" + ref + "}", ctx)
 

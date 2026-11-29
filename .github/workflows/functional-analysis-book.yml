@@ -20,6 +20,8 @@ on:
       - 'tools/tests/test_distribution_theory_restructure.py'
       - 'chapters/pl/distribution_theory/**'
       - 'catalog/distribution_theory_migration.json'
+      - 'catalog/operator_theory_migration.json'
+      - 'tools/prepare_functional_analysis_context.py'
       - 'tools/tests/distribution_migration_sources.py'
       - 'tools/tests/test_distribution_theory_foundations.py'
       - 'tools/tests/test_functional_analysis_*.py'
@@ -122,6 +124,9 @@ jobs:
           catalog = json.loads(Path('../../catalog/books.json').read_text())
           if any(b['id'] == 'distribution_theory' for b in catalog['books']):
               expected = [i for i in expected if not (i.isdigit() and 17 <= int(i) <= 25)]
+          op_migration = json.loads(Path('../../catalog/operator_theory_migration.json').read_text())
+          if op_migration['status'] in {'active_pending_validation', 'active'}:
+              expected.remove('29')
           plan = json.loads(Path('../../catalog/distribution_harmonic_split_plan.json').read_text())
           for prefix, master in [('DT','distribution_theory'),('HA','harmonic_analysis')]:
               toc = Path(master+'.toc').read_text()

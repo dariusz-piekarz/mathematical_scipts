@@ -19,6 +19,9 @@ def prepare(chapter):
     ids = [f"{i:02d}" for i in range(1,16)] + ["15A","15B"] + [f"{i:02d}" for i in range(16,34)]
     if active:
         ids = [i for i in ids if not (i.isdigit() and 17 <= int(i) <= 25)]
+    migration = json.loads((ROOT / "catalog/operator_theory_migration.json").read_text(encoding="utf-8"))
+    if migration["status"] in {"active_pending_validation", "active"}:
+        ids.remove("29")
     actual = [Path(p).name.split("-", 1)[0] for p in inputs]
     assert actual == ids, (actual, ids)
     # The last three historical audits deliberately use the full book.
