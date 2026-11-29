@@ -1,13 +1,24 @@
-"""Static and exact arithmetic regressions for the OP28 candidate."""
+"""Static and exact arithmetic regressions for active OP28."""
 from fractions import Fraction as F
 from pathlib import Path
 import re
+import json
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-PATH = ROOT / "sources/pl/operator_theory_candidate/28-nierownosci-na-kuli-i-polidysku-dla-macierzy.tex"
+PATH = ROOT / "chapters/pl/operator_theory/28-nierownosci-na-kuli-i-polidysku-dla-macierzy.tex"
 
-class OP28Candidate(unittest.TestCase):
+class OP28Active(unittest.TestCase):
+    def test_catalog_and_master(self):
+        catalog = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))
+        book = next(b for b in catalog["books"] if b["id"] == "operator_theory")
+        master = (ROOT / book["entrypoint"]).read_text(encoding="utf-8")
+        inputs = re.findall(r"\\input\{\.\./\.\./(chapters/pl/operator_theory/[^}]+)\}", master)
+        self.assertEqual(inputs, book["chapters"])
+        self.assertEqual(len(inputs), len(set(inputs)))
+        self.assertIn(PATH.relative_to(ROOT).as_posix(), inputs)
+        self.assertFalse((ROOT / "sources/pl/operator_theory_candidate/28-nierownosci-na-kuli-i-polidysku-dla-macierzy.tex").exists())
+
     def test_inventory(self):
         s = PATH.read_text(encoding="utf-8")
         labels = re.findall(r"\\label\{([^}]+)\}", s)

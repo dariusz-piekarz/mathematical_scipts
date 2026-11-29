@@ -565,6 +565,31 @@ class ParserTests(unittest.TestCase):
         ):
             self.assertIn(target, targets)
 
+    def test_operator_theory_twenty_eighth_chapter_references(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/28-nierownosci-na-kuli-i-polidysku-dla-macierzy.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-28")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        targets = {r.target for r in doc.references}
+        for target in (
+            "thm:op26-drury",
+            "ex:op26-multiplier-vs-sup",
+            "def:op27-schur-agler",
+            "thm:op23-kv",
+            "thm:op19-von-neumann",
+            "cor:op22-ando-inequality",
+            "lem:op28-two-point-schwarz",
+            "thm:op28-dimension-reduction",
+            "thm:op28-two-by-two",
+            "lem:op28-three-density",
+            "thm:op26-da-space",
+            "thm:op26-shift",
+            "thm:op24-power-calculus",
+            "ex:op28-three-point-counterexample",
+        ):
+            self.assertIn(target, targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))
