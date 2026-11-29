@@ -66,3 +66,5 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 - Audyt: stabilizacja do zera usterek, niezależna kontrola, testy, CI i rzeczywisty PDF przed odebraniem rozdziału. Na tym etapie brak potwierdzonej kompilacji, CI i PDF OP.
 
 - Raport wstępny OP01: `audits/operator_theory/OP01-audyt-wstepny-2026-11-29.md`.
+
+- OP01, stabilizacja 01: poprawiono identyfikatory Atlasu FA-04/FA-13 oraz luki w uzasadnieniach. 13 etykiet, 4 lokalne i 4 zewnętrzne wystąpienia odsyłaczy sprawdzone statycznie. Nadal kandydat; aktywacja wymaga mapowania OP w parserze i generatorze oraz preambuły eksportowej. Raport `audits/operator_theory/OP01-audyt-stabilizacyjny-01-2026-11-29.md`.
