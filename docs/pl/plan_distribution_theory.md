@@ -24,7 +24,7 @@ Zachować istniejące wyniki; zweryfikować kompletność i szczegółowość do
 
 #### DT-03 — Dystrybucje i topologie przestrzeni dystrybucji
 
-**ISTNIEJE — audyt pokrycia.** Dawny DT-03. [Źródło](../../chapters/pl/distribution_theory/03-przestrzen-dystrybucji-i-topologie.tex).
+**AKTYWNY — rozpoczęto ponowny audyt szczegółowości według standardu DG-01; kompilacja i kontrola niezależna oczekują.** Dawny DT-03. [Źródło](../../chapters/pl/distribution_theory/03-przestrzen-dystrybucji-i-topologie.tex).
 
 Zachować istniejące wyniki; zweryfikować kompletność i szczegółowość dowodów, przykłady i odsyłacze.
 
