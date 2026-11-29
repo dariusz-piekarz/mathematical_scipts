@@ -61,6 +61,20 @@ class ParserTests(unittest.TestCase):
                        "LA-13::thm:lin13-commuting-projections"):
             self.assertIn(target, targets)
 
+    def test_operator_theory_third_chapter_references(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/03-dodatni-pierwiastek-izometrie-czesciowe-i-rozklad-polarny.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-03")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        targets = {r.target for r in doc.references}
+        for target in ("prop:op01-banach", "prop:op01-kernel-range",
+                       "prop:op02-positive-powers", "lem:op02-positive-cs",
+                       "prop:op02-projection", "thm:op03-positive-root",
+                       "prop:op03-partial-character", "ex:op02-shift",
+                       "FA-32::thm:polar-decomp32", "LA-15::thm:lin15-polar"):
+            self.assertIn(target, targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))
