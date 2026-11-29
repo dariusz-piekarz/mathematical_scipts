@@ -11,6 +11,7 @@ on:
       - 'tools/scripts/rtpc_migration_plan.py'
       - 'tools/scripts/rtpc_registration_payload.py'
       - 'tools/scripts/rtpc_am1_cutover.py'
+      - 'tools/scripts/rtpc_am2_cutover.py'
       - 'catalog/extended_differentiation_integration_structure.json'
       - 'application/backend/latex_parser.py'
       - 'application/config/preambles/RTPC.tex'
@@ -86,6 +87,7 @@ jobs:
           python-version: '3.12'
       - name: Materialize isolated AM1 migration
         run: |
+          python tools/scripts/rtpc_migration_references.py --source-root am1-cutover --output am1-original-inventory.json
           python tools/scripts/rtpc_am1_cutover.py --source-root am1-cutover
           git -C am1-cutover add -N .
           git -C am1-cutover diff --binary > am1-cutover.patch
@@ -130,6 +132,34 @@ jobs:
             am1-cutover/books/pl/mathematical_analysis_i.log
             am1-cutover/books/pl/extended_differentiation_integration.pdf
             am1-cutover/books/pl/extended_differentiation_integration.log
+          if-no-files-found: warn
+      - name: Materialize isolated AM2 migration
+        run: |
+          python tools/scripts/rtpc_am2_cutover.py --source-root am1-cutover --inventory am1-original-inventory.json
+          git -C am1-cutover add -N .
+          git -C am1-cutover diff --binary > am1-am2-cutover.patch
+      - name: Compile reduced AM2 against RTPC
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: mathematical_analysis_ii.tex
+          working_directory: am1-cutover/books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Verify AM2 diagnostics
+        run: |
+          cd am1-cutover/books/pl
+          test -s mathematical_analysis_ii.pdf
+          test -s mathematical_analysis_ii.log
+          if grep -E 'Undefined control sequence|There were undefined references|There were multiply-defined labels|LaTeX Warning: (Reference|Citation).*undefined|Overfull \\hbox|Missing character|destination with the same identifier' mathematical_analysis_ii.log; then
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtpc-am1-am2-cutover-trial
+          path: |
+            am1-am2-cutover.patch
+            am1-cutover/books/pl/mathematical_analysis_ii.pdf
+            am1-cutover/books/pl/mathematical_analysis_ii.log
           if-no-files-found: warn
   latex:
     runs-on: ubuntu-latest
