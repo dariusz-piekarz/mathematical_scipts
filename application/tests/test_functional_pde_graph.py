@@ -23,13 +23,13 @@ class FunctionalPDEGraphTest(unittest.TestCase):
             ("PDE-07", "FA-20", "thm:dist-deriv-cont20"),
             ("PDE-07", "FA-21", "thm:strong-mollification21"),
             ("PDE-08", "FA-22", "thm:fourier-auto-tempered22"),
-            ("PDE-12", "FA-30", "thm:fredholm-hilbert30"),
+            ("PDE-12", "OP-05", "thm:op05-fredholm-hilbert"),
             ("PDE-12", "FA-33", "thm:selfadjoint-range33"),
             ("FA-19", "PDE-07", "def:pde7-distribution"),
             ("FA-20", "PDE-07", "def:pde7-derivative"),
             ("FA-21", "PDE-07", "thm:pde7-mollify"),
             ("FA-22", "PDE-08", "def:pde8-distFT"),
-            ("FA-30", "PDE-12", "thm:pde12-general-fredholm"),
+            ("OP-05", "PDE-12", "thm:pde12-general-fredholm"),
             ("FA-33", "PDE-12", "def:pde12-adjoint"),
         )
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
