@@ -1,0 +1,179 @@
+# Plan rozbudowy: Analiza harmoniczna (HA)
+
+Stan bazowy 29.11.2026 po podziale: 15 aktywnych, 10 nowych, 25 docelowo. [Pierwotny plan wspólny](../../catalog/distribution_theory_structure_plan.json); [manifest migracji](../../catalog/distribution_harmonic_split_plan.json).
+
+## Zasady
+
+Zachować etykiety, aliasy, dowody i istniejące źródła. Nie dublować DT, HA, AF, ME ani PDE. Dla aktywnych rozdziałów najpierw sprawdzić pokrycie. Nowe rozdziały aktywować dopiero po opracowaniu materiału. Każdy etap: szczegółowe dowody, notacja, terminologia, odsyłacze, rysunki, kompilacja, kontrola PDF i niezależny audyt kontrolny. Status istniejącego źródła nie oznacza pełnego audytu. Poniższe doprecyzowania zakresu to proponowane kryteria ukończenia wcześniej przyjętych tematów.
+
+## Rozdziały
+
+### Szeregi Fouriera
+
+#### HA-01 — Układy ortogonalne i współczynniki Fouriera
+
+**ISTNIEJE — sprawdzić i uzupełnić.** Dawny DT-24. [Źródło](../../chapters/pl/harmonic_analysis/01-uklady-ortogonalne-i-wspolczynniki-fouriera.tex).
+
+Klasyczna teoria szeregów Fouriera funkcji okresowych na R: okres 2π i dowolny okres 2L, postać rzeczywista i zespolona, wyprowadzenie wzorów na współczynniki, ortogonalność, przedłużenia okresowe, rozwinięcia sinusowe i cosinusowe funkcji zadanych na przedziale; przykłady obliczeniowe i rysunki.
+
+#### HA-02 — Jądro Dirichleta i zbieżność punktowa
+
+**NOWY.** Dawny DT-25.
+
+Jądro Dirichleta, wzór na sumy częściowe, klasyczne warunki Dirichleta i Diniego, wartości w punktach skoku, przykłady i rysunki.
+
+#### HA-03 — Jądra Fejéra i Poissona, metody sumowalności i Parseval
+
+**ISTNIEJE — sprawdzić i uzupełnić.** Dawny DT-26. [Źródło](../../chapters/pl/harmonic_analysis/03-jadra-fejera-i-poissona.tex).
+
+Jądra Fejéra i Poissona, metody Cesàro i Abela, aproksymacja jedności na okręgu, zupełność układu trygonometrycznego i tożsamość Parsevala.
+
+#### HA-04 — Zbieżność jednostajna, zjawisko Gibbsa i rozbieżność
+
+**ISTNIEJE — sprawdzić i uzupełnić.** Dawny DT-27. [Źródło](../../chapters/pl/harmonic_analysis/04-zbieznosc-jednostajna-i-punktowa.tex).
+
+Zbieżność jednostajna i bezwzględna, warunki wynikające z regularności funkcji, zjawisko Gibbsa z ilustracjami, kontrprzykłady rozbieżności.
+
+#### HA-05 — Sumowalność i zbieżność średnich w Lp
+
+**NOWY.** Dawny DT-28.
+
+Zbieżność średnich Fejéra i Poissona w Lp, rozróżnienie średnich i zwykłych sum częściowych; M. Riesz przez odsyłacz do HA15, sformułowanie i konsekwencje Carlesona–Hunta bez pełnego dowodu (dawny DT58).
+
+#### HA-06 — Wielowymiarowe szeregi Fouriera i dystrybucje okresowe
+
+**NOWY.** Dawny DT-29.
+
+Szeregi Fouriera na torusie wielowymiarowym i dystrybucje okresowe, po uprzednim rozwinięciu klasycznej teorii jednowymiarowej.
+
+### Dyskretna analiza Fouriera
+
+#### HA-07 — Dyskretna transformacja Fouriera
+
+**NOWY.** Dawny DT-30.
+
+DFT, odwrotność, ortogonalność, Parseval, splot dyskretny i cykliczny oraz twierdzenie o splocie; przykłady.
+
+#### HA-08 — Algorytmy szybkiej transformacji Fouriera
+
+**NOWY.** Dawny DT-31.
+
+FFT Cooleya–Tukeya, złożoność, odwrotna FFT, kod; zwięźle próbkowanie, Shannon, aliasing i okna.
+
+### Całki osobliwe i klasyczna analiza harmoniczna
+
+#### HA-09 — Operator maksymalny Hardy'ego–Littlewooda
+
+**ISTNIEJE — sprawdzić i uzupełnić.** Dawny DT-41. [Źródło](../../chapters/pl/harmonic_analysis/09-operator-maksymalny.tex).
+
+Kontrola twierdzeń pokryciowych, słabego typu (1,1), silnego typu (p,p), różniczkowania całek i aproksymacji.
+
+#### HA-10 — Interpolacja rzeczywista i twierdzenie Marcinkiewicza
+
+**ISTNIEJE — sprawdzić i uzupełnić.** Dawny DT-42. [Źródło](../../chapters/pl/harmonic_analysis/10-interpolacja-rzeczywista.tex).
+
+Kontrola interpolacji rzeczywistej, funkcji rozkładu i twierdzenia Marcinkiewicza; właściwy rachunek Lorentza w HA19.
+
+#### HA-11 — Wartości główne, jądra całek osobliwych i mnożniki L2
+
+**ISTNIEJE — sprawdzić i uzupełnić.** Dawny DT-43. [Źródło](../../chapters/pl/harmonic_analysis/11-wartosci-glowne-i-mnozniki-l2.tex).
+
+Kontrola wartości głównych, jąder i mnożników L2; nie powielać HA12–16.
+
+#### HA-12 — Transformacja Hilberta
+
+**ISTNIEJE — rozwinięty, kontrola do potwierdzenia.** Dawny DT-44. [Źródło](../../chapters/pl/harmonic_analysis/12-transformacja-hilberta.tex).
+
+Kontrola istniejącej teorii Hilberta, Poissona, H2 i wersji okresowej; M. Riesz i przypadki końcowe w HA15/21.
+
+#### HA-13 — Transformaty Riesza
+
+**ISTNIEJE — rozwinięty, kontrola do potwierdzenia.** Dawny DT-45. [Źródło](../../chapters/pl/harmonic_analysis/13-transformaty-riesza.tex).
+
+Kontrola transformat Riesza w L2, projekcji Helmholtza i Stokesa; teoria Lp i końcowa w HA15/21.
+
+#### HA-14 — Rozkład i teoria Calderóna–Zygmunda
+
+**ISTNIEJE — audyt rozpoczętej rozbudowy zakończony.** Dawny DT-46. [Źródło](../../chapters/pl/harmonic_analysis/14-rozklad-i-teoria-calderona-zygmunda.tex).
+
+Istniejąca rozbudowa i audyt rozkładu CZ, warunku Hörmandera, typów słabych i mocnych oraz przedłużenia L1 zakończone przed podziałem.
+
+#### HA-15 — Maksymalne obcięcia i zbieżność wartości głównych
+
+**ISTNIEJE — audyt rozpoczętej rozbudowy zakończony.** Dawny DT-47. [Źródło](../../chapters/pl/harmonic_analysis/15-maksymalne-obciecia-i-zbieznosc.tex).
+
+Maksymalne obcięcia, Cotlar, zbieżność wartości głównych, M. Riesz i rachunek Lp Riesza; kontrola po migracji.
+
+#### HA-16 — Mnożniki Fouriera i twierdzenie Michlina–Hörmandera
+
+**ISTNIEJE — audyt rozpoczętej rozbudowy zakończony.** Dawny DT-48. [Źródło](../../chapters/pl/harmonic_analysis/16-mnozniki-fouriera-michlin-hormander.tex).
+
+Michlin–Hörmander, kryterium dyadyczne, zastosowania eliptyczne, ciepło i resolwenta; kontrola po migracji.
+
+#### HA-17 — Potencjały Riesza i twierdzenie Hardy'ego–Littlewooda–Sobolewa
+
+**NOWY.** Dawny DT-49.
+
+Jądro Riesza, transformata, skalowanie, HLS z dowodem (np. oszacowanie Hedberga), słaby typ dla p=1, warunki wykładników i zastosowania do Sobolewa; bez ostrych stałych.
+
+#### HA-18 — Potencjały Bessela, przestrzenie Sobolewa i zasada nieoznaczoności
+
+**ISTNIEJE — rozwinięty, kontrola do potwierdzenia.** Dawny DT-50. [Źródło](../../chapters/pl/harmonic_analysis/18-potencjaly-bessela-sobolew-i-nieoznaczonosc.tex).
+
+Istniejące potencjały Bessela, Sobolew, zanurzenia, dualność i nieoznaczoność; kontrola braków i PDF, bez powielania PDE.
+
+#### HA-19 — Przestrzenie Lorentza i przestrzenie interpolacyjne
+
+**NOWY.** Dawny DT-51.
+
+Funkcja rozkładu, przestawienie malejące, L^{p,q}, relacje z Lp i słabym Lp, zanurzenia, nierówności i interpolacja metodą K.
+
+### Zaawansowana analiza harmoniczna
+
+#### HA-20 — Przestrzenie Hardy'ego
+
+**ISTNIEJE — audyt rozpoczętej rozbudowy zakończony.** Dawny DT-52. [Źródło](../../chapters/pl/harmonic_analysis/20-przestrzenie-hardyego.tex).
+
+Atomy, funkcje maksymalne Poissona, Riesz, Whitney, równoważne charakterystyki H1; audyt merytoryczny zakończony.
+
+#### HA-21 — Przestrzeń BMO i sprzężenie z H1
+
+**ISTNIEJE — audyt rozpoczętej rozbudowy zakończony.** Dawny DT-53. [Źródło](../../chapters/pl/harmonic_analysis/21-bmo-i-dualnosc.tex).
+
+BMO modulo stałe, John–Nirenberg, sprzężenie z H1, przypadki końcowe Hilberta/Riesza; audyt merytoryczny zakończony.
+
+#### HA-22 — Wagi Muckenhoupta i ważone przestrzenie Lp
+
+**NOWY.** Dawny DT-54.
+
+Wagi A_p, A_1 i potrzebny zakres A_infty, przykłady, ważona nierówność maksymalna i podstawowe ważone oszacowania CZ; bez ostrych zależności od charakterystyk.
+
+#### HA-23 — Teoria Littlewooda–Paleya
+
+**NOWY.** Dawny DT-55.
+
+Rozkład dyadyczny, funkcje kwadratowe, nierówności Littlewooda–Paleya dla 1<p<∞, rekonstrukcja i zastosowania do mnożników i Sobolewa.
+
+#### HA-24 — Przestrzenie Besowa i Triebel–Lizorkina
+
+**NOWY.** Dawny DT-56.
+
+Niejednorodne przestrzenie Besowa i Triebel–Lizorkina, niezależność rozkładu w ustalonym zakresie, relacje z Sobolewem i Hölderem, podstawowe zanurzenia; bez pełnej teorii granicznej.
+
+#### HA-25 — Analiza harmoniczna na grupach lokalnie zwartych i dualność Pontriagina
+
+**ISTNIEJE — rozwinięty, kontrola do potwierdzenia.** Dawny DT-57. [Źródło](../../chapters/pl/harmonic_analysis/25-splot-na-grupach.tex).
+
+Kontrola istniejącej analizy na grupach lokalnie zwartych: Haar (ME), splot, reprezentacja regularna, Fourier na grupach abelowych, Bochner, Plancherel, Pontriagin; bez osobnego kursu reprezentacji.
+
+## Kolejność
+
+1. HA17 — potencjały Riesza i HLS.
+2. HA19 — Lorentz i interpolacja.
+3. HA22–24 — wagi, Littlewood–Paley, Besow i Triebel–Lizorkin.
+4. HA01–08 — domknięcie teorii klasycznej, następnie DFT i FFT, w porządku numeracji.
+5. Kontrola istniejących HA09–16, HA18, HA20–21 i HA25; nie powtarzać wykonanej rozbudowy.
+
+## Uzgodnione ograniczenia
+
+Dawny DT32 w HA07; DT33–34 w HA08; DT58 w HA05 (Carleson–Hunt bez pełnego dowodu, M. Riesz w HA15). Transformacja Z (dawny DT40) odłożona. Bez samodzielnego kursu przetwarzania sygnałów i teorii reprezentacji. Miara Haara pozostaje w ME.
