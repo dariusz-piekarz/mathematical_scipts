@@ -210,3 +210,6 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP16: CI książki 46283635698 FAIL (przepełnienie w tożsamości teleskopowej); wzór przeniesiono do osobnego wiersza. Raport `audits/operator_theory/OP16-korekta-skladu-2026-11-29.md`. Ponowny CI/PDF niepotwierdzony.
 - OP17: kandydat `sources/pl/operator_theory_candidate/17-rozklad-wolda.tex`; podprzestrzenie wędrujące, rozkład Wolda, czystość, granice rzutów i maksymalność części unitarnej. Raport `audits/operator_theory/OP17-audyt-wstepny-2026-11-29.md`. Nieaktywny, bez kompilacji i CI.
+
+- OP17, stabilizacja 01: doprecyzowano model unitarny, jednoznaczność, kryteria czystości oraz silne granice rzutów. Kandydat nieaktywny, 0 czystych stabilizacji. Raport `audits/operator_theory/OP17-audyt-stabilizacyjny-01-2026-11-29.md`.
+- OP16 po korekcie składu: Polish mathematical terminology 46284130696: success; Mathematical library application checks 46284130682: in_progress; Operator theory book 46284130751: success; kontrola wizualna otwarta.
