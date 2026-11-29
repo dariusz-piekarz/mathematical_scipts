@@ -619,13 +619,342 @@ parami przemiennych rzutów we wspólnym klasycznym
 kontekście zdaniowym. Nie wynika z niego istnienie
 takiego kontekstu dla wszystkich rzutów na $H$.
 
+
+\section{Ortologika i rachunek nierówności}
+
+Ortologiką nazywamy tutaj logikę zdaniową
+interpretowaną we wszystkich kratach z ortodopełnieniem,
+bez prawa ortomodularnego. Rozszerzenie ortomodularne
+skonstruujemy przez dodanie odpowiedniego schematu.
+Język jest taki sam jak w
+Definicji~\ref{def:ncl-quantum-valuation}, ale
+klasa modeli jest początkowo szersza.
+
+\begin{definicja}[Rachunek ortologiki]
+\label{def:ncl-quantum-orthologic-calculus}
+Sekwenty mają postać $A\Rightarrow B$.
+Przyjmujemy aksjomaty
+\[
+ A\Rightarrow A,\qquad
+ \bot\Rightarrow A,\qquad A\Rightarrow\top,
+\]
+\[
+ A\wedge B\Rightarrow A,\quad
+ A\wedge B\Rightarrow B,\quad
+ A\Rightarrow A\vee B,\quad B\Rightarrow A\vee B,
+\]
+\[
+ A\Rightarrow\neg\neg A,\quad
+ \neg\neg A\Rightarrow A,\quad
+ A\wedge\neg A\Rightarrow\bot,\quad
+ \top\Rightarrow A\vee\neg A.
+\]
+Regułami wnioskowania są
+\[
+ \dfrac{A\Rightarrow B\qquad B\Rightarrow C}
+       {A\Rightarrow C},
+ \qquad
+ \dfrac{C\Rightarrow A\qquad C\Rightarrow B}
+       {C\Rightarrow A\wedge B},
+\]
+\[
+ \dfrac{A\Rightarrow C\qquad B\Rightarrow C}
+       {A\vee B\Rightarrow C},
+ \qquad
+ \dfrac{A\Rightarrow B}{\neg B\Rightarrow\neg A}.
+\]
+Wszystkie litery oznaczają dowolne formuły.
+Dowód jest skończonym drzewem z aksjomatami
+w liściach i instancjami reguł w węzłach.
+Symbol $\vdash_{\mathrm{OL}} A\Rightarrow B$
+oznacza istnienie takiego dowodu.
+\end{definicja}
+
+Nie jest to rachunek wielokontekstowy.
+Przejście od listy przesłanek do ich koniunkcji
+można rozważać osobno, ale nie utożsamiamy
+koniunkcji kratowej z projekcją Sasakiego.
+
+\begin{twierdzenie}[Poprawność ortologiki]
+\label{thm:ncl-quantum-orthologic-soundness}
+Jeżeli $\vdash_{\mathrm{OL}} A\Rightarrow B$,
+to $v(A)\le v(B)$ dla każdego wartościowania
+w dowolnej kracie z ortodopełnieniem.
+\end{twierdzenie}
+\begin{proof}
+Ustalamy kratę i wartościowanie. Indukcję
+prowadzimy względem wysokości dowodu.
+Pierwsze trzy aksjomaty są prawdziwe przez
+zwrotność porządku oraz własności elementów
+najmniejszego i największego. Cztery następne
+wynikają z tego, że infimum jest dolnym
+ograniczeniem, a supremum górnym ograniczeniem.
+Dwa aksjomaty podwójnej negacji są prawdziwe
+przez inwolucyjność ortodopełnienia.
+Dwa ostatnie wynikają z warunków
+$v(A)\wedge v(A)^\perp=0$ i
+$v(A)\vee v(A)^\perp=1$.
+
+Reguła przechodniości zachowuje prawdziwość
+przez przechodniość porządku. Dla reguły
+wprowadzania infimum hipoteza indukcyjna daje
+$v(C)\le v(A)$ i $v(C)\le v(B)$,
+więc $v(C)\le v(A)\wedge v(B)$.
+Dla reguły supremum, z $v(A),v(B)\le v(C)$
+wynika $v(A)\vee v(B)\le v(C)$.
+Ostatnia reguła zachowuje prawdziwość, ponieważ
+ortodopełnienie odwraca porządek.
+Wyczerpuje to wszystkie instancje reguł i aksjomatów.
+\end{proof}
+
+\subsection{Konstrukcja Lindenbauma}
+
+\begin{lemat}[Monotoniczność spójników kratowych]
+\label{lem:ncl-quantum-orthologic-monotonicity}
+Jeżeli dowodliwe są $A\Rightarrow A'$ i
+$B\Rightarrow B'$, to dowodliwe są
+\[
+ A\wedge B\Rightarrow A'\wedge B',
+ \qquad A\vee B\Rightarrow A'\vee B'.
+\]
+\end{lemat}
+\begin{proof}
+Z projekcji $A\wedge B\Rightarrow A$ oraz
+$A\Rightarrow A'$ przez przechodniość dostajemy
+$A\wedge B\Rightarrow A'$. Analogicznie
+otrzymujemy $A\wedge B\Rightarrow B'$.
+Reguła infimum daje pierwszą tezę.
+Dla drugiej tezy składamy $A\Rightarrow A'$
+z $A'\Rightarrow A'\vee B'$ oraz
+$B\Rightarrow B'$ z $B'\Rightarrow A'\vee B'$.
+Reguła supremum zastosowana do tych dwóch
+sekwentów daje $A\vee B\Rightarrow A'\vee B'$.
+\end{proof}
+
+\begin{definicja}[Równoważność dowodowa]
+\label{def:ncl-quantum-lindenbaum-equivalence}
+Piszemy $A\preceq B$, gdy
+$\vdash_{\mathrm{OL}} A\Rightarrow B$.
+Definiujemy $A\sim B$ wtedy i tylko wtedy,
+gdy $A\preceq B$ i $B\preceq A$.
+Przez $[A]$ oznaczamy klasę równoważności $A$,
+a przez $L_{\mathrm{OL}}$ zbiór tych klas.
+\end{definicja}
+
+\begin{twierdzenie}[Krata Lindenbauma ortologiki]
+\label{thm:ncl-quantum-orthologic-lindenbaum}
+Relacja $\sim$ jest kongruencją języka,
+a $L_{\mathrm{OL}}$ jest kratą z ortodopełnieniem
+względem operacji
+\[
+\begin{gathered}
+ [A]\le[B]\Longleftrightarrow A\preceq B,\\
+ [A]\wedge[B]=[A\wedge B],\qquad
+ [A]\vee[B]=[A\vee B],\qquad
+ [A]^\perp=[\neg A],\\
+ 0=[\bot],\qquad 1=[\top].
+\end{gathered}
+\]
+\end{twierdzenie}
+\begin{proof}
+Relacja $\preceq$ jest zwrotna przez aksjomat
+identyczności i przechodnia przez pierwszą regułę.
+Stąd $\sim$ jest relacją równoważności:
+symetria jest częścią jej definicji, a zwrotność
+i przechodniość dziedziczy z $\preceq$.
+Jeżeli $A\sim A'$ i $B\sim B'$, stosujemy
+Lemat~\ref{lem:ncl-quantum-orthologic-monotonicity}
+w obu kierunkach. Otrzymujemy
+$A\wedge B\sim A'\wedge B'$ oraz
+$A\vee B\sim A'\vee B'$.
+Reguła negacji zastosowana do obu nierówności
+$A\preceq A'$ i $A'\preceq A$ daje
+$\neg A\sim\neg A'$.
+Operacje są więc dobrze określone na klasach.
+
+Jeżeli $A\sim A'$ i $B\sim B'$, to z $A\preceq B$
+przez przechodniość wynika $A'\preceq B'$,
+a argument odwrotny jest symetryczny.
+Porządek na klasach jest dobrze określony.
+Jest zwrotny i przechodni, a jeśli
+$[A]\le[B]$ i $[B]\le[A]$, to $A\sim B$,
+czyli $[A]=[B]$.
+
+Aksjomaty projekcji dają
+$[A\wedge B]\le[A],[B]$. Gdy $[C]$ jest
+dolnym ograniczeniem obu klas, reguła infimum
+daje $[C]\le[A\wedge B]$. To jest dokładnie
+własność największego dolnego ograniczenia.
+Aksjomaty włożeń i reguła supremum analogicznie
+dowodzą własności najmniejszego górnego ograniczenia.
+Aksjomaty $\bot\Rightarrow A$ i $A\Rightarrow\top$
+wyznaczają ograniczenia kraty.
+
+Reguła negacji dowodzi odwracania porządku,
+a dwa aksjomaty podwójnej negacji dają
+$([A]^\perp)^\perp=[A]$.
+Z aksjomatu $A\wedge\neg A\Rightarrow\bot$
+i minimalności $[\bot]$ otrzymujemy
+$[A]\wedge[A]^\perp=0$.
+Z aksjomatu $\top\Rightarrow A\vee\neg A$
+i maksymalności $[\top]$ otrzymujemy
+$[A]\vee[A]^\perp=1$.
+Zachodzą wszystkie warunki definicji kraty
+z ortodopełnieniem.
+\end{proof}
+
+\begin{twierdzenie}[Pełność ortologiki]
+\label{thm:ncl-quantum-orthologic-completeness}
+Dla dowolnych formuł $A,B$ zachodzi
+$\vdash_{\mathrm{OL}}A\Rightarrow B$ wtedy
+i tylko wtedy, gdy $v(A)\le v(B)$ przy każdym
+wartościowaniu w każdej kracie z ortodopełnieniem.
+\end{twierdzenie}
+\begin{proof}
+Implikacja od lewej do prawej jest
+Twierdzeniem~\ref{thm:ncl-quantum-orthologic-soundness}.
+Odwrotnie, rozważmy kratę
+$L_{\mathrm{OL}}$ i wartościowanie kanoniczne
+$v_0(p)=[p]$ dla każdej zmiennej $p$.
+Indukcja względem budowy formuły daje $v_0(C)=[C]$.
+Dla stałych wynika to z definicji $0,1$;
+dla zmiennych z wyboru $v_0$;
+dla negacji z definicji ortodopełnienia klas;
+dla spójników binarnych z definicji infimum
+i supremum klas. Wszystkie operacje są dobrze
+określone na mocy
+Twierdzenia~\ref{thm:ncl-quantum-orthologic-lindenbaum}.
+Z założonej ważności sekwentu dla tego modelu
+otrzymujemy $[A]\le[B]$, czyli $A\preceq B$.
+To oznacza istnienie żądanego dowodu.
+\end{proof}
+
+\section{Rachunek logiki ortomodularnej}
+
+\begin{definicja}[Rozszerzenie ortomodularne]
+\label{def:ncl-quantum-oml-calculus}
+Rachunek OML otrzymujemy z rachunku OL przez
+dodanie schematu aksjomatu
+\[
+ A\vee B\Rightarrow
+ A\vee\big((A\vee B)\wedge\neg A\big).
+\]
+Piszemy $\vdash_{\mathrm{OML}} A\Rightarrow B$,
+gdy sekwent ma dowód w rozszerzonym rachunku.
+\end{definicja}
+
+\begin{twierdzenie}[Poprawność i pełność rachunku OML]
+\label{thm:ncl-quantum-oml-completeness}
+Sekwent $A\Rightarrow B$ jest dowodliwy w OML
+wtedy i tylko wtedy, gdy jest ważny
+we wszystkich kratach ortomodularnych.
+\end{twierdzenie}
+\begin{proof}
+Aksjomaty i reguły OL są poprawne także
+w kratach ortomodularnych.
+Jeżeli $a=v(A)$ i $b=v(B)$, to $a\le a\vee b$.
+Prawo ortomodularne daje
+\[
+ a\vee b=a\vee((a\vee b)\wedge a^\perp).
+\]
+Nowy aksjomat jest więc prawdziwy przy każdym
+wartościowaniu. Indukcja po drzewie dowodu
+dowodzi poprawności rozszerzenia.
+
+Dla pełności definiujemy $\preceq_{\mathrm{OML}}$
+przez dowodliwość w rozszerzonym rachunku
+i utożsamiamy formuły wzajemnie dowodliwe.
+Wszystkie argumenty konstrukcji Lindenbauma
+pozostają ważne: dowody kongruencji,
+częściowego porządku i własności ortodopełnienia
+korzystały wyłącznie z reguł i aksjomatów OL,
+które nadal są dostępne. Dostajemy kratę
+z ortodopełnieniem $L_{\mathrm{OML}}$.
+Niech $a=[A]\le b=[B]$ w tej kracie.
+Wówczas $a\vee b=b$. Nowy schemat aksjomatu
+daje w ilorazie nierówność
+\[
+ b=a\vee b\le a\vee((a\vee b)\wedge a^\perp)
+            =a\vee(b\wedge a^\perp).
+\]
+Ponieważ $a\le b$ i $b\wedge a^\perp\le b$,
+zachodzi również nierówność przeciwna.
+Krata ilorazowa jest zatem ortomodularna.
+Wartościowanie kanoniczne $v_0(p)=[p]$
+spełnia $v_0(C)=[C]$ dla każdej formuły
+przez tę samą indukcję co dla OL.
+Jeśli sekwent jest ważny we wszystkich
+kratach ortomodularnych, to w szczególności
+$[A]\le[B]$ w tej kracie, co oznacza
+$\vdash_{\mathrm{OML}}A\Rightarrow B$.
+\end{proof}
+
+\begin{przyklad}[Krata sześciokątna]
+\label{ex:ncl-quantum-hexagon}
+Rozważmy sześć różnych elementów
+$0,1,a,b,a^\perp,b^\perp$ uporządkowanych
+w dwa łańcuchy
+\[
+ 0<a<b<1,\qquad 0<b^\perp<a^\perp<1,
+\]
+bez dodatkowych porównań między elementami
+wewnętrznymi różnych łańcuchów.
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=0.8cm]
+\node (one) at (0,3) {$1$};
+\node (b) at (-1,2) {$b$};
+\node (a) at (-1,1) {$a$};
+\node (ap) at (1,2) {$a^\perp$};
+\node (bp) at (1,1) {$b^\perp$};
+\node (zero) at (0,0) {$0$};
+\draw (one)--(b)--(a)--(zero)--(bp)--(ap)--(one);
+\end{tikzpicture}
+\end{center}
+Dla elementów z jednego łańcucha infimum
+i supremum są odpowiednio minimum i maksimum;
+dla elementów wewnętrznych z różnych łańcuchów
+infimum wynosi $0$, a supremum $1$.
+Ortodopełnienie zamienia $0$ z $1$,
+$a$ z $a^\perp$ oraz $b$ z $b^\perp$.
+Jest odwracającą porządek inwolucją:
+nierówność $a<b$ przechodzi na
+$b^\perp<a^\perp$, a relacje z $0,1$
+na relacje z $1,0$. Każdy element wewnętrzny
+i jego ortodopełnienie należą do różnych
+łańcuchów, więc mają infimum $0$ i supremum $1$.
+Krata jest zatem kratą z ortodopełnieniem.
+
+Nie jest jednak ortomodularna, gdyż $a<b$,
+podczas gdy $b\wedge a^\perp=0$ i wobec tego
+$a\vee(b\wedge a^\perp)=a\ne b$.
+Wartościując dwie zmienne jako $a,b$,
+otrzymujemy kontrmodel nowego schematu aksjomatu.
+Na mocy poprawności OL schemat ten nie jest
+dowodliwy w OL. Jest więc rzeczywistym
+rozszerzeniem rachunku, a nie redundantnym aksjomatem.
+\end{przyklad}
+
+\begin{uwaga}[Zakres twierdzeń o pełności]
+\label{rem:ncl-quantum-completeness-scope}
+Pełność OML dotyczy wszystkich krat ortomodularnych.
+Poprawność względem modelu Hilbertowskiego wynika
+z Twierdzenia~\ref{thm:ncl-quantum-hilbert-lattice}.
+Dowód z kraty Lindenbauma nie daje jednak
+reprezentacji tej kraty jako kraty podprzestrzeni
+przestrzeni Hilberta, ani pełności względem samej
+klasy modeli Hilbertowskich. Nie dowodzi również
+eliminacji cięcia w rachunku OL lub OML
+ani rozstrzygalności dowodliwości.
+\end{uwaga}
+
 \section{Dalsze kierunki}
 
 Powyższe wyniki stanowią algebraiczny i Hilbertowski
 punkt wyjścia. Zbadaliśmy także zgodność zdań i wspólne podalgebry Boole'a.
-W dalszej części należy rozwinąć rachunki dowodowe dla
-ortologiki i logiki ortomodularnej oraz reprezentację
-stanów przez operatory gęstości.
+Otrzymaliśmy również poprawność i pełność rachunków
+OL i OML względem ich odpowiednich klas krat.
+W dalszej części zbadamy reprezentację stanów
+przez operatory gęstości.
 Pełność rachunku względem wszystkich krat ortomodularnych
 nie jest automatycznie pełnością względem krat
 domkniętych podprzestrzeni przestrzeni Hilberta.
