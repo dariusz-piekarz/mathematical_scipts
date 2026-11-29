@@ -1,0 +1,410 @@
+\chapter{Logika liniowa i semantyka kategorialna}
+\label{ch:ncl-linear-logic}
+
+W poprzednim rozdziale badaliśmy rachunki, w których
+kolejność i liczba wystąpień formuł mają znaczenie
+(por. Definicję~\ref{def:ncl-substructural-structural-rules}).
+Logika liniowa zachowuje kontrolę liczby wystąpień,
+lecz w swojej zwykłej wersji dopuszcza wymianę.
+Wyróżnia dwie pary spójników: multiplikatywne
+oraz addytywne. Ponadto pozwala wyróżnić formuły,
+dla których wolno korzystać z osłabiania i kontrakcji.
+
+Rozpoczniemy od klasycznej logiki liniowej zdań,
+w której negacja jest inwolucją i stosuje się
+sekwenty jednostronne. Osobno omówimy fragment
+intuicjonistyczny i jego interpretację w kategoriach
+symetrycznych monoidalnie domkniętych. Ogólna teoria
+kategorii monoidalnych, ich koherencji i obiektów
+dualnych pozostaje przedmiotem rozdziałów CAT-19--21
+skryptu \emph{Teoria kategorii}; tutaj wykorzystamy
+te pojęcia do interpretacji konkretnych reguł logicznych.
+
+\section{Język i negacja liniowa}
+
+\subsection{Spójniki i stałe}
+
+\begin{definicja}[Formuły w postaci normalnej względem negacji]
+\label{def:ncl-linear-formulas}
+Niech $p_0,p_1,\ldots$ będą zmiennymi zdaniowymi.
+Dla każdej zmiennej $p$ wprowadzamy drugi literał
+$p^\perp$, syntaktycznie od niej różny.
+Zbiór formuł logiki liniowej jest najmniejszym
+zbiorem zawierającym wszystkie literały $p,p^\perp$,
+cztery stałe $1,\bot,\top,0$ oraz zamkniętym
+na następujące operacje:
+\[
+\begin{array}{ll}
+ A\otimes B,\quad A\mathbin{\bindnasrepma}B
+    & \text{(multiplikatywne)},\\
+ A\mathbin{\&}B,\quad A\oplus B
+    & \text{(addytywne)},\\
+ !A,\quad ?A & \text{(eksponenty)}.
+\end{array}
+\]
+Każda formuła ma skończone drzewo składniowe.
+\end{definicja}
+
+Symbol $\otimes$ oznacza koniunkcję multiplikatywną
+(iloczyn tensorowy), a $\bindnasrepma$ alternatywę
+multiplikatywną (ang. \emph{par}).
+Spójnik $\&$ oznacza koniunkcję addytywną,
+a $\oplus$ alternatywę addytywną.
+Stałe $1,\bot$ są jednostkami odpowiednich
+spójników multiplikatywnych, natomiast
+$\top,0$ jednostkami odpowiednich spójników
+addytywnych. W szczególności nie utożsamiamy
+$1$ z $\top$ ani $\bot$ z $0$.
+Symbol $!$ oznacza eksponent umożliwiający
+kontrolowane ponowne wykorzystanie zasobu,
+natomiast $?$ jest jego odpowiednikiem po negacji.
+Znaczenie tych rozróżnień wynika z reguł rachunku,
+a nie z interpretacji spójników jako zwykłych
+operacji boolowskich.
+
+\begin{definicja}[Negacja liniowa]
+\label{def:ncl-linear-negation}
+Negację $A^\perp$ określamy rekurencyjnie
+na całym zbiorze formuł. Dla literałów i stałych
+przyjmujemy
+\[
+\begin{aligned}
+ (p)^\perp&=p^\perp,& (p^\perp)^\perp&=p,\\
+ 1^\perp&=\bot,& \bot^\perp&=1,\\
+ \top^\perp&=0,& 0^\perp&=\top.
+\end{aligned}
+\]
+Dla spójników binarnych i eksponentów przyjmujemy
+\[
+\begin{aligned}
+ (A\otimes B)^\perp&=A^\perp\bindnasrepma B^\perp,\\
+ (A\bindnasrepma B)^\perp&=A^\perp\otimes B^\perp,\\
+ (A\mathbin{\&}B)^\perp&=A^\perp\oplus B^\perp,\\
+ (A\oplus B)^\perp&=A^\perp\mathbin{\&}B^\perp,\\
+ (!A)^\perp&=?A^\perp,\\
+ (?A)^\perp&=!A^\perp .
+\end{aligned}
+\]
+W ostatnich dwóch równościach prawa strona oznacza
+odpowiednio $?(A^\perp)$ i $!(A^\perp)$.
+\end{definicja}
+
+W ten sposób negacja złożonej formuły jest
+obliczaną operacją na formułach, a nie dodatkowym
+węzłem składniowym. Jej wynik ma negację
+wyłącznie w literałach. Rekurencja jest dobrze
+określona, ponieważ odwołuje się jedynie do
+bezpośrednich argumentów spójników i eksponentów;
+każda formuła jest skończona i ma jednoznacznie
+określony główny symbol.
+
+\begin{twierdzenie}[Inwolucyjność negacji liniowej]
+\label{thm:ncl-linear-negation-involution}
+Dla każdej formuły $A$ zachodzi syntaktyczna
+równość
+\[
+ (A^\perp)^\perp=A.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dowodzimy tezy przez indukcję po budowie formuły.
+Dla $p,p^\perp$ teza wynika z pierwszych dwóch
+równości Definicji~\ref{def:ncl-linear-negation}.
+Dla każdej stałej dwukrotna negacja daje
+\[
+ 1^{\perp\perp}=\bot^\perp=1,\quad
+ \bot^{\perp\perp}=1^\perp=\bot,
+ \qquad
+ \top^{\perp\perp}=0^\perp=\top,\quad
+ 0^{\perp\perp}=\top^\perp=0.
+\]
+Załóżmy teraz, że teza zachodzi dla $U,V$.
+Jeżeli $A=U\otimes V$, to
+\[
+ (A^\perp)^\perp
+ =(U^\perp\bindnasrepma V^\perp)^\perp
+ =(U^\perp)^\perp\otimes(V^\perp)^\perp
+ =U\otimes V.
+\]
+Jeżeli $A=U\bindnasrepma V$, to
+\[
+ (A^\perp)^\perp
+ =(U^\perp\otimes V^\perp)^\perp
+ =(U^\perp)^\perp\bindnasrepma(V^\perp)^\perp
+ =U\bindnasrepma V.
+\]
+Dla spójników addytywnych mamy odpowiednio
+\[
+\begin{aligned}
+ ((U\mathbin{\&}V)^\perp)^\perp
+ &=(U^\perp\oplus V^\perp)^\perp
+ =U\mathbin{\&}V,\\
+ ((U\oplus V)^\perp)^\perp
+ &=(U^\perp\mathbin{\&}V^\perp)^\perp
+ =U\oplus V.
+\end{aligned}
+\]
+W każdej równości końcowej zastosowaliśmy
+założenia indukcyjne dla obu argumentów.
+Dla eksponentów, korzystając z założenia
+indukcyjnego dla $U$, otrzymujemy
+\[
+ ((!U)^\perp)^\perp=(!(U^{\perp\perp}))=!U,
+ \qquad
+ ((?U)^\perp)^\perp=(?(U^{\perp\perp}))=?U.
+\]
+W pierwszym rachunku zastosowaliśmy kolejno
+negację $!$ i $?$; w drugim w odwrotnej kolejności.
+Wyczerpuje to wszystkie przypadki definicji
+formuły.
+\end{proof}
+
+\begin{definicja}[Implikacja liniowa]
+\label{def:ncl-linear-implication}
+Implikacja liniowa jest skrótem składniowym:
+\[
+ A\multimap B:=A^\perp\bindnasrepma B.
+\]
+Nie dodajemy jej jako niezależnego spójnika
+w języku jednostronnym.
+\end{definicja}
+
+\begin{stwierdzenie}[Negacja implikacji liniowej]
+\label{prop:ncl-linear-implication-negation}
+Dla dowolnych formuł $A,B$ mamy
+\[
+ (A\multimap B)^\perp=A\otimes B^\perp.
+\]
+Ponadto $A\multimap B=B^\perp\multimap A^\perp$
+z dokładnością do zamiany argumentów
+spójnika $\bindnasrepma$.
+\end{stwierdzenie}
+\begin{proof}
+Z definicji implikacji, prawa negacji dla
+$\bindnasrepma$ i
+Twierdzenia~\ref{thm:ncl-linear-negation-involution}
+otrzymujemy
+\[
+ (A^\perp\bindnasrepma B)^\perp
+ =(A^\perp)^\perp\otimes B^\perp
+ =A\otimes B^\perp.
+\]
+Z kolei
+$B^\perp\multimap A^\perp
+ =(B^\perp)^\perp\bindnasrepma A^\perp
+ =B\bindnasrepma A^\perp$.
+Jest to wynik zamiany dwóch argumentów
+w formule $A^\perp\bindnasrepma B$.
+Nie twierdzimy, że te dwie formuły mają
+identyczne drzewa składniowe. Ich wzajemną
+dowodliwość uzasadnimy regułami rachunku.
+\end{proof}
+
+\begin{przyklad}[Obliczanie negacji]
+\label{ex:ncl-linear-negation}
+Niech $A=!(p\otimes q^\perp)\mathbin{\&}(r\oplus1)$.
+Wówczas
+\[
+\begin{aligned}
+ A^\perp
+ &=(!(p\otimes q^\perp))^\perp
+     \oplus(r\oplus1)^\perp\\
+ &=?(p^\perp\bindnasrepma q)
+     \oplus(r^\perp\mathbin{\&}\bot).
+\end{aligned}
+\]
+Pierwsze przejście jest prawem negacji dla $\&$;
+w drugim zastosowaliśmy kolejno negację
+eksponentu, iloczynu tensorowego, alternatywy
+addytywnej, literału oraz stałej $1$.
+\end{przyklad}
+
+\section{Sekwenty jednostronne}
+
+\begin{definicja}[Kontekst multizbiorowy]
+\label{def:ncl-linear-context}
+Kontekstem jest skończony multizbiór formuł,
+czyli funkcja $m$ ze zbioru formuł w zbiór
+$\mathbb N_0=\{0,1,\ldots\}$, której nośnik
+$\{A:m(A)>0\}$ jest skończony.
+Wartość $m(A)$ jest liczbą wystąpień $A$.
+Zapis $\Gamma,\Delta$ oznacza sumę
+multizbiorową, czyli dodawanie krotności,
+a zapis $\Gamma,A$ dodanie jednego
+wystąpienia formuły $A$.
+Pusty kontekst $\varepsilon$ ma wszystkie
+krotności równe zero.
+Sekwent jednostronny zapisujemy
+$\vdash\Gamma$. Symbol $\vdash$ jest tutaj
+częścią zapisu sekwentu, a nie samodzielnym
+stwierdzeniem istnienia dowodu.
+\end{definicja}
+
+Konteksty $(p,q)$ i $(q,p)$ opisują ten sam
+multizbiór, natomiast $(p,p,q)$ opisuje inny.
+Równość kontekstów oznacza równość wszystkich
+krotności; nie zależy od kolejności ich wypisania.
+Dodawanie krotności jest łączne i przemienne
+oraz ma element neutralny $\varepsilon$.
+Zatem wymiana jest wbudowana w zapis.
+Nie jest tak z osłabianiem ani kontrakcją:
+dodanie lub usunięcie wystąpienia zmienia
+multizbiór i nie stanowi samej zmiany zapisu.
+
+Dwustronny sekwent, w którym poprzednik
+składa się z formuł $A_1,\ldots,A_m$,
+a następnik z $B_1,\ldots,B_n$, reprezentujemy
+w języku jednostronnym przez
+\[
+ \vdash A_1^\perp,\ldots,A_m^\perp,B_1,\ldots,B_n.
+\]
+Jest to konwencja interpretacji położenia
+formuł; nie oznacza jeszcze twierdzenia
+o równoważności dowolnych rachunków dwustronnych
+i jednostronnych. W szczególności implikacja
+$A\multimap B$ odpowiada parze $A^\perp,B$
+za pośrednictwem reguły dla $\bindnasrepma$.
+
+\subsection{Fragment multiplikatywny}
+
+\begin{definicja}[Rachunek MLL z jednostkami]
+\label{def:ncl-linear-mll}
+Fragment multiplikatywny klasycznej logiki
+liniowej (MLL) ma język ograniczony do
+literałów, $1,\bot,\otimes,\bindnasrepma$.
+W wersji z jednostkami i cięciem przyjmujemy
+aksjomaty oraz reguły
+\[
+ \dfrac{}{\vdash p^\perp,p}\ (\mathrm{ax}),
+ \qquad
+ \dfrac{}{\vdash1}\ (1),
+\]
+\[
+ \dfrac{\vdash\Gamma,A\qquad\vdash\Delta,B}
+       {\vdash\Gamma,\Delta,A\otimes B}\ (\otimes),
+\]
+\[
+ \dfrac{\vdash\Gamma,A,B}
+       {\vdash\Gamma,A\bindnasrepma B}\ (\bindnasrepma),
+ \qquad
+ \dfrac{\vdash\Gamma}{\vdash\Gamma,\bot}\ (\bot),
+\]
+\[
+ \dfrac{\vdash\Gamma,A\qquad\vdash\Delta,A^\perp}
+       {\vdash\Gamma,\Delta}\ (\mathrm{cut}).
+\]
+W aksjomacie $(\mathrm{ax})$ symbol $p$ oznacza
+zmienną zdaniową. W pozostałych regułach
+$A,B$ są dowolnymi formułami fragmentu,
+a $\Gamma,\Delta$ dowolnymi skończonymi
+kontekstami, także pustymi.
+Dowód jest skończonym drzewem sekwentów,
+z liśćmi będącymi aksjomatami i węzłami
+wewnętrznymi odpowiadającymi instancjom reguł.
+Rachunek bez cięcia otrzymujemy, usuwając
+$(\mathrm{cut})$.
+\end{definicja}
+
+W regule $\otimes$ dzielimy kontekst między
+dwie przesłanki: każde wystąpienie z kontekstu
+wniosku należy do jednej z nich.
+W regule $\bindnasrepma$ obie formuły
+występują w tej samej przesłance.
+Wymiana jest już uwzględniona przez
+multizbiorowy charakter kontekstów.
+Nie dodajemy reguł pozwalających dopisać
+lub powielić dowolną formułę.
+Reguła $\bot$ dotyczy wyłącznie określonej
+stałej multiplikatywnej.
+
+\begin{lemat}[Rozwinięcie identyczności w MLL]
+\label{lem:ncl-linear-mll-identity}
+Dla każdej formuły $A$ fragmentu MLL
+sekwent $\vdash A^\perp,A$ ma dowód bez cięcia
+z atomowymi aksjomatami identyczności.
+\end{lemat}
+\begin{proof}
+Stosujemy indukcję po budowie $A$.
+Jeśli $A=p$ lub $A=p^\perp$, sekwent jest
+aksjomatem $(\mathrm{ax})$; w drugim przypadku
+korzystamy z równości multizbiorów
+$\{p,p^\perp\}=\{p^\perp,p\}$ z krotnościami jeden.
+Jeśli $A=1$ lub $A=\bot$, żądany sekwent
+$\vdash1,\bot$ otrzymujemy z aksjomatu
+$\vdash1$ przez regułę $\bot$.
+
+Niech $A=U\otimes V$. Założenie indukcyjne
+daje dowody bez cięcia $\vdash U^\perp,U$
+i $\vdash V^\perp,V$. Łącząc je regułą
+$\otimes$, a następnie regułą $\bindnasrepma$,
+otrzymujemy
+\[
+ \dfrac{
+ \dfrac{\vdash U^\perp,U\qquad\vdash V^\perp,V}
+       {\vdash U^\perp,V^\perp,U\otimes V}\ (\otimes)}
+ {\vdash U^\perp\bindnasrepma V^\perp,U\otimes V}\
+ (\bindnasrepma).
+\]
+Na mocy definicji negacji jest to
+$\vdash A^\perp,A$.
+
+Niech $A=U\bindnasrepma V$. Używamy tych samych
+dwóch dowodów indukcyjnych, tym razem
+stosując $\otimes$ do wystąpień $U^\perp,V^\perp$,
+a następnie $\bindnasrepma$ do $U,V$:
+\[
+ \dfrac{
+ \dfrac{\vdash U,U^\perp\qquad\vdash V,V^\perp}
+       {\vdash U,V,U^\perp\otimes V^\perp}\ (\otimes)}
+ {\vdash U^\perp\otimes V^\perp,U\bindnasrepma V}\
+ (\bindnasrepma).
+\]
+Reguły działają na multizbiorach, więc
+przestawienie wypisanych formuł jest legalne.
+Znów otrzymaliśmy $\vdash A^\perp,A$.
+W obu przypadkach nowe dowody nie zawierają
+cięcia, ponieważ dowody przesłanek go
+nie zawierają i użyto wyłącznie reguł
+logicznych. Indukcja jest zakończona.
+\end{proof}
+
+\begin{przyklad}[Liniowa implikacja identycznościowa]
+\label{ex:ncl-linear-identity-implication}
+Dla każdej formuły $A$ fragmentu MLL mamy
+dowód bez cięcia
+\[
+ \dfrac{\vdash A^\perp,A}
+       {\vdash A^\perp\bindnasrepma A}\ (\bindnasrepma).
+\]
+Dowód przesłanki istnieje na mocy
+Lematu~\ref{lem:ncl-linear-mll-identity}.
+Wniosek to sekwent $\vdash A\multimap A$.
+\end{przyklad}
+
+\begin{przyklad}[Zastosowanie implikacji liniowej]
+\label{ex:ncl-linear-application}
+Dla formuł $A,B$ fragmentu MLL rozważmy
+dwustronny zapis $A,A\multimap B\Rightarrow B$.
+W zapisie jednostronnym chcemy otrzymać
+$\vdash A^\perp,(A\multimap B)^\perp,B$.
+Z
+Lematu~\ref{lem:ncl-linear-mll-identity}
+i reguły $\otimes$ dostajemy
+\[
+ \dfrac{\vdash A^\perp,A\qquad\vdash B,B^\perp}
+       {\vdash A^\perp,B,A\otimes B^\perp}\ (\otimes).
+\]
+Stwierdzenie~\ref{prop:ncl-linear-implication-negation}
+identyfikuje ostatni czynnik z
+$(A\multimap B)^\perp$.
+Otrzymujemy zatem żądany sekwent bez cięcia.
+Każdy z dwóch dowodów identyczności został
+użyty raz; nie powielaliśmy ani nie usuwaliśmy
+dowolnych formuł.
+\end{przyklad}
+
+W dalszej części rozdziału zbadamy ograniczenia
+tego fragmentu, dodamy spójniki addytywne
+oraz eksponenty. Pełność rozszerzeń i eliminację
+cięcia będziemy formułować z dokładnym wskazaniem
+rachunku, do którego odnoszą się dane twierdzenia.
