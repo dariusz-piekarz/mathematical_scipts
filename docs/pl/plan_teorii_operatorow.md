@@ -141,3 +141,6 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP07, stabilizacja 04: druga czysta stabilizacja bez zmiany bloba, wcześniejsze CI/PDF potwierdzone; raport `audits/operator_theory/OP07-audyt-stabilizacyjny-04-2026-11-29.md`. Kontrola matematyczna i migracja otwarte.
 - OP08, stabilizacja 01: rozpisano rozkład wykresowy, formę brzegową, klasyfikację rozszerzeń, przykład różniczkowy i oszacowanie rezolwenty; potwierdzono odsyłacz PDE12. Raport `audits/operator_theory/OP08-audyt-stabilizacyjny-01-2026-11-29.md`. Kandydat nieaktywny, CI/PDF oczekują.
+
+- OP07: kontrola matematyczna bez nowych usterek; raport `audits/operator_theory/OP07-audyt-kontrolny-matematyczny-2026-11-29.md`. Odbiór globalny i migracja otwarte.
+- OP08, stabilizacja 02: aktywne źródło `chapters/pl/operator_theory/08-operatory-symetryczne-i-rozszerzenia-samosprzezone.tex`; doprecyzowano klasyfikację rozszerzeń, przykład półprostej i transformację Cayleya w obu kierunkach. Master, katalog i regresja; CI/PDF niezweryfikowane. Raport `audits/operator_theory/OP08-audyt-stabilizacyjny-02-2026-11-29.md`.
