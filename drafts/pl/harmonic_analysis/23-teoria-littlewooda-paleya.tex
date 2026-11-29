@@ -639,12 +639,17 @@ i współczynników $a_j\in\C$ o $|a_j|\le1$ zachodzi
 Analogiczne oszacowanie zachodzi dla rodziny
 $(P_j)_{j\ge0}$, z dowolnym skończonym
 $F\subseteq\{0,1,\ldots\}$.
-Stałe nie zależą od liczby ani wyboru indeksów.
+Stała zależy od $p$, wymiaru i wybranego rozkładu,
+ale nie od liczby ani wyboru indeksów, współczynników
+$a_j$ czy funkcji $f$.
 \end{lemat}
 \begin{proof}
-Dla skończonego $F\subseteq\mathbb Z$ definiujemy
+Dla $F=\varnothing$ lewa strona jest zerowa.
+Niech więc $F$ będzie niepustym skończonym
+podzbiorem $\mathbb Z$. Definiujemy
 $m_F(\xi)=\sum_{j\in F}a_j\psi_j(\xi)$.
-Ustalmy liczbę całkowitą $N>d/2$.
+Jest to gładki symbol o zwartym nośniku.
+Ustalmy dodatnią liczbę całkowitą $N>d/2$.
 Dla wielowskaźnika $\alpha$ o $|\alpha|\le N$
 reguła łańcucha daje
 \[
@@ -657,11 +662,17 @@ na którym funkcja jest identycznie zerowa,
 wszystkie jej pochodne są zerowe.
 Zatem dla $\xi\ne0$ składnik pochodnej może być
 niezerowy tylko dla $2^{j-1}\le|\xi|\le2^{j+1}$.
-Dla takiego indeksu mamy
+Dla takiego indeksu, ponieważ $2^{-j}|\xi|\le2$,
+otrzymujemy
 \[
+ \begin{aligned}
  |\xi|^{|\alpha|}|\partial^\alpha\psi_j(\xi)|
- \le 2^{|\alpha|}\|\partial^\alpha\psi\|_\infty.
+ &=(2^{-j}|\xi|)^{|\alpha|}
+       |(\partial^\alpha\psi)(2^{-j}\xi)|\\
+ &\le2^{|\alpha|}\|\partial^\alpha\psi\|_\infty.
+ \end{aligned}
 \]
+Poza wskazanym pierścieniem lewa strona jest zerowa.
 Jak w Stwierdzeniu~\ref{prop:ha-lp-overlap},
 dla ustalonego $\xi\ne0$ są co najwyżej trzy
 indeksy spełniające ten warunek, niezależnie od $F$.
@@ -671,16 +682,34 @@ Z nierówności trójkąta i $|a_j|\le1$ wynika
                    |\partial^\alpha m_F(\xi)|
  \le 3\cdot 2^{|\alpha|}\|\partial^\alpha\psi\|_\infty.
 \]
-Po wzięciu maksimum po $|\alpha|\le N$ dostajemy
-jednostajną stałą w hipotezie Twierdzenia
-\ref{thm:dt-mikhlin}. Symbol $m_F$ jest gładki,
-więc twierdzenie Michlina daje
-$\|T_{m_F}f\|_p\le C_p\|f\|_p$.
-Na $L^2\cap L^p$ operator $T_{m_F}$ jest
-równy $\sum_{j\in F}a_j\Delta_j$, przez liniowość
-transformacji Fouriera. Ponieważ oba operatory
-są ograniczone w $L^p$ i to przecięcie jest gęste,
-równość zachodzi na całym $L^p$.
+W szczególności oszacowanie dla $\alpha=0$
+obejmuje normę supremum samego symbolu.
+Wszystkie seminormy występujące w hipotezie
+Twierdzenia~\ref{thm:dt-mikhlin} są ograniczone
+przez skończoną liczbę
+\[
+ A_\psi=3\max_{|\alpha|\le N}
+                 2^{|\alpha|}\|\partial^\alpha\psi\|_\infty.
+\]
+Mamy więc $\|T_{m_F}f\|_p\le C_{d,p,N}A_\psi\|f\|_p$,
+z przedłużeniem zgodnym z realizacją na $L^2\cap L^p$.
+Po ustaleniu $N$ i $\psi$ stała jest niezależna
+od $F$ i od współczynników.
+Na $L^2\cap L^p$ liniowość i iniektywność
+transformacji Fouriera w $L^2$ dają równość
+\[
+ T_{m_F}f
+ =\mathcal F^{-1}\left(\sum_{j\in F}a_j\psi_j\widehat f\right)
+ =\sum_{j\in F}a_j\Delta_j f.
+\]
+Prawa strona jest ograniczonym operatorem w $L^p$
+jako skończona suma ograniczonych bloków,
+a lewa na mocy twierdzenia Michlina.
+Przecięcie $L^2\cap L^p$ jest gęste w $L^p$,
+gdyż obcięcia do kul i ograniczonych wartości
+zbiegają w tej normie, jak w dowodzie
+Lematu~\ref{lem:ha-lp-lowpass-limits}.
+Stąd równość operatorów zachodzi na całym $L^p$.
 
 W przypadku niejednorodnym składniki o indeksach
 $j\ge1$ spełniają to samo oszacowanie.
@@ -689,8 +718,16 @@ Dla każdego $|\alpha|\le N$ jego wkład
 do warunku Michlina nie przekracza
 $2^{|\alpha|}\|\partial^\alpha\eta\|_\infty$,
 gdyż nośnik $\eta$ leży w $\{|\xi|\le2\}$.
-Stosujemy ponownie twierdzenie Michlina
-i argument gęstości.
+Oznaczając
+$A_\eta=\max_{|\alpha|\le N}2^{|\alpha|}
+\|\partial^\alpha\eta\|_\infty$,
+dostajemy dla symbolu niejednorodnej sumy
+stałą Michlina nie większą niż $A_\psi+A_\eta$.
+Twierdzenie Michlina oraz równość operatorów
+najpierw na $L^2\cap L^p$, a potem na $L^p$,
+dają żądane oszacowanie również w tej rodzinie.
+W obu przypadkach możemy przyjąć
+$C_p=C_{d,p,N}(A_\psi+A_\eta)$.
 \end{proof}
 
 \begin{lemat}[Górne oszacowanie funkcji kwadratowych]
@@ -704,9 +741,15 @@ takie, że dla $f\in L^p(\R^d)$
 \]
 \end{lemat}
 \begin{proof}
-Zacznijmy od skończonego $F\subseteq\mathbb Z$.
-W nierównościach Chinczyna
-(Lemat~\ref{lem:ha-lp-khintchine}) podstawiamy
+Zacznijmy od niepustego skończonego $F\subseteq\mathbb Z$
+(pusty zbiór daje zerową sumę).
+Na przestrzeni $\{-1,1\}^{F}$ używamy miary
+jednostajnej, więc $\mathbb E$ jest średnią
+po wszystkich $2^{|F|}$ wyborach znaków.
+Każdy blok ma mierzalnego reprezentanta skończonego
+prawie wszędzie; poza sumą zbiorów wyjątkowych
+możemy stosować nierówności Chinczyna.
+W Lemacie~\ref{lem:ha-lp-khintchine} podstawiamy
 $z_j=\Delta_jf(x)$ dla $j\in F$.
 Dla prawie każdego $x$ mamy
 \[
@@ -714,9 +757,12 @@ Dla prawie każdego $x$ mamy
  \le \mathbb E\left|\sum_{j\in F}
                     \varepsilon_j\Delta_jf(x)\right|^p.
 \]
-Wartość oczekiwana jest skończoną sumą,
-a całkujemy funkcje nieujemne. Całkując i stosując
-twierdzenie Tonellego, dostajemy
+Wartość oczekiwana jest skończoną sumą.
+Każda jej funkcja podcałkowa jest nieujemna
+i mierzalna, gdyż bloki są mierzalne.
+Możemy więc zamienić całkowanie względem
+$\lambda_d$ z wartością oczekiwaną na mocy
+twierdzenia Tonellego. Otrzymujemy
 \[
  \begin{aligned}
  a_p^p\left\|\left(\sum_{j\in F}|\Delta_j f|^2
@@ -731,19 +777,36 @@ W ostatnim przejściu użyliśmy Lematu
 wspólną stałą dla wszystkich wyborów znaków.
 Dzieląc przez $a_p^p>0$ i wyciągając
 pierwiastek stopnia $p$, otrzymujemy oszacowanie
-niezależne od $F$.
+niezależne od $F$, ze stałą $C_p/a_p$,
+gdzie $C_p$ pochodzi z lematu o mnożnikach.
 
 Wybieramy $F_n=\{-n,\ldots,n\}$.
 Funkcje $\bigl(\sum_{j\in F_n}|\Delta_jf|^2\bigr)^{p/2}$
 rosną punktowo do $(G_{\mathrm h}f)^p$.
 Twierdzenie o zbieżności monotonicznej daje
-pierwszą nierówność.
+\[
+ \|G_{\mathrm h}f\|_p^p
+ =\lim_{n\to\infty}
+     \int_{\R^d}\left(\sum_{j\in F_n}|\Delta_j f(x)|^2
+                      \right)^{p/2}\,\mathrm d\lambda_d(x)
+ \le (C_p/a_p)^p\|f\|_p^p.
+\]
 Dla rozkładu niejednorodnego podstawiamy
-$z_j=P_jf(x)$ i wybieramy $F_n=\{0,\ldots,n\}$.
-Niejednorodna część lematu o mnożnikach ze znakami
-zapewnia takie samo rozumowanie.
-W szczególności obie funkcje kwadratowe
-są skończone prawie wszędzie.
+$z_j=P_j f(x)$ i korzystamy z niejednorodnego
+oszacowania mnożników. Dla $F_n=\{0,\ldots,n\}$
+otrzymujemy
+\[
+ a_p^p\int_{\R^d}
+ \left(\sum_{j=0}^n|P_j f(x)|^2\right)^{p/2}
+ \,\mathrm d\lambda_d(x)
+ \le \mathbb E\left\|\sum_{j=0}^n\varepsilon_j P_j f\right\|_p^p
+ \le C_p^p\|f\|_p^p.
+\]
+Ponownie stosujemy zbieżność monotoniczną i
+podnosimy do potęgi $1/p$. Obie funkcje kwadratowe
+mają skończone normy $L^p$, więc są skończone
+prawie wszędzie. Zmieniamy nazwę wspólnej stałej
+$C_p/a_p$ na $C_p$.
 \end{proof}
 
 \begin{lemat}[Bloki pomocnicze i tożsamość parowania]
@@ -762,9 +825,10 @@ Wówczas dla $f,g\in L^2$ zachodzi
  =\int_{\R^d} B_j f\,
                        \overline{\widetilde B_j g}\,\mathrm d\lambda_d.
 \]
-Ponadto dla $1<p<\infty$ ta sama równość zachodzi
-dla $f\in L^p$, $g\in L^{p'}$, a punktowo
-prawie wszędzie mamy
+Ponadto dla $1<p<\infty$, gdzie $p'=p/(p-1)$,
+ta sama równość zachodzi dla $f\in L^p$,
+$g\in L^{p'}$. Dla każdego $g\in L^r$, $1\le r\le\infty$,
+punktowo prawie wszędzie mamy
 \[
  \left(\sum_{j\in J}|\widetilde B_j g|^2\right)^{1/2}
  \le5\left(\sum_{j\in J}|B_jg|^2\right)^{1/2}.
@@ -779,8 +843,10 @@ $2^{j+1}<2^{k-1}$. W rozkładzie niejednorodnym
 $b_0=\eta$ ma nośnik w $\{|\xi|\le2\}$,
 a dla $k\ge3$ pierścień nośnika $b_k$
 zaczyna się od $2^{k-1}\ge4$.
-W obu rodzinach zatem
-$b_j b_k=0$ dla $|j-k|>2$.
+Dla odwrotnej kolejności indeksów stosujemy
+symetrię iloczynu. W obu rodzinach zatem
+$b_j(\xi)b_k(\xi)=0$ dla $|j-k|>2$
+w każdym punkcie $\xi$.
 
 Na mocy Stwierdzenia~\ref{prop:ha-lp-overlap}
 suma wszystkich symboli jest równa $1$
@@ -788,10 +854,15 @@ poza co najwyżej punktem $\xi=0$.
 Mnożąc tę tożsamość przez $b_j$ i odrzucając
 składniki o zerowym iloczynie, dostajemy
 \[
- b_j\widetilde b_j=b_j
- \quad\text{prawie wszędzie},\qquad
- \widetilde b_j=\sum_{\substack{k\in J\\|k-j|\le2}}b_k.
+ b_j\widetilde b_j=b_j,\qquad
+ \widetilde b_j=\sum_{\substack{k\in J\\|k-j|\le2}}b_k
 \]
+dla każdego $\xi\ne0$. Równość zachodzi też
+w zerze w przypadku jednorodnym, gdyż wszystkie
+symbole $\psi_j(0)$ są zerowe, oraz niejednorodnym,
+gdyż $b_0(0)=1$, a pozostałe symbole w zerze
+znikają. Jest to więc tożsamość punktowa gładkich
+symboli, nie tylko tożsamość prawie wszędzie.
 Z twierdzenia Plancherela, rzeczywistości
 $\widetilde b_j$ oraz powyższej równości wynika
 \[
@@ -810,30 +881,55 @@ Aby rozszerzyć tożsamość na $L^p\times L^{p'}$,
 wybieramy $f_n\in L^p\cap L^2$ i
 $g_n\in L^{p'}\cap L^2$ zbieżne w odpowiednich
 normach do $f$ i $g$. Takie ciągi otrzymujemy
-przez obcięcie do kul i ograniczenie modułu.
-Operatory $B_j$ oraz $\widetilde B_j$
-są ograniczone w obu przestrzeniach na mocy
-Stwierdzenia~\ref{prop:ha-lp-kernels}.
+przez obcięcie do kul i ograniczonych wartości,
+stosując zbieżność zmajoryzowaną w odpowiedniej
+potędze, ponieważ $p,p'<\infty$.
+Na mocy Stwierdzenia~\ref{prop:ha-lp-kernels}
+każdy $B_j$ ma normę w $L^r$, $1\le r\le\infty$,
+nie większą niż $C_0=\max\{\|k\|_1,\|h\|_1\}$.
+Z nierówności trójkąta norma $\widetilde B_j$
+jest nie większa niż $5C_0$.
+W szczególności $B_j f_n\to B_j f$ w $L^p$
+oraz $\widetilde B_j g_n\to\widetilde B_j g$
+w $L^{p'}$.
 Nierówność Höldera zapewnia ciągłość parowania
 $(u,v)\mapsto\int u\overline v\,\mathrm d\lambda_d$.
 Na przykład różnica dwóch parowań jest
 ograniczona przez
 $\|u_n-u\|_p\|v_n\|_{p'}+\|u\|_p\|v_n-v\|_{p'}$,
 co dąży do zera dla ciągów zbieżnych w normach.
-Przechodząc do granicy, dostajemy żądaną równość.
+Przechodząc do granicy w tożsamości dla
+$f_n,g_n\in L^2$, po lewej stronie z
+$u_n=B_j f_n$, $v_n=g_n$, a po prawej z
+$u_n=B_j f_n$, $v_n=\widetilde B_jg_n$,
+dostajemy żądaną równość.
 
-Dla nierówności punktowej stosujemy nierówność
+Dla nierówności punktowej wybieramy reprezentanty
+bloków i odrzucamy przeliczalną sumę zbiorów
+wyjątkowych, tak aby wszystkie skończone równości
+definiujące bloki pomocnicze zachodziły jednocześnie.
+Stosujemy nierówność
 Cauchy'ego--Schwarza do co najwyżej pięciu składników:
 \[
  |\widetilde B_j g(x)|^2
  \le5\sum_{\substack{k\in J\\|k-j|\le2}}|B_k g(x)|^2.
 \]
 Każdy ustalony $k$ pojawia się w prawej stronie
-dla co najwyżej pięciu wartości $j$.
-Sumując nieujemne wyrażenia po $j\in J$,
-otrzymujemy
-$\sum_j|\widetilde B_j g|^2\le25\sum_k|B_k g|^2$.
-Pierwiastkowanie kończy dowód.
+dla co najwyżej pięciu wartości $j$, ponieważ
+$j\in[k-2,k+2]\cap J$.
+Sumując nieujemne wyrażenia i zamieniając
+kolejność sumowania, otrzymujemy
+\[
+ \begin{aligned}
+ \sum_{j\in J}|\widetilde B_jg|^2
+ &\le5\sum_{k\in J}|B_kg|^2
+                \#\{j\in J:|k-j|\le2\}\\
+ &\le25\sum_{k\in J}|B_k g|^2.
+ \end{aligned}
+\]
+Rachunek jest dozwolony również dla sum nieskończonych
+w sensie rozszerzonym, na mocy Tonellego dla miary
+liczącej. Pierwiastkowanie kończy dowód.
 \end{proof}
 
 \begin{twierdzenie}[Twierdzenie Littlewooda--Paleya]
@@ -860,6 +956,9 @@ Niech $Gf=(\sum_{j\in J}|B_j f|^2)^{1/2}$
 oraz $p'=p/(p-1)$.
 
 Ustalmy $g\in L^{p'}$ i skończony $F\subseteq J$.
+Każdy iloczyn w poniższej równości należy do
+$L^1$, na mocy Höldera i ograniczoności bloków
+w odpowiednich przestrzeniach.
 Z tożsamości parowania i liniowości całki mamy
 \[
  \int_{\R^d}\left(\sum_{j\in F}B_j f\right)
@@ -883,16 +982,26 @@ oraz oszacowanie bloków pomocniczych dają
  &\le5C_{p'}\|Gf\|_p\|g\|_{p'}.
  \end{aligned}
 \]
-W ostatniej nierówności wykorzystaliśmy górne
-oszacowanie funkcji kwadratowej dla wykładnika
-$p'\in(1,\infty)$.
+W przedostatnim przejściu użyliśmy nierówności
+dla bloków pomocniczych oraz faktu, że suma
+kwadratów po $F$ nie przekracza pełnej sumy
+po $J$. W ostatnim przejściu wykorzystaliśmy
+Lemat~\ref{lem:ha-lp-square-upper}
+dla wykładnika $p'\in(1,\infty)$.
+Górne oszacowanie dla $p$ zapewnia także,
+że norma $\|Gf\|_p$ jest skończona.
 
 Dla rodziny jednorodnej wybieramy $F=\{-n,\ldots,n\}$,
 a dla niejednorodnej $F=\{0,\ldots,n\}$.
 Twierdzenie~\ref{thm:ha-lp-reconstruction}
 daje zbieżność sum bloków do $f$ w $L^p$.
-Przez nierówność Höldera ich parowania z $g$
-zbiegają do $\int f\overline g\,\mathrm d\lambda_d$.
+Jeżeli $u_n=\sum_{j\in F_n}B_j f$, to
+\[
+ \left|\int_{\R^d}(u_n-f)\overline g\,\mathrm d\lambda_d\right|
+ \le\|u_n-f\|_p\|g\|_{p'}\longrightarrow0.
+\]
+To uzasadnia przejście do granicy w parowaniu
+bez zakładania zbieżności punktowej sum bloków.
 Stąd
 \[
  \left|\int_{\R^d} f\overline g\,\mathrm d\lambda_d\right|
@@ -907,18 +1016,30 @@ natychmiastowe. W przeciwnym razie definiujemy
  0,& f(x)=0.
  \end{cases}
 \]
-Ponieważ $(p-1)p'=p$, mamy
-$\int |g|^{p'}\,\mathrm d\lambda_d
-=\|f\|_p^{-p}\int|f|^p\,\mathrm d\lambda_d=1$.
-Ponadto
-$\int f\overline g\,\mathrm d\lambda_d
-=\|f\|_p^{-(p-1)}\int |f|^p\,\mathrm d\lambda_d
-=\|f\|_p$.
+Funkcja jest mierzalna, a osobna definicja na
+zbiorze zerowym jest potrzebna zwłaszcza dla $p<2$.
+Ponieważ $(p-1)p'=p$, dostajemy
+\[
+ \int_{\R^d}|g(x)|^{p'}\,\mathrm d\lambda_d(x)
+ =\frac{\int_{\R^d}|f(x)|^p\,\mathrm d\lambda_d(x)}
+        {\|f\|_p^p}=1.
+\]
+Zatem $g\in L^{p'}$ i $\|g\|_{p'}=1$.
+Dla $f(x)\ne0$ iloczyn $f(x)\overline{g(x)}$
+jest równy $|f(x)|^p/\|f\|_p^{p-1}$, a w zerach
+obie strony są zerowe. Całkując, mamy
+\[
+ \int_{\R^d}f(x)\overline{g(x)}\,\mathrm d\lambda_d(x)
+ =\frac{\|f\|_p^p}{\|f\|_p^{p-1}}=\|f\|_p.
+\]
 Podstawiając tę funkcję $g$, dostajemy
 $\|f\|_p\le5C_{p'}\|Gf\|_p$.
 Dowód dotyczy obu rodzin; biorąc minimum
 dolnych stałych i maksimum górnych, otrzymujemy
-sformułowane oszacowania.
+sformułowane oszacowania. Możemy przyjąć
+$c_p=\min\{1,(5C_{p'})^{-1}\}$ i zwiększyć
+górną stałą do co najmniej $1$, aby
+$0<c_p\le C_p$.
 \end{proof}
 
 \subsection{Rekonstrukcja bezwarunkowa}
@@ -926,8 +1047,9 @@ sformułowane oszacowania.
 \begin{twierdzenie}[Oszacowanie ogona i zbieżność bezwarunkowa]
 \label{thm:ha-lp-unconditional}
 Przy oznaczeniach poprzednich twierdzeń,
-dla $1<p<\infty$, każdego skończonego $F\subseteq J$
-oraz współczynników $|a_j|\le1$ mamy
+dla $1<p<\infty$, $f\in L^p(\R^d)$,
+każdego skończonego $F\subseteq J$
+oraz współczynników $a_j\in\C$ o $|a_j|\le1$ mamy
 \[
  \left\|\sum_{j\in F}a_j B_j f\right\|_p
  \le C_p
@@ -940,10 +1062,20 @@ $(a_j)_{j\in J}$ szereg $\sum_{j\in J}a_j B_j f$
 jest również bezwarunkowo zbieżny w $L^p$.
 \end{twierdzenie}
 \begin{proof}
-Ustalmy $g\in L^{p'}$. Stosujemy tożsamość
-parowania z Lematu~\ref{lem:ha-lp-auxiliary-blocks}
-do każdego składnika. Ponieważ $|a_j|\le1$,
-z nierówności Cauchy'ego--Schwarza otrzymujemy
+Dla $F=\varnothing$ nierówność jest trywialna.
+Dla niepustego $F$ niech $g\in L^{p'}$.
+Stosujemy tożsamość parowania z Lematu
+\ref{lem:ha-lp-auxiliary-blocks} do każdego składnika:
+\[
+ \int_{\R^d}\left(\sum_{j\in F}a_jB_jf\right)
+                  \overline g\,\mathrm d\lambda_d
+ =\int_{\R^d}\sum_{j\in F}
+               a_j B_j f\,\overline{\widetilde B_j g}
+                                  \,\mathrm d\lambda_d.
+\]
+Iloczyny są całkowalne z nierówności Höldera.
+Ponieważ $|a_j|\le1$, z nierówności
+Cauchy'ego--Schwarza otrzymujemy
 \[
  \left|\sum_{j\in F} a_jB_jf(x)
                          \overline{\widetilde B_jg(x)}\right|
@@ -951,9 +1083,13 @@ z nierówności Cauchy'ego--Schwarza otrzymujemy
  \left(\sum_{j\in F}|B_j f(x)|^2\right)^{1/2}
  \left(\sum_{j\in F}|\widetilde B_jg(x)|^2\right)^{1/2}.
 \]
-Po całkowaniu, zastosowaniu nierówności Höldera
-i górnego oszacowania funkcji kwadratowej dla $g$
-mamy
+Bierzemy moduł całki i stosujemy nierówność Höldera.
+Drugi czynnik otrzymanego iloczynu norm
+jest nie większy niż
+$5\|(\sum_{j\in J}|B_j g|^2)^{1/2}\|_{p'}$,
+na mocy Lematu~\ref{lem:ha-lp-auxiliary-blocks}.
+Z górnego oszacowania funkcji kwadratowej dla $g$
+wynika więc
 \[
  \left|\int_{\R^d}\left(\sum_{j\in F}a_j B_j f\right)
                     \overline g\,\mathrm d\lambda_d\right|
@@ -976,10 +1112,17 @@ Zdefiniujmy
  R_n(x)=\left(\sum_{j\in J\setminus J_n}
                               |B_j f(x)|^2\right)^{1/2}.
 \]
-Na zbiorze pełnej miary, na którym $Gf$ jest
-skończona, ogony zbieżnego szeregu nieujemnego
-dążą do zera, więc $R_n\to0$ prawie wszędzie.
-Ponadto $R_n^p\le(Gf)^p\in L^1$.
+Przez $Gf$ oznaczamy funkcję kwadratową
+odpowiedniej rodziny. Na zbiorze pełnej miary,
+na którym $Gf$ jest skończona, mamy
+\[
+ R_n(x)^2=Gf(x)^2-\sum_{j\in J_n}|B_j f(x)|^2
+             \longrightarrow0 .
+\]
+Zatem $R_n\to0$ prawie wszędzie.
+Po ewentualnej zmianie wartości na zbiorze
+miary zero mamy mierzalne funkcje
+$R_n^p\le(Gf)^p\in L^1$.
 Twierdzenie o zbieżności zmajoryzowanej daje
 $\|R_n\|_p\to0$.
 
@@ -994,8 +1137,13 @@ otrzymujemy
  \le AC_p\|R_n\|_p.
 \]
 Jeżeli dwa skończone zbiory $F_1,F_2\subseteq J$
-zawierają $J_n$, różnica odpowiadających im sum
-jest sumą po różnicy symetrycznej tych zbiorów,
+zawierają $J_n$, to różnica odpowiadających im sum
+ma postać
+\[
+ \sum_{j\in F_1\setminus F_2}a_j B_j f
+       -\sum_{j\in F_2\setminus F_1}a_j B_j f.
+\]
+Jest to suma po różnicy symetrycznej tych zbiorów,
 z odpowiednimi współczynnikami $a_j$ lub $-a_j$.
 Wszystkie indeksy tej różnicy leżą poza $J_n$,
 a moduły współczynników nie przekraczają $A$.
@@ -1005,15 +1153,27 @@ $AC_p\|R_n\|_p\to0$.
 Pokazuje to warunek Cauchy'ego dla rodziny sum
 skończonych skierowanej przez zawieranie indeksów.
 Aby jawnie uzyskać granicę, korzystamy z zupełności
-$L^p$: ciąg sum po $J_n$ jest ciągiem Cauchy'ego
+$L^p$. Dla $m,\ell\ge n$ oba zbiory $J_m,J_\ell$
+zawierają $J_n$, więc odległość ich sum jest
+nie większa niż $AC_p\|R_n\|_p$.
+Ponieważ to ograniczenie dąży do zera,
+ciąg sum po $J_n$ jest ciągiem Cauchy'ego
 i zbiega do pewnego $v\in L^p$.
 Dla każdej sumy po skończonym $F\supseteq J_n$
 jej odległość od sumy po $J_m$, $m\ge n$,
 jest ograniczona przez $AC_p\|R_n\|_p$.
 Przechodząc z $m$ do nieskończoności, otrzymujemy
 to samo ograniczenie dla odległości od $v$.
-Jest to zbieżność bezwarunkowa do $v$,
-niezależna od kolejności sumowania.
+Dla $\epsilon>0$ wybieramy $n$ tak duże, aby
+$AC_p\|R_n\|_p<\epsilon$. Każda skończona suma
+po $F\supseteq J_n$ ma wtedy odległość od $v$
+mniejszą niż $\epsilon$.
+W szczególności dla dowolnego wyliczenia $J$
+bez powtórzeń zbiór jego pierwszych $m$ indeksów
+zawiera $J_n$ dla wszystkich dostatecznie dużych $m$,
+bo $J_n$ jest skończony.
+Sumy częściowe w każdej kolejności zbiegają więc
+do tej samej granicy. Jest to zbieżność bezwarunkowa.
 Dla $a_j=1$ Twierdzenie~\ref{thm:ha-lp-reconstruction}
 identyfikuje granicę sum po $J_n$ z $f$.
 \end{proof}
