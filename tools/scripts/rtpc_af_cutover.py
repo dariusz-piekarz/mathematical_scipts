@@ -47,17 +47,21 @@ def cutover(source, data):
     qualified = [r for r in rows if r["status"] == "qualified_old_owner" and r["command"] == "atlasref"]
     ordinary = [r for r in rows if r["status"] == "ordinary_old_owner" and r["command"] in {"ref", "hyperref"}]
     review = [r for r in rows if r not in qualified and r not in ordinary]
-    if len(qualified) != 38 or len(ordinary) not in {5, 7}:
+    if len(qualified) != 38 or len(ordinary) not in {2, 5, 7}:
         raise ValueError("AF incoming references changed")
     if len(review) != 30 or any(not r["path"].startswith(FSG) for r in review):
         raise ValueError("Unexpected ambiguous AF references")
-    if {r["label"] for r in ordinary} != NUMERIC or any(not r["path"].startswith(AF) for r in ordinary):
+    if not {r["label"] for r in ordinary} <= NUMERIC or any(not r["path"].startswith(AF) for r in ordinary):
         raise ValueError("Unexpected AF numeric references")
-    # AF-30 may already have migrated to OP in the current integration
+    # AF-30 and AF-31 may already have migrated to OP in the current integration
     # revision. Do not recreate it or assume its old catalogue membership.
-    expected = Counter({"thm:chain14": 1, "ex:positive-hessian15": 1,
-                        "lem:neumann15": len(ordinary) - 2})
-    if Counter(r["label"] for r in ordinary) != expected or Counter((r["label"], r["command"]) for r in ordinary) != Counter({("thm:chain14", "ref"): 1, ("ex:positive-hessian15", "hyperref"): 1, ("lem:neumann15", "ref"): len(ordinary) - 2}):
+    expected = Counter({"thm:chain14": 1, "ex:positive-hessian15": 1})
+    if len(ordinary) > 2:
+        expected["lem:neumann15"] = len(ordinary) - 2
+    expected_commands = Counter({("thm:chain14", "ref"): 1, ("ex:positive-hessian15", "hyperref"): 1})
+    if len(ordinary) > 2:
+        expected_commands[("lem:neumann15", "ref")] = len(ordinary) - 2
+    if Counter(r["label"] for r in ordinary) != expected or Counter((r["label"], r["command"]) for r in ordinary) != expected_commands:
         raise ValueError("Unexpected AF numeric reference multiplicities")
     grouped = defaultdict(list)
     for row in qualified:
@@ -112,6 +116,8 @@ def cutover(source, data):
         master = replace_exact(master, r"\input{../../" + path + "}" + "\n", "")
     if r"\usepackage{xr-hyper}" not in master:
         master = replace_exact(master, r"\usepackage[unicode]{hyperref}", r"\usepackage{xr-hyper}" + "\n" + r"\usepackage[unicode]{hyperref}")
+    # Import only targets that are referenced by surviving AF chapters.
+    numeric_imports = set(expected)
     imports = r"""
 % RTPC: selective external numeric references.
 \externaldocument[rtpc-]{extended_differentiation_integration}
@@ -121,7 +127,7 @@ def cutover(source, data):
     \expandafter\let\expandafter\afRTPCref\csname r@rtpc-#1\endcsname
     \expandafter\let\csname r@#1\endcsname\afRTPCref}}
 \makeatother
-""" + "\n".join(r"\afimportRTPC{" + x + "}" for x in sorted(NUMERIC)) + "\n"
+""" + "\n".join(r"\afimportRTPC{" + x + "}" for x in sorted(numeric_imports)) + "\n"
     save(p, replace_exact(master, r"\begin{document}", imports + r"\begin{document}"))
     catalog = json.loads((source / CAT).read_text(encoding="utf-8"))
     book = next(x for x in catalog["books"] if x["id"] == "functional_analysis")
@@ -143,7 +149,7 @@ def cutover(source, data):
         raise ValueError("Missing canonical RTPC labels")
     report = {"source_revision": data["source_revision"], "retired_chapters": len(retiring),
               "remaining_af_chapters": len(book["chapters"]), "moved_labels": len(labels),
-              "qualified_changes": changes, "numeric_imports": sorted(NUMERIC),
+              "qualified_changes": changes, "numeric_imports": sorted(numeric_imports),
               "numeric_occurrences": len(ordinary), "fsg_review": review,
               "status": "isolated_trial_not_integrated"}
     return report
