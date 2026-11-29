@@ -8,6 +8,7 @@ response authorship, isolation, unchanged exec, model identity or authorization.
 """
 from __future__ import annotations
 
+import math
 import os
 import socket
 import time
@@ -21,8 +22,13 @@ from backend import lean_local_version_transport as wire
 
 
 def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
-                    pid: int, expected_runtime_sha256: str) -> dict:
-    """Consume the connection; suppress version evidence if observation fails."""
+                    pid: int, expected_runtime_sha256: str,
+                    outer_deadline: float | None = None) -> dict:
+    """Consume the connection; suppress evidence on failure.
+
+    A finite supervisor deadline may shorten, never extend, the profile budget.
+    No hard interruption of blocking OS operations is promised.
+    """
     base = version.validate_version_reply(raw_profile, b"", http_status=0,
                                           content_type="")
     base.update(process_observed_across_exchange=False,
@@ -47,6 +53,15 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
             if not identity.supported():
                 return reject("process_platform_unsupported")
             deadline = time.monotonic() + checked["profile"]["limits"]["timeout_seconds"]
+            if outer_deadline is not None:
+                try:
+                    if type(outer_deadline) not in (int, float) or not math.isfinite(outer_deadline):
+                        return reject("invalid_deadline")
+                except (ValueError, OverflowError):
+                    return reject("invalid_deadline")
+                deadline = min(deadline, outer_deadline)
+            if time.monotonic() >= deadline:
+                return reject("process_version_timeout")
             pidfd = os.pidfd_open(pid, 0)
             stack.callback(os.close, pidfd)
 

@@ -5,6 +5,7 @@ import socket
 import subprocess
 import sys
 import threading
+import time
 import unittest
 from unittest.mock import patch
 
@@ -14,7 +15,7 @@ from tests.test_lean_local_version_transport import reply
 
 
 class ProcessVersionTests(unittest.TestCase):
-    def exchange(self, *, pid=None, digest=None, after_reply=None):
+    def exchange(self, *, pid=None, digest=None, after_reply=None, outer_deadline=None):
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
             listener.bind(("127.0.0.1", 0))
             listener.listen(1)
@@ -51,7 +52,8 @@ class ProcessVersionTests(unittest.TestCase):
                 with patch.object(observe.wire, "_PORT", port):
                     result = observe.observe_version(
                         profile(b"weights"), connection, pid=os.getpid() if pid is None else pid,
-                        expected_runtime_sha256="0" * 64 if digest is None else digest)
+                        expected_runtime_sha256="0" * 64 if digest is None else digest,
+                        outer_deadline=outer_deadline)
                 self.assertEqual(connection.fileno(), -1)
             finally:
                 connection.close()
@@ -82,6 +84,53 @@ class ProcessVersionTests(unittest.TestCase):
                     else "process_platform_unsupported")
         self.assertEqual(result["error"], expected)
         self.assertEqual(requests, [b""])
+
+    def test_supervisor_deadline_rejects_before_http(self):
+        if sys.platform != "linux":
+            self.assertEqual(self.exchange()[0]["error"], "process_platform_unsupported")
+            return
+        for value, expected in ((True, "invalid_deadline"), ("bad", "invalid_deadline"),
+                                (float("inf"), "invalid_deadline"),
+                                (float("nan"), "invalid_deadline"),
+                                (10**1000, "invalid_deadline"),
+                                (time.monotonic() - 1, "process_version_timeout")):
+            with self.subTest(value=value), patch.object(observe.os, "pidfd_open") as open_pid:
+                result, requests = self.exchange(outer_deadline=value)
+                self.assertEqual(result["error"], expected)
+                self.assertEqual(requests, [b""])
+                open_pid.assert_not_called()
+
+    def test_supervisor_deadline_is_shared_and_never_extends_profile(self):
+        if sys.platform != "linux":
+            self.assertEqual(self.exchange()[0]["error"], "process_platform_unsupported")
+            return
+        digest = self.digest()
+        for requested_budget in (30, 600):
+            with self.subTest(requested_budget=requested_budget):
+                start = time.monotonic()
+                outer = start + requested_budget
+                with patch.object(observe.identity, "verify_process_executable",
+                                  wraps=observe.identity.verify_process_executable) as binary, \
+                     patch.object(observe.peer, "observe_tcp_peer",
+                                  wraps=observe.peer.observe_tcp_peer) as peer, \
+                     patch.object(observe.wire, "read_connected_version",
+                                  wraps=observe.wire.read_connected_version) as wire:
+                    result, requests = self.exchange(digest=digest, outer_deadline=outer)
+                self.assertEqual(result["status"], "version_reply_with_process_observation")
+                self.assertEqual(requests, [observe.wire._REQUEST])
+                self.assertEqual(binary.call_count, 2)
+                self.assertEqual(peer.call_count, 1)
+                self.assertEqual(wire.call_count, 1)
+                deadlines = [call.kwargs["outer_deadline"] for call in binary.call_args_list]
+                deadlines += [peer.call_args.kwargs["outer_deadline"],
+                              wire.call_args.kwargs["outer_deadline"]]
+                self.assertEqual(len(set(deadlines)), 1)
+                self.assertLessEqual(deadlines[0], outer)
+                if requested_budget == 30:
+                    self.assertEqual(deadlines[0], outer)
+                else:
+                    self.assertGreaterEqual(deadlines[0], start + 120)
+                    self.assertLessEqual(deadlines[0], time.monotonic() + 120)
 
     def test_real_process_observation_does_not_bind_peer(self):
         if sys.platform != "linux":
