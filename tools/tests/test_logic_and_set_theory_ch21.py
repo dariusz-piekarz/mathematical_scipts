@@ -54,7 +54,7 @@ class TestChapter21(unittest.TestCase):
         refs = re.findall(r'\\(?:ref|eqref|autoref)\{([^}]+)\}', self.s)
         self.assertEqual(len(labels), 8)
         self.assertEqual(len(set(labels)), 8)
-        self.assertEqual(len(refs), 20)
+        self.assertEqual(len(refs), 24)
         other = set()
         for f in logic_model_sources(CHAPTERS):
             if f.parent == CHAPTERS and f.name.startswith('21-'):
