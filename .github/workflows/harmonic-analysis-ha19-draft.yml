@@ -1,0 +1,139 @@
+name: Harmonic analysis - HA10 HA19 candidate audit
+
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'drafts/pl/harmonic_analysis/10-interpolacja-rzeczywista.tex'
+      - 'drafts/pl/harmonic_analysis/19-przestrzenie-lorentza-i-interpolacyjne.tex'
+      - 'catalog/ha19_relocation_draft.json'
+      - '.github/workflows/harmonic-analysis-ha19-draft.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ha19-candidate
+  cancel-in-progress: false
+
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify label conservation and construct full candidate
+        run: |
+          python3 - <<'PY'
+          import json, re, subprocess
+          from pathlib import Path
+          m = json.loads(Path('catalog/ha19_relocation_draft.json').read_text())
+          p10, p19 = map(Path, (m['draft_source_path'],m['draft_target_path']))
+          original = Path(m['source_path'])
+          assert subprocess.check_output(['git','hash-object',str(original)],text=True).strip() == m['source_blob']
+          label = re.compile(r'\\label\{([^}]+)\}')
+          old = label.findall(original.read_text())
+          a,b = (p.read_text() for p in (p10,p19))
+          la,lb = label.findall(a),label.findall(b)
+          assert len(la)==len(set(la))==6
+          assert len(lb)==len(set(lb))==29
+          assert not set(la)&set(lb)
+          assert set(la)|set(lb)==set(old)|{'sec:ha-lorentz'}
+          assert set(lb)-{'sec:ha-lorentz'}==set(m['labels'])
+          for s in (a,b):
+              assert len(re.findall(r'(?m)^\\section\{',s))==1
+              stack=[]
+              for kind,env in re.findall(r'\\(begin|end)\{([^}]+)\}',s):
+                  if kind=='begin':
+                      stack.append(env)
+                  else:
+                      assert stack and stack.pop()==env,env
+              assert not stack
+          cat=json.loads(Path('catalog/books.json').read_text())
+          for book in cat['books']:
+              for src in book['chapters']:
+                  if src==str(original):
+                      continue
+                  existing=set(label.findall(Path(src).read_text()))
+                  assert not (set(la)|set(lb))&existing,(src,existing&(set(la)|set(lb)))
+          aliases=json.loads(Path('application/config/ALIASY_PO_SCALENIACH.json').read_text())['qualified_label_aliases']
+          index={(x['old_document'],x['old_label']):(x['target_document'],x['target_label']) for x in aliases}
+          for x in m['retarget_existing_aliases']:
+              key=(x['old_document'],x['old_label'])
+              assert index[key]==('HA-10',x['target_label'])
+              index[key]=(x['target_document'],x['target_label'])
+          for x in m['additional_aliases']:
+              key=(x['old_document'],x['old_label'])
+              assert key not in index
+              index[key]=(x['target_document'],x['target_label'])
+          assert not set(index)&set(index.values())
+          for key,target in index.items():
+              if target[0]=='HA-10':
+                  assert target[1] in la,(key,target)
+              if target[0]=='HA-19':
+                  assert target[1] in lb,(key,target)
+          assert len(m['retarget_existing_aliases'])==len(m['additional_aliases'])==28
+          root=Path('books/pl')
+          master=(root/'harmonic_analysis.tex').read_text()
+          old_input=r'\input{../../'+str(original)+'}'
+          assert master.count(old_input)==1
+          master=master.replace(old_input,r'\input{../../'+str(p10)+'}')
+          anchor=r'\setcounter{part}{3}'
+          assert master.count(anchor)==1
+          master=master.replace(anchor,r'\setcounter{section}{18}'+'\n'+r'\input{../../'+str(p19)+'}'+'\n'+anchor)
+          (root/'harmonic_analysis_ha19_candidate.tex').write_text(master)
+          print('Conservation PASS: 34 original labels, one new label, 56 alias operations')
+          print('Candidate driver created without activating or duplicating source in catalog')
+          PY
+      - name: Compile AF reference context
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: functional_analysis.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile DT reference context
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: distribution_theory.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile full candidate HA
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: harmonic_analysis_ha19_candidate.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Check final PDF, TOC and log
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path('books/pl/harmonic_analysis_ha19_candidate')
+          assert p.with_suffix('.pdf').stat().st_size>10000
+          toc=p.with_suffix('.toc').read_text()
+          ids=re.findall(r'\\contentsline\s*\{section\}\s*\{\\numberline\s*\{([^}]+)\}',toc)
+          assert ids==['1','3','4','9','10','11','12','13','14','15','16','17','18','19','20','21','25'],ids
+          log=p.with_suffix('.log').read_text(errors='replace')
+          for pattern in (
+              r'Undefined control sequence',r'There were undefined references',
+              r'There were multiply-defined labels',r'LaTeX Warning: (Reference|Citation).*undefined',
+              r'Overfull \\hbox',r'Missing character',r'destination with the same identifier',
+              r'Missing DT reference',r'Rerun to get cross-references right',
+              r'Label\(s\) may have changed',r'(?m)^! ',
+          ):
+              assert not re.search(pattern,log),pattern
+          print('Candidate PDF, TOC, final log PASS')
+          PY
+      - name: Archive candidate PDF and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harmonic-analysis-ha10-ha19-candidate
+          path: |
+            books/pl/harmonic_analysis_ha19_candidate.pdf
+            books/pl/harmonic_analysis_ha19_candidate.log
+            books/pl/harmonic_analysis_ha19_candidate.toc
+            books/pl/harmonic_analysis_ha19_candidate.aux
+          if-no-files-found: warn
