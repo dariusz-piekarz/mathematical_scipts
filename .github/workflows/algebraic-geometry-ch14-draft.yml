@@ -1,0 +1,84 @@
+name: Algebraic geometry ALG-14 draft audit
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'drafts/pl/algebraic_geometry/14-*.tex'
+      - 'books/pl/algebraic_geometry_volume_ii.tex'
+      - 'chapters/pl/algebraic_geometry/**'
+      - 'chapters/pl/category_theory/23-*.tex'
+      - 'chapters/pl/category_theory/24-*.tex'
+      - 'chapters/pl/algebraic_topology/23-*.tex'
+      - '.github/workflows/algebraic-geometry-ch14-draft.yml'
+  workflow_dispatch:
+jobs:
+  audit-alg14:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate labels, dependencies and create audit driver
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("drafts/pl/algebraic_geometry/14-kohomologia-snopow.tex")
+          s = p.read_text(encoding="utf-8")
+          labels = re.findall(r'\\label\{([^}]+)\}', s)
+          refs = re.findall(r'\\(?:ref|eqref|pageref)\{([^}]+)\}', s)
+          assert len(labels) == len(set(labels))
+          assert not set(refs) - set(labels)
+          assert s.count(r'\begin{proof}') >= 3
+          stack = []
+          for m in re.finditer(r'\\(begin|end)\{([^}]+)\}', s):
+              kind, env = m.groups()
+              if kind == 'begin':
+                  stack.append(env)
+              else:
+                  assert stack and stack.pop() == env
+          assert not stack
+          dirs = {"ALG": "algebraic_geometry", "AA": "abstract_algebra", "CAT": "category_theory", "TOP": "algebraic_topology"}
+          for owner, label in re.findall(r'\\atlasref\{([A-Z]+-\d+)::([^}]+)\}', s):
+              prefix, number = owner.split("-")
+              paths = list((Path("chapters/pl") / dirs[prefix]).glob(number + "-*.tex"))
+              assert len(paths) == 1, (owner, paths)
+              assert r'\label{' + label + '}' in paths[0].read_text(encoding="utf-8"), (owner, label)
+          book = Path("books/pl/algebraic_geometry_volume_ii.tex").read_text(encoding="utf-8")
+          preamble, sep, _ = book.partition(r'\begin{document}')
+          assert sep
+          driver = preamble + sep + '\n' + r'\setcounter{chapter}{13}' + '\n'
+          driver += r'\input{../../' + str(p) + '}\n' + r'\end{document}' + '\n'
+          Path("books/pl/algebraic_geometry_ch14_audit.tex").write_text(driver, encoding="utf-8")
+          print(f"ALG-14: {len(labels)} labels, {len(refs)} references; PASS")
+          PY
+      - name: Compile chapter
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: algebraic_geometry_ch14_audit.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Check final PDF and log
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("books/pl/algebraic_geometry_ch14_audit")
+          assert p.with_suffix(".pdf").stat().st_size > 10000
+          s = p.with_suffix(".log").read_text(encoding="utf-8", errors="replace")
+          for pat in (r'LaTeX Warning: Reference .* undefined',
+                      r'LaTeX Warning: Citation .* undefined',
+                      r'There were undefined references',
+                      r'Rerun to get cross-references right',
+                      r'Label\(s\) may have changed', r'(?m)^! '):
+              assert not re.search(pat, s), pat
+          print("PDF and final reference check PASS")
+          PY
+      - name: Archive PDF and log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: algebraic-geometry-alg-14-audit
+          path: |
+            books/pl/algebraic_geometry_ch14_audit.pdf
+            books/pl/algebraic_geometry_ch14_audit.log
+          if-no-files-found: warn
