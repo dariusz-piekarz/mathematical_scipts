@@ -95,6 +95,30 @@ oraz skalarne wyniki dotyczące całek Riemanna.
         p = source / path
         save(p, replace_exact(p.read_text(encoding="utf-8"), old, new))
 
+    # AM2-36 has a pre-existing pdfTeX main-memory overflow in the
+    # PGFPlots interpolated surface. Retain all four full surfaces and
+    # angular resolution (especially for N=64); reduce radial mesh
+    # density and use flat per-facet colours in the static PDF only.
+    # The high-resolution Plotly listing remains unchanged.
+    p = source / (AM2 + "36-szeregi-potegowe.tex")
+    plot_source = p.read_text(encoding="utf-8")
+    plot_replacements = [
+        ("shader=interp,draw=none,z buffer=sort,domain=0:360,domain y=0:.97,samples=121,samples y=35",
+         "shader=flat,draw=none,z buffer=sort,domain=0:360,domain y=0:.97,samples=121,samples y=13"),
+        ("shader=interp,draw=none,z buffer=sort,domain=-180:180,domain y=0:.97,samples=97,samples y=13",
+         "shader=flat,draw=none,z buffer=sort,domain=-180:180,domain y=0:.97,samples=97,samples y=9"),
+        ("shader=interp,draw=none,z buffer=sort,domain=-180:180,domain y=0:.97,samples=145,samples y=13",
+         "shader=flat,draw=none,z buffer=sort,domain=-180:180,domain y=0:.97,samples=145,samples y=9"),
+        ("shader=interp,draw=none,z buffer=sort,domain=-180:180,domain y=0:.97,samples=261,samples y=13",
+         "shader=flat,draw=none,z buffer=sort,domain=-180:180,domain y=0:.97,samples=261,samples y=7"),
+    ]
+    for old, new in plot_replacements:
+        plot_source = replace_exact(plot_source, old, new)
+    # Check that all axes/figures and their labels are preserved.
+    if plot_source.count(r"\begin{axis}") != 4 or plot_source.count(r"\end{axis}") != 4:
+        raise ValueError("Unexpected AM2-36 plot structure")
+    save(p, plot_source)
+
     imported = sorted({r["label"] for r in rows} - {"ma2:ch:limits-calculus"})
     p = source / MASTER
     master = p.read_text(encoding="utf-8")
