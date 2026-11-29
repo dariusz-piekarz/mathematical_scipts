@@ -1,0 +1,72 @@
+name: RTPC - migration candidate
+on:
+  push:
+    branches:
+      - rtpc-migracja-kandydat
+    paths:
+      - 'books/pl/extended_differentiation_integration.tex'
+      - 'shared/pl/extended_differentiation_integration/candidate/**'
+      - 'tools/tests/test_rtpc_candidate.py'
+      - '.github/workflows/rtpc-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rtpc-candidate-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/tests/test_rtpc_candidate.py
+  latex:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile dependency books for auxiliary labels
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            mathematical_analysis_i.tex
+            functional_analysis.tex
+            measure_theory.tex
+            mathematical_analysis_ii.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile candidate master
+        if: always()
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: extended_differentiation_integration.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Verify final candidate diagnostics
+        if: always()
+        run: |
+          cd books/pl
+          test -s extended_differentiation_integration.pdf
+          test -s extended_differentiation_integration.toc
+          test -s extended_differentiation_integration.log
+          if grep -E 'Undefined control sequence|There were undefined references|There were multiply-defined labels|LaTeX Warning: (Reference|Citation).*undefined|Overfull \\hbox|Missing character|destination with the same identifier' extended_differentiation_integration.log; then
+            exit 1
+          fi
+      - name: Upload candidate diagnostics and PDF
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtpc-candidate
+          path: |
+            books/pl/extended_differentiation_integration.pdf
+            books/pl/extended_differentiation_integration.log
+            books/pl/extended_differentiation_integration.toc
+            books/pl/extended_differentiation_integration.aux
+            books/pl/mathematical_analysis_i.log
+            books/pl/functional_analysis.log
+            books/pl/measure_theory.log
+            books/pl/mathematical_analysis_ii.log
+          if-no-files-found: warn

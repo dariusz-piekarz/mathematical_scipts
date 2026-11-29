@@ -70,3 +70,7 @@ Dodano lokalność M_alpha i lemat Saksa–Henstocka dla częściowych podział�
 ## Iteracja 15 — pierwsze przejście audytu części wielowymiarowej
 
 Dodano dowód jednowymiarowej równoważności R* i KH, korekty zapisu modułów i rozłączności modulo zbiory zerowe, odsyłacz do dowodu sklejania Pf. Potwierdzono 4 etykiety ME-29 w źródle; lokalnie 50 etykiet, zero duplikatów i nierozwiązanych zwykłych odsyłaczy, środowiska poprawnie zagnieżdżone. Raport: audits/extended_differentiation_integration/01-multidimensional-stabilization-2026-11-29.md. Brak kompilacji i CI; konieczny dalszy audyt matematyczny i wizualny.
+
+## Iteracja 16 — infrastruktura kompilacji kandydata
+
+Dodano test strukturalny tools/tests/test_rtpc_candidate.py oraz osobny workflow .github/workflows/rtpc-candidate.yml na gałęzi rtpc-migracja-kandydat. Test obejmuje kompletność wejść, etykiety, zwykłe odsyłacze i importy, odsyłacze ME-29 części wielowymiarowej i środowiska. Workflow kompiluje książki zależne dla plików aux, następnie RTPC i sprawdza diagnostykę; zachowuje PDF i logi jako artefakt. Wstępnie odczytano 21 plików, 478 etykiet w trzech grupach, bez duplikatów wewnątrz grup. Pełny test i kompilacja nie są jeszcze potwierdzone. Nie aktywowano katalogu i nie modyfikowano źródeł AM/AF/ME.
