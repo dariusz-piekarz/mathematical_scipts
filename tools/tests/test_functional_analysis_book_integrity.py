@@ -44,6 +44,10 @@ class FunctionalAnalysisBook(unittest.TestCase):
         af31 = json.loads((ROOT / "catalog/operator_theory_af31_preflight.json").read_text(encoding="utf-8"))
         if af31["status"] in {"active_pending_validation", "active"}:
             expected.remove("31")
+        spectral = json.loads((ROOT / "catalog/operator_theory_af32_af33_preflight.json").read_text(encoding="utf-8"))
+        for row in spectral["migrations"]:
+            if row["status"] in {"active_pending_validation", "active"}:
+                expected.remove(row["source_document"].split("-")[1])
         self.assertEqual([p.name.split("-")[0] for p in paths], expected)
         self.assertEqual(len(set(paths)), len(expected))
         self.assertEqual(set(paths), set(CHAPTERS.glob("*.tex")))

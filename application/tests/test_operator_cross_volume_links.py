@@ -17,10 +17,10 @@ EXPECTED = {
     "OP-05": {"LA-03::thm:lin3-rzad-nullity", "LA-13::thm:lin13-kernel-image",
               "PDE-12::thm:pde12-general-fredholm"},
     "OP-09": {"LA-03::prop:lin3-end-algebra"},
-    "OP-13": {"AA-09::aa:def:prime-max-ideal"},
+    "OP-13": {"AA-09::aa:def:prime-max-ideal", "LA-14::thm:lin14-normal-spectral"},
     "OP-12": {"LA-18::thm:lin18-analytic-calculus"},
-    "FA-32": {"LA-14::thm:lin14-normal-spectral", "ME-21::thm:riesz-complex-21",
-              "LA-14::thm:lin14-spectral-projections", "LA-15::thm:lin15-polar"},
+    "OP-14": {"ME-21::thm:riesz-complex-21", "LA-14::thm:lin14-spectral-projections"},
+    "OP-03": {"LA-15::thm:lin15-polar"},
     "FA-33": {"PDE-12::def:pde12-adjoint", "PDE-12::thm:pde12-A-selfadjoint",
               "ME-07::def:integral-positive", "GT-24::def:topog24-group"},
 }
