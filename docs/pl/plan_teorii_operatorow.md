@@ -170,3 +170,5 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP12: kandydat `sources/pl/operator_theory_candidate/12-holomorficzny-rachunek-funkcyjny-i-rzuty-riesza.tex`; rachunek Dunforda z AF31, holomorficzne odwzorowanie widma, rzuty Riesza i rozkład spektralny, identyfikacja z OP11, przykład nieortogonalny. AF31 zachowane. Raport `audits/operator_theory/OP12-audyt-wstepny-2026-11-29.md`. Kandydat nieaktywny, CI/PDF niezweryfikowane.
 - OP11: CI książki 46272316684 PASS, terminologia 46272316594 PASS i Atlas 46272316759 PASS dla aktywacji; kontrola wizualna PDF otwarta.
+
+- OP12, stabilizacja 01: rozpisano konstrukcję konturów, normę całki, tożsamość rezolwenty i całkę podwójną, odwzorowanie widma, eksponentę i funkcje wymierne, rozdzielenie części widma i przykład rzutu. Kandydat nieaktywny, 0 czystych stabilizacji. Raport `audits/operator_theory/OP12-audyt-stabilizacyjny-01-2026-11-29.md`.
