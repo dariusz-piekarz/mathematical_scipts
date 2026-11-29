@@ -11,7 +11,10 @@ class PortablePreambleSyncTests(unittest.TestCase):
         # These volumes are exact mirrors; all definitions, styles and packages
         # must follow the canonical book, not a stale hand-maintained subset.
         pairs = {
+            "AM1": "mathematical_analysis_i",
             "AM2": "mathematical_analysis_ii",
+            "RTPC": "extended_differentiation_integration",
+            "FSG": "function_space_geometry",
             "GT": "general_topology",
             "GW": "graph_and_knot_theory",
             "KAT": "category_theory",
