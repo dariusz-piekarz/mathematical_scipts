@@ -7,6 +7,8 @@ on:
       - 'books/pl/extended_differentiation_integration.tex'
       - 'shared/pl/extended_differentiation_integration/candidate/**'
       - 'tools/tests/test_rtpc_candidate.py'
+      - 'tools/scripts/rtpc_migration_references.py'
+      - 'catalog/extended_differentiation_integration_migration.json'
       - '.github/workflows/rtpc-candidate.yml'
   workflow_dispatch:
 permissions:
@@ -23,6 +25,25 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/tests/test_rtpc_candidate.py
+  migration-map:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: biblioteka-matematyczna-iteracja-6
+          path: migration-source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inventory historical labels and incoming references
+        run: python tools/scripts/rtpc_migration_references.py --source-root migration-source --output rtpc-migration-references.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtpc-migration-references
+          path: rtpc-migration-references.json
+          if-no-files-found: error
   latex:
     runs-on: ubuntu-latest
     timeout-minutes: 45
