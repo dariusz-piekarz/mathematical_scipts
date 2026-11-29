@@ -110,7 +110,7 @@ class Chapter33(unittest.TestCase):
             self.assertEqual(z*z.conjugate(),1)
 
     def test_FA33_resolvent_convention_03(self):
-        earlier = next(DIR.glob("31-*.tex")).read_text(encoding="utf-8")
+        earlier = next((DIR.parent / "operator_theory").glob("09-*.tex")).read_text(encoding="utf-8")
         self.assertIn(r"R_a(z)=(z1_A-a)^{-1}", earlier)
         for token in (r"\atlasref{OP-09::def:op09-spectrum}", r"R_A(z)=(zI-A)^{-1}",
                       r"(A-zI)^{-1}=-R_A(z)",
