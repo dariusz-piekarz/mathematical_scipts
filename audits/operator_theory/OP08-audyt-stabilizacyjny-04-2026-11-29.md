@@ -1,0 +1,3 @@
+# OP08 — stabilizacja 04, 29.11.2026
+
+Kontrola źródła w migawce b0a1097e00a804f24c88c9c902d45b87fd2d1f71, blob 624a8d8567c2269f609a90d51d2f4b3c458ddd9d identyczny z wersją aktywowaną 3b68e37. Powtórnie sprawdzono dowód rozkładu wykresowego, formę brzegową, charakterystykę dziedzin sprzężonych, zupełność i surjektywność parametryzacji unitarnej. Nie stwierdzono nowej usterki w sprawdzonym zakresie, bez zmiany źródła. Wcześniejszy CI OP 46268261669 oraz późniejszy CI Atlasu 46268867002 potwierdzone jako success; wcześniejszy PDF 49 stron udokumentowany w stabilizacji 03. Nie pobierano ponownie PDF ani nie uruchamiano nowej kompilacji. Druga kontrola stabilizacyjna na niezmienionym blobie, 2/2; pełna kontrola matematyczna i migracja AF33 otwarte.

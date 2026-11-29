@@ -156,6 +156,23 @@ class ParserTests(unittest.TestCase):
         ):
             self.assertIn(target, targets)
 
+    def test_operator_theory_ninth_chapter_references(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/09-algebry-banacha-widmo-i-promien-spektralny.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-09")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        targets = {r.target for r in doc.references}
+        for target in (
+            "def:op07-resolvent",
+            "lem:op09-neumann",
+            "thm:op09-spectral-radius",
+            "AM2-07::ma2:def:normed-algebra",
+            "AM2-07::ma2:thm:neumann",
+            "AM2-07::ma2:thm:inverse-perturbation",
+        ):
+            self.assertIn(target, targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))

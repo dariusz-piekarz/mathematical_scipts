@@ -149,3 +149,6 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 - OP09: kandydat `sources/pl/operator_theory_candidate/09-algebry-banacha-widmo-i-promien-spektralny.tex`, podstawy algebry przez AM2-07, teoria widma i promienia z AF31, nowe dowody Volterry i wielomianowego odwzorowania widma. Raport `audits/operator_theory/OP09-audyt-wstepny-2026-11-29.md`.
 
 - OP09, stabilizacja 01: doprecyzowano hipotezy, holomorficzność rezolwenty, całkowanie szeregu w dowodzie wzoru na promień spektralny, przykład Volterry i wielomianowe odwzorowanie widma; odsyłacze OP07/AM2-07 potwierdzone. Kandydat nieaktywny, 0 czystych stabilizacji; CI/PDF oczekują. Raport `audits/operator_theory/OP09-audyt-stabilizacyjny-01-2026-11-29.md`.
+
+- OP08, stabilizacja 04: ponowna kontrola rozkładu i rozszerzeń na niezmienionym blobie, wcześniejsze CI/PDF potwierdzone; 2/2 czystych stabilizacji, pełna kontrola matematyczna i migracja otwarte. Raport `audits/operator_theory/OP08-audyt-stabilizacyjny-04-2026-11-29.md`.
+- OP09, stabilizacja 02: aktywne źródło `chapters/pl/operator_theory/09-algebry-banacha-widmo-i-promien-spektralny.tex`; część II, master, katalog i regresja parsera; dodatkowe uściślenia dowodów. CI/PDF niezweryfikowane, 0 czystych stabilizacji. Raport `audits/operator_theory/OP09-audyt-stabilizacyjny-02-2026-11-29.md`.
