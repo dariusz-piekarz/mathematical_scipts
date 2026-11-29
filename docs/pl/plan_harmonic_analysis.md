@@ -144,7 +144,7 @@ BMO modulo stałe, John–Nirenberg, sprzężenie z H1, przypadki końcowe Hilbe
 
 #### HA-22 — Wagi Muckenhoupta i ważone przestrzenie Lp
 
-**NOWY.** Dawny DT-54.
+**KANDYDAT CZĘŚCIOWY — nieaktywny.** Dawny DT-54. [Źródło robocze](../../drafts/pl/harmonic_analysis/22-wagi-muckenhoupta.tex), 508 wierszy, 11 etykiet. Opracowano definicje, klasy A1/Ap, ich podstawowe własności, wagi potęgowe oraz pełne dowody ważonych oszacowań maksymalnych. Pozostały potrzebny zakres A∞ i ważone oszacowania CZ, następnie audyty, stabilizacja i aktywacja.
 
 Wagi A_p, A_1 i potrzebny zakres A_infty, przykłady, ważona nierówność maksymalna i podstawowe ważone oszacowania CZ; bez ostrych zależności od charakterystyk.
 
