@@ -89,6 +89,11 @@ jobs:
           print('Conservation PASS: 34 original labels, one new label, 56 alias operations')
           print('Candidate driver created without activating or duplicating source in catalog')
           PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install Atlas index dependencies
+        run: python -m pip install -r application/requirements.txt
       - name: Test full migration validator on temporary activated layout
         run: |
           python3 - <<'PY'
@@ -135,6 +140,24 @@ jobs:
               assert len(report['secondary_relocations'])==28
               subprocess.run(['python3','tools/tests/test_distribution_theory_restructure.py'],check=True)
               print('Temporary activated layout and secondary relocation regressions PASS')
+              # Exercise the actual Atlas parser on every catalogued chapter,
+              # not a hand-maintained prefix map or a regular-expression proxy.
+              import tempfile
+              with tempfile.TemporaryDirectory() as tmp:
+                  db=str(Path(tmp)/'candidate.db')
+                  graph=str(Path(tmp)/'graph.json')
+                  result=subprocess.run(['python3','backend/latex_parser.py','index',
+                      '--source','../chapters/pl','--recursive','--db',db,
+                      '--aliases','config/ALIASY_PO_SCALENIACH.json',
+                      '--report',str(Path(tmp)/'index.json')],cwd='application')
+                  assert result.returncode in (0,2),result.returncode
+                  subprocess.run(['python3','-m','scripts.audit_graph_coverage',
+                      '--db',db,'--catalog','../catalog/books.json','--out',graph],
+                      cwd='application',check=True)
+                  data=json.loads(Path(graph).read_text())
+                  assert data['reading_audit']['invalid']==0
+                  print('Global Atlas index and explicit reading links PASS:',data['summary'])
+
           finally:
               for p,raw in original.items():
                   Path(p).write_bytes(raw)
