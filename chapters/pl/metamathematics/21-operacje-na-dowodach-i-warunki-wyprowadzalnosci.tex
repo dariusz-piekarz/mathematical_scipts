@@ -33,11 +33,16 @@ $\Sigma_1$ predykatu dowodu, jeżeli dla niej osobno udowodnimy
 wymagane wewnętrzne operacje na kodach.
 \end{uwaga}
 
-Przy wyborze prezentacji $T$ ustalamy dodatkowo, że aksjomaty
-$\mathrm{PA}$ otrzymują osobny, łatwo sprawdzalny rodzaj
-certyfikatu. Jest to dozwolone: jeśli $T\supseteq\mathrm{PA}$
+Korzystamy z prezentacji $T$ ustalonej już w
+Lemacie~\ref{res:7:7}: aksjomaty $\mathrm{PA}$ otrzymują
+osobny, pierwotnie rekurencyjnie sprawdzalny rodzaj
+certyfikatu, a dowody zapisujemy w liniowym rachunku
+Hilberta, bez otwartych założeń, z modus ponens i
+generalizacją. Jest to dozwolone: jeśli $T\supseteq\mathrm{PA}$
 w sensie zbioru twierdzeń, dołączenie wszystkich aksjomatów
-PA do wyliczenia aksjomatów $T$ nie zmienia dowodliwych zdań.
+PA do zbioru aksjomatów $T$ nie zmienia dowodliwych zdań.
+Używamy tej samej prezentacji i tego samego weryfikatora
+we wszystkich dalszych twierdzeniach.
 Dzięki oznaczeniu ich typu kod dowodu PA można przekształcić
 w kod dowodu $T$ za pomocą funkcji pierwotnie rekurencyjnej.
 Ta konwencja jest częścią \emph{wyboru standardowego
@@ -80,44 +85,66 @@ jednoznaczność takiego $w$ wynikają z dzielenia z resztą;
 nie traktujemy $\beta$ jako pierwotnego symbolu języka.
 \end{lemat}
 \begin{proof}
-W $\mathrm{PA}$ mamy dzielenie z resztą, istnienie
-wspólnych wielokrotności skończonej rodziny liczb i
-chińskie twierdzenie o resztach; ich dowody uzyskuje się
-z algorytmu Euklidesa i indukcji. Wyjaśnimy konkretną
-konstrukcję, a nie tylko istnienie kodu.
+W PA korzystamy z dzielenia z resztą (Lemat~\ref{res:7:4})
+oraz elementarnej arytmetyki podzielności. Potrzebną
+wersję tożsamości Bézouta można uzasadnić bez kodowania
+ciągów: dla dwóch dodatnich liczb wybieramy najmniejszą
+dodatnią całkowitą kombinację liniową tych liczb
+(współczynniki całkowite zapisujemy jako różnice liczb
+naturalnych). Dzieląc każdą z liczb przez tę kombinację,
+otrzymujemy resztę będącą również kombinacją; minimalność
+wymusza resztę zerową. Każdy wspólny dzielnik dzieli
+kombinację, a więc jest ona największym wspólnym dzielnikiem.
+Zasada najmniejszego elementu wynika ze schematu indukcji PA.
 
-Dla $i<n$ niech $r_i:=\beta(a,b,i)$, a $r_n:=c$.
-Istnienie odczytów $r_i$ i ich jednoznaczność są dowodliwe
-w PA, więc przez indukcję i rekurencję na skończonych listach
-możemy utworzyć ich maksimum $R$ oraz liczbę
-$b':=(n+1)!(R+1)$. Arytmetyka PA dowodzi, że $b'>r_i$
-i że każda dodatnia liczba nie większa od $n+1$ dzieli
-$(n+1)!$, a zatem również $b'$. Ustalamy
-$m_i:=1+(i+1)b'$ dla $i\le n$. Liczby $m_i$ są parami
-względnie pierwsze: wspólny dzielnik $m_i$ i $m_j$ dzieli
-$(j-i)b'$ i jest względnie pierwszy z $b'$, a więc dzieli
-$j-i$; ponieważ $j-i$ dzieli $b'$, musi być równy $1$.
-Dodatkowo $r_i<m_i$, ponieważ $r_i\le R$ oraz
-$m_i\ge 1+b'>R$.
+Dla $i<n$ oznaczmy $r_i:=\beta(a,b,i)$, a $r_n:=c$.
+Nie musimy najpierw kodować listy tych reszt:
+$\beta(a,b,i)\le a$, zatem $R:=a+c$ jest ich wspólnym
+ograniczeniem. PA dowodzi przez indukcję po $k$ zdania
+\[
+ \exists L>0\;\forall j\,(1\le j\le k\to j\mid L).
+\]
+Dla $k=0$ wybieramy $L=1$, a w kroku indukcyjnym
+zastępujemy $L$ przez $(k+1)L$. Bierzemy takie $L$
+dla $k=n+1$ i kładziemy $b':=L(R+1)$.
+W ten sposób $b'>R$ i każda dodatnia liczba nie większa
+od $n+1$ dzieli $b'$. Nie używamy tu jeszcze totalności
+silni ani ogólnego twierdzenia o rekursji prostej.
 
-Chińskie twierdzenie o resztach zapewnia $a'$ takie, że
-$a'\equiv r_i\pmod {m_i}$ dla wszystkich $i\le n$.
-Formalizacja nie ogranicza się do ustalonych numerałów:
-prowadzimy w PA indukcję po liczbie $k$ już uwzględnionych
-kongruencji. Jeśli $a_k$ spełnia pierwsze $k$ kongruencji,
-a $P_k=\prod_{i<k}m_i$, to $P_k$ i $m_k$ są względnie
-pierwsze (każdy $m_i$ jest względnie pierwszy z $m_k$).
-W PA algorytm Euklidesa uzasadnia istnienie współczynników
-Bézouta, a więc odwrotności $P_k$ modulo $m_k$.
-Wybieramy resztę $0\le v<m_k$ spełniającą
-$P_kv\equiv r_k-a_k\pmod{m_k}$ i kładziemy
-$a_{k+1}:=a_k+P_kv$, redukując wynik modulo $P_km_k$.
-Wtedy $a_{k+1}$ spełnia wszystkie pierwsze $k+1$
-kongruencje. Istnienie odpowiednich reszt, współczynników
-i iloczynów dla każdego $k\le n+1$ jest dowodliwe przez
-indukcję PA, a nie przez nieskończoną listę instancji.
-Otrzymujemy kod $a'$ dla \emph{dowolnego} $n$.
-Warunki na reszty dają tezę z definicji funkcji $\beta$.
+Ustalamy $m_i:=1+(i+1)b'$ dla $i\le n$.
+Dla $i<j\le n$ wspólny dzielnik $d$ liczb $m_i,m_j$
+dzieli $(j-i)b'$ i jest względnie pierwszy z $b'$.
+Z tożsamości Bézouta wynika $d\mid j-i$; ponieważ
+$j-i\mid b'$, mamy $d\mid b'$, stąd $d=1$.
+Ponadto $r_i\le R<m_i$.
+
+W PA dowodzimy indukcyjnie po $k\le n+1$ istnienia
+liczb $A,P$ spełniających następujący niezmiennik:
+\[
+\begin{gathered}
+ P>0,\qquad
+ \forall i<k\;(m_i\mid P\ \land\ A\equiv r_i\pmod{m_i}),\\
+ \forall j\,(k\le j\le n\to \gcd(P,m_j)=1).
+\end{gathered}
+\]
+Zapis $r_i$ rozwijamy w formułę odczytu $B$ lub
+równość z $c$; wszystkie warunki są arytmetyczne.
+Dla $k=0$ wystarcza $A=0$, $P=1$.
+Jeżeli $k\le n$, z $\gcd(P,m_k)=1$ i Bézouta
+otrzymujemy $0\le v<m_k$ takie, że
+$A+Pv\equiv r_k\pmod{m_k}$.
+Kładziemy $A':=A+Pv$ oraz $P':=Pm_k$.
+Wcześniejsze kongruencje są zachowane, bo $m_i\mid P$
+dla $i<k$. Nowa zachodzi z wyboru $v$.
+Dla $j>k$ obie liczby $P,m_k$ są względnie pierwsze
+z $m_j$, więc także ich iloczyn jest względnie pierwszy
+z $m_j$ (mnożymy odpowiednie odwrotności modulo $m_j$).
+Nowy niezmiennik jest zatem spełniony.
+Po indukcji otrzymujemy dla $k=n+1$ liczbę $a':=A$
+spełniającą wszystkie kongruencje. Ponieważ
+$0\le r_i<m_i$, jednoznaczność reszty daje tezę.
+Indukcja dotyczy istnienia pary liczb, a nie istnienia
+wcześniej zakodowanej listy iloczynów czy rozwiązań.
 \end{proof}
 
 \begin{uwaga}[Co było tu naprawdę istotne?]
@@ -156,8 +183,9 @@ $H(\vec x,i,z_i,z_{i+1})$ zachodzi dla każdego $i<n$.
 Wszystkie odczyty $z_i$ wyrażamy formułą $B$; warunek
 $\forall i<n$ jest ograniczony. Przy ustalonym $\vec x$
 stosujemy schemat indukcji PA do zdania, że taki kod
-istnieje dla długości $n+1$. Dla $n=0$ wystarcza
-udowodniona totalność $G$. W kroku indukcyjnym totalność
+istnieje dla długości $n+1$. Dla $n=0$ z totalności $G$ wybieramy $z_0$;
+kod długości jeden otrzymujemy z $a=z_0$, $b=z_0+1$,
+gdyż $\beta(a,b,0)=z_0$. W kroku indukcyjnym totalność
 $H$ dostarcza wyraz $z_{n+1}$, a
 Lemat~\ref{lem:xi-append-beta} zapewnia jego dopisanie.
 Dla dwóch kodów spełniających te same warunki indukcja
@@ -242,9 +270,23 @@ jego świadectwo pochodzenia z wyliczenia aksjomatów,
 a w drugim wykorzystujemy założoną poprawność
 jego przesłanek i przesunięcie ich wskaźników.
 Ostatni nowy wiersz przechodzi test eliminacji implikacji.
-Lematy o kodowaniu ciągów i funkcji pierwotnie
-rekurencyjnych gwarantują, że PA potrafi zbudować
-kod całej listy oraz ślad jej weryfikacji.
+Weryfikator wybieramy jako ograniczoną pętlę po wierszach,
+z akumulatorem będącym koniunkcją wyników lokalnych testów.
+PA dowodzi przez indukcję po liczniku pętli, że akumulator
+ma wartość $1$ dokładnie wtedy, gdy wszystkie dotąd
+przeczytane wiersze przechodzą test, a końcowy test
+sprawdza także zgodność ostatniego wiersza z żądanym kodem.
+Dla ustalonej realizacji p.r. PA dowodzi istnienia śladu
+przez indukcję po konstrukcji programu i po liczniku
+każdej rekursji; zgodność wyniku śladu z funkcją
+weryfikatora wynika z determinizmu przejść i indukcji
+po wspólnym odcinku śladów. Pakowanie tego śladu w pełny
+kod jest operacją z Lematu~\ref{res:7:7}. W szczególności
+PA może przejść od wejściowego certyfikatu akceptacji
+do poprawności wszystkich lokalnych testów, a po
+sklejeniu od poprawności testów do nowego certyfikatu.
+Same równania reprezentujące funkcje p.r. nie
+zastępowałyby tych dwóch implikacji.
 W ten sposób indukcja \emph{po zmiennej liczbie
 wierszy} daje w PA dokładnie podaną implikację.
 \end{proof}
@@ -382,9 +424,19 @@ składnika. Analogicznie dla alternatywy. Dla implikacji
 $\eta\to\theta$ gałąź dodatnia korzysta z dowodu
 $\neg\eta$ albo $\theta$, a gałąź ujemna łączy dowody
 $\eta$ i $\neg\theta$ i stosuje odpowiednią tautologię
-rachunku zdań. Wybór gałęzi opiera się na pierwotnie
-rekurencyjnej procedurze rozstrzygania ustalonej formuły
-$\Delta_0$. Wszystkie operacje na kodach dowodów są
+rachunku zdań. Wybór gałęzi opiera się na pierwotnie rekurencyjnej
+funkcji charakterystycznej $e_\eta$ każdej ustalonej
+podformuły $\eta$. Równolegle z konstrukcją kompilatorów
+dowodzimy w PA, że $e_\eta$ przyjmuje tylko wartości
+$0,1$ oraz $e_\eta(\vec x)=1\leftrightarrow\eta(\vec x)$:
+dla atomów wynika to z równań obliczania termów, dla
+spójników z tablic wartości logicznych, a dla ograniczonego
+kwantyfikatora z indukcji po liczbie sprawdzonych wartości.
+W kroku egzystencjalnym akumulator jest alternatywą
+wyników dotychczasowych testów (początkowo $0$),
+a w ogólnym koniunkcją (początkowo $1$).
+Daje to w PA poprawność wyboru gałęzi i ograniczonego
+wyszukiwania świadka lub kontrprzykładu. Wszystkie operacje na kodach dowodów są
 pierwotnie rekurencyjne, a PA dowodzi ich poprawności
 przez indukcję po długości przepisanych dowodów,
 jak w Lemacie~\ref{lem:xi-formal-mp}.
