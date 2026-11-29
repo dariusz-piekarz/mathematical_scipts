@@ -138,3 +138,6 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP07, stabilizacja 03: CI OP i Atlasu PASS, PDF 43 strony sprawdzony; pierwsza czysta stabilizacja. Raport `audits/operator_theory/OP07-audyt-stabilizacyjny-03-2026-11-29.md`.
 - OP08: kandydat `sources/pl/operator_theory_candidate/08-operatory-symetryczne-i-rozszerzenia-samosprzezone.tex` na podstawie AF33; kryterium samosprzężoności, defekty, rozszerzenia von Neumanna, przykłady różniczkowe i istotna samosprzężoność. Raport `audits/operator_theory/OP08-audyt-wstepny-2026-11-29.md`. AF33 bez zmian.
+
+- OP07, stabilizacja 04: druga czysta stabilizacja bez zmiany bloba, wcześniejsze CI/PDF potwierdzone; raport `audits/operator_theory/OP07-audyt-stabilizacyjny-04-2026-11-29.md`. Kontrola matematyczna i migracja otwarte.
+- OP08, stabilizacja 01: rozpisano rozkład wykresowy, formę brzegową, klasyfikację rozszerzeń, przykład różniczkowy i oszacowanie rezolwenty; potwierdzono odsyłacz PDE12. Raport `audits/operator_theory/OP08-audyt-stabilizacyjny-01-2026-11-29.md`. Kandydat nieaktywny, CI/PDF oczekują.
