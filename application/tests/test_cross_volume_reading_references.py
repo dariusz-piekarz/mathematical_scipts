@@ -18,17 +18,20 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class CrossVolumeReadingReferencesTest(unittest.TestCase):
-    def test_real_birkhoff_fa_me_reading_links(self):
-        # Build a small real-source index rather than testing only TeX strings.
+    def test_migrated_birkhoff_and_scalar_reading_links(self):
+        # The former FA-15B and ME-30 material now has one canonical home.
         files = (
-            ROOT / "chapters/pl/functional_analysis/15B-calki-bochnera-pettisa-dunforda-i-gelfanda-oraz-miary-wektorowe.tex",
-            ROOT / "chapters/pl/measure_theory/30-miary-wektorowe-calka-bochnera-i-wlasnosc-radona-nikodyma.tex",
+            ROOT / "chapters/pl/extended_differentiation_integration/23-birkhoff.tex",
+            ROOT / "chapters/pl/extended_differentiation_integration/27-miary-i-porownanie-calek.tex",
+            ROOT / "chapters/pl/measure_theory/08-twierdzenia-graniczne-dla-calki-lebesguea.tex",
+            ROOT / "chapters/pl/measure_theory/12-miary-produktowe-twierdzenia-tonellego-i-fubiniego.tex",
         )
         expected = {
-            ("FA-15B", "ME-30::sec:birkhoff-30"),
-            ("FA-15B", "ME-30::thm:birkhoff-measure-30"),
-            ("FA-15B", "ME-30::thm:birkhoff-seminorm-30"),
-            ("ME-30", "FA-15B::sec:birkhoff15b"),
+            ("RTPC-23", "thm:birkhoff-vector-measure15b", "RTPC-27"),
+            ("RTPC-23", "prop:birkhoff-seminorm15b", "RTPC-27"),
+            ("RTPC-27", "sec:birkhoff15b", "RTPC-23"),
+            ("RTPC-27", "ME-08::thm:vitali-l1", "ME-08"),
+            ("RTPC-27", "ME-12::thm:fubini-12", "ME-12"),
         }
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "pl"
@@ -40,35 +43,31 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
             build_database(root, db, recursive=True)
             with closing(sqlite3.connect(db)) as con, con:
                 con.row_factory = sqlite3.Row
-                rows = con.execute(
-                    "SELECT source_document,target_label,target_document,"
-                    "status,target_entity FROM references_tex "
-                    "WHERE command='atlasref'"
-                ).fetchall()
                 actual = set()
-                for row in rows:
-                    key = (row["source_document"], row["target_label"])
-                    if key not in expected:
-                        continue
-                    actual.add(key)
-                    self.assertEqual(row["target_document"], key[1].split("::")[0])
-                    self.assertIn(row["status"],
-                                  {"resolved", "external_resolved", "alias_resolved"})
-                    self.assertIsNotNone(row["target_entity"])
+                for row in con.execute(
+                    "SELECT source_document,target_label,target_document,"
+                    "status,target_entity FROM references_tex"
+                ):
+                    key = (row["source_document"], row["target_label"], row["target_document"])
+                    if key in expected:
+                        actual.add(key)
+                        self.assertIn(row["status"],
+                                      {"resolved", "external_resolved", "alias_resolved"})
+                        self.assertIsNotNone(row["target_entity"])
                 self.assertEqual(actual, expected)
                 with patch("backend.api.db_connection", return_value=con):
-                    for source, target in sorted(expected):
-                        owner, label = target.split("::", 1)
+                    for source, target, owner in sorted(expected):
                         detail = label_detail(target, source)
                         self.assertEqual(detail["document_id"], owner)
-                        self.assertEqual(detail["canonical_label"], label)
-                # Reading links should remain navigation, not script dependencies.
+                        self.assertEqual(detail["canonical_label"], target.split("::")[-1])
+                # Scalar reading references do not force generator dependencies.
                 known = {row["id"]: dict(row) for row in con.execute(
                     "SELECT id,content FROM documents")}
-                for source, target in (("FA-15B", "ME-30"), ("ME-30", "FA-15B")):
-                    chosen = {source: {"spans": [(0, len(known[source]["content"]))]}}
-                    closure(con, chosen, known, 1)
-                    self.assertNotIn(target, chosen)
+                source = "RTPC-27"
+                chosen = {source: {"spans": [(0, len(known[source]["content"]))]}}
+                closure(con, chosen, known, 1)
+                self.assertNotIn("ME-08", chosen)
+                self.assertNotIn("ME-12", chosen)
 
     def test_parser_ignores_comments_and_recognizes_real_link(self):
         source = r"""\chapter{Test}

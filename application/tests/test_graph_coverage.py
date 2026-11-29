@@ -222,25 +222,25 @@ class GraphCoverageTest(unittest.TestCase):
                         self.assertGreaterEqual(edges[(source, target)]["reading"], count)
 
     def test_canonical_vector_integral_reading_edges(self):
-        """Qualified links compare vector results and identify scalar foundations."""
+        """Migrated vector results resolve, with scalar links in both directions."""
         canonical = Path(__file__).resolve().parents[2] / "chapters" / "pl"
-        if not canonical.is_dir():
-            self.skipTest("canonical repository chapters not available")
         paths = (
-            "measure_theory/30-miary-wektorowe-calka-bochnera-i-wlasnosc-radona-nikodyma.tex",
-            "functional_analysis/15B-calki-bochnera-pettisa-dunforda-i-gelfanda-oraz-miary-wektorowe.tex",
+            "extended_differentiation_integration/22-calki-bochnera-pettisa-dunforda-i-gelfanda-oraz-miary-wektorowe.tex",
+            "extended_differentiation_integration/27-miary-i-porownanie-calek.tex",
+            "extended_differentiation_integration/28-rozniczkowanie-calek-wektorowych.tex",
             "measure_theory/25-rozniczkowanie-calek-i-miar.tex",
         )
-        expected = (
-            ("ME-30", "FA-15B", "thm:bochner-measure15b"),
-            ("ME-30", "FA-15B", "thm:bochner-lebesgue-differentiation15b"),
-            ("ME-30", "FA-15B", "thm:rnp-lipschitz15b"),
-            ("FA-15B", "ME-30", "thm:variation-density-30"),
-            ("FA-15B", "ME-30", "lem:bochner-differentiation-30"),
-            ("FA-15B", "ME-30", "thm:rnp-lipschitz-equiv-30"),
-            ("FA-15B", "ME-25", "thm:lebesgue-diff-25"),
-            # Existing reverse link to the vector generalization.
-            ("ME-25", "FA-15B", "thm:bochner-lebesgue-differentiation15b"),
+        reading = (
+            ("RTPC-28", "ME-25", "thm:lebesgue-diff-25"),
+            ("ME-25", "RTPC-28", "thm:bochner-lebesgue-differentiation15b"),
+        )
+        canonical_labels = (
+            ("RTPC-22", "thm:bochner-criterion15b"),
+            ("RTPC-22", "rtpc:cor:bochner-arbitrary-variation"),
+            ("RTPC-27", "thm:bochner-measure15b"),
+            ("RTPC-28", "def:rnp15b"),
+            ("RTPC-28", "thm:bochner-lebesgue-differentiation15b"),
+            ("RTPC-28", "thm:rnp-lipschitz15b"),
         )
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "pl"
@@ -253,7 +253,16 @@ class GraphCoverageTest(unittest.TestCase):
             with closing(sqlite3.connect(db)) as con, con:
                 report = graph_coverage(con)
                 edges = {(e["source"], e["target"]): e for e in report["edges"]}
-                for source, target, label in expected:
+                for owner, label in canonical_labels:
+                    with self.subTest(owner=owner, label=label):
+                        rows = con.execute(
+                            "SELECT document_id,entity_id FROM label_occurrences WHERE name=?",
+                            (label,),
+                        ).fetchall()
+                        self.assertEqual(len(rows), 1)
+                        self.assertEqual(rows[0][0], owner)
+                        self.assertIsNotNone(rows[0][1])
+                for source, target, label in reading:
                     with self.subTest(source=source, target=target, label=label):
                         rows = con.execute(
                             "SELECT status,target_document,target_entity "
@@ -270,14 +279,7 @@ class GraphCoverageTest(unittest.TestCase):
                             "SELECT entity_id FROM label_occurrences "
                             "WHERE document_id=? AND name=?", (target, label)
                         ).fetchall(), [(entity,)])
-                for source, target, minimum in (
-                    ("ME-30", "FA-15B", 5),
-                    ("FA-15B", "ME-30", 5),
-                    ("FA-15B", "ME-25", 1),
-                    ("ME-25", "FA-15B", 1),
-                ):
-                    with self.subTest(source=source, target=target):
-                        self.assertGreaterEqual(edges[(source, target)]["reading"], minimum)
+                        self.assertGreaterEqual(edges[(source, target)]["reading"], 1)
 
     def test_canonical_measure_geometry_reading_edges(self):
         """Cross-domain links resolve to the exact geometric or measure result."""

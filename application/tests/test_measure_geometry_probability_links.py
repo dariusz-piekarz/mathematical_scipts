@@ -15,7 +15,7 @@ EXPECTED = {
     "ME-09": {"P1-07::ch:convergence"},
     "ME-13": {"LA-11::thm:lin11-det-wedge"},
     "ME-18": {"P1-10::ch:condexp"},
-    "ME-25": {"FA-15B::thm:bochner-lebesgue-differentiation15b"},
+    "ME-25": {"RTPC-28::thm:bochner-lebesgue-differentiation15b"},
     "ME-26": {"DG-11::def:miara-hausdorffa"},
     "ME-27": {"DG-11::def:miara-riemannowska", "DG-11::thm:element-objetosci-globalny"},
     "ME-28": {"DG-11::thm:calka-podrozmaitosc", "DG-01::wn:submersja-lokalnie",
