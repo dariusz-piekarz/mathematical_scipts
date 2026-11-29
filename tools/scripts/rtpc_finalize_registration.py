@@ -24,6 +24,47 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def reconcile_neumann(source, catalog):
+    """AM2's general Banach-algebra theorem retains its own canonical label."""
+    path = "chapters/pl/mathematical_analysis_ii/07-algebry-banacha-i-szereg-neumanna.tex"
+    old, new = "lem:neumann15", "ma2:thm:neumann"
+    p = source / path
+    body = p.read_text(encoding="utf-8")
+    marker = r"\label{" + old + "}" + "\n"
+    require(body.count(marker) == 1 and LABEL.findall(masked_source(body)).count(new) == 1,
+            "Unexpected AM2 Neumann labels")
+    body = body.replace(marker, "", 1)
+    old_prose = ("Twierdzenie w przypadku zespolonej algebry Banacha\n"
+                 "i jego wersja operatorowa zostały udowodnione\n"
+                 "w AF (odpowiednio rozdziały 31 i 15).")
+    new_prose = ("Wersję operatorową wykorzystywaną w rachunku różniczkowym\n"
+                 "przedstawiono w " + r"\atlasref{RTPC-18::lem:neumann15}{RTPC-18}.")
+    require(body.count(old_prose) == 1, "AM2 Neumann prose changed")
+    p.write_text(body.replace(old_prose, new_prose, 1), encoding="utf-8")
+    am2 = next(b for b in catalog["books"] if b["id"] == "mathematical_analysis_ii")
+    pattern = re.compile(r"\\(?:ref|eqref|pageref|autoref|nameref|cref|Cref|vref|Vref)\s*\{([^{}]+)\}|\\hyperref\s*\[([^\[\]]+)\]")
+    rewrites = 0
+    for name in [am2["entrypoint"], *am2["chapters"]]:
+        p = source / name
+        original = p.read_text(encoding="utf-8")
+        masked = masked_source(original)
+        edits = []
+        for m in pattern.finditer(masked):
+            group = 1 if m[1] is not None else 2
+            raw = m[group]
+            if old not in [x.strip() for x in raw.split(",")]:
+                continue
+            revised = re.sub(r"(?<![^,\s])" + re.escape(old) + r"(?![^,\s])", new, raw)
+            require(revised != raw, f"Failed Neumann rewrite: {name}")
+            edits.append((m.start(group), m.end(group), revised))
+        for a, b, value in reversed(edits):
+            original = original[:a] + value + original[b:]
+        if edits:
+            p.write_text(original, encoding="utf-8")
+            rewrites += len(edits)
+    return rewrites
+
+
 def finalize(source, inventory):
     source = source.resolve()
     require(source != ROOT and ROOT in source.parents, "Use isolated checkout")
@@ -37,6 +78,7 @@ def finalize(source, inventory):
             require(label not in owners, f"Duplicate RTPC label: {label}")
             owners[label] = f"RTPC-{i:02}"
     require(len(owners) == 682, "Unexpected RTPC label count")
+    neumann_rewrites = reconcile_neumann(source, catalog)
     source_owners = {}
     for b in catalog["books"]:
         if b.get("language") != "pl" or b["id"] == book["id"]:
@@ -83,10 +125,18 @@ def finalize(source, inventory):
                 additions.append(dict(old_document=key[0], old_label=key[1],
                                       target_document=target[0], target_label=target[1]))
                 existing[key] = target
+    # Preserve the historical AM2-qualified target separately from FA-15.
+    key = ("AM2-07", "lem:neumann15")
+    target = ("AM2-07", "ma2:thm:neumann")
+    require(key not in existing or existing[key] == target, f"Neumann alias conflict: {key}")
+    if key not in existing:
+        additions.append(dict(old_document=key[0], old_label=key[1],
+                              target_document=target[0], target_label=target[1]))
     rows.extend(additions)
     p.write_text(json.dumps(aliases, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report = {"source_revision": revision(source), "canonical_chapters": len(book["chapters"]),
               "canonical_labels": len(owners), "added_aliases": len(additions),
+              "am2_neumann_reference_rewrites": neumann_rewrites,
               "active_duplicate_owners": source_owners, "fsg_remaining_chapters": len(fsg["chapters"]),
               "status": "isolated_integration_trial"}
     return report
