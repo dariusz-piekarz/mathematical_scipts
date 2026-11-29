@@ -106,3 +106,7 @@ Dodano trzy rysunki TikZ (całki stałej, RL i Caputo dla funkcji afinicznej, re
 ## Iteracja 23 — migracja AMII 10 i 25
 
 CI 46250833454 dla 5eac165: pełny PASS. Włączono dwa rozdziały migracyjne AMII: granice całek i pochodnych wektorowych (bez ogólnej zamiany granic oraz powtórzonych fragmentów skalarnych AMI) i wektorowe funkcje pierwotne. Zachowano 30 etykiet; trzy etykiety pozostawiono wyłącznie w źródłach w tym etapie (ogólna zamiana granic oraz dwa wyniki skalarne). Odsyłacze AMII do różniczkowania zastąpiono lokalnymi odsyłaczami AF14 i krótkimi uzasadnieniami. Dwa wykresy PGFPlots zamieniono na lekkie TikZ z punktami z wzorów, zachowując etykiety; trzeci rysunek pozostawiono. Wszystkie lokalne odsyłacze obu rozdziałów rozwiązano względem znanych etykiet/importu. Nie usunięto żadnej treści z aktywnych książek. Konieczny ponowny CI i audyt, następnie uzgodnienie ME30 i ME32.
+
+## Iteracja 24 — rozdzielenie całek wektorowych i uzgodnienie ME-30
+
+CI 46251537645 dla 3cd0fc8: pełny PASS. AF-15B podzielono na siedem rozdziałów: Bochner i mierzalność, Birkhoff, Dunford, Pettis, Gelfand, miary i porównania całek, różniczkowanie i RNP. Zachowano wszystkie 118 etykiet, dodano dwie (Bochner dla dowolnej miary, wariacja miary generowanej). Mapa 23 odpowiedników ME-30 w docs/pl/rtpc_me30_reconciliation.md; hipotezy wymagają jeszcze szczegółowego uzgodnienia przed wycofaniem powtórzeń. Źródła aktywne niezmienione. Nowy układ wymaga ponownego CI i wizualnego audytu.
