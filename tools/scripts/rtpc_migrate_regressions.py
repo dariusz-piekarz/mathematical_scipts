@@ -210,6 +210,55 @@ def rtpc_block(path, label):
     path.write_text(s, encoding="utf-8")
 
 
+
+def migrate_am1_chapter_suite(root, targets):
+    """Preserve historical AM1 chapter regressions with canonical ownership."""
+    path = root / "tests/mathematical/mathematical_analysis_i/chapter-36/test_kh_adaptation.py"
+    s = path.read_text(encoding="utf-8")
+    a = s.index("SOURCES = tuple(")
+    b = s.index("\n\n\ndef integration_source()", a)
+    selected = [targets[f"RTPC-{i:02}"] for i in (4, 5, 6, 7, 8, 9, 11, 12)]
+    s = s[:a] + "SOURCES = tuple(ROOT / path for path in " + repr(selected) + ")" + s[b:]
+    s = replace_once(s, 'if ref.startswith("ma1:kh:"):\n                self.assertIn(ref,labels)',
+                     '''if ref.startswith("ma1:kh:"):
+                canonical = "\\n".join(p.read_text(encoding="utf8") for p in
+                    (ROOT/"chapters/pl/extended_differentiation_integration").glob("*.tex"))
+                self.assertIn(ref,re.findall(r"\\\\label\\{([^}]+)\\}",canonical))''')
+    s = replace_once(s, '''        all_sources="\\n".join(p.read_text(encoding="utf8") for p in
+            (ROOT/"chapters/pl/mathematical_analysis_i").glob("*.tex"))
+        labels=set(re.findall(r"\\\\label\\{([^}]+)\\}",all_sources))''',
+                     '''        all_sources="\\n".join(p.read_text(encoding="utf8") for p in
+            (ROOT/"chapters/pl/extended_differentiation_integration").glob("*.tex"))
+        labels=set(re.findall(r"\\\\label\\{([^}]+)\\}",all_sources))
+        master=(ROOT/"books/pl/extended_differentiation_integration.tex").read_text(encoding="utf8")
+        imported=set(re.findall(r"\\\\rtpcimport\\{([^}]+)\\}",master))
+        am1="\\n".join(p.read_text(encoding="utf8") for p in
+            (ROOT/"chapters/pl/mathematical_analysis_i").glob("*.tex"))
+        labels.update(imported & set(re.findall(r"\\\\label\\{([^}]+)\\}",am1)))''')
+    s = replace_once(s, '''        self.assertEqual(chapters[-len(rels):],rels)
+        self.assertEqual(len(chapters),44)''', '''        self.assertEqual(len(chapters),36)
+        self.assertFalse(set(chapters) & set(rels))
+        self.assertFalse(any(Path(p).name.startswith(tuple(f"{i:02}-" for i in range(36,44))) for p in chapters))
+        rtpc=next(b for b in catalog["books"] if b["id"]=="extended_differentiation_integration")
+        self.assertEqual(len(rtpc["chapters"]),34)
+        self.assertTrue(set(rels) <= set(rtpc["chapters"]))''')
+    s = replace_once(s, '''        positions=[book.index("\\\\input{../../"+rel+"}") for rel in rels]''',
+                     '''        book=(ROOT/"books/pl/extended_differentiation_integration.tex").read_text(encoding="utf8")
+        chapters=rtpc["chapters"]
+        self.assertEqual(re.findall(r"\\\\input\\{\\.\\./\\.\\./([^}]+)\\}",book),chapters)
+        positions=[book.index("\\\\input{../../"+rel+"}") for rel in rels]''')
+    s = replace_once(s, '                    self.assertLessEqual(owners[ref],i,ref)',
+                     '''                    # These three links explicitly introduce later results;
+                    # keep their exact reviewed destinations rather than forbid
+                    # the newly established pedagogical ordering.
+                    if owners[ref]>i:
+                        self.assertEqual(SOURCES[i].name[:2],"08")
+                        self.assertIn(ref,{"it:thm:alexiewicz-completion","it:thm:rs-tools","it:thm:rs-locality"})''')
+    s = replace_once(s, '                  "AM2":"mathematical_analysis_ii"}',
+                     '                  "AM2":"mathematical_analysis_ii",\\n                  "RTPC":"extended_differentiation_integration",\\n                  "FSG":"function_space_geometry",\\n                  "AM1":"mathematical_analysis_i"}'.replace("\\n","\n"))
+    compile(s, str(path), "exec")
+    path.write_text(s, encoding="utf-8")
+
 def migrate(root):
     root = root.resolve()
     structure = json.loads((Path(__file__).resolve().parents[2] /
@@ -255,6 +304,7 @@ def migrate(root):
     migrate_vector_integrals(root, targets)
     migrate_surviving_contexts(root, targets)
     reconcile_vector_proof_contracts(root, targets)
+    migrate_am1_chapter_suite(root, targets)
 
 
 if __name__ == "__main__":
