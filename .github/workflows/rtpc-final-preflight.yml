@@ -1,0 +1,69 @@
+name: RTPC - final integration preflight
+on:
+  push:
+    branches:
+      - rtpc-migracja-kandydat
+    paths:
+      - '.github/workflows/rtpc-final-preflight.yml'
+      - 'tools/scripts/rtpc_finalize_registration.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: fc994ced2fadc616fcf77f8829e316ddc2979425
+          path: integration-source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Materialize full migration on recent pinned integration base
+        run: |
+          python tools/scripts/rtpc_migration_references.py --source-root integration-source --output inventory.json
+          python tools/scripts/rtpc_am1_cutover.py --source-root integration-source
+          python tools/scripts/rtpc_am2_cutover.py --source-root integration-source --inventory inventory.json
+          python tools/scripts/rtpc_af_cutover.py --source-root integration-source --inventory inventory.json --output af.json
+          python tools/scripts/rtpc_me30_reduce.py --source-root integration-source --output me30.json
+          python tools/scripts/rtpc_fsg_preview.py --source-root integration-source --output fsg-preview
+          cp -a fsg-preview/books/. integration-source/books/
+          cp -a fsg-preview/shared/. integration-source/shared/
+          cp -a fsg-preview/catalog/. integration-source/catalog/
+          python -c 'import json; from pathlib import Path; root=Path("integration-source"); [(root / p).unlink() for p in json.loads(Path("fsg-preview/retired-files.json").read_text())]'
+          python tools/scripts/rtpc_finalize_registration.py --source-root integration-source --inventory inventory.json --output registration.json
+          git -C integration-source add -N .
+          git -C integration-source diff --binary > integration.patch
+      - name: Check existing chapter regression suites without skipping failed tests
+        working-directory: integration-source
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess, sys, json
+          paths = sorted(set(Path("tools/tests").glob("test_am1_*.py")) | set(Path("tools/tests").glob("test_functional_analysis_*.py")) | set(Path("tools/tests").glob("test_measure_theory*.py")))
+          results = []
+          for path in paths:
+              proc = subprocess.run([sys.executable, str(path)], capture_output=True, text=True)
+              results.append({"path": str(path), "returncode": proc.returncode, "output": (proc.stdout + proc.stderr)[-6000:]})
+              print(path, proc.returncode, flush=True)
+          Path("../legacy-regressions.json").write_text(json.dumps(results, ensure_ascii=False, indent=2))
+          failed = [r["path"] for r in results if r["returncode"]]
+          print("Failed:", failed)
+          sys.exit(bool(failed))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtpc-final-integration-preflight
+          path: |
+            inventory.json
+            af.json
+            me30.json
+            registration.json
+            fsg-preview/rtpc-fsg-preview-report.json
+            integration.patch
+            legacy-regressions.json
+          if-no-files-found: warn
