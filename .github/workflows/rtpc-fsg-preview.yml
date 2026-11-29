@@ -1,0 +1,86 @@
+name: RTPC - FSG ownership preview
+on:
+  push:
+    branches:
+      - rtpc-migracja-kandydat
+    paths:
+      - '.github/workflows/rtpc-fsg-preview.yml'
+      - 'tools/scripts/rtpc_fsg_preview.py'
+      - 'catalog/rtpc_fsg_reconciliation.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rtpc-fsg-preview-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          # Reproducible FSG sources from the reviewed reconciliation plan.
+          ref: 4658634d535c29dbe282603df96fec9a8e1c967d
+          path: fsg-source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Materialize canonical RTPC sources and verify FSG ownership
+        run: |
+          python tools/scripts/rtpc_registration_payload.py --output rtpc-payload
+          cp -a rtpc-payload/books/. fsg-source/books/
+          cp -a rtpc-payload/chapters/. fsg-source/chapters/
+          python tools/scripts/rtpc_fsg_preview.py --source-root fsg-source --output fsg-preview
+          cp -a fsg-preview/books/. fsg-source/books/
+          cp -a fsg-preview/shared/. fsg-source/shared/
+          cp -a fsg-preview/catalog/. fsg-source/catalog/
+          git -C fsg-source diff -- books/pl/function_space_geometry.tex shared/pl/function_space_geometry/candidate catalog/function_space_geometry_migration.json > fsg-preview.patch
+          test -s fsg-preview.patch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtpc-fsg-static-preview
+          path: |
+            fsg-preview/
+            fsg-preview.patch
+          if-no-files-found: error
+      - name: Compile dependency books on pinned integration revision
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            mathematical_analysis_i.tex
+            functional_analysis.tex
+            measure_theory.tex
+          working_directory: fsg-source/books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile canonical RTPC for its external labels
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: extended_differentiation_integration.tex
+          working_directory: fsg-source/books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile FSG preview with RTPC imports
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: function_space_geometry.tex
+          working_directory: fsg-source/books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Verify FSG diagnostics
+        run: |
+          cd fsg-source/books/pl
+          test -s function_space_geometry.pdf
+          test -s function_space_geometry.log
+          if grep -E 'Undefined control sequence|There were undefined references|There were multiply-defined labels|LaTeX Warning: (Reference|Citation).*undefined|Missing (AF|RTPC) reference|Overfull \\hbox|Missing character|destination with the same identifier' function_space_geometry.log; then
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtpc-fsg-pdf-preview
+          path: |
+            fsg-source/books/pl/function_space_geometry.pdf
+            fsg-source/books/pl/function_space_geometry.log
+            fsg-source/books/pl/function_space_geometry.aux
+            fsg-source/books/pl/extended_differentiation_integration.log
+          if-no-files-found: warn
