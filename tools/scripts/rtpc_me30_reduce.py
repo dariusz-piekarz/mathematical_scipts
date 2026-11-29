@@ -56,10 +56,29 @@ def reduce(source):
         changes.append({"label": label, "refs": item["refs"],
                         "removed_proof_lines": len(old.splitlines()),
                         "replacement_lines": len(new.splitlines())})
+    example_spec = json.loads((ROOT / "catalog/rtpc_me30_example_reconciliation.json").read_text(encoding="utf-8"))
+    example_changes = []
+    for item in example_spec:
+        module, target_label = item["ref"].split("::", 1)
+        paths = list((source / RTPC).glob(module.split("-")[1] + "-*.tex"))
+        if len(paths) != 1 or LABEL.findall(masked_source(paths[0].read_text(encoding="utf-8"))).count(target_label) != 1:
+            raise ValueError(f"Missing example destination {item['ref']}")
+        marker = r"\label{" + item["label"] + "}"
+        if revised.count(marker) != 1:
+            raise ValueError(f"Missing example {item['label']}")
+        start = revised.index(marker) + len(marker)
+        end = revised.index(r"\end{przyklad}", start)
+        old = revised[start:end]
+        if LABEL.search(masked_source(old)) or r"\begin{przyklad}" in old:
+            raise ValueError(f"Cannot safely replace example {item['label']}")
+        new = "\n" + item["body"] + "\n"
+        revised = revised[:start] + new + revised[end:]
+        example_changes.append({"label": item["label"], "ref": item["ref"],
+                                "old_lines": len(old.splitlines()), "new_lines": len(new.splitlines())})
     if Counter(LABEL.findall(masked_source(original))) != Counter(LABEL.findall(masked_source(revised))):
         raise ValueError("ME-30 label set changed")
     save(p, revised)
-    return {"changes": changes, "retained_labels": len(LABEL.findall(masked_source(revised))),
+    return {"changes": changes, "example_changes": example_changes, "retained_labels": len(LABEL.findall(masked_source(revised))),
             "removed_lines": len(original.splitlines()) - len(revised.splitlines()),
             "status": "isolated_trial_not_integrated"}
 

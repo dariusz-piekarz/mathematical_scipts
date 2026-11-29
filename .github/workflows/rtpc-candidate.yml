@@ -15,6 +15,7 @@ on:
       - 'tools/scripts/rtpc_af_cutover.py'
       - 'tools/scripts/rtpc_me30_reduce.py'
       - 'catalog/rtpc_me30_proof_reconciliation.json'
+      - 'catalog/rtpc_me30_example_reconciliation.json'
       - 'catalog/extended_differentiation_integration_structure.json'
       - 'application/backend/latex_parser.py'
       - 'application/config/preambles/RTPC.tex'
@@ -76,6 +77,36 @@ jobs:
           name: rtpc-registration-payload
           path: rtpc-registration/
           if-no-files-found: error
+  cutover-static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: biblioteka-matematyczna-iteracja-6
+          path: cutover-static-source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate all migration transformations before compilation
+        run: |
+          python tools/scripts/rtpc_migration_references.py --source-root cutover-static-source --output cutover-inventory.json
+          python tools/scripts/rtpc_am1_cutover.py --source-root cutover-static-source
+          python tools/scripts/rtpc_am2_cutover.py --source-root cutover-static-source --inventory cutover-inventory.json
+          python tools/scripts/rtpc_af_cutover.py --source-root cutover-static-source --inventory cutover-inventory.json --output cutover-af.json
+          python tools/scripts/rtpc_me30_reduce.py --source-root cutover-static-source --output cutover-me30.json
+          git -C cutover-static-source add -N .
+          git -C cutover-static-source diff --binary > cutover-static.patch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtpc-cutover-static
+          path: |
+            cutover-inventory.json
+            cutover-af.json
+            cutover-me30.json
+            cutover-static.patch
+          if-no-files-found: warn
   am1-cutover:
     runs-on: ubuntu-latest
     timeout-minutes: 45

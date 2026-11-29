@@ -45,7 +45,7 @@ def cutover(source, data):
         raise ValueError("Unexpected AF label count")
     rows = [r for r in data["incoming"] if r["label"] in labels and not r["source_itself_migrating"]]
     qualified = [r for r in rows if r["status"] == "qualified_old_owner" and r["command"] == "atlasref"]
-    ordinary = [r for r in rows if r["status"] == "ordinary_old_owner" and r["command"] == "ref"]
+    ordinary = [r for r in rows if r["status"] == "ordinary_old_owner" and r["command"] in {"ref", "hyperref"}]
     review = [r for r in rows if r not in qualified and r not in ordinary]
     if len(qualified) != 38 or len(ordinary) not in {5, 7}:
         raise ValueError("AF incoming references changed")
@@ -57,7 +57,7 @@ def cutover(source, data):
     # revision. Do not recreate it or assume its old catalogue membership.
     expected = Counter({"thm:chain14": 1, "ex:positive-hessian15": 1,
                         "lem:neumann15": len(ordinary) - 2})
-    if Counter(r["label"] for r in ordinary) != expected:
+    if Counter(r["label"] for r in ordinary) != expected or Counter((r["label"], r["command"]) for r in ordinary) != Counter({("thm:chain14", "ref"): 1, ("ex:positive-hessian15", "hyperref"): 1, ("lem:neumann15", "ref"): len(ordinary) - 2}):
         raise ValueError("Unexpected AF numeric reference multiplicities")
     grouped = defaultdict(list)
     for row in qualified:
@@ -99,9 +99,11 @@ def cutover(source, data):
     # Verify actual references in retained AF, not just the old inventory.
     by_file = defaultdict(Counter)
     for row in ordinary:
-        by_file[row["path"]][row["label"]] += 1
+        by_file[row["path"]][(row["command"], row["label"])] += 1
     for path, counts in by_file.items():
-        actual = Counter(re.findall(r"\\ref\s*\{([^{}]+)\}", masked_source((source / path).read_text(encoding="utf-8"))))
+        content = masked_source((source / path).read_text(encoding="utf-8"))
+        actual = Counter(("ref", name.strip()) for name in re.findall(r"\\ref\s*\{([^{}]+)\}", content))
+        actual.update(("hyperref", name.strip()) for name in re.findall(r"\\hyperref\s*\[([^\[\]]+)\]", content))
         if any(actual[k] != n for k, n in counts.items()):
             raise ValueError(f"Numeric reference drift in {path}")
     p = source / MASTER
