@@ -222,6 +222,80 @@ class NonclassicalLogicTests(unittest.TestCase):
             self.assertEqual(phi, set(range(1, n)) | {n+1})
             phi, psi = imp(phi, psi), phi | psi
 
+    def test_modal_frame_correspondence(self):
+        from itertools import product
+
+        worlds = set(range(3))
+        pairs = list(product(worlds, repeat=2))
+        subsets = [{x for x in worlds if mask & (1 << x)}
+                   for mask in range(8)]
+        for mask in range(1 << len(pairs)):
+            rel = {pair for i, pair in enumerate(pairs) if mask & (1 << i)}
+            succ = {x: {y for y in worlds if (x, y) in rel} for x in worlds}
+
+            def box(a):
+                return {x for x in worlds if succ[x] <= a}
+
+            def dia(a):
+                return {x for x in worlds if succ[x] & a}
+
+            validity = (
+                all(box(p) <= dia(p) for p in subsets),
+                all(box(p) <= p for p in subsets),
+                all(p <= box(dia(p)) for p in subsets),
+                all(box(p) <= box(box(p)) for p in subsets),
+                all(dia(p) <= box(dia(p)) for p in subsets),
+            )
+            properties = (
+                all(succ.values()),
+                all(x in succ[x] for x in worlds),
+                all((y, x) in rel for x, y in rel),
+                all(succ[y] <= succ[x] for x, y in rel),
+                all(succ[x] <= succ[y] for x, y in rel),
+            )
+            self.assertEqual(validity, properties)
+
+    def test_s4_seven_operators(self):
+        models = [
+            ({0: {0, 1}, 1: {1}}, {0}),
+            ({0: {0, 1}, 1: {1}}, {1}),
+            ({0: {0, 1}, 1: {0, 1}}, {0}),
+            ({0: {0, 1, 2}, 1: {1}, 2: {2}}, {1}),
+        ]
+        words = ("", "b", "d", "bd", "db", "bdb", "dbd")
+        signatures = []
+        for word in words:
+            signature = []
+            for succ, p in models:
+                a = p
+                for op in reversed(word):
+                    a = {x for x in succ if
+                         (succ[x] <= a if op == "b" else bool(succ[x] & a))}
+                signature.append(frozenset(a))
+            signatures.append(tuple(signature))
+        self.assertEqual(len(set(signatures)), 7)
+        expected = (
+            ({0}, {1}, {0}, {1}),
+            (set(), {1}, set(), {1}),
+            ({0}, {0, 1}, {0, 1}, {0, 1}),
+            (set(), {0, 1}, {0, 1}, {1}),
+            (set(), {0, 1}, set(), {0, 1}),
+            (set(), {0, 1}, set(), {1}),
+            (set(), {0, 1}, {0, 1}, {0, 1}),
+        )
+        self.assertEqual(signatures, [tuple(map(frozenset, row)) for row in expected])
+
+    def test_minimal_filtration_can_lose_euclidean_property(self):
+        classes = (0, 1, 1, 2)
+        relation = {(x, y) for block in ({0, 1}, {2, 3})
+                    for x in block for y in block}
+        self.assertTrue(all((y, z) in relation for x, y in relation
+                            for u, z in relation if u == x))
+        quotient = {(classes[x], classes[y]) for x, y in relation}
+        self.assertIn((1, 0), quotient)
+        self.assertIn((1, 2), quotient)
+        self.assertNotIn((0, 2), quotient)
+
     def test_peres_mermin_square(self):
         identity = ((1, 0), (0, 1))
         x = ((0, 1), (1, 0))
