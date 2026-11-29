@@ -106,7 +106,7 @@ class ParserTests(unittest.TestCase):
             "thm:op05-atkinson", "thm:op05-fredholm-compatibility",
             "LA-03::thm:lin3-rzad-nullity", "LA-13::thm:lin13-kernel-image",
             "FA-11::thm:open-mapping11", "FA-15::lem:neumann15",
-            "FA-30::thm:riesz-schauder30", "PDE-12::thm:pde12-general-fredholm",
+            "thm:op11-riesz-schauder", "PDE-12::thm:pde12-general-fredholm",
         ):
             self.assertIn(target, targets)
 
