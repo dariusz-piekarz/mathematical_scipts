@@ -55,11 +55,13 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(doc.domain, "teoria operatorów")
         targets = {r.target for r in doc.references}
         for target in ("prop:op01-reducing", "ex:op01-shifts",
-                       "FA-13::thm:orth-decomposition13", "FA-32::def:normal32",
-                       "FA-32::lem:spectral-permanence32", "LA-14::def:lin14-normal",
+                       "FA-13::thm:orth-decomposition13", "LA-14::def:lin14-normal",
                        "LA-13::thm:lin13-projection-characterization",
                        "LA-13::thm:lin13-commuting-projections"):
             self.assertIn(target, targets)
+
+        self.assertNotIn("FA-32::def:normal32", targets)
+        self.assertNotIn("FA-32::lem:spectral-permanence32", targets)
 
     def test_operator_theory_third_chapter_references(self):
         root = Path(__file__).resolve().parents[2]
@@ -72,7 +74,7 @@ class ParserTests(unittest.TestCase):
                        "prop:op02-positive-powers", "lem:op02-positive-cs",
                        "prop:op02-projection", "thm:op03-positive-root",
                        "prop:op03-partial-character", "ex:op02-shift",
-                       "FA-32::thm:polar-decomp32", "LA-15::thm:lin15-polar"):
+                       "OP-14::cor:op14-normal-polar", "LA-15::thm:lin15-polar"):
             self.assertIn(target, targets)
 
     def test_operator_theory_fourth_chapter_references(self):
