@@ -33,6 +33,7 @@ class OperatorTheoryMigrationTest(unittest.TestCase):
 
         # Report actual consumers in the checked-out revision, not search-index
         # results from another branch. No source is modified at preflight.
+        consumers = []
         legacy = set(old)
         refs = re.compile(r"\\(?:ref|eqref|pageref|autoref|cref|Cref)\s*\{([^{}]+)\}")
         for path in sorted(registered):
@@ -42,7 +43,8 @@ class OperatorTheoryMigrationTest(unittest.TestCase):
                 matches = set(refs.findall(line)) & legacy
                 qualified = "FA-29" in line or "AF-29" in line
                 if matches or qualified:
-                    print(f"AF29 consumer {path}:{number}: {line.strip()}")
+                    consumers.append(f"{path}:{number}: {line.strip()}")
+        self.assertEqual(consumers, [], "Remaining AF29 references:\n" + "\n".join(consumers))
 
 
 if __name__ == "__main__":
