@@ -36,6 +36,7 @@ jobs:
           cp -a fsg-preview/books/. fsg-source/books/
           cp -a fsg-preview/shared/. fsg-source/shared/
           cp -a fsg-preview/catalog/. fsg-source/catalog/
+          python -c 'import json; from pathlib import Path; root=Path("fsg-source"); [(root / p).unlink() for p in json.loads(Path("fsg-preview/retired-files.json").read_text())]'
           git -C fsg-source diff -- books/pl/function_space_geometry.tex shared/pl/function_space_geometry/candidate catalog/function_space_geometry_migration.json > fsg-preview.patch
           test -s fsg-preview.patch
       - uses: actions/upload-artifact@v4

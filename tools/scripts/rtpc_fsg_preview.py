@@ -19,33 +19,13 @@ MANIFEST = "catalog/function_space_geometry_migration.json"
 LABEL = re.compile(r"\\label\s*\{([^{}]+)\}")
 REF = re.compile(r"\\(ref|eqref|autoref|pageref)\s*\{([^{}]+)\}|\\(hyperref)\s*\[([^\[\]]+)\]")
 
-GUIDES = (
-    r"""\section{Różniczkowanie w przestrzeniach Banacha}
-\label{sec:fsg-differentiation-prerequisites}
-Rachunek różniczkowy stanowi podstawę konstrukcji rozmaitości Banacha.
-Definicje pochodnych Gâteaux i Frécheta, ich porównanie, regułę łańcuchową,
-twierdzenie o przyrostach i szczegółowe przykłady przedstawiono w
-\atlasref{RTPC-17::sec:gateaux-frechet14}{RTPC-17}.
-W dalszych rozdziałach stosujemy różniczkowalność Frécheta: pochodna
-odwzorowania między otwartymi podzbiorami przestrzeni Banacha jest
-ograniczonym operatorem liniowym, a reszta przybliżenia jest
-$o(\|h\|)$. Własności pochodnych słabych oraz całkowania krzywych
-uzupełniają \atlasref{RTPC-22::sec:integral-vector15b}{RTPC-22}
-i odpowiednie dalsze rozdziały RTPC.
-""",
-    r"""\section{Wyższe pochodne i lokalne twierdzenia}
-\label{sec:fsg-higher-differentiation-prerequisites}
-W przestrzeniach Banacha klasy $C^k$, twierdzenia Taylora,
-o funkcji odwrotnej i o funkcji uwikłanej rozwijamy w
-\atlasref{RTPC-18::sec:wyzsze-pochodne15}{RTPC-18}.
-Tutaj korzystamy z tych wyników przy konstrukcji map rozmaitości,
-badaniu przestrzeni stycznych oraz funkcjonałów.
-W nieskończonym wymiarze nie utożsamiamy dodatniej określoności
-drugiej pochodnej z jednostajną dodatnią określonością;
-kontrprzykład i warunki wystarczające zawiera
-\atlasref{RTPC-18::ex:positive-hessian15}{RTPC-18}.
-""",
-)
+INTRO = r"""\noindent\textbf{Wymagania wstępne.}
+Pełny rachunek różniczkowy w przestrzeniach Banacha przedstawiono w
+\atlasref{RTPC-17::sec:gateaux-frechet14}{RTPC-17 (pochodne Gâteaux i Frécheta)}
+oraz \atlasref{RTPC-18::sec:wyzsze-pochodne15}{RTPC-18 (wyższe pochodne i lokalne twierdzenia)}.
+W tym skrypcie przechodzimy bezpośrednio do rozmaitości Banacha i rachunku wariacyjnego.
+\par\medskip
+"""
 
 
 def require(condition, message):
@@ -119,12 +99,12 @@ def build(source, output):
     manifest["external_unqualified_labels"].remove("sec:integral-vector15b")
     manifest["rtpc_external_unqualified_labels"] = plan["selective_numeric_imports"]
     manifest["status"] = "candidate_not_registered"
-    for c, guide in zip(chapters[:2], GUIDES):
-        content[c["staged_path"]] = guide
-        c["labels"] = list(labels(guide))
-        c["source_paths"] = []
+    retired = [c["staged_path"] for c in chapters[:2]]
+    for path in retired:
+        del content[path]
+    manifest["chapters"] = chapters[2:]
     local = Counter()
-    for c in chapters:
+    for c in manifest["chapters"]:
         local.update(labels(content[c["staged_path"]]))
     require(not (set(local) & set(moved)), "Migrated labels still locally owned")
     require(all(v == 1 for v in local.values()), "Duplicate FSG labels")
@@ -132,6 +112,13 @@ def build(source, output):
     old = r"\importFAreference{sec:integral-vector15b}" + "\n"
     require(master.count(old) == 1, "Unexpected old AF import")
     master = master.replace(old, "")
+    for path in retired:
+        include = r"\input{../../" + path + "}" + "\n"
+        require(master.count(include) == 1, f"Missing FSG input: {path}")
+        master = master.replace(include, "", 1)
+    first = r"\input{../../" + manifest["chapters"][0]["staged_path"] + "}"
+    require(master.count(first) == 1, "Missing first geometry chapter")
+    master = master.replace(first, INTRO + first, 1)
     snippet = r"""
 % RTPC: selective imports; compile RTPC before FSG.
 \externaldocument[RTPC-ext-]{extended_differentiation_integration}
@@ -151,7 +138,11 @@ def build(source, output):
         dest = output / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(body, encoding="utf-8")
+    (output / "retired-files.json").write_text(
+        json.dumps(retired, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report = {"status": "preview_only_pending_semantic_review_and_compile",
+              "retired_chapters": [c["id"] for c in chapters[:2]],
+              "remaining_chapters": len(manifest["chapters"]),
               "removed_duplicate_owners": len(moved),
               "retained_fsg_aliases": len(manifest["qualified_label_aliases"]),
               "numeric_occurrences": len(actual_refs),
