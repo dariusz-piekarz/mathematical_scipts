@@ -156,7 +156,7 @@ Rozkład dyadyczny, funkcje kwadratowe, nierówności Littlewooda–Paleya dla 1
 
 #### HA-24 — Przestrzenie Besowa i Triebel–Lizorkina
 
-**KANDYDAT CZĘŚCIOWY — nieaktywny.** Dawny DT-56. [Źródło robocze](../../drafts/pl/harmonic_analysis/24-przestrzenie-besowa-i-triebel-lizorkina.tex), 405 wierszy, 8 etykiet. Ustalono zakres normowany: B dla 1≤p,q≤∞, F dla 1<p<∞ i 1<q≤∞. Normy mieszane, definicje, przekątna B=F, szybki zanik bloków testu, ciągłe włożenie w S', zupełność i relacja F^{s}_{p,2}=H^{s,p}. Pozostały niezależność rozkładu (dla F potrzebne wektorowe oszacowanie maksymalne), zanurzenia, relacja z Hölderem, szczegółowe przykłady, audyty i stabilizacja.
+**KANDYDAT CZĘŚCIOWY — nieaktywny.** Dawny DT-56. [Źródło robocze](../../drafts/pl/harmonic_analysis/24-przestrzenie-besowa-i-triebel-lizorkina.tex), 710 wierszy, 10 etykiet. Ustalono zakres normowany: B dla 1≤p,q≤∞, F dla 1<p<∞ i 1<q≤∞. Normy mieszane, definicje, przekątna B=F, szybki zanik bloków testu, ciągłe włożenie w S', zupełność i relacja F^{s}_{p,2}=H^{s,p}. Udowodniono oszacowanie maksymalne z dowolną nieujemną lokalnie całkowalną gęstością oraz wektorową nierówność Feffermana–Steina w całym przyjętym zakresie F (1<p<∞, 1<q≤∞), rozdzielając q<p, q=p, p<q<∞ i q=∞. Pozostały niezależność rozkładu, zanurzenia, relacja z Hölderem, szczegółowe przykłady, audyty i stabilizacja.
 
 Niejednorodne przestrzenie Besowa i Triebel–Lizorkina, niezależność rozkładu w ustalonym zakresie, relacje z Sobolewem i Hölderem, podstawowe zanurzenia; bez pełnej teorii granicznej.
 
