@@ -188,6 +188,40 @@ class NonclassicalLogicTests(unittest.TestCase):
                 ]
                 self.assertEqual(conclusion, all(premises))
 
+    def test_ipc_finite_noncompactness_witness(self):
+        for n in range(1, 21):
+            worlds = set(range(n+2))
+            leaves = worlds - {0}
+            successors = {x: ({x} if x else worlds) for x in worlds}
+
+            def imp(a, b):
+                return {x for x in worlds if not (successors[x] & (a-b))}
+
+            q = leaves
+            for i in range(1, n+1):
+                p_i = set(range(1, i+1))
+                p_next = set(range(1, i+2))
+                self.assertIn(0, imp(p_i, p_next))
+                self.assertNotIn(0, imp(p_next, p_i))
+                self.assertIn(0, imp(imp(p_next, p_i), q))
+            self.assertNotIn(0, q)
+
+    def test_rieger_nishimura_normal_forms(self):
+        # The initial segment is upward closed in the infinite frame,
+        # so restricting forcing to it preserves all formulas there.
+        worlds = set(range(1, 31))
+        successors = {n: {n} | set(range(1, n-1)) for n in worlds}
+
+        def imp(a, b):
+            return {x for x in worlds if not (successors[x] & (a-b))}
+
+        psi = {1}
+        phi = imp(psi, set())
+        for n in range(1, 25):
+            self.assertEqual(psi, set(range(1, n+1)))
+            self.assertEqual(phi, set(range(1, n)) | {n+1})
+            phi, psi = imp(phi, psi), phi | psi
+
     def test_peres_mermin_square(self):
         identity = ((1, 0), (0, 1))
         x = ((0, 1), (1, 0))
