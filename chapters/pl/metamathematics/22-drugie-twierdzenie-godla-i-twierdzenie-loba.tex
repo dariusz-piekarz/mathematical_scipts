@@ -24,7 +24,9 @@ Ustalmy zdanie $\bot:=(0=S(0))$ i jego kod $b:=\ulcorner\bot\urcorner$.
 \]
 Jest to zdanie języka arytmetyki, a nie wypowiedź
 metamatematyczna. Ponieważ $\operatorname{Bew}_T$ jest $\Sigma_1$,
-zdanie $\operatorname{Con}_T$ jest $\Pi_1$.
+zdanie $\operatorname{Con}_T$ po przeniesieniu negacji
+przez kwantyfikator egzystencjalny ma postać $\Pi_1$,
+czyli kwantyfikator ogólny z macierzą $\Delta_0$.
 \end{definicja}
 
 \begin{przyklad}[Co kwantyfikuje zdanie niesprzeczności?]
@@ -159,6 +161,32 @@ $T\nvdash\operatorname{Con}_T$.
 Nie potrzebowaliśmy $\omega$-niesprzeczności.
 \end{proof}
 
+\begin{wniosek}[Zdanie Gödla a zdanie niesprzeczności]\label{cor:mmt-godel-con}
+Niech $T$ i $G$ będą jak w dowodzie
+Twierdzenia~\ref{thm:godel-second}. Wtedy
+\[
+ T\vdash G\leftrightarrow\operatorname{Con}_T.
+\]
+\end{wniosek}
+\begin{proof}
+Implikacja $\operatorname{Con}_T\to G$ została
+wyprowadzona w~\eqref{eq:con-implies-g}.
+Z logicznej tautologii $\bot\to G$ w $T$,
+warunku (D1) i warunku (D2) otrzymujemy
+$T\vdash\Box\bot\to\Box G$.
+Przez kontrapozycję dostajemy
+$T\vdash\neg\Box G\to\neg\Box\bot$.
+Punkt stały daje $T\vdash G\to\neg\Box G$,
+więc przez złożenie implikacji mamy
+$T\vdash G\to\operatorname{Con}_T$.
+\end{proof}
+
+\begin{uwaga}
+Równoważność dotyczy zdania diagonalnego dla
+ustalonego standardowego predykatu dowodliwości,
+a nie dowolnego zdania nierozstrzygalnego w $T$.
+\end{uwaga}
+
 \begin{przyklad}[Arytmetyka Peana]
 Jeśli $\mathrm{PA}$ jest niesprzeczna, to
 $\mathrm{PA}\nvdash\operatorname{Con}_{\mathrm{PA}}$.
@@ -183,9 +211,22 @@ Niech $\operatorname{Bew}_T(x)$ będzie ustaloną
 formułą arytmetyczną, a $\Box\varphi$
 skrótowym zapisem
 $\operatorname{Bew}_T(\overline{\ulcorner\varphi\urcorner})$
-dla każdego zdania $\varphi$. Załóżmy, że dla wszystkich
-zdań $\varphi,\psi$ spełnione są warunki (D1)--(D3)
-z Definicji~\ref{def:hilbert-bernays-loeb}.
+dla każdego zdania $\varphi$; jedyną zmienną, która
+może występować wolno w $\operatorname{Bew}_T(x)$, jest $x$.
+Zakładamy wprost następujące trzy warunki, w znaczeniu
+schematów z Definicji~\ref{def:hilbert-bernays-loeb}:
+\[
+\begin{aligned}
+T\vdash\alpha &\ \Longrightarrow\ T\vdash\Box\alpha,\\
+T&\vdash\Box(\alpha\to\beta)\to(\Box\alpha\to\Box\beta),\\
+T&\vdash\Box\alpha\to\Box\Box\alpha
+\end{aligned}
+\]
+dla wszystkich zdań $\alpha,\beta$. W tym abstrakcyjnym
+twierdzeniu nie zakładamy, że $T$ zawiera PA ani że
+formuła $\operatorname{Bew}_T$ pochodzi z konkretnego
+kodowania dowodów; potrzebujemy wyłącznie powyższych
+warunków i lematu diagonalnego.
 Wtedy dla każdego zdania $\varphi$ zachodzi
 \[
 T\vdash\Box\varphi\to\varphi
@@ -262,8 +303,37 @@ $\neg\Box\bot\to(\Box\bot\to\bot)$
 daje $T\vdash\Box\bot\to\bot$.
 Z Twierdzenia~\ref{thm:loeb}, zastosowanego
 do $\varphi=\bot$, wynika $T\vdash\bot$,
-wbrew niesprzeczności.
+wbrew niesprzeczności, ponieważ $Q\vdash\neg\bot$,
+a więc także $T\vdash\neg\bot$.
 \end{proof}
+
+\begin{wniosek}[Lokalna zasada refleksji]\label{cor:mmt-local-reflection}
+Przy założeniach Twierdzenia~\ref{thm:loeb} dla każdego
+zdania $\varphi$ zachodzi metamatematyczna równoważność
+\[
+ T\vdash(\Box\varphi\to\varphi)
+ \quad\Longleftrightarrow\quad T\vdash\varphi.
+\]
+\end{wniosek}
+\begin{proof}
+Implikacja z lewej do prawej jest twierdzeniem Löba.
+Jeżeli $T\vdash\varphi$, to z logicznej tautologii
+$\varphi\to(\Box\varphi\to\varphi)$ przez modus ponens
+dostajemy $T\vdash\Box\varphi\to\varphi$.
+\end{proof}
+
+\begin{uwaga}
+Jest to równoważność dwóch wypowiedzi o dowodliwości
+w metateorii, nie twierdzenie
+$T\vdash(\Box\varphi\to\varphi)\leftrightarrow\varphi$.
+Przykładowo dla $\varphi=\bot$ ta ostatnia
+równoważność implikowałaby $T\vdash\Box\bot$,
+gdyż $T\vdash\neg\bot$. Dla standardowego predykatu
+i teorii $\Sigma_1$-poprawnej byłoby to niemożliwe:
+$\Box\bot$ jest zdaniem $\Sigma_1$, które jest
+fałszywe w modelu standardowym, jeśli $T$ jest
+niesprzeczna (Lemat~\ref{lem:con-standard}).
+\end{uwaga}
 
 \section{Modele, które „widzą” dowód sprzeczności}
 \begin{twierdzenie}[Niestandardowe modele teorii z zaprzeczeniem niesprzeczności]
@@ -310,10 +380,39 @@ $\Delta_0$ w $Q$
 $Q\vdash\neg\operatorname{Prf}_T(\overline n,\overline b)$.
 Model $\mathfrak M$ spełnia $Q$, więc żaden
 $\overline n^{\mathfrak M}$ nie jest świadkiem.
-Element $p$ jest niestandardowym kodem w
+Ponadto dla każdego standardowego $n$ mamy
+$\mathfrak M\models\overline n<p$: z Lematu~\ref{res:4:4}
+wynika, że każdy element nie większy od $\overline n$
+musi być jednym z $\overline0,\ldots,\overline n$.
+Element $p$ jest więc niestandardowym kodem w
 rozumieniu $\mathfrak M$, a nie rzeczywistą,
 skończoną dedukcją sprzeczności w metateorii.
 \end{uwaga}
+
+\begin{przyklad}[Niesprzeczność nie zapewnia $\Sigma_1$-poprawności]
+Załóżmy, że PA jest niesprzeczna. Teoria
+$U:=\mathrm{PA}\cup\{\neg\operatorname{Con}_{\mathrm{PA}}\}$
+jest niesprzeczna na mocy Twierdzenia~\ref{thm:models-not-con},
+a także efektywnie aksjomatyzowalna, ponieważ do PA
+dodajemy jedno ustalone zdanie. Jednakże
+\[
+ U\vdash\operatorname{Bew}_{\mathrm{PA}}
+ (\overline{\ulcorner\bot\urcorner}),
+ \qquad
+ \mathfrak N\not\models\operatorname{Bew}_{\mathrm{PA}}
+ (\overline{\ulcorner\bot\urcorner}).
+\]
+Pierwsza relacja wynika z dodatkowego aksjomatu
+i podwójnej negacji, druga z niesprzeczności PA.
+Zdanie o istnieniu dowodu sprzeczności w PA jest
+klasy $\Sigma_1$, więc $U$ nie jest $\Sigma_1$-poprawna
+(Definicja~\ref{def:mmt-sigma1-soundness}).
+Jednocześnie, ponieważ $U$ jest niesprzeczna,
+$\mathfrak N\models\operatorname{Con}_U$ oraz
+$U\nvdash\operatorname{Con}_U$ na mocy drugiego
+twierdzenia Gödla. Nie utożsamiamy predykatów
+dowodliwości PA i $U$.
+\end{przyklad}
 
 \begin{uwaga}[Zależność od predykatu dowodu]
 Wniosek $T\nvdash\operatorname{Con}_T$
