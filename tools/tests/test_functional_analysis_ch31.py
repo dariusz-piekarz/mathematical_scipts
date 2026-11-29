@@ -5,8 +5,11 @@ import unittest
 from fractions import Fraction as F
 from pathlib import Path
 
-DIR=Path(__file__).resolve().parents[2]/"chapters/pl/functional_analysis"
-S=next(DIR.glob("31-*.tex")).read_text(encoding="utf-8")
+ROOT=Path(__file__).resolve().parents[2]
+DIR=ROOT/"chapters/pl/functional_analysis"
+ARCHIVE=ROOT/"sources/pl/operator_theory_migration_archive"
+# Preserve the audited original independently of the active book inventory.
+S=(ARCHIVE/"31-algebry-banacha-widmo-i-holomorficzny-rachunek-funkcyjny.tex").read_text(encoding="utf-8")
 
 class Chapter31(unittest.TestCase):
     def test_structure(self):
@@ -19,7 +22,8 @@ class Chapter31(unittest.TestCase):
                 self.assertTrue(stack)
                 self.assertEqual(stack.pop(),env)
         self.assertFalse(stack)
-        ctx="\n".join(p.read_text(encoding="utf-8") for p in DIR.glob("*.tex"))
+        ctx="\n".join(p.read_text(encoding="utf-8") for p in
+                      [*DIR.glob("*.tex"), *ARCHIVE.glob("*.tex")])
         for label in re.findall(r"\\(?:ref|hyperref)\{([^}]+)\}",S)+re.findall(r"\\hyperref\[([^\]]+)\]",S):
             self.assertIn(r"\label{"+label+"}",ctx)
 
