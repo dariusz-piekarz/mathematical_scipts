@@ -7,6 +7,7 @@ No connect, DNS, proxy, redirects, process launch, model calls or fallback.
 """
 from __future__ import annotations
 
+import math
 import re
 import socket
 import time
@@ -53,10 +54,13 @@ def _parse_head(header):
     return size, fields.get(b"content-type", b"").decode("ascii")
 
 
-def read_connected_version(raw_profile: bytes | None, connection: socket.socket) -> dict:
+def read_connected_version(raw_profile: bytes | None, connection: socket.socket, *,
+                           outer_deadline: float | None = None) -> dict:
     """Consume and close an exclusively transferred, fresh connected socket.
 
     A single monotonic deadline bounds send and all receive operations.
+    A finite outer deadline may shorten, but never extend, the profile budget.
+    This is not a hard interruption of OS operations or socket close.
     Reject incomplete responses, oversized headers, extra bytes and ambiguous
     framing. Require EOF because the request specifies Connection: close.
     The caller must not share the socket or change its mode concurrently.
@@ -76,6 +80,15 @@ def read_connected_version(raw_profile: bytes | None, connection: socket.socket)
             if checked["status"] != "profile_validated":
                 return reject("profile_invalid")
             deadline = time.monotonic() + checked["profile"]["limits"]["timeout_seconds"]
+            if outer_deadline is not None:
+                if type(outer_deadline) not in (int, float):
+                    return reject("invalid_deadline")
+                try:
+                    if not math.isfinite(outer_deadline):
+                        return reject("invalid_deadline")
+                except (ValueError, OverflowError):
+                    return reject("invalid_deadline")
+                deadline = min(deadline, outer_deadline)
 
             def remaining():
                 budget = deadline - time.monotonic()
@@ -89,6 +102,7 @@ def read_connected_version(raw_profile: bytes | None, connection: socket.socket)
                 remaining()
                 return data
 
+            remaining()
             if (connection.family != socket.AF_INET
                     or connection.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) != socket.SOCK_STREAM
                     or connection.getsockname()[0] != "127.0.0.1"
@@ -119,7 +133,9 @@ def read_connected_version(raw_profile: bytes | None, connection: socket.socket)
             result = version.validate_version_reply(raw_profile, bytes(body),
                                                     http_status=200, content_type=mime)
             remaining()
-            return result
+        if time.monotonic() >= deadline:
+            return reject("version_wire_timeout")
+        return result
     except _Rejected as exc:
         return reject(str(exc))
     except TimeoutError:

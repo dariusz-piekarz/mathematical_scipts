@@ -1,6 +1,7 @@
 """Real loopback socket fixtures, not a supervised Ollama runtime."""
 import socket
 import threading
+import time
 import unittest
 from unittest.mock import patch
 
@@ -18,7 +19,8 @@ def reply(body=_BODY, *, status=b"200 OK", headers=None):
 
 
 class RuntimeVersionTransportTests(unittest.TestCase):
-    def exchange(self, parts, *, raw=None, hold=False, wrong_port=False):
+    def exchange(self, parts, *, raw=None, hold=False, wrong_port=False,
+                 outer_deadline=None):
         if raw is None:
             raw = profile(b"weights")
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
@@ -57,7 +59,8 @@ class RuntimeVersionTransportTests(unittest.TestCase):
             connection = socket.create_connection(("127.0.0.1", port), timeout=5)
             try:
                 with patch.object(wire, "_PORT", port if not wrong_port else 1):
-                    result = wire.read_connected_version(raw, connection)
+                    result = wire.read_connected_version(raw, connection,
+                                                         outer_deadline=outer_deadline)
                 self.assertEqual(connection.fileno(), -1)
             finally:
                 connection.close()
@@ -119,3 +122,45 @@ class RuntimeVersionTransportTests(unittest.TestCase):
         data["limits"]["timeout_seconds"] = 1
         self.assertEqual(self.exchange([reply()], raw=json.dumps(data).encode(), hold=True)[0]["error"],
                          "version_wire_timeout")
+
+    def test_outer_deadline_invalid_or_expired_sends_nothing(self):
+        for value in (True, "100", float("nan"), float("inf"),
+                      float("-inf"), 10**400):
+            with self.subTest(value=value):
+                result, requests = self.exchange([], outer_deadline=value)
+                self.assertEqual(result["error"], "invalid_deadline")
+                self.assertEqual(requests, [b""])
+        result, requests = self.exchange([], outer_deadline=time.monotonic() - 1)
+        self.assertEqual(result["error"], "version_wire_timeout")
+        self.assertEqual(requests, [b""])
+
+    def test_outer_deadline_can_shorten_but_not_extend_profile(self):
+        import json
+        data = json.loads(profile(b"weights"))
+        data["limits"]["timeout_seconds"] = 1
+        raw = json.dumps(data).encode()
+        # A long supervisor budget may not extend the one-second profile.
+        result, _ = self.exchange([reply()], raw=raw, hold=True,
+                                  outer_deadline=time.monotonic() + 60)
+        self.assertEqual(result["error"], "version_wire_timeout")
+        # A short supervisor budget is honored even with a long profile.
+        data["limits"]["timeout_seconds"] = 600
+        raw = json.dumps(data).encode()
+        result, _ = self.exchange([reply()], raw=raw, hold=True,
+                                  outer_deadline=time.monotonic() + 1)
+        self.assertEqual(result["error"], "version_wire_timeout")
+
+    def test_exact_wire_bounds(self):
+        body = _BODY + b" " * (wire.version.MAX_REPLY_BYTES - len(_BODY))
+        headers = (b"Content-Type: application/json\r\nContent-Length: "
+                   + str(len(body)).encode() + b"\r\nX-Pad: ")
+        empty = reply(b"", headers=headers + b"\r\n")
+        padding = wire.MAX_HEADER_BYTES - len(empty)
+        self.assertGreater(padding, 0)
+        data = reply(body, headers=headers + b"x" * padding + b"\r\n")
+        self.assertEqual(len(data) - len(body), wire.MAX_HEADER_BYTES)
+        self.assertEqual(self.exchange([data])[0]["status"],
+                         "version_reply_matches_profile")
+        bigger = reply(body, headers=headers + b"x" * (padding + 1) + b"\r\n")
+        self.assertEqual(self.exchange([bigger])[0]["error"],
+                         "version_wire_header_too_large")

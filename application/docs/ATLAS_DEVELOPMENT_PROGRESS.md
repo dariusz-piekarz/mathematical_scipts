@@ -2124,3 +2124,9 @@ Odczytany `atlas_validation_status.json`: `candidate_sha=02190e107a6305bc7b73334
 
 - #46286898627 completed/success, 18/18 zadań, 3/3 rund po 1252 testy (11 sklasyfikowanych pominięć), 0 unreviewed, na 6d31d20e9058e1ca6d1a251890fe97049e983492. Formalna recenzja pending, certificate=false.
 - Dodano lean_local_version_transport.py i test_lean_local_version_transport.py: stałe GET /api/version na przekazanym połączonym gnieździe, ścisły limit nagłówka/treści, jeden termin send/recv, brak przekierowań i fallbacku. Siedem metod testowych na rzeczywistym loopback z syntetycznym serwerem. To warstwa przewodowa, nie dowód izolacji; nadzorca i powiązanie procesu nadal niewdrożone. Wszystkie flagi uprawnień false. Istniejący fast CI rozszerzony, bez nowych workflow i harmonogramu. Stan testing, nowy kandydat 0/3 do potwierdzenia, bez main ani uruchamiania modelu.
+
+
+### 2026-11-29 — L1.5.8b, faza B: wspólny termin transportu
+
+- Kandydat A c3b1c10eec19739f8ce68bf4c089cfb232e5b73d: API workflow dla SHA zwróciło tylko skipped AM1/AM2, brak potwierdzonego fast/app PASS. Nie zaliczono testów.
+- Sceptyczna kontrola: dodano outer_deadline, skończony, może wyłącznie skrócić profil; walidacja przed wysłaniem, kontrola po zamknięciu. Trzy regresje (10 metod transportu): niepoprawne i upłynięte terminy bez żądania, skracanie i zakaz wydłużania, dokładne granice 4096/1024 B. Nie dowodzi izolacji, procesu ani twardego limitu operacji OS. Stan testing, 0/3, review pending, certificate=false. Bez zmian main, workflow i harmonogramu; bez wywołania Ollama/modelu.
