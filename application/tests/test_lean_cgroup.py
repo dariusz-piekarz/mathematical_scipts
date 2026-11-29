@@ -85,6 +85,32 @@ class LeanCgroupTests(unittest.TestCase):
                 remove.assert_called_once()
             self.assertEqual((directory / "cgroup.kill").read_text(), "1")
 
+    def test_optional_cpu_quota_configuration(self):
+        for invalid in (True, 0, 17, 1.5):
+            with self.subTest(invalid=invalid):
+                with self.assertRaises(ValueError):
+                    lean_cgroup.ProcessGroup.create(512, cpu_equivalents=invalid)
+                self.assertEqual(lean_cgroup.observe_process_memory_group(
+                    1, Path("/unused"), 512, cpu_equivalents=invalid)["error"],
+                    "invalid_cpu_limit")
+        with tempfile.TemporaryDirectory() as tmp:
+            parent = Path(tmp)
+            (parent / "cgroup.subtree_control").write_text("memory", encoding="ascii")
+            with patch.object(lean_cgroup, "_delegated_parent", return_value=parent):
+                with self.assertRaises(lean_cgroup.CgroupUnavailable):
+                    lean_cgroup.ProcessGroup.create(512, cpu_equivalents=1)
+                self.assertEqual(len(list(parent.iterdir())), 1)
+                (parent / "cgroup.subtree_control").write_text("memory cpu", encoding="ascii")
+                directory = parent / "matlib-lean-cpu"
+                directory.mkdir()
+                for name in ("cgroup.kill", "memory.max", "memory.swap.max",
+                             "memory.oom.group", "cpu.max", "cpu.max.burst"):
+                    (directory / name).write_text("", encoding="ascii")
+                with patch.object(lean_cgroup.tempfile, "mkdtemp", return_value=str(directory)):
+                    lean_cgroup.ProcessGroup.create(512, cpu_equivalents=2)
+                self.assertEqual((directory / "cpu.max").read_text(), "200000 100000")
+                self.assertEqual((directory / "cpu.max.burst").read_text(), "0")
+
     def test_runner_does_not_spawn_without_delegated_group(self):
         with patch("backend.lean_cgroup.ProcessGroup.create",
                    side_effect=lean_cgroup.CgroupUnavailable("not writable")), \
@@ -162,6 +188,49 @@ class LeanCgroupTests(unittest.TestCase):
         result = lean_cgroup.observe_process_memory_group(1, Path("/unused"), 512,
                                                           outer_deadline=float("nan"))
         self.assertEqual(result["error"], "invalid_deadline")
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux cgroup v2 only")
+    def test_native_cpu_quota_when_delegated(self):
+        import subprocess
+        import time
+
+        if not lean_cgroup.available():
+            self.skipTest("No delegated memory controller on this host")
+        try:
+            group = lean_cgroup.ProcessGroup.create(512, cpu_equivalents=1)
+        except lean_cgroup.CgroupUnavailable:
+            self.skipTest("No delegated CPU controller or quota unavailable")
+        try:
+            command = [sys.executable, str(Path(lean_cgroup_exec.__file__)), str(group.path),
+                       "--", sys.executable, "-c",
+                       "import sys; print('ready', flush=True); sys.stdin.buffer.read()"]
+            with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                  stderr=subprocess.PIPE) as child:
+                try:
+                    import select
+                    self.assertTrue(select.select([child.stdout], [], [], 5)[0])
+                    self.assertEqual(child.stdout.readline(), b"ready\n")
+                    result = lean_cgroup.observe_process_memory_group(
+                        child.pid, group.path, 512, cpu_equivalents=1,
+                        outer_deadline=time.monotonic() + 3)
+                    self.assertEqual(result["status"], "memory_group_snapshot_observed", result)
+                    self.assertEqual((result["cpu_quota_us"], result["cpu_period_us"]),
+                                     (100000, 100000))
+                    self.assertFalse(result["limits_enforced"])
+                    negative = lean_cgroup.observe_process_memory_group(
+                        child.pid, group.path, 512, cpu_equivalents=2)
+                    self.assertEqual(negative["error"], "cpu_group_control_mismatch")
+                finally:
+                    child.stdin.close()
+                    try:
+                        child.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        child.kill()
+                        child.wait(timeout=5)
+                        raise
+            self.assertEqual(child.returncode, 0)
+        finally:
+            self.assertFalse(group.kill_and_remove())
 
     @unittest.skipUnless(sys.platform.startswith("linux"), "Linux cgroup v2 only")
     def test_real_cgroup_is_used_when_delegated(self):

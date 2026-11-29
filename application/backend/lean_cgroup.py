@@ -18,6 +18,8 @@ import time
 CGROUP_MOUNT = Path("/sys/fs/cgroup")
 MIN_MEMORY_MB = 512
 MAX_MEMORY_MB = 65536
+CPU_PERIOD_US = 100000
+MAX_CPU_EQUIVALENTS = 16
 
 
 class CgroupUnavailable(RuntimeError):
@@ -82,10 +84,20 @@ class ProcessGroup:
         self.path = path
 
     @classmethod
-    def create(cls, limit_mb: int) -> "ProcessGroup":
+    def create(cls, limit_mb: int, *, cpu_equivalents: int | None = None) -> "ProcessGroup":
+        """Optional aggregate CPU bandwidth quota, not a thread-count limit."""
         if type(limit_mb) is not int or not MIN_MEMORY_MB <= limit_mb <= MAX_MEMORY_MB:
             raise ValueError("Niepoprawny limit pamięci cgroup.")
+        if cpu_equivalents is not None and (type(cpu_equivalents) is not int
+                                             or not 1 <= cpu_equivalents <= MAX_CPU_EQUIVALENTS):
+            raise ValueError("Niepoprawny limit CPU cgroup.")
         parent = _delegated_parent()
+        if cpu_equivalents is not None:
+            try:
+                if "cpu" not in (parent / "cgroup.subtree_control").read_text(encoding="ascii").split():
+                    raise CgroupUnavailable("Kontroler cpu nie jest delegowany.")
+            except (OSError, UnicodeError) as exc:
+                raise CgroupUnavailable("Nie można sprawdzić delegacji CPU.") from exc
         try:
             path = Path(tempfile.mkdtemp(prefix="matlib-lean-", dir=parent))
         except OSError as exc:
@@ -97,8 +109,14 @@ class ProcessGroup:
             (path / "memory.max").write_text(str(limit_mb * 1024 * 1024), encoding="ascii")
             (path / "memory.oom.group").write_text("1", encoding="ascii")
             (path / "memory.swap.max").write_text("0", encoding="ascii")
-            for name, expected in (("memory.max", str(limit_mb * 1024 * 1024)),
-                                   ("memory.oom.group", "1"), ("memory.swap.max", "0")):
+            controls = [("memory.max", str(limit_mb * 1024 * 1024)),
+                        ("memory.oom.group", "1"), ("memory.swap.max", "0")]
+            if cpu_equivalents is not None:
+                quota = f"{cpu_equivalents * CPU_PERIOD_US} {CPU_PERIOD_US}"
+                (path / "cpu.max").write_text(quota, encoding="ascii")
+                (path / "cpu.max.burst").write_text("0", encoding="ascii")
+                controls.extend((("cpu.max", quota), ("cpu.max.burst", "0")))
+            for name, expected in controls:
                 if (path / name).read_text(encoding="ascii").strip() != expected:
                     raise CgroupUnavailable("Ograniczenia pamięci cgroup nie zostały przyjęte.")
         except (OSError, CgroupUnavailable) as exc:
@@ -106,7 +124,7 @@ class ProcessGroup:
                 path.rmdir()
             except OSError:
                 pass
-            raise CgroupUnavailable("Nie można wymusić limitu pamięci cgroup.") from exc
+            raise CgroupUnavailable("Nie można wymusić żądanych limitów cgroup.") from exc
         return group
 
     def kill_and_remove(self) -> bool:
@@ -135,14 +153,17 @@ class ProcessGroup:
 
 
 def observe_process_memory_group(pid: int, group_path: Path, limit_mb: int, *,
-                                 outer_deadline: float | None = None) -> dict:
+                                 outer_deadline: float | None = None,
+                                 cpu_equivalents: int | None = None) -> dict:
     """Read-only leader and memory-control snapshots of a dedicated cgroup.
 
     Trusted supervisor controls the mount, path, writers and group lifetime.
-    Not proof of continuous containment, CPU/GPU limits or authorization.
+    Optional CPU bandwidth snapshot is not a bound on thread count.
+    Not proof of continuous containment, GPU limits or authorization.
     """
     base = {"status": "blocked", "memory_group_snapshot_observed": False,
             "memory_group_identity": None, "memory_limit_bytes": None,
+            "cpu_quota_us": None, "cpu_period_us": None,
             "limits_enforced": False, "execution_allowed": False}
 
     def reject(error):
@@ -152,6 +173,9 @@ def observe_process_memory_group(pid: int, group_path: Path, limit_mb: int, *,
         return reject("invalid_process_id")
     if type(limit_mb) is not int or not MIN_MEMORY_MB <= limit_mb <= MAX_MEMORY_MB:
         return reject("invalid_memory_limit")
+    if cpu_equivalents is not None and (type(cpu_equivalents) is not int
+                                         or not 1 <= cpu_equivalents <= MAX_CPU_EQUIVALENTS):
+        return reject("invalid_cpu_limit")
     if outer_deadline is not None:
         try:
             if type(outer_deadline) not in (int, float) or not math.isfinite(outer_deadline):
@@ -212,6 +236,11 @@ def observe_process_memory_group(pid: int, group_path: Path, limit_mb: int, *,
                                     ("memory.swap.max", b"0"), ("memory.oom.group", b"1")):
                     if read_at(group, name, 64).strip() != value:
                         return reject("memory_group_control_mismatch")
+                if cpu_equivalents is not None:
+                    quota = f"{cpu_equivalents * CPU_PERIOD_US} {CPU_PERIOD_US}".encode("ascii")
+                    if (read_at(group, "cpu.max", 64).strip() != quota
+                            or read_at(group, "cpu.max.burst", 64).strip() != b"0"):
+                        return reject("cpu_group_control_mismatch")
                 current = os.stat(path, follow_symlinks=False)
                 if (current.st_dev, current.st_ino) != key:
                     return reject("memory_group_identity_changed")
@@ -223,4 +252,6 @@ def observe_process_memory_group(pid: int, group_path: Path, limit_mb: int, *,
         return reject("memory_group_snapshot_io_error")
     return {**base, "status": "memory_group_snapshot_observed", "error": None,
             "memory_group_snapshot_observed": True, "memory_group_identity": key,
-            "memory_limit_bytes": expected}
+            "memory_limit_bytes": expected,
+            "cpu_quota_us": None if cpu_equivalents is None else cpu_equivalents * CPU_PERIOD_US,
+            "cpu_period_us": None if cpu_equivalents is None else CPU_PERIOD_US}
