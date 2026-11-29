@@ -21,6 +21,15 @@ DECL = re.compile(
 )
 CALL = re.compile(r"\\mathcal\s*(?:\{L\}|L)\s*\^\s*(?:\{[^{}]+\}|[a-zA-Z0-9])\s*\(")
 DIFF = re.compile(r"(?:\\mathrm\s*(?:\{d\}|d)|\\dd)\s*[a-zA-Z](?![a-zA-Z_])")
+# An ordinary derivative denominator is not an integration differential.
+DERIVATIVE = re.compile(
+    r"\\(?:frac|dfrac|tfrac)\s*\{\s*(?:\\mathrm\s*(?:\{d\}|d)|\\dd)\s*\}"
+    r"\s*\{\s*(?:\\mathrm\s*(?:\{d\}|d)|\\dd)\s*[a-zA-Z]\s*\}"
+)
+# Membership in the space of integrable functions is not a measure call.
+L1_MEMBERSHIP = re.compile(
+    r"\\(?:in|notin)\s*\\mathcal\s*(?:\{L\}|L)\s*\^\s*(?:\{1\}|1)\s*\("
+)
 CONTEXT = re.compile(LEB + r"|\\lambda\s*_", re.IGNORECASE)
 COMMENT = re.compile(r"(?<!\\)%.*$")
 LISTING = re.compile(r"\\begin\{(lstlisting|verbatim|minted)\}.*?\\end\{\1\}", re.S)
@@ -38,10 +47,10 @@ def findings(source, path):
                        "explicit alternative Lebesgue measure declaration"))
     for i, line in enumerate(lines):
         nearby = "\n".join(lines[max(0, i-6):i+7])
-        if CALL.search(line) and (CONTEXT.search(nearby) or path == DG11):
+        if CALL.search(L1_MEMBERSHIP.sub("", line)) and (CONTEXT.search(nearby) or path == DG11):
             severity = "error" if path == DG11 else "review"
             result.append((severity, i+1, "possible alternate Lebesgue measure symbol"))
-        if DIFF.search(line) and CONTEXT.search(nearby) and (
+        if DIFF.search(DERIVATIVE.sub("", line)) and CONTEXT.search(nearby) and (
             r"\int" in line or r"\int" in "\n".join(lines[max(0,i-2):i])
         ):
             result.append(("review", i+1, "check whether differential is Lebesgue, Riemann or other"))
@@ -65,6 +74,28 @@ class ScannerTests(unittest.TestCase):
 
     def test_sigma_algebra(self):
         self.assertEqual(findings(r"miara Lebesgue'a $\lambda_n$ na $\mathcal L_n$.", "x"), [])
+
+
+    def test_derivative_not_integral(self):
+        self.assertEqual(findings(
+            r"miara Lebesgue'a $\lambda_1$" "\n"
+            r"$\frac{\mathrm d}{\mathrm dt}\int_A f\,\mathrm d\lambda_1=0$",
+            "x"), [])
+        self.assertEqual(findings(
+            r"miara Lebesgue'a" "\n"
+            r"$\frac{\dd}{\dd t}\int_0^t f(s)\,\dd s$",
+            "x")[0][0], "review")
+
+    def test_integrable_function_membership(self):
+        self.assertEqual(findings(
+            r"miara Lebesgue'a; $f\in\mathcal L^1([0,1],\lambda_1)$",
+            "x"), [])
+        self.assertEqual(findings(
+            r"miara Lebesgue'a; $\mathcal L^1(A)=0$",
+            "x")[0][0], "review")
+        self.assertEqual(findings(
+            r"miarę Lebesgue'a oznaczamy przez $\mathcal L^1$.",
+            "x")[0][0], "error")
 
 
 def main():
