@@ -19,6 +19,7 @@ class PortablePreambleSyncTests(unittest.TestCase):
             "LST": "logic_and_set_theory",
             "MOD": "model_theory",
             "ME": "measure_theory",
+            "OP": "operator_theory",
         }
         for key, book in pairs.items():
             with self.subTest(template=key):

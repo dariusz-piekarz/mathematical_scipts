@@ -30,6 +30,20 @@ class ParserTests(unittest.TestCase):
         book = (root.parent / "books/pl/mathematical_analysis_i.tex").read_text(encoding="utf-8")
         self.assertEqual(template.strip(), book.split(r"\begin{document}", 1)[0].strip())
 
+    def test_operator_theory_identity_and_references(self):
+        from backend.generator import MODULE_ID, PROJECT_TEMPLATE_KEYS
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/01-operatory-ograniczone-sprzezenie-i-topologie.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-01")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        self.assertIsNotNone(MODULE_ID.fullmatch(doc.id))
+        self.assertEqual(PROJECT_TEMPLATE_KEYS["OP"], "OP")
+        targets = {r.target for r in doc.references}
+        self.assertIn("FA-04::def:operator-topologies", targets)
+        self.assertIn("FA-13::thm:adjoint13", targets)
+        self.assertIn("FA-13::thm:orth-decomposition13", targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))
