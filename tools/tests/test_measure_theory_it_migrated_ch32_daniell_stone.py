@@ -115,7 +115,7 @@ class DaniellStone12(unittest.TestCase):
 
 class DaniellStoneMigration(unittest.TestCase):
     ROOT = Path(__file__).resolve().parents[2]
-    CANONICAL = "chapters/pl/measure_theory/32-calka-daniella-stone-a.tex"
+    CANONICAL = "chapters/pl/extended_differentiation_integration/13-daniell-stone-i-porownanie-calek.tex"
     LEGACY = "12-calka-daniella-stone-a.tex"
     # Freeze the original labels independently of the retired CAL source.
     LEGACY_LABELS = {
@@ -144,17 +144,17 @@ class DaniellStoneMigration(unittest.TestCase):
         "prz:daniell-atoms",
     }
 
-    def test_original_labels_survive_in_me32(self):
+    def test_original_labels_survive_in_rtpc13(self):
         source = (self.ROOT / self.CANONICAL).read_text(encoding="utf-8")
         labels = re.findall(r"\\label\{([^}]+)\}", source)
         self.assertTrue(self.LEGACY_LABELS <= set(labels),
                         self.LEGACY_LABELS - set(labels))
         self.assertEqual(len(labels), len(set(labels)))
 
-    def test_me32_in_book_and_catalog(self):
+    def test_rtpc13_in_book_and_catalog(self):
         catalog = json.loads((self.ROOT / "catalog/books.json").read_text(
             encoding="utf-8"))
-        book = next(b for b in catalog["books"] if b["id"] == "measure_theory")
+        book = next(b for b in catalog["books"] if b["id"] == "extended_differentiation_integration")
         self.assertEqual(book["chapters"].count(self.CANONICAL), 1)
         entry = self.ROOT / book["entrypoint"]
         text = entry.read_text(encoding="utf-8")
@@ -172,7 +172,7 @@ class DaniellStoneMigration(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
             local_refs = set(re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}", text))
             self.assertFalse(local_refs & self.LEGACY_LABELS, path.name)
-            for target in re.findall(r"\\atlasref\{ME-32::([^}]+)\}", text):
+            for target in re.findall(r"\\atlasref\{RTPC-13::([^}]+)\}", text):
                 self.assertIn(target, labels, path.name)
 
 
