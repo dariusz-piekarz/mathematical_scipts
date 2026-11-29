@@ -112,7 +112,7 @@ Michlin–Hörmander, kryterium dyadyczne, zastosowania eliptyczne, ciepło i re
 
 #### HA-17 — Potencjały Riesza i twierdzenie Hardy'ego–Littlewooda–Sobolewa
 
-**AKTYWNY — dwa przebiegi stabilizacji i audyt kontrolny zakończone; CI po aktywacji oczekuje.** Dawny DT-49. [Źródło](../../chapters/pl/harmonic_analysis/17-potencjaly-riesza-i-hls.tex). [Audyt kontrolny](../../audits/harmonic_analysis/ha17_audyt_kontrolny_2026-11-29.md). CI kandydata: [pierwszy PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46281957642), [drugi PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46282475502). PDF kandydata 166 stron; kontrola wizualna HA17 zaliczona.
+**AKTYWNY — dwa przebiegi stabilizacji i audyt kontrolny zakończone; CI książek PASS; regresje aplikacji wymagają ponowienia po korekcie prefiksu PDE-10.** Dawny DT-49. [Źródło](../../chapters/pl/harmonic_analysis/17-potencjaly-riesza-i-hls.tex). [Audyt kontrolny](../../audits/harmonic_analysis/ha17_audyt_kontrolny_2026-11-29.md). CI kandydata: [pierwszy PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46281957642), [drugi PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46282475502). PDF kandydata 166 stron; kontrola wizualna HA17 zaliczona. CI książek po aktywacji 46283035583 PASS. CI aplikacji 46283035696 wykrył błędny prefiks RRC-10; poprawka `d2251ee` na PDE-10, ponowne CI niepotwierdzone.
 
 Jądro Riesza, transformata, skalowanie, HLS z dowodem (np. oszacowanie Hedberga), słaby typ dla p=1, warunki wykładników i zastosowania do Sobolewa; bez ostrych stałych.
 
@@ -124,7 +124,7 @@ Istniejące potencjały Bessela, Sobolew, zanurzenia, dualność i nieoznaczono�
 
 #### HA-19 — Przestrzenie Lorentza i przestrzenie interpolacyjne
 
-**NOWY.** Dawny DT-51.
+**KANDYDAT MIGRACJI — nieaktywny, audyt częściowy.** Dawny DT-51. [Kandydat HA-19](../../drafts/pl/harmonic_analysis/19-przestrzenie-lorentza-i-interpolacyjne.tex), [skrócony HA-10](../../drafts/pl/harmonic_analysis/10-interpolacja-rzeczywista.tex), [mapa 28 etykiet](../../catalog/ha19_relocation_draft.json), [audyt 01](../../audits/harmonic_analysis/ha19_audyt_01_lorentz_2026-11-29.md). Przestawienia, normy i zupełność sprawdzone z poprawkami; pozostałe dowody, walidator, kompilacja i aktywacja otwarte. Aktywny HA10 pozostaje bez zmian.
 
 Funkcja rozkładu, przestawienie malejące, L^{p,q}, relacje z Lp i słabym Lp, zanurzenia, nierówności i interpolacja metodą K.
 
