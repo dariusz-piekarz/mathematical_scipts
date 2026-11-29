@@ -408,3 +408,139 @@ tego fragmentu, dodamy spójniki addytywne
 oraz eksponenty. Pełność rozszerzeń i eliminację
 cięcia będziemy formułować z dokładnym wskazaniem
 rachunku, do którego odnoszą się dane twierdzenia.
+
+
+\subsection{Niezmiennik bilansu wystąpień}
+
+\begin{definicja}[Bilans formuły multiplikatywnej]
+\label{def:ncl-linear-mll-balance}
+Ustalmy zmienną zdaniową $p$. Dla każdej formuły
+fragmentu MLL definiujemy liczbę całkowitą $b_p(A)$
+rekurencyjnie:
+\[
+\begin{aligned}
+ b_p(p)&=1,& b_p(p^\perp)&=-1,\\
+ b_p(q)&=0,& b_p(q^\perp)&=0\quad(q\ne p),\\
+ b_p(1)&=0,& b_p(\bot)&=0,\\
+ b_p(A\otimes B)&=b_p(A)+b_p(B),\\
+ b_p(A\bindnasrepma B)&=b_p(A)+b_p(B).
+\end{aligned}
+\]
+Dla kontekstu $\Gamma$ przyjmujemy
+$b_p(\Gamma)=\sum_A m_\Gamma(A)b_p(A)$, gdzie
+$m_\Gamma(A)$ oznacza krotność formuły $A$.
+Suma ma skończenie wiele niezerowych składników;
+dla pustego kontekstu jej wartość wynosi zero.
+\end{definicja}
+
+\begin{lemat}[Bilans negacji]
+\label{lem:ncl-linear-mll-balance-negation}
+Dla każdej formuły $A$ fragmentu MLL zachodzi
+$b_p(A^\perp)=-b_p(A)$.
+\end{lemat}
+\begin{proof}
+Stosujemy indukcję po budowie $A$.
+Jeśli $A$ jest literałem, negacja zamienia
+literał dodatni i ujemny, którym definicja
+przypisuje przeciwne wartości.
+Dla $A=1$ oraz $A=\bot$ obie strony równości
+wynoszą zero.
+Dla $A=U\otimes V$ definicja negacji
+i założenia indukcyjne dają
+\[
+ b_p(A^\perp)
+ =b_p(U^\perp\bindnasrepma V^\perp)
+ =-b_p(U)-b_p(V)=-b_p(A).
+\]
+Dla $A=U\bindnasrepma V$ otrzymujemy
+\[
+ b_p(A^\perp)
+ =b_p(U^\perp\otimes V^\perp)
+ =-b_p(U)-b_p(V)=-b_p(A).
+\]
+Rozpatrzyliśmy wszystkie konstruktory języka MLL.
+\end{proof}
+
+\begin{twierdzenie}[Warunek bilansu w MLL]
+\label{thm:ncl-linear-mll-balance}
+Jeżeli sekwent $\vdash\Gamma$ ma dowód w rachunku
+MLL z Definicji~\ref{def:ncl-linear-mll},
+to dla każdej zmiennej zdaniowej $p$
+zachodzi $b_p(\Gamma)=0$.
+Twierdzenie obejmuje dowody zawierające cięcie.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $p$ i zastosujmy indukcję względem
+wysokości drzewa dowodu.
+Bilans aksjomatu atomowego $\vdash q^\perp,q$
+wynosi zero na mocy
+Lematu~\ref{lem:ncl-linear-mll-balance-negation};
+bilans aksjomatu $\vdash1$ również wynosi zero.
+
+Dla reguły $\otimes$ hipoteza indukcyjna
+daje $b_p(\Gamma)+b_p(A)=0$ i
+$b_p(\Delta)+b_p(B)=0$. Z addytywności
+bilansu względem sumy multizbiorowej
+oraz definicji tensora otrzymujemy
+\[
+\begin{aligned}
+ b_p(\Gamma,\Delta,A\otimes B)
+ &=b_p(\Gamma)+b_p(\Delta)+b_p(A)+b_p(B)\\
+ &=0.
+\end{aligned}
+\]
+Reguła $\bindnasrepma$ zachowuje wartość
+$b_p(\Gamma)+b_p(A)+b_p(B)$, gdyż
+$b_p(A\bindnasrepma B)=b_p(A)+b_p(B)$.
+Reguła $\bot$ dodaje do bilansu zero.
+
+Dla cięcia hipoteza indukcyjna daje
+$b_p(\Gamma)+b_p(A)=0$ oraz
+$b_p(\Delta)+b_p(A^\perp)=0$.
+Na mocy lematu ich suma jest równa
+$b_p(\Gamma)+b_p(\Delta)$.
+Bilans wniosku cięcia wynosi więc zero.
+Każdy węzeł dowodu zachowuje żądany warunek,
+co kończy indukcję.
+\end{proof}
+
+\begin{wniosek}[Niedopuszczalność nieograniczonych reguł strukturalnych]
+\label{cor:ncl-linear-mll-no-weakening-contraction}
+W MLL ani osłabianie
+$\vdash\Gamma\;/\;\vdash\Gamma,A$,
+ani kontrakcja
+$\vdash\Gamma,A,A\;/\;\vdash\Gamma,A$
+nie są regułami dopuszczalnymi.
+\end{wniosek}
+\begin{proof}
+Aksjomat $\vdash p^\perp,p$ jest dowodliwy,
+ale wynik osłabiania $\vdash p^\perp,p,p$
+ma bilans $-1+1+1=1$ względem $p$.
+Twierdzenie~\ref{thm:ncl-linear-mll-balance}
+wyklucza zatem jego dowodliwość.
+Aby obalić dopuszczalność kontrakcji,
+stosujemy tensor do ujemnych wystąpień
+dwóch kopii aksjomatu:
+\[
+ \dfrac{\vdash p,p^\perp\qquad\vdash p,p^\perp}
+       {\vdash p,p,p^\perp\otimes p^\perp}\ (\otimes).
+\]
+Wniosek kontrakcji miałby postać
+$\vdash p,p^\perp\otimes p^\perp$.
+Jego bilans wynosi $1-1-1=-1$, więc
+ten sekwent nie jest dowodliwy.
+Oba kontrprzykłady używają atomu $p$
+jako formuły podlegającej regule strukturalnej.
+\end{proof}
+
+\begin{uwaga}[Bilans nie wystarcza do dowodliwości bez cięcia]
+\label{rem:ncl-linear-mll-balance-not-sufficient}
+Pusty sekwent ma bilans zero względem każdej zmiennej,
+ale nie ma dowodu bez cięcia w MLL: każdy aksjomat
+i każda reguła inna niż cięcie ma niepusty wniosek.
+Nie można zatem wyprowadzić pełności rachunku
+z samego niezmiennika bilansu.
+Nie przesądzamy tu jeszcze niedowodliwości pustego
+sekwentu w rachunku z cięciem; wymaga ona osobnego
+argumentu, na przykład eliminacji cięcia.
+\end{uwaga}
