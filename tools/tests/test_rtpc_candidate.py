@@ -18,6 +18,7 @@ ATLAS = re.compile(r"\\atlasref\{([A-Z0-9]+)-([0-9]+)::([^}]+)\}")
 ENV = re.compile(r"\\(begin|end)\{([^}]+)\}")
 SOURCE_DIR = {
     "ME": "measure_theory",
+    "DG": "differential_geometry_and_topology",
     "AM1": "mathematical_analysis_i",
     "AMII": "mathematical_analysis_ii",
     "AF": "functional_analysis",
@@ -87,6 +88,7 @@ class Candidate(unittest.TestCase):
         audited += list(BASE.glob("new-02-*.tex"))
         audited += list(BASE.glob("am1-42-*.tex"))
         audited += list(BASE.glob("am1-43-*.tex"))
+        audited += list(BASE.glob("af-14-*.tex"))
         for p in sorted(audited):
             for prefix,num,label in ATLAS.findall(read(p)):
                 with self.subTest(file=p.name, label=label):
