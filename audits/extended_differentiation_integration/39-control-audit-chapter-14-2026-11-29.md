@@ -1,0 +1,5 @@
+# RTPC — audyt kontrolny rozdziału 14
+
+Baza 411a295321b0acda8fc7a10366849c6c7312922a. Ponownie odczytano pełne źródło rozdziału i pierwszy raport audytu. Sprawdzono lemat Cousina, kryterium Cauchy'ego, konstrukcję uzupełnienia podziału, lokalność i skończoną addytywność, oba oszacowania Saksa–Henstocka, zgodność z całką Lebesgue'a (regularność dla zbiorów mierzalnych w uzupełnieniu, warstwowanie i błąd 5η), zmiany na zbiorze zerowym, zbieżność jednostajną i rachunek ilorazu geometrycznego. Nie znaleziono błędu w tych twierdzeniach. Doprecyzowano sumę objętości, ścisły warunek w kryterium Cauchy'ego, warunki rodzin częściowych, wybór cechowań i pełne oszacowanie dla funkcji charakterystycznych, zapis miary Lebesgue'a, zbieżność jednostajną funkcji niekoniecznie ograniczonych oraz normalizację miary Hausdorffa i przypadek n=1. Bez rozszerzania zakresu.
+
+Kontrola statyczna lokalna: 11 etykiet zachowanych, brak duplikatów, błędów zagnieżdżenia i nierozwiązanych lokalnych odsyłaczy. Nie wykonano lokalnej kompilacji ani kontroli wizualnej PDF; CI nowego commitu wymaga potwierdzenia. Następny rozdział 15 (Mawhin). Nie zmieniano aktywnych skryptów ani katalogu.

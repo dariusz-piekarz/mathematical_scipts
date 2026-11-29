@@ -14,6 +14,9 @@ Dla cechowania $\delta:Q\to(0,\infty)$ podział jest
 $\delta$-drobny, jeśli $J_i\subset B(x_i,\delta(x_i))$
 dla każdego $i$, gdzie używamy normy euklidesowej.
 Sumą całkową nazywamy $S(f,\mathcal P)=\sum_i f(x_i)|J_i|$.
+Brzegi komórek są $\lambda_n$-zerowe, więc
+$\sum_i |J_i|=|Q|$, mimo że domknięte komórki mogą
+przecinać się na brzegach.
 \end{definicja}
 \begin{lemat}[Wielowymiarowy lemat Cousina]
 \label{rtpc:lem:multidim-cousin}
@@ -62,6 +65,9 @@ dla $l\ge k$ oba podziały są $\delta_k$-drobne.
 Niech $I$ będzie granicą. Porównując dowolną sumę
 $\delta_k$-drobną z sumami dla $l\ge k$ i przechodząc
 do granicy, dostajemy błąd nie większy od $2^{-k}$.
+Dla dowolnego $\varepsilon>0$ wybieramy $k$ tak,
+by $2^{-k}<\varepsilon$; cechowanie $\delta_k$
+spełnia zatem definicję całkowalności z wartością $I$.
 \end{proof}
 \section{Lokalność i oszacowania sum częściowych}
 \begin{lemat}[Uzupełnianie podziału częściowego]
@@ -134,6 +140,9 @@ więc dowolność $\varepsilon$ daje addytywność.
 Niech $f$ będzie całkowalna KH na $Q$ i niech
 cechowanie $\delta$ zapewnia błąd każdej drobnej
 sumy na $Q$ mniejszy od $\varepsilon>0$.
+W rodzinie częściowej wymagamy, tak jak w lemacie
+\ref{rtpc:lem:multidim-completion}, dodatnich
+objętości komórek i warunku $x_i\in J_i\subseteq Q$.
 Dla dowolnej $\delta$-drobnej rodziny częściowej
 $\mathcal A=\{(x_i,J_i)\}_{i=1}^r$ o parami
 rozłącznych wnętrzach zachodzi
@@ -180,12 +189,23 @@ i obie całki są równe.
 Dla mierzalnego $E\subset Q$ i $\eta>0$ wybieramy
 zwarty $K\subset E$ oraz względnie otwarty $O\supset E$
 z $|O\setminus K|<\eta$. Wynika to z regularności
-miary Lebesgue'a. Dla znacznika w $E$ dobieramy cechowanie
-tak, aby komórka leżała w $O$, zaś dla znacznika poza $E$
-tak, aby omijała $K$. Rozbieżność wartości
-$\chi_E(x_i)$ i $\chi_E(y)$ dla $y\in J_i$ może wystąpić
-jedynie w $O\setminus K$. Ponieważ brzegi komórek są
-zerowe, suma błędów całkowych nie przekracza $|O\setminus K|$.
+miary Lebesgue'a. Dla $x\in E$ wybieramy $\delta(x)>0$
+tak, aby $B(x,\delta(x))\cap Q\subseteq O$, co jest możliwe
+dzięki względnej otwartości $O$. Dla $x\in Q\setminus E$
+dobieramy $\delta(x)>0$ tak, by kula nie przecinała $K$
+(gdy $K=\varnothing$, dowolny dodatni promień wystarcza).
+Jeśli $\chi_E(x_i)\ne\chi_E(y)$ dla $y\in J_i$, to
+$y\in O\setminus K$: przy $x_i\in E$ mamy $y\in O\setminus E$,
+a przy $x_i\notin E$ mamy $y\in E\setminus K$.
+Stąd
+\[
+ \left|S(\chi_E,\mathcal P)-\lambda_n(E)\right|
+ \le\sum_i\int_{J_i}|\chi_E(x_i)-\chi_E(y)|\,
+       \mathrm d\lambda_n(y)
+ \le\lambda_n(O\setminus K)<\eta.
+\]
+W ostatnim przejściu wykorzystujemy zerowość brzegów
+komórek, aby nie liczyć części wspólnych wielokrotnie.
 Otrzymujemy tezę dla funkcji charakterystycznych, a przez
 liniowość dla funkcji prostych.
 Dla dowolnej nieujemnej skończonej $h\in L^1$ i $\eta>0$
@@ -197,21 +217,21 @@ Cechowanie w $E_j$ wymusza zawieranie komórki w $O_j$.
 Dla każdego drobnego podziału
 \[
  S(h,\mathcal P)\le\sum_{j\ge0}(j+1)\theta |O_j|
- \le\int_Q h\,\mathrm d\lambda_n+2\eta.
+ \le\int_Q h(y)\,\mathrm d\lambda_n(y)+2\eta.
 \]
 Pierwsza nierówność wynika z rozłączności wnętrz
 komórek o znacznikach z ustalonego $E_j$; druga
 z $(j+1)\theta\le h+\theta$ na $E_j$ i wyboru $O_j$.
 Dla ogólnej $f$ wybieramy funkcję prostą $s$ z
-$\int_Q|f-s|\,\mathrm d\lambda_n<\eta$.
+$\int_Q|f(y)-s(y)|\,\mathrm d\lambda_n(y)<\eta$.
 Bierzemy wspólne cechowanie zapewniające błąd sum
 dla $s$ mniejszy od $\eta$ i oszacowanie powyżej
 dla $h=|f-s|$. Wtedy
 \[
- |S(f,\mathcal P)-\int_Q f\,\mathrm d\lambda_n|
+ |S(f,\mathcal P)-\int_Q f(y)\,\mathrm d\lambda_n(y)|
  \le S(h,\mathcal P)+
- |S(s,\mathcal P)-\int_Q s\,\mathrm d\lambda_n|
- +\int_Q h\,\mathrm d\lambda_n<5\eta.
+ |S(s,\mathcal P)-\int_Q s(y)\,\mathrm d\lambda_n(y)|
+ +\int_Q h(y)\,\mathrm d\lambda_n(y)<5\eta.
 \]
 Dowolność $\eta$ kończy dowód.
 \end{proof}
@@ -243,7 +263,10 @@ objętości zachodzi
  \left|(\mathrm{KH})\int_J(f-f_k)\right|
  \le |J|\sup_{x\in Q}|f(x)-f_k(x)|.
 \]
-Nie zakładamy ograniczoności samych funkcji $f_k$.
+Nie zakładamy ograniczoności samych funkcji $f_k$;
+przez zbieżność jednostajną rozumiemy zbieżność
+$\sup_{x\in Q}|f_k(x)-f(x)|$ do zera, a nie
+zbieżność w przestrzeni funkcji ograniczonych.
 \end{twierdzenie}
 \begin{proof}
 Dla dowolnego podziału $\mathcal P$ i funkcji
@@ -269,9 +292,13 @@ otrzymujemy żądane oszacowanie.
 Dla prostopadłościanu $J$ o długościach boków $\ell_j$
 mamy $|J|=\prod_j\ell_j$ i
 $\mathcal H^{n-1}(\partial J)=2|J|\sum_j\ell_j^{-1}$,
-gdyż brzeg składa się z par ścian o polach
-$\prod_{i\ne j}\ell_i$ i przecięcia ścian są zerowe
-w odpowiedniej mierze Hausdorffa.
+gdzie $\mathcal H^{n-1}$ jest znormalizowaną miarą
+Hausdorffa zgodną z $(n-1)$-wymiarową objętością
+na hiperpłaszczyznach. Dla $n\ge2$ brzeg składa się
+z par ścian o polach $\prod_{i\ne j}\ell_i$, których
+przecięcia są $\mathcal H^{n-1}$-zerowe. Dla $n=1$
+brzeg składa się z dwóch punktów, a $\mathcal H^0$
+jest miarą liczącą, więc wzór również zachodzi.
 Dla $n\ge2$, $0<h<1$ i boków $(h,h^2,\ldots,h^2)$
 mamy $\operatorname{diam}(J)=h\sqrt{1+(n-1)h^2}$
 oraz
