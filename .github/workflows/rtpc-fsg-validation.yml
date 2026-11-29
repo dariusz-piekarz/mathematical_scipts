@@ -15,6 +15,28 @@ on:
       - 'catalog/books.json'
       - 'tools/tests/test_functional_analysis_ch1*.py'
       - 'tools/tests/test_rtpc_integral_notation.py'
+      - 'tools/tests/test_measure_theory_*.py'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'application/tests/test_latex_parser.py'
+      - '.github/workflows/rtpc-fsg-validation.yml'
+  pull_request:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'books/pl/extended_differentiation_integration.tex'
+      - 'books/pl/function_space_geometry.tex'
+      - 'chapters/pl/extended_differentiation_integration/**'
+      - 'chapters/pl/function_space_geometry/**'
+      - 'chapters/pl/functional_analysis/**'
+      - 'chapters/pl/mathematical_analysis_i/**'
+      - 'chapters/pl/mathematical_analysis_ii/**'
+      - 'chapters/pl/measure_theory/**'
+      - 'catalog/books.json'
+      - 'tools/tests/test_functional_analysis_ch1*.py'
+      - 'tools/tests/test_rtpc_integral_notation.py'
+      - 'tools/tests/test_measure_theory_*.py'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'application/tests/test_latex_parser.py'
       - '.github/workflows/rtpc-fsg-validation.yml'
   workflow_dispatch:
 permissions:
@@ -36,6 +58,13 @@ jobs:
           done
       - name: Check RTPC explicit integral notation
         run: python3 tools/tests/test_rtpc_integral_notation.py
+      - name: Run TM migration regressions
+        run: |
+          python3 tools/tests/test_measure_theory_book_integrity.py
+          python3 tools/tests/test_measure_theory_global.py
+          python3 tools/tests/test_measure_theory_ch30.py
+          python3 tools/tests/test_measure_theory_it_migrated_ch32_daniell_stone.py
+          PYTHONPATH=application/tests python3 -m unittest -v test_latex_parser.ParserTests.test_measure_theory_cutover_stable_document_identity
       - name: Bootstrap dependencies
         uses: xu-cheng/latex-action@v3
         with:

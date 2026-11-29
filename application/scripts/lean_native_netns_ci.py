@@ -16,6 +16,7 @@ import sys
 import tempfile
 import threading
 import time
+from collections import deque
 from contextlib import ExitStack
 from pathlib import Path
 
@@ -264,6 +265,27 @@ sys.exit(23)
         require(child.returncode == 0, "ELF fixture failed")
 
 
+def check_gpu_device_paths(root):
+    """Reject common GPU device paths; not a comprehensive device attestation."""
+    names = {path.name for path in (root / "dev").iterdir()}
+    unexpected = sorted(name for name in names
+                        if name in {"dri", "kfd", "dxg", "accel"}
+                        or name.startswith(("nvidia", "nvgpu", "amdgpu")))
+    require(not unexpected, "GPU device paths visible: " + repr(unexpected))
+
+
+def check_smoke_filesystem(root, executable, directory):
+    """Observe selected mount write flags, not comprehensive filesystem isolation."""
+    def inside(path):
+        return root / str(path).lstrip("/")
+    for path in ("/etc", "/usr", executable, Path(__file__).resolve().parents[1]):
+        require(os.statvfs(inside(path)).f_flag & os.ST_RDONLY,
+                "expected read-only smoke mount: " + str(path))
+    for path in (directory, directory / "home", directory / "models"):
+        require(not os.statvfs(inside(path)).f_flag & os.ST_RDONLY,
+                "expected writable private smoke mount: " + str(path))
+
+
 def exercise_ollama_version(executable, pin, version, directory, host_pid, memory_group):
     """Opt-in, trusted local binary only. Empty model store, GET /api/version."""
     from backend import lean_local_process_version as observe
@@ -276,6 +298,10 @@ def exercise_ollama_version(executable, pin, version, directory, host_pid, memor
     raw = json.dumps(raw).encode("utf-8")
     require(runtime.validate_profile(raw)["status"] == "profile_validated",
             "invalid expected Ollama version")
+    check_gpu_device_paths(Path("/"))
+    check_smoke_filesystem(Path("/"), executable, directory)
+    with tempfile.TemporaryFile(dir=directory / "home") as probe:
+        require(probe.write(b"private") == 7, "private home write failed")
     deadline = time.monotonic() + 60
     child_code = r"""
 import sys
@@ -298,15 +324,27 @@ sys.exit(23)
                str(Path(__file__).resolve().parents[1]), str(directory),
                executable, pin, str(host_pid), str(memory_group),
                raw.decode("utf-8"), str(deadline)]
+    # Drain output continuously into a fixed-size ring. Never let a verbose
+    # runtime block on a full pipe or accumulate an unbounded log.
+    chunks = deque(maxlen=16)
+    def drain(stream):
+        while True:
+            data = stream.read1(1024)
+            if not data:
+                return
+            chunks.append(data)
+
     with subprocess.Popen(command, cwd=directory / "home", stdin=subprocess.DEVNULL,
-                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) as child:
+                          stdout=subprocess.DEVNULL, stderr=subprocess.PIPE) as child:
+        reader = threading.Thread(target=drain, args=(child.stderr,), daemon=True)
+        reader.start()
         try:
             with ExitStack() as stack:
                 host = stack.enter_context(open(f"/proc/{host_pid}/ns/net", "rb"))
                 target = stack.enter_context(open("/proc/self/ns/net", "rb"))
                 client = None
                 while time.monotonic() < deadline:
-                    require(child.poll() is None, "Ollama exited before version exchange")
+                    require(child.poll() is None, f"Ollama exited before version exchange: {child.returncode}")
                     try:
                         client = socket.create_connection(("127.0.0.1", 11434),
                                                           timeout=min(0.5, max(0.001, deadline-time.monotonic())))
@@ -318,7 +356,7 @@ sys.exit(23)
                     # accept() can lag behind connect(); only sample, send no
                     # HTTP until the actual peer descriptor has been observed.
                     while time.monotonic() < deadline:
-                        require(child.poll() is None, "Ollama exited before accepting connection")
+                        require(child.poll() is None, f"Ollama exited before accepting connection: {child.returncode}")
                         sampled = peer.observe_tcp_peer(raw, client, pid=child.pid,
                                                         outer_deadline=deadline)
                         if sampled["status"] == "peer_descriptor_snapshot_observed":
@@ -335,6 +373,9 @@ sys.exit(23)
                         memory_group_path=memory_group, outer_deadline=deadline)
                 require(result["status"] == "version_reply_with_process_observation",
                         "Ollama version exchange failed: " + str(result["error"]))
+                process_root = Path("/proc") / str(child.pid) / "root"
+                check_gpu_device_paths(process_root)
+                check_smoke_filesystem(process_root, executable, directory)
                 require(result["reported_version"] == version
                         and result["network_namespace_observed_across_exchange"]
                         and result["memory_group_observed_across_exchange"],
@@ -350,6 +391,12 @@ sys.exit(23)
                 except subprocess.TimeoutExpired:
                     child.kill()
                     child.wait(timeout=5)
+            reader.join(timeout=2)
+            # repr escapes control characters and newlines from runtime output;
+            # CI cannot interpret them as commands. Empty model store only.
+            print("OLLAMA_SMOKE_DIAGNOSTIC:", repr(b"".join(list(chunks))[-8192:]),
+                  file=sys.stderr, flush=True)
+            require(not reader.is_alive(), "Ollama retained diagnostic pipe after exit")
 
 
 def main():
@@ -385,11 +432,14 @@ if memory_group is not None:
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
     probe.settimeout(2)
     probe_result = probe.connect_ex(('127.0.0.1', int(sys.argv[1])))
-exercise_local_http(sys.argv[3], int(sys.argv[4]), memory_group)
-if memory_group is not None:
-    exercise_pinned_exec(Path(sys.argv[6]), sys.argv[7], int(sys.argv[4]), memory_group)
-    if len(sys.argv) == 11:
-        exercise_ollama_version(*sys.argv[8:11], Path(sys.argv[6]), int(sys.argv[4]), memory_group)
+# Never bind the synthetic HTTP listener in the real Ollama namespace:
+# closing its TCP connection can leave port 11434 in TIME_WAIT.
+if len(sys.argv) == 11:
+    exercise_ollama_version(*sys.argv[8:11], Path(sys.argv[6]), int(sys.argv[4]), memory_group)
+else:
+    exercise_local_http(sys.argv[3], int(sys.argv[4]), memory_group)
+    if memory_group is not None:
+        exercise_pinned_exec(Path(sys.argv[6]), sys.argv[7], int(sys.argv[4]), memory_group)
 with subprocess.Popen(
     [sys.executable, "-I", "-c", "import sys; sys.stdin.buffer.read()"],
     stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
@@ -424,7 +474,11 @@ with subprocess.Popen(
         fixture_pin = ""
         if use_memory_group:
             fixture_dir = Path(stack.enter_context(tempfile.TemporaryDirectory())).resolve()
-            fixture_pin = build_exec_fixture(fixture_dir)
+            if smoke is None:
+                fixture_pin = build_exec_fixture(fixture_dir)
+            else:
+                (fixture_dir / "home").mkdir(mode=0o700)
+                (fixture_dir / "models").mkdir(mode=0o700)
         group = (lean_cgroup.ProcessGroup.create(MEMORY_MIB, cpu_equivalents=CPU_EQUIVALENTS)
                  if use_memory_group else None)
         if group is not None:
@@ -536,15 +590,18 @@ with subprocess.Popen(
     print("ATLAS_NATIVE_NETNS_RESTRICTED_SNAPSHOT: loopback only, zero capabilities, no-new-privs; offline unverified")
     print("ATLAS_NATIVE_NETNS_DESCENDANT_OBSERVED: same namespace, restrictions, cleanup; offline unverified")
     print("ATLAS_NATIVE_NETNS_HOST_SOCKET_REJECTED: no socket descriptors, host listener unreachable; offline unverified")
-    print("ATLAS_NATIVE_NETNS_HTTP_OBSERVED: real loopback wire reader, synthetic version response; offline unverified")
-    print("ATLAS_NATIVE_NETNS_PINNED_HTTP_OBSERVED: fixture executable pin and TCP descriptor sampled; offline unverified")
-    print("ATLAS_NATIVE_NETNS_BRACKETED_HTTP_OBSERVED: namespace sampled before and after version exchange; offline unverified")
-    if use_memory_group:
-        print("ATLAS_NATIVE_NETNS_CGROUP_HTTP_OBSERVED: same fixture process, network and memory snapshots; offline unverified")
-        print("ATLAS_NATIVE_NETNS_CPU_HTTP_OBSERVED: CPU bandwidth sampled across HTTP; offline unverified")
-        print("ATLAS_NATIVE_PINNED_ELF_EXEC_OBSERVED: synthetic ELF, wrong digest rejected, post-exec identity and controls observed")
+    if smoke is None:
+        print("ATLAS_NATIVE_NETNS_HTTP_OBSERVED: real loopback wire reader, synthetic version response; offline unverified")
+        print("ATLAS_NATIVE_NETNS_PINNED_HTTP_OBSERVED: fixture executable pin and TCP descriptor sampled; offline unverified")
+        print("ATLAS_NATIVE_NETNS_BRACKETED_HTTP_OBSERVED: namespace sampled before and after version exchange; offline unverified")
+        if use_memory_group:
+            print("ATLAS_NATIVE_NETNS_CGROUP_HTTP_OBSERVED: same fixture process, network and memory snapshots; offline unverified")
+            print("ATLAS_NATIVE_NETNS_CPU_HTTP_OBSERVED: CPU bandwidth sampled across HTTP; offline unverified")
+            print("ATLAS_NATIVE_PINNED_ELF_EXEC_OBSERVED: synthetic ELF, wrong digest rejected, post-exec identity and controls observed")
     if smoke is not None:
         print("ATLAS_NATIVE_OLLAMA_VERSION_OBSERVED: supplied binary, empty model store, version only; offline unverified")
+        print("ATLAS_NATIVE_OLLAMA_GPU_PATHS_ABSENT: common GPU device paths absent before and during version smoke")
+        print("ATLAS_NATIVE_OLLAMA_FS_WRITE_FLAGS_OBSERVED: selected host mounts read-only, private workspace writable")
 
 
 if __name__ == "__main__":

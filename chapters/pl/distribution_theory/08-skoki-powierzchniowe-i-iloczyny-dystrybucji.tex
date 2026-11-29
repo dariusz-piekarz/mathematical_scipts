@@ -5,7 +5,7 @@
 \providecommand{\atlasref}[2]{#2}
 Rozwijamy wzór skoku z rozdziału \ref{sec:pochodne20}
 na przypadek hiperpowierzchni. Por.
-\atlasref{PDE-07::thm:pde7-jump}{RRC-07: wzór skoku}.
+\atlasref{PDE-07::thm:pde7-jump}{PDE-07: wzór skoku}.
 \subsection{Pochodne przez hiperpowierzchnię}
 \begin{twierdzenie}[Wzór skoku przez hiperpowierzchnię]
 \label{thm:dt-hypersurface-jump}
@@ -81,7 +81,7 @@ jest liniowy i spełnia kryterium ciągłości
 z Twierdzenia~\ref{thm:distribution-estimate19},
 ponieważ $p_{K,0}(\varphi)=p_0(\varphi)$ dla
 $\varphi\in\mathcal D_K(\Omega)$.
-Ma rząd globalny zero w sensie Definicji~\ref{def:order19}.
+Ma rząd globalny co najwyżej zero w sensie Definicji~\ref{def:order19}.
 
 Ustalmy $\varphi\in\mathcal D(\Omega)$.
 Dla każdego punktu $S$ wybieramy najpierw
@@ -155,6 +155,7 @@ wiele równości, otrzymujemy tezę dla $\varphi$.
 \end{proof}
 
 \begin{wniosek}[Skok strumienia i równanie ciągłości]
+\label{cor:dt-interface-flux}
 Niech $F=(F_1,\ldots,F_d)$ będzie polem rzeczywistym,
 którego każda składowa spełnia założenia
 twierdzenia~\ref{thm:dt-hypersurface-jump}. Wtedy
@@ -190,6 +191,62 @@ warunki zachodzą, oba składniki wzoru znikają.
 Jest to mechanizm stojący za warunkiem
 Rankine'a--Hugoniota w teorii praw zachowania.
 \end{proof}
+
+\begin{przyklad}[Skok styczny i skok normalny pola wektorowego]
+\label{ex:dt-interface-flux}
+W $\R^2$ rozważmy prostą $S=\{(x,y):y=0\}$
+z orientacją $\nu=e_2$. Dla stałych $a,b,c,d\in\R$
+definiujemy pole
+\[
+ F(x,y)=
+ \begin{cases}
+ (a,b),&y<0,\\
+ (c,d),&y>0.
+ \end{cases}
+\]
+Wartości na $S$ można przyjąć dowolnie,
+gdyż $S$ ma dwuwymiarową miarę Lebesgue'a zero.
+Ślady pola są stałe, więc $[F]=(c-a,d-b)$.
+Klasyczna dywergencja poza $S$ jest zerowa.
+Z Wniosku~\ref{cor:dt-interface-flux} otrzymujemy
+\[
+ \operatorname{div}T_F=(d-b)\delta_S.
+\]
+Zweryfikujmy ten wynik bezpośrednio. Dla dowolnego
+$\varphi\in\mathcal D(\R^2)$ z definicji mamy
+\[
+ \langle\operatorname{div}T_F,\varphi\rangle
+ =-\int_{\R^2}F(x,y)\cdot\nabla\varphi(x,y)
+                            \,\mathrm d\lambda_2(x,y).
+\]
+Całka składnika zawierającego $\partial_x\varphi$
+jest zerowa, ponieważ dla każdego ustalonego $y$
+całka $\int_\R\partial_x\varphi(x,y)
+\,\mathrm d\lambda_1(x)$ znika dzięki zwartemu
+nośnikowi testu. Z twierdzenia Fubiniego oraz
+całkowania po zmiennej $y$ pozostaje
+\[
+ \begin{aligned}
+ \langle\operatorname{div}T_F,\varphi\rangle
+ &=-b\int_\R\varphi(x,0)\,\mathrm d\lambda_1(x)\\
+ &\quad+d\int_\R\varphi(x,0)\,\mathrm d\lambda_1(x)\\
+ &=(d-b)\int_\R\varphi(x,0)\,\mathrm d\lambda_1(x).
+ \end{aligned}
+\]
+Wszystkie całki są bezwzględnie zbieżne, gdyż
+pochodne testu są ograniczone i mają zwarty nośnik.
+Przy całkowaniu względem $y$ wyrazy brzegowe
+w nieskończoności znikają z tego samego powodu.
+Stąd $\operatorname{div}T_F=0$ dokładnie wtedy,
+gdy $d=b$: konieczność wynika z niezerowości
+$\delta_S$, a wystarczalność z otrzymanego wzoru.
+
+Na przykład pole o wartościach $(1,2)$ poniżej
+prostej i $(5,2)$ powyżej niej ma niezerowy skok
+styczny, ale zerową dywergencję dystrybucyjną.
+Zmiana wartości powyżej prostej na $(5,3)$ daje
+natomiast $\operatorname{div}T_F=\delta_S$.
+\end{przyklad}
 
 \subsection{Funkcje charakterystyczne i pochodne drugiego rzędu}
 
@@ -322,6 +379,161 @@ Jeśli $[u]=0$, dystrybucja wektorowa $[u]\nu\delta_S$
 jest zerowa, podobnie jak jej dywergencja.
 \end{proof}
 
+\begin{wniosek}[Ciągły ślad i skok gradientu]
+\label{cor:dt-interface-tangent-gradient}
+Przy założeniach Twierdzenia~\ref{thm:dt-second-interface},
+jeśli $[u]=0$ na $S$, to
+\[
+ [\nabla u]=[\partial_\nu u]\nu,\qquad
+ \partial_i\partial_j T_u
+ =T_{(\partial_i\partial_j u)_{\mathrm{reg}}}
+ +[\partial_\nu u]\nu_i\nu_j\delta_S.
+\]
+\end{wniosek}
+\begin{proof}
+Dla $s\in S$ i wektora stycznego $v\in T_sS$
+wybieramy krzywą klasy $C^1$ w $S$,
+$\gamma:(-r,r)\to S$, taką że
+$\gamma(0)=s$ i $\gamma'(0)=v$.
+Można ją otrzymać w lokalnej parametryzacji
+wykresowej $\Gamma:D\to S$:
+jeśli $s=\Gamma(z)$ i $v=D\Gamma(z)w$,
+to $\gamma(t)=\Gamma(z+tw)$ dla dostatecznie
+małych $|t|$. Ponieważ $u_+=u_-$ na $S$,
+funkcje $u_+\circ\gamma$ i $u_-\circ\gamma$
+są równe. Reguła łańcucha, zastosowana do
+lokalnych przedłużeń obu funkcji, daje
+\[
+ 0=(u_+\circ\gamma)'(0)-(u_-\circ\gamma)'(0)
+   =[\nabla u](s)\cdot v.
+\]
+Zatem skok gradientu jest prostopadły do całej
+przestrzeni stycznej i jest wielokrotnością
+jednostkowej normalnej $\nu(s)$.
+Dla funkcji zespolonej argument stosujemy
+osobno do części rzeczywistej i urojonej.
+W wymiarze $d=1$ przestrzeń styczna jest zerowa
+i wniosek zachodzi bez użycia krzywych.
+Współczynnik przy $\nu$ otrzymujemy, mnożąc
+skalarnie przez $\nu$, czyli jest nim
+$[\nabla u]\cdot\nu=[\partial_\nu u]$.
+Podstawiając $[\partial_j u]=[\partial_\nu u]\nu_j$
+oraz $[u]=0$ do wzoru na drugie pochodne,
+otrzymujemy tezę.
+\end{proof}
+
+\begin{stwierdzenie}[Rząd pochodnej normalnej ważonej miary]
+\label{prop:dt-normal-surface-order}
+Niech $S\subseteq\Omega$ będzie niepustą względnie
+domkniętą, zorientowaną hiperpowierzchnią klasy
+$C^\infty$ bez brzegu, a $\nu$ jej jednostkową
+normalną. Dla ciągłej funkcji $b:S\to\K$,
+która nie jest identycznie zerowa, dystrybucja
+\[
+ N_b=\operatorname{div}(b\nu\delta_S),\qquad
+ \langle N_b,\varphi\rangle
+ =-\int_S b(s)\nu(s)\cdot\nabla\varphi(s)
+                          \,\mathrm d\mathcal H^{d-1}(s)
+\]
+ma dokładny rząd globalny $1$.
+\end{stwierdzenie}
+\begin{proof}
+Dla testów $\varphi\in\mathcal D_K(\Omega)$,
+gdzie $K\Subset\Omega$ jest zwarty, mamy
+\[
+ |\langle N_b,\varphi\rangle|
+ \le\sqrt d\,\sigma(K\cap S)
+        \sup_{K\cap S}|b|\,p_1(\varphi),
+\]
+gdy $K\cap S\ne\varnothing$. Jeśli przecięcie
+jest puste, parowanie znika.
+Skończoność stałej wynika z lokalnego wzoru
+na miarę powierzchniową i ciągłości $b$,
+jak w dowodzie Twierdzenia~\ref{thm:dt-hypersurface-jump}.
+Rząd jest więc nie większy niż $1$.
+
+Dla $d\ge2$ wybierzmy punkt $s_0\in S$
+z $b(s_0)\ne0$ i cylinder wykresowy
+$D\times(c_-,c_+)$ wokół niego.
+Po obrocie współrzędnych $S$ jest w nim
+wykresem $x_d=h(x')$, gdzie $h$ jest gładka.
+Po zmniejszeniu cylindra możemy założyć,
+że normalna ma postać
+\[
+ \nu(x',h(x'))=
+ \omega\frac{(-\nabla h(x'),1)}
+                 {\sqrt{1+|\nabla h(x')|^2}},
+ \qquad \omega\in\{-1,1\}
+\]
+z ustalonym znakiem $\omega$.
+Wybieramy nieujemny, niezerowy test
+$\eta\in\mathcal D(D;\R)$, z nośnikiem
+dostatecznie blisko rzutu $s_0$, aby
+\[
+ \operatorname{Re}\bigl(\overline{b(s_0)}
+                  b(x',h(x'))\bigr)>0
+ \qquad(x'\in\supp\eta).
+\]
+Jest to możliwe z ciągłości $b$, ponieważ
+w rzucie $s_0$ powyższa część rzeczywista
+wynosi $|b(s_0)|^2>0$.
+W przypadku rzeczywistym sprzężenie jest
+identycznością. Bierzemy $\theta\in\mathcal D(\R;\R)$
+z $\theta(0)=0$ i $\theta'(0)=1$, np.
+$\theta(t)=t\zeta(t)$ z funkcją odcięcia
+$\zeta$ równą $1$ w otoczeniu zera.
+Dla dostatecznie małych $\varepsilon>0$ definiujemy
+w cylindrze
+\[
+ \varphi_\varepsilon(x',x_d)
+ =\varepsilon\eta(x')
+   \theta\bigl((x_d-h(x'))/\varepsilon\bigr),
+\]
+a poza cylindrem przyjmujemy zero.
+Nośnik $\eta$ jest zwarty w $D$, a wykres
+nad tym nośnikiem jest w dodatniej odległości
+od górnej i dolnej ściany cylindra.
+Z ograniczoności nośnika $\theta$ wynika więc,
+że wszystkie $\varphi_\varepsilon$ dla
+$0<\varepsilon\le\varepsilon_0$, przy pewnym
+$\varepsilon_0>0$, mają nośniki w jednym
+zwartym podzbiorze wnętrza cylindra.
+Przedłużenia zerem są gładkie.
+Ponadto $p_0(\varphi_\varepsilon)\le
+\varepsilon\|\eta\|_\infty\|\theta\|_\infty\to0$.
+Na wykresie, dzięki wartościom $\theta$ i $\theta'$ w zerze,
+mamy
+\[
+ \nabla\varphi_\varepsilon(x',h(x'))
+ =\eta(x')(-\nabla h(x'),1).
+\]
+Stosując wzór na normalną i miarę wykresu,
+otrzymujemy niezależnie od $\varepsilon$
+\[
+ \langle N_b,\varphi_\varepsilon\rangle
+ =-\omega\int_D b(x',h(x'))\eta(x')
+       (1+|\nabla h(x')|^2)\,\mathrm d\lambda_{d-1}(x').
+\]
+Całka jest niezerowa: po pomnożeniu przez
+$\overline{b(s_0)}$ jej część rzeczywista
+przed uwzględnieniem czynnika $-\omega$ jest
+ściśle dodatnia, gdyż $\eta$ jest dodatnia na
+niepustym otwartym zbiorze.
+Otrzymujemy zatem stałą niezerową wartość
+parowania przy $p_0(\varphi_\varepsilon)\to0$,
+co wyklucza oszacowanie rzędu zerowego.
+
+Dla $d=1$ wybieramy przedział wokół $s_0$,
+w którym $S$ nie zawiera innych punktów.
+Testy $\varphi_\varepsilon(x)=
+\varepsilon\theta((x-s_0)/\varepsilon)$
+dla małych $\varepsilon$ mają wspólny zwarty
+nośnik w tym przedziale i $p_0\to0$,
+natomiast $\langle N_b,\varphi_\varepsilon\rangle
+=-b(s_0)\nu(s_0)\ne0$.
+To kończy dowód również w tym wymiarze.
+\end{proof}
+
 \begin{przyklad}[Ciągły profil z załamaniem i skok funkcji]
 \label{ex:dt-flat-interface}
 Niech $S=\{x\in\R^d:x_d=0\}$, $\nu=e_d$,
@@ -371,6 +583,79 @@ rzutem $\pi(K)$ i jej moduł nie przekracza $p_1(\varphi)$.
 Miara tego rzutu jest skończona.
 Z Definicji~\ref{def:order19} rząd globalny wynosi
 więc dokładnie $1$.
+\end{przyklad}
+
+\begin{przyklad}[Laplasjan ciągłego profilu na brzegu kuli]
+\label{ex:dt-ball-laplacian}
+Niech $a\in\R^d$, $R>0$ i
+$u(x)=\max\{R^2-|x-a|^2,0\}$.
+Oznaczmy $G=B(a,R)$ oraz $S=\partial G$,
+a normalną skierujmy z $G$ na zewnątrz.
+Wewnątrz $G$ mamy
+\[
+ \partial_j u(x)=-2(x_j-a_j),
+ \qquad \Delta u(x)=-2d.
+\]
+Na zewnątrz $\overline G$ funkcja $u$ i wszystkie
+jej pochodne znikają. Obie funkcje określające
+$u$ po stronach $S$ mają gładkie przedłużenia
+na $\R^d$, zatem spełnione są założenia
+Twierdzenia~\ref{thm:dt-second-interface}.
+Na $S$ obie wartości brzegowe $u$ wynoszą zero.
+Dla $s\in S$ otrzymujemy
+\[
+ [u](s)=0,\qquad
+ [\nabla u](s)=2(s-a),\qquad
+ [\nabla u](s)\cdot\nu(s)=2R,
+\]
+ponieważ $\nu(s)=(s-a)/R$.
+Stąd
+\[
+ \Delta T_u=-2dT_{\chi_G}+2R\delta_S.
+\]
+W szczególności dla każdej funkcji testowej
+$\varphi$ mamy
+\[
+ \langle\Delta T_u,\varphi\rangle
+ =-2d\int_G\varphi(x)\,\mathrm d\lambda_d(x)
+  +2R\int_S\varphi(s)\,\mathrm d\mathcal H^{d-1}(s).
+\]
+Możemy również sprawdzić znak składnika
+powierzchniowego bez użycia wzoru drugiego rzędu.
+Ponieważ $[u]=0$, wzór pierwszego rzędu daje
+$\nabla T_u=T_{-2(x-a)\chi_G}$. Z definicji
+dywergencji otrzymujemy
+\[
+ \langle\Delta T_u,\varphi\rangle
+ =2\int_G(x-a)\cdot\nabla\varphi(x)
+                               \,\mathrm d\lambda_d(x).
+\]
+Stosując wzór Gaussa do pola $(x-a)\varphi(x)$,
+którego dywergencja to
+$d\varphi+(x-a)\cdot\nabla\varphi$, otrzymujemy
+\[
+ \begin{aligned}
+ \int_G(x-a)\cdot\nabla\varphi(x)\,\mathrm d\lambda_d(x)
+ &=R\int_S\varphi(s)\,\mathrm d\mathcal H^{d-1}(s)\\
+ &\quad-d\int_G\varphi(x)\,\mathrm d\lambda_d(x).
+ \end{aligned}
+\]
+Po pomnożeniu przez $2$ odzyskujemy ten sam wynik.
+Dla $d=1$ wzór Gaussa oznacza tu twierdzenie
+Newtona--Leibniza na przedziale $(a-R,a+R)$.
+
+Oba składniki laplasjanu mają rząd co najwyżej
+zero i zwarty nośnik w $\overline G$.
+Laplasjan nie jest dystrybucją regularną:
+gdyby był regularny, to po dodaniu regularnej
+dystrybucji $2dT_{\chi_G}$ również $\delta_S$
+byłaby regularna. Jej reprezentant musiałby
+znikać prawie wszędzie poza $S$ z
+Stwierdzenia~\ref{prop:regular-injective19},
+a ponieważ $\lambda_d(S)=0$, znikałby
+prawie wszędzie na całej $\R^d$. Jest to
+sprzeczne z dodatnim działaniem $\delta_S$
+na teście równym $1$ w otoczeniu $S$.
 \end{przyklad}
 
 \subsection{Przeszkoda Schwartza i kwadrat delty}
@@ -466,11 +751,96 @@ Nie wykluczają one częściowo określonych iloczynów
 ani osadzenia dystrybucji w większej algebrze,
 w której rezygnuje się z odpowiednich wymagań zgodności.
 
+\begin{przyklad}[Zależność regularyzacji iloczynu $H\delta_0$ od przesunięcia]
+\label{ex:dt-shifted-product-regularization}
+Niech $\rho\in\mathcal D(\R;\R)$ będzie nieujemna,
+parzysta, o całce $1$ i nośniku zawartym w $[-1,1]$.
+Istnienie takiej funkcji wynika z
+Definicji~\ref{def:mollifier21} oraz symetryzacji
+jądra. Dla $t\in\R$ połóżmy
+\[
+ F(t)=\int_{-\infty}^t\rho(v)\,\mathrm d\lambda_1(v).
+\]
+Mamy $0\le F\le1$, $F'= \rho$,
+$F(t)=0$ dla $t\le-1$ oraz $F(t)=1$ dla $t\ge1$.
+Dla $a\in\R$ i $\varepsilon>0$ rozważamy funkcje
+\[
+ H_\varepsilon(x)=F(x/\varepsilon),\qquad
+ D_{\varepsilon,a}(x)=\varepsilon^{-1}
+                  \rho(x/\varepsilon-a).
+\]
+Pierwsza z nich jest splotem $H*\rho_\varepsilon$:
+po podstawieniu $y=\varepsilon v$ w całce splotu
+warunek $H(x-\varepsilon v)=1$ jest równoważny
+$v<x/\varepsilon$ z pominięciem jednego punktu.
+Druga funkcja ma całkę $1$ i jest przesuniętym
+jądrem regularyzującym. Wykażemy, że
+obie rodziny zbiegają silnie do odpowiednich
+dystrybucji niezależnie od $a$.
+
+Różnica $H_\varepsilon-H$ znika poza przedziałem
+$[-\varepsilon,\varepsilon]$ i ma moduł co najwyżej
+$1$. Stąd dla każdego testu $\varphi$
+\[
+ |\langle T_{H_\varepsilon}-T_H,\varphi\rangle|
+ \le 2\varepsilon p_0(\varphi).
+\]
+Z kolei po podstawieniu $x=\varepsilon(v+a)$
+otrzymujemy
+\[
+ \langle T_{D_{\varepsilon,a}}-\delta_0,\varphi\rangle
+ =\int_\R \rho(v)
+     \bigl(\varphi(\varepsilon(v+a))-\varphi(0)\bigr)
+                                     \,\mathrm d\lambda_1(v).
+\]
+Twierdzenie Newtona--Leibniza daje oszacowanie
+modułu tej całki przez
+$\varepsilon(1+|a|)p_1(\varphi)$.
+Oba oszacowania są jednostajne na każdym zbiorze
+ograniczonym w $\mathcal D(\R)$, ponieważ
+suprema $p_0$ i $p_1$ są na nim skończone.
+
+Jednak dla iloczynów funkcji gładkich zachodzi
+\[
+ \langle T_{H_\varepsilon D_{\varepsilon,a}},\varphi\rangle
+ =\int_\R F(v+a)\rho(v)\varphi(\varepsilon(v+a))
+                                  \,\mathrm d\lambda_1(v).
+\]
+Oznaczmy $c(a)=\int_\R F(v+a)\rho(v)
+\,\mathrm d\lambda_1(v)$. Ponieważ $0\le F\le1$,
+ten sam argument z twierdzeniem Newtona--Leibniza
+daje
+\[
+ \left|\langle T_{H_\varepsilon D_{\varepsilon,a}}
+                 -c(a)\delta_0,\varphi\rangle\right|
+ \le\varepsilon(1+|a|)p_1(\varphi).
+\]
+Zatem iloczyny zbiegają silnie do $c(a)\delta_0$.
+Dla $a\le-2$ mamy $v+a\le-1$ na nośniku $\rho$,
+a więc $c(a)=0$. Dla $a\ge2$ mamy $c(a)=1$.
+Ponadto $c$ jest ciągła: z ograniczoności $\rho$
+i wzoru $F'=\rho$ otrzymujemy
+$|c(a)-c(b)|\le\|\rho\|_\infty|a-b|$.
+Z twierdzenia o wartości pośredniej wynika,
+że każdy współczynnik z $[0,1]$ można uzyskać
+przez odpowiedni dobór $a$.
+
+Dla $a=0$ otrzymujemy szczególny przypadek,
+w którym $D_{\varepsilon,0}=H_\varepsilon'$:
+\[
+ c(0)=\int_\R F(v)F'(v)\,\mathrm d\lambda_1(v)
+ =\tfrac12\bigl(F(1)^2-F(-1)^2\bigr)=\tfrac12.
+\]
+Wartość $\tfrac12\delta_0$ jest więc związana
+z konkretną zgodną regularyzacją, a nie z
+jednoznacznie określonym iloczynem $H\delta_0$.
+\end{przyklad}
+
 \begin{przyklad}[Skąd bierze się problem z $\delta^2$?]
 \label{ex:dt-delta-square}
 Niech $\rho\in\mathcal D(\R;\R)$ będzie nieujemna,
 $\supp\rho\subseteq[-1,1]$ i
-$\int_\R\rho\,\mathrm d\lambda_1=1$.
+$\int_\R\rho(x)\,\mathrm d\lambda_1(x)=1$.
 Dla $\varepsilon>0$ określamy
 $\rho_\varepsilon(x)=\varepsilon^{-1}\rho(x/\varepsilon)$.
 Z twierdzenia~\ref{thm:strong-mollification21}
@@ -481,7 +851,7 @@ równość wynika z Przykładu~\ref{ex:delta-convolution21}.
 Bezpośrednio zbieżność słabą-* widać także stąd, że
 dla testu $\psi$ mamy
 $\langle T_{\rho_\varepsilon},\psi\rangle=
-\int\rho(y)\psi(\varepsilon y)\,\mathrm d\lambda_1(y)
+\int_\R\rho(y)\psi(\varepsilon y)\,\mathrm d\lambda_1(y)
 \to\psi(0)$ przez jednostajną zbieżność na nośniku $\rho$.
 Wybieramy rzeczywisty, nieujemny test $\varphi$
 taki, że $\varphi(0)>0$.
@@ -519,3 +889,45 @@ przez zwykłe przejście do granicy gładkich
 aproksymacji, odrębna od powyższego argumentu
 algebraicznego.
 \end{przyklad}
+
+
+\begin{wniosek}[Brak osobno ciągłego rozszerzenia mnożenia]
+\label{cor:dt-no-separately-continuous-product}
+Nie istnieje odwzorowanie dwuliniowe
+$P:\mathcal D'(\R)\times\mathcal D'(\R)\to\mathcal D'(\R)$,
+zgodne z mnożeniem przez funkcje gładkie w obu
+argumentach i osobno ciągłe w topologii silnej.
+Nie istnieje też takie odwzorowanie osobno ciągłe
+w topologii słabej-*.
+\end{wniosek}
+\begin{proof}
+Załóżmy istnienie $P$ o jednej z podanych własności.
+Wybierzmy dwa nieujemne jądra $\rho_-,\rho_+$
+o całkach $1$ i nośnikach zawartych odpowiednio
+w $(-1,0)$ i $(0,1)$, przez normalizację
+odpowiednich funkcji testowych.
+Ich przeskalowania
+$\rho_{\pm,\varepsilon}(x)=
+ \varepsilon^{-1}\rho_\pm(x/\varepsilon)$
+zbiegają jako dystrybucje silnie, a więc także
+słabo-*, do $\delta_0$ na mocy
+Twierdzenia~\ref{thm:strong-mollification21}
+zastosowanego do $\delta_0$.
+Ze zgodności z mnożeniem przez funkcje gładkie
+otrzymujemy dla każdego $\varepsilon>0$
+\[
+ P(T_H,T_{\rho_{-,\varepsilon}})=0,\qquad
+ P(T_H,T_{\rho_{+,\varepsilon}})
+                         =T_{\rho_{+,\varepsilon}},
+\]
+gdyż $H$ znika na nośniku pierwszego jądra
+i jest równy $1$ na nośniku drugiego.
+Z ciągłości względem drugiego argumentu
+obie rodziny po lewej stronie powinny zbiegać
+do $P(T_H,\delta_0)$ w rozważanej topologii.
+Jednak pierwsza ma granicę $0$, a druga
+$\delta_0$. Ponieważ obie topologie są Hausdorffa
+i $\delta_0\ne0$, otrzymujemy sprzeczność.
+Argument nie wymaga przemienności, łączności
+ani reguły Leibniza.
+\end{proof}

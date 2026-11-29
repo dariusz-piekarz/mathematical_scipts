@@ -134,3 +134,33 @@ Integracja TCP z osobnym procesem: fast #46304271418 PASS (347/7 skip Linux, 232
 
 
 29.11.2026 — #46310862982 PASS na 14c276f, Linux 351/7 skip, Windows 236/19 skip, rzeczywisty ATLAS_NATIVE_NETNS_HOST_SOCKET_REJECTED; pełne #46310862975 FAIL (18 failures, 2 errors integracji skryptów, reader-ui PASS). Rozszerzenie CI-only: w osobnym namespace podniesienie wyłącznie lo przez ip przed setpriv; po zrzuceniu uprawnień utrzymana negatywna próba hosta i rzeczywisty TCP 127.0.0.1:11434 z syntetycznym serwerem GET /api/version, dokładny request, limitowane I/O, rzeczywisty lean_local_version_transport i dopasowanie wersji 0.1.2. Wszystkie uprawnienia false; po próbie zamknięte gniazda, poprzednie kontrole fd i potomka zachowane. Marker ATLAS_NATIVE_NETNS_HTTP_OBSERVED dopiero po CI. Nie uruchomiono Ollama/modelu, nie dowodzi egress ani autorstwa prawdziwego runtime. Kolejny krok: integracja nadzorcy i rzeczywisty pin procesu w namespace.
+
+
+## Nadzorca zasobów, preflight i wykonanie ELF (29.11.2026)
+
+Potwierdzone fast CI (Linux i Windows; ścieżka natywna tylko Linux):
+
+| SHA | Fast CI | Potwierdzony zakres |
+| --- | --- | --- |
+| b33aee8 | #46315972903 | Próbki namespace przed i po rzeczywistym TCP, pin binarki fixture; odpowiedź syntetyczna |
+| cc03514 | #46316204615 | Natywny odczyt członkostwa cgroup v2, memory.max, memory.swap.max=0, memory.oom.group=1 |
+| 79ea3aa | #46317131670 | Wspólny test namespace i RAM procesu i potomka |
+| 9b82852 | #46317611616 | Natywna konfiguracja i odczyt cpu.max i cpu.max.burst=0 |
+| c5b732d | #46317795074 | Próbki RAM i CPU przed i po HTTP w odrębnym namespace |
+| aa5cbf9 | #46318068554 | Wspólny termin preflight binarki, manifestu i blobów; syntetyczne artefakty |
+| dd0d382 | #46318490258 | Deklaracja argv i środowiska bez dziedziczenia konfiguracji użytkownika |
+| dbc0cd3 | #46318876920 | Prymityw execve na deskryptorze; regresje blokad |
+| 5e67bc2 | #46319015772 | Rzeczywiste execve syntetycznego ELF, odmowa złego SHA-256, próbki tożsamości i limitów po exec |
+| 5575ca8 | #46319299156 | Regresje standardowe; opcjonalny tryb Ollama nie jest częścią standardowego fast |
+
+CPU oznacza budżet czasu procesora (cpu_threads w profilu mapowany na równoważnik rdzeni), nie liczbę wątków. Brak limitu GPU. Mechanizm exec_pinned_ollama jest wewnętrzny i wymaga zaufanego jednowątkowego procesu nadzorcy, przygotowanych prywatnych katalogów, zaufanego systemu plików i bibliotek, odrębnej przestrzeni sieciowej i cgroup, braku niebezpiecznych dziedziczonych deskryptorów. Sama kontrola SHA-256 nie uwierzytelnia wydawcy ani bibliotek. Próbki nie dowodzą ciągłej izolacji ani autorstwa odpowiedzi. Nie ma autoryzacji inferencji, ścieżki GUI ani automatycznego fallbacku. Pełne CI aplikacji nie zostało zaliczone dla tych zmian (anulowane lub w toku; wcześniejsze błędy migracji skryptów); nie zmieniać testów migracji w tym strumieniu.
+
+### Pierwsza próba oficjalnej dystrybucji
+
+13cd352: dedykowany workflow .github/workflows/ollama-pinned-version-smoke.yml pobiera ustalony artefakt Ollama v0.40.18 linux-amd64, weryfikuje zapisany digest archiwum, wyprowadza pin binarki i uruchamia wyłącznie próbę GET /api/version w pustym magazynie modeli. [Przebieg #46319747610](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46319747610): w chwili odczytu in_progress, krok pobrania w toku. Nie jest to zaliczenie rzeczywistego Ollama. Digest archiwum z oficjalnego wydania nie jest podpisem kryptograficznym wydawcy.
+
+Przed inferencją: (1) rzeczywisty wynik smoke i zamknięcie procesu wraz z potomkami, (2) rozstrzygnięcie ograniczeń bibliotek, systemu plików, dziedziczonych deskryptorów, IPC i dostępu do urządzeń GPU, (3) jawny wybór lokalnego modelu, pin manifestu i blobów, licencja, zgodność faktycznego magazynu z preflight, (4) ograniczony transport inferencji z limitami wejścia/wyjścia i czasu, walidacja odpowiedzi bez automatycznego wykonywania kodu, (5) rzeczywisty test bez zewnętrznego transferu, (6) dopiero potem kontrolowane udostępnienie użytkownikowi. Nie deklarować offline_verified, model_verified, limits_enforced, available, execution_allowed ani certificate na podstawie samego smoke wersji.
+
+29.11.2026 — rzeczywisty smoke #46320223335 PASS na fa2452c (Ollama 0.40.18, binarka 44 995 632 B, pin 73af1097ab335a18600a3937b4e41f16fd29ee341978fa5b3b9ef220f3ec04cd). Pierwsza próba #46319747610 wykazała poprawny digest dystrybucji i błąd startowy; #46319973426 ujawnił konflikt portu 11434. Rozdzielenie namespace fixture i Ollama pozwoliło zaliczyć rzeczywisty GET /api/version. Log: cloud disabled, listener 127.0.0.1:11434, marker ATLAS_NATIVE_OLLAMA_VERSION_OBSERVED, pusty magazyn, zamknięcie procesu i kontrola cgroup. Fast #46320223375 PASS Linux/Windows, Linux 366/8 skip, dwa dodatkowe testy natywne. Regresja odziedziczonego socketu i deskryptora bez CLOEXEC zaliczona. Pełne #46320223334 pending przy odczycie. Nadal nie wykonano inferencji ani nie udowodniono offline/pełnej izolacji.
+
+Kolejny fragment CI-only: systemd PrivateDevices=yes dla odrębnego smoke, kontrola nieobecności typowych ścieżek GPU w /dev przed startem i w /proc/PID/root/dev podczas próby. Marker ATLAS_NATIVE_OLLAMA_GPU_PATHS_ABSENT wymaga nowego rzeczywistego CI; nie jest to dowód kontroli każdego urządzenia ani limitu VRAM, nie zmienia uprawnień produkcyjnych.
