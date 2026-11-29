@@ -16,7 +16,7 @@ Priorytet: znaczenie matematyczne, teoria dowodu, algebra i zastosowania w infor
 | NCL-06 | Semantyka Kripkego i pełność logik modalnych | odebrany |
 | NCL-07 | Logiki parakonsystentne i relewantne | odebrany |
 | NCL-08 | Logiki substrukturalne i algebry residuowane | zamknięty po audycie kontrolnym |
-| NCL-09 | Logika liniowa i semantyka kategorialna | plan |
+| NCL-09 | Logika liniowa i semantyka kategorialna | rozpoczęty |
 | NCL-10 | Logiki temporalne (LTL, CTL, CTL*) | plan |
 | NCL-11 | Logika dynamiczna (PDL) | plan |
 
@@ -79,3 +79,8 @@ Każdy nowy rozdział: definicje, intuicje, semantyka, dowody, przykłady, kontr
 ### NCL-08 — uzupełniająca kontrola semantyczna
 
 - Niezależnie od powyższego odbioru porównano 41862 sekwenty z rodziny stabilizacyjnej (516 formuł nad p,q,e, rozmiar formuły do 5, rozmiar sekwentu do 7) z semantyką pięciu skończonych modeli: krat podzbiorów monoidu lewozerowego z dołączoną jedynką i grupy Z/3Z, czteroelementowej algebry Łukasiewicza, sześcioelementowej kraty nierozdzielnej oraz kraty podzbiorów monoidu maksimum. Residua wyznaczono jako największe rozwiązania i sprawdzono łączność, neutralność, monotoniczność oraz residuację. Wykonano 8204952 sprawdzenia spełnienia przy 196 wartościowaniach dwóch zmiennych. Wszystkie 2230 sekwentów dowodliwych były spełnione w każdym wartościowaniu; kontrmodele znaleziono dla 39226 z 39632 sekwentów niedowodliwych. Pozostałe 406 nie zostało obalonych przez tę rodzinę modeli, co nie oznacza ich ważności ogólnej. Testy nie zastępują dowodów. Status rozdziału i jego źródło pozostają bez zmian.
+
+## NCL-09 — rozpoczęcie, 2026-11-29
+
+- Zakres: klasyczna logika liniowa zdań, negacja liniowa, MLL i MALL z jednostkami, eksponenty i ograniczone reguły strukturalne, eliminacja cięcia w wyraźnie określonym fragmencie, intuicjonistyczny rachunek jednownioskowy i interpretacja w kategoriach symetrycznych monoidalnie domkniętych, podstawy kategorii *-autonomicznych oraz przykłady semantyczne. Ogólna teoria monoidalna i dualności pozostaje w CAT-19–21, logika wewnętrzna toposów w CAT-48, kategorie tensorowe w CAT-49. Nie powtarzać tych rozdziałów.
+- Pierwsza iteracja (3e7f1bb): język, negacja liniowa, inwolucja, implikacja liniowa, multizbiorowe konteksty, MLL z jednostkami, rozwinięcie identyczności dla dowolnej formuły MLL i przykłady dowodów. Kompilacja i audyty pozostają otwarte.
