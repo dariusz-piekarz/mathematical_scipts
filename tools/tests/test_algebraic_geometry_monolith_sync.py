@@ -4,7 +4,12 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CHAPTERS = sorted((ROOT / "chapters/pl/algebraic_geometry").glob("*.tex"))
+# The legacy monolith belongs to volume I only; use the explicit book catalog.
+import json
+BOOKS = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))["books"]
+VOL_I = next(b for b in BOOKS if b["id"] == "algebraic_geometry")
+VOL_II = next(b for b in BOOKS if b["id"] == "algebraic_geometry_volume_ii")
+CHAPTERS = [ROOT / p for p in VOL_I["chapters"]]
 MONOLITH = ROOT / "sources/pl/geometria_algebraiczna(1).tex"
 SHARED = [
     ROOT / "shared/pl/rozdmuchanie_punktu_normalna.tex",
@@ -47,6 +52,30 @@ class ALGGlobalIntegration(unittest.TestCase):
         self.assertEqual(len(labels), 412)
         self.assertIn("ga:def:prime-spectrum", labels)
         self.assertFalse(set(references) - set(labels))
+
+    def test_volume_ii_has_separate_entrypoint_and_stable_labels(self):
+        paths = [ROOT / p for p in VOL_II["chapters"]]
+        self.assertTrue(paths)
+        self.assertEqual([int(p.name[:2]) for p in paths],
+                         list(range(11, 11 + len(paths))))
+        self.assertFalse(set(paths) & set(CHAPTERS))
+        actual = set((ROOT / "chapters/pl/algebraic_geometry").glob("*.tex"))
+        self.assertEqual(actual, set(CHAPTERS) | set(paths))
+        driver = (ROOT / VOL_II["entrypoint"]).read_text(encoding="utf-8")
+        self.assertIn(r"\setcounter{chapter}{10}", driver)
+        inputs = re.findall(r"\\input\{\.\./\.\./(chapters/pl/algebraic_geometry/[^}]+)\}", driver)
+        self.assertEqual(inputs, VOL_II["chapters"])
+        source = "\n".join(p.read_text(encoding="utf-8") for p in paths)
+        labels = re.findall(r"\\label\{([^}]+)\}", source)
+        prior = set(re.findall(r"\\label\{([^}]+)\}", "\n".join(self.chapters + [
+            p.read_text(encoding="utf-8") for p in SHARED])))
+        self.assertEqual(len(labels), len(set(labels)))
+        self.assertFalse(set(labels) & prior)
+        self.assertFalse(set(re.findall(r"\\(?:ref|eqref|pageref)\{([^}]+)\}", source)) - set(labels))
+        self.assertIn("ga:ch:schemes", labels)
+        for label in ("ringed-space", "locally-ringed-space", "locally-ringed-space-morphism"):
+            self.assertIn("ga:def:" + label, prior)
+            self.assertIn(r"\atlasref{ALG-04::ga:def:" + label + "}", source)
 
     def test_shared_dependencies_and_labels_in_monolith(self):
         active = "\n".join(self.chapters)

@@ -1,11 +1,12 @@
-name: Algebraic geometry ALG-11 draft audit
+name: Algebraic geometry ALG-11 and volume II audit
 
 on:
   push:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'drafts/pl/algebraic_geometry/11-*.tex'
+      - 'chapters/pl/algebraic_geometry/11-*.tex'
+      - 'books/pl/algebraic_geometry_volume_ii.tex'
       - '.github/workflows/algebraic-geometry-ch11-draft.yml'
   workflow_dispatch:
 
@@ -14,12 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate source and generate independent chapter driver
+      - name: Validate source and volume registration
         run: |
           python3 - <<'PY'
           from pathlib import Path
           import re
-          path = Path("drafts/pl/algebraic_geometry/11-schematy-sklejanie-i-wlasnosci-lokalne.tex")
+          path = Path("chapters/pl/algebraic_geometry/11-schematy-sklejanie-i-wlasnosci-lokalne.tex")
           s = path.read_text(encoding="utf-8")
           labels = re.findall(r'\\label\{([^}]+)\}', s)
           refs = re.findall(r'\\(?:ref|eqref|pageref)\{([^}]+)\}', s)
@@ -35,18 +36,15 @@ jobs:
               else:
                   assert stack and stack.pop() == env, env
           assert not stack, stack
-          volume1 = Path("books/pl/algebraic_geometry.tex").read_text(encoding="utf-8")
-          preamble, sep, _ = volume1.partition(r'\begin{document}')
-          assert sep
-          driver = preamble + sep + '\n' + r'\setcounter{chapter}{10}' + '\n'
-          driver += r'\input{../../' + str(path) + '}\n' + r'\end{document}' + '\n'
-          Path("books/pl/algebraic_geometry_ch11_draft_audit.tex").write_text(driver, encoding="utf-8")
+          driver = Path("books/pl/algebraic_geometry_volume_ii.tex")
+          assert driver.is_file()
+          assert str(path) in driver.read_text(encoding="utf-8")
           print(f"Draft: {len(labels)} labels, {len(refs)} references; structural check PASS")
           PY
-      - name: Compile the draft with the canonical GA preamble
+      - name: Compile the canonical volume II
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: algebraic_geometry_ch11_draft_audit.tex
+          root_file: algebraic_geometry_volume_ii.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Validate PDF and final LaTeX log
@@ -54,7 +52,7 @@ jobs:
           python3 - <<'PY'
           import re
           from pathlib import Path
-          p = Path("books/pl/algebraic_geometry_ch11_draft_audit")
+          p = Path("books/pl/algebraic_geometry_volume_ii")
           assert p.with_suffix(".pdf").stat().st_size > 10000
           s = p.with_suffix(".log").read_text(encoding="utf-8", errors="replace")
           for pattern in (
@@ -72,8 +70,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: algebraic-geometry-alg-11-draft-audit
+          name: algebraic-geometry-volume-ii-audit
           path: |
-            books/pl/algebraic_geometry_ch11_draft_audit.pdf
-            books/pl/algebraic_geometry_ch11_draft_audit.log
+            books/pl/algebraic_geometry_volume_ii.pdf
+            books/pl/algebraic_geometry_volume_ii.log
           if-no-files-found: warn
