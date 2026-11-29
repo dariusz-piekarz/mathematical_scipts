@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/rtpc-final-preflight.yml'
       - 'tools/scripts/rtpc_finalize_registration.py'
+      - 'tools/scripts/rtpc_migrate_regressions.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,6 +36,7 @@ jobs:
           cp -a fsg-preview/catalog/. integration-source/catalog/
           python -c 'import json; from pathlib import Path; root=Path("integration-source"); [(root / p).unlink() for p in json.loads(Path("fsg-preview/retired-files.json").read_text())]'
           python tools/scripts/rtpc_finalize_registration.py --source-root integration-source --inventory inventory.json --output registration.json
+          python tools/scripts/rtpc_migrate_regressions.py --source-root integration-source
           git -C integration-source add -N .
           git -C integration-source diff --binary > integration.patch
       - name: Check existing chapter regression suites without skipping failed tests
@@ -46,8 +48,7 @@ jobs:
           paths = sorted(set(Path("tools/tests").glob("test_am1_*.py")) | set(Path("tools/tests").glob("test_functional_analysis_*.py")) | set(Path("tools/tests").glob("test_measure_theory*.py")))
           results = []
           for path in paths:
-              module = ".".join(path.with_suffix("").parts)
-              proc = subprocess.run([sys.executable, "-m", "unittest", module, "-v"], capture_output=True, text=True)
+              proc = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tools/tests", "-p", path.name, "-v"], capture_output=True, text=True)
               results.append({"path": str(path), "returncode": proc.returncode, "output": (proc.stdout + proc.stderr)[-6000:]})
               print(path, proc.returncode, flush=True)
           Path("../legacy-regressions.json").write_text(json.dumps(results, ensure_ascii=False, indent=2))
