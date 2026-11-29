@@ -82,10 +82,14 @@ def verify_process_executable(raw_profile: bytes | None, *, pid: int,
             stack.callback(os.close, pidfd)
             if _exited(pidfd):
                 return reject("process_exited")
+            if time.monotonic() >= deadline:
+                return reject("process_snapshot_timeout")
             directory = os.open("/proc/" + str(pid),
                                 os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
                                 | os.O_CLOEXEC)
             stack.callback(os.close, directory)
+            if time.monotonic() >= deadline:
+                return reject("process_snapshot_timeout")
             fd = _open_exe(directory)
             stack.callback(os.close, fd)
             before = artifact._snapshot(os.fstat(fd))
@@ -94,11 +98,16 @@ def verify_process_executable(raw_profile: bytes | None, *, pid: int,
             if time.monotonic() >= deadline:
                 return reject("process_snapshot_timeout")
             result = binary.verify_runtime_binary(
-                raw_profile, fd, expected_runtime_sha256=expected_runtime_sha256)
+                raw_profile, fd, expected_runtime_sha256=expected_runtime_sha256,
+                outer_deadline=deadline)
+            if result.get("error") == "runtime_binary_timeout":
+                return reject("process_snapshot_timeout")
             if result["status"] != "runtime_binary_integrity_verified":
                 return reject(result["error"])
             if _exited(pidfd):
                 return reject("process_exited")
+            if time.monotonic() >= deadline:
+                return reject("process_snapshot_timeout")
             again = _open_exe(directory)
             stack.callback(os.close, again)
             if (artifact._snapshot(os.fstat(fd)) != before

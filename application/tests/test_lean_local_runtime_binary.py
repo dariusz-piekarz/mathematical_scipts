@@ -110,6 +110,22 @@ class RuntimeBinaryTests(unittest.TestCase):
         with patch.object(binary.time, "monotonic", side_effect=[0, 0, 0, 1000]):
             self.assertEqual(self.verify()["error"], "runtime_binary_timeout")
 
+    def test_outer_deadline_is_shorter_and_never_extends_profile(self):
+        for outer in (5, 1000):
+            with self.subTest(outer=outer):
+                elapsed = 6 if outer == 5 else 121
+                with patch.object(binary.time, "monotonic", side_effect=[0, elapsed]):
+                    self.assertEqual(self.verify(outer_deadline=outer)["error"],
+                                     "runtime_binary_timeout")
+                self.assertEqual(os.lseek(self.fd, 0, os.SEEK_CUR), 0)
+
+    def test_invalid_outer_deadline_fails_before_read(self):
+        for value in (True, "5", float("inf"), float("nan"), 10**400):
+            with self.subTest(value=value):
+                self.assertEqual(self.verify(outer_deadline=value)["error"],
+                                 "invalid_deadline")
+                self.assertEqual(os.lseek(self.fd, 0, os.SEEK_CUR), 0)
+
     def test_non_regular_file(self):
         read_fd, write_fd = os.pipe()
         try:

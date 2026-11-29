@@ -2,6 +2,7 @@
 import hashlib
 import os
 import sys
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -41,6 +42,45 @@ class ProcessIdentityTests(unittest.TestCase):
              patch.object(identity.os, "open") as opener:
             self.assertEqual(self.verify()["error"], "process_platform_unsupported")
             opener.assert_not_called()
+
+    def test_shared_deadline_is_passed_to_binary_verifier(self):
+        if sys.platform != "linux":
+            self.assertEqual(self.verify()["error"], "process_platform_unsupported")
+            return
+        self.assertTrue(identity.supported())
+        with patch.object(identity.time, "monotonic", return_value=10), \
+             patch.object(identity.binary, "verify_runtime_binary",
+                          return_value={"status": "blocked", "error": "runtime_binary_timeout"}) as check:
+            self.assertEqual(self.verify()["error"], "process_snapshot_timeout")
+            self.assertEqual(check.call_args.kwargs["outer_deadline"], 130)
+
+    def test_real_child_exit_during_observation(self):
+        if sys.platform != "linux":
+            self.assertEqual(self.verify()["error"], "process_platform_unsupported")
+            return
+        self.assertTrue(identity.supported())
+        with open("/proc/self/exe", "rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        real_verify = identity.binary.verify_runtime_binary
+        with subprocess.Popen([sys.executable, "-c", "import sys; sys.stdin.buffer.read()"],
+                              stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
+                              stderr=subprocess.DEVNULL) as child:
+            try:
+                def verify_then_exit(*args, **kwargs):
+                    result = real_verify(*args, **kwargs)
+                    self.assertEqual(result["status"], "runtime_binary_integrity_verified")
+                    child.terminate()
+                    child.wait(timeout=5)
+                    return result
+
+                with patch.object(identity.binary, "verify_runtime_binary",
+                                  side_effect=verify_then_exit):
+                    self.assertEqual(self.verify(pid=child.pid, expected_runtime_sha256=digest)["error"],
+                                     "process_exited")
+            finally:
+                if child.poll() is None:
+                    child.kill()
+                    child.wait(timeout=5)
 
     def test_native_process_snapshot_and_negative_controls(self):
         if sys.platform != "linux":

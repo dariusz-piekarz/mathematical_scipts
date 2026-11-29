@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import math
 import os
 import stat
 import time
@@ -24,14 +25,15 @@ MAX_BINARY_BYTES = 512 * 1024**2
 
 def verify_runtime_binary(raw_profile: bytes | None, fd: int, *,
                           expected_runtime_sha256: str,
-                          max_bytes: int = MAX_BINARY_BYTES) -> dict:
+                          max_bytes: int = MAX_BINARY_BYTES,
+                          outer_deadline: float | None = None) -> dict:
     """Hash a regular file from offset zero; caller retains descriptor.
 
     The caller must supply a trusted, read-only binary descriptor under
     exclusive control and an independently trusted digest. On POSIX, the
     descriptor access mode is checked; on Windows it remains a caller precondition.
-    The cooperative
-    deadline cannot interrupt blocked OS reads. No post-return immutability.
+    An outer monotonic deadline may shorten, but never extend, the profile
+    deadline. Neither can interrupt blocked OS reads. No post-return immutability.
     """
     base = {"schema_version": 1, "verifier_version": VERSION,
             "status": "blocked", "profile_sha256": None,
@@ -59,6 +61,15 @@ def verify_runtime_binary(raw_profile: bytes | None, fd: int, *,
     if type(max_bytes) is not int or not 1 <= max_bytes <= MAX_BINARY_BYTES:
         return reject("invalid_binary_limit")
     deadline = time.monotonic() + checked["profile"]["limits"]["timeout_seconds"]
+    if outer_deadline is not None:
+        if type(outer_deadline) not in (int, float):
+            return reject("invalid_deadline")
+        try:
+            if not math.isfinite(outer_deadline):
+                return reject("invalid_deadline")
+        except OverflowError:
+            return reject("invalid_deadline")
+        deadline = min(deadline, outer_deadline)
     try:
         initial = os.fstat(fd)
         if not stat.S_ISREG(initial.st_mode):

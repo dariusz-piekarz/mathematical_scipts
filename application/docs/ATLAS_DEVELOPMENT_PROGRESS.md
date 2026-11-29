@@ -2091,3 +2091,8 @@ Odczytany `atlas_validation_status.json`: `candidate_sha=02190e107a6305bc7b73334
 
 - #46256523751 completed/success na d2116341747f18546989bb4e896b17afac18763f: 3/3, każda runda 1220 testów (11 sklasyfikowanych pominięć), 0 problemów, bramka evidence PASS; review pending, certificate=false. Logika #46258459987, NCL #46258460073 i aplikacja #46258460013 PASS; bez dublowania napraw.
 - Nowy application/backend/lean_local_process_identity.py i application/tests/test_lean_local_process_identity.py: Linux pidfd + procfs, weryfikacja rzeczywistych bajtów pliku wykonywalnego, ponowne porównanie metadanych i żywotności. Test prawdziwego procesu Python i negatywne kontrole; istniejący fast CI rozszerzony o nowy moduł. Brak uprawnień wykonania, Windows blocked, brak dowodu niezmienności po kontroli, wersji lub izolacji. Stan testing; wyniki nowych testów i 2+1 niepotwierdzone. Bez zmian main i harmonogramu.
+
+### 2026-11-29 — L1.5.8b, faza B: wspólny termin obserwacji procesu
+
+- Kandydat 160dbf5ca2dfcfb5aea238349362a4b7a0253e97: fast #46259219985 Windows job 141334800613 PASS, 196 testów/19 skip, trzy metody ProcessIdentityTests ok (Windows ścieżka blocked). Linux queued i aplikacja #46259219986 pending przy odczycie; nie zaliczono całej rundy.
+- Poprawiono restart terminu w lean_local_runtime_binary i lean_local_process_identity, wspólny kooperatywny budżet obejmuje otwarcia i haszowanie. Dodano dwie metody regresji binarki i dwie procesu, w tym rzeczywiste zakończenie potomka Python po zweryfikowaniu jego pliku wykonywalnego. Nie potwierdza izolacji, wersji lub załadowanego modelu. Nowy kandydat testing, 0/3, review pending, certificate=false. Bez main, harmonogramu i uruchamiania modelu.
