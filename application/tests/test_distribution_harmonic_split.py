@@ -74,6 +74,18 @@ class DistributionHarmonicSplitTest(unittest.TestCase):
                             "SELECT entity_id FROM label_occurrences "
                             "WHERE document_id=? AND name=?",
                             (owner, a["target_label"])).fetchall(), [(entity,)])
+                if "DT-24" in domains:
+                    for label in ("def:dt-hankel-transform", "thm:dt-hankel-plancherel"):
+                        refs = con.execute(
+                            "SELECT status,target_document,target_entity FROM references_tex "
+                            "WHERE source_document='DT-24' AND command='atlasref' "
+                            "AND target_label=?",
+                            ("DT-15::" + label,)).fetchall()
+                        self.assertEqual(len(refs), 1, (label, refs))
+                        status, owner, entity = refs[0]
+                        self.assertIn(status, ("resolved", "external_resolved", "included_resolved"))
+                        self.assertEqual(owner, "DT-15")
+                        self.assertIsNotNone(entity)
                 for edge in report["cross_book_ordinary_references"]:
                     for label in edge["labels"]:
                         refs = con.execute(

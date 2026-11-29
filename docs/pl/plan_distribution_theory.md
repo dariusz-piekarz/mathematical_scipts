@@ -156,7 +156,7 @@ Nośnik osobliwy, zbiór falowy, lokalizacja Fouriera, przykłady, podstawowe kr
 
 #### DT-24 — Transformacja Laplace'a jednostronna i dwustronna
 
-**NOWY.** Dawny DT-35.
+**AKTYWNY — audyt szczegółowy i kontrolny, samodzielna kompilacja oraz kontrola PDF zakończone; walidacja integracyjna oczekuje.** [Źródło](../../chapters/pl/distribution_theory/24-transformacja-laplacea.tex).
 
 Jednostronna i dwustronna transformacja Laplace'a, obszar zbieżności, holomorficzność, własności, splot i przykłady; krótko Mellin i Hankel z odsyłaczem do DT15.
 
