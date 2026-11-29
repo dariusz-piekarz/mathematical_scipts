@@ -173,6 +173,28 @@ class ParserTests(unittest.TestCase):
         ):
             self.assertIn(target, targets)
 
+    def test_operator_theory_tenth_chapter_references(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/10-rodzaje-widma-i-widmo-istotne.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-10")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        targets = {r.target for r in doc.references}
+        for target in (
+            "def:op09-spectrum",
+            "thm:op09-spectrum-nonempty",
+            "lem:op09-neumann",
+            "prop:op10-dense-range",
+            "def:op05-fredholm",
+            "thm:op04-ideal-compact",
+            "thm:op04-identity-compact",
+            "cor:op05-atkinson-quotient",
+            "thm:op10-approx-properties",
+            "ex:op05-shift-index",
+            "cor:op10-normal-types",
+        ):
+            self.assertIn(target, targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))

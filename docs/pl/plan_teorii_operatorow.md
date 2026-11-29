@@ -157,3 +157,5 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP10, stabilizacja 01: rozpisano Hahna--Banacha, brzeg widma, normalność, algebrę ilorazową, kryterium Weyla i przykłady; odsyłacze OP04/05/09/10 sprawdzone. Kandydat nieaktywny, 0 czystych stabilizacji. Raport `audits/operator_theory/OP10-audyt-stabilizacyjny-01-2026-11-29.md`.
 - OP09: CI książki 46269608068 PASS i artefakt PDF dostępny, ale bez kontroli wizualnej; CI Atlasu dla aktywacji anulowany. Czysta stabilizacja jeszcze niezaliczona.
+
+- OP10, stabilizacja 02: aktywne źródło `chapters/pl/operator_theory/10-rodzaje-widma-i-widmo-istotne.tex`, master, katalog i regresja parsera; dodatkowe uściślenia dowodów i składu. CI/PDF niezweryfikowane, 0 czystych stabilizacji. Raport `audits/operator_theory/OP10-audyt-stabilizacyjny-02-2026-11-29.md`.
