@@ -213,3 +213,5 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 
 - OP17, stabilizacja 01: doprecyzowano model unitarny, jednoznaczność, kryteria czystości oraz silne granice rzutów. Kandydat nieaktywny, 0 czystych stabilizacji. Raport `audits/operator_theory/OP17-audyt-stabilizacyjny-01-2026-11-29.md`.
 - OP16 po korekcie składu: Polish mathematical terminology 46284130696: success; Mathematical library application checks 46284130682: in_progress; Operator theory book 46284130751: success; kontrola wizualna otwarta.
+
+- OP17, stabilizacja 02: aktywne źródło `chapters/pl/operator_theory/17-rozklad-wolda.tex`, master, katalog i regresja parsera. Rozpisano przykład sumy części unitarnej i przesunięcia, przeciwobrazy, granicę silną oraz brak zbieżności w normie operatorowej. CI/PDF niezweryfikowane, 0 czystych stabilizacji. Raport `audits/operator_theory/OP17-audyt-stabilizacyjny-02-2026-11-29.md`.
