@@ -539,6 +539,30 @@ class ParserTests(unittest.TestCase):
         ):
             self.assertIn(target, targets)
 
+    def test_operator_theory_twenty_seventh_chapter_references(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/27-klasa-schura-aglera-i-interpolacja-na-polidysku.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-27")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        targets = {r.target for r in doc.references}
+        for target in (
+            "def:op25-positive-kernel",
+            "thm:op24-power-calculus",
+            "thm:op25-moore-aronszajn",
+            "thm:op25-kernel-operations",
+            "thm:op27-decomposition-realization",
+            "thm:op27-transfer-contractivity",
+            "lem:op27-cone",
+            "thm:op27-finite-interpolation",
+            "thm:op27-agler",
+            "thm:op19-von-neumann",
+            "cor:op22-ando-inequality",
+            "thm:op23-kv",
+            "thm:op27-matrix-interpolation",
+        ):
+            self.assertIn(target, targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))
