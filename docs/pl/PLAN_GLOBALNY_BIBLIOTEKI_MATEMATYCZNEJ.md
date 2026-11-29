@@ -201,7 +201,7 @@ P0 w wątku AM ma ścisłą kolejność AM II → AM I → RTPC. FSG i inne rozp
 - **Audyt:** Raport 27.11: integracja 36–43 i etykiety IT sprawdzone, CI PASS dla wskazanego SHA; pełna wizualna kontrola i semantyka niepotwierdzone w tym raporcie. [Dokument](../../audits/mathematical_analysis_i/final_control_11_integral_redistribution.md).
 - [Aktywny katalog rozdziałów](../../books/pl/mathematical_analysis_i.tex).
 
-### AM2 — Analiza matematyczna II (34)
+### AM2 — Analiza matematyczna II (39)
 
 - **Decyzja 30.11.2026:** nowa kolejność części całkowej: Riemann → Lebesgue względem miary Lebesgue’a → zastosowania pełnowymiarowe → Hausdorff i całka względem H^k → całki pierwszego rodzaju → formy → orientowalność → całkowanie form → całki skierowane i zorientowane → porównanie i przykłady → ogólny i klasyczny Stokes, Gauss–Ostrogradski, Green. Szczegóły i status w `docs/pl/plan_analizy_matematycznej_ii.md` oraz `catalog/mathematical_analysis_ii_structure_plan.json`. Reorganizacja źródeł i katalogu wykonana; pozostał audyt spójności odsyłaczy i CI/PDF. Na polecenie użytkownika nie powtarzać audytu matematycznego przeniesionych treści.
 

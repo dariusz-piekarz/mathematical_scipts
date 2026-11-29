@@ -59,3 +59,11 @@
 - `AM2-34::ma2:thm:flux-form` → `AM2-40::ma2:thm:flux-form`
 - `AM2-34::ma2:ex:flux-sphere` → `AM2-40::ma2:ex:flux-sphere`
 - `AM2-34::ma2:ex:flux-graph` → `AM2-40::ma2:ex:flux-graph`
+
+## Kontrola spójności po migracji
+
+- Katalog, plan i kolejność `input` zgodne dla 39 aktywnych rozdziałów.
+- 14 źródeł części całkowej i rozdziału przygotowawczego: 337 etykiet, brak duplikatów i nieprawidłowego właściciela odsyłaczy kwalifikowanych wewnątrz badanego zakresu. Odsyłacze do wcześniejszych rozdziałów wymagają dodatkowej kontroli.
+- Dodano 55 aliasów kwalifikowanych w rejestrze Atlasu dla przeniesionych etykiet; historyczne nazwy działają przez mechanizm aliasów, którego działanie wymaga sprawdzenia w CI.
+- Oddzielono definicję miary Hausdorffa od całki względem tej miary; doprecyzowano połączenie z całkami obu rodzajów.
+- Brak ponownego audytu matematycznego zgodnie z poleceniem użytkownika. CI i PDF otwarte.
