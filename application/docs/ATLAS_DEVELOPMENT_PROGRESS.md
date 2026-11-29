@@ -2198,3 +2198,9 @@ Odczytany `atlas_validation_status.json`: `candidate_sha=02190e107a6305bc7b73334
 
 - Fast [#46306547735](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46306547735) PASS na 0d30cb2, Linux 351/7 skip i Windows 236/19 skip; 4/4 NetworkNamespaceTests. Pełne #46306547719 cancelled, #46306787939 FAIL (18 failures, 2 errors, 11 skip, 1293 testy) w równoległych migracjach i terminologii, poza runtime. Nie zaliczać pełnego CI.
 - Dodano scripts/lean_native_netns_ci.py i krok w istniejącym fast Linux: rzeczywisty odrębny namespace, proces Python po zrzuceniu uprawnień, pozytywna obserwacja i negatywny PID hosta, zakończenie przez EOF. Bez wywołań sieciowych/Ollama/modelu, uprawnienia false; wymagany marker ATLAS_NATIVE_NETNS_OBSERVED w faktycznym CI. Nie jest to dowód braku egress. Nowy test oczekuje CI, kod produkcyjny bez zmian; brak 2+1, main, nowych workflow i harmonogramów. Następnie kontrola rzeczywistego izolowanego środowiska, w tym interfejsów, uprawnień i procesów potomnych.
+
+
+### 2026-11-29 — L1.5.8b: natywny namespace PASS i kontrola uprawnień/interfejsów
+
+- Fast [#46308185050](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46308185050) PASS na 2835b4b, Linux 351/7 skip, Windows 236/19 skip, rzeczywisty ATLAS_NATIVE_NETNS_OBSERVED. Pełne #46308185091 cancelled, #46308226146 pending przy odczycie. Nie przypisano pełnego odbioru.
+- Rozszerzono próbę CI o /proc/PID/status (UID/GID, grupy, CapInh/Prm/Eff/Bnd/Amb, NoNewPrivs), /proc/PID/net/dev (tylko lo), ponowną kontrolę tożsamości namespace. Nowy marker ATLAS_NATIVE_NETNS_RESTRICTED_SNAPSHOT dopiero po zaliczeniu. Próba dotyczy nieuprzywilejowanego procesu testowego, nie Ollama ani egress. Bez zmian produkcyjnych, TeX, main, harmonogramu i 2+1. Kolejny krok: rzeczywisty potomny proces i kontrola dziedziczenia ograniczeń, następnie dalszy kontrakt nadzorcy.

@@ -23,6 +23,45 @@ def require(condition, message):
         raise RuntimeError(message)
 
 
+def check_process_snapshot(pid, target):
+    """Check actual procfs evidence, not merely the arguments to setpriv."""
+    directory = Path("/proc") / str(pid)
+    with (directory / "status").open("rb") as stream:
+        raw = stream.read(65537)
+    require(len(raw) <= 65536, "oversized process status")
+    wanted = {b"Uid", b"Gid", b"Groups", b"CapInh", b"CapPrm", b"CapEff",
+              b"CapBnd", b"CapAmb", b"NoNewPrivs"}
+    fields = {}
+    for line in raw.splitlines():
+        name, sep, value = line.partition(b":")
+        if sep and name in wanted:
+            require(name not in fields, "duplicate process status field")
+            fields[name] = value.split()
+    require(set(fields) == wanted, "missing process status field")
+    for key, number in ((b"Uid", os.getuid()), (b"Gid", os.getgid())):
+        require(fields[key] == [str(number).encode("ascii")] * 4,
+                "unexpected real/effective/saved/filesystem identity")
+    require(fields[b"Groups"] == [], "supplementary groups present")
+    for key in (b"CapInh", b"CapPrm", b"CapEff", b"CapBnd", b"CapAmb"):
+        require(fields[key] == [b"0000000000000000"], "nonzero capabilities")
+    require(fields[b"NoNewPrivs"] == [b"1"], "no-new-privs not active")
+    with (directory / "net/dev").open("rb") as stream:
+        table = stream.read(65537)
+    require(len(table) <= 65536, "oversized interface table")
+    rows = table.splitlines()
+    require(len(rows) >= 3, "missing interface table")
+    names = []
+    for row in rows[2:]:
+        name, sep, counters = row.partition(b":")
+        require(bool(sep) and len(counters.split()) == 16,
+                "invalid interface row")
+        names.append(name.strip())
+    require(names == [b"lo"], "non-loopback interfaces present")
+    with (directory / "ns/net").open("rb") as current:
+        require(network._namespace_key(current.fileno()) == network._namespace_key(target),
+                "network namespace changed during status inspection")
+
+
 def main():
     require(sys.platform == "linux" and os.getuid() != 0,
             "native namespace test requires non-root Linux")
@@ -70,6 +109,7 @@ def main():
                     raw, pid=os.getpid(), host_netns_fd=host, runtime_netns_fd=target)
                 require(negative["error"] == "namespace_process_mismatch",
                         "host process incorrectly accepted")
+                check_process_snapshot(pid, target)
                 for result in (positive, negative):
                     for flag in ("offline_verified", "available", "execution_allowed",
                                  "model_called", "external_transfer_allowed", "certificate"):
@@ -84,6 +124,7 @@ def main():
                     raise
             require(child.returncode == 0, "native namespace child failed")
     print("ATLAS_NATIVE_NETNS_OBSERVED: separate namespace, host mismatch rejected; offline unverified")
+    print("ATLAS_NATIVE_NETNS_RESTRICTED_SNAPSHOT: loopback only, zero capabilities, no-new-privs; offline unverified")
 
 
 if __name__ == "__main__":
