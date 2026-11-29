@@ -156,7 +156,7 @@ Rozkład dyadyczny, funkcje kwadratowe, nierówności Littlewooda–Paleya dla 1
 
 #### HA-24 — Przestrzenie Besowa i Triebel–Lizorkina
 
-**NOWY.** Dawny DT-56.
+**KANDYDAT CZĘŚCIOWY — nieaktywny.** Dawny DT-56. [Źródło robocze](../../drafts/pl/harmonic_analysis/24-przestrzenie-besowa-i-triebel-lizorkina.tex), 405 wierszy, 8 etykiet. Ustalono zakres normowany: B dla 1≤p,q≤∞, F dla 1<p<∞ i 1<q≤∞. Normy mieszane, definicje, przekątna B=F, szybki zanik bloków testu, ciągłe włożenie w S', zupełność i relacja F^{s}_{p,2}=H^{s,p}. Pozostały niezależność rozkładu (dla F potrzebne wektorowe oszacowanie maksymalne), zanurzenia, relacja z Hölderem, szczegółowe przykłady, audyty i stabilizacja.
 
 Niejednorodne przestrzenie Besowa i Triebel–Lizorkina, niezależność rozkładu w ustalonym zakresie, relacje z Sobolewem i Hölderem, podstawowe zanurzenia; bez pełnej teorii granicznej.
 
@@ -171,7 +171,7 @@ Kontrola istniejącej analizy na grupach lokalnie zwartych: Haar (ME), splot, re
 1. HA17 — aktywowany; późniejsze CI książek i aplikacji PASS.
 2. HA19 — aktywowany; CI książek i aplikacji PASS.
 3. HA22 — aktywowany, regresje po aktywacji PASS.
-4. HA23 — aktywowany, regresje po aktywacji oczekują; następnie HA24 (Besow i Triebel–Lizorkin).
+4. HA23 — aktywowany, regresje po aktywacji do potwierdzenia; HA24 — rozpoczęty.
 5. HA01–08 — domknięcie teorii klasycznej, następnie DFT i FFT, w porządku numeracji.
 5. Kontrola istniejących HA09–16, HA18, HA20–21 i HA25; nie powtarzać wykonanej rozbudowy.
 
