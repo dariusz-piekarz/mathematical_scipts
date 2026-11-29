@@ -44,7 +44,7 @@ class ALGGlobalIntegration(unittest.TestCase):
             all_text,
         )
         self.assertEqual(len(labels), len(set(labels)))
-        self.assertEqual(len(labels), 407)
+        self.assertEqual(len(labels), 412)
         self.assertIn("ga:def:prime-spectrum", labels)
         self.assertFalse(set(references) - set(labels))
 

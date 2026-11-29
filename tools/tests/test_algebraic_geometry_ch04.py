@@ -53,6 +53,16 @@ class ALG04Regressions(unittest.TestCase):
                        "chartów", "zwartościowanie", "sekwencyjny"):
             self.assertNotIn(phrase, s, phrase)
 
+    def test_ringed_spaces_have_separate_canonical_definitions(self):
+        src = SRC.read_text(encoding="utf-8")
+        for label in ("ringed-space", "locally-ringed-space",
+                      "ringed-space-morphism", "locally-ringed-space-morphism",
+                      "scheme"):
+            self.assertEqual(src.count(r"\label{ga:def:" + label + "}"), 1)
+        self.assertNotIn("pierścieniowan", src)
+        self.assertIn(r"(f_x^\sharp)^{-1}(\mathfrak m_x)=\mathfrak m_{f(x)}", src)
+        self.assertIn(r"k[t]_{(t)}\to k(t)", src)
+
     def test_plane_curve_arithmetic_genus(self):
         for d in range(1, 15):
             genus = (d-1)*(d-2)//2
