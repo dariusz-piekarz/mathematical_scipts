@@ -22,8 +22,8 @@ def main():
     additions = []
     labels = set()
     for number, name, suffix, digest in (
-        (7, "ha07-discrete-fourier.tex", "dyskretna-transformacja-fouriera", "faec2ccedd6dcb88e3b1578d11c13aafbcef0982"),
-        (8, "ha08-fast-fourier.tex", "algorytmy-szybkiej-transformacji-fouriera", "71c6b5bf094c6849ab215d260a5a920d917050ea"),
+        (7, "ha07-discrete-fourier.tex", "dyskretna-transformacja-fouriera", "6233ccd528e8ab65b0217487cddaf629f0c8f539"),
+        (8, "ha08-fast-fourier.tex", "algorytmy-szybkiej-transformacji-fouriera", "e88eec5f7e161e4981d27dfbfcde524c1be50fa3"),
     ):
         source = Path("audits/harmonic_analysis/candidates") / name
         raw = source.read_bytes()
