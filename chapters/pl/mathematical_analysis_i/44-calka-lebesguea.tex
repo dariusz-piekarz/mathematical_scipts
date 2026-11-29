@@ -124,6 +124,14 @@ Dla mierzalnej funkcji rzeczywistej $f$ oznaczamy $f^+=\max(f,0)$ i $f^-=\max(-f
 Jeżeli tylko jedna z dwóch całek części dodatniej i ujemnej jest nieskończona, można określić całkę rozszerzoną; nie oznacza to całkowalności. Różnicy $+\infty-(+\infty)$ nie definiujemy.
 \end{definicja}
 
+\begin{stwierdzenie}[Przedłużenie przez zero]
+\label{ma1:prop:lebesgue-zero-extension}
+Dla mierzalnego $E\subseteq A$ i mierzalnej $f:E\to[0,+\infty]$ lub całkowalnej $f:E\to\R$ przedłużenie $\widetilde f$ przez zero na $A$ jest mierzalne oraz $\int_A\widetilde f\,\mathrm d\lambda_1=\int_E f\,\mathrm d\lambda_1$.
+\end{stwierdzenie}
+\begin{proof}
+Dla $t\ge0$ zbiór $\{\widetilde f>t\}$ jest równy $\{x\in E:f(x)>t\}$; dla $t<0$ jest jego sumą z $A\setminus E$. Oba zbiory są mierzalne. Dla funkcji nieujemnej każda funkcja prosta pod $\widetilde f$ jest zerowa poza $E$, a każda funkcja prosta pod $f$ przedłuża się przez zero do funkcji prostej pod $\widetilde f$. W obu kierunkach całki prostych mają tę samą wartość; równość supremów daje wynik. Dla funkcji całkowalnej stosujemy przypadek nieujemny do modułu i do obu części ze znakiem.
+\end{proof}
+
 \section{Własności i twierdzenia graniczne}
 
 \begin{twierdzenie}[Twierdzenie Beppo Leviego]
@@ -187,6 +195,103 @@ Ponieważ $\int_A g<\infty$, otrzymujemy $\limsup_m\int_A h_m\le0$. Nieujemnoś�
 \end{proof}
 
 Jeżeli $\lambda_1(A)<\infty$ i $|f_m|\le M$ prawie wszędzie ze wspólną stałą $M<\infty$, można przyjąć $g=M\chi_A$. Jest to twierdzenie o zbieżności ograniczonej. Bez skończoności miary wniosek nie obowiązuje: $f_m=\chi_{[m,m+1]}$ na $\R$ zbiega punktowo do zera, a każda całka wynosi $1$.
+
+\subsection{Całkowanie szeregów funkcji}
+
+\begin{twierdzenie}
+\label{ma1:thm:lebesgue-series-positive}
+Jeżeli $u_k:A\to[0,+\infty]$ są mierzalne, to
+\[
+ \int_A\sum_{k=1}^\infty u_k(x)\,\mathrm d\lambda_1(x)
+ =\sum_{k=1}^\infty\int_A u_k(x)\,\mathrm d\lambda_1(x).
+\]
+Obie strony mogą być nieskończone.
+\end{twierdzenie}
+\begin{proof}
+Sumy częściowe $S_m=\sum_{k=1}^m u_k$ są mierzalne, nieujemne i rosną punktowo do sumy szeregu. Z addytywności całki funkcji nieujemnych, wykazanej w dowodzie twierdzenia \ref{ma1:thm:lebesgue-linearity}, mamy $\int_A S_m=\sum_{k=1}^m\int_A u_k$. Przejście do granicy na podstawie twierdzenia \ref{ma1:thm:lebesgue-monotone} daje tezę.
+\end{proof}
+
+\begin{twierdzenie}
+\label{ma1:thm:lebesgue-series-absolute}
+Niech $u_k:A\to\R$ będą mierzalne i niech
+\[
+ \sum_{k=1}^\infty\int_A |u_k|\,\mathrm d\lambda_1<\infty.
+\]
+Wtedy szereg $\sum_k u_k(x)$ jest bezwzględnie zbieżny prawie wszędzie; jego suma $S$ (przedłużona przez zero na zbiorze wyjątkowym) jest całkowalna i
+\[
+ \int_A S\,\mathrm d\lambda_1=\sum_{k=1}^\infty\int_A u_k\,\mathrm d\lambda_1 .
+\]
+\end{twierdzenie}
+\begin{proof}
+Z twierdzenia \ref{ma1:thm:lebesgue-series-positive} funkcja $H=\sum_k|u_k|$ jest mierzalna i ma skończoną całkę. Zbiór $\{H=+\infty\}$ ma miarę zero, ponieważ dla każdego $M>0$ mamy $M\chi_{\{H=+\infty\}}\le H$. Na dopełnieniu tego zbioru szereg jest bezwzględnie zbieżny w $\R$. Funkcja $S$ jest mierzalna jako punktowa granica sum częściowych wyzerowanych na zbiorze wyjątkowym. Sumy częściowe są zmajoryzowane przez $H$ prawie wszędzie, więc twierdzenie \ref{ma1:thm:lebesgue-dominated}, z zastosowaniem liniowości do sum skończonych, daje tezę. Szereg całek jest bezwzględnie zbieżny na mocy oszacowania $\left|\int_A u_k\right|\le\int_A |u_k|$.
+\end{proof}
+
+\begin{przyklad}[Całka szeregu geometrycznego]
+\label{ma1:ex:lebesgue-geometric-series}
+Na $(0,1)$ mamy $\sum_{k=0}^\infty x^{2k}=1/(1-x^2)$. Całka samej sumy jest nieskończona: z twierdzenia \ref{ma1:thm:lebesgue-series-positive} i zgodności z całką Riemanna (twierdzenie \ref{ma1:thm:lebesgue-riemann}) wynosi $\sum_{k=0}^\infty(2k+1)^{-1}=+\infty$, gdyż $1/(2k+1)\ge1/(2(k+1))$. Natomiast szereg $\sum_{k=0}^\infty x^{2k}/(k+1)$ ma całkowalną sumę: całki jego wyrazów wynoszą $1/((k+1)(2k+1))\le1/(k+1)^2$, a szereg tych majorant jest zbieżny.
+\end{przyklad}
+
+\subsection{Przykłady ograniczeń twierdzeń granicznych}
+
+\begin{przyklad}[Koncentracja masy]
+\label{ma1:ex:lebesgue-concentration}
+Na $(0,1)$ określmy $f_m(x)=m\chi_{(0,1/m)}(x)$. Dla każdego $x>0$ od pewnego miejsca $1/m<x$, więc $f_m(x)\to0$. Jednak $\int_{(0,1)}f_m\,\mathrm d\lambda_1=1$ dla każdego $m$. Lemat Fatou daje nierówność ostrą $0<1$. Nie istnieje wspólna całkowalna majoranta: w przeciwnym razie twierdzenie \ref{ma1:thm:lebesgue-dominated} wymuszałoby zbieżność całek do zera.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=8cm,y=.75cm]
+ \draw[->] (0,0)--(1.1,0) node[right] {$x$};
+ \draw[->] (0,0)--(0,4.7) node[above] {$f_m(x)$};
+ \foreach \m/\col in {1/blue,2/teal,4/orange}{
+  \pgfmathsetmacro{\u}{1/\m}
+  \draw[\col!80!black,very thick] (0,\m)--(\u,\m)--(\u,0);
+  \node[\col!80!black,above right] at (0,\m) {$m=\m$};
+ }
+ \foreach \t/\lab in {.25/{1/4},.5/{1/2},1/1}
+  \draw (\t,.08)--(\t,-.08) node[below] {$\lab$};
+\end{tikzpicture}
+\caption{Koncentracja na coraz krótszym przedziale: wysokość $m$ i szerokość $1/m$ dają stałe pole $1$. Pionowe odcinki oznaczają skoki, nie dodatkowe wartości funkcji.}
+\label{ma1:fig:lebesgue-concentration}
+\end{figure}
+
+\begin{wniosek}[Całkowanie na zmiennych zbiorach]
+\label{ma1:cor:lebesgue-moving-sets}
+Niech $E_m,E\subseteq A$ będą mierzalne, $\chi_{E_m}\to\chi_E$ prawie wszędzie i niech $f$ będzie całkowalna na $A$. Wówczas $\int_{E_m}f\,\mathrm d\lambda_1\to\int_E f\,\mathrm d\lambda_1$.
+\end{wniosek}
+\begin{proof}
+Funkcje $f\chi_{E_m}$ dążą prawie wszędzie do $f\chi_E$ i są zmajoryzowane przez $|f|$. Zastosowanie twierdzenia \ref{ma1:thm:lebesgue-dominated} daje wynik, na mocy stwierdzenia \ref{ma1:prop:lebesgue-zero-extension}.
+\end{proof}
+
+\section{Obliczanie całki za pomocą poziomic}
+
+\begin{twierdzenie}[Wzór warstwowy]
+\label{ma1:thm:lebesgue-layer-cake}
+Jeżeli $f:A\to[0,+\infty]$ jest mierzalna, to funkcja $D_f(t)=\lambda_1(\{x\in A:f(x)>t\})$ jest mierzalna na $(0,\infty)$ i
+\[
+ \int_A f(x)\,\mathrm d\lambda_1(x)
+ =\int_{(0,\infty)}D_f(t)\,\mathrm d\lambda_1(t).
+\]
+\end{twierdzenie}
+\begin{proof}
+Funkcja $D_f$ jest nierosnąca, zatem mierzalna (jej przeciwobrazy półprostych są przedziałami, ewentualnie zbiorem pustym). Dla funkcji prostej $s=\sum_j c_j\chi_{A_j}$, przy rozłącznych zbiorach $A_j$ i $c_j>0$, mamy dla $t>0$
+\[
+ D_s(t)=\sum_j\lambda_1(A_j)\chi_{(0,c_j)}(t).
+\]
+Każdy składnik ma całkę $c_j\lambda_1(A_j)$, również wtedy, gdy $\lambda_1(A_j)=+\infty$ (na przedziale dodatniej długości przyjmuje wartość nieskończoną). Stosujemy addytywność dla funkcji nieujemnych i definicję całki prostej. Dla dowolnej $f$ wybieramy $s_m\uparrow f$ z lematu \ref{ma1:lem:lebesgue-simple-approx}. Dla każdego $t>0$ zbiory $\{s_m>t\}$ rosną do $\{f>t\}$: jeżeli $f(x)>t$, od pewnego miejsca $s_m(x)>t$, a implikacja odwrotna wynika z $s_m\le f$. Z ciągłości miary od dołu $D_{s_m}(t)\uparrow D_f(t)$. Stosujemy twierdzenie \ref{ma1:thm:lebesgue-monotone} osobno do $(s_m)$ na $A$ i $(D_{s_m})$ na $(0,\infty)$, otrzymując równość.
+\end{proof}
+
+\begin{przyklad}[Obliczanie całki funkcji nieograniczonej]
+\label{ma1:ex:lebesgue-layer-power}
+Dla $f(x)=x^{-1/2}$ na $(0,1)$ mamy $D_f(t)=1$ przy $0<t\le1$ oraz $D_f(t)=t^{-2}$ przy $t>1$, gdyż wtedy $f(x)>t$ jest równoważne $0<x<t^{-2}$. Zatem
+\[
+ \int_{(0,1)}x^{-1/2}\,\mathrm d\lambda_1(x)
+ =\int_{(0,1)}1\,\mathrm d\lambda_1(t)
+  +\int_{(1,\infty)}t^{-2}\,\mathrm d\lambda_1(t)
+ =1+1=2.
+\]
+Drugą całkę obliczamy na podstawie twierdzenia \ref{ma1:thm:lebesgue-improper}. Zgodność z bezpośrednim rachunkiem całki niewłaściwej pokazuje, że rozkład na poziomice jest metodą obliczania tej samej całki, nie nową definicją.
+\end{przyklad}
 
 \section{Porównanie z całką Riemanna i całką niewłaściwą}
 
