@@ -96,6 +96,51 @@ class NonclassicalLogicTests(unittest.TestCase):
         ):
             self.assertIn(label, LABEL.findall(quantum))
 
+    def test_hexagonal_ortholattice_is_not_orthomodular(self):
+        elements = ("0", "a", "b", "bp", "ap", "1")
+        chains = (("0", "a", "b", "1"), ("0", "bp", "ap", "1"))
+        comp = dict(zip(elements, ("1", "ap", "bp", "b", "a", "0")))
+
+        def le(x, y):
+            return any(x in chain and y in chain
+                       and chain.index(x) <= chain.index(y) for chain in chains)
+
+        def meet(x, y):
+            return next(z for z in elements
+                        if le(z, x) and le(z, y)
+                        and all(le(w, z) for w in elements if le(w, x) and le(w, y)))
+
+        def join(x, y):
+            return next(z for z in elements
+                        if le(x, z) and le(y, z)
+                        and all(le(z, w) for w in elements if le(x, w) and le(y, w)))
+
+        for x in elements:
+            self.assertEqual(comp[comp[x]], x)
+            self.assertEqual(meet(x, comp[x]), "0")
+            self.assertEqual(join(x, comp[x]), "1")
+            for y in elements:
+                self.assertEqual(le(x, y), le(comp[y], comp[x]))
+                self.assertEqual(comp[join(x, y)], meet(comp[x], comp[y]))
+        self.assertTrue(le("a", "b"))
+        self.assertEqual(join("a", meet("b", comp["a"])), "a")
+        self.assertNotEqual(join("a", meet("b", comp["a"])), "b")
+
+    def test_proof_net_switchings(self):
+        # Vertices: two binary connectives and four literal occurrences.
+        fixed = ((5, 3), (5, 4), (1, 3), (2, 4))
+        for edge in ((0, 1), (0, 2)):
+            edges = fixed + (edge,)
+            visited = {0}
+            while True:
+                enlarged = visited | {v for u, v in edges if u in visited}
+                enlarged |= {u for u, v in edges if v in visited}
+                if enlarged == visited:
+                    break
+                visited = enlarged
+            self.assertEqual(visited, set(range(6)))
+            self.assertEqual(len(edges), len(visited) - 1)
+
     def test_peres_mermin_square(self):
         identity = ((1, 0), (0, 1))
         x = ((0, 1), (1, 0))
