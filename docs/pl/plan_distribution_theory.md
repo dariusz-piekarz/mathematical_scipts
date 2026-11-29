@@ -162,13 +162,13 @@ Jednostronna i dwustronna transformacja Laplace'a, obszar zbieżności, holomorf
 
 #### DT-25 — Odwracanie transformacji Laplace'a i całka Bromwicha
 
-**AKTYWNY — audyt szczegółowy i kontrolny, samodzielna kompilacja oraz kontrola PDF zakończone; walidacja integracyjna oczekuje.** [Źródło](../../chapters/pl/distribution_theory/25-odwracanie-transformacji-laplacea.tex).
+**AKTYWNY — audyt szczegółowy i kontrolny, samodzielna kompilacja, kontrola PDF oraz walidacja integracyjna zakończone.** [Źródło](../../chapters/pl/distribution_theory/25-odwracanie-transformacji-laplacea.tex). [Test integracyjny PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46303590890).
 
 Wzór odwrotny, całka Bromwicha z hipotezami, odwracanie Fouriera, przesuwanie konturu i przykłady.
 
 #### DT-26 — Transformacja Laplace'a dystrybucji
 
-**NOWY.** Dawny DT-37.
+**AKTYWNY — audyt szczegółowy i kontrolny, samodzielna kompilacja oraz kontrola PDF zakończone; walidacja integracyjna oczekuje.** [Źródło](../../chapters/pl/distribution_theory/26-transformacja-laplacea-dystrybucji.tex).
 
 Transformata Laplace'a dystrybucji o odpowiednim nośniku i wzroście, tłumienie wykładnicze, pochodne, splot, jednoznaczność i przykłady.
 

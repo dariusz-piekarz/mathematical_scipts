@@ -106,6 +106,30 @@ class DistributionHarmonicSplitTest(unittest.TestCase):
                         self.assertIn(status, ("resolved", "external_resolved", "included_resolved"))
                         self.assertEqual(owner, doc)
                         self.assertIsNotNone(entity)
+                if "DT-26" in domains:
+                    targets = (
+                        ("DT-10", "prop:schwartz-embeddings22", 2),
+                        ("DT-06", "thm:compact-support-E25", 1),
+                        ("DT-16", "thm:dt-pws-forward", 1),
+                        ("DT-10", "thm:tempered-estimate22", 1),
+                        ("DT-10", "def:fourier-tempered22", 1),
+                        ("DT-10", "thm:fourier-auto-tempered22", 1),
+                        ("DT-07", "thm:dt-convolution-proper", 1),
+                        ("DT-24", "def:dt-laplace-two", 1),
+                        ("DT-10", "prop:dt-tempered-fourier-l1", 1),
+                        ("DT-21", "def:dt-fundamental-solution", 1),
+                    )
+                    for doc, label, count in targets:
+                        refs = con.execute(
+                            "SELECT status,target_document,target_entity FROM references_tex "
+                            "WHERE source_document='DT-26' AND command='atlasref' "
+                            "AND target_label=?",
+                            (doc + "::" + label,)).fetchall()
+                        self.assertEqual(len(refs), count, (doc, label, refs))
+                        for status, owner, entity in refs:
+                            self.assertIn(status, ("resolved", "external_resolved", "included_resolved"))
+                            self.assertEqual(owner, doc)
+                            self.assertIsNotNone(entity)
                 for edge in report["cross_book_ordinary_references"]:
                     for label in edge["labels"]:
                         refs = con.execute(
