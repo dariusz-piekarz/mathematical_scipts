@@ -1,0 +1,29 @@
+name: RTPC TM-30 candidate regressions
+on:
+  push:
+    branches:
+      - rtpc-tm30-cutover-validation
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regressions:
+    if: github.ref == 'refs/heads/rtpc-tm30-cutover-validation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Measure theory structure and complete index
+        run: |
+          python3 tools/tests/test_measure_theory_book_integrity.py
+          python3 tools/tests/test_measure_theory_global.py
+      - name: Canonical migrated mathematical regressions
+        run: |
+          python3 tools/tests/test_measure_theory_ch30.py
+          python3 tools/tests/test_measure_theory_it_migrated_ch32_daniell_stone.py
+          python3 tools/tests/test_rtpc_integral_notation.py
+      - name: Historical identity and aliases
+        run: PYTHONPATH=application/tests python3 -m unittest -v test_latex_parser.ParserTests.test_measure_theory_cutover_stable_document_identity
