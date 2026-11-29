@@ -2156,3 +2156,9 @@ Odczytany `atlas_validation_status.json`: `candidate_sha=02190e107a6305bc7b73334
 - Fast [#46298560336](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46298560336) PASS na 939914469734b5a76a1e33879c3cab997ec7e316: 5/5 metod ProcessVersionTests na obu systemach, Linux 340 testów/7 skip, Windows 225/19 skip (natywna obserwacja tylko Linux). Pełne app #46298560350 cancelled, nie zaliczono.
 - Pełne CI [#46298863895](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46298863895) PASS na 998cc69fce0a8c9778c4fbdffcf6c5228cb10b60: 1280 testów (11 sklasyfikowanych pominięć), 0 unreviewed, 671 rozdziałów, 24 dziedziny, 1077/1077 poprawnych odsyłaczy, JS errors=[]. Porównanie SHA nie wykazało zmian modułów runtime ani ich testów. Wszystkie pięć metod obserwacji procesu PASS także w pełnym CI.
 - Zlecono przypięte 2+1 na 998cc69, licznik 0/3 do potwierdzenia, review pending, certificate=false. Bez zmian kodu produkcyjnego, main, workflow ani harmonogramu. Kolejny etap po stabilizacji: obserwacja właściciela połączenia TCP. Nie uruchomiono Ollama/modelu.
+
+
+### 2026-11-29 — L1.5.8b, faza A: obserwacja deskryptora TCP
+
+- #46299967567 completed/success, 18/18, 3/3 po 1280 testów (11 sklasyfikowanych pominięć), 0 problemów na 998cc69fce0a8c9778c4fbdffcf6c5228cb10b60. Review pending, certificate=false.
+- Dodano lean_local_tcp_peer.py i test_lean_local_tcp_peer.py: Linux, oba kierunki TCP i inode klienta, obserwacja deskryptora PID, ponowna kontrola, limity 1 MiB/4096 fd i wspólny dla obserwacji termin. Trzy metody, rzeczywiste TCP i negatywny PID. Nie dowodzi wyłączności, autorstwa ani izolacji, peer_process_bound=false. Istniejący fast CI rozszerzony. Stan testing, 0/3 do potwierdzenia, bez main i harmonogramu, bez Ollama/modelu.

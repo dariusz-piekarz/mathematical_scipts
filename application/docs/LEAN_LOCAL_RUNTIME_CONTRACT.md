@@ -93,3 +93,10 @@ Faza B: fast #46298287179 PASS na 20e4749 (Linux 338 testów/7 skip, Windows 223
 
 
 Odbiór fazy B: fast #46298560336 PASS, pięć metod ProcessVersionTests na obu systemach (Windows blokuje ścieżkę natywną); pełne app #46298863895 PASS na 998cc69fce0a8c9778c4fbdffcf6c5228cb10b60, 1280 testów (11 sklasyfikowanych pominięć), 0 unreviewed, niezmienione moduły runtime i testy. Zlecono 2+1 na tym SHA, review pending; peer_process_bound=false, bez uruchomienia Ollama/modelu.
+
+
+## Obserwacja deskryptora TCP procesu — faza A
+
+[CI #46299967567](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46299967567) na 998cc69fce0a8c9778c4fbdffcf6c5228cb10b60: 18/18, 3/3 po 1280 testów (11 sklasyfikowanych pominięć), 0 problemów, review pending.
+
+lean_local_tcp_peer: samodzielna obserwacja Linux procfs, bez HTTP. Zaufany wywołujący przekazuje PID i świeże gniazdo TCP, pozostaje właścicielem gniazda. Utrzymywany pidfd, sprawdzenie obu odwrotnych krotek IPv4 w /proc/PID/net/tcp w stanie ESTABLISHED wraz z inode gniazda klienta, obserwacja socket:[inode] w /proc/PID/fd i powtórzenie kontroli. Limit tabeli 1 MiB, 4096 wpisów fd, kooperatywny termin profilu. Nie dowodzi wyłączności deskryptora (może być współdzielony), ciągłej własności, autorstwa odpowiedzi, izolacji ani niezmienności po zwrocie; peer_process_bound=false, wszystkie uprawnienia false. Windows blocked. Trzy metody testów: rzeczywisty TCP i negatywny żywy PID, walidacja i ograniczenia parsera. Istniejący fast CI rozszerzony. Wyniki oczekują CI; potem sceptyczny audyt i 2+1, integracja obserwacji z nadzorcą dopiero po stabilizacji. Bez uruchomienia Ollama/modelu, main i harmonogramu.
