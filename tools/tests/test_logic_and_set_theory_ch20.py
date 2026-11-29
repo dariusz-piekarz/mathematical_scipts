@@ -98,7 +98,9 @@ class TestChapter20(unittest.TestCase):
         target = FIXTURE / '19-pierwsze-twierdzenie-godla-o-niezupelnosci.tex'
         definition = target.read_text(encoding='utf-8').split(
             r'\label{def:mmt-sigma1-soundness}', 1)[1].split(r'\end{definicja}', 1)[0]
-        self.assertIn(r'klasy $\Sigma_1        self.assertIn('jego odwrócenie nie wynika z samego warunku wyprowadzalności', SOURCE)
+        self.assertIn(r'klasy $\Sigma_1$', definition)
+        self.assertIn(r'\mathfrak N', definition)
+        self.assertIn('jego odwrócenie nie wynika z samego warunku wyprowadzalności', SOURCE)
         self.assertIn('\\mathfrak N\\models\\operatorname{Prf}_T(\\overline p,\\overline g)', SOURCE)
 
     def test_next_chapter_has_hbl_derivability_proofs(self):
