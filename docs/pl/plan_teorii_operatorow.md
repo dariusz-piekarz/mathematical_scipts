@@ -199,3 +199,6 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 - OP14: Późniejszy CI Atlasu 46281476982 PASS dla niezmienionego źródła OP14 i obecnej regresji parsera (migawka 4095dbb41f53d623457ecbed63f55f99e716cdb7).
 
 - OP15, stabilizacja 02: aktywne źródło `chapters/pl/operator_theory/15-twierdzenie-spektralne-dla-operatorow-nieograniczonych.tex`, master, katalog i regresja parsera; dodatkowe uściślenia dowodów. CI/PDF niezweryfikowane, 0 czystych stabilizacji. Raport `audits/operator_theory/OP15-audyt-stabilizacyjny-02-2026-11-29.md`. Część II aktywna roboczo w całości; następna OP16.
+
+- OP15: CI książki 46282753431 FAIL z powodu nagłówka; skrócono opcjonalny tytuł, pełny tytuł zachowano. Raport `audits/operator_theory/OP15-korekta-naglowka-2026-11-29.md`. Ponowny CI/PDF niepotwierdzony.
+- OP16: kandydat `sources/pl/operator_theory_candidate/16-kontrakcje-operatory-defektu-i-przesuniecia.tex`; kontrakcje, defekty i przeplatanie, operator Julii, przesunięcia i tożsamość teleskopowa. Raport `audits/operator_theory/OP16-audyt-wstepny-2026-11-29.md`. Nieaktywny, bez kompilacji i CI.
