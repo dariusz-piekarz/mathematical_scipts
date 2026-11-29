@@ -100,6 +100,16 @@ def validate_manifest(raw_profile: bytes | None, raw_manifest: bytes | None, *,
         return reject("single_model_layer_required")
     if len({x["sha256"] for x in descriptors}) != len(descriptors):
         return reject("duplicate_blob_digest")
+    # The pilot has no precedence rules for conflicting metadata. Multiple
+    # distinct license texts are allowed, but other metadata is singleton.
+    singleton_kinds = METADATA_TYPES - {"application/vnd.ollama.image.license"}
+    seen = set()
+    for item in descriptors:
+        kind = item["media_type"]
+        if kind in singleton_kinds:
+            if kind in seen:
+                return reject("duplicate_metadata_type")
+            seen.add(kind)
     if sum(x["size_bytes"] for x in descriptors) > artifact.MAX_ARTIFACT_BYTES:
         return reject("manifest_total_size_exceeded")
     profile = result["profile"]

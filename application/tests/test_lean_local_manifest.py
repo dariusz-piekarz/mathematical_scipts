@@ -108,3 +108,41 @@ class LocalManifestTests(unittest.TestCase):
         f = fixture()
         f["layers"][1]["size"] = manifest.MAX_METADATA_BYTES + 1
         self.assertEqual(run(f)["error"], "unsupported_layer_descriptor")
+
+    def test_singleton_metadata_and_distinct_license_layers(self):
+        for kind in manifest.METADATA_TYPES - {"application/vnd.ollama.image.license"}:
+            f = fixture()
+            f["layers"].extend([descriptor(kind, b"one"), descriptor(kind, b"two")])
+            r = run(f)
+            self.assertEqual(r["error"], "duplicate_metadata_type")
+            self.assertFalse(r["manifest_validated"])
+            self.assertIsNone(r["descriptors"])
+            self.assert_no_authority(r)
+        f = fixture()
+        f["layers"].append(descriptor("application/vnd.ollama.image.license", b"second license"))
+        self.assertEqual(run(f)["status"], "manifest_validated")
+
+    def test_layer_limit_and_missing_model(self):
+        f = fixture()
+        f["layers"].extend(descriptor("application/vnd.ollama.image.license",
+                                      str(i).encode()) for i in range(manifest.MAX_LAYERS - 2))
+        self.assertEqual(len(f["layers"]), manifest.MAX_LAYERS)
+        self.assertEqual(run(f)["status"], "manifest_validated")
+        f["layers"].append(descriptor("application/vnd.ollama.image.license", b"extra"))
+        self.assertEqual(run(f)["error"], "invalid_layer_count")
+        f = fixture()
+        f["layers"].pop(0)
+        self.assertEqual(run(f)["error"], "single_model_layer_required")
+
+    def test_exact_byte_limit_and_deep_json(self):
+        raw = json.dumps(fixture()).encode()
+        raw += b" " * (manifest.MAX_MANIFEST_BYTES - len(raw))
+        r = manifest.validate_manifest(profile(b"weights"), raw,
+                                        expected_manifest_sha256=hashlib.sha256(raw).hexdigest())
+        self.assertEqual(r["status"], "manifest_validated")
+        raw = b"[" * 5000 + b"]" * 5000
+        r = manifest.validate_manifest(profile(b"weights"), raw,
+                                        expected_manifest_sha256=hashlib.sha256(raw).hexdigest())
+        self.assertEqual(r["error"], "invalid_manifest_json")
+        self.assert_no_authority(r)
+
