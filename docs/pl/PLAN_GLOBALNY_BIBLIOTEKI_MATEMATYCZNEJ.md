@@ -70,12 +70,19 @@ P0 w wątku AM ma ścisłą kolejność AM II → AM I → RTPC. FSG i inne rozp
 - **Audyt:** Raporty historyczne; pełna macierz audytów aktualnych 20 rozdziałów do odtworzenia. [Dokument](../../application/docs/AUDYT_CIAGLOSCI_DG_I_ODSYLACZY_2026-11-20.md).
 - [Aktywny katalog rozdziałów](../../books/pl/differential_geometry_and_topology.tex).
 
-### DT — Teoria dystrybucji i analiza harmoniczna (30)
+### DT — Teoria dystrybucji (21 aktywnych, 26 docelowo)
 
-- **Rdzeń:** Funkcje testowe, dystrybucje, Fourier, Laplace, analiza harmoniczna, całki osobliwe.
-- **Plan / granice:** Wykonać istniejący plan 1–57 bez pustych modułów: szeregi Fouriera, DFT/FFT, transformaty Laplace'a i inne, mnożniki, Hilbert/Riesz, Calderón–Zygmund, Hardy/BMO, Littlewood–Paley, analiza na grupach. Z RRC06–08 przejąć tylko brakującą teorię ogólną; RRC zachowa zastosowania do PDE. Uzgodnić AF i ME, nie dublować topologii ogólnej.
-- **Audyt:** 30 aktywnych; plan migracji nie jest audytem. Status per rozdział wymaga odtworzenia. [Dokument](../../catalog/distribution_theory_structure_plan.json).
-- [Aktywny katalog rozdziałów](../../books/pl/distribution_theory.tex).
+- **Rdzeń:** Funkcje testowe, dystrybucje, transformacja Fouriera, przestrzenie lokalnie wypukłe i iloczyny tensorowe, rozwiązania fundamentalne.
+- **Plan / granice:** DT22–23: dystrybucje na rozmaitościach i podstawy analizy mikrolokalnej; DT24–26: transformacja Laplace'a. Analiza harmoniczna stanowi odrębny skrypt HA. Z RRC/PDE przejmować tylko brakującą teorię ogólną, bez powielania zastosowań; uzgodnić AF i ME.
+- **Audyt:** Podział aktywny; pełne CI książek AF/DT/HA PASS (46279890204), 38/38 plików regresji; PDF 150 stron. Nie oznacza to pełnego audytu matematycznego wszystkich rozdziałów. [Manifest podziału](../../catalog/distribution_harmonic_split_plan.json), [kontrola PDF](../../audits/distribution_harmonic_split_pdf_control_2026-11-29.md).
+- [Aktywny skrypt](../../books/pl/distribution_theory.tex).
+
+### HA — Analiza harmoniczna (15 aktywnych, 25 docelowo)
+
+- **Rdzeń:** Szeregi Fouriera, operatory maksymalne, interpolacja rzeczywista, całki osobliwe, transformaty Hilberta i Riesza, mnożniki Fouriera, potencjały i przestrzenie funkcyjne, analiza harmoniczna na grupach.
+- **Plan / granice:** Uzupełnić HA02, HA05–08 (szeregi, DFT/FFT), HA17 (potencjały Riesza i HLS), HA19 (Lorentz), HA22–24 (wagi Muckenhoupta, Littlewood–Paley, Besow i Triebel–Lizorkin). Nie powielać teorii dystrybucji i podstaw transformacji Fouriera z DT.
+- **Audyt:** Fizycznie przeniesiono 15 rozdziałów bez zmiany ich treści; zachowano historyczne etykiety i aliasy. Kompilacja HA PASS, PDF 160 stron. Audyty dawnego DT46–48 i DT52–53 dotyczą obecnie HA14–16 i HA20–21. Kontrola PDF wyrywkowa; nie oznacza to audytu wszystkich rozdziałów.
+- [Aktywny skrypt](../../books/pl/harmonic_analysis.tex).
 
 ### AF — Analiza funkcjonalna (26)
 
@@ -199,7 +206,7 @@ P0 w wątku AM ma ścisłą kolejność AM II → AM I → RTPC. FSG i inne rozp
 | M02 | AM I 36–43, archiwalne IT | RTPC | KH, McShane, Denjoy, Perron, Stieltjes, całki cechowane; BV/AC klasyczne zostają w AM I, przenieść odsyłacze AM2-29 |
 | M03 | AF 15A–15B, AM II 10/25, ME30 | RTPC | teoria całek wektorowych i uogólnionych; elementarny lemat przyrostu w AM II, RNP/miary wektorowe w ME; inwentaryzacja materiałów AM2 w docs/pl/am2_materials |
 | M04 | AF14–15, część AF16 | FSG | istniejący [kandydat](../../catalog/function_space_geometry_migration.json); zachować etykiety i zależności AM II, nie rejestrować bez kompilacji |
-| M05 | AF/AM II/RRC | DT | [plan struktury](../../catalog/distribution_theory_structure_plan.json), [migracja](../../catalog/distribution_theory_migration.json); Fourier, Laplace i całki osobliwe, RRC zachowuje zastosowania |
+| M05 | AF/AM II/RRC | DT/HA | [manifest podziału](../../catalog/distribution_harmonic_split_plan.json), [migracja](../../catalog/distribution_theory_migration.json); Fourier i Laplace w DT, całki osobliwe w HA, RRC zachowuje zastosowania |
 | M06 | LTM i dawna MOD | MOD/MM/NL/LTM | [mapa](../../catalog/logic_model_migration.json); archiwum, deduplikacja, etykiety historyczne; teoria mnogości zaawansowana pozostaje LTM |
 | M07 | DG03–09, AT01–03/30 | LA/AA/CAT/TO/AT | wskazać kanoniczny dowód, nie usuwać pomostów zastosowań; najpierw audyt semantyczny |
 | M08 | AT23–28, ALG04/09/10, CAT29–30/39+ | CAT/ALG/GAZ/AT | formalizm snopowy w CAT; geometria algebraiczna w ALG, zespolona w GAZ, topologiczne zastosowania w AT |
@@ -441,7 +448,7 @@ Użytkownik zatwierdził geometrię symplektyczną i kontaktową, grupy Liego i 
 6. Grupy rzeczywiste reduktywne, rozkłady Cartana i Iwasawy, reprezentacje indukowane, podstawy analizy harmonicznej na grupach; dalsza teoria (Harish-Chandra, Plancherel) etapowo po AF/DT.
 7. Powiązania z grupami algebraicznymi (ALG), geometrią jednorodną (GK/DG), symplektyczną (GSK), orbifoldami (ORB) i teorią liczb. Korespondencja McKaya i niezmienniki jako połączenia, nie automatyczna migracja całych rozdziałów.
 
-**Migracja M22:** AA56–72 jako główne istniejące źródło teorii Liego, AA41–42/51–55 jako materiał do porównania; TO24, DG02, ME23, DT57, LA29–32 jako źródła zależności i zastosowań. Nie wycofywać AA56–72 przed sprawdzeniem kompletności nowego celu. Miara Haara pozostaje w ME; ogólna analiza harmoniczna na grupach w DT, analiza reprezentacji w GLR.
+**Migracja M22:** AA56–72 jako główne istniejące źródło teorii Liego, AA41–42/51–55 jako materiał do porównania; TO24, DG02, ME23, HA25 (dawny DT57), LA29–32 jako źródła zależności i zastosowań. Nie wycofywać AA56–72 przed sprawdzeniem kompletności nowego celu. Miara Haara pozostaje w ME; ogólna analiza harmoniczna na grupach w HA, analiza reprezentacji w GLR.
 
 **Zależności:** AA, LA, TO, AM II, DG (podstawy rozmaitości); w dalszych częściach ME, AF, DT. Podstawowa geometria rozmaitości nie może zależeć od zaawansowanego GLR.
 

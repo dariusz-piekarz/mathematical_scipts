@@ -50,6 +50,12 @@ class DistributionHarmonicSplitTest(unittest.TestCase):
             db = Path(tmp) / "index.db"
             build_database(root, db, alias_path, recursive=True)
             with closing(sqlite3.connect(db)) as con:
+                domains = dict(con.execute("SELECT id,domain FROM documents"))
+                for row in rows:
+                    identifier = row["new_document"]
+                    expected = ("teoria dystrybucji" if identifier.startswith("DT-")
+                                else "analiza harmoniczna")
+                    self.assertEqual(domains[identifier], expected, identifier)
                 actual = con.execute(
                     "SELECT target_label,status,target_document,target_entity "
                     "FROM references_tex WHERE source_document='ME-99' "

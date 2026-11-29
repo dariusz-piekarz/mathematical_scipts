@@ -68,6 +68,8 @@ PREFIX_DOMAINS = {
     "DG": "geometria i topologia różniczkowa",
     "FA": "analiza funkcjonalna",
     "OP": "teoria operatorów",
+    "DT": "teoria dystrybucji",
+    "HA": "analiza harmoniczna",
     "PDE": "równania różniczkowe cząstkowe",
     "LA": "algebra liniowa",
     "LST": "logika i teoria mnogości",
