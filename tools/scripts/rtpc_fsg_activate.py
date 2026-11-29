@@ -60,6 +60,14 @@ def activate(root):
     af.write_text(body, encoding="utf-8")
     (root / old).unlink()
 
+    # The inventory proved that no surviving RTPC chapter references
+    # the retired AF16 section numerically. Remove the unused import.
+    rtpc = root / "books/pl/extended_differentiation_integration.tex"
+    body = rtpc.read_text(encoding="utf-8")
+    body = replace_once(body, r"\rtpcimport{sec:wariacyjny16}" + "\n", "")
+    rtpc.write_text(body, encoding="utf-8")
+
+
     for row in report["incoming"]:
         path = root / row["path"]
         text = path.read_text(encoding="utf-8")
