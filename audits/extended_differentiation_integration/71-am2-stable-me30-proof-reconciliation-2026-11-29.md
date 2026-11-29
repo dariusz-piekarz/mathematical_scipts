@@ -1,0 +1,7 @@
+# RTPC — AM2 ustabilizowane, pierwszy etap uzgodnienia ME-30
+
+Run 46296720868: wszystkie pięć jobów PASS, w tym pełna próbna migracja AM1/AM2 i diagnostyka AM2 po poprawkach PGFPlots. Run 46297053679 dla AF w toku podczas kontroli. Blob ME-30 w rewizji integracji bd24e604593b9f3f25c1f1e2541e28893655d20e identyczny z manifestem.
+
+Porównano założenia definicji Birkhoffa: w obu źródłach zupełna miara skończona, przestrzeń Banacha, wszystkie rozdrobnienia, sieć sum skończonych. Dla Bochnera na dowolnej mierze nie wystarcza podstawowe kryterium skończonej miary; właściwe cele to rtpc:thm:bochner-arbitrary-measure oraz rtpc:cor:bochner-arbitrary-variation. RNP: TM ma samodzielny dowód równoważności Lipschitz/RNP oraz konstrukcje miar, RTPC rozszerza o krzywe AC; nie usuwać dowodu geometrycznego z TM bez odrębnego uzgodnienia.
+
+Pierwsza partia: siedem dowodów o zgodnych zakresach zastępowanych jawnie wskazanymi pełnymi dowodami RTPC, wraz z argumentem zastosowania. Definicje, twierdzenia, historyczne etykiety, równania i przykłady pozostają w TM. Zabezpieczenie blobu źródła, unikalność celów, brak etykiet w wycinanych dowodach, porównanie pełnych multizbiorów etykiet. Pozostałe 16 par z mapy wymagają dalszego rozliczenia (w tym szczególne przykłady wariacji i RNP, równanie w dowodzie lematu o rozdrobnieniach). Etap wykonywany po AF w izolowanym checkout, z osobną kompilacją TM. Nie zmieniono aktywnych źródeł. Wynik nowego CI niepotwierdzony.

@@ -13,6 +13,8 @@ on:
       - 'tools/scripts/rtpc_am1_cutover.py'
       - 'tools/scripts/rtpc_am2_cutover.py'
       - 'tools/scripts/rtpc_af_cutover.py'
+      - 'tools/scripts/rtpc_me30_reduce.py'
+      - 'catalog/rtpc_me30_proof_reconciliation.json'
       - 'catalog/extended_differentiation_integration_structure.json'
       - 'application/backend/latex_parser.py'
       - 'application/config/preambles/RTPC.tex'
@@ -199,6 +201,35 @@ jobs:
             am1-cutover/books/pl/functional_analysis.pdf
             am1-cutover/books/pl/functional_analysis.log
             am1-cutover/books/pl/extended_differentiation_integration.log
+          if-no-files-found: warn
+      - name: First ME-30 proof reconciliation
+        run: |
+          python tools/scripts/rtpc_me30_reduce.py --source-root am1-cutover --output me30-reconciliation.json
+          git -C am1-cutover add -N .
+          git -C am1-cutover diff --binary > am1-am2-af-me30-cutover.patch
+      - name: Compile reduced measure theory
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: measure_theory.tex
+          working_directory: am1-cutover/books/pl
+          args: -g -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Verify measure theory diagnostics
+        run: |
+          cd am1-cutover/books/pl
+          test -s measure_theory.pdf
+          test -s measure_theory.log
+          if grep -E 'Undefined control sequence|There were undefined references|There were multiply-defined labels|LaTeX Warning: (Reference|Citation).*undefined|Overfull \\hbox|Missing character|destination with the same identifier' measure_theory.log; then
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtpc-me30-proof-reconciliation
+          path: |
+            am1-am2-af-me30-cutover.patch
+            me30-reconciliation.json
+            am1-cutover/books/pl/measure_theory.pdf
+            am1-cutover/books/pl/measure_theory.log
           if-no-files-found: warn
   latex:
     runs-on: ubuntu-latest
