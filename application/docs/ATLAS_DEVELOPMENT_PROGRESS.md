@@ -2149,3 +2149,10 @@ Odczytany `atlas_validation_status.json`: `candidate_sha=02190e107a6305bc7b73334
 
 - Fast #46298287179 PASS na 20e4749f7fb7331c5a37bd03a63b855af871b876: Linux 338 testów/7 skip, Windows 223/19 skip; trzy metody ProcessVersionTests oraz test terminu identity PASS. Pełne app #46298287110 pending przy odczycie.
 - Sceptyczna kontrola: porównanie SHA i rozmiaru rozszerzone o snapshot tożsamości i metadanych pliku, dwie regresje z realnym TCP i symulowaną zmianą snapshotu lub błędem drugiej obserwacji. Pięć metod ProcessVersionTests. Nie dowodzi ciągłości exec ani powiązania gniazda z PID. Nowy stan testing, 0/3 do potwierdzenia, review pending, certificate=false. Bez Ollama/modelu, zmian main i harmonogramu.
+
+
+### 2026-11-29 — L1.5.8b, faza B: odbiór obserwacji procesu i przypięta stabilizacja
+
+- Fast [#46298560336](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46298560336) PASS na 939914469734b5a76a1e33879c3cab997ec7e316: 5/5 metod ProcessVersionTests na obu systemach, Linux 340 testów/7 skip, Windows 225/19 skip (natywna obserwacja tylko Linux). Pełne app #46298560350 cancelled, nie zaliczono.
+- Pełne CI [#46298863895](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46298863895) PASS na 998cc69fce0a8c9778c4fbdffcf6c5228cb10b60: 1280 testów (11 sklasyfikowanych pominięć), 0 unreviewed, 671 rozdziałów, 24 dziedziny, 1077/1077 poprawnych odsyłaczy, JS errors=[]. Porównanie SHA nie wykazało zmian modułów runtime ani ich testów. Wszystkie pięć metod obserwacji procesu PASS także w pełnym CI.
+- Zlecono przypięte 2+1 na 998cc69, licznik 0/3 do potwierdzenia, review pending, certificate=false. Bez zmian kodu produkcyjnego, main, workflow ani harmonogramu. Kolejny etap po stabilizacji: obserwacja właściciela połączenia TCP. Nie uruchomiono Ollama/modelu.

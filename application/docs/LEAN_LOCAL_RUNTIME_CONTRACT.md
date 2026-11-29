@@ -90,3 +90,6 @@ lean_local_process_version utrzymuje jeden pidfd przed, w czasie i po odczycie, 
 
 
 Faza B: fast #46298287179 PASS na 20e4749 (Linux 338 testów/7 skip, Windows 223/19 skip; wszystkie trzy metody ProcessVersionTests i regresja terminu). Pełne app #46298287110 pending przy odczycie. Kontrola sceptyczna wykryła, że porównanie SHA i rozmiaru nie rozróżnia kopii identycznej bajtowo na innym inode. Weryfikator tożsamości zwraca wewnętrzny snapshot metadanych (dev, inode, mode, size, mtime_ns, ctime_ns), który jest porównywany przed i po HTTP; nie jest to dowód nieprzerwanego braku exec. Dwie dodatkowe metody regresji (łącznie pięć ProcessVersionTests) symulują zmianę metadanych przy identycznym SHA i rozmiarze oraz błąd drugiej obserwacji, z rzeczywistym TCP. W obu przypadkach dowód wersji ma zostać odrzucony. Nowy kandydat wymaga CI i 2+1; peer_process_bound=false, bez zmian uprawnień, uruchomienia Ollama/modelu, main i harmonogramu.
+
+
+Odbiór fazy B: fast #46298560336 PASS, pięć metod ProcessVersionTests na obu systemach (Windows blokuje ścieżkę natywną); pełne app #46298863895 PASS na 998cc69fce0a8c9778c4fbdffcf6c5228cb10b60, 1280 testów (11 sklasyfikowanych pominięć), 0 unreviewed, niezmienione moduły runtime i testy. Zlecono 2+1 na tym SHA, review pending; peer_process_bound=false, bez uruchomienia Ollama/modelu.
