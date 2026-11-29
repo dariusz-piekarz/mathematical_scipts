@@ -49,11 +49,14 @@ def verify_manifest_blobs(raw_profile: bytes | None, raw_manifest: bytes | None,
     base.update(profile_sha256=checked["profile_sha256"],
                 manifest_sha256=checked["manifest_sha256"], manifest_validated=True)
     items = checked["descriptors"]
-    if (type(descriptors) is not dict or len(descriptors) != len(items)
-            or any(type(key) is not str for key in descriptors)
-            or set(descriptors) != {item["sha256"] for item in items}):
+    if type(descriptors) is not dict or len(descriptors) != len(items):
         return reject("descriptor_inventory_mismatch")
+    # Validate and consume the same bounded snapshot of the caller's mapping.
     fds = dict(descriptors)
+    if (len(fds) != len(items)
+            or any(type(key) is not str for key in fds)
+            or set(fds) != {item["sha256"] for item in items}):
+        return reject("descriptor_inventory_mismatch")
     if any(type(fd) is not int or fd < 0 for fd in fds.values()):
         return reject("invalid_descriptor")
     if len(set(fds.values())) != len(fds):

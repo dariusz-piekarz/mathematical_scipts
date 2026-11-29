@@ -111,3 +111,59 @@ class LocalBlobTests(unittest.TestCase):
 
         with patch.object(blobs.os, "read", side_effect=mutate):
             self.assertEqual(self.verify()["error"], "blob_changed")
+
+    def test_duplicate_file_identity_even_with_distinct_descriptors(self):
+        weights = hashlib.sha256(b"weights").hexdigest()
+        license = hashlib.sha256(b"license").hexdigest()
+        alias = self.stack.enter_context(open(self.paths[weights], "rb", buffering=0))
+        fds = dict(self.fds)
+        fds[license] = alias.fileno()
+        self.assertEqual(self.verify(fds)["error"], "duplicate_file_identity")
+
+    def test_nonregular_descriptor_rejected_without_read(self):
+        read_fd, write_fd = os.pipe()
+        try:
+            fds = dict(self.fds)
+            fds[hashlib.sha256(b"config").hexdigest()] = read_fd
+            with patch.object(blobs.os, "read", side_effect=AssertionError("unexpected read")):
+                self.assertEqual(self.verify(fds)["error"], "not_regular_file")
+        finally:
+            os.close(read_fd)
+            os.close(write_fd)
+
+    def test_eof_probe_detects_growth(self):
+        last_digest = hashlib.sha256(b"license").hexdigest()
+        last_fd = self.fds[last_digest]
+        read = os.read
+
+        def grow(fd, count):
+            chunk = read(fd, count)
+            if fd == last_fd and count == len(b"license"):
+                with open(self.paths[last_digest], "ab") as stream:
+                    stream.write(b"x")
+            return chunk
+
+        with patch.object(blobs.os, "read", side_effect=grow):
+            self.assertEqual(self.verify()["error"], "blob_changed")
+
+    def test_deadline_after_final_metadata_check(self):
+        original = os.fstat
+        calls = 0
+        expired = False
+
+        def fstat(fd):
+            nonlocal calls, expired
+            calls += 1
+            result = original(fd)
+            if calls == 2 * len(self.fds):
+                expired = True
+            return result
+
+        with patch.object(blobs.os, "fstat", side_effect=fstat), \
+                patch.object(blobs.time, "monotonic", side_effect=lambda: 121 if expired else 0):
+            self.assertEqual(self.verify()["error"], "blob_timeout")
+
+    def test_short_read_does_not_authorize_partial_inventory(self):
+        with patch.object(blobs.os, "read", return_value=b""):
+            self.assertEqual(self.verify()["error"], "blob_truncated")
+
