@@ -41,7 +41,7 @@ Dowodzimy obu własności przez indukcję po drzewie typowania. Dla zmiennej pot
 \end{proof}
 
 \begin{twierdzenie}[Jednoznaczność i sprawdzanie typowania]\label{thm:mmt-stlc-typechecking}
-Przy ustalonym kontekście $\Gamma$ każdy term w stylu Churcha ma co najwyżej jeden typ. Dla efektywnie kodowanych typów bazowych istnieje algorytm, który dla $\Gamma,M$ wyznacza ten typ albo stwierdza, że term nie ma typu w tym kontekście.
+Przy ustalonym kontekście $\Gamma$ każdy term w stylu Churcha ma co najwyżej jeden typ. Dla efektywnie kodowanych typów bazowych, z rozstrzygalnym porównywaniem ich kodów, istnieje algorytm, który dla $\Gamma,M$ wyznacza ten typ albo stwierdza, że term nie ma typu w tym kontekście.
 \end{twierdzenie}
 \begin{proof}
 Wykonujemy rekursję po termie. Dla $u$ odczytujemy przypisanie z $\Gamma$ lub odrzucamy term, jeśli przypisanie nie istnieje. Dla $\lambda u^A.M$ obliczamy typ ciała w kontekście $\Gamma,u:A$ (po przemianowaniu $u$, jeśli potrzeba); jeśli wynik to $B$, zwracamy $A\to B$. Jeżeli ciało nie ma typu, odrzucamy abstrakcję. Dla $MN$ obliczamy typy obu podtermów. Pierwszy musi mieć postać $A\to B$, a drugi musi być dokładnie $A$; wtedy zwracamy $B$, w przeciwnym razie odrzucamy term. Równość typów jest rozstrzygalna przez porównanie ich skończonych drzew składniowych.
@@ -66,7 +66,7 @@ W pierwszym przypadku liść $u:A$ daje ciało typu $A$. W drugim $u$ ma typ $A$
 \end{przyklad}
 
 \section{Typy produktowe, sumowe i typ pusty}
-Rozszerzymy gramatykę typów o $A\times B$, $A+B$ oraz $0$. Symbol $0$ oznacza tutaj typ pusty, a nie liczbę naturalną. W zapisie typów $+$ nie oznacza sumy arytmetycznej, lecz sumę rozłączną z informacją o wybranym składniku.
+Rozszerzamy gramatykę typów o $A\times B$, $A+B$ oraz $0$. Symbol $0$ oznacza tutaj typ pusty, a nie liczbę naturalną. W zapisie typów $+$ nie oznacza sumy arytmetycznej, lecz sumę rozłączną z informacją o wybranym składniku.
 
 \begin{definicja}[Reguły dla dodatkowych typów]\label{def:mmt-stlc-products-sums}
 Dla produktu przyjmujemy reguły
@@ -89,7 +89,7 @@ Dla sumy używamy konstruktorów $\operatorname{in}_1^{A+B}$ i $\operatorname{in
        \Gamma,v:B\vdash K:C}
       {\Gamma\vdash\operatorname{case}(M;u.N;v.K):C}.
 \]
-W pierwszej z tych reguł symbol $A_i$ oznacza $A_1$ lub $A_2$ zgodnie z wartością $i$; typ sumy jest częścią składni konstruktora. Zmienne $u,v$ są świeże w $\Gamma$ i związane wyłącznie w odpowiednich gałęziach.
+Symbol $A_i$ oznacza $A_1$ lub $A_2$ zgodnie z wartością $i$; typ sumy jest częścią składni konstruktora. Zmienne $u,v$ są świeże w $\Gamma$ i związane wyłącznie w odpowiednich gałęziach.
 
 Dla typu pustego nie ma konstruktora wprowadzenia. Przyjmujemy eliminator
 \[
@@ -105,7 +105,7 @@ Reguły wyrażają dane operacje na obiektach: para przechowuje obie składowe, 
 Twierdzenie~\ref{thm:mmt-stlc-typechecking} zachodzi również dla typów produktowych, sumowych i pustego przy adnotacjach z Definicji~\ref{def:mmt-stlc-products-sums}.
 \end{wniosek}
 \begin{proof}
-Rozszerzamy rekursję o nowe konstruktory. Dla pary obliczamy oba typy i tworzymy produkt. Dla projekcji wymagamy typu produktowego i wybieramy odpowiedni składnik. Dla wstrzyknięcia obliczony typ argumentu musi zgadzać się z odpowiednim składnikiem adnotowanej sumy. Dla $\operatorname{case}$ obliczamy typ głównej przesłanki, wymagamy sumy i z jej składników tworzymy dwa rozszerzone konteksty; obliczone typy gałęzi muszą być równe. Dla $\operatorname{abort}_C$ argument musi mieć typ $0$, a wynik to zapisany $C$. Wszystkie wywołania dotyczą właściwych podtermów. Jak poprzednio indukcja po termie daje poprawność i jednoznaczność.
+Rozszerzamy rekursję o nowe konstruktory. Przyjmujemy wejście o poprawnej składni, w tym poprawne adnotacje typów i indeksy projekcji oraz wstrzyknięć; niepoprawne kody można wcześniej odrzucić. Dla pary obliczamy oba typy i tworzymy produkt. Dla projekcji wymagamy typu produktowego i wybieramy odpowiedni składnik. Dla wstrzyknięcia obliczony typ argumentu musi zgadzać się z odpowiednim składnikiem adnotowanej sumy. Dla $\operatorname{case}$ obliczamy typ głównej przesłanki, wymagamy sumy i z jej składników tworzymy dwa rozszerzone konteksty; obliczone typy gałęzi muszą być równe. Dla $\operatorname{abort}_C$ argument musi mieć typ $0$, a wynik to zapisany $C$. Wszystkie wywołania dotyczą właściwych podtermów. Jak poprzednio indukcja po termie daje poprawność i jednoznaczność.
 \end{proof}
 
 \section{Formalna odpowiedniość z logiką zdaniową}
@@ -138,6 +138,16 @@ W kierunku odwrotnym indukujemy po drzewie typowania. Każdemu typowi przypisuje
 
 Obie konstrukcje są lokalne i odwrotne na każdej regule oraz na klasach związanych etykiet. Przez indukcję po drzewie złożenia odzyskują wyjściowe drzewo modulo ustalone konwencje. Nie twierdzimy, że dwie różne dedukcje tej samej formuły są jednym drzewem ani że wszelkie dodatkowe pojęcia równości dowodów są zachowane bez ich wcześniejszego zdefiniowania.
 \end{proof}
+
+\begin{wniosek}[Rozstrzygalność zamieszkałości typów prostych]\label{cor:mmt-ch-inhabitation}
+Dla ustalonej efektywnie kodowanej składni typów prostych, także z produktami, sumami i typem pustym, można rozstrzygnąć, czy istnieje term $M$ typu $A$ w zadanym skończonym kontekście $\Gamma$. W przypadku odpowiedzi twierdzącej można skonstruować taki term.
+\end{wniosek}
+\begin{proof}
+Stosujemy odwrotność przekładu $T$ do przypisań kontekstu i typu $A$. Otrzymujemy skończony kontekst formuł $\Gamma_{\mathrm{log}}$ oraz formułę $C$. Z Twierdzeń~\ref{thm:mmt-ch-prop} i~\ref{thm:mmt-lj-nd} istnienie termu jest równoważne wyprowadzalności zdaniowego sekwentu $\Gamma_{\mathrm{log}}\Rightarrow C$ w LJ. Twierdzenie~\ref{thm:mmt-cut-prop-decidability} podaje algorytm rozstrzygający tę wyprowadzalność. Dla odpowiedzi twierdzącej możemy wraz z zaznaczeniem stanów zapisywać regułę, która po raz pierwszy uzasadniła każdy stan, i odtworzyć z tych danych skończony dowód bez cięcia (wraz z potrzebnymi osłabieniami i kontrakcjami). Następnie przekładamy go na ND według dowodu Twierdzenia~\ref{thm:mmt-lj-nd}, przydzielając zgodne etykiety dostępnych założeń, i na term według Twierdzenia~\ref{thm:mmt-ch-prop}. W czysto implikacyjnym rachunku korzystamy z własności podformuły dla wyprowadzenia bez cięcia: nie wystąpią w nim inne spójniki ani kwantyfikatory, a przekład nie wymaga ich wprowadzania.
+\end{proof}
+\begin{uwaga}
+Zamieszkałość to pytanie egzystencjalne o term, a sprawdzanie typowania to pytanie o konkretny term. W tym rachunku oba są rozstrzygalne, ale na podstawie różnych dowodów. Nie uogólniamy algorytmu zamieszkałości na pełną logikę pierwszego rzędu lub dowolną teorię typów zależnych.
+\end{uwaga}
 
 \begin{przyklad}[Rozdzielność jako transformacja danych]\label{ex:mmt-ch-distributivity}
 Konstruktywnie udowodnimy
@@ -231,6 +241,8 @@ Dla par zależnych mamy wprowadzenie i projekcje
  \frac{\Gamma\vdash P:\sum_{x:D}B(x)}
       {\Gamma\vdash\pi_2P:B(\pi_1P)}.
 \]
+Jeżeli rodzina $B$ jest stała, funkcja zależna uogólnia zwykły typ funkcyjny, a para zależna zwykły produkt. Nie utożsamiamy natomiast automatycznie tych konstruktorów składniowych w ograniczonym przekładzie logiki pierwszego rzędu poniżej.
+ 
 Przyjmujemy w tym schemacie reguły obliczeniowe $(\lambda x.M)(t)\to M[t/x]$, $\pi_1(t,M)\to t$, $\pi_2(t,M)\to M$ i możliwość konwersji typów równych definicyjnie. W szczególności typ $B(\pi_1(t,M))$ redukuje się do $B(t)$, dzięki czemu druga projekcja zachowuje typ z dokładnością do konwersji.
 \end{definicja}
 
@@ -243,7 +255,7 @@ Dla ustalonej sygnatury pierwszego rzędu bez wbudowanych reguł równości przy
  \qquad
  T(\exists x A)=\sum_{x:D}T(A),
 \]
-intuicjonistycznej dedukcji naturalnej odpowiada typowanie konstruktorów z Definicji~\ref{def:mmt-nd-proof-terms}, z następującymi ograniczeniami: abstrakcja po zmiennej indywiduowej ma warunek zmiennej własnej, a suma zależna jest eliminowana przez $\operatorname{unpack}$ do typu wyniku niezależnego od lokalnego świadka i lokalnego dowodu. Typy i termy dowodowe nie mogą występować jako nowe termy indywiduowe.
+intuicjonistycznej dedukcji naturalnej odpowiada typowanie konstruktorów z Definicji~\ref{def:mmt-nd-proof-terms}, z następującymi ograniczeniami: abstrakcja po zmiennej indywiduowej ma warunek zmiennej własnej, a suma zależna jest eliminowana przez $\operatorname{unpack}$ do typu wyniku niezależnego od lokalnego świadka i lokalnego dowodu. Typy i termy dowodowe nie mogą występować jako nowe termy indywiduowe. W tym ograniczonym rachunku rodziny $P^\ast$ są odrębnymi formalnymi symbolami (bez dodatkowych równań), a typy dowodowe powstają wyłącznie z nich, $0$, strzałki, produktu, sumy oraz dwóch konstruktorów wiążących zmienną indywiduową. Równość tych typów jest składniowa modulo przemianowanie zmiennych związanych; konstruktory wiążące pozostają odrębne od strzałki i produktu także dla rodzin stałych. Nie dopuszczamy innych stałych dowodowych ani ogólnych reguł konwersji pełnej teorii typów zależnych.
 \end{twierdzenie}
 \begin{proof}
 Rozszerzamy przekład $T$ przez $T(P(t_1,\ldots,t_k))=P^\ast(t_1,\ldots,t_k)$, gdzie $P^\ast$ jest ustaloną rodziną typów o $k$ argumentach indywiduowych. Dla formuły $A$ i termu $t$ zachodzi
@@ -254,7 +266,7 @@ modulo konwersja alfa. Indukcja po formule daje tę tożsamość: dla atomu obie
 
 W dowodzie ND reguła $\forall I$ przekształca dowód $A$ z parametrem $x$ w abstrakcję indywiduową $\Lambda x.M$; warunek, by $x$ nie występowała wolno w otwartych założeniach, gwarantuje, że można związać parametr bez zmiany kontekstu dowodowego. $\forall E$ odpowiada instancji $M[t]$ o typie $T(A)[t/x]$, który z tożsamości jest typem wniosku. $\exists I$ odpowiada $\operatorname{pack}(t,M)$ z dowodem macierzy po podstawieniu świadka. $\exists E$ odpowiada $\operatorname{unpack}(M;y,u.N)$: w gałęzi mamy świeży parametr $y:D$ i dowód $u:T(A)[y/x]$, a typ wyniku oraz pozostałe założenia nie zależą od $y$. Wszystkie konstrukcje są dokładnie regułami typowania ustalonego ograniczonego rachunku.
 
-Indukcja po drzewie dowodu daje typowanie. Indukcja odwrotna po drzewie typowania odtwarza każdą z reguł kwantyfikatorowych oraz zdaniowych z Twierdzenia~\ref{thm:mmt-ch-prop}. W obu kierunkach zachowujemy termy indywiduowe i rozładowywane etykiety. Redukcje bezpośrednie i permutacyjne kwantyfikatorów odpowiadają dokładnie redukcjom z rozdziału~\ref{ch:mmt-nd-normalization}. W szczególności otrzymujemy zachowanie typu i słabą normalizację w tym ograniczonym rachunku z Lematu~\ref{lem:mmt-nd-subject-reduction} i Twierdzenia~\ref{thm:mmt-nd-weak-normalization}.
+Indukcja po drzewie dowodu daje typowanie. Ponieważ określona gramatyka typów jest obrazem gramatyki formuł, przekład ma odwrotność składniową: każdą rodzinę predykatową odczytujemy jako odpowiedni atom, a każdy konstruktor jako odpowiadający mu symbol logiczny. Indukcja odwrotna po drzewie typowania odtwarza każdą z reguł kwantyfikatorowych oraz zdaniowych z Twierdzenia~\ref{thm:mmt-ch-prop}. W obu kierunkach zachowujemy termy indywiduowe i rozładowywane etykiety. Redukcje bezpośrednie i permutacyjne kwantyfikatorów odpowiadają dokładnie redukcjom z rozdziału~\ref{ch:mmt-nd-normalization}. W szczególności otrzymujemy zachowanie typu i słabą normalizację w tym ograniczonym rachunku z Lematu~\ref{lem:mmt-nd-subject-reduction} i Twierdzenia~\ref{thm:mmt-nd-weak-normalization}.
 \end{proof}
 
 \begin{uwaga}
@@ -283,17 +295,17 @@ Jeżeli $p$ jest atomem bez dodatkowych stałych dowodowych, w czystym rachunku 
 \]
 \end{wniosek}
 \begin{proof}
-Przypuśćmy, że taki term istnieje. Zamieńmy każdy typ bazowy $p$ w hipotetycznym drzewie typowania na typ $S=q+(q\to0)$ dla świeżego atomu $q$. Każda reguła typowania pozostaje instancją tego samego schematu; indukcja po drzewie daje zamknięty term $d:((S\to0)\to0)\to S$. Term
+Przypuśćmy, że taki term istnieje. Wybieramy świeży atom $q$ (w razie potrzeby rozszerzamy alfabet typów bazowych, co nie unieważnia żadnego istniejącego wyprowadzenia). Zamieńmy każdy typ bazowy $p$ w hipotetycznym drzewie typowania na typ $S=q+(q\to0)$. Podstawienie obejmuje typy kontekstów, adnotacje abstrakcji, wstrzyknięć i eliminatorów typu pustego. Każda reguła typowania pozostaje instancją tego samego schematu: podstawienie typu za atom zachowuje wszystkie zewnętrzne konstruktory występujące w schemacie. Indukcja po drzewie daje zamknięty term $d:((S\to0)\to0)\to S$. Term
 \[
  n=\lambda k^{S\to0}.
        k\bigl(\operatorname{in}_2(\lambda x^q.k(\operatorname{in}_1 x))\bigr)
 \]
-ma typ $(S\to0)\to0$: dla $x:q$ pierwszy zastrzyk ma typ $S$, zatem ciało wewnętrznej abstrakcji ma typ $0$, a drugi zastrzyk ponownie typ $S$. Wobec tego $dn:S$ jest zamknięty. Na mocy Wniosku~\ref{cor:mmt-ch-canonical} jego postać normalna musi zawierać zamknięty dowód typu $q$ albo $q\to0$. Żadnego z tych typów nie można zamieszkać: przez Twierdzenie~\ref{thm:mmt-ch-prop} i równoważność LJ z ND (Twierdzenie~\ref{thm:mmt-lj-nd}) dowód dawałby sekwent LK, który na mocy poprawności LK (Twierdzenie~\ref{thm:mmt-lk-soundness}) byłby klasycznie prawdziwy. Dla $q$ wybieramy wartościowanie fałszywe, dla $q\to0$ prawdziwe $q$, uzyskując kontrmodele. Sprzeczność dowodzi tezy.
+ma typ $(S\to0)\to0$: dla $x:q$ pierwsze wstrzyknięcie ma typ $S$, zatem ciało wewnętrznej abstrakcji ma typ $0$, a drugie wstrzyknięcie ponownie typ $S$. Wobec tego $dn:S$ jest zamknięty. Na mocy Wniosku~\ref{cor:mmt-ch-canonical} jego postać normalna musi zawierać zamknięty dowód typu $q$ albo $q\to0$. Żadnego z tych typów nie można zamieszkać: przez Twierdzenie~\ref{thm:mmt-ch-prop}, dopuszczalność intuicjonistycznych reguł ND w klasycznej ND oraz Twierdzenie~\ref{thm:mmt-nd-lk} dowód dawałby sekwent LK, który na mocy poprawności LK (Twierdzenie~\ref{thm:mmt-lk-soundness}) byłby klasycznie prawdziwy. Dla $q$ wybieramy wartościowanie fałszywe, dla $q\to0$ prawdziwe $q$, uzyskując kontrmodele. Sprzeczność dowodzi tezy.
 \end{proof}
 Dodanie stałej o typie eliminacji podwójnej negacji lub prawa wyłączonego środka zmienia system. Sama deklaracja typu takiej stałej nie dostarcza reguły obliczeniowej, która realizuje odpowiednią operację na danych. Istnieją interpretacje klasycznych dowodów z wykorzystaniem operatorów sterowania, ale wymagają zmienionego rachunku i jego własnej teorii redukcji. Nie przypisujemy im automatycznie własności kanoniczności wykazanych dla czystego rachunku intuicjonistycznego.
 
 \section{Przykłady w systemie Lean}
-Lean jest systemem opartym na teorii typów zależnych. Poniższe przykłady pokazują konkretne realizacje wcześniejszych schematów; nie są formalną weryfikacją ogólnych twierdzeń o normalizacji z tego skryptu.
+Lean jest systemem opartym na teorii typów zależnych. Poniższe przykłady zapisano w składni Lean 4 z podstawowymi konstruktorami biblioteki; są ilustracją, nie formalną weryfikacją ogólnych twierdzeń o normalizacji z tego skryptu. Wersję wykonawczą należy sprawdzić w narzędziu zgodnym z wersją Lean używaną w projekcie.
 
 \begin{przyklad}[Dowody jako termy]
 Przemienność koniunkcji i składanie implikacji można zapisać bez taktyk:
@@ -314,7 +326,7 @@ Produkty i sumy typów danych realizują operacje obliczeniowe:
 def mmtSwap {A B : Type} : Prod A B -> Prod B A :=
   fun p => (p.2, p.1)
 
-example : mmtSwap (3, true) = (true, 3) := rfl
+example : mmtSwap ((3 : Nat), true) = (true, 3) := rfl
 
 def mmtTag (s : Sum Nat Bool) : Nat :=
   match s with
@@ -347,7 +359,7 @@ W pierwszym przykładzie eliminujemy dowód egzystencjalny do innego zdania egzy
 \end{przyklad}
 
 \begin{uwaga}[Rozróżnienie \texttt{Prop} i \texttt{Type}]
-W Lean zdania należą do sortu \texttt{Prop}; dowody tego samego zdania są nierozróżnialne przez równość definicyjną (proof irrelevance). Natomiast \texttt{Type} służy między innymi do reprezentowania danych, które mogą się od siebie obliczeniowo różnić. Dlatego \texttt{And}, \texttt{Or} i \texttt{Exists} nie są dosłownie tymi samymi typami co \texttt{Prod}, \texttt{Sum} i \texttt{Sigma}. Eliminacja dowodu \texttt{Exists} do dowolnego typu danych jest ogólnie niedostępna w czystym rachunku Lean; nie możemy po prostu odczytać świadka dowodu egzystencjalnego jako programu zwracającego dane. Aby zachować świadka jako dane, stosujemy odpowiednią parę zależną lub podtyp. Klasyczne zasady, w szczególności wybór, pozwalają na inne konstrukcje, lecz nie gwarantują obliczalności otrzymanego termu. Rozróżnienie to jest istotne przy interpretowaniu korespondencji Curry'ego--Howarda w praktyce formalizacji.
+W Lean zdania należą do sortu \texttt{Prop}; dowody tego samego zdania są równe definicyjnie (nieistotność dowodów, ang. proof irrelevance). Natomiast \texttt{Type} służy między innymi do reprezentowania danych, które mogą się od siebie obliczeniowo różnić. Dlatego \texttt{And}, \texttt{Or} i \texttt{Exists} nie są dosłownie tymi samymi typami co \texttt{Prod}, \texttt{Sum} i \texttt{Sigma}. Eliminacja dowodu \texttt{Exists} do dowolnego typu danych jest ogólnie niedostępna w czystym rachunku Lean; nie możemy po prostu odczytać świadka dowodu egzystencjalnego jako programu zwracającego dane. Aby zachować świadka jako dane, stosujemy odpowiednią parę zależną lub podtyp. Klasyczne zasady, w szczególności wybór, pozwalają na inne konstrukcje, lecz nie gwarantują obliczalności otrzymanego termu. Rozróżnienie to jest istotne przy interpretowaniu korespondencji Curry'ego--Howarda w praktyce formalizacji.
 \end{uwaga}
 
 \begin{uwaga}[Sprawdzanie a wyszukiwanie dowodu]
