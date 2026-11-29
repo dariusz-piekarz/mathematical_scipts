@@ -190,3 +190,68 @@ class ProcessVersionTests(unittest.TestCase):
             result, requests = self.exchange(digest=self.digest())
             self.assertEqual(result["error"], "process_exited")
             self.assertEqual(requests, [observe.wire._REQUEST])
+
+    def test_separate_process_holds_real_tcp_peer(self):
+        if sys.platform != "linux":
+            self.assertEqual(self.exchange()[0]["error"], "process_platform_unsupported")
+            return
+        # The child owns the accepted descriptor. A private control channel
+        # keeps it alive after TCP EOF until the supervisor finishes sampling.
+        script = """
+import socket, sys
+with socket.socket(fileno=int(sys.argv[1])) as listener, socket.socket(fileno=int(sys.argv[2])) as control:
+    listener.settimeout(5)
+    control.settimeout(10)
+    with listener.accept()[0] as connection:
+        connection.settimeout(5)
+        control.sendall(b'R')
+        request = bytearray()
+        while len(request) <= 1024 and b'\\r\\n\\r\\n' not in request:
+            chunk = connection.recv(1024)
+            if not chunk:
+                raise RuntimeError('request truncated')
+            request.extend(chunk)
+        if bytes(request) != bytes.fromhex(sys.argv[3]):
+            raise RuntimeError('unexpected request')
+        connection.sendall(bytes.fromhex(sys.argv[4]))
+        connection.shutdown(socket.SHUT_WR)
+        if control.recv(1) != b'Q':
+            raise RuntimeError('missing completion signal')
+"""
+        with socket.socket() as listener:
+            listener.bind(("127.0.0.1", 0))
+            listener.listen(1)
+            port = listener.getsockname()[1]
+            control, inherited = socket.socketpair()
+            with control, inherited:
+                control.settimeout(5)
+                with subprocess.Popen(
+                    [sys.executable, "-c", script, str(listener.fileno()),
+                     str(inherited.fileno()), observe.wire._REQUEST.hex(), reply().hex()],
+                    pass_fds=(listener.fileno(), inherited.fileno()),
+                    stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                ) as child:
+                    inherited.close()
+                    try:
+                        with socket.create_connection(("127.0.0.1", port), timeout=5) as conn:
+                            self.assertEqual(control.recv(1), b"R")
+                            with patch.object(observe.wire, "_PORT", port):
+                                result = observe.observe_version(
+                                    profile(b"weights"), conn, pid=child.pid,
+                                    expected_runtime_sha256=self.digest())
+                            self.assertEqual(conn.fileno(), -1)
+                            self.assertEqual(result["status"], "version_reply_with_process_observation")
+                            self.assertTrue(result["peer_descriptor_observed_before_exchange"])
+                            self.assertGreater(result["peer_socket_inode"], 0)
+                            self.assertEqual(result["reported_version"], "0.1.2")
+                            for flag in ("peer_process_bound", "runtime_verified",
+                                         "runtime_version_verified", "available",
+                                         "execution_allowed", "model_called", "certificate"):
+                                self.assertIs(result[flag], False, flag)
+                        control.sendall(b"Q")
+                        _, stderr = child.communicate(timeout=5)
+                        self.assertEqual(child.returncode, 0, stderr)
+                    finally:
+                        if child.poll() is None:
+                            child.kill()
+                            child.wait(timeout=5)

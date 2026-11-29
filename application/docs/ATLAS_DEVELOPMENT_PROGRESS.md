@@ -2174,3 +2174,9 @@ Odczytany `atlas_validation_status.json`: `candidate_sha=02190e107a6305bc7b73334
 
 - Fast #46302756260 PASS, Linux 344/7 skip, Windows 229/19 skip, 4/4 TcpPeerTests. Pełne [#46302756298](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46302756298) PASS na 3f0c860: 1286/11 skip, 0 unreviewed, 673 rozdziały, 1100/1100 odsyłaczy, zero JS errors. Odbiór techniczny bez 2+1.
 - observe_version wymaga próbki deskryptora TCP przed HTTP po pinie binarki, wspólny deadline, zewnętrzny pidfd. Błąd blokuje wysyłanie, po EOF nie deklaruje ponownego ESTABLISHED; druga kontrola binarki i procesu pozostaje. Dowody tylko po sukcesie wszystkich kontroli, peer_process_bound=false, certificate=false. Testy rzeczywiste TCP, niewłaściwy PID, awaria obserwacji i symulowane wyjście po rzeczywistym HTTP; 7 metod ProcessVersionTests. Stan testing, jeden właściwy fast i pełne app oraz sceptyczny przegląd; bez Ollama/modelu, main i harmonogramu.
+
+
+### 2026-11-29 — dodatkowy test integracji TCP z osobnym procesem
+
+- Fast [#46303771901](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46303771901) PASS na 1c86f82: 346/7 skip Linux i 231/19 skip Windows, 7/7 ProcessVersionTests. Pełne #46303771987 cancelled, #46303916065 w toku na c173288 bez zmian runtime/testów względem kandydata. Starsze #46303591038: cztery błędy FA-32/33 w grafach i inwentarzu konsumentów, poza integracją TCP; nie wyłączać testów ani nadpisywać równoległej migracji.
+- Sceptyczna kontrola wykazała brak pozytywnej regresji z faktycznym innym PID. Dodano test_separate_process_holds_real_tcp_peer: dziecko akceptuje TCP, kontrola przez prywatny socketpair, rzeczywiste HTTP, EOF i żywy proces do końca kontroli. 8 metod ProcessVersionTests, nowy test niezaliczony do czasu CI. Bez zmian produkcyjnych, 2+1, main, harmonogramu ani wywołania modelu. Następnie jeden właściwy fast i pełne app, dalsza izolacja po odbiorze.
