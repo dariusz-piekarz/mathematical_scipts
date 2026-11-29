@@ -229,3 +229,7 @@ AF32: plan dodatniego pierwiastka i raport 159 nie są dowodem tożsamości aktu
 - OP18: CI książki 46286672610, terminologia 46286672603 i Atlas 46286672608 PASS; PDF otwarty. OP19: CI książki 46287148532 i terminologia 46287148501 PASS; Atlas 46287148536 cancelled; PDF otwarty.
 
 - OP20: kandydat `sources/pl/operator_theory_candidate/20-podnoszenie-komutantu-i-modele-funkcyjne.tex`; konstrukcyjne podnoszenie przeplatającego z lematu jednokrokowego i zgodnych obcięć, przykład niejednoznaczności, model funkcyjny i funkcja charakterystyczna dla $T^{*n}\to0$ silnie, przykład skalarny. Ogólny model całkowicie nieunitarnych pozostaje do uzupełnienia. Raport `audits/operator_theory/OP20-audyt-wstepny-2026-11-29.md`. Kandydat nieaktywny, CI/PDF niezweryfikowane.
+
+- OP20, stabilizacja 01: uzupełniono model kontrakcji całkowicie nieunitarnej o dwustronne przedłużenie mnożnika i przestrzeń defektu, identyfikację składnika unitarnego i redukcję do przypadku czystego. Raport `audits/operator_theory/OP20-audyt-stabilizacyjny-01-2026-11-29.md`. Kandydat nadal nieaktywny, CI/PDF niezweryfikowane.
+
+- Migracja AF → OP rusza równolegle z rozbudową OP; pierwsza partia AF29, mapa 23 historycznych etykiet i istniejących celów w OP04/05/06: `audits/operator_theory/AF29-mapa-migracji-2026-11-29.md`. Nie usunięto jeszcze AF29: pozostał pełny cross-check treści, globalnych odsyłaczy i bramki CI/PDF obu książek.
