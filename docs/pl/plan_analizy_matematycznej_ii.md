@@ -2,7 +2,26 @@
 
 Decyzja użytkownika: najpierw restrukturyzacja AM II, następnie ukończenie i audyt AM II, potem uporządkowanie AM I wraz z migracją rozszerzeń całkowania i dopiero wtedy rozwinięcie osobnego skryptu „Rozszerzona teoria pochodnej i całki”.
 
-## Obowiązująca struktura AM II
+## Decyzja nadrzędna z 30.11.2026 — nowa struktura części całkowej
+
+Obowiązuje zamiast wcześniejszej kolejności części 5–6; pozostałe części bez zmian. Poniżej kolejność merytoryczna, a nie nowe identyfikatory rozdziałów. Rozdziały mieszane wymagają podziału, nie tylko zmiany kolejności input.
+
+1. Całka Riemanna w R^n (AM2-24).
+2. Całka Lebesgue’a względem miary Lebesgue’a (AM2-26); całki iterowane, Fubini, Tonelli i zamiana zmiennych (AM2-30), całki na zbiorach nieograniczonych (AM2-27), całki zależne od parametrów (AM2-28). Wyodrębnić przedwczesny materiał Hausdorffa z AM2-26.
+3. Zastosowania całek pełnowymiarowych w geometrii (AM2-32): pola, objętości, przekroje, bryły obrotowe, masa, środki masy i momenty. Przenieść sekcję o drucie i pracy do odpowiednich późniejszych bloków.
+4. Miara Hausdorffa: definicja, normalizacja H^n=lambda_n, własności i zbiory niższego wymiaru (materiał AM2-26/33; ogólna teoria w ME).
+5. Całka względem H^k, wzór na pole i jakobian Grama; całkowanie na podrozmaitościach (AM2-33).
+6. Całki pierwszego rodzaju jako szczególne przypadki: długość i prostowalność (AM2-29), całki krzywoliniowe (część AM2-31), powierzchniowe (AM2-33). Rozróżniać całkę po obrazie i całkę parametryczną z krotnością.
+7. Formy różniczkowe: formy alternujące, iloczyn zewnętrzny, cofnięcie, pochodna zewnętrzna (AM2-34).
+8. Orientacja, orientowalność, orientacja brzegu, forma objętości (AM2-23/34). Przenieść pełną teorię orientacji po formach, zachowując ewentualne niezbędne odsyłacze.
+9. Całka form najwyższego stopnia na zorientowanych podrozmaitościach (AM2-34); zmiana parametryzacji i krotność ze znakiem.
+10. Całki krzywoliniowe skierowane i powierzchniowe zorientowane jako całki form (AM2-31/34), pola potencjalne, strumień.
+11. Związek z całkami pierwszego rodzaju: składowa styczna i normalna, miara Hausdorffa, zmiana orientacji, krotność; szczegółowe przykłady, masa drutu i praca siły (AM2-31/32/34).
+12. Ogólne twierdzenie Stokesa i Newtona–Leibniza, klasyczny Stokes, Gauss–Ostrogradski, twierdzenie i tożsamości Greena (AM2-35). Zachować teorię naroży i składania powierzchni.
+
+Zachować wszystkie dotychczasowe dowody, przykłady, etykiety, pliki ilustracji i odsyłacze; przed przeniesieniem etykiety między rozdziałami sprawdzić również kwalifikowane odsyłacze Atlasu. Aktualizować jednocześnie entrypoint, katalog i plan kolejności, a następnie audyty zmienionych źródeł (2+1), CI i wizualny PDF. Nie zaliczać wcześniejszych audytów na nowych blobach. Kwadratury, jeśli zostaną dodane, na końcu. Etap pierwszy: przestawiono istniejące sekcje AM2-35 i tożsamości Greena bez zmiany etykiet; audyty i CI pozostają otwarte. Pozostałe przeniesienia są jeszcze do wykonania.
+
+## Dotychczasowa struktura AM II (przed reorganizacją części całkowej)
 
 Numery AM2-xx poniżej są dotychczasowymi stabilnymi identyfikatorami plików i odsyłaczy Atlasu, nie numerami kolejności druku. Numerację wyświetlaną w książce wyznacza kolejność input. Nie zmieniamy ścieżek, etykiet, identyfikatorów figur ani raportów historycznych przed pełną kontrolą migracji odsyłaczy.
 

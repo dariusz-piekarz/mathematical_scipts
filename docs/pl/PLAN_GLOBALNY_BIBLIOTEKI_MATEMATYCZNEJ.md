@@ -203,6 +203,8 @@ P0 w wątku AM ma ścisłą kolejność AM II → AM I → RTPC. FSG i inne rozp
 
 ### AM2 — Analiza matematyczna II (34)
 
+- **Decyzja 30.11.2026:** nowa kolejność części całkowej: Riemann → Lebesgue względem miary Lebesgue’a → zastosowania pełnowymiarowe → Hausdorff i całka względem H^k → całki pierwszego rodzaju → formy → orientowalność → całkowanie form → całki skierowane i zorientowane → porównanie i przykłady → ogólny i klasyczny Stokes, Gauss–Ostrogradski, Green. Szczegóły i status w `docs/pl/plan_analizy_matematycznej_ii.md` oraz `catalog/mathematical_analysis_ii_structure_plan.json`. Reorganizacja w toku; bez zaliczenia audytów ani CI.
+
 - **Rdzeń:** Szeregi funkcyjne, rachunek wielowymiarowy, elementarny Fréchet, podrozmaitości euklidesowe, całkowanie i Stokes.
 - **Plan / granice:** Priorytet: audyt restrukturyzacji sześciu części, zgodność kolejności Atlas/CI/PDF; dokończyć AM2-33, formy i strumień AM2-34, Stokes AM2-35, analityczność rzeczywistą, aproksymację, kwadratury. Pełne całki wektorowe AM2-10/25 → RTPC później; pozostawić tylko potrzebny lemat o przyroście i odsyłacze. Bez Fourier, Mawhina/Pfeffera i rachunku ułamkowego.
 - **Audyt:** Restrukturyzacja zapisana; CI/PDF i audyt integracji do potwierdzenia. Rozdział 33 wymaga końcowej bramki. [Dokument](../../docs/pl/plan_analizy_matematycznej_ii.md).
