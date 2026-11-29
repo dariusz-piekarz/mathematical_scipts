@@ -118,3 +118,7 @@ CI 46252009280 dla 647eec9: pełny PASS. Dodano rozdział porównawczy: uzupełn
 ## Iteracja 26 — audyt rozdziałów 1–3
 
 CI 46252584919 dla 65be674: pełny PASS. Audyt pierwszej części: uzupełniono mierzalność pochodnych Diniego i aproksymatywnych, powiązano dowód AC z lokalnym dowodem różniczkowania całki. Zweryfikowano 13 odsyłaczy kwalifikowanych; dodano regresję dla rozdziałów 1–3 i ME-32. Raport audits/extended_differentiation_integration/03-chapters-01-03-audit-2026-11-29.md. Nowa wersja wymaga CI, niezależnej kontroli i wizualnego audytu. Źródła aktywne niezmienione.
+
+## Iteracja 27 — audyt KH i McShane'a (rozdziały 4–5)
+
+CI 46254389941 dla bab46e5: pełny PASS. Poprawiono odsyłacz w przykładzie funkcji Cantora do klasycznego twierdzenia AC, zmieniono tytuł rozdziału McShane'a po wydzieleniu BV/AC i powiązano dowód mierzalności KH z rozdziałem 1. Dodano twierdzenie KH o wspólnym cechowaniu i jednostajnej zbieżności funkcji pierwotnych, wniosek o granicy jednostajnej i kontrprzykład dla granicy punktowej. Zweryfikowano siedem kwalifikowanych odsyłaczy ME, rozszerzono regresję. Raport audits/extended_differentiation_integration/04-chapters-04-05-audit-2026-11-29.md. Pierwszy audyt całościowy: rozdziały 1–5 z 34. Ponowne CI i kontrola niezależna pozostają otwarte.
