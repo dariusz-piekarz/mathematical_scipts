@@ -620,3 +620,11 @@ Niniejszy plan ma pierwszeństwo przy sprzecznościach zakresu, plany lokalne po
 Dodano zakres AM1-44: miara na prostej, mierzalność, konstrukcja całki, twierdzenia graniczne, porównanie Riemann/Lebesgue i absolutna ciągłość. Stabilne ID 44 umieszczono po AM1-29 w książce i katalogu. ME zachowuje ogólną konstrukcję miary; AM2-26 pozostaje wersją wielowymiarową. Pozostałe rozszerzenia (zamiana zmiennych, całki parametryczne, całkowanie przez części, L1, pełna kontrola BV/AC) oraz CI, wizualny PDF i niezależny audyt pozostają otwarte. Nie usunięto AM1-36–43.
 
 AM1-44: uzupełniono regularność miary, zamianę zmiennych, całkowanie przez części i całki zależne od parametru. Decyzja użytkownika: bez powielania BV/AC i L1, jedynie pomost FTC oraz odsyłacze do istniejącej teorii. Audyt i CI pozostają otwarte.
+
+
+### Globalny audyt notacji miary Lebesgue'a (29.11.2026)
+- Konwencja: $\lambda_n$, $\lambda_n^*$, $\lambda_n^B$, $\mathcal L_n$ oraz $\mathrm d\lambda_n(x)$; zapis Riemanna, całek cechowanych, Stieltjesa, całek stochastycznych, miary Haara i form pozostaje zależny od znaczenia matematycznego.
+- Wprowadzono poprawki m.in. w DG-11, AT-20, AF-16, PDE-17–19, DT-45, współdzielonym dowodzie dla operatora maksymalnego, ME-17 i ME-23, AM1-42–43 oraz RP3-01/02/04/06/09/15. W RP3-02 i RP3-04 doprecyzowano borelowską miarę czasu w produkcie na borelowskim sigma-ciele.
+- Skaner: `tools/check_lebesgue_notation.py`; kontrola w CI Polish mathematical terminology. Ostatni potwierdzony wynik dla SHA b05c87cd9082937786f33110185ff71b98ce18e0: 728 plików, 0 jednoznacznych błędów, 85 kandydatów do kontroli, 6/6 testów. [Log CI](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46270887566).
+- Kandydatów z tego przebiegu porównano z kontekstem źródłowym; obejmują między innymi całki Riemanna, KH, McShane'a, Stieltjesa, całki względem innych miar, formy, całki Itô oraz przestrzeń konkretnych funkcji całkowalnych. Ostrzeżenia nie są liczbą błędów i nie należy ich usuwać przez mechaniczną zamianę symboli. Skaner jest heurystyczny; nie jest dowodem spójności wszystkich wzorów.
+- Otwarte: walidacja najnowszego SHA, kontrola PDF, niezależny audyt kontrolny i kontrola nowych rozdziałów/migracji, w tym przyszłego RTPC. Nie oznaczono rozdziałów jako w pełni zaudytowanych na podstawie samej notacji.
