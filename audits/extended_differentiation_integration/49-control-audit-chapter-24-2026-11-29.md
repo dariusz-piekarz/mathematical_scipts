@@ -1,0 +1,5 @@
+# RTPC — audyt kontrolny rozdziału 24
+
+Baza d7e29803b065daec4e9912e9a9e3093467621c9c. Ponownie odczytano pełne źródło rozdziału i pierwszy raport. Sprawdzono definicję skalarną, domknięty wykres Q_f, ograniczoność D_A, operator T_f, dokładną normę, dowolną miarę, mnożniki i sprzężenia, addytywność słabą gwiazdkową i kontrprzykład c0. Rozwinięto argument zbieżności monotonicznej bez założenia sigma-skończoności, identyfikację granicy, lokalne oszacowanie normy D_A, niezależność reprezentanta, wybór sprzężonej fazy, tożsamości mnożników i liniowość, zbieżność sieci w topologii słabej gwiazdkowej oraz identyfikację całki w przykładzie c0. Nie stwierdzono błędnych twierdzeń. Podniesiono 4 podsekcje do sekcji, naprawiając hierarchię zakładek hyperref po migracji samodzielnego rozdziału.
+
+Kontrola statyczna: 9 etykiet zachowanych, 2 wystąpienia ref/eqref rozwiązywalne w sprawdzonych źródłach, brak duplikatów i błędów zagnieżdżenia. 1 odsyłacz kwalifikowany bez zmian, sprawdzony w pierwszym audycie. CI rozdziałów 22 i 23 PASS. CI nowego commitu i kontrola wizualna PDF niepotwierdzone. Nie zmieniano aktywnych skryptów i katalogu. Następny rozdział 25.
