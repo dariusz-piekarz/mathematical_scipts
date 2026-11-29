@@ -54,7 +54,7 @@ Splot przy właściwym dodawaniu nośników: konstrukcja przez iterowane działa
 
 #### DT-08 — Skoki, iloczyny dystrybucji i ograniczenia rachunku
 
-**AKTYWNY — rozpoczęto ponowny audyt szczegółowości według standardu DG-01; kompilacja i kontrola niezależna oczekują.** Dawny DT-08. [Źródło](../../chapters/pl/distribution_theory/08-skoki-powierzchniowe-i-iloczyny-dystrybucji.tex).
+**ZWERYFIKOWANY — dwa audyty szczegółowe i audyt kontrolny według standardu DG-01, kompilacja w kontekście DT-01–07 i AF, kontrola wizualna 9 stron oraz integracja DT/HA zakończone.** [CI](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46320597678). Dawny DT-08. [Źródło](../../chapters/pl/distribution_theory/08-skoki-powierzchniowe-i-iloczyny-dystrybucji.tex).
 
 Pochodne funkcji charakterystycznych, dystrybucyjna postać wzoru Gaussa, przykład kuli, drugie pochodne i laplasjan przy skoku, przykłady płaskiej hiperpowierzchni, dokładny rząd pochodnej miary powierzchniowej, przeszkoda algebraiczna dla rozszerzenia mnożenia przez funkcje gładkie.
 
