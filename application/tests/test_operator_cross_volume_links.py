@@ -12,7 +12,7 @@ from backend.latex_parser import build_database, module_id
 ROOT = Path(__file__).resolve().parents[2]
 EXPECTED = {
     "FA-28": {"GT-18::def:topog-odwzorowania-jednostajna-zwarte", "LA-03::def:lin3-rzad-nullity"},
-    "FA-29": {"GT-07::thm:topog-zwartosc-sieci", "LA-07::thm:lin7-jadro-obraz-dualnego",
+    "OP-04": {"GT-07::thm:topog-zwartosc-sieci", "LA-07::thm:lin7-jadro-obraz-dualnego",
               "AA-15::aa:def:nc-ideals"},
     "FA-30": {"LA-03::thm:lin3-rzad-nullity", "LA-13::thm:lin13-kernel-image",
               "PDE-12::thm:pde12-general-fredholm"},
