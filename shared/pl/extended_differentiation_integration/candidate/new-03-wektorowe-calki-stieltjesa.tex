@@ -71,8 +71,10 @@ Wtedy istnieje wektorowa całka KS oraz
  (\mathrm{KS})\int_a^b f\,\mathrm dg
  =\int_{[a,b]}f\,\mathrm d\mu_g,
 \]
-gdzie prawa strona oznacza różnicę całek Bochnera
-względem dodatniej i ujemnej części $\mu_g$.
+gdzie przyjmujemy konwencję z rozdziału
+\ref{rtpc:ch:lebesgue-stieltjes}, w szczególności
+$\mu_g(\{a\})=0$. Prawa strona oznacza różnicę całek
+Bochnera względem dodatniej i ujemnej części $\mu_g$.
 \end{twierdzenie}
 \begin{proof}
 Najpierw zakładamy, że $g$ jest niemalejąca.
@@ -176,9 +178,19 @@ jest równa $\mu_V$.
 Dowód addytywności wahania z lematu
 \ref{ma1:kh:lem:variation-additivity} korzysta tylko
 z nierówności trójkąta, więc stosuje się także do $G$.
-Tak samo argument z twierdzenia~\ref{rtpc:thm:ls-bv},
-oparty na zastąpieniu pierwszego węzła podziału
-i prawostronnej ciągłości, daje prawostronną ciągłość $V$.
+Wykażemy prawostronną ciągłość $V$.
+Ustalmy $t<b$ i $\varepsilon>0$. Wybieramy podział
+$t=x_0<x_1<\cdots<x_n=b$, którego suma przyrostów
+normowych przekracza $V(b)-V(t)-\varepsilon$.
+Dla $t<u<x_1$ zastępujemy pierwszy węzeł $t$ przez
+$u$. Z nierówności odwrotnej do nierówności trójkąta
+oraz addytywności wahania otrzymujemy
+\[
+ V(b)-V(u)>V(b)-V(t)-\varepsilon-\|G(u)-G(t)\|.
+\]
+Stąd $0\le V(u)-V(t)<\varepsilon+\|G(u)-G(t)\|$.
+Prawostronna ciągłość $G$ i dowolność $\varepsilon$
+dają prawostronną ciągłość $V$.
 Niech $\mathcal A$ będzie algebrą skończonych sum rozłącznych
 przedziałów $(s,t]$ i ewentualnie singletonu $\{a\}$.
 Definiujemy $m_0$ na tych komórkach przez zadane przyrosty,
@@ -266,6 +278,142 @@ jest mniejszy od $4\varepsilon$. To dowodzi zgodności.
 Dla ciągłej $f$ istnienie RS i jego zgodność z KS
 wynikają z twierdzenia~\ref{rtpc:thm:vector-rs-bv}.
 \end{proof}
+\begin{wniosek}[Odwrotna konstrukcja i skoki integratora]
+\label{rtpc:cor:vector-stieltjes-converse}
+Niech $m$ będzie miarą wektorową o skończonej wariacji
+na zbiorach borelowskich $[a,b]$ i $m(\{a\})=0$.
+Wtedy $G(t)=m([a,t])$ jest prawostronnie ciągła,
+ma skończone wahanie i $m_G=m$.
+Ponadto dla $c\in(a,b]$ istnieje granica lewostronna
+$G(c-)$ oraz $m_G(\{c\})=G(c)-G(c-)$.
+Dla skalarnej funkcji $f$ całkowalnej względem
+$|m_G|$ całka KS funkcji $f\chi_{\{c\}}$
+jest równa $f(c)(G(c)-G(c-))$.
+\end{wniosek}
+\begin{proof}
+Dla $u\downarrow t$ mamy
+$\|G(u)-G(t)\|\le|m|((t,u])\to0$
+z ciągłości skończonej miary z góry.
+Dla dowolnego podziału suma norm przyrostów
+$G$ nie przekracza $|m|([a,b])$, ponieważ
+przedziały półotwarte są rozłączne.
+Równość $m_G=m$ wynika z jednoznaczności
+w poprzednim twierdzeniu o mierze Stieltjesa.
+Dla dowolnego integratora $G$ z tego twierdzenia
+oraz $s\uparrow c$ mamy
+$G(s)=G(a)+m_G([a,s])\to G(a)+m_G([a,c))$
+w normie: norma różnicy jest ograniczona przez
+$|m_G|((s,c))\to0$.
+Odejmując granicę od $G(c)$, otrzymujemy wzór
+na atom. Zgodność całki KS z całką względem
+miary i definicja całki funkcji prostej dają
+ostatnią tezę.
+\end{proof}
+
+\section{Całkowanie względem integratora wektorowego przy parowaniu dwuliniowym}
+
+\begin{twierdzenie}[Wektorowa całka Stieltjesa z parowaniem]
+\label{rtpc:thm:bilinear-stieltjes}
+Niech $E,F,Z$ będą przestrzeniami Banacha nad tym
+samym ciałem $\K$, $B:E\times F\to Z$ ciągłym
+odwzorowaniem dwuliniowym oraz
+$G:[a,b]\to F$ funkcją o skończonym wahaniu $V$.
+Jeżeli $f:[a,b]\to E$ jest ciągła, to istnieje
+granica w normie $Z$ sum
+\[
+ S_B(f,G;\mathcal P)=\sum_i
+ B(f(t_i),G(x_i)-G(x_{i-1}))
+\]
+przy średnicy podziału dążącej do zera, jednostajnie
+względem znaczników. Jest to również całka
+Kurzweila--Stieltjesa i spełnia oszacowanie
+\[
+ \left\|\int_a^b B(f,\mathrm dG)\right\|
+ \le\|B\|V\|f\|_\infty.
+\]
+Jeżeli ponadto $G$ jest prawostronnie ciągła,
+to dla każdej funkcji $f$ całkowalnej Bochnera
+względem uzupełnionej miary $|m_G|$ istnieje
+całka KS i jest równa całce względem $m_G$
+z parowaniem $B$, zdefiniowanej przez ciągłe
+przedłużenie wzoru
+\[
+ \int B(s,\mathrm dm_G)=\sum_j B(v_j,m_G(A_j)),
+ \qquad s=\sum_j v_j\chi_{A_j}.
+\]
+W tym przypadku
+$\|\int B(f,\mathrm dm_G)\|
+\le\|B\|\int\|f\|\,\mathrm d|m_G|$.
+\end{twierdzenie}
+\begin{proof}
+Przyjmijmy $\|B\|=\sup_{\|e\|\le1,\|v\|\le1}\|B(e,v)\|$.
+Dla ciągłej $f$ argument z rozdrabnianiem podziału
+z twierdzenia \ref{rtpc:thm:vector-rs-bv} daje
+oszacowanie różnicy sum przed rozdrobnieniem
+i po nim przez $\|B\|\omega_f(\operatorname{mesh}P)V$.
+Wynika to z dwuliniowości i oszacowania normy
+$B(e,v)$ przez $\|B\|\|e\|\|v\|$.
+Porównanie na wspólnym rozdrobnieniu i zupełność $Z$
+dają istnienie całki RS; stałe cechowanie daje
+zgodność z KS, a oszacowanie sum daje nierówność.
+Dla $G$ prawostronnie ciągłej miarę $m_G$ rozszerzamy
+na uzupełnienie przez $|m_G|$.
+Wzór dla funkcji prostych jest dobrze określony
+dzięki rozdrabnianiu i addytywności $m_G$; jego
+norma jest ograniczona przez
+$\|B\|\sum_j\|v_j\||m_G|(A_j)$.
+Zatem przedłuża się jednoznacznie przez gęstość
+funkcji prostych w $L^1(|m_G|;E)$ do ograniczonego
+operatora liniowego do zupełnej przestrzeni $Z$.
+Dla składnika $v_j\chi_{A_j}$ zgodność z KS
+wynika ze zgodności skalarnej funkcji
+$\chi_{A_j}$ względem wektorowego integratora
+w wniosku \ref{rtpc:cor:vector-integrator-ks}
+oraz ciągłości operatora $B(v_j,\cdot)$.
+Dla skończonej sumy wybieramy wspólne cechowanie.
+Dla ogólnej $f$ i funkcji prostej $s$ norma
+różnicy sum jest ograniczona przez
+$\|B\|S(\|f-s\|,V;\mathcal P)$, gdyż każdy
+przyrost $G$ ma normę nie większą od przyrostu $V$.
+Z twierdzenia \ref{ma1:kh:thm:ks-positive-measure-l1}
+możemy zapewnić, by ta skalarna suma była
+dowolnie bliska $\int\|f-s\|\,\mathrm d\mu_V$,
+gdzie $\mu_V=|m_G|$.
+Wybierając $s$ z dowolnie małym błędem $L^1$,
+a potem wspólne cechowanie, kontrolujemy różnicę
+sum dla $f,s$, błąd sumy dla $s$ i różnicę
+ich całek względem miary. Otrzymujemy zbieżność
+do zdefiniowanego przedłużenia.
+\end{proof}
+
+\begin{wniosek}[Całkowanie przez części przy parowaniu]
+\label{rtpc:cor:bilinear-stieltjes-parts}
+Jeśli w powyższych oznaczeniach $f$ i $G$ są
+ciągłe i mają skończone wahanie, to
+\[
+ \int_a^b B(f,\mathrm dG)+\int_a^b B(\mathrm df,G)
+ =B(f(b),G(b))-B(f(a),G(a)),
+\]
+gdzie druga całka jest zdefiniowana przez
+parowanie $(v,e)\mapsto B(e,v)$.
+\end{wniosek}
+\begin{proof}
+Obie całki RS istnieją z poprzedniego twierdzenia.
+Dla dowolnego podziału dwuliniowość daje
+\[
+ \begin{split}
+ B(f(x_i),G(x_i))-B(f(x_{i-1}),G(x_{i-1}))
+ ={}&B(f(x_{i-1}),G(x_i)-G(x_{i-1}))\\
+ &+B(f(x_i)-f(x_{i-1}),G(x_i)).
+ \end{split}
+\]
+Po zsumowaniu lewa strona teleskopuje.
+Prawa strona jest sumą dwóch sum RS, pierwszej
+ze znacznikami lewymi i drugiej z prawymi.
+Przechodząc do granicy przy średnicy dążącej
+do zera, uzyskujemy tożsamość.
+\end{proof}
+
 \begin{uwaga}
 Własność Radona--Nikodyma jest potrzebna do ogólnej
 reprezentacji miary wektorowej przez gęstość Bochnera
@@ -274,3 +422,42 @@ konstrukcji całki względem miary wektorowej o skończonej
 wariacji. Miary o nieskończonej wariacji wymagają innej
 teorii całkowalności, opartej m.in. na półwariacji.
 \end{uwaga}
+
+\begin{wniosek}[Gęstość Bochnera i całka względem miary wektorowej]
+\label{rtpc:cor:vector-stieltjes-density}
+Jeżeli $m_G(A)=\int_A w\,\mathrm d\mu$ dla
+$w\in L^1(\mu;F)$, gdzie $\mu$ jest skończoną
+miarą dodatnią na $[a,b]$, i $f$ jest całkowalna
+Bochnera względem $|m_G|$, to
+\[
+ \int B(f,\mathrm dm_G)=\int B(f(t),w(t))\,\mathrm d\mu(t).
+\]
+Przyjmujemy przedstawiciela $f$ mierzalnego silnie
+względem $\mu$ lub jego wersję równą mu $|m_G|$-prawie
+wszędzie, zerową na $\{w=0\}$.
+\end{wniosek}
+\begin{proof}
+Z twierdzenia \ref{thm:bochner-measure15b} mamy
+$|m_G|(A)=\int_A\|w\|\,\mathrm d\mu$.
+Na zbiorze $\{\|w\|>0\}$ miary $\mu$ i $|m_G|$
+mają te same zbiory zerowe. Zatem po wyborze
+przedstawicieli względem uzupełnienia $\mu$
+można uzyskać silną mierzalność $f$ przez
+aproksymację prostą względem $|m_G|$ na tym
+zbiorze i przedłużenie zerem. Istotnie, każdy
+zbiór mierzalny w uzupełnieniu $|m_G|$ po
+przecięciu z $\{\|w\|>0\}$ jest mierzalny
+w uzupełnieniu $\mu$, ponieważ odpowiadające
+zbiory zerowe na tym zbiorze są te same.
+Ciągłość $B$ i aproksymacje proste obu funkcji
+dają silną mierzalność $B(f,w)$, zaś
+$\int\|B(f,w)\|\,\mathrm d\mu\le
+\|B\|\int\|f\|\,\mathrm d|m_G|<\infty$.
+Dla funkcji prostej $s$ wzór wynika z przemienności
+całki Bochnera z każdym $B(v_j,\cdot)$.
+Dla ogólnej $f$ wybieramy funkcje proste
+$s_n\to f$ w $L^1(|m_G|;E)$.
+Różnica całek po każdej stronie ma normę
+nie większą od $\|B\|\int\|f-s_n\|\,\mathrm d|m_G|$,
+więc przejście do granicy daje tezę.
+\end{proof}
