@@ -78,11 +78,13 @@ def check_process_snapshot(pid, target):
 
 
 MEMORY_MIB = 512
+CPU_EQUIVALENTS = 1
 
 
 def fixture_profile():
     raw = json.loads(profile(b"weights"))
     raw["limits"]["ram_mib"] = MEMORY_MIB
+    raw["limits"]["cpu_threads"] = CPU_EQUIVALENTS
     return json.dumps(raw).encode("utf-8")
 
 
@@ -157,6 +159,8 @@ def exercise_local_http(expected_runtime_sha256, host_pid, memory_group_path=Non
                         result["memory_group_identity"] == (info.st_dev, info.st_ino) and
                         result["memory_limit_bytes"] == MEMORY_MIB * 1024**2,
                         "missing integrated cgroup evidence")
+                require((result["cpu_quota_us"], result["cpu_period_us"]) == (100000, 100000),
+                        "missing integrated CPU quota evidence")
                 require(result["limits_enforced"] is False, "unexpected limits authority")
             require(result["reported_version"] == "0.1.2", "wrong fixture version")
             for flag in ("offline_verified", "runtime_verified", "runtime_version_verified",
@@ -220,7 +224,8 @@ with subprocess.Popen(
     with open("/proc/self/exe", "rb") as executable:
         expected_runtime_sha256 = hashlib.file_digest(executable, "sha256").hexdigest()
     with ExitStack() as stack:
-        group = lean_cgroup.ProcessGroup.create(MEMORY_MIB) if use_memory_group else None
+        group = (lean_cgroup.ProcessGroup.create(MEMORY_MIB, cpu_equivalents=CPU_EQUIVALENTS)
+                 if use_memory_group else None)
         if group is not None:
             def clean_group():
                 require(not group.kill_and_remove(), "unexpected surviving cgroup processes")
@@ -296,9 +301,11 @@ with subprocess.Popen(
                     info = group.path.stat()
                     for member in (pid, descendant_pid):
                         observed = lean_cgroup.observe_process_memory_group(
-                            member, group.path, MEMORY_MIB, outer_deadline=time.monotonic() + 5)
+                            member, group.path, MEMORY_MIB, outer_deadline=time.monotonic() + 5,
+                            cpu_equivalents=CPU_EQUIVALENTS)
                         require(observed["status"] == "memory_group_snapshot_observed" and
-                                observed["memory_group_identity"] == (info.st_dev, info.st_ino),
+                                observed["memory_group_identity"] == (info.st_dev, info.st_ino) and
+                                (observed["cpu_quota_us"], observed["cpu_period_us"]) == (100000, 100000),
                                 "cgroup member observation failed: " + str(observed["error"]))
                     outside = lean_cgroup.observe_process_memory_group(
                         os.getpid(), group.path, MEMORY_MIB)
@@ -331,6 +338,7 @@ with subprocess.Popen(
     print("ATLAS_NATIVE_NETNS_BRACKETED_HTTP_OBSERVED: namespace sampled before and after version exchange; offline unverified")
     if use_memory_group:
         print("ATLAS_NATIVE_NETNS_CGROUP_HTTP_OBSERVED: same fixture process, network and memory snapshots; offline unverified")
+        print("ATLAS_NATIVE_NETNS_CPU_HTTP_OBSERVED: CPU bandwidth sampled across HTTP; offline unverified")
 
 
 if __name__ == "__main__":

@@ -80,6 +80,8 @@ class ProcessVersionTests(unittest.TestCase):
             self.assertFalse(result["memory_group_observed_across_exchange"])
             self.assertIsNone(result["memory_group_identity"])
             self.assertIsNone(result["memory_limit_bytes"])
+            self.assertIsNone(result["cpu_quota_us"])
+            self.assertIsNone(result["cpu_period_us"])
         return result, requests
 
     def digest(self):
@@ -186,7 +188,8 @@ class ProcessVersionTests(unittest.TestCase):
             return
         group = Path("/fixture/matlib-lean-test")
         initial = {"status": "memory_group_snapshot_observed",
-                   "memory_group_identity": (1, 2), "memory_limit_bytes": 8192 * 1024**2}
+                   "memory_group_identity": (1, 2), "memory_limit_bytes": 8192 * 1024**2,
+                   "cpu_quota_us": 400000, "cpu_period_us": 100000}
         rejected = {"status": "blocked", "error": "memory_group_membership_mismatch"}
         changed = {**initial, "memory_group_identity": (1, 3)}
         for samples, expected, sent in (
@@ -195,6 +198,12 @@ class ProcessVersionTests(unittest.TestCase):
                 ([initial, changed], "memory_group_snapshot_changed", observe.wire._REQUEST),
                 ([initial, {**initial, "memory_limit_bytes": 512}], "memory_group_snapshot_changed",
                  observe.wire._REQUEST),
+                ([initial, {**initial, "cpu_quota_us": 200000}], "memory_group_snapshot_changed",
+                 observe.wire._REQUEST),
+                ([initial, {**initial, "cpu_period_us": 50000}], "memory_group_snapshot_changed",
+                 observe.wire._REQUEST),
+                ([initial, {"status": "blocked", "error": "cpu_group_control_mismatch"}],
+                 "cpu_group_control_mismatch", observe.wire._REQUEST),
                 ([initial, initial], "runtime_attestation_required", observe.wire._REQUEST)):
             with self.subTest(expected=expected, samples=samples):
                 deadline = time.monotonic() + 30
@@ -207,11 +216,14 @@ class ProcessVersionTests(unittest.TestCase):
                 self.assertEqual(sample.call_count, len(samples))
                 for call in sample.call_args_list:
                     self.assertEqual(call.args, (os.getpid(), group, 8192))
+                    self.assertEqual(call.kwargs["cpu_equivalents"], 4)
                     self.assertEqual(call.kwargs["outer_deadline"], deadline)
                 if expected == "runtime_attestation_required":
                     self.assertTrue(result["memory_group_observed_across_exchange"])
                     self.assertEqual(result["memory_group_identity"], (1, 2))
                     self.assertEqual(result["memory_limit_bytes"], 8192 * 1024**2)
+                    self.assertEqual((result["cpu_quota_us"], result["cpu_period_us"]),
+                                     (400000, 100000))
 
     def test_real_process_observation_does_not_bind_peer(self):
         if sys.platform != "linux":

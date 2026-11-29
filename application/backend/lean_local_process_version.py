@@ -37,7 +37,8 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
     Optional paired trusted namespace descriptors add leader snapshots before
     and after HTTP, not proof of continuous isolation or socket provenance.
     An optional trusted cgroup path adds membership and memory snapshots,
-    using the profile RAM limit. No CPU/GPU or continuous containment proof.
+    using the profile RAM limit and cpu_threads as aggregate CPU bandwidth.
+    No thread-count, GPU or continuous containment proof.
     """
     base = version.validate_version_reply(raw_profile, b"", http_status=0,
                                           content_type="")
@@ -47,7 +48,8 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
                 network_namespace_observed_across_exchange=False,
                 network_namespace_identity=None,
                 memory_group_observed_across_exchange=False,
-                memory_group_identity=None, memory_limit_bytes=None)
+                memory_group_identity=None, memory_limit_bytes=None,
+                cpu_quota_us=None, cpu_period_us=None)
 
     def reject(error):
         return {**base, "error": error}
@@ -97,11 +99,13 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
             memory_requested = memory_group_path is not None
             memory_key = None
             memory_bytes = None
+            cpu_quota = cpu_period = None
 
             def memory_snapshot():
                 return cgroup.observe_process_memory_group(
                     pid, memory_group_path, checked["profile"]["limits"]["ram_mib"],
-                    outer_deadline=deadline)
+                    outer_deadline=deadline,
+                    cpu_equivalents=checked["profile"]["limits"]["cpu_threads"])
 
             def guard():
                 if identity._exited(pidfd):
@@ -145,6 +149,8 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
                     return reject(before_memory["error"])
                 memory_key = before_memory["memory_group_identity"]
                 memory_bytes = before_memory["memory_limit_bytes"]
+                cpu_quota = before_memory["cpu_quota_us"]
+                cpu_period = before_memory["cpu_period_us"]
                 error = guard()
                 if error:
                     return reject(error)
@@ -175,7 +181,9 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
                 if after_memory["status"] != "memory_group_snapshot_observed":
                     return reject(after_memory["error"])
                 if (after_memory["memory_group_identity"] != memory_key
-                        or after_memory["memory_limit_bytes"] != memory_bytes):
+                        or after_memory["memory_limit_bytes"] != memory_bytes
+                        or after_memory["cpu_quota_us"] != cpu_quota
+                        or after_memory["cpu_period_us"] != cpu_period):
                     return reject("memory_group_snapshot_changed")
             error = guard()
             if error:
@@ -193,4 +201,5 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
             "network_namespace_identity": namespace_key,
             "memory_group_observed_across_exchange": memory_requested,
             "memory_group_identity": memory_key, "memory_limit_bytes": memory_bytes,
+            "cpu_quota_us": cpu_quota, "cpu_period_us": cpu_period,
             "peer_process_bound": False, "error": "runtime_attestation_required"}
