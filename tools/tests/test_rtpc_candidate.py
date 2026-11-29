@@ -22,6 +22,7 @@ SOURCE_DIR = {
     "DT": "distribution_theory",
     "LA": "linear_algebra",
     "AM1": "mathematical_analysis_i",
+    "AM2": "mathematical_analysis_ii",
     "AMII": "mathematical_analysis_ii",
     "AF": "functional_analysis",
     "FA": "functional_analysis",
@@ -104,6 +105,7 @@ class Candidate(unittest.TestCase):
         for p in sorted(audited):
             for prefix,num,label in ATLAS.findall(read(p)):
                 with self.subTest(file=p.name, label=label):
+                    self.assertIn(prefix, SOURCE_DIR, f"Unknown atlas prefix: {prefix}")
                     matches = list((ROOT / "chapters/pl" / SOURCE_DIR[prefix]).glob(num + "-*.tex"))
                     self.assertEqual(len(matches), 1)
                     self.assertIn(label, labels(read(matches[0])))
