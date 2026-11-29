@@ -62,7 +62,7 @@ Pochodne funkcji charakterystycznych, dystrybucyjna postać wzoru Gaussa, przyk�
 
 #### DT-09 — Transformacja Fouriera w przestrzeniach Schwartza i L1
 
-**AKTYWNY — pierwszy czysty audyt po korekcie (1/2), integracja DT/HA i terminologia PASS; drugi audyt, kontrolny, końcowa kompilacja i PDF otwarte.** [Raport](../../audits/distribution_theory_ch09_detail_2026-11-30.md). Dawny DT-09. [Źródło](../../chapters/pl/distribution_theory/09-transformacja-fouriera-schwartz-l1.tex).
+**AKTYWNY — dwa czyste audyty po korekcie (2/2), integracja DT/HA i terminologia PASS; sceptyczny kontrolny, końcowa kompilacja i PDF otwarte.** [Raport](../../audits/distribution_theory_ch09_detail_2026-11-30.md). Dawny DT-09. [Źródło](../../chapters/pl/distribution_theory/09-transformacja-fouriera-schwartz-l1.tex).
 
 Iteracje transformacji Fouriera i odbicie, sprzężenie zespolone, transformata iloczynu w przestrzeni Schwartza, wielowymiarowy Gauss z macierzą dodatnio określoną, transformata pochodnych słabych w L1 oraz wewnętrzne odsyłacze do ciągłości translacji w DT-07. Jednostajna ciągłość transformaty w L1, punktowa zbieżność regularyzacji Gaussa w punktach ciągłości oraz norma, gęstość i właściwość obrazu transformacji w C0 z konstrukcją wielomianów o współczynnikach ±1 i nieciągłością odwrotności.
 
