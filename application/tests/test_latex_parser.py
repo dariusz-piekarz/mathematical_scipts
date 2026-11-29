@@ -267,6 +267,33 @@ class ParserTests(unittest.TestCase):
         ):
             self.assertIn(target, targets)
 
+    def test_operator_theory_fourteenth_chapter_references(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/operator_theory/14-miary-spektralne-i-borelowski-rachunek-funkcyjny.tex"
+        doc = parse_document(path.read_text(encoding="utf-8"), str(path))
+        self.assertEqual(doc.id, "OP-14")
+        self.assertEqual(doc.domain, "teoria operatorów")
+        targets = {r.target for r in doc.references}
+        for target in (
+            "thm:op13-continuous-calculus",
+            "lem:op13-stone-weierstrass",
+            "def:op14-pvm",
+            "lem:op14-cyclic-model",
+            "lem:op14-pvm-integral",
+            "thm:op14-spectral-normal",
+            "thm:op14-spectral-support",
+            "ex:op10-multiplication-continuous",
+            "thm:op03-polar",
+            "cor:op13-positive-projections",
+            "thm:op03-positive-root",
+            "thm:op11-riesz-schauder",
+            "thm:op14-borel-convergence",
+            "ME-21::thm:riesz-complex-21",
+            "LA-14::thm:lin14-spectral-projections",
+            "ME-21::thm:riesz-positive-21",
+        ):
+            self.assertIn(target, targets)
+
     def test_nested_arguments(self):
         x = r"{Tytuł z {zagnieżdżeniem} oraz \textbf{tekstem}}"
         self.assertEqual(grouped(x, 0), (x[1:-1], len(x)))
