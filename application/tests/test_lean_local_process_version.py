@@ -22,11 +22,13 @@ class ProcessVersionTests(unittest.TestCase):
             port = listener.getsockname()[1]
             requests = []
             errors = []
+            accepted = threading.Event()
 
             def serve():
                 try:
                     with listener.accept()[0] as peer:
                         peer.settimeout(5)
+                        accepted.set()
                         received = bytearray()
                         while b"\r\n\r\n" not in received:
                             part = peer.recv(1024)
@@ -45,6 +47,7 @@ class ProcessVersionTests(unittest.TestCase):
             thread.start()
             connection = socket.create_connection(("127.0.0.1", port), timeout=5)
             try:
+                self.assertTrue(accepted.wait(5))
                 with patch.object(observe.wire, "_PORT", port):
                     result = observe.observe_version(
                         profile(b"weights"), connection, pid=os.getpid() if pid is None else pid,
@@ -65,6 +68,8 @@ class ProcessVersionTests(unittest.TestCase):
             self.assertFalse(result["process_observed_across_exchange"])
             self.assertIsNone(result["reported_version"])
             self.assertIsNone(result["version_reply_sha256"])
+            self.assertFalse(result["peer_descriptor_observed_before_exchange"])
+            self.assertIsNone(result["peer_socket_inode"])
         return result, requests
 
     def digest(self):
@@ -85,10 +90,12 @@ class ProcessVersionTests(unittest.TestCase):
         result, requests = self.exchange(digest=self.digest())
         self.assertEqual(result["status"], "version_reply_with_process_observation")
         self.assertTrue(result["process_observed_across_exchange"])
+        self.assertTrue(result["peer_descriptor_observed_before_exchange"])
+        self.assertGreater(result["peer_socket_inode"], 0)
         self.assertEqual(result["reported_version"], "0.1.2")
         self.assertEqual(requests, [observe.wire._REQUEST])
 
-    def test_unrelated_child_exit_during_real_exchange_suppresses_reply(self):
+    def test_unrelated_live_child_blocks_before_http(self):
         if sys.platform != "linux":
             self.assertEqual(self.exchange()[0]["error"], "process_platform_unsupported")
             return
@@ -96,14 +103,9 @@ class ProcessVersionTests(unittest.TestCase):
                               stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
                               stderr=subprocess.DEVNULL) as child:
             try:
-                def exit_child():
-                    child.terminate()
-                    child.wait(timeout=5)
-
-                result, requests = self.exchange(pid=child.pid, digest=self.digest(),
-                                                  after_reply=exit_child)
-                self.assertEqual(result["error"], "process_exited")
-                self.assertEqual(requests, [observe.wire._REQUEST])
+                result, requests = self.exchange(pid=child.pid, digest=self.digest())
+                self.assertEqual(result["error"], "peer_descriptor_not_found")
+                self.assertEqual(requests, [b""])
             finally:
                 if child.poll() is None:
                     child.kill()
@@ -153,3 +155,38 @@ class ProcessVersionTests(unittest.TestCase):
         self.assertEqual(calls, 2)
         self.assertEqual(requests, [observe.wire._REQUEST])
         self.assertEqual(result["error"], "process_snapshot_io_error")
+
+    def test_peer_failure_blocks_before_http(self):
+        if sys.platform != "linux":
+            self.assertEqual(self.exchange()[0]["error"], "process_platform_unsupported")
+            return
+        with patch.object(observe.peer, "observe_tcp_peer",
+                          return_value={"status": "blocked", "error": "peer_snapshot_changed"}) as sampled:
+            result, requests = self.exchange(digest=self.digest())
+            self.assertEqual(result["error"], "peer_snapshot_changed")
+            self.assertEqual(requests, [b""])
+            self.assertEqual(sampled.call_count, 1)
+            self.assertIn("outer_deadline", sampled.call_args.kwargs)
+
+    def test_liveness_failure_after_http_suppresses_all_evidence(self):
+        if sys.platform != "linux":
+            self.assertEqual(self.exchange()[0]["error"], "process_platform_unsupported")
+            return
+        original = observe.wire.read_connected_version
+        completed = threading.Event()
+        actual_exited = observe.identity._exited
+
+        def exchange(*args, **kwargs):
+            result = original(*args, **kwargs)
+            self.assertEqual(result["status"], "version_reply_matches_profile")
+            completed.set()
+            return result
+
+        def exited(pidfd):
+            return completed.is_set() or actual_exited(pidfd)
+
+        with patch.object(observe.wire, "read_connected_version", side_effect=exchange), \
+                patch.object(observe.identity, "_exited", side_effect=exited):
+            result, requests = self.exchange(digest=self.digest())
+            self.assertEqual(result["error"], "process_exited")
+            self.assertEqual(requests, [observe.wire._REQUEST])

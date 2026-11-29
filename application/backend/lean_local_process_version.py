@@ -2,8 +2,9 @@
 
 The trusted caller supplies the PID and an exclusively transferred fresh TCP
 connection. Holding a pidfd prevents accepting PID reuse across the exchange.
-This does NOT establish that the TCP peer belongs to that PID, or prove
-isolation, unchanged exec between samples, model identity or authorization.
+A pre-request TCP descriptor snapshot links the observed PID to a sampled
+established connection. It does NOT prove exclusive or continuous possession,
+response authorship, isolation, unchanged exec, model identity or authorization.
 """
 from __future__ import annotations
 
@@ -14,6 +15,7 @@ from contextlib import ExitStack
 
 from backend import lean_local_process_identity as identity
 from backend import lean_local_runtime as runtime
+from backend import lean_local_tcp_peer as peer
 from backend import lean_local_runtime_version as version
 from backend import lean_local_version_transport as wire
 
@@ -24,7 +26,8 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
     base = version.validate_version_reply(raw_profile, b"", http_status=0,
                                           content_type="")
     base.update(process_observed_across_exchange=False,
-                process_executable_sha256=None, peer_process_bound=False)
+                process_executable_sha256=None, peer_process_bound=False,
+                peer_descriptor_observed_before_exchange=False, peer_socket_inode=None)
 
     def reject(error):
         return {**base, "error": error}
@@ -68,6 +71,15 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
             error = guard()
             if error:
                 return reject(error)
+            descriptor = peer.observe_tcp_peer(raw_profile, connection, pid=pid,
+                                               outer_deadline=deadline)
+            if descriptor["status"] != "peer_descriptor_snapshot_observed":
+                return reject(descriptor["error"])
+            error = guard()
+            if error:
+                return reject(error)
+            # The wire layer consumes the socket and requires EOF. ESTABLISHED
+            # cannot honestly be sampled after EOF; retain only pre-request evidence.
             observed = wire.read_connected_version(raw_profile, connection,
                                                    outer_deadline=deadline)
             error = guard()
@@ -92,4 +104,6 @@ def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
     return {**observed, "status": "version_reply_with_process_observation",
             "process_observed_across_exchange": True,
             "process_executable_sha256": first["process_executable_sha256"],
+            "peer_descriptor_observed_before_exchange": True,
+            "peer_socket_inode": descriptor["peer_socket_inode"],
             "peer_process_bound": False, "error": "runtime_attestation_required"}
