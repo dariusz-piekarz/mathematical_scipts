@@ -12,7 +12,7 @@ Zachować etykiety, aliasy, dowody i istniejące źródła. Nie dublować DT, HA
 
 #### DT-01 — Przestrzenie funkcji gładkich i przestrzeń Schwartza
 
-**ISTNIEJE — audyt pokrycia.** Dawny DT-01. [Źródło](../../chapters/pl/distribution_theory/01-przestrzenie-funkcji-gladkich-i-schwartza.tex).
+**AKTYWNY — rozpoczęto ponowny audyt szczegółowości według standardu DG-01; kompilacja i kontrola niezależna po poprawkach oczekują.** Dawny DT-01. [Źródło](../../chapters/pl/distribution_theory/01-przestrzenie-funkcji-gladkich-i-schwartza.tex).
 
 Zachować istniejące wyniki; zweryfikować kompletność i szczegółowość dowodów, przykłady i odsyłacze.
 
@@ -168,7 +168,7 @@ Wzór odwrotny, całka Bromwicha z hipotezami, odwracanie Fouriera, przesuwanie 
 
 #### DT-26 — Transformacja Laplace'a dystrybucji
 
-**AKTYWNY — audyt szczegółowy i kontrolny, samodzielna kompilacja oraz kontrola PDF zakończone; walidacja integracyjna oczekuje.** [Źródło](../../chapters/pl/distribution_theory/26-transformacja-laplacea-dystrybucji.tex).
+**AKTYWNY — audyt szczegółowy i kontrolny, samodzielna kompilacja, kontrola PDF oraz walidacja integracyjna zakończone.** [Źródło](../../chapters/pl/distribution_theory/26-transformacja-laplacea-dystrybucji.tex). [Test integracyjny PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46306713985).
 
 Transformata Laplace'a dystrybucji o odpowiednim nośniku i wzroście, tłumienie wykładnicze, pochodne, splot, jednoznaczność i przykłady.
 
