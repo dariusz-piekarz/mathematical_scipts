@@ -142,7 +142,7 @@ Uzupełnić rozwiązania fundamentalne operatorów o stałych współczynnikach,
 
 #### DT-22 — Dystrybucje na rozmaitościach i operacje geometryczne
 
-**NOWY.** Dawny DT-22.
+**AKTYWNY — audyt matematyczny, samodzielna kompilacja i kontrola rysunku zakończone; walidacja integracyjna oczekuje.** [Źródło](../../chapters/pl/distribution_theory/22-dystrybucje-na-rozmaitosciach.tex).
 
 Dystrybucje na rozmaitościach: gęstości, mapy, lokalizacja, podział jedności, nośniki, transport przez dyfeomorfizmy i podstawowe operacje.
 
