@@ -165,9 +165,9 @@ class Chapter30(unittest.TestCase):
             self.assertIn(step,s)
         self.assertIn(r"\label{rtpc:cor:bochner-arbitrary-variation}", s)
         proof = rtpc_block('chapters/pl/extended_differentiation_integration/22-calki-bochnera-pettisa-dunforda-i-gelfanda-oraz-miary-wektorowe.tex', "rtpc:cor:bochner-arbitrary-variation")
-        self.assertIn(r"|\nu_f|(A)=\int_A\|f\|\,\mathrm d\mu", proof)
+        self.assertIn(r"|\nu_f|(A)=\int_A\|f(s)\|\,\mathrm d\mu(s)", proof)
         self.assertIn(r"\|f-s\|_1<\varepsilon", proof)
-        self.assertIn(r"\int_A\|f\|\,\mathrm d\mu-2\varepsilon", proof)
+        self.assertIn(r"\int_A\|f(s)\|\,\mathrm d\mu(s)-2\varepsilon", proof)
         self.assertIn(r"Dowolność $\varepsilon$ daje tezę", proof)
 
 
