@@ -42,3 +42,7 @@ Dodano osobny rozdział: Pf i wPf na prostopadłościanach, równoważność z p
 ## Iteracja 8 — weryfikacja źródłowa i rachunek Pfeffera
 
 Sprawdzono definicje Pf/M w pracy Kurzweila–Jarníka (1992) oraz R/R* w pracy Malý'ego–Pfeffera (2016), poprawiono numery odsyłaczy (addytywność 3.14, wymiar jeden 3.6), rozróżniono sklejanie od addytywności charge. Wyodrębniono lemat prawie wypełniający jako wynik z literatury i podano dowód jednoznaczności R*, liniowości, dodatniości, warunkowego przechodzenia do granicy przy wspólnym cechowaniu, postaci Stokesa na zbiorach BV. Przywołano dokładne twierdzenie o podstawieniu bi-Lipschitzowskim. Nadal brak pełnych dowodów geometrycznych, ogólnego podstawienia i silniejszego Gaussa–Greena, kompilacji oraz CI.
+
+## Iteracja 9 — geometria kostek i dodatniość charge
+
+Dodano samodzielny dowód izoperymetryczności kostek (nierówność Poincarégo L1 przez odcinki współrzędnych, oszacowanie śladu, aproksymacja splotem we wnętrzu i dolna półciągłość wariacji), aproksymację kostkową zbiorów BV z jednostajnie ograniczonym obwodem (średnie siatkowe, przesunięcia BV, wybór poziomu), oraz dowód kryterium dodatniości charge na kostkach. W lemacie prawie wypełniającym pozostaje przywołany wynik dla cechowania o zbiorze zer sigma-skończonej miary Hausdorffa. Zweryfikowano treść lematów 2.4, 3.1 i propozycji 3.4 w tekście pracy Malý–Pfeffer 2016; podgląd obrazów stron PDF zwrócił błąd 502. Brak kompilacji, CI i pełnego audytu.
