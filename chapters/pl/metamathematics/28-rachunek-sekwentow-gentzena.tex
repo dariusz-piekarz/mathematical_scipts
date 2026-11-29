@@ -1,0 +1,278 @@
+\chapter{Rachunek sekwentów Gentzena}\label{ch:mmt-sequent-calculus}
+
+\section{Od dedukcji naturalnej do sekwentów}
+W dedukcji naturalnej (rozdział~\ref{ch:natural-deduction} w teorii modeli) śledzimy otwarte założenia i ich rozładowywanie. W rachunku sekwentów zapisujemy kontekst założeń i konkluzji bezpośrednio w każdym węźle drzewa dowodu. Dzięki temu można badać przekształcenia dowodów, a nie tylko zbiór ich konkluzji.
+
+Ustalamy język pierwszego rzędu bez wbudowanych reguł równości, ze spójnikami $\land,\lor,\to,\bot$ i kwantyfikatorami $\forall,\exists$. Negacja $\neg A$ jest skrótem $A\to\bot$, a równoważność $A\leftrightarrow B$ skrótem $(A\to B)\land(B\to A)$. Formuły atomowe obejmują dowolne symbole predykatów. Równość logiczną omówimy osobno; jej reguły nie będą domyślnie należeć do rachunku przeznaczonego do eliminacji cięcia.
+
+\begin{definicja}[Sekwent]\label{def:mmt-sequent}
+Kontekst jest skończonym multizbiorem formuł, czyli przypisuje każdej formule jej krotność w $\N$, z niezerowymi krotnościami tylko dla skończenie wielu formuł. Przez $\Gamma,\Pi$ oznaczamy sumę multizbiorów, a przez $\Gamma,A$ dodanie jednego wystąpienia $A$. Sekwent ma postać
+\[
+ \Gamma\Rightarrow\Delta.
+\]
+Lewą stronę nazywamy poprzednikiem, prawą następnikiem. W rachunku klasycznym LK oba konteksty są dowolne, także puste. W rachunku intuicjonistycznym LJ następnik zawiera dokładnie jedną formułę; zapisujemy $\Gamma\Rightarrow C$. W LJ sprzeczność wyrażamy przez następnik $\bot$, zamiast dopuszczać pusty następnik.
+\end{definicja}
+
+Przecinek nie jest spójnikiem wewnątrz formuły. Na przykład $A,B\Rightarrow C,D$ w LK wyraża semantycznie, że jeśli $A$ i $B$ są prawdziwe, to przynajmniej jedna z formuł $C,D$ jest prawdziwa. Nie wymaga prawdziwości obu. W LJ sekwent $A,B\Rightarrow C$ odpowiada intuicjonistycznemu wnioskowaniu z dwóch przesłanek do jednej konkluzji.
+
+\begin{definicja}[Wyprowadzenie i jego wysokość]\label{def:mmt-sequent-derivation}
+Wyprowadzenie to skończone drzewo, którego liście są sekwentami początkowymi, a każdy węzeł wewnętrzny jest konkluzją jednej z reguł zastosowanej do jego bezpośrednich poprzedników (przesłanek). Wysokość liścia wynosi $0$; wysokość węzła wewnętrznego wynosi jeden plus maksimum wysokości jego przesłanek. Piszemy $\vdash_{\mathrm{LK}}\Gamma\Rightarrow\Delta$ albo $\vdash_{\mathrm{LJ}}\Gamma\Rightarrow C$, gdy istnieje odpowiednie wyprowadzenie.
+\end{definicja}
+
+\section{Reguły strukturalne}
+\begin{definicja}[Reguły strukturalne LK]\label{def:mmt-lk-structural}
+Sekwenty początkowe to $A\Rightarrow A$ dla dowolnej formuły $A$ oraz $\bot\Rightarrow$.
+Przyjmujemy reguły osłabiania i kontrakcji:
+\[
+ \frac{\Gamma\Rightarrow\Delta}{\Gamma,A\Rightarrow\Delta}(WL)
+ \qquad
+ \frac{\Gamma\Rightarrow\Delta}{\Gamma\Rightarrow\Delta,A}(WR)
+\]
+\[
+ \frac{\Gamma,A,A\Rightarrow\Delta}{\Gamma,A\Rightarrow\Delta}(CL)
+ \qquad
+ \frac{\Gamma\Rightarrow\Delta,A,A}{\Gamma\Rightarrow\Delta,A}(CR).
+\]
+Reguła cięcia ma postać
+\[
+ \frac{\Gamma\Rightarrow\Delta,A\qquad A,\Pi\Rightarrow\Lambda}
+ {\Gamma,\Pi\Rightarrow\Delta,\Lambda}(\mathrm{Cut}).
+\]
+Nie ma osobnej reguły wymiany, ponieważ konteksty są multizbiorami: kolejność nie jest częścią danych sekwentu.
+\end{definicja}
+
+Osłabienie umożliwia dodanie niewykorzystanego założenia lub dodatkowej dopuszczalnej konkluzji. Kontrakcja pozwala złączyć dwa wystąpienia tej samej formuły. Cięcie eliminuje formułę pośrednią $A$ z konkluzji, choć używa jej w obu przesłankach. Nie jest ono regułą usuwania dowolnego założenia: jego pierwsza przesłanka musi dostarczać odpowiednie uzasadnienie.
+
+\begin{definicja}[Reguły strukturalne LJ]\label{def:mmt-lj-structural}
+Sekwenty początkowe to $A\Rightarrow A$ oraz $\bot\Rightarrow C$ dla dowolnych $A,C$. Reguły $WL,CL$ są takie jak w LK z pojedynczym następnikiem. Cięcie ma postać
+\[
+ \frac{\Gamma\Rightarrow A\qquad A,\Pi\Rightarrow C}
+ {\Gamma,\Pi\Rightarrow C}(\mathrm{Cut}).
+\]
+Nie przyjmujemy prawostronnego osłabiania ani kontrakcji; następnik zawiera dokładnie jedną formułę.
+\end{definicja}
+
+\begin{lemat}[Operacje na całych kontekstach]\label{lem:mmt-sequent-contexts}
+W obu rachunkach można dodać dowolny skończony kontekst po lewej i zmniejszyć krotności formuł do dowolnych dodatnich krotności, nie usuwając ich całkowicie. W LK to samo dotyczy prawej strony. Operacje te nie wprowadzają cięcia.
+\end{lemat}
+\begin{proof}
+Dla dodawanego multizbioru wykonujemy osłabienie osobno dla każdego jego wystąpienia. Aby zmniejszyć krotność formuły z $r$ do $s$, gdzie $1\leq s\leq r$, wykonujemy $r-s$ kontrakcji, pozostawiając pozostałe wystąpienia w kontekście. Powtarzamy tę operację dla skończenie wielu formuł. Wymiana nie jest potrzebna, gdyż suma multizbiorów jest przemienna. Wszystkie użyte reguły są strukturalne i różne od cięcia.
+\end{proof}
+\begin{uwaga}
+Regułę nazywamy dopuszczalną, jeśli z istnienia wyprowadzeń przesłanek wynika istnienie wyprowadzenia konkluzji, a wyprowadzalną, jeśli istnieje jednolity skończony schemat wyprowadzenia konkluzji z tych przesłanek. Dopuszczalność może wymagać przekształcenia całych wyprowadzeń. W następnym rozdziale badamy dopuszczalność cięcia w rachunku, w którym usunięto je z listy reguł.
+\end{uwaga}
+
+\section{Reguły logiczne LK}
+\begin{definicja}[Reguły zdaniowe LK]\label{def:mmt-lk-prop}
+Wybieramy wersję z kontekstami rozdzielanymi między przesłanki reguł dwuprzesłankowych:
+\[
+ \frac{\Gamma,A,B\Rightarrow\Delta}
+ {\Gamma,A\land B\Rightarrow\Delta}(\land L)
+ \qquad
+ \frac{\Gamma\Rightarrow\Delta,A\qquad
+       \Pi\Rightarrow\Lambda,B}
+ {\Gamma,\Pi\Rightarrow\Delta,\Lambda,A\land B}(\land R).
+\]
+\[
+ \frac{\Gamma,A\Rightarrow\Delta\qquad
+       \Pi,B\Rightarrow\Lambda}
+ {\Gamma,\Pi,A\lor B\Rightarrow\Delta,\Lambda}(\lor L)
+ \qquad
+ \frac{\Gamma\Rightarrow\Delta,A,B}
+ {\Gamma\Rightarrow\Delta,A\lor B}(\lor R).
+\]
+\[
+ \frac{\Gamma\Rightarrow\Delta,A\qquad B,\Pi\Rightarrow\Lambda}
+ {\Gamma,\Pi,A\to B\Rightarrow\Delta,\Lambda}(\to L)
+ \qquad
+ \frac{A,\Gamma\Rightarrow\Delta,B}
+ {\Gamma\Rightarrow\Delta,A\to B}(\to R).
+\]
+Reguły dla $\bot$ wynikają z sekwentu początkowego i osłabiania. Nie dodajemy osobnej prawej reguły dla $\bot$ poza $WR$.
+\end{definicja}
+
+Litery $L,R$ oznaczają stronę, po której w konkluzji pojawia się formuła główna. Formuły $A,B$ rozkładane lub składane przez regułę nazywamy pomocniczymi. Pozostałe wystąpienia należą do kontekstów bocznych.
+
+\begin{definicja}[Reguły kwantyfikatorów LK]\label{def:mmt-lk-quant}
+Zapis $A[t/x]$ oznacza podstawienie termu $t$ za wolne wystąpienia $x$ bez przechwytywania zmiennych; w razie potrzeby przemianowujemy zmienne związane.
+\[
+ \frac{\Gamma,A[t/x]\Rightarrow\Delta}
+ {\Gamma,\forall x\,A\Rightarrow\Delta}(\forall L)
+ \qquad
+ \frac{\Gamma\Rightarrow\Delta,A[y/x]}
+ {\Gamma\Rightarrow\Delta,\forall x\,A}(\forall R)
+\]
+\[
+ \frac{\Gamma,A[y/x]\Rightarrow\Delta}
+ {\Gamma,\exists x\,A\Rightarrow\Delta}(\exists L)
+ \qquad
+ \frac{\Gamma\Rightarrow\Delta,A[t/x]}
+ {\Gamma\Rightarrow\Delta,\exists x\,A}(\exists R).
+\]
+W $\forall L,\exists R$ term $t$ jest dowolny. W $\forall R,\exists L$ zmienna własna $y$ nie występuje wolno w całym sekwencie konkluzji; wybieramy ją ponadto różną od $x$ i świeżą względem pozostałych zmiennych w $A$. Ten ostatni warunek można zawsze spełnić dzięki przemianowaniu zmiennych związanych i wyborowi świeżej nazwy.
+\end{definicja}
+
+\section{Reguły logiczne LJ}
+\begin{definicja}[Reguły LJ]\label{def:mmt-lj-logical}
+Zachowujemy reguły jedno- i dwuprzesłankowe w następujących postaciach, z pojedynczym następnikiem:
+\[
+ \frac{\Gamma,A,B\Rightarrow C}{\Gamma,A\land B\Rightarrow C}(\land L)
+ \qquad
+ \frac{\Gamma\Rightarrow A\qquad\Pi\Rightarrow B}
+ {\Gamma,\Pi\Rightarrow A\land B}(\land R).
+\]
+\[
+ \frac{\Gamma,A\Rightarrow C\qquad\Pi,B\Rightarrow C}
+ {\Gamma,\Pi,A\lor B\Rightarrow C}(\lor L)
+ \qquad
+ \frac{\Gamma\Rightarrow A}{\Gamma\Rightarrow A\lor B}(\lor R_1)
+ \qquad
+ \frac{\Gamma\Rightarrow B}{\Gamma\Rightarrow A\lor B}(\lor R_2).
+\]
+\[
+ \frac{\Gamma\Rightarrow A\qquad B,\Pi\Rightarrow C}
+ {\Gamma,\Pi,A\to B\Rightarrow C}(\to L)
+ \qquad
+ \frac{A,\Gamma\Rightarrow B}{\Gamma\Rightarrow A\to B}(\to R).
+\]
+Reguły kwantyfikatorów to
+\[
+ \frac{\Gamma,A[t/x]\Rightarrow C}{\Gamma,\forall x A\Rightarrow C}(\forall L)
+ \qquad
+ \frac{\Gamma\Rightarrow A[y/x]}{\Gamma\Rightarrow\forall x A}(\forall R),
+\]
+\[
+ \frac{\Gamma,A[y/x]\Rightarrow C}{\Gamma,\exists x A\Rightarrow C}(\exists L)
+ \qquad
+ \frac{\Gamma\Rightarrow A[t/x]}{\Gamma\Rightarrow\exists x A}(\exists R).
+\]
+Warunki na zmienne własne i podstawienia pozostają te same co w Definicji~\ref{def:mmt-lk-quant}.
+\end{definicja}
+LJ nie jest po prostu zbiorem wszystkich instancji reguł LK, których konkluzje mają jeden następnik: także przesłanki muszą mieć pojedynczy następnik, a regułę $\lor L$ formułujemy z tym samym wnioskiem obu gałęzi. To pozwala na wnioskowanie przez przypadki w logice intuicjonistycznej.
+
+\begin{lemat}[Wersje z tym samym kontekstem]\label{lem:mmt-sequent-shared}
+W obu rachunkach wersje $\land R,\lor L,\to L$ z tymi samymi kontekstami bocznymi po lewej (a w LK również po prawej) są wyprowadzalne bez cięcia. Odwrotnie, mając osłabianie i wersje ze wspólnymi kontekstami, można wyprowadzić podane wyżej wersje z kontekstami rozdzielonymi.
+\end{lemat}
+\begin{proof}
+Na przykład w LK z $\Gamma\Rightarrow\Delta,A$ i $\Gamma\Rightarrow\Delta,B$ otrzymujemy przez $\land R$ sekwent $\Gamma,\Gamma\Rightarrow\Delta,\Delta,A\land B$. Wielokrotna kontrakcja (Lemat~\ref{lem:mmt-sequent-contexts}) redukuje podwojone konteksty do $\Gamma,\Delta$, zachowując wskazane wystąpienie $A\land B$. Dla $\lor L,\to L$ reguła rozdzielona również sumuje konteksty boczne, więc kontrakcja działa identycznie. W LJ podwaja się tylko kontekst lewy; w $\lor L$ obie przesłanki mają wspólny następnik $C$. W przeciwnym kierunku, gdy konteksty są różne, osłabiamy każdą przesłankę brakującymi kontekstami drugiej, otrzymując wspólny kontekst $\Gamma,\Pi$ (oraz $\Delta,\Lambda$ w LK). Zastosowanie wspólnej reguły daje dokładnie żądaną konkluzję. Nie użyto cięcia.
+\end{proof}
+
+\section{Przykłady wyprowadzeń}
+\begin{przyklad}[Przemienność koniunkcji]\label{ex:mmt-sequent-conj-swap}
+W LK i LJ wyprowadzamy $A\land B\Rightarrow B\land A$. Z sekwentów początkowych $B\Rightarrow B$ i $A\Rightarrow A$ reguła $\land R$ daje $A,B\Rightarrow B\land A$, a $\land L$ daje żądany sekwent. Reguła $\to R$ kończy dowód implikacji:
+\[
+ \frac{\displaystyle
+   \frac{\displaystyle
+      \frac{B\Rightarrow B\quad A\Rightarrow A}
+           {A,B\Rightarrow B\land A}(\land R)}
+        {A\land B\Rightarrow B\land A}(\land L)}
+      {\Rightarrow(A\land B)\to(B\land A)}(\to R).
+\]
+Nie korzystamy z cięcia.
+\end{przyklad}
+\begin{przyklad}[Prawo wyłączonego środka w LK]\label{ex:mmt-lk-lem}
+Zaczynamy od $A\Rightarrow A$ i dodajemy $\bot$ po prawej przez $WR$. Stosujemy $\to R$ z formułą pomocniczą $\bot$ i kontekstem prawym $A$, a następnie $\lor R$:
+\[
+ \frac{\displaystyle
+    \frac{\displaystyle
+      \frac{A\Rightarrow A}{A\Rightarrow A,\bot}(WR)}
+    {\Rightarrow A,A\to\bot}(\to R)}
+ {\Rightarrow A\lor(A\to\bot)}(\lor R).
+\]
+Kluczowy jest pośredni sekwent z dwiema formułami po prawej, niedopuszczalny w LJ.
+\end{przyklad}
+\begin{przyklad}[Użycie kwantyfikatora ogólnego]
+Niech $t$ będzie dowolnym termem wolnym do podstawienia. Sekwent $\forall x\,P(x)\Rightarrow P(t)$ otrzymujemy z $P(t)\Rightarrow P(t)$ przez $\forall L$, a $\Rightarrow(\forall x\,P(x))\to P(t)$ przez $\to R$. Nie trzeba zakładać, że $t$ jest termem domkniętym.
+\end{przyklad}
+\begin{przyklad}[Dlaczego warunek zmiennej własnej jest potrzebny]
+Gdyby w $\forall R$ można było użyć zmiennej $y$ wolnej w kontekście lewym, z $P(y)\Rightarrow P(y)$ otrzymalibyśmy $P(y)\Rightarrow\forall x\,P(x)$. W strukturze o dziedzinie $\{0,1\}$, z interpretacją $P=\{0\}$ i wartościowaniem $y=0$, poprzednik jest prawdziwy, a następnik fałszywy. Taka reguła byłaby niepoprawna. Warunek świeżości zabrania właśnie tego kroku.
+\end{przyklad}
+
+\section{Poprawność klasyczna LK}
+\begin{definicja}[Prawdziwość sekwentu]\label{def:mmt-lk-validity}
+Sekwent $\Gamma\Rightarrow\Delta$ jest prawdziwy w strukturze przy wartościowaniu, jeśli prawdziwość wszystkich formuł z $\Gamma$ implikuje prawdziwość co najmniej jednej formuły z $\Delta$. Dla pustej $\Gamma$ warunek poprzednika jest zawsze spełniony; dla pustej $\Delta$ warunek następnika jest zawsze fałszywy. Sekwent jest logicznie prawdziwy, jeśli jest prawdziwy w każdej niepustej strukturze i przy każdym wartościowaniu.
+\end{definicja}
+\begin{twierdzenie}[Poprawność LK]\label{thm:mmt-lk-soundness}
+Każdy sekwent wyprowadzalny w LK jest logicznie prawdziwy, również gdy w wyprowadzeniu występuje cięcie.
+\end{twierdzenie}
+\begin{proof}
+Indukcja po drzewie wyprowadzenia sprowadza dowód do sprawdzenia sekwentów początkowych i zachowania prawdziwości przez każdą regułę. $A\Rightarrow A$ jest prawdziwy, a $\bot\Rightarrow$ nie ma prawdziwego poprzednika. Osłabianie i kontrakcja zachowują prawdziwość: dodanie założenia ogranicza zbiór wartościowań, dodanie konkluzji zwiększa możliwości spełnienia następnika, a krotności nie wpływają na semantykę.
+
+Dla cięcia przypuśćmy, że konkluzja jest fałszywa przy pewnej strukturze i wartościowaniu. Wtedy wszystkie formuły $\Gamma,\Pi$ są prawdziwe, a wszystkie $\Delta,\Lambda$ fałszywe. Jeśli $A$ jest fałszywa, pierwsza przesłanka jest fałszywa, a jeśli prawdziwa, druga jest fałszywa. Takie wartościowanie nie może istnieć, gdy obie przesłanki są logicznie prawdziwe.
+
+Sprawdzamy reguły logiczne przez to samo rozumowanie z kontrmodelem konkluzji:
+\begin{itemize}
+\item $\land L$: prawdziwość $A\land B$ daje prawdziwość obu składników, więc przesłanka jest fałszywa. $\land R$: fałszywość $A\land B$ oznacza fałszywość co najmniej jednego składnika i odpowiedniej przesłanki.
+\item $\lor L$: prawdziwa alternatywa ma prawdziwy składnik, więc odpowiednia przesłanka jest fałszywa. $\lor R$: fałszywa alternatywa ma oba składniki fałszywe, co obala przesłankę.
+\item $\to L$: prawdziwa implikacja ma fałszywy poprzednik $A$ albo prawdziwy następnik $B$; odpowiednio obala to pierwszą lub drugą przesłankę. $\to R$: fałszywa implikacja ma prawdziwy $A$ i fałszywy $B$, więc przesłanka jest fałszywa.
+\item $\forall L$: z prawdziwego $\forall x A$ wynika prawdziwość instancji $A[t/x]$. $\exists R$: z fałszywego $\exists x A$ wynika fałszywość każdej instancji. W obu przypadkach używamy semantycznego lematu o podstawieniu (Lemat~\ref{lem:soundness-subst} w teorii modeli).
+\item $\forall R$: fałszywość $\forall x A$ dostarcza elementu dziedziny, dla którego $A$ jest fałszywa. Zmieniamy wartościowanie $y$ na ten element. Konteksty boczne nie zmieniają wartości, ponieważ $y$ nie występuje w nich wolno; instancja $A[y/x]$ jest fałszywa. $\exists L$: analogicznie prawdziwe $\exists x A$ dostarcza świadka, którym wartościujemy świeżą zmienną $y$, obalając przesłankę.
+\end{itemize}
+W każdym przypadku kontrmodel konkluzji prowadzi do kontrmodelu jednej z przesłanek. Indukcja daje tezę.
+\end{proof}
+
+\section{Związek z dedukcją naturalną}
+Niech ND oznacza dedukcję naturalną z regułami wprowadzenia i eliminacji dla $\land,\lor,\to,\bot,\forall,\exists$ w języku bez równości. Wariant intuicjonistyczny nie zawiera reguły RAA (dowodu nie wprost), wariant klasyczny ją zawiera. Reguły dla negacji i równoważności interpretujemy przez podane na początku skróty. Przesłanki ND traktujemy jako dostępne założenia, które nie muszą wszystkie wystąpić w dowodzie.
+
+\begin{twierdzenie}[Równoważność LJ i intuicjonistycznej ND]\label{thm:mmt-lj-nd}
+Dla skończonego kontekstu $\Gamma$ i formuły $C$ zachodzi
+\[
+ \vdash_{\mathrm{LJ}}\Gamma\Rightarrow C
+ \quad\Longleftrightarrow\quad
+ \Gamma\vdash_{\mathrm{ND}_{\mathrm i}} C.
+\]
+Krotności w $\Gamma$ nie mają znaczenia po stronie ND.
+\end{twierdzenie}
+\begin{proof}
+Od LJ do ND przechodzimy indukcyjnie po wyprowadzeniu. Identyczność daje użycie założenia, $\bot\Rightarrow C$ daje eliminację sprzeczności, osłabienie dodaje dostępne założenie, a kontrakcja utożsamia dwa dostępne wystąpienia założenia. Cięcie odpowiada podstawieniu wyprowadzenia $A$ za otwarte liście oznaczone założeniem $A$ w drugim dowodzie. Przed podstawieniem przemianowujemy zmienne własne i etykiety rozładowań, aby uniknąć przechwycenia oraz naruszenia warunków świeżości.
+
+Reguły prawe są wprowadzeniami odpowiednich spójników i kwantyfikatorów. $\land L$ zastępuje użycia $A,B$ ich wyprowadzeniami przez eliminację koniunkcji z $A\land B$. $\lor L$ stosuje eliminację alternatywy, rozładowując założenia $A$ i $B$ w odpowiednich poddowodach. $\to L$ z dowodu $A$ oraz założenia $A\to B$ uzyskuje $B$ przez eliminację implikacji, po czym podstawia ten dowód za użycia $B$ w drugiej przesłance. $\forall L$ zastępuje użycie instancji przez eliminację $\forall$ z założenia $\forall x A$. $\exists L$ używa eliminacji $\exists$ z założenia $\exists x A$ i poddowodu z $A[y/x]$ do $C$; warunek zmiennej własnej zapewnia poprawność. Współdzielone założenia można wielokrotnie wykorzystywać w ND.
+
+Od ND do LJ również stosujemy indukcję. Liść daje identyczność z ewentualnym osłabieniem. Dla każdej reguły używamy kontekstów zawierających tylko dostępne założenia danego poddowodu, a nadmiarowe powtórzenia redukujemy kontrakcją. Reguły wprowadzenia $\land,\lor,\to,\forall,\exists$ są odpowiednimi regułami prawymi; przy $\to I$ w razie potrzeby dodajemy rozładowywane założenie osłabieniem, zanim zastosujemy $\to R$. Zmienne własne przy $\forall I$ można wybrać świeże względem kontekstu.
+
+Dla eliminacji koniunkcji otrzymujemy $A\land B\Rightarrow A$ z identyczności $A\Rightarrow A$ przez $WL,\land L$ (analogicznie dla $B$) i tniemy z wyprowadzeniem koniunkcji. Dla eliminacji implikacji z dowodu $\Gamma\Rightarrow A$ i identyczności $B\Rightarrow B$ reguła $\to L$ daje $\Gamma,A\to B\Rightarrow B$; tniemy z dowodem implikacji. Dla eliminacji alternatywy z poddowodów $\Gamma,A\Rightarrow C$ i $\Pi,B\Rightarrow C$ przez $\lor L$ dostajemy $\Gamma,\Pi,A\lor B\Rightarrow C$ i tniemy z dowodem alternatywy. Eliminację $\bot$ otrzymujemy przez cięcie z $\bot\Rightarrow C$. Eliminację $\forall$ realizuje cięcie z $\forall x A\Rightarrow A[t/x]$, a eliminację $\exists$ reguła $\exists L$ zastosowana do poddowodu i następnie cięcie z dowodem formuły egzystencjalnej. Jeżeli w regule $\exists E$ zmienna własna była użyta w kontekście dowodu przesłanki egzystencjalnej, wybieramy nową zmienną w poddowodzie; warunki świeżości ND zapewniają, że nie zmieni to konkluzji ani pozostałych otwartych założeń tego poddowodu.
+
+W każdym przypadku osłabianie i kontrakcja pozwalają uzyskać dokładnie zadany kontekst końcowy, o ile zawiera on wszystkie użyte założenia. To kończy indukcję.
+\end{proof}
+
+\begin{twierdzenie}[Klasyczna ND w LK]\label{thm:mmt-nd-lk}
+Jeżeli $\Gamma\vdash_{\mathrm{ND}_{\mathrm c}}C$, to $\vdash_{\mathrm{LK}}\Gamma\Rightarrow C$. W języku bez równości zachodzi również implikacja odwrotna.
+\end{twierdzenie}
+\begin{proof}
+Najpierw każda reguła LJ ma symulację w LK z pojedynczym następnikiem na początku i końcu. Identyczność jest wspólna, $\bot\Rightarrow C$ wynika z $\bot\Rightarrow$ przez $WR$. Dla $\lor R_1,\lor R_2$ dodajemy brakującą formułę po prawej przez $WR$, po czym stosujemy $\lor R$. Dla $\lor L$ wersja LK daje dwie kopie $C$, które redukujemy przez $CR$. Pozostałe reguły są bezpośrednimi instancjami LK.
+
+Stosujemy teraz konstrukcję z dowodu Twierdzenia~\ref{thm:mmt-lj-nd} do reguł klasycznej ND z wyjątkiem RAA. Aby zasymulować RAA, wystarczy wyprowadzić $\neg\neg A\Rightarrow A$. Z $A\Rightarrow A$ przez $WR$ i $\to R$ otrzymujemy $\Rightarrow A,\neg A$ tak jak w Przykładzie~\ref{ex:mmt-lk-lem}. Łącząc ten sekwent z $\bot\Rightarrow$ przez $\to L$ dla formuły $\neg A\to\bot$ otrzymujemy $\neg\neg A\Rightarrow A$. Jeżeli poddowód RAA daje $\Gamma,\neg A\Rightarrow\bot$, reguła $\to R$ daje $\Gamma\Rightarrow\neg\neg A$, a cięcie z uzyskanym sekwentem daje $\Gamma\Rightarrow A$. Indukcja po klasycznym dowodzie daje pierwszą implikację.
+
+Dla odwrotnej implikacji używamy poprawności LK (Twierdzenie~\ref{thm:mmt-lk-soundness}) oraz pełności klasycznej ND w języku bez równości. Dowód pełności z teorii modeli (Twierdzenie~\ref{thm:godel-completeness}) stosuje się również do tego języka: w konstrukcji Henkina zamiast ilorazu termów przez dowodliwą równość bierzemy same domknięte termy; atomy interpretujemy przez przynależność do teorii maksymalnej. Pozostałe kroki lematu o prawdzie, w tym kroki kwantyfikatorowe, nie wymagają równości. Z logicznej prawdziwości $\Gamma\Rightarrow C$ wynika więc $\Gamma\models C$, a stąd dowód ND.
+\end{proof}
+
+\begin{uwaga}[Równość]
+Jeżeli chcemy traktować równość jako symbol relacyjny $E$, możemy do kontekstu włączyć aksjomaty zwrotności, symetrii, przechodniości oraz zgodności z każdym symbolem funkcyjnym i relacyjnym. Dla skończonej sygnatury jest to skończony zestaw zdań. Iloraz dziedziny przez $E$ daje wówczas strukturę ze zwykłą równością; zgodność gwarantuje dobre określenie interpretacji symboli, a indukcja po formułach zachowanie spełniania. Jest to sposób redukcji konsekwencji z równością do konsekwencji bez wbudowanej równości przy dodatkowych przesłankach. Nie jest to twierdzenie o eliminacji cięcia dla rachunku z dodatkowymi regułami równości; takie rozszerzenie wymaga osobnego dowodu.
+\end{uwaga}
+
+\section{Lematy potrzebne do przekształcania dowodów}
+\begin{lemat}[Rozwinięcie identyczności]\label{lem:mmt-sequent-identity}
+W LK i LJ każdy sekwent $A\Rightarrow A$ ma wyprowadzenie bez cięcia, korzystające z sekwentów początkowych identyczności tylko dla atomów oraz z odpowiednich sekwentów początkowych dla $\bot$.
+\end{lemat}
+\begin{proof}
+Indukcja po liczbie spójników i kwantyfikatorów w $A$. Dla atomu teza jest założona, dla $\bot$ używamy $\bot\Rightarrow\bot$ w LJ, a w LK $\bot\Rightarrow$ z $WR$.
+Jeżeli $A=B\land C$, łączymy identyczności dla $B,C$ przez $\land R$ w $B,C\Rightarrow B\land C$, po czym stosujemy $\land L$. Jeżeli $A=B\lor C$, z obu identyczności przez reguły prawe uzyskujemy $B\Rightarrow B\lor C$ i $C\Rightarrow B\lor C$ (w LK używając także $WR$). Reguła $\lor L$ daje żądany sekwent, po kontrakcji prawej w LK. Jeżeli $A=B\to C$, z identyczności dla $B,C$ przez $\to L$ otrzymujemy $B,B\to C\Rightarrow C$, a przez $\to R$ sekwent $B\to C\Rightarrow B\to C$.
+
+Dla $A=\forall x B$ wybieramy świeżą zmienną $y$. Z indukcji mamy $B[y/x]\Rightarrow B[y/x]$; przez $\forall L$ i $\forall R$ dostajemy kolejno $\forall x B\Rightarrow B[y/x]$ oraz $\forall x B\Rightarrow\forall x B$. Dla $A=\exists x B$ stosujemy do tej samej identyczności $\exists R$ i $\exists L$. Warunki zmiennej własnej są spełnione dzięki świeżości $y$. Podstawienie termu nie zwiększa liczby spójników i kwantyfikatorów, więc indukcja jest uprawniona.
+\end{proof}
+
+\begin{lemat}[Podstawienie w wyprowadzeniu]\label{lem:mmt-sequent-substitution}
+Jeżeli sekwent ma wyprowadzenie o wysokości $h$, to sekwent otrzymany przez jednoczesne, wolne od przechwytywania podstawienie termów za skończenie wiele zmiennych wolnych ma wyprowadzenie o wysokości nie większej niż $h$. Jeśli wyjściowe wyprowadzenie nie zawiera cięcia, nowe również go nie zawiera.
+\end{lemat}
+\begin{proof}
+Wszystkie zmienne własne w skończonym drzewie możemy kolejno przemianować na różne świeże zmienne, nieobecne w dziedzinie podstawienia, w podstawianych termach i poza poddrzewem przesłanki danej reguły. Przemianowanie dotyczy wolnych wystąpień zmiennej własnej w tym poddrzewie; konkluzja reguły pozostaje niezmieniona, gdyż zmienna własna nie występuje w niej wolno. Aby nie zmienić znaczenia zmiennych związanych, podstawienia i przemianowania wykonujemy bez przechwytywania. Każde takie przemianowanie zachowuje reguły: w instancji kwantyfikatora zmienia jedynie nazwy zmiennych i term podstawienia, a pozostałe reguły są schematami dla dowolnych formuł. Można to wykazać od liści do korzenia poddrzewa; przy zagnieżdżonych regułach ze zmiennymi własnymi wybieramy wcześniej ich nazwy rozłącznie.
+
+Po tym przygotowaniu stosujemy podstawienie do wszystkich sekwentów. Identyczność, aksjomat $\bot$ i reguły strukturalne pozostają instancjami tych samych schematów. To samo dotyczy reguł zdaniowych. Dla kwantyfikatorów wybieramy nazwy zmiennych związanych świeże względem podstawienia: podstawienie w instancji $A[t/x]$ daje instancję podstawionej formuły z odpowiednio podstawionym termem $t$. Wynika to ze składniowej definicji podstawienia (por. reguły kwantyfikatorów w teorii modeli, Definicja~\ref{def:nd-rules-quant}). W regułach z $y$ warunek świeżości pozostaje spełniony, gdyż $y$ nie występuje w podstawianych termach ani w podstawianym zbiorze zmiennych. Nie zmieniono struktury drzewa i nie dodano żadnej reguły cięcia.
+\end{proof}
+
+\begin{definicja}[Rząd formuły i dowód bez cięcia]\label{def:mmt-sequent-rank}
+Rząd formuły to liczba wystąpień spójników binarnych i kwantyfikatorów; atomy i $\bot$ mają rząd $0$. Dowodem bez cięcia nazywamy wyprowadzenie niezawierające instancji $\mathrm{Cut}$. W regułach logicznych formuły pomocnicze mają mniejszy rząd niż odpowiadająca im formuła główna; podstawienia termów za zmienne nie zmieniają rzędu.
+\end{definicja}
+\begin{uwaga}
+Reguły logiczne, strukturalne i konwencja multizbiorów zostały ustalone na potrzeby dowodu eliminacji cięcia w następnym rozdziale. Nie utożsamiamy faktu, że cięcie jest semantycznie poprawne, z dużo silniejszym faktem, że można je usunąć z dowolnego wyprowadzenia. Własności rachunków bez cięcia zostaną wyprowadzone dopiero z odpowiedniego twierdzenia.
+\end{uwaga}
