@@ -220,7 +220,7 @@ Dla $s\le t$ dostajemy
 Ponieważ $Z_t=\E_{\Prob}[Z_T\mid\calF_t]$,
 wzór Bayesa \eqref{eq:bayes-measure} zastosowany do
 $H_t$ daje $\E_{\mathbf Q}[H_t\mid\calF_s]=H_s$.
-Po podzieleniu przez dodatni $\calF_s$-mierzalny
+Po podzieleniu przez niezerowy $\calF_s$-mierzalny
 czynnik $e^{\norm u^2s/2}e^{i\langle u,\widetilde W_s\rangle}$
 otrzymujemy
 \[
@@ -240,9 +240,10 @@ spełnia definicję procesu Wienera pod $\mathbf Q$.
 \end{proof}
 
 \begin{uwaga}[Jak odczytywać znak?]
-W naszej konwencji gęstość zawiera
-$-\int\theta\,\dd W$, a nowy ruch Browna ma postać
-$\widetilde W=W+\int\theta\,\dd t$.
+W naszej konwencji wykładnik gęstości zawiera
+$-\int_0^T\langle\theta_s,\dd W_s\rangle$,
+a nowy ruch Browna ma postać
+$\widetilde W_t=W_t+\int_0^t\theta_s\,\dd s$.
 Spotyka się także przeciwną konwencję, w której
 w wykładniku stoi znak dodatni. Wtedy znak przed
 dryfem w nowym procesie Wienera również się zmienia.
@@ -327,9 +328,32 @@ jak przesunięcie szumu zmienia dryf.
 \end{uwaga}
 
 \begin{przyklad}[Wspólny dryf i różne miary: dlaczego horyzont ma znaczenie?]
-Dla stałego $c\ne0$ na każdym $[0,T]$ miary prawa
-$W$ i $W+ct$ są równoważne, a ich gęstość jest dana
-przez wykładnik $e^{cW_T-c^2T/2}$. Nie istnieje jednak
+Niech $c\in\R\setminus\{0\}$ i $T>0$.
+Oznaczmy przez $P_T$ prawo procesu $W$ na
+$C([0,T];\R)$ z borelowską $\sigma$-algebrą,
+a przez $P_T^c$ prawo procesu $(W_t+ct)_{0\le t\le T}$.
+Wykażemy, że
+\[
+ \frac{\mathrm dP_T^c}{\mathrm dP_T}(w)
+ =\exp(cw(T)-c^2T/2).
+\]
+W Twierdzeniu~\ref{th:girsanov-bounded} wybieramy
+$\theta_t=-c$. Jest to proces deterministyczny,
+przewidywalny i ograniczony przez $|c|$.
+Zatem $Z_T=\exp(cW_T-c^2T/2)$ jest dodatni
+i ma średnią $1$, a pod miarą $\mathbf Q=Z_T\cdot\Prob$
+proces $W_t-ct$ jest ruchem Browna.
+Dla każdego borelowskiego zbioru trajektorii $A$
+otrzymujemy
+\[
+ P_T^c(A)=\mathbf Q(W\in A)
+ =\E_{\Prob}[Z_T\ind_{\{W\in A\}}]
+ =\int_A e^{cw(T)-c^2T/2}\,\mathrm dP_T(w).
+\]
+Gęstość jest wszędzie dodatnia, więc prawa są
+równoważne. Znak w wykładniku dotyczy tutaj prawa
+\emph{z dryfem względem prawa bez dryfu}; w zadaniu
+o usuwaniu dryfu użyjemy znaku przeciwnego. Nie istnieje jednak
 jedna gęstość na całym nieskończonym horyzoncie,
 która czyniłaby te prawa równoważnymi na
 $C([0,\infty);\R)$: z mocnego prawa wielkich liczb
@@ -340,13 +364,46 @@ $\{\lim_{n\to\infty}w(n)/n=0\}$ ma więc prawdopodobieństwo
 $1$ pod pierwszym prawem, a $0$ pod drugim.
 Równoważność na każdym skończonym przedziale nie oznacza
 równoważności na całej półprostej.
+
+Dokładniej, pod prawem bez dryfu zmienne
+$\xi_k=W_k-W_{k-1}$, $k\ge1$, są niezależne,
+mają wspólny rozkład $\Normal(0,1)$, a ich
+wartość oczekiwana wynosi zero i pierwszy moment
+bezwzględny jest skończony. Mocne prawo wielkich liczb
+daje $W_n/n=n^{-1}\sum_{k=1}^n\xi_k\to0$.
+Pod prawem z dryfem przyrosty mają postać
+$\xi_k+c$, zatem średnia graniczna wynosi $c$.
+Zdarzenie
+\[
+ A_0=\bigcap_{j\ge1}\bigcup_{N\ge1}
+          \bigcap_{n\ge N}\{w:|w(n)/n|<1/j\}
+\]
+jest borelowskie, ponieważ ewaluacje $w\mapsto w(n)$
+są ciągłe w topologii zbieżności jednostajnej
+na zbiorach zwartych.
+Mamy $P_\infty(A_0)=1$ i $P_\infty^c(A_0)=0$,
+gdzie $P_\infty,P_\infty^c$ oznaczają odpowiednie
+prawa na przestrzeni trajektorii nieskończonych.
+Jest to dokładnie warunek wzajemnej osobliwości tych praw,
+nie tylko braku równoważności.
+Na przestrzeni z ruchem Browna ciąg gęstości
+$Z_n=\exp(cW_n-c^2n/2)$ spełnia ponadto
+\[
+ n^{-1}\log Z_n=cW_n/n-c^2/2\longrightarrow-c^2/2<0.
+\]
+Stąd $Z_n\to0$ prawie na pewno, choć $\E Z_n=1$
+dla każdego $n$. Rodzina $(Z_n)$ nie jest jednostajnie
+całkowalna, bo w przeciwnym razie zbieżność prawie
+na pewno do zera dawałaby zbieżność w $L^1$
+i sprzeczną z normalizacją granicę średnich.
 \end{przyklad}
 
 \section{Zadania rozwiązane i kontrprzykłady intuicyjne}
 
 \begin{zadanie}[Ruch Browna z dryfem jako ruch Browna pod nową miarą]
-Niech $W$ będzie procesem Wienera pod $\Prob$, $c\in\R$
-i $X_t=W_t+ct$ na $[0,T]$. Skonstruować miarę,
+Niech $W$ będzie jednowymiarowym procesem Wienera
+pod $\Prob$ względem filtracji spełniającej warunki zwykłe,
+$T>0$, $c,a\in\R$ i $X_t=W_t+ct$ na $[0,T]$. Skonstruować miarę,
 pod którą $X$ jest ruchem Browna, i porównać
 prawdopodobieństwo zdarzenia $\{X_T>a\}$.
 
@@ -355,22 +412,43 @@ prawdopodobieństwo zdarzenia $\{X_T>a\}$.
 Z_T=\exp(-cW_T-\tfrac12c^2T),\qquad
 \dd\mathbf Q=Z_T\,\dd\Prob.
 \]
-Z twierdzenia Girsanowa $\widetilde W_t=W_t+ct=X_t$
-jest procesem Wienera pod $\mathbf Q$. Stąd
+Proces $\theta$ jest stały, więc przewidywalny
+i ograniczony. Z Lematu~\ref{lem:bounded-exponential}
+mamy $\E_{\Prob}Z_T=1$ oraz $Z_T>0$.
+Stąd $\mathbf Q$ jest miarą probabilistyczną
+równoważną $\Prob$.
+Z Twierdzenia~\ref{th:girsanov-bounded}
+$\widetilde W_t=W_t+ct=X_t$ jest procesem Wienera
+pod $\mathbf Q$.
+Pod $\Prob$ zmienna $X_T$ ma rozkład $\Normal(cT,T)$,
+a pod $\mathbf Q$ rozkład $\Normal(0,T)$.
+Niech $\Phi$ oznacza dystrybuantę $\Normal(0,1)$.
+Standaryzacja polega na odjęciu średniej
+i podzieleniu przez dodatnie $\sqrt T$.
+Stąd
 \[
 \Prob(X_T>a)=1-\Phi\left(\frac{a-cT}{\sqrt T}\right),
 \qquad
 \mathbf Q(X_T>a)=1-\Phi\left(\frac a{\sqrt T}\right).
 \]
-Są to różne liczby mimo tego, że $X_t(\omega)$
+Dla $c>0$ mamy $(a-cT)/\sqrt T<a/\sqrt T$,
+a ponieważ $\Phi$ jest ściśle rosnąca,
+$\Prob(X_T>a)>\mathbf Q(X_T>a)$.
+Dla $c<0$ nierówność jest odwrotna,
+a dla $c=0$ obie miary i prawdopodobieństwa są równe.
+Dla $c\ne0$ są to zatem różne liczby mimo tego, że $X_t(\omega)$
 jest dosłownie tą samą funkcją na obu przestrzeniach
 probabilistycznych. Na tym polega zmiana miary, a nie
 „usunięcie dryfu z trajektorii”.
 \end{zadanie}
 
 \begin{zadanie}[Usuwanie ograniczonego dryfu przez zmianę miary]
-Niech $b:\R\to\R$ będzie ograniczoną funkcją Lipschitzowską,
-$\sigma_0>0$ i niech $X$ spełnia
+Na filtrowanej przestrzeni z warunkami zwykłymi
+niech $W$ będzie jednowymiarowym procesem Wienera,
+$T>0$ i $x\in\R$. Niech $b:\R\to\R$ będzie
+ograniczoną funkcją Lipschitzowską, $\sigma_0>0$
+i niech $X$ będzie ciągłym adaptowanym rozwiązaniem
+na $[0,T]$, które spełnia
 $\dd X_t=b(X_t)\,\dd t+\sigma_0\,\dd W_t$, $X_0=x$.
 Znaleźć miarę $\mathbf Q$, pod którą $X_t-x$
 jest ruchem Browna przeskalowanym przez $\sigma_0$.
@@ -378,23 +456,45 @@ jest ruchem Browna przeskalowanym przez $\sigma_0$.
 \emph{Rozwiązanie.} Chcemy, aby dryf w
 \eqref{eq:girsanov-sde} zniknął, więc ustawiamy
 $\theta_t=b(X_t)/\sigma_0$.
-Proces $\theta$ jest przewidywalny i ograniczony,
-ponieważ $X$ jest ciągły i adaptowany. Definiujemy
-$Z_T$ przez \eqref{eq:girsanov-density}. Wówczas
+Proces $\theta$ jest ciągły i adaptowany,
+ponieważ $b$ jest ciągła, a $X$ ciągły i adaptowany;
+jest więc przewidywalny.
+Ponadto $|\theta_t|\le\sup_{y\in\R}|b(y)|/\sigma_0=:K$.
+W szczególności $\int_0^T|\theta_t|^2\,\dd t\le K^2T$.
+Definiujemy jawnie
+\[
+ Z_T=\exp\left(-\frac1{\sigma_0}\int_0^T b(X_s)\,\dd W_s
+ -\frac1{2\sigma_0^2}\int_0^T b(X_s)^2\,\dd s\right).
+\]
+Lemat~\ref{lem:bounded-exponential} daje dodatniość
+i normalizację gęstości, więc $\mathbf Q=Z_T\cdot\Prob$
+jest równoważną miarą probabilistyczną.
+W warunkach Wniosku~\ref{cor:girsanov-sde} całka
+z modułu dryfu nie przekracza $T\sup|b|$,
+a całka z kwadratu współczynnika dyfuzji wynosi
+$T\sigma_0^2<\infty$. Wówczas
 $\widetilde W=W+\int\theta\,\dd t$ jest procesem
 Wienera pod $\mathbf Q$, a
 $\dd X_t=(b(X_t)-\sigma_0\theta_t)\,\dd t
 +\sigma_0\,\dd\widetilde W_t=\sigma_0\,\dd\widetilde W_t$.
 Stąd $X_t=x+\sigma_0\widetilde W_t$ jako procesy
-na całym $[0,T]$. Jeśli dryf $b$ nie byłby ograniczony,
+na całym $[0,T]$. W szczególności dla $s<t$
+przyrost $X_t-X_s$ jest pod $\mathbf Q$ niezależny
+od $\calF_s$ i ma rozkład $\Normal(0,\sigma_0^2(t-s))$.
+To uzasadnia dokładnie żądaną własność procesu.
+Jeśli dryf $b$ nie byłby ograniczony,
 nie moglibyśmy bez dalszego sprawdzenia zastosować
 udowodnionej wersji twierdzenia.
 \end{zadanie}
 
 \begin{zadanie}[Wartość oczekiwana pod inną miarą]
 Niech $W$ będzie jednowymiarowym procesem Wienera,
-a $\mathbf Q$ będzie określona przez
-$Z_T=e^{-cW_T-c^2T/2}$, gdzie $c\in\R$.
+względem filtracji spełniającej warunki zwykłe,
+$T>0$, a $\mathbf Q=Z_T\cdot\Prob$ będzie określona
+przez $Z_T=e^{-cW_T-c^2T/2}$, gdzie $c\in\R$.
+Stały integrand $\theta_t=c$ spełnia warunki
+Lematu~\ref{lem:bounded-exponential}, więc $Z_T$
+jest dodatni i ma średnią $1$.
 Obliczyć $\E_{\mathbf Q}W_T$ i sprawdzić wynik
 dwiema metodami.
 
@@ -403,23 +503,85 @@ jest ruchem Browna pod $\mathbf Q$,
 $\E_{\mathbf Q}W_T=-cT$.
 Z drugiej strony
 $\E_{\mathbf Q}W_T=\E_{\Prob}(W_Te^{-cW_T-c^2T/2})$.
-Dla $W_T\sim\Normal(0,T)$ różniczkujemy funkcję
-tworzącą momenty $\E e^{uW_T}=e^{u^2T/2}$:
-$\E(W_Te^{uW_T})=uT e^{u^2T/2}$.
+Dla $W_T\sim\Normal(0,T)$ zapisujemy jego gęstość
+$\varphi_T(x)=(2\pi T)^{-1/2}e^{-x^2/(2T)}$.
+Uzupełnienie do kwadratu daje
+$ux-x^2/(2T)=-(x-uT)^2/(2T)+u^2T/2$,
+a więc
+\[
+ \E_{\Prob} e^{uW_T}
+ =e^{u^2T/2}\int_{\R}\varphi_T(x-uT)\,\mathrm dx
+ =e^{u^2T/2}.
+\]
+Różniczkowanie pod znakiem całki jest dozwolone:
+dla ustalonego $u_0$ i $|u-u_0|\le1$ moduł
+pochodnej integrandu jest nie większy niż
+$|x|e^{(|u_0|+1)|x|}\varphi_T(x)$.
+Funkcja ta jest całkowalna, gdyż dla
+$A=|u_0|+1$ nierówność
+$A|x|\le x^2/(4T)+TA^2$ daje ograniczenie
+przez stałą razy $|x|e^{-x^2/(4T)}$.
+W szczególności $W_TZ_T$ jest całkowalna pod $\Prob$.
+Z twierdzenia o różniczkowaniu pod znakiem całki
+otrzymujemy $\E(W_Te^{uW_T})=uT e^{u^2T/2}$.
 Po podstawieniu $u=-c$ otrzymujemy
 $(-cT)e^{c^2T/2}e^{-c^2T/2}=-cT$.
 Dwie metody dają ten sam wynik, a druga pokazuje
 jak w praktyce wykorzystuje się gęstość Radona--Nikodyma.
 \end{zadanie}
 
-\begin{przyklad}[Dlaczego zmiana miary musi zależeć od całej filtracji?]
-Jeżeli $\theta_t$ zależy od $W_s$ dla $s>t$, to nie
-jest procesem przewidywalnym i całka Itô
-$\int\theta\,\dd W$ w ogólności nie ma sensu w
-naszej konstrukcji. Próba „odwrócenia znaku dryfu”
-na podstawie przyszłego wyniku nie jest poprawną
-strategią Girsanowa. Konieczna jest adaptacja
-do bieżącej informacji.
+\begin{przyklad}[Dlaczego integrand zmiany miary musi być przewidywalny?]
+Niech $W$ będzie jednowymiarowym procesem Wienera
+względem jego naturalnej filtracji z uzupełnieniem
+i uczynionej prawostronnie ciągłą (standardowe
+uzupełnienie filtracji naturalnej). Ustalmy $T>0$.
+Rozważmy ograniczony proces
+\[
+ \theta_t=\ind_{\{W_T-W_t>0\}}\quad(0\le t<T),
+ \qquad \theta_T=0.
+\]
+Proces jest wspólnie mierzalny: ciągłość trajektorii
+zapewnia wspólną mierzalność $(t,\omega)\mapsto W_t(\omega)$,
+a wskaźnik dodatniości jest borelowski.
+Ponadto $|\theta_t|\le1$, więc
+$\int_0^T|\theta_t|^2\,\dd t\le T$.
+Te warunki nie wystarczają jednak do zdefiniowania
+całki Itô w używanej tutaj konstrukcji.
+
+Dla każdego ustalonego $t<T$ przyrost $W_T-W_t$
+jest niezależny od $\calF_t$ i ma rozkład
+$\Normal(0,T-t)$. Jego rozkład jest symetryczny
+i nie ma atomu w zerze, więc
+$\Prob(\theta_t=1)=\Prob(\theta_t=0)=1/2$.
+Z niezależności
+\[
+ \E_{\Prob}[\theta_t\mid\calF_t]=1/2
+ \quad\text{prawie na pewno}.
+\]
+Gdyby $\theta_t$ była $\calF_t$-mierzalna,
+warunkowa wartość oczekiwana byłaby równa
+$\theta_t$ prawie na pewno, co jest niemożliwe
+dla zmiennej o wartościach $0$ i $1$.
+Proces nie jest zatem adaptowany, a tym bardziej
+przewidywalny.
+
+Nie da się również naprawić problemu przez zastąpienie
+$\theta$ procesem przewidywalnym $H$ równym mu
+$\dd t\otimes\Prob$-prawie wszędzie.
+Z twierdzenia Fubiniego wynikałoby, że dla prawie
+każdego $t<T$ mamy $H_t=\theta_t$ $\Prob$-prawie
+na pewno. Zmienna $H_t$ jest $\calF_t$-mierzalna,
+więc dla takiego $t$ jej warunkowa wartość oczekiwana
+jest równa $H_t=\theta_t$, wbrew powyższemu rachunkowi.
+W konsekwencji całka
+$\int_0^T\theta_t\,\dd W_t$ nie jest określona
+w standardowej przestrzeni całkowania Itô,
+mimo ograniczoności $\theta$.
+Samo formalne wystąpienie przyszłej zmiennej
+nie przesądza o braku przewidywalności:
+na przykład proces $W_T-W_T+W_t=W_t$ jest
+ciągły i adaptowany. Istotna jest mierzalność
+względem filtracji, a nie postać zapisu.
 \end{przyklad}
 
 \begin{center}
