@@ -10,6 +10,7 @@ on:
       - 'tools/scripts/rtpc_migration_references.py'
       - 'tools/scripts/rtpc_migration_plan.py'
       - 'tools/scripts/rtpc_registration_payload.py'
+      - 'tools/scripts/rtpc_am1_cutover.py'
       - 'catalog/extended_differentiation_integration_structure.json'
       - 'application/backend/latex_parser.py'
       - 'application/config/preambles/RTPC.tex'
@@ -71,6 +72,65 @@ jobs:
           name: rtpc-registration-payload
           path: rtpc-registration/
           if-no-files-found: error
+  am1-cutover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: biblioteka-matematyczna-iteracja-6
+          path: am1-cutover
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Materialize isolated AM1 migration
+        run: |
+          python tools/scripts/rtpc_am1_cutover.py --source-root am1-cutover
+          git -C am1-cutover add -N .
+          git -C am1-cutover diff --binary > am1-cutover.patch
+      - name: Bootstrap dependencies and reduced AM1
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            functional_analysis.tex
+            measure_theory.tex
+            mathematical_analysis_i.tex
+          working_directory: am1-cutover/books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile canonical RTPC
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: extended_differentiation_integration.tex
+          working_directory: am1-cutover/books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Recompile AM1 with RTPC auxiliary labels
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: mathematical_analysis_i.tex
+          working_directory: am1-cutover/books/pl
+          args: -g -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Verify AM1 and RTPC references
+        run: |
+          cd am1-cutover/books/pl
+          for book in mathematical_analysis_i extended_differentiation_integration; do
+            test -s "$book.pdf"
+            test -s "$book.log"
+            if grep -E 'Undefined control sequence|There were undefined references|There were multiply-defined labels|LaTeX Warning: (Reference|Citation).*undefined|Overfull \\hbox|Missing character|destination with the same identifier' "$book.log"; then
+              exit 1
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtpc-am1-cutover-trial
+          path: |
+            am1-cutover.patch
+            am1-cutover/books/pl/mathematical_analysis_i.pdf
+            am1-cutover/books/pl/mathematical_analysis_i.log
+            am1-cutover/books/pl/extended_differentiation_integration.pdf
+            am1-cutover/books/pl/extended_differentiation_integration.log
+          if-no-files-found: warn
   latex:
     runs-on: ubuntu-latest
     timeout-minutes: 45
