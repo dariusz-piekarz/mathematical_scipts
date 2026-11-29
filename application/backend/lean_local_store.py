@@ -1,0 +1,148 @@
+"""Read the restricted legacy Ollama store relative to a trusted directory fd.
+
+Linux-only first implementation. No symlink traversal, discovery, downloads,
+inference, path input from GUI, or claim about the runtime's actual store.
+"""
+from __future__ import annotations
+
+import os
+import re
+import stat
+import sys
+import time
+from contextlib import ExitStack
+
+from backend import lean_local_artifact as artifact
+from backend import lean_local_blobs as blobs
+from backend import lean_local_manifest as manifest
+from backend import lean_local_runtime as runtime
+
+VERSION = "0.1.0"
+_COMPONENT = re.compile(r"[a-z0-9][a-z0-9_.-]*")
+
+
+def supported():
+    return (sys.platform == "linux"
+            and all(hasattr(os, x) for x in ("O_DIRECTORY", "O_NOFOLLOW", "O_NONBLOCK", "O_CLOEXEC"))
+            and os.open in os.supports_dir_fd and os.stat in os.supports_dir_fd
+            and os.stat in os.supports_follow_symlinks)
+
+
+def _directory(stack, parent, component):
+    fd = os.open(component, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+                 | os.O_CLOEXEC, dir_fd=parent)
+    stack.callback(os.close, fd)
+    return fd
+
+
+def _regular(stack, parent, component):
+    before = os.stat(component, dir_fd=parent, follow_symlinks=False)
+    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+        raise ValueError("not a single-link regular file")
+    fd = os.open(component, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+                 | os.O_CLOEXEC, dir_fd=parent)
+    stack.callback(os.close, fd)
+    after = os.fstat(fd)
+    if (artifact._snapshot(before) != artifact._snapshot(after)
+            or after.st_nlink != 1):
+        raise ValueError("file changed while opening")
+    return fd, after
+
+
+def verify_store(raw_profile: bytes | None, *, expected_manifest_sha256: str,
+                 root_fd: int) -> dict:
+    """Verify a snapshot of legacy library/model:tag under caller-owned root.
+
+    The caller must open and trust the local models root, control it and its
+    descendants against concurrent hostile writers, and retain root_fd. We
+    close only descriptors opened here. No Windows fallback. No guarantee
+    that Ollama uses this store, or that paths remain unchanged after return.
+    """
+    base = {"schema_version": 1, "verifier_version": VERSION,
+            "status": "blocked", "profile_sha256": None, "manifest_sha256": None,
+            "store_snapshot_verified": False, "manifest_validated": False,
+            "blobs_integrity_verified": False, "artifact_integrity_verified": False,
+            "verified_blob_count": 0, "verified_bytes": 0, "model_verified": False,
+            "runtime_verified": False, "license_verified": False,
+            "limits_enforced": False, "offline_verified": False,
+            "transport_available": False, "available": False, "model_called": False,
+            "automatic_fallback": False, "external_transfer_allowed": False,
+            "external_cost_minor_units": 0, "execution_allowed": False,
+            "certificate": False}
+
+    def reject(error):
+        return {**base, "error": error}
+
+    checked = runtime.validate_profile(raw_profile)
+    if checked["status"] != "profile_validated":
+        return reject("profile_invalid")
+    base["profile_sha256"] = checked["profile_sha256"]
+    if not supported():
+        return reject("store_platform_unsupported")
+    if type(root_fd) is not int or root_fd < 0:
+        return reject("invalid_root_descriptor")
+    if type(expected_manifest_sha256) is not str or not manifest._SHA.fullmatch(expected_manifest_sha256):
+        return reject("manifest_digest_required")
+    profile = checked["profile"]
+    name, tag = profile["model"].split(":")
+    if not all(_COMPONENT.fullmatch(x) for x in (name, tag)):
+        return reject("unsupported_store_model_name")
+    deadline = time.monotonic() + profile["limits"]["timeout_seconds"]
+
+    try:
+        if not stat.S_ISDIR(os.fstat(root_fd).st_mode):
+            return reject("root_not_directory")
+        with ExitStack() as stack:
+            parent = root_fd
+            for part in ("manifests", "registry.ollama.ai", "library", name):
+                if time.monotonic() >= deadline:
+                    return reject("store_timeout")
+                parent = _directory(stack, parent, part)
+            fd, initial = _regular(stack, parent, tag)
+            if not 1 <= initial.st_size <= manifest.MAX_MANIFEST_BYTES:
+                return reject("manifest_size_out_of_bounds")
+            raw = bytearray()
+            while len(raw) < initial.st_size:
+                if time.monotonic() >= deadline:
+                    return reject("store_timeout")
+                chunk = os.read(fd, initial.st_size - len(raw))
+                if not chunk:
+                    return reject("manifest_truncated")
+                raw.extend(chunk)
+            if os.read(fd, 1) or artifact._snapshot(os.fstat(fd)) != artifact._snapshot(initial):
+                return reject("manifest_changed")
+            raw = bytes(raw)
+            result = manifest.validate_manifest(raw_profile, raw,
+                                                expected_manifest_sha256=expected_manifest_sha256)
+            if result["status"] != "manifest_validated":
+                return reject("manifest_invalid")
+            blob_dir = _directory(stack, root_fd, "blobs")
+            descriptors = {}
+            for item in result["descriptors"]:
+                if time.monotonic() >= deadline:
+                    return reject("store_timeout")
+                digest = item["sha256"]
+                blob_fd, _ = _regular(stack, blob_dir, "sha256-" + digest)
+                descriptors[digest] = blob_fd
+            if time.monotonic() >= deadline:
+                return reject("store_timeout")
+            verified = blobs.verify_manifest_blobs(raw_profile, raw,
+                                                   expected_manifest_sha256=expected_manifest_sha256,
+                                                   descriptors=descriptors)
+            if verified["status"] != "blobs_integrity_verified":
+                return reject("blob_verification_failed")
+            if (artifact._snapshot(os.fstat(fd)) != artifact._snapshot(initial)
+                    or artifact._snapshot(os.stat(tag, dir_fd=parent, follow_symlinks=False))
+                    != artifact._snapshot(initial)):
+                return reject("manifest_changed")
+            if time.monotonic() >= deadline:
+                return reject("store_timeout")
+        return {**base, "status": "store_snapshot_verified",
+                "manifest_sha256": verified["manifest_sha256"],
+                "store_snapshot_verified": True, "manifest_validated": True,
+                "blobs_integrity_verified": True, "artifact_integrity_verified": True,
+                "verified_blob_count": verified["verified_blob_count"],
+                "verified_bytes": verified["verified_bytes"],
+                "error": "runtime_attestation_required"}
+    except (OSError, ValueError, OverflowError):
+        return reject("store_io_error")
