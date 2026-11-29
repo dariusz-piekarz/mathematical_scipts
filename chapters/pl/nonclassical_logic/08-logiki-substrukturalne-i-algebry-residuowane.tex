@@ -1874,6 +1874,7 @@ Jeżeli $A=U\cdot V$, to dane dowody kończą się
  \dfrac{\Delta,U,V,\Pi\Rightarrow B}
        {\Delta,U\cdot V,\Pi\Rightarrow B}\ (\cdot L).
 \end{gathered}
+\]
 W szczególności $\Gamma=(X,Y)$.
 Stosujemy założenie indukcyjne do
 $X\Rightarrow U$ oraz
@@ -1900,6 +1901,7 @@ Jeżeli $A=U\backslash V$, to dowody kończą się
        {Y,X,U\backslash V,Z\Rightarrow B}\
        (\backslash L).
 \end{gathered}
+\]
 Tutaj $\Delta=(Y,X)$ i $\Pi=Z$.
 Stosując założenie indukcyjne do
 $X\Rightarrow U$ i $U,\Gamma\Rightarrow V$
@@ -1921,6 +1923,7 @@ Jeżeli $A=V/U$, to dowody kończą się
  \dfrac{X\Rightarrow U\qquad Y,V,Z\Rightarrow B}
        {Y,V/U,X,Z\Rightarrow B}\ (/L).
 \end{gathered}
+\]
 Tutaj $\Delta=Y$ i $\Pi=(X,Z)$.
 Najpierw założenie indukcyjne dla
 $X\Rightarrow U$ i $\Gamma,U\Rightarrow V$
@@ -2080,9 +2083,14 @@ Dla zmiennej i stałej jedynym przypadkiem jest
 $A=B$. Dla $B=U\circ V$ mamy albo $A=B$,
 albo $A\in\operatorname{Sub}(U)$, albo
 $A\in\operatorname{Sub}(V)$.
-W dwóch ostatnich przypadkach stosujemy
-założenie indukcyjne odpowiednio do $U$ lub $V$
-oraz definicję $\operatorname{Sub}(B)$.
+W przypadku $A=B$ inkluzja jest równością.
+Jeżeli $A\in\operatorname{Sub}(U)$, założenie
+indukcyjne daje $\operatorname{Sub}(A)\subseteq
+\operatorname{Sub}(U)\subseteq\operatorname{Sub}(B)$.
+Jeżeli $A\in\operatorname{Sub}(V)$, otrzymujemy
+$\operatorname{Sub}(A)\subseteq\operatorname{Sub}(V)
+\subseteq\operatorname{Sub}(B)$. Ostatnie inkluzje
+wynikają z definicji $\operatorname{Sub}(B)$.
 
 Sprawdźmy teraz każdą regułę inną niż cięcie.
 Formuły kontekstowe pozostają podformułami
@@ -2097,12 +2105,16 @@ Dla $(eL)$ wszystkie formuły przesłanki
 pozostają we wniosku; dodawana jest tylko $e$.
 Dla $(\backslash R)$ usuwane z kontekstu $U$
 oraz następnik $V$ są podformułami $U\backslash V$.
-Dla $(/R)$ odpowiadające formuły są podformułami
-$V/U$.
+Dla $(/R)$ usuwane z końca kontekstu $U$
+oraz następnik $V$ są podformułami $V/U$.
 Dla $(\backslash L)$ następnik pierwszej przesłanki
 $U$ i wyróżniona formuła $V$ z drugiej przesłanki
 są podformułami $U\backslash V$ we wniosku.
-Dla $(/L)$ są one podformułami $V/U$.
+Dla $(/L)$ następnik pierwszej przesłanki $U$
+i wyróżniona formuła $V$ z drugiej przesłanki
+są podformułami $V/U$. W obu regułach lewych
+następnik drugiej przesłanki pozostaje
+następnikiem wniosku.
 Aksjomaty nie mają przesłanek.
 
 Zatem każda formuła dowolnej przesłanki
@@ -2131,8 +2143,9 @@ zapewnia żądaną własność tego dowodu.
 \begin{lemat}[Ścisły spadek rozmiaru]
 \label{lem:ncl-substructural-search-decrease}
 Niech sekwenty $Q_1,\ldots,Q_k$ będą przesłankami
-nieaksjomatycznej reguły logicznej bez cięcia,
-a $Q$ jej wnioskiem. Wówczas
+nieaksjomatycznej reguły logicznej podstawowego
+rachunku $\mathrm L_e$ bez cięcia, a $Q$ jej wnioskiem
+(zatem $k\in\{1,2\}$). Wówczas
 \[
  w(Q)=1+\sum_{i=1}^k w(Q_i).
 \]
@@ -2189,8 +2202,10 @@ jak w przypadku $(\backslash L)$.
 Ponownie różnica wynosi jeden.
 Wszystkie rozmiary sekwentów są dodatnie,
 ponieważ następnik jest formułą o rozmiarze
-co najmniej jeden. Stąd każda przesłanka
-ma rozmiar mniejszy niż wniosek.
+co najmniej jeden. Dla każdego $j\in\{1,\ldots,k\}$ mamy zatem
+$w(Q_j)\leq\sum_i w(Q_i)=w(Q)-1<w(Q)$.
+W szczególności każda przesłanka ma rozmiar
+mniejszy niż wniosek.
 \end{proof}
 
 \begin{definicja}[Kandydaci na ostatnią regułę]
@@ -2198,8 +2213,12 @@ ma rozmiar mniejszy niż wniosek.
 Dla zadanego sekwentu $Q=\Gamma\Rightarrow B$
 tworzymy skończoną rodzinę list przesłanek
 według następujących zasad.
-Każda lista odpowiada jednej instancji
-reguły logicznej o wniosku $Q$.
+Razem z każdą listą zapisujemy nazwę reguły,
+pozycję formuły głównej (dla reguł lewych)
+oraz wybrane rozcięcie, jeżeli jest wymagane.
+Dzięki temu nawet identyczne listy przesłanek
+uzyskane z różnych instancji nie prowadzą do
+niejednoznaczności przy odtwarzaniu dowodu.
 \begin{enumerate}
  \item Jeśli $B=U\cdot V$, bierzemy wszystkie
        rozcięcia $\Gamma=(X,Y)$ na dwa kolejne bloki
@@ -2285,7 +2304,10 @@ może zwrócić konkretny dowód bez cięcia.
 \begin{proof}
 Dla sekwentu $Q$ wykonujemy następującą procedurę:
 \begin{enumerate}
- \item Jeśli $Q$ jest aksjomatem, zwracamy odpowiedź
+ \item Jeśli kontekst $Q$ jest jednoelementowy
+       i jego formuła jest syntaktycznie równa
+       następnikowi albo jeśli kontekst jest pusty
+       i następnik to $e$, zwracamy odpowiedź
        twierdzącą i dowód jednoelementowy.
  \item Wyliczamy wszystkie listy przesłanek
        z Definicji~\ref{def:ncl-substructural-backward-rules}.
@@ -2305,19 +2327,41 @@ $n$ ma dokładnie $n+1$ rozcięć na dwa kolejne
 bloki, w tym dwa rozcięcia skrajne, jeśli $n>0$.
 Dla $n=0$ istnieje jedno rozcięcie
 $(\varepsilon,\varepsilon)$.
-Równość formuł i ich głównych symboli
-można sprawdzić syntaktycznie na skończonych
-drzewach składniowych.
+Dla celów algorytmicznych numerujemy zmienne
+$p_0,p_1,\ldots$ i kodujemy ich indeksy skończonymi
+zapisami liczb naturalnych. Formuły i sekwenty
+mają wtedy skończone kody drzew i ciągów,
+a równość formuł oraz ich główne symbole
+można sprawdzić przez porównanie tych kodów.
+Dla kontekstu długości $n$ liczba kandydatów
+na regułę prawą nie przekracza $n+1$.
+Każda z $n$ pozycji poprzednika daje co najwyżej
+$n+1$ kandydatów na regułę lewą. Łącznie mamy
+więc co najwyżej $(n+1)^2$ instancji.
 Na mocy Lematu~\ref{lem:ncl-substructural-search-decrease}
 każde wywołanie rekurencyjne dotyczy sekwentu
 o mniejszym dodatnim rozmiarze.
 Indukcja względem tego rozmiaru dowodzi
-zakończenia procedury: wszystkie wywołania
-dla przesłanek kończą się z założenia indukcyjnego,
-a ich liczba jest skończona.
+zakończenia procedury. Dla $w(Q)=1$ kontekst
+jest pusty, a następnik jest zmienną lub $e$;
+procedura kończy się odpowiednio w punkcie 4
+lub 1. Dla większego rozmiaru każde wywołanie
+dla przesłanki kończy się na mocy silnego
+założenia indukcyjnego dla wszystkich mniejszych
+rozmiarów. Wyliczenie kandydatów kończy się,
+a liczba wywołań jest skończona, więc cała
+procedura kończy działanie.
 
 Poprawność odpowiedzi dowodzimy również
-indukcyjnie względem $w(Q)$.
+silną indukcją względem $w(Q)$. Dla rozmiaru
+jeden sekwent $\varepsilon\Rightarrow e$
+jest aksjomatem, a $\varepsilon\Rightarrow p$
+nie jest aksjomatem i nie jest wnioskiem żadnej
+nieaksjomatycznej reguły, na mocy
+Lematu~\ref{lem:ncl-substructural-backward-exhaustive}.
+Odpowiedzi procedury są więc poprawne.
+Dla większego rozmiaru zakładamy poprawność
+odpowiedzi dla wszystkich mniejszych sekwentów.
 Jeśli algorytm zwraca odpowiedź twierdzącą
 w punkcie 1, sekwent ma dowód bez cięcia.
 Jeśli zwraca ją w punkcie 3, każda przesłanka
@@ -2364,8 +2408,13 @@ Odtworzenie reguł daje dowód
  \qquad \varepsilon\Rightarrow e}
  {p,p\backslash q\Rightarrow q\cdot e}.
 \]
-Inne rozcięcia mogłyby prowadzić do niepowodzenia;
-do dowodu wystarczy jeden udany wybór.
+Pozostałe dwa rozcięcia w regule $(\cdot R)$
+powodują odpowiednio powstanie przesłanki
+$\varepsilon\Rightarrow q$ albo $p\Rightarrow q$.
+Przy różnych zmiennych $p,q$ żadna z nich
+nie jest aksjomatem i żadna nie ma kandydatów
+na ostatnią regułę. Obie listy są więc odrzucane.
+Do dowodu wystarczy jeden udany wybór.
 
 W przypadku sekwentu $q,p\Rightarrow p\cdot q$,
 gdzie $p,q$ są różnymi zmiennymi, nie ma reguły
@@ -2391,9 +2440,10 @@ Jeżeli dowód bez cięcia ma korzeń $Q$,
 to ma co najwyżej $w(Q)$ węzłów.
 \end{stwierdzenie}
 \begin{proof}
-Przeprowadzamy indukcję względem struktury dowodu.
-Aksjomat ma jeden węzeł, a rozmiar jego sekwentu
-jest co najmniej jeden. Dla węzła o przesłankach
+Przeprowadzamy indukcję względem wysokości dowodu.
+Dowód o wysokości zero jest aksjomatem i ma
+jeden węzeł, a rozmiar jego sekwentu jest
+co najmniej jeden. Dla węzła o przesłankach
 $Q_1,\ldots,Q_k$ liczba węzłów poddrzew
 jest na mocy założenia indukcyjnego ograniczona
 przez $\sum_i w(Q_i)$.
@@ -2407,8 +2457,9 @@ nie całego drzewa przeszukiwania alternatywnych
 instancji reguł. W szczególności z liniowego
 ograniczenia liczby węzłów dowodu nie wynika
 wielomianowy czas wyczerpującego przeszukiwania.
-Własność podformuły pozwala jednak ograniczyć
-symbole formuł używanych podczas wyszukiwania,
+Własność podformuły ogranicza formuły używane
+podczas wyszukiwania do skończonego zbioru
+podformuł sekwentu wejściowego,
 a ścisły spadek rozmiaru wyklucza zapętlenie.
 
 W rachunku rozszerzonym o kontrakcję reguła
