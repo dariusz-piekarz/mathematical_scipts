@@ -1,6 +1,6 @@
 # Plan rozbudowy: Analiza harmoniczna (HA)
 
-Stan bazowy 29.11.2026 po podziale: 15 aktywnych, 10 nowych, 25 docelowo. Obecnie 20 aktywnych, 5 do opracowania; HA17 i HA19: kompilacja książek i CI aplikacji po aktywacji HA19 zaliczone (46287732605, 46287732475). [Pierwotny plan wspólny](../../catalog/distribution_theory_structure_plan.json); [manifest migracji](../../catalog/distribution_harmonic_split_plan.json).
+Stan bazowy 29.11.2026 po podziale: 15 aktywnych, 10 nowych, 25 docelowo. Obecnie 21 aktywnych, 4 do opracowania; HA17 i HA19: kompilacja książek i CI aplikacji po aktywacji HA19 zaliczone (46287732605, 46287732475). [Pierwotny plan wspólny](../../catalog/distribution_theory_structure_plan.json); [manifest migracji](../../catalog/distribution_harmonic_split_plan.json).
 
 ## Zasady
 
@@ -18,7 +18,7 @@ Klasyczna teoria szeregów Fouriera funkcji okresowych na R: okres 2π i dowolny
 
 #### HA-02 — Jądro Dirichleta i zbieżność punktowa
 
-**NOWY.** Dawny DT-25.
+**AKTYWNY — dwa przebiegi stabilizacji kandydata i kontrola PDF PASS; regresja po aktywacji oczekuje.** Dawny planowany DT-25. [Źródło](../../chapters/pl/harmonic_analysis/02-jadro-dirichleta-i-zbieznosc-punktowa.tex). [Audyt](../../audits/harmonic_analysis/ha02_audyt_kontrolny_2026-11-29.md). CI: [pierwszy PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46308609995), [drugi PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46309378330).
 
 Jądro Dirichleta, wzór na sumy częściowe, klasyczne warunki Dirichleta i Diniego, wartości w punktach skoku, przykłady i rysunki.
 
