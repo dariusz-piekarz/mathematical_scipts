@@ -130,3 +130,7 @@ CI 46254704153 dla 1ac783d: pełny PASS. Wspólny ogólny dowód przedłużenia 
 ## Iteracja 29 — domknięcie pierwszego audytu Denjoy/Perron
 
 CI 46256757644 dla 428f317: pełny PASS. Sprawdzono pozostałe dowody i przykłady rozdziałów 6–8; poprawiono odsyłacz do rozdziału BV/AC i dodano kontrprzykład dla zbieżności KH mimo jednostajnej zbieżności pierwotnych. Raport audits/extended_differentiation_integration/05-chapters-06-08-audit-2026-11-29.md. Pierwsze przejście 8/34; dalej Stieltjes. Nowe zmiany wymagają CI i audytu kontrolnego.
+
+## Iteracja 30 — audyt RS i LS (9–10)
+
+CI 46257502317: pełny PASS. Wzmocniono tożsamość wahania miary LS i udowodniono kryterium RS dla prawostronnie ciągłych integratorów BV ze znakiem. Sprawdzono 7 odsyłaczy kwalifikowanych, rozszerzono test, raport audits/extended_differentiation_integration/06-chapters-09-10-audit-2026-11-29.md. Pierwsze przejście 10/34; dalej KS, w tym normalizacja i defekty punktowe. Nowa wersja wymaga CI.
