@@ -144,7 +144,7 @@ BMO modulo stałe, John–Nirenberg, sprzężenie z H1, przypadki końcowe Hilbe
 
 #### HA-22 — Wagi Muckenhoupta i ważone przestrzenie Lp
 
-**KANDYDAT CZĘŚCIOWY — nieaktywny.** Dawny DT-54. [Źródło robocze](../../drafts/pl/harmonic_analysis/22-wagi-muckenhoupta.tex), 753 wiersze, 15 etykiet. Opracowano definicje, klasy A1/Ap, ich podstawowe własności, wagi potęgowe, pełne dowody ważonych oszacowań maksymalnych, odwrotną nierówność Höldera (diadyczny dowód), potęgową kontrolę podzbiorów dla A∞ oraz otwartość skali Ap. Pozostały ważone oszacowania CZ, następnie audyty, stabilizacja i aktywacja.
+**KANDYDAT TREŚCIOWY — nieaktywny, do audytu.** Dawny DT-54. [Źródło robocze](../../drafts/pl/harmonic_analysis/22-wagi-muckenhoupta.tex), 1211 wierszy, 23 etykiety. Opracowano klasy A1/Ap, wagi potęgowe, ważone oszacowania maksymalne, odwrotną nierówność Höldera, potęgową kontrolę podzbiorów A∞, otwartość skali Ap, funkcję maksymalną ostrą, dobre lambda, ważoną nierówność Feffermana–Steina oraz ważone oszacowania CZ i transformat Hilberta/Riesza. Dowód CZ zawiera niezależną kontrolę obciętych całek i wspólną aproksymację w L2 i Lp(w). Zakres planowanego podstawowego materiału opracowany; pozostały szczegółowe audyty, kompilacja, kontrola PDF, stabilizacja i aktywacja.
 
 Wagi A_p, A_1 i potrzebny zakres A_infty, przykłady, ważona nierówność maksymalna i podstawowe ważone oszacowania CZ; bez ostrych zależności od charakterystyk.
 
