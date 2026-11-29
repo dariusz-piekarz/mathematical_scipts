@@ -19,7 +19,14 @@ export function planQueue(catalog,registry,config,blobs=null) {
     if(paths.has(p)) throw Error("Duplicate catalog path: "+p);
     paths.set(p,id);
   }
-  const ordered=[...new Set([...config.bootstrap_paths,...paths.keys()])].filter(p=>paths.has(p));
+  // A bounded campaign never falls through to other books or the paused backlog.
+  const activeBooks=config.active_books==null?null:new Set(config.active_books);
+  if(activeBooks&&(!Array.isArray(config.active_books)||activeBooks.size!==config.active_books.length||
+    [...activeBooks].some(id=>!bookMap.has(id))))throw Error("Invalid active_books");
+  const inScope=p=>!activeBooks||activeBooks.has(paths.get(p));
+  const bootstrap=config.bootstrap_enabled===false?[]:config.bootstrap_paths;
+  const ordered=[...new Set([...bootstrap,...paths.keys()])].filter(p=>paths.has(p)&&inScope(p));
+  const deferred=[...paths].filter(([p])=>!inScope(p)).map(([path,book])=>({path,book,status:registered.get(path)?.status||"E0"}));
   const material=[],technical=[],blocked=[],closed=[];
   const verified=blobs!==null;
   const sameDeps=(a,b)=>JSON.stringify(Object.entries(a).sort())===JSON.stringify(Object.entries(b).sort());
@@ -64,7 +71,7 @@ export function planQueue(catalog,registry,config,blobs=null) {
     const items=technical.filter(x=>x.book===book);
     if(items.length) groups.push({book,items:items.slice(0,batchSize),ready:items.length>=batchSize||!material.some(x=>x.book===book)});
   }
-  return {verified_current_blobs:verified,counts:{total:paths.size,material:material.length,technical:technical.length,blocked:blocked.length,closed:closed.length,unregistered:[...paths.keys()].filter(p=>!registered.has(p)).length},next_material:material[0]||null,next_technical_batch:groups.find(g=>g.ready)||null,material,technical,blocked,closed,removed_registry_paths:[...registered.keys()].filter(p=>!paths.has(p))};
+  return {verified_current_blobs:verified,counts:{total:paths.size,active:ordered.length,deferred:deferred.length,material:material.length,technical:technical.length,blocked:blocked.length,closed:closed.length,unregistered:[...paths.keys()].filter(p=>!registered.has(p)).length},next_material:material[0]||null,next_technical_batch:groups.find(g=>g.ready)||null,material,technical,blocked,closed,deferred,removed_registry_paths:[...registered.keys()].filter(p=>!paths.has(p))};
 }
 
 if (process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
