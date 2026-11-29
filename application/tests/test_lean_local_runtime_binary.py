@@ -15,6 +15,7 @@ class RuntimeBinaryTests(unittest.TestCase):
         self.pin = hashlib.sha256(self.payload).hexdigest()
         self.raw = profile(b"weights")
         f = tempfile.NamedTemporaryFile(delete=False)
+        self.path = f.name
         self.addCleanup(os.unlink, f.name)
         with f:
             f.write(self.payload)
@@ -76,6 +77,37 @@ class RuntimeBinaryTests(unittest.TestCase):
 
     def test_deadline_before_read(self):
         with patch.object(binary.time, "monotonic", side_effect=[0, 1000]):
+            self.assertEqual(self.verify()["error"], "runtime_binary_timeout")
+
+    def test_descriptor_access_mode(self):
+        if os.name == "posix":
+            for mode in (os.O_WRONLY, os.O_RDWR):
+                fd = os.open(self.path, mode)
+                try:
+                    result = binary.verify_runtime_binary(
+                        self.raw, fd, expected_runtime_sha256=self.pin)
+                    self.assertEqual(result["error"], "descriptor_not_read_only")
+                    self.assertFalse(result["runtime_binary_integrity_verified"])
+                    self.assertEqual(os.lseek(fd, 0, os.SEEK_CUR), 0)
+                finally:
+                    os.close(fd)
+        self.assertEqual(self.verify()["status"], "runtime_binary_integrity_verified")
+
+    def test_actual_growth_during_read(self):
+        real_read = os.read
+
+        def read_and_append(fd, count):
+            chunk = real_read(fd, count)
+            if chunk and count > 1:
+                with open(self.path, "ab") as writer:
+                    writer.write(b"x")
+            return chunk
+
+        with patch.object(binary.os, "read", side_effect=read_and_append):
+            self.assertEqual(self.verify()["error"], "runtime_binary_changed")
+
+    def test_deadline_after_final_snapshot(self):
+        with patch.object(binary.time, "monotonic", side_effect=[0, 0, 0, 1000]):
             self.assertEqual(self.verify()["error"], "runtime_binary_timeout")
 
     def test_non_regular_file(self):

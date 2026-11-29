@@ -12,6 +12,9 @@ import os
 import stat
 import time
 
+if os.name == "posix":
+    import fcntl
+
 from backend import lean_local_artifact as artifact
 from backend import lean_local_runtime as runtime
 
@@ -25,7 +28,9 @@ def verify_runtime_binary(raw_profile: bytes | None, fd: int, *,
     """Hash a regular file from offset zero; caller retains descriptor.
 
     The caller must supply a trusted, read-only binary descriptor under
-    exclusive control and an independently trusted digest. The cooperative
+    exclusive control and an independently trusted digest. On POSIX, the
+    descriptor access mode is checked; on Windows it remains a caller precondition.
+    The cooperative
     deadline cannot interrupt blocked OS reads. No post-return immutability.
     """
     base = {"schema_version": 1, "verifier_version": VERSION,
@@ -58,6 +63,10 @@ def verify_runtime_binary(raw_profile: bytes | None, fd: int, *,
         initial = os.fstat(fd)
         if not stat.S_ISREG(initial.st_mode):
             return reject("not_regular_file")
+        if os.name == "posix":
+            access = fcntl.fcntl(fd, fcntl.F_GETFL) & os.O_ACCMODE
+            if access != os.O_RDONLY:
+                return reject("descriptor_not_read_only")
         if not 1 <= initial.st_size <= max_bytes:
             return reject("binary_size_out_of_bounds")
         if os.lseek(fd, 0, os.SEEK_CUR) != 0:
