@@ -248,6 +248,19 @@ Spotyka się także przeciwną konwencję, w której
 w wykładniku stoi znak dodatni. Wtedy znak przed
 dryfem w nowym procesie Wienera również się zmienia.
 Nie ma sprzeczności, ale znaki muszą być uzgodnione.
+Dla stałego $\theta_t=c$ w wymiarze jeden
+\[
+ e^{-cx-c^2T/2}\frac{e^{-x^2/(2T)}}{\sqrt{2\pi T}}
+ =\frac{e^{-(x+cT)^2/(2T)}}{\sqrt{2\pi T}}.
+\]
+Prawa strona jest gęstością rozkładu
+$\Normal(-cT,T)$, więc pod $\mathbf Q$
+zmienna $W_T$ ma średnią $-cT$, a $W_T+cT$
+ma średnią zero i wariancję $T$.
+Zastąpienie $c$ przez $-c$ zmienia średnią na $cT$.
+Ten rachunek sprawdza znak w jednej chwili;
+własność procesu Wienera względem całej filtracji
+wynika z Twierdzenia~\ref{th:girsanov-bounded}.
 \end{uwaga}
 
 \section{Jak zmienia się równanie stochastyczne?}
@@ -298,7 +311,11 @@ W dowodzie wniosku \ref{cor:girsanov-sde} trzeba zachować
 równoważność norm pod dwiema miarami, ale tylko na
 zatrzymanych przedziałach. Dla ustalonego $n$ wybieramy
 $\rho_n=\inf\{t\le T:Z_t\notin[1/n,n]\}\wedge T$.
-Proces $Z$ jest ciągły i ściśle dodatni; na każdej trajektorii
+Dla $n\ge2$ ciągłość i $Z_0=1$ zapewniają
+$1/n\le Z_{\rho_n}\le n$ (przy pierwszym
+opuszczeniu przedziału osiągamy jego brzeg).
+Proces $Z$ jest ciągły i ściśle dodatni; na zbiorze
+pełnej miary mamy
 $\inf_{t\le T}Z_t>0$ i $\sup_{t\le T}Z_t<\infty$,
 a zatem $\rho_n=T$ od pewnego losowego $n$.
 Jeśli $H$ jest przewidywalny i zeruje się po $\rho_n$,
@@ -312,23 +329,59 @@ $\dd\mathbf Q=Z_{\rho_n}\,\dd\Prob$, skąd
 Istotne jest zastosowanie gęstości \emph{zatrzymanej}
 $Z_{\rho_n}=\E[Z_T\mid\calF_{\rho_n}]$,
 a nie gęstości końcowej $Z_T$ bez kontroli.
-Przy dodatkowym zatrzymaniu kwadratowego czasu całkowania
-powyższe porównanie umożliwia aproksymację tymi samymi
-procesami prostymi pod obiema miarami i uzasadnia
-podstawienie $\dd W_t=\dd\widetilde W_t-\theta_t\,\dd t$.
+Przyjmijmy $\gamma_n=\tau_n\wedge\rho_n$, gdzie
+$\tau_n$ jest czasem z dowodu Wniosku~\ref{cor:girsanov-sde}.
+Proces $\sigma\ind_{[0,\gamma_n]}$ ma kwadratową
+całkę w czasie nie większą niż $n$.
+Wybieramy proste procesy przewidywalne $H^{(j)}$
+zbiegające do tego procesu w $L^2(\dd t\otimes\Prob)$,
+a następnie zatrzymujemy je w $\gamma_n$.
+Zatrzymane procesy proste całkujemy przez zatrzymanie
+odpowiednich sum Itô; tożsamość dla nich wynika
+z równości przyrostów zatrzymanych procesów.
+Błąd po zatrzymaniu ma kwadratową całkę
+$\calF_{\rho_n}$-mierzalną, więc powyższe oszacowanie
+daje także zbieżność w $L^2(\dd t\otimes\mathbf Q)$.
+Izometrie Itô pod odpowiednimi miarami dają
+zbieżność całek stochastycznych w $L^2$.
+Ponadto dla różnicy integrandów $D$ po zatrzymaniu
+\[
+ \left\|\int_0^t D_s\theta_s\,\dd s\right\|^2
+ \le K^2T\int_0^T\norm{D_s}_{\mathrm F}^2\,\dd s.
+\]
+Także składnik dryfu zbiega więc w $L^2$.
+Zbieżność w prawdopodobieństwie pod jedną z dwóch
+równoważnych miar implikuje zbieżność pod drugą
+(z bezwzględnej ciągłości skończonych miar).
+Możemy zatem przejść do granicy w tej samej
+tożsamości pod $\mathbf Q$.
+Równości dla ustalonego $t$ rozszerzamy na wszystkie
+$t$ przez przeliczalny zbiór gęsty i ciągłość procesów.
+Czasy $\gamma_n$ wyczerpują $[0,T]$ prawie na pewno
+pod obiema miarami. To uzasadnia podstawienie
+$\dd W_t=\dd\widetilde W_t-\theta_t\,\dd t$.
 \end{uwaga}
 
 \begin{uwaga}[Co pozostaje niezmienione?]
 Równoważna zmiana miary nie zmienia własności
 ścieżkowych zachodzących prawie na pewno, np. ciągłości
 lub wariacji kwadratowej konkretnego procesu.
-Zmienia natomiast rozkłady trajektorii i ich wartości
-oczekiwane. Wzór \eqref{eq:girsanov-sde} pokazuje,
+Może natomiast zmieniać rozkłady trajektorii i ich
+wartości oczekiwane. Jeżeli wariację kwadratową
+otrzymano jako granicę sum w prawdopodobieństwie,
+to pozostaje ona tą samą granicą: dla każdego
+$\varepsilon>0$ zdarzenia błędu większego niż
+$\varepsilon$ mają prawdopodobieństwa dążące do zera
+pod $\Prob$ wtedy i tylko wtedy, gdy mają tę własność
+pod $\mathbf Q$, z bezwzględnej ciągłości obu
+skończonych miar. Wzór \eqref{eq:girsanov-sde} pokazuje,
 jak przesunięcie szumu zmienia dryf.
 \end{uwaga}
 
 \begin{przyklad}[Wspólny dryf i różne miary: dlaczego horyzont ma znaczenie?]
-Niech $c\in\R\setminus\{0\}$ i $T>0$.
+Niech $W$ będzie jednowymiarowym procesem Wienera
+na $[0,\infty)$ względem filtracji spełniającej
+warunki zwykłe, $c\in\R\setminus\{0\}$ i $T>0$.
 Oznaczmy przez $P_T$ prawo procesu $W$ na
 $C([0,T];\R)$ z borelowską $\sigma$-algebrą,
 a przez $P_T^c$ prawo procesu $(W_t+ct)_{0\le t\le T}$.
@@ -473,8 +526,8 @@ W warunkach Wniosku~\ref{cor:girsanov-sde} całka
 z modułu dryfu nie przekracza $T\sup|b|$,
 a całka z kwadratu współczynnika dyfuzji wynosi
 $T\sigma_0^2<\infty$. Wówczas
-$\widetilde W=W+\int\theta\,\dd t$ jest procesem
-Wienera pod $\mathbf Q$, a
+$\widetilde W_t=W_t+\int_0^t\theta_s\,\dd s$
+jest procesem Wienera pod $\mathbf Q$, a
 $\dd X_t=(b(X_t)-\sigma_0\theta_t)\,\dd t
 +\sigma_0\,\dd\widetilde W_t=\sigma_0\,\dd\widetilde W_t$.
 Stąd $X_t=x+\sigma_0\widetilde W_t$ jako procesy
@@ -510,7 +563,7 @@ $ux-x^2/(2T)=-(x-uT)^2/(2T)+u^2T/2$,
 a więc
 \[
  \E_{\Prob} e^{uW_T}
- =e^{u^2T/2}\int_{\R}\varphi_T(x-uT)\,\mathrm dx
+ =e^{u^2T/2}\int_{\R}\varphi_T(x-uT)\,\mathrm d\lambda_1(x)
  =e^{u^2T/2}.
 \]
 Różniczkowanie pod znakiem całki jest dozwolone:
@@ -532,9 +585,8 @@ jak w praktyce wykorzystuje się gęstość Radona--Nikodyma.
 
 \begin{przyklad}[Dlaczego integrand zmiany miary musi być przewidywalny?]
 Niech $W$ będzie jednowymiarowym procesem Wienera
-względem jego naturalnej filtracji z uzupełnieniem
-i uczynionej prawostronnie ciągłą (standardowe
-uzupełnienie filtracji naturalnej). Ustalmy $T>0$.
+względem naturalnej filtracji uzupełnionej
+i prawostronnie ciągłej. Ustalmy $T>0$.
 Rozważmy ograniczony proces
 \[
  \theta_t=\ind_{\{W_T-W_t>0\}}\quad(0\le t<T),
@@ -577,6 +629,26 @@ W konsekwencji całka
 $\int_0^T\theta_t\,\dd W_t$ nie jest określona
 w standardowej przestrzeni całkowania Itô,
 mimo ograniczoności $\theta$.
+Można nawet obliczyć odległość od przestrzeni
+przewidywalnych integrandów kwadratowo całkowalnych.
+Dla rzeczywistego przewidywalnego $H$ należącego
+do $L^2(\dd t\otimes\Prob)$, dla prawie każdego $t<T$,
+\[
+ \E_{\Prob}[(\theta_t-H_t)^2\mid\calF_t]
+ =\tfrac12-H_t+H_t^2
+ =\tfrac14+(H_t-\tfrac12)^2.
+\]
+Użyliśmy $\theta_t^2=\theta_t$ i warunkowej
+średniej $1/2$. Po scałkowaniu i wzięciu oczekiwania
+(Tonelli) dostajemy
+\[
+ \E_{\Prob}\int_0^T|\theta_t-H_t|^2\,\dd t
+ =\frac T4+\E_{\Prob}\int_0^T|H_t-\tfrac12|^2\,\dd t.
+\]
+Minimum wynosi $T/4$ i jest osiągane dla
+stałego procesu $H_t=1/2$.
+Proces antycypujący nie może więc być nawet granicą
+w tej normie przewidywalnych integrandów.
 Samo formalne wystąpienie przyszłej zmiennej
 nie przesądza o braku przewidywalności:
 na przykład proces $W_T-W_T+W_t=W_t$ jest
@@ -589,7 +661,7 @@ względem filtracji, a nie postać zapisu.
 \node[draw,rounded corners,fill=blue!6,minimum width=35mm,align=center] (p)
 {$\Prob$\\$W$ jest procesem Wienera};
 \node[draw,rounded corners,fill=orange!8,minimum width=36mm,align=center,right=18mm of p] (q)
-{$\mathbf Q=Z_T\cdot\Prob$\\$\widetilde W=W+\int\theta\,\dd t$ jest procesem Wienera};
+{$\mathbf Q=Z_T\cdot\Prob$\\$\widetilde W_t=W_t+\int_0^t\theta_s\,\dd s$\\jest procesem Wienera};
 \draw[->,very thick] (p)--node[above,align=center,scale=.85]
 {ważenie trajektorii\\przez $Z_T$}(q);
 \end{tikzpicture}
