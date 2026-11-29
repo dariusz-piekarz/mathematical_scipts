@@ -8,6 +8,7 @@ writes after return. This is not a version check or an isolation proof.
 """
 from __future__ import annotations
 
+import math
 import os
 import select
 import sys
@@ -41,7 +42,8 @@ def _open_exe(directory):
 
 
 def verify_process_executable(raw_profile: bytes | None, *, pid: int,
-                              expected_runtime_sha256: str) -> dict:
+                              expected_runtime_sha256: str,
+                              outer_deadline: float | None = None) -> dict:
     """Hash the live process executable and recheck its observable identity.
 
     Only Linux pidfd/procfs is supported. A successful result binds the
@@ -76,6 +78,17 @@ def verify_process_executable(raw_profile: bytes | None, *, pid: int,
         return reject("process_platform_unsupported")
 
     deadline = time.monotonic() + checked["profile"]["limits"]["timeout_seconds"]
+    if outer_deadline is not None:
+        if type(outer_deadline) not in (int, float):
+            return reject("invalid_deadline")
+        try:
+            if not math.isfinite(outer_deadline):
+                return reject("invalid_deadline")
+        except (ValueError, OverflowError):
+            return reject("invalid_deadline")
+        deadline = min(deadline, outer_deadline)
+    if time.monotonic() >= deadline:
+        return reject("process_snapshot_timeout")
     try:
         with ExitStack() as stack:
             pidfd = os.pidfd_open(pid, 0)

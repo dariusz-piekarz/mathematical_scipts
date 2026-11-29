@@ -80,3 +80,10 @@ Faza B: audyt własny wykrył restart budżetu przy przejściu od nadzorcy do HT
 
 
 Odbiór fazy B: fast #46295138211 PASS (10/10 metod transportu Linux/Windows), pełne CI #46295376963 PASS na kandydacie 6b4d4d1b06a8f6298f8b424b86e7cece812b0b3a z niezmienionym transportem i testami runtime; 1271 testów (11 sklasyfikowanych pominięć), 0 unreviewed. Zlecono 2+1 na tym SHA, niezależna recenzja pending. Nie uruchomiono Ollama ani modelu.
+
+
+## Obserwacja procesu podczas odczytu wersji — faza A
+
+[CI #46296188527](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46296188527) na 6b4d4d1b06a8f6298f8b424b86e7cece812b0b3a: 18/18, 3/3 rund po 1271 testów (11 sklasyfikowanych pominięć), 0 problemów, review pending.
+
+lean_local_process_version utrzymuje jeden pidfd przed, w czasie i po odczycie, sprawdza pin binarki przed i po, używa wspólnego terminu dla obserwacji i HTTP, odrzuca odpowiedź po wykrytym zakończeniu procesu lub błędzie drugiej obserwacji. Linux wyłącznie, zaufany wywołujący przekazuje PID i świeże gniazdo na wyłączność. To korelacja czasowa dwóch obserwacji, NIE powiązanie gniazda z procesem: peer_process_bound=false, także przy sukcesie; nie wykrywa wszystkich exec między próbkami. Nie dowodzi izolacji, pochodzenia odpowiedzi, licencji, modelu ani egress. Wszystkie flagi uprawnień false. Trzy metody nowego modułu, w tym rzeczywiste zakończenie obserwowanego potomka podczas syntetycznego HTTP; dodatkowa regresja terminu w module tożsamości. Istniejący fast CI rozszerzony. Wyniki oczekują CI; potem sceptyczny audyt i 2+1. Kolejny etap: obserwacja rzeczywistego właściciela połączenia i izolowany nadzorca. Bez Ollama/modelu, main i harmonogramu.

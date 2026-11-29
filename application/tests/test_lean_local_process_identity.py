@@ -116,3 +116,13 @@ class ProcessIdentityTests(unittest.TestCase):
                 with patch.object(identity, "_open_exe", side_effect=switched):
                     self.assertEqual(self.verify(expected_runtime_sha256=digest)["error"],
                                      "process_executable_changed")
+
+    def test_outer_deadline_before_pidfd(self):
+        if sys.platform != "linux":
+            self.assertEqual(self.verify()["error"], "process_platform_unsupported")
+            return
+        with patch.object(identity.os, "pidfd_open") as opener:
+            for bad in (True, "1", float("nan"), float("inf"), 10**400):
+                self.assertEqual(self.verify(outer_deadline=bad)["error"], "invalid_deadline")
+            self.assertEqual(self.verify(outer_deadline=0)["error"], "process_snapshot_timeout")
+            opener.assert_not_called()

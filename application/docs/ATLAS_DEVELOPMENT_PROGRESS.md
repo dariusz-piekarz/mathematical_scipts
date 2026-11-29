@@ -2137,3 +2137,9 @@ Odczytany `atlas_validation_status.json`: `candidate_sha=02190e107a6305bc7b73334
 - Fast [#46295138211](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46295138211) PASS na e3b2e87e1aa8d8ce7811826ecdb04e8d5420a81b: 10/10 metod RuntimeVersionTransportTests na Linux i Windows; Linux 334 testy/7 skip, Windows 219/19 skip. Standalone app #46295138173 cancelled, nie zaliczono.
 - Pełne CI [#46295376963](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46295376963) PASS na 6b4d4d1b06a8f6298f8b424b86e7cece812b0b3a: 1271 testów (11 sklasyfikowanych pominięć), 0 unreviewed, 668 rozdziałów, 24 dziedziny, 1080/1080 odsyłaczy kwalifikowanych, JS errors=[]. Porównanie SHA nie wykazało zmian modułów transportu/runtime ani ich testów. Wszystkie 10 metod transportu PASS także w pełnym CI.
 - Zlecono przypięte 2+1 na 6b4d4d1, licznik 0/3 do potwierdzenia, review pending, certificate=false. Bez zmian kodu produkcyjnego, main, workflow ani harmonogramu. Następny etap dopiero po stabilizacji: nadzorca połączenia i tożsamości procesu. Bez uruchomienia Ollama/modelu.
+
+
+### 2026-11-29 — L1.5.8b, faza A: obserwacja procesu podczas HTTP
+
+- #46296188527 completed/success, 18/18, 3/3 po 1271 testów (11 sklasyfikowanych pominięć), 0 problemów na 6b4d4d1b06a8f6298f8b424b86e7cece812b0b3a. Niezależny odbiór pending, certificate=false.
+- Dodano lean_local_process_version.py i test_lean_local_process_version.py, stały pidfd, obserwacja binarki przed/po, wspólny termin i odrzucanie odpowiedzi po wykryciu wyjścia. Nie dowodzi, że gniazdo należy do PID (peer_process_bound=false), ani izolacji. Trzy metody z syntetycznym TCP i rzeczywistym potomkiem oraz regresja terminu identity, fast CI rozszerzony. Stan testing, 0/3 do potwierdzenia, bez main i harmonogramu, bez Ollama/modelu.

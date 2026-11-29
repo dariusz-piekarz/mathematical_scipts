@@ -1,0 +1,94 @@
+"""Observe a pinned Linux process across a bounded version exchange.
+
+The trusted caller supplies the PID and an exclusively transferred fresh TCP
+connection. Holding a pidfd prevents accepting PID reuse across the exchange.
+This does NOT establish that the TCP peer belongs to that PID, or prove
+isolation, unchanged exec between samples, model identity or authorization.
+"""
+from __future__ import annotations
+
+import os
+import socket
+import time
+from contextlib import ExitStack
+
+from backend import lean_local_process_identity as identity
+from backend import lean_local_runtime as runtime
+from backend import lean_local_runtime_version as version
+from backend import lean_local_version_transport as wire
+
+
+def observe_version(raw_profile: bytes | None, connection: socket.socket, *,
+                    pid: int, expected_runtime_sha256: str) -> dict:
+    """Consume the connection; suppress version evidence if observation fails."""
+    base = version.validate_version_reply(raw_profile, b"", http_status=0,
+                                          content_type="")
+    base.update(process_observed_across_exchange=False,
+                process_executable_sha256=None, peer_process_bound=False)
+
+    def reject(error):
+        return {**base, "error": error}
+
+    if type(connection) is not socket.socket:
+        return reject("version_wire_socket_required")
+    try:
+        with ExitStack() as stack:
+            stack.callback(connection.close)
+            checked = runtime.validate_profile(raw_profile)
+            if checked["status"] != "profile_validated":
+                return reject("profile_invalid")
+            if type(pid) is not int or not 1 <= pid <= 2**31 - 1:
+                return reject("invalid_process_id")
+            if not runtime._match(runtime._SHA, expected_runtime_sha256):
+                return reject("runtime_digest_required")
+            if not identity.supported():
+                return reject("process_platform_unsupported")
+            deadline = time.monotonic() + checked["profile"]["limits"]["timeout_seconds"]
+            pidfd = os.pidfd_open(pid, 0)
+            stack.callback(os.close, pidfd)
+
+            def guard():
+                if identity._exited(pidfd):
+                    return "process_exited"
+                if time.monotonic() >= deadline:
+                    return "process_version_timeout"
+                return None
+
+            def snapshot():
+                return identity.verify_process_executable(
+                    raw_profile, pid=pid, expected_runtime_sha256=expected_runtime_sha256,
+                    outer_deadline=deadline)
+
+            error = guard()
+            if error:
+                return reject(error)
+            first = snapshot()
+            if first["status"] != "process_executable_snapshot_verified":
+                return reject(first["error"])
+            error = guard()
+            if error:
+                return reject(error)
+            observed = wire.read_connected_version(raw_profile, connection,
+                                                   outer_deadline=deadline)
+            error = guard()
+            if error:
+                return reject(error)
+            if observed["status"] != "version_reply_matches_profile":
+                return reject(observed["error"])
+            last = snapshot()
+            if last["status"] != "process_executable_snapshot_verified":
+                return reject(last["error"])
+            if (first["process_executable_sha256"] != last["process_executable_sha256"]
+                    or first["process_executable_bytes"] != last["process_executable_bytes"]):
+                return reject("process_executable_changed")
+            error = guard()
+            if error:
+                return reject(error)
+        if time.monotonic() >= deadline:
+            return reject("process_version_timeout")
+    except (OSError, ValueError, OverflowError):
+        return reject("process_version_io_error")
+    return {**observed, "status": "version_reply_with_process_observation",
+            "process_observed_across_exchange": True,
+            "process_executable_sha256": first["process_executable_sha256"],
+            "peer_process_bound": False, "error": "runtime_attestation_required"}
