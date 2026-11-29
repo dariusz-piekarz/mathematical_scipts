@@ -2210,3 +2210,9 @@ Odczytany `atlas_validation_status.json`: `candidate_sha=02190e107a6305bc7b73334
 
 - Fast [#46308458964](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46308458964) PASS na 2dcabfa (351/7 skip Linux, 236/19 Windows), marker ATLAS_NATIVE_NETNS_RESTRICTED_SNAPSHOT rzeczywisty. Pełne #46308459045 cancelled; nowsze pełne w toku/oczekują.
 - Rozszerzono lean_native_netns_ci.py o potomka uruchomionego po zrzuceniu uprawnień, weryfikację PPid i pidfd, tego samego namespace, wszystkich masek capabilities, tożsamości i loopback-only, zakończenie potomka przed rodzicem i kontrolę pidfd po cleanup. Oczekuje CI, marker ATLAS_NATIVE_NETNS_DESCENDANT_OBSERVED. Nie dowodzi izolacji dowolnego drzewa, wątków, odziedziczonych socketów ani egress. Nie uruchomiono Ollama/modelu, bez zmian produkcyjnych, TeX, main, harmonogramu i 2+1.
+
+
+### 2026-11-29 — L1.5.8b: test odziedziczonych gniazd i lokalnego listenera hosta
+
+- Fast [#46308788865](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46308788865) PASS na 5a72a7d, rzeczywisty ATLAS_NATIVE_NETNS_DESCENDANT_OBSERVED, 351/7 skip Linux i 236/19 skip Windows. Pełne tego SHA cancelled, #46309900840 FAIL (18 failures, 2 errors integracji skryptów i terminologii).
+- Rozszerzono lean_native_netns_ci.py: rzeczywisty listener hosta z pozytywną kontrolą, przekazanie deskryptora do sudo, próba TCP do 127.0.0.1:port w namespace dziecka, wymagana odmowa/brak trasy i brak połączenia hosta, inwentaryzacja wszystkich fd rodzica i potomka (limit 4096, brak socketów). Oczekuje CI, marker ATLAS_NATIVE_NETNS_HOST_SOCKET_REJECTED. Bez zewnętrznej komunikacji, modelu, kodu produkcyjnego, nowych workflow, main, harmonogramu i 2+1; offline_verified=false, nie dowód całkowitego braku egress. Następnie rzeczywisty loopback wewnątrz namespace i kontrakt uruchomienia nadzorcy.

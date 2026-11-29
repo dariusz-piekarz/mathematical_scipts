@@ -1,12 +1,14 @@
-"""CI-only native netns regression; no Ollama or model, no network requests.
+"""CI-only native netns regression; no Ollama, model or external network requests.
 
 sudo is used only for the fixed namespace creation and dropping privileges.
 The child runs as the original non-root CI user, not as root. The test
 must fail if namespace creation or real procfs observation is unavailable.
 """
+import errno
 import os
 import select
 import shutil
+import socket
 import subprocess
 import sys
 from contextlib import ExitStack
@@ -57,6 +59,14 @@ def check_process_snapshot(pid, target):
                 "invalid interface row")
         names.append(name.strip())
     require(names == [b"lo"], "non-loopback interfaces present")
+    # Both processes are waiting on pipes, not accepting requests.
+    # Inspect every descriptor, including stdio, and reject any socket.
+    with os.scandir(directory / "fd") as entries:
+        for index, entry in enumerate(entries):
+            require(index < 4096 and entry.name.isascii() and entry.name.isdigit(),
+                    "unexpected descriptor inventory")
+            require(not os.readlink(entry.path).startswith("socket:"),
+                    "inherited or unexpected socket descriptor")
     with (directory / "ns/net").open("rb") as current:
         require(network._namespace_key(current.fileno()) == network._namespace_key(target),
                 "network namespace changed during status inspection")
@@ -71,13 +81,16 @@ def main():
     # Only the fixed utility commands run with elevated privileges; Python
     # runs after setpriv drops uid/gid, supplementary groups and capabilities.
     child_code = """
-import os, subprocess, sys
+import os, socket, subprocess, sys
+with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+    probe.settimeout(2)
+    probe_result = probe.connect_ex(('127.0.0.1', int(sys.argv[1])))
 with subprocess.Popen(
     [sys.executable, "-I", "-c", "import sys; sys.stdin.buffer.read()"],
     stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
 ) as descendant:
     try:
-        print(os.getpid(), os.getuid(), os.geteuid(), descendant.pid, flush=True)
+        print(os.getpid(), os.getuid(), os.geteuid(), descendant.pid, probe_result, flush=True)
         sys.stdin.buffer.read()
     finally:
         descendant.stdin.close()
@@ -98,15 +111,32 @@ with subprocess.Popen(
     with ExitStack() as stack:
         host = os.open("/proc/self/ns/net", os.O_RDONLY | os.O_CLOEXEC)
         stack.callback(os.close, host)
-        with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                              stderr=None, text=False) as child:
+        listener = stack.enter_context(socket.socket(socket.AF_INET, socket.SOCK_STREAM))
+        listener.bind(("127.0.0.1", 0))
+        listener.listen(1)
+        listener.settimeout(2)
+        port = listener.getsockname()[1]
+        # Positive host control before launching the isolated process.
+        with socket.create_connection(("127.0.0.1", port), timeout=2):
+            accepted, _ = listener.accept()
+            accepted.close()
+        # Deliberately pass a live host listener to sudo. It must not survive
+        # into the restricted Python processes. This is a fixed CI fixture.
+        with subprocess.Popen(command + [str(port)], stdin=subprocess.PIPE,
+                              stdout=subprocess.PIPE, stderr=None, text=False,
+                              pass_fds=(listener.fileno(),)) as child:
             try:
                 require(bool(select.select([child.stdout], [], [], 10)[0]),
                         "namespace child did not report readiness")
                 fields = child.stdout.readline(128).split()
-                require(len(fields) == 4 and all(x.isdigit() for x in fields),
+                require(len(fields) == 5 and all(x.isdigit() for x in fields),
                         "invalid readiness message")
-                pid, uid, euid, descendant_pid = map(int, fields)
+                pid, uid, euid, descendant_pid, probe_result = map(int, fields)
+                require(probe_result in (errno.ECONNREFUSED, errno.ENETUNREACH,
+                                         errno.EHOSTUNREACH),
+                        "host loopback probe did not fail as expected")
+                require(not select.select([listener], [], [], 0)[0],
+                        "isolated process connected to host listener")
                 require(pid > 0 and uid == euid == os.getuid() and uid != 0,
                         "namespace child did not drop privileges")
                 target = os.open("/proc/" + str(pid) + "/ns/net",
@@ -163,6 +193,7 @@ with subprocess.Popen(
     print("ATLAS_NATIVE_NETNS_OBSERVED: separate namespace, host mismatch rejected; offline unverified")
     print("ATLAS_NATIVE_NETNS_RESTRICTED_SNAPSHOT: loopback only, zero capabilities, no-new-privs; offline unverified")
     print("ATLAS_NATIVE_NETNS_DESCENDANT_OBSERVED: same namespace, restrictions, cleanup; offline unverified")
+    print("ATLAS_NATIVE_NETNS_HOST_SOCKET_REJECTED: no socket descriptors, host listener unreachable; offline unverified")
 
 
 if __name__ == "__main__":
