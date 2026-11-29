@@ -5,8 +5,10 @@ from fractions import Fraction as F
 from pathlib import Path
 from distribution_migration_sources import using_dt, _dt_paths
 
-DIR = Path(__file__).resolve().parents[2] / "chapters/pl/functional_analysis"
-S = next(DIR.glob("33-*.tex")).read_text(encoding="utf-8")
+ROOT = Path(__file__).resolve().parents[2]
+DIR = ROOT / "chapters/pl/functional_analysis"
+ARCHIVE = ROOT / "sources/pl/operator_theory_migration_archive"
+S = (ARCHIVE / "33-operatory-nieograniczone-na-przestrzeniach-hilberta.tex").read_text(encoding="utf-8")
 
 class Chapter33(unittest.TestCase):
     def test_FA33_structure_01(self):
@@ -20,7 +22,7 @@ class Chapter33(unittest.TestCase):
                 self.assertTrue(stack)
                 self.assertEqual(stack.pop(), env)
         self.assertFalse(stack)
-        context_paths = list(DIR.glob("*.tex"))
+        context_paths = [*DIR.glob("*.tex"), *ARCHIVE.glob("*.tex")]
         if using_dt():
             dt_paths, _ = _dt_paths()
             context_paths.extend(dt_paths.values())

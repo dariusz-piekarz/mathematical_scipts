@@ -21,8 +21,9 @@ EXPECTED = {
     "OP-12": {"LA-18::thm:lin18-analytic-calculus"},
     "OP-14": {"ME-21::thm:riesz-complex-21", "LA-14::thm:lin14-spectral-projections"},
     "OP-03": {"LA-15::thm:lin15-polar"},
-    "FA-33": {"PDE-12::def:pde12-adjoint", "PDE-12::thm:pde12-A-selfadjoint",
-              "ME-07::def:integral-positive", "GT-24::def:topog24-group"},
+    "OP-07": {"PDE-12::def:pde12-adjoint"},
+    "OP-08": {"PDE-12::thm:pde12-A-selfadjoint"},
+    "OP-15": {"ME-07::def:integral-positive", "GT-24::def:topog24-group"},
 }
 
 
