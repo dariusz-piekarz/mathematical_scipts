@@ -14,6 +14,57 @@ def replace_once(s, old, new):
     return s.replace(old, new, 1)
 
 
+def migrate_vector_integrals(root, targets):
+    path = root / "tools/tests/test_functional_analysis_ch15b.py"
+    s = path.read_text(encoding="utf-8")
+    old_source = 'SOURCE = Path(__file__).resolve().parents[2] / "chapters/pl/functional_analysis/15B-calki-bochnera-pettisa-dunforda-i-gelfanda-oraz-miary-wektorowe.tex"'
+    header = '''ROOT = Path(__file__).resolve().parents[2]
+RTPC_PATHS = ''' + repr({k: targets[k] for k in ("RTPC-17", "RTPC-18", "RTPC-21", *(f"RTPC-{i}" for i in range(22, 29)))}) + '''
+
+def read_module(module):
+    return (ROOT / RTPC_PATHS[module]).read_text(encoding="utf-8")
+
+def read_vector_integrals():
+    return "\\n".join(read_module(f"RTPC-{i}") for i in range(22, 29))
+'''
+    s = replace_once(s, old_source, header)
+    s = s.replace('SOURCE.read_text(encoding="utf-8")', 'read_vector_integrals()')
+    s = replace_once(s, 'source = (SOURCE.parent / name).read_text(encoding="utf-8")',
+                     'source = read_vector_integrals() if name == "RTPC-22–28" else read_module(name)')
+    for old, module in (
+        ("14-pochodne-gateaux-i-frecheta-w-przestrzeniach-banacha-i-hilberta.tex", "RTPC-17"),
+        ("15-pochodne-wyzszych-rzedow-i-lokalne-twierdzenia-analizy-nieliniowej.tex", "RTPC-18"),
+        ("15A-calkowanie-funkcji-w-przestrzeniach-lokalnie-wypuklych.tex", "RTPC-21"),
+        ("15B-calki-bochnera-pettisa-dunforda-i-gelfanda-oraz-miary-wektorowe.tex", "RTPC-22–28"),
+    ):
+        s = s.replace('("' + old + '", (', '("' + module + '", (')
+    s = replace_once(s, 'source = (SOURCE.parent / "14-pochodne-gateaux-i-frecheta-w-przestrzeniach-banacha-i-hilberta.tex").read_text(encoding="utf-8")',
+                     'source = read_module("RTPC-17")')
+    s = replace_once(s, 'measure_source = (SOURCE.parent.parent / "measure_theory" /',
+                     'measure_source = (ROOT / "chapters/pl/measure_theory" /')
+    s = replace_once(s, r'\atlasref{FA-15B::sec:birkhoff15b}', r'\atlasref{RTPC-23::sec:birkhoff15b}')
+    # The former subsection titles became chapter-level divisions.
+    # Check order and independence by real definition ownership, not titles.
+    start = s.index("        headings = [", s.index("def test_vector_integral_order_and_independent_birkhoff_construction"))
+    end = s.index("        for label in (", start)
+    s = s[:start] + '''        ordered_definitions = (
+            "def:measurability15b", "def:bochner15b", "def:birkhoff15b",
+            "def:dunford15b", "def:pettis15b", "def:weakstar-measurable15b",
+        )
+        positions = [source.index(r"\\label{" + label + "}") for label in ordered_definitions]
+        self.assertEqual(positions, sorted(positions))
+        for module, label in zip(("RTPC-22", "RTPC-22", "RTPC-23", "RTPC-24", "RTPC-25", "RTPC-26"),
+                                 ordered_definitions):
+            self.assertIn(r"\\label{" + label + "}", read_module(module))
+        core = read_module("RTPC-23")
+''' + s[end:]
+    if "SOURCE" in s:
+        raise ValueError("Unmigrated AF15B source access")
+    compile(s, str(path), "exec")
+    path.write_text(s, encoding="utf-8")
+    print(f"{path.name} -> RTPC-22–28")
+
+
 def migrate(root):
     root = root.resolve()
     structure = json.loads((Path(__file__).resolve().parents[2] /
@@ -55,6 +106,8 @@ def migrate(root):
         compile(s, str(path), "exec")
         path.write_text(s, encoding="utf-8")
         print(f"{path.name} -> {module}")
+
+    migrate_vector_integrals(root, targets)
 
 
 if __name__ == "__main__":
