@@ -36,7 +36,7 @@ Gładkie partycje jedności, sklejanie dystrybucji, nośnik osobliwy, lokalnoś�
 
 #### DT-05 — Pochodne dystrybucyjne i transpozycja operatorów
 
-**AKTYWNY — rozpoczęto ponowny audyt szczegółowości według standardu DG-01; kompilacja i kontrola niezależna oczekują.** Dawny DT-05. [Źródło](../../chapters/pl/distribution_theory/05-pochodne-dystrybucyjne-i-transpozycja-operatorow.tex).
+**ZWERYFIKOWANY — dwa audyty szczegółowe i audyt kontrolny według standardu DG-01, kompilacja w kontekście DT-01–04 i AF, kontrola wizualna 13 stron oraz integracja DT/HA zakończone.** [CI](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46316489647). Dawny DT-05. [Źródło](../../chapters/pl/distribution_theory/05-pochodne-dystrybucyjne-i-transpozycja-operatorow.tex).
 
 Zachować istniejące wyniki; zweryfikować kompletność i szczegółowość dowodów, przykłady i odsyłacze.
 
