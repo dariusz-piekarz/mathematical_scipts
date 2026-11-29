@@ -1,0 +1,201 @@
+\chapter{Twierdzenie Gentzena o eliminacji cięcia}\label{ch:mmt-cut-elimination}
+
+\section{Dlaczego cięcie jest szczególną regułą?}
+Pracujemy dokładnie w rachunkach LK i LJ z rozdziału~\ref{ch:mmt-sequent-calculus}: konteksty są multizbiorami, w LJ występuje jeden następnik, negacja jest skrótem implikacji do $\bot$, a równość nie ma wbudowanych reguł. Rząd formuły i wysokość wyprowadzenia przyjmujemy zgodnie z Definicjami~\ref{def:mmt-sequent-rank} i~\ref{def:mmt-sequent-derivation}.
+
+Cięcie pozwala najpierw udowodnić lemat $A$, a następnie użyć go w innym dowodzie. Wniosek nie musi zawierać $A$ ani jej podformuł. Twierdzenie o eliminacji cięcia głosi, że każdy sekwent mający wyprowadzenie ma również wyprowadzenie bez tej reguły. Nie głosi, że cięcie można po prostu wykreślić z drzewa, ani że nowy dowód ma mniejszą wysokość.
+
+\begin{przyklad}[Cięcie na koniunkcji]
+Z identyczności dla $P,Q$ otrzymujemy $P,Q\Rightarrow P\land Q$ przez $\land R$. Z identyczności $P\Rightarrow P$ po osłabieniu i $\land L$ otrzymujemy $P\land Q\Rightarrow P$. Cięcie daje $P,Q\Rightarrow P$. Ten sam sekwent ma prostszy dowód: osłabiamy $P\Rightarrow P$ o $Q$. W ogólności jednak obie przesłanki cięcia mogą być długimi dowodami, a usunięcie cięcia może wymagać powielenia ich części.
+\end{przyklad}
+
+\section{Wystąpienia formuły i uogólnione cięcie}
+W multizbiorze rozróżniamy wskazane wystąpienia tej samej formuły, nawet jeśli ich treść jest identyczna. W dowodzie oznaczenia są tylko danymi pomocniczymi. Reguła logiczna ma określone wystąpienie główne w konkluzji oraz wystąpienia pomocnicze w przesłankach. Pozostałe wystąpienia pochodzą z kontekstów bocznych. W regułach dwuprzesłankowych LK konteksty boczne są sumowane; w LJ także po lewej, a przy $\lor L$ następnik obu przesłanek jest wspólny. W szczególności nie utożsamiamy formuły głównej z innymi wystąpieniami tej samej formuły.
+
+\begin{lemat}[Uogólnione cięcie bez cięcia]\label{lem:mmt-multicut}
+Niech $A$ będzie formułą. W LK, jeśli istnieją wyprowadzenia bez cięcia
+\[
+ P:\Gamma\Rightarrow\Delta,A^m,\qquad
+ Q:A^n,\Pi\Rightarrow\Lambda,\qquad m,n\geq1,
+\]
+to istnieje wyprowadzenie bez cięcia $\Gamma,\Pi\Rightarrow\Delta,\Lambda$.
+W LJ, jeśli istnieją wyprowadzenia bez cięcia
+\[
+ P:\Gamma\Rightarrow A,\qquad Q:A^n,\Pi\Rightarrow C,\qquad n\geq1,
+\]
+to istnieje wyprowadzenie bez cięcia $\Gamma,\Pi\Rightarrow C$.
+Potęgi $A^m,A^n$ oznaczają wskazane wystąpienia, a pozostałe konteksty mogą również zawierać $A$.
+\end{lemat}
+
+\begin{proof}
+Dowód prowadzimy równocześnie dla obu rachunków, przez indukcję leksykograficzną po parze
+\[
+ (r(A),h(P)+h(Q)),
+\]
+gdzie $r$ oznacza rząd, a $h$ wysokość. Indukcja dotyczy wszystkich dodatnich liczb wskazanych wystąpień i wszystkich kontekstów. Nie indukujemy po ich krotnościach: kontrakcja może je zwiększyć w przesłance. Dla niższego rzędu wolno użyć lematu przy dowolnych wysokościach, natomiast przy tym samym rzędzie wymagamy mniejszej sumy wysokości.
+
+W całym dowodzie dołączanie brakujących kontekstów i zmniejszanie nadmiarowych dodatnich krotności realizujemy przez Lemat~\ref{lem:mmt-sequent-contexts}. W szczególności, jeśli otrzymaliśmy właściwy następnik LJ, a każda formuła poprzednika należy do $\Gamma,\Pi$, możemy przez kontrakcję i osłabienie uzyskać dokładnie $\Gamma,\Pi$. W LK analogiczna obserwacja dotyczy obu stron. Nie wolno natomiast w ten sposób usuwać wszystkich wystąpień niepożądanej formuły; poniżej każdą taką formułę pomocniczą usuwamy przez zastosowanie hipotezy indukcyjnej.
+
+\medskip
+\noindent\textbf{I. Sekwenty początkowe.}
+W LK, jeśli $P$ jest początkowy, musi być $A\Rightarrow A$, ponieważ $\bot\Rightarrow$ nie ma następnika. Wtedy $m=1$. W $Q$ kontraktujemy $n$ wskazanych wystąpień do jednego, otrzymując $A,\Pi\Rightarrow\Lambda$, czyli żądany sekwent. Jeżeli $Q$ jest identycznością, postępujemy symetrycznie, kontraktując wskazane wystąpienia po prawej w $P$. Jeśli $Q$ jest $\bot\Rightarrow$, to $A=\bot$, $n=1$ i stosujemy Lemat~\ref{lem:mmt-sequent-bottom} do $P$, usuwając dokładnie $m$ wskazanych wystąpień.
+
+W LJ początkowe $P=A\Rightarrow A$ obsługujemy kontrakcją wskazanych wystąpień w $Q$. Jeśli $P=\bot\Rightarrow A$, to żądany sekwent $\bot,\Pi\Rightarrow C$ otrzymujemy z $\bot\Rightarrow C$ przez osłabienie. Początkowe $Q=A\Rightarrow A$ daje wniosek równy konkluzji $P$. W pozostałym przypadku $Q=\bot\Rightarrow C$ mamy $A=\bot$ i wniosek otrzymujemy z $P$ przez intuicjonistyczną część Lematu~\ref{lem:mmt-sequent-bottom}.
+
+\medskip
+\noindent\textbf{II. Reguły strukturalne.}
+Rozważmy najpierw LK. Jeżeli ostatnia reguła $P$ jest $WR$ i wprowadza wskazane wystąpienie $A$, to w jej przesłance pozostaje $m-1$ wskazanych wystąpień. Dla $m>1$ stosujemy hipotezę indukcyjną do przesłanki i $Q$; dla $m=1$ przesłanka jest już $\Gamma\Rightarrow\Delta$ i dołączamy $\Pi,\Lambda$ przez osłabienie po odpowiednich stronach. Jeżeli ostatnia reguła $P$ jest $CR$ i kontraktuje wskazane wystąpienie, oznaczamy oba jego wystąpienia w przesłance, zwiększając liczbę oznaczeń do $m+1$. Hipoteza indukcyjna stosuje się, ponieważ wysokość pierwszego dowodu zmalała, i daje żądaną konkluzję bez ponownego stosowania $CR$.
+
+Jeśli $Q$ kończy się $WL$ wprowadzającym wskazane $A$, postępujemy symetrycznie: dla $n>1$ stosujemy indukcję do $P$ i przesłanki $Q$, a dla $n=1$ osłabiamy tę przesłankę o konteksty $P$. Jeśli $CL$ kontraktuje wskazane $A$, oznaczamy oba jego wystąpienia w przesłance i stosujemy indukcję. Ten ostatni argument oraz przypadek $WL$ dla $Q$ obowiązują też w LJ, w którym dołączamy tylko kontekst lewy $P$. W LJ nie występują $WR,CR$.
+
+W każdej pozostałej regule strukturalnej oznaczenia przechodzą do przesłanki bez zmian; stosujemy hipotezę indukcyjną, po czym odtwarzamy regułę, zachowując wskazane przez nią wystąpienie nieoznaczone. Dotyczy to również osłabiania albo kontrakcji formuły równej $A$, ale nieoznaczonej. W każdym przypadku indukcja używa mniejszej wysokości jednej z dwóch składowych.
+
+\medskip
+\noindent\textbf{III. Reguła logiczna z nieoznaczoną formułą główną.}
+Jeżeli ostatnia reguła $P$ lub $Q$ ma nieoznaczoną formułę główną, to wszystkie oznaczenia po odpowiedniej stronie jej konkluzji pochodzą z kontekstów bocznych. W LK przenosimy oznaczenia do ich wystąpień w przesłankach. Każdą przesłankę z co najmniej jednym oznaczeniem łączymy na mocy indukcji z drugim, niezmienionym dowodem; przesłanki bez oznaczeń pozostawiamy bez zmian. Suma wysokości jest mniejsza w każdym takim zastosowaniu. Odtwarzamy ostatnią regułę z tymi samymi wystąpieniami pomocniczymi. Konteksty drugiego dowodu mogą zostać dodane dwukrotnie, lecz wszystkie ich wystąpienia są nieoznaczone i należą do żądanych kontekstów; kontraktujemy nadmiarowe kopie.
+
+Dla przykładu, jeśli $P$ kończy się $\land R$ dla nieoznaczonej koniunkcji $B\land D$, to jego przesłanki mają postać
+\[
+ \Gamma_1\Rightarrow\Delta_1,A^{m_1},B,\qquad
+ \Gamma_2\Rightarrow\Delta_2,A^{m_2},D,\qquad m_1+m_2=m.
+\]
+Dla $m_i>0$ indukcja zastępuje odpowiednią przesłankę przez $\Gamma_i,\Pi\Rightarrow\Delta_i,\Lambda,B$ albo przez odpowiednią wersję z $D$; dla $m_i=0$ zachowujemy ją. Reguła $\land R$ i ewentualne kontrakcje odtwarzają konkluzję bez oznaczonych $A$. Wszystkie pozostałe reguły LK o nieoznaczonej formule głównej mają tę samą własność przepływu bocznych kontekstów. Możemy odtworzyć także $\forall R,\exists L$: przed zastosowaniem indukcji przemianowujemy zmienną własną na świeżą względem obu dowodów, korzystając z permutacji nazw opisanej w dowodzie Lematu~\ref{lem:mmt-sequent-substitution}.
+
+W LJ, gdy przesuwamy cięcie nad ostatnią regułą $Q$, oznaczenia po lewej rozdzielamy między przesłanki tak samo jak w LK. Indukcja nie zmienia ich następników i dlatego można odtworzyć każdą regułę, w szczególności $\lor L$ ze wspólnym następnikiem i $\to L$ z różnymi następnikami przesłanek. Gdy przesuwamy cięcie nad ostatnią regułą $P$, jego następnik $A$ jest jedyną formułą prawą, więc każda reguła prawa wprowadzałaby oznaczoną formułę główną. Pozostają reguły lewe: w $\land L,\forall L,\exists L$ łączymy jedyną przesłankę z $Q$; w $\lor L$ łączymy obie, uzyskując w obu następnik $C$; w $\to L$ łączymy jedynie drugą przesłankę, gdyż pierwsza dostarcza poprzednika implikacji. Odtwarzamy regułę lewą i kontraktujemy ewentualne kopie $\Pi$. W przypadku $\exists L$ wybieramy zmienną własną świeżą także względem $Q$, w szczególności względem nowego następnika $C$. W każdym z tych przypadków indukcja używa niższej sumy wysokości.
+
+\medskip
+\noindent\textbf{IV. Dwie oznaczone formuły główne.}
+Po wyczerpaniu poprzednich przypadków obie ostatnie reguły są logiczne i wprowadzają wskazane wystąpienia $A$ (w $P$ po prawej, w $Q$ po lewej).
+
+Najpierw wyjaśniamy, jak obsłużyć dodatkowe wskazane wystąpienia $A$ w kontekstach bocznych. W LK każdą przesłankę ostatniej reguły $P$, w której pozostały oznaczone boczne wystąpienia, łączymy z całym pierwotnym $Q$ przez indukcję tego samego rzędu. Podobnie każdą przesłankę ostatniej reguły $Q$ z pozostałymi oznaczeniami łączymy z całym pierwotnym $P$. W LJ w przesłankach $P$ nie ma oznaczeń bocznych po prawej, więc wykonujemy tylko drugą z tych operacji. Jeżeli przesłanka nie zawiera bocznych oznaczeń, zachowujemy ją. Za każdym razem jeden z dowodów ma niższą wysokość niż pierwotny; używamy wyłącznie pierwotnego przeciwnego dowodu, a nie wyniku wcześniejszej operacji. W ten sposób otrzymujemy dowody bez cięcia przesłanek, w których nie ma już wskazanych bocznych wystąpień $A$, choć mogą być dodatkowe kopie nieoznaczonych kontekstów drugiego dowodu. Formuły pomocnicze zachowujemy jako osobne wystąpienia. W kwantyfikatorowych przypadkach zmienne własne przemianowujemy przed tymi operacjami, aby były świeże względem obu dowodów i termów instancji.
+
+Poniższe redukcje zapisujemy dla tych oczyszczonych przesłanek. Przez $\Gamma_i,\Pi_j,\Delta_i,\Lambda_j$ oznaczamy ich konteksty boczne. Każda formuła w nich pochodzi z odpowiedniej strony żądanego sekwentu (w LJ chodzi o stronę lewą). Krotności mogą być inne niż pierwotne. Każde użycie indukcji na składniku $B$ lub $D$ formuły $A$ dotyczy niższego rzędu, nawet jeśli oczyszczanie zwiększyło wysokość dowodów. Po usunięciu wszystkich formuł pomocniczych przywracamy dokładne konteksty przez osłabienie i kontrakcję.
+
+\smallskip
+\emph{Koniunkcja w LK.} Dla $A=B\land D$ mamy oczyszczone przesłanki
+\[
+ \Gamma_1\Rightarrow\Delta_1,B,\quad
+ \Gamma_2\Rightarrow\Delta_2,D,\quad
+ B,D,\Pi_1\Rightarrow\Lambda_1.
+\]
+Indukcja na $B$ łączy pierwszą i trzecią, dając
+$D,\Gamma_1,\Pi_1\Rightarrow\Delta_1,\Lambda_1$.
+Indukcja na $D$ łączy ten wynik z drugą przesłanką, dając
+$\Gamma_1,\Gamma_2,\Pi_1\Rightarrow\Delta_1,\Delta_2,\Lambda_1$.
+Wskazane wystąpienia obu składników zniknęły. Jeśli $B=D$, nadal rozróżniamy dwa wystąpienia pomocnicze i usuwamy je kolejno.
+
+\emph{Koniunkcja w LJ.} Przesłanki to $\Gamma_1\Rightarrow B$, $\Gamma_2\Rightarrow D$ i $B,D,\Pi_1\Rightarrow C$. Analogiczne dwa zastosowania indukcji, najpierw na $B$, potem na $D$, dają $\Gamma_1,\Gamma_2,\Pi_1\Rightarrow C$.
+
+\smallskip
+\emph{Alternatywa w LK.} Dla $A=B\lor D$ mamy
+\[
+ \Gamma_1\Rightarrow\Delta_1,B,D,\quad
+ B,\Pi_1\Rightarrow\Lambda_1,\quad
+ D,\Pi_2\Rightarrow\Lambda_2.
+\]
+Stosujemy indukcję na $B$ do pierwszej i drugiej przesłanki, otrzymując $\Gamma_1,\Pi_1\Rightarrow\Delta_1,\Lambda_1,D$, a następnie na $D$ do tego wyniku i trzeciej przesłanki. Otrzymujemy $\Gamma_1,\Pi_1,\Pi_2\Rightarrow\Delta_1,\Lambda_1,\Lambda_2$.
+
+\emph{Alternatywa w LJ.} Ostatnia reguła $P$ jest albo $\lor R_1$, albo $\lor R_2$. W pierwszym przypadku mamy $\Gamma_1\Rightarrow B$ oraz oczyszczone przesłanki $B,\Pi_1\Rightarrow C$ i $D,\Pi_2\Rightarrow C$. Indukcja na $B$ daje $\Gamma_1,\Pi_1\Rightarrow C$. Kontekst niewykorzystanej gałęzi dodajemy przez osłabienie w zakresie potrzebnym do uzyskania żądanej konkluzji. Dla $\lor R_2$ korzystamy z przesłanki $\Gamma_1\Rightarrow D$ i drugiej gałęzi. Nie musimy użyć obu gałęzi.
+
+\smallskip
+\emph{Implikacja w LK.} Dla $A=B\to D$ mamy
+\[
+ B,\Gamma_1\Rightarrow\Delta_1,D,\quad
+ \Pi_1\Rightarrow\Lambda_1,B,\quad
+ D,\Pi_2\Rightarrow\Lambda_2.
+\]
+Indukcja na $B$ łączy drugą przesłankę z pierwszą i daje $\Pi_1,\Gamma_1\Rightarrow\Lambda_1,\Delta_1,D$. Indukcja na $D$ łączy wynik z trzecią, dając $\Pi_1,\Gamma_1,\Pi_2\Rightarrow\Lambda_1,\Delta_1,\Lambda_2$.
+
+\emph{Implikacja w LJ.} Dla $B,\Gamma_1\Rightarrow D$, $\Pi_1\Rightarrow B$, $D,\Pi_2\Rightarrow C$ stosujemy indukcję w tej samej kolejności, uzyskując najpierw $\Pi_1,\Gamma_1\Rightarrow D$, a następnie $\Pi_1,\Gamma_1,\Pi_2\Rightarrow C$.
+
+\smallskip
+\emph{Kwantyfikator ogólny w LK.} Dla $A=\forall x B$ przesłanki po oczyszczeniu mają postać
+\[
+ \Gamma_1\Rightarrow\Delta_1,B[y/x],
+ \qquad B[t/x],\Pi_1\Rightarrow\Lambda_1.
+\]
+Zmienna własna $y$ jest świeża względem obu pierwotnych kontekstów, termu $t$ i pozostałych zmiennych w $B$. Nie występuje wolno w oczyszczonych kontekstach, gdyż zawierają tylko formuły z kontekstów pierwotnych. Na mocy Lematu~\ref{lem:mmt-sequent-substitution} podstawiamy $t$ za $y$ w pierwszym dowodzie, nie wprowadzając cięcia. Formuła pomocnicza staje się $B[t/x]$ z dokładnością do konwersji alfa, konteksty pozostają bez zmian. Indukcja na $B[t/x]$ (rząd mniejszy od rzędu $\forall x B$) daje $\Gamma_1,\Pi_1\Rightarrow\Delta_1,\Lambda_1$.
+
+\emph{Kwantyfikator ogólny w LJ.} Z $\Gamma_1\Rightarrow B[y/x]$ i $B[t/x],\Pi_1\Rightarrow C$ otrzymujemy po tym samym podstawieniu i indukcji $\Gamma_1,\Pi_1\Rightarrow C$.
+
+\smallskip
+\emph{Kwantyfikator egzystencjalny w LK.} Dla $A=\exists x B$ przesłanki mają postać
+\[
+ \Gamma_1\Rightarrow\Delta_1,B[t/x],
+ \qquad B[y/x],\Pi_1\Rightarrow\Lambda_1.
+\]
+Tym razem zmienna własna $y$ należy do drugiej reguły. Wybieramy ją świeżą jak poprzednio i podstawiamy $t$ za $y$ w drugim dowodzie. Otrzymujemy po indukcji na $B[t/x]$ sekwent $\Gamma_1,\Pi_1\Rightarrow\Delta_1,\Lambda_1$.
+
+\emph{Kwantyfikator egzystencjalny w LJ.} Dla $\Gamma_1\Rightarrow B[t/x]$ i $B[y/x],\Pi_1\Rightarrow C$ stosujemy podstawienie w drugim dowodzie; świeżość $y$ względem $C$ gwarantuje zachowanie następnika. Indukcja daje $\Gamma_1,\Pi_1\Rightarrow C$.
+
+\smallskip
+Dla atomu i $\bot$ nie ma pary logicznych reguł wprowadzających je jako formuły główne po przeciwnych stronach; przypadki te zostały już objęte przez I--III. W każdym przypadku IV otrzymane konteksty zawierają wyłącznie formuły z żądanych kontekstów, a wszystkie dodatkowe wystąpienia pomocnicze zostały wyeliminowane przez indukcję niższego rzędu. Przywracamy dokładne krotności, w razie potrzeby dodając brakujące formuły przez osłabienie. Wyczerpaliśmy wszystkie możliwe ostatnie reguły wyprowadzeń bez cięcia. Dobre ufundowanie porządku leksykograficznego na $\N^2$ kończy dowód.
+\end{proof}
+
+\section{Eliminacja cięcia}
+\begin{twierdzenie}[Twierdzenie Gentzena]\label{thm:mmt-cut-elimination}
+W rachunkach LK i LJ z rozdziału~\ref{ch:mmt-sequent-calculus} każdy wyprowadzalny sekwent ma wyprowadzenie bez cięcia. Ponadto istnieje efektywna procedura przekształcenia dowolnego wyprowadzenia w wyprowadzenie bez cięcia tego samego sekwentu.
+\end{twierdzenie}
+\begin{proof}
+Indukcja po wysokości pierwotnego wyprowadzenia. Sekwenty początkowe już nie zawierają cięcia. Dla ostatniej reguły różnej od cięcia najpierw przekształcamy wszystkie przesłanki przez indukcję, następnie odtwarzamy regułę. Konkluzje przekształconych przesłanek są takie same jak przed przekształceniem (z dokładnością do konwersji alfa), więc pozostaje ona poprawna.
+
+Jeżeli ostatnią regułą jest cięcie, indukcja daje dowody bez cięcia obu przesłanek. Lemat~\ref{lem:mmt-multicut} z $m=n=1$ w LK lub $n=1$ w LJ daje wyprowadzenie konkluzji bez cięcia. Otrzymane wyprowadzenie nie musi mieć mniejszej wysokości niż pierwotne; zewnętrzna indukcja odwołuje się jednak tylko do pierwotnych poddrzew.
+
+Procedura jest efektywna: w skończonym drzewie odczytujemy ostatnią regułę i oznaczenia, wybieramy świeżą zmienną przez przeszukanie efektywnie ponumerowanego zbioru zmiennych, wykonujemy podstawienia i operacje na skończonych multizbiorach. W lemacie uogólnionego cięcia każde wywołanie rekurencyjne zmniejsza parę $(r,h(P)+h(Q))$ leksykograficznie, a liczba bezpośrednich wywołań jest skończona. Zewnętrzna rekursja zmniejsza wysokość pierwotnego drzewa. Zatem wszystkie etapy kończą się, nawet jeśli rozmiar wyniku rośnie.
+\end{proof}
+
+\begin{uwaga}
+Jest to dowód istnienia i efektywnej konstrukcji postaci bez cięcia. Nie twierdzimy, że każda dowolnie wybrana kolejność lokalnych redukcji cięć prowadzi do zakończenia, ani że postać bez cięcia jest jednoznaczna. Nie otrzymujemy również dowodu niesprzeczności arytmetyki Peana: jej aksjomaty i schemat indukcji nie są regułami rozważanego rachunku.
+\end{uwaga}
+
+\section{Własność podformuły}
+\begin{definicja}[Podformuły z instancjami kwantyfikatorów]\label{def:mmt-extended-subformula}
+Dla skończonego zbioru formuł $S$ niech $\mathcal A(S)$ będzie najmniejszym zbiorem formuł zawierającym $S$, zamkniętym na konwersję alfa, przechodzenie od $B\land D,B\lor D,B\to D$ do $B,D$ oraz od $\forall x B,\exists x B$ do $B[t/x]$ dla dowolnego termu $t$. W języku zdaniowym są to zwykłe podformuły (po rozwinięciu skrótów $\neg,\leftrightarrow$).
+\end{definicja}
+\begin{twierdzenie}[Własność podformuły]\label{thm:mmt-cut-subformula}
+Jeżeli $P$ jest wyprowadzeniem bez cięcia w LK lub LJ, każda formuła występująca w dowolnym węźle należy do $\mathcal A(S)$, gdzie $S$ jest zbiorem formuł sekwentu końcowego.
+\end{twierdzenie}
+\begin{proof}
+Idziemy od korzenia drzewa do liści. Jeżeli wszystkie formuły konkluzji reguły należą do $\mathcal A(S)$, to formuły kontekstów bocznych przesłanek również do niego należą. W osłabianiu przesłanka ma mniej wystąpień niż konkluzja, a w kontrakcji więcej kopii tej samej formuły. W regułach zdaniowych każda formuła pomocnicza jest podformułą głównej. W kwantyfikatorowych jest jej instancją w sensie Definicji~\ref{def:mmt-extended-subformula}. Nie ma cięcia, które mogłoby wprowadzić do przesłanek niezależną formułę. Zatem każda przesłanka spełnia ten sam warunek. Indukcja po odległości od korzenia daje tezę.
+\end{proof}
+\begin{uwaga}
+Dla pierwszego rzędu nie wystarcza literalna własność podformuły: na przykład $\forall x P(x)\Rightarrow P(f(c))$ może zawierać w dowodzie instancje z termami. Zbiór $\mathcal A(S)$ nie musi być skończony. Sama eliminacja cięcia nie daje więc algorytmu rozstrzygania logiki pierwszego rzędu; byłoby to sprzeczne z twierdzeniem Churcha (Twierdzenie~\ref{thm:mmt-church-undecidability}).
+\end{uwaga}
+
+\section{Konsekwencje syntaktyczne}
+\begin{wniosek}[Niesprzeczność czystych rachunków]\label{cor:mmt-cut-consistency}
+W LK nie jest wyprowadzalny pusty sekwent $\Rightarrow$, a w LJ nie jest wyprowadzalny sekwent $\Rightarrow\bot$.
+\end{wniosek}
+\begin{proof}
+Gdyby którykolwiek z tych sekwentów był wyprowadzalny, Twierdzenie~\ref{thm:mmt-cut-elimination} dawałoby wyprowadzenie bez cięcia. W LK pusty sekwent nie jest sekwentem początkowym, żadna reguła logiczna nie ma pustej konkluzji, a żadna reguła strukturalna różna od cięcia nie może usunąć ostatniego wystąpienia ze swojej strony. W LJ $\Rightarrow\bot$ nie jest sekwentem początkowym, reguły lewe i strukturalne wymagają niepustego poprzednika, a reguły prawe wprowadzają spójnik lub kwantyfikator, nie $\bot$. W obu przypadkach nie może istnieć ostatnia reguła wyprowadzenia bez cięcia.
+\end{proof}
+\begin{wniosek}[Własność alternatywy i świadka w LJ]\label{cor:mmt-cut-disjunction}
+Jeśli $\vdash_{\mathrm{LJ}}\Rightarrow B\lor D$, to $\vdash_{\mathrm{LJ}}\Rightarrow B$ lub $\vdash_{\mathrm{LJ}}\Rightarrow D$. Jeśli $\vdash_{\mathrm{LJ}}\Rightarrow\exists x B$, to istnieje term $t$ taki, że $\vdash_{\mathrm{LJ}}\Rightarrow B[t/x]$.
+\end{wniosek}
+\begin{proof}
+Po eliminacji cięcia w obu przypadkach ostatnia reguła musi być prawa: nie może być sekwentem początkowym ani regułą lewą lub strukturalną, ponieważ poprzednik jest pusty. W pierwszym przypadku jedyne możliwości to $\lor R_1,\lor R_2$, a ich przesłanki dają żądaną alternatywę metamatematyczną. W drugim przypadku ostatnią regułą jest $\exists R$, której przesłanka ma postać $\Rightarrow B[t/x]$. Term $t$ może mieć wolne zmienne. Jeżeli $B$ ma co najwyżej wolną zmienną $x$, a język zawiera term domknięty $c$, to wszystkie wolne zmienne termu $t$ można zastąpić przez $c$ na mocy Lematu~\ref{lem:mmt-sequent-substitution}, uzyskując term domknięty jako świadka. Bez założenia o termie domkniętym nie żądamy domkniętego świadka.
+\end{proof}
+\begin{uwaga}
+Własność alternatywy dotyczy pustego poprzednika, a nie dowolnych przesłanek: $B\lor D\Rightarrow B\lor D$ jest identycznością, lecz dla różnych atomów $B,D$ ani $B\lor D\Rightarrow B$, ani $B\lor D\Rightarrow D$ nie są nawet klasycznie logicznie prawdziwe (odpowiednie wartościowania dają kontrmodele). Nie zachodzi też analogiczna własność dla LK: Przykład~\ref{ex:mmt-lk-lem} daje prawo wyłączonego środka, podczas gdy dla atomu $P$ ani $P$, ani $P\to\bot$ nie są logicznie prawdziwe.
+\end{uwaga}
+
+\section{Rozwiązane przykłady redukcji}
+\begin{przyklad}[Cięcie główne na implikacji]\label{ex:mmt-cut-implication}
+Niech $P,Q$ będą formułami. Poniżej pokazujemy przykład w LJ (te same sekwenty mają analogiczne dowody w LK). Z identyczności $Q\Rightarrow Q$ przez $WL$ i $\to R$ otrzymujemy $Q\Rightarrow P\to Q$. Z identyczności $P\Rightarrow P$ i $Q\Rightarrow Q$ przez $\to L$ otrzymujemy $P,P\to Q\Rightarrow Q$. Cięcie na $P\to Q$ daje $P,Q\Rightarrow Q$.
+
+Redukcja IV zastępuje cięcie na implikacji dwoma cięciami niższego rzędu. Najpierw łączymy $P\Rightarrow P$ z przesłanką $P,Q\Rightarrow Q$ reguły $\to R$ przez cięcie na $P$. Wynikiem jest $P,Q\Rightarrow Q$, które już ma dowód bez cięcia przez $WL$. Następnie łączymy go z $Q\Rightarrow Q$ przez cięcie na $Q$, również zbędne przez przypadek I lematu. Końcowy dowód to po prostu osłabienie $Q\Rightarrow Q$ o $P$. Obie formuły nowych cięć mają mniejszy rząd niż $P\to Q$.
+\end{przyklad}
+\begin{przyklad}[Cięcie z kontrakcją]\label{ex:mmt-cut-contraction}
+Niech w LJ istnieją wyprowadzenia bez cięcia $\Gamma\Rightarrow A$ oraz $A,A,\Pi\Rightarrow C$. Po kontrakcji drugiego i cięciu otrzymujemy $\Gamma,\Pi\Rightarrow C$. Naiwne przesunięcie cięcia nad kontrakcję mogłoby wymagać dwóch cięć na $A$, a miara wysokości drugiego z nich nie jest z góry ograniczona przez wysokość pierwotnego dowodu.
+
+Zamiast tego oznaczamy dwa wystąpienia $A$ w przesłance kontrakcji i stosujemy Lemat~\ref{lem:mmt-multicut} jednorazowo do $\Gamma\Rightarrow A$ oraz $A^2,\Pi\Rightarrow C$. Rząd jest ten sam, ale wysokość drugiego pierwotnego dowodu jest mniejsza o jeden. Wynikiem jest bezpośrednio wyprowadzenie $\Gamma,\Pi\Rightarrow C$ bez cięcia. Jeśli na przykład $A=P$, $\Gamma=P$, $\Pi$ jest pusta, a $C=P$, to drugą przesłankę uzyskujemy z $P\Rightarrow P$ przez $WL$. Uogólnione cięcie usuwa właśnie nadmiarowe oznaczone wystąpienie; wynikiem jest identyczność $P\Rightarrow P$.
+\end{przyklad}
+\begin{przyklad}[Cięcie kwantyfikatorowe]\label{ex:mmt-cut-quantifier}
+Niech $t$ będzie termem, a $y$ zmienną świeżą względem $t$ i pozostałych formuł. Z $P(y)\Rightarrow P(y)$ przez $\forall L$ otrzymujemy $\forall x P(x)\Rightarrow P(y)$, a przez $\forall R$ otrzymujemy $\forall x P(x)\Rightarrow\forall x P(x)$. Drugi dowód zaczynamy od $P(t)\Rightarrow P(t)$ i stosujemy $\forall L$, uzyskując $\forall x P(x)\Rightarrow P(t)$. Cięcie obu konkluzji na $\forall x P(x)$ daje $\forall x P(x)\Rightarrow P(t)$.
+
+Stosujemy redukcję IV dla kwantyfikatora ogólnego: w przesłance $\forall R$ podstawiamy $t$ za $y$, otrzymując $\forall x P(x)\Rightarrow P(t)$. Cięcie na instancji $P(t)$ z identycznością $P(t)\Rightarrow P(t)$ jest cięciem niższego rzędu i znika na mocy przypadku I. Końcowy dowód składa się z identyczności i jednej reguły $\forall L$.
+\end{przyklad}
+
+\begin{uwaga}
+Eliminacja cięcia dotyczy rachunku sekwentów. Normalizacja dedukcji naturalnej wymaga własnego twierdzenia o przekształcaniu dowodów, ponieważ sam przekład sekwentów na dedukcję naturalną nie gwarantuje usunięcia wszystkich objazdów w drzewie dedukcji.
+\end{uwaga}
