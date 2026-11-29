@@ -173,21 +173,28 @@ def rtpc_block(path, label):
             self.assertIn(step, proof)
 ''' + s[b:]
     s = replace_once(s, 'for step in ("ogona zbieżnego szeregu miar", "sumę wszystkich otrzymanych zbiorów zerowych",',
-                     'for step in ("sumę wszystkich otrzymanych zbiorów zerowych",')
+                     'for step in (')
     marker = '        self.assertIn(r"2\\delta+M\\omega_\\phi(m_n)",s)'
     s = replace_once(s, marker, marker + '''
         self.assertIn(r"\\atlasref{RTPC-22::rtpc:cor:bochner-arbitrary-variation}", s)
         proof = rtpc_block(''' + repr(targets["RTPC-22"]) + ''', "rtpc:cor:bochner-arbitrary-variation")
         self.assertIn(r"\\le\\int_{R_N}\\|f(s)\\|\\,\\mathrm d\\mu(s)", proof)
-        self.assertIn("prawa strona dąży do zera", proof)''')
+        self.assertIn("prawa strona dąży do zera", proof)
+        self.assertIn(r"\\atlasref{RTPC-28::thm:bochner-lebesgue-differentiation15b}", s)
+        diff = rtpc_block(''' + repr(targets["RTPC-28"]) + ''', "thm:bochner-lebesgue-differentiation15b")
+        self.assertIn("Jest to przeliczalna rodzina funkcji całkowalnych", diff)
+        self.assertIn("Usuwamy sumę ich zbiorów wyjątkowych", diff)
+        self.assertIn(r"niż $2\\|f(t)-f_n(t)\\|$ dla każdego $n$", diff)''')
     s = replace_once(s, '"Wszystkie odejmowane wariacje są skończone", "Równość dla funkcji prostych przechodzi"',
-                     '"Równość dla funkcji prostych przechodzi"')
+                     '')
     marker = '            self.assertIn(step,s)\n\n\n\n    def test_mt30_012'
     s = replace_once(s, marker, '''            self.assertIn(step,s)
         self.assertIn(r"\\atlasref{RTPC-22::rtpc:cor:bochner-arbitrary-variation}", s)
         proof = rtpc_block(''' + repr(targets["RTPC-22"]) + ''', "rtpc:cor:bochner-arbitrary-variation")
         self.assertIn(r"|\\nu_f|(A)=\\int_A\\|f\\|\\,\\mathrm d\\mu", proof)
         self.assertIn(r"\\|f-s\\|_1<\\varepsilon", proof)
+        self.assertIn(r"\\int_A\\|f\\|\\,\\mathrm d\\mu-2\\varepsilon", proof)
+        self.assertIn("Dowolność $\\varepsilon$ daje tezę", proof)
 
 
     def test_mt30_012''')
