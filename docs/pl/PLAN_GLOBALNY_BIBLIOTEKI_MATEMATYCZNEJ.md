@@ -659,3 +659,59 @@ Checkpoint RTPC-23: commit `a884edb20ddd2499a1506202941b2d8844169b36`, blob `13b
 Checkpoint RTPC-28 (część 1): commity `37131164d9d3b5ec11fa8acd434850e19e15f692` i `98a2bebddc63085cdecc20452a35de0bee0e4d1b`, aktualny blob `1a2b9929fa113ffc7eff282faadbbbe3bc00b554`. Przeniesiono i rozpisano jednoznaczność gęstości Bochnera (`rtpc:lem:rnp-density-unique`), kryterium skończonych podziałów (`lem:rnp-partition-30` → `rtpc:lem:rnp-partition`), kontraktywność uśrednień i kontrprzykład L1 (`ex:L1-no-RNP-30` → `rtpc:ex:L1-no-RNP`). Lokalna kontrola etykiet i bilansu sprawdzanych środowisk zaliczona. Nadal otwarte: lemat o mierze bezatomowej, alternatywny dowód charakteryzacji RNP i dowód Hilbertowski przez słabą zwartość, most do geometrii BV, uzgodnienie pozostałych etykiet, rejestry audytów, audyty 2+1, CI i PDF. TM-30 pozostaje aktywny. Nie zaliczać tej części jako pełnego audytu rozdziału.
 
 Checkpoint RTPC-28 (część 2): commity `7d660ba1c9b2dd2ac37e1da4d5f3ef00fc68b020` i `cfb338a5bb177ae31852b80b791ef2bef2c0ad1c`, blob `2476845645370097e29b9b64f51ad68951752733`. Przeniesiono lemat dzielenia miary bezatomowej, alternatywny dowód implikacji charakteryzacji RNP przez redukcję do części bezatomowej, alternatywny dowód RNP Hilberta przez słabą zwartość, lemat FTC dla krzywych Lipschitza, wniosek o reprezentacji oraz przykład polarnego rozkładu gradientu BV. Mapowania kandydackie: lem:nonatomic-divisibility-30 → rtpc:lem:nonatomic-divisibility; lem:FTC-Banach-30 → rtpc:lem:FTC-Lipschitz-Banach; eq:rnp-partition-jumps-30 → rtpc:eq:rnp-partition-jumps; eq:rnp-interval-average-30 → rtpc:eq:rnp-interval-average; idx:30:wniosek:15 → rtpc:cor:rnp-lipschitz-representation; thm:rnp-lipschitz-equiv-30 → thm:rnp-lipschitz15b; thm:hilbert-rnp-30 → thm:rnp-hilbert15b. Kontrola statyczna etykiet i środowisk zaliczona. Następny krok: pełna tabela pokrycia wszystkich etykiet TM-30 i TM-32, kontrola treści bez etykiet i odsyłaczy; bez dalszej rozbudowy zakresu. Następnie audyty 2+1, atomowe przełączenie źródeł i aliasów, aktualizacja rejestrów, CI/PDF i integracja z iteracją 6. Nie potwierdzono jeszcze kompilacji.
+
+### RTPC — macierz migracji TM-30 i TM-32 (kandydat do przełączenia)
+
+Stan źródeł: `d83453466e50bc5757d9c341a8be4695dd2da6f3`. Sprawdzono programowo 47/47 etykiet ME-30 oraz 28/28 etykiet historycznego ME-32 (źródło `f9dcf023ac980ec7cd8b92e16ff53622877a4604`). Każda etykieta docelowa występuje w konkretnym pliku docelowym. ME-32 ma już aktywne aliasy; poniższej tabeli ME-30 jeszcze nie aktywowano, ponieważ rozdział źródłowy nadal istnieje. Pokrycie etykiet nie oznacza zaliczenia audytów matematycznych, CI ani PDF. Dla ex:basic-vector-measures-30 drugi składnik przykładu zachowany w twierdzeniu rtpc:cor:bochner-arbitrary-variation; dla thm:birkhoff-pettis-30 skalarna równoważność dodatkowo w thm:birkhoff-scalar-lebesgue15b. Przykład nieskończonej wariacji dodatkowo w RTPC-27.
+
+| Etykieta ME-30 | Dokument docelowy | Etykieta docelowa |
+|---|---|---|
+| `ch:vector-measures-30` | RTPC-27 | `rtpc:ch:vector-measures-comparison` |
+| `sec:vector-intro-30` | RTPC-27 | `rtpc:sec:vector-intro` |
+| `def:vector-measure-30` | RTPC-27 | `def:vector-measure15b` |
+| `ex:basic-vector-measures-30` | RTPC-27 | `rtpc:ex:constant-direction-vector-measure` |
+| `sec:vector-variation-30` | RTPC-27 | `rtpc:sec:vector-variation` |
+| `def:vector-variation-30` | RTPC-27 | `def:vector-variation15b` |
+| `thm:vector-variation-measure-30` | RTPC-27 | `prop:variation-measure15b` |
+| `ex:semivariation-not-variation-30` | RTPC-27 | `rtpc:ex:ell2-exact-semivariation` |
+| `lem:vector-variation-ac-30` | RTPC-27 | `rtpc:lem:vector-variation-ac` |
+| `sec:bochner-30` | RTPC-22 | `rtpc:sec:bochner-arbitrary-measure` |
+| `def:bochner-30` | RTPC-22 | `rtpc:def:bochner-arbitrary-measure` |
+| `thm:bochner-basic-30` | RTPC-22 | `rtpc:thm:bochner-arbitrary-measure` |
+| `thm:variation-density-30` | RTPC-22 | `rtpc:cor:bochner-arbitrary-variation` |
+| `lem:bochner-differentiation-30` | RTPC-28 | `thm:bochner-lebesgue-differentiation15b` |
+| `sec:birkhoff-30` | RTPC-23 | `sec:birkhoff15b` |
+| `def:birkhoff-30` | RTPC-23 | `def:birkhoff15b` |
+| `thm:birkhoff-basic-30` | RTPC-23 | `thm:birkhoff-basic15b` |
+| `thm:birkhoff-measure-30` | RTPC-27 | `thm:birkhoff-vector-measure15b` |
+| `thm:bochner-birkhoff-30` | RTPC-23 | `thm:bochner-implies-birkhoff15b` |
+| `thm:birkhoff-pettis-30` | RTPC-27 | `thm:birkhoff-hierarchy15b` |
+| `ex:birkhoff-infinite-variation-30` | RTPC-23 | `ex:birkhoff-not-bochner15b` |
+| `ex:birkhoff-not-strong-30` | RTPC-23 | `rtpc:ex:birkhoff-not-strong` |
+| `def:birkhoff-sum-set-30` | RTPC-23 | `def:birkhoff-sum-set15b` |
+| `lem:birkhoff-refinement-30` | RTPC-23 | `lem:birkhoff-refinement15b` |
+| `eq:birkhoff-uniform-tail-30` | RTPC-23 | `eq:birkhoff-uniform-tail15b` |
+| `thm:birkhoff-convex-30` | RTPC-23 | `thm:birkhoff-convex15b` |
+| `thm:birkhoff-limit-30` | RTPC-23 | `thm:birkhoff-limit15b` |
+| `cor:birkhoff-dct-30` | RTPC-23 | `cor:birkhoff-dct15b` |
+| `thm:birkhoff-strong-pettis-30` | RTPC-27 | `cor:birkhoff-strong-pettis15b` |
+| `thm:birkhoff-seminorm-30` | RTPC-27 | `prop:birkhoff-seminorm15b` |
+| `thm:birkhoff-multipliers-30` | RTPC-27 | `thm:birkhoff-multipliers15b` |
+| `ex:pettis-not-birkhoff-30` | RTPC-27 | `ex:pettis-not-birkhoff15b` |
+| `ex:birkhoff-q-incomplete-30` | RTPC-27 | `ex:birkhoff-q-incomplete15b` |
+| `sec:rnp-30` | RTPC-28 | `rtpc:sec:rnp` |
+| `def:RNP-30` | RTPC-28 | `def:rnp15b` |
+| `eq:RNP-30` | RTPC-28 | `rtpc:eq:rnp-density` |
+| `lem:rnp-partition-30` | RTPC-28 | `rtpc:lem:rnp-partition` |
+| `lem:FTC-Banach-30` | RTPC-28 | `rtpc:lem:FTC-Lipschitz-Banach` |
+| `lem:nonatomic-divisibility-30` | RTPC-28 | `rtpc:lem:nonatomic-divisibility` |
+| `thm:rnp-lipschitz-equiv-30` | RTPC-28 | `thm:rnp-lipschitz15b` |
+| `eq:rnp-partition-jumps-30` | RTPC-28 | `rtpc:eq:rnp-partition-jumps` |
+| `eq:rnp-interval-average-30` | RTPC-28 | `rtpc:eq:rnp-interval-average` |
+| `sec:rnp-examples-30` | RTPC-28 | `rtpc:sec:rnp-examples` |
+| `thm:hilbert-rnp-30` | RTPC-28 | `thm:rnp-hilbert15b` |
+| `ex:L1-no-RNP-30` | RTPC-28 | `rtpc:ex:L1-no-RNP` |
+| `sec:vector-applications-30` | RTPC-28 | `rtpc:sec:vector-applications` |
+| `idx:30:wniosek:15` | RTPC-28 | `rtpc:cor:rnp-lipschitz-representation` |
+
+Następny krok: kontrola materiału bez etykiet i pierwszy audyt merytoryczny migracji; następnie finalna stabilizacja, przełączenie źródła i aliasów, walidacja globalna.
