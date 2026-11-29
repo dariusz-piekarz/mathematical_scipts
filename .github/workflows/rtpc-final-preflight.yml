@@ -151,3 +151,33 @@ jobs:
             integration.patch
             legacy-regressions.json
           if-no-files-found: warn
+
+  stage-integration:
+    # Publish a separate review branch only after the entire integrated gate
+    # succeeds. Never push to iter6 or main from this workflow.
+    needs: integration
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ea5258dbc314e514c54ab9c41d5be6ddfb2e72ef
+      - uses: actions/download-artifact@v4
+        with:
+          name: rtpc-final-integration-preflight
+          path: validated-payload
+      - name: Stage exactly the validated source patch
+        run: |
+          set -euo pipefail
+          test -s validated-payload/integration.patch
+          git apply --check --index validated-payload/integration.patch
+          git apply --index validated-payload/integration.patch
+          git diff --cached --check
+          git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "RTPC/FSG: verified integration of canonical books and migrated regressions"
+          target="rtpc-integracja-ci-$GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/$target"
+          printf 'Integration branch: %s\nCommit: %s\n' "$target" "$(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
