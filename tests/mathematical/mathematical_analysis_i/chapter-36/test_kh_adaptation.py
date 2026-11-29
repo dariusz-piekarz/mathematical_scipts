@@ -47,7 +47,12 @@ class Chapter36(unittest.TestCase):
                       if b["id"]=="mathematical_analysis_i" and b["language"]=="pl")
         rels=[p.relative_to(ROOT).as_posix() for p in SOURCES]
         self.assertEqual(chapters[-len(rels):],rels)
-        self.assertEqual(len(chapters),43)
+        self.assertEqual(len(chapters),44)
+        lebesgue="chapters/pl/mathematical_analysis_i/44-calka-lebesguea.tex"
+        riemann="chapters/pl/mathematical_analysis_i/29-calka-riemanna.tex"
+        self.assertEqual(chapters.count(lebesgue),1)
+        self.assertEqual(chapters.index(lebesgue),chapters.index(riemann)+1)
+        self.assertEqual(re.findall(r"\\input\{\.\./\.\./([^}]+)\}",book),chapters)
         positions=[book.index("\\input{../../"+rel+"}") for rel in rels]
         self.assertEqual(positions,sorted(positions))
         for rel in rels:

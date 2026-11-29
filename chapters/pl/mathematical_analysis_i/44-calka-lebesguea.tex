@@ -37,6 +37,28 @@ Dla $x\in\R$ mamy $\lambda_1(\{x\})=0$ z twierdzenia \ref{ma1:thm:lebesgue-measu
 \end{proof}
 Własność zachodzącą poza zbiorem miary zero nazywamy własnością zachodzącą prawie wszędzie. Zbiór Cantora daje przykład nieprzeliczalnego zbioru miary zero: w $k$-tym etapie konstrukcji jest zawarty w sumie $2^k$ przedziałów długości $3^{-k}$, a więc jego miara nie przekracza $(2/3)^k$ dla każdego $k$. Szczegóły konstrukcji: \atlasref{ME-04::thm:cantor-properties}{własności zbioru Cantora}.
 
+
+\begin{twierdzenie}[Regularność miary Lebesgue'a]
+\label{ma1:thm:lebesgue-regularity}
+Dla każdego mierzalnego $E\subseteq\R$
+\[
+ \lambda_1(E)=\inf_{\substack{U\supseteq E\\U\text{ otwarty}}}\lambda_1(U)
+ =\sup_{\substack{K\subseteq E\\K\text{ zwarty}}}\lambda_1(K).
+\]
+Jeżeli $\lambda_1(E)<\infty$, to dla każdego $\varepsilon>0$ można wybrać $K\subseteq E\subseteq U$ tak, aby $\lambda_1(U\setminus K)<\varepsilon$.
+\end{twierdzenie}
+\begin{proof}
+Dla zbioru skończonej miary z definicji \ref{ma1:def:lebesgue-outer} wybieramy pokrycie przedziałami otwartymi o sumie długości mniejszej od $\lambda_1(E)+\eta$, gdzie $\eta>0$. Ich suma $U$ jest otwarta, a z podaddytywności miary wynika $\lambda_1(U)<\lambda_1(E)+\eta$. Odwrotną nierówność zapewnia monotoniczność. Dla zbioru nieskończonej miary każdy otwarty nadzbiór ma miarę nieskończoną.
+
+Ustalmy $m\ge1$ i $E_m=E\cap[-m,m]$. Zbiór $B_m=[-m,m]\setminus E_m$ ma skończoną miarę. Wybieramy otwarty $V\supseteq B_m$ taki, że $\lambda_1(V)<\lambda_1(B_m)+\eta$. Zbiór $K=[-m,m]\setminus V$ jest zwarty i zawarty w $E_m$. Ponieważ $E_m\setminus K\subseteq V\setminus B_m$, otrzymujemy
+\[
+ \lambda_1(E_m\setminus K)
+ \le\lambda_1(V)-\lambda_1(B_m)<\eta.
+\]
+Z przeliczalnej addytywności dla kolejnych rozłącznych przyrostów $\lambda_1(E_m)\uparrow\lambda_1(E)$. Jeżeli miara $E$ jest skończona, wybieramy $m$ tak, by $\lambda_1(E\setminus E_m)<\eta$, skąd $\lambda_1(E\setminus K)<2\eta$. Jeżeli miara $E$ jest nieskończona, dla dowolnego $M>0$ wybieramy $m$ z $\lambda_1(E_m)>M+1$, a następnie $\eta=1$, uzyskując $\lambda_1(K)>M$. Monotoniczność daje drugą równość. W przypadku skończonej miary wybieramy $\eta<\varepsilon/3$ w powyższych konstrukcjach; rozkład $U\setminus K=(U\setminus E)\cup(E\setminus K)$ daje ostatnią tezę.
+\end{proof}
+
+
 \section{Funkcje mierzalne i przybliżanie funkcjami prostymi}
 
 \begin{definicja}
@@ -227,6 +249,96 @@ Dla pierwszej tezy używamy addytywności całki względem dziedziny, która wyn
 Miara sumy przedziałów nie przekracza sumy ich długości, więc lemat \ref{ma1:lem:lebesgue-absolute-continuity} daje absolutną ciągłość. Równość $F'=f$ prawie wszędzie wynika z \atlasref{ME-25::thm:FTC-lebesgue-25}{jednowymiarowego twierdzenia o różniczkowaniu całek}. Twierdzenie odwrotne jest klasyczną charakterystyką absolutnie ciągłych funkcji pierwotnych, z dowodem w \ref{ma1:kh:thm:ac-lebesgue-primitive}; stosujemy ją do rzeczywistej funkcji absolutnie ciągłej na zwartym przedziale. Zmiana pochodnej na zbiorze miary zero nie wpływa na całkowalność ani wartość całki.
 \end{proof}
 
-\section{Dalszy rachunek całkowy}
+\section{Zamiana zmiennych i całkowanie przez części}
 
-Twierdzenia graniczne umożliwiają badanie całek zależnych od parametru przy całkowalnej funkcji majorującej zamiast jednostajnej zbieżności. Zamianę zmiennych, całkowanie przez części, przestrzeń $L^1(\lambda_1)$ i jej zupełność oraz przykłady całek warunkowo zbieżnych rozwiniemy po kontroli zgodności z dalszymi rozdziałami. W AM II przechodzimy do $\lambda_n$, całek wielokrotnych i jakobianu. Nie utożsamiamy całek względem $\lambda_1$ z całkami względem dowolnej miary Lebesgue'a--Stieltjesa.
+\begin{twierdzenie}[Zamiana zmiennych]
+\label{ma1:thm:lebesgue-substitution}
+Niech $I,J$ będą niepustymi przedziałami otwartymi w $\R$, a $\varphi:I\to J$ dyfeomorfizmem klasy $C^1$. Jeżeli $f:J\to[0,\infty]$ jest mierzalna, to
+\[
+ \int_J f(x)\,\mathrm d\lambda_1(x)
+ =\int_I f(\varphi(t))|\varphi'(t)|\,\mathrm d\lambda_1(t).
+\]
+Dla mierzalnej funkcji rzeczywistej $f$ obie strony są całkowalne jednocześnie, a przy całkowalności równość pozostaje prawdziwa.
+\end{twierdzenie}
+\begin{proof}
+Stosujemy twierdzenie \atlasref{ME-13::thm:change-variables-13}{o zamianie zmiennych w całce Lebesgue'a} dla wymiaru $1$. Przedziały są otwarte, odwzorowanie i jego odwrotność są klasy $C^1$, a z reguły łańcucha $\varphi'(t)\ne0$. Jakobian w wymiarze $1$ jest równy $|\varphi'(t)|$. Mierzalność złożenia również wynika z tego twierdzenia. Stosując równość do $|f|$, otrzymujemy równoważność całkowalności. Rozkład na części dodatnią i ujemną i odjęcie skończonych całek daje wzór dla funkcji rzeczywistych.
+\end{proof}
+
+\begin{przyklad}[Zmiana orientacji]
+\label{ma1:ex:lebesgue-reverse-substitution}
+Dla $\varphi(t)=1-t$ na $(0,1)$ mamy $|\varphi'|=1$, więc całka z $f(1-t)$ jest równa całce z $f(t)$ dla każdej funkcji całkowalnej na $(0,1)$. W odróżnieniu od całki zorientowanej nie pojawia się znak minus. Dla $\varphi(t)=t^2$ na $(0,1)$ pochodna jest dodatnia, a odwrotność $\sqrt{x}$ jest klasy $C^1$ wewnątrz przedziału. W szczególności
+\[
+ \int_{(0,1)}x^{-1/2}\,\mathrm d\lambda_1(x)
+ =\int_{(0,1)}t^{-1}2t\,\mathrm d\lambda_1(t)=2.
+\]
+Zerowanie się pochodnej w punkcie brzegowym $0$ nie narusza przyjętych założeń.
+\end{przyklad}
+
+\begin{twierdzenie}[Całkowanie przez części]
+\label{ma1:thm:lebesgue-parts}
+Jeżeli $F,G:[a,b]\to\R$ są absolutnie ciągłe, to
+\[
+ \int_{[a,b]}F G'\,\mathrm d\lambda_1
+ = F(b)G(b)-F(a)G(a)
+ -\int_{[a,b]}F' G\,\mathrm d\lambda_1.
+\]
+\end{twierdzenie}
+\begin{proof}
+Absolutna ciągłość implikuje ciągłość, przez zastosowanie definicji do jednego przedziału. Zatem $F,G$ są ograniczone na $[a,b]$. Niech $M=\max(1,\sup|F|,\sup|G|)$. Z nierówności
+\[
+ |F(v)G(v)-F(u)G(u)|
+ \le M|F(v)-F(u)|+M|G(v)-G(u)|
+\]
+i definicji absolutnej ciągłości (z błędem $\varepsilon/(2M)$ dla każdej funkcji) wynika absolutna ciągłość iloczynu. Pochodne $F',G'$ istnieją poza sumą dwóch zbiorów miary zero i są całkowalne z twierdzenia \ref{ma1:thm:lebesgue-ftc}. Z ograniczoności $F,G$ wynika całkowalność $FG'$ oraz $F'G$. Reguła iloczynu daje $(FG)'=F'G+FG'$ prawie wszędzie. Twierdzenie \ref{ma1:thm:lebesgue-ftc} zastosowane do $FG$ oraz liniowość całki dają wzór. Dla $a=b$ obie całki i przyrost są zerowe.
+\end{proof}
+
+\section{Całki zależne od parametru}
+
+\begin{twierdzenie}[Ciągłość całki względem parametru]
+\label{ma1:thm:lebesgue-parameter-continuity}
+Niech $A\subseteq\R$ będzie mierzalny, $T\subseteq\R$, $t_0\in T$, a $f:A\times T\to\R$. Załóżmy, że dla każdego $t\in T$ funkcja $f(\cdot,t)$ jest mierzalna, dla prawie każdego $x\in A$ funkcja $t\mapsto f(x,t)$ jest ciągła w $t_0$ oraz istnieje nieujemna całkowalna funkcja $g:A\to\R$ taka, że $|f(x,t)|\le g(x)$ prawie wszędzie dla każdego $t\in T$. Wtedy
+\[
+ F(t)=\int_A f(x,t)\,\mathrm d\lambda_1(x)
+\]
+jest dobrze określona i ciągła w $t_0$ względem $T$.
+\end{twierdzenie}
+\begin{proof}
+Dla każdego ustalonego $t$ nierówność z $g$ daje całkowalność. Dla dowolnego ciągu $t_m\in T$ zbieżnego do $t_0$ zachodzi $f(x,t_m)\to f(x,t_0)$ prawie wszędzie. Usuwając przeliczalną sumę zbiorów wyjątkowych dla majoranty i zbiór wyjątkowy dla ciągłości, otrzymujemy zbieżność i wspólną majorantę poza jednym zbiorem miary zero. Twierdzenie \ref{ma1:thm:lebesgue-dominated} daje $F(t_m)\to F(t_0)$. Stosujemy ciągowe kryterium ciągłości.
+\end{proof}
+
+\begin{twierdzenie}[Różniczkowanie pod znakiem całki]
+\label{ma1:thm:lebesgue-parameter-derivative}
+Niech $T\subseteq\R$ będzie przedziałem otwartym, $t_0\in T$, a $f:A\times T\to\R$, gdzie $A$ jest mierzalny. Załóżmy, że przekroje $f(\cdot,t)$ są mierzalne, $f(\cdot,t_0)$ jest całkowalna, a poza jednym mierzalnym zbiorem miary zero funkcja $f(x,\cdot)$ jest różniczkowalna na $T$ i
+\[
+ |\partial_t f(x,t)|\le g(x)\qquad(t\in T),
+\]
+gdzie $g$ jest nieujemna i całkowalna na $A$. Wtedy $F(t)=\int_A f(x,t)\,\mathrm d\lambda_1(x)$ istnieje dla każdego $t\in T$ i
+\[
+ F'(t)=\int_A\partial_t f(x,t)\,\mathrm d\lambda_1(x).
+\]
+Na zbiorze wyjątkowym przyjmujemy pochodną równą zero.
+\end{twierdzenie}
+\begin{proof}
+Z twierdzenia Lagrange'a otrzymujemy poza zbiorem wyjątkowym $|f(x,t)-f(x,t_0)|\le |t-t_0|g(x)$, co daje całkowalność każdego przekroju. Ustalmy $t\in T$ i niezerowy ciąg $h_m\to0$ taki, że $t+h_m\in T$. Ilorazy różnicowe są mierzalne i zbieżne do pochodnej poza zbiorem wyjątkowym, co dowodzi jej mierzalności po przedłużeniu przez zero. Ponownie z twierdzenia Lagrange'a
+\[
+ \left|\frac{f(x,t+h_m)-f(x,t)}{h_m}\right|\le g(x)
+\]
+prawie wszędzie. Twierdzenie \ref{ma1:thm:lebesgue-dominated} i liniowość dają
+\[
+ \lim_m\frac{F(t+h_m)-F(t)}{h_m}
+ =\int_A\partial_t f(x,t)\,\mathrm d\lambda_1(x).
+\]
+Ponieważ ciąg $h_m$ był dowolny, istnieje pochodna i zachodzi podany wzór.
+\end{proof}
+
+\begin{przyklad}
+\label{ma1:ex:lebesgue-parameter-laplace}
+Dla $t>0$ niech $F(t)=\int_{(0,\infty)}e^{-tx}\,\mathrm d\lambda_1(x)$. Z twierdzenia \ref{ma1:thm:lebesgue-improper} i obliczenia całki niewłaściwej mamy $F(t)=1/t$. W otoczeniu dowolnego $t_*>0$ ograniczonym do $t>t_*/2$ zachodzi $|\partial_t e^{-tx}|=xe^{-tx}\le xe^{-t_*x/2}$. Funkcja po prawej jest całkowalna: całkowanie przez części na $[0,R]$ i przejście z $R$ do nieskończoności daje całkę $4/t_*^2$. Z twierdzenia \ref{ma1:thm:lebesgue-parameter-derivative} otrzymujemy
+\[
+ \int_{(0,\infty)} xe^{-tx}\,\mathrm d\lambda_1(x)=\frac{1}{t^2}.
+\]
+\end{przyklad}
+
+\section{Granice zakresu i przejście do wielu wymiarów}
+
+Przestrzeń $L^1(A,\lambda_1)$ otrzymuje się przez utożsamienie funkcji całkowalnych równych prawie wszędzie; norma jest całką z modułu. Pełną teorię przestrzeni $L^p$ i ich zupełności przedstawiono w \atlasref{ME-14::thm:riesz-fischer-14}{teorii miary}. Nie rozwijamy tu osobno przestrzeni funkcji o ograniczonym wahaniu ani absolutnie ciągłych. W AM II przechodzimy do $\lambda_n$, całek wielokrotnych i jakobianu. Nie utożsamiamy całek względem $\lambda_1$ z całkami względem dowolnej miary Lebesgue'a--Stieltjesa.

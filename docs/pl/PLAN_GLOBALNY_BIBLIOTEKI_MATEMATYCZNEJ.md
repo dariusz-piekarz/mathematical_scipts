@@ -618,3 +618,5 @@ Niniejszy plan ma pierwszeństwo przy sprzecznościach zakresu, plany lokalne po
 
 ### AM I — rozpoczęcie uzupełnienia całki Lebesgue’a (29.11.2026)
 Dodano zakres AM1-44: miara na prostej, mierzalność, konstrukcja całki, twierdzenia graniczne, porównanie Riemann/Lebesgue i absolutna ciągłość. Stabilne ID 44 umieszczono po AM1-29 w książce i katalogu. ME zachowuje ogólną konstrukcję miary; AM2-26 pozostaje wersją wielowymiarową. Pozostałe rozszerzenia (zamiana zmiennych, całki parametryczne, całkowanie przez części, L1, pełna kontrola BV/AC) oraz CI, wizualny PDF i niezależny audyt pozostają otwarte. Nie usunięto AM1-36–43.
+
+AM1-44: uzupełniono regularność miary, zamianę zmiennych, całkowanie przez części i całki zależne od parametru. Decyzja użytkownika: bez powielania BV/AC i L1, jedynie pomost FTC oraz odsyłacze do istniejącej teorii. Audyt i CI pozostają otwarte.
