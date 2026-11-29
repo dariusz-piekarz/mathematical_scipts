@@ -1,0 +1,319 @@
+% DT-23: szkic nieaktywny, pierwsza część.
+\section{Zbiory falowe i podstawy analizy mikrolokalnej}
+\label{sec:dt-wavefront}
+
+Pracujemy nad ciałem $\C$ i stosujemy normalizację
+Fouriera $c_d=(2\pi)^{-d/2}$ oraz znak minus w wykładniku
+transformaty. Niech $\Omega\subseteq\R^d$ będzie otwarty,
+$d\ge1$. Nośnik osobliwy dystrybucji wskazuje punkty,
+w których nie ma ona gładkiej reprezentacji.
+Zbiór falowy pozwala rozróżnić dodatkowo kierunki
+kowektorów, w których występuje osobliwość.
+
+\subsection{Lokalizacja Fouriera i zanikanie w stożkach}
+
+\begin{definicja}[Stożek i szybkie zanikanie]
+\label{def:dt-wf-cone}
+Stożkiem otwartym nazywamy otwarty podzbiór
+$\Gamma\subseteq\R^d\setminus\{0\}$ taki, że
+$t\Gamma=\Gamma$ dla każdego $t>0$.
+Piszemy $\Gamma'\Subset_{\mathrm{ang}}\Gamma$, jeżeli
+domknięcie $\Gamma'\cap S^{d-1}$ w sferze
+$S^{d-1}$ zawiera się w $\Gamma\cap S^{d-1}$.
+Dla funkcji $H:\R^d\to\C$ mówimy, że $H$
+szybko zanika w $\Gamma$, gdy dla każdego $N\in\N_0$
+istnieje $C_N\ge0$ takie, że
+\[
+ |H(\xi)|\le C_N(1+|\xi|)^{-N}
+ \qquad(\xi\in\Gamma).
+\]
+\end{definicja}
+
+Jeżeli $T\in\mathcal D'(\Omega)$ i
+$\chi\in\mathcal D(\Omega)$, to $\chi T$ ma zwarty
+nośnik w $\Omega$ i przedłuża się jednoznacznie
+zerem do dystrybucji na $\R^d$ o zwartym nośniku.
+Jej transformata jest gładką funkcją
+\[
+ H_\chi(\xi)=c_d\langle T,\chi(x)e^{-ix\cdot\xi}\rangle.
+\]
+Rzeczywiście, test w parowaniu ma nośnik
+w $\supp\chi$. Ciągłość $T$ na etapie testów
+o tym nośniku daje $C\ge0$ i $m\in\N_0$ takie, że
+\[
+ |H_\chi(\xi)|\le C
+ \max_{|\alpha|\le m}\sup_x
+ |\partial_x^\alpha(\chi(x)e^{-ix\cdot\xi})|.
+\]
+Ze wzoru Leibniza
+\[
+ \partial_x^\alpha(\chi e^{-ix\cdot\xi})
+ =\sum_{\beta\le\alpha}\binom{\alpha}{\beta}
+ (\partial^\beta\chi)(-i\xi)^{\alpha-\beta}
+ e^{-ix\cdot\xi}
+\]
+wynika oszacowanie $|H_\chi(\xi)|\le C'(1+|\xi|)^m$.
+Różniczkowanie względem $\xi$ można wykonać
+w przestrzeni testów o ustalonym zwartym nośniku:
+pochodne po $\xi$ są iloczynami testu przez
+wielomiany w $x$, a ilorazy różnicowe zbiegają
+jednostajnie ze wszystkimi pochodnymi po $x$
+na tym nośniku. Stąd $H_\chi$ jest gładka.
+
+\begin{lemat}[Mnożenie przez odcięcie a transformata]
+\label{lem:dt-wf-cutoff-fourier}
+Niech $U$ będzie dystrybucją o zwartym nośniku
+na $\R^d$, a $a\in\mathcal D(\R^d)$. Wówczas
+\[
+ \widehat{aU}(\xi)
+ =c_d\int_{\R^d}\widehat a(\xi-\eta)
+                 \widehat U(\eta)\,\mathrm d\lambda_d(\eta).
+\]
+Całka po prawej stronie jest bezwzględnie zbieżna.
+\end{lemat}
+\begin{proof}
+Wybierzmy test $\rho$ równy $1$ w otoczeniu
+$\supp U$. Działanie $U$ na funkcjach gładkich
+rozumiemy przez mnożenie tych funkcji przez $\rho$.
+Ciągłość na ustalonym zwartym nośniku daje
+oszacowanie przez pochodne do pewnego rzędu $m$.
+W szczególności $\widehat U$ ma wzrost wielomianowy
+rzędu nie większego niż $m$.
+Z odwracania Fouriera dla $a$ mamy
+\[
+ \rho(x)a(x)e^{-ix\cdot\xi}
+ =c_d\int_{\R^d}\widehat a(\zeta)
+             \rho(x)e^{-ix\cdot(\xi-\zeta)}
+             \,\mathrm d\lambda_d(\zeta).
+\]
+Dla ustalonej $\xi$ każda pochodna po $x$
+do rzędu $m$ funkcji podcałkowej jest ograniczona
+jednostajnie po $x$ przez
+$C_{\rho,\xi,m}|\widehat a(\zeta)|(1+|\zeta|)^m$.
+Majoranta jest całkowalna, gdyż $\widehat a$
+należy do przestrzeni Schwartza.
+Całki obcięte można aproksymować sumami Riemanna
+w normie maksimum pochodnych do rzędu $m$
+na $\supp\rho$: na zwartym obszarze całkowania
+funkcja podcałkowa i te pochodne są jednostajnie
+ciągłe względem $x,\zeta$. Błąd odrzucenia
+ogona całki dąży do zera w tej samej normie
+na mocy powyższej majoranty.
+Oszacowanie ciągłości $U$ pozwala zatem
+przenieść jego działanie pod całkę.
+Po pomnożeniu przez $c_d$ otrzymujemy
+\[
+ \widehat{aU}(\xi)
+ =c_d\int_{\R^d}\widehat a(\zeta)
+            \widehat U(\xi-\zeta)\,\mathrm d\lambda_d(\zeta).
+\]
+Podstawienie $\eta=\xi-\zeta$ kończy dowód.
+Zbieżność bezwzględna wynika z tego samego
+oszacowania wzrostu i zanikania.
+\end{proof}
+
+\begin{lemat}[Zachowanie szybkiego zanikania w mniejszym stożku]
+\label{lem:dt-wf-cone-convolution}
+Niech $H$ będzie funkcją ciągłą na $\R^d$
+o wzroście wielomianowym, szybko zanikającą
+w otwartym stożku $\Gamma$, a $b\in\mathcal S(\R^d)$.
+Jeżeli $\Gamma'\Subset_{\mathrm{ang}}\Gamma$,
+to $b*H$ szybko zanika w $\Gamma'$.
+\end{lemat}
+\begin{proof}
+Istnieje $\varepsilon\in(0,1/2)$ takie, że dla
+$\xi\in\Gamma'$ i $|\zeta|\le\varepsilon|\xi|$
+mamy $\xi-\zeta\in\Gamma$.
+Istotnie, zbiór kierunków $\Gamma'$ ma zwarte
+domknięcie w otwartym zbiorze kierunków $\Gamma$.
+Jeżeli dopełnienie tego otwartego zbioru w sferze
+jest niepuste, odległość obu zbiorów jest dodatnia.
+Ponadto przy $|\zeta|\le\varepsilon|\xi|$ zachodzi
+\[
+ \left|\frac{\xi-\zeta}{|\xi-\zeta|}
+             -\frac{\xi}{|\xi|}\right|
+ \le\frac{2|\zeta|}{|\xi|}\le2\varepsilon.
+\]
+Pierwszą nierówność otrzymujemy, dodając i odejmując
+$(\xi-\zeta)/|\xi|$ oraz korzystając z odwrotnej
+nierówności trójkąta. Wybór $2\varepsilon$ mniejszego
+od wspomnianej odległości daje tezę.
+Gdy $\Gamma=\R^d\setminus\{0\}$, wystarczy dowolne
+$\varepsilon\in(0,1/2)$.
+
+Rozdzielamy całkę
+$(b*H)(\xi)=\int b(\zeta)H(\xi-\zeta)
+\,\mathrm d\lambda_d(\zeta)$
+na obszary $|\zeta|\le\varepsilon|\xi|$ i jego
+dopełnienie. W pierwszym obszarze
+$|\xi-\zeta|\ge(1-\varepsilon)|\xi|$,
+więc dla dowolnego $N\in\N_0$ moduł całki
+jest nie większy niż
+\[
+ C_N(1-\varepsilon)^{-N}
+ (1+|\xi|)^{-N}\|b\|_{L^1}.
+\]
+W drugim obszarze korzystamy z oszacowania
+$|H(\eta)|\le C(1+|\eta|)^m$ i nierówności
+$1+|\xi-\zeta|\le(1+|\xi|)(1+|\zeta|)$.
+Dla $|\zeta|>\varepsilon|\xi|$ zachodzi ponadto
+$(1+|\zeta|)^{-N-m}\le
+ \varepsilon^{-N-m}(1+|\xi|)^{-N-m}$.
+Wybieramy seminormę Schwartza dającą
+$|b(\zeta)|\le B(1+|\zeta|)^{-N-2m-d-1}$.
+Moduł całki po drugim obszarze jest więc
+ograniczony przez
+\[
+ CB\varepsilon^{-N-m}(1+|\xi|)^{-N}
+ \int_{\R^d}(1+|\zeta|)^{-d-1}
+             \,\mathrm d\lambda_d(\zeta).
+\]
+Ostatnia całka jest skończona: na kuli jednostkowej
+funkcja jest ograniczona, a w dopełnieniu całkowanie
+współrzędnymi biegunowymi sprowadza się do
+całki z funkcji ograniczonej przez stałą razy $r^{-2}$.
+Sumujemy oba oszacowania, uzyskując tezę.
+\end{proof}
+
+\subsection{Definicja zbioru falowego i jego projekcja}
+
+\begin{definicja}[Zbiór falowy]
+\label{def:dt-wf}
+Dla $T\in\mathcal D'(\Omega)$ para
+$(x_0,\xi_0)\in\Omega\times(\R^d\setminus\{0\})$
+nie należy do zbioru falowego $\operatorname{WF}(T)$,
+jeżeli istnieją $\chi\in\mathcal D(\Omega)$ równa $1$
+w otoczeniu $x_0$ i otwarty stożek $\Gamma$
+zawierający $\xi_0$, takie że $\widehat{\chi T}$
+szybko zanika w $\Gamma$.
+\end{definicja}
+
+\begin{stwierdzenie}[Niezależność od lokalnego odcięcia]
+\label{prop:dt-wf-localization}
+Jeżeli odcięcie $\chi$ i stożek $\Gamma$ spełniają
+warunek z definicji, to dla każdego testu $\psi$
+o nośniku zawartym w obszarze, w którym $\chi=1$,
+transformata $\widehat{\psi T}$ szybko zanika
+w każdym $\Gamma'\Subset_{\mathrm{ang}}\Gamma$.
+W definicji wystarczy wymagać $\chi(x_0)\ne0$.
+\end{stwierdzenie}
+\begin{proof}
+W pierwszym przypadku $\psi T=\psi(\chi T)$,
+ponieważ $\psi\chi=\psi$. Przedłużamy $\psi$ zerem
+do $\R^d$ i stosujemy Lemat~\ref{lem:dt-wf-cutoff-fourier}
+z $a=\psi$ oraz Lemat~\ref{lem:dt-wf-cone-convolution}
+z $b=\widehat\psi$, $H=\widehat{\chi T}$.
+
+Jeżeli jedynie $\chi(x_0)\ne0$, wybieramy otwarte
+otoczenie $V$ punktu $x_0$ w którym $\chi$ nie znika,
+a następnie test $\theta$ o nośniku w $V$, równy $1$
+w otoczeniu $x_0$. Funkcja $\theta/\chi$ na $V$
+przedłuża się zerem do gładkiego testu $a$ na $\Omega$,
+ponieważ $\supp\theta$ jest zwartym podzbiorem $V$.
+Mamy $\theta T=a(\chi T)$.
+Wybieramy mniejszy stożek $\Gamma'$
+zawierający $\xi_0$ i stosujemy te same dwa lematy.
+Otrzymujemy warunek z odcięciem $\theta$.
+Implikacja odwrotna wynika z $\theta(x_0)=1$.
+\end{proof}
+
+\begin{twierdzenie}[Domkniętość i projekcja zbioru falowego]
+\label{thm:dt-wf-projection}
+Zbiór $\operatorname{WF}(T)$ jest domknięty
+w $\Omega\times(\R^d\setminus\{0\})$ oraz stożkowy
+w drugiej zmiennej. Dla projekcji
+$\pi(x,\xi)=x$ zachodzi
+\[
+ \pi(\operatorname{WF}(T))=\operatorname{sing\,supp}T.
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $(x_0,\xi_0)$ nie należy do zbioru falowego,
+odcięcie $\chi$ równa się $1$ na pewnym otwartym
+otoczeniu $V$ punktu $x_0$. To samo odcięcie
+i ten sam stożek dowodzą, że cały zbiór $V\times\Gamma$
+jest zawarty w dopełnieniu zbioru falowego.
+Dopełnienie jest zatem otwarte.
+Stożkowość wynika z niezmienniczości stożków
+względem dodatnich skalowań.
+
+Jeżeli $T$ jest gładka na pewnym otoczeniu punktu $x_0$,
+wybieramy odcięcie o zwartym nośniku w tym otoczeniu,
+równe $1$ blisko $x_0$. Iloczyn $\chi T$ jest
+reprezentowany przez funkcję gładką o zwartym nośniku,
+której transformata należy do przestrzeni Schwartza.
+Żaden kierunek nad $x_0$ nie należy więc
+do zbioru falowego.
+
+Odwrotnie, załóżmy, że nad $x_0$ nie ma żadnego
+punktu zbioru falowego. Dla każdego $\xi\in S^{d-1}$
+istnieją odcięcie $\chi_\xi$ równe $1$ w otoczeniu
+$x_0$ i stożek $\Gamma_\xi$ zawierający $\xi$,
+w którym $\widehat{\chi_\xi T}$ szybko zanika.
+Wybieramy mniejsze stożki $\Gamma'_\xi$
+zawierające $\xi$ i o domknięciach kierunków
+zawartych w kierunkach $\Gamma_\xi$.
+Ze zwartości sfery wybieramy skończenie wiele,
+$\Gamma'_{\xi_1},\ldots,\Gamma'_{\xi_k}$, które
+pokrywają wszystkie kierunki.
+Przecięcie otoczeń, gdzie wszystkie $\chi_{\xi_j}=1$,
+jest otwartym otoczeniem $x_0$.
+Wybieramy test $\psi$ o nośniku w tym przecięciu,
+równy $1$ blisko $x_0$.
+Stwierdzenie~\ref{prop:dt-wf-localization}
+daje szybkie zanikanie $\widehat{\psi T}$
+w każdym z tych skończenie wielu stożków.
+Biorąc maksimum stałych dla danego $N$ i uwzględniając
+wartość w zerze, dostajemy szybkie zanikanie
+na całej $\R^d$.
+
+Niech $H=\widehat{\psi T}$. Całka
+\[
+ f(x)=c_d\int_{\R^d}e^{ix\cdot\xi}H(\xi)
+             \,\mathrm d\lambda_d(\xi)
+\]
+określa funkcję gładką. Dla każdej pochodnej
+wielowskaźnikowej majorantą jest
+$c_d|\xi|^{|\alpha|}|H(\xi)|$, całkowalna
+dzięki szybkiemu zanikaniu. Różniczkowanie pod
+całką wynika z twierdzenia o zbieżności zmajoryzowanej.
+Funkcja $f$ jest ograniczona, więc określa
+dystrybucję temperowaną. Dla testu Schwartza
+zamiana kolejności całkowania jest dozwolona,
+gdyż $H$ i test są całkowalne. Otrzymujemy
+$\mathcal F^{-1}T_H=T_f$ przez definicję
+transformaty dystrybucyjnej.
+Ponieważ $T_H=\mathcal F(\psi T)$, odwracalność
+transformaty na dystrybucjach temperowanych
+daje $\psi T=T_f$. W otoczeniu, w którym $\psi=1$,
+dystrybucja $T$ ma więc gładką reprezentację $f$.
+To dowodzi odwrotnej inkluzji.
+\end{proof}
+
+\begin{wniosek}[Lokalność i regularność]
+\label{cor:dt-wf-smooth}
+Zbiór falowy jest pusty dokładnie wtedy,
+gdy dystrybucja jest reprezentowana przez funkcję
+gładką. Jeżeli $V\subseteq\Omega$ jest otwarty,
+to
+\[
+ \operatorname{WF}(T|_V)
+ =\operatorname{WF}(T)\cap
+       (V\times(\R^d\setminus\{0\})).
+\]
+\end{wniosek}
+\begin{proof}
+Pierwsza teza wynika z twierdzenia o projekcji
+i sklejania lokalnych gładkich reprezentantów:
+na przecięciach są one równe prawie wszędzie,
+a przez ciągłość również punktowo.
+Dla drugiej tezy odcięcie na $V$ można przedłużyć
+zerem do $\Omega$ i transformata lokalizacji
+pozostaje ta sama. W drugą stronę, jeśli odcięcie
+na $\Omega$ dowodzi regularności w $(x_0,\xi_0)$,
+$x_0\in V$, wybieramy mniejsze odcięcie wspierające
+się w $V$ i w otoczeniu, gdzie pierwsze jest równe $1$.
+Stwierdzenie~\ref{prop:dt-wf-localization}
+daje szybkie zanikanie w mniejszym stożku
+zawierającym $\xi_0$.
+\end{proof}
