@@ -111,7 +111,7 @@ jobs:
               ids = re.findall(r'\\contentsline\s*\{section\}\s*\{\\numberline\s*\{([^}]+)\}', base.with_suffix('.toc').read_text())
               expected = [str(int(r['new_document'].split('-')[1])) for r in plan['chapters'] if r['source_path'] and r['new_document'].startswith(prefix+'-')]
               assert ids == expected, (prefix, ids, expected)
-              log = base.with_suffix('.log').read_text()
+              log = base.with_suffix('.log').read_bytes().decode('latin-1')
               assert not re.search(r'Undefined control sequence|There were undefined references|There were multiply-defined labels|LaTeX Warning: (Reference|Citation).*undefined|Overfull \\hbox|Missing character|destination with the same identifier|Missing DT reference', log), prefix
               print(prefix, 'TOC:', ids)
           PY
