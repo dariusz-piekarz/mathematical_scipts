@@ -1,0 +1,130 @@
+name: Distribution theory DT-10 chapter audit
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'chapters/pl/distribution_theory/0[123456789]-*.tex'
+      - 'chapters/pl/distribution_theory/10-*.tex'
+      - 'chapters/pl/functional_analysis/06-*.tex'
+      - 'chapters/pl/functional_analysis/10-*.tex'
+      - 'books/pl/distribution_theory.tex'
+      - '.github/workflows/distribution-theory-ch10-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-dt10:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate chapter and prepare standalone driver
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          draft = Path("chapters/pl/distribution_theory/10-dystrybucje-temperowane-i-fourier.tex")
+          s = draft.read_text(encoding="utf-8")
+          labels = re.findall(r'\\label\{([^}]+)\}', s)
+          refs = re.findall(r'\\(?:ref|eqref|pageref)\{([^}]+)\}', s)
+          assert len(labels) == len(set(labels)), "Duplicate chapter labels"
+          previous = "\n".join(Path(p).read_text(encoding="utf-8") for p in ("chapters/pl/distribution_theory/01-przestrzenie-funkcji-gladkich-i-schwartza.tex", "chapters/pl/distribution_theory/02-funkcje-testowe-i-scisle-granice-induktywne.tex", "chapters/pl/distribution_theory/03-przestrzen-dystrybucji-i-topologie.tex", "chapters/pl/distribution_theory/04-lokalnosc-nosniki-i-przedluzanie.tex", "chapters/pl/distribution_theory/05-pochodne-dystrybucyjne-i-transpozycja-operatorow.tex", "chapters/pl/distribution_theory/06-dystrybucje-o-zwartym-nosniku.tex", "chapters/pl/distribution_theory/07-splot-dystrybucji-i-regularyzacja.tex", "chapters/pl/distribution_theory/08-skoki-powierzchniowe-i-iloczyny-dystrybucji.tex", "chapters/pl/distribution_theory/09-transformacja-fouriera-schwartz-l1.tex"))
+          previous_labels = re.findall(r'\\label\{([^}]+)\}', previous)
+          assert not set(labels) & set(previous_labels), "Duplicate context labels"
+          external = {"cor:frechet-barrelled", "thm:banach-steinhaus-lcs", "thm:point-closed-subspace"}
+          assert not set(refs) - set(labels) - set(previous_labels) - external, "Unresolved internal references"
+          assert s.count(r'\section{') == 1
+          stack = []
+          for m in re.finditer(r'\\(begin|end)\{([^}]+)\}', s):
+              kind, env = m.groups()
+              if kind == 'begin':
+                  stack.append(env)
+              else:
+                  assert stack and stack.pop() == env, env
+          assert not stack, stack
+          assert s.count(r'\begin{proof}') >= 1
+          master = Path("books/pl/distribution_theory.tex").read_text(encoding="utf-8")
+          marker = r"\begin{document}"
+          assert marker in master
+          preamble = master.split(marker, 1)[0]
+          driver = preamble + r"""
+          \begin{document}
+          \setcounter{section}{0}
+          \input{../../chapters/pl/distribution_theory/01-przestrzenie-funkcji-gladkich-i-schwartza.tex}
+          \clearpage
+          \setcounter{section}{1}
+          \input{../../chapters/pl/distribution_theory/02-funkcje-testowe-i-scisle-granice-induktywne.tex}
+          \clearpage
+          \setcounter{section}{2}
+          \input{../../chapters/pl/distribution_theory/03-przestrzen-dystrybucji-i-topologie.tex}
+          \clearpage
+          \setcounter{section}{3}
+          \input{../../chapters/pl/distribution_theory/04-lokalnosc-nosniki-i-przedluzanie.tex}
+          \clearpage
+          \setcounter{section}{4}
+          \input{../../chapters/pl/distribution_theory/05-pochodne-dystrybucyjne-i-transpozycja-operatorow.tex}
+          \clearpage
+          \setcounter{section}{5}
+          \input{../../chapters/pl/distribution_theory/06-dystrybucje-o-zwartym-nosniku.tex}
+          \clearpage
+          \setcounter{section}{6}
+          \input{../../chapters/pl/distribution_theory/07-splot-dystrybucji-i-regularyzacja.tex}
+          \clearpage
+          \setcounter{section}{7}
+          \input{../../chapters/pl/distribution_theory/08-skoki-powierzchniowe-i-iloczyny-dystrybucji.tex}
+          \clearpage
+          \setcounter{section}{8}
+          \input{../../chapters/pl/distribution_theory/09-transformacja-fouriera-schwartz-l1.tex}
+          \clearpage
+          \setcounter{section}{9}
+          \input{../../chapters/pl/distribution_theory/10-dystrybucje-temperowane-i-fourier.tex}
+          \end{document}
+          """
+          Path("books/pl/dt10_audit.tex").write_text(driver, encoding="utf-8")
+          print(f"Chapter: {len(labels)} labels, {len(refs)} references; structural check PASS")
+          PY
+      - name: Compile AF reference context
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: functional_analysis.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile DT-10 with DT preamble
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: dt10_audit.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Validate PDF and final LaTeX log
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          p = Path("books/pl/dt10_audit")
+          assert p.with_suffix(".pdf").stat().st_size > 10000
+          s = p.with_suffix(".log").read_text(encoding="utf-8", errors="replace")
+          for pattern in (
+              r'Undefined control sequence',
+              r'There were undefined references',
+              r'There were multiply-defined labels',
+              r'LaTeX Warning: (Reference|Citation).*undefined',
+              r'Overfull \\hbox',
+              r'Missing character',
+              r'Missing AF reference',
+              r'destination with the same identifier',
+              r'(?m)^! ',
+          ):
+              assert not re.search(pattern, s), pattern
+          print("PDF and final diagnostics PASS")
+          PY
+      - name: Archive DT-10 PDF and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dt10-audit-pdf
+          path: |
+            books/pl/dt10_audit.pdf
+            books/pl/dt10_audit.log
+          if-no-files-found: warn
