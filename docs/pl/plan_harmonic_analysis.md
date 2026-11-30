@@ -64,7 +64,7 @@ FFT Cooleya–Tukeya, złożoność, odwrotna FFT, kod; zwięźle próbkowanie, 
 
 #### HA-09 — Operator maksymalny Hardy'ego–Littlewooda
 
-**ISTNIEJE — sprawdzić i uzupełnić.** Dawny DT-41. [Źródło](../../chapters/pl/harmonic_analysis/09-operator-maksymalny.tex).
+**AKTYWNY — pierwszy audyt matematyczny z poprawkami zakończony; stabilizacja CI i kontrola PDF oczekują.** Dawny DT-41. [Raport](../../audits/harmonic_analysis/ha09_audyt_01_2026-11-30.md). [Źródło](../../chapters/pl/harmonic_analysis/09-operator-maksymalny.tex).
 
 Kontrola twierdzeń pokryciowych, słabego typu (1,1), silnego typu (p,p), różniczkowania całek i aproksymacji.
 
