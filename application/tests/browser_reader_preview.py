@@ -314,9 +314,9 @@ with sync_playwright() as pw:
             assert abs(check['volumes'][1]-5/6) < 1e-12, check
         host.locator('button').click()
         assert host.locator('iframe').count() == 0
-    # AM II 26: slider cross-sections and the Gram area multiplier.
-    source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/26-calka-lebesguea-w-rn.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AM2-26')", source)
+    # AM II 39: slider cross-sections and the Gram area multiplier (moved from 26).
+    source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/39-miara-hausdorffa-i-calkowanie.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AM2-39')", source)
     hosts = box.locator('.atlas-plot-host')
     assert hosts.count() == 2
     for i, identifier in enumerate(('am2_26_layers.html', 'am2_26_gram.html')):
