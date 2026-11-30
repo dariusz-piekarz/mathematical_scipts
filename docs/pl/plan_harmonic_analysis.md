@@ -1,6 +1,6 @@
 # Plan rozbudowy: Analiza harmoniczna (HA)
 
-Stan bazowy 29.11.2026 po podziale: 15 aktywnych, 10 nowych, 25 docelowo. Obecnie 25 aktywnych, 0 do aktywacji; HA07 i HA08: regresje po aktywacji oczekują; HA17 i HA19: kompilacja książek i CI aplikacji po aktywacji HA19 zaliczone (46287732605, 46287732475). [Pierwotny plan wspólny](../../catalog/distribution_theory_structure_plan.json); [manifest migracji](../../catalog/distribution_harmonic_split_plan.json).
+Stan bazowy 29.11.2026 po podziale: 15 aktywnych, 10 nowych, 25 docelowo. Obecnie 25 aktywnych, 0 do aktywacji; HA07 i HA08: pełna kompilacja, integracja DT/HA i kontrola PDF PASS; globalna regresja aplikacji w toku; HA17 i HA19: kompilacja książek i CI aplikacji po aktywacji HA19 zaliczone (46287732605, 46287732475). [Pierwotny plan wspólny](../../catalog/distribution_theory_structure_plan.json); [manifest migracji](../../catalog/distribution_harmonic_split_plan.json).
 
 ## Zasady
 
@@ -50,13 +50,13 @@ Szeregi Fouriera na torusie wielowymiarowym i dystrybucje okresowe, po uprzednim
 
 #### HA-07 — Dyskretna transformacja Fouriera
 
-**AKTYWNY — CI kandydata i kontrola PDF PASS; regresje po aktywacji oczekują.** Dawny DT-30. [Źródło](../../chapters/pl/harmonic_analysis/07-dyskretna-transformacja-fouriera.tex).
+**AKTYWNY — dwa przebiegi stabilizacji, pełna kompilacja HA, integracja DT/HA i kontrola PDF po aktywacji PASS.** Dawny DT-30. [CI kandydata](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46323546219), [ponowna stabilizacja](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46368857249), [CI książki](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46368829330), [integracja](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46368829297). [Źródło](../../chapters/pl/harmonic_analysis/07-dyskretna-transformacja-fouriera.tex).
 
 DFT, odwrotność, ortogonalność, Parseval, splot dyskretny i cykliczny oraz twierdzenie o splocie; przykłady.
 
 #### HA-08 — Algorytmy szybkiej transformacji Fouriera
 
-**AKTYWNY — CI kandydata i kontrola PDF PASS; regresje po aktywacji oczekują.** Dawny DT-31. [Źródło](../../chapters/pl/harmonic_analysis/08-algorytmy-szybkiej-transformacji-fouriera.tex).
+**AKTYWNY — dwa przebiegi stabilizacji, pełna kompilacja HA, integracja DT/HA i kontrola PDF po aktywacji PASS.** Dawny DT-31. [CI kandydata](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46323546219), [ponowna stabilizacja](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46368857249), [CI książki](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46368829330), [integracja](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46368829297). [Źródło](../../chapters/pl/harmonic_analysis/08-algorytmy-szybkiej-transformacji-fouriera.tex).
 
 FFT Cooleya–Tukeya, złożoność, odwrotna FFT, kod; zwięźle próbkowanie, Shannon, aliasing i okna.
 
@@ -172,8 +172,8 @@ Kontrola istniejącej analizy na grupach lokalnie zwartych: Haar (ME), splot, re
 2. HA19 — aktywowany; CI książek i aplikacji PASS.
 3. HA22 — aktywowany, regresje po aktywacji PASS.
 4. HA23 — aktywowany, regresje po aktywacji do potwierdzenia; HA24 — rozpoczęty.
-5. HA01–08 — domknięcie teorii klasycznej, następnie DFT i FFT, w porządku numeracji.
-5. Kontrola istniejących HA09–16, HA18, HA20–21 i HA25; nie powtarzać wykonanej rozbudowy.
+5. HA01–08 — wszystkie aktywne; HA07 i HA08 po stabilizacji i kontroli PDF PASS; wcześniejsze rozdziały sprawdzać według zapisanych audytów.
+6. Kontrola istniejących HA09–16, HA18, HA20–21 i HA25; nie powtarzać wykonanej rozbudowy.
 
 ## Uzgodnione ograniczenia
 
