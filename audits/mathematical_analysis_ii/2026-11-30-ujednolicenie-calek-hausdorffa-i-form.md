@@ -14,3 +14,11 @@
 - `AM2-33::ma2:cor:surface-boundary-local-finite` → `AM2-39::ma2:cor:surface-boundary-local-finite`
 - `AM2-33::ma2:thm:surface-multiplicity` → `AM2-39::ma2:thm:surface-multiplicity`
 - `AM2-33::ma2:cor:surface-remove-multiplicity` → `AM2-39::ma2:cor:surface-remove-multiplicity`
+
+## Dalsze skrócenie i kontrola strukturalna
+
+Ogólna interpretacja objętości nad podrozmaitością przeniesiona do AM2-39; szczególny przypadek kurtyny nad krzywą wyprowadzono z niej w AM2-31. Skrócono powtórne wyjaśnienie macierzy Grama, konstrukcji całki Lebesgue'a i wzoru pola. Poprawiono przejścia i odsyłacze. Zachowano wszystkie 150 etykiet. Dalsze aliasy:
+- `AM2-33::ma2:sec:surface-weighted-intuition` → `AM2-39::ma2:sec:surface-weighted-intuition`
+- `AM2-33::ma2:prop:surface-subgraph-volume` → `AM2-39::ma2:prop:surface-subgraph-volume`
+- `AM2-33::ma2:fig:surface-weighted-volume` → `AM2-39::ma2:fig:surface-weighted-volume`
+Łączna objętość sześciu źródeł: 204680 → 203851 znaków (wraz z rysunkami i listingami). CI/PDF jeszcze niepotwierdzone.
