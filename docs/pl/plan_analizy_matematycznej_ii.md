@@ -588,3 +588,7 @@ Usunięto z aktywnego spisu AM II dawne planowane rozdziały 40–46. Nie istnia
 ### Odbiór reorganizacji części całkowej (30.11.2026)
 
 Kompilacja AM2 i kontrola spójności PDF zakończone sukcesem na `6d8f772`; 39 rozdziałów, 393 strony i 83/83 rysunki. Globalne CI Atlasu po poprawce testu przeniesionych wykresów pozostaje otwarte. Raport: `audits/mathematical_analysis_ii/2026-11-30-restrukturyzacja-calek-spojnosc.md`. Nie powtarzać audytów matematycznych.
+
+### Ujednolicenie konstrukcji całek (30.11.2026)
+
+Na polecenie użytkownika: jedna teoria miary Hausdorffa, wzoru na pole, krotności i całki na podrozmaitościach (AM2-39); długość i całki pierwszego rodzaju jako przypadki szczególne (AM2-29/31/33); jedna konstrukcja całki formy przez formę objętości (AM2-34), następnie całka skierowana i strumień jako przypadki szczególne, z porównaniem obu rodzajów (AM2-40). Zachować teorię prostowalności, znak/krotność i zastosowania. Kontrola spójności, CI i PDF po zmianie; bez ponownego audytu matematycznego wcześniejszych wyników.
