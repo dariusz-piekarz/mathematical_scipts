@@ -286,6 +286,12 @@ def check_smoke_filesystem(root, executable, directory):
                 "expected writable private smoke mount: " + str(path))
 
 
+def ipc_key(pid="self"):
+    """Read the nsfs identity of a live process, not its IPC contents."""
+    info = os.stat(f"/proc/{pid}/ns/ipc")
+    return f"{info.st_dev}:{info.st_ino}"
+
+
 def exercise_ollama_version(executable, pin, version, directory, host_pid, memory_group):
     """Opt-in, trusted local binary only. Empty model store, GET /api/version."""
     from backend import lean_local_process_version as observe
@@ -298,6 +304,8 @@ def exercise_ollama_version(executable, pin, version, directory, host_pid, memor
     raw = json.dumps(raw).encode("utf-8")
     require(runtime.validate_profile(raw)["status"] == "profile_validated",
             "invalid expected Ollama version")
+    service_ipc = ipc_key(host_pid)
+    require(ipc_key() == service_ipc, "fixture did not inherit service IPC namespace")
     check_gpu_device_paths(Path("/"))
     check_smoke_filesystem(Path("/"), executable, directory)
     with tempfile.TemporaryFile(dir=directory / "home") as probe:
@@ -367,12 +375,15 @@ sys.exit(23)
                         time.sleep(0.02)
                     else:
                         raise RuntimeError("Ollama accept timeout")
+                    require(ipc_key(child.pid) == service_ipc, "Ollama IPC namespace mismatch before HTTP")
                     result = observe.observe_version(
                         raw, client, pid=child.pid, expected_runtime_sha256=pin,
                         host_netns_fd=host.fileno(), runtime_netns_fd=target.fileno(),
                         memory_group_path=memory_group, outer_deadline=deadline)
                 require(result["status"] == "version_reply_with_process_observation",
                         "Ollama version exchange failed: " + str(result["error"]))
+                require(ipc_key(child.pid) == service_ipc and ipc_key() == service_ipc,
+                        "Ollama IPC namespace mismatch after HTTP")
                 process_root = Path("/proc") / str(child.pid) / "root"
                 check_gpu_device_paths(process_root)
                 check_smoke_filesystem(process_root, executable, directory)
@@ -410,6 +421,10 @@ def main():
         require(runtime._match(runtime._SHA, pin), "independent SHA-256 pin required")
         require(runtime._match(runtime._VERSION, version) and len(version) <= 48,
                 "exact expected Ollama version required")
+        host_ipc = os.environ.get("ATLAS_SMOKE_HOST_IPC", "")
+        require(len(host_ipc.split(":")) == 2 and all(x.isascii() and x.isdigit() for x in host_ipc.split(":")),
+                "host IPC namespace identity required for smoke")
+        require(ipc_key() != host_ipc, "service IPC namespace is not separate from runner")
         smoke = (exe, pin, version)
     else:
         require(args in ([], ["--memory-group"]), "invalid fixture options")
@@ -602,6 +617,7 @@ with subprocess.Popen(
         print("ATLAS_NATIVE_OLLAMA_VERSION_OBSERVED: supplied binary, empty model store, version only; offline unverified")
         print("ATLAS_NATIVE_OLLAMA_GPU_PATHS_ABSENT: common GPU device paths absent before and during version smoke")
         print("ATLAS_NATIVE_OLLAMA_FS_WRITE_FLAGS_OBSERVED: selected host mounts read-only, private workspace writable")
+        print("ATLAS_NATIVE_OLLAMA_IPC_SNAPSHOT_OBSERVED: separate service IPC namespace sampled before and after HTTP; offline unverified")
 
 
 if __name__ == "__main__":

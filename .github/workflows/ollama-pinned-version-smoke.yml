@@ -56,11 +56,13 @@ jobs:
         run: |
           set -euo pipefail
           dist="$(dirname "$(dirname "$ATLAS_OLLAMA_BINARY")")"
+          host_ipc="$(stat -Lc '%d:%i' /proc/self/ns/ipc)"
           sudo systemd-run --wait --pipe --collect \
             --unit="atlas-lean-cgroup-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
             --uid="$(id -u)" --gid="$(id -g)" \
             --property=Delegate=yes --property=MemoryAccounting=yes \
-            --property=PrivateDevices=yes \
+            --property=PrivateDevices=yes --property=PrivateIPC=yes \
+            --setenv="ATLAS_SMOKE_HOST_IPC=$host_ipc" \
             --property=ProtectSystem=strict --property=PrivateTmp=yes \
             --property=ProtectHome=read-only \
             --property="ReadOnlyPaths=$PWD $dist" \
