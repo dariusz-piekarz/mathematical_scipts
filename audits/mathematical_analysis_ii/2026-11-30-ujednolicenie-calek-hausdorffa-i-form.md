@@ -22,3 +22,5 @@ Ogólna interpretacja objętości nad podrozmaitością przeniesiona do AM2-39; 
 - `AM2-33::ma2:prop:surface-subgraph-volume` → `AM2-39::ma2:prop:surface-subgraph-volume`
 - `AM2-33::ma2:fig:surface-weighted-volume` → `AM2-39::ma2:fig:surface-weighted-volume`
 Łączna objętość sześciu źródeł: 204680 → 203851 znaków (wraz z rysunkami i listingami). CI/PDF jeszcze niepotwierdzone.
+
+Dodatkowo skrócono intuicyjne wprowadzenie do długości i powtórzony opis cofnięcia 1-formy; przypadek $C^1$ wyprowadzono z teorii krzywych absolutnie ciągłych. Strumień zdefiniowano najpierw jako całkę formy, a wzór normalny wyprowadzono z ogólnej konstrukcji. Redukcja dalszych 2686 znaków. Zachowano wszystkie etykiety, przykłady i rysunki; nie ponawiano recenzji matematycznej wcześniejszych wyników. CI i PDF wymagają nowego przebiegu.
