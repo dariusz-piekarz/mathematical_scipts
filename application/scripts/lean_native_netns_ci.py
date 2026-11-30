@@ -316,6 +316,8 @@ import sys
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 from backend import lean_local_runtime_binary as binary
+from scripts.lean_smoke_socket_filter import install_and_probe
+install_and_probe()
 directory = Path(sys.argv[2])
 exe = Path(sys.argv[3])
 with exe.open("rb") as f, open("/proc/" + sys.argv[5] + "/ns/net", "rb") as host, open("/proc/self/ns/net", "rb") as target:
@@ -618,6 +620,7 @@ with subprocess.Popen(
         print("ATLAS_NATIVE_OLLAMA_GPU_PATHS_ABSENT: common GPU device paths absent before and during version smoke")
         print("ATLAS_NATIVE_OLLAMA_FS_WRITE_FLAGS_OBSERVED: selected host mounts read-only, private workspace writable")
         print("ATLAS_NATIVE_OLLAMA_IPC_SNAPSHOT_OBSERVED: separate service IPC namespace sampled before and after HTTP; offline unverified")
+        print("ATLAS_NATIVE_OLLAMA_SOCKET_FILTER_PROBED: UNIX and VSOCK creation denied before exec; IPv4 permitted; offline unverified")
 
 
 if __name__ == "__main__":
