@@ -555,6 +555,35 @@ with sync_playwright() as pw:
     assert check['error'] < .003 and check['edges'] and check['steps'] == 7, check
     host.locator('button').click()
     assert iframe.count() == 0
+    # AM II 33: canonical spherical cap and torus figures.
+    source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/33-calki-powierzchniowe-i-miara-hausdorffa.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AM2-33')", source)
+    hosts = box.locator('.atlas-plot-host')
+    assert hosts.count() == 2
+    for i, identifier in enumerate(('am2_33_spherical_cap.html', 'am2_33_torus.html')):
+        host = hosts.nth(i)
+        host.locator('button').click()
+        iframe = host.locator('iframe')
+        assert iframe.get_attribute('sandbox') == 'allow-scripts'
+        assert iframe.get_attribute('src').endswith(identifier)
+        plot = host.frame_locator('iframe').locator('#plot[data-ready=true]')
+        plot.wait_for(timeout=60000)
+        check = plot.evaluate("""(el, i) => {
+            const d=el.data[0];
+            let error=0, minZ=Infinity, maxZ=-Infinity;
+            for(let a=0;a<d.x.length;a++)for(let b=0;b<d.x[a].length;b++){
+                const x=d.x[a][b], y=d.y[a][b], z=d.z[a][b];
+                const residual=i===0?x*x+y*y+z*z-1:x*x+(Math.hypot(y,z)-2)**2-.36;
+                error=Math.max(error,Math.abs(residual));
+                minZ=Math.min(minZ,z);maxZ=Math.max(maxZ,z);
+            }
+            return {error,minZ,maxZ,type:d.type};
+        }""", i)
+        assert check['type'] == 'surface' and check['error'] < 1e-12, check
+        if i == 0:
+            assert abs(check['minZ']-.5) < 1e-12 and abs(check['maxZ']-1) < 1e-12, check
+        host.locator('button').click()
+        assert iframe.count() == 0
     # Real graph chapters: every figure must decode, not merely insert a placeholder.
     for module, filename, expected in (
         ('GW-01', '01-podstawy-teorii-grafow.tex', 7),
