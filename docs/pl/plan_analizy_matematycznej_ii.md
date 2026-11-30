@@ -584,3 +584,7 @@ Wyprowadzić jawnie:
 ### Fourier — decyzja końcowa
 
 Usunięto z aktywnego spisu AM II dawne planowane rozdziały 40–46. Nie istniały w katalogu, więc nie usuwać żadnych rzeczywistych plików. Kanonicznym miejscem klasycznej i dystrybucyjnej analizy Fouriera jest rozwijany skrypt Teoria dystrybucji. Sprawdzono rzeczywiste pliki DT 07 (dystrybucje temperowane i transformacja Fouriera), DT 13 (szeregi Fouriera, Bessel, Fejér, Parseval, zanik współczynników), DT 14 (mnożniki Fouriera L²). W DT uzupełnić po audycie pokrycia: jądro Dirichleta, okresowy lemat Riemanna–Lebesgue'a, lokalizacja Riemanna, kryterium Diniego, twierdzenie Dirichleta–Jordana, zbieżność jednostajna, rozbieżność i zjawisko Gibbsa, rysunki; nie powielać istniejącego Fejéra, Parsevala ani AF/RRC bez potrzeby. Osobno uzupełnić plan DT. Dotychczasowe propozycje reorganizacji Fouriera w AM II są wyłącznie historyczne, nieaktywne. Rozdziały 36–39 pozostają w planie, po nich rozszerzenia całkowe i wielowymiarowy rachunek ułamkowy. Niniejsza aktualizacja ma pierwszeństwo przed wcześniejszymi sprzecznymi zapisami.
+
+### Odbiór reorganizacji części całkowej (30.11.2026)
+
+Kompilacja AM2 i kontrola spójności PDF zakończone sukcesem na `6d8f772`; 39 rozdziałów, 393 strony i 83/83 rysunki. Globalne CI Atlasu po poprawce testu przeniesionych wykresów pozostaje otwarte. Raport: `audits/mathematical_analysis_ii/2026-11-30-restrukturyzacja-calek-spojnosc.md`. Nie powtarzać audytów matematycznych.
