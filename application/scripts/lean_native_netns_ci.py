@@ -286,6 +286,27 @@ def check_smoke_filesystem(root, executable, directory):
                 "expected writable private smoke mount: " + str(path))
 
 
+def check_smoke_seccomp(pid):
+    """Sample all currently visible runtime threads, not continuous coverage."""
+    tasks = Path("/proc") / str(pid) / "task"
+    names = sorted(p.name for p in tasks.iterdir())
+    require(0 < len(names) <= 4096, "invalid runtime thread inventory")
+    for name in names:
+        with (tasks / name / "status").open("rb") as stream:
+            raw = stream.read(65537)
+        require(len(raw) <= 65536, "oversized runtime thread status")
+        fields = {}
+        for line in raw.splitlines():
+            key, sep, value = line.partition(b":")
+            if sep and key in {b"Seccomp", b"Seccomp_filters", b"NoNewPrivs"}:
+                require(key not in fields, "duplicate seccomp status field")
+                fields[key] = value.strip()
+        require(fields.get(b"Seccomp") == b"2" and fields.get(b"NoNewPrivs") == b"1"
+                and fields.get(b"Seccomp_filters", b"").isdigit()
+                and int(fields[b"Seccomp_filters"]) >= 1,
+                "runtime thread missing seccomp filter mode")
+
+
 def ipc_key(pid="self"):
     """Read the nsfs identity of a live process, not its IPC contents."""
     info = os.stat(f"/proc/{pid}/ns/ipc")
@@ -377,6 +398,7 @@ sys.exit(23)
                         time.sleep(0.02)
                     else:
                         raise RuntimeError("Ollama accept timeout")
+                    check_smoke_seccomp(child.pid)
                     require(ipc_key(child.pid) == service_ipc, "Ollama IPC namespace mismatch before HTTP")
                     result = observe.observe_version(
                         raw, client, pid=child.pid, expected_runtime_sha256=pin,
@@ -384,6 +406,7 @@ sys.exit(23)
                         memory_group_path=memory_group, outer_deadline=deadline)
                 require(result["status"] == "version_reply_with_process_observation",
                         "Ollama version exchange failed: " + str(result["error"]))
+                check_smoke_seccomp(child.pid)
                 require(ipc_key(child.pid) == service_ipc and ipc_key() == service_ipc,
                         "Ollama IPC namespace mismatch after HTTP")
                 process_root = Path("/proc") / str(child.pid) / "root"
@@ -621,6 +644,7 @@ with subprocess.Popen(
         print("ATLAS_NATIVE_OLLAMA_FS_WRITE_FLAGS_OBSERVED: selected host mounts read-only, private workspace writable")
         print("ATLAS_NATIVE_OLLAMA_IPC_SNAPSHOT_OBSERVED: separate service IPC namespace sampled before and after HTTP; offline unverified")
         print("ATLAS_NATIVE_OLLAMA_SOCKET_FILTER_PROBED: UNIX and VSOCK creation denied before exec; IPv4 permitted; offline unverified")
+        print("ATLAS_NATIVE_OLLAMA_SECCOMP_THREADS_OBSERVED: visible threads in filter mode before and after HTTP; filter identity unverified")
 
 
 if __name__ == "__main__":
