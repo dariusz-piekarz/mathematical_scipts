@@ -19,6 +19,21 @@ def main():
     text = master.read_text(encoding="utf-8")
     anchor = r"\setcounter{part}{2}"
     assert text.count(anchor) == 1
+    active = [r for r in plan["chapters"] if r["new_document"] in ("HA-07", "HA-08") and r["target_path"]]
+    if active:
+        assert len(active) == 2
+        for row, name, digest in zip(active, ("ha07-discrete-fourier.tex", "ha08-fast-fourier.tex"), ("6233ccd528e8ab65b0217487cddaf629f0c8f539", "e88eec5f7e161e4981d27dfbfcde524c1be50fa3")):
+            source = Path("audits/harmonic_analysis/candidates") / name
+            raw = source.read_bytes()
+            assert hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == digest
+            assert row["target_path"] in chapters
+            assert Path(row["target_path"]).read_bytes() == raw
+            if row["new_document"] == "HA-08":
+                snippets = re.findall(r"\\begin\{lstlisting\}[^\n]*\n(.*?)\\end\{lstlisting\}", raw.decode("utf-8"), re.S)
+                assert len(snippets) == 1
+                exec(compile(snippets[0], str(source), "exec"), {})
+        print("HA07/HA08 already active: reviewed blobs and FFT listing PASS")
+        return
     additions = []
     labels = set()
     for number, name, suffix, digest in (
@@ -47,6 +62,7 @@ def main():
             assert len(snippets) == 1
             exec(compile(snippets[0], str(source), "exec"), {})
             print("FFT listing numerical checks PASS")
+    additions.insert(0, r"\part{Dyskretna analiza Fouriera}")
     master.write_text(text.replace(anchor, "\n".join(additions) + "\n" + anchor), encoding="utf-8")
     save(catp, cat)
     save(planp, plan)
