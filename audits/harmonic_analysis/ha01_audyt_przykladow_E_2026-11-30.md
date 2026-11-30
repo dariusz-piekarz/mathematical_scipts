@@ -9,3 +9,6 @@ Blob po poprawce: 35c71cffd86cc11ba4df694887f9517cbfecc19c. Odczytano wszystkie 
 - Tekst ciągły: przegląd definicji przedłużeń półokresowych, normalizacji współczynników dla miar unormowanych oraz komentarzy o zupełności. Nie znaleziono dodatkowych odrębnych obliczeń przykładowych pominiętych w środowiskach.
 
 Wszystkie cztery przykłady są teraz wystarczająco rozwinięte. Zmiana tekstu oznacza, że licznik czystych odczytów po ostatniej poprawce wynosi zero. CI i PDF dla nowego bloba wymagają potwierdzenia.
+## Kontrola techniczna po poprawce
+
+Pełna książka HA: [CI 46374012796](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46374012796) PASS; artefakt PDF 15355328923, 252 strony. Render strony 8 obejrzany: poprawiony argument o braku zbieżności jednostajnej jest czytelny, nie ma kolizji wzorów ani uciętego tekstu. Globalne testy aplikacji w przebiegu 46374012762 pozostają w toku; dlatego status E3 jest wykluczony. Z uwagi na poprawkę tekstową licznik czystych odczytów matematycznych E po tej zmianie pozostaje zerowy.
