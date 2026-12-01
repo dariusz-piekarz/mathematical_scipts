@@ -8,7 +8,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "chapters/pl/measure_theory/29-zbiory-prostowalne-funkcje-bv-i-zbiory-o-skonczonym-obwodzie.tex"
 EXPECTED_LABELS = ["ch:geometric-measure-29","def:rectifiable-29","ex:lip-graph-29","lem:rectifiable-union-29","thm:rectifiable-decomposition-29","def:BV-variation-29","lem:BV-smooth-29","thm:BV-measure-29","thm:BV-banach-29","def:finite-perimeter-29","thm:smooth-perimeter-29","ex:cube-perimeter-29","lem:perimeter-complement-29","thm:perimeter-lsc-29","lem:BV-translation-29","cor:BV-directional-translation-29","thm:perimeter-compact-29","def:normal-BV-29","def:measure-boundary-29","lem:essential-boundary-null-29","def:reduced-boundary-29","lem:reduced-boundary-measurable-29","thm:gauss-green-BV-29","eq:gauss-green-BV-29","lem:dg-relative-isoperimetric","lem:dg-ball-cut","lem:dg-density","lem:dg-blowup","lem:dg-rectifiability","lem:dg-density-identification","thm:de-giorgi-structure-29","lem:BV-level-meas-auditVI","thm:BV-layercake-29","lem:BV-strict-approx","lem:BV-smooth-levels","thm:BV-coarea-full-29","eq:BV-coarea-full-29","cor:BV-coarea-weighted-29","def:current-29","lem:current-boundary-square-29"]
-EXPECTED_EXTERNAL = ["ch:area-coarea-28","ch:covering-24","ch:hausdorff-26","ch:miary-ze-znakiem","ch:riesz-markov-21","ch:vector-measures-30","rem:hausdorff-convention-26","thm:graph-area-28","thm:hausdorff-lipschitz-26","thm:lebesgue-diff-25","thm:lipschitz-area-coarea-28","thm:rademacher-28","thm:relative-lebesgue-25","thm:relative-radon-25"]
+EXPECTED_EXTERNAL = ["ch:area-coarea-28","ch:covering-24","ch:hausdorff-26","ch:miary-ze-znakiem","ch:riesz-markov-21","rem:hausdorff-convention-26","thm:graph-area-28","thm:hausdorff-lipschitz-26","thm:lebesgue-diff-25","thm:lipschitz-area-coarea-28","thm:rademacher-28","thm:relative-lebesgue-25","thm:relative-radon-25"]
 
 
 def integrate_step(knots, values, a, b):
@@ -28,6 +28,11 @@ class Chapter29(unittest.TestCase):
         refs = set(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", source))
         self.assertEqual(labels, EXPECTED_LABELS)
         self.assertEqual(sorted(refs-set(labels)), EXPECTED_EXTERNAL)
+        target = "RTPC-27::rtpc:ch:vector-measures-comparison"
+        self.assertIn(r"\atlasref{" + target + "}", source)
+        chapters = list((ROOT / "chapters/pl/extended_differentiation_integration").glob("27-*.tex"))
+        self.assertEqual(len(chapters), 1)
+        self.assertIn(r"\label{rtpc:ch:vector-measures-comparison}", chapters[0].read_text(encoding="utf-8"))
 
     def test_step_derivative_and_current_boundary_sign(self):
         knots = [Q(-2), Q(-1), Q(1), Q(4)]
