@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CANONICAL = {
     "ME-20": "chapters/pl/measure_theory/20-miary-borelowskie-regularnosc-i-miary-radona.tex",
     "ME-21": "chapters/pl/measure_theory/21-twierdzenie-riesza-markowa-kakutaniego.tex",
-    "ME-32": "chapters/pl/measure_theory/32-calka-daniella-stone-a.tex",
+    "RTPC-13": "chapters/pl/extended_differentiation_integration/13-daniell-stone-i-porownanie-calek.tex",
     "FA-12": "chapters/pl/functional_analysis/12-klasyczne-przestrzenie-banacha-i-ich-duale.tex"
 }
 LEGACY_LABELS = {
@@ -57,7 +57,7 @@ LEGACY_LABELS = {
         "idx:21:definicja:08",
         "thm:riesz-complex-21"
     ],
-    "ME-32": [
+    "RTPC-13": [
         "it:thm:daniell-radon-comparison",
         "it:ex:radon-baire-daniell",
         "it:cor:radon-cc-l1-general"

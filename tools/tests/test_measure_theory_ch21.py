@@ -212,7 +212,7 @@ class TestMeasureTheoryChapter21(unittest.TestCase):
             known.update(re.findall(r"\\label\{([^}]+)\}", path.read_text(encoding="utf-8")))
         refs = set(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", src))
         self.assertFalse(refs - known, f"Missing references: {sorted(refs - known)}")
-        folders = {"ME": "measure_theory", "FA": "functional_analysis", "GT": "general_topology"}
+        folders = {"ME": "measure_theory", "FA": "functional_analysis", "GT": "general_topology", "RTPC": "extended_differentiation_integration"}
         for code, label in re.findall(r"\\atlasref\{([^{}:]+)::([^{}]+)\}", src):
             with self.subTest(code=code, label=label):
                 prefix, chapter = code.split("-")
