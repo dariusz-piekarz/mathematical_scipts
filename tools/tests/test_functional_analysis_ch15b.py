@@ -414,7 +414,7 @@ class TestChapter15B(unittest.TestCase):
             "\\label{thm:pettis-fubini15b}",
             "\\label{prop:weak-fubini-separable15b}",
             "\\label{ex:weak-fubini-failure15b}",
-            "\\int_A^{\\mathrm G}U_B\\,\\mathrm d\\mu",
+            "(\\mathrm{G})\\int_AU_B\\,\\mathrm d\\mu",
             "D_C(F_B)=D_{C\\times B}(f)",
             "f(s,t)=k(t)e_s",
             "C_a\\times T",
@@ -611,7 +611,7 @@ class TestChapter15B(unittest.TestCase):
             "D_A(a)=\\sum_{n\\in A}a_n",
             "D_{S_*}(a)=\\sum_{n\\ge1}",
             "B_Y(e_t,1/2)",
-            "\\le\\int_S\\|f_n-f\\|\\,\\mathrm d\\mu.",
+            "\\le\\int_S\\|f_n(s)-f(s)\\|\\,\\mathrm d\\mu(s).",
         ):
             self.assertIn(fragment, source)
 
@@ -714,7 +714,7 @@ class TestChapter15B(unittest.TestCase):
             "M_h(A)<\\varepsilon/4",
             "\\eta_h\\mu(S)<\\varepsilon/2",
             "\\le2M_h(E_{n,y})+\\eta_h\\mu(S)<\\varepsilon",
-            "\\le2\\sup_n\\int_A\\|f_n\\|\\,\\mathrm d\\mu",
+            "\\le2\\sup_n\\int_A\\|f_n(s)\\|\\,\\mathrm d\\mu(s)",
             "(J_Yy)(h(s))",
         ):
             self.assertIn(fragment, source)
