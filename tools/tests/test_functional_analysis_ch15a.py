@@ -48,7 +48,7 @@ class Chapter15ARegressionTests(unittest.TestCase):
         source = (root / "chapters/pl/extended_differentiation_integration/21-calkowanie-funkcji-w-przestrzeniach-lokalnie-wypuklych.tex").read_text(encoding="utf-8")
         for fragment in (
             "p(I-S(f,P))<\\varepsilon/2",
-            "f(t,s+h)-f(t,s)=\\int_s^{s+h}\\partial_s f(t,u)\\,\\mathrm du",
+            "f(t,s+h)-f(t,s)=(\\mathrm R)\\int_s^{s+h}\\partial_s f(t,u)\\,\\mathrm du",
             "p(G(s+h)-G(s))",
             "p(S(A,P)-D(P,Q))",
             "p(S(B,Q)-D(P,Q))",
