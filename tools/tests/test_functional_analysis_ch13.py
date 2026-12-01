@@ -208,7 +208,7 @@ class Chapter13Audit(unittest.TestCase):
         self.assertIn(r"\chi_{[0,1]}", self.source)
         self.assertIn(r"\nu:\N\to I_x", self.source)
         self.assertIn(r"\|\Lambda\|", self.source)
-        self.assertIn(r"\operatorname{Re}\langle h,x\rangle",self.source)
+        self.assertIn(r"\operatorname{Re}\langle x-p,z-p\rangle",self.source)
 
 
 if __name__ == "__main__":
