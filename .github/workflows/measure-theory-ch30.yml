@@ -5,9 +5,10 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - "chapters/pl/measure_theory/30-miary-wektorowe-calka-bochnera-i-wlasnosc-radona-nikodyma.tex"
+      - "chapters/pl/measure_theory/30-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex"
       - "books/pl/measure_theory.tex"
       - "tools/tests/test_measure_theory_ch30.py"
+      - "tools/tests/test_measure_theory_migrated_ch30.py"
       - "tools/tests/test_measure_theory_book_integrity.py"
       - ".github/workflows/measure-theory-ch30.yml"
   workflow_dispatch:
@@ -33,7 +34,9 @@ jobs:
         run: python -m py_compile tools/tests/test_measure_theory_ch30.py
       - name: Run chapter 30 finite model and source regressions
         run: python -m unittest discover -s tools/tests -p 'test_measure_theory_ch30.py' -v
-      - name: Audit cross-file labels, references and 31-chapter structure
+      - name: Run historical migration regressions
+        run: python -m unittest discover -s tools/tests -p 'test_measure_theory_migrated_ch30.py' -v
+      - name: Audit cross-file labels, references and 30-chapter structure
         run: python -m unittest discover -s tools/tests -p 'test_measure_theory_book_integrity.py' -v
 
   pdf:
@@ -49,7 +52,7 @@ jobs:
           sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o DPkg::Lock::Timeout=60 install -y --no-install-recommends \
             latexmk lmodern texlive-latex-base texlive-latex-recommended \
             texlive-latex-extra texlive-fonts-recommended texlive-lang-polish poppler-utils
-      - name: Compile complete 31-chapter book with cross-references
+      - name: Compile complete 30-chapter book with cross-references
         run: |
           cd books/pl
           latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error measure_theory.tex
@@ -72,7 +75,7 @@ jobs:
           from pathlib import Path
 
           root = Path('books/pl')
-          source_path = Path('chapters/pl/measure_theory/30-miary-wektorowe-calka-bochnera-i-wlasnosc-radona-nikodyma.tex')
+          source_path = Path('chapters/pl/measure_theory/30-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex')
           chapter = source_path.read_text(encoding='utf-8')
           own = set(re.findall(r'\\label\{([^}]+)\}', chapter))
           referenced = set(re.findall(r'\\(?:ref|eqref|pageref|autoref|nameref)\{([^}]+)\}', chapter))
@@ -102,7 +105,7 @@ jobs:
           header = master.split(marker, 1)[0]
           external = r'\usepackage{xr-hyper}' + '\n' + \
               r'\externaldocument{measure_theory_ch30_external}[measure_theory.pdf]'
-          chapter_input = r'\input{../../chapters/pl/measure_theory/30-miary-wektorowe-calka-bochnera-i-wlasnosc-radona-nikodyma.tex}'
+          chapter_input = r'\input{../../chapters/pl/measure_theory/30-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex}'
           (root / 'measure_theory_ch30.tex').write_text(
               header + external + '\n' + marker + '\n' + r'\mainmatter' + '\n' +
               r'\setcounter{chapter}{29}' + '\n' + chapter_input + '\n' +
