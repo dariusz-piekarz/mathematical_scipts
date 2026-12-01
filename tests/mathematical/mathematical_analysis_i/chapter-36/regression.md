@@ -1,22 +1,18 @@
-# MA1-36 — kryteria adaptacji (przed integracją)
-Testy Python sprawdzają skończone świadki i strukturę, nie zastępują dowodów. Kryteria matematyczne dziedziczą kontrole IT-04 i IT-08, rozszerzone o zgodność adaptacji.
+# MA1-35 — trwałe kryteria
+Testy Python sprawdzają świadki, nie zastępują dowodów.
 | ID | Kryterium | Metoda |
 |---|---|---|
-| MA1-36-001 | Mapa pochodzenia, zachowanie etykiet w IT, brak kolizji etykiet MA1 i brak lokalnych odsyłaczy bez celu | Python |
-| MA1-36-002 | Rysunek: wszystkie trzy komórki wewnątrz odpowiednich otwartych otoczeń cechowania | Python + PDF |
-| MA1-36-003 | Cechowania, Cousin, Cauchy, liniowość, lokalność i addytywność | semantyczna |
-| MA1-36-004 | Zmiany na zbiorze zerowym, powtarzane znaczniki, Saksa–Henstocka | semantyczna + Python |
-| MA1-36-005 | Całkowalność pochodnej, teleskopowanie reszt i pochodna pierwotnej prawie wszędzie | semantyczna + Python |
-| MA1-36-006 | Hake i niepełna komórka dyadyczna, osobliwości oscylacyjne | semantyczna + Python |
-| MA1-36-007 | McShane–Lebesgue, kryterium nieujemnej KH, reprezentacja AC bez błędnego koła | semantyczna |
-| MA1-36-008 | Pełna charakterystyka ACG_*, wszystkie lematy i oba kierunki | semantyczna |
-| MA1-36-009 | Podstawienie i części przy jawnych hipotezach | semantyczna |
-| MA1-36-010 | Twierdzenia graniczne i skończone wartości, zbiory wyjątkowe, kontrprzykłady | semantyczna |
-| MA1-36-011 | Odsyłacze do wcześniejszych rozdziałów MA1 mają istniejące etykiety | Python |
-| MA1-36-012 | Istnienie całki Stieltjesa ze wspólnego rozdrobnienia; sumowanie przez części; utożsamienie z całką Lebesgue'a dla AC | semantyczna + Python |
-| MA1-36-013 | Malejący dyfeomorfizm, znak przyrostu i odwrócenie orientacji | semantyczna + Python |
-| MA1-36-014 | Normę Alexiewicza identyfikować z normą supremum pierwotnych; gęstość i brak zupełności | semantyczna |
-| MA1-36-015 | Skończone reprezentanty i wspólny zbiór zerowy w twierdzeniach granicznych | semantyczna |
-| MA1-36-016 | Jednokrotne włączenie rozdziału w książce po MA1-35 i katalogu | Python |
-| MA1-36-017 | McShane–Lebesgue: jawne sumowalne wagi pokrycia, kontrola miary i ważonego błędu | semantyczna + Python |
-| MA1-36-018 | Osobliwości oscylacyjne: dolne oszacowania na półokresach, progi p<q+1 i p<1 | semantyczna + Python |
+| MA1-36-001 | ma1:def:quadrature: węzły, wagi, dokładność | semantyczna |
+| MA1-36-002 | ma1:thm:rectangle-error: stałe 1/2, 1/24 | semantyczna + Python |
+| MA1-36-003 | ma1:def:trapezoid: średnia prostokątów | semantyczna + Python |
+| MA1-36-004 | ma1:thm:trapezoid-error: jądro, stała 1/12 i znak | semantyczna + Python |
+| MA1-36-005 | ma1:thm:simpson: parzystość n, dokładność stopnia 3 | semantyczna + Python |
+| MA1-36-006 | ma1:thm:simpson: obie gałęzie jądra, pochodne, skok trzeciej pochodnej, stała błędu | semantyczna + Python |
+| MA1-36-007 | ma1:thm:simpson: tożsamość trapezowa | semantyczna + Python |
+| MA1-36-008 | ma1:ex:quadrature-exp: dobór n | semantyczna + Python |
+| MA1-36-009 | ma1:thm:gauss-two-point: węzły, wagi, Hermite, Rolle | semantyczna + Python |
+| MA1-36-010 | ma1:thm:gauss-two-point: stała 1/135 i skalowanie | semantyczna + Python |
+| MA1-36-011 | ma1:ch:numerical-quadrature: Richardson wymaga rozwinięcia; zerowa różnica S2 i S4 przy dodatniej całce | semantyczna + Python |
+| MA1-36-012 | ma1:ch:numerical-quadrature: błąd danych i arytmetyki | semantyczna + Python |
+| MA1-36-013 | ma1:ex:quadrature-python: rzeczywiste wykonanie listingu | Python |
+| MA1-36-014 | ma1:thm:trapezoid-error: rysunek | PDF |

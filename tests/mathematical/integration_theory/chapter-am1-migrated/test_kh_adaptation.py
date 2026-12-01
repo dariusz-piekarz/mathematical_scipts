@@ -46,14 +46,14 @@ class Chapter36(unittest.TestCase):
         rels=[p.relative_to(ROOT).as_posix() for p in SOURCES]
         self.assertEqual(len(chapters),36)
         self.assertFalse(set(chapters) & set(rels))
-        self.assertFalse(any(Path(p).name.startswith(tuple(f"{i:02}-" for i in range(36,44))) for p in chapters))
+        self.assertFalse(any(Path(p).name.startswith(tuple(f"{i:02}-" for i in range(37,44))) for p in chapters))
         rtpc=next(b for b in catalog["books"] if b["id"]=="extended_differentiation_integration")
         self.assertEqual(len(rtpc["chapters"]),34)
         self.assertTrue(set(rels) <= set(rtpc["chapters"]))
-        lebesgue="chapters/pl/mathematical_analysis_i/44-calka-lebesguea.tex"
+        lebesgue="chapters/pl/mathematical_analysis_i/35-calka-lebesguea.tex"
         riemann="chapters/pl/mathematical_analysis_i/29-calka-riemanna.tex"
         self.assertEqual(chapters.count(lebesgue),1)
-        quadrature="chapters/pl/mathematical_analysis_i/35-kwadratury-numeryczne.tex"
+        quadrature="chapters/pl/mathematical_analysis_i/36-kwadratury-numeryczne.tex"
         self.assertEqual(chapters[-2:], [lebesgue, quadrature])
         self.assertLess(chapters.index(riemann), chapters.index(lebesgue))
         self.assertEqual(re.findall(r"\\input\{\.\./\.\./([^}]+)\}",book),chapters)
