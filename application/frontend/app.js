@@ -127,7 +127,7 @@ function renderTree(){
         const trigger=node("button",{className:"module-name",title:m.title},crop(m.title,72));
         trigger.style.cssText="border:0;background:none;text-align:left;padding:0;color:inherit;cursor:pointer";
         trigger.addEventListener("click",()=>{openModule(m.id);if(state.granularity!=="module"&&!state.expandedModules.has(m.id))toggleModule(m.id);});
-        line.append(caret,node("span",{className:"module-id"},m.id),trigger);group.append(line);
+        line.append(caret,node("span",{className:"module-id",title:m.id},m.display_id||m.id),trigger);group.append(line);
         if(state.expandedModules.has(m.id)&&state.granularity!=="module"){
           const branch=node("div",{className:"outline-list"});
           const rows=state.outlines.get(m.id)||[];
@@ -323,7 +323,7 @@ function renderReader(){
   closeTip();
   $("readerEmpty").classList.add("hidden");$("readerContent").classList.remove("hidden");
   const entity=Boolean(data.entity);const mod=state.modules.find(m=>m.id===state.currentModule);
-  $("docBreadcrumb").textContent=(mod?.domain||data.domain||"")+" / "+state.currentModule+(entity?" / "+data.entity.kind:"");
+  $("docBreadcrumb").textContent=(mod?.domain||data.domain||"")+" / "+(mod?.display_id||state.currentModule)+(entity?" / "+data.entity.kind:"");
   $("docTitle").textContent=entity?(data.entity.title||data.module_title||data.entity.kind):(data.module.title);
   $("docMeta").textContent=entity?`Wiersze ${data.entity.start_line}–${data.entity.end_line} · ${data.module_title}`:"Pełny moduł · "+data.module.path;
   $("readSize").textContent=(data.full_length||0).toLocaleString("pl-PL")+" znaków";
@@ -1554,7 +1554,11 @@ async function loadAllModules(){
       if(ids.has(item.id))throw new Error("Niespójny indeks rozdziałów: powtórzony identyfikator "+item.id);
       ids.add(item.id);items.push(item);
     }
-    if(items.length===page.total)return items;
+    if(items.length===page.total){
+      const ordered=items.filter(m=>Number.isSafeInteger(m.display_order)).sort((a,b)=>a.display_order-b.display_order);
+      let index=0;
+      return items.map(m=>Number.isSafeInteger(m.display_order)?ordered[index++]:m);
+    }
     if(items.length>page.total||page.items.length===0)
       throw new Error("Niepełny indeks rozdziałów. Odśwież aplikację.");
     offset+=page.items.length;

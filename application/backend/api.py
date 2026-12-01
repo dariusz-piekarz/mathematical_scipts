@@ -11,6 +11,7 @@ from collections import Counter, defaultdict
 from contextlib import asynccontextmanager
 import asyncio
 import hashlib
+import json
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Annotated, Any, Literal
@@ -186,7 +187,17 @@ def modules(domain: str | None = None, q: str = "", limit: Annotated[int,Query(g
         sql_where = " AND ".join(where)
         count = con.execute(f"SELECT count(*) FROM documents WHERE {sql_where}",params).fetchone()[0]
         rows = con.execute(f"SELECT id,title,domain,path,length(content) AS length FROM documents WHERE {sql_where} ORDER BY domain, CASE WHEN id IN ('MOD-24','MOD-25','MOD-26','MOD-27','MOD-28') THEN 0 WHEN id LIKE 'MOD-%' THEN 1 ELSE 0 END, id LIMIT ? OFFSET ?", (*params, limit, offset)).fetchall()
-        return {"total":count,"items":[dict(x) for x in rows]}
+        items = [dict(x) for x in rows]
+        plan_path = ROOT.parent / "catalog" / "mathematical_analysis_ii_structure_plan.json"
+        if plan_path.is_file():
+            plan = json.loads(plan_path.read_text(encoding="utf-8"))
+            order = {chapter["id"]: chapter["display_order"]
+                     for part in plan["parts"] for chapter in part["chapters"]}
+            for item in items:
+                if item["id"] in order:
+                    item["display_order"] = order[item["id"]]
+                    item["display_id"] = f'AM2-{order[item["id"]]:02d}'
+        return {"total":count,"items":items}
 
 
 @app.get("/api/modules/{module_id}/outline")
