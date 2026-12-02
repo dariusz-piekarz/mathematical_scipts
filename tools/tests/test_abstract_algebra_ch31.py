@@ -6,7 +6,7 @@ from pathlib import Path
 from math import factorial
 from sympy import Poly, symbols, expand, prod
 
-SRC = (Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/31-wielomiany-symetryczne-i-wzory-viete.tex')
+SRC = (Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/20-wielomiany-symetryczne-i-wzory-viete.tex')
 X = symbols('X1 X2 X3 X4')
 
 
