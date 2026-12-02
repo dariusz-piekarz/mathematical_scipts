@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 import unittest
 
-SOURCE=Path(__file__).resolve().parents[2]/"chapters/pl/abstract_algebra/43-ciala-rozniczkowe-derywacje-i-rozszerzenia.tex"
+SOURCE=Path(__file__).resolve().parents[2]/"chapters/pl/differential_algebra/01-ciala-rozniczkowe-derywacje-i-rozszerzenia.tex"
 
 def val(coeff,x):
     return sum(F(a)*x**i for i,a in enumerate(coeff))
