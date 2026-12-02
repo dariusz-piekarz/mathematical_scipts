@@ -11,7 +11,7 @@ from pathlib import Path
 
 import sympy as sp
 
-SOURCE = (Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/20-rozszerzenia-cial-i-ciala-rozkladu-wielomianow.tex')
+SOURCE = (Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory/01-rozszerzenia-cial-i-ciala-rozkladu-wielomianow.tex')
 TEXT = SOURCE.read_text(encoding='utf-8')
 X = sp.symbols('X')
 
@@ -257,7 +257,7 @@ from pathlib import Path
 
 import sympy as sp
 
-SRC=(Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/20-rozszerzenia-cial-i-ciala-rozkladu-wielomianow.tex')
+SRC=(Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory/01-rozszerzenia-cial-i-ciala-rozkladu-wielomianow.tex')
 TEXT=SRC.read_text(encoding='utf-8')
 x=sp.Symbol('x')
 
