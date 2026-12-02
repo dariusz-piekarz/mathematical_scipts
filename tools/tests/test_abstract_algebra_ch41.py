@@ -13,7 +13,7 @@ from fractions import Fraction
 from pathlib import Path
 
 _LOCAL = Path(__file__).resolve().with_name('AA-41-audyt-I-zrodlo.tex')
-_REPO = Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/41-reprezentacje-grup-i-twierdzenie-maschkego.tex'
+_REPO = Path(__file__).resolve().parents[2] / 'chapters/pl/representation_theory/01-reprezentacje-grup-i-twierdzenie-maschkego.tex'
 SOURCE = Path(os.environ['AA41_SOURCE']) if os.getenv('AA41_SOURCE') else (_REPO if _REPO.exists() else _LOCAL)
 
 
