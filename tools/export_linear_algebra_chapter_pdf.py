@@ -58,7 +58,7 @@ def chapter_openings(reader: PdfReader) -> dict[int, int]:
     return found
 
 
-def export(pdf: Path, output: Path, chapter: int | None = None) -> tuple[int, int]:
+def export(pdf: Path, output: Path, chapter: int | None = None, *, title: str = "Algebra liniowa") -> tuple[int, int]:
     reader = PdfReader(str(pdf))
     starts = chapter_openings(reader)
     if not starts:
@@ -78,7 +78,7 @@ def export(pdf: Path, output: Path, chapter: int | None = None) -> tuple[int, in
     for page_number in range(start, stop):
         writer.add_page(reader.pages[page_number])
     writer.add_metadata({
-        "/Title": f"Algebra liniowa — rozdział {chapter}",
+        "/Title": f"{title} — rozdział {chapter}",
         "/Subject": "Samodzielny PDF rozdziału; numery stron zachowane z książki",
     })
     writer.add_outline_item(f"Rozdział {chapter}", 0)
@@ -99,13 +99,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--title", default=None, help="Override the book title in PDF metadata")
     selection = parser.add_mutually_exclusive_group(required=True)
     selection.add_argument("--chapter", type=int)
     selection.add_argument("--latest", action="store_true")
     args = parser.parse_args()
     if not args.input.is_file():
         parser.error(f"PDF missing: {args.input}")
-    chapter, pages = export(args.input, args.output, None if args.latest else args.chapter)
+    title = args.title or ("Teoria sterowania" if args.input.stem == "control_theory" else "Algebra liniowa")
+    chapter, pages = export(args.input, args.output, None if args.latest else args.chapter, title=title)
     print(f"Exported chapter {chapter}: {pages} pages -> {args.output}")
     return 0
 
