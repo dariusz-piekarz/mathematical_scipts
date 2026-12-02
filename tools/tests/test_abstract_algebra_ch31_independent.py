@@ -10,7 +10,7 @@ import re
 import unittest
 from sympy import Poly, expand, prod, symbols, sympify
 
-SRC = Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/31-wielomiany-symetryczne-i-wzory-viete.tex'
+SRC = Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/20-wielomiany-symetryczne-i-wzory-viete.tex'
 X = symbols('x1 x2 x3 x4')
 
 
