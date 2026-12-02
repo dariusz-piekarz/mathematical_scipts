@@ -7,7 +7,7 @@ from math import gcd
 from itertools import permutations, product
 import sympy as sp
 
-SOURCE = (Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/32-wyroznik-i-grupa-galois.tex').read_text('utf-8')
+SOURCE = (Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory/12-wyroznik-i-grupa-galois.tex').read_text('utf-8')
 x, p, q, u, v, t, a, b, c = sp.symbols('x p q u v t a b c')
 
 
