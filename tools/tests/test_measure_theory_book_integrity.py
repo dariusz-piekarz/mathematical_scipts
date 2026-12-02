@@ -32,27 +32,27 @@ def without_comments(source):
     return "\n".join(lines)
 
 
-def imported_sources():
-    master = without_comments(MASTER.read_text(encoding="utf-8"))
+def imported_sources(master_path=MASTER, prefix=PREFIX):
+    master = without_comments(master_path.read_text(encoding="utf-8"))
     imported = re.findall(r"\\input\{([^{}]+)\}", master)
-    paths = [MASTER.parent / value for value in imported if value.startswith(PREFIX)]
+    paths = [master_path.parent / value for value in imported if value.startswith(prefix)]
     return [path.resolve() for path in paths]
 
 
 def corpus():
     return {
         path: without_comments(path.read_text(encoding="utf-8"))
-        for path in imported_sources()
+        for path in imported_sources() + imported_sources(ROOT / "books/pl/geometric_measure_theory.tex", "../../chapters/pl/geometric_measure_theory/")
     }
 
 
 class TestMeasureTheoryBookIntegrity(unittest.TestCase):
-    def test_book_imports_exactly_30_ordered_chapters_and_two_supplements(self):
+    def test_book_imports_exactly_23_ordered_chapters_and_two_supplements(self):
         paths = imported_sources()
-        self.assertEqual(len(paths), 32)
+        self.assertEqual(len(paths), 25)
         chapters = [path for path in paths if re.match(r"\d{2}-", path.name)]
-        self.assertEqual(len(chapters), 30)
-        self.assertEqual([path.name[:2] for path in chapters], [f"{n:02}" for n in range(1, 31)])
+        self.assertEqual(len(chapters), 23)
+        self.assertEqual([path.name[:2] for path in chapters], [f"{n:02}" for n in range(1, 24)])
         self.assertEqual(len(set(paths)), len(paths))
         for path in paths:
             self.assertTrue(path.is_file(), f"Missing imported TeX source: {path}")
@@ -62,6 +62,13 @@ class TestMeasureTheoryBookIntegrity(unittest.TestCase):
                 len(re.findall(r"\\chapter(?:\[[^\]]*\])?\{", text)), 1,
                 f"Expected exactly one chapter declaration: {path.name}",
             )
+
+    def test_gmt_imports_seven_ordered_chapters_and_index(self):
+        paths = imported_sources(ROOT / "books/pl/geometric_measure_theory.tex", "../../chapters/pl/geometric_measure_theory/")
+        self.assertEqual(len(paths), 8)
+        self.assertEqual([p.name[:2] for p in paths if re.match(r"\d{2}-", p.name)], [f"{n:02}" for n in range(1, 8)])
+        for path in paths:
+            self.assertTrue(path.is_file(), str(path))
 
     def test_all_labels_unique_and_all_direct_references_resolve(self):
         sources = corpus()
