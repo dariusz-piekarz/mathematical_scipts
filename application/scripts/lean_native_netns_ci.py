@@ -644,6 +644,7 @@ with subprocess.Popen(
         print("ATLAS_NATIVE_OLLAMA_FS_WRITE_FLAGS_OBSERVED: selected host mounts read-only, private workspace writable")
         print("ATLAS_NATIVE_OLLAMA_IPC_SNAPSHOT_OBSERVED: separate service IPC namespace sampled before and after HTTP; offline unverified")
         print("ATLAS_NATIVE_OLLAMA_SOCKET_FILTER_PROBED: UNIX and VSOCK creation denied before exec; IPv4 permitted; offline unverified")
+        print("ATLAS_NATIVE_OLLAMA_SOCKET_FILTER_THREAD_PROBED: socket and socketpair denied in installer and joined new thread before exec; offline unverified")
         print("ATLAS_NATIVE_OLLAMA_SECCOMP_THREADS_OBSERVED: visible threads in filter mode before and after HTTP; filter identity unverified")
 
 

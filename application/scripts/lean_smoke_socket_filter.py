@@ -7,6 +7,7 @@ import ctypes
 import errno
 import socket
 import sys
+import threading
 
 
 class ArgCompare(ctypes.Structure):
@@ -54,6 +55,11 @@ def install_and_probe():
     finally:
         lib.seccomp_release(ctx)
 
+    probe_inherited_filter()
+
+
+def probe_socket_filter():
+    """Exercise creation only; never connect, bind, or send any payload."""
     def rejected(create):
         try:
             result = create()
@@ -65,8 +71,33 @@ def install_and_probe():
                 item.close()
             raise RuntimeError("forbidden socket creation succeeded")
 
-    rejected(lambda: socket.socket(socket.AF_UNIX, socket.SOCK_STREAM))
-    rejected(lambda: socket.socketpair(socket.AF_UNIX))
-    rejected(lambda: socket.socket(socket.AF_VSOCK, socket.SOCK_STREAM))
+    for family in (socket.AF_UNIX, socket.AF_VSOCK):
+        for kind in (socket.SOCK_STREAM, socket.SOCK_DGRAM):
+            rejected(lambda: socket.socket(family, kind))
+            rejected(lambda: socket.socketpair(family, kind))
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM):
         pass
+
+
+def probe_inherited_filter():
+    """Require denial in the installer and one new, joined thread before exec.
+
+    This samples inheritance by a newly created thread, not all future runtime
+    operations. The caller must still be a dedicated single-threaded child.
+    """
+    probe_socket_filter()
+    failures = []
+
+    def worker():
+        try:
+            probe_socket_filter()
+        except BaseException as exc:
+            failures.append(exc)
+
+    thread = threading.Thread(target=worker, daemon=True)
+    thread.start()
+    thread.join(timeout=5)
+    if thread.is_alive():
+        raise RuntimeError("socket filter thread probe timed out")
+    if failures:
+        raise RuntimeError("socket filter thread inheritance probe failed") from failures[0]

@@ -9,6 +9,7 @@ on:
       - ".github/workflows/ollama-pinned-version-smoke.yml"
       - "application/scripts/lean_native_netns_ci.py"
       - "application/scripts/lean_smoke_socket_filter.py"
+      - "application/tests/test_lean_smoke_socket_filter.py"
       - "application/scripts/lean_native_cgroup_ci.sh"
 
 permissions:
@@ -31,6 +32,9 @@ jobs:
           python-version: "3.13"
       - name: Require Linux seccomp library for smoke-only socket filter
         run: ldconfig -p | grep -F libseccomp.so.2
+      - name: Check socket probe failure handling before native smoke
+        working-directory: application
+        run: python -m unittest tests.test_lean_smoke_socket_filter -v
       - name: Fetch and verify a fixed official distribution, never a model
         shell: bash
         run: |
