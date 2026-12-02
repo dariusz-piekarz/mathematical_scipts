@@ -30,7 +30,7 @@ class GraphCoverageTest(unittest.TestCase):
                 "chapters/pl/" + p for p in sources
             ] + ["chapters/pl/abstract_algebra/02-missing.tex"]}]}), encoding="utf-8")
             db = base / "test.db"
-            build_database(root, db, recursive=True)
+            build_database(root, db, recursive=True, alias_file=ALIASES)
             with closing(sqlite3.connect(db)) as con, con:
                 report = graph_coverage(con, catalog)
             self.assertEqual(report["summary"]["indexed_chapters"], 4)
@@ -66,7 +66,7 @@ class GraphCoverageTest(unittest.TestCase):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_text(body, encoding="utf-8")
             db = Path(tmp) / "index.db"
-            build_database(root, db, recursive=True)
+            build_database(root, db, recursive=True, alias_file=ALIASES)
             with closing(sqlite3.connect(db)) as con, con:
                 audit = reading_reference_issues(con)
                 self.assertEqual(audit["checked"], 3)
@@ -150,7 +150,7 @@ class GraphCoverageTest(unittest.TestCase):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_text(body, encoding="utf-8")
             db = Path(tmp) / "index.db"
-            build_database(root, db, recursive=True)
+            build_database(root, db, recursive=True, alias_file=ALIASES)
             with closing(sqlite3.connect(db)) as con, con:
                 self.assertEqual(reading_reference_issues(con),
                                  {"checked": 1, "invalid": 0, "issues": []})
@@ -189,17 +189,18 @@ class GraphCoverageTest(unittest.TestCase):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes((canonical / relative).read_bytes())
             db = Path(tmp) / "index.db"
-            build_database(root, db, recursive=True)
+            build_database(root, db, recursive=True, alias_file=ALIASES)
             with closing(sqlite3.connect(db)) as con, con:
                 edges = {(e["source"], e["target"]): e
                          for e in graph_coverage(con)["edges"]}
-                for source, target, label in expected:
+                for original_source, original_target, label in expected:
+                    source, target = canonical_owner(original_source), canonical_owner(original_target)
                     with self.subTest(source=source, target=target, label=label):
                         rows = con.execute(
                             "SELECT status,target_document,target_entity "
                             "FROM references_tex WHERE source_document=? "
                             "AND command='atlasref' AND target_label=?",
-                            (source, target + "::" + label),
+                            (source, original_target + "::" + label),
                         ).fetchall()
                         # Repeated references in separate proofs are valid.
                         # Require every source occurrence, not merely one row.
@@ -213,7 +214,7 @@ class GraphCoverageTest(unittest.TestCase):
                         self.assertGreater(count, 0)
                         self.assertEqual(len(rows), count)
                         for status, owner, entity in rows:
-                            self.assertEqual(status, "external_resolved")
+                            self.assertEqual(status, reference_status(original_target + "::" + label, target))
                             self.assertEqual(owner, target)
                             self.assertIsNotNone(entity)
                             self.assertEqual(con.execute(
@@ -362,7 +363,7 @@ class GraphCoverageTest(unittest.TestCase):
             ("AA-18", "ALG-04", "tw:lokalizacja-plaska"),
             ("LA-29", "ALG-02", "def:projective-space"),
         )
-        needed = {item for source, target, _ in expected for item in (source, target)}
+        needed = {canonical_owner(item) for source, target, _ in expected for item in (source, target)}
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "pl"
@@ -380,20 +381,21 @@ class GraphCoverageTest(unittest.TestCase):
                     dest.write_bytes(source_path.read_bytes())
             self.assertEqual(found, needed)
             db = Path(tmp) / "index.db"
-            build_database(root, db, recursive=True)
+            build_database(root, db, recursive=True, alias_file=ALIASES)
             with closing(sqlite3.connect(db)) as con, con:
                 edges = {(e["source"], e["target"]): e for e in graph_coverage(con)["edges"]}
-                for source, target, label in expected:
+                for original_source, original_target, label in expected:
+                    source, target = canonical_owner(original_source), canonical_owner(original_target)
                     with self.subTest(source=source, target=target, label=label):
                         rows = con.execute(
                             "SELECT status,target_document,target_entity "
                             "FROM references_tex WHERE source_document=? "
                             "AND command='atlasref' AND target_label=?",
-                            (source, target + "::" + label),
+                            (source, original_target + "::" + label),
                         ).fetchall()
                         self.assertEqual(len(rows), 1)
                         status, owner, entity = rows[0]
-                        self.assertEqual(status, "external_resolved")
+                        self.assertEqual(status, reference_status(original_target + "::" + label, target))
                         self.assertEqual(owner, target)
                         self.assertIsNotNone(entity)
                         self.assertEqual(con.execute(
@@ -420,7 +422,7 @@ class GraphCoverageTest(unittest.TestCase):
             ("TOP-03", "KAT-04", "cat:ex:connecting-natural"),
             ("TOP-10", "KAT-08", "cat:ex:inverse-not-exact"),
         )
-        needed = {doc for source, target, _ in expected for doc in (source, target)}
+        needed = {canonical_owner(doc) for source, target, _ in expected for doc in (source, target)}
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
         for book in catalog["books"]:
@@ -439,20 +441,21 @@ class GraphCoverageTest(unittest.TestCase):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(source_path.read_bytes())
             db = Path(tmp) / "index.db"
-            build_database(root, db, recursive=True)
+            build_database(root, db, recursive=True, alias_file=ALIASES)
             with closing(sqlite3.connect(db)) as con, con:
                 edges = {(e["source"], e["target"]): e for e in graph_coverage(con)["edges"]}
-                for source, target, label in expected:
+                for original_source, original_target, label in expected:
+                    source, target = canonical_owner(original_source), canonical_owner(original_target)
                     with self.subTest(source=source, target=target, label=label):
                         rows = con.execute(
                             "SELECT status,target_document,target_entity "
                             "FROM references_tex WHERE source_document=? "
                             "AND command='atlasref' AND target_label=?",
-                            (source, target + "::" + label),
+                            (source, original_target + "::" + label),
                         ).fetchall()
                         self.assertEqual(len(rows), 1)
                         status, owner, entity = rows[0]
-                        self.assertEqual(status, "external_resolved")
+                        self.assertEqual(status, reference_status(original_target + "::" + label, target))
                         self.assertEqual(owner, target)
                         self.assertIsNotNone(entity)
                         self.assertEqual(con.execute(

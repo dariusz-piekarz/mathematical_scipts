@@ -334,12 +334,34 @@ def resolve_label(con, label, source_document=None):
     qualified = qualified_occurrence(label)
     if qualified is not None:
         target_document, canonical_label = qualified
+        resolution_status = "external_resolved"
+        # A current occurrence wins, including an ambiguous occurrence. Only
+        # an absent occurrence may use one explicit, global migration alias.
+        present = con.execute(
+            "SELECT count(*) FROM label_occurrences WHERE document_id=? AND name=?",
+            (target_document, canonical_label)).fetchone()[0]
+        if not present and con.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='historical_aliases'").fetchone():
+            aliases = con.execute(
+                "SELECT DISTINCT new_label FROM historical_aliases "
+                "WHERE old_label=? AND scope_document='' AND reason='qualified_migration_alias'",
+                (label,)).fetchall()
+            if len(aliases) == 1:
+                successor = qualified_occurrence(aliases[0][0])
+                if successor is not None:
+                    target_document, canonical_label = successor
+                    resolution_status = "alias_resolved"
+        if con.execute(
+                "SELECT count(*) FROM label_occurrences WHERE document_id=? AND name=?",
+                (target_document, canonical_label)).fetchone()[0] != 1:
+            raise HTTPException(status_code=404, detail="Brak jednoznacznego wystąpienia etykiety.")
         result = show_label(con, canonical_label, max_chars=1700, document_id=target_document)
         if result is None:
             raise HTTPException(status_code=404, detail="Etykieta nie istnieje we wskazanym rozdziale.")
         result.update(name=label, canonical_label=canonical_label,
-                      source_document=source_document, occurrence_id=label,
-                      resolution_status="external_resolved")
+                      source_document=source_document,
+                      occurrence_id=f"{target_document}::{canonical_label}",
+                      resolution_status=resolution_status)
         result["incoming_references"] = con.execute(
             "SELECT count(*) FROM references_tex WHERE target_document=? AND target_label=?",
             (target_document, label)).fetchone()[0]

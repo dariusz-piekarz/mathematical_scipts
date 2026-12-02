@@ -1,11 +1,27 @@
 """Prevent source-book preambles from drifting away from portable templates."""
 from pathlib import Path
+import json
 import unittest
+from backend.generator import MODULE_ID, PROJECT_TEMPLATE_KEYS
+from backend.latex_parser import PREFIX_DOMAINS, module_id
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 class PortablePreambleSyncTests(unittest.TestCase):
+    def test_every_catalog_chapter_has_a_supported_id_domain_and_export_template(self):
+        catalog = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))
+        for book in catalog["books"]:
+            for path in book["chapters"]:
+                with self.subTest(path=path):
+                    identifier = module_id(Path(path))
+                    self.assertRegex(identifier, MODULE_ID)
+                    prefix = identifier.split("-", 1)[0]
+                    self.assertIn(prefix, PREFIX_DOMAINS)
+                    self.assertIn(prefix, PROJECT_TEMPLATE_KEYS)
+                    self.assertTrue((ROOT / "application/config/preambles" /
+                                     (PROJECT_TEMPLATE_KEYS[prefix] + ".tex")).is_file())
+
     def test_selected_canonical_preambles_remain_in_sync(self):
         # Probability templates intentionally have project-specific xr imports.
         # These volumes are exact mirrors; all definitions, styles and packages
@@ -24,6 +40,8 @@ class PortablePreambleSyncTests(unittest.TestCase):
             "MOD": "model_theory",
             "GMT": "geometric_measure_theory",
             "ME": "measure_theory",
+            "TG": "galois_theory", "DA": "differential_algebra",
+            "LIE": "lie_algebras", "TR": "representation_theory", "TS": "control_theory",
             "OP": "operator_theory",
         }
         for key, book in pairs.items():

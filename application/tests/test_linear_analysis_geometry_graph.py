@@ -2,8 +2,10 @@
 import json
 from pathlib import Path
 import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
+from tests.canonical_migration_fixture import ALIASES, canonical_owner, reference_status
 
 from backend.graph_coverage import graph_coverage
 from backend.latex_parser import build_database, module_id
@@ -28,8 +30,8 @@ class LinearAnalysisGeometryGraphTest(unittest.TestCase):
             ("OP-13", "LA-14", "thm:lin14-normal-spectral"),
             ("OP-03", "LA-15", "thm:lin15-polar"),
         )
-        needed = {doc for source, target, _ in expected for doc in (source, target)}
-        needed.update("LA-%02d" % n for n in range(1, 33))
+        needed = {canonical_owner(doc) for source, target, _ in expected for doc in (source, target)}
+        needed.update(canonical_owner("LA-%02d" % n) for n in range(1, 33))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
         for book in catalog["books"]:
@@ -49,9 +51,10 @@ class LinearAnalysisGeometryGraphTest(unittest.TestCase):
                 dest.write_bytes(source_path.read_bytes())
             db = Path(tmp) / "index.db"
             build_database(root, db, repository / "application/config/ALIASY_PO_SCALENIACH.json", recursive=True)
-            with sqlite3.connect(db) as con:
+            with closing(sqlite3.connect(db)) as con:
                 edges = {(e["source"], e["target"]): e for e in graph_coverage(con)["edges"]}
-                for source, target, label in expected:
+                for original_source, original_target, label in expected:
+                    source, target = canonical_owner(original_source), canonical_owner(original_target)
                     with self.subTest(source=source, target=target, label=label):
                         # Legacy qualified spelling is checked against the exact
                         # migrated entity; the inventory test rejects stale consumers.

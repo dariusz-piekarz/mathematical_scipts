@@ -9,6 +9,9 @@ URL = os.environ.get('MATLIB_TEST_URL','http://127.0.0.1:8765')
 with sqlite3.connect(ROOT/'data/biblioteka.db') as db:
     conflict = db.execute('SELECT name FROM label_conflicts ORDER BY name LIMIT 1').fetchone()[0]
     target_module, target_entity = db.execute('SELECT document_id,entity_id FROM label_conflicts WHERE name=? ORDER BY document_id LIMIT 1',(conflict,)).fetchone()
+    migrated_entity = db.execute(
+        "SELECT entity_id FROM label_occurrences WHERE document_id='AA-21' AND name='aa:tw:transcendence-degree'"
+    ).fetchone()[0]
 
 with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True)
@@ -32,6 +35,15 @@ with sync_playwright() as pw:
     page.screenshot(path=str(Path(os.environ['TEMP'])/'atlas-reference-preview.png'))
     page.locator('#tipOpen').click()
     page.wait_for_function("state.currentModule==='ALG-05' && !!state.currentEntity")
+    # Historical qualified links must describe and open the exact successor.
+    page.evaluate(r"() => renderSimplified('Zobacz \\atlasref{AA-37::aa:tw:transcendence-degree}{stopień przestępności}.','ALG-08')")
+    migrated = page.locator('#simplified [data-reference="AA-37::aa:tw:transcendence-degree"]')
+    migrated.hover()
+    page.locator('#tipOpen').wait_for()
+    assert 'Brak celu' not in page.locator('#tipBody').inner_text()
+    migrated.click()
+    page.wait_for_function("entity => state.currentModule==='AA-21' && state.currentEntity===entity", arg=migrated_entity)
+    page.evaluate("() => closeTip()")
     # Explicit captions use the source's macros, while tooltip content uses
     # the destination chapter's macros, even when detached from its header.
     page.evaluate(r"""() => {

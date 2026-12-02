@@ -1,4 +1,4 @@
-"""Explicit expected chapter owners after the recorded ME/GMT cutover.
+"""Explicit expected chapter owners after the recorded ME/GMT, AA and LA cutovers.
 
 Keep literal historical reference strings separate from current endpoints.
 The production resolver must still prove each alias against actual labels.
@@ -14,8 +14,78 @@ ME_TO_GMT = {
 }
 
 
+# Current owners after the recorded AA and LA splits, checked against labels
+# on c1af8e2e9 and the active catalog; one lookup, never an alias chain.
+ALGEBRA_CUTOVER = {
+    "AA-20": "TG-01",
+    "AA-21": "TG-02",
+    "AA-22": "TG-03",
+    "AA-23": "TG-04",
+    "AA-24": "TG-05",
+    "AA-25": "TG-06",
+    "AA-26": "TG-07",
+    "AA-27": "TG-08",
+    "AA-28": "TG-09",
+    "AA-29": "TG-10",
+    "AA-30": "TG-11",
+    "AA-31": "AA-20",
+    "AA-32": "TG-12",
+    "AA-33": "TG-13",
+    "AA-34": "TG-14",
+    "AA-35": "TG-15",
+    "AA-36": "TG-16",
+    "AA-37": "AA-21",
+    "AA-38": "AA-22",
+    "AA-39": "AA-23",
+    "AA-40": "AA-24",
+    "AA-41": "TR-01",
+    "AA-42": "TR-02",
+    "AA-43": "DA-01",
+    "AA-44": "DA-02",
+    "AA-45": "DA-03",
+    "AA-46": "DA-04",
+    "AA-47": "DA-05",
+    "AA-48": "DA-06",
+    "AA-49": "DA-07",
+    "AA-50": "DA-08",
+    "AA-51": "AA-25",
+    "AA-52": "AA-26",
+    "AA-53": "TR-03",
+    "AA-54": "TR-04",
+    "AA-55": "TR-05",
+    "AA-56": "LIE-01",
+    "AA-57": "LIE-02",
+    "AA-58": "LIE-03",
+    "AA-59": "LIE-04",
+    "AA-60": "LIE-05",
+    "AA-61": "LIE-06",
+    "AA-62": "LIE-07",
+    "AA-63": "LIE-08",
+    "AA-64": "LIE-09",
+    "AA-65": "LIE-10",
+    "AA-66": "LIE-11",
+    "AA-67": "LIE-12",
+    "AA-68": "LIE-13",
+    "AA-69": "LIE-14",
+    "AA-70": "LIE-15",
+    "AA-71": "LIE-16",
+    "AA-72": "LIE-17",
+    "LA-22": "TS-01",
+    "LA-23": "TS-02",
+    "LA-24": "TS-06",
+    "LA-25": "TS-03",
+    "LA-26": "TS-07",
+    "LA-27": "TS-04",
+    "LA-28": "TS-05",
+    "LA-29": "LA-22",
+    "LA-30": "LA-23",
+    "LA-31": "LA-24",
+    "LA-32": "LA-25"
+}
+
+
 def canonical_owner(document):
-    return ME_TO_GMT.get(document, document)
+    return ME_TO_GMT.get(document, ALGEBRA_CUTOVER.get(document, document))
 
 
 def reference_status(literal, owner):

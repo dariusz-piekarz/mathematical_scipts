@@ -67,7 +67,7 @@ class DifferentialGeometryReferenceCoverageTest(unittest.TestCase):
         self.assertTrue({"AA", "RTPC", "KAT", "LA", "GMT", "TOP"} <= domains)
 
         reciprocal = (
-            ("AA-57", "DG-02", "fakt:nawias-wlasnosci"),
+            ("LIE-02", "DG-02", "fakt:nawias-wlasnosci"),
             ("RTPC-17", "DG-12", "def:pochodna-wzdluz-krzywej"),
             ("RTPC-18", "DG-13", "thm:wspolrzedne-normalne"),
             ("GMT-04", "DG-14", "thm:bishop-gromov"),

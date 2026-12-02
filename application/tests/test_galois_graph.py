@@ -1,4 +1,4 @@
-"""Canonical Galois coverage after retirement of the standalone book."""
+"""Canonical targets after splitting algebra into the active TG and DA books."""
 import json
 import re
 from pathlib import Path
@@ -8,15 +8,16 @@ import tempfile
 import unittest
 
 from backend.latex_parser import build_database, module_id
+from tests.canonical_migration_fixture import canonical_owner
 
 
 class GaloisGraphTest(unittest.TestCase):
     def test_migrated_equation_labels_do_not_conflict_in_amsmath(self):
         repository = Path(__file__).resolve().parents[2]
-        folder = repository / "chapters/pl/abstract_algebra"
+        folder = repository / "chapters/pl/differential_algebra"
         aliases = {
-            "44": (("aa:eq:liouville-form", "eq:liouville"),),
-            "45": (("aa:eq:hyperexp-ode", "eq:hyperexp"),
+            "02": (("aa:eq:liouville-form", "eq:liouville"),),
+            "03": (("aa:eq:hyperexp-ode", "eq:hyperexp"),
                    ("aa:eq:elliptic-liouville-form", "eq:elliptic-liouville")),
         }
         for chapter, pairs in aliases.items():
@@ -36,13 +37,13 @@ class GaloisGraphTest(unittest.TestCase):
                 self.assertIn(r"\protected@edef\@currentlabel{\p@equation\theequation}",
                               tail.split(r"\endgroup", 1)[0])
 
-    def test_retired_galois_book_and_canonical_targets(self):
+    def test_active_galois_and_differential_algebra_targets(self):
         repository = Path(__file__).resolve().parents[2]
         canonical = repository / "chapters" / "pl"
         catalog = json.loads((repository / "catalog/books.json").read_text(encoding="utf-8"))
-        self.assertNotIn("galois_theory", {b["id"] for b in catalog["books"]})
-        self.assertFalse((canonical / "galois_theory").exists())
-        self.assertFalse((repository / "books/pl/galois_theory.tex").exists())
+        self.assertIn("galois_theory", {b["id"] for b in catalog["books"]})
+        self.assertTrue((canonical / "galois_theory").is_dir())
+        self.assertTrue((repository / "books/pl/galois_theory.tex").is_file())
         expected = (
             ("GA-00", "AA-20", "aa:ch:field-extensions"),
             ("GA-01", "AA-20", "aa:ch:field-extensions"),
@@ -66,11 +67,11 @@ class GaloisGraphTest(unittest.TestCase):
             ("AA-46", "eq:airy-riccati"),
             ("AA-35", "aa:lem:hensel-simple"),
         }
+        targets = {(canonical_owner(target), label) for target, label in targets}
         needed = {target for target, _ in targets}
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "pl"
-            book = next(b for b in catalog["books"] if b["id"] == "abstract_algebra")
-            for relative in book["chapters"]:
+            for relative in [p for book in catalog["books"] for p in book["chapters"]]:
                 path = repository / relative
                 if module_id(path) in needed:
                     dest = root / path.relative_to(canonical)

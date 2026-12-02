@@ -123,11 +123,11 @@ class GeneratorTests(unittest.TestCase):
         )
         expected = dict.fromkeys(bt, 'AA-07')
         expected.update({
-            "eq:trace-norm": "AA-43",
-            "eq:liouville": "AA-44",
-            "eq:hyperexp": "AA-45",
-            "eq:elliptic-liouville": "AA-45",
-            "eq:airy-riccati": "AA-46",
+            "eq:trace-norm": "DA-01",
+            "eq:liouville": "DA-02",
+            "eq:hyperexp": "DA-03",
+            "eq:elliptic-liouville": "DA-03",
+            "eq:airy-riccati": "DA-04",
         })
         self.assertEqual(len(expected), 55)
         self.assertFalse(self.con.execute(
@@ -183,13 +183,13 @@ class GeneratorTests(unittest.TestCase):
                 self.assertEqual(response.json()['document_id'], 'AA-07')
         self.assertEqual(self.client.post('/api/generate/manifest', json={'modules':['BT-00']}).status_code,422)
 
-    def test_retired_galois_labels_resolve_in_abstract_algebra(self):
+    def test_historical_galois_labels_resolve_in_differential_algebra(self):
         targets = {
-            'eq:trace-norm':'AA-43',
-            'eq:liouville':'AA-44',
-            'eq:hyperexp':'AA-45',
-            'eq:elliptic-liouville':'AA-45',
-            'eq:airy-riccati':'AA-46',
+            'eq:trace-norm':'DA-01',
+            'eq:liouville':'DA-02',
+            'eq:hyperexp':'DA-03',
+            'eq:elliptic-liouville':'DA-03',
+            'eq:airy-riccati':'DA-04',
         }
         for label, module in targets.items():
             with self.subTest(label=label):

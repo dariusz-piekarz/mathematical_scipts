@@ -12,7 +12,8 @@ from backend.api import bipartite_graph, label_detail
 from fastapi import HTTPException
 from backend.generator import closure
 from backend.label_registry import Owner, resolve
-from backend.latex_parser import build_database, parse_document
+from backend.latex_parser import build_database, parse_document, module_id
+from tests.canonical_migration_fixture import ALIASES, canonical_owner, reference_status, assert_reference_targets
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -40,7 +41,7 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(path, dest)
             db = Path(temp) / "index.db"
-            build_database(root, db, recursive=True)
+            build_database(root, db, recursive=True, alias_file=ALIASES)
             with closing(sqlite3.connect(db)) as con, con:
                 con.row_factory = sqlite3.Row
                 actual = set()
@@ -98,24 +99,24 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
                        "aa:def:krull-dimension": "AA-39",
                        "aa:tw:transcendence-degree": "AA-37"},
         }
-        target_ids = {m[3:] for labels in expected_labels.values() for m in labels.values()}
-        alg_ids = {m[4:] for m in expected_labels}
+        target_ids = {canonical_owner(m) for labels in expected_labels.values() for m in labels.values()}
+        alg_ids = set(expected_labels)
         books = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))["books"]
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "pl"
             for book in books:
-                if book["id"] not in {"algebraic_geometry", "abstract_algebra"}:
+                if book["id"] not in {"algebraic_geometry", "abstract_algebra", "galois_theory"}:
                     continue
                 wanted = alg_ids if book["id"] == "algebraic_geometry" else target_ids
                 for path in book["chapters"]:
                     p = Path(path)
-                    if p.name.split("-", 1)[0] not in wanted:
+                    if module_id(p) not in wanted:
                         continue
                     dest = root / p.parent.name / p.name
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(ROOT / p, dest)
             db = Path(temp) / "index.db"
-            build_database(root, db, recursive=True)
+            build_database(root, db, recursive=True, alias_file=ALIASES)
             with closing(sqlite3.connect(db)) as con, con:
                 con.row_factory = sqlite3.Row
                 rows = con.execute(
@@ -125,7 +126,7 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
                     " LEFT JOIN entities t ON r.target_entity=t.id"
                     " WHERE r.command='atlasref' AND r.source_document LIKE 'ALG-%'"
                 ).fetchall()
-                expected = {(s, dst + "::" + lab, dst) for s, labels in expected_labels.items()
+                expected = {(s, dst + "::" + lab, canonical_owner(dst)) for s, labels in expected_labels.items()
                             for lab, dst in labels.items()}
                 found = {(r["source_document"], r["target_label"], r["target_document"])
                          for r in rows}
@@ -136,6 +137,14 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
                         self.assertEqual(row["source_kind"], "section")
                         self.assertIsNotNone(row["target_kind"])
                 pairs = {(s, dst) for s, _, dst in expected}
+                assert_reference_targets(self, con, expected)
+                for level in ("module", "section", "entity"):
+                    for left, right in (("geometria algebraiczna", "teoria Galois"),
+                                        ("teoria Galois", "geometria algebraiczna")):
+                        graph = bipartite_graph(con, left, right, level, 1, 250)
+                        nodes = {n["id"]: n["module"] for n in graph["nodes"]}
+                        edge = ("ALG-01", "TG-02") if left == "geometria algebraiczna" else ("TG-02", "ALG-01")
+                        self.assertIn(edge, {(nodes[e["source"]], nodes[e["target"]]) for e in graph["edges"]})
                 for left, right in [("geometria algebraiczna", "algebra abstrakcyjna"),
                                     ("algebra abstrakcyjna", "geometria algebraiczna")]:
                     for granularity in ("module", "section", "entity"):
@@ -144,7 +153,7 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
                         actual = {(nodes[e["source"]], nodes[e["target"]]) for e in graph["edges"]}
                         if left == "algebra abstrakcyjna":
                             actual = {(b, a) for a, b in actual}
-                        self.assertTrue(pairs <= actual)
+                        self.assertTrue({(s,t) for s,t in pairs if not t.startswith("TG-")} <= actual)
 
 
     def test_qualified_reference_never_guesses_duplicate_owner(self):
@@ -186,7 +195,7 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
                        "TOP-25::def:nearby-vanishing-xiv",
                        "TOP-25::thm:picard-lefschetz-xiv"},
         }
-        modules = set(expected) | {lab.split("::", 1)[0]
+        modules = set(expected) | {canonical_owner(lab.split("::", 1)[0])
                                    for labels in expected.values() for lab in labels}
         prefixes = {"algebraic_geometry": "ALG", "abstract_algebra": "AA",
                     "algebraic_topology": "TOP"}
@@ -205,7 +214,7 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(ROOT / p, dest)
             db = Path(temp) / "index.db"
-            build_database(root, db, recursive=True)
+            build_database(root, db, recursive=True, alias_file=ALIASES)
             with closing(sqlite3.connect(db)) as con, con:
                 con.row_factory = sqlite3.Row
                 rows = con.execute(
@@ -215,7 +224,7 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
                     " LEFT JOIN entities t ON r.target_entity=t.id"
                     " WHERE r.command='atlasref' AND r.source_document LIKE 'ALG-%'"
                 ).fetchall()
-                required = {(src, lab, lab.split("::", 1)[0])
+                required = {(src, lab, canonical_owner(lab.split("::", 1)[0]))
                             for src, labels in expected.items() for lab in labels}
                 actual = {(r["source_document"], r["target_label"], r["target_document"])
                           for r in rows}
@@ -231,7 +240,7 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
                 self.assertTrue(required <= actual)
                 for r in rows:
                     if (r["source_document"], r["target_label"], r["target_document"]) in required:
-                        self.assertEqual(r["status"], "external_resolved")
+                        self.assertEqual(r["status"], reference_status(r["target_label"], r["target_document"]))
                         self.assertIn(r["source_kind"], {"section", "subsection"})
                         self.assertIsNotNone(r["target_kind"])
                 for prefix, domain in [("AA", "algebra abstrakcyjna"),
@@ -263,7 +272,7 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
                       "AA-17::aa:tw:smith-normal-form"},
             "LA-20": {"AA-17::aa:tw:pid-structure"},
         }
-        modules = set(expected) | {lab.split("::", 1)[0]
+        modules = set(expected) | {canonical_owner(lab.split("::", 1)[0])
                                    for labels in expected.values() for lab in labels}
         prefixes = {"linear_algebra": "LA", "abstract_algebra": "AA"}
         books = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))["books"]
@@ -281,10 +290,10 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(ROOT / p, dest)
             db = Path(temp) / "index.db"
-            build_database(root, db, recursive=True)
+            build_database(root, db, recursive=True, alias_file=ALIASES)
             with closing(sqlite3.connect(db)) as con, con:
                 con.row_factory = sqlite3.Row
-                required = {(src, lab, lab.split("::", 1)[0])
+                required = {(src, lab, canonical_owner(lab.split("::", 1)[0]))
                             for src, labels in expected.items() for lab in labels}
                 actual = {(r["source_document"], r["target_label"], r["target_document"])
                           for r in con.execute(

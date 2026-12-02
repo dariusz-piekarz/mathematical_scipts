@@ -30,6 +30,7 @@ PROJECT_TEMPLATE_KEYS = {
     'AA': 'AA', 'DG': 'DG', 'FA': 'FA', 'OP': 'OP', 'DT': 'DT', 'HA': 'HA', 'ME': 'ME',
     'PDE': 'PDE', 'LA': 'LA', 'LST': 'LST', 'GT': 'GT',
     'RTPC': 'RTPC', 'FSG': 'FSG', 'RU': 'RU', 'GMT': 'GMT',
+    'DA': 'DA', 'LIE': 'LIE', 'TR': 'TR', 'TG': 'TG', 'TS': 'TS',
 }
 MAX_PROJECT_MODULES = 75
 MAX_EXTERNAL_MODULES = 75
