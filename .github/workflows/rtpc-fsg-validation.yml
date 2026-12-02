@@ -5,8 +5,10 @@ on:
       - biblioteka-matematyczna-iteracja-6
     paths:
       - 'books/pl/extended_differentiation_integration.tex'
+      - 'books/pl/fractional_calculus.tex'
       - 'books/pl/function_space_geometry.tex'
       - 'chapters/pl/extended_differentiation_integration/**'
+      - 'chapters/pl/fractional_calculus/**'
       - 'chapters/pl/function_space_geometry/**'
       - 'chapters/pl/functional_analysis/**'
       - 'chapters/pl/mathematical_analysis_i/**'
@@ -24,8 +26,10 @@ on:
       - biblioteka-matematyczna-iteracja-6
     paths:
       - 'books/pl/extended_differentiation_integration.tex'
+      - 'books/pl/fractional_calculus.tex'
       - 'books/pl/function_space_geometry.tex'
       - 'chapters/pl/extended_differentiation_integration/**'
+      - 'chapters/pl/fractional_calculus/**'
       - 'chapters/pl/function_space_geometry/**'
       - 'chapters/pl/functional_analysis/**'
       - 'chapters/pl/mathematical_analysis_i/**'
@@ -97,10 +101,16 @@ jobs:
           root_file: extended_differentiation_integration.tex
           working_directory: books/pl
           args: -g -pdf -interaction=nonstopmode -halt-on-error -file-line-error
-      - name: Check final six PDFs
+      - name: Compile RU
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: fractional_calculus.tex
+          working_directory: books/pl
+          args: -g -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Check final seven PDFs
         run: |
           cd books/pl
-          for book in mathematical_analysis_i mathematical_analysis_ii functional_analysis measure_theory extended_differentiation_integration function_space_geometry; do
+          for book in mathematical_analysis_i mathematical_analysis_ii functional_analysis measure_theory extended_differentiation_integration function_space_geometry fractional_calculus; do
             test -s "$book.pdf"
             test -s "$book.log"
             if grep -E 'Undefined control sequence|There were undefined references|There were multiply-defined labels|LaTeX Warning: (Reference|Citation).*undefined|Overfull \\hbox|Missing character|destination with the same identifier|Missing (AF|RTPC) reference' "$book.log"; then
@@ -118,6 +128,7 @@ jobs:
             books/pl/measure_theory.pdf
             books/pl/extended_differentiation_integration.pdf
             books/pl/function_space_geometry.pdf
+            books/pl/fractional_calculus.pdf
             books/pl/*.log
             books/pl/*.aux
           if-no-files-found: warn
