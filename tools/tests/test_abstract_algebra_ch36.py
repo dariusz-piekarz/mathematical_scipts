@@ -12,7 +12,7 @@ import unittest
 import sympy as s
 from sympy.combinatorics.named_groups import AlternatingGroup, SymmetricGroup
 
-SOURCE = Path(os.environ.get('AA36_SOURCE', str(Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/36-wielomian-ogolny-i-grupy-symetryczne.tex')))
+SOURCE = Path(os.environ.get('AA36_SOURCE', str(Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory/16-wielomian-ogolny-i-grupy-symetryczne.tex')))
 TEX = SOURCE.read_text()
 
 
