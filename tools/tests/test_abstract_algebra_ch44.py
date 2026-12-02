@@ -4,7 +4,7 @@ import unittest,re
 from pathlib import Path
 import sympy as sp
 x,t=sp.symbols("x t")
-SRC=Path(__file__).resolve().parents[2]/"chapters/pl/abstract_algebra/44-twierdzenie-liouvillea-o-calkowaniu-elementarnym.tex"
+SRC=Path(__file__).resolve().parents[2]/"chapters/pl/differential_algebra/02-twierdzenie-liouvillea-o-calkowaniu-elementarnym.tex"
 def eq(a,b): return sp.cancel(sp.together(a-b))==0
 def D(a,dt): return sp.cancel(sp.diff(a,x)+dt*sp.diff(a,t))
 def pp(a):
