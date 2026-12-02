@@ -10,6 +10,7 @@ on:
       - "books/pl/control_theory.tex"
       - "catalog/*_manifest.json"
       - "tools/generate_measure_manifests.py"
+      - "tools/check_al_ts_migration.py"
       - "audits/linear_algebra/**"
       - "tools/test_linear_algebra_ch05.py"
       - "tools/test_linear_algebra_ch04.py"
@@ -63,6 +64,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Diagnose cross-book AL and TS references
+        run: python tools/check_al_ts_migration.py | tee al-ts-references.log
       - name: Validate linear algebra chapters, imports, catalog and terminology
         shell: bash
         run: |
@@ -299,6 +302,7 @@ jobs:
             books/pl/linear_algebra.log
             books/pl/control_theory.pdf
             books/pl/control_theory.log
+            al-ts-references.log
             books/pl/linear_algebra.tex
             chapters/pl/linear_algebra/
           if-no-files-found: warn
