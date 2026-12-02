@@ -4,7 +4,7 @@ from pathlib import Path
 from sympy import symbols, Poly, factor, I, sqrt, minpoly, QQ, primitive_root
 
 ROOT=Path(__file__).resolve().parents[2]
-SRC=(ROOT/'chapters/pl/abstract_algebra/26-rozszerzenia-cykliczne-i-teoria-kummera.tex').read_text(encoding='utf-8')
+SRC=(ROOT/'chapters/pl/galois_theory/07-rozszerzenia-cykliczne-i-teoria-kummera.tex').read_text(encoding='utf-8')
 x=symbols('x')
 P=7
 
