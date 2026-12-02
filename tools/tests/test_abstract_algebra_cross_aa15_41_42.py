@@ -139,11 +139,11 @@ class GroupAlgebraRepresentationInterface(unittest.TestCase):
                                  element([(IDENT,1),(S3[1],-1)])),ZERO)
     def test_source_definitions_and_links(self):
         files=[
-          "15-pierscienie-nieprzemienne-i-algebry-grupowe.tex",
-          "41-reprezentacje-grup-i-twierdzenie-maschkego.tex",
-          "42-lemat-schura-charaktery-i-ortogonalnosc.tex",
+          "abstract_algebra/15-pierscienie-nieprzemienne-i-algebry-grupowe.tex",
+          "representation_theory/01-reprezentacje-grup-i-twierdzenie-maschkego.tex",
+          "representation_theory/02-lemat-schura-charaktery-i-ortogonalnosc.tex",
         ]
-        sources=[(ROOT/"chapters/pl/abstract_algebra"/f).read_text(encoding="utf-8") for f in files]
+        sources=[(ROOT/"chapters/pl"/f).read_text(encoding="utf-8") for f in files]
         labels=[z for a in sources for z in re.findall(r"\\label\{([^{}]+)\}",a)]
         refs=[z for a in sources for z in re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}",a)]
         self.assertEqual(len(labels),65)
