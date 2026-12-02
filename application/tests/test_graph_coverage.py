@@ -293,17 +293,17 @@ class GraphCoverageTest(unittest.TestCase):
             "differential_geometry_and_topology/15-twierdzenie-sarda-i-transwersalnosc.tex",
             "measure_theory/27-miary-na-rozmaitosciach-ujecie-miarowo-teoretyczne.tex",
             "measure_theory/28-wzor-na-pole-powierzchni-krotnosci-i-koobszar.tex",
-            "measure_theory/31-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex",
+            "measure_theory/30-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex",
         )
         expected = (
             ("ME-27", "DG-10", "thm:stokes-formy"),
             ("ME-27", "DG-01", "wn:immersja-lokalnie"),
             ("ME-28", "DG-11", "def:metryka-indukowana"),
-            ("ME-31", "DG-01", "tw:rozniczka-odwzorowania-wspolrzedne"),
+            ("ME-30", "DG-01", "tw:rozniczka-odwzorowania-wspolrzedne"),
             ("DG-15", "ME-28", "thm:coarea-manifolds-28"),
             # Existing links that must survive the migration.
             ("ME-28", "DG-15", "thm:sard"),
-            ("ME-31", "DG-01", "def:wiazka-wektorowa"),
+            ("ME-30", "DG-01", "def:wiazka-wektorowa"),
             ("DG-11", "ME-27", "thm:riemann-radon-27"),
         )
         with tempfile.TemporaryDirectory() as tmp:
