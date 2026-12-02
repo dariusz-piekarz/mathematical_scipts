@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest,re
 
 ROOT=Path(__file__).resolve().parents[2]
-SOURCE=ROOT/"chapters/pl/abstract_algebra/50-trzeci-przypadek-kovacica-i-skonczone-grupy-galois.tex"
+SOURCE=ROOT/"chapters/pl/differential_algebra/08-trzeci-przypadek-kovacica-i-skonczone-grupy-galois.tex"
 
 def clean(v):
     v=list(v)
