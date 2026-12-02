@@ -10,14 +10,16 @@ ROOT = Path(__file__).resolve().parents[2]
 class MigratedLebesgueSourceIntegrity(unittest.TestCase):
     def setUp(self):
         catalog = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))
-        book = next(b for b in catalog["books"] if b["id"] == "measure_theory" and b["language"] == "pl")
+        prefixes = {"measure_theory": "ME", "geometric_measure_theory": "GMT"}
         self.sources = {
-            Path(p).name[:2]: (ROOT / p).read_text(encoding="utf-8")
+            prefixes[book["id"]] + "-" + Path(p).name[:2]: (ROOT / p).read_text(encoding="utf-8")
+            for book in catalog["books"] if book["id"] in prefixes and book["language"] == "pl"
             for p in book["chapters"] if re.match(r"\d{2}-", Path(p).name)
         }
+        self.assertEqual(len(self.sources), 30)
 
     def test_fallback_precedes_first_use(self):
-        source = self.sources["08"]
+        source = self.sources["ME-08"]
         fallback = r"\providecommand{\atlasref}[2]{#2}"
         self.assertIn(fallback, source)
         first = source.find(r"\atlasref{")
@@ -26,15 +28,15 @@ class MigratedLebesgueSourceIntegrity(unittest.TestCase):
 
     def test_canonical_lebesgue_targets(self):
         expected = {
-            "07": ("ch:calkowanie-lebesgue",),
-            "08": ("thm:mct", "thm:mct-ae", "thm:fatou", "thm:dct",
+            "ME-07": ("ch:calkowanie-lebesgue",),
+            "ME-08": ("thm:mct", "thm:mct-ae", "thm:fatou", "thm:dct",
                    "cor:dct-l1", "cor:bct", "thm:sum-nonnegative-integrals",
                    "thm:sum-absolutely-integrable"),
-            "11": ("ch:parametry-calki",),
-            "12": ("thm:fubini-12",),
-            "13": ("thm:change-variables-13",),
-            "14": ("thm:riesz-fischer-14",),
-            "25": ("thm:lebesgue-diff-25",),
+            "ME-11": ("ch:parametry-calki",),
+            "ME-12": ("thm:fubini-12",),
+            "ME-13": ("thm:change-variables-13",),
+            "ME-14": ("thm:riesz-fischer-14",),
+            "GMT-02": ("thm:lebesgue-diff-25",),
         }
         for chapter, labels in expected.items():
             for label in labels:
