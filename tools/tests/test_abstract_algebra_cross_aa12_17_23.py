@@ -131,15 +131,19 @@ class TraceSmithLocalizationInterface(unittest.TestCase):
 
     def test_source_labels_and_references(self):
         folder=ROOT/"chapters/pl/abstract_algebra"
-        all_files=sorted(folder.glob("[0-9][0-9]-*.tex"))
+        all_files = sorted(p for book in ("abstract_algebra", "galois_theory", "representation_theory", "lie_algebras", "differential_algebra")
+                         for p in (folder.parent / book).glob("[0-9][0-9]-*.tex"))
         import json
         root = Path(__file__).resolve().parents[2]
         catalog = json.loads((root / "catalog/books.json").read_text(encoding="utf-8"))
-        expected = next(book["chapters"] for book in catalog["books"]
-                        if book["id"] == "abstract_algebra" and book["language"] == "pl")
-        self.assertGreaterEqual(len(expected), 67)
-        self.assertEqual(sorted(p.relative_to(root).as_posix() for p in all_files),
-                         sorted(expected))
+        ids = {"abstract_algebra": 26, "galois_theory": 16,
+               "representation_theory": 5, "lie_algebras": 17, "differential_algebra": 8}
+        for book_id, count in ids.items():
+            expected = next(book["chapters"] for book in catalog["books"]
+                            if book["id"] == book_id and book["language"] == "pl")
+            self.assertGreaterEqual(len(expected), count)
+            actual = (root / "chapters/pl" / book_id).glob("[0-9][0-9]-*.tex")
+            self.assertEqual(sorted(p.relative_to(root).as_posix() for p in actual), sorted(expected))
         sources={p.name:p.read_text(encoding="utf-8") for p in all_files}
         labels=[m for src in sources.values()
                 for m in re.findall(r"\\label\{([^{}]+)\}",src)]
@@ -147,7 +151,7 @@ class TraceSmithLocalizationInterface(unittest.TestCase):
         focus=(
           "12-pierwiastniki-idealow-i-lokalizacja-pierscieni.tex",
           "17-moduly-nad-dziedzinami-idealow-glownych-i-postac-smitha.tex",
-          "23-slad-norma-i-wyroznik.tex",
+          "04-slad-norma-i-wyroznik.tex",
         )
         self.assertEqual(sum(len(re.findall(r"\\label\{",sources[p])) for p in focus),82)
         refs=[m for p in focus
