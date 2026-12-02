@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 import sympy as sp
 
-SOURCE=(Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/23-slad-norma-i-wyroznik.tex')
+SOURCE=(Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory/04-slad-norma-i-wyroznik.tex')
 S=SOURCE.read_text(encoding='utf-8')
 
 
