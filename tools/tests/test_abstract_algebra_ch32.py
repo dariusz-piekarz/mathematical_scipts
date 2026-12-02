@@ -9,7 +9,7 @@ from itertools import product
 from sympy import Symbol, Poly, discriminant, resultant, factor, gcd, symbols
 from sympy.polys.domains import GF
 
-SRC = (Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/32-wyroznik-i-grupa-galois.tex').read_text(encoding='utf8')
+SRC = (Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory/12-wyroznik-i-grupa-galois.tex').read_text(encoding='utf8')
 x,t=symbols('x t')
 
 # Wielomiany nad F_2 reprezentowane jako maski bitowe współczynników.
