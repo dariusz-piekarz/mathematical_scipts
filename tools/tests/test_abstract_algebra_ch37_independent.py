@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 import sympy as sp
 
-CHAPTER = (Path(__file__).resolve().parents[2] / "chapters/pl/abstract_algebra/37-algebraiczna-niezaleznosc-i-bazy-transcendencji.tex")
+CHAPTER = (Path(__file__).resolve().parents[2] / "chapters/pl/abstract_algebra/21-algebraiczna-niezaleznosc-i-bazy-transcendencji.tex")
 SOURCE = CHAPTER.read_text(encoding="utf-8")
 
 class IndependentStructure(unittest.TestCase):
