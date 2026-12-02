@@ -69,3 +69,17 @@ Before adding, moving, splitting, merging, auditing or retiring mathematical mat
 ## Global terminology — hyperreal numbers
 
 Use **„liczby hiperrzeczywiste”** (all inflections, including „liczb hiperrzeczywistych”, „ciało liczb hiperrzeczywistych” and „liczba hiperrzeczywista”), never „liczby hiperrealne”. This rule applies to all Polish mathematical manuscripts, plans, captions, and audits. Preserve existing stable labels and English identifiers.
+
+
+## Obowiązkowa lista kontrolna migracji tomów i rozdziałów
+
+Przy każdym podziale, scaleniu, przeniesieniu lub renumeracji sprawdź poniższe miejsca; aktualizuj tylko rzeczywiście dotknięte wpisy. Nie uznawaj migracji za zakończoną przed walidacją.
+
+- `chapters/pl/<id>/`, `books/pl/<id>.tex`: kompletność treści, kolejność, etykiety, importy xr-hyper; usuń stare kopie po porównaniu treści.
+- `catalog/books.json`, `catalog/global_library_inventory.json`: ścieżki, kolejność, liczby rozdziałów, aktualne bloby; zachowaj historyczne audyty jako dowody, nie nadawaj automatycznie PASS.
+- `catalog/topic_registry.json`, `catalog/iteration_6_chapter_renames.json`, `catalog/new_chapters.json`, `catalog/*migration*.json`, `catalog/*audit*.json`, `catalog/example_detail_queue.json`: sprawdź aktywne odwołania, mapowanie starych ścieżek i statusy; nie przepisuj historii.
+- `tools/generate_measure_manifests.py`, `catalog/<id>_manifest.json`: obsługa nowych tomów, generowanie i --check po zapisaniu źródeł; odroczenie manifestów jawnie oznacz jako oczekujące.
+- `application/config/`, `application/data/AUDYT_ROZDZIALOW.csv`, `application/backend/`, `application/frontend/`, `application/scripts/`, `application/tests/`: sprawdź rejestry identyfikatorów, aliasy, indeksowanie, graf, odsyłacze i testy; indeksy generowane przebuduj właściwym narzędziem.
+- `README.md`, `docs/`, `tests/`, `scripts/`, `.github/workflows/`: sprawdź listy tomów, stare ścieżki, testy regresji, filtry uruchomień, kolejność kompilacji, artefakty PDF.
+- Wyszukaj stare ścieżki i identyfikatory w całym aktywnym repozytorium. Zachowaj stabilne etykiety LaTeX; sprawdź odsyłacze w obu kierunkach, brak duplikatów, zgodność katalogu z plikami oraz kompletność migracji.
+- Uruchom testy i kompilację do stabilizacji aux; nie osłabiaj CI. Raportuj commit, wynik CI, odroczone kroki i ewentualne blokady. Nie ponawiaj audytów matematycznych wyłącznie z powodu przeniesienia identycznej treści.
