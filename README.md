@@ -49,14 +49,14 @@ Poniższa lista pochodzi z `catalog/books.json`. Liczba rozdziałów oznacza poz
 
 | Książka / punkt wejścia | Rozdziały |
 | --- | ---: |
-| [Algebra abstrakcyjna](books/pl/abstract_algebra.tex) | 23 (01–23 stabilne) |
+| [Algebra abstrakcyjna](books/pl/abstract_algebra.tex) | 56 |
 | [Geometria algebraiczna](books/pl/algebraic_geometry.tex) | 11 |
 | [Topologia algebraiczna](books/pl/algebraic_topology.tex) | 31 |
 | [Twierdzenie Banacha–Tarskiego](books/pl/banach_tarski.tex) | 11 |
 | [Teoria kategorii](books/pl/category_theory.tex) | 19 |
 | [Geometria i topologia różniczkowa](books/pl/differential_geometry_and_topology.tex) | 20 |
 | [Analiza funkcjonalna](books/pl/functional_analysis.tex) | 35 |
-| [Teoria Galois](books/pl/galois_theory.tex) | 10 |
+| [Teoria Galois](books/pl/galois_theory.tex) | 16 |
 | [Topologia ogólna](books/pl/general_topology.tex) | 26 (01–26 stabilne) |
 | [Teoria grafów i węzłów](books/pl/graph_and_knot_theory.tex) | 37 |
 | [Algebra liniowa](books/pl/linear_algebra.tex) | 27 (01–27 stabilne) |
