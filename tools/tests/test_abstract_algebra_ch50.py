@@ -9,7 +9,7 @@ from pathlib import Path
 import sympy as s
 
 ROOT=Path(__file__).resolve().parents[2]
-SRC=ROOT/"chapters/pl/abstract_algebra/50-trzeci-przypadek-kovacica-i-skonczone-grupy-galois.tex"
+SRC=ROOT/"chapters/pl/differential_algebra/08-trzeci-przypadek-kovacica-i-skonczone-grupy-galois.tex"
 x,t=s.symbols("x t")
 
 def same(a,b=0):
