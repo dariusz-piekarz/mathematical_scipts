@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import unittest
 
-SOURCE = Path(__file__).resolve().parents[2] / "chapters/pl/measure_theory/25-rozniczkowanie-calek-i-miar.tex"
+SOURCE = Path(__file__).resolve().parents[2] / "chapters/pl/geometric_measure_theory/02-rozniczkowanie-calek-i-miar.tex"
 
 class TestDifferentiationChapter25(unittest.TestCase):
     def test_atomic_derivative(self):

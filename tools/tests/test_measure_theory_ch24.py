@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import unittest
 
-SOURCE = Path(__file__).resolve().parents[2] / "chapters/pl/measure_theory/24-twierdzenia-pokryciowe-vitaliego-i-besicovitcha.tex"
+SOURCE = Path(__file__).resolve().parents[2] / "chapters/pl/geometric_measure_theory/01-twierdzenia-pokryciowe-vitaliego-i-besicovitcha.tex"
 
 
 def intersects(a, b):

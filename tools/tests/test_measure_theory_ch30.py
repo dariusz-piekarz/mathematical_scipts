@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import unittest
 
-SOURCE = Path(__file__).resolve().parents[2] / "chapters/pl/measure_theory/30-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex"
+SOURCE = Path(__file__).resolve().parents[2] / "chapters/pl/geometric_measure_theory/07-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex"
 
 class Chapter30(unittest.TestCase):
     def test_mt30_001_monomial_count(self):

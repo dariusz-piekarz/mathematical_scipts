@@ -5,7 +5,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / "chapters/pl/measure_theory/28-wzor-na-pole-powierzchni-krotnosci-i-koobszar.tex"
+SOURCE = ROOT / "chapters/pl/geometric_measure_theory/05-wzor-na-pole-powierzchni-krotnosci-i-koobszar.tex"
 
 def transpose(a):
     return list(map(list, zip(*a)))

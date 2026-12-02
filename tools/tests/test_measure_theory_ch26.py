@@ -5,7 +5,7 @@ from itertools import product
 import re
 import unittest
 
-SOURCE = Path(__file__).resolve().parents[2] / "chapters/pl/measure_theory/26-miara-hausdorffa-i-wymiar-hausdorffa.tex"
+SOURCE = Path(__file__).resolve().parents[2] / "chapters/pl/geometric_measure_theory/03-miara-hausdorffa-i-wymiar-hausdorffa.tex"
 
 class TestHausdorffChapter26(unittest.TestCase):
     def test_fat_cantor(self):

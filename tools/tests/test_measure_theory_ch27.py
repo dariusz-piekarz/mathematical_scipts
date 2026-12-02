@@ -5,7 +5,7 @@ from fractions import Fraction as Q
 import re
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / "chapters/pl/measure_theory/27-miary-na-rozmaitosciach-ujecie-miarowo-teoretyczne.tex"
+SOURCE = ROOT / "chapters/pl/geometric_measure_theory/04-miary-na-rozmaitosciach-ujecie-miarowo-teoretyczne.tex"
 
 
 class Chapter27(unittest.TestCase):
