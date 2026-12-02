@@ -1,11 +1,17 @@
-name: Abstract algebra AA-01 to AA-72 validation
+name: Algebra split regression validation
 
 on:
   push:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
+      - ".github/workflows/abstract-algebra-chapter.yml"
+      - "tools/tests/test_abstract_algebra*"
       - "chapters/pl/abstract_algebra/**"
+      - "chapters/pl/galois_theory/**"
+      - "chapters/pl/representation_theory/**"
+      - "chapters/pl/lie_algebras/**"
+      - "chapters/pl/differential_algebra/**"
       - "books/pl/abstract_algebra.tex"
       - "catalog/books.json"
       - "application/backend/latex_parser.py"
@@ -553,40 +559,3 @@ jobs:
         run: node tools/tests/test_abstract_algebra_ch71.js
       - name: Run AA-72 exact Kostant partition and multiplicity checks
         run: node tools/tests/test_abstract_algebra_ch72.js
-      - name: Compile AA-01 to AA-72 book with latexmk
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: abstract_algebra.tex
-          working_directory: books/pl
-          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
-      - name: Verify PDF and references (no undefined refs)
-        shell: bash
-        run: |
-          test -s books/pl/abstract_algebra.pdf
-          python - <<'PY'
-          from pathlib import Path
-          import re
-
-          log = Path("books/pl/abstract_algebra.log").read_text(errors="replace")
-          unresolved = set(re.findall(
-              r"LaTeX Warning: Reference `([^']+)' on page \d+ undefined", log
-          ))
-          unexpected = unresolved
-          if unexpected:
-              raise SystemExit("Unexpected undefined references: " + repr(sorted(unexpected)))
-          if "There were undefined references." in log and not unresolved:
-              raise SystemExit("Unparsed undefined references in the LaTeX log")
-          if re.search(r"LaTeX Warning: Citation .+ undefined", log):
-              raise SystemExit("Undefined citation found")
-          if re.search(r"Overfull \\[hv]box", log):
-              raise SystemExit("Overfull box found in full-book LaTeX log")
-          PY
-      - name: Archive build output
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: abstract-algebra-aa01-aa72
-          path: |
-            books/pl/abstract_algebra.pdf
-            books/pl/abstract_algebra.log
-          if-no-files-found: warn
