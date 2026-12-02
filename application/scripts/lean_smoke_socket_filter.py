@@ -5,7 +5,9 @@ does not certify every IPC channel or grant inference authorization.
 """
 import ctypes
 import errno
+from pathlib import Path
 import socket
+import subprocess
 import sys
 import threading
 
@@ -56,6 +58,28 @@ def install_and_probe():
         lib.seccomp_release(ctx)
 
     probe_inherited_filter()
+    probe_exec_filter()
+
+
+def probe_exec_filter():
+    """Require functional denial after exec of a fixed, isolated Python probe.
+
+    The probe inherits the installed filter; it must not install a new one.
+    It creates sockets only, with no network traffic or model invocation.
+    """
+    code = (
+        "import sys; sys.path.insert(0, sys.argv[1]); "
+        "from scripts.lean_smoke_socket_filter import probe_inherited_filter; "
+        "probe_inherited_filter()"
+    )
+    try:
+        subprocess.run(
+            [sys.executable, "-I", "-c", code, str(Path(__file__).resolve().parents[1])],
+            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL, close_fds=True, timeout=10, check=True,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise RuntimeError("socket filter exec inheritance probe failed") from exc
 
 
 def probe_socket_filter():

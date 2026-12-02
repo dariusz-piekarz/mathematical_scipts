@@ -337,7 +337,13 @@ import sys
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 from backend import lean_local_runtime_binary as binary
-from scripts.lean_smoke_socket_filter import install_and_probe
+from scripts.lean_smoke_socket_filter import install_and_probe, probe_exec_filter
+try:
+    probe_exec_filter()
+except RuntimeError:
+    pass
+else:
+    raise RuntimeError("unfiltered exec probe unexpectedly accepted")
 install_and_probe()
 directory = Path(sys.argv[2])
 exe = Path(sys.argv[3])
@@ -645,6 +651,7 @@ with subprocess.Popen(
         print("ATLAS_NATIVE_OLLAMA_IPC_SNAPSHOT_OBSERVED: separate service IPC namespace sampled before and after HTTP; offline unverified")
         print("ATLAS_NATIVE_OLLAMA_SOCKET_FILTER_PROBED: UNIX and VSOCK creation denied before exec; IPv4 permitted; offline unverified")
         print("ATLAS_NATIVE_OLLAMA_SOCKET_FILTER_THREAD_PROBED: socket and socketpair denied in installer and joined new thread before exec; offline unverified")
+        print("ATLAS_NATIVE_OLLAMA_SOCKET_FILTER_EXEC_PROBED: socket and socketpair denied after fixed Python exec and in its new thread; offline unverified")
         print("ATLAS_NATIVE_OLLAMA_SECCOMP_THREADS_OBSERVED: visible threads in filter mode before and after HTTP; filter identity unverified")
 
 

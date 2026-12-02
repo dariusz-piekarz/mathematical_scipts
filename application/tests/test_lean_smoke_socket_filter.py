@@ -1,5 +1,6 @@
 """Probe regressions with synthetic syscalls; real seccomp runs in Linux smoke."""
 import errno
+import subprocess
 import threading
 import unittest
 from unittest.mock import Mock, patch
@@ -96,3 +97,57 @@ class SocketFilterProbeTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "prerequisites missing"):
                 smoke.install_and_probe()
         library.assert_not_called()
+
+    def test_exec_probe_uses_fixed_isolated_interpreter_without_reinstalling_filter(self):
+        with patch.object(smoke.subprocess, "run") as run:
+            smoke.probe_exec_filter()
+        args, kwargs = run.call_args
+        command, = args
+        self.assertEqual(command[:3], [smoke.sys.executable, "-I", "-c"])
+        self.assertIn("probe_inherited_filter()", command[3])
+        self.assertNotIn("install_and_probe", command[3])
+        self.assertEqual(command[4], str(smoke.Path(smoke.__file__).resolve().parents[1]))
+        self.assertEqual(kwargs, dict(
+            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL, close_fds=True, timeout=10, check=True,
+        ))
+
+    def test_exec_probe_failure_blocks_launch(self):
+        for error in (OSError("fixture exec failure"),
+                      subprocess.CalledProcessError(1, ["fixture"]),
+                      subprocess.TimeoutExpired(["fixture"], 10)):
+            with self.subTest(error=type(error).__name__), \
+                    patch.object(smoke.subprocess, "run", side_effect=error):
+                with self.assertRaisesRegex(RuntimeError, "exec inheritance") as raised:
+                    smoke.probe_exec_filter()
+                self.assertIs(raised.exception.__cause__, error)
+
+    def test_install_requires_thread_and_exec_probes_in_order(self):
+        library = Mock()
+        library.seccomp_init.return_value = 1
+        library.seccomp_syscall_resolve_name.return_value = 1
+        library.seccomp_rule_add_array.return_value = 0
+        library.seccomp_load.return_value = 0
+        calls = Mock()
+        with patch.object(smoke.sys, "platform", "linux"), \
+                patch.object(smoke.ctypes, "CDLL", return_value=library), \
+                patch.object(smoke, "probe_inherited_filter", calls.thread_probe), \
+                patch.object(smoke, "probe_exec_filter", calls.exec_probe):
+            smoke.install_and_probe()
+        self.assertEqual(calls.mock_calls, [unittest.mock.call.thread_probe(),
+                                          unittest.mock.call.exec_probe()])
+        library.seccomp_release.assert_called_once_with(1)
+
+    def test_failed_installer_probe_prevents_exec_probe(self):
+        library = Mock()
+        library.seccomp_init.return_value = 1
+        library.seccomp_syscall_resolve_name.return_value = 1
+        library.seccomp_rule_add_array.return_value = 0
+        library.seccomp_load.return_value = 0
+        with patch.object(smoke.sys, "platform", "linux"), \
+                patch.object(smoke.ctypes, "CDLL", return_value=library), \
+                patch.object(smoke, "probe_inherited_filter", side_effect=RuntimeError("fixture")), \
+                patch.object(smoke, "probe_exec_filter") as execute:
+            with self.assertRaisesRegex(RuntimeError, "fixture"):
+                smoke.install_and_probe()
+        execute.assert_not_called()
