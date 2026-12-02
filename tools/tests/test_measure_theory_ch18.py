@@ -268,7 +268,7 @@ class TestMeasureTheoryChapter18(unittest.TestCase):
         for label in ("it:thm:stieltjes-generator-decomposition",
                       "it:cor:stieltjes-signed-integrability"):
             self.assertNotIn(label, labels)
-            self.assertIn(r"\atlasref{ME-25::" + label + "}", source)
+            self.assertIn(r"\atlasref{GMT-02::" + label + "}", source)
 
         known = set(re.findall(r"\\label\{([^}]+)\}", combined))
         refs = re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", source)
@@ -279,7 +279,7 @@ class TestMeasureTheoryChapter18(unittest.TestCase):
             "ME-08": "measure_theory/08-*.tex",
             "ME-16": "measure_theory/16-*.tex",
             "ME-17": "measure_theory/17-*.tex",
-            "ME-25": "measure_theory/25-*.tex",
+            "GMT-02": "geometric_measure_theory/02-*.tex",
         }
         for code, label in re.findall(r"\\atlasref\{([^{}:]+)::([^{}]+)\}", source):
             with self.subTest(code=code, label=label):
