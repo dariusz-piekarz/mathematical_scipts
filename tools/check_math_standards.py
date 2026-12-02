@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 TERM = re.compile(r'\b(?:włącze\w*|włącza\w*|włączy\w*|włoże\w*|wkłada\w*|włoży\w*)\b', re.I)
+PROJECTIVE = re.compile(r'\bprojektyw\w*\b', re.I)
 INTEGRAL = re.compile(r'\\(?:int|iint|iiint|iiiint|idotsint|oint|oiint|oiiint|intop|smallint)(?![A-Za-z])')
 DOMAIN = re.compile(r'\s*(?:(?:\\(?:limits|nolimits|displaystyle|textstyle))\s*)*[_^]')
 SKIP = re.compile(r'\\(?:label|ref|eqref|pageref|autoref|cref|Cref|cite|input)\s*\{[^{}]*\}|\\begin\{(lstlisting|verbatim|minted)\}[\s\S]*?\\end\{\1\}|(?<!\\)%[^\n]*')
@@ -13,7 +14,7 @@ SAFE_TERM = re.compile(r'\b(?:zasad\w*\s+włączeń\s+i\s+wyłączeń)\b', re.I)
 
 def scan(source, path):
     cleaned = SKIP.sub(lambda m: ''.join('\n' if c == '\n' else ' ' for c in m.group()), source)
-    for pattern, rule in [(TERM, 'embedding-context'), (INTEGRAL, 'integral-domain')]:
+    for pattern, rule in [(TERM, 'embedding-context'), (PROJECTIVE, 'projective-context'), (INTEGRAL, 'integral-domain')]:
         for m in pattern.finditer(cleaned):
             if rule == 'integral-domain' and DOMAIN.match(cleaned, m.end()):
                 continue
@@ -35,6 +36,11 @@ def self_test():
     assert list(scan('włożenie przestrzeni Sobolewa', 'x'))
     assert list(scan('włączenie dodatkowego założenia', 'x'))
     assert not list(scan(r'\label{włączenie} % \int', 'x'))
+    assert list(scan('przestrzeń projektywna', 'x'))[0]['rule'] == 'projective-context'
+    assert list(scan('moduły projektywne', 'x'))
+    assert list(scan('PROJEKTYWNOŚĆ', 'x'))
+    assert not list(scan('przestrzeń rzutowa i moduł rzutowy', 'x'))
+    assert not list(scan(r'\label{projektywna} % projektywny', 'x'))
     print('Self-tests PASS')
 
 def main():
