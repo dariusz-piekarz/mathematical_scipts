@@ -4,7 +4,7 @@ import itertools, re, unittest
 from pathlib import Path
 import sympy as sp
 
-SOURCE=Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/34-rezolwenta-szescienna-i-grupy-galois-stopnia-czwartego.tex'
+SOURCE=Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory/14-rezolwenta-szescienna-i-grupy-galois-stopnia-czwartego.tex'
 src=SOURCE.read_text(encoding='utf8')
 x,Y=sp.symbols('x Y')
 a,b,c,d=sp.symbols('a b c d')
