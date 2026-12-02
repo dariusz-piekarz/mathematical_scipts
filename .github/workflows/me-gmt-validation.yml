@@ -1,0 +1,48 @@
+name: ME GMT validation (ITER6)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/me-gmt-validation.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: biblioteka-matematyczna-iteracja-6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Record validated revision
+        run: git rev-parse HEAD | tee validated-revision.txt
+      - name: Regression tests
+        run: python -m unittest discover -s tools/tests -p 'test_measure_theory*.py' -v
+      - name: Install TeX
+        if: always()
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends latexmk lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-polish poppler-utils
+      - name: Compile ME then GMT
+        if: always()
+        working-directory: books/pl
+        run: |
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error measure_theory.tex
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error geometric_measure_theory.tex
+          for book in measure_theory geometric_measure_theory; do
+            test -s "$book.pdf"
+            if grep -E 'There were undefined (references|citations)|multiply defined|Rerun to get cross-references right' "$book.log"; then exit 1; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: me-gmt-validation
+          path: |
+            validated-revision.txt
+            books/pl/measure_theory.pdf
+            books/pl/measure_theory.log
+            books/pl/geometric_measure_theory.pdf
+            books/pl/geometric_measure_theory.log
