@@ -6,7 +6,7 @@ from pathlib import Path
 from itertools import product
 from sympy import Poly, symbols
 
-DEFAULT_SOURCE=Path(__file__).resolve().parents[2]/'chapters/pl/abstract_algebra/27-teoria-artina-schreiera.tex'
+DEFAULT_SOURCE=Path(__file__).resolve().parents[2]/'chapters/pl/galois_theory/08-teoria-artina-schreiera.tex'
 SOURCE_PATH=Path(os.getenv('AA27_SOURCE', DEFAULT_SOURCE))
 SRC=SOURCE_PATH.read_text(encoding='utf-8')
 x,t=symbols('x t')
