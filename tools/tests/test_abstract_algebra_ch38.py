@@ -6,7 +6,7 @@ from pathlib import Path
 from itertools import product
 import sympy as sp
 
-FILE=Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/38-lemat-normalizacyjny-noether.tex'
+FILE=Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/22-lemat-normalizacyjny-noether.tex'
 if not FILE.exists(): FILE=Path(__file__).with_name('AA-38-audyt-II-zrodlo.tex')
 SOURCE=FILE.read_text(encoding='utf-8')
 HISTORIC_LABELS={'aa:ch:noether-normalization','aa:lem:noether-monic','aa:tw:noether-normalization','aa:wn:noether-dimension','aa:prz:noether-parabola','aa:prz:noether-nonfinite','aa:prz:noether-nilpotents','aa:prz:noether-zero-divisors'}
