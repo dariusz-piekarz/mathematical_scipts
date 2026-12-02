@@ -22,6 +22,7 @@ class PortablePreambleSyncTests(unittest.TestCase):
             "LA": "linear_algebra",
             "LST": "logic_and_set_theory",
             "MOD": "model_theory",
+            "GMT": "geometric_measure_theory",
             "ME": "measure_theory",
             "OP": "operator_theory",
         }
