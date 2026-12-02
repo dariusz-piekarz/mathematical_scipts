@@ -1,4 +1,4 @@
-"""Generate current ME/GMT manifests from the active book catalog."""
+"""Generate current measure and algebra manifests from the active book catalog."""
 import argparse
 import hashlib
 import json
@@ -9,12 +9,12 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--book", choices=("ME", "GMT", "AA", "TG"))
+    parser.add_argument("--book", choices=("ME", "GMT", "AA", "TG", "TR", "LIE", "DA"))
     parser.add_argument("--batch-size", type=int, default=5)
     args = parser.parse_args()
     if args.batch_size < 1:
         parser.error("--batch-size must be positive")
-    selected = {"ME": "measure_theory", "GMT": "geometric_measure_theory", "AA": "abstract_algebra", "TG": "galois_theory"}
+    selected = {"ME": "measure_theory", "GMT": "geometric_measure_theory", "AA": "abstract_algebra", "TG": "galois_theory", "TR": "representation_theory", "LIE": "lie_algebras", "DA": "differential_algebra"}
     books = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))["books"]
     failed = False
     def record(path):
