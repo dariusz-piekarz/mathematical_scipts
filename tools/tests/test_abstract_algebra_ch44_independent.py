@@ -3,7 +3,7 @@
 import unittest,re
 from pathlib import Path
 from fractions import Fraction as F
-SRC=Path(__file__).resolve().parents[2]/"chapters/pl/abstract_algebra/44-twierdzenie-liouvillea-o-calkowaniu-elementarnym.tex"
+SRC=Path(__file__).resolve().parents[2]/"chapters/pl/differential_algebra/02-twierdzenie-liouvillea-o-calkowaniu-elementarnym.tex"
 
 def trim(a):
     a=list(a)
