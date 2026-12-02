@@ -12,7 +12,7 @@ from sympy import Poly, symbols, mobius, divisors, gcd
 
 X = symbols('X')
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / 'chapters/pl/abstract_algebra/29-struktura-cial-skonczonych-i-wielomiany-nierozkladalne.tex'
+SRC = ROOT / 'chapters/pl/galois_theory/10-struktura-cial-skonczonych-i-wielomiany-nierozkladalne.tex'
 TEXT = SRC.read_text(encoding='utf-8')
 
 
