@@ -13,7 +13,7 @@ from pathlib import Path
 import sympy as sp
 
 BASE = Path(__file__).resolve().parent
-SOURCE = Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/34-rezolwenta-szescienna-i-grupy-galois-stopnia-czwartego.tex'
+SOURCE = Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory/14-rezolwenta-szescienna-i-grupy-galois-stopnia-czwartego.tex'
 x,y = sp.symbols('x y')
 R1,R2,R3,R4 = sp.symbols('R1 R2 R3 R4')
 ID = (0,1,2,3)
