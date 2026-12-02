@@ -207,14 +207,25 @@ jobs:
           python tools/validate_repository.py | tee repository_validation.log
       - name: Verify mathematical TeX sources are not mutated by tests
         run: git diff --exit-code -- chapters/pl/linear_algebra chapters/pl/control_theory books/pl/linear_algebra.tex books/pl/control_theory.tex
-      - name: Build linear algebra PDF twice and resolve references
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: |
-            linear_algebra.tex
-            control_theory.tex
-          working_directory: books/pl
-          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Install TeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-polish
+      - name: Compile AL then TS until auxiliary files stabilize
+        working-directory: books/pl
+        run: |
+          set -eu
+          previous=""
+          stable=0
+          for pass in 1 2 3 4 5 6 7 8; do
+            for book in linear_algebra control_theory; do
+              pdflatex -interaction=nonstopmode -halt-on-error -file-line-error "$book.tex"
+            done
+            current=$(for book in linear_algebra control_theory; do sha256sum "$book.aux" "$book.toc"; done)
+            if [ "$current" = "$previous" ]; then stable=1; break; fi
+            previous="$current"
+          done
+          test "$stable" = 1
       - name: Verify compilation artifact and unresolved references
         shell: bash
         run: |
