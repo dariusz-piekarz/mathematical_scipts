@@ -36,6 +36,37 @@ jobs:
             test -s "$book.pdf"
             if grep -E 'There were undefined (references|citations)|multiply defined|Rerun to get cross-references right' "$book.log"; then exit 1; fi
           done
+      - name: Compile isolated GMT chapters
+        if: always()
+        working-directory: books/pl
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          master = Path('geometric_measure_theory.tex').read_text()
+          header = master.split(r'\begin{document}', 1)[0].split(r'\externaldocument[me-]', 1)[0]
+          def labels(book):
+              return dict((m.group(1), line) for line in Path(book+'.aux').read_text().splitlines() if (m := re.match(r'\\newlabel\{([^}]+)\}', line)))
+          me, gmt = labels('measure_theory'), labels('geometric_measure_theory')
+          for n, source in enumerate(sorted(Path('../../chapters/pl/geometric_measure_theory').glob('[0-9][0-9]-*.tex')), 1):
+              body = source.read_text()
+              own = set(re.findall(r'\\label\{([^}]+)\}', body))
+              refs = set(re.findall(r'\\(?:ref|eqref|pageref|autoref|nameref)\*?\{([^}]+)\}', body)) - own
+              assert refs <= me.keys() | gmt.keys(), refs - (me.keys() | gmt.keys())
+              stem = f'gmt-isolated-{n:02}'
+              imports = []
+              for book, data, keys in [('measure_theory', me, refs & me.keys()), ('geometric_measure_theory', gmt, (refs - me.keys()) & gmt.keys())]:
+                  aux = stem+'-'+book
+                  Path(aux+'.aux').write_text('\n'.join(data[k] for k in sorted(keys))+'\n')
+                  imports.append(r'\externaldocument{'+aux+'}['+book+'.pdf]')
+              Path(stem+'.tex').write_text(header+'\n'+'\n'.join(imports)+'\n'+r'\begin{document}\mainmatter'+'\n'+r'\setcounter{chapter}{'+str(n-1)+'}\n'+r'\input{'+str(source)+'}\n'+r'\end{document}'+'\n')
+          assert n == 7
+          PY
+          for n in 01 02 03 04 05 06 07; do
+            latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error "gmt-isolated-$n.tex"
+            test -s "gmt-isolated-$n.pdf"
+            if grep -E 'There were undefined (references|citations)|multiply defined|Rerun to get cross-references right' "gmt-isolated-$n.log"; then exit 1; fi
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -46,3 +77,5 @@ jobs:
             books/pl/measure_theory.log
             books/pl/geometric_measure_theory.pdf
             books/pl/geometric_measure_theory.log
+            books/pl/gmt-isolated-*.pdf
+            books/pl/gmt-isolated-*.log
