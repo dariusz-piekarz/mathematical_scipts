@@ -63,12 +63,24 @@ class TestMeasureTheoryBookIntegrity(unittest.TestCase):
                 f"Expected exactly one chapter declaration: {path.name}",
             )
 
-    def test_gmt_imports_seven_ordered_chapters_and_index(self):
+    def test_gmt_imports_seven_ordered_chapters_and_two_supplements(self):
         paths = imported_sources(ROOT / "books/pl/geometric_measure_theory.tex", "../../chapters/pl/geometric_measure_theory/")
-        self.assertEqual(len(paths), 8)
+        self.assertEqual(len(paths), 9)
+        self.assertEqual({p.name for p in paths if not re.match(r"\d{2}-", p.name)}, {"spis_oznaczen.tex", "indeks_definicji_i_twierdzen.tex"})
         self.assertEqual([p.name[:2] for p in paths if re.match(r"\d{2}-", p.name)], [f"{n:02}" for n in range(1, 8)])
         for path in paths:
             self.assertTrue(path.is_file(), str(path))
+
+    def test_me_does_not_depend_on_gmt_labels(self):
+        sources = corpus()
+        me_paths = set(imported_sources())
+        gmt_labels = {label for path, body in sources.items() if path not in me_paths
+                      for label in re.findall(r"\\label\{([^{}]+)\}", body)}
+        for path in me_paths:
+            body = sources[path]
+            refs = set(re.findall(r"\\(?:ref|eqref|pageref|autoref|nameref)\*?\{([^{}]+)\}", body))
+            refs.update(re.findall(r"\\hyperref\[([^\]]+)\]", body))
+            self.assertFalse(refs & gmt_labels, f"ME depends on GMT: {path.name}: {refs & gmt_labels}")
 
     def test_all_labels_unique_and_all_direct_references_resolve(self):
         sources = corpus()
