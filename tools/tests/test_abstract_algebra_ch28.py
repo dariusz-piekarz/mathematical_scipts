@@ -10,7 +10,7 @@ from sympy import (Symbol, Poly, QQ, ZZ, I, sqrt, cyclotomic_poly,
 from sympy.polys.domains import GF
 
 ROOT=Path(__file__).resolve().parents[2]
-CHAPTER=ROOT / 'chapters/pl/abstract_algebra/28-ciala-cyklotomiczne-i-wielomiany-cyklotomiczne.tex'
+CHAPTER=ROOT / 'chapters/pl/galois_theory/09-ciala-cyklotomiczne-i-wielomiany-cyklotomiczne.tex'
 if not CHAPTER.exists(): CHAPTER=Path('/mnt/data/AA-28-audyt-I-zrodlo.tex')
 SOURCE=CHAPTER.read_text(encoding='utf8')
 x=Symbol('x')
