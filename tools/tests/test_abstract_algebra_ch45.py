@@ -5,7 +5,7 @@ from pathlib import Path
 import sympy as s
 
 ROOT=Path(__file__).resolve().parents[2]
-SRC=ROOT/"chapters/pl/abstract_algebra/45-kryteria-hiperwykladnicze-i-calki-nieelementarne.tex"
+SRC=ROOT/"chapters/pl/differential_algebra/03-kryteria-hiperwykladnicze-i-calki-nieelementarne.tex"
 x,t,z=s.symbols("x t z")
 I=s.I
 
