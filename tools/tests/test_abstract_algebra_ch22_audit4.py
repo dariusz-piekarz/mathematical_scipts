@@ -7,7 +7,7 @@ import re
 import unittest
 from pathlib import Path
 
-SOURCE=(Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/22-twierdzenie-artina-i-odpowiedniosc-galois.tex').read_text(encoding='utf8')
+SOURCE=(Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory/03-twierdzenie-artina-i-odpowiedniosc-galois.tex').read_text(encoding='utf8')
 
 def add(a,b,p):
     return tuple((x+y)%p for x,y in zip(a,b))
