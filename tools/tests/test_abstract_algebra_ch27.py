@@ -5,7 +5,7 @@ import re
 import os
 from sympy import Poly, symbols
 
-DEFAULT_SOURCE = Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/27-teoria-artina-schreiera.tex'
+DEFAULT_SOURCE = Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory/08-teoria-artina-schreiera.tex'
 SOURCE = Path(os.environ.get('AA27_SOURCE', DEFAULT_SOURCE)).read_text(encoding='utf-8')
 x, t = symbols('x t')
 
