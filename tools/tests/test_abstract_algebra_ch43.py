@@ -9,7 +9,7 @@ from pathlib import Path
 import sympy as sp
 
 X,T=sp.symbols("x t")
-CHAPTER=Path(__file__).resolve().parents[2]/"chapters/pl/abstract_algebra/43-ciala-rozniczkowe-derywacje-i-rozszerzenia.tex"
+CHAPTER=Path(__file__).resolve().parents[2]/"chapters/pl/differential_algebra/01-ciala-rozniczkowe-derywacje-i-rozszerzenia.tex"
 
 def normalize(a):return sp.factor(sp.cancel(a))
 def derivative(expr,a):
