@@ -6,7 +6,7 @@ from pathlib import Path
 from itertools import product
 
 ROOT=Path(__file__).resolve().parents[2]
-SRC=ROOT/"chapters/pl/abstract_algebra/45-kryteria-hiperwykladnicze-i-calki-nieelementarne.tex"
+SRC=ROOT/"chapters/pl/differential_algebra/03-kryteria-hiperwykladnicze-i-calki-nieelementarne.tex"
 
 def clean(v):
     v=list(v)
