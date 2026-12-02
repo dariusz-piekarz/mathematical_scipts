@@ -12,7 +12,7 @@ from pathlib import Path
 import sympy as sp
 
 HERE = Path(__file__).resolve()
-REPO_CHAPTER = HERE.parents[2] / 'chapters/pl/abstract_algebra/39-wymiar-krulla-i-lancuchy-idealow-pierwszych.tex' if len(HERE.parents) > 2 else None
+REPO_CHAPTER = HERE.parents[2] / 'chapters/pl/abstract_algebra/23-wymiar-krulla-i-lancuchy-idealow-pierwszych.tex' if len(HERE.parents) > 2 else None
 LOCAL_CHAPTER = HERE.parent / 'AA-39-audyt-II-zrodlo.tex'
 SOURCE = Path(os.environ.get('AA39_SOURCE', str(REPO_CHAPTER if REPO_CHAPTER and REPO_CHAPTER.exists() else LOCAL_CHAPTER)))
 
