@@ -7,7 +7,7 @@ from pathlib import Path
 import re, unittest
 import sympy as sp
 
-SRC=Path(__file__).resolve().parents[2]/"chapters/pl/abstract_algebra/46-rozszerzenia-picarda-vessiota-i-rozniczkowa-teoria-galois.tex"
+SRC=Path(__file__).resolve().parents[2]/"chapters/pl/differential_algebra/04-rozszerzenia-picarda-vessiota-i-rozniczkowa-teoria-galois.tex"
 x,t=sp.symbols("x t")
 I=sp.I
 def d(z,dt):
