@@ -10,8 +10,8 @@ import unittest
 from fractions import Fraction
 from pathlib import Path
 
-ROOT=Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra'
-SRC=ROOT/'22-twierdzenie-artina-i-odpowiedniosc-galois.tex'
+ROOT=Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory'
+SRC=ROOT/'03-twierdzenie-artina-i-odpowiedniosc-galois.tex'
 S=SRC.read_text(encoding='utf8')
 POSSIBLE={tuple(x) for x in itertools.permutations(range(3))}
 E=(0,1,2)
