@@ -10,7 +10,7 @@ from pathlib import Path
 import sympy as s
 
 ROOT=Path(__file__).resolve().parents[2]
-SOURCE=ROOT/"chapters/pl/abstract_algebra/48-wymierna-galaz-kovacica-dla-potencjalow-wymiernych.tex"
+SOURCE=ROOT/"chapters/pl/differential_algebra/06-wymierna-galaz-kovacica-dla-potencjalow-wymiernych.tex"
 x=s.symbols("x")
 
 def equal(a,b):
