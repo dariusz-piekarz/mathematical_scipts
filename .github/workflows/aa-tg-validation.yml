@@ -1,0 +1,55 @@
+name: AA TG validation (ITER6)
+on:
+  workflow_dispatch:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - '.github/workflows/aa-tg-validation.yml'
+      - 'books/pl/abstract_algebra.tex'
+      - 'books/pl/galois_theory.tex'
+      - 'chapters/pl/abstract_algebra/**'
+      - 'chapters/pl/galois_theory/**'
+      - 'latex/**'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record revision
+        run: git rev-parse HEAD | tee validated-revision.txt
+      - name: Install TeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-polish
+      - name: Compile until auxiliary files stabilize
+        working-directory: books/pl
+        run: |
+          set -eu
+          previous=""
+          stable=0
+          for pass in 1 2 3 4 5 6 7 8; do
+            for book in galois_theory abstract_algebra; do
+              pdflatex -interaction=nonstopmode -halt-on-error -file-line-error "$book.tex"
+            done
+            current=$(sha256sum galois_theory.aux abstract_algebra.aux galois_theory.toc abstract_algebra.toc)
+            if [ "$current" = "$previous" ]; then stable=1; break; fi
+            previous="$current"
+          done
+          test "$stable" = 1
+          for book in galois_theory abstract_algebra; do
+            test -s "$book.pdf"
+            if grep -Ei 'undefined (references|citations)|Reference .* undefined|multiply defined|Rerun to get cross-references right|No file .*\.aux|No file .*\.AUX' "$book.log"; then exit 1; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aa-tg-validation
+          path: |
+            validated-revision.txt
+            books/pl/abstract_algebra.pdf
+            books/pl/abstract_algebra.log
+            books/pl/galois_theory.pdf
+            books/pl/galois_theory.log
