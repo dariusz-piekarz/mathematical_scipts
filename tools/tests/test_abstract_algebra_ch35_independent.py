@@ -10,7 +10,7 @@ import sympy as sp
 
 X=sp.Symbol('X')
 ROOT=Path(__file__).resolve().parents[2]
-CHAPTER=ROOT/'chapters/pl/abstract_algebra/35-redukcja-modulo-p-i-cykle-frobeniusa.tex'
+CHAPTER=ROOT/'chapters/pl/galois_theory/15-redukcja-modulo-p-i-cykle-frobeniusa.tex'
 if not CHAPTER.is_file():
     CHAPTER=Path(__file__).resolve().parent/'AA-35-audyt-II-zrodlo.tex'
 F={
