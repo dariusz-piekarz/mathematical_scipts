@@ -7,7 +7,7 @@ import re
 import unittest
 from pathlib import Path
 
-SRC = (Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/22-twierdzenie-artina-i-odpowiedniosc-galois.tex')
+SRC = (Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory/03-twierdzenie-artina-i-odpowiedniosc-galois.tex')
 S = SRC.read_text(encoding='utf-8')
 
 # F_16 = F_2[x] / (x^4+x+1), with x represented by binary 0010.
