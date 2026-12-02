@@ -11,7 +11,7 @@ from pathlib import Path
 import sympy as S
 
 ROOT = Path(__file__).resolve().parent
-SRC = (ROOT.parents[1] / "chapters/pl/abstract_algebra/37-algebraiczna-niezaleznosc-i-bazy-transcendencji.tex").read_text(encoding="utf-8")
+SRC = (ROOT.parents[1] / "chapters/pl/abstract_algebra/21-algebraiczna-niezaleznosc-i-bazy-transcendencji.tex").read_text(encoding="utf-8")
 u, v, w, t, X, Y, Z = S.symbols('u v w t X Y Z')
 
 
