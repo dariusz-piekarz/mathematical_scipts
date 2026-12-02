@@ -41,13 +41,14 @@ class IntegralNotation(unittest.TestCase):
                            r"$\int_{\partial^* A}\omega$"):
             self.assertEqual(list(missing_differentials(expression)), [])
 
-    def test_all_catalogued_rtpc_chapters(self):
+    def test_all_catalogued_rtpc_and_ru_chapters(self):
         catalog = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))
-        book = next(b for b in catalog["books"]
-                    if b["id"] == "extended_differentiation_integration" and b["language"] == "pl")
-        self.assertTrue(book["chapters"])
+        books = [b for b in catalog["books"]
+                 if b["id"] in {"extended_differentiation_integration", "fractional_calculus"} and b["language"] == "pl"]
+        self.assertEqual(len(books), 2)
+        self.assertTrue(all(b["chapters"] for b in books))
         failures = []
-        for path in book["chapters"]:
+        for path in (p for book in books for p in book["chapters"]):
             source = (ROOT / path).read_text(encoding="utf-8")
             failures.extend(f"{path}:{line}: {expr}" for line, expr in missing_differentials(source))
         self.assertFalse(failures, "\n".join(failures))
