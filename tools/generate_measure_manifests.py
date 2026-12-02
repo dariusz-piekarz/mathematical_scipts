@@ -9,18 +9,30 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--book", choices=("ME", "GMT"))
+    parser.add_argument("--batch-size", type=int, default=5)
     args = parser.parse_args()
+    if args.batch_size < 1:
+        parser.error("--batch-size must be positive")
+    selected = {"ME": "measure_theory", "GMT": "geometric_measure_theory"}
     books = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))["books"]
     failed = False
     def record(path):
         data = (ROOT / path).read_bytes()
         return {"path": path, "sha256": hashlib.sha256(data).hexdigest(), "size_bytes": len(data)}
+    def records(paths):
+        result = []
+        for start in range(0, len(paths), args.batch_size):
+            result.extend(record(p) for p in paths[start:start + args.batch_size])
+        return result
     for book in books:
         if book["id"] not in ("measure_theory", "geometric_measure_theory"):
             continue
+        if args.book and book["id"] != selected[args.book]:
+            continue
         manifest = {"version": 1, "language": book["language"], "book": book["entrypoint"],
-                    "chapters": [record(p) for p in book["chapters"]],
-                    "supplements": [record(p) for p in book["supplements"]]}
+                    "chapters": records(book["chapters"]),
+                    "supplements": records(book["supplements"])}
         target = ROOT / "catalog" / (book["id"] + "_manifest.json")
         output = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
         if args.check:
