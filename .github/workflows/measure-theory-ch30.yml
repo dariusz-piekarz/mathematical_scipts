@@ -1,4 +1,4 @@
-name: Measure theory chapter 30 stabilization
+name: Geometric measure theory chapter 07 stabilization
 
 on:
   push:
@@ -20,13 +20,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: measure-ch30-${{ github.ref }}
+  group: gmt-ch07-${{ github.ref }}
   # A newer verification of this branch supersedes a stalled older run.
   cancel-in-progress: true
 
 jobs:
   tests:
-    name: Chapter 30 source and mathematical regressions
+    name: GMT chapter 07 source and mathematical regressions
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,7 +35,7 @@ jobs:
           python-version: '3.12'
       - name: Validate test script syntax
         run: python -m py_compile tools/tests/test_measure_theory_ch30.py
-      - name: Run chapter 30 finite model and source regressions
+      - name: Run GMT chapter 07 finite model and source regressions
         run: python -m unittest discover -s tools/tests -p 'test_measure_theory_ch30.py' -v
       - name: Run historical migration regressions
         run: python -m unittest discover -s tools/tests -p 'test_measure_theory_migrated_ch30.py' -v
@@ -43,7 +43,7 @@ jobs:
         run: python -m unittest discover -s tools/tests -p 'test_measure_theory_book_integrity.py' -v
 
   pdf:
-    name: Chapter 30 and complete measure theory PDF
+    name: GMT chapter 07 and complete measure theory PDF
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -67,12 +67,13 @@ jobs:
           pdf = Path('books/pl/measure_theory.pdf')
           log = Path('books/pl/measure_theory.log')
           assert pdf.is_file() and pdf.stat().st_size > 10000, 'Missing or empty book PDF'
-          content = log.read_text(encoding='utf-8', errors='replace')
+          content = log.read_text(encoding='utf-8', errors='replace') + '\n' + Path('books/pl/geometric_measure_theory.log').read_text(encoding='utf-8', errors='replace')
+          assert Path('books/pl/geometric_measure_theory.pdf').stat().st_size > 10000
           for phrase in ('There were undefined references', 'There were undefined citations', 'Rerun to get cross-references right'):
               assert phrase not in content, f'Unresolved full-book cross-reference: {phrase}'
           print('Full book PDF:', pdf.stat().st_size, 'bytes, no unresolved references')
           PY
-      - name: Generate isolated chapter 30 with verified external cross-references
+      - name: Generate isolated GMT chapter 07 with verified external cross-references
         run: |
           python - <<'PY'
           import re
@@ -86,7 +87,7 @@ jobs:
           needed = referenced - own
           assert own, 'Missing local labels'  # A self-contained chapter may have no external references.
 
-          # The full book is compiled first; import only chapter 30's
+          # The full book is compiled first; import only GMT chapter 07's
           # external references from the full book.
           aux = (root / 'geometric_measure_theory.aux').read_text(encoding='utf-8')
           selected = []
@@ -118,9 +119,9 @@ jobs:
               r'\setcounter{chapter}{6}' + '\n' + chapter_input + '\n' +
               r'\end{document}' + '\n', encoding='utf-8'
           )
-          print(f'Imported {len(selected)} external chapter 30 labels; retained {len(own)} local labels')
+          print(f'Imported {len(selected)} external GMT chapter 07 labels; retained {len(own)} local labels')
           PY
-      - name: Compile isolated chapter 30 PDF and verify cross-references
+      - name: Compile isolated GMT chapter 07 PDF and verify cross-references
         run: |
           cd books/pl
           latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error geometric_measure_theory_ch07.tex
@@ -156,15 +157,15 @@ jobs:
           assert 4 <= chapter_pages <= 120, f'Unexpected chapter PDF size: {chapter_pages} pages'
           print(f'Valid PDF page counts: book={book_pages}, chapter={chapter_pages}')
           PY
-          mkdir -p books/pl/ch30_previews
+          mkdir -p books/pl/gmt_ch07_previews
           count=$(pdfinfo books/pl/geometric_measure_theory_ch07.pdf | awk '/^Pages:/ {print $2}')
           for n in $(seq 1 "$count"); do
-            pdftoppm -f "$n" -l "$n" -singlefile -r 100 -png               books/pl/geometric_measure_theory_ch07.pdf "books/pl/ch30_previews/chapter_p${n}"
+            pdftoppm -f "$n" -l "$n" -singlefile -r 100 -png               books/pl/geometric_measure_theory_ch07.pdf "books/pl/gmt_ch07_previews/chapter_p${n}"
           done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: measure-theory-ch30-pdf-and-logs
+          name: geometric-measure-theory-ch07-pdf-and-logs
           if-no-files-found: warn
           retention-days: 14
           path: |
@@ -174,7 +175,7 @@ jobs:
             books/pl/geometric_measure_theory.log
             books/pl/geometric_measure_theory_ch07.pdf
             books/pl/geometric_measure_theory_ch07.log
-            books/pl/ch30_previews/*.png
+            books/pl/gmt_ch07_previews/*.png
 
   report-statuses:
     name: Publish tests and PDF results as readable commit statuses
@@ -196,8 +197,8 @@ jobs:
           from urllib.request import Request, urlopen
 
           outcomes = {
-              'measure-theory/ch30-regressions': os.environ['TESTS_OUTCOME'],
-              'measure-theory/ch30-pdf': os.environ['PDF_OUTCOME'],
+              'geometric-measure-theory/ch07-regressions': os.environ['TESTS_OUTCOME'],
+              'geometric-measure-theory/ch07-pdf': os.environ['PDF_OUTCOME'],
           }
           url = (
               f"{os.environ['GITHUB_API_URL']}/repos/"
@@ -224,7 +225,7 @@ jobs:
                       'Accept': 'application/vnd.github+json',
                       'X-GitHub-Api-Version': '2022-11-28',
                       'Content-Type': 'application/json',
-                      'User-Agent': 'measure-theory-ch30-ci',
+                      'User-Agent': 'geometric-measure-theory-ch07-ci',
                   },
                   method='POST',
               )
