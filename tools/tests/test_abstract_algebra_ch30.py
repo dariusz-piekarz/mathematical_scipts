@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 import sympy as sp
 
-REPO_SOURCE = Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/30-konstrukcje-cyrklem-i-linijka-oraz-wielokaty-foremne.tex'
+REPO_SOURCE = Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory/11-konstrukcje-cyrklem-i-linijka-oraz-wielokaty-foremne.tex'
 LOCAL_SOURCE = Path('/mnt/data/AA-30-audyt-II-zrodlo.tex')
 SRC = REPO_SOURCE if REPO_SOURCE.exists() else LOCAL_SOURCE
 TEXT = SRC.read_text(encoding='utf-8')
