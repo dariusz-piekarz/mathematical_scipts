@@ -10,7 +10,7 @@ import re
 import unittest
 import sympy as sp
 
-SRC = Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/38-lemat-normalizacyjny-noether.tex'
+SRC = Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/22-lemat-normalizacyjny-noether.tex'
 if not SRC.exists(): SRC=Path(__file__).with_name('AA-38-audyt-II-zrodlo.tex')
 TEXT=SRC.read_text(encoding='utf-8')
 u,v,t=sp.symbols('u v t')
