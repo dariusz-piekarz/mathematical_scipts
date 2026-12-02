@@ -8,7 +8,7 @@ import re
 import unittest
 from pathlib import Path
 
-SOURCE = Path(__file__).resolve().parents[2] / "chapters/pl/abstract_algebra/42-lemat-schura-charaktery-i-ortogonalnosc.tex"
+SOURCE = Path(__file__).resolve().parents[2] / "chapters/pl/representation_theory/02-lemat-schura-charaktery-i-ortogonalnosc.tex"
 S3 = tuple(itertools.permutations(range(3)))
 E = (0, 1, 2)
 def mul(p, q):
