@@ -6,7 +6,7 @@ import unittest
 from fractions import Fraction
 from pathlib import Path
 
-TEXT=(Path(__file__).resolve().parents[2]/'chapters/pl/abstract_algebra/20-rozszerzenia-cial-i-ciala-rozkladu-wielomianow.tex').read_text(encoding='utf8')
+TEXT=(Path(__file__).resolve().parents[2]/'chapters/pl/galois_theory/01-rozszerzenia-cial-i-ciala-rozkladu-wielomianow.tex').read_text(encoding='utf8')
 
 def mul(a,b,p,f):
     n=len(f)-1
