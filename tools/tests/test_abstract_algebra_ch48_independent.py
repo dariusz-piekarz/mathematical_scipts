@@ -10,7 +10,7 @@ import unittest
 from itertools import product
 
 ROOT=Path(__file__).resolve().parents[2]
-SOURCE=ROOT/"chapters/pl/abstract_algebra/48-wymierna-galaz-kovacica-dla-potencjalow-wymiernych.tex"
+SOURCE=ROOT/"chapters/pl/differential_algebra/06-wymierna-galaz-kovacica-dla-potencjalow-wymiernych.tex"
 
 def add(p,q):
     output=dict(p)
