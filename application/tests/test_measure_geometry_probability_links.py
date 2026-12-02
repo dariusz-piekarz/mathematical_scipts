@@ -20,7 +20,7 @@ EXPECTED = {
     "ME-27": {"DG-11::def:miara-riemannowska", "DG-11::thm:element-objetosci-globalny"},
     "ME-28": {"DG-11::thm:calka-podrozmaitosc", "DG-01::wn:submersja-lokalnie",
               "DG-15::thm:sard"},
-    "ME-31": {"DG-01::def:wiazka-wektorowa"},
+    "ME-30": {"DG-01::def:wiazka-wektorowa"},
     "P1-02": {"ME-03::thm:extension-caratheodory", "ME-12::thm:product-measure-12"},
     "P1-07": {"ME-22::thm:portmanteau-22", "ME-08::thm:vitali-l1"},
     "P1-10": {"ME-18::thm:RN-sigfin-18", "ME-14::thm:riesz-fischer-14"},
