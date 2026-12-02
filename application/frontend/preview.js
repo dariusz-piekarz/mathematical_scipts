@@ -113,6 +113,9 @@ function buildProsePreview(container, source, moduleId) {
       // Table-of-contents writes are metadata, not visible prose or headings.
       if(command==='addcontentsline'){group();group();group();continue;}
       if(command==='addtocontents'){group();group();continue;}
+      // Running page headers are print metadata, not reader content.
+      if(['chaptermark','sectionmark','subsectionmark','markright'].includes(command)){group();continue;}
+      if(command==='markboth'){group();group();continue;}
       if(command==='phantomsection')continue;
       if(['setcounter','addtocounter'].includes(command)){group();group();continue;}
       if(['stepcounter','refstepcounter'].includes(command)){group();continue;}
