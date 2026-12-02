@@ -7,7 +7,7 @@ from pathlib import Path
 import sympy as s
 
 HERE=Path(__file__).resolve().parent
-SRC=(Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/23-slad-norma-i-wyroznik.tex').read_text(encoding='utf8')
+SRC=(Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory/04-slad-norma-i-wyroznik.tex').read_text(encoding='utf8')
 X=s.Symbol('X');t=s.Symbol('t')
 
 
@@ -29,7 +29,7 @@ def trace_form(p,f):
 
 class SourceInvariants(unittest.TestCase):
     def test_01_sources_unchanged(self):
-        self.assertEqual(SRC,(Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/23-slad-norma-i-wyroznik.tex').read_text(encoding='utf8'))
+        self.assertEqual(SRC,(Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory/04-slad-norma-i-wyroznik.tex').read_text(encoding='utf8'))
     def test_02_theorem_environment_balanced(self):
         for typ in ('twierdzenie','lemat','definicja','przyklad','uwaga','proof'):
             self.assertEqual(SRC.count(r'\begin{'+typ+'}'),SRC.count(r'\end{'+typ+'}'))
