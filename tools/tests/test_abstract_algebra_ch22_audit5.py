@@ -8,7 +8,7 @@ import re
 import unittest
 from pathlib import Path
 
-SRC = (Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/22-twierdzenie-artina-i-odpowiedniosc-galois.tex')
+SRC = (Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory/03-twierdzenie-artina-i-odpowiedniosc-galois.tex')
 S = SRC.read_text(encoding='utf-8')
 
 class FiniteField:
