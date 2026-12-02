@@ -124,15 +124,20 @@ class TestAA31DerivationsQuotientsLocalization(unittest.TestCase):
         import json
         root = Path(__file__).resolve().parents[2]
         catalog = json.loads((root / "catalog/books.json").read_text(encoding="utf-8"))
-        expected = next(book["chapters"] for book in catalog["books"]
-                        if book["id"] == "abstract_algebra" and book["language"] == "pl")
-        self.assertGreaterEqual(len(expected), 67)
-        self.assertEqual(sorted(p.relative_to(root).as_posix() for p in list(base.glob("[0-9][0-9]-*.tex"))),
-                         sorted(expected))
+        ids = {"abstract_algebra": 26, "galois_theory": 16,
+               "representation_theory": 5, "lie_algebras": 17,
+               "differential_algebra": 8}
+        for book_id, count in ids.items():
+            expected = next(book["chapters"] for book in catalog["books"]
+                            if book["id"] == book_id and book["language"] == "pl")
+            self.assertGreaterEqual(len(expected), count)
+            actual = (root / "chapters/pl" / book_id).glob("[0-9][0-9]-*.tex")
+            self.assertEqual(sorted(p.relative_to(root).as_posix() for p in actual),
+                             sorted(expected))
         sources={
             9:(base/"09-pierscienie-idealy-i-homomorfizmy.tex").read_text(encoding="utf-8"),
             12:(base/"12-pierwiastniki-idealow-i-lokalizacja-pierscieni.tex").read_text(encoding="utf-8"),
-            43:(base/"43-ciala-rozniczkowe-derywacje-i-rozszerzenia.tex").read_text(encoding="utf-8"),
+            43:(base.parent/"differential_algebra/01-ciala-rozniczkowe-derywacje-i-rozszerzenia.tex").read_text(encoding="utf-8"),
         }
         for label in ("aa:def:ideal","aa:tw:ring-quotient"):
             self.assertIn(r"\label{"+label+"}",sources[9])
