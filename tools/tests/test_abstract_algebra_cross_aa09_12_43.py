@@ -147,5 +147,27 @@ class TestAA31DerivationsQuotientsLocalization(unittest.TestCase):
             self.assertIn(r"\label{"+label+"}",sources[43])
 
 
+
+    def test_split_global_label_integrity(self):
+        import json
+        import re
+        from collections import defaultdict
+        root = Path(__file__).resolve().parents[2]
+        books = json.loads((root / "catalog/books.json").read_text(encoding="utf-8"))["books"]
+        ids = {"abstract_algebra", "galois_theory", "representation_theory",
+               "lie_algebras", "differential_algebra"}
+        paths = [p for b in books if b["language"] == "pl" and b["id"] in ids
+                 for p in b["chapters"]]
+        self.assertEqual(len(paths), len(set(paths)))
+        labels = defaultdict(list)
+        for p in paths:
+            source = (root / p).read_text(encoding="utf-8")
+            source = re.sub(r"(?<!\\)%[^\n]*", "", source)
+            for match in re.finditer(r"\\label\{([^{}]+)\}", source):
+                labels[match.group(1)].append(p)
+        duplicates = {k: v for k, v in labels.items() if len(v) > 1}
+        self.assertFalse(duplicates, f"Duplicate algebra labels: {duplicates}")
+
+
 if __name__=="__main__":
     unittest.main()
