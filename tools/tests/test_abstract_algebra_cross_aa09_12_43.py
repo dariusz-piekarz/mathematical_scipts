@@ -169,5 +169,32 @@ class TestAA31DerivationsQuotientsLocalization(unittest.TestCase):
         self.assertFalse(duplicates, f"Duplicate algebra labels: {duplicates}")
 
 
+
+    def test_split_global_reference_integrity(self):
+        import json
+        import re
+        root = Path(__file__).resolve().parents[2]
+        books = json.loads((root / "catalog/books.json").read_text(encoding="utf-8"))["books"]
+        ids = {"abstract_algebra", "galois_theory", "representation_theory",
+               "lie_algebras", "differential_algebra"}
+        paths = {p for b in books if b["language"] == "pl" and b["id"] in ids
+                 for p in b["chapters"]}
+        def source(p):
+            return re.sub(r"(?<!\\)%[^\n]*", "", p.read_text(encoding="utf-8"))
+        # Include external Atlas sources, not just the five migrated books.
+        labels = set()
+        for p in root.rglob("*.tex"):
+            labels.update(re.findall(r"\\label\{([^{}]+)\}", source(p)))
+        missing = []
+        for p in sorted(paths):
+            for m in re.finditer(r"\\(?:ref|eqref|autoref|pageref|cref|Cref)\*?\{([^{}]+)\}", source(root / p)):
+                for key in m.group(1).split(","):
+                    key = key.strip()
+                    # Dynamic macro arguments are checked by the TeX build.
+                    if "\\" not in key and "#" not in key and key not in labels:
+                        missing.append((p, key))
+        self.assertFalse(missing, f"Unresolved algebra references: {missing}")
+
+
 if __name__=="__main__":
     unittest.main()
