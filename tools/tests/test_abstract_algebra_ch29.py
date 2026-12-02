@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from sympy import mobius, divisors
 
-SRC = Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/29-struktura-cial-skonczonych-i-wielomiany-nierozkladalne.tex'
+SRC = Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory/10-struktura-cial-skonczonych-i-wielomiany-nierozkladalne.tex'
 TEXT = SRC.read_text(encoding='utf-8')
 
 class Field:
