@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest,re
 from itertools import product
 
-SRC=Path(__file__).resolve().parents[2]/"chapters/pl/abstract_algebra/47-algorytmy-rischa-i-kovacica.tex"
+SRC=Path(__file__).resolve().parents[2]/"chapters/pl/differential_algebra/05-algorytmy-rischa-i-kovacica.tex"
 
 def clean(A):
     A=list(A)
