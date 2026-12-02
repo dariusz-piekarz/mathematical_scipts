@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,7 +19,7 @@ def main():
     books = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))["books"]
     failed = False
     def record(path):
-        data = (ROOT / path).read_bytes()
+        data = subprocess.check_output(["git", "show", f"HEAD:{path}"], cwd=ROOT)
         return {"path": path, "sha256": hashlib.sha256(data).hexdigest(), "size_bytes": len(data)}
     def records(paths):
         result = []
