@@ -10,7 +10,7 @@ import re
 import unittest
 from pathlib import Path
 
-SRC = (Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/21-zanurzenia-automorfizmy-i-rozszerzenia-galois.tex')
+SRC = (Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory/02-zanurzenia-automorfizmy-i-rozszerzenia-galois.tex')
 S = SRC.read_text(encoding='utf-8')
 
 # Coefficients of F_p[X]/(irreducible monic polynomial mod), in increasing degree.
