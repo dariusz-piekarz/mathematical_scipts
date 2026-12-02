@@ -7,6 +7,9 @@ on:
     paths:
       - "chapters/pl/geometric_measure_theory/01-twierdzenia-pokryciowe-vitaliego-i-besicovitcha.tex"
       - "books/pl/measure_theory.tex"
+      - "books/pl/geometric_measure_theory.tex"
+      - "chapters/pl/measure_theory/**"
+      - "chapters/pl/geometric_measure_theory/**"
       - "tools/tests/test_measure_theory_ch24.py"
       - "tools/tests/test_measure_theory_book_integrity.py"
       - ".github/workflows/measure-theory-ch24.yml"
@@ -46,10 +49,11 @@ jobs:
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
             latexmk lmodern texlive-latex-base texlive-latex-recommended \
             texlive-latex-extra texlive-fonts-recommended texlive-lang-polish poppler-utils
-      - name: Compile complete 31-chapter book with cross-references
+      - name: Compile ME then GMT with cross-references
         run: |
           cd books/pl
           latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error measure_theory.tex
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error geometric_measure_theory.tex
       - name: Verify book log and output PDF
         run: |
           python - <<'PY'
@@ -78,7 +82,7 @@ jobs:
 
           # The full book is compiled first; import only chapter 24's
           # external references from the full book.
-          aux = (root / 'measure_theory.aux').read_text(encoding='utf-8')
+          aux = (root / 'geometric_measure_theory.aux').read_text(encoding='utf-8')
           selected = []
           found = set()
           for line in aux.splitlines():
@@ -88,21 +92,24 @@ jobs:
                   assert label not in found, f'Duplicate label: {label}'
                   selected.append(line)
                   found.add(label)
-          assert needed == found, f'Missing external labels: {sorted(needed - found)}'
-          (root / 'measure_theory_ch24_external.aux').write_text(
+          me_aux = (root / 'measure_theory.aux').read_text(encoding='utf-8')
+          me_selected = [line for line in me_aux.splitlines() if (m := re.match(r'\\newlabel\{([^}]+)\}', line)) and m.group(1) in needed - found]
+          assert needed == found | {re.match(r'\\newlabel\{([^}]+)\}', line).group(1) for line in me_selected}
+          (root / 'gmt01_me_external.aux').write_text('\n'.join(me_selected) + '\n', encoding='utf-8')
+          (root / 'geometric_measure_theory_ch01_external.aux').write_text(
               r'\relax' + '\n' + '\n'.join(selected) + '\n', encoding='utf-8'
           )
 
-          master = (root / 'measure_theory.tex').read_text(encoding='utf-8')
+          master = (root / 'geometric_measure_theory.tex').read_text(encoding='utf-8')
           marker = r'\begin{document}'
           assert marker in master
-          header = master.split(marker, 1)[0]
-          external = r'\usepackage{xr-hyper}' + '\n' + \
-              r'\externaldocument{measure_theory_ch24_external}[measure_theory.pdf]'
+          header = master.split(marker, 1)[0].split(r'\externaldocument[me-]', 1)[0]
+          external = '' + \
+              r'\externaldocument{geometric_measure_theory_ch01_external}[geometric_measure_theory.pdf]' + '\n' + r'\externaldocument{gmt01_me_external}[measure_theory.pdf]'
           chapter_input = r'\input{../../chapters/pl/geometric_measure_theory/01-twierdzenia-pokryciowe-vitaliego-i-besicovitcha.tex}'
-          (root / 'measure_theory_ch24.tex').write_text(
+          (root / 'geometric_measure_theory_ch01.tex').write_text(
               header + external + '\n' + marker + '\n' + r'\mainmatter' + '\n' +
-              r'\setcounter{chapter}{23}' + '\n' + chapter_input + '\n' +
+              r'\setcounter{chapter}{0}' + '\n' + chapter_input + '\n' +
               r'\end{document}' + '\n', encoding='utf-8'
           )
           print(f'Imported {len(selected)} external chapter 24 labels; retained {len(own)} local labels')
@@ -110,11 +117,11 @@ jobs:
       - name: Compile isolated chapter 24 PDF and verify cross-references
         run: |
           cd books/pl
-          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error measure_theory_ch24.tex
-          test -s measure_theory_ch24.pdf
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error geometric_measure_theory_ch01.tex
+          test -s geometric_measure_theory_ch01.pdf
           python - <<'PY'
           from pathlib import Path
-          log = Path('measure_theory_ch24.log').read_text(encoding='utf-8', errors='replace')
+          log = Path('geometric_measure_theory_ch01.log').read_text(encoding='utf-8', errors='replace')
           forbidden = (
               'There were undefined references',
               'There were undefined citations',
@@ -137,16 +144,16 @@ jobs:
               return int(line.split(':', 1)[1].strip())
 
           book = Path('books/pl/measure_theory.pdf')
-          chapter = Path('books/pl/measure_theory_ch24.pdf')
+          chapter = Path('books/pl/geometric_measure_theory_ch01.pdf')
           book_pages, chapter_pages = pages(book), pages(chapter)
           assert book_pages >= 100, f'Unexpectedly short full book: {book_pages} pages'
           assert 4 <= chapter_pages <= 25, f'Unexpected chapter PDF size: {chapter_pages} pages'
           print(f'Valid PDF page counts: book={book_pages}, chapter={chapter_pages}')
           PY
           mkdir -p books/pl/ch24_previews
-          count=$(pdfinfo books/pl/measure_theory_ch24.pdf | awk '/^Pages:/ {print $2}')
+          count=$(pdfinfo books/pl/geometric_measure_theory_ch01.pdf | awk '/^Pages:/ {print $2}')
           for n in $(seq 1 "$count"); do
-            pdftoppm -f "$n" -l "$n" -singlefile -r 100 -png               books/pl/measure_theory_ch24.pdf "books/pl/ch24_previews/chapter_p${n}"
+            pdftoppm -f "$n" -l "$n" -singlefile -r 100 -png               books/pl/geometric_measure_theory_ch01.pdf "books/pl/ch24_previews/chapter_p${n}"
           done
       - uses: actions/upload-artifact@v4
         if: always()
@@ -157,8 +164,10 @@ jobs:
           path: |
             books/pl/measure_theory.pdf
             books/pl/measure_theory.log
-            books/pl/measure_theory_ch24.pdf
-            books/pl/measure_theory_ch24.log
+            books/pl/geometric_measure_theory.pdf
+            books/pl/geometric_measure_theory.log
+            books/pl/geometric_measure_theory_ch01.pdf
+            books/pl/geometric_measure_theory_ch01.log
             books/pl/ch24_previews/*.png
 
   report-statuses:
