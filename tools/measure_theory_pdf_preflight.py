@@ -106,7 +106,10 @@ def audit(filename, index_source=INDEX_SOURCE):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("pdf")
-    errors = audit(parser.parse_args().pdf)
+    parser.add_argument("--book", choices=("measure_theory", "geometric_measure_theory"), default="measure_theory")
+    args = parser.parse_args()
+    index_source = INDEX_SOURCE.parent.parent.parent / args.book / "supplements" / INDEX_SOURCE.name
+    errors = audit(args.pdf, index_source=index_source)
     for error in errors:
         print("ERROR:", error)
     print(f"Preflight errors: {len(errors)}")
