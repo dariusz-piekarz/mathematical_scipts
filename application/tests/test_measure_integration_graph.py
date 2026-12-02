@@ -7,6 +7,7 @@ import sqlite3
 import tempfile
 import unittest
 
+from tests.canonical_migration_fixture import ALIASES
 from backend.graph_coverage import graph_coverage
 from backend.latex_parser import build_database, masked_source, module_id
 
@@ -29,7 +30,7 @@ class MeasureIntegrationGraphTest(unittest.TestCase):
             ("RTPC-05", "it:thm:mcshane-absolute"),
             ("RTPC-06", "ma1:kh:thm:kh-acgstar-characterization"),
             ("RTPC-08", "tw:denjoy-szeroka-ftc"),
-            ("ME-26", "thm:hausdorff-borel-26"),
+            ("GMT-03", "thm:hausdorff-borel-26"),
             ("RTPC-13", "ch:daniell-stone-32"),
             ("RTPC-13", "it:thm:daniell-stone"),
             ("ME-07", "ch:calkowanie-lebesgue"),
@@ -51,7 +52,8 @@ class MeasureIntegrationGraphTest(unittest.TestCase):
         )
         needed = {doc for source, target, _ in expected for doc in (source, target)}
         needed.update(doc for doc, _ in migrated_targets)
-        needed.update("ME-%02d" % n for n in range(1, 31))
+        needed.update("ME-%02d" % n for n in range(1, 24))
+        needed.update("GMT-%02d" % n for n in range(1, 8))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
         for book in catalog["books"]:
@@ -70,7 +72,7 @@ class MeasureIntegrationGraphTest(unittest.TestCase):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(source_path.read_bytes())
             db = Path(tmp) / "index.db"
-            build_database(root, db, recursive=True)
+            build_database(root, db, recursive=True, alias_file=ALIASES)
             with closing(sqlite3.connect(db)) as con, con:
                 for owner, label in migrated_targets:
                     with self.subTest(migrated_owner=owner, label=label):

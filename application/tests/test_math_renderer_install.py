@@ -17,8 +17,8 @@ class MathRendererInstallTest(unittest.TestCase):
         self.dest = self.root / "frontend/vendor/katex"
         preambles = Path(__file__).resolve().parents[1] / "config/preambles"
         shutil.copytree(preambles, self.root / "config/preambles")
-        chapter = Path(__file__).resolve().parents[2] / "chapters/pl/mathematical_analysis_i/36-calka-kurzweila-henstocka.tex"
-        target = self.root.parent / "chapters/pl/mathematical_analysis_i" / chapter.name
+        chapter = Path(__file__).resolve().parents[2] / "chapters/pl/extended_differentiation_integration/04-calka-kurzweila-henstocka.tex"
+        target = self.root.parent / "chapters/pl/extended_differentiation_integration" / chapter.name
         target.parent.mkdir(parents=True)
         shutil.copyfile(chapter, target)
         # Later declarations must not be visible in a header profile.
@@ -51,14 +51,14 @@ class MathRendererInstallTest(unittest.TestCase):
         profiles = self.profiles()
         for letter in "RCK":
             self.assertEqual(profiles["AM1"]["\\" + letter], r"\mathbb " + letter)
-        chapter = profiles["AM1-36"]
+        chapter = profiles["RTPC-04"]
         self.assertEqual(chapter[r"\HK"], r"\mathrm{KH}")
         self.assertEqual(chapter[r"\Var"], r"\operatorname{Var}")
         self.assertEqual(chapter[r"\ind"], r"\chi_{#1}")
         self.assertNotIn(r"\HK", profiles["AM1"])
-        self.assertNotIn(r"\R", profiles["AM1-99"])
-        self.assertNotIn(r"\late", profiles["AM1-99"])
-        self.assertEqual(profiles["AM1-99"][r"\localtest"], r"\mathcal{#1}")
+        self.assertNotIn(r"\R", profiles["RTPC-99"])
+        self.assertNotIn(r"\late", profiles["RTPC-99"])
+        self.assertEqual(profiles["RTPC-99"][r"\localtest"], r"\mathcal{#1}")
 
     def test_multiline_literal_macros_and_comments(self):
         macros = {}

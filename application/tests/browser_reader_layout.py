@@ -744,7 +744,7 @@ with sync_playwright() as pw:
     assert page.locator('#mathPreviewStatus').is_hidden()
 
     # Real chapter-local macros must also work in detached theorem fragments.
-    page.evaluate("() => openModule('AM1-36')")
+    page.evaluate("() => openModule('RTPC-04')")
     # Reproduce the report using the canonical chapter, not only a fixture.
     assert page.evaluate(r"() => state.currentData.latex.includes('\\begingroup')")
     # Verify a real prose anchor from the currently fetched chapter instead
@@ -762,9 +762,9 @@ with sync_playwright() as pw:
     assert r'\providecommand' not in box.inner_text()
     # The source pane must remain lossless.
     assert r'\begingroup' in page.locator('#latexSource').text_content()
-    assert page.evaluate(r"() => previewMacros('AM1-36')['\\HK']") == r"\mathrm{KH}"
+    assert page.evaluate(r"() => previewMacros('RTPC-04')['\\HK']") == r"\mathrm{KH}"
     fragment = r"$\R,\C,\K,\HK,\Var_I F,\osc_I F,\BV,\ind{A}$"
-    page.evaluate("source => renderSimplified(source, 'AM1-36')", fragment)
+    page.evaluate("source => renderSimplified(source, 'RTPC-04')", fragment)
     assert box.locator('.katex').count() == 1
     assert box.locator('.katex-error').count() == 0
     assert page.locator('#mathPreviewStatus').is_hidden()
@@ -777,7 +777,7 @@ with sync_playwright() as pw:
                  + r'{\testmacro}% comment before replacement' + '\n'
                  + r'{\frac{1}{% }' + '\n'
                  + r'2}}' + '\n' + r'Widoczny tekst: $\R$.\endgroup')
-    page.evaluate("source => renderSimplified(source, 'AM1-36')", commented)
+    page.evaluate("source => renderSimplified(source, 'RTPC-04')", commented)
     assert 'Widoczny tekst:' in box.inner_text()
     assert '2}' not in box.inner_text()
     assert r'\begingroup' not in box.inner_text()

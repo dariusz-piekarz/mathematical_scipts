@@ -33,14 +33,16 @@ class ParserTests(unittest.TestCase):
     def test_measure_theory_cutover_stable_document_identity(self):
         from backend.latex_parser import module_id, read_curated_aliases
         root = Path(__file__).resolve().parents[2]
-        jets = root / "chapters/pl/measure_theory/30-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex"
+        jets = root / "chapters/pl/geometric_measure_theory/07-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex"
         doc = parse_document(jets.read_text(encoding="utf-8"), str(jets))
-        self.assertEqual(doc.id, "ME-30")
-        self.assertEqual(module_id(jets), "ME-30")
+        self.assertEqual(doc.id, "GMT-07")
+        self.assertEqual(module_id(jets), "GMT-07")
         aliases = read_curated_aliases(root / "application/config/ALIASY_PO_SCALENIACH.json")
         historical = {key: value for key, value in aliases.items()
                       if key[0] == "" and key[1].startswith("ME-30::")}
-        self.assertEqual(len(historical), 47)
+        self.assertEqual(len(historical), 77)
+        self.assertEqual(historical[("", "ME-30::ch:dzety")],
+                         ("GMT-07", "ch:dzety"))
         self.assertEqual(historical[("", "ME-30::def:RNP-30")],
                          ("RTPC-28", "def:rnp15b"))
         self.assertEqual(historical[("", "ME-30::def:birkhoff-30")],
@@ -284,7 +286,7 @@ class ParserTests(unittest.TestCase):
             "def:op12-holomorphic-calculus",
             "def:op12-riesz-projection",
             "FA-09::cor:alaoglu-norm",
-            "AM2-38::ma2:thm:approx-stone-weierstrass",
+            "AM2-12::ma2:thm:approx-stone-weierstrass",
         ):
             self.assertIn(target, targets)
 

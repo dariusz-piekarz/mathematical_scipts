@@ -5,6 +5,7 @@ import sqlite3
 import tempfile
 import unittest
 
+from tests.canonical_migration_fixture import ALIASES, canonical_owner, reference_status
 from backend.graph_coverage import graph_coverage, reading_reference_issues
 from backend.latex_parser import build_database, module_id
 
@@ -228,7 +229,7 @@ class GraphCoverageTest(unittest.TestCase):
             "extended_differentiation_integration/22-calki-bochnera-pettisa-dunforda-i-gelfanda-oraz-miary-wektorowe.tex",
             "extended_differentiation_integration/27-miary-i-porownanie-calek.tex",
             "extended_differentiation_integration/28-rozniczkowanie-calek-wektorowych.tex",
-            "measure_theory/25-rozniczkowanie-calek-i-miar.tex",
+            "geometric_measure_theory/02-rozniczkowanie-calek-i-miar.tex",
         )
         reading = (
             ("RTPC-28", "ME-25", "thm:lebesgue-diff-25"),
@@ -249,7 +250,7 @@ class GraphCoverageTest(unittest.TestCase):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes((canonical / relative).read_bytes())
             db = Path(tmp) / "index.db"
-            build_database(root, db, recursive=True)
+            build_database(root, db, recursive=True, alias_file=ALIASES)
             with closing(sqlite3.connect(db)) as con, con:
                 report = graph_coverage(con)
                 edges = {(e["source"], e["target"]): e for e in report["edges"]}
@@ -262,17 +263,18 @@ class GraphCoverageTest(unittest.TestCase):
                         self.assertEqual(len(rows), 1)
                         self.assertEqual(rows[0][0], owner)
                         self.assertIsNotNone(rows[0][1])
-                for source, target, label in reading:
+                for original_source, original_target, label in reading:
+                    source, target = canonical_owner(original_source), canonical_owner(original_target)
                     with self.subTest(source=source, target=target, label=label):
                         rows = con.execute(
                             "SELECT status,target_document,target_entity "
                             "FROM references_tex WHERE source_document=? "
                             "AND command='atlasref' AND target_label=?",
-                            (source, target + "::" + label),
+                            (source, original_target + "::" + label),
                         ).fetchall()
                         self.assertEqual(len(rows), 1)
                         status, owner, entity = rows[0]
-                        self.assertEqual(status, "external_resolved")
+                        self.assertEqual(status, reference_status(original_target + "::" + label, target))
                         self.assertEqual(owner, target)
                         self.assertIsNotNone(entity)
                         self.assertEqual(con.execute(
@@ -291,9 +293,9 @@ class GraphCoverageTest(unittest.TestCase):
             "differential_geometry_and_topology/10-formy-rozniczkowe-orientacja-i-kohomologia-de-rhama.tex",
             "differential_geometry_and_topology/11-tensor-metryczny-dlugosc-i-miara.tex",
             "differential_geometry_and_topology/15-twierdzenie-sarda-i-transwersalnosc.tex",
-            "measure_theory/27-miary-na-rozmaitosciach-ujecie-miarowo-teoretyczne.tex",
-            "measure_theory/28-wzor-na-pole-powierzchni-krotnosci-i-koobszar.tex",
-            "measure_theory/30-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex",
+            "geometric_measure_theory/04-miary-na-rozmaitosciach-ujecie-miarowo-teoretyczne.tex",
+            "geometric_measure_theory/05-wzor-na-pole-powierzchni-krotnosci-i-koobszar.tex",
+            "geometric_measure_theory/07-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex",
         )
         expected = (
             ("ME-27", "DG-10", "thm:stokes-formy"),
@@ -313,21 +315,22 @@ class GraphCoverageTest(unittest.TestCase):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes((canonical / relative).read_bytes())
             db = Path(tmp) / "index.db"
-            build_database(root, db, recursive=True)
+            build_database(root, db, recursive=True, alias_file=ALIASES)
             with closing(sqlite3.connect(db)) as con, con:
                 edges = {(e["source"], e["target"]): e
                          for e in graph_coverage(con)["edges"]}
-                for source, target, label in expected:
+                for original_source, original_target, label in expected:
+                    source, target = canonical_owner(original_source), canonical_owner(original_target)
                     with self.subTest(source=source, target=target, label=label):
                         rows = con.execute(
                             "SELECT status,target_document,target_entity "
                             "FROM references_tex WHERE source_document=? "
                             "AND command='atlasref' AND target_label=?",
-                            (source, target + "::" + label),
+                            (source, original_target + "::" + label),
                         ).fetchall()
                         self.assertEqual(len(rows), 1)
                         status, owner, entity = rows[0]
-                        self.assertEqual(status, "external_resolved")
+                        self.assertEqual(status, reference_status(original_target + "::" + label, target))
                         self.assertEqual(owner, target)
                         self.assertIsNotNone(entity)
                         self.assertEqual(con.execute(

@@ -36,12 +36,12 @@ with sync_playwright() as pw:
     # the destination chapter's macros, even when detached from its header.
     page.evaluate(r"""() => {
         const box=document.getElementById('simplified');
-        box.replaceChildren(createReferenceLink('ALG-05::ch:ga5-rozdmuchania','AM1-36',
+        box.replaceChildren(createReferenceLink('ALG-05::ch:ga5-rozdmuchania','RTPC-04',
             {caption:'$\\HK$'}));
     }""")
     page.locator('#simplified .ref-link .katex').wait_for()
     assert page.locator('#simplified .ref-link .katex-html').inner_text() == 'KH'
-    page.evaluate(r"() => renderSimplified('Zobacz \\ref{AM1-36::ma1:kh:lem:variation-additivity}.','ALG-08')")
+    page.evaluate(r"() => renderSimplified('Zobacz \\ref{RTPC-03::ma1:kh:lem:variation-additivity}.','ALG-08')")
     link=page.locator('#simplified .ref-link')
     link.hover()
     page.locator('#tipBody .tip-code .katex-html').filter(has_text='BV').first.wait_for()
@@ -51,10 +51,10 @@ with sync_playwright() as pw:
     page.evaluate(r"() => renderSimplified('Zobacz \\cref{ch:ga5-rozdmuchania,ch:ga6-powierzchnie}.', 'ALG-08')")
     assert page.locator('#simplified .ref-link').count()==2
     page.locator('#simplified .ref-link').first.filter(has_text='Rozdmuchania').wait_for()
-    # Real FA-15B label: preserve the caption, render its math and open the
+    # Real RTPC-25 label: preserve the caption, render its math and open the
     # actual example, not merely the chapter or an unresolved placeholder.
     hyperref = r'Zobacz \hyperref[ex:dunford-not-pettis15b]{\emph{przykład z} $c_0$}.'
-    page.evaluate("latex => renderSimplified(latex, 'FA-15B')", hyperref)
+    page.evaluate("latex => renderSimplified(latex, 'RTPC-25')", hyperref)
     link = page.locator('#simplified [data-reference="ex:dunford-not-pettis15b"]')
     assert link.count() == 1
     assert link.locator('em').inner_text() == 'przykład z'
@@ -63,11 +63,11 @@ with sync_playwright() as pw:
     link.hover()
     page.locator('#tipBody').filter(has_text='Całka Dunforda').wait_for()
     link.click()
-    page.wait_for_function("state.currentModule==='FA-15B' && !!state.currentEntity")
+    page.wait_for_function("state.currentModule==='RTPC-25' && !!state.currentEntity")
     assert 'Całka Dunforda' in page.locator('#docTitle').inner_text()
     page.evaluate("() => closeTip()")
     # Explicit captions remain visible even for a missing target.
-    page.evaluate(r"() => renderSimplified('Zobacz \\hyperref[FA-15B::atlas-missing-fixture]{opis celu}.', 'FA-15B')")
+    page.evaluate(r"() => renderSimplified('Zobacz \\hyperref[RTPC-25::atlas-missing-fixture]{opis celu}.', 'RTPC-25')")
     missing = page.locator('#simplified .ref-link.ref-missing')
     missing.wait_for()
     assert missing.inner_text() == 'opis celu'
@@ -183,7 +183,7 @@ with sync_playwright() as pw:
                 return originalApi(url,options);
             };
             openEntity=async id=>{opened.push(id);};
-            for(const source of [null,'ALG-05','AM1-36']){
+            for(const source of [null,'ALG-05','RTPC-04']){
                 calls=[];opened=[];
                 await previewLabel('atlas-context-test',anchor,source);
                 if(state.tooltipData.name!=='atlas-context-test'||

@@ -7,6 +7,7 @@ from contextlib import closing
 import tempfile
 import unittest
 
+from tests.canonical_migration_fixture import ALIASES, canonical_owner, reference_status
 from backend.api import bipartite_graph
 from backend.label_registry import qualified_occurrence
 from backend.latex_parser import build_database, module_id, parse_document
@@ -34,7 +35,8 @@ class DifferentialGeometryGraphGranularityTest(unittest.TestCase):
                     continue
                 owner = qualified_occurrence(ref.target)
                 self.assertIsNotNone(owner, (mid, ref.target))
-                target, _ = owner
+                literal_target, _ = owner
+                target = canonical_owner(literal_target)
                 self.assertIn(target, paths)
                 wanted.add(target)
                 if target not in dg_ids:
@@ -49,7 +51,7 @@ class DifferentialGeometryGraphGranularityTest(unittest.TestCase):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(source.read_bytes())
             db = Path(tmp) / "graph.db"
-            build_database(root, db, recursive=True)
+            build_database(root, db, recursive=True, alias_file=ALIASES)
             with closing(sqlite3.connect(db)) as con, con:
                 con.row_factory = sqlite3.Row
                 documents = {r["id"]: r["domain"] for r in con.execute(
@@ -101,7 +103,7 @@ class DifferentialGeometryGraphGranularityTest(unittest.TestCase):
                             with self.subTest(domain=other, level=level, left=left):
                                 required = Counter()
                                 for r in relevant:
-                                    self.assertEqual(r["status"], "external_resolved")
+                                    self.assertEqual(r["status"], reference_status(r["target_label"], r["target_document"]))
                                     s, t = r["source_document"], r["target_document"]
                                     a = endpoint(r["source_entity"], s, level)
                                     b = endpoint(r["target_entity"], t, level)

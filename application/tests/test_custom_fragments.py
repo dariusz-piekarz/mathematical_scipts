@@ -1,12 +1,16 @@
 """Regression tests for user-authored scripts assembled from exact source lines."""
 import io
+from contextlib import closing
+from pathlib import Path
 import sqlite3
+import tempfile
 import unittest
 import zipfile
 
 from fastapi.testclient import TestClient
 from backend.api import ROOT, app
 from backend.generator import GenerationError, project_files
+from backend.latex_parser import build_database
 
 
 class CustomScriptTests(unittest.TestCase):
@@ -177,8 +181,8 @@ class CustomScriptTests(unittest.TestCase):
         self.assertEqual(manifest["modules"], ["AM2-01"])
         self.assertIn("rozdzialy/AM2-01-001.tex", files)
 
-    def test_new_subject_excerpts_and_lettered_chapter(self):
-        for prefix in ("LA", "LST", "FA", "DG", "PDE", "ME"):
+    def test_new_subject_excerpts_and_migrated_chapter(self):
+        for prefix in ("LA", "LST", "FA", "DG", "PDE", "ME", "RU", "GMT"):
             row = self.con.execute(
                 "SELECT id FROM documents WHERE id LIKE ? ORDER BY id LIMIT 1",
                 (prefix + "-%",)
@@ -191,10 +195,10 @@ class CustomScriptTests(unittest.TestCase):
                 self.assertEqual(manifest["modules"], [row[0]])
                 self.assertIn(f"rozdzialy/{row[0]}-001.tex", files)
         files, manifest = self.build([
-            {"kind": "lines", "module": "FA-15A", "start_line": 1, "end_line": 1}
+            {"kind": "lines", "module": "RTPC-22", "start_line": 1, "end_line": 1}
         ])
-        self.assertEqual(manifest["modules"], ["FA-15A"])
-        self.assertIn("rozdzialy/FA-15A-001.tex", files)
+        self.assertEqual(manifest["modules"], ["RTPC-22"])
+        self.assertIn("rozdzialy/RTPC-22-001.tex", files)
 
     def test_explicit_empty_items_and_legacy_selection(self):
         with self.assertRaisesRegex(GenerationError, "Wybierz od 1"):
@@ -204,6 +208,23 @@ class CustomScriptTests(unittest.TestCase):
         files, manifest = project_files(self.con, ["AA-01"], [], "Dawny klient")
         self.assertEqual(manifest["modules"], ["AA-01"])
         self.assertIn("rozdzialy/AA-01.tex", files)
+
+    def test_lettered_chapter_export_uses_isolated_fixture(self):
+        # FA-15A was retired; keep suffix support covered without restoring it.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "pl"
+            chapter = root / "functional_analysis" / "15A-fixture.tex"
+            chapter.parent.mkdir(parents=True)
+            chapter.write_text(r"\chapter{Fixture}", encoding="utf-8")
+            db = Path(tmp) / "index.db"
+            build_database(root, db, recursive=True)
+            with closing(sqlite3.connect(db)) as con:
+                con.row_factory = sqlite3.Row
+                files, manifest = project_files(con, [], [], "Fixture", items=[
+                    {"kind": "lines", "module": "FA-15A", "start_line": 1, "end_line": 1}
+                ])
+                self.assertEqual(manifest["modules"], ["FA-15A"])
+                self.assertIn("rozdzialy/FA-15A-001.tex", files)
 
     def test_http_manifest_zip_and_draft_accept_custom_items(self):
         request = {"title": "Wybór fragmentu", "items": [
