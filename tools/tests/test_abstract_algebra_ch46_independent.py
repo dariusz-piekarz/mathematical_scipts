@@ -5,7 +5,7 @@ from itertools import product
 from pathlib import Path
 import re,unittest
 
-SRC=Path(__file__).resolve().parents[2]/"chapters/pl/abstract_algebra/46-rozszerzenia-picarda-vessiota-i-rozniczkowa-teoria-galois.tex"
+SRC=Path(__file__).resolve().parents[2]/"chapters/pl/differential_algebra/04-rozszerzenia-picarda-vessiota-i-rozniczkowa-teoria-galois.tex"
 
 def matmul(A,B):
     return [[sum((A[i][k]*B[k][j] for k in range(len(B))),Q(0))
