@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import unittest
 
-SRC=Path(__file__).resolve().parents[2]/"chapters/pl/abstract_algebra/49-kwadratowy-przypadek-algorytmu-kovacica.tex"
+SRC=Path(__file__).resolve().parents[2]/"chapters/pl/differential_algebra/07-kwadratowy-przypadek-algorytmu-kovacica.tex"
 
 def add(A,B):
     C=dict(A)
