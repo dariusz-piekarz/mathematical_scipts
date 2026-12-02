@@ -11,7 +11,7 @@ import unittest
 import sympy as s
 
 ROOT=Path(__file__).resolve().parents[2]
-SOURCE=ROOT/"chapters/pl/abstract_algebra/49-kwadratowy-przypadek-algorytmu-kovacica.tex"
+SOURCE=ROOT/"chapters/pl/differential_algebra/07-kwadratowy-przypadek-algorytmu-kovacica.tex"
 x=s.symbols("x")
 
 def eq(a,b=0):
