@@ -7,7 +7,7 @@ import re
 import unittest
 from pathlib import Path
 
-S = (Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/22-twierdzenie-artina-i-odpowiedniosc-galois.tex').read_text(encoding='utf8')
+S = (Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory/03-twierdzenie-artina-i-odpowiedniosc-galois.tex').read_text(encoding='utf8')
 
 # Represent F_(p^2) as F_p[u], with u^2=q a quadratic non-residue.
 def fadd(x,y,p):return ((x[0]+y[0])%p,(x[1]+y[1])%p)
