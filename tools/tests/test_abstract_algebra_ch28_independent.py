@@ -9,7 +9,7 @@ from pathlib import Path
 from sympy import Poly, QQ, ZZ, Symbol, cyclotomic_poly, divisors, totient, gcd
 
 ROOT = Path(__file__).resolve().parents[2]
-CHAPTER = ROOT / 'chapters/pl/abstract_algebra/28-ciala-cyklotomiczne-i-wielomiany-cyklotomiczne.tex'
+CHAPTER = ROOT / 'chapters/pl/galois_theory/09-ciala-cyklotomiczne-i-wielomiany-cyklotomiczne.tex'
 if not CHAPTER.exists():
     CHAPTER = Path('/mnt/data/AA-28-audyt-I-zrodlo.tex')
 SOURCE = CHAPTER.read_text(encoding='utf-8')
