@@ -18,7 +18,7 @@ def source_text():
     explicit=os.getenv('AA40_SOURCE')
     candidates=[explicit] if explicit else [
         str(Path(__file__).with_name('AA-40-audyt-I-zrodlo.tex')),
-        'chapters/pl/abstract_algebra/40-calokowitosc-i-twierdzenia-o-idealach-pierwszych.tex',
+        'chapters/pl/abstract_algebra/24-calokowitosc-i-twierdzenia-o-idealach-pierwszych.tex',
         '/mnt/data/AA-40-audyt-I-zrodlo.tex',
     ]
     for c in candidates:
