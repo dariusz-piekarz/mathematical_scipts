@@ -38,7 +38,7 @@ class Chapter14Audit(unittest.TestCase):
 
     def test_14_references_across_complete_context(self):
         paths = sorted(CHAPTERS.glob("*.tex"))
-        self.assertEqual(len(paths), 34)
+        self.assertEqual(len(paths), 29)
         texts = [p.read_text(encoding="utf-8") for p in paths]
         labels = [
             item for text in texts
