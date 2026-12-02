@@ -17,7 +17,7 @@ FORBIDDEN = re.compile(
 class MeasureTheoryGlobal(unittest.TestCase):
     def test_mtg_001_terminology_and_characteristic_functions(self):
         sources = corpus()
-        self.assertEqual(len(sources), 32)
+        self.assertEqual(len(sources), 33)
         for path, body in sources.items():
             visible = IDENTIFIER.sub("", body)
             with self.subTest(file=path.name):
@@ -46,7 +46,7 @@ class MeasureTheoryGlobal(unittest.TestCase):
 
     def test_mtg_004_reference_dependency_inventory(self):
         # Reference links are candidates, not a formal proof dependency graph.
-        sources = {int(p.name[:2]): s for p,s in corpus().items()
+        sources = {int(p.name[:2]) + (23 if p.parent.name == "geometric_measure_theory" else 0): s for p,s in corpus().items()
                    if re.match(r"\d{2}-",p.name)}
         labels = {m.group(1): (ch,m.start()) for ch,s in sources.items()
                   for m in re.finditer(r"\\label\{([^{}]+)\}",s)}
@@ -108,7 +108,7 @@ class MeasureTheoryGlobal(unittest.TestCase):
                 self.assertIsNotNone(label,(p.name,title))
                 self.assertNotIn(label.group(1),expected)
                 expected[label.group(1)]=(kinds[kind]," ".join((title or "").split()))
-        index=next(s for p,s in sources.items() if p.name=="indeks_definicji_i_twierdzen.tex")
+        index="\n".join(s for p,s in sources.items() if p.name=="indeks_definicji_i_twierdzen.tex")
         actual={}
         section=None
         for line in index.splitlines():
