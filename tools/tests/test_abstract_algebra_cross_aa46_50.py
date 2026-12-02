@@ -7,14 +7,14 @@ import sympy as s
 x=s.symbols("x", positive=True)
 ROOT=Path(__file__).resolve().parents[2]
 NAMES={
-43:"43-ciala-rozniczkowe-derywacje-i-rozszerzenia.tex",
-44:"44-twierdzenie-liouvillea-o-calkowaniu-elementarnym.tex",
-45:"45-kryteria-hiperwykladnicze-i-calki-nieelementarne.tex",
-46:"46-rozszerzenia-picarda-vessiota-i-rozniczkowa-teoria-galois.tex",
-47:"47-algorytmy-rischa-i-kovacica.tex",
-48:"48-wymierna-galaz-kovacica-dla-potencjalow-wymiernych.tex",
-49:"49-kwadratowy-przypadek-algorytmu-kovacica.tex",
-50:"50-trzeci-przypadek-kovacica-i-skonczone-grupy-galois.tex",
+43:"differential_algebra/01-ciala-rozniczkowe-derywacje-i-rozszerzenia.tex",
+44:"differential_algebra/02-twierdzenie-liouvillea-o-calkowaniu-elementarnym.tex",
+45:"differential_algebra/03-kryteria-hiperwykladnicze-i-calki-nieelementarne.tex",
+46:"differential_algebra/04-rozszerzenia-picarda-vessiota-i-rozniczkowa-teoria-galois.tex",
+47:"differential_algebra/05-algorytmy-rischa-i-kovacica.tex",
+48:"differential_algebra/06-wymierna-galaz-kovacica-dla-potencjalow-wymiernych.tex",
+49:"differential_algebra/07-kwadratowy-przypadek-algorytmu-kovacica.tex",
+50:"differential_algebra/08-trzeci-przypadek-kovacica-i-skonczone-grupy-galois.tex",
 }
 
 def rational_square(z):
@@ -75,7 +75,7 @@ class CrossAuditAA46to50(unittest.TestCase):
                 self.assertEqual(E(bi),exi)
                 self.exact(s.Rational(n,12)*(7-3-4),f"AA50 degree {m}")
     def test_labels_and_refs_aa43_to_aa50(self):
-        contents={n:(ROOT/"chapters/pl/abstract_algebra"/name).read_text(encoding="utf-8")
+        contents={n:(ROOT/"chapters/pl"/name).read_text(encoding="utf-8")
                   for n,name in NAMES.items()}
         labels=[a for source in contents.values() for a in re.findall(r"\\label\{([^{}]+)\}",source)]
         self.assertEqual(len(labels),len(set(labels)),"duplicate AA43-50 label")
