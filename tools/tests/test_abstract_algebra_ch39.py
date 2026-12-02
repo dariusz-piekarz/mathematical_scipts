@@ -15,7 +15,7 @@ from pathlib import Path
 import sympy as sp
 
 CURRENT = Path(__file__).resolve()
-REPO_SOURCE = CURRENT.parents[2] / "chapters/pl/abstract_algebra/39-wymiar-krulla-i-lancuchy-idealow-pierwszych.tex" if len(CURRENT.parents) > 2 else None
+REPO_SOURCE = CURRENT.parents[2] / "chapters/pl/abstract_algebra/23-wymiar-krulla-i-lancuchy-idealow-pierwszych.tex" if len(CURRENT.parents) > 2 else None
 SOURCE = Path(os.environ.get("AA39_SOURCE", str(REPO_SOURCE if REPO_SOURCE and REPO_SOURCE.exists() else CURRENT.parent / "AA-39-audyt-I-zrodlo.tex")))
 HISTORICAL = CURRENT.parent / "AA-39--wymiar-krulla-i-lancuchy-idealow-pierwszych.tex"
 
