@@ -130,20 +130,20 @@ class TraceDiscriminantResultantInterface(unittest.TestCase):
 
     def test_source_compatibility_and_links(self):
         focus = [
-            "23-slad-norma-i-wyroznik.tex",
-            "32-wyroznik-i-grupa-galois.tex",
-            "33-wypadkowa-wielomianow-i-macierz-sylvestera.tex",
+            "galois_theory/04-slad-norma-i-wyroznik.tex",
+            "galois_theory/12-wyroznik-i-grupa-galois.tex",
+            "galois_theory/13-wypadkowa-wielomianow-i-macierz-sylvestera.tex",
         ]
         prerequisites = [
-            "03-dzialania-grup-orbity-i-rownanie-klas.tex",
-            "11-pierscienie-wielomianow-i-kryteria-nierozkladalnosci.tex",
-            "20-rozszerzenia-cial-i-ciala-rozkladu-wielomianow.tex",
-            "21-zanurzenia-automorfizmy-i-rozszerzenia-galois.tex",
-            "22-twierdzenie-artina-i-odpowiedniosc-galois.tex",
-            "29-struktura-cial-skonczonych-i-wielomiany-nierozkladalne.tex",
-            "31-wielomiany-symetryczne-i-wzory-viete.tex",
+            "abstract_algebra/03-dzialania-grup-orbity-i-rownanie-klas.tex",
+            "abstract_algebra/11-pierscienie-wielomianow-i-kryteria-nierozkladalnosci.tex",
+            "galois_theory/01-rozszerzenia-cial-i-ciala-rozkladu-wielomianow.tex",
+            "galois_theory/02-zanurzenia-automorfizmy-i-rozszerzenia-galois.tex",
+            "galois_theory/03-twierdzenie-artina-i-odpowiedniosc-galois.tex",
+            "galois_theory/10-struktura-cial-skonczonych-i-wielomiany-nierozkladalne.tex",
+            "abstract_algebra/20-wielomiany-symetryczne-i-wzory-viete.tex",
         ]
-        folder = ROOT / "chapters/pl/abstract_algebra"
+        folder = ROOT / "chapters/pl"
         fs = {p: (folder / p).read_text(encoding="utf-8") for p in focus + prerequisites}
         labels = [z for src in fs.values() for z in re.findall(r"\\label\{([^{}]+)\}", src)]
         self.assertEqual(len(labels), len(set(labels)))
