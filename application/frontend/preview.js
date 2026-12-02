@@ -204,13 +204,30 @@ function buildProsePreview(container, source, moduleId) {
 // Only explicitly registered repository figures can be opened.
 // TeX listings are inspected for a literal identifier, never evaluated.
 const ATLAS_AM2_PLOTS=Object.freeze({
-  'AM2-01':'am2_01_norm_balls.html','AM2-08':'am2_08_peaks.html',
-  'AM2-09':'am2_09_sums.html','AM2-11':'am2_11_paths.html',
-  'AM2-12':'am2_12_direction.html','AM2-13':'am2_13_frechet.html',
-  'AM2-14':'am2_14_remainder.html','AM2-15':'am2_15_mixed.html',
-  'AM2-16':'am2_16_taylor.html','AM2-17':'am2_17_saddle.html',
-  'AM2-18':'am2_18_inverse.html','AM2-19':'am2_19_implicit.html',
-  'AM2-20':'am2_20_rank.html','AM2-21':'am2_21_tangent.html','AM2-22':'am2_22_constrained.html','AM2-23':'am2_23_gradient.html','AM2-24':Object.freeze(['am2_24_local_volume.html','am2_24_signed_volume.html','am2_24_darboux.html']),'AM2-39':Object.freeze(['am2_26_layers.html','am2_26_gram.html']),'AM2-27':'am2_27_tubes.html','AM2-28':Object.freeze(['am2_28_leibniz.html','am2_28_moving_ball.html']),'AM2-29':Object.freeze(['am2_29_arclength.html','am2_29_oscillations.html','am2_29_cantor.html']),'AM2-30':Object.freeze(['am2_30_sections.html','am2_30_jacobian.html','am2_30_curvilinear_cells.html']),'AM2-33':Object.freeze(['am2_33_spherical_cap.html','am2_33_torus.html']),'AM2-36':'am2_36_geometric.html'
+  'AM2-01':'am2_01_norm_balls.html',
+  'AM2-08':'am2_08_peaks.html',
+  'AM2-09':'am2_09_sums.html',
+  'AM2-11':'am2_36_geometric.html',
+  'AM2-13':'am2_11_paths.html',
+  'AM2-14':'am2_12_direction.html',
+  'AM2-15':'am2_13_frechet.html',
+  'AM2-16':'am2_14_remainder.html',
+  'AM2-17':'am2_15_mixed.html',
+  'AM2-18':'am2_16_taylor.html',
+  'AM2-20':'am2_17_saddle.html',
+  'AM2-21':'am2_18_inverse.html',
+  'AM2-22':'am2_19_implicit.html',
+  'AM2-23':'am2_20_rank.html',
+  'AM2-25':'am2_21_tangent.html',
+  'AM2-26':'am2_22_constrained.html',
+  'AM2-27':'am2_23_gradient.html',
+  'AM2-28':Object.freeze(['am2_24_local_volume.html','am2_24_signed_volume.html','am2_24_darboux.html']),
+  'AM2-30':Object.freeze(['am2_30_sections.html','am2_30_jacobian.html','am2_30_curvilinear_cells.html']),
+  'AM2-31':'am2_27_tubes.html',
+  'AM2-32':Object.freeze(['am2_28_leibniz.html','am2_28_moving_ball.html']),
+  'AM2-34':Object.freeze(['am2_26_layers.html','am2_26_gram.html']),
+  'AM2-35':Object.freeze(['am2_29_arclength.html','am2_29_oscillations.html','am2_29_cantor.html']),
+  'AM2-37':Object.freeze(['am2_33_spherical_cap.html','am2_33_torus.html'])
 });
 function addAtlasPlot(parent,source,moduleId){
   if(!Object.hasOwn(ATLAS_AM2_PLOTS,moduleId))return;

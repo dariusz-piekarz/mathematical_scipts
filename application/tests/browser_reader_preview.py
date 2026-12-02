@@ -191,9 +191,9 @@ with sync_playwright() as pw:
     page.locator('#themeToggle').click()
     assert page.locator('html').get_attribute('data-theme') == 'light'
     # Repository-backed Plotly figures are lazy, sandboxed and scoped to their chapter.
-    chapter18 = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/18-twierdzenie-o-funkcji-odwrotnej.tex').read_text(encoding='utf-8')
+    inverse_chapter = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/21-twierdzenie-o-funkcji-odwrotnej.tex').read_text(encoding='utf-8')
     page.set_viewport_size({'width': 1520, 'height': 900})
-    page.evaluate("latex => renderSimplified(latex, 'AM2-18')", chapter18)
+    page.evaluate("latex => renderSimplified(latex, 'AM2-21')", inverse_chapter)
     host = box.locator('.atlas-plot-host')
     assert host.count() == 1
     assert host.locator('iframe').count() == 0
@@ -205,7 +205,7 @@ with sync_playwright() as pw:
     assert frame.locator('#plot .gl-container').count() > 0
     host.locator('button').click()
     assert iframe.count() == 0
-    page.evaluate("latex => renderSimplified(latex, 'AM2-17')", chapter18)
+    page.evaluate("latex => renderSimplified(latex, 'AM2-17')", inverse_chapter)
     assert box.locator('.atlas-plot-host').count() == 0
     # AM II 01: exact polyhedral faces, 12 true edges each, no diagonals.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/01-przestrzenie-unormowane-i-banacha.tex').read_text(encoding='utf-8')
@@ -232,18 +232,18 @@ with sync_playwright() as pw:
     assert host.locator('iframe').count() == 0
     # Static TikZ and interactive Plotly coexist in chapters 19–24.
     for module, filename in [
-        ('AM2-19', '19-twierdzenie-o-funkcji-uwiklanej.tex'),
-        ('AM2-20', '20-twierdzenia-o-rzedzie.tex'),
-        ('AM2-21', '21-podrozmaitosci-przestrzeni-euklidesowej.tex'),
-        ('AM2-22', '22-ekstrema-zwiazane.tex'),
-        ('AM2-23', '23-rachunek-rozniczkowy-na-podrozmaitosciach.tex'),
-        ('AM2-24', '24-calka-riemanna.tex'),
+        ('AM2-22', '22-twierdzenie-o-funkcji-uwiklanej.tex'),
+        ('AM2-23', '23-twierdzenia-o-rzedzie.tex'),
+        ('AM2-25', '25-podrozmaitosci-przestrzeni-euklidesowej.tex'),
+        ('AM2-26', '26-ekstrema-zwiazane.tex'),
+        ('AM2-27', '27-rachunek-rozniczkowy-na-podrozmaitosciach.tex'),
+        ('AM2-28', '28-calka-riemanna.tex'),
     ]:
         source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii' / filename).read_text(encoding='utf-8')
         page.evaluate("([latex, code]) => renderSimplified(latex, code)", [source, module])
         # Dynamic TikZ first inserts a placeholder and loads the image asynchronously.
         # Wait for the actual decoded image, not just for an immediate DOM snapshot.
-        expected = 3 if module == 'AM2-24' else 1
+        expected = 3 if module == 'AM2-28' else 1
         assert box.locator('.atlas-tikz-preview').count() == expected, module
         page.wait_for_function(
             """expected => {
@@ -254,7 +254,7 @@ with sync_playwright() as pw:
         assert box.locator('.atlas-tikz-preview img').count() == expected, module
         hosts = box.locator('.atlas-plot-host')
         assert hosts.count() == expected
-        if module == 'AM2-24':
+        if module == 'AM2-28':
             for i, identifier in enumerate(('am2_24_local_volume.html', 'am2_24_signed_volume.html')):
                 host = hosts.nth(i)
                 assert host.locator('iframe').count() == 0
@@ -291,7 +291,7 @@ with sync_playwright() as pw:
         frame = host.frame_locator('iframe')
         frame.locator('#plot[data-ready=true]').wait_for(timeout=60000)
         assert frame.locator('#plot .gl-container').count() > 0
-        if module == 'AM2-23':
+        if module == 'AM2-27':
             check = frame.locator('#plot').evaluate("""el => {
                 const d=el.data, vec=t=>['x','y','z'].map(k=>t[k][1]-t[k][0]);
                 const [g,w,e]=d.slice(2).map(vec);
@@ -303,7 +303,7 @@ with sync_playwright() as pw:
             }""")
             assert check['types'] == ['surface', 'scatter3d', 'scatter3d', 'scatter3d', 'scatter3d']
             assert max(check['error'], abs(check['dot']), check['sum']) < 1e-12
-        if module == 'AM2-24':
+        if module == 'AM2-28':
             check = frame.locator('#plot').evaluate("""el => {
                 const meshes=el.data.filter(t=>t.type==='mesh3d');
                 const volumes=['scene','scene2'].map(sc=>meshes.filter(t=>t.scene===sc).reduce((a,t)=>a+Math.max(...t.z)/4,0));
@@ -314,9 +314,9 @@ with sync_playwright() as pw:
             assert abs(check['volumes'][1]-5/6) < 1e-12, check
         host.locator('button').click()
         assert host.locator('iframe').count() == 0
-    # AM II 39: slider cross-sections and the Gram area multiplier (moved from 26).
-    source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/39-miara-hausdorffa-i-calkowanie.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AM2-39')", source)
+    # AM II 34: slider cross-sections and the Gram area multiplier (moved from 26).
+    source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/34-miara-hausdorffa-i-calkowanie.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AM2-34')", source)
     hosts = box.locator('.atlas-plot-host')
     assert hosts.count() == 2
     for i, identifier in enumerate(('am2_26_layers.html', 'am2_26_gram.html')):
@@ -352,9 +352,9 @@ with sync_playwright() as pw:
             assert abs(check['projected']-1/16) < 1e-12, check
         host.locator('button').click()
         assert iframe.count() == 0
-    # AM II 27: transverse tube volumes for all slider positions.
-    source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/27-calki-na-zbiorach-nieograniczonych-i-z-osobliwosciami.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AM2-27')", source)
+    # AM II 31: transverse tube volumes for all slider positions.
+    source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/31-calki-na-zbiorach-nieograniczonych-i-z-osobliwosciami.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AM2-31')", source)
     host = box.locator('.atlas-plot-host')
     assert host.count() == 1
     host.locator('button').click()
@@ -381,9 +381,9 @@ with sync_playwright() as pw:
     assert check['active'] == 3 and check['visible'] == 6, check
     host.locator('button').click()
     assert iframe.count() == 0
-    # AM II 28: density and domain contributions, plus moving sphere geometry.
-    source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/28-calki-zalezne-od-parametrow.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AM2-28')", source)
+    # AM II 32: density and domain contributions, plus moving sphere geometry.
+    source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/32-calki-zalezne-od-parametrow.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AM2-32')", source)
     hosts = box.locator('.atlas-plot-host')
     assert hosts.count() == 2
     for i, identifier in enumerate(('am2_28_leibniz.html', 'am2_28_moving_ball.html')):
@@ -421,9 +421,9 @@ with sync_playwright() as pw:
         assert check['steps'] == 8 and check['active'] == 4, check
         host.locator('button').click()
         assert iframe.count() == 0
-    # AM II 29: two parametrizations of the same helix.
-    source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/29-krzywe-dlugosc-i-prostowalnosc.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AM2-29')", source)
+    # AM II 35: two parametrizations of the same helix.
+    source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/35-krzywe-dlugosc-i-prostowalnosc.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AM2-35')", source)
     hosts = box.locator('.atlas-plot-host')
     assert hosts.count() == 3
     host = hosts.nth(0)
@@ -555,9 +555,9 @@ with sync_playwright() as pw:
     assert check['error'] < .003 and check['edges'] and check['steps'] == 7, check
     host.locator('button').click()
     assert iframe.count() == 0
-    # AM II 33: canonical spherical cap and torus figures.
-    source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/33-calki-powierzchniowe-i-miara-hausdorffa.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AM2-33')", source)
+    # AM II 37: canonical spherical cap and torus figures.
+    source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/37-calki-powierzchniowe-i-miara-hausdorffa.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AM2-37')", source)
     hosts = box.locator('.atlas-plot-host')
     assert hosts.count() == 2
     for i, identifier in enumerate(('am2_33_spherical_cap.html', 'am2_33_torus.html')):

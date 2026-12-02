@@ -17,7 +17,8 @@ FORBIDDEN = re.compile(
 class MeasureTheoryGlobal(unittest.TestCase):
     def test_mtg_001_terminology_and_characteristic_functions(self):
         sources = corpus()
-        self.assertEqual(len(sources), 33)
+        # ME: 23 chapters + 2 supplements; GMT: 7 chapters + 2 supplements.
+        self.assertEqual(len(sources), 34)
         for path, body in sources.items():
             visible = IDENTIFIER.sub("", body)
             with self.subTest(file=path.name):
@@ -35,13 +36,17 @@ class MeasureTheoryGlobal(unittest.TestCase):
 
     def test_mtg_003_glossary_measure_types(self):
         sources = corpus()
-        body = next(s for p,s in sources.items() if p.name == "spis_oznaczen.tex")
+        glossaries = {p.parent.parent.name: s for p,s in sources.items()
+                      if p.name == "spis_oznaczen.tex"}
+        self.assertEqual(set(glossaries), {"measure_theory", "geometric_measure_theory"})
+        body = glossaries["measure_theory"]
         for phrase in (r"Miara zewnętrzna na $\mathcal P(X)$",
                        "mierzalnych w sensie Carathéodory'ego jest miarą",
-                       "Miara zewnętrzna Hausdorffa przy ograniczeniu średnic",
-                       "ta ostatnia jest miarą na zbiorach borelowskich",
                        r"$\|\nu\|_{\mathrm{sv}}(A)$"):
             self.assertIn(phrase,body)
+        for phrase in ("Miara zewnętrzna Hausdorffa przy ograniczeniu średnic",
+                       "ta ostatnia jest miarą na zbiorach borelowskich"):
+            self.assertIn(phrase, glossaries["geometric_measure_theory"])
 
 
     def test_mtg_004_reference_dependency_inventory(self):
