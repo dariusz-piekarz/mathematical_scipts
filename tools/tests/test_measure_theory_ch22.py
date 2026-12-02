@@ -118,7 +118,7 @@ class TestMeasureTheoryChapter22(unittest.TestCase):
             self.assertTrue(all(cutoff(x) == 1 for x in range(-R, R+1)))
             self.assertTrue(all(cutoff(n) == 0 for n in range(R+1, R+20)))
         source = SOURCE.read_text(encoding="utf-8")
-        self.assertIn(r"\mu([-R,R])\le\int f_R", source)
+        self.assertIn(r"\mu([-R,R])\le\int_{\mathbb R} f_R", source)
         self.assertIn(r"\mu(\mathbb R)=0", source)
 
     def test_tex_structure_and_new_counterexample(self):
