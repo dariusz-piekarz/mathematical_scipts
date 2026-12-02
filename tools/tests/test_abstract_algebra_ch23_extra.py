@@ -6,7 +6,7 @@ from pathlib import Path
 import sympy as s
 
 ROOT=Path(__file__).resolve().parent
-TEX=(Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/23-slad-norma-i-wyroznik.tex').read_text(encoding='utf-8')
+TEX=(Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory/04-slad-norma-i-wyroznik.tex').read_text(encoding='utf-8')
 X=s.Symbol('X')
 
 def companion(coeffs):
