@@ -8,7 +8,7 @@ import re
 import unittest
 from pathlib import Path
 
-S=(Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/21-zanurzenia-automorfizmy-i-rozszerzenia-galois.tex').read_text(encoding='utf-8')
+S=(Path(__file__).resolve().parents[2] / 'chapters/pl/galois_theory/02-zanurzenia-automorfizmy-i-rozszerzenia-galois.tex').read_text(encoding='utf-8')
 
 
 def mul(a,b,p,mod):
