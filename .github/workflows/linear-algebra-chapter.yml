@@ -1,4 +1,4 @@
-name: Linear algebra chapter validation
+name: Linear algebra and control theory validation
 
 on:
   push:
@@ -6,6 +6,10 @@ on:
       - biblioteka-matematyczna-iteracja-6
     paths:
       - "chapters/pl/linear_algebra/**"
+      - "chapters/pl/control_theory/**"
+      - "books/pl/control_theory.tex"
+      - "catalog/*_manifest.json"
+      - "tools/generate_measure_manifests.py"
       - "audits/linear_algebra/**"
       - "tools/test_linear_algebra_ch05.py"
       - "tools/test_linear_algebra_ch04.py"
@@ -66,55 +70,23 @@ jobs:
           from pathlib import Path
           import json, re
           root = Path.cwd()
-          book = root / "books/pl/linear_algebra.tex"
           manifest = json.loads((root / "catalog/books.json").read_text(encoding="utf-8"))
-          item = next(x for x in manifest["books"] if x["id"] == "linear_algebra")
-          assert item["entrypoint"] == "books/pl/linear_algebra.tex"
-          assert book.is_file()
-          book_text = book.read_text(encoding="utf-8")
-          assert len(item["chapters"]) >= 32, "Chapters 01-32 must be registered"
-          expected = [
-              "chapters/pl/linear_algebra/01-przestrzenie-wektorowe.tex",
-              "chapters/pl/linear_algebra/02-wymiar-sumy-proste-i-przestrzenie-ilorazowe.tex",
-              "chapters/pl/linear_algebra/03-odwzorowania-liniowe-jadro-i-obraz.tex",
-              "chapters/pl/linear_algebra/04-macierze-odwzorowan-liniowych-i-zmiana-bazy.tex",
-              "chapters/pl/linear_algebra/05-eliminacja-gaussa-i-uklady-liniowe.tex",
-              "chapters/pl/linear_algebra/06-wyznaczniki-macierzy.tex",
-              "chapters/pl/linear_algebra/07-przestrzen-dualna-i-odwzorowania-dualne.tex",
-              "chapters/pl/linear_algebra/08-odwzorowania-wieloliniowe.tex",
-              "chapters/pl/linear_algebra/09-formy-dwuliniowe-i-kwadratowe.tex",
-              "chapters/pl/linear_algebra/10-iloczyny-tensorowe.tex",
-              "chapters/pl/linear_algebra/11-algebry-tensorowa-symetryczna-i-zewnetrzna.tex",
-              "chapters/pl/linear_algebra/12-przestrzenie-euklidesowe-i-unitarne.tex",
-              "chapters/pl/linear_algebra/13-ortogonalnosc-i-rzuty.tex",
-              "chapters/pl/linear_algebra/14-wartosci-wlasne-diagonalizacja-i-twierdzenie-spektralne.tex",
-              "chapters/pl/linear_algebra/15-rozklady-macierzy.tex",
-              "chapters/pl/linear_algebra/16-podprzestrzenie-niezmiennicze-i-wielomian-minimalny.tex",
-              "chapters/pl/linear_algebra/17-postac-jordana.tex",
-              "chapters/pl/linear_algebra/18-rozklad-jordana-chevalleya-i-funkcje-macierzy.tex",
-              "chapters/pl/linear_algebra/19-postac-frobeniusa-i-czynniki-niezmiennicze.tex",
-              "chapters/pl/linear_algebra/20-dzielniki-elementarne-i-bloki-pierwotne.tex",
-              "chapters/pl/linear_algebra/21-komutant-operatora-i-centralizatory-macierzy.tex",
-              "chapters/pl/linear_algebra/22-rownania-sylvestera-i-lapunowa.tex",
-              "chapters/pl/linear_algebra/23-dyskretne-rownanie-lapunowa-i-stabilnosc-schura.tex",
-              "chapters/pl/linear_algebra/24-rownania-riccatiego-i-sterowanie-liniowo-kwadratowe.tex",
-              "chapters/pl/linear_algebra/25-sterowalnosc-obserwowalnosc-i-stabilizowalnosc.tex",
-              "chapters/pl/linear_algebra/26-uogolnione-twierdzenia-riccatiego.tex",
-              "chapters/pl/linear_algebra/27-gramiany-obserwowalnosci-i-realizacje-minimalne.tex",
-              "chapters/pl/linear_algebra/28-uklady-z-wymuszeniem-i-funkcje-przejscia.tex",
-              "chapters/pl/linear_algebra/29-grassmanniany.tex",
-              "chapters/pl/linear_algebra/30-algebry-clifforda.tex",
-              "chapters/pl/linear_algebra/31-grupy-pin-spin-i-spinory.tex",
-              "chapters/pl/linear_algebra/32-twistory.tex",
-          ]
-          assert item["chapters"][:32] == expected, "Incorrect chapter order"
+          chapters = []
+          for ident, count in (("linear_algebra", 25), ("control_theory", 7)):
+              item = next(x for x in manifest["books"] if x["id"] == ident and x["language"] == "pl")
+              book = root / item["entrypoint"]
+              book_text = book.read_text(encoding="utf-8")
+              assert len(item["chapters"]) == count
+              assert [Path(p).name[:2] for p in item["chapters"]] == [f"{i:02}" for i in range(1, count+1)]
+              assert set(item["chapters"]) == {p.relative_to(root).as_posix() for p in (root / "chapters/pl" / ident).glob("*.tex")}
+              assert re.findall(r"\\input\{\.\./\.\./(chapters/pl/[^}]+)\}", book_text) == item["chapters"]
+              chapters.extend(item["chapters"])
           labels, refs = [], []
           proof_count = 0
-          for path in item["chapters"]:
+          for path in chapters:
               chapter = root / path
               assert chapter.is_file(), f"Missing chapter: {path}"
               chapter_text = chapter.read_text(encoding="utf-8")
-              assert r"\input{../../" + path + "}" in book_text, f"Missing book import: {path}"
               assert r"\includegraphics" not in chapter_text, f"Unexpected external graphic: {path}"
               labels += re.findall(r"\\label\{([^}]+)\}", chapter_text)
               refs += re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", chapter_text)
@@ -234,11 +206,13 @@ jobs:
           set -o pipefail
           python tools/validate_repository.py | tee repository_validation.log
       - name: Verify mathematical TeX sources are not mutated by tests
-        run: git diff --exit-code -- chapters/pl/linear_algebra books/pl/linear_algebra.tex
+        run: git diff --exit-code -- chapters/pl/linear_algebra chapters/pl/control_theory books/pl/linear_algebra.tex books/pl/control_theory.tex
       - name: Build linear algebra PDF twice and resolve references
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: linear_algebra.tex
+          root_file: |
+            linear_algebra.tex
+            control_theory.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Verify compilation artifact and unresolved references
@@ -254,6 +228,15 @@ jobs:
             grep -nE '(Overfull|Underfull|Missing character|LaTeX Warning|Package [^ ]+ Warning|Undefined control sequence|Fatal error)' books/pl/linear_algebra.log || true
             exit 1
           fi
+      - name: Verify control theory compilation
+        run: |
+          test -s books/pl/control_theory.pdf
+          test -s books/pl/control_theory.log
+          if grep -nE '(Overfull|Underfull|Missing character|LaTeX Warning|Package [^ ]+ Warning|Undefined control sequence|Fatal error)' books/pl/control_theory.log; then exit 1; fi
+      - name: Validate AL and TS manifests
+        run: |
+          python tools/generate_measure_manifests.py --book AL --check
+          python tools/generate_measure_manifests.py --book TS --check
       - name: Export latest audited chapter as a standalone PDF
         shell: bash
         run: |
@@ -289,10 +272,12 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: linear-algebra-ch01-ch32
+          name: linear-algebra-and-control-theory
           path: |
             books/pl/linear_algebra.pdf
             books/pl/linear_algebra.log
+            books/pl/control_theory.pdf
+            books/pl/control_theory.log
             books/pl/linear_algebra.tex
             chapters/pl/linear_algebra/
           if-no-files-found: warn
