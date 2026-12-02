@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 import unittest
 
-REPO_SOURCE = Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/41-reprezentacje-grup-i-twierdzenie-maschkego.tex'
+REPO_SOURCE = Path(__file__).resolve().parents[2] / 'chapters/pl/representation_theory/01-reprezentacje-grup-i-twierdzenie-maschkego.tex'
 LOCAL_SOURCE = Path(__file__).resolve().with_name('AA-41-audyt-II-zrodlo.tex')
 SOURCE = Path(os.environ['AA41_SOURCE']) if os.getenv('AA41_SOURCE') else (REPO_SOURCE if REPO_SOURCE.exists() else LOCAL_SOURCE)
 
