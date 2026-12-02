@@ -124,7 +124,7 @@ class TestHausdorffChapter26(unittest.TestCase):
                 self.assertEqual(stack.pop(),m[2])
         self.assertFalse(stack)
         known = set(labels)
-        for path in SOURCE.parent.glob("[0-9][0-9]-*.tex"):
+        for path in list(SOURCE.parent.glob("[0-9][0-9]-*.tex")) + list((SOURCE.parent.parent / "measure_theory").glob("[0-9][0-9]-*.tex")):
             known.update(re.findall(r"\\label\{([^}]+)\}", path.read_text(encoding="utf-8")))
         refs = set(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", s))
         self.assertFalse(refs - known, f"Missing references: {sorted(refs - known)}")
