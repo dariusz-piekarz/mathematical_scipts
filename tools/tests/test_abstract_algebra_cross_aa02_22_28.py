@@ -121,19 +121,24 @@ class CyclotomicCompositumAudit(unittest.TestCase):
         self.assertEqual(set(units(8)),{1,3,5,7})
 
     def test_reference_integrity_and_chapter_count(self):
-        base=Path(__file__).resolve().parents[2]/"chapters/pl/abstract_algebra"
+        base=Path(__file__).resolve().parents[2]/"chapters/pl"
         import json
         root = Path(__file__).resolve().parents[2]
         catalog = json.loads((root / "catalog/books.json").read_text(encoding="utf-8"))
-        expected = next(book["chapters"] for book in catalog["books"]
-                        if book["id"] == "abstract_algebra" and book["language"] == "pl")
-        self.assertGreaterEqual(len(expected), 67)
-        self.assertEqual(sorted(p.relative_to(root).as_posix() for p in list(base.glob("[0-9][0-9]-*.tex"))),
-                         sorted(expected))
+        counts = {"abstract_algebra": 26, "galois_theory": 16,
+                  "representation_theory": 5, "lie_algebras": 17,
+                  "differential_algebra": 8}
+        for book_id, count in counts.items():
+            expected = next(book["chapters"] for book in catalog["books"]
+                            if book["id"] == book_id and book["language"] == "pl")
+            self.assertGreaterEqual(len(expected), count)
+            self.assertEqual(sorted(p.relative_to(root).as_posix()
+                                    for p in (base / book_id).glob("[0-9][0-9]-*.tex")),
+                             sorted(expected))
         names={
-            2:"02-warstwy-lagrange-euler-i-grupy-ilorazowe.tex",
-            22:"22-twierdzenie-artina-i-odpowiedniosc-galois.tex",
-            28:"28-ciala-cyklotomiczne-i-wielomiany-cyklotomiczne.tex",
+            2:"abstract_algebra/02-warstwy-lagrange-euler-i-grupy-ilorazowe.tex",
+            22:"galois_theory/03-twierdzenie-artina-i-odpowiedniosc-galois.tex",
+            28:"galois_theory/09-ciala-cyklotomiczne-i-wielomiany-cyklotomiczne.tex",
         }
         texts={k:(base/v).read_text(encoding="utf8") for k,v in names.items()}
         self.assertIn(r"\label{aa:tw:phi-wzor}", texts[2])
