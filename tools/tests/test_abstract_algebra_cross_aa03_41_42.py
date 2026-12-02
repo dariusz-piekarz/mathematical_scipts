@@ -152,13 +152,13 @@ class BurnsideReynoldsInterface(unittest.TestCase):
         self.assertEqual(2 % 2, 0)
     def test_source_hypotheses_labels_and_references(self):
         files = {
-            1: "01-grupy-podgrupy-i-grupy-cykliczne.tex",
-            2: "02-warstwy-lagrange-euler-i-grupy-ilorazowe.tex",
-            3: "03-dzialania-grup-orbity-i-rownanie-klas.tex",
-            41: "41-reprezentacje-grup-i-twierdzenie-maschkego.tex",
-            42: "42-lemat-schura-charaktery-i-ortogonalnosc.tex",
+            1: "abstract_algebra/01-grupy-podgrupy-i-grupy-cykliczne.tex",
+            2: "abstract_algebra/02-warstwy-lagrange-euler-i-grupy-ilorazowe.tex",
+            3: "abstract_algebra/03-dzialania-grup-orbity-i-rownanie-klas.tex",
+            41: "representation_theory/01-reprezentacje-grup-i-twierdzenie-maschkego.tex",
+            42: "representation_theory/02-lemat-schura-charaktery-i-ortogonalnosc.tex",
         }
-        src = {n: (ROOT / "chapters/pl/abstract_algebra" / f).read_text(encoding="utf-8")
+        src = {n: (ROOT / "chapters/pl" / f).read_text(encoding="utf-8")
                for n, f in files.items()}
         labels = [t for content in src.values() for t in re.findall(r"\\label\{([^{}]+)\}", content)]
         self.assertEqual(len(labels), len(set(labels)))
