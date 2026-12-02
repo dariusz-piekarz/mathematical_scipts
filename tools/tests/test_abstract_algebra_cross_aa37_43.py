@@ -102,13 +102,16 @@ class AA29TranscendenceDifferentialAudit(unittest.TestCase):
         import json
         root = Path(__file__).resolve().parents[2]
         catalog = json.loads((root / "catalog/books.json").read_text(encoding="utf-8"))
-        expected = next(book["chapters"] for book in catalog["books"]
-                        if book["id"] == "abstract_algebra" and book["language"] == "pl")
-        self.assertGreaterEqual(len(expected), 67)
-        self.assertEqual(sorted(p.relative_to(root).as_posix() for p in list(base.glob("[0-9][0-9]-*.tex"))),
-                         sorted(expected))
-        ch37 = (base/"37-algebraiczna-niezaleznosc-i-bazy-transcendencji.tex").read_text(encoding="utf-8")
-        ch43 = (base/"43-ciala-rozniczkowe-derywacje-i-rozszerzenia.tex").read_text(encoding="utf-8")
+        ids = {"abstract_algebra": 26, "galois_theory": 16,
+               "representation_theory": 5, "lie_algebras": 17, "differential_algebra": 8}
+        for book_id, count in ids.items():
+            expected = next(book["chapters"] for book in catalog["books"]
+                            if book["id"] == book_id and book["language"] == "pl")
+            self.assertGreaterEqual(len(expected), count)
+            actual = (root / "chapters/pl" / book_id).glob("[0-9][0-9]-*.tex")
+            self.assertEqual(sorted(p.relative_to(root).as_posix() for p in actual), sorted(expected))
+        ch37 = (base.parent/"abstract_algebra"/"21-algebraiczna-niezaleznosc-i-bazy-transcendencji.tex").read_text(encoding="utf-8")
+        ch43 = (base.parent/"differential_algebra"/"01-ciala-rozniczkowe-derywacje-i-rozszerzenia.tex").read_text(encoding="utf-8")
         self.assertIn(r"\label{aa:def:alg-independent}", ch37)
         self.assertIn(r"\label{aa:tw:transcendence-existence}", ch37)
         self.assertIn(r"\label{aa:tw:algebraic-derivation-extension}", ch43)
