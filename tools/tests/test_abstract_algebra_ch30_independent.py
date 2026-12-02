@@ -9,7 +9,7 @@ import sympy as sp
 from sympy.polys.numberfields import galois_group
 
 ROOT = Path(__file__).resolve().parents[2]
-REPO_SOURCE = ROOT / 'chapters/pl/abstract_algebra/30-konstrukcje-cyrklem-i-linijka-oraz-wielokaty-foremne.tex'
+REPO_SOURCE = ROOT / 'chapters/pl/galois_theory/11-konstrukcje-cyrklem-i-linijka-oraz-wielokaty-foremne.tex'
 LOCAL_SOURCE = Path('/mnt/data/AA-30-audyt-II-zrodlo.tex')
 SRC = REPO_SOURCE if REPO_SOURCE.exists() else LOCAL_SOURCE
 TEXT = SRC.read_text(encoding='utf-8')
