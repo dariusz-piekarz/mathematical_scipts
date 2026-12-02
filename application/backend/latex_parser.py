@@ -270,6 +270,7 @@ REPOSITORY_CATEGORIES = {
     "measure_theory": "ME",
     "partial_differential_equations": "PDE",
     "linear_algebra": "LA",
+    "control_theory": "TS",
     "logic_and_set_theory": "LST",
     "nonclassical_logic": "NCL",
     "metamathematics": "MMT",
