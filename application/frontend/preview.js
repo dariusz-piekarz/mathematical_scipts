@@ -272,6 +272,7 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'P1-10':'rp1_10_conditional_projection.html',
   'P1-12':'rp1_12_markov.html',
   'P1-13':'rp1_13_stopping_time.html',
+  'P1-14':'rp1_14_martingale_transform.html',
   'AM2-01':'am2_01_norm_balls.html',
   'AM2-08':'am2_08_peaks.html',
   'AM2-09':'am2_09_sums.html',
@@ -344,7 +345,8 @@ const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
   'P1-09':'ch:clt',
   'P1-10':'ch:condexp',
   'P1-12':'ch:markov',
-  'P1-13':'ch:filtracje'
+  'P1-13':'ch:filtracje',
+  'P1-14':'ch:martyngaly'
 });
 const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   'at_21_annulus_field.html':'Pole wektorowe na pierścieniu',
@@ -369,7 +371,8 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   'rp1_09_clt.html':'Centralne twierdzenie graniczne',
   'rp1_10_conditional_projection.html':'Warunkowa wartość oczekiwana jako rzut',
   'rp1_12_markov.html':'Dwustanowy łańcuch Markowa',
-  'rp1_13_stopping_time.html':'Czas zatrzymania błądzenia losowego'
+  'rp1_13_stopping_time.html':'Czas zatrzymania błądzenia losowego',
+  'rp1_14_martingale_transform.html':'Transformacja martyngałowa'
 });
 function atlasPlotModuleId(moduleId){
   return typeof moduleId==='string'?moduleId.replace(/^LA-/, 'ALG-').replace(/^TOP-/, 'AT-'):'';
