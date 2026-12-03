@@ -105,8 +105,10 @@
     },
     "am2_17_saddle.html":()=>{
       const x=lin(-1,1,121),y=lin(-.5,2,151),data=[surface(x,y,grid(x,y,(u,v)=>(v-u*u)*(v-2*u*u)),{opacity:.8,colorscale:"Viridis",cmid:0})];
-      for(const c of [1,1.5,2])data.push(line(x,x.map(v=>c*v*v),x.map(v=>(c-1)*(c-2)*v**4),"y="+c+"x²","black"));
-      return base(data,"Punkt siodłowy");
+      const result=base(data,"Punkt siodłowy",{scene:{...scene(),uirevision:"saddle"}});
+      result.controls=[{label:"Parametr c w y = cx²",min:0,max:2,step:.05,value:1.5}];
+      result.compute=([c])=>({data:[...data,line(x,x.map(v=>c*v*v),x.map(v=>(c-1)*(c-2)*v**4),"y="+c.toFixed(2)+"x²","#d95f02")],title:"Przekrój: f(x,cx²) = "+((c-1)*(c-2)).toFixed(3)+"x⁴"});
+      return result;
     },
     "am2_18_inverse.html":()=>{
       const x=lin(-1,1,81);
