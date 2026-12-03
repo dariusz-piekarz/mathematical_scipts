@@ -90,7 +90,7 @@
     },
     "am2_14_remainder.html":()=>{
       const x=lin(-1,1,81);
-      return base([surface(x,x,grid(x,x,(u,v)=>u*u+2*v*v),{name:"reszta",showlegend:true,opacity:.65,colorscale:"Viridis",cmin:0,cmax:4}),surface(x,x,grid(x,x,(u,v)=>2*(u*u+v*v)),{name:"ograniczenie",showlegend:true,opacity:.65,colorscale:"Viridis",cmin:0,cmax:4})],"Kwadratowe oszacowanie reszty");
+      return base([surface(x,x,grid(x,x,(u,v)=>u*u+2*v*v),{name:"reszta",showlegend:true,opacity:.65,colorscale:"Viridis",cmin:0,cmax:4}),surface(x,x,grid(x,x,(u,v)=>2*(u*u+v*v)),{name:"ograniczenie",showlegend:true,opacity:.65,colorscale:"YlOrRd",cmin:0,cmax:4})],"Kwadratowe oszacowanie reszty");
     },
     "am2_15_mixed.html":()=>{
       const x=lin(-1,1,121);
