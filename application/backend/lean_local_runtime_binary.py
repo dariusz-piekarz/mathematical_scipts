@@ -146,6 +146,35 @@ def _exec_descriptor_error():
     return None
 
 
+def _exec_identity_safe(status: bytes, uid: int, gid: int) -> bool:
+    """Require dropped saved/filesystem IDs and groups in bounded procfs data.
+
+    This is a snapshot for a trusted single-threaded child, not continuous
+    isolation. All four IDs must match the caller's non-root real identity.
+    """
+    if len(status) > 65536 or uid <= 0 or gid <= 0:
+        return False
+    wanted = {b"Uid", b"Gid", b"Groups", b"CapInh", b"CapPrm", b"CapEff",
+              b"CapBnd", b"CapAmb", b"NoNewPrivs", b"Threads"}
+    fields = {}
+    for line in status.splitlines():
+        key, sep, value = line.partition(b":")
+        if sep and key in wanted:
+            if key in fields:
+                return False
+            fields[key] = value.split()
+    return (
+        set(fields) == wanted
+        and fields[b"Uid"] == [str(uid).encode("ascii")] * 4
+        and fields[b"Gid"] == [str(gid).encode("ascii")] * 4
+        and fields[b"Groups"] == []
+        and fields[b"NoNewPrivs"] == [b"1"]
+        and fields[b"Threads"] == [b"1"]
+        and all(fields[key] == [b"0000000000000000"]
+                for key in (b"CapInh", b"CapPrm", b"CapEff", b"CapBnd", b"CapAmb"))
+    )
+
+
 def exec_pinned_ollama(raw_profile: bytes | None, fd: int, *,
                        expected_runtime_sha256: str, executable: str,
                        models: str, private_home: str,
@@ -192,20 +221,7 @@ def exec_pinned_ollama(raw_profile: bytes | None, fd: int, *,
             return reject("runtime_exec_identity_unsafe")
         with open("/proc/self/status", "rb") as stream:
             status = stream.read(65537)
-        if len(status) > 65536:
-            return reject("runtime_exec_identity_unsafe")
-        fields = {}
-        wanted = {b"CapInh", b"CapPrm", b"CapEff", b"CapBnd", b"CapAmb", b"NoNewPrivs", b"Threads"}
-        for line in status.splitlines():
-            key, sep, value = line.partition(b":")
-            if sep and key in wanted:
-                if key in fields:
-                    return reject("runtime_exec_identity_unsafe")
-                fields[key] = value.strip()
-        if (set(fields) != wanted or fields[b"NoNewPrivs"] != b"1"
-                or fields[b"Threads"] != b"1"
-                or any(fields[key] != b"0000000000000000"
-                       for key in wanted - {b"NoNewPrivs", b"Threads"})):
+        if not _exec_identity_safe(status, os.getuid(), os.getgid()):
             return reject("runtime_exec_identity_unsafe")
         ns = network.observe_network_namespace(
             raw_profile, pid=os.getpid(), host_netns_fd=host_netns_fd,
