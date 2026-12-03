@@ -823,6 +823,63 @@ i ujemne przecięcia mogą
 się znosić.
 \end{przyklad}
 
+\paragraph{Interaktywna liczba przecięcia.}
+Na torusie $\R^2/\Z^2$ wybieramy cykl
+$\alpha(t)=(t,1/2)$ oraz cykl
+$\beta(t)=(0.17+pt,0.23+qt)$, modulo $\Z^2$,
+dla $t\in[0,1]$ i $p,q\in\Z$.
+Dla $q\ne0$ istnieje $|q|$ przecięć liczonych
+z krotnościami, każde ze znakiem $\operatorname{sgn}(q)$.
+Dla $q=0$ obrazy cykli są rozłączne.
+Zatem $I(\alpha,\beta)=q$.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+def traces(p,q):
+    cuts = [0.,1.]
+    for a,b in [(.17,p),(.23,q)]:
+        if b:
+            cuts += [(k-a)/b for k in range(-4,5)
+                     if 0 < (k-a)/b < 1]
+    cuts = sorted(set(cuts))
+    x,y = [],[]
+    for a,b in zip(cuts[:-1],cuts[1:]):
+        t = np.array([a,b])
+        mid = (a+b)/2
+        x += list(.17+p*t-np.floor(.17+p*mid))+[None]
+        y += list(.23+q*t-np.floor(.23+q*mid))+[None]
+    u = [(.17+p*(k+.5-.23)/q)%1
+         for k in range(-4,5)
+         if q and 0 <= (k+.5-.23)/q < 1]
+    return x,y,u
+
+fig = go.Figure()
+fig.add_scatter(x=[0,1,1,0,0],y=[0,0,1,1,0],
+    mode="lines",name="Square")
+fig.add_scatter(x=[0,1],y=[.5,.5],name="alpha")
+x,y,u = traces(1,2)
+fig.add_scatter(x=x,y=y,mode="lines",name="beta")
+fig.add_scatter(x=u,y=[.5]*len(u),
+    mode="markers+text",text=["+1"]*len(u))
+steps = []
+for p in range(-3,4):
+    for q in range(-3,4):
+        x,y,u = traces(p,q)
+        steps.append(dict(label=f"({p},{q})",
+            method="update",args=[
+                dict(x=[x,u],y=[y,[.5]*len(u)],
+                     text=[[],["+1" if q>0 else "-1"]
+                           *len(u)]),
+                dict(title=f"Intersection: {q}"),[2,3]]))
+fig.update_layout(title="Intersection: 2",
+    xaxis=dict(range=[-.1,1.1]),
+    yaxis=dict(range=[-.1,1.1],scaleanchor="x"),
+    sliders=[dict(active=33,steps=steps)])
+fig.write_html("at_11_intersection.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
 \begin{uwaga}[Samoprzecięcie]
 Dwie kopie tej samej
 podrozmaitości nie są
