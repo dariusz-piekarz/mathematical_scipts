@@ -29,6 +29,26 @@ with sync_playwright() as pw:
         host.frame_locator('iframe').locator('#plot[data-ready=true]').wait_for(timeout=60000)
         host.locator('button').click()
     print('AM2-28 indexed reader: both static and interactive figures OK', flush=True)
+    page.evaluate("() => openModule('AM2-29')")
+    am29 = page.locator('#simplified')
+    am29.locator('h2').filter(has_text="Całka Lebesgue").wait_for(timeout=60000)
+    host29 = am29.locator('.atlas-plot-host')
+    assert host29.count() == 1, 'AM2-29 interactive host'
+    host29.locator('button').click()
+    plot29 = host29.frame_locator('iframe').locator('#plot[data-ready=true]')
+    plot29.wait_for(timeout=60000)
+    check29 = plot29.evaluate("""el => {
+        const meshes=el.data.filter(t=>t.type==='mesh3d');
+        const area=t=>{const n=t.x.length/2;let a=0;
+            for(let i=0;i<n;i++){const j=(i+1)%n;a+=t.x[i]*t.y[j]-t.y[i]*t.x[j];}
+            return Math.abs(a)/2;};
+        return {count:meshes.length,area:meshes.reduce((s,t)=>s+area(t),0),
+                integral:meshes.reduce((s,t)=>s+area(t)*Math.max(...t.z),0)};
+    }""")
+    assert check29['count'] == 4 and abs(check29['area']-1)<1e-12, check29
+    assert abs(check29['integral']-7/12)<1e-12, check29
+    host29.locator('button').click()
+    print('AM2-29 indexed reader: Lebesgue prisms OK', flush=True)
     # Test the normal chapter route with the server's actual indexed LaTeX,
     # not a synthetic renderer fixture or a manual renderSimplified call.
     page.evaluate("() => openModule('AA-01')")
