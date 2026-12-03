@@ -175,6 +175,65 @@ jest dodatnia, ponieważ czynnik pod pierwiastkiem
 jest większy od jedności poza środkiem koła.
 \end{przyklad}
 
+\paragraph{Wizualizacja interaktywna: zmienna gęstość.}
+Na fragmencie paraboloidy $S=\sigma(Q)$,
+gdzie $Q=[0,1]^2$ i $\sigma(x,y)=(x,y,x^2+y^2)$,
+przyjmujemy gęstość $f(x,y,z)=1+z$.
+Masa powierzchniowa wynosi
+\[
+ \int_S f\,\mathrm d\mathcal H^2
+ =\int_Q(1+x^2+y^2)\sqrt{1+4x^2+4y^2}
+ \,\mathrm d\lambda_2(x,y).
+\]
+Kolor fragmentu stycznego oznacza gęstość
+w środku komórki. Sumujemy iloczyny gęstości
+i pól fragmentów, a nie same pola.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+t = np.linspace(0,1,41)
+X,Y = np.meshgrid(t,t)
+fig = go.Figure(go.Surface(x=X,y=Y,z=X*X+Y*Y,
+    opacity=.15,colorscale="Greys",showscale=False))
+w = (np.arange(256)+.5)/256
+U,V = np.meshgrid(w,w)
+ref = ((1+U*U+V*V)*np.sqrt(1+4*U*U+4*V*V)).mean()
+steps = []
+for n in range(2,21):
+    x,y,z,I,J,K,density = ([] for _ in range(7))
+    mass,area = 0.,0.
+    for i in range(n):
+        for j in range(n):
+            u,v = (i+.5)/n,(j+.5)/n
+            h = 1+u*u+v*v
+            d = np.sqrt(1+4*u*u+4*v*v)/n**2
+            mass += h*d
+            area += d
+            k = len(x)
+            for p,q in [(i/n,j/n),((i+1)/n,j/n),
+                        ((i+1)/n,(j+1)/n),(i/n,(j+1)/n)]:
+                x.append(p); y.append(q)
+                z.append(u*u+v*v+2*u*(p-u)+2*v*(q-v))
+                density.append(h)
+            I.extend([k,k]); J.extend([k+1,k+2])
+            K.extend([k+2,k+3])
+    fig.add_trace(go.Mesh3d(x=x,y=y,z=z,i=I,j=J,k=K,
+        intensity=density,colorscale="Viridis",
+        cmin=1,cmax=3,showscale=True,flatshading=True,
+        colorbar=dict(title="Gestosc"),visible=n==4))
+    title = f"Masa ~ {mass:.5f}; pole ~ {area:.5f}; blad ~ {abs(ref-mass):.5f}"
+    steps.append(dict(label=str(n),method="update",
+        args=[dict(visible=[True]+[m==n for m in range(2,21)]),
+              dict(title=title)]))
+fig.update_layout(title=steps[2]["args"][1]["title"],
+    sliders=[dict(active=2,steps=steps)],
+    scene=dict(aspectmode="data",uirevision="density"))
+fig.write_html("am2_37_density.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
+
 \begin{przyklad}[Płaszczyzna w przestrzeni czterowymiarowej]
 \label{ma2:ex:surface-codimension-two}
 Dla $\sigma(s,t)=(s,t,s+t,s-t)$ na $\R^2$
