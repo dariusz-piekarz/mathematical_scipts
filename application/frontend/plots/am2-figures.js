@@ -112,7 +112,13 @@
     },
     "am2_18_inverse.html":()=>{
       const x=lin(-1,1,81);
-      return base([surface(x,x,grid(x,x,(u,v)=>v+u*u),{colorscale:"Viridis",cmin:-2,cmax:2,scene:"scene"}),surface(x,x,grid(x,x,(u,v)=>v-u*u),{colorscale:"Viridis",cmin:-2,cmax:2,scene:"scene2"})],"Składowe funkcji i odwrotności",{scene:{...scene("x","y","f₂"),domain:{x:[0,.48],y:[0,1]}},scene2:{...scene("u","v","g₂"),domain:{x:[.52,1],y:[0,1]}}});
+      const result=base([],"Funkcja i odwrotność",{scene:{...scene("x","y","f₂"),domain:{x:[0,.48],y:[0,1]},uirevision:"inverse"},scene2:{...scene("u","v","g₂"),domain:{x:[.52,1],y:[0,1]},uirevision:"inverse"}});
+      result.controls=[{label:"Parametr a",min:-1,max:1,step:.1,value:1},{label:"x",min:-1,max:1,step:.1,value:.5},{label:"y",min:-1,max:1,step:.1,value:0}];
+      result.compute=([a,p,q])=>{
+        const v=q+a*p*p,w=lin(-2,2,81);
+        return {data:[surface(x,x,grid(x,x,(u,v)=>v+a*u*u),{colorscale:"Viridis",cmin:-3,cmax:3,scene:"scene",name:"f₂"}),surface(x,w,grid(x,w,(u,v)=>v-a*u*u),{colorscale:"YlOrRd",cmin:-3,cmax:3,scene:"scene2",name:"g₂"}),{type:"scatter3d",mode:"markers",x:[p],y:[q],z:[v],scene:"scene",marker:{color:"#aa4137",size:6},name:"F(x,y)"},{type:"scatter3d",mode:"markers",x:[p],y:[v],z:[q],scene:"scene2",marker:{color:"#aa4137",size:6},name:"F⁻¹(u,v)"}],title:"F: ("+p.toFixed(2)+", "+q.toFixed(2)+") → ("+p.toFixed(2)+", "+v.toFixed(2)+") | det DF = 1"};
+      };
+      return result;
     },
     "am2_19_implicit.html":()=>{
       const t=lin(0,2*Math.PI,121),rho=lin(0,1,41);
