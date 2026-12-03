@@ -238,6 +238,18 @@ globalThis.atlasATFigures={
     const initial=compute([3]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{range:[-8.5,8.5]},yaxis:{range:[-.5,8.5],scaleanchor:"x"},margin:{l:35,r:15,b:35,t:55}},controls:[{label:"Rozmiar fragmentu N",min:1,max:8,step:1,value:3}],compute};
   },
+  "at_29_suspension.html":()=>{
+    const us=Array.from({length:61},(_,i)=>Math.PI*i/60);
+    const vs=Array.from({length:81},(_,i)=>2*Math.PI*i/80);
+    const compute=([s])=>{
+      const radius=u=>1-s+s*Math.sin(u);
+      const height=u=>(1-s)*(1-2*u/Math.PI)+s*Math.cos(u);
+      const boundary=u=>({type:"scatter3d",mode:"lines",x:vs.map(v=>radius(u)*Math.cos(v)),y:vs.map(v=>radius(u)*Math.sin(v)),z:vs.map(()=>height(u)),line:{color:u===0?"#dc2626":"#2563eb",width:6},name:u===0?"Górny brzeg":"Dolny brzeg"});
+      return {data:[{type:"surface",x:us.map(u=>vs.map(v=>radius(u)*Math.cos(v))),y:us.map(u=>vs.map(v=>radius(u)*Math.sin(v))),z:us.map(u=>vs.map(()=>height(u))),opacity:.65,showscale:false,colorscale:[[0,"#94a3b8"],[1,"#94a3b8"]]},boundary(0),boundary(Math.PI),{type:"scatter3d",mode:"markers",x:[0,0],y:[0,0],z:[1,-1],marker:{size:s===1?6:0,color:["#dc2626","#2563eb"]},showlegend:false}],title:s===1?"Zawieszenie S¹ ≅ S²":"Cylinder: promień brzegu = "+(1-s).toFixed(2)};
+    };
+    const initial=compute([0]);
+    return {data:initial.data,layout:{title:{text:initial.title},scene:{aspectmode:"cube",xaxis:{range:[-1.2,1.2]},yaxis:{range:[-1.2,1.2]},zaxis:{range:[-1.2,1.2]},uirevision:"suspension"},margin:{t:60,l:0,r:0,b:0}},controls:[{label:"Stopień ściągnięcia",min:0,max:1,step:.05,value:0}],compute};
+  },
   "at_29_inverse_limit.html":()=>{
     const compute=([p,n,a])=>{
       const ex=[],ey=[],x=[],y=[],labels=[],colors=[];
