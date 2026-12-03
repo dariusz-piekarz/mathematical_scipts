@@ -318,8 +318,10 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'AM2-40':Object.freeze(['am2_40_stokes.html','am2_40_gauss.html','am2_40_green.html','am2_40_divcurl.html'])
 });
 function addAtlasPlot(parent,source,moduleId){
-  if(!Object.hasOwn(ATLAS_AM2_PLOTS,moduleId))return;
-  const registered=ATLAS_AM2_PLOTS[moduleId];
+  // Backend document IDs differ from the printed chapter abbreviations.
+  const plotModuleId=moduleId.replace(/^LA-/, 'ALG-').replace(/^TOP-/, 'AT-');
+  if(!Object.hasOwn(ATLAS_AM2_PLOTS,plotModuleId))return;
+  const registered=ATLAS_AM2_PLOTS[plotModuleId];
   const ids=Array.isArray(registered)?registered:[registered];
   const matches=[...source.matchAll(/^\s*fig\.write_html\("([a-z0-9_]+\.html)",\s*include_plotlyjs=True(?:,\s*post_script=script)?\s*\)\s*$/gm)];
   for(const id of ids){
