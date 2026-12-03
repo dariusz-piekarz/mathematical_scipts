@@ -341,5 +341,34 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
             self.assertAlmostEqual(I_n, (2*n-1) * I_prev / (2*n), places=13)
 
 
+    def test_at25_interactive_figures_registered(self):
+        frontend = ROOT / "application" / "frontend"
+        registry = (frontend / "preview.js").read_text(encoding="utf-8")
+        plots = (frontend / "plots" / "at-figures.js").read_text(encoding="utf-8")
+        for name in ("at_25_vanishing_cycle.html", "at_25_root_monodromy.html"):
+            self.assertIn(name, registry)
+            self.assertIn('"' + name + '":', plots)
+        self.assertIn("Im z − Im w", plots)
+        self.assertIn(r"$(\Re z,\Im z-\Im w,\Re w)$", self.src["25"])
+
+    def test_at25_vanishing_cycle_and_root_monodromy(self):
+        from cmath import exp
+        from math import sqrt
+        for t in (0.0, 0.01, 0.25, 0.9):
+            q = sqrt(t)
+            for k in range(17):
+                a = 2*pi*k/16
+                z, w = q*exp(1j*a), q*exp(-1j*a)
+                self.assertAlmostEqual(abs(z*w-t), 0)
+                self.assertAlmostEqual(z.imag-w.imag, 2*z.imag)
+                self.assertAlmostEqual(z.real, w.real)
+        for m in range(2, 7):
+            roots = [exp(2j*pi*j/m) for j in range(m)]
+            for j in range(m):
+                end = exp(2j*pi*(j+1)/m)
+                self.assertAlmostEqual(abs(end-roots[(j+1)%m]), 0)
+                self.assertAlmostEqual(abs(end**m-1), 0)
+
+
 if __name__ == "__main__":
     unittest.main()
