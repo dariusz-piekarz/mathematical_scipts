@@ -273,6 +273,7 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'AM2-16':'am2_14_remainder.html',
   'AM2-17':'am2_15_mixed.html',
   'AM2-18':'am2_16_taylor.html',
+  'AT-08':'at_08_cup.html',
   'AT-07':'at_07_hopf.html',
   'AT-06':'at_06_degree.html',
   'AT-05':'at_05_homology.html',
