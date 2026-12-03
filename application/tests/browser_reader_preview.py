@@ -15,7 +15,9 @@ with sync_playwright() as pw:
     # AM2-28 must work through the actual indexed reader route, before other figure tests.
     page.evaluate("() => openModule('AM2-28')")
     am28 = page.locator('#simplified')
-    am28.locator('.atlas-tikz-preview').first.wait_for(timeout=60000)
+    am28.locator('h2').filter(has_text='Całka Riemanna').wait_for(timeout=60000)
+    print('AM2-28 reader headings:', am28.locator('h2,h3').all_text_contents(), flush=True)
+    print('AM2-28 figure counts:', am28.locator('.atlas-tikz-preview').count(), am28.locator('.atlas-plot-host').count(), flush=True)
     assert am28.locator('.atlas-tikz-preview').count() == 2, 'AM2-28 static placeholders'
     assert am28.locator('.atlas-plot-host').count() == 2, 'AM2-28 interactive hosts'
     page.wait_for_function("""() => {
