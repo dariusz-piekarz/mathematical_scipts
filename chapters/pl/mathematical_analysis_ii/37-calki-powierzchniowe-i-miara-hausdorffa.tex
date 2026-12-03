@@ -68,19 +68,19 @@ slopes=np.linspace(0,3,13)
 fig=go.Figure()
 fig.add_trace(go.Surface(x=x,y=y,z=0*x,
     colorscale="Blues",showscale=False,
-    opacity=0.65,name="Projection"))
+    opacity=0.65,name="Rzut"))
 for i,a in enumerate(slopes):
     fig.add_trace(go.Surface(x=x,y=y,z=1+a*x,
         colorscale="Oranges",showscale=False,
-        visible=i==4,name="Surface"))
+        visible=i==4,name="Powierzchnia"))
 steps=[dict(label=f"{a:.2f}",method="update",
     args=[dict(visible=[True]+[
         j==i for j in range(len(slopes))]),
-        dict(title=f"Area = {np.hypot(1,a):.4f}")])
+        dict(title=f"Pole = {np.hypot(1,a):.4f}")])
     for i,a in enumerate(slopes)]
-fig.update_layout(title="Area = 1.4142",
+fig.update_layout(title="Pole = 1.4142",
     sliders=[dict(active=4,steps=steps)],
-    scene=dict(aspectmode="data",
+    scene=dict(aspectmode="data",uirevision="projection",
         zaxis=dict(range=[0,4])))
 fig.write_html("am2_37_surface_projection.html",
                include_plotlyjs=True)
@@ -507,8 +507,14 @@ x = np.sin(theta)*np.cos(phi)
 y = np.sin(theta)*np.sin(phi)
 z = np.cos(theta)
 fig = go.Figure(go.Surface(x=x, y=y, z=z,
-                           surfacecolor=z))
-fig.update_layout(scene_aspectmode="data")
+                           surfacecolor=z,showscale=True,
+                           colorbar=dict(title="z"),name="Czasza"))
+p = np.linspace(0,2*np.pi,140)
+fig.add_trace(go.Scatter3d(x=np.sin(np.pi/3)*np.cos(p),
+    y=np.sin(np.pi/3)*np.sin(p),z=np.full_like(p,.5),
+    mode="lines",line=dict(color="#24465c"),name="Brzeg"))
+fig.update_layout(scene_aspectmode="data",
+    title="Czasza jednostkowa: h = 1/2, pole = pi")
 fig.write_html("am2_33_spherical_cap.html", include_plotlyjs=True)
 
 t, phi = np.meshgrid(np.linspace(0, 2*np.pi, 90),
@@ -516,7 +522,9 @@ t, phi = np.meshgrid(np.linspace(0, 2*np.pi, 90),
 r = 2 + 0.6*np.cos(t)
 fig = go.Figure(go.Surface(x=0.6*np.sin(t),
                            y=r*np.cos(phi), z=r*np.sin(phi),
-                           surfacecolor=r))
-fig.update_layout(scene_aspectmode="data")
+                           surfacecolor=r,showscale=True,
+                           colorbar=dict(title="r"),name="Torus"))
+fig.update_layout(scene_aspectmode="data",
+    title="Torus: R = 2, b = 0.6")
 fig.write_html("am2_33_torus.html", include_plotlyjs=True)
 \end{lstlisting}
