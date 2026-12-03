@@ -54,7 +54,7 @@ def _regular(stack, parent, component):
 
 def verify_store(raw_profile: bytes | None, *, expected_manifest_sha256: str,
                  root_fd: int, outer_deadline: float | None = None,
-                 models_path: str | None = None) -> dict:
+                 models_path: str | None = None, require_read_only: bool = False) -> dict:
     """Verify a snapshot of legacy library/model:tag under caller-owned root.
 
     The caller must open and trust the local models root, control it and its
@@ -70,6 +70,7 @@ def verify_store(raw_profile: bytes | None, *, expected_manifest_sha256: str,
             "status": "blocked", "profile_sha256": None, "manifest_sha256": None,
             "store_snapshot_verified": False, "manifest_validated": False,
             "store_launch_path_observed": False,
+            "store_read_only_observed": False,
             "blobs_integrity_verified": False, "artifact_integrity_verified": False,
             "verified_blob_count": 0, "verified_bytes": 0, "model_verified": False,
             "runtime_verified": False, "license_verified": False,
@@ -90,6 +91,8 @@ def verify_store(raw_profile: bytes | None, *, expected_manifest_sha256: str,
         return reject("store_platform_unsupported")
     if type(root_fd) is not int or root_fd < 0:
         return reject("invalid_root_descriptor")
+    if type(require_read_only) is not bool:
+        return reject("invalid_read_only_requirement")
     if models_path is not None and (
             type(models_path) is not str or not 1 <= len(models_path) <= 4096
             or not models_path.startswith("/") or models_path.startswith("//")
@@ -117,9 +120,14 @@ def verify_store(raw_profile: bytes | None, *, expected_manifest_sha256: str,
     try:
         if not stat.S_ISDIR(os.fstat(root_fd).st_mode):
             return reject("root_not_directory")
+        def read_only(fd):
+            return bool(os.fstatvfs(fd).f_flag & os.ST_RDONLY)
+        if require_read_only and not read_only(root_fd):
+            return reject("store_mount_writable")
         with ExitStack() as stack:
             parent = root_fd
             directory_links = []
+            store_directories = [root_fd]
             if models_path is not None:
                 path_fd = os.open("/", os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
                 stack.callback(os.close, path_fd)
@@ -132,11 +140,15 @@ def verify_store(raw_profile: bytes | None, *, expected_manifest_sha256: str,
                 held, named = os.fstat(root_fd), os.fstat(path_fd)
                 if (held.st_dev, held.st_ino) != (named.st_dev, named.st_ino):
                     return reject("store_launch_root_mismatch")
+                if require_read_only and not read_only(path_fd):
+                    return reject("store_mount_writable")
+                store_directories.append(path_fd)
             for part in ("manifests", "registry.ollama.ai", "library", name):
                 if time.monotonic() >= deadline:
                     return reject("store_timeout")
                 child = _directory(stack, parent, part)
                 directory_links.append((parent, part, child))
+                store_directories.append(child)
                 parent = child
             fd, initial = _regular(stack, parent, tag)
             if not 1 <= initial.st_size <= manifest.MAX_MANIFEST_BYTES:
@@ -167,6 +179,13 @@ def verify_store(raw_profile: bytes | None, *, expected_manifest_sha256: str,
                 blob_fd, info = _regular(stack, blob_dir, "sha256-" + digest)
                 descriptors[digest] = blob_fd
                 blob_snapshots[digest] = artifact._snapshot(info)
+            # A read-only root may contain writable submounts. Check every
+            # held store directory and file, not just the root's mount.
+            # Absolute-path ancestors need not be read-only; only the store
+            # root and paths below it are part of the store policy.
+            store_fds = [*store_directories, fd, *descriptors.values(), blob_dir]
+            if require_read_only and not all(read_only(item) for item in store_fds):
+                return reject("store_mount_writable")
             if time.monotonic() >= deadline:
                 return reject("store_timeout")
             verified = blobs.verify_manifest_blobs(raw_profile, raw,
@@ -203,12 +222,15 @@ def verify_store(raw_profile: bytes | None, *, expected_manifest_sha256: str,
                     return reject("store_blob_changed")
             if time.monotonic() >= deadline:
                 return reject("store_timeout")
+            if require_read_only and not all(read_only(item) for item in store_fds):
+                return reject("store_mount_writable")
         if time.monotonic() >= deadline:
             return reject("store_timeout")
         return {**base, "status": "store_snapshot_verified",
                 "manifest_sha256": verified["manifest_sha256"],
                 "store_snapshot_verified": True, "manifest_validated": True,
                 "store_launch_path_observed": models_path is not None,
+                "store_read_only_observed": require_read_only,
                 "blobs_integrity_verified": True, "artifact_integrity_verified": True,
                 "verified_blob_count": verified["verified_blob_count"],
                 "verified_bytes": verified["verified_bytes"],

@@ -6,6 +6,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from backend import lean_local_store as store
@@ -46,7 +47,8 @@ class LocalStoreTests(unittest.TestCase):
                                expected_manifest_sha256=kwargs.get("pin", self.pin),
                                root_fd=kwargs.get("fd", self.fd),
                                outer_deadline=kwargs.get("deadline"),
-                               models_path=kwargs.get("models_path"))
+                               models_path=kwargs.get("models_path"),
+                               require_read_only=kwargs.get("read_only", False))
         for flag in ("model_verified", "runtime_verified", "license_verified",
                      "offline_verified", "limits_enforced", "available", "model_called",
                      "execution_allowed", "certificate", "external_transfer_allowed",
@@ -71,6 +73,40 @@ class LocalStoreTests(unittest.TestCase):
         self.assertTrue(result["store_launch_path_observed"])
         self.assertEqual(result["manifest_sha256"], self.pin)
         self.assertTrue(os.fstat(self.fd).st_ino)
+
+    def test_read_only_policy_rejects_writable_root(self):
+        with patch.object(store.os, "fstatvfs", return_value=SimpleNamespace(f_flag=0)):
+            result = self.verify(read_only=True)
+        self.assertEqual(result["error"], "store_mount_writable")
+        self.assertFalse(result["store_read_only_observed"])
+
+    def test_read_only_policy_checks_files_and_rechecks_after_hashing(self):
+        for lose_after_hash in (False, True):
+            writable = False
+            original = store.blobs.verify_manifest_blobs
+            def hashed(*args, **kwargs):
+                nonlocal writable
+                result = original(*args, **kwargs)
+                writable = True
+                return result
+            def flags(fd):
+                # A writable file submount must fail even with a RO root.
+                bad = writable if lose_after_hash else not os.path.isdir(f"/proc/self/fd/{fd}")
+                return SimpleNamespace(f_flag=0 if bad else os.ST_RDONLY)
+            with self.subTest(lose_after_hash=lose_after_hash), \
+                    patch.object(store.os, "fstatvfs", side_effect=flags), \
+                    patch.object(store.blobs, "verify_manifest_blobs", side_effect=hashed):
+                result = self.verify(read_only=True)
+            self.assertEqual(result["error"], "store_mount_writable")
+            self.assertFalse(result["store_read_only_observed"])
+
+    def test_read_only_evidence_requires_all_mounts_and_valid_policy(self):
+        with patch.object(store.os, "fstatvfs", return_value=SimpleNamespace(f_flag=os.ST_RDONLY)):
+            result = self.verify(read_only=True, models_path=str(self.root))
+        self.assertEqual(result["status"], "store_snapshot_verified")
+        self.assertTrue(result["store_read_only_observed"])
+        for value in (1, "true", None):
+            self.assertEqual(self.verify(read_only=value)["error"], "invalid_read_only_requirement")
 
     def test_other_root_and_symlink_launch_paths_are_rejected(self):
         other = self.root / "other"

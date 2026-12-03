@@ -93,7 +93,8 @@ class ExecStoreBindingTests(unittest.TestCase):
         info = SimpleNamespace(st_mode=stat.S_IFREG | 0o755, st_dev=1, st_ino=2,
                                st_size=4, st_mtime_ns=1, st_ctime_ns=1)
         store_result = store_result or {
-            "status": "store_snapshot_verified", "store_launch_path_observed": True}
+            "status": "store_snapshot_verified", "store_launch_path_observed": True,
+            "store_read_only_observed": True}
         with ExitStack() as stack:
             def replace(obj, name, **kwargs):
                 return stack.enter_context(patch.object(obj, name, create=True, **kwargs))
@@ -139,6 +140,7 @@ class ExecStoreBindingTests(unittest.TestCase):
         self.assertEqual(checked.call_args.kwargs["models_path"],
                          execute.call_args.args[2]["OLLAMA_MODELS"])
         self.assertEqual(checked.call_args.kwargs["root_fd"], 8)
+        self.assertIs(checked.call_args.kwargs["require_read_only"], True)
         self.assertEqual(checked.call_args.kwargs["expected_manifest_sha256"], "1" * 64)
         self.assertEqual(checked.call_args.kwargs["outer_deadline"],
                          verifier.call_args.kwargs["outer_deadline"])

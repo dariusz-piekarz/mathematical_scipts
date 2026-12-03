@@ -266,9 +266,11 @@ def exec_pinned_ollama(raw_profile: bytes | None, fd: int, *,
             from backend import lean_local_store as store
             verified_store = store.verify_store(
                 raw_profile, root_fd=model_root_fd, models_path=plan["env"]["OLLAMA_MODELS"],
-                expected_manifest_sha256=expected_manifest_sha256, outer_deadline=deadline)
+                expected_manifest_sha256=expected_manifest_sha256, outer_deadline=deadline,
+                require_read_only=True)
             if (verified_store["status"] != "store_snapshot_verified"
-                    or not verified_store.get("store_launch_path_observed")):
+                    or not verified_store.get("store_launch_path_observed")
+                    or not verified_store.get("store_read_only_observed")):
                 return reject(verified_store.get("error", "runtime_exec_store_unbound"))
             if (artifact._snapshot(os.fstat(fd)) != artifact._snapshot(initial)
                     or artifact._snapshot(os.stat(executable, follow_symlinks=False))

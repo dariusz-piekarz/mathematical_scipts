@@ -189,3 +189,28 @@ Próba natywna używa wyłącznie syntetycznego manifestu i trzech krótkich
 blobów; uruchomiony ELF czyta syntetyczny blob przez `OLLAMA_MODELS`, a zły
 pin manifestu ma zablokować start. Nie jest to próba załadowania modelu.
 Wyniki odbioru są zapisywane z dokładnym SHA w dzienniku Atlasu.
+
+## Ochrona magazynu i mapowania kodu (03.12.2026)
+
+Wariant exec z przygotowanym magazynem wymaga teraz `require_read_only=True`:
+`verify_store` sprawdza flagę montowania ST_RDONLY katalogu, katalogów
+manifestu, manifestu i wszystkich blobów przed i po hashowaniu. Sprawdza
+również montowanie ścieżki OLLAMA_MODELS. Zapisywalne podmontowanie blokuje
+start; uprawnienia plików 0444 nie zastępują tej kontroli.
+
+Próba natywna tworzy prywatną przestrzeń montowań i bind mount magazynu
+only-read przed zrzuceniem uprawnień. ELF po exec wymaga odmowy EROFS przy
+dopisywaniu blobu i tworzeniu pliku; nadzorca ponownie weryfikuje manifest,
+bloby i flagi montowań przez /proc/PID/root działającego procesu. Jest to
+próbka rzeczywistej ochrony przed zapisem z tego montowania. Wrogie zapisy
+na hoście przez inne montowanie, otwarte wcześniej deskryptory zapisu,
+alternatywne ścieżki i uprzywilejowane zmiany montowań nadal muszą być
+wykluczone przez zaufanego nadzorcę. Nie deklarujemy pełnej niezmienności.
+
+Oddzielna kontrola CI odczytuje ograniczony /proc/PID/maps prawdziwej Ollama
+przed i po HTTP: odrzuca mapowania wykonywalne z zapisem i anonimowe
+(z wyjątkiem vdso/vsyscall jądra), dopasowuje dev/inode plików i wymaga
+montowań tylko do odczytu. Nie hashuje bibliotek, nie uwierzytelnia wydawcy,
+nie obejmuje całej przyszłej aktywności procesu ani wszystkich bibliotek
+potencjalnie ładowanych podczas inferencji. Piny i pochodzenie bibliotek
+pozostają otwarte. Brak autoryzacji modelu, inferencji i certificate.

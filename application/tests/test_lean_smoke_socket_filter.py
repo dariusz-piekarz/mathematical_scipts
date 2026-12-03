@@ -9,6 +9,19 @@ from scripts import lean_smoke_socket_filter as smoke
 
 
 class SocketFilterProbeTests(unittest.TestCase):
+    def test_executable_mapping_inventory_requires_ro_file_backing(self):
+        from scripts.lean_native_netns_ci import executable_map_files
+        raw = (b"1000-2000 r-xp 0 08:02 123 /usr/lib/libfixture.so\n"
+               b"2000-3000 rw-p 0 00:00 0\n"
+               b"3000-4000 r-xp 0 00:00 0 [vdso]\n")
+        self.assertEqual(executable_map_files(raw), {"/usr/lib/libfixture.so": (8, 2, 123)})
+        for bad in (raw.replace(b"r-xp", b"rwxp", 1),
+                    raw.replace(b"/usr/lib/libfixture.so", b"/usr/lib/libfixture.so (deleted)"),
+                    b"1000-2000 r-xp 0 00:00 0\n", b"malformed", b"x" * (1024*1024+1),
+                    raw + b"1000-2000 r-xp 0 08:02 124 /usr/lib/libfixture.so\n"):
+            with self.subTest(bad=bad[:80]), self.assertRaises((RuntimeError, ValueError)):
+                executable_map_files(bad)
+
     def setUp(self):
         # Windows builds can omit these APIs; only mocked probes use them.
         for name, value in (("AF_UNIX", 1), ("AF_VSOCK", 40), ("socketpair", Mock())):

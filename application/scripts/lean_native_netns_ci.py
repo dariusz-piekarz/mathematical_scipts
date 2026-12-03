@@ -184,6 +184,7 @@ def build_exec_fixture(directory):
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <errno.h>
 int main(int argc, char **argv) {
     const char *host = getenv("OLLAMA_HOST");
     const char *cloud = getenv("OLLAMA_NO_CLOUD");
@@ -200,6 +201,13 @@ int main(int argc, char **argv) {
     int failed = ferror(blob);
     fclose(blob);
     if (failed || count != 7 || memcmp(payload, "weights", 7)) return 26;
+    errno = 0;
+    blob = fopen(path, "ab");
+    if (blob || errno != EROFS) { if (blob) fclose(blob); return 27; }
+    if (snprintf(path, sizeof(path), "%s/write-probe", models) >= sizeof(path)) return 28;
+    errno = 0;
+    blob = fopen(path, "wb");
+    if (blob || errno != EROFS) { if (blob) fclose(blob); return 29; }
     puts("ATLAS_EXEC_READY");
     fflush(stdout);
     return getchar() == EOF ? 0 : 22;
@@ -273,6 +281,20 @@ sys.exit(23)
                 outer_deadline=time.monotonic() + 5)
             require(result["status"] == "process_executable_snapshot_verified",
                     "post-exec identity failed: " + str(result["error"]))
+            from backend import lean_local_store as store
+            # Inspect the mount as seen through the running process's root,
+            # rather than the supervisor's writable host-side directory.
+            runtime_models = f"/proc/{child.pid}/root{directory}/models"
+            root = os.open(runtime_models, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
+            try:
+                observed_store = store.verify_store(
+                    fixture_profile(), root_fd=root, expected_manifest_sha256=manifest_pin,
+                    require_read_only=True, outer_deadline=time.monotonic() + 5)
+                require(observed_store["status"] == "store_snapshot_verified"
+                        and observed_store["store_read_only_observed"],
+                        "running ELF store mount not read-only")
+            finally:
+                os.close(root)
             with open(f"/proc/{host_pid}/ns/net", "rb") as host, \
                  open("/proc/self/ns/net", "rb") as target:
                 observed = network.observe_network_namespace(
@@ -341,6 +363,48 @@ def ipc_key(pid="self"):
     """Read the nsfs identity of a live process, not its IPC contents."""
     info = os.stat(f"/proc/{pid}/ns/ipc")
     return f"{info.st_dev}:{info.st_ino}"
+
+
+def executable_map_files(raw):
+    """Bounded CI-only inventory of file-backed executable mappings."""
+    require(len(raw) <= 1024 * 1024, "oversized runtime mapping inventory")
+    rows = raw.splitlines()
+    require(len(rows) <= 4096, "too many runtime mappings")
+    files = {}
+    for row in rows:
+        parts = row.split(None, 5)
+        require(len(parts) >= 5, "malformed runtime mapping")
+        permissions = parts[1]
+        if b"x" not in permissions:
+            continue
+        require(b"w" not in permissions, "writable executable mapping")
+        # Kernel-provided vdso/vsyscall are not library files.
+        if len(parts) == 6 and parts[5] in (b"[vdso]", b"[vsyscall]"):
+            continue
+        require(len(parts) == 6 and parts[5].startswith(b"/")
+                and not parts[5].endswith(b" (deleted)"), "unbacked executable mapping")
+        major, minor = parts[3].split(b":")
+        identity = (int(major, 16), int(minor, 16), int(parts[4]))
+        path = os.fsdecode(parts[5])
+        require(path not in files or files[path] == identity, "conflicting mapped file")
+        files[path] = identity
+    require(files, "no executable mapping files")
+    return files
+
+
+def check_smoke_executable_maps(pid, deadline):
+    """Observe RO backing files; no claim of publisher or library integrity."""
+    with open(f"/proc/{pid}/maps", "rb") as stream:
+        files = executable_map_files(stream.read(1024 * 1024 + 1))
+    for path, (major, minor, inode) in files.items():
+        require(time.monotonic() < deadline, "mapping observation timeout")
+        with open(f"/proc/{pid}/root{path}", "rb") as stream:
+            info = os.fstat(stream.fileno())
+            require((os.major(info.st_dev), os.minor(info.st_dev), info.st_ino)
+                    == (major, minor, inode), "mapped file identity mismatch")
+            require(bool(os.fstatvfs(stream.fileno()).f_flag & os.ST_RDONLY),
+                    "executable mapping backed by writable mount")
+    return len(files)
 
 
 def exercise_ollama_version(executable, pin, version, directory, host_pid, memory_group):
@@ -435,6 +499,7 @@ sys.exit(23)
                     else:
                         raise RuntimeError("Ollama accept timeout")
                     check_smoke_seccomp(child.pid)
+                    check_smoke_executable_maps(child.pid, deadline)
                     require(ipc_key(child.pid) == service_ipc, "Ollama IPC namespace mismatch before HTTP")
                     result = observe.observe_version(
                         raw, client, pid=child.pid, expected_runtime_sha256=pin,
@@ -443,6 +508,7 @@ sys.exit(23)
                 require(result["status"] == "version_reply_with_process_observation",
                         "Ollama version exchange failed: " + str(result["error"]))
                 check_smoke_seccomp(child.pid)
+                check_smoke_executable_maps(child.pid, deadline)
                 require(ipc_key(child.pid) == service_ipc and ipc_key() == service_ipc,
                         "Ollama IPC namespace mismatch after HTTP")
                 process_root = Path("/proc") / str(child.pid) / "root"
@@ -536,8 +602,11 @@ with subprocess.Popen(
 """
     # Bring up only loopback in the new namespace before dropping privileges.
     # The shell source is fixed; command paths and arguments remain positional.
-    command = [sudo, "-n", unshare, "--net", "--", "/bin/sh", "-ec",
-               '"$1" link set dev lo up; shift; exec "$@"', "atlas-netns", ip, setpriv,
+    command = [sudo, "-n", unshare, "--mount", "--propagation", "private", "--net", "--", "/bin/sh", "-ec",
+               '"$1" link set dev lo up; shift; models=$1; shift; '
+               'if [ -n "$models" ]; then mount --bind "$models" "$models"; '
+               'mount -o remount,bind,ro "$models"; fi; exec "$@"',
+               "atlas-netns", ip, "", setpriv,
                "--reuid", str(os.getuid()), "--regid", str(os.getgid()),
                "--clear-groups", "--bounding-set=-all", "--inh-caps=-all",
                "--ambient-caps=-all", "--no-new-privs",
@@ -574,6 +643,8 @@ with subprocess.Popen(
             accepted.close()
         # Deliberately pass a live host listener to sudo. It must not survive
         # into the restricted Python processes. This is a fixed CI fixture.
+        command[command.index(ip) + 1] = (str(fixture_dir / "models")
+                                          if use_memory_group and smoke is None else "")
         with subprocess.Popen(command + [str(port), str(Path(__file__).resolve().parents[1]),
                                              expected_runtime_sha256, str(os.getpid()),
                                              str(group.path) if group is not None else "",
@@ -675,6 +746,7 @@ with subprocess.Popen(
             print("ATLAS_NATIVE_NETNS_CPU_HTTP_OBSERVED: CPU bandwidth sampled across HTTP; offline unverified")
             print("ATLAS_NATIVE_PINNED_ELF_EXEC_OBSERVED: synthetic ELF, wrong digest rejected, post-exec identity and controls observed")
             print("ATLAS_NATIVE_LAUNCH_STORE_OBSERVED: synthetic manifest and blobs bound to OLLAMA_MODELS before ELF exec; wrong manifest pin rejected; no model")
+            print("ATLAS_NATIVE_STORE_READ_ONLY: private mount, append and create rejected with EROFS after exec; no model")
     if smoke is not None:
         print("ATLAS_NATIVE_OLLAMA_VERSION_OBSERVED: supplied binary, empty model store, version only; offline unverified")
         print("ATLAS_NATIVE_OLLAMA_GPU_PATHS_ABSENT: common GPU device paths absent before and during version smoke")
@@ -684,6 +756,7 @@ with subprocess.Popen(
         print("ATLAS_NATIVE_OLLAMA_SOCKET_FILTER_THREAD_PROBED: socket and socketpair denied in installer and joined new thread before exec; offline unverified")
         print("ATLAS_NATIVE_OLLAMA_SOCKET_FILTER_EXEC_PROBED: socket and socketpair denied after fixed Python exec and in its new thread; offline unverified")
         print("ATLAS_NATIVE_OLLAMA_SECCOMP_THREADS_OBSERVED: visible threads in filter mode before and after HTTP; filter identity unverified")
+        print("ATLAS_NATIVE_EXECUTABLE_MAPS_READ_ONLY: file-backed executable mappings sampled before and after HTTP; library authenticity unverified")
 
 
 if __name__ == "__main__":
