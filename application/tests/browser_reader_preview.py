@@ -1149,6 +1149,33 @@ with sync_playwright() as pw:
         }""",h),h
     host.locator('button').click()
 
+    # AT 19: normalized displacement and signed winding.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/19-stopien-indeks-punktu-stalego-i-twierdzenie-lefschetza.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AT-19')", source)
+    host = box.locator('[data-plot-id="at_19_fixed_index.html"]')
+    assert host.count()==1
+    host.locator('button').click()
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    controls = frame.locator('input[type=range]')
+    assert controls.count()==2
+    for k,phase in ((-3,45),(-1,180),(0,90),(1,0),(2,270),(3,360)):
+        for i,value in enumerate((k,phase)):
+            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+        page.wait_for_timeout(500)
+        assert plot.evaluate("""(el,p)=>{
+            const [k,phase]=p,f=el.data[4],a=phase*Math.PI/180;
+            let winding=0;
+            for(let i=0;i<f.x.length;i++){
+                const t=2*Math.PI*i/(f.x.length-1);
+                if(Math.hypot(f.x[i]-Math.cos(k*t+a),f.y[i]-Math.sin(k*t+a))>1e-9)return false;
+                if(i)winding+=Math.atan2(f.x[i-1]*f.y[i]-f.y[i-1]*f.x[i],f.x[i-1]*f.x[i]+f.y[i-1]*f.y[i]);
+            }
+            return Math.abs(winding/(2*Math.PI)-k)<1e-9&&el.layout.title.text.endsWith('= '+k);
+        }""",[k,phase]),(k,phase)
+    host.locator('button').click()
+
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
