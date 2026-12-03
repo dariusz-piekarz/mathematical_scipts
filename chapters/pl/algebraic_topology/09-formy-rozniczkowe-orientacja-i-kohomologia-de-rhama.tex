@@ -1629,6 +1629,50 @@ $H^1_{\mathrm{dR}}(T^2)\cong\R^2$ oraz
 $H^2_{\mathrm{dR}}(T^2)\cong\R$.
 \end{przyklad}
 
+\paragraph{Interaktywne okresy na torusie.}
+Niech $\theta,\varphi$ będą współrzędnymi kątowymi
+modulo $2\pi$. Globalnie określona forma zamknięta
+$\omega=a\,\dd\theta+b\,\dd\varphi$ ma na krzywej
+$\gamma_{m,n}(t)=(mt,nt)$ modulo $2\pi$,
+$t\in[0,2\pi]$, okres
+\[
+\int_{\gamma_{m,n}}\omega=2\pi(am+bn).
+\]
+W szczególności oba podstawowe okresy znikają
+dokładnie wtedy, gdy $a=b=0$.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+def torus(u,v):
+    return ((2+.7*np.cos(v))*np.cos(u),
+            (2+.7*np.cos(v))*np.sin(u),.7*np.sin(v))
+
+t = np.linspace(0,2*np.pi,361)
+U,V = np.meshgrid(t[::8],t[::8])
+x,y,z = torus(U,V)
+fig = go.Figure(go.Surface(x=x,y=y,z=z,
+    opacity=.25,showscale=False))
+for m,n in [(1,0),(0,1),(2,1)]:
+    x,y,z = torus(m*t,n*t)
+    fig.add_scatter3d(x=x,y=y,z=z,mode="lines",
+        name=f"({m},{n})")
+steps = []
+for m in range(-3,4):
+    for n in range(-3,4):
+        x,y,z = torus(m*t,n*t)
+        steps.append(dict(label=f"({m},{n})",
+            method="update",args=[
+                dict(x=[x],y=[y],z=[z]),
+                dict(title=f"Period: {2*np.pi*(m+n):.2f}"),
+                [3]]))
+fig.update_layout(scene=dict(aspectmode="data"),
+    title=f"Period: {6*np.pi:.2f}",
+    sliders=[dict(active=39,steps=steps)])
+fig.write_html("at_09_periods.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
 \section{Dlaczego formy obliczają kohomologię przestrzeni?}
 \label{sec:twierdzenie-de-rhama}
 
