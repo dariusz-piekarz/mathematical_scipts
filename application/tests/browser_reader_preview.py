@@ -679,6 +679,56 @@ with sync_playwright() as pw:
         }""")
         assert check['count']==4*n*n and check['error']<1e-12 and abs(check['mass']-expected)<1e-12, check
     host.locator('button').click()
+    # AM II 39: orientation reverses scalar circulation and flux.
+    source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/39-calki-skierowane-i-zorientowane.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AM2-39')", source)
+    assert box.locator('.atlas-plot-host').count() == 2
+    host = box.locator('[data-plot-id="am2_39_circulation.html"]')
+    host.locator('button').click()
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    for orientation in (0,1,0):
+        sign = 1-2*orientation
+        frame.locator('input[type=range]').evaluate("""(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}""",orientation)
+        frame.locator('#plot .gtitle').filter(has_text=f'całka = {sign*2*math.pi:.5f}').wait_for(timeout=15000)
+        check = plot.evaluate("""(el,sign)=>{
+            const d=el.data[2],p=el.data[3];let error=0;
+            for(let k=0;k<d.x.length;k+=7){
+                const x=d.x[k],y=d.y[k];
+                error=Math.max(error,Math.abs(d.x[k+1]-x+sign*.32*y),Math.abs(d.y[k+1]-y-sign*.32*x),
+                    Math.abs(p.x[k+1]-p.x[k]+.23*y),Math.abs(p.y[k+1]-p.y[k]-.23*x));
+            }
+            return error;
+        }""",sign)
+        assert check<1e-12, check
+    host.locator('button').click()
+    host = box.locator('[data-plot-id="am2_39_flux.html"]')
+    host.locator('button').click()
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    controls = frame.locator('input[type=range]')
+    assert controls.count()==2
+    for angle,orientation in ((0,0),(45,0),(90,0),(90,1),(180,1)):
+        sign=1-2*orientation
+        for k,value in enumerate((angle,orientation)):
+            controls.nth(k).evaluate("""(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}""",value)
+        a=math.radians(angle)
+        expected=sign*(math.cos(a)-math.sin(a))
+        if abs(expected)<1e-12: expected=0
+        frame.locator('#plot .gtitle').filter(has_text=f'Strumień = {expected:.5f}').wait_for(timeout=15000)
+        check=plot.evaluate("""(el,params)=>{
+            const [angle,sign]=params,a=angle*Math.PI/180,d=el.data[0],n=el.data[2];let error=0;
+            for(let i=0;i<d.z.length;i++)for(let j=0;j<d.z[i].length;j++){
+                const x=Array.isArray(d.x[i])?d.x[i][j]:d.x[j],y=Array.isArray(d.y[i])?d.y[i][j]:d.y[i];
+                error=Math.max(error,Math.abs(d.surfacecolor[i][j]-sign*(Math.cos(a)-2*x*Math.sin(a))/Math.hypot(1,2*x,2*y)));
+            }
+            for(let i=0;i<n.u.length;i++)error=Math.max(error,Math.abs(Math.hypot(n.u[i],n.v[i],n.w[i])-1),Math.max(0,-sign*n.w[i]));
+            return error;
+        }""",[angle,sign])
+        assert check<1e-12, check
+    host.locator('button').click()
     # Real graph chapters: every figure must decode, not merely insert a placeholder.
     for module, filename, expected in (
         ('GW-01', '01-podstawy-teorii-grafow.tex', 7),
