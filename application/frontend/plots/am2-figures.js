@@ -132,7 +132,8 @@
     },
     "am2_37_surface_projection.html":()=>{
       const t=lin(0,1,41);
-      const compute=([a,n])=>{
+      const compute=([n])=>{
+        const a=1;
         const f=(x,y)=>a*(x*x+y*y),J=(x,y)=>Math.hypot(1,2*a*x,2*a*y);
         const x=[],y=[],z=[],I=[],K=[],L=[],colors=[],gx=[],gy=[],gz=[];
         let sum=0,exact=0;
@@ -155,8 +156,8 @@
           {...line([0,1/n,1/n,0,0],[0,0,1/n,1/n,0],[0,0,0,0,0],"Wyróżniony rzut","#d97706"),showlegend:true,line:{color:"#d97706",width:6}}];
         return {data,title:"Sₙ = "+sum.toFixed(5)+" | pole ≈ "+exact.toFixed(5)+" | błąd ≈ "+Math.abs(exact-sum).toFixed(5)};
       };
-      const initial=compute([1,4]),result=base(initial.data,initial.title,{scene:{...scene(),aspectmode:"data",uirevision:"projection",zaxis:{...axis("z"),range:[-.3,4.1]}}});
-      result.controls=[{label:"Zakrzywienie a",min:0,max:2,step:.1,value:1},{label:"Podział n",min:2,max:20,step:1,value:4}];
+      const initial=compute([4]),result=base(initial.data,initial.title,{scene:{...scene(),aspectmode:"data",uirevision:"projection",zaxis:{...axis("z"),range:[-.3,2.1]}}});
+      result.controls=[{label:"Podział n",min:2,max:20,step:1,value:4}];
       result.compute=compute;return result;
     },
     "am2_13_frechet.html":()=>{
