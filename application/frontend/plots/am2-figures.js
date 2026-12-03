@@ -130,6 +130,21 @@
       result.compute=([a,b])=>({data:[f,surface(x,x,grid(x,x,(u,v)=>2*a*u+4*b*v-a*a-2*b*b),{colorscale:"Oranges",opacity:.55}),{type:"scatter3d",mode:"markers",x:[a],y:[b],z:[a*a+2*b*b],marker:{color:"red",size:6}}],title:"Gradient = ("+(2*a).toFixed(2)+", "+(4*b).toFixed(2)+")"});
       return result;
     },
+    "am2_40_divcurl.html":()=>{
+      const compute=([a,b])=>{
+        const X=[],Y=[];
+        for(let x=-2;x<=2;x+=.5)for(let y=-2;y<=2;y+=.5){
+          const u=.065*(a*x-b*y),v=.065*(b*x+a*y);
+          if(Math.hypot(u,v)<1e-10)continue;
+          X.push(x,x+u,null,x+u-.28*u+.18*v,x+u,x+u-.28*u-.18*v,null);
+          Y.push(y,y+v,null,y+v-.28*v-.18*u,y+v,y+v-.28*v+.18*u,null);
+        }
+        const t=lin(0,2*Math.PI,121);
+        return {data:[{type:"scatter",mode:"lines",x:X,y:Y,line:{color:"#2563eb",width:2},name:"F"},{type:"scatter",mode:"lines",x:t.map(Math.cos),y:t.map(Math.sin),line:{color:"#d97706",width:2},name:"Okrąg jednostkowy"}],title:"div F = "+(2*a).toFixed(2)+" | rot F = "+(2*b).toFixed(2)};
+      };
+      const initial=compute([1,0]),result={data:initial.data,layout:{title:{text:initial.title,font:{size:16}},autosize:true,margin:{l:45,r:20,b:55,t:55},xaxis:{range:[-2.6,2.6],title:"x"},yaxis:{range:[-2.6,2.6],title:"y",scaleanchor:"x"},legend:{orientation:"h",y:-.15},uirevision:"divcurl"}};
+      result.controls=[{label:"Część radialna a",min:-2,max:2,step:.25,value:1},{label:"Część wirowa b",min:-2,max:2,step:.25,value:0}];result.compute=compute;return result;
+    },
     "am2_40_green.html":()=>{
       const t=lin(0,2*Math.PI,161);
       const compute=([angle])=>{
