@@ -450,11 +450,21 @@ import plotly.graph_objects as go
 x = np.linspace(-1, 1, 61)
 X, Y = np.meshgrid(x, x)
 fig = go.Figure()
-for c in [-1, 0, 1]:
-    fig.add_trace(go.Surface(x=X, y=Y, z=X**2+Y**2+c,
-        colorscale="Viridis", cmin=-1, cmax=3,
-        showscale=False,
-        opacity=0.8, name=f"c={c}", showlegend=True))
+for k in (0,-1,1):
+    fig.add_trace(go.Surface(x=X,y=Y,z=X**2+Y**2+k,
+        colorscale="YlOrRd" if k==0 else "Viridis",
+        cmin=-1 if k==0 else -2,cmax=3 if k==0 else 4,
+        opacity=.85 if k==0 else .25,showscale=False,
+        name=f"c={k}" if k==0 else f"c {k:+d}",
+        showlegend=True))
+cs=np.linspace(-1,1,41)
+steps=[dict(label=f"{c:.2f}",method="update",
+    args=[dict(z=[X**2+Y**2+c+k for k in (0,-1,1)],
+               name=[f"c={c:.2f}","c - 1","c + 1"]),
+          dict(title=f"F(x,y,z) = z - x^2 - y^2 = {c:.2f} | rank DF = 1")])
+    for c in cs]
+fig.update_layout(sliders=[dict(active=20,steps=steps)],
+    title="F(x,y,z) = z - x^2 - y^2 = 0.00 | rank DF = 1")
 fig.update_layout(scene=dict(xaxis_title="x",
     yaxis_title="y", zaxis_title="z"))
 axis_style = dict(showbackground=True,
@@ -462,8 +472,9 @@ axis_style = dict(showbackground=True,
     zerolinecolor="#b0b8bf", showspikes=False)
 fig.update_scenes(xaxis=axis_style, yaxis=axis_style,
                   zaxis=axis_style)
+fig.update_scenes(uirevision="rank")
 fig.write_html("am2_20_rank.html", include_plotlyjs=True)
-fig.show()
+
 \end{lstlisting}
 
 \begin{przyklad}[Zmiana rzędu]
