@@ -240,18 +240,18 @@ globalThis.atlasATFigures={
   },
   "at_25_vanishing_cycle.html":()=>{
     const angles=Array.from({length:101},(_,i)=>2*Math.PI*i/100);
-    // Real projection (Re z, Im z, Re w) of zw=t in the unit bidisk.
+    // Real projection (Re z, Im z - Im w, Re w) of zw=t in the unit bidisk.
     const compute=([t])=>{
       const radii=Array.from({length:61},(_,i)=>t+(1-t)*i/60);
-      const surface=(rs,other=false)=>({type:"surface",x:rs.map(r=>angles.map(a=>other?0:r*Math.cos(a))),y:rs.map(r=>angles.map(a=>r*Math.sin(a))),z:rs.map(r=>angles.map(a=>other?r*Math.cos(a):t===0?0:t/r*Math.cos(a))),showscale:false,opacity:.45,colorscale:[[0,"#94a3b8"],[1,"#94a3b8"]]});
+      const surface=(rs,other=false)=>({type:"surface",x:rs.map(r=>angles.map(a=>other?0:r*Math.cos(a))),y:rs.map(r=>angles.map(a=>(other?-r:t===0?r:r+t/r)*Math.sin(a))),z:rs.map(r=>angles.map(a=>other?r*Math.cos(a):t===0?0:t/r*Math.cos(a))),showscale:false,opacity:.45,colorscale:[[0,"#94a3b8"],[1,"#94a3b8"]]});
       const q=Math.sqrt(t);
       const data=[surface(radii)];
       if(t===0)data.push(surface(radii,true));
-      data.push({type:"scatter3d",mode:t===0?"markers":"lines",x:angles.map(a=>q*Math.cos(a)),y:angles.map(a=>q*Math.sin(a)),z:angles.map(a=>q*Math.cos(a)),line:{color:"#2563eb",width:7},marker:{color:"#2563eb",size:5},name:"Cykl zanikający"});
+      data.push({type:"scatter3d",mode:t===0?"markers":"lines",x:angles.map(a=>q*Math.cos(a)),y:angles.map(a=>2*q*Math.sin(a)),z:angles.map(a=>q*Math.cos(a)),line:{color:"#2563eb",width:7},marker:{color:"#2563eb",size:5},name:"Cykl zanikający"});
       return {data,title:"zw = "+t.toFixed(2)+"; promień w zmiennej z = "+q.toFixed(3)};
     };
     const initial=compute([.25]);
-    return {data:initial.data,layout:{title:{text:initial.title},scene:{xaxis:{range:[-1,1],title:"Re z"},yaxis:{range:[-1,1],title:"Im z"},zaxis:{range:[-1,1],title:"Re w"},aspectmode:"cube",uirevision:"milnor"},margin:{l:0,r:0,b:0,t:55}},controls:[{label:"t",min:0,max:.9,step:.01,value:.25}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title},scene:{xaxis:{range:[-1,1],title:"Re z"},yaxis:{range:[-2,2],title:"Im z − Im w"},zaxis:{range:[-1,1],title:"Re w"},aspectmode:"cube",uirevision:"milnor"},margin:{l:0,r:0,b:0,t:55}},controls:[{label:"t",min:0,max:.9,step:.01,value:.25}],compute};
   },
   "at_25_root_monodromy.html":()=>{
     const colors=["#2563eb","#059669","#d97706","#9333ea","#db2777","#64748b"];
