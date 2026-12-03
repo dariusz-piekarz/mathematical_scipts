@@ -116,6 +116,11 @@ function buildProsePreview(container, source, moduleId) {
       // Running page headers are print metadata, not reader content.
       if(['chaptermark','sectionmark','subsectionmark','markright'].includes(command)){group();continue;}
       if(command==='markboth'){group();group();continue;}
+      // Suppress only the internal equation-label bookkeeping block, not arbitrary TeX.
+      if(command==='makeatletter'){
+        const bookkeeping=/^(?:\s|%[^\n]*\n)*\\protected@edef\s*\\@currentlabel\s*\{\s*\\p@equation\s*\\theequation\s*\}(?:\s|%[^\n]*\n)*\\ifdefined\s*\\theHequation(?:\s|%[^\n]*\n)*\\edef\s*\\@currentHref\s*\{\s*equation\.\\theHequation\s*\}(?:\s|%[^\n]*\n)*\\fi(?:\s|%[^\n]*\n)*\\makeatother\b/.exec(text.slice(i));
+        if(bookkeeping){i+=bookkeeping[0].length;continue;}
+      }
       if(command==='phantomsection')continue;
       if(['setcounter','addtocounter'].includes(command)){group();group();continue;}
       if(['stepcounter','refstepcounter'].includes(command)){group();continue;}
