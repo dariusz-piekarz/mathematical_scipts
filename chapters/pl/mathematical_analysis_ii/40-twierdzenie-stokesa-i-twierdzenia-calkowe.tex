@@ -892,6 +892,62 @@ otrzymujemy
 \]
 \end{przyklad}
 
+\paragraph{Wizualizacja interaktywna.}
+Zmieniając półosie elipsy, obserwujemy zmianę
+pola obszaru i całki po dodatnio zorientowanym brzegu.
+Pole $F=(-y/2,x/2)$ pozostaje niezmienione,
+a jego skalarna rotacja jest stale równa jeden.
+Strzałki na brzegu wskazują kierunek obiegu,
+nie wartości pola.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+t = np.linspace(0,2*np.pi,161)
+def arrows(points,color,name):
+    x,y = [],[]
+    for u,v,p,q in points:
+        h = np.arctan2(q,p)
+        c,d = u+p,v+q
+        x.extend([u,c,None,c-.06*np.cos(h-.5),
+                  c,c-.06*np.cos(h+.5),None])
+        y.extend([v,d,None,d-.06*np.sin(h-.5),
+                  d,d-.06*np.sin(h+.5),None])
+    return go.Scatter(x=x,y=y,mode="lines",
+                      line=dict(color=color),name=name)
+def traces(a,b):
+    field = [(x,y,-.15*y,.15*x)
+        for x in np.arange(-4,5)*.4
+        for y in np.arange(-4,5)*.4
+        if (x/a)**2+(y/b)**2<1 and (x or y)]
+    boundary = []
+    for v in np.arange(12)*np.pi/6:
+        u,w = -a*np.sin(v),b*np.cos(v)
+        d = np.hypot(u,w)
+        boundary.append((a*np.cos(v),b*np.sin(v),
+                         .23*u/d,.23*w/d))
+    return [go.Scatter(x=a*np.cos(t),y=b*np.sin(t),
+                mode="lines",fill="toself",name="D"),
+            arrows(field,"royalblue","F"),
+            arrows(boundary,"orange","Orientacja")]
+fig = go.Figure(traces(1.5,1))
+steps = []
+for a in np.linspace(.5,2,16):
+    for b in np.linspace(.5,2,16):
+        d = traces(a,b)
+        steps.append(dict(label=f"{a:.1f}, {b:.1f}",
+            method="update",
+            args=[dict(x=[v.x for v in d],y=[v.y for v in d]),
+                  dict(title=f"Obie calki = {np.pi*a*b:.5f}")]))
+fig.update_layout(title="Obie calki = 4.71239",
+    xaxis=dict(range=[-2.4,2.4]),
+    yaxis=dict(range=[-2.4,2.4],scaleanchor="x"),
+    sliders=[dict(active=165,steps=steps)])
+fig.write_html("am2_40_green.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
+
 \begin{przyklad}[Orientacja brzegu pierścienia]
 \label{ma2:ex:green-annulus}
 Niech $0<r<R$ i $D=\{(x,y):r<\sqrt{x^2+y^2}<R\}$.
