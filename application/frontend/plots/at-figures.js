@@ -238,6 +238,23 @@ globalThis.atlasATFigures={
     const initial=compute([3]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{range:[-8.5,8.5]},yaxis:{range:[-.5,8.5],scaleanchor:"x"},margin:{l:35,r:15,b:35,t:55}},controls:[{label:"Rozmiar fragmentu N",min:1,max:8,step:1,value:3}],compute};
   },
+  "at_27_compact_support.html":()=>{
+    const point=x=>[2*x/(1+x*x),(x*x-1)/(1+x*x)];
+    const angles=Array.from({length:181},(_,i)=>2*Math.PI*i/180);
+    const compute=([r])=>{
+      const xs=Array.from({length:201},(_,i)=>-r+2*r*i/200);
+      const ps=xs.map(point);
+      return {data:[
+        {type:"scatter",mode:"lines",x:[-10,10],y:[0,0],name:"ℝ",line:{color:"#94a3b8"}},
+        {type:"scatter",mode:"lines",x:xs,y:xs.map(()=>0),name:"[-R,R]",line:{color:"#2563eb",width:6}},
+        {type:"scatter",mode:"lines",x:angles.map(a=>Math.cos(a)),y:angles.map(a=>Math.sin(a)),xaxis:"x2",yaxis:"y2",name:"S¹",line:{color:"#94a3b8"}},
+        {type:"scatter",mode:"lines",x:ps.map(p=>p[0]),y:ps.map(p=>p[1]),xaxis:"x2",yaxis:"y2",name:"Obraz [-R,R]",line:{color:"#2563eb",width:5}},
+        {type:"scatter",mode:"markers+text",x:[0],y:[1],text:["∞"],textposition:"top center",xaxis:"x2",yaxis:"y2",name:"Punkt w nieskończoności",marker:{color:"#dc2626",size:9}}
+      ],title:"R = "+r.toFixed(1)+"; H⁰c(ℝ)=0, H¹c(ℝ)≅k"};
+    };
+    const initial=compute([2]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{domain:[0,.45],range:[-10.5,10.5],title:"x"},yaxis:{range:[-1,1],visible:false},xaxis2:{domain:[.55,1],range:[-1.3,1.3]},yaxis2:{anchor:"x2",range:[-1.3,1.3],scaleanchor:"x2"},margin:{t:60}},controls:[{label:"R",min:.5,max:10,step:.5,value:2}],compute};
+  },
   "at_27_punctured_disk.html":()=>{
     const angles=Array.from({length:121},(_,i)=>2*Math.PI*i/120);
     const circle=(r,name,color,fill)=>({type:"scatter",mode:"lines",x:angles.map(a=>r*Math.cos(a)),y:angles.map(a=>r*Math.sin(a)),name,line:{color,width:2},fill:fill?"toself":"none",fillcolor:"rgba(148,163,184,.15)"});
