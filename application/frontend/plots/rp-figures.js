@@ -43,5 +43,16 @@ globalThis.atlasRPFigures={
     };
     const initial=compute([1,10]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Standaryzowana suma",range:[-5,5]},yaxis:{title:"Gęstość"},margin:{l:55,r:20,t:55,b:55}},controls:[{label:"Rozkład składników",min:0,max:1,step:1,value:1,format:v=>v===0?"jednostajny":"wykładniczy"},{label:"Liczba składników",min:1,max:100,step:1,value:10}],compute};
+  },
+  "rp1_10_conditional_projection.html":()=>{
+    const compute=([m])=>{
+      const x=Array.from({length:401},(_,i)=>i/400), f=t=>Math.sin(2*Math.PI*t)+t;
+      const means=Array.from({length:m},(_,j)=>m*(Math.cos(2*Math.PI*j/m)-Math.cos(2*Math.PI*(j+1)/m))/(2*Math.PI)+(j+.5)/m);
+      const sx=[],sy=[];means.forEach((v,j)=>{sx.push(j/m,(j+1)/m);sy.push(v,v);});
+      const error=Math.max(0,5/6-1/Math.PI-means.reduce((a,v)=>a+v*v,0)/m);
+      return {data:[{type:"scatter",mode:"lines",x,y:x.map(f),name:"X(u)"},{type:"scatter",mode:"lines",x:sx,y:sy,name:"E(X | G)",line:{width:3}},{type:"scatter",mode:"lines",x,y:x.map(t=>f(t)-means[Math.min(m-1,Math.floor(m*t))]),name:"Reszta ortogonalna",line:{dash:"dot"}}],title:"Rzut warunkowy — norma reszty L² = "+Math.sqrt(error).toFixed(3)};
+    };
+    const initial=compute([4]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"u",range:[0,1]},yaxis:{title:"Wartość"},margin:{l:55,r:20,t:55,b:55}},controls:[{label:"Liczba części podziału",min:1,max:32,step:1,value:4}],compute};
   }
 };
