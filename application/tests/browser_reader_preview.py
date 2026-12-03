@@ -296,12 +296,13 @@ with sync_playwright() as pw:
         if module == 'AM2-27':
             check = frame.locator('#plot').evaluate("""el => {
                 const d=el.data, vec=t=>['x','y','z'].map(k=>t[k][1]-t[k][0]);
-                const [g,w,e]=d.slice(2).map(vec);
+                const [g,w,e]=d.slice(2).map(vec), p=[d[1].x[0],d[1].y[0],d[1].z[0]];
+                const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
                 let error=0;
                 for(let i=0;i<d[0].z.length;i++)for(let j=0;j<d[0].z[i].length;j++)
                     error=Math.max(error,Math.abs(d[0].x[i][j]**2+d[0].y[i][j]**2+d[0].z[i][j]**2-1));
-                return {types:d.map(t=>t.type), error, dot:.6*g[0]+.8*g[2],
-                    sum:Math.max(...g.map((v,i)=>Math.abs(v+w[i]-e[i])))};
+                return {types:d.map(t=>t.type), error, dot:Math.max(Math.abs(dot(g,w)),Math.abs(dot(g,e)),Math.abs(dot(w,e))),
+                    sum:Math.max(...[g,w,e].map(v=>Math.abs(Math.hypot(...v)-1)),...w.map((v,i)=>Math.abs(v-p[i])))};
             }""")
             assert check['types'] == ['surface', 'scatter3d', 'scatter3d', 'scatter3d', 'scatter3d']
             assert max(check['error'], abs(check['dot']), check['sum']) < 1e-12
