@@ -595,8 +595,8 @@ with sync_playwright() as pw:
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/37-calki-powierzchniowe-i-miara-hausdorffa.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-37')", source)
     hosts = box.locator('.atlas-plot-host')
-    assert hosts.count() == 3
-    host = hosts.nth(0)
+    assert hosts.count() == 4
+    host = box.locator('[data-plot-id="am2_37_surface_projection.html"]')
     host.locator('button').click()
     iframe = host.locator('iframe')
     assert iframe.get_attribute('sandbox') == 'allow-scripts'
@@ -633,7 +633,7 @@ with sync_playwright() as pw:
     host.locator('button').click()
     assert iframe.count() == 0
     for i, identifier in enumerate(('am2_33_spherical_cap.html', 'am2_33_torus.html')):
-        host = hosts.nth(i+1)
+        host = box.locator(f'[data-plot-id="{identifier}"]')
         host.locator('button').click()
         iframe = host.locator('iframe')
         assert iframe.get_attribute('sandbox') == 'allow-scripts'
@@ -656,6 +656,29 @@ with sync_playwright() as pw:
             assert abs(check['minZ']-.5) < 1e-12 and abs(check['maxZ']-1) < 1e-12, check
         host.locator('button').click()
         assert iframe.count() == 0
+    # Weighted surface: verify the actual mesh and midpoint densities.
+    host = box.locator('[data-plot-id="am2_37_density.html"]')
+    host.locator('button').click()
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    for n in (2,4,20):
+        frame.locator('input[type=range]').evaluate("""(el,n)=>{el.value=String(n);el.dispatchEvent(new Event('input',{bubbles:true}));}""",n)
+        expected = sum((1+((i+.5)/n)**2+((j+.5)/n)**2)*math.hypot(1,2*(i+.5)/n,2*(j+.5)/n)/n**2 for i in range(n) for j in range(n))
+        frame.locator('#plot .gtitle').filter(has_text=f'Masa ≈ {expected:.5f}').wait_for(timeout=15000)
+        check = plot.evaluate("""el=>{
+            const m=el.data[1];let error=0,mass=0;
+            for(let k=0;k<m.x.length;k+=4){
+                const u=(m.x[k]+m.x[k+2])/2,v=(m.y[k]+m.y[k+2])/2,h=1+u*u+v*v;
+                for(let j=k;j<k+4;j++)error=Math.max(error,Math.abs(m.intensity[j]-h));
+                const p=[m.x[k+1]-m.x[k],m.y[k+1]-m.y[k],m.z[k+1]-m.z[k]];
+                const q=[m.x[k+3]-m.x[k],m.y[k+3]-m.y[k],m.z[k+3]-m.z[k]];
+                mass+=h*Math.hypot(p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]);
+            }
+            return {mass,error,count:m.x.length};
+        }""")
+        assert check['count']==4*n*n and check['error']<1e-12 and abs(check['mass']-expected)<1e-12, check
+    host.locator('button').click()
     # Real graph chapters: every figure must decode, not merely insert a placeholder.
     for module, filename, expected in (
         ('GW-01', '01-podstawy-teorii-grafow.tex', 7),
