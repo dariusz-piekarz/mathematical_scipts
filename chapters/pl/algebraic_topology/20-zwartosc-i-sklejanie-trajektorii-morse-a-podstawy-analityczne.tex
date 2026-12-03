@@ -90,6 +90,85 @@ W szczególności nierówność zachodzi dla całego zbioru czasów,
 w których krzywa przebywa w $K$.
 \end{proof}
 
+\paragraph{Przepływ gradientowy na torusie.}
+Rozważmy torus o parametryzacji
+\[
+ P(u,v)=((2+0{,}7\cos v)\cos u,
+ (2+0{,}7\cos v)\sin u,0{,}7\sin v)
+\]
+oraz funkcję Morse'a $f(u,v)=\cos u+\cos v$.
+W metryce indukowanej ujemny przepływ gradientowy spełnia
+\[
+ \dot u=\frac{\sin u}{(2+0{,}7\cos v)^2},
+ \qquad \dot v=\frac{\sin v}{0{,}49}.
+\]
+Domknięcia jednowymiarowych rozmaitości stabilnych siodeł
+to okręgi $u=\pi$ i $v=\pi$, a niestabilnych
+to okręgi $u=0$ i $v=0$.
+W wizualizacji zielone krzywe oznaczają pierwsze z nich,
+pomarańczowe drugie, niebieska krzywa oznacza trajektorię,
+a czerwony punkt jej położenie w wybranej chwili.
+Wzdłuż rozwiązania zachodzi
+\[
+ \frac{\dd}{\dd t}f(u(t),v(t))
+ =-\frac{\sin^2 u(t)}{(2+0{,}7\cos v(t))^2}
+ -\frac{\sin^2 v(t)}{0{,}49}.
+\]
+Poniższy kod wykorzystuje metodę Rungego--Kutty czwartego
+rzędu i pozwala zmieniać warunki początkowe oraz czas.
+
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+def point(u, v):
+    r = 2 + .7*np.cos(v)
+    return r*np.cos(u), r*np.sin(u), .7*np.sin(v)
+
+def velocity(p):
+    u, v = p
+    return np.array([np.sin(u)/(2+.7*np.cos(v))**2,
+                     np.sin(v)/.49])
+
+def trajectory(u, v, time):
+    p = np.deg2rad([u, v])
+    pts = [p.copy()]
+    n = max(1, int(np.ceil(time/.025)))
+    h = time/n
+    for _ in range(n):
+        a = velocity(p)
+        b = velocity(p+h*a/2)
+        c = velocity(p+h*b/2)
+        d = velocity(p+h*c)
+        p = p+h*(a+2*b+2*c+d)/6
+        pts.append(p.copy())
+    return np.array(pts).T
+
+def figure(u=45, v=60, time=8):
+    s = np.linspace(0, 2*np.pi, 81)
+    U, V = np.meshgrid(s, s)
+    x, y, z = point(U, V)
+    fig = go.Figure(go.Surface(x=x, y=y, z=z,
+        opacity=.25, showscale=False))
+    for a, b, color in [
+        (s, 0*s, "orange"), (0*s, s, "orange"),
+        (s, 0*s+np.pi, "green"),
+        (0*s+np.pi, s, "green")]:
+        x, y, z = point(a, b)
+        fig.add_scatter3d(x=x,y=y,z=z,mode="lines",
+                          line=dict(color=color))
+    a, b = trajectory(u, v, time)
+    x, y, z = point(a, b)
+    fig.add_scatter3d(x=x,y=y,z=z,mode="lines",
+                      line=dict(color="blue"))
+    fig.add_scatter3d(x=x[-1:],y=y[-1:],z=z[-1:],
+        mode="markers",marker=dict(color="red"))
+    fig.update_layout(scene=dict(aspectmode="data"))
+    return fig
+
+figure().write_html("at_20_morse_flow.html")
+\end{lstlisting}
+
 \section{Granice ciągów rozwiązań i trajektorie łamane}
 \begin{definicja}[Trajektoria łamana]
 \label{def:broken-morse-v11}
