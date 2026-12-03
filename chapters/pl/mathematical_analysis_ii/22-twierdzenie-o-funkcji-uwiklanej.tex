@@ -396,18 +396,18 @@ fig.add_trace(go.Surface(
     x=np.sin(A)*np.cos(T), y=np.sin(A)*np.sin(T),
     z=np.cos(A), opacity=0.38,
     colorscale=[[0, "#a4bacd"], [1, "#e9f1f7"]],
-    showscale=False, name="sphere remainder"))
+    showscale=False, name="Sfera", showlegend=True))
 r = np.linspace(0, 0.65, 41)
 R, T = np.meshgrid(r, t)
 X, Y = R*np.cos(T), R*np.sin(T)
 fig.add_trace(go.Surface(x=X, y=Y,
     z=np.sqrt(1-R**2),
-    colorscale="Viridis", cmin=np.sqrt(1-0.65**2), cmax=1,
-    showscale=False, name="local graph"))
+    colorscale="Viridis", 
+    showscale=False, name="Lokalny wykres", showlegend=True))
 fig.add_trace(go.Surface(x=X, y=Y,
     z=np.ones_like(R), opacity=0.45,
-    colorscale=[[0, "#cd9123"], [1, "#f5dfac"]],
-    showscale=False, name="tangent plane"))
+    colorscale="YlOrRd",
+    showscale=False, name="Plaszczyzna styczna", showlegend=True))
 fig.add_trace(go.Scatter3d(x=[0], y=[0], z=[1],
     mode="markers", name="p",
     marker=dict(color="#aa4137", size=5)))
@@ -418,8 +418,42 @@ axis_style = dict(showbackground=True,
     zerolinecolor="#b0b8bf", showspikes=False)
 fig.update_scenes(xaxis=axis_style, yaxis=axis_style,
                   zaxis=axis_style)
-fig.write_html("am2_19_implicit.html", include_plotlyjs=True)
-fig.show()
+fig.update_scenes(uirevision="implicit")
+script = """
+const gd=document.getElementById('{plot_id}');
+const box=document.createElement('div'); gd.before(box);
+function slider(label,min,max,step,value){
+  const l=document.createElement('label');
+  l.textContent=label+' ';
+  const s=document.createElement('input');
+  Object.assign(s,{type:'range',min,max,step,value});
+  const out=document.createElement('span');
+  l.append(s,out); box.append(l);
+  s.addEventListener('input',update); return [s,out];
+}
+const R=slider('Promien',.1,.99,.01,.65);
+const S=slider('Galaz',-1,1,2,1);
+const lin=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+function update(){
+  const r=+R[0].value,s=+S[0].value;
+  R[1].textContent=r; S[1].textContent=s;
+  const t=lin(0,2*Math.PI,121),a=lin(Math.asin(r),Math.PI,61);
+  const q=lin(0,r,41),grid=(v,f)=>t.map(u=>v.map(w=>f(u,w)));
+  const X=grid(q,(u,w)=>w*Math.cos(u));
+  const Y=grid(q,(u,w)=>w*Math.sin(u));
+  Plotly.update(gd,{
+    x:[grid(a,(u,w)=>Math.sin(w)*Math.cos(u)),X,X],
+    y:[grid(a,(u,w)=>Math.sin(w)*Math.sin(u)),Y,Y],
+    z:[grid(a,(u,w)=>s*Math.cos(w)),
+       grid(q,(u,w)=>s*Math.sqrt(1-w*w)),grid(q,()=>s)]
+  },{'title.text':'Galaz '+(s===1?'gorna':'dolna')
+    +' | min |dF/dy| = '+(2*Math.sqrt(1-r*r)).toFixed(3)},[0,1,2]);
+  Plotly.restyle(gd,{z:[[s]]},[3]);
+}
+update();
+"""
+fig.write_html("am2_19_implicit.html", include_plotlyjs=True,
+    post_script=script)
 \end{lstlisting}
 
 \begin{przyklad}[Brak jednoznaczności i brak istnienia]
