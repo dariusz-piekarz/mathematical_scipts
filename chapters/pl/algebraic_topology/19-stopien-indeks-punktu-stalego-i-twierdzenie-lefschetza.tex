@@ -244,6 +244,53 @@ Także niezależność od małej kuli wynika z ekscyzji,
 ponieważ jedynym zerem $\id-F$ pozostaje punkt $0$.
 \end{proof}
 
+
+\paragraph{Interaktywny indeks punktu stałego.}
+Utożsamiając $\R^2$ z $\C$, rozważmy ciągłe
+odwzorowanie $F(0)=0$ oraz
+\[
+F(re^{i\theta})=re^{i\theta}-re^{i(k\theta+\lambda)},
+\qquad r>0,\quad k\in\Z.
+\]
+Jedynym punktem stałym jest zero. Na okręgu
+jednostkowym znormalizowane przemieszczenie
+$(z-F(z))/|z-F(z)|$ jest równe
+$e^{i(k\theta+\lambda)}$, więc indeks wynosi $k$.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+
+t = np.linspace(0,2*np.pi,361)
+x,y = np.cos(t),np.sin(t)
+j = np.arange(0,360,15)
+
+def data(k):
+    u,v = np.cos(k*t),np.sin(k*t)
+    a,b = [],[]
+    for i in j:
+        a += [x[i],x[i]+.28*u[i],None]
+        b += [y[i],y[i]+.28*v[i],None]
+    return a,b,u,v
+
+fig = make_subplots(rows=1,cols=2)
+fig.add_scatter(x=x,y=y,mode="lines",row=1,col=1)
+a,b,u,v = data(1)
+fig.add_scatter(x=a,y=b,mode="lines",row=1,col=1)
+fig.add_scatter(x=u,y=v,mode="lines",row=1,col=2)
+steps = []
+for k in range(-3,4):
+    a,b,u,v = data(k)
+    steps.append(dict(label=str(k),method="update",
+        args=[dict(x=[a,u],y=[b,v]),
+              dict(title=f"Index: {k}"),[1,2]]))
+fig.update_layout(title="Index: 1",
+    sliders=[dict(active=4,steps=steps)],
+    yaxis=dict(scaleanchor="x"),
+    yaxis2=dict(scaleanchor="x2"))
+fig.write_html("at_19_fixed_index.html", include_plotlyjs=True)
+\end{lstlisting}
+
 \section{Formuła Lefschetza--Hopfa przez przecięcie grafu z diagonalną}
 \begin{twierdzenie}[Formuła indeksowa]
 \label{thm:lefschetz-hopf-v10}
