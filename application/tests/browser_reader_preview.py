@@ -305,7 +305,15 @@ with sync_playwright() as pw:
         )
         assert box.locator('.atlas-tikz-preview img').count() == expected, module
         hosts = box.locator('.atlas-plot-host')
-        assert hosts.count() == expected
+        interactive_ids = {
+            'AM2-22': ['am2_19_implicit.html', 'am2_22_local_implicit.html'],
+            'AM2-23': ['am2_20_rank.html'],
+            'AM2-25': ['am2_21_tangent.html'],
+            'AM2-26': ['am2_22_constrained.html', 'am2_26_lagrange.html'],
+            'AM2-27': ['am2_23_gradient.html'],
+            'AM2-28': ['am2_28_darboux.html', 'am2_28_riemann.html'],
+        }[module]
+        assert hosts.evaluate_all("els => els.map(el => el.dataset.plotId)") == interactive_ids, module
         if module == 'AM2-28':
             for i, identifier in enumerate(('am2_28_darboux.html', 'am2_28_riemann.html')):
                 host = hosts.nth(i)
@@ -360,6 +368,20 @@ with sync_playwright() as pw:
             assert max(check['error'], abs(check['dot']), check['sum']) < 1e-12
         host.locator('button').click()
         assert host.locator('iframe').count() == 0
+        # New local-sphere and Lagrange figures coexist with the original
+        # examples; static figure counts do not determine interactive counts.
+        for identifier in interactive_ids[1:]:
+            extra = box.locator(f'[data-plot-id="{identifier}"]')
+            assert extra.locator('iframe').count() == 0
+            extra.locator('button').click()
+            iframe = extra.locator('iframe')
+            assert iframe.get_attribute('sandbox') == 'allow-scripts'
+            assert iframe.get_attribute('src').endswith(identifier)
+            plot = extra.frame_locator('iframe').locator('#plot[data-ready=true]')
+            plot.wait_for(timeout=60000)
+            assert plot.evaluate('el => el.data.length > 0 && !!el._fullLayout')
+            extra.locator('button').click()
+            assert iframe.count() == 0
     # AM II 34: slider cross-sections and the Gram area multiplier (moved from 26).
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/34-miara-hausdorffa-i-calkowanie.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-34')", source)
