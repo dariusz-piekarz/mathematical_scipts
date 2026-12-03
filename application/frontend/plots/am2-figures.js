@@ -46,10 +46,16 @@
       return base(data,"Sumy częściowe",{scene:axes});
     },
     "am2_11_paths.html":()=>{
-      const x=lin(-1,1,161),data=[surface(x,x,grid(x,x,(u,v)=>u===0&&v===0?null:u*u*v/(u**4+v*v)),{colorscale:"Viridis",cmin:-.5,cmax:.5,connectgaps:false})];
-      for(const t of [lin(-1,-.001,301),lin(.001,1,301)])data.push(line(t,t.map(v=>v*v),t.map(()=>.5),"y=x²","black"));
-      data.push({type:"scatter3d",mode:"markers",x:[0],y:[0],z:[0],name:"f(0,0)=0"});
-      return base(data,"Granice wzdłuż krzywych");
+      const x=lin(.025,.75,81),c=lin(-2,2,81),t=lin(.001,.75,201);
+      const f=surface(grid(x,c,u=>u),grid(x,c,(u,v)=>v*u*u),grid(x,c,(u,v)=>v/(1+v*v)),{opacity:.65,cmin:-.5,cmax:.5});
+      const origin={type:"scatter3d",mode:"markers",x:[0],y:[0],z:[0],name:"f(0,0)=0"};
+      const result=base([f,origin],"Granice wzdłuż krzywych",{scene:{...scene(),uirevision:"paths",zaxis:{...axis("f(x,y)"),range:[-.6,.6]}}});
+      result.controls=[{label:"Parametr c w y = cx²",min:-2,max:2,step:.05,value:1}];
+      result.compute=([a])=>{
+        const z=a/(1+a*a);
+        return {data:[f,origin,line(t,t.map(u=>a*u*u),t.map(()=>z),"y = cx²","red"),{type:"scatter3d",mode:"markers",x:[0],y:[0],z:[z],marker:{symbol:"circle-open",size:6,color:"red"},name:"Granica"}],title:"Granica wzdłuż y = "+a.toFixed(2)+"x²: "+z.toFixed(4)};
+      };
+      return result;
     },
     "am2_12_direction.html":()=>{
       const x=lin(-2,2,81),t=lin(-1,1,201);
