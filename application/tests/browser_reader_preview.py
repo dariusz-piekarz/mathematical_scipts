@@ -107,7 +107,7 @@ with sync_playwright() as pw:
     page.evaluate("() => openModule('ALG-08')")
     page.locator('#docTitle').filter(has_text='Geometria biwymierna').wait_for()
     chapter = (ROOT.parent / 'chapters/pl/algebraic_geometry/08-geometria-biwymierna-i-modele-minimalne-powierzchni.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'LA-08')", chapter)
+    page.evaluate("latex => renderSimplified(latex, 'ALG-08')", chapter)
     box = page.locator('#simplified')
     page.wait_for_function("document.querySelectorAll('#simplified .preview-figure').length === 4 && [...document.querySelectorAll('#simplified .preview-figure')].every(box => box.querySelector('button') || (box.querySelector('img')?.complete && box.querySelector('img').naturalWidth > 0))", timeout=90000)
     assert box.locator('.preview-figure').count() == 4
@@ -234,7 +234,7 @@ with sync_playwright() as pw:
     assert page.locator('html').get_attribute('data-theme') == 'dark'
     page.evaluate("() => openModule('ALG-08')")
     page.locator('#docTitle').filter(has_text='Geometria biwymierna').wait_for()
-    page.evaluate("latex => renderSimplified(latex, 'LA-08')", chapter)
+    page.evaluate("latex => renderSimplified(latex, 'ALG-08')", chapter)
     page.wait_for_function("[...document.querySelectorAll('#simplified .preview-figure img')].filter(img => img.complete && img.naturalWidth > 0).length === 4", timeout=90000)
     box.locator('.preview-figure').first.scroll_into_view_if_needed()
     page.screenshot(path=os.environ.get('MATLIB_SCREENSHOT', str(Path(os.environ['TEMP']) / 'atlas-reader-dark.png')))
