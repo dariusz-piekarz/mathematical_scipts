@@ -130,6 +130,25 @@
       result.compute=([a,b])=>({data:[f,surface(x,x,grid(x,x,(u,v)=>2*a*u+4*b*v-a*a-2*b*b),{colorscale:"Oranges",opacity:.55}),{type:"scatter3d",mode:"markers",x:[a],y:[b],z:[a*a+2*b*b],marker:{color:"red",size:6}}],title:"Gradient = ("+(2*a).toFixed(2)+", "+(4*b).toFixed(2)+")"});
       return result;
     },
+    "am2_40_stokes.html":()=>{
+      const t=lin(0,2*Math.PI,81),r=lin(0,1,41);
+      const compute=([h,orientation])=>{
+        const sign=orientation===0?1:-1;
+        const X=r.map(v=>t.map(a=>v*Math.cos(a))),Y=r.map(v=>t.map(a=>v*Math.sin(a))),Z=r.map(v=>t.map(()=>h*Math.sqrt(Math.max(0,1-v*v))));
+        const data=[{type:"surface",x:X,y:Y,z:Z,opacity:.65,colorscale:"Teal",showscale:false,name:"Powierzchnia"},
+          line(t.map(Math.cos),t.map(Math.sin),t.map(()=>0),"Brzeg","#334155")];
+        const cone=(name,color,x,y,z,u,v,w)=>({type:"cone",name,x,y,z,u,v,w,anchor:"tail",sizemode:"absolute",sizeref:.18,colorscale:[[0,color],[1,color]],showscale:false,showlegend:true});
+        const x=[],y=[],z=[],u=[],v=[],w=[];
+        for(let k=0;k<12;k++){const a=k*Math.PI/6;x.push(Math.cos(a));y.push(Math.sin(a));z.push(0);u.push(-sign*Math.sin(a));v.push(sign*Math.cos(a));w.push(0);}
+        data.push(cone("Orientacja brzegu","#d97706",x,y,z,u,v,w));
+        const p=[],q=[],l=[],nx=[],ny=[],nz=[];
+        for(const v of [.25,.55,.8])for(let k=0;k<8;k++){const a=k*Math.PI/4,b=v*Math.cos(a),c=v*Math.sin(a),d=Math.sqrt(1-v*v),norm=Math.hypot(h*b,h*c,d);p.push(b);q.push(c);l.push(h*d);nx.push(sign*h*b/norm);ny.push(sign*h*c/norm);nz.push(sign*d/norm);}
+        data.push(cone("Normalna","#059669",p,q,l,nx,ny,nz),cone("rot F","#2563eb",p,q,l,p.map(()=>0),p.map(()=>0),p.map(()=>1)));
+        return {data,title:"Całka po brzegu = strumień rotacji = "+(sign*Math.PI).toFixed(5)};
+      };
+      const initial=compute([1,0]),result=base(initial.data,initial.title,{scene:{...scene(),aspectmode:"data",uirevision:"stokes",zaxis:{...axis("z"),range:[-.3,1.3]}},showlegend:true});
+      result.controls=[{label:"Wysokość powierzchni",min:0,max:1,step:.05,value:1},{label:"Orientacja (0: dodatnia, 1: przeciwna)",min:0,max:1,step:1,value:0}];result.compute=compute;return result;
+    },
     "am2_39_flux.html":()=>{
       const t=lin(0,1,41),f=(x,y)=>x*x+y*y;
       const compute=([angle,orientation])=>{
