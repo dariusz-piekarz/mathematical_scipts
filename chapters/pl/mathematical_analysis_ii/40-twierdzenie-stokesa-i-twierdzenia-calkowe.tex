@@ -1142,6 +1142,47 @@ i znoszeniu się wkładów na wspólnych ścianach.
 Nie wnioskujemy automatycznie o przypadku
 dowolnego brzegu z wersji gładkiej.
 
+\paragraph{Wizualizacja interaktywna.}
+Dla pola płaskiego $F_{a,b}(x,y)=(ax-by,bx+ay)$
+dywergencja wynosi $2a$, a skalarna rotacja wynosi $2b$.
+Parametr $a$ odpowiada za składową radialną, a $b$
+za składową wirową. Dodatni parametr $a$ oznacza
+pole skierowane na zewnątrz, a dodatni parametr $b$
+oznacza wirowanie przeciwne do ruchu wskazówek zegara.
+Okrąg jednostkowy pozostaje nieruchomy.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+t = np.linspace(0,2*np.pi,121)
+def arrows(a,b):
+    X,Y = [],[]
+    for x in np.arange(-2,2.1,.5):
+        for y in np.arange(-2,2.1,.5):
+            u,v = .065*(a*x-b*y),.065*(b*x+a*y)
+            if np.hypot(u,v)<1e-10:
+                continue
+            X.extend([x,x+u,None,x+.72*u+.18*v,
+                      x+u,x+.72*u-.18*v,None])
+            Y.extend([y,y+v,None,y+.72*v-.18*u,
+                      y+v,y+.72*v+.18*u,None])
+    return X,Y
+X,Y = arrows(1,0)
+fig = go.Figure(go.Scatter(x=X,y=Y,mode="lines",name="F"))
+fig.add_scatter(x=np.cos(t),y=np.sin(t),mode="lines",
+                name="Okrag jednostkowy")
+steps = []
+for a in np.linspace(-2,2,17):
+    for b in np.linspace(-2,2,17):
+        X,Y = arrows(a,b)
+        steps.append(dict(label=f"{a:g}, {b:g}",
+            method="update",args=[dict(x=[X],y=[Y]),
+            dict(title=f"div F = {2*a:g}, rot F = {2*b:g}"),[0]]))
+fig.update_layout(xaxis=dict(range=[-2.6,2.6]),
+    yaxis=dict(range=[-2.6,2.6],scaleanchor="x"),
+    sliders=[dict(active=212,steps=steps)])
+fig.write_html("am2_40_divcurl.html", include_plotlyjs=True)
+\end{lstlisting}
+
 \section{Podrozmaitości z narożami}
 
 Dotychczasowy dowód wykorzystuje półprzestrzeń,
