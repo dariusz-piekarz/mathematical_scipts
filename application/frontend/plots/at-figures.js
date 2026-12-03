@@ -238,6 +238,22 @@ globalThis.atlasATFigures={
     const initial=compute([3]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{range:[-8.5,8.5]},yaxis:{range:[-.5,8.5],scaleanchor:"x"},margin:{l:35,r:15,b:35,t:55}},controls:[{label:"Rozmiar fragmentu N",min:1,max:8,step:1,value:3}],compute};
   },
+  "at_26_legendre_monodromy.html":()=>{
+    const angles=Array.from({length:121},(_,i)=>2*Math.PI*i/120);
+    const compute=([n])=>{
+      const a=2*Math.PI*n;
+      const data=[
+        {type:"scatter",mode:"lines",x:angles.map(b=>.35*Math.cos(b)),y:angles.map(b=>.35*Math.sin(b)),name:"Pętla λ",line:{color:"#94a3b8"}},
+        {type:"scatter",mode:"markers",x:[.35*Math.cos(a)],y:[.35*Math.sin(a)],name:"λ",marker:{color:"#dc2626",size:12}},
+        {type:"scatter",mode:"markers",x:[0,1],y:[0,0],name:"Punkty osobliwe",marker:{color:"#111827",size:8}},
+        {type:"scatter",mode:"lines+markers",x:[0,1],y:[0,0],xaxis:"x2",yaxis:"y2",name:"u",line:{color:"#2563eb",width:4}},
+        {type:"scatter",mode:"lines+markers",x:[0,2*n],y:[0,1],xaxis:"x2",yaxis:"y2",name:"v + 2nu",line:{color:"#059669",width:4}}
+      ];
+      return {data,title:"Liczba pełnych okrążeń: "+n+"; v → v + "+2*n+"u"};
+    };
+    const initial=compute([1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{domain:[0,.43],range:[-.6,1.2],title:"Re λ"},yaxis:{range:[-.9,.9],scaleanchor:"x"},xaxis2:{domain:[.57,1],range:[-6.5,6.5],title:"Współczynnik u"},yaxis2:{anchor:"x2",range:[-.2,1.4],title:"Współczynnik v"},margin:{t:60}},controls:[{label:"Pełne okrążenia",min:-3,max:3,step:1,value:1}],compute};
+  },
   "at_26_legendre_periods.html":()=>{
     // AGM evaluation of 2F1(1/2,1/2;1;x) on the real interval.
     const u=x=>{let a=1,b=Math.sqrt(1-x);for(let i=0;i<20;i++){const c=(a+b)/2;b=Math.sqrt(a*b);a=c;}return 1/a;};
