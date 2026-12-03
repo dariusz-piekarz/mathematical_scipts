@@ -190,17 +190,20 @@
       return result;
     },
     "am2_24_darboux.html":()=>{
-      const data=[],tri=[[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]];
+      const tri=[[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]];
       const edges=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
-      for(let panel=0;panel<2;panel++)for(let i=0;i<2;i++)for(let j=0;j<2;j++){
-        const x=i/2,y=j/2,X=x+.5,Y=y+.5,z=(1+x+y+panel)/3,sc=panel?"scene2":"scene";
+      const compute=([n])=>{const data=[];let sums=[0,0];
+      for(let panel=0;panel<2;panel++)for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+        const x=i/n,y=j/n,X=(i+1)/n,Y=(j+1)/n,z=(1+x+y+2*panel/n)/3,sc=panel?"scene2":"scene"; sums[panel]+=z/(n*n);
         const pts=[[x,y,0],[X,y,0],[X,Y,0],[x,Y,0],[x,y,z],[X,y,z],[X,Y,z],[x,Y,z]];
         data.push({type:"mesh3d",scene:sc,x:pts.map(p=>p[0]),y:pts.map(p=>p[1]),z:pts.map(p=>p[2]),i:tri.map(t=>t[0]),j:tri.map(t=>t[1]),k:tri.map(t=>t[2]),intensity:pts.map(p=>p[2]),colorscale:"Viridis",cmin:0,cmax:1,showscale:false,flatshading:true,showlegend:false});
         const xyz=edges.flatMap(([u,v])=>[pts[u],pts[v],[null,null,null]]);
         data.push({type:"scatter3d",scene:sc,mode:"lines",x:xyz.map(p=>p[0]),y:xyz.map(p=>p[1]),z:xyz.map(p=>p[2]),line:{color:"#333",width:3},showlegend:false});
       }
-      const panel=d=>({...scene("x","y","z"),domain:{x:d,y:[0,1]},aspectmode:"data",xaxis:{...axis("x"),range:[0,1]},yaxis:{...axis("y"),range:[0,1]},zaxis:{...axis("z"),range:[0,1.05]}});
-      return base(data,"Sumy Darboux",{scene:panel([0,.48]),scene2:panel([.52,1]),annotations:[{text:"Suma dolna",xref:"paper",yref:"paper",x:.24,y:1,showarrow:false},{text:"Suma górna",xref:"paper",yref:"paper",x:.76,y:1,showarrow:false}]});
+      return {data,title:"n = "+n+" | suma dolna = "+sums[0].toFixed(4)+" | suma górna = "+sums[1].toFixed(4)+" | całka = 0.6667"};};
+      const panel=d=>({...scene("x","y","z"),domain:{x:d,y:[0,1]},aspectmode:"data",uirevision:"darboux",xaxis:{...axis("x"),range:[0,1]},yaxis:{...axis("y"),range:[0,1]},zaxis:{...axis("z"),range:[0,1.05]}});
+      const result=base(compute([2]).data,"Sumy Darboux",{scene:panel([0,.48]),scene2:panel([.52,1]),annotations:[{text:"Suma dolna",xref:"paper",yref:"paper",x:.24,y:1,showarrow:false},{text:"Suma górna",xref:"paper",yref:"paper",x:.76,y:1,showarrow:false}]});
+      result.controls=[{label:"Liczba podziałów n",min:2,max:5,step:1,value:2}];result.compute=compute;return result;
     },
     "am2_24_local_volume.html":()=>{
       const faces=[[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]];
