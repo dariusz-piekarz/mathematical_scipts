@@ -69,5 +69,22 @@ globalThis.atlasATFigures={
     };
     const initial=compute([0,5,0]);
     return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},scene:{aspectmode:"data",camera:{eye:{x:1.6,y:1.6,z:1.2}}},margin:{l:0,r:0,b:0,t:55},uirevision:"hopf"},controls:[{label:"Szerokość geograficzna (°)",min:-60,max:60,step:5,value:0},{label:"Liczba włókien",min:2,max:8,step:1,value:5},{label:"Wyróżnione włókno (indeks modulo n)",min:0,max:7,step:1,value:0}],compute};
+  },
+  "at_08_cup.html":()=>{
+    const compute=([order])=>{
+      const a=order===0,b=order===1;
+      const vals=a?[1,0]:b?[0,-1]:[0,0];
+      const data=[
+        {type:"scatter",mode:"lines",x:[0,1,1,0],y:[0,0,1,0],fill:"toself",fillcolor:vals[0]?"rgba(37,99,235,.3)":"rgba(148,163,184,.12)",line:{color:"#64748b"},name:"σ₁"},
+        {type:"scatter",mode:"lines",x:[0,1,0,0],y:[0,1,1,0],fill:"toself",fillcolor:vals[1]?"rgba(217,119,6,.3)":"rgba(148,163,184,.12)",line:{color:"#64748b"},name:"−σ₂"},
+        {type:"scatter",mode:"lines+text",x:[0,.5,1,null,0,.5,1],y:[0,0,0,null,1,1,1],text:["","α=1, β=0","","","","α=1, β=0",""],textposition:"top center",line:{color:"#2563eb",width:4},name:"Sklejenie poziome →"},
+        {type:"scatter",mode:"lines+text",x:[0,0,0,null,1,1,1],y:[0,.5,1,null,0,.5,1],text:["","α=0, β=1","","","","α=0, β=1",""],textposition:"middle right",line:{color:"#d97706",width:4},name:"Sklejenie pionowe ↑"},
+        {type:"scatter",mode:"lines",x:[0,1],y:[0,1],line:{dash:"dot",color:"#64748b"},name:"Przekątna: α=β=1"},
+        {type:"scatter",mode:"text",x:[2/3,1/3],y:[1/3,2/3],text:vals.map(v=>String(v)),textfont:{size:24},showlegend:false}
+      ];
+      return {data,title:["α ∪ β","β ∪ α","α ∪ α"][order]+" | wartość na klasie fundamentalnej: "+(vals[0]+vals[1])};
+    };
+    const initial=compute([0]);
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:14}},xaxis:{range:[-.25,1.35],visible:false},yaxis:{range:[-.2,1.2],visible:false,scaleanchor:"x"},margin:{l:20,r:20,b:30,t:55}},controls:[{label:"Iloczyn: 0 = α∪β, 1 = β∪α, 2 = α∪α",min:0,max:2,step:1,value:0}],compute};
   }
 };
