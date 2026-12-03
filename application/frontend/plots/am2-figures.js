@@ -214,8 +214,10 @@
         return [{type:"mesh3d",x:v.map(p=>p[0]),y:v.map(p=>p[1]),z:v.map(p=>p[2]),i:faces.map(p=>p[0]),j:faces.map(p=>p[1]),k:faces.map(p=>p[2]),color,opacity,flatshading:true,name,showlegend:true},
           {type:"scatter3d",mode:"lines",x:pts.map(p=>p[0]),y:pts.map(p=>p[1]),z:pts.map(p=>p[2]),line:{color,width:4},showlegend:false,hoverinfo:"skip"}];
       };
-      const f=(x,y)=>.3+.4*x+.3*y,h=f(.75,.75);
-      return base([...prism(0,1,0,1,f,"#397db5","Bryła pod wykresem",.32),...prism(.75,1,.75,1,()=>h,"#d97706","Wkład f(ξ)|C| = 0,0515625",1)],"Lokalny wkład do całki",{scene:{...scene(),aspectmode:"data",camera:{eye:{x:1.55,y:1.55,z:1.15}}}});
+      const f=(x,y)=>.3+.4*x+.3*y;
+      const compute=([n])=>{const a=1-1/n,h=f(a,a);return {data:[...prism(0,1,0,1,f,"#397db5","Bryła pod wykresem",.32),...prism(a,1,a,1,()=>h,"#d97706","Wkład lokalny",1)],title:"n = "+n+" | f(ξ)|C| = "+(h/(n*n)).toFixed(6)};};
+      const result=base(compute([4]).data,"Lokalny wkład do całki",{scene:{...scene(),aspectmode:"data",uirevision:"local-volume",camera:{eye:{x:1.55,y:1.55,z:1.15}}}});
+      result.controls=[{label:"Liczba podziałów n",min:2,max:5,step:1,value:4}];result.compute=compute;return result;
     },
     "am2_24_signed_volume.html":()=>{
       const faces=[[0,1,2],[3,5,4],[0,3,4],[0,4,1],[1,4,5],[1,5,2],[2,5,3],[2,3,0]];
