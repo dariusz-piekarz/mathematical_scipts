@@ -52,6 +52,41 @@ od pola rzutu na płaszczyznę parametrów.}
 \label{ma2:fig:surface-projection}
 \end{figure}
 
+\paragraph{Wizualizacja interaktywna.}
+Suwak zmienia nachylenie płaszczyzny
+$z=1+ax$ nad kwadratem jednostkowym.
+Pole rzutu wynosi $1$, a pole fragmentu
+płaszczyzny wynosi $\sqrt{1+a^2}$.
+Wykres można obracać i powiększać.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+x,y=np.meshgrid(np.linspace(0,1,25),
+                np.linspace(0,1,25))
+slopes=np.linspace(0,3,13)
+fig=go.Figure()
+fig.add_trace(go.Surface(x=x,y=y,z=0*x,
+    colorscale="Blues",showscale=False,
+    opacity=0.65,name="Projection"))
+for i,a in enumerate(slopes):
+    fig.add_trace(go.Surface(x=x,y=y,z=1+a*x,
+        colorscale="Oranges",showscale=False,
+        visible=i==4,name="Surface"))
+steps=[dict(label=f"{a:.2f}",method="update",
+    args=[dict(visible=[True]+[
+        j==i for j in range(len(slopes))]),
+        dict(title=f"Area = {np.hypot(1,a):.4f}")])
+    for i,a in enumerate(slopes)]
+fig.update_layout(title="Area = 1.4142",
+    sliders=[dict(active=4,steps=steps)],
+    scene=dict(aspectmode="data",
+        zaxis=dict(range=[0,4])))
+fig.write_html("am2_37_surface_projection.html",
+               include_plotlyjs=True)
+\end{lstlisting}
+
+
 \section{Przykłady obliczeniowe}
 
 \begin{przyklad}[Wykres funkcji skalarnej]
