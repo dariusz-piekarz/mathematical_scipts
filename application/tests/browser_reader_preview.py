@@ -1277,6 +1277,37 @@ with sync_playwright() as pw:
             }""",[identifier,value]),(identifier,value)
         host.locator('button').click()
 
+    # AT 24: projected cone geometry and perversity.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/24-homologia-przeciec-snopy-perwersyjne-i-twierdzenie-o-rozkladzi.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AT-24')", source)
+    host=box.locator('[data-plot-id="at_24_cone_perversity.html"]')
+    assert host.count()==1
+    host.locator('button').click()
+    frame=host.frame_locator('iframe')
+    plot=frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    controls=frame.locator('input[type=range]')
+    assert controls.count()==1
+    geometry=None
+    for p in (0,1,0):
+        controls.nth(0).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",p)
+        frame.locator('#plot .gtitle').filter(has_text=f'p(3) = {p}:').wait_for(timeout=15000)
+        assert plot.evaluate("""(el,p)=>{
+            const [base,cycle,disk,vertex]=el.data;
+            if(disk.colorscale[0][1] !== (p?'#059669':'#dc2626'))return false;
+            if(vertex.x[0]!==0||vertex.y[0]!==0||vertex.z[0]!==1)return false;
+            return ['x','y','z'].every(k=>disk[k].length===21&&
+                disk[k][0].length===81&&cycle[k].length===81&&
+                disk[k][0].every(a=>Math.abs(a-(k==='z'?1:0))<1e-10)&&
+                disk[k][20].every((a,i)=>Math.abs(a-cycle[k][i])<1e-10));
+        }""",p),p
+        current=plot.evaluate("el=>el.data.map(d=>[d.x,d.y,d.z])")
+        if geometry is None:
+            geometry=current
+        else:
+            assert current==geometry
+    host.locator('button').click()
+
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
