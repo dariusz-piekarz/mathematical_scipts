@@ -1980,6 +1980,46 @@ więc można użyć
 Wniosku~\ref{cor:whitehead-homologiczny}.
 \end{przyklad}
 
+\paragraph{Interaktywny stopień odwzorowania.}
+We współrzędnych sferycznych odwzorowanie
+$f_k(\theta,\varphi)=(\theta,k\varphi)$ dla $k\in\mathbb Z$
+jest dobrze określone także na biegunach i ma stopień $k$.
+Dla $k\ne0$ punkt poza biegunami ma $|k|$ przeciwobrazów,
+każdy o lokalnym stopniu $\operatorname{sgn}(k)$.
+Dla $k=0$ obraz jest zawarty w półokręgu południkowym,
+więc stopień wynosi zero.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+def point(t,p,c):
+    return [c+np.sin(t)*np.cos(p),
+            np.sin(t)*np.sin(p),np.cos(t)+0*p]
+
+T,P = np.meshgrid(np.linspace(0,np.pi,31),
+                  np.linspace(0,2*np.pi,61))
+fig = go.Figure()
+for c in [-1.35,1.35]:
+    x,y,z = point(T,P,c)
+    fig.add_surface(x=x,y=y,z=z,opacity=.25,
+        showscale=False)
+a = np.linspace(0,2*np.pi,241)
+t = np.pi/3
+for c,k in [(-1.35,1),(1.35,2)]:
+    x,y,z = point(t,k*a,c)
+    fig.add_scatter3d(x=x,y=y,z=z,mode="lines")
+steps = []
+for k in range(-3,4):
+    x,y,z = point(t,k*a,1.35)
+    steps.append(dict(label=str(k),method="update",
+        args=[dict(x=[x],y=[y],z=[z]),
+              dict(title=f"Degree: {k}"),[3]]))
+fig.update_layout(scene=dict(aspectmode="data"),
+    title="Degree: 2",sliders=[dict(active=5,steps=steps)])
+fig.write_html("at_06_degree.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
 \begin{przyklad}[Kompleks Moore'a]
 \label{prz:moore-hurewicz}
 Niech $n\geq2$ i $m\geq2$.
