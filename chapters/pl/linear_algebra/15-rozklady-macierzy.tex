@@ -706,6 +706,49 @@ więc ten zredukowany rozkład
 jest jednoznaczny.
 \end{przyklad}
 
+\paragraph{Geometria rozkładu QR.}
+Niech $Q$ będzie macierzą obrotu o kącie $\alpha$ i niech
+\[
+ R=\begin{pmatrix}3/2&b\\0&c\end{pmatrix},\qquad c\ge0.
+\]
+Kolumny macierzy $A=QR$ spełniają
+$a_1=(3/2)q_1$ oraz $a_2=bq_1+cq_2$,
+gdzie $q_1,q_2$ są ortonormalnymi kolumnami $Q$.
+Dla $c>0$ macierz $A$ ma pełny rząd, natomiast
+dla $c=0$ ma rząd jeden i wybór drugiej kolumny
+ortogonalnej macierzy $Q$ nie jest jednoznaczny.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+def geometry(angle,b,c):
+    a = np.deg2rad(angle)
+    q = np.array([np.cos(a),np.sin(a)])
+    w = np.array([-q[1],q[0]])
+    o = np.zeros(2)
+    return [(o,1.5*q),(o,b*q+c*w),(o,q),(o,w),
+            (o,b*q),(b*q,b*q+c*w)]
+
+fig = go.Figure()
+for (p,q),name in zip(geometry(30,1,1),
+        ["a1","a2","q1","q2","r12 q1","r22 q2"]):
+    fig.add_scatter(x=[p[0],q[0]],y=[p[1],q[1]],
+        mode="lines+markers",name=name)
+steps = []
+for b in np.linspace(-2,2,41):
+    for c in np.linspace(0,2,21):
+        P = geometry(30,b,c)
+        steps.append(dict(label=f"{b:.1f}, {c:.1f}",
+            method="restyle",args=[dict(
+                x=[[p[0],q[0]] for p,q in P],
+                y=[[p[1],q[1]] for p,q in P])]))
+fig.update_layout(xaxis=dict(range=[-3,3]),
+    yaxis=dict(range=[-3,3],scaleanchor="x"),
+    sliders=[dict(active=30*21+10,steps=steps)])
+fig.write_html("alg_15_qr.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
 \begin{stwierdzenie}[Odbicie Householdera]
 \label{prop:lin15-householder}
 Niech \(K=\mathbb R\) lub \(\mathbb C\),
