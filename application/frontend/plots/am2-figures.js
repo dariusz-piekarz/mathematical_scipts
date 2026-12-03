@@ -195,9 +195,9 @@
     "am2_21_tangent.html":()=>{
       const x=lin(-1.5,1.5,61),f=surface(x,x,grid(x,x,(u,v)=>u*u+v*v),{opacity:.7,name:"S",showlegend:true});
       const result=base([f],"Przestrzeń styczna i wektor normalny",{scene:{...scene(),aspectmode:"data",uirevision:"normal"}});
-      result.controls=[{label:"a",min:-1,max:1,step:.1,value:0},{label:"b",min:-1,max:1,step:.1,value:0},{label:"Orientacja (−1 wewnętrzny, +1 zewnętrzny)",min:-1,max:1,step:2,value:1},{label:"Długość",min:0,max:1.5,step:.1,value:1}];
-      result.compute=([a,b,s,r])=>{
-        const z=a*a+b*b,k=s*r/Math.hypot(2*a,2*b,1),u=2*a*k,v=2*b*k,w=-k;
+      result.controls=[{label:"a",min:-1,max:1,step:.1,value:0},{label:"b",min:-1,max:1,step:.1,value:0},{label:"Orientacja (−1 wewnętrzny, +1 zewnętrzny)",min:-1,max:1,step:2,value:1}];
+      result.compute=([a,b,s])=>{
+        const z=a*a+b*b,k=s/Math.hypot(2*a,2*b,1),u=2*a*k,v=2*b*k,w=-k;
         return {data:[f,surface(x,x,grid(x,x,(i,j)=>2*a*i+2*b*j-z),{colorscale:"YlOrRd",opacity:.45,name:"p + TₚS",showlegend:true}),line([a,a+u],[b,b+v],[z,z+w],"wektor normalny","#aa4137"),{type:"cone",x:[a+u],y:[b+v],z:[z+w],u:[u],v:[v],w:[w],anchor:"tip",sizemode:"absolute",sizeref:.18,showscale:false,colorscale:[[0,"#aa4137"],[1,"#aa4137"]]},{type:"scatter3d",mode:"markers",x:[a],y:[b],z:[z],name:"p"}],title:"Wektor normalny "+(s===1?"zewnętrzny":"wewnętrzny")+" względem z ≥ x²+y²"};
       };
       return result;
