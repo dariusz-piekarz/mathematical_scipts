@@ -323,6 +323,15 @@
       result.compute=([n])=>({data:[f,surface(x,x,grid(x,x,(u,v)=>(n>=2?u*u+v*v:0)+(n>=3?u**3/2:0)),{name:"T"+n,showlegend:true,opacity:.55,colorscale:"YlOrRd"})],title:"Wielomian Taylora rzędu "+n+" — maksymalny błąd: "+(n>=3?"0":n===2?"0.5":"2.5")});
       return result;
     },
+    "am2_20_hessian.html":()=>{
+      const x=lin(-1.5,1.5,61);
+      const compute=([a,b])=>{
+        const type=a*b<0?"punkt siodłowy":a===0||b===0?"hesjan zdegenerowany":a>0?"minimum ścisłe":"maksimum ścisłe";
+        return {data:[surface(x,x,grid(x,x,(u,v)=>(a*u*u+b*v*v)/2),{colorscale:"RdBu",cmin:-5,cmax:5,showscale:false}),{type:"scatter3d",mode:"markers",x:[0],y:[0],z:[0],marker:{size:6,color:"#222222"},name:"Punkt krytyczny"}],title:"λ₁ = "+a.toFixed(1)+" | λ₂ = "+b.toFixed(1)+" | "+type};
+      };
+      const initial=compute([1,1]),result=base(initial.data,initial.title,{scene:{...scene(),uirevision:"hessian",xaxis:{...axis("x"),range:[-1.5,1.5]},yaxis:{...axis("y"),range:[-1.5,1.5]},zaxis:{...axis("f"),range:[-5,5]}}});
+      result.controls=[{label:"Wartość własna λ₁",min:-2,max:2,step:.25,value:1},{label:"Wartość własna λ₂",min:-2,max:2,step:.25,value:1}];result.compute=compute;return result;
+    },
     "am2_17_saddle.html":()=>{
       const x=lin(-1,1,121),y=lin(-.5,2,151),data=[surface(x,y,grid(x,y,(u,v)=>(v-u*u)*(v-2*u*u)),{opacity:.8,colorscale:"Viridis",cmid:0})];
       const result=base(data,"Punkt siodłowy",{scene:{...scene(),uirevision:"saddle"}});
