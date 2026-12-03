@@ -729,6 +729,52 @@ with sync_playwright() as pw:
         }""",[angle,sign])
         assert check<1e-12, check
     host.locator('button').click()
+    # AM II 40: verify the three integral theorems under parameter changes.
+    source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
+    assert box.locator('.atlas-plot-host').count()==3
+    for identifier,cases in (
+        ('stokes',[(1,0),(0,0),(.5,1),(1,1)]),
+        ('gauss',[(.5,),(1,),(2,)]),
+        ('green',[(1.5,1),(.5,2),(2,2)]),
+    ):
+        host=box.locator(f'[data-plot-id="am2_40_{identifier}.html"]')
+        host.locator('button').click()
+        frame=host.frame_locator('iframe')
+        plot=frame.locator('#plot[data-ready=true]')
+        plot.wait_for(timeout=60000)
+        controls=frame.locator('input[type=range]')
+        assert controls.count()==len(cases[0])
+        for values in cases:
+            for k,value in enumerate(values):
+                controls.nth(k).evaluate("""(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}""",value)
+            expected = (1-2*values[1])*math.pi if identifier=='stokes' else (4*math.pi*values[0]**3 if identifier=='gauss' else math.pi*values[0]*values[1])
+            frame.locator('#plot .gtitle').filter(has_text=f'= {expected:.5f}').wait_for(timeout=15000)
+            check=plot.evaluate("""(el,args)=>{
+                const [id,v]=args,d=el.data;let error=0;
+                if(id==='stokes'){
+                    const [h,o]=v,s=1-2*o,m=d[0],b=d[2],n=d[3];
+                    for(let i=0;i<m.z.length;i++)for(let j=0;j<m.z[i].length;j++)
+                        error=Math.max(error,Math.abs(m.z[i][j]-h*Math.sqrt(Math.max(0,1-m.x[i][j]**2-m.y[i][j]**2))));
+                    for(let i=0;i<b.x.length;i++)error=Math.max(error,Math.abs(b.u[i]+s*b.y[i]),Math.abs(b.v[i]-s*b.x[i]));
+                    for(let i=0;i<n.x.length;i++)error=Math.max(error,Math.abs(Math.hypot(n.u[i],n.v[i],n.w[i])-1),Math.max(0,-s*n.w[i]));
+                }else if(id==='gauss'){
+                    const R=v[0],m=d[0],b=d[2];
+                    for(let i=0;i<m.z.length;i++)for(let j=0;j<m.z[i].length;j++)
+                        error=Math.max(error,Math.abs(Math.hypot(m.x[i][j],m.y[i][j],m.z[i][j])-R));
+                    for(let i=0;i<b.x.length;i++)error=Math.max(error,Math.abs(Math.hypot(b.x[i],b.y[i],b.z[i])-R),Math.abs(b.u[i]-b.x[i]),Math.abs(b.v[i]-b.y[i]),Math.abs(b.w[i]-b.z[i]));
+                }else{
+                    const [a,b]=v,m=d[0],t=d[2];
+                    for(let i=0;i<m.x.length;i++)error=Math.max(error,Math.abs((m.x[i]/a)**2+(m.y[i]/b)**2-1));
+                    for(let i=0;i<t.x.length;i+=7){
+                        const x=t.x[i],y=t.y[i],u=t.x[i+1]-x,w=t.y[i+1]-y;
+                        error=Math.max(error,Math.abs(x*u/a**2+y*w/b**2),Math.max(0,-(x*w-y*u)));
+                    }
+                }
+                return error;
+            }""",[identifier,list(values)])
+            assert check<1e-7,(identifier,values,check)
+        host.locator('button').click()
     # Real graph chapters: every figure must decode, not merely insert a placeholder.
     for module, filename, expected in (
         ('GW-01', '01-podstawy-teorii-grafow.tex', 7),
