@@ -734,8 +734,8 @@ with sync_playwright() as pw:
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
     assert box.locator('.atlas-plot-host').count()==3
     for identifier,cases in (
-        ('stokes',[(1,0),(0,0),(.5,1),(1,1)]),
-        ('gauss',[(.5,),(1,),(2,)]),
+        ('stokes',[(0,),(45,),(180,),(315,)]),
+        ('gauss',[(-1.5,),(0,),(1.5,)]),
         ('green',[(1.5,1),(.5,2),(2,2)]),
     ):
         host=box.locator(f'[data-plot-id="am2_40_{identifier}.html"]')
@@ -748,21 +748,22 @@ with sync_playwright() as pw:
         for values in cases:
             for k,value in enumerate(values):
                 controls.nth(k).evaluate("""(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}""",value)
-            expected = (1-2*values[1])*math.pi if identifier=='stokes' else (4*math.pi*values[0]**3 if identifier=='gauss' else math.pi*values[0]*values[1])
+            expected = math.pi*(math.sin(math.radians(values[0]))+math.cos(math.radians(values[0])))/math.sqrt(2) if identifier=='stokes' else (4*math.pi if identifier=='gauss' else math.pi*values[0]*values[1])
+            if abs(expected)<1e-12: expected=0
             frame.locator('#plot .gtitle').filter(has_text=f'= {expected:.5f}').wait_for(timeout=15000)
             check=plot.evaluate("""(el,args)=>{
                 const [id,v]=args,d=el.data;let error=0;
                 if(id==='stokes'){
-                    const [h,o]=v,s=1-2*o,m=d[0],b=d[2],n=d[3];
+                    const a=v[0]*Math.PI/180,m=d[0],b=d[1],n=d[3],f=d[4];
                     for(let i=0;i<m.z.length;i++)for(let j=0;j<m.z[i].length;j++)
-                        error=Math.max(error,Math.abs(m.z[i][j]-h*Math.sqrt(Math.max(0,1-m.x[i][j]**2-m.y[i][j]**2))));
-                    for(let i=0;i<b.x.length;i++)error=Math.max(error,Math.abs(b.u[i]+s*b.y[i]),Math.abs(b.v[i]-s*b.x[i]));
-                    for(let i=0;i<n.x.length;i++)error=Math.max(error,Math.abs(Math.hypot(n.u[i],n.v[i],n.w[i])-1),Math.max(0,-s*n.w[i]));
+                        error=Math.max(error,Math.abs(Math.hypot(m.x[i][j],m.y[i][j],m.z[i][j])-1));
+                    for(let i=0;i<b.x.length;i++)error=Math.max(error,Math.abs(b.x[i]+b.z[i]),Math.abs(Math.hypot(b.x[i],b.y[i],b.z[i])-1));
+                    for(let i=0;i<n.x.length;i++)error=Math.max(error,Math.abs(n.u[i]-n.x[i]),Math.abs(n.v[i]-n.y[i]),Math.abs(n.w[i]-n.z[i]),Math.abs(f.u[i]-Math.sin(a)),Math.abs(f.v[i]),Math.abs(f.w[i]-Math.cos(a)));
                 }else if(id==='gauss'){
-                    const R=v[0],m=d[0],b=d[2];
+                    const shift=v[0],m=d[0],b=d[2];
                     for(let i=0;i<m.z.length;i++)for(let j=0;j<m.z[i].length;j++)
-                        error=Math.max(error,Math.abs(Math.hypot(m.x[i][j],m.y[i][j],m.z[i][j])-R));
-                    for(let i=0;i<b.x.length;i++)error=Math.max(error,Math.abs(Math.hypot(b.x[i],b.y[i],b.z[i])-R),Math.abs(b.u[i]-b.x[i]),Math.abs(b.v[i]-b.y[i]),Math.abs(b.w[i]-b.z[i]));
+                        error=Math.max(error,Math.abs(Math.hypot(m.x[i][j],m.y[i][j],m.z[i][j])-1));
+                    for(let i=0;i<b.x.length;i++)error=Math.max(error,Math.abs(Math.hypot(b.x[i],b.y[i],b.z[i])-1),Math.abs(b.u[i]-b.x[i]+shift),Math.abs(b.v[i]-b.y[i]),Math.abs(b.w[i]-b.z[i]));
                 }else{
                     const [a,b]=v,m=d[0],t=d[2];
                     for(let i=0;i<m.x.length;i++)error=Math.max(error,Math.abs((m.x[i]/a)**2+(m.y[i]/b)**2-1));
