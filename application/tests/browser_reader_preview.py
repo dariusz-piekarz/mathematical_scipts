@@ -397,8 +397,9 @@ with sync_playwright() as pw:
     check = plot.evaluate("""el => {
         const s=el.layout.sliders[0], d=el.data;
         let error=0;
-        for(let h=0;h<8;h++){
-            const r=(h+1)/10;
+        const radii=[.025,.05,.1,.2,.3,.4,.5,.6,.7,.8];
+        for(let h=0;h<radii.length;h++){
+            const r=radii[h];
             for(let k=0;k<3;k++){
                 const m=d[3+6*h+2*k];
                 const volume=['x','y','z'].reduce((v,a)=>v*(Math.max(...m[a])-Math.min(...m[a])),1);
@@ -408,8 +409,8 @@ with sync_playwright() as pw:
         return {error, steps:s.steps.length, active:s.active,
             visible:d.slice(3).filter(t=>t.visible===true).length};
     }""")
-    assert check['error'] < 1e-12 and check['steps'] == 8, check
-    assert check['active'] == 3 and check['visible'] == 6, check
+    assert check['error'] < 1e-12 and check['steps'] == 10, check
+    assert check['active'] == 5 and check['visible'] == 6, check
     host.locator('button').click()
     assert iframe.count() == 0
     # AM II 32: density and domain contributions, plus moving sphere geometry.
