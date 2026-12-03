@@ -281,7 +281,7 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'AM2-36':'am2_36_curtain.html',
   'AM2-37':Object.freeze(['am2_33_spherical_cap.html','am2_33_torus.html','am2_37_surface_projection.html','am2_37_density.html']),
   'AM2-39':Object.freeze(['am2_39_flux.html','am2_39_circulation.html']),
-  'AM2-40':'am2_40_stokes.html'
+  'AM2-40':Object.freeze(['am2_40_stokes.html','am2_40_gauss.html'])
 });
 function addAtlasPlot(parent,source,moduleId){
   if(!Object.hasOwn(ATLAS_AM2_PLOTS,moduleId))return;
