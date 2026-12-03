@@ -1241,6 +1241,42 @@ with sync_playwright() as pw:
         }""",lam),lam
     host.locator('button').click()
 
+    # AT 22: compact support and locally finite boundary.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/22-kohomologia-z-nosnikami-zwartymi-i-homologia-borel-moore-a.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AT-22')", source)
+    for identifier,values in (('compact_support',[0,.35,1,2]),('borel_moore',[1,3,8])):
+        host=box.locator(f'[data-plot-id="at_22_{identifier}.html"]')
+        assert host.count()==1
+        host.locator('button').click()
+        frame=host.frame_locator('iframe')
+        plot=frame.locator('#plot[data-ready=true]')
+        plot.wait_for(timeout=60000)
+        controls=frame.locator('input[type=range]')
+        assert controls.count()==1
+        for value in values:
+            controls.nth(0).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+            title=f'Całka = {1-value:.2f}' if identifier=='compact_support' else f'N = {value};'
+            frame.locator('#plot .gtitle').filter(has_text=title).wait_for(timeout=15000)
+            assert plot.evaluate("""(el,args)=>{
+                const [id,v]=args,d=el.data;
+                if(id==='compact_support'){
+                    const f=d[0],F=d[1],n=f.x.length;
+                    if(n!==601||F.y.length!==n||Math.abs(F.y[0])>1e-10||Math.abs(F.y[n-1]-(1-v))>1e-8)return false;
+                    for(let i=1;i<n;i++)if(Math.abs(F.y[i]-F.y[i-1]-.005*(f.y[i]+f.y[i-1]))>1e-10)return false;
+                    return d[2].y.every(y=>Math.abs(y-(1-v))<1e-10);
+                }
+                const [inside,outer,bottom]=d;
+                if(inside.x.length!==3*(6*v*v-3*v)||outer.x.length!==7*4*v||bottom.x.length!==7*2*v)return false;
+                for(let i=0;i<bottom.x.length;i+=7)
+                    if(bottom.y[i]!==0||bottom.y[i+1]!==0||bottom.x[i+1]-bottom.x[i]!==1)return false;
+                for(let i=0;i<outer.x.length;i+=7){
+                    const x=outer.x[i],y=outer.y[i],u=outer.x[i+1]-x,w=outer.y[i+1]-y;
+                    if(!((x===v&&u===0&&w===1)||(x===-v&&u===0&&w===-1)||(y===v&&u===-1&&w===0)))return false;
+                }
+                return true;
+            }""",[identifier,value]),(identifier,value)
+        host.locator('button').click()
+
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
