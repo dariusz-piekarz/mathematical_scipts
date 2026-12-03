@@ -266,6 +266,7 @@ function buildProsePreview(container, source, moduleId) {
 const ATLAS_AM2_PLOTS=Object.freeze({
   'P1-06':'rp1_06_distributions.html',
   'P1-07':'rp1_07_convergence.html',
+  'P1-08':'rp1_08_lln.html',
   'AM2-01':'am2_01_norm_balls.html',
   'AM2-08':'am2_08_peaks.html',
   'AM2-09':'am2_09_sums.html',
@@ -332,7 +333,9 @@ const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
   'AT-28':'ch:xvii-topologia-odmian',
   'AT-29':'ch:xviii-domkniecie',
   'AT-30':'ch:dodatek-geometria',
-  'P1-06':'ch:distributions'
+  'P1-06':'ch:distributions',
+  'P1-07':'ch:convergence',
+  'P1-08':'ch:lln'
 });
 const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   'at_21_annulus_field.html':'Pole wektorowe na pierścieniu',
@@ -351,7 +354,9 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   'at_29_suspension.html':'Zawieszenie',
   'at_30_tubular_neighborhood.html':'Otoczenie tubularne',
   'at_30_transversality.html':'Transwersalność',
-  'rp1_06_distributions.html':'Gęstość i dystrybuanta'
+  'rp1_06_distributions.html':'Gęstość i dystrybuanta',
+  'rp1_07_convergence.html':'Rodzaje zbieżności',
+  'rp1_08_lln.html':'Prawo wielkich liczb'
 });
 function atlasPlotModuleId(moduleId){
   return typeof moduleId==='string'?moduleId.replace(/^LA-/, 'ALG-').replace(/^TOP-/, 'AT-'):'';
