@@ -1019,48 +1019,76 @@ faces=[(0,2,1),(0,3,2),(4,5,6),(4,6,7),
        (0,1,5),(0,5,4),(1,2,6),(1,6,5),
        (2,3,7),(2,7,6),(3,0,4),(3,4,7)]
 i,j,k=zip(*faces)
+edges=[(0,1),(1,2),(2,3),(3,0),(4,5),(5,6),
+       (6,7),(7,4),(0,4),(1,5),(2,6),(3,7)]
 def prism(a,b,lo,hi,color,name,visible):
     v=[(a,0,lo(a)),(b,0,lo(b)),(b,1,lo(b)),
        (a,1,lo(a)),(a,0,hi(a)),(b,0,hi(b)),
        (b,1,hi(b)),(a,1,hi(a))]
     x,y,z=zip(*v)
-    return go.Mesh3d(x=x,y=y,z=z,i=i,j=j,k=k,
+    solid=go.Mesh3d(x=x,y=y,z=z,i=i,j=j,k=k,
         color=color,name=name,visible=visible,
-        showlegend=True)
-hs=np.arange(1,9)/20
+        showlegend=True,flatshading=True)
+    pts=[p for a,b in edges for p in
+         (v[a],v[b],(None,None,None))]
+    x,y,z=zip(*pts)
+    outline=go.Scatter3d(x=x,y=y,z=z,mode="lines",
+        line=dict(color=color),visible=visible,
+        showlegend=False,hoverinfo="skip")
+    return [solid,outline]
+hs=[.001,.005,.01,.025,.05,.1,.15,.2,.25,.3,.35,.4]
 old=lambda x:1+x
 fig=go.Figure(prism(0,1,lambda x:0,old,
     "#397db5","F(t)",True))
 for jh,h in enumerate(hs):
     f=lambda x:1+(1+h)*x
-    fig.add_trace(prism(0,1,old,f,
-        "#15988c","Density",jh==4))
-    fig.add_trace(prism(1,1+h,lambda x:0,f,
-        "#d97706","Domain",jh==4))
-steps=[dict(label=f"{h:.2f}",method="update",
-    args=[dict(visible=[True]+
-          [j==ih for j in range(len(hs)) for _ in range(2)]),
-          dict(title=f"Q = {2.5+1.5*h+.5*h*h:.4f}")])
+    fig.add_traces(prism(0,1,old,f,
+        "#15988c","Zmiana gestosci",jh==8))
+    fig.add_traces(prism(1,1+h,lambda x:0,f,
+        "#d97706","Zmiana dziedziny",jh==8))
+def heading(h):
+    error=1.5*h+.5*h*h
+    return (f"h = {h:.3f} | Q = {2.5+error:.4f}"
+            f" -> 2.5 | blad = {error:.6f}")
+steps=[dict(label=f"{h:.3f}",method="update",
+    args=[dict(visible=[True,True]+
+          [j==ih for j in range(len(hs)) for _ in range(4)]),
+          dict(title=heading(h))])
        for ih,h in enumerate(hs)]
-fig.update_layout(sliders=[dict(active=4,steps=steps)],
-    title="Q = 2.9062")
+fig.update_layout(sliders=[dict(active=8,steps=steps)],
+    title=heading(.25),scene=dict(aspectmode="manual",
+    aspectratio=dict(x=1.15,y=.6,z=1.4),
+    xaxis_range=[0,1.5],yaxis_range=[0,1],zaxis_range=[0,3.2]))
 fig.write_html("am2_28_leibniz.html", include_plotlyjs=True)
 
 p,q=np.meshgrid(np.linspace(0,np.pi,33),
-                np.linspace(0,2*np.pi,65))
-def sphere(c,r,color,visible):
+                np.linspace(0,2*np.pi,65),indexing="ij")
+def sphere(c,r,color,name,visible):
     return go.Surface(x=c+r*np.sin(p)*np.cos(q),
         y=r*np.sin(p)*np.sin(q),z=r*np.cos(p),
-        colorscale=[[0,color],[1,color]],
-        opacity=.38,showscale=False,visible=visible)
-fig=go.Figure(sphere(0,1,"#397db5",True))
+        colorscale=[[0,color],[1,color]],name=name,
+        opacity=.38,showscale=False,visible=visible,
+        showlegend=True,hoverinfo="skip")
+fig=go.Figure(sphere(0,1,"#397db5","Kula poczatkowa",True))
 for ih,h in enumerate(hs):
-    fig.add_trace(sphere(h,1+h/2,"#d97706",ih==4))
-steps=[dict(label=f"{h:.2f}",method="update",
-    args=[dict(visible=[True]+[j==ih for j in range(len(hs))])])
+    fig.add_trace(sphere(h,1+h/2,"#d97706",
+        "Kula w chwili h",ih==8))
+    fig.add_trace(go.Scatter3d(x=[0,h],y=[0,0],z=[0,0],
+        mode="lines",line=dict(color="#333"),
+        visible=ih==8,showlegend=False))
+def heading(h):
+    q=4*np.pi/3*(1.5+.75*h+.125*h*h)
+    return (f"h = {h:.3f} | c = ({h:.3f}, 0, 0)"
+            f" | r = {1+h/2:.4f} | dV/h = {q:.5f} -> 2 pi")
+steps=[dict(label=f"{h:.3f}",method="update",
+    args=[dict(visible=[True]+[j==ih
+        for j in range(len(hs)) for _ in range(2)]),
+        dict(title=heading(h))])
        for ih,h in enumerate(hs)]
-fig.update_layout(scene_aspectmode="cube",
-    sliders=[dict(active=4,steps=steps)])
+fig.update_scenes(aspectmode="cube",xaxis_range=[-1.7,1.7],
+    yaxis_range=[-1.7,1.7],zaxis_range=[-1.7,1.7])
+fig.update_layout(title=heading(.25),
+    sliders=[dict(active=8,steps=steps)])
 fig.write_html("am2_28_moving_ball.html", include_plotlyjs=True)
 \end{lstlisting}
 
