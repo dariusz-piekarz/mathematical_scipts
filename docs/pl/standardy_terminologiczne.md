@@ -79,3 +79,8 @@ W każdym audycie sprawdzamy konsekwentnie te terminy w treści, twierdzeniach, 
 - Całki Lebesgue'a zapisujemy jako $\int_A f(x)\,\mathrm d\lambda_n(x)$ lub bezargumentowo $\int_A f\,\mathrm d\lambda_n$. Zachowujemy $\mathrm dx$ w klasycznym rachunku Riemanna i odpowiednią notację całek stochastycznych oraz form różniczkowych.
 - Nie zastępujemy mechanicznie symboli $\lambda$, $m$, $\mathcal L^n$ ani różniczek: mogą oznaczać inne obiekty matematyczne.
 - Kontrola: `python tools/check_lebesgue_notation.py`; testy skanera: `python tools/check_lebesgue_notation.py --self-test`. Niepewne przypadki wymagają odczytania kontekstu; wynik skanera nie jest pełnym audytem semantycznym.
+
+## Rozwłóknienie
+
+- Termin *fibration* zapisujemy jako **rozwłóknienie**, zamiast „włóknienie”, we wszystkich formach odmiany (rozwłóknienia, rozwłóknieniu, rozwłóknieniem, rozwłóknień, rozwłóknieniom, rozwłóknieniami, rozwłóknieniach).
+- Reguła obowiązuje globalnie w aktualnej treści, nagłówkach, indeksach i opisach. Zachowujemy stabilne identyfikatory, etykiety i historyczne raporty. Nie zmieniamy odrębnych pojęć włókna i wiązki włóknistej.
