@@ -130,6 +130,27 @@
       result.compute=([a,b])=>({data:[f,surface(x,x,grid(x,x,(u,v)=>2*a*u+4*b*v-a*a-2*b*b),{colorscale:"Oranges",opacity:.55}),{type:"scatter3d",mode:"markers",x:[a],y:[b],z:[a*a+2*b*b],marker:{color:"red",size:6}}],title:"Gradient = ("+(2*a).toFixed(2)+", "+(4*b).toFixed(2)+")"});
       return result;
     },
+    "am2_36_curtain.html":()=>{
+      const t=lin(0,Math.PI,161),h=t=>1+.4*Math.sin(t);
+      const compute=([n])=>{
+        const x=[],y=[],z=[],I=[],J=[],K=[],colors=[];
+        let sum=0;
+        for(let i=0;i<n;i++){
+          const a=i*Math.PI/n,b=(i+1)*Math.PI/n,c=h((a+b)/2),k=x.length;
+          for(const [u,v] of [[a,0],[b,0],[b,c],[a,c]]){x.push(Math.cos(u));y.push(Math.sin(u));z.push(v);}
+          I.push(k,k);J.push(k+1,k+2);K.push(k+2,k+3);
+          colors.push(...Array(2).fill(i%2?"#2563eb":"#0891b2"));
+          sum+=2*Math.sin(Math.PI/(2*n))*c;
+        }
+        const data=[{type:"surface",x:[t.map(Math.cos),t.map(Math.cos)],y:[t.map(Math.sin),t.map(Math.sin)],z:[t.map(()=>0),t.map(h)],opacity:.25,colorscale:"Greys",showscale:false,name:"Kurtyna"},
+          {type:"mesh3d",x,y,z,i:I,j:J,k:K,facecolor:colors,flatshading:true,opacity:.85,name:"Prostokąty"},
+          line(t.map(Math.cos),t.map(Math.sin),t.map(()=>0),"Krzywa","#334155"),
+          line(t.map(Math.cos),t.map(Math.sin),t.map(h),"Wysokość","#d97706")];
+        return {data,title:"Sₙ = "+sum.toFixed(5)+" | całka = "+(Math.PI+.8).toFixed(5)+" | błąd = "+Math.abs(sum-Math.PI-.8).toFixed(5)};
+      };
+      const initial=compute([6]),result=base(initial.data,initial.title,{scene:{...scene(),aspectmode:"data",uirevision:"curtain",zaxis:{...axis("z"),range:[0,1.5]}}});
+      result.controls=[{label:"Liczba podziałów n",min:2,max:40,step:1,value:6}];result.compute=compute;return result;
+    },
     "am2_37_surface_projection.html":()=>{
       const t=lin(0,1,41);
       const compute=([n])=>{
