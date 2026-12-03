@@ -178,6 +178,68 @@ punktowane odwzorowanie $S^{n+k}\to S^k$.
 \begin{center}\small Schemat idei: wnętrze rurki opisuje współrzędne normalne,
 zaś jej zewnętrze zostaje utożsamione z punktem bazowym.\end{center}
 
+
+\paragraph{Interaktywne odwzorowanie ściągające.}
+Dla okręgu o promieniu $2$ w $\R^3$ wybieramy
+uramowanie normalne radialne i pionowe.
+W dysku normalnym o promieniu $\rho$ zapisujemy
+punkt we współrzędnych biegunowych $(\rho r,\varphi)$.
+Odwzorowanie ściągające do $S^2$ ma postać
+\[
+(\sin(\pi r)\cos\varphi,\,
+ \sin(\pi r)\sin\varphi,\,\cos(\pi r))
+\quad (0\le r\le1).
+\]
+Brzeg dysku i dopełnienie otoczenia tubularnego
+przechodzą na biegun południowy, a sam okrąg
+na biegun północny. Otrzymujemy ciągłe
+odwzorowanie $S^3\to S^2$ po jednopunktowym
+uzwarceniu przestrzeni źródłowej.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+
+t = np.linspace(0,2*np.pi,81)
+T,V = np.meshgrid(t,t)
+rho,theta,phi = .6,np.pi/4,np.pi/6
+fig = make_subplots(rows=1,cols=2,
+    specs=[[dict(type="scene"),dict(type="scene")]])
+fig.add_surface(x=(2+rho*np.cos(V))*np.cos(T),
+    y=(2+rho*np.cos(V))*np.sin(T),
+    z=rho*np.sin(V),opacity=.25,
+    showscale=False,row=1,col=1)
+fig.add_scatter3d(x=2*np.cos(t),y=2*np.sin(t),
+    z=0*t,mode="lines",row=1,col=1)
+A,B = np.meshgrid(t/2,t)
+fig.add_surface(x=np.sin(A)*np.cos(B),
+    y=np.sin(A)*np.sin(B),z=np.cos(A),
+    opacity=.25,showscale=False,row=1,col=2)
+
+def positions(r):
+    u = rho*r*np.cos(phi)
+    a = np.pi*min(r,1)
+    return ((2+u)*np.cos(theta),
+            (2+u)*np.sin(theta),rho*r*np.sin(phi),
+            np.sin(a)*np.cos(phi),
+            np.sin(a)*np.sin(phi),np.cos(a))
+
+x,y,z,u,v,w = positions(.5)
+for j,p in enumerate([(x,y,z),(u,v,w)],1):
+    fig.add_scatter3d(x=[p[0]],y=[p[1]],z=[p[2]],
+        mode="markers",row=1,col=j)
+steps = []
+for r in np.linspace(0,1.5,31):
+    x,y,z,u,v,w = positions(r)
+    steps.append(dict(label=f"{r:.2f}",method="update",
+        args=[dict(x=[[x],[u]],y=[[y],[v]],
+                   z=[[z],[w]]),{},[3,4]]))
+fig.update_layout(sliders=[dict(active=10,steps=steps)],
+    scene=dict(aspectmode="data"),
+    scene2=dict(aspectmode="cube"))
+fig.write_html("at_17_pontryagin_thom.html", include_plotlyjs=True)
+\end{lstlisting}
+
 \section{Twierdzenie Pontriagina dla podrozmaitości uramowanych}
 \begin{definicja}[Kobordyzm uramowany w sferze]
 Ustalmy $n\ge0$, $k\ge1$. Dwa zamknięte uramowane
