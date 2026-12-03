@@ -161,10 +161,10 @@
       return result;
     },
     "am2_20_rank.html":()=>{
-      const x=lin(-1,1,61);
-      const result=base([],"Poziomice submersji",{scene:{...scene(),uirevision:"rank"}});
-      result.controls=[{label:"Wartość poziomicy c",min:-1,max:1,step:.05,value:0}];
-      result.compute=([c])=>({data:[surface(x,x,grid(x,x,(u,v)=>u*u+v*v+c),{colorscale:"YlOrRd",cmin:-1,cmax:3,opacity:.85,name:"c="+c.toFixed(2),showlegend:true}),...[-1,1].map(k=>surface(x,x,grid(x,x,(u,v)=>u*u+v*v+c+k),{colorscale:"Viridis",cmin:-2,cmax:4,opacity:.25,name:"c "+(k>0?"+ 1":"− 1"),showlegend:true}))],title:"F(x,y,z) = z − x² − y² = "+c.toFixed(2)+" | rank DF = 1"});
+      const t=lin(-.65,.65,61);
+      const result=base([],"Zmiana rzędu różniczki",{scene:{...scene("X","Y","Z"),aspectmode:"data",uirevision:"rank",xaxis:{...axis("X"),range:[-.7,.7]},yaxis:{...axis("Y"),range:[-1.25,1.25]},zaxis:{...axis("Z"),range:[0,.45]}}});
+      result.controls=[{label:"Parametr a",min:0,max:1,step:.05,value:1}];
+      result.compute=([a])=>({data:[{type:"surface",x:grid(t,t,(u,v)=>u),y:grid(t,t,(u,v)=>v*(a+u*u+v*v)),z:grid(t,t,(u,v)=>v*v),colorscale:"Viridis",showscale:false,opacity:.9},{type:"scatter3d",mode:"markers",x:[0],y:[0],z:[0],marker:{size:6,color:"#d62728"},name:"Gₐ(0,0)"}],title:"a = "+a.toFixed(2)+" | rank DGₐ(0,0) = "+(a===0?1:2)});
       return result;
     },
     "am2_21_tangent.html":()=>{
