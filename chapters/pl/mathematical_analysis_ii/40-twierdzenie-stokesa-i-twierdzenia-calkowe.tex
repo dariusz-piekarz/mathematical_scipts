@@ -715,6 +715,62 @@ który wcześniej udowodniliśmy niezależnie
 za pomocą całkowania radialnego.
 \end{przyklad}
 
+\paragraph{Wizualizacja interaktywna.}
+W wymiarze trzy dla pola $F(x)=x$ zmieniamy
+promień $R$ kuli. Dywergencja pozostaje równa
+$3$, a obie całki rosną jak $R^3$:
+\[
+ \int_{B(0,R)}3\,\mathrm d\lambda_3
+ =\int_{S_R^2}\langle F,a\rangle\,\mathrm d\mathcal H^2
+ =4\pi R^3.
+\]
+Strzałki pola na brzegu są zgodne z normalną
+zewnętrzną. Strzałki wewnętrzne pokazują
+pole w objętości kuli.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+t,p = np.meshgrid(np.linspace(0,np.pi,41),
+                  np.linspace(0,2*np.pi,81))
+X,Y,Z = np.sin(t)*np.cos(p),np.sin(t)*np.sin(p),np.cos(t)
+inside = np.array([(i/3,j/3,k/3)
+    for i in range(-2,3) for j in range(-2,3)
+    for k in range(-2,3) if 0<i*i+j*j+k*k<=5])
+a,b = np.meshgrid(np.arange(1,6)*np.pi/6,
+                  np.arange(8)*np.pi/4)
+boundary = np.column_stack([(np.sin(a)*np.cos(b)).ravel(),
+    (np.sin(a)*np.sin(b)).ravel(),np.cos(a).ravel()])
+def cone(P,color,name):
+    x,y,z = P.T
+    return go.Cone(x=x,y=y,z=z,u=x,v=y,w=z,
+        anchor="tail",sizemode="absolute",sizeref=.25,
+        colorscale=[[0,color],[1,color]],showscale=False,
+        name=name,showlegend=True)
+def traces(R):
+    return [go.Surface(x=R*X,y=R*Y,z=R*Z,opacity=.27,
+                colorscale="Blues",showscale=False),
+            cone(R*inside,"royalblue","Pole wewnatrz"),
+            cone(R*boundary,"orange","Pole na brzegu")]
+fig = go.Figure(traces(1))
+steps = []
+for R in np.linspace(.5,2,16):
+    d = traces(R)
+    args = {k:[getattr(v,k,None) for v in d]
+            for k in ["x","y","z","u","v","w"]}
+    steps.append(dict(label=f"{R:.1f}",method="update",
+        args=[args,dict(title=f"Obie calki = {4*np.pi*R**3:.5f}")]))
+fig.update_layout(title="Obie calki = 12.56637",
+    scene=dict(aspectmode="cube",uirevision="gauss",
+        xaxis=dict(range=[-2.5,2.5]),
+        yaxis=dict(range=[-2.5,2.5]),
+        zaxis=dict(range=[-2.5,2.5])),
+    sliders=[dict(active=5,steps=steps)])
+fig.write_html("am2_40_gauss.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
+
 \begin{przyklad}[Pole z osobliwością w początku układu]
 \label{ma2:ex:gauss-singular}
 Na $\R^n\setminus\{0\}$, $n\ge2$, rozważmy
