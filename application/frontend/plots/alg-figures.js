@@ -54,7 +54,7 @@ globalThis.atlasALGFigures={
       return {data:[curve(circle,"Okrąg jednostkowy","#94a3b8"),curve(circle.map(v=>transform(...v)),"Obraz","#2563eb"),arrow(transform(Math.cos(b),Math.sin(b)),"Pierwszy kierunek singularny","#059669"),arrow(transform(-Math.sin(b),Math.cos(b)),"Drugi kierunek singularny","#d97706")],title:["Wejście","Vᵀ: obrót","Σ: skalowanie","U: obrót końcowy"][stage]+" | σ₁ = 2 | σ₂ = "+sigma.toFixed(2)};
     };
     const initial=compute([35,25,1,3]);
-    return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},xaxis:{range:[-2.5,2.5],title:"x"},yaxis:{range:[-2.5,2.5],title:"y",scaleanchor:"x"},margin:{l:45,r:20,b:55,t:55},legend:{orientation:"h",y:-.15},uirevision:"svd"},controls:[{label:"Kąt U (°)",min:-180,max:180,step:5,value:35},{label:"Kąt V (°)",min:-180,max:180,step:5,value:25},{label:"Druga wartość singularna",min:0,max:2,step:.1,value:1},{label:"Etap (0–3)",min:0,max:3,step:1,value:3}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},xaxis:{range:[-2.5,2.5],title:"x"},yaxis:{range:[-2.5,2.5],title:"y",scaleanchor:"x"},margin:{l:45,r:20,b:55,t:55},legend:{orientation:"h",y:-.15},uirevision:"svd"},controls:[{label:"Kąt U (°)",min:-180,max:180,step:5,value:35},{label:"Kąt V (°)",min:-180,max:180,step:5,value:25},{label:"Druga wartość singularna",min:0,max:2,step:.1,value:1},{label:"Etap",options:[{"value":0,"label":"0"},{"value":1,"label":"1"},{"value":2,"label":"2"},{"value":3,"label":"3"}],min:0,max:3,step:1,value:3}],compute};
   },
   "alg_15_qr.html":()=>{
     const compute=([angle,shear,height])=>{
