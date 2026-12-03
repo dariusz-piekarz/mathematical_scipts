@@ -210,6 +210,34 @@ globalThis.atlasATFigures={
     const initial=compute([1]);
     return {data:initial.data,layout:{title:{text:initial.title,font:{size:13}},xaxis:{range:[-3,3],anchor:"y"},yaxis:{domain:[.57,1],range:[-3,1.6]},xaxis2:{range:[-3,3],anchor:"y2"},yaxis2:{domain:[0,.43],range:[-1.2,1.2]},margin:{l:40,r:20,b:35,t:55}},controls:[{label:"Parametr λ",min:0,max:2,step:.05,value:1}],compute};
   },
+  "at_22_borel_moore.html":()=>{
+    const compute=([N])=>{
+      const edges=new Map();
+      const add=(a,b)=>{
+        const p=a.join(","),q=b.join(","),key=p<q?p+";"+q:q+";"+p;
+        if(!edges.has(key))edges.set(key,{a:p<q?a:b,b:p<q?b:a,c:0});
+        edges.get(key).c+=p<q?1:-1;
+      };
+      for(let i=-N;i<N;i++)for(let j=0;j<N;j++){
+        const a=[i,j],b=[i+1,j],c=[i+1,j+1],d=[i,j+1];
+        for(const t of [[a,b,c],[a,c,d]])for(let k=0;k<3;k++)add(t[k],t[(k+1)%3]);
+      }
+      const trace=(name,color,width,filter,arrows=false)=>{
+        const x=[],y=[];
+        for(const e of edges.values())if(filter(e)){
+          const [a,b]=e.c<0?[e.b,e.a]:[e.a,e.b];
+          x.push(a[0],b[0],null);y.push(a[1],b[1],null);
+          if(arrows){const u=b[0]-a[0],v=b[1]-a[1],m=(a[0]+b[0])/2,n=(a[1]+b[1])/2;
+            x.push(m-.15*u+.1*v,m,m-.15*u-.1*v,null);
+            y.push(n-.15*v-.1*u,n,n-.15*v+.1*u,null);}
+        }
+        return {type:"scatter",mode:"lines",x,y,name,line:{color,width},hoverinfo:"skip"};
+      };
+      return {data:[trace("Krawędzie znoszące się","#94a3b8",1,e=>e.c===0),trace("Brzeg pomocniczy","#d97706",2,e=>e.c!==0&&(e.a[1]!==0||e.b[1]!==0),true),trace("Brzeg półpłaszczyzny","#dc2626",3,e=>e.c!==0&&e.a[1]===0&&e.b[1]===0,true)],title:"N = "+N+"; liczba trójkątów: "+4*N*N};
+    };
+    const initial=compute([3]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{range:[-8.5,8.5]},yaxis:{range:[-.5,8.5],scaleanchor:"x"},margin:{l:35,r:15,b:35,t:55}},controls:[{label:"Rozmiar fragmentu N",min:1,max:8,step:1,value:3}],compute};
+  },
   "at_21_annulus_field.html":()=>{
     const ts=Array.from({length:241},(_,i)=>2*Math.PI*i/240);
     const circle=(r,name,color,dash="solid")=>({type:"scatter",mode:"lines",x:ts.map(t=>r*Math.cos(t)),y:ts.map(t=>r*Math.sin(t)),name,line:{color,dash}});
