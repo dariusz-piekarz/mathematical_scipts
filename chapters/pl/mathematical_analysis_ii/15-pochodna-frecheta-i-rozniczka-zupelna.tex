@@ -887,6 +887,64 @@ dla $(u,v)=(0.7,0.4)$.}
 \label{ma2:fig:tangent-plane-3d}
 \end{figure}
 
+\paragraph{Interaktywna płaszczyzna styczna.}
+Dla $f(x,y)=x^2+2y^2$ dwa suwaki zmieniają
+współrzędne punktu styczności $(a,b)$.
+Płaszczyzna ma równanie
+$z=2ax+4by-a^2-2b^2$.
+Różnica wysokości powierzchni i płaszczyzny
+wynosi $(x-a)^2+2(y-b)^2$.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+x = np.linspace(-2, 2, 61)
+X, Y = np.meshgrid(x, x)
+fig = go.Figure()
+fig.add_trace(go.Surface(x=X, y=Y,
+    z=X**2+2*Y**2, colorscale="Viridis",
+    opacity=0.8, showscale=False))
+fig.add_trace(go.Surface(x=X, y=Y,
+    z=0*X, colorscale="Oranges",
+    opacity=0.55, showscale=False))
+fig.add_trace(go.Scatter3d(x=[0], y=[0], z=[0],
+    mode="markers", marker=dict(color="red",size=6)))
+values = np.arange(-1, 1.01, 0.1)
+def slider(name, y):
+    return dict(active=10, y=y,
+        currentvalue=dict(prefix=name+" = "),
+        steps=[dict(label=f"{v:.1f}",method="skip",
+                    args=[round(float(v),1)])
+               for v in values])
+fig.update_layout(sliders=[slider("a",-0.08),
+    slider("b",-0.23)], margin=dict(b=140),
+    scene=dict(uirevision="tangent",
+        xaxis_title="x", yaxis_title="y",
+        zaxis_title="z", zaxis=dict(range=[-15,12])))
+script = """
+const gd = document.getElementById('{plot_id}');
+let a=0, b=0;
+gd.on('plotly_sliderchange', e => {
+    const v=Number(e.step.args[0]);
+    if(e.slider.currentvalue.prefix.startsWith('a'))
+        a=v;
+    else b=v;
+    const z=gd.data[0].x.map((row,i)=>Array.from(row,
+        (x,j)=>2*a*x+4*b*gd.data[0].y[i][j]
+            -a*a-2*b*b));
+    Plotly.restyle(gd,{z:[z]},[1]);
+    Plotly.restyle(gd,{x:[[a]],y:[[b]],
+        z:[[a*a+2*b*b]]},[2]);
+    Plotly.relayout(gd,{'title.text':
+        'Gradient = ('+(2*a).toFixed(2)+', '+
+        (4*b).toFixed(2)+')'});
+});
+"""
+fig.write_html("am2_15_tangent_plane.html",
+    include_plotlyjs=True, post_script=script)
+\end{lstlisting}
+
+
 W następnym rozdziale wykorzystamy regułę łańcuchową
 i lemat o przyroście do ogólnych nierówności o wartości
 średniej. Wzór całkowy dla krzywych o wartościach
