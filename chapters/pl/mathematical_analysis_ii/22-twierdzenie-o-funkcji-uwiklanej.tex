@@ -354,6 +354,54 @@ Jeżeli $x_1^0=0$, to $|x_2^0|=1$ i analogicznie
 wyznaczamy $x_2$ jako funkcję $(x_1,y)$.
 \end{przyklad}
 
+\paragraph{Wizualizacja interaktywna.}
+Na sferze jednostkowej przesuwamy punkt
+$p_\alpha=(\sin\alpha,0,\cos\alpha)$ wraz z jego
+płaszczyzną styczną i normalną. Dla
+$F(x,y,z)=x^2+y^2+z^2-1$ mamy
+$\partial_zF(p_\alpha)=2\cos\alpha$.
+Na równiku płaszczyzna styczna jest pionowa,
+a rzut sfery na płaszczyznę $xy$ nie jest lokalnie
+różnowartościowy. Poza równikiem istnieje lokalny
+wykres funkcji $z=g(x,y)$.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+t,p = np.meshgrid(np.linspace(0,2*np.pi,121),
+                  np.linspace(0,np.pi,61))
+U,V = np.meshgrid(np.linspace(-.35,.35,9),
+                  np.linspace(-.35,.35,9))
+def geometry(angle):
+    a = np.deg2rad(angle)
+    x,z = np.sin(a),np.cos(a)
+    return x,z,x+z*U,V,z-x*U
+x,z,X,Y,Z = geometry(30)
+fig = go.Figure(go.Surface(x=np.sin(p)*np.cos(t),
+    y=np.sin(p)*np.sin(t),z=np.cos(p),opacity=.35,
+    showscale=False))
+fig.add_surface(x=X,y=Y,z=Z,opacity=.65,
+    colorscale=[[0,"gold"],[1,"gold"]],showscale=False)
+fig.add_scatter3d(x=[x],y=[0],z=[z],mode="markers")
+fig.add_cone(x=[x],y=[0],z=[z],u=[x],v=[0],w=[z],
+    anchor="tail",sizemode="absolute",sizeref=.35,
+    showscale=False)
+steps = []
+for angle in range(0,181,5):
+    x,z,X,Y,Z = geometry(angle)
+    steps.append(dict(label=str(angle),method="update",
+        args=[dict(x=[X,[x],[x]],y=[Y,[0],[0]],
+                   z=[Z,[z],[z]],u=[None,None,[x]],
+                   v=[None,None,[0]],w=[None,None,[z]]),
+              dict(title=f"dF/dz = {2*z:.3f}"),[1,2,3]]))
+fig.update_layout(scene=dict(aspectmode="cube",
+    xaxis=dict(range=[-1.5,1.5]),
+    yaxis=dict(range=[-1.5,1.5]),
+    zaxis=dict(range=[-1.5,1.5])),
+    sliders=[dict(active=6,steps=steps)])
+fig.write_html("am2_22_local_implicit.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
 \paragraph{Rysunek 3D: dwutorus i przekroje poziome.}
 Niech $q(x,y)=x^4-x^2+y^2$ oraz
 \[
