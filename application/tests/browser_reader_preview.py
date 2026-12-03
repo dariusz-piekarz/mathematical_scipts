@@ -1015,6 +1015,31 @@ with sync_playwright() as pw:
         assert plot.evaluate("(el,p)=>el.data[5].text.map(Number).every((v,i)=>v===p[i])",[u,v])
     host.locator('button').click()
 
+    # AT 09: periods and winding numbers on the torus.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/09-formy-rozniczkowe-orientacja-i-kohomologia-de-rhama.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AT-09')", source)
+    host = box.locator('[data-plot-id="at_09_periods.html"]')
+    assert host.count()==1
+    host.locator('button').click()
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    controls = frame.locator('input[type=range]')
+    assert controls.count()==4
+    for values in ((1,1,2,1),(-2,.5,-3,2),(1,-1,2,2),(0,0,1,-1),(2,2,0,0)):
+        for i,value in enumerate(values):
+            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+        page.wait_for_timeout(700)
+        assert plot.evaluate("""(el,p)=>{
+            const [a,b,m,n]=p,f=el.data[3];
+            if(!el.layout.title.text.endsWith((2*Math.PI*(a*m+b*n)).toFixed(2)))return false;
+            return f.x.every((x,i)=>{
+                const t=2*Math.PI*i/(f.x.length-1),r=2+.7*Math.cos(n*t);
+                return Math.max(Math.abs(x-r*Math.cos(m*t)),Math.abs(f.y[i]-r*Math.sin(m*t)),Math.abs(f.z[i]-.7*Math.sin(n*t)))<1e-10;
+            });
+        }""",list(values)),values
+    host.locator('button').click()
+
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
