@@ -131,11 +131,33 @@
       return result;
     },
     "am2_37_surface_projection.html":()=>{
-      const x=lin(0,1,25),p=surface(x,x,grid(x,x,()=>0),{colorscale:"Blues",opacity:.65});
-      const result=base([p],"Pole powierzchni",{scene:{...scene(),uirevision:"projection",zaxis:{...axis("z"),range:[0,4]}}});
-      result.controls=[{label:"Nachylenie a",min:0,max:3,step:.25,value:1}];
-      result.compute=([a])=>({data:[p,surface(x,x,grid(x,x,u=>1+a*u),{colorscale:"Oranges"})],title:"Pole = "+Math.hypot(1,a).toFixed(4)});
-      return result;
+      const t=lin(0,1,41);
+      const compute=([a,n])=>{
+        const f=(x,y)=>a*(x*x+y*y),J=(x,y)=>Math.hypot(1,2*a*x,2*a*y);
+        const x=[],y=[],z=[],I=[],K=[],L=[],colors=[],gx=[],gy=[],gz=[];
+        let sum=0,exact=0;
+        for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+          const u=(i+.5)/n,v=(j+.5)/n,h=J(u,v),k=x.length;
+          sum+=h/n**2;
+          for(const [p,q] of [[i/n,j/n],[(i+1)/n,j/n],[(i+1)/n,(j+1)/n],[i/n,(j+1)/n]]){
+            x.push(p);y.push(q);z.push(f(u,v)+2*a*(u*(p-u)+v*(q-v)));
+          }
+          I.push(k,k);K.push(k+1,k+2);L.push(k+2,k+3);
+          colors.push(...Array(2).fill(i===0&&j===0?"#d97706":(i+j)%2?"#2563eb":"#0891b2"));
+        }
+        for(let i=0;i<=n;i++){gx.push(i/n,i/n,null,0,1,null);gy.push(0,1,null,i/n,i/n,null);gz.push(0,0,null,0,0,null);}
+        // Composite midpoint reference, independently of the displayed partition.
+        const N=256;
+        for(let i=0;i<N;i++)for(let j=0;j<N;j++)exact+=J((i+.5)/N,(j+.5)/N)/N**2;
+        const data=[surface(t,t,grid(t,t,f),{opacity:.24,colorscale:"Greys",name:"Paraboloida",showlegend:true}),
+          {...line(gx,gy,gz,"Podział rzutu","#64748b"),showlegend:true},
+          {type:"mesh3d",x,y,z,i:I,j:K,k:L,facecolor:colors,flatshading:true,opacity:.88,name:"Fragmenty styczne",showlegend:true},
+          {...line([0,1/n,1/n,0,0],[0,0,1/n,1/n,0],[0,0,0,0,0],"Wyróżniony rzut","#d97706"),showlegend:true,line:{color:"#d97706",width:6}}];
+        return {data,title:"Sₙ = "+sum.toFixed(5)+" | pole ≈ "+exact.toFixed(5)+" | błąd ≈ "+Math.abs(exact-sum).toFixed(5)};
+      };
+      const initial=compute([1,4]),result=base(initial.data,initial.title,{scene:{...scene(),aspectmode:"data",uirevision:"projection",zaxis:{...axis("z"),range:[-.3,4.1]}}});
+      result.controls=[{label:"Zakrzywienie a",min:0,max:2,step:.1,value:1},{label:"Podział n",min:2,max:20,step:1,value:4}];
+      result.compute=compute;return result;
     },
     "am2_13_frechet.html":()=>{
       const x=lin(-1,1,161),data=[surface(x,x,grid(x,x,(u,v)=>u===0&&v===0?null:Math.abs(u**3*v)/((u**4+v*v)*Math.hypot(u,v))),{connectgaps:false,colorscale:"Viridis"})];
