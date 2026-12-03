@@ -716,44 +716,46 @@ za pomocą całkowania radialnego.
 \end{przyklad}
 
 \paragraph{Wizualizacja interaktywna.}
-Na nieruchomej kuli jednostkowej rozważamy
-$F_s(p)=p-(s,0,0)$. Przesunięcie środka pola
-nie zmienia dywergencji ani całkowitego strumienia:
+Na nieruchomej kuli jednostkowej rozważamy pole
+$F(p)=p$. Z twierdzenia Gaussa otrzymujemy
 \[
  \int_{B(0,1)}3\,\mathrm d\lambda_3
- =\int_{S_1^2}(1-sx)\,\mathrm d\mathcal H^2=4\pi.
+ =\int_{S_1^2}1\,\mathrm d\mathcal H^2=4\pi.
 \]
-Lokalny strumień może jednak zmieniać znak.
-Strzałki pola przesuwamy wraz z ich punktami zaczepienia,
-bez zmiany długości i kierunku. Nie są one przywiązane
-do brzegu kuli.
+Dla jednostkowych kierunków $u$ przesuwamy strzałki
+o stałej długości od środka wzdłuż promieni:
+ich punkty zaczepienia to $su$, a kierunki to $u$.
+Parametr $s$ zmienia jedynie położenie symboli graficznych,
+nie wartości pola $F$ ani promień kuli.
 \begin{lstlisting}[language=Python]
 import numpy as np
 import plotly.graph_objects as go
 t,p = np.meshgrid(np.linspace(0,np.pi,41),
                   np.linspace(0,2*np.pi,81))
 X,Y,Z = np.sin(t)*np.cos(p),np.sin(t)*np.sin(p),np.cos(t)
-inside = np.array([(i/3,j/3,k/3)
-    for i in range(-2,3) for j in range(-2,3)
-    for k in range(-2,3) if i*i+j*j+k*k<=5])
+
 a,b = np.meshgrid(np.arange(1,6)*np.pi/6,
                   np.arange(8)*np.pi/4)
 boundary = np.column_stack([(np.sin(a)*np.cos(b)).ravel(),
     (np.sin(a)*np.sin(b)).ravel(),np.cos(a).ravel()])
 def cone(P,name):
     x,y,z = P.T
-    return go.Cone(x=x,y=y,z=z,u=x,v=y,w=z,
+    return go.Cone(x=0*x,y=0*y,z=0*z,u=x,v=y,w=z,
         anchor="tail",sizemode="absolute",sizeref=.25,
         showscale=False,name=name)
 fig = go.Figure([go.Surface(x=X,y=Y,z=Z,opacity=.27,
-    showscale=False),cone(np.vstack([inside,boundary]),"Pole")])
+    showscale=False),cone(boundary,"Wektory promieniowe")])
 steps = []
-for s in np.linspace(-1.5,1.5,31):
-    steps.append(dict(label=f"{s:.1f}",method="restyle",
-        args=[dict(x=[np.vstack([inside,boundary])[:,0]+s]),[1]]))
+for s in np.linspace(0,1.4,29):
+    steps.append(dict(label=f"{s:.2f}",method="restyle",
+        args=[dict(x=[s*boundary[:,0]],y=[s*boundary[:,1]],
+                   z=[s*boundary[:,2]]),[1]]))
 fig.update_layout(title="Obie calki = 12.56637",
-    scene=dict(aspectmode="cube"),
-    sliders=[dict(active=15,steps=steps)])
+    scene=dict(aspectmode="cube",
+        xaxis=dict(range=[-1.8,1.8]),
+        yaxis=dict(range=[-1.8,1.8]),
+        zaxis=dict(range=[-1.8,1.8])),
+    sliders=[dict(active=0,steps=steps)])
 fig.write_html("am2_40_gauss.html", include_plotlyjs=True)
 \end{lstlisting}
 
