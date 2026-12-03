@@ -448,6 +448,43 @@ w obie strony.}
 \label{fig:nakrycie-okragu}
 \end{figure}
 
+\paragraph{Interaktywne podnoszenie drogi.}
+Dla nakrycia $p(t)=e^{2\pi it}$ droga
+$\gamma(t)=p(t)$ ma podniesienie $\widetilde\gamma(t)=t$
+rozpoczynające się w zerze. Po każdym pełnym obiegu
+okręgu podniesienie przesuwa się o jednostkę.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+a = np.linspace(0,2*np.pi,181)
+fig = go.Figure()
+fig.add_scatter(x=np.cos(a),y=1.5+np.sin(a),
+    mode="lines",name="S1")
+fig.add_scatter(x=[-2,2],y=[-1,-1],
+    mode="lines",name="R")
+fig.add_scatter(x=list(range(-2,3)),y=[-1]*5,
+    mode="markers",name="Fiber over 1")
+fig.add_scatter(x=[0],y=[-1],
+    mode="markers",name="Lift")
+fig.add_scatter(x=[1],y=[1.5],
+    mode="markers",name="Image")
+fig.add_scatter(x=[0,1],y=[-1,1.5],
+    mode="lines",line=dict(dash="dot"),
+    showlegend=False)
+steps = []
+for t in np.linspace(-2,2,401):
+    x,y = np.cos(2*np.pi*t),1.5+np.sin(2*np.pi*t)
+    steps.append(dict(label=f"{t:.2f}",method="restyle",
+        args=[dict(x=[[t],[x],[t,x]],
+                   y=[[-1],[y],[-1,y]]),[3,4,5]]))
+fig.update_layout(xaxis=dict(range=[-2.3,2.3]),
+    yaxis=dict(range=[-1.5,2.8],scaleanchor="x"),
+    sliders=[dict(active=200,steps=steps)])
+fig.write_html("at_04_covering.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
 W poniższych dowodach użyjemy \emph{liczby Lebesgue'a}:
 dla otwartego pokrycia zwartej przestrzeni metrycznej istnieje
 $\delta>0$ takie, że każdy niepusty zbiór o średnicy mniejszej
