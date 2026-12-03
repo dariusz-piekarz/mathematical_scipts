@@ -29,5 +29,18 @@ globalThis.atlasALGFigures={
     };
     const initial=compute([45,30]),axis={range:[-1.3,1.3]};
     return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},scene:{aspectmode:"cube",xaxis:{...axis,title:"x"},yaxis:{...axis,title:"y"},zaxis:{...axis,title:"z"},uirevision:"gram-schmidt"},margin:{l:0,r:0,b:0,t:55}},controls:[{label:"Azymut (°)",min:0,max:360,step:5,value:45},{label:"Elewacja (°)",min:-90,max:90,step:5,value:30}],compute};
+  },
+  "alg_14_eigenvectors.html":()=>{
+    const compute=([t,angle])=>{
+      const a=angle*Math.PI/180,h=.5*Math.atan2(2*t,1),c=Math.cos(h),d=Math.sin(h);
+      const l1=1.5+Math.hypot(.5,t),l2=1.5-Math.hypot(.5,t);
+      const x=Math.cos(a),y=Math.sin(a),u=2*x+t*y,w=t*x+y;
+      const line=(x,y,name,color)=>({type:"scatter",mode:"lines",x:[-4*x,4*x],y:[-4*y,4*y],line:{color,dash:"dash",width:2},name});
+      const arrow=(x,y,name,color)=>({type:"scatter",mode:"lines+markers",x:[0,x],y:[0,y],line:{color,width:4},marker:{size:[0,12],symbol:["circle","arrow"],angleref:"previous",color},name});
+      const circle=Array.from({length:121},(_,i)=>i*Math.PI/60);
+      return {data:[{type:"scatter",mode:"lines",x:circle.map(Math.cos),y:circle.map(Math.sin),line:{color:"#94a3b8"},name:"Okrąg jednostkowy"},line(c,d,"Kierunek własny 1","#059669"),line(-d,c,"Kierunek własny 2","#9333ea"),arrow(x,y,"v","#2563eb"),arrow(u,w,"Av","#d97706")],title:"λ₁ = "+l1.toFixed(3)+" | λ₂ = "+l2.toFixed(3)+" | det(v, Av) = "+(x*w-y*u).toFixed(3)};
+    };
+    const initial=compute([1,35]);
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},xaxis:{range:[-4,4],title:"x"},yaxis:{range:[-4,4],title:"y",scaleanchor:"x"},margin:{l:45,r:20,b:55,t:55},legend:{orientation:"h",y:-.15},uirevision:"eigenvectors"},controls:[{label:"Parametr t",min:-2,max:2,step:.1,value:1},{label:"Kąt wektora (°)",min:0,max:360,step:1,value:35}],compute};
   }
 };
