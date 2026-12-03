@@ -871,12 +871,14 @@ otrzymujemy
 \end{przyklad}
 
 \paragraph{Wizualizacja interaktywna.}
-Zmieniając półosie elipsy, obserwujemy zmianę
-pola obszaru i całki po dodatnio zorientowanym brzegu.
-Pole $F=(-y/2,x/2)$ pozostaje niezmienione,
-a jego skalarna rotacja jest stale równa jeden.
-Strzałki na brzegu wskazują kierunek obiegu,
-nie wartości pola.
+Elipsa o półosiach $a=3/2$, $b=1$ pozostaje
+nieruchoma. Obracamy wartości pola
+$F_\alpha=R_\alpha(-y/2,x/2)$, gdzie $R_\alpha$
+jest obrotem płaszczyzny o kąt $\alpha$.
+Skalarna rotacja wynosi $\cos\alpha$, więc
+obie całki w twierdzeniu Greena są równe
+$\tfrac32\pi\cos\alpha$.
+Strzałki orientacji brzegu pozostają nieruchome.
 \begin{lstlisting}[language=Python]
 import numpy as np
 import plotly.graph_objects as go
@@ -893,8 +895,10 @@ def arrows(points,color,name):
                   d,d-.06*np.sin(h+.5),None])
     return go.Scatter(x=x,y=y,mode="lines",
                       line=dict(color=color),name=name)
-def traces(a,b):
-    field = [(x,y,-.15*y,.15*x)
+def traces(angle):
+    a,b = 1.5,1
+    c,s = np.cos(angle),np.sin(angle)
+    field = [(x,y,.15*(-c*y-s*x),.15*(-s*y+c*x))
         for x in np.arange(-4,5)*.4
         for y in np.arange(-4,5)*.4
         if (x/a)**2+(y/b)**2<1 and (x or y)]
@@ -908,19 +912,18 @@ def traces(a,b):
                 mode="lines",fill="toself",name="D"),
             arrows(field,"royalblue","F"),
             arrows(boundary,"orange","Orientacja")]
-fig = go.Figure(traces(1.5,1))
+fig = go.Figure(traces(0))
 steps = []
-for a in np.linspace(.5,2,16):
-    for b in np.linspace(.5,2,16):
-        d = traces(a,b)
-        steps.append(dict(label=f"{a:.1f}, {b:.1f}",
-            method="update",
-            args=[dict(x=[v.x for v in d],y=[v.y for v in d]),
-                  dict(title=f"Obie calki = {np.pi*a*b:.5f}")]))
+for angle in range(0,361,5):
+    h = np.deg2rad(angle)
+    d = traces(h)
+    steps.append(dict(label=str(angle),method="update",
+        args=[dict(x=[v.x for v in d],y=[v.y for v in d]),
+              dict(title=f"Obie calki = {1.5*np.pi*np.cos(h):.5f}")]))
 fig.update_layout(title="Obie calki = 4.71239",
     xaxis=dict(range=[-2.4,2.4]),
     yaxis=dict(range=[-2.4,2.4],scaleanchor="x"),
-    sliders=[dict(active=165,steps=steps)])
+    sliders=[dict(active=0,steps=steps)])
 fig.write_html("am2_40_green.html", include_plotlyjs=True)
 \end{lstlisting}
 
