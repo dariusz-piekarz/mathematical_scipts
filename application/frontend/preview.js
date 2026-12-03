@@ -189,7 +189,15 @@ function buildProsePreview(container, source, moduleId) {
               code.replaceChildren();colorPythonListing(code,source);
             }
           }
-          parent().append(code);continue;
+          const details=document.createElement('details');
+          details.className='preview-code-details';
+          const summary=document.createElement('summary');
+          summary.textContent='Pokaż kod';
+          details.addEventListener('toggle',()=>{
+            summary.textContent=details.open?'Zwiń kod':'Pokaż kod';
+          });
+          details.append(summary,code);
+          parent().append(details);continue;
         }
         const block=document.createElement('div');block.className='preview-block';
         const semantic=environments.get(env.replace(/\*$/,''));
