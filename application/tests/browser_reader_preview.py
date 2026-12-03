@@ -733,6 +733,17 @@ with sync_playwright() as pw:
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
     assert box.locator('.atlas-plot-host').count()==3
+    listings=box.locator('details.preview-code-details')
+    assert listings.count()>=3
+    assert listings.locator('pre:visible').count()==0
+    first= listings.nth(0)
+    second= listings.nth(1)
+    first.locator('summary').click()
+    assert first.locator('pre').is_visible()
+    assert not second.locator('pre').is_visible()
+    first.locator('summary').filter(has_text='Zwiń kod').click()
+    assert not first.locator('pre').is_visible()
+    assert box.locator('.atlas-plot-host').count()==3
     for identifier,cases in (
         ('stokes',[(0,),(45,),(180,),(315,)]),
         ('gauss',[(0,),(.5,),(1,),(1.4,)]),
