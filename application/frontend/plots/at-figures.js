@@ -238,6 +238,25 @@ globalThis.atlasATFigures={
     const initial=compute([3]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{range:[-8.5,8.5]},yaxis:{range:[-.5,8.5],scaleanchor:"x"},margin:{l:35,r:15,b:35,t:55}},controls:[{label:"Rozmiar fragmentu N",min:1,max:8,step:1,value:3}],compute};
   },
+  "at_30_tubular_neighborhood.html":()=>{
+    const a=Array.from({length:181},(_,i)=>2*Math.PI*i/180);
+    const circle=(r,name,color,dash)=>({type:"scatter",mode:"lines",x:a.map(t=>r*Math.cos(t)),y:a.map(t=>r*Math.sin(t)),name,line:{color,dash,width:2}});
+    const compute=([e,deg])=>{
+      const t=deg*Math.PI/180,c=Math.cos(t),s=Math.sin(t);
+      return {data:[circle(1+e,"Brzeg zewnętrzny","#94a3b8","dash"),circle(1-e,"Brzeg wewnętrzny","#94a3b8","dash"),circle(1,"S¹","#2563eb","solid"),{type:"scatter",mode:"lines+markers",x:[(1-e)*c,(1+e)*c],y:[(1-e)*s,(1+e)*s],name:"Odcinek normalny",line:{color:"#dc2626",width:4}},{type:"scatter",mode:"markers",x:[c],y:[s],name:"Punkt bazowy",marker:{size:9,color:"#2563eb"}}],title:"Otoczenie tubularne: ε = "+e.toFixed(2)};
+    };
+    const initial=compute([.3,45]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{range:[-2,2]},yaxis:{range:[-2,2],scaleanchor:"x"},margin:{t:60}},controls:[{label:"ε",min:.05,max:.95,step:.05,value:.3},{label:"Kąt",min:0,max:360,step:5,value:45}],compute};
+  },
+  "at_30_transversality.html":()=>{
+    const a=Array.from({length:181},(_,i)=>2*Math.PI*i/180);
+    const compute=([h])=>{
+      const xs=Math.abs(h)<1?[-Math.sqrt(1-h*h),Math.sqrt(1-h*h)]:Math.abs(h)===1?[0]:[];
+      return {data:[{type:"scatter",mode:"lines",x:a.map(t=>Math.cos(t)),y:a.map(t=>Math.sin(t)),name:"S¹",line:{color:"#2563eb"}},{type:"scatter",mode:"lines",x:[-1.6,1.6],y:[h,h],name:"y = h",line:{color:"#dc2626"}},{type:"scatter",mode:"markers",x:xs,y:xs.map(()=>h),name:"Punkty przecięcia",marker:{size:10,color:"#059669"}},...xs.map(x=>({type:"scatter",mode:"lines",x:[x-.3*h,x+.3*h],y:[h+.3*x,h-.3*x],name:"Styczna do okręgu",showlegend:false,line:{color:"#059669",dash:"dash"}}))],title:Math.abs(h)<1?"Dwa przecięcia transwersalne":Math.abs(h)===1?"Styczność — brak transwersalności":"Brak przecięcia (transwersalność pusta)"};
+    };
+    const initial=compute([.5]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{range:[-1.7,1.7]},yaxis:{range:[-1.7,1.7],scaleanchor:"x"},margin:{t:60}},controls:[{label:"Wysokość h",min:-1.5,max:1.5,step:.1,value:.5}],compute};
+  },
   "at_29_suspension.html":()=>{
     const us=Array.from({length:61},(_,i)=>Math.PI*i/60);
     const vs=Array.from({length:81},(_,i)=>2*Math.PI*i/80);
