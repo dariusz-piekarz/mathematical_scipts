@@ -273,6 +273,7 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'AM2-16':'am2_14_remainder.html',
   'AM2-17':'am2_15_mixed.html',
   'AM2-18':'am2_16_taylor.html',
+  'AT-17':'at_17_pontryagin_thom.html',
   'AT-13':'at_13_mobius.html',
   'AT-11':'at_11_intersection.html',
   'AT-09':'at_09_periods.html',
