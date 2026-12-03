@@ -130,6 +130,26 @@
       result.compute=([a,b])=>({data:[f,surface(x,x,grid(x,x,(u,v)=>2*a*u+4*b*v-a*a-2*b*b),{colorscale:"Oranges",opacity:.55}),{type:"scatter3d",mode:"markers",x:[a],y:[b],z:[a*a+2*b*b],marker:{color:"red",size:6}}],title:"Gradient = ("+(2*a).toFixed(2)+", "+(4*b).toFixed(2)+")"});
       return result;
     },
+    "am2_40_green.html":()=>{
+      const t=lin(0,2*Math.PI,161);
+      const compute=([a,b])=>{
+        const data=[{type:"scatter",mode:"lines",x:t.map(v=>a*Math.cos(v)),y:t.map(v=>b*Math.sin(v)),fill:"toself",fillcolor:"rgba(8,145,178,.18)",line:{color:"#0891b2",width:3},name:"Obszar D"}];
+        const arrows=(pts,color,name)=>{
+          const x=[],y=[];
+          for(const [u,v,p,q] of pts){const h=Math.atan2(q,p),c=u+p,d=v+q;
+            x.push(u,c,null,c-.06*Math.cos(h-.5),c,c-.06*Math.cos(h+.5),null);
+            y.push(v,d,null,d-.06*Math.sin(h-.5),d,d-.06*Math.sin(h+.5),null);}
+          return {type:"scatter",mode:"lines",x,y,line:{color,width:2},name};
+        };
+        const field=[],boundary=[];
+        for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){const x=i*.4,y=j*.4;if((x/a)**2+(y/b)**2<1&&(i||j))field.push([x,y,-.15*y,.15*x]);}
+        for(let k=0;k<12;k++){const v=k*Math.PI/6,x=a*Math.cos(v),y=b*Math.sin(v),u=-a*Math.sin(v),w=b*Math.cos(v),d=Math.hypot(u,w);boundary.push([x,y,.23*u/d,.23*w/d]);}
+        data.push(arrows(field,"#2563eb","Pole F"),arrows(boundary,"#d97706","Orientacja brzegu"));
+        return {data,title:"rot F = 1 | pole D = całka po brzegu = "+(Math.PI*a*b).toFixed(5)};
+      };
+      const initial=compute([1.5,1]),result=base(initial.data,initial.title,{xaxis:{range:[-2.4,2.4]},yaxis:{range:[-2.4,2.4],scaleanchor:"x",scaleratio:1},showlegend:true});
+      result.controls=[{label:"Półoś a",min:.5,max:2,step:.1,value:1.5},{label:"Półoś b",min:.5,max:2,step:.1,value:1}];result.compute=compute;return result;
+    },
     "am2_40_gauss.html":()=>{
       const t=lin(0,Math.PI,41),p=lin(0,2*Math.PI,81);
       const compute=([R])=>{
