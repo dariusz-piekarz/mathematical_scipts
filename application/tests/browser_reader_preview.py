@@ -803,6 +803,38 @@ with sync_playwright() as pw:
         assert error<1e-10,(t,angle,error)
     host.locator('button').click()
 
+    # ALG 15: staged SVD and QR, including rank-one cases.
+    source = (ROOT.parent / 'chapters/pl/linear_algebra/15-rozklady-macierzy.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'ALG-15')", source)
+    for identifier,cases in (
+        ('svd',[(35,25,1,0),(35,25,1,1),(35,25,0,2),(35,25,2,3),(-45,60,.5,3)]),
+        ('qr',[(30,1,1),(0,-2,0),(90,0,2),(-45,-1,.5)]),
+    ):
+        host = box.locator(f'[data-plot-id="alg_15_{identifier}.html"]')
+        assert host.count()==1
+        host.locator('button').click()
+        frame = host.frame_locator('iframe')
+        plot = frame.locator('#plot[data-ready=true]')
+        plot.wait_for(timeout=60000)
+        controls = frame.locator('input[type=range]')
+        assert controls.count()==len(cases[0])
+        for values in cases:
+            for k,value in enumerate(values):
+                controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+            page.wait_for_timeout(500)
+            error=plot.evaluate("""(el,p)=>{
+                const [id,...v]=p,d=el.data,end=t=>[t.x[1],t.y[1]],norm=Math.hypot;
+                if(id==='svd'){
+                    const [a,b,s,k]=v,rot=(x,y,t)=>[x*Math.cos(t)-y*Math.sin(t),x*Math.sin(t)+y*Math.cos(t)];
+                    const transform=(x,y)=>{if(k>=1)[x,y]=rot(x,y,-b*Math.PI/180);if(k>=2){x*=2;y*=s;}if(k>=3)[x,y]=rot(x,y,a*Math.PI/180);return [x,y];};
+                    return Math.max(...d[0].x.map((x,i)=>{const w=transform(x,d[0].y[i]);return norm(w[0]-d[1].x[i],w[1]-d[1].y[i]);}),Math.abs(norm(...end(d[2]))-(k>=2?2:1)),Math.abs(norm(...end(d[3]))-(k>=2?s:1)));
+                }
+                const [a,b,c]=v,q=end(d[2]),w=end(d[3]),x=end(d[0]),y=end(d[1]),angle=a*Math.PI/180;
+                return Math.max(norm(q[0]-Math.cos(angle),q[1]-Math.sin(angle)),Math.abs(q[0]*w[0]+q[1]*w[1]),Math.abs(norm(...q)-1),Math.abs(norm(...w)-1),norm(x[0]-1.5*q[0],x[1]-1.5*q[1]),norm(y[0]-b*q[0]-c*w[0],y[1]-b*q[1]-c*w[1]),Number(d[5].visible!==(c>0)));
+            }""",[identifier,*values])
+            assert error<1e-10,(identifier,values,error)
+        host.locator('button').click()
+
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
