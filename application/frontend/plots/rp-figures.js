@@ -31,5 +31,17 @@ globalThis.atlasRPFigures={
     };
     const initial=compute([.5,500]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Liczba prób"},yaxis:{title:"Średnia",range:[0,1]},margin:{l:55,r:20,t:55,b:55}},controls:[{label:"Prawdopodobieństwo sukcesu",min:.1,max:.9,step:.05,value:.5},{label:"Liczba prób",min:50,max:2000,step:50,value:500}],compute};
+  },
+  "rp1_09_clt.html":()=>{
+    const compute=([family,n])=>{
+      let seed=123456789;
+      const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const z=[];
+      for(let j=0;j<4000;j++){let sum=0;for(let i=0;i<n;i++){const u=uniform();sum+=family===0?Math.sqrt(12)*(u-.5):-Math.log(u)-1;}z.push(sum/Math.sqrt(n));}
+      const x=Array.from({length:241},(_,i)=>-5+10*i/240);
+      return {data:[{type:"histogram",x:z,histnorm:"probability density",xbins:{start:-5,end:5,size:.25},name:"Symulacja",opacity:.65},{type:"scatter",mode:"lines",x,y:x.map(t=>Math.exp(-t*t/2)/Math.sqrt(2*Math.PI)),name:"N(0,1)",line:{color:"#dc2626",width:3}}],title:"Standaryzowana suma — n = "+n};
+    };
+    const initial=compute([1,10]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Standaryzowana suma",range:[-5,5]},yaxis:{title:"Gęstość"},margin:{l:55,r:20,t:55,b:55}},controls:[{label:"Rozkład składników",min:0,max:1,step:1,value:1,format:v=>v===0?"jednostajny":"wykładniczy"},{label:"Liczba składników",min:1,max:100,step:1,value:10}],compute};
   }
 };
