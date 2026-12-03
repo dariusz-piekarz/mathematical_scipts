@@ -135,19 +135,24 @@
       return result;
     },
     "am2_22_constrained.html":()=>{
-      const x=lin(-1.2,2.2,81),y=lin(-1.2,1.2,61),t=lin(0,2*Math.PI,121),r=lin(0,1,41);
-      const U=r.map(v=>t.map(a=>v*Math.cos(a))),V=r.map(v=>t.map(a=>v*Math.sin(a)));
+      const x=lin(-2.5,2.5,81),t=lin(0,2*Math.PI,121),rho=lin(0,1,41);
       const f=(u,v)=>(u-2)**2+v*v;
-      const data=[surface(x,y,grid(x,y,f),{scene:"scene",colorscale:"Viridis",cmin:0,cmax:12,name:"pełny wykres"}),
-        surface(U,V,U.map((row,i)=>row.map((u,j)=>f(u,V[i][j]))),{scene:"scene2",colorscale:"Viridis",cmin:0,cmax:12,name:"część dopuszczalna"})];
-      const a=lin(0,2*Math.PI,241);
-      for(const sc of ["scene","scene2"]){
-        data.push({...line(a.map(Math.cos),a.map(Math.sin),a.map(v=>5-4*Math.cos(v)),"brzeg koła","#222222"),scene:sc,showlegend:false});
-        data.push({type:"scatter3d",mode:"markers",x:[1],y:[0],z:[1],scene:sc,name:"minimum związane",marker:{color:"red",size:5},showlegend:false});
-      }
-      data.push({type:"scatter3d",mode:"markers",x:[2],y:[0],z:[0],scene:"scene",name:"minimum swobodne",marker:{color:"blue",size:5},showlegend:false});
-      const panel=(domain)=>({...scene("x","y","f"),domain:{x:domain,y:[0,1]},aspectmode:"manual",aspectratio:{x:1.4,y:1,z:1.2},xaxis:{...axis("x"),range:[-1.2,2.2]},yaxis:{...axis("y"),range:[-1.2,1.2]},zaxis:{...axis("f"),range:[0,12]}});
-      return base(data,"Minimum na kole jednostkowym",{scene:panel([0,.48]),scene2:panel([.52,1]),annotations:[{text:"Pełny wykres",xref:"paper",yref:"paper",x:.24,y:1,showarrow:false},{text:"Część dopuszczalna",xref:"paper",yref:"paper",x:.76,y:1,showarrow:false}]});
+      const full=surface(x,x,grid(x,x,f),{scene:"scene",colorscale:"Viridis",cmin:0,cmax:27,name:"pełny wykres"});
+      const panel=(domain)=>({...scene("x","y","f"),domain:{x:domain,y:[0,1]},aspectmode:"data",uirevision:"constrained",xaxis:{...axis("x"),range:[-2.5,2.5]},yaxis:{...axis("y"),range:[-2.5,2.5]},zaxis:{...axis("f"),range:[0,27]}});
+      const result=base([full],"Minimum na kole",{scene:panel([0,.48]),scene2:panel([.52,1]),annotations:[{text:"Pełny wykres",xref:"paper",yref:"paper",x:.24,y:1,showarrow:false},{text:"Część dopuszczalna",xref:"paper",yref:"paper",x:.76,y:1,showarrow:false}]});
+      result.controls=[{label:"Promień koła R",min:.25,max:2.5,step:.05,value:1}];
+      result.compute=([R])=>{
+        const U=rho.map(v=>t.map(a=>R*v*Math.cos(a))),V=rho.map(v=>t.map(a=>R*v*Math.sin(a))),m=Math.min(R,2);
+        const data=[full,surface(U,V,U.map((row,i)=>row.map((u,j)=>f(u,V[i][j]))),{scene:"scene2",colorscale:"YlOrRd",cmin:0,cmax:27,name:"część dopuszczalna"})];
+        for(const sc of ["scene","scene2"]){
+          data.push({...line(t.map(a=>R*Math.cos(a)),t.map(a=>R*Math.sin(a)),t.map(a=>R*R+4-4*R*Math.cos(a)),"brzeg koła","#222222"),scene:sc,showlegend:false});
+          data.push({type:"scatter3d",mode:"markers",x:[m],y:[0],z:[f(m,0)],scene:sc,name:"minimum związane",marker:{color:"red",size:6},showlegend:false});
+          data.push({type:"scatter3d",mode:"markers",x:[-R],y:[0],z:[f(-R,0)],scene:sc,name:"maksimum związane",marker:{color:"#7b3294",size:6},showlegend:false});
+        }
+        data.push({type:"scatter3d",mode:"markers",x:[2],y:[0],z:[0],scene:"scene",name:"minimum swobodne",marker:{color:"blue",size:5},showlegend:false});
+        return {data,title:"R = "+R.toFixed(2)+" | min = "+f(m,0).toFixed(3)+" | max = "+f(-R,0).toFixed(3)};
+      };
+      return result;
     },
     "am2_23_gradient.html":()=>{
       const theta=lin(0,Math.PI,61),phi=lin(0,2*Math.PI,121);
