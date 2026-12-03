@@ -45,7 +45,8 @@ class LocalStoreTests(unittest.TestCase):
         r = store.verify_store(profile(b"weights") if raw is None else raw,
                                expected_manifest_sha256=kwargs.get("pin", self.pin),
                                root_fd=kwargs.get("fd", self.fd),
-                               outer_deadline=kwargs.get("deadline"))
+                               outer_deadline=kwargs.get("deadline"),
+                               models_path=kwargs.get("models_path"))
         for flag in ("model_verified", "runtime_verified", "license_verified",
                      "offline_verified", "limits_enforced", "available", "model_called",
                      "execution_allowed", "certificate", "external_transfer_allowed",
@@ -62,6 +63,56 @@ class LocalStoreTests(unittest.TestCase):
         self.assertEqual(r["verified_blob_count"], 3)
         self.assertEqual(r["verified_bytes"], 20)
         self.assertTrue(os.fstat(self.fd).st_ino)
+        self.assertFalse(r["store_launch_path_observed"])
+
+    def test_launch_path_binds_the_verified_root(self):
+        result = self.verify(models_path=str(self.root))
+        self.assertEqual(result["status"], "store_snapshot_verified")
+        self.assertTrue(result["store_launch_path_observed"])
+        self.assertEqual(result["manifest_sha256"], self.pin)
+        self.assertTrue(os.fstat(self.fd).st_ino)
+
+    def test_other_root_and_symlink_launch_paths_are_rejected(self):
+        other = self.root / "other"
+        other.mkdir()
+        self.assertEqual(self.verify(models_path=str(other))["error"], "store_launch_root_mismatch")
+        alias = self.root / "alias"
+        alias.symlink_to(self.root, target_is_directory=True)
+        for path in (alias, alias / "other"):
+            with self.subTest(path=path):
+                result = self.verify(models_path=str(path))
+                self.assertEqual(result["error"], "store_io_error")
+                self.assertFalse(result["store_launch_path_observed"])
+
+    def test_invalid_launch_paths_fail_before_opening_directories(self):
+        for path in (True, "", "/", "relative", "//tmp/models", "/tmp/../models",
+                     "/tmp/./models", "/tmp/models/", "/tmp/with\x00nul", "/" + "x" * 4096):
+            with self.subTest(path=path), patch.object(store, "_directory") as opened:
+                result = self.verify(models_path=path)
+                self.assertEqual(result["error"], "invalid_store_launch_path")
+                self.assertFalse(result["store_launch_path_observed"])
+                opened.assert_not_called()
+
+    def test_launch_path_replacement_during_hashing_is_rejected(self):
+        original = store.blobs.verify_manifest_blobs
+        old = self.root.with_name(self.root.name + "-old")
+        # Restore the original tree before TemporaryDirectory cleanup.
+        def restore():
+            if old.exists():
+                self.root.rmdir()
+                old.rename(self.root)
+        self.addCleanup(restore)
+
+        def replace(*args, **kwargs):
+            result = original(*args, **kwargs)
+            self.root.rename(old)
+            self.root.mkdir()
+            return result
+
+        with patch.object(store.blobs, "verify_manifest_blobs", side_effect=replace):
+            result = self.verify(models_path=str(self.root))
+        self.assertEqual(result["error"], "store_directory_changed")
+        self.assertFalse(result["store_launch_path_observed"])
 
     def test_pin_and_missing_blob(self):
         self.assertEqual(self.verify(pin="0" * 64)["error"], "manifest_invalid")

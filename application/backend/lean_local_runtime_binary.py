@@ -179,7 +179,9 @@ def exec_pinned_ollama(raw_profile: bytes | None, fd: int, *,
                        expected_runtime_sha256: str, executable: str,
                        models: str, private_home: str,
                        host_netns_fd: int, runtime_netns_fd: int,
-                       memory_group_path, outer_deadline: float | None = None) -> dict:
+                       memory_group_path, outer_deadline: float | None = None,
+                       model_root_fd: int | None = None,
+                       expected_manifest_sha256: str | None = None) -> dict:
     """Internal Linux exec primitive, never an API/GUI entry point.
 
     Call only in a dedicated, trusted single-threaded supervisor child,
@@ -187,6 +189,10 @@ def exec_pinned_ollama(raw_profile: bytes | None, fd: int, *,
     Caller must prevent hostile writers and verify libraries and store.
     On success execve replaces the child; failure returns blocked evidence.
     No inference authorization or offline attestation is granted here.
+    For a prepared model store supply both model_root_fd and its independent
+    manifest pin: the exact OLLAMA_MODELS path and its contents are sampled
+    under the same deadline before exec. Omitting both retains the version
+    smoke primitive; it supplies no model-store evidence or authorization.
     """
     from backend import lean_cgroup as cgroup
     from backend import lean_local_network_namespace as network
@@ -204,6 +210,10 @@ def exec_pinned_ollama(raw_profile: bytes | None, fd: int, *,
         return reject("descriptor_exec_unsupported")
     if type(fd) is not int or fd < 3:
         return reject("invalid_descriptor")
+    if (model_root_fd is None) != (expected_manifest_sha256 is None):
+        return reject("runtime_exec_store_binding_required")
+    if model_root_fd is not None and (type(model_root_fd) is not int or model_root_fd < 3):
+        return reject("invalid_root_descriptor")
     plan = checked["launch_plan"]
     request = plan["resource_request"]
     deadline = time.monotonic() + request["timeout_seconds"]
@@ -252,6 +262,18 @@ def exec_pinned_ollama(raw_profile: bytes | None, fd: int, *,
         # non-stdio descriptors marked close-on-exec (including fd).
         if os.getcwd() != private_home:
             return reject("runtime_exec_cwd_mismatch")
+        if model_root_fd is not None:
+            from backend import lean_local_store as store
+            verified_store = store.verify_store(
+                raw_profile, root_fd=model_root_fd, models_path=plan["env"]["OLLAMA_MODELS"],
+                expected_manifest_sha256=expected_manifest_sha256, outer_deadline=deadline)
+            if (verified_store["status"] != "store_snapshot_verified"
+                    or not verified_store.get("store_launch_path_observed")):
+                return reject(verified_store.get("error", "runtime_exec_store_unbound"))
+            if (artifact._snapshot(os.fstat(fd)) != artifact._snapshot(initial)
+                    or artifact._snapshot(os.stat(executable, follow_symlinks=False))
+                    != artifact._snapshot(initial)):
+                return reject("runtime_exec_file_changed")
         descriptor_error = _exec_descriptor_error()
         if descriptor_error:
             return reject(descriptor_error)

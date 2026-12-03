@@ -12,6 +12,7 @@ import stat
 import sys
 import time
 from contextlib import ExitStack
+from pathlib import PurePosixPath
 
 from backend import lean_local_artifact as artifact
 from backend import lean_local_blobs as blobs
@@ -52,17 +53,23 @@ def _regular(stack, parent, component):
 
 
 def verify_store(raw_profile: bytes | None, *, expected_manifest_sha256: str,
-                 root_fd: int, outer_deadline: float | None = None) -> dict:
+                 root_fd: int, outer_deadline: float | None = None,
+                 models_path: str | None = None) -> dict:
     """Verify a snapshot of legacy library/model:tag under caller-owned root.
 
     The caller must open and trust the local models root, control it and its
     descendants against concurrent hostile writers, and retain root_fd. We
     close only descriptors opened here. No Windows fallback. No guarantee
     that Ollama uses this store, or that paths remain unchanged after return.
+    Optional models_path binds the launch path to root_fd before and after
+    verification, opening every directory without following symlinks. The
+    trusted caller must prevent writers and mount/path changes until exec
+    and throughout runtime use; the snapshots do not establish immutability.
     """
     base = {"schema_version": 1, "verifier_version": VERSION,
             "status": "blocked", "profile_sha256": None, "manifest_sha256": None,
             "store_snapshot_verified": False, "manifest_validated": False,
+            "store_launch_path_observed": False,
             "blobs_integrity_verified": False, "artifact_integrity_verified": False,
             "verified_blob_count": 0, "verified_bytes": 0, "model_verified": False,
             "runtime_verified": False, "license_verified": False,
@@ -83,6 +90,13 @@ def verify_store(raw_profile: bytes | None, *, expected_manifest_sha256: str,
         return reject("store_platform_unsupported")
     if type(root_fd) is not int or root_fd < 0:
         return reject("invalid_root_descriptor")
+    if models_path is not None and (
+            type(models_path) is not str or not 1 <= len(models_path) <= 4096
+            or not models_path.startswith("/") or models_path.startswith("//")
+            or models_path == "/" or str(PurePosixPath(models_path)) != models_path
+            or ".." in PurePosixPath(models_path).parts
+            or any(ord(char) < 32 or ord(char) == 127 for char in models_path)):
+        return reject("invalid_store_launch_path")
     if type(expected_manifest_sha256) is not str or not manifest._SHA.fullmatch(expected_manifest_sha256):
         return reject("manifest_digest_required")
     profile = checked["profile"]
@@ -106,6 +120,18 @@ def verify_store(raw_profile: bytes | None, *, expected_manifest_sha256: str,
         with ExitStack() as stack:
             parent = root_fd
             directory_links = []
+            if models_path is not None:
+                path_fd = os.open("/", os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
+                stack.callback(os.close, path_fd)
+                for part in PurePosixPath(models_path).parts[1:]:
+                    if time.monotonic() >= deadline:
+                        return reject("store_timeout")
+                    child = _directory(stack, path_fd, part)
+                    directory_links.append((path_fd, part, child))
+                    path_fd = child
+                held, named = os.fstat(root_fd), os.fstat(path_fd)
+                if (held.st_dev, held.st_ino) != (named.st_dev, named.st_ino):
+                    return reject("store_launch_root_mismatch")
             for part in ("manifests", "registry.ollama.ai", "library", name):
                 if time.monotonic() >= deadline:
                     return reject("store_timeout")
@@ -182,6 +208,7 @@ def verify_store(raw_profile: bytes | None, *, expected_manifest_sha256: str,
         return {**base, "status": "store_snapshot_verified",
                 "manifest_sha256": verified["manifest_sha256"],
                 "store_snapshot_verified": True, "manifest_validated": True,
+                "store_launch_path_observed": models_path is not None,
                 "blobs_integrity_verified": True, "artifact_integrity_verified": True,
                 "verified_blob_count": verified["verified_blob_count"],
                 "verified_bytes": verified["verified_bytes"],

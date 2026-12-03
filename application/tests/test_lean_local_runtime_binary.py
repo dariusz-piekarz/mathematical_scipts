@@ -1,8 +1,11 @@
 """Synthetic runtime binary integrity cases; no model/runtime execution."""
 import hashlib
+from contextlib import ExitStack
 import os
+import stat
 import tempfile
 import sys
+from types import SimpleNamespace
 import unittest
 from unittest.mock import mock_open, patch
 
@@ -82,6 +85,87 @@ class ExecIdentityTests(unittest.TestCase):
         self.assertFalse(result["certificate"])
         namespace.assert_not_called()
         execute.assert_not_called()
+
+
+class ExecStoreBindingTests(unittest.TestCase):
+    def run_exec(self, *, store_result=None, changed_binary=False, **options):
+        from backend import lean_cgroup, lean_local_network_namespace, lean_local_store
+        info = SimpleNamespace(st_mode=stat.S_IFREG | 0o755, st_dev=1, st_ino=2,
+                               st_size=4, st_mtime_ns=1, st_ctime_ns=1)
+        store_result = store_result or {
+            "status": "store_snapshot_verified", "store_launch_path_observed": True}
+        with ExitStack() as stack:
+            def replace(obj, name, **kwargs):
+                return stack.enter_context(patch.object(obj, name, create=True, **kwargs))
+            replace(binary.sys, "platform", new="linux")
+            execute = replace(binary.os, "execve")
+            replace(binary.os, "supports_fd", new={execute})
+            for name in ("getuid", "geteuid", "getgid", "getegid"):
+                replace(binary.os, name, return_value=1000)
+            stack.enter_context(patch("builtins.open", mock_open(read_data=b"fixture")))
+            replace(binary, "_exec_identity_safe", return_value=True)
+            replace(lean_local_network_namespace, "observe_network_namespace",
+                    return_value={"status": "network_namespace_snapshot_observed"})
+            replace(lean_cgroup, "observe_process_memory_group",
+                    return_value={"status": "memory_group_snapshot_observed"})
+            replace(binary.os, "fstat", side_effect=lambda *a, **k: SimpleNamespace(**vars(info)))
+            replace(binary.os, "stat", side_effect=lambda *a, **k: SimpleNamespace(**vars(info)))
+            replace(binary.os, "pread", return_value=b"\x7fELF")
+            verifier = replace(binary, "verify_runtime_binary",
+                               return_value={"status": "runtime_binary_integrity_verified"})
+            replace(binary.os, "getcwd", return_value="/run/private")
+            replace(binary, "_exec_descriptor_error", return_value=None)
+            def check_store(*args, **kwargs):
+                if changed_binary:
+                    # Preserve inode and size: metadata mutation still must block.
+                    info.st_mtime_ns += 1
+                return store_result
+            checked_store = replace(lean_local_store, "verify_store", side_effect=check_store)
+            arguments = dict(model_root_fd=8, expected_manifest_sha256="1" * 64)
+            arguments.update(options)
+            result = binary.exec_pinned_ollama(
+                profile(b"weights"), 5, expected_runtime_sha256="0" * 64,
+                executable="/opt/atlas/ollama", models="/srv/models",
+                private_home="/run/private", host_netns_fd=3, runtime_netns_fd=4,
+                memory_group_path="/unused", **arguments)
+        self.assertFalse(result["execution_allowed"])
+        self.assertFalse(result["certificate"])
+        return result, execute, checked_store, verifier
+
+    def test_exact_environment_store_and_shared_deadline_precede_exec(self):
+        result, execute, checked, verifier = self.run_exec()
+        self.assertEqual(result["error"], "runtime_exec_unexpected_return")
+        execute.assert_called_once()
+        self.assertEqual(checked.call_args.kwargs["models_path"],
+                         execute.call_args.args[2]["OLLAMA_MODELS"])
+        self.assertEqual(checked.call_args.kwargs["root_fd"], 8)
+        self.assertEqual(checked.call_args.kwargs["expected_manifest_sha256"], "1" * 64)
+        self.assertEqual(checked.call_args.kwargs["outer_deadline"],
+                         verifier.call_args.kwargs["outer_deadline"])
+
+    def test_failed_or_unbound_store_never_reaches_exec(self):
+        for evidence in ({"status": "blocked", "error": "manifest_invalid"},
+                         {"status": "store_snapshot_verified"},
+                         {"status": "store_snapshot_verified", "store_launch_path_observed": False}):
+            with self.subTest(evidence=evidence):
+                result, execute, _, _ = self.run_exec(store_result=evidence)
+                self.assertEqual(result["status"], "blocked")
+                execute.assert_not_called()
+
+    def test_binary_changed_during_store_verification_blocks_exec(self):
+        result, execute, _, _ = self.run_exec(changed_binary=True)
+        self.assertEqual(result["error"], "runtime_exec_file_changed")
+        execute.assert_not_called()
+
+    def test_partial_or_invalid_store_binding_fails_before_verification(self):
+        for options in (dict(model_root_fd=None), dict(expected_manifest_sha256=None),
+                        dict(model_root_fd=True), dict(model_root_fd=2)):
+            with self.subTest(options=options):
+                result, execute, checked, verifier = self.run_exec(**options)
+                self.assertEqual(result["status"], "blocked")
+                execute.assert_not_called()
+                checked.assert_not_called()
+                verifier.assert_not_called()
 
 
 class RuntimeBinaryTests(unittest.TestCase):

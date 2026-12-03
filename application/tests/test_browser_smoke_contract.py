@@ -20,12 +20,15 @@ class BrowserSmokeContractTests(unittest.TestCase):
         expected = {}
         for chapter in (repository / 'chapters/pl/mathematical_analysis_ii').glob('*.tex'):
             identifiers = re.findall(
-                r'^\s*fig\.write_html\("([a-z0-9_]+\.html)",\s*include_plotlyjs=True\)\s*$',
+                r'^\s*fig\.write_html\("([a-z0-9_]+\.html)",\s*include_plotlyjs=True(?:,\s*post_script=script)?\s*\)\s*$',
                 chapter.read_text(encoding='utf-8'), re.M)
             if identifiers:
                 expected['AM2-' + chapter.name[:2]] = identifiers
         self.assertTrue(expected)
-        self.assertEqual(actual, expected)
+        # The registry is an allowlist; source order controls display order.
+        # Keep exact owners, filenames and multiplicities in this comparison.
+        self.assertEqual({key: sorted(value) for key, value in actual.items()},
+                         {key: sorted(value) for key, value in expected.items()})
 
     def test_module_count_is_dynamic(self):
         source = (ROOT / 'browser_e2e.py').read_text(encoding='utf-8')

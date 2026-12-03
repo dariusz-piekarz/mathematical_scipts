@@ -187,9 +187,19 @@ def build_exec_fixture(directory):
 int main(int argc, char **argv) {
     const char *host = getenv("OLLAMA_HOST");
     const char *cloud = getenv("OLLAMA_NO_CLOUD");
+    const char *models = getenv("OLLAMA_MODELS");
     if (argc != 2 || strcmp(argv[1], "serve") || !host ||
         strcmp(host, "127.0.0.1:11434") || !cloud || strcmp(cloud, "1") ||
-        getenv("HTTP_PROXY") || getenv("LD_PRELOAD")) return 21;
+        !models || getenv("HTTP_PROXY") || getenv("LD_PRELOAD")) return 21;
+    char path[8192], payload[8];
+    if (snprintf(path, sizeof(path), "%s/blobs/sha256-9a129038d9a00aed0cf6a7ea059ca50a813449061ab87848cf1a13eafdf33b2c", models)
+        >= sizeof(path)) return 24;
+    FILE *blob = fopen(path, "rb");
+    if (!blob) return 25;
+    size_t count = fread(payload, 1, sizeof(payload), blob);
+    int failed = ferror(blob);
+    fclose(blob);
+    if (failed || count != 7 || memcmp(payload, "weights", 7)) return 26;
     puts("ATLAS_EXEC_READY");
     fflush(stdout);
     return getchar() == EOF ? 0 : 22;
@@ -201,6 +211,15 @@ int main(int argc, char **argv) {
         pin = hashlib.file_digest(stream, "sha256").hexdigest()
     (directory / "home").mkdir(mode=0o700)
     (directory / "models").mkdir(mode=0o700)
+    # Synthetic bytes only: exercise the exact launch-store binding, not a model.
+    from tests.test_lean_local_manifest import fixture
+    models = directory / "models"
+    manifest_dir = models / "manifests/registry.ollama.ai/library/fixture"
+    manifest_dir.mkdir(parents=True)
+    (manifest_dir / "q4").write_bytes(json.dumps(fixture()).encode("utf-8"))
+    (models / "blobs").mkdir()
+    for data in (b"config", b"weights", b"license"):
+        (models / "blobs" / ("sha256-" + hashlib.sha256(data).hexdigest())).write_bytes(data)
     return pin
 
 
@@ -217,21 +236,32 @@ directory = Path(sys.argv[2])
 exe = directory / "fixture"
 with exe.open("rb") as f, open("/proc/" + sys.argv[4] + "/ns/net", "rb") as host, \
      open("/proc/self/ns/net", "rb") as target:
-    result = binary.exec_pinned_ollama(
-        fixture_profile(), f.fileno(), expected_runtime_sha256=sys.argv[3],
-        executable=str(exe), models=str(directory / "models"),
-        private_home=str(directory / "home"), host_netns_fd=host.fileno(),
-        runtime_netns_fd=target.fileno(), memory_group_path=Path(sys.argv[5]))
+    root = os.open(directory / "models", os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
+    try:
+        result = binary.exec_pinned_ollama(
+            fixture_profile(), f.fileno(), expected_runtime_sha256=sys.argv[3],
+            executable=str(exe), models=str(directory / "models"),
+            private_home=str(directory / "home"), host_netns_fd=host.fileno(),
+            runtime_netns_fd=target.fileno(), memory_group_path=Path(sys.argv[5]),
+            model_root_fd=root, expected_manifest_sha256=sys.argv[6])
+    finally:
+        os.close(root)
     print(result["error"], flush=True)
 sys.exit(23)
 """
     command = [sys.executable, "-I", "-c", child_code,
                str(Path(__file__).resolve().parents[1]), str(directory)]
-    args = [str(host_pid), str(memory_group)]
+    manifest_pin = hashlib.sha256(
+        (directory / "models/manifests/registry.ollama.ai/library/fixture/q4").read_bytes()).hexdigest()
+    args = [str(host_pid), str(memory_group), manifest_pin]
     bad = subprocess.run(command + ["0" * 64] + args, cwd=directory / "home",
                          input=b"", stdout=subprocess.PIPE, timeout=10)
     require(bad.returncode == 23 and bad.stdout.strip() == b"runtime_binary_digest_mismatch",
             "wrong ELF pin not rejected: " + repr(bad.stdout))
+    bad_store = subprocess.run(command + [pin] + args[:-1] + ["0" * 64],
+                               cwd=directory / "home", input=b"", stdout=subprocess.PIPE, timeout=10)
+    require(bad_store.returncode == 23 and bad_store.stdout.strip() == b"manifest_invalid",
+            "wrong store pin reached exec: " + repr(bad_store.stdout))
     with subprocess.Popen(command + [pin] + args, cwd=directory / "home",
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE) as child:
         try:
@@ -644,6 +674,7 @@ with subprocess.Popen(
             print("ATLAS_NATIVE_NETNS_CGROUP_HTTP_OBSERVED: same fixture process, network and memory snapshots; offline unverified")
             print("ATLAS_NATIVE_NETNS_CPU_HTTP_OBSERVED: CPU bandwidth sampled across HTTP; offline unverified")
             print("ATLAS_NATIVE_PINNED_ELF_EXEC_OBSERVED: synthetic ELF, wrong digest rejected, post-exec identity and controls observed")
+            print("ATLAS_NATIVE_LAUNCH_STORE_OBSERVED: synthetic manifest and blobs bound to OLLAMA_MODELS before ELF exec; wrong manifest pin rejected; no model")
     if smoke is not None:
         print("ATLAS_NATIVE_OLLAMA_VERSION_OBSERVED: supplied binary, empty model store, version only; offline unverified")
         print("ATLAS_NATIVE_OLLAMA_GPU_PATHS_ABSENT: common GPU device paths absent before and during version smoke")

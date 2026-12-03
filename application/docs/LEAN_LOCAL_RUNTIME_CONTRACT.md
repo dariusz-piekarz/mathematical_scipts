@@ -164,3 +164,28 @@ Przed inferencją: (1) rzeczywisty wynik smoke i zamknięcie procesu wraz z poto
 29.11.2026 — rzeczywisty smoke #46320223335 PASS na fa2452c (Ollama 0.40.18, binarka 44 995 632 B, pin 73af1097ab335a18600a3937b4e41f16fd29ee341978fa5b3b9ef220f3ec04cd). Pierwsza próba #46319747610 wykazała poprawny digest dystrybucji i błąd startowy; #46319973426 ujawnił konflikt portu 11434. Rozdzielenie namespace fixture i Ollama pozwoliło zaliczyć rzeczywisty GET /api/version. Log: cloud disabled, listener 127.0.0.1:11434, marker ATLAS_NATIVE_OLLAMA_VERSION_OBSERVED, pusty magazyn, zamknięcie procesu i kontrola cgroup. Fast #46320223375 PASS Linux/Windows, Linux 366/8 skip, dwa dodatkowe testy natywne. Regresja odziedziczonego socketu i deskryptora bez CLOEXEC zaliczona. Pełne #46320223334 pending przy odczycie. Nadal nie wykonano inferencji ani nie udowodniono offline/pełnej izolacji.
 
 Kolejny fragment CI-only: systemd PrivateDevices=yes dla odrębnego smoke, kontrola nieobecności typowych ścieżek GPU w /dev przed startem i w /proc/PID/root/dev podczas próby. Marker ATLAS_NATIVE_OLLAMA_GPU_PATHS_ABSENT wymaga nowego rzeczywistego CI; nie jest to dowód kontroli każdego urządzenia ani limitu VRAM, nie zmienia uprawnień produkcyjnych.
+
+## Powiązanie magazynu z deklarowaną ścieżką uruchomienia (03.12.2026)
+
+`verify_store(..., models_path=...)` otwiera wszystkie składniki bezwzględnej
+ścieżki bez podążania za dowiązaniami i wymaga tego samego dev/inode co
+zaufany `root_fd`. Utrzymuje deskryptory rodziców podczas weryfikacji manifestu
+i blobów, następnie ponownie sprawdza każdą nazwę. Wynik
+`store_launch_path_observed` jest wyłącznie dowodem tych próbek; nie zapewnia
+niezmienności po zwrocie ani faktycznego załadowania wag przez Ollama.
+
+Wewnętrzny `exec_pinned_ollama` przyjmuje parę `model_root_fd` oraz
+`expected_manifest_sha256`. Jeśli ją podano, sprawdza magazyn pod dokładnym
+`OLLAMA_MODELS` ze swojego planu, we wspólnym terminie z kontrolą binarki,
+a następnie ponownie kontroluje metadane i ścieżkę binarki. Niepełna para
+lub nieudana kontrola blokuje exec. Pominięcie obu argumentów zachowuje
+wcześniejszy prymityw próby wersji i nie dostarcza dowodu magazynu modeli.
+Zaufany nadzorca nadal musi wykluczyć zmiany plików, nazw i montowań podczas
+kontroli i dalszego użycia; nie ma ochrony przed wszystkimi zmianami między
+próbkami. Nadal brak autoryzacji inferencji, weryfikacji licencji i bibliotek,
+certyfikacji offline oraz poświadczenia niezależnej recenzji.
+
+Próba natywna używa wyłącznie syntetycznego manifestu i trzech krótkich
+blobów; uruchomiony ELF czyta syntetyczny blob przez `OLLAMA_MODELS`, a zły
+pin manifestu ma zablokować start. Nie jest to próba załadowania modelu.
+Wyniki odbioru są zapisywane z dokładnym SHA w dzienniku Atlasu.
