@@ -191,6 +191,50 @@ i porównujemy współczynniki funkcjonałów względem
 iloczynu skalarnego w $\R^n$.
 \end{proof}
 
+\paragraph{Wizualizacja interaktywna.}
+Rozważmy $f(x,y)=x+y$ na elipsie
+$g(x,y)=x^2/4+y^2-1=0$. Punkt
+$p_\alpha=(2\cos\alpha,\sin\alpha)$ przesuwa się
+po elipsie wraz z poziomicą funkcji celu.
+Gradienty $\nabla f=(1,1)$ oraz
+$\nabla g(p_\alpha)=(\cos\alpha,2\sin\alpha)$
+są równoległe dokładnie wtedy, gdy
+$2\sin\alpha-\cos\alpha=0$.
+Otrzymujemy maksimum $\sqrt5$ i minimum $-\sqrt5$.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+t = np.linspace(0,2*np.pi,181)
+def traces(angle):
+    h = np.deg2rad(angle)
+    x,y = 2*np.cos(h),np.sin(h)
+    def arrow(u,v,name,color):
+        return go.Scatter(x=[x,x+u],y=[y,y+v],
+            mode="lines+markers",line=dict(color=color,width=4),
+            marker=dict(size=[0,9],symbol=["circle","arrow"],
+                        angleref="previous"),name=name)
+    return [go.Scatter(x=2*np.cos(t),y=np.sin(t),
+                mode="lines",name="Elipsa"),
+            go.Scatter(x=[-3,3],y=[x+y+3,x+y-3],
+                mode="lines",line=dict(dash="dash"),name="Poziomica"),
+            arrow(.6,.6,"grad f","royalblue"),
+            arrow(.3*x,1.2*y,"grad g","orange"),
+            go.Scatter(x=[x],y=[y],mode="markers",name="Punkt")]
+fig = go.Figure(traces(0))
+steps = []
+for angle in range(361):
+    d = traces(angle)
+    h = np.deg2rad(angle)
+    det = 2*np.sin(h)-np.cos(h)
+    steps.append(dict(label=str(angle),method="update",
+        args=[dict(x=[v.x for v in d],y=[v.y for v in d]),
+              dict(title=f"det = {det:.3f}")]))
+fig.update_layout(xaxis=dict(range=[-3.5,3.5]),
+    yaxis=dict(range=[-3.5,3.5],scaleanchor="x"),
+    sliders=[dict(active=0,steps=steps)])
+fig.write_html("am2_26_lagrange.html", include_plotlyjs=True)
+\end{lstlisting}
+
 \begin{przyklad}[Konieczność regularności]
 \label{ma2:ex:singular-constraint}
 Dla $f(x,y)=x$ oraz $G(x,y)=x^2+y^2$ zbiór
