@@ -384,15 +384,20 @@ from plotly.subplots import make_subplots
 
 x = np.linspace(-1, 1, 81)
 X, Y = np.meshgrid(x, x)
+U, V = np.meshgrid(x, np.linspace(-2,2,81))
 fig = make_subplots(rows=1, cols=2,
     specs=[[{"type": "surface"}, {"type": "surface"}]],
     subplot_titles=["f2(x,y)", "g2(u,v)"])
 fig.add_trace(go.Surface(x=X, y=Y, z=Y+X**2,
-    colorscale="Viridis", cmin=-2, cmax=2,
+    colorscale="Viridis", cmin=-3, cmax=3,
     showscale=False), row=1, col=1)
-fig.add_trace(go.Surface(x=X, y=Y, z=Y-X**2,
-    colorscale="Viridis", cmin=-2, cmax=2,
+fig.add_trace(go.Surface(x=U, y=V, z=V-U**2,
+    colorscale="YlOrRd", cmin=-3, cmax=3,
     showscale=False), row=1, col=2)
+for col,px,py,pz in [(1,.5,0,.25),(2,.5,.25,0)]:
+    fig.add_trace(go.Scatter3d(x=[px],y=[py],z=[pz],
+        mode="markers",marker=dict(color="#aa4137",size=6),
+        showlegend=False),row=1,col=col)
 fig.update_layout(scene=dict(xaxis_title="x",
     yaxis_title="y", zaxis_title="f2"),
     scene2=dict(xaxis_title="u", yaxis_title="v",
@@ -402,8 +407,37 @@ axis_style = dict(showbackground=True,
     zerolinecolor="#b0b8bf", showspikes=False)
 fig.update_scenes(xaxis=axis_style, yaxis=axis_style,
                   zaxis=axis_style)
-fig.write_html("am2_18_inverse.html", include_plotlyjs=True)
-fig.show()
+fig.update_scenes(uirevision="inverse")
+script = """
+const gd=document.getElementById('{plot_id}');
+const box=document.createElement('div'); gd.before(box);
+function slider(label,value){
+  const l=document.createElement('label');
+  l.textContent=label+' ';
+  const s=document.createElement('input');
+  Object.assign(s,{type:'range',min:-1,max:1,step:.1,value});
+  const out=document.createElement('span');
+  l.append(s,out); box.append(l);
+  s.addEventListener('input',update); return [s,out];
+}
+const A=slider('a',1), P=slider('x',.5), Q=slider('y',0);
+function update(){
+  const a=+A[0].value,p=+P[0].value,q=+Q[0].value;
+  for(const c of [A,P,Q]) c[1].textContent=c[0].value;
+  const v=q+a*p*p;
+  const z=gd.data.slice(0,2).map((t,k)=>
+    t.x.map((row,i)=>row.map((x,j)=>
+      t.y[i][j]+(k?-1:1)*a*x*x)));
+  Plotly.restyle(gd,{z:z},[0,1]);
+  Plotly.restyle(gd,{x:[[p],[p]],y:[[q],[v]],z:[[v],[q]]},[2,3]);
+  Plotly.relayout(gd,{'title.text':
+    'F: ('+p.toFixed(2)+', '+q.toFixed(2)+') -> ('
+    +p.toFixed(2)+', '+v.toFixed(2)+') | det DF = 1'});
+}
+update();
+"""
+fig.write_html("am2_18_inverse.html", include_plotlyjs=True,
+    post_script=script)
 \end{lstlisting}
 
 
