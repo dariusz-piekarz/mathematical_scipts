@@ -274,31 +274,55 @@ usuwa zera, które miałoby czysto radialne
 pole $(r-r_0)e_r$ na okręgu $r=r_0$.
 \end{przyklad}
 
-\begin{figure}[!htbp]
-\centering
-\begin{tikzpicture}[>=Stealth,font=\small,scale=1.0]
-  \fill[manifoldblue!8] (0,0) circle (2.0);
-  \fill[white] (0,0) circle (.92);
-  \draw[manifoldblue!75!black,thick] (0,0) circle (2.0);
-  \draw[manifoldblue!75!black,thick] (0,0) circle (.92);
-  \foreach \a in {0,45,...,315} {
-    \draw[->,manifoldred,thick]
-      (\a:1.82) -- ++(\a+35:.45);
-    \draw[->,manifoldgreen!75!black,thick]
-      (\a:1.13) -- ++(\a+145:.40);
-  }
-  \node[fill=white,inner sep=1pt] at (0,1.36)
-       {$X\ne0$};
-  \node[below] at (0,-2.3)
-       {$\chi(M)=0,\qquad \sum\operatorname{ind}_p(X)=0$};
-\end{tikzpicture}
-\caption{Na pierścieniu można wybrać gładkie,
-nigdzie nieznikające pole skierowane ściśle na
-zewnątrz na obu składowych brzegu.
-Na brzegu wewnętrznym zewnętrzna normalna
-jest skierowana ku środkowi usuniętego dysku.}
-\label{fig:PH-annulus-field}
-\end{figure}
+\refstepcounter{figure}\label{fig:PH-annulus-field}
+\paragraph{Interaktywna rodzina pól na pierścieniu.}
+Dla $a=1$, $b=2$ i $r_0=3/2$ rozważmy
+\[
+ X_\lambda=(r-r_0)e_r+\lambda e_\theta.
+\]
+Na obu składowych brzegu iloczyn skalarny pola
+z zewnętrzną normalną wynosi $1/2$ niezależnie od $\lambda$.
+Ponieważ $\|X_\lambda\|^2=(r-r_0)^2+\lambda^2$,
+dla $\lambda\ne0$ pole nie ma zer, natomiast dla $\lambda=0$
+zbiór zer jest okręgiem $r=r_0$.
+W tym ostatnim przypadku hipoteza izolowanych zer
+nie jest spełniona.
+Niebieskie strzałki przedstawiają pole, zielone
+zewnętrzne normalne, a czerwony okrąg zbiór zer.
+Wektory rysujemy ze wspólnym współczynnikiem skali,
+bez normalizowania ich długości.
+
+\begin{lstlisting}[language=Python]
+import numpy as np
+import matplotlib.pyplot as plt
+from ipywidgets import interact, FloatSlider
+
+@interact(lam=FloatSlider(min=-1.5,max=1.5,
+                          step=.1,value=1))
+def show(lam):
+    t = np.linspace(0, 2*np.pi, 24, endpoint=False)
+    r, a = np.meshgrid(np.linspace(1,2,5), t)
+    c, s = np.cos(a), np.sin(a)
+    fig, ax = plt.subplots(figsize=(6,6))
+    ax.quiver(r*c,r*s,(r-1.5)*c-lam*s,
+              (r-1.5)*s+lam*c,color="tab:blue",
+              angles="xy",scale_units="xy",scale=1/.22)
+    q = np.linspace(0,2*np.pi,241)
+    for R, sign in [(1,-1),(2,1)]:
+        ax.plot(R*np.cos(q),R*np.sin(q),color="gray")
+        a = t[::3]
+        ax.quiver(R*np.cos(a),R*np.sin(a),
+                  sign*np.cos(a),sign*np.sin(a),
+                  color="green",angles="xy",
+                  scale_units="xy",scale=4)
+    if lam == 0:
+        ax.plot(1.5*np.cos(q),1.5*np.sin(q),"r--")
+    ax.set(xlim=(-2.6,2.6),ylim=(-2.6,2.6),
+           aspect="equal")
+    plt.show()
+\end{lstlisting}
+
+
 
 \begin{przyklad}[Nieorientowalna wstęga Möbiusa bez zer]
 \label{prz:PH-mobius-outward-21}
