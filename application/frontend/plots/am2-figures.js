@@ -130,6 +130,31 @@
       result.compute=([a,b])=>({data:[f,surface(x,x,grid(x,x,(u,v)=>2*a*u+4*b*v-a*a-2*b*b),{colorscale:"Oranges",opacity:.55}),{type:"scatter3d",mode:"markers",x:[a],y:[b],z:[a*a+2*b*b],marker:{color:"red",size:6}}],title:"Gradient = ("+(2*a).toFixed(2)+", "+(4*b).toFixed(2)+")"});
       return result;
     },
+    "am2_39_circulation.html":()=>{
+      const t=lin(0,2*Math.PI,161);
+      const compute=([orientation])=>{
+        const sign=orientation===0?1:-1,data=[{type:"scatter",mode:"lines",x:t.map(Math.cos),y:t.map(Math.sin),line:{color:"#334155",width:2},name:"Okrąg"}];
+        const arrows=(points,color,name)=>{
+          const x=[],y=[];
+          for(const [u,v,p,q] of points){
+            const h=Math.atan2(q,p),a=u+p,b=v+q;
+            x.push(u,a,null,a-.08*Math.cos(h-.5),a,a-.08*Math.cos(h+.5),null);
+            y.push(v,b,null,b-.08*Math.sin(h-.5),b,b-.08*Math.sin(h+.5),null);
+          }
+          return {type:"scatter",mode:"lines",x,y,line:{color,width:2},name};
+        };
+        const field=[],tangent=[],projection=[];
+        for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)if(i||j)field.push([i*.6,j*.6,-j*.12,i*.12]);
+        for(let k=0;k<8;k++){const a=k*Math.PI/4,u=Math.cos(a),v=Math.sin(a);
+          tangent.push([u,v,-sign*.32*v,sign*.32*u]);
+          projection.push([1.08*u,1.08*v,-.23*v,.23*u]);
+        }
+        data.push(arrows(field,"#94a3b8","Pole F"),arrows(tangent,sign===1?"#059669":"#dc2626","Styczna T"),arrows(projection,"#d97706","Rzut (F·T)T"));
+        return {data,title:"F·T = "+sign+" | całka = "+(sign*2*Math.PI).toFixed(5)};
+      };
+      const initial=compute([0]),result=base(initial.data,initial.title,{xaxis:{range:[-1.65,1.65]},yaxis:{range:[-1.65,1.65],scaleanchor:"x",scaleratio:1},showlegend:true});
+      result.controls=[{label:"Orientacja (0: dodatnia, 1: ujemna)",min:0,max:1,step:1,value:0}];result.compute=compute;return result;
+    },
     "am2_36_curtain.html":()=>{
       const t=lin(0,Math.PI,161),h=t=>1+.4*Math.sin(t);
       const compute=([n])=>{
