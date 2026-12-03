@@ -76,5 +76,21 @@ globalThis.atlasALGFigures={
     };
     const initial=compute([1,2]);
     return {data:initial.data,layout:{title:{text:initial.title,font:{size:14}},xaxis:{range:[-7,7],title:"x"},yaxis:{range:[-2,2],title:"y",scaleanchor:"x"},margin:{l:45,r:20,b:55,t:55},legend:{orientation:"h",y:-.15},uirevision:"jordan"},controls:[{label:"Parametr t",min:-1,max:1,step:.1,value:1},{label:"Potęga n",min:0,max:5,step:1,value:2}],compute};
+  },
+  "alg_22_grassmann.html":()=>{
+    const compute=([azimuth,polar,basis])=>{
+      const [a,b,g]=[azimuth,polar,basis].map(x=>x*Math.PI/180);
+      const n=[Math.sin(b)*Math.cos(a),Math.sin(b)*Math.sin(a),Math.cos(b)];
+      const p=[Math.cos(b)*Math.cos(a),Math.cos(b)*Math.sin(a),-Math.sin(b)],q=[-Math.sin(a),Math.cos(a),0];
+      const u=p.map((x,i)=>x*Math.cos(g)+q[i]*Math.sin(g)),v=p.map((x,i)=>-x*Math.sin(g)+q[i]*Math.cos(g));
+      const grid=[-1,1],coords=i=>grid.map(y=>grid.map(x=>x*p[i]+y*q[i]));
+      const arrow=(w,name,color)=>[
+        {type:"scatter3d",mode:"lines",x:[0,w[0]],y:[0,w[1]],z:[0,w[2]],line:{color,width:6},name},
+        {type:"cone",x:[w[0]],y:[w[1]],z:[w[2]],u:[w[0]],v:[w[1]],w:[w[2]],anchor:"tip",sizemode:"absolute",sizeref:.13,colorscale:[[0,color],[1,color]],showscale:false,showlegend:false}
+      ];
+      return {data:[{type:"surface",x:coords(0),y:coords(1),z:coords(2),opacity:.35,showscale:false,colorscale:[[0,"#94a3b8"],[1,"#94a3b8"]],name:"Płaszczyzna W"},...arrow(u,"u","#2563eb"),...arrow(v,"v","#059669"),...arrow(n,"n","#d97706"),...arrow(n.map(x=>-x),"−n","#9333ea")],title:"W = span(u,v) = n⊥ = (−n)⊥ | dim W = 2"};
+    };
+    const initial=compute([35,45,0]),axis={range:[-1.6,1.6]};
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},scene:{aspectmode:"cube",xaxis:{...axis,title:"x"},yaxis:{...axis,title:"y"},zaxis:{...axis,title:"z"},uirevision:"grassmann"},margin:{l:0,r:0,b:0,t:55}},controls:[{label:"Azymut normalnej (°)",min:0,max:360,step:5,value:35},{label:"Kąt polarny normalnej (°)",min:0,max:180,step:5,value:45},{label:"Obrót bazy (°)",min:0,max:360,step:5,value:0}],compute};
   }
 };
