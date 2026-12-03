@@ -76,7 +76,15 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
                 Counter(re.findall(r"\\begin\{([^}]+)\}", text)),
                 Counter(re.findall(r"\\end\{([^}]+)\}", text)),
             )
-            self.assertGreaterEqual(text.count(r"\begin{tikzpicture}"), 1)
+            if ch == "21":
+                self.assertIn(r"\begin{lstlisting}[language=Python]", text)
+                frontend = ROOT / "application" / "frontend"
+                self.assertIn("'AT-21':'at_21_annulus_field.html'",
+                              (frontend / "preview.js").read_text(encoding="utf-8"))
+                self.assertIn('"at_21_annulus_field.html":',
+                              (frontend / "plots" / "at-figures.js").read_text(encoding="utf-8"))
+            else:
+                self.assertGreaterEqual(text.count(r"\begin{tikzpicture}"), 1)
             for external in (
                 "includegraphics", "input", "include",
                 "lstinputlisting", "inputminted",
