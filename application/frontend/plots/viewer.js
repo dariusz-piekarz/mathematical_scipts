@@ -6,11 +6,27 @@
     const figures={...globalThis.atlasAM2Figures,...globalThis.atlasALGFigures,...globalThis.atlasATFigures,...globalThis.atlasRPFigures};
     if(!figures||!Object.hasOwn(figures,id))throw Error("Nieznany identyfikator wykresu.");
     if(!globalThis.Plotly)throw Error("Brak lokalnego Plotly. Zainstaluj zależności aplikacji.");
-    const {data,layout,controls,compute}=figures[id]();
+    const {data,layout,controls,compute,incremental}=figures[id]();
     const plot=document.getElementById("plot");
     const values=controls?.map(c=>c.value);
     const initial=compute?compute(values):{data};
     if(initial.title)layout.title={...layout.title,text:initial.title};
+    let previous=initial, pending=false, busy=false, dirty=false;
+    const render=async()=>{
+      pending=false;
+      if(busy)return;
+      busy=true;dirty=false;
+      try{
+        const next=compute(values);
+        if(incremental){
+          const indices=next.data.map((trace,i)=>trace===previous.data[i]?-1:i).filter(i=>i>=0);
+          if(indices.length)await Plotly.restyle(plot,{x:indices.map(i=>next.data[i].x),y:indices.map(i=>next.data[i].y),z:indices.map(i=>next.data[i].z)},indices);
+          if(next.title!==previous.title)await Plotly.relayout(plot,{"title.text":next.title});
+        }else await Plotly.react(plot,next.data,{...layout,title:{...layout.title,text:next.title}},{responsive:true,displaylogo:false});
+        previous=next;
+      }catch(error){status.hidden=false;status.textContent=error.message;}
+      finally{busy=false;if(dirty&&!pending){pending=true;requestAnimationFrame(render);}}
+    };
     if(controls&&compute){
       const panel=document.createElement("div");
       panel.style.cssText="padding:8px;display:flex;flex-wrap:wrap;gap:12px";
@@ -24,8 +40,8 @@
         label.append(input,output);panel.append(label);
         input.addEventListener("input",()=>{
           values[i]=Number(input.value);output.textContent=" "+(c.format?c.format(values[i]):input.value);
-          const next=compute(values);
-          Plotly.react(plot,next.data,{...layout,title:{...layout.title,text:next.title}},{responsive:true,displaylogo:false});
+          dirty=true;
+          if(!pending&&!busy){pending=true;requestAnimationFrame(render);}
         });
       });
     }
