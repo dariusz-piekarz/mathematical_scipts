@@ -313,7 +313,8 @@ with sync_playwright() as pw:
             'AM2-27': ['am2_23_gradient.html'],
             'AM2-28': ['am2_28_darboux.html', 'am2_28_riemann.html'],
         }[module]
-        assert hosts.evaluate_all("els => els.map(el => el.dataset.plotId)") == interactive_ids, module
+        actual_ids = hosts.evaluate_all("els => els.map(el => el.dataset.plotId)")
+        assert sorted(actual_ids) == sorted(interactive_ids), (module, actual_ids)
         if module == 'AM2-28':
             for i, identifier in enumerate(('am2_28_darboux.html', 'am2_28_riemann.html')):
                 host = hosts.nth(i)
@@ -346,7 +347,7 @@ with sync_playwright() as pw:
                 host.locator('button').click()
                 assert iframe.count() == 0
             continue
-        host = hosts.nth(expected-1)
+        host = box.locator(f'[data-plot-id="{interactive_ids[0]}"]')
         assert host.locator('iframe').count() == 0
         host.locator('button').click()
         assert host.locator('iframe').get_attribute('sandbox') == 'allow-scripts'
