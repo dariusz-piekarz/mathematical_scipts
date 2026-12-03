@@ -32,6 +32,12 @@ with sync_playwright() as pw:
     page.evaluate("() => openModule('AM2-29')")
     am29 = page.locator('#simplified')
     am29.locator('h2').filter(has_text="Całka Lebesgue").wait_for(timeout=60000)
+    am29.locator('.atlas-tikz-preview').first.wait_for(timeout=60000)
+    assert am29.locator('.atlas-tikz-preview').count() == 2, 'AM2-29 static figures'
+    page.wait_for_function("""() => {
+        const images = [...document.querySelectorAll('#simplified .atlas-tikz-preview img')];
+        return images.length === 2 && images.every(img => img.complete && img.naturalWidth > 0);
+    }""", timeout=180000)
     host29 = am29.locator('.atlas-plot-host')
     assert host29.count() == 1, 'AM2-29 interactive host'
     host29.locator('button').click()
@@ -49,6 +55,15 @@ with sync_playwright() as pw:
     assert abs(check29['integral']-7/12)<1e-12, check29
     host29.locator('button').click()
     print('AM2-29 indexed reader: Lebesgue prisms OK', flush=True)
+    page.evaluate("() => openModule('ME-07')")
+    me07 = page.locator('#simplified')
+    me07.locator('h2').filter(has_text="Konstrukcja całki Lebesgue").wait_for(timeout=60000)
+    me07.locator('.atlas-tikz-preview').first.wait_for(timeout=60000)
+    assert me07.locator('.atlas-tikz-preview').count() == 1, 'ME-07 moved static figure'
+    page.wait_for_function("""() => {
+        const images = [...document.querySelectorAll('#simplified .atlas-tikz-preview img')];
+        return images.length === 1 && images.every(img => img.complete && img.naturalWidth > 0);
+    }""", timeout=180000)
     # Test the normal chapter route with the server's actual indexed LaTeX,
     # not a synthetic renderer fixture or a manual renderSimplified call.
     page.evaluate("() => openModule('AA-01')")
