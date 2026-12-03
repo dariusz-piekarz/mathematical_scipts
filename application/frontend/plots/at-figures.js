@@ -238,6 +238,23 @@ globalThis.atlasATFigures={
     const initial=compute([3]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{range:[-8.5,8.5]},yaxis:{range:[-.5,8.5],scaleanchor:"x"},margin:{l:35,r:15,b:35,t:55}},controls:[{label:"Rozmiar fragmentu N",min:1,max:8,step:1,value:3}],compute};
   },
+  "at_29_inverse_limit.html":()=>{
+    const compute=([p,n,a])=>{
+      const ex=[],ey=[],x=[],y=[],labels=[],colors=[];
+      for(let k=0;k<=n;k++){
+        const m=p**k;
+        for(let j=0;j<m;j++){
+          const digits=Array.from({length:k},(_,i)=>Math.floor(j/p**i)%p);
+          const pos=digits.reduce((s,d,i)=>s+d/p**(i+1),0)+.5/m;
+          x.push(pos);y.push(-k);labels.push(j+" mod "+m);colors.push(j===a%m?"#2563eb":"#94a3b8");
+          if(k){const parent=j%(m/p);const pp=digits.slice(0,-1).reduce((s,d,i)=>s+d/p**(i+1),0)+.5/(m/p);ex.push(pp,pos,null);ey.push(1-k,-k,null);}
+        }
+      }
+      return {data:[{type:"scatter",mode:"lines",x:ex,y:ey,line:{color:"#94a3b8",width:1},hoverinfo:"skip"},{type:"scatter",mode:"markers",x,y,text:labels,hovertemplate:"%{text}<extra></extra>",marker:{color:colors,size:8}}],title:"Zgodne redukcje liczby "+a+" modulo "+p+"ⁿ"};
+    };
+    const initial=compute([2,4,11]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{visible:false,range:[-.03,1.03]},yaxis:{title:"Poziom −n",dtick:1,range:[-5.5,.5]},showlegend:false,margin:{t:60}},controls:[{label:"p (2 lub 3)",min:2,max:3,step:1,value:2},{label:"Głębokość",min:1,max:5,step:1,value:4},{label:"Liczba całkowita",min:0,max:31,step:1,value:11}],compute};
+  },
   "at_28_blowup_intersection.html":()=>{
     const compute=([r])=>{
       const labels=["H",...Array.from({length:r},(_,i)=>"E"+(i+1))];
