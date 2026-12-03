@@ -961,6 +961,42 @@ with sync_playwright() as pw:
         frame.locator('#plot .gtitle').filter(has_text=f'stopień fₖ = {values[0]}').wait_for(timeout=15000)
     host.locator('button').click()
 
+    # AT 07: stereographic Hopf fibers and inverse projection.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/07-fibracje-i-dlugi-ciag-homotopii.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AT-07')", source)
+    host = box.locator('[data-plot-id="at_07_hopf.html"]')
+    assert host.count()==1
+    host.locator('button').click()
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    controls = frame.locator('input[type=range]')
+    assert controls.count()==3
+    for values in ((0,5,0),(-60,2,7),(60,8,3),(30,4,2)):
+        for i,value in enumerate(values):
+            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+        page.wait_for_timeout(700)
+        assert plot.evaluate("""(el,p)=>{
+            const [lat,n,index]=p,d=el.data,theta=(90-lat)*Math.PI/180;
+            if(d.length!==n+1)return false;
+            for(let j=0;j<n;j++){
+                const f=d[j+1],phi=2*Math.PI*j/n;
+                if(f.line.width!==(j===index%n?9:4))return false;
+                for(const key of ['x','y','z']){
+                    if(!f[key].every(Number.isFinite)||Math.abs(f[key][0]-f[key].at(-1))>1e-10)return false;
+                }
+                for(let i=0;i<f.x.length;i++){
+                    const x=f.x[i],y=f.y[i],z=f.z[i],r=x*x+y*y+z*z;
+                    const a=2*x/(1+r),b=2*y/(1+r),c=2*z/(1+r),e=(r-1)/(1+r);
+                    if(Math.abs(2*(a*c+b*e)-Math.sin(theta)*Math.cos(phi))>1e-10||
+                       Math.abs(2*(b*c-a*e)-Math.sin(theta)*Math.sin(phi))>1e-10||
+                       Math.abs(a*a+b*b-c*c-e*e-Math.cos(theta))>1e-10)return false;
+                }
+            }
+            return true;
+        }""",list(values)),values
+    host.locator('button').click()
+
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
