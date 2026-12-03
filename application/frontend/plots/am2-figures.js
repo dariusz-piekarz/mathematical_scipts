@@ -349,6 +349,17 @@
       };
       return result;
     },
+    "am2_22_local_implicit.html":()=>{
+      const t=lin(0,2*Math.PI,121),p=lin(0,Math.PI,61);
+      const body={type:"surface",x:p.map(v=>t.map(u=>Math.sin(v)*Math.cos(u))),y:p.map(v=>t.map(u=>Math.sin(v)*Math.sin(u))),z:p.map(v=>t.map(()=>Math.cos(v))),opacity:.35,colorscale:"Blues",showscale:false,name:"Sfera"};
+      const compute=([angle])=>{
+        const a=angle*Math.PI/180,x=Math.sin(a),z=Math.cos(a),u=lin(-.35,.35,9);
+        const X=u.map(v=>u.map(w=>x+z*v)),Y=u.map(v=>u.map(w=>w)),Z=u.map(v=>u.map(w=>z-x*v));
+        return {data:[body,{type:"surface",x:X,y:Y,z:Z,opacity:.65,colorscale:[[0,"#eab308"],[1,"#eab308"]],showscale:false,name:"Płaszczyzna styczna"},{type:"scatter3d",mode:"markers",x:[x],y:[0],z:[z],marker:{size:6,color:"#222222"},name:"Punkt p"},{type:"cone",x:[x],y:[0],z:[z],u:[x],v:[0],w:[z],anchor:"tail",sizemode:"absolute",sizeref:.35,showscale:false,name:"Normalna"}],title:"∂F/∂z = "+(Math.abs(z)<1e-10?0:2*z).toFixed(3)+" | "+(Math.abs(z)<1e-10?"brak lokalnego wykresu z(x,y)":"lokalny wykres z(x,y)")};
+      };
+      const initial=compute([30]),result=base(initial.data,initial.title,{scene:{...scene(),aspectmode:"cube",uirevision:"local-implicit",xaxis:{...axis("x"),range:[-1.5,1.5]},yaxis:{...axis("y"),range:[-1.5,1.5]},zaxis:{...axis("z"),range:[-1.5,1.5]}}});
+      result.controls=[{label:"Położenie punktu (°)",min:0,max:180,step:5,value:30}];result.compute=compute;return result;
+    },
     "am2_19_implicit.html":()=>{
       // Marching tetrahedra: triangulate the fixed implicit surface once.
       const n=65, xs=lin(-1.3,1.3,n), zs=lin(-.4,.4,n);
