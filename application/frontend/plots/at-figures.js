@@ -48,5 +48,26 @@ globalThis.atlasATFigures={
     };
     const initial=compute([2,60,90]);
     return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},scene:{aspectmode:"data",xaxis:{range:[-2.6,2.6],title:"x"},yaxis:{range:[-1.2,1.2]},zaxis:{range:[-1.2,1.2]},camera:{eye:{x:0,y:-2.6,z:1.1}},uirevision:"degree"},margin:{l:0,r:0,b:0,t:55}},controls:[{label:"Stopień k",min:-3,max:3,step:1,value:2},{label:"Kąt polarny (°)",min:0,max:180,step:5,value:60},{label:"Długość geograficzna (°)",min:0,max:360,step:5,value:90}],compute};
+  },
+  "at_07_hopf.html":()=>{
+    const lin=(n)=>Array.from({length:n},(_,i)=>2*Math.PI*i/(n-1));
+    const ts=lin(181),ps=lin(61),ss=lin(61);
+    const point=(theta,p,t)=>{
+      const a=Math.cos(theta/2),b=Math.sin(theta/2),d=1-b*Math.sin(t);
+      return [a*Math.cos(t+p)/d,a*Math.sin(t+p)/d,b*Math.cos(t)/d];
+    };
+    const compute=([latitude,n,index])=>{
+      const theta=(90-latitude)*Math.PI/180;
+      const mesh=ps.map(p=>ss.map(t=>point(theta,p,t)));
+      const selected=index%n;
+      const data=[{type:"surface",x:mesh.map(row=>row.map(v=>v[0])),y:mesh.map(row=>row.map(v=>v[1])),z:mesh.map(row=>row.map(v=>v[2])),opacity:.12,showscale:false,colorscale:[[0,"#94a3b8"],[1,"#94a3b8"]],name:"Torus",showlegend:false}];
+      for(let j=0;j<n;j++){
+        const p=2*Math.PI*j/n,pts=ts.map(t=>point(theta,p,t));
+        data.push({type:"scatter3d",mode:"lines",x:pts.map(v=>v[0]),y:pts.map(v=>v[1]),z:pts.map(v=>v[2]),line:{width:j===selected?9:4,color:j===selected?"#f59e0b":"hsl("+Math.round(360*j/n)+",65%,45%)"},name:"Włókno "+(j+1)});
+      }
+      return {data,title:"Rozwłóknienie Hopfa | szerokość "+latitude+"° | włókno "+(selected+1)+"/"+n};
+    };
+    const initial=compute([0,5,0]);
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},scene:{aspectmode:"data",camera:{eye:{x:1.6,y:1.6,z:1.2}}},margin:{l:0,r:0,b:0,t:55},uirevision:"hopf"},controls:[{label:"Szerokość geograficzna (°)",min:-60,max:60,step:5,value:0},{label:"Liczba włókien",min:2,max:8,step:1,value:5},{label:"Wyróżnione włókno (indeks modulo n)",min:0,max:7,step:1,value:0}],compute};
   }
 };
