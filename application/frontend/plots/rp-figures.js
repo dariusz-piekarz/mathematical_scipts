@@ -11,5 +11,15 @@ globalThis.atlasRPFigures={
     };
     const initial=compute([0,0,1]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{domain:[0,.46],title:"x"},yaxis:{title:"f(x)"},xaxis2:{domain:[.54,1],anchor:"y2",title:"x"},yaxis2:{anchor:"x2",range:[0,1.05],title:"F(x)"},margin:{l:50,r:20,t:50,b:55},showlegend:false},controls:[{label:"Rozkład",min:0,max:1,step:1,value:0,format:v=>v===0?"normalny":"wykładniczy"},{label:"Przesunięcie",min:-3,max:3,step:.25,value:0},{label:"Skala",min:.25,max:2,step:.25,value:1}],compute};
+  },
+
+  "rp1_07_convergence.html":()=>{
+    const compute=([kind,n])=>{
+      const x=[0,1/n,1/n,1], y=kind===1?[Math.sqrt(n),Math.sqrt(n),0,0]:[1,1,0,0];
+      const data=kind===2?[{type:"scatter",mode:"lines",x:[0,.5,.5,1],y:[1,1,0,0],name:"X_n"},{type:"scatter",mode:"lines",x:[0,.5,.5,1],y:[0,0,1,1],name:"X"}]:[{type:"scatter",mode:"lines",x,y,name:kind===0?"Profil rozkładu Bernoulliego":"X_n"},{type:"scatter",mode:"lines",x:[0,1],y:[0,0],name:"Granica"}];
+      return {data,title:kind===0?"Niezależne Bernoulliego: P(X_n=1)=1/n; brak zbieżności p.n. (Borel–Cantelli)":kind===1?"Zbieżność p.n., lecz E|X_n|²=1":"Ten sam rozkład, lecz P(|X_n-X|>1/2)=1"};
+    };
+    const initial=compute([0,5]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"u (jednostajny na [0,1])",range:[0,1]},yaxis:{title:"Wartość",rangemode:"tozero"},margin:{l:55,r:20,t:90,b:55}},controls:[{label:"Przykład",min:0,max:2,step:1,value:0,format:v=>["Bernoulli","Impuls","Identyczny rozkład"][v]},{label:"Indeks n",min:2,max:100,step:1,value:5}],compute};
   }
 };
