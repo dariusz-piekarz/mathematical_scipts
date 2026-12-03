@@ -612,6 +612,46 @@ zmiennej do obu stron otrzymujemy odpowiedni
 warunek dla procesu zatrzymanego.
 \end{proof}
 
+\begin{przyklad}[Interaktywna ilustracja procesu zatrzymanego]
+Dla symetrycznego błądzenia losowego $(S_n)$ i całkowitego
+$b\geq1$ rozważmy czas zatrzymania
+\[
+\tau_b=\inf\{n\geq0:|S_n|\geq b\}.
+\]
+Panel przedstawia trajektorię oraz proces $S_{n\wedge\tau_b}$.
+Suwaki zmieniają barierę i wybierają jedną z sześciu
+ustalonych pseudolosowych trajektorii. Brak trafienia
+do kroku 80 nie oznacza, że $\tau_b=\infty$.
+
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+def figure(b=4, j=1):
+    seed = 12345 + 7919*(j-1)
+    s = [0]
+    for _ in range(80):
+        seed = (1664525*seed + 1013904223) % 2**32
+        s.append(s[-1] + (-1 if seed < 2**31 else 1))
+    s = np.array(s)
+    n = np.arange(len(s))
+    hits = np.flatnonzero(np.abs(s) >= b)
+    end = hits[0] if hits.size else 80
+    fig = go.Figure()
+    fig.add_scatter(x=n, y=s, name="S")
+    fig.add_scatter(x=n, y=s[np.minimum(n,end)],
+                    name="Stopped S")
+    for barrier in (-b,b):
+        fig.add_hline(y=barrier)
+    if hits.size:
+        fig.add_scatter(x=[end], y=[s[end]],
+                        mode="markers", name="Hit")
+    return fig
+
+figure().write_html("rp1_13_stopping_time.html")
+\end{lstlisting}
+\end{przyklad}
+
 \begin{twierdzenie}[Twierdzenie o próbkowaniu opcjonalnym]
 Niech $(M_n)$ będzie martyngałem, a $\sigma,\tau$
 czasami zatrzymania spełniającymi
