@@ -564,6 +564,46 @@ te pierwsze klasyfikuje $H^1(-;\Z/2)$, a drugie
 $H^2(-;\Z)$ za pomocą pierwszej klasy Cherna.
 \end{przyklad}
 
+\paragraph{Interaktywny przekrój wiązki Möbiusa.}
+W modelu sklejenia $(0,v)\sim(2\pi,-v)$
+każdy ciągły przekrój odpowiada funkcji $s$ na
+$[0,2\pi]$ spełniającej $s(2\pi)=-s(0)$.
+Z twierdzenia o wartości pośredniej wynika,
+że $s$ ma zero. Rodzina
+$s(\theta)=A\cos(\theta/2-\lambda)$
+ilustruje przemieszczanie się tego zera.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+def point(t,v):
+    r = 2+v*np.cos(t/2)
+    return r*np.cos(t),r*np.sin(t),v*np.sin(t/2)
+
+t = np.linspace(0,2*np.pi,241)
+T,V = np.meshgrid(t,np.linspace(-.8,.8,17))
+x,y,z = point(T,V)
+fig = go.Figure(go.Surface(x=x,y=y,z=z,
+    opacity=.35,showscale=False))
+for v in [0,.6*np.cos(t/2)]:
+    x,y,z = point(t,v)
+    fig.add_scatter3d(x=x,y=y,z=z,mode="lines")
+x,y,z = point(np.pi,0)
+fig.add_scatter3d(x=[x],y=[y],z=[z],mode="markers")
+steps = []
+for phase in range(0,181,5):
+    a = np.deg2rad(phase)
+    x,y,z = point(t,.6*np.cos(t/2-a))
+    u,v,w = point((2*a+np.pi)%(2*np.pi),0)
+    steps.append(dict(label=str(phase),method="update",
+        args=[dict(x=[x,[u]],y=[y,[v]],z=[z,[w]]),
+              dict(title=f"Phase: {phase}"),[2,3]]))
+fig.update_layout(scene=dict(aspectmode="data"),
+    sliders=[dict(active=0,steps=steps)])
+fig.write_html("at_13_mobius.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
 \section{Teoria przeszkód: rozszerzanie map i przekrojów}
 \begin{definicja}[Przeszkoda rozszerzania]
 Niech $(X,A)$ będzie parą CW, a $Y$ przestrzenią
