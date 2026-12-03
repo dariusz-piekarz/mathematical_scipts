@@ -121,7 +121,7 @@ function buildProsePreview(container, source, moduleId) {
         const bookkeeping=/^(?:\s|%[^\n]*\n)*\\protected@edef\s*\\@currentlabel\s*\{\s*\\p@equation\s*\\theequation\s*\}(?:\s|%[^\n]*\n)*\\ifdefined\s*\\theHequation(?:\s|%[^\n]*\n)*\\edef\s*\\@currentHref\s*\{\s*equation\.\\theHequation\s*\}(?:\s|%[^\n]*\n)*\\fi(?:\s|%[^\n]*\n)*\\makeatother\b/.exec(text.slice(i));
         if(bookkeeping){i+=bookkeeping[0].length;continue;}
       }
-      if(command==='phantomsection')continue;
+      if(command==='phantomsection'||command==='FloatBarrier')continue;
       if(['setcounter','addtocounter'].includes(command)){group();group();continue;}
       if(['stepcounter','refstepcounter'].includes(command)){group();continue;}
       if(['noindent','indent','smallskip','medskip','bigskip','newpage','clearpage','centering','begingroup','endgroup'].includes(command))continue;
@@ -218,7 +218,7 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'AM2-11':'am2_36_geometric.html',
   'AM2-13':'am2_11_paths.html',
   'AM2-14':'am2_12_direction.html',
-  'AM2-15':'am2_13_frechet.html',
+  'AM2-15':Object.freeze(['am2_13_frechet.html','am2_15_tangent_plane.html']),
   'AM2-16':'am2_14_remainder.html',
   'AM2-17':'am2_15_mixed.html',
   'AM2-18':'am2_16_taylor.html',
@@ -235,13 +235,13 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'AM2-32':Object.freeze(['am2_28_leibniz.html','am2_28_moving_ball.html']),
   'AM2-34':Object.freeze(['am2_26_layers.html','am2_26_gram.html']),
   'AM2-35':Object.freeze(['am2_29_arclength.html','am2_29_oscillations.html','am2_29_cantor.html']),
-  'AM2-37':Object.freeze(['am2_33_spherical_cap.html','am2_33_torus.html'])
+  'AM2-37':Object.freeze(['am2_33_spherical_cap.html','am2_33_torus.html','am2_37_surface_projection.html'])
 });
 function addAtlasPlot(parent,source,moduleId){
   if(!Object.hasOwn(ATLAS_AM2_PLOTS,moduleId))return;
   const registered=ATLAS_AM2_PLOTS[moduleId];
   const ids=Array.isArray(registered)?registered:[registered];
-  const matches=[...source.matchAll(/^\s*fig\.write_html\("([a-z0-9_]+\.html)",\s*include_plotlyjs=True\)\s*$/gm)];
+  const matches=[...source.matchAll(/^\s*fig\.write_html\("([a-z0-9_]+\.html)",\s*include_plotlyjs=True(?:,\s*post_script=script)?\s*\)\s*$/gm)];
   for(const id of ids){
   if(!matches.some(m=>m[1]===id))continue;
   const title=({'am2_24_local_volume.html':'Lokalny wkład','am2_24_signed_volume.html':'Objętość ze znakiem','am2_24_darboux.html':'Sumy Darboux','am2_26_layers.html':'Przekroje poziome','am2_26_gram.html':'Macierz Grama','am2_27_tubes.html':'Otoczenia poprzeczne','am2_28_leibniz.html':'Reguła Leibniza','am2_28_moving_ball.html':'Ruchoma kula','am2_29_arclength.html':'Parametr długości łuku','am2_29_oscillations.html':'Próg prostowalności','am2_29_cantor.html':'Funkcja Cantora','am2_30_sections.html':'Przekroje bryły','am2_30_jacobian.html':'Lokalna zmiana pola','am2_30_curvilinear_cells.html':'Komórki walcowe i sferyczne','am2_33_spherical_cap.html':'Czasza sferyczna','am2_33_torus.html':'Torus'})[id];
