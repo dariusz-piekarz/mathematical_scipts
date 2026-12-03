@@ -835,6 +835,29 @@ with sync_playwright() as pw:
             assert error<1e-10,(identifier,values,error)
         host.locator('button').click()
 
+    # ALG 17: Jordan shear, powers and eigenspace dimension.
+    source = (ROOT.parent / 'chapters/pl/linear_algebra/17-postac-jordana.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'ALG-17')", source)
+    host = box.locator('[data-plot-id="alg_17_jordan.html"]')
+    assert host.count()==1
+    host.locator('button').click()
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    controls = frame.locator('input[type=range]')
+    assert controls.count()==2
+    for t,n in ((1,2),(0,5),(1,0),(-1,5),(.5,3)):
+        for k,value in enumerate((t,n)):
+            controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+        frame.locator('#plot .gtitle').filter(has_text=f'dim ker(A − I) = {2 if t==0 else 1}').wait_for(timeout=15000)
+        page.wait_for_timeout(300)
+        error=plot.evaluate("""(el,p)=>{
+            const [t,n]=p,d=el.data,k=t*n;
+            return Math.max(...d[0].x.map((x,i)=>Math.abs(d[1].x[i]-x-k*d[0].y[i])),...d[0].y.map((y,i)=>Math.abs(d[1].y[i]-y)),Math.abs(d[4].x[1]-k),Math.abs(d[4].y[1]-1),Number(d[2].visible!==(t!==0)));
+        }""",[t,n])
+        assert error<1e-10,(t,n,error)
+    host.locator('button').click()
+
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
