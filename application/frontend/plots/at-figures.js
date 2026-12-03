@@ -33,7 +33,7 @@ globalThis.atlasATFigures={
       return {data:[{type:"scatter",mode:"lines",x:[...x,x[0]],y:[...y,y[0]],fill:"toself",fillcolor:"rgba(5,150,105,.25)",line:{width:0},visible:stage===2,name:"2-sympleks"},edge(0,1),edge(1,2),{...edge(2,0),visible:stage>=1},{type:"scatter",mode:"markers+text",x,y,text:names,textposition:["bottom left","bottom right","top center"],marker:{size:10,color:"#222222"},name:"Wierzchołki"}],title:["Droga: β₀=1, β₁=0, β₂=0","Cykl: β₀=1, β₁=1, β₂=0","Cykl jest brzegiem: β₀=1, β₁=0, β₂=0"][stage]};
     };
     const initial=compute([0]);
-    return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},xaxis:{range:[-.3,1.3],visible:false},yaxis:{range:[-.25,1.15],visible:false,scaleanchor:"x"},margin:{l:20,r:20,b:30,t:55},uirevision:"homology"},controls:[{label:"Etap budowy kompleksu",min:0,max:2,step:1,value:0,format:v=>["Droga","Cykl","Wypełnienie"][v]}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},xaxis:{range:[-.3,1.3],visible:false},yaxis:{range:[-.25,1.15],visible:false,scaleanchor:"x"},margin:{l:20,r:20,b:30,t:55},uirevision:"homology"},controls:[{label:"Etap budowy kompleksu",options:[{"value":0,"label":"Droga"},{"value":1,"label":"Cykl"},{"value":2,"label":"Wypełnienie"}],min:0,max:2,step:1,value:0,format:v=>["Droga","Cykl","Wypełnienie"][v]}],compute};
   },
   "at_06_degree.html":()=>{
     const lin=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
@@ -68,7 +68,7 @@ globalThis.atlasATFigures={
       return {data,title:"Rozwłóknienie Hopfa | szerokość "+latitude+"° | włókno "+(selected+1)+"/"+n};
     };
     const initial=compute([0,5,0]);
-    return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},scene:{aspectmode:"data",camera:{eye:{x:1.6,y:1.6,z:1.2}}},margin:{l:0,r:0,b:0,t:55},uirevision:"hopf"},controls:[{label:"Szerokość geograficzna (°)",min:-60,max:60,step:5,value:0},{label:"Liczba włókien",min:2,max:8,step:1,value:5},{label:"Wyróżnione włókno (indeks modulo n)",min:0,max:7,step:1,value:0}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},scene:{aspectmode:"data",camera:{eye:{x:1.6,y:1.6,z:1.2}}},margin:{l:0,r:0,b:0,t:55},uirevision:"hopf"},controls:[{label:"Szerokość geograficzna (°)",min:-60,max:60,step:5,value:0},{label:"Liczba włókien",min:2,max:8,step:1,value:5},{label:"Wyróżnione włókno (indeks modulo n)",options:[{"value":0,"label":"0"},{"value":1,"label":"1"},{"value":2,"label":"2"},{"value":3,"label":"3"},{"value":4,"label":"4"},{"value":5,"label":"5"},{"value":6,"label":"6"},{"value":7,"label":"7"}],min:0,max:7,step:1,value:0}],compute};
   },
   "at_08_cup.html":()=>{
     const compute=([order])=>{
@@ -85,7 +85,7 @@ globalThis.atlasATFigures={
       return {data,title:["α ∪ β","β ∪ α","α ∪ α","β ∪ β"][order]+" | wartość na klasie fundamentalnej: "+(vals[0]+vals[1])};
     };
     const initial=compute([0]);
-    return {data:initial.data,layout:{title:{text:initial.title,font:{size:14}},xaxis:{range:[-.25,1.35],visible:false},yaxis:{range:[-.2,1.2],visible:false,scaleanchor:"x"},margin:{l:20,r:20,b:30,t:55}},controls:[{label:"Iloczyn: 0 = α∪β, 1 = β∪α, 2 = α∪α, 3 = β∪β",min:0,max:3,step:1,value:0}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:14}},xaxis:{range:[-.25,1.35],visible:false},yaxis:{range:[-.2,1.2],visible:false,scaleanchor:"x"},margin:{l:20,r:20,b:30,t:55}},controls:[{label:"Iloczyn",options:[{"value":0,"label":"α∪β"},{"value":1,"label":"β∪α"},{"value":2,"label":"α∪α"},{"value":3,"label":"β∪β"}],min:0,max:3,step:1,value:0}],compute};
   },
   "at_09_periods.html":()=>{
     const lin=n=>Array.from({length:n},(_,i)=>2*Math.PI*i/(n-1));
@@ -291,7 +291,7 @@ globalThis.atlasATFigures={
       return {data:[{type:"scatter",mode:"lines",x:ex,y:ey,line:{color:"#94a3b8",width:1},hoverinfo:"skip"},{type:"scatter",mode:"markers",x,y,text:labels,hovertemplate:"%{text}<extra></extra>",marker:{color:colors,size:8}}],title:"Zgodne redukcje liczby "+a+" modulo "+p+"ⁿ"};
     };
     const initial=compute([2,4,11]);
-    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{visible:false,range:[-.03,1.03]},yaxis:{title:"Poziom −n",dtick:1,range:[-5.5,.5]},showlegend:false,margin:{t:60}},controls:[{label:"p (2 lub 3)",min:2,max:3,step:1,value:2},{label:"Głębokość",min:1,max:5,step:1,value:4},{label:"Liczba całkowita",min:0,max:31,step:1,value:11}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{visible:false,range:[-.03,1.03]},yaxis:{title:"Poziom −n",dtick:1,range:[-5.5,.5]},showlegend:false,margin:{t:60}},controls:[{label:"Liczba pierwsza p",options:[{"value":2,"label":"2"},{"value":3,"label":"3"}],min:2,max:3,step:1,value:2},{label:"Głębokość",min:1,max:5,step:1,value:4},{label:"Liczba całkowita",min:0,max:31,step:1,value:11}],compute};
   },
   "at_28_blowup_intersection.html":()=>{
     const compute=([r])=>{
@@ -421,7 +421,7 @@ globalThis.atlasATFigures={
       return {data:[base,line(cycle,"Cykl z","#2563eb"),disk,{type:"scatter3d",mode:"markers",x:[0],y:[0],z:[1],name:"Wierzchołek v",marker:{color:"#dc2626",size:5}}],title:p===1?"p(3) = 1: stożek dopuszczalny; IH₁ = 0":"p(3) = 0: stożek niedopuszczalny; IH₁ ≅ k²"};
     };
     const initial=compute([0]);
-    return {data:initial.data,layout:{title:{text:initial.title,font:{size:13}},scene:{aspectmode:"data",uirevision:"cone-perversity"},margin:{l:0,r:0,b:0,t:55}},controls:[{label:"Perwersyjność p(3)",min:0,max:1,step:1,value:0}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:13}},scene:{aspectmode:"data",uirevision:"cone-perversity"},margin:{l:0,r:0,b:0,t:55}},controls:[{label:"Perwersyjność p(3)",options:[{"value":0,"label":"0"},{"value":1,"label":"1"}],min:0,max:1,step:1,value:0}],compute};
   },
   "at_21_annulus_field.html":()=>{
     const ts=Array.from({length:241},(_,i)=>2*Math.PI*i/240);
