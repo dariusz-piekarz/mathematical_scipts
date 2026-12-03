@@ -390,6 +390,45 @@ $H-\varepsilon E$ jest Kählerowska.
 a nie okręgiem w przestrzeni rzeczywistej.
 \end{center}
 
+
+\begin{przyklad}[Interaktywna przestrzeń kierunków rozdmuchania]
+Rozdmuchanie początku w $\C^2$ ma model
+\[
+ \{(z,[a:b])\in\C^2\times\mathbb P^1:
+ z_1b=z_2a\}.
+\]
+Nad początkiem włókno jest całą prostą rzutową.
+Parametryzujemy jej punkty przez
+$[a:b]=[\cos(\theta/2):e^{\mathrm i\varphi}\sin(\theta/2)]$.
+Odpowiadający punkt sfery jednostkowej ma współrzędne
+\[
+ (\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta).
+\]
+Lewy panel rysunku przedstawia obraz rzeczywistej
+średnicy $t(a,b)$, $-1\leq t\leq1$, w projekcji
+$(\Re z_1,\Re z_2,\Im z_2)$, prawy zaś punkt
+dzielnika wyjątkowego.
+\begin{lstlisting}[language=Python]
+from math import sin, cos
+from cmath import exp
+
+def direction(theta, phi):
+    a = cos(theta/2)
+    b = exp(1j*phi)*sin(theta/2)
+    sphere = (sin(theta)*cos(phi),
+              sin(theta)*sin(phi), cos(theta))
+    return a, b, sphere
+
+def diameter(theta, phi, n=100):
+    a, b, _ = direction(theta, phi)
+    return [(t*a, t*b.real, t*b.imag)
+            for t in (-1+2*j/n for j in range(n+1))]
+\end{lstlisting}
+Wizualizacja nie jest zanurzeniem całego rozdmuchania
+w przestrzeń trójwymiarową: pokazuje wybraną średnicę
+i odpowiadający jej kierunek zespolony.
+\end{przyklad}
+
 \section{Dzielnik kanoniczny i charakterystyczne liczby Chernowskie}
 \begin{twierdzenie}[Kanoniczna klasa rozdmuchania powierzchni]
 \label{thm:xvii-canonical}
