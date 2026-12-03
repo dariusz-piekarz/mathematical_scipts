@@ -193,6 +193,23 @@ globalThis.atlasATFigures={
     const initial=compute([1,0]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{domain:[0,.46],range:[-1.4,1.4]},yaxis:{range:[-1.4,1.4],scaleanchor:"x"},xaxis2:{domain:[.54,1],range:[-1.4,1.4]},yaxis2:{anchor:"x2",range:[-1.4,1.4],scaleanchor:"x2"},margin:{l:30,r:20,b:30,t:55}},controls:[{label:"Liczba nawinięć k",min:-3,max:3,step:1,value:1},{label:"Faza (°)",min:0,max:360,step:15,value:0}],compute};
   },
+  "at_22_compact_support.html":()=>{
+    const x=Array.from({length:601},(_,i)=>-3+i*.01);
+    const bump=t=>Math.abs(t)<.8?Math.exp(-1/(1-(t/.8)**2)):0;
+    const norm=x.reduce((s,t)=>s+.01*bump(t),0);
+    const rho=t=>bump(t)/norm;
+    const compute=([lambda])=>{
+      const y=x.map(t=>rho(t+1)-lambda*rho(t-1)),F=[0];
+      for(let i=1;i<x.length;i++)F.push(F[i-1]+.005*(y[i-1]+y[i]));
+      return {data:[
+        {type:"scatter",mode:"lines",x,y,name:"Współczynnik formy",line:{color:"#2563eb"}},
+        {type:"scatter",mode:"lines",x,y:F,xaxis:"x2",yaxis:"y2",name:"Funkcja pierwotna",line:{color:"#059669"}},
+        {type:"scatter",mode:"lines",x:[1.8,3],y:[1-lambda,1-lambda],xaxis:"x2",yaxis:"y2",name:"Granica po prawej",line:{color:"#dc2626",dash:"dash"}}
+      ],title:"Całka = "+(1-lambda).toFixed(2)+" — "+(lambda===1?"pierwotna o nośniku zwartym":"brak pierwotnej o nośniku zwartym")};
+    };
+    const initial=compute([1]);
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:13}},xaxis:{range:[-3,3],anchor:"y"},yaxis:{domain:[.57,1],range:[-3,1.6]},xaxis2:{range:[-3,3],anchor:"y2"},yaxis2:{domain:[0,.43],range:[-1.2,1.2]},margin:{l:40,r:20,b:35,t:55}},controls:[{label:"Parametr λ",min:0,max:2,step:.05,value:1}],compute};
+  },
   "at_21_annulus_field.html":()=>{
     const ts=Array.from({length:241},(_,i)=>2*Math.PI*i/240);
     const circle=(r,name,color,dash="solid")=>({type:"scatter",mode:"lines",x:ts.map(t=>r*Math.cos(t)),y:ts.map(t=>r*Math.sin(t)),name,line:{color,dash}});
