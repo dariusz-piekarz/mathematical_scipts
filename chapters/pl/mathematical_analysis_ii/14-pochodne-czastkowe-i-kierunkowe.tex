@@ -207,12 +207,10 @@ colormap name=viridis]
 \end{figure}
 
 \paragraph{Zmiana wektora kierunkowego.}
-Suwak kąta $\theta$ obraca kierunek, a drugi suwak
-zmienia długość $r$ wektora
-$v=r(\cos\theta,\sin\theta)$.
+Suwak kąta $\theta$ obraca jednostkowy wektor
+$v=(\cos\theta,\sin\theta)$.
 Dla $g_v(t)=f(tv)$ mamy
-$g_v'(0)=r(\cos\theta+\sin\theta)$.
-Dla $r=0$ przekrój parametryczny jest stały.
+$g_v'(0)=\cos\theta+\sin\theta$.
 Wykres przestrzenny pokazuje przekrój, styczną
 i wektor w płaszczyźnie $xy$; drugi wykres
 pokazuje zależność od parametru $t$.
@@ -224,8 +222,7 @@ from plotly.subplots import make_subplots
 x = np.linspace(-2, 2, 81)
 X, Y = np.meshgrid(x, x)
 t = np.linspace(-1, 1, 201)
-angles = np.arange(0, 360, 15)
-radii = np.arange(0, 2.01, 0.25)
+angles = np.arange(0, 361, 5)
 fig = make_subplots(rows=1, cols=2,
     specs=[[{"type":"scene"}, {"type":"xy"}]])
 fig.add_trace(go.Surface(x=X, y=Y,
@@ -233,10 +230,10 @@ fig.add_trace(go.Surface(x=X, y=Y,
     colorscale="Viridis", showscale=False),1,1)
 
 # Each state has five traces.
-states = [(a,r) for a in angles for r in radii]
-default = states.index((45,1.0))
-for i,(a,r) in enumerate(states):
-    u,w = r*np.cos(np.deg2rad(a)),r*np.sin(np.deg2rad(a))
+states = list(angles)
+default = states.index(45)
+for i,a in enumerate(states):
+    u,w = np.cos(np.deg2rad(a)),np.sin(np.deg2rad(a))
     d = u+w
     z = (u*u+2*w*w)*t*t+d*t
     kw = dict(visible=i==default, showlegend=False)
@@ -246,8 +243,10 @@ for i,(a,r) in enumerate(states):
     fig.add_trace(go.Scatter3d(x=u*t,y=w*t,z=d*t,
         mode="lines",line=dict(color="red",width=5),
         **kw),1,1)
-    fig.add_trace(go.Scatter3d(x=[0,u],y=[0,w],z=[0,0],
-        mode="lines+markers",line=dict(color="blue",width=7),
+    fig.add_trace(go.Scatter3d(
+        x=[0,u,None,.82*u-.09*w,u,.82*u+.09*w],
+        y=[0,w,None,.82*w+.09*u,w,.82*w-.09*u],
+        z=[0,0,None,0,0,0], mode="lines",line=dict(color="blue",width=7),
         **kw),1,1)
     fig.add_trace(go.Scatter(x=t,y=z,mode="lines",
         line=dict(color="black"),**kw),1,2)
@@ -263,30 +262,24 @@ fig.update_yaxes(title_text="g(t)",range=[-4,12])
 # Independent controls share state in the exported HTML.
 steps_a=[dict(label=str(a),method="skip",args=[int(a)])
          for a in angles]
-steps_r=[dict(label=str(r),method="skip",args=[float(r)])
-         for r in radii]
 fig.update_layout(sliders=[
-    dict(active=3,steps=steps_a,y=-0.08,
-         currentvalue=dict(prefix="Angle (deg): ")),
-    dict(active=4,steps=steps_r,y=-0.23,
-         currentvalue=dict(prefix="Length: "))])
+    dict(active=9,steps=steps_a,y=-0.08,
+         currentvalue=dict(prefix="Angle (deg): "))])
 script = """
 const gd = document.getElementById('{plot_id}');
-let a = 3, r = 4;
+let a = 9;
 function refresh() {
-    const k = a*9+r;
+    const k = a;
     const visible = [true];
-    for(let i=0;i<216;i++)
+    for(let i=0;i<73;i++)
         for(let j=0;j<5;j++) visible.push(i===k);
-    const theta = a*15*Math.PI/180;
-    const d = r/4*(Math.cos(theta)+Math.sin(theta));
+    const theta = a*5*Math.PI/180;
+    const d = Math.cos(theta)+Math.sin(theta);
     Plotly.update(gd,{visible:visible},
         {title:{text:'Directional derivative = '+d.toFixed(4)}});
 }
 gd.on('plotly_sliderchange', e => {
-    if(e.slider.currentvalue.prefix.startsWith('Angle'))
-        a = Number(e.step.args[0])/15;
-    else r = Number(e.step.args[0])*4;
+    a = Number(e.step.args[0])/5;
     refresh();
 });
 refresh();
