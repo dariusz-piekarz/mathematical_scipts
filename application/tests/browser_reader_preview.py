@@ -912,6 +912,26 @@ with sync_playwright() as pw:
             assert error<1e-10,(identifier,values,error)
         host.locator('button').click()
 
+    # AT 05: adding an edge creates a cycle; filling kills its class.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/05-homologia-przestrzeni.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AT-05')", source)
+    host = box.locator('[data-plot-id="at_05_homology.html"]')
+    assert host.count()==1
+    host.locator('button').click()
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    controls = frame.locator('input[type=range]')
+    assert controls.count()==1
+    for stage in (0,1,2,1,0):
+        controls.first.evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",stage)
+        frame.locator('#plot .gtitle').filter(has_text=f'β₀=1, β₁={int(stage==1)}, β₂=0').wait_for(timeout=15000)
+        assert plot.evaluate("""(el,k)=>{
+            const d=el.data;
+            return d[0].visible===(k===2)&&d[3].visible===(k>=1)&&d[1].visible!==false&&d[2].visible!==false;
+        }""",stage)
+    host.locator('button').click()
+
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
