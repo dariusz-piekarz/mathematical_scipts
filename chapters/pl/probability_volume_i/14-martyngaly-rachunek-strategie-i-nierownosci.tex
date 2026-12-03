@@ -280,6 +280,44 @@ wnioskować o jej średniej wyłącznie na podstawie
 martyngałowości w skończonych chwilach.
 \end{przyklad}
 
+\begin{przyklad}[Interaktywna transformacja martyngałowa]
+Niech $S_n$ będzie symetrycznym błądzeniem losowym.
+Dla $a\in[0,1]$ wybieramy przewidywalną stawkę
+$H_k=1+a\operatorname{sgn}(S_{k-1})$ i rozważamy
+\[
+G_n=\sum_{k=1}^n H_k(S_k-S_{k-1}).
+\]
+Ponieważ $H_k$ jest ograniczona i mierzalna względem
+$\mathcal F_{k-1}$, proces $(G_n)$ jest martyngałem.
+Dla $a=0$ mamy $G_n=S_n$. Zmiana strategii wpływa
+na trajektorię, ale nie zmienia zerowej wartości oczekiwanej.
+
+\begin{lstlisting}[language=Python]
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+
+def figure(a=0.5, j=1):
+    seed = 12345 + 7919*(j-1)
+    s, g, h = [0], [0], []
+    for k in range(80):
+        stake = 1 + a*((s[-1]>0)-(s[-1]<0))
+        seed = (1664525*seed+1013904223) % 2**32
+        d = -1 if seed < 2**31 else 1
+        s.append(s[-1]+d)
+        g.append(g[-1]+stake*d)
+        h.append(stake)
+    fig = make_subplots(rows=2, cols=1, shared_xaxes=True)
+    fig.add_trace(go.Scatter(y=s, name="S"), row=1, col=1)
+    fig.add_trace(go.Scatter(y=g, name="G"), row=1, col=1)
+    fig.add_trace(go.Scatter(x=list(range(1,81)), y=h,
+                            line_shape="hv", name="H"),
+                  row=2, col=1)
+    return fig
+
+figure().write_html("rp1_14_martingale_transform.html")
+\end{lstlisting}
+\end{przyklad}
+
 \section{Rozkład Dooba i energia martyngału}
 
 \begin{twierdzenie}[Rozkład Dooba w czasie dyskretnym]
