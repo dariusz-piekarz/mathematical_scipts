@@ -8,7 +8,32 @@
   const axis=title=>({title,showbackground:true,backgroundcolor:"#f5f6f7",gridcolor:"#d5dbe0",zerolinecolor:"#b0b8bf",showspikes:false});
   const scene=(x="x",y="y",z="z")=>({xaxis:axis(x),yaxis:axis(y),zaxis:axis(z),aspectmode:"auto"});
   const base=(data,title,layout={})=>({data,layout:{title:{text:title,font:{size:16}},autosize:true,margin:{l:0,r:0,b:0,t:55},scene:scene(),...layout}});
-  const figures={
+  const sumPlot=(riemann)=>{
+      const tri=[[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]];
+      const edges=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+      const f=(x,y)=>(1+x+y)/3,t=lin(0,1,31);
+      const compute=([n,q=.35])=>{
+        const data=[],marks=[[],[],[]];let L=0,U=0,S=0;
+        const box=(x,y,X,Y,l,h,color,opacity,name,legend)=>{
+          const v=[[x,y,l],[X,y,l],[X,Y,l],[x,Y,l],[x,y,h],[X,y,h],[X,Y,h],[x,Y,h]];
+          data.push({type:"mesh3d",x:v.map(p=>p[0]),y:v.map(p=>p[1]),z:v.map(p=>p[2]),i:tri.map(p=>p[0]),j:tri.map(p=>p[1]),k:tri.map(p=>p[2]),color,opacity,flatshading:true,name,showlegend:legend});
+          const e=edges.flatMap(([i,j])=>[v[i],v[j],[null,null,null]]);
+          data.push({type:"scatter3d",mode:"lines",x:e.map(p=>p[0]),y:e.map(p=>p[1]),z:e.map(p=>p[2]),line:{color,width:2},showlegend:false,hoverinfo:"skip"});
+        };
+        for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+          const x=i/n,y=j/n,X=(i+1)/n,Y=(j+1)/n,l=f(x,y),h=f(X,Y),u=x+q/n,v=y+q/n,m=f(u,v),first=i===0&&j===0;
+          L+=l/n**2;U+=h/n**2;S+=m/n**2;
+          if(riemann){box(x,y,X,Y,0,m,"#397db5",.65,"Suma Riemanna",first);marks[0].push(u);marks[1].push(v);marks[2].push(m);}
+          else{box(x,y,X,Y,0,l,"#397db5",.8,"Suma dolna",first);box(x,y,X,Y,l,h,"#d97706",.22,"Nadwyżka sumy górnej",first);}
+        }
+        data.push(surface(t,t,grid(t,t,f),{colorscale:[[0,"#16834b"],[1,"#16834b"]],opacity:.48,name:"Wykres funkcji",showlegend:true}));
+        if(riemann)data.push({type:"scatter3d",mode:"markers",x:marks[0],y:marks[1],z:marks[2],marker:{color:"#b91c1c",size:4},name:"Punkty pośrednie"});
+        return {data,title:"n = "+n+(riemann?" | suma Riemanna = "+S.toFixed(4):" | dolna = "+L.toFixed(4)+" | górna = "+U.toFixed(4))+" | całka = 0.6667"};
+      };
+      const result=base(compute([2,.35]).data,compute([2,.35]).title,{scene:{...scene("x","y","z"),aspectmode:"data",uirevision:"sums",xaxis:{...axis("x"),range:[0,1]},yaxis:{...axis("y"),range:[0,1]},zaxis:{...axis("z"),range:[0,1.05]}}});
+      result.controls=[{label:"Liczba podziałów n",min:2,max:5,step:1,value:2}];if(riemann)result.controls.push({label:"Położenie punktu pośredniego",min:0,max:1,step:.05,value:.35});result.compute=compute;return result;
+    };
+    const figures={
     "am2_01_norm_balls.html":()=>{
       const a=lin(0,Math.PI,61),t=lin(0,2*Math.PI,121);
       // Exact planar faces; show only geometric edges, never face diagonals.
@@ -217,22 +242,8 @@
       result.data=result.compute(result.controls.map(c=>c.value)).data;
       return result;
     },
-    "am2_24_darboux.html":()=>{
-      const tri=[[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]];
-      const edges=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
-      const compute=([n])=>{const data=[];let sums=[0,0];
-      for(let panel=0;panel<2;panel++)for(let i=0;i<n;i++)for(let j=0;j<n;j++){
-        const x=i/n,y=j/n,X=(i+1)/n,Y=(j+1)/n,z=(1+x+y+2*panel/n)/3,sc=panel?"scene2":"scene"; sums[panel]+=z/(n*n);
-        const pts=[[x,y,0],[X,y,0],[X,Y,0],[x,Y,0],[x,y,z],[X,y,z],[X,Y,z],[x,Y,z]];
-        data.push({type:"mesh3d",scene:sc,x:pts.map(p=>p[0]),y:pts.map(p=>p[1]),z:pts.map(p=>p[2]),i:tri.map(t=>t[0]),j:tri.map(t=>t[1]),k:tri.map(t=>t[2]),intensity:pts.map(p=>p[2]),colorscale:"Viridis",cmin:0,cmax:1,showscale:false,flatshading:true,showlegend:false});
-        const xyz=edges.flatMap(([u,v])=>[pts[u],pts[v],[null,null,null]]);
-        data.push({type:"scatter3d",scene:sc,mode:"lines",x:xyz.map(p=>p[0]),y:xyz.map(p=>p[1]),z:xyz.map(p=>p[2]),line:{color:"#333",width:3},showlegend:false});
-      }
-      return {data,title:"n = "+n+" | suma dolna = "+sums[0].toFixed(4)+" | suma górna = "+sums[1].toFixed(4)+" | całka = 0.6667"};};
-      const panel=d=>({...scene("x","y","z"),domain:{x:d,y:[0,1]},aspectmode:"data",uirevision:"darboux",xaxis:{...axis("x"),range:[0,1]},yaxis:{...axis("y"),range:[0,1]},zaxis:{...axis("z"),range:[0,1.05]}});
-      const result=base(compute([2]).data,"Sumy Darboux",{scene:panel([0,.48]),scene2:panel([.52,1]),annotations:[{text:"Suma dolna",xref:"paper",yref:"paper",x:.24,y:1,showarrow:false},{text:"Suma górna",xref:"paper",yref:"paper",x:.76,y:1,showarrow:false}]});
-      result.controls=[{label:"Liczba podziałów n",min:2,max:5,step:1,value:2}];result.compute=compute;return result;
-    },
+    "am2_24_darboux.html":()=>sumPlot(false),
+    "am2_24_riemann.html":()=>sumPlot(true),
     "am2_24_local_volume.html":()=>{
       const faces=[[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]];
       const edges=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
