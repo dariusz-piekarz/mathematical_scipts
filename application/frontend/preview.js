@@ -263,6 +263,7 @@ function buildProsePreview(container, source, moduleId) {
 // Only explicitly registered repository figures can be opened.
 // TeX listings are inspected for a literal identifier, never evaluated.
 const ATLAS_AM2_PLOTS=Object.freeze({
+  'P1-06':'rp1_06_distributions.html',
   'AM2-01':'am2_01_norm_balls.html',
   'AM2-08':'am2_08_peaks.html',
   'AM2-09':'am2_09_sums.html',
