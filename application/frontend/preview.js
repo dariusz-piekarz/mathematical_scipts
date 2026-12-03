@@ -231,6 +231,7 @@ function buildProsePreview(container, source, moduleId) {
       if(command==='caption'){const caption=document.createElement('p');caption.className='preview-caption';parse(group()||'',caption,true);flush();parent().append(caption);continue;}
       if(['emph','textit','textbf','texttt','textrm','textnormal','underline','footnote'].includes(command)) {
         const value=group()||'', el=document.createElement(command==='textbf'?'strong':command==='emph'||command==='textit'?'em':command==='texttt'?'code':'span');
+        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='AT-25'){const id=value.replace(/\\_/g,'_');if(['at_25_vanishing_cycle.html','at_25_root_monodromy.html'].includes(id)){flush();addAtlasPlotHost(parent(),id,moduleId,'atlas');continue;}}
         if(command==='footnote')el.className='preview-footnote';parse(value,el,true);append(el);continue;
       }
       if(['ref','eqref','pageref','autoref','nameref','cref','Cref','vref','Vref','atlasref'].includes(command)) {
@@ -396,7 +397,15 @@ function addAtlasPlot(parent,source,moduleId){
     : plotModuleId==='AT-22' && /edges\s*=\s*Counter\(\)/.test(source) ? 'at_22_borel_moore.html'
     : plotModuleId==='AT-24' && /def\s+project\(u,v,r\)/.test(source) && /IntSlider\(min=0,max=1/.test(source) ? 'at_24_cone_perversity.html'
     : plotModuleId==='AT-26' && /def tau\(x\)/.test(source) ? 'at_26_legendre_periods.html'
-    : plotModuleId==='AT-26' && /def monodromy\(n\)/.test(source) ? 'at_26_legendre_monodromy.html' : null;
+    : plotModuleId==='AT-26' && /def monodromy\(n\)/.test(source) ? 'at_26_legendre_monodromy.html'
+    : plotModuleId==='AT-27' && /def stalk_dimensions\(/.test(source) ? 'at_27_punctured_disk.html'
+    : plotModuleId==='AT-27' && /def compact_arc\(/.test(source) ? 'at_27_compact_support.html'
+    : plotModuleId==='AT-28' && /def direction\(/.test(source) ? 'at_28_blowup_directions.html'
+    : plotModuleId==='AT-28' && /def intersection_form\(/.test(source) ? 'at_28_blowup_intersection.html'
+    : plotModuleId==='AT-29' && /def residue_edges\(/.test(source) ? 'at_29_inverse_limit.html'
+    : plotModuleId==='AT-29' && /def suspension\(/.test(source) ? 'at_29_suspension.html'
+    : plotModuleId==='AT-30' && /def tubular\(/.test(source) ? 'at_30_tubular_neighborhood.html'
+    : plotModuleId==='AT-30' && /def intersections\(/.test(source) ? 'at_30_transversality.html' : null;
   for(const id of ids){
   if(id!==notebookId&&!matches.some(m=>m[1]===id))continue;
   addAtlasPlotHost(parent,id,moduleId,'listing');
