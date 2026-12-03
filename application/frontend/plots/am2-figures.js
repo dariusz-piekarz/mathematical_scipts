@@ -115,10 +115,16 @@
       return base([surface(x,x,grid(x,x,(u,v)=>v+u*u),{colorscale:"Viridis",cmin:-2,cmax:2,scene:"scene"}),surface(x,x,grid(x,x,(u,v)=>v-u*u),{colorscale:"Viridis",cmin:-2,cmax:2,scene:"scene2"})],"Składowe funkcji i odwrotności",{scene:{...scene("x","y","f₂"),domain:{x:[0,.48],y:[0,1]}},scene2:{...scene("u","v","g₂"),domain:{x:[.52,1],y:[0,1]}}});
     },
     "am2_19_implicit.html":()=>{
-      const a=lin(Math.asin(.65),Math.PI,61),t=lin(0,2*Math.PI,121),r=lin(0,.65,41);
-      const X=t.map(u=>a.map(v=>Math.sin(v)*Math.cos(u))),Y=t.map(u=>a.map(v=>Math.sin(v)*Math.sin(u))),Z=t.map(()=>a.map(Math.cos));
-      const U=t.map(u=>r.map(v=>v*Math.cos(u))),V=t.map(u=>r.map(v=>v*Math.sin(u)));
-      return base([surface(X,Y,Z,{opacity:.38,colorscale:[[0,"#a4bacd"],[1,"#e9f1f7"]],name:"sfera",showlegend:true}),surface(U,V,t.map(()=>r.map(v=>Math.sqrt(1-v*v))),{colorscale:"Viridis",cmin:Math.sqrt(1-.65**2),cmax:1,name:"lokalny wykres",showlegend:true}),surface(U,V,t.map(()=>r.map(()=>1)),{opacity:.45,colorscale:[[0,"#cd9123"],[1,"#f5dfac"]],name:"płaszczyzna styczna",showlegend:true}),{type:"scatter3d",mode:"markers",x:[0],y:[0],z:[1],name:"p",marker:{color:"#aa4137",size:5}}],"Sfera i lokalny wykres",{scene:{...scene("x₁","x₂","y"),aspectmode:"data"}});
+      const t=lin(0,2*Math.PI,121),rho=lin(0,1,41);
+      const result=base([],"Sfera i lokalny wykres",{scene:{...scene("x₁","x₂","y"),aspectmode:"data",uirevision:"implicit"}});
+      result.controls=[{label:"Promień lokalnego wykresu",min:.1,max:.99,step:.01,value:.65},{label:"Gałąź (−1 dolna, +1 górna)",min:-1,max:1,step:2,value:1}];
+      result.compute=([R,s])=>{
+        const a=lin(Math.asin(R),Math.PI,61),r=rho.map(v=>R*v);
+        const X=t.map(u=>a.map(v=>Math.sin(v)*Math.cos(u))),Y=t.map(u=>a.map(v=>Math.sin(v)*Math.sin(u))),Z=t.map(()=>a.map(v=>s*Math.cos(v)));
+        const U=t.map(u=>r.map(v=>v*Math.cos(u))),V=t.map(u=>r.map(v=>v*Math.sin(u)));
+        return {data:[surface(X,Y,Z,{opacity:.38,colorscale:[[0,"#a4bacd"],[1,"#e9f1f7"]],name:"sfera",showlegend:true}),surface(U,V,t.map(()=>r.map(v=>s*Math.sqrt(1-v*v))),{colorscale:"Viridis",name:"lokalny wykres",showlegend:true}),surface(U,V,t.map(()=>r.map(()=>s)),{opacity:.45,colorscale:"YlOrRd",name:"płaszczyzna styczna",showlegend:true}),{type:"scatter3d",mode:"markers",x:[0],y:[0],z:[s],name:"p",marker:{color:"#aa4137",size:5}}],title:"Gałąź "+(s===1?"górna":"dolna")+" | min |∂F/∂y| = "+(2*Math.sqrt(1-R*R)).toFixed(3)};
+      };
+      return result;
     },
     "am2_20_rank.html":()=>{
       const x=lin(-1,1,61);
