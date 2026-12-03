@@ -747,6 +747,20 @@ def plotly_bundle():
                         headers={'Cache-Control': 'no-cache'})
 
 
+@app.get('/api/graphics/{filename}')
+def repository_graphic(filename: str):
+    """Serve explicitly registered repository images, never arbitrary files."""
+    allowed = {'am2_22_implicit_static.png'}
+    if filename not in allowed:
+        raise HTTPException(status_code=404, detail='Nieznany rysunek.')
+    root = ROOT.parent.resolve()
+    path = (root / filename).resolve()
+    if path.parent != root or not path.is_file():
+        raise HTTPException(status_code=404, detail='Brak pliku rysunku.')
+    return FileResponse(path, media_type='image/png',
+                        headers={'Cache-Control': 'no-cache'})
+
+
 @app.get('/api/modules/{module_id}/figures/{figure_id}.png')
 def preview_figure(module_id: str, figure_id: str):
     with db_connection() as con:
