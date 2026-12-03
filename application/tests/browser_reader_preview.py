@@ -1176,6 +1176,39 @@ with sync_playwright() as pw:
         }""",[k,phase]),(k,phase)
     host.locator('button').click()
 
+    # AT 20: negative gradient flow on the embedded torus.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/20-zwartosc-i-sklejanie-trajektorii-morse-a-podstawy-analityczne.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AT-20')", source)
+    host = box.locator('[data-plot-id="at_20_morse_flow.html"]')
+    assert host.count()==1
+    host.locator('button').click()
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    controls = frame.locator('input[type=range]')
+    assert controls.count()==3
+    for u,v,t in ((45,60,0),(45,60,8),(180,0,20),(270,300,12)):
+        for i,value in enumerate((u,v,t)):
+            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+        page.wait_for_timeout(500)
+        assert plot.evaluate("""(el,p)=>{
+            const [u,v,t]=p, tr=el.data[6], end=el.data[7];
+            const n=tr.x.length;
+            if(n!==Math.ceil(t/.025)+1)return false;
+            const a=u*Math.PI/180,b=v*Math.PI/180,r=2+.7*Math.cos(b);
+            if(Math.hypot(tr.x[0]-r*Math.cos(a),tr.y[0]-r*Math.sin(a),tr.z[0]-.7*Math.sin(b))>1e-8)return false;
+            let prev=Infinity;
+            for(let i=0;i<n;i++){
+                const x=tr.x[i],y=tr.y[i],z=tr.z[i],rho=Math.hypot(x,y);
+                if(!Number.isFinite(rho+z)||Math.abs((rho-2)**2+z*z-.49)>1e-8)return false;
+                const f=x/rho+(rho-2)/.7;
+                if(f>prev+1e-9)return false;
+                prev=f;
+            }
+            return Math.hypot(end.x[0]-tr.x[n-1],end.y[0]-tr.y[n-1],end.z[0]-tr.z[n-1])<1e-9;
+        }""",[u,v,t]),(u,v,t)
+    host.locator('button').click()
+
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
