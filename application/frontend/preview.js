@@ -382,8 +382,12 @@ function addAtlasPlot(parent,source,moduleId){
   const matches=[...source.matchAll(/^\s*fig\.write_html\("([a-z0-9_]+\.html)",\s*include_plotlyjs=True(?:,\s*post_script=script)?\s*\)\s*$/gm)];
   // Recognize this literal export form without executing the Python factory.
   matches.push(...source.matchAll(/^\s*figure\(\)\.write_html\("([a-z0-9_]+\.html)"\)\s*$/gm));
+  // Match the existing notebook-style listings to their registered browser figures.
+  const notebookId=plotModuleId==='AT-21' && /ax\.quiver\(r\*c,r\*s/.test(source) ? 'at_21_annulus_field.html'
+    : plotModuleId==='AT-22' && /cumulative_trapezoid\(f,x/.test(source) ? 'at_22_compact_support.html'
+    : plotModuleId==='AT-22' && /edges\s*=\s*Counter\(\)/.test(source) ? 'at_22_borel_moore.html' : null;
   for(const id of ids){
-  if(!matches.some(m=>m[1]===id))continue;
+  if(id!==notebookId&&!matches.some(m=>m[1]===id))continue;
   addAtlasPlotHost(parent,id,moduleId,'listing');
   }
 }
