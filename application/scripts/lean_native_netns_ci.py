@@ -472,7 +472,8 @@ def exercise_ollama_version(executable, pin, version, directory, host_pid, memor
         require(probe.write(b"private") == 7, "private home write failed")
     deadline = time.monotonic() + 60
     dependency_pins = pin_smoke_dependencies(executable, deadline)
-    print("ATLAS_DEPENDENCY_BASELINE: " + json.dumps(dependency_pins, sort_keys=True), flush=True)
+    print("ATLAS_DEPENDENCY_BASELINE: " + json.dumps(dependency_pins, sort_keys=True),
+          file=sys.stderr, flush=True)
     child_code = r"""
 import sys
 from pathlib import Path
