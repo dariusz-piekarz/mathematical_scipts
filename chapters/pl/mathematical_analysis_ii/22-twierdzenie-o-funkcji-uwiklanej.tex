@@ -354,106 +354,130 @@ Jeżeli $x_1^0=0$, to $|x_2^0|=1$ i analogicznie
 wyznaczamy $x_2$ jako funkcję $(x_1,y)$.
 \end{przyklad}
 
-\paragraph{Rysunek 3D: sfera, lokalny wykres i płaszczyzna styczna.}
-Na sferze jednostkowej wyróżniamy fragment górnej
-półsfery nad dyskiem o promieniu $0.65$.
-Pozostałą część sfery rysujemy dla kąta biegunowego
-$\alpha\in[\arcsin(0.65),\pi]$, aby nie nakładać
-dwóch powierzchni na wyróżnionym fragmencie. Płaszczyzna
-$y=1$ jest pokazana nad tym samym dyskiem; nie jest
-częścią sfery poza punktem styczności. Kod tworzy
-interaktywny wykres Plotly. W kodzie oś pionową
-nazywamy $y$, a dwie poziome $x_1,x_2$.
-Rysunek \ref{ma2:fig:implicit-sphere} przedstawia tę samą
-konstrukcję w wersji statycznej.
+\paragraph{Rysunek 3D: dwutorus i przekroje poziome.}
+Niech $q(x,y)=(x^2-1)^2+y^2$ oraz
+\[
+ H(x,y,z)=(q(x,y)-3/2)^2+z^2-1.
+\]
+Powierzchnia $H=0$ jest podwojeniem obszaru płaskiego
+$1/2\le q\le 5/2$, który ma dwa otwory. Jest więc
+gładką powierzchnią rodzaju $2$.
+Dla $|h|<1$ przekrój $z=h$ jest sumą poziomic
+$q=3/2\pm\sqrt{1-h^2}$. Wysokości krytyczne to
+$h=\pm\sqrt{3}/2$ oraz $h=\pm1$.
+Na regularnych przekrojach ekstrema funkcji $f(x,y,z)=x$
+występują w punktach, w których $y=0$.
+Rysunek \ref{ma2:fig:implicit-sphere} pokazuje przekrój $h=0$.
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=11cm,height=8cm,view={130}{28},axis equal image,axis lines=box,grid=major,major grid style={draw=gray!22},axis line style={gray!65},tick style={gray!65},
-xmin=-1.05,xmax=1.05,ymin=-1.05,ymax=1.05,zmin=-1.05,zmax=1.12,xlabel=$x_1$,ylabel=$x_2$,zlabel=$y$,colormap name=viridis,point meta min=-1,point meta max=1]
-\addplot3[surf,shader=interp,draw=none,z buffer=sort,opacity=.30,domain=0:360,domain y={asin(.65)}:180,samples=61,samples y=29,colormap={spheregray}{gray(0cm)=(0.45);gray(1cm)=(0.85)}] ({sin(y)*cos(x)},{sin(y)*sin(x)},{cos(y)});
-\addplot3[surf,shader=interp,draw=none,z buffer=sort,domain=0:360,domain y=0:.65,samples=61,samples y=23,point meta min=.7599,point meta max=1] ({y*cos(x)},{y*sin(x)},{sqrt(1-y*y)});
-\addplot3[surf,shader=interp,draw=none,opacity=.38,domain=0:360,domain y=0:.65,samples=61,samples y=2,point meta=0,point meta min=0,point meta max=1,colormap={plane}{rgb255(0cm)=(240,208,147);rgb255(1cm)=(246,221,167)}] ({y*cos(x)},{y*sin(x)},1);
-\addplot3[very thick,orange!85!black,domain=0:360,samples=73,samples y=1] ({.65*cos(x)},{.65*sin(x)},1);
-\addplot3[very thick,black,domain=0:360,samples=73,samples y=1] ({.65*cos(x)},{.65*sin(x)},{sqrt(1-.65*.65)});
-\addplot3[only marks,mark=*,mark size=2pt,red!70!black] coordinates {(0,0,1)} node[above] {$p$};
+\begin{axis}[width=.48\textwidth,height=6cm,view={125}{32},
+axis lines=box,xlabel=$x$,ylabel=$y$,zlabel=$z$,
+xmin=-1.7,xmax=1.7,ymin=-1.7,ymax=1.7,zmin=-1.1,zmax=1.1,
+colormap name=viridis,unbounded coords=jump]
+\foreach \sgn in {-1,1}{
+\addplot3[surf,shader=interp,draw=none,opacity=.35,
+domain=-1.61:1.61,domain y=-1.59:1.59,samples=49,samples y=49]
+{abs((x*x-1)^2+y*y-1.5)<=1 ? \sgn*sqrt(max(0,1-((x*x-1)^2+y*y-1.5)^2)) : nan};
+}
+\addplot3[surf,draw=none,opacity=.15,domain=-1.65:1.65,
+domain y=-1.65:1.65,samples=2,samples y=2] {0};
+\foreach \c/\l/\r in {2.5/-1.60659/1.60659,.5/-1.30656/-.541196,.5/.541196/1.30656}{
+\foreach \sgn in {-1,1}{
+\addplot3[orange!80!black,thick,domain=\l:\r,samples=101,samples y=1]
+(x,{\sgn*sqrt(max(0,\c-(x*x-1)^2))},0);
+}}
+\addplot3[only marks,red,mark=*] coordinates
+{(-1.60659,0,0)(1.60659,0,0)(-1.30656,0,0)(-.541196,0,0)(.541196,0,0)(1.30656,0,0)};
+\end{axis}
+\begin{axis}[at={(.49\textwidth,0)},anchor=south west,
+width=.48\textwidth,height=6cm,axis equal image,
+xmin=-1.7,xmax=1.7,ymin=-1.7,ymax=1.7,xlabel=$x$,ylabel=$y$,grid=major]
+\foreach \c/\l/\r in {2.5/-1.60659/1.60659,.5/-1.30656/-.541196,.5/.541196/1.30656}{
+\foreach \sgn in {-1,1}{
+\addplot[orange!80!black,thick,domain=\l:\r,samples=101]
+{\sgn*sqrt(max(0,\c-(x*x-1)^2))};
+}}
+\addplot[only marks,red,mark=*] coordinates
+{(-1.60659,0)(1.60659,0)(-1.30656,0)(-.541196,0)(.541196,0)(1.30656,0)};
 \end{axis}
 \end{tikzpicture}
-\caption{Sfera jednostkowa: wyróżniony lokalny wykres (Viridis, czarny obrys), fragment płaszczyzny stycznej w $(0,0,1)$ (złoty) i punkt styczności $p$ (czerwony).}
+\caption{Dwutorus i przekrój poziomy $z=0$; czerwone punkty oznaczają ekstrema lokalne funkcji $x$ na krzywych przekroju.}
 \label{ma2:fig:implicit-sphere}
 \end{figure}
 
 \begin{lstlisting}[language=Python]
 import numpy as np
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
-a = np.linspace(np.arcsin(0.65), np.pi, 61)
-t = np.linspace(0, 2*np.pi, 121)
-A, T = np.meshgrid(a, t)
-fig = go.Figure()
-fig.add_trace(go.Surface(
-    x=np.sin(A)*np.cos(T), y=np.sin(A)*np.sin(T),
-    z=np.cos(A), opacity=0.38,
-    colorscale=[[0, "#a4bacd"], [1, "#e9f1f7"]],
-    showscale=False, name="Sfera", showlegend=True))
-r = np.linspace(0, 0.65, 41)
-R, T = np.meshgrid(r, t)
-X, Y = R*np.cos(T), R*np.sin(T)
-fig.add_trace(go.Surface(x=X, y=Y,
-    z=np.sqrt(1-R**2),
-    colorscale="Viridis", 
-    showscale=False, name="Lokalny wykres", showlegend=True))
-fig.add_trace(go.Surface(x=X, y=Y,
-    z=np.ones_like(R), opacity=0.45,
-    colorscale="YlOrRd",
-    showscale=False, name="Plaszczyzna styczna", showlegend=True))
-fig.add_trace(go.Scatter3d(x=[0], y=[0], z=[1],
-    mode="markers", name="p",
-    marker=dict(color="#aa4137", size=5)))
-fig.update_layout(scene=dict(aspectmode="data",
-    xaxis_title="x1", yaxis_title="x2", zaxis_title="y"))
-axis_style = dict(showbackground=True,
-    backgroundcolor="#f5f6f7", gridcolor="#d5dbe0",
-    zerolinecolor="#b0b8bf", showspikes=False)
-fig.update_scenes(xaxis=axis_style, yaxis=axis_style,
-                  zaxis=axis_style)
-fig.update_scenes(uirevision="implicit")
-script = """
-const gd=document.getElementById('{plot_id}');
-const box=document.createElement('div'); gd.before(box);
-function slider(label,min,max,step,value){
-  const l=document.createElement('label');
-  l.textContent=label+' ';
-  const s=document.createElement('input');
-  Object.assign(s,{type:'range',min,max,step,value});
-  const out=document.createElement('span');
-  l.append(s,out); box.append(l);
-  s.addEventListener('input',update); return [s,out];
-}
-const R=slider('Promien',.1,.99,.01,.65);
-const S=slider('Galaz',-1,1,2,1);
-const lin=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
-function update(){
-  const r=+R[0].value,s=+S[0].value;
-  R[1].textContent=r; S[1].textContent=s;
-  const t=lin(0,2*Math.PI,121),a=lin(Math.asin(r),Math.PI,61);
-  const q=lin(0,r,41),grid=(v,f)=>t.map(u=>v.map(w=>f(u,w)));
-  const X=grid(q,(u,w)=>w*Math.cos(u));
-  const Y=grid(q,(u,w)=>w*Math.sin(u));
-  Plotly.update(gd,{
-    x:[grid(a,(u,w)=>Math.sin(w)*Math.cos(u)),X,X],
-    y:[grid(a,(u,w)=>Math.sin(w)*Math.sin(u)),Y,Y],
-    z:[grid(a,(u,w)=>s*Math.cos(w)),
-       grid(q,(u,w)=>s*Math.sqrt(1-w*w)),grid(q,()=>s)]
-  },{'title.text':'Galaz '+(s===1?'gorna':'dolna')
-    +' | min |dF/dy| = '+(2*Math.sqrt(1-r*r)).toFixed(3)},[0,1,2]);
-  Plotly.restyle(gd,{z:[[s]]},[3]);
-}
-update();
-"""
-fig.write_html("am2_19_implicit.html", include_plotlyjs=True,
-    post_script=script)
+x = np.linspace(-1.65, 1.65, 81)
+z = np.linspace(-1.05, 1.05, 61)
+Z, Y, X = np.meshgrid(z, x, x, indexing="ij")
+V = ((X**2-1)**2+Y**2-1.5)**2+Z**2-1
+fig = make_subplots(rows=1, cols=2,
+    specs=[[{"type":"scene"},{"type":"xy"}]],
+    column_widths=[.56,.44])
+fig.add_trace(go.Isosurface(x=X.ravel(),
+    y=Y.ravel(), z=Z.ravel(), value=V.ravel(),
+    isomin=0, isomax=0, surface_count=1,
+    caps=dict(x_show=False,y_show=False,z_show=False),
+    opacity=.35, colorscale="Viridis",
+    showscale=False),row=1,col=1)
+def section(h):
+    d = np.sqrt(max(0,1-h*h))
+    cx,cy,ex,ey = [],[],[],[]
+    for c in ([1.5] if d<1e-9 else [1.5-d,1.5+d]):
+        B = np.sqrt(1+np.sqrt(c))
+        A = np.sqrt(max(0,1-np.sqrt(c)))
+        intervals = [(-B,-A),(A,B)] if c<1 else [(-B,B)]
+        for l,r in intervals:
+            u = np.linspace(l,r,241)
+            v = np.sqrt(np.maximum(0,c-(u*u-1)**2))
+            cx.extend([*u,*u[::-1],l,None])
+            cy.extend([*v,*(-v[::-1]),0,None])
+            ex.extend([l,r]); ey.extend([0,0])
+    return cx,cy,ex,ey
+def traces(h):
+    cx,cy,ex,ey = section(h)
+    line = dict(color="#b45309",width=3)
+    marker = dict(color="#b91c1c",size=6)
+    return [
+        go.Surface(x=[-1.7,1.7],y=[-1.7,1.7],
+            z=[[h,h],[h,h]],opacity=.22,
+            colorscale=[[0,"#eab308"],[1,"#eab308"]],
+            showscale=False),
+        go.Scatter3d(x=cx,y=cy,
+            z=[h if u is not None else None for u in cx],
+            mode="lines",line=line),
+        go.Scatter3d(x=ex,y=ey,z=[h]*len(ex),
+            mode="markers",marker=marker),
+        go.Scatter(x=cx,y=cy,mode="lines",line=line),
+        go.Scatter(x=ex,y=ey,mode="markers",marker=marker)]
+for i,t in enumerate(traces(0)):
+    fig.add_trace(t,row=1,col=1 if i<3 else 2)
+frames=[]
+for h in sorted(set(np.linspace(-1,1,101).tolist()
+                    +[-np.sqrt(3)/2,np.sqrt(3)/2])):
+    frames.append(go.Frame(name=str(h),data=traces(h),
+        traces=[1,2,3,4,5]))
+fig.frames=frames
+fig.update_layout(showlegend=False,
+    scene=dict(aspectmode="data",uirevision="implicit",
+        xaxis=dict(range=[-1.8,1.8]),
+        yaxis=dict(range=[-1.8,1.8]),
+        zaxis=dict(range=[-1.1,1.1])),
+    xaxis=dict(range=[-1.8,1.8],title="x"),
+    yaxis=dict(range=[-1.8,1.8],title="y",scaleanchor="x"),
+    sliders=[dict(active=next(i for i,f in enumerate(frames)
+        if float(f.name)==0),currentvalue=dict(prefix="h = "),
+        steps=[dict(label=f"{float(f.name):.3f}",
+            method="animate",args=[[f.name],
+            dict(mode="immediate",frame=dict(duration=0,
+            redraw=True),transition=dict(duration=0))])
+            for f in frames])])
+fig.write_html("am2_19_implicit.html",include_plotlyjs=True)
 \end{lstlisting}
 
 \begin{przyklad}[Brak jednoznaczności i brak istnienia]
