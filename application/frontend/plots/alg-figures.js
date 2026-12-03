@@ -42,5 +42,18 @@ globalThis.atlasALGFigures={
     };
     const initial=compute([1,35]);
     return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},xaxis:{range:[-4,4],title:"x"},yaxis:{range:[-4,4],title:"y",scaleanchor:"x"},margin:{l:45,r:20,b:55,t:55},legend:{orientation:"h",y:-.15},uirevision:"eigenvectors"},controls:[{label:"Parametr t",min:-2,max:2,step:.1,value:1},{label:"Kąt wektora (°)",min:0,max:360,step:1,value:35}],compute};
+  },
+  "alg_15_svd.html":()=>{
+    const compute=([alpha,beta,sigma,stage])=>{
+      const a=alpha*Math.PI/180,b=beta*Math.PI/180;
+      const rot=(x,y,t)=>[x*Math.cos(t)-y*Math.sin(t),x*Math.sin(t)+y*Math.cos(t)];
+      const transform=(x,y)=>{if(stage>=1)[x,y]=rot(x,y,-b);if(stage>=2){x*=2;y*=sigma;}if(stage>=3)[x,y]=rot(x,y,a);return [x,y];};
+      const circle=Array.from({length:121},(_,i)=>[Math.cos(i*Math.PI/60),Math.sin(i*Math.PI/60)]);
+      const curve=(p,name,color)=>({type:"scatter",mode:"lines",x:p.map(v=>v[0]),y:p.map(v=>v[1]),line:{color,width:3},name});
+      const arrow=(v,name,color)=>({type:"scatter",mode:"lines+markers",x:[0,v[0]],y:[0,v[1]],line:{color,width:4},marker:{size:[0,10],symbol:["circle","arrow"],angleref:"previous",color},name});
+      return {data:[curve(circle,"Okrąg jednostkowy","#94a3b8"),curve(circle.map(v=>transform(...v)),"Obraz","#2563eb"),arrow(transform(Math.cos(b),Math.sin(b)),"Pierwszy kierunek singularny","#059669"),arrow(transform(-Math.sin(b),Math.cos(b)),"Drugi kierunek singularny","#d97706")],title:["Wejście","Vᵀ: obrót","Σ: skalowanie","U: obrót końcowy"][stage]+" | σ₁ = 2 | σ₂ = "+sigma.toFixed(2)};
+    };
+    const initial=compute([35,25,1,3]);
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},xaxis:{range:[-2.5,2.5],title:"x"},yaxis:{range:[-2.5,2.5],title:"y",scaleanchor:"x"},margin:{l:45,r:20,b:55,t:55},legend:{orientation:"h",y:-.15},uirevision:"svd"},controls:[{label:"Kąt U (°)",min:-180,max:180,step:5,value:35},{label:"Kąt V (°)",min:-180,max:180,step:5,value:25},{label:"Druga wartość singularna",min:0,max:2,step:.1,value:1},{label:"Etap (0–3)",min:0,max:3,step:1,value:3}],compute};
   }
 };
