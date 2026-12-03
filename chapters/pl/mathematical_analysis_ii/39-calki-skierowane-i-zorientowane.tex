@@ -1219,6 +1219,54 @@ Całka zmienia znak po odwróceniu orientacji
 \label{ma2:fig:line-circle}
 \end{figure}
 
+\paragraph{Wizualizacja interaktywna.}
+Na okręgu jednostkowym pole $F(x,y)=(-y,x)$
+ma normę jeden. Zmiana orientacji odwraca jednostkowy
+wektor styczny $T$ oraz znak skalarnego rzutu
+$\langle F,T\rangle$, lecz nie zmienia wektorowego
+rzutu $\langle F,T\rangle T$.
+Całka przyjmuje odpowiednio wartości $2\pi$ i $-2\pi$.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+t = np.linspace(0,2*np.pi,161)
+fig = go.Figure(go.Scatter(x=np.cos(t),y=np.sin(t),
+    mode="lines",name="Okrag"))
+def arrows(points,color,name):
+    x,y = [],[]
+    for u,v,p,q in points:
+        a,b = u+p,v+q
+        h = np.arctan2(q,p)
+        x.extend([u,a,None,a-.08*np.cos(h-.5),
+                  a,a-.08*np.cos(h+.5),None])
+        y.extend([v,b,None,b-.08*np.sin(h-.5),
+                  b,b-.08*np.sin(h+.5),None])
+    return go.Scatter(x=x,y=y,mode="lines",
+                      line=dict(color=color),name=name)
+fig.add_trace(arrows([(i*.6,j*.6,-j*.12,i*.12)
+    for i in range(-2,3) for j in range(-2,3) if i or j],
+    "gray","F"))
+u,v = np.cos(t[::20][:8]),np.sin(t[::20][:8])
+for sign,color in [(1,"green"),(-1,"red")]:
+    d = arrows(zip(u,v,-sign*.32*v,sign*.32*u),color,"T")
+    d.visible = sign==1
+    fig.add_trace(d)
+fig.add_trace(arrows(zip(1.08*u,1.08*v,-.23*v,.23*u),
+    "orange","Rzut wektorowy (F.T)T"))
+steps = [dict(label=label,method="update",
+    args=[dict(visible=[True,True,sign==1,sign==-1,True]),
+          dict(title=f"F.T = {sign}; I = {sign*2*np.pi:.5f}")])
+    for sign,label in [(1,"Dodatnia"),(-1,"Ujemna")]]
+fig.update_layout(title="F.T = 1; I = 6.28319",
+    xaxis=dict(range=[-1.65,1.65]),
+    yaxis=dict(range=[-1.65,1.65],scaleanchor="x"),
+    sliders=[dict(active=0,steps=steps)])
+fig.write_html("am2_39_circulation.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
+
 \begin{przyklad}[Pole o równych pochodnych mieszanych bez funkcji pierwotnej]
 \label{ma2:ex:line-punctured-plane}
 Na $U=\R^2\setminus\{(0,0)\}$ połóżmy
