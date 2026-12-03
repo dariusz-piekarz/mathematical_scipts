@@ -118,6 +118,15 @@ function buildProsePreview(container, source, moduleId) {
       if(text[i]!=='\\'){const start=i;while(i<text.length && !/[\\$%\n{}]/.test(text[i]))i++;append(text.slice(start,i).replace(/~/g,'\u00a0').replace(/---/g,'—').replace(/--/g,'–'));continue;}
       i++;
       const commandStart=i-1;
+      // TeX text accents, including braced and unbraced forms.
+      const accents={'"':'\u0308',"'":'\u0301','`':'\u0300','^':'\u0302','~':'\u0303','=':'\u0304','.':'\u0307','c':'\u0327','v':'\u030c','u':'\u0306','H':'\u030b','r':'\u030a','k':'\u0328'};
+      const accent=text[i];
+      if(Object.hasOwn(accents,accent)&&(!/[a-zA-Z]/.test(accent)||!/[a-zA-Z]/.test(text[i+1]||''))){
+        i++;whitespace();
+        const base=text[i]==='{'?group():text.startsWith('\\i',i)?(i+=2,'i'):text.startsWith('\\j',i)?(i+=2,'j'):text[i++];
+        if(base)append((base+accents[accent]).normalize('NFC'));
+        continue;
+      }
       const match=at(/[a-zA-Z]+\*?/y,text,i);
       if(!match){const symbol=text[i++];append(symbol==='\\'?' ':symbol==='%'?'%':symbol==='&'?'&':symbol==='$'?'$':symbol||'');continue;}
       const command=match[0].replace(/\*$/,'');i+=match[0].length;
