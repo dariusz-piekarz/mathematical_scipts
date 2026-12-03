@@ -130,6 +130,22 @@
       result.compute=([a,b])=>({data:[f,surface(x,x,grid(x,x,(u,v)=>2*a*u+4*b*v-a*a-2*b*b),{colorscale:"Oranges",opacity:.55}),{type:"scatter3d",mode:"markers",x:[a],y:[b],z:[a*a+2*b*b],marker:{color:"red",size:6}}],title:"Gradient = ("+(2*a).toFixed(2)+", "+(4*b).toFixed(2)+")"});
       return result;
     },
+    "am2_40_gauss.html":()=>{
+      const t=lin(0,Math.PI,41),p=lin(0,2*Math.PI,81);
+      const compute=([R])=>{
+        const X=t.map(a=>p.map(b=>R*Math.sin(a)*Math.cos(b))),Y=t.map(a=>p.map(b=>R*Math.sin(a)*Math.sin(b))),Z=t.map(a=>p.map(()=>R*Math.cos(a)));
+        const data=[{type:"surface",x:X,y:Y,z:Z,opacity:.27,colorscale:"Blues",showscale:false,name:"Sfera"}];
+        const cone=(name,color,pts,scale)=>({type:"cone",name,x:pts.map(p=>p[0]),y:pts.map(p=>p[1]),z:pts.map(p=>p[2]),u:pts.map(p=>p[0]*scale),v:pts.map(p=>p[1]*scale),w:pts.map(p=>p[2]*scale),anchor:"tail",sizemode:"absolute",sizeref:.25,colorscale:[[0,color],[1,color]],showscale:false,showlegend:true});
+        const inside=[],boundary=[];
+        for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++)if(i*i+j*j+k*k<=5&&(i||j||k))inside.push([i*R/3,j*R/3,k*R/3]);
+        for(const a of [Math.PI/6,Math.PI/3,Math.PI/2,2*Math.PI/3,5*Math.PI/6])for(let k=0;k<8;k++){const b=k*Math.PI/4;boundary.push([R*Math.sin(a)*Math.cos(b),R*Math.sin(a)*Math.sin(b),R*Math.cos(a)]);}
+        data.push(cone("Pole wewnątrz","#2563eb",inside,1),cone("Pole na brzegu","#d97706",boundary,1));
+        const flux=4*Math.PI*R**3;
+        return {data,title:"div F = 3 | całka objętościowa = strumień = "+flux.toFixed(5)};
+      };
+      const initial=compute([1]),result=base(initial.data,initial.title,{scene:{...scene(),aspectmode:"cube",uirevision:"gauss",xaxis:{...axis("x"),range:[-2.5,2.5]},yaxis:{...axis("y"),range:[-2.5,2.5]},zaxis:{...axis("z"),range:[-2.5,2.5]}},showlegend:true});
+      result.controls=[{label:"Promień R",min:.5,max:2,step:.1,value:1}];result.compute=compute;return result;
+    },
     "am2_40_stokes.html":()=>{
       const t=lin(0,2*Math.PI,81),r=lin(0,1,41);
       const compute=([h,orientation])=>{
