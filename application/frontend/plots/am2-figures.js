@@ -46,10 +46,16 @@
       return base(data,"Sumy częściowe",{scene:axes});
     },
     "am2_11_paths.html":()=>{
-      const x=lin(-1,1,161),data=[surface(x,x,grid(x,x,(u,v)=>u===0&&v===0?null:u*u*v/(u**4+v*v)),{colorscale:"Viridis",cmin:-.5,cmax:.5,connectgaps:false})];
-      for(const t of [lin(-1,-.001,301),lin(.001,1,301)])data.push(line(t,t.map(v=>v*v),t.map(()=>.5),"y=x²","black"));
-      data.push({type:"scatter3d",mode:"markers",x:[0],y:[0],z:[0],name:"f(0,0)=0"});
-      return base(data,"Granice wzdłuż krzywych");
+      const x=lin(.025,.75,81),c=lin(-2,2,81),t=lin(.001,.75,201);
+      const f=surface(grid(x,c,u=>u),grid(x,c,(u,v)=>v*u*u),grid(x,c,(u,v)=>v/(1+v*v)),{opacity:.65,cmin:-.5,cmax:.5});
+      const origin={type:"scatter3d",mode:"markers",x:[0],y:[0],z:[0],name:"f(0,0)=0"};
+      const result=base([f,origin],"Granice wzdłuż krzywych",{scene:{...scene(),uirevision:"paths",zaxis:{...axis("f(x,y)"),range:[-.6,.6]}}});
+      result.controls=[{label:"Parametr c w y = cx²",min:-2,max:2,step:.05,value:1}];
+      result.compute=([a])=>{
+        const z=a/(1+a*a);
+        return {data:[f,origin,line(t,t.map(u=>a*u*u),t.map(()=>z),"y = cx²","red"),{type:"scatter3d",mode:"markers",x:[0],y:[0],z:[z],marker:{symbol:"circle-open",size:6,color:"red"},name:"Granica"}],title:"Granica wzdłuż y = "+a.toFixed(2)+"x²: "+z.toFixed(4)};
+      };
+      return result;
     },
     "am2_12_direction.html":()=>{
       const x=lin(-2,2,81),t=lin(-1,1,201);
@@ -61,6 +67,20 @@
         const X=t.map(q=>u*q),Y=t.map(q=>v*q),Z=t.map(q=>(u*u+2*v*v)*q*q+d*q),T=t.map(q=>d*q);
         return {data:[data[0],line(X,Y,Z,"przekrój","black"),line(X,Y,T,"styczna","red"),{...line([0,u],[0,v],[0,0],"wektor","blue"),mode:"lines+markers"},{type:"scatter",x:t,y:Z,name:"g(t)",line:{color:"black"}},{type:"scatter",x:t,y:T,name:"styczna",line:{color:"red"}}],title:"Pochodna kierunkowa = "+d.toFixed(4)};
       };
+      return result;
+    },
+    "am2_15_tangent_plane.html":()=>{
+      const x=lin(-2,2,61),f=surface(x,x,grid(x,x,(u,v)=>u*u+2*v*v),{opacity:.8});
+      const result=base([f],"Płaszczyzna styczna",{scene:{...scene(),uirevision:"tangent"}});
+      result.controls=[{label:"a",min:-1,max:1,step:.1,value:0},{label:"b",min:-1,max:1,step:.1,value:0}];
+      result.compute=([a,b])=>({data:[f,surface(x,x,grid(x,x,(u,v)=>2*a*u+4*b*v-a*a-2*b*b),{colorscale:"Oranges",opacity:.55}),{type:"scatter3d",mode:"markers",x:[a],y:[b],z:[a*a+2*b*b],marker:{color:"red",size:6}}],title:"Gradient = ("+(2*a).toFixed(2)+", "+(4*b).toFixed(2)+")"});
+      return result;
+    },
+    "am2_37_surface_projection.html":()=>{
+      const x=lin(0,1,25),p=surface(x,x,grid(x,x,()=>0),{colorscale:"Blues",opacity:.65});
+      const result=base([p],"Pole powierzchni",{scene:{...scene(),uirevision:"projection",zaxis:{...axis("z"),range:[0,4]}}});
+      result.controls=[{label:"Nachylenie a",min:0,max:3,step:.25,value:1}];
+      result.compute=([a])=>({data:[p,surface(x,x,grid(x,x,u=>1+a*u),{colorscale:"Oranges"})],title:"Pole = "+Math.hypot(1,a).toFixed(4)});
       return result;
     },
     "am2_13_frechet.html":()=>{
