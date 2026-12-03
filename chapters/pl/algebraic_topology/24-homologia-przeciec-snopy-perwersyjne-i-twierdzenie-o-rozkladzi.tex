@@ -240,6 +240,56 @@ To pierwszy przykład, w którym dwie środkowe
 perwersyjności wykrywają różne dane.
 \end{przyklad}
 
+\paragraph{Wizualizacja dopuszczalności stożkowania.}
+Realizujemy torus w $\R^3$ przez parametryzację
+\[
+ T(u,v)=((2+0{,}65\cos v)\cos u,
+ (2+0{,}65\cos v)\sin u,0{,}65\sin v).
+\]
+Stożek realizujemy w $\R^4$ jako punkty
+$(rT(u,v),1-r)$ dla $0\le r<1$.
+Na wykresie stosujemy liniowy rzut
+$(a,b,c,d)\mapsto(a,b,d+0{,}2c)$.
+Rzut nie musi być różnowartościowy; nie utożsamiamy
+jego obrazu ze stożkiem jako przestrzenią topologiczną.
+Niebieski cykl $z$ odpowiada parametrom $r=0{,}8$,
+$v=0$ i $u\in[0,2\pi]$. Jego stożek ma wymiar $2$
+i spotyka wierzchołek w wymiarze $0$.
+Warunek dopuszczalności to $0\le 2-3+\bar p(3)$,
+a brzeg stożka omija wierzchołek.
+Zatem dla $\bar p(3)=0$ stożek jest niedopuszczalny
+(kolor czerwony), a dla $\bar p(3)=1$ dopuszczalny
+(kolor zielony). W obu przypadkach geometria jest ta sama.
+
+\begin{lstlisting}[language=Python]
+import numpy as np
+import matplotlib.pyplot as plt
+from ipywidgets import interact, IntSlider
+
+t = np.linspace(0,2*np.pi,81)
+u,v = np.meshgrid(t,t)
+def project(u,v,r):
+    return (r*(2+.65*np.cos(v))*np.cos(u),
+            r*(2+.65*np.cos(v))*np.sin(u),
+            1-r+.13*r*np.sin(v))
+
+@interact(p=IntSlider(min=0,max=1,value=0))
+def show(p):
+    fig = plt.figure(figsize=(7,6))
+    ax = fig.add_subplot(projection="3d")
+    ax.plot_surface(*project(u,v,.8),
+                    color="gray",alpha=.25)
+    ax.plot(*project(t,0,.8),color="blue",lw=3)
+    a,r = np.meshgrid(t,np.linspace(0,.8,21))
+    ax.plot_surface(*project(a,0,r),
+                    color="green" if p else "red",
+                    alpha=.45)
+    ax.scatter(0,0,1,color="red")
+    ax.set_box_aspect((4.5,4.5,1))
+    ax.set_title(f"p(3) = {p}")
+    plt.show()
+\end{lstlisting}
+
 \section{Dualność przecięcia i przykład zawieszenia torusa}
 \begin{twierdzenie}[Dualność Goresky'ego--MacPhersona]
 \label{thm:ih-duality-xiii}
