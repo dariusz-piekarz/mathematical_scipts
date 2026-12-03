@@ -21,5 +21,15 @@ globalThis.atlasRPFigures={
     };
     const initial=compute([0,5]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"u (jednostajny na [0,1])",range:[0,1]},yaxis:{title:"Wartość",rangemode:"tozero"},margin:{l:55,r:20,t:90,b:55}},controls:[{label:"Przykład",min:0,max:2,step:1,value:0,format:v=>["Bernoulli","Impuls","Identyczny rozkład"][v]},{label:"Indeks n",min:2,max:100,step:1,value:5}],compute};
+  },
+  "rp1_08_lln.html":()=>{
+    const samples=Array.from({length:2000},(_,i)=>{let x=(i+1)>>>0;x=Math.imul(x^(x>>>16),0x45d9f3b);x=Math.imul(x^(x>>>16),0x45d9f3b);return ((x^(x>>>16))>>>0)/4294967296;});
+    const compute=([p,n])=>{
+      const x=[],y=[],lo=[],hi=[];let sum=0;
+      for(let i=1;i<=n;i++){sum+=Number(samples[i-1]<p);x.push(i);y.push(sum/i);const d=Math.sqrt(p*(1-p)/i);lo.push(Math.max(0,p-d));hi.push(Math.min(1,p+d));}
+      return {data:[{type:"scatter",mode:"lines",x,y:lo,line:{width:0},showlegend:false},{type:"scatter",mode:"lines",x,y:hi,fill:"tonexty",fillcolor:"rgba(148,163,184,.25)",line:{width:0},name:"± jedno odchylenie standardowe"},{type:"scatter",mode:"lines",x,y,name:"Średnia empiryczna",line:{color:"#2563eb"}},{type:"scatter",mode:"lines",x:[1,n],y:[p,p],name:"Wartość oczekiwana",line:{color:"#dc2626",dash:"dash"}}],title:"Prawo wielkich liczb — średnia = "+y[n-1].toFixed(3)};
+    };
+    const initial=compute([.5,500]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Liczba prób"},yaxis:{title:"Średnia",range:[0,1]},margin:{l:55,r:20,t:55,b:55}},controls:[{label:"Prawdopodobieństwo sukcesu",min:.1,max:.9,step:.05,value:.5},{label:"Liczba prób",min:50,max:2000,step:50,value:500}],compute};
   }
 };
