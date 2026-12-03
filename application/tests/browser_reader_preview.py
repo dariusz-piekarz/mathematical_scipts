@@ -883,6 +883,35 @@ with sync_playwright() as pw:
         assert error<1e-10,(azimuth,polar,basis,error)
     host.locator('button').click()
 
+    # AT 04: homotopy relative to endpoints and circle covering.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/04-homotopia-nakrycia-i-komorkowe-modele-przestrzeni.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AT-04')", source)
+    for identifier,cases in (
+        ('homotopy',[(0,.5),(.5,.3),(1,.5),(.25,0),(.75,1)]),
+        ('covering',[(0,),(.25,),(-.5,),(1,),(2,),(-2,)]),
+    ):
+        host = box.locator(f'[data-plot-id="at_04_{identifier}.html"]')
+        assert host.count()==1
+        host.locator('button').click()
+        frame = host.frame_locator('iframe')
+        plot = frame.locator('#plot[data-ready=true]')
+        plot.wait_for(timeout=60000)
+        controls = frame.locator('input[type=range]')
+        assert controls.count()==len(cases[0])
+        for values in cases:
+            for k,value in enumerate(values):
+                controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+            page.wait_for_timeout(500)
+            error=plot.evaluate("""(el,p)=>{
+                const [id,s,t]=p,d=el.data;
+                if(id==='homotopy'){
+                    return Math.max(...d[2].x.map((x,i)=>Math.abs(d[2].y[i]-(1-2*s)*Math.sin(Math.PI*x))),Math.abs(d[2].y[0]),Math.abs(d[2].y.at(-1)),Math.abs(d[4].x[1]-t),Math.abs(d[4].y[1]-(1-2*s)*Math.sin(Math.PI*t)));
+                }
+                return Math.max(Math.abs(d[3].x[0]-s),Math.abs(d[4].x[0]-Math.cos(2*Math.PI*s)),Math.abs(d[4].y[0]-1.5-Math.sin(2*Math.PI*s)));
+            }""",[identifier,*values])
+            assert error<1e-10,(identifier,values,error)
+        host.locator('button').click()
+
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
