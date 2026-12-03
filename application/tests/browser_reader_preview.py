@@ -1123,6 +1123,32 @@ with sync_playwright() as pw:
         }""",list(values)),values
     host.locator('button').click()
 
+    # AT 18: Morse sublevels and critical heights.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/18-homologia-morse-a-od-punktow-krytycznych-do-homologii-singular.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AT-18')", source)
+    host = box.locator('[data-plot-id="at_18_morse.html"]')
+    assert host.count()==1
+    host.locator('button').click()
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    controls = frame.locator('input[type=range]')
+    assert controls.count()==1
+    for h in (-3,-2.7,-2,-1.3,0,1.3,2,2.7,3):
+        controls.nth(0).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",h)
+        page.wait_for_timeout(700)
+        assert plot.evaluate("""(el,h)=>{
+            const [g,s,c,d,k]=el.data;
+            if(!g.x.every((row,i)=>row.every((x,j)=>x<=h?s.x[i][j]===x:s.x[i][j]===null)))return false;
+            for(const f of [c,d])for(let i=0;i<f.x.length;i++){
+                if(f.x[i]===null)continue;
+                if(Math.abs(f.x[i]-h)>1e-8)return false;
+                if(Math.abs((Math.hypot(f.x[i],f.y[i])-2)**2+f.z[i]**2-.49)>1e-8)return false;
+            }
+            return k.x.length===4&&el.layout.title.text.includes(h.toFixed(1));
+        }""",h),h
+    host.locator('button').click()
+
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
