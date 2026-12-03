@@ -247,6 +247,55 @@ a wykresem funkcji nad nią.}
 \label{ma2:fig:line-curtain}
 \end{figure}
 
+\paragraph{Wizualizacja interaktywna.}
+Dla półokręgu jednostkowego z rysunku i gęstości
+$f(x,y)=1+0.4y$ dokładna wartość całki wynosi
+\[
+ \int_\Gamma f\,\mathrm d\mathcal H^1
+ =\int_{[0,\pi]}(1+0.4\sin t)\,\mathrm d\lambda_1(t)
+ =\pi+0.8.
+\]
+Prostokąty mają podstawy będące cięciwami
+i wysokości odpowiadające środkom przedziałów parametru.
+Suwak zmienia liczbę podziałów $n$.
+Suma pól prostokątów dąży do pola pionowej powierzchni.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+t = np.linspace(0,np.pi,161)
+h = lambda t: 1+.4*np.sin(t)
+fig = go.Figure(go.Surface(
+    x=[np.cos(t)]*2,y=[np.sin(t)]*2,
+    z=[0*t,h(t)],opacity=.25,
+    colorscale="Greys",showscale=False))
+steps = []
+for n in range(2,41):
+    x,y,z,I,J,K,colors = ([] for _ in range(7))
+    total = 0.
+    for i in range(n):
+        a,b = i*np.pi/n,(i+1)*np.pi/n
+        c = h((a+b)/2)
+        k = len(x)
+        for u,v in [(a,0),(b,0),(b,c),(a,c)]:
+            x.append(np.cos(u)); y.append(np.sin(u))
+            z.append(v)
+        I.extend([k,k]); J.extend([k+1,k+2])
+        K.extend([k+2,k+3])
+        colors.extend(["royalblue" if i%2 else "darkcyan"]*2)
+        total += 2*np.sin(np.pi/(2*n))*c
+    fig.add_trace(go.Mesh3d(x=x,y=y,z=z,i=I,j=J,k=K,
+        facecolor=colors,opacity=.85,visible=n==6))
+    steps.append(dict(label=str(n),method="update",
+        args=[dict(visible=[True]+[m==n for m in range(2,41)]),
+              dict(title=f"S = {total:.5f}; I = {np.pi+.8:.5f}")]))
+fig.update_layout(title=steps[4]["args"][1]["title"],
+    sliders=[dict(active=4,steps=steps)],
+    scene=dict(aspectmode="data",uirevision="curtain"))
+fig.write_html("am2_36_curtain.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
 \begin{stwierdzenie}[Interpretacja jako pole powierzchni]
 \label{ma2:prop:line-curtain-area}
 Niech $\gamma:[a,b]\to\R^n$ będzie różnowartościową
