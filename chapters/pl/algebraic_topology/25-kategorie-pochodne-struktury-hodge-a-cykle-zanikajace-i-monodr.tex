@@ -587,6 +587,34 @@ kohomologię zredukowaną włókna Milnora,
 z uwzględnieniem przesunięć w trójkącie.
 \end{proof}
 
+Rozważamy rodzinę
+\[
+  X_t=\{(z,w)\in\C^2:zw=t\},\qquad t\in[0,1).
+\]
+Na podzbiorze określonym warunkiem $|z|=|w|$ otrzymujemy
+$|z|=|w|=\sqrt t$. Dla $t>0$ wyróżniony okrąg
+\[
+  \delta_t(\theta)=
+  (\sqrt t\,e^{i\theta},\sqrt t\,e^{-i\theta}),
+  \qquad 0\leq\theta\leq2\pi,
+\]
+jest cyklem, którego promień dąży do zera, gdy
+$t\to0$. Włókno centralne rozkłada się na dwie
+składowe zespolone $\{z=0\}\cup\{w=0\}$,
+przecinające się w początku. Rysunek jest rzeczywistą
+projekcją tej rodziny do trzech współrzędnych
+$(\Re z,\Im z-\Im w,\Re w)$; nie koduje więc całej
+czterowymiarowej geometrii włókna.
+
+\begin{figure}[!htbp]
+\centering
+\texttt{at\_25\_vanishing\_cycle.html}
+\caption{Rodzina $zw=t$ i wyróżniony cykl o promieniu
+$\sqrt t$. Suwak zmienia parametr $t$; granicą jest
+włókno osobliwe $zw=0$.}
+\label{fig:at25-vanishing-cycle}
+\end{figure}
+
 \section{Dwa jawne rachunki monodromii}
 \begin{przyklad}[Węzeł płaski $f(z,w)=zw$]
 \label{ex:node-monodromy-xiv}
@@ -769,6 +797,61 @@ zamieniania obu pojęć bez hipotezy
 o zmianie bazy parametru.
 \end{przyklad}
 
+Rozważmy rozgałęzione nakrycie
+$f:\C\to\C$, $f(z)=z^m$. Dla $t\ne0$ włókno
+ma $m$ punktów
+\[
+ z_j(t)=|t|^{1/m}
+ \exp\!\left(\frac{i(\arg t+2\pi j)}m\right),
+ \quad j\in\Z/m\Z.
+\]
+Po dodatnim okrążeniu $t=0$ kontynuacja analityczna
+daje $z_j\mapsto z_{j+1}$. Nie jest to jedynie
+zmiana położenia punktów: jest to działanie generatora
+$\pi_1(\Delta^*)$ na zbiorze włókna, a liniowo
+— permutacja bazy $H_0(F_t;\Q)$. Na jądrze
+homomorfizmu sumowania współczynników otrzymujemy
+reprezentację zredukowaną opisaną w
+Przykładzie~\ref{prz:monodromy-zm-v14}.
+
+\begin{figure}[!htbp]
+\centering
+\texttt{at\_25\_root\_monodromy.html}
+\caption{Punkty włókna $z^m=t$ podczas obrotu parametru.
+Suwak $m$ zmienia stopień nakrycia, a kąt śledzi
+kontynuację gałęzi pierwiastków.}
+\label{fig:at25-root-monodromy}
+\end{figure}
+
+\begin{przyklad}[Jawny algorytm kontynuacji gałęzi]
+Dla ustalonego $m$ i kąta $\theta$ można obliczyć
+wszystkie punkty włókna bez rozwiązywania równania
+numerycznie. Poniższy listing odtwarza dane
+wykorzystywane na rysunku:
+\begin{verbatim}
+import numpy as np
+
+def roots_on_fiber(m, theta, radius=1.0):
+    j = np.arange(m)
+    return radius**(1/m) * np.exp(1j * (theta + 2*np.pi*j) / m)
+
+def monodromy_permutation(m):
+    # Positive loop around t=0: j -> j+1 (mod m).
+    return [(j + 1) % m for j in range(m)]
+
+m = 3
+initial = roots_on_fiber(m, 0.0)
+after_loop = roots_on_fiber(m, 2*np.pi)
+assert np.allclose(after_loop, np.roll(initial, -1))
+assert monodromy_permutation(m) == [1, 2, 0]
+\end{verbatim}
+W ostatnim porównaniu kolejność tablicy jest indeksowana
+przez kontynuowane gałęzie; permutacja geometryczna
+pozostaje $j\mapsto j+1$ modulo $m$.
+\end{przyklad}
+
+
+
 \begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[>=Stealth,font=\small]
@@ -905,98 +988,3 @@ kohomologii i funktorów pochodnych, a nie
 powielać je w obu skryptach.
 
 
-\section{Wizualizacja cyklu zanikającego i monodromii pierwiastków}
-Dwa modele z poprzednich obliczeń pozwalają oddzielić
-geometryczny zanik cyklu od permutacji składowych włókna.
-W pierwszym rozważamy rodzinę
-\[
-  X_t=\{(z,w)\in\C^2:zw=t\},\qquad t\in[0,1).
-\]
-Na podzbiorze określonym warunkiem $|z|=|w|$ otrzymujemy
-$|z|=|w|=\sqrt t$. Dla $t>0$ wyróżniony okrąg
-\[
-  \delta_t(\theta)=
-  (\sqrt t\,e^{i\theta},\sqrt t\,e^{-i\theta}),
-  \qquad 0\leq\theta\leq2\pi,
-\]
-jest cyklem, którego promień dąży do zera, gdy
-$t\to0$. Włókno centralne rozkłada się na dwie
-składowe zespolone $\{z=0\}\cup\{w=0\}$,
-przecinające się w początku. Rysunek jest rzeczywistą
-projekcją tej rodziny do trzech współrzędnych
-$(\Re z,\Im z-\Im w,\Re w)$; nie koduje więc całej
-czterowymiarowej geometrii włókna.
-
-\begin{figure}[!htbp]
-\centering
-\texttt{at\_25\_vanishing\_cycle.html}
-\caption{Rodzina $zw=t$ i wyróżniony cykl o promieniu
-$\sqrt t$. Suwak zmienia parametr $t$; granicą jest
-włókno osobliwe $zw=0$.}
-\label{fig:at25-vanishing-cycle}
-\end{figure}
-
-Drugi model to rozgałęzione nakrycie
-$f:\C\to\C$, $f(z)=z^m$. Dla $t\ne0$ włókno
-ma $m$ punktów
-\[
- z_j(t)=|t|^{1/m}
- \exp\!\left(\frac{i(\arg t+2\pi j)}m\right),
- \quad j\in\Z/m\Z.
-\]
-Po dodatnim okrążeniu $t=0$ kontynuacja analityczna
-daje $z_j\mapsto z_{j+1}$. Nie jest to jedynie
-zmiana położenia punktów: jest to działanie generatora
-$\pi_1(\Delta^*)$ na zbiorze włókna, a liniowo
-— permutacja bazy $H_0(F_t;\Q)$. Na jądrze
-homomorfizmu sumowania współczynników otrzymujemy
-reprezentację zredukowaną opisaną w
-Przykładzie~\ref{prz:monodromy-zm-v14}.
-
-\begin{figure}[!htbp]
-\centering
-\texttt{at\_25\_root\_monodromy.html}
-\caption{Punkty włókna $z^m=t$ podczas obrotu parametru.
-Suwak $m$ zmienia stopień nakrycia, a kąt śledzi
-kontynuację gałęzi pierwiastków.}
-\label{fig:at25-root-monodromy}
-\end{figure}
-
-\begin{przyklad}[Jawny algorytm kontynuacji gałęzi]
-Dla ustalonego $m$ i kąta $\theta$ można obliczyć
-wszystkie punkty włókna bez rozwiązywania równania
-numerycznie. Poniższy listing odtwarza dane
-wykorzystywane na rysunku:
-\begin{verbatim}
-import numpy as np
-
-def roots_on_fiber(m, theta, radius=1.0):
-    j = np.arange(m)
-    return radius**(1/m) * np.exp(1j * (theta + 2*np.pi*j) / m)
-
-def monodromy_permutation(m):
-    # Positive loop around t=0: j -> j+1 (mod m).
-    return [(j + 1) % m for j in range(m)]
-
-m = 3
-initial = roots_on_fiber(m, 0.0)
-after_loop = roots_on_fiber(m, 2*np.pi)
-assert np.allclose(after_loop, np.roll(initial, -1))
-assert monodromy_permutation(m) == [1, 2, 0]
-\end{verbatim}
-W ostatnim porównaniu kolejność tablicy jest indeksowana
-przez kontynuowane gałęzie; permutacja geometryczna
-pozostaje $j\mapsto j+1$ modulo $m$.
-\end{przyklad}
-
-\begin{uwaga}[Interpretacja i ograniczenia rysunków]
-Suwaki parametrów służą do śledzenia rodziny, nie
-zastępują dowodu o typie homotopijnym włókna Milnora
-ani konstrukcji funktorów $R\psi_f$ i $R\phi_f$.
-Pierwsza wizualizacja pokazuje zanik reprezentanta
-geometrycznego cyklu w konkretnym przekroju; druga
-pokazuje monodromię na punktach włókna i jej
-indukowane działanie na $H_0$. Te dwa mechanizmy
-należy odróżniać od transwekcji Picarda--Lefschetza
-na homologiach globalnych włókien krzywych.
-\end{uwaga}
