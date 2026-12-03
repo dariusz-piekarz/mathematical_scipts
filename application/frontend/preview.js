@@ -278,7 +278,7 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'AM2-22':Object.freeze(['am2_19_implicit.html','am2_22_local_implicit.html']),
   'AM2-23':'am2_20_rank.html',
   'AM2-25':'am2_21_tangent.html',
-  'AM2-26':'am2_22_constrained.html',
+  'AM2-26':Object.freeze(['am2_22_constrained.html','am2_26_lagrange.html']),
   'AM2-27':'am2_23_gradient.html',
   'AM2-28':Object.freeze(['am2_28_darboux.html','am2_28_riemann.html']),
   'AM2-29':'am2_29_lebesgue.html',
@@ -298,7 +298,7 @@ function addAtlasPlot(parent,source,moduleId){
   const matches=[...source.matchAll(/^\s*fig\.write_html\("([a-z0-9_]+\.html)",\s*include_plotlyjs=True(?:,\s*post_script=script)?\s*\)\s*$/gm)];
   for(const id of ids){
   if(!matches.some(m=>m[1]===id))continue;
-  const title=({'am2_22_local_implicit.html':'Lokalny wykres sfery','am2_20_hessian.html':'Wartości własne hesjanu','am2_24_local_volume.html':'Lokalny wkład','am2_24_signed_volume.html':'Objętość ze znakiem','am2_28_darboux.html':'Sumy Darboux','am2_28_riemann.html':'Sumy Riemanna','am2_29_lebesgue.html':'Całka Lebesgue’a','am2_26_layers.html':'Przekroje poziome','am2_26_gram.html':'Macierz Grama','am2_27_tubes.html':'Otoczenia poprzeczne','am2_29_arclength.html':'Parametr długości łuku','am2_29_oscillations.html':'Próg prostowalności','am2_29_cantor.html':'Funkcja Cantora','am2_30_sections.html':'Przekroje bryły','am2_30_jacobian.html':'Lokalna zmiana pola','am2_30_curvilinear_cells.html':'Komórki walcowe i sferyczne','am2_33_spherical_cap.html':'Czasza sferyczna','am2_33_torus.html':'Torus','am2_37_surface_projection.html':'Pole powierzchni','am2_36_curtain.html':'Pole pionowej powierzchni','am2_37_density.html':'Zmienna gęstość powierzchniowa','am2_39_circulation.html':'Całka krzywoliniowa skierowana','am2_39_flux.html':'Strumień przez paraboloidę','am2_40_stokes.html':'Twierdzenie Stokesa','am2_40_gauss.html':'Twierdzenie Gaussa–Ostrogradskiego','am2_40_green.html':'Twierdzenie Greena'})[id];
+  const title=({'am2_26_lagrange.html':'Mnożniki Lagrange’a','am2_22_local_implicit.html':'Lokalny wykres sfery','am2_20_hessian.html':'Wartości własne hesjanu','am2_24_local_volume.html':'Lokalny wkład','am2_24_signed_volume.html':'Objętość ze znakiem','am2_28_darboux.html':'Sumy Darboux','am2_28_riemann.html':'Sumy Riemanna','am2_29_lebesgue.html':'Całka Lebesgue’a','am2_26_layers.html':'Przekroje poziome','am2_26_gram.html':'Macierz Grama','am2_27_tubes.html':'Otoczenia poprzeczne','am2_29_arclength.html':'Parametr długości łuku','am2_29_oscillations.html':'Próg prostowalności','am2_29_cantor.html':'Funkcja Cantora','am2_30_sections.html':'Przekroje bryły','am2_30_jacobian.html':'Lokalna zmiana pola','am2_30_curvilinear_cells.html':'Komórki walcowe i sferyczne','am2_33_spherical_cap.html':'Czasza sferyczna','am2_33_torus.html':'Torus','am2_37_surface_projection.html':'Pole powierzchni','am2_36_curtain.html':'Pole pionowej powierzchni','am2_37_density.html':'Zmienna gęstość powierzchniowa','am2_39_circulation.html':'Całka krzywoliniowa skierowana','am2_39_flux.html':'Strumień przez paraboloidę','am2_40_stokes.html':'Twierdzenie Stokesa','am2_40_gauss.html':'Twierdzenie Gaussa–Ostrogradskiego','am2_40_green.html':'Twierdzenie Greena'})[id];
   const is2D=['am2_29_oscillations.html','am2_29_cantor.html','am2_30_jacobian.html','am2_39_circulation.html','am2_40_green.html'].includes(id);
   const plotKind=is2D?'wykres 2D':'wykres 3D';
   const openLabel='Otwórz '+plotKind+' (Plotly)'+(title?' — '+title:'');
