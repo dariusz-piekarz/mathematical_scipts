@@ -127,7 +127,7 @@
       for(const z of zs)for(const y of ys)for(const x of xs){X.push(x);Y.push(y);Z.push(z);V.push((q(x,y)-1.5)**2+z*z-1);}
       const body={type:"isosurface",x:X,y:Y,z:Z,value:V,isomin:0,isomax:0,surface:{count:1},caps:{x:{show:false},y:{show:false},z:{show:false}},opacity:.35,colorscale:"Viridis",showscale:false,name:"Dwutorus"};
       const result=base([],"Dwutorus i przekrój",{scene:{...scene(),domain:{x:[0,.56],y:[0,1]},aspectmode:"data",uirevision:"implicit",xaxis:{...axis("x"),range:[-1.8,1.8]},yaxis:{...axis("y"),range:[-1.8,1.8]},zaxis:{...axis("z"),range:[-1.1,1.1]}},xaxis:{domain:[.62,1],range:[-1.8,1.8],title:"x"},yaxis:{domain:[.12,.88],range:[-1.8,1.8],title:"y",scaleanchor:"x"},showlegend:false});
-      result.controls=[{label:"Wysokość h",min:-1,max:1,step:.5,value:0}];
+      result.controls=[{label:"Wysokość h",min:-1,max:1,step:.05,value:0}];
       result.compute=([h])=>{
         const d=Math.sqrt(Math.max(0,1-h*h)),levels=d<1e-9?[1.5]:[1.5-d,1.5+d],cx=[],cy=[],ex=[],ey=[];
         for(const c of levels){
