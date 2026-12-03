@@ -238,6 +238,20 @@ globalThis.atlasATFigures={
     const initial=compute([3]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{range:[-8.5,8.5]},yaxis:{range:[-.5,8.5],scaleanchor:"x"},margin:{l:35,r:15,b:35,t:55}},controls:[{label:"Rozmiar fragmentu N",min:1,max:8,step:1,value:3}],compute};
   },
+  "at_27_punctured_disk.html":()=>{
+    const angles=Array.from({length:121},(_,i)=>2*Math.PI*i/120);
+    const circle=(r,name,color,fill)=>({type:"scatter",mode:"lines",x:angles.map(a=>r*Math.cos(a)),y:angles.map(a=>r*Math.sin(a)),name,line:{color,width:2},fill:fill?"toself":"none",fillcolor:"rgba(148,163,184,.15)"});
+    const compute=([r])=>({data:[
+      circle(1,"Dysk D","#94a3b8",true),
+      circle(r,"Otoczenie punktu 0","#64748b",false),
+      circle(r/2,"Generator H₁","#2563eb",false),
+      {type:"scatter",mode:"markers",x:[0],y:[0],name:"Usunięty punkt",marker:{symbol:"circle-open",size:12,color:"#dc2626",line:{width:2}}},
+      {type:"scatter",mode:"markers",x:[0],y:[0],xaxis:"x2",yaxis:"y2",showlegend:false,marker:{opacity:0}},
+      {type:"bar",x:["j_!","j_*","R¹j_*"],y:[0,1,1],xaxis:"x2",yaxis:"y2",name:"Wymiar kiełka w 0",marker:{color:["#94a3b8","#059669","#2563eb"]}}
+    ],title:"Promień otoczenia: "+r.toFixed(2)+"; H¹ przekłutego dysku ≅ k"});
+    const initial=compute([.6]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{domain:[0,.48],range:[-1.1,1.1]},yaxis:{range:[-1.1,1.1],scaleanchor:"x"},xaxis2:{domain:[.59,1]},yaxis2:{anchor:"x2",range:[0,1.3],dtick:1,title:"Wymiar nad k"},margin:{t:60}},controls:[{label:"Promień",min:.05,max:1,step:.05,value:.6}],compute};
+  },
   "at_26_legendre_monodromy.html":()=>{
     const angles=Array.from({length:121},(_,i)=>2*Math.PI*i/120);
     const compute=([n])=>{
