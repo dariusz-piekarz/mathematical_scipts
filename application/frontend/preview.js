@@ -274,6 +274,7 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'AM2-17':'am2_15_mixed.html',
   'AM2-18':'am2_16_taylor.html',
   'AT-22':Object.freeze(['at_22_compact_support.html','at_22_borel_moore.html']),
+    'AT-24':Object.freeze(['at_24_cone_perversity.html']),
   'AT-21':'at_21_annulus_field.html',
   'AT-20':'at_20_morse_flow.html',
   'AT-19':'at_19_fixed_index.html',
