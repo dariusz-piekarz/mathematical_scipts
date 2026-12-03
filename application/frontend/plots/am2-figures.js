@@ -152,38 +152,38 @@
     },
     "am2_40_gauss.html":()=>{
       const t=lin(0,Math.PI,41),p=lin(0,2*Math.PI,81);
-      const compute=([R])=>{
-        const X=t.map(a=>p.map(b=>R*Math.sin(a)*Math.cos(b))),Y=t.map(a=>p.map(b=>R*Math.sin(a)*Math.sin(b))),Z=t.map(a=>p.map(()=>R*Math.cos(a)));
+      const X=t.map(a=>p.map(b=>Math.sin(a)*Math.cos(b))),Y=t.map(a=>p.map(b=>Math.sin(a)*Math.sin(b))),Z=t.map(a=>p.map(()=>Math.cos(a)));
+      const compute=([shift])=>{
         const data=[{type:"surface",x:X,y:Y,z:Z,opacity:.27,colorscale:"Blues",showscale:false,name:"Sfera"}];
-        const cone=(name,color,pts,scale)=>({type:"cone",name,x:pts.map(p=>p[0]),y:pts.map(p=>p[1]),z:pts.map(p=>p[2]),u:pts.map(p=>p[0]*scale),v:pts.map(p=>p[1]*scale),w:pts.map(p=>p[2]*scale),anchor:"tail",sizemode:"absolute",sizeref:.25,colorscale:[[0,color],[1,color]],showscale:false,showlegend:true});
-        const inside=[],boundary=[];
-        for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++)if(i*i+j*j+k*k<=5&&(i||j||k))inside.push([i*R/3,j*R/3,k*R/3]);
-        for(const a of [Math.PI/6,Math.PI/3,Math.PI/2,2*Math.PI/3,5*Math.PI/6])for(let k=0;k<8;k++){const b=k*Math.PI/4;boundary.push([R*Math.sin(a)*Math.cos(b),R*Math.sin(a)*Math.sin(b),R*Math.cos(a)]);}
-        data.push(cone("Pole wewnątrz","#2563eb",inside,1),cone("Pole na brzegu","#d97706",boundary,1));
-        const flux=4*Math.PI*R**3;
-        return {data,title:"div F = 3 | całka objętościowa = strumień = "+flux.toFixed(5)};
+        const pts=[];
+        for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++)if(i*i+j*j+k*k<=5)pts.push([i/3,j/3,k/3]);
+        const boundary=[];
+        for(const a of [Math.PI/6,Math.PI/3,Math.PI/2,2*Math.PI/3,5*Math.PI/6])for(let k=0;k<8;k++){const b=k*Math.PI/4;boundary.push([Math.sin(a)*Math.cos(b),Math.sin(a)*Math.sin(b),Math.cos(a)]);}
+        const cone=(name,color,P)=>({type:"cone",name,x:P.map(p=>p[0]),y:P.map(p=>p[1]),z:P.map(p=>p[2]),u:P.map(p=>p[0]-shift),v:P.map(p=>p[1]),w:P.map(p=>p[2]),anchor:"tail",sizemode:"absolute",sizeref:.25,colorscale:[[0,color],[1,color]],showscale:false,showlegend:true});
+        data.push(cone("Pole wewnątrz","#2563eb",pts),cone("Pole na brzegu","#d97706",boundary));
+        return {data,title:"div F = 3 | całka objętościowa = strumień = "+(4*Math.PI).toFixed(5)};
       };
-      const initial=compute([1]),result=base(initial.data,initial.title,{scene:{...scene(),aspectmode:"cube",uirevision:"gauss",xaxis:{...axis("x"),range:[-2.5,2.5]},yaxis:{...axis("y"),range:[-2.5,2.5]},zaxis:{...axis("z"),range:[-2.5,2.5]}},showlegend:true});
-      result.controls=[{label:"Promień R",min:.5,max:2,step:.1,value:1}];result.compute=compute;return result;
+      const initial=compute([0]),result=base(initial.data,initial.title,{scene:{...scene(),aspectmode:"cube",uirevision:"gauss",xaxis:{...axis("x"),range:[-1.6,1.6]},yaxis:{...axis("y"),range:[-1.6,1.6]},zaxis:{...axis("z"),range:[-1.6,1.6]}},showlegend:true});
+      result.controls=[{label:"Przesunięcie pola wzdłuż x",min:-1.5,max:1.5,step:.1,value:0}];result.compute=compute;return result;
     },
     "am2_40_stokes.html":()=>{
-      const t=lin(0,2*Math.PI,81),r=lin(0,1,41);
-      const compute=([h,orientation])=>{
-        const sign=orientation===0?1:-1;
-        const X=r.map(v=>t.map(a=>v*Math.cos(a))),Y=r.map(v=>t.map(a=>v*Math.sin(a))),Z=r.map(v=>t.map(()=>h*Math.sqrt(Math.max(0,1-v*v))));
-        const data=[{type:"surface",x:X,y:Y,z:Z,opacity:.65,colorscale:"Teal",showscale:false,name:"Powierzchnia"},
-          line(t.map(Math.cos),t.map(Math.sin),t.map(()=>0),"Brzeg","#334155")];
-        const cone=(name,color,x,y,z,u,v,w)=>({type:"cone",name,x,y,z,u,v,w,anchor:"tail",sizemode:"absolute",sizeref:.18,colorscale:[[0,color],[1,color]],showscale:false,showlegend:true});
-        const x=[],y=[],z=[],u=[],v=[],w=[];
-        for(let k=0;k<12;k++){const a=k*Math.PI/6;x.push(Math.cos(a));y.push(Math.sin(a));z.push(0);u.push(-sign*Math.sin(a));v.push(sign*Math.cos(a));w.push(0);}
-        data.push(cone("Orientacja brzegu","#d97706",x,y,z,u,v,w));
-        const p=[],q=[],l=[],nx=[],ny=[],nz=[];
-        for(const v of [.25,.55,.8])for(let k=0;k<8;k++){const a=k*Math.PI/4,b=v*Math.cos(a),c=v*Math.sin(a),d=Math.sqrt(1-v*v),norm=Math.hypot(h*b,h*c,d);p.push(b);q.push(c);l.push(h*d);nx.push(sign*h*b/norm);ny.push(sign*h*c/norm);nz.push(sign*d/norm);}
-        data.push(cone("Normalna","#059669",p,q,l,nx,ny,nz),cone("rot F","#2563eb",p,q,l,p.map(()=>0),p.map(()=>0),p.map(()=>1)));
-        return {data,title:"Całka po brzegu = strumień rotacji = "+(sign*Math.PI).toFixed(5)};
+      const t=lin(0,2*Math.PI,81),r=lin(0,Math.PI/2,41),c=Math.SQRT1_2;
+      const rotate=(x,y,z)=>[c*(x+z),y,c*(z-x)];
+      const P=r.map(v=>t.map(a=>rotate(Math.sin(v)*Math.cos(a),Math.sin(v)*Math.sin(a),Math.cos(v))));
+      const B=t.map(a=>rotate(Math.cos(a),Math.sin(a),0));
+      const compute=([angle])=>{
+        const a=angle*Math.PI/180,F=[Math.sin(a),0,Math.cos(a)];
+        const data=[{type:"surface",x:P.map(row=>row.map(p=>p[0])),y:P.map(row=>row.map(p=>p[1])),z:P.map(row=>row.map(p=>p[2])),opacity:.55,colorscale:[[0,"#0891b2"],[1,"#0891b2"]],showscale:false,name:"Półsfera"},
+          line(B.map(p=>p[0]),B.map(p=>p[1]),B.map(p=>p[2]),"Brzeg","#334155")];
+        const cone=(name,color,pts,vec)=>({type:"cone",name,x:pts.map(p=>p[0]),y:pts.map(p=>p[1]),z:pts.map(p=>p[2]),u:vec.map(p=>p[0]),v:vec.map(p=>p[1]),w:vec.map(p=>p[2]),anchor:"tail",sizemode:"absolute",sizeref:.22,colorscale:[[0,color],[1,color]],showscale:false,showlegend:true});
+        const Q=[],T=[],N=[];
+        for(let k=0;k<12;k++){const a=k*Math.PI/6;Q.push(rotate(Math.cos(a),Math.sin(a),0));T.push(rotate(-Math.sin(a),Math.cos(a),0));}
+        for(const v of [.35,.8,1.2])for(let k=0;k<8;k++){const a=k*Math.PI/4;N.push(rotate(Math.sin(v)*Math.cos(a),Math.sin(v)*Math.sin(a),Math.cos(v)));}
+        data.push(cone("Orientacja brzegu","#d97706",Q,T),cone("Normalna","#059669",N,N),cone("rot F","#2563eb",N,N.map(()=>F)));
+        return {data,title:"Całka po brzegu = strumień rotacji = "+(Math.PI*c*(F[0]+F[2])).toFixed(5)};
       };
-      const initial=compute([1,0]),result=base(initial.data,initial.title,{scene:{...scene(),aspectmode:"data",uirevision:"stokes",zaxis:{...axis("z"),range:[-.3,1.3]}},showlegend:true});
-      result.controls=[{label:"Wysokość powierzchni",min:0,max:1,step:.05,value:1},{label:"Orientacja (0: dodatnia, 1: przeciwna)",min:0,max:1,step:1,value:0}];result.compute=compute;return result;
+      const initial=compute([0]),result=base(initial.data,initial.title,{scene:{...scene(),aspectmode:"cube",uirevision:"stokes",xaxis:{...axis("x"),range:[-1.4,1.4]},yaxis:{...axis("y"),range:[-1.4,1.4]},zaxis:{...axis("z"),range:[-1.4,1.4]}},showlegend:true});
+      result.controls=[{label:"Kąt wektora rotacji (°)",min:0,max:360,step:5,value:0}];result.compute=compute;return result;
     },
     "am2_39_flux.html":()=>{
       const t=lin(0,1,41),f=(x,y)=>x*x+y*y;
