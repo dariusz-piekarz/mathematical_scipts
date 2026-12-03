@@ -735,7 +735,7 @@ with sync_playwright() as pw:
     assert box.locator('.atlas-plot-host').count()==3
     for identifier,cases in (
         ('stokes',[(0,),(45,),(180,),(315,)]),
-        ('gauss',[(-1.5,),(0,),(1.5,)]),
+        ('gauss',[(0,),(.5,),(1,),(1.4,)]),
         ('green',[(0,),(90,),(180,),(270,)]),
     ):
         host=box.locator(f'[data-plot-id="am2_40_{identifier}.html"]')
@@ -764,7 +764,7 @@ with sync_playwright() as pw:
                     const shift=v[0],m=d[0],b=d[1];
                     for(let i=0;i<m.z.length;i++)for(let j=0;j<m.z[i].length;j++)
                         error=Math.max(error,Math.abs(Math.hypot(m.x[i][j],m.y[i][j],m.z[i][j])-1));
-                    for(let i=0;i<b.x.length;i++)error=Math.max(error,Math.abs(b.u[i]-b.x[i]+shift),Math.abs(b.v[i]-b.y[i]),Math.abs(b.w[i]-b.z[i]));
+                    for(let i=0;i<b.x.length;i++)error=Math.max(error,Math.abs(b.x[i]-shift*b.u[i]),Math.abs(b.y[i]-shift*b.v[i]),Math.abs(b.z[i]-shift*b.w[i]),Math.abs(Math.hypot(b.u[i],b.v[i],b.w[i])-1));
                 }else{
                     const a=1.5,b=1,h=v[0]*Math.PI/180,C=Math.cos(h),S=Math.sin(h),m=d[0],t=d[2],f=d[1];
                     for(let i=0;i<f.x.length;i+=7){const x=f.x[i],y=f.y[i];error=Math.max(error,Math.abs(f.x[i+1]-x-.15*(-C*y-S*x)),Math.abs(f.y[i+1]-y-.15*(-S*y+C*x)));}
