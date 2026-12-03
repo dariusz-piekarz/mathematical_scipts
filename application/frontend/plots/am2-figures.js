@@ -63,6 +63,20 @@
       };
       return result;
     },
+    "am2_15_tangent_plane.html":()=>{
+      const x=lin(-2,2,61),f=surface(x,x,grid(x,x,(u,v)=>u*u+2*v*v),{opacity:.8});
+      const result=base([f],"Płaszczyzna styczna",{scene:{...scene(),uirevision:"tangent"}});
+      result.controls=[{label:"a",min:-1,max:1,step:.1,value:0},{label:"b",min:-1,max:1,step:.1,value:0}];
+      result.compute=([a,b])=>({data:[f,surface(x,x,grid(x,x,(u,v)=>2*a*u+4*b*v-a*a-2*b*b),{colorscale:"Oranges",opacity:.55}),{type:"scatter3d",mode:"markers",x:[a],y:[b],z:[a*a+2*b*b],marker:{color:"red",size:6}}],title:"Gradient = ("+(2*a).toFixed(2)+", "+(4*b).toFixed(2)+")"});
+      return result;
+    },
+    "am2_37_surface_projection.html":()=>{
+      const x=lin(0,1,25),p=surface(x,x,grid(x,x,()=>0),{colorscale:"Blues",opacity:.65});
+      const result=base([p],"Pole powierzchni",{scene:{...scene(),uirevision:"projection",zaxis:{...axis("z"),range:[0,4]}}});
+      result.controls=[{label:"Nachylenie a",min:0,max:3,step:.25,value:1}];
+      result.compute=([a])=>({data:[p,surface(x,x,grid(x,x,u=>1+a*u),{colorscale:"Oranges"})],title:"Pole = "+Math.hypot(1,a).toFixed(4)});
+      return result;
+    },
     "am2_13_frechet.html":()=>{
       const x=lin(-1,1,161),data=[surface(x,x,grid(x,x,(u,v)=>u===0&&v===0?null:Math.abs(u**3*v)/((u**4+v*v)*Math.hypot(u,v))),{connectgaps:false,colorscale:"Viridis"})];
       for(const t of [lin(-1,-.001,301),lin(.001,1,301)])data.push(line(t,t.map(v=>v*v),t.map(v=>1/(2*Math.sqrt(1+v*v))),"y=x²","red"));
