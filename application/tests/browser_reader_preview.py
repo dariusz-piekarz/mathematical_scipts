@@ -1209,6 +1209,38 @@ with sync_playwright() as pw:
         }""",[u,v,t]),(u,v,t)
     host.locator('button').click()
 
+    # AT 21: annulus field, outward normals and nonisolated zeros.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/21-indeks-pol-wektorowych-i-twierdzenie-poincarego-hopfa-z-brzegi.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AT-21')", source)
+    host = box.locator('[data-plot-id="at_21_annulus_field.html"]')
+    assert host.count()==1
+    host.locator('button').click()
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    controls = frame.locator('input[type=range]')
+    assert controls.count()==1
+    for lam in (-1.5,0,1.5):
+        controls.nth(0).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",lam)
+        title = 'nieizolowane zera' if lam==0 else f'λ = {lam:.2f}: brak zer'
+        frame.locator('#plot .gtitle').filter(has_text=title).wait_for(timeout=15000)
+        assert plot.evaluate("""(el,lam)=>{
+            const d=el.data,f=d[2],n=d[3],z=d[4];
+            if(f.x.length!==7*(lam===0?96:120)||n.x.length!==7*16)return false;
+            for(let i=0;i<f.x.length;i+=7){
+                const x=f.x[i],y=f.y[i],r=Math.hypot(x,y);
+                const u=(f.x[i+1]-x)/.22,v=(f.y[i+1]-y)/.22;
+                if(Math.abs(u-((r-1.5)*x-lam*y)/r)>1e-8 ||
+                   Math.abs(v-((r-1.5)*y+lam*x)/r)>1e-8)return false;
+            }
+            for(let i=0;i<n.x.length;i+=7){
+                const x=n.x[i],y=n.y[i],r=Math.hypot(x,y),s=r<1.5?-1:1;
+                if(Math.hypot(n.x[i+1]-x-.25*s*x/r,n.y[i+1]-y-.25*s*y/r)>1e-8)return false;
+            }
+            return lam===0?z.x.length===241&&z.x.every((x,i)=>Math.abs(Math.hypot(x,z.y[i])-1.5)<1e-8):z.x.length===0;
+        }""",lam),lam
+    host.locator('button').click()
+
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
