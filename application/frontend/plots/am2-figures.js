@@ -142,9 +142,10 @@
       }
       const body={type:"mesh3d",x:X,y:Y,z:Z,i:I,j:J,k:K,intensity:Z,opacity:.35,colorscale:"Greens",flatshading:false,showscale:false,name:"Dwutorus"};
       const result=base([],"Dwutorus i przekrój",{scene:{...scene(),domain:{x:[0,.56],y:[0,1]},aspectmode:"data",uirevision:"implicit",xaxis:{...axis("x"),range:[-1.3,1.3]},yaxis:{...axis("y"),range:[-1.3,1.3]},zaxis:{...axis("z"),range:[-.4,.4]}},xaxis:{domain:[.62,1],range:[-1.3,1.3],title:"x"},yaxis:{domain:[.12,.88],range:[-1.3,1.3],title:"y",scaleanchor:"x"},showlegend:false});
-      result.controls=[{label:"Wysokość h",min:-.35,max:.35,step:.05,value:0}];
-      result.compute=([h])=>{
-        const d=Math.sqrt(Math.max(0,.03-.25*h*h)),levels=Math.abs(h) > Math.sqrt(.12)?[]:[-d,d],cx=[],cy=[],ex=[],ey=[];
+      result.controls=[{label:"Wysokość h",min:-7,max:7,step:1,value:0,format:v=>(Math.abs(v)===7?Math.sign(v)*Math.sqrt(.12):v/20).toFixed(6)}];
+      result.compute=([v])=>{
+        const h=Math.abs(v)===7?Math.sign(v)*Math.sqrt(.12):v/20;
+        const d=Math.sqrt(Math.max(0,.03-.25*h*h)),levels=d<1e-9?[0]:[-d,d],cx=[],cy=[],ex=[],ey=[];
         for(const c of levels){
           const B=Math.sqrt((1+Math.sqrt(1+4*c))/2),A=Math.sqrt(Math.max(0,(1-Math.sqrt(1+4*c))/2));
           const intervals=c<0?[[-B,-A],[A,B]]:[[-B,B]];
@@ -155,7 +156,7 @@
           }
         }
         const color="#b45309",marker={color:"#b91c1c",size:6};
-        return {data:[body,surface([-1.3,1.3],[-1.3,1.3],[[h,h],[h,h]],{opacity:.22,colorscale:[[0,"#eab308"],[1,"#eab308"]]}),line(cx,cy,cx.map(x=>x===null?null:h),"Przekrój",color),{type:"scatter3d",mode:"markers",x:ex,y:ey,z:ex.map(()=>h),marker},{type:"scatter",mode:"lines",x:cx,y:cy,line:{color,width:3}},{type:"scatter",mode:"markers",x:ex,y:ey,marker}],title:"h = "+h.toFixed(2)+" | "+(d<1e-9?"przekrój krytyczny":"przekrój regularny")};
+        return {data:[body,surface([-1.3,1.3],[-1.3,1.3],[[h,h],[h,h]],{opacity:.22,colorscale:[[0,"#eab308"],[1,"#eab308"]]}),line(cx,cy,cx.map(x=>x===null?null:h),"Przekrój",color),{type:"scatter3d",mode:"markers",x:ex,y:ey,z:ex.map(()=>h),marker},{type:"scatter",mode:"lines",x:cx,y:cy,line:{color,width:3}},{type:"scatter",mode:"markers",x:ex,y:ey,marker}],title:"h = "+h.toFixed(6)+" | "+(d<1e-9?"przekrój krytyczny":"przekrój regularny")};
       };
       return result;
     },
