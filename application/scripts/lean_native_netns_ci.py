@@ -405,7 +405,7 @@ def pin_smoke_dependencies(executable, deadline):
     directory = Path("/usr/lib/x86_64-linux-gnu")
     candidates.extend(directory / name for name in (
         "libc.so.6", "libm.so.6", "libpthread.so.0", "libdl.so.2", "librt.so.1",
-        "libstdc++.so.6", "libgcc_s.so.1", "ld-linux-x86-64.so.2"))
+        "libstdc++.so.6", "libgcc_s.so.1", "libresolv.so.2", "ld-linux-x86-64.so.2"))
     pins = {}
     for candidate in candidates:
         path = candidate.resolve(strict=True)
