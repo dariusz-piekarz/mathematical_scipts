@@ -75,8 +75,8 @@ globalThis.atlasATFigures={
       const a=order===0,b=order===1;
       const vals=a?[1,0]:b?[0,-1]:[0,0];
       const data=[
-        {type:"scatter",mode:"lines",x:[0,1,1,0],y:[0,0,1,0],fill:"toself",fillcolor:vals[0]?"rgba(37,99,235,.3)":"rgba(148,163,184,.12)",line:{color:"#64748b"},name:"σ₁"},
-        {type:"scatter",mode:"lines",x:[0,1,0,0],y:[0,1,1,0],fill:"toself",fillcolor:vals[1]?"rgba(217,119,6,.3)":"rgba(148,163,184,.12)",line:{color:"#64748b"},name:"−σ₂"},
+        {type:"scatter",mode:"lines",x:[0,1,1,0],y:[0,0,1,0],fill:"toself",fillcolor:vals[0]?"rgba(37,99,235,.3)":"rgba(148,163,184,.12)",line:{color:"#64748b"},name:"[A,B,C]"},
+        {type:"scatter",mode:"lines",x:[0,1,0,0],y:[0,1,1,0],fill:"toself",fillcolor:vals[1]?"rgba(217,119,6,.3)":"rgba(148,163,184,.12)",line:{color:"#64748b"},name:"−[A,D,C]"},
         {type:"scatter",mode:"lines+text",x:[0,.5,1,null,0,.5,1],y:[0,0,0,null,1,1,1],text:["","α=1, β=0","","","","α=1, β=0",""],textposition:"top center",line:{color:"#2563eb",width:4},name:"Sklejenie poziome →"},
         {type:"scatter",mode:"lines+text",x:[0,0,0,null,1,1,1],y:[0,.5,1,null,0,.5,1],text:["","α=0, β=1","","","","α=0, β=1",""],textposition:"middle right",line:{color:"#d97706",width:4},name:"Sklejenie pionowe ↑"},
         {type:"scatter",mode:"lines",x:[0,1],y:[0,1],line:{dash:"dot",color:"#64748b"},name:"Przekątna: α=β=1"},
