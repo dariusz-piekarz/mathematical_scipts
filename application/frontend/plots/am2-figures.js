@@ -417,6 +417,17 @@
       };
       return result;
     },
+    "am2_26_lagrange.html":()=>{
+      const t=lin(0,2*Math.PI,181);
+      const compute=([angle])=>{
+        const h=angle*Math.PI/180,x=2*Math.cos(h),y=Math.sin(h),k=x+y;
+        const arrow=(u,v,name,color)=>({type:"scatter",mode:"lines+markers",x:[x,x+u],y:[y,y+v],line:{color,width:4},marker:{size:[0,9],symbol:["circle","arrow"],angleref:"previous",color},name});
+        const data=[{type:"scatter",mode:"lines",x:t.map(v=>2*Math.cos(v)),y:t.map(v=>Math.sin(v)),line:{color:"#0891b2",width:3},name:"Więzy g=0"},{type:"scatter",mode:"lines",x:[-3,3],y:[k+3,k-3],line:{color:"#64748b",dash:"dash"},name:"Poziomica f"},arrow(.6,.6,"∇f","#2563eb"),arrow(.6*x/2,1.2*y,"∇g","#d97706"),{type:"scatter",mode:"markers",x:[x],y:[y],marker:{size:9,color:"#222222"},name:"Punkt"}];
+        return {data,title:"f(p) = "+k.toFixed(3)+" | det(∇f, ∇g) = "+(2*y-x/2).toFixed(3)};
+      };
+      const initial=compute([0]),result={data:initial.data,layout:{title:{text:initial.title,font:{size:16}},autosize:true,margin:{l:45,r:20,b:55,t:55},xaxis:{range:[-3.5,3.5],title:"x"},yaxis:{range:[-3.5,3.5],title:"y",scaleanchor:"x"},legend:{orientation:"h",y:-.15},uirevision:"lagrange"}};
+      result.controls=[{label:"Położenie na elipsie (°)",min:0,max:360,step:1,value:0}];result.compute=compute;return result;
+    },
     "am2_22_constrained.html":()=>{
       const x=lin(-2.5,2.5,81),t=lin(0,2*Math.PI,121),rho=lin(0,1,41);
       const f=(u,v)=>(u-2)**2+v*v;
