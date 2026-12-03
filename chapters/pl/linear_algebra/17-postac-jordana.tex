@@ -446,6 +446,46 @@ wielomian charakterystyczny nie wystarcza
 do wyznaczenia postaci Jordana.
 \end{przyklad}
 
+\paragraph{Geometria bloku Jordana.}
+Rozważmy rodzinę
+\[
+ A_t=\begin{pmatrix}1&t\\0&1\end{pmatrix},
+ \qquad A_t^n=\begin{pmatrix}1&nt\\0&1\end{pmatrix}.
+\]
+Wielomian charakterystyczny jest niezależny od $t$.
+Dla $t\ne0$ przestrzeń własna jest osią pierwszej
+współrzędnej, a dla $t=0$ całą płaszczyzną.
+Potęgi macierzy działają przez ścinanie równoległe
+do pierwszej osi. Wykres przedstawia obraz kwadratu
+jednostkowego oraz wektorów bazowych.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+x = np.array([0,1,1,0,0])
+y = np.array([0,0,1,1,0])
+fig = go.Figure()
+fig.add_scatter(x=x,y=y,fill="toself",name="Unit square")
+fig.add_scatter(x=x+2*y,y=y,fill="toself",name="Image")
+fig.add_scatter(x=[-7,7],y=[0,0],name="Eigenspace")
+fig.add_scatter(x=[0,1],y=[0,0],name="e1")
+fig.add_scatter(x=[0,2],y=[0,1],name="A^n e2")
+steps = []
+for t in np.linspace(-1,1,21):
+    for n in range(6):
+        k = n*t
+        steps.append(dict(label=f"{t:.1f}, {n}",
+            method="restyle",args=[dict(
+                x=[x+k*y,[-7,7],[0,1],[0,k]],
+                visible=[True,abs(t)>1e-12,True,True]),
+                [1,2,3,4]]))
+fig.update_layout(xaxis=dict(range=[-7,7]),
+    yaxis=dict(range=[-2,2],scaleanchor="x"),
+    sliders=[dict(active=122,steps=steps)])
+fig.write_html("alg_17_jordan.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
 \begin{uwaga}[Kiedy postać Jordana istnieje nad danym ciałem]
 \label{rem:lin17-field}
 Twierdzenie~\ref{thm:lin17-jordan}
