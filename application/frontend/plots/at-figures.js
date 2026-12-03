@@ -243,7 +243,7 @@ globalThis.atlasATFigures={
     // Real projection (Re z, Im z, Re w) of zw=t in the unit bidisk.
     const compute=([t])=>{
       const radii=Array.from({length:61},(_,i)=>t+(1-t)*i/60);
-      const surface=(rs,other=false)=>({type:"surface",x:rs.map(r=>angles.map(a=>(other?0:r*Math.cos(a)))),y:rs.map(r=>angles.map(a=>other?0:r*Math.sin(a))),z:rs.map(r=>angles.map(a=>other?r*Math.cos(a):t===0?0:t/r*Math.cos(a))),showscale:false,opacity:.45,colorscale:[[0,"#94a3b8"],[1,"#94a3b8"]]});
+      const surface=(rs,other=false)=>({type:"surface",x:rs.map(r=>angles.map(a=>other?0:r*Math.cos(a))),y:rs.map(r=>angles.map(a=>r*Math.sin(a))),z:rs.map(r=>angles.map(a=>other?r*Math.cos(a):t===0?0:t/r*Math.cos(a))),showscale:false,opacity:.45,colorscale:[[0,"#94a3b8"],[1,"#94a3b8"]]});
       const q=Math.sqrt(t);
       const data=[surface(radii)];
       if(t===0)data.push(surface(radii,true));
