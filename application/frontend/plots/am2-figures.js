@@ -86,11 +86,11 @@
       const x=lin(-2,2,81),t=lin(-1,1,201);
       const data=[surface(x,x,grid(x,x,(a,b)=>a*a+2*b*b+a+b),{opacity:.55})];
       const result=base(data,"Pochodna kierunkowa",{scene:{...scene(),uirevision:"direction",domain:{x:[0,.58],y:[0,1]}},xaxis:{domain:[.65,1],title:"t",range:[-1,1]},yaxis:{title:"g(t)",range:[-4,12]},margin:{l:30,r:20,b:30,t:55}});
-      result.controls=[{label:"Kąt (°)",min:0,max:360,step:5,value:45},{label:"Długość wektora",min:0,max:2,step:.1,value:1}];
-      result.compute=([a,r])=>{
-        const u=r*Math.cos(a*Math.PI/180),v=r*Math.sin(a*Math.PI/180),d=u+v;
+      result.controls=[{label:"Kąt (°)",min:0,max:360,step:5,value:45}];
+      result.compute=([a])=>{
+        const u=Math.cos(a*Math.PI/180),v=Math.sin(a*Math.PI/180),d=u+v;
         const X=t.map(q=>u*q),Y=t.map(q=>v*q),Z=t.map(q=>(u*u+2*v*v)*q*q+d*q),T=t.map(q=>d*q);
-        return {data:[data[0],line(X,Y,Z,"przekrój","black"),line(X,Y,T,"styczna","red"),{...line([0,u],[0,v],[0,0],"wektor","blue"),mode:"lines+markers"},{type:"scatter",x:t,y:Z,name:"g(t)",line:{color:"black"}},{type:"scatter",x:t,y:T,name:"styczna",line:{color:"red"}}],title:"Pochodna kierunkowa = "+d.toFixed(4)};
+        return {data:[data[0],line(X,Y,Z,"przekrój","black"),line(X,Y,T,"styczna","red"),line([0,u,null,.82*u-.09*v,u,.82*u+.09*v],[0,v,null,.82*v+.09*u,v,.82*v-.09*u],[0,0,null,0,0,0],"wektor jednostkowy","blue"),{type:"scatter",x:t,y:Z,name:"g(t)",line:{color:"black"}},{type:"scatter",x:t,y:T,name:"styczna",line:{color:"red"}}],title:"Pochodna kierunkowa = "+d.toFixed(4)};
       };
       return result;
     },
