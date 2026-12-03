@@ -446,8 +446,9 @@ with sync_playwright() as pw:
                 const d=el.data, s=el.layout.sliders[0];
                 const volume=m=>(m.x[1]-m.x[0])*((m.z[4]-m.z[0])+(m.z[5]-m.z[1]))/2;
                 let error=0;
-                for(let j=0;j<8;j++){
-                    const h=(j+1)/20, v=volume(d[2+4*j])+volume(d[4+4*j]);
+                const hs=[.001,.005,.01,.025,.05,.1,.15,.2,.25,.3,.35,.4];
+                for(let j=0;j<hs.length;j++){
+                    const h=hs[j], v=volume(d[2+4*j])+volume(d[4+4*j]);
                     error=Math.max(error,Math.abs(v/h-(2.5+1.5*h+.5*h*h)));
                 }
                 return {error, steps:s.steps.length, active:s.active, old:volume(d[0])};
@@ -457,15 +458,16 @@ with sync_playwright() as pw:
             check = plot.evaluate("""el => {
                 const d=el.data, s=el.layout.sliders[0];
                 let error=0;
-                for(let j=0;j<8;j++){
-                    const h=(j+1)/20,r=1+h/2,m=d[1+2*j];
+                const hs=[.001,.005,.01,.025,.05,.1,.15,.2,.25,.3,.35,.4];
+                for(let j=0;j<hs.length;j++){
+                    const h=hs[j],r=1+h/2,m=d[1+2*j];
                     for(let a=0;a<m.x.length;a++)for(let b=0;b<m.x[a].length;b++)
                         error=Math.max(error,Math.abs((m.x[a][b]-h)**2+m.y[a][b]**2+m.z[a][b]**2-r*r));
                 }
                 return {error,steps:s.steps.length,active:s.active};
             }""")
             assert check['error'] < 1e-12, check
-        assert check['steps'] == 8 and check['active'] == 4, check
+        assert check['steps'] == 12 and check['active'] == 8, check
         host.locator('button').click()
         assert iframe.count() == 0
     # AM II 35: two parametrizations of the same helix.
