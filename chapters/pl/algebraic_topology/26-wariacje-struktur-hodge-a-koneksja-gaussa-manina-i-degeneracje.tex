@@ -553,6 +553,64 @@ zmienia lokalnie wybraną gałąź stosunku okresów o $2$.
 Wykres nie przedstawia globalnie jednowartościowego odwzorowania.
 \end{center}
 
+\begin{przyklad}[Interaktywna wizualizacja odwzorowania okresowego]
+Dla rzeczywistego parametru $\lambda\in(0,1)$ mamy
+$\tau(\lambda)=\mathrm i\,u(1-\lambda)/u(\lambda)$.
+Z tożsamości Gaussa
+\[
+ u(\lambda)=\frac{1}{\operatorname{AGM}(1,\sqrt{1-\lambda})}
+\]
+otrzymujemy szybki algorytm obliczania okresów.
+Wykres interaktywny w Atlasie pokazuje
+$\Im\tau(\lambda)$ oraz punkt odpowiadający wartości
+parametru wybranej suwakiem.
+\begin{lstlisting}[language=Python]
+from math import sqrt
+
+def u(x):
+    a, b = 1.0, sqrt(1-x)
+    for _ in range(20):
+        a, b = (a+b)/2, sqrt(a*b)
+    return 1/a
+
+def tau(x):
+    return 1j*u(1-x)/u(x)
+
+assert abs(tau(0.5)-1j) < 1e-12
+\end{lstlisting}
+W szczególności $\tau(1/2)=\mathrm i$.
+Wykres jest ograniczony do rzeczywistego przedziału
+parametrów i nie przedstawia kontynuacji analitycznej
+wokół punktów osobliwych.
+\end{przyklad}
+
+
+\begin{przyklad}[Iteracje monodromii rodziny Legendre'a]
+W bazie $(u,v)$ dodatnie okrążenie punktu $\lambda=0$
+zachowuje $u$ i przekształca $v$ w $v+2u$.
+Po $n\in\Z$ pełnych okrążeniach macierz działania
+na współrzędnych w tej bazie ma postać
+\[
+ T^n=\begin{pmatrix}1&2n\\0&1\end{pmatrix}.
+\]
+W interaktywnym rysunku lewy panel przedstawia pętlę
+w przestrzeni parametrów, a prawy obrazy wektorów
+bazowych po zadanej liczbie pełnych okrążeń.
+\begin{lstlisting}[language=Python]
+def monodromy(n):
+    return ((1, 2*n), (0, 1))
+
+def act(n, a, b):
+    return (a + 2*n*b, b)
+
+assert act(1, 0, 1) == (2, 1)
+assert act(-1, *act(1, 0, 1)) == (0, 1)
+\end{lstlisting}
+Dla ujemnego $n$ pętla jest przebiegana w przeciwnym
+kierunku. Rysunek przedstawia działanie dyskretne,
+a nie wartości okresów w trakcie kontynuacji analitycznej.
+\end{przyklad}
+
 \section{Quasi-unipotencja, filtracja monodromiczna i graniczna struktura Hodge'a}
 \begin{definicja}[Unipotencja i logarytm monodromii]
 Niech $V_\Q$ będzie skończeniewymiarową przestrzenią
@@ -819,64 +877,6 @@ izomorfizm $N:\operatorname{Gr}_2^WV\to
 \operatorname{Gr}_0^WV(-1)$.
 \end{uwaga}
 
-
-\begin{przyklad}[Interaktywna wizualizacja odwzorowania okresowego]
-Dla rzeczywistego parametru $\lambda\in(0,1)$ mamy
-$\tau(\lambda)=\mathrm i\,u(1-\lambda)/u(\lambda)$.
-Z tożsamości Gaussa
-\[
- u(\lambda)=\frac{1}{\operatorname{AGM}(1,\sqrt{1-\lambda})}
-\]
-otrzymujemy szybki algorytm obliczania okresów.
-Wykres interaktywny w Atlasie pokazuje
-$\Im\tau(\lambda)$ oraz punkt odpowiadający wartości
-parametru wybranej suwakiem.
-\begin{lstlisting}[language=Python]
-from math import sqrt
-
-def u(x):
-    a, b = 1.0, sqrt(1-x)
-    for _ in range(20):
-        a, b = (a+b)/2, sqrt(a*b)
-    return 1/a
-
-def tau(x):
-    return 1j*u(1-x)/u(x)
-
-assert abs(tau(0.5)-1j) < 1e-12
-\end{lstlisting}
-W szczególności $\tau(1/2)=\mathrm i$.
-Wykres jest ograniczony do rzeczywistego przedziału
-parametrów i nie przedstawia kontynuacji analitycznej
-wokół punktów osobliwych.
-\end{przyklad}
-
-
-\begin{przyklad}[Iteracje monodromii rodziny Legendre'a]
-W bazie $(u,v)$ dodatnie okrążenie punktu $\lambda=0$
-zachowuje $u$ i przekształca $v$ w $v+2u$.
-Po $n\in\Z$ pełnych okrążeniach macierz działania
-na współrzędnych w tej bazie ma postać
-\[
- T^n=\begin{pmatrix}1&2n\\0&1\end{pmatrix}.
-\]
-W interaktywnym rysunku lewy panel przedstawia pętlę
-w przestrzeni parametrów, a prawy obrazy wektorów
-bazowych po zadanej liczbie pełnych okrążeń.
-\begin{lstlisting}[language=Python]
-def monodromy(n):
-    return ((1, 2*n), (0, 1))
-
-def act(n, a, b):
-    return (a + 2*n*b, b)
-
-assert act(1, 0, 1) == (2, 1)
-assert act(-1, *act(1, 0, 1)) == (0, 1)
-\end{lstlisting}
-Dla ujemnego $n$ pętla jest przebiegana w przeciwnym
-kierunku. Rysunek przedstawia działanie dyskretne,
-a nie wartości okresów w trakcie kontynuacji analitycznej.
-\end{przyklad}
 
 \section{Granice twierdzeń i dalsza droga do geometrii algebraicznej}
 W tym rozdziale w pełni udowodniliśmy istnienie płaskiej
