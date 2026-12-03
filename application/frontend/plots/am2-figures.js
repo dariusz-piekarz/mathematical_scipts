@@ -123,8 +123,14 @@
       return base([-1,0,1].map((c,i)=>surface(x,x,grid(x,x,(u,v)=>u*u+v*v+c),{colorscale:"Viridis",cmin:-1,cmax:3,opacity:.8,name:"c="+c,showlegend:true})),"Poziomice submersji");
     },
     "am2_21_tangent.html":()=>{
-      const x=lin(-1,1,61);
-      return base([surface(x,x,grid(x,x,(u,v)=>u*u+v*v),{colorscale:"Viridis",name:"S",showlegend:true}),surface(x,x,grid(x,x,()=>0),{colorscale:[[0,"#cd9123"],[1,"#f5dfac"]],opacity:.45,name:"T₀S",showlegend:true}),line([0,0],[0,0],[0,1],"n","#aa4137"),{type:"scatter3d",mode:"markers",x:[0],y:[0],z:[0],name:"p",marker:{color:"#aa4137",size:5}}],"Przestrzeń styczna i normalna",{scene:{...scene(),aspectmode:"data"}});
+      const x=lin(-1.5,1.5,61),f=surface(x,x,grid(x,x,(u,v)=>u*u+v*v),{opacity:.7,name:"S",showlegend:true});
+      const result=base([f],"Przestrzeń styczna i wektor normalny",{scene:{...scene(),aspectmode:"data",uirevision:"normal"}});
+      result.controls=[{label:"a",min:-1,max:1,step:.1,value:0},{label:"b",min:-1,max:1,step:.1,value:0},{label:"Orientacja (−1 wewnętrzny, +1 zewnętrzny)",min:-1,max:1,step:2,value:1},{label:"Długość",min:0,max:1.5,step:.1,value:1}];
+      result.compute=([a,b,s,r])=>{
+        const z=a*a+b*b,k=s*r/Math.hypot(2*a,2*b,1),u=2*a*k,v=2*b*k,w=-k;
+        return {data:[f,surface(x,x,grid(x,x,(i,j)=>2*a*i+2*b*j-z),{colorscale:"YlOrRd",opacity:.45,name:"p + TₚS",showlegend:true}),line([a,a+u],[b,b+v],[z,z+w],"wektor normalny","#aa4137"),{type:"cone",x:[a+u],y:[b+v],z:[z+w],u:[u],v:[v],w:[w],anchor:"tip",sizemode:"absolute",sizeref:.18,showscale:false,colorscale:[[0,"#aa4137"],[1,"#aa4137"]]},{type:"scatter3d",mode:"markers",x:[a],y:[b],z:[z],name:"p"}],title:"Wektor normalny "+(s===1?"zewnętrzny":"wewnętrzny")+" względem z ≥ x²+y²"};
+      };
+      return result;
     },
     "am2_22_constrained.html":()=>{
       const x=lin(-1.2,2.2,81),y=lin(-1.2,1.2,61),t=lin(0,2*Math.PI,121),r=lin(0,1,41);
