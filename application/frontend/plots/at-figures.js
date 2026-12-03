@@ -172,5 +172,25 @@ globalThis.atlasATFigures={
     };
     const initial=compute([0]);
     return {data:initial.data,layout:{title:{text:initial.title,font:{size:14}},scene:{aspectmode:"data",uirevision:"morse",camera:{eye:{x:1.2,y:1.6,z:1.5}}},margin:{l:0,r:0,b:0,t:55}},controls:[{label:"Poziom funkcji f = x",min:-3,max:3,step:.1,value:0}],compute};
+  },
+  "at_19_fixed_index.html":()=>{
+    const ts=Array.from({length:361},(_,i)=>2*Math.PI*i/360);
+    const compute=([k,phase])=>{
+      const a=phase*Math.PI/180,x=ts.map(t=>Math.cos(t)),y=ts.map(t=>Math.sin(t));
+      const u=ts.map(t=>Math.cos(k*t+a)),v=ts.map(t=>Math.sin(k*t+a));
+      const ax=[],ay=[];
+      for(let i=0;i<360;i+=15){ax.push(x[i],x[i]+.28*u[i],null);ay.push(y[i],y[i]+.28*v[i],null);}
+      const ends=Array.from({length:24},(_,j)=>j*15);
+      return {data:[
+        {type:"scatter",mode:"lines",x,y,name:"Okrąg wokół zera",line:{color:"#64748b"}},
+        {type:"scatter",mode:"lines",x:ax,y:ay,line:{color:"#2563eb"},name:"x − F(x)"},
+        {type:"scatter",mode:"markers",x:ends.map(i=>x[i]+.28*u[i]),y:ends.map(i=>y[i]+.28*v[i]),marker:{symbol:"arrow",size:10,angle:ends.map(i=>90-(k*ts[i]+a)*180/Math.PI),color:"#2563eb"},showlegend:false},
+        {type:"scatter",mode:"markers",x:[0],y:[0],marker:{color:"#dc2626",size:8},name:"Punkt stały"},
+        {type:"scatter",mode:"lines",x:u,y:v,xaxis:"x2",yaxis:"y2",line:{color:"#059669",width:4},name:"Znormalizowane przemieszczenie"},
+        {type:"scatter",mode:"markers",x:ends.map(i=>u[i]),y:ends.map(i=>v[i]),xaxis:"x2",yaxis:"y2",marker:{symbol:"arrow",size:10,angle:ends.map(i=>-(k*ts[i]+a)*180/Math.PI+(k<0?180:0)),color:"#059669"},showlegend:false}
+      ],title:"Indeks punktu stałego = "+k};
+    };
+    const initial=compute([1,0]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{domain:[0,.46],range:[-1.4,1.4]},yaxis:{range:[-1.4,1.4],scaleanchor:"x"},xaxis2:{domain:[.54,1],range:[-1.4,1.4]},yaxis2:{anchor:"x2",range:[-1.4,1.4],scaleanchor:"x2"},margin:{l:30,r:20,b:30,t:55}},controls:[{label:"Liczba nawinięć k",min:-3,max:3,step:1,value:1},{label:"Faza (°)",min:0,max:360,step:15,value:0}],compute};
   }
 };
