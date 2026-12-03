@@ -130,6 +130,28 @@
       result.compute=([a,b])=>({data:[f,surface(x,x,grid(x,x,(u,v)=>2*a*u+4*b*v-a*a-2*b*b),{colorscale:"Oranges",opacity:.55}),{type:"scatter3d",mode:"markers",x:[a],y:[b],z:[a*a+2*b*b],marker:{color:"red",size:6}}],title:"Gradient = ("+(2*a).toFixed(2)+", "+(4*b).toFixed(2)+")"});
       return result;
     },
+    "am2_39_flux.html":()=>{
+      const t=lin(0,1,41),f=(x,y)=>x*x+y*y;
+      const compute=([angle,orientation])=>{
+        const a=angle*Math.PI/180,sign=orientation===0?1:-1,F=[Math.sin(a),0,Math.cos(a)];
+        const normal=(x,y)=>{const d=Math.hypot(1,2*x,2*y);return [-2*x*sign/d,-2*y*sign/d,sign/d];};
+        const dot=(u,v)=>u.reduce((s,x,i)=>s+x*v[i],0);
+        const density=grid(t,t,(x,y)=>dot(F,normal(x,y)));
+        const data=[surface(t,t,grid(t,t,f),{surfacecolor:density,colorscale:[[0,"#b91c1c"],[.5,"#f8fafc"],[1,"#15803d"]],cmin:-1,cmax:1,showscale:true,colorbar:{title:"F·ν"},opacity:.8})];
+        const vectors=(name,color,fn,shift=0)=>{
+          const x=[],y=[],z=[],u=[],v=[],w=[];
+          for(const p of [.15,.5,.85])for(const q of [.15,.5,.85]){
+            const d=fn(p,q);x.push(p);y.push(q+shift);z.push(f(p,q)+.025);u.push(d[0]);v.push(d[1]);w.push(d[2]);
+          }
+          return {type:"cone",x,y,z,u,v,w,anchor:"tail",sizemode:"absolute",sizeref:.22,colorscale:[[0,color],[1,color]],showscale:false,name,showlegend:true};
+        };
+        data.push(vectors("Pole F","#2563eb",()=>F),vectors("Normalna ν","#d97706",normal,.025));
+        const flux=sign*(F[2]-F[0]);
+        return {data,title:"Strumień = "+(Math.abs(flux)<1e-12?0:flux).toFixed(5)+" | orientacja: "+(sign===1?"w górę":"w dół")};
+      };
+      const initial=compute([0,0]),result=base(initial.data,initial.title,{scene:{...scene(),aspectmode:"data",uirevision:"flux"},showlegend:true});
+      result.controls=[{label:"Kąt pola (°)",min:0,max:360,step:5,value:0},{label:"Orientacja (0: w górę, 1: w dół)",min:0,max:1,step:1,value:0}];result.compute=compute;return result;
+    },
     "am2_39_circulation.html":()=>{
       const t=lin(0,2*Math.PI,161);
       const compute=([orientation])=>{
