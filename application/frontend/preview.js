@@ -196,6 +196,21 @@ function buildProsePreview(container, source, moduleId) {
       }
       if(command==='item'){if(!inline)flush();whitespace();const label=text[i]==='['?group('[',']'):'•';append((label||'•')+' ');continue;}
       if(['small','footnotesize','scriptsize','normalsize','large'].includes(command))continue;
+      if(command==='includegraphics'){
+        whitespace();if(text[i]==='[')group('[',']');
+        const filename=(group()||'').trim();
+        const figure=document.createElement('figure');figure.className='preview-figure';
+        if(filename==='am2_22_implicit_static.png'){
+          const image=document.createElement('img');
+          image.alt='Dwutorus i przekrój płaszczyzną';
+          image.style.cssText='max-width:100%;height:auto;display:block;margin:auto';
+          image.src='/api/graphics/'+encodeURIComponent(filename);
+          image.addEventListener('error',()=>{figure.textContent='Nie udało się wczytać rysunku: '+filename;});
+          figure.append(image);
+        }else{figure.textContent='Rysunek niezarejestrowany: '+filename;}
+        if(inline)root.append(figure);else{flush();parent().append(figure);}
+        continue;
+      }
       if(command==='caption'){const caption=document.createElement('p');caption.className='preview-caption';parse(group()||'',caption,true);flush();parent().append(caption);continue;}
       if(['emph','textit','textbf','texttt','textrm','textnormal','underline','footnote'].includes(command)) {
         const value=group()||'', el=document.createElement(command==='textbf'?'strong':command==='emph'||command==='textit'?'em':command==='texttt'?'code':'span');
