@@ -96,6 +96,41 @@ nie jest już brzegiem żadnego $2$-łańcucha.}
 \label{fig:homologia-trojkat}
 \end{figure}
 
+\paragraph{Interaktywna budowa kompleksu.}
+Do drogi złożonej z dwóch krawędzi dołączamy trzecią
+krawędź, a następnie $2$-sympleks. Łańcuch
+$z=[v_0,v_1]+[v_1,v_2]+[v_2,v_0]$ jest cyklem
+po dołączeniu trzeciej krawędzi. Po wypełnieniu
+trójkąta zachodzi $z=\partial[v_0,v_1,v_2]$,
+więc jego klasa homologii jest zerowa.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+x = [0,1,.5]
+y = [0,0,np.sqrt(3)/2]
+fig = go.Figure()
+fig.add_scatter(x=x+[0],y=y+[0],fill="toself",
+    mode="lines",visible=False,name="2-simplex")
+for i,j in [(0,1),(1,2),(2,0)]:
+    fig.add_scatter(x=[x[i],x[j]],y=[y[i],y[j]],
+        mode="lines+markers",visible=(i!=2),
+        name=f"v{i} -> v{j}")
+fig.add_scatter(x=x,y=y,mode="markers+text",
+    text=["v0","v1","v2"],name="Vertices")
+steps = []
+for k,b in enumerate([0,1,0]):
+    steps.append(dict(label=str(k),method="update",
+        args=[dict(visible=[k==2,True,True,k>=1,True]),
+              dict(title=f"Betti numbers: 1, {b}, 0")]))
+fig.update_layout(title="Betti numbers: 1, 0, 0",
+    xaxis=dict(range=[-.3,1.3]),
+    yaxis=dict(range=[-.25,1.15],scaleanchor="x"),
+    sliders=[dict(active=0,steps=steps)])
+fig.write_html("at_05_homology.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
 \begin{twierdzenie}[Brzeg brzegu znika]
 \label{thm:brzeg-brzegu}
 Niech $K$ będzie skończonym kompleksem symplicjalnym
