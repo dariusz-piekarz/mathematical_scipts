@@ -729,10 +729,34 @@ with sync_playwright() as pw:
         }""",[angle,sign])
         assert check<1e-12, check
     host.locator('button').click()
+    # ALG 13: orthogonal decomposition and endpoint degeneracies.
+    source = (ROOT.parent / 'chapters/pl/linear_algebra/13-ortogonalnosc-i-rzuty.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'ALG-13')", source)
+    host = box.locator('[data-plot-id="alg_13_projection.html"]')
+    assert host.count()==1
+    host.locator('button').click()
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    controls = frame.locator('input[type=range]')
+    assert controls.count()==2
+    for azimuth,elevation in ((35,40),(0,0),(90,90),(180,-90),(270,-45)):
+        for k,value in enumerate((azimuth,elevation)):
+            controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+        a,b=math.radians(azimuth),math.radians(elevation)
+        frame.locator('#plot .gtitle').filter(has_text=f'‖P_W v‖ = {abs(math.cos(b)):.3f} | ‖v − P_W v‖ = {abs(math.sin(b)):.3f}').wait_for(timeout=15000)
+        expected=[math.cos(b)*math.cos(a),math.cos(b)*math.sin(a),math.sin(b)]
+        page.wait_for_timeout(250)
+        check=plot.evaluate("""(el,v)=>{
+            const d=el.data, end=t=>[t.x[1],t.y[1],t.z[1]],p=end(d[3]),w=end(d[1]),r=end(d[5]);
+            return Math.max(...w.map((x,i)=>Math.abs(x-v[i])),Math.abs(p[2]),Math.abs(p[0]-w[0]),Math.abs(p[1]-w[1]),...r.map((x,i)=>Math.abs(x-w[i])),Math.abs(Math.hypot(...w)-1),Math.abs(Math.hypot(...p)**2+w[2]**2-1),Number(d[4].visible!==(Math.hypot(v[0],v[1])>1e-12)),Number(d[6].visible!==(Math.abs(v[2])>1e-12)));
+        }""",expected)
+        assert check<1e-10,(azimuth,elevation,check)
+    host.locator('button').click()
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
-    assert box.locator('.atlas-plot-host').count()==3
+    assert box.locator('.atlas-plot-host').count()==4
     listings=box.locator('details.preview-code-details')
     assert listings.count()>=3
     assert listings.locator('pre:visible').count()==0
@@ -743,7 +767,7 @@ with sync_playwright() as pw:
     assert not second.locator('pre').is_visible()
     first.locator('summary').filter(has_text='Zwiń kod').click()
     assert not first.locator('pre').is_visible()
-    assert box.locator('.atlas-plot-host').count()==3
+    assert box.locator('.atlas-plot-host').count()==4
     for identifier,cases in (
         ('stokes',[(0,),(45,),(180,),(315,)]),
         ('gauss',[(0,),(.5,),(1,),(1.4,)]),
