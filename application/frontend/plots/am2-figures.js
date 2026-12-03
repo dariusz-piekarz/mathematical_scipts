@@ -121,11 +121,26 @@
       return result;
     },
     "am2_19_implicit.html":()=>{
-      const q=(x,y)=>(x*x-1)**2+y*y;
-      const xs=lin(-1.65,1.65,49),ys=lin(-1.65,1.65,49),zs=lin(-1.05,1.05,33);
-      const X=[],Y=[],Z=[],V=[];
-      for(const z of zs)for(const y of ys)for(const x of xs){X.push(x);Y.push(y);Z.push(z);V.push((q(x,y)-1.5)**2+z*z-1);}
-      const body={type:"isosurface",x:X,y:Y,z:Z,value:V,isomin:0,isomax:0,surface:{count:1},caps:{x:{show:false},y:{show:false},z:{show:false}},opacity:.35,colorscale:"Viridis",showscale:false,name:"Dwutorus"};
+      // Marching tetrahedra: triangulate the fixed implicit surface once.
+      const n=33, xs=lin(-1.7,1.7,n), zs=lin(-1.1,1.1,n);
+      const points=[],values=[],X=[],Y=[],Z=[],I=[],J=[],K=[],cache=new Map();
+      for(const z of zs)for(const y of xs)for(const x of xs){points.push([x,y,z]);values.push(((x*x-1)**2+y*y-1.5)**2+z*z-1);}
+      const edge=(a,b)=>{if(a>b)[a,b]=[b,a];const key=a+":"+b;if(cache.has(key))return cache.get(key);
+        const t=values[a]/(values[a]-values[b]),p=points[a].map((v,k)=>v+t*(points[b][k]-v)),i=X.length;
+        X.push(p[0]);Y.push(p[1]);Z.push(p[2]);cache.set(key,i);return i;};
+      const tri=(a,b,c)=>{const u=[X[b]-X[a],Y[b]-Y[a],Z[b]-Z[a]],v=[X[c]-X[a],Y[c]-Y[a],Z[c]-Z[a]],x=(X[a]+X[b]+X[c])/3,y=(Y[a]+Y[b]+Y[c])/3,z=(Z[a]+Z[b]+Z[c])/3,q=(x*x-1)**2+y*y-1.5;
+        const dot=(u[1]*v[2]-u[2]*v[1])*8*q*x*(x*x-1)+(u[2]*v[0]-u[0]*v[2])*4*q*y+(u[0]*v[1]-u[1]*v[0])*2*z;
+        I.push(a);J.push(dot<0?c:b);K.push(dot<0?b:c);};
+      const tetra=[[0,1,3,7],[0,3,2,7],[0,2,6,7],[0,6,4,7],[0,4,5,7],[0,5,1,7]];
+      for(let z=0;z<n-1;z++)for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++){
+        const p=x+n*y+n*n*z,c=[p,p+1,p+n,p+n+1,p+n*n,p+n*n+1,p+n*n+n,p+n*n+n+1];
+        for(const t of tetra){const ids=t.map(i=>c[i]),a=ids.filter(i=>values[i]<0),b=ids.filter(i=>values[i]>=0);
+          if(a.length===1)tri(...b.map(j=>edge(a[0],j)));
+          else if(b.length===1)tri(...a.map(j=>edge(b[0],j)));
+          else if(a.length===2){const u=edge(a[0],b[0]),v=edge(a[0],b[1]),w=edge(a[1],b[0]),s=edge(a[1],b[1]);tri(u,v,s);tri(u,s,w);}
+        }
+      }
+      const body={type:"mesh3d",x:X,y:Y,z:Z,i:I,j:J,k:K,intensity:Z,opacity:.35,colorscale:"Viridis",flatshading:false,showscale:false,name:"Dwutorus"};
       const result=base([],"Dwutorus i przekrój",{scene:{...scene(),domain:{x:[0,.56],y:[0,1]},aspectmode:"data",uirevision:"implicit",xaxis:{...axis("x"),range:[-1.8,1.8]},yaxis:{...axis("y"),range:[-1.8,1.8]},zaxis:{...axis("z"),range:[-1.1,1.1]}},xaxis:{domain:[.62,1],range:[-1.8,1.8],title:"x"},yaxis:{domain:[.12,.88],range:[-1.8,1.8],title:"y",scaleanchor:"x"},showlegend:false});
       result.controls=[{label:"Wysokość h",min:-1,max:1,step:.05,value:0}];
       result.compute=([h])=>{
