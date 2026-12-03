@@ -373,40 +373,7 @@ Rysunek \ref{ma2:fig:implicit-sphere} pokazuje przekrój $h=0$.
 
 \begin{figure}[htbp]
 \centering
-\IfFileExists{am2_22_implicit_static.png}{%
-\includegraphics[width=\textwidth]{am2_22_implicit_static.png}%
-}{%
-\begin{tikzpicture}
-\begin{axis}[width=.48\textwidth,height=6cm,view={125}{32},
-axis lines=box,xlabel=$x$,ylabel=$y$,zlabel=$z$,
-xmin=-1.3,xmax=1.3,ymin=-1.3,ymax=1.3,zmin=-.4,zmax=.4,
-colormap name=viridis,unbounded coords=jump]
-\foreach \sgn in {-1,1}{
-\addplot3[surf,shader=interp,draw=none,opacity=.35,
-domain=-1.3:1.3,domain y=-1.3:1.3,samples=65,samples y=65]
-{abs(x^4-x^2+y^2)<=sqrt(.03) ? 2*\sgn*sqrt(max(0,.03-(x^4-x^2+y^2)^2)) : nan};
-}
-\addplot3[surf,draw=none,opacity=.15,domain=-1.3:1.3,
-domain y=-1.3:1.3,samples=2,samples y=2] {0};
-\foreach \c/\l/\r in {0.17320508/-1.07263328/1.07263328,-0.17320508/-0.88154351/-0.47210278,-0.17320508/0.47210278/0.88154351}{
-\foreach \sgn in {-1,1}{
-\addplot3[orange!80!black,thick,domain=\l:\r,samples=101,samples y=1]
-(x,{\sgn*sqrt(max(0,\c+x^2-x^4))},0);
-}}
-\addplot3[only marks,red,mark=*] coordinates {(-1.07263328,0,0)(1.07263328,0,0)(-0.88154351,0,0)(-0.47210278,0,0)(0.47210278,0,0)(0.88154351,0,0)};
-\end{axis}
-\begin{axis}[at={(.49\textwidth,0)},anchor=south west,
-width=.48\textwidth,height=6cm,axis equal image,
-xmin=-1.3,xmax=1.3,ymin=-1.3,ymax=1.3,xlabel=$x$,ylabel=$y$,grid=major]
-\foreach \c/\l/\r in {0.17320508/-1.07263328/1.07263328,-0.17320508/-0.88154351/-0.47210278,-0.17320508/0.47210278/0.88154351}{
-\foreach \sgn in {-1,1}{
-\addplot[orange!80!black,thick,domain=\l:\r,samples=101]
-{\sgn*sqrt(max(0,\c+x^2-x^4))};
-}}
-\addplot[only marks,red,mark=*] coordinates {(-1.07263328,0)(1.07263328,0)(-0.88154351,0)(-0.47210278,0)(0.47210278,0)(0.88154351,0)};
-\end{axis}
-\end{tikzpicture}%
-}
+\includegraphics[width=\textwidth]{am2_22_implicit_static.png}
 \caption{Dwutorus i przekrój poziomy $z=0$; czerwone punkty oznaczają ekstrema lokalne funkcji $x$ na krzywych przekroju.}
 \label{ma2:fig:implicit-sphere}
 \end{figure}
@@ -471,7 +438,7 @@ fig.add_trace(go.Mesh3d(x=M[:,0],y=M[:,1],z=M[:,2],
 def section(h):
     d = np.sqrt(max(0,.03-.25*h*h))
     cx,cy,ex,ey = [],[],[],[]
-    for c in ([] if abs(h)>np.sqrt(.12) else [-d,d]):
+    for c in ([] if abs(h)>np.sqrt(.12)+1e-12 else ([0] if d<1e-9 else [-d,d])):
         B = np.sqrt((1+np.sqrt(1+4*c))/2)
         A = np.sqrt(max(0,(1-np.sqrt(1+4*c))/2))
         intervals = [(-B,-A),(A,B)] if c<0 else [(-B,B)]
@@ -501,7 +468,7 @@ def traces(h):
 for i,t in enumerate(traces(0)):
     fig.add_trace(t,row=1,col=1 if i<3 else 2)
 frames=[]
-for h in np.arange(-7,8)/20:
+for h in np.r_[-np.sqrt(.12), np.arange(-6,7)/20, np.sqrt(.12)]:
     frames.append(go.Frame(name=str(h),data=traces(h),
         traces=[1,2,3,4,5]))
 fig.frames=frames
