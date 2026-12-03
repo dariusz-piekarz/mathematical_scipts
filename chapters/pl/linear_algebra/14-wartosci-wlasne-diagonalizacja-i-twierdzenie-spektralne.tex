@@ -890,6 +890,51 @@ mamy
 dla \((a,b)\ne(0,0)\).
 \end{przyklad}
 
+\paragraph{Wizualizacja interaktywna.}
+Rozważmy rodzinę macierzy symetrycznych
+\[
+ A_t=\begin{pmatrix}2&t\\t&1\end{pmatrix},
+ \qquad \lambda_{\pm}=\frac32\pm\sqrt{\frac14+t^2}.
+\]
+Dla wektora jednostkowego $v=(\cos\alpha,\sin\alpha)$
+porównujemy kierunki $v$ oraz $A_tv$.
+Wektor $v$ jest wektorem własnym wtedy i tylko wtedy,
+gdy $\det(v,A_tv)=0$; obejmuje to także przypadek $A_tv=0$.
+Dwie prostopadłe proste przedstawiają przestrzenie własne.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+def geometry(t,angle):
+    A = np.array([[2,t],[t,1]])
+    eigenvalues,Q = np.linalg.eigh(A)
+    a = np.deg2rad(angle)
+    v = np.array([np.cos(a),np.sin(a)])
+    w = A @ v
+    return [-4*Q[:,1],-4*Q[:,0],np.zeros(2),
+            np.zeros(2)], [4*Q[:,1],4*Q[:,0],v,w]
+
+p,q = geometry(1,35)
+fig = go.Figure()
+for x,y,name,color in zip(p,q,
+        ["E1","E2","v","Av"],
+        ["seagreen","purple","royalblue","darkorange"]):
+    fig.add_scatter(x=[x[0],y[0]],y=[x[1],y[1]],
+        mode="lines+markers",name=name,
+        line=dict(color=color,width=3))
+steps = []
+for angle in range(361):
+    p,q = geometry(1,angle)
+    steps.append(dict(label=str(angle),method="restyle",
+        args=[dict(x=[[x[0],y[0]] for x,y in zip(p,q)],
+                   y=[[x[1],y[1]] for x,y in zip(p,q)])]))
+fig.update_layout(xaxis=dict(range=[-4,4]),
+    yaxis=dict(range=[-4,4],scaleanchor="x"),
+    sliders=[dict(active=35,steps=steps)])
+fig.write_html("alg_14_eigenvectors.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
 \begin{uwaga}[Nie każda macierz ortogonalna jest diagonalizowalna nad \(\mathbb R\)]
 \label{rem:lin14-rotation}
 Rzeczywiste twierdzenie spektralne
