@@ -10,7 +10,7 @@ globalThis.atlasRPFigures={
       return {data:[{type:"scatter",mode:"lines",x,y:x.map(density),name:"Gęstość"},{type:"scatter",mode:"lines",x,y:x.map(cdf),xaxis:"x2",yaxis:"y2",name:"Dystrybuanta"}],title:normal?"Rozkład normalny":"Rozkład wykładniczy przesunięty"};
     };
     const initial=compute([0,0,1]);
-    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{domain:[0,.46],title:"x"},yaxis:{title:"f(x)"},xaxis2:{domain:[.54,1],anchor:"y2",title:"x"},yaxis2:{anchor:"x2",range:[0,1.05],title:"F(x)"},margin:{l:50,r:20,t:50,b:55},showlegend:false},controls:[{label:"Rozkład",min:0,max:1,step:1,value:0,format:v=>v===0?"normalny":"wykładniczy"},{label:"Przesunięcie",min:-3,max:3,step:.25,value:0},{label:"Skala",min:.25,max:2,step:.25,value:1}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{domain:[0,.46],title:"x"},yaxis:{title:"f(x)"},xaxis2:{domain:[.54,1],anchor:"y2",title:"x"},yaxis2:{anchor:"x2",range:[0,1.05],title:"F(x)"},margin:{l:50,r:20,t:50,b:55},showlegend:false},controls:[{label:"Rozkład",options:[{"value":0,"label":"Normalny"},{"value":1,"label":"Wykładniczy"}],min:0,max:1,step:1,value:0,format:v=>v===0?"normalny":"wykładniczy"},{label:"Przesunięcie",min:-3,max:3,step:.25,value:0},{label:"Skala",min:.25,max:2,step:.25,value:1}],compute};
   },
 
   "rp1_07_convergence.html":()=>{
@@ -20,7 +20,7 @@ globalThis.atlasRPFigures={
       return {data,title:kind===0?"Niezależne Bernoulliego: P(X_n=1)=1/n; brak zbieżności p.n. (Borel–Cantelli)":kind===1?"Zbieżność p.n., lecz E|X_n|²=1":"Ten sam rozkład, lecz P(|X_n-X|>1/2)=1"};
     };
     const initial=compute([0,5]);
-    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"u (jednostajny na [0,1])",range:[0,1]},yaxis:{title:"Wartość",rangemode:"tozero"},margin:{l:55,r:20,t:90,b:55}},controls:[{label:"Przykład",min:0,max:2,step:1,value:0,format:v=>["Bernoulli","Impuls","Identyczny rozkład"][v]},{label:"Indeks n",min:2,max:100,step:1,value:5}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"u (jednostajny na [0,1])",range:[0,1]},yaxis:{title:"Wartość",rangemode:"tozero"},margin:{l:55,r:20,t:90,b:55}},controls:[{label:"Przykład",options:[{"value":0,"label":"Bernoulli"},{"value":1,"label":"Impuls"},{"value":2,"label":"Identyczny rozkład"}],min:0,max:2,step:1,value:0,format:v=>["Bernoulli","Impuls","Identyczny rozkład"][v]},{label:"Indeks n",min:2,max:100,step:1,value:5}],compute};
   },
   "rp1_08_lln.html":()=>{
     const samples=Array.from({length:2000},(_,i)=>{let x=(i+1)>>>0;x=Math.imul(x^(x>>>16),0x45d9f3b);x=Math.imul(x^(x>>>16),0x45d9f3b);return ((x^(x>>>16))>>>0)/4294967296;});
@@ -42,7 +42,7 @@ globalThis.atlasRPFigures={
       return {data:[{type:"histogram",x:z,histnorm:"probability density",xbins:{start:-5,end:5,size:.25},name:"Symulacja",opacity:.65},{type:"scatter",mode:"lines",x,y:x.map(t=>Math.exp(-t*t/2)/Math.sqrt(2*Math.PI)),name:"N(0,1)",line:{color:"#dc2626",width:3}}],title:"Standaryzowana suma — n = "+n};
     };
     const initial=compute([1,10]);
-    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Standaryzowana suma",range:[-5,5]},yaxis:{title:"Gęstość"},margin:{l:55,r:20,t:55,b:55}},controls:[{label:"Rozkład składników",min:0,max:1,step:1,value:1,format:v=>v===0?"jednostajny":"wykładniczy"},{label:"Liczba składników",min:1,max:100,step:1,value:10}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Standaryzowana suma",range:[-5,5]},yaxis:{title:"Gęstość"},margin:{l:55,r:20,t:55,b:55}},controls:[{label:"Rozkład składników",options:[{"value":0,"label":"Jednostajny"},{"value":1,"label":"Wykładniczy"}],min:0,max:1,step:1,value:1,format:v=>v===0?"jednostajny":"wykładniczy"},{label:"Liczba składników",min:1,max:100,step:1,value:10}],compute};
   },
   "rp1_10_conditional_projection.html":()=>{
     const compute=([m])=>{
@@ -71,7 +71,7 @@ globalThis.atlasRPFigures={
       return {data:[{type:"scatter",mode:"lines",x:n,y:a,name:"Sₙ",line:{color:"#94a3b8"}},{type:"scatter",mode:"lines",x:n,y:n.map(i=>a[Math.min(i,end)]),name:"Sₙ∧τ",line:{width:3,color:"#2563eb"}},...[-b,b].map((v,i)=>({type:"scatter",mode:"lines",x:[0,80],y:[v,v],name:i?"górna bariera":"dolna bariera",line:{dash:"dash",color:"#dc2626"}})),{type:"scatter",mode:"markers",x:hit<0?[]:[hit],y:hit<0?[]:[a[hit]],name:"Pierwsze trafienie",marker:{size:12,color:"#dc2626"}}],title:hit<0?"Brak trafienia do kroku 80":"Czas zatrzymania τ = "+hit};
     };
     const initial=compute([4,1]);
-    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Krok n",range:[0,80]},yaxis:{title:"Położenie"}},controls:[{label:"Bariera b",min:1,max:15,step:1,value:4},{label:"Trajektoria",min:1,max:6,step:1,value:1}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Krok n",range:[0,80]},yaxis:{title:"Położenie"}},controls:[{label:"Bariera b",min:1,max:15,step:1,value:4},{label:"Trajektoria",options:[{"value":1,"label":"Trajektoria 1"},{"value":2,"label":"Trajektoria 2"},{"value":3,"label":"Trajektoria 3"},{"value":4,"label":"Trajektoria 4"},{"value":5,"label":"Trajektoria 5"},{"value":6,"label":"Trajektoria 6"}],min:1,max:6,step:1,value:1}],compute};
   },
   "rp1_14_martingale_transform.html":()=>{
     const compute=([a,j])=>{
@@ -85,6 +85,6 @@ globalThis.atlasRPFigures={
       return {data:[{type:"scatter",mode:"lines",x:n,y:s,name:"Sₙ"},{type:"scatter",mode:"lines",x:n,y:g,name:"Transformacja"},{type:"scatter",mode:"lines",x:n.slice(1),y:h.slice(1),xaxis:"x2",yaxis:"y2",line:{shape:"hv"},name:"Stawka Hₖ"}],title:"Strategia przewidywalna — a = "+a.toFixed(2)};
     };
     const initial=compute([.5,1]);
-    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,80]},yaxis:{domain:[.38,1],title:"Kapitał"},xaxis2:{anchor:"y2",range:[0,80],title:"Krok"},yaxis2:{domain:[0,.25],range:[0,2.1],title:"Stawka"},margin:{l:55,r:20,t:55,b:55}},controls:[{label:"Siła strategii a",min:0,max:1,step:.1,value:.5},{label:"Trajektoria",min:1,max:6,step:1,value:1}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,80]},yaxis:{domain:[.38,1],title:"Kapitał"},xaxis2:{anchor:"y2",range:[0,80],title:"Krok"},yaxis2:{domain:[0,.25],range:[0,2.1],title:"Stawka"},margin:{l:55,r:20,t:55,b:55}},controls:[{label:"Siła strategii a",min:0,max:1,step:.1,value:.5},{label:"Trajektoria",options:[{"value":1,"label":"Trajektoria 1"},{"value":2,"label":"Trajektoria 2"},{"value":3,"label":"Trajektoria 3"},{"value":4,"label":"Trajektoria 4"},{"value":5,"label":"Trajektoria 5"},{"value":6,"label":"Trajektoria 6"}],min:1,max:6,step:1,value:1}],compute};
   }
 };
