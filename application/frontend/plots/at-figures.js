@@ -80,11 +80,11 @@ globalThis.atlasATFigures={
         {type:"scatter",mode:"lines+text",x:[0,.5,1,null,0,.5,1],y:[0,0,0,null,1,1,1],text:["","α=1, β=0","","","","α=1, β=0",""],textposition:"top center",line:{color:"#2563eb",width:4},name:"Sklejenie poziome →"},
         {type:"scatter",mode:"lines+text",x:[0,0,0,null,1,1,1],y:[0,.5,1,null,0,.5,1],text:["","α=0, β=1","","","","α=0, β=1",""],textposition:"middle right",line:{color:"#d97706",width:4},name:"Sklejenie pionowe ↑"},
         {type:"scatter",mode:"lines",x:[0,1],y:[0,1],line:{dash:"dot",color:"#64748b"},name:"Przekątna: α=β=1"},
-        {type:"scatter",mode:"text",x:[2/3,1/3],y:[1/3,2/3],text:vals.map(v=>String(v)),textfont:{size:24},showlegend:false}
+        {type:"scatter",mode:"text",x:[2/3,1/3],y:[1/3,2/3],text:vals.map((v,i)=>String(i===1?-v:v)),textfont:{size:24},showlegend:false}
       ];
-      return {data,title:["α ∪ β","β ∪ α","α ∪ α"][order]+" | wartość na klasie fundamentalnej: "+(vals[0]+vals[1])};
+      return {data,title:["α ∪ β","β ∪ α","α ∪ α","β ∪ β"][order]+" | wartość na klasie fundamentalnej: "+(vals[0]+vals[1])};
     };
     const initial=compute([0]);
-    return {data:initial.data,layout:{title:{text:initial.title,font:{size:14}},xaxis:{range:[-.25,1.35],visible:false},yaxis:{range:[-.2,1.2],visible:false,scaleanchor:"x"},margin:{l:20,r:20,b:30,t:55}},controls:[{label:"Iloczyn: 0 = α∪β, 1 = β∪α, 2 = α∪α",min:0,max:2,step:1,value:0}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:14}},xaxis:{range:[-.25,1.35],visible:false},yaxis:{range:[-.2,1.2],visible:false,scaleanchor:"x"},margin:{l:20,r:20,b:30,t:55}},controls:[{label:"Iloczyn: 0 = α∪β, 1 = β∪α, 2 = α∪α, 3 = β∪β",min:0,max:3,step:1,value:0}],compute};
   }
 };
