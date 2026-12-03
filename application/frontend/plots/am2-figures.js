@@ -172,16 +172,22 @@
     "am2_23_gradient.html":()=>{
       const theta=lin(0,Math.PI,61),phi=lin(0,2*Math.PI,121);
       const X=theta.map(t=>phi.map(a=>Math.sin(t)*Math.cos(a))),Y=theta.map(t=>phi.map(a=>Math.sin(t)*Math.sin(a))),Z=theta.map(t=>phi.map(()=>Math.cos(t)));
-      const p=[.6,0,.8],e=[0,0,1],w=p.map(v=>.8*v),g=e.map((v,i)=>v-w[i]);
-      const data=[surface(X,Y,Z,{cmin:-1,cmax:1}),{type:"scatter3d",mode:"markers",x:[p[0]],y:[p[1]],z:[p[2]],marker:{color:"black",size:5},name:"p"}];
-      const arrow=(v,name,color)=>{
-        const tip=p.map((a,i)=>a+v[i]),side=[-v[2],0,v[0]];
-        const left=tip.map((a,i)=>a-.18*v[i]+.09*side[i]),right=tip.map((a,i)=>a-.18*v[i]-.09*side[i]);
-        const points=[p,tip,null,tip,left,null,tip,right],coord=i=>points.map(a=>a===null?null:a[i]);
-        return {type:"scatter3d",mode:"lines",x:coord(0),y:coord(1),z:coord(2),name,line:{color,width:6}};
+      const sphere=surface(X,Y,Z,{cmin:-1,cmax:1,opacity:.65});
+      const result=base([],"Gradient styczny na sferze",{scene:{...scene(),aspectmode:"data",uirevision:"gradient",xaxis:{...axis("x"),range:[-1.6,1.6]},yaxis:{...axis("y"),range:[-1.6,1.6]},zaxis:{...axis("z"),range:[-1.1,2.1]}}});
+      result.controls=[{label:"Kąt biegunowy (°)",min:0,max:180,step:1,value:37},{label:"Azymut (°)",min:0,max:360,step:1,value:0}];
+      result.compute=([t,a])=>{
+        t*=Math.PI/180;a*=Math.PI/180;
+        const p=[Math.sin(t)*Math.cos(a),Math.sin(t)*Math.sin(a),Math.cos(t)],e=[0,0,1],w=p.map(v=>p[2]*v),g=e.map((v,i)=>v-w[i]);
+        const arrow=(v,name,color)=>{
+          const tip=p.map((q,i)=>q+v[i]),side=[-Math.sin(a),Math.cos(a),0],n=Math.hypot(...v);
+          const left=tip.map((q,i)=>q-.18*v[i]+.09*n*side[i]),right=tip.map((q,i)=>q-.18*v[i]-.09*n*side[i]);
+          const points=[p,tip,null,tip,left,null,tip,right],coord=i=>points.map(q=>q===null?null:q[i]);
+          return {type:"scatter3d",mode:"lines",x:coord(0),y:coord(1),z:coord(2),name,line:{color,width:6}};
+        };
+        return {data:[sphere,{type:"scatter3d",mode:"markers",x:[p[0]],y:[p[1]],z:[p[2]],marker:{color:"black",size:5},name:"p"},arrow(g,"gradient styczny","#b52332"),arrow(w,"składowa normalna","#c87900"),arrow(e,"gradient otoczenia","#234ab5")],title:"Gradient styczny: norma = "+Math.hypot(...g).toFixed(3)};
       };
-      data.push(arrow(g,"gradient styczny","#b52332"),arrow(w,"składowa normalna","#c87900"),arrow(e,"gradient otoczenia","#234ab5"));
-      return base(data,"Gradient styczny na sferze",{scene:{...scene(),aspectmode:"data",camera:{eye:{x:1.6,y:1.6,z:.8}},xaxis:{...axis("x"),range:[-1.2,1.35]},yaxis:{...axis("y"),range:[-1.2,1.2]},zaxis:{...axis("z"),range:[-1.15,1.95]}}});
+      result.data=result.compute(result.controls.map(c=>c.value)).data;
+      return result;
     },
     "am2_24_darboux.html":()=>{
       const data=[],tri=[[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]];
