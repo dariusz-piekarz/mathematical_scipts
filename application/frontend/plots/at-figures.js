@@ -238,6 +238,15 @@ globalThis.atlasATFigures={
     const initial=compute([3]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{range:[-8.5,8.5]},yaxis:{range:[-.5,8.5],scaleanchor:"x"},margin:{l:35,r:15,b:35,t:55}},controls:[{label:"Rozmiar fragmentu N",min:1,max:8,step:1,value:3}],compute};
   },
+  "at_28_blowup_intersection.html":()=>{
+    const compute=([r])=>{
+      const labels=["H",...Array.from({length:r},(_,i)=>"E"+(i+1))];
+      const z=labels.map((_,i)=>labels.map((_,j)=>i===j?(i===0?1:-1):0));
+      return {data:[{type:"heatmap",x:labels,y:labels,z,zmin:-1,zmax:1,colorscale:[[0,"#dc2626"],[.5,"#f1f5f9"],[1,"#2563eb"]],showscale:false,text:z.map(row=>row.map(String)),texttemplate:"%{text}",hovertemplate:"%{y} · %{x} = %{z}<extra></extra>"}],title:"b₂ = "+(1+r)+"; sygnatura = "+(1-r)+"; b₂⁺ = 1, b₂⁻ = "+r};
+    };
+    const initial=compute([2]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{side:"top",type:"category"},yaxis:{autorange:"reversed",type:"category",scaleanchor:"x"},margin:{t:85}},controls:[{label:"Liczba rozdmuchań",min:0,max:6,step:1,value:2}],compute};
+  },
   "at_28_blowup_directions.html":()=>{
     const ts=Array.from({length:101},(_,i)=>-1+2*i/100);
     const us=Array.from({length:61},(_,i)=>Math.PI*i/60);
