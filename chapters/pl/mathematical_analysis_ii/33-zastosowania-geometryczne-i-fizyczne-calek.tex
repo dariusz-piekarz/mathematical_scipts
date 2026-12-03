@@ -40,6 +40,53 @@ Na wyjątkowych zbiorach miary zero przyjmujemy
 wartość zero funkcji miary przekroju.
 \end{proof}
 
+\paragraph{Interaktywna ilustracja objętości z przekrojów.}
+Dla bryły $0\le x,y\le1$, $0\le z\le x+2y$,
+pole przekroju przy ustalonym $x=t$ wynosi $1+t$,
+a przy ustalonym $y=t$ wynosi $1/2+2t$.
+Oba sposoby całkowania dają objętość $3/2$.
+Wykres pozwala zmieniać kierunek i położenie przekroju.
+
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+v=np.array([[0,0,0],[1,0,0],[1,1,0],[0,1,0],
+            [0,0,0],[1,0,1],[1,1,3],[0,1,2]])
+faces=np.array([[0,2,1],[0,3,2],[4,5,6],[4,6,7],
+ [0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],
+ [2,7,6],[3,0,4],[3,4,7]])
+def mesh(v,f,color,opacity,visible=True):
+    return go.Mesh3d(x=v[:,0],y=v[:,1],z=v[:,2],
+        i=f[:,0],j=f[:,1],k=f[:,2],color=color,
+        opacity=opacity,visible=visible,flatshading=True,
+        showlegend=False)
+fig=go.Figure(mesh(v,faces,"#397db5",.25))
+edges=[(0,1),(1,2),(2,3),(3,0),(4,5),(5,6),
+       (6,7),(7,4),(1,5),(2,6),(3,7)]
+pts=[p for i,j in edges for p in (v[i],v[j],[None]*3)]
+x,y,z=zip(*pts)
+fig.add_trace(go.Scatter3d(x=x,y=y,z=z,mode="lines",
+    line=dict(color="#24517d"),showlegend=False))
+ts=np.linspace(0,1,21)
+opts=[(k,t) for k in range(2) for t in ts]
+for j,(k,t) in enumerate(opts):
+    v=np.array([[t,0,0],[t,1,0],[t,1,t+2],[t,0,t]]
+        if k==0 else
+        [[0,t,0],[1,t,0],[1,t,1+2*t],[0,t,2*t]])
+    fig.add_trace(mesh(v,np.array([[0,1,2],[0,2,3]]),
+        "#d97706" if k==0 else "#15988c",.9,j==10))
+steps=[dict(label=f"{'xy'[k]}={t:.2f}",method="update",
+    args=[dict(visible=[True,True]+[j==i for j in range(len(opts))]),
+          dict(title=f"{'xy'[k]} = {t:.2f} | A={1+t if k==0 else .5+2*t:.3f}")])
+    for i,(k,t) in enumerate(opts)]
+fig.update_layout(sliders=[dict(active=10,steps=steps)],
+    title="x = 0.50 | A=1.500",scene=dict(
+        aspectmode="manual",aspectratio=dict(x=1,y=1,z=1.6),
+        xaxis_range=[0,1.05],yaxis_range=[0,1.05],
+        zaxis_range=[0,3.1]))
+fig.write_html("am2_30_sections.html", include_plotlyjs=True)
+\end{lstlisting}
+
 \begin{przyklad}[Objętość ostrosłupa i stożka]
 \label{ma2:ex:applications-cone}
 Niech $D\subseteq\R^2$ będzie niepustą zwartą podstawą
