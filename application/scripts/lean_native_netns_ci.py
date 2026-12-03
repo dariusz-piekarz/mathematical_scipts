@@ -11,6 +11,7 @@ import os
 import select
 import shutil
 import socket
+import stat
 import subprocess
 import sys
 import tempfile
@@ -392,11 +393,50 @@ def executable_map_files(raw):
     return files
 
 
-def check_smoke_executable_maps(pid, deadline):
-    """Observe RO backing files; no claim of publisher or library integrity."""
+def pin_smoke_dependencies(executable, deadline):
+    """Measure trusted host files BEFORE launch; not publisher attestation.
+
+    Fixed CPU smoke scope only. An unlisted executable mapping must fail.
+    These measurements are not a production dependency lock or permission
+    to trust arbitrary files selected by an already running process.
+    """
+    from backend import lean_local_artifact as artifact
+    candidates = [Path(executable)]
+    directory = Path("/usr/lib/x86_64-linux-gnu")
+    candidates.extend(directory / name for name in (
+        "libc.so.6", "libm.so.6", "libpthread.so.0", "libdl.so.2", "librt.so.1",
+        "libstdc++.so.6", "libgcc_s.so.1", "ld-linux-x86-64.so.2"))
+    pins = {}
+    for candidate in candidates:
+        path = candidate.resolve(strict=True)
+        with path.open("rb") as stream:
+            initial = os.fstat(stream.fileno())
+            require(stat.S_ISREG(initial.st_mode) and 0 < initial.st_size <= 512 * 1024**2,
+                    "invalid dependency baseline file")
+            digest = hashlib.sha256()
+            remaining = initial.st_size
+            while remaining:
+                require(time.monotonic() < deadline, "dependency baseline timeout")
+                data = stream.read(min(1024**2, remaining))
+                require(data, "dependency baseline truncated")
+                remaining -= len(data)
+                digest.update(data)
+            require(not stream.read(1)
+                    and artifact._snapshot(os.fstat(stream.fileno())) == artifact._snapshot(initial)
+                    and artifact._snapshot(path.stat()) == artifact._snapshot(initial),
+                    "dependency baseline changed")
+            require(time.monotonic() < deadline, "dependency baseline timeout")
+            pins[str(path)] = digest.hexdigest()
+    return pins
+
+
+def check_smoke_executable_maps(pid, deadline, pins, raw_profile):
+    """Match mapped bytes to prelaunch host pins; publisher remains unverified."""
+    from backend import lean_local_runtime_binary as binary
     with open(f"/proc/{pid}/maps", "rb") as stream:
         files = executable_map_files(stream.read(1024 * 1024 + 1))
     for path, (major, minor, inode) in files.items():
+        require(path in pins, "unlisted executable dependency: " + path)
         require(time.monotonic() < deadline, "mapping observation timeout")
         with open(f"/proc/{pid}/root{path}", "rb") as stream:
             info = os.fstat(stream.fileno())
@@ -404,6 +444,11 @@ def check_smoke_executable_maps(pid, deadline):
                     == (major, minor, inode), "mapped file identity mismatch")
             require(bool(os.fstatvfs(stream.fileno()).f_flag & os.ST_RDONLY),
                     "executable mapping backed by writable mount")
+            checked = binary.verify_runtime_binary(
+                raw_profile, stream.fileno(), expected_runtime_sha256=pins[path],
+                outer_deadline=deadline)
+            require(checked["status"] == "runtime_binary_integrity_verified",
+                    "executable dependency integrity failed: " + str(checked["error"]))
     return len(files)
 
 
@@ -426,6 +471,8 @@ def exercise_ollama_version(executable, pin, version, directory, host_pid, memor
     with tempfile.TemporaryFile(dir=directory / "home") as probe:
         require(probe.write(b"private") == 7, "private home write failed")
     deadline = time.monotonic() + 60
+    dependency_pins = pin_smoke_dependencies(executable, deadline)
+    print("ATLAS_DEPENDENCY_BASELINE: " + json.dumps(dependency_pins, sort_keys=True), flush=True)
     child_code = r"""
 import sys
 from pathlib import Path
@@ -499,7 +546,7 @@ sys.exit(23)
                     else:
                         raise RuntimeError("Ollama accept timeout")
                     check_smoke_seccomp(child.pid)
-                    check_smoke_executable_maps(child.pid, deadline)
+                    check_smoke_executable_maps(child.pid, deadline, dependency_pins, raw)
                     require(ipc_key(child.pid) == service_ipc, "Ollama IPC namespace mismatch before HTTP")
                     result = observe.observe_version(
                         raw, client, pid=child.pid, expected_runtime_sha256=pin,
@@ -508,7 +555,7 @@ sys.exit(23)
                 require(result["status"] == "version_reply_with_process_observation",
                         "Ollama version exchange failed: " + str(result["error"]))
                 check_smoke_seccomp(child.pid)
-                check_smoke_executable_maps(child.pid, deadline)
+                check_smoke_executable_maps(child.pid, deadline, dependency_pins, raw)
                 require(ipc_key(child.pid) == service_ipc and ipc_key() == service_ipc,
                         "Ollama IPC namespace mismatch after HTTP")
                 process_root = Path("/proc") / str(child.pid) / "root"
@@ -757,6 +804,7 @@ with subprocess.Popen(
         print("ATLAS_NATIVE_OLLAMA_SOCKET_FILTER_EXEC_PROBED: socket and socketpair denied after fixed Python exec and in its new thread; offline unverified")
         print("ATLAS_NATIVE_OLLAMA_SECCOMP_THREADS_OBSERVED: visible threads in filter mode before and after HTTP; filter identity unverified")
         print("ATLAS_NATIVE_EXECUTABLE_MAPS_READ_ONLY: file-backed executable mappings sampled before and after HTTP; library authenticity unverified")
+        print("ATLAS_NATIVE_DEPENDENCY_PINS_MATCHED: executable mapped bytes match fixed prelaunch host measurements before and after HTTP; publisher unverified")
 
 
 if __name__ == "__main__":

@@ -199,7 +199,7 @@ również montowanie ścieżki OLLAMA_MODELS. Zapisywalne podmontowanie blokuje
 start; uprawnienia plików 0444 nie zastępują tej kontroli.
 
 Próba natywna tworzy prywatną przestrzeń montowań i bind mount magazynu
-only-read przed zrzuceniem uprawnień. ELF po exec wymaga odmowy EROFS przy
+tylko do odczytu przed zrzuceniem uprawnień. ELF po exec wymaga odmowy EROFS przy
 dopisywaniu blobu i tworzeniu pliku; nadzorca ponownie weryfikuje manifest,
 bloby i flagi montowań przez /proc/PID/root działającego procesu. Jest to
 próbka rzeczywistej ochrony przed zapisem z tego montowania. Wrogie zapisy
@@ -214,3 +214,21 @@ montowań tylko do odczytu. Nie hashuje bibliotek, nie uwierzytelnia wydawcy,
 nie obejmuje całej przyszłej aktywności procesu ani wszystkich bibliotek
 potencjalnie ładowanych podczas inferencji. Piny i pochodzenie bibliotek
 pozostają otwarte. Brak autoryzacji modelu, inferencji i certificate.
+
+## Kontrola bajtów zależności w próbie wersji (03.12.2026)
+
+Przed startem Ollama smoke mierzy SHA-256 binarki i zamkniętego zestawu
+hostowych bibliotek CPU pod /usr/lib/x86_64-linux-gnu. Pomiar sprawdza
+rozmiar, metadane pliku i ścieżki, EOF oraz wspólny deadline. Log
+ATLAS_DEPENDENCY_BASELINE zapisuje dokładne ścieżki i digesty przed startem.
+Każda późniejsza wykonywalna mapa plikowa musi należeć do tego zestawu.
+Przed i po HTTP weryfikowane są jej rzeczywiste dev/inode, montowanie ro
+i SHA-256 pliku w katalogu głównym procesu. Niezgodność lub dodatkowa
+biblioteka blokuje próbę; kernelowe vdso/vsyscall pozostają wyjątkiem.
+
+To lokalna kontrola integralności względem zaufanej instalacji hosta,
+nie niezależne poświadczenie wydawcy ani gotowy produkcyjny lock bibliotek.
+Pochodzenie pakietów systemowych, wszystkie przyszłe biblioteki inferencji,
+sterowniki i wykluczenie wrogich zapisów przez hosta pozostają w kontrakcie
+zaufanego środowiska. Nie deklarujemy potwierdzenia pamięci już załadowanej
+przez linker ani ciągłej niezmienności między próbkami.

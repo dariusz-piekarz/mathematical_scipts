@@ -1,7 +1,13 @@
 """Probe regressions with synthetic syscalls; real seccomp runs in Linux smoke."""
 import errno
+import hashlib
+import io
+import os
 import subprocess
+import tempfile
 import threading
+import time
+from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
@@ -9,6 +15,38 @@ from scripts import lean_smoke_socket_filter as smoke
 
 
 class SocketFilterProbeTests(unittest.TestCase):
+    def test_dependency_hashes_block_modified_unknown_and_late_files(self):
+        from scripts import lean_native_netns_ci as native
+        from tests.test_lean_local_artifact import profile
+        with tempfile.NamedTemporaryFile(delete=False) as file:
+            name = file.name
+            file.write(b"original library")
+        self.addCleanup(os.unlink, name)
+        inode = os.stat(name).st_ino
+        maps = f"1000-2000 r-xp 0 01:02 {inode} /usr/lib/fixture.so\n".encode()
+        open_real = open
+        def opened(path, mode):
+            if path == "/proc/123/maps":
+                return io.BytesIO(maps)
+            self.assertEqual(path, "/proc/123/root/usr/lib/fixture.so")
+            return open_real(name, "rb")
+        pins = {"/usr/lib/fixture.so": hashlib.sha256(b"original library").hexdigest()}
+        with patch("builtins.open", side_effect=opened), \
+                patch.object(native.os, "major", return_value=1, create=True), \
+                patch.object(native.os, "minor", return_value=2, create=True), \
+                patch.object(native.os, "ST_RDONLY", 1, create=True), \
+                patch.object(native.os, "fstatvfs", return_value=SimpleNamespace(f_flag=1), create=True):
+            self.assertEqual(native.check_smoke_executable_maps(
+                123, time.monotonic()+5, pins, profile(b"weights")), 1)
+            with self.assertRaisesRegex(RuntimeError, "unlisted"):
+                native.check_smoke_executable_maps(123, time.monotonic()+5, {}, profile(b"weights"))
+            with self.assertRaisesRegex(RuntimeError, "timeout"):
+                native.check_smoke_executable_maps(123, time.monotonic()-1, pins, profile(b"weights"))
+            with open_real(name, "wb") as writer:
+                writer.write(b"tampered library")
+            with self.assertRaisesRegex(RuntimeError, "integrity failed"):
+                native.check_smoke_executable_maps(123, time.monotonic()+5, pins, profile(b"weights"))
+
     def test_executable_mapping_inventory_requires_ro_file_backing(self):
         from scripts.lean_native_netns_ci import executable_map_files
         raw = (b"1000-2000 r-xp 0 08:02 123 /usr/lib/libfixture.so\n"
