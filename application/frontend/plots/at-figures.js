@@ -97,5 +97,29 @@ globalThis.atlasATFigures={
     const compute=([a,b,m,n])=>({data:[surface,curve(1,0,"γ₁","#2563eb"),curve(0,1,"γ₂","#059669"),curve(m,n,"γ(m,n)","#d97706")],title:"Okresy: "+(2*Math.PI*a).toFixed(2)+", "+(2*Math.PI*b).toFixed(2)+" | ∫γ ω = "+(2*Math.PI*(a*m+b*n)).toFixed(2)});
     const initial=compute([1,1,2,1]);
     return {data:initial.data,layout:{title:{text:initial.title,font:{size:14}},scene:{aspectmode:"data",camera:{eye:{x:1.5,y:1.5,z:1.4}},uirevision:"periods"},margin:{l:0,r:0,b:0,t:55}},controls:[{label:"Współczynnik a",min:-2,max:2,step:.25,value:1},{label:"Współczynnik b",min:-2,max:2,step:.25,value:1},{label:"Nawinięcia m",min:-3,max:3,step:1,value:2},{label:"Nawinięcia n",min:-3,max:3,step:1,value:1}],compute};
+  },
+  "at_11_intersection.html":()=>{
+    const compute=([p,q])=>{
+      const cuts=[0,1],x0=.17,y0=.23;
+      for(const [a,b] of [[x0,p],[y0,q]])if(b!==0)for(let k=-4;k<=4;k++){const t=(k-a)/b;if(t>0&&t<1)cuts.push(t);}
+      cuts.sort((a,b)=>a-b);
+      const x=[],y=[],ix=[],iy=[],ax=[],ay=[];
+      for(let i=1;i<cuts.length;i++){
+        const a=cuts[i-1],b=cuts[i];if(b-a<1e-12)continue;
+        const u=Math.floor(x0+p*(a+b)/2),v=Math.floor(y0+q*(a+b)/2);
+        x.push(x0+p*a-u,x0+p*b-u,null);y.push(y0+q*a-v,y0+q*b-v,null);
+        ax.push(x0+p*(a+b)/2-u);ay.push(y0+q*(a+b)/2-v);
+      }
+      if(q!==0)for(let k=-4;k<=4;k++){const t=(k+.5-y0)/q;if(t>=0&&t<1){const u=x0+p*t;ix.push(u-Math.floor(u));iy.push(.5);}}
+      return {data:[
+        {type:"scatter",mode:"lines",x:[0,1,1,0,0],y:[0,0,1,1,0],line:{color:"#94a3b8"},name:"Kwadrat fundamentalny"},
+        {type:"scatter",mode:"lines+markers",x:[0,1],y:[.5,.5],line:{color:"#2563eb",width:4},marker:{symbol:["circle","arrow"],size:[0,12],angleref:"previous"},name:"α = (1,0)"},
+        {type:"scatter",mode:"lines",x,y,line:{color:"#d97706",width:3},name:"β = ("+p+","+q+")"},
+        {type:"scatter",mode:"markers",x:ax,y:ay,marker:{symbol:"arrow",angle:90-Math.atan2(q,p)*180/Math.PI,size:12,color:"#d97706"},showlegend:false},
+        {type:"scatter",mode:"markers+text",x:ix,y:iy,text:ix.map(()=>q>0?"+1":"−1"),textposition:"top center",marker:{size:10,color:"#059669"},name:"Przecięcia z krotnościami"}
+      ],title:"Liczba przecięcia I(α,β) = "+q};
+    };
+    const initial=compute([1,2]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{range:[-.1,1.1]},yaxis:{range:[-.1,1.1],scaleanchor:"x"},margin:{l:30,r:20,b:30,t:55}},controls:[{label:"Nawinięcie poziome p",min:-3,max:3,step:1,value:1},{label:"Nawinięcie pionowe q",min:-3,max:3,step:1,value:2}],compute};
   }
 };
