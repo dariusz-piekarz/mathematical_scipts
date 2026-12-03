@@ -396,6 +396,69 @@ bezwzględnej całkowalności)
  \mathrm d\lambda_2(u,v).
 \]
 
+\begin{przyklad}[Strumień przez paraboloidę]
+Niech $Q=[0,1]^2$, $\sigma(x,y)=(x,y,x^2+y^2)$
+i $S=\sigma(Q)$. Dla pola
+$F_\alpha=(\sin\alpha,0,\cos\alpha)$
+oraz orientacji ku górze otrzymujemy
+\[
+ \int_S\langle F_\alpha,a\rangle\,\mathrm d\mathcal H^2
+ =\int_Q(\cos\alpha-2x\sin\alpha)\,\mathrm d\lambda_2(x,y)
+ =\cos\alpha-\sin\alpha.
+\]
+Odwrócenie orientacji zmienia znak wyniku.
+Kolor powierzchni oznacza lokalną składową normalną,
+która może zmieniać znak nawet przy zerowym
+strumieniu całkowitym.
+\end{przyklad}
+
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+t = np.linspace(0,1,41)
+X,Y = np.meshgrid(t,t)
+Z = X*X+Y*Y
+D = np.sqrt(1+4*X*X+4*Y*Y)
+P,Q = np.meshgrid([.15,.5,.85],[.15,.5,.85])
+P,Q = P.ravel(),Q.ravel()
+H = P*P+Q*Q+.025
+N = np.sqrt(1+4*P*P+4*Q*Q)
+def cone(u,v,w,color,name,shift=0):
+    return go.Cone(x=P,y=Q+shift,z=H,u=u,v=v,w=w,
+        anchor="tail",sizemode="absolute",sizeref=.22,
+        colorscale=[[0,color],[1,color]],showscale=False,
+        name=name,showlegend=True)
+def traces(angle,sign):
+    a = np.deg2rad(angle)
+    c,s = np.cos(a),np.sin(a)
+    g = sign*(c-2*X*s)/D
+    return [go.Surface(x=X,y=Y,z=Z,surfacecolor=g,
+                colorscale="RdBu",reversescale=True,
+                cmin=-1,cmax=1,colorbar=dict(title="F.n")),
+            cone(P*0+s,P*0,P*0+c,"royalblue","F"),
+            cone(-2*P*sign/N,-2*Q*sign/N,sign/N,
+                 "orange","Normalna",.025)]
+fig = go.Figure(traces(0,1))
+steps = []
+for angle in range(0,361,5):
+    for sign in [1,-1]:
+        a = np.deg2rad(angle)
+        d = traces(angle,sign)
+        flux = sign*(np.cos(a)-np.sin(a))
+        args = dict(surfacecolor=[d[0].surfacecolor,None,None],
+                    u=[None,d[1].u,d[2].u],
+                    v=[None,d[1].v,d[2].v],
+                    w=[None,d[1].w,d[2].w])
+        steps.append(dict(label=f"{angle}, {sign:+d}",
+            method="update",args=[args,
+                dict(title=f"Strumien = {flux:.5f}")]))
+fig.update_layout(title="Strumien = 1",
+    scene=dict(aspectmode="data",uirevision="flux"),
+    sliders=[dict(active=0,steps=steps)])
+fig.write_html("am2_39_flux.html", include_plotlyjs=True)
+\end{lstlisting}
+
 \begin{przyklad}[Strumień przez sferę]
 \label{ma2:ex:flux-sphere}
 Dla $R>0$ na sferze $S_R^2$ wybieramy normalną zewnętrzną
