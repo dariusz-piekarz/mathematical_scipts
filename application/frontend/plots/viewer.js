@@ -33,12 +33,26 @@
       plot.before(panel);
       plot.style.height="calc(100% - 85px)";
       controls.forEach((c,i)=>{
-        const label=document.createElement("label"), input=document.createElement("input"), output=document.createElement("span");
-        label.textContent=c.label+" ";input.type="range";
-        for(const k of ["min","max","step","value"])input[k]=c[k];
-        output.textContent=" "+(c.format?c.format(c.value):c.value);
-        label.append(input,output);panel.append(label);
-        input.addEventListener("input",()=>{
+        const label=document.createElement("label"), discrete=Array.isArray(c.options);
+        const input=document.createElement(discrete?"select":"input"), output=document.createElement("span");
+        label.textContent=c.label+" ";
+        if(discrete){
+          for(const item of c.options){
+            const option=document.createElement("option");
+            option.value=String(item.value);
+            option.textContent=item.label;
+            input.append(option);
+          }
+          input.value=String(c.value);
+          label.append(input);
+        }else{
+          input.type="range";
+          for(const k of ["min","max","step","value"])input[k]=c[k];
+          output.textContent=" "+(c.format?c.format(c.value):c.value);
+          label.append(input,output);
+        }
+        panel.append(label);
+        input.addEventListener(discrete?"change":"input",()=>{
           values[i]=Number(input.value);output.textContent=" "+(c.format?c.format(values[i]):input.value);
           dirty=true;
           if(!pending&&!busy){pending=true;requestAnimationFrame(render);}
