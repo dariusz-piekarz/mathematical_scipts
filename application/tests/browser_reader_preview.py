@@ -555,13 +555,41 @@ with sync_playwright() as pw:
     assert check['error'] < .003 and check['edges'] and check['steps'] == 7, check
     host.locator('button').click()
     assert iframe.count() == 0
-    # AM II 37: canonical spherical cap and torus figures.
+    # AM II 37: projection control, canonical spherical cap and torus figures.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/37-calki-powierzchniowe-i-miara-hausdorffa.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-37')", source)
     hosts = box.locator('.atlas-plot-host')
-    assert hosts.count() == 2
+    assert hosts.count() == 3
+    host = hosts.nth(0)
+    host.locator('button').click()
+    iframe = host.locator('iframe')
+    assert iframe.get_attribute('sandbox') == 'allow-scripts'
+    assert iframe.get_attribute('src').endswith('am2_37_surface_projection.html')
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    control = frame.locator('input[type=range]')
+    assert control.count() == 1
+    for slope, title in ((0, 'Pole = 1.0000'), (2, 'Pole = 2.2361'), (3, 'Pole = 3.1623')):
+        control.evaluate("""(el, value) => {
+            el.value=String(value);el.dispatchEvent(new Event('input',{bubbles:true}));
+        }""", slope)
+        frame.locator('#plot .gtitle').filter(has_text=title).wait_for(timeout=10000)
+        check = plot.evaluate("""(el, slope) => {
+            const [projection, surface]=el.data;
+            let error=0;
+            for(let i=0;i<surface.y.length;i++)for(let j=0;j<surface.x.length;j++)
+                error=Math.max(error,Math.abs(surface.z[i][j]-1-slope*surface.x[j]),
+                               Math.abs(projection.z[i][j]));
+            return {types:el.data.map(t=>t.type),error,
+                x:[surface.x[0],surface.x.at(-1)],y:[surface.y[0],surface.y.at(-1)]};
+        }""", slope)
+        assert check['types'] == ['surface', 'surface'] and check['error'] < 1e-12, check
+        assert check['x'] == check['y'] == [0, 1], check
+    host.locator('button').click()
+    assert iframe.count() == 0
     for i, identifier in enumerate(('am2_33_spherical_cap.html', 'am2_33_torus.html')):
-        host = hosts.nth(i)
+        host = hosts.nth(i+1)
         host.locator('button').click()
         iframe = host.locator('iframe')
         assert iframe.get_attribute('sandbox') == 'allow-scripts'
