@@ -422,6 +422,58 @@ gwarantuje istnienie $i_*$,
 ale nie gwarantuje jego różnowartościowości.
 \end{przyklad}
 
+\paragraph{Wizualizacja znoszenia się krawędzi.}
+Dla $N\ge1$ triangulujemy prostokąt
+$Q_N=[-N,N]\times[0,N]$ za pomocą jednostkowych
+kwadratów podzielonych na dwa trójkąty.
+Niech $c_N$ będzie sumą wszystkich $4N^2$ trójkątów
+zorientowanych przeciwnie do ruchu wskazówek zegara.
+Każda krawędź wewnętrzna występuje dwukrotnie
+z przeciwnymi orientacjami, więc jej współczynnik
+w $\partial c_N$ jest zerowy.
+Dolna krawędź ma orientację zgodną z rosnącą
+współrzędną $x$. Pozostałe trzy boki prostokąta
+opuszczają każdy ustalony zbiór zwarty przy $N\to\infty$.
+W tym sensie lokalnie stabilizują się współczynniki
+łańcuchów $c_N$ oraz ich brzegów.
+Lokalnie skończona suma wszystkich trójkątów
+półpłaszczyzny ma więc brzeg równy zorientowanej prostej.
+Na wykresie szare krawędzie mają współczynnik zerowy,
+pomarańczowe tworzą pomocniczą część brzegu,
+a czerwone należą do brzegu półpłaszczyzny.
+
+\begin{lstlisting}[language=Python]
+from collections import Counter
+import matplotlib.pyplot as plt
+from ipywidgets import interact, IntSlider
+
+@interact(N=IntSlider(min=1,max=8,value=3))
+def show(N):
+    edges = Counter()
+    for i in range(-N,N):
+        for j in range(N):
+            a,b = (i,j),(i+1,j)
+            c,d = (i+1,j+1),(i,j+1)
+            for t in [(a,b,c),(a,c,d)]:
+                for p,q in zip(t,t[1:]+t[:1]):
+                    key = tuple(sorted((p,q)))
+                    edges[key] += 1 if p<q else -1
+    fig,ax = plt.subplots(figsize=(8,5))
+    for (p,q),k in edges.items():
+        if k==0:
+            ax.plot(*zip(p,q),color="gray",alpha=.4)
+        else:
+            if k<0:
+                p,q=q,p
+            color="red" if p[1]==q[1]==0 else "orange"
+            ax.annotate("",xy=q,xytext=p,
+                arrowprops=dict(arrowstyle="->",
+                                color=color,lw=2))
+    ax.set(xlim=(-8.5,8.5),ylim=(-.5,8.5),
+           aspect="equal")
+    plt.show()
+\end{lstlisting}
+
 \section{Dualność dla rozmaitości niezwartych}
 \begin{definicja}[Lokalnie skończona klasa fundamentalna]
 Niech $M$ będzie zorientowaną, drugoprzeliczalną,
