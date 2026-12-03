@@ -340,7 +340,7 @@ obraz kwadratu $[-1,1]^2$.
 \paragraph{Rysunek 3D: składowa odwzorowania i odwrotności.}
 Dla odwzorowania z przykładu \ref{ma2:ex:inverse-shear}
 rysujemy drugą składową $f_2(x,y)=y+x^2$ oraz drugą
-składową odwrotności $g_2(u,v)=v-u^2$ na dwóch
+składową odwrotności $(f^{-1})_2(u,v)=v-u^2$ na dwóch
 oddzielnych układach współrzędnych. Są to wykresy
 składowych, nie wykres całego odwzorowania $\R^2\to\R^2$.
 Poniższy kod wymaga bibliotek NumPy i Plotly. Zapisuje samodzielny
@@ -366,14 +366,14 @@ colormap name=viridis,point meta min=-2.1,point meta max=2.1]
 xmin=-1,xmax=1,ymin=-1,ymax=1,zmin=-2.1,zmax=2.1,
 xtick={-1,0,1},ytick={-1,0,1},tick label style={font=\scriptsize},
 xlabel=$u$,ylabel=$v$,zlabel=$z$,label style={font=\scriptsize},
-title={$g_2(u,v)$},title style={font=\small},
+title={$(f^{-1})_2(u,v)$},title style={font=\small},
 colormap name=viridis,point meta min=-2.1,point meta max=2.1]
 \addplot3[surf,shader=interp,draw=none,z buffer=sort,domain=-1:1,domain y=-1:1,samples=31,samples y=31] {y-x^2};
 
 \end{axis}
 \end{scope}
 \end{tikzpicture}
-\caption{Pełne wykresy drugich składowych funkcji $f$ i jej odwrotności $g$, z jednakowymi zakresami osi.}
+\caption{Pełne wykresy drugich składowych funkcji $f$ i jej odwrotności $f^{-1}$, z jednakowymi zakresami osi.}
 \label{ma2:fig:inverse-components-3d}
 \end{figure}
 
@@ -387,21 +387,17 @@ X, Y = np.meshgrid(x, x)
 U, V = np.meshgrid(x, np.linspace(-2,2,81))
 fig = make_subplots(rows=1, cols=2,
     specs=[[{"type": "surface"}, {"type": "surface"}]],
-    subplot_titles=["f2(x,y)", "g2(u,v)"])
+    subplot_titles=["f2(x,y)", "(f^-1)_2(u,v)"])
 fig.add_trace(go.Surface(x=X, y=Y, z=Y+X**2,
     colorscale="Viridis", cmin=-3, cmax=3,
     showscale=False), row=1, col=1)
 fig.add_trace(go.Surface(x=U, y=V, z=V-U**2,
     colorscale="YlOrRd", cmin=-3, cmax=3,
     showscale=False), row=1, col=2)
-for col,px,py,pz in [(1,.5,0,.25),(2,.5,.25,0)]:
-    fig.add_trace(go.Scatter3d(x=[px],y=[py],z=[pz],
-        mode="markers",marker=dict(color="#aa4137",size=6),
-        showlegend=False),row=1,col=col)
 fig.update_layout(scene=dict(xaxis_title="x",
     yaxis_title="y", zaxis_title="f2"),
     scene2=dict(xaxis_title="u", yaxis_title="v",
-    zaxis_title="g2"))
+    zaxis_title="(f^-1)_2"))
 axis_style = dict(showbackground=True,
     backgroundcolor="#f5f6f7", gridcolor="#d5dbe0",
     zerolinecolor="#b0b8bf", showspikes=False)
@@ -420,19 +416,16 @@ function slider(label,value){
   l.append(s,out); box.append(l);
   s.addEventListener('input',update); return [s,out];
 }
-const A=slider('a',1), P=slider('x',.5), Q=slider('y',0);
+const A=slider('a',1);
 function update(){
-  const a=+A[0].value,p=+P[0].value,q=+Q[0].value;
-  for(const c of [A,P,Q]) c[1].textContent=c[0].value;
-  const v=q+a*p*p;
+  const a=+A[0].value;
+  A[1].textContent=A[0].value;
   const z=gd.data.slice(0,2).map((t,k)=>
     t.x.map((row,i)=>row.map((x,j)=>
       t.y[i][j]+(k?-1:1)*a*x*x)));
   Plotly.restyle(gd,{z:z},[0,1]);
-  Plotly.restyle(gd,{x:[[p],[p]],y:[[q],[v]],z:[[v],[q]]},[2,3]);
   Plotly.relayout(gd,{'title.text':
-    'F: ('+p.toFixed(2)+', '+q.toFixed(2)+') -> ('
-    +p.toFixed(2)+', '+v.toFixed(2)+') | det DF = 1'});
+    'a = '+a.toFixed(1)+' | det DF = 1'});
 }
 update();
 """
