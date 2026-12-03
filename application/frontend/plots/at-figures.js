@@ -121,5 +121,20 @@ globalThis.atlasATFigures={
     };
     const initial=compute([1,2]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{range:[-.1,1.1]},yaxis:{range:[-.1,1.1],scaleanchor:"x"},margin:{l:30,r:20,b:30,t:55}},controls:[{label:"Nawinięcie poziome p",min:-3,max:3,step:1,value:1},{label:"Nawinięcie pionowe q",min:-3,max:3,step:1,value:2}],compute};
+  },
+  "at_13_mobius.html":()=>{
+    const ts=Array.from({length:241},(_,i)=>2*Math.PI*i/240);
+    const point=(t,v)=>[(2+v*Math.cos(t/2))*Math.cos(t),(2+v*Math.cos(t/2))*Math.sin(t),v*Math.sin(t/2)];
+    const grid=ts.map(t=>Array.from({length:17},(_,i)=>point(t,(i-8)/10)));
+    const surface={type:"surface",x:grid.map(r=>r.map(p=>p[0])),y:grid.map(r=>r.map(p=>p[1])),z:grid.map(r=>r.map(p=>p[2])),opacity:.35,showscale:false,colorscale:[[0,"#94a3b8"],[1,"#94a3b8"]],showlegend:false};
+    const trace=(pts,name,color,mode="lines")=>({type:"scatter3d",mode,x:pts.map(p=>p[0]),y:pts.map(p=>p[1]),z:pts.map(p=>p[2]),name,line:{color,width:6},marker:{color,size:7}});
+    const compute=([phase,amplitude])=>{
+      const a=phase*Math.PI/180;
+      const zero=((2*a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
+      const section=ts.map(t=>point(t,amplitude*Math.cos(t/2-a)));
+      return {data:[surface,trace(ts.map(t=>point(t,0)),"Przekrój zerowy","#64748b"),trace(section,"Przekrój s","#2563eb"),trace(amplitude===0?[]:[point(zero,0)],"Zero przekroju","#dc2626","markers")],title:amplitude===0?"Przekrój identycznie zerowy":"Zero przekroju: θ = "+(zero*180/Math.PI).toFixed(0)+"°"};
+    };
+    const initial=compute([0,.6]);
+    return {data:initial.data,layout:{title:{text:initial.title},scene:{aspectmode:"data",camera:{eye:{x:1.4,y:1.4,z:1.4}},uirevision:"mobius"},margin:{l:0,r:0,b:0,t:55}},controls:[{label:"Faza (°)",min:0,max:180,step:5,value:0},{label:"Amplituda",min:0,max:.8,step:.05,value:.6}],compute};
   }
 };
