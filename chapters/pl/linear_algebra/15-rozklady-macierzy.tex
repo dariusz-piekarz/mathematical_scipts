@@ -939,6 +939,52 @@ a \(r=0\); konstrukcja
 nadal ma sens.
 \end{proof}
 
+\paragraph{Geometria rozkładu SVD.}
+Niech $U$ i $V$ będą obrotami płaszczyzny oraz
+$\Sigma=\operatorname{diag}(2,s)$, gdzie $0\le s\le2$.
+Przekształcenie $A=U\Sigma V^T$ działa kolejno przez
+obrót $V^T$, skalowanie $\Sigma$ i obrót $U$.
+Obraz okręgu jednostkowego jest elipsą o półosiach
+długości $2$ i $s$ dla $s>0$, a dla $s=0$ odcinkiem.
+Kolorowe wektory przedstawiają obrazy kolumn macierzy $V$.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+def rot(a):
+    a = np.deg2rad(a)
+    c,s = np.cos(a),np.sin(a)
+    return np.array([[c,-s],[s,c]])
+
+U,V = rot(35),rot(25)
+t = np.linspace(0,2*np.pi,121)
+C = np.array([np.cos(t),np.sin(t)])
+def geometry(s,k):
+    S = np.diag([2,s])
+    M = [np.eye(2),V.T,S@V.T,U@S@V.T][k]
+    E = M@V
+    return [M@C,np.column_stack([np.zeros(2),E[:,0]]),
+            np.column_stack([np.zeros(2),E[:,1]])]
+
+fig = go.Figure(go.Scatter(x=C[0],y=C[1],
+    mode="lines",name="Unit circle"))
+for P,name in zip(geometry(1,3),["Image","v1","v2"]):
+    fig.add_scatter(x=P[0],y=P[1],mode="lines",name=name)
+steps = []
+for s in np.linspace(0,2,21):
+    for k in range(4):
+        P = geometry(s,k)
+        steps.append(dict(label=f"{s:.1f}, {k}",
+            method="restyle",args=[dict(
+                x=[p[0] for p in P],
+                y=[p[1] for p in P]),[1,2,3]]))
+fig.update_layout(xaxis=dict(range=[-2.5,2.5]),
+    yaxis=dict(range=[-2.5,2.5],scaleanchor="x"),
+    sliders=[dict(active=43,steps=steps)])
+fig.write_html("alg_15_svd.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
 \begin{stwierdzenie}[Obraz, jądro i normy w rozkładzie SVD]
 \label{prop:lin15-svd-rank}
 Niech \(A=U\Sigma V^*\)
