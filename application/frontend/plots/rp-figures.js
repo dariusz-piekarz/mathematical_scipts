@@ -54,5 +54,14 @@ globalThis.atlasRPFigures={
     };
     const initial=compute([4]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"u",range:[0,1]},yaxis:{title:"Wartość"},margin:{l:55,r:20,t:55,b:55}},controls:[{label:"Liczba części podziału",min:1,max:32,step:1,value:4}],compute};
+  },
+  "rp1_12_markov.html":()=>{
+    const compute=([p,q,a])=>{
+      const n=Array.from({length:41},(_,i)=>i), pi=q/(p+q);
+      const v=n.map(k=>pi+(a-pi)*Math.pow(1-p-q,k));
+      return {data:[{type:"scatter",mode:"lines+markers",x:n,y:v,name:"P(Xₙ=0)"},{type:"scatter",mode:"lines+markers",x:n,y:v.map(t=>1-t),name:"P(Xₙ=1)"},{type:"scatter",mode:"lines",x:n,y:n.map(()=>pi),name:"π₀",line:{dash:"dash"}},{type:"scatter",mode:"lines",x:n,y:n.map(()=>1-pi),name:"π₁",line:{dash:"dash"}}],title:"π = ("+pi.toFixed(3)+", "+(1-pi).toFixed(3)+"); λ₂ = "+(1-p-q).toFixed(2)};
+    };
+    const initial=compute([.3,.6,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Krok n",dtick:5},yaxis:{title:"Prawdopodobieństwo",range:[0,1]}},controls:[{label:"P(0 → 1)",min:.05,max:1,step:.05,value:.3},{label:"P(1 → 0)",min:.05,max:1,step:.05,value:.6},{label:"P(X₀=0)",min:0,max:1,step:.05,value:1}],compute};
   }
 };
