@@ -156,16 +156,14 @@
       const X=t.map(a=>p.map(b=>Math.sin(a)*Math.cos(b))),Y=t.map(a=>p.map(b=>Math.sin(a)*Math.sin(b))),Z=t.map(a=>p.map(()=>Math.cos(a)));
       const compute=([shift])=>{
         const data=[{type:"surface",x:X,y:Y,z:Z,opacity:.27,colorscale:"Blues",showscale:false,name:"Sfera"}];
-        const pts=[];
-        for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++)if(i*i+j*j+k*k<=5)pts.push([i/3,j/3,k/3]);
         const boundary=[];
         for(const a of [Math.PI/6,Math.PI/3,Math.PI/2,2*Math.PI/3,5*Math.PI/6])for(let k=0;k<8;k++){const b=k*Math.PI/4;boundary.push([Math.sin(a)*Math.cos(b),Math.sin(a)*Math.sin(b),Math.cos(a)]);}
-        const cone=(name,color,P)=>({type:"cone",name,x:P.map(p=>p[0]+shift),y:P.map(p=>p[1]),z:P.map(p=>p[2]),u:P.map(p=>p[0]),v:P.map(p=>p[1]),w:P.map(p=>p[2]),anchor:"tail",sizemode:"absolute",sizeref:.25,colorscale:[[0,color],[1,color]],showscale:false,showlegend:true});
-        data.push(cone("Przesuwane pole","#2563eb",pts.concat(boundary)));
-        return {data,title:"div F = 3 | całka objętościowa = strumień = "+(4*Math.PI).toFixed(5)};
+        const cone=(name,color,P)=>({type:"cone",name,x:P.map(p=>shift*p[0]),y:P.map(p=>shift*p[1]),z:P.map(p=>shift*p[2]),u:P.map(p=>p[0]),v:P.map(p=>p[1]),w:P.map(p=>p[2]),anchor:"tail",sizemode:"absolute",sizeref:.25,colorscale:[[0,color],[1,color]],showscale:false,showlegend:true});
+        data.push(cone("Wektory promieniowe","#2563eb",boundary));
+        return {data,title:"F(p) = p | strumień przez sferę = "+(4*Math.PI).toFixed(5)};
       };
-      const initial=compute([0]),result=base(initial.data,initial.title,{scene:{...scene(),aspectmode:"cube",uirevision:"gauss",xaxis:{...axis("x"),range:[-2.8,2.8]},yaxis:{...axis("y"),range:[-1.6,1.6]},zaxis:{...axis("z"),range:[-1.6,1.6]}},showlegend:true});
-      result.controls=[{label:"Przesunięcie pola wzdłuż x",min:-1.5,max:1.5,step:.1,value:0}];result.compute=compute;return result;
+      const initial=compute([0]),result=base(initial.data,initial.title,{scene:{...scene(),aspectmode:"cube",uirevision:"gauss",xaxis:{...axis("x"),range:[-1.8,1.8]},yaxis:{...axis("y"),range:[-1.8,1.8]},zaxis:{...axis("z"),range:[-1.8,1.8]}},showlegend:true});
+      result.controls=[{label:"Odległość od środka",min:0,max:1.4,step:.05,value:0}];result.compute=compute;return result;
     },
     "am2_40_stokes.html":()=>{
       const t=lin(0,2*Math.PI,81),r=lin(0,Math.PI/2,41),c=Math.cos(Math.PI/6),d=Math.sin(Math.PI/6),rho=Math.PI/4;
