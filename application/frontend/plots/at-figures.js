@@ -238,6 +238,21 @@ globalThis.atlasATFigures={
     const initial=compute([3]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{range:[-8.5,8.5]},yaxis:{range:[-.5,8.5],scaleanchor:"x"},margin:{l:35,r:15,b:35,t:55}},controls:[{label:"Rozmiar fragmentu N",min:1,max:8,step:1,value:3}],compute};
   },
+  "at_24_cone_perversity.html":()=>{
+    // Projection of the cone in R^4: (r*T(u,v),1-r) -> (r*T_x,r*T_y,1-r+.2*r*T_z).
+    const ts=Array.from({length:81},(_,i)=>2*Math.PI*i/80);
+    const point=(u,v,r)=>[r*(2+.65*Math.cos(v))*Math.cos(u),r*(2+.65*Math.cos(v))*Math.sin(u),1-r+.13*r*Math.sin(v)];
+    const surface=(grid,name,color,opacity)=>({type:"surface",x:grid.map(a=>a.map(p=>p[0])),y:grid.map(a=>a.map(p=>p[1])),z:grid.map(a=>a.map(p=>p[2])),name,opacity,showscale:false,colorscale:[[0,color],[1,color]]});
+    const line=(pts,name,color)=>({type:"scatter3d",mode:"lines",x:pts.map(p=>p[0]),y:pts.map(p=>p[1]),z:pts.map(p=>p[2]),name,line:{color,width:6}});
+    const base=surface(ts.map(u=>ts.map(v=>point(u,v,.8))),"Przekrój torusowy","#94a3b8",.3);
+    const cycle=ts.map(u=>point(u,0,.8));
+    const compute=([p])=>{
+      const disk=surface(Array.from({length:21},(_,i)=>ts.map(u=>point(u,0,.8*i/20))),"Stożek nad cyklem",p===1?"#059669":"#dc2626",.45);
+      return {data:[base,line(cycle,"Cykl z","#2563eb"),disk,{type:"scatter3d",mode:"markers",x:[0],y:[0],z:[1],name:"Wierzchołek v",marker:{color:"#dc2626",size:5}}],title:p===1?"p(3) = 1: stożek dopuszczalny; IH₁ = 0":"p(3) = 0: stożek niedopuszczalny; IH₁ ≅ k²"};
+    };
+    const initial=compute([0]);
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:13}},scene:{aspectmode:"data",uirevision:"cone-perversity"},margin:{l:0,r:0,b:0,t:55}},controls:[{label:"Perwersyjność p(3)",min:0,max:1,step:1,value:0}],compute};
+  },
   "at_21_annulus_field.html":()=>{
     const ts=Array.from({length:241},(_,i)=>2*Math.PI*i/240);
     const circle=(r,name,color,dash="solid")=>({type:"scatter",mode:"lines",x:ts.map(t=>r*Math.cos(t)),y:ts.map(t=>r*Math.sin(t)),name,line:{color,dash}});
