@@ -122,14 +122,14 @@
     },
     "am2_19_implicit.html":()=>{
       // Marching tetrahedra: triangulate the fixed implicit surface once.
-      const n=33, xs=lin(-1.7,1.7,n), zs=lin(-1.1,1.1,n);
+      const n=65, xs=lin(-1.3,1.3,n), zs=lin(-.4,.4,n);
       const points=[],values=[],X=[],Y=[],Z=[],I=[],J=[],K=[],cache=new Map();
-      for(const z of zs)for(const y of xs)for(const x of xs){points.push([x,y,z]);values.push(((x*x-1)**2+y*y-1.5)**2+z*z-1);}
+      for(const z of zs)for(const y of xs)for(const x of xs){points.push([x,y,z]);values.push((x**4-x*x+y*y)**2+.25*z*z-.03);}
       const edge=(a,b)=>{if(a>b)[a,b]=[b,a];const key=a+":"+b;if(cache.has(key))return cache.get(key);
         const t=values[a]/(values[a]-values[b]),p=points[a].map((v,k)=>v+t*(points[b][k]-v)),i=X.length;
         X.push(p[0]);Y.push(p[1]);Z.push(p[2]);cache.set(key,i);return i;};
-      const tri=(a,b,c)=>{const u=[X[b]-X[a],Y[b]-Y[a],Z[b]-Z[a]],v=[X[c]-X[a],Y[c]-Y[a],Z[c]-Z[a]],x=(X[a]+X[b]+X[c])/3,y=(Y[a]+Y[b]+Y[c])/3,z=(Z[a]+Z[b]+Z[c])/3,q=(x*x-1)**2+y*y-1.5;
-        const dot=(u[1]*v[2]-u[2]*v[1])*8*q*x*(x*x-1)+(u[2]*v[0]-u[0]*v[2])*4*q*y+(u[0]*v[1]-u[1]*v[0])*2*z;
+      const tri=(a,b,c)=>{const u=[X[b]-X[a],Y[b]-Y[a],Z[b]-Z[a]],v=[X[c]-X[a],Y[c]-Y[a],Z[c]-Z[a]],x=(X[a]+X[b]+X[c])/3,y=(Y[a]+Y[b]+Y[c])/3,z=(Z[a]+Z[b]+Z[c])/3,q=x**4-x*x+y*y;
+        const dot=(u[1]*v[2]-u[2]*v[1])*4*q*x*(2*x*x-1)+(u[2]*v[0]-u[0]*v[2])*4*q*y+(u[0]*v[1]-u[1]*v[0])*.5*z;
         I.push(a);J.push(dot<0?c:b);K.push(dot<0?b:c);};
       const tetra=[[0,1,3,7],[0,3,2,7],[0,2,6,7],[0,6,4,7],[0,4,5,7],[0,5,1,7]];
       for(let z=0;z<n-1;z++)for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++){
@@ -140,22 +140,22 @@
           else if(a.length===2){const u=edge(a[0],b[0]),v=edge(a[0],b[1]),w=edge(a[1],b[0]),s=edge(a[1],b[1]);tri(u,v,s);tri(u,s,w);}
         }
       }
-      const body={type:"mesh3d",x:X,y:Y,z:Z,i:I,j:J,k:K,intensity:Z,opacity:.35,colorscale:"Viridis",flatshading:false,showscale:false,name:"Dwutorus"};
-      const result=base([],"Dwutorus i przekrój",{scene:{...scene(),domain:{x:[0,.56],y:[0,1]},aspectmode:"data",uirevision:"implicit",xaxis:{...axis("x"),range:[-1.8,1.8]},yaxis:{...axis("y"),range:[-1.8,1.8]},zaxis:{...axis("z"),range:[-1.1,1.1]}},xaxis:{domain:[.62,1],range:[-1.8,1.8],title:"x"},yaxis:{domain:[.12,.88],range:[-1.8,1.8],title:"y",scaleanchor:"x"},showlegend:false});
-      result.controls=[{label:"Wysokość h",min:-1,max:1,step:.05,value:0}];
+      const body={type:"mesh3d",x:X,y:Y,z:Z,i:I,j:J,k:K,intensity:Z,opacity:.35,colorscale:"Greens",flatshading:false,showscale:false,name:"Dwutorus"};
+      const result=base([],"Dwutorus i przekrój",{scene:{...scene(),domain:{x:[0,.56],y:[0,1]},aspectmode:"data",uirevision:"implicit",xaxis:{...axis("x"),range:[-1.3,1.3]},yaxis:{...axis("y"),range:[-1.3,1.3]},zaxis:{...axis("z"),range:[-.4,.4]}},xaxis:{domain:[.62,1],range:[-1.3,1.3],title:"x"},yaxis:{domain:[.12,.88],range:[-1.3,1.3],title:"y",scaleanchor:"x"},showlegend:false});
+      result.controls=[{label:"Wysokość h",min:-.35,max:.35,step:.05,value:0}];
       result.compute=([h])=>{
-        const d=Math.sqrt(Math.max(0,1-h*h)),levels=d<1e-9?[1.5]:[1.5-d,1.5+d],cx=[],cy=[],ex=[],ey=[];
+        const d=Math.sqrt(Math.max(0,.03-.25*h*h)),levels=Math.abs(h) > Math.sqrt(.12)?[]:[-d,d],cx=[],cy=[],ex=[],ey=[];
         for(const c of levels){
-          const B=Math.sqrt(1+Math.sqrt(c)),A=Math.sqrt(Math.max(0,1-Math.sqrt(c)));
-          const intervals=c<1?[[-B,-A],[A,B]]:[[-B,B]];
+          const B=Math.sqrt((1+Math.sqrt(1+4*c))/2),A=Math.sqrt(Math.max(0,(1-Math.sqrt(1+4*c))/2));
+          const intervals=c<0?[[-B,-A],[A,B]]:[[-B,B]];
           for(const [l,r] of intervals){
-            const x=lin(l,r,241),y=x.map(u=>Math.sqrt(Math.max(0,c-(u*u-1)**2)));
+            const x=lin(l,r,241),y=x.map(u=>Math.sqrt(Math.max(0,c+u*u-u**4)));
             cx.push(...x,...x.slice().reverse(),l,null);cy.push(...y,...y.slice().reverse().map(v=>-v),0,null);
             ex.push(l,r);ey.push(0,0);
           }
         }
         const color="#b45309",marker={color:"#b91c1c",size:6};
-        return {data:[body,surface([-1.7,1.7],[-1.7,1.7],[[h,h],[h,h]],{opacity:.22,colorscale:[[0,"#eab308"],[1,"#eab308"]]}),line(cx,cy,cx.map(x=>x===null?null:h),"Przekrój",color),{type:"scatter3d",mode:"markers",x:ex,y:ey,z:ex.map(()=>h),marker},{type:"scatter",mode:"lines",x:cx,y:cy,line:{color,width:3}},{type:"scatter",mode:"markers",x:ex,y:ey,marker}],title:"h = "+h.toFixed(2)+" | "+(Math.abs(d-.5)<1e-8||d<1e-9?"przekrój krytyczny":"przekrój regularny")};
+        return {data:[body,surface([-1.3,1.3],[-1.3,1.3],[[h,h],[h,h]],{opacity:.22,colorscale:[[0,"#eab308"],[1,"#eab308"]]}),line(cx,cy,cx.map(x=>x===null?null:h),"Przekrój",color),{type:"scatter3d",mode:"markers",x:ex,y:ey,z:ex.map(()=>h),marker},{type:"scatter",mode:"lines",x:cx,y:cy,line:{color,width:3}},{type:"scatter",mode:"markers",x:ex,y:ey,marker}],title:"h = "+h.toFixed(2)+" | "+(d<1e-9?"przekrój krytyczny":"przekrój regularny")};
       };
       return result;
     },
