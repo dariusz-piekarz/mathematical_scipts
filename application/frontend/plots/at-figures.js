@@ -238,6 +238,34 @@ globalThis.atlasATFigures={
     const initial=compute([3]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{range:[-8.5,8.5]},yaxis:{range:[-.5,8.5],scaleanchor:"x"},margin:{l:35,r:15,b:35,t:55}},controls:[{label:"Rozmiar fragmentu N",min:1,max:8,step:1,value:3}],compute};
   },
+  "at_25_vanishing_cycle.html":()=>{
+    const angles=Array.from({length:101},(_,i)=>2*Math.PI*i/100);
+    // Real projection (Re z, Im z, Re w) of zw=t in the unit bidisk.
+    const compute=([t])=>{
+      const radii=Array.from({length:61},(_,i)=>t+(1-t)*i/60);
+      const surface=(rs,other=false)=>({type:"surface",x:rs.map(r=>angles.map(a=>(other?0:r*Math.cos(a)))),y:rs.map(r=>angles.map(a=>other?0:r*Math.sin(a))),z:rs.map(r=>angles.map(a=>other?r*Math.cos(a):t===0?0:t/r*Math.cos(a))),showscale:false,opacity:.45,colorscale:[[0,"#94a3b8"],[1,"#94a3b8"]]});
+      const q=Math.sqrt(t);
+      const data=[surface(radii)];
+      if(t===0)data.push(surface(radii,true));
+      data.push({type:"scatter3d",mode:t===0?"markers":"lines",x:angles.map(a=>q*Math.cos(a)),y:angles.map(a=>q*Math.sin(a)),z:angles.map(a=>q*Math.cos(a)),line:{color:"#2563eb",width:7},marker:{color:"#2563eb",size:5},name:"Cykl zanikający"});
+      return {data,title:"zw = "+t.toFixed(2)+"; promień w zmiennej z = "+q.toFixed(3)};
+    };
+    const initial=compute([.25]);
+    return {data:initial.data,layout:{title:{text:initial.title},scene:{xaxis:{range:[-1,1],title:"Re z"},yaxis:{range:[-1,1],title:"Im z"},zaxis:{range:[-1,1],title:"Re w"},aspectmode:"cube",uirevision:"milnor"},margin:{l:0,r:0,b:0,t:55}},controls:[{label:"t",min:0,max:.9,step:.01,value:.25}],compute};
+  },
+  "at_25_root_monodromy.html":()=>{
+    const colors=["#2563eb","#059669","#d97706","#9333ea","#db2777","#64748b"];
+    const angles=Array.from({length:121},(_,i)=>2*Math.PI*i/120);
+    const compute=([m,deg])=>{
+      const a=deg*Math.PI/180;
+      const circle=(c)=>({type:"scatter",mode:"lines",x:angles.map(b=>c+Math.cos(b)),y:angles.map(b=>Math.sin(b)),line:{color:"#94a3b8",dash:"dot"},showlegend:false});
+      const data=[circle(-1.6),circle(1.6),{type:"scatter",mode:"markers",x:[-1.6+Math.cos(a)],y:[Math.sin(a)],marker:{color:"#dc2626",size:12},name:"t"}];
+      for(let j=0;j<m;j++){const b=(a+2*Math.PI*j)/m;data.push({type:"scatter",mode:"markers+text",x:[1.6+Math.cos(b)],y:[Math.sin(b)],text:[String(j)],textposition:"top center",marker:{color:colors[j],size:12},name:"z"+j});}
+      return {data,title:"m = "+m+"; kąt = "+deg+"°"+(deg===360?"; j → j+1 (mod m)":"")};
+    };
+    const initial=compute([3,0]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{range:[-3,3],title:"t (lewo), z (prawo)"},yaxis:{range:[-1.5,1.5],scaleanchor:"x",scaleratio:1},showlegend:false},controls:[{label:"m",min:2,max:6,step:1,value:3},{label:"Kąt",min:0,max:360,step:1,value:0}],compute};
+  },
   "at_24_cone_perversity.html":()=>{
     // Projection of the cone in R^4: (r*T(u,v),1-r) -> (r*T_x,r*T_y,1-r+.2*r*T_z).
     const ts=Array.from({length:81},(_,i)=>2*Math.PI*i/80);
