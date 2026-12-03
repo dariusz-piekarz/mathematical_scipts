@@ -1011,14 +1011,16 @@ faces=[(0,2,1),(0,3,2),(4,5,6),(4,6,7),
        (2,3,7),(2,7,6),(3,0,4),(3,4,7)]
 i,j,k=zip(*faces)
 fig.add_trace(go.Scatter3d(x=[0],y=[0],z=[0],
-    mode="markers",marker=dict(color="#d97706")),1,1)
+    mode="markers",marker=dict(color="#d97706",size=6)),1,1)
 fig.add_trace(go.Scatter3d(x=[0,0],y=[0,0],
     z=[-1,1],mode="lines",
     line=dict(color="#d97706")),1,2)
 fig.add_trace(go.Mesh3d(x=[-1,1,1,-1],
     y=[-1,-1,1,1],z=[0]*4,i=[0,0],
-    j=[1,2],k=[2,3],color="#d97706"),1,3)
-rs=[j/10 for j in range(1,9)]
+    j=[1,2],k=[2,3],color="#d97706",opacity=.8),1,3)
+edges=[(0,1),(1,2),(2,3),(3,0),(4,5),(5,6),
+       (6,7),(7,4),(0,4),(1,5),(2,6),(3,7)]
+rs=[.025,.05,.1,.2,.3,.4,.5,.6,.7,.8]
 for h,r in enumerate(rs):
     for col,(a,b,d) in enumerate(
             [(r,r,r),(r,r,1),(1,1,r)],1):
@@ -1028,18 +1030,29 @@ for h,r in enumerate(rs):
         x,y,z=zip(*v)
         fig.add_trace(go.Mesh3d(x=x,y=y,z=z,
             i=i,j=j,k=k,opacity=.26,
-            color="#397db5",visible=h==3),1,col)
-steps=[dict(label=str(r),method="update",
+            color="#397db5",flatshading=True,visible=h==5),1,col)
+        pts=[p for a,b in edges for p in
+             (v[a],v[b],(None,None,None))]
+        x,y,z=zip(*pts)
+        fig.add_trace(go.Scatter3d(x=x,y=y,z=z,mode="lines",
+            line=dict(color="#24517d"),visible=h==5),1,col)
+def heading(r):
+    values=" / ".join(f"{v:.6f}" for v in
+                      (8*r**3,8*r**2,8*r))
+    return f"r = {r:.3f} | V: {values} | V/r^m = 8"
+steps=[dict(label=f"{r:.3f}",method="update",
     args=[dict(visible=[True]*3+
-         [j==h for j in range(len(rs)) for _ in range(3)]),
-         dict(title=f"V: {8*r**3:.3f}, {8*r**2:.3f}, {8*r:.3f}")])
+         [j==h for j in range(len(rs)) for _ in range(6)]),
+         dict(title=heading(r))])
     for h,r in enumerate(rs)]
 fig.update_scenes(aspectmode="cube",
     xaxis_range=[-1.1,1.1],yaxis_range=[-1.1,1.1],
     zaxis_range=[-1.1,1.1])
 fig.update_layout(showlegend=False,
-    sliders=[dict(active=3,steps=steps)],
-    title="V: 0.512, 1.280, 3.200")
+    sliders=[dict(active=5,steps=steps)],
+    title=heading(.4),uirevision="tubes")
+for annotation,m in zip(fig.layout.annotations,[3,2,1]):
+    annotation.text += f": m={m}"
 fig.write_html("am2_27_tubes.html", include_plotlyjs=True)
 \end{lstlisting}
 
