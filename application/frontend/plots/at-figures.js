@@ -34,5 +34,19 @@ globalThis.atlasATFigures={
     };
     const initial=compute([0]);
     return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},xaxis:{range:[-.3,1.3],visible:false},yaxis:{range:[-.25,1.15],visible:false,scaleanchor:"x"},margin:{l:20,r:20,b:30,t:55},uirevision:"homology"},controls:[{label:"Etap budowy kompleksu",min:0,max:2,step:1,value:0,format:v=>["Droga","Cykl","Wypełnienie"][v]}],compute};
+  },
+  "at_06_degree.html":()=>{
+    const lin=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+    const point=(theta,phi,c)=>[c+Math.sin(theta)*Math.cos(phi),Math.sin(theta)*Math.sin(phi),Math.cos(theta)];
+    const angles=lin(0,2*Math.PI,241),polar=lin(0,Math.PI,31),az=lin(0,2*Math.PI,61);
+    const sphere=c=>({type:"surface",x:polar.map(t=>az.map(p=>point(t,p,c)[0])),y:polar.map(t=>az.map(p=>point(t,p,c)[1])),z:polar.map(t=>az.map(p=>point(t,p,c)[2])),opacity:.25,showscale:false,colorscale:[[0,"#94a3b8"],[1,"#94a3b8"]],showlegend:false});
+    const bodies=[sphere(-1.35),sphere(1.35)];
+    const compute=([k,theta,phi])=>{
+      const t=theta*Math.PI/180,p=phi*Math.PI/180;
+      const trace=(pts,name,color,mode="lines")=>({type:"scatter3d",mode,x:pts.map(v=>v[0]),y:pts.map(v=>v[1]),z:pts.map(v=>v[2]),name,line:{color,width:5},marker:{color,size:7}});
+      return {data:[...bodies,trace(angles.map(a=>point(t,a,-1.35)),"Równoleżnik","#64748b"),trace(angles.map(a=>point(t,k*a,1.35)),"Obraz równoleżnika","#64748b"),trace(angles.filter(a=>a<=p).concat([p]).map(a=>point(t,a,-1.35)),"Przebyta droga","#2563eb"),trace(angles.filter(a=>a<=p).concat([p]).map(a=>point(t,k*a,1.35)),"Droga obrazu","#d97706"),trace([point(t,p,-1.35)],"Punkt","#2563eb","markers"),trace([point(t,k*p,1.35)],"Obraz","#d97706","markers")],title:"stopień fₖ = "+k+" | obrót obrazu = "+(k*phi)+"°"};
+    };
+    const initial=compute([2,60,90]);
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},scene:{aspectmode:"data",xaxis:{range:[-2.6,2.6],title:"x"},yaxis:{range:[-1.2,1.2]},zaxis:{range:[-1.2,1.2]},camera:{eye:{x:0,y:-2.6,z:1.1}},uirevision:"degree"},margin:{l:0,r:0,b:0,t:55}},controls:[{label:"Stopień k",min:-3,max:3,step:1,value:2},{label:"Kąt polarny (°)",min:0,max:180,step:5,value:60},{label:"Długość geograficzna (°)",min:0,max:360,step:5,value:90}],compute};
   }
 };
