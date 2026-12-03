@@ -176,6 +176,26 @@
       const initial=compute([6]),result=base(initial.data,initial.title,{scene:{...scene(),aspectmode:"data",uirevision:"curtain",zaxis:{...axis("z"),range:[0,1.5]}}});
       result.controls=[{label:"Liczba podziałów n",min:2,max:40,step:1,value:6}];result.compute=compute;return result;
     },
+    "am2_37_density.html":()=>{
+      const t=lin(0,1,41),f=(x,y)=>x*x+y*y;
+      const compute=([n])=>{
+        const x=[],y=[],z=[],I=[],J=[],K=[],intensity=[];
+        let mass=0,area=0,ref=0;
+        for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+          const u=(i+.5)/n,v=(j+.5)/n,h=1+f(u,v),d=Math.hypot(1,2*u,2*v)/n**2,k=x.length;
+          mass+=h*d;area+=d;
+          for(const [p,q] of [[i/n,j/n],[(i+1)/n,j/n],[(i+1)/n,(j+1)/n],[i/n,(j+1)/n]]){
+            x.push(p);y.push(q);z.push(f(u,v)+2*u*(p-u)+2*v*(q-v));intensity.push(h);
+          }
+          I.push(k,k);J.push(k+1,k+2);K.push(k+2,k+3);
+        }
+        const N=256;
+        for(let i=0;i<N;i++)for(let j=0;j<N;j++){const u=(i+.5)/N,v=(j+.5)/N;ref+=(1+f(u,v))*Math.hypot(1,2*u,2*v)/N**2;}
+        return {data:[surface(t,t,grid(t,t,f),{opacity:.15,colorscale:"Greys",showscale:false}),{type:"mesh3d",x,y,z,i:I,j:J,k:K,intensity,colorscale:"Viridis",cmin:1,cmax:3,showscale:true,colorbar:{title:"Gęstość"},flatshading:true,name:"Fragmenty ważone"}],title:"Masa ≈ "+mass.toFixed(5)+" | pole ≈ "+area.toFixed(5)+" | błąd masy ≈ "+Math.abs(ref-mass).toFixed(5)};
+      };
+      const initial=compute([4]),result=base(initial.data,initial.title,{scene:{...scene(),aspectmode:"data",uirevision:"density",zaxis:{...axis("z"),range:[-.3,2.1]}}});
+      result.controls=[{label:"Podział n",min:2,max:20,step:1,value:4}];result.compute=compute;return result;
+    },
     "am2_37_surface_projection.html":()=>{
       const t=lin(0,1,41);
       const compute=([n])=>{
