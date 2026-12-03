@@ -63,5 +63,14 @@ globalThis.atlasRPFigures={
     };
     const initial=compute([.3,.6,1]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Krok n",dtick:5},yaxis:{title:"Prawdopodobieństwo",range:[0,1]}},controls:[{label:"P(0 → 1)",min:.05,max:1,step:.05,value:.3},{label:"P(1 → 0)",min:.05,max:1,step:.05,value:.6},{label:"P(X₀=0)",min:0,max:1,step:.05,value:1}],compute};
+  },
+  "rp1_13_stopping_time.html":()=>{
+    const paths=Array.from({length:6},(_,j)=>{let seed=12345+7919*j;const a=[0];for(let i=0;i<80;i++){seed=(Math.imul(1664525,seed)+1013904223)>>>0;a.push(a[i]+(seed<2147483648?-1:1));}return a;});
+    const compute=([b,j])=>{
+      const a=paths[j-1],hit=a.findIndex(x=>Math.abs(x)>=b),end=hit<0?80:hit,n=a.map((_,i)=>i);
+      return {data:[{type:"scatter",mode:"lines",x:n,y:a,name:"Sₙ",line:{color:"#94a3b8"}},{type:"scatter",mode:"lines",x:n,y:n.map(i=>a[Math.min(i,end)]),name:"Sₙ∧τ",line:{width:3,color:"#2563eb"}},...[-b,b].map((v,i)=>({type:"scatter",mode:"lines",x:[0,80],y:[v,v],name:i?"górna bariera":"dolna bariera",line:{dash:"dash",color:"#dc2626"}})),{type:"scatter",mode:"markers",x:hit<0?[]:[hit],y:hit<0?[]:[a[hit]],name:"Pierwsze trafienie",marker:{size:12,color:"#dc2626"}}],title:hit<0?"Brak trafienia do kroku 80":"Czas zatrzymania τ = "+hit};
+    };
+    const initial=compute([4,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Krok n",range:[0,80]},yaxis:{title:"Położenie"}},controls:[{label:"Bariera b",min:1,max:15,step:1,value:4},{label:"Trajektoria",min:1,max:6,step:1,value:1}],compute};
   }
 };
