@@ -548,27 +548,29 @@ równy $1$.
 \end{przyklad}
 
 \paragraph{Wizualizacja interaktywna.}
-Ustalamy półsferę jednostkową o osi
-$n=(1,0,1)/\sqrt2$ i obracamy wektor
+Na górnej półsferze jednostkowej wyróżniamy czaszę
+o osi $n=(1/2,0,\sqrt3/2)$ i kącie rozwarcia $\pi/4$ i obracamy wektor
 $c_\alpha=(\sin\alpha,0,\cos\alpha)$.
 Dla pola $F_\alpha(p)=\tfrac12 c_\alpha\times p$
 mamy $\operatorname{rot}F_\alpha=c_\alpha$.
 Obie całki w twierdzeniu Stokesa są równe
-$\pi\langle c_\alpha,n\rangle$.
+$\tfrac{\pi}{2}\langle c_\alpha,n\rangle$.
 Powierzchnia i jej brzeg pozostają nieruchome.
 \begin{lstlisting}[language=Python]
 import numpy as np
 import plotly.graph_objects as go
-c = 1/np.sqrt(2)
+c,d = np.cos(np.pi/6),np.sin(np.pi/6)
+rho = np.pi/4
 def rotate(x,y,z):
-    return c*(x+z),y,c*(z-x)
+    return c*x+d*z,y,c*z-d*x
 t,r = np.meshgrid(np.linspace(0,2*np.pi,81),
-                  np.linspace(0,np.pi/2,41))
+                  np.linspace(0,rho,41))
 X,Y,Z = rotate(np.sin(r)*np.cos(t),
                np.sin(r)*np.sin(t),np.cos(r))
 a = np.linspace(0,2*np.pi,81)
-bx,by,bz = rotate(np.cos(a),np.sin(a),0*a)
-v,q = np.meshgrid([.35,.8,1.2],np.arange(8)*np.pi/4)
+bx,by,bz = rotate(np.sin(rho)*np.cos(a),
+                  np.sin(rho)*np.sin(a),0*a+np.cos(rho))
+v,q = np.meshgrid([.2,.45,.7],np.arange(8)*np.pi/4)
 x,y,z = rotate(np.sin(v)*np.cos(q),
                np.sin(v)*np.sin(q),np.cos(v))
 x,y,z = x.ravel(),y.ravel(),z.ravel()
@@ -586,8 +588,13 @@ for angle in range(0,361,5):
     steps.append(dict(label=str(angle),method="update",
         args=[dict(u=[0*x+np.sin(a)],v=[0*x],
                    w=[0*x+np.cos(a)]),
-              dict(title=f"Obie calki = {np.pi*c*(np.sin(a)+np.cos(a)):.5f}"),
+              dict(title=f"Obie calki = {np.pi/2*(d*np.sin(a)+c*np.cos(a)):.5f}"),
               [3]]))
+h,k = np.meshgrid(np.linspace(0,2*np.pi,81),
+                  np.linspace(0,np.pi/2,41))
+fig.add_trace(go.Surface(x=np.sin(k)*np.cos(h),
+    y=np.sin(k)*np.sin(h),z=np.cos(k),opacity=.16,
+    colorscale="Greys",showscale=False))
 fig.update_layout(scene=dict(aspectmode="cube"),
     sliders=[dict(active=0,steps=steps)])
 fig.write_html("am2_40_stokes.html", include_plotlyjs=True)
@@ -717,6 +724,9 @@ nie zmienia dywergencji ani całkowitego strumienia:
  =\int_{S_1^2}(1-sx)\,\mathrm d\mathcal H^2=4\pi.
 \]
 Lokalny strumień może jednak zmieniać znak.
+Strzałki pola przesuwamy wraz z ich punktami zaczepienia,
+bez zmiany długości i kierunku. Nie są one przywiązane
+do brzegu kuli.
 \begin{lstlisting}[language=Python]
 import numpy as np
 import plotly.graph_objects as go
@@ -736,11 +746,11 @@ def cone(P,name):
         anchor="tail",sizemode="absolute",sizeref=.25,
         showscale=False,name=name)
 fig = go.Figure([go.Surface(x=X,y=Y,z=Z,opacity=.27,
-    showscale=False),cone(inside,"Wnetrze"),cone(boundary,"Brzeg")])
+    showscale=False),cone(np.vstack([inside,boundary]),"Pole")])
 steps = []
 for s in np.linspace(-1.5,1.5,31):
     steps.append(dict(label=f"{s:.1f}",method="restyle",
-        args=[dict(u=[inside[:,0]-s,boundary[:,0]-s]),[1,2]]))
+        args=[dict(x=[np.vstack([inside,boundary])[:,0]+s]),[1]]))
 fig.update_layout(title="Obie calki = 12.56637",
     scene=dict(aspectmode="cube"),
     sliders=[dict(active=15,steps=steps)])
