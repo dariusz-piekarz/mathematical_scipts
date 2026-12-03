@@ -3,7 +3,7 @@
   const status=document.getElementById("status");
   try{
     const id=new URLSearchParams(location.search).get("id");
-    const figures={...globalThis.atlasAM2Figures,...globalThis.atlasALGFigures,...globalThis.atlasATFigures};
+    const figures={...globalThis.atlasAM2Figures,...globalThis.atlasALGFigures,...globalThis.atlasATFigures,...globalThis.atlasRPFigures};
     if(!figures||!Object.hasOwn(figures,id))throw Error("Nieznany identyfikator wykresu.");
     if(!globalThis.Plotly)throw Error("Brak lokalnego Plotly. Zainstaluj zależności aplikacji.");
     const {data,layout,controls,compute}=figures[id]();
