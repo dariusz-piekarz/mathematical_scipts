@@ -562,6 +562,36 @@ with sync_playwright() as pw:
     host.locator('button').click()
     assert iframe.count() == 0
     # AM II 37: projection control, canonical spherical cap and torus figures.
+    # AM II 36: area of the vertical curtain.
+    source36 = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/36-calki-krzywoliniowe.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AM2-36')", source36)
+    host36 = box.locator('.atlas-plot-host')
+    assert host36.count() == 1
+    host36.locator('button').click()
+    frame36 = host36.frame_locator('iframe')
+    plot36 = frame36.locator('#plot[data-ready=true]')
+    plot36.wait_for(timeout=60000)
+    control36 = frame36.locator('input[type=range]')
+    assert control36.count() == 1
+    import math
+    errors36 = []
+    for n in (2,6,20,40):
+        control36.evaluate("""(el,n)=>{el.value=String(n);el.dispatchEvent(new Event('input',{bubbles:true}));}""",n)
+        expected = 2*math.sin(math.pi/(2*n))*sum(1+.4*math.sin((i+.5)*math.pi/n) for i in range(n))
+        frame36.locator('#plot .gtitle').filter(has_text=f'Sₙ = {expected:.5f}').wait_for(timeout=15000)
+        check36 = plot36.evaluate("""el=>{
+            const m=el.data[1];let area=0,error=0;
+            for(let k=0;k<m.x.length;k+=4){
+                area+=Math.hypot(m.x[k+1]-m.x[k],m.y[k+1]-m.y[k])*m.z[k+2];
+                for(let j=k;j<k+4;j++)error=Math.max(error,Math.abs(m.x[j]**2+m.y[j]**2-1));
+            }
+            return {area,error,count:m.x.length,faces:m.i.length};
+        }""")
+        assert check36['count']==4*n and check36['faces']==2*n, check36
+        assert check36['error']<1e-12 and abs(check36['area']-expected)<1e-12, check36
+        errors36.append(abs(expected-math.pi-.8))
+    assert all(a>b for a,b in zip(errors36,errors36[1:])), errors36
+    host36.locator('button').click()
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/37-calki-powierzchniowe-i-miara-hausdorffa.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-37')", source)
     hosts = box.locator('.atlas-plot-host')
