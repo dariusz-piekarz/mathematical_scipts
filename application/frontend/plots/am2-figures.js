@@ -243,12 +243,15 @@
       return base(data,"Przekrój na wysokości 0.40 — pole 0.3600",{scene:{...scene(),aspectmode:"data",xaxis:{...axis("x"),range:[0,1]},yaxis:{...axis("y"),range:[0,1]},zaxis:{...axis("z"),range:[0,1]}},margin:{l:0,r:0,b:70,t:55},sliders:[{active:8,currentvalue:{prefix:"t = "},steps}]});
     },
     "am2_26_gram.html":()=>{
-      const x=lin(0,1,5),q=[.5,.75],z=grid(x,x,(u,v)=>u+v);
-      const data=[surface(x,x,grid(x,x,()=>0),{colorscale:[[0,"#aeb6bf"],[1,"#aeb6bf"]],opacity:.35,name:"Rzut na dziedzinę",showlegend:true}),surface(x,x,z,{colorscale:[[0,"#82b5df"],[1,"#397db5"]],name:"z=x+y",showlegend:true,opacity:.75}),surface(q,q,grid(q,q,(u,v)=>u+v),{colorscale:[[0,"#d97706"],[1,"#d97706"]],name:"Pole √3/16",showlegend:true})];
+      const x=lin(0,1,5);
+      const compute=([alpha,beta])=>{const q=[.5,.75],f=(u,v)=>alpha*u+beta*v,z=grid(x,x,f),factor=Math.hypot(1,alpha,beta);
+      const data=[surface(x,x,grid(x,x,()=>0),{colorscale:[[0,"#aeb6bf"],[1,"#aeb6bf"]],opacity:.35,name:"Rzut na dziedzinę",showlegend:true}),surface(x,x,z,{colorscale:[[0,"#82b5df"],[1,"#397db5"]],name:"Płaszczyzna",showlegend:true,opacity:.75}),surface(q,q,grid(q,q,f),{colorscale:[[0,"#d97706"],[1,"#d97706"]],name:"Pole "+(factor/16).toFixed(4),showlegend:true})];
       const a=[.5,.75,.75,.5,.5],b=[.5,.5,.75,.75,.5];
-      data.push(line(a,b,a.map((u,i)=>u+b[i]),"Brzeg komórki","#8d4b00"),line(a,b,a.map(()=>0),"Rzut: pole 1/16","#444"));
-      for(let i=0;i<4;i++)data.push({...line([a[i],a[i]],[b[i],b[i]],[0,a[i]+b[i]],"Rzutowanie","#888"),showlegend:false,line:{color:"#888",width:2,dash:"dash"}});
-      return base(data,"Macierz Grama: mnożnik pola √3",{scene:{...scene(),aspectmode:"data",camera:{eye:{x:1.55,y:1.55,z:1.1}}}});
+      data.push(line(a,b,a.map((u,i)=>f(u,b[i])),"Brzeg komórki","#8d4b00"),line(a,b,a.map(()=>0),"Rzut: pole 1/16","#444"));
+      for(let i=0;i<4;i++)data.push({...line([a[i],a[i]],[b[i],b[i]],[0,f(a[i],b[i])],"Rzutowanie","#888"),showlegend:false,line:{color:"#888",width:2,dash:"dash"}});
+      return {data,title:"det G = "+(1+alpha*alpha+beta*beta).toFixed(3)+" | mnożnik pola = "+factor.toFixed(4)};};
+      const initial=compute([1,1]),result=base(initial.data,initial.title,{scene:{...scene(),aspectmode:"data",uirevision:"gram",zaxis:{...axis("z"),range:[0,4]},camera:{eye:{x:1.55,y:1.55,z:1.1}}}});
+      result.controls=[{label:"Nachylenie α",min:0,max:2,step:.1,value:1},{label:"Nachylenie β",min:0,max:2,step:.1,value:1}];result.compute=compute;return result;
     },
     "am2_27_tubes.html":()=>{
       const faces=[[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]];
