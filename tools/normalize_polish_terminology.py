@@ -23,6 +23,18 @@ SKIP_DIRECTORIES = {
 OBSOLETE = re.compile(r"przed-?snop", flags=re.IGNORECASE)
 
 
+FIBRATION = re.compile(r"\bwłóknieni(?:e|a|u|em|om|ami|ach)\b|\bwłóknień\b", flags=re.IGNORECASE)
+
+
+def canonical_fibration(match: re.Match[str]) -> str:
+    term = match.group(0)
+    if term.isupper():
+        return "ROZ" + term
+    if term[0].isupper():
+        return "Roz" + term.lower()
+    return "roz" + term
+
+
 def canonical(match: re.Match[str]) -> str:
     term = match.group(0)
     if term.isupper():
@@ -47,10 +59,13 @@ def run(*, fix: bool) -> int:
     for path in active_sources():
         source = path.read_text(encoding="utf-8")
         revised, count = OBSOLETE.subn(canonical, source)
+        if path.suffix.lower() == ".tex":
+            revised, fibration_count = FIBRATION.subn(canonical_fibration, revised)
+            count += fibration_count
         if count:
             changed_files += 1
             occurrences += count
-            print(f"{path.relative_to(ROOT)}: {count} -> presnop")
+            print(f"{path.relative_to(ROOT)}: {count} -> canonical terminology")
             if fix:
                 path.write_text(revised, encoding="utf-8")
     print(f"Files: {changed_files}; obsolete terminology occurrences: {occurrences}")
