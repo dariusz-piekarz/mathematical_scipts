@@ -273,6 +273,7 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'AM2-16':'am2_14_remainder.html',
   'AM2-17':'am2_15_mixed.html',
   'AM2-18':'am2_16_taylor.html',
+  'AT-20':'at_20_morse_flow.html',
   'AT-19':'at_19_fixed_index.html',
   'AT-18':'at_18_morse.html',
   'AT-17':'at_17_pontryagin_thom.html',
