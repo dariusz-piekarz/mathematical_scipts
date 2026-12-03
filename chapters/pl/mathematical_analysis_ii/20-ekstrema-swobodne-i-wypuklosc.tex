@@ -265,6 +265,41 @@ Nierozstrzygalność przy $\Delta=0$ wykazuje
 następny przykład.
 \end{proof}
 
+\paragraph{Wizualizacja interaktywna.}
+Dla rodziny $f_{a,b}(x,y)=(ax^2+by^2)/2$ macierz
+Hessego w zerze jest diagonalna i ma wartości własne
+$a,b$. Zmieniając je niezależnie, otrzymujemy minimum
+ścisłe, maksimum ścisłe lub punkt siodłowy.
+Gdy jedna wartość własna znika, hesjan jest zdegenerowany;
+dla ogólnej funkcji sam hesjan nie rozstrzyga wtedy
+o rodzaju punktu krytycznego.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+x = np.linspace(-1.5,1.5,61)
+X,Y = np.meshgrid(x,x)
+def z(a,b):
+    return (a*X**2+b*Y**2)/2
+fig = go.Figure(go.Surface(x=X,y=Y,z=z(1,1),
+    colorscale="RdBu",cmin=-5,cmax=5,showscale=False))
+fig.add_scatter3d(x=[0],y=[0],z=[0],mode="markers",
+    marker=dict(size=6,color="black"),name="Punkt krytyczny")
+steps = []
+for a in np.linspace(-2,2,17):
+    for b in np.linspace(-2,2,17):
+        kind = ("siodlo" if a*b<0 else
+                "degeneracja" if a*b==0 else
+                "minimum" if a>0 else "maksimum")
+        steps.append(dict(label=f"{a:g}, {b:g}",
+            method="update",args=[dict(z=[z(a,b),[0]]),
+            dict(title=f"a={a:g}, b={b:g}: {kind}")]))
+fig.update_layout(scene=dict(xaxis=dict(range=[-1.5,1.5]),
+    yaxis=dict(range=[-1.5,1.5]),zaxis=dict(range=[-5,5])),
+    sliders=[dict(active=216,steps=steps)])
+fig.write_html("am2_20_hessian.html", include_plotlyjs=True)
+\end{lstlisting}
+
 \begin{przyklad}[Zdegenerowana macierz Hessego]
 \label{ma2:ex:degenerate-hessian}
 Funkcje
