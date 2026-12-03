@@ -778,6 +778,31 @@ with sync_playwright() as pw:
         assert error<1e-10,(azimuth,elevation,error)
     host.locator('button').click()
 
+    # ALG 14: eigenvectors and matrix action.
+    source = (ROOT.parent / 'chapters/pl/linear_algebra/14-wartosci-wlasne-diagonalizacja-i-twierdzenie-spektralne.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'ALG-14')", source)
+    host = box.locator('[data-plot-id="alg_14_eigenvectors.html"]')
+    assert host.count()==1
+    host.locator('button').click()
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    controls = frame.locator('input[type=range]')
+    assert controls.count()==2
+    for t,angle in ((0,0),(0,90),(1,35),(-2,135),(2,270)):
+        for k,value in enumerate((t,angle)):
+            controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+        a=math.radians(angle)
+        frame.locator('#plot .gtitle').filter(has_text=f'λ₁ = {1.5+math.hypot(.5,t):.3f}').wait_for(timeout=15000)
+        page.wait_for_timeout(300)
+        error=plot.evaluate("""(el,p)=>{
+            const [t,x,y]=p,d=el.data, v=[d[3].x[1],d[3].y[1]],w=[d[4].x[1],d[4].y[1]],e=[d[1].x[1]/4,d[1].y[1]/4],f=[d[2].x[1]/4,d[2].y[1]/4];
+            const residual=(v,l)=>Math.hypot(2*v[0]+t*v[1]-l*v[0],t*v[0]+v[1]-l*v[1]);
+            return Math.max(Math.hypot(v[0]-x,v[1]-y),Math.hypot(w[0]-2*x-t*y,w[1]-t*x-y),Math.abs(e[0]*f[0]+e[1]*f[1]),residual(e,1.5+Math.hypot(.5,t)),residual(f,1.5-Math.hypot(.5,t)));
+        }""",[t,math.cos(a),math.sin(a)])
+        assert error<1e-10,(t,angle,error)
+    host.locator('button').click()
+
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
