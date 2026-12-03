@@ -1068,6 +1068,36 @@ with sync_playwright() as pw:
         }""",[p,q]),(p,q)
     host.locator('button').click()
 
+    # AT 13: Mobius section gluing and unavoidable zero.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/13-przestrzenie-klasyfikujace-i-teoria-przeszkod.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AT-13')", source)
+    host = box.locator('[data-plot-id="at_13_mobius.html"]')
+    assert host.count()==1
+    host.locator('button').click()
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    controls = frame.locator('input[type=range]')
+    assert controls.count()==2
+    for phase,amplitude in ((0,.6),(45,.8),(90,.4),(135,.2),(180,.6),(60,0)):
+        for i,value in enumerate((phase,amplitude)):
+            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+        page.wait_for_timeout(700)
+        assert plot.evaluate("""(el,p)=>{
+            const [phase,A]=p,a=phase*Math.PI/180,f=el.data[2],z=el.data[3];
+            const close=(x,y)=>Math.abs(x-y)<1e-9;
+            if(!f.x.every((x,i)=>{
+                const t=2*Math.PI*i/(f.x.length-1),v=A*Math.cos(t/2-a),r=2+v*Math.cos(t/2);
+                return close(x,r*Math.cos(t))&&close(f.y[i],r*Math.sin(t))&&close(f.z[i],v*Math.sin(t/2));
+            }))return false;
+            const n=f.x.length-1;
+            if(!close(f.x[0],f.x[n])||!close(f.y[0],f.y[n])||!close(f.z[0],f.z[n]))return false;
+            if(A===0)return z.x.length===0&&el.layout.title.text.includes('identycznie');
+            const t=((2*a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
+            return z.x.length===1&&close(z.x[0],2*Math.cos(t))&&close(z.y[0],2*Math.sin(t))&&close(z.z[0],0)&&close(Math.cos(t/2-a),0);
+        }""",[phase,amplitude]),(phase,amplitude)
+    host.locator('button').click()
+
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
