@@ -238,6 +238,23 @@ globalThis.atlasATFigures={
     const initial=compute([3]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{range:[-8.5,8.5]},yaxis:{range:[-.5,8.5],scaleanchor:"x"},margin:{l:35,r:15,b:35,t:55}},controls:[{label:"Rozmiar fragmentu N",min:1,max:8,step:1,value:3}],compute};
   },
+  "at_28_blowup_directions.html":()=>{
+    const ts=Array.from({length:101},(_,i)=>-1+2*i/100);
+    const us=Array.from({length:61},(_,i)=>Math.PI*i/60);
+    const vs=Array.from({length:101},(_,i)=>2*Math.PI*i/100);
+    const compute=([theta,phi])=>{
+      const a=theta*Math.PI/180,b=phi*Math.PI/180;
+      const p=[Math.sin(a)*Math.cos(b),Math.sin(a)*Math.sin(b),Math.cos(a)];
+      return {data:[
+        {type:"scatter3d",mode:"lines",x:ts.map(t=>t*Math.cos(a/2)),y:ts.map(t=>t*Math.sin(a/2)*Math.cos(b)),z:ts.map(t=>t*Math.sin(a/2)*Math.sin(b)),name:"Rzeczywisty przekrój prostej zespolonej",line:{color:"#2563eb",width:6}},
+        {type:"scatter3d",mode:"markers",x:[0],y:[0],z:[0],name:"0",marker:{size:5,color:"#dc2626"}},
+        {type:"surface",scene:"scene2",x:us.map(u=>vs.map(v=>Math.sin(u)*Math.cos(v))),y:us.map(u=>vs.map(v=>Math.sin(u)*Math.sin(v))),z:us.map(u=>vs.map(()=>Math.cos(u))),opacity:.35,showscale:false,colorscale:[[0,"#94a3b8"],[1,"#94a3b8"]],name:"CP¹"},
+        {type:"scatter3d",scene:"scene2",mode:"markers",x:[p[0]],y:[p[1]],z:[p[2]],name:"Wybrany kierunek",marker:{size:7,color:"#2563eb"}}
+      ],title:"Rozdmuchanie: kierunek [cos(θ/2): exp(iφ) sin(θ/2)]"};
+    };
+    const initial=compute([60,45]);
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:13}},scene:{domain:{x:[0,.48]},xaxis:{title:"Re z₁",range:[-1,1]},yaxis:{title:"Re z₂",range:[-1,1]},zaxis:{title:"Im z₂",range:[-1,1]},aspectmode:"cube",uirevision:"blowup-left"},scene2:{domain:{x:[.52,1]},aspectmode:"cube",uirevision:"blowup-right"},margin:{l:0,r:0,b:0,t:60}},controls:[{label:"θ",min:0,max:180,step:5,value:60},{label:"φ",min:0,max:360,step:5,value:45}],compute};
+  },
   "at_27_compact_support.html":()=>{
     const point=x=>[2*x/(1+x*x),(x*x-1)/(1+x*x)];
     const angles=Array.from({length:181},(_,i)=>2*Math.PI*i/180);
