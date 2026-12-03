@@ -1,7 +1,7 @@
-param([switch]$NoBrowser)
+param([switch]$NoBrowser, [string]$BasePython)
 
 $ErrorActionPreference = 'Stop'
-$python = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
+. (Join-Path $PSScriptRoot 'scripts\windows_python.ps1')
 $url = 'http://127.0.0.1:8765/'
 Push-Location $PSScriptRoot
 try {
@@ -38,23 +38,10 @@ try {
         throw "Port 8765 is already in use. Open $url or stop the existing server before restarting."
     }
     # Never install into a global Python (uv-managed installations forbid it).
+    $python = Initialize-AtlasPython -Root $PSScriptRoot -BasePython $BasePython
     if (Get-Command uv -ErrorAction SilentlyContinue) {
-        if (-not (Test-Path $python)) {
-            uv venv .venv
-            if ($LASTEXITCODE -ne 0) { throw "Could not create .venv (uv exit code $LASTEXITCODE)." }
-        }
         uv pip install --python $python -r requirements.txt
     } else {
-        if (-not (Test-Path $python)) {
-            if (Get-Command python -ErrorAction SilentlyContinue) {
-                python -m venv .venv
-            } elseif (Get-Command py -ErrorAction SilentlyContinue) {
-                py -3 -m venv .venv
-            } else {
-                throw 'Install Python 3.10+ or uv, then run start.cmd again.'
-            }
-            if ($LASTEXITCODE -ne 0) { throw "Could not create .venv (exit code $LASTEXITCODE)." }
-        }
         & $python -m pip --version *> $null
         if ($LASTEXITCODE -ne 0) {
             & $python -m ensurepip --upgrade

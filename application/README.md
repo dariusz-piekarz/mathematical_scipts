@@ -40,7 +40,16 @@ Możesz również uruchomić z katalogu repozytorium:
 .\application\start.ps1
 # Bez automatycznego otwierania przeglądarki:
 .\application\start.ps1 -NoBrowser
+# Wskazanie konkretnego interpretera Python 3.10+:
+.\application\start.ps1 -BasePython 'C:\Python313\python.exe'
 ```
+
+Skrypt zachowuje działające `.venv`. Jeżeli środowisko jest uszkodzone,
+przenosi je do `.venv.unusable-<identyfikator>` przed utworzeniem nowego;
+nie usuwa poprzedniej instalacji. Najpierw szuka działającego `python` lub
+interpretera wybranego przez `py -3`, a następnie korzysta z Pythona zarządzanego
+przez `uv`. Brak poprawnego interpretera bazowego przerywa naprawę bez
+przenoszenia starego środowiska.
 
 Aplikacja jest dostępna pod **http://127.0.0.1:8765/**. `start.cmd` działa również,
 gdy polityka PowerShell blokuje bezpośrednie uruchamianie plików `.ps1`.
