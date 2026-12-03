@@ -84,15 +84,25 @@ jobs:
           root_file: extended_differentiation_integration.tex
           working_directory: books/pl
           args: -g -pdf -interaction=nonstopmode -halt-on-error -file-line-error
-      - name: Compile affected books
+      - name: Install native LaTeX for AM2
+        run: sudo apt-get update && sudo apt-get install -y texlive-latex-extra texlive-fonts-recommended texlive-lang-polish texlive-science lmodern
+      - name: Compile AM2 with native TeX memory settings
+        working-directory: books/pl
         env:
           extra_mem_top: '10000000'
           extra_mem_bot: '5000000'
+        run: |
+          for pass in 1 2 3 4 5; do
+            pdflatex -interaction=nonstopmode -halt-on-error -file-line-error mathematical_analysis_ii.tex
+            if [ "$pass" -ge 2 ] && ! grep -Eq 'Label\(s\) may have changed|Rerun to get cross-references right|Rerun to get outlines right|There were undefined references' mathematical_analysis_ii.log; then
+              break
+            fi
+          done
+      - name: Compile affected books
         uses: xu-cheng/latex-action@v3
         with:
           root_file: |
             mathematical_analysis_i.tex
-            mathematical_analysis_ii.tex
             functional_analysis.tex
             measure_theory.tex
             function_space_geometry.tex
