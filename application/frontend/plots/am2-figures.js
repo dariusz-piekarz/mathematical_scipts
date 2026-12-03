@@ -228,7 +228,9 @@
         return [{type:"mesh3d",x:v.map(p=>p[0]),y:v.map(p=>p[1]),z:v.map(p=>p[2]),i:faces.map(p=>p[0]),j:faces.map(p=>p[1]),k:faces.map(p=>p[2]),color,flatshading:true,name,showlegend:true},
           {type:"scatter3d",mode:"lines",x:pts.map(p=>p[0]),y:pts.map(p=>p[1]),z:pts.map(p=>p[2]),line:{color,width:4},showlegend:false,hoverinfo:"skip"}];
       };
-      return base([...wedge(-1,"#d97706","Wkład −1/2"),...wedge(1,"#397db5","Wkład +1/2")],"Całka ze znakiem: −1/2 + 1/2 = 0",{scene:{...scene(),aspectmode:"data",camera:{eye:{x:1.3,y:1.6,z:.8}}}});
+      const compute=([a,b])=>({data:[...wedge(-a,"#d97706","Wkład ujemny"),...wedge(b,"#397db5","Wkład dodatni")],title:"Całka ze znakiem: "+(-a*a/2).toFixed(3)+" + "+(b*b/2).toFixed(3)+" = "+((b*b-a*a)/2).toFixed(3)});
+      const result=base(compute([1,1]).data,compute([1,1]).title,{scene:{...scene(),aspectmode:"data",uirevision:"signed-volume",xaxis:{...axis("x"),range:[-2,2]},yaxis:{...axis("y"),range:[0,1]},zaxis:{...axis("z"),range:[-2,2]},camera:{eye:{x:1.3,y:1.6,z:.8}}}});
+      result.controls=[{label:"Zasięg ujemny a",min:0,max:2,step:.1,value:1},{label:"Zasięg dodatni b",min:0,max:2,step:.1,value:1}];result.compute=compute;return result;
     },
     "am2_26_layers.html":()=>{
       const v=[[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1]],f=[[0,2,1],[0,3,2],[0,1,4],[1,2,4],[2,3,4],[3,0,4]];
