@@ -858,6 +858,31 @@ with sync_playwright() as pw:
         assert error<1e-10,(t,n,error)
     host.locator('button').click()
 
+    # ALG 22: orthonormal frames and antipodal normals.
+    source = (ROOT.parent / 'chapters/pl/linear_algebra/22-grassmanniany.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'ALG-22')", source)
+    host = box.locator('[data-plot-id="alg_22_grassmann.html"]')
+    assert host.count()==1
+    host.locator('button').click()
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    controls = frame.locator('input[type=range]')
+    assert controls.count()==3
+    for azimuth,polar,basis in ((35,45,0),(35,45,90),(215,135,0),(0,0,45),(90,180,180)):
+        for k,value in enumerate((azimuth,polar,basis)):
+            controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+        page.wait_for_timeout(500)
+        error=plot.evaluate("""(el,angles)=>{
+            const [a,b,g]=angles.map(x=>x*Math.PI/180),d=el.data,end=t=>[t.x[1],t.y[1],t.z[1]],u=end(d[1]),v=end(d[3]),n=end(d[5]),m=end(d[7]),dot=(x,y)=>x.reduce((s,z,i)=>s+z*y[i],0);
+            const expected=[Math.sin(b)*Math.cos(a),Math.sin(b)*Math.sin(a),Math.cos(b)],p=[Math.cos(b)*Math.cos(a),Math.cos(b)*Math.sin(a),-Math.sin(b)],q=[-Math.sin(a),Math.cos(a),0];
+            const errors=[...n.map((x,i)=>Math.abs(x-expected[i])),...m.map((x,i)=>Math.abs(x+n[i])),...u.map((x,i)=>Math.abs(x-p[i]*Math.cos(g)-q[i]*Math.sin(g))),Math.abs(dot(u,v)),Math.abs(dot(u,n)),Math.abs(dot(v,n)),...([u,v,n].map(x=>Math.abs(dot(x,x)-1)))];
+            for(let i=0;i<2;i++)for(let j=0;j<2;j++){const w=[d[0].x[i][j],d[0].y[i][j],d[0].z[i][j]];errors.push(Math.abs(dot(w,n)),...w.map((x,k)=>Math.abs(x-(2*j-1)*p[k]-(2*i-1)*q[k])));}
+            return Math.max(...errors);
+        }""",[azimuth,polar,basis])
+        assert error<1e-10,(azimuth,polar,basis,error)
+    host.locator('button').click()
+
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
