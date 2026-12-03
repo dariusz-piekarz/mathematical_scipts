@@ -267,6 +267,7 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'P1-06':'rp1_06_distributions.html',
   'P1-07':'rp1_07_convergence.html',
   'P1-08':'rp1_08_lln.html',
+  'P1-09':'rp1_09_clt.html',
   'AM2-01':'am2_01_norm_balls.html',
   'AM2-08':'am2_08_peaks.html',
   'AM2-09':'am2_09_sums.html',
@@ -335,7 +336,8 @@ const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
   'AT-30':'ch:dodatek-geometria',
   'P1-06':'ch:distributions',
   'P1-07':'ch:convergence',
-  'P1-08':'ch:lln'
+  'P1-08':'ch:lln',
+  'P1-09':'ch:clt'
 });
 const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   'at_21_annulus_field.html':'Pole wektorowe na pierścieniu',
@@ -356,7 +358,8 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   'at_30_transversality.html':'Transwersalność',
   'rp1_06_distributions.html':'Gęstość i dystrybuanta',
   'rp1_07_convergence.html':'Rodzaje zbieżności',
-  'rp1_08_lln.html':'Prawo wielkich liczb'
+  'rp1_08_lln.html':'Prawo wielkich liczb',
+  'rp1_09_clt.html':'Centralne twierdzenie graniczne'
 });
 function atlasPlotModuleId(moduleId){
   return typeof moduleId==='string'?moduleId.replace(/^LA-/, 'ALG-').replace(/^TOP-/, 'AT-'):'';
