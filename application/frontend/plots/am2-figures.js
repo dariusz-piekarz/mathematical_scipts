@@ -97,8 +97,11 @@
       return base([surface(x,x,grid(x,x,(u,v)=>u===0&&v===0?0:u*v*(u*u-v*v)/(u*u+v*v)),{colorscale:"Viridis",cmid:0})],"Pochodne mieszane");
     },
     "am2_16_taylor.html":()=>{
-      const x=lin(-1,1,81);
-      return base([surface(x,x,grid(x,x,(u,v)=>u*u+v*v+u**3/2),{name:"f",showlegend:true,opacity:.65,colorscale:"Viridis",cmin:0,cmax:2.5}),surface(x,x,grid(x,x,(u,v)=>u*u+v*v),{name:"T₂",showlegend:true,opacity:.65,colorscale:"Viridis",cmin:0,cmax:2.5})],"Funkcja i wielomian Taylora");
+      const x=lin(-1,1,81),f=surface(x,x,grid(x,x,(u,v)=>u*u+v*v+u**3/2),{name:"f",showlegend:true,opacity:.65,colorscale:"Viridis"});
+      const result=base([f],"Funkcja i wielomian Taylora",{scene:{...scene(),uirevision:"taylor"}});
+      result.controls=[{label:"Rząd wielomianu",min:0,max:3,step:1,value:2}];
+      result.compute=([n])=>({data:[f,surface(x,x,grid(x,x,(u,v)=>(n>=2?u*u+v*v:0)+(n>=3?u**3/2:0)),{name:"T"+n,showlegend:true,opacity:.55,colorscale:"YlOrRd"})],title:"Wielomian Taylora rzędu "+n+" — maksymalny błąd: "+(n>=3?"0":n===2?"0.5":"2.5")});
+      return result;
     },
     "am2_17_saddle.html":()=>{
       const x=lin(-1,1,121),y=lin(-.5,2,151),data=[surface(x,y,grid(x,y,(u,v)=>(v-u*u)*(v-2*u*u)),{opacity:.8,colorscale:"Viridis",cmid:0})];
