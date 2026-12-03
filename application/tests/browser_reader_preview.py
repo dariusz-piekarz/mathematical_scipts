@@ -107,7 +107,7 @@ with sync_playwright() as pw:
     page.evaluate("() => openModule('ALG-08')")
     page.locator('#docTitle').filter(has_text='Geometria biwymierna').wait_for()
     chapter = (ROOT.parent / 'chapters/pl/algebraic_geometry/08-geometria-biwymierna-i-modele-minimalne-powierzchni.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'ALG-08')", chapter)
+    page.evaluate("latex => renderSimplified(latex, 'LA-08')", chapter)
     box = page.locator('#simplified')
     page.wait_for_function("document.querySelectorAll('#simplified .preview-figure').length === 4 && [...document.querySelectorAll('#simplified .preview-figure')].every(box => box.querySelector('button') || (box.querySelector('img')?.complete && box.querySelector('img').naturalWidth > 0))", timeout=90000)
     assert box.locator('.preview-figure').count() == 4
@@ -234,7 +234,7 @@ with sync_playwright() as pw:
     assert page.locator('html').get_attribute('data-theme') == 'dark'
     page.evaluate("() => openModule('ALG-08')")
     page.locator('#docTitle').filter(has_text='Geometria biwymierna').wait_for()
-    page.evaluate("latex => renderSimplified(latex, 'ALG-08')", chapter)
+    page.evaluate("latex => renderSimplified(latex, 'LA-08')", chapter)
     page.wait_for_function("[...document.querySelectorAll('#simplified .preview-figure img')].filter(img => img.complete && img.naturalWidth > 0).length === 4", timeout=90000)
     box.locator('.preview-figure').first.scroll_into_view_if_needed()
     page.screenshot(path=os.environ.get('MATLIB_SCREENSHOT', str(Path(os.environ['TEMP']) / 'atlas-reader-dark.png')))
@@ -754,7 +754,7 @@ with sync_playwright() as pw:
     host.locator('button').click()
     # ALG 13: orthogonal decomposition and endpoint degeneracies.
     source = (ROOT.parent / 'chapters/pl/linear_algebra/13-ortogonalnosc-i-rzuty.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'ALG-13')", source)
+    page.evaluate("latex => renderSimplified(latex, 'LA-13')", source)
     host = box.locator('[data-plot-id="alg_13_projection.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -803,7 +803,7 @@ with sync_playwright() as pw:
 
     # ALG 14: eigenvectors and matrix action.
     source = (ROOT.parent / 'chapters/pl/linear_algebra/14-wartosci-wlasne-diagonalizacja-i-twierdzenie-spektralne.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'ALG-14')", source)
+    page.evaluate("latex => renderSimplified(latex, 'LA-14')", source)
     host = box.locator('[data-plot-id="alg_14_eigenvectors.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -828,7 +828,7 @@ with sync_playwright() as pw:
 
     # ALG 15: staged SVD and QR, including rank-one cases.
     source = (ROOT.parent / 'chapters/pl/linear_algebra/15-rozklady-macierzy.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'ALG-15')", source)
+    page.evaluate("latex => renderSimplified(latex, 'LA-15')", source)
     for identifier,cases in (
         ('svd',[(35,25,1,0),(35,25,1,1),(35,25,0,2),(35,25,2,3),(-45,60,.5,3)]),
         ('qr',[(30,1,1),(0,-2,0),(90,0,2),(-45,-1,.5)]),
@@ -860,7 +860,7 @@ with sync_playwright() as pw:
 
     # ALG 17: Jordan shear, powers and eigenspace dimension.
     source = (ROOT.parent / 'chapters/pl/linear_algebra/17-postac-jordana.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'ALG-17')", source)
+    page.evaluate("latex => renderSimplified(latex, 'LA-17')", source)
     host = box.locator('[data-plot-id="alg_17_jordan.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -883,7 +883,7 @@ with sync_playwright() as pw:
 
     # ALG 22: orthonormal frames and antipodal normals.
     source = (ROOT.parent / 'chapters/pl/linear_algebra/22-grassmanniany.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'ALG-22')", source)
+    page.evaluate("latex => renderSimplified(latex, 'LA-22')", source)
     host = box.locator('[data-plot-id="alg_22_grassmann.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -908,7 +908,7 @@ with sync_playwright() as pw:
 
     # AT 04: homotopy relative to endpoints and circle covering.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/04-homotopia-nakrycia-i-komorkowe-modele-przestrzeni.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AT-04')", source)
+    page.evaluate("latex => renderSimplified(latex, 'TOP-04')", source)
     for identifier,cases in (
         ('homotopy',[(0,.5),(.5,.3),(1,.5),(.25,0),(.75,1)]),
         ('covering',[(0,),(.25,),(-.5,),(1,),(2,),(-2,)]),
@@ -937,7 +937,7 @@ with sync_playwright() as pw:
 
     # AT 05: adding an edge creates a cycle; filling kills its class.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/05-homologia-przestrzeni.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AT-05')", source)
+    page.evaluate("latex => renderSimplified(latex, 'TOP-05')", source)
     host = box.locator('[data-plot-id="at_05_homology.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -957,7 +957,7 @@ with sync_playwright() as pw:
 
     # AT 06: sphere map degree, orientation and poles.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/06-wyzsze-grupy-homotopii-i-zwiazek-z-homologia.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AT-06')", source)
+    page.evaluate("latex => renderSimplified(latex, 'TOP-06')", source)
     host = box.locator('[data-plot-id="at_06_degree.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -986,7 +986,7 @@ with sync_playwright() as pw:
 
     # AT 07: stereographic Hopf fibers and inverse projection.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/07-fibracje-i-dlugi-ciag-homotopii.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AT-07')", source)
+    page.evaluate("latex => renderSimplified(latex, 'TOP-07')", source)
     host = box.locator('[data-plot-id="at_07_hopf.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -1022,7 +1022,7 @@ with sync_playwright() as pw:
 
     # AT 08: ordered simplex values and fundamental chain evaluation.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/08-kohomologia-singularna-i-iloczyn-kubkowy.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AT-08')", source)
+    page.evaluate("latex => renderSimplified(latex, 'TOP-08')", source)
     host = box.locator('[data-plot-id="at_08_cup.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -1040,7 +1040,7 @@ with sync_playwright() as pw:
 
     # AT 09: periods and winding numbers on the torus.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/09-formy-rozniczkowe-orientacja-i-kohomologia-de-rhama.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AT-09')", source)
+    page.evaluate("latex => renderSimplified(latex, 'TOP-09')", source)
     host = box.locator('[data-plot-id="at_09_periods.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -1065,7 +1065,7 @@ with sync_playwright() as pw:
 
     # AT 11: signed intersections, including repeated traversals.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/11-przeciecia-dualnosc-i-klasy-charakterystyczne.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AT-11')", source)
+    page.evaluate("latex => renderSimplified(latex, 'TOP-11')", source)
     host = box.locator('[data-plot-id="at_11_intersection.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -1093,7 +1093,7 @@ with sync_playwright() as pw:
 
     # AT 13: Mobius section gluing and unavoidable zero.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/13-przestrzenie-klasyfikujace-i-teoria-przeszkod.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AT-13')", source)
+    page.evaluate("latex => renderSimplified(latex, 'TOP-13')", source)
     host = box.locator('[data-plot-id="at_13_mobius.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -1123,7 +1123,7 @@ with sync_playwright() as pw:
 
     # AT 17: collapse map on a framed normal disk.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/17-konstrukcja-pontriagina-thoma-i-podstawy-teorii-kobordyzmow.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AT-17')", source)
+    page.evaluate("latex => renderSimplified(latex, 'TOP-17')", source)
     host = box.locator('[data-plot-id="at_17_pontryagin_thom.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -1148,7 +1148,7 @@ with sync_playwright() as pw:
 
     # AT 18: Morse sublevels and critical heights.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/18-homologia-morse-a-od-punktow-krytycznych-do-homologii-singular.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AT-18')", source)
+    page.evaluate("latex => renderSimplified(latex, 'TOP-18')", source)
     host = box.locator('[data-plot-id="at_18_morse.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -1174,7 +1174,7 @@ with sync_playwright() as pw:
 
     # AT 19: normalized displacement and signed winding.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/19-stopien-indeks-punktu-stalego-i-twierdzenie-lefschetza.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AT-19')", source)
+    page.evaluate("latex => renderSimplified(latex, 'TOP-19')", source)
     host = box.locator('[data-plot-id="at_19_fixed_index.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -1201,7 +1201,7 @@ with sync_playwright() as pw:
 
     # AT 20: negative gradient flow on the embedded torus.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/20-zwartosc-i-sklejanie-trajektorii-morse-a-podstawy-analityczne.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AT-20')", source)
+    page.evaluate("latex => renderSimplified(latex, 'TOP-20')", source)
     host = box.locator('[data-plot-id="at_20_morse_flow.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -1234,7 +1234,7 @@ with sync_playwright() as pw:
 
     # AT 21: annulus field, outward normals and nonisolated zeros.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/21-indeks-pol-wektorowych-i-twierdzenie-poincarego-hopfa-z-brzegi.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AT-21')", source)
+    page.evaluate("latex => renderSimplified(latex, 'TOP-21')", source)
     host = box.locator('[data-plot-id="at_21_annulus_field.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -1266,7 +1266,7 @@ with sync_playwright() as pw:
 
     # AT 22: compact support and locally finite boundary.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/22-kohomologia-z-nosnikami-zwartymi-i-homologia-borel-moore-a.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AT-22')", source)
+    page.evaluate("latex => renderSimplified(latex, 'TOP-22')", source)
     for identifier,values in (('compact_support',[0,.35,1,2]),('borel_moore',[1,3,8])):
         host=box.locator(f'[data-plot-id="at_22_{identifier}.html"]')
         assert host.count()==1
@@ -1302,7 +1302,7 @@ with sync_playwright() as pw:
 
     # AT 24: projected cone geometry and perversity.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/24-homologia-przeciec-snopy-perwersyjne-i-twierdzenie-o-rozkladzi.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AT-24')", source)
+    page.evaluate("latex => renderSimplified(latex, 'TOP-24')", source)
     host=box.locator('[data-plot-id="at_24_cone_perversity.html"]')
     assert host.count()==1
     host.locator('button').click()
