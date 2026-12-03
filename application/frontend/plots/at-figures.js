@@ -139,18 +139,25 @@ globalThis.atlasATFigures={
   },
   "at_17_pontryagin_thom.html":()=>{
     const lin=n=>Array.from({length:n},(_,i)=>2*Math.PI*i/(n-1));
-    const ts=lin(81),vs=lin(41);
+    const ts=lin(81),vs=lin(41),meshT=lin(49),meshV=lin(25);
     const point=(t,u,v)=>[(2+u)*Math.cos(t),(2+u)*Math.sin(t),v];
     const surf=(grid,scene,color)=>({type:"surface",scene,x:grid.map(r=>r.map(p=>p[0])),y:grid.map(r=>r.map(p=>p[1])),z:grid.map(r=>r.map(p=>p[2])),opacity:.25,showscale:false,colorscale:[[0,color],[1,color]],showlegend:false});
     const line=(pts,scene,name,color,mode="lines")=>({type:"scatter3d",scene,mode,x:pts.map(p=>p[0]),y:pts.map(p=>p[1]),z:pts.map(p=>p[2]),name,line:{color,width:5},marker:{color,size:6}});
     const sphere=surf(vs.map(v=>Array.from({length:41},(_,i)=>{const a=Math.PI*i/40;return [Math.sin(a)*Math.cos(v),Math.sin(a)*Math.sin(v),Math.cos(a)];})),"scene2","#94a3b8");
+    const torusCache=new Map();
+    const torus=radius=>{
+      if(!torusCache.has(radius))torusCache.set(radius,surf(meshT.map(t=>meshV.map(v=>point(t,radius*Math.cos(v),radius*Math.sin(v)))),"scene","#94a3b8"));
+      return torusCache.get(radius);
+    };
+    const circle=line(ts.map(t=>point(t,0,0)),"scene","Okrąg","#2563eb");
+    const base=line([[0,0,-1]],"scene2","Punkt bazowy","#64748b","markers");
     const compute=([radius,theta,ratio,phi])=>{
       const t=theta*Math.PI/180,b=phi*Math.PI/180,r=radius*ratio;
       const a=Math.PI*Math.min(ratio,1),image=[Math.sin(a)*Math.cos(b),Math.sin(a)*Math.sin(b),Math.cos(a)];
-      return {data:[surf(ts.map(t=>vs.map(v=>point(t,radius*Math.cos(v),radius*Math.sin(v)))),"scene","#94a3b8"),line(ts.map(t=>point(t,0,0)),"scene","Okrąg","#2563eb"),line(vs.map(v=>point(t,radius*Math.cos(v),radius*Math.sin(v))),"scene","Brzeg dysku normalnego","#059669"),line([point(t,r*Math.cos(b),r*Math.sin(b))],"scene","Punkt x","#dc2626","markers"),sphere,line([[0,0,-1]],"scene2","Punkt bazowy","#64748b","markers"),line([image],"scene2","Obraz x","#dc2626","markers")],title:ratio>=1?"Punkt na brzegu lub poza otoczeniem → punkt bazowy":"Punkt wewnątrz otoczenia → S²"};
+      return {data:[torus(radius),circle,line(vs.map(v=>point(t,radius*Math.cos(v),radius*Math.sin(v))),"scene","Brzeg dysku normalnego","#059669"),line([point(t,r*Math.cos(b),r*Math.sin(b))],"scene","Punkt x","#dc2626","markers"),sphere,base,line([image],"scene2","Obraz x","#dc2626","markers")],title:ratio>=1?"Punkt na brzegu lub poza otoczeniem → punkt bazowy":"Punkt wewnątrz otoczenia → S²"};
     };
     const initial=compute([.6,45,.5,30]);
-    return {data:initial.data,layout:{title:{text:initial.title,font:{size:13}},scene:{domain:{x:[0,.56]},aspectmode:"data",uirevision:"pt-domain"},scene2:{domain:{x:[.58,1]},aspectmode:"cube",uirevision:"pt-target"},margin:{l:0,r:0,b:0,t:55}},controls:[{label:"Promień otoczenia",min:.2,max:.9,step:.1,value:.6},{label:"Położenie na okręgu (°)",min:0,max:360,step:5,value:45},{label:"Odległość względna",min:0,max:1.5,step:.05,value:.5},{label:"Kąt normalny (°)",min:0,max:360,step:5,value:30}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:13}},scene:{domain:{x:[0,.56]},aspectmode:"data",uirevision:"pt-domain"},scene2:{domain:{x:[.58,1]},aspectmode:"cube",uirevision:"pt-target"},margin:{l:0,r:0,b:0,t:55}},controls:[{label:"Promień otoczenia",min:.2,max:.9,step:.1,value:.6},{label:"Położenie na okręgu (°)",min:0,max:360,step:5,value:45},{label:"Odległość względna",min:0,max:1.5,step:.05,value:.5},{label:"Kąt normalny (°)",min:0,max:360,step:5,value:30}],compute,incremental:true};
   },
   "at_18_morse.html":()=>{
     const lin=n=>Array.from({length:n},(_,i)=>2*Math.PI*i/(n-1));
