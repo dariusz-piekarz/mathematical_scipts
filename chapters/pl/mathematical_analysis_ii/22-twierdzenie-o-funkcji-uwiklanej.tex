@@ -412,8 +412,8 @@ import numpy as np
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-x = np.linspace(-1.65, 1.65, 81)
-z = np.linspace(-1.05, 1.05, 61)
+x = np.linspace(-1.65, 1.65, 49)
+z = np.linspace(-1.05, 1.05, 33)
 Z, Y, X = np.meshgrid(z, x, x, indexing="ij")
 V = ((X**2-1)**2+Y**2-1.5)**2+Z**2-1
 fig = make_subplots(rows=1, cols=2,
@@ -458,8 +458,7 @@ def traces(h):
 for i,t in enumerate(traces(0)):
     fig.add_trace(t,row=1,col=1 if i<3 else 2)
 frames=[]
-for h in sorted(set(np.linspace(-1,1,101).tolist()
-                    +[-np.sqrt(3)/2,np.sqrt(3)/2])):
+for h in np.linspace(-1,1,41):
     frames.append(go.Frame(name=str(h),data=traces(h),
         traces=[1,2,3,4,5]))
 fig.frames=frames
@@ -472,7 +471,7 @@ fig.update_layout(showlegend=False,
     yaxis=dict(range=[-1.8,1.8],title="y",scaleanchor="x"),
     sliders=[dict(active=next(i for i,f in enumerate(frames)
         if float(f.name)==0),currentvalue=dict(prefix="h = "),
-        steps=[dict(label=f"{float(f.name):.3f}",
+        steps=[dict(label=f"{float(f.name):.2f}",
             method="animate",args=[[f.name],
             dict(mode="immediate",frame=dict(duration=0,
             redraw=True),transition=dict(duration=0))])
