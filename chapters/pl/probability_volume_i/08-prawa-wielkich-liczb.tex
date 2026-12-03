@@ -771,6 +771,31 @@ Brak całkowalności nie jest tylko techniczną luką
 dowodu prawa wielkich liczb.
 \end{przyklad}
 
+\begin{przyklad}[Interaktywna ilustracja prawa wielkich liczb]
+Panel Atlasu przedstawia przykładową pseudolosową realizację
+średnich $\overline X_n=n^{-1}\sum_{k=1}^n X_k$ dla prób
+Bernoulliego z parametrem $p$. Pozioma linia oznacza wartość
+oczekiwaną $p$, a pasmo odpowiada jednemu odchyleniu standardowemu
+$\sqrt{p(1-p)/n}$ po obu stronach średniej teoretycznej,
+z ograniczeniem do przedziału $[0,1]$.
+Nie jest to przedział ufności ani ograniczenie wszystkich trajektorii.
+Suwaki pozwalają zmieniać $p$ i liczbę prób.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+def figure(p=0.5, n=500):
+    k = np.arange(1, n+1)
+    x = np.random.default_rng(42).binomial(1, p, n)
+    fig = go.Figure(go.Scatter(x=k, y=np.cumsum(x)/k))
+    fig.add_hline(y=p)
+    return fig
+
+figure().write_html("rp1_08_lln.html")
+\end{lstlisting}
+\end{przyklad}
+
+
 \section{Alternatywny dowód MPWL: kontrola podciągu diadycznego}
 
 Dla wzajemnie niezależnych zmiennych o wspólnej średniej
@@ -939,14 +964,3 @@ liczbowej wynika, że ciąg $B_n$ prawie na pewno
 To stabilizacja średniej, nie stabilizacja
 poszczególnych rezultatów.
 \end{przyklad}
-
-
-\section{Interaktywna ilustracja prawa wielkich liczb}
-Panel Atlasu przedstawia przykładową pseudolosową realizację
-średnich $\overline X_n=n^{-1}\sum_{k=1}^n X_k$ dla prób
-Bernoulliego z parametrem $p$. Pozioma linia oznacza wartość
-oczekiwaną $p$, a pasmo odpowiada jednemu odchyleniu standardowemu
-$\sqrt{p(1-p)/n}$ po obu stronach średniej teoretycznej,
-z ograniczeniem do przedziału $[0,1]$.
-Nie jest to przedział ufności ani ograniczenie wszystkich trajektorii.
-Suwaki pozwalają zmieniać $p$ i liczbę prób.
