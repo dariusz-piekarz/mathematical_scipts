@@ -412,6 +412,51 @@ lokalny wybór orientacji jest stały na każdym z dwóch płatów.
 Są to więc dyfeomorfizmy, nie tylko bijekcje zbiorów.
 \end{przyklad}
 
+\paragraph{Wizualizacja interaktywna.}
+Jednostkowa normalna $n$ wyznacza płaszczyznę
+$W=n^\perp=(-n)^\perp$. Obrót ortonormalnej bazy
+$(u,v)$ wewnątrz $W$ nie zmienia podprzestrzeni.
+W przypadku płaszczyzny zorientowanej wybór normalnej
+jest natomiast związany z orientacją bazy.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+def geometry(a,b,g):
+    a,b,g = np.deg2rad([a,b,g])
+    n = np.array([np.sin(b)*np.cos(a),
+                  np.sin(b)*np.sin(a),np.cos(b)])
+    p = np.array([np.cos(b)*np.cos(a),
+                  np.cos(b)*np.sin(a),-np.sin(b)])
+    q = np.array([-np.sin(a),np.cos(a),0])
+    u = np.cos(g)*p+np.sin(g)*q
+    v = -np.sin(g)*p+np.cos(g)*q
+    X,Y = np.meshgrid([-1,1],[-1,1])
+    S = p[:,None,None]*X+q[:,None,None]*Y
+    return S,[u,v,n,-n]
+
+S,W = geometry(35,45,0)
+fig = go.Figure(go.Surface(x=S[0],y=S[1],z=S[2],
+    opacity=.35,showscale=False))
+for w,name in zip(W,["u","v","n","-n"]):
+    fig.add_scatter3d(x=[0,w[0]],y=[0,w[1]],
+        z=[0,w[2]],mode="lines+markers",name=name)
+steps = []
+for g in range(0,361,5):
+    _,W = geometry(35,45,g)
+    steps.append(dict(label=str(g),method="restyle",
+        args=[dict(x=[[0,w[0]] for w in W],
+                   y=[[0,w[1]] for w in W],
+                   z=[[0,w[2]] for w in W]),[1,2,3,4]]))
+fig.update_layout(scene=dict(aspectmode="cube",
+    xaxis=dict(range=[-1.6,1.6]),
+    yaxis=dict(range=[-1.6,1.6]),
+    zaxis=dict(range=[-1.6,1.6])),
+    sliders=[dict(active=0,steps=steps)])
+fig.write_html("alg_22_grassmann.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
 \begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[>=Stealth,line cap=round,scale=1.02]
