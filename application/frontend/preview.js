@@ -258,6 +258,7 @@ function buildProsePreview(container, source, moduleId) {
   }
   parse(source.replace(/\r\n/g,'\n'),fragment);
   container.replaceChildren(fragment);
+  appendAtlasChapterPlots(container,source,moduleId);
 }
 
 // Only explicitly registered repository figures can be opened.
@@ -318,21 +319,81 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'AM2-39':Object.freeze(['am2_39_flux.html','am2_39_circulation.html']),
   'AM2-40':Object.freeze(['am2_40_stokes.html','am2_40_gauss.html','am2_40_green.html','am2_40_divcurl.html'])
 });
+// These existing Atlas illustrations supplement the reader, rather than a
+// listing in the manuscript. Require both the chapter ID and its source label.
+const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
+  'AT-21':'ch:poincare-hopf-v11',
+  'AT-22':'ch:compact-bm-v11',
+  'AT-24':'ch:ih-perverse-xiii',
+  'AT-25':'ch:xiv-hodge-monodromia',
+  'AT-26':'ch:xv-vhs-degeneracje',
+  'AT-27':'ch:xvi-szesc-operacji',
+  'AT-28':'ch:xvii-topologia-odmian',
+  'AT-29':'ch:xviii-domkniecie',
+  'AT-30':'ch:dodatek-geometria',
+  'P1-06':'ch:distributions'
+});
+const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
+  'at_21_annulus_field.html':'Pole wektorowe na pierścieniu',
+  'at_22_compact_support.html':'Nośnik zwarty',
+  'at_22_borel_moore.html':'Łańcuchy lokalnie skończone',
+  'at_24_cone_perversity.html':'Stożek i perwersyjność',
+  'at_25_vanishing_cycle.html':'Cykl zanikający',
+  'at_25_root_monodromy.html':'Monodromia pierwiastków',
+  'at_26_legendre_periods.html':'Okresy Legendre’a',
+  'at_26_legendre_monodromy.html':'Monodromia Legendre’a',
+  'at_27_punctured_disk.html':'Nakłuty dysk',
+  'at_27_compact_support.html':'Kohomologia z nośnikami zwartymi',
+  'at_28_blowup_directions.html':'Kierunki rozdmuchania',
+  'at_28_blowup_intersection.html':'Przecięcia po rozdmuchaniu',
+  'at_29_inverse_limit.html':'Granica odwrotna',
+  'at_29_suspension.html':'Zawieszenie',
+  'at_30_tubular_neighborhood.html':'Otoczenie tubularne',
+  'at_30_transversality.html':'Transwersalność',
+  'rp1_06_distributions.html':'Gęstość i dystrybuanta'
+});
+function atlasPlotModuleId(moduleId){
+  return typeof moduleId==='string'?moduleId.replace(/^LA-/, 'ALG-').replace(/^TOP-/, 'AT-'):'';
+}
+function appendAtlasChapterPlots(container,source,moduleId){
+  const owner=atlasPlotModuleId(moduleId);
+  if(!Object.hasOwn(ATLAS_CHAPTER_PLOT_ANCHORS,owner))return;
+  const heading=source.match(/^\s*\\chapter\{[^\r\n]*\}\s*\\label\{([^{}\r\n]+)\}/);
+  if(!heading||heading[1]!==ATLAS_CHAPTER_PLOT_ANCHORS[owner])return;
+  const registered=ATLAS_AM2_PLOTS[owner];
+  const ids=Array.isArray(registered)?registered:[registered];
+  const present=new Set([...container.querySelectorAll('.atlas-plot-host')].map(el=>el.dataset.plotId));
+  const missing=ids.filter(id=>!present.has(id));
+  if(!missing.length)return;
+  const section=document.createElement('section'),title=document.createElement('h2');
+  title.textContent='Interaktywne ilustracje Atlasu';
+  section.setAttribute('aria-label',title.textContent);
+  section.append(title);
+  for(const id of missing)addAtlasPlotHost(section,id,moduleId,'atlas');
+  container.append(section);
+}
 function addAtlasPlot(parent,source,moduleId){
   // Backend document IDs differ from the printed chapter abbreviations.
-  const plotModuleId=moduleId.replace(/^LA-/, 'ALG-').replace(/^TOP-/, 'AT-');
+  const plotModuleId=atlasPlotModuleId(moduleId);
   if(!Object.hasOwn(ATLAS_AM2_PLOTS,plotModuleId))return;
   const registered=ATLAS_AM2_PLOTS[plotModuleId];
   const ids=Array.isArray(registered)?registered:[registered];
   const matches=[...source.matchAll(/^\s*fig\.write_html\("([a-z0-9_]+\.html)",\s*include_plotlyjs=True(?:,\s*post_script=script)?\s*\)\s*$/gm)];
+  // Recognize this literal export form without executing the Python factory.
+  matches.push(...source.matchAll(/^\s*figure\(\)\.write_html\("([a-z0-9_]+\.html)"\)\s*$/gm));
   for(const id of ids){
   if(!matches.some(m=>m[1]===id))continue;
+  addAtlasPlotHost(parent,id,moduleId,'listing');
+  }
+}
+function addAtlasPlotHost(parent,id,moduleId,origin){
   const title=({'at_06_degree.html':'Stopień odwzorowania sfery','at_05_homology.html':'Cykle i brzegi','at_04_covering.html':'Podnoszenie drogi','at_04_homotopy.html':'Homotopia dróg','alg_22_grassmann.html':'Rozmaitość Grassmanna','alg_17_jordan.html':'Geometria postaci Jordana','alg_15_qr.html':'Geometria rozkładu QR','alg_15_svd.html':'Geometria rozkładu SVD','alg_14_eigenvectors.html':'Wartości i wektory własne','alg_13_gram_schmidt.html':'Ortogonalizacja Grama–Schmidta','alg_13_projection.html':'Rzut ortogonalny na płaszczyznę','am2_40_divcurl.html':'Dywergencja i rotacja','am2_26_lagrange.html':'Mnożniki Lagrange’a','am2_22_local_implicit.html':'Lokalny wykres sfery','am2_20_hessian.html':'Wartości własne hesjanu','am2_24_local_volume.html':'Lokalny wkład','am2_24_signed_volume.html':'Objętość ze znakiem','am2_28_darboux.html':'Sumy Darboux','am2_28_riemann.html':'Sumy Riemanna','am2_29_lebesgue.html':'Całka Lebesgue’a','am2_26_layers.html':'Przekroje poziome','am2_26_gram.html':'Macierz Grama','am2_27_tubes.html':'Otoczenia poprzeczne','am2_29_arclength.html':'Parametr długości łuku','am2_29_oscillations.html':'Próg prostowalności','am2_29_cantor.html':'Funkcja Cantora','am2_30_sections.html':'Przekroje bryły','am2_30_jacobian.html':'Lokalna zmiana pola','am2_30_curvilinear_cells.html':'Komórki walcowe i sferyczne','am2_33_spherical_cap.html':'Czasza sferyczna','am2_33_torus.html':'Torus','am2_37_surface_projection.html':'Pole powierzchni','am2_36_curtain.html':'Pole pionowej powierzchni','am2_37_density.html':'Zmienna gęstość powierzchniowa','am2_39_circulation.html':'Całka krzywoliniowa skierowana','am2_39_flux.html':'Strumień przez paraboloidę','am2_40_stokes.html':'Twierdzenie Stokesa','am2_40_gauss.html':'Twierdzenie Gaussa–Ostrogradskiego','am2_40_green.html':'Twierdzenie Greena'})[id];
   const is2D=['at_22_compact_support.html','at_22_borel_moore.html','at_21_annulus_field.html','at_19_fixed_index.html','at_11_intersection.html','at_08_cup.html','at_05_homology.html','at_04_covering.html','at_04_homotopy.html','alg_17_jordan.html','alg_15_qr.html','alg_15_svd.html','alg_14_eigenvectors.html','am2_26_lagrange.html','am2_40_divcurl.html','am2_29_oscillations.html','am2_29_cantor.html','am2_30_jacobian.html','am2_39_circulation.html','am2_40_green.html'].includes(id);
-  const plotKind=is2D?'wykres 2D':'wykres 3D';
-  const openLabel='Otwórz '+plotKind+' (Plotly)'+(title?' — '+title:'');
+  const plotKind=origin==='atlas'?'wykres':is2D?'wykres 2D':'wykres 3D';
+  const caption=ATLAS_CHAPTER_PLOT_TITLES[id]||title;
+  const openLabel='Otwórz '+plotKind+' (Plotly)'+(caption?' — '+caption:'');
   const host=document.createElement('div'),button=document.createElement('button');
-  host.className='atlas-plot-host';host.dataset.plotId=id;button.className='ghost-btn';
+  host.className='atlas-plot-host';host.dataset.plotId=id;host.dataset.plotOrigin=origin;button.className='ghost-btn';
   button.type='button';button.textContent=openLabel;
   button.setAttribute('aria-expanded','false');
   let frame=null;
@@ -342,16 +403,15 @@ function addAtlasPlot(parent,source,moduleId){
       button.setAttribute('aria-expanded','false');return;
     }
     frame=document.createElement('iframe');
-    frame.title='Interaktywny '+plotKind+' — '+moduleId+(title?' — '+title:'');
+    frame.title='Interaktywny '+plotKind+' — '+moduleId+(caption?' — '+caption:'');
     frame.setAttribute('sandbox','allow-scripts');
     frame.referrerPolicy='no-referrer';
     frame.className='atlas-plot-frame';
     frame.src='/assets/plots/viewer.html?id='+encodeURIComponent(id);
-    host.append(frame);button.textContent='Zamknij '+plotKind+(title?' — '+title:'');
+    host.append(frame);button.textContent='Zamknij '+plotKind+(caption?' — '+caption:'');
     button.setAttribute('aria-expanded','true');
   });
   host.append(button);parent.append(host);
-  }
 }
 
 // Limit expensive dynamic figure requests, independently of static SVGs.

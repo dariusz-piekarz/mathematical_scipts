@@ -1,0 +1,105 @@
+"""Exercise chapter-bound Atlas illustrations without compiling manuscript TikZ."""
+import os
+from pathlib import Path
+import re
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+URL = os.environ.get('MATLIB_TEST_URL', 'http://127.0.0.1:8765')
+CASES = {
+    21: ['at_21_annulus_field.html'],
+    22: ['at_22_compact_support.html', 'at_22_borel_moore.html'],
+    24: ['at_24_cone_perversity.html'],
+    25: ['at_25_vanishing_cycle.html', 'at_25_root_monodromy.html'],
+    26: ['at_26_legendre_periods.html', 'at_26_legendre_monodromy.html'],
+    27: ['at_27_punctured_disk.html', 'at_27_compact_support.html'],
+    28: ['at_28_blowup_directions.html', 'at_28_blowup_intersection.html'],
+    29: ['at_29_inverse_limit.html', 'at_29_suspension.html'],
+    30: ['at_30_tubular_neighborhood.html', 'at_30_transversality.html'],
+}
+
+
+def chapter(number, book='algebraic_topology'):
+    return next((ROOT.parent / 'chapters/pl' / book).glob(f'{number:02d}-*.tex')).read_text(encoding='utf-8')
+
+
+def heading(source):
+    # Keep the actual canonical title and label, without unrelated figure loads.
+    return source.split(r'\section', 1)[0]
+
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(headless=True)
+    page = browser.new_page(viewport={'width': 1520, 'height': 900})
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.goto(URL, wait_until='networkidle')
+    page.evaluate("() => openModule('AA-01')")
+    page.locator('#simplified .preview-statement').first.wait_for()
+    box = page.locator('#simplified')
+
+    def render(source, module):
+        page.evaluate('([source, module]) => renderSimplified(source, module)', [source, module])
+
+    def inspect(identifier, origin):
+        host = box.locator(f'[data-plot-id="{identifier}"]')
+        assert host.count() == 1, identifier
+        assert host.get_attribute('data-plot-origin') == origin
+        assert host.locator('button').get_attribute('aria-expanded') == 'false'
+        if origin == 'atlas':
+            assert ' — ' in host.locator('button').inner_text(), identifier
+        host.locator('button').click()
+        assert host.locator('button').get_attribute('aria-expanded') == 'true'
+        iframe = host.locator('iframe')
+        assert iframe.get_attribute('sandbox') == 'allow-scripts'
+        assert iframe.get_attribute('src').endswith(identifier)
+        plot = host.frame_locator('iframe').locator('#plot[data-ready=true]')
+        plot.wait_for(timeout=60000)
+        assert plot.evaluate('el => el.data.length > 0 && !!el._fullLayout'), identifier
+        host.locator('button').click()
+        assert iframe.count() == 0
+        assert host.locator('button').get_attribute('aria-expanded') == 'false'
+
+    for number, identifiers in CASES.items():
+        render(heading(chapter(number)), f'TOP-{number:02d}')
+        assert box.locator('section[aria-label="Interaktywne ilustracje Atlasu"]').count() == 1
+        actual = box.locator('.atlas-plot-host').evaluate_all('els => els.map(el => el.dataset.plotId)')
+        assert actual == identifiers, (number, actual)
+        for identifier in identifiers:
+            inspect(identifier, 'atlas')
+
+    render(heading(chapter(6, 'probability_volume_i')), 'P1-06')
+    inspect('rp1_06_distributions.html', 'atlas')
+
+    source20 = chapter(20)
+    listing = next(block for block in re.findall(r'\\begin\{lstlisting\}.*?\\end\{lstlisting\}', source20, re.S)
+                   if 'at_20_morse_flow.html' in block)
+    render(listing, 'TOP-20')
+    inspect('at_20_morse_flow.html', 'listing')
+    # A registered ID is insufficient: require its exact literal export call.
+    for invalid in (
+        'figure().write_html(filename)',
+        'other().write_html("at_20_morse_flow.html")',
+        'figure().write_html("../at_20_morse_flow.html")',
+        'figure().write_html("unregistered.html")',
+        '# figure().write_html("at_20_morse_flow.html")',
+    ):
+        render('\\begin{lstlisting}\n' + invalid + '\n\\end{lstlisting}', 'TOP-20')
+        assert box.locator('.atlas-plot-host').count() == 0, invalid
+
+    source21 = heading(chapter(21))
+    for source, module in (
+        (source21, 'TOP-22'),
+        (source21.replace('ch:poincare-hopf-v11', 'ch:unknown'), 'TOP-21'),
+        (r'\label{ch:poincare-hopf-v11}', 'TOP-21'),
+        (r'\chapter{Fragment bez etykiety}', 'TOP-21'),
+    ):
+        render(source, module)
+        assert box.locator('.atlas-plot-host').count() == 0, (source, module)
+    render(source21 + '\n\\begin{lstlisting}\nfig.write_html("at_21_annulus_field.html", include_plotlyjs=True)\n\\end{lstlisting}', 'TOP-21')
+    assert box.locator('.atlas-plot-host').count() == 1
+    assert box.locator('[data-plot-origin="atlas"]').count() == 0
+    assert not errors, errors
+    browser.close()
+    print('Chapter plot bindings: 17 Atlas illustrations, factory listing, provenance, isolation and duplicate prevention: OK', flush=True)

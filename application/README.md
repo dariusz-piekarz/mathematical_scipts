@@ -74,6 +74,12 @@ Pierwsze wyświetlenie rysunku wymaga kompilacji; kolejne korzystają z obrazów
 w `data/.figure_cache/`. Rysunki zachowują oryginalne kolory na białym tle
 również w ciemnym motywie. Błędy kompilacji są widoczne przy danym rysunku.
 
+Sekcja **Interaktywne ilustracje Atlasu** zawiera dodatkowe ilustracje aplikacji
+przypisane do konkretnych rozdziałów przez ich identyfikatory i etykiety źródłowe.
+Wykresy powiązane z listingami pozostają przy odpowiednim kodzie. Przyciski
+otwierają i zamykają lokalny podgląd Plotly; ilustracje aplikacji mają własne
+podpisy i nie są oznaczeniem akceptacji matematycznej rozdziału.
+
 > Uwaga: pliki w Bibliotece ChatGPT nie są bezpośrednio folderem lokalnym. Do uruchomienia aplikacji trzeba pobrać i rozpakować archiwum. Zawiera ono komplet 233 rozdziałów i gotową bazę SQLite, więc nie trzeba pobierać ich osobno.
 
 ## Co jest zaimplementowane

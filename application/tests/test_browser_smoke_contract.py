@@ -7,6 +7,22 @@ import unittest
 ROOT = Path(__file__).resolve().parent
 
 class BrowserSmokeContractTests(unittest.TestCase):
+    def test_supplemental_plot_anchors_match_canonical_chapter_owners(self):
+        repository = ROOT.parents[1]
+        source = (repository / 'application/frontend/preview.js').read_text(encoding='utf-8')
+        block = source.split('const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({', 1)[1].split('\n});', 1)[0]
+        anchors = re.findall(r"'((?:AT|P1)-\d{2})':'([^']+)'", block)
+        self.assertEqual(len(anchors), len(dict(anchors)))
+        self.assertTrue(anchors)
+        for owner, label in anchors:
+            book = 'algebraic_topology' if owner.startswith('AT-') else 'probability_volume_i'
+            paths = list((repository / 'chapters/pl' / book).glob(owner.split('-')[1] + '-*.tex'))
+            with self.subTest(owner=owner):
+                self.assertEqual(len(paths), 1)
+                header = paths[0].read_text(encoding='utf-8').split(r'\section', 1)[0]
+                self.assertIn(r'\chapter{', header)
+                self.assertIn(r'\label{' + label + '}', header)
+
     def test_registered_plots_belong_to_current_canonical_chapters(self):
         # Inspect literal write_html identifiers only; never execute TeX listings.
         repository = ROOT.parents[1]

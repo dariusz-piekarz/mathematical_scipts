@@ -70,7 +70,8 @@ def main():
                 with connect(f'ws://127.0.0.1:{args.port}/api/lifecycle/socket', origin=url) as keeper:
                     keeper.recv()
                     scripts = ['browser_reading_preferences.py', 'browser_reading_focus.py',
-                               'browser_references.py', 'browser_reader_layout.py']
+                               'browser_references.py', 'browser_reader_layout.py',
+                               'browser_reader_plot_bindings.py']
                     if args.figures:
                         scripts.append('browser_reader_preview.py')
                     for script in scripts:
