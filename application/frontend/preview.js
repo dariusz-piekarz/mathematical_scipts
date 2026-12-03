@@ -275,7 +275,7 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'AM2-18':'am2_16_taylor.html',
   'AT-22':Object.freeze(['at_22_compact_support.html','at_22_borel_moore.html']),
     'AT-24':Object.freeze(['at_24_cone_perversity.html']),
-    'AT-28':'at_28_blowup_directions.html',
+    'AT-28':Object.freeze(['at_28_blowup_directions.html','at_28_blowup_intersection.html']),
     'AT-27':Object.freeze(['at_27_punctured_disk.html','at_27_compact_support.html']),
     'AT-26':Object.freeze(['at_26_legendre_periods.html','at_26_legendre_monodromy.html']),
     'AT-25':Object.freeze(['at_25_vanishing_cycle.html','at_25_root_monodromy.html']),
