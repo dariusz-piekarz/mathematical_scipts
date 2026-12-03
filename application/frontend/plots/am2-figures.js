@@ -380,16 +380,12 @@
           data.push({...polygon([1,2],[vs[i],vs[i]],!!k,k,"transparent"),fill:"none"});
         }
       }
-      const fixed=data.length,hs=lin(.025,.25,10),centers=lin(1.25,1.75,11);
-      // One slider selects the centre at fixed h=.1; second comparison uses h through the first slider's listed choices.
-      const opts=centers.map(u=>({u,h:.1})).concat(hs.map(h=>({u:1.5,h})));
-      opts.forEach(({u,h},i)=>{
+      const compute=([u,h])=>{
         const U=[u-h,u+h,u+h,u-h,u-h],V=[.5-h,.5-h,.5+h,.5+h,.5-h];
-        for(let k=0;k<2;k++)data.push(polygon(U,V,!!k,k,"rgba(217,119,6,.55)",i===5));
-      });
-      const heading=o=>"u = "+o.u.toFixed(2)+" | h = "+o.h.toFixed(3)+" | stosunek pól = "+o.u.toFixed(2);
-      const steps=opts.map((o,i)=>({label:i<centers.length?"u="+o.u.toFixed(2):"h="+o.h.toFixed(3),method:"update",args:[{visible:data.map((_,j)=>j<fixed||j===fixed+2*i||j===fixed+2*i+1)},{"title.text":heading(o)}]}));
-      return {data,layout:{title:{text:heading(opts[5])},xaxis:{domain:[0,.46],range:[.9,2.1],title:"u",scaleanchor:"y",scaleratio:1},yaxis:{domain:[0,1],range:[-.1,2.1],title:"v"},xaxis2:{domain:[.54,1],range:[.9,2.1],title:"x",scaleanchor:"y2",scaleratio:1},yaxis2:{domain:[0,1],anchor:"x2",range:[-.1,2.1],title:"y"},margin:{l:55,r:20,b:85,t:55},sliders:[{active:5,steps,currentvalue:{prefix:"Komórka: "}}],showlegend:false}};
+        return {data:[...data,...[0,1].map(k=>polygon(U,V,!!k,k,"rgba(217,119,6,.55)"))],title:"u = "+u.toFixed(2)+" | h = "+h.toFixed(3)+" | stosunek pól = "+u.toFixed(2)};
+      };
+      const initial=compute([1.5,.1]);
+      return {data:initial.data,controls:[{label:"Środek u",min:1.25,max:1.75,step:.05,value:1.5},{label:"Półboku h",min:.025,max:.25,step:.025,value:.1}],compute,layout:{title:{text:initial.title},xaxis:{domain:[0,.46],range:[.9,2.1],title:"u",scaleanchor:"y",scaleratio:1},yaxis:{domain:[0,1],range:[-.1,2.1],title:"v"},xaxis2:{domain:[.54,1],range:[.9,2.1],title:"x",scaleanchor:"y2",scaleratio:1},yaxis2:{domain:[0,1],anchor:"x2",range:[-.1,2.1],title:"y"},margin:{l:55,r:20,b:85,t:55},showlegend:false,uirevision:"jacobian"}};
     },
     "am2_30_curvilinear_cells.html":()=>{
       const N=16,ds=[.05,.075,.1,.15,.2,.3,.4],r=1.2,p=.65,a=.3,z=.2,data=[];
