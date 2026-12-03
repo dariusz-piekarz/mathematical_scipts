@@ -151,5 +151,26 @@ globalThis.atlasATFigures={
     };
     const initial=compute([.6,45,.5,30]);
     return {data:initial.data,layout:{title:{text:initial.title,font:{size:13}},scene:{domain:{x:[0,.56]},aspectmode:"data",uirevision:"pt-domain"},scene2:{domain:{x:[.58,1]},aspectmode:"cube",uirevision:"pt-target"},margin:{l:0,r:0,b:0,t:55}},controls:[{label:"Promień otoczenia",min:.2,max:.9,step:.1,value:.6},{label:"Położenie na okręgu (°)",min:0,max:360,step:5,value:45},{label:"Odległość względna",min:0,max:1.5,step:.05,value:.5},{label:"Kąt normalny (°)",min:0,max:360,step:5,value:30}],compute};
+  },
+  "at_18_morse.html":()=>{
+    const lin=n=>Array.from({length:n},(_,i)=>2*Math.PI*i/(n-1));
+    const ts=lin(121),vs=lin(81);
+    const point=(u,v)=>[(2+.7*Math.cos(v))*Math.cos(u),(2+.7*Math.cos(v))*Math.sin(u),.7*Math.sin(v)];
+    const grid=ts.map(u=>vs.map(v=>point(u,v)));
+    const surface=(g,color,opacity)=>({type:"surface",x:g.map(r=>r.map(p=>p[0])),y:g.map(r=>r.map(p=>p[1])),z:g.map(r=>r.map(p=>p[2])),opacity,showscale:false,colorscale:[[0,color],[1,color]],showlegend:false,connectgaps:false});
+    const compute=([h])=>{
+      const sub=grid.map(row=>row.map(p=>p[0]<=h?p:[null,null,null]));
+      const curves=[];
+      for(const sign of [-1,1]){
+        const x=[],y=[],z=[];
+        for(const v of vs){const R=2+.7*Math.cos(v);if(Math.abs(h)<=R+1e-10){const u=sign*Math.acos(Math.max(-1,Math.min(1,h/R)));const p=point(u,v);x.push(p[0]);y.push(p[1]);z.push(p[2]);}else{x.push(null);y.push(null);z.push(null);}}
+        curves.push({type:"scatter3d",mode:"lines",x,y,z,line:{color:"#dc2626",width:6},showlegend:false});
+      }
+      const critical=[-2.7,-1.3,1.3,2.7];
+      const label=h< -2.7?"zbiór pusty":h===-2.7?"minimum":h< -1.3?"dysk":h===-1.3?"pierwsze siodło":h<1.3?"pierścień":h===1.3?"drugie siodło":h<2.7?"torus bez otwartego dysku":"cały torus";
+      return {data:[surface(grid,"#94a3b8",.18),surface(sub,"#2563eb",.85),...curves,{type:"scatter3d",mode:"markers",x:critical,y:[0,0,0,0],z:[0,0,0,0],marker:{size:5,color:["#059669","#d97706","#d97706","#7c3aed"]},name:"Punkty krytyczne"}],title:"f ≤ "+h.toFixed(1)+" — "+label};
+    };
+    const initial=compute([0]);
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:14}},scene:{aspectmode:"data",uirevision:"morse",camera:{eye:{x:1.2,y:1.6,z:1.5}}},margin:{l:0,r:0,b:0,t:55}},controls:[{label:"Poziom funkcji f = x",min:-3,max:3,step:.1,value:0}],compute};
   }
 };
