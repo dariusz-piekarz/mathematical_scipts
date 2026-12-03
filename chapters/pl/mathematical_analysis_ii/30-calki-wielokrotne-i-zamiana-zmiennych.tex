@@ -899,8 +899,15 @@ faces=np.array([[0,2,1],[0,3,2],[4,5,6],[4,6,7],
 def mesh(v,f,color,opacity,visible=True):
     return go.Mesh3d(x=v[:,0],y=v[:,1],z=v[:,2],
         i=f[:,0],j=f[:,1],k=f[:,2],color=color,
-        opacity=opacity,visible=visible)
+        opacity=opacity,visible=visible,flatshading=True,
+        showlegend=False)
 fig=go.Figure(mesh(v,faces,"#397db5",.25))
+edges=[(0,1),(1,2),(2,3),(3,0),(4,5),(5,6),
+       (6,7),(7,4),(1,5),(2,6),(3,7)]
+pts=[p for i,j in edges for p in (v[i],v[j],[None]*3)]
+x,y,z=zip(*pts)
+fig.add_trace(go.Scatter3d(x=x,y=y,z=z,mode="lines",
+    line=dict(color="#24517d"),showlegend=False))
 ts=np.linspace(0,1,21)
 opts=[(k,t) for k in range(2) for t in ts]
 for j,(k,t) in enumerate(opts):
@@ -910,17 +917,22 @@ for j,(k,t) in enumerate(opts):
     fig.add_trace(mesh(v,np.array([[0,1,2],[0,2,3]]),
         "#d97706" if k==0 else "#15988c",.9,j==10))
 steps=[dict(label=f"{'xy'[k]}={t:.2f}",method="update",
-    args=[dict(visible=[True]+[j==i for j in range(len(opts))]),
-          dict(title=f"A={1+t if k==0 else .5+2*t:.3f}")])
+    args=[dict(visible=[True,True]+[j==i for j in range(len(opts))]),
+          dict(title=f"{'xy'[k]} = {t:.2f} | A={1+t if k==0 else .5+2*t:.3f}")])
     for i,(k,t) in enumerate(opts)]
 fig.update_layout(sliders=[dict(active=10,steps=steps)],
-    title="A=1.500",scene_aspectmode="data")
+    title="x = 0.50 | A=1.500",scene=dict(
+        aspectmode="manual",aspectratio=dict(x=1,y=1,z=1.6),
+        xaxis_range=[0,1.05],yaxis_range=[0,1.05],
+        zaxis_range=[0,3.1]))
 fig.write_html("am2_30_sections.html", include_plotlyjs=True)
 
 fig=make_subplots(rows=1,cols=2)
-def cell(u,v,k,visible=True,fill="toself"):
+def cell(u,v,k,visible=True,fill="toself",
+         color="rgba(57,125,181,.18)"):
     return go.Scatter(x=u,y=np.array(u)*v if k else v,
-        mode="lines",fill=fill,visible=visible,
+        mode="lines",fill=fill,fillcolor=color,visible=visible,
+        line=dict(color="#456d92",width=1),
         showlegend=False)
 for k in range(2):
     fig.add_trace(cell([1,2,2,1,1],[0,0,1,1,0],k),1,k+1)
@@ -929,21 +941,40 @@ for k in range(2):
             fill="none"),1,k+1)
         fig.add_trace(cell([1,2],[s,s],k,fill="none"),1,k+1)
 fixed=len(fig.data)
-opts=[(u,.1) for u in np.linspace(1.25,1.75,11)]
-opts += [(1.5,h) for h in np.linspace(.025,.25,10)]
-for i,(u,h) in enumerate(opts):
-    for k in range(2):
-        fig.add_trace(cell([u-h,u+h,u+h,u-h,u-h],
-            [.5-h,.5-h,.5+h,.5+h,.5-h],k,i==5),1,k+1)
-steps=[dict(label=f"u={u:.2f}, h={h:.3f}",
-    method="update",args=[dict(visible=[True]*fixed+
-        [j==i for j in range(len(opts)) for _ in range(2)]),
-        dict(title=f"Ratio={u:.2f}")])
-    for i,(u,h) in enumerate(opts)]
-fig.update_layout(sliders=[dict(active=5,steps=steps)],
-    title="Ratio=1.50",yaxis_scaleanchor="x",
-    yaxis2_scaleanchor="x2")
-fig.write_html("am2_30_jacobian.html", include_plotlyjs=True)
+for k in range(2):
+    fig.add_trace(cell([1.4,1.6,1.6,1.4,1.4],
+        [.4,.4,.6,.6,.4],k,
+        color="rgba(217,119,6,.55)"),1,k+1)
+fig.update_xaxes(range=[.9,2.1])
+fig.update_yaxes(range=[-.1,2.1])
+fig.update_layout(yaxis_scaleanchor="x",
+    yaxis2_scaleanchor="x2",uirevision="jacobian")
+script = """
+const gd=document.getElementById('{plot_id}');
+const box=document.createElement('div'); gd.before(box);
+function slider(label,min,max,step,value) {
+  const l=document.createElement('label');
+  l.textContent=label+' ';
+  const s=document.createElement('input');
+  Object.assign(s,{type:'range',min,max,step,value});
+  l.append(s); box.append(l);
+  s.addEventListener('input',update); return s;
+}
+const U=slider('Srodek u',1.25,1.75,.05,1.5);
+const H=slider('Polboku h',.025,.25,.025,.1);
+function update(){
+  const u=+U.value,h=+H.value;
+  const x=[u-h,u+h,u+h,u-h,u-h];
+  const y=[.5-h,.5-h,.5+h,.5+h,.5-h];
+  Plotly.update(gd,{x:[x,x],y:[y,x.map((v,i)=>v*y[i])]},
+    {'title.text':'u = '+u.toFixed(2)+' | h = '
+      +h.toFixed(3)+' | stosunek pol = '+u.toFixed(2)},
+    [gd.data.length-2,gd.data.length-1]);
+}
+update();
+"""
+fig.write_html("am2_30_jacobian.html", include_plotlyjs=True,
+    post_script=script)
 \end{lstlisting}
 
 \section{Współrzędne biegunowe, walcowe i sferyczne}
@@ -1463,6 +1494,19 @@ for j,d in enumerate(ds):
         fig.add_trace(go.Mesh3d(x=x,y=y,z=z,
             i=a,j=b,k=c,opacity=.85,visible=j==4,
             color=["#397db5","#15988c"][k]),1,k+1)
+        e=[]
+        for ax in range(3):
+            for b in (0,1):
+                for c in (0,1):
+                    for i in range(N+1):
+                        q=np.zeros(3)
+                        q[ax],q[(ax+1)%3],q[(ax+2)%3]=i/N,b,c
+                        e.append(maps[k](*(starts[k]+d*q)))
+                    e.append((None,None,None))
+        x,y,z=zip(*e)
+        fig.add_trace(go.Scatter3d(x=x,y=y,z=z,mode="lines",
+            line=dict(color="#24465c"),visible=j==4,
+            showlegend=False),1,k+1)
 def heading(d):
     r,p=1.2,.65
     c=r+d/2
@@ -1470,10 +1514,15 @@ def heading(d):
     return f"delta={d}: V/delta^3 = {c:.4f}, {s:.4f}"
 steps=[dict(label=str(d),method="update",
     args=[dict(visible=[j==i for j in range(len(ds))
-                               for _ in range(2)]),
+                               for _ in range(4)]),
           dict(title=heading(d))])
     for i,d in enumerate(ds)]
-fig.update_scenes(aspectmode="cube")
+fig.update_scenes(aspectmode="data",xaxis_range=[.4,1.7],
+    yaxis_range=[0,1.2],zaxis_range=[0,1.7])
+for x,label in [( .25,"Walcowa: J = 1.200"),
+    (.75,f"Sferyczna: J = {1.2**2*np.sin(.65):.3f}")]:
+    fig.add_annotation(x=x,y=1.04,xref="paper",yref="paper",
+        text=label,showarrow=False)
 fig.update_layout(sliders=[dict(active=4,steps=steps)],
     title=heading(ds[4]),showlegend=False)
 fig.write_html("am2_30_curvilinear_cells.html", include_plotlyjs=True)
