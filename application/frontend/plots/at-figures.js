@@ -86,5 +86,16 @@ globalThis.atlasATFigures={
     };
     const initial=compute([0]);
     return {data:initial.data,layout:{title:{text:initial.title,font:{size:14}},xaxis:{range:[-.25,1.35],visible:false},yaxis:{range:[-.2,1.2],visible:false,scaleanchor:"x"},margin:{l:20,r:20,b:30,t:55}},controls:[{label:"Iloczyn: 0 = α∪β, 1 = β∪α, 2 = α∪α, 3 = β∪β",min:0,max:3,step:1,value:0}],compute};
+  },
+  "at_09_periods.html":()=>{
+    const lin=n=>Array.from({length:n},(_,i)=>2*Math.PI*i/(n-1));
+    const point=(u,v)=>[(2+.7*Math.cos(v))*Math.cos(u),(2+.7*Math.cos(v))*Math.sin(u),.7*Math.sin(v)];
+    const grid=lin(51).map(u=>lin(41).map(v=>point(u,v)));
+    const surface={type:"surface",x:grid.map(r=>r.map(p=>p[0])),y:grid.map(r=>r.map(p=>p[1])),z:grid.map(r=>r.map(p=>p[2])),opacity:.25,showscale:false,colorscale:[[0,"#94a3b8"],[1,"#94a3b8"]],showlegend:false};
+    const ts=lin(361);
+    const curve=(m,n,name,color)=>{const pts=ts.map(t=>point(m*t,n*t));return {type:"scatter3d",mode:"lines",x:pts.map(p=>p[0]),y:pts.map(p=>p[1]),z:pts.map(p=>p[2]),line:{color,width:5},name};};
+    const compute=([a,b,m,n])=>({data:[surface,curve(1,0,"γ₁","#2563eb"),curve(0,1,"γ₂","#059669"),curve(m,n,"γ(m,n)","#d97706")],title:"Okresy: "+(2*Math.PI*a).toFixed(2)+", "+(2*Math.PI*b).toFixed(2)+" | ∫γ ω = "+(2*Math.PI*(a*m+b*n)).toFixed(2)});
+    const initial=compute([1,1,2,1]);
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:14}},scene:{aspectmode:"data",camera:{eye:{x:1.5,y:1.5,z:1.4}},uirevision:"periods"},margin:{l:0,r:0,b:0,t:55}},controls:[{label:"Współczynnik a",min:-2,max:2,step:.25,value:1},{label:"Współczynnik b",min:-2,max:2,step:.25,value:1},{label:"Nawinięcia m",min:-3,max:3,step:1,value:2},{label:"Nawinięcia n",min:-3,max:3,step:1,value:1}],compute};
   }
 };
