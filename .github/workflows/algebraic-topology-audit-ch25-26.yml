@@ -59,8 +59,8 @@ jobs:
       - name: Twice compile LaTeX and fail on broken references or overfull boxes
         working-directory: books/pl
         run: |
-          pdflatex -interaction=nonstopmode -halt-on-error -file-line-error audit_at_25_26.tex > audit_at_25_26_pass1.log
-          pdflatex -interaction=nonstopmode -halt-on-error -file-line-error audit_at_25_26.tex > audit_at_25_26_pass2.log
+          pdflatex -interaction=nonstopmode -halt-on-error -file-line-error audit_at_25_26.tex > audit_at_25_26_pass1.log || { tail -n 100 audit_at_25_26_pass1.log; exit 1; }
+          pdflatex -interaction=nonstopmode -halt-on-error -file-line-error audit_at_25_26.tex > audit_at_25_26_pass2.log || { tail -n 100 audit_at_25_26_pass2.log; exit 1; }
           test -s audit_at_25_26.pdf
           if grep -Eq 'There were undefined references|LaTeX Warning: Reference .* undefined|undefined citations' audit_at_25_26_pass2.log; then
             echo "Unresolved reference or citation"; exit 1
