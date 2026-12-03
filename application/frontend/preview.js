@@ -385,7 +385,8 @@ function addAtlasPlot(parent,source,moduleId){
   // Match the existing notebook-style listings to their registered browser figures.
   const notebookId=plotModuleId==='AT-21' && /ax\.quiver\(r\*c,r\*s/.test(source) ? 'at_21_annulus_field.html'
     : plotModuleId==='AT-22' && /cumulative_trapezoid\(f,x/.test(source) ? 'at_22_compact_support.html'
-    : plotModuleId==='AT-22' && /edges\s*=\s*Counter\(\)/.test(source) ? 'at_22_borel_moore.html' : null;
+    : plotModuleId==='AT-22' && /edges\s*=\s*Counter\(\)/.test(source) ? 'at_22_borel_moore.html'
+    : plotModuleId==='AT-24' && /def\s+project\(u,v,r\)/.test(source) && /IntSlider\(min=0,max=1/.test(source) ? 'at_24_cone_perversity.html' : null;
   for(const id of ids){
   if(id!==notebookId&&!matches.some(m=>m[1]===id))continue;
   addAtlasPlotHost(parent,id,moduleId,'listing');
