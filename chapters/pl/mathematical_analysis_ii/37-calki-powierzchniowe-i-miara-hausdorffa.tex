@@ -53,37 +53,81 @@ od pola rzutu na płaszczyznę parametrów.}
 \end{figure}
 
 \paragraph{Wizualizacja interaktywna.}
-Suwak zmienia nachylenie płaszczyzny
-$z=1+ax$ nad kwadratem jednostkowym.
-Pole rzutu wynosi $1$, a pole fragmentu
-płaszczyzny wynosi $\sqrt{1+a^2}$.
-Wykres można obracać i powiększać.
+Na kwadracie $Q=[0,1]^2$ rozważmy wykres
+$\sigma_a(x,y)=(x,y,a(x^2+y^2))$, gdzie $a\ge0$.
+Dzielimy $Q$ na $n^2$ kwadratów i nad każdym
+rysujemy fragment płaszczyzny stycznej w środku
+$(u_i,v_j)$ komórki. Suma ich pól wynosi
+\[
+ S_n=\frac1{n^2}\sum_{i,j=1}^n
+ \sqrt{1+4a^2(u_i^2+v_j^2)}
+ \longrightarrow
+ \int_Q\sqrt{1+4a^2(x^2+y^2)}\,\mathrm d\lambda_2(x,y).
+\]
+Suwaki zmieniają $a$ i $n$. Pole odniesienia
+jest obliczane numerycznie na gęstej siatce.
 \begin{lstlisting}[language=Python]
 import numpy as np
 import plotly.graph_objects as go
 
-x,y=np.meshgrid(np.linspace(0,1,25),
-                np.linspace(0,1,25))
-slopes=np.linspace(0,3,13)
-fig=go.Figure()
-fig.add_trace(go.Surface(x=x,y=y,z=0*x,
-    colorscale="Blues",showscale=False,
-    opacity=0.65,name="Rzut"))
-for i,a in enumerate(slopes):
-    fig.add_trace(go.Surface(x=x,y=y,z=1+a*x,
-        colorscale="Oranges",showscale=False,
-        visible=i==4,name="Powierzchnia"))
-steps=[dict(label=f"{a:.2f}",method="update",
-    args=[dict(visible=[True]+[
-        j==i for j in range(len(slopes))]),
-        dict(title=f"Pole = {np.hypot(1,a):.4f}")])
-    for i,a in enumerate(slopes)]
-fig.update_layout(title="Pole = 1.4142",
-    sliders=[dict(active=4,steps=steps)],
-    scene=dict(aspectmode="data",uirevision="projection",
-        zaxis=dict(range=[0,4])))
-fig.write_html("am2_37_surface_projection.html",
-               include_plotlyjs=True)
+t = np.linspace(0, 1, 41)
+X, Y = np.meshgrid(t, t)
+N = 256
+w = (np.arange(N)+.5)/N
+U, V = np.meshgrid(w, w)
+
+def traces(a, n):
+    x, y, z, I, J, K, colors = ([] for _ in range(7))
+    gx, gy, gz = [], [], []
+    total = 0.
+    for i in range(n):
+        for j in range(n):
+            u, v = (i+.5)/n, (j+.5)/n
+            total += np.hypot(1, 2*a*np.hypot(u,v))/n**2
+            k = len(x)
+            for p,q in [(i/n,j/n),((i+1)/n,j/n),
+                        ((i+1)/n,(j+1)/n),(i/n,(j+1)/n)]:
+                x.append(p); y.append(q)
+                z.append(a*(u*u+v*v)+2*a*(u*(p-u)+v*(q-v)))
+            I.extend([k,k]); J.extend([k+1,k+2])
+            K.extend([k+2,k+3])
+            c = "orange" if i==j==0 else (
+                "royalblue" if (i+j)%2 else "darkcyan")
+            colors.extend([c,c])
+    for i in range(n+1):
+        gx.extend([i/n,i/n,None,0,1,None])
+        gy.extend([0,1,None,i/n,i/n,None])
+        gz.extend([0,0,None,0,0,None])
+    ref = np.sqrt(1+4*a*a*(U*U+V*V)).mean()
+    title = f"S = {total:.5f}; pole ~ {ref:.5f}; blad ~ {abs(ref-total):.5f}"
+    return [go.Surface(x=X,y=Y,z=a*(X*X+Y*Y),
+                opacity=.24,colorscale="Greys",showscale=False),
+            go.Scatter3d(x=gx,y=gy,z=gz,mode="lines",
+                name="Podzial rzutu"),
+            go.Mesh3d(x=x,y=y,z=z,i=I,j=J,k=K,
+                facecolor=colors,flatshading=True,
+                opacity=.88,name="Fragmenty styczne"),
+            go.Scatter3d(x=[0,1/n,1/n,0,0],
+                y=[0,0,1/n,1/n,0],z=[0]*5,mode="lines",
+                line=dict(color="orange",width=6),
+                name="Wyrozniony rzut")], title
+
+# The Atlas viewer provides two independent sliders.
+# The standalone HTML uses a combined (a,n) selector.
+data, title = traces(1,4)
+fig = go.Figure(data=data)
+steps = []
+for a in np.linspace(0,2,11):
+    for n in [2,4,8,12,16,20]:
+        d, heading = traces(a,n)
+        args = {k:[getattr(t,k,None) for t in d]
+                for k in ["x","y","z","i","j","k","facecolor"]}
+        steps.append(dict(label=f"a={a:.1f}, n={n}",
+            method="update",args=[args,{"title.text":heading}]))
+fig.update_layout(title=title,scene=dict(aspectmode="data",
+    uirevision="projection",zaxis=dict(range=[-.3,4.1])),
+    sliders=[dict(active=31,steps=steps)])
+fig.write_html("am2_37_surface_projection.html", include_plotlyjs=True)
 \end{lstlisting}
 
 
