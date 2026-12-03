@@ -34,6 +34,35 @@
       result.controls=[{label:"Liczba podziałów n",min:2,max:5,step:1,value:2}];if(riemann)result.controls.push({label:"Położenie punktu pośredniego",min:0,max:1,step:.05,value:.5});result.compute=compute;return result;
     };
     const figures={
+    "am2_29_lebesgue.html":()=>{
+      const t=lin(0,1,31), f=(x,y)=>(1+x+y)/3;
+      const palette=["#2563eb","#0891b2","#059669","#65a30d","#ca8a04","#ea580c","#9333ea","#be185d"];
+      const clip=(p,c,sign)=>{
+        const out=[];for(let i=0;i<p.length;i++){
+          const a=p[i],b=p[(i+1)%p.length],u=sign*(a[0]+a[1]-c),v=sign*(b[0]+b[1]-c);
+          if(u>=0)out.push(a);
+          if((u>=0)!==(v>=0)){const k=u/(u-v);out.push(a.map((x,j)=>x+k*(b[j]-x)));}
+        }return out.filter((a,i)=>i===0||Math.hypot(a[0]-out[i-1][0],a[1]-out[i-1][1])>1e-10);
+      };
+      const compute=([m])=>{
+        const data=[];let sum=0;const n=2**m;
+        for(let j=0;j<n;j++){
+          let p=clip(clip([[0,0],[1,0],[1,1],[0,1]],2*j/n,1),2*(j+1)/n,-1);
+          if(p.length>2&&Math.hypot(p[0][0]-p.at(-1)[0],p[0][1]-p.at(-1)[1])<1e-10)p.pop();
+          const k=p.length,h=(1+2*j/n)/3;
+          const area=Math.abs(p.reduce((a,v,i)=>a+v[0]*p[(i+1)%k][1]-v[1]*p[(i+1)%k][0],0))/2;sum+=h*area;
+          const v=[...p.map(a=>[...a,0]),...p.map(a=>[...a,h])],faces=[];
+          for(let i=1;i<k-1;i++)faces.push([0,i+1,i],[k,k+i,k+i+1]);
+          for(let i=0;i<k;i++){const b=(i+1)%k;faces.push([i,b,k+b],[i,k+b,k+i]);}
+          data.push({type:"mesh3d",x:v.map(a=>a[0]),y:v.map(a=>a[1]),z:v.map(a=>a[2]),i:faces.map(a=>a[0]),j:faces.map(a=>a[1]),k:faces.map(a=>a[2]),color:palette[j%palette.length],opacity:.78,flatshading:true,name:"Poziom "+(j+1),hovertemplate:"Wysokość "+h.toFixed(4)+"<br>Pole "+area.toFixed(4)+"<extra></extra>"});
+        }
+        data.push(surface(t,t,grid(t,t,f),{colorscale:[[0,"#374151"],[1,"#374151"]],opacity:.35,name:"Wykres funkcji",showlegend:true}));
+        return {data,title:"Przedziały: "+n+" | całka funkcji prostej = "+sum.toFixed(4)+" | całka = 0.6667"};
+      };
+      const initial=compute([2]),result=base(initial.data,initial.title,{scene:{...scene(),aspectmode:"data",uirevision:"lebesgue",zaxis:{...axis("z"),range:[0,1.05]}}});
+      result.controls=[{label:"Zagęszczenie podziału (2^m)",min:1,max:4,step:1,value:2}];result.compute=compute;return result;
+    },
+
     "am2_01_norm_balls.html":()=>{
       const a=lin(0,Math.PI,61),t=lin(0,2*Math.PI,121);
       // Exact planar faces; show only geometric edges, never face diagonals.
