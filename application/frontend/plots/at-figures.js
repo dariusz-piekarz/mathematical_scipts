@@ -193,6 +193,32 @@ globalThis.atlasATFigures={
     const initial=compute([1,0]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{domain:[0,.46],range:[-1.4,1.4]},yaxis:{range:[-1.4,1.4],scaleanchor:"x"},xaxis2:{domain:[.54,1],range:[-1.4,1.4]},yaxis2:{anchor:"x2",range:[-1.4,1.4],scaleanchor:"x2"},margin:{l:30,r:20,b:30,t:55}},controls:[{label:"Liczba nawinięć k",min:-3,max:3,step:1,value:1},{label:"Faza (°)",min:0,max:360,step:15,value:0}],compute};
   },
+  "at_21_annulus_field.html":()=>{
+    const ts=Array.from({length:241},(_,i)=>2*Math.PI*i/240);
+    const circle=(r,name,color,dash="solid")=>({type:"scatter",mode:"lines",x:ts.map(t=>r*Math.cos(t)),y:ts.map(t=>r*Math.sin(t)),name,line:{color,dash}});
+    const arrows=(samples,name,color,scale)=>{
+      const x=[],y=[];
+      for(const [a,b,u,v] of samples){
+        const dx=scale*u,dy=scale*v,L=Math.hypot(dx,dy);
+        if(L<1e-12)continue;
+        const c=a+dx,d=b+dy,h=Math.min(.07,L*.35),q=Math.atan2(dy,dx);
+        x.push(a,c,null,c-h*Math.cos(q-.5),c,c-h*Math.cos(q+.5),null);
+        y.push(b,d,null,d-h*Math.sin(q-.5),d,d-h*Math.sin(q+.5),null);
+      }
+      return {type:"scatter",mode:"lines",x,y,name,line:{color,width:2},hoverinfo:"skip"};
+    };
+    const compute=([lambda])=>{
+      const field=[],normals=[];
+      for(let j=0;j<24;j++){
+        const t=2*Math.PI*j/24,c=Math.cos(t),s=Math.sin(t);
+        for(const r of [1,1.25,1.5,1.75,2])field.push([r*c,r*s,(r-1.5)*c-lambda*s,(r-1.5)*s+lambda*c]);
+        if(j%3===0)for(const r of [1,2])normals.push([r*c,r*s,(r===1?-1:1)*c,(r===1?-1:1)*s]);
+      }
+      return {data:[circle(1,"Brzeg wewnętrzny","#64748b"),circle(2,"Brzeg zewnętrzny","#64748b"),arrows(field,"Pole X","#2563eb",.22),arrows(normals,"Normalne zewnętrzne","#059669",.25),lambda===0?circle(1.5,"Okrąg zer","#dc2626","dash"):{type:"scatter",x:[],y:[],showlegend:false}],title:lambda===0?"λ = 0: nieizolowane zera":"λ = "+lambda.toFixed(2)+": brak zer; χ(M) = 0"};
+    };
+    const initial=compute([1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{range:[-2.6,2.6]},yaxis:{range:[-2.6,2.6],scaleanchor:"x"},margin:{l:30,r:20,b:30,t:55}},controls:[{label:"Składowa styczna λ",min:-1.5,max:1.5,step:.1,value:1}],compute};
+  },
   "at_20_morse_flow.html":()=>{
     const lin=n=>Array.from({length:n},(_,i)=>2*Math.PI*i/(n-1));
     const point=(u,v)=>[(2+.7*Math.cos(v))*Math.cos(u),(2+.7*Math.cos(v))*Math.sin(u),.7*Math.sin(v)];
