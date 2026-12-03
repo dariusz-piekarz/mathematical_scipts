@@ -520,14 +520,13 @@ with sync_playwright() as pw:
             check = plot.evaluate("""el => {
                 let error=0;
                 const area=d=>Math.abs(d.x.slice(0,-1).reduce((s,x,k)=>s+x*d.y[k+1]-d.x[k+1]*d.y[k],0))/2;
-                for(let j=0;j<21;j++){
-                    const a=el.data[38+2*j],b=el.data[39+2*j];
-                    const u=(a.x[0]+a.x[1])/2;
-                    error=Math.max(error,Math.abs(area(b)/area(a)-u));
-                }
-                return {error,steps:el.layout.sliders[0].steps.length};
+                const a=el.data[38],b=el.data[39];
+                const u=(a.x[0]+a.x[1])/2;
+                error=Math.abs(area(b)/area(a)-u);
+                return {error,count:el.data.length,u};
             }""")
-            assert check['error'] < 1e-10 and check['steps'] == 21, check
+            assert check['error'] < 1e-10 and check['count'] == 40, check
+            assert abs(check['u']-1.5)<1e-12, check
         host.locator('button').click()
         assert iframe.count() == 0
     host = hosts.nth(2)
