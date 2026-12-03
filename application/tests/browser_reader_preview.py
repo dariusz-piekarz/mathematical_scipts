@@ -12,6 +12,21 @@ with sync_playwright() as pw:
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto(URL, wait_until='networkidle')
+    # AM2-28 must work through the actual indexed reader route, before other figure tests.
+    page.evaluate("() => openModule('AM2-28')")
+    am28 = page.locator('#simplified')
+    am28.locator('.atlas-tikz-preview').first.wait_for(timeout=60000)
+    assert am28.locator('.atlas-tikz-preview').count() == 2, 'AM2-28 static placeholders'
+    assert am28.locator('.atlas-plot-host').count() == 2, 'AM2-28 interactive hosts'
+    page.wait_for_function("""() => {
+        const images = [...document.querySelectorAll('#simplified .atlas-tikz-preview img')];
+        return images.length === 2 && images.every(img => img.complete && img.naturalWidth > 0);
+    }""", timeout=180000)
+    for host in am28.locator('.atlas-plot-host').all():
+        host.locator('button').click()
+        host.frame_locator('iframe').locator('#plot[data-ready=true]').wait_for(timeout=60000)
+        host.locator('button').click()
+    print('AM2-28 indexed reader: both static and interactive figures OK', flush=True)
     # Test the normal chapter route with the server's actual indexed LaTeX,
     # not a synthetic renderer fixture or a manual renderSimplified call.
     page.evaluate("() => openModule('AA-01')")
