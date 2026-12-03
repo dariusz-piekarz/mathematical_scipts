@@ -60,3 +60,8 @@ rozdziału.
 ## Analiza niestandardowa
 
 - *Hyperreal numbers* = **liczby hiperrzeczywiste**; „ciało liczb hiperrzeczywistych”, „liczba hiperrzeczywista”. Nie używamy przymiotnika „hiperrealny” ani jego odmian. Zasada obowiązuje globalnie, z zachowaniem istniejących etykiet i identyfikatorów.
+
+## Rozwłóknienie
+
+- Termin *fibration* zapisujemy jako **rozwłóknienie**, zamiast „włóknienie”, we wszystkich formach odmiany (rozwłóknienia, rozwłóknieniu, rozwłóknieniem, rozwłóknień, rozwłóknieniom, rozwłóknieniami, rozwłóknieniach).
+- Reguła obowiązuje globalnie w aktualnej treści, nagłówkach, indeksach i opisach. Zachowujemy stabilne identyfikatory, etykiety i historyczne raporty. Nie zmieniamy odrębnych pojęć włókna i wiązki włóknistej.
