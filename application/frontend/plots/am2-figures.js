@@ -122,12 +122,12 @@
     },
     "am2_19_implicit.html":()=>{
       const q=(x,y)=>(x*x-1)**2+y*y;
-      const xs=lin(-1.65,1.65,81),ys=lin(-1.65,1.65,81),zs=lin(-1.05,1.05,61);
+      const xs=lin(-1.65,1.65,49),ys=lin(-1.65,1.65,49),zs=lin(-1.05,1.05,33);
       const X=[],Y=[],Z=[],V=[];
-      for(const z of zs)for(const y of ys)for(const x of xs){X.push(x);Y.push(y);Z.push(z);V.push((q(x,y)-1.5)**2+z*z-1);}
+      for(const z of zs)for(const y of ys)for(const x of xs){X.push(x);Y.push(y);Z.push(.45*z);V.push((q(x,y)-1.5)**2+z*z-1);}
       const body={type:"isosurface",x:X,y:Y,z:Z,value:V,isomin:0,isomax:0,surface:{count:1},caps:{x:{show:false},y:{show:false},z:{show:false}},opacity:.35,colorscale:"Viridis",showscale:false,name:"Dwutorus"};
-      const result=base([],"Dwutorus i przekrój",{scene:{...scene(),domain:{x:[0,.56],y:[0,1]},aspectmode:"data",uirevision:"implicit",xaxis:{...axis("x"),range:[-1.8,1.8]},yaxis:{...axis("y"),range:[-1.8,1.8]},zaxis:{...axis("z"),range:[-1.1,1.1]}},xaxis:{domain:[.62,1],range:[-1.8,1.8],title:"x"},yaxis:{domain:[.12,.88],range:[-1.8,1.8],title:"y",scaleanchor:"x"},showlegend:false});
-      result.controls=[{label:"Wysokość h",min:-1,max:1,step:.01,value:0}];
+      const result=base([],"Dwutorus i przekrój",{scene:{...scene(),domain:{x:[0,.56],y:[0,1]},aspectmode:"data",uirevision:"implicit",xaxis:{...axis("x"),range:[-1.8,1.8]},yaxis:{...axis("y"),range:[-1.8,1.8]},zaxis:{...axis("z"),range:[-.55,.55]}},xaxis:{domain:[.62,1],range:[-1.8,1.8],title:"x"},yaxis:{domain:[.12,.88],range:[-1.8,1.8],title:"y",scaleanchor:"x"},showlegend:false});
+      result.controls=[{label:"Wysokość h",min:-1,max:1,step:.5,value:0}];
       result.compute=([h])=>{
         const d=Math.sqrt(Math.max(0,1-h*h)),levels=d<1e-9?[1.5]:[1.5-d,1.5+d],cx=[],cy=[],ex=[],ey=[];
         for(const c of levels){
@@ -140,7 +140,7 @@
           }
         }
         const color="#b45309",marker={color:"#b91c1c",size:6};
-        return {data:[body,surface([-1.7,1.7],[-1.7,1.7],[[h,h],[h,h]],{opacity:.22,colorscale:[[0,"#eab308"],[1,"#eab308"]]}),line(cx,cy,cx.map(x=>x===null?null:h),"Przekrój",color),{type:"scatter3d",mode:"markers",x:ex,y:ey,z:ex.map(()=>h),marker},{type:"scatter",mode:"lines",x:cx,y:cy,line:{color,width:3}},{type:"scatter",mode:"markers",x:ex,y:ey,marker}],title:"h = "+h.toFixed(2)+" | "+(Math.abs(d-.5)<1e-8||d<1e-9?"przekrój krytyczny":"przekrój regularny")};
+        return {data:[body,surface([-1.7,1.7],[-1.7,1.7],[[.45*h,.45*h],[.45*h,.45*h]],{opacity:.22,colorscale:[[0,"#eab308"],[1,"#eab308"]]}),line(cx,cy,cx.map(x=>x===null?null:.45*h),"Przekrój",color),{type:"scatter3d",mode:"markers",x:ex,y:ey,z:ex.map(()=>.45*h),marker},{type:"scatter",mode:"lines",x:cx,y:cy,line:{color,width:3}},{type:"scatter",mode:"markers",x:ex,y:ey,marker}],title:"h = "+h.toFixed(2)+" | "+(Math.abs(d-.5)<1e-8||d<1e-9?"przekrój krytyczny":"przekrój regularny")};
       };
       return result;
     },
