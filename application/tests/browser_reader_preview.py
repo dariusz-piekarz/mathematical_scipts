@@ -575,13 +575,13 @@ with sync_playwright() as pw:
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
     control = frame.locator('input[type=range]')
-    assert control.count() == 2
-    for slope, n in ((0,4),(2,4),(2,8)):
-        for idx,value in enumerate((slope,n)):
-            control.nth(idx).evaluate("""(el,value)=>{
-                el.value=String(value);
-                el.dispatchEvent(new Event('input',{bubbles:true}));
-            }""",value)
+    assert control.count() == 1
+    for n in (2,4,8,20):
+        slope=1
+        control.evaluate("""(el,value)=>{
+            el.value=String(value);
+            el.dispatchEvent(new Event('input',{bubbles:true}));
+        }""",n)
         expected=sum((1+4*slope**2*((i+.5)**2+(j+.5)**2)/n**2)**.5
                      for i in range(n) for j in range(n))/n**2
         frame.locator('#plot .gtitle').filter(has_text=f'Sₙ = {expected:.5f}').wait_for(timeout=15000)
