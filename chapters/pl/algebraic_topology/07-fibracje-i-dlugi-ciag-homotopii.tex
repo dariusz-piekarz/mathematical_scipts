@@ -413,6 +413,54 @@ $S^2\times S^1$. Stopień funkcji przejścia wynosi $\pm1$.}
 \label{fig:fib-hopf}
 \end{figure}
 
+\paragraph{Rzut stereograficzny włókien Hopfa.}
+Dla ustalonego kąta polarnego $\theta\in(0,\pi)$
+parametryzujemy włókno nad punktem o długości
+geograficznej $\varphi$ przez
+\[
+(z_1,z_2)=
+\bigl(\cos(\theta/2)e^{i(t+\varphi)},
+\sin(\theta/2)e^{it}\bigr).
+\]
+Rzut stereograficzny z punktu $(0,0,0,1)$
+w rzeczywistych współrzędnych $\mathbb R^4$
+przekształca te włókna w okręgi na torusie.
+Każde dwa różne włókna są splecione.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+t = np.linspace(0,2*np.pi,181)
+p = np.linspace(0,2*np.pi,61)
+T,P = np.meshgrid(t,p)
+def project(theta,p,t):
+    a,b = np.cos(theta/2),np.sin(theta/2)
+    d = 1-b*np.sin(t)
+    return a*np.cos(t+p)/d,a*np.sin(t+p)/d,b*np.cos(t)/d
+
+fig = go.Figure()
+x,y,z = project(np.pi/2,P,T)
+fig.add_surface(x=x,y=y,z=z,opacity=.12,
+    showscale=False)
+for p in np.linspace(0,2*np.pi,5,endpoint=False):
+    x,y,z = project(np.pi/2,p,t)
+    fig.add_scatter3d(x=x,y=y,z=z,mode="lines")
+steps = []
+for lat in range(-60,61,5):
+    theta = np.deg2rad(90-lat)
+    coords = [project(theta,P,T)]
+    coords += [project(theta,p,t) for p in
+        np.linspace(0,2*np.pi,5,endpoint=False)]
+    steps.append(dict(label=str(lat),method="update",
+        args=[dict(x=[v[0] for v in coords],
+                   y=[v[1] for v in coords],
+                   z=[v[2] for v in coords])]))
+fig.update_layout(scene=dict(aspectmode="data"),
+    sliders=[dict(active=12,steps=steps)])
+fig.write_html("at_07_hopf.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
 \section{Zastąpienie odwzorowania fibracją}
 \begin{twierdzenie}
 Niech $X,B$ będą przestrzeniami topologicznymi,
