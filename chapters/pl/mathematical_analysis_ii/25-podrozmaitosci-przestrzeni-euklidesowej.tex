@@ -373,32 +373,62 @@ całej prostej normalnej.
 import numpy as np
 import plotly.graph_objects as go
 
-x = np.linspace(-1, 1, 61)
+x = np.linspace(-1.5, 1.5, 61)
 X, Y = np.meshgrid(x, x)
 fig = go.Figure([
     go.Surface(x=X, y=Y, z=X**2+Y**2,
-        colorscale="Viridis",
-        showscale=False,
-        name="S", showlegend=True),
-    go.Surface(x=X, y=Y, z=np.zeros_like(X),
-        opacity=0.45,
-        colorscale=[[0, "#cd9123"], [1, "#f5dfac"]],
-        showscale=False, name="T0S", showlegend=True),
-    go.Scatter3d(x=[0,0], y=[0,0], z=[0,1],
-        mode="lines", name="n", line=dict(width=7,
-        color="#aa4137")),
-    go.Scatter3d(x=[0], y=[0], z=[0], mode="markers",
-        name="p", marker=dict(color="#aa4137", size=5)),
+        colorscale="Viridis", opacity=.7, name="S"),
+    go.Surface(x=X, y=Y, z=0*X,
+        colorscale="YlOrRd", opacity=.45,
+        name="tangent plane"),
+    go.Scatter3d(x=[0,0], y=[0,0], z=[0,-1],
+        mode="lines", name="normal vector"),
+    go.Cone(x=[0], y=[0], z=[-1],
+        u=[0], v=[0], w=[-1], anchor="tip",
+        sizemode="absolute", sizeref=.18,
+        showscale=False),
+    go.Scatter3d(x=[0], y=[0], z=[0],
+        mode="markers", name="p")
 ])
 fig.update_layout(scene=dict(aspectmode="data",
-    xaxis_title="x", yaxis_title="y", zaxis_title="z"))
-axis_style = dict(showbackground=True,
-    backgroundcolor="#f5f6f7", gridcolor="#d5dbe0",
-    zerolinecolor="#b0b8bf", showspikes=False)
-fig.update_scenes(xaxis=axis_style, yaxis=axis_style,
-                  zaxis=axis_style)
-fig.write_html("am2_21_tangent.html", include_plotlyjs=True)
-fig.show()
+    uirevision="normal"))
+# Independent HTML controls, without a Python server.
+script = """
+const gd = document.getElementById('{plot_id}');
+const panel = document.createElement('div');
+gd.before(panel);
+const specs = [
+    ['a',-1,1,.1,0], ['b',-1,1,.1,0],
+    ['orientation (-1 inward, +1 outward)',-1,1,2,1],
+    ['length',0,1.5,.1,1]
+];
+const inputs = specs.map(([name,min,max,step,value])=>{
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    Object.assign(input,{type:'range',min,max,step,value});
+    label.append(name+' ',input,' ');
+    panel.append(label);
+    return input;
+});
+function update(){
+    const [a,b,s,r] = inputs.map(i=>Number(i.value));
+    const z = a*a+b*b;
+    const k = s*r/Math.hypot(2*a,2*b,1);
+    const u=2*a*k, v=2*b*k, w=-k;
+    const plane=gd.data[0].x.map((row,i)=>
+        row.map((x,j)=>2*a*x+2*b*gd.data[0].y[i][j]-z));
+    Plotly.restyle(gd,{z:[plane]},[1]);
+    Plotly.restyle(gd,{x:[[a,a+u]],y:[[b,b+v]],
+        z:[[z,z+w]]},[2]);
+    Plotly.restyle(gd,{x:[[a+u]],y:[[b+v]],
+        z:[[z+w]],u:[[u]],v:[[v]],w:[[w]]},[3]);
+    Plotly.restyle(gd,{x:[[a]],y:[[b]],z:[[z]]},[4]);
+}
+inputs.forEach(i=>i.addEventListener('input',update));
+update();
+"""
+fig.write_html("am2_21_tangent.html",
+    include_plotlyjs=True, post_script=script)
 \end{lstlisting}
 
 \begin{przyklad}[Regularny poziom o kowymiarze dwa]
