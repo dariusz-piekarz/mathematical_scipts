@@ -932,6 +932,35 @@ with sync_playwright() as pw:
         }""",stage)
     host.locator('button').click()
 
+    # AT 06: sphere map degree, orientation and poles.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/06-wyzsze-grupy-homotopii-i-zwiazek-z-homologia.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AT-06')", source)
+    host = box.locator('[data-plot-id="at_06_degree.html"]')
+    assert host.count()==1
+    host.locator('button').click()
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    controls = frame.locator('input[type=range]')
+    assert controls.count()==3
+    for values in ((2,60,90),(-3,45,120),(0,90,180),(1,0,45),(-1,180,360)):
+        for i,value in enumerate(values):
+            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+        page.wait_for_timeout(500)
+        error=plot.evaluate("""(el,p)=>{
+            const [k,theta,phi]=p,d=el.data,t=theta*Math.PI/180,a=phi*Math.PI/180;
+            const expected=(b,c)=>[c+Math.sin(t)*Math.cos(b),Math.sin(t)*Math.sin(b),Math.cos(t)];
+            const errors=[];
+            for(const [j,b,c] of [[6,a,-1.35],[7,k*a,1.35]]){
+                const w=expected(b,c);
+                for(const [i,key] of ['x','y','z'].entries())errors.push(Math.abs(d[j][key][0]-w[i]));
+            }
+            return Math.max(...errors);
+        }""",list(values))
+        assert error<1e-10,(values,error)
+        frame.locator('#plot .gtitle').filter(has_text=f'stopień fₖ = {values[0]}').wait_for(timeout=15000)
+    host.locator('button').click()
+
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
