@@ -238,6 +238,21 @@ globalThis.atlasATFigures={
     const initial=compute([3]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{range:[-8.5,8.5]},yaxis:{range:[-.5,8.5],scaleanchor:"x"},margin:{l:35,r:15,b:35,t:55}},controls:[{label:"Rozmiar fragmentu N",min:1,max:8,step:1,value:3}],compute};
   },
+  "at_26_legendre_periods.html":()=>{
+    // AGM evaluation of 2F1(1/2,1/2;1;x) on the real interval.
+    const u=x=>{let a=1,b=Math.sqrt(1-x);for(let i=0;i<20;i++){const c=(a+b)/2;b=Math.sqrt(a*b);a=c;}return 1/a;};
+    const xs=Array.from({length:199},(_,i)=>(i+1)/200);
+    const ys=xs.map(x=>u(1-x)/u(x));
+    const compute=([lambda])=>{
+      const y=u(1-lambda)/u(lambda);
+      return {data:[
+        {type:"scatter",mode:"lines",x:xs,y:ys,name:"Im τ(λ)",line:{color:"#2563eb"}},
+        {type:"scatter",mode:"markers",x:[lambda],y:[y],name:"Wybrany parametr",marker:{size:11,color:"#dc2626"}}
+      ],title:"λ = "+lambda.toFixed(3)+"; τ = "+y.toFixed(3)+" i"};
+    };
+    const initial=compute([.5]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"λ",range:[0,1]},yaxis:{title:"Im τ",rangemode:"tozero"}},controls:[{label:"λ",min:.005,max:.995,step:.005,value:.5}],compute};
+  },
   "at_25_vanishing_cycle.html":()=>{
     const angles=Array.from({length:101},(_,i)=>2*Math.PI*i/100);
     // Real projection (Re z, Im z - Im w, Re w) of zw=t in the unit bidisk.
