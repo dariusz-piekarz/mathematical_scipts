@@ -753,6 +753,31 @@ with sync_playwright() as pw:
         }""",expected)
         assert check<1e-10,(azimuth,elevation,check)
     host.locator('button').click()
+    # ALG 13: Gram-Schmidt, including both dependent input directions.
+    host = box.locator('[data-plot-id="alg_13_gram_schmidt.html"]')
+    assert host.count()==1
+    host.locator('button').click()
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    controls = frame.locator('input[type=range]')
+    assert controls.count()==2
+    for azimuth,elevation in ((45,30),(0,0),(180,0),(90,0),(270,-45)):
+        for k,value in enumerate((azimuth,elevation)):
+            controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+        a,b=math.radians(azimuth),math.radians(elevation)
+        expected=[math.cos(b)*math.cos(a),math.cos(b)*math.sin(a),math.sin(b)]
+        n=math.hypot(expected[1],expected[2])
+        title='zależność liniowa' if n<1e-12 else f'‖u₂‖ = {n:.3f}'
+        frame.locator('#plot .gtitle').filter(has_text=title).wait_for(timeout=15000)
+        page.wait_for_timeout(250)
+        error=plot.evaluate("""(el,v)=>{
+            const d=el.data,end=t=>[t.x[1],t.y[1],t.z[1]],w=end(d[2]),p=end(d[4]),u=end(d[8]),e=end(d[10]),n=Math.hypot(v[1],v[2]),active=n>1e-12;
+            return Math.max(...w.map((x,i)=>Math.abs(x-v[i])),...w.map((x,i)=>Math.abs(x-p[i]-u[i])),Math.abs(u[0]),Math.abs(Math.hypot(...u)-n),Math.abs(Math.hypot(...e)-(active?1:0)),...u.map((x,i)=>Math.abs(x-n*e[i])),Number(d[10].visible!==active),Number(d[11].visible!==active));
+        }""",expected)
+        assert error<1e-10,(azimuth,elevation,error)
+    host.locator('button').click()
+
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
