@@ -226,6 +226,35 @@ zbiorów zerowych), a więc $\overline X_n=m$
 prawie na pewno dla każdego $n$.
 \end{uwaga}
 
+\begin{przyklad}[Interaktywna ilustracja centralnego twierdzenia granicznego]
+Panel Atlasu porównuje histogram 4000 pseudolosowych realizacji
+standaryzowanej sumy
+\[
+Z_n=\frac{\sum_{k=1}^n(X_k-\mu)}{\sigma\sqrt n}
+\]
+z gęstością standardowego rozkładu normalnego.
+Suwaki pozwalają wybrać rozkład jednostajny na $(0,1)$
+lub wykładniczy z parametrem $1$ oraz liczbę składników.
+W modelu teoretycznym składniki są niezależne i mają
+jednakowy rozkład o średniej $\mu$ i wariancji $\sigma^2>0$.
+Histogram jest ilustracją numeryczną, a nie dowodem zbieżności.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+def figure(n=10):
+    x = np.random.default_rng(42).exponential(size=(4000,n))
+    z = (x.sum(axis=1)-n)/np.sqrt(n)
+    t = np.linspace(-5,5,241)
+    fig = go.Figure(go.Histogram(x=z, histnorm='probability density'))
+    fig.add_scatter(x=t, y=np.exp(-t*t/2)/np.sqrt(2*np.pi))
+    return fig
+
+figure().write_html("rp1_09_clt.html")
+\end{lstlisting}
+\end{przyklad}
+
+
 \section{Przykłady zastosowania CTG}
 
 \begin{przyklad}[Przybliżenie de Moivre'a--Laplace'a]
@@ -647,18 +676,3 @@ o niejednakowych rozkładach. Nierówności koncentracji
 oszacowują prawdopodobieństwa odchyleń, a nie
 bezpośrednio odległość dystrybuanty od $\Phi$.
 \end{uwaga}
-
-
-
-\section{Interaktywna ilustracja centralnego twierdzenia granicznego}
-Panel Atlasu porównuje histogram 4000 pseudolosowych realizacji
-standaryzowanej sumy
-\[
-Z_n=\frac{\sum_{k=1}^n(X_k-\mu)}{\sigma\sqrt n}
-\]
-z gęstością standardowego rozkładu normalnego.
-Suwaki pozwalają wybrać rozkład jednostajny na $(0,1)$
-lub wykładniczy z parametrem $1$ oraz liczbę składników.
-W modelu teoretycznym składniki są niezależne i mają
-jednakowy rozkład o średniej $\mu$ i wariancji $\sigma^2>0$.
-Histogram jest ilustracją numeryczną, a nie dowodem zbieżności.
