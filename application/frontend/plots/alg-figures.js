@@ -66,5 +66,15 @@ globalThis.atlasALGFigures={
     };
     const initial=compute([30,1,1]);
     return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},xaxis:{range:[-3,3],title:"x"},yaxis:{range:[-3,3],title:"y",scaleanchor:"x"},margin:{l:45,r:20,b:55,t:55},legend:{orientation:"h",y:-.15},uirevision:"qr"},controls:[{label:"Kąt Q (°)",min:-180,max:180,step:5,value:30},{label:"Współczynnik r₁₂",min:-2,max:2,step:.1,value:1},{label:"Współczynnik r₂₂",min:0,max:2,step:.1,value:1}],compute};
+  },
+  "alg_17_jordan.html":()=>{
+    const compute=([t,n])=>{
+      const k=n*t,x=[0,1,1,0,0],y=[0,0,1,1,0];
+      const polygon=(x,y,name,color)=>({type:"scatter",mode:"lines",x,y,fill:"toself",opacity:.55,line:{color,width:3},name});
+      const arrow=(x,y,name,color)=>({type:"scatter",mode:"lines+markers",x:[0,x],y:[0,y],line:{color,width:4},marker:{size:[0,10],symbol:["circle","arrow"],angleref:"previous",color},name});
+      return {data:[polygon(x,y,"Kwadrat jednostkowy","#94a3b8"),polygon(x.map((v,i)=>v+k*y[i]),y,"Obraz przez Aⁿ","#2563eb"),{type:"scatter",mode:"lines",x:[-7,7],y:[0,0],line:{color:"#059669",dash:"dash"},name:t===0?"Przestrzeń własna: cała płaszczyzna":"Przestrzeń własna: oś x",visible:t!==0},arrow(1,0,"e₁","#059669"),arrow(k,1,"Aⁿe₂","#d97706")],title:"λ = 1 | dim ker(A − I) = "+(t===0?2:1)+" | nt = "+k.toFixed(2)+" | "+(t===0?"diagonalizowalna":"niediagonalizowalna")};
+    };
+    const initial=compute([1,2]);
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:14}},xaxis:{range:[-7,7],title:"x"},yaxis:{range:[-2,2],title:"y",scaleanchor:"x"},margin:{l:45,r:20,b:55,t:55},legend:{orientation:"h",y:-.15},uirevision:"jordan"},controls:[{label:"Parametr t",min:-1,max:1,step:.1,value:1},{label:"Potęga n",min:0,max:5,step:1,value:2}],compute};
   }
 };
