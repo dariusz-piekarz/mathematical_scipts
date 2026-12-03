@@ -117,6 +117,62 @@ stałość $F$, a jedyna stała funkcja o nośniku zwartym
 na $\R$ jest zerowa.
 \end{proof}
 
+\begin{przyklad}[Pierwotna o nośniku zwartym]
+Niech $\rho\in C_c^\infty(\R)$ będzie nieujemną funkcją
+o nośniku $[-4/5,4/5]$ i całce równej $1$.
+Dla $\lambda\in[0,2]$ określmy
+\[
+ f_\lambda(x)=\rho(x+1)-\lambda\rho(x-1),
+ \qquad \omega_\lambda=f_\lambda(x)\,\dd x.
+\]
+Wówczas
+\[
+ \int_{x\in\R}f_\lambda(x)\,\dd x=1-\lambda,
+ \qquad
+ F_\lambda(x)=\int_{u\in(-\infty,x]}f_\lambda(u)\,\dd u.
+\]
+Funkcja $F_\lambda$ jest zerowa dla $x\le-9/5$
+i równa $1-\lambda$ dla $x\ge9/5$.
+Każda inna pierwotna różni się od niej o stałą.
+Zatem $\omega_\lambda$ jest dokładna w kompleksie
+form o nośnikach zwartych wtedy i tylko wtedy,
+gdy $\lambda=1$.
+Interaktywny wykres pokazuje współczynnik formy
+oraz jej pierwotną przy zmianie $\lambda$.
+\end{przyklad}
+
+\begin{lstlisting}[language=Python]
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.integrate import cumulative_trapezoid
+from ipywidgets import interact, FloatSlider
+
+x = np.linspace(-3, 3, 601)
+def bump(t):
+    out = np.zeros_like(t)
+    m = np.abs(t) < .8
+    out[m] = np.exp(-1/(1-(t[m]/.8)**2))
+    return out
+
+Z = np.trapezoid(bump(x), x)
+
+@interact(lam=FloatSlider(min=0,max=2,
+                          step=.05,value=1))
+def show(lam):
+    f = (bump(x+1)-lam*bump(x-1))/Z
+    F = cumulative_trapezoid(f,x,initial=0)
+    fig, ax = plt.subplots(2,1,sharex=True)
+    ax[0].plot(x,f)
+    ax[1].plot(x,F,color="green")
+    ax[1].plot([1.8,3],[1-lam,1-lam],"r--")
+    ax[0].set_ylabel("f")
+    ax[1].set_ylabel("F")
+    ax[1].set_xlabel("x")
+    ax[0].set_ylim(-3,1.6)
+    ax[1].set_ylim(-1.2,1.2)
+    plt.show()
+\end{lstlisting}
+
 \begin{przyklad}[Właściwość odwzorowania i stopień na prostej]
 \label{prz:compact-proper-degree-22}
 Na $\R$ zorientowanej standardowo wybierzmy
