@@ -997,6 +997,24 @@ with sync_playwright() as pw:
         }""",list(values)),values
     host.locator('button').click()
 
+    # AT 08: ordered simplex values and fundamental chain evaluation.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/08-kohomologia-singularna-i-iloczyn-kubkowy.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AT-08')", source)
+    host = box.locator('[data-plot-id="at_08_cup.html"]')
+    assert host.count()==1
+    host.locator('button').click()
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    controls = frame.locator('input[type=range]')
+    assert controls.count()==1
+    for stage,u,v in ((0,1,0),(1,0,1),(2,0,0),(3,0,0),(0,1,0)):
+        controls.first.evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",stage)
+        name = ('α ∪ β','β ∪ α','α ∪ α','β ∪ β')[stage]
+        frame.locator('#plot .gtitle').filter(has_text=f'{name} | wartość na klasie fundamentalnej: {u-v}').wait_for(timeout=15000)
+        assert plot.evaluate("(el,p)=>el.data[5].text.map(Number).every((v,i)=>v===p[i])",[u,v])
+    host.locator('button').click()
+
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
