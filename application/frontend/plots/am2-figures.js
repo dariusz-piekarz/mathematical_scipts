@@ -220,7 +220,7 @@
         return {data,title:"Strumień = "+(Math.abs(flux)<1e-12?0:flux).toFixed(5)+" | orientacja: "+(sign===1?"w górę":"w dół")};
       };
       const initial=compute([0,0]),result=base(initial.data,initial.title,{scene:{...scene(),aspectmode:"data",uirevision:"flux"},showlegend:true});
-      result.controls=[{label:"Kąt pola (°)",min:0,max:360,step:5,value:0},{label:"Orientacja (0: w górę, 1: w dół)",min:0,max:1,step:1,value:0}];result.compute=compute;return result;
+      result.controls=[{label:"Kąt pola (°)",min:0,max:360,step:5,value:0},{label:"Orientacja",options:[{"value":0,"label":"W górę"},{"value":1,"label":"W dół"}],min:0,max:1,step:1,value:0}];result.compute=compute;return result;
     },
     "am2_39_circulation.html":()=>{
       const t=lin(0,2*Math.PI,161);
@@ -245,7 +245,7 @@
         return {data,title:"F·T = "+sign+" | całka = "+(sign*2*Math.PI).toFixed(5)};
       };
       const initial=compute([0]),result=base(initial.data,initial.title,{xaxis:{range:[-1.65,1.65]},yaxis:{range:[-1.65,1.65],scaleanchor:"x",scaleratio:1},showlegend:true});
-      result.controls=[{label:"Orientacja (0: dodatnia, 1: ujemna)",min:0,max:1,step:1,value:0}];result.compute=compute;return result;
+      result.controls=[{label:"Orientacja",options:[{"value":0,"label":"Dodatnia"},{"value":1,"label":"Ujemna"}],min:0,max:1,step:1,value:0}];result.compute=compute;return result;
     },
     "am2_36_curtain.html":()=>{
       const t=lin(0,Math.PI,161),h=t=>1+.4*Math.sin(t);
@@ -425,7 +425,7 @@
     "am2_21_tangent.html":()=>{
       const x=lin(-1.5,1.5,61),f=surface(x,x,grid(x,x,(u,v)=>u*u+v*v),{opacity:.7,name:"S",showlegend:true});
       const result=base([f],"Przestrzeń styczna i wektor normalny",{scene:{...scene(),aspectmode:"data",uirevision:"normal"}});
-      result.controls=[{label:"a",min:-1,max:1,step:.1,value:0},{label:"b",min:-1,max:1,step:.1,value:0},{label:"Orientacja (−1 wewnętrzny, +1 zewnętrzny)",min:-1,max:1,step:2,value:1}];
+      result.controls=[{label:"a",min:-1,max:1,step:.1,value:0},{label:"b",min:-1,max:1,step:.1,value:0},{label:"Orientacja",options:[{"value":-1,"label":"Wewnętrzna"},{"value":1,"label":"Zewnętrzna"}],min:-1,max:1,step:2,value:1}];
       result.compute=([a,b,s])=>{
         const z=a*a+b*b,k=s/Math.hypot(2*a,2*b,1),u=2*a*k,v=2*b*k,w=-k;
         return {data:[f,surface(x,x,grid(x,x,(i,j)=>2*a*i+2*b*j-z),{colorscale:"YlOrRd",opacity:.45,name:"p + TₚS",showlegend:true}),line([a,a+u],[b,b+v],[z,z+w],"wektor normalny","#aa4137"),{type:"cone",x:[a+u],y:[b+v],z:[z+w],u:[u],v:[v],w:[w],anchor:"tip",sizemode:"absolute",sizeref:.18,showscale:false,colorscale:[[0,"#aa4137"],[1,"#aa4137"]]},{type:"scatter3d",mode:"markers",x:[a],y:[b],z:[z],name:"p"}],title:"Wektor normalny "+(s===1?"zewnętrzny":"wewnętrzny")+" względem z ≥ x²+y²"};
