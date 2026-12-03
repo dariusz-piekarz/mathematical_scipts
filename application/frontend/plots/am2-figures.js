@@ -147,7 +147,7 @@
         data.push(arrows(field,"#2563eb","Pole F"),arrows(boundary,"#d97706","Orientacja brzegu"));
         return {data,title:"rot F = 1 | pole D = całka po brzegu = "+(Math.PI*a*b).toFixed(5)};
       };
-      const initial=compute([1.5,1]),result=base(initial.data,initial.title,{xaxis:{range:[-2.4,2.4]},yaxis:{range:[-2.4,2.4],scaleanchor:"x",scaleratio:1},showlegend:true});
+      const initial=compute([1.5,1]),result={data:initial.data,layout:{title:{text:initial.title,font:{size:16}},autosize:true,margin:{l:45,r:20,b:45,t:65},xaxis:{range:[-2.4,2.4],title:"x",constrain:"domain"},yaxis:{range:[-2.4,2.4],title:"y",scaleanchor:"x",scaleratio:1,constrain:"domain"},showlegend:true,legend:{orientation:"h",y:-.15},uirevision:"green"}};
       result.controls=[{label:"Półoś a",min:.5,max:2,step:.1,value:1.5},{label:"Półoś b",min:.5,max:2,step:.1,value:1}];result.compute=compute;return result;
     },
     "am2_40_gauss.html":()=>{
