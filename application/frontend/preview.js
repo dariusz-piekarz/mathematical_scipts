@@ -1,4 +1,17 @@
 /* Safe, deliberately limited TeX prose reader. Math is passed unchanged to KaTeX. */
+// Tokenize Python listings as text; never interpret source as HTML.
+function colorPythonListing(pre,source){
+  const tokens=/#.*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?\b|\b(?:import|from|as|def|class|return|for|in|while|if|elif|else|try|except|finally|with|yield|raise|break|continue|pass|lambda|and|or|not|is|None|True|False|assert|del|global|nonlocal)\b/g;
+  let last=0;
+  for(const m of source.matchAll(tokens)){
+    pre.append(document.createTextNode(source.slice(last,m.index)));
+    const span=document.createElement("span"), token=m[0];
+    span.textContent=token;
+    span.style.color=token[0]==="#"?"#64748b":/^['"]/.test(token)?"#15803d":/^\d/.test(token)?"#b45309":"#7c3aed";
+    pre.append(span);last=m.index+token.length;
+  }
+  pre.append(document.createTextNode(source.slice(last)));
+}
 function buildProsePreview(container, source, moduleId) {
   const fragment=document.createDocumentFragment();
   // Sticky matching avoids allocating the unconsumed suffix at every token.
@@ -160,7 +173,13 @@ function buildProsePreview(container, source, moduleId) {
           const end=text.indexOf('\\end{'+env+'}',i);
           const code=document.createElement('pre');code.className='preview-listing';code.textContent=text.slice(i,end<0?text.length:end);
           i=end<0?text.length:end+env.length+6;
-          if(env==='lstlisting')addAtlasPlot(parent(),code.textContent,moduleId);
+          if(env==='lstlisting'){
+            const source=code.textContent;
+            addAtlasPlot(parent(),source,moduleId);
+            if(/(?:language\s*=\s*Python|style\s*=\s*python)\b/i.test(title||'')){
+              code.replaceChildren();colorPythonListing(code,source);
+            }
+          }
           parent().append(code);continue;
         }
         const block=document.createElement('div');block.className='preview-block';
