@@ -55,5 +55,16 @@ globalThis.atlasALGFigures={
     };
     const initial=compute([35,25,1,3]);
     return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},xaxis:{range:[-2.5,2.5],title:"x"},yaxis:{range:[-2.5,2.5],title:"y",scaleanchor:"x"},margin:{l:45,r:20,b:55,t:55},legend:{orientation:"h",y:-.15},uirevision:"svd"},controls:[{label:"Kąt U (°)",min:-180,max:180,step:5,value:35},{label:"Kąt V (°)",min:-180,max:180,step:5,value:25},{label:"Druga wartość singularna",min:0,max:2,step:.1,value:1},{label:"Etap (0–3)",min:0,max:3,step:1,value:3}],compute};
+  },
+  "alg_15_qr.html":()=>{
+    const compute=([angle,shear,height])=>{
+      const a=angle*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+      const q1=[c,s],q2=[-s,c],v1=q1.map(x=>1.5*x),v2=q1.map((x,i)=>shear*x+height*q2[i]),p=q1.map(x=>shear*x);
+      const arrow=(o,v,name,color,dash="solid")=>({type:"scatter",mode:"lines+markers",x:[o[0],o[0]+v[0]],y:[o[1],o[1]+v[1]],line:{color,width:4,dash},marker:{size:[0,10],symbol:["circle","arrow"],angleref:"previous",color},name,visible:Math.hypot(...v)>1e-12});
+      const o=[0,0];
+      return {data:[arrow(o,v1,"a₁","#2563eb"),arrow(o,v2,"a₂","#d97706"),arrow(o,q1,"q₁","#059669","dot"),arrow(o,q2,"q₂","#9333ea","dot"),arrow(o,p,"r₁₂q₁","#64748b","dash"),arrow(p,q2.map(x=>height*x),"r₂₂q₂","#64748b","dash")],title:"R = [1.50, "+shear.toFixed(2)+"; 0, "+height.toFixed(2)+"] | "+(height===0?"rząd 1; Q niejednoznaczna":"rząd 2")};
+    };
+    const initial=compute([30,1,1]);
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},xaxis:{range:[-3,3],title:"x"},yaxis:{range:[-3,3],title:"y",scaleanchor:"x"},margin:{l:45,r:20,b:55,t:55},legend:{orientation:"h",y:-.15},uirevision:"qr"},controls:[{label:"Kąt Q (°)",min:-180,max:180,step:5,value:30},{label:"Współczynnik r₁₂",min:-2,max:2,step:.1,value:1},{label:"Współczynnik r₂₂",min:0,max:2,step:.1,value:1}],compute};
   }
 };
