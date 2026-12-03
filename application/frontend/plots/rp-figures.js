@@ -72,5 +72,19 @@ globalThis.atlasRPFigures={
     };
     const initial=compute([4,1]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Krok n",range:[0,80]},yaxis:{title:"Położenie"}},controls:[{label:"Bariera b",min:1,max:15,step:1,value:4},{label:"Trajektoria",min:1,max:6,step:1,value:1}],compute};
+  },
+  "rp1_14_martingale_transform.html":()=>{
+    const compute=([a,j])=>{
+      let seed=12345+7919*(j-1),s=[0],g=[0],h=[0],n=[0];
+      for(let k=1;k<=80;k++){
+        const stake=1+a*Math.sign(s[k-1]);
+        seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+        const d=seed<2147483648?-1:1;
+        s.push(s[k-1]+d);g.push(g[k-1]+stake*d);h.push(stake);n.push(k);
+      }
+      return {data:[{type:"scatter",mode:"lines",x:n,y:s,name:"Sₙ"},{type:"scatter",mode:"lines",x:n,y:g,name:"Transformacja"},{type:"scatter",mode:"lines",x:n.slice(1),y:h.slice(1),xaxis:"x2",yaxis:"y2",line:{shape:"hv"},name:"Stawka Hₖ"}],title:"Strategia przewidywalna — a = "+a.toFixed(2)};
+    };
+    const initial=compute([.5,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,80]},yaxis:{domain:[.38,1],title:"Kapitał"},xaxis2:{anchor:"y2",range:[0,80],title:"Krok"},yaxis2:{domain:[0,.25],range:[0,2.1],title:"Stawka"},margin:{l:55,r:20,t:55,b:55}},controls:[{label:"Siła strategii a",min:0,max:1,step:.1,value:.5},{label:"Trajektoria",min:1,max:6,step:1,value:1}],compute};
   }
 };
