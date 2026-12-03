@@ -736,7 +736,7 @@ with sync_playwright() as pw:
     for identifier,cases in (
         ('stokes',[(0,),(45,),(180,),(315,)]),
         ('gauss',[(-1.5,),(0,),(1.5,)]),
-        ('green',[(1.5,1),(.5,2),(2,2)]),
+        ('green',[(0,),(90,),(180,),(270,)]),
     ):
         host=box.locator(f'[data-plot-id="am2_40_{identifier}.html"]')
         host.locator('button').click()
@@ -748,24 +748,26 @@ with sync_playwright() as pw:
         for values in cases:
             for k,value in enumerate(values):
                 controls.nth(k).evaluate("""(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}""",value)
-            expected = math.pi*(math.sin(math.radians(values[0]))+math.cos(math.radians(values[0])))/math.sqrt(2) if identifier=='stokes' else (4*math.pi if identifier=='gauss' else math.pi*values[0]*values[1])
+            expected = math.pi/2*(.5*math.sin(math.radians(values[0]))+math.sqrt(3)/2*math.cos(math.radians(values[0]))) if identifier=='stokes' else (4*math.pi if identifier=='gauss' else 1.5*math.pi*math.cos(math.radians(values[0])))
             if abs(expected)<1e-12: expected=0
             frame.locator('#plot .gtitle').filter(has_text=f'= {expected:.5f}').wait_for(timeout=15000)
+            page.wait_for_timeout(200)
             check=plot.evaluate("""(el,args)=>{
                 const [id,v]=args,d=el.data;let error=0;
                 if(id==='stokes'){
                     const a=v[0]*Math.PI/180,m=d[0],b=d[1],n=d[3],f=d[4];
                     for(let i=0;i<m.z.length;i++)for(let j=0;j<m.z[i].length;j++)
                         error=Math.max(error,Math.abs(Math.hypot(m.x[i][j],m.y[i][j],m.z[i][j])-1));
-                    for(let i=0;i<b.x.length;i++)error=Math.max(error,Math.abs(b.x[i]+b.z[i]),Math.abs(Math.hypot(b.x[i],b.y[i],b.z[i])-1));
+                    for(let i=0;i<b.x.length;i++)error=Math.max(error,Math.abs(.5*b.x[i]+Math.sqrt(3)/2*b.z[i]-Math.SQRT1_2),Math.abs(Math.hypot(b.x[i],b.y[i],b.z[i])-1));
                     for(let i=0;i<n.x.length;i++)error=Math.max(error,Math.abs(n.u[i]-n.x[i]),Math.abs(n.v[i]-n.y[i]),Math.abs(n.w[i]-n.z[i]),Math.abs(f.u[i]-Math.sin(a)),Math.abs(f.v[i]),Math.abs(f.w[i]-Math.cos(a)));
                 }else if(id==='gauss'){
-                    const shift=v[0],m=d[0],b=d[2];
+                    const shift=v[0],m=d[0],b=d[1];
                     for(let i=0;i<m.z.length;i++)for(let j=0;j<m.z[i].length;j++)
                         error=Math.max(error,Math.abs(Math.hypot(m.x[i][j],m.y[i][j],m.z[i][j])-1));
-                    for(let i=0;i<b.x.length;i++)error=Math.max(error,Math.abs(Math.hypot(b.x[i],b.y[i],b.z[i])-1),Math.abs(b.u[i]-b.x[i]+shift),Math.abs(b.v[i]-b.y[i]),Math.abs(b.w[i]-b.z[i]));
+                    for(let i=0;i<b.x.length;i++)error=Math.max(error,Math.abs(b.u[i]-b.x[i]+shift),Math.abs(b.v[i]-b.y[i]),Math.abs(b.w[i]-b.z[i]));
                 }else{
-                    const [a,b]=v,m=d[0],t=d[2];
+                    const a=1.5,b=1,h=v[0]*Math.PI/180,C=Math.cos(h),S=Math.sin(h),m=d[0],t=d[2],f=d[1];
+                    for(let i=0;i<f.x.length;i+=7){const x=f.x[i],y=f.y[i];error=Math.max(error,Math.abs(f.x[i+1]-x-.15*(-C*y-S*x)),Math.abs(f.y[i+1]-y-.15*(-S*y+C*x)));}
                     for(let i=0;i<m.x.length;i++)error=Math.max(error,Math.abs((m.x[i]/a)**2+(m.y[i]/b)**2-1));
                     for(let i=0;i<t.x.length;i+=7){
                         const x=t.x[i],y=t.y[i],u=t.x[i+1]-x,w=t.y[i+1]-y;
