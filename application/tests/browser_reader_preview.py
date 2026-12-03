@@ -1098,6 +1098,31 @@ with sync_playwright() as pw:
         }""",[phase,amplitude]),(phase,amplitude)
     host.locator('button').click()
 
+    # AT 17: collapse map on a framed normal disk.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/17-konstrukcja-pontriagina-thoma-i-podstawy-teorii-kobordyzmow.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'AT-17')", source)
+    host = box.locator('[data-plot-id="at_17_pontryagin_thom.html"]')
+    assert host.count()==1
+    host.locator('button').click()
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    controls = frame.locator('input[type=range]')
+    assert controls.count()==4
+    for values in ((.6,45,.5,30),(.2,0,0,90),(.9,180,1,270),(.5,270,1.5,180),(.7,360,.25,360)):
+        for i,value in enumerate(values):
+            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+        page.wait_for_timeout(700)
+        assert plot.evaluate("""(el,p)=>{
+            const [rho,theta,r,phi]=p,t=theta*Math.PI/180,b=phi*Math.PI/180,a=Math.PI*Math.min(r,1);
+            const d=el.data,x=d[3],y=d[6],u=2+rho*r*Math.cos(b);
+            const near=(v,w)=>Math.abs(v-w)<1e-9;
+            return near(x.x[0],u*Math.cos(t))&&near(x.y[0],u*Math.sin(t))&&near(x.z[0],rho*r*Math.sin(b))
+                &&near(y.x[0],Math.sin(a)*Math.cos(b))&&near(y.y[0],Math.sin(a)*Math.sin(b))&&near(y.z[0],Math.cos(a))
+                &&near(y.x[0]**2+y.y[0]**2+y.z[0]**2,1);
+        }""",list(values)),values
+    host.locator('button').click()
+
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-40')", source)
