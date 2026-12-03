@@ -779,37 +779,62 @@ import numpy as np
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-x = np.linspace(-1.2, 2.2, 81)
-y = np.linspace(-1.2, 1.2, 61)
-X, Y = np.meshgrid(x, y)
-t, r = np.meshgrid(np.linspace(0, 2*np.pi, 121),
-                   np.linspace(0, 1, 41))
-U, V = r*np.cos(t), r*np.sin(t)
+x = np.linspace(-2.5, 2.5, 81)
+X, Y = np.meshgrid(x, x)
+a = np.linspace(0, 2*np.pi, 121)
+t, r = np.meshgrid(a, np.linspace(0, 1, 41))
+def f(x, y):
+    return (x-2)**2+y**2
+
+def traces(R):
+    U, V = R*r*np.cos(t), R*r*np.sin(t)
+    m = min(R, 2)
+    data = [go.Surface(x=U, y=V, z=f(U,V),
+        colorscale="YlOrRd", cmin=0, cmax=27,
+        showscale=False)]
+    for col in (1, 2):
+        data.extend([
+            go.Scatter3d(x=R*np.cos(a), y=R*np.sin(a),
+                z=R**2+4-4*R*np.cos(a), mode="lines",
+                line=dict(color="#222222", width=5)),
+            go.Scatter3d(x=[m], y=[0], z=[f(m,0)],
+                mode="markers", marker=dict(color="red", size=6)),
+            go.Scatter3d(x=[-R], y=[0], z=[f(-R,0)],
+                mode="markers", marker=dict(color="#7b3294", size=6))
+        ])
+    return data
+
+def title(R):
+    return (f"R = {R:.2f} | min = {f(min(R,2),0):.3f}"
+            f" | max = {f(-R,0):.3f}")
+
 fig = make_subplots(rows=1, cols=2,
-    specs=[[{"type": "scene"}]*2],
+    specs=[[{"type":"scene"}]*2],
     subplot_titles=["Pelny wykres", "Czesc dopuszczalna"])
-for col, A, B in [(1, X, Y), (2, U, V)]:
-    fig.add_trace(go.Surface(x=A, y=B,
-        z=(A-2)**2+B**2, colorscale="Viridis",
-        cmin=0, cmax=12, showscale=False), row=1, col=col)
-    a = np.linspace(0, 2*np.pi, 241)
-    fig.add_trace(go.Scatter3d(x=np.cos(a), y=np.sin(a),
-        z=5-4*np.cos(a), mode="lines",
-        line=dict(color="black", width=5),
-        showlegend=False), row=1, col=col)
-    fig.add_trace(go.Scatter3d(x=[1], y=[0], z=[1],
-        mode="markers", marker=dict(color="red", size=5),
-        name="p", showlegend=False), row=1, col=col)
+fig.add_trace(go.Surface(x=X, y=Y, z=f(X,Y),
+    colorscale="Viridis", cmin=0, cmax=27,
+    showscale=False), row=1, col=1)
+for tr, col in zip(traces(1), [2,1,1,1,2,2,2]):
+    fig.add_trace(tr, row=1, col=col)
 fig.add_trace(go.Scatter3d(x=[2], y=[0], z=[0],
-    mode="markers", marker=dict(color="blue", size=5),
-    name="p0", showlegend=False), row=1, col=1)
-style = dict(backgroundcolor="#f5f6f7", gridcolor="#d5dbe0",
-             showbackground=True, showspikes=False)
-fig.update_scenes(aspectmode="manual",
-    aspectratio=dict(x=1.4, y=1, z=1.2),
-    xaxis=dict(style, range=[-1.2, 2.2], title="x"),
-    yaxis=dict(style, range=[-1.2, 1.2], title="y"),
-    zaxis=dict(style, range=[0, 12], title="f"))
+    mode="markers", marker=dict(color="blue", size=5)),
+    row=1, col=1)
+steps = []
+for R in np.linspace(.25, 2.5, 46):
+    data = traces(R)
+    steps.append(dict(method="update", args=[
+        dict(x=[tr.x for tr in data],
+             y=[tr.y for tr in data],
+             z=[tr.z for tr in data]),
+        dict(title=title(R)), list(range(1,8))],
+        label=f"{R:.2f}"))
+fig.update_layout(title=title(1), showlegend=False,
+    sliders=[dict(active=15, steps=steps,
+        currentvalue=dict(prefix="R = "))])
+fig.update_scenes(aspectmode="data", uirevision="constrained",
+    xaxis=dict(range=[-2.5,2.5], title="x"),
+    yaxis=dict(range=[-2.5,2.5], title="y"),
+    zaxis=dict(range=[0,27], title="f"))
 fig.write_html("am2_22_constrained.html", include_plotlyjs=True)
 fig.show()
 \end{lstlisting}
