@@ -20,10 +20,10 @@
         const label=document.createElement("label"), input=document.createElement("input"), output=document.createElement("span");
         label.textContent=c.label+" ";input.type="range";
         for(const k of ["min","max","step","value"])input[k]=c[k];
-        output.textContent=" "+c.value;
+        output.textContent=" "+(c.format?c.format(c.value):c.value);
         label.append(input,output);panel.append(label);
         input.addEventListener("input",()=>{
-          values[i]=Number(input.value);output.textContent=" "+input.value;
+          values[i]=Number(input.value);output.textContent=" "+(c.format?c.format(values[i]):input.value);
           const next=compute(values);
           Plotly.react(plot,next.data,{...layout,title:{...layout.title,text:next.title}},{responsive:true,displaylogo:false});
         });
