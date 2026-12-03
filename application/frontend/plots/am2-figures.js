@@ -134,7 +134,10 @@
     },
     "am2_20_rank.html":()=>{
       const x=lin(-1,1,61);
-      return base([-1,0,1].map((c,i)=>surface(x,x,grid(x,x,(u,v)=>u*u+v*v+c),{colorscale:"Viridis",cmin:-1,cmax:3,opacity:.8,name:"c="+c,showlegend:true})),"Poziomice submersji");
+      const result=base([],"Poziomice submersji",{scene:{...scene(),uirevision:"rank"}});
+      result.controls=[{label:"Wartość poziomicy c",min:-1,max:1,step:.05,value:0}];
+      result.compute=([c])=>({data:[surface(x,x,grid(x,x,(u,v)=>u*u+v*v+c),{colorscale:"YlOrRd",cmin:-1,cmax:3,opacity:.85,name:"c="+c.toFixed(2),showlegend:true}),...[-1,1].map(k=>surface(x,x,grid(x,x,(u,v)=>u*u+v*v+c+k),{colorscale:"Viridis",cmin:-2,cmax:4,opacity:.25,name:"c "+(k>0?"+ 1":"− 1"),showlegend:true}))],title:"F(x,y,z) = z − x² − y² = "+c.toFixed(2)+" | rank DF = 1"});
+      return result;
     },
     "am2_21_tangent.html":()=>{
       const x=lin(-1.5,1.5,61),f=surface(x,x,grid(x,x,(u,v)=>u*u+v*v),{opacity:.7,name:"S",showlegend:true});
