@@ -302,6 +302,33 @@ zorientowanych trójkątach wartości odpowiednio $1$ i $0$.}
 \label{fig:kubek-torus}
 \end{figure}
 
+\paragraph{Interaktywny rachunek iloczynu kubkowego.}
+Wybieramy kolejno cztery pary generatorów.
+Wartości na uporządkowanych sympleksach odejmujemy,
+zgodnie z reprezentantem klasy fundamentalnej.
+\begin{lstlisting}[language=Python]
+import plotly.graph_objects as go
+
+fig = go.Figure()
+for x,y in [([0,1,1,0],[0,0,1,0]),
+            ([0,0,1,0],[0,1,1,0])]:
+    fig.add_scatter(x=x,y=y,fill="toself",
+        mode="lines")
+fig.add_scatter(x=[2/3,1/3],y=[1/3,2/3],
+    mode="text",text=["1","0"],textfont_size=24)
+steps = []
+for name,u,v in [("a cup b",1,0),("b cup a",0,1),
+                 ("a cup a",0,0),("b cup b",0,0)]:
+    steps.append(dict(label=name,method="update",
+        args=[dict(text=[[str(u),str(v)]]),
+              dict(title=f"{name}: {u-v}"),[2]]))
+fig.update_layout(title="a cup b: 1",
+    yaxis=dict(scaleanchor="x"),
+    sliders=[dict(active=0,steps=steps)])
+fig.write_html("at_08_cup.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
 \section{Współczynniki i twierdzenie o współczynnikach uniwersalnych}
 
 \begin{uwaga}[Co oznacza $\operatorname{Ext}^1$?]
