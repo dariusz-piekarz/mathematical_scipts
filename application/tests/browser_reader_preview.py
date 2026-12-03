@@ -575,23 +575,31 @@ with sync_playwright() as pw:
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
     control = frame.locator('input[type=range]')
-    assert control.count() == 1
-    for slope, title in ((0, 'Pole = 1.0000'), (2, 'Pole = 2.2361'), (3, 'Pole = 3.1623')):
-        control.evaluate("""(el, value) => {
-            el.value=String(value);el.dispatchEvent(new Event('input',{bubbles:true}));
-        }""", slope)
-        frame.locator('#plot .gtitle').filter(has_text=title).wait_for(timeout=10000)
-        check = plot.evaluate("""(el, slope) => {
-            const [projection, surface]=el.data;
-            let error=0;
-            for(let i=0;i<surface.y.length;i++)for(let j=0;j<surface.x.length;j++)
-                error=Math.max(error,Math.abs(surface.z[i][j]-1-slope*surface.x[j]),
-                               Math.abs(projection.z[i][j]));
-            return {types:el.data.map(t=>t.type),error,
-                x:[surface.x[0],surface.x.at(-1)],y:[surface.y[0],surface.y.at(-1)]};
-        }""", slope)
-        assert check['types'] == ['surface', 'surface'] and check['error'] < 1e-12, check
-        assert check['x'] == check['y'] == [0, 1], check
+    assert control.count() == 2
+    for slope, n in ((0,4),(2,4),(2,8)):
+        for idx,value in enumerate((slope,n)):
+            control.nth(idx).evaluate("""(el,value)=>{
+                el.value=String(value);
+                el.dispatchEvent(new Event('input',{bubbles:true}));
+            }""",value)
+        expected=sum((1+4*slope**2*((i+.5)**2+(j+.5)**2)/n**2)**.5
+                     for i in range(n) for j in range(n))/n**2
+        frame.locator('#plot .gtitle').filter(has_text=f'Sₙ = {expected:.5f}').wait_for(timeout=15000)
+        check=plot.evaluate("""(el,params)=>{
+            const [a,n]=params,m=el.data[2];
+            let error=0,area=0;
+            for(let k=0;k<m.x.length;k+=4){
+                const u=(m.x[k]+m.x[k+2])/2,v=(m.y[k]+m.y[k+2])/2;
+                for(let l=k;l<k+4;l++)
+                    error=Math.max(error,Math.abs(m.z[l]-a*(u*u+v*v)-2*a*(u*(m.x[l]-u)+v*(m.y[l]-v))));
+                const p=[m.x[k+1]-m.x[k],m.y[k+1]-m.y[k],m.z[k+1]-m.z[k]];
+                const q=[m.x[k+3]-m.x[k],m.y[k+3]-m.y[k],m.z[k+3]-m.z[k]];
+                area+=Math.hypot(p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]);
+            }
+            return {error,area,count:m.x.length,faces:m.i.length};
+        }""",[slope,n])
+        assert check['count']==4*n*n and check['faces']==2*n*n, check
+        assert check['error']<1e-12 and abs(check['area']-expected)<1e-12, check
     host.locator('button').click()
     assert iframe.count() == 0
     for i, identifier in enumerate(('am2_33_spherical_cap.html', 'am2_33_torus.html')):
