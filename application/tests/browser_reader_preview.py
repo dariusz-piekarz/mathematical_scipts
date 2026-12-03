@@ -243,7 +243,7 @@ with sync_playwright() as pw:
         page.evaluate("([latex, code]) => renderSimplified(latex, code)", [source, module])
         # Dynamic TikZ first inserts a placeholder and loads the image asynchronously.
         # Wait for the actual decoded image, not just for an immediate DOM snapshot.
-        expected = 3 if module == 'AM2-28' else 1
+        expected = 2 if module == 'AM2-28' else 1
         assert box.locator('.atlas-tikz-preview').count() == expected, module
         page.wait_for_function(
             """expected => {
@@ -255,35 +255,37 @@ with sync_playwright() as pw:
         hosts = box.locator('.atlas-plot-host')
         assert hosts.count() == expected
         if module == 'AM2-28':
-            for i, identifier in enumerate(('am2_24_local_volume.html', 'am2_24_signed_volume.html')):
+            for i, identifier in enumerate(('am2_28_darboux.html', 'am2_28_riemann.html')):
                 host = hosts.nth(i)
                 assert host.locator('iframe').count() == 0
                 host.locator('button').click()
                 iframe = host.locator('iframe')
                 assert iframe.get_attribute('sandbox') == 'allow-scripts'
                 assert iframe.get_attribute('src').endswith(identifier)
-                frame = host.frame_locator('iframe')
-                plot = frame.locator('#plot[data-ready=true]')
+                plot = host.frame_locator('iframe').locator('#plot[data-ready=true]')
                 plot.wait_for(timeout=60000)
-                assert frame.locator('#plot .gl-container').count() > 0
                 check = plot.evaluate("""el => {
-                    const m=el.data.filter(t=>t.type==='mesh3d');
-                    return {meshes:m.length, edges:el.data.filter(t=>t.type==='scatter3d').length,
-                        vertices:m.map(t=>t.x.length), triangles:m.map(t=>t.i.length),
-                        bounds:m.map(t=>['x','y','z'].map(k=>[Math.min(...t[k]),Math.max(...t[k])])),
-                        planeError:Math.max(...m[0].x.slice(4).map((x,j)=>Math.abs(m[0].z[j+4]-(.3+.4*x+.3*m[0].y[j+4]))))};
+                    const d=el.data, m=d.filter(t=>t.type==='mesh3d');
+                    const lines=d.filter(t=>t.type==='scatter3d'&&t.mode==='lines');
+                    const upper=lines.filter(t=>t.line.color==='#d97706');
+                    const marks=d.find(t=>t.mode==='markers');
+                    const surf=d.find(t=>t.type==='surface');
+                    return {meshes:m.length, edges:lines.length,
+                        volume:m.reduce((a,t)=>a+Math.max(...t.z)/4,0),
+                        upper:upper.reduce((a,t)=>a+Math.max(...t.z.filter(z=>z!==null))/4,0),
+                        surface:!!surf, marks:marks?marks.z:[]};
                 }""")
-                assert check['meshes'] == 2 and check['edges'] == 2, check
+                assert check['meshes'] == 4 and check['surface'], check
+                assert check['edges'] == (8 if i == 0 else 4), check
+                assert abs(check['volume']-(.5 if i == 0 else 2/3)) < 1e-12, check
                 if i == 0:
-                    assert check['vertices'] == [8, 8] and check['triangles'] == [12, 12], check
-                    assert check['planeError'] < 1e-12, check
-                    assert check['bounds'][1][:2] == [[.75, 1], [.75, 1]], check
-                    assert abs(check['bounds'][1][2][1]-.825) < 1e-12, check
+                    assert abs(check['upper']-5/6) < 1e-12, check
                 else:
-                    assert check['vertices'] == [6, 6] and check['triangles'] == [8, 8], check
-                    assert check['bounds'] == [[[-1,0],[0,1],[-1,0]],[[0,1],[0,1],[0,1]]], check
+                    assert len(check['marks']) == 4, check
+                    assert abs(sum(check['marks'])/4-2/3) < 1e-12, check
                 host.locator('button').click()
                 assert iframe.count() == 0
+            continue
         host = hosts.nth(expected-1)
         assert host.locator('iframe').count() == 0
         host.locator('button').click()
@@ -303,15 +305,6 @@ with sync_playwright() as pw:
             }""")
             assert check['types'] == ['surface', 'scatter3d', 'scatter3d', 'scatter3d', 'scatter3d']
             assert max(check['error'], abs(check['dot']), check['sum']) < 1e-12
-        if module == 'AM2-28':
-            check = frame.locator('#plot').evaluate("""el => {
-                const meshes=el.data.filter(t=>t.type==='mesh3d');
-                const volumes=['scene','scene2'].map(sc=>meshes.filter(t=>t.scene===sc).reduce((a,t)=>a+Math.max(...t.z)/4,0));
-                return {meshes:meshes.length, volumes, edges:el.data.filter(t=>t.type==='scatter3d').length};
-            }""")
-            assert check['meshes'] == 8 and check['edges'] == 8, check
-            assert abs(check['volumes'][0]-.5) < 1e-12, check
-            assert abs(check['volumes'][1]-5/6) < 1e-12, check
         host.locator('button').click()
         assert host.locator('iframe').count() == 0
     # AM II 34: slider cross-sections and the Gram area multiplier (moved from 26).
