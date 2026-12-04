@@ -1,5 +1,17 @@
 "use strict";
+const rpDiscreteFigure=(title,controls,distribution)=>{
+  const compute=values=>{
+    const {x,p}=distribution(values);
+    let sum=0;const F=p.map(v=>Math.min(1,sum+=v));
+    const lo=x[0]-1,hi=x[x.length-1]+1;
+    return {data:[{type:"bar",x,y:p,name:"Masa prawdopodobieństwa",width:.35},{type:"scatter",mode:"lines",x:[lo,...x,hi],y:[0,...F,F[F.length-1]],xaxis:"x2",yaxis:"y2",line:{shape:"hv"},name:"Dystrybuanta"},{type:"scatter",mode:"markers",x,y:F,xaxis:"x2",yaxis:"y2",name:"Wartości dystrybuanty"}],title};
+  };
+  const initial=compute(controls.map(c=>c.value));
+  return {data:initial.data,layout:{title:{text:title},xaxis:{domain:[0,.44],title:"k",dtick:1},yaxis:{title:"P(X=k)",range:[0,1.05]},xaxis2:{domain:[.56,1],anchor:"y2",title:"x",dtick:1},yaxis2:{anchor:"x2",range:[0,1.05],title:"F(x)"},showlegend:false,margin:{l:55,r:20,t:50,b:55}},controls,compute};
+};
 globalThis.atlasRPFigures={
+  "rp1_06_bernoulli.html":()=>rpDiscreteFigure("Rozkład Bernoulliego",[{label:"Prawdopodobieństwo p",min:0,max:1,step:.05,value:.5}],([p])=>({x:[0,1],p:[1-p,p]})),
+
   "rp1_06_distributions.html":()=>{
     const compute=([family,mu,sigma])=>{
       const normal=family===0;
