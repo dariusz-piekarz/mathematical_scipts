@@ -30,12 +30,20 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("ALG-13", "AA-18", "aa:def:flat-module"),
             ("ALG-13", "ALG-11", "ga:thm:scheme-gluing"),
             ("ALG-13", "ALG-12", "ga:st:affine-separated"),
+            ("ALG-14", "ALG-04", "def:stalk"),
+            ("ALG-14", "ALG-05", "st:ga5-proj-charts"),
+            ("ALG-14", "ALG-12", "ga:def:smooth-standard"),
+            ("ALG-14", "ALG-13", "ga:thm:qc-projection"),
+            ("ALG-14", "AA-13", "aa:tw:hilbert-basis"),
+            ("ALG-14", "CAT-23", "cat:def:resolutions"),
+            ("ALG-14", "CAT-24", "cat:def:derived-functors"),
+            ("ALG-14", "TOP-23", "def:sheaf-cohom-v12"),
             ("TOP-28", "ALG-05", "tw:ga5-smooth-center-model"),
             ("TOP-28", "ALG-09", "tw:ga9-hard-lefschetz"),
             ("TOP-28", "ALG-10", "tw:ga10-index"),
         )
         needed = {canonical_owner(doc) for source, target, _ in expected for doc in (source, target)}
-        needed.update("ALG-%02d" % n for n in range(14))
+        needed.update("ALG-%02d" % n for n in range(15))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
         for book in catalog["books"]:
