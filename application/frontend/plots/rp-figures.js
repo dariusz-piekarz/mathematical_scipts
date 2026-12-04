@@ -292,6 +292,19 @@ globalThis.atlasRPFigures={
     const initial=compute([.75,6]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,1],title:"t"},yaxis:{domain:[.55,1],title:"Trajektorie"},xaxis2:{anchor:"y2",title:"Poziom dyadyczny n",dtick:1},yaxis2:{domain:[0,.35],title:"Energia",type:"log"}},controls:[{label:"Wykładnik α",min:.25,max:1.5,step:.05,value:.75},{label:"Podział dyadyczny",options:levels.map(value=>({value,label:String(2**value)+" przedziałów"})),min:1,max:12,step:1,value:6}],compute};
   },
+  "rp3_13_jump_ou.html":()=>{
+    const T=8,N=800,t=Array.from({length:N+1},(_,i)=>T*i/N);
+    const compute=([a,lambda,b])=>{
+      let seed=314159;const u=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const events=[];let s=0;while((s+=-Math.log(u())/lambda)<T)events.push([s,u()<.5?-b:b]);
+      const x=[0],y=[1];let last=0,v=1,j=0;
+      for(let i=1;i<=N;i++){while(j<events.length&&events[j][0]<=t[i]){const [q,z]=events[j++];v*=Math.exp(-a*(q-last));x.push(q,q);y.push(v,v+z);v+=z;last=q;}v*=Math.exp(-a*(t[i]-last));last=t[i];x.push(last);y.push(v);}
+      const limit=lambda*b*b/(2*a);
+      return {data:[{type:"scatter",mode:"lines",x,y,name:"Xₜ"},{type:"scatter",mode:"lines",x:t,y:t.map(q=>Math.exp(-a*q)),name:"Średnia",line:{dash:"dash"}},{type:"scatter",mode:"lines",x:t,y:t.map(q=>limit*(-Math.expm1(-2*a*q))),xaxis:"x2",yaxis:"y2",name:"Wariancja teoretyczna"},{type:"scatter",mode:"lines",x:t,y:t.map(()=>limit),xaxis:"x2",yaxis:"y2",name:"Granica wariancji",line:{dash:"dash"}}],title:"Skokowy proces Ornsteina–Uhlenbecka — granica wariancji: "+limit.toFixed(3)};
+    };
+    const initial=compute([1,3,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,T]},yaxis:{domain:[.5,1],title:"Xₜ"},xaxis2:{anchor:"y2",range:[0,T],title:"Czas t"},yaxis2:{domain:[0,.34],title:"Wariancja",rangemode:"tozero"}},controls:[{label:"Powrót do średniej a",min:.25,max:3,step:.25,value:1},{label:"Intensywność λ",min:1,max:10,step:1,value:3},{label:"Wielkość skoku b",min:.25,max:2,step:.25,value:1}],compute};
+  },
   "rp3_12_jump_ito.html":()=>{
     const grid=Array.from({length:401},(_,i)=>-4+8*i/400);
     const compute=([kind,x,z])=>{
