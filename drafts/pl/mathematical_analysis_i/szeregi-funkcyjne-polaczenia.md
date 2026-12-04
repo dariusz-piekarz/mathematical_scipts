@@ -1,6 +1,6 @@
 # AM1 — połączenia nowego rozdziału z istniejącą teorią
 
-Stan: projekt, 05.12.2026. Nie integrować przed dwoma czystymi odczytami i odbiorem merytorycznym E3/DG-01. Aktywny rozdział o funkcjach elementarnych ma blob 700edfac32eea16abe0d7fd14eedafaee480d434. Nowy projekt: ciagi-i-szeregi-funkcyjne.tex, blob 1c0ef87c31b6abfa8286c5d6dac1deefd6982bc9. Numerację podano według obecnego katalogu (36 rozdziałów).
+Stan: projekt, 05.12.2026. Nie integrować przed dwoma czystymi odczytami i odbiorem merytorycznym E3/DG-01. Aktywny rozdział o funkcjach elementarnych ma blob 700edfac32eea16abe0d7fd14eedafaee480d434. Nowy projekt: ciagi-i-szeregi-funkcyjne.tex, blob 61b585fe2af4a3753679e4d8f7e4445cf19a7034. Numerację podano według obecnego katalogu (36 rozdziałów).
 
 ## 1. Funkcje elementarne — dotychczasowy AM1-18
 
@@ -43,8 +43,8 @@ Z porównania supremów modułów wyrazów z majorantami
 wynika zbieżność normalna na każdym $[-R,R]$,
 a kryterium Weierstrassa \ref{ma1:thm:weierstrass-test}
 daje zbieżność jednostajną na tych przedziałach,
-w szczególności bezwzględną w każdym punkcie
-i lokalnie jednostajną na $\R$.
+Zbieżność jest zatem bezwzględna w każdym punkcie
+oraz lokalnie jednostajna na $\R$.
 Z wniosku \ref{ma1:cor:continuous-function-series}
 wynika ciągłość obu funkcji.
 ~~~
