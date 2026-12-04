@@ -8,7 +8,41 @@ from unittest.mock import patch
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from backend.api import app, resolve_label
-from backend.latex_parser import build_database, connect
+from backend.latex_parser import build_database, connect, parse_document
+
+
+class AM2HistoricalAliasCoverageTests(unittest.TestCase):
+    def test_am2_integral_block_alias_targets_are_current(self):
+        root = Path(__file__).resolve().parents[2]
+        book = root / "chapters/pl/mathematical_analysis_ii"
+        owners = {}
+        for path in sorted(book.glob("*.tex")):
+            if not path.name[:2].isdigit() or not 28 <= int(path.name[:2]) <= 40:
+                continue
+            filename = path.relative_to(root).as_posix()
+            doc = parse_document(path.read_text(encoding="utf-8-sig"), filename)
+            self.assertEqual(doc.id, "AM2-" + path.name[:2])
+            for label in doc.labels:
+                self.assertNotIn(label.name, owners)
+                owners[label.name] = doc.id
+        self.assertTrue(owners)
+        data = json.loads((root / "application/config/ALIASY_PO_SCALENIACH.json")
+                          .read_text(encoding="utf-8"))
+        aliases = data["qualified_label_aliases"]
+        relevant = [a for a in aliases if a["target_document"].startswith("AM2-")
+                    and (a["target_label"] in owners
+                         or int(a["target_document"].split("-")[1]) in range(28, 41))]
+        self.assertTrue(relevant)
+        for alias in relevant:
+            with self.subTest(alias=alias):
+                self.assertEqual(owners.get(alias["target_label"]), alias["target_document"])
+        for label in ("ma2:ex:line-circle-first", "ma2:ex:line-graph",
+                      "ma2:ex:applications-wire"):
+            with self.subTest(moved=label):
+                matches = [a for a in aliases if a["old_document"] == "AM2-39"
+                           and a["old_label"] == label]
+                self.assertEqual(matches, [dict(old_document="AM2-39", old_label=label,
+                                               target_document="AM2-36", target_label=label)])
 
 
 class QualifiedMigrationNavigationTests(unittest.TestCase):
