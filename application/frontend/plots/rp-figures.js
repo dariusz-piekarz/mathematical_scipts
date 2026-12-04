@@ -53,6 +53,12 @@ const rpBetaI=(a,b,x)=>{
   return x<(a+1)/(a+b+2)?f*rpBetaCF(a,b,x)/a:1-f*rpBetaCF(b,a,1-x)/b;
 };
 globalThis.atlasRPFigures={
+  "rp1_06_pareto.html":()=>rpContinuousFigure("Rozkład Pareta",[{label:"Próg xₘ",min:.5,max:3,step:.25,value:1},{label:"Kształt α",min:.5,max:5,step:.25,value:2}],([xm,a])=>{
+    const hi=30;
+    const x=[0,xm,xm,...Array.from({length:800},(_,i)=>xm*Math.exp(Math.log(hi/xm)*(i+1)/800))];
+    return {x,density:(v,i)=>i<2?0:a/xm*Math.pow(xm/v,a+1),cdf:v=>v<=xm?0:-Math.expm1(a*Math.log(xm/v))};
+  }),
+
   "rp1_06_laplace.html":()=>rpContinuousFigure("Rozkład Laplace'a",[{label:"Położenie μ",min:-3,max:3,step:.25,value:0},{label:"Skala b",min:.25,max:2,step:.25,value:1}],([mu,b])=>{
     const x=Array.from({length:1601},(_,i)=>-20+40*i/1600);
     return {x,density:v=>Math.exp(-Math.abs(v-mu)/b)/(2*b),cdf:v=>v<mu?.5*Math.exp((v-mu)/b):1-.5*Math.exp(-(v-mu)/b)};
