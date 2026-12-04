@@ -29,3 +29,16 @@ Migawka źródeł: `d1c9afa62aae01d41e9c067bc3baa78ec6a9732b`. Zakres: naprawy p
 ## Otwarte
 
 Pełne odczyty wszystkich jednostek dowodowych i przykładowych, w tym tekstu nieoznaczonego, oraz dwa czyste audyty i osobne sceptyczne potwierdzenie na zgodnych blobach i zależnościach. Licznik udokumentowanych pełnych czystych audytów w tej partii: 0/3. Nie utożsamiać kontroli indeksu i CI z oceną matematyczną. Końcowy PDF oraz aktualne CI muszą zostać odebrane przed E3 lub statusem verified.
+
+## Aktualizacja odbioru wizualnego
+
+Przejrzano render 424-stronicowej wersji PDF z przebiegu 47311847600, cały blok AM2-28–40 (strony drukowane 254–417). Kompilacja książki i 82/82 rysunków TikZ w tym przebiegu zakończone PASS; następny przebieg aplikacji 47314300634: 1352 PASS, 12 SKIP, oba zadania PASS, nowy test odsyłaczy przychodzących PASS. Wyniki dotyczą wersji sprzed poniższych poprawek.
+
+- AM2-28: bariera przed listingiem sum Riemanna (06e7fea).
+- AM2-30: sfera cieniowana na niebiesko z zielonym fragmentem (22fc1aa); wymagany ponowny odbiór renderu w książce i aplikacji.
+- AM2-34–35: bariery po rysunkach 34.2, 35.6, 35.7 (0beefe3, dfa2e30).
+- AM2-37: usunięto powtórzenie słowa „wzoru” (66f2629).
+- AM2-38–39: bariery po rysunkach 38.1, 39.6 (05c8f56, c915eb0).
+- AM2-40: strony 397–417 (PDF 404–424) przejrzane wizualnie; bez stwierdzonych istotnych kolizji wzorów, rysunków i listingów. Ostatni akapit zajmuje osobną, krótką stronę; po zmianach paginację sprawdzić w nowym PDF. Doprecyzowano podsumowanie dotyczące całki względem miary Hausdorffa (748a523), bez zmiany definicji, twierdzeń ani przykładów. Test indeksowania twierdzenia Stokesa dla naroży dodano w 93d32a4; wynik wymaga potwierdzenia.
+
+Przegląd wersji sprzed poprawek: 13/13 rozdziałów. Odbiór finalnego PDF i aktualne pełne CI pozostają otwarte. Nie nadano E3 i nie zaliczono czystych odczytów 2+1 na podstawie kontroli wizualnej.
