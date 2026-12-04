@@ -7,7 +7,7 @@ const rpDiscreteFigure=(title,controls,distribution)=>{
     return {data:[{type:"bar",x,y:p,name:"Masa prawdopodobieństwa",width:.35},{type:"scatter",mode:"lines",x:[lo,...x,hi],y:[0,...F,F[F.length-1]],xaxis:"x2",yaxis:"y2",line:{shape:"hv"},name:"Dystrybuanta"},{type:"scatter",mode:"markers",x,y:F,xaxis:"x2",yaxis:"y2",name:"Wartości dystrybuanty"}],title};
   };
   const initial=compute(controls.map(c=>c.value));
-  return {data:initial.data,layout:{title:{text:title},xaxis:{domain:[0,.44],title:"k",dtick:1},yaxis:{title:"P(X=k)",range:[0,1.05]},xaxis2:{domain:[.56,1],anchor:"y2",title:"x",dtick:1},yaxis2:{anchor:"x2",range:[0,1.05],title:"F(x)"},showlegend:false,margin:{l:55,r:20,t:50,b:55}},controls,compute};
+  return {data:initial.data,layout:{title:{text:title},xaxis:{domain:[0,.44],title:"k"},yaxis:{title:"P(X=k)",range:[0,1.05]},xaxis2:{domain:[.56,1],anchor:"y2",title:"x"},yaxis2:{anchor:"x2",range:[0,1.05],title:"F(x)"},showlegend:false,margin:{l:55,r:20,t:50,b:55}},controls,compute};
 };
 const rpContinuousFigure=(title,controls,distribution)=>{
   const compute=values=>{
@@ -33,8 +33,8 @@ const rpGammaP=(a,x)=>{
 };
 const rpGammaDistribution=(a,lambda)=>{
   const hi=(a+10*Math.sqrt(a)+10)/lambda;
-  const x=[-hi*.05,0,...Array.from({length:600},(_,i)=>hi*((i+1)/600)**2)];
-  return {x,density:v=>v<0?0:v===0?(a<1?Infinity:a===1?lambda:0):Math.exp(a*Math.log(lambda)+(a-1)*Math.log(v)-lambda*v-rpLogGamma(a)),cdf:v=>rpGammaP(a,lambda*v)};
+  const x=[-hi*.05,0,0,...Array.from({length:600},(_,i)=>hi*((i+1)/600)**2)];
+  return {x,density:(v,i)=>i<2?0:v===0?(a<1?Infinity:a===1?lambda:0):Math.exp(a*Math.log(lambda)+(a-1)*Math.log(v)-lambda*v-rpLogGamma(a)),cdf:v=>rpGammaP(a,lambda*v)};
 };
 const rpBetaCF=(a,b,x)=>{
   const tiny=1e-300,guard=v=>Math.abs(v)<tiny?(v<0?-tiny:tiny):v;
@@ -53,7 +53,7 @@ const rpBetaI=(a,b,x)=>{
   return x<(a+1)/(a+b+2)?f*rpBetaCF(a,b,x)/a:1-f*rpBetaCF(b,a,1-x)/b;
 };
 globalThis.atlasRPFigures={
-  "rp1_06_pareto.html":()=>rpContinuousFigure("Rozkład Pareta",[{label:"Próg xₘ",min:.5,max:3,step:.25,value:1},{label:"Kształt α",min:.5,max:5,step:.25,value:2}],([xm,a])=>{
+  "rp1_06_pareto.html":()=>rpContinuousFigure("Rozkład Pareta",[{label:"Próg m",min:.5,max:3,step:.25,value:1},{label:"Kształt α",min:.5,max:5,step:.25,value:2}],([xm,a])=>{
     const hi=30;
     const x=[0,xm,xm,...Array.from({length:800},(_,i)=>xm*Math.exp(Math.log(hi/xm)*(i+1)/800))];
     return {x,density:(v,i)=>i<2?0:a/xm*Math.pow(xm/v,a+1),cdf:v=>v<=xm?0:-Math.expm1(a*Math.log(xm/v))};
@@ -72,9 +72,9 @@ globalThis.atlasRPFigures={
 
   "rp1_06_fisher.html":()=>rpContinuousFigure("Rozkład Fishera–Snedecora",[{label:"Stopnie swobody d₁",options:[1,2,3,5,10,20,30,50].map(value=>({value,label:String(value)})),value:5},{label:"Stopnie swobody d₂",options:[1,2,3,5,10,20,30,50].map(value=>({value,label:String(value)})),value:10}],([d1,d2])=>{
     const a=d1/2,b=d2/2,q=d1/d2,hi=12;
-    const x=[-.5,0,...Array.from({length:800},(_,i)=>hi*((i+1)/800)**2)];
+    const x=[-.5,0,0,...Array.from({length:800},(_,i)=>hi*((i+1)/800)**2)];
     const logC=rpLogGamma(a+b)-rpLogGamma(a)-rpLogGamma(b)+a*Math.log(q);
-    return {x,density:v=>v<0?0:v===0?(a<1?Infinity:a===1?Math.exp(logC):0):Math.exp(logC+(a-1)*Math.log(v)-(a+b)*Math.log1p(q*v)),cdf:v=>v<=0?0:rpBetaI(a,b,q*v/(1+q*v))};
+    return {x,density:(v,i)=>i<2?0:v===0?(a<1?Infinity:a===1?Math.exp(logC):0):Math.exp(logC+(a-1)*Math.log(v)-(a+b)*Math.log1p(q*v)),cdf:v=>v<=0?0:rpBetaI(a,b,q*v/(1+q*v))};
   }),
 
   "rp1_06_lognormal.html":()=>rpContinuousFigure("Rozkład logarytmiczno-normalny",[{label:"Położenie logarytmu μ",min:-2,max:2,step:.25,value:0},{label:"Odchylenie logarytmu σ",min:.25,max:1.5,step:.25,value:.75}],([mu,sigma])=>{
@@ -96,9 +96,9 @@ globalThis.atlasRPFigures={
   }),
 
   "rp1_06_beta.html":()=>rpContinuousFigure("Rozkład beta",[{label:"Kształt a",min:.25,max:10,step:.25,value:2},{label:"Kształt b",min:.25,max:10,step:.25,value:3}],([a,b])=>{
-    const x=[-.1,...Array.from({length:601},(_,i)=>(1-Math.cos(Math.PI*i/600))/2),1.1];
+    const x=[-.1,0,...Array.from({length:601},(_,i)=>(1-Math.cos(Math.PI*i/600))/2),1,1.1];
     const logB=rpLogGamma(a)+rpLogGamma(b)-rpLogGamma(a+b);
-    return {x,density:v=>v<0||v>1?0:v===0?(a<1?Infinity:a===1?b:0):v===1?(b<1?Infinity:b===1?a:0):Math.exp((a-1)*Math.log(v)+(b-1)*Math.log1p(-v)-logB),cdf:v=>rpBetaI(a,b,v)};
+    return {x,density:(v,i)=>i<2||i>=x.length-2?0:v===0?(a<1?Infinity:a===1?b:0):v===1?(b<1?Infinity:b===1?a:0):Math.exp((a-1)*Math.log(v)+(b-1)*Math.log1p(-v)-logB),cdf:v=>rpBetaI(a,b,v)};
   }),
 
   "rp1_06_chi_square.html":()=>rpContinuousFigure("Rozkład chi-kwadrat",[{label:"Stopnie swobody ν",options:[1,2,3,4,5,6,8,10,15,20,30].map(value=>({value,label:String(value)})),value:3}],([nu])=>rpGammaDistribution(nu/2,.5)),
