@@ -86,5 +86,22 @@ globalThis.atlasRPFigures={
     };
     const initial=compute([.5,1]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,80]},yaxis:{domain:[.38,1],title:"Kapitał"},xaxis2:{anchor:"y2",range:[0,80],title:"Krok"},yaxis2:{domain:[0,.25],range:[0,2.1],title:"Stawka"},margin:{l:55,r:20,t:55,b:55}},controls:[{label:"Siła strategii a",min:0,max:1,step:.1,value:.5},{label:"Trajektoria",options:[{"value":1,"label":"Trajektoria 1"},{"value":2,"label":"Trajektoria 2"},{"value":3,"label":"Trajektoria 3"},{"value":4,"label":"Trajektoria 4"},{"value":5,"label":"Trajektoria 5"},{"value":6,"label":"Trajektoria 6"}],min:1,max:6,step:1,value:1}],compute};
+  },
+
+  "rp2_04_poisson.html":()=>{
+    const compute=([lambda,j])=>{
+      let seed=12345+7919*(j-1),t=0,n=0;
+      const x=[0],y=[0];
+      while(true){
+        seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+        t+=-Math.log((seed+.5)/4294967296)/lambda;
+        if(t>10)break;
+        x.push(t);y.push(++n);
+      }
+      x.push(10);y.push(n);
+      return {data:[{type:"scatter",mode:"lines",x,y,line:{shape:"hv",width:3},name:"Nₜ"},{type:"scatter",mode:"lines",x:[0,10],y:[0,10*lambda],line:{dash:"dash"},name:"E Nₜ = λt"}],title:"Proces Poissona — λ = "+lambda.toFixed(2)};
+    };
+    const initial=compute([1,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Czas t",range:[0,10]},yaxis:{title:"Liczba zdarzeń",rangemode:"tozero"}},controls:[{label:"Intensywność λ",min:.25,max:4,step:.25,value:1},{label:"Trajektoria",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Trajektoria "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
   }
 };
