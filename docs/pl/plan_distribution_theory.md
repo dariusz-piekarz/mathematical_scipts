@@ -74,7 +74,7 @@ Kryterium ograniczoności rodzin w słabej-* i silnej topologii, zgodność tran
 
 #### DT-11 — Transformacja Fouriera w L2 i twierdzenie Plancherela
 
-**AKTYWNY — pierwszy czysty audyt DG-01 (1/2), integracja DT/HA i terminologia PASS; globalna bramka standardów oczekuje rozstrzygnięcia 2 REVIEW w HA-18; drugi audyt, kontrolny, końcowe CI i PDF otwarte.** [Raport](../../audits/distribution_theory_ch11_detail_2026-12-04.md). Dawny DT-11. [Źródło](../../chapters/pl/distribution_theory/11-plancherel-i-zgodnosc-transformat.tex).
+**AKTYWNY — dwa czyste audyty DG-01 (2/2), integracja DT/HA i terminologia PASS; globalna bramka standardów oczekuje rozstrzygnięcia 2 REVIEW w HA-18; sceptyczny kontrolny, końcowe CI i PDF otwarte.** [Raport](../../audits/distribution_theory_ch11_detail_2026-12-04.md). Dawny DT-11. [Źródło](../../chapters/pl/distribution_theory/11-plancherel-i-zgodnosc-transformat.tex).
 
 Odwracanie przez obcięcia w normie L2 z dokładnymi błędami i podciągami zbieżnymi prawie wszędzie; reguły transformacji unitarnej, kryterium pochodnych słabych i energia gradientu, przykład funkcji sinc należącej do L2, lecz nie do L1.
 
