@@ -231,6 +231,7 @@ function buildProsePreview(container, source, moduleId) {
       if(command==='caption'){const caption=document.createElement('p');caption.className='preview-caption';parse(group()||'',caption,true);flush();parent().append(caption);continue;}
       if(['emph','textit','textbf','texttt','textrm','textnormal','underline','footnote'].includes(command)) {
         const value=group()||'', el=document.createElement(command==='textbf'?'strong':command==='emph'||command==='textit'?'em':command==='texttt'?'code':'span');
+        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-07' && value.replace(/\\_/g,'_')==='rp3_07_feynman_kac.html'){flush();addAtlasPlotHost(parent(),'rp3_07_feynman_kac.html',moduleId,'atlas');continue;}
         if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-06' && value.replace(/\\_/g,'_')==='rp3_euler_maruyama.html'){flush();addAtlasPlotHost(parent(),'rp3_euler_maruyama.html',moduleId,'atlas');continue;}
         if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-05' && value.replace(/\\_/g,'_')==='rp3_05_geometric_brownian.html'){flush();addAtlasPlotHost(parent(),'rp3_05_geometric_brownian.html',moduleId,'atlas');continue;}
         if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-04' && value.replace(/\\_/g,'_')==='rp3_ito_stratonovich.html'){flush();addAtlasPlotHost(parent(),'rp3_ito_stratonovich.html',moduleId,'atlas');continue;}
@@ -384,6 +385,7 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   'rp1_12_markov.html':'Dwustanowy łańcuch Markowa',
   'rp1_13_stopping_time.html':'Czas zatrzymania błądzenia losowego',
   'rp1_14_martingale_transform.html':'Transformacja martyngałowa',
+  'rp3_07_feynman_kac.html':'Formuła Feynmana–Kaca dla równania ciepła',
   'rp3_euler_maruyama.html':'Metoda Eulera–Maruyamy',
   'rp3_05_geometric_brownian.html':'Geometryczny ruch Browna',
   'rp3_ito_stratonovich.html':'Całki Itô i Stratonovicha',
