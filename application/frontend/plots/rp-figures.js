@@ -53,6 +53,11 @@ const rpBetaI=(a,b,x)=>{
   return x<(a+1)/(a+b+2)?f*rpBetaCF(a,b,x)/a:1-f*rpBetaCF(b,a,1-x)/b;
 };
 globalThis.atlasRPFigures={
+  "rp1_06_laplace.html":()=>rpContinuousFigure("Rozkład Laplace'a",[{label:"Położenie μ",min:-3,max:3,step:.25,value:0},{label:"Skala b",min:.25,max:2,step:.25,value:1}],([mu,b])=>{
+    const x=Array.from({length:1601},(_,i)=>-20+40*i/1600);
+    return {x,density:v=>Math.exp(-Math.abs(v-mu)/b)/(2*b),cdf:v=>v<mu?.5*Math.exp((v-mu)/b):1-.5*Math.exp(-(v-mu)/b)};
+  }),
+
   "rp1_06_weibull.html":()=>rpContinuousFigure("Rozkład Weibulla",[{label:"Kształt k",min:.25,max:5,step:.25,value:2},{label:"Skala b",min:.5,max:5,step:.25,value:1}],([k,b])=>{
     const hi=b*Math.pow(-Math.log(.001),1/k);
     const x=[-b*.25,0,0,...Array.from({length:1000},(_,i)=>b*Math.expm1(Math.log1p(hi/b)*(i+1)/1000))];
