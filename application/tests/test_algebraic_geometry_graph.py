@@ -72,12 +72,20 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                 edges = {(e["source"], e["target"]): e for e in graph_coverage(con)["edges"]}
                 for original_source, original_target, label in expected:
                     source, target = canonical_owner(original_source), canonical_owner(original_target)
+                    # ALG-03 now names the current owner explicitly (a2cdb618a).
+                    # Keep AA-40 above as the historical identity used to derive
+                    # the owner; AA-24 in the literal must not undergo the old
+                    # AA-24 -> TG-05 cutover a second time.
+                    literal = ("AA-24::" + label
+                               if (original_source, original_target, label) ==
+                               ("ALG-03", "AA-40", "aa:prz:integral-cusp-normalization")
+                               else original_target + "::" + label)
                     with self.subTest(source=source, target=target, label=label):
                         rows = con.execute(
                             "SELECT status,target_document,target_entity "
                             "FROM references_tex WHERE source_document=? "
                             "AND command='atlasref' AND target_label=?",
-                            (source, original_target + "::" + label),
+                            (source, literal),
                         ).fetchall()
                         # ALG-15 cites the same DVR result in two separate proofs.
                         if (original_source, original_target, label) == ("ALG-15", "ALG-04", "tw:dvr"):
@@ -86,7 +94,7 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                         else:
                             self.assertEqual(len(rows), 1)
                         status, owner, entity = rows[0]
-                        self.assertEqual(status, reference_status(original_target + "::" + label, target))
+                        self.assertEqual(status, reference_status(literal, target))
                         self.assertEqual(owner, target)
                         self.assertIsNotNone(entity)
                         self.assertEqual(con.execute(
