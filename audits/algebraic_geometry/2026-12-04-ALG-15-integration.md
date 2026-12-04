@@ -5,3 +5,7 @@
 ## Odbiór techniczny — 04.12.2026
 
 Workflow 47408676817, job 145306013047: PASS walidacji etykiet i zależności, kompilacji tomu II oraz końcowej kontroli PDF i logu. Artefakt 15881450691, 133 strony PDF. Odczyt wizualny układu wszystkich 26 stron ALG-15 (108–133 w pliku, 105–130 w numeracji drukowanej): brak obcięcia tekstu, jedno przekroczenie marginesu 10,48546 pt na stronie drukowanej 108 (wiersze 271–275 TeX), underfull 1173 w wierszach 2161–2169. Formalny odbiór pozostaje otwarty do korekty typograficznej i potwierdzenia aktualnej bramki notacyjnej. Globalna bramka 47408842656 FAIL: 8 zgłoszeń REVIEW, żadne w ALG-15; ALG-04:4928 dotyczy sformułowania o zawieraniu warunków, nie zanurzenia matematycznego. Bez zmian źródeł i bez ponawiania audytu merytorycznego. Blob ALG-15 potwierdzony na gałęzi: 118b84c73f455ce68034584a95714c09c8915851.
+
+## Korekta typograficzna — 04.12.2026
+
+Commit 49c9dce27f8d4eb4712f3188b682b07470282250, nowy blob ALG-15 5a42d552294d3f1057a226698d576a5c1132b152. Jedyna zmiana: przeniesienie wyrażenia Hom ze wzoru śródtekstowego do eksponowanego w punkcie (iii) twierdzenia o snopach dywizorów Cartiera. Treść matematyczna, etykiety, przykłady i dowody bez zmian; dotychczasowe pokrycie 2+1 zachowane merytorycznie. Odbiór techniczny nowego blobu wymaga ponownego CI i kontroli PDF; nie przeniesiono formalnych statusów na nowy blob. Globalna bramka 47413884520: nadal 8 REVIEW poza ALG-15. Nie modyfikowano innych rozdziałów ani rejestrów równolegle prowadzonych audytów.
