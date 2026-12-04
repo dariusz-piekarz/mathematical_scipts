@@ -68,7 +68,7 @@ Iteracje transformacji Fouriera i odbicie, sprzężenie zespolone, transformata 
 
 #### DT-10 — Dystrybucje temperowane i ich transformacja Fouriera
 
-**AKTYWNY — matematyczne 2+1 PASS zachowane po kontroli równoważności zmian terminologicznych; CI poprzedniej wersji PASS, ponowiona kompilacja po zmianie kontekstu AF i aktualna kontrola PDF otwarte.** [Raport](../../audits/distribution_theory_ch10_detail_2026-11-30.md). Dawny DT-10. [Źródło](../../chapters/pl/distribution_theory/10-dystrybucje-temperowane-i-fourier.tex).
+**ZWERYFIKOWANY — matematyczne 2+1 z kontrolą równoważności zmian terminologicznych, kompilacja DT-01–10 z AF, bramka notacji i terminologii, kontrola wizualna 15 stron (88–102) PASS.** [CI](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/47298408171). [Raport](../../audits/distribution_theory_ch10_detail_2026-11-30.md). Dawny DT-10. [Źródło](../../chapters/pl/distribution_theory/10-dystrybucje-temperowane-i-fourier.tex).
 
 Kryterium ograniczoności rodzin w słabej-* i silnej topologii, zgodność transformaty dystrybucyjnej z całkową w L1, przesunięcia i modulacje oraz transformaty fal płaskich. Pełna charakterystyka mnożników przestrzeni Schwartza (również konieczność warunku wzrostu) i konstrukcja silnej aproksymacji dystrybucji temperowanych funkcjami testowymi z oszacowaniem O(1/n). Odwracalne liniowe zmiany współrzędnych, transformata wielomianu oraz wzór na transformatę splotu dystrybucji temperowanej z dystrybucją o zwartym nośniku wraz z uzasadnieniem zamiany całki i parowania.
 
