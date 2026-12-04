@@ -5,6 +5,17 @@ These instructions apply to **all Polish-language mathematical manuscripts** in 
 Refer to [the Polish terminology standard](docs/pl/standardy_terminologiczne.md) for detailed rules.
 
 
+## Obowiązkowy start i wznowienie każdej sesji pracy nad skryptami
+
+Na początku każdego nowego czatu, wznowienia audytu lub zadania tworzenia albo poprawiania tekstu matematycznego odczytaj aktualną wersję niniejszego pliku z gałęzi roboczej oraz poniższe dokumenty. Nie polegaj wyłącznie na pamięci rozmów ani historycznych raportach. Reguła obowiązuje również przy skrótowym poleceniu kontynuacji.
+
+- `application/docs/MATHEMATICAL_WRITING_GRANULARITY_STANDARD.md` — standard DG-01, konstrukcja tekstu, dowody, przykłady i rysunki.
+- `docs/pl/standardy_terminologiczne.md`, `docs/pl/CI_STANDARDY_MATEMATYCZNE.md` — terminologia, notacja, całki i reguły kontroli CI.
+- `docs/pl/AUDYT_SZCZEGOLOWOSCI_GLOBALNY.md`, `docs/pl/AUDYT_PRZYKLADOW.md` — pełny audyt 2+1, osobny status E0–E3 i kolejka przykładów.
+- Plan globalny, właściwy plan lokalny, aktualne rejestry audytowe i odpowiednie reguły szczegółowe (np. standard kodu przy listingach).
+
+Przed zaliczeniem etapu porównaj aktualne bloby źródła i zależności z dowodami audytu. Jeśli dokumenty lub źródła nie są dostępne, zgłoś blokadę i nie przyznawaj niepotwierdzonego statusu. W razie wznowienia po zmianach stosuj aktualne zasady, a nie automatycznie poprzedni licznik.
+
 ## Mandatory global library roadmap and audit inventory
 
 Before adding, moving, splitting, merging, auditing or retiring mathematical material, consult [the global library plan](docs/pl/PLAN_GLOBALNY_BIBLIOTEKI_MATEMATYCZNEJ.md), [the chapter inventory](catalog/global_library_inventory.json), and the relevant local plan and audit reports. Search for the existing definition, theorem and proof across active and archived sources, identify its canonical owner, verify the hypotheses, source blob and audit status, and reuse stable labels and proofs. Do not equate the presence of a report or historical CI PASS with a current verified chapter. Preserve dependencies during migration and withdraw the old source only after the target, references, tests, CI and PDF have been checked. Update the roadmap or inventory with actual decisions, changed scope and verified audit evidence; leave unknown status explicit. The global plan does not authorize optional new topics or migrations listed as proposals.
