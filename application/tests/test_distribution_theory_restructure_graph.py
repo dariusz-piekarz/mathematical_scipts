@@ -82,6 +82,17 @@ class DistributionRestructureGraphTest(unittest.TestCase):
         key = "target_path" if plan["status"] == "active" else "candidate_path"
         # The baseline was extracted from the pre-activation revision.
         # It remains independently checkable after removing obsolete files.
+        # A later migration can relocate an inherited target without
+        # deleting its reading edge. Keep the historical baseline intact
+        # and accept only an exact qualified alias registered in the Atlas.
+        alias_config = json.loads((ROOT / "application/config/ALIASY_PO_SCALENIACH.json")
+                                  .read_text(encoding="utf-8"))
+        aliases = {
+            a["old_document"] + "::" + a["old_label"]:
+            a["target_document"] + "::" + a["target_label"]
+            for a in alias_config["qualified_label_aliases"]
+        }
+
         for chapter in migration["chapters"]:
             old_id = chapter["id"]
             links = set(baseline[old_id])
@@ -94,8 +105,12 @@ class DistributionRestructureGraphTest(unittest.TestCase):
             self.assertTrue(successors, old_id)
             combined = "\n".join((ROOT / r[key]).read_text(encoding="utf-8")
                                  for r in successors)
-            self.assertLessEqual(links, set(re.findall(r"\\atlasref\{([^}]+)\}", combined)),
-                                 old_id)
+            actual = set(re.findall(r"\\atlasref\{([^}]+)\}", combined))
+            missing = links - actual
+            if plan["status"] == "active":
+                missing = {link for link in missing
+                           if aliases.get(link) not in actual}
+            self.assertFalse(missing, (old_id, missing))
         for old, qualified, new in (
             ("DT-01", "PDE-08::thm:pde8-inversion", "DT-09"),
             ("DT-04", "PDE-07::def:pde7-derivative", "DT-05"),
