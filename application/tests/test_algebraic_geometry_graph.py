@@ -5,7 +5,7 @@ import sqlite3
 from contextlib import closing
 import tempfile
 import unittest
-from tests.canonical_migration_fixture import ALIASES, canonical_owner, reference_status
+from tests.canonical_migration_fixture import ALIASES, canonical_owner, reference_status, reading_literal
 
 from backend.graph_coverage import graph_coverage
 from backend.latex_parser import build_database, module_id
@@ -72,14 +72,7 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                 edges = {(e["source"], e["target"]): e for e in graph_coverage(con)["edges"]}
                 for original_source, original_target, label in expected:
                     source, target = canonical_owner(original_source), canonical_owner(original_target)
-                    # ALG-03 now names the current owner explicitly (a2cdb618a).
-                    # Keep AA-40 above as the historical identity used to derive
-                    # the owner; AA-24 in the literal must not undergo the old
-                    # AA-24 -> TG-05 cutover a second time.
-                    literal = ("AA-24::" + label
-                               if (original_source, original_target, label) ==
-                               ("ALG-03", "AA-40", "aa:prz:integral-cusp-normalization")
-                               else original_target + "::" + label)
+                    literal = reading_literal(original_source, original_target, label)
                     with self.subTest(source=source, target=target, label=label):
                         rows = con.execute(
                             "SELECT status,target_document,target_entity "

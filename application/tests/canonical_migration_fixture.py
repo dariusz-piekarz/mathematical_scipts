@@ -86,6 +86,21 @@ ALGEBRA_CUTOVER = {
 
 CAT_TO_KAT = {"CAT-23": "KAT-23", "CAT-24": "KAT-24"}
 
+# These sources now cite the current chapter explicitly. Keep this table
+# separate from historical owner cutovers: present AA-24 is not old AA-24.
+CURRENT_READING_LITERALS = {
+    ("ALG-03", "AA-40", "aa:prz:integral-cusp-normalization"): "AA-24",
+    ("ALG-04", "AA-40", "aa:ch:integral-extensions"): "AA-24",
+    ("ALG-04", "AA-38", "aa:tw:noether-normalization"): "AA-22",
+    ("ALG-04", "AA-39", "aa:def:krull-dimension"): "AA-23",
+    ("ALG-04", "AA-37", "aa:tw:transcendence-degree"): "AA-21",
+    ("RTPC-28", "ME-25", "thm:lebesgue-diff-25"): "GMT-02",
+}
+
+
+def reading_literal(source, historical_target, label):
+    return CURRENT_READING_LITERALS.get((source, historical_target, label), historical_target) + "::" + label
+
 
 def canonical_owner(document):
     return ME_TO_GMT.get(document, ALGEBRA_CUTOVER.get(document, CAT_TO_KAT.get(document, document)))

@@ -13,7 +13,7 @@ from fastapi import HTTPException
 from backend.generator import closure
 from backend.label_registry import Owner, resolve
 from backend.latex_parser import build_database, parse_document, module_id
-from tests.canonical_migration_fixture import ALIASES, canonical_owner, reference_status, assert_reference_targets
+from tests.canonical_migration_fixture import ALIASES, canonical_owner, reference_status, assert_reference_targets, reading_literal
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -126,7 +126,7 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
                     " LEFT JOIN entities t ON r.target_entity=t.id"
                     " WHERE r.command='atlasref' AND r.source_document LIKE 'ALG-%'"
                 ).fetchall()
-                expected = {(s, dst + "::" + lab, canonical_owner(dst)) for s, labels in expected_labels.items()
+                expected = {(s, reading_literal(s, dst, lab), canonical_owner(dst)) for s, labels in expected_labels.items()
                             for lab, dst in labels.items()}
                 found = {(r["source_document"], r["target_label"], r["target_document"])
                          for r in rows}

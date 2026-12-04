@@ -5,7 +5,7 @@ import sqlite3
 import tempfile
 import unittest
 
-from tests.canonical_migration_fixture import ALIASES, canonical_owner, reference_status
+from tests.canonical_migration_fixture import ALIASES, canonical_owner, reference_status, reading_literal
 from backend.graph_coverage import graph_coverage, reading_reference_issues
 from backend.latex_parser import build_database, module_id
 
@@ -200,7 +200,7 @@ class GraphCoverageTest(unittest.TestCase):
                             "SELECT status,target_document,target_entity "
                             "FROM references_tex WHERE source_document=? "
                             "AND command='atlasref' AND target_label=?",
-                            (source, original_target + "::" + label),
+                            (source, reading_literal(original_source, original_target, label)),
                         ).fetchall()
                         # Repeated references in separate proofs are valid.
                         # Require every source occurrence, not merely one row.
@@ -214,7 +214,7 @@ class GraphCoverageTest(unittest.TestCase):
                         self.assertGreater(count, 0)
                         self.assertEqual(len(rows), count)
                         for status, owner, entity in rows:
-                            self.assertEqual(status, reference_status(original_target + "::" + label, target))
+                            self.assertEqual(status, reference_status(reading_literal(original_source, original_target, label), target))
                             self.assertEqual(owner, target)
                             self.assertIsNotNone(entity)
                             self.assertEqual(con.execute(
@@ -271,11 +271,11 @@ class GraphCoverageTest(unittest.TestCase):
                             "SELECT status,target_document,target_entity "
                             "FROM references_tex WHERE source_document=? "
                             "AND command='atlasref' AND target_label=?",
-                            (source, original_target + "::" + label),
+                            (source, reading_literal(original_source, original_target, label)),
                         ).fetchall()
                         self.assertEqual(len(rows), 1)
                         status, owner, entity = rows[0]
-                        self.assertEqual(status, reference_status(original_target + "::" + label, target))
+                        self.assertEqual(status, reference_status(reading_literal(original_source, original_target, label), target))
                         self.assertEqual(owner, target)
                         self.assertIsNotNone(entity)
                         self.assertEqual(con.execute(
@@ -327,11 +327,11 @@ class GraphCoverageTest(unittest.TestCase):
                             "SELECT status,target_document,target_entity "
                             "FROM references_tex WHERE source_document=? "
                             "AND command='atlasref' AND target_label=?",
-                            (source, original_target + "::" + label),
+                            (source, reading_literal(original_source, original_target, label)),
                         ).fetchall()
                         self.assertEqual(len(rows), 1)
                         status, owner, entity = rows[0]
-                        self.assertEqual(status, reference_status(original_target + "::" + label, target))
+                        self.assertEqual(status, reference_status(reading_literal(original_source, original_target, label), target))
                         self.assertEqual(owner, target)
                         self.assertIsNotNone(entity)
                         self.assertEqual(con.execute(
@@ -391,11 +391,11 @@ class GraphCoverageTest(unittest.TestCase):
                             "SELECT status,target_document,target_entity "
                             "FROM references_tex WHERE source_document=? "
                             "AND command='atlasref' AND target_label=?",
-                            (source, original_target + "::" + label),
+                            (source, reading_literal(original_source, original_target, label)),
                         ).fetchall()
                         self.assertEqual(len(rows), 1)
                         status, owner, entity = rows[0]
-                        self.assertEqual(status, reference_status(original_target + "::" + label, target))
+                        self.assertEqual(status, reference_status(reading_literal(original_source, original_target, label), target))
                         self.assertEqual(owner, target)
                         self.assertIsNotNone(entity)
                         self.assertEqual(con.execute(
@@ -451,11 +451,11 @@ class GraphCoverageTest(unittest.TestCase):
                             "SELECT status,target_document,target_entity "
                             "FROM references_tex WHERE source_document=? "
                             "AND command='atlasref' AND target_label=?",
-                            (source, original_target + "::" + label),
+                            (source, reading_literal(original_source, original_target, label)),
                         ).fetchall()
                         self.assertEqual(len(rows), 1)
                         status, owner, entity = rows[0]
-                        self.assertEqual(status, reference_status(original_target + "::" + label, target))
+                        self.assertEqual(status, reference_status(reading_literal(original_source, original_target, label), target))
                         self.assertEqual(owner, target)
                         self.assertIsNotNone(entity)
                         self.assertEqual(con.execute(
