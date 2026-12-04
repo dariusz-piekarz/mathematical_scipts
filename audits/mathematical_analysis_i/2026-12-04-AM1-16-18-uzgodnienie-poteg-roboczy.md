@@ -1,6 +1,6 @@
 # Uzgodnienie potęg rzeczywistych w AM1-16 i AM1-18 — projekt roboczy
 
-04.12.2026. Kanoniczna konstrukcja: AM1-07, blob f9e23f4fff1c6f56e3aab607902115f3438ddfa3. Źródła do zmiany: AM1-16 71148250c7818c973c3aa7e3339f84df9fe31a61, AM1-18 929a97ca46be66c36d5de9a81933116c74678e13. Zależności: AM1-03 52c71bc1d79fafd7be79c27646a4bc2288466f76; AM1-15 5a5c2521cb77109af14e9040ab6ed9901525cc45. Nie zmieniono źródeł. Zachować trzy dotychczasowe etykiety, nie dodawać przykładów. Zachować konwencję 0^0=1 dla ustalonego wykładnika 0 i odrębne znaczenie symbolu nieoznaczonego.
+04.12.2026. Kanoniczna konstrukcja: AM1-07, blob f9e23f4fff1c6f56e3aab607902115f3438ddfa3. Źródła do zmiany: AM1-16 71148250c7818c973c3aa7e3339f84df9fe31a61, AM1-18 929a97ca46be66c36d5de9a81933116c74678e13; AM1-25 5520fec511f6801011e06754d870c7452ae5be12 (wyłącznie odsyłacz). Zależności: AM1-03 52c71bc1d79fafd7be79c27646a4bc2288466f76; AM1-15 5a5c2521cb77109af14e9040ab6ed9901525cc45. Nie zmieniono źródeł. Zachować trzy dotychczasowe etykiety, nie dodawać przykładów. Zachować konwencję 0^0=1 dla ustalonego wykładnika 0 i odrębne znaczenie symbolu nieoznaczonego.
 
 ## AM1-16
 
@@ -32,15 +32,21 @@ Niech $t_j\ge0$ oraz $t_j\to t\ge0$. Dla $t>0$ od pewnego indeksu $t_j>0$, a ci�
 \end{proof}
 ```
 
-W przykładzie ma1:ex:uniform-no-holder zastąpić zdanie zaczynające się „Jak w dowodzie lematu...” następującym rachunkiem, zachowując dalszą część dowodu:
+W przykładzie ma1:ex:uniform-no-holder zastąpić fragment od zdania „Dla dowolnego...” (po zdaniu o twierdzeniu Heinego–Cantora) do końca przykładu poniższym rachunkiem. Zachować etykietę i zakończenie środowiska:
 
 ```latex
-Ponieważ $0<2^{-n^2}<1$ i $1/m<\alpha$, twierdzenie \ref{ma1:thm:real-power-order} daje
+Dla dowolnego $\alpha\in(0,1]$ z własności Archimedesa wybieramy $m\in\N_+$ takie, że $1/m<\alpha$. Ponieważ $0<2^{-n^2}<1$ i $1/m<\alpha$, twierdzenie \ref{ma1:thm:real-power-order} daje
 \[
  (2^{-n^2})^\alpha\le (2^{-n^2})^{1/m}
  =2^{-n^2/m}\le 2^{-n}\qquad(n\ge m).
 \]
-Równość wynika z prawa iterowania potęg \ref{ma1:cor:real-power-iteration}, a ostatnia nierówność z $-n^2/m\le -n$ i rosnącego charakteru potęg o podstawie $2$.
+Równość wynika z prawa iterowania potęg \ref{ma1:cor:real-power-iteration}, a ostatnia nierówność z $-n^2/m\le -n$ i rosnącego charakteru potęg o podstawie $2$. Dla $n\ge m$ iloraz
+\[
+ \frac{|f(2^{-n^2})-f(0)|}{(2^{-n^2})^\alpha}
+ \ge \frac{2^n}{n}
+ \ge \frac{n-1}{2}
+\]
+(przy $n\ge2$). Ostatnie oszacowanie wynika z rozwinięcia iloczynu $n$ nawiasów $(1+1)$: składniki powstałe przez wybór drugiej jedynki z dokładnie dwóch nawiasów dają $n(n-1)/2$, a pozostałe są dodatnie. Prawa strona jest nieograniczona, więc nie istnieje stała H\"oldera dla żadnego $\alpha\in(0,1]$.
 ```
 
 ## AM1-18
@@ -53,6 +59,7 @@ Potęgi rzeczywiste określiliśmy już w definicji \ref{ma1:def:real-power-supr
 
 \begin{definicja}
 \label{ma1:def:real-powers}
+Dla $a>0$ oraz $x\in\R$ zapis $a^x$ oznacza potęgę z definicji \ref{ma1:def:real-power-supremum}; jej reprezentację za pomocą $\exp$ i $\log$ podaje następne twierdzenie.
 Dla $a>0$, $a\ne1$, oraz $u>0$ definiujemy logarytm o podstawie $a$ wzorem
 \[
  \log_a u=\frac{\log u}{\log a}.
@@ -106,9 +113,15 @@ Obie tożsamości, wraz z dziedzinami funkcji, dowodzą bijektywności i identyf
 Dla podstawy zerowej zachowujemy ustalenia z AM1-07: $0^x=0$ dla $x>0$, $0^0=1$ dla ustalonego wykładnika $0$, a dla $x<0$ potęga zera nie jest określona. Wzór $a^x=\exp(x\log a)$ dotyczy wyłącznie podstaw dodatnich. Ciągłość funkcji $a\mapsto a^x$ na $[0,+\infty)$ dla ustalonego $x>0$ wynika z twierdzenia \ref{ma1:thm:real-power-joint-limit} przy $a>0$ i twierdzenia \ref{ma1:thm:real-power-boundary-limits} przy $a=0$, po zastosowaniu kryterium ciągłości \ref{ma1:thm:continuity-sequential}.
 ```
 
+## AM1-25 — korekta celu odsyłacza
+
+W dowodzie dotyczącym wypukłości funkcji potęgowej zamienić wyłącznie
+`(definicja \ref{ma1:def:real-powers})` na `(twierdzenie \ref{ma1:thm:power-laws})`.
+Zachować pozostały odsyłacz do praw potęgowania w nierówności Younga. W 36 aktywnych rozdziałach AM1 pozostałe użycia trzech etykiet są w AM1-16 (ciągłość przy zerze i przedłużanie funkcji Höldera) oraz w zastępowanym fragmencie AM1-18; oba zastosowania ciągłości pozostają poprawne.
+
 ## Kontrola przed audytem
 
-- Zachowujemy zakres wszystkich trzech etykiet: holder-powers, real-powers, power-laws. Dawne dowody praw potęg pozostają w AM1-07, nie są odtwarzane.
+- Zachowujemy trzy etykiety, korygując cel odsyłacza w AM1-25; holder-powers, real-powers, power-laws. Dawne dowody praw potęg pozostają w AM1-07, nie są odtwarzane.
 - Nowy dowód tożsamości z exp przebiega dla całkowitych, wymiernych i dowolnych rzeczywistych wykładników, nie zakłada tożsamości z góry; obejmuje także a=1, x=0, x<0 i 0<a<1.
 - Uzgadniamy konwencję dotyczącą 0^0 z AM1-03/07, nie rozszerzamy logarytmu na niedodatnie podstawy.
-- Przed integracją wykonać audyty 2+1, kontrolę odsyłaczy i wszystkich zastosowań starych etykiet oraz sprawdzić, czy skrócenie dowodu ma1:lem:holder-powers nie usuwa wyniku używanego później. CI, PDF, E3 otwarte.
+- Pierwszy audyt rozwojowy: wykryto konieczność korekty celu odsyłacza w AM1-25 i jawnego wyboru dodatniego m; doprecyzowano oszacowanie w istniejącym kontrprzykładzie. Licznik czystych audytów 0/3. Kontrola odsyłaczy między skryptami i regresji technicznej otwarta. CI, PDF, E3 otwarte.
