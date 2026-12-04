@@ -292,6 +292,17 @@ globalThis.atlasRPFigures={
     const initial=compute([.75,6]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,1],title:"t"},yaxis:{domain:[.55,1],title:"Trajektorie"},xaxis2:{anchor:"y2",title:"Poziom dyadyczny n",dtick:1},yaxis2:{domain:[0,.35],title:"Energia",type:"log"}},controls:[{label:"Wykładnik α",min:.25,max:1.5,step:.05,value:.75},{label:"Podział dyadyczny",options:levels.map(value=>({value,label:String(2**value)+" przedziałów"})),min:1,max:12,step:1,value:6}],compute};
   },
+  "rp3_15_wiener_functionals.html":()=>{
+    const N=600,t=Array.from({length:N+1},(_,i)=>i/N);
+    const compute=([seedValue,kind])=>{
+      let seed=Number(seedValue)>>>0;const u=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const w=[0],m=[0],a=[0],l=[0];for(let i=1;i<=N;i++){const p=w[i-1],q=p+Math.sqrt(-2*Math.log(u())/N)*Math.cos(2*Math.PI*u());w.push(q);m.push(Math.max(m[i-1],q));a.push(a[i-1]+(p+q)/(2*N));const fraction=p>=0&&q>=0?1:p<=0&&q<=0?0:p>0?p/(p-q):q/(q-p);l.push(l[i-1]+fraction/N);}
+      const k=Number(kind),values=[m,a,l][k],names=["Maksimum bieżące","Całka po trajektorii","Czas przebywania powyżej zera"];
+      return {data:[{type:"scatter",mode:"lines",x:t,y:w,name:"Wₜ"},{type:"scatter",mode:"lines",x:t,y:values,name:names[k],xaxis:"x2",yaxis:"y2"}],title:names[k]+" — wartość końcowa (przybliżona): "+values[N].toFixed(4)};
+    };
+    const initial=compute([1,0]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y"},yaxis:{domain:[.5,1],title:"Wₜ"},xaxis2:{anchor:"y2",title:"Czas t"},yaxis2:{domain:[0,.34],title:"Funkcjonał"}},controls:[{label:"Realizacja",min:1,max:10,step:1,value:1,options:Array.from({length:10},(_,i)=>({value:i+1,label:String(i+1)}))},{label:"Funkcjonał",min:0,max:2,step:1,value:0,options:[{value:0,label:"Maksimum"},{value:1,label:"Całka"},{value:2,label:"Czas przebywania"}]}],compute};
+  },
   "rp3_13_jump_ou.html":()=>{
     const T=8,N=800,t=Array.from({length:N+1},(_,i)=>T*i/N);
     const compute=([a,lambda,b])=>{
