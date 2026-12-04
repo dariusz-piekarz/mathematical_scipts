@@ -237,6 +237,7 @@ function buildProsePreview(container, source, moduleId) {
         if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-11' && value.replace(/\\_/g,'_')==='rp3_11_poisson_measure.html'){flush();addAtlasPlotHost(parent(),'rp3_11_poisson_measure.html',moduleId,'atlas');continue;}
         if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-12' && value.replace(/\\_/g,'_')==='rp3_12_jump_ito.html'){flush();addAtlasPlotHost(parent(),'rp3_12_jump_ito.html',moduleId,'atlas');continue;}
         if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-13' && value.replace(/\\_/g,'_')==='rp3_13_jump_ou.html'){flush();addAtlasPlotHost(parent(),'rp3_13_jump_ou.html',moduleId,'atlas');continue;}
+        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-15' && value.replace(/\\_/g,'_')==='rp3_15_wiener_functionals.html'){flush();addAtlasPlotHost(parent(),'rp3_15_wiener_functionals.html',moduleId,'atlas');continue;}
         if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-07' && value.replace(/\\_/g,'_')==='rp3_07_feynman_kac.html'){flush();addAtlasPlotHost(parent(),'rp3_07_feynman_kac.html',moduleId,'atlas');continue;}
         if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-06' && value.replace(/\\_/g,'_')==='rp3_euler_maruyama.html'){flush();addAtlasPlotHost(parent(),'rp3_euler_maruyama.html',moduleId,'atlas');continue;}
         if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-05' && value.replace(/\\_/g,'_')==='rp3_05_geometric_brownian.html'){flush();addAtlasPlotHost(parent(),'rp3_05_geometric_brownian.html',moduleId,'atlas');continue;}
@@ -397,6 +398,7 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   'rp3_11_poisson_measure.html':'Losowa miara skoków i kompensacja',
   'rp3_12_jump_ito.html':'Poprawka skokowa we wzorze Itô',
   'rp3_13_jump_ou.html':'Skokowy proces Ornsteina–Uhlenbecka',
+  'rp3_15_wiener_functionals.html':'Funkcjonały trajektorii Wienera',
   'rp3_07_feynman_kac.html':'Formuła Feynmana–Kaca dla równania ciepła',
   'rp3_euler_maruyama.html':'Metoda Eulera–Maruyamy',
   'rp3_05_geometric_brownian.html':'Geometryczny ruch Browna',
