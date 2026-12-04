@@ -17,7 +17,28 @@ const rpContinuousFigure=(title,controls,distribution)=>{
   const initial=compute(controls.map(c=>c.value));
   return {data:initial.data,layout:{title:{text:title},xaxis:{domain:[0,.44],title:"x"},yaxis:{title:"f(x)",rangemode:"tozero"},xaxis2:{domain:[.56,1],anchor:"y2",title:"x"},yaxis2:{anchor:"x2",range:[0,1.05],title:"F(x)"},showlegend:false,margin:{l:55,r:20,t:50,b:55}},controls,compute};
 };
+const rpLogGamma=z=>{
+  const p=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];
+  if(z<.5)return Math.log(Math.PI)-Math.log(Math.sin(Math.PI*z))-rpLogGamma(1-z);
+  z--;let a=.9999999999998099;for(let i=0;i<p.length;i++)a+=p[i]/(z+i+1);
+  const t=z+7.5;return .5*Math.log(2*Math.PI)+(z+.5)*Math.log(t)-t+Math.log(a);
+};
+const rpGammaP=(a,x)=>{
+  if(x<=0)return 0;
+  const factor=Math.exp(a*Math.log(x)-x-rpLogGamma(a));
+  if(x<a+1){let term=1/a,sum=term;for(let n=1;n<1000;n++){term*=x/(a+n);sum+=term;if(Math.abs(term)<Math.abs(sum)*1e-14)break;}return factor*sum;}
+  const tiny=1e-300;let b=x+1-a,c=1/tiny,d=1/b,h=d;
+  for(let n=1;n<1000;n++){const an=-n*(n-a);b+=2;d=an*d+b;if(Math.abs(d)<tiny)d=tiny;c=b+an/c;if(Math.abs(c)<tiny)c=tiny;d=1/d;const delta=d*c;h*=delta;if(Math.abs(delta-1)<1e-14)break;}
+  return 1-factor*h;
+};
+const rpGammaDistribution=(a,lambda)=>{
+  const hi=(a+10*Math.sqrt(a)+10)/lambda;
+  const x=[-hi*.05,0,...Array.from({length:600},(_,i)=>hi*((i+1)/600)**2)];
+  return {x,density:v=>v<0?0:v===0?(a<1?Infinity:a===1?lambda:0):Math.exp(a*Math.log(lambda)+(a-1)*Math.log(v)-lambda*v-rpLogGamma(a)),cdf:v=>rpGammaP(a,lambda*v)};
+};
 globalThis.atlasRPFigures={
+  "rp1_06_gamma.html":()=>rpContinuousFigure("Rozkład gamma",[{label:"Kształt α",min:.25,max:10,step:.25,value:2},{label:"Intensywność λ",min:.25,max:5,step:.25,value:1}],([a,lambda])=>rpGammaDistribution(a,lambda)),
+
   "rp1_06_normal.html":()=>rpContinuousFigure("Rozkład normalny",[{label:"Średnia μ",min:-3,max:3,step:.25,value:0},{label:"Odchylenie standardowe σ",min:.25,max:2,step:.25,value:1}],([mu,sigma])=>{
     const x=Array.from({length:881},(_,i)=>-11+22*i/880);
     const erf=z=>{if(z===0)return 0;const s=Math.sign(z),a=Math.abs(z),t=1/(1+.3275911*a);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-a*a));};
