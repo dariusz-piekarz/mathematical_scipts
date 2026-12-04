@@ -151,5 +151,20 @@ globalThis.atlasRPFigures={
     };
     const initial=compute([2,.4,1]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",title:"t"},yaxis:{domain:[.58,1],title:"Wₜ"},xaxis2:{anchor:"y2",title:"u ∈ [0,1]"},yaxis2:{domain:[0,.4],title:"(Wₛ₊ₕᵤ − Wₛ)/√h"}},controls:[{label:"Skala dyadyczna",options:Array.from({length:6},(_,i)=>({value:i,label:"h = 1/"+2**i})),min:0,max:5,step:1,value:2},{label:"Położenie przedziału",min:0,max:1,step:.05,value:.4},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+  },
+
+  "rp2_08_brownian.html":()=>{
+    const compute=([d,T,j])=>{
+      let seed=12345+7919*(j-1);
+      const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const normal=()=>Math.sqrt(-2*Math.log(uniform()))*Math.cos(2*Math.PI*uniform());
+      const x=[0],y=[0],z=[0],n=Math.round(200*T);
+      for(let i=1;i<=n;i++){x.push(x[i-1]+normal()/Math.sqrt(200));y.push(y[i-1]+normal()/Math.sqrt(200));z.push(z[i-1]+normal()/Math.sqrt(200));}
+      const trace=d===3?{type:"scatter3d",x,y,z}:{type:"scatter",x,y};
+      const end=d===3?{type:"scatter3d",x:[x[n]],y:[y[n]],z:[z[n]]}:{type:"scatter",x:[x[n]],y:[y[n]]};
+      return {data:[{...trace,mode:"lines",line:{width:3},name:"Trajektoria"},{...end,mode:"markers",marker:{size:6},name:"Bₜ"}],title:"Ruch Browna — d = "+d+", t = "+T.toFixed(2)};
+    };
+    const initial=compute([3,5,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"B¹",scaleanchor:"y"},yaxis:{title:"B²"},scene:{aspectmode:"data",xaxis:{title:"B¹"},yaxis:{title:"B²"},zaxis:{title:"B³"}}},controls:[{label:"Wymiar",options:[{value:2,label:"2D"},{value:3,label:"3D"}],min:2,max:3,step:1,value:3},{label:"Czas t",min:.1,max:10,step:.1,value:5},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
   }
 };
