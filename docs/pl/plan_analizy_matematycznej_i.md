@@ -128,3 +128,7 @@ Ten punkt ma pierwszeństwo przed wcześniejszym planem AM1-18: nie definiujemy 
 ## Wyjątek AM I — audyt przed integracją (04.12.2026)
 
 Decyzja użytkownika: każdy nowy fragment konstrukcji funkcji elementarnych opracować poza aktywnymi rozdziałami, w roboczych dokumentach audytowych. Przeprowadzić dwa kolejne czyste pełne audyty i oddzielny krytyczny audyt potwierdzający na niezmienionej treści i aktualnych zależnościach. Poprawka merytoryczna zeruje licznik. Dopiero wtedy zintegrować identyczną treść ze skryptem, zweryfikować diff, pierwsze użycia, etykiety, zależności oraz kontekst. Jeśli integracja zmienia znaczenie lub zależności, ponowić audyt dotkniętego zakresu; bez automatycznego zaliczenia całego rozdziału. CI i PDF po integracji; E3 pozostaje odrębne. Nie zmieniamy globalnego standardu DG-01 ani 2+1. Pierwszy fragment roboczy: `audits/mathematical_analysis_i/2026-12-04-AM1-01-potegi-naturalne-roboczy.md`.
+
+## Organizacja iteracji audytowych — 04.12.2026
+
+Decyzja użytkownika: od następnego fragmentu konstrukcji funkcji elementarnych grupować dwa pełne czyste audyty i osobny sceptyczny audyt potwierdzający (2+1) w jednej iteracji roboczej, o ile zakres i dostępność narzędzi pozwalają. Odczyty mają pozostać odrębnymi czynnościami na tym samym blobie i zależnościach, z osobną dokumentacją wyników. Poprawki wymagające ponownej stabilizacji zerują licznik; nie przyznawać statusu bez wykonania każdego odczytu. Integracja identycznego zatwierdzonego tekstu możliwa w tej samej iteracji. CI, PDF i odbiór E3 odrębne.
