@@ -14,6 +14,9 @@ on:
       - 'sources/pl/operator_theory_migration_archive/31-*.tex'
       - 'catalog/operator_theory_af31_preflight.json'
       - 'application/tests/test_operator_theory_af31_migration.py'
+      - 'application/tests/test_latex_parser.py'
+      - 'application/backend/latex_parser.py'
+      - 'chapters/pl/mathematical_analysis_ii/12-*.tex'
       - 'tools/tests/test_functional_analysis_ch31.py'
       - '.github/workflows/functional-analysis-ch31.yml'
   workflow_dispatch:
@@ -29,6 +32,9 @@ jobs:
         run: python3 tools/tests/test_functional_analysis_ch31.py
       - name: Verify migration inventory and references
         run: python3 application/tests/test_operator_theory_af31_migration.py
+      - name: Verify OP13 parser regression
+        working-directory: application
+        run: python3 -m unittest tests.test_latex_parser.ParserTests.test_operator_theory_thirteenth_chapter_references -v
       - name: Compile actual OP master
         uses: xu-cheng/latex-action@v3
         with:
