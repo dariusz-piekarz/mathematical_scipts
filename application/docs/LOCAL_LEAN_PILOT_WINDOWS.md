@@ -94,6 +94,39 @@ nowego przygotowania. Pełny kontekst nie jest automatycznie skracany do
 limitu modelu: dokładne żądanie każdego przypadku wymaga osobnego wyboru
 kontekstu i kontroli zachowania definicji, dziedzin oraz hipotez.
 
+## Jawny wybór kontekstu pojedynczego żądania
+
+`scripts.prepare_local_lean_request` przygotowuje osobny raport dla jednego
+z czterech przypadków. Ponownie odczytuje indeks tylko do odczytu i sprawdza
+kanoniczne źródło przez `prepare_case`. Wymaga `--module`, `--label`,
+`--expected-document-sha256` (skrót indeksowanego tekstu) oraz
+`--expected-file-sha256` (skrót fizycznych bajtów), odczytanych z aktualnego
+pakietu powyżej. Zmiana któregokolwiek źródła wymaga ponownego wyboru.
+
+Kontekst wskazuje się przez powtarzane `--context-lines PIERWSZY:OSTATNI`.
+Numery są włączne, liczone od 1 w bieżącym rozdziale. Zakresy muszą być
+uporządkowane, rozłączne i poza zakresem twierdzenia, które zawsze trafia
+do wejścia w całości. Najwyżej 16 zakresów; nie ma automatycznego skracania
+ani dobierania definicji. Alternatywa `--no-context` jawnie zapisuje pusty
+kontekst i również pozostawia obowiązek recenzji semantycznej.
+`--out` wskazuje nowy raport; istniejący plik nie zostanie nadpisany.
+Pełna składnia: `python -m scripts.prepare_local_lean_request --help`.
+
+Pole `input` zawiera dokładny planowany tekst wejścia: instrukcję, całe
+twierdzenie oraz wybrane wiersze z ich położeniem. Limit 32 768 bajtów UTF-8
+obejmuje wszystkie te składniki wraz z serializacją JSON. Raport zapisuje
+`input_bytes`, `input_sha256`, powiązanie ze źródłem i identyfikator zależny
+od wyboru kontekstu oraz fizycznego pliku. Zewnętrzny raport nie jest
+tekstem dla modelu. Przyszły transport musi osobno ograniczyć pełną
+kopertę protokołu i ponownie zweryfikować aktualność źródeł.
+
+To narzędzie przygotowawcze offline: `prepared_only`,
+`semantic_review=required`, `execution_allowed=false`, `certificate=false`.
+Nie potwierdza kompletności definicji i hipotez, nie wywołuje modelu,
+nie kompiluje Lean i nie odblokowuje istniejących adapterów. Dla rzeczywistej
+próby nadal trzeba sprawdzić semantykę każdego wybranego kontekstu oraz
+spełnić warunki izolacji i odbioru opisane poniżej.
+
 ## Krok wymagający działania administratora
 
 Według [instrukcji Microsoft](https://learn.microsoft.com/en-us/windows/wsl/install)
