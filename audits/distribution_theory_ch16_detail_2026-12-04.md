@@ -35,3 +35,9 @@
 - Wnioski: minimalna domknięta otoczka wypukła dla T≠0; K={−1,1} i δ_0, graniczna kula R=0. Przykłady: znak (iz)^β, przypadek β=0, dokładny nośnik pochodnej Diraca uzyskany funkcją testową z zadanym lokalnym wielomianem; transformata przedziału, usuwalność osobliwości w zerze, wzrost i dokładny nośnik. Bez koniecznych korekt.
 - Statycznie: 10 unikatowych etykiet, wszystkie 25 odsyłaczy mają istniejące cele, środowiska zbilansowane, wszystkie całki z obszarami. 7 dowodów, 2 przykłady.
 - Matematyczne 2+1 PASS. Ostatni potwierdzony CI źródła: DT/HA, standardy, terminologia i AF PASS; testy aplikacji anulowane. Końcowa kompilacja, PDF i E3 pozostają otwarte.
+
+## Odbiór techniczny i przykładów — PASS
+
+- Workflow DT-16 [47319669303](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/47319669303) na commicie d9466e024ccbc09c2987c186567721385a8c647d: success; bramka standardów 47319668978: success. Artefakt 15832212271 zawiera dt16_audit.pdf i log.
+- PDF pobrano i wyrenderowano wszystkie strony DT-16 (130–135 w dokumencie liczącym 135 stron). Skontrolowano wzory, dowody obu implikacji PWS, podział stron, widoczne odsyłacze oraz przykłady 16.8 i 16.10. Brak obcięć, kolizji, brakujących znaków i niepoprawnych widocznych odsyłaczy. Ostatnia strona krótsza, zawiera drugi przykład w całości.
+- Odbiór przykładów: kontrprzykład niewypukłego K, pochodne Diraca, dokładny nośnik i transformata przedziału, wraz z granicą w zerze, sprawdzone w odczytach 2+1 na niezmienionym blobie. E3 na blobie `d165f9fbe2b766891a19e01333d1a4c114ea65b1` po potwierdzonym CI i kontroli PDF. Globalne testy aplikacji na commicie naprawczym anulowane; nie są przedmiotem tego odbioru.
