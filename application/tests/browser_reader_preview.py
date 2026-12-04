@@ -39,8 +39,11 @@ with sync_playwright() as pw:
         const images = [...document.querySelectorAll('#simplified .atlas-tikz-preview img')];
         return images.length === 2 && images.every(img => img.complete && img.naturalWidth > 0);
     }""", timeout=180000)
-    host29 = am29.locator('.atlas-plot-host')
-    assert host29.count() == 1, 'AM2-29 interactive host'
+    hosts29 = am29.locator('.atlas-plot-host')
+    assert sorted(hosts29.evaluate_all("els => els.map(el => el.dataset.plotId)")) == [
+        'am2_26_layers.html', 'am2_29_lebesgue.html'
+    ], 'AM2-29 interactive hosts'
+    host29 = am29.locator('[data-plot-id="am2_29_lebesgue.html"]')
     host29.locator('button').click()
     plot29 = host29.frame_locator('iframe').locator('#plot[data-ready=true]')
     plot29.wait_for(timeout=60000)
@@ -384,13 +387,19 @@ with sync_playwright() as pw:
             assert plot.evaluate('el => el.data.length > 0 && !!el._fullLayout')
             extra.locator('button').click()
             assert iframe.count() == 0
-    # AM II 34: slider cross-sections and the Gram area multiplier (moved from 26).
-    source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/34-miara-hausdorffa-i-calkowanie.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'AM2-34')", source)
-    hosts = box.locator('.atlas-plot-host')
-    assert hosts.count() == 2
-    for i, identifier in enumerate(('am2_26_layers.html', 'am2_26_gram.html')):
-        host = hosts.nth(i)
+    # AM II 29/34: horizontal sections now belong to Lebesgue integration;
+    # the Gram area multiplier remains in Hausdorff integration.
+    for i, (module, filename, identifier, expected_ids) in enumerate((
+        ('AM2-29', '29-calka-lebesguea-w-rn.tex', 'am2_26_layers.html',
+         ['am2_26_layers.html', 'am2_29_lebesgue.html']),
+        ('AM2-34', '34-miara-hausdorffa-i-calkowanie.tex', 'am2_26_gram.html',
+         ['am2_26_gram.html']),
+    )):
+        source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii' / filename).read_text(encoding='utf-8')
+        page.evaluate("([latex, code]) => renderSimplified(latex, code)", [source, module])
+        hosts = box.locator('.atlas-plot-host')
+        assert sorted(hosts.evaluate_all("els => els.map(el => el.dataset.plotId)")) == expected_ids, module
+        host = box.locator(f'[data-plot-id="{identifier}"]')
         assert host.locator('iframe').count() == 0
         host.locator('button').click()
         iframe = host.locator('iframe')
