@@ -292,6 +292,16 @@ globalThis.atlasRPFigures={
     const initial=compute([.75,6]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,1],title:"t"},yaxis:{domain:[.55,1],title:"Trajektorie"},xaxis2:{anchor:"y2",title:"Poziom dyadyczny n",dtick:1},yaxis2:{domain:[0,.35],title:"Energia",type:"log"}},controls:[{label:"Wykładnik α",min:.25,max:1.5,step:.05,value:.75},{label:"Podział dyadyczny",options:levels.map(value=>({value,label:String(2**value)+" przedziałów"})),min:1,max:12,step:1,value:6}],compute};
   },
+  "rp3_12_jump_ito.html":()=>{
+    const grid=Array.from({length:401},(_,i)=>-4+8*i/400);
+    const compute=([kind,x,z])=>{
+      const k=Number(kind),f=[v=>v*v,v=>Math.sin(v),v=>Math.exp(v)][k],df=[v=>2*v,v=>Math.cos(v),v=>Math.exp(v)][k];
+      const q=x+z,a=f(x),b=a+df(x)*z,c=f(q),lo=Math.min(x,q)-.5,hi=Math.max(x,q)+.5;
+      return {data:[{type:"scatter",mode:"lines",x:grid,y:grid.map(f),name:"f"},{type:"scatter",mode:"lines",x:[lo,hi],y:[a+df(x)*(lo-x),a+df(x)*(hi-x)],name:"Styczna",line:{dash:"dash"}},{type:"scatter",mode:"lines+markers",x:[x,q],y:[a,c],name:"Zmiana rzeczywista",line:{dash:"dot"}},{type:"scatter",mode:"lines+markers",x:[q,q],y:[b,c],name:"Poprawka skokowa",line:{width:5}}],title:"R = "+(c-b).toFixed(4)+"; Δf = "+(c-a).toFixed(4)+"; f′(x)z = "+(b-a).toFixed(4)};
+    };
+    const initial=compute([0,.5,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Argument",range:[-4,4]},yaxis:{title:"Wartość funkcji"}},controls:[{label:"Funkcja",options:[{value:0,label:"Kwadratowa"},{value:1,label:"Sinus"},{value:2,label:"Wykładnicza"}],min:0,max:2,step:1,value:0},{label:"Punkt x",min:-2,max:2,step:.1,value:.5},{label:"Skok z",min:-2,max:2,step:.1,value:1}],compute};
+  },
   "rp3_11_poisson_measure.html":()=>{
     const compute=([lambda,b])=>{
       let seed=24680;const u=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
