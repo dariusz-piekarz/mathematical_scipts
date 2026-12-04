@@ -127,6 +127,19 @@ with sync_playwright() as pw:
             render('\\begin{lstlisting}\n' + invalid + '\n\\end{lstlisting}', f'P2-{number:02d}')
             assert box.locator('.atlas-plot-host').count() == 0
 
+    source = chapter(4, 'probability_volume_iii')
+    render(source, 'P3-04')
+    identifier = 'rp3_ito_stratonovich.html'
+    inspect(identifier, 'atlas')
+    assert box.locator('section[aria-label="Interaktywne ilustracje Atlasu"]').count() == 0
+    assert box.evaluate("""el => {
+        const host = el.querySelector('[data-plot-id="rp3_ito_stratonovich.html"]');
+        const next = [...el.querySelectorAll('h2,h3')].find(x => x.textContent.includes('Kowariacja i zbieżność'));
+        return next && !!(host.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING);
+    }""")
+    render(source, 'P3-05')
+    assert box.locator('[data-plot-id="rp3_ito_stratonovich.html"]').count() == 0
+
     source20 = chapter(20)
     listing = next(block for block in re.findall(r'\\begin\{lstlisting\}.*?\\end\{lstlisting\}', source20, re.S)
                    if 'at_20_morse_flow.html' in block)
