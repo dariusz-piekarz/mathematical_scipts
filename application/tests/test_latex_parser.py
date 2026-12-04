@@ -286,7 +286,7 @@ class ParserTests(unittest.TestCase):
             "def:op12-holomorphic-calculus",
             "def:op12-riesz-projection",
             "FA-09::cor:alaoglu-norm",
-            "AM2-12::ma2:thm:approx-stone-weierstrass",
+            "AM2-12::ma2:thm:approx-stone-complex",
         ):
             self.assertIn(target, targets)
 
