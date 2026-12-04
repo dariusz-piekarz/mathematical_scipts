@@ -381,10 +381,10 @@ fig = go.Figure([
     go.Surface(x=X, y=Y, z=0*X,
         colorscale="YlOrRd", opacity=.45,
         name="tangent plane"),
-    go.Scatter3d(x=[0,0], y=[0,0], z=[0,-1],
+    go.Scatter3d(x=[0,0], y=[0,0], z=[0,1],
         mode="lines", name="normal vector"),
-    go.Cone(x=[0], y=[0], z=[-1],
-        u=[0], v=[0], w=[-1], anchor="tip",
+    go.Cone(x=[0], y=[0], z=[1],
+        u=[0], v=[0], w=[1], anchor="tip",
         sizemode="absolute", sizeref=.18,
         showscale=False),
     go.Scatter3d(x=[0], y=[0], z=[0],
@@ -399,7 +399,7 @@ const panel = document.createElement('div');
 gd.before(panel);
 const specs = [
     ['a',-1,1,.1,0], ['b',-1,1,.1,0],
-    ['orientation (-1 inward, +1 outward)',-1,1,2,1]
+    ['Orientacja normalnej (-1 w dół, +1 w górę)',-1,1,2,1]
 ];
 const inputs = specs.map(([name,min,max,step,value])=>{
     const label = document.createElement('label');
@@ -413,7 +413,7 @@ function update(){
     const [a,b,s] = inputs.map(i=>Number(i.value));
     const z = a*a+b*b;
     const k = s/Math.hypot(2*a,2*b,1);
-    const u=2*a*k, v=2*b*k, w=-k;
+    const u=-2*a*k, v=-2*b*k, w=k;
     const plane=gd.data[0].x.map((row,i)=>
         row.map((x,j)=>2*a*x+2*b*gd.data[0].y[i][j]-z));
     Plotly.restyle(gd,{z:[plane]},[1]);
