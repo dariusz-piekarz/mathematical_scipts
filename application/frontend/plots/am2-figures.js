@@ -161,7 +161,8 @@
         for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){const x=i*.4,y=j*.4;if((x/a)**2+(y/b)**2<1&&(i||j))field.push([x,y,.15*(-C*y-S*x),.15*(-S*y+C*x)]);}
         for(let k=0;k<12;k++){const v=k*Math.PI/6,x=a*Math.cos(v),y=b*Math.sin(v),u=-a*Math.sin(v),w=b*Math.cos(v),d=Math.hypot(u,w);boundary.push([x,y,.23*u/d,.23*w/d]);}
         data.push(arrows(field,"#2563eb","Pole F"),arrows(boundary,"#d97706","Orientacja brzegu"));
-        return {data,title:"rot F = "+C.toFixed(3)+" | całka po brzegu = "+(Math.PI*a*b*C).toFixed(5)};
+        const curl=Math.abs(C)<1e-12?0:C;
+        return {data,title:"rot F = "+curl.toFixed(3)+" | całka po brzegu = "+(Math.PI*a*b*curl).toFixed(5)};
       };
       const initial=compute([0]),result={data:initial.data,layout:{title:{text:initial.title,font:{size:16}},autosize:true,margin:{l:45,r:20,b:45,t:65},xaxis:{range:[-2.4,2.4],title:"x",constrain:"domain"},yaxis:{range:[-2.4,2.4],title:"y",scaleanchor:"x",scaleratio:1,constrain:"domain"},showlegend:true,legend:{orientation:"h",y:-.15},uirevision:"green"}};
       result.controls=[{label:"Obrót pola (°)",min:0,max:360,step:5,value:0}];result.compute=compute;return result;
