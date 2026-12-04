@@ -447,7 +447,9 @@ def run(con: sqlite3.Connection, formalization_id: str,
             result["run_record_warning"] = "Nie udało się zapisać historii uruchomienia: " + str(exc)[:250]
         return result
 
-    command = ["lake", "env", "lean", str(item["_file"].relative_to(lean_root))]
+    # Registry targets are resolved paths. Compare against the same resolved
+    # root, including relative roots and Windows 8.3 aliases such as RUNNER~1.
+    command = ["lake", "env", "lean", str(item["_file"].relative_to(lean_root.resolve()))]
     try:
         # Lock spans execution and persistence. Multiple workers in one checkout
         # must not start overlapping memory-intensive compilers or race on results.

@@ -10,8 +10,17 @@ zaakceptowanych formalizacji.
 
 - Windows 11 Home, build 26300; około 32 GiB RAM i RTX 3060 Laptop 6 GiB VRAM
   według wcześniejszego pomiaru sprzętu.
-- `wsl --status` i `wsl --list --quiet` zgłaszają brak zainstalowanego WSL.
-- Bieżący proces nie ma uprawnień administratora. Ollama, Lean i Lake nie są
+- Po poleceniu użytkownika uruchomiono instalację przez RunAs:
+  **WSL 3.0.5 zainstalowany**, wynik instalatora exit 0. Ponowny odczyt
+  `wsl --status` pokazuje domyślną wersję 2, lecz brak gotowości hypervisora.
+  Nie ma jeszcze zarejestrowanej dystrybucji Ubuntu.
+- Wirtualizacja w firmware, VMMonitorModeExtensions i SLAT są dostępne;
+  HypervisorPresent=false. Podwyższony odczyt/włączenie składnika
+  VirtualMachinePlatform potwierdził State=Enabled i RestartNeeded=true.
+  Ponowne `wsl --install -d Ubuntu-24.04 --no-launch` zakończyło się exit 0
+  z komunikatem, że zmiany wymagają ponownego uruchomienia systemu.
+- Bieżący proces nie ma uprawnień administratora; stałe skrypty instalacyjne
+  uruchomiono przez systemowy mechanizm podniesienia uprawnień. Ollama, Lean i Lake nie są
   dostępne w jego PATH. To kontrola tej sesji, nie dowód braku wszystkich
   instalacji w dowolnym miejscu dysku.
 - Obecne natywne próby nadzorcy wymagają Linux, procfs, przestrzeni nazw,
@@ -100,7 +109,13 @@ wsl --list --verbose
 
 Docelowa dystrybucja musi mieć WSL 2 i konto zwykłego użytkownika.
 Nie zmieniamy domyślnej dystrybucji ani innych instalacji użytkownika.
-W tej sesji nie wykonano instalacji ani restartu.
+W tej sesji zainstalowano WSL i potwierdzono wymagany składnik Windows.
+Nie wykonano restartu. Logi i wyniki instalatorów są w TEMP:
+`atlas-wsl-install.log`, `atlas-wsl-install-result.json` oraz
+`atlas-wsl-feature-result.json`. Nie należy traktować exit 0 instalatora
+jako dowodu działającego Ubuntu. Po restarcie trzeba ponownie sprawdzić
+`wsl --list --verbose`, w razie potrzeby dokończyć instalację Ubuntu-24.04
+i utworzyć konto zwykłego użytkownika.
 
 ## Warunki faktycznego pilota
 

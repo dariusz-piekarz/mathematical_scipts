@@ -820,6 +820,19 @@ class LeanFormalizationTests(unittest.TestCase):
         self.assertFalse(reopened["certificate"])
         self.assertIn("ok", reopened["last_run_log"])
 
+    def test_registered_runner_resolves_equivalent_root_before_relativizing(self):
+        from contextlib import chdir
+        with chdir(self.root.parent), \
+             patch.dict(os.environ, {"MATLIB_LEAN_RUN": "1"}), \
+             patch("backend.lean_formalization.shutil.which", return_value="/fake/lake"), \
+             patch("backend.lean_formalization.lean_process.execute_registered",
+                   return_value=(0, "ok", False)) as execute:
+            output = lean.run(self.con, "sample", lean_root=Path("lean"))
+        self.assertEqual(output["proof_status"], "compiled")
+        self.assertFalse(output["certificate"])
+        self.assertEqual(execute.call_args.args[0],
+                         ["lake", "env", "lean", str(Path("src/Example.lean"))])
+
     def test_editing_other_local_module_revokes_saved_compilation(self):
         sibling = self.root / "src" / "ImportedHelper.lean"
         sibling.write_text("def helper : Nat := 1\n", encoding="utf-8", newline="\n")
