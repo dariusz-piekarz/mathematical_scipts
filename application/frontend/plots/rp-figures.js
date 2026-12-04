@@ -276,6 +276,19 @@ globalThis.atlasRPFigures={
     const initial=compute([1,128]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y"},yaxis:{domain:[.48,1],title:"u(t,x)"},xaxis2:{anchor:"y2",title:"x"},yaxis2:{domain:[0,.32],title:"Błąd bezwzględny",rangemode:"tozero"}},controls:[{label:"Czas T−t",min:0,max:4,step:.1,value:1},{label:"Liczba prób",options:[16,32,64,128,256,512,1024,2048,4096].map(value=>({value,label:String(value)})),value:128}],compute};
   },
+  "rp3_08_girsanov.html":()=>{
+    const x=Array.from({length:801},(_,i)=>-12+24*i/800);
+    const compute=([c,t])=>{
+      const density=(v,m)=>Math.exp(-((v-m)**2)/(2*t))/Math.sqrt(2*Math.PI*t);
+      const p=x.map(v=>density(v,0)),q=x.map(v=>density(v,-c*t));
+      return {data:[
+        {type:"scatter",mode:"lines",x,y:p,name:"P: N(0,t)",line:{width:3}},
+        {type:"scatter",mode:"lines",x,y:q,name:"Q: N(−ct,t)",line:{width:3,dash:"dash"}}
+      ],title:"Ten sam Wₜ pod dwiema miarami — E_Q Wₜ = "+(-c*t).toFixed(2)+"; wariancja = "+t.toFixed(2)};
+    };
+    const initial=compute([1,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Wartość Wₜ",range:[-12,12]},yaxis:{title:"Gęstość rozkładu",rangemode:"tozero"}},controls:[{label:"Parametr zmiany miary c",min:-2,max:2,step:.1,value:1},{label:"Czas t",min:.25,max:3,step:.25,value:1}],compute};
+  },
   "rp3_euler_maruyama.html":()=>{
     const N=4096,w=[0];let seed=12345;
     const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
