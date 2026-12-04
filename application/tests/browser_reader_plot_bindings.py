@@ -70,6 +70,28 @@ with sync_playwright() as pw:
             inspect(identifier, 'atlas')
 
     source = chapter(6, 'probability_volume_i')
+    # The default API response used to stop at 32000 characters, causing
+    # later distribution figures to be appended to the truncated preview.
+    partial = source[:32000]
+    render(partial, 'P1-06')
+    partial_expected = [identifier.replace(r'\_', '_') for identifier in
+                        re.findall(r'\\texttt\{(rp1\\_06\\_[^{}]+\.html)\}', partial)]
+    assert 0 < len(partial_expected) < 19
+    assert box.locator('.atlas-plot-host').evaluate_all(
+        'els => els.map(el => el.dataset.plotId)') == partial_expected
+    assert box.locator('section[aria-label="Interaktywne ilustracje Atlasu"]').count() == 0
+
+    # Exercise the actual chapter navigation, not just direct rendering.
+    page.evaluate("() => openModule('P1-06')")
+    page.wait_for_function("() => document.querySelectorAll('#simplified .atlas-plot-host').length === 19")
+    assert page.locator('#showFull').is_hidden()
+    assert box.locator('section[aria-label="Interaktywne ilustracje Atlasu"]').count() == 0
+    assert box.locator('.atlas-plot-host').evaluate_all("""hosts => hosts.every(host => {
+        let previous = host.previousElementSibling;
+        while (previous && previous.tagName === 'P' && !previous.textContent.trim())
+            previous = previous.previousElementSibling;
+        return previous && previous.dataset.environmentKind === 'definition';
+    })""")
     render(source, 'P1-06')
     expected = [identifier.replace(r'\_', '_') for identifier in
                 re.findall(r'\\texttt\{(rp1\\_06\\_[^{}]+\.html)\}', source)]

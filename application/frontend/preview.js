@@ -360,7 +360,7 @@ const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
   'AT-28':'ch:xvii-topologia-odmian',
   'AT-29':'ch:xviii-domkniecie',
   'AT-30':'ch:dodatek-geometria',
-  'P1-06':'ch:distributions',
+  // P1-06 uses only explicit inline anchors, never the chapter-end fallback.
   'P1-07':'ch:convergence',
   'P1-08':'ch:lln',
   'P1-09':'ch:clt',

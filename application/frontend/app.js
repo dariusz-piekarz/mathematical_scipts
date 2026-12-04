@@ -175,7 +175,9 @@ function renderTree(){
 async function openModule(id,full=false){
   const epoch=++state.renderEpoch;
   try{
-    const data=await api(`/api/modules/${encodeURIComponent(id)}${full?'?full=true':''}`);
+    // RP1-06 has inline distribution plots throughout its long manuscript.
+    const loadFull=full||id==='P1-06';
+    const data=await api(`/api/modules/${encodeURIComponent(id)}${loadFull?'?full=true':''}`);
     if(epoch!==state.renderEpoch)return;
     // Opening a different chapter starts at its beginning. Expanding the
     // current preview to its full text should not deliberately reset scroll.
