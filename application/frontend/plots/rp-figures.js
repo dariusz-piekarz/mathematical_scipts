@@ -276,6 +276,22 @@ globalThis.atlasRPFigures={
     const initial=compute([1,128]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y"},yaxis:{domain:[.48,1],title:"u(t,x)"},xaxis2:{anchor:"y2",title:"x"},yaxis2:{domain:[0,.32],title:"Błąd bezwzględny",rangemode:"tozero"}},controls:[{label:"Czas T−t",min:0,max:4,step:.1,value:1},{label:"Liczba prób",options:[16,32,64,128,256,512,1024,2048,4096].map(value=>({value,label:String(value)})),value:128}],compute};
   },
+  "rp3_09_cameron_martin.html":()=>{
+    const N=4096,t=Array.from({length:N+1},(_,i)=>i/N),w=[0];let seed=12345;
+    const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+    for(let i=1;i<=N;i++)w.push(w[i-1]+Math.sqrt(-2*Math.log(uniform())/N)*Math.cos(2*Math.PI*uniform()));
+    const levels=Array.from({length:12},(_,i)=>i+1);
+    const compute=([alpha,level])=>{
+      const h=t.map(s=>s**alpha);
+      const energy=n=>{const m=2**n;let e=0;for(let j=0;j<m;j++)e+=m*(((j+1)/m)**alpha-(j/m)**alpha)**2;return e;};
+      const e=levels.map(energy),finite=alpha>.5;
+      const data=[{type:"scatter",mode:"lines",x:t,y:w,name:"w"},{type:"scatter",mode:"lines",x:t,y:w.map((v,i)=>v+h[i]),name:"w+h"},{type:"scatter",mode:"lines",x:t,y:h,name:"h",line:{dash:"dot"}},{type:"scatter",mode:"lines+markers",x:levels,y:e,xaxis:"x2",yaxis:"y2",name:"Energia dyskretna"},{type:"scatter",mode:"markers",x:[level],y:[e[level-1]],xaxis:"x2",yaxis:"y2",name:"Wybrany podział",marker:{size:12}}];
+      if(finite)data.push({type:"scatter",mode:"lines",x:levels,y:levels.map(()=>alpha*alpha/(2*alpha-1)),xaxis:"x2",yaxis:"y2",name:"Energia graniczna",line:{dash:"dash"}});
+      return {data,title:(finite?"Miary równoważne":"Miary wzajemnie singularne")+" — Eₙ = "+e[level-1].toFixed(3)};
+    };
+    const initial=compute([.75,6]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,1],title:"t"},yaxis:{domain:[.55,1],title:"Trajektorie"},xaxis2:{anchor:"y2",title:"Poziom dyadyczny n",dtick:1},yaxis2:{domain:[0,.35],title:"Energia",type:"log"}},controls:[{label:"Wykładnik α",min:.25,max:1.5,step:.05,value:.75},{label:"Podział dyadyczny",options:levels.map(value=>({value,label:String(2**value)+" przedziałów"})),min:1,max:12,step:1,value:6}],compute};
+  },
   "rp3_08_girsanov.html":()=>{
     const x=Array.from({length:801},(_,i)=>-12+24*i/800);
     const compute=([c,t])=>{
