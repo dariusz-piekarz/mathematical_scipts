@@ -1357,47 +1357,46 @@ dziedziny kątowej.
  % elewacja 15 stopni. Osie ekranowe sa ortonormalne.
  \def\az{37.5}
  \def\el{15}
- \newcommand{\sphpt}[2]{({\rr*sin(#1)*sin(#2-\az)},{\rr*(cos(\el)*cos(#1)-sin(\el)*sin(#1)*cos(#2-\az))})}
- \shade[ball color=blue!45!cyan] (0,0) circle[radius=\rr];
+ \shade[ball color=blue!55!cyan!55!white] (0,0) circle[radius=\rr];
  \begin{scope}
   \clip (0,0) circle[radius=\rr];
   % Tylna siatka nie przeslania widocznego fragmentu.
   \foreach \p in {30,60,90,120,150}{
    \pgfmathsetmacro{\limarc}{acos(max(-1,min(1,-tan(\el)*cos(\p)/sin(\p))))}
    \draw[blue!65!black,opacity=.22,domain=-\limarc:\limarc,samples=61,variable=\a]
-    plot \sphpt{\p}{\a+\az};
+    plot ({\rr*sin(\p)*sin((\a+\az)-\az)},{\rr*(cos(\el)*cos(\p)-sin(\el)*sin(\p)*cos((\a+\az)-\az))});
   }
   \foreach \a in {-60,-30,0,30,60}{
    \pgfmathsetmacro{\limpolar}{180-atan(tan(\el)/cos(\a))}
    \draw[blue!65!black,opacity=.22,domain=0:\limpolar,samples=51,variable=\p]
-    plot \sphpt{\p}{\a+\az};
+    plot ({\rr*sin(\p)*sin((\a+\az)-\az)},{\rr*(cos(\el)*cos(\p)-sin(\el)*sin(\p)*cos((\a+\az)-\az))});
   }
  \end{scope}
  \draw[blue!65!black,thin] (0,0) circle[radius=\rr];
- \fill[green!65!teal]
-  plot[domain=20:55,samples=31,variable=\a] \sphpt{35}{\a}
-  -- plot[domain=35:60,samples=31,variable=\p] \sphpt{\p}{55}
-  -- plot[domain=55:20,samples=31,variable=\a] \sphpt{60}{\a}
-  -- plot[domain=60:35,samples=31,variable=\p] \sphpt{\p}{20}--cycle;
+ \fill[green!45!teal!85!white]
+  plot[domain=20:55,samples=31,variable=\a] ({\rr*sin(35)*sin((\a)-\az)},{\rr*(cos(\el)*cos(35)-sin(\el)*sin(35)*cos((\a)-\az))})
+  -- plot[domain=35:60,samples=31,variable=\p] ({\rr*sin(\p)*sin((55)-\az)},{\rr*(cos(\el)*cos(\p)-sin(\el)*sin(\p)*cos((55)-\az))})
+  -- plot[domain=55:20,samples=31,variable=\a] ({\rr*sin(60)*sin((\a)-\az)},{\rr*(cos(\el)*cos(60)-sin(\el)*sin(60)*cos((\a)-\az))})
+  -- plot[domain=60:35,samples=31,variable=\p] ({\rr*sin(\p)*sin((20)-\az)},{\rr*(cos(\el)*cos(\p)-sin(\el)*sin(\p)*cos((20)-\az))})--cycle;
  \foreach \p in {35,60}{
   \draw[green!35!black,thick,domain=20:55,samples=25,variable=\a]
-   plot \sphpt{\p}{\a};
+   plot ({\rr*sin(\p)*sin((\a)-\az)},{\rr*(cos(\el)*cos(\p)-sin(\el)*sin(\p)*cos((\a)-\az))});
  }
  \foreach \a in {20,55}{
   \draw[green!35!black,thick,domain=35:60,samples=25,variable=\p]
-   plot \sphpt{\p}{\a};
+   plot ({\rr*sin(\p)*sin((\a)-\az)},{\rr*(cos(\el)*cos(\p)-sin(\el)*sin(\p)*cos((\a)-\az))});
  }
- \draw[->,gray!80!black] (0,0)--(0,{2.05*cos(\el)}) node[above] {$x_3$};
- \draw[orange!85!black,thick,->] (0,0)--
- \sphpt{35}{20}
- node[midway,left] {$\rho$};
+ \draw[->,gray!80!black] (0,{\rr*cos(\el)})--(0,{2.05*cos(\el)}) node[above] {$x_3$};
+ \draw[orange!85!black,thick,dashed,->] (0,0)--
+ ({\rr*sin(35)*sin((20)-\az)},{\rr*(cos(\el)*cos(35)-sin(\el)*sin(35)*cos((20)-\az))})
+ node[pos=.65,right,fill=white,rounded corners=1pt,inner sep=1.5pt] {$\rho$};
  \draw[orange!85!black,thick,<->,domain=35:60,samples=25,variable=\p]
-  plot \sphpt{\p}{20};
- \node[orange!85!black,right] at \sphpt{48}{20}
+  plot ({\rr*sin(\p)*sin((20)-\az)},{\rr*(cos(\el)*cos(\p)-sin(\el)*sin(\p)*cos((20)-\az))});
+ \node[orange!85!black,left,fill=white,rounded corners=1pt,inner sep=1.5pt] at ({\rr*sin(48)*sin((20)-\az)},{\rr*(cos(\el)*cos(48)-sin(\el)*sin(48)*cos((20)-\az))})
  {$\rho k$};
  \draw[teal!85!black,thick,<->,domain=20:55,samples=25,variable=\a]
-  plot \sphpt{60}{\a};
- \node[teal!80!black,below] at \sphpt{60}{37.5}
+  plot ({\rr*sin(60)*sin((\a)-\az)},{\rr*(cos(\el)*cos(60)-sin(\el)*sin(60)*cos((\a)-\az))});
+ \node[teal!80!black,below=3pt,fill=white,rounded corners=1pt,inner sep=1.5pt] at ({\rr*sin(60)*sin((37.5)-\az)},{\rr*(cos(\el)*cos(60)-sin(\el)*sin(60)*cos((37.5)-\az))})
  {$\rho\sin(\varphi+k)\ell$};
 \end{tikzpicture}
 \caption{Fragment sfery ograniczony południkami
