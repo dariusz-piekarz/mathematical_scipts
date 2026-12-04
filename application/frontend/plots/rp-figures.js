@@ -53,6 +53,13 @@ const rpBetaI=(a,b,x)=>{
   return x<(a+1)/(a+b+2)?f*rpBetaCF(a,b,x)/a:1-f*rpBetaCF(b,a,1-x)/b;
 };
 globalThis.atlasRPFigures={
+  "rp1_06_lognormal.html":()=>rpContinuousFigure("Rozkład logarytmiczno-normalny",[{label:"Położenie logarytmu μ",min:-2,max:2,step:.25,value:0},{label:"Odchylenie logarytmu σ",min:.25,max:1.5,step:.25,value:.75}],([mu,sigma])=>{
+    const hi=Math.exp(mu+4*sigma);
+    const x=[-hi*.03,0,...Array.from({length:1000},(_,i)=>hi*((i+1)/1000)**3)];
+    const erf=z=>{if(z===0)return 0;const s=Math.sign(z),a=Math.abs(z),t=1/(1+.3275911*a);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-a*a));};
+    return {x,density:v=>v<=0?0:Math.exp(-.5*((Math.log(v)-mu)/sigma)**2)/(v*sigma*Math.sqrt(2*Math.PI)),cdf:v=>v<=0?0:.5*(1+erf((Math.log(v)-mu)/(sigma*Math.SQRT2)))};
+  }),
+
   "rp1_06_cauchy.html":()=>rpContinuousFigure("Rozkład Cauchy'ego",[{label:"Położenie x₀",min:-3,max:3,step:.25,value:0},{label:"Skala γ",min:.25,max:3,step:.25,value:1}],([mu,gamma])=>{
     const x=Array.from({length:1201},(_,i)=>-15+30*i/1200);
     return {x,density:v=>1/(Math.PI*gamma*(1+((v-mu)/gamma)**2)),cdf:v=>.5+Math.atan((v-mu)/gamma)/Math.PI};
