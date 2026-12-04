@@ -5,6 +5,7 @@ on:
       - biblioteka-matematyczna-iteracja-6
     paths:
       - 'chapters/pl/distribution_theory/25-*.tex'
+      - 'books/pl/distribution_theory.tex'
       - '.github/workflows/distribution-theory-ch25-draft.yml'
   workflow_dispatch:
 
@@ -78,6 +79,53 @@ jobs:
               assert not re.search(pattern, s), pattern
           print("PDF and final diagnostics PASS")
           PY
+      - name: Compile AF reference context
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: functional_analysis.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile full DT book
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: distribution_theory.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Validate full DT diagnostics
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          p = Path("books/pl/distribution_theory")
+          assert p.with_suffix(".pdf").stat().st_size > 10000
+          s = p.with_suffix(".log").read_text(encoding="utf-8", errors="replace")
+          for pattern in (
+              r'Undefined control sequence',
+              r'There were undefined references',
+              r'There were multiply-defined labels',
+              r'LaTeX Warning: (Reference|Citation).*undefined',
+              r'Overfull \\hbox',
+              r'Missing character',
+              r'Missing AF reference',
+              r'destination with the same identifier',
+              r'(?m)^! ',
+          ):
+              assert not re.search(pattern, s), pattern
+          aux = p.with_suffix(".aux").read_text(encoding="utf-8", errors="replace")
+          for label in ("sec:dt-laplace-inversion", "def:dt-laplace-two", "thm:dt-fourier-l1-inversion", "prop:dt-fourier-l1-l2-compat", "thm:plancherel22", "thm:dt-laplace-holomorphic", "prop:dt-laplace-uniform-decay"):
+              assert ("\\newlabel{" + label + "}") in aux, label
+          print("Full DT PDF and reference destinations PASS")
+          PY
+      - name: Archive full DT PDF and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dt-full-book-pdf
+          path: |
+            books/pl/distribution_theory.pdf
+            books/pl/distribution_theory.log
+            books/pl/distribution_theory.aux
+          if-no-files-found: warn
       - name: Archive DT-25 PDF and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
