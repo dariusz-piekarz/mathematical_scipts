@@ -84,8 +84,11 @@ ALGEBRA_CUTOVER = {
 }
 
 
+CAT_TO_KAT = {"CAT-23": "KAT-23", "CAT-24": "KAT-24"}
+
+
 def canonical_owner(document):
-    return ME_TO_GMT.get(document, ALGEBRA_CUTOVER.get(document, document))
+    return ME_TO_GMT.get(document, ALGEBRA_CUTOVER.get(document, CAT_TO_KAT.get(document, document)))
 
 
 def reference_status(literal, owner):
