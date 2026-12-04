@@ -24,4 +24,7 @@ Zapisano wyłącznie poprawki prezentacyjne: klucz title.text dla dziewięciu li
 | 30 | da6bb3c7cb63ac958c2d821ff47434f623209f80 | 4e60dc6a42f34cdd53c31aff96609a19524c2439 | 41c3fdc8c4243461c7390879b9b590f94d4c3e2c |
 | 31 | 6d2707faaa345f446b7c338c754ec45ab1f2eae4 | 9ddeadbd7d41180afb6870fb2cc45726fae98f35 | 08b079144be9d2469bcf99b0ae25fe4c56e90398 |
 
-Test dotyczy argumentów API w odtworzonych HTML, nie fizycznego ruchu suwaków ani ponownego wygenerowania wszystkich zmienionych źródeł. Pozostały aktualny CI/PDF, integracja czytnika, WebGL, kontrola pozostałych rozdziałów pod kątem tego wzorca i formalny odbiór E3. 
+Test dotyczy argumentów API w odtworzonych HTML, nie fizycznego ruchu suwaków ani ponownego wygenerowania wszystkich zmienionych źródeł. Pozostały aktualny CI/PDF, integracja czytnika, WebGL, formalny odbiór E3. 
+
+## Kontrola końcowa źródeł
+Ponownie odczytano wszystkie 40 rozdziałów (44 listingi lstlisting) z aktualnej gałęzi po poprawkach. Wyszukano warianty dict(title=...), słownik z kluczem title i odczyty tego klucza. Nie znaleziono pozostałych aktualizacji suwaków z nieprawidłowym tekstowym kluczem title. Pozostałe dopasowania to poprawne tytuły osi i pasków kolorów oraz zagnieżdżony obiekt {title:{text:...}} w AM2-14, sprawdzony wcześniej w teście callbacku. Kontrola statyczna wzorca nie zastępuje testu integracji czytnika, renderowania WebGL ani nowego CI/PDF.
