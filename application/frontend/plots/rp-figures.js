@@ -121,5 +121,19 @@ globalThis.atlasRPFigures={
     };
     const initial=compute([2,1,0,1]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,10]},yaxis:{domain:[.62,1],title:"Stan",tickvals:[0,1],range:[-.15,1.15]},xaxis2:{anchor:"y2",range:[0,10],title:"Czas t"},yaxis2:{domain:[0,.48],title:"Prawdopodobieństwo",range:[0,1]}},controls:[{label:"Awaria α",min:.25,max:4,step:.25,value:2},{label:"Naprawa β",min:.25,max:4,step:.25,value:1},{label:"Stan początkowy",options:[{value:0,label:"Sprawny"},{value:1,label:"Uszkodzony"}],min:0,max:1,step:1,value:0},{label:"Trajektoria",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Trajektoria "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+  },
+
+  "rp2_06_gaussian.html":()=>{
+    const compute=([a,j])=>{
+      let seed=12345+7919*(j-1);
+      const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const normal=()=>Math.sqrt(-2*Math.log(uniform()))*Math.cos(2*Math.PI*uniform());
+      const x=Array.from({length:501},(_,i)=>i/50),A=normal(),B=normal(),ou=[normal()],rho=Math.exp(-a/50);
+      for(let i=1;i<x.length;i++)ou.push(rho*ou[i-1]+Math.sqrt(-Math.expm1(-2*a/50))*normal());
+      const h=Array.from({length:201},(_,i)=>i/100);
+      return {data:[{type:"scatter",mode:"lines",x,y:x.map(t=>A*Math.cos(a*t)+B*Math.sin(a*t)),name:"Losowa fala"},{type:"scatter",mode:"lines",x,y:ou,name:"Ornstein–Uhlenbeck"},{type:"scatter",mode:"lines",x:h,y:h.map(t=>Math.cos(a*t)),xaxis:"x2",yaxis:"y2",name:"cos(ah)"},{type:"scatter",mode:"lines",x:h,y:h.map(t=>Math.exp(-a*t)),xaxis:"x2",yaxis:"y2",name:"exp(−ah)"}],title:"Procesy gaussowskie o wariancji 1"};
+    };
+    const initial=compute([1,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",title:"Czas t"},yaxis:{domain:[.58,1],title:"Trajektorie"},xaxis2:{anchor:"y2",title:"Odstęp h"},yaxis2:{domain:[0,.4],title:"K(0,h)",range:[-1.05,1.05]}},controls:[{label:"Parametr a (α = ω₀)",min:.25,max:3,step:.25,value:1},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
   }
 };
