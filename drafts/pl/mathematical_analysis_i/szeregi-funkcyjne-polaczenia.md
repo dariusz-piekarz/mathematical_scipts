@@ -10,7 +10,7 @@ Po definicji ma1:def:exponential-series proponowany blok zastępujący istnieją
 
 ~~~tex
 Na mocy kryterium ilorazowego dla promienia
-(twierdzenie \ref{ma1:cor:power-ratio}) szereg ma
+(wniosek \ref{ma1:cor:power-ratio}) szereg ma
 promień zbieżności równy $+\infty$, gdyż iloraz
 kolejnych współczynników wynosi $1/(n+1)\to0$.
 Z twierdzenia \ref{ma1:thm:cauchy-hadamard}
@@ -39,15 +39,17 @@ $R^{2n}/(2n)!$ i $R^{2n+1}/(2n+1)!$.
 Każdy z dwóch szeregów majorant jest zbieżny,
 ponieważ jest podszeregiem nieujemnego zbieżnego
 szeregu $\sum_{n=0}^\infty R^n/n!$.
-Kryterium Weierstrassa \ref{ma1:thm:weierstrass-test}
-daje zbieżność normalną na każdym $[-R,R]$,
+Z porównania supremów modułów wyrazów z majorantami
+wynika zbieżność normalna na każdym $[-R,R]$,
+a kryterium Weierstrassa \ref{ma1:thm:weierstrass-test}
+daje zbieżność jednostajną na tych przedziałach,
 w szczególności bezwzględną w każdym punkcie
 i lokalnie jednostajną na $\R$.
 Z wniosku \ref{ma1:cor:continuous-function-series}
 wynika ciągłość obu funkcji.
 ~~~
 
-Uwaga: w pierwszym bloku ma1:cor:power-ratio jest wnioskiem; w ostatecznej redakcji nazywać go wnioskiem, nie twierdzeniem. Zastąpienie akapitu w dowodzie exp i zbieżności szeregów trygonometrycznych wymaga odrębnego odbioru zmienionych fragmentów przed integracją. Nie powtarzać audytu niezmienionych 27 dowodów ani nowego przykładu pierwiastków zespolonych.
+Zastąpienie akapitu w dowodzie exp i zbieżności szeregów trygonometrycznych wymaga odrębnego odbioru zmienionych fragmentów przed integracją. Nie powtarzać audytu niezmienionych 27 dowodów ani nowego przykładu pierwiastków zespolonych.
 
 ## 2. Późniejsze twierdzenia, bez cyklu logicznego
 
