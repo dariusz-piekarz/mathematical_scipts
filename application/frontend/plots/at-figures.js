@@ -460,7 +460,7 @@ globalThis.atlasATFigures={
     const advance=(p,h)=>{const a=velocity(p),b=velocity(p.map((x,i)=>x+h*a[i]/2)),c=velocity(p.map((x,i)=>x+h*b[i]/2)),d=velocity(p.map((x,i)=>x+h*c[i]));return p.map((x,i)=>x+h*(a[i]+2*b[i]+2*c[i]+d[i])/6);};
     const compute=([u,v,time])=>{
       let p=[u*Math.PI/180,v*Math.PI/180];const pts=[point(...p)],n=Math.ceil(time/.025);
-      for(let i=0;i<n;i++){p=advance(p,time/n);if(i%4===3||i===n-1)pts.push(point(...p));}
+      for(let i=0;i<n;i++){p=advance(p,time/n);pts.push(point(...p));}
       return {data:[surface,trace(lin(61).map(t=>point(t,0)),"Niestabilna: v=0","#d97706"),trace(lin(61).map(t=>point(Math.PI,t)),"Stabilna: u=π","#059669"),trace(lin(61).map(t=>point(0,t)),"Niestabilna: u=0","#d97706"),trace(lin(61).map(t=>point(t,Math.PI)),"Stabilna: v=π","#059669"),trace([point(0,0),point(0,Math.PI),point(Math.PI,0),point(Math.PI,Math.PI)],"Punkty krytyczne","#64748b","markers"),trace(pts,"Trajektoria","#2563eb"),trace([pts[pts.length-1]],"Punkt w chwili t","#dc2626","markers")],title:"f(t) = "+(Math.cos(p[0])+Math.cos(p[1])).toFixed(3)};
     };
     const initial=compute([45,60,8]);

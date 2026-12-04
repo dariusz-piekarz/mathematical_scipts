@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from browser_plot_sync import wait_for_plot
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = os.environ.get('MATLIB_TEST_URL', 'http://127.0.0.1:8765')
@@ -769,7 +770,7 @@ with sync_playwright() as pw:
         a,b=math.radians(azimuth),math.radians(elevation)
         frame.locator('#plot .gtitle').filter(has_text=f'‖P_W v‖ = {abs(math.cos(b)):.3f} | ‖v − P_W v‖ = {abs(math.sin(b)):.3f}').wait_for(timeout=15000)
         expected=[math.cos(b)*math.cos(a),math.cos(b)*math.sin(a),math.sin(b)]
-        page.wait_for_timeout(250)
+        wait_for_plot(host)
         check=plot.evaluate("""(el,v)=>{
             const d=el.data, end=t=>[t.x[1],t.y[1],t.z[1]],p=end(d[3]),w=end(d[1]),r=end(d[5]);
             return Math.max(...w.map((x,i)=>Math.abs(x-v[i])),Math.abs(p[2]),Math.abs(p[0]-w[0]),Math.abs(p[1]-w[1]),...r.map((x,i)=>Math.abs(x-w[i])),Math.abs(Math.hypot(...w)-1),Math.abs(Math.hypot(...p)**2+w[2]**2-1),Number(d[4].visible!==(Math.hypot(v[0],v[1])>1e-12)),Number(d[6].visible!==(Math.abs(v[2])>1e-12)));
@@ -793,7 +794,7 @@ with sync_playwright() as pw:
         n=math.hypot(expected[1],expected[2])
         title='zależność liniowa' if n<1e-12 else f'‖u₂‖ = {n:.3f}'
         frame.locator('#plot .gtitle').filter(has_text=title).wait_for(timeout=15000)
-        page.wait_for_timeout(250)
+        wait_for_plot(host)
         error=plot.evaluate("""(el,v)=>{
             const d=el.data,end=t=>[t.x[1],t.y[1],t.z[1]],w=end(d[2]),p=end(d[4]),u=end(d[8]),e=end(d[10]),n=Math.hypot(v[1],v[2]),active=n>1e-12;
             return Math.max(...w.map((x,i)=>Math.abs(x-v[i])),...w.map((x,i)=>Math.abs(x-p[i]-u[i])),Math.abs(u[0]),Math.abs(Math.hypot(...u)-n),Math.abs(Math.hypot(...e)-(active?1:0)),...u.map((x,i)=>Math.abs(x-n*e[i])),Number(d[10].visible!==active),Number(d[11].visible!==active));
@@ -817,7 +818,7 @@ with sync_playwright() as pw:
             controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
         a=math.radians(angle)
         frame.locator('#plot .gtitle').filter(has_text=f'λ₁ = {1.5+math.hypot(.5,t):.3f}').wait_for(timeout=15000)
-        page.wait_for_timeout(300)
+        wait_for_plot(host)
         error=plot.evaluate("""(el,p)=>{
             const [t,x,y]=p,d=el.data, v=[d[3].x[1],d[3].y[1]],w=[d[4].x[1],d[4].y[1]],e=[d[1].x[1]/4,d[1].y[1]/4],f=[d[2].x[1]/4,d[2].y[1]/4];
             const residual=(v,l)=>Math.hypot(2*v[0]+t*v[1]-l*v[0],t*v[0]+v[1]-l*v[1]);
@@ -844,7 +845,7 @@ with sync_playwright() as pw:
         for values in cases:
             for k,value in enumerate(values):
                 controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
-            page.wait_for_timeout(500)
+            wait_for_plot(host)
             error=plot.evaluate("""(el,p)=>{
                 const [id,...v]=p,d=el.data,end=t=>[t.x[1],t.y[1]],norm=Math.hypot;
                 if(id==='svd'){
@@ -873,7 +874,7 @@ with sync_playwright() as pw:
         for k,value in enumerate((t,n)):
             controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
         frame.locator('#plot .gtitle').filter(has_text=f'dim ker(A − I) = {2 if t==0 else 1}').wait_for(timeout=15000)
-        page.wait_for_timeout(300)
+        wait_for_plot(host)
         error=plot.evaluate("""(el,p)=>{
             const [t,n]=p,d=el.data,k=t*n;
             return Math.max(...d[0].x.map((x,i)=>Math.abs(d[1].x[i]-x-k*d[0].y[i])),...d[0].y.map((y,i)=>Math.abs(d[1].y[i]-y)),Math.abs(d[4].x[1]-k),Math.abs(d[4].y[1]-1),Number(d[2].visible!==(t!==0)));
@@ -898,16 +899,7 @@ with sync_playwright() as pw:
     for azimuth,polar,basis in ((35,45,0),(35,45,90),(215,135,0),(0,0,45),(90,180,180)):
         for k,value in enumerate((azimuth,polar,basis)):
             controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
-        # Plotly WebGL updates can outlast a fixed delay on CI. Wait for the
-        # selected basis and normal to reach the actual plot before its audit.
-        host.locator('iframe').element_handle().content_frame().wait_for_function("""angles=>{
-            const [a,b,g]=angles.map(x=>x*Math.PI/180),d=document.getElementById('plot').data;
-            const n=[Math.sin(b)*Math.cos(a),Math.sin(b)*Math.sin(a),Math.cos(b)];
-            const p=[Math.cos(b)*Math.cos(a),Math.cos(b)*Math.sin(a),-Math.sin(b)],q=[-Math.sin(a),Math.cos(a),0];
-            const end=t=>[t.x[1],t.y[1],t.z[1]],u=end(d[1]),normal=end(d[5]);
-            return n.every((v,i)=>Math.abs(v-normal[i])<1e-10) &&
-                u.every((v,i)=>Math.abs(v-p[i]*Math.cos(g)-q[i]*Math.sin(g))<1e-10);
-        }""",arg=[azimuth,polar,basis],timeout=15000)
+        wait_for_plot(host)
         error=plot.evaluate("""(el,angles)=>{
             const [a,b,g]=angles.map(x=>x*Math.PI/180),d=el.data,end=t=>[t.x[1],t.y[1],t.z[1]],u=end(d[1]),v=end(d[3]),n=end(d[5]),m=end(d[7]),dot=(x,y)=>x.reduce((s,z,i)=>s+z*y[i],0);
             const expected=[Math.sin(b)*Math.cos(a),Math.sin(b)*Math.sin(a),Math.cos(b)],p=[Math.cos(b)*Math.cos(a),Math.cos(b)*Math.sin(a),-Math.sin(b)],q=[-Math.sin(a),Math.cos(a),0];
@@ -936,7 +928,7 @@ with sync_playwright() as pw:
         for values in cases:
             for k,value in enumerate(values):
                 controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
-            page.wait_for_timeout(500)
+            wait_for_plot(host)
             error=plot.evaluate("""(el,p)=>{
                 const [id,s,t]=p,d=el.data;
                 if(id==='homotopy'){
@@ -981,7 +973,7 @@ with sync_playwright() as pw:
     for values in ((2,60,90),(-3,45,120),(0,90,180),(1,0,45),(-1,180,360)):
         for i,value in enumerate(values):
             controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
-        page.wait_for_timeout(500)
+        wait_for_plot(host)
         error=plot.evaluate("""(el,p)=>{
             const [k,theta,phi]=p,d=el.data,t=theta*Math.PI/180,a=phi*Math.PI/180;
             const expected=(b,c)=>[c+Math.sin(t)*Math.cos(b),Math.sin(t)*Math.sin(b),Math.cos(t)];
@@ -1010,7 +1002,7 @@ with sync_playwright() as pw:
     for values in ((0,5,0),(-60,2,7),(60,8,3),(30,4,2)):
         for i,value in enumerate(values):
             controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
-        page.wait_for_timeout(700)
+        wait_for_plot(host)
         assert plot.evaluate("""(el,p)=>{
             const [lat,n,index]=p,d=el.data,theta=(90-lat)*Math.PI/180;
             if(d.length!==n+1)return false;
@@ -1064,7 +1056,7 @@ with sync_playwright() as pw:
     for values in ((1,1,2,1),(-2,.5,-3,2),(1,-1,2,2),(0,0,1,-1),(2,2,0,0)):
         for i,value in enumerate(values):
             controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
-        page.wait_for_timeout(700)
+        wait_for_plot(host)
         assert plot.evaluate("""(el,p)=>{
             const [a,b,m,n]=p,f=el.data[3];
             if(!el.layout.title.text.endsWith((2*Math.PI*(a*m+b*n)).toFixed(2)))return false;
@@ -1089,7 +1081,7 @@ with sync_playwright() as pw:
     for p,q in ((1,2),(-2,-3),(0,3),(3,0),(0,0),(2,2),(1,-1)):
         for i,value in enumerate((p,q)):
             controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
-        page.wait_for_timeout(500)
+        wait_for_plot(host)
         assert plot.evaluate("""(el,params)=>{
             const [p,q]=params,d=el.data,f=d[4];
             if(f.x.length!==Math.abs(q)||!f.y.every(y=>y===.5))return false;
@@ -1117,7 +1109,7 @@ with sync_playwright() as pw:
     for phase,amplitude in ((0,.6),(45,.8),(90,.4),(135,.2),(180,.6),(60,0)):
         for i,value in enumerate((phase,amplitude)):
             controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
-        page.wait_for_timeout(700)
+        wait_for_plot(host)
         assert plot.evaluate("""(el,p)=>{
             const [phase,A]=p,a=phase*Math.PI/180,f=el.data[2],z=el.data[3];
             const close=(x,y)=>Math.abs(x-y)<1e-9;
@@ -1147,7 +1139,7 @@ with sync_playwright() as pw:
     for values in ((.6,45,.5,30),(.2,0,0,90),(.9,180,1,270),(.5,270,1.5,180),(.7,360,.25,360)):
         for i,value in enumerate(values):
             controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
-        page.wait_for_timeout(700)
+        wait_for_plot(host)
         assert plot.evaluate("""(el,p)=>{
             const [rho,theta,r,phi]=p,t=theta*Math.PI/180,b=phi*Math.PI/180,a=Math.PI*Math.min(r,1);
             const d=el.data,x=d[3],y=d[6],u=2+rho*r*Math.cos(b);
@@ -1171,7 +1163,7 @@ with sync_playwright() as pw:
     assert controls.count()==1
     for h in (-3,-2.7,-2,-1.3,0,1.3,2,2.7,3):
         controls.nth(0).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",h)
-        page.wait_for_timeout(700)
+        wait_for_plot(host)
         assert plot.evaluate("""(el,h)=>{
             const [g,s,c,d,k]=el.data;
             if(!g.x.every((row,i)=>row.every((x,j)=>x<=h?s.x[i][j]===x:s.x[i][j]===null)))return false;
@@ -1198,7 +1190,7 @@ with sync_playwright() as pw:
     for k,phase in ((-3,45),(-1,180),(0,90),(1,0),(2,270),(3,360)):
         for i,value in enumerate((k,phase)):
             controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
-        page.wait_for_timeout(500)
+        wait_for_plot(host)
         assert plot.evaluate("""(el,p)=>{
             const [k,phase]=p,f=el.data[4],a=phase*Math.PI/180;
             let winding=0;
@@ -1225,7 +1217,7 @@ with sync_playwright() as pw:
     for u,v,t in ((45,60,0),(45,60,8),(180,0,20),(270,300,12)):
         for i,value in enumerate((u,v,t)):
             controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
-        page.wait_for_timeout(500)
+        wait_for_plot(host)
         assert plot.evaluate("""(el,p)=>{
             const [u,v,t]=p, tr=el.data[6], end=el.data[7];
             const n=tr.x.length;
@@ -1376,7 +1368,7 @@ with sync_playwright() as pw:
             expected = math.pi/2*(.5*math.sin(math.radians(values[0]))+math.sqrt(3)/2*math.cos(math.radians(values[0]))) if identifier=='stokes' else (4*math.pi if identifier=='gauss' else 1.5*math.pi*math.cos(math.radians(values[0])))
             if abs(expected)<1e-12: expected=0
             frame.locator('#plot .gtitle').filter(has_text=f'= {expected:.5f}').wait_for(timeout=15000)
-            page.wait_for_timeout(200)
+            wait_for_plot(host)
             check=plot.evaluate("""(el,args)=>{
                 const [id,v]=args,d=el.data;let error=0;
                 if(id==='stokes'){
