@@ -53,6 +53,13 @@ const rpBetaI=(a,b,x)=>{
   return x<(a+1)/(a+b+2)?f*rpBetaCF(a,b,x)/a:1-f*rpBetaCF(b,a,1-x)/b;
 };
 globalThis.atlasRPFigures={
+  "rp1_06_fisher.html":()=>rpContinuousFigure("Rozkład Fishera–Snedecora",[{label:"Stopnie swobody d₁",options:[1,2,3,5,10,20,30,50].map(value=>({value,label:String(value)})),value:5},{label:"Stopnie swobody d₂",options:[1,2,3,5,10,20,30,50].map(value=>({value,label:String(value)})),value:10}],([d1,d2])=>{
+    const a=d1/2,b=d2/2,q=d1/d2,hi=12;
+    const x=[-.5,0,...Array.from({length:800},(_,i)=>hi*((i+1)/800)**2)];
+    const logC=rpLogGamma(a+b)-rpLogGamma(a)-rpLogGamma(b)+a*Math.log(q);
+    return {x,density:v=>v<0?0:v===0?(a<1?Infinity:a===1?Math.exp(logC):0):Math.exp(logC+(a-1)*Math.log(v)-(a+b)*Math.log1p(q*v)),cdf:v=>v<=0?0:rpBetaI(a,b,q*v/(1+q*v))};
+  }),
+
   "rp1_06_lognormal.html":()=>rpContinuousFigure("Rozkład logarytmiczno-normalny",[{label:"Położenie logarytmu μ",min:-2,max:2,step:.25,value:0},{label:"Odchylenie logarytmu σ",min:.25,max:1.5,step:.25,value:.75}],([mu,sigma])=>{
     const hi=Math.exp(mu+4*sigma);
     const x=[-hi*.03,0,...Array.from({length:1000},(_,i)=>hi*((i+1)/1000)**3)];
