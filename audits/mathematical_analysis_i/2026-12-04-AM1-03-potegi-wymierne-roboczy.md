@@ -1,6 +1,6 @@
 # AM1-03 — robocze potęgi wymierne
 
-Status: poza aktywnym skryptem, 0/3 czystych audytów. Zależności: `chapters/pl/mathematical_analysis_i/03-ciala-uporzadkowane-i-zupelnosc.tex` — `61e71315144d515ce158bb6aec7cc4a348260968`; `chapters/pl/mathematical_analysis_i/01-konstrukcja-systemow-liczbowych.tex` — `75488e7e0ab4f72fe260628ad1c234bcd0c36f78`. Docelowe miejsce: po wniosku o gęstości niewymiernych, przed `\section{Jednoznaczność zupełnego ciała uporządkowanego}`. Zachowano konwencję 0^0 dla ustalonego wykładnika całkowitego; późniejsza definicja potęg rzeczywistych wymaga uzgodnienia z AM1-18. AM1-16 i AM1-18 pozostają na razie niezmienione; zastąpienie lokalnych konstrukcji nastąpi po przygotowaniu potęg rzeczywistych. Nie integrować przed stabilizacją. Nie przyznano E3.
+Status: poza aktywnym skryptem, audyt naprawczy zakończony, 0/3 czystych audytów. Zależności: `chapters/pl/mathematical_analysis_i/03-ciala-uporzadkowane-i-zupelnosc.tex` — `61e71315144d515ce158bb6aec7cc4a348260968`; `chapters/pl/mathematical_analysis_i/01-konstrukcja-systemow-liczbowych.tex` — `75488e7e0ab4f72fe260628ad1c234bcd0c36f78`. Docelowe miejsce: po wniosku o gęstości niewymiernych, przed `\section{Jednoznaczność zupełnego ciała uporządkowanego}`. Zachowano konwencję 0^0 dla ustalonego wykładnika całkowitego; późniejsza definicja potęg rzeczywistych wymaga uzgodnienia z AM1-18. AM1-16 i AM1-18 pozostają na razie niezmienione; zastąpienie lokalnych konstrukcji nastąpi po przygotowaniu potęg rzeczywistych. Nie integrować przed stabilizacją. Nie przyznano E3.
 
 ```latex
 \section{Potęgi o wykładnikach wymiernych}
@@ -72,7 +72,7 @@ Podobnie, wykorzystując wprost prawo pierwiastka ilorazu i prawo potęgi iloraz
  =\left(\frac{\sqrt[n]{a}}{\sqrt[n]{b}}\right)^m
  =\frac{a^q}{b^q}.
 \]
-Ponieważ $\sqrt[n]{1}=1$, mamy $1^q=1$ również dla ujemnych $q$.
+Ponieważ $\sqrt[n]{1}=1$ i każda potęga całkowita jedynki jest jedynką, mamy $1^q=1$ również dla ujemnych $q$.
 
 Dla ostatniej równości przyjmijmy $q=m/n$, $r=p/l$ oraz $w=\sqrt[nl]{a}>0$. Prawa pierwiastkowania i potęg naturalnych dają $(w^l)^n=a$, a więc $w^l=\sqrt[n]{a}$. Stąd $a^q=w^{lm}$. Ponieważ $(w^m)^l=w^{lm}=a^q$ i $w^m>0$, mamy $\sqrt[l]{a^q}=w^m$. W konsekwencji
 \[
@@ -87,7 +87,7 @@ Dla $0<a<b$ oraz $q\in\Q$ zachodzi
  a^q<b^q\quad(q>0),\qquad a^q>b^q\quad(q<0),
  \qquad a^0=b^0=1.
 \]
-Dla $q,r\in\Q$ z $q<r$ mamy $a^q<a^r$, gdy $a>1$, oraz $a^q>a^r$, gdy $0<a<1$. Dla $a=1$ funkcja wykładnika jest stała.
+Dla $a>0$ i $q,r\in\Q$ z $q<r$ mamy $a^q<a^r$, gdy $a>1$, oraz $a^q>a^r$, gdy $0<a<1$. Dla $a=1$ funkcja wykładnika jest stała.
 \end{twierdzenie}
 \begin{proof}
 Zapiszmy $q=m/n$, $n>0$. Z twierdzenia \ref{ma1:thm:root-order} wynika $0<\sqrt[n]{a}<\sqrt[n]{b}$. Jeżeli $q>0$, to $m>0$, a porządek potęg całkowitych daje $(\sqrt[n]{a})^m<(\sqrt[n]{b})^m$. Jeśli $q<0$, to $m<0$ i ten sam wynik dla ujemnych wykładników odwraca nierówność. Dla $q=0$ obie wartości są jedynką.
@@ -104,7 +104,7 @@ Dla $a<0$ i $q\in\Q$ dopuszczamy potęgę rzeczywistą $a^q$ wtedy, gdy $q$ ma z
  a^q=(\sqrt[n]{a})^m.
 \]
 \end{definicja}
-W przypadku podstawy zerowej i $q>0$ definicja zgadza się z $(\sqrt[n]{0})^m$, ponieważ każdy zapis $q=m/n$ z $n>0$ ma $m>0$. Przy $q=0$ wartość wynika z wcześniejszej konwencji potęg naturalnych, a nie z jakiegokolwiek twierdzenia o granicach.
+W przypadku podstawy zerowej i $q>0$ definicja zgadza się z $(\sqrt[n]{0})^m$, ponieważ każdy zapis $q=m/n$ z $n>0$ ma $m>0$. Przy $q=0$ wartość wynika z wcześniejszej konwencji potęg naturalnych, a nie z jakiegokolwiek twierdzenia o granicach. Dla $q>0$ i $0\le a<b$ zachodzi $a^q<b^q$: przy $a=0$ mamy $0^q=0<b^q$, a dla $a>0$ stosujemy twierdzenie \ref{ma1:thm:rational-power-order}. Dla $q=0$ obie wartości są równe $1$.
 
 \begin{twierdzenie}[Potęga podstawy ujemnej]
 \label{ma1:thm:rational-power-negative}
@@ -112,22 +112,46 @@ Dla $a<0$ wartość $a^q$ nie zależy od wyboru zapisu $q=m/n$ o dodatnim niepar
 \[
  a^q=(-1)^m|a|^q,\qquad (a^q)^n=a^m.
 \]
-Jeżeli zapis $m/n$ jest nieskracalny i ma parzysty mianownik, to równanie $x^n=a^m$ nie ma rozwiązań rzeczywistych i $a^q$ nie jest określone.
+Jeżeli zapis $m/n$ z $n>0$ jest nieskracalny (licznik i mianownik nie mają wspólnego dzielnika większego od $1$) i ma parzysty mianownik, to równanie $x^n=a^m$ nie ma rozwiązań rzeczywistych i $a^q$ nie jest określone.
 \end{twierdzenie}
 \begin{proof}
 Dla nieparzystego $n$ twierdzenie \ref{ma1:thm:root-equation} daje $\sqrt[n]{a}=-\sqrt[n]{|a|}$. Z praw potęg całkowitych dla podstaw niezerowych otrzymujemy
 \[
  (\sqrt[n]{a})^m=(-1)^m(\sqrt[n]{|a|})^m=(-1)^m|a|^{m/n}.
 \]
-Jeżeli $m/n=p/l$ i $n,l$ są nieparzyste, to $ml=pn$. Iloczyn przez nieparzystą liczbę zachowuje parzystość, więc $m,p$ mają tę samą parzystość. Zatem $(-1)^m=(-1)^p$, a dodatnia potęga $|a|^{m/n}$ nie zależy od zapisu na mocy twierdzenia \ref{ma1:thm:rational-power-welldefined}. Wzór na $(a^q)^n$ wynika z prawa iterowania potęg całkowitych i definicji pierwiastka.
+Jeżeli $m/n=p/l$ i $n,l$ są nieparzyste, to $ml=pn$. Iloczyn przez nieparzystą liczbę zachowuje parzystość: dla $l=2j+1$ mamy $(2k)l=2(kl)$ i $(2k+1)l=2(2kj+k+j)+1$ dla $j,k\in\Z$. Zatem z $ml=pn$ wynika, że $m,p$ mają tę samą parzystość. Zatem $(-1)^m=(-1)^p$, a dodatnia potęga $|a|^{m/n}$ nie zależy od zapisu na mocy twierdzenia \ref{ma1:thm:rational-power-welldefined}. Wzór na $(a^q)^n$ wynika z prawa iterowania potęg całkowitych i definicji pierwiastka.
 
 Jeżeli $m/n$ jest nieskracalny i $n$ jest parzyste, to $m$ jest nieparzyste, bo w przeciwnym razie można skrócić obie liczby przez $2$. Stąd $a^m<0$, podczas gdy $x^n\ge0$ dla każdego $x\in\R$. Ponadto nie istnieje zapis $m/n=p/l$ z nieparzystym $l$: wtedy $ml$ byłoby nieparzyste, a $pn$ parzyste, wbrew równości $ml=pn$.
 \end{proof}
-W szczególności nie należy podstawiać do wzoru z pierwiastkiem dowolnego zapisu ułamka przy ujemnej podstawie. Zapis o nieparzystym mianowniku jest konieczny; np. $1/3=2/6$, lecz $\sqrt[6]{-8}$ nie jest liczbą rzeczywistą. Ponadto nie wszystkie prawa potęg dodatniej podstawy zachowują się dla ujemnej podstawy nawet wtedy, gdy obie strony mają sens: dla $a=-1$ mamy
+W szczególności nie należy podstawiać do wzoru z pierwiastkiem dowolnego zapisu ułamka przy ujemnej podstawie. Mimo że $1/3=2/6$, dla podstawy $-8$ mamy $(-8)^{1/3}=-2$, ponieważ $(-2)^3=-8$. Natomiast $\sqrt[6]{-8}$ nie istnieje w $\R$, a $\sqrt[6]{(-8)^2}=2$, ponieważ $2^6=64$ i wybieramy pierwiastek nieujemny. Wzór $a^{m/n}=\sqrt[n]{a^m}$ nie jest więc poprawny dla wszystkich reprezentacji przy $a<0$. Ponadto nie wszystkie prawa potęg dodatniej podstawy zachowują się dla ujemnej podstawy nawet wtedy, gdy obie strony mają sens: dla $a=-1$ mamy
 \[
  ((-1)^2)^{1/2}=1,\qquad (-1)^{2\cdot(1/2)}=-1.
 \]
 Pierwsza wartość jest nieujemnym pierwiastkiem kwadratowym z $1$, druga zwykłą potęgą całkowitą o wykładniku $1$.
+
+\begin{twierdzenie}[Prawa potęg przy nieparzystych mianownikach]
+\label{ma1:thm:rational-power-odd-denominators}
+Niech
+\[
+ S=\{m/n:m\in\Z,\ n\in\N_+,\ n\text{ nieparzyste}\}.
+\]
+Zbiór $S$ jest zamknięty na dodawanie, odejmowanie i mnożenie oraz zawiera $\Z$. Dla $a,b\in\R\setminus\{0\}$ i $q,r\in S$ zachodzą wszystkie sześć równości z twierdzenia \ref{ma1:thm:rational-power-laws}.
+\end{twierdzenie}
+\begin{proof}
+Dla $q=m/n$, $r=p/l$ o nieparzystych dodatnich mianownikach liczby $q+r$, $q-r$ i $qr$ mają zapisy o mianowniku $nl$, który jest nieparzysty. Dla $m\in\Z$ zapis $m/1$ daje $m\in S$. Wszystkie potęgi niezerowych podstaw z wykładnikami w $S$ są niezerowe, ponieważ pierwiastek z niezerowej liczby jest niezerowy.
+
+Wybieramy wspólny mianownik $N=nl$ oraz liczniki $M=ml$, $P=pn$. Dla dowolnego $a\ne0$ liczba $c=\sqrt[N]{a}$ istnieje i jest niezerowa. Niezależność zapisu (twierdzenia \ref{ma1:thm:rational-power-welldefined} i \ref{ma1:thm:rational-power-negative}) oraz prawa całkowite dają
+\[
+ a^{q+r}=c^{M+P}=c^Mc^P=a^qa^r.
+\]
+Z $a^0=1$ otrzymujemy $a^qa^{-q}=1$, a więc $a^{-q}=1/a^q$. Z prawa sumy wykładników zastosowanego do $q$ i $-r$ wynika wzór na $a^{q-r}$. Z twierdzenia \ref{ma1:thm:root-laws} dla nieparzystego stopnia $n$, w połączeniu z prawami potęg całkowitych, mamy
+\[
+ (ab)^q=(\sqrt[n]{a}\sqrt[n]{b})^m=a^qb^q,\qquad
+ (a/b)^q=\left(\frac{\sqrt[n]{a}}{\sqrt[n]{b}}\right)^m=\frac{a^q}{b^q}.
+\]
+Dla iterowania kładziemy $w=\sqrt[nl]{a}\ne0$. Mamy $(w^l)^n=a$, a jedyność pierwiastka nieparzystego stopnia daje $w^l=\sqrt[n]{a}$. Zatem $a^q=w^{lm}$. Ponieważ $(w^m)^l=a^q$, jednoznaczność pierwiastka nieparzystego stopnia $l$ daje $\sqrt[l]{a^q}=w^m$, niezależnie od znaku $w^m$. Wobec tego $(a^q)^r=(w^m)^p=w^{mp}=a^{qr}$.
+\end{proof}
+Dla podstawy zerowej nie przenosimy praw zawierających odwrotność zera. Przy $q,r\ge0$ prawo $0^{q+r}=0^q0^r$ zachodzi: jeśli $q=r=0$, obie strony są jedynką, a w przeciwnym razie co najmniej jeden czynnik jest zerem i $q+r>0$. Prawo $(0^q)^r=0^{qr}$ zachodzi dla $q,r\ge0$: przy $q=0$ obie strony są jedynką, przy $q>0$ i $r=0$ również, a przy $q,r>0$ obie są zerem. Dla nieujemnych podstaw prawo potęgi iloczynu zachodzi dla $q\ge0$: jeżeli obie podstawy są dodatnie, stosujemy wcześniejsze twierdzenie; jeżeli jedna jest zerem, dla $q>0$ obie strony są zerem, a dla $q=0$ jedynką. Prawo ilorazu dla podstawy nieujemnej i dodatniego mianownika obowiązuje dla $q\ge0$: dla dodatniego licznika stosujemy poprzedni wynik, dla zerowego licznika i $q>0$ obie strony są zerem, a dla $q=0$ jedynką.
 
 \begin{twierdzenie}[Skończone sumy potęg wymiernych]
 \label{ma1:thm:rational-power-sums}
@@ -154,3 +178,7 @@ jest wielomianem w sensie definicji \ref{ma1:def:polynomial-function}, po zgrupo
 \end{proof}
 Zwykły wielomian w zmiennej $x$ jest szczególnym przypadkiem takiej sumy, gdy wszystkie wykładniki są liczbami naturalnymi. Ogólna skończona suma potęg wymiernych nie musi być wielomianem w $x$; dopiero odpowiednie podstawienie i ewentualne przemnożenie przez potęgę nowej zmiennej sprowadza ją do wielomianu. Powyższa reprezentacja jest udowodniona dla $x>0$ i nie zmienia dziedziny pierwotnego wyrażenia.
 ```
+
+## Audyt naprawczy — 04.12.2026
+
+Odczytano całą wersję 18b98959e8f8c7b8f0c65e1b5e20a5121b896b9e oraz wskazane zależności AM1-01 i AM1-03. Sprawdzono dodatniość, niezależność reprezentacji przez potęgę nl, zgodność z wykładnikami całkowitymi, wszystkie sześć praw, porządek podstaw i wykładników, dziedziny podstaw niedodatnich, parzystość liczników, ograniczenie do nieparzystych mianowników oraz podstawienie w skończonych sumach potęg. Uściślono kwantyfikację a>0, przypadki 0 i 1, uzasadnienie parzystości, kontrprzykład dla zamiany reprezentacji przy ujemnej podstawie. Dodano twierdzenie o sześciu prawach dla wykładników o nieparzystych mianownikach i niezerowych podstawach oraz jawne przypadki dopuszczalnych praw dla zera. Nie rozszerzano bezwarunkowo prawa iterowania na wszystkie wykładniki przy podstawie ujemnej. Nie zmieniono AM1-16 ani AM1-18: uzgodnienie lokalnych definicji, w tym 0^0, jest odłożone do konstrukcji potęg rzeczywistych. Wymaga to kontroli przed końcowym odbiorem całego projektu. Licznik czystych audytów 0/3, ponieważ dokonano uzupełnień. Bez integracji, CI i PDF.
