@@ -53,6 +53,12 @@ const rpBetaI=(a,b,x)=>{
   return x<(a+1)/(a+b+2)?f*rpBetaCF(a,b,x)/a:1-f*rpBetaCF(b,a,1-x)/b;
 };
 globalThis.atlasRPFigures={
+  "rp1_06_student.html":()=>rpContinuousFigure("Rozkład t-Studenta",[{label:"Stopnie swobody ν",options:[1,2,3,4,5,8,10,20,30,50,100].map(value=>({value,label:String(value)})),value:5}],([nu])=>{
+    const x=Array.from({length:801},(_,i)=>-12+24*i/800);
+    const logC=rpLogGamma((nu+1)/2)-rpLogGamma(nu/2)-.5*Math.log(nu*Math.PI);
+    return {x,density:v=>Math.exp(logC-(nu+1)/2*Math.log1p(v*v/nu)),cdf:v=>{if(v===0)return .5;const q=.5*rpBetaI(nu/2,.5,nu/(nu+v*v));return v<0?q:1-q;}};
+  }),
+
   "rp1_06_beta.html":()=>rpContinuousFigure("Rozkład beta",[{label:"Kształt a",min:.25,max:10,step:.25,value:2},{label:"Kształt b",min:.25,max:10,step:.25,value:3}],([a,b])=>{
     const x=[-.1,...Array.from({length:601},(_,i)=>(1-Math.cos(Math.PI*i/600))/2),1.1];
     const logB=rpLogGamma(a)+rpLogGamma(b)-rpLogGamma(a+b);
