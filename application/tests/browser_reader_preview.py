@@ -895,7 +895,16 @@ with sync_playwright() as pw:
     for azimuth,polar,basis in ((35,45,0),(35,45,90),(215,135,0),(0,0,45),(90,180,180)):
         for k,value in enumerate((azimuth,polar,basis)):
             controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
-        page.wait_for_timeout(500)
+        # Plotly WebGL updates can outlast a fixed delay on CI. Wait for the
+        # selected basis and normal to reach the actual plot before its audit.
+        host.locator('iframe').element_handle().content_frame().wait_for_function("""angles=>{
+            const [a,b,g]=angles.map(x=>x*Math.PI/180),d=document.getElementById('plot').data;
+            const n=[Math.sin(b)*Math.cos(a),Math.sin(b)*Math.sin(a),Math.cos(b)];
+            const p=[Math.cos(b)*Math.cos(a),Math.cos(b)*Math.sin(a),-Math.sin(b)],q=[-Math.sin(a),Math.cos(a),0];
+            const end=t=>[t.x[1],t.y[1],t.z[1]],u=end(d[1]),normal=end(d[5]);
+            return n.every((v,i)=>Math.abs(v-normal[i])<1e-10) &&
+                u.every((v,i)=>Math.abs(v-p[i]*Math.cos(g)-q[i]*Math.sin(g))<1e-10);
+        }""",arg=[azimuth,polar,basis],timeout=15000)
         error=plot.evaluate("""(el,angles)=>{
             const [a,b,g]=angles.map(x=>x*Math.PI/180),d=el.data,end=t=>[t.x[1],t.y[1],t.z[1]],u=end(d[1]),v=end(d[3]),n=end(d[5]),m=end(d[7]),dot=(x,y)=>x.reduce((s,z,i)=>s+z*y[i],0);
             const expected=[Math.sin(b)*Math.cos(a),Math.sin(b)*Math.sin(a),Math.cos(b)],p=[Math.cos(b)*Math.cos(a),Math.cos(b)*Math.sin(a),-Math.sin(b)],q=[-Math.sin(a),Math.cos(a),0];

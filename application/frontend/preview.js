@@ -280,6 +280,7 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'P2-08':'rp2_08_brownian.html',
   'P2-10':'rp2_10_branching.html',
   'P2-13':'rp2_13_covariation.html',
+  'P2-14':'rp2_14_compensation.html',
   'AM2-01':'am2_01_norm_balls.html',
   'AM2-08':'am2_08_peaks.html',
   'AM2-09':'am2_09_sums.html',
@@ -386,7 +387,8 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   'rp2_07_wiener.html':'Skalowanie procesu Wienera',
   'rp2_08_brownian.html':'Wielowymiarowy ruch Browna',
   'rp2_10_branching.html':'Proces Galtona–Watsona',
-  'rp2_13_covariation.html':'Wariacja kwadratowa i kowariacja'
+  'rp2_13_covariation.html':'Wariacja kwadratowa i kowariacja',
+  'rp2_14_compensation.html':'Kompensacja procesu Poissona'
 });
 function atlasPlotModuleId(moduleId){
   return typeof moduleId==='string'?moduleId.replace(/^LA-/, 'ALG-').replace(/^TOP-/, 'AT-'):'';

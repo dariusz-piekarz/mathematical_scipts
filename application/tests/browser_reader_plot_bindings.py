@@ -76,7 +76,7 @@ with sync_playwright() as pw:
     # listings, their chapter ownership and every discrete control option.
     for number, name in ((4, 'poisson'), (5, 'markov'), (6, 'gaussian'),
                          (7, 'wiener'), (8, 'brownian'), (10, 'branching'),
-                         (13, 'covariation')):
+                         (13, 'covariation'), (14, 'compensation')):
         identifier = f'rp2_{number:02d}_{name}.html'
         source = chapter(number, 'probability_volume_ii')
         listing = next(block for block in re.findall(r'\\begin\{lstlisting\}.*?\\end\{lstlisting\}', source, re.S)
