@@ -135,5 +135,21 @@ globalThis.atlasRPFigures={
     };
     const initial=compute([1,1]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",title:"Czas t"},yaxis:{domain:[.58,1],title:"Trajektorie"},xaxis2:{anchor:"y2",title:"Odstęp h"},yaxis2:{domain:[0,.4],title:"K(0,h)",range:[-1.05,1.05]}},controls:[{label:"Parametr a (α = ω₀)",min:.25,max:3,step:.25,value:1},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+  },
+
+  "rp2_07_wiener.html":()=>{
+    const N=16384;
+    const compute=([level,position,j])=>{
+      let seed=12345+7919*(j-1);
+      const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const w=[0];
+      for(let i=1;i<=N;i++)w.push(w[i-1]+Math.sqrt(-2*Math.log(uniform())/N)*Math.cos(2*Math.PI*uniform()));
+      const m=N/2**level,start=Math.round(position*(N-m)),h=m/N;
+      const x=Array.from({length:513},(_,i)=>i/512),stride=m/512;
+      const full=x.map(t=>w[Math.round(t*N)]),local=x.map((_,i)=>(w[start+i*stride]-w[start])/Math.sqrt(h));
+      return {data:[{type:"scatter",mode:"lines",x,y:full,name:"Wₜ"},{type:"scatter",mode:"lines",x:[start/N,(start+m)/N],y:[w[start],w[start+m]],line:{width:5,color:"#dc2626"},name:"Wybrany przedział"},{type:"scatter",mode:"lines",x,y:local,xaxis:"x2",yaxis:"y2",name:"Przeskalowany przyrost"}],title:"Długość przedziału h = "+h.toFixed(5)};
+    };
+    const initial=compute([2,.4,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",title:"t"},yaxis:{domain:[.58,1],title:"Wₜ"},xaxis2:{anchor:"y2",title:"u ∈ [0,1]"},yaxis2:{domain:[0,.4],title:"(Wₛ₊ₕᵤ − Wₛ)/√h"}},controls:[{label:"Skala dyadyczna",options:Array.from({length:6},(_,i)=>({value:i,label:"h = 1/"+2**i})),min:0,max:5,step:1,value:2},{label:"Położenie przedziału",min:0,max:1,step:.05,value:.4},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
   }
 };
