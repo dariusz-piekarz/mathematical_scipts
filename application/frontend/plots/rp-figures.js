@@ -292,6 +292,22 @@ globalThis.atlasRPFigures={
     const initial=compute([.75,6]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,1],title:"t"},yaxis:{domain:[.55,1],title:"Trajektorie"},xaxis2:{anchor:"y2",title:"Poziom dyadyczny n",dtick:1},yaxis2:{domain:[0,.35],title:"Energia",type:"log"}},controls:[{label:"Wykładnik α",min:.25,max:1.5,step:.05,value:.75},{label:"Podział dyadyczny",options:levels.map(value=>({value,label:String(2**value)+" przedziałów"})),min:1,max:12,step:1,value:6}],compute};
   },
+  "rp3_10_levy.html":()=>{
+    const N=512,t=Array.from({length:N+1},(_,i)=>i/N);
+    const compute=([kind,intensity,scale])=>{
+      let seed=12345;
+      const u=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const normal=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(2*Math.PI*u());
+      const gamma=a=>{if(a<1)return gamma(a+1)*u()**(1/a);const d=a-1/3,c=1/Math.sqrt(9*d);for(;;){const z=normal(),v=(1+c*z)**3;if(v<=0)continue;const q=u();if(Math.log(q)<.5*z*z+d*(1-v+Math.log(v)))return d*v;}};
+      const k=Number(kind),x=k===1?[0]:t,y=[0];let jumps=0;
+      if(k===1){let s=0;while((s+=-Math.log(u())/intensity)<1){x.push(s);y.push(y[y.length-1]-scale*Math.log(u()));jumps++;}x.push(1);y.push(y[y.length-1]);}
+      else for(let i=1;i<=N;i++)y.push(y[i-1]+(k===0?scale*normal()/Math.sqrt(N):scale*gamma(intensity/N)));
+      const names=["Ruch Browna (interpolacja)","Złożony proces Poissona","Proces gamma (obserwacje na siatce)"];
+      return {data:[{type:"scatter",mode:"lines",x,y,name:names[k],line:{shape:k===0?"linear":"hv"}}],title:names[k]+(k===1?" — liczba skoków: "+jumps:"")};
+    };
+    const initial=compute([0,4,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Czas t",range:[0,1]},yaxis:{title:"Xₜ"}},controls:[{label:"Proces",options:[{value:0,label:"Ruch Browna"},{value:1,label:"Złożony proces Poissona"},{value:2,label:"Proces gamma"}],min:0,max:2,step:1,value:0},{label:"Intensywność / parametr kształtu na jednostkę czasu (procesy skokowe)",min:1,max:12,step:1,value:4},{label:"Skala",min:.25,max:2,step:.25,value:1}],compute};
+  },
   "rp3_08_girsanov.html":()=>{
     const x=Array.from({length:801},(_,i)=>-12+24*i/800);
     const compute=([c,t])=>{
