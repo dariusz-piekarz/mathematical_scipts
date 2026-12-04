@@ -127,6 +127,106 @@ nie kompiluje Lean i nie odblokowuje istniejących adapterów. Dla rzeczywistej
 próby nadal trzeba sprawdzić semantykę każdego wybranego kontekstu oraz
 spełnić warunki izolacji i odbioru opisane poniżej.
 
+## Odtwarzalny wybór czterech kontekstów — 04.12.2026
+
+Plik `config/local_lean_pilot/lst_context_selection.json` przypina jawny
+wybór do aktualnych bajtów dwóch rozdziałów. Odczytano poniższe zakresy
+oraz całe cztery twierdzenia. To własny przegląd kontekstu przez asystenta,
+nie niezależny odbiór przekładu Lean ani pełny audyt rozdziałów.
+
+| Przypadek | Zakresy kontekstu (włącznie) | Bajty pola input |
+| --- | --- | ---: |
+| LST-01, de Morgan | 66–96, 128–149, 188–202, 270–286, 307–321, 323–382, 393–407, 474–493 | 10537 |
+| LST-02, negacja kwantyfikatorów | 18–44, 68–74, 95–106, 135–156, 308–326 | 5556 |
+| LST-02, jednakowe kwantyfikatory | 18–44, 68–74, 95–106, 135–156, 396–410 | 5320 |
+| LST-02, mieszane kwantyfikatory | 18–44, 59–65, 68–74, 95–106, 135–156, 362–379, 423–471 | 8007 |
+
+Git bloby: LST-01 `9a8da2e9e28037c860e549f004823728b9144568`,
+LST-02 `6a55f9ca1931744afceba197a0225dd74bc3fdf0`.
+SHA-256 fizycznego pliku i tekstu indeksowanego są tu zgodne (LF, bez BOM):
+LST-01 `c8bfb6dafbc06e14ef069b36a556c436a924f33d6efd0e0aaaee976147681a5c`,
+LST-02 `f6a64db30e5662a6855f5b1ea3c4fa86da26edd0ff42e2ef9f505faf1f157041`.
+Skrypt porównuje oba skróty oddzielnie, także gdy w przyszłości się różnią.
+Nie odświeża przypięć samoczynnie. Odtworzenie z katalogu `application`:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.prepare_selected_lean_pilot --out "$env:TEMP\atlas-selected-lean-pilot-current.json"
+```
+
+Wymagany aktualny indeks SQLite. Skrypt wymaga dokładnie czterech przypadków
+w kolejności pilota, niepustego kontekstu i ścisłego schematu wyboru.
+Odrzuca nieznane pola, powtórzone klucze, brakujące/powtórzone przypadki,
+niezgodne źródła i przekroczenia limitu pojedynczego wejścia. Po przygotowaniu
+sprawdza ponownie każdy rozdział; nie zapisuje częściowego pakietu.
+Raport ma skrót wyboru, skrót fizycznego JSON wyboru i odrębne identyfikatory
+wejść. Zapisuje wyłącznie nowy plik, bez sieci, inferencji i kompilacji Lean.
+Zmiany po przygotowaniu wymagają ponownej walidacji przed przyszłym wykonaniem.
+
+### Sprawdzenie znaczenia i warunki oceny przyszłego kandydata
+
+**LST-01.** Oryginał kwantyfikuje po dowolnych formułach, nie wyłącznie po
+dwóch gotowych wartościach logicznych. Kontekst obejmuje skończoną składnię
+z pięcioma spójnikami, ich tablice, jednoznaczne obliczenie wartości i definicję
+równoważności przy każdym wspólnym wartościowaniu. Powtarzające się litery
+muszą mieć tę samą wartość. Sprawdzenie czterech par wartości formuł wystarcza:
+każde wspólne wartościowanie daje jedną z tych par, choć nie wszystkie pary
+muszą być osiągalne dla formuł ze wspólnymi literami. Oba prawa zachowujemy
+osobno. Samo twierdzenie o `p q : Prop` nie dokumentuje jeszcze całej
+semantyki źródła; potrzebny jest związek z formułami i ich wartościowaniem.
+Można wykorzystać istniejące definicje po sprawdzeniu ich zgodności.
+Przy modelowaniu wartościowania jako funkcji na wszystkich literach należy
+uzasadnić, że każde przypisanie do występujących liter rozszerza się przez
+wartość 0 poza nimi i że te dodatkowe wartości nie zmieniają wyniku.
+
+**Negacja kwantyfikatorów.** Oba prawa dotyczą dowolnego predykatu na D,
+bez założenia niepustości. Pierwsze prawo korzysta z klasycznego przejścia
+od braku kontrprzykładu do prawdziwości wszystkich przypadków; nie wolno
+przedstawić tej części jako ogólnie konstruktywnej. Drugie prawo utożsamia
+brak świadka P z fałszywością P dla każdego argumentu. Dla pustego D pierwsza
+równoważność porównuje fałsz z fałszem, druga prawdę z prawdą. Kontekst
+odróżnia pusty zakres kwantyfikatora ograniczonego od niepustego uniwersum
+standardowej struktury pierwszego rzędu. W Lean można użyć dowolnego typu D,
+w tym Empty, albo podzbioru wspólnego uniwersum, bez dodawania Nonempty D.
+
+**Jednakowe kwantyfikatory.** D i E mogą być różne i puste. Zmienia się
+kolejność wiązania zmiennych, ale predykat pozostaje P(x,y); zamiana na
+P(y,x) zmieniłaby znaczenie, a przy różnych typach mogłaby być bezsensowna.
+Dla kwantyfikatorów ogólnych obie strony wymagają P dla każdej tej samej
+pary (x,y). Dla egzystencjalnych ten sam świadek (x,y) daje świadków po obu
+stronach, z przestawioną kolejnością przedstawienia. Jeżeli choć jedna
+dziedzina jest pusta, obie formuły ogólne są prawdziwe, a obie egzystencjalne
+fałszywe. Kandydat musi zawierać obie równoważności, bez dodatkowej hipotezy
+o niepustości i bez zmiany typów argumentów.
+
+**Mieszane kwantyfikatory.** W poprawnym kierunku istniejący wspólny świadek
+y działa dla każdego x, więc można go użyć ponownie po wskazaniu x.
+Dla D pustego wniosek jest prawdziwy; poprzednik jest prawdziwy dokładnie,
+gdy E jest niepuste. Dla D niepustego i E pustego obie strony są fałszywe.
+We wszystkich tych przypadkach implikacja pozostaje prawdziwa. Nie wolno
+zastąpić jej równoważnością ani dodać niepustości jako ogólnej hipotezy.
+Oryginał zawiera także osobną tezę o zawodności odwrotności. Jej źródłowy
+kontrprzykład na liczbach naturalnych zachowujemy: dla każdego x świadkiem
+jest x+1, lecz wspólny świadek y wymagałby po podstawieniu x=y nierówności
+y<y. Kontekst zawiera ten przykład i jego uzasadnienie oraz pomocniczy
+przypadek D=E=pusty, gdzie formuła dla każdego–istnieje jest prawdziwa,
+a istnieje–dla każdego fałszywa. Sam dowód poprawnego kierunku nie pokrywa
+całej zawartości twierdzenia.
+
+Przy wyborze porównano wcześniejsze raporty LST-01/LST-02 oraz istniejące
+deklaracje `LST01_SyntaxValuations.lean` i `LST02_Quantifiers.lean`.
+Nie dołączono tych plików Lean do wejść modelu; ich obecność i historyczna
+kompilacja nie są wynikiem nowego pilota. W rejestrach rozdziałów pozostają
+dotychczasowe statusy: ten przegląd nie obejmuje wszystkich dowodów,
+przykładów i odsyłaczy rozdziałów i nie nadaje E3/DG-01.
+
+Wybrane fragmenty zawierają także tekstowe odsyłacze do szerszego materiału;
+nie deklarujemy pełnego domknięcia zależności dowolnych wycinków TeX.
+Wybrany kontekst zawiera definicje potrzebne do czterech opisanych tez,
+ale wygenerowany kod i wszystkie użyte interpretacje wymagają odrębnej
+oceny na dokładnych wejściach. `semantic_review=required`,
+`independent_review=pending`, `execution_allowed=false`, `certificate=false`
+pozostają bez zmian. Nie powstał jeszcze żaden nowy kandydat Lean.
+
 ## Krok wymagający działania administratora
 
 Według [instrukcji Microsoft](https://learn.microsoft.com/en-us/windows/wsl/install)
