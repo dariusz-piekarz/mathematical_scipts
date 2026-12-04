@@ -20,3 +20,7 @@ Migawka `c193f0abc4295a591301b59bfeffb8713652d949`: 25 skryptów katalogowych, 6
 ALG-12 otwarty ponownie z powodu nadmiernie skrótowych przykładów; pierwsza poprawka objęła osiem przykładów. ALG-11 i ALG-13 wymagają ponownego pełnego audytu standardu. W GA nie przechodzić do ALG-14 przed zamknięciem otwartych kontroli. Pozostałe skrypty są objęte rejestrem, ale nie zostały na nowo przeczytane. Historyczne raporty pozostają świadectwem ówczesnego zakresu, nie nowej weryfikacji.
 
 Nie deklarować wykonanej pracy w tle ani automatycznego wykonania pełnego przeglądu.
+
+## Kolejność rozbudowy (04.12.2026)
+
+Dla nowego materiału obowiązuje [globalna procedura w AGENTS.md](../../AGENTS.md): pisanie zgodne z E3/DG-01 → audyty naprawcze → stabilizacja (+2) → merytoryczny odbiór E3/DG-01 → integracja → globalny audyt spójności, odsyłaczy i acykliczności logicznej → odbiór techniczny i rejestry. Odbiór E3/DG-01 wykorzystuje udokumentowane wcześniejsze kontrole i nie wymaga ich mechanicznego powtarzania. Istotna poprawka cofa tylko dotknięty zakres; nie zmienia się kryteriów jakości ani formalnych bramek. W przypadku istniejącego materiału nieposzerzanego zachowujemy dotychczasowe zasady bezpośredniego odbioru.

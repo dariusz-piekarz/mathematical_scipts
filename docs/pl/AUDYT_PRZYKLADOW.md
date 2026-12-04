@@ -49,3 +49,7 @@ Na polecenie użytkownika każda iteracja merytoryczna obejmuje zwykle 2–3 ró
 6. Jeśli kontynuacja danego zakresu rzeczywiście jest niemożliwa (np. brak niezależnego odbioru), zapisz `queue_blocker: {"blob": "...", "reason": "..."}` z konkretną przyczyną. Selektor pokazuje zablokowany zakres osobno i wybiera następny niezablokowany. Po ustąpieniu przeszkody usuń wpis; nie wykorzystuj go do dowolnego omijania rozdziałów. Wskaźnikiem postępu jest pierwsza niezakończona jednostka obliczona z rejestru, nie ręczny licznik rozdziałów ani osobna kopia statusu.
 
 Migawka początkowa obejmuje 25 skryptów i 669 rozdziałów z katalogu iteracji 6. E0: 659, E1: 2, E2: 8, E3: 0. To stan inicjalizacji rejestru, nie wynik pełnego przeglądu. DG-01 jest wzorcem, ale nie otrzymuje E3 bez odrębnego odbioru. Dodatkowe gałęzie i nowe skrypty należy objąć rejestrem przy ich integracji; nie uznawać nieobecnych w katalogu źródeł za sprawdzone.
+
+## Kolejność rozbudowy (04.12.2026)
+
+Dla nowego materiału obowiązuje [globalna procedura w AGENTS.md](../../AGENTS.md): pisanie zgodne z E3/DG-01 → audyty naprawcze → stabilizacja (+2) → merytoryczny odbiór E3/DG-01 → integracja → globalny audyt spójności, odsyłaczy i acykliczności logicznej → odbiór techniczny i rejestry. Odbiór E3/DG-01 wykorzystuje udokumentowane wcześniejsze kontrole i nie wymaga ich mechanicznego powtarzania. Istotna poprawka cofa tylko dotknięty zakres; nie zmienia się kryteriów jakości ani formalnych bramek. W przypadku istniejącego materiału nieposzerzanego zachowujemy dotychczasowe zasady bezpośredniego odbioru.

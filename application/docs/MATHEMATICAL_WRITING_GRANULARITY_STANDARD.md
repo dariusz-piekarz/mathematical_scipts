@@ -53,3 +53,7 @@ analizy funkcjonalnej, PDE, teorii miary i wszystkich pozostałych
 polskojęzycznych tekstów matematycznych.
 
 9. **Terminologia sumy zbiorów (reguła globalna):** w polskich tekstach matematycznych dla konstrukcji $A\cup B$ używać nazw **„suma zbiorów”**, **„suma dwóch osi jako zbiorów punktów”** lub zapisu symbolicznego $A\cup B$; nie stosować rzeczownika „unia”. Gdy mowa o podprzestrzeniach liniowych, wyraźnie odróżniać sumę zbiorów punktów (operacja $\cup$) od sumy podprzestrzeni ($U+V$). Reguła obowiązuje w nowych rozdziałach, opisach rysunków, korektach i audytach wszystkich skryptów.
+
+## Kolejność rozbudowy (04.12.2026)
+
+Dla nowego materiału obowiązuje [globalna procedura w AGENTS.md](../../AGENTS.md): pisanie zgodne z E3/DG-01 → audyty naprawcze → stabilizacja (+2) → merytoryczny odbiór E3/DG-01 → integracja → globalny audyt spójności, odsyłaczy i acykliczności logicznej → odbiór techniczny i rejestry. Odbiór E3/DG-01 wykorzystuje udokumentowane wcześniejsze kontrole i nie wymaga ich mechanicznego powtarzania. Istotna poprawka cofa tylko dotknięty zakres; nie zmienia się kryteriów jakości ani formalnych bramek. W przypadku istniejącego materiału nieposzerzanego zachowujemy dotychczasowe zasady bezpośredniego odbioru.
