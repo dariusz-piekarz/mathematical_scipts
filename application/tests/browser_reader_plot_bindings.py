@@ -190,6 +190,18 @@ with sync_playwright() as pw:
     render(source, 'P3-09')
     assert box.locator('[data-plot-id="rp3_10_levy.html"]').count() == 0
 
+    source = chapter(11, 'probability_volume_iii')
+    render(source, 'P3-11')
+    inspect('rp3_11_poisson_measure.html', 'atlas')
+    assert box.locator('section[aria-label="Interaktywne ilustracje Atlasu"]').count() == 0
+    assert box.evaluate("""el => {
+        const host = el.querySelector('[data-plot-id="rp3_11_poisson_measure.html"]');
+        const next = [...el.querySelectorAll('h2,h3')].find(x => x.textContent.includes('Skoki całki, wariacja kwadratowa'));
+        return next && !!(host.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING);
+    }""")
+    render(source, 'P3-10')
+    assert box.locator('[data-plot-id="rp3_11_poisson_measure.html"]').count() == 0
+
     source20 = chapter(20)
     listing = next(block for block in re.findall(r'\\begin\{lstlisting\}.*?\\end\{lstlisting\}', source20, re.S)
                    if 'at_20_morse_flow.html' in block)
