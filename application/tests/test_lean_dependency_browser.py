@@ -75,7 +75,7 @@ class LeanDependencyBrowserTests(unittest.TestCase):
         end = javascript.index("function openLeanCurrent(){", start)
         process = subprocess.run(
             [shutil.which("node"), "-e", NODE], input=javascript[start:end],
-            capture_output=True, text=True, timeout=15, check=False
+            capture_output=True, text=True, encoding="utf-8", timeout=15, check=False
         )
         self.assertEqual(process.returncode, 0, process.stdout + "\n" + process.stderr)
 

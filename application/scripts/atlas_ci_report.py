@@ -16,6 +16,28 @@ import unittest
 # Suite-specific skips have to be covered by the separate native/pinned jobs.
 # Unknown test IDs or reasons are deliberately classified as 'unreviewed'.
 EXPECTED_SKIPS = (
+    # Native Linux report descriptors, pipes, process groups and metrics stay
+    # exercised by index-and-test on Linux; Windows does not emulate isolation.
+    ("tests.test_lean_draft_transport.DraftTransportProcessTests.", "Real selector/pipe subprocess regression requires Linux", "posix_native"),
+    ("tests.test_lean_draft_transport.", "Linux CI report file safety", "posix_native"),
+    ("tests.test_lean_draft_transport.", "Linux subprocess", "posix_native"),
+    ("tests.test_lean_rootless_compiler_probe.", "Linux CI report file safety", "posix_native"),
+    ("tests.test_lean_rootless_compiler_probe.", "Linux subprocess", "posix_native"),
+    ("tests.test_lean_local_store.", "requires Linux dir_fd and no-follow support", "posix_native"),
+    ("tests.test_lean_local_runtime_binary.", "Linux procfs only", "posix_native"),
+    ("tests.test_lean_process.", "POSIX process group behavior", "posix_native"),
+    ("tests.test_lean_process.", "Linux RLIMIT_AS only", "posix_native"),
+    ("tests.test_process_resources_benchmark.", "Linux resource metrics", "posix_native"),
+    # Exact host limitations, recorded as omissions rather than passed checks.
+    ("tests.test_lean_environment.", "Symbolic links are unavailable", "host_symlink_permission"),
+    ("tests.test_lean_fingerprint_benchmark.", "Symbolic links are not available", "host_symlink_permission"),
+    ("tests.test_lean_olean_cpu_profile.", "Symlinks unavailable", "host_symlink_permission"),
+    ("tests.test_lean_paths_benchmark.", "Symlinks unavailable", "host_symlink_permission"),
+    ("tests.test_lean_results.", "Symlinks not available on this host", "host_symlink_permission"),
+    ("tests.test_lean_results.", "Symlink unavailable for atomic-open race", "host_symlink_permission"),
+    ("tests.test_lean_results.", "Symbolic links unavailable on this system", "host_symlink_permission"),
+    ("tests.test_lean_results.", "Host does not support POSIX nonblocking FIFOs", "posix_native"),
+    ("tests.test_lean_results.", "Windows cannot rename an open result file", "windows_file_sharing"),
     ("tests.test_lean_offline_fixture.", "Linux offline dependency staging", "posix_native"),
     ("tests.test_lean_artifact_manifest.", "Native Windows junction regression", "windows_native"),
     ("tests.test_lean_artifact_manifest.", "Case-sensitive filesystem test; portable paths tested separately", "posix_native"),

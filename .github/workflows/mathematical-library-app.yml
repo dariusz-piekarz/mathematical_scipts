@@ -5,6 +5,8 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
+      - ".gitattributes"
+      - "tools/audit_distribution_harmonic_split.py"
       - "application/**"
       # Progress log records existing evidence; editing it alone must not queue CI.
       - "!application/docs/ATLAS_DEVELOPMENT_PROGRESS.md"
@@ -41,6 +43,49 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  windows-tests:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: application
+    env:
+      # Console diagnostics only; fixture and Node encodings remain explicit.
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate_sha || github.sha }}
+      - name: Require exact pinned checkout identity on Windows
+        env:
+          EXPECTED_SHA: ${{ inputs.candidate_sha || github.sha }}
+        run: |
+          if ((git rev-parse HEAD) -ne $env:EXPECTED_SHA) { throw 'Unexpected checkout SHA' }
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install native Windows test dependencies
+        run: |
+          python -m pip install -r requirements.txt httpx
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/install_math_renderer.py
+      - name: Index canonical chapters on Windows
+        run: |
+          python backend/latex_parser.py index --source ../chapters/pl --recursive --db data/biblioteka.db --aliases config/ALIASY_PO_SCALENIACH.json --report data/windows_index_report.json
+          if ($LASTEXITCODE -notin @(0, 2)) { exit $LASTEXITCODE }
+          exit 0
+      - name: Run full native Windows suite and classify every skip
+        env:
+          CANDIDATE_SHA: ${{ inputs.candidate_sha || github.sha }}
+        run: python -m scripts.atlas_ci_report --candidate-sha $env:CANDIDATE_SHA --pass-id windows --output data/windows_unittest_report.json
+      - name: Upload native Windows test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-unittest-windows-${{ inputs.validation_pass || 'standalone' }}
+          path: application/data/windows_unittest_report.json
+          if-no-files-found: error
   reader-ui:
     runs-on: ubuntu-latest
     defaults:

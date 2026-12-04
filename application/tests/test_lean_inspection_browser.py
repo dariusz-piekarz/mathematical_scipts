@@ -108,7 +108,7 @@ class LeanInspectionBrowserTests(unittest.TestCase):
         end=source.index("function openLeanCurrent(){",start)
         result=subprocess.run(
             [shutil.which("node"),"-e",NODE],input=source[start:end],
-            capture_output=True,text=True,timeout=15,check=False)
+            capture_output=True,text=True, encoding="utf-8",timeout=15,check=False)
         self.assertEqual(result.returncode,0,result.stdout+"\n"+result.stderr)
 
 

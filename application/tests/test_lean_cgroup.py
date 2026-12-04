@@ -111,7 +111,8 @@ class LeanCgroupTests(unittest.TestCase):
                 self.assertEqual((directory / "cpu.max").read_text(), "200000 100000")
                 self.assertEqual((directory / "cpu.max.burst").read_text(), "0")
 
-    def test_runner_does_not_spawn_without_delegated_group(self):
+    @patch("backend.lean_process.lean_windows_job.available", return_value=False)
+    def test_runner_does_not_spawn_without_delegated_group(self, _windows_job):
         with patch("backend.lean_cgroup.ProcessGroup.create",
                    side_effect=lean_cgroup.CgroupUnavailable("not writable")), \
              patch("backend.lean_process._execute_process") as spawn:
@@ -140,7 +141,8 @@ class LeanCgroupTests(unittest.TestCase):
                 self.assertEqual(lean_cgroup_exec.main(), 125)
                 execute.assert_not_called()
 
-    def test_successful_group_cleanup_and_surviving_process_refusal(self):
+    @patch("backend.lean_process.lean_windows_job.available", return_value=False)
+    def test_successful_group_cleanup_and_surviving_process_refusal(self, _windows_job):
         group = MagicMock()
         group.path = Path("/synthetic/test-group")
         group.kill_and_remove.return_value = False
@@ -166,7 +168,8 @@ class LeanCgroupTests(unittest.TestCase):
                     ["lake"], Path.cwd(), timeout=10, total_memory_mb=1024)
         group.kill_and_remove.assert_called_once()
 
-    def test_group_cleaned_even_when_spawn_fails(self):
+    @patch("backend.lean_process.lean_windows_job.available", return_value=False)
+    def test_group_cleaned_even_when_spawn_fails(self, _windows_job):
         group = MagicMock()
         group.path = Path("/synthetic/test-group")
         group.kill_and_remove.return_value = False

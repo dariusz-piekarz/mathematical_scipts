@@ -56,6 +56,21 @@ gdy polityka PowerShell blokuje bezpośrednie uruchamianie plików `.ps1`.
 W przenośnym archiwum uruchom `start.cmd` z katalogu aplikacji.
 Na Linux/macOS użyj `./start.sh`.
 
+Pełny zestaw regresji działa również na Windows (Python 3.13 w CI).
+Z katalogu `application`, po instalacji zależności testowych `httpx` i z
+Node.js dostępnym w PATH, uruchom:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.atlas_ci_report --candidate-sha (git rev-parse HEAD) --pass-id windows --output data/windows_unittest_report.json
+```
+
+Raport wymienia każdy test i powód pominięcia; nieznane pominięcie oznacza
+niezaliczenie zestawu. Testy linuksowych deskryptorów, procesów i magazynu
+pozostają wykonywane w Linux CI. Testy natywnych Windows Job Objects są
+wykonywane na Windows. Nie jest wymagane uruchomienie lokalnego modelu.
+Pliki źródłowe mają przypięte LF w `.gitattributes`, ponieważ weryfikacja
+pochodzenia porównuje dokładne bajty, bez ignorowania różnic w skrótach.
+
 Czytnik domyślnie otwiera podgląd tekstu i wzorów. Przycisk **Pokaż źródło LaTeX**
 udostępnia kod oraz narzędzia wyboru wierszy. Przyciski **A− / A+** zmieniają
 wielkość tekstu od 80% do 180%; kliknięcie wartości procentowej przywraca 100%.

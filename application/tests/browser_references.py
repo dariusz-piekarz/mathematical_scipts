@@ -1,4 +1,5 @@
 """Real-browser regression for captions, multiple targets and ambiguous navigation."""
+from contextlib import closing
 import os
 from pathlib import Path
 import sqlite3
@@ -6,7 +7,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = os.environ.get('MATLIB_TEST_URL','http://127.0.0.1:8765')
-with sqlite3.connect(ROOT/'data/biblioteka.db') as db:
+with closing(sqlite3.connect(ROOT/'data/biblioteka.db')) as db, db:
     conflict = db.execute('SELECT name FROM label_conflicts ORDER BY name LIMIT 1').fetchone()[0]
     target_module, target_entity = db.execute('SELECT document_id,entity_id FROM label_conflicts WHERE name=? ORDER BY document_id LIMIT 1',(conflict,)).fetchone()
     migrated_entity = db.execute(

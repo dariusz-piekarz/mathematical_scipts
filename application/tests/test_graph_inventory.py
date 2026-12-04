@@ -1,4 +1,5 @@
 """Graph coverage inventory and duplicate target regression tests."""
+from contextlib import closing
 import json
 from pathlib import Path
 import sqlite3
@@ -33,7 +34,7 @@ class GraphInventoryTest(unittest.TestCase):
             ]}]}), encoding="utf-8")
             db = base / "index.db"
             build_database(root, db, recursive=True)
-            with sqlite3.connect(db) as con:
+            with closing(sqlite3.connect(db)) as con, con:
                 report = graph_coverage(con, catalog)
                 self.assertEqual(report["reading_audit"]["invalid"], 0)
             inventory = report["reading_inventory"]
@@ -70,7 +71,7 @@ class GraphInventoryTest(unittest.TestCase):
                 dest.write_text(body, encoding="utf-8")
             db = base / "index.db"
             build_database(root, db, recursive=True)
-            with sqlite3.connect(db) as con:
+            with closing(sqlite3.connect(db)) as con, con:
                 self.assertEqual(reading_reference_issues(con)["invalid"], 0)
                 # Simulate a stale/corrupt index with a second source occurrence
                 # attached to the same entity, while the old status stays resolved.

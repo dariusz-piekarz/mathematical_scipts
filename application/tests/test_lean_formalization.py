@@ -27,9 +27,9 @@ class LeanFormalizationTests(unittest.TestCase):
         self.root = Path(self.tmp.name) / "application" / "lean"
         (self.root / "src").mkdir(parents=True)
         (self.root / "src" / "Example.lean").write_text(
-            "theorem sample (p : Prop) : p → p := by intro h; exact h\n", encoding="utf-8")
-        (self.root / "lakefile.toml").write_text('name = "Test"\n', encoding="utf-8")
-        (self.root / "lean-toolchain").write_text("leanprover/lean4:v4.26.0\n", encoding="utf-8")
+            "theorem sample (p : Prop) : p → p := by intro h; exact h\n", encoding="utf-8", newline="\n")
+        (self.root / "lakefile.toml").write_text('name = "Test"\n', encoding="utf-8", newline="\n")
+        (self.root / "lean-toolchain").write_text("leanprover/lean4:v4.26.0\n", encoding="utf-8", newline="\n")
         self.entry = {
             "id": "sample", "source_module": "LST-01", "source_label": LABEL,
             "lean_file": "src/Example.lean", "lean_theorem": "sample",
@@ -58,7 +58,7 @@ class LeanFormalizationTests(unittest.TestCase):
 
     def save_manifest(self):
         (self.root / "manifest.json").write_text(
-            json.dumps({"schema_version": 1, "items": [self.entry]}), encoding="utf-8")
+            json.dumps({"schema_version": 1, "items": [self.entry]}), encoding="utf-8", newline="\n")
 
     def test_selected_theorem_has_code_but_no_false_certificate(self):
         result = lean.fragment(self.con, entity_id="LST-01/theorem/0001",
@@ -124,7 +124,7 @@ class LeanFormalizationTests(unittest.TestCase):
     def test_changed_canonical_tex_revokes_approval_without_reindex(self):
         file = Path(self.tmp.name) / "chapters" / "pl" / "unit" / "01.tex"
         file.parent.mkdir(parents=True)
-        file.write_text(SOURCE, encoding="utf-8")
+        file.write_text(SOURCE, encoding="utf-8", newline="\n")
         self.entry["source_document_path"] = "chapters/pl/unit/01.tex"
         self.entry["source_document_sha256"] = self.digest
         self.entry["statement_status"] = "approved"
@@ -133,7 +133,7 @@ class LeanFormalizationTests(unittest.TestCase):
                                 lean_root=self.root)
         self.assertEqual(current["formalization_status"], "ready")
         self.assertEqual(current["statement_status"], "approved")
-        file.write_text(SOURCE + "% source revised\n", encoding="utf-8")
+        file.write_text(SOURCE + "% source revised\n", encoding="utf-8", newline="\n")
         stale = lean.fragment(self.con, entity_id="LST-01/theorem/0001",
                               lean_root=self.root)
         self.assertEqual(stale["formalization_status"], "stale")
@@ -533,7 +533,8 @@ class LeanFormalizationTests(unittest.TestCase):
         self.assertIsNotNone(state["total_memory_limit_error"])
         spawn.assert_not_called()
 
-    def test_total_memory_without_delegation_never_spawns(self):
+    @patch("backend.lean_formalization.lean_windows_job.available", return_value=False)
+    def test_total_memory_without_delegation_never_spawns(self, _windows_job):
         with patch.dict(os.environ, {"MATLIB_LEAN_RUN": "1",
                                      "MATLIB_LEAN_TOTAL_MEMORY_MB": "1024"}), \
              patch("backend.lean_formalization.shutil.which", return_value="/fake/lake"), \
@@ -710,7 +711,7 @@ class LeanFormalizationTests(unittest.TestCase):
         @contextmanager
         def mutate_while_waiting(root):
             file.write_text("theorem sample (p : Prop) : p → p := by exact id\\n",
-                            encoding="utf-8")
+                            encoding="utf-8", newline="\n")
             yield
 
         with patch.dict(os.environ, {"MATLIB_LEAN_RUN": "1"}), \
@@ -733,7 +734,7 @@ class LeanFormalizationTests(unittest.TestCase):
             manifest = self.root / "manifest.json"
             payload = json.loads(manifest.read_text(encoding="utf-8"))
             payload["items"][0]["statement_status"] = "approved"
-            manifest.write_text(json.dumps(payload), encoding="utf-8")
+            manifest.write_text(json.dumps(payload), encoding="utf-8", newline="\n")
             yield
 
         with patch.dict(os.environ, {"MATLIB_LEAN_RUN": "1"}), \
@@ -821,7 +822,7 @@ class LeanFormalizationTests(unittest.TestCase):
 
     def test_editing_other_local_module_revokes_saved_compilation(self):
         sibling = self.root / "src" / "ImportedHelper.lean"
-        sibling.write_text("def helper : Nat := 1\n", encoding="utf-8")
+        sibling.write_text("def helper : Nat := 1\n", encoding="utf-8", newline="\n")
         with patch.dict(os.environ, {"MATLIB_LEAN_RUN": "1"}), \
              patch("backend.lean_formalization.shutil.which", return_value="/fake/lake"), \
              patch("backend.lean_formalization.lean_process.execute_registered",
@@ -831,7 +832,7 @@ class LeanFormalizationTests(unittest.TestCase):
         cached = lean.fragment(self.con, entity_id="LST-01/theorem/0001",
                                lean_root=self.root)
         self.assertTrue(cached["run_cached"])
-        sibling.write_text("def helper : Nat := 2\n", encoding="utf-8")
+        sibling.write_text("def helper : Nat := 2\n", encoding="utf-8", newline="\n")
         outdated = lean.fragment(self.con, entity_id="LST-01/theorem/0001",
                                  lean_root=self.root)
         self.assertEqual(outdated["proof_status"], "not_run")
@@ -840,10 +841,10 @@ class LeanFormalizationTests(unittest.TestCase):
 
     def test_editing_other_module_during_execution_blocks_result_persistence(self):
         sibling = self.root / "src" / "ImportedHelper.lean"
-        sibling.write_text("def helper : Nat := 1\n", encoding="utf-8")
+        sibling.write_text("def helper : Nat := 1\n", encoding="utf-8", newline="\n")
 
         def edit_during_run(*args, **kwargs):
-            sibling.write_text("def helper : Nat := 2\n", encoding="utf-8")
+            sibling.write_text("def helper : Nat := 2\n", encoding="utf-8", newline="\n")
             return (0, "stale compilation", False)
 
         with patch.dict(os.environ, {"MATLIB_LEAN_RUN": "1"}), \
@@ -868,7 +869,7 @@ class LeanFormalizationTests(unittest.TestCase):
                                       lean_root=self.root)["run_cached"])
         lean_source = self.root / "src" / "Example.lean"
         lean_source.write_text("theorem sample (p : Prop) : p → p := by exact id\n",
-                               encoding="utf-8")
+                               encoding="utf-8", newline="\n")
         invalidated = lean.fragment(self.con, entity_id="LST-01/theorem/0001",
                                     lean_root=self.root)
         self.assertEqual(invalidated["proof_status"], "not_run")

@@ -1,5 +1,5 @@
 """Synthetic inventory tests; real full-import observation is CI-only."""
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import tempfile
 import time
 import unittest
@@ -82,12 +82,12 @@ class FullImportTraceBudgetTests(unittest.TestCase):
         self.assertEqual(len(paths), 1)
         self.assertEqual(seen, {"Con.olean"})
         with self.assertRaises(ValueError):
-            probe.offline.destination(next(iter(paths)), Path("/tools"), {})
-        target = probe.offline.destination(next(iter(paths)), Path("/tools"), {},
+            probe.offline.destination(next(iter(paths)), PurePosixPath("/tools"), {})
+        target = probe.offline.destination(next(iter(paths)), PurePosixPath("/tools"), {},
                                            nonportable_components=seen)
         self.assertEqual(str(target), "lib/Con.olean")
         with self.assertRaises(ValueError):
-            probe.offline.destination(Path("/home/Con.olean"), Path("/tools"), {},
+            probe.offline.destination(PurePosixPath("/home/Con.olean"), PurePosixPath("/tools"), {},
                                       nonportable_components=seen)
 
     def test_measurement_still_rejects_deleted_and_write_descriptors(self):

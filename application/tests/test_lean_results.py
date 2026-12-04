@@ -546,7 +546,9 @@ class LeanResultsTests(unittest.TestCase):
                 record.write_bytes(data)
             except OSError as exc:
                 os.close(descriptor)
-                raise unittest.SkipTest(f"Host prevents rename of open file: {exc}")
+                if getattr(exc, "winerror", None) == 32:
+                    raise unittest.SkipTest("Windows cannot rename an open result file") from exc
+                raise
             return descriptor
 
         with patch("backend.lean_results.os.open", side_effect=open_and_replace):

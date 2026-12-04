@@ -57,6 +57,16 @@ class NamedSkipTests(unittest.TestCase):
                           "Lake/Mathlib unavailable; no real Lean execution"),
             "pinned_lean")
 
+    def test_windows_omissions_do_not_allow_arbitrary_skip_messages(self):
+        test_id = "test_lean_results.LeanResultsTests.test_l13_replacement_after_open_cannot_reuse_cached_compilation"
+        reason = "Windows cannot rename an open result file"
+        self.assertEqual(classify_skip(test_id, reason), "windows_file_sharing")
+        for candidate, message in (("test_other.Foo.test", reason),
+                                   (test_id, reason + ": arbitrary failure"),
+                                   (test_id, "Permission denied")):
+            with self.subTest(candidate=candidate, message=message):
+                self.assertEqual(classify_skip(candidate, message), "unreviewed")
+
 
 class GateTests(unittest.TestCase):
     def setUp(self):

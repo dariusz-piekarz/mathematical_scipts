@@ -26,7 +26,7 @@ class LeanCatalogTests(unittest.TestCase):
         (self.root / "src").mkdir(parents=True)
         (self.root / "src" / "T.lean").write_text(
             "theorem t (p : Prop) : p → p := by intro h; exact h\n",
-            encoding="utf-8")
+            encoding="utf-8", newline="\n")
         self.digest = hashlib.sha256(SOURCE.encode("utf-8")).hexdigest()
         self.item = {
             "id": "t", "source_module": "LST-01", "source_label": "t:x",
@@ -53,7 +53,7 @@ class LeanCatalogTests(unittest.TestCase):
     def save_manifest(self):
         (self.root / "manifest.json").write_text(
             json.dumps({"schema_version": 1, "items": [self.item]}),
-            encoding="utf-8")
+            encoding="utf-8", newline="\n")
 
     def test_draft_is_navigable_but_does_not_claim_proof(self):
         result = lean_catalog.list_formalizations(self.con, lean_root=self.root)
@@ -74,7 +74,7 @@ class LeanCatalogTests(unittest.TestCase):
         second = dict(self.item, id="t-two")
         (self.root / "manifest.json").write_text(
             json.dumps({"schema_version": 1, "items": [self.item, second]}),
-            encoding="utf-8")
+            encoding="utf-8", newline="\n")
         original = hashlib.sha256
         source_bytes = SOURCE.encode("utf-8")
         checks = []
@@ -109,7 +109,7 @@ class LeanCatalogTests(unittest.TestCase):
         source = SOURCE + second_source
         digest = hashlib.sha256(source.encode("utf-8")).hexdigest()
         tex = self.set_l14_canonical_file()
-        tex.write_text(source, encoding="utf-8")
+        tex.write_text(source, encoding="utf-8", newline="\n")
         self.item.update(source_document_sha256=digest,
                          statement_status="approved")
         second = dict(self.item, id="t-two", source_label="t:y")
@@ -128,7 +128,7 @@ class LeanCatalogTests(unittest.TestCase):
         def catalog(entries):
             (self.root / "manifest.json").write_text(
                 json.dumps({"schema_version": 1, "items": entries}),
-                encoding="utf-8")
+                encoding="utf-8", newline="\n")
             document_hashes = []
 
             def count_hash(*args, **kwargs):
@@ -201,14 +201,14 @@ class LeanCatalogTests(unittest.TestCase):
     def test_real_tex_change_without_reindex_invalidates_pinned_status(self):
         tex = Path(self.temp.name) / "chapters" / "pl" / "math" / "01.tex"
         tex.parent.mkdir(parents=True)
-        tex.write_text(SOURCE, encoding="utf-8")
+        tex.write_text(SOURCE, encoding="utf-8", newline="\n")
         self.item.update(source_document_sha256=self.digest,
                          source_document_path="chapters/pl/math/01.tex",
                          statement_status="approved")
         self.save_manifest()
         self.assertEqual(
             lean_catalog.list_formalizations(self.con, lean_root=self.root)["ready"], 1)
-        tex.write_text(SOURCE + "% edit\n", encoding="utf-8")
+        tex.write_text(SOURCE + "% edit\n", encoding="utf-8", newline="\n")
         self.assertEqual(
             lean_catalog.list_formalizations(self.con, lean_root=self.root)["stale"], 1)
 
@@ -250,7 +250,7 @@ class LeanCatalogTests(unittest.TestCase):
     def set_l14_canonical_file(self):
         tex = Path(self.temp.name) / "chapters" / "pl" / "logic" / "01.tex"
         tex.parent.mkdir(parents=True, exist_ok=True)
-        tex.write_text(SOURCE, encoding="utf-8")
+        tex.write_text(SOURCE, encoding="utf-8", newline="\n")
         self.item["source_document_path"] = "chapters/pl/logic/01.tex"
         return tex
 
@@ -261,13 +261,13 @@ class LeanCatalogTests(unittest.TestCase):
         other_source = SOURCE.replace("t:x", "t:y")
         other_digest = hashlib.sha256(other_source.encode("utf-8")).hexdigest()
         other_path = "chapters/pl/logic/02.tex"
-        (Path(self.temp.name) / other_path).write_text(other_source, encoding="utf-8")
+        (Path(self.temp.name) / other_path).write_text(other_source, encoding="utf-8", newline="\n")
         other = dict(self.item, id="t-other", source_module="LST-02",
                      source_label="t:y", source_document_sha256=other_digest,
                      source_document_path=other_path)
         (self.root / "manifest.json").write_text(
             json.dumps({"schema_version": 1, "items": [other, self.item]}),
-            encoding="utf-8")
+            encoding="utf-8", newline="\n")
         self.con.execute("INSERT INTO documents VALUES(?,?,?,?)",
                          ("LST-02", "Other", other_digest, other_source))
         self.con.execute("INSERT INTO entities VALUES(?,?,?,?,?,?,?,?)",
@@ -480,7 +480,7 @@ class LeanCatalogTests(unittest.TestCase):
         def change_source_after_catalog(*args, **kwargs):
             catalogue = original(*args, **kwargs)
             self.assertEqual(catalogue["ready"], 1)
-            tex.write_text(SOURCE + "% changed on disk\\n", encoding="utf-8")
+            tex.write_text(SOURCE + "% changed on disk\\n", encoding="utf-8", newline="\n")
             return catalogue
 
         with patch.object(lean_chapter_report.lean_catalog,
@@ -523,7 +523,7 @@ class LeanCatalogTests(unittest.TestCase):
             self.assertEqual((catalogue["draft"], catalogue["stale"]), (1, 0))
             self.assertEqual(catalogue["items"][0]["statement_status"],
                              "needs_review")
-            tex.write_text(SOURCE + "% altered after catalogue\n", encoding="utf-8")
+            tex.write_text(SOURCE + "% altered after catalogue\n", encoding="utf-8", newline="\n")
             return catalogue
 
         with patch.object(lean_chapter_report.lean_catalog,
@@ -576,7 +576,7 @@ class LeanCatalogTests(unittest.TestCase):
             added = dict(self.item, id="t-two")
             (self.root / "manifest.json").write_text(
                 json.dumps({"schema_version": 1, "items": [self.item, added]}),
-                encoding="utf-8")
+                encoding="utf-8", newline="\n")
             return catalog
 
         with patch.object(lean_chapter_report.lean_catalog,
@@ -680,7 +680,7 @@ class LeanCatalogTests(unittest.TestCase):
         original_tex = self.set_l14_canonical_file()
         self.save_manifest()
         replacement = original_tex.with_name("02.tex")
-        replacement.write_text(SOURCE, encoding="utf-8")
+        replacement.write_text(SOURCE, encoding="utf-8", newline="\n")
         real_catalog = lean_catalog.list_formalizations
 
         def swap_path(*args, **kwargs):

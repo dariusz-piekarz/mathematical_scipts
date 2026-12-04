@@ -80,7 +80,7 @@ class LeanAsyncUiTests(unittest.TestCase):
         end = js.index("\nasync function init()", start)
         result = subprocess.run(
             [shutil.which("node"), "-e", NODE_TEST],
-            input=js[start:end], capture_output=True, text=True, timeout=15, check=False
+            input=js[start:end], capture_output=True, text=True, encoding="utf-8", timeout=15, check=False
         )
         self.assertEqual(result.returncode, 0, result.stdout + "\n" + result.stderr)
 

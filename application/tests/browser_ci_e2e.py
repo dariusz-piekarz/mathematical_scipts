@@ -6,6 +6,7 @@ No changes to chapter sources or database are made.
 """
 from __future__ import annotations
 
+from contextlib import closing
 import json
 import os
 from pathlib import Path
@@ -159,7 +160,7 @@ def main() -> None:
                 page.unroute("**/api/labels/atlas-math-preview-test")
                 # Ground performance measurements in actual indexed mathematical text.
                 samples = []
-                with sqlite3.connect(DB) as math_db:
+                with closing(sqlite3.connect(DB)) as math_db, math_db:
                     for module, label in (
                         ("DG-01", "def dyfeo"),
                         ("KAT-03", "cat:ex:spec-functor"),
@@ -183,7 +184,7 @@ def main() -> None:
                         assert result["formulas"] > 0, (module, label, result)
                         samples.append({"module": module, "label": label, "characters": len(latex), **result})
                 # A real complete chapter: repeat rendering must retain the current DOM.
-                with sqlite3.connect(DB) as math_db:
+                with closing(sqlite3.connect(DB)) as math_db, math_db:
                     chapter = math_db.execute("SELECT content FROM documents WHERE id='KAT-03'").fetchone()[0]
                 long_sample = page.evaluate("""latex => {
                     let start=performance.now();
@@ -213,7 +214,7 @@ def main() -> None:
                 page.locator("#togglePreview").click()
                 # Full browser-to-API Lean contract: exact indexed theorem,
                 # exact whole-line selection, missing partial span and safe runner.
-                with sqlite3.connect(DB) as db:
+                with closing(sqlite3.connect(DB)) as db, db:
                     theorem = db.execute("""
                         SELECT e.id,e.start_line,e.end_line,e.start_offset,e.end_offset,
                                d.content
@@ -272,7 +273,7 @@ def main() -> None:
                 assert page.locator("#leanTranscriptionPackage").text_content() == ""
                 assert not page.locator("#leanTranscriptionConsent").is_checked()
                 # L1.5.2 acceptance: unregistered theorem and labelled non-theorem.
-                with sqlite3.connect(DB) as db:
+                with closing(sqlite3.connect(DB)) as db, db:
                     def labelled_candidates(kind):
                         return db.execute("""
                             SELECT e.id, e.start_offset, e.end_offset, d.content
@@ -678,7 +679,7 @@ def main() -> None:
                 assert page.locator("#docTitle").inner_text().strip()
                 # Choose an existing, unambiguous reference actually displayed
                 # in the first 32,000 characters of a canonical chapter.
-                with sqlite3.connect(DB) as db:
+                with closing(sqlite3.connect(DB)) as db, db:
                     reference = db.execute("""
                         SELECT r.source_document, r.target_label
                         FROM references_tex AS r
@@ -714,7 +715,7 @@ def main() -> None:
                 # verify an absent test label instead of requiring a broken
                 # reference in the canonical mathematical corpus.
                 missing_label = "atlas:ci:deliberately-absent-label"
-                with sqlite3.connect(DB) as db:
+                with closing(sqlite3.connect(DB)) as db, db:
                     ambiguous = db.execute("""
                         SELECT name FROM label_conflicts
                         GROUP BY name HAVING COUNT(DISTINCT document_id)>1

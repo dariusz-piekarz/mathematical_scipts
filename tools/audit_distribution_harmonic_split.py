@@ -67,7 +67,7 @@ def audit_active(plan, catalog, config, migration):
         registered = next(b for b in catalog["books"] if b["id"] == book["id"])
         assert registered["entrypoint"] == book["entrypoint"]
         assert registered["chapters"] == expected[book["id"]]
-        actual_paths = {str(p.relative_to(ROOT)) for p in
+        actual_paths = {p.relative_to(ROOT).as_posix() for p in
                         (ROOT / "chapters/pl" / book["id"]).glob("*.tex")}
         assert actual_paths == set(expected[book["id"]]), (book["id"], actual_paths)
         master = read(book["entrypoint"])

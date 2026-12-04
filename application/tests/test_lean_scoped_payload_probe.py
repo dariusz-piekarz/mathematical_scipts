@@ -127,13 +127,13 @@ class PersistedReplayAdversarialTests(unittest.TestCase):
         atlas.mkdir(parents=True)
         dependency = root / "Basic.olean"
         dependency.write_bytes(b"synthetic compiled dependency")
-        (atlas / "Fixture.lean").write_text("fixed fixture", encoding="utf-8")
+        (atlas / "Fixture.lean").write_text("fixed fixture", encoding="utf-8", newline="\n")
         entry = atlas / "run-draft"
-        entry.write_text("fixed entrypoint", encoding="ascii")
+        entry.write_text("fixed entrypoint", encoding="ascii", newline="\n")
         scope = probe.artifacts.SCOPED_FIXTURE_SCOPE
         self.baseline = probe.artifacts.create_manifest(root, source, scope=scope)
         (atlas / "Fixture.lean").unlink()
-        entry.write_text(probe.payload_entry(p["name"] for p in source["packages"]), encoding="ascii")
+        entry.write_text(probe.payload_entry(p["name"] for p in source["packages"]), encoding="ascii", newline="\n")
         self.manifest = probe.artifacts.create_manifest(root, source, scope=scope)
         self.digest = self.sha(probe.artifacts.encoded(self.manifest))
         self.image = "sha256:" + "a"*64

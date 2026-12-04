@@ -1,4 +1,5 @@
 """Check the foundational cross-volume references against canonical sources."""
+from contextlib import closing
 import json
 from pathlib import Path
 import shutil
@@ -51,7 +52,7 @@ class FoundationalCrossVolumeLinks(unittest.TestCase):
             self.assertEqual(copied, wanted)
             db = Path(temp) / "index.db"
             build_database(root, db, recursive=True)
-            with sqlite3.connect(db) as con:
+            with closing(sqlite3.connect(db)) as con, con:
                 con.row_factory = sqlite3.Row
                 found = {(r["source_document"], r["target_label"], r["target_document"])
                          for r in con.execute(

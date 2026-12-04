@@ -2,7 +2,7 @@
 import copy
 import json
 import unittest
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from unittest.mock import patch
 from backend import lean_draft_transport as transport
 from backend import lean_draft_runner as policy
@@ -115,7 +115,7 @@ class DraftTransportTests(unittest.TestCase):
                 self.assertIsNotNone(deadline)
                 return self.cid.encode() + b"\n" if remaining else b""
             raise AssertionError("Unexpected command")
-        with patch.object(transport, "_local_socket", return_value=Path("/run/user/1000/docker.sock")), \
+        with patch.object(transport, "_local_socket", return_value=PurePosixPath("/run/user/1000/docker.sock")), \
              patch.object(transport.uuid, "uuid4") as uid, patch.object(transport, "_command", side_effect=command):
             uid.return_value.hex = "c"*32
             result = transport.probe(self.image)
@@ -142,6 +142,16 @@ class DraftTransportTests(unittest.TestCase):
     def test_invalid_image_never_touches_engine(self):
         with patch.object(transport, "_local_socket", side_effect=AssertionError):
             self.assertEqual(transport.probe("latest")["status"],"blocked")
+
+    def test_windows_host_refuses_rootless_probe_before_spawning(self):
+        # A Windows test run must never silently enable the Linux-only runner.
+        with patch.object(transport.sys, "platform", "win32"), \
+                patch.object(transport.subprocess, "Popen") as spawn:
+            result = transport.probe(self.image)
+        self.assertEqual(result["status"], "blocked")
+        self.assertFalse(result["execution_allowed"])
+        self.assertFalse(result["certificate"])
+        spawn.assert_not_called()
 
 
     def test_ambiguous_create_never_removes_by_name(self):
@@ -604,6 +614,7 @@ class RuntimeTimeoutTests(unittest.TestCase):
 
 
 class RuntimeOutputLimitTests(unittest.TestCase):
+    @unittest.skipUnless(__import__("sys").platform.startswith("linux"), "Linux subprocess")
     def test_exact_capture_boundary_and_one_byte_over(self):
         import sys
         from unittest.mock import patch
@@ -617,6 +628,7 @@ class RuntimeOutputLimitTests(unittest.TestCase):
                 transport._command([sys.executable, "-I", "-c"],
                                    ("import sys; sys.stdout.buffer.write(b'x'*8193)",), {})
 
+    @unittest.skipUnless(__import__("sys").platform.startswith("linux"), "Linux subprocess")
     def test_combined_stdout_and_stderr_are_bounded(self):
         import sys
         from unittest.mock import patch
@@ -757,6 +769,7 @@ class RuntimeReportTests(unittest.TestCase):
 
 
 class RuntimeReportFileTests(unittest.TestCase):
+    @unittest.skipUnless(__import__("sys").platform.startswith("linux"), "Linux CI report file safety")
     def test_success_file_round_trip_and_no_overwrite(self):
         import tempfile
         from pathlib import Path
@@ -772,6 +785,7 @@ class RuntimeReportFileTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 read_success_report(path, expected_sha="a"*40)
 
+    @unittest.skipUnless(__import__("sys").platform.startswith("linux"), "Linux CI report file safety")
     def test_duplicate_top_level_and_nested_keys_rejected(self):
         import json
         import tempfile
@@ -788,6 +802,7 @@ class RuntimeReportFileTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     read_success_report(path, expected_sha=fixture.sha)
 
+    @unittest.skipUnless(__import__("sys").platform.startswith("linux"), "Linux CI report file safety")
     def test_missing_malformed_oversized_and_nonstandard_json_rejected(self):
         import tempfile
         from pathlib import Path
@@ -872,6 +887,7 @@ class RuntimeDiagnosticReportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_failure_report(report, expected_sha=self.sha)
 
+    @unittest.skipUnless(__import__("sys").platform.startswith("linux"), "Linux CI report file safety")
     def test_failure_file_never_accepted_as_success(self):
         import tempfile
         from pathlib import Path
@@ -887,6 +903,7 @@ class RuntimeDiagnosticReportTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 write_failure_report(path, report, expected_sha=self.sha)
 
+    @unittest.skipUnless(__import__("sys").platform.startswith("linux"), "Linux CI report file safety")
     def test_main_preserves_failure_and_reports_only_verified_checkout(self):
         import os
         import tempfile
@@ -1010,7 +1027,8 @@ class SharedCleanupDeadlineTests(unittest.TestCase):
         proc.pid = 12345
         proc.wait.side_effect = subprocess.TimeoutExpired("fake", 0)
         with patch.object(transport.subprocess, "Popen", return_value=proc), \
-                patch.object(transport.os, "killpg") as kill, \
+                patch.object(transport.os, "killpg", create=True) as kill, \
+                patch.object(transport.signal, "SIGKILL", 9, create=True), \
                 patch.object(transport.selectors, "DefaultSelector", side_effect=ValueError("fake selector")):
             with self.assertRaises(transport.DockerCLIReapUnconfirmed):
                 transport._command(["docker"], ("info",), {})

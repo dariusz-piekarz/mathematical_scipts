@@ -126,6 +126,7 @@ class TrustedCoreFixtureTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 probe.validate_report(altered, expected_sha="c" * 40)
 
+    @unittest.skipUnless(__import__("sys").platform.startswith("linux"), "Linux CI report file safety")
     def test_persisted_report_rejects_stale_duplicate_and_symlink(self):
         import tempfile
         from pathlib import Path
@@ -262,6 +263,7 @@ class RejectedCoreFixtureTests(unittest.TestCase):
                 else:
                     self.run_case(interruption=exc)
 
+    @unittest.skipUnless(__import__("sys").platform.startswith("linux"), "Linux CI report file safety")
     def test_reports_are_not_interchangeable(self):
         import hashlib
         import tempfile
@@ -283,6 +285,7 @@ class RejectedCoreFixtureTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 probe.validate_report({**negative, key: value}, expected_sha="c" * 40, rejected=True)
 
+    @unittest.skipUnless(__import__("sys").platform.startswith("linux"), "Linux subprocess")
     def test_opt_in_failure_capture_is_bounded_and_not_in_exception_message(self):
         import sys
         prefix = [sys.executable, "-I", "-c"]
@@ -330,6 +333,7 @@ class RejectedCoreFixtureTests(unittest.TestCase):
             self.assertIn("id=" + cid, cleaned[1])
 
 
+    @unittest.skipUnless(__import__("sys").platform.startswith("linux"), "Linux CI report file safety")
     def test_persisted_pair_rejects_reused_identities_and_inconsistent_versions(self):
         import hashlib
         import tempfile
