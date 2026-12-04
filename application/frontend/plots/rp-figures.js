@@ -103,5 +103,23 @@ globalThis.atlasRPFigures={
     };
     const initial=compute([1,1]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Czas t",range:[0,10]},yaxis:{title:"Liczba zdarzeń",rangemode:"tozero"}},controls:[{label:"Intensywność λ",min:.25,max:4,step:.25,value:1},{label:"Trajektoria",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Trajektoria "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+  },
+
+  "rp2_05_markov.html":()=>{
+    const compute=([alpha,beta,start,j])=>{
+      let seed=12345+7919*(j-1),t=0,state=start;
+      const x=[0],y=[state],u=Array.from({length:201},(_,i)=>i/20);
+      while(true){
+        seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+        t+=-Math.log((seed+.5)/4294967296)/(state===0?alpha:beta);
+        if(t>10)break;
+        state=1-state;x.push(t);y.push(state);
+      }
+      x.push(10);y.push(state);
+      const pi=alpha/(alpha+beta),p=u.map(t=>pi+(start-pi)*Math.exp(-(alpha+beta)*t));
+      return {data:[{type:"scatter",mode:"lines",x,y,line:{shape:"hv",width:3},name:"Xₜ"},{type:"scatter",mode:"lines",x:u,y:p,xaxis:"x2",yaxis:"y2",name:"P(Xₜ=1)"},{type:"scatter",mode:"lines",x:u,y:p.map(v=>1-v),xaxis:"x2",yaxis:"y2",name:"P(Xₜ=0)"},{type:"scatter",mode:"lines",x:[0,10],y:[pi,pi],xaxis:"x2",yaxis:"y2",line:{dash:"dash"},name:"π₁"}],title:"Model awarii i napraw — π₁ = "+pi.toFixed(3)};
+    };
+    const initial=compute([2,1,0,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,10]},yaxis:{domain:[.62,1],title:"Stan",tickvals:[0,1],range:[-.15,1.15]},xaxis2:{anchor:"y2",range:[0,10],title:"Czas t"},yaxis2:{domain:[0,.48],title:"Prawdopodobieństwo",range:[0,1]}},controls:[{label:"Awaria α",min:.25,max:4,step:.25,value:2},{label:"Naprawa β",min:.25,max:4,step:.25,value:1},{label:"Stan początkowy",options:[{value:0,label:"Sprawny"},{value:1,label:"Uszkodzony"}],min:0,max:1,step:1,value:0},{label:"Trajektoria",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Trajektoria "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
   }
 };
