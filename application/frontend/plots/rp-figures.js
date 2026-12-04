@@ -361,7 +361,7 @@ globalThis.atlasRPFigures={
       return {layoutPatch:{yaxis:{title:"Xₜ",...(k===0?{range:[-7,7],autorange:false}:{autorange:true,rangemode:"tozero"})}},data:[{type:"scatter",mode:"lines",x,y,name:names[k],line:{shape:k===0?"linear":"hv"}}],title:names[k]+(k===0?" — σ = "+scale.toFixed(2)+" (intensywność nie dotyczy)":k===1?" — liczba skoków: "+jumps:"")};
     };
     const initial=compute([0,4,1,1]);
-    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Czas t",range:[0,1]},yaxis:{title:"Xₜ",rangemode:"tozero"}},controls:[{label:"Proces",options:[{value:0,label:"Ruch Browna"},{value:1,label:"Złożony proces Poissona"},{value:2,label:"Proces gamma"}],min:0,max:2,step:1,value:0},{label:"Intensywność / parametr kształtu na jednostkę czasu (procesy skokowe)",min:1,max:12,step:1,value:4},{label:"Skala",min:.25,max:2,step:.25,value:1},{label:"Realizacja",options:Array.from({length:10},(_,i)=>({value:i+1,label:String(i+1)})),value:1}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Czas t",range:[0,1]},yaxis:{title:"Xₜ",rangemode:"tozero"}},controls:[{label:"Proces",options:[{value:0,label:"Ruch Browna"},{value:1,label:"Złożony proces Poissona"},{value:2,label:"Proces gamma"}],min:0,max:2,step:1,value:0},{label:"Intensywność / parametr kształtu na jednostkę czasu (procesy skokowe)",enabledWhen:values=>values[0]!==0,min:1,max:12,step:1,value:4},{label:"Skala",min:.25,max:2,step:.25,value:1},{label:"Realizacja",options:Array.from({length:10},(_,i)=>({value:i+1,label:String(i+1)})),value:1}],compute};
   },
   "rp3_08_girsanov.html":()=>{
     const x=Array.from({length:801},(_,i)=>-12+24*i/800);
