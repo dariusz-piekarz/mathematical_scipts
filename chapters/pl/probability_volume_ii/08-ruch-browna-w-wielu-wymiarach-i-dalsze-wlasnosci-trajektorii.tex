@@ -109,6 +109,25 @@ wynosi $sI_d$. Przy $s=0$ położenie początkowe jest stałe p.n. Niezależne s
 przedziałach czasu.
 \end{uwaga}
 
+\begin{przyklad}[Interaktywna trajektoria wielowymiarowego ruchu Browna]
+Panel przedstawia realizację trzech niezależnych procesów Wienera
+oraz jej rzut na pierwsze dwie współrzędne. Zmiana czasu obserwacji
+odsłania kolejne fragmenty tej samej realizacji na siatce czasowej.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+rng = np.random.default_rng(12345)
+dt = 1/200
+b = np.vstack([np.zeros(3),
+    np.cumsum(rng.normal(size=(1000, 3))*np.sqrt(dt), axis=0)])
+fig = go.Figure(go.Scatter3d(
+    x=b[:, 0], y=b[:, 1], z=b[:, 2], mode="lines"))
+fig.update_layout(scene=dict(aspectmode="data"))
+fig.write_html("rp2_08_brownian.html")
+\end{lstlisting}
+\end{przyklad}
+
 \begin{twierdzenie}[Mocna własność Markowa w wielu wymiarach]
 \label{thm:brown-multi-strong}
 Niech $B$ będzie standardowym ruchem Browna względem
