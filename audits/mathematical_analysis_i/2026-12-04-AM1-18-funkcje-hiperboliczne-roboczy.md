@@ -16,8 +16,8 @@ Dla $x\in\R$ przyjmujemy
  \sinh x=\frac{\exp x-\exp(-x)}2,\qquad
  \cosh x=\frac{\exp x+\exp(-x)}2.
 \]
-Funkcję tangens hiperboliczny określamy wzorem
-$\tanh x=\sinh x/\cosh x$ dla $x\in\R$, a funkcję cotangens hiperboliczny wzorem
+Tangens hiperboliczny określamy wzorem
+$\tanh x=\sinh x/\cosh x$ dla $x\in\R$, a cotangens hiperboliczny wzorem
 $\coth x=\cosh x/\sinh x$ dla $x\in\R\setminus\{0\}$.
 \end{definicja}
 Z twierdzenia \ref{ma1:thm:real-exp-log} wynika $\exp x>0$ dla każdego $x\in\R$, więc $\cosh x>0$. Ponadto $\sinh x=0$ wtedy i tylko wtedy, gdy $\exp x=\exp(-x)$, co z iniektywności $\exp$ jest równoważne $x=0$. Oba ilorazy są zatem dobrze określone na podanych dziedzinach. Z definicji mamy $\sinh0=0$ i $\cosh0=1$.
@@ -121,7 +121,7 @@ Iloraz pod logarytmem jest dodatni: dla $y>1$ licznik i mianownik są dodatnie, 
 Po końcu dowodu ma1:cor:hyperbolic-cotangent, przed sekcją Podstawowe granice, dodać:
 
 ```latex
-Parzystość $\cosh$ i twierdzenie \ref{ma1:thm:hyperbolic-inverse} dają ścisłe malenie tej funkcji na $(-\infty,0]$, ścisły wzrost na $[0,+\infty)$ oraz obraz $[1,+\infty)$. Z nierówności $\cosh x\ge|\sinh x|$ i granic $\sinh$ otrzymujemy
+Parzystość $\cosh$ i twierdzenie \ref{ma1:thm:hyperbolic-inverse} dają ścisłe malenie tej funkcji na $(-\infty,0]$, ścisły wzrost na $[0,+\infty)$ oraz obraz $[1,+\infty)$. Z tożsamości $\cosh^2x=1+\sinh^2x$ i dodatniości $\cosh x$ mamy $\cosh x\ge|\sinh x|$. Z tej nierówności i granic $\sinh$ otrzymujemy
 \[
  \lim_{x\to-\infty}\cosh x
  =\lim_{x\to+\infty}\cosh x=+\infty.
@@ -136,7 +136,7 @@ Ponieważ $\coth x=1/\tanh x$ dla $x\ne0$, mamy również
  \lim_{x\to-\infty}\coth x=-1,\qquad
  \lim_{x\to+\infty}\coth x=1.
 \]
-Przy $x\to0^+$ funkcja $\tanh x$ przyjmuje wartości dodatnie i dąży do zera przez ciągłość. Dla dowolnego $M>0$ od pewnego momentu mamy $0<\tanh x<1/M$, więc $\coth x>M$. Nieparzystość daje drugą granicę:
+Przy $x\to0^+$ funkcja $\tanh x$ przyjmuje wartości dodatnie i dąży do zera przez ciągłość. Dla dowolnego $M>0$ z ciągłości $\tanh$ w zerze wybieramy $\delta>0$ takie, że dla $0<x<\delta$ mamy $0<\tanh x<1/M$, więc $\coth x>M$. Nieparzystość daje drugą granicę:
 \[
  \lim_{x\to0^+}\coth x=+\infty,\qquad
  \lim_{x\to0^-}\coth x=-\infty.
@@ -151,11 +151,11 @@ Wprowadzone funkcje odwrotne mają następujące dokładne dziedziny i obrazy:
  \operatorname{arcoth}&:\{y\in\R:|y|>1\}\to\R\setminus\{0\}.
 \end{aligned}
 \]
-W szczególności $\operatorname{arcosh}$ jest odwrotnością tylko ograniczenia $\cosh$ do $[0,+\infty)$. Dla dowolnego $x\in\R$ mamy $\cosh x=\cosh|x|$, więc
+W szczególności $\operatorname{arcosh}$ jest odwrotnością ograniczenia $\cosh$ do $[0,+\infty)$, a nie funkcji $\cosh$ na całej $\R$. Dla dowolnego $x\in\R$ mamy $\cosh x=\cosh|x|$, więc
 $\operatorname{arcosh}(\cosh x)=|x|$.
 Z kolei $\cosh(\operatorname{arcosh}y)=y$ dla $y\ge1$. Pozostałe trzy funkcje odwracają odpowiednio $\sinh$, $\tanh$ i $\coth$ na ich całych dziedzinach, co wynika z wykazanych bijekcji.
 ```
 
 ## Odbiór
 
-Projekt przed stabilizacją 2+1. Sprawdzić znak każdego pierwiastka, obrazy i monotoniczność oddzielnych gałęzi coth, nieujemność i dodatniość argumentów logarytmów, warunki dzielenia w każdym wzorze oraz zgodność wszystkich odsyłaczy. Sprawdzić dokładne kotwice i zachowanie wszystkich 19 etykiet. Nie uznawać pełnego audytu rozdziału ani E3; CI i PDF otwarte.
+Audyt rozwojowy: poprawiono składnię nazw ilorazów, kwantyfikację granicy cotangensa przy zerze, uzasadnienie nierówności cosh >= |sinh| i sformułowanie o ograniczeniu cosinusa hiperbolicznego. Licznik czystych audytów 0/3. Sprawdzić znak każdego pierwiastka, obrazy i monotoniczność oddzielnych gałęzi coth, nieujemność i dodatniość argumentów logarytmów, warunki dzielenia w każdym wzorze oraz zgodność wszystkich odsyłaczy. Sprawdzić dokładne kotwice i zachowanie wszystkich 19 etykiet. Nie uznawać pełnego audytu rozdziału ani E3; CI i PDF otwarte.
