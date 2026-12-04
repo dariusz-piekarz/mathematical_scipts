@@ -31,6 +31,21 @@ for (const [id,factory] of entries) {
     if(density.type==='bar'){
       const sum=density.y.reduce((a,b)=>a+b,0);
       assert(sum>=.999-1e-10&&sum<=1+1e-10,context);
+    } else {
+      // Compare local trapezoidal mass with CDF increments away from
+      // singular endpoints and intervals too coarse for quadrature.
+      let checked=0;
+      for(let i=1;i<density.x.length;i++){
+        const dx=density.x[i]-density.x[i-1];
+        const a=density.y[i-1],b=density.y[i];
+        if(dx<=0||a===null||b===null||Math.min(a,b)<=0)continue;
+        if(Math.max(a,b)>1.1*Math.min(a,b))continue;
+        const mass=dx*(a+b)/2, exact=cdf.y[i]-cdf.y[i-1];
+        if(mass<1e-7)continue;
+        assert(Math.abs(mass-exact)<=.025*mass+3e-7,context+' interval '+i);
+        checked++;
+      }
+      assert(checked>0,context+' no regular intervals checked');
     }
   }
 }
