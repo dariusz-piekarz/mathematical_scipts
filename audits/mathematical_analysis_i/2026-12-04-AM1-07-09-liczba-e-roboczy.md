@@ -6,14 +6,14 @@ Migawka źródeł: AM1-07 d573bdce543d49a2a20b67434dd81a2adf18e50f; AM1-09 07e35
 
 ```latex
 \section{Liczba Eulera}
+Poszukamy wspólnej granicy dwóch ciągów, które przybliżają tę samą liczbę odpowiednio od dołu i od góry. Dla $k\in\N_+$ oznaczamy $k!=1\cdot2\cdots k$, a ponadto $0!=1$.
 \begin{twierdzenie}
 \label{ma1:thm:e-sequence-construction}
 Dla $n\in\N_+$ połóżmy $a_n=(1+1/n)^n$ i $b_n=(1+1/n)^{n+1}$.
 Ciąg $(a_n)$ jest ściśle rosnący, ciąg $(b_n)$ ściśle malejący, a oba mają tę samą granicę.
 \end{twierdzenie}
 \begin{proof}
-Dla $k\in\N_+$ oznaczamy $k!=1\cdot2\cdots k$, a ponadto $0!=1$.
-Rozwijając iloczyn $n$ czynników $1+1/n$ przez rozdzielność, grupujemy składniki według liczby $k$ wybranych czynników $1/n$. Dla $1\le k\le n$ istnieje $n(n-1)\cdots(n-k+1)$ uporządkowanych wyborów, a każdy zbiór $k$ indeksów jest liczony $k!$ razy. Dla $k=0$ istnieje jeden wybór. Otrzymujemy zatem
+Rozwijając iloczyn $n$ czynników $1+1/n$ przez rozdzielność, grupujemy składniki według liczby $k$ nawiasów, z których wybrano składnik $1/n$. Dla $1\le k\le n$ istnieje $n(n-1)\cdots(n-k+1)$ uporządkowanych wyborów, a każdy zbiór $k$ indeksów jest liczony $k!$ razy. Dla $k=0$ istnieje jeden wybór. Otrzymujemy zatem
 \[
  a_n=\sum_{k=0}^n\frac1{k!}
        \prod_{j=0}^{k-1}\left(1-\frac jn\right),
@@ -26,11 +26,12 @@ Dla $k\ge1$ mamy $k!\ge2^{k-1}$, ponieważ każdy czynnik od $2$ do $k$ jest nie
  \le 1+\sum_{k=1}^n 2^{1-k}=3-2^{1-n}<3.
 \]
 Równość dla skończonej sumy otrzymujemy przez zsumowanie tożsamości $2^{1-k}=2^{2-k}-2^{1-k}$ dla $1\le k\le n$.
-Ciąg rosnący i ograniczony z góry jest zbieżny. Ponieważ
-$b_n=a_n(1+1/n)$, rachunek granic daje tę samą granicę dla $(b_n)$.
+Ciąg $(a_n)$ jest rosnący i ograniczony z góry, więc jest zbieżny na mocy twierdzenia \ref{ma1:thm:monotone-convergence}. Oznaczmy jego granicę przez $A$. Ponieważ
+$b_n=a_n(1+1/n)$ oraz $1+1/n\to1$, z twierdzenia \ref{ma1:thm:limit-arithmetic} wynika $b_n\to A$.
 Niech $m=n+1\ge2$. Wtedy
 \[
  \frac{b_{n+1}}{b_n}
+ =\frac{((m+1)/m)^{m+1}}{(m/(m-1))^m}
  =\left(1-\frac1{m^2}\right)^m\left(1+\frac1m\right).
 \]
 Rozwijając iloczyn $m$ czynników, zachowujemy składnik stały i $m$ składników liniowych; wszystkie pozostałe są nieujemne. Zatem
@@ -39,7 +40,8 @@ Rozwijając iloczyn $m$ czynników, zachowujemy składnik stały i $m$ składnik
  =\left(1+\frac1{m^2-1}\right)^m
  \ge 1+\frac m{m^2-1}>1+\frac1m.
 \]
-Wobec dodatniości obu stron daje to $b_{n+1}<b_n$.
+Wobec dodatniości obu stron otrzymujemy
+$(1-1/m^2)^m(1+1/m)<1$, czyli $b_{n+1}/b_n<1$. Ponieważ $b_n>0$, daje to $b_{n+1}<b_n$.
 \end{proof}
 \begin{definicja}
 \label{ma1:def:euler-number}
@@ -48,7 +50,7 @@ Liczbą Eulera nazywamy liczbę
  e=\lim_{n\to\infty}\left(1+\frac1n\right)^n.
 \]
 \end{definicja}
-Dla ciągów $(a_n)$ i $(b_n)$ z twierdzenia \ref{ma1:thm:e-sequence-construction} ścisła monotoniczność i wspólna granica dają dla $n\ge1$
+Dla ciągów $(a_n)$ i $(b_n)$ z twierdzenia \ref{ma1:thm:e-sequence-construction} mamy $a_n<a_{n+1}\le e$ oraz $e\le b_{n+1}<b_n$; nieostre nierówności wynikają z monotoniczności i przejścia do granicy. Zatem dla $n\ge1$
 \[
  a_n<e<b_n,\qquad
  b_n-a_n=\frac{a_n}{n}<\frac3n.
@@ -72,7 +74,7 @@ Dla każdej sumy od $k=1$ do $M\ge2$ możemy więc odjąć od sumy majorant tę 
 ```
 
 
-Następnie wstawić poniższe twierdzenie i przenieść dowód niewymierności z doprecyzowaniem, że $S_n$ oznacza sumę częściową z poprzedniego twierdzenia, z AM1-18 (etykieta ma1:thm:e-irrational).
+Następnie wstawić poniższe twierdzenie i przenieść z AM1-18 dowód niewymierności z doprecyzowaniem, że $S_n$ oznacza sumę częściową z poprzedniego twierdzenia (etykieta ma1:thm:e-irrational).
 
 ```latex
 \begin{twierdzenie}
@@ -96,7 +98,7 @@ więc $e\le S$. Dla ustalonego $m\ge1$ i $n\ge m$ mamy
  a_n\ge \sum_{k=0}^m\frac1{k!}
               \prod_{j=0}^{k-1}\left(1-\frac jn\right).
 \]
-Przy $n\to\infty$ skończona suma po prawej dąży do $S_m$, stąd $e\ge S_m$.
+Dla każdego ustalonego $k\le m$ wszystkie czynniki $1-j/n$ w skończonym iloczynie dążą do $1$. Z rachunku granic skończonych sum i iloczynów prawa strona dąży do $S_m$. Przechodząc do granicy przy $n\to\infty$, otrzymujemy $e\ge S_m$.
 Przechodząc do granicy przy $m\to\infty$, otrzymujemy $e\ge S$.
 Zatem $e=S$. Oszacowanie reszty wynika z przykładu
 \ref{ma1:ex:factorial-series}, ponieważ dodanie składnika $1/0!$ nie zmienia ogona.
@@ -114,4 +116,4 @@ Zastąpić zdanie „Niech $e=\exp 1$” przez „Z twierdzenia \ref{ma1:thm:e-s
 - Skończone rozwinięcie i dwa kolejno wykonywane przejścia do granicy nie wymagają zamiany granicy z szeregiem.
 - Niewymierność korzysta z zachowanej etykiety oszacowania.
 - Skończoną sumę i rozwinięcie iloczynu wyprowadzono jawnie: nie wymagają wcześniejszego ogólnego wzoru dwumianowego ani teorii szeregów. Należy sprawdzić wszystkie odsyłacze i kolizje etykiet przed integracją.
-- Stan: pierwszy audyt rozwojowy wykrył zależność od nieudokumentowanego wzoru dwumianowego oraz lokalny zakres oznaczeń. Poprawiono te miejsca i doprecyzowano ścisłe oszacowanie. Czyste audyty 2+1 jeszcze niezaliczone. CI, PDF, E3 otwarte.
+- Stan: po pierwszym audycie rozwojowym i doprecyzowaniu odsyłaczy oraz kroków rachunkowych (drugi odczyt rozwojowy). Czyste audyty 2+1 jeszcze niezaliczone. CI, PDF, E3 otwarte.
