@@ -60,6 +60,34 @@ Nie powtarzać istniejących OP09–15 i OP24: widmo, rezolwenta, wzór Gelfanda
 
 Rekomendowana kolejność: dokończenie obecnego OP → podstawowy AZ → potrzebny rdzeń SCV → rozbudowa widm wspólnych w OP. Wspólne miary spektralne i Fredholm nie wymagają ukończenia SCV, ale zgodnie z priorytetem odłożyć ich rozbudowę do kolejnego etapu.
 
+## Domknięcie zależności CA (AZ) i SCV — decyzja 04.12.2026
+
+Zachować dotychczasowe odbiory matematyczne OP. Odbiór matematyczny, migracyjny i techniczny nie jest równoznaczny z domknięciem odsyłaczy między skryptami. Dla niżej wymienionych obszarów wprowadza się niezależny status **oczekuje na domknięcie zależności CA/SCV**. CA oznacza analizę zespoloną jednej zmiennej (w starszym planie AZ); ostateczny identyfikator katalogowy ustalić przy aktywacji skryptu. Nie tworzyć fikcyjnych etykiet ani nierozwiązywalnych odsyłaczy.
+
+| OP | Skrypt docelowy | Zakres do sprawdzenia i powiązania |
+|---|---|---|
+| 09 | CA | Holomorficzność rezolwenty, Liouville, zasada maksimum, twierdzenie Cauchy'ego na pierścieniu. Dowody operatorowe i wektorowe pozostają w OP. |
+| 10–11 | CA | Zależności pośrednie przez OP09; w OP11 sprawdzić użycie holomorficzności rezolwenty i lokalnych rozwinięć. Nie mylić nierówności Cauchy'ego–Schwarza z analizą zespoloną. |
+| 12 | CA | Całki po krzywych i cyklach, indeks krzywej, wzory Cauchy'ego, Laurent, residua, deformacja konturu; rachunek Dunforda i rzuty Riesza w OP. |
+| 13 | CA | Zależność przez OP09 i OP12; sprawdzić wykorzystanie analizy zespolonej w argumentach Gelfanda–Mazura. |
+| 19 | CA | Funkcje wymierne, aproksymacja na dysku, rozwinięcia Taylora, automorfizmy dysku. |
+| 20–21 | CA | Funkcje Schura, Hardy, H-infinity, granice radialne, mnożniki i interpolacja Nevanlinny–Picka. Model operatorowy, podnoszenie komutantu i dowód operatorowy Picka pozostają w OP. |
+| 22–23 | SCV | Bidysk i polidysk: szeregi wielowymiarowe, normy supremum, zasada maksimum; dylatacje i kontrprzykłady pozostają w OP. |
+| 24 | SCV | Wielowymiarowe szeregi, wzory Cauchy'ego, wypukłość holomorficzna i narzędzia wybranego dowodu rachunku Taylora; kompleks Koszula operatorów i teoria spektralna w OP. |
+| 25 | CA, SCV | Hardy i Bergman, holomorficzność funkcji przestrzeni; ogólna teoria RKHS i kryteria mnożnikowe w OP. |
+| 26 | SCV, CA | Kula, rozwinięcia wielomianowe, aproksymacja radialna i jądro Poissona na okręgu; Drury–Arveson i model kontrakcji wierszowej w OP. |
+| 27 | SCV | Funkcje Schura na polidysku; rozkłady Aglera, realizacje transferowe i interpolacja operatorowa w OP. |
+| 28 | SCV | Automorfizmy kuli, Schwarz–Pick, problem Gleasona, ekstremalne problemy interpolacyjne; nierówności operatorowe i macierzowe w OP. |
+
+Tabela jest mapą roboczą na podstawie przeglądu OP09–28, a nie zweryfikowanym spisem wszystkich miejsc użycia twierdzeń. Dla OP01–08, OP14–18 nie zidentyfikowano na tym etapie osobnej bramki CA/SCV; sprawdzić podczas audytu przekrojowego.
+
+Kolejność obowiązująca:
+1. Dokończyć odbiór istniejących OP01–28 i migracji AF29–33. Dopuszczalne poprawki usterek, uzupełnienia dowodów i przykładów potrzebne do odbioru; nie rozszerzać teraz zakresu o nowe działy.
+2. Przygotować CA, następnie potrzebny rdzeń SCV. Zdefiniować właścicieli wyników i stabilne etykiety, bez podwójnego rozwijania tych samych teorii.
+3. Po aktywacji obu skryptów przeprowadzić audyt na poziomie poszczególnych twierdzeń i miejsc użycia: plik źródłowy, wynik, etykieta docelowa, sposób zastąpienia powtórzenia, zachowanie hipotez. Dodać odsyłacze dopiero do istniejących celów; zachować historyczne aliasy i przykłady.
+4. Sprawdzić graf zależności bez cykli, rejestry i manifesty, odsyłacze LaTeX i Atlasu, CI oraz PDF. Ponowne stabilizacje tylko dla rozdziałów, których źródła się zmieniły.
+5. Dopiero po tym domknięciu rozszerzać wielowymiarową teorię spektralną i dowody ogólnego rachunku Taylora. Wyniki przytoczone z literatury w OP24/28 nie stają się udowodnione przez samo dodanie odsyłacza.
+
 ## Inwentaryzacja wstępna
 
 Źródło: migawka 9442c624777cd7c10689980b9d16f5f7bfd9c016. Odczytano strukturę, etykiety, wybrane fragmenty oraz historyczne raporty 159 i 170; nie zweryfikowano wszystkich dowodów i zgodności wszystkich blobów z raportami. Brak plików o nazwie dylatacji/Wolda/Aglera w drzewie nie dowodzi braku treści w innych plikach.
