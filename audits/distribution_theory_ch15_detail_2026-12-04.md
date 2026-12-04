@@ -1,0 +1,8 @@
+# DT-15 — przebieg naprawczy, 04.12.2026
+
+- Źródło: `chapters/pl/distribution_theory/15-transformacja-fouriera-funkcji-radialnych.tex`. Blob przed `a7c7fa0963538490618ee2138f84357c11898e26`, po `08bcdd95072e05301a79e0c3056bb2846f0146bd`, commit 8f4562beb0f8105d4274b348388a6b817f58b91e.
+- Pełny odczyt: współrzędne biegunowe, jądro sferyczne, definicja i zależności Bessela, wzór radialny, przykłady kuli i wymiarów 2/3, transformata miary powierzchniowej, radialny Plancherel i Hankel. Sprawdzono 6 dowodów, 2 definicje, 2 przykłady oraz końcową uwagę.
+- Naprawiono cztery odsyłacze po migracji ME→GMT: ME-26→GMT-03 i ME-28→GMT-05 (po dwa wystąpienia, zachowane etykiety). Zweryfikowano rzeczywiste cele i hipotezy dotyczące normalizacji miary Hausdorffa, skalowania, wzoru dla poziomic i wzoru pola dla immersji.
+- Pięć dalszych zmian: tytuł pierwszego podrozdziału odróżniony od tytułu rozdziału; jawne obliczenie drugiej tożsamości różniczkowej Bessela; wartość transformaty kuli w zerze i zgodność z granicą; całkowanie przez części w d=3; rachunek izometrii i surjektywności zmiany wagi dla Hankela. Zachowano wszystkie 10 etykiet i 19 odsyłaczy wewnętrznych, 4 międzytomowe wskazują właściwe rozdziały GMT; środowiska zbilansowane. Nie rozszerzono zakresu.
+- Zależności: DT-09 19604981bfd7bdb9f377169abf13b134244628d9, DT-11 f98dda3812c594d9ed423cae9899c85c06e1c9f1, DT-14 250db145b9d1d01629f6213cbd60ef4b2e9ce88a; GMT-03 71a6089d3274f84437d07ce9a27b30c133551129, GMT-05 bf445bdd77cf1d3951cd06b8b33250650338dfb0.
+- Stan: przebieg naprawczy, 0/2 czystych odczytów, kontrolny i końcowy CI/PDF otwarte. E2 — lokalne uzupełnienia przykładów; E3 nie przyznano.
