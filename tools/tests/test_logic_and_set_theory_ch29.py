@@ -41,7 +41,7 @@ class TestChapter29(unittest.TestCase):
         for f in logic_model_sources(DIR):
             labels.update(re.findall(r"\\label\{([^}]+)\}",f.read_text("utf8")))
         refs=re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}",TEXT)
-        self.assertEqual(len(refs),11)
+        self.assertEqual(len(refs),12)
         self.assertFalse(set(refs)-labels)
 
     def test_all_full_book_sections_retained(self):
