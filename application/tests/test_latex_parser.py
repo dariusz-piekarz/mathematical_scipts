@@ -18,6 +18,19 @@ from backend.latex_parser import (
 
 
 class ParserTests(unittest.TestCase):
+    def test_stokes_for_manifolds_with_corners_is_indexed(self):
+        root = Path(__file__).resolve().parents[2]
+        path = root / "chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex"
+        doc = parse_document(path.read_text(encoding="utf-8-sig"), str(path))
+        self.assertEqual(doc.id, "AM2-40")
+        target = "ma2:thm:stokes-corners"
+        labels = [label for label in doc.labels if label.name == target]
+        self.assertEqual(len(labels), 1)
+        self.assertEqual(labels[0].entity_id, "label:" + target)
+        theorems = [entity for entity in doc.entities if entity.kind == "theorem"
+                    and entity.title == "Twierdzenie Stokesa dla podrozmaitości z narożami"]
+        self.assertEqual(len(theorems), 1)
+
     def test_mathematical_analysis_i_identity_and_template(self):
         from backend.generator import MODULE_ID, PROJECT_TEMPLATE_KEYS
         doc = parse_document(r"\chapter{Liczby}", "chapters/pl/mathematical_analysis_i/01-konstrukcja-systemow-liczbowych.tex")
