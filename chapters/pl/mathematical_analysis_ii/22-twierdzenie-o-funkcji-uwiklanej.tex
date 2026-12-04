@@ -8221,11 +8221,14 @@ def traces(h):
         go.Scatter(x=ex,y=ey,mode="markers",marker=marker)]
 for i,t in enumerate(traces(0)):
     fig.add_trace(t,row=1,col=1 if i<3 else 2)
-frames=[]
-for h in np.r_[-np.sqrt(.12), np.arange(-6,7)/20, np.sqrt(.12)]:
-    frames.append(go.Frame(name=str(h),data=traces(h),
-        traces=[1,2,3,4,5]))
-fig.frames=frames
+heights = np.r_[-np.sqrt(.12), np.arange(-6,7)/20, np.sqrt(.12)]
+steps = []
+for h in heights:
+    data = traces(h)
+    coords = {key: [getattr(t,key,None) for t in data]
+              for key in ["x","y","z"]}
+    steps.append(dict(label=f"{h:.2f}",method="restyle",
+        args=[coords,[1,2,3,4,5]]))
 fig.update_layout(showlegend=False,
     scene=dict(aspectmode="data",uirevision="implicit",
         xaxis=dict(range=[-1.3,1.3]),
@@ -8233,13 +8236,8 @@ fig.update_layout(showlegend=False,
         zaxis=dict(range=[-.4,.4])),
     xaxis=dict(range=[-1.3,1.3],title="x"),
     yaxis=dict(range=[-1.3,1.3],title="y",scaleanchor="x"),
-    sliders=[dict(active=next(i for i,f in enumerate(frames)
-        if float(f.name)==0),currentvalue=dict(prefix="h = "),
-        steps=[dict(label=f"{float(f.name):.2f}",
-            method="animate",args=[[f.name],
-            dict(mode="immediate",frame=dict(duration=0,
-            redraw=True),transition=dict(duration=0))])
-            for f in frames])])
+    sliders=[dict(active=next(i for i,h in enumerate(heights)
+        if h==0),currentvalue=dict(prefix="h = "),steps=steps)])
 fig.write_html("am2_19_implicit.html",include_plotlyjs=True)
 \end{lstlisting}
 
