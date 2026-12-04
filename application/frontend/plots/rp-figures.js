@@ -243,5 +243,18 @@ globalThis.atlasRPFigures={
     };
     const initial=compute([6]);
     return {data:initial.data,layout:{title:{text:initial.title},height:720,xaxis:{anchor:"y",range:[0,1]},yaxis:{domain:[.74,1],title:"Wₜ"},xaxis2:{anchor:"y2",range:[0,1]},yaxis2:{domain:[.35,.66],title:"Całki"},xaxis3:{anchor:"y3",range:[0,1],title:"Czas t"},yaxis3:{domain:[0,.26],title:"Różnica"},legend:{orientation:"h"},margin:{l:65,r:20,t:65,b:100}},controls:[{label:"Podział dyadyczny",options:Array.from({length:11},(_,i)=>({value:i+2,label:String(2**(i+2))+" przedziałów"})),min:2,max:12,step:1,value:6}],compute};
+  },
+  "rp3_euler_maruyama.html":()=>{
+    const N=4096,w=[0];let seed=12345;
+    const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+    for(let i=1;i<=N;i++)w.push(w[i-1]+Math.sqrt(-2*Math.log(uniform())/N)*Math.cos(2*Math.PI*uniform()));
+    const compute=([mu,sigma,level])=>{
+      const m=2**level,k=N/m,h=1/m,t=[0],y=[1],err=[0];
+      const x=Array.from({length:N+1},(_,i)=>i/N),exact=x.map((v,i)=>Math.exp((mu-sigma*sigma/2)*v+sigma*w[i]));
+      for(let i=1;i<=m;i++){t.push(i*h);y.push(y[i-1]*(1+mu*h+sigma*(w[i*k]-w[(i-1)*k])));err.push(Math.abs(y[i]-exact[i*k]));}
+      return {data:[{type:"scatter",mode:"lines",x,y:exact,name:"Rozwiązanie dokładne"},{type:"scatter",mode:"lines+markers",x:t,y,name:"Euler–Maruyama",marker:{size:4}},{type:"scatter",mode:"lines",x:t,y:err,xaxis:"x2",yaxis:"y2",name:"Błąd bezwzględny"}],title:"Euler–Maruyama: "+m+" przedziałów; błąd w t=1: "+err[m].toFixed(5)};
+    };
+    const initial=compute([.5,.8,5]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,1]},yaxis:{domain:[.48,1],title:"Xₜ"},xaxis2:{anchor:"y2",range:[0,1],title:"Czas t"},yaxis2:{domain:[0,.32],title:"Błąd bezwzględny"}},controls:[{label:"Dryf μ",min:-1,max:1,step:.1,value:.5},{label:"Dyfuzja σ",min:0,max:1.5,step:.1,value:.8},{label:"Podział dyadyczny",options:Array.from({length:11},(_,i)=>({value:i+2,label:String(2**(i+2))+" przedziałów"})),min:2,max:12,step:1,value:5}],compute};
   }
 };
