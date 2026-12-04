@@ -10,6 +10,12 @@ const rpDiscreteFigure=(title,controls,distribution)=>{
   return {data:initial.data,layout:{title:{text:title},xaxis:{domain:[0,.44],title:"k",dtick:1},yaxis:{title:"P(X=k)",range:[0,1.05]},xaxis2:{domain:[.56,1],anchor:"y2",title:"x",dtick:1},yaxis2:{anchor:"x2",range:[0,1.05],title:"F(x)"},showlegend:false,margin:{l:55,r:20,t:50,b:55}},controls,compute};
 };
 globalThis.atlasRPFigures={
+  "rp1_06_geometric.html":()=>rpDiscreteFigure("Rozkład geometryczny",[{label:"Prawdopodobieństwo p",min:.05,max:1,step:.05,value:.3}],([p])=>{
+    const n=p===1?1:Math.ceil(Math.log(.001)/Math.log1p(-p));
+    const x=Array.from({length:n},(_,i)=>i+1);
+    return {x,p:x.map(k=>p*(1-p)**(k-1))};
+  }),
+
   "rp1_06_binomial.html":()=>rpDiscreteFigure("Rozkład dwumianowy",[{label:"Liczba prób n",options:[0,1,2,3,5,10,15,20,30,50].map(value=>({value,label:String(value)})),value:10},{label:"Prawdopodobieństwo p",min:0,max:1,step:.05,value:.5}],([n,p])=>{
     const x=Array.from({length:n+1},(_,k)=>k);let choose=1;
     const masses=x.map(k=>{if(k>0)choose*= (n-k+1)/k;return choose*p**k*(1-p)**(n-k);});
