@@ -9,7 +9,21 @@ const rpDiscreteFigure=(title,controls,distribution)=>{
   const initial=compute(controls.map(c=>c.value));
   return {data:initial.data,layout:{title:{text:title},xaxis:{domain:[0,.44],title:"k",dtick:1},yaxis:{title:"P(X=k)",range:[0,1.05]},xaxis2:{domain:[.56,1],anchor:"y2",title:"x",dtick:1},yaxis2:{anchor:"x2",range:[0,1.05],title:"F(x)"},showlegend:false,margin:{l:55,r:20,t:50,b:55}},controls,compute};
 };
+const rpContinuousFigure=(title,controls,distribution)=>{
+  const compute=values=>{
+    const {x,density,cdf}=distribution(values);
+    return {data:[{type:"scatter",mode:"lines",x,y:x.map((v,i)=>{const y=density(v,i);return Number.isFinite(y)?y:null;}),name:"Gęstość"},{type:"scatter",mode:"lines",x,y:x.map(v=>Math.max(0,Math.min(1,cdf(v)))),xaxis:"x2",yaxis:"y2",name:"Dystrybuanta"}],title};
+  };
+  const initial=compute(controls.map(c=>c.value));
+  return {data:initial.data,layout:{title:{text:title},xaxis:{domain:[0,.44],title:"x"},yaxis:{title:"f(x)",rangemode:"tozero"},xaxis2:{domain:[.56,1],anchor:"y2",title:"x"},yaxis2:{anchor:"x2",range:[0,1.05],title:"F(x)"},showlegend:false,margin:{l:55,r:20,t:50,b:55}},controls,compute};
+};
 globalThis.atlasRPFigures={
+  "rp1_06_uniform.html":()=>rpContinuousFigure("Rozkład jednostajny",[{label:"Lewy koniec a",min:-5,max:5,step:.25,value:-1},{label:"Długość b−a",min:.5,max:8,step:.25,value:2}],([a,w])=>{
+    const b=a+w,d=w*.25;
+    const x=[a-d,a,a,...Array.from({length:99},(_,i)=>a+w*(i+1)/100),b,b,b+d];
+    return {x,density:(v,i)=>i>=2&&i<=101?1/w:0,cdf:v=>Math.max(0,Math.min(1,(v-a)/w))};
+  }),
+
   "rp1_06_poisson.html":()=>rpDiscreteFigure("Rozkład Poissona",[{label:"Intensywność λ",min:.25,max:30,step:.25,value:4}],([lambda])=>{
     const x=[],masses=[];let mass=Math.exp(-lambda),sum=0,k=0;
     do {x.push(k);masses.push(mass);sum+=mass;k++;mass*=lambda/k;} while(sum<.999 && k<1000);
