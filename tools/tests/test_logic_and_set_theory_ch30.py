@@ -42,7 +42,8 @@ class TestChapter30(unittest.TestCase):
         for path in logic_model_sources(DIR):
             labels.update(re.findall(r"\\label\{([^}]+)\}",path.read_text("utf8")))
         refs=re.findall(r"\\(?:ref|eqref|autoref)\{([^}]+)\}",TEXT)
-        self.assertEqual(len(refs),49)
+        self.assertEqual(len(refs),50)
+        self.assertIn("thm:weak-choice-baire-dc", refs)
         self.assertEqual(set(refs)-labels,set())
 
     def test_original_pdf_full_material(self):
