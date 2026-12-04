@@ -755,6 +755,35 @@ Nie jest to jeszcze twierdzenie o jednoczesnym braku
 pochodnej we wszystkich chwilach.
 \end{przyklad}
 
+\begin{przyklad}[Interaktywne porównanie regularności trajektorii]
+Porównujemy losową falę i stacjonarny proces Ornsteina--Uhlenbecka
+o jednostkowej wariancji, przyjmując $\omega_0=\alpha=a>0$.
+Panel zestawia realizacje na siatce czasowej oraz funkcje
+kowariancji $\cos(ah)$ i $e^{-a|h|}$.
+\begin{lstlisting}[language=Python]
+import numpy as np
+from plotly.subplots import make_subplots
+
+rng = np.random.default_rng(12345)
+a = 1.
+t = np.linspace(0, 10, 501)
+A, B = rng.normal(size=2)
+wave = A*np.cos(a*t) + B*np.sin(a*t)
+rho = np.exp(-a*(t[1]-t[0]))
+ou = np.empty_like(t)
+ou[0] = rng.normal()
+for i in range(1, len(t)):
+    ou[i] = rho*ou[i-1] + np.sqrt(1-rho**2)*rng.normal()
+h = np.linspace(0, 2, 201)
+fig = make_subplots(rows=2, cols=1)
+fig.add_scatter(x=t, y=wave, name="Wave", row=1, col=1)
+fig.add_scatter(x=t, y=ou, name="OU", row=1, col=1)
+fig.add_scatter(x=h, y=np.cos(a*h), name="cos(ah)", row=2, col=1)
+fig.add_scatter(x=h, y=np.exp(-a*h), name="exp(-ah)", row=2, col=1)
+fig.write_html("rp2_06_gaussian.html")
+\end{lstlisting}
+\end{przyklad}
+
 \begin{lemat}[Moment przyrostu gaussowskiego]
 Jeżeli $X$ jest rzeczywistym procesem gaussowskim,
 a $X_t-X_s$ ma średnią zero oraz wariancję $v(s,t)$,
