@@ -1,0 +1,7 @@
+# DT-12 — przebieg naprawczy, 04.12.2026
+
+- Źródło: `chapters/pl/distribution_theory/12-splot-funkcji-i-young.tex`; blob wejściowy `0218053b47be0a5658a4f7442ad060b241fece03`, po zmianach `b7f6cc447cbf230e4230225cfeb10c81ecbb0495`, commit `54eab99aae26ce03801316e66a7c95411598a7e3`.
+- Odczyt pełnego źródła: nierówność Younga (mierzalność, reprezentantki, przypadki p/q/r, Tonelli, ciągłość dwuliniowa), uwaga o ostrości, splot przy wykładnikach sprzężonych, działanie algebry L1, ostrość normy, mnożnik Fourierowski L2 i przykład splotu dwóch funkcji L2.
+- Poprawki: jawna suma odwrotności wykładników Höldera i przypadek wykładnika nieskończonego; interpunkcja; weryfikacja hipotez wygładzania i zwartości sumy nośników; pełne obliczenie istniejącego kontrprzykładu krańcowego; wskazanie gęstości w przykładzie L2 i rozpisanie różnicy iloczynów transformat. Bez nowych tematów i bez zmiany etykiet.
+- Zależności odczytane częściowo w DT-07 (3a7c49fb086bc2ff9da2e3e8923991fc1e294087), DT-09 (19604981bfd7bdb9f377169abf13b134244628d9), DT-11 (f98dda3812c594d9ed423cae9899c85c06e1c9f1); w stabilizacji sprawdzić szczegółowo wszystkie cytowane wyniki i ich hipotezy, w tym definicję aproksymacji jedności i zgodność transformat. Pełny test i PDF niepotwierdzone.
+- Stan: przebieg naprawczy, 0/2 czystych odczytów, kontrolny otwarty. E2 — lokalne uzupełnienia przykładów, nie E3. Niezależny odbiór E3 i CI/PDF pozostają otwarte; domyślna kampania E3 niezmieniona.
