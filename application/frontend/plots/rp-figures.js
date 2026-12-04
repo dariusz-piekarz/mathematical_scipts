@@ -218,5 +218,30 @@ globalThis.atlasRPFigures={
     };
     const initial=compute([1,1]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Czas t",range:[0,10]},yaxis:{title:"Wartość procesu"}},controls:[{label:"Intensywność λ",min:.25,max:4,step:.25,value:1},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+  },
+  "rp3_ito_stratonovich.html":()=>{
+    const N=4096,w=[0];
+    let seed=12345;
+    const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+    for(let i=1;i<=N;i++)w.push(w[i-1]+Math.sqrt(-2*Math.log(uniform())/N)*Math.cos(2*Math.PI*uniform()));
+    const compute=([level])=>{
+      const m=2**level,k=N/m,t=[0],a=[0],b=[0],q=[0];
+      for(let i=1;i<=m;i++){
+        const u=w[(i-1)*k],v=w[i*k],d=v-u;
+        t.push(i/m);a.push(a[i-1]+u*d);b.push(b[i-1]+(u+v)*d/2);q.push(q[i-1]+d*d/2);
+      }
+      const x=Array.from({length:N+1},(_,i)=>i/N);
+      return {data:[
+        {type:"scatter",mode:"lines",x,y:w,name:"Wₜ"},
+        {type:"scatter",mode:"lines",x:t,y:a,xaxis:"x2",yaxis:"y2",name:"Suma Itô",line:{shape:"hv"}},
+        {type:"scatter",mode:"lines",x:t,y:b,xaxis:"x2",yaxis:"y2",name:"Suma symetryczna",line:{shape:"hv"}},
+        {type:"scatter",mode:"lines",x,y:w.map((v,i)=>(v*v-x[i])/2),xaxis:"x2",yaxis:"y2",name:"Całka Itô",line:{dash:"dash"}},
+        {type:"scatter",mode:"lines",x,y:w.map(v=>v*v/2),xaxis:"x2",yaxis:"y2",name:"Całka Stratonovicha",line:{dash:"dash"}},
+        {type:"scatter",mode:"lines",x:t,y:q,xaxis:"x3",yaxis:"y3",name:"Różnica sum",line:{shape:"hv"}},
+        {type:"scatter",mode:"lines",x:[0,1],y:[0,.5],xaxis:"x3",yaxis:"y3",name:"t/2",line:{dash:"dash"}}
+      ],title:"Itô i Stratonovich — "+m+" przedziałów; różnica sum w t=1: "+q[m].toFixed(4)};
+    };
+    const initial=compute([6]);
+    return {data:initial.data,layout:{title:{text:initial.title},height:720,xaxis:{anchor:"y",range:[0,1]},yaxis:{domain:[.74,1],title:"Wₜ"},xaxis2:{anchor:"y2",range:[0,1]},yaxis2:{domain:[.35,.66],title:"Całki"},xaxis3:{anchor:"y3",range:[0,1],title:"Czas t"},yaxis3:{domain:[0,.26],title:"Różnica"},legend:{orientation:"h"},margin:{l:65,r:20,t:65,b:100}},controls:[{label:"Podział dyadyczny",options:Array.from({length:11},(_,i)=>({value:i+2,label:String(2**(i+2))+" przedziałów"})),min:2,max:12,step:1,value:6}],compute};
   }
 };
