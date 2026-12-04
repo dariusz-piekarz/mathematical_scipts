@@ -292,6 +292,16 @@ globalThis.atlasRPFigures={
     const initial=compute([.75,6]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,1],title:"t"},yaxis:{domain:[.55,1],title:"Trajektorie"},xaxis2:{anchor:"y2",title:"Poziom dyadyczny n",dtick:1},yaxis2:{domain:[0,.35],title:"Energia",type:"log"}},controls:[{label:"Wykładnik α",min:.25,max:1.5,step:.05,value:.75},{label:"Podział dyadyczny",options:levels.map(value=>({value,label:String(2**value)+" przedziałów"})),min:1,max:12,step:1,value:6}],compute};
   },
+  "rp3_16_wick_rotation.html":()=>{
+    const t=Array.from({length:501},(_,i)=>6*i/500);
+    const compute=([degrees,E])=>{
+      const theta=degrees*Math.PI/180,c=degrees===90?0:Math.cos(theta),s=Math.sin(theta);
+      const mod=t.map(q=>Math.exp(-E*q*c)),re=t.map((q,i)=>mod[i]*Math.cos(E*q*s)),im=t.map((q,i)=>-mod[i]*Math.sin(E*q*s));
+      return {data:[{type:"scatter",mode:"lines",x:t,y:re,name:"Część rzeczywista"},{type:"scatter",mode:"lines",x:t,y:im,name:"Część urojona"},{type:"scatter",mode:"lines",x:t,y:mod,name:"Moduł",line:{dash:"dash"}},{type:"scatter",mode:"lines",x:re,y:im,xaxis:"x2",yaxis:"y2",name:"Krzywa na płaszczyźnie zespolonej"},{type:"scatter",mode:"markers",x:[1,re[500]],y:[0,im[500]],xaxis:"x2",yaxis:"y2",name:"Początek i koniec"}],title:"Obrót czasu: "+degrees+"°; E = "+E.toFixed(2)};
+    };
+    const initial=compute([0,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",domain:[0,.48],title:"Czas t"},yaxis:{range:[-1.1,1.1]},xaxis2:{anchor:"y2",domain:[.58,1],range:[-1.1,1.1],title:"Re"},yaxis2:{anchor:"x2",range:[-1.1,1.1],title:"Im",scaleanchor:"x2",scaleratio:1}},controls:[{label:"Kąt obrotu (°)",min:0,max:90,step:5,value:0},{label:"Energia E",min:.25,max:3,step:.25,value:1}],compute};
+  },
   "rp3_15_wiener_functionals.html":()=>{
     const N=600,t=Array.from({length:N+1},(_,i)=>i/N);
     const compute=([seedValue,kind])=>{
