@@ -890,6 +890,9 @@ with sync_playwright() as pw:
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
+    # Opaque sandbox frames outside the viewport may have animation frames
+    # throttled. Exercise the visible controls as a reader would.
+    host.locator('iframe').scroll_into_view_if_needed()
     controls = frame.locator('select, input[type=range]')
     assert controls.count()==3
     for azimuth,polar,basis in ((35,45,0),(35,45,90),(215,135,0),(0,0,45),(90,180,180)):
