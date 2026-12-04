@@ -314,6 +314,35 @@ $n$ jest zdarzeniem $\{Z_n=0\}$, a ciąg tych zdarzeń
 rośnie: raz wymarła populacja już się nie odradza.
 \end{zadanie}
 
+\begin{przyklad}[Interaktywne porównanie wzrostu i wymierania]
+Niech $Z_0=1$, a liczba potomków każdego osobnika wynosi $2$
+z prawdopodobieństwem $p$ oraz $0$ z prawdopodobieństwem $1-p$,
+gdzie $0<p<1$. Funkcja tworząca ma postać $f(s)=1-p+ps^2$,
+średnia potomstwa wynosi $2p$, a prawdopodobieństwo wymarcia
+jest równe $1$ dla $p\le 1/2$ i $(1-p)/p$ dla $p>1/2$.
+Panel porównuje osiem realizacji z krzywą $\E Z_n=(2p)^n$.
+Brak wymarcia na skończonym horyzoncie nie oznacza przetrwania
+na zawsze.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+rng = np.random.default_rng(12345)
+p = 0.6
+n = np.arange(16)
+fig = go.Figure()
+for j in range(8):
+    z = [1]
+    for k in n[1:]:
+        z.append(2*rng.binomial(z[-1], p))
+    fig.add_scatter(x=n, y=z, mode="lines+markers",
+                    name=f"Path {j+1}")
+fig.add_scatter(x=n, y=(2*p)**n, line_dash="dash",
+                name="E Z(n)")
+fig.write_html("rp2_10_branching.html")
+\end{lstlisting}
+\end{przyklad}
+
 \section{Wariancja, normalizacja i granica martyngału}
 \begin{twierdzenie}[Wariancja pokolenia]
 Załóżmy, że $Z_0=1$, $0<m=\E\xi<\infty$ oraz
