@@ -183,6 +183,13 @@ with sync_playwright() as pw:
     render(source, 'P3-08')
     assert box.locator('[data-plot-id="rp3_09_cameron_martin.html"]').count() == 0
 
+    source = chapter(10, 'probability_volume_iii')
+    render(source, 'P3-10')
+    inspect('rp3_10_levy.html', 'atlas')
+    assert box.locator('section[aria-label="Interaktywne ilustracje Atlasu"]').count() == 0
+    render(source, 'P3-09')
+    assert box.locator('[data-plot-id="rp3_10_levy.html"]').count() == 0
+
     source20 = chapter(20)
     listing = next(block for block in re.findall(r'\\begin\{lstlisting\}.*?\\end\{lstlisting\}', source20, re.S)
                    if 'at_20_morse_flow.html' in block)
