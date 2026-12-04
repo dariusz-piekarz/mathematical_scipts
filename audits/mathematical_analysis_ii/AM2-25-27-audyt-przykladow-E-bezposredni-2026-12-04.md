@@ -36,3 +36,7 @@ Konstrukcje nieoznaczone: f(x)=x, σ(t)=t+t² na (-1/4,1/4) i identyczność maj
 ## Wynik
 
 13/13 formalnych przykładów spełnia merytoryczne wymagania E3. Brak nowych przykładów i rozbudowy istniejących. Bez dodatkowej stabilizacji przykładów; zmieniono jedynie kod i opis orientacji normalnej w AM2-25, odbiór techniczny tej zmiany pozostaje otwarty. CI, finalny PDF i działanie interakcji nie zostały potwierdzone.
+
+## Korekta techniczna po audycie — 04.12.2026
+
+CI 47331884240, job 145038392294: pdfLaTeX przerwał kompilację na listingu AM2-25 (linia 402, Invalid UTF-8 byte sequence). Zamieniono wyłącznie polskie znaki w etykiecie sterowania normalną na sekwencje Unicode ASCII w kodzie Pythona; po interpretacji łańcucha etykieta jest identyczna. Commit 2ab96769630117c4403e24d32663ae11de706771, blob 0874a534446cb9ea59a940c774ec4bdeb78fa5e4. Porównanie całych źródeł przed i po zmianie potwierdza jedyną zmianę etykiety, bez zmian matematyki, orientacji, parametrów i interakcji. Zaktualizowano blob odbioru merytorycznego oraz zależności AM2-27 i AM2-31. Formalny odbiór techniczny pozostaje otwarty.
