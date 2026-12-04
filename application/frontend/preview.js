@@ -273,6 +273,11 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'P1-12':'rp1_12_markov.html',
   'P1-13':'rp1_13_stopping_time.html',
   'P1-14':'rp1_14_martingale_transform.html',
+  'P2-04':'rp2_04_poisson.html',
+  'P2-05':'rp2_05_markov.html',
+  'P2-06':'rp2_06_gaussian.html',
+  'P2-07':'rp2_07_wiener.html',
+  'P2-08':'rp2_08_brownian.html',
   'AM2-01':'am2_01_norm_balls.html',
   'AM2-08':'am2_08_peaks.html',
   'AM2-09':'am2_09_sums.html',
@@ -372,7 +377,12 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   'rp1_10_conditional_projection.html':'Warunkowa wartość oczekiwana jako rzut',
   'rp1_12_markov.html':'Dwustanowy łańcuch Markowa',
   'rp1_13_stopping_time.html':'Czas zatrzymania błądzenia losowego',
-  'rp1_14_martingale_transform.html':'Transformacja martyngałowa'
+  'rp1_14_martingale_transform.html':'Transformacja martyngałowa',
+  'rp2_04_poisson.html':'Proces Poissona',
+  'rp2_05_markov.html':'Łańcuch Markowa w czasie ciągłym',
+  'rp2_06_gaussian.html':'Procesy gaussowskie i ich kowariancje',
+  'rp2_07_wiener.html':'Skalowanie procesu Wienera',
+  'rp2_08_brownian.html':'Wielowymiarowy ruch Browna'
 });
 function atlasPlotModuleId(moduleId){
   return typeof moduleId==='string'?moduleId.replace(/^LA-/, 'ALG-').replace(/^TOP-/, 'AT-'):'';
@@ -401,6 +411,7 @@ function addAtlasPlot(parent,source,moduleId){
   const registered=ATLAS_AM2_PLOTS[plotModuleId];
   const ids=Array.isArray(registered)?registered:[registered];
   const matches=[...source.matchAll(/^\s*fig\.write_html\("([a-z0-9_]+\.html)",\s*include_plotlyjs=True(?:,\s*post_script=script)?\s*\)\s*$/gm)];
+  matches.push(...source.matchAll(/^\s*fig\.write_html\("([a-z0-9_]+\.html)"\)\s*$/gm));
   // Recognize this literal export form without executing the Python factory.
   matches.push(...source.matchAll(/^\s*figure\(\)\.write_html\("([a-z0-9_]+\.html)"\)\s*$/gm));
   // Match the existing notebook-style listings to their registered browser figures.
@@ -428,7 +439,7 @@ function addAtlasPlot(parent,source,moduleId){
 function addAtlasPlotHost(parent,id,moduleId,origin){
   const title=({'at_06_degree.html':'Stopień odwzorowania sfery','at_05_homology.html':'Cykle i brzegi','at_04_covering.html':'Podnoszenie drogi','at_04_homotopy.html':'Homotopia dróg','alg_22_grassmann.html':'Rozmaitość Grassmanna','alg_17_jordan.html':'Geometria postaci Jordana','alg_15_qr.html':'Geometria rozkładu QR','alg_15_svd.html':'Geometria rozkładu SVD','alg_14_eigenvectors.html':'Wartości i wektory własne','alg_13_gram_schmidt.html':'Ortogonalizacja Grama–Schmidta','alg_13_projection.html':'Rzut ortogonalny na płaszczyznę','am2_40_divcurl.html':'Dywergencja i rotacja','am2_26_lagrange.html':'Mnożniki Lagrange’a','am2_22_local_implicit.html':'Lokalny wykres sfery','am2_20_hessian.html':'Wartości własne hesjanu','am2_24_local_volume.html':'Lokalny wkład','am2_24_signed_volume.html':'Objętość ze znakiem','am2_28_darboux.html':'Sumy Darboux','am2_28_riemann.html':'Sumy Riemanna','am2_29_lebesgue.html':'Całka Lebesgue’a','am2_26_layers.html':'Przekroje poziome','am2_26_gram.html':'Macierz Grama','am2_27_tubes.html':'Otoczenia poprzeczne','am2_29_arclength.html':'Parametr długości łuku','am2_29_oscillations.html':'Próg prostowalności','am2_29_cantor.html':'Funkcja Cantora','am2_30_sections.html':'Przekroje bryły','am2_30_jacobian.html':'Lokalna zmiana pola','am2_30_curvilinear_cells.html':'Komórki walcowe i sferyczne','am2_33_spherical_cap.html':'Czasza sferyczna','am2_33_torus.html':'Torus','am2_37_surface_projection.html':'Pole powierzchni','am2_36_curtain.html':'Pole pionowej powierzchni','am2_37_density.html':'Zmienna gęstość powierzchniowa','am2_39_circulation.html':'Całka krzywoliniowa skierowana','am2_39_flux.html':'Strumień przez paraboloidę','am2_40_stokes.html':'Twierdzenie Stokesa','am2_40_gauss.html':'Twierdzenie Gaussa–Ostrogradskiego','am2_40_green.html':'Twierdzenie Greena'})[id];
   const is2D=['at_22_compact_support.html','at_22_borel_moore.html','at_21_annulus_field.html','at_19_fixed_index.html','at_11_intersection.html','at_08_cup.html','at_05_homology.html','at_04_covering.html','at_04_homotopy.html','alg_17_jordan.html','alg_15_qr.html','alg_15_svd.html','alg_14_eigenvectors.html','am2_26_lagrange.html','am2_40_divcurl.html','am2_29_oscillations.html','am2_29_cantor.html','am2_30_jacobian.html','am2_39_circulation.html','am2_40_green.html'].includes(id);
-  const plotKind=origin==='atlas'?'wykres':is2D?'wykres 2D':'wykres 3D';
+  const plotKind=origin==='atlas'||id.startsWith('rp2_')?'wykres':is2D?'wykres 2D':'wykres 3D';
   const caption=ATLAS_CHAPTER_PLOT_TITLES[id]||title;
   const openLabel='Otwórz '+plotKind+' (Plotly)'+(caption?' — '+caption:'');
   const host=document.createElement('div'),button=document.createElement('button');

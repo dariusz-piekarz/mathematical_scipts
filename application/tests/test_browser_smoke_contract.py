@@ -7,6 +7,25 @@ import unittest
 ROOT = Path(__file__).resolve().parent
 
 class BrowserSmokeContractTests(unittest.TestCase):
+    def test_rp2_plots_match_literal_exports_and_available_assets(self):
+        repository = ROOT.parents[1]
+        source = (repository / 'application/frontend/preview.js').read_text(encoding='utf-8')
+        block = source.split('const ATLAS_AM2_PLOTS=Object.freeze({', 1)[1].split('\n});', 1)[0]
+        registrations = re.findall(r"'(P2-\d{2})':'([^']+)'", block)
+        self.assertEqual(len(registrations), len(dict(registrations)))
+        actual = dict(registrations)
+        expected = {}
+        assets = (repository / 'application/frontend/plots/rp-figures.js').read_text(encoding='utf-8')
+        for chapter in (repository / 'chapters/pl/probability_volume_ii').glob('*.tex'):
+            identifiers = re.findall(r'^\s*fig\.write_html\("(rp2_[a-z0-9_]+\.html)"\)\s*$',
+                                     chapter.read_text(encoding='utf-8'), re.M)
+            if identifiers:
+                self.assertEqual(len(identifiers), 1)
+                expected['P2-' + chapter.name[:2]] = identifiers[0]
+                self.assertIn('"' + identifiers[0] + '":()=>{', assets)
+        self.assertTrue(expected)
+        self.assertEqual(actual, expected)
+
     def test_supplemental_plot_anchors_match_canonical_chapter_owners(self):
         repository = ROOT.parents[1]
         source = (repository / 'application/frontend/preview.js').read_text(encoding='utf-8')

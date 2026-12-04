@@ -594,12 +594,12 @@ with sync_playwright() as pw:
     frame36 = host36.frame_locator('iframe')
     plot36 = frame36.locator('#plot[data-ready=true]')
     plot36.wait_for(timeout=60000)
-    control36 = frame36.locator('input[type=range]')
+    control36 = frame36.locator('select, input[type=range]')
     assert control36.count() == 1
     import math
     errors36 = []
     for n in (2,6,20,40):
-        control36.evaluate("""(el,n)=>{el.value=String(n);el.dispatchEvent(new Event('input',{bubbles:true}));}""",n)
+        control36.evaluate("""(el,n)=>{el.value=String(n);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}""",n)
         expected = 2*math.sin(math.pi/(2*n))*sum(1+.4*math.sin((i+.5)*math.pi/n) for i in range(n))
         frame36.locator('#plot .gtitle').filter(has_text=f'Sₙ = {expected:.5f}').wait_for(timeout=15000)
         check36 = plot36.evaluate("""el=>{
@@ -627,13 +627,13 @@ with sync_playwright() as pw:
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
-    control = frame.locator('input[type=range]')
+    control = frame.locator('select, input[type=range]')
     assert control.count() == 1
     for n in (2,4,8,20):
         slope=1
         control.evaluate("""(el,value)=>{
             el.value=String(value);
-            el.dispatchEvent(new Event('input',{bubbles:true}));
+            el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));
         }""",n)
         expected=sum((1+4*slope**2*((i+.5)**2+(j+.5)**2)/n**2)**.5
                      for i in range(n) for j in range(n))/n**2
@@ -686,7 +686,7 @@ with sync_playwright() as pw:
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
     for n in (2,4,20):
-        frame.locator('input[type=range]').evaluate("""(el,n)=>{el.value=String(n);el.dispatchEvent(new Event('input',{bubbles:true}));}""",n)
+        frame.locator('select, input[type=range]').evaluate("""(el,n)=>{el.value=String(n);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}""",n)
         expected = sum((1+((i+.5)/n)**2+((j+.5)/n)**2)*math.hypot(1,2*(i+.5)/n,2*(j+.5)/n)/n**2 for i in range(n) for j in range(n))
         frame.locator('#plot .gtitle').filter(has_text=f'Masa ≈ {expected:.5f}').wait_for(timeout=15000)
         check = plot.evaluate("""el=>{
@@ -713,7 +713,7 @@ with sync_playwright() as pw:
     plot.wait_for(timeout=60000)
     for orientation in (0,1,0):
         sign = 1-2*orientation
-        frame.locator('input[type=range]').evaluate("""(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}""",orientation)
+        frame.locator('select, input[type=range]').evaluate("""(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}""",orientation)
         frame.locator('#plot .gtitle').filter(has_text=f'całka = {sign*2*math.pi:.5f}').wait_for(timeout=15000)
         check = plot.evaluate("""(el,sign)=>{
             const d=el.data[2],p=el.data[3];let error=0;
@@ -731,12 +731,12 @@ with sync_playwright() as pw:
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
-    controls = frame.locator('input[type=range]')
+    controls = frame.locator('select, input[type=range]')
     assert controls.count()==2
     for angle,orientation in ((0,0),(45,0),(90,0),(90,1),(180,1)):
         sign=1-2*orientation
         for k,value in enumerate((angle,orientation)):
-            controls.nth(k).evaluate("""(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}""",value)
+            controls.nth(k).evaluate("""(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}""",value)
         a=math.radians(angle)
         expected=sign*(math.cos(a)-math.sin(a))
         if abs(expected)<1e-12: expected=0
@@ -761,11 +761,11 @@ with sync_playwright() as pw:
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
-    controls = frame.locator('input[type=range]')
+    controls = frame.locator('select, input[type=range]')
     assert controls.count()==2
     for azimuth,elevation in ((35,40),(0,0),(90,90),(180,-90),(270,-45)):
         for k,value in enumerate((azimuth,elevation)):
-            controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+            controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
         a,b=math.radians(azimuth),math.radians(elevation)
         frame.locator('#plot .gtitle').filter(has_text=f'‖P_W v‖ = {abs(math.cos(b)):.3f} | ‖v − P_W v‖ = {abs(math.sin(b)):.3f}').wait_for(timeout=15000)
         expected=[math.cos(b)*math.cos(a),math.cos(b)*math.sin(a),math.sin(b)]
@@ -783,11 +783,11 @@ with sync_playwright() as pw:
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
-    controls = frame.locator('input[type=range]')
+    controls = frame.locator('select, input[type=range]')
     assert controls.count()==2
     for azimuth,elevation in ((45,30),(0,0),(180,0),(90,0),(270,-45)):
         for k,value in enumerate((azimuth,elevation)):
-            controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+            controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
         a,b=math.radians(azimuth),math.radians(elevation)
         expected=[math.cos(b)*math.cos(a),math.cos(b)*math.sin(a),math.sin(b)]
         n=math.hypot(expected[1],expected[2])
@@ -810,11 +810,11 @@ with sync_playwright() as pw:
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
-    controls = frame.locator('input[type=range]')
+    controls = frame.locator('select, input[type=range]')
     assert controls.count()==2
     for t,angle in ((0,0),(0,90),(1,35),(-2,135),(2,270)):
         for k,value in enumerate((t,angle)):
-            controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+            controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
         a=math.radians(angle)
         frame.locator('#plot .gtitle').filter(has_text=f'λ₁ = {1.5+math.hypot(.5,t):.3f}').wait_for(timeout=15000)
         page.wait_for_timeout(300)
@@ -839,11 +839,11 @@ with sync_playwright() as pw:
         frame = host.frame_locator('iframe')
         plot = frame.locator('#plot[data-ready=true]')
         plot.wait_for(timeout=60000)
-        controls = frame.locator('input[type=range]')
+        controls = frame.locator('select, input[type=range]')
         assert controls.count()==len(cases[0])
         for values in cases:
             for k,value in enumerate(values):
-                controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+                controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
             page.wait_for_timeout(500)
             error=plot.evaluate("""(el,p)=>{
                 const [id,...v]=p,d=el.data,end=t=>[t.x[1],t.y[1]],norm=Math.hypot;
@@ -867,11 +867,11 @@ with sync_playwright() as pw:
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
-    controls = frame.locator('input[type=range]')
+    controls = frame.locator('select, input[type=range]')
     assert controls.count()==2
     for t,n in ((1,2),(0,5),(1,0),(-1,5),(.5,3)):
         for k,value in enumerate((t,n)):
-            controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+            controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
         frame.locator('#plot .gtitle').filter(has_text=f'dim ker(A − I) = {2 if t==0 else 1}').wait_for(timeout=15000)
         page.wait_for_timeout(300)
         error=plot.evaluate("""(el,p)=>{
@@ -890,11 +890,11 @@ with sync_playwright() as pw:
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
-    controls = frame.locator('input[type=range]')
+    controls = frame.locator('select, input[type=range]')
     assert controls.count()==3
     for azimuth,polar,basis in ((35,45,0),(35,45,90),(215,135,0),(0,0,45),(90,180,180)):
         for k,value in enumerate((azimuth,polar,basis)):
-            controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+            controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
         page.wait_for_timeout(500)
         error=plot.evaluate("""(el,angles)=>{
             const [a,b,g]=angles.map(x=>x*Math.PI/180),d=el.data,end=t=>[t.x[1],t.y[1],t.z[1]],u=end(d[1]),v=end(d[3]),n=end(d[5]),m=end(d[7]),dot=(x,y)=>x.reduce((s,z,i)=>s+z*y[i],0);
@@ -919,11 +919,11 @@ with sync_playwright() as pw:
         frame = host.frame_locator('iframe')
         plot = frame.locator('#plot[data-ready=true]')
         plot.wait_for(timeout=60000)
-        controls = frame.locator('input[type=range]')
+        controls = frame.locator('select, input[type=range]')
         assert controls.count()==len(cases[0])
         for values in cases:
             for k,value in enumerate(values):
-                controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+                controls.nth(k).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
             page.wait_for_timeout(500)
             error=plot.evaluate("""(el,p)=>{
                 const [id,s,t]=p,d=el.data;
@@ -944,10 +944,10 @@ with sync_playwright() as pw:
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
-    controls = frame.locator('input[type=range]')
+    controls = frame.locator('select, input[type=range]')
     assert controls.count()==1
     for stage in (0,1,2,1,0):
-        controls.first.evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",stage)
+        controls.first.evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",stage)
         frame.locator('#plot .gtitle').filter(has_text=f'β₀=1, β₁={int(stage==1)}, β₂=0').wait_for(timeout=15000)
         assert plot.evaluate("""(el,k)=>{
             const d=el.data;
@@ -964,11 +964,11 @@ with sync_playwright() as pw:
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
-    controls = frame.locator('input[type=range]')
+    controls = frame.locator('select, input[type=range]')
     assert controls.count()==3
     for values in ((2,60,90),(-3,45,120),(0,90,180),(1,0,45),(-1,180,360)):
         for i,value in enumerate(values):
-            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
         page.wait_for_timeout(500)
         error=plot.evaluate("""(el,p)=>{
             const [k,theta,phi]=p,d=el.data,t=theta*Math.PI/180,a=phi*Math.PI/180;
@@ -993,11 +993,11 @@ with sync_playwright() as pw:
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
-    controls = frame.locator('input[type=range]')
+    controls = frame.locator('select, input[type=range]')
     assert controls.count()==3
     for values in ((0,5,0),(-60,2,7),(60,8,3),(30,4,2)):
         for i,value in enumerate(values):
-            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
         page.wait_for_timeout(700)
         assert plot.evaluate("""(el,p)=>{
             const [lat,n,index]=p,d=el.data,theta=(90-lat)*Math.PI/180;
@@ -1029,10 +1029,10 @@ with sync_playwright() as pw:
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
-    controls = frame.locator('input[type=range]')
+    controls = frame.locator('select, input[type=range]')
     assert controls.count()==1
     for stage,u,v in ((0,1,0),(1,0,1),(2,0,0),(3,0,0),(0,1,0)):
-        controls.first.evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",stage)
+        controls.first.evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",stage)
         name = ('α ∪ β','β ∪ α','α ∪ α','β ∪ β')[stage]
         frame.locator('#plot .gtitle').filter(has_text=f'{name} | wartość na klasie fundamentalnej: {u-v}').wait_for(timeout=15000)
         assert plot.evaluate("(el,p)=>el.data[5].text.map(Number).every((v,i)=>v===p[i])",[u,v])
@@ -1047,11 +1047,11 @@ with sync_playwright() as pw:
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
-    controls = frame.locator('input[type=range]')
+    controls = frame.locator('select, input[type=range]')
     assert controls.count()==4
     for values in ((1,1,2,1),(-2,.5,-3,2),(1,-1,2,2),(0,0,1,-1),(2,2,0,0)):
         for i,value in enumerate(values):
-            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
         page.wait_for_timeout(700)
         assert plot.evaluate("""(el,p)=>{
             const [a,b,m,n]=p,f=el.data[3];
@@ -1072,11 +1072,11 @@ with sync_playwright() as pw:
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
-    controls = frame.locator('input[type=range]')
+    controls = frame.locator('select, input[type=range]')
     assert controls.count()==2
     for p,q in ((1,2),(-2,-3),(0,3),(3,0),(0,0),(2,2),(1,-1)):
         for i,value in enumerate((p,q)):
-            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
         page.wait_for_timeout(500)
         assert plot.evaluate("""(el,params)=>{
             const [p,q]=params,d=el.data,f=d[4];
@@ -1100,11 +1100,11 @@ with sync_playwright() as pw:
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
-    controls = frame.locator('input[type=range]')
+    controls = frame.locator('select, input[type=range]')
     assert controls.count()==2
     for phase,amplitude in ((0,.6),(45,.8),(90,.4),(135,.2),(180,.6),(60,0)):
         for i,value in enumerate((phase,amplitude)):
-            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
         page.wait_for_timeout(700)
         assert plot.evaluate("""(el,p)=>{
             const [phase,A]=p,a=phase*Math.PI/180,f=el.data[2],z=el.data[3];
@@ -1130,11 +1130,11 @@ with sync_playwright() as pw:
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
-    controls = frame.locator('input[type=range]')
+    controls = frame.locator('select, input[type=range]')
     assert controls.count()==4
     for values in ((.6,45,.5,30),(.2,0,0,90),(.9,180,1,270),(.5,270,1.5,180),(.7,360,.25,360)):
         for i,value in enumerate(values):
-            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
         page.wait_for_timeout(700)
         assert plot.evaluate("""(el,p)=>{
             const [rho,theta,r,phi]=p,t=theta*Math.PI/180,b=phi*Math.PI/180,a=Math.PI*Math.min(r,1);
@@ -1155,10 +1155,10 @@ with sync_playwright() as pw:
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
-    controls = frame.locator('input[type=range]')
+    controls = frame.locator('select, input[type=range]')
     assert controls.count()==1
     for h in (-3,-2.7,-2,-1.3,0,1.3,2,2.7,3):
-        controls.nth(0).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",h)
+        controls.nth(0).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",h)
         page.wait_for_timeout(700)
         assert plot.evaluate("""(el,h)=>{
             const [g,s,c,d,k]=el.data;
@@ -1181,11 +1181,11 @@ with sync_playwright() as pw:
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
-    controls = frame.locator('input[type=range]')
+    controls = frame.locator('select, input[type=range]')
     assert controls.count()==2
     for k,phase in ((-3,45),(-1,180),(0,90),(1,0),(2,270),(3,360)):
         for i,value in enumerate((k,phase)):
-            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
         page.wait_for_timeout(500)
         assert plot.evaluate("""(el,p)=>{
             const [k,phase]=p,f=el.data[4],a=phase*Math.PI/180;
@@ -1208,11 +1208,11 @@ with sync_playwright() as pw:
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
-    controls = frame.locator('input[type=range]')
+    controls = frame.locator('select, input[type=range]')
     assert controls.count()==3
     for u,v,t in ((45,60,0),(45,60,8),(180,0,20),(270,300,12)):
         for i,value in enumerate((u,v,t)):
-            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+            controls.nth(i).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
         page.wait_for_timeout(500)
         assert plot.evaluate("""(el,p)=>{
             const [u,v,t]=p, tr=el.data[6], end=el.data[7];
@@ -1241,10 +1241,10 @@ with sync_playwright() as pw:
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
-    controls = frame.locator('input[type=range]')
+    controls = frame.locator('select, input[type=range]')
     assert controls.count()==1
     for lam in (-1.5,0,1.5):
-        controls.nth(0).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",lam)
+        controls.nth(0).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",lam)
         title = 'nieizolowane zera' if lam==0 else f'λ = {lam:.2f}: brak zer'
         frame.locator('#plot .gtitle').filter(has_text=title).wait_for(timeout=15000)
         assert plot.evaluate("""(el,lam)=>{
@@ -1274,10 +1274,10 @@ with sync_playwright() as pw:
         frame=host.frame_locator('iframe')
         plot=frame.locator('#plot[data-ready=true]')
         plot.wait_for(timeout=60000)
-        controls=frame.locator('input[type=range]')
+        controls=frame.locator('select, input[type=range]')
         assert controls.count()==1
         for value in values:
-            controls.nth(0).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",value)
+            controls.nth(0).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",value)
             title=f'Całka = {1-value:.2f}' if identifier=='compact_support' else f'N = {value};'
             frame.locator('#plot .gtitle').filter(has_text=title).wait_for(timeout=15000)
             assert plot.evaluate("""(el,args)=>{
@@ -1309,11 +1309,11 @@ with sync_playwright() as pw:
     frame=host.frame_locator('iframe')
     plot=frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
-    controls=frame.locator('input[type=range]')
+    controls=frame.locator('select, input[type=range]')
     assert controls.count()==1
     geometry=None
     for p in (0,1,0):
-        controls.nth(0).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}",p)
+        controls.nth(0).evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}",p)
         frame.locator('#plot .gtitle').filter(has_text=f'p(3) = {p}:').wait_for(timeout=15000)
         assert plot.evaluate("""(el,p)=>{
             const [base,cycle,disk,vertex]=el.data;
@@ -1356,11 +1356,11 @@ with sync_playwright() as pw:
         frame=host.frame_locator('iframe')
         plot=frame.locator('#plot[data-ready=true]')
         plot.wait_for(timeout=60000)
-        controls=frame.locator('input[type=range]')
+        controls=frame.locator('select, input[type=range]')
         assert controls.count()==len(cases[0])
         for values in cases:
             for k,value in enumerate(values):
-                controls.nth(k).evaluate("""(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input',{bubbles:true}));}""",value)
+                controls.nth(k).evaluate("""(el,v)=>{el.value=String(v);el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));}""",value)
             expected = math.pi/2*(.5*math.sin(math.radians(values[0]))+math.sqrt(3)/2*math.cos(math.radians(values[0]))) if identifier=='stokes' else (4*math.pi if identifier=='gauss' else 1.5*math.pi*math.cos(math.radians(values[0])))
             if abs(expected)<1e-12: expected=0
             frame.locator('#plot .gtitle').filter(has_text=f'= {expected:.5f}').wait_for(timeout=15000)

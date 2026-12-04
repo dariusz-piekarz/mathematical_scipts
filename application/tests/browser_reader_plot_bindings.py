@@ -72,6 +72,60 @@ with sync_playwright() as pw:
     render(heading(chapter(6, 'probability_volume_i')), 'P1-06')
     inspect('rp1_06_distributions.html', 'atlas')
 
+    # RP II exports omit optional write_html arguments. Exercise the real
+    # listings, their chapter ownership and every discrete control option.
+    for number, name in ((4, 'poisson'), (5, 'markov'), (6, 'gaussian'),
+                         (7, 'wiener'), (8, 'brownian')):
+        identifier = f'rp2_{number:02d}_{name}.html'
+        source = chapter(number, 'probability_volume_ii')
+        listing = next(block for block in re.findall(r'\\begin\{lstlisting\}.*?\\end\{lstlisting\}', source, re.S)
+                       if identifier in block)
+        render(listing, f'P2-{number:02d}')
+        inspect(identifier, 'listing')
+        host = box.locator(f'[data-plot-id="{identifier}"]')
+        assert ' — ' in host.locator('button').inner_text()
+        assert 'wykres 3D' not in host.locator('button').inner_text()
+        host.locator('button').click()
+        frame = host.frame_locator('iframe')
+        plot = frame.locator('#plot[data-ready=true]')
+        plot.wait_for(timeout=60000)
+        baseline = plot.evaluate('el => JSON.stringify(el.data)')
+        controls = frame.locator('select, input[type="range"]')
+        for control in controls.all():
+            if control.evaluate('el => el.tagName') == 'SELECT':
+                values = control.locator('option').evaluate_all('els => els.map(el => el.value)')
+            else:
+                values = [control.get_attribute('min'), control.get_attribute('max')]
+            for value in values:
+                if control.evaluate('el => el.tagName') == 'SELECT':
+                    control.select_option(value)
+                else:
+                    control.fill(value)
+                    control.dispatch_event('input')
+                # Rendering runs on requestAnimationFrame; wait until the
+                # selected control values have actually reached Plotly.
+                actual_frame = host.locator('iframe').element_handle().content_frame()
+                actual_frame.wait_for_function('''() => {
+                    const id = new URLSearchParams(location.search).get('id');
+                    const values = [...document.querySelectorAll('select,input[type="range"]')].map(el => Number(el.value));
+                    const expected = globalThis.atlasRPFigures[id]().compute(values);
+                    const plot = document.getElementById('plot');
+                    return plot.layout.title.text === expected.title &&
+                        expected.data.every((trace, i) => ['x','y','z'].every(key =>
+                            JSON.stringify(trace[key]) === JSON.stringify(plot.data[i][key])));
+                }''')
+                assert plot.evaluate('''el => el.data.every(trace =>
+                    ['x','y','z'].every(key => !trace[key] || trace[key].every(Number.isFinite)))'''), identifier
+                assert frame.locator('#status').is_hidden(), (identifier, value)
+        assert plot.evaluate('el => JSON.stringify(el.data)') != baseline, identifier
+        host.locator('button').click()
+        render(listing, 'P2-03')
+        assert box.locator('.atlas-plot-host').count() == 0
+        for invalid in (f'fig.write_html(filename)', f'# fig.write_html("{identifier}")',
+                        f'fig.write_html("../{identifier}")'):
+            render('\\begin{lstlisting}\n' + invalid + '\n\\end{lstlisting}', f'P2-{number:02d}')
+            assert box.locator('.atlas-plot-host').count() == 0
+
     source20 = chapter(20)
     listing = next(block for block in re.findall(r'\\begin\{lstlisting\}.*?\\end\{lstlisting\}', source20, re.S)
                    if 'at_20_morse_flow.html' in block)
@@ -102,4 +156,4 @@ with sync_playwright() as pw:
     assert box.locator('[data-plot-origin="atlas"]').count() == 0
     assert not errors, errors
     browser.close()
-    print('Chapter plot bindings: 17 Atlas illustrations, factory listing, provenance, isolation and duplicate prevention: OK', flush=True)
+    print('Chapter plot bindings: Atlas illustrations, RP II controls, factory listing, provenance, isolation and duplicate prevention: OK', flush=True)
