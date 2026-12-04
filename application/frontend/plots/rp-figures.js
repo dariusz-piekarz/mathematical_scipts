@@ -166,5 +166,23 @@ globalThis.atlasRPFigures={
     };
     const initial=compute([3,5,1]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"B¹",scaleanchor:"y"},yaxis:{title:"B²"},scene:{aspectmode:"data",xaxis:{title:"B¹"},yaxis:{title:"B²"},zaxis:{title:"B³"}}},controls:[{label:"Wymiar",options:[{value:2,label:"2D"},{value:3,label:"3D"}],min:2,max:3,step:1,value:3},{label:"Czas t",min:.1,max:10,step:.1,value:5},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+  },
+
+  "rp2_10_branching.html":()=>{
+    const compute=([p,j])=>{
+      let seed=12345+7919*(j-1);
+      const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const n=15,x=Array.from({length:n+1},(_,i)=>i),m=2*p,q=p<=.5?1:(1-p)/p;
+      const data=[];
+      for(let k=0;k<8;k++){
+        const y=[1];
+        for(let i=1;i<=n;i++){let z=0;for(let l=0;l<y[i-1];l++)if(uniform()<p)z+=2;y.push(z);}
+        data.push({type:"scatter",mode:"lines+markers",x,y,name:"Realizacja "+(k+1),marker:{size:4}});
+      }
+      data.push({type:"scatter",mode:"lines",x,y:x.map(i=>m**i),line:{dash:"dash",width:3},name:"E Zₙ"});
+      return {data,title:"Średnia potomstwa = "+m.toFixed(2)+"; prawdopodobieństwo wymarcia = "+q.toFixed(3)};
+    };
+    const initial=compute([.6,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Pokolenie n",dtick:1},yaxis:{title:"Liczebność Zₙ",rangemode:"tozero"}},controls:[{label:"Prawdopodobieństwo dwojga potomków p",min:.1,max:.8,step:.05,value:.6},{label:"Zestaw realizacji",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Zestaw "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
   }
 };
