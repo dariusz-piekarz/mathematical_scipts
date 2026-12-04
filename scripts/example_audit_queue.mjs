@@ -36,25 +36,29 @@ export function planQueue(catalog,registry,config,blobs=null) {
     const current=verified?blobs[path]:c.reviewed_blob;
     const stale=verified&&c.reviewed_blob&&current!==c.reviewed_blob;
     const evidence=c.clean_audit_evidence||[];
+    const direct=evidence[0]?.phase==="direct_e3_review";
+    const required=direct?1:3;
     let clean=0, baseline=null;
     const ids=new Set(),reports=new Set();
-    if(!stale&&c.reviewed_blob) for(const e of evidence.slice(0,3)) {
+    if(!stale&&c.reviewed_blob) for(const e of evidence.slice(0,required)) {
       if(e.clean!==true||e.blob!==c.reviewed_blob||!e.review_id||!e.report||
          ids.has(e.review_id)||reports.has(e.report)||
-         e.phase!==(clean<2?"stabilization":"skeptical_confirmation")||
+         e.phase!==(direct?"direct_e3_review":clean<2?"stabilization":"skeptical_confirmation")||
          !e.dependency_blobs||typeof e.dependency_blobs!=="object"||Array.isArray(e.dependency_blobs)||
          (baseline&&!sameDeps(baseline,e.dependency_blobs))||
          (verified&&Object.entries(e.dependency_blobs).some(([p,h])=>blobs[p]!==h))) break;
       baseline=e.dependency_blobs; ids.add(e.review_id); reports.add(e.report); clean++;
     }
     row.clean_audits=clean;
-    const evidenceStale=evidence.length>0&&clean!==Math.min(evidence.length,3);
+    const evidenceStale=evidence.length>0&&(clean!==Math.min(evidence.length,required)||
+      (direct&&(evidence.length!==1||!c.review_scope||["none","partial"].includes(c.review_scope))));
+    row.audit_route=direct?"direct_e3":"stabilization_2plus1";
     if(c.status==="E3"&&!stale&&!evidenceStale&&c.reviewed_blob) {
       closed.push({...row,verified}); continue;
     }
     let action;
     if(stale||evidenceStale||c.status==="E3") action="revalidate_changed_scope";
-    else if(clean===3) action="technical_acceptance";
+    else if(clean===required) action="technical_acceptance";
     else if(c.review_scope==="none"||c.review_scope==="partial"||!c.reviewed_blob) action="initial_review";
     else if(clean===2) action="skeptical_confirmation";
     else action="clean_audit_"+(clean+1);
