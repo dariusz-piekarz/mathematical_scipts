@@ -53,6 +53,12 @@ const rpBetaI=(a,b,x)=>{
   return x<(a+1)/(a+b+2)?f*rpBetaCF(a,b,x)/a:1-f*rpBetaCF(b,a,1-x)/b;
 };
 globalThis.atlasRPFigures={
+  "rp1_06_weibull.html":()=>rpContinuousFigure("Rozkład Weibulla",[{label:"Kształt k",min:.25,max:5,step:.25,value:2},{label:"Skala b",min:.5,max:5,step:.25,value:1}],([k,b])=>{
+    const hi=b*Math.pow(-Math.log(.001),1/k);
+    const x=[-b*.25,0,0,...Array.from({length:1000},(_,i)=>b*Math.expm1(Math.log1p(hi/b)*(i+1)/1000))];
+    return {x,density:(v,i)=>i<2?0:v===0?(k<1?Infinity:k===1?1/b:0):Math.exp(Math.log(k/b)+(k-1)*Math.log(v/b)-Math.pow(v/b,k)),cdf:v=>v<=0?0:-Math.expm1(-Math.pow(v/b,k))};
+  }),
+
   "rp1_06_fisher.html":()=>rpContinuousFigure("Rozkład Fishera–Snedecora",[{label:"Stopnie swobody d₁",options:[1,2,3,5,10,20,30,50].map(value=>({value,label:String(value)})),value:5},{label:"Stopnie swobody d₂",options:[1,2,3,5,10,20,30,50].map(value=>({value,label:String(value)})),value:10}],([d1,d2])=>{
     const a=d1/2,b=d2/2,q=d1/d2,hi=12;
     const x=[-.5,0,...Array.from({length:800},(_,i)=>hi*((i+1)/800)**2)];
