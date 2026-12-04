@@ -9,3 +9,7 @@ Workflow 47408676817, job 145306013047: PASS walidacji etykiet i zależności, k
 ## Korekta typograficzna — 04.12.2026
 
 Commit 49c9dce27f8d4eb4712f3188b682b07470282250, nowy blob ALG-15 5a42d552294d3f1057a226698d576a5c1132b152. Jedyna zmiana: przeniesienie wyrażenia Hom ze wzoru śródtekstowego do eksponowanego w punkcie (iii) twierdzenia o snopach dywizorów Cartiera. Treść matematyczna, etykiety, przykłady i dowody bez zmian; dotychczasowe pokrycie 2+1 zachowane merytorycznie. Odbiór techniczny nowego blobu wymaga ponownego CI i kontroli PDF; nie przeniesiono formalnych statusów na nowy blob. Globalna bramka 47413884520: nadal 8 REVIEW poza ALG-15. Nie modyfikowano innych rozdziałów ani rejestrów równolegle prowadzonych audytów.
+
+## Ponowny odbiór techniczny — 04.12.2026
+
+Commit 49c9dce27f8d4eb4712f3188b682b07470282250; blob 5a42d552294d3f1057a226698d576a5c1132b152. Workflow 47414360671, job 145326003588: wszystkie kroki PASS, w tym walidacja etykiet i zależności, kompilacja oraz końcowa kontrola odsyłaczy i logu. Artefakt 15882919116: 133 strony. Przegląd renderów wszystkich 26 stron ALG-15 (108–133 PDF, druk 105–130), w tym poprawionej strony 108: brak wyjścia poza margines, obcięcia i nakładania. W logu brak Overfull, pozostaje Underfull badness 1173 (wiersze 2164–2172) bez istotnego defektu wizualnego. Odbiór lokalny CI/PDF PASS. Globalna bramka notacyjna 47414415931 FAIL; formalne E3/DG-01 pozostają otwarte do ustalenia aktualnego wyniku globalnego. Nie powtarzano audytów matematycznych.
