@@ -697,6 +697,37 @@ dla $AB$ wynika z dwuliniowości.
 \end{proof}
 
 
+\begin{przyklad}[Interaktywna wariacja kwadratowa i kowariacja]
+Niech $W,V$ będą niezależnymi standardowymi procesami Wienera
+i $Y=\rho W+\sqrt{1-\rho^2}V$, gdzie $\rho\in[-1,1]$.
+Wówczas $[W]_t=t$ oraz $[W,Y]_t=\rho t$.
+Panel porównuje sumy kwadratów i iloczynów przyrostów
+na kolejnych podziałach dyadycznych przedziału $[0,1]$.
+Sumy są przedstawiane w postaci schodkowej, z uwzględnieniem
+zakończonych przedziałów podziału.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+rng = np.random.default_rng(12345)
+N, m, rho = 4096, 64, 0.5
+w, v = np.vstack([np.zeros(2),
+    np.cumsum(rng.normal(size=(N, 2))/np.sqrt(N), axis=0)]).T
+a = np.diff(w[::N//m])
+b = np.diff(v[::N//m])
+t = np.linspace(0, 1, m+1)
+fig = go.Figure()
+fig.add_scatter(x=t, y=np.r_[0, np.cumsum(a*a)],
+                line_shape="hv", name="Quadratic variation")
+fig.add_scatter(x=t, y=np.r_[0, np.cumsum(
+    a*(rho*a+np.sqrt(1-rho*rho)*b))],
+    line_shape="hv", name="Covariation")
+fig.add_scatter(x=t, y=t, line_dash="dash", name="t")
+fig.add_scatter(x=t, y=rho*t, line_dash="dash", name="rho*t")
+fig.write_html("rp2_13_covariation.html")
+\end{lstlisting}
+\end{przyklad}
+
 \section{Warunkowa wariancja przyrostu i elementarna izometria}
 \begin{twierdzenie}[Wariancja warunkowa przez nawias]
 \label{thm:conditional-variance-bracket}

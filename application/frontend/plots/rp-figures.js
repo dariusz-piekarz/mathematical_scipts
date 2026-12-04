@@ -184,5 +184,21 @@ globalThis.atlasRPFigures={
     };
     const initial=compute([.6,1]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Pokolenie n",dtick:1},yaxis:{title:"Liczebność Zₙ",rangemode:"tozero"}},controls:[{label:"Prawdopodobieństwo dwojga potomków p",min:.1,max:.8,step:.05,value:.6},{label:"Zestaw realizacji",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Zestaw "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+  },
+
+  "rp2_13_covariation.html":()=>{
+    const N=4096;
+    const compute=([level,rho,j])=>{
+      let seed=12345+7919*(j-1);
+      const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const normal=()=>Math.sqrt(-2*Math.log(uniform())/N)*Math.cos(2*Math.PI*uniform());
+      const w=[0],v=[0];
+      for(let i=1;i<=N;i++){w.push(w[i-1]+normal());v.push(v[i-1]+normal());}
+      const m=2**level,k=N/m,x=[0],q=[0],c=[0];
+      for(let i=1;i<=m;i++){const a=w[i*k]-w[(i-1)*k],b=v[i*k]-v[(i-1)*k];x.push(i/m);q.push(q[i-1]+a*a);c.push(c[i-1]+a*(rho*a+Math.sqrt(1-rho*rho)*b));}
+      return {data:[{type:"scatter",mode:"lines",x,y:q,line:{shape:"hv"},name:"Suma kwadratów"},{type:"scatter",mode:"lines",x:[0,1],y:[0,1],line:{dash:"dash"},name:"t"},{type:"scatter",mode:"lines",x,y:c,line:{shape:"hv"},name:"Suma iloczynów"},{type:"scatter",mode:"lines",x:[0,1],y:[0,rho],line:{dash:"dash"},name:"ρt"}],title:"Podział dyadyczny: "+m+" przedziałów; ρ = "+rho.toFixed(2)};
+    };
+    const initial=compute([6,.5,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Czas t",range:[0,1]},yaxis:{title:"Sumy przyrostów"}},controls:[{label:"Podział dyadyczny",options:Array.from({length:11},(_,i)=>({value:i+2,label:String(2**(i+2))+" przedziałów"})),min:2,max:12,step:1,value:6},{label:"Korelacja ρ",min:-1,max:1,step:.1,value:.5},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
   }
 };
