@@ -171,6 +171,18 @@ with sync_playwright() as pw:
     render(source, 'P3-07')
     assert box.locator('[data-plot-id="rp3_08_girsanov.html"]').count() == 0
 
+    source = chapter(9, 'probability_volume_iii')
+    render(source, 'P3-09')
+    inspect('rp3_09_cameron_martin.html', 'atlas')
+    assert box.locator('section[aria-label="Interaktywne ilustracje Atlasu"]').count() == 0
+    assert box.evaluate("""el => {
+        const host = el.querySelector('[data-plot-id="rp3_09_cameron_martin.html"]');
+        const next = [...el.querySelectorAll('h2,h3,h4,strong')].find(x => x.textContent.includes('Maksimum ruchu Browna z dryfem'));
+        return next && !!(host.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING);
+    }""")
+    render(source, 'P3-08')
+    assert box.locator('[data-plot-id="rp3_09_cameron_martin.html"]').count() == 0
+
     source20 = chapter(20)
     listing = next(block for block in re.findall(r'\\begin\{lstlisting\}.*?\\end\{lstlisting\}', source20, re.S)
                    if 'at_20_morse_flow.html' in block)
