@@ -292,6 +292,17 @@ globalThis.atlasRPFigures={
     const initial=compute([.75,6]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,1],title:"t"},yaxis:{domain:[.55,1],title:"Trajektorie"},xaxis2:{anchor:"y2",title:"Poziom dyadyczny n",dtick:1},yaxis2:{domain:[0,.35],title:"Energia",type:"log"}},controls:[{label:"Wykładnik α",min:.25,max:1.5,step:.05,value:.75},{label:"Podział dyadyczny",options:levels.map(value=>({value,label:String(2**value)+" przedziałów"})),min:1,max:12,step:1,value:6}],compute};
   },
+  "rp3_11_poisson_measure.html":()=>{
+    const compute=([lambda,b])=>{
+      let seed=24680;const u=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const times=[],sizes=[],x=[0],y=[0],m=[0];let s=0,total=0;
+      while((s+=-Math.log(u())/lambda)<1){const z=-b*Math.log(u());times.push(s);sizes.push(z);x.push(s,s);y.push(total,total+z);m.push(total-lambda*b*s,total+z-lambda*b*s);total+=z;}
+      x.push(1);y.push(total);m.push(total-lambda*b);
+      return {data:[{type:"scatter",mode:"lines",x,y,name:"Suma skoków"},{type:"scatter",mode:"lines",x,y:m,name:"Całka skompensowana"},{type:"scatter",mode:"markers",x:times,y:sizes,xaxis:"x2",yaxis:"y2",name:"Atomy miary skoków",marker:{size:9}}],title:"Liczba skoków: "+times.length+"; kompensator w t=1: "+(lambda*b).toFixed(2)};
+    };
+    const initial=compute([6,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,1]},yaxis:{domain:[.5,1],title:"Wartość procesu"},xaxis2:{anchor:"y2",range:[0,1],title:"Czas t"},yaxis2:{domain:[0,.34],title:"Wielkość skoku",rangemode:"tozero"}},controls:[{label:"Intensywność λ",min:1,max:20,step:1,value:6},{label:"Średnia wielkość skoku b",min:.25,max:2,step:.25,value:1}],compute};
+  },
   "rp3_10_levy.html":()=>{
     const N=512,t=Array.from({length:N+1},(_,i)=>i/N);
     const compute=([kind,intensity,scale])=>{
