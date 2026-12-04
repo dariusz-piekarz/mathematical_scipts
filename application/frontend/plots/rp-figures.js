@@ -10,6 +10,12 @@ const rpDiscreteFigure=(title,controls,distribution)=>{
   return {data:initial.data,layout:{title:{text:title},xaxis:{domain:[0,.44],title:"k",dtick:1},yaxis:{title:"P(X=k)",range:[0,1.05]},xaxis2:{domain:[.56,1],anchor:"y2",title:"x",dtick:1},yaxis2:{anchor:"x2",range:[0,1.05],title:"F(x)"},showlegend:false,margin:{l:55,r:20,t:50,b:55}},controls,compute};
 };
 globalThis.atlasRPFigures={
+  "rp1_06_poisson.html":()=>rpDiscreteFigure("Rozkład Poissona",[{label:"Intensywność λ",min:.25,max:30,step:.25,value:4}],([lambda])=>{
+    const x=[],masses=[];let mass=Math.exp(-lambda),sum=0,k=0;
+    do {x.push(k);masses.push(mass);sum+=mass;k++;mass*=lambda/k;} while(sum<.999 && k<1000);
+    return {x,p:masses};
+  }),
+
   "rp1_06_hypergeometric.html":()=>rpDiscreteFigure("Rozkład hipergeometryczny",[{label:"Liczebność populacji N",options:[20,30,40,50,100].map(value=>({value,label:String(value)})),value:30},{label:"Liczba wyróżnionych K",options:[0,1,2,5,10,15,20].map(value=>({value,label:String(value)})),value:10},{label:"Liczba losowań n",options:[0,1,2,5,10,15,20].map(value=>({value,label:String(value)})),value:10}],([N,K,n])=>{
     const choose=(a,b)=>{if(b<0||b>a)return 0;b=Math.min(b,a-b);let v=1;for(let j=1;j<=b;j++)v*= (a-j+1)/j;return v;};
     const lo=Math.max(0,n+K-N),hi=Math.min(n,K),den=choose(N,n);
