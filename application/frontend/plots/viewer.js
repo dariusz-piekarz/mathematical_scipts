@@ -32,6 +32,7 @@
       panel.style.cssText="padding:8px;display:flex;flex-wrap:wrap;gap:12px";
       plot.before(panel);
       plot.style.height="calc(100% - 85px)";
+      const syncControls=[];
       controls.forEach((c,i)=>{
         const label=document.createElement("label"), discrete=Array.isArray(c.options);
         const input=document.createElement(discrete?"select":"input"), output=document.createElement("span");
@@ -52,12 +53,15 @@
           label.append(input,output);
         }
         panel.append(label);
+        syncControls.push(()=>{input.disabled=typeof c.enabledWhen==="function"&&!c.enabledWhen(values);});
         input.addEventListener(discrete?"change":"input",()=>{
           values[i]=Number(input.value);output.textContent=" "+(c.format?c.format(values[i]):input.value);
+          syncControls.forEach(sync=>sync());
           dirty=true;
           if(!pending&&!busy){pending=true;requestAnimationFrame(render);}
         });
       });
+      syncControls.forEach(sync=>sync());
     }
     status.hidden=true;
     await Plotly.newPlot(document.getElementById("plot"),initial.data,{...layout,...initial.layoutPatch},{responsive:true,displaylogo:false});
