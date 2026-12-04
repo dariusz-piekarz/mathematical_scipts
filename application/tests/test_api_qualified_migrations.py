@@ -8,7 +8,8 @@ from unittest.mock import patch
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from backend.api import app, resolve_label
-from backend.latex_parser import build_database, connect, parse_document
+from backend.latex_parser import build_database, connect, parse_document, read_curated_aliases
+from backend.label_registry import Owner, qualified_occurrence, resolve
 
 
 class AM2HistoricalAliasCoverageTests(unittest.TestCase):
@@ -43,6 +44,50 @@ class AM2HistoricalAliasCoverageTests(unittest.TestCase):
                            and a["old_label"] == label]
                 self.assertEqual(matches, [dict(old_document="AM2-39", old_label=label,
                                                target_document="AM2-36", target_label=label)])
+
+
+    def test_incoming_qualified_links_to_am2_resolve(self):
+        # Check the canonical library, not the default branch's code-search
+        # index. Use the same parser and resolver as the reader.
+        root = Path(__file__).resolve().parents[2]
+        books = json.loads((root / "catalog/books.json").read_text(
+            encoding="utf-8"))["books"]
+        paths = [filename for book in books for filename in book["chapters"]]
+        am2 = next(book for book in books if book["id"] == "mathematical_analysis_ii")
+        owners = {}
+        for filename in am2["chapters"]:
+            doc = parse_document((root / filename).read_text(
+                encoding="utf-8-sig"), filename)
+            for label in doc.labels:
+                owners.setdefault(label.name, []).append(
+                    Owner(doc.id, label.name, label.entity_id))
+        aliases = read_curated_aliases(root / "application/config/ALIASY_PO_SCALENIACH.json")
+        checked = 0
+        for filename in paths:
+            source = (root / filename).read_text(encoding="utf-8-sig")
+            if "AM2-" not in source:
+                continue
+            doc = parse_document(source, filename)
+            for reference in doc.references:
+                target = qualified_occurrence(reference.target)
+                if target is None or not target[0].startswith("AM2-"):
+                    continue
+                # If an earlier migration moved this occurrence outside AM2,
+                # it is not part of this test's ownership scope.
+                successor = aliases.get(("", reference.target))
+                if successor is not None and not successor[0].startswith("AM2-"):
+                    if not any(o.document_id == target[0] for o in owners.get(target[1], [])):
+                        continue
+                candidates = list(owners.get(target[1], []))
+                if successor is not None and successor[1] != target[1]:
+                    candidates.extend(owners.get(successor[1], []))
+                decision = resolve(doc.id, reference.target, candidates, aliases=aliases)
+                with self.subTest(source=filename, line=reference.line, target=reference.target):
+                    self.assertIn(decision.status, {"external_resolved", "alias_resolved"},
+                                  decision.reason)
+                    self.assertIsNotNone(decision.owner)
+                checked += 1
+        self.assertGreater(checked, 0)
 
 
 class QualifiedMigrationNavigationTests(unittest.TestCase):
