@@ -65,6 +65,34 @@ class BrowserSmokeContractTests(unittest.TestCase):
         self.assertEqual({key: sorted(value) for key, value in actual.items()},
                          {key: sorted(value) for key, value in expected.items()})
 
+    def test_am2_relocated_plots_follow_their_static_figures(self):
+        # A registered plot can still be misplaced within its chapter.
+        # These plots must be in separate listings immediately after the
+        # corresponding static figure, not in a chapter-end listing.
+        chapters = ROOT.parents[1] / 'chapters/pl/mathematical_analysis_ii'
+        cases = (
+            ('29-calka-lebesguea-w-rn.tex', 'ma2:fig:lebesgue-cube-layer',
+             'am2_26_layers.html'),
+            ('34-miara-hausdorffa-i-calkowanie.tex', 'ma2:fig:lebesgue-hausdorff-tilted',
+             'am2_26_gram.html'),
+            ('35-krzywe-dlugosc-i-prostowalnosc.tex', 'ma2:fig:curve-oscillation-threshold',
+             'am2_29_oscillations.html'),
+            ('35-krzywe-dlugosc-i-prostowalnosc.tex', 'ma2:fig:curve-cantor-approximations',
+             'am2_29_cantor.html'),
+        )
+        for filename, label, identifier in cases:
+            with self.subTest(identifier=identifier):
+                source = (chapters / filename).read_text(encoding='utf-8')
+                figure_end = source.index(r'\end{figure}', source.index(r'\label{' + label + '}'))
+                following = source[figure_end + len(r'\end{figure}'):]
+                listing = re.search(r'\\begin\{lstlisting\}[^\\]*?(.*?)\\end\{lstlisting\}',
+                                    following, re.S)
+                self.assertIsNotNone(listing)
+                between = following[:listing.start()]
+                self.assertNotRegex(between, r'\\(?:section|subsection|begin)\{')
+                exports = re.findall(r'fig\.write_html\("([^"]+)"', listing.group(1))
+                self.assertEqual(exports, [identifier])
+
     def test_module_count_is_dynamic(self):
         source = (ROOT / 'browser_e2e.py').read_text(encoding='utf-8')
         ast.parse(source)
