@@ -686,6 +686,50 @@ i pole $(1-t)^2$.}
 \label{ma2:fig:lebesgue-cube-layer}
 \end{figure}
 
+\paragraph{Wizualizacja interaktywna.}
+Suwak wysokości $t$ pozwala śledzić przekroje
+poziome bryły $B$ z przykładu
+\ref{ma2:ex:lebesgue-cube-layer}. Ich pole wynosi
+$(1-t)^2$.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+v = np.array([(0,0,0),(1,0,0),(1,1,0),
+              (0,1,0),(0,0,1)])
+f = np.array([(0,2,1),(0,3,2),(0,1,4),
+              (1,2,4),(2,3,4),(3,0,4)])
+fig = go.Figure(go.Mesh3d(
+    x=v[:,0],y=v[:,1],z=v[:,2],
+    i=f[:,0],j=f[:,1],k=f[:,2],
+    color="#397db5",opacity=.35,flatshading=True,
+    name="Bryla pod wykresem",showlegend=True))
+edges=[(0,1),(1,2),(2,3),(3,0),(0,4),(1,4),(2,4),(3,4)]
+pts=[p for u,w in edges for p in (v[u],v[w],[None]*3)]
+x,y,z=zip(*pts)
+fig.add_trace(go.Scatter3d(x=x,y=y,z=z,mode="lines",
+    line=dict(color="#24517d"),showlegend=False))
+levels = np.arange(20)/20
+for i,t in enumerate(levels):
+    a=1-t
+    fig.add_trace(go.Mesh3d(
+        x=[0,a,a,0],y=[0,0,a,a],z=[t]*4,
+        i=[0,0],j=[1,2],k=[2,3],
+        color="#d97706",opacity=.85,showlegend=False,visible=i==8))
+steps = [dict(label=f"{t:.2f}",method="update",
+    args=[dict(visible=[True,True]+[j==i for j in
+         range(len(levels))]),
+         dict(title=f"Przekroj t = {t:.2f} | pole = {(1-t)**2:.4f}")])
+    for i,t in enumerate(levels)]
+fig.update_scenes(aspectmode="data",xaxis_range=[0,1],
+    yaxis_range=[0,1],zaxis_range=[0,1])
+fig.update_layout(
+    sliders=[dict(active=8,steps=steps)],
+    title="Przekroj t = 0.40 | pole = 0.3600")
+fig.write_html("am2_26_layers.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
 \section{Przygotowanie do dalszego rachunku całkowego}
 
 Dla mierzalnej funkcji nieujemnej $f$ i rozkładu
