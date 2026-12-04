@@ -896,6 +896,40 @@ a więc $v(t)=\beta(1-e^{-(\alpha+\beta)t})/(\alpha+\beta)$.
 Pozostałe wpisy wynikają z sum wierszy równych $1$.
 \end{proof}
 
+\begin{przyklad}[Interaktywny model awarii i napraw]
+Panel zestawia trajektorię procesu z prawdopodobieństwami obu stanów.
+Zmiana intensywności $\alpha,\beta$ wpływa na czasy przebywania
+w stanach oraz graniczne prawdopodobieństwo awarii
+$\alpha/(\alpha+\beta)$.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+
+alpha, beta = 2., 1.
+rng = np.random.default_rng(12345)
+times, states = [0.], [0]
+while True:
+    rate = alpha if states[-1] == 0 else beta
+    t = times[-1] + rng.exponential(1 / rate)
+    if t > 10:
+        break
+    times.append(t)
+    states.append(1 - states[-1])
+u = np.linspace(0, 10, 201)
+pi = alpha / (alpha + beta)
+p = pi * (1 - np.exp(-(alpha + beta) * u))
+fig = make_subplots(rows=2, cols=1)
+fig.add_scatter(x=times + [10], y=states + [states[-1]],
+                line_shape="hv", name="X(t)", row=1, col=1)
+fig.add_scatter(x=u, y=p, name="P(X(t)=1)", row=2, col=1)
+fig.add_scatter(x=u, y=1-p, name="P(X(t)=0)", row=2, col=1)
+fig.add_scatter(x=u, y=np.full_like(u, pi),
+                line_dash="dash", name="pi_1", row=2, col=1)
+fig.write_html("rp2_05_markov.html")
+\end{lstlisting}
+\end{przyklad}
+
 \begin{zadanie}[Prawdopodobieństwo awarii i informacja o przeszłości]
 Urządzenie ma intensywność awarii $\alpha=2$ i naprawy
 $\beta=1$ (w jednostkach: godzina$^{-1}$).
