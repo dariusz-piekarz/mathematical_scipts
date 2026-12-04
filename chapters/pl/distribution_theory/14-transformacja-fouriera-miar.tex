@@ -19,6 +19,9 @@ definiujemy
  \widehat\mu(\xi)=c_d\int_{\R^d}e^{-ix\cdot\xi}
  \,\mathrm d\mu(x),\qquad c_d=(2\pi)^{-d/2}.
 \]
+Całka jest bezwzględnie zbieżna względem wariacji
+$|\mu|$, ponieważ moduł funkcji podcałkowej jest równy
+$1$, a $|\mu|$ jest skończona.
 Normą miary jest jej całkowita wariacja
 $\|\mu\|=|\mu|(\R^d)$.
 Por. \atlasref{ME-16::thm:complex-variation-16}{wariacja miary zespolonej}.
@@ -57,7 +60,12 @@ $c_d\|\mu\|\|\varphi\|_1$. Twierdzenie Fubiniego daje
  =\int_{\R^d}(\mathcal F\varphi)(x)\,\mathrm d\mu(x).
 \]
 To jest definicja transformaty dystrybucyjnej.
-Ostatnia równość wynika z podstawienia gęstości $f$.
+Jeżeli $\mu=f\lambda_d$, to z definicji całkowania
+względem miary o gęstości $f$ otrzymujemy
+\[
+ \widehat\mu(\xi)=c_d\int_{\R^d}e^{-ix\cdot\xi}f(x)
+ \,\mathrm d\lambda_d(x)=\widehat f(\xi).
+\]
 \end{proof}
 
 \begin{twierdzenie}[Jednoznaczność transformaty miary]
@@ -129,7 +137,11 @@ $\mathrm d\mu=h\,\mathrm d|\mu|$ oraz
 $\mathrm d\nu=k\,\mathrm d|\nu|$.
 Z wzoru na wariację miary z gęstością
 (\atlasref{ME-16::thm:density-variation-16}{wariacja miary z gęstością})
-wynika $|h|=1$ $|\mu|$-prawie wszędzie oraz
+wynika dla każdego zbioru borelowskiego $E$ równość
+$|\mu|(E)=\int_E|h|\,\mathrm d|\mu|$ i analogiczna
+równość dla $\nu$ oraz $k$. Z jednoznaczności gęstości
+w twierdzeniu Radona--Nikodyma mamy więc
+$|h|=1$ $|\mu|$-prawie wszędzie oraz
 $|k|=1$ $|\nu|$-prawie wszędzie. Możemy przyjąć
 skończone reprezentantki tych gęstości, również
 w przypadku miary zerowej. Miara produktowa ma zatem gęstość
@@ -189,8 +201,18 @@ obie funkcje podcałkowe są równe $|\mu|$-prawie
 wszędzie, co zapewnia niezależność splotu od wyboru
 reprezentantki. W przeciwieństwie do splotu dwóch
 funkcji względem miary Lebesgue'a, niezależność ta
-nie musi zachodzić w każdym punkcie: dla $\mu=\delta_0$
-i $f=\chi_{\{0\}}$, $g=0$ sploty punktowe różnią się w zerze.
+nie musi zachodzić w każdym punkcie. Istotnie, dla
+$\mu=\delta_0$, $f=\chi_{\{0\}}$ i $g=0$ mamy
+$f=g$ prawie wszędzie względem $\lambda_d$, gdyż
+$\lambda_d(\{0\})=0$. Jednak z definicji miary Diraca
+\[
+ (\delta_0*f)(x)=\int_{\R^d}f(x-y)\,\mathrm d\delta_0(y)
+ =f(x),\qquad
+ (\delta_0*g)(x)=g(x)=0.
+\]
+W punkcie $x=0$ pierwsza całka jest równa $1$,
+a druga $0$. Oba sploty nadal wyznaczają tę samą
+klasę w $L^p$ dla każdego $1\le p\le\infty$.
 
 Niech $\mu\ne0$ oraz $1\le p<\infty$.
 Z twierdzenia Tonellego i niezmienniczości miary
@@ -245,10 +267,27 @@ i podstawienie $z=x-y$ dają
 
 \begin{przyklad}[Miara Diraca a lemat Riemanna--Lebesgue'a]
 \label{ex:dt-fourier-measure-atoms}
-Mamy $\widehat{\delta_a}(\xi)=c_de^{-ia\cdot\xi}$,
-więc transformata skończonej miary nie musi zanikać
-w nieskończoności. Dla $\sum_{j=1}^N b_j\delta_{a_j}$
-transformata jest sumą $c_d\sum_j b_je^{-ia_j\cdot\xi}$.
+Dla $a\in\R^d$ miara Diraca $\delta_a$ ma masę
+całkowitą $1$. Z własności całki względem tej miary
+otrzymujemy dla każdego $\xi\in\R^d$
+\[
+ \widehat{\delta_a}(\xi)=c_d\int_{\R^d}e^{-ix\cdot\xi}
+ \,\mathrm d\delta_a(x)=c_de^{-ia\cdot\xi}.
+\]
+W szczególności $|\widehat{\delta_a}(\xi)|=c_d>0$,
+więc transformata nie zanika w nieskończoności, mimo
+że $\|\delta_a\|=1$. Oszacowanie normy supremum
+z Twierdzenia~\ref{thm:dt-fourier-measure-cont} jest
+w tym przypadku równością.
+Dla $N\ge1$, $b_j\in\C$ i $a_j\in\R^d$ miara
+$\eta=\sum_{j=1}^N b_j\delta_{a_j}$ jest skończona,
+gdyż $\|\eta\|\le\sum_{j=1}^N|b_j|$.
+Z liniowości całki mamy
+\[
+ \widehat\eta(\xi)
+ =\sum_{j=1}^N b_j\widehat{\delta_{a_j}}(\xi)
+ =c_d\sum_{j=1}^N b_je^{-ia_j\cdot\xi}.
+\]
 W przypadku gęstości całkowalnej zanikanie zapewnia
 Twierdzenie~\ref{thm:dt-fourier-l1-rl}. Zatem hipoteza
 o bezwzględnej ciągłości miary z całkowalną gęstością
@@ -288,8 +327,9 @@ dla $|\alpha|<m$ i $j\in\{1,\ldots,d\}$ różniczkujemy
 wzór względem $\xi_j$. Iloraz różnicowy wykładnika
 ma moduł nie większy niż $|x_j|$, ponieważ
 $|e^{it}-1|\le |t|$ dla $t\in\R$ (wzór całkowy
-Newtona--Leibniza). Po pomnożeniu przez $|x^\alpha|$
-otrzymujemy majorantę całkowalną względem $|\mu|$.
+Newtona--Leibniza). Po pomnożeniu przez $|x^\alpha|$ otrzymujemy majorantę
+$|x^\alpha||x_j|\le |x|^{|\alpha|+1}\le 1+|x|^m$,
+całkowalną względem $|\mu|$, ponieważ $|\alpha|+1\le m$.
 Zbieżność zmajoryzowana daje wzór dla $\alpha+e_j$.
 Ciągłość, ograniczoność i jednostajna ciągłość
 pochodnych wynikają z zastosowania
@@ -379,8 +419,13 @@ są zawarte w zwartym zbiorze
 $\supp u+\overline{B(0,1)}$, a zbieżność jednostajna
 wynika z oszacowania w dowodzie
 Twierdzenia~\ref{thm:dt-fourier-measure-unique}.
-Ponieważ $f$ jest ograniczona na tym nośniku, a $\mu$
-ma skończoną wariację, przejście do granicy daje
+Oznaczmy ten wspólny zwarty zbiór przez $K$.
+Różnica całek względem $f\lambda_d$ jest ograniczona przez
+$\|u*\rho_\varepsilon-u\|_\infty\|f\|_\infty\lambda_d(K)$,
+a względem $\mu$ przez
+$\|u*\rho_\varepsilon-u\|_\infty\|\mu\|$.
+Oba oszacowania dążą do zera, więc z równości
+$T_f=T_\mu$ na funkcjach testowych otrzymujemy
 $\int_{\R^d}u(x)f(x)\,\mathrm d\lambda_d(x)=\int_{\R^d}u(x)\,\mathrm d\mu(x)$.
 Ustalmy $R>0$ i wybierzmy funkcję
 $\chi_R\in\mathcal D$, równą $1$ na domkniętej
