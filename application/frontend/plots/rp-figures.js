@@ -18,6 +18,12 @@ const rpContinuousFigure=(title,controls,distribution)=>{
   return {data:initial.data,layout:{title:{text:title},xaxis:{domain:[0,.44],title:"x"},yaxis:{title:"f(x)",rangemode:"tozero"},xaxis2:{domain:[.56,1],anchor:"y2",title:"x"},yaxis2:{anchor:"x2",range:[0,1.05],title:"F(x)"},showlegend:false,margin:{l:55,r:20,t:50,b:55}},controls,compute};
 };
 globalThis.atlasRPFigures={
+  "rp1_06_normal.html":()=>rpContinuousFigure("Rozkład normalny",[{label:"Średnia μ",min:-3,max:3,step:.25,value:0},{label:"Odchylenie standardowe σ",min:.25,max:2,step:.25,value:1}],([mu,sigma])=>{
+    const x=Array.from({length:881},(_,i)=>-11+22*i/880);
+    const erf=z=>{if(z===0)return 0;const s=Math.sign(z),a=Math.abs(z),t=1/(1+.3275911*a);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-a*a));};
+    return {x,density:v=>Math.exp(-.5*((v-mu)/sigma)**2)/(sigma*Math.sqrt(2*Math.PI)),cdf:v=>.5*(1+erf((v-mu)/(sigma*Math.SQRT2)))};
+  }),
+
   "rp1_06_exponential.html":()=>rpContinuousFigure("Rozkład wykładniczy",[{label:"Intensywność λ",min:.25,max:5,step:.25,value:1}],([lambda])=>{
     const x=[-1/lambda,0,...Array.from({length:401},(_,i)=>8*i/(400*lambda))];
     return {x,density:(v,i)=>i<2?0:lambda*Math.exp(-lambda*v),cdf:v=>v<=0?0:-Math.expm1(-lambda*v)};
