@@ -22,7 +22,7 @@
           const indices=next.data.map((trace,i)=>trace===previous.data[i]?-1:i).filter(i=>i>=0);
           if(indices.length)await Plotly.restyle(plot,{x:indices.map(i=>next.data[i].x),y:indices.map(i=>next.data[i].y),z:indices.map(i=>next.data[i].z)},indices);
           if(next.title!==previous.title)await Plotly.relayout(plot,{"title.text":next.title});
-        }else await Plotly.react(plot,next.data,{...layout,title:{...layout.title,text:next.title}},{responsive:true,displaylogo:false});
+        }else await Plotly.react(plot,next.data,{...layout,...next.layoutPatch,title:{...layout.title,text:next.title}},{responsive:true,displaylogo:false});
         previous=next;
       }catch(error){status.hidden=false;status.textContent=error.message;}
       finally{busy=false;if(dirty&&!pending){pending=true;requestAnimationFrame(render);}}
@@ -60,7 +60,7 @@
       });
     }
     status.hidden=true;
-    await Plotly.newPlot(document.getElementById("plot"),initial.data,layout,{responsive:true,displaylogo:false});
+    await Plotly.newPlot(document.getElementById("plot"),initial.data,{...layout,...initial.layoutPatch},{responsive:true,displaylogo:false});
     document.getElementById("plot").dataset.ready="true";
   }catch(error){status.hidden=false;status.textContent=error.message;}
 })();
