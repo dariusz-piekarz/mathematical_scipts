@@ -231,7 +231,7 @@ function buildProsePreview(container, source, moduleId) {
       if(command==='caption'){const caption=document.createElement('p');caption.className='preview-caption';parse(group()||'',caption,true);flush();parent().append(caption);continue;}
       if(['emph','textit','textbf','texttt','textrm','textnormal','underline','footnote'].includes(command)) {
         const value=group()||'', el=document.createElement(command==='textbf'?'strong':command==='emph'||command==='textit'?'em':command==='texttt'?'code':'span');
-        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P1-06'){const id=value.replace(/\\_/g,'_');if(ATLAS_AM2_PLOTS['P1-06'].includes(id)&&id!=='rp1_06_distributions.html'){flush();addAtlasPlotHost(parent(),id,moduleId,'atlas');continue;}}
+        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P1-06'){const id=value.replace(/\\_/g,'_');if(ATLAS_AM2_PLOTS['P1-06'].includes(id)){flush();addAtlasPlotHost(parent(),id,moduleId,'atlas');continue;}}
         if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-08' && value.replace(/\\_/g,'_')==='rp3_08_girsanov.html'){flush();addAtlasPlotHost(parent(),'rp3_08_girsanov.html',moduleId,'atlas');continue;}
         if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-09' && value.replace(/\\_/g,'_')==='rp3_09_cameron_martin.html'){flush();addAtlasPlotHost(parent(),'rp3_09_cameron_martin.html',moduleId,'atlas');continue;}
         if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-10' && value.replace(/\\_/g,'_')==='rp3_10_levy.html'){flush();addAtlasPlotHost(parent(),'rp3_10_levy.html',moduleId,'atlas');continue;}
@@ -278,7 +278,7 @@ function buildProsePreview(container, source, moduleId) {
 // Only explicitly registered repository figures can be opened.
 // TeX listings are inspected for a literal identifier, never evaluated.
 const ATLAS_AM2_PLOTS=Object.freeze({
-  'P1-06':["rp1_06_distributions.html","rp1_06_bernoulli.html","rp1_06_binomial.html","rp1_06_geometric.html","rp1_06_negative_binomial.html","rp1_06_hypergeometric.html","rp1_06_poisson.html","rp1_06_uniform.html","rp1_06_exponential.html","rp1_06_normal.html","rp1_06_gamma.html","rp1_06_chi_square.html","rp1_06_beta.html","rp1_06_student.html","rp1_06_cauchy.html","rp1_06_lognormal.html","rp1_06_fisher.html","rp1_06_weibull.html","rp1_06_laplace.html","rp1_06_pareto.html"],
+  'P1-06':["rp1_06_bernoulli.html","rp1_06_binomial.html","rp1_06_geometric.html","rp1_06_negative_binomial.html","rp1_06_hypergeometric.html","rp1_06_poisson.html","rp1_06_uniform.html","rp1_06_exponential.html","rp1_06_normal.html","rp1_06_gamma.html","rp1_06_chi_square.html","rp1_06_beta.html","rp1_06_student.html","rp1_06_cauchy.html","rp1_06_lognormal.html","rp1_06_fisher.html","rp1_06_weibull.html","rp1_06_laplace.html","rp1_06_pareto.html"],
   'P1-07':'rp1_07_convergence.html',
   'P1-08':'rp1_08_lln.html',
   'P1-09':'rp1_09_clt.html',
@@ -386,7 +386,6 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   'at_29_suspension.html':'Zawieszenie',
   'at_30_tubular_neighborhood.html':'Otoczenie tubularne',
   'at_30_transversality.html':'Transwersalność',
-  'rp1_06_distributions.html':'Gęstość i dystrybuanta',
   'rp1_06_bernoulli.html':'Rozkład Bernoulliego',
   'rp1_06_binomial.html':'Rozkład dwumianowy',
   'rp1_06_geometric.html':'Rozkład geometryczny',

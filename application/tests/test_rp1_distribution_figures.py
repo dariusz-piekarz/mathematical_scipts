@@ -10,7 +10,7 @@ class TestRP1DistributionFigures(unittest.TestCase):
 const assert = require('node:assert/strict');
 require(process.argv[1]);
 const entries = Object.entries(globalThis.atlasRPFigures).filter(([id]) =>
-  id.startsWith('rp1_06_') && id !== 'rp1_06_distributions.html');
+  id.startsWith('rp1_06_'));
 assert.equal(entries.length,19);
 for (const [id,factory] of entries) {
   const fig=factory();

@@ -1796,269 +1796,638 @@ Cięższy ogon nie oznacza większej gęstości w każdym punkcie.}
 \end{figure}
 
 
-\section{Dalsze użyteczne rozkłady}
-Nie wszystkie użyteczne rodziny wymagają nowej konstrukcji od zera.
-Rozkład logarytmiczno-normalny powstaje przez wykładnicze przekształcenie
-rozkładu normalnego. Rozkład Fishera--Snedecora powstaje z ilorazu
-dwóch niezależnych odpowiednio unormowanych zmiennych chi-kwadrat.
-To przykłady ważnej zasady: z prostych rozkładów tworzymy
-bardziej złożone za pomocą działań na zmiennych losowych.
+\section{Rozkład logarytmiczno-normalny}
+Rozkład normalny opisuje między innymi wahania wynikające z sumowania
+wielu składników. Jeżeli natomiast dodatnia wielkość powstaje przez
+mnożenie czynników, to jej logarytm jest sumą ich logarytmów. Gdy suma
+ma rozkład normalny, sama wielkość ma rozkład logarytmiczno-normalny.
 
 \begin{definicja}
-Zmienna losowa $X$ ma rozkład logarytmiczno-normalny
-z parametrami $\mu\in\R$, $\sigma>0$, jeżeli $\Prob(X>0)=1$
-oraz $\log X\sim\Normal(\mu,\sigma^2)$, przy czym
-$\log X$ określamy dowolnie w sposób mierzalny na
-zdarzeniu $\{X\leq0\}$ o prawdopodobieństwie zero.
-Równoważnie jest to rozkład zmiennej $e^Y$, gdzie
-$Y\sim\Normal(\mu,\sigma^2)$: w pierwszym kierunku
-$X=e^{\log X}$ prawie na pewno, a w drugim
-$\log(e^Y)=Y$ punktowo.
-Z twierdzenia o transformacji monotonicznej
-(rozdział~\ref{ch:random-variables}), zastosowanego do
-dyfeomorfizmu $\exp:\R\to(0,\infty)$ o odwrotności
-$\log$ i pochodnej odwrotności $1/x$, wynika gęstość
-względem miary Lebesgue'a:
-\[
-f_X(x)=
-\begin{cases}
-\displaystyle\frac{\exp(-(\log x-\mu)^2/(2\sigma^2))}
-{x\sigma\sqrt{2\pi}},&x>0,\\
-0,&x\leq0.
-\end{cases}
-\]
-Jej całka wynosi jeden na mocy podstawienia $y=\log x$
-i normalizacji gęstości normalnej.
+Niech $\mu\in\R$ i $\sigma>0$. Zmienna losowa $X$ ma rozkład
+logarytmiczno-normalny o parametrach $\mu,\sigma$, jeżeli jej rozkład
+jest rozkładem zmiennej $e^Y$, gdzie $Y\sim\Normal(\mu,\sigma^2)$.
+Równoważnie, $\Prob(X>0)=1$ oraz $\log X\sim\Normal(\mu,\sigma^2)$,
+przy czym logarytm określamy dowolnie w sposób mierzalny na zbiorze
+zerowym $\{X\leq0\}$. Równoważność wynika z równości
+$\log(e^Y)=Y$ oraz $e^{\log X}=X$ na $\{X>0\}$.
 \end{definicja}
 
 \noindent\texttt{rp1\_06\_lognormal.html}
 
+W poniższych stwierdzeniach $X$ oznacza dowolną zmienną losową
+o zdefiniowanym wyżej rozkładzie i ustalonych dopuszczalnych parametrach.
+
+Parametry $\mu$ i $\sigma$ są średnią i odchyleniem standardowym
+logarytmu zmiennej, a nie samej zmiennej. Zmiana $\mu$ o $c$
+odpowiada pomnożeniu zmiennej przez $e^c$; zwiększenie $\sigma$
+zmienia rozproszenie logarytmu. Rozkład nie jest symetryczny.
+Istotnie, dla każdego $c\in\R$ i każdego $h>\max(0,c)$ mamy
+$\Prob(X<c-h)=0$, natomiast $\Prob(X>c+h)>0$, ponieważ rozkład
+normalny logarytmu ma dodatnią gęstość na całej prostej.
+Symetria względem $c$ wymagałaby równości tych prawdopodobieństw.
 
 \begin{stwierdzenie}
-Jeżeli $X$ ma rozkład logarytmiczno-normalny
-z parametrami $\mu,\sigma$, to dla każdego $r\in\R$
-zachodzi $\E X^r=\exp(r\mu+r^2\sigma^2/2)$,
-gdzie potęgi określamy mierzalnie i nieujemnie
-na zbiorze zerowym $\{X\leq0\}$.
-W szczególności $\E X=e^{\mu+\sigma^2/2}$ oraz
-$\Var(X)=(e^{\sigma^2}-1)e^{2\mu+\sigma^2}$.
-\end{stwierdzenie}
-\begin{proof}
-Mamy $X=e^Y$ prawie na pewno dla
-$Y\sim\Normal(\mu,\sigma^2)$.
-Stąd $\E X^r=\E e^{rY}=M_Y(r)=\exp(r\mu+r^2\sigma^2/2)$
-dla dowolnego rzeczywistego $r$, ponieważ funkcja tworząca
-momenty rozkładu normalnego jest skończona na całej prostej.
-Dla $r=1,2$ daje to odpowiednio $e^{\mu+\sigma^2/2}$
-i $e^{2\mu+2\sigma^2}$, a więc
+Dystrybuanta i gęstość względem miary Lebesgue'a rozkładu
+logarytmiczno-normalnego mają postać
 \[
-\Var(X)=e^{2\mu+2\sigma^2}-e^{2\mu+\sigma^2}
-=(e^{\sigma^2}-1)e^{2\mu+\sigma^2}.
-\]
-\end{proof}
-\begin{uwaga}
-Nie należy stąd wnioskować, że funkcja tworząca momenty
-$M_X(t)=\E e^{tX}$ jest skończona w otoczeniu zera.
-Dla $t\leq0$ mamy $0<e^{tX}\leq1$ prawie na pewno,
-więc $M_X(t)<\infty$. Natomiast dla $t>0$, stosując
-\eqref{eq:lotus} do $Y$ i nieujemnej funkcji
-$y\mapsto e^{te^y}$, otrzymujemy
-\[
-M_X(t)=\frac{1}{\sigma\sqrt{2\pi}}
-\int_\R\exp\!\left(te^y-\frac{(y-\mu)^2}{2\sigma^2}\right)
-\,\dd\lambda_1(y).
-\]
-Ponieważ $(y-\mu)^2e^{-y}\to0$ przy $y\to+\infty$,
-wykładnik można zapisać jako
-$e^y(t-(y-\mu)^2e^{-y}/(2\sigma^2))$;
-dla dostatecznie dużego $y$ jest on nie mniejszy
-niż $(t/2)e^y$ i dąży do $+\infty$.
-Zatem funkcja podcałkowa jest od pewnego miejsca
-nie mniejsza niż $1$. Całka jest nieskończona.
-Dziedziną skończoności $M_X$ jest zatem $(-\infty,0]$,
-mimo istnienia wszystkich dodatnich momentów.
-Zob. również kontrprzykład dotyczący jednoznaczności
-rozkładu wyznaczonego przez momenty w rozdziale~\ref{ch:expectation}.
-\end{uwaga}
-
-\begin{definicja}
-Niech $d_1,d_2\geq1$ będą liczbami całkowitymi, a
-$U\sim\chi^2_{d_1}$ oraz $V\sim\chi^2_{d_2}$ niezależnymi
-zmiennymi losowymi na wspólnej przestrzeni probabilistycznej.
-Ponieważ $\Prob(U>0,V>0)=1$, definiujemy
-\[
-F=\begin{cases}
-(U/d_1)/(V/d_2),&U>0,\ V>0,\\
-0,&\text{w przeciwnym przypadku}.
+F_X(x)=\begin{cases}0,&x\leq0,\\
+\Phi((\log x-\mu)/\sigma),&x>0,\end{cases}
+\qquad
+f_X(x)=\begin{cases}0,&x\leq0,\\
+\dfrac{\exp(-(\log x-\mu)^2/(2\sigma^2))}{x\sigma\sqrt{2\pi}},&x>0.
 \end{cases}
 \]
-Zmienna jest mierzalna, gdyż określająca ją funkcja
-jest ciągła na $(0,\infty)^2$ i przedłużona zerem
-poza tym obszarem. Jej rozkład zależy wyłącznie od
-$d_1,d_2$, ponieważ jest obrazem ustalonego produktowego
-rozkładu pary $(U,V)$. Nazywamy go rozkładem
-Fishera--Snedecora i oznaczamy $F_{d_1,d_2}$.
+Mediana wynosi $e^\mu$, a maksimum gęstości jest osiągane w punkcie
+$e^{\mu-\sigma^2}$.
+\end{stwierdzenie}
+\begin{proof}
+Wystarczy rozpatrzyć $X=e^Y$, gdyż dystrybuanta zależy wyłącznie od
+rozkładu. Dla $x\leq0$ zdarzenie $\{e^Y\leq x\}$ jest puste.
+Dla $x>0$ monotoniczność logarytmu daje
+\[
+\Prob(e^Y\leq x)=\Prob(Y\leq\log x)
+=\Phi((\log x-\mu)/\sigma).
+\]
+Twierdzenie o transformacji monotonicznej z rozdziału~\ref{ch:random-variables}
+można zastosować do dyfeomorfizmu $\exp:\R\to(0,\infty)$,
+którego odwrotność ma pochodną $1/x$. Wzór~\eqref{eq:normal}
+daje wówczas wskazaną gęstość. Jej całka wynosi jeden:
+po podstawieniu $y=\log x$ otrzymujemy całkę gęstości $Y$ po $\R$.
+Ponieważ $\Phi(0)=1/2$ i $\Phi$ jest ściśle rosnąca,
+$e^\mu$ jest jedyną medianą. Na $(0,\infty)$ mamy
+\[
+\frac{\dd}{\dd x}\log f_X(x)
+=-\frac{1}{x}-\frac{\log x-\mu}{\sigma^2 x}
+=\frac{\mu-\sigma^2-\log x}{\sigma^2 x}.
+\]
+Pochodna jest dodatnia przed $e^{\mu-\sigma^2}$ i ujemna za nim.
+Ponieważ logarytm jest rosnący, ten punkt maksymalizuje także gęstość.
+\end{proof}
+
+\begin{stwierdzenie}
+Dla każdego $r\in\R$ mamy $\E X^r=e^{r\mu+r^2\sigma^2/2}$.
+W szczególności
+\[
+\E X=e^{\mu+\sigma^2/2},\qquad
+\Var(X)=(e^{\sigma^2}-1)e^{2\mu+\sigma^2}.
+\]
+Dziedziną skończoności $M_X(t)=\E e^{tX}$ jest $(-\infty,0]$.
+\end{stwierdzenie}
+\begin{proof}
+Potęgi na zbiorze zerowym $\{X\leq0\}$ określamy mierzalnie i nieujemnie.
+Dla $Y\sim\Normal(\mu,\sigma^2)$ funkcja tworząca momenty jest
+skończona na całej prostej, zatem $\E X^r=\E e^{rY}=M_Y(r)$
+daje pierwszy wzór. Dla $r=1,2$ otrzymujemy odpowiednio
+$e^{\mu+\sigma^2/2}$ i $e^{2\mu+2\sigma^2}$. Odjęcie kwadratu
+pierwszego momentu od drugiego daje wskazaną wariancję.
+Dla $t\leq0$ zachodzi $0<e^{tX}\leq1$ prawie na pewno.
+Dla $t>0$ wzór~\eqref{eq:lotus} zastosowany do nieujemnej funkcji
+$y\mapsto e^{te^y}$ daje
+\[
+M_X(t)=\frac1{\sigma\sqrt{2\pi}}\int_{\R}
+\exp\!\left(te^y-\frac{(y-\mu)^2}{2\sigma^2}\right)\,\dd\lambda_1(y).
+\]
+Ponieważ $(y-\mu)^2e^{-y}\to0$ przy $y\to+\infty$,
+dla dostatecznie dużego $y$ wykładnik jest co najmniej $(t/2)e^y$.
+Funkcja podcałkowa jest więc nie mniejsza niż jeden na pewnej
+półprostej, a całka jest nieskończona.
+\end{proof}
+
+\begin{przyklad}[Losowy mnożnik]
+Niech $X=e^Y$, gdzie $Y\sim\Normal(0,1)$, opisuje dodatni mnożnik.
+Ponieważ $e^{-1}<e^Y\leq e$ dokładnie wtedy, gdy $-1<Y\leq1$,
+\[
+\Prob(e^{-1}<X\leq e)=\Phi(1)-\Phi(-1)=2\Phi(1)-1.
+\]
+Ostatnia równość wynika z symetrii standardowego rozkładu normalnego.
+Mediana mnożnika wynosi $1$, średnia $\sqrt e$, a maksimum gęstości
+jest w $e^{-1}$. Te trzy różne liczby pokazują, dlaczego parametru
+$\mu=0$ nie można interpretować jako średniej $X$.
+\end{przyklad}
+\begin{uwaga}
+Istnienie wszystkich dodatnich momentów nie zapewnia skończoności
+funkcji tworzącej momenty w otoczeniu zera. Zob. również kontrprzykład
+dotyczący jednoznaczności rozkładu wyznaczonego przez momenty
+w rozdziale~\ref{ch:expectation}.
+\end{uwaga}
+
+\section{Rozkład Fishera--Snedecora}
+Przy porównywaniu dwóch niezależnych sum kwadratów naturalnie pojawia
+się ich iloraz po podzieleniu każdej sumy przez liczbę składników.
+W rozkładzie Fishera--Snedecora kolejność tych dwóch liczb ma znaczenie:
+pierwsza dotyczy licznika, druga mianownika.
+
+\begin{definicja}
+Niech $d_1,d_2\geq1$ będą liczbami całkowitymi, a $U\sim\chi^2_{d_1}$
+i $V\sim\chi^2_{d_2}$ niezależnymi zmiennymi losowymi na wspólnej
+przestrzeni probabilistycznej. Rozkład zmiennej
+\[
+X=\begin{cases}(U/d_1)/(V/d_2),&U>0,\ V>0,\\0,&\text{w przeciwnym przypadku}\end{cases}
+\]
+nazywamy rozkładem Fishera--Snedecora i oznaczamy $F_{d_1,d_2}$.
+Liczby $d_1,d_2$ nazywamy stopniami swobody. Para o podanych rozkładach
+istnieje na przestrzeni produktowej. Ponieważ oba rozkłady są skupione
+na $(0,\infty)$, przypadek drugi ma prawdopodobieństwo zero.
+Zmienna jest mierzalna jako złożenie pary $(U,V)$ z funkcją ciągłą
+na dodatnim kwadrancie i przedłużoną zerem poza nim. Niezależność
+ustala rozkład pary, więc rozkład ilorazu zależy tylko od $d_1,d_2$.
 \end{definicja}
 
 \noindent\texttt{rp1\_06\_fisher.html}
 
+W poniższych stwierdzeniach $X$ oznacza dowolną zmienną losową
+o zdefiniowanym wyżej rozkładzie i ustalonych dopuszczalnych parametrach.
 
 \begin{stwierdzenie}
-Rozkład $F_{d_1,d_2}$ ma gęstość
+Oznaczmy $a=d_1/2$, $b=d_2/2$ i $q=d_1/d_2$. Gęstość względem
+miary Lebesgue'a jest równa
 \[
-f(x)=
-\begin{cases}
-\displaystyle\frac{\Gamma((d_1+d_2)/2)}
-{\Gamma(d_1/2)\Gamma(d_2/2)}
-\left(\frac{d_1}{d_2}\right)^{d_1/2}
-\frac{x^{d_1/2-1}}{(1+d_1x/d_2)^{(d_1+d_2)/2}},
-&x>0,\\
-0,&x\leq0.
+f_X(x)=\begin{cases}
+\dfrac{q^a x^{a-1}}{\mathrm B(a,b)(1+qx)^{a+b}},&x>0,\\0,&x\leq0.
 \end{cases}
 \]
-Jeżeli $T\sim t_\nu$ i $\nu\geq1$ jest liczbą całkowitą, to $T^2\sim F_{1,\nu}$.
+Dystrybuanta dla $x\leq0$ jest zerowa, a dla $x>0$ wynosi
+\[
+F_X(x)=\frac{1}{\mathrm B(a,b)}\int_0^{qx/(1+qx)}
+ s^{a-1}(1-s)^{b-1}\,\dd\lambda_1(s).
+\]
 \end{stwierdzenie}
 \begin{proof}
-Rozpatrzmy niezależne $U,V$ o rozkładach chi-kwadrat
-z definicji $F_{d_1,d_2}$.
-Oznaczmy $a=d_1/2$ oraz $b=d_2/2$.
-Z niezależności $U,V$ oraz wzoru na gęstość rozkładu
-łącznego (rozdział~\ref{ch:random-variables}) ich gęstość
-łączna na $(0,\infty)^2$ jest równa
+Wystarczy rozpatrzyć zmienną $X$ skonstruowaną z niezależnych
+$U,V$ w definicji, ponieważ gęstość i dystrybuanta zależą
+wyłącznie od rozkładu. Z niezależności oraz wzorów na gęstości
+chi-kwadrat (\eqref{eq:chisq}) gęstość łączna pary $(U,V)$ na dodatnim
+kwadrancie jest równa
 \[
 f_{U,V}(u,v)=\frac{u^{a-1}v^{b-1}e^{-(u+v)/2}}
-{2^{a+b}\Gamma(a)\Gamma(b)}.
+ {2^{a+b}\Gamma(a)\Gamma(b)}.
 \]
-Oznaczmy $X=F$. Na dodatnim kwadrancie odwzorowanie
-$(u,v)\mapsto((d_2/d_1)u/v,v)$ jest dyfeomorfizmem
-klasy $C^1$ na siebie. Jego odwrotność ma postać
-$(x,v)\mapsto((d_1/d_2)xv,v)$, a macierz jej pochodnych
-wynosi
+Odwzorowanie $(u,v)\mapsto(u/(qv),v)$ jest dyfeomorfizmem
+klasy $C^1$ dodatniego kwadrantu na siebie. Odwrotność
+$(x,v)\mapsto(qxv,v)$ ma macierz pochodnych
+$\begin{pmatrix}qv&qx\\0&1\end{pmatrix}$ o wyznaczniku $qv>0$.
+Oba kwadranty są otwartymi podzbiorami $\R^2$, odwzorowanie
+i jego odwrotność są klasy $C^1$, a para $(U,V)$ należy do
+dodatniego kwadrantu z prawdopodobieństwem jeden. Dla dowolnego
+borelowskiego zbioru $A\subset(0,\infty)^2$ zdarzenie
+$\{(X,V)\in A\}$ odpowiada, z dokładnością do zbioru zerowego,
+zdarzeniu $\{(U,V)\in H(A)\}$, gdzie $H(x,v)=(qxv,v)$.
+Twierdzenie o zamianie zmiennych
+(\atlasref{ME-13::thm:change-variables-13}{teoria miary}) daje
 \[
-\begin{pmatrix}
-(d_1/d_2)v&(d_1/d_2)x\\
-0&1
-\end{pmatrix}.
+\Prob((X,V)\in A)=\int_{H(A)}f_{U,V}(u,v)\,\dd\lambda_2(u,v)
+=\int_A f_{U,V}(qxv,v)qv\,\dd\lambda_2(x,v).
 \]
-Moduł wyznacznika jest równy $(d_1/d_2)v>0$.
-Para $(U,V)$ jest skupiona na dodatnim kwadrancie,
-więc \atlasref{ME-13::thm:change-variables-13}{twierdzenie o zamianie zmiennych}
-daje gęstość pary $(X,V)$ przez podstawienie do gęstości
-łącznej i pomnożenie przez moduł jakobianu.
-Stosując \atlasref{ME-12::thm:tonelli-12}{twierdzenie Tonellego}
-do nieujemnej gęstości, a następnie całkując po $v>0$,
-dostajemy
+Całka po prawej określa gęstość pary $(X,V)$, przedłużoną zerem
+poza dodatni kwadrant. Gęstość jest nieujemna i borelowska,
+a miara Lebesgue'a na każdej z osi jest $\sigma$-skończona.
+Twierdzenie Tonellego
+(\atlasref{ME-12::thm:tonelli-12}{teoria miary}) pozwala więc
+otrzymać gęstość brzegową przez całkowanie po $v>0$. Po
+podstawieniu wzoru na $f_{U,V}$, dla $x>0$ mamy
 \[
-f_X(x)=\frac{(d_1/d_2)^a x^{a-1}}
-{2^{a+b}\Gamma(a)\Gamma(b)}
-\int_0^\infty v^{a+b-1}
-\exp\!\left(-\frac{1+(d_1/d_2)x}{2}v\right)
-\,\dd\lambda_1(v),\quad x>0.
+f_X(x)=\frac{q^a x^{a-1}}{2^{a+b}\Gamma(a)\Gamma(b)}
+ \int_0^\infty v^{a+b-1}e^{-(1+qx)v/2}\,\dd\lambda_1(v).
 \]
-Dla $x>0$ liczba $c=(1+(d_1/d_2)x)/2$ jest dodatnia.
-Po podstawieniu $w=cv$ całka wynosi
-$c^{-(a+b)}\Gamma(a+b)$, ponieważ $a+b>0$.
-Po uproszczeniu otrzymujemy podaną gęstość dla $x>0$;
-dla $x\leq0$ przyjmujemy gęstość równą zeru,
-gdyż $X>0$ prawie na pewno.
-Całka z uzyskanej gęstości jest równa jeden: jest to
-gęstość brzegowa rozkładu probabilistycznego $(X,V)$,
-a twierdzenie Tonellego pozwala zintegrować ją po $\R$.
-
-Jeżeli $T\sim t_\nu$, to z definicji rozkładu
-$\Law(T)=\Law(Z/\sqrt{V/\nu})$, gdzie
-$Z\sim\Normal(0,1)$, $V\sim\chi_\nu^2$ są niezależne,
-a iloraz określamy zerem na $\{V\leq0\}$.
-Ponieważ rozkład mierzalnego przekształcenia zależy
-tylko od rozkładu jego argumentu, mamy
-$\Law(T^2)=\Law((Z^2/1)/(V/\nu))$, z dokładnością
-do modyfikacji ilorazu na zbiorze zerowym.
-Z poprzedniego twierdzenia o sumie kwadratów wynika
-$Z^2\sim\chi_1^2$, a $Z^2,V$ są niezależne jako
-mierzalne funkcje niezależnych zmiennych.
-Zatem $T^2\sim F_{1,\nu}$. Ten argument działa
-również dla dowolnego rzeczywistego $\nu>0$, jeśli
-rozszerzymy definicję $F_{d_1,d_2}$ na rzeczywiste
-dodatnie parametry; w tekście zasadnicza definicja
-podana została dla całkowitych stopni swobody.
+Podstawienie $w=(1+qx)v/2$ daje wartość całki
+$2^{a+b}(1+qx)^{-(a+b)}\Gamma(a+b)$. Po użyciu tożsamości
+$\mathrm B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$ dostajemy
+wskazaną gęstość. Poza dodatnią półprostą jest ona zerowa.
+W całce gęstości od $0$ do $x$ podstawiamy $s=qu/(1+qu)$.
+Wówczas $u=s/(q(1-s))$, $1+qu=1/(1-s)$ i
+$\dd u/\dd s=1/(q(1-s)^2)$. Podstawienie daje
+\[
+\frac{q^a u^{a-1}}{(1+qu)^{a+b}}\frac{\dd u}{\dd s}
+=s^{a-1}(1-s)^{b-1}.
+\]
+Granice przechodzą odpowiednio w $0$ i $qx/(1+qx)$.
+Gdy $x\to+\infty$, górna granica dąży do $1$, a całka
+na mocy definicji funkcji beta i zbieżności monotonicznej
+po podzieleniu przez $\mathrm B(a,b)$ dąży do jedności.
 \end{proof}
 
-\subsection{Rozkład Weibulla}
-\begin{definicja}
-Rozkład Weibulla o parametrach $k,b>0$ ma dystrybuantę
+\begin{stwierdzenie}
+Dla $r\in\R$ moment $\E X^r$ jest skończony dokładnie wtedy, gdy
+$-d_1/2<r<d_2/2$, i wynosi wtedy
 \[
-F(x)=\begin{cases}0,&x\leq0,\\1-e^{-(x/b)^k},&x>0,\end{cases}
+\E X^r=\left(\frac{d_2}{d_1}\right)^r
+\frac{\mathrm B(d_1/2+r,d_2/2-r)}{\mathrm B(d_1/2,d_2/2)}.
 \]
-i gęstość względem miary Lebesgue'a równą
-$f(x)=\frac{k}{b}(x/b)^{k-1}e^{-(x/b)^k}$ dla $x>0$
-oraz zero poza tym przedziałem.
+Średnia jest skończona dokładnie dla $d_2>2$ i wynosi $d_2/(d_2-2)$.
+Funkcja tworząca momenty jest skończona dokładnie dla $t\leq0$.
+Drugi moment jest skończony dokładnie dla $d_2>4$; wówczas
+wariancja jest określona i wynosi
+\[
+\Var(X)=\frac{2d_2^2(d_1+d_2-2)}{d_1(d_2-2)^2(d_2-4)}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Potęgi na ewentualnym zbiorze zerowym $\{X\leq0\}$ określamy
+mierzalnie i nieujemnie. W całce $\E X^r$ podstawiamy
+$s=qx/(1+qx)$ jak wyżej. Dodatkowy czynnik $x^r$ przechodzi
+w $q^{-r}s^r(1-s)^{-r}$. Stąd
+\[
+\E X^r=\frac{q^{-r}}{\mathrm B(a,b)}\int_0^1
+s^{a+r-1}(1-s)^{b-r-1}\,\dd\lambda_1(s).
+\]
+Na $(0,1/2)$ czynnik $(1-s)^{b-r-1}$ jest ograniczony z góry
+oraz od dołu przez dodatnie stałe, więc całka w pobliżu zera
+jest skończona dokładnie dla $a+r>0$. Na $(1/2,1)$ czynnik
+$s^{a+r-1}$ ma analogiczne dodatnie ograniczenia, więc całka
+w pobliżu jedności jest skończona dokładnie dla $b-r>0$.
+Przy obu warunkach definicja funkcji beta daje wskazany wzór.
+Dla $r=1$ i $b>1$ stosujemy tożsamość dla funkcji beta
+oraz rekurencję funkcji gamma:
+\[
+\frac{\mathrm B(a+1,b-1)}{\mathrm B(a,b)}
+=\frac{\Gamma(a+1)\Gamma(b-1)}{\Gamma(a)\Gamma(b)}
+=\frac{a}{b-1}.
+\]
+Zatem $\E X=q^{-1}a/(b-1)=d_2/(d_2-2)$.
+Dla $r=2$ i $b>2$ otrzymujemy w ten sam sposób
+\[
+\frac{\mathrm B(a+2,b-2)}{\mathrm B(a,b)}
+=\frac{\Gamma(a+2)\Gamma(b-2)}{\Gamma(a)\Gamma(b)}
+=\frac{a(a+1)}{(b-1)(b-2)},
+\]
+więc
+\[
+\E X^2=q^{-2}\frac{a(a+1)}{(b-1)(b-2)}
+=\frac{d_2^2(d_1+2)}{d_1(d_2-2)(d_2-4)}.
+\]
+Odejmując kwadrat średniej, otrzymujemy wskazany wzór, gdyż
+$(d_1+2)(d_2-2)-d_1(d_2-4)=2(d_1+d_2-2)$.
+Dla $2<d_2\leq4$ średnia jest skończona, ale drugi moment
+nieskończony; wtedy także $\E(X-\E X)^2=+\infty$, gdyż dla
+$x\geq2\E X$ zachodzi $(x-\E X)^2\geq x^2/4$, a drugi moment
+na zbiorze $\{X<2\E X\}$ jest ograniczony przez $(2\E X)^2$.
+Dla $d_2\leq2$ nie ma skończonej średniej. W obu przypadkach
+wariancja w sensie definicji z rozdziału~\ref{ch:expectation}
+nie jest określona, ponieważ $X\notin L^2(\Prob)$.
+Dla $t\leq0$ mamy $e^{tX}\leq1$ prawie na pewno.
+Dla $t>0$ i $x\geq1$ nierówność $1+qx\leq(1+q)x$
+daje $f_X(x)\geq C x^{-b-1}$, gdzie
+$C=q^a/(\mathrm B(a,b)(1+q)^{a+b})>0$.
+Ponieważ $tx-(b+1)\log x\to+\infty$, funkcja
+$e^{tx}f_X(x)$ jest od pewnego miejsca nie mniejsza niż $C$.
+Jej całka po dodatniej półprostej jest nieskończona.
+\end{proof}
+
+\begin{stwierdzenie}
+Jeżeli $X\sim F_{d_1,d_2}$, to $1/X\sim F_{d_2,d_1}$,
+przy czym odwrotność określamy dowolnie w sposób mierzalny
+na zbiorze zerowym $\{X=0\}$.
+Jeżeli $T\sim t_\nu$ i $\nu\geq1$ jest liczbą całkowitą, to
+$T^2\sim F_{1,\nu}$.
+\end{stwierdzenie}
+\begin{proof}
+Rozkład odwrotności ilorazu z definicji jest rozkładem
+$(V/d_2)/(U/d_1)$, a zamiana kolejności nie narusza niezależności.
+Z definicji rozkładu Studenta $T$ ma rozkład zmiennej
+$Z/\sqrt{V/\nu}$, gdzie $Z\sim\Normal(0,1)$ i $V\sim\chi^2_\nu$
+są niezależne. Podnosząc tę zmienną do kwadratu, otrzymujemy
+$Z^2/(V/\nu)$ prawie na pewno. Z własności rozkładu chi-kwadrat
+$Z^2\sim\chi_1^2$, a $Z^2$ i $V$ są niezależne jako mierzalne
+funkcje niezależnych zmiennych. Definicja $F_{1,\nu}$ kończy dowód.
+\end{proof}
+\begin{uwaga}
+Konstrukcja z ilorazu zmiennych chi-kwadrat, wzory na gęstość,
+dystrybuantę i momenty oraz powyższa zależność z rozkładem Studenta
+pozostają poprawne dla dodatnich rzeczywistych stopni swobody,
+jeżeli przyjmie się takie rozszerzenie definicji. Tutaj zachowujemy
+całkowite stopnie swobody odpowiadające sumom kwadratów.
+\end{uwaga}
+\begin{przyklad}[Iloraz dwóch zmiennych o dwóch stopniach swobody]
+Dla $d_1=d_2=2$ mamy $a=b=q=1$, $\mathrm B(1,1)=1$.
+Zatem dla $x>0$ gęstość wynosi $(1+x)^{-2}$, a dystrybuanta
+$x/(1+x)$, gdyż funkcja podcałkowa we wzorze beta jest równa jeden.
+W szczególności $\Prob(X>3)=1-3/4=1/4$. Mediana wynosi jeden,
+ale $\E X=+\infty$, ponieważ $d_2=2$ nie spełnia ścisłej
+nierówności $d_2>2$. Typowa wartość ilorazu nie musi zatem
+odzwierciedlać istnienia jego średniej.
+\end{przyklad}
+
+\section{Rozkład Weibulla}
+Jeżeli czas oczekiwania ma rozkład wykładniczy, to warunkowy
+rozkład pozostałego czasu oczekiwania, przy założeniu, że zdarzenie
+jeszcze nie nastąpiło, nie zależy od czasu, który już upłynął.
+W modelach czasu życia
+często potrzebna jest zależność od wieku elementu. Rozkład Weibulla
+wprowadza dodatkowy parametr kształtu pozwalający zmienić tempo
+zanikania prawdopodobieństwa przeżycia.
+\begin{definicja}
+Niech $k,b>0$. Rozkład Weibulla o parametrze kształtu $k$ i skali $b$
+ma dystrybuantę
+\[
+F_X(x)=\begin{cases}0,&x\leq0,\\1-e^{-(x/b)^k},&x>0.\end{cases}
+\]
+Funkcja jest ciągła, niemalejąca i ma granice zero oraz jeden
+odpowiednio w $-\infty$ i $+\infty$, więc na mocy charakteryzacji
+dystrybuant z rozdziału~\ref{ch:random-variables} określa rozkład.
 \end{definicja}
 
 \noindent\texttt{rp1\_06\_weibull.html}
 
-Podstawienie $u=(x/b)^k$ pokazuje, że dla $r>-k$
-\[
-\E X^r=b^r\Gamma(1+r/k).
-\]
-W szczególności średnia wynosi $b\Gamma(1+1/k)$,
-a wariancja $b^2(\Gamma(1+2/k)-\Gamma(1+1/k)^2)$.
-Dla $r\leq-k$ moment jest nieskończony.
-\begin{przyklad}[Czas życia elementu]
-Jeżeli czas życia ma rozkład Weibulla z $k=2$ i $b=100$,
-to prawdopodobieństwo przeżycia 100 jednostek czasu wynosi
-$e^{-1}$. Warunkowe prawdopodobieństwo przeżycia kolejnych
-100 jednostek, pod warunkiem przeżycia pierwszych 100,
-wynosi $e^{-4}/e^{-1}=e^{-3}$. Model nie ma zatem
-własności braku pamięci.
-\end{przyklad}
+W poniższych stwierdzeniach $X$ oznacza dowolną zmienną losową
+o zdefiniowanym wyżej rozkładzie i ustalonych dopuszczalnych parametrach.
 
-\subsection{Rozkład Laplace'a}
-\begin{definicja}
-Rozkład Laplace'a o parametrach $\mu\in\R$ i $b>0$
-ma gęstość $f(x)=e^{-|x-\mu|/b}/(2b)$ względem miary
-Lebesgue'a oraz dystrybuantę
+\begin{stwierdzenie}
+Gęstość względem miary Lebesgue'a jest równa
 \[
-F(x)=\begin{cases}
-\frac12 e^{(x-\mu)/b},&x<\mu,\\
-1-\frac12 e^{-(x-\mu)/b},&x\geq\mu.
-\end{cases}
+f_X(x)=\begin{cases}\dfrac{k}{b}(x/b)^{k-1}e^{-(x/b)^k},&x>0,\\0,&x\leq0.\end{cases}
 \]
+Jeżeli $Y$ ma rozkład wykładniczy o intensywności jeden,
+to $bY^{1/k}$ ma rozkład Weibulla o parametrach $k,b$ (potęgę
+określamy zerem na ewentualnym zbiorze zerowym $\{Y<0\}$).
+Dla $k=1$ otrzymujemy rozkład wykładniczy o intensywności $1/b$.
+\end{stwierdzenie}
+\begin{proof}
+Dla $x>0$ różniczkujemy dystrybuantę, otrzymując podaną gęstość.
+Na $(-\infty,0)$ dystrybuanta jest stała. Aby potwierdzić
+absolutną ciągłość również przy $k<1$, podstawiamy $u=(v/b)^k$
+w całce gęstości od $0$ do $x>0$. Pochodna $\dd u/\dd v$
+wynosi $(k/b)(v/b)^{k-1}$ dla $v>0$, więc całka jest równa
+$\int_0^{(x/b)^k}e^{-u}\,\dd\lambda_1(u)=1-e^{-(x/b)^k}$.
+Podstawienie można przeprowadzić najpierw od dodatniej dolnej
+granicy, a następnie przejść do zera przez zbieżność monotoniczną.
+Dla $x\leq0$ całka gęstości po $(-\infty,x]$ jest zerowa.
+W każdym punkcie całka odtwarza zatem dystrybuantę.
+Jeżeli $x>0$, monotoniczność potęgi dodatniej daje
+$\Prob(bY^{1/k}\leq x)=\Prob(Y\leq(x/b)^k)=1-e^{-(x/b)^k}$.
+Dla $x\leq0$ prawdopodobieństwo wynosi zero, gdyż $Y>0$ prawie
+na pewno. Wstawienie $k=1$ do dystrybuanty daje ostatnią tezę.
+\end{proof}
+\begin{stwierdzenie}
+Dla $r\in\R$ moment $\E X^r$ jest skończony dokładnie dla $r>-k$,
+a wtedy $\E X^r=b^r\Gamma(1+r/k)$. W szczególności
+\[
+\E X=b\Gamma(1+1/k),\quad
+\Var(X)=b^2\bigl(\Gamma(1+2/k)-\Gamma(1+1/k)^2\bigr).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Potęgi poza $\{X>0\}$ określamy mierzalnie i nieujemnie.
+Podstawiając $u=(x/b)^k$ w całce nieujemnej, otrzymujemy
+$x^r=b^r u^{r/k}$ oraz
+\[
+\E X^r=b^r\int_0^\infty u^{r/k}e^{-u}\,\dd\lambda_1(u).
+\]
+Na $(0,1)$ czynnik $e^{-u}$ leży między $e^{-1}$ i $1$,
+zatem całka jest skończona przy zerze dokładnie dla $r/k>-1$.
+Na $[1,\infty)$ dla każdego ustalonego $r$ wykładnik
+$(r/k)\log u-u$ jest od pewnego miejsca nie większy niż $-u/2$,
+ponieważ $\log u/u\to0$. Całka na tym obszarze jest więc skończona.
+Gdy $r>-k$, definicja funkcji gamma daje pierwszy wzór.
+Ponieważ $k>0$, można zastosować go dla $r=1$ i $r=2$;
+odjęcie kwadratu średniej od drugiego momentu daje wariancję.
+\end{proof}
+\begin{stwierdzenie}
+Dziedziną skończoności $M_X(t)$ jest $\R$ dla $k>1$,
+$(-\infty,1/b)$ dla $k=1$ oraz $(-\infty,0]$ dla $0<k<1$.
+\end{stwierdzenie}
+\begin{proof}
+Podstawienie $u=(x/b)^k$ w całce nieujemnej daje
+\[
+M_X(t)=\int_0^\infty \exp(tb u^{1/k}-u)\,\dd\lambda_1(u).
+\]
+Funkcja podcałkowa jest ciągła na $[0,\infty)$ i całkowalna
+na każdym skończonym odcinku. Dla $t\leq0$ jest nie większa
+niż $e^{-u}$. Jeżeli $k>1$ i $t>0$, to $u^{1/k-1}\to0$,
+więc od pewnego miejsca $tb u^{1/k}\leq u/2$. Całka na ogonie
+jest ograniczona przez całkę z $e^{-u/2}$ na tym obszarze.
+Jeżeli $0<k<1$ i $t>0$, to $u^{1/k-1}\to+\infty$,
+więc od pewnego miejsca $tb u^{1/k}\geq u$. Funkcja
+podcałkowa jest tam nie mniejsza niż jeden i całka jest nieskończona.
+Dla $k=1$ całkujemy $e^{-(1-tb)u}$ po $(0,\infty)$;
+całka jest skończona dokładnie dla $1-tb>0$ i wynosi wtedy
+$1/(1-tb)$.
+\end{proof}
+\begin{przyklad}[Czas życia elementu]
+Niech $k=2$, $b=100$. Wtedy $\Prob(X>100)=e^{-1}$
+i $\Prob(X>200)=e^{-4}$. Z zawierania się zdarzeń mamy
+\[
+\Prob(X>200\mid X>100)=e^{-4}/e^{-1}=e^{-3}\ne e^{-1}.
+\]
+Gdyby zachodziła własność braku pamięci, to prawdopodobieństwo
+warunkowe byłoby równe $\Prob(X>100)=e^{-1}$. Otrzymana
+nierówność pokazuje, że ta własność nie zachodzi. Dla tych samych
+parametrów mediana $m$ spełnia $1-e^{-(m/100)^2}=1/2$,
+czyli $m=100\sqrt{\log 2}$. Parametr skali $100$ nie jest medianą:
+prawdopodobieństwo przeżycia do chwili $b$ wynosi $e^{-1}$
+niezależnie od $k$.
+\end{przyklad}
+\begin{uwaga}
+Dla $x\geq0$ funkcja przeżycia wynosi $S(x)=1-F_X(x)=e^{-(x/b)^k}$.
+Dla $x>0$ iloraz $f_X(x)/S(x)=(k/b)(x/b)^{k-1}$ jest
+intensywnością uszkodzeń: wynika z granicy
+$\Prob(x<X\leq x+h\mid X>x)/h$ przy $h\downarrow0$, ponieważ
+prawdopodobieństwo warunkowe wynosi
+$(F_X(x+h)-F_X(x))/S(x)$. Intensywność maleje dla $k<1$,
+jest stała dla $k=1$ i rośnie dla $k>1$.
+\end{uwaga}
+
+\section{Rozkład Laplace'a}
+Rozkład Laplace'a jest symetrycznym modelem błędu wokół ustalonej
+wartości. W odróżnieniu od rozkładu normalnego jego gęstość ma
+ostre maksimum i zanika wykładniczo względem odległości od środka,
+a nie kwadratu tej odległości.
+\begin{definicja}
+Niech $\mu\in\R$ i $b>0$. Rozkład Laplace'a o położeniu $\mu$
+i skali $b$ ma gęstość względem miary Lebesgue'a
+\[
+f_X(x)=\frac{1}{2b}e^{-|x-\mu|/b},\qquad x\in\R.
+\]
+Gęstość jest nieujemna, a jej całka po $\R$ wynosi jeden,
+gdyż przez symetrię i podstawienie $u=(x-\mu)/b$ na prawej
+półprostej otrzymujemy $2\cdot\frac12\int_0^\infty e^{-u}\,\dd\lambda_1(u)=1$.
 \end{definicja}
 
 \noindent\texttt{rp1\_06\_laplace.html}
 
-Różnica dwóch niezależnych zmiennych wykładniczych o parametrze
-$1/b$, przesunięta o $\mu$, ma ten rozkład, co wynika
-ze wzoru na splot gęstości. Stąd $\E X=\mu$ i
-$\Var(X)=2b^2$. Wszystkie dodatnie momenty bezwzględne są skończone.
+W poniższych stwierdzeniach $X$ oznacza dowolną zmienną losową
+o zdefiniowanym wyżej rozkładzie i ustalonych dopuszczalnych parametrach.
+
+\begin{stwierdzenie}
+Dystrybuanta rozkładu Laplace'a wynosi
+\[
+F_X(x)=\begin{cases}\frac12 e^{(x-\mu)/b},&x<\mu,\\
+1-\frac12 e^{-(x-\mu)/b},&x\geq\mu.\end{cases}
+\]
+Jeżeli $U,V$ są niezależne i mają rozkład wykładniczy
+z intensywnością $1/b$, to $\mu+U-V$ ma powyższy rozkład.
+\end{stwierdzenie}
+\begin{proof}
+Dla $x<\mu$ całka gęstości po $(-\infty,x]$ wynosi
+$\frac1{2b}\int_{-\infty}^x e^{(v-\mu)/b}\,\dd\lambda_1(v)
+=\frac12e^{(x-\mu)/b}$. Dla $x\geq\mu$ łatwiej obliczyć
+$1-F_X(x)=\frac1{2b}\int_x^\infty e^{-(v-\mu)/b}\,\dd\lambda_1(v)
+=\frac12e^{-(x-\mu)/b}$. Obie części dają wartość $1/2$ w granicy
+przy $\mu$. Dla $W=U-V$ stosujemy wzór na splot gęstości
+niezależnych zmiennych \eqref{eq:convolution}: $U$ i $-V$
+są niezależne jako mierzalne funkcje niezależnych zmiennych.
+Gęstość $-V$, otrzymana przez transformację $v\mapsto-v$
+o pochodnej odwrotności równej $-1$, jest równa $b^{-1}e^{v/b}$ dla $v<0$ i zero dla
+$v\geq0$. W splocie gęstości $U$ i $-V$ argumenty spełniają
+$u>0$ oraz $w-u<0$, czyli $u>\max(0,w)$. Zatem
+\[
+f_W(w)=\frac{e^{w/b}}{b^2}\int_{\max(0,w)}^\infty
+ e^{-2u/b}\,\dd\lambda_1(u)
+=\frac1{2b}e^{(w-2\max(0,w))/b}=\frac1{2b}e^{-|w|/b}.
+\]
+Przesunięcie o $\mu$ daje gęstość $x\mapsto f_W(x-\mu)$,
+czyli dokładnie gęstość z definicji.
+\end{proof}
+\begin{stwierdzenie}
+Dla $r>-1$ zachodzi $\E|X-\mu|^r=b^r\Gamma(1+r)$;
+dla $r\leq-1$ moment jest nieskończony. Ponadto
+\[
+\E X=\mu,\qquad \Var(X)=2b^2,\qquad
+M_X(t)=\frac{e^{\mu t}}{1-b^2t^2},\quad |t|<1/b.
+\]
+Dla $|t|\geq1/b$ funkcja tworząca momenty jest nieskończona.
+\end{stwierdzenie}
+\begin{proof}
+Wartość potęgi w $X=\mu$ można ustalić dowolnie nieujemnie,
+gdyż rozkład jest absolutnie ciągły. Korzystając z symetrii
+wokół $\mu$ i podstawiając $u=(x-\mu)/b$ dla $x>\mu$, mamy
+\[
+\E|X-\mu|^r=b^r\int_0^\infty u^r e^{-u}\,\dd\lambda_1(u).
+\]
+Przy zerze całka jest skończona dokładnie dla $r>-1$, gdyż
+$e^{-1}\leq e^{-u}\leq1$ na $(0,1)$. Przy nieskończoności
+$u^r e^{-u}\leq e^{-u/2}$ od pewnego miejsca, ponieważ
+$r\log u/u\to0$. Z definicji funkcji gamma wynika wzór.
+Dla $r=1$ moment bezwzględny jest skończony, więc symetria
+implikuje $\E(X-\mu)=0$. Dla $r=2$ otrzymujemy wariancję
+$b^2\Gamma(3)=2b^2$. Dzieląc całkę funkcji tworzącej momenty
+w punkcie $\mu$ i podstawiając $u=|x-\mu|$ na każdej półprostej,
+dostajemy
+\[
+M_X(t)=\frac{e^{\mu t}}{2b}\left(
+\int_0^\infty e^{-(1/b+t)u}\,\dd\lambda_1(u)+
+\int_0^\infty e^{-(1/b-t)u}\,\dd\lambda_1(u)\right).
+\]
+Obie całki są skończone dokładnie wtedy, gdy $1/b+t>0$
+i $1/b-t>0$. Wtedy ich suma wynosi
+$1/(1/b+t)+1/(1/b-t)=2b/(1-b^2t^2)$.
+Jeśli któryś z warunków nie zachodzi, odpowiednia funkcja
+podcałkowa jest nie mniejsza niż jeden na całej dodatniej
+półprostej. Daje to nieskończoną wartość $M_X(t)$.
+\end{proof}
 \begin{przyklad}[Błąd pomiaru]
-Dla $\mu=0$ i $b=2$ prawdopodobieństwo błędu
-o module większym niż 4 wynosi
-$F(-4)+1-F(4)=e^{-2}$.
+Niech błąd $X$ ma rozkład Laplace'a z $\mu=0$ i $b=2$.
+Z rozłączności zdarzeń $\{X<-4\}$ i $\{X>4\}$ oraz ciągłości
+rozkładu wynika
+\[
+\Prob(|X|>4)=F_X(-4)+1-F_X(4)=\tfrac12e^{-2}+\tfrac12e^{-2}=e^{-2}.
+\]
+Średnia błędu jest zerowa, a wariancja wynosi $8$, nie $4$.
+Parametr skali nie jest zatem odchyleniem standardowym, które
+w tym przypadku wynosi $2\sqrt2$.
 \end{przyklad}
 
-\subsection{Rozkład Pareta}
+\section{Rozkład Pareta}
+Niektóre dodatnie wielkości mają stosunkowo wysokie prawdopodobieństwo
+bardzo dużych wartości. Rozkład Pareta modeluje tę sytuację za pomocą
+potęgowego, a nie wykładniczego zaniku prawdopodobieństwa ogona.
 \begin{definicja}
-Rozkład Pareta o parametrach $m,\alpha>0$ ma dystrybuantę
+Niech $m,\alpha>0$. Rozkład Pareta (typu I) o progu $m$ i parametrze
+kształtu $\alpha$ ma dystrybuantę
 \[
-F(x)=\begin{cases}0,&x<m,\\1-(m/x)^\alpha,&x\geq m,\end{cases}
+F_X(x)=\begin{cases}0,&x<m,\\1-(m/x)^\alpha,&x\geq m.\end{cases}
 \]
-i gęstość względem miary Lebesgue'a równą
-$\alpha m^\alpha x^{-\alpha-1}$ dla $x\geq m$ oraz zero dla $x<m$.
+Jest to funkcja ciągła (również w $m$), niemalejąca, z granicami
+zero i jeden odpowiednio w $-\infty$ i $+\infty$. Na mocy
+charakteryzacji dystrybuant z rozdziału~\ref{ch:random-variables}
+określa rozkład probabilistyczny skupiony na $[m,\infty)$,
+ponieważ $\Prob(X<m)=F_X(m-)=0$.
 \end{definicja}
 
 \noindent\texttt{rp1\_06\_pareto.html}
 
-Bezpośrednie całkowanie daje
-$\E X^r=\alpha m^r/(\alpha-r)$ dla $r<\alpha$,
-natomiast dla $r\geq\alpha$ moment jest nieskończony.
-Średnia jest skończona dokładnie wtedy, gdy $\alpha>1$,
-a wariancja jest skończona dla $\alpha>2$ i wynosi
-$\alpha m^2/((\alpha-1)^2(\alpha-2))$.
+W poniższych stwierdzeniach $X$ oznacza dowolną zmienną losową
+o zdefiniowanym wyżej rozkładzie i ustalonych dopuszczalnych parametrach.
+
+\begin{stwierdzenie}
+Gęstość rozkładu Pareta względem miary Lebesgue'a ma postać
+\[
+f_X(x)=\begin{cases}\alpha m^\alpha x^{-\alpha-1},&x\geq m,\\0,&x<m.\end{cases}
+\]
+Jeżeli $Y$ ma rozkład wykładniczy o intensywności $\alpha$,
+to $me^Y$ ma rozkład Pareta. Mediana wynosi $m2^{1/\alpha}$.
+\end{stwierdzenie}
+\begin{proof}
+Dla $x>m$ całka gęstości po $[m,x]$ wynosi
+\[
+\int_m^x \alpha m^\alpha v^{-\alpha-1}\,\dd\lambda_1(v)
+=m^\alpha(m^{-\alpha}-x^{-\alpha})=1-(m/x)^\alpha.
+\]
+Dla $x\leq m$ całka gęstości po $(-\infty,x]$ wynosi zero;
+pojedynczy punkt $m$ ma miarę Lebesgue'a zero. W obu przypadkach
+całka odtwarza dystrybuantę, co dowodzi wzoru na gęstość.
+Dla $x\geq m$ mamy
+$\Prob(me^Y\leq x)=\Prob(Y\leq\log(x/m))=1-(m/x)^\alpha$,
+a dla $x<m$ prawdopodobieństwo jest zerowe, ponieważ $Y\geq0$
+prawie na pewno. Mediana spełnia równanie $(m/x)^\alpha=1/2$,
+którego jedynym rozwiązaniem na $[m,\infty)$ jest $m2^{1/\alpha}$.
+\end{proof}
+\begin{stwierdzenie}
+Dla $r\in\R$ moment $\E X^r$ jest skończony dokładnie dla $r<\alpha$,
+a wtedy wynosi $\alpha m^r/(\alpha-r)$. Średnia jest skończona
+dokładnie dla $\alpha>1$ i wynosi $\alpha m/(\alpha-1)$.
+Drugi moment jest skończony dokładnie dla $\alpha>2$; wówczas
+wariancja jest określona i wynosi
+\[
+\Var(X)=\frac{\alpha m^2}{(\alpha-1)^2(\alpha-2)}.
+\]
+Funkcja $M_X(t)$ jest skończona dokładnie dla $t\leq0$.
+\end{stwierdzenie}
+\begin{proof}
+Ponieważ $X\geq m>0$ prawie na pewno, potęgi na zbiorze zerowym
+$\{X\leq0\}$ określamy mierzalnie i nieujemnie. Wzór na gęstość
+prowadzi do całki
+\[
+\E X^r=\alpha m^\alpha\int_m^\infty x^{r-\alpha-1}\,\dd\lambda_1(x).
+\]
+Dla $r\ne\alpha$ całka od $m$ do $A>m$ bez czynnika
+$\alpha m^\alpha$ wynosi $(A^{r-\alpha}-m^{r-\alpha})/(r-\alpha)$.
+Dla $r=\alpha$ wynosi $\log(A/m)$ i dąży do nieskończoności.
+Dla $r>\alpha$ potęga $A^{r-\alpha}$ również dąży do
+nieskończoności. Dla $r<\alpha$ dąży do zera, co daje
+$\alpha m^r/(\alpha-r)$ po pomnożeniu przez $\alpha m^\alpha$.
+Przejście do granicy jest uzasadnione zbieżnością monotoniczną.
+Dla $\alpha>2$ odejmujemy kwadrat średniej od drugiego momentu:
+\[
+\Var(X)=\frac{\alpha m^2}{\alpha-2}-\frac{\alpha^2m^2}{(\alpha-1)^2}
+=\frac{\alpha m^2}{(\alpha-1)^2(\alpha-2)},
+\]
+gdyż $(\alpha-1)^2-\alpha(\alpha-2)=1$.
+Dla $1<\alpha\leq2$ średnia jest skończona, ale drugi moment
+jest nieskończony. Ponieważ dla $x\geq2\E X$ zachodzi
+$(x-\E X)^2\geq x^2/4$, a drugi moment na zbiorze
+$\{X<2\E X\}$ jest ograniczony przez $(2\E X)^2$, również
+$\E(X-\E X)^2=+\infty$. Dla $\alpha\leq1$ nie ma skończonej
+średniej. Dla $\alpha\leq2$ wariancja w sensie definicji
+z rozdziału~\ref{ch:expectation} nie jest określona. Dla $t\leq0$ mamy $e^{tX}\leq1$ prawie na pewno.
+Dla $t>0$ w całce $M_X(t)$ na $[m,\infty)$ występuje czynnik
+$e^{tx}x^{-\alpha-1}=\exp(tx-(\alpha+1)\log x)$. Ponieważ
+$\log x/x\to0$, wykładnik jest od pewnego miejsca co najmniej
+$tx/2$, a całka jest nieskończona.
+\end{proof}
 \begin{przyklad}[Ciężki ogon]
-Dla $m=1$ i $\alpha=3/2$ mamy $\Prob(X>100)=10^{-3}$
-oraz $\E X=3$, lecz drugi moment jest nieskończony.
-Skończona średnia nie gwarantuje zatem skończonej wariancji.
+Dla $m=1$ i $\alpha=3/2$ mamy
+$\Prob(X>100)=100^{-3/2}=10^{-3}$, a średnia wynosi
+$(3/2)/(3/2-1)=3$. Drugi moment jest nieskończony, gdyż
+$2>3/2$. Także drugi moment centralny jest nieskończony,
+więc wariancja w przyjętym sensie nie jest określona. Ponadto dla $c\geq1$ i $x\geq m$
+\[
+\Prob(X>cx\mid X>x)=\frac{(m/(cx))^\alpha}{(m/x)^\alpha}=c^{-\alpha}.
+\]
+Na przykład warunkowe prawdopodobieństwo przekroczenia $200$
+przy przekroczeniu $100$ wynosi $2^{-3/2}$. W tym modelu stosunek
+progów, a nie ich różnica, rozstrzyga o powyższym prawdopodobieństwie
+warunkowym. Jest to inna własność niż brak pamięci rozkładu
+wykładniczego.
 \end{przyklad}
 
 \section{Porównanie rozkładów i wybór modelu}
@@ -2067,28 +2436,6 @@ do przypadkowej tabeli. Najpierw trzeba rozpoznać mechanizm:
 losowanie ze zwracaniem czy bez, ustalona liczba prób czy czekanie
 na sukces, pojedyncza wielkość czy suma/iloraz wielkości losowych.
 Dopiero potem parametryzuje się odpowiadający mu rozkład.
-
-\begin{przyklad}[Interaktywne porównanie gęstości i dystrybuant]
-Panel porównuje rozkład normalny oraz przesunięty rozkład wykładniczy.
-Parametry oznaczają przesunięcie i dodatnią skalę.
-\begin{lstlisting}[language=Python]
-from scipy.stats import norm, expon
-import numpy as np
-import plotly.graph_objects as go
-from plotly.subplots import make_subplots
-
-def figure():
-    x = np.linspace(-12, 12, 401)
-    d = norm(loc=0, scale=1)
-    fig = make_subplots(rows=1, cols=2)
-    fig.add_trace(go.Scatter(x=x, y=d.pdf(x)), row=1, col=1)
-    fig.add_trace(go.Scatter(x=x, y=d.cdf(x)), row=1, col=2)
-    return fig
-
-figure().write_html("rp1_06_distributions.html")
-\end{lstlisting}
-\end{przyklad}
-
 
 \begin{center}
 \small

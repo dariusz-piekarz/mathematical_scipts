@@ -69,8 +69,16 @@ with sync_playwright() as pw:
         for identifier in identifiers:
             inspect(identifier, 'atlas')
 
-    render(heading(chapter(6, 'probability_volume_i')), 'P1-06')
-    inspect('rp1_06_distributions.html', 'atlas')
+    source = chapter(6, 'probability_volume_i')
+    render(source, 'P1-06')
+    expected = [identifier.replace(r'\_', '_') for identifier in
+                re.findall(r'\\texttt\{(rp1\\_06\\_[^{}]+\.html)\}', source)]
+    actual = box.locator('.atlas-plot-host').evaluate_all('els => els.map(el => el.dataset.plotId)')
+    assert len(expected) == len(set(expected)) == 19
+    assert actual == expected, (actual, expected)
+    assert box.locator('section[aria-label="Interaktywne ilustracje Atlasu"]').count() == 0
+    for name in ('normal', 'lognormal', 'fisher', 'weibull', 'laplace', 'pareto'):
+        inspect(f'rp1_06_{name}.html', 'atlas')
 
     # RP II exports omit optional write_html arguments. Exercise the real
     # listings, their chapter ownership and every discrete control option.
