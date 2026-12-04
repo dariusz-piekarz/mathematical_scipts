@@ -13,3 +13,10 @@
 - Statycznie: 7 etykiet, 21 odsyłaczy, wszystkie cele w DT-07/09/11/12; zbilansowane środowiska; brak całek bez jawnego obszaru.
 - CI na commicie 54eab99: integracja DT/HA [47302647375](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/47302647375) PASS, bramka standardów [47302647240](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/47302647240) PASS, terminologia 47302647296 PASS. Testy aplikacji anulowane, AF w toku w chwili odczytu. Nie jest to końcowa kompilacja DT-12 ani kontrola PDF.
 - Stan 1/2, audyt sceptyczny, końcowe CI/PDF i E3 pozostają otwarte. E2 bez zmian.
+
+## Drugi czysty audyt stabilizacyjny — 2/2
+
+- Ponowny pełny odczyt DT-12 na blobie `b7f6cc447cbf230e4230225cfeb10c81ecbb0495`. Odświeżono dokumenty zasad DG-01, terminologii, standardów CI i audytów. Zależności DT-07/09/11 mają dokładnie te same bloby co w pierwszym audycie.
+- Ponownie zweryfikowano pięć dowodów, uwagę oraz przykład i argumenty krańcowe: w Youngu przypadek zerowych norm, r=∞, p=q=r=1 (dwa czynniki jednostkowe), p=r lub q=r, mierzalność A i całkowalność przez Tonellego, przemienność i łączną ciągłość. Przy wykładnikach sprzężonych sprawdzono znak translacji, jednostajne oszacowanie, zwartość sumy nośników i kontrprzykład stałej funkcji. W łączności prześledzono całkę modułu, podstawienie w=y+z, zamianę kolejności Fubiniego oraz pomijalność zbiorów wyjątkowych także dla p=∞. W ostrości sprawdzono normalizację i przejście normy do granicy. W mnożniku sprawdzono unitarność, zgodność L1/L2, oszacowanie obu stron normy oraz istnienie E przez wyczerpanie kulami; w przykładzie L2 — skrócenie c_d, oba oszacowania zbieżności oraz niezależność całki od reprezentantów transformat. Bez koniecznych korekt.
+- Kontrola statyczna: 7 etykiet, 21 odsyłaczy, wszystkie cele obecne, brak niezbilansowanych środowisk i całek bez jawnego obszaru. Źródło niezmienione. Integracja DT/HA i bramka standardów PASS na 54eab99, zgodnie z poprzednim audytem; nie zastępują końcowej kompilacji i PDF.
+- Stan: 2/2, osobny sceptyczny audyt kontrolny pozostaje otwarty. E2, bez nadania E3.
