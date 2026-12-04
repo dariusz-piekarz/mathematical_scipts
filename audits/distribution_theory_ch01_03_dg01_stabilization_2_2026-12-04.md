@@ -1,0 +1,33 @@
+# DT-01–03 — drugi czysty audyt stabilizacyjny DG-01 (2026-12-04)
+
+Ponowny przegląd pełnych tekstów odczytanych w pierwszym przebiegu, których tożsamość z aktualnym źródłem potwierdzono ponownym pobraniem i porównaniem blobów: DT-01 4ffef9134b31be75daf4d26c07d4baf70ab90448, DT-02 22df660b717037c6abeff910cf2d5fd72971acc2, DT-03 332c62d9eccd6b590c69242f6033b953fbb997bd. Poprzedni raport: distribution_theory_ch01_03_dg01_stabilization_1_2026-12-04.md (25f2d8a); rejestr 41a40a2. Zasady AGENTS.md, DG-01 i procedura audytu bez zmian względem pierwszego przebiegu. Odczyt wszystkich definicji, 36 dowodów, 18 przykładów, uwag oraz schematu DT-02; nie jest to niezależna recenzja człowieka.
+
+## DT-01
+- lem:exhaustion17, thm:countable-cinf17: ciągłość funkcji odległości, szczególny przypadek całej przestrzeni i pustych pierwszych etapów, współkońcowość; dwa kierunki porównania topologii, metryka translacyjnie niezmiennicza.
+- thm:frechet-cinf17, prop:operations-cinf17: zgodność granic na przecięciach, lokalna ciągłość granic, pochodne przez całkę także dla ujemnych przyrostów; kryterium Cauchy'ego; oszacowania Leibniza i ciągłość iloczynu w dowolnej parze.
+- lem:cutoffs17, cor:density-cinf17, thm:dual-cinf17: funkcja zerowa dla pustego K, skończona suma kul, dodatnie odległości, rekurencja P_{j+1}=v²(P_j-P'_j), gładkość w zerze, normalizacja dodatniej całki, majoranta na ograniczonym V, nośnik i otoczenie gdzie chi=1; odcięcia równe funkcji na K_m, skalowanie także gdy seminorma zanika.
+- lem:schwartz-seminorms17, thm:schwartz-frechet17: osobno N=0, oszacowanie potęgi normy przez jednomiany, przejście do granicy przed supremum, skończoność wszystkich ważonych seminorm granicy; ciągłość naturalnego odwzorowania do C-infinity.
+- prop:schwartz-operators17, thm:density-schwartz17, prop:non-normable17: wielowskaźnikowe współczynniki, nierówność Np>d i przypadek p=infty, nośniki pochodnych chi_R i oszacowanie 1/(1+R), nieograniczoność w wyższej seminormie zarówno nad R jak nad C. Hipotezy kryterium Kolmogorowa spełnione.
+- Wszystkie 5 przykładów: ewaluacja z alfa=0, zbieżność sin(nx)/n i brak zbieżności pierwszej pochodnej, gauss oraz funkcja (1+|x|²)^(-1), uciekające przesunięcia, normalizacja funkcjonału całkowego i sprzeczność z ciągłością przedłużenia. Uwaga końcowa: kryterium seminormowe S. Bez koniecznych korekt.
+
+## DT-02
+- thm:DK-frechet18, thm:LF-universal18, prop:D-independence18, thm:D-stage18: nośnik względny, zerowy etap, topologia dziedziczona, domkniętość, oba kierunki własności uniwersalnej dla liniowych odwzorowań do przestrzeni lokalnie wypukłej; nie utożsamia się z topologią końcową w Top; współkońcowość i oddzielanie punktów.
+- rem:D-dual18 i ex:variable-order18: skalowanie i stała zależna od K, skończona suma i test z n! wymuszający brak jednolitego rzędu.
+- thm:D-bounded18, thm:D-sequences18, cor:D-seqcomplete18: lokalnie skończone odcięcia poza K_n, p_w skończona na każdym teście, ciągłość na etapach, wspólny nośnik oraz kontrola wszystkich seminorm; zbieżny ciąg ograniczony, dla sieci nie ma takiego wniosku.
+- thm:D-complete18: definicja filtru G, włączenie G w F, trzykrotna suma otoczeń, absolutnie wypukła otoczka W, pochłanianie, podaddytywność i jednorodność p_W, ciągłość ograniczeń, W subset E_n+V_n; sprzeczność na przecięciu F_0 i F_n; filtr śladowy i punkt skupienia, który jest granicą filtru Cauchy'ego. Argument nie polega na samej zupełności ciągowej.
+- thm:D-nonmetric18, thm:D-Montel18: właściwe domknięte podprzestrzenie, pochłaniające otoczenia, wybór z malejącej bazy; globalne przedłużenie zerowe, oszacowanie Lipschitza sqrt(d), diagonalny podciąg i przejście od zwartości ciągowej do zwartości na metryzowalnym etapie.
+- prop:D-operators18, thm:zanurzenia25: Leibniz, bezwzględna całkowalność i niezależność reprezentanta; gęste obrazy D/S/E oraz wykazanie, że żadne z odwzorowań nie jest izomorfizmem na obraz; e^(-n²) niweluje wzrost wag, ale nie zmienia nośnika.
+- Pozostałe przykłady: sieć indeksowana otoczeniami i n, ucieczka nośników do brzegu, waga e^(2/x²), rodzina ustalonych nośników i wzrost drugiej pochodnej; schemat odpowiada konstrukcji. Definicje i uwagi końcowe spójne. Bez koniecznych korekt.
+
+## DT-03
+- thm:distribution-estimate19, prop:regular-injective19: lokalne kryterium i konwencja liniowa, kontrola przypadku znikającej seminormy, normalizacja jądra, obcięcie do V i przedłużenie zerowe, Tonelli i dominacja w dowodzie aproksymacji L1, przeliczalne wyczerpanie.
+- prop:delta-order19, prop:dt-pv-order: dokładny rząd i przypadek alfa=0, testy skalowane, ustalony K zawierający otoczenie punktu; dla PV parzyste odcięcie i nieparzysty test, dolna granica sqrt(2) log(r/eps), nieregularność przez równość z 1/x poza zerem.
+- thm:D-barrelled19, cor:bounded-distributions19, cor:uniform-order19: beczki na etapach, funkcjonał Minkowskiego i własność uniwersalna, również bezpośrednia konstrukcja beczki U_A, wspólne oszacowanie i przypadek rodziny pustej; oba kierunki ograniczoności silnej/punktowej.
+- thm:weak-strong-sequences19, cor:dt-pointwise-limit-distributions, thm:weak-strong-different19: zwartość domknięcia zbioru ograniczonego, skończone pokrycie i wybór jednego indeksu; granica punktowa jest liniowa i spełnia lokalne oszacowania; zbieżność sieci nie daje punktowej ograniczoności ogona. Ograniczony liniowo niezależny B_0 przez tłumione wielomiany, oddzielenie punktu od skończenie wymiarowej podprzestrzeni, skalar n/L(psi), skierowanie i rozbieżność q_B.
+- thm:mollifier-delta19, thm:L1-to-strong19: całka po kuli dla dostatecznie dużego n, C_rho niezależna od B, oszacowanie gradientu, wspólny nośnik i normy L1.
+- 8 przykładów oraz uwagi: lokalna całkowalność e^(|x|²), delta i jej pochodne, symetryzacja PV, równociągła rodzina rosnących rzędów, ucieczka delty, ciągłość położenia delty, różnica regularizacji PV z błędem pi*eps, oscylacje z granicą normy 4/pi. Bez koniecznych korekt.
+
+## Stan
+Porównano 74 wejścia kompilacji z 59a899415a99d02b7aadf1595dee228c14a0aa0f: brak zmian i nowych ścieżek w porównanym zakresie. DT-01–03, AF-01–06/10, ME-10/14, PDE-07/08, KAT-08, GT-04 oraz dokumenty normatywne niezmienione względem 41a40a2. CI 47373161939 i bramka 47373161964 nadal success; wcześniejsze oględziny pełnego PDF s. 5–28 zachowane (final_e3). Zagnieżdżenia środowisk zbilansowane, etykiety i odsyłacze bez zmian. Nie wykonywano nowej kompilacji ani nowych oględzin PDF. Nie audytowano ponownie całych tomów zależnych.
+
+Wynik: drugi czysty przebieg 2/2 dla wszystkich trzech rozdziałów, bez zmian TeX. Sceptyczne potwierdzenie stanowi odrębny etap. DG-01 jeszcze nieprzyznany; E3 niezmienione.
