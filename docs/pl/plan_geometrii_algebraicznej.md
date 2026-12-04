@@ -8,7 +8,7 @@ Zachować rozdziały 00–10: pierścienie, geometria afiniczna i rzutowa, osobl
 11. Schematy: sklejanie, punkty generyczne, zredukowanie, całkowitość, noetherowskość.
 12. Morfizmy: właściwe, rozdzielone, skończone, płaskie, gładkie, étale, zmiana bazy.
 13. Snopy quasi-koherentne i koherentne, obrazy proste i odwrotne, wiązki wektorowe.
-14. Kohomologia snopów, funktory pochodne, twierdzenia i dualność Serre'a, zmiana bazy.
+14. Kohomologia snopów, funktory pochodne, twierdzenia i dualność Serre'a, zmiana bazy. **Włączono do tomu II 04.12.2026; odbiór zintegrowanego CI i PDF otwarty.**
 15. Dywizory Weila i Cartiera, grupy Picarda, wiązki obfite.
 16. Proj, wielomian Hilberta, zanurzenia rzutowe.
 17. Geometria lokalna: regularność, normalność, Cohen–Macaulay, Gorenstein.
