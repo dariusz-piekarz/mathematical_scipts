@@ -200,5 +200,23 @@ globalThis.atlasRPFigures={
     };
     const initial=compute([6,.5,1]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Czas t",range:[0,1]},yaxis:{title:"Sumy przyrostów"}},controls:[{label:"Podział dyadyczny",options:Array.from({length:11},(_,i)=>({value:i+2,label:String(2**(i+2))+" przedziałów"})),min:2,max:12,step:1,value:6},{label:"Korelacja ρ",min:-1,max:1,step:.1,value:.5},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+  },
+
+  "rp2_14_compensation.html":()=>{
+    const compute=([lambda,j])=>{
+      let seed=12345+7919*(j-1),t=0,n=0;
+      const x=[0],y=[0],mx=[0],my=[0];
+      while(true){
+        seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+        t+=-Math.log((seed+.5)/4294967296)/lambda;
+        if(t>10)break;
+        mx.push(t,t);my.push(n-lambda*t,n+1-lambda*t);
+        n++;x.push(t);y.push(n);
+      }
+      x.push(10);y.push(n);mx.push(10);my.push(n-10*lambda);
+      return {data:[{type:"scatter",mode:"lines",x,y,line:{shape:"hv"},name:"Nₜ"},{type:"scatter",mode:"lines",x:[0,10],y:[0,10*lambda],line:{dash:"dash"},name:"λt"},{type:"scatter",mode:"lines",x:mx,y:my,name:"Mₜ = Nₜ − λt"},{type:"scatter",mode:"lines",x:[0,10],y:[0,0],line:{dash:"dot"},name:"E Mₜ = 0"}],title:"Kompensacja procesu Poissona — λ = "+lambda.toFixed(2)};
+    };
+    const initial=compute([1,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Czas t",range:[0,10]},yaxis:{title:"Wartość procesu"}},controls:[{label:"Intensywność λ",min:.25,max:4,step:.25,value:1},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
   }
 };
