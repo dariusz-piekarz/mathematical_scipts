@@ -1,0 +1,205 @@
+name: Distribution theory DT-19 chapter audit
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'chapters/pl/distribution_theory/0[123456789]-*.tex'
+      - 'chapters/pl/distribution_theory/10-*.tex'
+      - 'chapters/pl/distribution_theory/11-*.tex'
+      - 'chapters/pl/distribution_theory/12-*.tex'
+      - 'chapters/pl/distribution_theory/13-*.tex'
+      - 'chapters/pl/distribution_theory/14-*.tex'
+      - 'chapters/pl/distribution_theory/15-*.tex'
+      - 'chapters/pl/distribution_theory/16-*.tex'
+      - 'chapters/pl/distribution_theory/17-*.tex'
+      - 'chapters/pl/distribution_theory/18-*.tex'
+      - 'chapters/pl/distribution_theory/19-*.tex'
+      - 'chapters/pl/linear_algebra/10-*.tex'
+      - 'chapters/pl/abstract_algebra/18-*.tex'
+      - 'chapters/pl/general_topology/07-*.tex'
+      - 'chapters/pl/mathematical_analysis_ii/12-*.tex'
+      - 'chapters/pl/measure_theory/10-*.tex'
+      - 'chapters/pl/partial_differential_equations/07-*.tex'
+      - 'chapters/pl/geometric_measure_theory/03-*.tex'
+      - 'chapters/pl/geometric_measure_theory/05-*.tex'
+      - 'chapters/pl/measure_theory/16-*.tex'
+      - 'chapters/pl/measure_theory/21-*.tex'
+      - 'chapters/pl/functional_analysis/*.tex'
+      - 'books/pl/functional_analysis.tex'
+      - 'books/pl/distribution_theory.tex'
+      - 'latex/pl/**'
+      - 'tools/sync_code_listings.py'
+      - '.github/workflows/distribution-theory-ch19-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-dt19:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify global code listings style
+        run: python3 tools/sync_code_listings.py --check
+      - name: Validate chapter and prepare standalone driver
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          draft = Path("chapters/pl/distribution_theory/19-twierdzenie-o-jadrze-schwartza.tex")
+          s = draft.read_text(encoding="utf-8")
+          labels = re.findall(r'\\label\{([^}]+)\}', s)
+          refs = re.findall(r'\\(?:ref|eqref|pageref)\{([^}]+)\}', s)
+          assert len(labels) == len(set(labels)), "Duplicate chapter labels"
+          previous = "\n".join(Path(p).read_text(encoding="utf-8") for p in ("chapters/pl/distribution_theory/01-przestrzenie-funkcji-gladkich-i-schwartza.tex", "chapters/pl/distribution_theory/02-funkcje-testowe-i-scisle-granice-induktywne.tex", "chapters/pl/distribution_theory/03-przestrzen-dystrybucji-i-topologie.tex", "chapters/pl/distribution_theory/04-lokalnosc-nosniki-i-przedluzanie.tex", "chapters/pl/distribution_theory/05-pochodne-dystrybucyjne-i-transpozycja-operatorow.tex", "chapters/pl/distribution_theory/06-dystrybucje-o-zwartym-nosniku.tex", "chapters/pl/distribution_theory/07-splot-dystrybucji-i-regularyzacja.tex", "chapters/pl/distribution_theory/08-skoki-powierzchniowe-i-iloczyny-dystrybucji.tex", "chapters/pl/distribution_theory/09-transformacja-fouriera-schwartz-l1.tex", "chapters/pl/distribution_theory/10-dystrybucje-temperowane-i-fourier.tex", "chapters/pl/distribution_theory/11-plancherel-i-zgodnosc-transformat.tex", "chapters/pl/distribution_theory/12-splot-funkcji-i-young.tex", "chapters/pl/distribution_theory/13-interpolacja-zespolona-i-hausdorff-young.tex", "chapters/pl/distribution_theory/14-transformacja-fouriera-miar.tex", "chapters/pl/distribution_theory/15-transformacja-fouriera-funkcji-radialnych.tex", "chapters/pl/distribution_theory/16-transformata-dystrybucji-o-zwartym-nosniku.tex", "chapters/pl/distribution_theory/17-montel-i-nuklearnosc.tex", "chapters/pl/distribution_theory/18-topologiczne-iloczyny-tensorowe.tex"))
+          previous_labels = re.findall(r'\\label\{([^}]+)\}', previous)
+          assert not set(labels) & set(previous_labels), "Duplicate context labels"
+          external = {"cor:frechet-barrelled", "thm:banach-steinhaus-lcs", "thm:point-closed-subspace"}
+          assert not set(refs) - set(labels) - set(previous_labels) - external, "Unresolved internal references"
+          # DT-14 remains part of the compilation context.
+          cross_paths = {
+              "ME-16": Path("chapters/pl/measure_theory/16-miary-ze-znakiem-miary-zespolone-i-wariacja-calkowita.tex"),
+              "ME-21": Path("chapters/pl/measure_theory/21-twierdzenie-riesza-markowa-kakutaniego.tex"),
+              "GMT-03": Path("chapters/pl/geometric_measure_theory/03-miara-hausdorffa-i-wymiar-hausdorffa.tex"),
+              "GMT-05": Path("chapters/pl/geometric_measure_theory/05-wzor-na-pole-powierzchni-krotnosci-i-koobszar.tex"),
+              "GT-07": Path("chapters/pl/general_topology/07-zwartosc.tex"),
+              "AM2-12": Path("chapters/pl/mathematical_analysis_ii/12-teoria-aproksymacji.tex"),
+              "ME-10": Path("chapters/pl/measure_theory/10-regularnosc-funkcji-mierzalnych-i-aproksymacja-funkcjami-ciaglymi.tex"),
+              "PDE-07": Path("chapters/pl/partial_differential_equations/07-dystrybucje-i-slabe-pochodne.tex"),
+              "LA-10": Path("chapters/pl/linear_algebra/10-iloczyny-tensorowe.tex"),
+              "AA-18": Path("chapters/pl/abstract_algebra/18-iloczyn-tensorowy-modulow-i-jego-wlasnosci.tex"),
+          }
+          cross_labels = {key: set(re.findall(r'\\label\{([^}]+)\}', p.read_text(encoding="utf-8"))) for key, p in cross_paths.items()}
+          dt14 = Path("chapters/pl/distribution_theory/14-transformacja-fouriera-miar.tex").read_text(encoding="utf-8")
+          dt15 = Path("chapters/pl/distribution_theory/15-transformacja-fouriera-funkcji-radialnych.tex").read_text(encoding="utf-8")
+          dt16 = Path("chapters/pl/distribution_theory/16-transformata-dystrybucji-o-zwartym-nosniku.tex").read_text(encoding="utf-8")
+          dt17 = Path("chapters/pl/distribution_theory/17-montel-i-nuklearnosc.tex").read_text(encoding="utf-8")
+          dt18 = Path("chapters/pl/distribution_theory/18-topologiczne-iloczyny-tensorowe.tex").read_text(encoding="utf-8")
+          for chapter, source in (("DT-14", dt14), ("DT-15", dt15), ("DT-16", dt16), ("DT-17", dt17), ("DT-18", dt18), ("DT-19", s)):
+              cross_refs = re.findall(r'\\atlasref\{([^}]+)\}', source)
+              for target in cross_refs:
+                  book, label = target.split("::", 1)
+                  assert book in cross_labels and label in cross_labels[book], f"{chapter}: Missing cross-volume reference: {target}"
+              print(f"{chapter}: {len(cross_refs)} cross-volume references, {len(set(cross_refs))} distinct targets PASS")
+          assert s.count(r'\section{') == 1
+          stack = []
+          for m in re.finditer(r'\\(begin|end)\{([^}]+)\}', s):
+              kind, env = m.groups()
+              if kind == 'begin':
+                  stack.append(env)
+              else:
+                  assert stack and stack.pop() == env, env
+          assert not stack, stack
+          assert s.count(r'\begin{proof}') >= 1
+          master = Path("books/pl/distribution_theory.tex").read_text(encoding="utf-8")
+          marker = r"\begin{document}"
+          assert marker in master
+          preamble = master.split(marker, 1)[0]
+          driver = preamble + r"""
+          \begin{document}
+          \setcounter{section}{0}
+          \input{../../chapters/pl/distribution_theory/01-przestrzenie-funkcji-gladkich-i-schwartza.tex}
+          \clearpage
+          \setcounter{section}{1}
+          \input{../../chapters/pl/distribution_theory/02-funkcje-testowe-i-scisle-granice-induktywne.tex}
+          \clearpage
+          \setcounter{section}{2}
+          \input{../../chapters/pl/distribution_theory/03-przestrzen-dystrybucji-i-topologie.tex}
+          \clearpage
+          \setcounter{section}{3}
+          \input{../../chapters/pl/distribution_theory/04-lokalnosc-nosniki-i-przedluzanie.tex}
+          \clearpage
+          \setcounter{section}{4}
+          \input{../../chapters/pl/distribution_theory/05-pochodne-dystrybucyjne-i-transpozycja-operatorow.tex}
+          \clearpage
+          \setcounter{section}{5}
+          \input{../../chapters/pl/distribution_theory/06-dystrybucje-o-zwartym-nosniku.tex}
+          \clearpage
+          \setcounter{section}{6}
+          \input{../../chapters/pl/distribution_theory/07-splot-dystrybucji-i-regularyzacja.tex}
+          \clearpage
+          \setcounter{section}{7}
+          \input{../../chapters/pl/distribution_theory/08-skoki-powierzchniowe-i-iloczyny-dystrybucji.tex}
+          \clearpage
+          \setcounter{section}{8}
+          \input{../../chapters/pl/distribution_theory/09-transformacja-fouriera-schwartz-l1.tex}
+          \clearpage
+          \setcounter{section}{9}
+          \input{../../chapters/pl/distribution_theory/10-dystrybucje-temperowane-i-fourier.tex}
+          \clearpage
+          \setcounter{section}{10}
+          \input{../../chapters/pl/distribution_theory/11-plancherel-i-zgodnosc-transformat.tex}
+          \clearpage
+          \setcounter{section}{11}
+          \input{../../chapters/pl/distribution_theory/12-splot-funkcji-i-young.tex}
+          \clearpage
+          \setcounter{section}{12}
+          \input{../../chapters/pl/distribution_theory/13-interpolacja-zespolona-i-hausdorff-young.tex}
+          \clearpage
+          \setcounter{section}{13}
+          \input{../../chapters/pl/distribution_theory/14-transformacja-fouriera-miar.tex}
+          \clearpage
+          \setcounter{section}{14}
+          \input{../../chapters/pl/distribution_theory/15-transformacja-fouriera-funkcji-radialnych.tex}
+          \clearpage
+          \setcounter{section}{15}
+          \input{../../chapters/pl/distribution_theory/16-transformata-dystrybucji-o-zwartym-nosniku.tex}
+          \clearpage
+          \setcounter{section}{16}
+          \input{../../chapters/pl/distribution_theory/17-montel-i-nuklearnosc.tex}
+          \clearpage
+          \setcounter{section}{17}
+          \input{../../chapters/pl/distribution_theory/18-topologiczne-iloczyny-tensorowe.tex}
+          \clearpage
+          \setcounter{section}{18}
+          \input{../../chapters/pl/distribution_theory/19-twierdzenie-o-jadrze-schwartza.tex}
+          \end{document}
+          """
+          Path("books/pl/dt19_audit.tex").write_text(driver, encoding="utf-8")
+          print(f"Chapter: {len(labels)} labels, {len(refs)} references; structural check PASS")
+          PY
+      - name: Compile AF reference context
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: functional_analysis.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile DT-19 with DT preamble
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: dt19_audit.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Validate PDF and final LaTeX log
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          p = Path("books/pl/dt19_audit")
+          assert p.with_suffix(".pdf").stat().st_size > 10000
+          s = p.with_suffix(".log").read_text(encoding="utf-8", errors="replace")
+          for pattern in (
+              r'Undefined control sequence',
+              r'There were undefined references',
+              r'There were multiply-defined labels',
+              r'LaTeX Warning: (Reference|Citation).*undefined',
+              r'Overfull \\hbox',
+              r'Missing character',
+              r'Missing AF reference',
+              r'destination with the same identifier',
+              r'(?m)^! ',
+          ):
+              assert not re.search(pattern, s), pattern
+          print("PDF and final diagnostics PASS")
+          PY
+      - name: Archive DT-19 PDF and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dt19-audit-pdf
+          path: |
+            books/pl/dt19_audit.pdf
+            books/pl/dt19_audit.log
+          if-no-files-found: warn
