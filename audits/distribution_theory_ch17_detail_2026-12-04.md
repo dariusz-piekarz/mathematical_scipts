@@ -38,3 +38,9 @@
 - Hermite: normalizacja i znaki, zupełność przez zanik momentów i Fouriera bez kolistości, przeliczalność w indukcji po wymiarze, operatory drabinowe i przesunięcia indeksów, wartość własna 2|ν|+d, oszacowania dla 2r≥N+m+s, odwrotne oszacowanie na S i sumowalność dla 2t>d. Izomorfizm H i odwrotność, przeniesienie nuklearności, wzrost współczynników i liniowe parowanie bez sprzężenia. Sieć T_{F,n}: skierowanie, rozdzielenie punktu od domkniętej skończenie wymiarowej podprzestrzeni, zanik punktowy i brak zbieżności silnej.
 - Statycznie: 32 unikatowe etykiety, 62 odsyłacze wewnętrzne, 4 międzytomowe z istniejącymi celami, środowiska zbilansowane, wszystkie całki z obszarami; 19 dowodów, 2 przykłady. Nie znaleziono koniecznych korekt.
 - Matematyczne 2+1 PASS. Ostatnie potwierdzone CI źródła: standardy, terminologia, DT/HA i AF PASS; testy aplikacji anulowane. Końcowa kompilacja, PDF i E3 otwarte.
+
+## Odbiór techniczny i przykładów — PASS
+
+- Workflow DT-17 [47322107703](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/47322107703) na commicie 7253f327974b3cf90cfbcb3dec7ee45f5c43747b: success; bramka standardów 47322107428: success. Artefakt 15832384922 zawiera dt17_audit.pdf i log.
+- PDF pobrano i wyrenderowano wszystkie strony DT-17 (136–150 w dokumencie liczącym 150 stron). Skontrolowano pięć zestawów po trzy strony, w tym przykłady 17.4 i 17.9, kryterium hilbertowskie, ilorazy, rozwinięcia Hermite'a, numerację i odsyłacze. Bez widocznych obcięć, kolizji, brakujących znaków i niepoprawnych odsyłaczy wewnętrznych. Ostatnia strona krótsza, z kompletną końcową uwagą. Cele międzytomowe sprawdzone w CI; odsyłacze międzytomowe są tekstowe w PDF.
+- E3 na blobie `98bceefc783483551c1d307a685032d9a619f7db`: oba przykłady z pełnym uzasadnieniem po audytach 2+1, CI i kontroli PDF. Globalne testy aplikacji na commicie źródłowym anulowane; nie są przedmiotem tego odbioru.
