@@ -38,12 +38,17 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("ALG-14", "CAT-23", "cat:def:resolutions"),
             ("ALG-14", "CAT-24", "cat:def:derived-functors"),
             ("ALG-14", "TOP-23", "def:sheaf-cohom-v12"),
+            ("ALG-15", "ALG-14", "ga:thm:projective-twist-cohomology"),
+            ("ALG-15", "ALG-13", "ga:st:locally-free-operations"),
+            ("ALG-15", "ALG-13", "ga:thm:affine-qcoh-equivalence"),
+            ("ALG-15", "ALG-13", "ga:lem:qc-affine-finite"),
+            ("ALG-15", "ALG-04", "tw:dvr"),
             ("TOP-28", "ALG-05", "tw:ga5-smooth-center-model"),
             ("TOP-28", "ALG-09", "tw:ga9-hard-lefschetz"),
             ("TOP-28", "ALG-10", "tw:ga10-index"),
         )
         needed = {canonical_owner(doc) for source, target, _ in expected for doc in (source, target)}
-        needed.update("ALG-%02d" % n for n in range(15))
+        needed.update("ALG-%02d" % n for n in range(16))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
         for book in catalog["books"]:
@@ -74,7 +79,12 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                             "AND command='atlasref' AND target_label=?",
                             (source, original_target + "::" + label),
                         ).fetchall()
-                        self.assertEqual(len(rows), 1)
+                        # ALG-15 cites the same DVR result in two separate proofs.
+                        if (original_source, original_target, label) == ("ALG-15", "ALG-04", "tw:dvr"):
+                            self.assertEqual(len(rows), 2)
+                            self.assertEqual(rows[0], rows[1])
+                        else:
+                            self.assertEqual(len(rows), 1)
                         status, owner, entity = rows[0]
                         self.assertEqual(status, reference_status(original_target + "::" + label, target))
                         self.assertEqual(owner, target)
