@@ -231,6 +231,7 @@ function buildProsePreview(container, source, moduleId) {
       if(command==='caption'){const caption=document.createElement('p');caption.className='preview-caption';parse(group()||'',caption,true);flush();parent().append(caption);continue;}
       if(['emph','textit','textbf','texttt','textrm','textnormal','underline','footnote'].includes(command)) {
         const value=group()||'', el=document.createElement(command==='textbf'?'strong':command==='emph'||command==='textit'?'em':command==='texttt'?'code':'span');
+        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-05' && value.replace(/\\_/g,'_')==='rp3_05_geometric_brownian.html'){flush();addAtlasPlotHost(parent(),'rp3_05_geometric_brownian.html',moduleId,'atlas');continue;}
         if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-04' && value.replace(/\\_/g,'_')==='rp3_ito_stratonovich.html'){flush();addAtlasPlotHost(parent(),'rp3_ito_stratonovich.html',moduleId,'atlas');continue;}
         if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='AT-25'){const id=value.replace(/\\_/g,'_');if(['at_25_vanishing_cycle.html','at_25_root_monodromy.html'].includes(id)){flush();addAtlasPlotHost(parent(),id,moduleId,'atlas');continue;}}
         if(command==='footnote')el.className='preview-footnote';parse(value,el,true);append(el);continue;
@@ -382,6 +383,7 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   'rp1_12_markov.html':'Dwustanowy łańcuch Markowa',
   'rp1_13_stopping_time.html':'Czas zatrzymania błądzenia losowego',
   'rp1_14_martingale_transform.html':'Transformacja martyngałowa',
+  'rp3_05_geometric_brownian.html':'Geometryczny ruch Browna',
   'rp3_ito_stratonovich.html':'Całki Itô i Stratonovicha',
   'rp2_04_poisson.html':'Proces Poissona',
   'rp2_05_markov.html':'Łańcuch Markowa w czasie ciągłym',

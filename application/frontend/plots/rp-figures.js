@@ -244,6 +244,23 @@ globalThis.atlasRPFigures={
     const initial=compute([6]);
     return {data:initial.data,layout:{title:{text:initial.title},height:720,xaxis:{anchor:"y",range:[0,1]},yaxis:{domain:[.74,1],title:"Wₜ"},xaxis2:{anchor:"y2",range:[0,1]},yaxis2:{domain:[.35,.66],title:"Całki"},xaxis3:{anchor:"y3",range:[0,1],title:"Czas t"},yaxis3:{domain:[0,.26],title:"Różnica"},legend:{orientation:"h"},margin:{l:65,r:20,t:65,b:100}},controls:[{label:"Podział dyadyczny",options:Array.from({length:11},(_,i)=>({value:i+2,label:String(2**(i+2))+" przedziałów"})),min:2,max:12,step:1,value:6}],compute};
   },
+  "rp3_05_geometric_brownian.html":()=>{
+    const N=1024,x=Array.from({length:N+1},(_,i)=>i/N);
+    const compute=([mu,sigma,x0,realization])=>{
+      let seed=12345+7919*(realization-1);
+      const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const w=[0];
+      for(let i=1;i<=N;i++)w.push(w[i-1]+Math.sqrt(-2*Math.log(uniform())/N)*Math.cos(2*Math.PI*uniform()));
+      const y=x.map((v,i)=>x0*Math.exp((mu-sigma*sigma/2)*v+sigma*w[i]));
+      return {data:[
+        {type:"scatter",mode:"lines",x,y:w,name:"Wₜ"},
+        {type:"scatter",mode:"lines",x,y,xaxis:"x2",yaxis:"y2",name:"Xₜ"},
+        {type:"scatter",mode:"lines",x,y:x.map(v=>x0*Math.exp(mu*v)),xaxis:"x2",yaxis:"y2",name:"E Xₜ",line:{dash:"dash"}}
+      ],title:"Geometryczny ruch Browna — X₁ = "+y[N].toFixed(3)};
+    };
+    const initial=compute([.5,.8,1,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,1]},yaxis:{domain:[.65,1],title:"Wₜ"},xaxis2:{anchor:"y2",range:[0,1],title:"Czas t"},yaxis2:{domain:[0,.48],title:"Xₜ",rangemode:"tozero"}},controls:[{label:"Dryf μ",min:-1,max:1,step:.1,value:.5},{label:"Dyfuzja σ",min:0,max:1.5,step:.1,value:.8},{label:"Wartość początkowa",min:.5,max:3,step:.1,value:1},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+  },
   "rp3_euler_maruyama.html":()=>{
     const N=4096,w=[0];let seed=12345;
     const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
