@@ -1,6 +1,6 @@
 # Uzgodnienie potęg rzeczywistych w AM1-16 i AM1-18 — projekt roboczy
 
-04.12.2026. Kanoniczna konstrukcja: AM1-07, blob f9e23f4fff1c6f56e3aab607902115f3438ddfa3. Źródła do zmiany: AM1-16 71148250c7818c973c3aa7e3339f84df9fe31a61, AM1-18 929a97ca46be66c36d5de9a81933116c74678e13; AM1-25 5520fec511f6801011e06754d870c7452ae5be12 (wyłącznie odsyłacz). Zależności: AM1-03 52c71bc1d79fafd7be79c27646a4bc2288466f76; AM1-15 5a5c2521cb77109af14e9040ab6ed9901525cc45. Nie zmieniono źródeł. Zachować trzy dotychczasowe etykiety, nie dodawać przykładów. Zachować konwencję 0^0=1 dla ustalonego wykładnika 0 i odrębne znaczenie symbolu nieoznaczonego.
+04.12.2026. Kanoniczna konstrukcja: AM1-07, blob f9e23f4fff1c6f56e3aab607902115f3438ddfa3. Źródła do zmiany: AM1-16 71148250c7818c973c3aa7e3339f84df9fe31a61, AM1-18 929a97ca46be66c36d5de9a81933116c74678e13; AM1-25 5520fec511f6801011e06754d870c7452ae5be12 (wyłącznie odsyłacz). Zależności: AM1-06 f4719cef06416ff93dc5240b54610ffa682e562d; AM1-03 52c71bc1d79fafd7be79c27646a4bc2288466f76; AM1-15 5a5c2521cb77109af14e9040ab6ed9901525cc45. Nie zmieniono źródeł. Zachować trzy dotychczasowe etykiety, nie dodawać przykładów. Zachować konwencję 0^0=1 dla ustalonego wykładnika 0 i odrębne znaczenie symbolu nieoznaczonego.
 
 ## AM1-16
 
@@ -35,18 +35,18 @@ Niech $t_j\ge0$ oraz $t_j\to t\ge0$. Dla $t>0$ od pewnego indeksu $t_j>0$, a ci�
 W przykładzie ma1:ex:uniform-no-holder zastąpić fragment od zdania „Dla dowolnego...” (po zdaniu o twierdzeniu Heinego–Cantora) do końca przykładu poniższym rachunkiem. Zachować etykietę i zakończenie środowiska:
 
 ```latex
-Dla dowolnego $\alpha\in(0,1]$ z własności Archimedesa wybieramy $m\in\N_+$ takie, że $1/m<\alpha$. Ponieważ $0<2^{-n^2}<1$ i $1/m<\alpha$, twierdzenie \ref{ma1:thm:real-power-order} daje
+Dla dowolnego $\alpha\in(0,1]$ z własności Archimedesa (twierdzenie \ref{ma1:thm:archimedean-equivalences}) wybieramy $m\in\N_+$ takie, że $1/m<\alpha$. Ponieważ $0<2^{-n^2}<1$ i $1/m<\alpha$, twierdzenie \ref{ma1:thm:real-power-order} daje
 \[
  (2^{-n^2})^\alpha\le (2^{-n^2})^{1/m}
  =2^{-n^2/m}\le 2^{-n}\qquad(n\ge m).
 \]
-Równość wynika z prawa iterowania potęg \ref{ma1:cor:real-power-iteration}, a ostatnia nierówność z $-n^2/m\le -n$ i rosnącego charakteru potęg o podstawie $2$. Dla $n\ge m$ iloraz
+Równość wynika z prawa iterowania potęg \ref{ma1:cor:real-power-iteration}, a ostatnia nierówność z $-n^2/m\le -n$ i rosnącego charakteru potęg o podstawie $2$. Dla $n\ge\max\{m,2\}$ otrzymujemy oszacowanie ilorazu
 \[
  \frac{|f(2^{-n^2})-f(0)|}{(2^{-n^2})^\alpha}
  \ge \frac{2^n}{n}
- \ge \frac{n-1}{2}
+ \ge \frac{n-1}{2}.
 \]
-(przy $n\ge2$). Ostatnie oszacowanie wynika z rozwinięcia iloczynu $n$ nawiasów $(1+1)$: składniki powstałe przez wybór drugiej jedynki z dokładnie dwóch nawiasów dają $n(n-1)/2$, a pozostałe są dodatnie. Prawa strona jest nieograniczona, więc nie istnieje stała H\"oldera dla żadnego $\alpha\in(0,1]$.
+Ostatnie oszacowanie wynika z rozwinięcia iloczynu $n$ nawiasów $(1+1)$: składniki powstałe przez wybór drugiej jedynki z dokładnie dwóch nawiasów dają łącznie $n(n-1)/2$, ponieważ każda para różnych nawiasów występuje dokładnie raz; pozostałe składniki są dodatnie. Prawa strona jest nieograniczona, więc nie istnieje stała H\"oldera dla żadnego $\alpha\in(0,1]$.
 ```
 
 ## AM1-18
