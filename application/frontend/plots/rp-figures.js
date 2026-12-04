@@ -53,6 +53,11 @@ const rpBetaI=(a,b,x)=>{
   return x<(a+1)/(a+b+2)?f*rpBetaCF(a,b,x)/a:1-f*rpBetaCF(b,a,1-x)/b;
 };
 globalThis.atlasRPFigures={
+  "rp1_06_cauchy.html":()=>rpContinuousFigure("Rozkład Cauchy'ego",[{label:"Położenie x₀",min:-3,max:3,step:.25,value:0},{label:"Skala γ",min:.25,max:3,step:.25,value:1}],([mu,gamma])=>{
+    const x=Array.from({length:1201},(_,i)=>-15+30*i/1200);
+    return {x,density:v=>1/(Math.PI*gamma*(1+((v-mu)/gamma)**2)),cdf:v=>.5+Math.atan((v-mu)/gamma)/Math.PI};
+  }),
+
   "rp1_06_student.html":()=>rpContinuousFigure("Rozkład t-Studenta",[{label:"Stopnie swobody ν",options:[1,2,3,4,5,8,10,20,30,50,100].map(value=>({value,label:String(value)})),value:5}],([nu])=>{
     const x=Array.from({length:801},(_,i)=>-12+24*i/800);
     const logC=rpLogGamma((nu+1)/2)-rpLogGamma(nu/2)-.5*Math.log(nu*Math.PI);
