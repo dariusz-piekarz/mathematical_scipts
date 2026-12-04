@@ -238,6 +238,18 @@ with sync_playwright() as pw:
     render(source, 'P3-13')
     assert box.locator('[data-plot-id="rp3_15_wiener_functionals.html"]').count() == 0
 
+    source = chapter(16, 'probability_volume_iii')
+    render(source, 'P3-16')
+    inspect('rp3_16_wick_rotation.html', 'atlas')
+    assert box.locator('section[aria-label="Interaktywne ilustracje Atlasu"]').count() == 0
+    assert box.evaluate("""el => {
+        const host = el.querySelector('[data-plot-id="rp3_16_wick_rotation.html"]');
+        const next = [...el.querySelectorAll('h2,h3')].find(x => x.textContent.includes('Cząstka swobodna: obliczenie propagatora'));
+        return next && !!(host.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING);
+    }""")
+    render(source, 'P3-15')
+    assert box.locator('[data-plot-id="rp3_16_wick_rotation.html"]').count() == 0
+
     source20 = chapter(20)
     listing = next(block for block in re.findall(r'\\begin\{lstlisting\}.*?\\end\{lstlisting\}', source20, re.S)
                    if 'at_20_morse_flow.html' in block)
