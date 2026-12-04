@@ -96,3 +96,19 @@ Zachować ścieżkę i etykietę rozdziału 36, wszystkie etykiety źródłowe (
 
 
 Przygotowanie zależności wykonane w 0baf4f6: rozdzielono lemat KH o zmianach na zbiorze zerowym od jego odpowiednika McShane'a, użyto kryterium Lebesgue'a z ME-08, przesunięto Perrona oraz Riemanna–Stieltjesa przed szeroką całkę Denjoya (stąd zamiana docelowych numerów 40 i 41), przeniesiono porównanie konwencji RS/KS do części KS. Kontrola projektowanych ośmiu bloków: brak odsyłaczy ref/eqref do późniejszych bloków w obrębie 36–43, wszystkie wcześniejsze etykiety zachowane, 198 etykiet łącznie. Nie jest to jeszcze podział plików ani odbiór techniczny. Przed rozcięciem konieczna kontrola użyć lematów po zmianie zakresu oraz odsyłaczy atlasref do dawnych numerów.
+
+## AM1-18 i powiązane rozdziały — konstrukcje funkcji elementarnych oraz stałe e i pi (04.12.2026)
+
+Decyzja użytkownika: uzupełnić rzeczywiste braki konstrukcji i własności funkcji elementarnych oraz liczb e i pi; kontynuować osobny audyt przykładów E3. Nie otwierać ponownie zakończonych migracji całek bez konkretnego defektu.
+
+Obowiązująca struktura tomu: bieżący plik books/pl/mathematical_analysis_i.tex (36 rozdziałów). Zachować kolejność oraz stabilne identyfikatory i etykiety, bez renumeracji. Historyczne plany KH/BV/AC nie są poleceniem przywrócenia tych treści do AM I.
+
+1. AM1-18: zachować konstrukcję exp przez szereg liczbowy i prawa z iloczynu Cauchy'ego; log jako odwrotność, potęgi rzeczywiste przez exp i log. Rozwinąć konstrukcję i własności e: oszacowanie ogona, przybliżenia dwumianowe z obu stron, niewymierność, granica (1+x/n)^n. Pierwszą transzę tych wyników zapisano wraz z tym planem; audyt 2+1 oraz E3 otwarte.
+2. AM1-18: uporządkować funkcje algebraiczne (wielomiany, funkcje wymierne, pierwiastki, moduł, potęgi o jawnych dziedzinach), wykorzystując konstrukcje AM1-03 i AM1-16; monotoniczność, ciągłość, granice i obrazy potęg/logarytmów, również jako funkcji podstawy.
+3. AM1-18: rozwinąć własności sin, cos, tan, cot i funkcji odwrotnych: pełne dziedziny i obrazy, symetrie, najmniejsze okresy, przedziały monotoniczności, granice na brzegach, wzory redukcyjne, sumy/różnice i argumenty wielokrotne. Zachować definicję pi przez pierwsze dodatnie zero cos; dodać ścisłe oszacowania i algorytm przybliżania z kontrolą reszty szeregu. Uzupełnić własności funkcji hiperbolicznych i odwrotnych w tym samym porządku.
+4. AM1-18 i AM1-20–26: rozdzielić własności przedróżniczkowe od pochodnych, wypukłości, rozwinięć Taylora i asymptotyki; sprawdzić istniejące dowody oraz dodać tylko brakujące wyniki. Przejrzeć wcześniejsze rozdziały pod kątem niejawnego użycia jeszcze niezdefiniowanych funkcji.
+5. AM1-29/30: wyprowadzić charakterystykę całkową logarytmu i e oraz pi = 4 całka od 0 do 1 z 1/(1+t^2). Wzór Leibniza na pi z dokładnej skończonej tożsamości geometrycznej oraz całkowania reszty, z oszacowaniem błędu; nie zakładać twierdzenia o całkowaniu szeregów wyraz po wyrazie. Dowód niewymierności pi metodą Nivena umieścić po całkowaniu przez części i potrzebnych własnościach wielomianów. Przestępność jedynie odnotować jako wynik zewnętrzny z wiarygodnym odsyłaczem, bez nieudowodnionej deklaracji w toku dowodu.
+6. AM1-33 już zawiera wyprowadzenie długości okręgu 2*pi*r; AM1-34 zawiera twierdzenie ma1:thm:wallis. Uzupełnić interpretację i odsyłacze, nie duplikować dowodów. W AM1-18 zachować porządek analityczny przed geometrycznym.
+7. Kontrola przykładów wszystkich rozdziałów do E3 osobno; bez nowych przykładów na siłę. Bezpośredni odbiór E3, gdy wszystkie istniejące przykłady spełniają standard bez poprawek. Po zmianach matematycznych audyt 2+1 dotkniętego zakresu, rejestry, CI, PDF i kontrola wizualna.
+
+Priorytet wykonawczy: AM1-18 (e, następnie funkcje i pi), AM1-29/30, AM1-33/34, kontrola zależności oraz E3. Nie uznawać tej listy za dowód wykonania dalszych etapów.
