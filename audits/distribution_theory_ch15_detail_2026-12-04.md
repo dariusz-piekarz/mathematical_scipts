@@ -36,3 +36,9 @@
 - Radialny Plancherel: weryfikacja dziedziny gęstej, normalizacji izometrii U, równości operatorowej na całej przestrzeni po przedłużeniu i involucji wynikającej z parzystości, bez zakładania surjektywności przed dowodem. Hankel: wagi r^{d-1} i r, potęga r^α, surjektywność V i tożsamość sprzężenia, jednoznaczność z gęstości obcięć; nie przypisuje się ogólnym klasom L2 zbieżności punktowej. Zakres rzędów zgodny z założeniami.
 - Statycznie: 10 unikatowych etykiet, 19 odsyłaczy wewnętrznych, 4 międzytomowe, wszystkie cele obecne; 6 dowodów, 2 definicje i 2 przykłady, środowiska zbilansowane, wszystkie całki z obszarami. Bez koniecznych korekt.
 - Na commicie 8f4562b potwierdzono PASS integracji DT/HA 47314482680, bramki standardów 47314482717, terminologii 47314482715, AF 47314482746 oraz globalnych testów aplikacji 47314482684. Nie oznacza to jeszcze końcowego odbioru DT-15. Matematyczne 2+1 PASS, końcowa kompilacja, PDF i E3 otwarte.
+
+## Odbiór techniczny i przykładów — PASS
+
+- Workflow DT-15 [47317504426](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/47317504426) na commicie f77f97937482ae3ddcc1b93124fd5534223c1606: success; bramka standardów 47317504327: success. Artefakt 15832306055 zawiera dt15_audit.pdf i log.
+- PDF pobrano i wyrenderowano wszystkie strony DT-15 (123–129 w dokumencie liczącym 129 stron). Skontrolowano nagłówki, wzory Bessela, przykład kuli, rachunek dla d=3, miarę sferyczną i transformację Hankela. Nie stwierdzono obcięć, kolizji, brakujących znaków ani błędnych widocznych odsyłaczy wewnętrznych. Ostatnia strona zawiera końcówkę dowodu i uwagę. Cele GMT i ME sprawdzono w CI; odsyłacze międzytomowe w masterze pozostają tekstowe.
+- Odbiór przykładów: transformata kuli (również wartość w zerze), przypadki d=2,3 i argument dla osobliwej miary sferycznej sprawdzone w odczytach 2+1 na niezmienionym blobie. E3 na blobie `08bcdd95072e05301a79e0c3056bb2846f0146bd` po potwierdzonym CI i kontroli PDF.
