@@ -10,6 +10,12 @@ const rpDiscreteFigure=(title,controls,distribution)=>{
   return {data:initial.data,layout:{title:{text:title},xaxis:{domain:[0,.44],title:"k",dtick:1},yaxis:{title:"P(X=k)",range:[0,1.05]},xaxis2:{domain:[.56,1],anchor:"y2",title:"x",dtick:1},yaxis2:{anchor:"x2",range:[0,1.05],title:"F(x)"},showlegend:false,margin:{l:55,r:20,t:50,b:55}},controls,compute};
 };
 globalThis.atlasRPFigures={
+  "rp1_06_negative_binomial.html":()=>rpDiscreteFigure("Rozkład ujemny dwumianowy",[{label:"Liczba sukcesów r",options:[1,2,3,4,5,10,15,20].map(value=>({value,label:String(value)})),value:3},{label:"Prawdopodobieństwo p",min:.05,max:1,step:.05,value:.5}],([r,p])=>{
+    const x=[],masses=[];let mass=p**r,sum=0,k=r;
+    do {x.push(k);masses.push(mass);sum+=mass;mass*=k/(k-r+1)*(1-p);k++;} while(sum<.999 && k<10000);
+    return {x,p:masses};
+  }),
+
   "rp1_06_geometric.html":()=>rpDiscreteFigure("Rozkład geometryczny",[{label:"Prawdopodobieństwo p",min:.05,max:1,step:.05,value:.3}],([p])=>{
     const n=p===1?1:Math.ceil(Math.log(.001)/Math.log1p(-p));
     const x=Array.from({length:n},(_,i)=>i+1);
