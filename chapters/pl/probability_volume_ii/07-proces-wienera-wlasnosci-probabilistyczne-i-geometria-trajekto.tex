@@ -331,6 +331,31 @@ przecinamy zbiory o prawdopodobieństwie $1$ i
 otrzymujemy jednocześnie wszystkie $\gamma<1/2$.
 \end{proof}
 
+\begin{przyklad}[Interaktywne skalowanie trajektorii Wienera]
+Na tej samej realizacji wybieramy przedział $[s,s+h]\subseteq[0,1]$
+i porównujemy trajektorię z przeskalowanym przyrostem
+$(W_{s+hu}-W_s)/\sqrt h$, $u\in[0,1]$.
+Dla deterministycznych $s,h$ ten ostatni proces ma prawo procesu
+Wienera. Rysunek przedstawia wartości na skończonej siatce,
+a nie dowód regularności trajektorii.
+\begin{lstlisting}[language=Python]
+import numpy as np
+from plotly.subplots import make_subplots
+
+rng = np.random.default_rng(12345)
+N = 16384
+w = np.r_[0, np.cumsum(rng.normal(size=N)/np.sqrt(N))]
+m, k = N//4, N//4
+u = np.linspace(0, 1, m+1)
+fig = make_subplots(rows=2, cols=1)
+fig.add_scatter(x=np.linspace(0, 1, N+1), y=w,
+                name="W(t)", row=1, col=1)
+fig.add_scatter(x=u, y=(w[k:k+m+1]-w[k])/np.sqrt(m/N),
+                name="Scaled increment", row=2, col=1)
+fig.write_html("rp2_07_wiener.html")
+\end{lstlisting}
+\end{przyklad}
+
 \section{Wariacja kwadratowa: niezwykła wielkość trajektorii}
 Dla gładkiej funkcji $f$ i podziałów o coraz mniejszej
 średnicy suma kwadratów przyrostów $\sum(\Delta f)^2$
