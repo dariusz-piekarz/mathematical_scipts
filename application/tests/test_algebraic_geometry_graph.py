@@ -43,12 +43,24 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("ALG-15", "ALG-13", "ga:thm:affine-qcoh-equivalence"),
             ("ALG-15", "ALG-13", "ga:lem:qc-affine-finite"),
             ("ALG-15", "ALG-04", "tw:dvr"),
+            ("ALG-16", "ALG-05", "sec:ga5-proj"),
+            ("ALG-16", "ALG-11", "ga:thm:scheme-gluing"),
+            ("ALG-16", "ALG-13", "ga:lem:qc-sections-localization"),
+            ("ALG-16", "ALG-13", "ga:thm:qc-exact"),
+            ("ALG-16", "ALG-14", "ga:thm:serre-generation"),
+            ("ALG-16", "ALG-14", "ga:thm:serre-projective"),
+            ("ALG-16", "ALG-14", "ga:cor:serre-projective-scheme"),
+            ("ALG-16", "ALG-14", "ga:thm:projective-twist-cohomology"),
+            ("ALG-16", "ALG-04", "wn:dim-integral"),
+            ("ALG-16", "ALG-01", "tw:zariski-lemma"),
+            ("ALG-16", "ALG-14", "ga:thm:affine-cohomology-vanishing"),
+            ("ALG-16", "ALG-12", "ga:thm:projective-proper"),
             ("TOP-28", "ALG-05", "tw:ga5-smooth-center-model"),
             ("TOP-28", "ALG-09", "tw:ga9-hard-lefschetz"),
             ("TOP-28", "ALG-10", "tw:ga10-index"),
         )
         needed = {canonical_owner(doc) for source, target, _ in expected for doc in (source, target)}
-        needed.update("ALG-%02d" % n for n in range(16))
+        needed.update("ALG-%02d" % n for n in range(17))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
         for book in catalog["books"]:
@@ -80,12 +92,15 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                             "AND command='atlasref' AND target_label=?",
                             (source, literal),
                         ).fetchall()
-                        # ALG-15 cites the same DVR result in two separate proofs.
-                        if (original_source, original_target, label) == ("ALG-15", "ALG-04", "tw:dvr"):
-                            self.assertEqual(len(rows), 2)
-                            self.assertEqual(rows[0], rows[1])
-                        else:
-                            self.assertEqual(len(rows), 1)
+                        expected_counts = {
+                            ("ALG-15", "ALG-04", "tw:dvr"): 2,
+                            ("ALG-16", "ALG-14", "ga:cor:serre-projective-scheme"): 5,
+                            ("ALG-16", "ALG-01", "tw:zariski-lemma"): 2,
+                            ("ALG-16", "ALG-12", "ga:thm:projective-proper"): 2,
+                        }
+                        self.assertEqual(len(rows), expected_counts.get(
+                            (original_source, original_target, label), 1))
+                        self.assertTrue(all(row == rows[0] for row in rows))
                         status, owner, entity = rows[0]
                         self.assertEqual(status, reference_status(literal, target))
                         self.assertEqual(owner, target)
