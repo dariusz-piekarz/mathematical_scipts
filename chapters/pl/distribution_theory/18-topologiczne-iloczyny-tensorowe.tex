@@ -113,10 +113,20 @@ Jeśli $X=Y=\mathbb N$, nie każda funkcja dwóch zmiennych
 jest skończoną sumą funkcji rozdzielonych. Na przykład
 funkcja $h(i,j)=\delta_{ij}$ nie ma takiego przedstawienia:
 dla każdego $N$ jej ograniczenie do $\{1,\ldots,N\}^2$
-ma macierz jednostkową rzędu $N$, podczas gdy suma $k$
-funkcji rozdzielonych ma macierz rzędu co najwyżej $k$.
-W przypadku jednego zbioru skończonego każda funkcja
-jest natomiast skończoną sumą takich funkcji. Odpowiednie
+ma macierz jednostkową rzędu $N$. Gdyby
+$h(i,j)=\sum_{r=1}^k f_r(i)g_r(j)$, każda kolumna
+tej macierzy należałaby do rozpiętości $k$ wektorów
+$(f_r(i))_{i=1}^N$, $1\le r\le k$.
+Rząd macierzy byłby więc co najwyżej $k$, co dla
+$N=k+1$ daje sprzeczność.
+Jeśli natomiast $X$ jest skończony, to dowolna
+funkcja $h:X\times Y\to\K$ ma przedstawienie
+\[
+ h(x,y)=\sum_{a\in X}\mathbf 1_{\{a\}}(x)h(a,y).
+\]
+Dla skończonego $Y$ stosujemy analogiczny wzór,
+sumując po drugiej zmiennej. W obu przypadkach
+dla zbioru pustego wystarcza suma pusta. Odpowiednie
 topologie i uzupełnienia pozwalają rozważać granice
 skończonych sum.
 \end{przyklad}
@@ -147,8 +157,19 @@ jest ciągłe i dwuliniowe. Jeśli $E,F$ są Hausdorffa,
 to również $E\otimes_\pi F$ jest Hausdorffa.
 \end{lemat}
 \begin{proof}
-Jednorodność i nierówność trójkąta wynikają ze skalowania
-oraz łączenia przedstawień tensorów. Dla tensora elementarnego
+Dla $a\ne0$ mnożenie pierwszego czynnika w każdym
+składniku przedstawienia przez $a$ daje
+$\pi_{p,q}(au)\le |a|\pi_{p,q}(u)$. Stosując tę
+nierówność do $au$ i skalara $a^{-1}$, otrzymujemy
+równość. Dla $a=0$ korzystamy z przedstawienia
+$0=0\otimes0$. Dla $\delta>0$ wybieramy
+przedstawienia $u$ i $v$, których sumy iloczynów
+seminorm nie przekraczają odpowiednio
+$\pi_{p,q}(u)+\delta$ i $\pi_{p,q}(v)+\delta$.
+Ich połączenie daje
+$\pi_{p,q}(u+v)\le\pi_{p,q}(u)+\pi_{p,q}(v)+2\delta$.
+Przechodząc z $\delta$ do zera, otrzymujemy
+nierówność trójkąta. Nieujemność wynika z definicji. Dla tensora elementarnego
 jednoskładnikowe przedstawienie daje nierówność $\le$.
 Gdy $p(x)q(y)>0$, twierdzenie Hahna--Banacha daje
 $\ell\in E'$ i $m\in F'$ z $|\ell(z)|\le p(z)$,
@@ -376,12 +397,16 @@ identyczny zbiór dopuszczalnych wartości na tensorze $u$.
 
 \begin{przyklad}[Przypadek skończenie wymiarowy]
 \label{ex:finite-dim24}
-Dla $E=\K^n$ z dowolną normą oraz przestrzeni Banacha $F$
+Dla $n\ge1$, $E=\K^n$ z dowolną normą oraz przestrzeni Banacha $F$
 obydwa uzupełnione produkty tensorowe są liniowo-topologicznie
 izomorficzne z $F^n$. Rzeczywiście, przy wyborze bazy
 $(e_i)$ i bazy sprzężonej $(e_i')$ każdy tensor ma dokładnie
 jedno przedstawienie $u=\sum_{i=1}^ne_i\otimes y_i$.
-Z twierdzenia Hahna--Banacha w $F$ mamy
+Ponieważ $e_i'(e_j)=\delta_{ij}$, dla $m\in F'$
+mamy $(e_i'\otimes m)(u)=m(y_i)$.
+Z twierdzenia Hahna--Banacha w $F$ oraz
+zastosowania definicji $\varepsilon$ do funkcjonału
+$e_i'/\|e_i'\|$ otrzymujemy
 \[
  \|y_i\|=\sup_{\|m\|\le1}|(e_i'\otimes m)(u)|
  \le\|e_i'\|\varepsilon(u).
@@ -391,9 +416,20 @@ Z drugiej strony
  \varepsilon(u)\le\pi(u)\le\sum_{i=1}^n\|e_i\|\|y_i\|
  \le\Big(\sum_{i=1}^n\|e_i\|\Big)\max_i\|y_i\|.
 \]
-Obie normy są zatem równoważne normie maksimum na $F^n$.
-Ponieważ $F$ jest zupełna, oba produkty tensorowe są już
-zupełne, a ich uzupełnienia nie wprowadzają nowych elementów.
+Oznaczając $C=\max_i\|e_i'\|$ i
+$D=\sum_i\|e_i\|$, otrzymujemy
+\[
+ C^{-1}\max_i\|y_i\|\le\varepsilon(u)
+ \le\pi(u)\le D\max_i\|y_i\|.
+\]
+Odwzorowanie $u\mapsto(y_1,\ldots,y_n)$ jest liniową
+bijekcją o ciągłej odwrotności dla obu norm tensorowych.
+Każdy ciąg Cauchy'ego w jednej z tych norm odpowiada
+ciągowi Cauchy'ego w normie maksimum na $F^n$.
+Zupełność $F$ daje granicę każdej współrzędnej,
+a górne oszacowanie zapewnia zbieżność w normie
+tensorowej. Oba iloczyny są już zupełne.
+Dla $n=0$ wszystkie rozważane przestrzenie są zerowe.
 \end{przyklad}
 
 \begin{twierdzenie}[Rozbieżność norm w nieskończonym wymiarze]
@@ -868,14 +904,38 @@ lokalizujemy $\Phi_{ij}=\eta_i\theta_j\Phi$,
 przedłużamy zerem, a następnie okresowo z
 $\overline V_i\times\overline W_j$.
 Gładkość periodyzacji wynika ze znikania w otoczeniu
-brzegu. Niech $c_{kl}^{ij}$ będą współczynnikami
-w iloczynowej bazie trygonometrycznej: całkami
-$\Phi_{ij}e_{ik}h_{jl}$ względem znormalizowanej
-miary na iloczynie sześcianów. Kładziemy
+brzegu. Współczynniki w iloczynowej bazie trygonometrycznej
+mają postać
+\[
+ c_{kl}^{ij}=\frac{1}{(2R_i)^{d_1}(2S_j)^{d_2}}
+ \int_{\overline V_i\times\overline W_j}
+ \Phi_{ij}(x,y)e_{ik}(x)h_{jl}(y)
+ \,\mathrm d\lambda_{d_1+d_2}(x,y).
+\]
+Tutaj $2R_i$ i $2S_j$ są długościami boków
+odpowiednich sześcianów. Sprzężenie funkcji bazowych
+nie zmienia wzoru, gdyż są rzeczywiste. Kładziemy
 $f_{ik}=\chi_i e_{ik}$, $g_{jl}=\psi_j h_{jl}$,
 przedłużone zerem poza odpowiednie sześciany.
-Dla $a,b,r,s\in\N_0$ całkowanie przez części z
-$(1-\Delta_x)^a(1-\Delta_y)^b$ i reguła Leibniza dają
+Dla $a,b,r,s\in\N_0$ oznaczmy
+$A_{ik}=1+\pi^2|k|^2/R_i^2$ oraz
+$B_{jl}=1+\pi^2|l|^2/S_j^2$.
+Całkowanie przez części bez wyrazów brzegowych daje
+\[
+\begin{aligned}
+ A_{ik}^a B_{jl}^b c_{kl}^{ij}
+ &=\frac{1}{(2R_i)^{d_1}(2S_j)^{d_2}}
+ \int_{\overline V_i\times\overline W_j}
+ ((1-\Delta_x)^a(1-\Delta_y)^b\Phi_{ij})(x,y)\\
+ &\qquad\qquad\cdot e_{ik}(x)h_{jl}(y)
+ \,\mathrm d\lambda_{d_1+d_2}(x,y).
+\end{aligned}
+\]
+Funkcje bazowe są jednostajnie ograniczone niezależnie
+od częstości. Reguła Leibniza i porównania
+$A_{ik}\ge C_i(1+|k|)^2$,
+$B_{jl}\ge C_j(1+|l|)^2$ dla dodatnich $C_i,C_j$
+dają
 \[
  \begin{aligned}
  |c_{kl}^{ij}|&\le C_{ij,a,b}(1+|k|)^{-2a}
