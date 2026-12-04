@@ -316,6 +316,32 @@ a dla $0\le s\le t$ mamy
 $\Cov(N_s,N_t)=\Var(N_s)=\lambda s$: zapisujemy
 $N_t=N_s+(N_t-N_s)$ i korzystamy z niezależności przyrostu.
 
+\begin{przyklad}[Interaktywna trajektoria procesu Poissona]
+Porównujemy trajektorię $N_t$ z funkcją średniej $\lambda t$.
+Zmiana intensywności $\lambda$ skaluje czasy nadejścia przy zachowaniu
+tych samych bazowych liczb losowych.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+rng = np.random.default_rng(12345)
+lam = 1.0
+t, times = 0.0, [0.0]
+while True:
+    t += rng.exponential(1 / lam)
+    if t > 10:
+        break
+    times.append(t)
+counts = list(range(len(times)))
+fig = go.Figure()
+fig.add_scatter(x=times + [10], y=counts + [counts[-1]],
+                line_shape="hv", name="N(t)")
+fig.add_scatter(x=[0, 10], y=[0, 10 * lam],
+                name="E N(t)", line_dash="dash")
+fig.write_html("rp2_04_poisson.html")
+\end{lstlisting}
+\end{przyklad}
+
 \begin{uwaga}[Co dokładnie znaczy niezależność przyrostów?]
 Własność oznacza niezależność \emph{liczb zdarzeń} na rozłącznych
 przedziałach, nie niezależność $N_s$ i $N_t$. Przeciwnie,
