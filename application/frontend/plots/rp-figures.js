@@ -37,6 +37,8 @@ const rpGammaDistribution=(a,lambda)=>{
   return {x,density:v=>v<0?0:v===0?(a<1?Infinity:a===1?lambda:0):Math.exp(a*Math.log(lambda)+(a-1)*Math.log(v)-lambda*v-rpLogGamma(a)),cdf:v=>rpGammaP(a,lambda*v)};
 };
 globalThis.atlasRPFigures={
+  "rp1_06_chi_square.html":()=>rpContinuousFigure("Rozkład chi-kwadrat",[{label:"Stopnie swobody ν",options:[1,2,3,4,5,6,8,10,15,20,30].map(value=>({value,label:String(value)})),value:3}],([nu])=>rpGammaDistribution(nu/2,.5)),
+
   "rp1_06_gamma.html":()=>rpContinuousFigure("Rozkład gamma",[{label:"Kształt α",min:.25,max:10,step:.25,value:2},{label:"Intensywność λ",min:.25,max:5,step:.25,value:1}],([a,lambda])=>rpGammaDistribution(a,lambda)),
 
   "rp1_06_normal.html":()=>rpContinuousFigure("Rozkład normalny",[{label:"Średnia μ",min:-3,max:3,step:.25,value:0},{label:"Odchylenie standardowe σ",min:.25,max:2,step:.25,value:1}],([mu,sigma])=>{
