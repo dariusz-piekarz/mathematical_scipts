@@ -592,14 +592,15 @@ for angle in range(0,361,5):
     steps.append(dict(label=str(angle),method="update",
         args=[dict(u=[0*x+np.sin(a)],v=[0*x],
                    w=[0*x+np.cos(a)]),
-              dict(title=f"Obie calki = {np.pi/2*(d*np.sin(a)+c*np.cos(a)):.5f}"),
+              {"title.text":f"Obie calki = {np.pi/2*(d*np.sin(a)+c*np.cos(a)):.5f}"},
               [3]]))
 h,k = np.meshgrid(np.linspace(0,2*np.pi,81),
                   np.linspace(0,np.pi/2,41))
 fig.add_trace(go.Surface(x=np.sin(k)*np.cos(h),
     y=np.sin(k)*np.sin(h),z=np.cos(k),opacity=.16,
     colorscale="Greys",showscale=False))
-fig.update_layout(scene=dict(aspectmode="cube"),
+fig.update_layout(title=steps[0]["args"][1]["title.text"],
+    scene=dict(aspectmode="cube"),
     sliders=[dict(active=0,steps=steps)])
 fig.write_html("am2_40_stokes.html", include_plotlyjs=True)
 \end{lstlisting}
@@ -1067,7 +1068,7 @@ for angle in range(0,361,5):
     d = traces(h)
     steps.append(dict(label=str(angle),method="update",
         args=[dict(x=[v.x for v in d],y=[v.y for v in d]),
-              dict(title=f"Obie calki = {1.5*np.pi*np.cos(h):.5f}")]))
+              {"title.text":f"Obie calki = {1.5*np.pi*np.cos(h):.5f}"}]))
 fig.update_layout(title="Obie calki = 4.71239",
     xaxis=dict(range=[-2.4,2.4]),
     yaxis=dict(range=[-2.4,2.4],scaleanchor="x"),
@@ -1312,8 +1313,9 @@ for a in np.linspace(-2,2,17):
         X,Y = arrows(a,b)
         steps.append(dict(label=f"{a:g}, {b:g}",
             method="update",args=[dict(x=[X],y=[Y]),
-            dict(title=f"div F = {2*a:g}, rot F = {2*b:g}"),[0]]))
-fig.update_layout(xaxis=dict(range=[-2.6,2.6]),
+            {"title.text":f"div F = {2*a:g}, rot F = {2*b:g}"},[0]]))
+fig.update_layout(title=steps[212]["args"][1]["title.text"],
+    xaxis=dict(range=[-2.6,2.6]),
     yaxis=dict(range=[-2.6,2.6],scaleanchor="x"),
     sliders=[dict(active=212,steps=steps)])
 fig.write_html("am2_40_divcurl.html", include_plotlyjs=True)
