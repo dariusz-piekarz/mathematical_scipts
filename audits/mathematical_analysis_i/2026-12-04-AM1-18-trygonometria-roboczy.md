@@ -17,7 +17,15 @@
 Zastąpić pierwsze dwa zdania akapitu zaczynającego się „Bezwzględna zbieżność wynika...” poniższym tekstem. Resztę akapitu (ciągłość i parzystość) pozostawić.
 
 ```latex
-Dla $t\in\R$ sumy modułów wyrazów obu szeregów są ograniczone przez sumę zbieżnego szeregu $\sum_{n=0}^\infty |t|^n/n!=\exp(|t|)$. Z kryterium porównawczego (twierdzenie \ref{ma1:thm:series-comparison}) oba szeregi są bezwzględnie zbieżne. Dla $N\ge0$ mamy
+Dla $t\in\R$ i $N\ge0$ zachodzą oszacowania
+\[
+ \sum_{k=0}^N\frac{|t|^{2k}}{(2k)!}
+ \le\sum_{n=0}^{2N+1}\frac{|t|^n}{n!}\le\exp(|t|),
+ \qquad
+ \sum_{k=0}^N\frac{|t|^{2k+1}}{(2k+1)!}
+ \le\exp(|t|).
+\]
+Oba ciągi sum częściowych modułów są niemalejące i ograniczone z góry. Z twierdzenia \ref{ma1:thm:positive-series} (po przeindeksowaniu od zera) wynika bezwzględna zbieżność obu szeregów. Dla $N\ge0$ mamy
 \[
  \sum_{n=0}^{2N+1}\frac{(it)^n}{n!}
  =\sum_{k=0}^{N}\frac{(-1)^kt^{2k}}{(2k)!}
@@ -57,18 +65,18 @@ Istotnie, przesunięcie argumentu o $2k\pi$ zachowuje wartość funkcji, więc z
 
 ## C. Ilorazy i odwrotności
 
-Po pierwszym akapicie o dziedzinach i okresie tangensa i cotangensa, przed twierdzeniem ma1:thm:tan-inverse, dodać poniższy akapit. Okres funkcji o dziedzinie D rozumiemy jako T, dla którego D+T=D i f(t+T)=f(t) dla t w D.
+W pierwszym akapicie o dziedzinach tangensa i cotangensa zastąpić zdanie „Są ciągłe na swoich dziedzinach i mają okres $\pi$.” zdaniem „Są ciągłe na swoich dziedzinach na mocy twierdzenia \ref{ma1:thm:continuity-algebra}, ponieważ mianowniki nie zerują się w tych dziedzinach.” Przed twierdzeniem ma1:thm:tan-inverse dodać poniższy blok:
 
 ```latex
-Z parzystości cosinusa i nieparzystości sinusa wynika, że tangens i cotangens są nieparzyste. Ich dziedziny są symetryczne względem zera. Przesunięcie argumentu o $\pi$ zachowuje obie dziedziny i zmienia znaki licznika i mianownika każdego ilorazu, więc $\pi$ jest okresem obu funkcji. Jest to ich najmniejszy dodatni okres. Istotnie, jeżeli $T>0$ jest okresem tangensa, to $\tan T=\tan0=0$ i $\cos T\ne0$, stąd $\sin T=0$, czyli $T\in\pi\Z$. Jeżeli $T>0$ jest okresem cotangensa, to $\cot(\pi/2+T)=\cot(\pi/2)=0$ i $\sin(\pi/2+T)\ne0$. Zatem $\cos(\pi/2+T)=0$, czyli $\pi/2+T\in\pi/2+\pi\Z$. Ponownie $T\in\pi\Z$. W obu przypadkach dodatni okres jest więc nie mniejszy niż $\pi$.
+Z parzystości cosinusa i nieparzystości sinusa wynika, że tangens i cotangens są nieparzyste. Ich dziedziny są symetryczne względem zera. Dla funkcji $f:D\to\R$ okresem nazywamy liczbę $T$, dla której $D+T=D$ i $f(t+T)=f(t)$ dla każdego $t\in D$, gdzie $D+T=\{t+T:t\in D\}$. Przesunięcie argumentu o $\pi$ zachowuje obie dziedziny i zmienia znaki licznika i mianownika każdego ilorazu, więc $\pi$ jest okresem obu funkcji. Jest to ich najmniejszy dodatni okres. Istotnie, jeżeli $T>0$ jest okresem tangensa, to $\tan T=\tan0=0$ i $\cos T\ne0$, stąd $\sin T=0$, czyli $T\in\pi\Z$. Jeżeli $T>0$ jest okresem cotangensa, to $\cot(\pi/2+T)=\cot(\pi/2)=0$ i $\sin(\pi/2+T)\ne0$. Zatem $\cos(\pi/2+T)=0$, czyli $\pi/2+T\in\pi/2+\pi\Z$. Ponownie $T\in\pi\Z$. W obu przypadkach dodatni okres jest więc nie mniejszy niż $\pi$.
 
-Jeżeli $\cos u$, $\cos v$ i $\cos(u+v)$ są niezerowe, to
+Dla $u,v\in\R$, jeżeli $\cos u$, $\cos v$ i $\cos(u+v)$ są niezerowe, to
 \[
  \tan(u+v)=\frac{\tan u+\tan v}{1-\tan u\tan v}.
 \]
 Wzory dodawania \ref{ma1:thm:trig-addition} pozwalają zapisać iloraz $\sin(u+v)/\cos(u+v)$, po podzieleniu licznika i mianownika przez $\cos u\cos v$, w podanej postaci. Mianownik $1-\tan u\tan v$ jest niezerowy, ponieważ jest równy $\cos(u+v)/(\cos u\cos v)$.
 
-Jeżeli $\sin u$, $\sin v$ i $\sin(u+v)$ są niezerowe, to
+Dla $u,v\in\R$, jeżeli $\sin u$, $\sin v$ i $\sin(u+v)$ są niezerowe, to
 \[
  \cot(u+v)=\frac{\cot u\cot v-1}{\cot u+\cot v}.
 \]
@@ -115,4 +123,4 @@ Dla $f$ równej kolejno $\sin,\cos,\tan,\cot$ niech $I$ oznacza odpowiedni przed
 
 ## Kontrola przed audytem
 
-Sprawdzić warunki kryterium Leibniza (znak ogona i indeks pierwszego wyrazu), granice końców przedziałów cotangensa, minimalność okresów na dziedzinach z wyłączeniami, warunki dzielenia w obu wzorach dodawania i zakres każdej tożsamości odwrotności. Sprawdzić wszystkie cele odsyłaczy i zachowanie wszystkich etykiet AM1-18. Nie zmieniono źródeł TeX; licznik czystych audytów 0/3.
+Sprawdzić warunki kryterium Leibniza (znak ogona i indeks pierwszego wyrazu), granice końców przedziałów cotangensa, minimalność okresów na dziedzinach z wyłączeniami, warunki dzielenia w obu wzorach dodawania i zakres każdej tożsamości odwrotności. Sprawdzić wszystkie cele odsyłaczy i zachowanie wszystkich etykiet AM1-18. Audyt rozwojowy: doprecyzowano ograniczoność sum częściowych zamiast zakładania istnienia sum, przeniesiono definicję okresu dla niepełnej dziedziny do bloku TeX, usunięto powtórzenie zdania o okresie oraz wskazano twierdzenie o ciągłości ilorazu i zakres u,v. Nie zmieniono źródeł TeX; licznik czystych audytów 0/3.
