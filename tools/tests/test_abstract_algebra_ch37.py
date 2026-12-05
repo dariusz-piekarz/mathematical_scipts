@@ -35,7 +35,14 @@ class Structure(unittest.TestCase):
     def test_internal_refs(self):
         labels = set(re.findall(r'\\label\{([^}]+)\}', SRC))
         refs = set(re.findall(r'\\ref\{([^}]+)\}', SRC))
-        self.assertEqual(refs-labels, {'aa:tw:fundamental-symmetric'})
+        owners = {
+            'aa:tw:fundamental-symmetric': '20-wielomiany-symetryczne-i-wzory-viete.tex',
+            'aa:lem:gauss-denominators': '11-pierscienie-wielomianow-i-kryteria-nierozkladalnosci.tex',
+        }
+        self.assertEqual(refs-labels, set(owners))
+        for label, filename in owners.items():
+            source = (ROOT.parents[1] / 'chapters/pl/abstract_algebra' / filename).read_text(encoding='utf-8')
+            self.assertEqual(source.count(r'\label{' + label + '}'), 1)
 
     def test_key_proof_phrases(self):
         for text in ['Lemat Zorna', 'transcendentalny nad $F$',
