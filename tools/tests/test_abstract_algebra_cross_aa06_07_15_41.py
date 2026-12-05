@@ -234,7 +234,8 @@ class PresentationGroupAlgebraInterface(unittest.TestCase):
                              for p in focus),93)
         refs=[m for p in focus for m in re.findall(
             r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}",source[p])]
-        self.assertEqual(sum(len(re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}",core[p])) for p in focus),41)
+        # AA-06 nilpotent Sylow product now explicitly cites the product-subgroup lemma.
+        self.assertEqual(sum(len(re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}",core[p])) for p in focus),42)
         self.assertFalse(set(refs)-set(labels),set(refs)-set(labels))
         for item in (
             "aa:tw:presentation-universal","aa:prz:presentations-basic",
