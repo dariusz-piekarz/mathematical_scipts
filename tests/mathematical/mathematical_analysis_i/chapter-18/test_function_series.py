@@ -38,9 +38,19 @@ class FunctionalSeriesTest(unittest.TestCase):
         aliases = {(x["old_document"], x["old_label"]): (x["target_document"], x["target_label"])
                    for x in data["qualified_label_aliases"]}
         mapping = json.loads((ROOT / "catalog/am1_function_series_insertion.json").read_text(encoding="utf-8"))
+        extension = json.loads((ROOT / "catalog/am1_series_calculus_approximation_integration.json").read_text(encoding="utf-8"))
+        introduced = extension["introduced_labels"]
+        moved = extension["relocated_labels"]
+        for row in moved:
+            for previous in (row["old_document"], row["historical_document"]):
+                self.assertEqual(aliases[(previous, row["label"])], (row["target_document"], row["label"]))
         for row in mapping["renames"]:
             source = (ROOT / row["to"]).read_text(encoding="utf-8")
             for label in re.findall(r"\\label\{([^}]+)\}", source):
+                if label in introduced.get(row["new_document"], []):
+                    continue
+                if any(m["label"] == label and m["target_document"] == row["new_document"] for m in moved):
+                    continue
                 self.assertEqual(aliases[(row["old_document"], label)], (row["new_document"], label))
 
     def test_telescoping_and_geometric_tail(self):
