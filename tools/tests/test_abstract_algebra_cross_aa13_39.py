@@ -276,8 +276,12 @@ class NoetherianKrullCrossAudit(unittest.TestCase):
                 for f in focus), 41)
         refs = [m for f in focus for m in re.findall(
             r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", sources[f])]
-        self.assertEqual(len(refs), 18)
+        self.assertEqual(len(refs), 19)
         self.assertFalse(set(refs)-set(labels))
+        self.assertIn("aa:tw:gauss-irreducibility", refs)
+        self.assertIn(r"\label{aa:tw:gauss-irreducibility}",
+                      sources["11-pierscienie-wielomianow-i-kryteria-nierozkladalnosci.tex"])
+        self.assertIn(r"\ref{aa:tw:gauss-irreducibility}", sources[focus[1]])
         for lab in ("aa:def:noether-full", "aa:tw:hilbert-basis",
                     "aa:tw:noether-localizations",
                     "aa:def:krull-dimension",
