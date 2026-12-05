@@ -11,6 +11,10 @@ const state = {
 };
 const titleOr = item => item.title || item.subtype || item.kind || item.id;
 const tr = s => String(s ?? "");
+// Metadata titles are plain text, unlike the TeX source and math preview.
+// Decode braced carons (and the spaced single-letter TeX form) without
+// touching command names, labels, or the stored source.
+const displayTitle = s => tr(s).replace(/\\v(?:\s*\{([A-Za-z])\}|\s+([A-Za-z]))/g,(_,braced,letter)=>((braced||letter)+"\u030c").normalize("NFC"));
 const crop = (s,n=90) => tr(s).length > n ? tr(s).slice(0,n-1)+"…" : tr(s);
 const toast = message => { $("toast").textContent=message;$("toast").classList.remove("hidden");clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").classList.add("hidden"),3400); };
 function node(tag,attrs={},text){const el=document.createElement(tag);for(const [key,value] of Object.entries(attrs)){if(key==="className")el.className=value;else if(key==="title")el.title=value;else el.setAttribute(key,value);}if(text!==undefined)el.textContent=tr(text);return el;}
@@ -124,7 +128,7 @@ function renderTree(){
         const caret=node("button",{className:"chev",title:(isExpanded?"Zwiń":"Rozwiń")+" strukturę rozdziału","aria-label":(isExpanded?"Zwiń ":"Rozwiń ")+m.id,"aria-expanded":String(isExpanded)},isExpanded?"▾":"▸");
         caret.style.border="0";caret.style.background="transparent";caret.style.padding="0";
         caret.addEventListener("click",e=>{e.stopPropagation();expandOutlineFromCaret(m.id);});
-        const trigger=node("button",{className:"module-name",title:m.title},crop(m.title,72));
+        const trigger=node("button",{className:"module-name",title:displayTitle(m.title)},crop(displayTitle(m.title),72));
         trigger.style.cssText="border:0;background:none;text-align:left;padding:0;color:inherit;cursor:pointer";
         trigger.addEventListener("click",()=>{openModule(m.id);if(state.granularity!=="module"&&!state.expandedModules.has(m.id))toggleModule(m.id);});
         line.append(caret,node("span",{className:"module-id",title:m.id},m.display_id||m.id),trigger);group.append(line);
@@ -134,8 +138,8 @@ function renderTree(){
           const key=JSON.stringify([m.id,state.granularity]);
           const {items,page,totalPages,total,start}=outlinePage(rows,state.granularity,outlinePages.get(key));
           for(const e of items){
-            const line=node("button",{className:"outline-row"+(state.currentEntity===e.id?" active":""),role:"treeitem",title:e.title||e.excerpt,"data-tree-entity":e.id});
-            line.append(node("span",{className:"outline-type"},typeIcon(e.kind)),node("span",{className:"outline-name"},crop(e.title || e.excerpt || e.kind,73)));
+            const line=node("button",{className:"outline-row"+(state.currentEntity===e.id?" active":""),role:"treeitem",title:displayTitle(e.title||e.excerpt),"data-tree-entity":e.id});
+            line.append(node("span",{className:"outline-type"},typeIcon(e.kind)),node("span",{className:"outline-name"},crop(displayTitle(e.title || e.excerpt || e.kind),73)));
             line.addEventListener("click",()=>openEntity(e.id));branch.append(line);
           }
           if(totalPages>1){
@@ -282,9 +286,9 @@ function createReferenceLink(label,sourceDocument,{caption=null,command='ref',so
       const candidate=result.entity_title||((result.kind==='chapter'||!result.entity_id)?result.title:null);
       // Float placement specifiers are not meaningful reference titles.
       const title=candidate&&/^[!htbpH]+$/.test(candidate.trim())?null:candidate;
-      button.textContent=result.missing?'Brak celu odsyłacza':result.ambiguous?'Wybierz cel odsyłacza':title?'„'+title+'”'+(result.document_id!==sourceDocument?' ('+result.document_id+')':''):(command==='eqref'?'równanie':kinds[result.kind]||'fragment')+' ('+location+')';
+      button.textContent=result.missing?'Brak celu odsyłacza':result.ambiguous?'Wybierz cel odsyłacza':title?'„'+displayTitle(title)+'”'+(result.document_id!==sourceDocument?' ('+result.document_id+')':''):(command==='eqref'?'równanie':kinds[result.kind]||'fragment')+' ('+location+')';
     }
-    button.title=(result.missing?'Brak etykiety w indeksie':result.ambiguous?'Etykieta występuje w kilku rozdziałach':(result.entity_title||result.title||'Fragment')+' · '+location)+'\nEtykieta: '+label;
+    button.title=(result.missing?'Brak etykiety w indeksie':result.ambiguous?'Etykieta występuje w kilku rozdziałach':displayTitle(result.entity_title||result.title||'Fragment')+' · '+location)+'\nEtykieta: '+label;
     if(typeof window.renderMathInElement==='function')window.renderMathInElement(button,{delimiters:[{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],macros:previewMacros(caption?sourceDocument:result.document_id),trust:false,throwOnError:true,errorCallback:()=>{}});
   });
   return button;
@@ -328,8 +332,8 @@ function renderReader(){
   $("readerEmpty").classList.add("hidden");$("readerContent").classList.remove("hidden");
   const entity=Boolean(data.entity);const mod=state.modules.find(m=>m.id===state.currentModule);
   $("docBreadcrumb").textContent=(mod?.domain||data.domain||"")+" / "+(mod?.display_id||state.currentModule)+(entity?" / "+data.entity.kind:"");
-  $("docTitle").textContent=entity?(data.entity.title||data.module_title||data.entity.kind):(data.module.title);
-  $("docMeta").textContent=entity?`Wiersze ${data.entity.start_line}–${data.entity.end_line} · ${data.module_title}`:"Pełny moduł · "+data.module.path;
+  $("docTitle").textContent=displayTitle(entity?(data.entity.title||data.module_title||data.entity.kind):data.module.title);
+  $("docMeta").textContent=entity?`Wiersze ${data.entity.start_line}–${data.entity.end_line} · ${displayTitle(data.module_title)}`:"Pełny moduł · "+data.module.path;
   $("readSize").textContent=(data.full_length||0).toLocaleString("pl-PL")+" znaków";
   $("showFull").classList.toggle("hidden",!data.truncated);
   const firstLine=entity?data.entity.start_line:1;
@@ -566,12 +570,12 @@ async function previewLabel(label,anchor,sourceDocument=null){
       body.append(node("h3",{},"Etykieta występuje w kilku rozdziałach"));
       body.append(node("p",{className:"tip-meta"},`${label} · wybierz właściwy rozdział`));
       for(const choice of result.candidates){
-        const target=node("button",{className:"ref-choice"},`${choice.document_id}: ${choice.title} (wiersz ${choice.line})`);
+        const target=node("button",{className:"ref-choice"},`${choice.document_id}: ${displayTitle(choice.title)} (wiersz ${choice.line})`);
         target.addEventListener("click",()=>{closeTip();if(choice.entity_id)openEntity(choice.entity_id);else openLabel(choice.document_id+'::'+label);});
         body.append(target);
       }
     }else{
-      body.append(node("h3",{},result.entity_title || result.title || label));
+      body.append(node("h3",{},displayTitle(result.entity_title || result.title || label)));
       body.append(node("p",{className:"tip-meta"},`${label} · ${result.document_id} · wiersz ${result.line}`));
       const preview=node("div",{className:"tip-code"});
       body.append(preview);
@@ -666,7 +670,7 @@ async function performSearch(q){
     list.append(graphButton);
     if(!result.items.length)list.append(node("p",{className:"empty-sub"},"Nie znaleziono dopasowań."));
     for(const e of result.items){
-      const b=node("button",{className:"search-hit"});b.append(node("strong",{},crop(e.title||e.excerpt,95)),node("small",{},`${e.document_id} · ${e.kind} · wiersz ${e.start_line}`));
+      const b=node("button",{className:"search-hit"});b.append(node("strong",{},crop(displayTitle(e.title||e.excerpt),95)),node("small",{},`${e.document_id} · ${e.kind} · wiersz ${e.start_line}`));
       b.addEventListener("click",()=>{if(e.kind==="module")openModule(e.id);else openEntity(e.id);dismissSearch();});list.append(b);
     }
     list.classList.remove("hidden");
@@ -692,7 +696,7 @@ function renderSelection(){
     const line=node("div",{className:"selection-item"});const info=node("div");
     const kind=x.kind==="module"?"Rozdział":x.kind==="lines"?"Wycinek wierszy":"Obiekt";
     const ref=x.kind==="lines"?("wiersze "+x.start_line+"–"+x.end_line):x.id;
-    info.append(node("strong",{},x.title),node("small",{},kind+" · "+x.module+" · "+ref));
+    info.append(node("strong",{},displayTitle(x.title)),node("small",{},kind+" · "+x.module+" · "+ref));
     const controls=node("div",{className:"selection-controls"});
     const up=node("button",{title:"Przesuń wyżej","aria-label":"Przesuń wyżej"},"↑");
     up.disabled=index===0;up.addEventListener("click",()=>moveSelected(key,-1));
@@ -867,7 +871,7 @@ async function loadGlobalGraphCoverage(){
     const chapters=data.chapters.filter(c=>!c.cross_incoming&&!c.cross_outgoing);
     queue.append(node("summary",{},`Rozdziały bez powiązań między dziedzinami (${chapters.length})`));
     for(const c of chapters){
-      const b=node("button",{type:"button"},`${c.id} · ${c.title}${c.isolated?" · izolowany":""}`);
+      const b=node("button",{type:"button"},`${c.id} · ${displayTitle(c.title)}${c.isolated?" · izolowany":""}`);
       b.addEventListener("click",()=>openModule(c.id));
       const line=node("div");line.append(b);queue.append(line);
     }
@@ -924,7 +928,7 @@ async function findPath(){
     const box=$("pathResult");box.replaceChildren();
     if(!data.found){box.textContent="Nie istnieje ścieżka złożona z jawnych odsyłaczy między tymi modułami.";return;}
     box.append(document.createTextNode("Ścieżka o długości "+data.steps.length+": "));
-    data.modules.forEach((m,i)=>{if(i)box.append(document.createTextNode(" → "));const btn=node("button",{title:m.title},m.id);btn.addEventListener("click",()=>openModule(m.id));box.append(btn);});
+    data.modules.forEach((m,i)=>{if(i)box.append(document.createTextNode(" → "));const btn=node("button",{title:displayTitle(m.title)},m.id);btn.addEventListener("click",()=>openModule(m.id));box.append(btn);});
   }catch(e){if(epoch===state.pathEpoch && $("pathFrom").value.trim()===source && $("pathTo").value.trim()===target)toast(e.message);}
 }
 
@@ -1090,7 +1094,7 @@ function renderConceptEvidence(data){
     if(!entries.length)section.append(node("p",{className:"concept-empty"},"Brak poświadczonych wystąpień w aktualnym indeksie."));
     for(const item of entries){
       const button=node("button",{className:"concept-occurrence"});
-      button.append(node("strong",{},item.module+" · "+(item.label||item.module_title)));
+      button.append(node("strong",{},item.module+" · "+(item.label||displayTitle(item.module_title))));
       button.append(node("small",{},item.domain+" · wiersz "+item.line+" · „"+item.matched+"”"));
       button.append(node("span",{},item.snippet));
       button.addEventListener("click",()=>openConceptNode(item));
