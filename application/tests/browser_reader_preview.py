@@ -13,6 +13,14 @@ with sync_playwright() as pw:
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto(URL, wait_until='networkidle')
+    # TeX accents must render in metadata as well as in the actual chapter body.
+    page.evaluate("() => openModule('AT-10')")
+    page.locator('#docTitle').filter(has_text='Čecha').wait_for(timeout=60000)
+    page.locator('#simplified h2').filter(has_text='Čecha').wait_for(timeout=60000)
+    assert page.evaluate(r"() => displayTitle('\\v{C}echa')") == 'Čecha'
+    assert page.evaluate(r"() => displayTitle('\\vec{C} \\varphi')") == r'\vec{C} \varphi'
+    assert page.evaluate(r"() => displayTitle('\\v{c} \\v S')") == 'č Š'
+    print('AT-10: caron in metadata and reader heading OK', flush=True)
     # AM2-28 must work through the actual indexed reader route, before other figure tests.
     page.evaluate("() => openModule('AM2-28')")
     am28 = page.locator('#simplified')
