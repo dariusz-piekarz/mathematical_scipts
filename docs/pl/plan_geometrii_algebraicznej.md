@@ -42,5 +42,13 @@ Zachować rozdziały 00–10: pierścienie, geometria afiniczna i rzutowa, osobl
 40. Pochodna geometria algebraiczna.
 42. Geometria niearchimedesowa: przestrzenie sztywne, Berkovicha i adyczne.
 
+## Koordynacja ALG-20 (06.12.2026)
+
+**Aktywny przydział:** jeden czat wskazany przez użytkownika do scalenia i dalszej realizacji ALG-20 (rozmowa, w której wykryto równoległe dopisywanie do tego rozdziału). Pozostałe sesje mają wstrzymać zapisy do ALG-20; nie rozpoczynać ALG-21 przed uzgodnionym przekazaniem. Nie jest to blokada techniczna. Dotychczasowe równoległe commity zachowujemy jako historię; nie wykonujemy automatycznego revertu.
+
+**Granice rozdziałów:** ALG-20 jest właścicielem podstaw schematów grupowych, reprezentacji i działań algebraicznych, orbit i ilorazów jednorodnych, radykałów, reduktywności, podgrup Borela i parabolicznych, maksymalnych torów, struktury pierwiastkowej, rozkładu Bruhata i rozkładu Leviego. Podstawowe komórki Schuberta i ich domknięcia pozostają tutaj jako geometria przestrzeni jednorodnych; rachunek przecięć i enumeratywny rachunek Schuberta należą do ALG-36. Geometria toryczna (stożki, wachlarze, wielościany) należy do ALG-21, ilorazy GIT do ALG-26. Nie powielać abstrakcyjnej teorii algebr Liego (LIE) ani ogólnej teorii reprezentacji. Nie rozszerzać samodzielnie planu o nowe rozdziały.
+
+**Kolejność:** najpierw uzgodnienie istniejącego szkicu ALG-20, usunięcie powtórzeń z zachowaniem etykiet, uporządkowanie zależności i sprawdzenie brakujących wyników w ustalonym zakresie. Następnie zakończenie tworzenia, audyt naprawczy, stabilizacja (+2), odbiór E3/DG-01, integracja i odbiór techniczny. Globalny audyt całego ALG dopiero po zakończeniu uzgodnionej rozbudowy.
+
 ## Zasady realizacji
 Najpierw inwentaryzacja sekcji i dowodów obecnych rozdziałów, zwłaszcza 04–10. Nie dublować Spec, Proj, płaskości, kohomologii Čecha, Riemanna–Rocha, dywizorów, GAGA, Hodge'a ani programu modeli minimalnych powierzchni. Korzystać z algebry abstrakcyjnej (moduły, lokalizacje, algebra przemienna, Galois, reprezentacje), teorii kategorii (Yoneda, sprzężenia, kategorie abelowe i funktory pochodne), topologii algebraicznej (kohomologia, dualności, ciągi spektralne), geometrii różniczkowej (wiązki, klasy charakterystyczne), algebry liniowej (tensory, Grassmanniany), logiki (teoria modeli ciał) i analizy funkcjonalnej. Zachować kanoniczne etykiety, współdzielić rozdziały lub stosować odsyłacze. Ustalić ostateczną numerację i zależności przed integracją tomów. Priorytet: pełna teoria schematów w duchu Hartshorne'a i Grothendiecka. Każdy rozdział: szczegółowe dowody, przykłady, kontrprzykłady, rysunki, audyty do stabilizacji, niezależny audyt kontrolny, CI i inspekcja PDF. Zapis planu nie oznacza implementacji ani stabilizacji.
