@@ -143,3 +143,5 @@ W funkcjach elementarnych odwołać się do ogólnej teorii dla exp, sin i cos b
 05.12.2026 — pełny odczyt naprawczy projektu ciągów i szeregów funkcyjnych (14 dowodów, 8 przykładów, 1 rysunek). [Raport](../../audits/mathematical_analysis_i/2026-12-05-AM1-szeregi-funkcyjne-audyt-naprawczy-01.md); aktualny blob 61b585fe2af4a3753679e4d8f7e4445cf19a7034, stabilizacja 0/2, bez integracji.
 
 05.12.2026 — pierwszy czysty odczyt stabilizacyjny: 1/2, projekt rozdziału 61b585fe2af4a3753679e4d8f7e4445cf19a7034, połączenia 441f8ba4cf89708e339df3a0a53f8eb346383627. [Raport](../../audits/mathematical_analysis_i/2026-12-05-AM1-szeregi-funkcyjne-stabilizacja-01.md). Bez integracji.
+
+05.12.2026 — drugi czysty odczyt stabilizacyjny 2/2 na niezmienionych blobach, [raport](../../audits/mathematical_analysis_i/2026-12-05-AM1-szeregi-funkcyjne-stabilizacja-02.md). Bez integracji; sceptyczny odbiór E3/DG-01 otwarty.
