@@ -48,15 +48,31 @@ class TopologyChapterSevenEightTests(unittest.TestCase):
                             "\n".join(self.texts.values()))
         self.assertEqual(len(labels), len(set(labels)))
 
-    def test_all_references_resolve_in_first_eight_chapters(self):
+    def test_all_references_resolve_in_first_eight_chapters_or_explicit_forward_target(self):
         declared = set(re.findall(
             r"\\label\s*\{([^}]+)\}", "\n".join(self.texts.values())))
+        # AT-08 announces the additive de Rham theorem without using it
+        # as a premise. Verify this forward reference against AT-09,
+        # not against an unchecked allowlist.
+        forward_target = "thm:de-rham"
+        next_files = sorted(AT.glob("09-*.tex"))
+        self.assertEqual(len(next_files), 1)
+        next_file = next_files[0]
+        next_text = next_file.read_text(encoding="utf-8-sig")
+        self.assertEqual(re.findall(
+            r"\\label\s*\{([^}]+)\}", next_text).count(forward_target), 1)
+        self.assertNotIn(forward_target, declared)
+        book = BOOK.read_text(encoding="utf-8-sig")
+        self.assertIn(
+            r"\input{../../chapters/pl/algebraic_topology/" + next_file.name + "}",
+            book)
         for num in ("07", "08"):
             refs = re.findall(
                 r"\\(?:ref|eqref|autoref|pageref|nameref)\s*\{([^}]+)\}",
                 self.texts[num])
             self.assertGreater(len(refs), 0)
-            self.assertEqual(set(refs) - declared, set())
+            allowed = {forward_target} if num == "08" else set()
+            self.assertEqual(set(refs) - declared, allowed)
 
     def test_no_external_assets_balanced_environments(self):
         for num, num_figs in (("07", 2), ("08", 1)):
