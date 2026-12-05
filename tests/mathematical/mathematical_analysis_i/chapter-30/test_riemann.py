@@ -196,7 +196,11 @@ class Chapter29(unittest.TestCase):
         self.assertEqual(owners[original], ["20-funkcje-patologiczne.tex"])
         self.assertEqual(owners[riemann], ["30-calka-riemanna.tex"])
         source = (chapters / owners[riemann][0]).read_text(encoding="utf8")
-        self.assertIn(r"\ref{ma1:ex:thomae-riemann}", source)
+        self.assertIn(r"\ref{ma1:ex:thomae}", source)
+        self.assertIn(r"\begin{przyklad}[Całka Darboux funkcji Thomae'a]" + "\n" + riemann, source)
+        self.assertNotIn(r"\begin{przyklad}[Funkcja Thomae'a]", source)
+        self.assertNotIn(r"\ref{ma1:ex:thomae-riemann}", source)
+        self.assertNotIn("Ustalmy $a\\in\\R$ i $\\varepsilon>0$. Wybierzmy całkowite", source)
 
     def test_figure_source(self):
         s=(Path(__file__).resolve().parents[4] /
