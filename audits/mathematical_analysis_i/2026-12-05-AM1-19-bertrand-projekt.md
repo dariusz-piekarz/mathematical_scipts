@@ -1,0 +1,9 @@
+# AM1-19 — projekt logarytmicznej postaci kryterium Bertranda
+
+Projekt drafts/pl/mathematical_analysis_i/bertrand-postac-logarytmiczna.tex, blob 8eeb398884124a4b11a0e3cee7f0c1d2a3d8ac62, commit c20d84dc0e96f579576a34836518bfe77a7ae6aa. Baza AM1-19 bf25b4a0efe576a185b3adfb80a29f90df5c6cc6; AM1-09 fe2c07ea2993a63faf44bb26f20d490c59e223a4; AM1-08 1af2ecf738f6386d1f96cf56479f3bae98cd3f0c.
+
+Miejsce włączenia po dowodzie ma1:thm:elementary-limits. Lemat H_n/log n→1 przez sumowanie nierówności z podstawowej granicy logarytmicznej i teleskopowanie. Wniosek Bertranda przez porównanie progów pod mnożeniem przez dodatni ciąg zbieżny do 1, także dla nieograniczonych ciągów i granic rozszerzonych. Przykłady z AM1-09 są wykorzystane przez odsyłacze i uzasadnienie zachowania ich skończonych granic, bez dodawania duplikatów. Nie użyto pochodnych ani całek. Statyczna kontrola dziewięciu różnych odsyłaczy i dwóch deklaracji względem dostępnych wcześniejszych rozdziałów/miejsca wstawienia: 0 braków, 0 lokalnych kolizji, zagnieżdżenie środowisk poprawne. Projekt nie jest zintegrowany. Stabilizacja 0/2; audyty i odbiór formalny otwarte.
+
+## CI AM1-09
+
+Run 47506346506 to pull_request roboczego PR, celowo pominięty przez if w validate w .github/workflows/mathematical_analysis_i.yml (blob ef0cc5424e45812bf74116465d7c1fef69fa3cdd). Dodano pięć testów regresyjnych (commit e3776cf585968c2b8c496e34d4ee25cef08365e6, blob 2227ec674190b91ac451eb2a767a80ee883838d2), ale AM1 run 47506622124 również SKIPPED. Testów nie uruchomiono lokalnie. Workflow obsługuje workflow_dispatch, lecz obecny konektor nie udostępnia akcji uruchomienia workflow. Potrzebny rzeczywisty push albo ręczny dispatch AM1 na gałęzi biblioteka-matematyczna-iteracja-6. Nie zmieniano warunków CI. Odbiór PDF i formalne statusy AM1-09 nadal otwarte.
