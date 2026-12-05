@@ -44,16 +44,16 @@ class Chapter36(unittest.TestCase):
         chapters=next(b["chapters"] for b in catalog["books"]
                       if b["id"]=="mathematical_analysis_i" and b["language"]=="pl")
         rels=[p.relative_to(ROOT).as_posix() for p in SOURCES]
-        self.assertEqual(len(chapters),36)
+        self.assertEqual(len(chapters),37)
         self.assertFalse(set(chapters) & set(rels))
-        self.assertFalse(any(Path(p).name.startswith(tuple(f"{i:02}-" for i in range(37,44))) for p in chapters))
+        self.assertFalse(any(Path(p).name.startswith(tuple(f"{i:02}-" for i in range(38,44))) for p in chapters))
         rtpc=next(b for b in catalog["books"] if b["id"]=="extended_differentiation_integration")
-        self.assertEqual(len(rtpc["chapters"]),34)
+        self.assertEqual(len(rtpc["chapters"]),29)
         self.assertTrue(set(rels) <= set(rtpc["chapters"]))
-        lebesgue="chapters/pl/mathematical_analysis_i/35-calka-lebesguea.tex"
-        riemann="chapters/pl/mathematical_analysis_i/29-calka-riemanna.tex"
+        lebesgue="chapters/pl/mathematical_analysis_i/36-calka-lebesguea.tex"
+        riemann="chapters/pl/mathematical_analysis_i/30-calka-riemanna.tex"
         self.assertEqual(chapters.count(lebesgue),1)
-        quadrature="chapters/pl/mathematical_analysis_i/36-kwadratury-numeryczne.tex"
+        quadrature="chapters/pl/mathematical_analysis_i/37-kwadratury-numeryczne.tex"
         self.assertEqual(chapters[-2:], [lebesgue, quadrature])
         self.assertLess(chapters.index(riemann), chapters.index(lebesgue))
         self.assertEqual(re.findall(r"\\input\{\.\./\.\./([^}]+)\}",book),chapters)
@@ -112,13 +112,14 @@ class Chapter36(unittest.TestCase):
         import json
         catalog=json.loads((ROOT/"catalog/books.json").read_text(encoding="utf8"))
         book_ids={"ME":"measure_theory",
+                  "GMT":"geometric_measure_theory",
                   "FA":"functional_analysis",
                   "PDE":"partial_differential_equations",
                   "AM2":"mathematical_analysis_ii",
                   "RTPC":"extended_differentiation_integration",
                   "FSG":"function_space_geometry",
                   "AM1":"mathematical_analysis_i"}
-        chapters=[*SOURCES, ROOT/"chapters/pl/mathematical_analysis_i/22-pochodne-wyzsze.tex"]
+        chapters=[*SOURCES, ROOT/"chapters/pl/mathematical_analysis_i/23-pochodne-wyzsze.tex"]
         for chapter in chapters:
             chapter_source=chapter.read_text(encoding="utf8")
             for code,label in re.findall(r"\\atlasref\{([^}]+)::([^}]+)\}",chapter_source):

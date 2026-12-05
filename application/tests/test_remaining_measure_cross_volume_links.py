@@ -35,7 +35,10 @@ EXPECTED = {
 
 class RemainingMeasureCrossVolumeLinks(unittest.TestCase):
     def test_canonical_references_and_graph(self):
-        required = {(canonical_owner(src), lab, canonical_owner(lab.split("::", 1)[0]))
+        am1_owners = {"AM1-19::ma1:thm:cantor-properties": "AM1-20",
+                      "AM1-29::ma1:thm:riemann-darboux-equivalence": "AM1-30",
+                      "AM1-32::ma1:thm:parameter-differentiation": "AM1-33"}
+        required = {(canonical_owner(src), lab, am1_owners.get(lab, canonical_owner(lab.split("::", 1)[0])))
                     for src, labels in EXPECTED.items() for lab in labels}
         self.assertEqual(len(required), 22)
         wanted = {canonical_owner(src) for src in EXPECTED} | {dst for _, _, dst in required}

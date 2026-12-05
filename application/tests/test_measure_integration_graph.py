@@ -21,8 +21,8 @@ class MeasureIntegrationGraphTest(unittest.TestCase):
         # Retired CAL redirects no longer occur in the active graph.
         # Preserve their canonical targets as independent ownership checks.
         migrated_targets = (
-            ("AM1-29", "ma1:thm:darboux-criterion"),
-            ("AM1-29", "ma1:thm:riemann-darboux-equivalence"),
+            ("AM1-30", "ma1:thm:darboux-criterion"),
+            ("AM1-30", "ma1:thm:riemann-darboux-equivalence"),
             ("RTPC-09", "it:thm:rs-integrator-substitution"),
             ("RTPC-04", "ma1:kh:thm:kh-hake"),
             ("RTPC-07", "it:thm:perron-hk"),
