@@ -24,7 +24,8 @@ funkcji $f$, przy czym $f'=g$ na $I$. Jeżeli wszystkie $f_n'$
 są ciągłe, to także $f'$ jest ciągła.
 \end{twierdzenie}
 \begin{proof}
-Dla $m,n$ i $x\ne p$ stosujemy twierdzenie Lagrange'a
+Dla dostatecznie dużych $m,n$ supremum różnicy pochodnych jest skończone z jednostajnej zbieżności względem $g$.
+Dla takich $m,n$ i $x\ne p$ stosujemy twierdzenie Lagrange'a
 \ref{ma1:thm:lagrange} do $f_m-f_n$ na przedziale o końcach
 $p,x$. Funkcja jest ciągła na tym przedziale i różniczkowalna
 w jego wnętrzu. Otrzymujemy
@@ -222,9 +223,62 @@ brzegowych: dla $x=1$ i $x=-1$ wyrazy $nx^{n-1}$ nie dążą do zera.
 % przed poniższymi wnioskami.
 
 \section{Całkowanie ciągów i szeregów funkcyjnych}
-% Tu znajduje się kanoniczne twierdzenie o granicy jednostajnej
-% oraz przykład ma1:ex:parameter-moving-spike z rysunkiem
-% (przeniesienie, nie ponowny dowód).
+\begin{twierdzenie}
+\label{ma1:thm:riemann-uniform-limit}
+Niech $a<b$ i niech $f_n:[a,b]\to\R$ będą całkowalne w sensie Riemanna. Jeżeli $f_n$ dążą jednostajnie do $f$, to $f$ jest całkowalna oraz
+\[
+ \lim_{n\to\infty}\int_a^b f_n(x)\,\dd x
+ =\int_a^b f(x)\,\dd x.
+\]
+\end{twierdzenie}
+\begin{proof}
+Wybierając $n$ tak, by $|f_n-f|\le1$ na $[a,b]$, widzimy, że $f$ jest ograniczona, gdyż $f_n$ jest ograniczona. Ustalmy $\varepsilon>0$. Wybierzmy $n$ tak, by $\sup_{[a,b]}|f_n-f|<\varepsilon/(4(b-a))=:\eta$. Dla każdego podprzedziału $J$ mamy $\sup_J f\le\sup_J f_n+\eta$ i $\inf_J f\ge\inf_J f_n-\eta$. Zatem dla dowolnego podziału $P$
+\[
+ U(f,P)-L(f,P)\le U(f_n,P)-L(f_n,P)+2\eta(b-a).
+\]
+Z całkowalności $f_n$ wybieramy $P$ z różnicą sum mniejszą od $\varepsilon/2$. Wtedy różnica sum dla $f$ jest mniejsza od $\varepsilon$. Kryterium Darboux \ref{ma1:thm:darboux-criterion} daje całkowalność $f$. Z liniowości i oszacowania całki mamy
+\[
+ \left|\int_a^b f_n(x)\,\dd x-\int_a^b f(x)\,\dd x\right|
+ \le (b-a)\sup_{[a,b]}|f_n-f|\longrightarrow0.
+\]
+\end{proof}
+
+\begin{przyklad}
+\label{ma1:ex:parameter-moving-spike}
+Sama zbieżność punktowa nie wystarcza. Dla $n\ge2$ na $[0,1]$ definiujemy
+\[
+ f_n(x)=
+ \begin{cases}
+ n^2x,&0\le x\le1/n,\\
+ 2n-n^2x,&1/n\le x\le2/n,\\
+ 0,&2/n\le x\le1.
+ \end{cases}
+\]
+Wartości na wspólnych końcach zgadzają się, więc $f_n$ jest ciągła. Dla $x=0$ każda wartość jest zerowa, a dla $x>0$ mamy $f_n(x)=0$ od chwili, gdy $n>2/x$. Zatem $f_n\to0$ punktowo. Jednak
+\[
+ \int_0^1 f_n(x)\,\dd x
+ =\left[\frac{n^2x^2}{2}\right]_0^{1/n}
+ +\left[2nx-\frac{n^2x^2}{2}\right]_{1/n}^{2/n}
+ =\frac12+\frac12=1.
+\]
+Maksimum wynosi $n$, więc zbieżność nie jest jednostajna. Granica całek jest różna od całki granicy.
+\end{przyklad}
+\begin{center}
+\begin{tikzpicture}[x=6.5cm,y=.67cm,>=Stealth]
+ \draw[->] (-.03,0)--(1.08,0) node[right] {$x$};
+ \draw[->] (0,-.15)--(0,6.6) node[above] {$y$};
+ \draw[blue!70!black,thick] (0,0)--(.5,2)--(1,0);
+ \draw[teal!70!black,thick] (0,0)--(.25,4)--(.5,0);
+ \draw[orange!85!black,thick] (0,0)--({1/6},6)--({1/3},0);
+ \node[blue!70!black,right] at (.5,2) {$n=2$};
+ \node[teal!70!black,right] at (.25,4) {$n=4$};
+ \node[orange!85!black,right] at ({1/6},6) {$n=6$};
+ \node[below] at (0,0) {$0$};
+ \node[below] at (1,0) {$1$};
+\end{tikzpicture}
+
+\small Rysunek: trójkątne wykresy $f_n$ zwężają się, a ich wysokości rosną. Pole każdego trójkąta wynosi $1$. Dla każdego ustalonego $x$ wartość funkcji ostatecznie znika.
+\end{center}
 
 \begin{wniosek}[Całkowanie szeregu w sensie Riemanna]
 \label{ma1:cor:riemann-termwise-integration}
@@ -267,8 +321,7 @@ drugą równość i jednostajną zbieżność.
 \begin{przyklad}[Całkowanie szeregu geometrycznego]
 \label{ma1:ex:riemann-termwise-integration}
 Na $[0,1/2]$ mamy $|x^n|\le2^{-n}$ dla $n\ge0$.
-Kryterium Weierstrassa daje jednostajną zbieżność do
-$1/(1-x)$. Wyrazy są ciągłe, a więc całkowalne w sensie
+Kryterium Weierstrassa \ref{ma1:thm:weierstrass-test} daje jednostajną zbieżność, a wzór na skończoną sumę geometryczną daje sumę $1/(1-x)$. Wyrazy są ciągłe, a więc całkowalne w sensie
 Riemanna na mocy twierdzenia \ref{ma1:thm:riemann-continuous}. Z wniosku \ref{ma1:cor:riemann-termwise-integration}
 i wzoru Newtona--Leibniza \ref{ma1:thm:newton-leibniz}
 wynika
@@ -301,7 +354,7 @@ więc całkowalne na tym przedziale na mocy twierdzenia
 \ref{ma1:thm:riemann-continuous}. Wniosek
 \ref{ma1:cor:riemann-termwise-integration} stosujemy na
 przedziale o końcach $x_0,x$; dla $x<x_0$ zmieniamy znak
-zgodnie z konwencją orientacji całki. Wzór Newtona--Leibniza
+zgodnie z konwencją orientacji całki. Wzór Newtona--Leibniza \ref{ma1:thm:newton-leibniz}
 dla funkcji pierwotnej $a_n(t-x_0)^{n+1}/(n+1)$ daje
 każdy wyraz żądanego szeregu. Dla $x=x_0$ obie strony są zerowe.
 
