@@ -150,12 +150,29 @@ class TopologyChapterNineTenTests(unittest.TestCase):
 
     def test_cech_neighborhood_proof_controls_all_intersections(self):
         source = self.texts["10"]
-        self.assertIn(r"K_i\subset U_i", source)
-        self.assertIn(r"\bigcap_{i\in I}V_i=\varnothing", source)
-        self.assertIn(r"\varinjlim_{N\supset A}\check H^k(N;G)", source)
-        self.assertIn(r"\mathcal V|_A", source)
+        proof = source.split(r"\label{thm:cech-neighbourhood-v4}", 1)[1]
+        proof = proof.split(r"\end{proof}", 1)[0]
+        # Finite shrinking preserves all simplices, not only pairwise edges.
+        for marker in (
+            r"K_i\subset U_i",
+            r"a_I\in U_I",
+            r"\bigcap_{i\in I}V_i=\varnothing",
+            r"\mathcal V|_A",
+            r"\mathcal V|_P",
+            r"A\subset\operatorname{int}_{S^n}P",
+            r"\varinjlim_{P\supset A}\check H^k(P;G)",
+            r"P'\subset\bigcup_i V_i\subset\operatorname{int}_{S^n}P",
+            r"V_i\subset O_{b(i)}",
+            r"\alpha|_{P'}=0",
+            r"\varinjlim_{P\supset A}H^k(P;G)",
+            r"\varinjlim_{U\supset A}H^k(U;G)",
+            r"\ref{prop:cech-poly-v4}",
+        ):
+            self.assertIn(marker, proof)
+        self.assertIn("podziały barycentryczne", proof)
+        self.assertIn("kofinalne", proof)
         self.assertNotIn(
-            "regularne otoczenie\n$N$ zbioru $A$", source
+            "regularne otoczenie\n$N$ zbioru $A$", proof
         )
 
     def test_solenoids_p2_p3_and_nonexact_inverse_limit(self):

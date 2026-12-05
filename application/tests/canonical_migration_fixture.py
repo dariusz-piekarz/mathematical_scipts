@@ -89,6 +89,10 @@ CAT_TO_KAT = {"CAT-23": "KAT-23", "CAT-24": "KAT-24"}
 # These sources now cite the current chapter explicitly. Keep this table
 # separate from historical owner cutovers: present AA-24 is not old AA-24.
 CURRENT_READING_LITERALS = {
+    ("ALG-17", "AA-39", "aa:tw:krull-quotient-primes"): "AA-23",
+    ("ALG-17", "AA-39", "aa:cor:krull-height-local"): "AA-23",
+    ("ALG-17", "AA-39", "aa:tw:krull-localization-primes"): "AA-23",
+    ("ALG-17", "AA-39", "aa:def:krull-dimension"): "AA-23",
     ("ALG-03", "AA-40", "aa:prz:integral-cusp-normalization"): "AA-24",
     ("ALG-04", "AA-40", "aa:ch:integral-extensions"): "AA-24",
     ("ALG-04", "AA-38", "aa:tw:noether-normalization"): "AA-22",

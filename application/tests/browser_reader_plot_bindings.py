@@ -280,6 +280,48 @@ with sync_playwright() as pw:
     render(source, 'P3-15')
     assert box.locator('[data-plot-id="rp3_16_wick_rotation.html"]').count() == 0
 
+    # AM1-19: the canonical static Euler diagram is the inline anchor.
+    source = chapter(19, 'mathematical_analysis_i')
+    identifier = 'am1_19_complex_exp.html'
+    anchor = next(block for block in re.findall(r'\\begin\{center\}.*?\\end\{center\}', source, re.S)
+                  if 'node[above right] {$e^{u+it}$};' in block)
+    render(anchor, 'AM1-19')
+    inspect(identifier, 'atlas')
+    host = box.locator(f'[data-plot-id="{identifier}"]')
+    assert host.evaluate("""el => el.previousElementSibling?.querySelector('.atlas-tikz-preview') !== null &&
+        el.previousElementSibling?.textContent.includes('Rysunek:')""")
+    host.locator('button').click()
+    frame = host.frame_locator('iframe')
+    plot = frame.locator('#plot[data-ready=true]')
+    plot.wait_for(timeout=60000)
+    controls = frame.locator('input[type="range"]')
+    assert controls.count() == 2
+    for u,q in ((-1,-1),(0,0),(1,.5),(1,1)):
+        controls.nth(0).fill(str(u))
+        controls.nth(1).fill(str(q))
+        plot.evaluate("""(el,[u,q]) => new Promise((resolve,reject) => {
+            const target = [Math.exp(u)*Math.cos(Math.PI*q), Math.exp(u)*Math.sin(Math.PI*q)];
+            let count=0;
+            const check=()=>{
+                const trace=el.data[4];
+                if(Math.abs(trace.x[0]-target[0])<1e-9&&Math.abs(trace.y[0]-target[1])<1e-9)resolve(true);
+                else if(++count>300)reject(new Error('complex exponential controls did not update'));
+                else setTimeout(check,50);
+            };
+            check();
+        })""", [u,q])
+    host.locator('button').click()
+    render(anchor, 'AM1-18')
+    assert box.locator(f'[data-plot-id="{identifier}"]').count() == 0
+    render(source[:32000], 'AM1-19')
+    assert box.locator(f'[data-plot-id="{identifier}"]').count() == 0
+    # Real navigation must load past the default truncation limit.
+    page.evaluate("() => openModule('AM1-19')")
+    box.locator(f'[data-plot-id="{identifier}"]').wait_for(timeout=60000)
+    assert box.locator(f'[data-plot-id="{identifier}"]').count() == 1
+    assert box.locator('section[aria-label="Interaktywne ilustracje Atlasu"]').count() == 0
+    assert page.locator('#showFull').is_hidden()
+
     source20 = chapter(20)
     listing = next(block for block in re.findall(r'\\begin\{lstlisting\}.*?\\end\{lstlisting\}', source20, re.S)
                    if 'at_20_morse_flow.html' in block)

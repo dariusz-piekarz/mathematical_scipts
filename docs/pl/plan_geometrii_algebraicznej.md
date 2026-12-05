@@ -11,8 +11,8 @@ Zachować rozdziały 00–10: pierścienie, geometria afiniczna i rzutowa, osobl
 14. Kohomologia snopów, funktory pochodne, twierdzenia i dualność Serre'a, zmiana bazy. **Włączono do tomu II 04.12.2026; odbiór zintegrowanego CI i PDF otwarty.**
 15. Dywizory Weila i Cartiera, grupy Picarda, snopy refleksyjne. **04.12.2026: włączono dywizory, grupy Picarda i snopy refleksyjne po odbiorze merytorycznym E3/DG-01; CI i PDF tomu II otwarte. Wiązki obfite opracowano w ALG-16.**
 16. Proj, wielomian Hilberta, zanurzenia rzutowe, wiązki obfite. **05.12.2026: włączono do tomu II po merytorycznym 2+1 i sceptycznym odbiorze E3/DG-01; CI i PDF oczekują.**
-17. Geometria lokalna: regularność, normalność, Cohen–Macaulay, Gorenstein.
-18. Rodziny płaskie, degeneracje, podstawy deformacji.
+17. Geometria lokalna: regularność, normalność, Cohen–Macaulay, Gorenstein. **05.12.2026: dodano do tomu II po merytorycznym 2+1 i sceptycznym odbiorze E3/DG-01; dedykowany CI i wizualny odbiór PDF PASS, ponowne potwierdzenie grafu aplikacji oczekuje.**
+18. Rodziny płaskie, degeneracje, podstawy deformacji. **05.12.2026: włączono do tomu II po merytorycznym 2+1 i odbiorze E3/DG-01 (13 przykładów, 34 dowody); CI, graf aplikacji i PDF oczekują.**
 19. Odmiany abelowe, jakobiany, izogenie, polaryzacje, odmiany dualne.
 20. Grupy algebraiczne, reduktywność, działania i przestrzenie jednorodne.
 21. Geometria toryczna, stożki, wachlarze, wielościany.

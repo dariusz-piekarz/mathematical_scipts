@@ -9,7 +9,7 @@ def wait_for_plot(host):
     # independently check formulas, geometry, degeneracies and invariants.
     expected = frame.evaluate('''() => {
         const id = new URLSearchParams(location.search).get('id');
-        const factories = {...globalThis.atlasAM2Figures, ...globalThis.atlasALGFigures,
+        const factories = {...globalThis.atlasAM1Figures, ...globalThis.atlasAM2Figures, ...globalThis.atlasALGFigures,
             ...globalThis.atlasATFigures, ...globalThis.atlasRPFigures};
         const values = [...document.querySelectorAll('select,input[type="range"]')].map(el => Number(el.value));
         const result = factories[id]().compute(values);

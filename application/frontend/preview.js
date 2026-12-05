@@ -14,6 +14,7 @@ function colorPythonListing(pre,source){
 }
 function buildProsePreview(container, source, moduleId) {
   const fragment=document.createDocumentFragment();
+  const complexExpAnchors=new WeakSet();
   // Sticky matching avoids allocating the unconsumed suffix at every token.
   const at=(pattern,text,offset)=>{pattern.lastIndex=offset;return pattern.exec(text);};
   // Match the indexer's semantic environment families (including starred aliases).
@@ -169,14 +170,41 @@ function buildProsePreview(container, source, moduleId) {
           }
           if(!inline)flush();tablePreview(text.slice(i,end),inline?root:parent());i=after;continue;
         }
+        // A print-only minipage keeps a drawing and caption on one PDF page.
+        // Consume its optional positioning/height arguments and mandatory width,
+        // without inserting layout syntax or changing the center plot anchor.
+        if(env==='minipage'){
+          if(command==='begin'){
+            whitespace();
+            while(text[i]==='['){group('[',']');whitespace();}
+            group();
+          }
+          continue;
+        }
         if(inline)continue;
         flush();
-        if(command==='end'){if(parents.length>1)parents.pop();continue;}
+        if(command==='end'){
+          if(parents.length>1){
+            const closed=parents.pop();
+            if(env==='center'&&complexExpAnchors.has(closed)&&!fragment.querySelector('[data-plot-id="am1_19_complex_exp.html"]')){
+              addAtlasPlotHost(parent(),'am1_19_complex_exp.html',moduleId,'atlas');
+            }
+          }
+          continue;
+        }
         if(['tikzpicture','tikzcd','picture'].includes(env)){
           const closing='\\end{'+env+'}', end=text.indexOf(closing,i);
           i=end<0?text.length:end+closing.length;
           const figure=document.createElement('figure');figure.className='preview-figure atlas-tikz-preview';
-          parent().append(figure);loadTikzFigure(figure,text.slice(commandStart,i),moduleId);continue;
+          const figureSource=text.slice(commandStart,i);
+          parent().append(figure);loadTikzFigure(figure,figureSource,moduleId);
+          // AM1-19: bind only the canonical Euler diagram, after its caption.
+          if(end>=0&&env==='tikzpicture'&&atlasPlotModuleId(moduleId)==='AM1-19'&&
+            figureSource.includes('node[above left] {$e^{it}$};')&&
+            figureSource.includes('node[above right] {$e^{u+it}$};')){
+            complexExpAnchors.add(parent());
+          }
+          continue;
         }
         if(['lstlisting','verbatim'].includes(env)){
           const end=text.indexOf('\\end{'+env+'}',i);
@@ -278,6 +306,7 @@ function buildProsePreview(container, source, moduleId) {
 // Only explicitly registered repository figures can be opened.
 // TeX listings are inspected for a literal identifier, never evaluated.
 const ATLAS_AM2_PLOTS=Object.freeze({
+  'AM1-19':'am1_19_complex_exp.html',
   'P1-06':["rp1_06_bernoulli.html","rp1_06_binomial.html","rp1_06_geometric.html","rp1_06_negative_binomial.html","rp1_06_hypergeometric.html","rp1_06_poisson.html","rp1_06_uniform.html","rp1_06_exponential.html","rp1_06_normal.html","rp1_06_gamma.html","rp1_06_chi_square.html","rp1_06_beta.html","rp1_06_student.html","rp1_06_cauchy.html","rp1_06_lognormal.html","rp1_06_fisher.html","rp1_06_weibull.html","rp1_06_laplace.html","rp1_06_pareto.html"],
   'P1-07':'rp1_07_convergence.html',
   'P1-08':'rp1_08_lln.html',
@@ -370,6 +399,7 @@ const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
   'P1-14':'ch:martyngaly'
 });
 const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
+  'am1_19_complex_exp.html':'Zespolona funkcja wykładnicza — obrót i skalowanie',
   'at_21_annulus_field.html':'Pole wektorowe na pierścieniu',
   'at_22_compact_support.html':'Nośnik zwarty',
   'at_22_borel_moore.html':'Łańcuchy lokalnie skończone',

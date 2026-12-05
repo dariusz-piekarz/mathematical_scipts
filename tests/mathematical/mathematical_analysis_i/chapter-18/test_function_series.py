@@ -53,6 +53,18 @@ class FunctionalSeriesTest(unittest.TestCase):
                     continue
                 self.assertEqual(aliases[(row["old_document"], label)], (row["new_document"], label))
 
+    def test_new_post_renumbering_labels_have_no_fabricated_alias(self):
+        extension = json.loads((ROOT / "catalog/am1_series_calculus_approximation_integration.json").read_text(encoding="utf-8"))
+        data = json.loads((ROOT / "application/config/ALIASY_PO_SCALENIACH.json").read_text(encoding="utf-8"))
+        aliases = {(x["old_document"], x["old_label"]) for x in data["qualified_label_aliases"]}
+        mapping = json.loads((ROOT / "catalog/am1_function_series_insertion.json").read_text(encoding="utf-8"))
+        for row in mapping["renames"]:
+            for label in extension["introduced_labels"].get(row["new_document"], []):
+                with self.subTest(document=row["new_document"], label=label):
+                    source = (ROOT / row["to"]).read_text(encoding="utf-8")
+                    self.assertIn(r"\label{" + label + "}", source)
+                    self.assertNotIn((row["old_document"], label), aliases)
+
     def test_telescoping_and_geometric_tail(self):
         for n in range(1, 13):
             for j in range(9):
