@@ -147,3 +147,5 @@ W funkcjach elementarnych odwołać się do ogólnej teorii dla exp, sin i cos b
 05.12.2026 — drugi czysty odczyt stabilizacyjny 2/2 na niezmienionych blobach, [raport](../../audits/mathematical_analysis_i/2026-12-05-AM1-szeregi-funkcyjne-stabilizacja-02.md). Bez integracji; sceptyczny odbiór E3/DG-01 otwarty.
 
 05.12.2026 — sceptyczne potwierdzenie po stabilizacji 2/2; merytorycznie E3/DG-01 PASS dla projektu ciągów i szeregów funkcyjnych i gotowych bloków exp/sin/cos, [raport](../../audits/mathematical_analysis_i/2026-12-05-AM1-szeregi-funkcyjne-potwierdzenie-E3-DG01.md). Następny etap: przygotowanie i weryfikacja atomowej mapy integracji, następnie aktualne CI/PDF i formalne statusy. Bez zmian aktywnego tomu.
+
+05.12.2026 — integracja nowego AM1-18, dotychczasowe AM1-18–36 → 19–37. [Mapa](../../catalog/am1_function_series_insertion.json), [raport](../../audits/mathematical_analysis_i/2026-12-05-AM1-szeregi-funkcyjne-integracja.md). Następne bloki: różniczkowanie po AM1-22; całkowanie Riemanna AM1-30, twierdzenie z AM1-33; Lebesgue AM1-36. Aktualne CI i PDF otwarte. Historyczne numery w raportach zachowują znaczenie w starych migawkach.

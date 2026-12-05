@@ -154,7 +154,7 @@ class Chapter33(unittest.TestCase):
 
     def test_figure_sources(self):
         s=(Path(__file__).resolve().parents[4] /
-           "chapters/pl/mathematical_analysis_i/33-zastosowania-rachunku-calkowego.tex").read_text(encoding="utf8")
+           "chapters/pl/mathematical_analysis_i/34-zastosowania-rachunku-calkowego.tex").read_text(encoding="utf8")
         for token in (r"(.48,{.55*.55}) rectangle (.55,.48)",r"ellipse (.29 and 1.45)",r"(1+cos(\x))*cos(\x)"):
             self.assertIn(token,s)
 

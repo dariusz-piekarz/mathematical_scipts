@@ -143,7 +143,7 @@ class Chapter20(TestCase):
 
     def test_differential_position(self):
         source=(Path(__file__).resolve().parents[4] /
-                "chapters/pl/mathematical_analysis_i/20-pochodna.tex").read_text(encoding="utf-8")
+                "chapters/pl/mathematical_analysis_i/21-pochodna.tex").read_text(encoding="utf-8")
         self.assertEqual(source.count(r"\label{ma1:def:differential}"),1)
         self.assertLess(source.index(r"\label{ma1:def:derivative}"),
                         source.index(r"\label{ma1:def:differential}"))
@@ -154,7 +154,7 @@ class Chapter20(TestCase):
 
     def test_differential_diagram_source(self):
         source=(Path(__file__).resolve().parents[4] /
-                "chapters/pl/mathematical_analysis_i/20-pochodna.tex").read_text(encoding="utf-8")
+                "chapters/pl/mathematical_analysis_i/21-pochodna.tex").read_text(encoding="utf-8")
         figure=source.split(r"\begin{tikzpicture}",1)[1].split(r"\end{tikzpicture}",1)[0]
         self.assertIn(r"$\Delta x=dx=h$",figure)
         self.assertIn(r"$\Delta y$",figure)

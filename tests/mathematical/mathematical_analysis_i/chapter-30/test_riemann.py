@@ -193,14 +193,14 @@ class Chapter29(unittest.TestCase):
             source = path.read_text(encoding="utf8")
             for label in owners:
                 owners[label].extend([path.name] * source.count(label))
-        self.assertEqual(owners[original], ["19-funkcje-patologiczne.tex"])
-        self.assertEqual(owners[riemann], ["29-calka-riemanna.tex"])
+        self.assertEqual(owners[original], ["20-funkcje-patologiczne.tex"])
+        self.assertEqual(owners[riemann], ["30-calka-riemanna.tex"])
         source = (chapters / owners[riemann][0]).read_text(encoding="utf8")
         self.assertIn(r"\ref{ma1:ex:thomae-riemann}", source)
 
     def test_figure_source(self):
         s=(Path(__file__).resolve().parents[4] /
-           "chapters/pl/mathematical_analysis_i/29-calka-riemanna.tex").read_text(encoding="utf8")
+           "chapters/pl/mathematical_analysis_i/30-calka-riemanna.tex").read_text(encoding="utf8")
         for token in (r"plot (\x,{\x*\x})",r"\foreach \i in {0,1,2,3}",
                       r"\fill[blue!18]",r"\fill[orange!30]"):
             self.assertIn(token,s)

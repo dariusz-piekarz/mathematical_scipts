@@ -110,7 +110,7 @@ class Chapter26(unittest.TestCase):
 
     def test_figure_source(self):
         s=(Path(__file__).resolve().parents[4] /
-           "chapters/pl/mathematical_analysis_i/26-asymptotyka.tex").read_text(encoding="utf8")
+           "chapters/pl/mathematical_analysis_i/27-asymptotyka.tex").read_text(encoding="utf8")
         for token in (r"plot (\x,{ln(\x)})",r"plot (\x,{\x})",r"plot (\x,{exp(\x/6)})"):
             self.assertIn(token,s)
 

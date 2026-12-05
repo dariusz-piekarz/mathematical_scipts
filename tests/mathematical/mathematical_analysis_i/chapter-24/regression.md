@@ -1,15 +1,14 @@
-# MA1-24 — trwałe kryteria regresyjne
-Testy Python sprawdzają wybrane świadki, tożsamości i kod rysunków; nie zastępują dowodów.
+# MA1-23 — trwałe kryteria regresyjne
+Testy Python sprawdzają świadki i oszacowania w wybranych punktach, nie zastępują dowodów.
 | ID | Etykieta | Kryterium | Metoda |
 |---|---|---|---|
-| MA1-24-001 | ma1:def:stationary-critical | Punkty wewnętrzne, Fermat, końce osobno | semantyczna |
-| MA1-24-002 | ma1:thm:first-derivative-test | Cztery kombinacje znaków (jawne świadki liniowe po obu stronach), ciągłość w punkcie | semantyczna + Python |
-| MA1-24-003 | ma1:ex:critical-nondifferentiable | Moduł i kontrprzykład bez ciągłości | semantyczna + Python |
-| MA1-24-004 | ma1:thm:higher-derivative-extrema | Peano, parzystość, n=1, znak współczynnika | semantyczna + Python |
-| MA1-24-005 | ma1:ex:flat-extrema | Trzy funkcje z tymi samymi pochodnymi w zerze | semantyczna + Python |
-| MA1-24-006 | ma1:prop:asymptote-coefficients | Obie granice, jednoznaczność, oba kierunki, dokładne świadki m=0 i m≠0 | semantyczna + Python |
-| MA1-24-007 | ma1:ex:asymptote-slope-only | Sama granica ilorazu niewystarczająca | semantyczna + Python |
-| MA1-24-008 | ma1:prop:global-extrema-candidates | Zwartość, końce, punkty krytyczne, brak osiągania na otwartym | semantyczna |
-| MA1-24-009 | ma1:ex:variation-rational | Dziedzina, znaki, granice, ekstrema składowych, obraz, brak ekstremów globalnych | semantyczna + Python |
-| MA1-24-010 | ma1:ex:variation-exp | Znaki, granice, asymptoty, obraz, ekstrema lokalne i globalne | semantyczna + Python |
-| MA1-24-011 | ma1:ch:function-variation | Dwa wykresy zgodne z funkcjami i punktami krytycznymi | Python + PDF |
+| MA1-23-001 | ma1:prop:taylor-jet | Jednoznaczność współczynników, rząd 0, definicja na końcach | semantyczna + Python |
+| MA1-23-002 | ma1:thm:taylor-peano | Minimalne założenia, n=0 i 1, indukcja Cauchy'ego na obu stronach | semantyczna + Python |
+| MA1-23-003 | ma1:cor:taylor-peano-unique | Najniższy niezerowy współczynnik | semantyczna |
+| MA1-23-004 | ma1:thm:taylor-remainders | Kasowanie sum (arytmetyka dokładna), n=0, p>=1 także p>n+1, mianownik niezerowy, obie kolejności końców | semantyczna + Python |
+| MA1-23-005 | ma1:cor:taylor-error-bound | Moduł i czynnik silni, x=a | semantyczna + Python |
+| MA1-23-006 | ma1:ex:taylor-exp | Błąd na odcinku i zanik oszacowania | semantyczna + Python |
+| MA1-23-007 | ma1:ex:taylor-trig | Zerowe współczynniki i poprawny rząd oszacowania | semantyczna + Python |
+| MA1-23-008 | ma1:ex:taylor-log | Dziedzina, znaki i osobne ograniczenia na obu stronach | semantyczna + Python |
+| MA1-23-009 | ma1:ex:taylor-flat | Rekurencja wielomianów, oszacowanie wszystkich potęg, pochodne i ciągłość w zerze | semantyczna + Python |
+| MA1-23-010 | ma1:ch:taylor | Rysunek funkcji i wielomianu oraz reszta w x=1 | Python + PDF |

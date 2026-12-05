@@ -172,7 +172,7 @@ class Chapter34(unittest.TestCase):
     def test_erf_figure_samples(self):
         import re
         src=(Path(__file__).resolve().parents[4] /
-             "chapters/pl/mathematical_analysis_i/34-funkcje-specjalne.tex").read_text(encoding="utf8")
+             "chapters/pl/mathematical_analysis_i/35-funkcje-specjalne.tex").read_text(encoding="utf8")
         # Select the labelled erf picture, not the first plot in the chapter.
         pictures=re.findall(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}",src,re.S)
         erf_pictures=[pic for pic in pictures if r"$\operatorname{erf}(x)$" in pic]

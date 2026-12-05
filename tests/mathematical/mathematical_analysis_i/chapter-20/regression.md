@@ -1,22 +1,19 @@
-# MA1-20 — trwałe kryteria regresyjne
-Testy w dokładnej arytmetyce sprawdzają skończone świadki i tożsamości algebraiczne; nie zastępują dowodów istnienia granic.
+# MA1-19 — trwałe kryteria regresyjne
+Testy Python w dokładnej arytmetyce sprawdzają skończone świadki i etapy konstrukcji. Nie zastępują dowodów o granicach, zbiorach nieskończonych ani kategorii Baire'a.
 | ID | Etykieta | Kryterium | Metoda |
 |---|---|---|---|
-| MA1-20-001 | ma1:def:derivative | Punkt wewnętrzny, skończona granica, pochodne jednostronne i warunek ich równości | semantyczna |
-| MA1-20-002 | ma1:def:derivative, ma1:ex:derivative-basic | Sieczna i styczna, iloraz różnicowy wielomianu, zgodność współrzędnych przykładu | semantyczna + Python + PDF |
-| MA1-20-003 | ma1:thm:linear-approximation | Równoważność przybliżenia z resztą o(h), jednoznaczność, ciągłość | semantyczna + Python |
-| MA1-20-004 | ma1:ex:nondifferentiability | Wartość bezwzględna, pierwiastek sześcienny i granica niewłaściwa | semantyczna + Python |
-| MA1-20-005 | ma1:ex:oscillating-derivative-at-zero | Próg alpha>1, świadki dla alpha=1 i alpha<1 | semantyczna + Python |
-| MA1-20-006 | ma1:thm:derivative-algebra | Liniowość, iloczyn, odwrotność, iloraz i lokalna niezerowość mianownika | semantyczna + Python |
-| MA1-20-007 | ma1:cor:integer-power-derivative | Indukcja dodatnich potęg, osobno n=0 oraz ujemne n poza zerem | semantyczna + Python |
-| MA1-20-008 | ma1:thm:chain-rule | Ciągłość funkcji wewnętrznej, reszta przy k=0, brak dzielenia przez k | semantyczna + Python |
-| MA1-20-009 | ma1:thm:inverse-derivative | Punkt wewnętrzny obrazu, ciągłość odwrotności, iniektywność, niezerowa pochodna | semantyczna + Python |
-| MA1-20-010 | ma1:thm:exp-log-derivatives | Granica wykładnicza, log z odwrotności, potęgi i logarytm o podstawie a, przypadki brzegowe x=0 | semantyczna |
-| MA1-20-011 | ma1:thm:trig-derivatives | Wzory dodawania, granice przy zerze, znaki w regule ilorazu | semantyczna + Python |
-| MA1-20-012 | ma1:thm:inverse-trig-derivatives | Przedziały główne, dodatni pierwiastek, pochodne jednostronne niewłaściwe na końcach | semantyczna + Python |
-| MA1-20-013 | ma1:thm:hyperbolic-derivatives | Tożsamość hiperboliczna, wszystkie odwrotności, dziedziny i znaki, brzeg arcosh | semantyczna + Python |
-| MA1-20-014 | ma1:ex:derivative-composition | Dziedzina x^x oraz log(1+x^2), reguły iloczynu i złożenia | semantyczna + Python |
-| MA1-20-015 | ma1:ex:discontinuous-derivative | Pochodna istnieje w zerze, dwa ciągi z wartościami pochodnej -1 i 1 | semantyczna |
-| MA1-20-016 | ma1:def:differential, ma1:thm:linear-approximation | Różniczka jako odwzorowanie liniowe, w sekcji 20.1 przed rysunkiem, dx=Delta x, dy=f'(a)h, Delta y-dy=o(h), także h=0, h<0 i f'(a)=0 | semantyczna + Python (test_differential_vs_finite_increment, test_differential_linearity_and_zero_derivative, test_differential_position) |
-| MA1-20-017 | ma1:def:differential | Rzeczywiste współrzędne A,B,T,P i oznaczenia dx, dy, Delta x, Delta y, r(h) w TikZ; P,T,B mają tę samą odciętą, reszta dla paraboli h²/2 | Python (test_differential_diagram_source) + PDF |
-| MA1-20-018 | ma1:ex:differential-quadratic | Tabela przyrostów i błędów, także h<0, dokładne wartości i stosunek błędu do modułu h | semantyczna + Python (test_differential_table_exact) |
+| MA1-19-001 | ma1:ex:dirichlet | Dwa ciągi z obu stron punktu, wartości 0 i 1, brak granic | semantyczna |
+| MA1-19-002 | ma1:ex:thomae | Ułamek nieskracalny, dodatni mianownik, wartość w 0 | semantyczna + Python |
+| MA1-19-003 | ma1:ex:thomae | Skończony zbiór wyjątków na ograniczonym przedziale, dodatni promień także gdy a należy do zbioru | semantyczna + Python |
+| MA1-19-004 | ma1:ex:oscillatory-darboux | Świadki obu granic jednostronnych, obraz każdego niejednopunktowego przedziału zawierającego 0 równy [-1,1] | semantyczna + Python |
+| MA1-19-005 | ma1:ex:damped-oscillations | Ciągłość z oszacowania, trzy uporządkowane argumenty wykluczają monotoniczność | semantyczna + Python |
+| MA1-19-006 | ma1:def:cantor-set | 2^n rozłącznych przedziałów, długość 3^(-n), suma długości (2/3)^n | semantyczna + Python |
+| MA1-19-007 | ma1:thm:cantor-properties | Domkniętość, trwałość końców, brak izolowanych punktów i puste wnętrze | semantyczna + Python |
+| MA1-19-008 | ma1:thm:cantor-properties | Zstępujące przedziały, iniekcja ciągów binarnych, argument przekątniowy | semantyczna + Python |
+| MA1-19-009 | ma1:thm:cantor-function | Zgodność sklejenia, monotoniczność przybliżeń, trwałość wartości na lukach | semantyczna + Python |
+| MA1-19-010 | ma1:thm:cantor-function | Dokładne przyrosty +/-2^(-n)/6, oszacowanie ogona, zupełność R, ciągłość granicy | semantyczna + Python |
+| MA1-19-011 | ma1:thm:cantor-function | Surjekcja z C przez końce usuniętych przedziałów, lokalna stałość na otwartym gęstym zbiorze | semantyczna |
+| MA1-19-012 | ma1:def:point-oscillation, ma1:thm:continuity-gdelta | Niepusta kula, rozszerzona średnica, równoważność oscylacji zero i ciągłości | semantyczna |
+| MA1-19-013 | ma1:thm:continuity-gdelta | Zawieranie kul, otwartość podpoziomów, G_delta i F_sigma | semantyczna + Python |
+| MA1-19-014 | ma1:cor:no-rational-continuity | Gęstość otwartych zbiorów, usunięcie r_n, zstępujące przedziały i sprzeczność | semantyczna + Python |
+| MA1-19-015 | ma1:ex:thomae, ma1:def:cantor-set, ma1:thm:cantor-function | Rzeczywiste współrzędne w źródle TikZ: pełna lista punktów Thomae'a, 31 odcinków C_0–C_4 z tolerancją zaokrągleń 10^(-8), dokładne wierzchołki F_3 | Python (test_cantor_figure_coordinates) + kontrola wizualna |

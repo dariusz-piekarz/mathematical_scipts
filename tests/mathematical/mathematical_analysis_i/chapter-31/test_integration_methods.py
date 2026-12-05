@@ -142,7 +142,7 @@ class Chapter30(unittest.TestCase):
 
     def test_triangle_source(self):
         s=(Path(__file__).resolve().parents[4] /
-           "chapters/pl/mathematical_analysis_i/30-metody-calkowania.tex").read_text(encoding="utf8")
+           "chapters/pl/mathematical_analysis_i/31-metody-calkowania.tex").read_text(encoding="utf8")
         for token in (r"\coordinate (A) at (3,0)",r"\coordinate (B) at (3,1.8)",
                       r"\sqrt{a^2-x^2}",r"x=a\sin t"):
             self.assertIn(token,s)

@@ -116,7 +116,7 @@ class Chapter28(unittest.TestCase):
 
     def test_figure_source(self):
         s=(Path(__file__).resolve().parents[4] /
-           "chapters/pl/mathematical_analysis_i/28-funkcje-pierwotne.tex").read_text(encoding="utf8")
+           "chapters/pl/mathematical_analysis_i/29-funkcje-pierwotne.tex").read_text(encoding="utf8")
         for token in (r"plot (\x,{\x*\x})",r"plot (\x,{\x*\x+2})",
                       r"plot (\x,{\x*\x-1})","(1,1)","(1,3)","(1,0)"):
             self.assertIn(token,s)

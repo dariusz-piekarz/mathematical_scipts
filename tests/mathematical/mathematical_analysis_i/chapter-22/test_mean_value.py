@@ -103,7 +103,7 @@ class Chapter21(TestCase):
 
     def test_rolle_figure_coordinates(self):
         source=(Path(__file__).resolve().parents[4] /
-                "chapters/pl/mathematical_analysis_i/21-twierdzenia-o-wartosci-sredniej.tex").read_text(encoding="utf-8")
+                "chapters/pl/mathematical_analysis_i/22-twierdzenia-o-wartosci-sredniej.tex").read_text(encoding="utf-8")
         pictures=re.findall(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}",source,re.S)
         self.assertEqual(len(pictures),2)
         coords=re.findall(r"\\fill(?:\[[^\]]+\])? \(([\d.]+),([\d.]+)\) circle",pictures[0])
@@ -123,7 +123,7 @@ class Chapter21(TestCase):
 
     def test_lagrange_figure_coordinates(self):
         source=(Path(__file__).resolve().parents[4] /
-                "chapters/pl/mathematical_analysis_i/21-twierdzenia-o-wartosci-sredniej.tex").read_text(encoding="utf-8")
+                "chapters/pl/mathematical_analysis_i/22-twierdzenia-o-wartosci-sredniej.tex").read_text(encoding="utf-8")
         picture=re.findall(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}",source,re.S)[1]
         coords=re.findall(r"\\fill(?:\[[^\]]+\])? \(([\d.]+),([\d.]+)\) circle",picture)
         points=[(F(x),F(y)) for x,y in coords]

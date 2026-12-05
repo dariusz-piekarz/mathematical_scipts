@@ -122,7 +122,7 @@ class Chapter27(unittest.TestCase):
 
     def test_figure_source(self):
         s=(Path(__file__).resolve().parents[4] /
-           "chapters/pl/mathematical_analysis_i/27-wlasnosci-pochodnych.tex").read_text(encoding="utf8")
+           "chapters/pl/mathematical_analysis_i/28-wlasnosci-pochodnych.tex").read_text(encoding="utf8")
         for token in (r"plot (\x,{(\x-1.5)*(\x-1.5)+.5})",
                       "(.5,1.5)","(1.5,.5)","(2.5,1.5)",
                       r"H'(c)=0"):

@@ -1,20 +1,22 @@
-# MA1-30 — trwałe kryteria regresyjne
-Testy Python sprawdzają skończone świadki, dokładne tożsamości i wybrane pochodne numeryczne; nie zastępują dowodów.
+# MA1-29 — trwałe kryteria regresyjne
+Testy Python sprawdzają skończone świadki, tożsamości i oszacowania; nie zastępują dowodów z kwantyfikatorami.
 | ID | Etykieta | Kryterium | Metoda |
 |---|---|---|---|
-| MA1-30-001 | ma1:thm:integration-by-parts | Reguła iloczynu, istnienie jednej pierwotnej, całkowalne przedłużenia i niezależność od wartości na końcach | semantyczna + Python |
-| MA1-30-002 | ma1:ex:parts-log | Dziedzina x>0, wynik i całka oznaczona | semantyczna + Python |
-| MA1-30-003 | ma1:ex:parts-exp-trig | Normalizacja obu całek, brak niekontrolowanego operowania stałymi | semantyczna + Python |
-| MA1-30-004 | ma1:thm:integration-substitution | Reguła łańcuchowa, ciągłość i C1 w oznaczonej, brak wymagania monotoniczności | semantyczna |
-| MA1-30-005 | ma1:ex:substitution-basic | Zmiana orientacji, równe końce obrazu, nieiniektywność | semantyczna + Python |
-| MA1-30-006 | ma1:thm:partial-fractions | Faktoryzacja rzeczywista z TPA, stopnie i liczba elementów bazy, jawna indukcja zstępująca modulo czynnik, dokładny test rzędu dla mieszanego mianownika | semantyczna + Python |
-| MA1-30-007 | ma1:ex:partial-fractions | Krotność liniowa, wszystkie współczynniki i niezależne stałe | semantyczna + Python |
-| MA1-30-008 | ma1:eq:quadratic-reduction | Kwadrat zupełny, dodatnie d, rekurencja i baza | semantyczna + Python |
-| MA1-30-009 | ma1:ex:quadratic-reduction | Pochodna wyniku dla k=2 | semantyczna + Python |
-| MA1-30-010 | ma1:ex:trigonometric-powers | Parzystość i podstawienia bez odwracania sin/cos | semantyczna + Python |
-| MA1-30-011 | ma1:thm:weierstrass-substitution | Gałęzie, trzy wzory, mianownik, odwrotność | semantyczna + Python |
-| MA1-30-012 | ma1:ex:weierstrass | Pochodna, dziedzina, sztuczna osobliwość, dopasowanie stałych i pochodna w punkcie sklejenia | semantyczna + Python |
-| MA1-30-013 | ma1:ex:trig-root-substitution | Zakres parametru, znak cos, ciągłe przedłużenie i całka po półkolu | semantyczna + Python |
-| MA1-30-014 | ma1:ex:hyperbolic-root-substitution | Dodatnie a, obie gałęzie pierwiastka x²-a², minus dla x<-a | semantyczna + Python |
-| MA1-30-015 | ma1:thm:sine-reduction | Bazy, redukcja o 2, n=4 i całka oznaczona | semantyczna + Python |
-| MA1-30-016 | ma1:ch:integration-methods | Czytelność trójkąta i zgodność z podstawieniem | Python + PDF |
+| MA1-29-001 | ma1:def:riemann-partition, ma1:def:darboux-sums | Średnica, dodatnie długości, jawny przykład obu nieosiąganych kresów | semantyczna + Python |
+| MA1-29-002 | ma1:lem:darboux-refinement | Rozdrobnienie, wspólny podział, porównanie różnych podziałów | semantyczna + Python |
+| MA1-29-003 | ma1:def:riemann-integral, ma1:thm:darboux-criterion | Istnienie kresów, oba kierunki kryterium | semantyczna |
+| MA1-29-004 | ma1:def:riemann-sum, ma1:thm:riemann-darboux-equivalence | Dowolne punkty, k złych przedziałów (wspólne końce nie wymagają rozdrobnienia), oba oszacowania, przybliżanie kresów | semantyczna + Python |
+| MA1-29-005 | ma1:thm:riemann-continuous | Jednostajna ciągłość na domkniętym przedziale | semantyczna |
+| MA1-29-006 | ma1:thm:riemann-monotone | Oba kierunki monotoniczności, teleskopowanie | semantyczna + Python |
+| MA1-29-007 | ma1:thm:riemann-finite-discontinuities | Ograniczoność, jawny wybór promienia i odcinków, izolacja punktów również na końcach | semantyczna + Python |
+| MA1-29-008 | ma1:ex:riemann-dirichlet | Gęstość obu zbiorów, rozbieżne sumy niezależnie od średnicy | semantyczna + Python |
+| MA1-29-009 | ma1:thm:riemann-algebra | Liniowość, oscylacja iloczynu i modułu | semantyczna + Python |
+| MA1-29-010 | ma1:thm:riemann-order | Porządek i ograniczenia, nierówność modułu | semantyczna |
+| MA1-29-011 | ma1:thm:riemann-additivity | Oba kierunki całkowalności, orientacja wszystkich końców | semantyczna + Python |
+| MA1-29-012 | ma1:cor:riemann-finite-changes | Co najwyżej 2k przedziałów, końce podziału, zerowa całka | semantyczna + Python |
+| MA1-29-013 | ma1:thm:riemann-mean-value | Nieujemna waga, osobno całka wagi zero, wartość pośrednia | semantyczna + Python |
+| MA1-29-014 | ma1:ex:riemann-square, ma1:ex:riemann-step | Sumy kwadratów, skok i pojedynczy punkt | semantyczna + Python |
+| MA1-29-015 | ma1:thm:riemann-fundamental | Lipschitz, oba znaki przyrostu, ciągłość w punkcie | semantyczna + Python |
+| MA1-29-016 | ma1:cor:continuous-primitive-existence | Całka na odcinku w otwartym przedziale, normalizacja | semantyczna |
+| MA1-29-017 | ma1:thm:newton-leibniz | Lagrange na każdym odcinku, całkowalność pochodnej, bez pochodnych na końcach | semantyczna + Python |
+| MA1-29-018 | ma1:ch:riemann-integral | Prostokąty Darboux, zgodność wysokości i różnicy | Python + PDF |

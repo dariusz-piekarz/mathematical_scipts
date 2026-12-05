@@ -110,7 +110,7 @@ class Chapter36(unittest.TestCase):
             g=lambda x:f(x)+F(1,100)*(-1)**int(n*x)
             self.assertLessEqual(abs(simpson(f,F(0),F(1),n)-simpson(g,F(0),F(1),n)),F(1,100))
     def test_listing(self):
-        src=(Path(__file__).resolve().parents[4]/"chapters/pl/mathematical_analysis_i/36-kwadratury-numeryczne.tex").read_text(encoding="utf8")
+        src=(Path(__file__).resolve().parents[4]/"chapters/pl/mathematical_analysis_i/37-kwadratury-numeryczne.tex").read_text(encoding="utf8")
         code=re.search(r"\\begin\{lstlisting\}\[style=python\](.*?)\\end\{lstlisting\}",src,re.S).group(1)
         ns={}
         exec(code.split("for n in (4, 8, 16, 32):")[0],ns)

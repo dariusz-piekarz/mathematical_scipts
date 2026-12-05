@@ -1,23 +1,24 @@
-# MA1-34 — trwałe kryteria regresyjne
-Testy Python sprawdzają skończone świadki, tożsamości i przybliżenia numeryczne; nie zastępują dowodów.
+# MA1-33 — trwałe kryteria regresyjne
+Testy Python sprawdzają dokładne tożsamości i skończone świadki przybliżeń; nie zastępują dowodów granicznych ani kontroli PDF.
 | ID | Etykieta | Kryterium | Metoda |
 |---|---|---|---|
-| MA1-34-001 | ma1:def:gamma, ma1:thm:gamma-properties | Dziedzina s>0, niezależne końce, dodatniość, rekurencja i silnia | semantyczna + Python |
-| MA1-34-002 | ma1:thm:gamma-smooth | Majoranty logarytmiczne na obu końcach i indukcja po k | semantyczna + Python |
-| MA1-34-003 | ma1:def:beta | p,q>0, zbieżność i symetria | semantyczna + Python |
-| MA1-34-004 | ma1:thm:beta-recurrence | Dwa wzory i zanik obu wyrazów brzegowych | semantyczna + Python |
-| MA1-34-005 | ma1:eq:beta-scaling-limit | Majoranta e^(-u/2), jawne jednostajne oszacowanie błędu logarytmu, oba ogony | semantyczna + Python |
-| MA1-34-006 | ma1:thm:gamma-euler-limit | Wzór graniczny i indeksy iloczynu | semantyczna + Python |
-| MA1-34-007 | ma1:thm:beta-gamma | Iloraz granic, dodatniość i ostatni czynnik | semantyczna + Python |
-| MA1-34-008 | ma1:thm:beta-trigonometric | Podstawienie sin^2, oba końce, wartość pi | semantyczna + Python |
-| MA1-34-009 | ma1:thm:wallis | Rekurencja, oszacowanie ilorazu i kierunek iloczynu | semantyczna + Python |
-| MA1-34-010 | ma1:thm:gaussian-integral | Dodatni pierwiastek, podstawienie i wartości połówkowe | semantyczna + Python |
-| MA1-34-011 | ma1:def:erf | Normalizacja, parzystość funkcji podcałkowej, nieparzystość erf, ogon erfc | semantyczna |
-| MA1-34-012 | ma1:thm:erf-series-tail | Jednostajna zbieżność szeregu, znaki i względny błąd ogona | semantyczna + Python |
-| MA1-34-013 | ma1:def:fresnel | Normalizacja t^2 i przeskalowanie do pi*t^2/2, pochodne, kryterium Dirichleta | semantyczna + Python |
-| MA1-34-014 | ma1:thm:fresnel-values | Tłumienie, równanie dla Z, iloraz z W i jednostajne ogony w pierwotnej zmiennej | semantyczna + Python |
-| MA1-34-015 | ma1:cor:fresnel-tail | Znaki obu całkowań przez części i reszta 1/(2x^3) | semantyczna + Python |
-| MA1-34-016 | ma1:def:si-ci | Przedłużenie sin(t)/t, dziedziny, znaki pochodnych | semantyczna |
-| MA1-34-017 | ma1:thm:sine-integral-value | Tłumienie, arctan, kontrola ogonów i granica pi/2 | semantyczna + Python |
-| MA1-34-018 | ma1:thm:si-ci-asymptotics | Znaki obu całkowań przez części, reszty, logarytm w zerze | semantyczna + Python |
-| MA1-34-019 | ma1:ch:special-functions | Wykres erf, zgodność punktów zaokrąglonych i asymptot | Python + PDF |
+| MA1-33-001 | ma1:thm:area-between-graphs | Supremum i infimum, wspólna siatka, wewnętrzne i zewnętrzne prostokąty, oscylacje, istnienie pola Jordana | semantyczna + Python |
+| MA1-33-002 | ma1:ex:area-parabola | Pole 1/6 i prostokąt wewnętrzny o poprawnych końcach | semantyczna + Python + PDF |
+| MA1-33-003 | ma1:thm:area-between-graphs | Przecinające się wykresy, moduł różnicy | semantyczna + Python |
+| MA1-33-004 | ma1:def:curve-length | Supremum łamanych, wielokrotność przejścia | semantyczna + Python |
+| MA1-33-005 | ma1:thm:curve-length | Obie nierówności, oszacowanie normy przyrostu, jednostajna ciągłość pochodnej | semantyczna + Python |
+| MA1-33-006 | ma1:ex:circle-length | Okrąg i dwa obiegi, brak utożsamienia drogi z obrazem | semantyczna + Python |
+| MA1-33-007 | ma1:cor:arc-reparametrization | C1, monotoniczność i surjekcja, orientacja, stacjonarny koniec parametryzacji | semantyczna + Python |
+| MA1-33-008 | ma1:thm:rotation-volume | Pierścienie także o równych promieniach, brzeg pola zero, objętość walca, nieujemne promienie, oszacowanie oscylacji kwadratów | semantyczna + Python |
+| MA1-33-009 | ma1:ex:sphere-volume | Objętość kuli 4/3 pi r^3 | semantyczna + Python |
+| MA1-33-010 | ma1:thm:rotation-surface | Pole boczne stożka ściętego, ograniczenie błędu i brak pokrycia | semantyczna + Python |
+| MA1-33-011 | ma1:ex:sphere-surface | Parametryzacja półokręgu, pole sfery | semantyczna + Python |
+| MA1-33-012 | ma1:thm:polar-area | Sektor przez trójkąty, zakres kąta <=2pi, brak nakładania wnętrz | semantyczna + Python |
+| MA1-33-013 | ma1:cor:polar-length | Znoszenie wyrazów mieszanych i prędkość | semantyczna + Python |
+| MA1-33-014 | ma1:ex:cardioid-area | Pole 3pi/2 i zgodność rysunku | semantyczna + Python + PDF |
+| MA1-33-015 | ma1:thm:lamina-moments | Ważone przybliżenia prostokątne, oszacowanie ciągłości całki wewnętrznej, masa dodatnia, momenty ze znakiem także poniżej osi | semantyczna + Python |
+| MA1-33-016 | ma1:ex:triangle-centroid | Obie współrzędne i momenty bezwładności | semantyczna + Python |
+| MA1-33-017 | ma1:thm:pappus-volume | Obszar po jednej stronie osi, wzór z momentu | semantyczna + Python |
+| MA1-33-018 | ma1:thm:pappus-surface | Moment drutu, dodatnia długość, hipotezy powierzchni | semantyczna |
+| MA1-33-019 | ma1:ex:torus-volume | R>r>0, objętość i pole powierzchni torusa | semantyczna + Python |
+| MA1-33-020 | ma1:ch:integral-applications | Trzy rysunki: prostokąt wewnętrzny, pierścień, kardioida | Python + PDF |

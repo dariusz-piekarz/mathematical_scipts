@@ -83,7 +83,7 @@ class Chapter24(unittest.TestCase):
 
     def test_figure_source(self):
         s=(Path(__file__).resolve().parents[4] /
-           "chapters/pl/mathematical_analysis_i/24-przebieg-zmiennosci-funkcji.tex").read_text(encoding="utf8")
+           "chapters/pl/mathematical_analysis_i/25-przebieg-zmiennosci-funkcji.tex").read_text(encoding="utf8")
         self.assertEqual(s.count(r"plot (\x,{\x+1/\x})"),2)
         self.assertIn("domain=.22:4",s)
         self.assertIn("domain=-4:-.22",s)

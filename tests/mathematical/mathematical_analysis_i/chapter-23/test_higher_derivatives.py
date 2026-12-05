@@ -117,7 +117,7 @@ class Chapter22(unittest.TestCase):
 
     def test_figure_source(self):
         source=(Path(__file__).resolve().parents[4] /
-                "chapters/pl/mathematical_analysis_i/22-pochodne-wyzsze.tex").read_text(encoding="utf8")
+                "chapters/pl/mathematical_analysis_i/23-pochodne-wyzsze.tex").read_text(encoding="utf8")
         self.assertIn(r"plot (\x,{\x*\x})",source)
         self.assertIn("(0,0)--(2,4)",source)
         self.assertIn("(0,2)--(2,2)",source)

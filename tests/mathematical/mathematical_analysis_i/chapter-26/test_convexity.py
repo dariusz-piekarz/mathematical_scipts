@@ -132,7 +132,7 @@ class Chapter25(unittest.TestCase):
 
     def test_figure_source(self):
         s=(Path(__file__).resolve().parents[4] /
-           "chapters/pl/mathematical_analysis_i/25-wypuklosc-i-wkleslosc.tex").read_text(encoding="utf8")
+           "chapters/pl/mathematical_analysis_i/26-wypuklosc-i-wkleslosc.tex").read_text(encoding="utf8")
         for token in ("(-1,.8)","(2,2.3)","(.5,.425)","(.5,1.55)",
                       r"plot (\x,{\x*\x*\x})",r"plot (\x,{\x*\x*\x*\x})"):
             self.assertIn(token,s)

@@ -159,7 +159,7 @@ class Chapter32(unittest.TestCase):
 
     def test_figure_source(self):
         s=(Path(__file__).resolve().parents[4] /
-           "chapters/pl/mathematical_analysis_i/32-calki-zalezne-od-parametru.tex").read_text(encoding="utf8")
+           "chapters/pl/mathematical_analysis_i/33-calki-zalezne-od-parametru.tex").read_text(encoding="utf8")
         for token in (r"(0,0)--(.5,2)--(1,0)",r"(0,0)--(.25,4)--(.5,0)",
                       r"(0,0)--({1/6},6)--({1/3},0)"):
             self.assertIn(token,s)

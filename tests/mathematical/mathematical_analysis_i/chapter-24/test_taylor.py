@@ -116,7 +116,7 @@ class Chapter23(unittest.TestCase):
 
     def test_figure_source(self):
         s=(Path(__file__).resolve().parents[4] /
-          "chapters/pl/mathematical_analysis_i/23-twierdzenie-taylora.tex").read_text(encoding="utf8")
+          "chapters/pl/mathematical_analysis_i/24-twierdzenie-taylora.tex").read_text(encoding="utf8")
         self.assertIn(r"plot (\x,{1+\x+\x*\x+\x*\x*\x})",s)
         self.assertIn(r"plot (\x,{1+\x+\x*\x})",s)
         self.assertIn("(1,3)--(1,4)",s)

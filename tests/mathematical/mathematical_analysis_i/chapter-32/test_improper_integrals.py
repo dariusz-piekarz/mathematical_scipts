@@ -138,7 +138,7 @@ class Chapter31(unittest.TestCase):
 
     def test_figure_source_and_area(self):
         s=(Path(__file__).resolve().parents[4] /
-           "chapters/pl/mathematical_analysis_i/31-calki-niewlasciwe.tex").read_text(encoding="utf8")
+           "chapters/pl/mathematical_analysis_i/32-calki-niewlasciwe.tex").read_text(encoding="utf8")
         for token in (r"plot (\x,{1/(\x*\x)})",r"plot (\x,{1/\x})",r"1-1/R"):
             self.assertIn(token,s)
         self.assertEqual(1-F(1,6),F(5,6))

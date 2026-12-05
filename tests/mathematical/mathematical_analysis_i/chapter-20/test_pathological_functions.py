@@ -123,7 +123,7 @@ class Chapter19(TestCase):
 
     def test_cantor_figure_coordinates(self):
         source = (Path(__file__).resolve().parents[4] /
-                  "chapters/pl/mathematical_analysis_i/19-funkcje-patologiczne.tex").read_text(encoding="utf-8")
+                  "chapters/pl/mathematical_analysis_i/20-funkcje-patologiczne.tex").read_text(encoding="utf-8")
         pictures = re.findall(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", source, re.S)
         self.assertEqual(len(pictures),4)
         dots = re.findall(r"\\fill\[blue!65!black\] \(\{(\d+)/(\d+)\},\{1/(\d+)\}\)",pictures[0])

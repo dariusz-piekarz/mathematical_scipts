@@ -1,17 +1,15 @@
-# MA1-28 — trwałe kryteria regresyjne
-Testy Python sprawdzają skończone świadki, tożsamości i wybrane pochodne numeryczne; nie zastępują dowodów.
+# MA1-27 — trwałe kryteria regresyjne
+Testy Python sprawdzają skończone świadki i tożsamości, nie dowodzą twierdzeń o granicach.
 | ID | Etykieta | Kryterium | Metoda |
 |---|---|---|---|
-| MA1-28-001 | ma1:def:primitive | Różniczkowalność na otwartej dziedzinie, równość punktowa | semantyczna |
-| MA1-28-002 | ma1:thm:primitive-uniqueness | Lagrange na odcinku, jedna stała tylko na przedziale | semantyczna + Python |
-| MA1-28-003 | ma1:cor:primitive-normalization | Istnienie i jednoznaczność przy zadanej wartości | semantyczna + Python |
-| MA1-28-004 | ma1:prop:primitive-components | Rozkład zbioru otwartego na maksymalne przedziały, niezależne stałe i normalizacja na jednej składowej | semantyczna + Python |
-| MA1-28-005 | ma1:ex:primitive-log-domain | Pochodna log modułu po obu stronach zera, dwie stałe | semantyczna + Python |
-| MA1-28-006 | ma1:def:indefinite-integral | Rodzina funkcji zamiast liczby, różniczka, rozróżnienie całki oznaczonej | semantyczna |
-| MA1-28-007 | ma1:thm:primitive-linearity | Odtworzenie każdej stałej przy niezerowym współczynniku, osobno obydwa zerowe | semantyczna + Python |
-| MA1-28-008 | ma1:prop:primitive-table | Dziedziny, wykładnik -1 osobno, trygonometryczne i hiperboliczne | semantyczna + Python |
-| MA1-28-009 | ma1:ex:primitive-polynomial | Pochodna i warunek początkowy | semantyczna + Python |
-| MA1-28-010 | ma1:ex:primitive-affine-argument | Niezerowy parametr, 1/a także dla a<0, otwarty przedział przeciwobrazu | semantyczna + Python |
-| MA1-28-011 | ma1:prop:primitive-necessary | Darboux, granice jednostronne, brak pierwotnej dla skoku | semantyczna + Python |
-| MA1-28-012 | ma1:ex:primitive-discontinuous | Istnienie pierwotnej mimo nieciągłości pochodnej | semantyczna + Python |
-| MA1-28-013 | ma1:ch:primitives | Wykresy przesunięte pionowo i równoległe styczne | Python + PDF |
+| MA1-27-001 | ma1:thm:derivative-darboux | Minimum we wnętrzu, oba porządki pochodnych, obraz przedziału | semantyczna + Python |
+| MA1-27-002 | ma1:cor:derivative-no-jumps | Granica jednostronna, również niewłaściwa, musi być równa pochodnej | semantyczna |
+| MA1-27-003 | ma1:ex:darboux-step | Brak wartości pośredniej wyklucza bycie pochodną | semantyczna |
+| MA1-27-004 | ma1:thm:lhopital-zero | Niezerowość g', wykluczenie zera g, CMVT, przejście y do końca | semantyczna + Python |
+| MA1-27-005 | ma1:thm:lhopital-zero | Granice skończone i oba znaki nieskończoności, dokładne świadki czterech kierunków | semantyczna + Python |
+| MA1-27-006 | ma1:thm:lhopital-infinity | Ustalony punkt, dokładna tożsamość, oba znaki mianownika | semantyczna + Python |
+| MA1-27-007 | ma1:thm:lhopital-infinity | Dodatni czynnik, granice niewłaściwe, jawny świadek licznika bez granicy | semantyczna + Python |
+| MA1-27-008 | ma1:ex:lhopital-examples | Ponowne sprawdzenie hipotez przy powtórzeniu reguły | semantyczna + Python |
+| MA1-27-009 | ma1:ex:lhopital-transformations | Iloczyn, potęga, sprzężenie, dziedziny | semantyczna + Python |
+| MA1-27-010 | ma1:ex:lhopital-counterexamples | Kontrprzykład niewłaściwej postaci, brak konieczności granicy pochodnych | semantyczna + Python |
+| MA1-27-011 | ma1:ch:derivative-properties | Rysunek funkcji pomocniczej, minimum i pozioma styczna | Python + PDF |
