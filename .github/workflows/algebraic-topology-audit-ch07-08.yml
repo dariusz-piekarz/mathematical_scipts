@@ -6,6 +6,7 @@ on:
     paths:
       - "chapters/pl/algebraic_topology/07-*.tex"
       - "chapters/pl/algebraic_topology/08-*.tex"
+      - "chapters/pl/algebraic_topology/09-*.tex"
       - "application/tests/test_topology_chapters_07_08.py"
       - ".github/workflows/algebraic-topology-audit-ch07-08.yml"
   workflow_dispatch:
@@ -21,7 +22,7 @@ jobs:
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
             texlive-latex-base texlive-latex-recommended texlive-latex-extra \
             texlive-pictures texlive-lang-polish texlive-fonts-recommended lmodern poppler-utils
-      - name: Assemble eight-chapter dependency-complete audit
+      - name: Assemble audit with prerequisites and AT-09 forward target
         working-directory: books/pl
         run: |
           sed '/^\\begin{document}/,$d' algebraic_topology.tex > audit_at_07_08.tex
@@ -36,6 +37,8 @@ jobs:
           \input{../../chapters/pl/algebraic_topology/06-wyzsze-grupy-homotopii-i-zwiazek-z-homologia.tex}
           \input{../../chapters/pl/algebraic_topology/07-fibracje-i-dlugi-ciag-homotopii.tex}
           \input{../../chapters/pl/algebraic_topology/08-kohomologia-singularna-i-iloczyn-kubkowy.tex}
+          % AT-08 announces the additive de Rham theorem in AT-09.
+          \input{../../chapters/pl/algebraic_topology/09-formy-rozniczkowe-orientacja-i-kohomologia-de-rhama.tex}
           \end{document}
           TEX
       - name: Twice compile LaTeX and fail on broken references or overfull boxes
