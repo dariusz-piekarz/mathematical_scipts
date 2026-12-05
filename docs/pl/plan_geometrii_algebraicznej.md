@@ -13,7 +13,7 @@ Zachować rozdziały 00–10: pierścienie, geometria afiniczna i rzutowa, osobl
 16. Proj, wielomian Hilberta, zanurzenia rzutowe, wiązki obfite. **05.12.2026: włączono do tomu II po merytorycznym 2+1 i sceptycznym odbiorze E3/DG-01; CI i PDF oczekują.**
 17. Geometria lokalna: regularność, normalność, Cohen–Macaulay, Gorenstein. **05.12.2026: dodano do tomu II po merytorycznym 2+1 i sceptycznym odbiorze E3/DG-01; dedykowany CI i wizualny odbiór PDF PASS, ponowne potwierdzenie grafu aplikacji oczekuje.**
 18. Rodziny płaskie, degeneracje, podstawy deformacji. **05.12.2026: włączono do tomu II po merytorycznym 2+1 i odbiorze E3/DG-01 (13 przykładów, 34 dowody); CI, graf aplikacji i PDF oczekują.**
-19. Odmiany abelowe, jakobiany, izogenie, polaryzacje, odmiany dualne.
+19. Odmiany abelowe, jakobiany, izogenie, polaryzacje, odmiany dualne. **05.12.2026: włączono do tomu II po odbiorze merytorycznym (17 przykładów, 53 dowody); formalne E3/DG-01, CI, graf aplikacji i PDF oczekują.**
 20. Grupy algebraiczne, reduktywność, działania i przestrzenie jednorodne.
 21. Geometria toryczna, stożki, wachlarze, wielościany.
 

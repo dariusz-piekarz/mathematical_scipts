@@ -104,12 +104,25 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("ALG-18", "ALG-17", "ga:def:local-regular-sequence"),
             ("ALG-18", "ALG-17", "ga:cor:local-regular-permutation"),
             ("ALG-18", "ALG-12", "ga:st:jacobian-lifting"),
+            ("ALG-19", "ALG-04", "tw:elliptic-group"),
+            ("ALG-19", "ALG-15", "ga:def:picard-group"),
+            ("ALG-19", "ALG-17", "ga:cor:local-regular-cm"),
+            ("ALG-19", "ALG-16", "ga:def:proj-ample"),
+            ("ALG-19", "ALG-16", "ga:def:proj-very-ample"),
+            ("ALG-19", "ALG-16", "ga:thm:proj-hilbert-euler"),
+            ("ALG-19", "ALG-16", "ga:thm:proj-hilbert-dimension"),
+            ("ALG-19", "ALG-14", "ga:cor:serre-projective-scheme"),
+            ("ALG-19", "ALG-16", "ga:lem:proj-coherent-graded-presentation"),
+            ("ALG-19", "ALG-16", "ga:lem:proj-graded-prime-filtration"),
+            ("ALG-19", "ALG-15", "ga:thm:picard-cocycles"),
+            ("ALG-19", "ALG-04", "tw:Pic-div"),
+            ("ALG-19", "ALG-04", "tw:serre-curve"),
             ("TOP-28", "ALG-05", "tw:ga5-smooth-center-model"),
             ("TOP-28", "ALG-09", "tw:ga9-hard-lefschetz"),
             ("TOP-28", "ALG-10", "tw:ga10-index"),
         )
         needed = {canonical_owner(doc) for source, target, _ in expected for doc in (source, target)}
-        needed.update("ALG-%02d" % n for n in range(19))
+        needed.update("ALG-%02d" % n for n in range(20))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
         for book in catalog["books"]:
@@ -153,6 +166,8 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                             ("ALG-18", "ALG-12", "ga:lem:affine-flat"): 2,
                             ("ALG-18", "ALG-12", "ga:thm:smooth-flat-geometric"): 2,
                             ("ALG-18", "ALG-17", "ga:thm:local-regular-graded"): 2,
+                            ("ALG-19", "ALG-04", "tw:elliptic-group"): 3,
+                            ("ALG-19", "ALG-16", "ga:thm:proj-hilbert-dimension"): 2,
                         }
                         self.assertEqual(len(rows), expected_counts.get(
                             (original_source, original_target, label), 1))
