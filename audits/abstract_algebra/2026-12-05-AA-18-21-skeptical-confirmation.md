@@ -20,3 +20,9 @@ Odrębne potwierdzenie na HEAD 0617468df11f78539d781ce6f1d75428513df987 po dwóc
 - Poprawiono dwa testy historycznego AA-37 dla aktualnego AA-21: dokładny zbiór odsyłaczy zewnętrznych rozdziału obejmuje też aa:lem:gauss-denominators, testy sprawdzają unikatową etykietę w AA-11 oraz AA-20. Commity fb3058230b7839dc605a2934edabc68094e77857, b663a642b61580767a0cd95d74aacae8722bd33f. Nie osłabiono kontroli zbioru odsyłaczy.
 - Manifest AA odtworzono przez obliczenie SHA-256 i długości bajtowej wszystkich 26 aktywnych źródeł (UTF-8; test znanego skrótu abc, kontrola zgodności aktualnego drzewa ze sprawdzonymi blobami i katalogiem). Zmieniły się wyłącznie rekordy AA-18–21. Commit cae993a2af9a7679fb1548ae36a0a35d6d3cf64e. Generator Python nie był uruchomiony bezpośrednio; jego algorytm odtworzono i oczekuje weryfikacja CI.
 - Nowe CI 47537320319 (Algebra books validation) i 47537164720 (split regression validation po zmianie obu testów) w toku przy zapisie. Wcześniejszy split CI zawiera również błędy poza AA; nie modyfikowano DT ani ALG. Nie ma jeszcze aktualnego PDF do oględzin. Formalne E3 i DG-01 pozostają otwarte. Historyczne rozbieżności inwentaryzacji innych rozdziałów nadal do uzgodnienia przy globalnym audycie.
+
+## Aktualizacja wyników po zapisaniu napraw
+- 47537164720: oba poprawione testy AA-37 PASS (test_internal_refs, test_labels_and_references). Pełna suita 5396 testów: 3 niepowodzenia, wszystkie odnoszą się do testu FA24_kernel_correspondence_01 (także jego dwóch odziedziczonych uruchomień w DT). Nie są to błędy AA-18–21.
+- Algebra books validation 47537320319: walidacja manifestów PASS, aktualny etap: Install TeX.
+- 47537320405: bramka notacyjna FAIL z powodu nierozstrzygniętego embedding-context w ALG-18, linia 891. Pozostawiono poza zakresem.
+- Odbiór PDF i formalne statusy otwarte.
