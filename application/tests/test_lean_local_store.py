@@ -67,6 +67,22 @@ class LocalStoreTests(unittest.TestCase):
         self.assertTrue(os.fstat(self.fd).st_ino)
         self.assertFalse(r["store_launch_path_observed"])
 
+    def test_case_sensitive_quantization_tag_preserves_safe_component_checks(self):
+        tag = "7b-instruct-q4_K_M"
+        self.manifest_path.rename(self.parent / tag)
+        raw = json.loads(profile(b"weights"))
+        raw["model"] = "fixture:" + tag
+        result = self.verify(json.dumps(raw).encode())
+        self.assertEqual(result["status"], "store_snapshot_verified")
+        self.assertEqual(result["verified_blob_count"], 3)
+        raw["model"] = "fixture:" + tag.lower()
+        self.assertEqual(self.verify(json.dumps(raw).encode())["status"], "blocked")
+        for invalid in ("..", "../q4", "Q4/other", "Q4\\other", "Q4\x00", "Q4%2fother"):
+            raw["model"] = "fixture:" + invalid
+            with self.subTest(tag=invalid), patch.object(store, "_directory") as opened:
+                self.assertEqual(self.verify(json.dumps(raw).encode())["status"], "blocked")
+                opened.assert_not_called()
+
     def test_launch_path_binds_the_verified_root(self):
         result = self.verify(models_path=str(self.root))
         self.assertEqual(result["status"], "store_snapshot_verified")

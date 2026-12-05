@@ -1,6 +1,8 @@
-# Lokalny pilot Lean na Windows — przygotowanie 04.12.2026
+# Lokalny pilot Lean na Windows — aktualizacja 05.12.2026
 
-Status: **prepared_only / blocked**, bez wykonanej inferencji. Pliki w
+Status: **środowisko WSL gotowe do prób / transport testing / inferencja blocked**.
+Nie wykonano inferencji. Szczegółowe dowody znajdują się w dzienniku Atlasu.
+Pliki w
 `config/local_lean_pilot/` są kandydatem do eksperymentu, nie aktywną
 konfiguracją serwera ani zgodą na wykonanie. Adapter `local_model` nadal
 odmawia uruchomienia. Nie zmieniono kanonicznych źródeł TeX/Lean ani rejestru
@@ -10,23 +12,21 @@ zaakceptowanych formalizacji.
 
 - Windows 11 Home, build 26300; około 32 GiB RAM i RTX 3060 Laptop 6 GiB VRAM
   według wcześniejszego pomiaru sprzętu.
-- Po poleceniu użytkownika uruchomiono instalację przez RunAs:
-  **WSL 3.0.5 zainstalowany**, wynik instalatora exit 0. Ponowny odczyt
-  `wsl --status` pokazuje domyślną wersję 2, lecz brak gotowości hypervisora.
-  Nie ma jeszcze zarejestrowanej dystrybucji Ubuntu.
-- Wirtualizacja w firmware, VMMonitorModeExtensions i SLAT są dostępne;
-  HypervisorPresent=false. Podwyższony odczyt/włączenie składnika
-  VirtualMachinePlatform potwierdził State=Enabled i RestartNeeded=true.
-  Ponowne `wsl --install -d Ubuntu-24.04 --no-launch` zakończyło się exit 0
-  z komunikatem, że zmiany wymagają ponownego uruchomienia systemu.
-- Bieżący proces nie ma uprawnień administratora; stałe skrypty instalacyjne
-  uruchomiono przez systemowy mechanizm podniesienia uprawnień. Ollama, Lean i Lake nie są
-  dostępne w jego PATH. To kontrola tej sesji, nie dowód braku wszystkich
-  instalacji w dowolnym miejscu dysku.
-- Obecne natywne próby nadzorcy wymagają Linux, procfs, przestrzeni nazw,
-  seccomp i cgroup v2. Samo zainstalowanie WSL nie potwierdzi tych warunków.
-  Próbę inferencji trzeba dodatkowo zintegrować i zweryfikować; istniejący
-  smoke wykonuje wyłącznie odczyt wersji Ollama.
+- Po potwierdzonym restarcie HypervisorPresent=true. Instalacja
+  `wsl --install -d Ubuntu-24.04 --no-launch` zakończyła się exit 0.
+  Ubuntu 24.04.5 LTS działa w WSL 2 na jądrze
+  `6.18.58.1-microsoft-standard-WSL2`, z systemd i cgroup v2.
+- Utworzono zwykłe konto `atlas`, UID/GID 1000, ustawione jako domyślne
+  dla tej dystrybucji. Nie nadano mu sudo ani hasła; czynności instalacyjne
+  wykonano jawnie przez `wsl -d Ubuntu-24.04 -u root`.
+- Zainstalowano GCC, nagłówki libc, python3-venv, zstd, curl i certyfikaty CA.
+  Nie zainstalowano globalnej usługi Ollama ani nie otwarto portu na hoście.
+- Rzeczywista próba systemd: osobne przestrzenie sieci i IPC, wyłącznie
+  loopback, zerowe capabilities, NoNewPrivs=1, brak typowych urządzeń GPU;
+  odczytano 12 GiB memory.max, swap=0, cpu.max=600000/100000 i pids.max=64.
+  **58 testów PASS bez pominięć**, w tym natywne próby cgroup; filtr seccomp
+  sprawdzony również w nowym wątku i po exec. To dowody tych prób,
+  bez potwierdzenia pełnej izolacji przyszłej inferencji.
 
 ## Kandydat modelu i pochodzenie
 
@@ -35,7 +35,7 @@ ma 4 683 074 048 bajtów wag. Licencję Apache-2.0 deklaruje również
 [oficjalna karta modelu Qwen](https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct).
 To kandydat do pomiaru, bez potwierdzonej jakości formalizacji Lean lub
 zmierzonego zużycia pamięci na tym komputerze. Pierwszy profil przewiduje
-CPU, 12 GiB RAM, 6 wątków, 120 s, wejście do 32 KiB i wyjście do 1024
+CPU, 12 GiB RAM, budżet 6 CPU, 120 s, wejście do 32 KiB i wyjście do 1024
 tokenów. Są to deklaracje wymagające wymuszenia przez nadzorcę. Nie
 zadeklarowano zgodności nadzorcy z GPU ani pełnego zmieszczenia w 6 GiB VRAM.
 
@@ -48,21 +48,76 @@ Przypięte dane pobrane 04.12.2026 z oficjalnego rejestru:
 | Warstwa licencji | `832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e` |
 | Konfiguracja obrazu | `d9bb33f2786931fea42f50936a2424818aa2f14500638af2f01861eb2c8fb446` |
 
-Pobrano mały manifest, konfigurację i tekst licencji; sprawdzono ich SHA
-oraz rozmiary. Wag nie pobrano, więc nie przypisano im kontroli integralności
-lokalnego pliku. Walidator manifestu i profilu przechodzi, zachowując
+Pobrano wszystkie pięć przypiętych blobów, w tym 4 683 074 048 B wag.
+Sprawdzono rozmiary i SHA-256, następnie produkcyjny verify_store potwierdził
+cały magazyn: 5 blobów / 4 683 087 561 B. Magazyn znajduje się w Ubuntu pod
+`/home/atlas/.cache/atlas-pilot/qwen25-coder7b/models`.
+Odrębna próba z rzeczywistymi montowaniami systemd tylko do odczytu
+potwierdziła store_read_only_observed i store_launch_path_observed oraz
+odmowę EROFS przy próbie otwarcia wag do dopisywania. Nie załadowano wag.
+Weryfikacja zachowuje
 `available=false`, `model_verified=false`, `execution_allowed=false` i
-`certificate=false`. Nazwa tagu jest mutowalna; przyszłe pobranie musi
-odpowiadać przypiętemu manifestowi i wszystkim jego warstwom.
+`certificate=false`. Nazwa tagu jest mutowalna; kolejne użycie nadal wymaga
+aktualnej kontroli przypiętego manifestu i wszystkich warstw.
 
 Runtime pozostaje przy [Ollama 0.40.18](https://github.com/ollama/ollama/releases/tag/v0.40.18),
 tak jak istniejący smoke. Archiwum Linux amd64:
 `https://github.com/ollama/ollama/releases/download/v0.40.18/ollama-linux-amd64.tar.zst`,
 SHA-256 `b82649006cb5b54ed1237fa2d1a26a7f939a4fd03150033759acbff7ff315adf`
 według przypięcia w `.github/workflows/ollama-pinned-version-smoke.yml`.
-Nie pobrano ani nie uruchomiono tej binarki lokalnie. Piny bibliotek trzeba
-ustalić na rzeczywistym hoście WSL; pomiarów z GitHub Actions nie wolno
-przepisywać jako pomiaru tego komputera.
+Pobrano archiwum i sprawdzono ten SHA-256 oraz przypięcie binarki
+`73af1097ab335a18600a3937b4e41f16fd29ee341978fa5b3b9ef220f3ec04cd`
+(44 995 632 B). Binarka znajduje się w Ubuntu pod
+`/home/atlas/.cache/atlas-pilot/ollama-0.40.18/dist/bin/ollama`.
+Rzeczywisty exercise_ollama_version z produkcyjnym exec i kontrolą TCP,
+procesu, mapowań, seccomp i cgroup przeszedł dla wersji 0.40.18. Biblioteki
+zmierzono na tym WSL przed startem i sprawdzono przed/po HTTP; nie używano
+pomiarów CI jako pomiaru lokalnego hosta. Pusty magazyn, bez inferencji;
+proces i cgroup zakończone poprawnie.
+
+## Warstwa protokołu i transportu — testing
+
+`backend/lean_local_inference_protocol.py` wiąże profil i pełne wejście przez
+SHA-256, przygotowuje bezstanową kopertę Responses z wyłączonymi narzędziami
+i interpretuje wyłącznie tekst jako niezaufany szkic. Wewnętrzny
+`backend/lean_local_inference_transport.py` przyjmuje wyłącznie świeże,
+połączone gniazdo przekazane przez zaufanego nadzorcę. Nie wykonuje connect,
+DNS, proxy, instalacji, uruchomienia procesu ani ponowień. Kontroluje całe
+żądanie do 32 KiB, nagłówek do 4 KiB, ciało odpowiedzi do 64 KiB, całkowity
+odczyt do 128 KiB i wspólny termin. Obsługuje Content-Length, ograniczony
+chunked bez rozszerzeń/trailerów oraz zamknięcie połączenia. Odrzuca
+niejednoznaczne ramkowanie, zdarzenia SSE, kompresję i odpowiedzi narzędzi.
+
+**14 testów PASS na Windows i WSL** z rzeczywistym lokalnym TCP, lecz
+syntetycznymi odpowiedziami; nie są dowodem zgodności z inferencją Ollama.
+Wymagana jest integracja z nadzorcą wiążącym źródła, proces, model i izolację
+przed/po wymianie oraz formalnie wymagany niezależny odbiór bezpieczeństwa.
+Adapter local_model pozostaje niedostępny. Nie uruchomiono tego transportu
+przeciwko modelowi ani nie wykonano kompilacji kandydatów Lean.
+
+### Obserwacja przed i po wymianie — integracja 05.12.2026
+
+`backend/lean_local_inference_observer.py` łączy transport z obowiązkowymi
+próbkami źródeł, binarki procesu, przestrzeni sieci, limitów cgroup oraz
+przypiętego magazynu tylko do odczytu. Utrzymuje pidfd i własne kopie
+deskryptorów; oryginalne deskryptory pozostają własnością nadzorcy.
+Całe pliki źródłowe są hashowane z limitem 2 MiB i kontrolą nazw/inode,
+bez podążania za dowiązaniami także w katalogach nadrzędnych. Niepowodzenie
+kontroli po HTTP usuwa tekst odpowiedzi z wyniku. Nie ma ponowień.
+
+To wewnętrzna obserwacja zlecana przez zaufany nadzorca, nie launcher ani
+zgoda na wykonanie. Kontrole bibliotek inferencji, IPC/urządzeń, rzeczywistego
+załadowania modelu, egzekwowanie twardych limitów i niezależny odbiór
+pozostają obowiązkiem kompletnego nadzorcy. Próbki nie zapewniają ciągłej
+niezmienności ani wyłączności deskryptora TCP. Adapter i API nadal nie
+uruchamiają modelu.
+
+Lokalna próba WSL połączyła rzeczywiste źródło LST-01, proces Python i jego
+gniazdo TCP, oddzielną przestrzeń sieciową, cgroup oraz dwukrotną weryfikację
+całego pobranego magazynu Qwen tylko do odczytu. Wynik
+ATLAS_WSL_INFERENCE_OBSERVER_NATIVE_PASS, poprawne zakończenie cgroup,
+exit 0. Serwer był syntetycznym serwerem Python; nie załadowano modelu
+i nie uzyskano żadnej formalizacji.
 
 ## Odtworzenie wejść pilota
 
@@ -227,39 +282,34 @@ oceny na dokładnych wejściach. `semantic_review=required`,
 `independent_review=pending`, `execution_allowed=false`, `certificate=false`
 pozostają bez zmian. Nie powstał jeszcze żaden nowy kandydat Lean.
 
-## Krok wymagający działania administratora
+## Uruchomienie zainstalowanego Ubuntu
 
-Według [instrukcji Microsoft](https://learn.microsoft.com/en-us/windows/wsl/install)
-instalację WSL rozpoczyna się w PowerShell uruchomionym jako administrator,
-a następnie ponownie uruchamia komputer. Przygotowana ścieżka używa Ubuntu
-24.04 jako punktu wyjścia do kontroli środowiska:
+Po potwierdzonym restarcie i instalacji z 5 grudnia nie trzeba ponawiać
+instalatora. Powłokę zwykłego użytkownika otwiera polecenie:
 
 ```powershell
-wsl --install -d Ubuntu-24.04
-# Po wymaganym restarcie i utworzeniu konta użytkownika w Ubuntu:
+wsl -d Ubuntu-24.04
 wsl --list --verbose
 ```
 
-Docelowa dystrybucja musi mieć WSL 2 i konto zwykłego użytkownika.
-Nie zmieniamy domyślnej dystrybucji ani innych instalacji użytkownika.
-W tej sesji zainstalowano WSL i potwierdzono wymagany składnik Windows.
-Nie wykonano restartu. Logi i wyniki instalatorów są w TEMP:
+Domyślnym użytkownikiem Ubuntu-24.04 jest atlas. Nie nadano mu sudo;
+administracyjne kroki przygotowania wykonano przez jawne wskazanie
+`wsl -d Ubuntu-24.04 -u root`. Starsze logi instalacji z 4 grudnia są w TEMP:
 `atlas-wsl-install.log`, `atlas-wsl-install-result.json` oraz
-`atlas-wsl-feature-result.json`. Nie należy traktować exit 0 instalatora
-jako dowodu działającego Ubuntu. Po restarcie trzeba ponownie sprawdzić
-`wsl --list --verbose`, w razie potrzeby dokończyć instalację Ubuntu-24.04
-i utworzyć konto zwykłego użytkownika.
+`atlas-wsl-feature-result.json`. Obecne dowody uruchomienia Linux i prób
+izolacji opisano wyżej; nie są wyprowadzane wyłącznie z exit 0 instalatora.
 
 ## Warunki faktycznego pilota
 
-Po udostępnieniu WSL trzeba kolejno potwierdzić możliwości jądra i cgroup,
-pochodzenie runtime/bibliotek, izolację plików i sieci, zamknięcie procesów
-potomnych oraz egzekwowanie limitów podczas **inferencji**. Zgodnie z
+Próby środowiska, wersji runtime oraz integralności magazynu są wykonane.
+Pozostają: integracja transportu z nadzorcą, ciągłość kontroli źródeł,
+faktycznie użytych wag i bibliotek inferencji, procesów potomnych oraz
+egzekwowanie limitów podczas **inferencji**. Zgodnie z
 [kontraktem runtime](LEAN_LOCAL_RUNTIME_CONTRACT.md) niezależny odbiór
 bezpieczeństwa nadal jest pending. Samo techniczne CI go nie zastępuje.
 
-Dopiero potem: pobranie i kontrola przypiętych wag, ograniczony bezstanowy
-transport `/v1/responses`, walidacja odpowiedzi bez narzędzi, pilot
+Dopiero po wymaganym odbiorze i integracji: rzeczywisty bezstanowy
+przebieg `/v1/responses`, walidacja odpowiedzi bez narzędzi, pilot
 LeanFlow/Lemex z przypiętych rewizji opisanych w
 [przeglądzie narzędzi](LATEX_TO_LEAN_EXISTING_TOOLS_REVIEW_2026-11-26.md)
 i izolowana kompilacja kandydatów na Lean 4.26.0. Wszystkie wyniki pozostają

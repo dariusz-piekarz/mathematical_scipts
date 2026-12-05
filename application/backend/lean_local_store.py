@@ -22,6 +22,9 @@ from backend import lean_local_runtime_binary as binary
 
 VERSION = "0.1.0"
 _COMPONENT = re.compile(r"[a-z0-9][a-z0-9_.-]*")
+# Official quantization tags retain case (e.g. 7b-instruct-q4_K_M).
+# Keep model names restricted; tags remain a single bounded path component.
+_TAG_COMPONENT = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*")
 
 
 def supported():
@@ -104,7 +107,7 @@ def verify_store(raw_profile: bytes | None, *, expected_manifest_sha256: str,
         return reject("manifest_digest_required")
     profile = checked["profile"]
     name, tag = profile["model"].split(":")
-    if not all(_COMPONENT.fullmatch(x) for x in (name, tag)):
+    if not _COMPONENT.fullmatch(name) or not _TAG_COMPONENT.fullmatch(tag):
         return reject("unsupported_store_model_name")
     deadline = time.monotonic() + profile["limits"]["timeout_seconds"]
     if outer_deadline is not None:
