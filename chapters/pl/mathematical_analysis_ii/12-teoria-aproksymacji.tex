@@ -1,17 +1,16 @@
 \chapter{Aproksymacja i interpolacja wielomianowa}
 \label{ma2:ch:approximation}
 
-Rozwinięcie Taylora (AM I, rozdział 23;
+Rozwinięcie Taylora (AM I, rozdział 24;
 w wielu zmiennych omówimy je w rozdziale
 \ref{ma2:ch:taylor}) pozwala przybliżać funkcje
 za pomocą wielomianów w otoczeniu ustalonego punktu.
 Nie każda funkcja ciągła jest jednak różniczkowalna,
 a nawet funkcja gładka nie musi być sumą swojego
-szeregu Taylora. W tym rozdziale zmieniamy pytanie:
-czy na całym przedziale domkniętym można przybliżyć
-dowolną funkcję ciągłą wielomianem z dowolnie małym
-błędem? Nie wymagamy już zgodności pochodnych
-w wybranym punkcie.
+szeregu Taylora. W AM I wykazaliśmy już możliwość jednostajnej aproksymacji
+wielomianowej na przedziale. W tym rozdziale rozszerzymy ją
+na wiele zmiennych i zwarte przestrzenie Hausdorffa,
+a następnie zbadamy najlepszą aproksymację oraz interpolację.
 
 \section{Aproksymacja jednostajna i moduł ciągłości}
 
@@ -93,157 +92,21 @@ $N\le1+\|x-y\|_2/\delta$ dają wynik.
 Dla $x=y$ lewa strona jest zerowa.
 \end{proof}
 
-\section{Wielomiany Bernsteina}
+\section{Przypomnienie aproksymacji w jednej zmiennej}
 
-\begin{definicja}
-\label{ma2:def:approx-bernstein}
-Dla $f\in C([0,1])$, $n\ge1$ i $0\le k\le n$
-określamy
+W AM I udowodniliśmy \atlasref{AM1-18::ma2:thm:approx-weierstrass}{twierdzenie Weierstrassa o aproksymacji} (AM I, rozdział 18): każdą ciągłą funkcję
+rzeczywistą na przedziale domkniętym i ograniczonym można przybliżać
+jednostajnie wielomianami. Przypominamy tylko notację potrzebną do
+uogólnienia na wiele zmiennych. Dla całkowitych $n\ge1$ i $0\le k\le n$
+wagi
 \[
- b_{n,k}(x)=\binom nk x^k(1-x)^{n-k},\qquad
- B_nf(x)=\sum_{k=0}^n f(k/n)b_{n,k}(x).
+ b_{n,k}(t)=\binom nk t^k(1-t)^{n-k},\qquad 0\le t\le1,
 \]
-$B_nf$ nazywamy wielomianem Bernsteina funkcji $f$.
-\end{definicja}
-
-Dla ustalonego $x\in[0,1]$ liczby $b_{n,k}(x)$
-są nieujemne i sumują się do $1$ ze wzoru
-dwumianowego dla $x+(1-x)$. Przyjmujemy
-standardową konwencję $x^0=1$, również dla $x=0$.
-Wartość $B_nf(x)$ jest więc średnią ważoną
-wartości funkcji w węzłach $k/n$, a nie
-na ogół wartością interpolującą w tych węzłach.
-W punktach $0$ oraz $1$ odpowiednio jedynie
-składnik $k=0$ i $k=n$ ma wagę $1$,
-zatem $B_nf(0)=f(0)$ i $B_nf(1)=f(1)$.
-
-\begin{lemat}[Momenty wag Bernsteina]
-\label{ma2:lem:approx-bernstein-moments}
-Dla $x\in[0,1]$ i $n\ge1$ mamy
-\[
- \sum_{k=0}^n b_{n,k}(x)=1,\qquad
- \sum_{k=0}^n \frac{k}{n}b_{n,k}(x)=x,
-\]
-\[
- \sum_{k=0}^n
- \left(\frac{k}{n}-x\right)^2 b_{n,k}(x)
- =\frac{x(1-x)}{n}.
-\]
-\end{lemat}
-\begin{proof}
-Pierwsza tożsamość jest wzorem dwumianowym
-dla $x+(1-x)$. Dla $k\ge1$ zachodzi
-$k\binom nk=n\binom{n-1}{k-1}$, więc
-$\sum_k k b_{n,k}(x)=nx$ po wyłączeniu $nx$
-i ponownym zastosowaniu wzoru dwumianowego.
-Dla $n\ge2$ i $k\ge2$ analogicznie
-$k(k-1)\binom nk=n(n-1)\binom{n-2}{k-2}$,
-stąd $\sum_k k(k-1)b_{n,k}(x)=n(n-1)x^2$.
-Dla $n=1$ obie strony tej ostatniej równości
-są zerowe. Korzystając z $k^2=k(k-1)+k$,
-otrzymujemy
-\[
- \sum_k (k/n)^2 b_{n,k}(x)
- =\frac{n-1}{n}x^2+\frac{x}{n}.
-\]
-Rozwinięcie kwadratu $(k/n-x)^2$ i podstawienie
-poprzednich tożsamości daje tezę.
-\end{proof}
-
-\begin{twierdzenie}[Aproksymacja wielomianami Bernsteina]
-\label{ma2:thm:approx-bernstein}
-Dla $f\in C([0,1])$, $n\ge1$ i $\delta>0$
-zachodzi
-\[
- \|B_nf-f\|_\infty\le
- \left(1+\frac{1}{2\delta\sqrt n}\right)
- \omega_f(\delta).
-\]
-W szczególności
-$\|B_nf-f\|_\infty\le\frac32\omega_f(n^{-1/2})$
-i $B_nf$ zbiega jednostajnie do $f$.
-\end{twierdzenie}
-\begin{proof}
-Na mocy \ref{ma2:lem:approx-bernstein-moments}
-oraz nieujemności wag
-\[
- |B_nf(x)-f(x)|\le
- \sum_{k=0}^n b_{n,k}(x)|f(k/n)-f(x)|.
-\]
-Stosując \ref{ma2:prop:approx-modulus},
-otrzymujemy ograniczenie przez
-\[
- \omega_f(\delta)\left(1+
- \frac1\delta\sum_{k=0}^n b_{n,k}(x)|k/n-x|\right).
-\]
-Nierówność Cauchy'ego--Schwarza dla skończonych
-ciągów $\sqrt{b_{n,k}(x)}$ i
-$\sqrt{b_{n,k}(x)}|k/n-x|$ oraz lemat o momentach
-dają
-\[
- \sum_k b_{n,k}(x)|k/n-x|
- \le\sqrt{\frac{x(1-x)}n}\le\frac1{2\sqrt n}.
-\]
-Ostatnie oszacowanie wynika z
-$x(1-x)=1/4-(x-1/2)^2$.
-Biorąc supremum po $x$ otrzymujemy pierwszą
-nierówność. Podstawiamy $\delta=n^{-1/2}$
-i stosujemy granicę modułu ciągłości z
-\ref{ma2:prop:approx-modulus}.
-\end{proof}
-
-\begin{twierdzenie}[Twierdzenie Weierstrassa o aproksymacji]
-\label{ma2:thm:approx-weierstrass}
-Niech $a<b$. Dla każdej $f\in C([a,b])$
-i każdego $\varepsilon>0$ istnieje wielomian $p$
-taki, że $\|f-p\|_\infty<\varepsilon$.
-Równoważnie $\lim_{n\to\infty}E_n(f)=0$.
-\end{twierdzenie}
-\begin{proof}
-Funkcja $g(t)=f(a+(b-a)t)$ jest ciągła na $[0,1]$.
-Z \ref{ma2:thm:approx-bernstein} wynika jednostajna
-zbieżność $B_ng$ do $g$. Po podstawieniu
-\[
- p_n(x)=(B_ng)\bigl((x-a)/(b-a)\bigr)
-\]
-otrzymujemy wielomiany stopnia co najwyżej $n$
-oraz $\|p_n-f\|_\infty=\|B_ng-g\|_\infty$,
-gdyż podstawienie afiniczne jest bijekcją
-między przedziałami. Stąd $E_n(f)$ jest
-ograniczony przez ciąg błędów dążący do zera.
-Implikacja odwrotna wynika z definicji infimum.
-\end{proof}
-
-\begin{przyklad}[Aproksymacja funkcji kwadratowej]
-\label{ma2:ex:approx-bernstein-square}
-Dla $f(x)=x^2$ na $[0,1]$ tożsamości momentów
-z \ref{ma2:lem:approx-bernstein-moments} dają
-\[
- B_nf(x)=x^2+\frac{x(1-x)}n,\qquad
- \|B_nf-f\|_\infty=\frac1{4n}.
-\]
-Maksimum błędu jest osiągane w $x=1/2$.
-Dla $n\ge2$ funkcja $f$ sama należy do $\mathcal P_n$,
-więc $E_n(f)=0$. Konstrukcja Bernsteina
-nie musi zatem dawać wielomianu najlepszej
-aproksymacji; jej zaletą jest jawny wzór
-i gwarancja zbieżności dla każdej funkcji ciągłej.
-\end{przyklad}
-
-\begin{przyklad}[Funkcje lipschitzowskie]
-\label{ma2:ex:approx-bernstein-lipschitz}
-Jeżeli $|f(x)-f(y)|\le L|x-y|$ na $[0,1]$,
-to bezpośrednio w pierwszym oszacowaniu dowodu
-\ref{ma2:thm:approx-bernstein} dostajemy
-\[
- |B_nf(x)-f(x)|\le
- L\sum_k b_{n,k}(x)|k/n-x|
- \le\frac{L}{2\sqrt n}.
-\]
-Przykładem jest $f(x)=|x-1/2|$ z $L=1$,
-co pokazuje, że metoda działa także
-dla funkcji nieróżniczkowalnych.
-\end{przyklad}
+są nieujemne i sumują się do $1$. Definicję wielomianów Bernsteina,
+tożsamości momentów, oszacowanie błędu i dowody podano odpowiednio w
+\atlasref{AM1-18::ma2:def:approx-bernstein}{definicji wielomianu Bernsteina}, \atlasref{AM1-18::ma2:lem:approx-bernstein-moments}{lemacie o momentach wag} oraz \atlasref{AM1-18::ma2:thm:approx-bernstein}{twierdzeniu o aproksymacji wielomianami Bernsteina} w AM I.
+Porównanie z najlepszą aproksymacją oraz zastosowanie do funkcji
+lipschitzowskiej omawiają \atlasref{AM1-18::ma2:ex:approx-bernstein-square}{przykład funkcji kwadratowej} i \atlasref{AM1-18::ma2:ex:approx-bernstein-lipschitz}{przykład funkcji lipschitzowskiej} w AM I.
 
 \section{Wielomiany Bernsteina wielu zmiennych}
 
@@ -259,7 +122,7 @@ i $x=(x_1,\ldots,x_d)\in K$ określamy
  \sum_{k\in\{0,\ldots,n\}^d}f(k/n)w_{n,k}(x).
 \]
 Tutaj $k/n=(k_1/n,\ldots,k_d/n)$, a $b_{n,k_i}$
-są wagami z definicji \ref{ma2:def:approx-bernstein}.
+są wagami z \atlasref{AM1-18::ma2:def:approx-bernstein}{definicji wielomianu Bernsteina w AM I}.
 \end{definicja}
 
 Jest to wielomian stopnia co najwyżej $n$
@@ -272,7 +135,7 @@ otrzymujemy
  \sum_k w_{n,k}(x)
  =\prod_{i=1}^d\sum_{j=0}^n b_{n,j}(x_i)=1
 \]
-na mocy \ref{ma2:lem:approx-bernstein-moments}.
+na mocy \atlasref{AM1-18::ma2:lem:approx-bernstein-moments}{lematu o momentach wag Bernsteina w AM I}.
 Wartość wielomianu jest więc średnią ważoną
 wartości $f$ na regularnej siatce w sześcianie.
 
@@ -296,7 +159,7 @@ dla ustalonego $d$.
 \end{twierdzenie}
 \begin{proof}
 Dzięki faktoryzacji wag i
-\ref{ma2:lem:approx-bernstein-moments}
+\atlasref{AM1-18::ma2:lem:approx-bernstein-moments}{lematowi o momentach wag Bernsteina w AM I}
 mamy dla każdego $i\in\{1,\ldots,d\}$
 \[
  \begin{aligned}
@@ -366,7 +229,7 @@ co kończy dowód.
 \label{ma2:ex:approx-bernstein-surface}
 Dla $f(x,y)=x^2+y^2$ na $[0,1]^2$
 faktoryzacja sum oraz momenty z
-\ref{ma2:lem:approx-bernstein-moments} dają
+\atlasref{AM1-18::ma2:lem:approx-bernstein-moments}{lematu o momentach wag Bernsteina w AM I} dają
 \[
  B_n^{(2)}f(x,y)
  =x^2+y^2+\frac{x(1-x)+y(1-y)}n.
@@ -437,7 +300,7 @@ Stałe należą do $B$, bo należą do $A$.
 
 Dla $u\in B$ wybierzmy $M>0$ tak, aby
 $\|u\|_\infty\le M$. Na mocy
-\ref{ma2:thm:approx-weierstrass} istnieją
+\atlasref{AM1-18::ma2:thm:approx-weierstrass}{twierdzenia Weierstrassa w AM I} istnieją
 wielomiany $p_j$ zbiegające jednostajnie do
 $t\mapsto |t|$ na $[-M,M]$.
 Ponieważ $B$ jest algebrą zawierającą stałe,
@@ -560,7 +423,7 @@ przez ograniczenia wielomianów w $x,y$
 na mocy \ref{ma2:cor:approx-polynomials-compact}.
 Na przykład funkcję $(x,y)\mapsto|y|$
 możemy przybliżyć wielomianami w samym $y$,
-stosując \ref{ma2:thm:approx-weierstrass}
+stosując \atlasref{AM1-18::ma2:thm:approx-weierstrass}{twierdzenie Weierstrassa z AM I}
 do $t\mapsto|t|$ na $[-1,1]$.
 Natomiast wielomiany w samej współrzędnej $x$
 nie są gęste w $C(K)$: dla każdego takiego
@@ -692,7 +555,7 @@ są gęste w $C(K,\mathbb C)$.
 
 \section{Istnienie najlepszej aproksymacji jednostajnej}
 
-Twierdzenie Weierstrassa (\ref{ma2:thm:approx-weierstrass})
+\atlasref{AM1-18::ma2:thm:approx-weierstrass}{Twierdzenie Weierstrassa z AM I}
 mówi, że błąd najlepszej aproksymacji wielomianowej
 $E_n(f)$ dąży do zera przy $n\to\infty$. Ogólnie
 analogiczny wniosek zachodzi dla rosnącej rodziny
@@ -1835,7 +1698,7 @@ moduł ciągłości spełnia warunek Diniego
 Dla $g(s)=f(a+(b-a)s)$, $s\in[0,1]$,
 z definicji modułu ciągłości wynika
 $\omega_g(t)=\omega_f((b-a)t)$.
-Twierdzenie \ref{ma2:thm:approx-bernstein}
+\atlasref{AM1-18::ma2:thm:approx-bernstein}{Twierdzenie o aproksymacji wielomianami Bernsteina z AM I}
 daje więc wielomian stopnia co najwyżej $n$
 na $[a,b]$ przybliżający $f$ z błędem
 nie większym niż
@@ -1887,9 +1750,9 @@ zbiegają jednostajnie do $f$, a dla $n\ge1$
 \begin{proof}
 Dla $g(t)=f(a+(b-a)t)$ mamy
 $\omega_g(\delta)\le H(b-a)^\alpha\delta^\alpha$.
-Z \ref{ma2:thm:approx-bernstein} i
+Z \atlasref{AM1-18::ma2:thm:approx-bernstein}{twierdzenia o aproksymacji wielomianami Bernsteina z AM I} i
 afinicznego podstawienia z dowodu
-\ref{ma2:thm:approx-weierstrass}
+\atlasref{AM1-18::ma2:thm:approx-weierstrass}{twierdzenia Weierstrassa w AM I}
 wynika
 $E_n(f)\le(3/2)H(b-a)^\alpha n^{-\alpha/2}$.
 Stosujemy nierówność Lebesgue'a z
