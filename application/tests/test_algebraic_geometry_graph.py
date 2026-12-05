@@ -82,12 +82,34 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("ALG-17", "CAT-24", "cat:prop:ext-tor-basic"),
             ("ALG-17", "CAT-23", "cat:thm:baer"),
             ("ALG-17", "CAT-24", "cat:thm:tor-balanced"),
+            ("ALG-18", "ALG-12", "ga:ex:flat-nodal-family"),
+            ("ALG-18", "ALG-12", "ga:thm:flat-stability"),
+            ("ALG-18", "AA-18", "aa:tw:tensor-right-exact"),
+            ("ALG-18", "ALG-12", "ga:lem:affine-flat"),
+            ("ALG-18", "ALG-16", "ga:thm:proj-hilbert-euler"),
+            ("ALG-18", "ALG-16", "ga:cor:proj-scheme-hilbert-euler"),
+            ("ALG-18", "KAT-24", "cat:thm:derived-les"),
+            ("ALG-18", "KAT-24", "cat:thm:tor-balanced"),
+            ("ALG-18", "KAT-24", "cat:cor:tor-flat"),
+            ("ALG-18", "ALG-14", "ga:thm:serre-projective"),
+            ("ALG-18", "ALG-14", "ga:thm:finite-acyclic-cech"),
+            ("ALG-18", "ALG-14", "ga:thm:affine-cohomology-vanishing"),
+            ("ALG-18", "AA-14", "aa:tw:nakayama-minimal-generators"),
+            ("ALG-18", "ALG-16", "ga:lem:proj-coherent-graded-presentation"),
+            ("ALG-18", "ALG-16", "ga:thm:proj-hilbert-polynomial"),
+            ("ALG-18", "ALG-12", "ga:thm:smooth-flat-geometric"),
+            ("ALG-18", "ALG-17", "ga:def:local-rees"),
+            ("ALG-18", "ALG-17", "ga:def:local-associated-graded"),
+            ("ALG-18", "ALG-17", "ga:thm:local-regular-graded"),
+            ("ALG-18", "ALG-17", "ga:def:local-regular-sequence"),
+            ("ALG-18", "ALG-17", "ga:cor:local-regular-permutation"),
+            ("ALG-18", "ALG-12", "ga:st:jacobian-lifting"),
             ("TOP-28", "ALG-05", "tw:ga5-smooth-center-model"),
             ("TOP-28", "ALG-09", "tw:ga9-hard-lefschetz"),
             ("TOP-28", "ALG-10", "tw:ga10-index"),
         )
         needed = {canonical_owner(doc) for source, target, _ in expected for doc in (source, target)}
-        needed.update("ALG-%02d" % n for n in range(18))
+        needed.update("ALG-%02d" % n for n in range(19))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
         for book in catalog["books"]:
@@ -126,6 +148,11 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                             ("ALG-16", "ALG-12", "ga:thm:projective-proper"): 2,
                             ("ALG-17", "CAT-24", "cat:thm:ext-balanced"): 2,
                             ("ALG-17", "ALG-15", "ga:thm:normal-local-dvr"): 2,
+                            ("ALG-18", "ALG-12", "ga:ex:flat-nodal-family"): 3,
+                            ("ALG-18", "ALG-12", "ga:thm:flat-stability"): 2,
+                            ("ALG-18", "ALG-12", "ga:lem:affine-flat"): 2,
+                            ("ALG-18", "ALG-12", "ga:thm:smooth-flat-geometric"): 2,
+                            ("ALG-18", "ALG-17", "ga:thm:local-regular-graded"): 2,
                         }
                         self.assertEqual(len(rows), expected_counts.get(
                             (original_source, original_target, label), 1))
