@@ -55,12 +55,39 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("ALG-16", "ALG-01", "tw:zariski-lemma"),
             ("ALG-16", "ALG-14", "ga:thm:affine-cohomology-vanishing"),
             ("ALG-16", "ALG-12", "ga:thm:projective-proper"),
+            ("ALG-17", "ALG-03", "def:local-ring-point"),
+            ("ALG-17", "AA-23", "aa:def:krull-dimension"),
+            ("ALG-17", "AA-14", "aa:tw:nakayama-minimal-generators"),
+            ("ALG-17", "ALG-04", "tw:lokalizacja-plaska"),
+            ("ALG-17", "AA-23", "aa:tw:krull-localization-primes"),
+            ("ALG-17", "ALG-16", "ga:sec:proj-hilbert-polynomial"),
+            ("ALG-17", "AA-13", "aa:tw:hilbert-basis"),
+            ("ALG-17", "AA-13", "aa:tw:noether-submodules-fg"),
+            ("ALG-17", "AA-14", "aa:tw:nakayama-jacobson-general"),
+            ("ALG-17", "ALG-16", "ga:thm:proj-hilbert-polynomial"),
+            ("ALG-17", "AA-12", "aa:tw:radical-intersection-primes"),
+            ("ALG-17", "AA-12", "aa:def:ideal-radical"),
+            ("ALG-17", "AA-23", "aa:cor:krull-height-local"),
+            ("ALG-17", "ALG-04", "tw:dvr"),
+            ("ALG-17", "AA-23", "aa:tw:krull-quotient-primes"),
+            ("ALG-17", "CAT-24", "cat:thm:ext-balanced"),
+            ("ALG-17", "CAT-24", "cat:thm:derived-les"),
+            ("ALG-17", "ALG-16", "ga:lem:proj-zero-regular-generation"),
+            ("ALG-17", "CAT-24", "cat:thm:abelian-homology-les"),
+            ("ALG-17", "CAT-24", "cat:def:ext-tor"),
+            ("ALG-17", "ALG-15", "ga:def:normal-scheme"),
+            ("ALG-17", "ALG-15", "ga:lem:normal-affine-local"),
+            ("ALG-17", "ALG-15", "ga:thm:normal-local-dvr"),
+            ("ALG-17", "ALG-15", "ga:ex:normal-cusp-comparison"),
+            ("ALG-17", "CAT-24", "cat:prop:ext-tor-basic"),
+            ("ALG-17", "CAT-23", "cat:thm:baer"),
+            ("ALG-17", "CAT-24", "cat:thm:tor-balanced"),
             ("TOP-28", "ALG-05", "tw:ga5-smooth-center-model"),
             ("TOP-28", "ALG-09", "tw:ga9-hard-lefschetz"),
             ("TOP-28", "ALG-10", "tw:ga10-index"),
         )
         needed = {canonical_owner(doc) for source, target, _ in expected for doc in (source, target)}
-        needed.update("ALG-%02d" % n for n in range(17))
+        needed.update("ALG-%02d" % n for n in range(18))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
         for book in catalog["books"]:
@@ -97,6 +124,8 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                             ("ALG-16", "ALG-14", "ga:cor:serre-projective-scheme"): 5,
                             ("ALG-16", "ALG-01", "tw:zariski-lemma"): 2,
                             ("ALG-16", "ALG-12", "ga:thm:projective-proper"): 2,
+                            ("ALG-17", "CAT-24", "cat:thm:ext-balanced"): 2,
+                            ("ALG-17", "ALG-15", "ga:thm:normal-local-dvr"): 2,
                         }
                         self.assertEqual(len(rows), expected_counts.get(
                             (original_source, original_target, label), 1))
