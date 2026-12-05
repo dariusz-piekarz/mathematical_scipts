@@ -170,6 +170,17 @@ function buildProsePreview(container, source, moduleId) {
           }
           if(!inline)flush();tablePreview(text.slice(i,end),inline?root:parent());i=after;continue;
         }
+        // A print-only minipage keeps a drawing and caption on one PDF page.
+        // Consume its optional positioning/height arguments and mandatory width,
+        // without inserting layout syntax or changing the center plot anchor.
+        if(env==='minipage'){
+          if(command==='begin'){
+            whitespace();
+            while(text[i]==='['){group('[',']');whitespace();}
+            group();
+          }
+          continue;
+        }
         if(inline)continue;
         flush();
         if(command==='end'){
