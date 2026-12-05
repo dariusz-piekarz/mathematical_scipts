@@ -175,8 +175,8 @@ function renderTree(){
 async function openModule(id,full=false){
   const epoch=++state.renderEpoch;
   try{
-    // RP1-06 has inline distribution plots throughout its long manuscript.
-    const loadFull=full||id==='P1-06';
+    // Inline plots in long manuscripts require the canonical full source.
+    const loadFull=full||id==='P1-06'||id==='AM1-19';
     const data=await api(`/api/modules/${encodeURIComponent(id)}${loadFull?'?full=true':''}`);
     if(epoch!==state.renderEpoch)return;
     // Opening a different chapter starts at its beginning. Expanding the
