@@ -16,6 +16,12 @@ Na początku każdego nowego czatu, wznowienia audytu lub zadania tworzenia albo
 
 Przed zaliczeniem etapu porównaj aktualne bloby źródła i zależności z dowodami audytu. Jeśli dokumenty lub źródła nie są dostępne, zgłoś blokadę i nie przyznawaj niepotwierdzonego statusu. W razie wznowienia po zmianach stosuj aktualne zasady, a nie automatycznie poprzedni licznik.
 
+## Koordynacja równoległych prac nad rozdziałami (06.12.2026)
+
+- Jeden rozdział — jeden aktywny czat modyfikujący. Przed zapisem odczytaj aktualny plan lokalny, wskazanie właściciela zakresu i blob źródła. Nie rozpoczynaj równoległej rozbudowy tego samego rozdziału; samo polecenie kontynuacji nie uprawnia do przejęcia cudzej partii.
+- Jeśli od poprzedniego zapisu inna sesja zmieniła rozdział, zatrzymaj edycję i ustal zakres konfliktu. Nie przechodź automatycznie do kolejnej sekcji, nie dopisuj równoległych dowodów i nie cofaj cudzych commitów. Sesja wyznaczona przez użytkownika do scalenia może uporządkować zastany materiał, zachowując etykiety, dowody i aktualny blob.
+- Zapisuj aktywne przydziały i ograniczenia zakresu w planie lokalnym; zwalniaj przydział dopiero przy przekazaniu pracy lub zakończeniu zadania. To reguła koordynacyjna, nie techniczna blokada GitHub. Przed każdym zapisem sprawdź SHA aktualnego pliku; rozbieżność wymaga ponownego odczytu i uzgodnienia, nie wymuszonego nadpisania.
+
 ## Mandatory global library roadmap and audit inventory
 
 Before adding, moving, splitting, merging, auditing or retiring mathematical material, consult [the global library plan](docs/pl/PLAN_GLOBALNY_BIBLIOTEKI_MATEMATYCZNEJ.md), [the chapter inventory](catalog/global_library_inventory.json), and the relevant local plan and audit reports. Search for the existing definition, theorem and proof across active and archived sources, identify its canonical owner, verify the hypotheses, source blob and audit status, and reuse stable labels and proofs. Do not equate the presence of a report or historical CI PASS with a current verified chapter. Preserve dependencies during migration and withdraw the old source only after the target, references, tests, CI and PDF have been checked. Update the roadmap or inventory with actual decisions, changed scope and verified audit evidence; leave unknown status explicit. The global plan does not authorize optional new topics or migrations listed as proposals.
