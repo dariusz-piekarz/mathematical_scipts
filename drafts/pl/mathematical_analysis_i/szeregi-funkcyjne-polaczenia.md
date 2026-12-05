@@ -42,7 +42,7 @@ szeregu $\sum_{n=0}^\infty R^n/n!$.
 Z porównania supremów modułów wyrazów z majorantami
 wynika zbieżność normalna na każdym $[-R,R]$,
 a kryterium Weierstrassa \ref{ma1:thm:weierstrass-test}
-daje zbieżność jednostajną na tych przedziałach,
+daje zbieżność jednostajną na tych przedziałach.
 Zbieżność jest zatem bezwzględna w każdym punkcie
 oraz lokalnie jednostajna na $\R$.
 Z wniosku \ref{ma1:cor:continuous-function-series}
