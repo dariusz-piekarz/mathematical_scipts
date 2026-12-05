@@ -20,7 +20,14 @@ class IndependentStructure(unittest.TestCase):
         refs=re.findall(r"\\ref\{([^}]+)\}",SOURCE)
         self.assertEqual(len(labels),15)
         self.assertEqual(len(labels),len(set(labels)))
-        self.assertEqual(set(refs)-set(labels),{"aa:tw:fundamental-symmetric"})
+        owners = {
+            "aa:tw:fundamental-symmetric": "20-wielomiany-symetryczne-i-wzory-viete.tex",
+            "aa:lem:gauss-denominators": "11-pierscienie-wielomianow-i-kryteria-nierozkladalnosci.tex",
+        }
+        self.assertEqual(set(refs)-set(labels), set(owners))
+        for label, filename in owners.items():
+            owner_source = (CHAPTER.parent / filename).read_text(encoding="utf-8")
+            self.assertEqual(owner_source.count(r"\label{" + label + "}"), 1)
 
     def test_balanced_environment_nesting(self):
         tok=re.compile(r"\\(begin|end)\{(definicja|lemat|twierdzenie|proof|przyklad|uwaga|enumerate)\}")
