@@ -32,8 +32,13 @@ liniowe w \emph{drugim} argumencie:
 \(h_V(u,av)=a h_V(u,v)\).
 Wymiar skończony zakładamy tam, gdzie jest potrzebny,
 a nie bez uzasadnienia dla całego rozdziału.
-W bazach ortonormalnych zapisujemy macierze
-przez \(A^*\), czyli transpozycję ze sprzężeniem zespolonym.
+Dla macierzy \(M=(m_{ij})\) oznaczenie \(M^*\)
+oznacza transpozycję ze sprzężeniem zespolonym:
+\((M^*)_{ji}=\overline{m_{ij}}\).
+W przypadku rzeczywistym \(M^*=M^{\mathsf T}\).
+Konwencja ta jest zgodna z oznaczeniem operatora
+sprzężonego w bazach ortonormalnych, jak wykażemy
+w dalszej części rozdziału.
 
 \section{Dopełnienia ortogonalne nad \texorpdfstring{\(\mathbb R\)}{R} i \texorpdfstring{\(\mathbb C\)}{C}}
 \label{sec:lin13-dopelnienia}
@@ -94,9 +99,8 @@ ponieważ \(U_i\subseteq U_1+U_2\).
 Odwrotnie, dla
 \(v\in U_1^\perp\cap U_2^\perp\)
 i \(u_1\in U_1,u_2\in U_2\)
-liniowość w pierwszym argumencie
-z odpowiednim sprzężeniem daje
-\(h(u_1+u_2,v)=0\).
+addytywność w pierwszym argumencie daje
+\(h(u_1+u_2,v)=h(u_1,v)+h(u_2,v)=0\).
 Stąd obie strony ostatniej
 równości są równe.
 \end{proof}
@@ -160,7 +164,7 @@ Wektor \(w\in U^\perp\), zatem
 więc \(w=0\), czyli \(z=u\in U\).
 To dowodzi równości podprzestrzeni.
 Dla skończenie wymiarowego \(V\)
-rozmiar sumy prostej daje
+addytywność wymiaru sumy prostej daje
 \(\dim V=\dim U+\dim U^\perp\).
 Przy \(U=\{0\}\) podane sumy są puste,
 \(U^\perp=V\), i wszystkie wnioski
@@ -347,13 +351,19 @@ będzie niezerowy. Rzut na prostą
 \[
  P_Uv=\frac{a^*v}{a^*a}\,a.
 \]
-Wynika to z wyboru
-\(e=a/\sqrt{a^*a}\)
-i wzoru na rzut w bazie
-ortonormalnej \((e)\).
-Dla hiperpłaszczyzny
-\(H=a^\perp=\{v:a^*v=0\}\)
-otrzymujemy
+Ponieważ \(a\ne0\), mamy \(a^*a=\|a\|^2>0\).
+Wektor \(e=a/\sqrt{a^*a}\) jest jednostkowy.
+Wzór z Twierdzenia~\ref{thm:lin13-rzut-wlasnosci}
+dla bazy ortonormalnej \((e)\) daje
+\[
+ P_Uv=h(e,v)e
+ =\frac{a^*v}{\sqrt{a^*a}}\frac{a}{\sqrt{a^*a}}
+ =\frac{a^*v}{a^*a}\,a.
+\]
+Dla hiperpłaszczyzny \(H=U^\perp\),
+oznaczanej także przez \(a^\perp=\{v\in K^n:a^*v=0\}\),
+rozkład ortogonalny \(v=P_Uv+(v-P_Uv)\)
+pokazuje, że \(P_Hv=v-P_Uv\). Otrzymujemy
 \[
  P_Hv=v-\frac{a^*v}{a^*a}\,a.
 \]
@@ -364,7 +374,11 @@ jest współczynnikiem rzutu.
 \end{przyklad}
 
 \paragraph{Wizualizacja interaktywna.}
-Niech $W=\R^2\times\{0\}\subset\R^3$. Rozważmy wektor
+Niech $W=\R^2\times\{0\}\subset\R^3$, gdzie stosujemy
+standardowy rzeczywisty iloczyn skalarny.
+Niech $\alpha$ będzie kątem azymutalnym, a $\beta$ kątem
+wzniesienia względem płaszczyzny $W$.
+Rozważmy wektor
 \[
 v=(\cos\beta\cos\alpha,\cos\beta\sin\alpha,\sin\beta).
 \]
@@ -372,7 +386,10 @@ Rzut ortogonalny $P_Wv$ otrzymujemy przez wyzerowanie
 trzeciej współrzędnej. Wektor $v-P_Wv$ jest prostopadły
 do $W$ i zachodzi
 $\|v\|^2=\|P_Wv\|^2+\|v-P_Wv\|^2=1$.
-Zmiana kątów nie zmienia długości wektora $v$.
+Istotnie kwadrat jego długości wynosi
+$\cos^2\beta(\cos^2\alpha+\sin^2\alpha)+\sin^2\beta=1$.
+W wizualizacji ustalono $\alpha=35^\circ$ i zmieniamy
+$\beta$ od $-90^\circ$ do $90^\circ$.
 \begin{lstlisting}[language=Python]
 import numpy as np
 import plotly.graph_objects as go
@@ -407,16 +424,23 @@ fig.write_html("alg_13_projection.html", include_plotlyjs=True)
 \end{lstlisting}
 
 \paragraph{Ortogonalizacja Grama--Schmidta.}
-Rozważmy $v_1=(1,0,0)$ oraz jednostkowy wektor $v_2$.
+W $\R^3$ ze standardowym iloczynem skalarnym $h$
+rozważmy $v_1=(1,0,0)$ oraz jednostkowy wektor $v_2$,
+sparametryzowany kątami jak w poprzedniej wizualizacji.
 Pierwszy wektor pozostaje nieruchomy. Odejmujemy rzut
 drugiego wektora na prostą rozpiętą przez pierwszy:
 \[
-u_2=v_2-\langle v_2,v_1\rangle v_1.
+u_2=v_2-h(v_1,v_2)v_1.
 \]
+Ponieważ $h(v_1,v_1)=1$, zachodzi $h(v_1,u_2)=0$.
 Jeżeli $u_2\ne0$, to wektor $e_2=u_2/\|u_2\|$
-wraz z $v_1$ tworzy układ ortonormalny.
-Gdy $u_2=0$, wektory wejściowe są liniowo zależne
+ma normę $1$ i wraz z $v_1$ tworzy układ ortonormalny.
+Gdy $u_2=0$, mamy $v_2=h(v_1,v_2)v_1$,
+więc wektory wejściowe są liniowo zależne
 i normalizacja nie jest możliwa.
+W kodzie numerycznym nie rysujemy znormalizowanej
+reszty także wtedy, gdy jej norma nie przekracza
+tolerancji $10^{-12}$.
 \begin{lstlisting}[language=Python]
 import numpy as np
 import plotly.graph_objects as go
@@ -779,7 +803,10 @@ Na \(\mathbb R^2\) rozważmy
  P=\begin{pmatrix}1&1\\0&0\end{pmatrix}.
 \]
 Bezpośrednie mnożenie daje
-\(P^2=P\), ale
+\[
+ P^2=\begin{pmatrix}1&1\\0&0\end{pmatrix}=P,
+\]
+ale
 \(P^{\mathsf T}
 =\begin{pmatrix}1&0\\1&0\end{pmatrix}
 \ne P\).
@@ -787,7 +814,8 @@ Obraz \(P\) to
 \(\operatorname{span}\{e_1\}\),
 a jądro to
 \(\operatorname{span}\{(-1,1)\}\);
-obie proste nie są prostopadłe.
+obie proste nie są prostopadłe, gdyż iloczyn
+skalarny \(e_1\) i \((-1,1)\) wynosi \(-1\).
 W szczególności
 \(P(0,1)=(1,0)\),
 podczas gdy rzut ortogonalny
@@ -885,7 +913,8 @@ Niech
 \(a=(1,i)^{\mathsf T}\in\mathbb C^2\),
 \(U=\operatorname{span}\{a\}\).
 Dla macierzy \(B=a\) mamy
-\(B^*B=2\), a więc
+\(B^*B=1+(-i)i=2\), a z
+Twierdzenia~\ref{thm:lin13-projection-gram} wynika
 \[
  P_U=\frac12
  \begin{pmatrix}1&-i\\i&1\end{pmatrix}.
@@ -990,10 +1019,14 @@ przybliżenie spośród takich
 wektorów jest dokładnie \(p\).
 Stąd (i) zachodzi wtedy i
 tylko wtedy, gdy \(Ax_0=p\),
-czyli reszta
-\(y-Ax_0=y-p\)
-jest ortogonalna do obrazu:
-(i)\(\iff\)(ii).
+a wtedy reszta \(y-Ax_0=y-p\)
+jest ortogonalna do obrazu.
+Odwrotnie, jeśli \(y-Ax_0\) jest ortogonalne
+do obrazu, to rozkład
+\(y=Ax_0+(y-Ax_0)\) jest rozkładem ortogonalnym
+względem \(\operatorname{im}A\).
+Jego jednoznaczność daje \(Ax_0=p\).
+Dowodzi to równoważności (i)\(\iff\)(ii).
 Z
 Twierdzenia~\ref{thm:lin13-kernel-image}
 wynika
@@ -1142,7 +1175,21 @@ Dane odpowiadają macierzy i wektorowi
  \qquad
  y=\begin{pmatrix}1\\2\\2\end{pmatrix}.
 \]
-Równania normalne to
+Kolumny macierzy \(A\) są liniowo niezależne:
+jeśli ich kombinacja jest zerowa, to pierwszy
+wiersz wymusza zerowanie pierwszego współczynnika,
+a drugi wiersz drugiego.
+Mnożąc macierze, otrzymujemy
+\[
+ A^{\mathsf T}A=
+ \begin{pmatrix}3&0+1+2\\0+1+2&0^2+1^2+2^2\end{pmatrix}
+ =\begin{pmatrix}3&3\\3&5\end{pmatrix},
+ \qquad
+ A^{\mathsf T}y=\begin{pmatrix}1+2+2\\0+2+4\end{pmatrix}
+ =\begin{pmatrix}5\\6\end{pmatrix}.
+\]
+Równania normalne z
+Twierdzenia~\ref{thm:lin13-normal-equations} to
 \[
  \begin{pmatrix}3&3\\3&5\end{pmatrix}
  \begin{pmatrix}a\\b\end{pmatrix}
@@ -1154,7 +1201,9 @@ a jej odwrotność wynosi
 \(\frac16\begin{pmatrix}5&-3\\-3&3\end{pmatrix}\).
 Stąd
 \[
- a=\frac76,\qquad b=\frac12.
+ \begin{pmatrix}a\\b\end{pmatrix}
+ =\frac16\begin{pmatrix}25-18\\-15+18\end{pmatrix}
+ =\begin{pmatrix}7/6\\1/2\end{pmatrix}.
 \]
 Wektor dopasowany i reszta to
 \[
@@ -1221,8 +1270,11 @@ najmniejszą normę ma
 \[
  x_{\min}=\begin{pmatrix}1/10\\1/10\end{pmatrix},
 \]
-gdyż jest prostopadły do
-\(\ker A=\operatorname{span}\{(1,-1)\}\).
+gdyż spełnia \(x_1+x_2=1/5\)
+i jest prostopadły do
+\(\ker A=\operatorname{span}\{(1,-1)\}\):
+jego iloczyn skalarny z \((1,-1)\) wynosi
+\(1/10-1/10=0\).
 Zgadza się to z
 Twierdzeniem~\ref{thm:lin13-ls-minnorm}.
 \end{przyklad}
