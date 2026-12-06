@@ -1,5 +1,8 @@
 # Teoria operatorów (OP) — zatwierdzony zakres i plan migracji
 
+**Obowiązująca procedura i aktualność:** [AGENTS.md](../../AGENTS.md) określa aktualne zasady audytów, stabilizacji, integracji i CI/PDF. Dawne instrukcje proceduralne oraz datowane statusy poniżej są zapisem historycznym; nie ustanawiają dodatkowych bramek ani nie zastępują aktualnych rejestrów [E3](../../catalog/example_detail_audit.json) i [DG-01](../../catalog/global_detail_audit.json). Aktualną numerację i aktywne źródła należy ustalać z katalogu książek. Zachować szczególne zatwierdzone wymagania tematyczne i techniczne, o ile nie kolidują z nowszymi decyzjami.
+
+
 29.11.2026. Gałąź robocza biblioteka-matematyczna-iteracja-6. OP jest skrótem roboczym; TO pozostaje topologią ogólną. Bez nowych samodzielnych części o algebrach operatorowych, półgrupach, przestrzeniach operatorowych i teorii modularnej. Potrzebne podstawy algebr Banacha i przemiennych C*-algebr zachować jako narzędzia rachunku funkcyjnego.
 
 ## Plan docelowy (28 rozdziałów)
