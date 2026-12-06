@@ -1,5 +1,8 @@
 # Plan dalszych rozdziałów — algebra liniowa
 
+**Obowiązująca procedura i aktualność:** [AGENTS.md](../../AGENTS.md) określa aktualne zasady audytów, stabilizacji, integracji i CI/PDF. Dawne instrukcje proceduralne oraz datowane statusy poniżej są zapisem historycznym; nie ustanawiają dodatkowych bramek ani nie zastępują aktualnych rejestrów [E3](../../catalog/example_detail_audit.json) i [DG-01](../../catalog/global_detail_audit.json). Aktualną numerację i aktywne źródła należy ustalać z katalogu książek. Zachować szczególne zatwierdzone wymagania tematyczne i techniczne, o ile nie kolidują z nowszymi decyzjami.
+
+
 Stan na 21 listopada 2026. Książka `books/pl/linear_algebra.tex`: rozdziały **01–27 stabilne**. Dla LA-25 kompletny przebieg GitHub Actions [44949428707](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/44949428707) zakończył się sukcesem, a samodzielny PDF ma 15 zweryfikowanych stron.
 
 ## Plan kolejnych rozdziałów
