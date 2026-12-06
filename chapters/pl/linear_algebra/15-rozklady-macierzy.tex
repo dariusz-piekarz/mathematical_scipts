@@ -96,7 +96,8 @@ Załóżmy \(n\ge2\) i zapiszmy
 gdzie \(a\in K\), \(b\) jest
 wierszem, \(c\) kolumną,
 a \(C\) macierzą kwadratową
-stopnia \(n-1\). Z założenia
+rozmiaru \((n-1)\times(n-1)\).
+Z założenia
 \(a=\Delta_1\ne0\).
 Definiujemy \emph{dopełnienie Schura}
 \[
@@ -219,8 +220,11 @@ istnieje i jest jednoznaczny:
  \qquad
  U=\begin{pmatrix}2&1\\0&1\end{pmatrix}.
 \]
-Równość \(A=LU\)
-sprawdzamy przez wymnożenie.
+Mnożenie daje
+\[
+ LU=\begin{pmatrix}2&1\\2\cdot2&2\cdot1+1\end{pmatrix}
+ =A.
+\]
 Elementy diagonalne \(U\)
 są dokładnie ilorazami
 \(\Delta_1/\Delta_0=2\)
@@ -260,8 +264,12 @@ Połóżmy
  \quad
  U=\begin{pmatrix}0&b\\0&U'\end{pmatrix}.
 \]
-Wtedy \(PA=LU\),
-\(P\) jest permutacją,
+Mnożąc bloki, otrzymujemy
+\[
+ LU=\begin{pmatrix}0&b\\0&L'U'\end{pmatrix}
+ =\begin{pmatrix}0&b\\0&P'C\end{pmatrix}=PA.
+\]
+Macierz \(P\) jest macierzą permutacji,
 a \(L,U\) mają wymagane
 kształty.
 
@@ -342,8 +350,11 @@ To poprawny rozkład PLU.
 Dla odwracalnej macierzy \(A\)
 o rozkładzie \(PA=LU\)
 układ \(Ax=b\) jest równoważny
-dwóm układom
+\(LUx=Pb\), gdyż \(P\) jest odwracalna.
+Wprowadzając \(y=Ux\), otrzymujemy dwa układy
 \(Ly=Pb\) i \(Ux=y\).
+Oba mają jednoznaczne rozwiązania: \(L\) jest
+odwracalna, a \(U=L^{-1}PA\) również jest odwracalna.
 Pierwszy rozwiązujemy
 przez podstawianie w przód,
 drugi przez podstawianie wstecz.
@@ -408,7 +419,9 @@ weźmy
 Wektor \(x\) jest niezerowy,
 a mnożenie blokowe daje
 \[
- x^*Hx=z^*Sz.
+ Hx=\begin{pmatrix}0\\(C-a^{-1}bb^*)z\end{pmatrix}
+ =\begin{pmatrix}0\\Sz\end{pmatrix},
+ \qquad x^*Hx=z^*Sz.
 \]
 Lewa strona jest dodatnia;
 zatem \(z^*Sz>0\).
@@ -491,9 +504,10 @@ trójkątnym z \emph{dodatnią}
 przekątną. Na przykład
 macierz \(\operatorname{diag}(1,0)\)
 jest dodatnio półokreślona,
-ale każdy rozkład \(LL^*\)
-ma ostatni element diagonalny
-równy zeru, nie dodatni.
+ale w każdym takim rozkładzie z dolnotrójkątną
+macierzą \(L\) drugi wiersz \(L\) musi być zerowy,
+gdyż \((LL^*)_{22}=\sum_j|L_{2j}|^2=0\).
+W szczególności \(L_{22}=0\), a nie \(L_{22}>0\).
 Ogólne rozkłady dla macierzy
 półokreślonych wymagają odrębnego
 sformułowania i nie są
@@ -572,8 +586,12 @@ Tworzymy
 \[
  w_j=a_j-\sum_{i<j}h(q_i,a_j)q_i.
 \]
-Z ortonormalności wynika
-\(w_j\perp q_i\) dla \(i<j\).
+Dla \(i<j\) z ortonormalności otrzymujemy
+\[
+ h(q_i,w_j)=h(q_i,a_j)-
+ \sum_{\ell<j}h(q_\ell,a_j)h(q_i,q_\ell)=0.
+\]
+Zatem \(w_j\perp q_i\) dla \(i<j\).
 Jeśli \(w_j\ne0\), kładziemy
 \(q_j=w_j/\|w_j\|\).
 Jeśli \(w_j=0\), wybieramy
@@ -629,7 +647,11 @@ gdyby \(w_j=0\), to \(a_j\)
 należałby do rozpiętości
 wcześniejszych kolumn, ponieważ
 te rozpiętości są takie same
-jak dla wcześniejszych \(q_i\).
+jak dla wcześniejszych \(q_i\): przy każdym niezerowym
+kroku \(q_i=w_i/\|w_i\|\) należy do rozpiętości
+pierwszych \(i\) kolumn, a każda z tych kolumn
+należy do rozpiętości \(q_1,\ldots,q_i\).
+Indukcja rozpoczyna się od pustych rodzin.
 Zatem przekątna \(R\)
 jest dodatnia i \(R\)
 jest odwracalna.
@@ -662,7 +684,9 @@ dolnym bloku. Wszystkie jej
 elementy diagonalne mają moduł \(1\),
 więc przy dodatniej rzeczywistej
 przekątnej \(W=I_n\).
-Zatem \(Q_1=Q_2\) i \(R_1=R_2\).
+Z \(W=R_2R_1^{-1}=I_n\) wynika \(R_1=R_2\).
+Ponieważ \(Q_i=AR_i^{-1}\), dostajemy również
+\(Q_1=Q_2\).
 \end{proof}
 
 \begin{przyklad}[Rzeczywisty rozkład QR]
@@ -698,8 +722,19 @@ mamy
  0&\sqrt{3/2}
  \end{pmatrix}.
 \]
-Sprawdzamy \(Q^*Q=I_2\)
-i \(QR=A\). Druga macierz
+Sprawdzamy
+\[
+ Q^*Q=\begin{pmatrix}
+ (1+1)/2&(1-1)/\sqrt{12}\\
+ (1-1)/\sqrt{12}&(1+1+4)/6
+ \end{pmatrix}=I_2.
+\]
+Ponieważ \(\sqrt{3/2}/\sqrt6=1/2\), otrzymujemy
+\[
+ QR=\begin{pmatrix}
+ 1&1/2+1/2\\1&1/2-1/2\\0&2\cdot1/2
+ \end{pmatrix}=A.
+\] Druga macierz
 jest górnotrójkątna
 z dodatnią przekątną,
 więc ten zredukowany rozkład
@@ -714,9 +749,14 @@ Niech $Q$ będzie macierzą obrotu o kącie $\alpha$ i niech
 Kolumny macierzy $A=QR$ spełniają
 $a_1=(3/2)q_1$ oraz $a_2=bq_1+cq_2$,
 gdzie $q_1,q_2$ są ortonormalnymi kolumnami $Q$.
-Dla $c>0$ macierz $A$ ma pełny rząd, natomiast
-dla $c=0$ ma rząd jeden i wybór drugiej kolumny
-ortogonalnej macierzy $Q$ nie jest jednoznaczny.
+Ponieważ $Q$ jest odwracalna, rząd $A$ jest równy
+rzędowi $R$. Dla $c>0$ mamy $\det R=3c/2>0$,
+natomiast przy $c=0$ druga kolumna jest wielokrotnością
+pierwszej, która jest niezerowa. Wówczas rząd wynosi
+jeden, a wśród macierzy ortogonalnych można zastąpić
+$q_2$ przez $-q_2$ bez zmiany $A$.
+W wizualizacji ustalono $\alpha=30^\circ$,
+$b\in[-2,2]$ oraz $c\in[0,2]$.
 \begin{lstlisting}[language=Python]
 import numpy as np
 import plotly.graph_objects as go
@@ -796,13 +836,20 @@ Mamy \(|\alpha|=\|x\|\),
 a \(\overline\alpha x_1\)
 jest rzeczywiste i niedodatnie
 (równe \(0\) przy \(x_1=0\)).
-W szczególności \(v\ne0\);
-gdy \(x\) jest wielokrotnością \(e_1\),
+Ponieważ \(\overline\alpha x_1\le0\), równość
+\(x=\alpha e_1\) prowadziłaby do
+\(\overline\alpha x_1=|\alpha|^2=\|x\|^2>0\).
+Zatem \(v\ne0\).
+Gdy \(x\) jest wielokrotnością \(e_1\),
 wybrany znak \(\alpha\)
 daje \(v=2x\).
-Ponadto
+Ponieważ \(\overline\alpha x_1\) jest rzeczywiste,
+mamy \(\alpha\overline{x_1}=\overline\alpha x_1\).
+Stąd
 \[
  v^*v
+ =\|x\|^2-\alpha\overline{x_1}-\overline\alpha x_1
+   +|\alpha|^2
  =2(\|x\|^2-\overline\alpha x_1),
  \qquad
  v^*x=\|x\|^2-\overline\alpha x_1,
@@ -845,8 +892,10 @@ a \(p=\min(m,n)\).
 Macierz \(A^*A\) jest hermitowska
 i dodatnio półokreślona, ponieważ
 \(x^*A^*Ax=\|Ax\|^2\ge0\).
-Wszystkie jej wartości własne
-są więc rzeczywiste i nieujemne.
+Z rzeczywistego lub zespolonego twierdzenia
+spektralnego oraz Wniosku~\ref{cor:lin14-definiteness}
+wynika, że wszystkie jej wartości własne
+są rzeczywiste i nieujemne.
 \emph{Wartościami osobliwymi}
 \(A\) nazywamy liczby
 \[
@@ -987,9 +1036,17 @@ Niech $U$ i $V$ będą obrotami płaszczyzny oraz
 $\Sigma=\operatorname{diag}(2,s)$, gdzie $0\le s\le2$.
 Przekształcenie $A=U\Sigma V^T$ działa kolejno przez
 obrót $V^T$, skalowanie $\Sigma$ i obrót $U$.
-Obraz okręgu jednostkowego jest elipsą o półosiach
-długości $2$ i $s$ dla $s>0$, a dla $s=0$ odcinkiem.
-Kolorowe wektory przedstawiają obrazy kolumn macierzy $V$.
+Obrót $V^{\mathsf T}$ zachowuje okrąg jednostkowy,
+więc dla $s>0$ po skalowaniu otrzymujemy punkty
+$(2\cos t,s\sin t)$, spełniające równanie
+$x^2/4+y^2/s^2=1$. Obrót $U$ zachowuje długości
+półosi. Dla $s=0$ otrzymujemy odcinek
+$\{2aUe_1:a\in[-1,1]\}$.
+W kolejnych etapach wizualizacji kolorowe wektory
+przedstawiają obrazy kolumn macierzy $V$ przez
+identyczność, $V^{\mathsf T}$, $\Sigma V^{\mathsf T}$
+oraz $U\Sigma V^{\mathsf T}$. Ustalono kąty obrotów
+$U,V$ odpowiednio na $35^\circ$ i $25^\circ$.
 \begin{lstlisting}[language=Python]
 import numpy as np
 import plotly.graph_objects as go
@@ -1065,11 +1122,17 @@ zachodzi
 \]
 \end{stwierdzenie}
 \begin{proof}
-Wszystkie stwierdzenia
-o obrazie i jądrze wynikają
-z równości \(Av_i=\sigma_i u_i\)
-i faktu, że \((v_i)\),
-\((u_j)\) są bazami ortonormalnymi.
+Dla \(x=\sum_{i=1}^n c_iv_i\) mamy
+\(Ax=\sum_{i=1}^r c_i\sigma_i u_i\).
+Zatem obraz zawiera się w rozpiętości pierwszych
+\(r\) wektorów \(u_i\), a każdy taki \(u_i\) należy
+do obrazu, gdyż \(A(v_i/\sigma_i)=u_i\).
+Niezależność wektorów \(u_i\) i dodatniość \(\sigma_i\)
+pokazują, że \(Ax=0\) dokładnie wtedy,
+gdy \(c_1=\cdots=c_r=0\).
+Ostatni wzór wynika z ortonormalności bazy \((v_i)\).
+Dla \(r=0\) pierwsza rozpiętość jest zerowa,
+a jądrem jest całe \(K^n\).
 Jeśli \(x=\sum_{j=1}^n c_jv_j\),
 to
 \[
@@ -1093,10 +1156,8 @@ ponieważ elementem \(j\)-tym
 przekątnej \(A^*A\)
 jest suma kwadratów modułów
 elementów \(j\)-tej kolumny.
-Z
-Wniosku~\ref{cor:lin14-functional-polynomial}
-lub bezpośrednio z diagonalizacji
-\(A^*A=V(\Sigma^*\Sigma)V^*\)
+Z diagonalizacji \(A^*A=V(\Sigma^*\Sigma)V^*\)
+i niezmienniczości śladu przy podobieństwie
 otrzymujemy
 \[
  \operatorname{tr}(A^*A)
@@ -1211,8 +1272,12 @@ Dla różnicy
 \[
  A-A_k=\sum_{j=k+1}^{r}\sigma_j u_jv_j^*
 \]
-Stwierdzenie~\ref{prop:lin15-svd-rank}
-daje
+rozkład SVD otrzymujemy przez zastąpienie pierwszych
+\(\min(k,r)\) elementów diagonalnych \(\Sigma\) zerami
+oraz wspólną permutację odpowiednich kolumn \(U,V\),
+tak aby dodatnie wartości \(\sigma_{k+1},\ldots,\sigma_r\)
+znalazły się na początku przekątnej.
+Stwierdzenie~\ref{prop:lin15-svd-rank} daje
 \(\|A-A_k\|_{\mathrm{op}}=\sigma_{k+1}\)
 dla \(k<r\), a dla \(k\ge r\)
 różnica jest zerowa.
@@ -1268,12 +1333,12 @@ przybliżeniu otrzymujemy
  \|(A-B)v_j\|^2
  \ge\|(I-P_W)Av_j\|^2.
 \]
-Suma po ortonormalnej bazie
-\((v_1,\ldots,v_n)\)
-jest kwadratem normy Frobeniusa:
-wynika to ze wzoru Parsevala
-zastosowanego osobno do
-wszystkich wierszy \(A-B\).
+Dla dowolnej macierzy \(C\) o \(n\) kolumnach
+suma \(\sum_j\|Cv_j\|^2\) jest równa
+\(\operatorname{tr}(V^*C^*CV)=\operatorname{tr}(C^*C)
+=\|C\|_F^2\), ponieważ \(V\) jest unitarną
+(odpowiednio ortogonalną) macierzą o kolumnach \(v_j\).
+Stosujemy tę równość do \(C=A-B\).
 Stąd
 \[
  \begin{aligned}
@@ -1437,7 +1502,7 @@ o odpowiednich wymiarach daje
  \end{aligned}
 \]
 Z
-Twierdzenia~\ref{thm:lin15-svd}
+Stwierdzenia~\ref{prop:lin15-svd-rank}
 wynika, że pierwsza
 macierz jest rzutem ortogonalnym
 na \(\operatorname{im}A\),
@@ -1534,11 +1599,19 @@ mamy \(r=1\) oraz
 Istotnie \(A=ab^{\mathsf T}\)
 dla \(a=(1,2)^{\mathsf T}\)
 i \(b=(1,1)^{\mathsf T}\).
-Jedyna dodatnia wartość
-osobliwa wynosi
-\(\|a\|\|b\|=\sqrt{10}\),
-a z rozkładu SVD otrzymujemy
-\(A^+=ba^{\mathsf T}/10\).
+Wektory \(u_1=a/\sqrt5\), \(v_1=b/\sqrt2\)
+mają normę \(1\), a
+\[
+ A=\sqrt{10}\,u_1v_1^{\mathsf T}.
+\]
+Uzupełniając oba wektory do baz ortonormalnych,
+otrzymujemy rozkład SVD z jedyną dodatnią
+wartością osobliwą \(\sqrt{10}\).
+Z definicji pseudoodwrotności
+\[
+ A^+=\frac1{\sqrt{10}}v_1u_1^{\mathsf T}
+ =\frac{ba^{\mathsf T}}{10}.
+\]
 Dla \(y=(1,0)^{\mathsf T}\)
 dostajemy
 \[
@@ -1660,9 +1733,9 @@ pierwiastka
   (\sigma_1,\ldots,\sigma_r,0,\ldots,0)V^*.
 \]
 Niech \(E\in\operatorname{Mat}_{m\times n}(K)\)
-ma na przekątnej jedynki
-dla \(i\le r\) i zera
-w pozostałych miejscach.
+będzie macierzą o elementach \(E_{ij}=1_K\)
+dla \(i=j\le r\) oraz \(E_{ij}=0_K\)
+dla pozostałych par \((i,j)\).
 Kładziemy
 \[
  W=UEV^*.
@@ -1730,14 +1803,22 @@ czyli \(W\) jest unitarna.
 \begin{uwaga}[Odwracalność i niejednoznaczność innych wersji]
 \label{rem:lin15-polar-unitary}
 Dla odwracalnej macierzy
-kwadratowej mamy
-\(W=A(A^*A)^{-1/2}\).
+kwadratowej wszystkie wartości osobliwe są dodatnie,
+więc \(|A|\) jest odwracalna.
+Mnożąc \(A=W|A|\) z prawej strony przez \(|A|^{-1}\),
+otrzymujemy \(W=A(A^*A)^{-1/2}\).
 Jeżeli natomiast \(A\)
 jest kwadratowa i osobliwa,
 częściową izometrię \(W\)
 można rozszerzyć do macierzy
-unitarnej \(Q\) i uzyskać
-również \(A=Q|A|\).
+unitarnej (ortogonalnej nad \(\mathbb R\)) \(Q\):
+na \((\ker A)^\perp\) zachowujemy \(W\), a na
+\(\ker A\) wybieramy izometrię na
+\((\operatorname{im}A)^\perp\).
+Taki wybór jest możliwy, gdyż obie ostatnie
+przestrzenie mają wymiar \(n-r\).
+Ponieważ \(|A|\) ma obraz \((\ker A)^\perp\),
+otrzymujemy \(Q|A|=W|A|=A\).
 Takie rozszerzenie
 nie musi być jednoznaczne,
 ponieważ na \(\ker A\)
