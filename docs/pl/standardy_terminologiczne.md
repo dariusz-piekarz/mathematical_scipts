@@ -22,23 +22,6 @@ Zasady przyjęte 21 listopada 2026 r. Obowiązują przy opracowywaniu **wszystki
 - Dopuszczalne są polskie formy przymiotnikowe: „dualny”, „dualna”, „dualne”, np. „odwzorowanie dualne”, „baza dualna”, „przestrzeń dualna”; również „odwzorowanie sprzężone”, gdy odpowiada znaczeniu.
 - Zalecane sformułowania: „przestrzeń dualna do ilorazu” i „przestrzeń dualna do sumy prostej”. Nie zmieniamy z tego powodu istniejących etykiet \verb|\label| i odsyłaczy \verb|\ref|.
 
-## 7. „Presnop” — obowiązująca nazwa presheaf
-
-- Używamy wyłącznie polskiego terminu **presnop** oraz odmian:
-  **presnopy**, **presnopu**, **presnopem**, **presnopów**,
-  **presnopami**, **presnopie**.
-- Różnicujemy **presnop** (dane lokalne i ograniczenia)
-  oraz **snop** (dodatkowe aksjomaty jednoznaczności i sklejania).
-- Zasada obowiązuje we wszystkich polskich skryptach, suplementach,
-  opisach rysunków, planach i kolejnych audytach. Istniejące stabilne
-  etykiety LaTeX i odsyłacze należy zachować.
-- Automatyczna kontrola: `python tools/normalize_polish_terminology.py --check`
-  oraz `python tools/check_terminology.py --all`.
-
-## Audyty
-
-W każdym audycie sprawdzamy konsekwentnie te terminy w treści, twierdzeniach, przykładach, podpisach rysunków i komentarzach LaTeX, bez naruszania historycznych etykiet odsyłaczy. Terminologia nie może zmieniać poprawnego znaczenia matematycznego.
-
 ## 4. „Wielomian rozkłada się na czynniki”, nie „rozszczepia się”
 
 - O wielomianie piszemy **„rozkłada się nad \(K\) na czynniki liniowe”**, **„rozkłada się na czynniki nierozkładalne”**, **„daje się rozłożyć na czynniki liniowe nad \(K\)”** itd. Nie używamy określeń „wielomian rozszczepia się”, „wielomian rozszczepiony” ani „rozszczepienie wielomianu”.
@@ -59,6 +42,19 @@ W każdym audycie sprawdzamy konsekwentnie te terminy w treści, twierdzeniach, 
 - Dla przestrzeni topologicznej \(X\) piszemy **„\(X\) spełnia pierwszy aksjomat przeliczalności”** lub **„\(X\) spełnia drugi aksjomat przeliczalności”**. Dopuszczalne są również odmiany typu „przestrzeń spełniająca drugi aksjomat przeliczalności” i „niespełnianie pierwszego aksjomatu przeliczalności”.
 - **Nie używamy** form „pierwszoprzeliczalna”, „pierwszo przeliczalna”, „drugoprzeliczalna”, „drugo przeliczalna” ani analogicznych odmian. W nagłówkach, treści twierdzeń, dowodach i podpisach stosujemy nazwy **„pierwszy aksjomat przeliczalności”** oraz **„drugi aksjomat przeliczalności”**, zamiast określeń „pierwsza/druga przeliczalność”.
 - Reguła obowiązuje **globalnie we wszystkich polskojęzycznych skryptach matematycznych**. Zachowujemy stabilne etykiety LaTeX i odsyłacze nawet wtedy, gdy zawierają starsze słownictwo.
+
+## 7. „Presnop” — obowiązująca nazwa presheaf
+
+- Używamy wyłącznie polskiego terminu **presnop** oraz odmian:
+  **presnopy**, **presnopu**, **presnopem**, **presnopów**,
+  **presnopami**, **presnopie**.
+- Różnicujemy **presnop** (dane lokalne i ograniczenia)
+  oraz **snop** (dodatkowe aksjomaty jednoznaczności i sklejania).
+- Zasada obowiązuje we wszystkich polskich skryptach, suplementach,
+  opisach rysunków, planach i kolejnych audytach. Istniejące stabilne
+  etykiety LaTeX i odsyłacze należy zachować.
+- Automatyczna kontrola: `python tools/normalize_polish_terminology.py --check`
+  oraz `python tools/check_terminology.py --all`.
 
 ## 8. Pełna nazwa „liczba kardynalna” — bez skrótowego „kardynał”
 
@@ -84,3 +80,7 @@ W każdym audycie sprawdzamy konsekwentnie te terminy w treści, twierdzeniach, 
 
 - Termin *fibration* zapisujemy jako **rozwłóknienie**, zamiast „włóknienie”, we wszystkich formach odmiany (rozwłóknienia, rozwłóknieniu, rozwłóknieniem, rozwłóknień, rozwłóknieniom, rozwłóknieniami, rozwłóknieniach).
 - Reguła obowiązuje globalnie w aktualnej treści, nagłówkach, indeksach i opisach. Zachowujemy stabilne identyfikatory, etykiety i historyczne raporty. Nie zmieniamy odrębnych pojęć włókna i wiązki włóknistej.
+
+## Audyty
+
+W każdym audycie sprawdzamy konsekwentnie te terminy w treści, twierdzeniach, przykładach, podpisach rysunków i komentarzach LaTeX, bez naruszania historycznych etykiet odsyłaczy. Terminologia nie może zmieniać poprawnego znaczenia matematycznego.
