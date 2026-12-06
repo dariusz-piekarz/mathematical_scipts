@@ -4,7 +4,7 @@ Zakres zatwierdzony przez użytkownika: trzy odrębne bloki opracowane poza skry
 
 | Blok | Zakres | Stan |
 | --- | --- | --- |
-| AA-05 | Prostota A_n (n>=5), Zassenhaus, udoskonalenia Schreiera | stabilizacja 2/2; oczekuje na sceptyczny odbiór E3/DG-01 |
+| AA-05 | Prostota A_n (n>=5), Zassenhaus, udoskonalenia Schreiera | stabilizacja 2+1; merytoryczny E3/DG-01 PASS; przed integracją |
 | AA-07 | Iloczyny wolne, postać normalna, własność uniwersalna | oczekuje; AT-04 stwierdza postać normalną, KAT-06 przedstawia konstrukcję przez prezentację; sprawdzić pełne dowody i właściciela |
 | AA-16–18 | Moduły proste, półproste, skończona długość, szeregi kompozycyjne | oczekuje; zachować Maschkego/Schura w TR i formalizm KAT; wybrać dokładne miejsce po odczycie zależności |
 
@@ -47,7 +47,7 @@ Odczytano ponownie cały szkic na blobie 7a43a58e587acbc5d7e3cda1815eb5d13c58dd6
 - aa:lem:zassenhaus: ponowna kontrola ilorazów przez wspólny iloraz C/UV. Przeciwobrazy obrazów C,V (odpowiednio C,U) zawierają całe jądro q_A (q_B); normalność jest względna, bez założenia normalności w G. Sprawdzono surjektywność obu odwzorowań i równość jąder, w tym U=C, V=C, C={e}. Pierwsze twierdzenie o izomorfizmie z AA-02 stosuje się także do grup nieskończonych.
 - aa:def:series-refinement, aa:tw:schreier-refinement: r=0, s=0, r=1, s=1, powtórzenia podgrup, złączenia końców kolejnych wierszy. Transpozycja indeksów jest bijekcją także przy r różnym od s. Usuwanie powtórzeń usuwa wyłącznie sparowane czynniki trywialne.
 - aa:wn:schreier-composition: pierwszy właściwy krok udoskonalenia nie może kończyć się podgrupą pośrednią, ponieważ zawiera L i jest normalny w K; odpowiedniość i prostota K/L wymuszają równość z L. Brak cyklu zależności z wcześniejszym dowodem Jordana–Höldera.
-- aa:prz:alternating-simple-threshold: V4 jest normalna na podstawie sprawdzonego przykładu AA-04; A3 ma rząd pierwszy. Teza nie twierdzi, że A3 jest nieprosta.
+- aa:prz:alternating-simple-threshold: V4 jest normalna na podstawie sprawdzonego przykładu AA-04; A3 ma rząd będący liczbą pierwszą (3). Teza nie twierdzi, że A3 jest nieprosta.
 - aa:prz:schreier-klein: dla (0,0) ilorazy są trywialne, dla (0,1) G/U odpowiada V/0, dla (1,0) U/0 odpowiada G/V, dla (1,1) oba czynniki trywialne. Obliczenia i liczebności są zgodne z twierdzeniem.
 
 Dodatkowa jednorazowa regresja niezależna od poprzedniego testu permutacji: wyliczono wszystkie podgrupy i pary (A,A') z A' normalną w A, a następnie wszystkie uporządkowane pary takich par w S3 (144), A4 (529) i D8 (900). Łącznie 1573 konfiguracje; 0 błędów normalności, równości jąder, surjektywności lub zgodności rzędów ilorazów. Regresja sprawdza rachunek skończonych modeli, nie zastępuje dowodu ani trwałego CI.
@@ -55,3 +55,22 @@ Dodatkowa jednorazowa regresja niezależna od poprzedniego testu permutacji: wyl
 Korekta wyłącznie odsyłaczowa: commit 7649a9ab58fea5c17c1c1c3a637126e402a34d54, nowy blob 4426d6c1d0637b73e908ca18f15f986f5af6e32c. Dodano pięć jawnych wystąpień odsyłaczy do już używanych twierdzeń AA-02 (Lagrange, pierwszy izomorfizm, odpowiedniość). Sprawdzenie odwracalnego diffu potwierdziło identyczność pozostałej treści, twierdzeń, dowodów, przykładów i znaczenia. Wszystkie 12 wystąpień ref rozwiązywalne w szkicu lub zweryfikowanych źródłach AA-02/04/05. Korekta nie resetuje stabilizacji.
 
 Werdykt: stabilizacja 2/2 w zakresie szkicu, bez koniecznych poprawek merytorycznych. Odbiór sceptyczny E3/DG-01 jeszcze otwarty. Nie przeprowadzano kompilacji, nie zmieniano kanonicznych rozdziałów ani formalnych rejestrów; globalna kontrola duplikatów pozostaje otwarta.
+
+## Sceptyczny odbiór merytoryczny E3/DG-01 — AA-05 (2026-12-06)
+
+Zakres wyłącznie nowego materiału, blob 4426d6c1d0637b73e908ca18f15f986f5af6e32c. Potwierdzono ponownie bloby AA-02, AA-04, AA-05 zgodne z odczytami 1/2 i 2/2. Zachowano oba wcześniejsze odczyty jako dowody pokrycia. Nie powtarzano ich regresji obliczeniowych.
+
+### DG-01 — kontrola sceptyczna
+- aa:lem:alternating-three-cycle-conjugacy i aa:tw:alternating-simple: sprawdzono, czy argument minimalnego nośnika wymaga dodatkowego punktu w każdym przypadku. Dla m>6 wystarczają dwa punkty poza a,b; w przypadku 4-cyklu lub dłuższego korzysta się z czterech punktów samego cyklu, dla 3+3 z sześciu punktów nośnika; dodatkowy punkt stały jest potrzebny wyłącznie przy m=4, a zapewnia go n>=5. Normalność komutatora wynika z normalności N w A_n, nie w S_n; użyte cykle są parzyste. Generowanie przez 3-cykle jest wcześniejszym wynikiem AA-05 niezależnym od prostoty. Brak luki.
+- aa:lem:zassenhaus: szczególną uwagę poświęcono normalności względnej A' w A i B' w B, nie zakładając normalności w G. Dla C=A∩B, U=A'∩B, V=A∩B' obie mapy ilorazowe mają dziedzinę C, a ich jądra UV oraz VU są równe, gdyż U,V są normalne w C. Przeciwobrazy obrazów V i U są właściwymi mianownikami także przy ilorazach trywialnych. Nie stosuje się argumentu z liczebności. Wszystkie użycia pierwszego twierdzenia o izomorfizmie są uprawnione.
+- aa:def:series-refinement, aa:tw:schreier-refinement: dopuszczenie powtórzeń pozwala traktować przypadek r=0 lub s=0 bez wyjątku w definicji. Dla r,s>=1 liczba czynników rs wynika z r bloków po s (odpowiednio s po r). Równość końców bloków nie tworzy dodatkowego czynnika przy ich złączaniu. Izomorfizmy są sparowane według transpozycji indeksów, nie przez utożsamienie samych podgrup. Nie potrzeba skończoności G.
+- aa:wn:schreier-composition: gdy K/L jest prosta, pierwszy ścisły krok udoskonalenia nie może kończyć się podgrupą inną niż L, na mocy odpowiedniości. Dowód działa również dla grupy nieskończonej posiadającej skończony szereg kompozycyjny. Brak błędnego użycia wcześniejszego twierdzenia Jordana–Höldera dla grup skończonych.
+
+### E3 — kontrola sceptyczna
+- aa:prz:alternating-simple-threshold: normalność V4 i jej rząd wynikają z istniejącego szczegółowego dowodu AA-04; A3 ma rząd 3, zatem nie ma właściwej nietrywialnej podgrupy. Przykład poprawnie rozróżnia dolną granicę n>=5 i fakt prostoty A3.
+- aa:prz:schreier-klein: dla U,V będących różnymi podgrupami rzędu 2 przecięcie jest zerowe i suma jest całym G. Cztery pary czynników to odpowiednio G/G z G/G, G/U z V/0, U/0 z G/V oraz 0/0 z 0/0. Wszystkie grupy w dwóch środkowych parach są cykliczne rzędu 2. Żadna para nie wymaga założenia U=V. Przykład realizuje bezpośrednio wzory z dowodu, nie tylko porównanie rzędów całych szeregów.
+
+### Przygotowanie integracji
+Proponowane miejsca (z zachowaniem kolejności logicznej): część Zassenhausa–Schreiera po sekcji Jordana–Höldera, przed komutatorami; część o A_n po akapicie o generowaniu A_n przez 3-cykle i nierozwiązalności, przed grupami nilpotentnymi. Wcześniejszy dowód A5 ma odrębną wartość dydaktyczną i pozostaje. W ramach celowanej kontroli AT-02, KAT-22, TG-05 i TG-16 nie znaleziono drugiego pełnego opracowania tych trzech wyników według wyszukiwanych terminów; nie jest to pełna kontrola całego repozytorium i archiwów. Plan globalny nadal zawiera historyczny opis AA (72 rozdziały), podczas gdy raport tematyczny odnosi się do aktywnych 26; nie zmieniano globalnego planu przy audycie szkicu.
+
+Werdykt: stabilizacja 2+1 zakończona merytorycznie; E3 (2/2 przykładów) i DG-01 (5/5 dowodów, definicja i otoczenie redakcyjne) — PASS w zakresie szkicu. Brak koniecznych poprawek. Formalne statusy po integracji, CI i kontroli PDF, których jeszcze nie wykonano. Nie zmieniano TeX, aktywnego AA, manifestów ani formalnych rejestrów. Następna czynność: domknąć kontrolę właścicieli i etykiet przed scaleniem, następnie integracja AA-05 zgodnie z uzgodnioną procedurą.
