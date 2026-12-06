@@ -1,0 +1,13 @@
+# AL-01–03 — odczyty i naprawy, 06.12.2026
+
+## AL-01
+Blob 4b7321ad2b793b54e511bf42e7a52bebe1c10f03 bez zmian. Rozpoczęto odrębny sceptyczny odbiór: odczytano linie 1–160, sprawdzono aksjomaty (również charakterystykę 2), kryterium podprzestrzeni, zinwentaryzowano jednostki i 28 odsyłaczy lokalnych. Jedyny odsyłacz w przód do definicji bazy znajduje się w zapowiedzi w przykładzie zmiany ciała, nie w dowodzie. Dalszy sceptyczny odczyt pozostaje otwarty; 2/2 bez zmian.
+
+## AL-02
+Blob 1c73ece0e8677c04b029b49effb15c2ee9608454. Pierwszy odczyt dokończono (linie 240–koniec, poprzedni zakres 1–240 udokumentowano w 2026-12-06-AL-01-stabilization-02.md).
+Sprawdzono minimalność sumy, przypadek pustej rodziny, wzór wymiarowy z rozłącznością zbiorów baz i bez AC w wymiarze skończonym, kryteria sumy prostej, produkt i sumę zewnętrzną, grupowanie skończonych kombinacji, przykład parzystości potęg również w charakterystyce 2. Sprawdzono dobre określenie działań na ilorazie, osiem rachunków aksjomatów, przykład warstw z obiema implikacjami, przypadki U=0 i U=V, własność uniwersalną, dopełnienie, przeniesienie bazy, iloraz sumy i przykład wielomianów. Brak koniecznych poprawek. Pierwszy pełny odczyt 1/2. Kwestia kanonicznego właściciela argumentu kardynalnego pozostaje do weryfikacji; nie wykonywano migracji.
+
+## AL-03
+Przed 738c2db95e6006ea7e1007e46ef70e70fc141298, po 640ffe69fe40434bd0fac40e3cd0bf5200ca20ac; commit f376da9950feb6607885aa6dab89d28b6bb46932. Dokończono odczyt naprawczy od linii 330 (wcześniej 1–330). W twierdzeniu o wymiarze jądra i obrazu zastąpiono zapis z sumą rozłączną jednoznacznym B=C∪D, D=B\C; określono skończoność indeksów i skalary, podano odsyłacze do rozszerzania baz w obu przypadkach. W przykładzie przesunięć wielomianów rozpisano współczynniki i oba zawierania dla obrazu, w przykładzie R3→R2 pełny rachunek liniowości. Doprecyzowano zastosowanie pierwszego twierdzenia o izomorfizmie do ewaluacji i kanoniczne zanurzenie. W twierdzeniu o projekcjach rozpisano idempotentność i obie strony równości obrazu oraz jądra. Odczytano także kryterium iniektywności, faktoryzację, składanie, odwrotność, przeniesienie baz, równy wymiar, kontrprzykład nieskończenie wymiarowy, Hom i End (w tym przypadki zerowe), nieprzemienność oraz projekcję na oś. Zachowano 42 etykiety, 17 dowodów, 8 przykładów; zagnieżdżenie środowisk PASS. Po zmianie stabilizacja 0/2. Nie dodano przykładów.
+
+AL-04 bez zmian. CI/PDF nie wykonano, bez formalnego E3 lub DG-01.
