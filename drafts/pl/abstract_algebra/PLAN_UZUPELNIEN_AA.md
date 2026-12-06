@@ -311,3 +311,8 @@ Aktywny przydział tej sesji: lokalne poprawki AA-07 i AA-23 w ramach audytu glo
 ## AA — naprawa globalna VII (2026-12-06)
 
 AA-07: pierwsza czysta stabilizacja zmienionego zakresu 1/2, zależności wychodzące 7/7 zgodne. AA-23: lokalna naprawa DG-01, blob 79c95c573b2abd7c75f2fc24011fa1b24451c5d8, 0/2. Commit 78116627f5debada010bf84edf0fd831e057af60; raport audits/abstract_algebra/2026-12-06-AA-global-consistency-repair-07.md. Manifest i trzy testy uzgodniono. CI 47682124491: manifest PASS, regresje w toku. Odbiorcy obu zmienionych źródeł, sceptyczny odbiór, formalne E3/DG-01 i PDF pozostają otwarte. Przydział AA-07 i AA-23 zachowany; poza tym wyłącznie odczyt. Następnie drugi odczyt AA-07, pierwszy AA-23 po poprawce.
+
+
+## AA — lokalna stabilizacja VIII (2026-12-06)
+
+AA-07 2/2, AA-23 1/2, zależności wychodzące odpowiednio 7/7 i 6/6 zgodne. Przeszukano 26 źródeł AA; AA-24 ma dwa jawne odsyłacze do AA-23, hipotezy i tezy zachowane. Sprawdzono odsyłacze tematyczne AT-02/04 i ALG-04. CI algebry 47682124491 PASS (3730 testów, PDF 227 stron), odbiór wizualny oczekuje; bramka kontekstowa FAIL, dwa REVIEW AA-07 rozstrzygnięto indywidualnie (1426c79272565d98a43e73889451e6573b36a79a), ponowienie oczekuje. Raport audits/abstract_algebra/2026-12-06-AA-global-consistency-stabilization-08.md. Nie zmieniano TeX ani testów. Następnie sceptyczny AA-07, drugi czysty odczyt AA-23; formalna rewalidacja pozostaje otwarta.
