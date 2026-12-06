@@ -47,7 +47,7 @@ Zachować rozdziały 00–10: pierścienie, geometria afiniczna i rzutowa, osobl
 
 ## Koordynacja ALG-20 (06.12.2026)
 
-**Aktywny przydział:** 06.12.2026 użytkownik potwierdził przekazanie wyłącznej realizacji ALG-20 rozmowie, która zakończyła odczyt sekcji 34–36 i konsolidację uwag na blobie `3b64d80ab7dd01c49a6afc4eda7143c058807808`. Pozostałe sesje mają wstrzymać zapisy do ALG-20; nie rozpoczynać ALG-21 przed zakończeniem odbioru i uzgodnionym przekazaniem. Nie jest to blokada techniczna. Dotychczasowe równoległe commity zachowujemy jako historię; nie wykonujemy automatycznego revertu.
+**Aktywny przydział:** 06.12.2026 użytkownik potwierdził, że żaden inny czat nie modyfikuje geometrii algebraicznej. Wyłączny przydział ALG-20 przejmuje bieżąca rozmowa, która zakończyła pełny odczyt 36 sekcji i konsolidację uwag na aktualnym blobie `35afb4bd2249efba096f82806e5d46f7cf95e105`. Poprzedni przydział zostaje zastąpiony. Pozostałe sesje nie zapisują ALG-20; ALG-21 pozostaje odroczony do odbioru ALG-20. Zachowujemy historię wcześniejszych commitów, bez revertu.
 
 **Granice rozdziałów:** ALG-20 jest właścicielem podstaw schematów grupowych, reprezentacji i działań algebraicznych, orbit i ilorazów jednorodnych, radykałów, reduktywności, podgrup Borela i parabolicznych, maksymalnych torów, struktury pierwiastkowej, rozkładu Bruhata i rozkładu Leviego. Podstawowe komórki Schuberta i ich domknięcia pozostają tutaj jako geometria przestrzeni jednorodnych; rachunek przecięć i enumeratywny rachunek Schuberta należą do ALG-36. Geometria toryczna (stożki, wachlarze, wielościany) należy do ALG-21, ilorazy GIT do ALG-26. Nie powielać abstrakcyjnej teorii algebr Liego (LIE) ani ogólnej teorii reprezentacji. Nie rozszerzać samodzielnie planu o nowe rozdziały.
 
