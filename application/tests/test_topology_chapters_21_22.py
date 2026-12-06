@@ -221,32 +221,45 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
                     self.assertGreater(sum(u*v for u,v in zip(x, er)), 0)
 
     def test_at22_dual_cell_boundary_coboundary_grading(self):
-        """For sigma<tau, d sigma* has coefficient tau*, never sigma in d tau."""
-        src = self.src["22"]
+        """For sigma<tau, dual incidence implements the signed coboundary."""
+        src = " ".join(self.src["22"].split())
         for fragment in (
-            r"współczynnikiem $\tau^*$ w $\delta(\sigma^*)$",
-            r"współczynnikowi $\sigma$ w $\partial\tau$",
-            r"$\dim D(\tau)=n-k-1=\dim D(\sigma)-1$",
+            r"Jeżeli $\tau$ jest kościaną $\sigma$ wymiaru $k+1$",
+            r"$[D(\sigma):D(\tau)]=(-1)^{k+1}[\tau:\sigma]$",
+            r"współczynniki zorientowanych ścian w brzegu odpowiedniej komórki",
+            r"$\partial\mathcal D_k=(-1)^{k+1}\mathcal D_{k+1}\delta$",
+            r"$n-k$, różniczkę $d_k=(-1)^{k+1}\delta$",
+            r"$\eta_{\sigma\tau}^2=1$",
         ):
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, src)
         self.assertNotIn(r"współczynnikiem $\sigma$ w $\delta\tau$", src)
+        for k in range(5):
+            for incidence in (-1, 1):
+                for transport in (-1, 1):
+                    self.assertEqual(
+                        (-1)**(k+1) * incidence * transport * transport,
+                        (-1)**(k+1) * incidence,
+                    )
         for face, expected in (((1, 2), 1), ((0, 2), -1), ((0, 1), 1)):
             with self.subTest(face=face):
                 boundary = {(1, 2): 1, (0, 2): -1, (0, 1): 1}
                 self.assertEqual(boundary[face], expected)
 
     def test_at22_explicit_coefficients_and_chart_mapping_rule(self):
-        src = self.src["22"]
+        src = " ".join(self.src["22"].split())
         for fragment in (
             r"Niech $X,Y$ będą lokalnie zwartymi przestrzeniami Hausdorffa,",
             r"$G$ grupą abelową, a $k\ge0$ liczbą całkowitą.",
             r"$G$ grupą abelową, a $k\in\Z$.",
-            r"drugoprzeliczalnej rozmaitości $M$ bez brzegu",
+            r"Dla gładkiej rozmaitości $M$ bez brzegu, spełniającej drugi aksjomat przeliczalności",
             r"homologia Borela--Moore'a",
             r"odwzorowanie właściwe",
-            r"Porównanie odwzorowań łączących",
-            r"przy przejściu między mapami",
+            r"Odwzorowanie łączące w długim ciągu kohomologii jest ograniczeniem",
+            r"którego różniczka to $(0,a|_U)$",
+            r"W diagramie długich ciągów kohomologii powyższych krótkich ciągów",
+            r"Lemat pięciu daje izomorfizm także w tym składniku",
+            r"przejście ogranicza drugi składnik do $M\setminus L$",
         ):
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, src)
@@ -286,7 +299,7 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
         src22 = self.src["22"]
         self.assertIn("lokalnie zwartą przestrzenią Hausdorffa", src22)
         self.assertIn(r"\mathcal O_M\otimes_{\Z}G", src22)
-        self.assertIn("drugoprzeliczalną", src22)
+        self.assertIn("spełniającą drugi aksjomat przeliczalności", src22)
 
 
 if __name__ == "__main__":

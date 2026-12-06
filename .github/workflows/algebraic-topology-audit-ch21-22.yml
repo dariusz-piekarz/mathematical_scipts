@@ -172,3 +172,47 @@ jobs:
               widget.close()
           print("AT-21: actual ipywidgets slider and 31 Matplotlib frames PASS")
           PY
+      - name: Execute canonical AT-22 listing and verify oriented boundary
+        env:
+          MPLBACKEND: Agg
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          from unittest.mock import patch
+          import matplotlib.pyplot as plt
+          from ipywidgets import IntSlider
+
+          source, = Path("chapters/pl/algebraic_topology").glob("22-*.tex")
+          listing, = re.findall(r"\\begin\{lstlisting\}\[language=Python\]\s*\n(.*?)\\end\{lstlisting\}",
+                                source.read_text(encoding="utf-8-sig"), re.S)
+          frames = []
+          def capture():
+              fig = plt.gcf()
+              ax, = fig.axes
+              edges = {}
+              for artist in ax.texts:
+                  p, q = tuple(artist.xyann), tuple(artist.xy)
+                  edges[(p, q)] = artist.arrow_patch.get_edgecolor()
+              frames.append(edges)
+              plt.close(fig)
+
+          namespace = {}
+          with patch.object(plt, "show", side_effect=capture):
+              exec(compile(listing, str(source), "exec"), namespace)
+              widget = namespace["show"].widget
+              slider, = [c for c in widget.children if isinstance(c, IntSlider)]
+              assert (slider.min, slider.max, slider.step) == (1, 8, 1)
+              slider.value = 8
+              for n in range(1, 9):
+                  before = len(frames)
+                  slider.value = n
+                  assert len(frames) == before + 1
+                  expected = {((i, 0), (i+1, 0)) for i in range(-n, n)}
+                  expected |= {((n, j), (n, j+1)) for j in range(n)}
+                  expected |= {((i+1, n), (i, n)) for i in range(-n, n)}
+                  expected |= {((-n, j+1), (-n, j)) for j in range(n)}
+                  assert set(frames[-1]) == expected, n
+              widget.close()
+          print("AT-22: actual IntSlider and eight oriented boundary frames PASS")
+          PY
