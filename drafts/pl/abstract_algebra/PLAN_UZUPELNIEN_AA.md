@@ -5,10 +5,10 @@ Zakres zatwierdzony przez użytkownika: trzy odrębne bloki opracowane poza skry
 | Blok | Zakres | Stan |
 | --- | --- | --- |
 | AA-05 | Prostota A_n (n>=5), Zassenhaus, udoskonalenia Schreiera | lokalna naprawa notacji wielozbiorów; ponowny odbiór zmiany i CI/PDF oczekują |
-| AA-07 | Iloczyny wolne, postać normalna, własność uniwersalna | oczekuje; AT-04 stwierdza postać normalną, KAT-06 przedstawia konstrukcję przez prezentację; sprawdzić pełne dowody i właściciela |
+| AA-07 | Iloczyny wolne, postać normalna, własność uniwersalna | szkic przygotowany; stabilizacja 0/2; E3/DG-01 otwarte |
 | AA-16–18 | Moduły proste, półproste, skończona długość, szeregi kompozycyjne | oczekuje; zachować Maschkego/Schura w TR i formalizm KAT; wybrać dokładne miejsce po odczycie zależności |
 
-Aktywny przydział tej sesji: AA-05 — lokalna naprawa definicji wielozbioru; AA-07 jeszcze nie rozpoczęty. Następne bloki nieotwarte do stabilizacji poprzedniego. Plan nie zmienia wcześniejszych przydziałów do źródeł kanonicznych.
+Aktywny przydział tej sesji: AA-05 — lokalny odbiór i CI/PDF pozostają otwarte; równolegle wyłącznie izolowany szkic AA-07 (bez zmian rozdziału kanonicznego). Następne bloki nieotwarte do stabilizacji poprzedniego. Plan nie zmienia wcześniejszych przydziałów do źródeł kanonicznych.
 
 ## Odczyt naprawczy AA-05
 
@@ -86,3 +86,7 @@ CI 47634548908 PASS (3726 testów), PDF artefakt 15981198298 (218 stron, fizyczn
 ## Lokalna naprawa notacji AA-05
 
 Polecenie użytkownika: definicje pojęć i nieoczywistych symboli przed pierwszym użyciem. Nowy blob 28fd9340441c4a08fbd222caf85a2b4ae307bb35; raport `audits/abstract_algebra/2026-12-06-AA-05-multiset-notation.md`. Nie otwierać pełnego audytu niezmienionego materiału. Odbiór zmiany i CI/PDF oczekują.
+
+## AA-07 — szkic iloczynów wolnych
+
+Plik `aa07-iloczyny-wolne-grup.tex`. AA-07 blob 1a8729503b80fa89eaeeac1ef18de4e6dc8fc0f3 bez zmian. KAT-06 (8dcb2d82d09e8f217d85ad7453b3533ff7076aa7) daje już konstrukcję ilorazową i własność uniwersalną, AT-04 (2e080724ae143e5f8b4e33b263ef2477f37d8011) stwierdza postać normalną. Nowy szkic dowodzi jednoznaczności redukcji metodą stosu, buduje grupę słów i własność uniwersalną dla rodziny indeksowanej zbiorem; nie powtarza konstrukcji prezentacyjnej KAT. Sprawdzono statycznie 6 etykiet, 3 odsyłacze i środowiska; pierwszy odczyt naprawczy jeszcze otwarty. Nie scalać ani nie zmieniać formalnych statusów AA-07 przed właściwym odbiorem. Przy integracji ustalić kwalifikowane odsyłacze KAT/AT/DG i sprawdzić ewentualne wcześniejsze pełne dowody w innych źródłach.
