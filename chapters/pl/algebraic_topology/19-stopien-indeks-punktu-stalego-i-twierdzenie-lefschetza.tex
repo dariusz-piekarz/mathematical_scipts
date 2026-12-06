@@ -212,13 +212,20 @@ retraktach. Przestrzeń metryzowalna $X$ jest \emph{absolutnym
 retraktem otoczeniowym} (ANR), gdy dla każdego
 zanurzenia $X$ jako domkniętego podzbioru przestrzeni
 metryzowalnej $Y$ jest retraktem pewnego otwartego
-otoczenia w $Y$. Skończony CW-kompleks jest zwartą
-metryzowalną przestrzenią typu ANR; można go więc zanurzyć
-jako domknięty podzbiór $i:X\hookrightarrow\R^N$
-tak, że istnieje otwarte otoczenie $U$ i retrakcja
-$r:U\to X$, $r\circ i=\id_X$. To jest osobne twierdzenie
-o ANR, niewynikające z samego twierdzenia o aproksymacji
-symplicjalnej.
+otoczenia w $Y$. W tym dowodzie potrzebujemy bezpośrednio własności ENR
+(retraktu otoczeniowego w przestrzeni euklidesowej).
+Korzystamy z wyniku zewnętrznego: każdy skończony
+kompleks CW jest ENR (A.~Hatcher, \emph{Algebraic Topology},
+\href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=536}{dodatek, wniosek A.10, s.~527},
+w aktualnej wersji elektronicznej).
+Zatem istnieje zanurzenie $i:X\hookrightarrow\R^N$
+oraz otwarte otoczenie $U$ zbioru $i(X)$
+i ciągłe odwzorowanie $r:U\to X$ spełniające
+$r\circ i=\id_X$. Obraz $i(X)$ jest domknięty,
+ponieważ $X$ jest zwarty, a $\R^N$ jest przestrzenią Hausdorffa.
+Nie wyprowadzamy tego wyniku z samej aproksymacji
+symplicjalnej ani nie potrzebujemy silniejszego
+warunku dotyczącego wszystkich zanurzeń z definicji ANR.
 Zwartość pozwala znaleźć skończony wielościan
 $P\subset U$ zawierający $i(X)$: bierzemy skończenie
 wiele dostatecznie małych sympleksów triangulacji
@@ -399,44 +406,64 @@ Utożsamiając $\R^2$ z $\C$, rozważmy ciągłe
 odwzorowanie $F(0)=0$ oraz
 \[
 F(re^{i\theta})=re^{i\theta}-re^{i(k\theta+\lambda)},
-\qquad r>0,\quad k\in\Z.
+\qquad r>0,\quad k\in\Z,\quad \lambda\in\R.
 \]
-Jedynym punktem stałym jest zero. Na okręgu
+Całkowitość $k$ zapewnia niezależność wzoru od
+wyboru argumentu $\theta$, a nierówność
+$|F(z)|\le 2|z|$ daje ciągłość w zerze.
+Jedynym punktem stałym jest zero, gdyż
+$|z-F(z)|=|z|$ dla $z\ne0$. Na okręgu
 jednostkowym znormalizowane przemieszczenie
 $(z-F(z))/|z-F(z)|$ jest równe
-$e^{i(k\theta+\lambda)}$, więc indeks wynosi $k$.
+$e^{i(k\theta+\lambda)}$, więc indeks wynosi $k$:
+ciągły argument $k\theta+\lambda$ zmienia się o $2\pi k$
+przy $\theta$ od $0$ do $2\pi$.
+W listingu ustalamy $\lambda=0$.
+Lewy panel przedstawia kierunki pola różnicowego,
+a prawy podaje ciągły argument podzielony przez $2\pi$,
+w zależności od $\theta/(2\pi)$.
+Jego wartość końcowa jest indeksem, także dla $k=0$
+i ujemnych $k$; nie utożsamiamy samego obrazu okręgu
+z jego zorientowanym nawinięciem.
 \begin{lstlisting}[language=Python]
 import numpy as np
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-t = np.linspace(0,2*np.pi,361)
-x,y = np.cos(t),np.sin(t)
-j = np.arange(0,360,15)
+t = np.linspace(0, 2*np.pi, 361)
+x, y = np.cos(t), np.sin(t)
+q = t / (2*np.pi)
+j = np.arange(0, 360, 15)
 
 def data(k):
-    u,v = np.cos(k*t),np.sin(k*t)
-    a,b = [],[]
+    u, v = np.cos(k*t), np.sin(k*t)
+    a, b = [], []
     for i in j:
-        a += [x[i],x[i]+.28*u[i],None]
-        b += [y[i],y[i]+.28*v[i],None]
-    return a,b,u,v
+        X, Y = x[i]+.28*u[i], y[i]+.28*v[i]
+        a += [x[i], X, None]
+        b += [y[i], Y, None]
+        for sign in (-1, 1):
+            a += [X, X-.07*u[i]+sign*.04*v[i], None]
+            b += [Y, Y-.07*v[i]-sign*.04*u[i], None]
+    return a, b, k*q
 
-fig = make_subplots(rows=1,cols=2)
-fig.add_scatter(x=x,y=y,mode="lines",row=1,col=1)
-a,b,u,v = data(1)
-fig.add_scatter(x=a,y=b,mode="lines",row=1,col=1)
-fig.add_scatter(x=u,y=v,mode="lines",row=1,col=2)
+fig = make_subplots(rows=1, cols=2)
+fig.add_scatter(x=x, y=y, mode="lines", row=1, col=1)
+a, b, lift = data(1)
+fig.add_scatter(x=a, y=b, mode="lines", row=1, col=1)
+fig.add_scatter(x=q, y=lift, mode="lines", row=1, col=2)
 steps = []
-for k in range(-3,4):
-    a,b,u,v = data(k)
-    steps.append(dict(label=str(k),method="update",
-        args=[dict(x=[a,u],y=[b,v]),
-              dict(title=f"Index: {k}"),[1,2]]))
-fig.update_layout(title="Index: 1",
-    sliders=[dict(active=4,steps=steps)],
-    yaxis=dict(scaleanchor="x"),
-    yaxis2=dict(scaleanchor="x2"))
+for k in range(-3, 4):
+    a, b, lift = data(k)
+    steps.append(dict(label=str(k), method="update",
+        args=[dict(x=[a, q], y=[b, lift]),
+              dict(title=f"Indeks: {k}"), [1, 2]]))
+fig.update_layout(title="Indeks: 1", showlegend=False,
+    sliders=[dict(active=4, steps=steps)],
+    xaxis=dict(range=[-1.4, 1.4]),
+    yaxis=dict(scaleanchor="x", range=[-1.4, 1.4]),
+    xaxis2=dict(title="theta/(2*pi)", range=[0, 1]),
+    yaxis2=dict(title="argument/(2*pi)", range=[-3.2, 3.2]))
 fig.write_html("at_19_fixed_index.html", include_plotlyjs=True)
 \end{lstlisting}
 
@@ -692,17 +719,41 @@ to $H_0(S^n;\Q)\cong\Q$ i $H_n(S^n;\Q)\cong\Q$,
 a na drugiej grupie $f_*$ jest mnożeniem przez $\deg f$.
 Wobec tego $L(f)=1+(-1)^n\deg f$.
 Dla odwzorowania antypodalnego $a(x)=-x$ mamy
-$\deg a=(-1)^{n+1}$, więc $L(a)=0$, zgodnie z tym,
-że $a$ nie ma punktów stałych.
+$\deg a=(-1)^{n+1}$: jest ono ograniczeniem
+odwracalnego odwzorowania liniowego $-I$ na
+$\R^{n+1}$, którego wyznacznik ma znak $(-1)^{n+1}$.
+Naturalność homomorfizmu brzegowego pary
+$(D^{n+1},S^n)$ przenosi ten znak na najwyższą
+homologię sfery. Stąd $L(a)=1+(-1)^n(-1)^{n+1}=0$.
+Zgodnie z tym $a$ nie ma punktów stałych, gdyż
+$-x=x$ pociąga $x=0\notin S^n$.
 Z drugiej strony każde odwzorowanie $S^{2m}\to S^{2m}$
 stopnia różnego od $-1$ musi mieć punkt stały.
 \end{przyklad}
 
 \begin{przyklad}[Torus i całkowita macierz]
-Niech $A\in M_d(\Z)$ i $f_A:T^d=\R^d/\Z^d\to T^d$
-będzie odwzorowaniem $[x]\mapsto[Ax]$. Ponieważ
-$H_k(T^d;\Q)\cong\bigwedge^k\Q^d$,
-odwzorowanie $f_{A*}$ działa jako $\bigwedge^k A$.
+Niech $A\in M_d(\Z)$ i $f_A:T^d=\R^d/\Z^d\to T^d$, $d\ge1$,
+będzie odwzorowaniem $[x]\mapsto[Ax]$.
+Jest dobrze określone, gdyż $A\Z^d\subseteq\Z^d$.
+Pętle $t\mapsto[te_j]$, $0\le t\le1$,
+gdzie $e_j$ są wektorami standardowej bazy $\R^d$,
+wyznaczają bazę $H_1(T^d;\Q)$.
+Obraz $j$-tej pętli ma współrzędne o liczbach
+nawinięć $A_{ij}$, więc działanie $f_{A*}$ w tej bazie
+ma macierz $A$.
+Z twierdzenia Künnetha nad $\Q$
+(Twierdzenie~\ref{thm:kunneth-v4}) i iloczynu kubkowego
+wynika, że pierścień kohomologii iloczynu $d$ okręgów
+jest algebrą zewnętrzną na $d$ generatorach stopnia $1$.
+Istotnie, iloczyny cofnięć generatorów z różnych okręgów
+tworzą bazę, a kwadrat każdego generatora znika,
+gdyż $H^2(S^1;\Q)=0$.
+Naturalność iloczynu kubkowego daje w stopniu $k$
+działanie $\bigwedge^k A^{\mathsf T}$ w kohomologii,
+gdzie $A^{\mathsf T}$ oznacza macierz transponowaną.
+Przez naturalne parowanie kohomologii i homologii nad
+$\Q$ otrzymujemy więc działanie $\bigwedge^k A$
+w odpowiadającej bazie $H_k(T^d;\Q)\cong\bigwedge^k\Q^d$.
 Tożsamość
 $\det(I-tA)=\sum_{k=0}^d(-t)^k
  \operatorname{tr}(\bigwedge^kA)$ wynika z działania
@@ -719,8 +770,26 @@ pod historycznymi etykietami
 \texttt{thm:potega-zewn-operatora} oraz
 \texttt{thm:minory-lambda}. Nie powtarzamy tamtego dowodu
 własności konstrukcji, lecz wykorzystujemy wynik w rachunku Lefschetza.
-Jeśli $\det(I-A)\ne0$, liczba rozwiązań $[Ax]=[x]$
-wynosi $|\det(I-A)|$; wszystkie są nieosobliwe,
+Jeśli $\det(I-A)\ne0$, połóżmy $B=I-A$.
+Punkty stałe tworzą grupę $B^{-1}\Z^d/\Z^d$.
+Odwzorowanie $[x]\mapsto[Bx]$ daje izomorfizm
+tej grupy z $\Z^d/B\Z^d$: zmiana $x$ o wektor całkowity
+zmienia $Bx$ o element $B\Z^d$, a odwzorowanie odwrotne
+jest indukowane przez $B^{-1}$.
+Z postaci normalnej Smitha nad $\Z$
+(\href{https://github.com/dariusz-piekarz/mathematical_scipts/blob/biblioteka-matematyczna-iteracja-6/chapters/pl/abstract_algebra/17-moduly-nad-dziedzinami-idealow-glownych-i-postac-smitha.tex}{AA, rozdział o postaci Smitha},
+etykieta \texttt{aa:tw:smith-normal-form})
+istnieją $U,V\in\operatorname{GL}_d(\Z)$
+takie, że $UBV=\operatorname{diag}(b_1,\dots,b_d)$
+z wszystkimi $b_i\ne0$, ponieważ $B$ jest odwracalna
+nad $\R$. Mnożenie przez $U$ indukuje izomorfizm
+ilorazu z $\bigoplus_{i=1}^d\Z/b_i\Z$,
+gdyż $V\Z^d=\Z^d$.
+Liczba elementów tego ilorazu wynosi
+$\prod_{i=1}^d|b_i|=|\det B|$, ponieważ
+$|\det U|=|\det V|=1$.
+W lokalnych współrzędnych różniczka $f_A$ jest
+równa $A$, zatem wszystkie te punkty są nieosobliwe,
 a ich indeksy mają znak $\operatorname{sgn}\det(I-A)$.
 Formuła Lefschetza--Hopfa daje więc tożsamość
 $L(f_A)=\det(I-A)$ również jako rachunek lokalny.
@@ -805,9 +874,14 @@ należy utożsamić. Oba lokalne indeksy są ujemne.}
 
 \begin{przyklad}[Rotacja okręgu]
 Dla rotacji $R_\alpha:S^1\to S^1$ z $\alpha\notin2\pi\Z$
-odwzorowanie jest homotopijne do identyczności i ma
-$L(R_\alpha)=1-1=0$; nie ma też punktu stałego.
-Dla $\alpha=0$ ta sama liczba Lefschetza wynosi zero,
+homotopia $H(z,t)=e^{it\alpha}z$,
+$z\in S^1$, $t\in[0,1]$, łączy identyczność z rotacją.
+Stąd działanie na $H_0$ i $H_1$ jest identycznością,
+więc $L(R_\alpha)=1-1=0$.
+Punkt stały spełniałby $e^{i\alpha}z=z$,
+a ponieważ $|z|=1$, wynikałoby $e^{i\alpha}=1$,
+wbrew założeniu.
+Dla $\alpha\in2\pi\Z$ ta sama liczba Lefschetza wynosi zero,
 choć wszystkie punkty są stałe. Dowodzi to, że
 warunek $L(f)\ne0$ jest wystarczający, lecz niekonieczny,
 dla istnienia punktu stałego.
@@ -821,13 +895,17 @@ system orientacji występuje w pierwszym czynniku produktu,
 co pozwala zachować zwykłe działanie $f^*$ w drugim czynniku. Dla skończonych CW-kompleksów samą
 implikację $L(f)\ne0\Rightarrow\operatorname{Fix}(f)\ne\varnothing$
 udowodniliśmy niezależnie, stosując aproksymację
-symplicjalną i własność ANR.
+symplicjalną i własność ENR.
 \end{uwaga}
 
 \begin{przyklad}[Lokalny indeks a liczba Lefschetza: odbicie odcinka]
 Niech $f:[-1,1]\to[-1,1]$, $f(x)=-x$. Jedynym
-punktem stałym jest $0$, a dla pola różnicowego
-$\id-f=2x$ jego stopień lokalny jest równy $+1$.
+punktem stałym jest $0$, ponieważ $-x=x$ tylko dla $x=0$.
+Pole różnicowe $\id-f=2x$ ma na każdym małym
+przedziale $(-\varepsilon,\varepsilon)$ wartości
+ujemną na lewym końcu i dodatnią na prawym,
+więc jego stopień lokalny wynosi $(1-(-1))/2=1$
+zgodnie z Definicją~\ref{def:fixed-index-v10}.
 Z drugiej strony $L(f)=1$, ponieważ przedział jest
 ściągalny. Przykład ilustruje zgodność obu metod
 w przestrzeni z brzegiem, lecz nie stosujemy do niego
