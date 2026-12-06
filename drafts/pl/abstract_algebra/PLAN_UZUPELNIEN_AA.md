@@ -4,7 +4,7 @@ Zakres zatwierdzony przez użytkownika: trzy odrębne bloki opracowane poza skry
 
 | Blok | Zakres | Stan |
 | --- | --- | --- |
-| AA-05 | Prostota A_n (n>=5), Zassenhaus, udoskonalenia Schreiera | lokalna naprawa notacji wielozbiorów; ponowny odbiór zmiany i CI/PDF oczekują |
+| AA-05 | Prostota A_n (n>=5), Zassenhaus, udoskonalenia Schreiera | lokalny odczyt zmiany i CI/PDF PASS; uzgodnienie zależności i rejestrów oczekuje |
 | AA-07 | Iloczyny wolne, postać normalna, własność uniwersalna | włączony do AA-07; CI/PDF i formalne statusy oczekują |
 | AA-16–18 | Moduły proste, półproste, skończona długość, szeregi kompozycyjne | oczekuje; zachować Maschkego/Schura w TR i formalizm KAT; wybrać dokładne miejsce po odczycie zależności |
 
@@ -161,3 +161,7 @@ Włączono odebrany materiał do AA-07 (blob 80e92d9218640b868fec364f02ed9ad75e8
 ## AA-07 — pierwsze CI po integracji
 
 Naprawiono licznik w teście przekrojowym i dwa kontekstowe rozstrzygnięcia terminologiczne na aktualnym blobie, bez zmian TeX. Szczegóły w raporcie integracji. Nowy CI/PDF oczekuje. AA-05: ponowienie CI 47636949345 PASS wraz z kompilacją, kontrola wizualna jeszcze otwarta.
+
+## AA-05 — lokalny odbiór zmiany notacji
+
+Ponowiony CI 47636949345 PASS; artefakt 15982123789 (219 stron), strony fizyczne 44–45 obejrzane, definicja i zmieniony dowód sprawdzone. Blob źródła i wcześniejsze zależności zgodne. Szczegóły w raporcie AA-05-multiset-notation.md. Formalna aktualizacja rejestrów i zależności pozostaje otwarta. AA-07: bramka notacyjna 47645547764 PASS; CI algebry 47645547753 nadal w toku.
