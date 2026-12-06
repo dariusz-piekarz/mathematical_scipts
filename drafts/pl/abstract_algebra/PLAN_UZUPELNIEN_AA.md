@@ -4,7 +4,7 @@ Zakres zatwierdzony przez użytkownika: trzy odrębne bloki opracowane poza skry
 
 | Blok | Zakres | Stan |
 | --- | --- | --- |
-| AA-05 | Prostota A_n (n>=5), Zassenhaus, udoskonalenia Schreiera | pierwszy czysty odczyt; 1/2 |
+| AA-05 | Prostota A_n (n>=5), Zassenhaus, udoskonalenia Schreiera | stabilizacja 2/2; oczekuje na sceptyczny odbiór E3/DG-01 |
 | AA-07 | Iloczyny wolne, postać normalna, własność uniwersalna | oczekuje; AT-04 stwierdza postać normalną, KAT-06 przedstawia konstrukcję przez prezentację; sprawdzić pełne dowody i właściciela |
 | AA-16–18 | Moduły proste, półproste, skończona długość, szeregi kompozycyjne | oczekuje; zachować Maschkego/Schura w TR i formalizm KAT; wybrać dokładne miejsce po odczycie zależności |
 
@@ -37,3 +37,21 @@ Pokrycie jednostek:
 Dodatkowa regresja obliczeniowa (jednorazowy skrypt JS, nie zastępuje dowodu): enumeracja wszystkich permutacji parzystych w A5–A8, z wyłączeniem identyczności; 23096 przypadków, w tym 22854 z nośnikiem >3, dla których skonstruowano komutator o ściśle mniejszym dodatnim nośniku; 0 niepowodzeń. Nie jest to trwały test repozytorium.
 
 Nie stwierdzono koniecznej korekty matematycznej, redakcyjnej ani przykładów w odczytanym szkicu. Stabilizacja 1/2. Bez zmian TeX. Formalne E3/DG-01, pełna kontrola duplikatów między skryptami i odbiór techniczny pozostają otwarte. Następny etap: drugi pełny odczyt na zgodnych blobach.
+
+## Stabilizacja AA-05 — drugi pełny odczyt (2026-12-06)
+
+Odczytano ponownie cały szkic na blobie 7a43a58e587acbc5d7e3cda1815eb5d13c58dd6d oraz potwierdzono niezmienione zależności AA-02, AA-04 i AA-05.
+
+- aa:lem:alternating-three-cycle-conjugacy: korekta znaku działa także przy n=5; transpozycja na dopełnieniu nośnika centralizuje cykl. Rachunek sprzężenia nie wymaga rozłączności nośników alfa i beta.
+- aa:tw:alternating-simple: ponownie sprawdzono minimum nośnika, wybór punktów i parzystość cykli. Dla m>6 dwa punkty poza a,b istnieją; dla m=5,6 cykl długości co najmniej 4 daje nośnik komutatora najwyżej 4; przy 3+3 najwyżej 5; przy 2+2 komutator jest dokładnie wybranym trójcyklem. Wybór punktu stałego jest dopuszczalny także w A5. Wniosek przez generatory nie korzysta z prostoty.
+- aa:lem:zassenhaus: ponowna kontrola ilorazów przez wspólny iloraz C/UV. Przeciwobrazy obrazów C,V (odpowiednio C,U) zawierają całe jądro q_A (q_B); normalność jest względna, bez założenia normalności w G. Sprawdzono surjektywność obu odwzorowań i równość jąder, w tym U=C, V=C, C={e}. Pierwsze twierdzenie o izomorfizmie z AA-02 stosuje się także do grup nieskończonych.
+- aa:def:series-refinement, aa:tw:schreier-refinement: r=0, s=0, r=1, s=1, powtórzenia podgrup, złączenia końców kolejnych wierszy. Transpozycja indeksów jest bijekcją także przy r różnym od s. Usuwanie powtórzeń usuwa wyłącznie sparowane czynniki trywialne.
+- aa:wn:schreier-composition: pierwszy właściwy krok udoskonalenia nie może kończyć się podgrupą pośrednią, ponieważ zawiera L i jest normalny w K; odpowiedniość i prostota K/L wymuszają równość z L. Brak cyklu zależności z wcześniejszym dowodem Jordana–Höldera.
+- aa:prz:alternating-simple-threshold: V4 jest normalna na podstawie sprawdzonego przykładu AA-04; A3 ma rząd pierwszy. Teza nie twierdzi, że A3 jest nieprosta.
+- aa:prz:schreier-klein: dla (0,0) ilorazy są trywialne, dla (0,1) G/U odpowiada V/0, dla (1,0) U/0 odpowiada G/V, dla (1,1) oba czynniki trywialne. Obliczenia i liczebności są zgodne z twierdzeniem.
+
+Dodatkowa jednorazowa regresja niezależna od poprzedniego testu permutacji: wyliczono wszystkie podgrupy i pary (A,A') z A' normalną w A, a następnie wszystkie uporządkowane pary takich par w S3 (144), A4 (529) i D8 (900). Łącznie 1573 konfiguracje; 0 błędów normalności, równości jąder, surjektywności lub zgodności rzędów ilorazów. Regresja sprawdza rachunek skończonych modeli, nie zastępuje dowodu ani trwałego CI.
+
+Korekta wyłącznie odsyłaczowa: commit 7649a9ab58fea5c17c1c1c3a637126e402a34d54, nowy blob 4426d6c1d0637b73e908ca18f15f986f5af6e32c. Dodano pięć jawnych wystąpień odsyłaczy do już używanych twierdzeń AA-02 (Lagrange, pierwszy izomorfizm, odpowiedniość). Sprawdzenie odwracalnego diffu potwierdziło identyczność pozostałej treści, twierdzeń, dowodów, przykładów i znaczenia. Wszystkie 12 wystąpień ref rozwiązywalne w szkicu lub zweryfikowanych źródłach AA-02/04/05. Korekta nie resetuje stabilizacji.
+
+Werdykt: stabilizacja 2/2 w zakresie szkicu, bez koniecznych poprawek merytorycznych. Odbiór sceptyczny E3/DG-01 jeszcze otwarty. Nie przeprowadzano kompilacji, nie zmieniano kanonicznych rozdziałów ani formalnych rejestrów; globalna kontrola duplikatów pozostaje otwarta.
