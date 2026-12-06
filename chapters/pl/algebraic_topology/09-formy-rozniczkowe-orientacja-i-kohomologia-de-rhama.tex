@@ -1,6 +1,9 @@
 \chapter{Formy różniczkowe, orientacja i kohomologia de Rhama}
 \label{ch:formy-de-rham}
 
+\providecommand{\atlasref}[2]{#2}
+
+
 W konstrukcji algebry tensorowej zbudowaliśmy algebrę
 zewnętrzną jednej przestrzeni wektorowej. Teraz wykonamy tę
 konstrukcję w każdym punkcie rozmaitości i pozwolimy, by jej
@@ -14,6 +17,9 @@ koneksji ani krzywizny; tym pojęciom poświęcimy późniejszy blok.
 \section{Czym jest forma różniczkowa?}
 \label{sec:formy-definicje}
 
+\noindent\emph{Powiązania tematyczne w Bibliotece matematycznej:} \atlasref{LA-11::thm:lin11-formy-alt}{LA-11: potęgi zewnętrzne i formy naprzemienne}.
+
+
 \begin{definicja}[Formy i ich wartości]
 \label{def:forma-rozniczkowa}
 Niech $M$ będzie gładką rozmaitością wymiaru $n$.
@@ -22,7 +28,13 @@ gładkie pole naprzemiennych form $k$-liniowych:
 \[
  \omega_p\in\Lambda^k T_p^*M,
  \qquad \omega\in\Omega^k(M)
- :=\Gamma(\Lambda^k T^*M).
+ :=\Gamma(\Lambda^k T^*M),
+\]
+gdzie $\Gamma$ oznacza przestrzeń gładkich przekrojów.
+W mapach lokalnych gładkość przekroju oznacza gładkość
+jego współczynników względem bazy iloczynów zewnętrznych
+kowektorów współrzędnych.
+\[ \Lambda^0 T_p^*M=\R,\qquad \Lambda^k T_p^*M=0\quad(k>n).
 \]
 Przy $k=0$ jest to funkcja gładka,
 $\Omega^0(M)=C^\infty(M)$; dla $k>n$ otrzymujemy
@@ -33,8 +45,11 @@ otwartego otoczenia w $\R^n$.
 \end{definicja}
 
 Forma $1$-stopnia mierzy wektor styczny i zwraca liczbę.
-Forma $2$-stopnia mierzy \emph{zorientowane pole} zadane
-parą wektorów; zamiana wektorów zmienia znak.
+Forma $2$-stopnia przypisuje liczbę uporządkowanej
+parze wektorów; zamiana wektorów zmienia znak.
+W standardowej płaszczyźnie forma $\dd x\wedge\dd y$
+mierzy pole ze znakiem, lecz ogólna $2$-forma
+nie musi odpowiadać euklidesowemu polu.
 Jeśli $(U,x)$ jest mapą $x=(x^1,\ldots,x^n)$, to
 \begin{equation}\label{eq:forma-lokalna}
  \omega|_U=\sum_{i_1<\cdots<i_k}
@@ -42,8 +57,8 @@ Jeśli $(U,x)$ jest mapą $x=(x^1,\ldots,x^n)$, to
  \qquad a_I\in C^\infty(U).
 \end{equation}
 Tutaj $\dd x^i|_p(v)=v(x^i)$ jest kowektorem z definicji przestrzeni kostycznej. Jedyność współczynników
-wynika z bazy algebry zewnętrznej
-(wynika to z niezależności standardowych iloczynów zewnętrznych bazowych kowektorów). Zmiana mapy zmienia
+wynika z tego, że standardowe iloczyny zewnętrzne
+bazowych kowektorów tworzą bazę $\Lambda^k T_p^*M$. Zmiana mapy zmienia
 współczynniki, lecz nie samą formę.
 
 \begin{przyklad}[Dwie formy na płaszczyźnie]
@@ -88,19 +103,24 @@ nie musi być euklidesowym polem ich równoległoboku.}
 
 \begin{stwierdzenie}[Działania punkt po punkcie]
 \label{prop:formy-wedge-pullback}
+Niech $M,N,P$ będą gładkimi rozmaitościami,
+a $k,\ell\geq0$ liczbami całkowitymi.
 Dla $\alpha\in\Omega^k(M)$ i $\beta\in\Omega^\ell(M)$
 iloczyn $\alpha\wedge\beta\in\Omega^{k+\ell}(M)$
 otrzymujemy, biorąc iloczyn zewnętrzny w każdym
 $T_p^*M$. Zachodzi $\alpha\wedge\beta
 =(-1)^{k\ell}\beta\wedge\alpha$.
-Jeżeli $F:M\to N$ jest gładkie, to \emph{cofnięcie}
-$F^*:\Omega^k(N)\to\Omega^k(M)$ ma wzór
+Dla każdego gładkiego $F:M\to N$ \emph{cofnięcie}
+$F^*:\Omega^k(N)\to\Omega^k(M)$ jest określone wzorem
 \begin{equation}\label{eq:pullback-formy}
  (F^*\omega)_p(v_1,\ldots,v_k)
- =\omega_{F(p)}(\dd F_pv_1,\ldots,\dd F_pv_k).
+ =\omega_{F(p)}(\dd F_pv_1,\ldots,\dd F_pv_k),
+ \quad \omega\in\Omega^k(N).
 \end{equation}
-Spełnia $(G\circ F)^*=F^*G^*$ i
-$F^*(\alpha\wedge\beta)=F^*\alpha\wedge F^*\beta$.
+Dla gładkiego $G:N\to P$ zachodzi
+$(G\circ F)^*=F^*\circ G^*$.
+Dla $\gamma\in\Omega^k(N)$ i $\eta\in\Omega^\ell(N)$ mamy
+$F^*(\gamma\wedge\eta)=F^*\gamma\wedge F^*\eta$.
 \end{stwierdzenie}
 \begin{proof}
 Gładkość iloczynu w mapie wynika z faktu, że jego
@@ -120,13 +140,61 @@ W szczególności $F^*(\dd y^j)=\dd(y^j\circ F)$.
 Jeżeli $F:\R^2\to\R^2$, $F(u,v)=(u^2,v+u)$,
 to $F^*(\dd x\wedge\dd y)
 =\dd(u^2)\wedge\dd(v+u)=2u\,\dd u\wedge\dd v$.
-Współczynnik $2u$ jest wyznacznikiem macierzy Jacobiego
-i rejestruje także odwrócenie orientacji przy $u<0$.
+Współczynnik $2u$ jest wyznacznikiem macierzy Jacobiego.
+W punktach $u\ne0$ twierdzenie o funkcji odwrotnej
+daje lokalny dyfeomorfizm, zachowujący orientację
+dla $u>0$ i odwracający ją dla $u<0$.
+Dla $u=0$ różniczka nie jest izomorfizmem i cofnięta
+forma najwyższego stopnia znika.
+
+\begin{lemat}[Lokalna funkcja odcinająca]
+\label{lem:forma-lokalna-odcinajaca}
+Niech $p\in M$, a $W$ będzie jego otwartym otoczeniem.
+Istnieje gładka funkcja $\chi:M\to[0,1]$ równa $1$
+w otoczeniu $p$, o zwartym nośniku zawartym w $W$
+i w dziedzinie jednej mapy.
+\end{lemat}
+\begin{proof}
+Wybierzmy mapę wokół $p$, zawartą w $W$,
+i oznaczmy współrzędne punktu przez $a$.
+Dobieramy $0<r<R$ tak, by domknięta kula o środku $a$
+i promieniu $R$ leżała w obrazie mapy; przy brzegu
+bierzemy jej przecięcie z odpowiednią domkniętą
+półprzestrzenią. Niech
+\[
+ h(t)=\begin{cases} e^{-1/t},&t>0,\\0,&t\leq0.\end{cases}
+\]
+Każda pochodna dodatniego rzędu dla $t>0$ jest
+iloczynem $e^{-1/t}$ i wielomianu w $1/t$.
+Dla każdej liczby naturalnej $j$ mamy
+$\lim_{t\to0^+}t^{-j}e^{-1/t}=0$,
+co przez indukcję i definicję pochodnej w zerze
+daje gładkość $h$ oraz znikanie wszystkich pochodnych
+w zerze. Kładziemy
+\[
+ \chi(x)=
+ \frac{h(R^2-\|x-a\|^2)}
+ {h(R^2-\|x-a\|^2)+h(\|x-a\|^2-r^2)}.
+\]
+Mianownik jest dodatni dla wszystkich $x$,
+ponieważ $r<R$. Funkcja jest równa $1$ dla
+$\|x-a\|\leq r$, dodatnia dla $\|x-a\|<R$
+i zerowa dla $\|x-a\|\geq R$.
+Ograniczamy ją do obrazu mapy, a następnie
+przenosimy na $M$ i przedłużamy przez zero.
+Nośnik jest zawarty w zwartym przeciwobrazie
+domkniętej kuli (lub półkuli); poza dziedziną mapy
+każdy punkt ma więc otoczenie, w którym przedłużenie
+jest zerowe. Otrzymujemy gładką funkcję o żądanych
+własnościach.
+\end{proof}
 
 \begin{twierdzenie}[Różniczka zewnętrzna]
 \label{thm:formy-d}
+Niech $M$ będzie gładką rozmaitością.
 Istnieje dokładnie jedna rodzina $\R$-liniowych
-operatorów $\dd:\Omega^k(M)\to\Omega^{k+1}(M)$
+operatorów $\dd:\Omega^k(M)\to\Omega^{k+1}(M)$,
+określonych dla wszystkich liczb całkowitych $k\geq0$,
 o następujących własnościach:
 \begin{enumerate}[leftmargin=*]
 \item dla funkcji $f$ forma $\dd f$ jest jej różniczką;
@@ -148,9 +216,9 @@ $F^*\dd\omega=\dd(F^*\omega)$.
 Najpierw sprawdźmy lokalność dowolnego operatora spełniającego
 podane warunki. Jeśli $\omega$ znika w otoczeniu $p$, wybierzmy
 gładką funkcję $\chi$, równą $1$ blisko $p$, z nośnikiem
-w tym otoczeniu. Taką pojedynczą funkcję buduje się w mapie
-z $e^{-1/t}$, jak w dowodzie Twierdzenia
-\ref{thm:podzial-jednosci-formy}; nie wymaga to różniczki form.
+w tym otoczeniu. Istnienie takiej funkcji zapewnia
+Lemat~\ref{lem:forma-lokalna-odcinajaca};
+jego dowód nie wymaga różniczki form.
 Ponieważ $\chi\omega=0$, reguła Leibniza daje w $p$
 $0=\dd(\chi\omega)_p=(\dd\omega)_p$.
 Operator zależy więc tylko od formy w otoczeniu punktu.
@@ -176,14 +244,25 @@ zwykła reguła iloczynu $\dd(ab)=a\dd b+b\dd a$
 oraz przestawienie $\dd b$ przez $k$ czynników
 $\dd x^I$ dają dokładnie znak $(-1)^k$.
 Liniowość rozszerza to na sumy.
-Sprawdźmy zgodność na przecięciu map. Cofnięcie przez
-zmianę współrzędnych zachowuje $\dd f$ dzięki regule
-łańcucha i zachowuje $\wedge$ z poprzedniego
-stwierdzenia. Zatem dwa lokalne wzory, obliczone po obu
-stronach zmiany współrzędnych, są równe na generatorach
-$f,\dd x^i$, a przez regułę Leibniza na wszystkich formach.
-Wzory sklejają się w globalny operator. Ten sam argument
-dla dowolnego $F$ daje $F^*\dd=\dd F^*$.
+Sprawdźmy zgodność na przecięciu map. Niech $y=y(x)$ oznacza zmianę współrzędnych,
+a forma w mapie $y$ ma wyraz $a(y)\,\dd y^I$.
+Po cofnięciu otrzymujemy
+$(a\circ y)\,\dd(y^{i_1})\wedge\cdots\wedge\dd(y^{i_k})$.
+Stosując już sprawdzoną lokalną regułę Leibniza
+i lokalne $\dd^2=0$, otrzymujemy
+\[
+ \dd(a\circ y)\wedge\dd(y^{i_1})\wedge\cdots
+       \wedge\dd(y^{i_k}).
+\]
+Z reguły łańcucha jest to cofnięcie
+$\dd a\wedge\dd y^I$. Liniowość daje równość
+dla wszystkich form. Lokalne wzory sklejają się więc
+w globalny operator. W mapach przy brzegu
+równości zachodzą we wnętrzu i na brzegu przez
+ciągłość pochodnych lokalnych przedłużeń.
+Ten sam rachunek z $y=F(x)$, także gdy wymiary
+dziedziny i przeciwdziedziny są różne, dowodzi
+$F^*\dd=\dd F^*$.
 \end{proof}
 
 \begin{przyklad}[Rachunek na $\R^3$]
@@ -205,7 +284,7 @@ sama różniczka zewnętrzna na $M$ nie wymaga metryki.
 
 \begin{definicja}[Kontrakcja i pochodna Liego]
 \label{def:formy-kontrakcja-lie}
-Dla pola wektorowego $X$ operator
+Dla gładkiego pola wektorowego $X$ i $k\geq1$ operator
 $\iota_X:\Omega^k(M)\to\Omega^{k-1}(M)$ określamy przez
 \[
  (\iota_X\omega)_p(v_1,\ldots,v_{k-1})
@@ -220,12 +299,17 @@ $\Lie_X\omega=\left.\frac{\dd}{\dd t}\right|_{t=0}\Phi_t^*\omega$.
 
 \begin{twierdzenie}[Wzór Cartana]
 \label{thm:cartan-formy}
-Dla każdej formy $\omega$ mamy
+Niech $M$ będzie gładką rozmaitością, a $X$ gładkim polem
+wektorowym na $M$, stycznym do $\partial M$, jeśli
+$M$ ma brzeg. Dla każdej formy $\omega\in\Omega^k(M)$,
+gdzie $k\geq0$, mamy
 \begin{equation}\label{eq:cartan-formula}
  {\ \Lie_X\omega=\dd(\iota_X\omega)
        +\iota_X(\dd\omega)\ }.
 \end{equation}
-Ponadto $\Lie_X\dd=\dd\Lie_X$ oraz
+Ponadto $\Lie_X\dd=\dd\Lie_X$ oraz dla form
+$\alpha\in\Omega^r(M)$, $\beta\in\Omega^s(M)$,
+gdzie $r,s\geq0$, zachodzi
 $\iota_X(\alpha\wedge\beta)=
 (\iota_X\alpha)\wedge\beta
 +(-1)^{\deg\alpha}\alpha\wedge\iota_X\beta$.
@@ -242,10 +326,26 @@ może on wejść do pierwszej grupy argumentów lub,
 po przejściu przez $\deg\alpha$ argumentów, do drugiej.
 Ponieważ $\Phi_t^*$ zachowuje iloczyn zewnętrzny,
 $\Lie_X$ jest derywacją stopnia $0$ algebry form.
-Prawa strona~\eqref{eq:cartan-formula} również nią jest:
-rozwijamy oba składniki na $\alpha\wedge\beta$
-regułami dla $\dd$ i $\iota_X$; wyrazy mieszane mają
-przeciwne znaki i znoszą się.
+Prawa strona~\eqref{eq:cartan-formula} również nią jest.
+Dla $\deg\alpha=r$ rozwinięcia mają postać
+\[
+\begin{aligned}
+ \dd\iota_X(\alpha\wedge\beta)
+ &=\dd\iota_X\alpha\wedge\beta
+   +(-1)^{r-1}\iota_X\alpha\wedge\dd\beta\\
+ &\quad+(-1)^r\dd\alpha\wedge\iota_X\beta
+   +\alpha\wedge\dd\iota_X\beta,\\
+ \iota_X\dd(\alpha\wedge\beta)
+ &=\iota_X\dd\alpha\wedge\beta
+   +(-1)^{r+1}\dd\alpha\wedge\iota_X\beta\\
+ &\quad+(-1)^r\iota_X\alpha\wedge\dd\beta
+   +\alpha\wedge\iota_X\dd\beta .
+\end{aligned}
+\]
+Wyrazy mieszane znoszą się parami. W stopniu $r=0$
+wyrazy zawierające $\iota_X\alpha$ są zerowe,
+więc rachunek pozostaje poprawny.
+Otrzymujemy regułę Leibniza stopnia zero.
 
 Wystarczy zatem porównać obie strony na lokalnych
 generatorach $f,\dd x^i$. Dla funkcji lewa strona to
@@ -285,8 +385,10 @@ oba przypadki.
 
 \begin{lemat}[Homotopia form]
 \label{lem:homotopia-form}
-Niech $H:[0,1]\times M\to N$ będzie gładką homotopią
-odwzorowań $H_0,H_1$. Przy końcach przedziału, a także
+Niech $M,N$ będą gładkimi rozmaitościami,
+$k\geq0$ liczbą całkowitą, a
+$H:[0,1]\times M\to N$ gładką homotopią
+odwzorowań $H_0,H_1:M\to N$. Przy końcach przedziału, a także
 przy narożach iloczynu, gdy $M$ ma brzeg, gładkość
 rozumiemy jako gładkie przedłużanie składowych w mapach. Istnieje operator liniowy
 $K:\Omega^k(N)\to\Omega^{k-1}(M)$ taki, że
@@ -302,10 +404,23 @@ $[0,1]\times M$ zapisujemy jednoznacznie
 w postaci $H^*\omega=\dd t\wedge a(t)+b(t)$,
 gdzie $a(t)$ jest rodziną form stopnia $k-1$ na $M$,
 a $b(t)$ rodziną form stopnia $k$. Położenie
-$K\omega:=\int_0^1 a(t)\,\dd t$ oznacza całkowanie
-\emph{współczynników} formy po parametrze; można je
-wykonać w każdej mapie, a zgodność na przecięciach
-wynika z liniowości zmiany współrzędnych.
+$K\omega:=\int_{[0,1]} a(t)\,\dd t$ oznacza całkowanie
+\emph{współczynników} formy po parametrze.
+Współczynniki są gładkie w $(t,x)$; na iloczynie
+$[0,1]$ z dostatecznie małym zwartym otoczeniem
+punktu w mapie wszystkie ich pochodne względem $x$
+są ciągłe i ograniczone. Różniczkowanie pod znakiem
+całki w dowolnym rzędzie daje gładkość $K\omega$
+i przemienność całkowania z $\dd_M$.
+Zmiana współrzędnych na $M$ działa na współczynniki
+$a(t)$ macierzą zależną od $x$, a nie od $t$,
+więc całkowanie komutuje z tą zmianą.
+Przy brzegu lokalne przedłużenia współczynników
+można skleić w otoczeniu $[0,1]\times\{x\}$
+za pomocą skończonego podziału jedności w parametrze
+$t$ (funkcje odcinające z
+Lematu~\ref{lem:forma-lokalna-odcinajaca});
+ten sam rachunek daje gładkie przedłużenie całki.
 Obliczenie różniczki daje
 \[
  \dd(H^*\omega)
@@ -351,6 +466,14 @@ pochodne kierunkowe znikają. Zatem pochodna
 $t\mapsto f(tx)$ jest zerowa i $f(x)=f(0)$.
 \end{proof}
 
+Ten sam dowód działa w wypukłym, względnie otwartym
+podzbiorze domkniętej półprzestrzeni, z kontrakcją
+$H(t,x)=a+t(x-a)$ do wybranego punktu $a$.
+Gładkość rozumiemy przez lokalne przedłużenia
+w otaczającej przestrzeni euklidesowej.
+Otrzymujemy więc lokalne formy pierwotne
+również w mapach przy brzegu rozmaitości.
+
 \begin{przyklad}[Obliczenie funkcji pierwotnej]
 Na $\R^2$ forma $\omega=2xy\,\dd x+x^2\,\dd y$
 jest zamknięta, bo
@@ -366,11 +489,161 @@ $1$-formy $\omega$, ponieważ $\omega=\dd f$.
 Obliczenie pokazuje mechanizm lematu.
 \end{przyklad}
 
+Dla kawałkami gładkiej drogi $\gamma:[0,1]\to M$
+i $1$-formy $\omega$ definiujemy całkę po drodze
+jako sumę całek $\int_{[t_{j-1},t_j]}
+\omega_{\gamma(t)}(\dot\gamma(t))\,\dd t$
+po przedziałach gładkości. Rozdrobnienie podziału
+nie zmienia sumy. Z jednowymiarowej zmiany zmiennych
+wynika addytywność względem składania dróg
+(z liniowym przeparametryzowaniem połówek przedziału)
+oraz $\int_{\overline\gamma}\omega=-\int_\gamma\omega$
+dla drogi odwróconej $\overline\gamma(t)=\gamma(1-t)$.
+
+\begin{twierdzenie}[Kryterium istnienia globalnej funkcji pierwotnej]
+\label{thm:forma-okresy-pierwotna}
+Niech $M$ będzie niepustą spójną gładką rozmaitością,
+a $\omega\in\Omega^1(M)$ formą gładką.
+Następujące warunki są równoważne:
+\begin{enumerate}[leftmargin=*]
+\item istnieje $f\in C^\infty(M)$ takie, że $\omega=\dd f$;
+\item dla każdej kawałkami gładkiej zamkniętej drogi
+      $\gamma:[0,1]\to M$ zachodzi $\int_\gamma\omega=0$.
+\end{enumerate}
+Jeśli dodatkowo $\dd\omega=0$ i $M$ jest jednospójna,
+obydwa warunki są spełnione.
+\end{twierdzenie}
+\begin{proof}
+Jeśli $\omega=\dd f$, to dla drogi $\gamma$
+reguła łańcucha daje
+$\gamma^*\omega
+=(f\circ\gamma)'(t)\,\dd t$.
+Całkowanie po przedziałach gładkości
+i zsumowanie przyrostów daje
+$\int_\gamma\omega=f(\gamma(1))-f(\gamma(0))=0$
+dla drogi zamkniętej.
+
+Załóżmy odwrotnie warunek (2).
+Wybierzmy $p_0\in M$. Zbiór punktów osiągalnych z $p_0$ kawałkami
+gładkimi drogami jest otwarty: wypukła mapa
+wokół każdego osiągalnego punktu pozwala
+przedłużyć drogę odcinkiem w jej współrzędnych.
+Dopełnienie jest także otwarte, bo gdyby
+w takiej mapie punktu nieosiągalnego istniał
+punkt osiągalny, można by dołączyć odcinek
+i osiągnąć także środek mapy. Ze spójności $M$
+wynika, że każdy punkt jest osiągalny.
+Przy brzegu używamy wypukłych półkul. Definiujemy
+\[
+ f(p)=\int_{\gamma_{p_0,p}}\omega.
+\]
+Wybór drogi nie ma znaczenia: dla dwóch dróg
+$\gamma,\eta$ o tych samych końcach
+$\gamma*\overline\eta$ jest zamknięta, więc
+$\int_\gamma\omega-\int_\eta\omega=0$.
+Aby sprawdzić gładkość, wybierzmy wypukłą mapę
+wokół dowolnego $p$ oraz punkt $q$ w tej mapie.
+Dla $x$ bliskiego $q$ wybieramy drogę
+do $q$, a następnie odcinek w obrazie mapy
+z $q$ do $x$.
+W lokalnych współrzędnych otrzymujemy
+\[
+ f(x)-f(q)=\int_0^1
+ \omega_{q+t(x-q)}(x-q)\,\dd t,
+\]
+gdzie w tym wzorze $x,q$ oznaczają ich
+współrzędne. Prawa strona jest gładka,
+bo jej całkowana funkcja zależy gładko
+od $x$. Różniczkując względem
+przesunięcia $x$ w punkcie $q$ dostajemy
+$\dd f_q(v)=\omega_q(v)$; powtórzenie
+w każdym punkcie daje $\dd f=\omega$.
+
+Jeżeli $\dd\omega=0$ i $M$ jest jednospójna,
+każda kawałkami gładka pętla jest homotopijna
+do stałej z ustalonymi końcami. Uzasadnimy
+niezmienniczość całki także dla homotopii ciągłej,
+bez twierdzenia o wygładzaniu homotopii.
+
+Pokryjmy $M$ otoczeniami $V$ z lokalnymi funkcjami
+pierwotnymi $f_V$, otrzymanymi z lematu Poincarégo
+(również w mapach przy brzegu). Dla ciągłej drogi
+$\lambda:[0,1]\to M$ wybieramy podział
+$0=t_0<\cdots<t_N=1$ taki, że każdy obraz
+$\lambda([t_{j-1},t_j])$ zawiera się w pewnym $V_j$.
+Taki podział istnieje z lematu o liczbie Lebesgue'a
+dla pokrycia przedziału przeciwobrazami $V$.
+Definiujemy liczbę
+\[
+ L(\lambda)=\sum_{j=1}^N
+ [f_{V_j}(\lambda(t_j))-f_{V_j}(\lambda(t_{j-1}))].
+\]
+Rozdrobnienie podziału nie zmienia sumy.
+Jeżeli jeden fragment leży w dwóch takich
+otoczeniach, to różnica ich funkcji pierwotnych
+ma zerową różniczkę na przecięciu i jest lokalnie
+stała (w małych wypukłych mapach wynika to
+z rachunku w stopniu zero w lemacie Poincarégo).
+Obraz fragmentu drogi jest spójny i leży w przecięciu,
+więc różnica ma tę samą wartość na obu końcach.
+Porównując dwa podziały przez ich wspólne
+rozdrobnienie, widzimy, że $L$ jest dobrze określona.
+Dla drogi kawałkami gładkiej $L(\lambda)$ jest
+jej całką, na mocy reguły łańcucha dla $f_V$.
+Składanie i odwrócenie dróg odpowiadają dodawaniu
+i zmianie znaku wartości $L$.
+
+Niech $H:[0,1]^2\to M$ będzie ciągłą homotopią pętli
+z ustalonymi końcami. Pokrycie kwadratu przeciwobrazami
+$V$ ma dodatnią liczbę Lebesgue'a. Dzielimy kwadrat
+na prostokąty o średnicach mniejszych od tej liczby;
+obraz każdego prostokąta leży w pewnym $V$.
+Suma wartości $L$ na czterech skierowanych krawędziach
+każdego prostokąta wynosi zero, bo jest sumą
+przyrostów tej samej funkcji $f_V$.
+Sumując po prostokątach, usuwamy krawędzie wewnętrzne,
+które występują w dwóch przeciwnych kierunkach.
+Dwa boki odpowiadające ustalonym końcom pętli są
+stałe, więc mają wartość zero. Pozostaje równość
+wartości $L$ pętli początkowej i końcowej.
+Dla homotopii do pętli stałej dostajemy
+$L(\gamma)=0$, a zatem $\int_\gamma\omega=0$.
+Dowodzi to (2).
+\end{proof}
+
+\begin{przyklad}[Niezerowy okres wykrywa globalną przeszkodę]
+\label{prz:okres-1-formy-pierwotna}
+Na $\R^2\setminus\{0\}$ rozważmy
+$\omega=(x\,\dd y-y\,\dd x)/(x^2+y^2)$.
+Pisząc $r^2=x^2+y^2$ oraz $\alpha=x\,\dd y-y\,\dd x$,
+otrzymujemy
+$\dd\alpha=2\,\dd x\wedge\dd y$,
+$\dd(r^{-2})=-2r^{-4}(x\,\dd x+y\,\dd y)$.
+Ponieważ
+$(x\,\dd x+y\,\dd y)\wedge\alpha=r^2\,\dd x\wedge\dd y$,
+mamy
+\[
+ \dd\omega=-2r^{-2}\,\dd x\wedge\dd y+
+             2r^{-2}\,\dd x\wedge\dd y=0.
+\]
+Jednak dla dodatnio zorientowanego okręgu
+$\gamma(t)=(\cos(2\pi t),\sin(2\pi t))$
+mamy $\gamma^*\omega=2\pi\,\dd t$,
+a więc $\int_\gamma\omega=2\pi\ne0$.
+Twierdzenie~\ref{thm:forma-okresy-pierwotna}
+wyklucza globalną funkcję pierwotną;
+zarazem Lemat~\ref{thm:lemat-poincare-formy}
+gwarantuje jej istnienie w każdym
+wystarczająco małym wypukłym otoczeniu.
+\end{przyklad}
+
 \begin{wniosek}[Niezmienniczość przez homotopię]
 \label{cor:de-rham-homotopia}
-Odwzorowania gładko homotopijne indukują tę samą
-operację cofnięcia na kohomologii de Rhama
-z Definicji~\ref{def:de-rham-cohomology}.
+Niech $M,N$ będą gładkimi rozmaitościami.
+Dwa gładko homotopijne odwzorowania $F_0,F_1:M\to N$
+indukują te same homomorfizmy
+$F_0^*=F_1^*:H^k_{\mathrm{dR}}(N)\to H^k_{\mathrm{dR}}(M)$
+dla każdej liczby całkowitej $k\geq0$.
 \end{wniosek}
 \begin{proof}
 Jeśli $\dd\omega=0$, wzór~\eqref{eq:homotopia-form}
@@ -400,30 +673,29 @@ Każdą $\rho_j$ można wybrać o nośniku zwartym
 w jednej dziedzinie mapy zawartej w $U_{\alpha(j)}$.
 \end{twierdzenie}
 \begin{proof}
-Najpierw budujemy jedną funkcję odcinającą.
-Jeśli w mapie kula domknięta $\overline B_r$
-leży w większej kuli $B_R$, przy czym $0<r<R$
-i $\overline B_R$ zawiera się w obrazie mapy,
-wybierzmy gładką funkcję $\chi$ zależną tylko
-od $\|x\|^2$, równą $1$ na $\overline B_r$,
-dodatnią między $r$ i $R$, a zerową poza $B_R$.
-Można ją złożyć z funkcji $h(t)=e^{-1/t}$ dla
-$t>0$ i $h(t)=0$ dla $t\leq0$; jej gładkość w
-$t=0$ wynika z zanikania wszystkich pochodnych
-$t^{-a}e^{-1/t}$. Przedłużenie $\chi$ przez $0$
-na resztę $M$ jest gładkie, bo nośnik ma zwartą
-domkniętą otoczkę wewnątrz mapy. Przy brzegu bierzemy
-przecięcia tych kul z półprzestrzenią i ograniczamy do nich
-te same funkcje. Wszystkie wnętrza i domknięcia poniżej
-rozumiemy w topologii $M$, także przy brzegu.
+Korzystamy z lokalnych funkcji odcinających
+z Lematu~\ref{lem:forma-lokalna-odcinajaca}.
+Wszystkie wnętrza i domknięcia poniżej rozumiemy
+w topologii $M$, także przy brzegu.
 
-Z lokalnej zwartości i przeliczalności bazy
-konstruujemy wyczerpanie zwartymi zbiorami
-$K_1\subset\operatorname{int}K_2\subset\cdots$,
-$\bigcup_jK_j=M$ (weźmy kolejno skończone
-sumy domkniętych, stosunkowo zwartych kul
-obejmujące pierwsze elementy przeliczalnego
-pokrycia i powiększmy je przy każdym kroku).
+Lokalna zwartość daje pokrycie otwartymi zbiorami
+o zwartych domknięciach. Przeliczalna baza zapewnia
+przeliczalne podpokrycie $(V_j)_{j\geq1}$:
+dla każdego elementu bazy zawartego w którymś
+zbiorze pokrycia wybieramy jeden taki zbiór.
+Jeżeli podpokrycie jest skończone, możemy powtarzać
+jego ostatni element. Dla $M=\varnothing$ teza jest
+pusta, więc dalej zakładamy $M\ne\varnothing$.
+Kładziemy $K_1=\overline V_1$.
+Mając zwarty $K_j$, wybieramy skończenie wiele $V_i$
+pokrywających zwarty zbiór
+$K_j\cup\overline V_{j+1}$.
+Niech $K_{j+1}$ będzie sumą ich domknięć.
+Jest zwarty, a $K_j\cup\overline V_{j+1}$
+leży w jego wnętrzu, ponieważ wybrane $V_i$
+są otwarte. W ten sposób
+$K_j\subset\operatorname{int}K_{j+1}$
+oraz $\bigcup_j K_j=M$.
 Ustalmy $K_j=\varnothing$ dla $j\leq0$.
 Zwarty pas $K_j\setminus\operatorname{int}K_{j-1}$
 można pokryć skończenie wieloma małymi kulami
@@ -432,17 +704,21 @@ w którymś $U_\alpha$ i w
 $\operatorname{int}K_{j+1}\setminus K_{j-2}$.
 Wybieramy funkcje odcinające dodatnie na
 mniejszych kulach pokrywających pas.
-Rodzina tych kul dla wszystkich $j$ jest
-lokalnie skończona: otoczenie punktu wewnątrz
-pewnego $K_N$ nie spotyka kul pochodzących
-z pasów o dostatecznie dużym indeksie.
+Rodzina domknięć tych kul dla wszystkich $j$
+jest lokalnie skończona: jeżeli
+$p\in\operatorname{int}K_N$, to otoczenie
+$\operatorname{int}K_N$ nie spotyka domknięć kul
+z pasów o indeksie $j\geq N+2$, bo leżą one
+poza $K_{j-2}\supset K_N$.
+Dla pozostałych indeksów wybrano skończenie
+wiele kul.
 
 Niech $\chi_j$ oznaczają wszystkie otrzymane
 funkcje. Suma $S=\sum_j\chi_j$ jest lokalnie
 skończona, gładka i wszędzie dodatnia, bo
 każdy punkt należy do któregoś pasa. Kładziemy
 $\rho_j=\chi_j/S$. Wtedy nośniki pozostają
-w wybranych kulach i
+w domknięciach wybranych kul i
 $\sum_j\rho_j=S/S=1$.
 Gdy potrzebujemy funkcji indeksowanych samymi zbiorami
 pokrycia, sumujemy $\rho_j$ o tym samym $\alpha(j)$.
@@ -487,9 +763,12 @@ dwa wybory globalne, wzajemnie przeciwne.
 \label{thm:orientacja-atlas-forma}
 Dla rozmaitości gładkiej $M^m$ równoważne są
 poniższe warunki. W mapach przy brzegu dopuszczamy
-obie półprzestrzenie $x^m\geq0$ i $x^m\leq0$;
-jest to ta sama struktura gładka, a pozwala stosować
-odbicie współrzędnej także w wymiarze $1$.
+obie konwencje półprzestrzeni $x^m\geq0$ i $x^m\leq0$;
+przejście między nimi jest odbiciem współrzędnej.
+Dzięki temu orientację można dobrać także w wymiarze $1$.
+Jeżeli wcześniej ustalono wyłącznie model $x^m\geq0$,
+to w punkcie brzegu odbicie należy rozumieć jako zmianę
+konwencji modelu, a nie dyfeomorfizm tej samej półprzestrzeni.
 \begin{enumerate}[leftmargin=*]
 \item orientowalność $M$;
 \item istnienie atlasu, w którym wszystkie wyznaczniki
@@ -502,7 +781,10 @@ odbicie współrzędnej także w wymiarze $1$.
 Dla $m=0$ wszystkie trzy warunki są spełnione:
 rozmaitość jest dyskretna, dowolny wybór znaków jest
 gładki, a funkcja $1$ jest nigdzie niezerową $0$-formą.
-Atlas zerowymiarowy sam nie zapisuje wyboru znaków.
+Atlas zerowymiarowy sam nie zapisuje wyboru znaków;
+konkretną orientację koduje dopiero wybór znaku
+w każdym punkcie, czyli nigdzie niezerowa $0$-forma
+rozpatrywana z dokładnością do dodatniego czynnika.
 Załóżmy więc $m\geq1$.
 Forma $\mu$ wybiera dodatnie bazy w każdym punkcie,
 więc (3) daje (1). Jeśli wybór (1) jest ustalony,
@@ -533,7 +815,8 @@ Jeżeli $F:M\to N$ jest dyfeomorfizmem i $N$ ma
 orientację $[\nu]$, to $F^*\nu$ orientuje $M$;
 $F$ zachowuje orientację wtedy, gdy zgadza się ona
 z uprzednio wybraną orientacją $M$. Jeśli $M^m,N^n$
-są zorientowane, orientację $M\times N$ wyznacza
+są zorientowane i co najmniej jedna z nich nie ma brzegu,
+orientację $M\times N$ wyznacza
 $\pr_M^*\mu\wedge\pr_N^*\nu$.
 Po zamianie kolejności czynników znak zmienia się
 o $(-1)^{mn}$.
@@ -545,7 +828,12 @@ pozostaje nigdzie niezerowe. Na iloczynie wartości
 $\mu\wedge\nu$ na bazie najpierw $TM$, potem $TN$
 są dodatnie. Przestawienie $m$ wektorów z pierwszego
 czynnika z $n$ wektorami drugiego wymaga $mn$
-zamian; każda zmienia znak formy.
+zamian; każda zmienia znak formy. Gdy jeden czynnik
+ma wymiar zero, jego znak punktu mnoży orientację
+drugiego czynnika; zamiana czynników nie zmienia znaku.
+Jeżeli obie rozmaitości mają niepuste brzegi, ten sam wzór
+orientuje ich iloczyn jako rozmaitość z narożami,
+a nie jako rozmaitość z gładkim brzegiem w naturalnych mapach.
 \end{proof}
 
 Orientacja brzegu i orientacja regularnego zbioru
@@ -570,19 +858,33 @@ jest znakiem liczby $\mu_p(n)$.
 
 \begin{stwierdzenie}[Brzeg jest orientowalny]
 \label{prop:brzeg-orientowalny}
-Powyższa reguła nadaje $\partial M$ gładką orientację.
+Niech $M$ będzie zorientowaną gładką rozmaitością
+z brzegiem i wymiarem $m\geq1$. Reguła
+z Definicji~\ref{def:orientacja-brzegu}
+nadaje $\partial M$ gładką orientację.
 Dla standardowej orientacji $[a,b]$ końcowy punkt $b$
 ma znak $+1$, a początkowy $a$ ma znak $-1$.
 Dla dysku $D^2$ ze standardową orientacją płaszczyzny
 brzeg biegnie przeciwnie do ruchu wskazówek zegara.
 \end{stwierdzenie}
 \begin{proof}
-W mapie półprzestrzeni $\{x^m\geq0\}$ kierunek
-na zewnątrz to $-\partial_{x^m}$; reguła daje
-stały wybór znaku baz współrzędnych stycznych.
-Zmiany map zachowują orientację $M$ i wysyłają
-kierunek na zewnątrz na kierunek na zewnątrz,
-więc uzyskane wybory na przecięciach są zgodne.
+W dowolnej mapie półprzestrzeni $\{x^m\geq0\}$
+kierunek na zewnątrz to $-\partial_{x^m}$.
+Najpierw obliczamy orientację brzegu dla standardowej
+orientacji tej półprzestrzeni.
+Jeśli $\mu=\dd x^1\wedge\cdots\wedge\dd x^m$,
+to na uporządkowanej bazie stycznej
+$(\partial_{x^1},\ldots,\partial_{x^{m-1}})$ mamy
+$(\iota_{-\partial_{x^m}}\mu)=(-1)^m$.
+Orientacja brzegu ma zatem znak $(-1)^m$
+względem standardowej orientacji współrzędnych
+stycznych; dla $m=1$ jest to znak punktu.
+Jeśli mapa odwraca orientację $M$, otrzymany znak
+należy pomnożyć przez $-1$. Pozwala to używać
+wyłącznie modelu $x^m\geq0$, również w wymiarze $1$.
+Odwzorowania przejścia wysyłają kierunki zewnętrzne
+na zewnętrzne i reprezentują tę samą orientację $M$,
+więc indukowane wybory na przecięciach są zgodne.
 W wymiarze $1$ przy $b$ wektor zewnętrzny
 $+\partial_t$ jest dodatni, a przy $a$ wektor
 $-\partial_t$ ujemny. W dysku przy $(1,0)$
@@ -658,8 +960,13 @@ normalną $s\geq0$, daje lokalną postać poziomicy
 $\R^{m-q-1}\times[0,\infty)$. Stąd podana formuła brzegu.
 Bez założenia o $F|_{\partial M}$ wniosek mógłby zawieść:
 dla $F(x,s)=x^2+s$ na $s\geq0$ wartość $0$ jest regularna
-dla $F$, lecz przeciwobraz jest pojedynczym punktem,
-a nie oczekiwaną jednowymiarową podrozmaitością z brzegiem. Zastąpienie $w_i$
+dla $F$, gdyż $\dd F=(2x,1)$ jest wszędzie niezerowa.
+Jednak $F^{-1}(0)=\{(0,0)\}$, a więc nie jest
+jednowymiarową podrozmaitością z brzegiem, jaką
+zapowiadałaby teza bez dodatkowej hipotezy.
+Ograniczenie do $s=0$ ma pochodną $2x$, zerową
+w $x=0$: hipoteza regularności na brzegu istotnie zawodzi.
+Zastąpienie $w_i$
 innymi podniesieniami zmienia je o elementy
 $\ker\dd F_p$; macierz zmiany bazy ma wówczas
 blok trójkątny z jednostką na przekątnej w części
@@ -670,8 +977,10 @@ jednoznaczna. W ilorazowym wzorze na $\eta_p$ zmiana
 dowolnej bazy $(e_i)$ mnoży licznik i mianownik przez
 ten sam niezerowy wyznacznik; zmiana dodatnich form
 $\mu_p,\nu_y$ mnoży wynik przez liczbę dodatnią.
-W lokalnej postaci submersji wynikającej z twierdzenia o lokalnej postaci submersji wybory normalnych
-i stycznych są gładkie; znaki są zgodne na przecięciach.
+W lokalnej postaci submersji wybory wektorów
+podnoszących bazę $T_yN$ oraz wektorów stycznych
+można uczynić gładkimi; otrzymana orientacja jest
+zgodna na przecięciach map.
 To dowodzi orientowalności $S$ i wzoru.
 \end{proof}
 
@@ -752,9 +1061,13 @@ Zwarty nośnik w przestrzeni dyskretnej jest skończony.
 
 \begin{twierdzenie}[Niezależność od map i podziału]
 \label{thm:calka-dobrze-okreslona}
-Definicja~\ref{def:calka-z-formy} nie zależy od
+Niech $M$ będzie zorientowaną gładką rozmaitością
+wymiaru $m\geq0$.
+Całka z Definicji~\ref{def:calka-z-formy} dla
+$\omega\in\Omega_c^m(M)$ nie zależy od
 wybranego dodatniego atlasu ani podziału jedności.
-Jeżeli $F:M\to N$ jest dyfeomorfizmem zachowującym
+Jeżeli $N$ jest również zorientowaną gładką rozmaitością
+wymiaru $m$ i $F:M\to N$ jest dyfeomorfizmem zachowującym
 orientację, to dla $\omega\in\Omega_c^m(N)$ zachodzi
 $\int_M F^*\omega=\int_N\omega$; gdy $F$ odwraca
 orientację i $M,N$ są spójne, po prawej pojawia się
@@ -779,17 +1092,27 @@ liczbę. Dla mapy odwracającej orientację wyznacznik
 jest ujemny, a zwykły wzór na zmianę zmiennych
 zawiera jego wartość bezwzględną; stąd minus.
 
-Jeśli $(\rho_j)$ i $(\sigma_k)$ są dwoma podziałami,
-to na nośniku $\omega$ możemy wstawić
-$1=\sum_k\sigma_k$ do każdej całki $\rho_j\omega$.
-Otrzymujemy sumę $\sum_{j,k}\int_M\rho_j\sigma_k\omega$.
-Każdy składnik ma nośnik w przecięciu dwóch map.
-Rozcinamy go w razie potrzeby na mniejsze mapy,
-stosujemy poprzedni rachunek i zamieniamy kolejność
-obu skończonych sum. Wynik jest taki sam, gdy
-zaczniemy od $(\sigma_k)$. Wzór dla $F$ sprawdzamy
-na składnikach lokalnych przez $y\circ F\circ x^{-1}$
-i sumujemy.
+Niech $(\rho_j)$ i $(\sigma_k)$ będą podziałami
+podporządkowanymi dodatnim mapom $(U_j,x_j)$ oraz
+$(V_k,y_k)$. Z lokalnej skończoności obu rodzin
+i zwartości $\supp\omega$ wynika, że tylko
+skończenie wiele par $(j,k)$ spotyka ten nośnik.
+Na $U_j\cap V_k$ forma $\rho_j\sigma_k\omega$
+ma zwarty nośnik zawarty w obu mapach; zatem
+poprzedni rachunek zmiany zmiennych pokazuje, że
+jej całka obliczona w mapie $x_j$ jest równa
+całce obliczonej w mapie $y_k$.
+Ponieważ $\sum_k\sigma_k=1$ oraz $\sum_j\rho_j=1$,
+możemy rozpisać obie definicje jako tę samą
+skończoną sumę całek form $\rho_j\sigma_k\omega$.
+To dowodzi niezależności od podziału i atlasu.
+Dla dyfeomorfizmu $F$ wykonujemy rachunek zmiany
+zmiennych w mapach $x$ i $y$ z przejściem
+$y\circ F\circ x^{-1}$ i sumujemy lokalne składniki.
+Dla map przybrzegowych ten sam rachunek stosujemy
+do obszarów półprzestrzeni; brzeg ma miarę
+Lebesgue'a zero w $\R^m$, więc nie wnosi
+osobnego składnika do zmiany zmiennych.
 \end{proof}
 
 Na zwartej rozmaitości każda gładka forma ma zwarty
@@ -812,6 +1135,9 @@ całkujemy $1$-formę wybraną w otaczającej płaszczyźnie.
 
 \section{Twierdzenie Stokesa}
 \label{sec:formy-stokes}
+
+\noindent\emph{Powiązania tematyczne w Bibliotece matematycznej:} \atlasref{DG-10::thm:stokes-formy}{DG-10: twierdzenie Stokesa na rozmaitościach}.
+
 
 Intuicja jest jedna: gdy zsumujemy brzegi
 małych, zgodnie zorientowanych fragmentów,
@@ -1023,9 +1349,86 @@ Tak obliczamy prawą stronę twierdzenia Stokesa
 jako zwykłą całkę po $t\in[0,2\pi]$.
 \end{przyklad}
 
+\begin{przyklad}[Pierścień: dwa brzegi, przeciwne orientacje]
+\label{prz:stokes-pierscien-dwa-brzegi}
+Niech $A=\{(x,y)\in\R^2:1\le x^2+y^2\le4\}$
+ma orientację od $\dd x\wedge\dd y$.
+Brzeg ma dwie składowe:
+$C_2$ o promieniu $2$, zorientowaną
+przeciwnie do wskazówek zegara, i $C_1$
+o promieniu $1$, zorientowaną \emph{zgodnie}
+z ruchem wskazówek zegara.
+Na zewnętrznym brzegu wektor normalny wskazuje
+na zewnątrz koła, ale na wewnętrznym wskazuje
+\emph{ku początkowi układu}. W obu przypadkach
+reguła $(n,v)$ dodatniej orientacji wyznacza
+podane kierunki styczne.
+
+Dla formy
+$\alpha=(x\,\dd y-y\,\dd x)/2$
+obliczamy bez skrótów
+$\dd\alpha=\dd x\wedge\dd y$, więc
+\[
+ \int_A\dd\alpha
+ =\pi(2^2-1^2)=3\pi.
+\]
+Parametryzacja okręgu promienia $r$,
+$\gamma_r(t)=(r\cos t,r\sin t)$,
+daje
+$\gamma_r^*\alpha=(r^2/2)\,\dd t$.
+Stąd, przy orientacjach \emph{brzegowych},
+\[
+ \int_{C_2}\alpha=\frac{2^2}{2}\,2\pi=4\pi,
+ \qquad
+ \int_{C_1}\alpha=-\frac{1^2}{2}\,2\pi=-\pi,
+ \qquad
+ \int_{\partial A}\alpha=3\pi.
+\]
+Jest to rachunkowa kontrola Twierdzenia
+\ref{thm:stokes-formy}.
+
+Dla drugiej formy
+$\vartheta=(x\,\dd y-y\,\dd x)/(x^2+y^2)$,
+określonej gładko na całym $A$,
+zachodzi $\dd\vartheta=0$.
+Na obu składowych brzegu jej całki mają
+wartości $2\pi$ i $-2\pi$, zatem
+$\int_{\partial A}\vartheta=0$.
+Nie oznacza to jednak, że $\vartheta$ jest
+dokładna: całka po \emph{jednym} z okręgów
+wynosi $2\pi\ne0$.
+\end{przyklad}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \fill[manifoldblue!14,even odd rule]
+    (0,0) circle (2.15)
+    (0,0) circle (.96);
+  \draw[manifoldblue!80!black,very thick] (0,0) circle (2.15);
+  \draw[manifoldred,very thick] (0,0) circle (.96);
+  \draw[->,manifoldblue!80!black,very thick]
+    (22:2.15) arc[start angle=22,end angle=80,radius=2.15];
+  \draw[->,manifoldred,very thick]
+    (125:.96) arc[start angle=125,end angle=45,radius=.96];
+  \draw[->,manifoldgold!85!black,thick] (2.15,0)--(2.84,0)
+       node[right] {$n_{\mathrm{zew}}$};
+  \draw[->,manifoldgold!85!black,thick] (.96,0)--(.46,0)
+       node[midway,above=6pt] {$n_{\mathrm{wew}}$};
+  \node at (0,-.58) {dziura};
+  \node[above=3pt] at (0,2.15) {$C_2$};
+  \node[above=3pt,manifoldred] at (0,.96) {$C_1$};
+\end{tikzpicture}
+\caption{Orientacja brzegu pierścienia: brzeg
+zewnętrzny przebiegamy przeciwnie do wskazówek zegara,
+a wewnętrzny zgodnie z nimi. W Stokesie wkłady
+obu składowych sumuje się z odpowiednimi znakami.}
+\label{fig:stokes-pierscien}
+\end{figure}
+
 \begin{wniosek}[Podstawowe twierdzenie rachunku całkowego]
 \label{cor:stokes-ftc}
-Jeśli $f$ jest gładka na $[a,b]$, to
+Jeśli $a<b$ i $f$ jest gładka na $[a,b]$, to
 \[
  \int_a^b f'(t)\,\dd t=f(b)-f(a).
 \]
@@ -1046,8 +1449,8 @@ nie stanowi niezależnego dowodu tego faktu analizy.
 
 \begin{wniosek}[Twierdzenie Greena]
 \label{cor:stokes-green}
-Niech $D\subset\R^2$ będzie zwartym obszarem
-o gładkim brzegu, z orientacją $\dd x\wedge\dd y$,
+Niech $D\subset\R^2$ będzie domknięciem ograniczonego
+obszaru o gładkim brzegu, z orientacją $\dd x\wedge\dd y$,
 a $P,Q$ niech będą gładkie w otoczeniu $D$. Wtedy
 \[
  \oint_{\partial D}P\,\dd x+Q\,\dd y
@@ -1132,8 +1535,8 @@ do ruchu wskazówek zegara.
 
 \begin{wniosek}[Twierdzenie Gaussa--Ostrogradskiego]
 \label{cor:stokes-gauss}
-Niech $D\subset\R^3$ będzie zwartym obszarem
-o gładkim brzegu, a $\mathbf F=(P,Q,R)$
+Niech $D\subset\R^3$ będzie domknięciem ograniczonego
+obszaru o gładkim brzegu, a $\mathbf F=(P,Q,R)$
 gładkim polem w otoczeniu $D$.
 Jeśli $n$ oznacza normalną jednostkową
 na zewnątrz, to
@@ -1175,7 +1578,7 @@ Równość daje Twierdzenie~\ref{thm:stokes-formy}.
 
 \begin{wniosek}[Zerowanie całki form zamkniętych i dokładnych]
 \label{cor:stokes-top-form}
-Jeśli $M^m$ jest zwartą zorientowaną rozmaitością
+Jeśli $M^m$, $m\geq1$, jest zwartą zorientowaną rozmaitością
 z brzegiem, a $\eta\in\Omega^{m-1}(M)$ jest
 zamknięta, to $\int_{\partial M}i^*\eta=0$.
 Jeżeli $M$ jest zwartą zorientowaną rozmaitością
@@ -1187,10 +1590,11 @@ dokładna.
 \begin{proof}
 W pierwszej sytuacji
 $\int_{\partial M}i^*\eta=\int_M\dd\eta=0$.
-W drugiej
+W drugiej, dla $m\geq1$,
 $\int_M\omega=\int_{\partial M}i^*\eta=0$,
-bo brzeg jest pusty. Oba kroki są
-bezpośrednimi zastosowaniami~\eqref{eq:stokes-formy}.
+bo brzeg jest pusty; dla $m=0$ dokładna forma jest
+zerowa z definicji. W dodatnim wymiarze oba kroki
+są bezpośrednimi zastosowaniami~\eqref{eq:stokes-formy}.
 \end{proof}
 \section{Kohomologia de Rhama i ciąg Mayera--Vietorisa}
 \label{sec:de-rham-mv}
@@ -1217,9 +1621,14 @@ jest jedyną dokładną $0$-formą.
 \end{definicja}
 
 Iloczyn zewnętrzny przechodzi na klasy: jeśli
-$\dd\alpha=\dd\beta=0$ i $\alpha$ zastąpimy przez
-$\alpha+\dd\eta$, to różnica iloczynów wynosi
+$\dd\alpha=\dd\beta=0$, to $\dd(\alpha\wedge\beta)=0$.
+Gdy $\alpha$ zastąpimy przez $\alpha+\dd\eta$,
+różnica iloczynów wynosi
 $(\dd\eta)\wedge\beta=\dd(\eta\wedge\beta)$.
+Gdy zamiast tego $\beta$ zastąpimy przez $\beta+\dd\xi$,
+różnica wynosi $\alpha\wedge\dd\xi=(-1)^k\dd(\alpha\wedge\xi)$,
+gdzie $k$ jest stopniem $\alpha$. Obie zmiany są więc
+niezależnie dozwolone.
 Otrzymujemy \emph{pierścień kohomologii de Rhama}
 $H^*_{\mathrm{dR}}(M)$ z przemiennością
 $[\alpha][\beta]=(-1)^{k\ell}[\beta][\alpha]$.
@@ -1230,8 +1639,10 @@ gładkie homotopie dają tę samą operację.
 
 \begin{twierdzenie}[Mayer--Vietoris dla form]
 \label{thm:mv-de-rham}
-Jeśli $M=U\cup V$ dla zbiorów otwartych, to
-w każdym stopniu krótki ciąg
+Niech $M$ będzie gładką rozmaitością,
+a $U,V\subseteq M$ zbiorami otwartymi,
+dla których $M=U\cup V$. Dla każdej liczby
+całkowitej $k\geq0$ krótki ciąg
 \begin{equation}\label{eq:mv-formy-kompleks}
 \begin{gathered}
 0\to\Omega^k(M)\xrightarrow{\ r\ }
@@ -1270,19 +1681,75 @@ Przedłużenia są gładkie: nośnik $\rho_V$ nie
 dochodzi lokalnie do punktów poza $V$, a nośnik
 $\rho_U$ do punktów poza $U$. Na przecięciu
 $s(\alpha,\beta)=(\rho_U+\rho_V)\gamma=\gamma$.
-Ponieważ obcięcie komutuje z $\dd$, otrzymujemy
+Ponieważ ograniczenie formy komutuje z $\dd$, otrzymujemy
 krótki ciąg dokładny \emph{kompleksów}.
 Twierdzenie~\ref{thm:les-kohomologia} z
 Rozdziału~\ref{ch:algebra-homologiczna} tworzy
-z niego długi ciąg. Konkretnie, dla zamkniętej
-$\gamma$ wybieramy powyższe $(\alpha,\beta)$;
-formy $\dd\alpha$ i $\dd\beta$ zgadzają się
-na przecięciu, bo $\dd\gamma=0$. Sklejona
-forma $\eta$ na $M$ jest zamknięta i
-$\delta[\gamma]=[\eta]$. Zmiana podniesienia
-lub reprezentanta $[\gamma]$ zmienia $\eta$
-o formę dokładną, dokładnie jak w dowodzie
-długiego ciągu kohomologii.
+z niego długi ciąg. Konkretnie, niech
+$\gamma\in\Omega^{k-1}(U\cap V)$ będzie zamknięta
+i niech $s(\alpha,\beta)=\gamma$, gdzie
+$(\alpha,\beta)\in
+\Omega^{k-1}(U)\oplus\Omega^{k-1}(V)$.
+Z równości $s(\dd\alpha,\dd\beta)
+=\dd\gamma=0$ wynika, że
+$\dd\alpha$ i $\dd\beta$ sklejają się
+do jednoznacznej formy $\eta\in\Omega^k(M)$.
+Jest ona zamknięta, ponieważ na $U$ i na $V$
+jej różniczka równa się $\dd^2\alpha$ lub
+$\dd^2\beta$, czyli zero. Definiujemy
+$\delta[\gamma]=[\eta]$.
+Dla podniesienia z poprzedniego akapitu mamy
+na $U\cap V$ konkretny wzór
+\[
+ \eta|_{U\cap V}
+ =\dd\rho_U\wedge\gamma
+ =-\dd\rho_V\wedge\gamma,
+\]
+gdyż $\rho_U+\rho_V=1$ i $\dd\gamma=0$.
+
+\emph{Niezależność od podniesienia.}
+Jeżeli $(\alpha',\beta')$ jest drugim
+podniesieniem tej samej formy $\gamma$,
+to para $(\alpha'-\alpha,\beta'-\beta)$
+należy do $\ker s=\operatorname{im}r$.
+Istnieje więc globalna forma
+$\lambda\in\Omega^{k-1}(M)$, której
+ograniczeniami są obie różnice.
+Nowa forma sklejona wynosi
+$\eta'=\eta+\dd\lambda$,
+a więc $[\eta']=[\eta]$.
+
+\emph{Niezależność od reprezentanta.}
+Jeśli $\gamma'=\gamma+\dd\theta$ dla
+$\theta\in\Omega^{k-2}(U\cap V)$,
+to surjektywność $s$ daje podniesienie
+$(u,v)$ formy $\theta$. Para
+$(\alpha+\dd u,\beta+\dd v)$ podnosi
+$\gamma'$, a jej różniczka pozostaje
+$(\dd\alpha,\dd\beta)$.
+Stąd klasa $\delta[\gamma']$ jest taka
+sama. Dla $k=1$ forma $\theta$ miałaby
+stopień $-1$, toteż nie ma wówczas
+niezerowej zmiany reprezentanta tego rodzaju.
+
+\emph{Dokładność przy przecięciu.}
+Jeżeli $\delta[\gamma]=0$, to
+$\eta=\dd\lambda$ dla pewnej formy
+$\lambda\in\Omega^{k-1}(M)$.
+Formy $\alpha-\lambda|_U$ i
+$\beta-\lambda|_V$ są zamknięte;
+ich różnica na przecięciu nadal
+wynosi $\gamma$. Zatem klasa
+$[\gamma]$ pochodzi z
+$H^{k-1}_{\mathrm{dR}}(U)\oplus
+H^{k-1}_{\mathrm{dR}}(V)$.
+W przeciwną stronę zamknięte
+podniesienie $\gamma$ daje $\eta=0$.
+Pozostałe miejsca ciągu są dokładne na mocy
+przywołanego twierdzenia dla kompleksów.
+W ten sposób wyjaśniliśmy zarówno
+konkretne działanie $\delta$, jak i wszystkie
+wybory występujące w jego konstrukcji.
 \end{proof}
 
 \begin{przyklad}[Okrąg i forma kąta]
@@ -1347,8 +1814,13 @@ dysk przedstawia fragment dziedziny.}
 \begin{przyklad}[Sfery i torus]
 \label{prz:de-rham-sfery-torus}
 Dwie dziedziny map na $S^n$ otrzymane przez usunięcie
-przeciwnych biegunów są ściągalne, a ich przecięcie
-zwija się na $S^{n-1}$. Długi ciąg z
+przeciwnych biegunów są gładko ściągalne dzięki
+współrzędnym stereograficznym. Ich przecięcie jest
+dyfeomorficzne z $S^{n-1}\times(-1,1)$ przez
+$(x,t)\mapsto(\sqrt{1-t^2}\,x,t)$, gdzie $t$ jest
+ostatnią współrzędną na sferze. Homotopia
+$(x,t)\mapsto(x,(1-s)t)$, $s\in[0,1]$, daje gładką
+silną retrakcję deformacyjną na równik. Długi ciąg z
 Twierdzenia~\ref{thm:mv-de-rham}, zaczynając od
 obliczenia dla $S^1$, daje indukcyjnie
 \[
@@ -1381,6 +1853,51 @@ pokazują, że dają całe
 $H^1_{\mathrm{dR}}(T^2)\cong\R^2$ oraz
 $H^2_{\mathrm{dR}}(T^2)\cong\R$.
 \end{przyklad}
+
+\paragraph{Interaktywne okresy na torusie.}
+Niech $\theta,\varphi$ będą współrzędnymi kątowymi
+modulo $2\pi$. Globalnie określona forma zamknięta
+$\omega=a\,\dd\theta+b\,\dd\varphi$ ma na krzywej
+$\gamma_{m,n}(t)=(mt,nt)$ modulo $2\pi$,
+$t\in[0,2\pi]$, okres
+\[
+\int_{\gamma_{m,n}}\omega=2\pi(am+bn).
+\]
+W szczególności oba podstawowe okresy znikają
+dokładnie wtedy, gdy $a=b=0$.
+W poniższym listingu przyjmujemy $a=b=1$.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+def torus(u,v):
+    return ((2+.7*np.cos(v))*np.cos(u),
+            (2+.7*np.cos(v))*np.sin(u),.7*np.sin(v))
+
+t = np.linspace(0,2*np.pi,361)
+U,V = np.meshgrid(t[::8],t[::8])
+x,y,z = torus(U,V)
+fig = go.Figure(go.Surface(x=x,y=y,z=z,
+    opacity=.25,showscale=False))
+for m,n in [(1,0),(0,1),(2,1)]:
+    x,y,z = torus(m*t,n*t)
+    fig.add_scatter3d(x=x,y=y,z=z,mode="lines",
+        name=f"({m},{n})")
+steps = []
+for m in range(-3,4):
+    for n in range(-3,4):
+        x,y,z = torus(m*t,n*t)
+        steps.append(dict(label=f"({m},{n})",
+            method="update",args=[
+                dict(x=[x],y=[y],z=[z],name=[f"({m},{n})"]),
+                dict(title=f"Period: {2*np.pi*(m+n):.2f}"),
+                [3]]))
+fig.update_layout(scene=dict(aspectmode="data"),
+    title=f"Period: {6*np.pi:.2f}",
+    sliders=[dict(active=39,steps=steps)])
+fig.write_html("at_09_periods.html", include_plotlyjs=True)
+\end{lstlisting}
+
 
 \section{Dlaczego formy obliczają kohomologię przestrzeni?}
 \label{sec:twierdzenie-de-rhama}
@@ -1446,16 +1963,26 @@ całek. Dla orientacji sympleksu zadanej kolejnością
 wierzchołków orientacja ściany naprzeciw $v_j$ jest
 $(-1)^j$ razy orientacja pozostałych wierzchołków:
 przesunięcie pominiętego wierzchołka na pierwsze miejsce
-wymaga $j$ zamian, a przypadek $j=0$ daje orientację
-brzegową dodatnią. Otrzymujemy więc dokładnie znaki
+wymaga $j$ zamian. Dla $j=0$ w standardowym sympleksie
+$[0,e_1,\ldots,e_d]$, $d=k+1$, wektor $e_1$ jest
+skierowany na zewnątrz ściany $\sum_i x^i=1$,
+a uporządkowana baza tej ściany to
+$(e_2-e_1,\ldots,e_d-e_1)$.
+Wyznacznik ciągu $(e_1,e_2-e_1,\ldots,e_d-e_1)$
+wynosi $1$. Dla $d=1$ ten sam rachunek wyznacza
+dodatni znak końcowego punktu. Afiniczna identyfikacja
+z dowolnym uporządkowanym sympleksem przenosi tę regułę. Otrzymujemy więc dokładnie znaki
 w \eqref{eq:integracja-lancuchowa}, bez zastępowania
 naroży brzegiem gładkim.
 Równanie mówi, że „całka po brzegu” i „różniczka
 formy” opisują ten sam rachunek.
 
+\noindent\emph{Porównanie w Bibliotece matematycznej:} \atlasref{DG-10::thm:de-rham}{DG-10: twierdzenie de Rhama w ujęciu geometrii różniczkowej}.
+
 \begin{twierdzenie}[de Rham]
 \label{thm:de-rham}
 Dla każdej gładkiej rozmaitości $M$ (również z brzegiem)
+i każdej liczby całkowitej $k\geq0$
 całkowanie po gładkich sympleksach indukuje naturalny
 izomorfizm przestrzeni wektorowych
 \begin{equation}\label{eq:de-rham-iso}
@@ -1482,7 +2009,7 @@ potrzebować ani triangulacji $M$, ani metryki.
 Niech $C_*^\infty(U;\R)$ oznacza podkompleks
 generowany przez gładkie sympleksy, a
 $C_\infty^*(U;\R)=\operatorname{Hom}_{\R}
-(C_*^\infty(U;\R),\R)$ jego kompleks dualny.
+(C_*^\infty(U;\R),\R)$ odpowiadający mu kompleks kołańcuchowy.
 Ograniczenie kołańcuchów i całkowanie dają naturalne
 odwzorowania kompleksów
 \[
@@ -1607,17 +2134,29 @@ tę samą tożsamość. Wiersz jest iloczynem takich ciągów
 po wszystkich małych sympleksach; pozostaje dokładny,
 ponieważ pierwotne wybieramy współrzędna po współrzędnej.
 
-Lemat~\ref{lem:male-lancuchy} mówi, że włączenie małych
+Lemat~\ref{lem:male-lancuchy} mówi, że zanurzenie małych
 łańcuchów indukuje izomorfizm homologii. Jego dowód
 działa też dla gładkich łańcuchów: podziały i homotopie
 podziału są złożeniami z odwzorowaniami afinicznymi.
-Nad $\R$ ograniczenie dualnych kołańcuchów indukuje
-zatem izomorfizm kohomologii. Uzasadnienie algebraiczne
-nie wymaga skończonego wymiaru: wybieramy dopełnienia
-brzegów w cyklach i cykli w łańcuchach; kompleks jest
-sumą części o zerowej różniczce (homologii) i par,
-na których różniczka jest izomorfizmem. Dualizacja
-zachowuje ten rozkład i dokładność części z parami.
+Nad $\R$ ograniczenie kołańcuchów indukuje
+zatem izomorfizm kohomologii. Istotnie, dla każdego
+kompleksu łańcuchowego przestrzeni wektorowych $C_*$
+kanoniczne odwzorowanie
+\[
+ H^q(\operatorname{Hom}_{\R}(C_*,\R))
+ \longrightarrow \operatorname{Hom}_{\R}(H_q(C_*),\R)
+\]
+przypisuje klasie kocyklu jego wartości na klasach cykli.
+Jest izomorfizmem: funkcjonał na homologii podnosimy
+do cykli i przedłużamy liniowo na łańcuchy, otrzymując
+kocykl; kocykl zerowy na cyklach faktoryzuje przez
+operator brzegu, a funkcjonał na jego obrazie przedłużamy
+na cały poprzedni stopień, otrzymując kobrzeg.
+W stopniu zerowym funkcjonał zerowy na cyklach
+jest po prostu zerowy. Konstrukcja kanonicznego
+odwzorowania komutuje z odwzorowaniami łańcuchowymi,
+bo polega na obliczaniu wartości na cyklach.
+Nie zakładamy skończonego wymiaru.
 W konsekwencji tabele $A,B,E$ obliczają odpowiednio
 $H^*_{\mathrm{dR}}(M)$, $H^*(C_\infty^*(M;\R))$
 i $H^*_{\mathrm{sing}}(M;\R)$.
@@ -1657,15 +2196,20 @@ Oba odwzorowania komutują z przenoszeniem sympleksów
 i cofnięciem form przez gładkie odwzorowania, więc
 izomorfizm jest naturalny. Cały argument obejmuje
 rozmaitości z brzegiem dzięki modelom w $\mathbb H^m$.
+Dla $m=0$ używamy wyłącznie map o obrazie w $\R^0$;
+rozmaitość jest dyskretna i jej brzeg jest pusty.
 
 Warto też wyjaśnić interpretację przez cykle. Nad ciałem
-dualność kompleksów opisana w kroku 3 identyfikuje
-kohomologię z dualną przestrzenią homologii.
-Z izomorfizmu $H(r)$ wynika zatem, że włączenie
+kanoniczny izomorfizm z kroku 3 identyfikuje
+kohomologię z przestrzenią funkcjonałów liniowych na homologii.
+Z izomorfizmu $H(r)$ wynika zatem, że zanurzenie
 $C_*^\infty(M;\R)\to C_*(M;\R)$ indukuje izomorfizm
-homologii: odwzorowanie liniowe, którego dualne jest
-izomorfizmem, samo jest izomorfizmem (niezerowe jądro
-lub niezerowy iloraz wykryłby funkcjonał liniowy).
+homologii: jeśli odwzorowanie liniowe $L$ indukuje
+izomorfizm $L^*$ przestrzeni funkcjonałów, to $L$ jest
+izomorfizmem. Gdyby $\ker L\ne0$, istniałby funkcjonał
+niezerowy na jądrze, nienależący do obrazu $L^*$;
+gdyby $\operatorname{im}L$ było właściwe, niezerowy
+funkcjonał znikający na tym obrazie należałby do $\ker L^*$.
 Każda klasa cyklu ma więc gładkiego reprezentanta,
 a dwaj tacy reprezentanci tej samej klasy różnią się
 brzegiem gładkiego łańcucha. Dla formy zamkniętej ich
@@ -1676,7 +2220,9 @@ bez dokonywania niezgodnych wyborów na ścianach.
 
 \begin{przyklad}[Co widzą okresy, a czego nie widzą]
 Jeżeli $\omega$ jest zamkniętą $k$-formą, jej
-\emph{okres} na cyklu $z$ to $\int_z\omega$.
+\emph{okres} na gładkim cyklu singularnym $z$ to $\int_z\omega$.
+Dla klasy zwykłej homologii singularnej wybieramy
+gładkiego reprezentanta zgodnie z poprzednim dowodem.
 Jest niezależny od wyboru reprezentanta klasy
 homologii: jeżeli $z$ zmienimy o $\partial c$,
 różnica całek to $\int_c\dd\omega=0$.
@@ -1922,7 +2468,8 @@ na $B_k=\partial C_{k+1}$. Jego ograniczenie
 do $Z_k=\ker(\partial:C_k\to C_{k-1})$ zależy
 więc tylko od klasy w $H_k=Z_k/B_k$.
 Jeżeli ten funkcjonał na $H_k$ jest zerowy,
-to $c$ znika na całym $Z_k$. Definiujemy
+to $c$ znika na całym $Z_k$. Dla $k=0$ mamy
+$Z_0=C_0$, więc $c=0$. Dla $k\geq1$ definiujemy
 na $B_{k-1}=\partial C_k$ funkcjonał
 $b(\partial a):=c(a)$. Jest dobrze określony:
 z $\partial a=\partial a'$ wynika
@@ -1955,7 +2502,7 @@ dla triangulowanej rozmaitości
 \end{equation}
 przy czym izomorfizm jest dany przez całkę
 z~\eqref{eq:parowanie-de-rham-homologia}.
-Jeśli grupy homologii są skończenie generowane,
+Jeśli $H_k(M;\Z)$ jest skończenie generowana,
 wymiar $H^k_{\mathrm{dR}}$ to $k$-ta liczba
 Betti'ego, czyli liczba swobodnych generatorów
 $H_k(M;\Z)$. Forma nie zobaczy torsji: gdy
@@ -1985,7 +2532,7 @@ form o wymiernych współczynnikach.
 
 \subsection*{Od sfer do cykli}
 
-W tym porównaniu zakładamy, że $M$ jest spójna drogowo;
+W tym porównaniu zakładamy, że $k\geq1$ i $M$ jest spójna drogowo;
 w przeciwnym razie pracujemy na składowej zawierającej $p$.
 Element $\pi_k(M,p)$ jest klasą odwzorowania
 $(S^k,*)\to(M,p)$. Po przeniesieniu generatora

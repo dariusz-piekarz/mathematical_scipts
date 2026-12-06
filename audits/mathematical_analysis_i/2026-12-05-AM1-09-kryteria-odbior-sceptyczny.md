@@ -1,0 +1,17 @@
+# AM1-09 — sceptyczny odbiór projektu kryteriów
+
+Projekt 0bb5544f96095a08ab48ebf8f38591e9b3d43741. Zależności: AM1-07 f9e23f4fff1c6f56e3aab607902115f3438ddfa3, AM1-08 1af2ecf738f6386d1f96cf56479f3bae98cd3f0c, AM1-09 10251e17d1c8bb4a63730be96b3a8430caeb30c4. Po zapisie drugiego czystego odczytu ponownie pobrano źródła i potwierdzono identyczność wszystkich czterech blobów. Zakres: wyłącznie nowa sekcja, nie cały AM1-09.
+
+## Sceptyczna kontrola
+
+- Kummer: sprawdzono, czy założenia obejmują ciąg dodatni tylko od pewnego indeksu i czy dowód nie potrzebuje granicy p_n a_n. Nie potrzebuje: w pierwszej części odejmowany składnik jest dodatni, w drugiej monotoniczność daje dolne ograniczenie. Przykład geometryczny z p_n=2^n obala próbę usunięcia założenia o rozbieżności szeregu odwrotności. Przykład harmoniczny potwierdza drugi kierunek przy K_n=0. Nie zastępujemy warunku limsup K_n<0 przez limsup K_n<=0.
+- Raabe: sprawdzono oba progi także dla granic nieskończonych; przesunięcie K_n=R_n-1 zachowuje właściwą stronę progu. Brak rozstrzygnięcia dla samej granicy R_n=1 wykazują dwa różne szeregi w przykładzie Bertranda. Nie mylimy tego z mocniejszą hipotezą punktową R_n<=1 od pewnego indeksu.
+- Gauss: próba podważenia dowodu przy ujemnych epsilon_n nie daje luki: dodatniość dokładnego ilorazu b_n/b_{n+1} pozwala odwrócić nierówność bez dodatkowego założenia o znaku epsilon_n. Dla C=0 iloczyn dolnych oszacowań jest równy 1. Przy dowolnym delta>0 szereg majorant jest zbieżny na podstawie wcześniej udowodnionego kryterium p-szeregu dla rzeczywistych p. Przykład graniczny pokazuje, że warunek o rzędzie reszty daje informację niedostępną z samej granicy Raabego.
+- Lemat: do zagęszczania potrzebna jest monotoniczność 1/(nH_n), która wynika z dodatniości i wzrostu obu czynników mianownika. Zbieżność drugiego szeregu wynika z ograniczenia sum częściowych, nie wymaga wcześniej udowodnionej granicy H_n. Rozbieżność pierwszego szeregu uzasadnia później J_n→+infty.
+- Bertrand: sprawdzono indeks n+1 w przyroście H_n oraz w ilorazach; dokładne K_n=B_n-1. Przykład R_n→1 z B_n→2 daje zbieżność, harmoniczny z B_n=0 rozbieżność. W ostatnim przykładzie obie tezy o zbieżności/rozbieżności mają niezależne uzasadnienie (lemat i teleskopowanie), a oba B_n→1. Nie użyto kryterium do rozstrzygania jego własnego przypadku granicznego.
+- E3: pięć przykładów ma określone dodatnie ciągi, jawne rachunki i uzasadnienia rozstrzygnięć; kontrprzykłady sprawdzają konieczność założeń i ograniczenia kryteriów. Nie stwierdzono konieczności nowych przykładów do przyjętego zakresu.
+- DG-01: wszystkie cztery twierdzenia, jeden lemat, pięć dowodów, pięć przykładów oraz uwaga końcowa sprawdzone. Kontrola w planowanym miejscu wstawienia (przed sekcją „Przykłady kontroli błędu”) wykazała 0 odsyłaczy wyprzedzających deklarację i 0 kolizji z AM1-07–09. Globalna kontrola kolizji w innych rozdziałach jeszcze otwarta. Brak zależności od logarytmu, pochodnych, całek i późniejszej teorii iloczynów nieskończonych.
+
+## Wynik
+
+Brak koniecznych poprawek. Stabilizacja 2/2 i sceptyczny odbiór merytoryczny nowego fragmentu zakończone. Nie nadano formalnych statusów E3/DG-01 całego AM1-09. Integracja identycznego tekstu, sprawdzenie etykiet w całym AM1, CI oraz kontrola PDF pozostają do wykonania. Osobno opracować i zaudytować klasyczną postać logarytmiczną kryterium po konstrukcji logarytmu w AM1-19. Odbiór poprzedniej migracji: CI AM2 PASS, PDF jeszcze nieobejrzany; globalna suita aplikacji nadal ma dwa błędy poza zakresem AM1.

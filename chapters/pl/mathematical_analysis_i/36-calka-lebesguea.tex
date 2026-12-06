@@ -1,0 +1,534 @@
+\chapter{Miara i całka Lebesgue'a na prostej}
+\label{ma1:ch:lebesgue-integral}
+
+Rozszerzymy rachunek z rozdziału \ref{ma1:ch:riemann-integral} na mierzalne podzbiory prostej, funkcje nieograniczone oraz granice ciągów funkcji. Rozpatrujemy wyłącznie miarę Lebesgue'a $\lambda_1$; konstrukcja ogólna należy do \atlasref{ME-04::ch:lebesgue}{teorii miary i całki}, a wersja wielowymiarowa do \atlasref{AM2-29::ma2:ch:lebesgue-euclidean}{analizy matematycznej II}.
+
+\section{Długość, miara zewnętrzna i zbiory mierzalne}
+
+\begin{definicja}
+\label{ma1:def:lebesgue-outer}
+Dla $E\subseteq\R$ kładziemy
+\[
+ \lambda_1^*(E)=\inf\left\{\sum_{k=1}^\infty(b_k-a_k):
+ E\subseteq\bigcup_{k=1}^\infty(a_k,b_k),\quad a_k<b_k\right\},
+\]
+gdzie końce przedziałów są rzeczywiste. Pokrycia skończone również można dopuścić: dowolne takie pokrycie uzupełniamy ciągiem przedziałów o łącznej długości mniejszej od dowolnego $\varepsilon>0$, więc infimum pozostaje niezmienione. Zbiór $E$ jest mierzalny w sensie Lebesgue'a, jeżeli dla każdego $T\subseteq\R$
+\[
+ \lambda_1^*(T)=\lambda_1^*(T\cap E)+\lambda_1^*(T\setminus E).
+\]
+Rodzinę tych zbiorów oznaczamy przez $\mathcal L_1$, a ograniczenie $\lambda_1^*$ do $\mathcal L_1$ przez $\lambda_1$.
+\end{definicja}
+
+\begin{twierdzenie}
+\label{ma1:thm:lebesgue-measure}
+Rodzina $\mathcal L_1$ jest sigma-ciałem zawierającym wszystkie zbiory borelowskie, a $\lambda_1$ jest zupełną, przeliczalnie addytywną miarą. Dla $a\le b$ zachodzi $\lambda_1([a,b])=b-a$. Dla $E\in\mathcal L_1$, $c,t\in\R$ oraz $c\ne0$ zbiór $cE+t$ jest mierzalny i
+\[
+ \lambda_1(cE+t)=|c|\lambda_1(E).
+\]
+\end{twierdzenie}
+Najpierw sprawdźmy zgodność użytej definicji z konstrukcją miary za pomocą przedziałów półotwartych. Każdy przedział otwarty $(a,b)$ zawarty jest w $[a,b)$ tej samej długości, więc infimum dla pokryć półotwartych nie przekracza infimum z definicji \ref{ma1:def:lebesgue-outer}. Odwrotnie, dla każdego pokrycia przedziałami $[a_k,b_k)$ o skończonej sumie długości i $\varepsilon>0$ wybieramy przedziały $(a_k-\varepsilon 2^{-k},b_k)$ pokrywające te przedziały; łączna długość wzrasta o co najwyżej $\varepsilon$. Biorąc infimum i przechodząc z $\varepsilon$ do zera, otrzymujemy równość miar zewnętrznych. Jeżeli infimum dla pokryć półotwartych jest nieskończone, pierwsza nierówność od razu daje równość. Warunek Carathéodory'ego jest zatem identyczny w obu konstrukcjach. Ponadto $[a,b)$ ma miarę $b-a$, a singleton $\{b\}$ ma miarę zero, ponieważ można go pokryć przedziałem dowolnie małej dodatniej długości. Przeliczalna addytywność daje wzór dla $[a,b]$.
+
+Pozostałe własności są jednowymiarowym przypadkiem \atlasref{ME-04::thm:lebesgue-exists}{twierdzenia o istnieniu miary Lebesgue'a}, \atlasref{ME-04::thm:lebesgue-completion}{twierdzenia o jej uzupełnieniu} oraz \atlasref{ME-04::thm:invariance-lebesgue}{twierdzenia o niezmienniczości i skalowaniu}. Pełne dowody podano tam; nie zakładamy mierzalności wszystkich podzbiorów prostej.
+
+\begin{wniosek}
+\label{ma1:cor:lebesgue-countable}
+Każdy zbiór przeliczalny ma miarę zero, podobnie jak każdy podzbiór zbioru miary zero.
+\end{wniosek}
+\begin{proof}
+Dla $x\in\R$ mamy $\lambda_1(\{x\})=0$ z twierdzenia \ref{ma1:thm:lebesgue-measure}. Przeliczalna suma zbiorów jednopunktowych jest mierzalna, a jej miara wynosi zero na mocy przeliczalnej addytywności (po usunięciu powtórzeń). Drugie zdanie wynika z zupełności miary.
+\end{proof}
+Własność zachodzącą poza zbiorem miary zero nazywamy własnością zachodzącą prawie wszędzie. Zbiór Cantora daje przykład nieprzeliczalnego zbioru miary zero: w $k$-tym etapie konstrukcji jest zawarty w sumie $2^k$ przedziałów długości $3^{-k}$, a więc jego miara nie przekracza $(2/3)^k$ dla każdego $k$. Szczegóły konstrukcji: \atlasref{ME-04::thm:cantor-properties}{własności zbioru Cantora}.
+
+
+\begin{twierdzenie}[Regularność miary Lebesgue'a]
+\label{ma1:thm:lebesgue-regularity}
+Dla każdego mierzalnego $E\subseteq\R$
+\[
+ \lambda_1(E)=\inf_{\substack{U\supseteq E\\U\text{ otwarty}}}\lambda_1(U)
+ =\sup_{\substack{K\subseteq E\\K\text{ zwarty}}}\lambda_1(K).
+\]
+Jeżeli $\lambda_1(E)<\infty$, to dla każdego $\varepsilon>0$ można wybrać $K\subseteq E\subseteq U$ tak, aby $\lambda_1(U\setminus K)<\varepsilon$.
+\end{twierdzenie}
+\begin{proof}
+Dla zbioru skończonej miary z definicji \ref{ma1:def:lebesgue-outer} wybieramy pokrycie przedziałami otwartymi o sumie długości mniejszej od $\lambda_1(E)+\eta$, gdzie $\eta>0$. Ich suma $U$ jest otwarta, a z podaddytywności miary wynika $\lambda_1(U)<\lambda_1(E)+\eta$. Odwrotną nierówność zapewnia monotoniczność. Dla zbioru nieskończonej miary każdy otwarty nadzbiór ma miarę nieskończoną.
+
+Ustalmy $m\ge1$ i $E_m=E\cap[-m,m]$. Zbiór $B_m=[-m,m]\setminus E_m$ ma skończoną miarę. Wybieramy otwarty $V\supseteq B_m$ taki, że $\lambda_1(V)<\lambda_1(B_m)+\eta$. Zbiór $K=[-m,m]\setminus V$ jest zwarty i zawarty w $E_m$. Ponieważ $E_m\setminus K\subseteq V\setminus B_m$, otrzymujemy
+\[
+ \lambda_1(E_m\setminus K)
+ \le\lambda_1(V)-\lambda_1(B_m)<\eta.
+\]
+Z przeliczalnej addytywności dla kolejnych rozłącznych przyrostów $\lambda_1(E_m)\uparrow\lambda_1(E)$. Jeżeli miara $E$ jest skończona, wybieramy $m$ tak, by $\lambda_1(E\setminus E_m)<\eta$, skąd $\lambda_1(E\setminus K)<2\eta$. Jeżeli miara $E$ jest nieskończona, dla dowolnego $M>0$ wybieramy $m$ z $\lambda_1(E_m)>M+1$, a następnie $\eta=1$, uzyskując $\lambda_1(K)>M$. Monotoniczność daje drugą równość. W przypadku skończonej miary wybieramy $\eta<\varepsilon/3$ w powyższych konstrukcjach; rozkład $U\setminus K=(U\setminus E)\cup(E\setminus K)$ daje ostatnią tezę.
+\end{proof}
+
+
+\section{Funkcje mierzalne i przybliżanie funkcjami prostymi}
+
+Odtąd, o ile nie podano innej dziedziny, $A$ oznacza dowolny ustalony zbiór mierzalny w sensie Lebesgue'a w $\R$. Nie zakładamy skończoności jego miary.
+
+\begin{definicja}
+\label{ma1:def:lebesgue-measurable-function}
+Niech $A\in\mathcal L_1$. Funkcja $f:A\to[-\infty,+\infty]$ jest mierzalna, jeżeli dla każdego $t\in\R$ zbiór $\{x\in A:f(x)>t\}$ należy do $\mathcal L_1$. Nieujemną funkcją prostą nazywamy funkcję postaci $s=\sum_{j=1}^m c_j\chi_{A_j}$, gdzie $c_j>0$, a $A_j$ są parami rozłącznymi mierzalnymi podzbiorami $A$. Współczynniki $c_j$ są skończonymi liczbami rzeczywistymi. Dopuszczamy funkcję zerową.
+\end{definicja}
+Funkcja ciągła na mierzalnym $A$ jest mierzalna, ponieważ przeciwobraz $(t,+\infty)$ jest względnie otwarty w $A$, czyli jest przecięciem $A$ ze zbiorem otwartym w $\R$. Funkcja charakterystyczna $\chi_E$ na $A$ jest mierzalna dokładnie wtedy, gdy $E\subseteq A$ jest mierzalny: dla $0\le t<1$ odpowiedni przeciwobraz to $E$, a dla pozostałych $t$ to $A$ albo zbiór pusty.
+
+Z definicji mierzalności wynika mierzalność przeciwobrazów wszystkich zbiorów borelowskich: rodzina zbiorów w przeciwdziedzinie o mierzalnym przeciwobrazie jest sigma-ciałem zawierającym półproste $(t,+\infty]$, które generują borelowskie sigma-ciało rozszerzonej prostej. W szczególności dla mierzalnych funkcji rzeczywistych $f,g$ odwzorowanie $x\mapsto(f(x),g(x))$ jest mierzalne, ponieważ przeciwobrazy otwartych prostokątów są przecięciami mierzalnych zbiorów, a każdy otwarty podzbiór $\R^2$ jest przeliczalną sumą prostokątów o wymiernych końcach. Złożenie z ciągłą funkcją na $\R^2$ pozostaje mierzalne. Dotyczy to sumy, różnicy, iloczynu i maksimum. Analogicznie suma dwóch nieujemnych funkcji o wartościach rozszerzonych jest mierzalna: dla $t\ge0$ zbiór $\{f+g>t\}$ jest sumą po $q\in\Q$ przecięć $\{f>q\}\cap\{g>t-q\}$.
+
+Dla ciągu mierzalnych funkcji o wartościach rozszerzonych zachodzi
+\[
+ \{\sup_k f_k>t\}=\bigcup_k\{f_k>t\},\qquad
+ \{\inf_k f_k<t\}=\bigcup_k\{f_k<t\}.
+\]
+Zatem przeliczalne suprema i infima, a w konsekwencji granice górne i dolne oraz istniejące granice punktowe, są mierzalne. Jeżeli zbieżność zachodzi jedynie prawie wszędzie, funkcje można wyzerować na mierzalnym zbiorze wyjątkowym; zupełność miary zapewnia mierzalność także po dowolnym przypisaniu wartości na tym zbiorze.
+
+\begin{lemat}
+\label{ma1:lem:lebesgue-simple-approx}
+Jeżeli $f:A\to[0,+\infty]$ jest mierzalna, istnieje ciąg mierzalnych funkcji prostych $s_m$ taki, że $0\le s_m\uparrow f$ punktowo.
+\end{lemat}
+\begin{proof}
+Dla $m\ge1$ połóżmy
+\[
+ s_m(x)=2^{-m}\lfloor 2^m\min\{f(x),m\}\rfloor .
+\]
+Zbiory poziomu $s_m$ poniżej $m$ są przecięciami zbiorów $\{f\ge j2^{-m}\}$ i $\{f<(j+1)2^{-m}\}$, a zbiór poziomu $m$ to $\{f\ge m\}$. Są mierzalne: $\{f\ge u\}=\bigcap_{k\ge1}\{f>u-1/k\}$. Funkcja przyjmuje co najwyżej $m2^m+1$ wartości. Każde $s_m(x)$ jest wielokrotnością $2^{-(m+1)}$ nie większą od $\min\{f(x),m+1\}$, zatem $s_m(x)\le s_{m+1}(x)\le f(x)$. Dla skończonego $f(x)$ i $m>f(x)$ błąd jest mniejszy niż $2^{-m}$. Gdy $f(x)=+\infty$, mamy $s_m(x)=m\to+\infty$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=6cm,y=3cm]
+ \foreach \j in {1,2,3}{
+  \pgfmathsetmacro{\u}{sqrt(\j/4)}
+  \pgfmathsetmacro{\v}{sqrt((\j+1)/4)}
+  \filldraw[fill=blue!18,draw=blue!65!black] (\u,0) rectangle (\v,\j/4);
+  \draw[gray,dashed] (0,\j/4)--(\u,\j/4);
+ }
+ \draw[very thick,blue!80!black,domain=0:1,samples=60] plot (\x,{\x*\x});
+ \draw[->] (-.04,0)--(1.13,0) node[right] {$x$};
+ \draw[->] (0,-.04)--(0,1.15) node[above] {$f(x)$};
+ \node[below] at (1,0) {$1$};
+ \node[left] at (0,1) {$1$};
+\end{tikzpicture}
+\caption{Przybliżanie $f(x)=x^2$ na $[0,1]$ od dołu przez funkcję prostą: dzielimy przedział wartości na części długości $1/4$. Punkt $x=1$ ma miarę zero.}
+\label{ma1:fig:lebesgue-simple}
+\end{figure}
+
+\section{Definicja całki Lebesgue'a}
+
+\begin{definicja}
+\label{ma1:def:lebesgue-integral}
+Dla nieujemnej funkcji prostej $s=\sum_{j=1}^m c_j\chi_{A_j}$ kładziemy
+\[
+ \int_A s(x)\,\mathrm d\lambda_1(x)=\sum_{j=1}^m c_j\lambda_1(A_j).
+\]
+Dla funkcji zerowej całka wynosi zero. W rachunku nieujemnych wartości rozszerzonych przyjmujemy $0\cdot(+\infty)=(+\infty)\cdot0=0$; w szczególności funkcja identycznie zerowa na zbiorze nieskończonej miary ma całkę zero. Dla mierzalnej $f:A\to[0,+\infty]$ definiujemy
+\[
+ \int_A f(x)\,\mathrm d\lambda_1(x)
+ =\sup\left\{\int_A s(x)\,\mathrm d\lambda_1(x):0\le s\le f,\ s\text{ prosta}\right\}.
+\]
+\end{definicja}
+Definicja całki prostej jest niezależna od reprezentacji. Istotnie, uzupełniamy oba skończone podziały dziedziny o zbiory, na których funkcja jest zerowa, a następnie przecinamy ich elementy. Na każdym niepustym przecięciu oba współczynniki są równe, a przeliczalna addytywność zastosowana do skończonego rozdrobnienia zachowuje wartość sumy. Wkład części zerowej definiujemy jako zero niezależnie od jej miary. Tę samą metodę stosujemy do porównania dwóch funkcji prostych: jeżeli $s\le t$, to na wspólnym rozdrobnieniu współczynnik $s$ nie przekracza współczynnika $t$, stąd nierówność całek. W szczególności definicja supremum daje tę samą wartość dla funkcji prostej.
+
+\begin{definicja}
+\label{ma1:def:lebesgue-l1}
+Dla mierzalnej funkcji rzeczywistej $f$ oznaczamy $f^+=\max(f,0)$ i $f^-=\max(-f,0)$. Funkcja jest całkowalna, jeżeli $\int_A |f(x)|\,\mathrm d\lambda_1(x)<\infty$. Wtedy
+\[
+ \int_A f(x)\,\mathrm d\lambda_1(x)=
+ \int_A f^+(x)\,\mathrm d\lambda_1(x)-\int_A f^-(x)\,\mathrm d\lambda_1(x).
+\]
+Jeżeli tylko jedna z dwóch całek części dodatniej i ujemnej jest nieskończona, można określić całkę rozszerzoną; nie oznacza to całkowalności. Różnicy $+\infty-(+\infty)$ nie definiujemy.
+\end{definicja}
+
+\begin{stwierdzenie}[Przedłużenie przez zero]
+\label{ma1:prop:lebesgue-zero-extension}
+Dla mierzalnego $E\subseteq A$ oraz dla mierzalnej funkcji $f:E\to[0,+\infty]$ lub dla całkowalnej funkcji $f:E\to\R$ przedłużenie $\widetilde f$ przez zero na $A$ jest mierzalne oraz $\int_A\widetilde f\,\mathrm d\lambda_1=\int_E f\,\mathrm d\lambda_1$.
+\end{stwierdzenie}
+\begin{proof}
+Dla $t\ge0$ zbiór $\{\widetilde f>t\}$ jest równy $\{x\in E:f(x)>t\}$; dla $t<0$ jest jego sumą z $A\setminus E$. Oba zbiory są mierzalne. Dla funkcji nieujemnej każda funkcja prosta pod $\widetilde f$ jest zerowa poza $E$, a każda funkcja prosta pod $f$ przedłuża się przez zero do funkcji prostej pod $\widetilde f$. W obu kierunkach całki prostych mają tę samą wartość; równość supremów daje wynik. Dla funkcji całkowalnej stosujemy przypadek nieujemny do modułu i do obu części ze znakiem.
+\end{proof}
+
+\section{Własności i twierdzenia graniczne}
+
+\begin{twierdzenie}[Twierdzenie Beppo Leviego]
+\label{ma1:thm:lebesgue-monotone}
+Niech $f_m:A\to[0,+\infty]$ będą mierzalne oraz $f_m\uparrow f$ prawie wszędzie, gdzie $f$ jest mierzalna. Wtedy
+\[
+ \lim_{m\to\infty}\int_A f_m(x)\,\mathrm d\lambda_1(x)
+ =\int_A f(x)\,\mathrm d\lambda_1(x).
+\]
+\end{twierdzenie}
+\begin{proof}
+Zmiana funkcji na mierzalnym zbiorze $N$ miary zero nie wpływa na całkę. Istotnie, dla każdej nieujemnej funkcji prostej $s\le f$ funkcja $s\chi_{A\setminus N}$ ma tę samą całkę, gdyż każdy ze zbiorów występujących w reprezentacji $s$ traci tylko zbiór miary zero. Jeżeli $f=g$ na $A\setminus N$, to $s\chi_{A\setminus N}\le g$ i stąd $\int_A s\le\int_A g$. Biorąc supremum po $s$, a następnie zamieniając role $f$ i $g$, dostajemy równość całek nieujemnych. Dla całkowalnych funkcji rzeczywistych stosujemy to do modułów i obu części ze znakiem. Zupełność miary zapewnia mierzalność po zmianie wartości na $N$. Możemy więc przyjąć monotoniczność i zbieżność wszędzie, kładąc wszystkie funkcje równe zero na zbiorze wyjątkowym. Niech $L=\lim_m\int_A f_m$; granica istnieje w $[0,+\infty]$ dzięki monotoniczności wynikającej z definicji supremum i spełnia $L\le\int_A f$. Ustalmy prostą $0\le s\le f$ i $0<r<1$. Zbiory $E_m=\{f_m\ge rs\}$ rosną do $A$: dla $s(x)>0$ mamy $f(x)\ge s(x)>rs(x)$, a dla $s(x)=0$ nierówność zachodzi od początku. Zatem
+\[
+ \int_A f_m\ge r\int_A s\chi_{E_m}
+ =r\sum_j c_j\lambda_1(A_j\cap E_m).
+\]
+Miary $\lambda_1(A_j\cap E_m)$ rosną do $\lambda_1(A_j)$, co wynika z przeliczalnej addytywności zastosowanej do kolejnych rozłącznych przyrostów. Przechodząc do granicy, dostajemy $L\ge r\int_A s$. Jeżeli całka z $s$ jest skończona, przechodzimy z $r$ do $1$; jeżeli jest nieskończona, już $L=+\infty$. Biorąc supremum po $s$, otrzymujemy odwrotną nierówność.
+\end{proof}
+
+\begin{twierdzenie}[Liniowość i oszacowanie]
+\label{ma1:thm:lebesgue-linearity}
+Dla całkowalnych $f,g:A\to\R$ oraz $\alpha,\beta\in\R$ funkcja $\alpha f+\beta g$ jest całkowalna i
+\[
+ \int_A(\alpha f+\beta g)\,\mathrm d\lambda_1
+ =\alpha\int_A f\,\mathrm d\lambda_1+\beta\int_A g\,\mathrm d\lambda_1,
+ \qquad
+ \left|\int_A f\,\mathrm d\lambda_1\right|\le\int_A |f|\,\mathrm d\lambda_1.
+\]
+Dla dowolnych mierzalnych $u,v:A\to[0,+\infty]$ całka z $u+v$ jest sumą ich całek, także gdy jest nieskończona. Jeżeli $u\le v$ prawie wszędzie, to $\int_A u\le\int_A v$; analogiczna nierówność zachodzi dla funkcji całkowalnych ze znakiem. Całka mierzalnej funkcji nieujemnej jest zerowa wtedy i tylko wtedy, gdy funkcja jest zerowa prawie wszędzie.
+\end{twierdzenie}
+\begin{proof}
+Dla funkcji prostych na wspólnym rozdrobnieniu współczynnik sumy jest sumą współczynników obu funkcji; rozdzielając skończoną sumę, otrzymujemy addytywność także przy nieskończonej mierze części podziału, z przyjętą konwencją dla zera. Dla nieujemnych $u,v$ wybieramy proste $s_m\uparrow u$, $t_m\uparrow v$ z lematu \ref{ma1:lem:lebesgue-simple-approx}. Wtedy $s_m+t_m\uparrow u+v$. Twierdzenie \ref{ma1:thm:lebesgue-monotone} daje
+\[
+ \int_A(u+v)=\lim_m\left(\int_A s_m+\int_A t_m\right)
+ =\int_A u+\int_A v,
+\]
+gdyż dodawanie zachowuje granice rosnących ciągów nieujemnych także przy granicy nieskończonej. Monotoniczność dla funkcji nieujemnych wynika z definicji supremum po usunięciu zbioru wyjątkowego. Jednorodność dla dodatnich skalarów wynika bezpośrednio z definicji supremum; dla zera z definicji całki zerowej. Nierówność $|\alpha f+\beta g|\le|\alpha||f|+|\beta||g|$ daje całkowalność. Dla $u=f+g$ tożsamość $u^++f^-+g^-=u^-+f^++g^+$ oraz addytywność dla nieujemnych funkcji pozwalają odjąć skończone całki i uzyskać liniowość. Dla ujemnych skalarów zamieniają się części dodatnia i ujemna. Dla całkowalnych $f\le g$ prawie wszędzie funkcja $g-f$ jest całkowalna i nieujemna prawie wszędzie, więc liniowość i niezmienniczość całki na zbiorach miary zero dają $\int_A g-\int_A f=\int_A(g-f)\ge0$. Oszacowanie wynika z nierówności $|a-b|\le a+b$ zastosowanej do całek części dodatniej i ujemnej. Jeżeli $f\ge0$ i $\int_A f=0$, to dla każdego $k\ge1$ mamy $k^{-1}\chi_{\{f\ge1/k\}}\le f$, więc zbiór $\{f\ge1/k\}$ ma miarę zero. Ich przeliczalna suma jest zbiorem $\{f>0\}$. Odwrotny kierunek wynika z niezmienniczości całki przy zmianach na zbiorach miary zero.
+\end{proof}
+
+\begin{twierdzenie}[Lemat Fatou]
+\label{ma1:thm:lebesgue-fatou}
+Dla ciągu mierzalnych $f_m:A\to[0,+\infty]$ mamy
+\[
+ \int_A\liminf_m f_m\,\mathrm d\lambda_1\le
+ \liminf_m\int_A f_m\,\mathrm d\lambda_1.
+\]
+\end{twierdzenie}
+\begin{proof}
+Funkcje $g_m=\inf_{k\ge m}f_k$ są mierzalne jako przeliczalne infima funkcji mierzalnych (zbiory $\{g_m<t\}$ są sumami zbiorów $\{f_k<t\}$). Rosną do $\liminf_m f_m$. Dla $k\ge m$ mamy $g_m\le f_k$, więc $\int_A g_m\le\inf_{k\ge m}\int_A f_k$. Twierdzenie \ref{ma1:thm:lebesgue-monotone} daje wynik po przejściu do granicy.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Lebesgue'a o zbieżności zmajoryzowanej]
+\label{ma1:thm:lebesgue-dominated}
+Niech $f_m:A\to\R$ będą mierzalne i $f_m\to f$ prawie wszędzie, gdzie $f$ jest mierzalna i rzeczywista. Jeżeli istnieje nieujemna funkcja całkowalna $g$ taka, że $|f_m|\le g$ prawie wszędzie dla każdego $m$, to $f_m,f$ są całkowalne, a
+\[
+ \int_A|f_m-f|\,\mathrm d\lambda_1\to0,
+ \qquad \int_A f_m\,\mathrm d\lambda_1\to\int_A f\,\mathrm d\lambda_1.
+\]
+\end{twierdzenie}
+\begin{proof}
+Suma zbiorów wyjątkowych dla wszystkich $m$ i dla zbieżności ma miarę zero. Poza nią $|f|\le g$, więc monotoniczność daje całkowalność wszystkich funkcji. Kładąc $h_m=|f_m-f|$, mamy $0\le h_m\le2g$ prawie wszędzie i $h_m\to0$. Stosujemy lemat Fatou do nieujemnych funkcji $2g-h_m$, zmodyfikowanych do zera na zbiorze wyjątkowym. Z liniowości wynika
+\[
+ 2\int_A g\le 2\int_A g-\limsup_m\int_A h_m.
+\]
+Ponieważ $\int_A g<\infty$, otrzymujemy $\limsup_m\int_A h_m\le0$. Nieujemność daje pierwszą tezę, a oszacowanie $\left|\int_A(f_m-f)\right|\le\int_A h_m$ daje drugą.
+\end{proof}
+
+Jeżeli $\lambda_1(A)<\infty$ i $|f_m|\le M$ prawie wszędzie ze wspólną stałą $M<\infty$, można przyjąć $g=M\chi_A$. Jest to twierdzenie o zbieżności ograniczonej. Bez skończoności miary wniosek nie obowiązuje: $f_m=\chi_{[m,m+1]}$ na $\R$ zbiega punktowo do zera, a każda całka wynosi $1$.
+
+\subsection{Całkowanie szeregów funkcji}
+
+\begin{twierdzenie}
+\label{ma1:thm:lebesgue-series-positive}
+Jeżeli $u_k:A\to[0,+\infty]$ są mierzalne, to
+\[
+ \int_A\sum_{k=1}^\infty u_k(x)\,\mathrm d\lambda_1(x)
+ =\sum_{k=1}^\infty\int_A u_k(x)\,\mathrm d\lambda_1(x).
+\]
+Obie strony mogą być nieskończone.
+\end{twierdzenie}
+\begin{proof}
+Sumy częściowe $S_m=\sum_{k=1}^m u_k$ są mierzalne, nieujemne i rosną punktowo do sumy szeregu. Z addytywności całki funkcji nieujemnych, wykazanej w dowodzie twierdzenia \ref{ma1:thm:lebesgue-linearity}, mamy $\int_A S_m=\sum_{k=1}^m\int_A u_k$. Przejście do granicy na podstawie twierdzenia \ref{ma1:thm:lebesgue-monotone} daje tezę.
+\end{proof}
+
+\begin{twierdzenie}
+\label{ma1:thm:lebesgue-series-absolute}
+Niech $u_k:A\to\R$ będą mierzalne i niech
+\[
+ \sum_{k=1}^\infty\int_A |u_k|\,\mathrm d\lambda_1<\infty.
+\]
+Wtedy szereg $\sum_k u_k(x)$ jest bezwzględnie zbieżny prawie wszędzie; jego suma $S$ (przedłużona przez zero na zbiorze wyjątkowym) jest całkowalna i
+\[
+ \int_A S\,\mathrm d\lambda_1=\sum_{k=1}^\infty\int_A u_k\,\mathrm d\lambda_1 .
+\]
+\end{twierdzenie}
+\begin{proof}
+Z twierdzenia \ref{ma1:thm:lebesgue-series-positive} funkcja $H=\sum_k|u_k|$ jest mierzalna i ma skończoną całkę. Zbiór $\{H=+\infty\}$ ma miarę zero, ponieważ dla każdego $M>0$ mamy $M\chi_{\{H=+\infty\}}\le H$. Na dopełnieniu tego zbioru szereg jest bezwzględnie zbieżny w $\R$. Funkcja $S$ jest mierzalna jako punktowa granica sum częściowych wyzerowanych na zbiorze wyjątkowym. Zastępujemy $H$ przez zero na zbiorze $\{H=+\infty\}$, otrzymując rzeczywistą całkowalną majorantę. Sumy częściowe są przez nią zmajoryzowane prawie wszędzie, więc twierdzenie \ref{ma1:thm:lebesgue-dominated}, z zastosowaniem liniowości do sum skończonych, daje tezę. Szereg całek jest bezwzględnie zbieżny na mocy oszacowania $\left|\int_A u_k\right|\le\int_A |u_k|$.
+\end{proof}
+
+\begin{przyklad}[Całka szeregu geometrycznego]
+\label{ma1:ex:lebesgue-geometric-series}
+Na $(0,1)$ mamy $\sum_{k=0}^\infty x^{2k}=1/(1-x^2)$. Każdy wyraz ma ciągłe przedłużenie na $[0,1]$, a końce są zbiorami miary zero. Całka samej sumy jest nieskończona: z twierdzenia \ref{ma1:thm:lebesgue-series-positive} i zgodności z całką Riemanna (twierdzenie \ref{ma1:thm:lebesgue-riemann}) wynosi $\sum_{k=0}^\infty(2k+1)^{-1}=+\infty$, gdyż $1/(2k+1)\ge1/(2(k+1))$. Natomiast szereg $\sum_{k=0}^\infty x^{2k}/(k+1)$ ma całkowalną sumę: całki jego wyrazów wynoszą $1/((k+1)(2k+1))\le1/(k+1)^2$, a szereg tych majorant jest zbieżny.
+\end{przyklad}
+
+\subsection{Przykłady ograniczeń twierdzeń granicznych}
+
+\begin{przyklad}[Koncentracja masy]
+\label{ma1:ex:lebesgue-concentration}
+Na $(0,1)$ określmy $f_m(x)=m\chi_{(0,1/m)}(x)$. Dla każdego $x>0$ od pewnego miejsca $1/m<x$, więc $f_m(x)\to0$. Jednak $\int_{(0,1)}f_m\,\mathrm d\lambda_1=1$ dla każdego $m$. Lemat Fatou daje nierówność ostrą $0<1$. Nie istnieje wspólna całkowalna majoranta: w przeciwnym razie twierdzenie \ref{ma1:thm:lebesgue-dominated} wymuszałoby zbieżność całek do zera.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=8cm,y=.75cm]
+ \draw[->] (0,0)--(1.1,0) node[right] {$x$};
+ \draw[->] (0,0)--(0,4.7) node[above] {$f_m(x)$};
+ \foreach \m/\col in {1/blue,2/teal,4/orange}{
+  \pgfmathsetmacro{\u}{1/\m}
+  \draw[\col!80!black,very thick] (0,\m)--(\u,\m)--(\u,0);
+  \node[\col!80!black,above right] at (0,\m) {$m=\m$};
+ }
+ \foreach \t/\lab in {.25/{1/4},.5/{1/2},1/1}
+  \draw (\t,.08)--(\t,-.08) node[below] {$\lab$};
+\end{tikzpicture}
+\caption{Koncentracja na coraz krótszym przedziale: wysokość $m$ i szerokość $1/m$ dają stałe pole $1$. Pionowe odcinki oznaczają skoki, nie dodatkowe wartości funkcji.}
+\label{ma1:fig:lebesgue-concentration}
+\end{figure}
+
+\begin{wniosek}[Całkowanie na zmiennych zbiorach]
+\label{ma1:cor:lebesgue-moving-sets}
+Niech $E_m,E\subseteq A$ będą mierzalne, $\chi_{E_m}\to\chi_E$ prawie wszędzie i niech $f$ będzie całkowalna na $A$. Wówczas $\int_{E_m}f\,\mathrm d\lambda_1\to\int_E f\,\mathrm d\lambda_1$.
+\end{wniosek}
+\begin{proof}
+Funkcje $f\chi_{E_m}$ dążą prawie wszędzie do $f\chi_E$ i są zmajoryzowane przez $|f|$. Zastosowanie twierdzenia \ref{ma1:thm:lebesgue-dominated} daje wynik, na mocy stwierdzenia \ref{ma1:prop:lebesgue-zero-extension}.
+\end{proof}
+
+\section{Obliczanie całki za pomocą poziomic}
+
+\begin{twierdzenie}[Wzór warstwowy]
+\label{ma1:thm:lebesgue-layer-cake}
+Jeżeli $f:A\to[0,+\infty]$ jest mierzalna, to funkcja $D_f(t)=\lambda_1(\{x\in A:f(x)>t\})$ jest mierzalna na $(0,\infty)$ i
+\[
+ \int_A f(x)\,\mathrm d\lambda_1(x)
+ =\int_{(0,\infty)}D_f(t)\,\mathrm d\lambda_1(t).
+\]
+\end{twierdzenie}
+\begin{proof}
+Funkcja $D_f$ jest nierosnąca, zatem mierzalna (jej przeciwobrazy półprostych są przedziałami, ewentualnie zbiorem pustym). Dla funkcji prostej $s=\sum_j c_j\chi_{A_j}$, przy rozłącznych zbiorach $A_j$ i $c_j>0$, mamy dla $t>0$
+\[
+ D_s(t)=\sum_j\lambda_1(A_j)\chi_{(0,c_j)}(t).
+\]
+Każdy składnik ma całkę $c_j\lambda_1(A_j)$. Jeżeli $\lambda_1(A_j)<\infty$, jest to całka funkcji prostej; jeżeli $\lambda_1(A_j)=+\infty$, składnik jest nieskończony na przedziale $(0,c_j)$ dodatniej długości, a jego całka jest nie mniejsza niż $Mc_j$ dla każdego $M>0$ na mocy monotoniczności. Stosujemy addytywność dla funkcji nieujemnych i definicję całki prostej. Dla dowolnej $f$ wybieramy $s_m\uparrow f$ z lematu \ref{ma1:lem:lebesgue-simple-approx}. Dla każdego $t>0$ zbiory $\{s_m>t\}$ rosną do $\{f>t\}$: jeżeli $f(x)>t$, od pewnego miejsca $s_m(x)>t$, a implikacja odwrotna wynika z $s_m\le f$. Z ciągłości miary od dołu $D_{s_m}(t)\uparrow D_f(t)$. Stosujemy twierdzenie \ref{ma1:thm:lebesgue-monotone} osobno do $(s_m)$ na $A$ i $(D_{s_m})$ na $(0,\infty)$, otrzymując równość.
+\end{proof}
+
+\begin{przyklad}[Obliczanie całki funkcji nieograniczonej]
+\label{ma1:ex:lebesgue-layer-power}
+Dla $f(x)=x^{-1/2}$ na $(0,1)$ mamy $D_f(t)=1$ przy $0<t\le1$ oraz $D_f(t)=t^{-2}$ przy $t>1$, gdyż wtedy $f(x)>t$ jest równoważne $0<x<t^{-2}$. Zatem
+\[
+ \int_{(0,1)}x^{-1/2}\,\mathrm d\lambda_1(x)
+ =\int_{(0,1)}1\,\mathrm d\lambda_1(t)
+  +\int_{(1,\infty)}t^{-2}\,\mathrm d\lambda_1(t)
+ =1+1=2.
+\]
+Drugą całkę obliczamy na podstawie twierdzenia \ref{ma1:thm:lebesgue-improper}. Zgodność z bezpośrednim rachunkiem całki niewłaściwej pokazuje, że rozkład na poziomice jest metodą obliczania tej samej całki, nie nową definicją.
+\end{przyklad}
+
+\section{Porównanie z całką Riemanna i całką niewłaściwą}
+
+\begin{twierdzenie}[Kryterium Lebesgue'a]
+\label{ma1:thm:lebesgue-riemann}
+Ograniczona funkcja rzeczywista na $[a,b]$, $a<b$, jest całkowalna w sensie Riemanna wtedy i tylko wtedy, gdy zbiór jej punktów nieciągłości ma miarę Lebesgue'a zero. W takim przypadku funkcja jest mierzalna i całki są równe:
+\[
+ \int_a^b f(x)\,\mathrm dx=\int_{[a,b]}f(x)\,\mathrm d\lambda_1(x).
+\]
+\end{twierdzenie}
+Dowód kryterium oraz zgodności konstrukcji podano w \atlasref{ME-08::thm:riemann-criterion}{twierdzeniu o kryterium Lebesgue'a} i \atlasref{ME-08::thm:riemann-to-lebesgue}{twierdzeniu o zgodności całek}. Dla $a=b$ obie całki są zerowe, ponieważ przedział zdegenerowany ma miarę zero.
+
+\begin{przyklad}
+\label{ma1:ex:lebesgue-dirichlet}
+Funkcja $f=\chi_{\Q\cap[0,1]}$ jest całkowalna w sensie Lebesgue'a i jej całka wynosi zero, ponieważ zbiór liczb wymiernych jest przeliczalny. Nie jest całkowalna w sensie Riemanna: każdy niezdegenerowany przedział zawiera liczby wymierne i niewymierne, stąd każda dolna suma Darboux wynosi zero, a każda górna wynosi jeden.
+\end{przyklad}
+
+\begin{twierdzenie}
+\label{ma1:thm:lebesgue-improper}
+Niech $-\infty\le a<b\le+\infty$ i niech $f:(a,b)\to\R$ będzie lokalnie całkowalna w sensie Riemanna na zwartych podprzedziałach. Jeżeli $f\ge0$, całka Lebesgue'a (także nieskończona) równa jest granicy całek Riemanna po rosnącym ciągu zwartych podprzedziałów wyczerpujących $(a,b)$. Funkcja $f$ jest całkowalna w sensie Lebesgue'a wtedy i tylko wtedy, gdy całka niewłaściwa z $|f|$ jest skończona. W takim przypadku jej całka jest równa całce niewłaściwej z $f$.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $c\in(a,b)$. Wybieramy $a_m=a+(c-a)/(m+1)$ dla skończonego $a$, a $a_m=c-m$ dla $a=-\infty$; analogicznie $b_m=b-(b-c)/(m+1)$ dla skończonego $b$, a $b_m=c+m$ dla $b=+\infty$. Wtedy $[a_m,b_m]\subset(a,b)$ i przedziały rosną do $(a,b)$. Mierzalność $f$ wynika z mierzalności każdego ograniczenia oraz przeliczalnego wyczerpania. W pierwszym przypadku $f\chi_{[a_m,b_m]}\uparrow f$, więc twierdzenia \ref{ma1:thm:lebesgue-riemann} i \ref{ma1:thm:lebesgue-monotone} dają wynik. Dla funkcji ze znakiem stosujemy pierwszy przypadek do $|f|$ (lokalna całkowalność Riemanna zachowana przez moduł). Otrzymujemy równość całki Lebesgue'a z $|f|$ i nieujemnej całki niewłaściwej z $|f|$, także gdy ich wspólna wartość jest nieskończona. To dowodzi równoważności. Przy całkowalności stosujemy pierwszy przypadek do $f^+$ i $f^-$, które również są lokalnie całkowalne w sensie Riemanna. Obie całki są skończone, gdyż obie funkcje są zmajoryzowane przez $|f|$. Odejmując ich granice, otrzymujemy zgodność. Rozdzielając całki na części $[a_m,c]$ i $[c,b_m]$, uzyskujemy dokładnie sumę dwóch granic jednostronnych z definicji całki niewłaściwej; każda istnieje, ponieważ całka z modułu jest skończona.
+\end{proof}
+
+\begin{przyklad}
+Dla $0<p<1$ funkcja $x^{-p}$ na $(0,1)$ ma całkę Lebesgue'a równą $1/(1-p)$, ponieważ dla $0<\varepsilon<1$ całka Riemanna na $[\varepsilon,1]$ wynosi $(1-\varepsilon^{1-p})/(1-p)$, a granica przy $\varepsilon\downarrow0$ istnieje i jest skończona. Dla $p=1$ całka na $[\varepsilon,1]$ wynosi $-\log\varepsilon$, a dla $p>1$ wynosi $(\varepsilon^{1-p}-1)/(p-1)$; w obu przypadkach granica to $+\infty$. Zatem dla $p\ge1$ funkcja nie jest całkowalna.
+\end{przyklad}
+
+\begin{przyklad}[Całka warunkowo zbieżna]
+\label{ma1:ex:lebesgue-conditional-improper}
+Funkcja $f(x)=(-1)^k/k$ dla $x\in[k,k+1)$, $k\ge1$, jest lokalnie całkowalna w sensie Riemanna na $(1,\infty)$: na każdym zwartym podprzedziale ma co najwyżej skończenie wiele punktów nieciągłości. Dla całkowitego $N\ge2$ zachodzi
+\[
+ \int_1^N f(x)\,\mathrm dx=\sum_{k=1}^{N-1}\frac{(-1)^k}{k}.
+\]
+Jeżeli $N\le R<N+1$, różnica między całkami do $R$ i do $N$ ma moduł co najwyżej $1/N$, więc kryterium Leibniza daje istnienie skończonej całki niewłaściwej. Natomiast
+\[
+ \int_1^N |f(x)|\,\mathrm dx=\sum_{k=1}^{N-1}\frac1k\longrightarrow+\infty .
+\]
+Na mocy twierdzenia \ref{ma1:thm:lebesgue-improper} funkcja nie jest całkowalna w sensie Lebesgue'a. Obie całki części dodatniej i ujemnej są nieskończone: pierwsza jest sumą $1/(2j)$, a druga sumą $1/(2j-1)$ dla $j\ge1$. Nie istnieje nawet rozszerzona całka funkcji ze znakiem. Zbieżność warunkowa opiera się tu na kompensowaniu się kolejnych dodatnich i ujemnych przyrostów; całka Lebesgue'a nie definiuje wartości przez takie kompensowanie.
+\end{przyklad}
+
+\subsection{Całkowalność Riemanna a mierzalność borelowska}
+Zgodność wartości całek Riemanna i Lebesgue'a na przedziale zwartym omawia \atlasref{ME-08::thm:riemann-to-lebesgue}{Teoria miary, rozdział 8: zgodność całek}.
+
+\begin{przyklad}[Całkowalność Riemanna bez mierzalności borelowskiej]
+\label{it:ex:riemann-nonborel}
+Niech $K\subset[0,1]$ będzie zbiorem Cantora i
+$A\subset K$ jego nieborelowskim podzbiorem
+(istnienie uzasadniono w
+\atlasref{ME-06::rem:noncomplete-ae-limit-6}{ME-06: modyfikacja granicy na zbiorze zerowym}).
+Funkcja $f=\chi_A$ nie jest borelowska, ponieważ
+$f^{-1}(\{1\})=A$. Jest jednak mierzalna względem
+uzupełnionej miary Lebesgue'a, gdyż
+$\lambda_1(K)=0$. Ponadto zbiór jej punktów
+nieciągłości jest zawarty w $K$: poza domkniętym
+$K$ istnieje względne otoczenie, na którym $f=0$.
+Kryterium Lebesgue'a całkowalności Riemanna
+(twierdzenie \atlasref{ME-08::thm:riemann-criterion}{ME-08: kryterium Lebesgue'a})
+pokazuje, że $f$ jest całkowalna w sensie Riemanna.
+Z twierdzenia \atlasref{ME-08::thm:riemann-to-lebesgue}{ME-08: zgodność całek Riemanna i Lebesgue'a} jej całka
+Riemanna jest równa całce Lebesgue'a, czyli zero.
+Nie można więc w tezie tego twierdzenia
+zastąpić mierzalności względem miary uzupełnionej
+mierzalnością borelowską.
+\end{przyklad}
+
+\section{Zawartość Jordana a miara Lebesgue'a}
+
+Korzystamy z definicji zbiorów elementarnych oraz zawartości wewnętrznej $c_*$ i zewnętrznej $c^*$ z rozdziału \ref{ma1:ch:riemann-integral}. Dla zbioru mierzalnego w sensie Jordana ich wspólną wartość oznaczamy przez $c(A)$.
+
+\begin{twierdzenie}[Kryterium mierzalności Jordana]\label{it:thm:jordan-criterion}
+Dla $A\subset[a,b]$ następujące warunki są równoważne: (i) $A$ jest mierzalny w sensie Jordana; (ii) $\chi_A$ jest całkowalna w sensie Riemanna na $[a,b]$; (iii) $\lambda_1(\partial A)=0$. Wówczas $c(A)=\int_a^b\chi_A(x)\,\mathrm dx=\lambda_1(A)$.
+\end{twierdzenie}
+\begin{proof}
+Dla $a=b$ zbiór $A$ jest pusty albo jednopunktowy, więc wszystkie trzy warunki zachodzą, a obie całki i obie miary (zawartość Jordana i miara Lebesgue'a) są zerowe. Dalej przyjmujemy $a<b$.
+Równoważność (i) i (ii), wraz z równością $c(A)=\int_a^b\chi_A(x)\,\mathrm dx$, wykazano w twierdzeniu \ref{ma1:thm:jordan-elementary}. Punkty nieciągłości $\chi_A$ tworzą względny brzeg $A$ w $[a,b]$, różniący się od brzegu w $\R$ co najwyżej końcami $a,b$. Ponieważ końce mają miarę zero, kryterium Lebesgue'a (twierdzenie \ref{ma1:thm:lebesgue-riemann}) daje równoważność (ii) i (iii). Z tego samego twierdzenia wynika mierzalność $\chi_A$ i zgodność całek Riemanna i Lebesgue'a. Zatem $A$ jest mierzalny w sensie Lebesgue'a oraz
+\[
+ c(A)=\int_a^b\chi_A(x)\,\mathrm dx
+ =\int_{[a,b]}\chi_A(x)\,\mathrm d\lambda_1(x)=\lambda_1(A).
+\]
+\end{proof}
+Na ustalonym przedziale $[a,b]$, $a<b$, zbiory mierzalne w sensie Jordana tworzą algebrę, ale nie $\sigma$-algebrę. Istotnie, brzeg sumy lub przecięcia dwóch zbiorów jest zawarty w sumie ich brzegów, a brzeg względnego dopełnienia jest zawarty w sumie brzegu zbioru i $\{a,b\}$. Kryterium \ref{it:thm:jordan-criterion} daje zamkniętość na te działania. Na całej prostej rodzina ograniczonych zbiorów mierzalnych w sensie Jordana tworzy pierścień zbiorów, nie algebrę z jednostką $\mathbb{R}$. Zawartość Jordana na tych zbiorach jest skończenie addytywna, a także przeliczalnie addytywna, o ile suma rozłącznej rodziny sama należy do rozpatrywanego pierścienia: wynika to z równości z miarą Lebesgue'a. Jednak $\mathbb{Q}\cap[a,b]$ jest przeliczalną sumą zbiorów jednopunktowych mierzalnych w sensie Jordana, podczas gdy jej brzeg w $\mathbb{R}$ jest równy $[a,b]$ i ma dodatnią miarę.
+
+Przejście od skończonych do przeliczalnych pokryć prowadzi do miary zewnętrznej Lebesgue'a $\lambda_1^*(A)=\inf\{\sum_k|I_k|:A\subset\bigcup_k I_k,\ I_k\text{ otwarte przedziały}\}$ oraz konstrukcji Carathéodory'ego. Dla ograniczonego $A$ definiujemy miarę wewnętrzną $\lambda_{1,*}(A)=\sup\{\lambda_1(B):B\subset A,\ B\text{ mierzalny w sensie Lebesgue'a}\}$. Mamy
+\[
+ c_*(A)\le\lambda_{1,*}(A)\le\lambda_1^*(A)\le c^*(A).
+\]
+Pierwsza nierówność wynika z mierzalności zbiorów elementarnych i zgodności ich długości z miarą Lebesgue'a, druga z monotoniczności miary zewnętrznej, a trzecia z $\lambda_1^*(A)\le\lambda_1(H)=|H|$ dla każdego elementarnego $H\supset A$.
+
+\section{Całka nieoznaczona Lebesgue'a i absolutna ciągłość}
+
+\begin{definicja}
+\label{ma1:def:lebesgue-ac}
+Funkcja $F:[a,b]\to\R$ jest absolutnie ciągła, jeżeli dla każdego $\varepsilon>0$ istnieje $\delta>0$ takie, że dla każdej skończonej rodziny podprzedziałów $[u_j,v_j]\subseteq[a,b]$ o parami rozłącznych wnętrzach z warunku $\sum_j(v_j-u_j)<\delta$ wynika $\sum_j|F(v_j)-F(u_j)|<\varepsilon$.
+\end{definicja}
+
+\begin{lemat}[Absolutna ciągłość całki]
+\label{ma1:lem:lebesgue-absolute-continuity}
+Jeżeli $f$ jest całkowalna na $A$, to dla każdego $\varepsilon>0$ istnieje $\delta>0$ takie, że $\int_E |f|\,\mathrm d\lambda_1<\varepsilon$ dla każdego mierzalnego $E\subseteq A$ o mierze mniejszej od $\delta$.
+\end{lemat}
+\begin{proof}
+Funkcje $|f|\chi_{\{|f|>m\}}$ dążą prawie wszędzie do zera i są zmajoryzowane przez całkowalną $|f|$. Z twierdzenia \ref{ma1:thm:lebesgue-dominated} wybieramy $m\ge1$ tak, by całka z tej funkcji była mniejsza od $\varepsilon/2$. Przy $\delta=\varepsilon/(2m)$ mamy
+\[
+ \int_E |f|\le m\lambda_1(E)+\int_{\{|f|>m\}}|f|<\varepsilon .
+\]
+\end{proof}
+
+\begin{twierdzenie}[Podstawowe twierdzenie rachunku całkowego dla całki Lebesgue'a]
+\label{ma1:thm:lebesgue-ftc}
+Niech $a,b\in\R$ i $a\le b$. Dla całkowalnej $f:[a,b]\to\R$ funkcja $F(x)=\int_{[a,x]}f(t)\,\mathrm d\lambda_1(t)$ jest absolutnie ciągła i $F'=f$ prawie wszędzie. Odwrotnie, dla absolutnie ciągłej $F:[a,b]\to\R$ pochodna istnieje prawie wszędzie, jej dowolne mierzalne przedłużenie przez skończone wartości na zbiorze wyjątkowym jest całkowalne i
+\[
+ F(x)=F(a)+\int_{[a,x]}F'(t)\,\mathrm d\lambda_1(t).
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $a=b$, przyrosty i całki są zerowe, a twierdzenia o pochodnej prawie wszędzie są spełnione, ponieważ singleton ma miarę zero. Przyjmijmy zatem $a<b$. Dla pierwszej tezy używamy addytywności całki względem dziedziny: dla rozłącznych mierzalnych $E,H\subseteq A$ przedłużenia ograniczeń $f|_E$ i $f|_H$ przez zero sumują się do przedłużenia $f|_{E\cup H}$, więc stwierdzenie \ref{ma1:prop:lebesgue-zero-extension} i twierdzenie \ref{ma1:thm:lebesgue-linearity} dają addytywność. Końce przedziałów mają miarę zero. Dla rodziny przedziałów z definicji \ref{ma1:def:lebesgue-ac} otrzymujemy
+\[
+ \sum_j|F(v_j)-F(u_j)|\le \int_{\bigcup_j[u_j,v_j]}|f|\,\mathrm d\lambda_1 .
+\]
+Miara sumy przedziałów nie przekracza sumy ich długości, więc lemat \ref{ma1:lem:lebesgue-absolute-continuity} daje absolutną ciągłość. Równość $F'=f$ prawie wszędzie wynika z \atlasref{GMT-02::thm:FTC-lebesgue-25}{jednowymiarowego twierdzenia o różniczkowaniu całek}. Twierdzenie odwrotne jest klasyczną charakterystyką absolutnie ciągłych funkcji pierwotnych, z dowodem w \ref{rtpc:thm:ac-lebesgue}; stosujemy ją do rzeczywistej funkcji absolutnie ciągłej na zwartym przedziale. Otrzymujemy funkcję całkowalną $g$ taką, że $F(x)=F(a)+\int_{[a,x]}g\,\mathrm d\lambda_1$ dla wszystkich $x$. Z pierwszej części twierdzenia $F'=g$ prawie wszędzie. Zmiana pochodnej na zbiorze miary zero nie wpływa na całkowalność ani wartość całki.
+\end{proof}
+
+\section{Zamiana zmiennych i całkowanie przez części}
+
+\begin{twierdzenie}[Zamiana zmiennych]
+\label{ma1:thm:lebesgue-substitution}
+Niech $I,J$ będą niepustymi przedziałami otwartymi w $\R$, a $\varphi:I\to J$ dyfeomorfizmem klasy $C^1$. Jeżeli $f:J\to[0,\infty]$ jest mierzalna, to
+\[
+ \int_J f(x)\,\mathrm d\lambda_1(x)
+ =\int_I f(\varphi(t))|\varphi'(t)|\,\mathrm d\lambda_1(t).
+\]
+Dla mierzalnej funkcji rzeczywistej $f$ obie strony są całkowalne jednocześnie, a przy całkowalności równość pozostaje prawdziwa.
+\end{twierdzenie}
+\begin{proof}
+Stosujemy twierdzenie \atlasref{ME-13::thm:change-variables-13}{o zamianie zmiennych w całce Lebesgue'a} dla wymiaru $1$. Przedziały są otwarte, odwzorowanie i jego odwrotność są klasy $C^1$, a z reguły łańcucha $\varphi'(t)\ne0$. Jakobian w wymiarze $1$ jest równy $|\varphi'(t)|$. Mierzalność złożenia również wynika z tego twierdzenia. Stosując równość do $|f|$, otrzymujemy równoważność całkowalności. Rozkład na części dodatnią i ujemną i odjęcie skończonych całek daje wzór dla funkcji rzeczywistych.
+\end{proof}
+
+\begin{przyklad}[Zmiana orientacji]
+\label{ma1:ex:lebesgue-reverse-substitution}
+Dla $\varphi(t)=1-t$ na $(0,1)$ mamy $|\varphi'|=1$, więc całka z $f(1-t)$ jest równa całce z $f(t)$ dla każdej funkcji całkowalnej na $(0,1)$. W odróżnieniu od całki zorientowanej nie pojawia się znak minus. Dla $\varphi(t)=t^2$ na $(0,1)$ pochodna jest dodatnia, a odwrotność $\sqrt{x}$ jest klasy $C^1$ wewnątrz przedziału. W szczególności
+\[
+ \int_{(0,1)}x^{-1/2}\,\mathrm d\lambda_1(x)
+ =\int_{(0,1)}t^{-1}2t\,\mathrm d\lambda_1(t)=2.
+\]
+Zerowanie się pochodnej w punkcie brzegowym $0$ nie narusza przyjętych założeń.
+\end{przyklad}
+
+\begin{twierdzenie}[Całkowanie przez części]
+\label{ma1:thm:lebesgue-parts}
+Jeżeli $F,G:[a,b]\to\R$ są absolutnie ciągłe, to
+\[
+ \int_{[a,b]}F G'\,\mathrm d\lambda_1
+ = F(b)G(b)-F(a)G(a)
+ -\int_{[a,b]}F' G\,\mathrm d\lambda_1.
+\]
+\end{twierdzenie}
+\begin{proof}
+Absolutna ciągłość implikuje ciągłość, przez zastosowanie definicji do jednego przedziału. Zatem $F,G$ są ograniczone na $[a,b]$. Niech $M=\max(1,\sup|F|,\sup|G|)$. Z nierówności
+\[
+ |F(v)G(v)-F(u)G(u)|
+ \le M|F(v)-F(u)|+M|G(v)-G(u)|
+\]
+i definicji absolutnej ciągłości (z błędem $\varepsilon/(2M)$ dla każdej funkcji) wynika absolutna ciągłość iloczynu. Pochodne $F',G'$ istnieją poza sumą dwóch zbiorów miary zero i są całkowalne z twierdzenia \ref{ma1:thm:lebesgue-ftc}. Z ograniczoności $F,G$ wynika całkowalność $FG'$ oraz $F'G$. Reguła iloczynu daje $(FG)'=F'G+FG'$ prawie wszędzie. Twierdzenie \ref{ma1:thm:lebesgue-ftc} zastosowane do $FG$ oraz liniowość całki dają wzór. Dla $a=b$ obie całki i przyrost są zerowe.
+\end{proof}
+
+\section{Całki zależne od parametru}
+
+\begin{twierdzenie}[Ciągłość całki względem parametru]
+\label{ma1:thm:lebesgue-parameter-continuity}
+Niech $A\subseteq\R$ będzie mierzalny, $T\subseteq\R$, $t_0\in T$, a $f:A\times T\to\R$. Załóżmy, że dla każdego $t\in T$ funkcja $f(\cdot,t)$ jest mierzalna, dla prawie każdego $x\in A$ funkcja $t\mapsto f(x,t)$ jest ciągła w $t_0$ oraz istnieje nieujemna całkowalna funkcja $g:A\to\R$ taka, że $|f(x,t)|\le g(x)$ prawie wszędzie dla każdego $t\in T$. Wtedy
+\[
+ F(t)=\int_A f(x,t)\,\mathrm d\lambda_1(x)
+\]
+jest dobrze określona i ciągła w $t_0$ względem $T$.
+\end{twierdzenie}
+\begin{proof}
+Dla każdego ustalonego $t$ nierówność z $g$ daje całkowalność. Dla dowolnego ciągu $t_m\in T$ zbieżnego do $t_0$ zachodzi $f(x,t_m)\to f(x,t_0)$ prawie wszędzie. Usuwając przeliczalną sumę zbiorów wyjątkowych dla majoranty i zbiór wyjątkowy dla ciągłości, otrzymujemy zbieżność i wspólną majorantę poza jednym zbiorem miary zero. Twierdzenie \ref{ma1:thm:lebesgue-dominated} daje $F(t_m)\to F(t_0)$. Stosujemy ciągowe kryterium ciągłości.
+\end{proof}
+
+\begin{twierdzenie}[Różniczkowanie pod znakiem całki]
+\label{ma1:thm:lebesgue-parameter-derivative}
+Niech $T\subseteq\R$ będzie przedziałem otwartym, $t_0\in T$, a $f:A\times T\to\R$, gdzie $A$ jest mierzalny. Załóżmy, że przekroje $f(\cdot,t)$ są mierzalne, $f(\cdot,t_0)$ jest całkowalna, a poza jednym mierzalnym zbiorem miary zero funkcja $f(x,\cdot)$ jest różniczkowalna na $T$ i
+\[
+ |\partial_t f(x,t)|\le g(x)\qquad(t\in T),
+\]
+gdzie $g$ jest nieujemna i całkowalna na $A$. Wtedy $F(t)=\int_A f(x,t)\,\mathrm d\lambda_1(x)$ istnieje dla każdego $t\in T$ i
+\[
+ F'(t)=\int_A\partial_t f(x,t)\,\mathrm d\lambda_1(x).
+\]
+Na zbiorze wyjątkowym przyjmujemy pochodną równą zero.
+\end{twierdzenie}
+\begin{proof}
+Z twierdzenia Lagrange'a otrzymujemy poza zbiorem wyjątkowym $|f(x,t)-f(x,t_0)|\le |t-t_0|g(x)$, co daje całkowalność każdego przekroju. Ustalmy $t\in T$ i niezerowy ciąg $h_m\to0$ taki, że $t+h_m\in T$. Ilorazy różnicowe są mierzalne jako różnice mierzalnych przekrojów pomnożone przez stałe. Po wyzerowaniu ich na wspólnym mierzalnym zbiorze wyjątkowym są zbieżne punktowo do pochodnej przedłużonej przez zero, więc ta pochodna jest mierzalna. Ponownie z twierdzenia Lagrange'a
+\[
+ \left|\frac{f(x,t+h_m)-f(x,t)}{h_m}\right|\le g(x)
+\]
+prawie wszędzie. Twierdzenie \ref{ma1:thm:lebesgue-dominated} i liniowość dają
+\[
+ \lim_m\frac{F(t+h_m)-F(t)}{h_m}
+ =\int_A\partial_t f(x,t)\,\mathrm d\lambda_1(x).
+\]
+Ponieważ ciąg $h_m$ był dowolny, istnieje pochodna i zachodzi podany wzór.
+\end{proof}
+
+\begin{przyklad}
+\label{ma1:ex:lebesgue-parameter-laplace}
+Dla $t>0$ niech $F(t)=\int_{(0,\infty)}e^{-tx}\,\mathrm d\lambda_1(x)$. Z twierdzenia \ref{ma1:thm:lebesgue-improper} i obliczenia całki niewłaściwej mamy $F(t)=1/t$. W otoczeniu dowolnego $t_*>0$ ograniczonym do $t>t_*/2$ zachodzi $|\partial_t e^{-tx}|=xe^{-tx}\le xe^{-t_*x/2}$. Funkcja po prawej jest całkowalna: dla $c=t_*/2>0$ klasyczne całkowanie przez części na $[0,R]$ daje
+\[
+ \int_0^R xe^{-cx}\,\mathrm dx
+ =-\frac{R e^{-cR}}{c}+\frac{1-e^{-cR}}{c^2}
+ \longrightarrow\frac1{c^2}=\frac4{t_*^2}.
+\]
+Zgodność całek niewłaściwej i Lebesgue'a wynika z twierdzenia \ref{ma1:thm:lebesgue-improper}. Z twierdzenia \ref{ma1:thm:lebesgue-parameter-derivative} otrzymujemy
+\[
+ \int_{(0,\infty)} xe^{-tx}\,\mathrm d\lambda_1(x)=\frac{1}{t^2}.
+\]
+\end{przyklad}
+
+\section{Granice zakresu i przejście do wielu wymiarów}
+
+Przestrzeń $L^1(A,\lambda_1)$ otrzymuje się przez utożsamienie funkcji całkowalnych równych prawie wszędzie; norma jest całką z modułu. Pełną teorię przestrzeni $L^p$ i ich zupełności przedstawiono w \atlasref{ME-14::thm:riesz-fischer-14}{teorii miary}. Nie rozwijamy tu osobno przestrzeni funkcji o ograniczonym wahaniu ani absolutnie ciągłych. W AM II przechodzimy do $\lambda_n$, całek wielokrotnych i jakobianu. W tym tomie całkujemy wyłącznie względem jednowymiarowej miary Lebesgue'a $\lambda_1$.

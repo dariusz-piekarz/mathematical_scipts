@@ -1,0 +1,5 @@
+# ALG-19 — integracja po odbiorze merytorycznym
+
+05.12.2026. Kanoniczne źródło `chapters/pl/algebraic_geometry/19-odmiany-abelowe-jakobiany-izogenie-polaryzacje.tex` używa identycznego bloba `1fd41293caa8024a513e6275efa6aa979bbc5403` co odebrany szkic. 17 sekcji, 53 dowody, 17 przykładów, 111 etykiet, 46 lokalnych odsyłaczy, 16 kwalifikowanych wystąpień / 13 celów. Raport odbioru: audits/algebraic_geometry/2026-12-05-ALG-19-e3-local-skeptical-review.md. Zachowano szkic do odbioru technicznego.
+
+Dodano rozdział do tomu II, katalogu, czterech rejestrów i planu; formalne E3 i DG-01 pozostają otwarte. Test grafu uwzględnia wszystkie 13 celów i wielokrotności. Dedykowany workflow ALG-19 sprawdza etykiety, zależności, kompiluje tom II i archiwizuje PDF/log. Tom I bez zmian. Nie wykonano lokalnego CI ani kompilacji; oczekują wyniki CI, graf i wizualny odbiór PDF. Globalna kontrola spójności na końcu planu. Ograniczenia pokrycia wcześniejszych stabilizacji zachowano w rejestrach i raporcie sceptycznym.

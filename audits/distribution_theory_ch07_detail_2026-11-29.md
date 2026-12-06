@@ -1,0 +1,8 @@
+# DT-07 — audyt szczegółowości i kontrolny
+
+- Blob zweryfikowany: 3a7c49fb086bc2ff9da2e3e8923991fc1e294087; commit e9e5864d5b157676e4b42a6727cc709d75905a1c.
+- Zakres: 14 dowodów, 7 przykładów, 28 etykiet, 66 odsyłaczy zwykłych, 1 kwalifikowany. Kontrole obejmują splot, działania iterowane, właściwość dodawania nośników, różniczkowanie, regularyzację i aproksymację w przestrzeniach Lebesgue'a.
+- Zmiany: d42de6a, ddbbaad, e9e5864. Zbieżność ilorazów różnicowych w seminormach testowych, zgodność splotu regularnego z klasycznym, splot funkcji charakterystycznych, łączność przy właściwym dodawaniu trzech nośników, kontrprzykład łączności bez tego założenia, oszacowanie drugiego rzędu dla jądra parzystego, zbieżność regularyzacji skoku w L^p i jej brak w L^infty.
+- Kompilacja w kontekście DT-01–06 i AF oraz diagnostyka: PASS [46318976156](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46318976156); artefakt 15332843908.
+- Kontrola wizualna: render 1,7 px/pt, oględziny wszystkich 14 stron DT-07 (55–68 z 68) na czterech arkuszach kontaktowych; brak widocznych kolizji lub obcięcia wzorów.
+- Integracja DT/HA: PASS [46318976176](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46318976176). Wspólny workflow po audycie II [46318535775](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46318535775): kompilacje i diagnostyka PASS, etap regresji FAIL. Ustalono trzy źródła: inwentarz AF (pięć pozostałych plików po migracjach), liczba odsyłaczy AF-13 (17 zamiast 15), historyczne asercje FA-25 dotyczące seminorm Schwartza. Ostatnie trzy asercje notacyjne skorygowano w 2eea274, bez usuwania warunków; wynik nowego CI jeszcze niepotwierdzony. Nie oznaczamy globalnego CI jako zaliczonego.

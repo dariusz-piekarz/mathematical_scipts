@@ -1,0 +1,5 @@
+# AM1-18 — pierwszy czysty odczyt nowego przykładu
+
+Blob źródła 700edfac32eea16abe0d7fd14eedafaee480d434, commit zmiany e61f186a475aa3da6ac2cdc1121de61f271828ec. Poprzedni blob 165f1de6cb4d6634ba3ad2fe0f53ea169b14c0cc ma udokumentowaną stabilizację 2+1 (2026-12-04-AM1-18-koncowa-stabilizacja.md) i techniczny PASS (2026-12-04-AM1-17-20-technical-acceptance.md). Porównanie całego źródła potwierdza wyłącznie dopisanie jednego przykładu po wniosku ma1:cor:complex-nth-roots, bez zmiany 27 dowodów. Odczyty dotyczą zmienionego zakresu, nie ponawiają pełnego audytu niezmienionego tekstu.
+
+Odczyt zapisanego źródła: r=1, t=0 i n=3 spełniają hipotezy wniosku o pierwiastkach. Z parzystości i okresowości cos(4pi/3)=cos(2pi/3); wzór podwojenia daje c=2c²−1, oba pierwiastki równania to 1 i −1/2. Ścisła monotoniczność na [0,pi] oraz cos(pi/2)=0 wykluczają 1. Dodatniość sinusa na (0,pi) wyznacza dodatni pierwiastek sqrt(3)/2. Dla 4pi/3 sinus zmienia znak. Sprawdzono rozkład wielomianu i odrębność trzech rozwiązań. Brak korekt. Odczyt 1/2.

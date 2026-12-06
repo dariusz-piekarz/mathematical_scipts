@@ -1,0 +1,3 @@
+# AM1-44 — etap rozbudowy 03
+
+Dodano przedłużenie przez zero, całkowanie szeregów nieujemnych i bezwzględnie całkowalnych, przykład koncentracji, całki na zmiennych zbiorach i wzór warstwowy z dowodem bez użycia Fubiniego. AM2-26 otrzymał odsyłacz do AM1-44. Zachowano granice zakresu: pełne Lp, BV/AC poza nowym rozdziałem. Sprawdzono unikalność etykiet w nowym rozdziale oraz bilans środowisk LaTeX. Nie wykonano niezależnego audytu matematycznego ani kontroli wizualnej PDF. CI poprzedniego commitu 903e6af: AM1 success (46262761927), terminologia success, regresje całek success. Nowy commit wymaga odrębnej walidacji.

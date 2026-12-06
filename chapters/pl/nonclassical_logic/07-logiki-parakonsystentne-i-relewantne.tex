@@ -1,0 +1,1399 @@
+\chapter{Logiki parakonsystentne i relewantne}
+\label{ch:ncl-paraconsistent-relevant}
+
+W rozdziale o logikach wielowartościowych
+zbadaliśmy macierze logiki paradoksu Priesta (LP)
+i logiki Belnapa--Dunna (FDE), ich związki
+z logiką Kleene'ego oraz reprezentację za pomocą
+dwóch współrzędnych boolowskich. Teraz interesuje nas
+nie tyle liczba wartości logicznych, ile
+struktura konsekwencji: co można wyprowadzić
+ze sprzecznych przesłanek i w jakim sensie
+przesłanki powinny być związane z wnioskiem.
+Nie będziemy powtarzać konstrukcji macierzy.
+Najpierw badamy zasadę eksplozji i odzyskiwanie
+wnioskowań klasycznych, następnie rachunki tablicowe
+i alternatywne implikacje. Ostatnia część rozdziału
+wprowadza semantykę relewantną oraz jej związki
+z residuacją i regułami strukturalnymi.
+
+\section{Sprzeczność i zasada eksplozji}
+
+\begin{definicja}[Eksplozja i parakonsystencja]
+\label{def:ncl-paraconsistency}
+Niech $\vdash$ będzie relacją konsekwencji
+w języku zawierającym negację.
+Piszemy $A\vdash B$ zamiast $\{A\}\vdash B$.
+Zwrotność oznacza tutaj $A\in\Gamma\Rightarrow
+\Gamma\vdash A$, a monotoniczność oznacza, że
+z $\Gamma\vdash A$ i $\Gamma\subseteq\Delta$
+wynika $\Delta\vdash A$.
+Przez regułę cięcia dla relacji konsekwencji
+rozumiemy warunek: jeśli $\Gamma\vdash C$
+dla każdego $C\in\Delta$ oraz $\Delta\vdash B$,
+to $\Gamma\vdash B$.
+W poniższych zastosowaniach wystarczy
+jego wersja dla skończonego $\Delta$.
+Zasadą eksplozji nazywamy warunek
+\[
+ \{A,\neg A\}\vdash B
+ \qquad\text{dla wszystkich formuł }A,B.
+\]
+Relacja konsekwencji jest parakonsystentna,
+gdy zasada ta nie zachodzi, czyli istnieją
+formuły $A,B$ takie, że
+$\{A,\neg A\}\not\vdash B$.
+Zbiór przesłanek $\Gamma$ nazywamy sprzecznym,
+jeśli dla pewnej formuły $A$ zachodzą
+$\Gamma\vdash A$ i $\Gamma\vdash\neg A$.
+Nazywamy go trywialnym, jeśli
+$\Gamma\vdash B$ dla każdej formuły $B$.
+\end{definicja}
+Analogiczne definicje stosujemy do
+konsekwencji semantycznej, zastępując
+$\vdash$ przez $\models$.
+Parakonsystencja jest własnością relacji
+konsekwencji; sama w sobie nie jest tezą
+o istnieniu sprzeczności prawdziwych.
+
+\begin{stwierdzenie}[Sprzeczność a trywialność]
+\label{prop:ncl-paraconsistency-triviality}
+Dla zwrotnej, monotonicznej relacji konsekwencji
+spełniającej regułę cięcia równoważne są warunki:
+\begin{enumerate}
+ \item zachodzi zasada eksplozji;
+ \item każdy sprzeczny zbiór przesłanek jest trywialny.
+\end{enumerate}
+\end{stwierdzenie}
+\begin{proof}
+Załóżmy, że zachodzi warunek 1, i niech $\Gamma$ będzie sprzeczny.
+Istnieje zatem $A$ takie, że $\Gamma\vdash A$
+oraz $\Gamma\vdash\neg A$. Dla dowolnego $B$
+na mocy warunku 1 mamy $\{A,\neg A\}\vdash B$.
+Reguła cięcia daje $\Gamma\vdash B$,
+czyli trywialność $\Gamma$.
+Odwrotnie, dla dowolnej formuły $A$
+zbiór $\{A,\neg A\}$ jest sprzeczny
+na mocy zwrotności konsekwencji.
+Z warunku 2 wynika, że można z niego wyprowadzić każdą formułę $B$,
+a więc zasadę eksplozji.
+\end{proof}
+
+\begin{przyklad}[Sprzeczne dane bez trywializacji]
+\label{ex:ncl-paraconsistent-data}
+Niech $p$ oznacza zgodność pomiaru z normą,
+a $q$ oznacza niezależne stwierdzenie o urządzeniu.
+Dwa źródła mogą dostarczyć informacji
+przemawiających odpowiednio za $p$ oraz $\neg p$,
+nie dostarczając informacji przemawiającej za $q$.
+W macierzy FDE z
+Definicji~\ref{def:ncl-four-values}
+przyjmujemy $v(p)=\mathsf B$ i $v(q)=\mathsf N$.
+Wówczas $v(\neg p)=\mathsf B$,
+a obie przesłanki są wyróżnione,
+podczas gdy $v(q)$ nie jest wyróżniona.
+W LP można zamiast tego przyjąć
+$v(q)=\mathsf F$; obie użyte wartości
+należą do podmacierzy LP ze
+Stwierdzenia~\ref{prop:ncl-four-reducts}.
+Wartość $\mathsf F$ oznacza w tym przypadku
+obecność informacji przeciwko $q$, a nie
+brak informacji w obu kierunkach.
+W obu przykładach $p,q$ są różnymi
+zmiennymi, a pozostałym zmiennym
+można nadać dowolne dopuszczalne wartości.
+Obie logiki są zatem parakonsystentne.
+\end{przyklad}
+
+\begin{stwierdzenie}[Reguła sylogizmu alternatywnego a eksplozja]
+\label{prop:ncl-paraconsistent-disjunction}
+Niech relacja konsekwencji będzie zwrotna,
+monotoniczna i spełnia regułę cięcia.
+Jeżeli dopuszcza wprowadzanie alternatywy
+$A\vdash A\vee B$ oraz sylogizm alternatywny
+$\{A\vee B,\neg A\}\vdash B$,
+to spełnia zasadę eksplozji.
+\end{stwierdzenie}
+\begin{proof}
+Niech $\Gamma=\{A,\neg A\}$.
+Z wprowadzenia alternatywy i monotoniczności
+otrzymujemy $\Gamma\vdash A\vee B$.
+Ponadto $\Gamma\vdash\neg A$ przez zwrotność.
+Reguła cięcia dla sylogizmu alternatywnego
+daje $\Gamma\vdash B$.
+Ponieważ $A,B$ były dowolne, zachodzi eksplozja.
+\end{proof}
+W FDE i LP wprowadzanie alternatywy zachowuje
+wyróżnienie, bo pierwsza współrzędna alternatywy
+jest maksimum pierwszych współrzędnych.
+Zatem sylogizm alternatywny musi zawodzić.
+Konkretny kontrmodel podano w
+Przykładzie~\ref{ex:ncl-four-disjunctive-syllogism};
+ten sam kontrmodel z wartościami $\mathsf B,\mathsf F$
+należy do LP.
+
+\section{Implikacja materialna i problem odrywania}
+
+W logice klasycznej implikacja materialna
+jest definiowalna za pomocą negacji i alternatywy,
+a modus ponens jest regułą poprawną.
+W logikach parakonsystentnych pierwsza własność
+nie musi pociągać za sobą drugiej.
+
+\begin{definicja}[Implikacja materialna w FDE i LP]
+\label{def:ncl-paraconsistent-material}
+W podstawowym języku obu logik wprowadzamy skrót
+\[
+ A\Rightarrow_{\mathrm m}B:=\neg A\vee B.
+\]
+Jest to skrót składniowy, a nie nowa operacja
+pierwotna macierzy.
+\end{definicja}
+
+\begin{stwierdzenie}[Brak modus ponens dla implikacji materialnej]
+\label{prop:ncl-paraconsistent-material-mp}
+Ani w FDE, ani w LP nie zachodzi ogólnie
+\[
+ A,\ A\Rightarrow_{\mathrm m} B\models B.
+\]
+Ponadto dla każdej formuły $A$ podstawowego
+języka bez stałych formuła $A\Rightarrow_{\mathrm m}A$
+nie jest tautologią w FDE, podczas gdy
+w LP jest tautologią.
+\end{stwierdzenie}
+\begin{proof}
+W obu logikach przyjmujemy
+$v(p)=\mathsf B$ i $v(q)=\mathsf F$.
+Korzystając z operacji w
+Definicji~\ref{def:ncl-four-values}, otrzymujemy
+\[
+ v(p\Rightarrow_{\mathrm m}q)
+ =\neg\mathsf B\vee\mathsf F
+ =\mathsf B\vee\mathsf F=\mathsf B.
+\]
+Przesłanki $p$ oraz $p\Rightarrow_{\mathrm m}q$
+są wyróżnione, lecz wniosek $q$ nie jest.
+W FDE wartościowanie nadające wszystkim
+zmiennym wartość $\mathsf N$ nadaje tę samą
+wartość każdej formule podstawowego języka,
+jak wykazano we
+Wniosku~\ref{cor:ncl-four-nnf}.
+W szczególności nadaje $\mathsf N$
+formule $\neg A\vee A$, więc nie jest ona
+tautologią.
+W LP każda wartość $v(A)$ należy do
+$\{\mathsf F,\mathsf B,\mathsf T\}$.
+W przypadku wartości $\mathsf F$ i $\mathsf T$
+alternatywa wartości z jej negacją daje
+$\mathsf T$; w przypadku $\mathsf B$
+daje $\mathsf B$. W obu przypadkach
+otrzymana wartość jest wyróżniona.
+\end{proof}
+
+\begin{uwaga}[Implikacja i konsekwencja]
+\label{rem:ncl-paraconsistent-material-deduction}
+W szczególności nie zachodzi klasyczne
+twierdzenie o dedukcji dla tego skrótu,
+w postaci równoważności
+$\Gamma,A\models B$ wtedy i tylko wtedy,
+gdy $\Gamma\models A\Rightarrow_{\mathrm m}B$.
+Gdyby równoważność zachodziła, dla
+$\Gamma=\{A\Rightarrow_{\mathrm m}B\}$
+zwrotność konsekwencji dawałaby jej prawą
+stronę, a więc również modus ponens.
+Dokładniej, w LP zachodzi kierunek
+\[
+ \Gamma,A\models_{\mathrm{LP}} B
+ \quad\Longrightarrow\quad
+ \Gamma\models_{\mathrm{LP}} A\Rightarrow_{\mathrm m}B.
+\]
+Jeżeli wartościowanie wyróżnia $\Gamma$,
+to albo $A$ jest wyróżniona i wówczas
+z założenia $B$ jest wyróżniona,
+albo $v(A)=\mathsf F$ i wtedy
+$v(\neg A)=\mathsf T$.
+W obu przypadkach alternatywa $\neg A\vee B$
+jest wyróżniona. Kierunek odwrotny zawodzi,
+jak pokazuje powyższy argument.
+W FDE zawodzi również kierunek prosty:
+$p\models_{\mathrm{FDE}}p$ przez zwrotność,
+ale $\not\models_{\mathrm{FDE}}\neg p\vee p$,
+co wykazano w poprzednim stwierdzeniu.
+Nie wyklucza to wprowadzenia innych
+spójników implikacji, których semantyka
+zapewnia odrywanie.
+\end{uwaga}
+
+\section{Odzyskiwanie wnioskowań klasycznych}
+
+\begin{definicja}[Operator niesprzeczności wartości]
+\label{def:ncl-paraconsistent-consistency}
+Rozszerzamy język FDE lub LP o jednoargumentową
+operację $\circ$ zadaną przez
+\[
+ \circ(a,b)=
+ \begin{cases}
+  \mathsf F,& a=b=1,\\
+  \mathsf T,& \text{w przeciwnym przypadku}.
+ \end{cases}
+\]
+Formuła $\circ A$ ma wartość wyróżnioną
+dokładnie wtedy, gdy $A$ nie otrzymuje
+jednocześnie informacji pozytywnej i negatywnej.
+\end{definicja}
+W FDE brak sprzeczności nie oznacza jeszcze
+dwuwartościowości: wartość $\mathsf N$
+również spełnia warunek $\circ$.
+Rozszerzenia obu macierzy zachowują ich
+dotychczasowe relacje konsekwencji w języku
+$\neg,\wedge,\vee$: każdemu przypisaniu
+wartości zmiennym odpowiada dokładnie jedno
+wartościowanie rozszerzonego języka, a na
+formułach pierwotnego języka wartości są
+niezmienione przez indukcję po budowie formuł.
+W szczególności kontrmodel dla eksplozji
+z Przykładu~\ref{ex:ncl-paraconsistent-data}
+pozostaje kontrmodelem po dodaniu $\circ$.
+
+\begin{stwierdzenie}[Eksplozja warunkowa]
+\label{prop:ncl-paraconsistent-controlled-explosion}
+W obu rozszerzonych macierzach zachodzi
+\[
+ \circ A,A,\neg A\models B.
+\]
+Zachodzi również
+\[
+ \circ A,A\vee B,\neg A\models B.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Jeżeli $v(A)=(a,b)$ i obie formuły
+$A,\neg A$ są wyróżnione, to $a=b=1$.
+Wtedy $\circ A$ ma wartość $\mathsf F$,
+więc nie istnieje wartościowanie wyróżniające
+wszystkie trzy przesłanki pierwszej konsekwencji.
+Dla drugiej konsekwencji niech
+$v(A)=(a,b)$, $v(B)=(c,d)$.
+Wyróżnienie $\neg A$ daje $b=1$.
+Wyróżnienie $\circ A$ wyklucza $a=b=1$,
+zatem $a=0$. Wyróżnienie $A\vee B$
+oznacza $\max(a,c)=1$, skąd $c=1$.
+Jest to dokładnie warunek wyróżnienia $B$.
+\end{proof}
+
+\begin{twierdzenie}[Odzyskiwanie konsekwencji klasycznej w LP]
+\label{thm:ncl-paraconsistent-classical-recovery}
+Niech $\Gamma$ będzie dowolnym zbiorem formuł
+podstawowego języka $\neg,\wedge,\vee$,
+a $A$ formułą tego samego języka.
+Niech $P$ będzie zbiorem wszystkich zmiennych
+w $\Gamma\cup\{A\}$. W rozszerzeniu LP o $\circ$
+zachodzi
+\[
+ \Gamma\models_{\mathrm{CL}}A
+ \iff
+ \Gamma\cup\{\circ p:p\in P\}
+ \models_{\mathrm{LP}+\circ} A.
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli wartościowanie LP wyróżnia wszystkie
+$\circ p$ dla $p\in P$, to żadna z tych
+zmiennych nie przyjmuje $\mathsf B$.
+Pozostają dokładnie $\mathsf T,\mathsf F$.
+Te dwie wartości tworzą podalgebrę
+dla negacji, koniunkcji i alternatywy.
+Istotnie, pisząc $j(t)=(t,1-t)$ dla
+$t\in\{0,1\}$, na mocy
+Definicji~\ref{def:ncl-four-values}
+otrzymujemy
+\[
+\begin{aligned}
+ \neg j(t)&=j(1-t),\\
+ j(t)\wedge j(u)
+ &=(\min(t,u),\max(1-t,1-u))
+ =j(\min(t,u)),\\
+ j(t)\vee j(u)
+ &=(\max(t,u),\min(1-t,1-u))
+ =j(\max(t,u)).
+\end{aligned}
+\]
+Definiujemy klasyczne wartościowanie $w$
+na zmiennych z $P$ przez $v(p)=j(w(p))$
+i nadajemy pozostałym zmiennym dowolne
+wartości klasyczne. Dla każdej formuły
+$C$ o zmiennych z $P$ indukcja daje
+$v(C)=j(w(C))$: dla zmiennej jest to
+definicja $w$, a dla każdego z trzech
+spójników stosujemy odpowiednią równość
+powyżej do argumentów, dla których
+zachodzi założenie indukcyjne.
+Dotyczy to wszystkich formuł
+w $\Gamma\cup\{A\}$. Wyróżnienie w tej
+podalgebrze oznacza wartość $\mathsf T$.
+Klasyczna konsekwencja daje więc prawą stronę.
+
+Odwrotnie, każde klasyczne wartościowanie
+można traktować jako wartościowanie LP
+przez identyfikację $1$ z $\mathsf T$ i $0$
+z $\mathsf F$. Wówczas wszystkie $\circ p$
+są wyróżnione. Jeżeli spełnione są przesłanki
+$\Gamma$, prawa strona daje wyróżnienie $A$,
+czyli jego klasyczną prawdziwość.
+\end{proof}
+W FDE potrzebny jest jeszcze warunek
+wykluczający $\mathsf N$. Sama niesprzeczność
+wszystkich zmiennych nie wystarcza: przy
+$v(p)=\mathsf N$ formuła $\circ p$ jest
+wyróżniona, natomiast $p\vee\neg p$ nie.
+
+\begin{wniosek}[Odzyskiwanie konsekwencji klasycznej w FDE]
+\label{cor:ncl-paraconsistent-fde-recovery}
+Przy oznaczeniach
+Twierdzenia~\ref{thm:ncl-paraconsistent-classical-recovery}
+zachodzi
+\[
+\begin{aligned}
+ \Gamma\models_{\mathrm{CL}} A
+ \iff{}&\Gamma\cup\{\circ p:p\in P\}\\
+ &{}\cup\{p\vee\neg p:p\in P\}
+ \models_{\mathrm{FDE}+\circ} A .
+\end{aligned}
+\]
+\end{wniosek}
+\begin{proof}
+Dla $v(p)=(a,b)$ wyróżnienie $\circ p$
+oznacza $(a,b)\ne(1,1)$, a wyróżnienie
+$p\vee\neg p$ oznacza $\max(a,b)=1$.
+Razem wykluczają one dokładnie wartości
+$\mathsf B$ i $\mathsf N$.
+Zatem każde wartościowanie wyróżniające
+dodatkowe przesłanki przypisuje zmiennym
+z $P$ wyłącznie $\mathsf T,\mathsf F$.
+Te wartości tworzą klasyczną podalgebrę
+dla wszystkich trzech spójników, jak
+w dowodzie poprzedniego twierdzenia.
+Jeżeli zachodzi konsekwencja klasyczna,
+wyróżnienie $\Gamma$ wymusza więc
+wyróżnienie $A$ w FDE.
+Odwrotnie, dowolne klasyczne wartościowanie
+przedłużamy na rozszerzony język FDE
+przez identyfikację $1$ z $\mathsf T$
+i $0$ z $\mathsf F$ oraz zastosowanie
+operacji $\circ$ zgodnie z jej definicją.
+Wszystkie dodatkowe przesłanki są
+wyróżnione, więc prawa strona równoważności
+wymusza klasyczną prawdziwość $A$,
+gdy prawdziwe są wszystkie formuły $\Gamma$.
+\end{proof}
+
+\begin{uwaga}[Skończone świadectwo odzyskania klasycznej konsekwencji]
+\label{rem:ncl-paraconsistent-finite-recovery}
+Jeżeli $\Gamma\models_{\mathrm{CL}}A$, to nawet dla
+nieskończonego $\Gamma$ wystarczy skończenie wiele
+dodatkowych założeń o niesprzeczności (a w FDE
+również o zupełności informacji).
+Istotnie, przez zwartość klasycznej konsekwencji
+(Twierdzenie~\ref{thm:ncl-finite-matrix-compactness},
+zastosowane do macierzy dwuwartościowej)
+istnieje skończony $\Delta\subseteq\Gamma$ taki,
+że $\Delta\models_{\mathrm{CL}}A$.
+Zbiór $P_0$ zmiennych występujących w
+$\Delta\cup\{A\}$ jest skończony.
+Stosując poprzednie twierdzenie i wniosek do
+$\Delta$ oraz $A$, otrzymujemy konsekwencję LP
+z dodatkowymi przesłankami $\circ p$ dla $p\in P_0$,
+a w FDE także z $p\vee\neg p$ dla $p\in P_0$.
+Monotoniczność pozwala zastąpić $\Delta$ przez
+$\Gamma$. Nie oznacza to, że można z góry
+pominąć dowolne zmienne z $P_0$.
+Na przykład dla $p,\neg p\models_{\mathrm{CL}}q$
+w LP bez założenia $\circ p$ wartościowanie
+$p\mapsto\mathsf B$, $q\mapsto\mathsf F$ pozostaje
+kontrmodelem nawet po dołączeniu $\circ q$.
+\end{uwaga}
+
+\section{Rachunek dowodowy FDE i LP}
+
+Ogólny rachunek dla skończonych macierzy
+z Definicji~\ref{def:ncl-matrix-sequent-calculus}
+oraz Twierdzenia~\ref{thm:ncl-sequent-sound-complete}
+stosuje się bezpośrednio do FDE i LP.
+Dzięki parowej reprezentacji wartości możemy
+jednak podać prostszy rachunek tablicowy:
+zamiast narzucać całe wartości logiczne,
+nakładamy warunki na pojedyncze współrzędne.
+
+\begin{definicja}[Ograniczenia współrzędnych]
+\label{def:ncl-paraconsistent-bit-tableau}
+Dla $i\in\{+,-\}$ i $\varepsilon\in\{0,1\}$
+zapis $i_\varepsilon A$ oznacza warunek
+$v(A)^i=\varepsilon$, gdzie $v(A)^+$ i
+$v(A)^-$ oznaczają pierwszą i drugą
+współrzędną wartości $v(A)$.
+Gałąź tablicy jest skończonym zbiorem
+takich warunków, interpretowanych łącznie.
+Dla skończonego zbioru przesłanek $\Gamma$
+i wniosku $B$ początkowa gałąź ma postać
+\[
+ G_{\Gamma,B}=\{+_1 A:A\in\Gamma\}
+                 \cup\{+_0 B\}.
+\]
+\end{definicja}
+
+Warunek $-_1 A$ oznacza obecność informacji
+przeciwko $A$, a nie brak informacji za $A$.
+W szczególności nie jest równoważny
+warunkowi $+_0 A$. Wartościowanie spełnia
+gałąź początkową dokładnie wtedy, gdy jest
+kontrmodelem konsekwencji $\Gamma\models B$:
+pierwsze współrzędne przesłanek wynoszą $1$,
+a pierwsza współrzędna wniosku wynosi $0$.
+
+\begin{definicja}[Reguły rozkładu i zamykania gałęzi]
+\label{def:ncl-paraconsistent-bit-rules}
+W każdym z poniższych wierszy usuwamy
+warunek w lewej kolumnie i zastępujemy
+go warunkami wskazanymi po prawej.
+Przecinek oznacza dopisanie obu warunków
+do jednej gałęzi, a pionowa kreska
+oznacza rozgałęzienie na dwie gałęzie,
+z których każda dziedziczy pozostałe
+warunki gałęzi wyjściowej.
+\[
+\begin{array}{c|l}
+ \text{warunek}&\text{zastąpienie}\\\hline
+ +_\varepsilon\neg A&-_\varepsilon A\\
+ -_\varepsilon\neg A&+_\varepsilon A\\\hline
+ +_1(A\wedge B)&+_1 A,\ +_1 B\\
+ +_0(A\wedge B)&+_0 A\mid+_0 B\\
+ -_1(A\wedge B)&-_1 A\mid-_1 B\\
+ -_0(A\wedge B)&-_0 A,\ -_0 B\\\hline
+ +_1(A\vee B)&+_1 A\mid+_1 B\\
+ +_0(A\vee B)&+_0 A,\ +_0 B\\
+ -_1(A\vee B)&-_1 A,\ -_1 B\\
+ -_0(A\vee B)&-_0 A\mid-_0 B
+\end{array}
+\]
+W obu rachunkach zamykamy gałąź, gdy
+dla pewnej formuły $A$ i współrzędnej $i$
+zawiera ona jednocześnie $i_0 A$ i $i_1 A$.
+W rachunku LP zamykamy ponadto gałąź
+zawierającą $+_0 A$ i $-_0 A$.
+Rachunek FDE nie ma tej dodatkowej reguły.
+Tablicą jest skończone drzewo, którego
+korzeń jest gałęzią początkową, a następniki
+każdego rozwiniętego węzła są dokładnie
+gałęziami otrzymanymi z jednej reguły
+rozkładu. Zamkniętych gałęzi nie rozwijamy.
+Tablicę nazywamy zamkniętą, jeśli
+wszystkie jej końcowe gałęzie są zamknięte.
+Tablica nierozwinięta do końca nie musi
+rozstrzygać konsekwencji: otwartą gałąź
+z warunkami złożonymi trzeba jeszcze
+rozłożyć albo zamknąć.
+\end{definicja}
+Sama obecność warunków $+_1 A$ i $-_1 A$
+nie jest podstawą zamknięcia gałęzi
+w żadnym z tych rachunków.
+Oznaczają one wartość $\mathsf B$, która
+jest dopuszczalna zarówno w FDE, jak i LP.
+Nie przesądza to o spełnialności
+pozostałych warunków danej gałęzi.
+
+\begin{lemat}[Zachowanie spełnialności]
+\label{lem:ncl-paraconsistent-bit-rules}
+Dla każdego ustalonego wartościowania
+spełnienie gałęzi przed zastosowaniem
+reguły rozkładu jest równoważne
+spełnieniu co najmniej jednej uzyskanej
+gałęzi. Zamkniętej gałęzi nie spełnia żadne wartościowanie
+w odpowiedniej macierzy.
+\end{lemat}
+\begin{proof}
+Niech $v(A)=(a,b)$ i $v(B)=(c,d)$.
+W negacji współrzędne zamieniają się
+miejscami, więc oba warunki dla negacji
+są równoważne warunkom po prawej stronie.
+Z Definicji~\ref{def:ncl-four-values}
+mamy
+\[
+\begin{array}{ll}
+ v(A\wedge B)^+=\min(a,c),&
+ v(A\wedge B)^-=\max(b,d),\\
+ v(A\vee B)^+=\max(a,c),&
+ v(A\vee B)^-=\min(b,d).
+\end{array}
+\]
+Dla $u,v\in\{0,1\}$ minimum wynosi $1$
+dokładnie wtedy, gdy oba argumenty
+wynoszą $1$, a wynosi $0$ dokładnie wtedy,
+gdy co najmniej jeden argument wynosi $0$.
+Maksimum wynosi $1$ dokładnie wtedy,
+gdy co najmniej jeden argument wynosi $1$,
+a wynosi $0$ dokładnie wtedy, gdy oba
+argumenty wynoszą $0$.
+Stosując te cztery równoważności
+do czterech wyświetlonych współrzędnych,
+uzasadniamy wszystkie osiem reguł
+dla koniunkcji i alternatywy.
+Pozostałe warunki są wspólne dla gałęzi
+wyjściowej i jej następców, więc można
+dołączyć je do obu stron równoważności.
+
+Sprzeczne warunki $i_0 A,i_1 A$ nie mogą
+być jednocześnie spełnione, ponieważ
+współrzędna jest jednoznacznie określona.
+W LP wartość $(0,0)=\mathsf N$ jest
+wykluczona, więc także warunki
+$+_0 A,-_0 A$ są niespełnialne.
+\end{proof}
+
+\begin{twierdzenie}[Poprawność i pełność tablic FDE i LP]
+\label{thm:ncl-paraconsistent-bit-complete}
+Niech $\mathcal M$ oznacza FDE lub LP
+w języku $\neg,\wedge,\vee$.
+Dla skończonego $\Gamma$ zachodzi
+$\Gamma\models_{\mathcal M} B$ dokładnie
+wtedy, gdy z gałęzi $G_{\Gamma,B}$
+można otrzymać zamkniętą tablicę
+w odpowiednim rachunku.
+Rozwój tablicy, w którym za każdym razem
+usuwamy rozkładany warunek, kończy się
+po skończonej liczbie kroków.
+Z każdej otwartej gałęzi atomowej
+można odczytać kontrmodel.
+\end{twierdzenie}
+\begin{proof}
+Poprawność wynika z
+Lematu~\ref{lem:ncl-paraconsistent-bit-rules}:
+jeżeli istniałby kontrmodel, spełniałby
+gałąź początkową i co najmniej jedną
+gałąź na każdym kolejnym rozgałęzieniu,
+a więc pewną końcową gałąź zamkniętą.
+To jest niemożliwe.
+
+Dla zakończenia procedury niech $c(A)$
+oznacza liczbę wystąpień spójników w $A$,
+a wagą gałęzi niech będzie
+\[
+ W(G)=\sum_{i_\varepsilon A\in G}c(A).
+\]
+Przy rozkładzie negacji usuwamy warunek
+o wadze $1+c(A)$ i dodajemy warunek
+o wadze $c(A)$. Dla spójnika dwuargumentowego
+usuwamy warunek o wadze $1+c(A)+c(B)$,
+a do każdej gałęzi potomnej dodajemy
+warunki o łącznej wadze co najwyżej
+$c(A)+c(B)$. Powtórzone warunki są
+liczone tylko raz, więc mogą jedynie
+zmniejszyć nową wagę.
+Waga maleje ściśle na każdej rozwijanej
+gałęzi, co ogranicza jej długość przez
+wagę gałęzi początkowej.
+Każdy węzeł ma najwyżej dwóch następców.
+Jeśli $m=W(G_{\Gamma,B})$, to na głębokości
+$k\leq m$ jest najwyżej $2^k$ węzłów,
+a węzłów na większej głębokości nie ma.
+Cała tablica zawiera zatem co najwyżej
+$\sum_{k=0}^m2^k=2^{m+1}-1$ węzłów.
+Dotyczy to również $m=0$, kiedy korzeń
+jest już gałęzią atomową.
+
+Dla pełności rozwijamy każdą niezamkniętą
+gałąź, aż będą w niej wyłącznie warunki
+dotyczące zmiennych. Załóżmy, że istnieje
+otwarta gałąź atomowa $G$.
+W FDE dla każdej zmiennej $p$ osobno
+ustalamy obie współrzędne zgodnie
+z występującymi warunkami, a współrzędne
+nieokreślone przyjmujemy równe $0$.
+Brak sprzecznych warunków zapewnia,
+że konstrukcja jest dobrze określona.
+W LP postępujemy tak samo dla współrzędnych
+określonych, lecz każdą nieokreśloną
+przyjmujemy równą $1$.
+Jeżeli obie współrzędne były określone,
+nie mogą obie wynosić $0$, ponieważ
+gałąź jest otwarta. Jeżeli co najmniej
+jedna była nieokreślona, z wyboru
+wartości $1$ również wykluczamy $(0,0)$.
+Otrzymujemy zatem dopuszczalne
+wartościowanie LP.
+W obu przypadkach wartościowanie
+przedłużamy na formuły zgodnie
+z operacjami macierzy.
+Spełnia ono $G$, więc przez kolejne
+zastosowania
+Lematu~\ref{lem:ncl-paraconsistent-bit-rules}
+od węzła do jego poprzednika w drzewie
+spełnia gałąź początkową.
+Jest to kontrmodel dla konsekwencji.
+Jeżeli konsekwencja zachodzi, wszystkie
+gałęzie końcowe muszą być zamknięte.
+\end{proof}
+
+\begin{wniosek}[Pełność dla dowolnych zbiorów przesłanek]
+\label{cor:ncl-paraconsistent-bit-compact}
+Niech $\mathcal M$ oznacza FDE lub LP
+w podstawowym języku $\neg,\wedge,\vee$.
+Dla dowolnego zbioru formuł $\Gamma$
+zachodzi $\Gamma\models_{\mathcal M} B$
+wtedy i tylko wtedy, gdy istnieje
+skończony $\Gamma_0\subseteq\Gamma$,
+dla którego tablica $G_{\Gamma_0,B}$
+jest zamknięta.
+\end{wniosek}
+\begin{proof}
+Macierze FDE i LP są skończone.
+Twierdzenie~\ref{thm:ncl-finite-matrix-compactness}
+daje skończony zbiór wystarczających
+przesłanek, a
+Twierdzenie~\ref{thm:ncl-paraconsistent-bit-complete}
+daje zamkniętą tablicę.
+Odwrotnie stosujemy poprawność tablicy
+i monotoniczność konsekwencji macierzowej.
+\end{proof}
+
+\begin{przyklad}[Tablica rozróżniająca FDE i LP]
+\label{ex:ncl-paraconsistent-bit-excluded-middle}
+Rozważmy formułę $p\vee\neg p$.
+Początkowa gałąź to $\{+_0(p\vee\neg p)\}$.
+Rozkład alternatywy i negacji daje
+kolejno
+\[
+ \{+_0 p,+_0\neg p\}
+ \quad\longmapsto\quad
+ \{+_0 p,-_0 p\}.
+\]
+W FDE gałąź pozostaje otwarta
+i daje kontrmodel $v(p)=\mathsf N$.
+W LP dodatkowa reguła zamykania
+zamyka tę gałąź, więc otrzymujemy dowód
+prawa wyłączonego środka.
+\end{przyklad}
+
+\begin{przyklad}[Dowód przez rozkład koniunkcji]
+\label{ex:ncl-paraconsistent-bit-proof}
+Sprawdzimy konsekwencję
+$p\wedge(q\vee r),\neg p\models_{\mathrm{FDE}}q\vee r$.
+W tablicy pomijamy zapis niezmieniającego się
+warunku $+_1\neg p$, który nie jest potrzebny
+do zamknięcia żadnej gałęzi.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,
+ b/.style={draw,rounded corners=3pt,align=center,inner sep=6pt}]
+ \node[b] (root)
+ {$+_1(p\wedge(q\vee r)),\quad +_0(q\vee r)$};
+ \node[b,below=10mm of root] (mid)
+ {$+_1p,\quad +_1(q\vee r),\quad +_0(q\vee r)$};
+ \node[b,below=10mm of mid] (end)
+ {zamknięcie: $+_1(q\vee r)$ i $+_0(q\vee r)$};
+ \draw[->] (root)--(mid);
+ \draw[->] (mid)--(end);
+\end{tikzpicture}
+\end{center}
+Pierwszy krok polega na rozkładzie warunku
+wyróżnienia koniunkcji. W uzyskanej gałęzi
+ta sama współrzędna formuły $q\vee r$
+musiałaby mieć dwie różne wartości.
+Tablica jest więc zamknięta w obu
+rachunkach. Pominięty warunek można dopisać do każdego
+węzła przedstawionej tablicy: nie jest
+rozkładany, a oba warunki zamykające
+pozostają obecne. Uzyskujemy w ten sposób
+tablicę dla pełnej gałęzi początkowej.
+Sprzeczne informacje o $p$ nie przeszkadzają
+w poprawnym wyprowadzeniu tego wniosku.
+\end{przyklad}
+
+\section{Implikacja zachowująca modus ponens}
+
+Można zachować parakonsystencję, a zarazem
+wprowadzić implikację, która pozwala odrywać
+wniosek. Należy odróżnić ten problem
+od problemu relewancji: poprawna reguła
+modus ponens nie gwarantuje jeszcze,
+że poprzednik implikacji jest związany
+z jej następnikiem.
+
+\begin{definicja}[Implikacja z testem wyróżnienia]
+\label{def:ncl-paraconsistent-detachable}
+Rozszerzamy macierze FDE i LP o operację
+\[
+ (a,b)\Rightarrow_{\mathrm d}(c,d)=
+ \begin{cases}
+  \mathsf T,&a=0,\\
+  (c,d),&a=1.
+ \end{cases}
+\]
+Jej pierwsza współrzędna jest równa
+$\max(1-a,c)$, a druga $ad$.
+Oznaczmy rozszerzone macierze odpowiednio
+przez $\mathrm{FDE}_{\mathrm d}$
+i $\mathrm{LP}_{\mathrm d}$.
+\end{definicja}
+Wynik tej operacji zależy od tego, czy wartość
+poprzednika należy do zbioru wartości wyróżnionych.
+Jeśli tak, wynikiem jest wartość następnika.
+Operacja jest domknięta na nośniku LP,
+bo wynikiem jest albo $\mathsf T$,
+albo wartość drugiego argumentu, należąca
+do tego nośnika.
+
+\begin{twierdzenie}[Odrywanie i twierdzenie o dedukcji]
+\label{thm:ncl-paraconsistent-detachable-deduction}
+W każdej z rozszerzonych macierzy
+z Definicji~\ref{def:ncl-paraconsistent-detachable}
+zachodzą modus ponens i równoważność
+\[
+ \Gamma\cup\{A\}\models B
+ \iff \Gamma\models A\Rightarrow_{\mathrm d}B
+\]
+dla dowolnego zbioru przesłanek $\Gamma$
+w rozszerzonym języku.
+Obie relacje konsekwencji pozostają
+parakonsystentne.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy wartościowanie $v$ i zapiszmy
+$v(A)=(a,b)$ oraz $v(B)=(c,d)$.
+Wartość implikacji jest wyróżniona
+dokładnie wtedy, gdy $a=0$ lub $c=1$.
+Jeżeli $A$ i $A\Rightarrow_{\mathrm d}B$
+są wyróżnione, to $a=1$,
+zatem $c=1$ i $B$ jest wyróżniona.
+To dowodzi modus ponens.
+
+Jeśli $\Gamma\cup\{A\}\models B$, to
+dla każdego wartościowania wyróżniającego
+$\Gamma$ zachodzi jedna z dwóch możliwości.
+Gdy $a=0$, implikacja ma wartość $\mathsf T$.
+Gdy $a=1$, założona konsekwencja daje
+$c=1$, więc także w tym przypadku
+implikacja jest wyróżniona.
+Otrzymujemy $\Gamma\models A\Rightarrow_{\mathrm d}B$.
+Odwrotnie, jeśli zachodzi ta ostatnia
+konsekwencja, to każde wartościowanie
+wyróżniające $\Gamma$ i $A$ wyróżnia
+również implikację; z dowiedzionego
+modus ponens wyróżnia $B$.
+Argument nie wymaga skończoności $\Gamma$.
+
+Wartościowanie określone na zmiennych
+przez $v(p)=\mathsf B$,
+$v(q)=\mathsf F$ (dla różnych $p,q$)
+i dowolne dopuszczalne wartości dla
+pozostałych zmiennych można przedłużyć
+na rozszerzony język: operacja
+$\Rightarrow_{\mathrm d}$ jest określona
+dla wszystkich par elementów nośnika i przyjmuje
+wartości w tym nośniku. Tak otrzymane wartościowanie
+wyróżnia $p$ oraz $\neg p$, lecz nie $q$.
+Dlatego zasada eksplozji nadal zawodzi.
+\end{proof}
+
+\begin{stwierdzenie}[Niedefiniowalność implikacji]
+\label{prop:ncl-paraconsistent-detachable-not-definable}
+Operacji $\Rightarrow_{\mathrm d}$ nie można
+zdefiniować za pomocą termu zbudowanego
+wyłącznie z $\neg,\wedge,\vee$,
+ani w FDE, ani w LP.
+\end{stwierdzenie}
+\begin{proof}
+Na mocy
+Twierdzenia~\ref{thm:ncl-four-bilattice}
+wszystkie trzy operacje podstawowe są
+monotoniczne względem porządku
+informacyjnego $\leq_{\mathrm i}$.
+Każdy term jest więc monotoniczny:
+dla zmiennej wynika to z monotoniczności rzutu na współrzędną,
+a dla termu złożonego stosujemy
+monotoniczność operacji zewnętrznej
+do wartości termów składowych.
+Ograniczenie do podalgebry LP
+nie zmienia tego argumentu.
+
+Tymczasem $\mathsf F\leq_{\mathrm i}\mathsf B$,
+lecz przy ustalonej drugiej zmiennej
+równej $\mathsf F$ otrzymujemy
+\[
+ \mathsf F\Rightarrow_{\mathrm d}\mathsf F
+ =\mathsf T,\qquad
+ \mathsf B\Rightarrow_{\mathrm d}\mathsf F
+ =\mathsf F.
+\]
+Nie zachodzi $\mathsf T\leq_{\mathrm i}\mathsf F$,
+bo pierwsza współrzędna $\mathsf T$ wynosi $1$,
+a pierwsza współrzędna $\mathsf F$ wynosi $0$.
+Operacja $\Rightarrow_{\mathrm d}$ nie jest
+monotoniczna względem tego porządku.
+Wszystkie użyte wartości należą do obu
+macierzy, co dowodzi obu tez.
+\end{proof}
+
+\begin{uwaga}[Odrywanie nie oznacza relewancji]
+\label{rem:ncl-paraconsistent-detachable-relevance}
+W obu rozszerzonych macierzach formuła
+\[
+ p\Rightarrow_{\mathrm d}
+ (q\Rightarrow_{\mathrm d}q)
+\]
+jest tautologią: wewnętrzna implikacja
+jest wyróżniona dla każdej wartości $q$,
+a zatem zewnętrzna również jest
+wyróżniona dla każdej wartości $p$.
+Jeżeli $p,q$ są różnymi zmiennymi,
+poprzednik i następnik nie mają
+wspólnej zmiennej.
+Implikacja z testem wyróżnienia
+rozwiązuje problem odrywania, ale nie
+realizuje postulatu współdzielenia zmiennych
+w logikach relewantnych.
+W szczególności sama parakonsystencja
+nie wyklucza semantycznego twierdzenia
+o dedukcji.
+\end{uwaga}
+
+\section{Logiki relewantne}
+
+\subsection{Relewancja i współdzielenie zmiennych}
+
+W logikach relewantnych zasadniczym celem
+jest ograniczenie takich implikacji, których
+ważność nie wymaga żadnego związku pomiędzy
+poprzednikiem a następnikiem.
+Jest to inny postulat niż parakonsystencja.
+
+\begin{definicja}[Własność współdzielenia zmiennych]
+\label{def:ncl-relevant-variable-sharing}
+Dla formuły $A$ niech $\operatorname{Var}(A)$
+oznacza zbiór występujących w niej
+zmiennych zdaniowych.
+Rachunek z implikacją $\to_{\mathrm r}$
+ma własność współdzielenia zmiennych
+w języku bez stałych, jeśli dla dowolnych
+formuł $A,B$ zachodzi
+\[
+ \vdash A\to_{\mathrm r}B
+ \quad\Longrightarrow\quad
+ \operatorname{Var}(A)\cap\operatorname{Var}(B)
+ \ne\varnothing.
+\]
+\end{definicja}
+Jest to warunek konieczny dowodliwości
+implikacji w wielu standardowych rachunkach
+relewantnych, a nie jej warunek wystarczający.
+Nie należy też utożsamiać go z ogólną
+definicją relewancji w językach rozszerzonych
+o stałe logiczne.
+
+Przykład z
+Uwagi~\ref{rem:ncl-paraconsistent-detachable-relevance}
+pokazuje, że parakonsystencja wraz z modus
+ponens nie wymusza tej własności.
+W standardowej logice relewantnej $\mathrm R$
+w języku bez stałych własność współdzielenia
+zmiennych jest twierdzeniem o rachunku.
+Zob. E.~D.~Mares,
+\emph{Relevance Logic},
+Stanford Encyclopedia of Philosophy,
+sekcje poświęcone implikacji relewantnej
+i semantyce relacji trójargumentowej.
+Nie będziemy tu przytaczać dowodu
+dla pełnego rachunku $\mathrm R$;
+poniżej badamy bezpośrednio podstawowe
+mechanizmy jego semantyki.
+
+\subsection{Semantyka relacji trójargumentowej}
+
+W semantyce Kripkego dla logik modalnych
+relacja dostępności łączy dwa stany
+(por. Definicję~\ref{def:ncl-kripke-frame-model}).
+W semantyce Routleya--Meyera implikacja
+korzysta z trzech stanów: stanu oceny,
+stanu poprzednika i stanu następnika.
+
+\begin{definicja}[Podstawowe modele trójargumentowe]
+\label{def:ncl-relevant-ternary-model}
+Rozważmy strukturę $(W,o,R,*,V)$, gdzie
+$W$ jest niepustym zbiorem stanów,
+$o\in W$ jest wyróżnionym stanem,
+$R\subseteq W^3$ jest relacją,
+$*:W\to W$ jest odwzorowaniem,
+a $V$ przypisuje zmiennym podzbiory $W$.
+Relację spełniania definiujemy przez
+\[
+\begin{aligned}
+ x\Vdash p &\iff x\in V(p),\\
+ x\Vdash A\wedge B &\iff x\Vdash A
+                            \text{ i }x\Vdash B,\\
+ x\Vdash A\vee B &\iff x\Vdash A
+                            \text{ lub }x\Vdash B,\\
+ x\Vdash\neg A &\iff x^*\not\Vdash A,\\
+ x\Vdash A\to_{\mathrm r}B
+ &\iff \forall y,z\in W\
+       (Rxyz\text{ i }y\Vdash A\Rightarrow z\Vdash B).
+\end{aligned}
+\]
+W rozważanej klasie demonstracyjnej
+wymagamy jedynie $(x^*)^*=x$ dla każdego
+$x\in W$ oraz, dla wszystkich $y,z\in W$,
+\[
+ R o y z\iff y=z.
+\]
+Ważność w modelu oznacza prawdziwość
+w $o$, a ważność w klasie modeli
+prawdziwość w wyróżnionym stanie
+każdego modelu tej klasy.
+Konsekwencję semantyczną względem klasy
+$\mathcal K$ takich modeli definiujemy przez
+\[
+ \Gamma\models_{\mathcal K} B
+ \iff
+ \forall M\in\mathcal K\
+ \bigl((\forall A\in\Gamma\ M,o_M\Vdash A)
+                \Rightarrow M,o_M\Vdash B\bigr).
+\]
+Zapis $o_M$ oznacza wyróżniony stan
+modelu $M$; nie wymagamy spełnienia
+przesłanek we wszystkich jego stanach.
+\end{definicja}
+Są to klauzule semantyki typu
+Routleya--Meyera w uproszczonej klasie
+modeli. Semantyki konkretnych
+logik relewantnych wymagają dodatkowych
+warunków na ramy i dopuszczalne wartościowania.
+Nie utożsamiamy tej klasy z semantyką
+rachunku $\mathrm R$ ani nie twierdzimy
+jego pełności względem niej.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,
+ st/.style={draw,circle,minimum size=9mm,inner sep=1pt}]
+ \node[st] (x) at (0,1.45) {$x$};
+ \node[st] (y) at (-2,0) {$y$};
+ \node[st] (z) at (2,0) {$z$};
+ \draw[->,thick] (y)--node[below] {$Rxyz$} (z);
+ \draw[dashed] (x)--(0,0.12);
+ \node[left=3mm of y] {$A$};
+ \node[right=3mm of z] {$B$};
+ \node at (0,-1) {ocena $A\to_{\mathrm r}B$ w $x$};
+\end{tikzpicture}
+\end{center}
+Na rysunku strzałka od $y$ do $z$
+jest opatrzona parametrem $x$.
+Jeżeli zachodzi $Rxyz$, a w $y$
+prawdziwa jest formuła $A$, to
+prawdziwość implikacji w $x$ wymaga
+prawdziwości $B$ w $z$.
+Sprawdzenie jednej trójki na ogół nie wystarcza
+do stwierdzenia prawdziwości implikacji:
+warunek musi zachodzić dla wszystkich
+trójek o pierwszej współrzędnej $x$.
+
+\begin{stwierdzenie}[Wybrane własności negacji i implikacji]
+\label{prop:ncl-relevant-ternary-laws}
+W modelach z
+Definicji~\ref{def:ncl-relevant-ternary-model}
+podwójna negacja oraz prawa de Morgana
+zachowują prawdziwość w każdym stanie.
+W wyróżnionym stanie zachodzi
+\[
+ o\Vdash A\to_{\mathrm r}B
+ \iff \{y:y\Vdash A\}\subseteq\{y:y\Vdash B\}.
+\]
+W szczególności $A\to_{\mathrm r}A$
+jest ważna, a modus ponens zachowuje
+prawdziwość w $o$.
+\end{stwierdzenie}
+\begin{proof}
+Z klauzuli negacji i inwolucyjności $*$
+otrzymujemy
+\[
+ x\Vdash\neg\neg A
+ \iff x^*\not\Vdash\neg A
+ \iff (x^*)^*\Vdash A
+ \iff x\Vdash A.
+\]
+Ponadto
+\[
+\begin{aligned}
+ x\Vdash\neg(A\wedge B)
+ &\iff x^*\not\Vdash A\wedge B\\
+ &\iff (x^*\not\Vdash A\text{ lub }x^*\not\Vdash B)\\
+ &\iff x\Vdash\neg A\vee\neg B.
+\end{aligned}
+\]
+Dla drugiego prawa de Morgana
+niespełnienie alternatywy w $x^*$
+jest równoważne niespełnieniu obu
+argumentów, czyli spełnieniu
+$\neg A\wedge\neg B$ w $x$.
+
+Ponieważ $Royz$ zachodzi dokładnie
+wtedy, gdy $y=z$, klauzula implikacji
+w $o$ sprowadza się do warunku:
+każdy stan spełniający $A$ spełnia $B$.
+Jest to podana inkluzja.
+Inkluzja zbioru w niego samego
+dowodzi ważności $A\to_{\mathrm r}A$.
+Jeżeli $o\Vdash A\to_{\mathrm r}B$
+oraz $o\Vdash A$, to stosując inkluzję
+do $y=o$, otrzymujemy $o\Vdash B$.
+Warunek inkluzji dotyczy jednak wszystkich
+stanów, a nie tylko $o$; dlatego z samej
+konsekwencji w wyróżnionym stanie
+nie wolno wnioskować o ważności implikacji.
+Kontrprzykład dla ogólnego twierdzenia
+o dedukcji podaje następny przykład
+(dla $\mathcal K$ równej całej klasie
+demonstracyjnej):
+$\varnothing\models_{\mathcal K}q\to_{\mathrm r}q$
+na mocy udowodnionej ważności, zatem
+także $\{p\}\models_{\mathcal K}q\to_{\mathrm r}q$,
+lecz $p\to_{\mathrm r}(q\to_{\mathrm r}q)$
+nie jest ważna.
+\end{proof}
+
+\begin{przyklad}[Implikacja nie jest materialna]
+\label{ex:ncl-relevant-ternary-countermodel}
+Niech $W=\mathbb Z/3\mathbb Z$, $o=0$,
+$x^*=-x$ oraz
+\[
+ Rxyz\iff x+y=z
+\]
+w grupie $\mathbb Z/3\mathbb Z$.
+Wtedy $(x^*)^*=x$, a $R0yz$
+jest równoważne $y=z$.
+Weźmy $V(p)=\{1\}$, $V(q)=\varnothing$.
+W stanie $1$ prawdziwe są $p$ i $\neg p$,
+ponieważ $1^*=2\notin V(p)$,
+natomiast $q$ jest fałszywa.
+Wobec $R011$ otrzymujemy
+\[
+ 0\not\Vdash (p\wedge\neg p)\to_{\mathrm r}q.
+\]
+Implikacja wyrażająca eksplozję nie jest
+więc ważna w rozważanej klasie.
+Co więcej, w stanie $0$ mamy
+$0\not\Vdash p\wedge\neg p$,
+ponieważ $0\notin V(p)$.
+Ponieważ $0^*=0$, otrzymujemy
+$0\Vdash\neg(p\wedge\neg p)$, skąd
+\[
+ 0\Vdash\neg(p\wedge\neg p)\vee q.
+\]
+Zatem w tym samym modelu i stanie
+implikacja materialna jest prawdziwa,
+a relewantna jest fałszywa.
+Klauzula trójargumentowa nie definiuje
+więc skrótu $\neg A\vee B$.
+
+Zmieńmy teraz wartościowanie na
+$V(p)=\{1\}$ i $V(q)=\{0\}$.
+Z $R101$ wynika
+$1\not\Vdash q\to_{\mathrm r}q$:
+w stanie $0$ prawdziwa jest $q$,
+a w stanie $1$ jest fałszywa.
+Ponieważ $R011$ oraz $1\Vdash p$,
+otrzymujemy
+\[
+ 0\not\Vdash p\to_{\mathrm r}(q\to_{\mathrm r}q).
+\]
+Jest to kontrmodel dla tautologii
+z Uwagi~\ref{rem:ncl-paraconsistent-detachable-relevance}
+po zastąpieniu implikacji
+$\Rightarrow_{\mathrm d}$ przez $\to_{\mathrm r}$.
+\end{przyklad}
+
+\begin{przyklad}[Parakonsystencja w wyróżnionym stanie]
+\label{ex:ncl-relevant-local-paraconsistency}
+Niech $W=\{o,u\}$, $o^*=u$, $u^*=o$,
+a $R=\{(o,o,o),(o,u,u)\}$.
+Spełnione są oba warunki z
+Definicji~\ref{def:ncl-relevant-ternary-model}.
+Przy $V(p)=\{o\}$ i $V(q)=\varnothing$
+mamy $o\Vdash p$ i $o\Vdash\neg p$,
+gdyż $u\not\Vdash p$, lecz $o\not\Vdash q$.
+Zatem konsekwencja zdefiniowana przez
+zachowanie prawdziwości w wyróżnionych
+stanach całej rozważanej klasy modeli
+jest parakonsystentna.
+Nie wynika to wyłącznie z poprzedniego
+kontrmodelu dla implikacji eksplozji:
+wymaga odrębnego sprawdzenia
+konsekwencji wieloprzesłankowej.
+\end{przyklad}
+
+\subsection{Iloczyn relacyjny i residuacja}
+
+Relacja trójargumentowa pozwala zdefiniować
+operację, dla której implikacja relewantna
+jest residuum. Jest to naturalne przejście
+od semantyki relacyjnej do algebry
+logik substrukturalnych.
+
+\begin{definicja}[Iloczyn zbiorów i jego residua]
+\label{def:ncl-relevant-fusion}
+Niech $W$ będzie zbiorem stanów, a $R$
+relacją trójargumentową na $W$.
+Dla $X,Y,Z\subseteq W$ określamy
+\[
+\begin{aligned}
+ X\star Y
+ &=\{z:\exists x\in X\ \exists y\in Y\ Rxyz\},\\
+ Z/Y
+ &=\{x:\forall y\in Y\ \forall z\
+                       (Rxyz\Rightarrow z\in Z)\},\\
+ X\backslash Z
+ &=\{y:\forall x\in X\ \forall z\
+                       (Rxyz\Rightarrow z\in Z)\}.
+\end{aligned}
+\]
+Wszystkie zmienne po prawej stronie
+definicji przebiegają po $W$, w tym zmienna
+wyznaczająca element zbioru wynikowego.
+Dla ustalonego modelu i formuły $A$
+piszemy $\llbracket A\rrbracket
+=\{x\in W:x\Vdash A\}$.
+\end{definicja}
+
+\begin{twierdzenie}[Residuacja iloczynu relacyjnego]
+\label{thm:ncl-relevant-fusion-residuation}
+Dla wszystkich $X,Y,Z\subseteq W$ zachodzi
+\[
+ X\star Y\subseteq Z
+ \iff X\subseteq Z/Y
+ \iff Y\subseteq X\backslash Z.
+\]
+Ponadto w modelu z
+Definicji~\ref{def:ncl-relevant-ternary-model}
+mamy
+\[
+ \llbracket A\to_{\mathrm r} B\rrbracket
+ =\llbracket B\rrbracket/\llbracket A\rrbracket.
+\]
+\end{twierdzenie}
+\begin{proof}
+Warunek $X\star Y\subseteq Z$
+jest równoważny zdaniu
+\[
+ \forall x\in X\ \forall y\in Y\
+ \forall z\in W\ (Rxyz\Rightarrow z\in Z).
+\]
+Istotnie, jeżeli iloczyn zawiera się w $Z$,
+to dowolna trójka spełniająca warunki
+przynależności $x\in X$, $y\in Y$ i $Rxyz$
+wyznacza element $z\in X\star Y\subseteq Z$.
+Odwrotnie każdy element iloczynu
+ma takich świadków $x,y$, a z wyświetlonego
+zdania wynika jego przynależność do $Z$.
+Grupując kwantyfikatory względem $x$,
+otrzymujemy $X\subseteq Z/Y$.
+Grupując je względem $y$, otrzymujemy
+$Y\subseteq X\backslash Z$.
+Argument działa również dla zbiorów pustych.
+
+Ostatnia równość wynika z klauzuli
+implikacji: dla każdego $x$ warunek
+$x\Vdash A\to_{\mathrm r}B$ jest dokładnie
+warunkiem $x\in\llbracket B\rrbracket/
+\llbracket A\rrbracket$.
+\end{proof}
+
+Nie utożsamiamy $\star$ z przecięciem
+zbiorów. W algebrze Heytinga iloczynem
+residuowanym jest kres dolny
+(por. Stwierdzenie~\ref{prop:ncl-heyting-residuated}).
+Tutaj w ogólności iloczyn jest inną
+operacją niż kres dolny.
+Rozróżnienie to odpowiada różnicy między
+koniunkcją kratową a spójnikiem iloczynowym
+(nazywanym także fuzją).
+
+\begin{stwierdzenie}[Związek łączności z warunkiem na relację]
+\label{prop:ncl-relevant-fusion-associativity}
+Iloczyn $\star$ jest łączny na $\mathcal P(W)$
+wtedy i tylko wtedy, gdy dla wszystkich
+$x,y,z,t\in W$ zachodzi
+\[
+ \exists u\,(Rxyu\wedge Ruzt)
+ \iff
+ \exists v\,(Ryzv\wedge Rxvt).
+\]
+Jest przemienny wtedy i tylko wtedy,
+gdy $Rxyz\iff Ryxz$ dla wszystkich $x,y,z$.
+Jeżeli istnieje $o\in W$ takie, że
+$Royz\iff y=z$, to $\{o\}\star X=X$
+dla każdego $X\subseteq W$.
+Jeśli dodatkowo iloczyn jest przemienny,
+$\{o\}$ jest elementem neutralnym.
+\end{stwierdzenie}
+\begin{proof}
+Przynależność $t\in(X\star Y)\star Z$
+oznacza istnienie $x\in X$, $y\in Y$,
+$z\in Z$ i $u\in W$ takich, że
+$Rxyu$ i $Ruzt$.
+Przynależność $t\in X\star(Y\star Z)$
+oznacza istnienie $x\in X$, $y\in Y$,
+$z\in Z$ i $v\in W$ takich, że
+$Ryzv$ i $Rxvt$.
+Wskazana równoważność pozwala przejść
+od jednego warunku do drugiego dla
+ustalonych $x,y,z,t$.
+Stąd wystarcza do łączności.
+Dla konieczności bierzemy
+$X=\{x\}$, $Y=\{y\}$, $Z=\{z\}$
+i stosujemy łączność do przynależności $t$.
+
+Jeżeli $Rxyz\iff Ryxz$, to świadków
+przynależności do $X\star Y$ można
+zamienić miejscami, otrzymując
+przynależność do $Y\star X$ i odwrotnie.
+Jeśli iloczyn jest przemienny, to
+\[
+ Rxyz\iff z\in\{x\}\star\{y\}
+ \iff z\in\{y\}\star\{x\}\iff Ryxz.
+\]
+Wreszcie $z\in\{o\}\star X$ oznacza
+istnienie $y\in X$ takiego, że $Royz$,
+czyli $y=z$. Jest to równoważne
+$z\in X$. Przy przemienności również
+$X\star\{o\}=X$.
+\end{proof}
+
+\subsection{Reguły strukturalne i granice relewancji}
+
+\begin{przyklad}[Iloczyn zbiorów w grupie cyklicznej]
+\label{ex:ncl-relevant-fusion-group}
+W modelu z
+Przykładu~\ref{ex:ncl-relevant-ternary-countermodel}
+na $W=\mathbb Z/3\mathbb Z$ iloczyn
+ma postać
+\[
+ X\star Y=\{x+y:x\in X,\ y\in Y\}.
+\]
+Łączność i przemienność wynikają
+z odpowiednich własności dodawania.
+Elementem neutralnym jest $\{0\}$.
+Dla $X=\{1\}$ mamy
+\[
+ X\star X=\{2\},\qquad X=\{1\}.
+\]
+Nie zachodzi żadna z inkluzji
+$X\star X\subseteq X$ oraz
+$X\subseteq X\star X$.
+Kres dolny natomiast spełnia
+$X\cap X=X$. Operacje $\star$
+i $\cap$ nie są więc jednakowe.
+\end{przyklad}
+
+\begin{stwierdzenie}[Algebraiczna interpretacja osłabiania i kontrakcji]
+\label{prop:ncl-relevant-structural-inequalities}
+Załóżmy, że na $\mathcal P(W)$ iloczyn
+jest łączny, przemienny i ma element
+neutralny $E$. Dla wszystkich podzbiorów
+$X,Y,Z$ rozważmy dwa schematy wnioskowań:
+\[
+ \frac{X\subseteq Z}{X\star Y\subseteq Z},
+ \qquad
+ \frac{X\star Y\star Y\subseteq Z}
+      {X\star Y\subseteq Z}.
+\]
+Pierwszy schemat jest poprawny dla wszystkich
+$X,Y,Z$ dokładnie wtedy, gdy $Y\subseteq E$
+dla każdego $Y$. Drugi jest poprawny
+dla wszystkich $X,Y,Z$ dokładnie wtedy,
+gdy $Y\subseteq Y\star Y$ dla każdego $Y$.
+\end{stwierdzenie}
+\begin{proof}
+Iloczyn relacyjny jest monotoniczny
+w każdym argumencie: świadkowie
+przynależności do iloczynu mniejszych
+zbiorów pozostają świadkami w iloczynie
+większych zbiorów.
+
+Jeżeli $Y\subseteq E$, to
+$X\star Y\subseteq X\star E=X\subseteq Z$,
+co dowodzi poprawności pierwszego schematu.
+Odwrotnie zastosujmy go dla $X=Z=E$.
+Przesłanka jest prawdziwa, a wniosek
+daje $Y=E\star Y\subseteq E$.
+Jeżeli $Y\subseteq Y\star Y$, to z
+monotoniczności i łączności wynika
+\[
+ X\star Y\subseteq X\star(Y\star Y)
+                 \subseteq Z
+\]
+przy założeniu przesłanki drugiego schematu.
+Odwrotnie zastosujmy drugi schemat
+dla $X=E$ i $Z=Y\star Y$.
+Przesłanka to $Y\star Y\subseteq Y\star Y$,
+a wniosek daje $Y\subseteq Y\star Y$.
+\end{proof}
+
+Wniosek pierwszego schematu wyraża
+osłabianie: do kontekstu można dopisać
+dowolną przesłankę. Drugi schemat
+wyraża kontrakcję: jeżeli wystarczają
+dwa wystąpienia pewnego zasobu, można
+je zastąpić jednym.
+W Przykładzie~\ref{ex:ncl-relevant-fusion-group}
+osłabianie zawodzi dla $Y=\{1\}$,
+bo $Y\not\subseteq\{0\}$.
+Kontrakcja zawodzi również dla $Y=\{1\}$,
+bo $\{1\}\not\subseteq\{2\}$.
+Konkretnie dla pierwszego schematu
+bierzemy $X=Z=E=\{0\}$: wówczas $X\subseteq Z$,
+lecz $X\star Y=\{1\}\not\subseteq Z$.
+Dla drugiego schematu bierzemy $X=E$,
+$Y=\{1\}$ i $Z=\{2\}$. Mamy
+$X\star Y\star Y=\{2\}\subseteq Z$,
+lecz $X\star Y=\{1\}\not\subseteq Z$.
+Nie oznacza to, że każda logika relewantna
+odrzuca kontrakcję: w szczególności
+standardowy rachunek $\mathrm R$
+dopuszcza odpowiednią postać kontrakcji.
+Przykład dowodzi, że sama residuacja
+nie wymusza ani osłabiania, ani kontrakcji.
+Nie jest natomiast dowodem wzajemnej
+niezależności obu reguł.
+Należy rozróżnić osłabianie kontekstu
+iloczynowego od monotoniczności zwykłej
+konsekwencji określonej przez zachowanie
+prawdziwości w wyróżnionym stanie.
+Jeżeli w każdym modelu, w którego wyróżnionym
+stanie spełnione są wszystkie formuły z $\Gamma$,
+spełniona jest również formuła $B$, to zachodzi
+to także dla każdego zbioru przesłanek
+$\Delta\supseteq\Gamma$.
+Monotoniczność tej relacji zachodzi
+niezależnie od powyższych nierówności
+dla $\star$.
+Systematyczne badanie rachunków
+z wybranymi regułami strukturalnymi
+pozostawiamy do kolejnego rozdziału.
+
+\section{Podsumowanie}
+
+W LP i FDE sprzeczność nie wymusza
+trywialności, a odpowiednie operatory
+pozwalają odzyskiwać klasyczne
+wnioskowania pod dodatkowymi założeniami.
+Implikacja materialna nie zachowuje
+w nich modus ponens, lecz można
+wprowadzić nową implikację, która
+zachowuje zarówno modus ponens, jak
+i parakonsystencję. Nie gwarantuje ona
+jednak współdzielenia zmiennych.
+
+Semantyka trójargumentowa ukazuje
+odrębną ideę: implikacja jest residuum
+iloczynu, który nie musi być kresem dolnym.
+Zależnie od własności iloczynu i jego
+elementu neutralnego otrzymujemy
+różne reguły strukturalne.
+To powiązanie będzie punktem wyjścia
+do ogólnej teorii algebr residuowanych
+i logiki liniowej.

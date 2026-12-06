@@ -1,0 +1,3 @@
+# OP06 — stabilizacja 05, 29.11.2026
+
+Migawka 412f6361644249aabcaee5cc3d4d344963cc2bd6, blob 30848a46e28b30f03613691d8f0ac43e897b0c6c identyczny z wersją po stabilizacji 04. Ponownie sprawdzono końcową część rozdziału: operator całkowy, normę HS, konstrukcję reprezentacji przez jądro, ortogonalność składników i granice, redukcję do ośrodkowych podprzestrzeni; pozostałe dowody sprawdzono w poprzednich stabilizacjach. Nie wykryto nowej usterki wymagającej zmiany. Druga czysta stabilizacja; wcześniejsze CI OP 46264551296 i Atlas 46264551320 oraz 38-stronicowy PDF dotyczą tego samego bloba. Nie uruchomiono ponownie CI. Kontrola matematyczna całego rozdziału i migracja AF29 otwarte.

@@ -1,0 +1,3 @@
+# AF30 — kontrola wypowiedzi i preflight
+
+Migawka 856a6cf43928ecffcdb7702783afd25ff5278624; mapa catalog/operator_theory_af30_preflight.json. Porównano 16 wypowiedzi i odpowiedniki OP05/09/11. Definicje i twierdzenia Fredholma zachowują główne hipotezy; przykład Volterry rozłożono między OP09 i OP11, a definicję widma uogólniono do algebry Banacha. Wymaga sprawdzenia pełnych dowodów, w tym definicji wartości własnej oraz rozwinięcia stabilizacji jąder. Przekierowano odsyłacz OP05 do twierdzenia OP11, dostosowano oczekiwanie parsera, dodano automatyczny skan pozostałych konsumentów. AF30 nadal aktywny. Nie uruchomiono lokalnych testów i kompilacji.

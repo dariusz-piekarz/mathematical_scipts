@@ -1,6 +1,9 @@
 \chapter{Homotopia, nakrycia i komórkowe modele przestrzeni}
 \label{ch:topologia-algebraiczna-podstawy}
 
+\providecommand{\atlasref}[2]{#2}
+
+
 W Rozdziale~\ref{ch:algebra-homologiczna} kompleks łańcuchowy
 był ciągiem modułów i homomorfizmów. Aby zbudować taki
 kompleks z przestrzeni, nauczymy się rozkładać przestrzeń
@@ -18,6 +21,9 @@ ta druga jest algebraicznym odpowiednikiem pierwszej.
 \section{Homotopie, drogi i grupa podstawowa}
 \label{sec:homotopie-pi1}
 
+\noindent\emph{Powiązania tematyczne w Bibliotece matematycznej:} \atlasref{KAT-03::def:funktor}{KAT-03: funktorialność grupy podstawowej}.
+
+
 W całym rozdziale $I=[0,1]$. Parametr $t\in I$
 można interpretować jako czas ciągłej deformacji.
 Obrazy pośrednie mogą być bardzo różne, lecz
@@ -25,6 +31,7 @@ ciągłość wyklucza skoki i rozdarcia.
 
 \begin{definicja}[Homotopia i równoważność homotopijna]
 \label{def:homotopia-topologiczna}
+Niech $X,Y$ będą przestrzeniami topologicznymi.
 Dwa ciągłe odwzorowania $f,g:X\to Y$ są
 \emph{homotopijne}, zapisujemy $f\simeq g$,
 jeśli istnieje ciągłe $H:X\times I\to Y$ z
@@ -40,13 +47,16 @@ $fg\simeq\id_Y$.
 
 Homeomorfizm ma prawdziwą odwrotność.
 Równoważność homotopijna dopuszcza odwrotność
-z dokładnością do deformacji. Dysk i punkt
-nie są homeomorficzne, ale są homotopijnie
-równoważne.
+z dokładnością do deformacji. Dysk $D^n$ dla $n\geq1$ i punkt
+nie są homeomorficzne, ponieważ mają różne liczby punktów,
+ale są homotopijnie równoważne: wzór $H(x,t)=(1-t)x$
+deformuje identyczność dysku do odwzorowania stałego w zerze.
 
 \begin{definicja}[Retrakt deformacyjny]
 \label{def:retrakt-deformacyjny}
-Podprzestrzeń $A\subseteq X$ jest
+Niech $X$ będzie przestrzenią topologiczną,
+a $A\subseteq X$ podprzestrzenią.
+Podprzestrzeń $A$ jest
 \emph{silnym retraktem deformacyjnym} $X$,
 jeśli istnieje ciągłe $H:X\times I\to X$ takie, że
 \[
@@ -60,6 +70,7 @@ równoważną punktowi nazywamy \emph{ściągalną}.
 
 \begin{przyklad}[Promieniowa deformacja]
 \label{prz:retrakcja-pierscien}
+Niech $n\geq1$ będzie liczbą całkowitą.
 Dla $x\in\R^n\setminus\{0\}$ wzór
 \[
  H(x,t)=\left((1-t)+\frac{t}{\|x\|}\right)x
@@ -72,7 +83,10 @@ Dla $\|x\|=1$ punkt pozostaje nieruchomy,
 a dla $t=1$ otrzymujemy $x/\|x\|$.
 Każdy niepusty zbiór wypukły $C\subseteq\R^N$ jest ściągalny:
 dla wybranego $c_0\in C$ stosujemy
-$H(x,t)=(1-t)x+tc_0$.
+$H(x,t)=(1-t)x+tc_0$. Wypukłość zapewnia, że $H(x,t)\in C$
+dla $x\in C$ i $t\in I$. Odwzorowanie jest ciągłe jako
+ograniczenie ciągłego odwzorowania euklidesowego;
+$H(x,0)=x$, $H(x,1)=c_0$ oraz $H(c_0,t)=c_0$.
 \end{przyklad}
 
 Do badania dziur potrzebujemy dróg,
@@ -80,6 +94,7 @@ których końce pozostają nieruchome w czasie deformacji.
 
 \begin{definicja}[Drogi, pętle i homotopia dróg]
 \label{def:droga-petla}
+Niech $X$ będzie przestrzenią topologiczną.
 \emph{Droga} w $X$ to ciągłe
 $\alpha:I\to X$; jej początek i koniec
 to $\alpha(0)$ i $\alpha(1)$.
@@ -102,6 +117,8 @@ Gdy $\alpha(1)=\beta(0)$, określamy
 Symbol $\alpha*\beta$ oznacza: najpierw $\alpha$,
 potem $\beta$.
 \end{definicja}
+
+Klasy homotopii dróg o ustalonych końcach są morfizmami grupoidu podstawowego; punktami są jego obiekty. Por. \atlasref{KAT-01::cat:ex:grupoid}{Teoria kategorii: przykłady grupoidów}.
 
 Homotopia względem końców jest relacją równoważności.
 Stała deformacja daje zwrotność, zamiana $t$ na $1-t$ daje
@@ -135,8 +152,44 @@ ale zachowuje oba punkty końcowe.}
 \label{fig:homotopia-drog}
 \end{figure}
 
+\paragraph{Interaktywna homotopia dróg.}
+Dla $s,t\in[0,1]$ rozważmy
+\[
+ H(s,t)=(t,(1-2s)\sin(\pi t)).
+\]
+Zmiana parametru $s$ deformuje drogę przy ustalonych
+końcach $(0,0)$ i $(1,0)$. Parametr $t$ wskazuje punkt
+na aktualnej drodze.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+t = np.linspace(0,1,101)
+y = np.sin(np.pi*t)
+fig = go.Figure()
+for sign,name in [(1,"Initial"),(-1,"Final")]:
+    fig.add_scatter(x=t,y=sign*y,mode="lines",
+        line=dict(dash="dash"),name=name)
+fig.add_scatter(x=t,y=y,mode="lines",name="H")
+fig.add_scatter(x=[0,1],y=[0,0],
+    mode="markers",name="Endpoints")
+fig.add_scatter(x=[.5],y=[1],
+    mode="markers",name="H(s,0.5)")
+steps = []
+for s in np.linspace(0,1,101):
+    steps.append(dict(label=f"{s:.2f}",method="restyle",
+        args=[dict(y=[(1-2*s)*y,[1-2*s]]),[2,4]]))
+fig.update_layout(xaxis=dict(range=[-.15,1.15]),
+    yaxis=dict(range=[-1.2,1.2],scaleanchor="x"),
+    sliders=[dict(active=0,steps=steps)])
+fig.write_html("at_04_homotopy.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
 \begin{lemat}[Zmiana prędkości nie zmienia klasy]
 \label{lem:reparametr-drogi}
+Niech $X$ będzie przestrzenią topologiczną,
+a $\alpha:I\to X$ drogą.
 Jeśli $r:I\to I$ jest ciągła, niemalejąca
 i spełnia $r(0)=0$, $r(1)=1$, to
 $\alpha\circ r$ jest homotopijna z $\alpha$
@@ -153,6 +206,8 @@ daje $\alpha$, a końce pozostają stałe.
 
 \begin{twierdzenie}[Grupa podstawowa]
 \label{thm:grupa-podstawowa}
+Niech $X$ będzie przestrzenią topologiczną,
+a $x_0\in X$.
 Klasy homotopii pętli opartych w $x_0$,
 z działaniem $[\alpha][\beta]=[\alpha*\beta]$,
 tworzą grupę $\pi_1(X,x_0)$.
@@ -212,8 +267,10 @@ z $f(x_0)=y_0$ wyznacza homomorfizm
  f_*:\pi_1(X,x_0)\to\pi_1(Y,y_0),
  \qquad [\alpha]\mapsto[f\circ\alpha].
 \]
-Zachodzi $(gf)_*=g_*f_*$ i
-$(\id_X)_*=\id$. Homotopia odwzorowań
+Jeśli $g:(Y,y_0)\to(Z,z_0)$ jest ciągłe
+i zachowuje punkty bazowe, to $(gf)_*=g_*f_*$.
+Ponadto $(\id_X)_*=\id$.
+Homotopia odwzorowań
 utrzymująca $x_0$ w $y_0$ daje
 równe homomorfizmy. Jeśli
 $u$ jest drogą od $x_0$ do $x_1$,
@@ -238,8 +295,10 @@ Odwrotność stanowi $b_{\bar u}$.
 
 \begin{wniosek}[Niezmienniczość grupy podstawowej]
 \label{cor:pi1-homotopia}
-Jeśli $f\simeq g:X\to Y$ przez homotopię
-$H$, a $u(t)=H(x_0,t)$ prowadzi od
+Niech $X,Y$ będą przestrzeniami topologicznymi
+i niech $x_0\in X$. Jeśli ciągłe odwzorowania
+$f,g:X\to Y$ są homotopijne przez $H:X\times I\to Y$,
+a $u(t)=H(x_0,t)$ prowadzi od
 $f(x_0)$ do $g(x_0)$, to
 $g_*=b_u\circ f_*$. Każda równoważność
 homotopijna $f:X\to Y$ daje więc
@@ -294,6 +353,9 @@ stałej, nie ruszając punktu bazowego.
 \section{Nakrycia: lokalnie wiele kopii jednej przestrzeni}
 \label{sec:nakrycia}
 
+\noindent\emph{Powiązania tematyczne w Bibliotece matematycznej:} \atlasref{AA-03::aa:def:orbita-stabilizator}{AA-03: orbity i stabilizatory działań grup}.
+
+
 Nakrycie przypomina nałożenie kilku arkuszy
 na tę samą małą okolicę. Gdy idziemy po bazie,
 wybranie początkowego arkusza jednoznacznie
@@ -302,6 +364,7 @@ Po zamkniętej drodze możemy wrócić na inny arkusz.
 
 \begin{definicja}[Nakrycie i arkusze]
 \label{def:nakrycie}
+Niech $E,X$ będą przestrzeniami topologicznymi.
 Surjekcja ciągła $p:E\to X$ jest \emph{nakryciem},
 jeśli każdy $x\in X$ ma otwarte otoczenie $U$
 takie, że
@@ -315,7 +378,10 @@ otwartymi podzbiorami $E$, a ograniczenia $p|_{V_\lambda}$
 są homeomorfizmami.
 Takie $U$ nazywamy \emph{równomiernie nakrytym},
 a $V_\lambda$ \emph{arkuszami}.
-Włókno $p^{-1}(x)$ jest dyskretne.
+Włókno $p^{-1}(x)$ jest dyskretne: dla każdego jego punktu
+$e$ arkusz $V_\lambda$ nad równomiernie nakrytym otoczeniem $x$
+zawierający $e$ przecina włókno dokładnie w $\{e\}$,
+gdyż $p|_{V_\lambda}$ jest różnowartościowe.
 \end{definicja}
 
 \begin{przyklad}[Prosta nad okręgiem]
@@ -332,8 +398,18 @@ Wtedy $p^{-1}(U)=\coprod_{k\in\Z}(J+k)$.
 Włókno nad $1$ to $\Z$.
 Podobnie $q_m:S^1\to S^1$, $q_m(z)=z^m$,
 jest $m$-krotnym nakryciem dla $m\geq1$.
-Dwukrotne nakrycie $\operatorname{Spin}(n)
-\to\mathrm{SO}(n)$ pojawiło się już w teorii grup Spin.
+Rzeczywiście, dla punktu $w=e^{2\pi i t_0}$
+wybieramy $\varepsilon<1/(2m)$ i łuk
+$U=\{e^{2\pi i t}:|t-t_0|<\varepsilon\}$.
+Jego przeciwobraz składa się z $m$ rozłącznych łuków
+o argumentach $(t+k)/m$, $k=0,\ldots,m-1$,
+a na każdym z nich $q_m$ jest homeomorfizmem
+na $U$. Dzięki temu liczba arkuszy jest
+widoczna bez odwoływania się do samego rysunku.
+Innym przykładem, którego konstrukcja należy do teorii grup
+Spin w geometrii różniczkowej, jest dwukrotne nakrycie
+$\operatorname{Spin}(n)\to\mathrm{SO}(n)$ dla $n\geq2$.
+Nie korzystamy z niego w poniższych dowodach.
 \end{przyklad}
 
 \begin{figure}[!htbp]
@@ -380,6 +456,43 @@ Pokazano fragment linii śrubowej, która biegnie dalej
 w obie strony.}
 \label{fig:nakrycie-okragu}
 \end{figure}
+
+\paragraph{Interaktywne podnoszenie drogi.}
+Dla nakrycia $p(t)=e^{2\pi it}$ droga
+$\gamma(t)=p(t)$ ma podniesienie $\widetilde\gamma(t)=t$
+rozpoczynające się w zerze. Po każdym pełnym obiegu
+okręgu podniesienie przesuwa się o jednostkę.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+a = np.linspace(0,2*np.pi,181)
+fig = go.Figure()
+fig.add_scatter(x=np.cos(a),y=1.5+np.sin(a),
+    mode="lines",name="S1")
+fig.add_scatter(x=[-2,2],y=[-1,-1],
+    mode="lines",name="R")
+fig.add_scatter(x=list(range(-2,3)),y=[-1]*5,
+    mode="markers",name="Fiber over 1")
+fig.add_scatter(x=[0],y=[-1],
+    mode="markers",name="Lift")
+fig.add_scatter(x=[1],y=[1.5],
+    mode="markers",name="Image")
+fig.add_scatter(x=[0,1],y=[-1,1.5],
+    mode="lines",line=dict(dash="dot"),
+    showlegend=False)
+steps = []
+for t in np.linspace(-2,2,401):
+    x,y = np.cos(2*np.pi*t),1.5+np.sin(2*np.pi*t)
+    steps.append(dict(label=f"{t:.2f}",method="restyle",
+        args=[dict(x=[[t],[x],[t,x]],
+                   y=[[-1],[y],[-1,y]]),[3,4,5]]))
+fig.update_layout(xaxis=dict(range=[-2.3,2.3]),
+    yaxis=dict(range=[-1.5,2.8],scaleanchor="x"),
+    sliders=[dict(active=200,steps=steps)])
+fig.write_html("at_04_covering.html", include_plotlyjs=True)
+\end{lstlisting}
+
 
 W poniższych dowodach użyjemy \emph{liczby Lebesgue'a}:
 dla otwartego pokrycia zwartej przestrzeni metrycznej istnieje
@@ -441,25 +554,53 @@ chwil zgodności jest zatem otwarty
 i domknięty w spójnym $I$ oraz
 zawiera $0$, co daje jednoznaczność.
 
-\emph{Homotopia.} Pokrycie $I^2$ zbiorami
-$H^{-1}(U)$ ma liczbę Lebesgue'a.
-Dzielimy kwadrat na skończoną siatkę
-małych prostokątów, z których każdy ma
-obraz w jednym równomiernie nakrytym $U$.
-Na dolnej krawędzi mamy zadaną drogę.
-Podnosimy prostokąty kolejno od dołu i
-od lewej: na każdym wybieramy arkusz
-zawierający już ustalony obraz jego narożnika
-i stosujemy $(p|_V)^{-1}\circ H$.
-Na wspólnej krawędzi oba wzory są
-podniesieniami tej samej drogi i zgadzają
-się w narożniku, więc na mocy (a) są równe.
-Skończone sklejanie daje ciągłą
-$\widetilde H$; lokalna jednoznaczność
-na spójnym $I^2$ daje jej jedyność.
-Jeśli $H(0,t)$ albo $H(1,t)$ jest stała,
-jej podniesienie leży w dyskretnym włóknie,
-więc też jest stałe.
+\emph{Homotopia.} Niech
+$\eta:I\to E$ będzie zadanym podniesieniem
+drogi $s\mapsto H(s,0)$. Dla każdego $s\in I$
+stosujemy część (a) do drogi $t\mapsto H(s,t)$,
+z początkiem $\eta(s)$. Otrzymujemy jednoznacznie
+określone punkty $\widetilde H(s,t)$; pozostaje
+udowodnić ich wspólną ciągłość względem $(s,t)$.
+
+Ustalmy $s_0\in I$. Wybierzmy podział
+$0=t_0<\cdots<t_N=1$ i równomiernie nakryte
+otwarte zbiory $U_j\subseteq X$ tak, aby
+$H(\{s_0\}\times[t_{j-1},t_j])\subseteq U_j$.
+Istnienie takiego podziału wynika z liczby
+Lebesgue'a dla przeciwobrazów tych zbiorów
+na odcinku pionowym. Z ciągłości $H$
+i zwartości poszczególnych przedziałów
+wynika, że istnieje otwarte otoczenie
+$J$ punktu $s_0$ w $I$ takie, że
+$H(J\times[t_{j-1},t_j])\subseteq U_j$
+dla wszystkich $j$.
+
+Niech $V_1$ będzie arkuszem nad $U_1$
+zawierającym $\eta(s_0)$. Ponieważ $\eta$
+jest ciągła, po zmniejszeniu $J$ mamy
+$\eta(J)\subseteq V_1$. Z jednoznaczności
+podnoszenia drogi dostajemy
+$\widetilde H(s,t)=(p|_{V_1})^{-1}(H(s,t))$
+dla $(s,t)\in J\times[t_0,t_1]$,
+zatem $\widetilde H$ jest tam ciągła.
+Jej wartości wzdłuż $t=t_1$ zależą ciągle od $s$.
+Wybieramy arkusz $V_2$ nad $U_2$
+zawierający $\widetilde H(s_0,t_1)$
+i ponownie zmniejszamy $J$, aby
+$\widetilde H(s,t_1)\in V_2$ dla wszystkich $s\in J$.
+Ten sam wzór z $(p|_{V_2})^{-1}$
+zapewnia ciągłość na następnym prostokącie.
+Po skończenie wielu powtórzeniach
+otrzymujemy ciągłość na $J\times I$,
+korzystając z lematu o sklejaniu.
+Ponieważ $s_0$ był dowolny, $\widetilde H$
+jest ciągła na całym $I^2$.
+Jej jednoznaczność wynika z części (a),
+stosowanej do każdej drogi pionowej.
+Jeśli $H$ zachowuje końce dróg, to
+$t\mapsto\widetilde H(0,t)$ i
+$t\mapsto\widetilde H(1,t)$ mają obrazy
+w dyskretnych włóknach, więc są stałe.
 \end{proof}
 
 Stąd $p_*:\pi_1(E,e_0)\to\pi_1(X,p(e_0))$
@@ -471,9 +612,11 @@ włóknie i jest stała.
 
 \begin{twierdzenie}[Kryterium podnoszenia odwzorowań]
 \label{thm:kryterium-podnoszenia}
-Niech $Y$ będzie łukowo spójna i lokalnie
-łukowo spójna, $f:Y\to X$ ciągła,
-$p:E\to X$ nakryciem, a $p(e_0)=f(y_0)$.
+Niech $Y$ będzie łukowo spójną i lokalnie
+łukowo spójną przestrzenią topologiczną,
+$y_0\in Y$, $f:Y\to X$ odwzorowaniem ciągłym,
+$p:E\to X$ nakryciem oraz $e_0\in E$
+punktem spełniającym $p(e_0)=f(y_0)$.
 Istnieje ciągła $\widetilde f:Y\to E$
 z $p\widetilde f=f$ i
 $\widetilde f(y_0)=e_0$ wtedy i tylko wtedy, gdy
@@ -566,6 +709,67 @@ homotopijnie równoważne. Obliczenie
 $\pi_1(S^{n})=0$ dla $n\geq2$
 wyniknie niżej z twierdzenia van Kampena.
 
+\begin{przyklad}[Nakrycie o $m$ arkuszach bez globalnego przekroju]
+\label{prz:nakrycie-m-arkuszy}
+Dla $m\geq2$ rozważmy
+$q_m:S^1\to S^1$, $q_m(z)=z^m$,
+z Przykładu~\ref{prz:exp-nakrycie}.
+Włókno nad $1$ ma dokładnie $m$ punktów:
+$e^{2\pi i k/m}$, $k=0,\ldots,m-1$.
+Pod względem grupy podstawowej
+$q_m$ indukuje mnożenie przez $m$:
+\[
+ (q_m)_*:\pi_1(S^1,1)\cong\Z
+ \longrightarrow\pi_1(S^1,1)\cong\Z,
+ \qquad k\longmapsto mk.
+\]
+Istotnie, generator $k=1$ ma reprezentanta
+$\gamma(s)=e^{2\pi i s}$, a
+$q_m\gamma(s)=e^{2\pi i ms}$ ma liczbę owinięć $m$,
+co udowodniliśmy w
+Twierdzeniu~\ref{thm:pi1-okragu}.
+Zatem obraz $(q_m)_*$ to podgrupa
+$m\Z\subseteq\Z$, której indeks wynosi $m$.
+
+Wykażmy, że dla $m\geq2$ nie istnieje
+ciągły \emph{globalny przekrój}
+$t:S^1\to S^1$, czyli odwzorowanie spełniające
+$q_m\circ t=\id_{S^1}$.
+Gdyby istniał, mielibyśmy $t(1)\in q_m^{-1}(1)$.
+Mnożąc $t$ przez odpowiedni pierwiastek $m$-tego
+stopnia z jedności, możemy założyć $t(1)=1$,
+bez zmiany warunku $q_m t=\id$.
+Po zastosowaniu funktorialności grupy podstawowej
+otrzymalibyśmy
+$(q_m)_*\circ t_*=\id_{\Z}$.
+Lewa strona wysyła każdy element na wielokrotność $m$,
+więc nie może przyjąć wartości $1$.
+Sprzeczność. Nakrycie jest lokalnie trywialne,
+lecz nie posiada globalnego przekroju.
+\end{przyklad}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \draw[manifoldred,thick] (0,0) circle (1);
+  \draw[manifoldblue,thick] (6,0) circle (1);
+  \draw[->,manifoldred,very thick]
+    ({cos(20)},{sin(20)}) arc[start angle=20,end angle=125,radius=1];
+  \draw[->,manifoldblue,very thick]
+    ({6+cos(20)},{sin(20)}) arc[start angle=20,end angle=125,radius=1];
+  \draw[->,thick] (1.35,0)--(4.65,0)
+       node[midway,above] {$q_m(z)=z^m$};
+  \node[below=5pt] at (0,-1) {nakrycie: $S^1$};
+  \node[below=5pt] at (6,-1) {baza: $S^1$};
+  \node[align=center] at (3,-1.3)
+       {$\pi_1:\ \Z\xrightarrow{\ \cdot m\ }\Z$};
+\end{tikzpicture}
+\caption{Nakrycie $m$-krotne okręgu. Obraz generatora
+grupy podstawowej jest równy $m$, a brak globalnego przekroju
+wynika z faktu, że mnożenie przez $m$ nie jest surjekcją dla $m\geq2$.}
+\label{fig:nakrycie-m-arkuszy}
+\end{figure}
+
 \begin{definicja}[Lokalna spójność i warunek półlokalny]
 \label{def:semilokalnie-prosto-spojna}
 Przestrzeń $X$ jest \emph{lokalnie łukowo spójna},
@@ -589,8 +793,8 @@ może w ogóle nie istnieć.
 
 \begin{twierdzenie}[Konstrukcja nakrycia uniwersalnego]
 \label{thm:uniwersalne-nakrycie}
-Jeśli $X$ jest łukowo spójna, lokalnie
-łukowo spójna i półlokalnie jednospójna,
+Jeśli przestrzeń topologiczna $X$ jest łukowo spójna,
+lokalnie łukowo spójna i półlokalnie jednospójna,
 to ma nakrycie $q:\widetilde X\to X$
 z jednospójną przestrzenią $\widetilde X$.
 \end{twierdzenie}
@@ -602,7 +806,7 @@ homotopie zachowują oba końce.
 Definiujemy $q([\gamma])=\gamma(1)$.
 Istnieje baza otwartych łukowo spójnych
 zbiorów $U\subseteq X$, w których
-każda pętla jest zerowa po włączeniu do $X$:
+każda pętla jest zerowa po zanurzeniu do $X$:
 najpierw wybieramy otoczenie z warunku
 półlokalnego, następnie w nim małe
 łukowo spójne otoczenie z lokalnej
@@ -725,17 +929,25 @@ podgrup $\pi_1(X,x_0)$.
 \section{Twierdzenie van Kampena i pierwsze obliczenia}
 \label{sec:van-kampen}
 
+\noindent\emph{Powiązania tematyczne w Bibliotece matematycznej:} \atlasref{AA-07::aa:def:presentation}{AA-07: prezentacje grup}; \atlasref{KAT-07::def:pushout}{KAT-07: własność uniwersalna pushoutu}.
+
+
 Nakrycie okręgu mierzy jedną liczbę owinięć.
 Gdy przestrzeń składa się z kilku części,
 potrzebujemy sposobu łączenia informacji
 o pętlach w tych częściach.
 
+\noindent\emph{Porównanie w Bibliotece matematycznej:} \atlasref{DG-07::thm:van-kampen}{DG-07: twierdzenie van Kampena dla dwóch zbiorów otwartych}.
+
 \begin{twierdzenie}[van Kampen: dwa otwarte zbiory]
 \label{thm:van-kampen}
-Niech $X=U\cup V$, gdzie $U,V$ są otwarte,
-łukowo spójne, a $U\cap V$ jest łukowo
-spójne i zawiera $x_0$. Jeśli
-$G_U=\pi_1(U,x_0)$, $G_V=\pi_1(V,x_0)$
+Niech $X$ będzie przestrzenią topologiczną
+oraz $X=U\cup V$, gdzie $U,V$ są otwarte
+i łukowo spójne, a $U\cap V$ jest łukowo
+spójne i zawiera wybrany punkt $x_0$.
+Niech $i_U:U\cap V\hookrightarrow U$ i
+$i_V:U\cap V\hookrightarrow V$ będą zanurzeniami.
+Jeśli $G_U=\pi_1(U,x_0)$, $G_V=\pi_1(V,x_0)$
 oraz $G_0=\pi_1(U\cap V,x_0)$, to
 \[
  \pi_1(X,x_0)\cong
@@ -744,9 +956,11 @@ oraz $G_0=\pi_1(U\cap V,x_0)$, to
  (i_U)_*(h)(i_V)_*(h)^{-1}:h\in G_0
  \right\rangle\!\right\rangle.
 \]
-W iloczynie wolnym $G_U*G_V$ każde słowo ma postać zredukowaną:
-niepuste słowa mają niejednostkowe litery z obu grup
-występujące naprzemiennie. Przy mnożeniu sklejamy słowa,
+W iloczynie wolnym $G_U*G_V$ każdy element ma jednoznaczną
+postać słowa zredukowanego: jego litery są niejednostkowymi
+elementami czynników $G_U$ lub $G_V$, a dwie kolejne litery
+należą do różnych czynników. Słowo może składać się
+z jednej litery, więc nie musi zawierać obu czynników. Przy mnożeniu sklejamy słowa,
 mnożymy sąsiednie litery należące do tego samego czynnika i usuwamy
 jedynki; słowo puste jest jedynką. Każda para homomorfizmów
 z $G_U,G_V$ do jednej grupy przedłuża się jednoznacznie przez
@@ -756,7 +970,7 @@ oznacza najmniejszą podgrupę normalną
 zawierającą wskazane relacje.
 \end{twierdzenie}
 \begin{proof}
-Włączenia $U,V\hookrightarrow X$
+Zanurzenia $U,V\hookrightarrow X$
 określają homomorfizm
 $\Phi:G_U*G_V\to\pi_1(X,x_0)$.
 Pętla w $U\cap V$ daje ten sam obraz
@@ -811,6 +1025,16 @@ od $x_0$ do $F(z)$. Jeśli $F(z)\in U\cap V$, wybieramy ją
 w przecięciu; jeśli $F(z)$ należy tylko do jednego zbioru,
 wybieramy drogę w tym zbiorze. Jest to możliwe dzięki założeniom
 o łukowej spójności. Przy $F(z)=x_0$ wybieramy drogę stałą.
+W szczególności na obu końcach każdej litery słowa złożonej
+z pętli opartych w $x_0$ drogi pomocnicze są stałe.
+Jeśli po zagęszczeniu siatki fragment dolnego boku należący
+do litery z $G_U$ styka się z prostokątem oznaczonym $V$,
+obraz tego fragmentu leży w $U\cap V$:
+jest częścią wyjściowej pętli w $U$ i równocześnie
+brzegu prostokąta o obrazie w $V$.
+Relacja z przecięcia pozwala wtedy odczytać ten fragment
+po stronie $U$ bez zmiany elementu ilorazu. To samo dotyczy
+zamiany ról $U$ i $V$.
 
 Zorientowanej krawędzi $e:z\to w$ przypisujemy klasę
 $[\mu_z*(F|_e)*\bar\mu_w]$ w grupie zbioru zawierającego
@@ -822,7 +1046,7 @@ Odwrócenie krawędzi daje element odwrotny.
 
 Iloczyn czterech elementów wokół jednego prostokąta jest jedynką:
 drogi pomocnicze skracają się parami, a jego brzeg jest homotopijny
-do stałej we właściwym $U$ lub $V$, przez mapę $F$ na tym prostokącie.
+do stałej we właściwym $U$ lub $V$, przez odwzorowanie $F$ na tym prostokącie.
 Możemy zatem zastępować dwa kolejne boki prostokąta pozostałymi
 dwoma, z tymi samymi końcami, bez zmiany elementu ilorazu.
 Przesuwając tak łamaną po kolejnych prostokątach, wiersz po wierszu,
@@ -832,8 +1056,12 @@ każdej pierwotnej litery skracają się w jej grupie, a przy końcach
 liter są stałe. Odtwarzamy więc dokładnie wyjściowe słowo,
 które okazało się jedynką w ilorazie. Każdy krok używał tylko
 relacji wewnątrz obu grup i relacji pochodzących z przecięcia.
-Stąd $\ker\Phi$ zawiera się w
-wskazanym domknięciu normalnym relacji, co kończy dowód.
+Zatem $\ker\Phi$ zawiera się we wskazanej podgrupie normalnej
+$N$. Odwrotna inkluzja $N\subseteq\ker\Phi$ wynika
+z pierwszego akapitu i normalności jądra. Ponieważ $\Phi$
+jest surjektywny, indukowane odwzorowanie
+$(G_U*G_V)/N\to\pi_1(X,x_0)$ ma trywialne jądro
+i jest surjektywne. To dowodzi postulowanego izomorfizmu.
 \end{proof}
 
 \begin{przyklad}[Dwa okręgi złączone w punkcie]
@@ -842,12 +1070,20 @@ Niech $X=S^1_a\vee S^1_b$.
 Wybierzmy na każdym okręgu po jednym
 punkcie różnym od punktu sklejenia
 $x_0$. Usuwając punkt z drugiego
-okręgu, otrzymujemy otwarty $U$
-retrakcyjny na $S^1_a$; analogicznie
-$V$ retrakcyjny na $S^1_b$.
-Przecięcie $U\cap V$ jest ściągalne
-(to dwa otwarte łuki spotykające się
-w $x_0$). Wobec tego
+okręgu, otrzymujemy otwarty $U$ składający się z $S^1_a$
+i otwartego łuku drugiego okręgu, sklejonych w $x_0$.
+Ten łuk jest homeomorficzny z $\R$; wybieramy homeomorfizm
+wysyłający $x_0$ na $0$ i w tej współrzędnej stosujemy
+deformację $s\mapsto(1-t)s$. Na całym $S^1_a$
+pozostawiamy identyczność. Obie części są domknięte w $U$
+i ich deformacje zgadzają się w $x_0$, więc lemat o sklejaniu
+daje silną retrakcję deformacyjną $U$ na $S^1_a$.
+Tak samo otrzymujemy otwarty $V$ i jego retrakcję na $S^1_b$.
+Przecięcie $U\cap V$ składa się z dwóch otwartych łuków
+sklejonych w $x_0$; jednoczesne zastosowanie powyższych
+deformacji na obu łukach daje homotopię do stałej w $x_0$.
+Zatem $U,V,U\cap V$ są łukowo spójne, a przecięcie
+ma trywialną grupę podstawową. Wobec tego
 \[
  \pi_1(S^1\vee S^1,x_0)
  \cong\Z*\Z=:F(a,b).
@@ -864,9 +1100,15 @@ $V=S^n\setminus\{S\}$, gdzie $N,S$
 są biegunami, są homeomorficzne
 z $\R^n$, więc mają trywialne
 grupy podstawowe. Ich przecięcie
-jest łukowo spójne: deformuje się
-na równik $S^{n-1}$, który jest
-łukowo spójny dla $n-1\geq1$.
+jest łukowo spójne. Każdy jego punkt zapisuje się jednoznacznie
+jako $(\sqrt{1-h^2}\,v,h)$, gdzie $v\in S^{n-1}$
+i $h\in(-1,1)$. Ten wzór i odwrotność
+$(x,h)\mapsto(x/\sqrt{1-h^2},h)$ są ciągłe.
+Przecięcie jest zatem homeomorficzne z
+$S^{n-1}\times(-1,1)$. Deformacja $(v,h)\mapsto(v,(1-t)h)$
+ściąga drugi czynnik do zera, pozostawiając równik nieruchomy.
+Ponieważ $n-1\geq1$, sfera $S^{n-1}$ jest łukowo spójna,
+więc łukowo spójne jest także przecięcie.
 Twierdzenie~\ref{thm:van-kampen}
 daje $\pi_1(S^n)=0$.
 Stąd $\pi_1(\R^{n+1}\setminus\{0\})=0$
@@ -969,11 +1211,19 @@ Pracujemy w $n$-wymiarowej płaszczyźnie
 afinicznej $P=\{\sum t_i=1\}$.
 Środek $c=(1/(n+1),\ldots,1/(n+1))$
 leży we wnętrzu. Każdy promień z $c$
-w $P$ przecina brzeg dokładnie raz:
-nierówności $t_i\geq0$ wyznaczają
-na nim odcinek od $c$ do pierwszej
-ściany, na której pewna współrzędna
-staje się zerem.
+w $P$ przecina brzeg dokładnie raz.
+Istotnie, dla wektora jednostkowego $u=(u_0,\ldots,u_n)$
+równoległego do $P$ mamy $\sum_{i=0}^n u_i=0$.
+Co najmniej jedna współrzędna $u_i$ jest ujemna,
+gdyż $u\ne0$. Punkt $c+\lambda u$, $\lambda\geq0$,
+należy do sympleksu dokładnie wtedy, gdy
+\[
+ 0\leq\lambda\leq
+ \min_{i:\,u_i<0}\frac{1}{(n+1)(-u_i)}.
+\]
+Przy równości co najmniej jedna współrzędna
+staje się zerem, a wcześniej wszystkie są dodatnie.
+Otrzymujemy jedyny punkt brzegu na danym promieniu.
 Przypisanie punktowi brzegowemu
 $x$ kierunku $(x-c)/\|x-c\|$
 jest ciągłą bijekcją
@@ -1016,14 +1266,18 @@ skończonych kompleksów; ich realizacje są zwarte. Triangulacje
 przestrzeni niezwartych wymagają dopuszczenia nieskończenie wielu sympleksów.
 \end{definicja}
 
-W tej definicji dwie różne ściany
-mają dokładnie to wspólne, co
-wynika ze wspólnych wierzchołków.
+W tej definicji przecięcie dwóch geometrycznych sympleksów
+jest realizacją zbioru ich wspólnych wierzchołków
+(lub zbiorem pustym): dodatnie współrzędne punktu przecięcia
+muszą odpowiadać wierzchołkom należącym do obu sympleksów.
+Odwrotnie, każdy punkt o takich współrzędnych należy do obu.
 Na przykład trzy krawędzie
 $[v_0,v_1]$, $[v_1,v_2]$,
-$[v_2,v_0]$, bez wnętrza trójkąta,
-realizują okrąg. Po dodaniu
-$[v_0,v_1,v_2]$ otrzymujemy dysk.
+$[v_2,v_0]$, wraz z wierzchołkami, ale bez wnętrza trójkąta,
+tworzą brzeg $\Delta^2$, homeomorficzny z $S^1$
+na mocy Stwierdzenia~\ref{prop:brzeg-sympleksu}.
+Po dodaniu
+$[v_0,v_1,v_2]$ otrzymujemy cały $\Delta^2$, a więc dysk.
 Słowo \emph{podkompleks} jest
 ważniejsze niż dowolny podzbiór:
 zawiera wraz z sympleksem
@@ -1095,7 +1349,7 @@ $c$) oraz dwa $2$-sympleksy. Porządkujemy ich wierzchołki jako
 $((0,0),(0,1),(1,1))$ i $((0,0),(1,0),(1,1))$.
 Oba porządki nadają krawędziom poziomym kierunek w prawo,
 pionowym w górę, a przekątnej kierunek od $(0,0)$ do $(1,1)$.
-Mapy ścian są zatem zgodne także z porządkiem wierzchołków.
+Odwzorowania ścian są zatem zgodne także z porządkiem wierzchołków.
 Iloraz jest homeomorficzny z
 $(\R/\Z)\times(\R/\Z)$:
 odwzorowanie $(s,t)\mapsto([s],[t])$
@@ -1176,12 +1430,12 @@ izolowany punkt, gdyż
 $S^{-1}=\varnothing$.
 \end{definicja}
 
-Naturalne włączenie $Y$ w przestrzeń dołączoną jest osadzeniem
+Naturalne odwzorowanie $Y$ do przestrzeni dołączonej jest zanurzeniem
 na zbiór domknięty. Dla każdego domkniętego $F\subseteq Y$
 przeciwobraz jego obrazu w $Y\sqcup D^n$ jest równy
 $F\sqcup\varphi^{-1}(F)$ i jest domknięty; dotyczy to również $F=Y$.
 Ponieważ na punktach $Y$ nie wprowadzamy nowych utożsamień,
-dostajemy zamknięte osadzenie. Wnętrze $D^n$ jest natomiast
+dostajemy zanurzenie o domkniętym obrazie. Wnętrze $D^n$ jest natomiast
 otwartym zbiorem nasyconym, bez żadnych utożsamień, więc przechodzi
 homeomorficznie na otwartą komórkę $e^n$.
 
@@ -1285,10 +1539,14 @@ na wszystkich domkniętych komórkach.
 
 \begin{stwierdzenie}[Sympleksy dają komórki]
 \label{prop:sympleksy-cw}
-Skończony kompleks symplicjalny i
-skończony $\Delta$-kompleks są
-CW-kompleksami: ich otwarte komórki
-to obrazy wnętrz sympleksów.
+Niech $K$ będzie skończonym kompleksem
+symplicjalnym, a $X$ przestrzenią
+skończonego $\Delta$-kompleksu.
+Wtedy realizacja geometryczna $|K|$
+oraz przestrzeń $X$ są CW-kompleksami.
+Ich otwarte komórki to odpowiednio
+wnętrza geometrycznych sympleksów
+oraz obrazy wnętrz sympleksów charakterystycznych.
 \end{stwierdzenie}
 \begin{proof}
 Indukujemy po wymiarze. Szkielet
@@ -1399,7 +1657,7 @@ a nie komórka przestrzeni wynikowej.
 \end{tikzpicture}
 \caption{Struktura CW sfery: $D^2$ dołączamy do
 punktu $v$ odwzorowaniem stałym na całym brzegu;
-$q:D^2\to D^2/\partial D^2$ jest mapą ilorazową.
+$q:D^2\to D^2/\partial D^2$ jest odwzorowaniem ilorazowym.
 W powstałej sferze czerwony punkt to
 jedyne $e^0$, a cała pozostała powierzchnia
 to jedna otwarta komórka $e^2$.
@@ -1433,16 +1691,18 @@ sfery.
 
 \begin{twierdzenie}[Co robi dołączenie komórki z $\pi_1$?]
 \label{thm:pi1-dolaczenie-komorki}
-Niech $Y$ będzie łukowo spójna,
-a $X=Y\cup_\varphi D^n$.
-Jeśli $n=2$, po wyborze drogi od
-punktu bazowego do $\varphi(S^1)$
-grupa $\pi_1(X)$ jest ilorazem
-$\pi_1(Y)$ przez domknięcie normalne
-klasy pętli $\varphi$.
-Jeśli $n\geq3$, włączenie
+Niech $Y$ będzie łukowo spójną przestrzenią topologiczną,
+$y_0\in Y$, $n\geq2$ liczbą całkowitą,
+$\varphi:S^{n-1}\to Y$ odwzorowaniem ciągłym
+oraz $X=Y\cup_\varphi D^n$.
+Jeśli $n=2$, wybierzmy drogę $v$ z $y_0$ do
+$\varphi(1)$ i pętlę $\sigma(s)=e^{2\pi i s}$
+na $S^1$. Wówczas $\pi_1(X,y_0)$ jest ilorazem
+$\pi_1(Y,y_0)$ przez domknięcie normalne
+klasy $[v*(\varphi\circ\sigma)*\bar v]$.
+Jeśli $n\geq3$, zanurzenie
 $Y\hookrightarrow X$ wyznacza
-izomorfizm na $\pi_1$.
+izomorfizm grup podstawowych w punkcie $y_0$.
 \end{twierdzenie}
 \begin{proof}
 W dysku wybierzmy promień $r=\|x\|$.
@@ -1472,21 +1732,33 @@ Otwartość obu zbiorów sprawdzamy przed sklejeniem:
 przeciwobrazy $U$ to całe $Y$ i otwarty w $D^n$ pas $r>1/3$,
 a przeciwobraz $V$ to $r<2/3$, bez punktów $Y$.
 
-Twierdzenie~\ref{thm:van-kampen}
-z $G_V=1$ mówi, że $\pi_1(X)$
-jest ilorazem $\pi_1(U)\cong\pi_1(Y)$
-przez domknięcie normalne obrazu
-$\pi_1(U\cap V)$. Przy $n=2$
-generator $\pi_1(S^1)\cong\Z$
-po przejściu przez retrakcję
-$U\to Y$ staje się pętlą
-$\varphi$ (z uwzględnieniem
-drogi do punktu bazowego).
+Do zastosowania Twierdzenia~\ref{thm:van-kampen}
+wybieramy punkt bazowy $z$ reprezentowany przez
+$\tfrac12u_0$ w $U\cap V$, gdzie $u_0=(1,0,\ldots,0)$.
+Zbiór $U$ jest łukowo spójny dzięki retrakcji na łukowo
+spójne $Y$, a $V$ jest łukowo spójnym dyskiem otwartym.
+Pierścień $U\cap V$ jest łukowo spójny, jak sprawdziliśmy wyżej.
+Ponieważ $\pi_1(V,z)=1$, twierdzenie van Kampena
+daje iloraz $\pi_1(U,z)$ przez domknięcie normalne
+obrazu $\pi_1(U\cap V,z)$. Retrakcja $U\to Y$
+indukuje izomorfizm do $\pi_1(Y,\varphi(u_0))$.
+Przy $n=2$ generator grupy $\pi_1(U\cap V,z)\cong\Z$
+reprezentuje pętla $s\mapsto\tfrac12 e^{2\pi i s}$.
+Pod retrakcją jej obrazem jest $\varphi\circ\sigma$.
+Przenosimy bazę z $\varphi(1)$ do $y_0$ przez
+odwrotność drogi $v$ wskazanej w tezie;
+otrzymujemy klasę $[v*(\varphi\circ\sigma)*\bar v]$.
+Zmiana bazy jest izomorfizmem i zachowuje domknięcia normalne.
+Daje to iloraz w punkcie $y_0$ określony w tezie.
 Przy $n\geq3$ mamy
 $\pi_1(S^{n-1})=0$ z
 Przykładu~\ref{prz:pi1-sfera},
-więc nie pojawia się żadna
-relacja ani nowy generator.
+więc normalna podgrupa, przez którą dzielimy,
+jest trywialna. Zmiana bazy wzdłuż drogi z $y_0$
+do $z$ (najpierw w $Y$, potem promieniowo w pasie)
+oraz silna retrakcja $U$ na $Y$ pokazują, że
+otrzymany izomorfizm jest właśnie indukowany przez
+zanurzenie $Y\hookrightarrow X$ w punkcie $y_0$.
 \end{proof}
 
 \begin{przyklad}[Torus i powierzchnia rzutowa]

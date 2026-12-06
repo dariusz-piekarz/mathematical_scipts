@@ -1,0 +1,236 @@
+"""Bracket one authorized exchange with mandatory local snapshot checks.
+
+Internal integration seam, not a process launcher or authorization gate.
+Only a trusted supervisor may supply the socket, PID, paths, descriptors and
+pins. It must enforce hard termination, immutable host storage, library/IPC/
+device restrictions, model loading and required independent approval. These
+samples cannot prove continuous containment or the model actually loaded.
+No application adapter calls this module.
+"""
+from __future__ import annotations
+
+import hashlib
+import math
+import os
+from pathlib import Path
+import socket
+import stat
+import time
+from contextlib import ExitStack
+
+from backend import lean_cgroup as cgroup
+from backend import lean_local_artifact as artifact
+from backend import lean_local_inference_protocol as protocol
+from backend import lean_local_inference_transport as wire
+from backend import lean_local_network_namespace as network
+from backend import lean_local_process_identity as identity
+from backend import lean_local_runtime as runtime
+from backend import lean_local_store as store
+from backend import lean_local_tcp_peer as peer
+
+MAX_SOURCE_BYTES = 2 * 1024**2
+
+
+class _Blocked(Exception):
+    pass
+
+
+def _source_snapshot(path: Path, expected_sha256: str, deadline: float) -> tuple:
+    """No-follow traversal, bounded hashing and recheck of all held names."""
+    if (not isinstance(path, Path) or path.anchor != '/' or len(str(path)) > 4096
+            or '..' in path.parts or not 2 <= len(path.parts) <= 128
+            or not runtime._match(runtime._SHA, expected_sha256)):
+        raise _Blocked('source_binding_invalid')
+
+    def timely():
+        if time.monotonic() >= deadline:
+            raise _Blocked('inference_observation_timeout')
+
+    with ExitStack() as stack:
+        timely()
+        current = os.open('/', os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
+        stack.callback(os.close, current)
+        directories = []
+        for component in path.parts[1:-1]:
+            timely()
+            child = os.open(component, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+                            | os.O_CLOEXEC, dir_fd=current)
+            stack.callback(os.close, child)
+            directories.append((current, component, child))
+            current = child
+        timely()
+        before = os.stat(path.name, dir_fd=current, follow_symlinks=False)
+        if (not stat.S_ISREG(before.st_mode) or before.st_nlink != 1
+                or not 1 <= before.st_size <= MAX_SOURCE_BYTES):
+            raise _Blocked('source_file_invalid')
+        fd = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+                     | os.O_CLOEXEC, dir_fd=current)
+        stack.callback(os.close, fd)
+        snapshot = artifact._snapshot(before)
+        if artifact._snapshot(os.fstat(fd)) != snapshot:
+            raise _Blocked('source_changed')
+        digest = hashlib.sha256()
+        count = 0
+        while True:
+            timely()
+            chunk = os.read(fd, min(65536, MAX_SOURCE_BYTES + 1 - count))
+            if not chunk:
+                break
+            count += len(chunk)
+            if count > MAX_SOURCE_BYTES:
+                raise _Blocked('source_too_large')
+            digest.update(chunk)
+        if count != before.st_size or digest.hexdigest() != expected_sha256:
+            raise _Blocked('source_digest_changed')
+        if (artifact._snapshot(os.fstat(fd)) != snapshot
+                or artifact._snapshot(os.stat(path.name, dir_fd=current,
+                                              follow_symlinks=False)) != snapshot):
+            raise _Blocked('source_changed')
+        for parent, name, held in directories:
+            timely()
+            live, opened = os.stat(name, dir_fd=parent, follow_symlinks=False), os.fstat(held)
+            if not stat.S_ISDIR(live.st_mode) or (live.st_dev, live.st_ino) != (opened.st_dev, opened.st_ino):
+                raise _Blocked('source_directory_changed')
+        timely()
+        return snapshot
+
+
+def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
+                     expected_runtime_sha256: str, expected_manifest_sha256: str,
+                     model_root_fd: int, models_path: str,
+                     host_netns_fd: int, runtime_netns_fd: int,
+                     memory_group_path: Path, source_bindings: tuple,
+                     model_input: str, expected_profile_sha256: str,
+                     expected_input_sha256: str,
+                     outer_deadline: float | None = None) -> dict:
+    """Consume one socket; publish text only after matching post-checks.
+
+    source_bindings is a tuple of (absolute canonical Path, whole-file SHA).
+    The supervisor must derive it and input pins from the same fresh prepared
+    request, never from model output or arbitrary browser fields. Borrowed
+    directory/namespace descriptors are duplicated and remain caller-owned.
+    A pidfd holds process identity across checks; TCP ownership is sampled
+    only before sending, because the transport requires EOF afterward.
+    """
+    base = {'status': 'blocked', 'output_text': None, 'exchange_attempted': False,
+            'snapshots_match': False, 'peer_process_bound': False,
+            'execution_allowed': False, 'certificate': False}
+    if type(connection) is not socket.socket:
+        return {**base, 'error': 'inference_socket_required'}
+    started = time.monotonic()
+    try:
+        with ExitStack() as stack:
+            stack.callback(connection.close)
+            if not identity.supported():
+                raise _Blocked('process_platform_unsupported')
+            checked = runtime.validate_profile(raw_profile)
+            if checked['status'] != 'profile_validated':
+                raise _Blocked('profile_invalid')
+            if type(pid) is not int or not 1 <= pid <= 2**31 - 1:
+                raise _Blocked('invalid_process_id')
+            if not runtime._match(runtime._SHA, expected_runtime_sha256):
+                raise _Blocked('runtime_digest_required')
+            if (type(source_bindings) is not tuple or not 1 <= len(source_bindings) <= 16
+                    or any(type(pair) is not tuple or len(pair) != 2 for pair in source_bindings)
+                    or any(not isinstance(pair[0], Path) for pair in source_bindings)
+                    or len({str(pair[0]) for pair in source_bindings}) != len(source_bindings)):
+                raise _Blocked('source_bindings_required')
+            deadline = started + checked['profile']['limits']['timeout_seconds']
+            if outer_deadline is not None:
+                if type(outer_deadline) not in (int, float) or not math.isfinite(outer_deadline):
+                    raise _Blocked('invalid_deadline')
+                deadline = min(deadline, outer_deadline)
+
+            def timely():
+                if time.monotonic() >= deadline:
+                    raise _Blocked('inference_observation_timeout')
+
+            timely()
+            protocol.prepare_body(raw_profile, model_input,
+                                  expected_profile_sha256=expected_profile_sha256,
+                                  expected_input_sha256=expected_input_sha256)
+            timely()
+            pidfd = os.pidfd_open(pid, 0)
+            stack.callback(os.close, pidfd)
+            descriptors = []
+            for fd in (model_root_fd, host_netns_fd, runtime_netns_fd):
+                timely()
+                if type(fd) is not int or fd < 0:
+                    raise _Blocked('observation_descriptor_required')
+                held = os.dup(fd)
+                stack.callback(os.close, held)
+                descriptors.append(held)
+            root, host, target = descriptors
+
+            def guard():
+                timely()
+                if identity._exited(pidfd):
+                    raise _Blocked('process_exited')
+
+            def require(result, status):
+                guard()
+                if result.get('status') != status:
+                    raise _Blocked(result.get('error') or 'observation_failed')
+                return result
+
+            def snapshot():
+                guard()
+                sources = tuple(_source_snapshot(path, digest, deadline)
+                                for path, digest in source_bindings)
+                guard()
+                process = require(identity.verify_process_executable(
+                    raw_profile, pid=pid, expected_runtime_sha256=expected_runtime_sha256,
+                    outer_deadline=deadline), 'process_executable_snapshot_verified')
+                namespace = require(network.observe_network_namespace(
+                    raw_profile, pid=pid, host_netns_fd=host, runtime_netns_fd=target,
+                    outer_deadline=deadline), 'network_namespace_snapshot_observed')
+                memory = require(cgroup.observe_process_memory_group(
+                    pid, memory_group_path, checked['profile']['limits']['ram_mib'],
+                    cpu_equivalents=checked['profile']['limits']['cpu_threads'],
+                    outer_deadline=deadline), 'memory_group_snapshot_observed')
+                artifacts = require(store.verify_store(
+                    raw_profile, root_fd=root, models_path=models_path, require_read_only=True,
+                    expected_manifest_sha256=expected_manifest_sha256,
+                    outer_deadline=deadline), 'store_snapshot_verified')
+                if (artifacts.get('store_read_only_observed') is not True
+                        or artifacts.get('store_launch_path_observed') is not True):
+                    raise _Blocked('store_binding_required')
+                return (sources, process['process_executable_sha256'],
+                        process['process_executable_bytes'], process['process_executable_file_identity'],
+                        namespace['network_namespace_identity'], memory['memory_group_identity'],
+                        memory['memory_limit_bytes'], memory['cpu_quota_us'], memory['cpu_period_us'],
+                        artifacts['manifest_sha256'], artifacts['verified_blob_count'],
+                        artifacts['verified_bytes'], artifact._snapshot(os.fstat(root)))
+
+            before = snapshot()
+            descriptor = require(peer.observe_tcp_peer(raw_profile, connection, pid=pid,
+                                                       outer_deadline=deadline),
+                                 'peer_descriptor_snapshot_observed')
+            guard()
+            if tuple(_source_snapshot(path, digest, deadline)
+                     for path, digest in source_bindings) != before[0]:
+                raise _Blocked('source_changed_before_exchange')
+            guard()
+            base['exchange_attempted'] = True
+            received = wire.exchange_connected_response(
+                raw_profile, connection, model_input=model_input,
+                expected_profile_sha256=expected_profile_sha256,
+                expected_input_sha256=expected_input_sha256, outer_deadline=deadline)
+            guard()
+            if received.get('status') != 'untrusted_text_received':
+                raise _Blocked(received.get('error') or 'inference_reply_rejected')
+            if snapshot() != before:
+                raise _Blocked('inference_snapshots_changed')
+            if tuple(_source_snapshot(path, digest, deadline)
+                     for path, digest in source_bindings) != before[0]:
+                raise _Blocked('source_changed_after_exchange')
+            guard()
+        timely()
+        return {**base, **received, 'status': 'untrusted_text_with_snapshots',
+                'snapshots_match': True, 'peer_socket_inode': descriptor['peer_socket_inode'],
+                'peer_process_bound': False, 'execution_allowed': False,
+                'certificate': False, 'error': None}
+    except _Blocked as exc:
+        return {**base, 'error': str(exc)}
+    except (OSError, ValueError, OverflowError):
+        return {**base, 'error': 'inference_observation_io_or_input_error'}

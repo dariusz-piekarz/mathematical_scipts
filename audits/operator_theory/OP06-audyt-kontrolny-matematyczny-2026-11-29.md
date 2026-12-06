@@ -1,0 +1,3 @@
+# OP06 — kontrola matematyczna po dwóch czystych stabilizacjach, 29.11.2026
+
+Migawka 6f474b97ba4dae3394f70ad07e103908729d937c; blob 30848a46e28b30f03613691d8f0ac43e897b0c6c. Kontrola na podstawie ponownego odczytu oraz poprzednich pełnych odczytów tej samej wersji: nieuporządkowane sumy, Parseval, zupełność S2, skończone aproksymacje, ślad dodatni, rozkład polarny i norma wariacyjna, faktoryzacja, zupełność S1, cykliczność i norma przez ślady, diagonalne, operator całkowy i odwrotna reprezentacja, redukcja do ośrodkowych podprzestrzeni. Nie znaleziono nowej usterki wymagającej zmiany. Nie jest to recenzja zewnętrzna. Zachowano dwie czyste stabilizacje i wcześniejsze CI/PDF; nowego CI OP06 nie uruchomiono w tej kontroli. Migracja AF29 i odbiór globalny otwarte.

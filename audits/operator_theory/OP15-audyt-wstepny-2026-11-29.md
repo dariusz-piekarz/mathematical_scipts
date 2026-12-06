@@ -1,0 +1,5 @@
+# OP15 — audyt wstępny, 29.11.2026
+
+Migawka a363a93c1744bda36159058af1604e0549dd62ce. Źródło AF33 5c288110dfe19f938e73e6a00c181f9018655c6d; historyczne etykiety zachowane. Przeniesiono całkowanie nieograniczonych funkcji względem miary spektralnej, twierdzenie spektralne dla operatorów samosprzężonych z dziedziną i rezolwentą, widmo i nośnik, przykład mnożenia i różniczkowania oraz twierdzenie Stone'a zgodnie z planem migracji. Zastąpiono powtórzenie dowodu transformacji Cayleya odsyłaczem do OP08 i rachunku ograniczonego do OP14; doprecyzowano miarę obrazową i jej jednoznaczność. Nie rozszerzano na ogólną teorię półgrup ani nieograniczonych operatorów normalnych. Sprawdzono 7 etykiet, 15 wystąpień lokalnych odsyłaczy i 3 między skryptami; bilans środowisk poprawny. Kandydat nieaktywny, bez kompilacji, CI, PDF i pełnej kontroli archiwalnej.
+
+OP14: CI książki 46280530275 success, terminologia 46280530210 success, Atlas 46280530240 cancelled dla aktywacji 385b325c3dcf0d1fa48562f3b237ad7c3d4659d0. Kontrola wizualna otwarta.

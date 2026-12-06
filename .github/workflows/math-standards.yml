@@ -1,0 +1,26 @@
+name: Mathematical notation and terminology gate
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+  pull_request:
+    branches: [biblioteka-matematyczna-iteracja-6]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  standards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Test and enforce contextual standards
+        run: |
+          python tools/check_math_standards.py --self-test
+          python tools/check_math_standards.py --root . --report math-standards.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: math-standards
+          path: math-standards.json

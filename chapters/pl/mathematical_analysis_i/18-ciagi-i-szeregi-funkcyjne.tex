@@ -1,0 +1,913 @@
+% Projekt AM1, przed rozdziałem o funkcjach elementarnych.
+% Nie jest jeszcze częścią aktywnego tomu. Stabilizacja 0/2.
+\chapter{Ciągi i szeregi funkcyjne}
+\label{ma1:ch:function-series}
+
+W rozdziale \ref{ma1:ch:numerical-series} badaliśmy zbieżność
+szeregów liczbowych. Jeżeli ich wyrazy zależą od zmiennej, powstaje
+pytanie, czy sposób zbieżności jest jednakowy dla wszystkich
+argumentów i czy suma zachowuje własności wyrazów. Rozpatrujemy
+funkcje o wartościach w $\K$, gdzie $\K=\R$ lub $\K=\C$.
+Nie korzystamy z pochodnych, całek, funkcji wykładniczej ani
+trygonometrycznej. Teoria w przestrzeniach Banacha zostanie
+rozwinięta w analizie matematycznej II.
+
+\section{Zbieżność punktowa i jednostajna}
+
+\begin{definicja}
+\label{ma1:def:pointwise-uniform}
+Niech $X$ będzie zbiorem i $f_n,f:X\to\K$ dla $n\ge1$.
+Ciąg $(f_n)$ jest zbieżny punktowo do $f$, jeżeli
+\[
+ \forall x\in X\ \forall\varepsilon>0\ \exists N\ge1\
+ \forall n\ge N:\quad |f_n(x)-f(x)|<\varepsilon.
+\]
+Jest zbieżny jednostajnie do $f$ na $X$, jeżeli
+\[
+ \forall\varepsilon>0\ \exists N\ge1\ \forall n\ge N\
+ \forall x\in X:\quad |f_n(x)-f(x)|<\varepsilon.
+\]
+W drugim warunku indeks $N$ nie zależy od argumentu $x$.
+\end{definicja}
+Jednostajna zbieżność pociąga punktową, ponieważ dla ustalonego
+$x$ można użyć tego samego $N$. Jeżeli $f$ i $g$ są granicami punktowymi, to dla każdego
+$x\in X$ ciąg $(f_n(x))$ ma obie granice $f(x)$ i $g(x)$.
+Z jednoznaczności granicy ciągu liczbowego $f(x)=g(x)$,
+zatem $f=g$. Dla $X=\varnothing$
+obie własności zachodzą automatycznie; dalej przy obliczaniu
+supremum zakładamy $X\ne\varnothing$.
+
+\begin{twierdzenie}
+\label{ma1:thm:uniform-supremum}
+Dla $X\ne\varnothing$ niech
+\[
+ d_n=\sup_{x\in X}|f_n(x)-f(x)|\in[0,+\infty].
+\]
+Ciąg $(f_n)$ jest zbieżny jednostajnie do $f$ wtedy i tylko wtedy,
+gdy $d_n\to0$.
+\end{twierdzenie}
+\begin{proof}
+Przy jednostajnej zbieżności dla zadanej $\varepsilon>0$
+wybieramy $N$ odpowiadające dokładności $\varepsilon/2$.
+Dla $n\ge N$ mamy $d_n\le\varepsilon/2<\varepsilon$.
+W szczególności $d_n$ jest od pewnego indeksu skończone.
+Odwrotnie, jeżeli $d_n<\varepsilon$ dla $n\ge N$, to dla
+wszystkich $x\in X$ zachodzi
+$|f_n(x)-f(x)|\le d_n<\varepsilon$.
+\end{proof}
+Negacja jednostajnej zbieżności do ustalonej funkcji $f$
+oznacza, że istnieje $\varepsilon_0>0$ takie, że dla każdego
+$N$ można znaleźć $n\ge N$ oraz $x\in X$ z
+$|f_n(x)-f(x)|\ge\varepsilon_0$. W szczególności wystarczy
+znaleźć taki ciąg argumentów dla wszystkich dostatecznie
+dużych $n$.
+
+\begin{przyklad}[Potęgi na różnych przedziałach]
+\label{ma1:ex:function-powers}
+Niech $f_n(x)=x^n$ na $[0,1]$. Dla $0\le x<1$ ciąg
+geometryczny dąży do zera, natomiast $f_n(1)=1$.
+Granica punktowa jest więc równa $0$ na $[0,1)$ i $1$ w
+punkcie $1$. Na $[0,1]$ dla $x<1$ błąd jest równy $x^n$,
+a w $1$ jest zerowy. Supremum błędu wynosi $1$ dla każdego
+$n$, ponieważ $x^n\to1$ przy $x\to1^-$.
+Nie ma zbieżności jednostajnej. Także na $[0,1)$
+zbieżność do zera nie jest jednostajna.
+Dla $0\le r<1$ na $[0,r]$ supremum błędu wynosi $r^n$,
+które dąży do zera. Zbieżność na każdym takim przedziale
+jest zatem jednostajna.
+\end{przyklad}
+\begin{center}
+\begin{tikzpicture}[x=6cm,y=3.3cm,>=Stealth]
+ \draw[->] (-.04,0)--(1.11,0) node[right] {$x$};
+ \draw[->] (0,-.06)--(0,1.15) node[above] {$y$};
+ \draw[gray,dashed] (1,0)--(1,1);
+ \draw[blue!70!black,thick,domain=0:1,samples=60] plot (\x,\x);
+ \draw[teal!70!black,thick,domain=0:1,samples=80] plot (\x,{\x^4});
+ \draw[orange!80!black,thick,domain=0:1,samples=100] plot (\x,{\x^12});
+ \draw[red!65!black,very thick] (0,0)--(1,0);
+ \draw[red!65!black,fill=white,thick] (1,0) circle[radius=1.5pt];
+ \fill[red!65!black] (1,1) circle[radius=2pt];
+ \draw (.55,.015)--(.55,-.015) node[below] {$r$};
+ \node[below] at (1,0) {$1$};
+ \node[left] at (0,1) {$1$};
+ \node[blue!70!black,above left] at (.5,.5) {$n=1$};
+ \node[teal!70!black,above left] at (.8,.41) {$n=4$};
+ \node[orange!80!black,right] at (.94,.48) {$n=12$};
+\end{tikzpicture}
+
+\small Rysunek: wykresy potęg $x^n$ oraz granica punktowa
+(czerwona). Na każdym $[0,r]$, $r<1$, błąd dąży jednostajnie
+do zera, lecz w pobliżu $1$ nie ma wspólnej kontroli błędu.
+\end{center}
+
+\section{Jednostajne kryterium Cauchy'ego}
+
+\begin{twierdzenie}
+\label{ma1:thm:uniform-cauchy}
+Ciąg funkcji $f_n:X\to\K$ jest zbieżny jednostajnie do
+pewnej funkcji $f:X\to\K$ wtedy i tylko wtedy, gdy
+\[
+ \forall\varepsilon>0\ \exists N\ge1\
+ \forall m,n\ge N\ \forall x\in X:
+ \quad |f_n(x)-f_m(x)|<\varepsilon.
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $f_n\to f$ jednostajnie, wybieramy $N$ dla
+dokładności $\varepsilon/2$ i stosujemy nierówność
+trójkąta do różnicy $f_n-f_m$.
+Odwrotnie, dla każdego ustalonego $x$ warunek ten
+oznacza, że $(f_n(x))$ jest ciągiem Cauchy'ego.
+Zupełność $\R$ i $\C$
+(\ref{ma1:thm:real-metric-complete},
+\ref{ma1:cor:euclidean-complete})
+zapewnia istnienie $f(x)=\lim_n f_n(x)$.
+Dla zadanej $\varepsilon>0$ wybieramy $N$ z warunku
+Cauchy'ego dla $\varepsilon/2$. Przy ustalonych $x$ i
+$n\ge N$ przechodzimy w nierówności
+$|f_n(x)-f_m(x)|<\varepsilon/2$ do granicy $m\to\infty$.
+Otrzymujemy $|f_n(x)-f(x)|\le\varepsilon/2<\varepsilon$.
+To samo $N$ działa dla wszystkich $x$.
+\end{proof}
+
+\section{Własności granicy jednostajnej}
+
+\begin{twierdzenie}
+\label{ma1:thm:uniform-continuity-limit}
+Niech $(X,d)$ będzie przestrzenią metryczną i
+$f_n:X\to\K$ niech dążą jednostajnie do $f$.
+\begin{enumerate}
+ \item Jeżeli wszystkie $f_n$ są ciągłe w $x_0\in X$,
+       to $f$ jest ciągła w $x_0$.
+ \item Jeżeli wszystkie $f_n$ są jednostajnie ciągłe na $X$,
+       to $f$ jest jednostajnie ciągła na $X$.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $\varepsilon>0$ i wybierzmy jeden indeks $N$
+taki, że $|f_N(x)-f(x)|<\varepsilon/3$ dla wszystkich $x$.
+W pierwszym przypadku z ciągłości $f_N$ w $x_0$
+wybieramy $\delta>0$ takie, że $d(x,x_0)<\delta$
+pociąga $|f_N(x)-f_N(x_0)|<\varepsilon/3$.
+Wówczas
+\[
+ |f(x)-f(x_0)|
+ \le |f(x)-f_N(x)|+|f_N(x)-f_N(x_0)|
+       +|f_N(x_0)-f(x_0)|<\varepsilon.
+\]
+W drugim przypadku z jednostajnej ciągłości $f_N$
+wybieramy $\delta$ działające dla wszystkich par $x,y$
+z $d(x,y)<\delta$. W powyższej nierówności zastępujemy
+$x_0$ przez $y$ i otrzymujemy $|f(x)-f(y)|<\varepsilon$
+dla każdej takiej pary. Indeks $N$ oraz $\delta$ nie
+zależą od punktów.
+\end{proof}
+
+\begin{definicja}
+\label{ma1:def:local-compact-uniform}
+Na przestrzeni metrycznej $X$ mówimy o zbieżności
+lokalnie jednostajnej, jeżeli każdy $x_0\in X$ ma
+otoczenie względnie otwarte $U\subset X$, na którym
+zbieżność jest jednostajna. Mówimy o zbieżności
+jednostajnej na zbiorach ciągowo zwartych, jeżeli dla każdego
+ciągowo zwartego $K\subset X$ (w sensie definicji
+\ref{ma1:def:sequentially-compact})
+ograniczenia do $K$ są zbieżne jednostajnie.
+\end{definicja}
+
+\begin{twierdzenie}
+\label{ma1:thm:local-compact-uniform}
+Zbieżność lokalnie jednostajna na przestrzeni metrycznej
+pociąga zbieżność jednostajną na zbiorach ciągowo zwartych.
+Jeżeli $f_n$ są ciągłe i zbieżność jest jednostajna na
+każdym zbiorze ciągowo zwartym, to granica $f$ jest ciągła.
+Na otwartym podzbiorze $\K$ oba rodzaje zbieżności
+są równoważne.
+\end{twierdzenie}
+\begin{proof}
+Najpierw zakładamy zbieżność lokalnie jednostajną do $f$.
+Niech $K\subset X$ będzie niepusty i ciągowo zwarty.
+Gdyby zbieżność na $K$ nie była jednostajna, istniałyby
+$\varepsilon_0>0$, indeksy $n_j\ge j$ i punkty
+$x_j\in K$ z $|f_{n_j}(x_j)-f(x_j)|\ge\varepsilon_0$.
+Wybieramy podciąg $x_{j_k}\to x_*\in K$. Dla otoczenia
+$U$ punktu $x_*$, na którym zbieżność jest jednostajna,
+mamy $x_{j_k}\in U$ dla dostatecznie dużych $k$.
+Ponieważ $n_{j_k}\ge j_k\to\infty$, otrzymujemy sprzeczność
+z oszacowaniem błędu na $U$.
+
+Teraz zakładamy, że $f_n$ są ciągłe i dążą do $f$
+jednostajnie na każdym zbiorze ciągowo zwartym.
+Niech $x_j\to x_0$ w $X$. Zbiór
+$K=\{x_0\}\cup\{x_j:j\ge1\}$ jest ciągowo zwarty.
+Istotnie, dla dowolnego ciągu $(y_m)$ punktów $K$,
+jeżeli pewna wartość występuje nieskończenie wiele razy,
+wybieramy podciąg stały. W przeciwnym przypadku każdy
+skończony zbiór $\{x_0,x_1,\ldots,x_k\}$ zawiera tylko
+skończenie wiele wyrazów $(y_m)$. Wybieramy indukcyjnie
+$m_k>m_{k-1}$ tak, by $y_{m_k}$ nie należał do tego zbioru.
+Wówczas $y_{m_k}=x_{j_k}$ dla pewnego $j_k>k$,
+zatem $y_{m_k}\to x_0\in K$.
+Na $K$ stosujemy twierdzenie \ref{ma1:thm:uniform-continuity-limit}
+do ograniczeń $f_n$. Otrzymujemy $f(x_j)\to f(x_0)$,
+a kryterium ciągowe ciągłości
+(\ref{ma1:thm:continuity-sequential}) daje ciągłość $f$.
+
+Na koniec, jeżeli $X$ jest otwartym podzbiorem $\K$
+i zbieżność jest jednostajna na zbiorach ciągowo zwartych,
+każdy punkt $x_0$ ma domkniętą kulę o dodatnim promieniu
+zawartą w $X$. Kula jest ciągowo zwarta: z twierdzenia \ref{ma1:thm:bolzano-weierstrass}
+każdy ciąg w kuli ma podciąg zbieżny w $\K$, a z ciągłości
+modułu jego granica należy do kuli. Jednostajna zbieżność
+na tej kuli pociąga jednostajną zbieżność na jej wnętrzu.
+\end{proof}
+W przykładzie \ref{ma1:ex:function-powers} zbieżność
+jest lokalnie jednostajna na $[0,1)$ (w topologii względnej),
+ale nie na całym $[0,1)$. Na $[0,1]$ granica punktowa
+jest nieciągła w $1$.
+
+\begin{twierdzenie}[Twierdzenie Diniego]
+\label{ma1:thm:dini}
+Niech $X$ będzie ciągowo zwartą przestrzenią metryczną,
+a $f_n,f:X\to\R$ niech będą ciągłe. Jeżeli $f_n\to f$
+punktowo i dla każdego $x$ mamy $f_n(x)\le f_{n+1}(x)$,
+to zbieżność jest jednostajna. To samo zachodzi, gdy
+$f_n(x)\ge f_{n+1}(x)$ dla wszystkich $n,x$.
+\end{twierdzenie}
+\begin{proof}
+W przypadku rosnącym funkcje $g_n=f-f_n$ są nieujemne,
+ciągłe, nierosnące względem $n$ i dążą punktowo do zera.
+Gdyby nie dążyły jednostajnie do zera, istniałyby
+$\varepsilon_0>0$, $n_j\ge j$ i $x_j\in X$ takie, że
+$g_{n_j}(x_j)\ge\varepsilon_0$. Wybieramy podciąg
+$x_{j_k}\to x_*\in X$. Dla ustalonego $m$ od pewnego
+$k$ mamy $n_{j_k}\ge m$, a więc
+$g_m(x_{j_k})\ge g_{n_{j_k}}(x_{j_k})\ge\varepsilon_0$.
+Z ciągłości $g_m$ wynika $g_m(x_*)\ge\varepsilon_0$.
+To zachodzi dla każdego $m$, wbrew $g_m(x_*)\to0$.
+Dla ciągu malejącego stosujemy pierwszy przypadek
+do $-f_n$ i $-f$.
+\end{proof}
+
+\begin{przyklad}
+\label{ma1:ex:dini-hypotheses}
+Ciąg $f_n(x)=x/(1+nx)$ na $[0,1]$ jest ciągły,
+nierosnący względem $n$ i dąży punktowo do ciągłej
+funkcji zerowej. Twierdzenie Diniego daje zbieżność
+jednostajną; bezpośrednio $0\le f_n(x)\le1/n$.
+Nie wolno pomijać ciągłości granicy: $x^n$ na $[0,1]$
+jest ciągiem malejącym, lecz jego granica jest nieciągła
+i zbieżność nie jest jednostajna. Nie wystarcza też
+ciągłość granicy i monotoniczność przy braku zwartości:
+na $[0,1)$ ten sam ciąg maleje do zera, lecz supremum
+błędu wynosi $1$.
+\end{przyklad}
+
+\section{Szeregi funkcyjne i kryterium Weierstrassa}
+
+\begin{definicja}
+\label{ma1:def:function-series}
+Dla funkcji $u_n:X\to\K$, $n\ge1$, określamy
+$S_0=0$ i $S_N(x)=\sum_{n=1}^N u_n(x)$.
+Zbieżność punktowa, jednostajna lub lokalnie jednostajna
+szeregu $\sum_{n=1}^\infty u_n$ oznacza odpowiedni
+rodzaj zbieżności ciągu $(S_N)$ do funkcji $S$.
+Zbieżność bezwzględna punktowa oznacza zbieżność
+$\sum_n |u_n(x)|$ dla każdego $x$.
+Dla niepustego $X$ zbieżność normalna oznacza
+\[
+ \sum_{n=1}^\infty \sup_{x\in X}|u_n(x)|<\infty.
+\]
+Szeregi indeksowane od zera traktujemy analogicznie.
+\end{definicja}
+
+\begin{twierdzenie}[Jednostajne kryterium Cauchy'ego dla szeregów]
+\label{ma1:thm:function-series-cauchy}
+Szereg $\sum_n u_n$ jest zbieżny jednostajnie na $X$
+wtedy i tylko wtedy, gdy dla każdego $\varepsilon>0$
+istnieje $N\ge1$ takie, że dla $q\ge p\ge N$ i $x\in X$
+\[
+ \left|\sum_{n=p}^q u_n(x)\right|<\varepsilon.
+\]
+W szczególności zbieżność jednostajna szeregu pociąga
+jednostajną zbieżność $u_n$ do zera.
+\end{twierdzenie}
+\begin{proof}
+Stosujemy twierdzenie \ref{ma1:thm:uniform-cauchy}
+do sum częściowych: $\sum_{n=p}^q u_n=S_q-S_{p-1}$.
+Dla kierunku koniecznego bierzemy próg $N$ o jeden
+większy od progu dla ciągu sum częściowych.
+Odwrotnie, dla $m,n\ge N$ i $m<n$ różnicą $S_n-S_m$
+jest ogon od $m+1$ do $n$; dla $m=n$ różnica jest
+zerowa, a dla $m>n$ zamieniamy indeksy.
+Wybór $p=q=n$ daje warunek konieczny dla wyrazów szeregu.
+\end{proof}
+
+\begin{twierdzenie}[Kryterium Weierstrassa]
+\label{ma1:thm:weierstrass-test}
+Jeżeli istnieją liczby $M_n\ge0$ takie, że
+$|u_n(x)|\le M_n$ dla wszystkich $n,x$, oraz
+$\sum_n M_n<\infty$, to szereg $\sum_n u_n$ jest
+zbieżny jednostajnie i punktowo bezwzględnie.
+Także $\sum_n|u_n|$ jest jednostajnie zbieżny.
+Dla sumy $S$ zachodzi
+\[
+ |S(x)-S_N(x)|\le\sum_{n=N+1}^\infty M_n.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla $q\ge p$ nierówność trójkąta daje
+$|\sum_{n=p}^q u_n(x)|\le\sum_{n=p}^q M_n$.
+Z kryterium Cauchy'ego dla zbieżnego szeregu liczbowego
+(\ref{ma1:thm:series-cauchy}) prawa strona jest dowolnie mała dla dostatecznie dużego
+$p$, niezależnie od $q$ i $x$. Stosujemy
+twierdzenie \ref{ma1:thm:function-series-cauchy}.
+Ten sam argument dla $|u_n|$ daje drugą zbieżność
+i zbieżność bezwzględną punktową. Przy ustalonym $x$
+i $p=N+1$ przechodzimy do granicy $q\to\infty$,
+co daje oszacowanie reszty.
+\end{proof}
+Zbieżność normalna daje hipotezy kryterium z
+$M_n=\sup_X|u_n|$. Odwrotnie, istnienie takich
+majorant oznacza zbieżność normalną przez porównanie.
+
+\begin{wniosek}
+\label{ma1:cor:continuous-function-series}
+Jeżeli $X$ jest przestrzenią metryczną, wszystkie
+$u_n$ są ciągłe i szereg jest zbieżny jednostajnie
+lub jednostajnie na zbiorach ciągowo zwartych,
+to jego suma jest ciągła.
+\end{wniosek}
+\begin{proof}
+Każda suma częściowa jest ciągła z reguł działań
+na funkcjach ciągłych (\ref{ma1:thm:continuity-algebra}). Stosujemy odpowiednio
+twierdzenie \ref{ma1:thm:uniform-continuity-limit}
+lub \ref{ma1:thm:local-compact-uniform}.
+\end{proof}
+
+\begin{przyklad}[Szereg geometryczny funkcji]
+\label{ma1:ex:function-geometric}
+Dla $x\in(-1,1)$ z twierdzenia
+\ref{ma1:thm:geometric-series} mamy
+$\sum_{n=0}^\infty x^n=1/(1-x)$.
+Na $[-r,r]$ dla $0\le r<1$ wybieramy $M_n=r^n$
+z konwencją $r^0=1$. Kryterium Weierstrassa daje
+zbieżność jednostajną, a ogon po indeksie $N$ ma moduł
+nie większy niż $r^{N+1}/(1-r)$.
+Na całym $(-1,1)$ nie ma zbieżności jednostajnej,
+ponieważ $\sup_{|x|<1}|x^n|=1$ i nie zachodzi warunek
+konieczny z twierdzenia \ref{ma1:thm:function-series-cauchy}.
+\end{przyklad}
+
+\begin{przyklad}[Rozróżnienie rodzajów zbieżności]
+\label{ma1:ex:series-types}
+Na $[0,1]$ niech $u_n(x)=(1-x)x^{n-1}$ dla $n\ge1$.
+Suma częściowa jest równa $1-x^N$ także w $x=1$,
+gdzie obie strony są zerowe. Wyrazy są nieujemne,
+więc szereg jest punktowo bezwzględnie zbieżny:
+jego suma to $1$ dla $x<1$ i $0$ dla $x=1$.
+Nie jest zbieżny jednostajnie, ponieważ
+$\sup_{0\le x<1}x^N=1$.
+
+Na $X=\N_+$ niech natomiast $v_n(k)=1/n$ dla $k=n$
+i $v_n(k)=0$ dla $k\ne n$. Suma ma wartość $1/k$
+w punkcie $k$, a supremum błędu po $N$ wyrazach
+wynosi $1/(N+1)$. Szereg i szereg jego modułów
+są zbieżne jednostajnie, lecz nie normalnie, gdyż
+$\sum_n\sup_k|v_n(k)|=\sum_n 1/n=+\infty$.
+Wreszcie szereg funkcji stałych $w_n(x)=(-1)^{n-1}/n$
+na dowolnym niepustym $X$ jest zbieżny jednostajnie
+z kryterium Leibniza dla liczb: błąd nie zależy od $x$.
+Nie jest punktowo bezwzględnie zbieżny, bo szereg
+modułów jest harmoniczny. Zbieżność jednostajna
+i punktowa zbieżność bezwzględna nie implikują się
+zatem wzajemnie.
+\end{przyklad}
+
+\section{Jednostajne kryteria Dirichleta i Abela}
+
+\begin{lemat}[Sumowanie przez części]
+\label{ma1:lem:summation-parts}
+Dla liczb $a_n\in\K$, $b_n\in\R$ i $q\ge p$
+połóżmy $A_k=\sum_{n=p}^k a_n$ dla $k\ge p$ i
+$A_{p-1}=0$. Wtedy
+\[
+ \sum_{n=p}^q a_nb_n
+ = A_qb_q+\sum_{n=p}^{q-1}A_n(b_n-b_{n+1}).
+\]
+Przy $q=p$ suma po prawej stronie jest pusta.
+\end{lemat}
+\begin{proof}
+Podstawiamy $a_n=A_n-A_{n-1}$. Po rozdzieleniu
+sum i zmianie indeksu otrzymujemy
+\[
+ \sum_{n=p}^q A_nb_n-\sum_{n=p-1}^{q-1}A_nb_{n+1}.
+\]
+Składnik z $A_{p-1}$ znika, a składnik z $A_q$
+nie występuje w drugiej sumie. Pozostałe wyrazy
+łączymy parami.
+\end{proof}
+
+\begin{twierdzenie}[Jednostajne kryterium Dirichleta]
+\label{ma1:thm:uniform-dirichlet}
+Niech $a_n:X\to\K$, $b_n:X\to[0,+\infty)$.
+Załóżmy, że dla pewnego $M\ge0$ zachodzi
+$|\sum_{n=1}^k a_n(x)|\le M$ dla wszystkich $k,x$,
+że $b_{n+1}(x)\le b_n(x)$ i że $b_n\to0$
+jednostajnie. Wtedy $\sum_n a_nb_n$ jest zbieżny
+jednostajnie; dla $q\ge p$ zachodzi
+\[
+ \left|\sum_{n=p}^q a_n(x)b_n(x)\right|\le 2M b_p(x).
+\]
+\end{twierdzenie}
+\begin{proof}
+Suma od $p$ do $k$ jest różnicą dwóch sum
+początkowych, więc jej moduł nie przekracza $2M$
+(także dla $p=1$, gdy druga suma jest zerowa).
+Przy ustalonym $x$ lemat \ref{ma1:lem:summation-parts}
+oraz nieujemność i monotoniczność $b_n$ dają
+\[
+ 2M\left(b_q(x)+
+ \sum_{n=p}^{q-1}(b_n(x)-b_{n+1}(x))\right)=2M b_p(x)
+\]
+jako górne ograniczenie modułu ogona.
+Jeżeli $M=0$, wszystkie $a_n$ są zerowe.
+Jeżeli $M>0$, jednostajna zbieżność $b_p$ do zera
+daje próg, od którego $2M b_p(x)<\varepsilon$
+dla każdego $x$. Stosujemy jednostajne kryterium
+Cauchy'ego. Przejście $q\to\infty$ daje to samo
+oszacowanie nieskończonego ogona.
+\end{proof}
+
+\begin{przyklad}
+\label{ma1:ex:uniform-dirichlet}
+Na $X=[0,+\infty)$ rozważmy
+$\sum_{n=1}^\infty(-1)^{n-1}/(n+x)$.
+Sumy początkowe $a_n=(-1)^{n-1}$ mają moduł co
+najwyżej $1$. Liczby $b_n(x)=1/(n+x)$ są dodatnie,
+maleją względem $n$ i $\sup_X b_n=1/n\to0$.
+Kryterium Dirichleta daje zbieżność jednostajną;
+reszta po $N$ wyrazach ma moduł co najwyżej
+$2/(N+1+x)\le2/(N+1)$. Dla ustalonego $x\ge0$
+i $n\ge\max\{1,x\}$ mamy $1/(n+x)\ge1/(2n)$,
+więc szereg nie jest bezwzględnie zbieżny w żadnym punkcie.
+\end{przyklad}
+
+\begin{twierdzenie}[Jednostajne kryterium Abela]
+\label{ma1:thm:uniform-abel}
+Niech $a_n:X\to\K$, $b_n:X\to\R$. Załóżmy, że
+$\sum_n a_n$ jest jednostajnie zbieżny, dla każdego
+$x$ ciąg $(b_n(x))$ jest monotoniczny (kierunek może
+zależeć od $x$) i $|b_n(x)|\le B$ dla pewnego
+$B\ge0$ i wszystkich $n,x$.
+Wtedy $\sum_n a_nb_n$ jest zbieżny jednostajnie.
+\end{twierdzenie}
+\begin{proof}
+Przy $B=0$ wszystkie iloczyny są zerowe.
+Niech $B>0$. Dla $\varepsilon>0$ wybieramy próg $N$
+z jednostajnego kryterium Cauchy'ego dla $\sum_n a_n$
+tak, aby dla $k\ge p\ge N$ i każdego $x$
+$|\sum_{n=p}^k a_n(x)|<\varepsilon/(6B)$.
+Monotoniczność ciągu rzeczywistego daje
+\[
+ \sum_{n=p}^{q-1}|b_n(x)-b_{n+1}(x)|
+ =|b_p(x)-b_q(x)|\le 2B.
+\]
+Po zastosowaniu lematu \ref{ma1:lem:summation-parts}
+moduł ogona nie przekracza
+\[
+ \frac{\varepsilon}{6B} (|b_q(x)|+2B)
+ \le\frac{\varepsilon}{2}<\varepsilon.
+\]
+Stosujemy jednostajne kryterium Cauchy'ego.
+\end{proof}
+
+\begin{przyklad}
+\label{ma1:ex:uniform-abel}
+Na $[0,1]$ rozważmy
+$\sum_{n=1}^\infty (-1)^{n-1}x^n/n$.
+Szereg stałych $a_n=(-1)^{n-1}/n$ jest zbieżny
+z kryterium Leibniza, a więc jednostajnie zbieżny
+jako szereg funkcji stałych. Mnożniki $b_n(x)=x^n$
+są nierosnące względem $n$ i należą do $[0,1]$.
+Kryterium Abela daje jednostajną zbieżność
+na całym $[0,1]$, włącznie z $x=1$, gdzie szereg
+nie jest bezwzględnie zbieżny.
+Suma jest ciągła jako granica jednostajna wielomianów.
+Na tym etapie nie utożsamiamy jej z logarytmem.
+\end{przyklad}
+
+\section{Szeregi potęgowe}
+
+\begin{definicja}
+\label{ma1:def:power-series}
+Dla $z_0\in\K$ i współczynników $a_n\in\K$
+szeregiem potęgowym o środku $z_0$ nazywamy
+\[
+ \sum_{n=0}^\infty a_n(z-z_0)^n,\qquad z\in\K.
+\]
+Przyjmujemy $(z-z_0)^0=1$ także w środku.
+Niech
+\[
+ L=\limsup_{n\to\infty}|a_n|^{1/n},\qquad R=1/L,
+\]
+gdzie w granicy używamy $n\ge1$, a $1/0=+\infty$
+i $1/(+\infty)=0$. Liczbę $R$ nazywamy promieniem
+zbieżności.
+\end{definicja}
+
+\begin{twierdzenie}[Wzór Cauchy'ego--Hadamarda]
+\label{ma1:thm:cauchy-hadamard}
+Szereg potęgowy jest bezwzględnie zbieżny dla
+$|z-z_0|<R$ i rozbieżny dla $|z-z_0|>R$.
+W środku zawsze ma sumę $a_0$. Dla każdego
+skończonego $0\le r<R$ zbiega normalnie na
+$\{z\in\K:|z-z_0|\le r\}$.
+Jeżeli $R>0$, jego suma jest ciągła we wnętrzu
+obszaru zbieżności $\{z:|z-z_0|<R\}$ i zbieżność
+jest tam lokalnie jednostajna oraz jednostajna
+na każdym zbiorze ciągowo zwartym.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $z=z_0$, wszystkie składniki od indeksu $1$
+są zerowe. Niech $\rho=|z-z_0|>0$. Dla $n\ge1$
+z prawa pierwiastkowania iloczynu
+(\ref{ma1:thm:root-laws}) mamy
+$|a_n(z-z_0)^n|^{1/n}=\rho|a_n|^{1/n}$.
+Dla każdego $N\ge1$ supremum prawej strony po $n\ge N$
+jest równe $\rho\sup_{n\ge N}|a_n|^{1/n}$, ponieważ
+$\rho>0$. Biorąc infimum po $N$, dostajemy granicę górną
+$\rho L$ (również dla $L=0$ i $L=+\infty$).
+Dla $\rho<R$ jest ona mniejsza od $1$,
+a dla $\rho>R$ większa od $1$.
+Kryterium pierwiastkowe
+\ref{ma1:thm:root-test} daje odpowiednio zbieżność
+bezwzględną lub rozbieżność. Gdy $R=0$, drugi
+przypadek obejmuje każdy $\rho>0$; gdy $R=+\infty$,
+pierwszy obejmuje każde skończone $\rho>0$.
+
+Dla $0<r<R$ szereg liczbowy $\sum_n |a_n|r^n$
+jest zbieżny z pierwszej części. Na domkniętej
+kuli o promieniu $r$ jego wyrazy są majorantami
+modułów odpowiednich funkcji. Supremum modułu każdego wyrazu jest nie większe od
+odpowiedniej majoranty $|a_n|r^n$, więc z porównania
+otrzymujemy zbieżność normalną. Kryterium Weierstrassa
+\ref{ma1:thm:weierstrass-test} daje zbieżność jednostajną. Dla $r=0$ pozostaje tylko wyraz $a_0$.
+Dla każdego punktu $z$ z $|z-z_0|<R$ wybieramy
+skończone $r$ takie, że $|z-z_0|<r<R$.
+Otwarta kula o środku $z_0$ i promieniu $r$ jest
+otoczeniem punktu $z$, na którym zbieżność
+jest jednostajna. Z wniosku
+\ref{ma1:cor:continuous-function-series} i
+twierdzenia \ref{ma1:thm:local-compact-uniform}
+wynikają pozostałe tezy, ponieważ wyrazy szeregu
+są wielomianami i są ciągłe.
+\end{proof}
+W szczególności dla $0\le r<R$ mamy oszacowanie
+\[
+ \sup_{|z-z_0|\le r}\left|S(z)-
+ \sum_{n=0}^N a_n(z-z_0)^n\right|
+ \le\sum_{n=N+1}^\infty|a_n|r^n.
+\]
+
+\begin{wniosek}[Kryterium ilorazowe dla promienia]
+\label{ma1:cor:power-ratio}
+Jeżeli współczynniki $a_n$ są niezerowe od pewnego
+indeksu i istnieje $\ell=\lim_n|a_{n+1}/a_n|
+\in[0,+\infty]$, to $R=1/\ell$ z poprzednimi konwencjami.
+\end{wniosek}
+\begin{proof}
+Dla $\rho=|z-z_0|>0$ granica ilorazów modułów
+kolejnych wyrazów jest równa $\rho\ell$.
+Kryterium ilorazowe \ref{ma1:thm:ratio-test} daje
+bezwzględną zbieżność dla $\rho<1/\ell$ i rozbieżność
+dla $\rho>1/\ell$. W przypadku $\ell=0$ otrzymujemy
+zbieżność dla każdej skończonej $\rho$, a przy
+$\ell=+\infty$ rozbieżność dla każdego $\rho>0$.
+Gdy $0<\ell<+\infty$, promień z twierdzenia
+\ref{ma1:thm:cauchy-hadamard} musi być równy $1/\ell$:
+gdyby obie liczby były różne, wybór promienia
+ściśle pomiędzy nimi dałby zarazem zbieżność i
+rozbieżność szeregu. Przypadki skrajne rozstrzygamy
+tak samo przez wybór dowolnego dodatniego promienia.
+\end{proof}
+
+\begin{przyklad}[Promień i brzeg]
+\label{ma1:ex:power-radii}
+Dla szeregu $\sum_{n=0}^\infty z^n$ promień wynosi $1$,
+gdyż $|a_n|^{1/n}=1$. Na $|z|=1$ moduły wyrazów
+są równe $1$, więc szereg jest wszędzie na brzegu
+rozbieżny.
+Dla $\sum_{n=1}^\infty z^n/n$ promień też wynosi $1$,
+bo $|a_{n+1}/a_n|=n/(n+1)\to1$. W $z=1$
+szereg jest harmoniczny i rozbieżny, a w $z=-1$
+zbieżny warunkowo z kryterium Leibniza.
+Dla $\sum_{n=1}^\infty z^n/n^2$ kryterium ilorazowe
+daje $R=1$, zaś na $|z|\le1$ majorantą jest $1/n^2$,
+której szereg zbiega. Zbieżność jest więc normalna
+nawet na domkniętej kuli.
+Dla $\sum_{n=0}^\infty n!z^n$ granica ilorazów
+współczynników to $+\infty$, stąd $R=0$.
+Dla $\sum_{n=0}^\infty z^n/n!$ granica ilorazów
+współczynników to $0$, stąd $R=+\infty$.
+Ten ostatni szereg będzie podstawą konstrukcji
+funkcji wykładniczej.
+\end{przyklad}
+
+\begin{twierdzenie}[Twierdzenie Abela o granicy radialnej]
+\label{ma1:thm:power-abel-boundary}
+Niech $0<R<+\infty$, $|\zeta-z_0|=R$ oraz
+$\sum_{n=0}^\infty a_n(\zeta-z_0)^n=S_*$.
+Wtedy szereg
+\[
+ \sum_{n=0}^\infty a_n t^n(\zeta-z_0)^n
+\]
+jest jednostajnie zbieżny dla $t\in[0,1]$, a dla
+sumy $S$ szeregu potęgowego we wnętrzu mamy
+\[
+ \lim_{t\to1^-}S(z_0+t(\zeta-z_0))=S_*.
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech $c_n=a_n(\zeta-z_0)^n$.
+Szereg $\sum_n c_n$ jest zbieżny, a więc jako
+szereg funkcji stałych jest jednostajnie zbieżny
+na $[0,1]$. Mnożniki $t^n$ są nierosnące względem
+$n$ dla każdego $t\in[0,1]$ i są ograniczone przez $1$.
+Stosujemy kryterium Abela \ref{ma1:thm:uniform-abel}
+do ogona od $n=1$; dodanie wyrazu stałego $c_0$
+nie zmienia rodzaju zbieżności. Suma otrzymanego
+szeregu jest ciągła na $[0,1]$ jako jednostajna
+granica wielomianów zmiennej $t$.
+Dla $t=1$ ma wartość $S_*$, dla $0\le t<1$ jest
+równa $S(z_0+t(\zeta-z_0))$, ponieważ punkt ten
+leży w obszarze $|z-z_0|<R$. Ciągłość w $t=1$
+daje tezę.
+\end{proof}
+
+\begin{przyklad}[Granica radialna nie wystarcza]
+\label{ma1:ex:abel-boundary-converse}
+Dla $|z|<1$ szereg $\sum_{n=0}^\infty(-z)^n$ ma sumę
+$1/(1+z)$. Granica tej sumy przy $z=t\to1^-$
+wynosi $1/2$. Jednak szereg na brzegu w $z=1$
+ma sumy częściowe naprzemiennie równe $1$ i $0$,
+a więc jest rozbieżny. Istnienie granicy radialnej
+nie pociąga zbieżności szeregu w punkcie brzegowym.
+\end{przyklad}
+
+\section{Aproksymacja jednostajna wielomianami}
+Z granicą jednostajną wielomianów spotkaliśmy się przy szeregach
+potęgowych. Powstaje pytanie odwrotne: czy każdą funkcję ciągłą
+na przedziale domkniętym i ograniczonym można tak przybliżać?
+Nie wymagamy tu ani różniczkowalności funkcji, ani postaci
+wielomianów jako sum częściowych jednego szeregu potęgowego.
+
+Dla $a<b$ przez $C([a,b])$ oznaczamy zbiór ciągłych
+funkcji rzeczywistych na $[a,b]$. Dla $f\in C([a,b])$
+piszemy $\|f\|_\infty=\sup_{x\in[a,b]}|f(x)|$; liczba
+ta jest skończona z twierdzenia \ref{ma1:cor:interval-extrema}, ponieważ $f$ jest ciągła na przedziale domkniętym i ograniczonym.
+Zbieżność względem tej wielkości dla różnic funkcji to
+zbieżność jednostajna z twierdzenia \ref{ma1:thm:uniform-supremum}.
+Niech $\mathcal P_n$ oznacza zbiór ograniczeń do $[a,b]$
+wielomianów rzeczywistych stopnia co najwyżej $n$,
+łącznie z wielomianem zerowym, gdzie $n\ge0$ jest całkowite.
+Określamy błąd najlepszej aproksymacji
+\[
+ E_n(f)=\inf_{p\in\mathcal P_n}\|f-p\|_\infty.
+\]
+Infimum jest skończone, gdyż zbiór błędów jest nieujemny,
+a dla $p=0$ błąd wynosi $\|f\|_\infty$.
+Z inkluzji $\mathcal P_n\subseteq\mathcal P_{n+1}$ wynika
+$0\le E_{n+1}(f)\le E_n(f)$.
+
+\begin{definicja}[Moduł ciągłości na przedziale]
+\label{ma1:def:interval-approx-modulus}
+Dla $f\in C([a,b])$ i $\delta\ge0$ określamy
+\[
+ \omega_f(\delta)=
+ \sup\{|f(x)-f(y)|:x,y\in[a,b],\ |x-y|\le\delta\}.
+\]
+\end{definicja}
+
+\begin{stwierdzenie}
+\label{ma1:prop:interval-approx-modulus}
+Moduł ciągłości jest niemalejący, $\omega_f(0)=0$,
+$0\le\omega_f(\delta)\le2\|f\|_\infty$ oraz
+$\omega_f(\delta)\to0$ przy $\delta\to0^+$.
+Dla $x,y\in[a,b]$ i $\delta>0$ mamy
+\[
+ |f(x)-f(y)|\le
+ \left(1+\frac{|x-y|}{\delta}\right)\omega_f(\delta).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Zbiór par z definicji jest niepusty (zawiera $(a,a)$).
+Zwiększenie $\delta$ powiększa ten zbiór, a dla $\delta=0$
+dopuszczalne są tylko pary równych punktów. Nierówność
+trójkąta daje górne ograniczenie $2\|f\|_\infty$.
+Z wniosku \ref{ma1:cor:interval-uniform} funkcja $f$
+jest jednostajnie ciągła. Dla dowolnego $\varepsilon>0$
+istnieje $\eta>0$ takie, że $|x-y|<\eta$ daje
+$|f(x)-f(y)|<\varepsilon/2$.
+Dla $0\le\delta<\eta$ wynika stąd
+$\omega_f(\delta)\le\varepsilon/2<\varepsilon$.
+
+Jeżeli $x\ne y$, niech $N$ będzie najmniejszą liczbą
+naturalną nie mniejszą niż $|x-y|/\delta$.
+Punkty $x_j=x+j(y-x)/N$ dla $0\le j\le N$ należą do
+$[a,b]$ i odległość kolejnych wynosi $|x-y|/N\le\delta$.
+Z nierówności trójkąta
+\[
+ |f(y)-f(x)|\le\sum_{j=1}^N |f(x_j)-f(x_{j-1})|
+ \le N\omega_f(\delta)
+ \le (1+|x-y|/\delta)\omega_f(\delta).
+\]
+Dla $x=y$ lewa strona jest zerowa.
+\end{proof}
+
+\subsection{Wielomiany Bernsteina}
+
+\begin{definicja}
+\label{ma2:def:approx-bernstein}
+Dla $f\in C([0,1])$, całkowitych $n\ge1$ i $0\le k\le n$ oraz $x\in[0,1]$
+określamy
+\[
+ b_{n,k}(x)=\binom nk x^k(1-x)^{n-k},\qquad
+ B_nf(x)=\sum_{k=0}^n f(k/n)b_{n,k}(x).
+\]
+Każdy składnik $f(k/n)b_{n,k}$ jest wielomianem stopnia co najwyżej $n$, zatem także ich skończona suma. $B_nf$ nazywamy wielomianem Bernsteina funkcji $f$.
+\end{definicja}
+
+Dla ustalonego $x\in[0,1]$ liczby $b_{n,k}(x)$
+są nieujemne i sumują się do $1$ ze wzoru
+dwumianowego dla $x+(1-x)$. Przyjmujemy
+standardową konwencję $x^0=1$, również dla $x=0$.
+Wartość $B_nf(x)$ jest więc średnią ważoną
+wartości funkcji w węzłach $k/n$, a nie
+na ogół wartością interpolującą w tych węzłach.
+W punktach $0$ oraz $1$ odpowiednio jedynie
+składnik $k=0$ i $k=n$ ma wagę $1$,
+zatem $B_nf(0)=f(0)$ i $B_nf(1)=f(1)$.
+
+\begin{lemat}[Momenty wag Bernsteina]
+\label{ma2:lem:approx-bernstein-moments}
+Dla $x\in[0,1]$ i $n\ge1$ mamy
+\[
+ \sum_{k=0}^n b_{n,k}(x)=1,\qquad
+ \sum_{k=0}^n \frac{k}{n}b_{n,k}(x)=x,
+\]
+\[
+ \sum_{k=0}^n
+ \left(\frac{k}{n}-x\right)^2 b_{n,k}(x)
+ =\frac{x(1-x)}{n}.
+\]
+\end{lemat}
+\begin{proof}
+Pierwsza tożsamość jest wzorem dwumianowym
+dla $x+(1-x)$. Dla $k\ge1$ z definicji współczynnika dwumianowego
+mamy $k\binom nk=n\binom{n-1}{k-1}$. Składnik dla
+$k=0$ jest zerowy, a po zmianie indeksu $j=k-1$
+otrzymujemy
+\[
+ \sum_{k=0}^n k b_{n,k}(x)
+ =nx\sum_{j=0}^{n-1}\binom{n-1}{j}x^j(1-x)^{n-1-j}
+ =nx.
+\]
+Ostatnia suma jest równa $1$ ze wzoru dwumianowego.
+Dla $n\ge2$ i $k\ge2$ stosujemy dwukrotnie tę samą
+tożsamość dla współczynników, uzyskując
+$k(k-1)\binom nk=n(n-1)\binom{n-2}{k-2}$.
+Składniki dla $k=0,1$ są zerowe, więc po zmianie
+indeksu $j=k-2$ mamy
+\[
+ \sum_{k=0}^n k(k-1)b_{n,k}(x)
+ =n(n-1)x^2\sum_{j=0}^{n-2}\binom{n-2}{j}x^j(1-x)^{n-2-j}
+ =n(n-1)x^2.
+\]
+Dla $n=1$ obie strony tej ostatniej równości
+są zerowe. Korzystając z $k^2=k(k-1)+k$,
+otrzymujemy
+\[
+ \sum_k (k/n)^2 b_{n,k}(x)
+ =\frac{n-1}{n}x^2+\frac{x}{n}.
+\]
+Po podzieleniu pierwszego momentu przez $n$ mamy
+$\sum_k (k/n)b_{n,k}(x)=x$. Rozwijając kwadrat,
+otrzymujemy
+\[
+ \sum_{k=0}^n(k/n-x)^2 b_{n,k}(x)
+ =\frac{n-1}{n}x^2+\frac{x}{n}-2x^2+x^2
+ =\frac{x(1-x)}n.
+\]
+\end{proof}
+
+\begin{twierdzenie}[Aproksymacja wielomianami Bernsteina]
+\label{ma2:thm:approx-bernstein}
+Dla $f\in C([0,1])$, $n\ge1$ i $\delta>0$
+zachodzi
+\[
+ \|B_nf-f\|_\infty\le
+ \left(1+\frac{1}{2\delta\sqrt n}\right)
+ \omega_f(\delta).
+\]
+W szczególności
+$\|B_nf-f\|_\infty\le\frac32\omega_f(n^{-1/2})$
+i $B_nf$ zbiega jednostajnie do $f$.
+\end{twierdzenie}
+\begin{proof}
+Na mocy \ref{ma2:lem:approx-bernstein-moments}
+oraz nieujemności wag
+\[
+ |B_nf(x)-f(x)|\le
+ \sum_{k=0}^n b_{n,k}(x)|f(k/n)-f(x)|.
+\]
+Stosując \ref{ma1:prop:interval-approx-modulus},
+otrzymujemy ograniczenie przez
+\[
+ \omega_f(\delta)\left(1+
+ \frac1\delta\sum_{k=0}^n b_{n,k}(x)|k/n-x|\right).
+\]
+Oznaczmy $w_k=b_{n,k}(x)$, $d_k=|k/n-x|$ i
+$D=\sum_{k=0}^n w_k d_k$. Ponieważ $\sum_k w_k=1$,
+z nieujemności $\sum_k w_k(d_k-D)^2$ po rozwinięciu
+kwadratu otrzymujemy $\sum_k w_kd_k^2-D^2\ge0$.
+Z lematu o momentach zatem
+\[
+ \sum_k b_{n,k}(x)|k/n-x|
+ \le\sqrt{\frac{x(1-x)}n}\le\frac1{2\sqrt n}.
+\]
+Ostatnie oszacowanie wynika z
+$x(1-x)=1/4-(x-1/2)^2$.
+Biorąc supremum po $x\in[0,1]$, otrzymujemy pierwszą
+nierówność. Podstawiamy $\delta=n^{-1/2}$
+i stosujemy granicę modułu ciągłości z
+\ref{ma1:prop:interval-approx-modulus}.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Weierstrassa o aproksymacji]
+\label{ma2:thm:approx-weierstrass}
+Niech $a<b$. Dla każdej $f\in C([a,b])$
+i każdego $\varepsilon>0$ istnieje wielomian $p$
+taki, że $\|f-p\|_\infty<\varepsilon$.
+Równoważnie $\lim_{n\to\infty}E_n(f)=0$. Dla przedziału jednopunktowego istnieje wielomian stały dokładnie odtwarzający $f$.
+\end{twierdzenie}
+\begin{proof}
+Funkcja $g(t)=f(a+(b-a)t)$ jest ciągła na $[0,1]$.
+Z \ref{ma2:thm:approx-bernstein} wynika jednostajna
+zbieżność $B_ng$ do $g$. Po podstawieniu
+\[
+ p_n(x)=(B_ng)\bigl((x-a)/(b-a)\bigr)
+\]
+otrzymujemy wielomiany stopnia co najwyżej $n$
+oraz $\|p_n-f\|_\infty=\|B_ng-g\|_\infty$,
+gdyż podstawienie afiniczne jest bijekcją
+między przedziałami. Stąd $E_n(f)$ jest
+ograniczony przez ciąg błędów dążący do zera.
+Jeżeli $E_n(f)\to0$, dla danego $\varepsilon>0$ wybieramy $n$ z $E_n(f)<\varepsilon/2$. Z definicji infimum istnieje $p\in\mathcal P_n$ o błędzie mniejszym niż $E_n(f)+\varepsilon/2<\varepsilon$. Odwrotnie, jeżeli istnieje wielomian o błędzie mniejszym niż $\varepsilon$, to dla wszystkich $n$ nie mniejszych niż jego stopień zachodzi $E_n(f)<\varepsilon$. Wielomian zerowy należy do każdej $\mathcal P_n$. Na przedziale $[a,a]$ wielomian stały $p(x)=f(a)$ daje błąd zero.
+\end{proof}
+
+\begin{przyklad}[Aproksymacja funkcji kwadratowej]
+\label{ma2:ex:approx-bernstein-square}
+Dla $f(x)=x^2$ na $[0,1]$ tożsamości momentów
+z \ref{ma2:lem:approx-bernstein-moments} dają
+\[
+ B_nf(x)=x^2+\frac{x(1-x)}n,\qquad
+ \|B_nf-f\|_\infty=\frac1{4n}.
+\]
+Istotnie, $x(1-x)=1/4-(x-1/2)^2$ jest nieujemne na $[0,1]$ i osiąga maksimum $1/4$ dla $x=1/2$.
+Dla $n\ge2$ funkcja $f$ sama należy do $\mathcal P_n$,
+więc $E_n(f)=0$. Konstrukcja Bernsteina
+nie musi zatem dawać wielomianu najlepszej
+aproksymacji; jej zaletą jest jawny wzór
+i gwarancja zbieżności dla każdej funkcji ciągłej.
+\end{przyklad}
+
+\begin{przyklad}[Funkcje lipschitzowskie]
+\label{ma2:ex:approx-bernstein-lipschitz}
+Jeżeli $|f(x)-f(y)|\le L|x-y|$ na $[0,1]$,
+to bezpośrednio w pierwszym oszacowaniu dowodu
+\ref{ma2:thm:approx-bernstein} dostajemy
+\[
+ |B_nf(x)-f(x)|\le
+ L\sum_k b_{n,k}(x)|k/n-x|
+ \le\frac{L}{2\sqrt n}.
+\]
+Przykładem jest $f(x)=|x-1/2|$ z $L=1$, ponieważ odwrotna nierówność trójkąta daje $||x-1/2|-|y-1/2||\le|x-y|$. Dla tej funkcji błąd jest nie większy niż $1/(2\sqrt n)$. Wykres tej funkcji ma w $x=1/2$ załamanie: dla $h\ne0$ i $|h|\le1/2$ zachodzi $(f(1/2+h)-f(1/2))/h=|h|/h$, czyli wartość $1$ dla $h>0$ i $-1$ dla $h<0$. W rozdziale \ref{ma1:ch:derivative} zobaczymy, że oznacza to brak pochodnej w tym punkcie. W obecnym dowodzie nie korzystamy z pojęcia pochodnej.
+\end{przyklad}
+
+\section{Dalsze zastosowania}
+
+W następnym rozdziale skonstruujemy funkcję wykładniczą
+i funkcje trygonometryczne za pomocą szeregów potęgowych.
+Zbieżność normalna na domkniętych kulach pozwoli wprost
+uzasadnić ciągłość ich sum. Iloczyn Cauchy'ego pozostanie
+narzędziem dowodzenia ich praw algebraicznych.
+Różniczkowanie i całkowanie wyraz po wyrazie wymagają
+odrębnych twierdzeń: \ref{ma1:thm:uniform-derivative-limit},
+\ref{ma1:cor:termwise-differentiation},
+\ref{ma1:thm:power-series-differentiation},
+\ref{ma1:cor:riemann-termwise-integration} i
+\ref{ma1:thm:power-series-integration}; nie korzystaliśmy z nich w tym
+rozdziale. W szczególności sama jednostajna zbieżność
+funkcji różniczkowalnych nie przesądza o zbieżności
+ich pochodnych.

@@ -1,0 +1,5 @@
+# OP11 — stabilizacja 01, 29.11.2026
+
+Migawka 83e82ec4d49b7ca0fa0ad65488f4ee00b2359d8a, wejściowy blob cfad355b5aa5414e8d60b5f8001eb9431dace61c. Doprecyzowano niezmienniczość i domkniętość skończonych rozpiętości, izolowanie niezerowego widma, liniowość uogólnionej przestrzeni własnej i zakres skończoności krotności, oszacowanie w stabilizacji jąder, jednoznaczność rozkładu i komutowanie rzutu, obustronną odwrotność blokową i rząd bieguna rezolwenty, zwartość i gęstość obrazu w przykładzie diagonalnym. Sprawdzono 8 etykiet, 17 wystąpień odsyłaczy i bilans środowisk; cele w OP04/05/09/10/11. Kandydat nieaktywny, 0 czystych stabilizacji; kompilacja, CI, PDF i pełny cross-check archiwalny niewykonane.
+
+OP09/10: późniejszy CI Atlasu 46271060649 success dla fb41bf9454fb014a10f9893b9d6e1eddb447d9bb. W tej rewizji bloby OP09 70c5c8bdf1ce564b2f65dd90a05607c4001ee161 i OP10 3a5585b09f8cb21253ccf674c386b5f678dc4796 odpowiadają aktywacjom; test parsera a8208b70a517f7c5161957939f58290ab345f50b zawiera obie regresje. Nie uruchomiono ponownie testów ani nie obejrzano PDF. Czyste stabilizacje jeszcze niezaliczone.

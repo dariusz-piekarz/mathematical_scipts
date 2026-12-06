@@ -1,0 +1,534 @@
+"use strict";
+const rpDiscreteFigure=(title,controls,distribution)=>{
+  const compute=values=>{
+    const {x,p}=distribution(values);
+    let sum=0;const F=p.map(v=>Math.min(1,sum+=v));
+    const lo=x[0]-1,hi=x[x.length-1]+1;
+    return {data:[{type:"bar",x,y:p,name:"Masa prawdopodobieństwa",width:.35},{type:"scatter",mode:"lines",x:[lo,...x,hi],y:[0,...F,F[F.length-1]],xaxis:"x2",yaxis:"y2",line:{shape:"hv"},name:"Dystrybuanta"},{type:"scatter",mode:"markers",x,y:F,xaxis:"x2",yaxis:"y2",name:"Wartości dystrybuanty"}],title};
+  };
+  const initial=compute(controls.map(c=>c.value));
+  return {data:initial.data,layout:{title:{text:title},xaxis:{domain:[0,.44],title:"k"},yaxis:{title:"P(X=k)",range:[0,1.05]},xaxis2:{domain:[.56,1],anchor:"y2",title:"x"},yaxis2:{anchor:"x2",range:[0,1.05],title:"F(x)"},showlegend:false,margin:{l:55,r:20,t:50,b:55}},controls,compute};
+};
+const rpContinuousFigure=(title,controls,distribution)=>{
+  const compute=values=>{
+    const {x,density,cdf}=distribution(values);
+    return {data:[{type:"scatter",mode:"lines",x,y:x.map((v,i)=>{const y=density(v,i);return Number.isFinite(y)?y:null;}),name:"Gęstość"},{type:"scatter",mode:"lines",x,y:x.map(v=>Math.max(0,Math.min(1,cdf(v)))),xaxis:"x2",yaxis:"y2",name:"Dystrybuanta"}],title};
+  };
+  const initial=compute(controls.map(c=>c.value));
+  return {data:initial.data,layout:{title:{text:title},xaxis:{domain:[0,.44],title:"x"},yaxis:{title:"f(x)",rangemode:"tozero"},xaxis2:{domain:[.56,1],anchor:"y2",title:"x"},yaxis2:{anchor:"x2",range:[0,1.05],title:"F(x)"},showlegend:false,margin:{l:55,r:20,t:50,b:55}},controls,compute};
+};
+const rpLogGamma=z=>{
+  const p=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];
+  if(z<.5)return Math.log(Math.PI)-Math.log(Math.sin(Math.PI*z))-rpLogGamma(1-z);
+  z--;let a=.9999999999998099;for(let i=0;i<p.length;i++)a+=p[i]/(z+i+1);
+  const t=z+7.5;return .5*Math.log(2*Math.PI)+(z+.5)*Math.log(t)-t+Math.log(a);
+};
+const rpGammaP=(a,x)=>{
+  if(x<=0)return 0;
+  const factor=Math.exp(a*Math.log(x)-x-rpLogGamma(a));
+  if(x<a+1){let term=1/a,sum=term;for(let n=1;n<1000;n++){term*=x/(a+n);sum+=term;if(Math.abs(term)<Math.abs(sum)*1e-14)break;}return factor*sum;}
+  const tiny=1e-300;let b=x+1-a,c=1/tiny,d=1/b,h=d;
+  for(let n=1;n<1000;n++){const an=-n*(n-a);b+=2;d=an*d+b;if(Math.abs(d)<tiny)d=tiny;c=b+an/c;if(Math.abs(c)<tiny)c=tiny;d=1/d;const delta=d*c;h*=delta;if(Math.abs(delta-1)<1e-14)break;}
+  return 1-factor*h;
+};
+const rpGammaDistribution=(a,lambda)=>{
+  const hi=(a+10*Math.sqrt(a)+10)/lambda;
+  const x=[-hi*.05,0,0,...Array.from({length:600},(_,i)=>hi*((i+1)/600)**2)];
+  return {x,density:(v,i)=>i<2?0:v===0?(a<1?Infinity:a===1?lambda:0):Math.exp(a*Math.log(lambda)+(a-1)*Math.log(v)-lambda*v-rpLogGamma(a)),cdf:v=>rpGammaP(a,lambda*v)};
+};
+const rpBetaCF=(a,b,x)=>{
+  const tiny=1e-300,guard=v=>Math.abs(v)<tiny?(v<0?-tiny:tiny):v;
+  let c=1,d=1/guard(1-(a+b)*x/(a+1)),h=d;
+  for(let m=1;m<=500;m++){
+    let q=m*(b-m)*x/((a+2*m-1)*(a+2*m));
+    d=1/guard(1+q*d);c=guard(1+q/c);h*=d*c;
+    q=-(a+m)*(a+b+m)*x/((a+2*m)*(a+2*m+1));
+    d=1/guard(1+q*d);c=guard(1+q/c);const delta=d*c;h*=delta;
+    if(Math.abs(delta-1)<1e-14)break;
+  }return h;
+};
+const rpBetaI=(a,b,x)=>{
+  if(x<=0)return 0;if(x>=1)return 1;
+  const f=Math.exp(rpLogGamma(a+b)-rpLogGamma(a)-rpLogGamma(b)+a*Math.log(x)+b*Math.log1p(-x));
+  return x<(a+1)/(a+b+2)?f*rpBetaCF(a,b,x)/a:1-f*rpBetaCF(b,a,1-x)/b;
+};
+globalThis.atlasRPFigures={
+  "rp1_06_pareto.html":()=>rpContinuousFigure("Rozkład Pareta",[{label:"Próg m",min:.5,max:3,step:.25,value:1},{label:"Kształt α",min:.5,max:5,step:.25,value:2}],([xm,a])=>{
+    const hi=30;
+    const x=[0,xm,xm,...Array.from({length:800},(_,i)=>xm*Math.exp(Math.log(hi/xm)*(i+1)/800))];
+    return {x,density:(v,i)=>i<2?0:a/xm*Math.pow(xm/v,a+1),cdf:v=>v<=xm?0:-Math.expm1(a*Math.log(xm/v))};
+  }),
+
+  "rp1_06_laplace.html":()=>rpContinuousFigure("Rozkład Laplace'a",[{label:"Położenie μ",min:-3,max:3,step:.25,value:0},{label:"Skala b",min:.25,max:2,step:.25,value:1}],([mu,b])=>{
+    const x=Array.from({length:1601},(_,i)=>-20+40*i/1600);
+    return {x,density:v=>Math.exp(-Math.abs(v-mu)/b)/(2*b),cdf:v=>v<mu?.5*Math.exp((v-mu)/b):1-.5*Math.exp(-(v-mu)/b)};
+  }),
+
+  "rp1_06_weibull.html":()=>rpContinuousFigure("Rozkład Weibulla",[{label:"Kształt k",min:.25,max:5,step:.25,value:2},{label:"Skala b",min:.5,max:5,step:.25,value:1}],([k,b])=>{
+    const hi=b*Math.pow(-Math.log(.001),1/k);
+    const x=[-b*.25,0,0,...Array.from({length:1000},(_,i)=>b*Math.expm1(Math.log1p(hi/b)*(i+1)/1000))];
+    return {x,density:(v,i)=>i<2?0:v===0?(k<1?Infinity:k===1?1/b:0):Math.exp(Math.log(k/b)+(k-1)*Math.log(v/b)-Math.pow(v/b,k)),cdf:v=>v<=0?0:-Math.expm1(-Math.pow(v/b,k))};
+  }),
+
+  "rp1_06_fisher.html":()=>rpContinuousFigure("Rozkład Fishera–Snedecora",[{label:"Stopnie swobody d₁",options:[1,2,3,5,10,20,30,50].map(value=>({value,label:String(value)})),value:5},{label:"Stopnie swobody d₂",options:[1,2,3,5,10,20,30,50].map(value=>({value,label:String(value)})),value:10}],([d1,d2])=>{
+    const a=d1/2,b=d2/2,q=d1/d2,hi=12;
+    const x=[-.5,0,0,...Array.from({length:800},(_,i)=>hi*((i+1)/800)**2)];
+    const logC=rpLogGamma(a+b)-rpLogGamma(a)-rpLogGamma(b)+a*Math.log(q);
+    return {x,density:(v,i)=>i<2?0:v===0?(a<1?Infinity:a===1?Math.exp(logC):0):Math.exp(logC+(a-1)*Math.log(v)-(a+b)*Math.log1p(q*v)),cdf:v=>v<=0?0:rpBetaI(a,b,q*v/(1+q*v))};
+  }),
+
+  "rp1_06_lognormal.html":()=>rpContinuousFigure("Rozkład logarytmiczno-normalny",[{label:"Położenie logarytmu μ",min:-2,max:2,step:.25,value:0},{label:"Odchylenie logarytmu σ",min:.25,max:1.5,step:.25,value:.75}],([mu,sigma])=>{
+    const hi=Math.exp(mu+4*sigma);
+    const x=[-hi*.03,0,...Array.from({length:1000},(_,i)=>hi*((i+1)/1000)**3)];
+    const erf=z=>{if(z===0)return 0;const s=Math.sign(z),a=Math.abs(z),t=1/(1+.3275911*a);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-a*a));};
+    return {x,density:v=>v<=0?0:Math.exp(-.5*((Math.log(v)-mu)/sigma)**2)/(v*sigma*Math.sqrt(2*Math.PI)),cdf:v=>v<=0?0:.5*(1+erf((Math.log(v)-mu)/(sigma*Math.SQRT2)))};
+  }),
+
+  "rp1_06_cauchy.html":()=>rpContinuousFigure("Rozkład Cauchy'ego",[{label:"Położenie x₀",min:-3,max:3,step:.25,value:0},{label:"Skala γ",min:.25,max:3,step:.25,value:1}],([mu,gamma])=>{
+    const x=Array.from({length:1201},(_,i)=>-15+30*i/1200);
+    return {x,density:v=>1/(Math.PI*gamma*(1+((v-mu)/gamma)**2)),cdf:v=>.5+Math.atan((v-mu)/gamma)/Math.PI};
+  }),
+
+  "rp1_06_student.html":()=>rpContinuousFigure("Rozkład t-Studenta",[{label:"Stopnie swobody ν",options:[1,2,3,4,5,8,10,20,30,50,100].map(value=>({value,label:String(value)})),value:5}],([nu])=>{
+    const x=Array.from({length:801},(_,i)=>-12+24*i/800);
+    const logC=rpLogGamma((nu+1)/2)-rpLogGamma(nu/2)-.5*Math.log(nu*Math.PI);
+    return {x,density:v=>Math.exp(logC-(nu+1)/2*Math.log1p(v*v/nu)),cdf:v=>{if(v===0)return .5;const q=.5*rpBetaI(nu/2,.5,nu/(nu+v*v));return v<0?q:1-q;}};
+  }),
+
+  "rp1_06_beta.html":()=>rpContinuousFigure("Rozkład beta",[{label:"Kształt a",min:.25,max:10,step:.25,value:2},{label:"Kształt b",min:.25,max:10,step:.25,value:3}],([a,b])=>{
+    const x=[-.1,0,...Array.from({length:601},(_,i)=>(1-Math.cos(Math.PI*i/600))/2),1,1.1];
+    const logB=rpLogGamma(a)+rpLogGamma(b)-rpLogGamma(a+b);
+    return {x,density:(v,i)=>i<2||i>=x.length-2?0:v===0?(a<1?Infinity:a===1?b:0):v===1?(b<1?Infinity:b===1?a:0):Math.exp((a-1)*Math.log(v)+(b-1)*Math.log1p(-v)-logB),cdf:v=>rpBetaI(a,b,v)};
+  }),
+
+  "rp1_06_chi_square.html":()=>rpContinuousFigure("Rozkład chi-kwadrat",[{label:"Stopnie swobody ν",options:[1,2,3,4,5,6,8,10,15,20,30].map(value=>({value,label:String(value)})),value:3}],([nu])=>rpGammaDistribution(nu/2,.5)),
+
+  "rp1_06_gamma.html":()=>rpContinuousFigure("Rozkład gamma",[{label:"Kształt α",min:.25,max:10,step:.25,value:2},{label:"Intensywność λ",min:.25,max:5,step:.25,value:1}],([a,lambda])=>rpGammaDistribution(a,lambda)),
+
+  "rp1_06_normal.html":()=>rpContinuousFigure("Rozkład normalny",[{label:"Średnia μ",min:-3,max:3,step:.25,value:0},{label:"Odchylenie standardowe σ",min:.25,max:2,step:.25,value:1}],([mu,sigma])=>{
+    const x=Array.from({length:881},(_,i)=>-11+22*i/880);
+    const erf=z=>{if(z===0)return 0;const s=Math.sign(z),a=Math.abs(z),t=1/(1+.3275911*a);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-a*a));};
+    return {x,density:v=>Math.exp(-.5*((v-mu)/sigma)**2)/(sigma*Math.sqrt(2*Math.PI)),cdf:v=>.5*(1+erf((v-mu)/(sigma*Math.SQRT2)))};
+  }),
+
+  "rp1_06_exponential.html":()=>rpContinuousFigure("Rozkład wykładniczy",[{label:"Intensywność λ",min:.25,max:5,step:.25,value:1}],([lambda])=>{
+    const x=[-1/lambda,0,...Array.from({length:401},(_,i)=>8*i/(400*lambda))];
+    return {x,density:(v,i)=>i<2?0:lambda*Math.exp(-lambda*v),cdf:v=>v<=0?0:-Math.expm1(-lambda*v)};
+  }),
+
+  "rp1_06_uniform.html":()=>rpContinuousFigure("Rozkład jednostajny",[{label:"Lewy koniec a",min:-5,max:5,step:.25,value:-1},{label:"Długość b−a",min:.5,max:8,step:.25,value:2}],([a,w])=>{
+    const b=a+w,d=w*.25;
+    const x=[a-d,a,a,...Array.from({length:99},(_,i)=>a+w*(i+1)/100),b,b,b+d];
+    return {x,density:(v,i)=>i>=2&&i<=101?1/w:0,cdf:v=>Math.max(0,Math.min(1,(v-a)/w))};
+  }),
+
+  "rp1_06_poisson.html":()=>rpDiscreteFigure("Rozkład Poissona",[{label:"Intensywność λ",min:.25,max:30,step:.25,value:4}],([lambda])=>{
+    const x=[],masses=[];let mass=Math.exp(-lambda),sum=0,k=0;
+    do {x.push(k);masses.push(mass);sum+=mass;k++;mass*=lambda/k;} while(sum<.999 && k<1000);
+    return {x,p:masses};
+  }),
+
+  "rp1_06_hypergeometric.html":()=>rpDiscreteFigure("Rozkład hipergeometryczny",[{label:"Liczebność populacji N",options:[20,30,40,50,100].map(value=>({value,label:String(value)})),value:30},{label:"Liczba wyróżnionych K",options:[0,1,2,5,10,15,20].map(value=>({value,label:String(value)})),value:10},{label:"Liczba losowań n",options:[0,1,2,5,10,15,20].map(value=>({value,label:String(value)})),value:10}],([N,K,n])=>{
+    const choose=(a,b)=>{if(b<0||b>a)return 0;b=Math.min(b,a-b);let v=1;for(let j=1;j<=b;j++)v*= (a-j+1)/j;return v;};
+    const lo=Math.max(0,n+K-N),hi=Math.min(n,K),den=choose(N,n);
+    const x=Array.from({length:hi-lo+1},(_,i)=>lo+i);
+    return {x,p:x.map(k=>choose(K,k)*choose(N-K,n-k)/den)};
+  }),
+
+  "rp1_06_negative_binomial.html":()=>rpDiscreteFigure("Rozkład ujemny dwumianowy",[{label:"Liczba sukcesów r",options:[1,2,3,4,5,10,15,20].map(value=>({value,label:String(value)})),value:3},{label:"Prawdopodobieństwo p",min:.05,max:1,step:.05,value:.5}],([r,p])=>{
+    const x=[],masses=[];let mass=p**r,sum=0,k=r;
+    do {x.push(k);masses.push(mass);sum+=mass;mass*=k/(k-r+1)*(1-p);k++;} while(sum<.999 && k<10000);
+    return {x,p:masses};
+  }),
+
+  "rp1_06_geometric.html":()=>rpDiscreteFigure("Rozkład geometryczny",[{label:"Prawdopodobieństwo p",min:.05,max:1,step:.05,value:.3}],([p])=>{
+    const n=p===1?1:Math.ceil(Math.log(.001)/Math.log1p(-p));
+    const x=Array.from({length:n},(_,i)=>i+1);
+    return {x,p:x.map(k=>p*(1-p)**(k-1))};
+  }),
+
+  "rp1_06_binomial.html":()=>rpDiscreteFigure("Rozkład dwumianowy",[{label:"Liczba prób n",options:[0,1,2,3,5,10,15,20,30,50].map(value=>({value,label:String(value)})),value:10},{label:"Prawdopodobieństwo p",min:0,max:1,step:.05,value:.5}],([n,p])=>{
+    const x=Array.from({length:n+1},(_,k)=>k);let choose=1;
+    const masses=x.map(k=>{if(k>0)choose*= (n-k+1)/k;return choose*p**k*(1-p)**(n-k);});
+    return {x,p:masses};
+  }),
+
+  "rp1_06_bernoulli.html":()=>rpDiscreteFigure("Rozkład Bernoulliego",[{label:"Prawdopodobieństwo p",min:0,max:1,step:.05,value:.5}],([p])=>({x:[0,1],p:[1-p,p]})),
+
+  "rp1_07_convergence.html":()=>{
+    const compute=([kind,n])=>{
+      const x=[0,1/n,1/n,1], y=kind===1?[Math.sqrt(n),Math.sqrt(n),0,0]:[1,1,0,0];
+      const data=kind===2?[{type:"scatter",mode:"lines",x:[0,.5,.5,1],y:[1,1,0,0],name:"X_n"},{type:"scatter",mode:"lines",x:[0,.5,.5,1],y:[0,0,1,1],name:"X"}]:[{type:"scatter",mode:"lines",x,y,name:kind===0?"Profil rozkładu Bernoulliego":"X_n"},{type:"scatter",mode:"lines",x:[0,1],y:[0,0],name:"Granica"}];
+      return {data,title:kind===0?"Niezależne Bernoulliego: P(X_n=1)=1/n; brak zbieżności p.n. (Borel–Cantelli)":kind===1?"Zbieżność p.n., lecz E|X_n|²=1":"Ten sam rozkład, lecz P(|X_n-X|>1/2)=1"};
+    };
+    const initial=compute([0,5]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"u (jednostajny na [0,1])",range:[0,1]},yaxis:{title:"Wartość",rangemode:"tozero"},margin:{l:55,r:20,t:90,b:55}},controls:[{label:"Przykład",options:[{"value":0,"label":"Bernoulli"},{"value":1,"label":"Impuls"},{"value":2,"label":"Identyczny rozkład"}],min:0,max:2,step:1,value:0,format:v=>["Bernoulli","Impuls","Identyczny rozkład"][v]},{label:"Indeks n",min:2,max:100,step:1,value:5}],compute};
+  },
+  "rp1_08_lln.html":()=>{
+    const samples=Array.from({length:2000},(_,i)=>{let x=(i+1)>>>0;x=Math.imul(x^(x>>>16),0x45d9f3b);x=Math.imul(x^(x>>>16),0x45d9f3b);return ((x^(x>>>16))>>>0)/4294967296;});
+    const compute=([p,n])=>{
+      const x=[],y=[],lo=[],hi=[];let sum=0;
+      for(let i=1;i<=n;i++){sum+=Number(samples[i-1]<p);x.push(i);y.push(sum/i);const d=Math.sqrt(p*(1-p)/i);lo.push(Math.max(0,p-d));hi.push(Math.min(1,p+d));}
+      return {data:[{type:"scatter",mode:"lines",x,y:lo,line:{width:0},showlegend:false},{type:"scatter",mode:"lines",x,y:hi,fill:"tonexty",fillcolor:"rgba(148,163,184,.25)",line:{width:0},name:"± jedno odchylenie standardowe"},{type:"scatter",mode:"lines",x,y,name:"Średnia empiryczna",line:{color:"#2563eb"}},{type:"scatter",mode:"lines",x:[1,n],y:[p,p],name:"Wartość oczekiwana",line:{color:"#dc2626",dash:"dash"}}],title:"Prawo wielkich liczb — średnia = "+y[n-1].toFixed(3)};
+    };
+    const initial=compute([.5,500]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Liczba prób"},yaxis:{title:"Średnia",range:[0,1]},margin:{l:55,r:20,t:55,b:55}},controls:[{label:"Prawdopodobieństwo sukcesu",min:.1,max:.9,step:.05,value:.5},{label:"Liczba prób",min:50,max:2000,step:50,value:500}],compute};
+  },
+  "rp1_09_clt.html":()=>{
+    const compute=([family,n])=>{
+      let seed=123456789;
+      const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const z=[];
+      for(let j=0;j<4000;j++){let sum=0;for(let i=0;i<n;i++){const u=uniform();sum+=family===0?Math.sqrt(12)*(u-.5):-Math.log(u)-1;}z.push(sum/Math.sqrt(n));}
+      const x=Array.from({length:241},(_,i)=>-5+10*i/240);
+      return {data:[{type:"histogram",x:z,histnorm:"probability density",xbins:{start:-5,end:5,size:.25},name:"Symulacja",opacity:.65},{type:"scatter",mode:"lines",x,y:x.map(t=>Math.exp(-t*t/2)/Math.sqrt(2*Math.PI)),name:"N(0,1)",line:{color:"#dc2626",width:3}}],title:"Standaryzowana suma — n = "+n};
+    };
+    const initial=compute([1,10]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Standaryzowana suma",range:[-5,5]},yaxis:{title:"Gęstość"},margin:{l:55,r:20,t:55,b:55}},controls:[{label:"Rozkład składników",options:[{"value":0,"label":"Jednostajny"},{"value":1,"label":"Wykładniczy"}],min:0,max:1,step:1,value:1,format:v=>v===0?"jednostajny":"wykładniczy"},{label:"Liczba składników",min:1,max:100,step:1,value:10}],compute};
+  },
+  "rp1_10_conditional_projection.html":()=>{
+    const compute=([m])=>{
+      const x=Array.from({length:401},(_,i)=>i/400), f=t=>Math.sin(2*Math.PI*t)+t;
+      const means=Array.from({length:m},(_,j)=>m*(Math.cos(2*Math.PI*j/m)-Math.cos(2*Math.PI*(j+1)/m))/(2*Math.PI)+(j+.5)/m);
+      const sx=[],sy=[];means.forEach((v,j)=>{sx.push(j/m,(j+1)/m);sy.push(v,v);});
+      const error=Math.max(0,5/6-1/Math.PI-means.reduce((a,v)=>a+v*v,0)/m);
+      return {data:[{type:"scatter",mode:"lines",x,y:x.map(f),name:"X(u)"},{type:"scatter",mode:"lines",x:sx,y:sy,name:"E(X | G)",line:{width:3}},{type:"scatter",mode:"lines",x,y:x.map(t=>f(t)-means[Math.min(m-1,Math.floor(m*t))]),name:"Reszta ortogonalna",line:{dash:"dot"}}],title:"Rzut warunkowy — norma reszty L² = "+Math.sqrt(error).toFixed(3)};
+    };
+    const initial=compute([4]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"u",range:[0,1]},yaxis:{title:"Wartość"},margin:{l:55,r:20,t:55,b:55}},controls:[{label:"Liczba części podziału",min:1,max:32,step:1,value:4}],compute};
+  },
+  "rp1_12_markov.html":()=>{
+    const compute=([p,q,a])=>{
+      const n=Array.from({length:41},(_,i)=>i), pi=q/(p+q);
+      const v=n.map(k=>pi+(a-pi)*Math.pow(1-p-q,k));
+      return {data:[{type:"scatter",mode:"lines+markers",x:n,y:v,name:"P(Xₙ=0)"},{type:"scatter",mode:"lines+markers",x:n,y:v.map(t=>1-t),name:"P(Xₙ=1)"},{type:"scatter",mode:"lines",x:n,y:n.map(()=>pi),name:"π₀",line:{dash:"dash"}},{type:"scatter",mode:"lines",x:n,y:n.map(()=>1-pi),name:"π₁",line:{dash:"dash"}}],title:"π = ("+pi.toFixed(3)+", "+(1-pi).toFixed(3)+"); λ₂ = "+(1-p-q).toFixed(2)};
+    };
+    const initial=compute([.3,.6,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Krok n",dtick:5},yaxis:{title:"Prawdopodobieństwo",range:[0,1]}},controls:[{label:"P(0 → 1)",min:.05,max:1,step:.05,value:.3},{label:"P(1 → 0)",min:.05,max:1,step:.05,value:.6},{label:"P(X₀=0)",min:0,max:1,step:.05,value:1}],compute};
+  },
+  "rp1_13_stopping_time.html":()=>{
+    const paths=Array.from({length:6},(_,j)=>{let seed=12345+7919*j;const a=[0];for(let i=0;i<80;i++){seed=(Math.imul(1664525,seed)+1013904223)>>>0;a.push(a[i]+(seed<2147483648?-1:1));}return a;});
+    const compute=([b,j])=>{
+      const a=paths[j-1],hit=a.findIndex(x=>Math.abs(x)>=b),end=hit<0?80:hit,n=a.map((_,i)=>i);
+      return {data:[{type:"scatter",mode:"lines",x:n,y:a,name:"Sₙ",line:{color:"#94a3b8"}},{type:"scatter",mode:"lines",x:n,y:n.map(i=>a[Math.min(i,end)]),name:"Sₙ∧τ",line:{width:3,color:"#2563eb"}},...[-b,b].map((v,i)=>({type:"scatter",mode:"lines",x:[0,80],y:[v,v],name:i?"górna bariera":"dolna bariera",line:{dash:"dash",color:"#dc2626"}})),{type:"scatter",mode:"markers",x:hit<0?[]:[hit],y:hit<0?[]:[a[hit]],name:"Pierwsze trafienie",marker:{size:12,color:"#dc2626"}}],title:hit<0?"Brak trafienia do kroku 80":"Czas zatrzymania τ = "+hit};
+    };
+    const initial=compute([4,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Krok n",range:[0,80]},yaxis:{title:"Położenie"}},controls:[{label:"Bariera b",min:1,max:15,step:1,value:4},{label:"Trajektoria",options:[{"value":1,"label":"Trajektoria 1"},{"value":2,"label":"Trajektoria 2"},{"value":3,"label":"Trajektoria 3"},{"value":4,"label":"Trajektoria 4"},{"value":5,"label":"Trajektoria 5"},{"value":6,"label":"Trajektoria 6"}],min:1,max:6,step:1,value:1}],compute};
+  },
+  "rp1_14_martingale_transform.html":()=>{
+    const compute=([a,j])=>{
+      let seed=12345+7919*(j-1),s=[0],g=[0],h=[0],n=[0];
+      for(let k=1;k<=80;k++){
+        const stake=1+a*Math.sign(s[k-1]);
+        seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+        const d=seed<2147483648?-1:1;
+        s.push(s[k-1]+d);g.push(g[k-1]+stake*d);h.push(stake);n.push(k);
+      }
+      return {data:[{type:"scatter",mode:"lines",x:n,y:s,name:"Sₙ"},{type:"scatter",mode:"lines",x:n,y:g,name:"Transformacja"},{type:"scatter",mode:"lines",x:n.slice(1),y:h.slice(1),xaxis:"x2",yaxis:"y2",line:{shape:"hv"},name:"Stawka Hₖ"}],title:"Strategia przewidywalna — a = "+a.toFixed(2)};
+    };
+    const initial=compute([.5,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,80]},yaxis:{domain:[.38,1],title:"Kapitał"},xaxis2:{anchor:"y2",range:[0,80],title:"Krok"},yaxis2:{domain:[0,.25],range:[0,2.1],title:"Stawka"},margin:{l:55,r:20,t:55,b:55}},controls:[{label:"Siła strategii a",min:0,max:1,step:.1,value:.5},{label:"Trajektoria",options:[{"value":1,"label":"Trajektoria 1"},{"value":2,"label":"Trajektoria 2"},{"value":3,"label":"Trajektoria 3"},{"value":4,"label":"Trajektoria 4"},{"value":5,"label":"Trajektoria 5"},{"value":6,"label":"Trajektoria 6"}],min:1,max:6,step:1,value:1}],compute};
+  },
+
+  "rp2_04_poisson.html":()=>{
+    const compute=([lambda,j])=>{
+      let seed=12345+7919*(j-1),t=0,n=0;
+      const x=[0],y=[0];
+      while(true){
+        seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+        t+=-Math.log((seed+.5)/4294967296)/lambda;
+        if(t>10)break;
+        x.push(t);y.push(++n);
+      }
+      x.push(10);y.push(n);
+      return {data:[{type:"scatter",mode:"lines",x,y,line:{shape:"hv",width:3},name:"Nₜ"},{type:"scatter",mode:"lines",x:[0,10],y:[0,10*lambda],line:{dash:"dash"},name:"E Nₜ = λt"}],title:"Proces Poissona — λ = "+lambda.toFixed(2)};
+    };
+    const initial=compute([1,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Czas t",range:[0,10]},yaxis:{title:"Liczba zdarzeń",rangemode:"tozero"}},controls:[{label:"Intensywność λ",min:.25,max:4,step:.25,value:1},{label:"Trajektoria",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Trajektoria "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+  },
+
+  "rp2_05_markov.html":()=>{
+    const compute=([alpha,beta,start,j])=>{
+      let seed=12345+7919*(j-1),t=0,state=start;
+      const x=[0],y=[state],u=Array.from({length:201},(_,i)=>i/20);
+      while(true){
+        seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+        t+=-Math.log((seed+.5)/4294967296)/(state===0?alpha:beta);
+        if(t>10)break;
+        state=1-state;x.push(t);y.push(state);
+      }
+      x.push(10);y.push(state);
+      const pi=alpha/(alpha+beta),p=u.map(t=>pi+(start-pi)*Math.exp(-(alpha+beta)*t));
+      return {data:[{type:"scatter",mode:"lines",x,y,line:{shape:"hv",width:3},name:"Xₜ"},{type:"scatter",mode:"lines",x:u,y:p,xaxis:"x2",yaxis:"y2",name:"P(Xₜ=1)"},{type:"scatter",mode:"lines",x:u,y:p.map(v=>1-v),xaxis:"x2",yaxis:"y2",name:"P(Xₜ=0)"},{type:"scatter",mode:"lines",x:[0,10],y:[pi,pi],xaxis:"x2",yaxis:"y2",line:{dash:"dash"},name:"π₁"}],title:"Model awarii i napraw — π₁ = "+pi.toFixed(3)};
+    };
+    const initial=compute([2,1,0,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,10]},yaxis:{domain:[.62,1],title:"Stan",tickvals:[0,1],range:[-.15,1.15]},xaxis2:{anchor:"y2",range:[0,10],title:"Czas t"},yaxis2:{domain:[0,.48],title:"Prawdopodobieństwo",range:[0,1]}},controls:[{label:"Awaria α",min:.25,max:4,step:.25,value:2},{label:"Naprawa β",min:.25,max:4,step:.25,value:1},{label:"Stan początkowy",options:[{value:0,label:"Sprawny"},{value:1,label:"Uszkodzony"}],min:0,max:1,step:1,value:0},{label:"Trajektoria",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Trajektoria "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+  },
+
+  "rp2_06_gaussian.html":()=>{
+    const compute=([a,j])=>{
+      let seed=12345+7919*(j-1);
+      const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const normal=()=>Math.sqrt(-2*Math.log(uniform()))*Math.cos(2*Math.PI*uniform());
+      const x=Array.from({length:501},(_,i)=>i/50),A=normal(),B=normal(),ou=[normal()],rho=Math.exp(-a/50);
+      for(let i=1;i<x.length;i++)ou.push(rho*ou[i-1]+Math.sqrt(-Math.expm1(-2*a/50))*normal());
+      const h=Array.from({length:201},(_,i)=>i/100);
+      return {data:[{type:"scatter",mode:"lines",x,y:x.map(t=>A*Math.cos(a*t)+B*Math.sin(a*t)),name:"Losowa fala"},{type:"scatter",mode:"lines",x,y:ou,name:"Ornstein–Uhlenbeck"},{type:"scatter",mode:"lines",x:h,y:h.map(t=>Math.cos(a*t)),xaxis:"x2",yaxis:"y2",name:"cos(ah)"},{type:"scatter",mode:"lines",x:h,y:h.map(t=>Math.exp(-a*t)),xaxis:"x2",yaxis:"y2",name:"exp(−ah)"}],title:"Procesy gaussowskie o wariancji 1"};
+    };
+    const initial=compute([1,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",title:"Czas t"},yaxis:{domain:[.58,1],title:"Trajektorie"},xaxis2:{anchor:"y2",title:"Odstęp h"},yaxis2:{domain:[0,.4],title:"K(0,h)",range:[-1.05,1.05]}},controls:[{label:"Parametr a (α = ω₀)",min:.25,max:3,step:.25,value:1},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+  },
+
+  "rp2_07_wiener.html":()=>{
+    const N=16384;
+    const compute=([level,position,j])=>{
+      let seed=12345+7919*(j-1);
+      const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const w=[0];
+      for(let i=1;i<=N;i++)w.push(w[i-1]+Math.sqrt(-2*Math.log(uniform())/N)*Math.cos(2*Math.PI*uniform()));
+      const m=N/2**level,start=Math.round(position*(N-m)),h=m/N;
+      const x=Array.from({length:513},(_,i)=>i/512),stride=m/512;
+      const full=x.map(t=>w[Math.round(t*N)]),local=x.map((_,i)=>(w[start+i*stride]-w[start])/Math.sqrt(h));
+      return {data:[{type:"scatter",mode:"lines",x,y:full,name:"Wₜ"},{type:"scatter",mode:"lines",x:[start/N,(start+m)/N],y:[w[start],w[start+m]],line:{width:5,color:"#dc2626"},name:"Wybrany przedział"},{type:"scatter",mode:"lines",x,y:local,xaxis:"x2",yaxis:"y2",name:"Przeskalowany przyrost"}],title:"Długość przedziału h = "+h.toFixed(5)};
+    };
+    const initial=compute([2,.4,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",title:"t"},yaxis:{domain:[.58,1],title:"Wₜ"},xaxis2:{anchor:"y2",title:"u ∈ [0,1]"},yaxis2:{domain:[0,.4],title:"(Wₛ₊ₕᵤ − Wₛ)/√h"}},controls:[{label:"Skala dyadyczna",options:Array.from({length:6},(_,i)=>({value:i,label:"h = 1/"+2**i})),min:0,max:5,step:1,value:2},{label:"Położenie przedziału",min:0,max:1,step:.05,value:.4},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+  },
+
+  "rp2_08_brownian.html":()=>{
+    const compute=([d,T,j])=>{
+      let seed=12345+7919*(j-1);
+      const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const normal=()=>Math.sqrt(-2*Math.log(uniform()))*Math.cos(2*Math.PI*uniform());
+      const x=[0],y=[0],z=[0],n=Math.round(200*T);
+      for(let i=1;i<=n;i++){x.push(x[i-1]+normal()/Math.sqrt(200));y.push(y[i-1]+normal()/Math.sqrt(200));z.push(z[i-1]+normal()/Math.sqrt(200));}
+      const trace=d===3?{type:"scatter3d",x,y,z}:{type:"scatter",x,y};
+      const end=d===3?{type:"scatter3d",x:[x[n]],y:[y[n]],z:[z[n]]}:{type:"scatter",x:[x[n]],y:[y[n]]};
+      return {data:[{...trace,mode:"lines",line:{width:3},name:"Trajektoria"},{...end,mode:"markers",marker:{size:6},name:"Bₜ"}],title:"Ruch Browna — d = "+d+", t = "+T.toFixed(2)};
+    };
+    const initial=compute([3,5,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"B¹",scaleanchor:"y"},yaxis:{title:"B²"},scene:{aspectmode:"data",xaxis:{title:"B¹"},yaxis:{title:"B²"},zaxis:{title:"B³"}}},controls:[{label:"Wymiar",options:[{value:2,label:"2D"},{value:3,label:"3D"}],min:2,max:3,step:1,value:3},{label:"Czas t",min:.1,max:10,step:.1,value:5},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+  },
+
+  "rp2_10_branching.html":()=>{
+    const compute=([p,j])=>{
+      let seed=12345+7919*(j-1);
+      const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const n=15,x=Array.from({length:n+1},(_,i)=>i),m=2*p,q=p<=.5?1:(1-p)/p;
+      const data=[];
+      for(let k=0;k<8;k++){
+        const y=[1];
+        for(let i=1;i<=n;i++){let z=0;for(let l=0;l<y[i-1];l++)if(uniform()<p)z+=2;y.push(z);}
+        data.push({type:"scatter",mode:"lines+markers",x,y,name:"Realizacja "+(k+1),marker:{size:4}});
+      }
+      data.push({type:"scatter",mode:"lines",x,y:x.map(i=>m**i),line:{dash:"dash",width:3},name:"E Zₙ"});
+      return {data,title:"Średnia potomstwa = "+m.toFixed(2)+"; prawdopodobieństwo wymarcia = "+q.toFixed(3)};
+    };
+    const initial=compute([.6,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Pokolenie n",dtick:1},yaxis:{title:"Liczebność Zₙ",rangemode:"tozero"}},controls:[{label:"Prawdopodobieństwo dwojga potomków p",min:.1,max:.8,step:.05,value:.6},{label:"Zestaw realizacji",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Zestaw "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+  },
+
+  "rp2_13_covariation.html":()=>{
+    const N=4096;
+    const compute=([level,rho,j])=>{
+      let seed=12345+7919*(j-1);
+      const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const normal=()=>Math.sqrt(-2*Math.log(uniform())/N)*Math.cos(2*Math.PI*uniform());
+      const w=[0],v=[0];
+      for(let i=1;i<=N;i++){w.push(w[i-1]+normal());v.push(v[i-1]+normal());}
+      const m=2**level,k=N/m,x=[0],q=[0],c=[0];
+      for(let i=1;i<=m;i++){const a=w[i*k]-w[(i-1)*k],b=v[i*k]-v[(i-1)*k];x.push(i/m);q.push(q[i-1]+a*a);c.push(c[i-1]+a*(rho*a+Math.sqrt(1-rho*rho)*b));}
+      return {data:[{type:"scatter",mode:"lines",x,y:q,line:{shape:"hv"},name:"Suma kwadratów"},{type:"scatter",mode:"lines",x:[0,1],y:[0,1],line:{dash:"dash"},name:"t"},{type:"scatter",mode:"lines",x,y:c,line:{shape:"hv"},name:"Suma iloczynów"},{type:"scatter",mode:"lines",x:[0,1],y:[0,rho],line:{dash:"dash"},name:"ρt"}],title:"Podział dyadyczny: "+m+" przedziałów; ρ = "+rho.toFixed(2)};
+    };
+    const initial=compute([6,.5,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Czas t",range:[0,1]},yaxis:{title:"Sumy przyrostów"}},controls:[{label:"Podział dyadyczny",options:Array.from({length:11},(_,i)=>({value:i+2,label:String(2**(i+2))+" przedziałów"})),min:2,max:12,step:1,value:6},{label:"Korelacja ρ",min:-1,max:1,step:.1,value:.5},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+  },
+
+  "rp2_14_compensation.html":()=>{
+    const compute=([lambda,j])=>{
+      let seed=12345+7919*(j-1),t=0,n=0;
+      const x=[0],y=[0],mx=[0],my=[0];
+      while(true){
+        seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+        t+=-Math.log((seed+.5)/4294967296)/lambda;
+        if(t>10)break;
+        mx.push(t,t);my.push(n-lambda*t,n+1-lambda*t);
+        n++;x.push(t);y.push(n);
+      }
+      x.push(10);y.push(n);mx.push(10);my.push(n-10*lambda);
+      return {data:[{type:"scatter",mode:"lines",x,y,line:{shape:"hv"},name:"Nₜ"},{type:"scatter",mode:"lines",x:[0,10],y:[0,10*lambda],line:{dash:"dash"},name:"λt"},{type:"scatter",mode:"lines",x:mx,y:my,name:"Mₜ = Nₜ − λt"},{type:"scatter",mode:"lines",x:[0,10],y:[0,0],line:{dash:"dot"},name:"E Mₜ = 0"}],title:"Kompensacja procesu Poissona — λ = "+lambda.toFixed(2)};
+    };
+    const initial=compute([1,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Czas t",range:[0,10]},yaxis:{title:"Wartość procesu"}},controls:[{label:"Intensywność λ",min:.25,max:4,step:.25,value:1},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+  },
+  "rp3_ito_stratonovich.html":()=>{
+    const N=4096,w=[0];
+    let seed=12345;
+    const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+    for(let i=1;i<=N;i++)w.push(w[i-1]+Math.sqrt(-2*Math.log(uniform())/N)*Math.cos(2*Math.PI*uniform()));
+    const compute=([level])=>{
+      const m=2**level,k=N/m,t=[0],a=[0],b=[0],q=[0];
+      for(let i=1;i<=m;i++){
+        const u=w[(i-1)*k],v=w[i*k],d=v-u;
+        t.push(i/m);a.push(a[i-1]+u*d);b.push(b[i-1]+(u+v)*d/2);q.push(q[i-1]+d*d/2);
+      }
+      const x=Array.from({length:N+1},(_,i)=>i/N);
+      return {data:[
+        {type:"scatter",mode:"lines",x,y:w,name:"Wₜ"},
+        {type:"scatter",mode:"lines",x:t,y:a,xaxis:"x2",yaxis:"y2",name:"Suma Itô",line:{shape:"hv"}},
+        {type:"scatter",mode:"lines",x:t,y:b,xaxis:"x2",yaxis:"y2",name:"Suma symetryczna",line:{shape:"hv"}},
+        {type:"scatter",mode:"lines",x,y:w.map((v,i)=>(v*v-x[i])/2),xaxis:"x2",yaxis:"y2",name:"Całka Itô",line:{dash:"dash"}},
+        {type:"scatter",mode:"lines",x,y:w.map(v=>v*v/2),xaxis:"x2",yaxis:"y2",name:"Całka Stratonovicha",line:{dash:"dash"}},
+        {type:"scatter",mode:"lines",x:t,y:q,xaxis:"x3",yaxis:"y3",name:"Różnica sum",line:{shape:"hv"}},
+        {type:"scatter",mode:"lines",x:[0,1],y:[0,.5],xaxis:"x3",yaxis:"y3",name:"t/2",line:{dash:"dash"}}
+      ],title:"Itô i Stratonovich — "+m+" przedziałów; różnica sum w t=1: "+q[m].toFixed(4)};
+    };
+    const initial=compute([6]);
+    return {data:initial.data,layout:{title:{text:initial.title},height:720,xaxis:{anchor:"y",range:[0,1]},yaxis:{domain:[.74,1],title:"Wₜ"},xaxis2:{anchor:"y2",range:[0,1]},yaxis2:{domain:[.35,.66],title:"Całki"},xaxis3:{anchor:"y3",range:[0,1],title:"Czas t"},yaxis3:{domain:[0,.26],title:"Różnica"},legend:{orientation:"h"},margin:{l:65,r:20,t:65,b:100}},controls:[{label:"Podział dyadyczny",options:Array.from({length:11},(_,i)=>({value:i+2,label:String(2**(i+2))+" przedziałów"})),min:2,max:12,step:1,value:6}],compute};
+  },
+  "rp3_05_geometric_brownian.html":()=>{
+    const N=1024,x=Array.from({length:N+1},(_,i)=>i/N);
+    const compute=([mu,sigma,x0,realization])=>{
+      let seed=12345+7919*(realization-1);
+      const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const w=[0];
+      for(let i=1;i<=N;i++)w.push(w[i-1]+Math.sqrt(-2*Math.log(uniform())/N)*Math.cos(2*Math.PI*uniform()));
+      const y=x.map((v,i)=>x0*Math.exp((mu-sigma*sigma/2)*v+sigma*w[i]));
+      return {data:[
+        {type:"scatter",mode:"lines",x,y:w,name:"Wₜ"},
+        {type:"scatter",mode:"lines",x,y,xaxis:"x2",yaxis:"y2",name:"Xₜ"},
+        {type:"scatter",mode:"lines",x,y:x.map(v=>x0*Math.exp(mu*v)),xaxis:"x2",yaxis:"y2",name:"E Xₜ",line:{dash:"dash"}}
+      ],title:"Geometryczny ruch Browna — X₁ = "+y[N].toFixed(3)};
+    };
+    const initial=compute([.5,.8,1,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,1]},yaxis:{domain:[.65,1],title:"Wₜ"},xaxis2:{anchor:"y2",range:[0,1],title:"Czas t"},yaxis2:{domain:[0,.48],title:"Xₜ",rangemode:"tozero"}},controls:[{label:"Dryf μ",min:-1,max:1,step:.1,value:.5},{label:"Dyfuzja σ",min:0,max:1.5,step:.1,value:.8},{label:"Wartość początkowa",min:.5,max:3,step:.1,value:1},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+  },
+  "rp3_07_feynman_kac.html":()=>{
+    let seed=12345;
+    const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+    const z=Array.from({length:4096},()=>Math.sqrt(-2*Math.log(uniform()))*Math.cos(2*Math.PI*uniform()));
+    const x=Array.from({length:241},(_,i)=>-Math.PI+2*Math.PI*i/240);
+    const compute=([h,n])=>{
+      let a=0,b=0;
+      for(let i=0;i<n;i++){a+=Math.cos(Math.sqrt(h)*z[i]);b+=Math.sin(Math.sqrt(h)*z[i]);}
+      a/=n;b/=n;
+      const exact=x.map(v=>Math.exp(-h/2)*Math.cos(v)),mc=x.map(v=>a*Math.cos(v)-b*Math.sin(v));
+      return {data:[{type:"scatter",mode:"lines",x,y:exact,name:"Rozwiązanie dokładne"},{type:"scatter",mode:"lines",x,y:mc,name:"Monte Carlo",line:{dash:"dash"}},{type:"scatter",mode:"lines",x,y:mc.map((v,i)=>Math.abs(v-exact[i])),xaxis:"x2",yaxis:"y2",name:"Błąd bezwzględny"}],title:"Feynman–Kac — maksymalny błąd: "+Math.hypot(a-Math.exp(-h/2),b).toFixed(5)};
+    };
+    const initial=compute([1,128]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y"},yaxis:{domain:[.48,1],title:"u(t,x)"},xaxis2:{anchor:"y2",title:"x"},yaxis2:{domain:[0,.32],title:"Błąd bezwzględny",rangemode:"tozero"}},controls:[{label:"Czas T−t",min:0,max:4,step:.1,value:1},{label:"Liczba prób",options:[16,32,64,128,256,512,1024,2048,4096].map(value=>({value,label:String(value)})),value:128}],compute};
+  },
+  "rp3_09_cameron_martin.html":()=>{
+    const N=4096,t=Array.from({length:N+1},(_,i)=>i/N),w=[0];let seed=12345;
+    const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+    for(let i=1;i<=N;i++)w.push(w[i-1]+Math.sqrt(-2*Math.log(uniform())/N)*Math.cos(2*Math.PI*uniform()));
+    const levels=Array.from({length:12},(_,i)=>i+1);
+    const compute=([alpha,level])=>{
+      const h=t.map(s=>s**alpha);
+      const energy=n=>{const m=2**n;let e=0;for(let j=0;j<m;j++)e+=m*(((j+1)/m)**alpha-(j/m)**alpha)**2;return e;};
+      const e=levels.map(energy),finite=alpha>.5;
+      const data=[{type:"scatter",mode:"lines",x:t,y:w,name:"w"},{type:"scatter",mode:"lines",x:t,y:w.map((v,i)=>v+h[i]),name:"w+h"},{type:"scatter",mode:"lines",x:t,y:h,name:"h",line:{dash:"dot"}},{type:"scatter",mode:"lines+markers",x:levels,y:e,xaxis:"x2",yaxis:"y2",name:"Energia dyskretna"},{type:"scatter",mode:"markers",x:[level],y:[e[level-1]],xaxis:"x2",yaxis:"y2",name:"Wybrany podział",marker:{size:12}}];
+      if(finite)data.push({type:"scatter",mode:"lines",x:levels,y:levels.map(()=>alpha*alpha/(2*alpha-1)),xaxis:"x2",yaxis:"y2",name:"Energia graniczna",line:{dash:"dash"}});
+      return {data,title:(finite?"Miary równoważne":"Miary wzajemnie singularne")+" — Eₙ = "+e[level-1].toFixed(3)};
+    };
+    const initial=compute([.75,6]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,1],title:"t"},yaxis:{domain:[.55,1],title:"Trajektorie"},xaxis2:{anchor:"y2",title:"Poziom dyadyczny n",dtick:1},yaxis2:{domain:[0,.35],title:"Energia",type:"log"}},controls:[{label:"Wykładnik α",min:.25,max:1.5,step:.05,value:.75},{label:"Podział dyadyczny",options:levels.map(value=>({value,label:String(2**value)+" przedziałów"})),min:1,max:12,step:1,value:6}],compute};
+  },
+  "rp3_16_wick_rotation.html":()=>{
+    const t=Array.from({length:501},(_,i)=>6*i/500);
+    const compute=([degrees,E])=>{
+      const theta=degrees*Math.PI/180,c=degrees===90?0:Math.cos(theta),s=Math.sin(theta);
+      const mod=t.map(q=>Math.exp(-E*q*c)),re=t.map((q,i)=>mod[i]*Math.cos(E*q*s)),im=t.map((q,i)=>-mod[i]*Math.sin(E*q*s));
+      return {data:[{type:"scatter",mode:"lines",x:t,y:re,name:"Część rzeczywista"},{type:"scatter",mode:"lines",x:t,y:im,name:"Część urojona"},{type:"scatter",mode:"lines",x:t,y:mod,name:"Moduł",line:{dash:"dash"}},{type:"scatter",mode:"lines",x:re,y:im,xaxis:"x2",yaxis:"y2",name:"Krzywa na płaszczyźnie zespolonej"},{type:"scatter",mode:"markers",x:[1,re[500]],y:[0,im[500]],xaxis:"x2",yaxis:"y2",name:"Początek i koniec"}],title:"Obrót czasu: "+degrees+"°; E = "+E.toFixed(2)};
+    };
+    const initial=compute([0,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",domain:[0,.48],title:"Czas t"},yaxis:{range:[-1.1,1.1]},xaxis2:{anchor:"y2",domain:[.58,1],range:[-1.1,1.1],title:"Re"},yaxis2:{anchor:"x2",range:[-1.1,1.1],title:"Im",scaleanchor:"x2",scaleratio:1}},controls:[{label:"Kąt obrotu (°)",min:0,max:90,step:5,value:0},{label:"Energia E",min:.25,max:3,step:.25,value:1}],compute};
+  },
+  "rp3_15_wiener_functionals.html":()=>{
+    const N=600,t=Array.from({length:N+1},(_,i)=>i/N);
+    const compute=([seedValue,kind])=>{
+      let seed=Number(seedValue)>>>0;const u=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const w=[0],m=[0],a=[0],l=[0];for(let i=1;i<=N;i++){const p=w[i-1],q=p+Math.sqrt(-2*Math.log(u())/N)*Math.cos(2*Math.PI*u());w.push(q);m.push(Math.max(m[i-1],q));a.push(a[i-1]+(p+q)/(2*N));const fraction=p>=0&&q>=0?1:p<=0&&q<=0?0:p>0?p/(p-q):q/(q-p);l.push(l[i-1]+fraction/N);}
+      const k=Number(kind),values=[m,a,l][k],names=["Maksimum bieżące","Całka po trajektorii","Czas przebywania powyżej zera"];
+      return {data:[{type:"scatter",mode:"lines",x:t,y:w,name:"Wₜ"},{type:"scatter",mode:"lines",x:t,y:values,name:names[k],xaxis:"x2",yaxis:"y2"}],title:names[k]+" — wartość końcowa (przybliżona): "+values[N].toFixed(4)};
+    };
+    const initial=compute([1,0]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y"},yaxis:{domain:[.5,1],title:"Wₜ"},xaxis2:{anchor:"y2",title:"Czas t"},yaxis2:{domain:[0,.34],title:"Funkcjonał"}},controls:[{label:"Realizacja",min:1,max:10,step:1,value:1,options:Array.from({length:10},(_,i)=>({value:i+1,label:String(i+1)}))},{label:"Funkcjonał",min:0,max:2,step:1,value:0,options:[{value:0,label:"Maksimum"},{value:1,label:"Całka"},{value:2,label:"Czas przebywania"}]}],compute};
+  },
+  "rp3_13_jump_ou.html":()=>{
+    const T=8,N=800,t=Array.from({length:N+1},(_,i)=>T*i/N);
+    const compute=([a,lambda,b])=>{
+      let seed=314159;const u=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const events=[];let s=0;while((s+=-Math.log(u())/lambda)<T)events.push([s,u()<.5?-b:b]);
+      const x=[0],y=[1];let last=0,v=1,j=0;
+      for(let i=1;i<=N;i++){while(j<events.length&&events[j][0]<=t[i]){const [q,z]=events[j++];v*=Math.exp(-a*(q-last));x.push(q,q);y.push(v,v+z);v+=z;last=q;}v*=Math.exp(-a*(t[i]-last));last=t[i];x.push(last);y.push(v);}
+      const limit=lambda*b*b/(2*a);
+      return {data:[{type:"scatter",mode:"lines",x,y,name:"Xₜ"},{type:"scatter",mode:"lines",x:t,y:t.map(q=>Math.exp(-a*q)),name:"Średnia",line:{dash:"dash"}},{type:"scatter",mode:"lines",x:t,y:t.map(q=>limit*(-Math.expm1(-2*a*q))),xaxis:"x2",yaxis:"y2",name:"Wariancja teoretyczna"},{type:"scatter",mode:"lines",x:t,y:t.map(()=>limit),xaxis:"x2",yaxis:"y2",name:"Granica wariancji",line:{dash:"dash"}}],title:"Skokowy proces Ornsteina–Uhlenbecka — granica wariancji: "+limit.toFixed(3)};
+    };
+    const initial=compute([1,3,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,T]},yaxis:{domain:[.5,1],title:"Xₜ"},xaxis2:{anchor:"y2",range:[0,T],title:"Czas t"},yaxis2:{domain:[0,.34],title:"Wariancja",rangemode:"tozero"}},controls:[{label:"Powrót do średniej a",min:.25,max:3,step:.25,value:1},{label:"Intensywność λ",min:1,max:10,step:1,value:3},{label:"Wielkość skoku b",min:.25,max:2,step:.25,value:1}],compute};
+  },
+  "rp3_12_jump_ito.html":()=>{
+    const grid=Array.from({length:401},(_,i)=>-4+8*i/400);
+    const compute=([kind,x,z])=>{
+      const k=Number(kind),f=[v=>v*v,v=>Math.sin(v),v=>Math.exp(v)][k],df=[v=>2*v,v=>Math.cos(v),v=>Math.exp(v)][k];
+      const q=x+z,a=f(x),b=a+df(x)*z,c=f(q),lo=Math.min(x,q)-.5,hi=Math.max(x,q)+.5;
+      return {data:[{type:"scatter",mode:"lines",x:grid,y:grid.map(f),name:"f"},{type:"scatter",mode:"lines",x:[lo,hi],y:[a+df(x)*(lo-x),a+df(x)*(hi-x)],name:"Styczna",line:{dash:"dash"}},{type:"scatter",mode:"lines+markers",x:[x,q],y:[a,c],name:"Zmiana rzeczywista",line:{dash:"dot"}},{type:"scatter",mode:"lines+markers",x:[q,q],y:[b,c],name:"Poprawka skokowa",line:{width:5}}],title:"R = "+(c-b).toFixed(4)+"; Δf = "+(c-a).toFixed(4)+"; f′(x)z = "+(b-a).toFixed(4)};
+    };
+    const initial=compute([0,.5,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Argument",range:[-4,4]},yaxis:{title:"Wartość funkcji"}},controls:[{label:"Funkcja",options:[{value:0,label:"Kwadratowa"},{value:1,label:"Sinus"},{value:2,label:"Wykładnicza"}],min:0,max:2,step:1,value:0},{label:"Punkt x",min:-2,max:2,step:.1,value:.5},{label:"Skok z",min:-2,max:2,step:.1,value:1}],compute};
+  },
+  "rp3_11_poisson_measure.html":()=>{
+    const compute=([lambda,b])=>{
+      let seed=24680;const u=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const times=[],sizes=[],x=[0],y=[0],m=[0];let s=0,total=0;
+      while((s+=-Math.log(u())/lambda)<1){const z=-b*Math.log(u());times.push(s);sizes.push(z);x.push(s,s);y.push(total,total+z);m.push(total-lambda*b*s,total+z-lambda*b*s);total+=z;}
+      x.push(1);y.push(total);m.push(total-lambda*b);
+      return {data:[{type:"scatter",mode:"lines",x,y,name:"Suma skoków"},{type:"scatter",mode:"lines",x,y:m,name:"Całka skompensowana"},{type:"scatter",mode:"markers",x:times,y:sizes,xaxis:"x2",yaxis:"y2",name:"Atomy miary skoków",marker:{size:9}}],title:"Liczba skoków: "+times.length+"; kompensator w t=1: "+(lambda*b).toFixed(2)};
+    };
+    const initial=compute([6,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,1]},yaxis:{domain:[.5,1],title:"Wartość procesu"},xaxis2:{anchor:"y2",range:[0,1],title:"Czas t"},yaxis2:{domain:[0,.34],title:"Wielkość skoku",rangemode:"tozero"}},controls:[{label:"Intensywność λ",min:1,max:20,step:1,value:6},{label:"Średnia wielkość skoku b",min:.25,max:2,step:.25,value:1}],compute};
+  },
+  "rp3_10_levy.html":()=>{
+    const N=512,t=Array.from({length:N+1},(_,i)=>i/N);
+    const compute=([kind,intensity,scale,realization])=>{
+      let seed=12345+7919*(realization-1);
+      const u=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+      const normal=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(2*Math.PI*u());
+      const gamma=a=>{if(a<1)return gamma(a+1)*u()**(1/a);const d=a-1/3,c=1/Math.sqrt(9*d);for(;;){const z=normal(),v=(1+c*z)**3;if(v<=0)continue;const q=u();if(Math.log(q)<.5*z*z+d*(1-v+Math.log(v)))return d*v;}};
+      const k=Number(kind),x=k===1?[0]:t,y=[0];let jumps=0;
+      if(k===1){let s=0;while((s+=-Math.log(u())/intensity)<1){x.push(s);y.push(y[y.length-1]-scale*Math.log(u()));jumps++;}x.push(1);y.push(y[y.length-1]);}
+      else for(let i=1;i<=N;i++)y.push(y[i-1]+(k===0?scale*normal()/Math.sqrt(N):scale*gamma(intensity/N)));
+      const names=["Ruch Browna (interpolacja)","Złożony proces Poissona","Proces gamma (obserwacje na siatce)"];
+      return {layoutPatch:{yaxis:{title:"Xₜ",...(k===0?{range:[-7,7],autorange:false}:{autorange:true,rangemode:"tozero"})}},data:[{type:"scatter",mode:"lines",x,y,name:names[k],line:{shape:k===0?"linear":"hv"}}],title:names[k]+(k===0?" — σ = "+scale.toFixed(2)+" (intensywność nie dotyczy)":k===1?" — liczba skoków: "+jumps:"")};
+    };
+    const initial=compute([0,4,1,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Czas t",range:[0,1]},yaxis:{title:"Xₜ",rangemode:"tozero"}},controls:[{label:"Proces",options:[{value:0,label:"Ruch Browna"},{value:1,label:"Złożony proces Poissona"},{value:2,label:"Proces gamma"}],min:0,max:2,step:1,value:0},{label:"Intensywność / parametr kształtu na jednostkę czasu (procesy skokowe)",enabledWhen:values=>values[0]!==0,min:1,max:12,step:1,value:4},{label:"Skala",min:.25,max:2,step:.25,value:1},{label:"Realizacja",options:Array.from({length:10},(_,i)=>({value:i+1,label:String(i+1)})),value:1}],compute};
+  },
+  "rp3_08_girsanov.html":()=>{
+    const x=Array.from({length:801},(_,i)=>-12+24*i/800);
+    const compute=([c,t])=>{
+      const density=(v,m)=>Math.exp(-((v-m)**2)/(2*t))/Math.sqrt(2*Math.PI*t);
+      const p=x.map(v=>density(v,0)),q=x.map(v=>density(v,-c*t));
+      return {data:[
+        {type:"scatter",mode:"lines",x,y:p,name:"P: N(0,t)",line:{width:3}},
+        {type:"scatter",mode:"lines",x,y:q,name:"Q: N(−ct,t)",line:{width:3,dash:"dash"}}
+      ],title:"Ten sam Wₜ pod dwiema miarami — E_Q Wₜ = "+(-c*t).toFixed(2)+"; wariancja = "+t.toFixed(2)};
+    };
+    const initial=compute([1,1]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Wartość Wₜ",range:[-12,12]},yaxis:{title:"Gęstość rozkładu",rangemode:"tozero"}},controls:[{label:"Parametr zmiany miary c",min:-2,max:2,step:.1,value:1},{label:"Czas t",min:.25,max:3,step:.25,value:1}],compute};
+  },
+  "rp3_euler_maruyama.html":()=>{
+    const N=4096,w=[0];let seed=12345;
+    const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+    for(let i=1;i<=N;i++)w.push(w[i-1]+Math.sqrt(-2*Math.log(uniform())/N)*Math.cos(2*Math.PI*uniform()));
+    const compute=([mu,sigma,level])=>{
+      const m=2**level,k=N/m,h=1/m,t=[0],y=[1],err=[0];
+      const x=Array.from({length:N+1},(_,i)=>i/N),exact=x.map((v,i)=>Math.exp((mu-sigma*sigma/2)*v+sigma*w[i]));
+      for(let i=1;i<=m;i++){t.push(i*h);y.push(y[i-1]*(1+mu*h+sigma*(w[i*k]-w[(i-1)*k])));err.push(Math.abs(y[i]-exact[i*k]));}
+      return {data:[{type:"scatter",mode:"lines",x,y:exact,name:"Rozwiązanie dokładne"},{type:"scatter",mode:"lines+markers",x:t,y,name:"Euler–Maruyama",marker:{size:4}},{type:"scatter",mode:"lines",x:t,y:err,xaxis:"x2",yaxis:"y2",name:"Błąd bezwzględny"}],title:"Euler–Maruyama: "+m+" przedziałów; błąd w t=1: "+err[m].toFixed(5)};
+    };
+    const initial=compute([.5,.8,5]);
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,1]},yaxis:{domain:[.48,1],title:"Xₜ"},xaxis2:{anchor:"y2",range:[0,1],title:"Czas t"},yaxis2:{domain:[0,.32],title:"Błąd bezwzględny"}},controls:[{label:"Dryf μ",min:-1,max:1,step:.1,value:.5},{label:"Dyfuzja σ",min:0,max:1.5,step:.1,value:.8},{label:"Podział dyadyczny",options:Array.from({length:11},(_,i)=>({value:i+2,label:String(2**(i+2))+" przedziałów"})),min:2,max:12,step:1,value:5}],compute};
+  }
+};

@@ -1,0 +1,7 @@
+# OP19 — pierwsza pełna stabilizacja, 04.12.2026
+
+Źródło b552f5ffcf89cffe16896af1941a638174b1163b, blob 44fb6ebf05913f8f21e75d6af3c781158186a2c2 niezmieniony od kontroli matematycznej eb71515, potwierdzony przed zapisem. Cztery przykłady, 15 unikatowych etykiet, 20 odsyłaczy, wszystkie cele istnieją według kontroli tego samego blobu. Wcześniejszy audyt matematyczny obejmował kompresję wielomianów i funkcji wymiernych, pełną spektralność, macierzowy rachunek ciągły oraz obliczenia wszystkich przykładów. Nie zmieniano źródła.
+
+CI na b552f5f: OP 47321520061 success, terminologia 47321520297 success, bramka standardów 47321520335 success, aplikacja 47321520123 cancelled, AM1/AM2 skipped. Pobrano artefakt 15834215749; PDF 191 stron. Końcowy log nie zawiera dopasowań Overfull, Undefined control sequence, undefined references, multiply-defined labels, Missing character, Reference/Citation undefined ani linii zaczynających się od !. Wyrenderowano pdftoppm 120 dpi sześć stron OP19 (PDF 120–125, druk 114–119) i obejrzano ich zestawienie. Brak widocznych kolizji, obciętych wzorów i nierozwiązanych numerów odsyłaczy. Przykłady 19.11 i 19.12 na stronie 118, 19.13 na 118–119, 19.14 na 119. Wzory macierzowe nowego przykładu mieszczą się w kolumnie.
+
+Status: 1/2 pełnych czystych stabilizacji. Do odbioru druga kontrola matematyczna i potwierdzenie niezmienności źródła. Globalne testy aplikacji i przekrojowa kontrola CA/SCV pozostają otwarte. Nie wykonano lokalnej kompilacji, wykorzystano artefakt CI właściwej rewizji.

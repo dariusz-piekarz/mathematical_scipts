@@ -1,0 +1,9 @@
+# OP06 — pierwsza czysta stabilizacja po korekcie odsyłacza
+
+Źródło 58e3daebc5e72156b4c5dcaed0331ffeb5b1795d, 703 wiersze, rewizja 03880915f2c3891f6b284b3cc6cd79595b6b3070. Porównanie z poprzednim źródłem potwierdza identyczny tekst przed poprawionym akapitem i od następującego po nim przykładu Volterry do końca rozdziału. Jedyną zmianą jest zdanie odsyłające do twierdzeń o zwartości operatora całkowego i o ideale HS. 19 unikalnych etykiet, zbilansowane środowiska; wszystkie 13 różnych odsyłaczy mają dokładnie jednego właściciela w OP03, OP04 lub OP06. Wszystkie 9 celów wymaganych przez test test_operator_theory_sixth_chapter_references występuje w źródle (kontrola statyczna, nie wykonanie testu).
+
+CI książki 46319869244 PASS, dedykowana migracja AF29 46319869228 PASS, terminologia 46319869233 PASS. Globalne CI 46319869251 anulowane; kolejny przebieg 46319973561 w toku. Nie deklarujemy zaliczenia testu parsera w CI przed wynikiem. Pobrano artefakt 15333740960, PDF 183 strony. OP06 strony pliku 40–47 (drukowane 34–41): wyrenderowano i obejrzano wszystkie osiem stron, potwierdzono poprawiony akapit z numerami twierdzeń 6.14 i 6.4, nie znaleziono obcięcia ani nachodzenia wzorów. Log nie zawiera Overfull, Missing character, undefined references ani linii rozpoczynających się od !.
+
+Kontrola matematyczna: nowy akapit poprawnie wyprowadza zwartość z przynależności do S2 oraz twierdzenia o ideale HS. Niezmienione dowody i przykłady pozostają zgodne z dwiema poprzednimi kontrolami matematycznymi; zweryfikowano zależność twierdzenia o reprezentacji jądrowej od normowej izometrii i zupełności L², a także dowód rozbieżności sumy modułów współczynników diagonalnych Volterry. Brak nowych usterek wymagających zmian.
+
+Wynik: 1/2 czystych stabilizacji na poprawionym blobie. Drugi czysty przebieg i odbiór kontrolny otwarte; globalna walidacja aplikacji pozostaje niepotwierdzona.

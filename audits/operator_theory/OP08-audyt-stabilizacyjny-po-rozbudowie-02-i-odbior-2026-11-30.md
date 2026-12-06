@@ -1,0 +1,11 @@
+# OP08 — druga czysta stabilizacja i odbiór rozdziału, 30.11.2026
+
+Blob a118ab8a074b927b7c8c75c52cedb2dad4166cd5 pozostaje niezmieniony od ba724aa5cf3179b2562ba8caaca9944bd3b369c7. 561 wierszy, 13 unikalnych etykiet, stos środowisk zbilansowany.
+
+Druga kontrola matematyczna i odbiór: sprawdzono kryterium samosprzężoności z obu znaków rezolwenty, rozkład ortogonalny w normie wykresowej (nie w H), równość S*²z=-z na odpowiedniej dziedzinie, klasyfikację rozszerzeń przez anihilator formy brzegowej i domknięty wykres izometrii między defektami. W przykładach pochodnej na przedziale i półprostej poprawne znaki sprzężenia, warunki brzegowe i indeksy (1,1) oraz (1,0); znikanie iloczynu brzegowego w nieskończoności wynika ze zbieżności każdej funkcji H¹ do zera. W przykładzie diagonalnym obcięcia dają dokładnie domknięcie w normie wykresowej, a ciąg 1/n² oddziela maksymalną dziedzinę od c00. Transformacja Cayleya daje unitarny operator bez wektorów stałych; wzory odwrotne dają symetrię i oba pełne obrazy A±iI. W przykładzie mnożenia obraz I-U jest dokładnie maksymalną dziedziną. Brak nowych usterek. Odbiór jest wewnętrzny, nie zewnętrzna recenzja.
+
+Archiwum AF33: sześć dawnych etykiet OP08 ma prawidłowe cele w aktualnym manifestie operator_theory_af32_af33_preflight.json; zachowany także przykład półprostej bez dawnej etykiety. Zakres OP08 z AF33 sprawdzony; twierdzenie spektralne, Stone i przykład różnych dziedzin na R pozostają do odbioru OP15.
+
+CI OP 46321897625, terminologia 46321897600, migracja AF33 46321897610 success. Pobrano artefakt 15334825017 z dokładnie tego commitu, książka ma 184 strony. Wyrenderowano i obejrzano wszystkie sześć stron OP08 (PDF 54–59, numeracja drukowana 48–53), w tym nowe przykłady 8.10 i 8.12; brak widocznych kolizji, obcięć i nierozwiązanych numerów odsyłaczy. Log bez overfull i undefined references; ostrzeżenia hyperref dotyczące napisów PDF w całej książce pozostają. Globalny CI na ba724aa anulowany; nie deklaruje się odbioru całej aplikacji.
+
+Status rozdziału OP08: 2/2 czystych stabilizacji na tym samym blobie, odbiór merytoryczny, migracyjny w zakresie OP08 i wizualny zakończony. OP01–08 odebrane. Następny OP09. Pełny odbiór AF33 wymaga OP15.

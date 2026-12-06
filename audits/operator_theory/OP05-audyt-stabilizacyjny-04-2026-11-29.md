@@ -1,0 +1,3 @@
+# OP05 — stabilizacja 04, 29.11.2026
+
+Migawka d914aaa7fd2cbe2db1b4beaaeb170f7f6a18e93e, blob 5afda044cc942e2378851f008526709e5db85b89 identyczny z wersją aktywną po stabilizacji 03. Sprawdzono ponownie dopełnienia, anihilator ilorazu, dowód Hilberta, Atkinsona i ilorazową postać, lokalną stałość indeksu, zwarte zaburzenia, alternatywę Banacha, oba iloczyny parametryks i formułę wymiarową addytywności. Nie wykryto nowej usterki wymagającej zmiany. Druga czysta stabilizacja; wcześniejsze CI OP 46259817238, Atlas 46260843417 i 30-stronicowy PDF dotyczą tego samego bloba. Nie uruchomiono ponownie CI. Kontrola matematyczna i pełna migracja AF29/30 nadal otwarte.
