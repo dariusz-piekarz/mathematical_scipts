@@ -144,7 +144,7 @@ class LocalProjectiveFlatInterface(unittest.TestCase):
         sources = {i: (ROOT / "chapters/pl/abstract_algebra" / f).read_text(encoding="utf-8")
                    for i, f in files.items()}
         labels = [v for src in sources.values() for v in re.findall(r"\\label\{([^{}]+)\}", src)]
-        self.assertEqual(len(labels), 71)
+        self.assertEqual(len(labels), 81)
         self.assertEqual(len(labels), len(set(labels)))
         for req in ("aa:tw:nakayama-local", "aa:tw:nakayama-minimal-generators",
                     "aa:def:modules-projective", "aa:tw:modules-projective-summand",
@@ -153,7 +153,10 @@ class LocalProjectiveFlatInterface(unittest.TestCase):
         refs = {i: set(re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", src))
                 for i, src in sources.items()}
         self.assertFalse(refs[14] - set(labels))
-        self.assertFalse(refs[16] - set(labels))
+        # AA-16 uses the finite-multiset definition from AA-05.
+        self.assertEqual(refs[16] - set(labels), {"aa:def:finite-multiset"})
+        aa05 = ROOT / "chapters/pl/abstract_algebra/05-szeregi-podnormalne-rozwiazalnosc-i-nilpotentnosc.tex"
+        self.assertIn(r"\label{aa:def:finite-multiset}", aa05.read_text(encoding="utf-8"))
         # AA-18 also refers to AA-08 (a legitimate predecessor outside the focus).
         self.assertEqual(refs[18] - set(labels), {"aa:ch:grupy-abelowe"})
 
