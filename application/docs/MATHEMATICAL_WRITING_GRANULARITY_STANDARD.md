@@ -1,7 +1,7 @@
 # DG-01 — standard szczegółowości tekstu matematycznego
 
 WZORZEC: źródłowy rozdział 01 geometrii i topologii różniczkowej, plik
-`rozdzial1_poprawiony.tex` (Biblioteka matematyczna). Po przejrzeniu źródła
+[DG-01](../../chapters/pl/differential_geometry_and_topology/01-rozmaitosci-rozniczkowe.tex) (kanoniczne źródło Biblioteki matematycznej). Po przejrzeniu źródła
 zidentyfikowano strukturalny standard: motywacja, każda definicja z jawnymi
 obiektami i kwantyfikatorami, rozbicie warunków, przykład/kontrprzykład,
 dowód w pełnych krokach, komentarz interpretacyjny, rysunek tam gdzie pomaga.
@@ -56,7 +56,7 @@ Powyższy standard dotyczy także geometrii, algebry, topologii,
 analizy funkcjonalnej, PDE, teorii miary i wszystkich pozostałych
 polskojęzycznych tekstów matematycznych.
 
-9. **Terminologia sumy zbiorów (reguła globalna):** w polskich tekstach matematycznych dla konstrukcji $A\cup B$ używać nazw **„suma zbiorów”**, **„suma dwóch osi jako zbiorów punktów”** lub zapisu symbolicznego $A\cup B$; nie stosować rzeczownika „unia”. Gdy mowa o podprzestrzeniach liniowych, wyraźnie odróżniać sumę zbiorów punktów (operacja $\cup$) od sumy podprzestrzeni ($U+V$). Reguła obowiązuje w nowych rozdziałach, opisach rysunków, korektach i audytach wszystkich skryptów.
+9. Terminologię sumy zbiorów i innych pojęć określa [globalny standard terminologiczny](../../docs/pl/standardy_terminologiczne.md).
 
 ## Procedura nadrzędna
 
