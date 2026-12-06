@@ -6,9 +6,9 @@ Zakres zatwierdzony przez użytkownika: trzy odrębne bloki opracowane poza skry
 | --- | --- | --- |
 | AA-05 | Prostota A_n (n>=5), Zassenhaus, udoskonalenia Schreiera | zintegrowany; E3 i DG-01 formalnie przywrócone; CI/PDF PASS |
 | AA-07 | Iloczyny wolne, postać normalna, własność uniwersalna | zintegrowany; E3 i DG-01 formalnie przywrócone; CI/PDF PASS |
-| AA-16–18 | Moduły proste, półproste, skończona długość, szeregi kompozycyjne | szkic AA-16: stabilizacja 2+1 i merytoryczny odbiór E3/DG-01 PASS; integracja i odbiór techniczny oczekują |
+| AA-16–18 | Moduły proste, półproste, skończona długość, szeregi kompozycyjne | AA-16: zintegrowany materiał po 2+1 i odbiorze E3/DG-01; CI/PDF i formalna rewalidacja oczekują |
 
-Aktywny przydział tej sesji: AA-05 i AA-07 odebrane; następny blok AA-16 — osobny szkic modułów prostych i długości, bez zmian kanonicznych. Nie przejmować innych rozdziałów.
+Aktywny przydział tej sesji: AA-05 i AA-07 odebrane; AA-16 — integracja odebranego szkicu i odbiór techniczny. Nie przejmować innych rozdziałów.
 
 ## Odczyt naprawczy AA-05
 
@@ -259,3 +259,11 @@ Kontrola właścicieli: dodatkowo pobrano wszystkie 26 aktywnych rozdziałów AA
 Kontrola strukturalna ponownie: 10 unikatowych etykiet, 15 lokalnych ref rozwiązywalnych w szkicu, AA-05 i AA-16, poprawne zagnieżdżenie środowisk. Cele 7 wystąpień atlasref (6 różnych) potwierdzone na tych samych blobach co poprzednio; pełny resolver, skanery globalne i CI/PDF nieuruchomione. Graf zależności lokalnych dowodów: definicje i wcześniejsze podstawy → charakterystyka półprostoty; definicja długości → addytywność → istnienie szeregu → Jordan–Hölder i kryterium skończonej długości. Brak odwołania wstecz do wyniku dopiero dowodzonego.
 
 Werdykt: sceptyczny odczyt czysty; procedura 2+1 domknięta; merytoryczny odbiór E3 i DG-01 szkicu PASS. Nie są to formalne statusy zmienionego kanonicznego rozdziału. Następny etap: sprawdzenie właścicieli w pozostałych archiwach w dostępnym zakresie, integracja w AA-16 po sekcji o sumach i ciągach dokładnych, kontrola aliasów/odsyłaczy oraz odbiór CI i PDF; formalna rewalidacja rejestrów dopiero po technicznym PASS.
+
+## AA-16 — integracja (2026-12-06)
+
+Włączono odebrany szkic e98b890062756905d9f482429d52ef255413f5d7 do kanonicznego AA-16 po sekcji o sumach i ciągach dokładnych, przed modułami rzutowymi. Usunięto jedynie dwa komentarze robocze i dodano odstęp przed następną sekcją; cały tekst sekcji zachowano bez zmian. Usunięcie wstawionego bloku odtwarza poprzednie źródło bajt w bajt; porównano również źródło pobrane po zapisie. Blob kanoniczny c5875d5f80df3dfc69a7842c8afc1b8c22c1a794 → c0ccd6903a604d28fa98c2e536dae5643c2561ef, commit 91389b674c3a3f476feebf26f2727eaf4f6bbe5f; zachowano 26 wcześniejszych etykiet, dodano 10, razem 36. Manifest AA: commit c9f50f1c3f7430808a197ce3a8967ab1b1b5d230, SHA-256 d38aeeb3d5214e9837d00aababae1a54ba43c5ce7f1193f443255f7b3d5a9fc2, 47441 bajtów UTF-8; porównano stary hash z manifestem przed zmianą i sprawdzono rozmiar po zapisie. Inwentaryzacja: 183e9645209c3d1e55f151676c650d3be4132c1c. Układ rozdziałów bez zmian. Nie dodano przykładów poza uzgodnionym materiałem, nie usunięto żadnej wcześniejszej treści.
+
+Przed integracją sprawdzono 13 historycznych blobów AA-05, AA-13–18, AA-41–42, AA-65–68 z inwentaryzacji (nagłówki sekcji i nazwanych środowisk), obok 26 aktywnych AA i wcześniej odczytanych monolitów DG/ALG/KAT. Nie znaleziono konkurencyjnego ogólnego opracowania w sprawdzonych nagłówkach. Pozostałe archiwa i pełna kontrola semantyczna całej Biblioteki otwarte; żadnej kopii archiwalnej nie usunięto. Nie zmieniano AA-17/18, ALG-17 ani KAT-49. Plan właścicieli pozostaje zgodny z wcześniejszym odbiorem.
+
+Próba atomowego zapisu przerwana błędem połączenia; ponowny odczyt potwierdził brak zapisu. Następnie osobne zapisy z kontrolą blobów. Formalne rejestry E3/DG-01 wciąż odnoszą się do poprzedniego bloba AA-16, nie do nowego. Odbiór techniczny i rewalidacja zależności oczekują. Zachować historię audytów i nie ponawiać audytu niezmienionej treści. Następnie CI algebry na nowym źródle i manifeście, bramki notacyjne, PDF i rejestry; potem globalny audyt spójności AA.
