@@ -113,3 +113,5 @@ AL-17–18: pierwsza lokalna stabilizacja 1/2 po rewalidacji zależności; AL-19
 AL-17–18: lokalna stabilizacja 2/2; AL-19: 1/2; AL-20: wcześniejsze cztery korekty 1/2, nowa definicja notacji klas resztowych 0/2. [Raport](../../audits/linear_algebra/2026-12-06-AL-17-20-scoped-stabilization-02-01.md). Następnie sceptyczny odbiór AL-17–18, drugi odczyt AL-19 i wcześniejszych korekt AL-20 oraz pierwszy odczyt dopisanej notacji. Formalne E3/DG-01 nadal 16/25.
 
 AL-17–18: merytoryczne 2+1; AL-19: lokalnie 2/2; AL-20: wcześniejsze korekty 2/2, notacja 1/2. [Raport](../../audits/linear_algebra/2026-12-06-AL-17-20-skeptical-02-01.md). Następnie sceptyczny odbiór AL-19 oraz drugi odczyt notacji AL-20, później sceptyczny odbiór AL-20 i bramka techniczna. Formalne E3/DG-01 nadal 16/25.
+
+AL-19: merytoryczne 2+1; AL-20: wcześniejsze poprawki i notacja 2/2. AL-17–18 zachowane. [Raport](../../audits/linear_algebra/2026-12-06-AL-19-skeptical-AL-20-notation-02.md). Następnie sceptyczny odbiór AL-20, później manifest i wspólna bramka techniczna AL-17–20. Formalne E3/DG-01 nadal 16/25.
