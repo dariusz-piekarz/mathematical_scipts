@@ -1,5 +1,8 @@
 # Topologia ogólna — plan rozdziałów i audytów
 
+**Obowiązująca procedura i aktualność:** [AGENTS.md](../../AGENTS.md) określa aktualne zasady audytów, stabilizacji, integracji i CI/PDF. Dawne instrukcje proceduralne oraz datowane statusy poniżej są zapisem historycznym; nie ustanawiają dodatkowych bramek ani nie zastępują aktualnych rejestrów [E3](../../catalog/example_detail_audit.json) i [DG-01](../../catalog/global_detail_audit.json). Aktualną numerację i aktywne źródła należy ustalać z katalogu książek. Zachować szczególne zatwierdzone wymagania tematyczne i techniczne, o ile nie kolidują z nowszymi decyzjami.
+
+
 Stan: 22 listopada 2026. Źródłem prawdy dla rozdziałów włączonych do książki jest `catalog/books.json`, a dla wyników kompilacji i testów: GitHub Actions na gałęzi `biblioteka-matematyczna-iteracja-6`.
 
 ## Zakres i kolejność
@@ -35,7 +38,7 @@ Stan: 22 listopada 2026. Źródłem prawdy dla rozdziałów włączonych do ksi�
 
 Zakresy 12–13 oraz 16–17 są rozdzielone według tematyki, żeby unikać powtarzania dowodów. Zgodnie z zasadą projektu nowe rozdziały nie oznaczają automatycznie ich stabilności.
 
-## Procedura
+## Historyczna procedura (zastąpiona przez AGENTS.md)
 
 Dla każdego nowego rozdziału: (1) przygotowanie samodzielnego tekstu z motywacją, przykładami i dowodami bez nieuzasadnionych przeskoków; (2) matematyczny i redakcyjny audyt, także terminologii i odsyłaczy; (3) kontrola rysunków i układu; (4) testy źródeł i kompilacja samodzielnego PDF oraz całej książki; (5) powtarzanie kontroli do uzyskania stabilnej wersji, następnie dopiero przejście dalej. Każda iteracja dokumentuje status poszczególnych rozdziałów. Nie dopisujemy twierdzeń do audytowanych rozdziałów bez szczególnego uzasadnienia.
 
