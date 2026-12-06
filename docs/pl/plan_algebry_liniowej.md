@@ -63,3 +63,5 @@ AL-05–08: formalne E3 i DG-01 zakończone, CI 47684309383 i bramka 47684308762
 AL-09: pierwszy audyt naprawczy zapisany; 14 dowodów i 7 przykładów, stabilizacja 0/2. [Raport](../../audits/linear_algebra/2026-12-06-AL-09-repair.md). AL-10–12 oczekują. E3/DG-01 nadal 8/25.
 
 AL-09: pełny pierwszy odczyt stabilizacyjny z 7 lokalnymi korektami; niezmieniony zakres 1/2, poprawiony 0/2. AL-10: pierwszy audyt naprawczy zakończony, 20 dowodów i 5 przykładów; 22 uzupełnienia i korekta językowa, stabilizacja 0/2. [Raport](../../audits/linear_algebra/2026-12-06-AL-09-local-repair-AL-10-repair.md). Następnie lokalna stabilizacja AL-09, pierwsza stabilizacja AL-10 i audyt naprawczy AL-11. AL-12 bez zmian. Formalne E3/DG-01 nadal 8/25.
+
+AL-09: lokalny czysty odczyt 7 korekt, całość 1/2. AL-10: pełny pierwszy czysty odczyt merytoryczny, 2 korekty językowe bez zmiany dowodów; 1/2. AL-11: pierwszy audyt naprawczy 19 dowodów, 6 przykładów, 34 uzupełnienia, 0/2. [Raport](../../audits/linear_algebra/2026-12-06-AL-09-10-stabilization-01-AL-11-repair.md). Następnie druga stabilizacja AL-09–10, pierwsza AL-11 i audyt naprawczy AL-12. Formalne E3/DG-01 nadal 8/25.
