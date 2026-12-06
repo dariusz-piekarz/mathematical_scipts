@@ -5,10 +5,10 @@ Zakres zatwierdzony przez użytkownika: trzy odrębne bloki opracowane poza skry
 | Blok | Zakres | Stan |
 | --- | --- | --- |
 | AA-05 | Prostota A_n (n>=5), Zassenhaus, udoskonalenia Schreiera | lokalna naprawa notacji wielozbiorów; ponowny odbiór zmiany i CI/PDF oczekują |
-| AA-07 | Iloczyny wolne, postać normalna, własność uniwersalna | 2+1 i merytoryczny E3/DG-01 szkicu PASS; przygotowanie integracji |
+| AA-07 | Iloczyny wolne, postać normalna, własność uniwersalna | włączony do AA-07; CI/PDF i formalne statusy oczekują |
 | AA-16–18 | Moduły proste, półproste, skończona długość, szeregi kompozycyjne | oczekuje; zachować Maschkego/Schura w TR i formalizm KAT; wybrać dokładne miejsce po odczycie zależności |
 
-Aktywny przydział tej sesji: AA-05 — lokalny odbiór i CI/PDF pozostają otwarte; równolegle wyłącznie izolowany szkic AA-07 (bez zmian rozdziału kanonicznego). Następne bloki nieotwarte do stabilizacji poprzedniego. Plan nie zmienia wcześniejszych przydziałów do źródeł kanonicznych.
+Aktywny przydział tej sesji: AA-05 — lokalny odbiór i CI/PDF pozostają otwarte; AA-07 — zatwierdzona integracja odebranego uzupełnienia i odbiór techniczny; nie przejmować innych rozdziałów. Następne bloki nieotwarte do stabilizacji poprzedniego. Plan nie zmienia wcześniejszych przydziałów do źródeł kanonicznych.
 
 ## Odczyt naprawczy AA-05
 
@@ -153,3 +153,7 @@ Zakres wyłącznie izolowanego uzupełnienia iloczynów wolnych, blob c5f8993fc1
 Proponowane umiejscowienie: po omówieniu generatorów i prezentacji grup, przed grafem warstw i twierdzeniem Nielsena–Schreiera. W tym miejscu dostępne są wcześniejsze definicje grupy wolnej i stosu. W KAT-06 zachować konstrukcję prezentacyjną jako alternatywną realizację koproduktu; AT-04 stosuje postać normalną przy van Kampenie. Oba powiązania tematyczne nie są przesłankami szkicu. Przed zapisem kanonicznym trzeba jeszcze potwierdzić przydział zakresu, sprawdzić właścicieli i etykiety w pozostałych aktywnych i dostępnych archiwalnych źródłach, ustalić odsyłacze kwalifikowane i zabezpieczyć niezmienność wcześniejszej treści. Nie wykonywano tej pełnej kontroli w tej iteracji. Wcześniejsza niespójność bloba AT-04 w inwentaryzacji pozostaje odnotowana; bieżące źródło zgodne z oboma odczytami.
 
 Werdykt: procedura 2+1 zakończona merytorycznie; E3 (1 jawny przykład wraz z rachunkami w tekście) i DG-01 (3 bloki proof, 2 definicje, argumenty poza blokami proof) PASS w zakresie szkicu. Bez koniecznych poprawek. Formalne statusy po integracji i CI/PDF; nie zmieniano źródeł TeX ani rejestrów kanonicznego AA-07. Następny etap: przygotowanie i wykonanie bezpiecznej integracji AA-07, następnie odbiór techniczny.
+
+## AA-07 — integracja (2026-12-06)
+
+Włączono odebrany materiał do AA-07 (blob 80e92d9218640b868fec364f02ed9ad75e878119) po prezentacjach, przed grafem warstw. Zachowano wszystkie dotychczasowe dowody i etykiety. Raport: `audits/abstract_algebra/2026-12-06-AA-07-supplement-integration.md`. Zidentyfikowano powtórzenie binarnego przypadku w DG-05; jego bezpieczne uzgodnienie z ogólnym twierdzeniem AA-07 i zależnością DG-07 pozostaje otwarte. KAT-06 i AT-04 zachowano. CI/PDF i formalne E3/DG-01 oczekują, a AA-05 nadal wymaga potwierdzenia po naprawie notacji. Następny krok: odbiór techniczny AA-07 i rewalidacja zależności.

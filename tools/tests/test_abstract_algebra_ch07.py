@@ -56,8 +56,8 @@ def at0(word,ps):
 class AA07Regression(unittest.TestCase):
     def test_01_source_structure(self):
         ls=re.findall(r"\\label\{([^}]+)\}",SRC)
-        self.assertEqual((len(ls),len(set(ls))), (79,79))
-        self.assertEqual((SRC.count(r"\begin{proof}"),SRC.count(r"\end{proof}")),(35,35))
+        self.assertEqual((len(ls),len(set(ls))), (85,85))
+        self.assertEqual((SRC.count(r"\begin{proof}"),SRC.count(r"\end{proof}")),(38,38))
     def test_02_internal_references(self):
         ls=set(re.findall(r"\\label\{([^}]+)\}",SRC))
         rs=set(re.findall(r"\\(?:ref|eqref|autoref|pageref|nameref)\{([^}]+)\}",SRC))
@@ -222,5 +222,75 @@ class AA07Regression(unittest.TestCase):
 
     def test_25_migrated_macros_do_not_depend_on_retired_preamble(self):
         self.assertIsNone(re.search(r"\\(?:equivG|F|Fix)(?![A-Za-z])",SRC))
+
+
+    def test_26_free_product_source(self):
+        labels=("aa:def:free-product","aa:def:free-product-words",
+                "aa:lem:free-product-stack","aa:tw:free-product-reduction",
+                "aa:tw:free-product-normal-form","aa:prz:free-product-cyclic")
+        positions=[SRC.index(r"\label{"+label+"}") for label in labels]
+        self.assertEqual(positions,sorted(positions))
+        self.assertLess(SRC.index(r"\label{aa:def:free-stack}"),positions[0])
+        self.assertLess(positions[-1],SRC.index(r"\label{aa:def:schreier-graph}"))
+
+    def test_27_free_product_noncommutative_factor(self):
+        from functools import lru_cache
+        neutral=((0,1,2),0)
+        alphabet=tuple((0,g) for g in permutations(range(3)) if g!=neutral[0])+((1,1),(1,2))
+        def multiply(i,a,b):
+            return p_mul(a,b) if i==0 else (a+b)%3
+        def step(w,j):
+            i,a=w[j]
+            _,b=w[j+1]
+            c=multiply(i,a,b)
+            return w[:j]+(() if c==neutral[i] else ((i,c),))+w[j+2:]
+        def stack(w):
+            out=[]
+            for i,g in w:
+                if out and out[-1][0]==i:
+                    _,h=out.pop()
+                    g=multiply(i,h,g)
+                    if g!=neutral[i]:
+                        out.append((i,g))
+                else:
+                    out.append((i,g))
+            return tuple(out)
+        @lru_cache(None)
+        def terminals(w):
+            steps=[step(w,j) for j in range(len(w)-1) if w[j][0]==w[j+1][0]]
+            if not steps:
+                return frozenset((w,))
+            return frozenset(z for v in steps for z in terminals(v))
+        for n in range(6):
+            for w in product(alphabet,repeat=n):
+                self.assertEqual(terminals(w),frozenset((stack(w),)),w)
+
+    def test_28_free_product_repeated_factors_and_universal_map(self):
+        mod=(2,2,3)
+        generators=((1,0,2),(0,2,1),(1,2,0))
+        alphabet=tuple((i,k) for i,m in enumerate(mod) for k in range(1,m))
+        def reduce(w,right=False):
+            out=list(w)
+            while True:
+                positions=[j for j in range(len(out)-1) if out[j][0]==out[j+1][0]]
+                if not positions:
+                    return tuple(out)
+                j=positions[-1] if right else positions[0]
+                i,a=out[j]
+                b=out[j+1][1]
+                c=(a+b)%mod[i]
+                out[j:j+2]=[(i,c)] if c else []
+        def evaluate(w):
+            p=(0,1,2)
+            for i,k in w:
+                for _ in range(k):
+                    p=p_mul(p,generators[i])
+            return p
+        for n in range(7):
+            for w in product(alphabet,repeat=n):
+                u=reduce(w)
+                self.assertEqual(u,reduce(w,right=True),w)
+                self.assertEqual(evaluate(u),evaluate(w),w)
+        self.assertNotEqual(reduce(((0,1),(1,1))),())
 
 if __name__=="__main__":unittest.main()
