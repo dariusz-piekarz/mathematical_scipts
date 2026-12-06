@@ -104,3 +104,71 @@ jobs:
             books/pl/audit_at_21_22_pass2.log
             books/pl/audit_at_21_22_pass3.log
           if-no-files-found: warn
+
+  validate-regressions-and-at21-listing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check shared listing style and focused regressions
+        run: |
+          python tools/sync_code_listings.py --check
+          python -m unittest discover -s application/tests -p 'test_topology_chapters_21_22.py' -v
+      - name: Install listing dependencies
+        run: python -m pip install numpy matplotlib ipywidgets
+      - name: Execute canonical AT-21 listing and exercise real widget
+        env:
+          MPLBACKEND: Agg
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          from unittest.mock import patch
+          import numpy as np
+          import matplotlib.pyplot as plt
+          from matplotlib.quiver import Quiver
+          from ipywidgets import FloatSlider
+
+          source, = Path("chapters/pl/algebraic_topology").glob("21-*.tex")
+          listing, = re.findall(r"\\begin\{lstlisting\}\[language=Python\]\s*\n(.*?)\\end\{lstlisting\}",
+                                source.read_text(encoding="utf-8-sig"), re.S)
+          frames = []
+          def capture():
+              fig = plt.gcf()
+              ax, = fig.axes
+              field, inner, outer = [c for c in ax.collections if isinstance(c, Quiver)]
+              x, y = field.X, field.Y
+              r = np.hypot(x, y)
+              frames.append((r, x/r, y/r, field.U.copy(), field.V.copy(),
+                             inner.U.copy(), inner.V.copy(), inner.X.copy(), inner.Y.copy(),
+                             outer.U.copy(), outer.V.copy(), outer.X.copy(), outer.Y.copy(),
+                             len(ax.lines), field.scale))
+              plt.close(fig)
+
+          namespace = {}
+          with patch.object(plt, "show", side_effect=capture):
+              exec(compile(listing, str(source), "exec"), namespace)
+              widget = namespace["show"].widget
+              slider, = [c for c in widget.children if isinstance(c, FloatSlider)]
+              assert (slider.min, slider.max, slider.step) == (-1.5, 1.5, .1)
+              # Ensure that each actual slider change invokes the real decorated function.
+              slider.value = 1.5
+              for i in range(-15, 16):
+                  lam = i / 10
+                  before = len(frames)
+                  slider.value = lam
+                  assert len(frames) == before + 1, (lam, "no rendered frame")
+                  r, c, s, u, v, ui, vi, xi, yi, uo, vo, xo, yo, lines, scale = frames[-1]
+                  np.testing.assert_allclose(u, (r-1.5)*c-lam*s, atol=1e-12)
+                  np.testing.assert_allclose(v, (r-1.5)*s+lam*c, atol=1e-12)
+                  np.testing.assert_allclose(ui, -xi, atol=1e-12)
+                  np.testing.assert_allclose(vi, -yi, atol=1e-12)
+                  np.testing.assert_allclose(uo, xo/2, atol=1e-12)
+                  np.testing.assert_allclose(vo, yo/2, atol=1e-12)
+                  assert lines == (3 if i == 0 else 2), (lam, lines)
+                  assert np.isclose(scale, 1/.22)
+              widget.close()
+          print("AT-21: actual ipywidgets slider and 31 Matplotlib frames PASS")
+          PY
