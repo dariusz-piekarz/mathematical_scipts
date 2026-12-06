@@ -1,115 +1,118 @@
-# Global editorial rules for mathematical manuscripts
+# AGENTS.md — globalne zasady pracy nad Biblioteką Matematyczną
 
-These instructions apply to **all Polish-language mathematical manuscripts** in this repository, including new chapter creation, revisions, audits, figure captions and cross-chapter merges.
+Zasady obowiązują wszystkie polskojęzyczne skrypty, plany, audyty, podpisy rysunków oraz migracje. Szczegółowe standardy wskazane poniżej pozostają wiążące. Polityka rozwoju aplikacji oparta na ryzyku pozostaje bez zmian.
 
-Refer to [the Polish terminology standard](docs/pl/standardy_terminologiczne.md) for detailed rules.
+## 1. Rozpoczęcie i wznowienie pracy
 
+Przy każdym nowym zadaniu lub wznowieniu (również skrótowym poleceniu kontynuacji) odczytaj aktualny AGENTS.md z gałęzi roboczej oraz:
+- [DG-01](application/docs/MATHEMATICAL_WRITING_GRANULARITY_STANDARD.md);
+- [standard terminologiczny](docs/pl/standardy_terminologiczne.md) i [standardy CI](docs/pl/CI_STANDARDY_MATEMATYCZNE.md);
+- [audyt szczegółowości](docs/pl/AUDYT_SZCZEGOLOWOSCI_GLOBALNY.md) i [audyt przykładów](docs/pl/AUDYT_PRZYKLADOW.md);
+- [plan globalny](docs/pl/PLAN_GLOBALNY_BIBLIOTEKI_MATEMATYCZNEJ.md), [inwentaryzację](catalog/global_library_inventory.json), właściwy plan lokalny, aktualne rejestry i standardy szczegółowe odpowiednie dla zadania.
 
-## Obowiązkowy start i wznowienie każdej sesji pracy nad skryptami
+Nie polegaj wyłącznie na pamięci rozmów ani historycznych raportach. Przed zaliczeniem etapu porównaj aktualne bloby źródeł i zależności z dowodami audytu. Brak dostępu oznacza blokadę, nie PASS.
 
-Na początku każdego nowego czatu, wznowienia audytu lub zadania tworzenia albo poprawiania tekstu matematycznego odczytaj aktualną wersję niniejszego pliku z gałęzi roboczej oraz poniższe dokumenty. Nie polegaj wyłącznie na pamięci rozmów ani historycznych raportach. Reguła obowiązuje również przy skrótowym poleceniu kontynuacji.
-
-- `application/docs/MATHEMATICAL_WRITING_GRANULARITY_STANDARD.md` — standard DG-01, konstrukcja tekstu, dowody, przykłady i rysunki.
-- `docs/pl/standardy_terminologiczne.md`, `docs/pl/CI_STANDARDY_MATEMATYCZNE.md` — terminologia, notacja, całki i reguły kontroli CI.
-- `docs/pl/AUDYT_SZCZEGOLOWOSCI_GLOBALNY.md`, `docs/pl/AUDYT_PRZYKLADOW.md` — pełny audyt 2+1, osobny status E0–E3 i kolejka przykładów.
-- Plan globalny, właściwy plan lokalny, aktualne rejestry audytowe i odpowiednie reguły szczegółowe (np. standard kodu przy listingach).
-
-Przed zaliczeniem etapu porównaj aktualne bloby źródła i zależności z dowodami audytu. Jeśli dokumenty lub źródła nie są dostępne, zgłoś blokadę i nie przyznawaj niepotwierdzonego statusu. W razie wznowienia po zmianach stosuj aktualne zasady, a nie automatycznie poprzedni licznik.
-
-## Koordynacja równoległych prac nad rozdziałami (06.12.2026)
+## 2. Koordynacja równoległych prac
 
 - Jeden rozdział — jeden aktywny czat modyfikujący. Przed zapisem odczytaj aktualny plan lokalny, wskazanie właściciela zakresu i blob źródła. Nie rozpoczynaj równoległej rozbudowy tego samego rozdziału; samo polecenie kontynuacji nie uprawnia do przejęcia cudzej partii.
 - Jeśli od poprzedniego zapisu inna sesja zmieniła rozdział, zatrzymaj edycję i ustal zakres konfliktu. Nie przechodź automatycznie do kolejnej sekcji, nie dopisuj równoległych dowodów i nie cofaj cudzych commitów. Sesja wyznaczona przez użytkownika do scalenia może uporządkować zastany materiał, zachowując etykiety, dowody i aktualny blob.
 - Zapisuj aktywne przydziały i ograniczenia zakresu w planie lokalnym; zwalniaj przydział dopiero przy przekazaniu pracy lub zakończeniu zadania. To reguła koordynacyjna, nie techniczna blokada GitHub. Przed każdym zapisem sprawdź SHA aktualnego pliku; rozbieżność wymaga ponownego odczytu i uzgodnienia, nie wymuszonego nadpisania.
 
-## Mandatory global library roadmap and audit inventory
+## 3. Zakres, właściciele wyników i planowanie
 
-Before adding, moving, splitting, merging, auditing or retiring mathematical material, consult [the global library plan](docs/pl/PLAN_GLOBALNY_BIBLIOTEKI_MATEMATYCZNEJ.md), [the chapter inventory](catalog/global_library_inventory.json), and the relevant local plan and audit reports. Search for the existing definition, theorem and proof across active and archived sources, identify its canonical owner, verify the hypotheses, source blob and audit status, and reuse stable labels and proofs. Do not equate the presence of a report or historical CI PASS with a current verified chapter. Preserve dependencies during migration and withdraw the old source only after the target, references, tests, CI and PDF have been checked. Update the roadmap or inventory with actual decisions, changed scope and verified audit evidence; leave unknown status explicit. The global plan does not authorize optional new topics or migrations listed as proposals.
+Przed dodaniem, przeniesieniem, podziałem, scaleniem, audytem lub wycofaniem materiału przeszukaj aktywne i archiwalne źródła. Ustal kanonicznego właściciela definicji, twierdzenia i dowodu, zweryfikuj hipotezy, blob i status audytu. Wykorzystuj istniejące dowody oraz stabilne etykiety LaTeX i cele odsyłaczy, nawet gdy identyfikatory zawierają historyczną terminologię.
 
-## Definicje i notacja przed pierwszym użyciem (06.12.2026)
+Aktualizuj plan i inwentaryzację zgodnie z rzeczywistymi decyzjami, zakresem i dowodami; nieznane statusy pozostaw jawne. Propozycja w planie nie stanowi zgody na rozszerzenie zakresu.
+
+Podczas audytu naprawiaj błędy, brakujące hipotezy, uzasadnienia i konieczne luki istniejących przykładów. Opcjonalne twierdzenia, lematy, przykłady, kontrprzykłady, wyjaśnienia, rysunki i połączenia zgłaszaj osobno z uzasadnieniem i proponowanym miejscem. Nie dodawaj ich bez zgody użytkownika, w szczególności nie dodawaj nowych przykładów bez zgody. Sama propozycja nie zeruje stabilizacji; kontynuuj zaplanowany audyt.
+
+## 4. Standard treści matematycznej
+
+### 4.1. Definicje i notacja
 
 - Każde nowe pojęcie i każdy niestandardowy lub wieloznaczny symbol matematyczny zdefiniuj **przed pierwszym użyciem** w treści, twierdzeniu, dowodzie, przykładzie, rysunku lub podpisie. Jeśli definicja znajduje się wcześniej w Bibliotece, podaj jawny odsyłacz do niej przed użyciem i przypomnij znaczenie symbolu, gdy kontekst jest niejednoznaczny. Nie zakładaj znajomości mniej oczywistych oznaczeń ani nie wyjaśniaj ich dopiero po użyciu. Definicja operacji powinna określać jej argumenty, wynik i regułę działania; samo podanie nazwy nie wystarcza. Kontroluj kolejność definicji i pierwszych użyć podczas każdego audytu DG-01; wykryta luka wymaga lokalnej naprawy. Nie wprowadzaj nowych konwencji globalnych przez mechaniczną zamianę symboli.
 
-## Globalna procedura dodawania nowego materiału (04.12.2026)
+### 4.2. Dowody i przykłady (DG-01)
 
-Decyzja użytkownika: kolejność obowiązuje wszystkie skrypty i wszystkie nowe partie materiału, także dopisywane do istniejącego rozdziału. Ma pierwszeństwo przed wcześniejszymi opisami kolejności audytów w zakresie rozbudowy; nie otwiera już zaliczonych rozdziałów.
+- Podawaj wszystkie hipotezy i kwantyfikatory. Pisz kompletne dowody na poziomie rozdziału 01 geometrii różniczkowej: uzasadniaj każdą istotną implikację, oszacowanie, konstrukcję, zmianę zmiennych, granicę, rozróżnienie przypadków i zastosowanie twierdzenia. Nie zastępuj istotnych kroków słowami „oczywiste”, „analogicznie”, „standardowo” ani ćwiczeniami.
+- Przy zastosowaniu twierdzenia wskaż wynik i stabilny odsyłacz, zweryfikuj wszystkie hipotezy i wyjaśnij użycie konkluzji. Nie powielaj niepotrzebnie dowodów.
+- W rachunkach podawaj pośrednie równości i nierówności, obiekty, dziedziny oraz uzasadnienia przejść. W konstrukcjach sprawdzaj istnienie, dobre określenie i wszystkie wykorzystywane własności.
+- Ten sam rygor dotyczy przykładów, kontrprzykładów, uwag z argumentacją i rachunków w tekście. Uwzględniaj istotne przypadki wyjątkowe, brzegowe, zdegenerowane i zerowymiarowe.
+- Brak istotnego uzasadnienia jest defektem, nie opcjonalnym wzbogaceniem. Przy dużym zakresie dziel audyt na ograniczone kolejne części; pozostaw rozdział otwarty do uzyskania pełnego pokrycia.
+- W plikach chapters/pl/ preferuj samowystarczalny TikZ, gdy pozwala uniknąć zewnętrznych grafik lub kodu.
 
-1. Przygotuj materiał zgodnie z DG-01 i E3, bez nadawania statusów odbioru na etapie pisania. Zachowaj kanonicznych właścicieli wyników i stabilne etykiety.
-2. Przeprowadź audyty naprawcze nowego zakresu, aż nie będzie koniecznych poprawek. Następnie wykonaj stabilizację (+2): dwa odrębne, kompletne, czyste odczyty po ostatniej istotnej poprawce na zgodnych źródłach i zależnościach. Audyt zawierający poprawkę nie liczy się jako czysty.
-3. Dopiero po stabilizacji wykonaj odbiór merytoryczny E3 i DG-01. Wykorzystaj szczegółowe dowody pokrycia z dwóch odczytów, sprawdź braki i przypadki brzegowe. Nie powtarzaj mechanicznie całych audytów. Jeżeli pierwszy odbiór obu standardów jest czysty, przejdź dalej; może stanowić odrębne sceptyczne potwierdzenie istniejącej ścieżki 2+1, jeśli spełnia jej wymagania dowodowe. Nie dopisuj fikcyjnych wpisów. Istotna korekta cofa tylko dotknięty zakres do stabilizacji (+2), potem ponownie odbierz zmieniony zakres. Korekta czysto techniczna lub językowa bez zmiany znaczenia nie zeruje stabilizacji po udokumentowanym porównaniu.
-4. Włącz odebrany materiał do skryptu, przeprowadź wymagany odbiór techniczny rozdziału (CI, kompilacja, kontrola PDF) i zaktualizuj właściwe rejestry oraz zależności. Nadaj formalne statusy E3 i DG-01 wyłącznie na podstawie wymaganych dowodów. Następnie przejdź do kolejnego planowanego rozdziału. Lokalnie sprawdzaj niezbędne odsyłacze i zależności na bieżąco; nie uruchamiaj po każdym rozdziale globalnego audytu spójności.
-5. Globalny audyt spójności całego skryptu wykonaj dopiero po zakończeniu dodawania wszystkich rozdziałów z uzgodnionego zakresu rozbudowy i uzyskaniu przez wszystkie rozdziały skryptu statusów E3 oraz DG-01. Warunek dotyczy całego skryptu, nie pojedynczego rozdziału ani partii. Sprawdź również istotne zależności między skryptami: istnienie i semantyczną poprawność odsyłaczy, kolejność definicji, zgodność hipotez, brak logicznej cykliczności dowodów i definicji, brak nieuzasadnionych duplikatów, luki po migracjach, spójność notacji i terminologii. Rozróżnij odsyłacze tematyczne (ich cykle mogą być poprawne) od zależności logicznych (cykle niedopuszczalne). Kontroluj zależności na poziomie wyników, nie tylko rozdziałów.
-6. Po globalnym audycie napraw wykryte problemy, ponów właściwe kontrole E3/DG-01 i stabilizację tylko w dotkniętym zakresie, jeżeli zmiana jest istotna, oraz odbierz technicznie zmienione wejścia i końcowy skrypt. Uaktualnij rejestry na aktualnych blobach. Nie powtarzaj poprawnych audytów ani kompilacji bez zmiany wejść lub uzasadnionej potrzeby; nie osłabiaj bramek i nie utożsamiaj odbioru merytorycznego z formalnym E3/DG-01. Wcześniejsze lekkie kontrole oraz uzasadnione celowane kompilacje pozostają dopuszczalne.
+## 5. Procedury audytowe
 
-Dla samego audytu wcześniej istniejącego, nieposzerzanego materiału pozostają ważne wcześniejsze zasady bezpośredniego odbioru E3/DG-01, ponownego sprawdzania tylko poprawionego zakresu i wykorzystania udokumentowanych wcześniejszych audytów. Nie zmieniaj historycznych statusów wyłącznie z powodu niniejszej decyzji.
+### 5.1. Wspólne reguły stabilizacji i dowodów
 
-## Mandatory separation of mathematical review and technical CI (29.11.2026)
+Pełny odbiór matematyczny ma ścieżkę 2+1: dwa odrębne, kompletne, czyste odczyty po ostatniej istotnej poprawce, następnie odrębny sceptyczny odczyt. Każdy obejmuje poprawność, hipotezy, szczegółowość dowodów i przykładów, język, notację i istotne odsyłacze na zgodnych źródłach i zależnościach.
 
-- **Mathematical manuscript acceptance remains 2+1:** two consecutive complete, independently conducted clean mathematical/editorial audits on unchanged audited sources and relevant mathematical dependencies, followed by a separate skeptical confirmation audit. All three cover correctness, hypotheses, completeness and detail of proofs and examples (DG-01), language, notation and relevant references. A necessary mathematical, substantive editorial, or semantic correction resets the clean-audit count for the affected scope; repeat until two clean audits plus a clean confirmation. Purely technical corrections do not reset this count only if a documented diff review establishes that mathematical meaning, proof, examples and reference targets are unchanged; if uncertain, re-audit the affected scope. Record the old and new blobs and the equivalence check. Optional proposals alone do not reset it. Do not equate repeated builds with independent audits or claim independent human review when none occurred.
-- **Technical LaTeX acceptance:** normally defer full CI until the mathematical 2+1 audits are clean. During editing use cheap static checks of syntax, environments, macros and references. Earlier targeted builds or CI are appropriate when migrations, preamble/build changes, complex figures or dependencies warrant them; these do not replace the final valid evidence. After mathematical stabilization run one appropriate full CI for the final source and relevant build dependencies, correct technical defects and repeat until PASS, then inspect the final PDF visually. Reuse a successful run if the build inputs remain unchanged. Recompile after changes affecting output or dependencies, or after a failure; do not mechanically rerun identical successful CI for each audit. Do not cancel or weaken existing automatic safety/validation workflows solely because the review is not yet complete. Keep technical and mathematical status separate and document actual source blobs, report scope, CI run and PDF evidence. Preserve necessary internal LaTeX passes for references and existing independent example-detail requirements.
-- This rule applies to every mathematical manuscript; the separate risk-based application development policy remains unchanged. It does not relax mathematical content, proof rigor, or safety requirements.
+Audyt z konieczną poprawką nie jest czysty. Istotna korekta matematyczna, redakcyjna lub semantyczna zeruje stabilizację tylko dotkniętego zakresu. Korekta techniczna lub językowa bez zmiany znaczenia nie zeruje jej, jeśli udokumentowane porównanie potwierdza niezmienność dowodów, przykładów i celów odsyłaczy; zapisz stare i nowe bloby oraz wynik porównania. W razie wątpliwości ponów audyt dotkniętego zakresu.
 
-## Mandatory terminology
+Nie utożsamiaj kompilacji z audytem ani odrębnych odczytów z niezależną recenzją ludzką. Historyczny PASS, liczba dowodów lub przykładów i długość tekstu nie zastępują dowodów pokrycia aktualnego źródła.
 
-1. For set-theoretic union \(A\cup B\), write **„suma zbiorów”** or, when distinguishing it from an algebraic sum, **„suma mnogościowa”**. Do **not** write „unia” in Polish mathematical prose. Distinguish \(A\cup B\) from the algebraic sum \(U+W=\{u+w:u\in U,w\in W\}\).
-2. For the equality \(\sum_{i=1}^{m} a_i v_i=0\) used to test linear independence, write **„warunek niezależności liniowej wektorów”**, **„równość z warunku niezależności liniowej”** or **„równość świadcząca o zależności”**. Do **not** call this a „relacja liniowa”. The ordinary mathematical word „relacja” remains valid for set-theoretic relations, equivalence relations and orders.
+### 5.2. Nowy materiał (również dopiski do istniejących rozdziałów)
 
-3. In Polish mathematical text, avoid the standalone English noun **„dual”**, including in section and theorem titles. Use **„przestrzeń dualna”**, **„przestrzeń sprzężona”** or **„przestrzeń funkcjonałów liniowych”**, as appropriate. Polish adjectives **„dualny/dualna/dualne”** are allowed, e.g. **„odwzorowanie dualne”**. Preserve stable LaTeX labels and references.
+1. Przygotuj materiał zgodnie z DG-01 i E3, bez nadawania statusów.
+2. Wykonaj audyty naprawcze, następnie stabilizację +2 według §5.1.
+3. Przeprowadź merytoryczny odbiór E3 i DG-01, wykorzystując dowody z odczytów i sprawdzając braki oraz przypadki brzegowe. Czysty odbiór może być sceptycznym potwierdzeniem +1, jeśli spełnia wszystkie jego wymagania; w przeciwnym razie wykonaj brakujące potwierdzenie. Nie powielaj mechanicznie audytów ani nie dopisuj fikcyjnych wpisów. Istotna poprawka wymaga ponownej stabilizacji i odbioru zmienionego zakresu.
+4. Włącz odebrany materiał do skryptu, sprawdź lokalne zależności i wykonaj odbiór techniczny (§6). Zaktualizuj rejestry i nadaj formalne statusy wyłącznie na podstawie wymaganych dowodów. Przejdź do następnego uzgodnionego rozdziału.
+5. Po zakończeniu całego uzgodnionego zakresu rozbudowy wykonaj globalny audyt według §7.
 
+Ta kolejność ma pierwszeństwo w przypadku rozbudowy i nie otwiera wcześniej zaliczonych, niezmienionych rozdziałów.
 
-4. For polynomials, write **„wielomian rozkłada się nad \(K\) na czynniki liniowe”** or **„rozkłada się na czynniki nierozkładalne”**. Do not write **„wielomian rozszczepia się”**, **„rozszczepiony wielomian”** or **„rozszczepienie wielomianu”**. Reserve „rozszczepienie” for mathematically distinct contexts (e.g. split exact sequences), and do not rename historical LaTeX labels.
+### 5.3. Istniejący materiał bez rozbudowy
 
-5. In Polish-language mathematical manuscripts, translate **chart** (a local coordinate chart on a manifold) as **„mapa”**, not **„karta”**. Write **„mapa współrzędnych”**, **„mapa lokalna”**, **„mapy atlasu”**, **„dziedzina mapy”**, **„zmiana map”**, with grammatically correct Polish inflections. Translate **mapping/map** (a function between spaces) as **„odwzorowanie”**, not „mapa”, unless the object truly is a coordinate chart. This rule applies to all Polish scripts, proofs, examples, headings, captions and audits. Preserve stable LaTeX labels and references; never perform blind substitutions that corrupt inflections or mathematical meaning.
+Stosuj bezpośredni odbiór E3/DG-01 zgodnie ze szczegółowymi standardami i wykorzystuj udokumentowane wcześniejsze audyty. Nie ponawiaj poprawnych audytów niezmienionego zakresu. W razie koniecznych poprawek stosuj odpowiednią ścieżkę stabilizacji 2+1 dla zmienionego zakresu. Nie zmieniaj historycznych statusów wyłącznie z powodu zmiany procedury.
 
-6. For topological countability properties, use **„spełnia pierwszy aksjomat przeliczalności”** and **„spełnia drugi aksjomat przeliczalności”** (with appropriate inflections), not adjectival formulations **„pierwszoprzeliczalna / pierwszo przeliczalna”** or **„drugoprzeliczalna / drugo przeliczalna”**. Prefer the noun phrases **„pierwszy aksjomat przeliczalności”** and **„drugi aksjomat przeliczalności”** in headings, propositions, explanations and figures. Applies globally to all Polish math scripts. Preserve existing stable LaTeX labels and references.
+### 5.4. Rejestry i niezależny audyt przykładów
 
+- DG-01: utrzymuj catalog/global_detail_audit.json według standardu audytu szczegółowości. Rejestruj pokrycie wszystkich jednostek, aktualne bloby i niepokryty zakres; aktualizuj rejestr po dodaniu rozdziału lub zmianie audytowanego źródła.
+- E0–E3: utrzymuj catalog/example_detail_audit.json według standardu audytu przykładów, niezależnie od ogólnego audytu. Nowe rozdziały zaczynają od E0; zmienione źródło E3 wymaga rewalidacji. Sprawdzaj każdy przykład, kontrprzykład i rachunek w tekście, zapisując konkretne braki, zakres i blob. Samo E3 nie oznacza zakończenia ogólnego audytu.
+- Dla istniejącego materiału pełny krytyczny audyt przykładów bez koniecznych poprawek można zapisać jako jeden direct_e3_review; po koniecznych poprawkach obowiązuje 2+1. Dla nowego materiału stosuj §5.2, bez dublowania dowodów.
+- Kolejkę wybieraj deterministycznie z catalog/example_detail_queue.json za pomocą node scripts/example_audit_queue.mjs lub odtwórz wybór z aktualnego katalogu, rejestru i blobów, gdy brak checkoutu. Uwzględnij active_books i bootstrap_enabled przed domyślną kolejką. Pracuj po jednym skrypcie w kolejności katalogowej; zakończ ograniczoną kampanię na jej granicy i zachowaj odroczone wpisy. Aktualna kampania: LST, MMT, następnie NSL, bez rozszerzania zakresu. Selektor nie nadaje E3.
+- Rejestruj blokady zamiast pomijać jednostki. Odbiór techniczny przykładów grupuj według skryptu po bezpośrednim audycie lub stabilizacji. Uzgadniaj rejestry z kanonicznym katalogiem przy scalaniu gałęzi.
 
-7. For Polish set-theory manuscripts, **always spell out „liczba kardynalna”** with the correct grammatical case, number and feminine agreement: e.g. „liczba kardynalna Mahla”, „mierzalna liczba kardynalna”, „silnie nieosiągalna liczba kardynalna”, „słabo zwarta liczba kardynalna”. **Never shorten** this noun to „kardynał”, „kardynały” or their inflected forms in prose, headings or audits. Keep historical stable filenames and LaTeX labels unchanged.
+## 6. Odbiór techniczny i formalne statusy
 
-## Preserve references and rigor
+Oddzielaj odbiór merytoryczny od technicznego. Podczas edycji stosuj tanie kontrole składni, środowisk, makr i odsyłaczy. Pełne CI zwykle wykonuj po czystym odbiorze matematycznym; wcześniejsze celowane kompilacje lub CI są dopuszczalne przy migracjach, zmianach preambuły, zależności i złożonych rysunkach.
 
-- Preserve existing stable `\label` names and corresponding `\ref` targets even if they contain an older word. Text, theorem titles, captions and prose should follow the current terminology.
-- State all assumptions and quantify all objects explicitly. Justify every substantive proof step and special case.
+Po odbiorze matematycznym wykonaj odpowiednie pełne CI dla końcowych źródeł i zależności kompilacji, napraw usterki do PASS, zachowaj niezbędne przebiegi LaTeX do stabilizacji odsyłaczy i obejrzyj końcowy PDF. Wykorzystaj istniejący udany przebieg, jeśli wejścia są niezmienione. Ponów kompilację po błędzie lub zmianie wpływającej na wynik albo zależności; nie powtarzaj identycznych udanych przebiegów bez potrzeby. Nie osłabiaj ani nie wyłączaj automatycznych bramek bezpieczeństwa i walidacji.
 
-### Mandatory proof-detail standard (all manuscripts and audits)
+Formalne E3 i DG-01 wymagają właściwych dowodów merytorycznych oraz technicznych, w tym CI i kontroli PDF. Dokumentuj osobno zakres audytu, bloby, przebieg CI i dowody kontroli PDF.
 
-- The global detail re-audit registry is `catalog/global_detail_audit.json`; follow `docs/pl/AUDYT_SZCZEGOLOWOSCI_GLOBALNY.md`. A historical PASS, proof count, or successful build cannot substitute for explicit proof/example coverage at the current source blob. Report uncovered units and keep the detail audit open. This applies also to remarks containing mathematical arguments, counterexamples and previously accepted chapters. Update the registry when a chapter is added or an audited source changes.
+## 7. Globalny audyt spójności
 
-- Write complete, detailed proofs, at the level of chapter 01 of the differential geometry manuscript. Every mathematically substantive implication, intermediate estimate, construction, change of variables, limit, case distinction and application of a theorem must be written out and justified. Do not leave essential intermediate steps as exercises or omit them on the grounds that they are standard, analogous, obvious, or straightforward.
-- When applying a previously established theorem, identify it, verify all hypotheses in the current setting, and explain exactly how its conclusion gives the desired step. Provide a stable cross-reference when available. Reuse proved results rather than unnecessarily repeating their entire proofs.
-- For nontrivial calculations, display intermediate equalities or inequalities, identify the objects and domains involved, and explain why the transitions are valid. For existence constructions, justify existence, well-definedness, and every property used subsequently.
-- Apply the same standard to examples and counterexamples. Explicitly handle exceptional, boundary, degenerate and zero-dimensional cases when relevant.
-- During every audit, treat missing or unjustified substantive steps as actual defects requiring correction, not optional enrichment. Do not mark a chapter as stabilized merely because its final conclusions are correct or its LaTeX compiles. A clean audit must also verify the completeness of the proofs. If a full detailed audit is too large, divide it into consecutive bounded portions and keep the chapter open until all portions have been checked.
-- Do not broaden an approved chapter's topical coverage merely to add material: focus audits on mathematical correctness, missing justifications, precise examples, language, reference integrity and build quality.
-- For LaTeX chapters under `chapters/pl/`, keep chapter files independent of external graphics or code when self-contained TikZ can be used.
+Wykonaj go po zakończeniu wszystkich uzgodnionych rozszerzeń i uzyskaniu E3 oraz DG-01 przez wszystkie rozdziały skryptu, nie po każdej partii. Bieżące lokalne kontrole pozostają obowiązkowe.
 
-### Mandatory independent example-detail audit
+Sprawdź także istotne zależności między skryptami: istnienie i semantykę odsyłaczy, kolejność definicji, zgodność hipotez, cykliczność logiczną na poziomie wyników, nieuzasadnione duplikaty, luki po migracjach, notację i terminologię. Cykle odsyłaczy tematycznych mogą być poprawne; cykle zależności dowodów i definicji są niedopuszczalne.
 
-- For all existing and new Polish manuscripts, follow [the example and counterexample standard](docs/pl/AUDYT_PRZYKLADOW.md) and maintain [the independent E0–E3 registry](catalog/example_detail_audit.json). This is separate from the general mathematical and proof-detail audit.
-- Example-detail audit scheduling is deterministic: follow [the queue configuration](catalog/example_detail_queue.json) and use `node scripts/example_audit_queue.mjs` in a checkout (or reproduce the same selection from current catalog, registry and source blobs when a checkout is unavailable). Honor any user-selected `active_books` campaign and `bootstrap_enabled` flag before the default backlog. Work one book at a time in catalog chapter order; stop at the end of a bounded campaign and preserve deferred records. Current campaign: LST, MMT, then NSL only. If a complete critical example review finds every example already E3-quality without necessary corrections, record one `direct_e3_review` instead of stabilization audits. Otherwise retain the post-correction 2+1 route. Store mathematical evidence and technical acceptance separately, never credit a review containing necessary corrections as clean, and record actual blockers rather than silently skipping. Batch technical acceptance by book after direct review or mathematical stabilization; the selector never grants E3. For newly written material use the global procedure above; use the existing 2+1 evidence without duplicating reviews.
-- Inspect every example and counterexample (including inline examples and worked calculations) against DG-01; record concrete omissions, reviewed scope and source blob. Prior PASS, example length and environment counts are not evidence of E3. New chapters start at E0; a changed E3 source must be revalidated. Full example-specific critical review (direct without stabilization if already E3-quality), CI and PDF inspection are required before awarding E3. Do not add a new example without user approval; report genuinely necessary missing examples with justification. Do not mark the general audit complete solely on the basis of E3.
-- Do not add optional material without approval; fix necessary gaps in existing examples. Apply the standard to every branch and reconcile the registry with the canonical catalog on merges.
+Napraw wykryte problemy, ponów odpowiednie kontrole E3/DG-01 i stabilizację istotnie zmienionego zakresu, odbierz technicznie zmienione wejścia i końcowy skrypt oraz uaktualnij rejestry na aktualnych blobach.
 
-## Suggested additions during audits
+## 8. Terminologia
 
-- When auditing any mathematical manuscript, if a potentially valuable missing theorem, lemma, example, counterexample, explanation, drawing or connection is identified, **flag it separately as a proposal for the user to decide**. State why it would help and where it would fit; distinguish an essential omission from an optional enrichment.
-- **Do not insert suggested new content into an audited, previously approved chapter without the user's explicit approval.** Suggestions alone do not reset the count of clean audits. A genuine mathematical mistake, unsupported argument, missing required hypothesis, or necessary correction does count as an audit finding and must be fixed.
-- This rule applies to every manuscript in the repository and to subsequent writing and review work. Continue the planned audit after presenting such suggestions.
+Stosuj szczegółowy standard terminologiczny i reguły CI, również w tytułach, podpisach, planach i audytach. Nie wykonuj ślepych zamian naruszających fleksję lub znaczenie.
 
-## Global code listings
+- A∪B: „suma zbiorów” lub „suma mnogościowa”, nie „unia”; odróżniaj od sumy algebraicznej U+W.
+- Równość testująca niezależność liniową: „warunek niezależności liniowej wektorów”, „równość z warunku niezależności liniowej” lub „równość świadcząca o zależności”, nie „relacja liniowa”. Termin „relacja” pozostaje poprawny w teorii zbiorów, równoważności i porządkach.
+- Nie używaj samodzielnego rzeczownika „dual”; stosuj „przestrzeń dualna”, „przestrzeń sprzężona” lub „przestrzeń funkcjonałów liniowych”. Przymiotniki dualny/dualna/dualne są dopuszczalne.
+- Wielomian „rozkłada się nad K na czynniki liniowe” lub „na czynniki nierozkładalne”, nie „rozszczepia się”; nie używaj „rozszczepiony wielomian” ani „rozszczepienie wielomianu”. Rozszczepienie zachowaj w odmiennych kontekstach, np. ciągów dokładnych.
+- Chart: „mapa”, „mapa współrzędnych”, „mapa lokalna”, „mapy atlasu”, „dziedzina mapy”, „zmiana map”, nie „karta”. Mapping/map jako funkcja: „odwzorowanie”.
+- „Spełnia pierwszy/drugi aksjomat przeliczalności”, nie „pierwszoprzeliczalna” ani „drugoprzeliczalna” (także warianty rozdzielne).
+- Zawsze „liczba kardynalna” z właściwą fleksją i rodzajem żeńskim (np. liczba kardynalna Mahla, mierzalna, silnie nieosiągalna, słabo zwarta liczba kardynalna), nie „kardynał”.
+- „Liczby hiperrzeczywiste” i właściwe formy fleksyjne, nie „liczby hiperrealne”.
 
-- All manuscript and Atlas export preambles must use the generated global listings block in `latex/pl/code-listings.tex`. Use `language=Python` or `language=Julia` explicitly for source code. Preserve the aliases for existing listings. Run `python tools/sync_code_listings.py --check` in audits; regenerate with `--write` after changing the canonical style. See [code style standard](docs/pl/standard_kodu.tex.md). Check rendered code for line wrapping, highlighting and readability.
+Zachowuj historyczne stabilne etykiety, nazwy plików i angielskie identyfikatory.
 
-## Global terminology — hyperreal numbers
+## 9. Listingi kodu
 
-Use **„liczby hiperrzeczywiste”** (all inflections, including „liczb hiperrzeczywistych”, „ciało liczb hiperrzeczywistych” and „liczba hiperrzeczywista”), never „liczby hiperrealne”. This rule applies to all Polish mathematical manuscripts, plans, captions, and audits. Preserve existing stable labels and English identifiers.
+Wszystkie preambuły skryptów i eksportu Atlasu mają używać generowanego bloku latex/pl/code-listings.tex. Jawnie podawaj language=Python lub language=Julia, zachowuj aliasy. Stosuj [standard kodu](docs/pl/standard_kodu.tex.md). W audytach uruchamiaj python tools/sync_code_listings.py --check; po zmianie kanonicznego stylu regeneruj przez --write. Sprawdzaj zawijanie wierszy, podświetlanie i czytelność.
 
-
-## Obowiązkowa lista kontrolna migracji tomów i rozdziałów
+## 10. Lista kontrolna migracji tomów i rozdziałów
 
 Przy każdym podziale, scaleniu, przeniesieniu lub renumeracji sprawdź poniższe miejsca; aktualizuj tylko rzeczywiście dotknięte wpisy. Nie uznawaj migracji za zakończoną przed walidacją.
 
-- `chapters/pl/<id>/`, `books/pl/<id>.tex`: kompletność treści, kolejność, etykiety, importy xr-hyper; usuń stare kopie po porównaniu treści.
+- `chapters/pl/<id>/`, `books/pl/<id>.tex`: kompletność treści, kolejność, etykiety, importy xr-hyper; wycofaj stare kopie dopiero po porównaniu treści i walidacji celu, odsyłaczy, testów, CI i PDF.
 - `catalog/books.json`, `catalog/global_library_inventory.json`: ścieżki, kolejność, liczby rozdziałów, aktualne bloby; zachowaj historyczne audyty jako dowody, nie nadawaj automatycznie PASS.
 - `catalog/topic_registry.json`, `catalog/iteration_6_chapter_renames.json`, `catalog/new_chapters.json`, `catalog/*migration*.json`, `catalog/*audit*.json`, `catalog/example_detail_queue.json`: sprawdź aktywne odwołania, mapowanie starych ścieżek i statusy; nie przepisuj historii.
 - `tools/generate_measure_manifests.py`, `catalog/<id>_manifest.json`: obsługa nowych tomów, generowanie i --check po zapisaniu źródeł; odroczenie manifestów jawnie oznacz jako oczekujące.
@@ -117,3 +120,4 @@ Przy każdym podziale, scaleniu, przeniesieniu lub renumeracji sprawdź poniższ
 - `README.md`, `docs/`, `tests/`, `scripts/`, `.github/workflows/`: sprawdź listy tomów, stare ścieżki, testy regresji, filtry uruchomień, kolejność kompilacji, artefakty PDF.
 - Wyszukaj stare ścieżki i identyfikatory w całym aktywnym repozytorium. Zachowaj stabilne etykiety LaTeX; sprawdź odsyłacze w obu kierunkach, brak duplikatów, zgodność katalogu z plikami oraz kompletność migracji.
 - Uruchom testy i kompilację do stabilizacji aux; nie osłabiaj CI. Raportuj commit, wynik CI, odroczone kroki i ewentualne blokady. Nie ponawiaj audytów matematycznych wyłącznie z powodu przeniesienia identycznej treści.
+
