@@ -25,12 +25,22 @@ class AA16Regression(unittest.TestCase):
     def test_01_labels_and_references(self):
         labels=re.findall(r"\\label\{([^}]+)\}",TEXT)
         refs=re.findall(r"\\(?:ref|eqref)\{([^}]+)\}",TEXT)
-        self.assertEqual((len(labels),len(set(labels)),len(refs)),(26,26,6))
-        self.assertEqual(set(refs)-set(labels),set())
+        self.assertEqual((len(labels),len(set(labels)),len(refs)),(36,36,21))
+        self.assertEqual(set(refs)-set(labels),{"aa:def:finite-multiset"})
+        aa05 = SRC.with_name("05-szeregi-podnormalne-rozwiazalnosc-i-nilpotentnosc.tex")
+        self.assertIn(r"\label{aa:def:finite-multiset}",aa05.read_text(encoding="utf-8"))
+        for label in (
+            "aa:def:simple-semisimple-module", "aa:prop:simple-module-quotient",
+            "aa:lem:simple-module-hom", "aa:tw:semisimple-module-equivalences",
+            "aa:def:module-length-composition", "aa:tw:module-length-additivity",
+            "aa:tw:module-composition-existence", "aa:tw:module-jordan-holder",
+            "aa:def:module-chain-conditions", "aa:tw:module-finite-length-acc-dcc",
+        ):
+            self.assertIn(label,labels)
 
     def test_02_balanced_proofs_and_examples(self):
-        self.assertEqual(TEXT.count(r"\begin{proof}"),10)
-        self.assertEqual(TEXT.count(r"\end{proof}"),10)
+        self.assertEqual(TEXT.count(r"\begin{proof}"),17)
+        self.assertEqual(TEXT.count(r"\end{proof}"),17)
         self.assertEqual(TEXT.count(r"\begin{przyklad}"),7)
         self.assertEqual(TEXT.count(r"\end{przyklad}"),7)
 
