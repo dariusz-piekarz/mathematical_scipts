@@ -1,0 +1,18 @@
+# AL-01, AL-03 i AL-04 — odczyty 06.12.2026
+
+Kontynuacja raportu 2026-12-06-AL-01-local-stabilization-01-AL-02-skeptical-AL-03-stabilization-02-AL-04-repair.md. Przydział AL-01–04 bez rozszerzenia zakresu. Wszystkie cztery bloby i zależności zgodne z poprzednim raportem.
+
+## AL-01 — drugi odczyt lokalny
+Blob 8a6f013ac7452532378293eb6fc01029806e424b. Odczyt linii 211–244, 391–422, 1497–1540, 1697–1755 oraz przywołanych fragmentów 1095–1130 i 1300–1338. Zweryfikowano jednoznaczność rzeczywistego rozkładu liczby zespolonej oraz kontrprzykład dla podprzestrzeni nad C; wybór wspólnej podprzestrzeni w rodzinie skierowanej nie wymaga AC; zapis izomorfizmu poprzedza jego użycie w twierdzeniu o współrzędnych Hamela; indukcja dla rekurencji i niezależność e_n pozostają poprawne w większej przestrzeni wszystkich ciągów. Bez koniecznych poprawek. Lokalna stabilizacja 2/2; lokalny odczyt sceptyczny otwarty.
+
+## AL-02
+Blob 1c73ece0e8677c04b029b49effb15c2ee9608454. Nie powtarzano odbioru matematycznego 2+1; jedynie potwierdzono bloby i rozwiązywalność odsyłaczy. CI/PDF otwarte.
+
+## AL-03 — sceptyczny odczyt
+Blob 640ffe69fe40434bd0fac40e3cd0bf5200ca20ac; linie 1–1064 w dwóch blokach z nakładką. Pełny odczyt 17 dowodów, 8 przykładów, uwag i diagramu. W szczególności sprawdzono: liniowość w charakterystyce 2 oraz kontrprzykład afiniczny; sumę pustą, przedłużanie bez AC przy danej bazie; przesunięcia wielomianowe (RT=id, TR=p-p(0)); przeciwobrazy bez wymagania odwracalności, rozpinanie przez obrazy generatorów także dla pustego zbioru; niezależność indeksowanej rodziny obrazów dopełnienia bazy jądra i skończony przypadek bez AC; faktoryzację przez iloraz bez wyboru przedstawicieli, kierunki strzałek w diagramie; odwrotność liniową, oba kierunki kryterium w równych wymiarach; bazę Hom i zerowe wymiary, algebra End z jawnym przypadkiem zerowym; projekcje, jednoznaczność rozkładów i oba różne dopełnienia. Nie znaleziono koniecznych poprawek. Merytoryczne 2+1 zakończone. CI/PDF otwarte.
+
+## AL-04 — stabilizacja
+Blob c075855bcf6add675869b2af83c5b8c16e26f6ca; linie 1–1265, 15 dowodów i 10 przykładów. Pełny odczyt wszystkich sekcji. Szczególna kontrola czterech zmienionych jednostek: thm:lin4-wspolrzedne-macierz (istnienie i jednoznaczność obu kierunków przyporządkowania), thm:lin4-hom-mat (zachowanie wymiaru), cor:lin4-kryteria-kolumn (kryterium jądra), prz:lin4-zmiana-wspolrzednych (oba iloczyny macierzy przejścia i odwrotności, współrzędne 2,1). Ponadto sprawdzono rachunki iloczynu 2x3 i 3x2, nieprzemienność, przypadki zerowych wymiarów, rząd i jądro, obie odwrotności, Q^{-1}AP, P^{-1}AP, zgodność bezpośrednio obliczonych kolumn, transpozycję prostokątną i kolejność czynników, rodzinę rozwiązań układu. Diagram współrzędnych zgodny z równaniem. Nie znaleziono koniecznych poprawek. Niezmieniony zakres 2/2, zmienione cztery jednostki 1/2. Kolejny odczyt lokalny oraz sceptyczny całego rozdziału otwarte.
+
+## Kontrole
+199 etykiet bez duplikatów, 99 zwykłych wystąpień odsyłaczy i 14 atlasref (wszystkie cele istnieją), zagnieżdżenie środowisk PASS. 72 dowody i 47 bloków przykładów w AL-01–04. Zależności: AA-16 c0ccd6903a604d28fa98c2e536dae5643c2561ef; LST-26 a67f45006dcf0a40cdb5d8b7b6f7b7d2947fa4d2; LST-27 6e84cc1c9e350373c0b075616688e892433ae3d4; LST-28 5df4256e45e73006a5e9f47b78e6a26138d1ad79. Nie zmieniano źródeł matematycznych, nie dodawano przykładów. Brak lokalnego checkoutu; nie wykonano skryptów standardów, synchronizacji listingów, CI ani odbioru PDF. Bez formalnego nadania E3/DG-01.
