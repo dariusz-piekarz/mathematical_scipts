@@ -84,7 +84,7 @@ class PoincareHopfRelativeEulerAudit(unittest.TestCase):
             self.assertEqual(t*t, 1)  # <X, outward unit normal> on boundary
         self.assertIn(r"\label{prz:PH-mobius-outward-21}", self.at)
         self.assertIn(r"g(\theta,t)=(\theta+2\pi,-t)", self.at)
-        self.assertIn(r"\chi(M)=\chi(S^1)=0", self.at)
+        self.assertIn(r"\chi(M)=\chi(S^1)=1-1=0", self.at)
 
     def test_orientability_is_not_required_in_boundary_theorem(self):
         title = self.at.index(r"\label{thm:PH-boundary-v11}")
