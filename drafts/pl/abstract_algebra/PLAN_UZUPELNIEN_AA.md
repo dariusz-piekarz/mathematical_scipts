@@ -6,9 +6,9 @@ Zakres zatwierdzony przez użytkownika: trzy odrębne bloki opracowane poza skry
 | --- | --- | --- |
 | AA-05 | Prostota A_n (n>=5), Zassenhaus, udoskonalenia Schreiera | zintegrowany; E3 i DG-01 formalnie przywrócone; CI/PDF PASS |
 | AA-07 | Iloczyny wolne, postać normalna, własność uniwersalna | zintegrowany; E3 i DG-01 formalnie przywrócone; CI/PDF PASS |
-| AA-16–18 | Moduły proste, półproste, skończona długość, szeregi kompozycyjne | AA-16: zintegrowany materiał po 2+1 i odbiorze E3/DG-01; regresje i manifest PASS; instalacja TeX w toku; PDF i formalna rewalidacja oczekują |
+| AA-16–18 | Moduły proste, półproste, skończona długość, szeregi kompozycyjne | AA-16: zintegrowany; E3 i DG-01 formalnie przywrócone; CI/PDF PASS |
 
-Aktywny przydział tej sesji: AA-05 i AA-07 odebrane; AA-16 — integracja odebranego szkicu i odbiór techniczny. Nie przejmować innych rozdziałów.
+Aktywny przydział tej sesji: AA-05, AA-07, AA-16 odebrane; następny etap — globalny audyt spójności AA, bez ponawiania pełnych audytów niezmienionych rozdziałów. Nie przejmować innych rozdziałów.
 
 ## Odczyt naprawczy AA-05
 
@@ -289,3 +289,10 @@ Potwierdzono ponownie 36 unikatowych etykiet, 21 lokalnych ref (jedyny zewnętrz
 Zależności historycznych clean_audit_evidence od poprzedniego AA-16 stwierdzono w obu rejestrach dla AA-17 b15987f20c458a3c1ac64ba62edd548f10af2563 (ref aa:ch:modules-introduction), AA-18 f2c0ed703de75c1b74d52eeeffc8bbd5dd3af16f (ref aa:ch:modules-introduction oraz aa:tw:modules-projective-summand), AA-22 bdc116b28c4518d16167e295ef5fd15c055cdb9d i AA-24 5966b50b98f2de8ae8c857f15af6707a38968f8a (bez bezpośrednich lokalnych ref do etykiet AA-16). Pobrano źródła i porównano pełne SHA z oboma rejestrami; wszystkie zgodne. Wszystkie wcześniejsze etykiety, hipotezy i dowody AA-16 pozostają niezmienione; do zapisania osobne dependency_revalidations po odbiorze technicznym, bez przepisywania historii i bez ponawiania pełnych audytów.
 
 Formalne statusy AA-16 nadal nieprzywrócone: brak zakończonej kompilacji oraz oględzin PDF. Nie zmieniano TeX, testów ani rejestrów w tej iteracji. Następny etap: wynik kompilacji, PDF, formalny odbiór i aktualizacja zależności, potem globalny audyt AA.
+
+
+## AA-16 — formalny odbiór (2026-12-06)
+
+CI 47653127571 PASS, 3730/3730 testów, manifest i kompilacja PASS, notacja 47653127621 PASS. Artefakt 15989146710: 227 stron, rewizja c96672c687e06090df21a7e1722815e7da101a63; wizualnie sprawdzono strony fizyczne 156–162 (druk 148–154), bez widocznych usterek. Końcowy log bez ostrzeżeń bramki LaTeX. Globalny split 47653127666 FAIL: trzy niepowodzenia DT/AF-24 poza zakresem. Nie zmieniano DT.
+
+Raport audits/abstract_algebra/2026-12-06-AA-16-final-supplement-acceptance.md. Odrębne raporty odczytów zachowują rzeczywiste wpisy z planu. Formalna rewalidacja DG-01: 026c5395609f688ed3521b82b062d19437ed047c, E3: 6c19989629586a631f96ba0e6ca359a6234d2448. W obu rejestrach zaktualizowano AA-16 i cztery zależności AA-17/18/22/24, z zachowaniem historii. Potwierdzono 26/26 aktualnych blobów z E3 i DG-01 według inwentaryzacji AA. Rozbieżność wpisu inwentaryzacji AT-03 z bezpośrednio odczytanym źródłem odnotowana w raporcie; nie zmieniano obcego zakresu. Nie zmieniano TeX ani testów w tej iteracji. Następny etap: globalny audyt spójności AA, w tym odsyłacze, cykliczność logiczna, właściciele i pozostałe archiwa.
