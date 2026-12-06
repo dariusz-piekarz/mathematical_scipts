@@ -6,7 +6,7 @@ Zakres zatwierdzony przez użytkownika: trzy odrębne bloki opracowane poza skry
 | --- | --- | --- |
 | AA-05 | Prostota A_n (n>=5), Zassenhaus, udoskonalenia Schreiera | zintegrowany; E3 i DG-01 formalnie przywrócone; CI/PDF PASS |
 | AA-07 | Iloczyny wolne, postać normalna, własność uniwersalna | zintegrowany; E3 i DG-01 formalnie przywrócone; CI/PDF PASS |
-| AA-16–18 | Moduły proste, półproste, skończona długość, szeregi kompozycyjne | AA-16: zintegrowany materiał po 2+1 i odbiorze E3/DG-01; CI/PDF i formalna rewalidacja oczekują |
+| AA-16–18 | Moduły proste, półproste, skończona długość, szeregi kompozycyjne | AA-16: zintegrowany materiał po 2+1 i odbiorze E3/DG-01; regresje strukturalne naprawione; ponowne CI/PDF i formalna rewalidacja oczekują |
 
 Aktywny przydział tej sesji: AA-05 i AA-07 odebrane; AA-16 — integracja odebranego szkicu i odbiór techniczny. Nie przejmować innych rozdziałów.
 
@@ -267,3 +267,14 @@ Włączono odebrany szkic e98b890062756905d9f482429d52ef255413f5d7 do kanoniczne
 Przed integracją sprawdzono 13 historycznych blobów AA-05, AA-13–18, AA-41–42, AA-65–68 z inwentaryzacji (nagłówki sekcji i nazwanych środowisk), obok 26 aktywnych AA i wcześniej odczytanych monolitów DG/ALG/KAT. Nie znaleziono konkurencyjnego ogólnego opracowania w sprawdzonych nagłówkach. Pozostałe archiwa i pełna kontrola semantyczna całej Biblioteki otwarte; żadnej kopii archiwalnej nie usunięto. Nie zmieniano AA-17/18, ALG-17 ani KAT-49. Plan właścicieli pozostaje zgodny z wcześniejszym odbiorem.
 
 Próba atomowego zapisu przerwana błędem połączenia; ponowny odczyt potwierdził brak zapisu. Następnie osobne zapisy z kontrolą blobów. Formalne rejestry E3/DG-01 wciąż odnoszą się do poprzedniego bloba AA-16, nie do nowego. Odbiór techniczny i rewalidacja zależności oczekują. Zachować historię audytów i nie ponawiać audytu niezmienionej treści. Następnie CI algebry na nowym źródle i manifeście, bramki notacyjne, PDF i rejestry; potem globalny audyt spójności AA.
+
+
+## AA-16 — odbiór techniczny, naprawa regresji (2026-12-06)
+
+CI 47652888692: manifest PASS, bramka notacyjna 47652888664 PASS; 3730 testów, 3 FAIL, pozostałe bez błędów. Kompilację pominięto po niepowodzeniu regresji; artefakt 15989630227 zawiera tylko informację o rewizji, nie PDF. Odczyt logu zadania 146092685968 wykazał wyłącznie nieaktualne oczekiwania testów strukturalnych: 36 zamiast 26 etykiet, 21 zamiast 6 lokalnych ref, 17 zamiast 10 dowodów, 81 zamiast 71 etykiet w zestawie AA-14/16/18.
+
+Naprawy:
+- tools/tests/test_abstract_algebra_ch16.py, commit 486214564b7d2cb1f7f3dad5db0cfd4dda453104: aktualne liczności, kontrola wszystkich dziesięciu dodanych etykiet, zachowana kontrola unikatowości i równowagi środowisk proof/przyklad; jedynym dopuszczonym zewnętrznym ref jest aa:def:finite-multiset, którego istnienie sprawdza się w źródle AA-05.
+- tools/tests/test_abstract_algebra_cross_aa14_16_18.py, commit c96672c687e06090df21a7e1722815e7da101a63: 81 etykiet, zachowana kontrola unikatowości, dokładnie ten sam dozwolony zewnętrzny ref w AA-16 i weryfikacja celu w AA-05. Pozostałe warunki bez zmian.
+
+Sprawdzono pobrane po zapisie fragmenty obu testów. Źródło AA-16 pozostaje c0ccd6903a604d28fa98c2e536dae5643c2561ef; manifest i inwentaryzacja zgodne. Nie zmieniano treści matematycznej, nie otwierano audytu 2+1. Ponowne CI algebry 47653127571, split 47653127666, notacja 47653127621 — w toku w chwili odczytu. Nie uruchomiono lokalnej pełnej suity (brak checkoutu). PDF, finalny wynik CI, zgodność zależności i formalna rewalidacja E3/DG-01 pozostają otwarte. Rejestry niezmienione; historyczne wpisy dotyczą poprzedniego bloba. Następny etap: odbiór ponowionego CI i PDF, potem formalne statusy i globalny audyt.
