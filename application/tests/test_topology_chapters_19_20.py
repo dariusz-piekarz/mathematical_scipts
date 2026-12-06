@@ -2,7 +2,7 @@
 
 Keep original labels, compare dependency chain and cross-volume references,
 check actual matrix and explicit ODE/Green calculations. The independent
-two-pass LaTeX workflow validates the PDF and diagrams.
+LaTeX workflow with reference stabilization validates the PDF and diagrams.
 """
 from __future__ import annotations
 
@@ -216,13 +216,25 @@ class TopologyNineteenTwentyAudit(unittest.TestCase):
             r"niesparametryzowanych trajektorii",
             r"$p,q,r\in\operatorname{Crit}(f)$",
             r"którego wartości zbiegają do danej trajektorii łamanej",
-            r"związanego z długością szyjki",
+            r"normalizację czasu i długości szyjki",
         ):
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, source)
+        # A chart is "mapa"; an algebraic mapping is "odwzorowanie".
+        # Exempt only the verified chart contexts in this chapter.
+        chart_contexts = (
+            "w mapach wokół punktu",
+            "lokalną mapę\nprzestrzeni krzywych",
+            "bez wskazania takiej mapy",
+            "w\nwybranych mapach równanie",
+        )
+        checked = source.lower()
+        for context in chart_contexts:
+            self.assertEqual(checked.count(context), 1, context)
+            checked = checked.replace(context, "", 1)
         self.assertNotRegex(
-            source.lower(),
-            r"\bmapa\b|\bmapy\b|\bmapę\b|\bmapą\b"
+            checked,
+            r"\bmap(?:a|y|ę|ą|ie|ach|ami|om)?\b"
             r"|\bsekwencj\w*|\btensorowan\w*",
         )
         self.assertNotIn(
@@ -290,9 +302,17 @@ class TopologyNineteenTwentyAudit(unittest.TestCase):
         ch = self.texts["20"]
         self.assertIn(r"o prawym odwrotnym", ch)
         self.assertIn("nie zastępuje ogólnego lematu", ch)
-        self.assertIn(r"\mathcal D_T", ch)
-        self.assertIn("jednostajny", ch)
-        self.assertIn("pozostaje odrębnym krokiem", ch)
+        normalized = " ".join(ch.split())
+        for fragment in (
+            r"\mathcal D_\gamma\xi=\nabla_t\xi-\nabla_\xi X",
+            r"D_T Q_T=\id_{F_T}",
+            r"ograniczony operator liniowy $Q_T:F_T\to E_T$",
+            "Powyższy rachunek jest warunkowy. Nie wykazaliśmy",
+            "jednostajnych oszacowań $Q_T$ wzdłuż sklejonych krzywych",
+            "Dowód twierdzenia powyżej nie zależy od tego warunkowego schematu",
+        ):
+            with self.subTest(fragment=fragment):
+                self.assertIn(fragment, normalized)
 
 
 if __name__ == "__main__":
