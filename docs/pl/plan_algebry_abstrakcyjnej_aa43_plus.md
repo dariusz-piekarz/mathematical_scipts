@@ -1,5 +1,8 @@
 # Plan dalszego rozwoju „Algebry abstrakcyjnej” — od AA-43
 
+**Obowiązująca procedura i aktualność:** [AGENTS.md](../../AGENTS.md) określa aktualne zasady audytów, stabilizacji, integracji i CI/PDF. Dawne instrukcje proceduralne oraz datowane statusy poniżej są zapisem historycznym; nie ustanawiają dodatkowych bramek ani nie zastępują aktualnych rejestrów [E3](../../catalog/example_detail_audit.json) i [DG-01](../../catalog/global_detail_audit.json). Aktualną numerację i aktywne źródła należy ustalać z katalogu książek. Zachować szczególne zatwierdzone wymagania tematyczne i techniczne, o ile nie kolidują z nowszymi decyzjami.
+
+
 **Ustalenie:** globalny audyt kanonicznych AA-01–AA-42 został zakończony i pozostaje zamkniętym punktem odniesienia. Dalsze prace nie polegają na „audytowaniu istniejącego AA-43”: na starcie 23 listopada 2026 r. rozdziały 43+ **nie istniały**. Należy więc najpierw przygotować nowy rozdział na podstawie materiału źródłowego, potem wielokrotnie go audytować i dopiero po stabilizacji otworzyć następny.
 
 ## Dostępny materiał do wykorzystania
@@ -21,7 +24,7 @@ To nie jest osobny zbiór gotowych do importu „AA-43–AA-74”. Stare numery 
 | **AA-46** | Automorfizmy różniczkowe, podstawy rozszerzeń Picarda–Vessiota, grupy Galois równań liniowych | AA-43–AA-45 | oddzielenie twierdzeń udowodnionych od głębszych cytowanych wyników; kompletna kontrola przykładów |
 | **AA-47 (warunkowo)** | Algorytmy Rischa i Kovacica, efektywna procedura i podstawy poprawności | AA-44–AA-46 | osobna decyzja o pełnym zakresie, zanim rozpocznie się wymagające opracowanie |
 
-## Obowiązujący cykl dwóch iteracji: rozwój i potwierdzenie — 24 listopada 2026 r.
+## Historyczny cykl dwóch iteracji: rozwój i potwierdzenie — 24 listopada 2026 r.
 
 Zgodnie z doprecyzowaniem użytkownika zastępujemy procedurę trzech iteracji cyklem dwóch pełnych iteracji na partię materiału, zasadniczo jeden rozdział. Iteracje nieparzyste (1, 3, 5, ...) obejmują dodawanie materiału **i audyty stabilizacyjne**, a parzyste (2, 4, 6, ...) niezależne audyty stabilizacyjne dla potwierdzenia. Trzecia iteracja jest zatem początkiem kolejnego cyklu, a nie trzecim audytem tego samego rozdziału. Ten zapis ma pierwszeństwo przed poprzednią procedurą S1–S3.
 
@@ -33,7 +36,7 @@ Dwa etapy są planowym rytmem pracy, nie limitem liczby rzeczywistych kontroli a
 
 AA-01–60 zachowują dotychczasowy status STABILNY. Dla AA-61 dotychczasowe opracowanie i audyty I–V realizują merytoryczną część D i P; nie zaczynamy od zera. Do zamknięcia cyklu konieczne jest potwierdzenie składu po korekcie, pełnego CI i wszystkich stron PDF. Dopiero potem rozpoczynamy D dla AA-62.
 
-## Globalny rygor audytu
+## Historyczny rygor audytu (procedura zastąpiona przez AGENTS.md)
 
 Dla każdego nowego rozdziału należy:
 1. opracować definicje i twierdzenia z wszystkimi hipotezami, oznaczeniami i zakresami;
