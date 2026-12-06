@@ -81,6 +81,11 @@ Zasady przyjęte 21 listopada 2026 r. Obowiązują przy opracowywaniu **wszystki
 - Termin *fibration* zapisujemy jako **rozwłóknienie**, zamiast „włóknienie”, we wszystkich formach odmiany (rozwłóknienia, rozwłóknieniu, rozwłóknieniem, rozwłóknień, rozwłóknieniom, rozwłóknieniami, rozwłóknieniach).
 - Reguła obowiązuje globalnie w aktualnej treści, nagłówkach, indeksach i opisach. Zachowujemy stabilne identyfikatory, etykiety i historyczne raporty. Nie zmieniamy odrębnych pojęć włókna i wiązki włóknistej.
 
+## Wielomian interpolujący
+
+- W polskojęzycznej treści matematycznej zamiast rzeczownika „interpolant” i jego odmian stosujemy **„wielomian interpolujący”** oraz odpowiednie formy fleksyjne, gdy obiekt jest wielomianem. Dla innych obiektów używamy właściwej nazwy, np. „funkcja interpolująca” lub „funkcja sklejana interpolująca”.
+- Reguła obowiązuje globalnie w skryptach, tytułach, podpisach, legendach, interaktywnych wykresach, listingach i audytach. Zachowujemy stabilne etykiety, odsyłacze oraz nazwy API bibliotek zewnętrznych. Zmiany wykonujemy kontekstowo.
+
 ## Audyty
 
 W każdym audycie sprawdzamy konsekwentnie te terminy w treści, twierdzeniach, przykładach, podpisach rysunków i komentarzach LaTeX, bez naruszania historycznych etykiet odsyłaczy. Terminologia nie może zmieniać poprawnego znaczenia matematycznego.
