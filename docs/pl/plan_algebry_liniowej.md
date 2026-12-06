@@ -61,3 +61,5 @@ AL-05: merytoryczny odbiór 2+1 PASS; CI/PDF i formalne E3/DG-01 otwarte. AL-06:
 AL-05–08: formalne E3 i DG-01 zakończone, CI 47684309383 i bramka 47684308762 PASS, PDF 257 stron (fizyczne 54–91) obejrzany. E3/DG-01: 8/25. [Odbiór techniczny](../../audits/linear_algebra/2026-12-06-AL-05-08-technical-acceptance.md). Następna partia AL-09–12: wstępna inwentaryzacja i audyt naprawczy, bez rozszerzania zakresu. Globalny odbiór spójności po całym skrypcie.
 
 AL-09: pierwszy audyt naprawczy zapisany; 14 dowodów i 7 przykładów, stabilizacja 0/2. [Raport](../../audits/linear_algebra/2026-12-06-AL-09-repair.md). AL-10–12 oczekują. E3/DG-01 nadal 8/25.
+
+AL-09: pełny pierwszy odczyt stabilizacyjny z 7 lokalnymi korektami; niezmieniony zakres 1/2, poprawiony 0/2. AL-10: pierwszy audyt naprawczy zakończony, 20 dowodów i 5 przykładów; 22 uzupełnienia i korekta językowa, stabilizacja 0/2. [Raport](../../audits/linear_algebra/2026-12-06-AL-09-local-repair-AL-10-repair.md). Następnie lokalna stabilizacja AL-09, pierwsza stabilizacja AL-10 i audyt naprawczy AL-11. AL-12 bez zmian. Formalne E3/DG-01 nadal 8/25.
