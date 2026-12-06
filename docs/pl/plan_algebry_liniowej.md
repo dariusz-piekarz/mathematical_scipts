@@ -54,4 +54,4 @@ Blok sterowania (25–28) można docelowo wydzielić do osobnego skryptu o teori
 
 ## Aktywna kampania E3 i DG-01 — 06.12.2026
 
-Zakres: 25 aktywnych rozdziałów według catalog/books.json. Przydział bieżącej sesji: AL-01–04 (audyt istniejącej treści, bez rozbudowy zakresu). AL-01: naprawy zapisane, stabilizacja 0/2; AL-02–04: uzgodniono wcześniejsze bloby, odbiór otwarty. Formalne statusy wyłącznie w rejestrach. [Raport](../../audits/linear_algebra/2026-12-06-AL-01-repair-continuation.md).
+Zakres: 25 aktywnych rozdziałów według catalog/books.json. Przydział bieżącej sesji: AL-01–04 (audyt istniejącej treści, bez rozbudowy zakresu). AL-01: pierwszy odczyt stabilizacyjny rozpoczęty, licznik 0/2. AL-02–04: odczyt bloków przykładów i naprawy, odbiór otwarty. [Bieżący raport](../../audits/linear_algebra/2026-12-06-AL-02-04-example-and-notation-repair.md). Formalne statusy wyłącznie w rejestrach. [Raport](../../audits/linear_algebra/2026-12-06-AL-01-repair-continuation.md).
