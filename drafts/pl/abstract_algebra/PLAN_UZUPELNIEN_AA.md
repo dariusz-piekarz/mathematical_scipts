@@ -321,3 +321,8 @@ AA-07 2/2, AA-23 1/2, zależności wychodzące odpowiednio 7/7 i 6/6 zgodne. Prz
 ## AA — lokalna stabilizacja IX (2026-12-06)
 
 AA-07: sceptyczny odbiór zmienionego zakresu PASS, 2+1 merytorycznie zamknięte. AA-23: druga czysta stabilizacja 2/2. Zachowano wszystkie 105 etykiet i 15 przykładów; 13/13 zależności zgodnych. Raport audits/abstract_algebra/2026-12-06-AA-global-consistency-stabilization-09.md, commit 1232077164f37547509a30545dda060c44190bd3. CI 47683080407 PASS. Bramka 47683080371 FAIL wyłącznie AT-20 i AL-07; brak zgłoszeń AA-07. Formalne E3/DG-01 i PDF otwarte. Następnie sceptyczny AA-23, odbiór PDF, rewalidacja rejestrów i odbiorców. Nie zmieniano TeX ani testów.
+
+
+## AA — odbiór końcowy napraw lokalnych AA-07/23 (2026-12-06)
+
+AA-07 i AA-23: 2+1 merytorycznie PASS, formalne E3/DG-01 przywrócone dla aktualnych blobów. CI 47683080407 PASS, 3730/3730; artefakt 16000998866, 227 stron, rewizja 1426c79272565d98a43e73889451e6573b36a79a. Oględziny stron fizycznych 65, 74–75, 78, 203–204 PASS. Rejestry DG-01 (135ac84ece813455d547510cdea6bd8e1493ea74) i E3 (739080a6f30e32dda9aad11878387c6fa4cb47db) zaktualizowane wraz z 12 odbiorcami AA-08–17/24/26; historia zachowana. Raport audits/abstract_algebra/2026-12-06-AA-global-consistency-final-07-23.md. Globalny odbiór pozostaje otwarty (cykliczność logiczna całej książki, duplikaty, archiwa oraz odrębne bramki spoza AA). Nie zmieniano TeX ani testów. Przydział edycyjny AA-07 i AA-23 zwolniony; dalszy audyt globalny początkowo tylko do odczytu.
