@@ -66,8 +66,8 @@ uporządkowaną bazą \(V\).
 \]
 Dla \(n=0\) przyjmujemy \(\chi_T=1\).
 Jeżeli \(\lambda\in K\) jest pierwiastkiem
-\(\chi_T\), liczbę jego wystąpień
-z krotnością nazywamy
+\(\chi_T\), największą liczbę całkowitą \(a\ge1\), dla której
+\((t-\lambda)^a\) dzieli \(\chi_T(t)\), nazywamy
 \emph{krotnością algebraiczną}
 \(a_T(\lambda)\).
 \emph{Krotnością geometryczną}
@@ -125,6 +125,9 @@ przez wyznacznik otrzymujemy
  \ \Longleftrightarrow\
  \chi_T(\lambda)=0_K.
 \]
+Ostatnia równoważność wynika z
+\(\det(A-\lambda I_n)=(-1_K)^n\chi_T(\lambda)\),
+ponieważ \((-1_K)^n\ne0_K\).
 Przy \(n=0\) wszystkie cztery warunki
 są fałszywe, zgodnie z \(\chi_T=1\).
 \end{proof}
@@ -234,10 +237,12 @@ w ciele ich iloczyn również jest niezerowy.
 Wynika stąd \(v_k=0\).
 Ponieważ \(k\) był dowolny,
 wszystkie \(v_j\) są zerowe.
-To dowodzi bezpośredniości sumy
-przestrzeni własnych i, po wybraniu
-po jednym niezerowym wektorze z każdej
-z nich, pierwszej tezy.
+To dowodzi bezpośredniości sumy przestrzeni własnych.
+Jeżeli \(v_j\ne0\) i \(\sum_j c_jv_j=0\),
+to \(c_jv_j\in E_{\lambda_j}(T)\).
+Z bezpośredniości wynika \(c_jv_j=0\) dla każdego \(j\),
+a z niezerowości \(v_j\) otrzymujemy \(c_j=0\).
+To dowodzi niezależności liniowej.
 \end{proof}
 
 \begin{definicja}[Operator diagonalizowalny]
@@ -348,8 +353,12 @@ Wybierając
  \qquad
  D=\begin{pmatrix}2&0\\0&3\end{pmatrix},
 \]
-sprawdzamy \(AP=PD\),
-czyli \(P^{-1}AP=D\).
+otrzymujemy
+\[
+ AP=\begin{pmatrix}2&3\\0&3\end{pmatrix}=PD.
+\]
+Ponieważ \(\det P=1\), macierz \(P\) jest odwracalna
+i stąd \(P^{-1}AP=D\).
 Macierz \(P\) nie musi być ortogonalna:
 diagonalizowalność ogólnego operatora
 jest pojęciem algebraicznym,
@@ -398,12 +407,15 @@ Po normalizacji otrzymujemy
 Uzupełnijmy \(e_1\) do bazy ortonormalnej
 \(V\), wykorzystując
 Twierdzenie~\ref{thm:lin12-gram-schmidt}.
-Niech \(W=e_1^\perp\).
+Niech \(W=(\mathbb C e_1)^\perp\);
+stosujemy również skrót \(e_1^\perp=W\).
 Wówczas \(V=\mathbb C e_1\oplus W\),
 ale nie zakładamy niezmienniczości \(W\)
 względem \(T\).
-Niech \(P_W\colon V\to W\) będzie
-rzutem ortogonalnym. Rozważmy
+Niech \(P_W\colon V\to V\) będzie rzutem
+ortogonalnym na \(W\) z Twierdzenia~\ref{thm:lin13-rzut-wlasnosci}.
+Jego wartości należą do \(W\), więc możemy
+traktować je jako elementy \(W\). Rozważmy
 \[
  S\colon W\to W,\qquad S(w)=P_W(Tw).
 \]
@@ -723,20 +735,27 @@ Znormalizowane wektory własne to
  \qquad
  e_3=\tfrac1{\sqrt2}(i,1)^{\mathsf T}.
 \]
-Bezpośrednio sprawdzamy
-\(He_1=e_1\), \(He_3=3e_3\),
-\(\|e_1\|=\|e_3\|=1\)
-oraz \(h(e_1,e_3)=0\).
+Mnożąc macierz przez te wektory, otrzymujemy
+\[
+ He_1=\tfrac1{\sqrt2}(-2i+i,\,(-i)(-i)+2)^{\mathsf T}
+ =e_1,
+\]
+\[
+ He_3=\tfrac1{\sqrt2}(2i+i,\,(-i)i+2)^{\mathsf T}
+ =3e_3.
+\]
+Obie normy są równe \(\sqrt{(1+1)/2}=1\), a
+\(h(e_1,e_3)=\tfrac12(i\cdot i+1)=0\).
 Dlatego macierz
 \(U=(e_1\ e_3)\) jest unitarna i
 \[
  U^*HU=\operatorname{diag}(1,3).
 \]
-Nie jest potrzebna rzeczywista
-macierz diagonalizująca:
-współczynniki i wektory własne
-są zespolone, choć wartości własne
-są rzeczywiste.
+Nie istnieje rzeczywista odwracalna macierz \(Q\)
+diagonalizująca \(H\): macierz diagonalna
+\(D=Q^{-1}HQ\) musiałaby mieć rzeczywiste wartości własne
+na przekątnej, a wtedy \(H=QDQ^{-1}\) byłaby
+rzeczywista, wbrew postaci \(H\).
 \end{przyklad}
 
 \begin{przyklad}[Normalny, ale nie samosprzężony]
@@ -786,6 +805,10 @@ spełniające
 \]
 \end{twierdzenie}
 \begin{proof}
+Prowadzimy indukcję względem \(n\).
+Dla \(n=0\) baza jest pusta, a jedyna macierz
+jest diagonalna i nie ma wartości własnych.
+Niech \(n\ge1\) i załóżmy twierdzenie dla mniejszych wymiarów.
 Wybierzmy ortonormalną bazę rzeczywistą \(V\).
 Macierz \(A=[T]\) jest symetryczna,
 ponieważ
@@ -839,13 +862,10 @@ jest ponadto samosprzężone,
 bo dla \(u,w\in W\)
 mamy
 \(h(Su,w)=h(Au,w)=h(u,Aw)=h(u,Sw)\).
-Stosujemy indukcję względem
-wymiaru \(n\): przy \(n=0\)
-baza jest pusta, a dla \(n\ge1\)
-do skonstruowanego wektora \(v\)
-dołączamy ortonormalną bazę
-własną samosprzężonego \(S\)
-na \(W\) o wymiarze \(n-1\).
+Ponieważ \(S\) jest samosprzężony, a \(W\) ma wymiar
+\(n-1\), z założenia indukcyjnego otrzymujemy
+ortonormalną bazę własną \(S\) na \(W\).
+Dołączamy ją do skonstruowanego wektora \(v\).
 Wszystkie otrzymane wektory
 należą do \(\mathbb R^n\);
 jest to rzeczywista baza
@@ -896,11 +916,22 @@ Rozważmy rodzinę macierzy symetrycznych
  A_t=\begin{pmatrix}2&t\\t&1\end{pmatrix},
  \qquad \lambda_{\pm}=\frac32\pm\sqrt{\frac14+t^2}.
 \]
-Dla wektora jednostkowego $v=(\cos\alpha,\sin\alpha)$
-porównujemy kierunki $v$ oraz $A_tv$.
-Wektor $v$ jest wektorem własnym wtedy i tylko wtedy,
-gdy $\det(v,A_tv)=0$; obejmuje to także przypadek $A_tv=0$.
-Dwie prostopadłe proste przedstawiają przestrzenie własne.
+Tutaj $t\in\R$; wzory na wartości własne wynikają z
+$\chi_{A_t}(z)=(z-2)(z-1)-t^2
+=(z-3/2)^2-(1/4+t^2)$.
+Są one różne, gdyż $1/4+t^2>0$.
+Dla wektora jednostkowego $v=(\cos\alpha,\sin\alpha)$,
+gdzie $\alpha$ jest kątem z dodatnią półosią pierwszej
+współrzędnej, porównujemy $v$ oraz $A_tv$.
+Wyznacznik $\det(v,A_tv)$ oznacza wyznacznik
+macierzy o kolumnach $v,A_tv$.
+Jest zerowy dokładnie wtedy, gdy kolumny są liniowo zależne,
+czyli (ponieważ $v\ne0$) gdy $A_tv=\lambda v$ dla pewnego
+$\lambda\in\R$; obejmuje to przypadek $A_tv=0$.
+Dwie prostopadłe proste przedstawiają przestrzenie własne
+na mocy Twierdzenia~\ref{thm:lin14-real-spectral}.
+W kodzie ustalono $t=1$ i zmieniamy kąt od $0^\circ$
+do $360^\circ$.
 \begin{lstlisting}[language=Python]
 import numpy as np
 import plotly.graph_objects as go
@@ -1064,6 +1095,9 @@ Niech \(T\) będzie operatorem normalnym
 na skończenie wymiarowej zespolonej
 przestrzeni unitarnej \(V\),
 a \(p\in\mathbb C[t]\).
+Dla \(\lambda\in\sigma_{\mathbb C}(T)\) oznaczmy
+przez \(P_\lambda\) rzut ortogonalny na \(E_\lambda(T)\)
+z Twierdzenia~\ref{thm:lin14-spectral-projections}.
 Wtedy
 \[
  p(T)=\sum_{\lambda\in\sigma_{\mathbb C}(T)}
@@ -1234,9 +1268,12 @@ współrzędna odpowiadająca
 musi być zerowa.
 Wektor należy zatem
 do \(E_{\lambda_{\min}}\).
-Argument dla maksimum jest
-identyczny z przeciwnym
-kierunkiem nierówności.
+Dla maksimum równość zachodzi dokładnie wtedy, gdy
+\(\sum_j(\lambda_{\max}-\lambda_j)|c_j|^2=0\).
+Wszystkie składniki są nieujemne, więc \(c_j=0\)
+dla \(\lambda_j<\lambda_{\max}\).
+Jest to równoważne przynależności \(v\) do
+\(E_{\lambda_{\max}}(T)\).
 \end{proof}
 
 \begin{wniosek}[Określoność hermitowska]
@@ -1324,7 +1361,7 @@ Dla \(v=\sum_jc_je_j\) mamy
  \|Tv\|^2=\sum_j|\lambda_j|^2|c_j|^2
  \le M^2\sum_j|c_j|^2=M^2\|v\|^2.
 \]
-Stąd suprema z lewej
+Stąd supremum z lewej
 nie może przekroczyć \(M\).
 Jeśli \(e_k\) odpowiada
 wartości własnej o module \(M\),
@@ -1601,10 +1638,14 @@ dla obu operatorów.
 
 Dla \(n=1\) po unormowaniu \(v\) otrzymujemy
 żądaną bazę ortonormalną. Niech \(n>1\).
-Na przestrzeni ilorazowej \(\mathbb C^n/L\)
-przyjmijmy iloczyn skalarny przeniesiony
-z \(L^\perp\) przez izomorfizm
-\(w\mapsto w+L\). W ten sposób iloraz
+Z rozkładu ortogonalnego
+\(\mathbb C^n=L\oplus L^\perp\)
+wynika, że każda klasa \(x+L\) ma dokładnie jednego
+reprezentanta \(w\in L^\perp\).
+Odwzorowanie \(w\mapsto w+L\) jest zatem liniowym
+izomorfizmem \(L^\perp\) na \(\mathbb C^n/L\).
+Na ilorazie przyjmijmy iloczyn skalarny przeniesiony
+z \(L^\perp\) przez ten izomorfizm. W ten sposób iloraz
 staje się zespoloną przestrzenią unitarną
 o wymiarze \(n-1\).
 Ponieważ \(L\) jest niezmiennicza
@@ -1616,7 +1657,11 @@ indukują na ilorazie endomorfizmy
  =STx+L=TSx+L
  =\overline T\,\overline S(x+L).
 \]
-Z założenia indukcyjnego otrzymujemy
+Przez pełną flagę w przestrzeni wymiaru \(d\)
+rozumiemy łańcuch podprzestrzeni
+\(0=F_0\subset F_1\subset\cdots\subset F_d\),
+w którym \(\dim F_j=j\) i \(F_d\) jest całą przestrzenią.
+Z założenia indukcyjnego otrzymujemy w ilorazie
 pełną flagę podprzestrzeni niezmienniczych
 dla obu operatorów:
 \[
@@ -1650,8 +1695,11 @@ Wybieramy bazę ortonormalną
 Dla każdego \(j\) wybieramy wektor jednostkowy
 \(e_j\) w przecięciu \(V_j\cap V_{j-1}^{\perp}\),
 gdzie \(V_j=q^{-1}(F_{j-1})\) i \(V_0=\{0\}\).
-Takie przecięcie jest jednowymiarowe, gdyż
-\(\dim V_j=j\) i \(V_{j-1}\subset V_j\).
+Z rozkładu ortogonalnego w \(V_j\) względem
+\(V_{j-1}\) otrzymujemy
+\(V_j=V_{j-1}\oplus(V_j\cap V_{j-1}^{\perp})\).
+Ponieważ \(\dim V_j=j\) i \(\dim V_{j-1}=j-1\),
+drugi składnik ma wymiar \(1\).
 Wówczas \(V_j=\operatorname{span}\{e_1,\ldots,e_j\}\).
 Wtedy \(Se_j,Te_j\in
 \operatorname{span}\{e_1,\ldots,e_j\}\);
