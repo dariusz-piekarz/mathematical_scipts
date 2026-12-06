@@ -33,10 +33,20 @@ def even(p):
 class AA05Regressions(unittest.TestCase):
     def test_labels_proofs_and_refs(self):
         ls=re.findall(r'\\label\{([^}]+)\}',SRC)
-        self.assertEqual(len(ls),27)
+        self.assertEqual(len(ls),35)
+        self.assertTrue({
+            "aa:lem:zassenhaus",
+            "aa:def:series-refinement",
+            "aa:tw:schreier-refinement",
+            "aa:wn:schreier-composition",
+            "aa:prz:schreier-klein",
+            "aa:lem:alternating-three-cycle-conjugacy",
+            "aa:tw:alternating-simple",
+            "aa:prz:alternating-simple-threshold",
+        } <= set(ls))
         self.assertEqual(len(ls),len(set(ls)))
-        self.assertEqual(SRC.count(r'\begin{proof}'),14)
-        self.assertEqual(SRC.count(r'\end{proof}'),14)
+        self.assertEqual(SRC.count(r'\begin{proof}'),19)
+        self.assertEqual(SRC.count(r'\end{proof}'),19)
         labels=set(ls)
         folder=ROOT/"chapters/pl/abstract_algebra"
         for p in folder.glob("0[1-4]-*.tex"):
@@ -99,6 +109,93 @@ class AA05Regressions(unittest.TestCase):
         self.assertEqual(len(a3),3)
         self.assertEqual(len(derived(a3)),1)
         self.assertEqual(len(s3)//len(a3),2)
+
+
+    def test_alternating_support_reduction(self):
+        def cyc(n, *points):
+            p = list(range(n))
+            for i, x in enumerate(points):
+                p[x] = points[(i+1) % len(points)]
+            return tuple(p)
+
+        def support(p):
+            return {i for i, x in enumerate(p) if i != x}
+
+        checked = 0
+        for n in range(5, 9):
+            for sigma in permutations(range(n)):
+                if not even(sigma):
+                    continue
+                moved = support(sigma)
+                m = len(moved)
+                if m <= 3:
+                    continue
+                a = min(moved)
+                if m > 6:
+                    b = sigma[a]
+                    u, v = sorted(set(range(n)) - {a, b})[:2]
+                    tau = cyc(n, a, u, v)
+                elif m == 4:
+                    u = min(set(range(n)) - moved)
+                    tau = cyc(n, a, sigma[a], u)
+                else:
+                    long_cycle = next(
+                        (x for x in moved
+                         if sigma[sigma[x]] != x
+                         and sigma[sigma[sigma[x]]] != x),
+                        None,
+                    )
+                    if long_cycle is not None:
+                        a = long_cycle
+                        tau = cyc(n, a, sigma[a], sigma[sigma[a]])
+                    else:
+                        self.assertEqual(m, 6)
+                        u = min(moved - {a, sigma[a], sigma[sigma[a]]})
+                        tau = cyc(n, a, sigma[a], u)
+                self.assertIn(len(support(comm(sigma, tau))), range(1, m))
+                checked += 1
+        self.assertEqual(checked, 22854)
+
+    def test_zassenhaus_finite_models(self):
+        def subgroup_product(A, B):
+            return frozenset(mul(a, b) for a in A for b in B)
+
+        def normal(N, H):
+            return N <= H and all(mul(mul(h, x), inv(h)) in N
+                                  for h in H for x in N)
+
+        groups = (
+            frozenset(permutations(range(3))),
+            frozenset(p for p in permutations(range(4)) if even(p)),
+            generated(((1, 2, 3, 0), (0, 3, 2, 1))),
+        )
+        expected = (144, 529, 900)
+        for group, count in zip(groups, expected):
+            elements = sorted(group)
+            identity = tuple(range(len(elements[0])))
+            subgroups = []
+            for mask in range(1 << len(elements)):
+                H = frozenset(x for i, x in enumerate(elements) if mask >> i & 1)
+                if identity in H and subgroup_product(H, H) == H:
+                    subgroups.append(H)
+            pairs = [(A, Ap) for A in subgroups for Ap in subgroups if normal(Ap, A)]
+            checked = 0
+            for A, Ap in pairs:
+                for B, Bp in pairs:
+                    C, U, V = A & B, Ap & B, A & Bp
+                    K = subgroup_product(U, V)
+                    L, l = subgroup_product(Ap, C), subgroup_product(Ap, V)
+                    R, r = subgroup_product(Bp, C), subgroup_product(Bp, U)
+                    self.assertTrue(normal(K, C))
+                    self.assertTrue(normal(l, L))
+                    self.assertTrue(normal(r, R))
+                    self.assertEqual(C & l, K)
+                    self.assertEqual(C & r, K)
+                    self.assertEqual(subgroup_product(l, C), L)
+                    self.assertEqual(subgroup_product(r, C), R)
+                    self.assertEqual(len(L)*len(r), len(R)*len(l))
+                    checked += 1
+            self.assertEqual(checked, count)
 
 if __name__=="__main__":
     unittest.main()
