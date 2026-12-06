@@ -117,12 +117,25 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("ALG-19", "ALG-15", "ga:thm:picard-cocycles"),
             ("ALG-19", "ALG-04", "tw:Pic-div"),
             ("ALG-19", "ALG-04", "tw:serre-curve"),
+            ("ALG-20", "AA-03", "aa:def:orbita-stabilizator"),
+            ("ALG-20", "ALG-19", "ga:def:abelian-variety"),
+            ("ALG-20", "ALG-19", "ga:st:abelian-fibres"),
+            ("ALG-20", "ALG-19", "ga:ex:abelian-affine-obstruction"),
+            ("ALG-20", "ALG-17", "ga:thm:local-regular-graded"),
+            ("ALG-20", "LIE-02", "aa:def:lie-algebra"),
+            ("ALG-20", "AA-17", "aa:wn:abelian-fg-structure"),
+            ("ALG-20", "ALG-16", "ga:lem:proj-segre-embedding"),
+            ("ALG-20", "LIE-01", "aa:def:root-system"),
+            ("ALG-20", "LIE-01", "aa:def:root-base"),
+            ("ALG-20", "ALG-12", "ga:thm:projective-proper"),
+            ("ALG-20", "ALG-12", "ga:thm:finite-proper"),
+            ("ALG-20", "ALG-12", "ga:thm:valuative-criterion"),
             ("TOP-28", "ALG-05", "tw:ga5-smooth-center-model"),
             ("TOP-28", "ALG-09", "tw:ga9-hard-lefschetz"),
             ("TOP-28", "ALG-10", "tw:ga10-index"),
         )
         needed = {canonical_owner(doc) for source, target, _ in expected for doc in (source, target)}
-        needed.update("ALG-%02d" % n for n in range(20))
+        needed.update("ALG-%02d" % n for n in range(21))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
         for book in catalog["books"]:
@@ -168,6 +181,8 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                             ("ALG-18", "ALG-17", "ga:thm:local-regular-graded"): 2,
                             ("ALG-19", "ALG-04", "tw:elliptic-group"): 3,
                             ("ALG-19", "ALG-16", "ga:thm:proj-hilbert-dimension"): 2,
+                            ("ALG-20", "ALG-12", "ga:thm:projective-proper"): 2,
+                            ("ALG-20", "ALG-12", "ga:thm:valuative-criterion"): 3,
                         }
                         self.assertEqual(len(rows), expected_counts.get(
                             (original_source, original_target, label), 1))
