@@ -6,9 +6,9 @@ Zakres zatwierdzony przez użytkownika: trzy odrębne bloki opracowane poza skry
 | --- | --- | --- |
 | AA-05 | Prostota A_n (n>=5), Zassenhaus, udoskonalenia Schreiera | zintegrowany; E3 i DG-01 formalnie przywrócone; CI/PDF PASS |
 | AA-07 | Iloczyny wolne, postać normalna, własność uniwersalna | zintegrowany; E3 i DG-01 formalnie przywrócone; CI/PDF PASS |
-| AA-16–18 | Moduły proste, półproste, skończona długość, szeregi kompozycyjne | oczekuje; zachować Maschkego/Schura w TR i formalizm KAT; wybrać dokładne miejsce po odczycie zależności |
+| AA-16–18 | Moduły proste, półproste, skończona długość, szeregi kompozycyjne | szkic AA-16 gotowy; pierwszy audyt naprawczy oczekuje |
 
-Aktywny przydział tej sesji: AA-05 i AA-07 odebrane; następny blok AA-16–18 — analiza rozmieszczenia i osobny szkic, bez zmian kanonicznych. Nie przejmować innych rozdziałów.
+Aktywny przydział tej sesji: AA-05 i AA-07 odebrane; następny blok AA-16 — osobny szkic modułów prostych i długości, bez zmian kanonicznych. Nie przejmować innych rozdziałów.
 
 ## Odczyt naprawczy AA-05
 
@@ -170,3 +170,13 @@ Ponowiony CI 47636949345 PASS; artefakt 15982123789 (219 stron), strony fizyczne
 ## AA-05 i AA-07 — końcowy odbiór (2026-12-06)
 
 E3 i DG-01 formalnie przywrócone na aktualnych blobach. CI 47645547753: 3730/3730 PASS, notacja 47645547764 PASS, PDF 222 strony, artefakt 15986525237; obejrzano strony fizyczne 44–45 i 68–71. Uzgodniono po 23 powiązania zależności w obu rejestrach, zachowując historię i statusy niezmienionych rozdziałów. Raport: `audits/abstract_algebra/2026-12-06-AA-05-07-final-supplement-acceptance.md`. Globalne CI 47645547768: 3 wcześniejsze błędy DT/AF-24 poza zakresem. Następny etap: AA-16–18 — ustalenie właścicieli materiału i opracowanie osobnego szkicu; po 2+1 oraz E3/DG-01 integracja. Globalny audyt całego AA pozostaje po zakończeniu rozbudowy.
+
+## AA-16–18 — przygotowanie szkicu (2026-12-06)
+
+Właściciel proponowany: AA-16, po sekcji o sumie prostej i krótkich ciągach dokładnych, przed modułami rzutowymi. AA-17 pozostaje klasyfikacją modułów nad PID, AA-18 teorią iloczynu tensorowego. Nie zmieniano żadnego kanonicznego źródła.
+
+Źródła odczytane: AA-05 (28fd9340; definicja wielozbioru), AA-13 (b3c5c6be; moduły skończenie generowane nad pierścieniem przemiennym), AA-14 (68b8a9a6; pierścienie artinowskie), AA-15 (466b858b), AA-16 (c5875d5f), AA-17 (b15987f2), AA-18 (f2c0ed70), TR-01 (d6dbcf78), TR-02 (5b9d126c), KAT-22 (a3e3cb00), KAT-23 (de7fcd06), KAT-49 (efe5ce6b), ALG-00 (69223257), ALG-04 (f41dfeca), ALG-17 (99497485), DG-05 (e1ef1364). Sprawdzono także dostępne monolity historyczne DG-05, ALG i KAT. ALG-17 zawiera lokalną wersję długości i addytywności, KAT-49 zawiera szczególny przypadek Jordana–Höldera dla skończenie wymiarowych modułów. TR-01/02 zachowują dowody Maschkego i Schura dla reprezentacji; ogólny lemat o homomorfizmach prostych w szkicu nie wykorzystuje tych późniejszych wyników. ALG-17 i KAT-49 zachować do uzgodnienia po integracji; nie wycofywać ich dowodów w tej sesji. Kontrola wszystkich pozostałych archiwów nieukończona.
+
+Szkic: `drafts/pl/abstract_algebra/aa16-moduly-proste-polproste-i-dlugosc.tex`, blob `3f4a73abc2158baaf4d250746c619b4f2781c549`. Zakres: definicje prostoty, półprostoty, długości, szeregów kompozycyjnych, warunków łańcuchowych; proste jako ilorazy modułu regularnego, homomorfizmy prostych, równoważności półprostoty dla dowolnej rodziny, addytywność długości, istnienie i jednoznaczność czynników kompozycyjnych, kryterium ACC/DCC. Nie dodano nowych bloków przykładowych. W E3 sprawdzić argumenty w tekście, w tym przypadek zerowy i liczbę składników półprostych. W szczególności nie utożsamiać skończonej długości z półprostotą, ani prostego modułu z modułem wolnym.
+
+Kontrola statyczna szkicu: 10 unikatowych etykiet, 10 wystąpień lokalnych odsyłaczy rozwiązywalnych w AA-05, AA-16 lub szkicu, poprawne zagnieżdżenie środowisk. Cztery odsyłacze tematyczne do TR-01/02, ALG-17 i KAT-49 mają istniejące cele. Brak pełnego checkoutu i kompilacji; nie nadano statusu matematycznego. Kolejny krok: pierwszy pełny odczyt naprawczy szkicu, szczególnie Zorn, nieskończone sumy, addytywność i Jordana–Höldera.
