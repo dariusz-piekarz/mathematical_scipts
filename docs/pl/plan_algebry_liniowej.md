@@ -50,3 +50,8 @@ Blok sterowania (25–28) można docelowo wydzielić do osobnego skryptu o teori
 3. **Relacja z grassmannianami:** linie w \(\mathbb{CP}^3\), \(\mathrm{Gr}(2,4)\), współrzędne Plückera, kwadryka Kleina i korespondencja incydencji w ujęciu zespolonym; dokładny zakres, kiedy istnieje odpowiednia interpretacja rzeczywista.
 4. **Geometria i przykłady:** fibracja twistorowa \(\mathbb{CP}^3\to S^4\) w wersji euklidesowej, geometria konforemna, prostota i ograniczenia modelu; ewentualne dalsze zastosowania do równań pola jako odrębna propozycja, nie automatyczne rozszerzenie.
 5. **Standard dowodów:** precyzyjne założenia, pełne kroki rachunków, ilustracje incydencji i diagramy, kilka przykładów oraz kontrprzykładów. Najpierw zweryfikować zgodność terminologii i odsyłaczy do LA-29–31; jak dla pozostałych rozdziałów dwa kolejne czyste audyty i zielony CI z osobnym PDF.
+
+
+## Aktywna kampania E3 i DG-01 — 06.12.2026
+
+Zakres: 25 aktywnych rozdziałów według catalog/books.json. Przydział bieżącej sesji: AL-01–04 (audyt istniejącej treści, bez rozbudowy zakresu). AL-01: naprawy zapisane, stabilizacja 0/2; AL-02–04: uzgodniono wcześniejsze bloby, odbiór otwarty. Formalne statusy wyłącznie w rejestrach. [Raport](../../audits/linear_algebra/2026-12-06-AL-01-repair-continuation.md).
