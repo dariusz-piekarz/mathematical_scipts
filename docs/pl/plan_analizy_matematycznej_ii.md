@@ -1,5 +1,8 @@
 # Analiza matematyczna II — aktualny plan nadrzędny (28.11.2026)
 
+**Obowiązująca procedura i aktualność:** [AGENTS.md](../../AGENTS.md) określa aktualne zasady audytów, stabilizacji, integracji i CI/PDF. Dawne instrukcje proceduralne oraz datowane statusy poniżej są zapisem historycznym; nie ustanawiają dodatkowych bramek ani nie zastępują aktualnych rejestrów [E3](../../catalog/example_detail_audit.json) i [DG-01](../../catalog/global_detail_audit.json). Aktualną numerację i aktywne źródła należy ustalać z katalogu książek. Zachować szczególne zatwierdzone wymagania tematyczne i techniczne, o ile nie kolidują z nowszymi decyzjami.
+
+
 Decyzja użytkownika: najpierw restrukturyzacja AM II, następnie ukończenie i audyt AM II, potem uporządkowanie AM I wraz z migracją rozszerzeń całkowania i dopiero wtedy rozwinięcie osobnego skryptu „Rozszerzona teoria pochodnej i całki”.
 
 ## Decyzja nadrzędna z 30.11.2026 — nowa struktura części całkowej
