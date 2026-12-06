@@ -4,11 +4,11 @@ Zakres zatwierdzony przez użytkownika: trzy odrębne bloki opracowane poza skry
 
 | Blok | Zakres | Stan |
 | --- | --- | --- |
-| AA-05 | Prostota A_n (n>=5), Zassenhaus, udoskonalenia Schreiera | lokalny odczyt zmiany i CI/PDF PASS; uzgodnienie zależności i rejestrów oczekuje |
-| AA-07 | Iloczyny wolne, postać normalna, własność uniwersalna | włączony do AA-07; CI/PDF i formalne statusy oczekują |
+| AA-05 | Prostota A_n (n>=5), Zassenhaus, udoskonalenia Schreiera | zintegrowany; E3 i DG-01 formalnie przywrócone; CI/PDF PASS |
+| AA-07 | Iloczyny wolne, postać normalna, własność uniwersalna | zintegrowany; E3 i DG-01 formalnie przywrócone; CI/PDF PASS |
 | AA-16–18 | Moduły proste, półproste, skończona długość, szeregi kompozycyjne | oczekuje; zachować Maschkego/Schura w TR i formalizm KAT; wybrać dokładne miejsce po odczycie zależności |
 
-Aktywny przydział tej sesji: AA-05 — lokalny odbiór i CI/PDF pozostają otwarte; AA-07 — zatwierdzona integracja odebranego uzupełnienia i odbiór techniczny; nie przejmować innych rozdziałów. Następne bloki nieotwarte do stabilizacji poprzedniego. Plan nie zmienia wcześniejszych przydziałów do źródeł kanonicznych.
+Aktywny przydział tej sesji: AA-05 i AA-07 odebrane; następny blok AA-16–18 — analiza rozmieszczenia i osobny szkic, bez zmian kanonicznych. Nie przejmować innych rozdziałów.
 
 ## Odczyt naprawczy AA-05
 
@@ -165,3 +165,8 @@ Naprawiono licznik w teście przekrojowym i dwa kontekstowe rozstrzygnięcia ter
 ## AA-05 — lokalny odbiór zmiany notacji
 
 Ponowiony CI 47636949345 PASS; artefakt 15982123789 (219 stron), strony fizyczne 44–45 obejrzane, definicja i zmieniony dowód sprawdzone. Blob źródła i wcześniejsze zależności zgodne. Szczegóły w raporcie AA-05-multiset-notation.md. Formalna aktualizacja rejestrów i zależności pozostaje otwarta. AA-07: bramka notacyjna 47645547764 PASS; CI algebry 47645547753 nadal w toku.
+
+
+## AA-05 i AA-07 — końcowy odbiór (2026-12-06)
+
+E3 i DG-01 formalnie przywrócone na aktualnych blobach. CI 47645547753: 3730/3730 PASS, notacja 47645547764 PASS, PDF 222 strony, artefakt 15986525237; obejrzano strony fizyczne 44–45 i 68–71. Uzgodniono po 23 powiązania zależności w obu rejestrach, zachowując historię i statusy niezmienionych rozdziałów. Raport: `audits/abstract_algebra/2026-12-06-AA-05-07-final-supplement-acceptance.md`. Globalne CI 47645547768: 3 wcześniejsze błędy DT/AF-24 poza zakresem. Następny etap: AA-16–18 — ustalenie właścicieli materiału i opracowanie osobnego szkicu; po 2+1 oraz E3/DG-01 integracja. Globalny audyt całego AA pozostaje po zakończeniu rozbudowy.
