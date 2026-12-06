@@ -61,7 +61,7 @@ class SourceChecks(unittest.TestCase):
     def test_reference_targets_local_or_known(self):
         s=latex_source();labels=set(re.findall(r"\\label\{([^}]+)\}",s))
         refs=set(re.findall(r"\\ref\{([^}]+)\}",s))
-        self.assertEqual(refs-labels,{"aa:ch:lokalizacja","aa:ch:pierscienie","aa:tw:gauss-irreducibility","aa:tw:prime-local-correspondence"})
+        self.assertEqual(refs-labels,{"aa:def:localization","aa:lem:local-ideal-membership","aa:tw:ring-isomorphism","aa:ch:pierscienie","aa:tw:gauss-irreducibility","aa:tw:prime-local-correspondence"})
     def test_figure_unchanged(self):
         s=latex_source()
         self.assertIn(r"\label{aa:fig:crossed-lines}",s)
