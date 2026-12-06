@@ -4,7 +4,7 @@ Zakres zatwierdzony przez użytkownika: trzy odrębne bloki opracowane poza skry
 
 | Blok | Zakres | Stan |
 | --- | --- | --- |
-| AA-05 | Prostota A_n (n>=5), Zassenhaus, udoskonalenia Schreiera | stabilizacja 2+1; merytoryczny E3/DG-01 PASS; przed integracją |
+| AA-05 | Prostota A_n (n>=5), Zassenhaus, udoskonalenia Schreiera | scalono; merytoryczny E3/DG-01 PASS; CI/PDF oczekują |
 | AA-07 | Iloczyny wolne, postać normalna, własność uniwersalna | oczekuje; AT-04 stwierdza postać normalną, KAT-06 przedstawia konstrukcję przez prezentację; sprawdzić pełne dowody i właściciela |
 | AA-16–18 | Moduły proste, półproste, skończona długość, szeregi kompozycyjne | oczekuje; zachować Maschkego/Schura w TR i formalizm KAT; wybrać dokładne miejsce po odczycie zależności |
 
@@ -74,3 +74,7 @@ Zakres wyłącznie nowego materiału, blob 4426d6c1d0637b73e908ca18f15f986f5af6e
 Proponowane miejsca (z zachowaniem kolejności logicznej): część Zassenhausa–Schreiera po sekcji Jordana–Höldera, przed komutatorami; część o A_n po akapicie o generowaniu A_n przez 3-cykle i nierozwiązalności, przed grupami nilpotentnymi. Wcześniejszy dowód A5 ma odrębną wartość dydaktyczną i pozostaje. W ramach celowanej kontroli AT-02, KAT-22, TG-05 i TG-16 nie znaleziono drugiego pełnego opracowania tych trzech wyników według wyszukiwanych terminów; nie jest to pełna kontrola całego repozytorium i archiwów. Plan globalny nadal zawiera historyczny opis AA (72 rozdziały), podczas gdy raport tematyczny odnosi się do aktywnych 26; nie zmieniano globalnego planu przy audycie szkicu.
 
 Werdykt: stabilizacja 2+1 zakończona merytorycznie; E3 (2/2 przykładów) i DG-01 (5/5 dowodów, definicja i otoczenie redakcyjne) — PASS w zakresie szkicu. Brak koniecznych poprawek. Formalne statusy po integracji, CI i kontroli PDF, których jeszcze nie wykonano. Nie zmieniano TeX, aktywnego AA, manifestów ani formalnych rejestrów. Następna czynność: domknąć kontrolę właścicieli i etykiet przed scaleniem, następnie integracja AA-05 zgodnie z uzgodnioną procedurą.
+
+## Integracja AA-05
+
+Przeniesiono obie odebrane części do aktywnego rozdziału, blob c9633b67f7be95c2a9cdfb13a3acada0e19fc5db. Raport: `audits/abstract_algebra/2026-12-06-AA-05-supplement-integration.md`. Manifest i wpisy rejestrów zaktualizowane; formalne E3 i DG-01 oczekują na odbiór techniczny. Szkic utrzymany poza katalogiem do odbioru. AA-07 nadal nieotwarty.
