@@ -306,3 +306,8 @@ Raport: audits/abstract_algebra/2026-12-06-AA-global-consistency-supplements-01.
 ## AA — naprawa globalna VI (2026-12-06)
 
 Aktywny przydział tej sesji: lokalne poprawki AA-07 i AA-23 w ramach audytu globalnego; poza tym wyłącznie odczyt. AA-07 0a4e484168da268ff8287d4eaf7e13f07a6789fd, AA-23 f7cb5dcb70a0609de113848cdc53cb3d313d9f24. Raport audits/abstract_algebra/2026-12-06-AA-global-consistency-repair-06.md. Stabilizacja zmienionych fragmentów 0/2, sceptyczny odbiór, CI i PDF oraz rewalidacja rejestrów otwarte. Zachować wcześniejsze dowody audytowe. Nie ponawiać całego E3/DG-01 dla niezmienionej treści.
+
+
+## AA — naprawa globalna VII (2026-12-06)
+
+AA-07: pierwsza czysta stabilizacja zmienionego zakresu 1/2, zależności wychodzące 7/7 zgodne. AA-23: lokalna naprawa DG-01, blob 79c95c573b2abd7c75f2fc24011fa1b24451c5d8, 0/2. Commit 78116627f5debada010bf84edf0fd831e057af60; raport audits/abstract_algebra/2026-12-06-AA-global-consistency-repair-07.md. Manifest i trzy testy uzgodniono. CI 47682124491: manifest PASS, regresje w toku. Odbiorcy obu zmienionych źródeł, sceptyczny odbiór, formalne E3/DG-01 i PDF pozostają otwarte. Przydział AA-07 i AA-23 zachowany; poza tym wyłącznie odczyt. Następnie drugi odczyt AA-07, pierwszy AA-23 po poprawce.
