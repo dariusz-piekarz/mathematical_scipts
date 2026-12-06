@@ -1,27 +1,20 @@
 # PLAN GLOBALNY BIBLIOTEKI MATEMATYCZNEJ
 
-**Wersja 1.5 — 28.11.2026.** Nadrzędny dokument roboczy. Migawka katalogu: [8e104a7](https://github.com/dariusz-piekarz/mathematical_scipts/commit/8e104a732fb4293b1f23f06774f01f8d6e17d96c). Gałąź robocza: biblioteka-matematyczna-iteracja-6. **22 aktywne skrypty, 607 rozdziałów.** Pełny indeks ścieżek, blobów i kandydatów na raporty: [catalog/global_library_inventory.json](../../catalog/global_library_inventory.json).
+**Plan zakresów i zależności — uporządkowanie 06.12.2026.** Historyczna migawka katalogu z 28.11.2026: [8e104a7](https://github.com/dariusz-piekarz/mathematical_scipts/commit/8e104a732fb4293b1f23f06774f01f8d6e17d96c). Gałąź robocza: biblioteka-matematyczna-iteracja-6. **W tej migawce: 22 aktywne skrypty, 607 rozdziałów.** Pełny indeks ścieżek, blobów i kandydatów na raporty: [catalog/global_library_inventory.json](../../catalog/global_library_inventory.json).
 
 To plan żywy, nie certyfikat ukończenia całej biblioteki. Inwentaryzacja obejmuje katalog i nazwy wszystkich aktywnych rozdziałów oraz wybrane raporty i plany. Nie przeczytano ponownie wszystkich dowodów ani wszystkich raportów; propozycje uzupełnień są zadaniami sprawdzenia pokrycia, a nie stwierdzeniem braku. Statusy historyczne dotyczą wersji wskazanych w raportach. Brak raportu w standardowym katalogu nie oznacza braku przeprowadzonego audytu.
 
-## Ponowny audyt szczegółowości — decyzja 29.11.2026
+## 1. Zasady korzystania z planu
 
-Obowiązuje wszystkie skrypty, wszystkie dowody i przykłady, także historycznie zamknięte. Wzorzec DG-01. [Procedura i stan](AUDYT_SZCZEGOLOWOSCI_GLOBALNY.md) · [rejestr zakresu](../../catalog/global_detail_audit.json). Nie utożsamiać wcześniejszych wyników CI z zaliczeniem ponownej kontroli.
+Procedury pracy, audytów, stabilizacji, odbioru technicznego i migracji określa [AGENTS.md](../../AGENTS.md). Szczegółowe kryteria określają [DG-01](AUDYT_SZCZEGOLOWOSCI_GLOBALNY.md) i [E3](AUDYT_PRZYKLADOW.md).
 
-## Rozdzielenie audytów merytorycznych i CI — decyzja 29.11.2026
+Źródła aktualnego stanu:
+- [katalog książek](../../catalog/books.json) — aktywne skrypty i kolejność rozdziałów;
+- [inwentaryzacja](../../catalog/global_library_inventory.json) — ścieżki, bloby i powiązania raportów;
+- [rejestr DG-01](../../catalog/global_detail_audit.json) i [rejestr E0–E3](../../catalog/example_detail_audit.json) — dowody i statusy po sprawdzeniu zgodności źródeł i zależności;
+- właściwy plan lokalny — bieżące zadania i przydziały.
 
-Dla wszystkich skryptów pozostaje **2+1 merytorycznie**: dwa kolejne pełne czyste audyty niezmienionego zakresu i jego istotnych zależności matematycznych, następnie niezależnie przeprowadzony sceptyczny audyt kontrolny. Każda konieczna poprawka merytoryczna, semantyczna lub istotna redakcyjnie zeruje licznik czystych audytów dotkniętego zakresu; opcjonalne propozycje go nie zerują. Poprawka czysto techniczna (np. składnia TeX, formatowanie, etykieta z tym samym celem) nie zeruje licznika wyłącznie po udokumentowanym porównaniu zmian i potwierdzeniu niezmienności treści matematycznej, dowodu, przykładu i celu odsyłacza. W razie wątpliwości ponowić audyt dotkniętego zakresu; odnotować oba bloby i kontrolę równoważności. Wymogi szczegółowości DG-01 i odrębny rejestr przykładów pozostają w mocy.
-
-**Zatwierdzona kolejność:** audyt i poprawki → dwa czyste audyty → sceptyczny audyt kontrolny → pełne CI → poprawki techniczne i ponowienia aż do PASS → kontrola finalnego PDF → zamknięcie. Podczas edycji wykonywać lekkie kontrole statyczne składni, środowisk, makr i odsyłaczy. Wcześniejsza kompilacja celowana lub CI jest uzasadniona przy dużych migracjach, zmianach preambuły, złożonych rysunkach i ryzykownych zależnościach. Technicznie wystarczy **jeden udany właściwy CI kompilacji finalnej wersji TeX** oraz kontrola diagnostyki i wizualna PDF. Można wykorzystać wcześniej uzyskany PASS na identycznych wejściach i zależnościach; ponowić po zmianie wpływającej na wynik lub po błędzie, nie mechanicznie trzy razy. Nie wyłączać obowiązujących automatycznych bramek walidacji. Nie ograniczać wymaganych wewnętrznych przebiegów LaTeX (np. dla odsyłaczy). Zapisuj oddzielnie dowody odbioru technicznego i merytorycznego, zgodnie z [AGENTS.md](../../AGENTS.md). Reguła rozwoju kodu aplikacji pozostaje odrębna.
-
-## 1. Reguła obowiązująca przed każdą zmianą
-
-1. Odczytać ten plan, katalog, indeks rozdziałów i właściwy plan lokalny.
-2. Wyszukać temat po tytule, synonimach, etykietach i pełnych tezach w aktywnych źródłach, materiałach kandydackich i archiwalnych; sprawdzić dowód i założenia, nie tylko tytuł.
-3. Wybrać właściciela kanonicznego. Jeżeli wynik istnieje, użyć odsyłacza lub przejąć zweryfikowany materiał z etykietą; dopisać jedynie brakujący zakres. Dydaktyczny dowód szczególnego przypadku jest dopuszczalny z wyraźnym uzasadnieniem.
-4. Sprawdzić raport audytu, blob źródła, zależności oraz aktualność CI/PDF. Nie otwierać bez powodu zamkniętych rozdziałów. Zmiana treści uruchamia ponowną kontrolę dotkniętego zakresu.
-5. Przy migracji: źródło → cel → mapa etykiet/ID → kontrola semantyczna → aktualizacja odsyłaczy, katalogu, generatora, testów i figur → dwa czyste audyty stabilizacyjne → niezależny kontrolny → pełne CI (poprawki i ponowienia do PASS) i finalny PDF → dopiero wycofanie źródła. Nie usuwać jedynej wersji wyniku; bez pustych rozdziałów i duplikacji etykiet. Zachować archiwum i historię.
-6. Zaktualizować globalny plan/rejestr: co zmieniono, źródło, cel, status, commit, raport, CI, następny krok. Nie nadpisywać równoległych commitów; nie uruchamiać dodatkowych workflow bez potrzeby.
+Plan globalny określa zakresy, priorytety i właścicieli tematyki, a nie bieżące liczniki audytów. Liczby rozdziałów, raporty i opisy postępu zachowane w dalszych sekcjach są historycznymi migawkami; nie wolno traktować ich jako aktualnego statusu bez weryfikacji. Nowsze zatwierdzone decyzje mają pierwszeństwo przed historycznymi opisami. Dydaktyczny dowód szczególnego przypadku jest dopuszczalny z wyraźnym uzasadnieniem. Przy migracji zachowuj mapę etykiet/ID, archiwum i historię; nie usuwaj jedynej wersji wyniku.
 
 ## 2. Kolejka prac i priorytety
 
@@ -43,7 +36,7 @@ Dla wszystkich skryptów pozostaje **2+1 merytorycznie**: dwa kolejne pełne czy
 
 P0 w wątku AM ma ścisłą kolejność AM II → AM I → RTPC. FSG i inne rozpoczęte wątki mogą być prowadzone osobno pod warunkiem bezpiecznej koordynacji i braku utraty zależności. Nie włączać automatyzacji tym planem.
 
-## 3. Właściciele tematyki i plany wszystkich aktywnych skryptów
+## 3. Właściciele tematyki i plany skryptów — z historycznymi migawkami
 
 ### AA — Algebra abstrakcyjna (72)
 
@@ -613,7 +606,7 @@ next_action: ...
 
 Indeks JSON zawiera wszystkie aktywne pliki z blobami w migawce i ścieżki raportów wykrytych po nazwach. Kandydat na raport nie jest dowodem jego zakresu. Status rozdziału ma być ustawiany dopiero po odczytaniu raportu, zgodności blobu i właściwych bramek. Dla starszych skryptów z inną konwencją raportowania odtworzyć mapę, nie zmyślać danych.
 
-## 8. Najbliższe konkretne zadania
+## 8. Historyczna lista konkretnych zadań — weryfikować z planami lokalnymi
 
 - [ ] AM II: audyt restrukturyzacji (katalog, kolejność Atlasu, tekstowe numery, odsyłacze, testy, PDF), domknąć AM2-33.
 - [ ] AM II: formy/strumień, Stokes, pozostałe uzupełnienia, końcowy audyt.
@@ -630,7 +623,7 @@ Indeks JSON zawiera wszystkie aktywne pliki z blobami w migawce i ścieżki rapo
 - [ ] GLR/GSK/GM/TG3/OS: sporządzić szczegółowe mapy źródło–cel–etykiety, odtworzyć statusy audytów, rozdzielić moduły podstawowe od specjalistycznych; wykonać M22–M26 dopiero po stabilizacji celu.
 - [ ] Cross-check właścicieli tematów przed każdym nowym rozdziałem. Zmieniać plan po decyzji użytkownika, nie traktować propozycji P2/P3 jako nakazu implementacji.
 
-## 9. Dokumenty lokalne i techniczne
+## 9. Dokumenty lokalne i techniczne oraz historia decyzji
 
 Niniejszy plan ma pierwszeństwo przy sprzecznościach zakresu, plany lokalne pozostają szczegółowymi listami roboczymi. [AM I](plan_analizy_matematycznej_i.md), [AM II](plan_analizy_matematycznej_ii.md), [AA](plan_algebry_abstrakcyjnej_aa43_plus.md), [LA](plan_algebry_liniowej.md), [ALG](plan_geometrii_algebraicznej.md), [TO](plan_topologii_ogolnej.md), [DT](plan_uzupelnien_teorii_dystrybucji_fourier.md), [LTM/MOD](plan_rozdzielenia_logiki_i_teorii_modeli.md), [NL](plan_logiki_niestandardowej.md), [MM](plan_metamatematyki_i_teorii_obliczalnosci.md), [graf odsyłaczy](plan_globalnego_grafu_odsylaczy.md), [Atlas](../../application/docs/ATLAS_DEVELOPMENT_ROADMAP.md), [Lean](../../application/docs/LEAN_FORMALIZATION_PLAN.md).
 
