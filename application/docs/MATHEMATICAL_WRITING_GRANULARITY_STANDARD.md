@@ -1,4 +1,4 @@
-# Global Mathematical Writing Granularity Standard (Polish)
+# DG-01 — standard szczegółowości tekstu matematycznego
 
 WZORZEC: źródłowy rozdział 01 geometrii i topologii różniczkowej, plik
 `rozdzial1_poprawiony.tex` (Biblioteka matematyczna). Po przejrzeniu źródła
@@ -20,9 +20,9 @@ dowód w pełnych krokach, komentarz interpretacyjny, rysunek tam gdzie pomaga.
    wykaż jej istnienie i dobrze określoność, podaj zakres użytych aksjomatów,
    przeprowadź oba kierunki równoważności osobno. Nie zastępuj dowodów
    zdaniami „oczywiste”, „analogicznie” ani „standardowo” przy istotnych etapach.
-3. Po definicji lub nowym twierdzeniu umieść obliczalny ręcznie przykład
+3. W uzgodnionym zakresie nowego materiału po definicji lub nowym twierdzeniu przewiduj obliczalny ręcznie przykład
    z wyjaśnieniem każdej czynności i przykład graniczny/kontrprzykład tam,
-   gdzie ujawnia on konieczność założeń.
+   gdzie ujawnia on konieczność założeń. Dodanie nowego przykładu wymaga zgody użytkownika zgodnie z AGENTS.md; w audycie istniejącego materiału zgłoś brak jako propozycję.
 4. Odniesienia do wcześniejszych rozdziałów tylko przez poprawne odsyłacze;
    pojęcia jeszcze niewprowadzone trzeba najpierw zdefiniować lub wyraźnie
    odłożyć na później, nie używając ich w dowodzie.
@@ -58,6 +58,6 @@ polskojęzycznych tekstów matematycznych.
 
 9. **Terminologia sumy zbiorów (reguła globalna):** w polskich tekstach matematycznych dla konstrukcji $A\cup B$ używać nazw **„suma zbiorów”**, **„suma dwóch osi jako zbiorów punktów”** lub zapisu symbolicznego $A\cup B$; nie stosować rzeczownika „unia”. Gdy mowa o podprzestrzeniach liniowych, wyraźnie odróżniać sumę zbiorów punktów (operacja $\cup$) od sumy podprzestrzeni ($U+V$). Reguła obowiązuje w nowych rozdziałach, opisach rysunków, korektach i audytach wszystkich skryptów.
 
-## Kolejność rozbudowy (04.12.2026)
+## Procedura nadrzędna
 
-Dla nowego materiału obowiązuje [globalna procedura w AGENTS.md](../../AGENTS.md): pisanie zgodne z E3/DG-01 → audyty naprawcze → stabilizacja (+2) → merytoryczny odbiór E3/DG-01 → integracja i wymagany odbiór techniczny oraz formalne statusy rozdziału → kolejny rozdział. Dopiero po ukończeniu wszystkich rozdziałów z uzgodnionego planu rozbudowy i uzyskaniu przez wszystkie rozdziały skryptu statusów E3 oraz DG-01 wykonujemy globalny audyt spójności, odsyłaczy i acykliczności logicznej całego skryptu oraz jego istotnych zależności między skryptami. Nie powtarzamy go po każdym rozdziale. Po poprawkach końcowych ponawiamy wyłącznie dotknięte kontrole i odbiór techniczny zmienionych wejść. Bieżące lokalne kontrole odsyłaczy pozostają obowiązkowe. Odbiór E3/DG-01 wykorzystuje udokumentowane wcześniejsze kontrole i nie wymaga ich mechanicznego powtarzania. Istotna poprawka cofa tylko dotknięty zakres; nie zmienia się kryteriów jakości ani formalnych bramek. W przypadku istniejącego materiału nieposzerzanego zachowujemy dotychczasowe zasady bezpośredniego odbioru.
+Kolejność rozbudowy, stabilizację, odbiór techniczny i globalny audyt spójności określa [AGENTS.md](../../AGENTS.md), §5–7. Niniejszy dokument określa szczegółowe kryteria i dowody, nie odrębną kolejność pracy.
