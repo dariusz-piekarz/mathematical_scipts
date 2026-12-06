@@ -1,6 +1,6 @@
 """AT-21/22 deep audit regressions: boundary indices and noncompact duality.
 
-Separate CI checks two-pass LaTeX with AT-01..23 as context because AT-22
+Separate CI checks three-pass LaTeX with AT-01..23 as context because AT-22
 already contains an original, forward reference to the sheaf chapter AT-23.
 AT-23 is a reference prerequisite, not a chapter reviewed here.
 """
@@ -102,18 +102,23 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
     def test_local_field_index_uses_actual_euclidean_chart_domain(self):
         """The Brouwer degree is computed on phi(U), not on a manifold patch U."""
         src = self.src["21"]
+        lemma = src.split(r"\label{lem:field-fixed-v11}", 1)[1].split(r"\end{proof}", 1)[0]
+        compact = " ".join(lemma.split())
         required = (
-            r"$\varphi:W\to\R^n$ z $\varphi(p)=0$",
-            r"$\overline U\subset W\cap\operatorname{int}M$",
+            r"$\varphi:W\to\R^n$ we wnętrzu $M$, z $\varphi(p)=0$",
+            r"$U=\varphi^{-1}(B(0,\varepsilon))$",
+            r"domknięcie kuli jest zawarte w $\varphi(W)$",
             r"$p$ jest jedynym zerem $X$ w $\overline U$",
             r"$f_t(\overline U)\subset W$",
             r"$V(y)=\mathrm d\varphi_{\varphi^{-1}(y)}",
-            r"$\deg(\id-F_t,\varphi(U),0)=\deg(V,\varphi(U),0)$",
-            r"Gładkie pole wektorowe $X\in\mathfrak X(M)$",
+            r"\deg(\id-F_t,\varphi(U),0) =\deg(G_t,\varphi(U),0) =\deg(V,\varphi(U),0)",
+            r"$G_t(y)=t^{-1}(y-F_t(y))$",
+            r"$\|G_t-V\|_\infty<m/2$",
         )
         for fragment in required:
             with self.subTest(fragment=fragment):
-                self.assertIn(fragment, src)
+                self.assertIn(fragment, compact)
+        self.assertIn(r"gładkie pole $X\in\mathfrak X(M)$", src)
         self.assertNotIn(r"\deg(\id-F_t,U,0)", src)
         self.assertNotIn("Iteracja XI:", src)
 
@@ -133,18 +138,29 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
                     self.assertGreater(parameter**3, 0)
 
     def test_double_smoothing_preserves_fixed_points_and_lefschetz(self):
-        """Relative smoothing on the double is homotopic and fixed-point safe."""
+        """Explicit smoothing of the fold preserves local indices and Lefschetz number."""
         src = self.src["21"]
+        proof = src.split(r"\label{thm:PH-boundary-v11}", 1)[1].split(r"\end{proof}", 1)[0]
+        compact = " ".join(proof.split())
         for fragment in (
-            r"$\widetilde F:DM\to DM$",
-            r"homotopijne z $F$",
-            r"równe mu w mniejszych otoczeniach",
-            r"nie tworzy nowych punktów stałych",
+            r"$r\circ j=\id_M$",
+            r"$F=j\circ f_t\circ r:DM\to DM$",
+            r"$(y,u)\mapsto(y,|u|)$",
+            r"h_\epsilon(u)=\eta(u)\sqrt{u^2+\epsilon^2} +(1-\eta(u))|u|",
+            r"$0\leq h_\epsilon(u)-|u|\leq\epsilon$",
+            r"$r\simeq r_\epsilon$",
+            r"Kołnierz wybieramy tak mały, aby nie zawierał żadnego z punktów stałych $F$",
+            r"$\widetilde F=j\circ f_t\circ r_\epsilon$",
+            r"gładkie odwzorowanie $DM\to DM$, homotopijne z $F$ i równe mu w otoczeniach punktów stałych",
+            r"$\widetilde F\to F$",
+            r"$x\mapsto\operatorname{dist}(x,F(x))$ ma dodatnie minimum",
+            r"mniejsza niż połowa tego minimum; nierówność trójkąta wyklucza nowe punkty stałe",
+            r"$\det(I-\D_pf_t)\ne0$",
+            r"$r_*j_*=\id_{H_k(M;\Q)}$",
             r"$L(\widetilde F)=L(F)$",
-            r"twierdzenie o gładkiej aproksymacji",
         ):
             with self.subTest(fragment=fragment):
-                self.assertIn(fragment, src)
+                self.assertIn(fragment, compact)
 
     def test_all_environment_nesting_and_reference_closure(self):
         """Environment count alone misses mis-nesting; audit structure sequentially."""
