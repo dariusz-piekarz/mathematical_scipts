@@ -276,7 +276,9 @@ class NoetherianKrullCrossAudit(unittest.TestCase):
                 for f in focus), 41)
         refs = [m for f in focus for m in re.findall(
             r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", sources[f])]
-        self.assertEqual(len(refs), 19)
+        self.assertEqual(len(refs), 20)
+        self.assertIn("aa:tw:prime-local-correspondence", refs)
+        self.assertIn(r"\label{aa:tw:prime-local-correspondence}", sources["12-pierwiastniki-idealow-i-lokalizacja-pierscieni.tex"])
         self.assertFalse(set(refs)-set(labels))
         self.assertIn("aa:tw:gauss-irreducibility", refs)
         self.assertIn(r"\label{aa:tw:gauss-irreducibility}",

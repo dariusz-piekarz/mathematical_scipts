@@ -236,7 +236,7 @@ class PresentationGroupAlgebraInterface(unittest.TestCase):
             r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}",source[p])]
         # AA-06 nilpotent Sylow product cites the product-subgroup lemma;
         # AA-07 free products add six labels and five local references.
-        self.assertEqual(sum(len(re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}",core[p])) for p in focus),47)
+        self.assertEqual(sum(len(re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}",core[p])) for p in focus),48)
         self.assertFalse(set(refs)-set(labels),set(refs)-set(labels))
         for item in (
             "aa:tw:presentation-universal","aa:prz:presentations-basic",

@@ -30,7 +30,7 @@ class IndependentStructure(unittest.TestCase):
         s=source()
         refs=set(re.findall(r'\\(?:ref|eqref)\{([^}]+)\}',s))
         labels=set(re.findall(r'\\label\{([^}]+)\}',s))
-        self.assertEqual(refs-labels, {'aa:ch:lokalizacja','aa:ch:pierscienie','aa:tw:gauss-irreducibility'})
+        self.assertEqual(refs-labels, {'aa:ch:lokalizacja','aa:ch:pierscienie','aa:tw:gauss-irreducibility','aa:tw:prime-local-correspondence'})
     def test_unique_20_labels(self):
         labs=re.findall(r'\\label\{([^}]+)\}',source())
         self.assertEqual(len(labs),20)
