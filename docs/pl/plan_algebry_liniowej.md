@@ -75,3 +75,5 @@ AL-11–12: drugi pełny czysty odczyt stabilizacyjny 2/2, źródła i zależno�
 AL-11–12: sceptyczny odczyt wykazał 6 lokalnych korekt AL-11 i 3 AL-12; poprawiony zakres 0/2, pozostały zakres 2+1 zachowany. [Raport](../../audits/linear_algebra/2026-12-06-AL-11-12-skeptical-local-repair.md). Następnie pierwsza i druga lokalna stabilizacja, sceptyczny odbiór korekt i wspólny odbiór techniczny AL-09–12 (w tym odświeżenie manifestu). Formalne E3/DG-01 nadal 8/25.
 
 AL-11–12: pierwsza czysta lokalna stabilizacja wszystkich 9 korekt, poprawiony zakres 1/2, pozostały 2+1 zachowany. [Raport](../../audits/linear_algebra/2026-12-06-AL-11-12-scoped-stabilization-01.md). Następnie druga lokalna stabilizacja, sceptyczne potwierdzenie i wspólny odbiór techniczny AL-09–12. Formalne E3/DG-01 nadal 8/25.
+
+AL-11–12: druga czysta lokalna stabilizacja wszystkich 9 korekt, poprawiony zakres 2/2, pozostały 2+1 zachowany. [Raport](../../audits/linear_algebra/2026-12-06-AL-11-12-scoped-stabilization-02.md). Następnie odrębne sceptyczne potwierdzenie lokalne i wspólny odbiór techniczny AL-09–12. Formalne E3/DG-01 nadal 8/25.
