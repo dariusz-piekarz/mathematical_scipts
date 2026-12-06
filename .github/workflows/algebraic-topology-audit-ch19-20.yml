@@ -50,16 +50,23 @@ jobs:
           \input{../../chapters/pl/algebraic_topology/20-zwartosc-i-sklejanie-trajektorii-morse-a-podstawy-analityczne.tex}
           \end{document}
           TEX
-      - name: Twice compile LaTeX and fail on broken references or overfull boxes
+      - name: Compile LaTeX until references stabilize (at most five passes)
         working-directory: books/pl
         run: |
-          pdflatex -interaction=nonstopmode -halt-on-error -file-line-error audit_at_19_20.tex > audit_at_19_20_pass1.log
-          pdflatex -interaction=nonstopmode -halt-on-error -file-line-error audit_at_19_20.tex > audit_at_19_20_pass2.log
+          stable=0
+          for pass in 1 2 3 4 5; do
+            log="audit_at_19_20_pass${pass}.log"
+            pdflatex -interaction=nonstopmode -halt-on-error -file-line-error audit_at_19_20.tex > "$log"
+            if [ "$pass" -ge 2 ] && ! grep -Eq 'Label\(s\) may have changed|Rerun to get cross-references right|Rerun to get outlines right|There were undefined references|LaTeX Warning: Reference .* undefined|undefined citations' "$log"; then
+              stable=1
+              break
+            fi
+          done
           test -s audit_at_19_20.pdf
-          if grep -Eq 'There were undefined references|LaTeX Warning: Reference .* undefined|undefined citations' audit_at_19_20_pass2.log; then
-            echo "Unresolved reference or citation"; exit 1
+          if [ "$stable" -ne 1 ]; then
+            echo "References or outlines did not stabilize after five passes"; exit 1
           fi
-          if grep -E 'Overfull \\hbox' audit_at_19_20_pass2.log; then
+          if grep -E 'Overfull \\hbox' "$log"; then
             echo "Overfull horizontal TeX box found"; exit 1
           fi
           pdfinfo audit_at_19_20.pdf | grep -E '^Pages:'
@@ -71,6 +78,5 @@ jobs:
           path: |
             books/pl/audit_at_19_20.pdf
             books/pl/audit_at_19_20.log
-            books/pl/audit_at_19_20_pass1.log
-            books/pl/audit_at_19_20_pass2.log
+            books/pl/audit_at_19_20_pass*.log
           if-no-files-found: warn
