@@ -26,6 +26,10 @@ Przed zaliczeniem etapu porównaj aktualne bloby źródła i zależności z dowo
 
 Before adding, moving, splitting, merging, auditing or retiring mathematical material, consult [the global library plan](docs/pl/PLAN_GLOBALNY_BIBLIOTEKI_MATEMATYCZNEJ.md), [the chapter inventory](catalog/global_library_inventory.json), and the relevant local plan and audit reports. Search for the existing definition, theorem and proof across active and archived sources, identify its canonical owner, verify the hypotheses, source blob and audit status, and reuse stable labels and proofs. Do not equate the presence of a report or historical CI PASS with a current verified chapter. Preserve dependencies during migration and withdraw the old source only after the target, references, tests, CI and PDF have been checked. Update the roadmap or inventory with actual decisions, changed scope and verified audit evidence; leave unknown status explicit. The global plan does not authorize optional new topics or migrations listed as proposals.
 
+## Definicje i notacja przed pierwszym użyciem (06.12.2026)
+
+- Każde nowe pojęcie i każdy niestandardowy lub wieloznaczny symbol matematyczny zdefiniuj **przed pierwszym użyciem** w treści, twierdzeniu, dowodzie, przykładzie, rysunku lub podpisie. Jeśli definicja znajduje się wcześniej w Bibliotece, podaj jawny odsyłacz do niej przed użyciem i przypomnij znaczenie symbolu, gdy kontekst jest niejednoznaczny. Nie zakładaj znajomości mniej oczywistych oznaczeń ani nie wyjaśniaj ich dopiero po użyciu. Definicja operacji powinna określać jej argumenty, wynik i regułę działania; samo podanie nazwy nie wystarcza. Kontroluj kolejność definicji i pierwszych użyć podczas każdego audytu DG-01; wykryta luka wymaga lokalnej naprawy. Nie wprowadzaj nowych konwencji globalnych przez mechaniczną zamianę symboli.
+
 ## Globalna procedura dodawania nowego materiału (04.12.2026)
 
 Decyzja użytkownika: kolejność obowiązuje wszystkie skrypty i wszystkie nowe partie materiału, także dopisywane do istniejącego rozdziału. Ma pierwszeństwo przed wcześniejszymi opisami kolejności audytów w zakresie rozbudowy; nie otwiera już zaliczonych rozdziałów.

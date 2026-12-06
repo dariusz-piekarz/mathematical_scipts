@@ -4,11 +4,11 @@ Zakres zatwierdzony przez użytkownika: trzy odrębne bloki opracowane poza skry
 
 | Blok | Zakres | Stan |
 | --- | --- | --- |
-| AA-05 | Prostota A_n (n>=5), Zassenhaus, udoskonalenia Schreiera | scalono; formalny E3/DG-01 PASS; CI/PDF odebrane |
+| AA-05 | Prostota A_n (n>=5), Zassenhaus, udoskonalenia Schreiera | lokalna naprawa notacji wielozbiorów; ponowny odbiór zmiany i CI/PDF oczekują |
 | AA-07 | Iloczyny wolne, postać normalna, własność uniwersalna | oczekuje; AT-04 stwierdza postać normalną, KAT-06 przedstawia konstrukcję przez prezentację; sprawdzić pełne dowody i właściciela |
 | AA-16–18 | Moduły proste, półproste, skończona długość, szeregi kompozycyjne | oczekuje; zachować Maschkego/Schura w TR i formalizm KAT; wybrać dokładne miejsce po odczycie zależności |
 
-Aktywny przydział tej sesji: AA-05 zakończony; następny blok AA-07 (jeszcze nie rozpoczęty). Następne bloki nieotwarte do stabilizacji poprzedniego. Plan nie zmienia wcześniejszych przydziałów do źródeł kanonicznych.
+Aktywny przydział tej sesji: AA-05 — lokalna naprawa definicji wielozbioru; AA-07 jeszcze nie rozpoczęty. Następne bloki nieotwarte do stabilizacji poprzedniego. Plan nie zmienia wcześniejszych przydziałów do źródeł kanonicznych.
 
 ## Odczyt naprawczy AA-05
 
@@ -82,3 +82,7 @@ Przeniesiono obie odebrane części do aktywnego rozdziału, blob c9633b67f7be95
 ## Odbiór techniczny i formalny AA-05
 
 CI 47634548908 PASS (3726 testów), PDF artefakt 15981198298 (218 stron, fizyczne 43–53 sprawdzone wizualnie), bramka notacyjna 47634548897 PASS. Formalny E3/DG-01 na blobie c9633b67f7be95c2a9cdfb13a3acada0e19fc5db. Zależności AA-06–17 uzgodniono bez powtarzania audytów. Ogólna suita 47634548939 ma 3 niepowodzenia wyłącznie DT/AF-24; nie zmieniano tych źródeł. Następny blok AA-07.
+
+## Lokalna naprawa notacji AA-05
+
+Polecenie użytkownika: definicje pojęć i nieoczywistych symboli przed pierwszym użyciem. Nowy blob 28fd9340441c4a08fbd222caf85a2b4ae307bb35; raport `audits/abstract_algebra/2026-12-06-AA-05-multiset-notation.md`. Nie otwierać pełnego audytu niezmienionego materiału. Odbiór zmiany i CI/PDF oczekują.

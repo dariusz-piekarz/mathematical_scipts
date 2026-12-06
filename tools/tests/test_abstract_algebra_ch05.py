@@ -33,8 +33,9 @@ def even(p):
 class AA05Regressions(unittest.TestCase):
     def test_labels_proofs_and_refs(self):
         ls=re.findall(r'\\label\{([^}]+)\}',SRC)
-        self.assertEqual(len(ls),35)
+        self.assertEqual(len(ls),36)
         self.assertTrue({
+            "aa:def:finite-multiset",
             "aa:lem:zassenhaus",
             "aa:def:series-refinement",
             "aa:tw:schreier-refinement",
@@ -52,6 +53,15 @@ class AA05Regressions(unittest.TestCase):
         for p in folder.glob("0[1-4]-*.tex"):
             labels.update(re.findall(r'\\label\{([^}]+)\}',p.read_text("utf-8")))
         self.assertTrue(set(re.findall(r'\\(?:ref|eqref)\{([^}]+)\}',SRC))<=labels)
+
+    def test_multiset_notation_precedes_jordan_holder(self):
+        definition = SRC.index(r"\label{aa:def:finite-multiset}")
+        theorem = SRC.index(r"\label{aa:tw:jordan-holder}")
+        first_use = SRC.index(r"\uplus")
+        self.assertLess(definition, first_use)
+        self.assertLess(first_use, theorem)
+        self.assertIn(r"m_{A\uplus B}(x)=m_A(x)+m_B(x)", SRC)
+        self.assertIn(r"\ref{aa:def:finite-multiset}", SRC[theorem:])
 
     def test_s4_and_a4_derived_series(self):
         s4=frozenset(permutations(range(4)))

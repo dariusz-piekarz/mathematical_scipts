@@ -9,8 +9,12 @@ dowód w pełnych krokach, komentarz interpretacyjny, rysunek tam gdzie pomaga.
 ## Reguła obowiązkowa dla kolejnych iteracji we wszystkich skryptach
 
 1. Zanim użyjesz pojęcia, wyjaśnij problem motywujący i podaj ścisłą definicję.
-   Symbolom niestandardowym poświęć lokalne objaśnienia, w tym zakres zmiennych
-   i różnicę między obiektami języka a metajęzyka. Przy skomplikowanym wzorze
+   Każdy symbol niestandardowy lub wieloznaczny zdefiniuj **przed pierwszym
+   użyciem**, także w twierdzeniu, dowodzie, przykładzie i podpisie rysunku.
+   Podaj argumenty, wynik i regułę działania operacji; sama jej nazwa nie
+   wystarcza. Jeśli definicja istnieje wcześniej, podaj jawny odsyłacz przed
+   użyciem i przypomnij znaczenie w niejednoznacznym kontekście. Uwzględnij
+   zakres zmiennych i różnicę między obiektami języka a metajęzyka. Przy skomplikowanym wzorze
    rozpisz go na słowa i wyjaśnij kierunek kwantyfikatorów.
 2. Każdy nietrywialny dowód rozbij na uzasadnione kroki; nazwij konstrukcję,
    wykaż jej istnienie i dobrze określoność, podaj zakres użytych aksjomatów,
