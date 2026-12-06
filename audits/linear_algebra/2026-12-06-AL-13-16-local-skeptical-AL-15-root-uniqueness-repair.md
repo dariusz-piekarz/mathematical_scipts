@@ -1,0 +1,13 @@
+# AL-13–16 — sceptyczny odbiór lokalny AL-13/16 i naprawa AL-15
+
+Stan odczytu 0746180db8e29cdfda80f1c91c333e2dd3db5157; bloby AL-13–16 sprawdzone ponownie przed zapisem na d3500c3bcd45d5fbbc2768a719a74403a46c2176. Poprzedni raport: 2026-12-06-AL-13-16-scoped-stabilization-02-AL-14-skeptical-AL-15-root-repair.md.
+
+AL-13 (8b0a14c39af9aa5c87cdf5ec69f453d8257bbef2): sceptyczne potwierdzenie prz:lin13-prosta i cor:lin13-ls-full-rank. Wzór na rzut pozostaje niezmieniony po zastąpieniu a przez ca, c niezerowe (sprzężenie c w liczniku i |c|² w mianowniku); reszta jest ortogonalna, również dla n=1. Niezależność kolumn daje ker(A*A)=ker A=0; podstawienie x0 do równania normalnego i przypadki m=0, n=0 poprawne. Lokalny 2+1 zakończony, wcześniejszy zakres zachowany.
+
+AL-14 (bee81195df7b4f31eac0b4a1c75628bf0e68d3d7): poprzedni odbiór 2+1 zachowany, bez powtarzania.
+
+AL-16 (f69eea630279c7d78d4b85dea9e5fe9293f66d22): sceptyczny odczyt siedmiu korekt: homomorfizm podstawienia także dla V=0, minimalny indeks cykliczny przez ostatni niezerowy współczynnik, niezależność e2,Te2 i stopień 2 bloku Jordana, porównanie wielomianów D i A (2-1=1 w każdej charakterystyce), lemat Bezouta (oba składniki, przecięcie, czynnik stały), trzy jawne jądra w C^3 i obrót R (nieskalarny także nad C, minimalny stopień 2). Lokalne twierdzenia o podzielności, rozkładzie pierwotnym i stabilizacji przestrzeni uogólnionych zgodne. Lokalny 2+1 zakończony bez nowych usterek; wcześniejsze dowody zachowane.
+
+AL-15 (db8219542f01c590d1bd32a5a76694b5b02a8c01 → 55a2b5051fed1a4153523e5d5654a546fde466e1): pierwszy odczyt definicji pierwiastka i zależności. Konstrukcja dla ustalonej diagonalizacji unitarnej/ortogonalnej poprawna. W dowodzie jednoznaczności brakowało jawnego uzasadnienia niezależności od wyboru bazy: uzupełniono argument, że każdy kandydat S na E_lambda(H) działa jako sqrt(lambda) I, a suma prosta przestrzeni własnych H wyznacza S jednoznacznie. Przypadek n=0 jawny. Rozkład biegunowy sprawdzony: Sigma*Sigma ma wymiar n×n, E ma wymiar m×n, W*W i WW* są odpowiednimi rzutami, jednoznaczność na obrazie |A| i jądrze A; rozszerzenie kwadratowego W przez izometrię między dopełnieniami równego wymiaru. Nie zaliczono całego lokalnego odczytu jako czystego ze względu na poprawkę prop:lin15-positive-root. Dotknięty zakres i bezpośrednie zależności oczekują stabilizacji; reszta 2/2.
+
+Zależności AL-06, AL-09, AL-12, AF-13, OP-03, OP-14 zgodne na stanie odczytu 0746180. Nie dodano przykładów ani twierdzeń, zachowano etykiety, listingi i pozostałe jednostki. CI, testy, generator manifestu i PDF nieuruchomione. Formalne E3/DG-01 12/25. Dalej lokalna stabilizacja AL-15, sceptyczny odbiór i wspólna bramka techniczna AL-13–16.
