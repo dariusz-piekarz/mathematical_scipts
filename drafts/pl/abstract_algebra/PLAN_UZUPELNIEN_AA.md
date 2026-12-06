@@ -6,7 +6,7 @@ Zakres zatwierdzony przez użytkownika: trzy odrębne bloki opracowane poza skry
 | --- | --- | --- |
 | AA-05 | Prostota A_n (n>=5), Zassenhaus, udoskonalenia Schreiera | zintegrowany; E3 i DG-01 formalnie przywrócone; CI/PDF PASS |
 | AA-07 | Iloczyny wolne, postać normalna, własność uniwersalna | zintegrowany; E3 i DG-01 formalnie przywrócone; CI/PDF PASS |
-| AA-16–18 | Moduły proste, półproste, skończona długość, szeregi kompozycyjne | AA-16: zintegrowany materiał po 2+1 i odbiorze E3/DG-01; regresje strukturalne naprawione; ponowne CI/PDF i formalna rewalidacja oczekują |
+| AA-16–18 | Moduły proste, półproste, skończona długość, szeregi kompozycyjne | AA-16: zintegrowany materiał po 2+1 i odbiorze E3/DG-01; regresje i manifest PASS; instalacja TeX w toku; PDF i formalna rewalidacja oczekują |
 
 Aktywny przydział tej sesji: AA-05 i AA-07 odebrane; AA-16 — integracja odebranego szkicu i odbiór techniczny. Nie przejmować innych rozdziałów.
 
@@ -278,3 +278,14 @@ Naprawy:
 - tools/tests/test_abstract_algebra_cross_aa14_16_18.py, commit c96672c687e06090df21a7e1722815e7da101a63: 81 etykiet, zachowana kontrola unikatowości, dokładnie ten sam dozwolony zewnętrzny ref w AA-16 i weryfikacja celu w AA-05. Pozostałe warunki bez zmian.
 
 Sprawdzono pobrane po zapisie fragmenty obu testów. Źródło AA-16 pozostaje c0ccd6903a604d28fa98c2e536dae5643c2561ef; manifest i inwentaryzacja zgodne. Nie zmieniano treści matematycznej, nie otwierano audytu 2+1. Ponowne CI algebry 47653127571, split 47653127666, notacja 47653127621 — w toku w chwili odczytu. Nie uruchomiono lokalnej pełnej suity (brak checkoutu). PDF, finalny wynik CI, zgodność zależności i formalna rewalidacja E3/DG-01 pozostają otwarte. Rejestry niezmienione; historyczne wpisy dotyczą poprzedniego bloba. Następny etap: odbiór ponowionego CI i PDF, potem formalne statusy i globalny audyt.
+
+
+## AA-16 — potwierdzenie regresji i zależności (2026-12-06)
+
+W CI 47653127571 zadanie 146093419842: manifest PASS, Run algebra regression tests PASS, instalacja TeX w toku, kompilacja i artefakt oczekują. Bramka notacyjna 47653127621 PASS. Split 47653127666 nieukończony. Nie przypisano wyniku całemu CI przed jego zakończeniem.
+
+Potwierdzono ponownie 36 unikatowych etykiet, 21 lokalnych ref (jedyny zewnętrzny względem AA-16 to aa:def:finite-multiset, obecny w AA-05), 17 dowodów, 7 przykładów. AA-14/16/18: 81 różnych etykiet, dopuszczone zewnętrzne ref wyłącznie do AA-05 i AA-08 zgodnie z testami. Szkic e98b890062756905d9f482429d52ef255413f5d7 włączony bez zmian treści; po jego usunięciu otrzymuje się poprzedni blob c5875d5f80df3dfc69a7842c8afc1b8c22c1a794 bajt w bajt. Wszystkie osiem zewnętrznych źródeł odniesienia zgodne z odbiorem 2+1. Oba rejestry: aktualne bloby 25/26, jedyną niezgodnością jest zintegrowany AA-16.
+
+Zależności historycznych clean_audit_evidence od poprzedniego AA-16 stwierdzono w obu rejestrach dla AA-17 b15987f20c458a3c1ac64ba62edd548f10af2563 (ref aa:ch:modules-introduction), AA-18 f2c0ed703de75c1b74d52eeeffc8bbd5dd3af16f (ref aa:ch:modules-introduction oraz aa:tw:modules-projective-summand), AA-22 bdc116b28c4518d16167e295ef5fd15c055cdb9d i AA-24 5966b50b98f2de8ae8c857f15af6707a38968f8a (bez bezpośrednich lokalnych ref do etykiet AA-16). Pobrano źródła i porównano pełne SHA z oboma rejestrami; wszystkie zgodne. Wszystkie wcześniejsze etykiety, hipotezy i dowody AA-16 pozostają niezmienione; do zapisania osobne dependency_revalidations po odbiorze technicznym, bez przepisywania historii i bez ponawiania pełnych audytów.
+
+Formalne statusy AA-16 nadal nieprzywrócone: brak zakończonej kompilacji oraz oględzin PDF. Nie zmieniano TeX, testów ani rejestrów w tej iteracji. Następny etap: wynik kompilacji, PDF, formalny odbiór i aktualizacja zależności, potem globalny audyt AA.
