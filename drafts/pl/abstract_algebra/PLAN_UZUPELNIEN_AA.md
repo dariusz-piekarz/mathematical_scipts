@@ -157,3 +157,7 @@ Werdykt: procedura 2+1 zakończona merytorycznie; E3 (1 jawny przykład wraz z r
 ## AA-07 — integracja (2026-12-06)
 
 Włączono odebrany materiał do AA-07 (blob 80e92d9218640b868fec364f02ed9ad75e878119) po prezentacjach, przed grafem warstw. Zachowano wszystkie dotychczasowe dowody i etykiety. Raport: `audits/abstract_algebra/2026-12-06-AA-07-supplement-integration.md`. Zidentyfikowano powtórzenie binarnego przypadku w DG-05; jego bezpieczne uzgodnienie z ogólnym twierdzeniem AA-07 i zależnością DG-07 pozostaje otwarte. KAT-06 i AT-04 zachowano. CI/PDF i formalne E3/DG-01 oczekują, a AA-05 nadal wymaga potwierdzenia po naprawie notacji. Następny krok: odbiór techniczny AA-07 i rewalidacja zależności.
+
+## AA-07 — pierwsze CI po integracji
+
+Naprawiono licznik w teście przekrojowym i dwa kontekstowe rozstrzygnięcia terminologiczne na aktualnym blobie, bez zmian TeX. Szczegóły w raporcie integracji. Nowy CI/PDF oczekuje. AA-05: ponowienie CI 47636949345 PASS wraz z kompilacją, kontrola wizualna jeszcze otwarta.

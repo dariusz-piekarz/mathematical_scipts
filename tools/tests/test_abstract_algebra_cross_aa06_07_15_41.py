@@ -231,11 +231,12 @@ class PresentationGroupAlgebraInterface(unittest.TestCase):
         core[aa07] = source[aa07].split(r"\section{Paradoks Banacha--Tarskiego: cel i plan dowodu}", 1)[0]
         core[aa07] = re.sub(r"\\label\{(?:def:grupa-wolna|lem:stos|tw:redukcja|wn:redukcja-iloczyn|st:grupa-slow|tw:uniwersalnosc|st:przeliczalnosc-f2)\}", "", core[aa07])
         self.assertEqual(sum(len(re.findall(r"\\label\{",core[p]))
-                             for p in focus),93)
+                             for p in focus),99)
         refs=[m for p in focus for m in re.findall(
             r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}",source[p])]
-        # AA-06 nilpotent Sylow product now explicitly cites the product-subgroup lemma.
-        self.assertEqual(sum(len(re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}",core[p])) for p in focus),42)
+        # AA-06 nilpotent Sylow product cites the product-subgroup lemma;
+        # AA-07 free products add six labels and five local references.
+        self.assertEqual(sum(len(re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}",core[p])) for p in focus),47)
         self.assertFalse(set(refs)-set(labels),set(refs)-set(labels))
         for item in (
             "aa:tw:presentation-universal","aa:prz:presentations-basic",
