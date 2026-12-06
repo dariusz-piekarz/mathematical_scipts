@@ -63,14 +63,14 @@ Ta kolejność ma pierwszeństwo w przypadku rozbudowy i nie otwiera wcześniej 
 
 ### 5.3. Istniejący materiał bez rozbudowy
 
-Stosuj bezpośredni odbiór E3/DG-01 zgodnie ze szczegółowymi standardami i wykorzystuj udokumentowane wcześniejsze audyty. Nie ponawiaj poprawnych audytów niezmienionego zakresu. W razie koniecznych poprawek stosuj odpowiednią ścieżkę stabilizacji 2+1 dla zmienionego zakresu. Nie zmieniaj historycznych statusów wyłącznie z powodu zmiany procedury.
+Stosuj bezpośredni odbiór E3 zgodnie ze standardem przykładów; w DG-01 wykorzystuj pełne udokumentowane wcześniejsze odczyty i odbiory, uzupełniając jedynie brakujące dowody pokrycia i kontroli zgodnie z §5.1. Nie ponawiaj poprawnych audytów niezmienionego zakresu. W razie koniecznych poprawek stosuj odpowiednią ścieżkę stabilizacji 2+1 dla zmienionego zakresu. Nie zmieniaj historycznych statusów wyłącznie z powodu zmiany procedury.
 
 ### 5.4. Rejestry i niezależny audyt przykładów
 
 - DG-01: utrzymuj catalog/global_detail_audit.json według standardu audytu szczegółowości. Rejestruj pokrycie wszystkich jednostek, aktualne bloby i niepokryty zakres; aktualizuj rejestr po dodaniu rozdziału lub zmianie audytowanego źródła.
 - E0–E3: utrzymuj catalog/example_detail_audit.json według standardu audytu przykładów, niezależnie od ogólnego audytu. Nowe rozdziały zaczynają od E0; zmienione źródło E3 wymaga rewalidacji. Sprawdzaj każdy przykład, kontrprzykład i rachunek w tekście, zapisując konkretne braki, zakres i blob. Samo E3 nie oznacza zakończenia ogólnego audytu.
 - Dla istniejącego materiału pełny krytyczny audyt przykładów bez koniecznych poprawek można zapisać jako jeden direct_e3_review; po koniecznych poprawkach obowiązuje 2+1. Dla nowego materiału stosuj §5.2, bez dublowania dowodów.
-- Kolejkę wybieraj deterministycznie z catalog/example_detail_queue.json za pomocą node scripts/example_audit_queue.mjs lub odtwórz wybór z aktualnego katalogu, rejestru i blobów, gdy brak checkoutu. Uwzględnij active_books i bootstrap_enabled przed domyślną kolejką. Pracuj po jednym skrypcie w kolejności katalogowej; zakończ ograniczoną kampanię na jej granicy i zachowaj odroczone wpisy. Aktualna kampania: LST, MMT, następnie NSL, bez rozszerzania zakresu. Selektor nie nadaje E3.
+- Kolejkę wybieraj deterministycznie z catalog/example_detail_queue.json za pomocą node scripts/example_audit_queue.mjs lub odtwórz wybór z aktualnego katalogu, rejestru i blobów, gdy brak checkoutu. Uwzględnij active_books i bootstrap_enabled przed domyślną kolejką. Pracuj po jednym skrypcie w kolejności katalogowej; zakończ ograniczoną kampanię na jej granicy i zachowaj odroczone wpisy. Ograniczenia kampanii dotyczą wyłącznie domyślnej kolejki samodzielnych audytów przykładów, nie innych prac zleconych przez użytkownika. Aktualna konfiguracja kampanii znajduje się w pliku kolejki. Selektor nie nadaje E3.
 - Rejestruj blokady zamiast pomijać jednostki. Odbiór techniczny przykładów grupuj według skryptu po bezpośrednim audycie lub stabilizacji. Uzgadniaj rejestry z kanonicznym katalogiem przy scalaniu gałęzi.
 
 ## 6. Odbiór techniczny i formalne statusy
