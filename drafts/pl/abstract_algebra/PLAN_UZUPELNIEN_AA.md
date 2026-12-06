@@ -316,3 +316,8 @@ AA-07: pierwsza czysta stabilizacja zmienionego zakresu 1/2, zależności wychod
 ## AA — lokalna stabilizacja VIII (2026-12-06)
 
 AA-07 2/2, AA-23 1/2, zależności wychodzące odpowiednio 7/7 i 6/6 zgodne. Przeszukano 26 źródeł AA; AA-24 ma dwa jawne odsyłacze do AA-23, hipotezy i tezy zachowane. Sprawdzono odsyłacze tematyczne AT-02/04 i ALG-04. CI algebry 47682124491 PASS (3730 testów, PDF 227 stron), odbiór wizualny oczekuje; bramka kontekstowa FAIL, dwa REVIEW AA-07 rozstrzygnięto indywidualnie (1426c79272565d98a43e73889451e6573b36a79a), ponowienie oczekuje. Raport audits/abstract_algebra/2026-12-06-AA-global-consistency-stabilization-08.md. Nie zmieniano TeX ani testów. Następnie sceptyczny AA-07, drugi czysty odczyt AA-23; formalna rewalidacja pozostaje otwarta.
+
+
+## AA — lokalna stabilizacja IX (2026-12-06)
+
+AA-07: sceptyczny odbiór zmienionego zakresu PASS, 2+1 merytorycznie zamknięte. AA-23: druga czysta stabilizacja 2/2. Zachowano wszystkie 105 etykiet i 15 przykładów; 13/13 zależności zgodnych. Raport audits/abstract_algebra/2026-12-06-AA-global-consistency-stabilization-09.md, commit 1232077164f37547509a30545dda060c44190bd3. CI 47683080407 PASS. Bramka 47683080371 FAIL wyłącznie AT-20 i AL-07; brak zgłoszeń AA-07. Formalne E3/DG-01 i PDF otwarte. Następnie sceptyczny AA-23, odbiór PDF, rewalidacja rejestrów i odbiorców. Nie zmieniano TeX ani testów.
