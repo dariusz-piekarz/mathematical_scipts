@@ -187,12 +187,31 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("ALG-21", "ALG-16", "ga:def:proj-ample"),
             ("ALG-21", "ALG-12", "ga:thm:projective-proper"),
             ("ALG-21", "ALG-12", "ga:st:proper-base-change"),
+            ("ALG-22", "ALG-18", "ga:thm:family-abstract-tangent"),
+            ("ALG-22", "ALG-18", "ga:def:family-higher-deformation"),
+            ("ALG-22", "KAT-09", "cat:ex:kahler-rep"),
+            ("ALG-22", "ALG-04", "st:kahler"),
+            ("ALG-22", "KAT-25", "cat:def:complex-category"),
+            ("ALG-22", "KAT-25", "cat:def:derived-category"),
+            ("ALG-22", "KAT-25", "cat:def:complex-shift"),
+            ("ALG-22", "KAT-25", "cat:thm:derived-ext"),
+            ("ALG-22", "KAT-25", "cat:thm:derived-resolution-models"),
+            ("ALG-22", "KAT-33", "cat:prop:simplicial-identities"),
+            ("ALG-22", "KAT-25", "cat:thm:bounded-complex-resolution"),
+            ("ALG-22", "KAT-25", "cat:def:total-derived-functor"),
+            ("ALG-22", "KAT-24", "cat:thm:tor-balanced"),
+            ("ALG-22", "ALG-12", "ga:def:smooth-standard"),
+            ("ALG-22", "ALG-18", "ga:thm:family-regular-ideal-graded"),
+            ("ALG-22", "ALG-18", "ga:ex:family-abstract-double-point-char"),
+            ("ALG-22", "ALG-18", "ga:st:family-small-extension-kernel"),
+            ("ALG-22", "ALG-14", "ga:thm:affine-cohomology-vanishing"),
+            ("ALG-22", "ALG-04", "lem:nakayama"),
             ("TOP-28", "ALG-05", "tw:ga5-smooth-center-model"),
             ("TOP-28", "ALG-09", "tw:ga9-hard-lefschetz"),
             ("TOP-28", "ALG-10", "tw:ga10-index"),
         )
         needed = {canonical_owner(doc) for source, target, _ in expected for doc in (source, target)}
-        needed.update("ALG-%02d" % n for n in range(22))
+        needed.update("ALG-%02d" % n for n in range(23))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
         for book in catalog["books"]:
@@ -225,6 +244,11 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                             (source, literal),
                         ).fetchall()
                         expected_counts = {
+                            ("ALG-22", "ALG-18", "ga:def:family-higher-deformation"): 2,
+                            ("ALG-22", "KAT-09", "cat:ex:kahler-rep"): 2,
+                            ("ALG-22", "KAT-25", "cat:def:complex-category"): 2,
+                            ("ALG-22", "KAT-24", "cat:thm:tor-balanced"): 2,
+                            ("ALG-22", "ALG-18", "ga:st:family-small-extension-kernel"): 2,
                             ("ALG-21", "ALG-20", "ga:def:alg-group-torus"): 2,
                             ("ALG-21", "ALG-15", "ga:def:normal-scheme"): 2,
                             ("ALG-21", "ALG-12", "ga:def:separated-morphism"): 2,
