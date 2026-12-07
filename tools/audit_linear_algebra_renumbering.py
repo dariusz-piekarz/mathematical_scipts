@@ -134,12 +134,121 @@ def inspect(root):
         "reference_hits": hits,
     }
 
+
+def verify_cutover(root):
+    plan = read_json(root, PLAN)
+    rows = plan["renames"]
+    changes = {r["from"]: r for r in plan["changed_sources"]}
+    by_old = {r["old_document"]: r for r in rows}
+    assert len(rows) == len(by_old) == 12
+    book = next(b for b in read_json(root, "catalog/books.json")["books"]
+                if b["id"] == "linear_algebra" and b["language"] == "pl")
+    manifest = read_json(root, "catalog/linear_algebra_manifest.json")
+    paths = book["chapters"]
+    assert len(paths) == 27 and len(set(paths)) == 27
+    assert paths == [r["path"] for r in manifest["chapters"]]
+    assert [Path(p).name[:2] for p in paths] == [f"{i:02}" for i in range(1, 28)]
+    assert set(paths) == {p.relative_to(root).as_posix()
+                          for p in (root / "chapters/pl/linear_algebra").glob("*.tex")}
+    book_text = (root / book["entrypoint"]).read_text(encoding="utf-8")
+    assert re.findall(r"\\input\{\.\./\.\./(chapters/pl/linear_algebra/[^}]+)\}", book_text) == paths
+    labels_by_id = {}
+    all_labels = []
+    for row in manifest["chapters"]:
+        p = row["path"]
+        data = (root / p).read_bytes()
+        assert hashlib.sha256(data).hexdigest() == row["sha256"], p
+        assert len(data) == row["size_bytes"], p
+        labels = LABEL.findall(data.decode("utf-8"))
+        all_labels.extend(labels)
+        labels_by_id["LA-" + Path(p).name[:2]] = set(labels)
+    assert len(all_labels) == len(set(all_labels))
+    for row in rows:
+        assert not (root / row["from"]).exists(), row["from"]
+        assert row["to"] in paths
+        expected = changes.get(row["from"], {}).get("new_blob", row["blob"])
+        assert git_blob((root / row["to"]).read_bytes()) == expected, row["to"]
+    for row in changes.values():
+        assert git_blob((root / row["to"]).read_bytes()) == row["new_blob"], row["to"]
+    for file in ("abstract_algebra_manifest.json", "lie_algebras_manifest.json",
+                 "representation_theory_manifest.json"):
+        for row in read_json(root, "catalog/" + file)["chapters"]:
+            data = (root / row["path"]).read_bytes()
+            assert hashlib.sha256(data).hexdigest() == row["sha256"], row["path"]
+            assert len(data) == row["size_bytes"], row["path"]
+    aliases = read_json(root, "application/config/ALIASY_PO_SCALENIACH.json")
+    by_key = {}
+    for alias in aliases["qualified_label_aliases"]:
+        key = (alias["old_document"], alias["old_label"])
+        assert key not in by_key or by_key[key] == alias, ("ambiguous alias", key)
+        by_key[key] = alias
+    count = 0
+    for row in rows:
+        for label in labels_by_id[row["new_document"]]:
+            a = by_key[(row["old_document"], label)]
+            assert a["target_document"] == row["new_document"]
+            assert a["target_label"] == label
+            assert label not in labels_by_id[row["old_document"]], ("shadow", row, label)
+            count += 1
+    assert count == 310
+    legacy = [
+        ("LA-29", "def:lin29-grass-taut", "LA-24"),
+        ("LA-29", "thm:lin29-grass-atlas", "LA-24"),
+        ("LA-30", "thm:lin30-cliff-baza", "LA-25"),
+        ("LA-31", "def:lin31-struktura-spinowa", "LA-26"),
+        ("LA-31", "prz:lin31-spin3", "LA-26"),
+    ]
+    for old, label, owner in legacy:
+        a = by_key[(old, label)]
+        assert (a["target_document"], a["target_label"]) == (owner, label)
+        assert label in labels_by_id[owner]
+    refs = []
+    for file in (root / "chapters/pl").rglob("*.tex"):
+        for m in re.finditer(r"\\atlasref\{(LA-(?:1[6-9]|2[0-7]|29|3[012]))::([^{}]+)\}",
+                             file.read_text(encoding="utf-8")):
+            doc, label = m.groups()
+            alias = by_key.get((doc, label))
+            owner = doc if label in labels_by_id.get(doc, set()) else (
+                alias["target_document"] if alias else None)
+            assert owner and label in labels_by_id.get(owner, set()), (
+                "unresolved", file.as_posix(), doc, label)
+            refs.append({"path": file.relative_to(root).as_posix(), "document": doc,
+                         "label": label, "owner": owner})
+    registers = {}
+    for file in ("audit_registry.json", "example_detail_audit.json",
+                 "global_detail_audit.json", "global_library_inventory.json"):
+        source = (root / "catalog" / file).read_text(encoding="utf-8")
+        assert not any(row["from"] in source for row in rows), file
+        data = json.loads(source)
+        item = next(b for b in data["books"]
+                    if any(c.get("path", "").startswith("chapters/pl/linear_algebra/")
+                           for c in b.get("chapters", [])))
+        assert [c["path"] for c in item["chapters"]] == paths, file
+        registers[file] = len(item["chapters"])
+    return {
+        "stage": "post_cutover_structural_verification",
+        "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
+        "chapters": len(paths), "labels": len(all_labels),
+        "preserved_labels": count, "legacy_aliases_retargeted": len(legacy),
+        "verified_qualified_references": refs, "registers": registers,
+        "technical_scope": "structure, source identity, manifests and alias endpoints; not PDF or full application tests"
+    }
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=Path("."))
     parser.add_argument("--out", type=Path, default=Path("al-renumbering-preflight.json"))
     args = parser.parse_args()
-    report = inspect(args.root.resolve())
+    root = args.root.resolve()
+    plan = read_json(root, PLAN)
+    if plan["stage"].startswith("cutover"):
+        report = verify_cutover(root)
+        args.out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps({k: v for k, v in report.items() if k != "verified_qualified_references"}, ensure_ascii=False))
+        print("verified qualified references:", len(report["verified_qualified_references"]))
+        return
+    report = inspect(root)
     args.out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: report[k] for k in ("stage", "source_commit", "preserved_labels", "reference_line_counts")}, ensure_ascii=False))
     print("qualified references:", len(report["active_qualified_references"]))
