@@ -264,8 +264,13 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
             r"$S^{n+k}\setminus\{\infty\}\cong\R^{n+k}$;"
         )
         self.assertEqual(source.count(chart), 1)
+        target_chart = (
+            r"Wybierzmy mapę $\psi$ wokół $q$ o wartościach" "\n"
+            r"w $\R^k$, z $\psi(q)=0$"
+        )
+        self.assertEqual(source.count(target_chart), 1)
         self.assertNotRegex(
-            source.replace(chart, "", 1),
+            source.replace(chart, "", 1).replace(target_chart, "", 1),
             r"\bmapa\b|\bmapy\b|\bmapę\b|\bmapą\b",
         )
         for chapter in ("17", "18"):
