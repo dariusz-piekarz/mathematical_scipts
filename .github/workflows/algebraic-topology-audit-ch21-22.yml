@@ -117,7 +117,7 @@ jobs:
           python tools/sync_code_listings.py --check
           python -m unittest discover -s application/tests -p 'test_topology_chapters_21_22.py' -v
       - name: Install listing dependencies
-        run: python -m pip install numpy matplotlib ipywidgets
+        run: python -m pip install numpy scipy matplotlib ipywidgets
       - name: Execute canonical AT-21 listing and exercise real widget
         env:
           MPLBACKEND: Agg
@@ -172,7 +172,7 @@ jobs:
               widget.close()
           print("AT-21: actual ipywidgets slider and 31 Matplotlib frames PASS")
           PY
-      - name: Execute canonical AT-22 listing and verify oriented boundary
+      - name: Execute both canonical AT-22 listings and verify their mathematics
         env:
           MPLBACKEND: Agg
         run: |
@@ -180,26 +180,68 @@ jobs:
           from pathlib import Path
           import re
           from unittest.mock import patch
+          import numpy as np
           import matplotlib.pyplot as plt
-          from ipywidgets import IntSlider
+          from matplotlib.colors import to_rgba
+          from ipywidgets import FloatSlider, IntSlider
 
           source, = Path("chapters/pl/algebraic_topology").glob("22-*.tex")
-          listing, = re.findall(r"\\begin\{lstlisting\}\[language=Python\]\s*\n(.*?)\\end\{lstlisting\}",
+          listings = re.findall(r"\\begin\{lstlisting\}\[language=Python\]\s*\n(.*?)\\end\{lstlisting\}",
                                 source.read_text(encoding="utf-8-sig"), re.S)
+          assert len(listings) == 2, "Unexpected number of AT-22 Python listings"
+          primitive, = [code for code in listings if "cumulative_trapezoid" in code]
+          boundary, = [code for code in listings if "edges = Counter()" in code]
+
+          primitive_frames = []
+          def capture_primitive():
+              fig = plt.gcf()
+              top, bottom = fig.axes
+              f, = top.lines
+              F, plateau = bottom.lines
+              primitive_frames.append((f.get_xdata().copy(), f.get_ydata().copy(),
+                                       F.get_ydata().copy(), plateau.get_ydata().copy()))
+              plt.close(fig)
+
+          namespace = {}
+          with patch.object(plt, "show", side_effect=capture_primitive):
+              exec(compile(primitive, str(source), "exec"), namespace)
+              widget = namespace["show"].widget
+              slider, = [c for c in widget.children if isinstance(c, FloatSlider)]
+              assert (slider.min, slider.max, slider.step) == (0, 2, .05)
+              slider.value = 2
+              for i in range(41):
+                  lam = i / 20
+                  before = len(primitive_frames)
+                  slider.value = lam
+                  assert len(primitive_frames) == before + 1, (lam, "no rendered frame")
+                  x, f, F, plateau = primitive_frames[-1]
+                  left = (x > -1.8) & (x < -.2)
+                  right = (x > .2) & (x < 1.8)
+                  np.testing.assert_allclose(f[~(left | right)], 0, atol=1e-12)
+                  assert np.all(f[left] >= 0) and np.all(f[right] <= 0)
+                  np.testing.assert_allclose(F[x < -1.8], 0, atol=1e-12)
+                  np.testing.assert_allclose(F[np.abs(x) < .1], 1, atol=1e-10)
+                  np.testing.assert_allclose(F[x > 1.8], 1-lam, atol=1e-10)
+                  np.testing.assert_allclose(plateau, 1-lam, atol=1e-12)
+                  np.testing.assert_allclose(np.trapezoid(f, x), 1-lam, atol=1e-10)
+              widget.close()
+          print("AT-22: actual FloatSlider and 41 compact-support primitive frames PASS")
+
           frames = []
-          def capture():
+          def capture_boundary():
               fig = plt.gcf()
               ax, = fig.axes
               edges = {}
               for artist in ax.texts:
                   p, q = tuple(artist.xyann), tuple(artist.xy)
+                  assert (p, q) not in edges
                   edges[(p, q)] = artist.arrow_patch.get_edgecolor()
-              frames.append(edges)
+              frames.append((edges, len(ax.lines)))
               plt.close(fig)
 
           namespace = {}
-          with patch.object(plt, "show", side_effect=capture):
-              exec(compile(listing, str(source), "exec"), namespace)
+          with patch.object(plt, "show", side_effect=capture_boundary):
+              exec(compile(boundary, str(source), "exec"), namespace)
               widget = namespace["show"].widget
               slider, = [c for c in widget.children if isinstance(c, IntSlider)]
               assert (slider.min, slider.max, slider.step) == (1, 8, 1)
@@ -212,7 +254,13 @@ jobs:
                   expected |= {((n, j), (n, j+1)) for j in range(n)}
                   expected |= {((i+1, n), (i, n)) for i in range(-n, n)}
                   expected |= {((-n, j+1), (-n, j)) for j in range(n)}
-                  assert set(frames[-1]) == expected, n
+                  edges, interior = frames[-1]
+                  assert set(edges) == expected, n
+                  # 4*n^2 triangular faces, 6*n boundary edges.
+                  assert interior == (12*n*n-6*n)//2, n
+                  for (p, q), color in edges.items():
+                      np.testing.assert_allclose(color, to_rgba(
+                          "red" if p[1] == q[1] == 0 else "orange"))
               widget.close()
           print("AT-22: actual IntSlider and eight oriented boundary frames PASS")
           PY
