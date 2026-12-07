@@ -146,6 +146,28 @@ def main():
       "scope":"Inventory only; no cutover, no mathematical re-audit, no PDF, no global dependency-cycle acceptance."}
     Path(args.out).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:v for k,v in report.items() if k not in {"candidate_qualified_aliases","active_qualified_references","active_unqualified_references_to_moved_labels","reference_hits"}},ensure_ascii=False,indent=2))
+    # Compact review output: enough to inspect active references from CI logs
+    # without rewriting any historical report or inferring bare numeric IDs.
+    print("AT_ACTIVE_QUALIFIED_BEGIN")
+    for item in qualified:
+        print(json.dumps(item,ensure_ascii=False))
+    print("AT_ACTIVE_QUALIFIED_END")
+    active_by_file=collections.defaultdict(list)
+    for hit in hits:
+        if hit["area"]!="historical":
+            active_by_file[hit["path"]].append(hit)
+    print("AT_ACTIVE_FILES_BEGIN")
+    for rel, items in sorted(active_by_file.items()):
+        print(json.dumps({"path":rel,"hits":len(items),
+            "ids":sorted({v for h in items for v in h["ids"]}),
+            "filenames":sorted({v for h in items for v in h["filenames"]})},
+            ensure_ascii=False))
+    print("AT_ACTIVE_FILES_END")
+    print("AT_ACTIVE_TEX_LINES_BEGIN")
+    for hit in hits:
+        if hit["area"]=="active_tex":
+            print(json.dumps(hit,ensure_ascii=False))
+    print("AT_ACTIVE_TEX_LINES_END")
     print("qualified refs",len(qualified),"unqualified refs",len(unqualified),"errors",len(errors))
     return int(bool(errors))
 
