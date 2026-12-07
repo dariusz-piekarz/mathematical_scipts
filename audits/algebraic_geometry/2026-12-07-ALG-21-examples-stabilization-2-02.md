@@ -1,0 +1,11 @@
+# ALG-21 — drugi odczyt stabilizacyjny przykładów, partia 02 (07.12.2026)
+
+Zakres §22,25,27, 341 wierszy w trzech przykładach przed korektą. Blob wejściowy f72b5b4b710c19458404288206dccb6f979d2a20, wynikowy a0556f5ae3927c22fcba22ce0d280fba5a3a9bf5, commit af8abc6ed08a3788658405c37f4443303f99042b.
+
+- §22: sprawdzono współczynniki wszystkich czterech stożków, wyznaczniki, nierówności i przecięcia, także n=0. Rozkłady monoidów i lokalizacje w pierścieniu Laurenta zgodne. Przejście z=x^n y i ilorazowa konwencja rzutowienia zgodne z ALG-06. Macierz (a,b,-a+nb,-b) i generatory ilorazu poprawne. Sprawdzono cztery układy Cartiera przez podstawienie; znaki zgodne z twierdzeniem o funkcjach podporowych. Wykryto brak jawnej konwencji a5=a1 przy i=4, mimo wcześniejszego v5=v1 i poprawnego wypisanego rozwiązania (-a1,a4). Dopisano a5=a1 oraz zakres sumy i indeksu. To uściślenie istniejącej konwencji, bez zmiany matematyki, ale bieżący odczyt §22 nie jest czysty.
+- §25: sprawdzono lokalne równania i generatory snopa dla wszystkich d całkowitych; krotność jeden i mnożenie przez Z0^d. Nierówności z promieni, kombinacja wypukła, liczba sekcji i trzy stożki normalne. Przypadki d<0, d=0 i d>0 rozłączne i wyczerpujące. PASS bez poprawek.
+- §27: sprawdzono pełny wymiar, całkowitość, ścisłą wklęsłość względem zupełnego wachlarza i hipotezy kryteriów obfitości. Wykluczenie dodatkowych punktów kratowych przy 0<z<r, dualność stożka w 0 i świadek (1,1,1) niegenerowania monoidu; r>=2. PASS bez poprawek.
+
+Odczytano 12 lokalnych wyników wykorzystywanych przez trzy przykłady i dwa wcześniejsze przykłady wskazane odsyłaczami. Wszystkie 12 zależności zgodne z wykazem stabilization-1-01; 57 różnych kwalifikowanych celów istnieje. Kontrola strukturalna przed korektą PASS. Odwrócenie jedynej zamiany tekstowej daje dokładnie źródło wejściowe; zachowano wszystkie 124 etykiety, 67 dowodów, 8 przykładów oraz wszystkie odsyłacze i rozwiązania. Pierwszą stabilizację zachowano jako udokumentowaną dla niezmienionej treści matematycznej; drugi odczyt 7/8, pozostaje lokalny czysty ponowny odczyt §22. Sceptyczny odbiór 0/1. Nie powtarzać niezmienionych przykładów ani teorii.
+
+CI, PDF, integracja, formalne E3/DG-01 i pełna kontrola treści archiwalnych pozostają otwarte. Rysunki odroczone.
