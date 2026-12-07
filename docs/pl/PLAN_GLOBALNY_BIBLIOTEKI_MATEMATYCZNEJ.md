@@ -373,6 +373,9 @@ Zatwierdzony kierunek: osobne skrypty geometrii i topologii różniczkowej, z po
 - Przed dopisaniem porównać AF26–33, LA14–28, RRC12/18, ME i DT; istniejących dowodów nie powielać. Rozdzielenie na osobny tom operatorowy rozważyć dopiero przy rozroście, obecnie rozwijać AF.
 
 **ALG — geometria algebraiczna (zatwierdzone pogłębienie):**
+
+**Aktualizacja zakresu (decyzja użytkownika 07.12.2026):** po tomach I–II (ALG-00–21) opracować wyłącznie część I tomu III: ALG-22 teoria deformacji i kompleks kotangensowy, ALG-23 schematy Hilberta i Quot, ALG-24 geometryczna teoria niezmienników (GIT). Po pełnym odbiorze tych rozdziałów i globalnym audycie ALG-00–24 zakończyć bieżącą kampanię. Dalsza rozbudowa tomu III i cały tom IV są odroczone do ukończenia analizy zespolonej i geometrii zespolonej oraz ponownej decyzji użytkownika. Poniższe szersze kierunki pozostają perspektywą długoterminową, nie aktywnym zakresem. Szczegóły: [plan ALG](plan_geometrii_algebraicznej.md).
+
 - Zachować i audytować most od geometrii afinicznej/rzutowej oraz krzywych i powierzchni (ALG00–10) do schematów: Spec, Proj, snopy strukturalne, morfizmy, włókna, produkty, lokalne własności.
 - Algebra przemienna (AA/AP): lokalizacja, moduły, noetherowskość, całkowitość, wymiar, płaskość i uzupełnienia; w ALG zastosowania geometryczne, bez powtórnego pełnego kursu.
 - Morfizmy właściwe, skończone, gładkie, nierozgałęzione i étale; dywizory Cartiera i Weila, wiązki, kohomologia koherentna, dualność Serre'a, Riemann–Roch/Hirzebruch–Riemann–Roch w odpowiednim zakresie.
