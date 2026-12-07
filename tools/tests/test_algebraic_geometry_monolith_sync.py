@@ -9,6 +9,7 @@ import json
 BOOKS = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))["books"]
 VOL_I = next(b for b in BOOKS if b["id"] == "algebraic_geometry")
 VOL_II = next(b for b in BOOKS if b["id"] == "algebraic_geometry_volume_ii")
+VOL_III = next(b for b in BOOKS if b["id"] == "algebraic_geometry_volume_iii")
 CHAPTERS = [ROOT / p for p in VOL_I["chapters"]]
 MONOLITH = ROOT / "sources/pl/geometria_algebraiczna(1).tex"
 SHARED = [
@@ -59,8 +60,6 @@ class ALGGlobalIntegration(unittest.TestCase):
         self.assertEqual([int(p.name[:2]) for p in paths],
                          list(range(11, 11 + len(paths))))
         self.assertFalse(set(paths) & set(CHAPTERS))
-        actual = set((ROOT / "chapters/pl/algebraic_geometry").glob("*.tex"))
-        self.assertEqual(actual, set(CHAPTERS) | set(paths))
         driver = (ROOT / VOL_II["entrypoint"]).read_text(encoding="utf-8")
         self.assertIn(r"\setcounter{chapter}{10}", driver)
         inputs = re.findall(r"\\input\{\.\./\.\./(chapters/pl/algebraic_geometry/[^}]+)\}", driver)
@@ -76,6 +75,28 @@ class ALGGlobalIntegration(unittest.TestCase):
         for label in ("ringed-space", "locally-ringed-space", "locally-ringed-space-morphism"):
             self.assertIn("ga:def:" + label, prior)
             self.assertIn(r"\atlasref{ALG-04::ga:def:" + label + "}", source)
+
+    def test_volume_iii_has_separate_entrypoint_and_stable_labels(self):
+        earlier = CHAPTERS + [ROOT / p for p in VOL_II["chapters"]]
+        paths = [ROOT / p for p in VOL_III["chapters"]]
+        self.assertTrue(paths)
+        self.assertEqual([int(p.name[:2]) for p in paths],
+                         list(range(len(earlier), len(earlier) + len(paths))))
+        self.assertEqual(len(set(earlier + paths)), len(earlier + paths))
+        actual = set((ROOT / "chapters/pl/algebraic_geometry").glob("*.tex"))
+        self.assertEqual(actual, set(earlier + paths))
+        self.assertNotIn(VOL_III["entrypoint"], (VOL_I["entrypoint"], VOL_II["entrypoint"]))
+        driver = (ROOT / VOL_III["entrypoint"]).read_text(encoding="utf-8")
+        self.assertIn(r"\setcounter{chapter}{" + str(len(earlier) - 1) + "}", driver)
+        inputs = re.findall(r"\\input\{\.\./\.\./(chapters/pl/algebraic_geometry/[^}]+)\}", driver)
+        self.assertEqual(inputs, VOL_III["chapters"])
+        source = "\n".join(p.read_text(encoding="utf-8") for p in paths)
+        labels = re.findall(r"\\label\{([^}]+)\}", source)
+        prior = set(re.findall(r"\\label\{([^}]+)\}", "\n".join(
+            p.read_text(encoding="utf-8") for p in earlier + SHARED)))
+        self.assertEqual(len(labels), len(set(labels)))
+        self.assertFalse(set(labels) & prior)
+        self.assertFalse(set(re.findall(r"\\(?:ref|eqref|pageref)\{([^}]+)\}", source)) - set(labels))
 
     def test_shared_dependencies_and_labels_in_monolith(self):
         active = "\n".join(self.chapters)
