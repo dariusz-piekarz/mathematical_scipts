@@ -206,12 +206,30 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("ALG-22", "ALG-18", "ga:st:family-small-extension-kernel"),
             ("ALG-22", "ALG-14", "ga:thm:affine-cohomology-vanishing"),
             ("ALG-22", "ALG-04", "lem:nakayama"),
+            ("ALG-23", "ALG-16", "ga:def:proj-very-ample"),
+            ("ALG-23", "ALG-12", "ga:thm:projective-proper"),
+            ("ALG-23", "ALG-13", "ga:def:coherent"),
+            ("ALG-23", "ALG-13", "ga:def:quasi-coherent"),
+            ("ALG-23", "ALG-13", "ga:def:module-pullback"),
+            ("ALG-23", "ALG-13", "ga:thm:qc-pullback"),
+            ("ALG-23", "ALG-18", "ga:lem:family-flat-affine-sections"),
+            ("ALG-23", "ALG-13", "ga:thm:affine-qcoh-equivalence"),
+            ("ALG-23", "KAT-24", "cat:cor:tor-flat"),
+            ("ALG-23", "ALG-16", "ga:thm:proj-hilbert-euler"),
+            ("ALG-23", "ALG-14", "ga:thm:affine-cohomology-vanishing"),
+            ("ALG-23", "ALG-18", "ga:thm:family-hilbert-constant"),
+            ("ALG-23", "KAT-09", "def:representable"),
+            ("ALG-23", "KAT-09", "cat:thm:representing-unique"),
+            ("ALG-23", "ALG-16", "ga:thm:proj-ample-criteria"),
+            ("ALG-23", "ALG-16", "ga:thm:proj-cohomological-ampleness"),
+            ("ALG-23", "ALG-18", "ga:thm:family-regular-normal-bundle"),
+            ("ALG-23", "ALG-18", "ga:cor:family-embedded-global"),
             ("TOP-28", "ALG-05", "tw:ga5-smooth-center-model"),
             ("TOP-28", "ALG-09", "tw:ga9-hard-lefschetz"),
             ("TOP-28", "ALG-10", "tw:ga10-index"),
         )
         needed = {canonical_owner(doc) for source, target, _ in expected for doc in (source, target)}
-        needed.update("ALG-%02d" % n for n in range(23))
+        needed.update("ALG-%02d" % n for n in range(24))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
         for book in catalog["books"]:
