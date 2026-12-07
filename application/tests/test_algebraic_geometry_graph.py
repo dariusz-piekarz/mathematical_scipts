@@ -224,12 +224,27 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("ALG-23", "ALG-16", "ga:thm:proj-cohomological-ampleness"),
             ("ALG-23", "ALG-18", "ga:thm:family-regular-normal-bundle"),
             ("ALG-23", "ALG-18", "ga:cor:family-embedded-global"),
+            ("ALG-24", "ALG-20", "ga:def:alg-group-hopf"),
+            ("ALG-24", "ALG-20", "ga:def:alg-group-action"),
+            ("ALG-24", "ALG-20", "ga:thm:alg-group-rep-comodule"),
+            ("ALG-24", "ALG-20", "ga:cor:alg-group-diagonalizable-semisimple"),
+            ("ALG-24", "AA-13", "aa:tw:hilbert-basis"),
+            ("ALG-24", "ALG-20", "ga:lem:alg-group-closed-orbit"),
+            ("ALG-24", "ALG-20", "ga:def:alg-group-reductive-semisimple"),
+            ("ALG-24", "ALG-16", "ga:thm:proj-ample-section-ring"),
+            ("ALG-24", "ALG-16", "ga:thm:proj-veronese-invariance"),
+            ("ALG-24", "ALG-16", "ga:lem:proj-veronese-generation"),
+            ("ALG-24", "ALG-16", "ga:thm:proj-chart-transitions"),
+            ("ALG-24", "ALG-20", "ga:thm:alg-group-orbit-locally-closed"),
+            ("ALG-24", "ALG-20", "ga:st:alg-group-orbit-dimension"),
+            ("ALG-24", "ALG-23", "ga:def:hilb-quot-schemes"),
+            ("ALG-24", "ALG-23", "ga:thm:quot-grothendieck"),
             ("TOP-28", "ALG-05", "tw:ga5-smooth-center-model"),
             ("TOP-28", "ALG-09", "tw:ga9-hard-lefschetz"),
             ("TOP-28", "ALG-10", "tw:ga10-index"),
         )
         needed = {canonical_owner(doc) for source, target, _ in expected for doc in (source, target)}
-        needed.update("ALG-%02d" % n for n in range(24))
+        needed.update("ALG-%02d" % n for n in range(25))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
         for book in catalog["books"]:
