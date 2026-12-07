@@ -19,7 +19,7 @@ EXPECTED = {
               "PDE-12::thm:pde12-general-fredholm"},
     "OP-09": {"LA-03::prop:lin3-end-algebra"},
     "OP-13": {"AA-09::aa:def:prime-max-ideal", "LA-14::thm:lin14-normal-spectral"},
-    "OP-12": {"LA-18::thm:lin18-analytic-calculus"},
+    "OP-12": {"LA-20::thm:lin18-analytic-calculus"},
     "OP-14": {"ME-21::thm:riesz-complex-21", "LA-14::thm:lin14-spectral-projections"},
     "OP-03": {"LA-15::thm:lin15-polar"},
     "OP-07": {"PDE-12::def:pde12-adjoint"},

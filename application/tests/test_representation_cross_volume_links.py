@@ -13,10 +13,10 @@ from backend.latex_parser import build_database, module_id
 
 ROOT = Path(__file__).resolve().parents[2]
 EXPECTED = {
-    "AA-41": {"LA-16::def:lin16-invariant", "LA-16::prz:lin16-no-invariant-complement"},
+    "AA-41": {"LA-18::def:lin16-invariant", "LA-18::prz:lin16-no-invariant-complement"},
     "AA-42": {"LA-12::def:lin12-hermitowska", "LA-12::def:lin12-ortonormalna"},
-    "AA-57": {"LA-21::def:lin21-commutant", "LA-17::thm:lin17-nilpotent-jordan",
-              "LA-16::def:lin16-invariant"},
+    "AA-57": {"LA-23::def:lin21-commutant", "LA-19::thm:lin17-nilpotent-jordan",
+              "LA-18::def:lin16-invariant"},
     "AA-60": {"LA-12::ch:lin12-euklidesowe-unitarne"},
     "GT-24": {"AA-01::aa:def:grupa", "AA-02::aa:tw:iloraz",
               "AA-03::aa:wn:przechodnie-warstwy"},
@@ -29,7 +29,7 @@ EXPECTED = {
 
 class RepresentationCrossVolumeLinks(unittest.TestCase):
     def test_canonical_references_and_graph(self):
-        required = {(canonical_owner(src), lab, canonical_owner(lab.split("::", 1)[0]))
+        required = {(canonical_owner(src), lab, (lab.split("::", 1)[0] if lab.startswith("LA-") else canonical_owner(lab.split("::", 1)[0])))
                     for src, labels in EXPECTED.items() for lab in labels}
         self.assertEqual(len(required), 16)
         wanted = {canonical_owner(src) for src in EXPECTED} | {dst for _, _, dst in required}

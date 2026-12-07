@@ -26,8 +26,8 @@ EXPECTED = {
     "DT-09": {"AA-18::aa:tw:tensor-universal"},
     "FA-27": {"LST-26::thm:choice-hamel-basis"},
     "LA-01": {"LST-26::thm:choice-hamel-basis"},
-    "LA-17": {"AA-17::aa:tw:pid-structure"},
-    "LA-21": {"AA-16::aa:def:modules-sub-hom"},
+    "LA-19": {"AA-17::aa:tw:pid-structure"},
+    "LA-23": {"AA-16::aa:def:modules-sub-hom"},
     "GT-04": {"LST-05::thm:lxv-quotient-factorization"},
     "GT-07": {"LST-26::thm:choice-zorn"},
 }

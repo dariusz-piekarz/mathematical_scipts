@@ -358,7 +358,7 @@ class GraphCoverageTest(unittest.TestCase):
             ("ALG-04", "AA-39", "aa:def:krull-dimension"),
             ("ALG-04", "AA-37", "aa:tw:transcendence-degree"),
             ("ALG-02", "LA-11", "cor:lin11-wielomiany"),
-            ("AA-17", "LA-19", "thm:lin19-frobenius"),
+            ("AA-17", "LA-21", "thm:lin19-frobenius"),
             ("AA-18", "LA-10", "thm:lin10-baza"),
             ("AA-18", "ALG-04", "tw:lokalizacja-plaska"),
             ("LA-29", "ALG-02", "def:projective-space"),

@@ -1,4 +1,4 @@
-"""Deterministic AL-26 regressions, including complex and singular blocks."""
+"""Deterministic AL-16 regressions, including complex and singular blocks."""
 import numpy as np
 
 
@@ -71,7 +71,7 @@ def main():
     assert rank(m)==1
     close(m@u,np.zeros((2,1)))
     cases += 1
-    print(f'AL-26: {cases} deterministic cases PASS')
+    print(f'AL-16: {cases} deterministic cases PASS')
 
 
 if __name__ == '__main__':

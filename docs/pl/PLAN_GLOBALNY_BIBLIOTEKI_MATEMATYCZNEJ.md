@@ -661,3 +661,6 @@ Zamknięcie reorganizacji: bez ponownego audytu niezmienionych dowodów; wcześn
 Po merytorycznym 2+1 i E3/DG-01 zintegrowano nowy AM1-18. Tom ma 37 rozdziałów, stary zakres 18–36 przesunięty na 19–37. Mapa ścieżek i statusów: [catalog/am1_function_series_insertion.json](../../catalog/am1_function_series_insertion.json). Odbiór techniczny nowego wydania otwarty; następne bloki różniczkowania, całkowania szeregów i aproksymacji klasycznej. Stone'a–Weierstrassa pozostaje w AM2.
 
 05.12.2026 — AM1: pierwszy etap integracji odebranych projektów szeregów i aproksymacji w AM1-18/22/30/33; [raport](../../audits/mathematical_analysis_i/2026-12-05-AM1-szeregi-aproksymacja-integracja-etap-1.md), [mapa](../../catalog/am1_series_calculus_approximation_integration.json). AM2-12 zachowany do czasu odbioru docelowego, Stone'a–Weierstrassa pozostaje w AM2. CI/PDF otwarte.
+
+
+**AL — renumeracja 07.12.2026:** macierze dodatnie i rachunek blokowy są teraz AL-16, wartości własne i nierówności AL-17, dawne AL-16–25 mają numery AL-18–27. Szczegóły i odbiór techniczny: [plan AL](plan_algebry_liniowej.md). Wcześniejsze wpisy opisują stan historyczny.
