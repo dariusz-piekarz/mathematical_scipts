@@ -1,8 +1,8 @@
-"""AT-21/22 deep audit regressions: boundary indices and noncompact duality.
+"""AT-22/23 deep audit regressions: boundary indices and noncompact duality.
 
-Separate CI checks three-pass LaTeX with AT-01..23 as context because AT-22
-already contains an original, forward reference to the sheaf chapter AT-23.
-AT-23 is a reference prerequisite, not a chapter reviewed here.
+Separate CI checks three-pass LaTeX with AT-01..23 as context because AT-23
+already contains an original, forward reference to the sheaf chapter AT-24.
+AT-24 is a reference prerequisite, not a chapter reviewed here.
 """
 from __future__ import annotations
 
@@ -21,13 +21,13 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.files = sorted(AT.glob("0[1-9]-*.tex")) + sorted(
-            f for n in range(10, 24) for f in AT.glob(f"{n:02d}-*.tex")
+            f for n in range(10, 25) for f in AT.glob(f"{n:02d}-*.tex")
         )
         cls.src = {f.name[:2]: f.read_text(encoding="utf-8-sig")
                    for f in cls.files}
 
     def test_book_includes_canonical_chapters_and_future_reference(self):
-        self.assertEqual(set(self.src), {f"{n:02d}" for n in range(1, 24)})
+        self.assertEqual(set(self.src), {f"{n:02d}" for n in range(1, 25)})
         book = BOOK.read_text(encoding="utf-8-sig")
         for file in self.files:
             with self.subTest(chapter=file.name[:2]):
@@ -38,9 +38,9 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
 
     def test_historical_labels_preserved_and_global_uniqueness(self):
         historical = {
-            "21": ("ch:poincare-hopf-v11", "lem:field-fixed-v11",
+            "22": ("ch:poincare-hopf-v11", "lem:field-fixed-v11",
                    "thm:PH-boundary-v11"),
-            "22": ("ch:compact-bm-v11",
+            "23": ("ch:compact-bm-v11",
                    "def:compact-support-cohom-v11",
                    "prop:compact-proper-v11", "lem:compact-R-v11",
                    "thm:compact-Rn-v11", "thm:compact-deRham-v11",
@@ -59,27 +59,27 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
     def test_all_audited_references_have_targets_through_at23(self):
         labels = set(re.findall(r"\\label\s*\{([^}]+)\}",
                                 "\n".join(self.src.values())))
-        for ch in ("21", "22"):
+        for ch in ("22", "23"):
             refs = re.findall(
                 r"\\(?:ref|eqref|pageref|autoref|nameref)\s*\{([^}]+)\}",
                 self.src[ch],
             )
             self.assertGreaterEqual(len(refs), 4)
             self.assertEqual(set(refs) - labels, set())
-        self.assertIn(r"\ref{ch:snopy-verdier-v12}", self.src["22"])
-        self.assertIn(r"\label{ch:snopy-verdier-v12}", self.src["23"])
+        self.assertIn(r"\ref{ch:snopy-verdier-v12}", self.src["23"])
+        self.assertIn(r"\label{ch:snopy-verdier-v12}", self.src["24"])
 
     def test_balanced_tex_and_tikz_no_external_assets(self):
-        for ch in ("21", "22"):
+        for ch in ("22", "23"):
             text = self.src[ch]
             self.assertEqual(
                 Counter(re.findall(r"\\begin\{([^}]+)\}", text)),
                 Counter(re.findall(r"\\end\{([^}]+)\}", text)),
             )
-            if ch == "21":
+            if ch == "22":
                 self.assertIn(r"\begin{lstlisting}[language=Python]", text)
                 frontend = ROOT / "application" / "frontend"
-                self.assertIn("'AT-21':'at_21_annulus_field.html'",
+                self.assertIn("'AT-22':'at_21_annulus_field.html'",
                               (frontend / "preview.js").read_text(encoding="utf-8"))
                 self.assertIn('"at_21_annulus_field.html":',
                               (frontend / "plots" / "at-figures.js").read_text(encoding="utf-8"))
@@ -92,7 +92,7 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
                 self.assertNotRegex(text, r"\\" + external + r"\s*\{")
 
     def test_polish_mathematical_terminology(self):
-        for ch in ("21", "22"):
+        for ch in ("22", "23"):
             self.assertNotRegex(
                 self.src[ch].lower(),
                 r"\btensorowan\w*|\btensorowali\w*"
@@ -101,7 +101,7 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
 
     def test_local_field_index_uses_actual_euclidean_chart_domain(self):
         """The Brouwer degree is computed on phi(U), not on a manifold patch U."""
-        src = self.src["21"]
+        src = self.src["22"]
         lemma = src.split(r"\label{lem:field-fixed-v11}", 1)[1].split(r"\end{proof}", 1)[0]
         compact = " ".join(lemma.split())
         required = (
@@ -124,7 +124,7 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
 
     def test_boundary_crossing_example_changes_index_only_at_boundary(self):
         """For X_s(x)=(1-s)e_1+s*x, the zero crosses |x|=1 at s=1/2."""
-        src = self.src["21"]
+        src = self.src["22"]
         self.assertIn(r"\label{prz:PH-przekroczenie-brzegu-21}", src)
         for parameter in (0.01, 0.25, 0.49, 0.5, 0.51, 0.75, 1.0):
             zero_radius = (1 - parameter) / parameter
@@ -139,7 +139,7 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
 
     def test_double_smoothing_preserves_fixed_points_and_lefschetz(self):
         """Explicit smoothing of the fold preserves local indices and Lefschetz number."""
-        src = self.src["21"]
+        src = self.src["22"]
         proof = src.split(r"\label{thm:PH-boundary-v11}", 1)[1].split(r"\end{proof}", 1)[0]
         compact = " ".join(proof.split())
         for fragment in (
@@ -164,7 +164,7 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
 
     def test_all_environment_nesting_and_reference_closure(self):
         """Environment count alone misses mis-nesting; audit structure sequentially."""
-        for ch in ("21", "22"):
+        for ch in ("22", "23"):
             src = self.src[ch]
             with self.subTest(chapter=ch):
                 starts = re.findall(
@@ -188,7 +188,7 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
                 self.assertFalse(stack, f"Unclosed environments: {stack}")
 
     def test_inward_poincare_hopf_sign_on_balls(self):
-        src = self.src["21"]
+        src = self.src["22"]
         self.assertIn(r"\label{cor:PH-inward-boundary}", src)
         self.assertIn(r"\label{prz:PH-inward-ball}", src)
         for n in range(1, 9):
@@ -198,7 +198,7 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
                 self.assertEqual(det_minus_identity, (-1)**n * 1)
 
     def test_annulus_field_outward_both_boundaries_without_zeros(self):
-        src = self.src["21"]
+        src = self.src["22"]
         self.assertIn(r"\label{prz:PH-annulus-nozeros}", src)
         self.assertIn(r"\label{fig:PH-annulus-field}", src)
         a, b = 1.0, 3.0
@@ -222,7 +222,7 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
 
     def test_at22_dual_cell_boundary_coboundary_grading(self):
         """For sigma<tau, dual incidence implements the signed coboundary."""
-        src = " ".join(self.src["22"].split())
+        src = " ".join(self.src["23"].split())
         for fragment in (
             r"Jeżeli $\tau$ jest kościaną $\sigma$ wymiaru $k+1$",
             r"$[D(\sigma):D(\tau)]=(-1)^{k+1}[\tau:\sigma]$",
@@ -247,7 +247,7 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
                 self.assertEqual(boundary[face], expected)
 
     def test_at22_explicit_coefficients_and_chart_mapping_rule(self):
-        src = " ".join(self.src["22"].split())
+        src = " ".join(self.src["23"].split())
         for fragment in (
             r"Niech $X,Y$ będą lokalnie zwartymi przestrzeniami Hausdorffa,",
             r"$G$ grupą abelową, a $k\ge0$ liczbą całkowitą.",
@@ -267,7 +267,7 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
         self.assertNotIn("Mapa łańcuchowa", src)
 
     def test_disjoint_lines_product_and_direct_sum_distinction(self):
-        src = self.src["22"]
+        src = self.src["23"]
         self.assertIn(r"\label{prz:BM-countable-lines}", src)
         self.assertIn(r"\label{fig:BM-countable-lines}", src)
         self.assertIn(r"\prod_{j\in\N}\Z", src)
@@ -286,17 +286,17 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
         self.assertEqual(sum(n != 0 for n in finite_support), 1)
 
     def test_proper_inclusion_need_not_inject_on_BM(self):
-        src = self.src["22"]
+        src = self.src["23"]
         self.assertIn(r"\label{prz:BM-proper-inclusion-line}", src)
         self.assertIn(r"H_1^{\mathrm{BM}}(\R^2;\Z)", src)
         self.assertIn(r"H^1(\R^2;\Z)=0", src)
         self.assertIn(r"i_*=0", src)
 
     def test_boundary_and_noncompact_hypotheses_remain_explicit(self):
-        src21 = self.src["21"]
+        src21 = self.src["22"]
         self.assertIn(r"p\in\operatorname{int}M", src21)
         self.assertIn(r"\ref{thm:PH-boundary-v11}", src21)
-        src22 = self.src["22"]
+        src22 = self.src["23"]
         self.assertIn("lokalnie zwartą przestrzenią Hausdorffa", src22)
         self.assertIn(r"\mathcal O_M\otimes_{\Z}G", src22)
         self.assertIn("spełniającą drugi aksjomat przeliczalności", src22)

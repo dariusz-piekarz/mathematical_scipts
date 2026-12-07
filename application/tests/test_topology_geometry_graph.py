@@ -29,32 +29,32 @@ class TopologyGeometryGraphTest(unittest.TestCase):
             ("TOP-09", "DG-10", "thm:de-rham"),
             ("DG-10", "TOP-09", "thm:stokes-formy"),
             ("TOP-09", "DG-10", "thm:stokes-formy"),
-            ("DG-18", "TOP-18", "thm:morse-lemma-v10"),
-            ("TOP-18", "DG-18", "thm:lemat-morsea-17"),
-            ("DG-18", "TOP-18", "thm:morse-singular-v10"),
-            ("TOP-18", "DG-18", "thm:homologia-morse-17"),
+            ("DG-18", "TOP-19", "thm:morse-lemma-v10"),
+            ("TOP-19", "DG-18", "thm:lemat-morsea-17"),
+            ("DG-18", "TOP-19", "thm:morse-singular-v10"),
+            ("TOP-19", "DG-18", "thm:homologia-morse-17"),
             ("DG-17", "TOP-11", "thm:poincare-dualnosc-16"),
             ("TOP-11", "DG-17", "thm:poincare-dualnosc-16"),
-            ("DG-15", "TOP-17", "lem:pt-regular-v9"),
-            ("TOP-17", "DG-15", "thm:transwersalny-przeciwobraz"),
-            ("DG-16", "TOP-17", "lem:pt-collapse-v9"),
-            ("TOP-17", "DG-16", "thm:otoczenie-tubularne"),
-            ("DG-17", "TOP-17", "thm:pt-pd-v9"),
-            ("TOP-17", "DG-17", "thm:euler-thom-16"),
-            ("DG-19", "TOP-17", "prop:bordism-group-v9"),
-            ("TOP-17", "DG-19", "def:kobordyzm-18"),
+            ("DG-15", "TOP-18", "lem:pt-regular-v9"),
+            ("TOP-18", "DG-15", "thm:transwersalny-przeciwobraz"),
+            ("DG-16", "TOP-18", "lem:pt-collapse-v9"),
+            ("TOP-18", "DG-16", "thm:otoczenie-tubularne"),
+            ("DG-17", "TOP-18", "thm:pt-pd-v9"),
+            ("TOP-18", "DG-17", "thm:euler-thom-16"),
+            ("DG-19", "TOP-18", "prop:bordism-group-v9"),
+            ("TOP-18", "DG-19", "def:kobordyzm-18"),
             ("DG-20", "TOP-05", "thm:les-pary"),
             ("TOP-05", "DG-20", "prop:acykliczny-hc-19"),
             ("DG-20", "TOP-06", "cor:whitehead-homologiczny"),
             ("TOP-06", "DG-20", "thm:smale-hc-19"),
-            ("TOP-17", "DG-03", "thm:tensor-hom"),
-            ("TOP-20", "DG-18", "ch:teoria-morsea"),
-            ("TOP-23", "DG-03", "thm:tensor-istnienie"),
-            ("TOP-25", "DG-03", "thm:tensor-istnienie"),
-            ("TOP-30", "DG-01", "ch:rozmaitosci"),
-            ("TOP-30", "DG-03", "ch:algebra-tensorowa"),
-            ("TOP-30", "DG-15", "ch:sard-transwersalnosc"),
-            ("TOP-30", "DG-16", "ch:wlozenia-otoczenia"),
+            ("TOP-18", "DG-03", "thm:tensor-hom"),
+            ("TOP-21", "DG-18", "ch:teoria-morsea"),
+            ("TOP-24", "DG-03", "thm:tensor-istnienie"),
+            ("TOP-26", "DG-03", "thm:tensor-istnienie"),
+            ("TOP-31", "DG-01", "ch:rozmaitosci"),
+            ("TOP-31", "DG-03", "ch:algebra-tensorowa"),
+            ("TOP-31", "DG-15", "ch:sard-transwersalnosc"),
+            ("TOP-31", "DG-16", "ch:wlozenia-otoczenia"),
         )
         needed = {doc for source, target, _ in expected for doc in (source, target)}
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
@@ -89,8 +89,8 @@ class TopologyGeometryGraphTest(unittest.TestCase):
                         # These two links have distinct uses (thematic bridge
                         # and a later proof/example). Preserve and verify both.
                         counts = {
-                            ("TOP-18", "DG-18", "thm:homologia-morse-17"): 2,
-                            ("TOP-17", "DG-19", "def:kobordyzm-18"): 2,
+                            ("TOP-19", "DG-18", "thm:homologia-morse-17"): 2,
+                            ("TOP-18", "DG-19", "def:kobordyzm-18"): 2,
                         }
                         self.assertEqual(len(rows), counts.get((source, target, label), 1))
                         for status, owner, entity in rows:
@@ -102,5 +102,5 @@ class TopologyGeometryGraphTest(unittest.TestCase):
                                 "WHERE document_id=? AND name=?", (target, label)
                             ).fetchall(), [(entity,)])
                         self.assertGreaterEqual(edges[(source, target)]["reading"], 1)
-                self.assertEqual(len([e for e in edges if e[0] == "TOP-30"
+                self.assertEqual(len([e for e in edges if e[0] == "TOP-31"
                                       and e[1].startswith("DG-")]), 4)

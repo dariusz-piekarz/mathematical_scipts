@@ -1,4 +1,4 @@
-"""AT-23/24 mathematical audit: sheaves, Laurent residues, perverse IC.
+"""AT-24/25 mathematical audit: sheaves, Laurent residues, perverse IC.
 
 Dependency scope AT-01..24. Math tests check explicit computations,
 historical references and valid locally embedded TikZ assets. Compilation
@@ -20,7 +20,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.files = sorted(AT.glob("0[1-9]-*.tex")) + sorted(
-            f for n in range(10, 25) for f in AT.glob(f"{n:02d}-*.tex")
+            f for n in range(10, 26) for f in AT.glob(f"{n:02d}-*.tex")
         )
         cls.sources = {
             path.name[:2]: path.read_text(encoding="utf-8-sig")
@@ -28,7 +28,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
         }
 
     def test_modular_book_has_all_twenty_four_chapters(self):
-        self.assertEqual(set(self.sources), {f"{n:02d}" for n in range(1, 25)})
+        self.assertEqual(set(self.sources), {f"{n:02d}" for n in range(1, 26)})
         book = BOOK.read_text(encoding="utf-8-sig")
         for file in self.files:
             with self.subTest(file=file.name):
@@ -39,7 +39,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
 
     def test_historical_labels_still_unique(self):
         historical = {
-            "23": (
+            "24": (
                 "ch:snopy-verdier-v12", "def:sheaf-v12",
                 "lem:stalk-exact-v12", "def:jbang-v12",
                 "prop:jbang-sections-v12", "def:sheaf-cohom-v12",
@@ -49,7 +49,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
                 "ex:node-duality-v12", "thm:localization-v12",
                 "thm:p1-twist-v12",
             ),
-            "24": (
+            "25": (
                 "ch:ih-perverse-xiii", "def:pseudomanifold-xiii",
                 "def:perversity-xiii", "def:allowability-xiii",
                 "thm:cone-ih-xiii", "thm:ih-duality-xiii",
@@ -77,7 +77,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
         declared = set(re.findall(
             r"\\label\s*\{([^}]+)\}", "\n".join(self.sources.values())
         ))
-        for chapter in ("23", "24"):
+        for chapter in ("24", "25"):
             refs = re.findall(
                 r"\\(?:ref|eqref|autoref|pageref|nameref)\s*\{([^}]+)\}",
                 self.sources[chapter],
@@ -86,7 +86,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
             self.assertEqual(set(refs) - declared, set())
 
     def test_latex_environments_and_asset_independence(self):
-        for chapter in ("23", "24"):
+        for chapter in ("24", "25"):
             src = self.sources[chapter]
             self.assertEqual(
                 Counter(re.findall(r"\\begin\{([^}]+)\}", src)),
@@ -100,7 +100,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
                 self.assertNotRegex(src, r"\\" + command + r"\s*\{")
 
     def test_consistent_polish_and_no_malformed_emphasis(self):
-        for chapter in ("23", "24"):
+        for chapter in ("24", "25"):
             src = self.sources[chapter]
             self.assertNotRegex(
                 src.lower(),
@@ -111,7 +111,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
 
     def test_at23_derived_open_extension_is_not_inferred_from_exactness(self):
         """Derived compact support needs a comparison theorem, not just exact j!."""
-        src = self.sources["23"]
+        src = self.sources["24"]
         for fragment in (
             r"R\Gamma_c(X,j_!\mathcal G)\simeq R\Gamma_c(U,\mathcal G)",
             r"Nie zakładamy, że $j_!$ zachowuje iniektywność.",
@@ -130,7 +130,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
         self.assertNotIn("przez dokładność $j_!$", src)
 
     def test_at23_standalone_hypotheses_and_polish_chart_mapping_rule(self):
-        src = self.sources["23"]
+        src = self.sources["24"]
         for fragment in (
             r"Niech $k$ będzie ciałem, a $X$ przestrzenią topologiczną.",
             r"$\check H^0(\mathcal U,\mathcal F)\cong\mathcal F(X)$",
@@ -157,7 +157,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
         )
 
     def test_at23_nested_latex_environments_and_closed_refs(self):
-        src = self.sources["23"]
+        src = self.sources["24"]
         starts = re.findall(
             r"\\(?:ref|eqref|autoref|nameref|pageref)\s*\{", src
         )
@@ -176,7 +176,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
         self.assertFalse(stack, f"Unclosed TeX environments: {stack}")
 
     def test_residue_pairing_has_dual_bases_for_all_negative_m(self):
-        src = self.sources["23"]
+        src = self.sources["24"]
         self.assertIn(r"\label{prz:p1-serre-residue}", src)
         self.assertIn(r"\label{fig:p1-serre-residue}", src)
         self.assertIn(r"\node at (3.0,0) {$\langle\cdot,\cdot\rangle$};", src)
@@ -214,7 +214,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
             self.assertGreaterEqual(0, 0)
 
     def test_nodal_sheaf_exact_sequence_at_stalk(self):
-        src = self.sources["24"]
+        src = self.sources["25"]
         self.assertIn(
             r"\label{prz:node-normalization-exact-sequence}", src
         )
@@ -237,7 +237,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
                 self.assertEqual(image, set(range(prime)))
 
     def test_nodal_curve_ordinary_and_intersection_cohomology(self):
-        src = self.sources["24"]
+        src = self.sources["25"]
         self.assertIn(r"H^1(C;k)=k", src)
         self.assertIn(r"IH^1(C;k)=0", src)
         self.assertIn(r"\nu_*k_{\mathbb P^1}[1]", src)
@@ -250,7 +250,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
         )
 
     def test_nodal_normalization_is_small_but_surface_blowup_not(self):
-        src = self.sources["24"]
+        src = self.sources["25"]
         self.assertIn(r"\label{prz:small-node-normalization}", src)
         self.assertIn(r"\ref{cor:small-map-ic-xiii}", src)
         self.assertIn(r"R\nu_*k_{\mathbb P^1}[1]\simeq IC_C(k)", src)
@@ -265,7 +265,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
         self.assertFalse(codimension > 2 * fiber_dimension)
 
     def test_deep_theorems_remain_explicit_dependencies(self):
-        s23, s24 = self.sources["23"], self.sources["24"]
+        s23, s24 = self.sources["24"], self.sources["25"]
         self.assertIn("istnienia $a^!$", s23)
         self.assertIn("Nie dowodzimy tu twierdzenia o rozkładzie", s24)
         self.assertRegex(s24, r"\\emph\{jawnie\s+przyjętymi\}")
@@ -275,7 +275,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
 
 
     def test_at24_audit_i_hypotheses_semismall_proof_and_diagram(self):
-        src = self.sources["24"]
+        src = self.sources["25"]
         for fragment in (
             "na przestrzeniach niezwartych",
             r"$\mathbb D_XIC_X(k)\simeq IC_X(k)$",
@@ -298,7 +298,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
 
 
     def test_at24_all_named_objects_in_key_statements_are_declared(self):
-        src = self.sources["24"]
+        src = self.sources["25"]
         for fragment in (
             "Niech $X$ będzie $n$-wymiarową warstwową",
             r"a $\bar p$ klasyczną perwersyjnością na $X$.",

@@ -1,4 +1,4 @@
-"""AT-17/18 audit regressions: Pontriagin–Thom, bordism and Morse homology.
+"""AT-18/19 audit regressions: Pontriagin–Thom, bordism and Morse homology.
 
 Checks canonical source and theorem labels, tensor-algebra cross-volume links,
 calculations of Stiefel–Whitney numbers and RP2 Morse differentials,
@@ -23,7 +23,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.files = sorted(AT.glob("0[1-9]-*.tex")) + sorted(
-            f for n in range(10, 19) for f in AT.glob(f"{n:02d}-*.tex")
+            f for n in range(10, 20) for f in AT.glob(f"{n:02d}-*.tex")
         )
         cls.text = {
             file.name[:2]: file.read_text(encoding="utf-8-sig")
@@ -31,7 +31,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
         }
 
     def test_book_loads_exactly_the_eighteen_prerequisites(self):
-        self.assertEqual(set(self.text), {f"{i:02d}" for i in range(1, 19)})
+        self.assertEqual(set(self.text), {f"{i:02d}" for i in range(1, 20)})
         book = BOOK.read_text(encoding="utf-8-sig")
         for file in self.files:
             with self.subTest(path=file.name):
@@ -42,7 +42,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
 
     def test_preserve_historical_labels_and_no_duplicates(self):
         historical = {
-            "17": (
+            "18": (
                 "ch:pt-v9", "lem:pt-regular-v9", "lem:pt-collapse-v9",
                 "thm:pt-framed-v9", "cor:pt-stable-v9",
                 "thm:pt-pd-v9", "cor:euler-zero-v9",
@@ -51,7 +51,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
                 "prop:normal-class-v9", "thm:pt-MO-v9",
                 "lem:thom-transversal-v9-audyt",
             ),
-            "18": (
+            "19": (
                 "ch:morse-v10", "thm:morse-lemma-v10",
                 "lem:morse-energy-v10", "prop:morse-dimension-v10",
                 "thm:morse-compact-v10", "def:morse-complex-v10",
@@ -75,7 +75,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
         labels = set(re.findall(
             r"\\label\s*\{([^}]+)\}", "\n".join(self.text.values())
         ))
-        for chapter in ("17", "18"):
+        for chapter in ("18", "19"):
             refs = re.findall(
                 r"\\(?:ref|eqref|pageref|autoref|nameref)\s*\{([^}]+)\}",
                 self.text[chapter],
@@ -83,18 +83,18 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
             # Preserve the actual local dependency set, not an arbitrary
             # minimum count: the revised Morse proofs cite DG-18 directly.
             expected_local = {
-                "17": {
+                "18": {
                     "lem:pt-collapse-v9", "lem:pt-regular-v9",
                     "thm:pt-framed-v9", "thm:pt-pd-v9", "thm:sw-bdy-v9",
                     "prop:bordism-group-v9", "prop:normal-class-v9",
                     "lem:thom-transversal-v9-audyt",
                 },
-                "18": {"thm:morse-compact-v10", "prop:morse-dimension-v10"},
+                "19": {"thm:morse-compact-v10", "prop:morse-dimension-v10"},
             }
             self.assertLessEqual(expected_local[chapter], set(refs))
             self.assertFalse(set(refs) - labels, set(refs) - labels)
             external = re.findall(r"\\atlasref\{(DG-\d{2})::([^}]+)\}", self.text[chapter])
-            self.assertGreaterEqual(len(external), {"17": 7, "18": 10}[chapter])
+            self.assertGreaterEqual(len(external), {"18": 7, "19": 10}[chapter])
             for owner, label in external:
                 files = list(DG.glob(owner[-2:] + "-*.tex"))
                 self.assertEqual(len(files), 1, owner)
@@ -111,10 +111,10 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
             "thm:tensor-hom",
         ):
             self.assertIn(r"\label{" + label + "}", source)
-        self.assertIn(r"\atlasref{DG-03::thm:tensor-hom}", self.text["17"])
-        self.assertIn("03-algebra-tensorowa-i-zewnetrzna.tex", self.text["18"])
-        self.assertIn(r"\href{https://github.com/", self.text["18"])
-        self.assertIn(r"sec:iloczyn-tensorowy", self.text["18"])
+        self.assertIn(r"\atlasref{DG-03::thm:tensor-hom}", self.text["18"])
+        self.assertIn("03-algebra-tensorowa-i-zewnetrzna.tex", self.text["19"])
+        self.assertIn(r"\href{https://github.com/", self.text["19"])
+        self.assertIn(r"sec:iloczyn-tensorowy", self.text["19"])
         morse = (
             DG / "18-teoria-morse-a-punkty-krytyczne-uchwyty-i-przeplyw.tex"
         ).read_text(encoding="utf-8-sig")
@@ -125,7 +125,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
         self.assertIn(r"\label{ch:rachunek-uchwytow}", cobordism)
 
     def test_no_external_graphic_or_source_dependencies(self):
-        for chapter, min_figs in (("17", 2), ("18", 2)):
+        for chapter, min_figs in (("18", 2), ("19", 2)):
             src = self.text[chapter]
             begin = Counter(re.findall(r"\\begin\{([^}]+)\}", src))
             end = Counter(re.findall(r"\\end\{([^}]+)\}", src))
@@ -138,7 +138,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
                 self.assertNotRegex(src, r"\\" + cmd + r"\s*\{")
 
     def test_approved_polish_terms(self):
-        for chapter in ("17", "18"):
+        for chapter in ("18", "19"):
             self.assertNotRegex(
                 self.text[chapter].lower(),
                 r"\btensorowan\w*|\btensorowali\w*"
@@ -147,7 +147,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
 
     def test_pontriagin_thom_mapping_grammar_regressions(self):
         """Prevent malformed inflections caused by replacing 'mapa' with 'odwzorowanie'."""
-        source = self.text["17"]
+        source = self.text["18"]
         for forbidden in (
             r"odwzorowań[ęą]",
             r"\bmapami\b",
@@ -163,7 +163,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
         self.assertIn("homotopijne z odwzorowaniem stałym", source)
 
     def test_product_of_projective_planes_is_nonneutral_in_bordism(self):
-        chapter = self.text["17"]
+        chapter = self.text["18"]
         self.assertIn(r"\label{prz:bordism-rp2-product}", chapter)
         self.assertIn(r"\label{fig:bordism-rp2-product}", chapter)
         self.assertIn(r"\langle w_2(TX)^2,[X]_2\rangle=1", chapter)
@@ -184,7 +184,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
         self.assertIn(r"2[X]=0", chapter)
 
     def test_rp4_has_same_euler_parity_but_distinct_bordism(self):
-        chapter = self.text["17"]
+        chapter = self.text["18"]
         self.assertIn(r"\label{prz:bordism-rp4-versus-rp2-square}", chapter)
         self.assertIn(r"w(TY)=(1+t)^5=1+t+t^4", chapter)
         # Two SW-number vectors (w2²,w4) are linearly independent over F2.
@@ -195,7 +195,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
         self.assertEqual(1 * 1, 1)  # chi(RP2×RP2)=1
 
     def test_pt_basepoint_and_relative_transversality_are_justified(self):
-        source = self.text["17"]
+        source = self.text["18"]
         for token in (
             r"$Q_+\to S^k$",
             r"punktowaną sferą $(S^{n+k},\infty)$",
@@ -213,7 +213,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
     def test_projective_tangent_characteristic_numbers_in_low_dimensions(self):
         """w(T RP^n)=(1+t)^(n+1), with degree truncated at n."""
         from math import comb
-        source = self.text["17"]
+        source = self.text["18"]
         self.assertIn(r"w(T\R P^2)=(1+t)^3=1+t+t^2", source)
         self.assertIn(r"w(TY)=(1+t)^5=1+t+t^4", source)
         for n in range(1, 33):
@@ -249,7 +249,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
         )
 
     def test_pt_euler_zeros_dimensions_and_exact_references(self):
-        source = self.text["17"]
+        source = self.text["18"]
         for fragment in (
             r"Niech $m\ge1$ i $1\le k\le m$.",
             r"Dla $k>m$ zbiór $Z(s)$ jest pusty",
@@ -273,7 +273,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
             source.replace(chart, "", 1).replace(target_chart, "", 1),
             r"\bmapa\b|\bmapy\b|\bmapę\b|\bmapą\b",
         )
-        for chapter in ("17", "18"):
+        for chapter in ("18", "19"):
             src = self.text[chapter]
             starts = re.findall(
                 r"\\(?:ref|eqref|pageref|autoref|nameref)\s*\{", src
@@ -288,7 +288,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
             )
 
     def test_projective_morse_quadratic_flow_is_descending(self):
-        chapter = self.text["18"]
+        chapter = self.text["19"]
         self.assertIn(r"\label{prz:morse-rp2-torsja}", chapter)
         self.assertIn(r"\label{fig:morse-rp2-torsja}", chapter)
         lambdas = (-1.0, 0.0, 3.0)
@@ -304,7 +304,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
         self.assertIn(r"\lambda(p_i)=i", chapter)
 
     def test_morse_compactification_quantifiers_and_handle_extremes(self):
-        chapter = self.text["18"]
+        chapter = self.text["19"]
         for fragment in (
             r"$p,q,r\in\operatorname{Crit}(f)$",
             r"$\lambda(a)-\lambda(b)-1\ge0$",
@@ -326,7 +326,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
 
     def test_morse_theorem_hypotheses_are_self_contained(self):
         """Critical points, dimensions and flow parameters are explicit in statements."""
-        chapter = self.text["18"]
+        chapter = self.text["19"]
         for fragment in (
             r"o wymiarze $n\ge0$",
             r"$\lambda\in\{0,\ldots,n\}$",
@@ -342,7 +342,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
     def test_morse_projective_trajectory_orientation_at_two_intersections(self):
         """Independent signs at both intersections with f=c in RP^2."""
         import math
-        chapter = self.text["18"]
+        chapter = self.text["19"]
         self.assertIn(r"n(p_2,p_1)=-2", chapter)
         self.assertIn(r"n(p_1,p_0)=0", chapter)
         for eigenvalues in ((-1.0, 0.0, 3.0), (1.0, 5.0, 9.0),
@@ -389,7 +389,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
                 )
 
     def test_morse_orientations_are_in_definition_and_terms_are_standard(self):
-        chapter = self.text["18"]
+        chapter = self.text["19"]
         for fragment in (
             r"orientację $W^u(p)$",
             r"Dla $k\in\Z$ niech $CM_k(f,g)$",
@@ -416,7 +416,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
         self.assertNotIn("Iteracja X, rozdział XIX", chapter)
 
     def test_morse_rp2_integral_torsion_calculation(self):
-        chapter = self.text["18"]
+        chapter = self.text["19"]
         self.assertIn(r"\partial_2=2", chapter)
         self.assertIn(r"\partial_1=0", chapter)
         self.assertRegex(chapter, r"HM_1=[^\n]*\\cong\\Z/2\\Z")
@@ -427,7 +427,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
         self.assertEqual({(2*k) % 2 for k in range(-50, 51)}, {0})
 
     def test_morse_rationalization_is_explicit_and_nonredundant(self):
-        chapter = self.text["18"]
+        chapter = self.text["19"]
         self.assertIn(r"CM_*(f,g)\otimes_{\Z}\Q", chapter)
         self.assertIn(r"\Q$ jest płaskim $\Z$-modułem", chapter)
         self.assertIn(r"HM_k(f,g)\otimes_{\Z}\Q", chapter)

@@ -1,4 +1,4 @@
-"""AT-25/26: regression audit of Hodge monodromy and Legendre periods.
+"""AT-26/27: regression audit of Hodge monodromy and Legendre periods.
 
 The source remains 26 independent TeX chapters; diagrams are inline.
 Numerical calculations use only the Python standard library.
@@ -20,13 +20,13 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.paths = sorted(AT.glob("0[1-9]-*.tex")) + sorted(
-            p for n in range(10, 27) for p in AT.glob(f"{n:02d}-*.tex")
+            p for n in range(10, 28) for p in AT.glob(f"{n:02d}-*.tex")
         )
         cls.src = {p.name[:2]: p.read_text(encoding="utf-8-sig")
                    for p in cls.paths}
 
     def test_book_has_all_twenty_six_canonical_chapters(self):
-        self.assertEqual(set(self.src), {f"{n:02d}" for n in range(1, 27)})
+        self.assertEqual(set(self.src), {f"{n:02d}" for n in range(1, 28)})
         book = BOOK.read_text(encoding="utf-8-sig")
         for path in self.paths:
             with self.subTest(path=path.name):
@@ -37,7 +37,7 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
 
     def test_historical_labels_preserved_and_no_duplicates(self):
         historical = {
-            "25": (
+            "26": (
                 "ch:xiv-hodge-monodromia", "lem:cone-complex-xiv",
                 "thm:cone-les-xiv", "ex:derived-not-split-xiv",
                 "prop:hodge-filtration-xiv", "thm:kahler-hodge-xiv",
@@ -45,7 +45,7 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
                 "prop:milnor-stalk-xiv", "ex:node-monodromy-xiv",
                 "thm:a1-monodromy-xiv", "thm:picard-lefschetz-xiv",
             ),
-            "26": (
+            "27": (
                 "ch:xv-vhs-degeneracje", "prop:xv-gm-local",
                 "prop:xv-period-derivative", "thm:xv-vhs-family",
                 "prop:xv-pf-general", "sec:xv-legendre",
@@ -69,7 +69,7 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
         labels = set(re.findall(
             r"\\label\s*\{([^}]+)\}", "\n".join(self.src.values())
         ))
-        for chapter in ("25", "26"):
+        for chapter in ("26", "27"):
             refs = re.findall(
                 r"\\(?:ref|eqref|autoref|pageref|nameref)\s*\{([^}]+)\}",
                 self.src[chapter],
@@ -78,7 +78,7 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
             self.assertEqual(set(refs) - labels, set())
 
     def test_balanced_latex_and_no_external_resources(self):
-        for chapter in ("25", "26"):
+        for chapter in ("26", "27"):
             s = self.src[chapter]
             self.assertEqual(
                 Counter(re.findall(r"\\begin\{([^}]+)\}", s)),
@@ -98,7 +98,7 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
             self.assertNotIn(r"\boxed{", s)
 
     def test_power_map_vanishing_cycles_and_quasi_unipotence(self):
-        s = self.src["25"]
+        s = self.src["26"]
         self.assertIn(r"\label{prz:monodromy-zm-v14}", s)
         self.assertIn(r"\label{fig:monodromy-z3}", s)
         self.assertIn(r"\frac{\xi^m-1}{\xi-1}", s)
@@ -129,7 +129,7 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
         self.assertEqual(a[0][0]*a[1][1]-a[0][1]*a[1][0], 1)
 
     def test_weight_filtration_rank_one_requires_nontriviality(self):
-        s = self.src["26"]
+        s = self.src["27"]
         self.assertIn(r"\label{lem:xv-weights-rank2}", s)
         self.assertIn(r"\subsetneq W_0=W_1", s)
         self.assertIn(r"\subsetneq W_2=V_\Q", s)
@@ -143,7 +143,7 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
         self.assertEqual((N[0][1], N[1][1]), (2, 0))
 
     def test_legendre_wronskian_derivative_at_half(self):
-        src = self.src["26"]
+        src = self.src["27"]
         self.assertIn(r"\label{prz:xv-legendre-wronskian}", src)
         # Hypergeometric u = sum a_n lambda^n.
         # At lambda=1/2: v=i*u(1-lambda), W=-2i*u*u',
@@ -159,7 +159,7 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
         self.assertAlmostEqual(abs(derivative-predicted), 0.0, places=11)
 
     def test_monodromy_base_change_and_filtration(self):
-        src = self.src["26"]
+        src = self.src["27"]
         self.assertIn(r"\label{prz:xv-legendre-weight-explicit}", src)
         self.assertIn(r"\label{fig:xv-legendre-weight-explicit}", src)
         self.assertIn(r"\operatorname{im}N=\ker N=\Q e_0", src)
@@ -170,7 +170,7 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
             self.assertEqual(Tq[1][0], 0)
 
     def test_advanced_dependencies_do_not_become_false_proofs(self):
-        a, b = self.src["25"], self.src["26"]
+        a, b = self.src["26"], self.src["27"]
         self.assertIn("twierdzenia Milnora", a)
         self.assertIn("nie jest unipotentny", a)
         self.assertIn("twierdzenia Schmida", b)
@@ -180,7 +180,7 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
     def test_integral_cyclic_monodromy_and_derived_obstruction(self):
         # For f(z)=z^m the reduced integral homology has rank m-1,
         # and det(I-T)=m.  The cokernel is cyclic of order m.
-        source = self.src["25"]
+        source = self.src["26"]
         self.assertIn(r"\det(I-T|_{\widetilde H_0", source)
         self.assertIn(r"\Z/m\Z", source)
         self.assertIn(r"\mathbb H^3(S^2,K_e)", source)
@@ -209,7 +209,7 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
 
     def test_legendre_unipotent_not_finite_order(self):
         # Base change multiplies N rather than killing it for N != 0.
-        source = self.src["26"]
+        source = self.src["27"]
         self.assertIn(r"T^q=I+qN\ne I", source)
         for q in range(1, 24):
             self.assertNotEqual(((1, 2*q), (0, 1)),
@@ -218,7 +218,7 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
 
     def test_at25_lefschetz_requires_unramified_nodal_model(self):
         """A ramified base change transforms a single Dehn twist into its m-th power."""
-        src = self.src["25"]
+        src = self.src["26"]
         for fragment in (
             r"$\pi(z,w)=zw$",
             r"$zw=s^m$",
@@ -237,7 +237,7 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
                 self.assertNotEqual(Tm, ((1, 1), (0, 1)))
 
     def test_at25_hodge_opposed_filtrations_and_mhs_dependency(self):
-        src = self.src["25"]
+        src = self.src["26"]
         for fragment in (
             r"$G_p=\overline{F^{m-p}V_{\C}}$",
             r"$w=v-u\in F^p$",
@@ -260,7 +260,7 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
 
 
     def test_at25_self_contained_statements_and_ehresmann_fiber(self):
-        source = self.src["25"]
+        source = self.src["26"]
         for fragment in (
             r"Niech $\mathcal A$ będzie kategorią abelową,",
             "Niech $V_{\\Q}$ będzie skończeniewymiarową",
@@ -277,7 +277,7 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
 
 
     def test_at26_complete_geometric_monodromy_hypotheses(self):
-        src = self.src["26"]
+        src = self.src["27"]
         for fragment in (
             r"$p\in\overline S\setminus S$",
             r"$\Delta^*\subset S^{\mathrm{an}}$",
@@ -295,7 +295,7 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
         self.assertNotIn("algebraicznej rodziny\nnad przebitym dyskiem", src)
 
     def test_at26_self_contained_periods_and_hodge_data(self):
-        src = self.src["26"]
+        src = self.src["27"]
         for fragment in (
             r"$\omega\in\Gamma(U,\mathcal H)$ holomorficznym",
             r"$Q(v,w)=(-1)^mQ(w,v)$",
@@ -324,7 +324,7 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
 
 
     def test_at26_audit_iv_explicit_period_basis_and_beta_recurrence(self):
-        src = self.src["26"]
+        src = self.src["27"]
         for fragment in (
             r"$V_\Q=\mathbb V_{\Z,t_0}\otimes_{\Z}\Q$",
             r"$H_1(E_\lambda;\C)$ ma wymiar dwa",
@@ -349,7 +349,7 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
             self.assertIn(name, registry)
             self.assertIn('"' + name + '":', plots)
         self.assertIn("Im z − Im w", plots)
-        self.assertIn(r"$(\Re z,\Im z-\Im w,\Re w)$", self.src["25"])
+        self.assertIn(r"$(\Re z,\Im z-\Im w,\Re w)$", self.src["26"])
 
     def test_at25_vanishing_cycle_and_root_monodromy(self):
         from cmath import exp
