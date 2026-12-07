@@ -80,8 +80,26 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
                 r"\\(?:ref|eqref|pageref|autoref|nameref)\s*\{([^}]+)\}",
                 self.text[chapter],
             )
-            self.assertGreater(len(refs), 4)
+            # Preserve the actual local dependency set, not an arbitrary
+            # minimum count: the revised Morse proofs cite DG-18 directly.
+            expected_local = {
+                "17": {
+                    "lem:pt-collapse-v9", "lem:pt-regular-v9",
+                    "thm:pt-framed-v9", "thm:pt-pd-v9", "thm:sw-bdy-v9",
+                    "prop:bordism-group-v9", "prop:normal-class-v9",
+                    "lem:thom-transversal-v9-audyt",
+                },
+                "18": {"thm:morse-compact-v10", "prop:morse-dimension-v10"},
+            }
+            self.assertLessEqual(expected_local[chapter], set(refs))
             self.assertFalse(set(refs) - labels, set(refs) - labels)
+            external = re.findall(r"\\atlasref\{(DG-\d{2})::([^}]+)\}", self.text[chapter])
+            self.assertGreaterEqual(len(external), {"17": 7, "18": 10}[chapter])
+            for owner, label in external:
+                files = list(DG.glob(owner[-2:] + "-*.tex"))
+                self.assertEqual(len(files), 1, owner)
+                declared = re.findall(r"\\label\s*\{([^}]+)\}", files[0].read_text(encoding="utf-8-sig"))
+                self.assertEqual(declared.count(label), 1, (owner, label))
 
     def test_real_geometry_tensor_chapter_and_canonical_label_reused(self):
         source = (
@@ -93,10 +111,9 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
             "thm:tensor-hom",
         ):
             self.assertIn(r"\label{" + label + "}", source)
-        for chapter in ("17", "18"):
-            self.assertIn("03-algebra-tensorowa-i-zewnetrzna.tex", self.text[chapter])
-            self.assertIn(r"\href{https://github.com/", self.text[chapter])
-        self.assertIn(r"thm:tensor-hom", self.text["17"])
+        self.assertIn(r"\atlasref{DG-03::thm:tensor-hom}", self.text["17"])
+        self.assertIn("03-algebra-tensorowa-i-zewnetrzna.tex", self.text["18"])
+        self.assertIn(r"\href{https://github.com/", self.text["18"])
         self.assertIn(r"sec:iloczyn-tensorowy", self.text["18"])
         morse = (
             DG / "18-teoria-morse-a-punkty-krytyczne-uchwyty-i-przeplyw.tex"
@@ -182,9 +199,11 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
         for token in (
             r"$Q_+\to S^k$",
             r"punktowaną sferą $(S^{n+k},\infty)$",
-            "w zmiennej czasu na kołnierzach końców",
+            "Przez zmianę parametru czasu zapewniamy",
+            "produktowość na kołnierzach końców.",
             r"$\{\infty\}\times[0,1]$",
-            "produktowym przy obu końcach",
+            "produktowo poza oba końce.",
+            "przeciwobrazów końcowych z przedziałami.",
             r"\label{thm:pt-framed-v9}",
         ):
             with self.subTest(token=token):
@@ -239,8 +258,14 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
         ):
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, source)
+        # The stereographic coordinate chart is correctly called "mapa".
+        chart = (
+            "W przestrzeni $S^{n+k}$ używamy mapy\n"
+            r"$S^{n+k}\setminus\{\infty\}\cong\R^{n+k}$;"
+        )
+        self.assertEqual(source.count(chart), 1)
         self.assertNotRegex(
-            source,
+            source.replace(chart, "", 1),
             r"\bmapa\b|\bmapy\b|\bmapę\b|\bmapą\b",
         )
         for chapter in ("17", "18"):
@@ -363,7 +388,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
         for fragment in (
             r"orientację $W^u(p)$",
             r"Dla $k\in\Z$ niech $CM_k(f,g)$",
-            "pustą grupą dla indeksów niewystępujących",
+            "grupą zerową dla indeksów niewystępujących",
             "dla wszystkich $k\in\Z$",
         ):
             with self.subTest(fragment=fragment):
