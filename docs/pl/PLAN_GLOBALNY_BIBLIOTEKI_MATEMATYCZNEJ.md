@@ -57,7 +57,7 @@ P0 w wątku AM ma ścisłą kolejność AM II → AM I → RTPC. FSG i inne rozp
 - **Rdzeń:** Homotopia, homologia i kohomologia przestrzeni, fibracje, ciągi spektralne, klasy charakterystyczne, dualności.
 - **Plan / granice:** 01–03 i 30: skrócić powtórzenia TO/AA/CAT/DG do mostów. Rozdziały 23–28 o snopach i Hodge'u ocenić: formalizm CAT, geometria zespolona/ALG, w AT zastosowania topologiczne. Uzupełnić lub potwierdzić Künnetha, Eilenberga–Zilbera, lokalne współczynniki, dualności Aleksandra i Poincarégo–Lefschetza, spektra.
 - **Audyt:** Raport historyczny AT/DG/AG istnieje; brak pełnego rejestru indywidualnego w standardowym katalogu audytów. [Dokument](../../application/docs/AUDYT_GLOBALNY_AT_DG_AG_ETAP_01_2026-11-20.md).
-- **Stan 07.12.2026:** AT-27 — audyt naprawczy sekcji 1–6, 9 dowodów i 6 przykładów; kolejny zakres 7–10, potem stabilizacja i odbiór. Terminologia AT-12–14 poprawiona; globalne CI, 30 wcześniejszych niepowodzeń aplikacji i ręczny odbiór wykresów otwarte. [Raport](../../audits/algebraic_topology/2026-12-07-AT-27-repair-01-sections-01-06.md).
+- **Stan 07.12.2026:** AT-27 — audyt naprawczy 10/10 sekcji, 14 dowodów i 9 przykładów; następnie czyste odczyty teorii 2+1 i przykładów 1+1. Globalny skaner AT: 0 błędów, 2 ostrzeżenia dotyczące identyfikatorów; 24 niepowodzenia testów AT przed dalszymi korektami, 30 w ostatnim potwierdzonym przebiegu aplikacji. Rewalidacja AT-17, nowe CI i odbiór wykresów otwarte. [Raport](../../audits/algebraic_topology/2026-12-07-AT-27-repair-02-sections-07-10.md).
 - [Aktywny katalog rozdziałów](../../books/pl/algebraic_topology.tex).
 
 ### CAT — Teoria kategorii (48)
