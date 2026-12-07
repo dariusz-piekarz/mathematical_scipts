@@ -356,3 +356,7 @@ AL-18 — przygotowanie migracji (07.12.2026): mapa 10 przesunięć AL-18–27 �
 **AL-22 — nazwa macierzy stowarzyszonej (07.12.2026):** 7 wystąpień poprawiono; wzory, dowody i etykiety zachowane. Reguła globalna w standardzie i CI, odbiór techniczny AL-22 oraz globalny skan pozostałych skryptów otwarte. [Raport](../../audits/linear_algebra/2026-12-07-AL-22-companion-matrix-terminology.md).
 
 **Terminologia macierzy stowarzyszonej — rozszerzenie kontroli:** TS-01, jedno dalsze wystąpienie poprawiono, wszystkie 7 rozdziałów TS przejrzano. Manifest TS i aktualny blob AL-22 w kontroli migracji zaktualizowano; stary blob renumeracji zachowano. Globalny skan CI oczekuje. [Raport](../../audits/terminology/2026-12-07-companion-matrix-AL-TS.md).
+
+**AL-10 — druga stabilizacja korekty AC:** 2/2 zmienione dowody PASS, teoria 2/2, sceptyczny odczyt i CI/PDF otwarte. [Raport](../../audits/linear_algebra/2026-12-07-AL-10-choice-hypotheses-stabilization-02.md).
+
+**AL — globalny audyt zależności niejawnych, etap 11:** AL-16–20, inwentarz 51 dowodów, celowana kontrola łańcuchów, brak wykrytych cykli. Sprawdzono OP-02/16/25 i AA-17; zgłoszono nieaktualny widoczny numer LA-21 w odsyłaczu AA-17 do LA-22 oraz tytuł [Perron]. Postęp krytycznej kontroli 20/28, 19 bez zastrzeżeń matematycznych w kontrolowanych łańcuchach, AL-10 lokalnie otwarty. E3/DG-01 26/28 po zmianach AL-10/22. Następnie AL-21–25 i sceptyczny odczyt AL-10, weryfikacja globalnego skanu terminologii. [Raport](../../audits/linear_algebra/2026-12-07-AL-global-consistency-implicit-dependencies-11.md).
