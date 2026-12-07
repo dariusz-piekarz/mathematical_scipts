@@ -22,7 +22,7 @@ Zachować rozdziały 00–10: pierścienie, geometria afiniczna i rzutowa, osobl
 18. Rodziny płaskie, degeneracje, podstawy deformacji. **05.12.2026: włączono do tomu II po merytorycznym 2+1 i odbiorze E3/DG-01 (13 przykładów, 34 dowody); CI, graf aplikacji i PDF oczekują.**
 19. Odmiany abelowe, jakobiany, izogenie, polaryzacje, odmiany dualne. **05.12.2026: włączono do tomu II po odbiorze merytorycznym (17 przykładów, 53 dowody); formalne E3/DG-01, CI, graf aplikacji i PDF oczekują.**
 20. Grupy algebraiczne, reduktywność, działania i przestrzenie jednorodne.
-21. Geometria toryczna, stożki, wachlarze, wielościany.
+21. Geometria toryczna, stożki, wachlarze, wielościany. **07.12.2026: włączono do tomu II po 2+1; 27 sekcji, 67 dowodów, 8 przykładów. Odbiór techniczny i formalne E3/DG-01 otwarte.**
 
 ## Tom III — geometria zaawansowana
 22. Teoria deformacji i kompleks kotangensowy.
@@ -289,3 +289,5 @@ Najpierw inwentaryzacja sekcji i dowodów obecnych rozdziałów, zwłaszcza 04�
 **Domknięcie drugiej stabilizacji i sceptyczny odbiór przykładów ALG-21, partia 01 (07.12.2026):** lokalny czysty ponowny odczyt §22; pełna stabilizacja 2/2 (8/8 przykładów). Sceptyczny odbiór §6,7,10,14,17, czysty 5/8. Blob `a0556f5ae3927c22fcba22ce0d280fba5a3a9bf5` niezmieniony; 124 unikatowe etykiety, 67 dowodów, 8 przykładów, 12 zależności zachowuje bloby z pierwszej stabilizacji. [Raport](../../audits/algebraic_geometry/2026-12-07-ALG-21-examples-skeptical-01.md). Rejestr DG-01 zaktualizowany. Następnie sceptyczny odbiór §22,25,27, następnie integracja i bramki techniczne. Bez nowych rysunków, CI, PDF i formalnych E3/DG-01.
 
 **Sceptyczny odbiór przykładów ALG-21, partia 02 i zamknięcie (07.12.2026):** §22,25,27 PASS; 8/8 przykładów po 2+1, 27/27 sekcji i 67/67 dowodów zachowane. Blob `a0556f5ae3927c22fcba22ce0d280fba5a3a9bf5` niezmieniony; 12 zależności zgodnych, 124 etykiety. [Raport](../../audits/algebraic_geometry/2026-12-07-ALG-21-examples-skeptical-02.md). Rejestr DG-01 zaktualizowany. Następnie integracja i odbiór techniczny; formalne E3/DG-01 otwarte. Bez rysunków.
+
+**Integracja ALG-21 (07.12.2026):** włączono identyczny odebrany blob `a0556f5ae3927c22fcba22ce0d280fba5a3a9bf5` do tomu II (11/11 rozdziałów); zaktualizowano katalog, manifest, inwentaryzację, rejestry, regresję grafu i dedykowany CI. [Raport](../../audits/algebraic_geometry/2026-12-07-ALG-21-integration.md). Następnie odbiór CI, grafu, PDF i archiwów; formalne E3/DG-01 otwarte. Bez rysunków i zmian tomu I.
