@@ -277,6 +277,7 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                             (source, literal),
                         ).fetchall()
                         expected_counts = {
+                            ("ALG-24", "ALG-20", "ga:def:alg-group-action"): 2,
                             ("ALG-22", "ALG-18", "ga:def:family-higher-deformation"): 2,
                             ("ALG-22", "KAT-09", "cat:ex:kahler-rep"): 2,
                             ("ALG-22", "KAT-25", "cat:def:complex-category"): 2,
