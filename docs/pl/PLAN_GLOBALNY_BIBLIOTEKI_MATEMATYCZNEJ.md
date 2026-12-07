@@ -115,7 +115,7 @@ P0 w wątku AM ma ścisłą kolejność AM II → AM I → RTPC. FSG i inne rozp
 - **Rdzeń:** Przestrzenie wektorowe, formy, tensory, macierze, rozkłady, Grassmanniany, Clifford, spinory.
 - **Plan / granice:** 01–21 rdzeń; 22–28 równania macierzowe i sterowanie jako osobna część, docelowo stosowana algebra/sterowanie przy rozroście; 29–32 geometria algebraiczno-liniowa, DG zastosowania. Nie przepisywać stabilnego materiału. Sprawdzić SVD, QR/LU, jednoczesną diagonalizację i twierdzenie Schura przed ewentualnymi uzupełnieniami.
 - **Audyt:** Raport 23.11: 32 rozdziały, 382/382 dowodów, 320 stron i CI PASS; globalnie zamknięte na kontrolowanej wersji. [Dokument](../../audits/linear_algebra/global_audit/status.md).
-- **Aktualizacja 07.12.2026:** AL-01–25 zachowują formalne E3/DG-01; AL-26 „Macierze dodatnie i rachunek blokowy” włączony po odbiorze merytorycznym 2+1, odbiór techniczny i formalny otwarty. Geometria symplektyczna odroczona do GSK. Szczegóły: [plan AL](plan_algebry_liniowej.md).
+- **Aktualizacja 07.12.2026:** AL-01–26 mają formalne E3/DG-01; AL-26 „Macierze dodatnie i rachunek blokowy” — CI/PDF PASS, 143 regresje PASS, lokalny resolver bez braków. Globalny odbiór spójności otwarty. Kolejny blok według najnowszej decyzji w [planie AL](plan_algebry_liniowej.md): wartości własne, zasady wariacyjne i nierówności macierzowe, bez majoryzacji. Geometria symplektyczna odroczona do GSK.
 - [Aktywny katalog rozdziałów](../../books/pl/linear_algebra.tex).
 
 ### LTM — Logika i teoria mnogości (23)
