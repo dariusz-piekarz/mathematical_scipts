@@ -1,0 +1,8 @@
+# AT-30 — pierwsza stabilizacja §§1–5
+2026-12-07. Blob 976a8bc4f7c5835912176a8ea057e96b743097d6 → bf026c65677788557ed79de3d7d70a5b16b087f9.
+- §1: model derywacji zgodny z DG-01; naprawiono rozpinanie w dowodzie bazy potęgi zewnętrznej przez rozwinięcie czynników w bazie, wieloliniowość i uporządkowanie indeksów. Normalizacja przez wyznacznik zgodna z DG-03; delta_{I,J} daje niezależność. Przypadek k=0 odrębny.
+- §2: doprecyzowano warunek zwartości przecięcia: zwartość jednej i domkniętość drugiej podrozmaitości. Zwarte dyskretne przecięcie jest skończone. Twierdzenie Sarda z DG-15 ma dodatni wymiar celu; przypadek zerowy rozstrzygnięto osobno. Terminologia zanurzenia zgodna z DG-01. Twierdzenie tubularne jest słabszą wersją DG-16. Uramowanie i trywializacja: gładkość odwrotnej macierzy lokalnie, przypadek r=0 trywialny.
+- §3: sprawdzono zgodność czterech przykładów z poprawionymi hipotezami, bez powtórnego przeliczania. Listingi bez zmian; sceptyczny odbiór odrębny.
+- §4: cztery cele odsyłaczy i zakresy źródeł sprawdzone. DG-01 8a02c2470918ae2e6b8ed3adda11e00c2428d0bf; DG-03 206cda331f391b2ae8f46fe23e27796c3f6ac14d; DG-15 40ffa495e4fb898f11b031f73d6390667291f5d7; DG-16 05d1387d7a72b8376d9bed945b36e469bd276824.
+- §5: zapowiedź dalszych kierunków, bez deklaracji ich udowodnienia.
+Wszystkie etykiety, kwalifikowane odsyłacze i listingi zachowane. Pierwszy odczyt stabilizacyjny 5/5 z korektami; przed zaliczeniem czystej stabilizacji konieczny niezależny odczyt poprawionych bloków. Rachunkowy audyt przykładów 4/4 z poprzedniego raportu; sceptyczny odbiór 0/4. CI i PDF nowego źródła otwarte.
