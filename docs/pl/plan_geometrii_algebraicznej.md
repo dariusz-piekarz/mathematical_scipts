@@ -257,3 +257,5 @@ Najpierw inwentaryzacja sekcji i dowodów obecnych rozdziałów, zwłaszcza 04�
 **Sceptyczny odbiór ALG-21, partia 04 (07.12.2026):** sekcje 15–17, 10 dowodów, bez koniecznych poprawek. Blob `c0ad954dfc8c9e705b68f855520ad86467a6a53b`. [Raport](../../audits/algebraic_geometry/2026-12-07-ALG-21-skeptical-04.md). Sceptyczny odczyt: 17/27 sekcji, 40/67 dowodów; stabilizacja 2/2 zachowana. Następnie sekcje 18–21.
 
 **Sceptyczny odbiór ALG-21, partia 05 (07.12.2026):** sekcje 18–21, 10 dowodów, bez koniecznych poprawek. Blob `c0ad954dfc8c9e705b68f855520ad86467a6a53b`. [Raport](../../audits/algebraic_geometry/2026-12-07-ALG-21-skeptical-05.md). Sceptyczny odczyt: 21/27 sekcji, 50/67 dowodów; stabilizacja 2/2 zachowana. Następnie sekcje 22–25.
+
+**Sceptyczny odbiór ALG-21, partia 06 (07.12.2026):** sekcje 22–25, 12 dowodów, bez koniecznych poprawek. Blob `c0ad954dfc8c9e705b68f855520ad86467a6a53b`. [Raport](../../audits/algebraic_geometry/2026-12-07-ALG-21-skeptical-06.md). Sceptyczny odczyt: 25/27 sekcji, 62/67 dowodów; stabilizacja 2/2 zachowana. Następnie sekcje 26–27 i zamknięcie sceptycznego odbioru.
