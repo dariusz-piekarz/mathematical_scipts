@@ -133,3 +133,22 @@ AL-22: pierwsza czysta lokalna stabilizacja trzech ostatnich korekt 1/2; pozosta
 AL-22: druga czysta lokalna stabilizacja trzech ostatnich jednostek 2/2, pozostały zakres 2/2. AL-25: sceptyczny odczyt czysty, merytoryczne 2+1. AL-17–20: formalne E3/DG-01 nadane po bramce standardów 47714439464 PASS; wcześniejsze CI/PDF/listing na zgodnych wejściach zachowane. E3/DG-01: 20/25. [Raport](../../audits/linear_algebra/2026-12-07-AL-22-scoped-stabilization-02-AL-25-skeptical-AL-17-20-acceptance.md). Następnie odrębny sceptyczny odbiór AL-22, wspólny odbiór techniczny i formalny AL-21–25, potem globalny audyt spójności całego AL.
 
 AL-21–25: pełny odbiór merytoryczny 2+1, 27 oznaczonych bloków przykładów, CI AL/TS 47713692959 PASS, standardy 47769412090 PASS, PDF 266 stron (fizyczne 224–266 obejrzane), listing AL-22 wykonany. Formalne E3 i DG-01 25/25 (100%). [Raport](../../audits/linear_algebra/2026-12-07-AL-21-25-final-acceptance.md). Następnie globalny audyt spójności AL-01–25: graf zależności dowodów, odsyłacze, kolejność definicji, duplikaty, notacja i terminologia; pełny resolver aplikacji osobno. Bez ponawiania zaliczonych stabilizacji niezmienionych jednostek.
+
+
+## Rozbudowa AL — 07.12.2026
+
+Decyzja użytkownika: rozpocząć uzgodnioną rozbudowę po odbiorze AL-01–25. Dotychczasowe formalne E3 i DG-01 25/25 zachowane. Globalny odbiór spójności odroczony do zakończenia uzgodnionej rozbudowy zgodnie z AGENTS.md §7. Nowe bloki powstają oddzielnie w `drafts/pl/linear_algebra/`, bez zmiany aktywnych źródeł i numeracji. Przydział tej sesji: wyłącznie szkic liniowej geometrii symplektycznej i plan rozbudowy; nie przejmuje równoległych prac nad aktywnymi rozdziałami. Numery końcowe rozstrzygnąć dopiero przy integracji.
+
+| Kolejność robocza | Zakres | Status |
+|---|---|---|
+| 1 | Liniowa geometria symplektyczna | rozpoczęto inwentaryzację, szkic otwarty |
+| 2 | Macierze dodatnie i rachunek blokowy | oczekuje na inwentaryzację |
+| 3 | Nierówności macierzowe i majoryzacja | oczekuje |
+| 4 | Normy macierzowe i zaburzenia spektralne | oczekuje |
+| 5 | Macierze nieujemne i teoria Perrona–Frobeniusa | oczekuje |
+| 6 | Pary macierzy i postać Kroneckera | oczekuje |
+| 7 | Uzupełnienia AL-10, AL-15 i AL-23 | oczekują; tylko rzeczywiste braki |
+
+Pierwszy blok: AL-09, etykieta `thm:lin9-alternating-normal` (blob 56f2b42851c26ce0d328e40c1a9e1d38e39e79d3), jest właścicielem postaci kanonicznej dowolnej formy naprzemiennej, także w charakterystyce 2. Nie powtarzać dowodu. AL-07: `def:lin7-anihilator`, `thm:lin7-wymiar-anihilatora`; AL-22: ogólne grassmanniany. Sprawdzono celowane wystąpienia w AL-12, AL-22, AL-24, DG-04, TS-06–07 oraz wyniki wyszukiwania kodu na gałęzi domyślnej; brak pełnego przeszukania treści całej gałęzi roboczej i archiwum, więc właściciele dalszych wyników pozostają do potwierdzenia przed ich napisaniem. Inwentaryzacja w toku.
+
+Kolejność szkicu: przestrzenie i bazy symplektyczne; dopełnienia symplektyczne; podprzestrzenie izotropowe, koizotropowe i lagranżowskie; rozszerzanie baz i redukcja; grupa symplektyczna i algebra Liego; grassmannian lagranżowski; twierdzenie Williamsona nad R dla dodatnio określonych macierzy. Najpierw przygotowanie, następnie audyt naprawczy, dwa czyste odczyty i sceptyczny odbiór, odbiór merytoryczny E3/DG-01, integracja i technika. Formalnych statusów nie nadawać przed CI/PDF. Szacunek całej rozbudowy z rozmowy: 113–167 iteracji (orientacyjny, do aktualizacji po inwentaryzacji).
