@@ -16,7 +16,15 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 
+COMPANION_MATRIX = re.compile(
+    r"\bmacierz(?:a|y|e|ą|om|ami|ach)?\s+"
+    r"(?:\\(?:emph|textbf|textit)\{)?towarzysząc(?:a|ą|ej|e|ych|ymi|ym)\b"
+    r"|\btowarzysząc(?:a|ą|ej|e|ych|ymi|ym)\s+macierz(?:a|y|e|ą|om|ami|ach)?\b",
+    re.IGNORECASE,
+)
+
 BANNED = {
+    "macierz stowarzyszona wielomianu (canonical Polish terminology)": COMPANION_MATRIX,
     "rozwłóknienie (canonical Polish terminology)": re.compile(
         r"\bwłóknieni(?:e|a|u|em|om|ami|ach)\b|\bwłóknień\b", flags=re.IGNORECASE),
     "liczby hiperrzeczywiste (canonical Polish terminology)": re.compile(
@@ -87,7 +95,22 @@ def main() -> int:
                         help="base commit of push; compare with current SHA")
     parser.add_argument("--paths", nargs="+", default=None,
                         help="check named paths instead of commit differences")
+    parser.add_argument("--companion-only", action="store_true",
+                        help="audit companion-matrix terminology in all active TeX sources")
     args = parser.parse_args()
+    if args.companion_only:
+        paths = sorted(p for directory in ("chapters/pl", "books/pl", "sources/pl", "drafts/pl", "shared/pl", "latex/pl")
+                       for p in (ROOT / directory).rglob("*.tex"))
+        errors = []
+        for path in paths:
+            source = path.read_text(encoding="utf-8")
+            for match in COMPANION_MATRIX.finditer(source):
+                line = source.count("\n", 0, match.start()) + 1
+                errors.append(f"{path.relative_to(ROOT)}:{line}: {match.group(0)!r}")
+        for error in errors:
+            print("TERM ERROR:", error)
+        print(f"Companion matrix audit: files={len(paths)}; violations={len(errors)}")
+        return int(bool(errors))
     if args.paths is not None:
         paths = [(ROOT / s).resolve() for s in args.paths]
     elif args.all:

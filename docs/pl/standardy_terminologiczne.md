@@ -86,6 +86,11 @@ Zasady przyjęte 21 listopada 2026 r. Obowiązują przy opracowywaniu **wszystki
 - W polskojęzycznej treści matematycznej zamiast rzeczownika „interpolant” i jego odmian stosujemy **„wielomian interpolujący”** oraz odpowiednie formy fleksyjne, gdy obiekt jest wielomianem. Dla innych obiektów używamy właściwej nazwy, np. „funkcja interpolująca” lub „funkcja sklejana interpolująca”.
 - Reguła obowiązuje globalnie w skryptach, tytułach, podpisach, legendach, interaktywnych wykresach, listingach i audytach. Zachowujemy stabilne etykiety, odsyłacze oraz nazwy API bibliotek zewnętrznych. Zmiany wykonujemy kontekstowo.
 
+## Macierz stowarzyszona wielomianu
+
+- Angielskie *companion matrix* nazywamy wyłącznie **macierzą stowarzyszoną wielomianu** (liczba mnoga: „macierze stowarzyszone”). Nie używamy nazwy „macierz towarzysząca” ani jej odmian dla tego pojęcia.
+- Zasada obowiązuje globalnie w skryptach, nagłówkach, podpisach, indeksach, planach i kolejnych audytach. Zachowujemy stabilne etykiety, odsyłacze, angielskie identyfikatory oraz historyczne raporty. Inne znaczenia słowa „towarzyszący” nie podlegają zamianie.
+
 ## Audyty
 
 W każdym audycie sprawdzamy konsekwentnie te terminy w treści, twierdzeniach, przykładach, podpisach rysunków i komentarzach LaTeX, bez naruszania historycznych etykiet odsyłaczy. Terminologia nie może zmieniać poprawnego znaczenia matematycznego.
