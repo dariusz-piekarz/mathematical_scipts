@@ -818,7 +818,8 @@ To jest konkretne naruszenie dokładności.
 \begin{definicja}[Element całkowity]
 Niech $A\subseteq B$ będą pierścieniami przemiennymi.
 Element $b\in B$ jest \emph{całkowity nad $A$},
-gdy istnieją $a_0,\ldots,a_{n-1}\in A$ takie, że
+gdy istnieje liczba całkowita $n\ge1$ i elementy
+$a_0,\ldots,a_{n-1}\in A$ takie, że
 $b^n+a_{n-1}b^{n-1}+\cdots+a_0=0$.
 Wielomian jest tu \emph{moniczny}, czyli współczynnik
 przy $b^n$ jest równy $1$. Rozszerzenie $A\subseteq B$
@@ -840,8 +841,9 @@ równania wielomianowego nic tu nie mówi.
 \label{tw:integrality-module}
 Niech $A\subseteq B$ będą pierścieniami, a $b\in B$.
 Wówczas $b$ jest całkowity nad $A$ wtedy i tylko wtedy,
-gdy podpierścień $A[b]$ jest skończenie generowanym
-$A$-modułem.
+gdy podpierścień $A[b]$, złożony z wartości
+wielomianów nad $A$ w elemencie $b$, jest skończenie
+generowanym $A$-modułem.
 \end{twierdzenie}
 \begin{proof}
 Jeśli $b^n+a_{n-1}b^{n-1}+\cdots+a_0=0$,
@@ -878,6 +880,20 @@ Dzięki macierzy dołączonej nie użyliśmy też dzielenia
 przez wyznacznik, co byłoby niedozwolone w ogólnym
 pierścieniu.
 \end{uwaga}
+
+Przyda się też następująca konsekwencja argumentu
+wyznacznikowego. Jeżeli $A\subseteq D$ i $D$ jest
+skończenie generowanym $A$-modułem, to każdy $z\in D$
+jest całkowity nad $A$: stosujemy ten sam argument
+do mnożenia przez $z$ na $D$, korzystając z tego,
+że $1\in D$ jest kombinacją generatorów modułu.
+Jeżeli $b,c$ są całkowite nad $A$, to $A[b,c]$
+jest skończonym $A$-modułem: potęgi $b$ i $c$
+redukujemy za pomocą ich równań monicznych, więc
+skończenie wiele iloczynów $b^i c^j$ generuje ten
+moduł. W szczególności $b-c$ oraz $bc$ są całkowite
+nad $A$. Zbiór elementów całkowitych w danym
+rozszerzeniu jest zatem podpierścieniem.
 
 \begin{definicja}[Pierścień normalny]
 Niech $A$ będzie dziedziną. Nazywamy ją
@@ -948,6 +964,8 @@ $\sqrt Q=\{a\in A:a^n\in Q\text{ dla pewnego }n\ge1\}$
 jest ideałem pierwszym.
 \end{stwierdzenie}
 \begin{proof}
+Na mocy wcześniejszego twierdzenia o pierwiastniku
+ideału $\sqrt Q$ jest ideałem.
 Załóżmy, że $ab\in\sqrt Q$, czyli
 $(ab)^r=a^rb^r\in Q$ dla pewnego $r\ge1$.
 Jeśli $a\notin\sqrt Q$, to $a^r\notin Q$.
@@ -1008,18 +1026,30 @@ Ideały $(p_i^{e_i})$ są więc parami współmaksymalne.
 Dla dwóch współmaksymalnych ideałów $I,J$
 zachodzi $I\cap J=IJ$: jeśli $z\in I\cap J$
 i $1=i+j$ z $i\in I$, $j\in J$, to
-$z=zi+zj\in IJ$. Indukcja daje
+$z=zi+zj\in IJ$. Dla rodziny parami współmaksymalnych ideałów
+$I_1,\ldots,I_r$ iloczyn $I_1\cdots I_{r-1}$
+jest współmaksymalny z $I_r$: wybieramy
+$a_j\in I_j$, $b_j\in I_r$ z $a_j+b_j=1$,
+a wówczas $a_1\cdots a_{r-1}\equiv1\pmod{I_r}$.
+Można więc indukcyjnie zastosować przypadek dwóch
+ideałów i otrzymać
 $\bigcap_i(p_i^{e_i})=\prod_i(p_i^{e_i})=(f)$,
 a chińskie twierdzenie o resztach daje izomorfizm
 pierścieni ilorazowych.
 
-Jeśli $p_i^{e_i}\mid ab$, to suma wykładników
+W sprawdzeniu prymarności przypadek $a=0$
+jest wykluczony warunkiem $a\notin(p_i^{e_i})$,
+a dla $b=0$ teza jest oczywista. Dla $a,b\ne0$,
+jeśli $p_i^{e_i}\mid ab$, to suma wykładników
 $p_i$ w rozkładzie $a,b$ jest co najmniej $e_i$.
 Jeśli $p_i^{e_i}\nmid a$, to $b$ musi zawierać
 co najmniej jedną kopię czynnika $p_i$.
 Wybierając odpowiednio wysoką potęgę $b$,
 uzyskujemy $p_i^{e_i}\mid b^n$.
-To dowodzi prymarności.
+To dowodzi prymarności. Jeśli $f$ jest jednostką
+($r=0$), przecięcie pustej rodziny ideałów oznacza
+cały pierścień, a pusty iloczyn pierścieni jest
+pierścieniem zerowym; obie równości nadal zachodzą.
 \end{proof}
 
 \begin{uwaga}[Czego nie wolno wywnioskować z przykładu]
@@ -1033,7 +1063,16 @@ noetherowskiego.
 \end{uwaga}
 
 \subsection{Normalizacja Noether: dlaczego skończenie wiele równań ma skończony wymiar?}
-\begin{twierdzenie}[Normalizacja Noether, wersja dla ciał nieskończonych]
+Rodzinę $y_1,\ldots,y_d$ nazywamy algebraicznie
+niezależną nad $k$, jeśli żaden niezerowy wielomian
+nad $k$ w $d$ zmiennych nie znika po podstawieniu
+tej rodziny. Stopień przestępności rozszerzenia
+ciał $K/k$, oznaczany $\operatorname{trdeg}_k K$,
+to moc bazy przestępności, czyli maksymalnej
+rodziny algebraicznie niezależnej, nad którą $K$
+jest algebraiczny.
+
+\begin{twierdzenie}[Lemat normalizacyjny Noether, wersja dla ciał nieskończonych]
 \label{tw:noether-norm}
 Niech $k$ będzie ciałem nieskończonym, a $A$
 niezerową, skończenie generowaną $k$-algebrą,
@@ -1045,7 +1084,9 @@ $k[y_1,\ldots,y_d]\cong k[T_1,\ldots,T_d]$.
 \end{twierdzenie}
 \begin{proof}
 Niech $A=k[a_1,\ldots,a_n]$. Prowadzimy indukcję
-względem liczby generatorów $n$. Jeśli
+względem liczby generatorów $n$. Dla $n=0$
+mamy $A=k$ i wybieramy pustą rodzinę ($d=0$).
+Jeśli
 $a_1,\ldots,a_n$ są algebraicznie niezależne,
 przyjmujemy $d=n$ i te elementy jako $y_i$;
 $A$ jest wtedy wolnym modułem rzędu jeden nad sobą.
@@ -1095,9 +1136,14 @@ Geometrycznie skończenie generowana dziedzina
 $A$ jest skończona nad pierścieniem współrzędnych
 przestrzeni afinicznej pewnego wymiaru $d$.
 W szczególności $\operatorname{trdeg}_k\Frac(A)=d$:
-każdy element $\Frac(A)$ jest algebraiczny nad
-$k(y_1,\ldots,y_d)$, a $y_i$ są algebraicznie
-niezależne. Równość $d=\dim A$ (wymiar Krulla)
+każdy element $A$ jest całkowity nad
+$k[y_1,\ldots,y_d]$ z argumentu wyznacznikowego,
+a więc algebraiczny nad $k(y_1,\ldots,y_d)$.
+Elementy algebraiczne nad ciałem tworzą ciało,
+więc także każdy iloraz elementów $A$ jest
+algebraiczny nad $k(y_1,\ldots,y_d)$.
+Ponieważ $y_i$ są algebraicznie niezależne,
+stanowią bazę przestępności. Równość $d=\dim A$ (wymiar Krulla)
 wymaga ponadto twierdzeń o łańcuchach ideałów
 pierwszych w rozszerzeniach całkowitych
 (własności \emph{going up} i \emph{incomparability});
@@ -1216,6 +1262,10 @@ to $\mathfrak q_1=\mathfrak q_2$.
 \begin{proof}
 Przechodzimy do rozszerzenia całkowitego
 dziedzin $A/\mathfrak p\subseteq B/\mathfrak q_1$.
+Zanurzenie jest dobrze określone i różnowartościowe
+dzięki $\mathfrak q_1\cap A=\mathfrak p$,
+a całkowitość wynika przez redukcję współczynników
+równań monicznych modulo $\mathfrak p$.
 Obraz $\mathfrak q_2$ jest ideałem pierwszym,
 którego kontrakcją w $A/\mathfrak p$ jest zero.
 Gdyby ten obraz zawierał niezerowy element $b$,
@@ -1325,7 +1375,8 @@ Końcowy stopień jest nieujemny, a każdy z $r$ kroków
 zmniejsza stopień o co najmniej jeden, zatem $r\le d$.
 To daje $\dim A\le d$.
 
-Z normalizacji Noether $A$ jest całkowity nad
+Z lematu normalizacyjnego Noether i argumentu
+wyznacznikowego $A$ jest całkowity nad
 $B=k[y_1,\ldots,y_d]$; z wniosku
 \ref{wn:dim-integral} mamy $\dim A=\dim B$.
 Dla pierścienia wielomianów $B$ istnieje łańcuch
@@ -1477,8 +1528,10 @@ wymiar Krulla jeden. Gładkość w $P$ oznacza,
 że przestrzeń styczna, sprzężona do
 $\mathfrak m_P/\mathfrak m_P^2$, ma wymiar jeden.
 Zatem $\mathfrak m_P$ jest główny na mocy
-lematu~\ref{lem:param-local}. Twierdzenie~\ref{tw:dvr}
-kończy dowód. Przywołane utożsamienie wymiaru
+lematu~\ref{lem:param-local}. Ponieważ wymiar pierścienia lokalnego wynosi jeden,
+jego ideał maksymalny jest niezerowy (w przeciwnym
+razie pierścień lokalny byłby ciałem).
+Twierdzenie~\ref{tw:dvr} kończy dowód. Przywołane utożsamienie wymiaru
 przestrzeni stycznej z wymiarem kostycznym
 jest kryterium Jacobiego z rozdziału~\ref{ch:osobliwosci}.
 \end{proof}
