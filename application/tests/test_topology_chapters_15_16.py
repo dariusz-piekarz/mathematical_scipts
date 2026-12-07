@@ -291,7 +291,7 @@ class TopologyChaptersFifteenSixteenAudit(unittest.TestCase):
             r"\varinjlim_{j\ge\max(1,2-k)}",
             r"$\pi_k(HA)=A$",
             "odwzorowania sprzężone są słabymi równoważnościami",
-            "Argument Eckmanna--Hiltona daje ich zgodność i przemienność.",
+            "Argument\nEckmanna--Hiltona daje ich zgodność\ni przemienność.",
         ):
             with self.subTest(expected=expected):
                 self.assertIn(expected, ch)
