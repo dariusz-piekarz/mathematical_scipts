@@ -59,7 +59,7 @@ Poniższa lista pochodzi z `catalog/books.json`. Liczba rozdziałów oznacza poz
 | [Teoria Galois](books/pl/galois_theory.tex) | 16 |
 | [Topologia ogólna](books/pl/general_topology.tex) | 26 (01–26 stabilne) |
 | [Teoria grafów i węzłów](books/pl/graph_and_knot_theory.tex) | 37 |
-| [Algebra liniowa](books/pl/linear_algebra.tex) | 27 (01–27 stabilne) |
+| [Algebra liniowa](books/pl/linear_algebra.tex) | 26 (01–25 odebrane; 26: odbiór techniczny otwarty) |
 
 **Dalszy plan algebry liniowej:** [rozdziały 28–32: realizacje minimalne, grassmanniany, algebry Clifforda, grupy Pin/Spin, spinory i twistory](docs/pl/plan_algebry_liniowej.md). Materiał o Pin/Spin i spinorach przenosimy z DG-04, natomiast twistory opracujemy od podstaw.
 | [Logika matematyczna i teoria mnogości](books/pl/logic_and_set_theory.tex) | 23 |
