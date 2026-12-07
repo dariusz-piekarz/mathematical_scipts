@@ -114,10 +114,16 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
         src = self.sources["23"]
         for fragment in (
             r"R\Gamma_c(X,j_!\mathcal G)\simeq R\Gamma_c(U,\mathcal G)",
-            r"sama dokładność $j_!$ nie dowodzi",
-            r"rezolucjach acyklicznych względem nośników zwartych",
+            r"Nie zakładamy, że $j_!$ zachowuje iniektywność.",
+            r"przedłużenie przez zero z otwartego podzbioru zachowuje",
+            r"a nie przez samą",
+            r"o składnikach acyklicznych względem $\Gamma_c(X,-)$.",
+            r"takie snopy są acykliczne",
+            r"\Gamma_c(X,j_!\mathcal J^q)\cong\Gamma_c(U,\mathcal J^q)$",
             r"R\Gamma_c(X,j_!{-})\simeq",
-            r"który jest dokładny i zachowuje snopy iniektywne",
+            r"Funktor $i_*$ jest dokładny na mocy wzoru na włóknach.",
+            r"Zachowuje też snopy iniektywne:",
+            r"na $Z$, gdzie $i^{-1}$ zachowuje monomorfizmy",
         ):
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, src)
@@ -135,8 +141,10 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
             r"(tutaj $k=\C$)",
             r"Niech $a:X\to\{*\}$ będzie odwzorowaniem do punktu.",
             r"naturalne odwzorowanie",
-            r"w sąsiednich mapach różnią się znakiem stopnia",
-            r"drugoprzeliczalną topologiczną $n$-rozmaitością",
+            r"Zmiana mapy działa na generator przez lokalny",
+            r"stopień, czyli przez znak orientacji:",
+            r"a $M$ topologiczną $n$-rozmaitością bez brzegu,",
+            r"spełniającą drugi aksjomat przeliczalności.",
             r"\section{Rezolucja de Rhama",
         ):
             with self.subTest(fragment=fragment):
@@ -261,7 +269,9 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
         self.assertIn("istnienia $a^!$", s23)
         self.assertIn("Nie dowodzimy tu twierdzenia o rozkładzie", s24)
         self.assertRegex(s24, r"\\emph\{jawnie\s+przyjętymi\}")
-        self.assertIn("twierdzenia B Cartana", s23)
+        self.assertIn("twierdzenie B Cartana", s23)
+        self.assertIn("Stosujemy jawnie zewnętrzne", s23)
+        self.assertIn("Nie wyprowadzamy tych twierdzeń z definicji snopu.", s23)
 
 
     def test_at24_audit_i_hypotheses_semismall_proof_and_diagram(self):
