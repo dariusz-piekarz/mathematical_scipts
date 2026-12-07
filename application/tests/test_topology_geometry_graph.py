@@ -86,15 +86,21 @@ class TopologyGeometryGraphTest(unittest.TestCase):
                             "AND command='atlasref' AND target_label=?",
                             (source, target + "::" + label),
                         ).fetchall()
-                        self.assertEqual(len(rows), 1)
-                        status, owner, entity = rows[0]
-                        self.assertEqual(status, "external_resolved")
-                        self.assertEqual(owner, target)
-                        self.assertIsNotNone(entity)
-                        self.assertEqual(con.execute(
-                            "SELECT entity_id FROM label_occurrences "
-                            "WHERE document_id=? AND name=?", (target, label)
-                        ).fetchall(), [(entity,)])
+                        # These two links have distinct uses (thematic bridge
+                        # and a later proof/example). Preserve and verify both.
+                        counts = {
+                            ("TOP-18", "DG-18", "thm:homologia-morse-17"): 2,
+                            ("TOP-17", "DG-19", "def:kobordyzm-18"): 2,
+                        }
+                        self.assertEqual(len(rows), counts.get((source, target, label), 1))
+                        for status, owner, entity in rows:
+                            self.assertEqual(status, "external_resolved")
+                            self.assertEqual(owner, target)
+                            self.assertIsNotNone(entity)
+                            self.assertEqual(con.execute(
+                                "SELECT entity_id FROM label_occurrences "
+                                "WHERE document_id=? AND name=?", (target, label)
+                            ).fetchall(), [(entity,)])
                         self.assertGreaterEqual(edges[(source, target)]["reading"], 1)
                 self.assertEqual(len([e for e in edges if e[0] == "TOP-30"
                                       and e[1].startswith("DG-")]), 4)
