@@ -44,11 +44,16 @@ jobs:
           candidate=plan["candidate"]
           assert blob(candidate["to"])==candidate["blob"]
           assert not P(candidate["from"]).exists()
-          changed={r["to"]:r["new_blob"] for r in plan["staged_changed_source_blobs"]}
+          changed={r["to"]:r for r in plan["staged_changed_source_blobs"]}
+          assert labels(candidate["to"])==set(candidate["current_label_names"])
+          assert len(candidate["current_label_names"])==candidate["labels"]
           for r in plan["renames"]:
               assert not P(r["from"]).exists()
-              assert blob(r["to"])==changed.get(r["to"],r["blob"])
-              assert labels(r["to"])==set(r["labels"])
+              update=changed.get(r["to"],{})
+              assert blob(r["to"])==update.get("new_blob",r["blob"])
+              added=set(update.get("added_labels",[]))
+              assert not (added & set(r["labels"]))
+              assert labels(r["to"])==set(r["labels"]) | added
           owners={"TOP-"+P(p).name[:2]:labels(p) for p in paths}
           aliases=load("application/config/ALIASY_PO_SCALENIACH.json")["qualified_label_aliases"]
           lookup={(a["old_document"],a["old_label"]):(a["target_document"],a["target_label"]) for a in aliases}
