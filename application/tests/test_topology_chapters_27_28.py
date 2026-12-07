@@ -261,7 +261,7 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
             r"$\pi$ ma stopień $1$",
             r"Dla każdego $k\in\Z$ istnieje addytywny izomorfizm",
             "dla morfizmów",
-            "projektowych jest twierdzeniem o perwersyjnych",
+            "rzutowych jest twierdzeniem o perwersyjnych",
         ):
             with self.subTest(snippet=snippet):
                 self.assertIn(snippet, source)
