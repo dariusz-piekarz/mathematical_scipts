@@ -666,4 +666,4 @@ Po merytorycznym 2+1 i E3/DG-01 zintegrowano nowy AM1-18. Tom ma 37 rozdziałów
 
 **AL — renumeracja 07.12.2026:** macierze dodatnie i rachunek blokowy są teraz AL-16, wartości własne i nierówności AL-17, dawne AL-16–25 mają numery AL-18–27. Szczegóły i odbiór techniczny: [plan AL](plan_algebry_liniowej.md). Wcześniejsze wpisy opisują stan historyczny.
 
-**AL — kolejna renumeracja 07.12.2026:** AL-18 normy macierzowe i uwarunkowanie, dawne AL-18–27 → AL-19–28. Odbiór techniczny otwarty. [Plan AL](plan_algebry_liniowej.md).
+**AL — kolejna renumeracja 07.12.2026:** AL-18 normy macierzowe i uwarunkowanie, dawne AL-18–27 → AL-19–28. Lokalny odbiór techniczny i formalny zakończony: E3/DG-01 28/28, CI 47878875022 PASS, PDF 313 stron. Globalny resolver i audyt spójności pozostają otwarte. [Plan AL](plan_algebry_liniowej.md).
