@@ -25,21 +25,28 @@ Zachować rozdziały 00–10: pierścienie, geometria afiniczna i rzutowa, osobl
 21. Geometria toryczna, stożki, wachlarze, wielościany. **07.12.2026: włączono do tomu II po 2+1; 27 sekcji, 67 dowodów, 8 przykładów. Formalne E3 i DG-01 nadane 07.12.2026; lokalny odbiór zakończony.**
 
 ## Tom III — geometria zaawansowana
-22. Teoria deformacji i kompleks kotangensowy.
-23. Schematy Hilberta i Quot.
-24. Moduli krzywych.
-25. Moduli wiązek wektorowych.
-26. Geometryczna teoria niezmienników (GIT).
-27. Stosy Artina i Deligne'a–Mumforda.
-33. Wyższy program modeli minimalnych i teoria Moriego.
-34. Klasyfikacja osobliwości.
-35. Geometria Fano i Calabiego–Yau.
-36. Geometria enumeratywna i rachunek Schuberta.
-37. Algebraiczna K-teoria.
-38. Kategorie pochodne snopów koherentnych.
-41. Geometria tropikalna.
 
-## Tom IV — geometria arytmetyczna i współczesna
+**Decyzja użytkownika 07.12.2026 (nadrzędna wobec pierwotnego harmonogramu):** bieżącą rozbudowę ALG ograniczyć do trzech rozdziałów części I tomu III. Po ich pełnym odbiorze i globalnym audycie istniejącego ALG (00–24) zakończyć bieżący etap ALG. Nie rozpoczynać dalszych rozdziałów bez nowej decyzji użytkownika. Do rozbudowy wrócić po analizie zespolonej (w tym wielu zmiennych) i geometrii zespolonej.
+
+### Część I — Podstawy zaawansowanej geometrii algebraicznej (aktywny zakres)
+22. Teoria deformacji i kompleks kotangensowy. Nie powielać podstaw deformacji z ALG-18; rozwinąć narzędzia homologiczne, przeszkody i deformacje formalne.
+23. Schematy Hilberta i Quot. Funktory, reprezentowalność, konstrukcje i przestrzenie styczne.
+24. Geometryczna teoria niezmienników (GIT). Ilorazy, linearyzacja, stabilność, kryterium Hilberta–Mumforda; naturalna kontynuacja ALG-20.
+
+Każdy rozdział: szczegółowe dowody i przykłady, audyt naprawczy, stabilizacja 2+1, E3/DG-01, integracja i odbiór techniczny CI/PDF. Partie domyślnie po 4–6 sekcji, bez nowych rysunków na tym etapie. Po ALG-24 globalna kontrola spójności, odsyłaczy, cykliczności dowodowej, duplikatów i archiwów oraz odbiór istniejących tomów; tom III pozostaje otwarty do przyszłej rozbudowy, lecz część I ma być samodzielna. Docelowy zakres bieżącego etapu: 25 rozdziałów (00–24).
+
+### Części II–III — odroczone, zakres do ponownego ustalenia
+- Stosy Artina i Deligne'a–Mumforda.
+- Moduli krzywych i wiązek wektorowych.
+- Program modeli minimalnych, teoria Moriego i klasyfikacja osobliwości.
+- Geometria Fano i Calabiego–Yau.
+- Geometria enumeratywna i rachunek Schuberta.
+- Kategorie pochodne snopów koherentnych.
+- Algebraiczna K-teoria i geometria tropikalna: pierwotne tematy odroczone; do ponownej oceny przydatności, bez zobowiązania do osobnych rozdziałów.
+
+Dawna numeracja planistyczna tematów odroczonych nie jest przydziałem aktywnym. Dawne ALG-26 (GIT) otrzymuje roboczo numer ALG-24 przed utworzeniem źródła; bez renumeracji istniejących rozdziałów 00–21. Numery pozostałych tematów ustalić dopiero przy wznowieniu rozbudowy. Historyczne zapisy niżej pozostają bez zmian.
+
+## Tom IV — geometria arytmetyczna i współczesna (w całości odroczony; dawna numeracja robocza)
 28. Kohomologia étale i algebraiczna grupa podstawowa.
 29. Algebraiczna kohomologia de Rhama.
 30. Kohomologia krystaliczna.
