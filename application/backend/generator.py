@@ -371,6 +371,7 @@ def project_files(con:sqlite3.Connection, modules:list[str], entities:list[str],
     references=[]
     external:dict[str,set[str]]=defaultdict(set)
     globally_missing=[]
+    prefixed_rewrites={}
     for m,p in parts.items():
         for a,b in p['spans']:
             for row in con.execute('SELECT target_label,target_document,status,offset,line,command FROM references_tex WHERE source_document=? AND offset>=? AND offset<?',(m,a,b)):
@@ -378,7 +379,18 @@ def project_files(con:sqlite3.Connection, modules:list[str], entities:list[str],
                 if row['command'] == 'atlasref':
                     references.append({'source':m,'target_label':label,'target_module':target,'status':'reading' if target else row['status']})
                     continue
-                if label in output_labels:
+                # DA imports AA with xr-hyper's AA- prefix. The index resolves
+                # the literal through a curated alias; generated aux files contain
+                # the original label, not the source book's import prefix.
+                if m.startswith('DA-') and label.startswith('AA-') and target and target.startswith('AA-'):
+                    actual=label[3:]
+                    if output_labels.get(actual)==target:
+                        status='internal'
+                        prefixed_rewrites[label]=actual
+                    else:
+                        status='external';external[target].add(actual)
+                        prefixed_rewrites[label]=f'ext-{target}-'+actual
+                elif label in output_labels:
                     status='internal'
                 elif target is not None:
                     status='external';external[target].add(label)
@@ -389,6 +401,7 @@ def project_files(con:sqlite3.Connection, modules:list[str], entities:list[str],
         raise GenerationError('Nierozwiązane etykiety: '+', '.join(x['label'] for x in globally_missing[:10]))
     if len(external)>MAX_EXTERNAL_MODULES: raise GenerationError('Zbyt wiele referencji zewnętrznych.')
     labels_to_rewrite={lab:(f'ext-{module}-'+lab) for module,labs in external.items() for lab in labs}
+    labels_to_rewrite.update(prefixed_rewrites)
     # External labels are prefixed in xr-hyper, avoiding same-module collisions in fragment mode.
     def rewrite_tex_refs(content:str)->str:
         def sub(m:re.Match)->str:

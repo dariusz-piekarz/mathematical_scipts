@@ -8,13 +8,13 @@ x=s.symbols("x", positive=True)
 ROOT=Path(__file__).resolve().parents[2]
 NAMES={
 43:"differential_algebra/01-ciala-rozniczkowe-derywacje-i-rozszerzenia.tex",
-44:"differential_algebra/02-twierdzenie-liouvillea-o-calkowaniu-elementarnym.tex",
-45:"differential_algebra/03-kryteria-hiperwykladnicze-i-calki-nieelementarne.tex",
-46:"differential_algebra/04-rozszerzenia-picarda-vessiota-i-rozniczkowa-teoria-galois.tex",
-47:"differential_algebra/05-algorytmy-rischa-i-kovacica.tex",
-48:"differential_algebra/06-wymierna-galaz-kovacica-dla-potencjalow-wymiernych.tex",
-49:"differential_algebra/07-kwadratowy-przypadek-algorytmu-kovacica.tex",
-50:"differential_algebra/08-trzeci-przypadek-kovacica-i-skonczone-grupy-galois.tex",
+44:"differential_algebra/03-twierdzenie-liouvillea-o-calkowaniu-elementarnym.tex",
+45:"differential_algebra/04-kryteria-hiperwykladnicze-i-calki-nieelementarne.tex",
+46:"differential_algebra/05-rozszerzenia-picarda-vessiota-i-rozniczkowa-teoria-galois.tex",
+47:"differential_algebra/06-algorytmy-rischa-i-kovacica.tex",
+48:"differential_algebra/07-wymierna-galaz-kovacica-dla-potencjalow-wymiernych.tex",
+49:"differential_algebra/08-kwadratowy-przypadek-algorytmu-kovacica.tex",
+50:"differential_algebra/09-trzeci-przypadek-kovacica-i-skonczone-grupy-galois.tex",
 }
 
 def rational_square(z):

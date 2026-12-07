@@ -26,10 +26,13 @@ jobs:
           counts={"files":0,"path_hits":0,"qualified_hits":0,"number_hits":0}
           print("REVISION",subprocess.check_output(["git","rev-parse","HEAD"]).decode().strip())
           for a in p["renames"]:
-              blob=subprocess.check_output(["git","rev-parse","HEAD:"+a["from"]]).decode().strip()
-              assert blob==a["blob"], (a["from"],blob)
-              assert not pathlib.Path(a["to"]).exists(),a["to"]
-          src=p["draft"]["path"]
+              integrated=p["stage"].startswith("integrated") or p["stage"].startswith("accepted")
+              current=a["to"] if integrated else a["from"]
+              absent=a["from"] if integrated else a["to"]
+              blob=subprocess.check_output(["git","rev-parse","HEAD:"+current]).decode().strip()
+              assert blob==a["blob"], (current,blob)
+              assert not pathlib.Path(absent).exists(),absent
+          src=p["draft"]["target"] if p["stage"].startswith(("integrated","accepted")) else p["draft"]["path"]
           assert subprocess.check_output(["git","rev-parse","HEAD:"+src]).decode().strip()==p["draft"]["blob"]
           data=pathlib.Path(src).read_bytes()
           print("DRAFT_MANIFEST",hashlib.sha256(data).hexdigest(),len(data))

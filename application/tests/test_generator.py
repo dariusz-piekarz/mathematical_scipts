@@ -31,6 +31,15 @@ class GeneratorTests(unittest.TestCase):
         self.assertTrue(files['aux/ALG-05.tex'].startswith(b'%'))
         self.assertEqual(report['source_sha256']['ALG-09'],self.con.execute('SELECT sha256 FROM documents WHERE id=?',('ALG-09',)).fetchone()[0])
 
+    def test_da_aa_prefixed_reference_generation(self):
+        files,report=project_files(self.con,['DA-02'],[],'DA')
+        self.assertIn(r'\ref{ext-AA-09-aa:def:pierscien}',files['rozdzialy/DA-02.tex'].decode())
+        self.assertIn(r'\externaldocument[ext-AA-09-]{aux/AA-09}',files['main.tex'].decode())
+        self.assertIn(r'\label{aa:def:pierscien}',files['aux/AA-09.tex'].decode())
+        self.assertNotIn(r'\ref{ext-AA-09-AA-aa:def:pierscien}',files['rozdzialy/DA-02.tex'].decode())
+        files,_=project_files(self.con,['DA-02','AA-09'],[],'DA i AA')
+        self.assertIn(r'\ref{aa:def:pierscien}',files['rozdzialy/DA-02.tex'].decode())
+
     def test_fragment_not_entire_chapter(self):
         eid='ALG-09/proof/0004'
         files,report=project_files(self.con,[],[eid],'Proba')
@@ -124,10 +133,10 @@ class GeneratorTests(unittest.TestCase):
         expected = dict.fromkeys(bt, 'AA-07')
         expected.update({
             "eq:trace-norm": "DA-01",
-            "eq:liouville": "DA-02",
-            "eq:hyperexp": "DA-03",
-            "eq:elliptic-liouville": "DA-03",
-            "eq:airy-riccati": "DA-04",
+            "eq:liouville": "DA-03",
+            "eq:hyperexp": "DA-04",
+            "eq:elliptic-liouville": "DA-04",
+            "eq:airy-riccati": "DA-05",
         })
         self.assertEqual(len(expected), 55)
         self.assertFalse(self.con.execute(
@@ -186,10 +195,10 @@ class GeneratorTests(unittest.TestCase):
     def test_historical_galois_labels_resolve_in_differential_algebra(self):
         targets = {
             'eq:trace-norm':'DA-01',
-            'eq:liouville':'DA-02',
-            'eq:hyperexp':'DA-03',
-            'eq:elliptic-liouville':'DA-03',
-            'eq:airy-riccati':'DA-04',
+            'eq:liouville':'DA-03',
+            'eq:hyperexp':'DA-04',
+            'eq:elliptic-liouville':'DA-04',
+            'eq:airy-riccati':'DA-05',
         }
         for label, module in targets.items():
             with self.subTest(label=label):
