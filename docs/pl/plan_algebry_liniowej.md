@@ -137,20 +137,25 @@ AL-21–25: pełny odbiór merytoryczny 2+1, 27 oznaczonych bloków przykładów
 
 ## Rozbudowa AL — 07.12.2026
 
-Decyzja użytkownika: rozpocząć uzgodnioną rozbudowę po odbiorze AL-01–25. Dotychczasowe formalne E3 i DG-01 25/25 zachowane. Globalny odbiór spójności odroczony do zakończenia uzgodnionej rozbudowy zgodnie z AGENTS.md §7. Nowe bloki powstają oddzielnie w `drafts/pl/linear_algebra/`, bez zmiany aktywnych źródeł i numeracji. Przydział tej sesji: wyłącznie szkic liniowej geometrii symplektycznej i plan rozbudowy; nie przejmuje równoległych prac nad aktywnymi rozdziałami. Numery końcowe rozstrzygnąć dopiero przy integracji.
+Decyzja użytkownika: rozpocząć uzgodnioną rozbudowę po odbiorze AL-01–25. Dotychczasowe formalne E3 i DG-01 25/25 zachowane. Globalny odbiór spójności odroczony do zakończenia uzgodnionej rozbudowy zgodnie z AGENTS.md §7. Nowe bloki powstają oddzielnie w `drafts/pl/linear_algebra/`, bez zmiany aktywnych źródeł i numeracji. Przydział tej sesji: plan rozbudowy oraz następny odrębny szkic macierzy dodatnich i rachunku blokowego; przydział szkicu symplektycznego zwolniony i odroczony do GSK. Nie przejmuje równoległych prac nad aktywnymi rozdziałami. Numery końcowe rozstrzygnąć dopiero przy integracji.
 
 | Kolejność robocza | Zakres | Status |
 |---|---|---|
-| 1 | Liniowa geometria symplektyczna | rozpoczęto inwentaryzację, szkic otwarty |
-| 2 | Macierze dodatnie i rachunek blokowy | oczekuje na inwentaryzację |
-| 3 | Nierówności macierzowe i majoryzacja | oczekuje |
-| 4 | Normy macierzowe i zaburzenia spektralne | oczekuje |
-| 5 | Macierze nieujemne i teoria Perrona–Frobeniusa | oczekuje |
-| 6 | Pary macierzy i postać Kroneckera | oczekuje |
-| 7 | Uzupełnienia AL-10, AL-15 i AL-23 | oczekują; tylko rzeczywiste braki |
+| — | Liniowa geometria symplektyczna | odroczona do GSK; szkic zachowany, poza zakresem rozbudowy AL |
+| 1 | Macierze dodatnie i rachunek blokowy | następna partia: inwentaryzacja |
+| 2 | Nierówności macierzowe i majoryzacja | oczekuje |
+| 3 | Normy macierzowe i zaburzenia spektralne | oczekuje |
+| 4 | Macierze nieujemne i teoria Perrona–Frobeniusa | oczekuje |
+| 5 | Pary macierzy i postać Kroneckera | oczekuje |
+| 6 | Uzupełnienia AL-10, AL-15 i AL-23 | oczekują; tylko rzeczywiste braki |
 
 Pierwszy blok: AL-09, etykieta `thm:lin9-alternating-normal` (blob 56f2b42851c26ce0d328e40c1a9e1d38e39e79d3), jest właścicielem postaci kanonicznej dowolnej formy naprzemiennej, także w charakterystyce 2. Nie powtarzać dowodu. AL-07: `def:lin7-anihilator`, `thm:lin7-wymiar-anihilatora`; AL-22: ogólne grassmanniany. Sprawdzono celowane wystąpienia w AL-12, AL-22, AL-24, DG-04, TS-06–07 oraz wyniki wyszukiwania kodu na gałęzi domyślnej; brak pełnego przeszukania treści całej gałęzi roboczej i archiwum, więc właściciele dalszych wyników pozostają do potwierdzenia przed ich napisaniem. Inwentaryzacja w toku.
 
 Kolejność szkicu: przestrzenie i bazy symplektyczne; dopełnienia symplektyczne; podprzestrzenie izotropowe, koizotropowe i lagranżowskie; rozszerzanie baz i redukcja; grupa symplektyczna i algebra Liego; grassmannian lagranżowski; twierdzenie Williamsona nad R dla dodatnio określonych macierzy. Najpierw przygotowanie, następnie audyt naprawczy, dwa czyste odczyty i sceptyczny odbiór, odbiór merytoryczny E3/DG-01, integracja i technika. Formalnych statusów nie nadawać przed CI/PDF. Szacunek całej rozbudowy z rozmowy: 113–167 iteracji (orientacyjny, do aktualizacji po inwentaryzacji).
 
 Iteracja 1: zapisano [szkic symplektyczny](../../drafts/pl/linear_algebra/geometria-symplektyczna.tex) w commicie f28518ff84b222fd287e42593455484ee0b8d327 (blob 425694200349e70b07c72bc7bd633ad757f8595d). Dwie sekcje, trzy definicje, trzy dowody, dwa przykłady, 11 etykiet. Kontrola lokalna zagnieżdżenia środowisk, unikatowości etykiet i celów odsyłaczy pozytywna; brak kompilacji, audytów stabilizacyjnych i formalnego odbioru. Przed kolejnymi sekcjami dokończyć wyszukiwanie właścicieli wyników w aktywnych i archiwalnych źródłach w zakresie typów podprzestrzeni, przedłużania baz i redukcji. Następnie przygotować te sekcje, z uwzględnieniem charakterystyki 2 oraz przypadku zerowymiarowego. Aktywne AL-01–25 bez zmian.
+
+
+### Zmiana zakresu — odroczenie geometrii symplektycznej (07.12.2026)
+
+Zgodnie z kierunkiem wskazanym przez użytkownika liniową geometrię symplektyczną pozostawić do opracowania skryptu GSK (Geometria symplektyczna i kontaktowa), zgodnie z istniejącym planem globalnym. AL-09 pozostaje właścicielem ogólnej teorii form naprzemiennych i ich postaci kanonicznej. Zachować w całości nieodebrany [szkic](../../drafts/pl/linear_algebra/geometria-symplektyczna.tex), blob `163f01f433539e5fbececc5ab461e95a6b00b849`, commit `236dd1c25846d95b4c37bbc9536a7baadb6d0555`: pięć sekcji, cztery definicje, sześć dowodów, dwa przykłady, 18 etykiet. Druga partia obejmuje podprzestrzenie izotropowe, koizotropowe i lagranżowskie, rozszerzanie baz oraz liniową redukcję. Nie przenosić ani nie integrować teraz szkicu; przy rozpoczęciu GSK uzgodnić zależności AL, zachować etykiety, dokończyć materiał i przeprowadzić pełną ścieżkę audytową. Brak stabilizacji, kompilacji i formalnych statusów szkicu. Następny zakres AL: inwentaryzacja macierzy dodatnich i rachunku blokowego, w szczególności dopełnienia Schura, iloczynu Hadamarda i porządku Löwnera. Dotychczasowe statusy AL-01–25 pozostają bez zmian. Orientacyjny szacunek zakresu AL po odroczeniu pierwszego bloku: 99–147 iteracji, do weryfikacji po inwentaryzacji.
