@@ -142,12 +142,12 @@ Decyzja użytkownika: rozpocząć uzgodnioną rozbudowę po odbiorze AL-01–25.
 | Kolejność robocza | Zakres | Status |
 |---|---|---|
 | — | Liniowa geometria symplektyczna | odroczona do GSK; szkic zachowany, poza zakresem rozbudowy AL |
-| 1 | Macierze dodatnie i rachunek blokowy | AL-26; formalne E3 i DG-01, CI/PDF PASS |
-| 2 | Wartości własne, zasady wariacyjne i nierówności macierzowe | oczekuje; bez majoryzacji i macierzy stochastycznych |
-| 3 | Normy macierzowe i zaburzenia spektralne | oczekuje |
-| 4 | Macierze nieujemne i teoria Perrona–Frobeniusa | oczekuje |
-| 5 | Pary macierzy i postać Kroneckera | oczekuje |
-| 6 | Uzupełnienia AL-10, AL-15 i AL-23 | oczekują; tylko rzeczywiste braki |
+| 1 | Macierze dodatnie i rachunek blokowy | AL-16 (dawne AL-26); formalne E3 i DG-01, CI/PDF PASS |
+| 2 | Wartości własne, zasady wariacyjne i nierówności macierzowe | AL-17; formalne E3 i DG-01, CI/PDF PASS; bez majoryzacji i stochastyki |
+| 3 | Normy macierzowe i uwarunkowanie | szkic przewidziany jako AL-18; bez odrębnej teorii zaburzeń widma |
+| 4 | Macierze nieujemne i twierdzenie Perrona | AL-17, sekcje 17.8–17.9; E3/DG-01 i CI/PDF PASS; zakres ograniczony do uzgodnionych hipotez |
+| 5 | Pary macierzy i postać Kroneckera | poza aktualnie zatwierdzonym zakresem |
+| 6 | Uzupełnienia tensorowe i Clifforda | AL-10/11/15/23 przed renumeracją; odebrane formalnie, obecny AL-25 dla Clifforda |
 
 Pierwszy blok: AL-09, etykieta `thm:lin9-alternating-normal` (blob 56f2b42851c26ce0d328e40c1a9e1d38e39e79d3), jest właścicielem postaci kanonicznej dowolnej formy naprzemiennej, także w charakterystyce 2. Nie powtarzać dowodu. AL-07: `def:lin7-anihilator`, `thm:lin7-wymiar-anihilatora`; AL-22: ogólne grassmanniany. Sprawdzono celowane wystąpienia w AL-12, AL-22, AL-24, DG-04, TS-06–07 oraz wyniki wyszukiwania kodu na gałęzi domyślnej; brak pełnego przeszukania treści całej gałęzi roboczej i archiwum, więc właściciele dalszych wyników pozostają do potwierdzenia przed ich napisaniem. Inwentaryzacja w toku.
 
@@ -324,3 +324,5 @@ AL-17 — druga stabilizacja Perrona (07.12.2026): 2/2 sekcje, 2/2 dowody PASS; 
 AL-17 — sceptyczny odbiór Perrona (07.12.2026): 2/2 sekcje, 2/2 dowody i 1/1 nowy przykład PASS; zakończone teoria 2+1 i przykłady 1+1. Pięć blobów zależności zgodnych, TeX niezmieniony. Bez ponownego przeliczania przykładu. Następnie PDF, resolver i formalne E3/DG-01. [Raport](../../audits/linear_algebra/2026-12-07-AL-17-perron-skeptical-01.md).
 
 AL-17 — odbiór techniczny i formalny Perrona (07.12.2026): CI AL/TS 47864374498, notacja 47864374490, terminologia 47864374494 PASS. PDF 308 stron, artefakt 16079736633; strony 220–222 sprawdzone wizualnie. Pięć blobów zależności zgodnych, końcowe logi bez niezdefiniowanych odsyłaczy i overfull. E3/DG-01 lokalnie przywrócone; globalne audyty pozostają odłożone. [Raport](../../audits/linear_algebra/2026-12-07-AL-17-perron-technical-acceptance.md).
+
+AL — normy macierzowe i uwarunkowanie (07.12.2026): przygotowano czterosekcyjny szkic z czterema dowodami, przewidziany od razu za AL-17 jako docelowy AL-18 (zachować identyfikatory przy późniejszej migracji dawnych AL-18–27). Zależności: AL-07, AL-15, AL-17; wykorzystano SVD i nierówność śladową von Neumanna, bez powielania ich dowodów. Bez przykładów, rysunków, majoryzacji, stochastyki i odrębnych zaburzeń spektralnych. Aktywne źródła i rejestry 27/27 niezmienione. Następnie audyt naprawczy całego szkicu, 2+1 teorii, integracja i renumeracja, technika. [Szkic](../../drafts/pl/linear_algebra/normy-macierzowe-i-uwarunkowanie.tex), [raport](../../audits/linear_algebra/2026-12-07-AL-matrix-norms-preparation-01.md).
