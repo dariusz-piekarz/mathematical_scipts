@@ -2,6 +2,8 @@
 
 **Obowiązująca procedura i aktualność:** [AGENTS.md](../../AGENTS.md) określa aktualne zasady audytów, stabilizacji, integracji i CI/PDF. Dawne instrukcje proceduralne oraz datowane statusy poniżej są zapisem historycznym; nie ustanawiają dodatkowych bramek ani nie zastępują aktualnych rejestrów [E3](../../catalog/example_detail_audit.json) i [DG-01](../../catalog/global_detail_audit.json). Aktualną numerację i aktywne źródła należy ustalać z katalogu książek. Zachować szczególne zatwierdzone wymagania tematyczne i techniczne, o ile nie kolidują z nowszymi decyzjami.
 
+**Wielkość partii audytowych ALG (decyzja użytkownika 07.12.2026):** odczyty naprawcze, stabilizacyjne i sceptyczne prowadzić domyślnie po 4–6 sekcji na iterację, zamiast po 2–3. Krótsza partia jest dopuszczalna przy domknięciu zakresu, ponownym odczycie lokalnych poprawek lub wyjątkowo obszernym materiale (z uzasadnieniem). Zachować pełny rygor 2+1, aktualne przydziały i dowody pokrycia niezmienionych jednostek.
+
 Zatwierdzony 26.11.2026. Realizacja dopiero po ukończeniu podstawowych tomów i ich audytów. Numeracja robocza, nie zmienia obecnego katalogu.
 
 ## Tom I — klasyczna geometria algebraiczna
