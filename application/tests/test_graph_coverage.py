@@ -358,12 +358,16 @@ class GraphCoverageTest(unittest.TestCase):
             ("ALG-04", "AA-39", "aa:def:krull-dimension"),
             ("ALG-04", "AA-37", "aa:tw:transcendence-degree"),
             ("ALG-02", "LA-11", "cor:lin11-wielomiany"),
-            ("AA-17", "LA-21", "thm:lin19-frobenius"),
+            ("AA-17", "LA-22", "thm:lin19-frobenius"),
             ("AA-18", "LA-10", "thm:lin10-baza"),
             ("AA-18", "ALG-04", "tw:lokalizacja-plaska"),
             ("LA-29", "ALG-02", "def:projective-space"),
         )
-        needed = {canonical_owner(item) for source, target, _ in expected for item in (source, target)}
+        def current_target(target, label):
+            # LA-22 here is the present Frobenius chapter, not historical TS-01.
+            return target if label == 'thm:lin19-frobenius' else canonical_owner(target)
+
+        needed = {canonical_owner(source) for source, _, _ in expected} | {current_target(target, label) for _, target, label in expected}
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "pl"
@@ -385,7 +389,7 @@ class GraphCoverageTest(unittest.TestCase):
             with closing(sqlite3.connect(db)) as con, con:
                 edges = {(e["source"], e["target"]): e for e in graph_coverage(con)["edges"]}
                 for original_source, original_target, label in expected:
-                    source, target = canonical_owner(original_source), canonical_owner(original_target)
+                    source, target = canonical_owner(original_source), current_target(original_target, label)
                     with self.subTest(source=source, target=target, label=label):
                         rows = con.execute(
                             "SELECT status,target_document,target_entity "

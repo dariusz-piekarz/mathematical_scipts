@@ -1,4 +1,4 @@
-"""Independent LA-18 regression: characteristic/minimal polynomials in F2 and F3.
+"""Independent LA-19 regression: characteristic/minimal polynomials in F2 and F3.
 
 Exhausts all 512 matrices of size 3 over F2 and checks 500 seeded matrices
 over F3. Checks Cayley-Hamilton, m_T | chi_T, the split squarefree

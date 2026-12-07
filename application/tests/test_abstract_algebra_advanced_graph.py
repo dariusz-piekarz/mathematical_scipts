@@ -27,7 +27,7 @@ class AdvancedAlgebraGraphTest(unittest.TestCase):
         # These two sources now use the current qualified chapter IDs.
         # Preserve historical owner lookup for the reused AA/LA identifiers.
         current_literals = {
-            ("AA-52", "LA-31", "prz:lin31-spin3"): "LA-26::prz:lin31-spin3",
+            ("AA-52", "LA-31", "prz:lin31-spin3"): "LA-27::prz:lin31-spin3",
             ("LA-31", "AA-52", "aa:st:binary-quaternions"): "AA-26::aa:st:binary-quaternions",
         }
         needed = {canonical_owner(doc) for source, target, _ in expected for doc in (source, target)}
