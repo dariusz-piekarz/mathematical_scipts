@@ -24,6 +24,12 @@ class AdvancedAlgebraGraphTest(unittest.TestCase):
             ("AA-52", "LA-31", "prz:lin31-spin3"),
             ("LA-31", "AA-52", "aa:st:binary-quaternions"),
         )
+        # These two sources now use the current qualified chapter IDs.
+        # Preserve historical owner lookup for the reused AA/LA identifiers.
+        current_literals = {
+            ("AA-52", "LA-31", "prz:lin31-spin3"): "LA-26::prz:lin31-spin3",
+            ("LA-31", "AA-52", "aa:st:binary-quaternions"): "AA-26::aa:st:binary-quaternions",
+        }
         needed = {canonical_owner(doc) for source, target, _ in expected for doc in (source, target)}
         needed.update(canonical_owner("AA-%02d" % n) for n in range(1, 73))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
@@ -49,16 +55,17 @@ class AdvancedAlgebraGraphTest(unittest.TestCase):
                 edges = {(e["source"], e["target"]): e for e in graph_coverage(con)["edges"]}
                 for original_source, original_target, label in expected:
                     source, target = canonical_owner(original_source), canonical_owner(original_target)
+                    literal = current_literals.get((original_source, original_target, label), original_target + "::" + label)
                     with self.subTest(source=source, target=target, label=label):
                         rows = con.execute(
                             "SELECT status,target_document,target_entity "
                             "FROM references_tex WHERE source_document=? "
                             "AND command='atlasref' AND target_label=?",
-                            (source, original_target + "::" + label),
+                            (source, literal),
                         ).fetchall()
                         self.assertEqual(len(rows), 1)
                         status, owner, entity = rows[0]
-                        self.assertEqual(status, reference_status(original_target + "::" + label, target))
+                        self.assertEqual(status, reference_status(literal, target))
                         self.assertEqual(owner, target)
                         self.assertIsNotNone(entity)
                         self.assertEqual(con.execute(
