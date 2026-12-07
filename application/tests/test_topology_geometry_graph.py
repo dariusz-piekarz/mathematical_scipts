@@ -86,11 +86,12 @@ class TopologyGeometryGraphTest(unittest.TestCase):
                             "AND command='atlasref' AND target_label=?",
                             (source, target + "::" + label),
                         ).fetchall()
-                        # These two links have distinct uses (thematic bridge
-                        # and a later proof/example). Preserve and verify both.
+                        # These links have distinct uses (thematic bridge
+                        # and a later proof/example). Preserve and verify each.
                         counts = {
                             ("TOP-19", "DG-18", "thm:homologia-morse-17"): 2,
                             ("TOP-18", "DG-19", "def:kobordyzm-18"): 2,
+                            ("TOP-18", "DG-16", "thm:otoczenie-tubularne"): 2,
                         }
                         self.assertEqual(len(rows), counts.get((source, target, label), 1))
                         for status, owner, entity in rows:
