@@ -22,6 +22,9 @@ do $\Q$; przy lokalnych obliczeniach analitycznych jawnie
 używamy też $\C$ lub $\Z$.
 
 \section{Kompleksy, odwzorowania stożkowe i trójkąty wyróżnione}
+Kanoniczny formalizm opisano w
+\atlasref{KAT-25::cat:def:derived-category}{KAT-25: kategoria pochodna}.
+Tutaj przypominamy konwencje potrzebne do zastosowań snopowych.
 \begin{definicja}[Kompleks kohomologiczny]
 Niech $\mathcal A$ będzie kategorią abelową. Kompleks
 kohomologiczny $A^\bullet$ jest rodziną obiektów
@@ -57,10 +60,19 @@ w $\mathcal A$. Wówczas operator
 $d_{\operatorname{Cone}(f)}$ spełnia $d^2=0$.
 \end{lemat}
 \begin{proof}
-Dla $(b,a)\in B^i\oplus A^{i+1}$ otrzymujemy
-$d^2(b,a)=(d_B^2b+d_Bf(a)-f(d_Aa),d_A^2a)$.
-Pierwszy i ostatni składnik znikają, a środkowe znoszą się,
-gdyż $f$ jest morfizmem kompleksów, tj. $d_Bf=fd_A$.
+W kategorii abelowej zapis składowych oznacza macierz
+morfizmów względem sumy prostej. Iloczyn kolejnych macierzy
+różniczek wynosi
+\[
+\begin{pmatrix}d_B^{i+1}&f^{i+2}\\0&-d_A^{i+2}\end{pmatrix}
+\begin{pmatrix}d_B^i&f^{i+1}\\0&-d_A^{i+1}\end{pmatrix}
+=
+\begin{pmatrix}
+0&d_B^{i+1}f^{i+1}-f^{i+2}d_A^{i+1}\\0&0
+\end{pmatrix}.
+\]
+Wyraz pozadiagonalny znika na mocy warunku morfizmu kompleksów.
+Zob. \atlasref{KAT-25::cat:prop:cone-complex}{KAT-25: stożek jako kompleks}.
 \end{proof}
 
 \begin{twierdzenie}[Długi ciąg stożka]
@@ -79,10 +91,14 @@ gdy $\operatorname{Cone}(f)$ jest acykliczny.
 \begin{proof}
 Rzut na drugi czynnik daje krótki ciąg dokładny kompleksów
 $0\to B^\bullet\to\operatorname{Cone}(f)\to A^\bullet[1]\to0$.
-Z konstrukcji homomorfizmu łączącego otrzymujemy
-$H^{i+1}(A)\to H^{i+1}(B)$ równe, z przyjętą konwencją
-znaku, $H^{i+1}(f)$: istotnie reprezentant $(0,a)$
-klasy z $H^i(A[1])$ ma różniczkę $(f(a),0)$.
+Włączenie pierwszego składnika i rzut na drugi są
+morfizmami kompleksów, a dokładność zachodzi w każdym stopniu.
+Identyfikacja $H^i(A[1])=H^{i+1}(A)$ zachowuje cykle
+i kobrzegi. Morfizm łączący jest $H^{i+1}(f)$ na mocy
+\atlasref{KAT-25::cat:thm:cone-les}{KAT-25: długi ciąg stożka};
+dowód w dowolnej kategorii abelowej wykorzystuje morfizm
+z obiektu cykli do stożka o składowych $(0,a)$
+i różniczkę o składowych $(fa,0)$.
 Długi ciąg krótkiego ciągu kompleksów jest dokładnie
 ciągiem z tezy. Jeśli $H^i(f)$ są izomorfizmami,
 dokładność wymusza $H^i(\operatorname{Cone}(f))=0$.
@@ -95,9 +111,14 @@ i surjektywność wszystkich $H^i(f)$.
 Dla morfizmu kompleksów $\Z\xrightarrow{\cdot m}\Z$
 (skupionych w stopniu $0$) stożek ma w stopniach
 $-1,0$ grupy $\Z,\Z$ i różniczkę będącą mnożeniem
-przez $m$. Dla $m\neq0$ jego jedyną niezerową kohomologią
-jest $H^0\cong\Z/m\Z$. W ten sposób obiekt ilorazowy
-można odtworzyć z morfizmu, nie wybierając rozszczepienia.
+przez $m\in\Z$. Mamy
+$H^{-1}=\ker(\cdot m)$ oraz $H^0=\Z/m\Z$.
+Dla $m\ne0$ jądro jest zerowe; dla $m=\pm1$ także iloraz
+jest zerowy, więc stożek jest acykliczny. Dla $m=0$
+obie grupy są izomorficzne z $\Z$.
+Jeśli $m\ne0$, projekcja w stopniu $0$ na $\Z/m\Z$
+oraz morfizm zerowy w stopniu $-1$ tworzą quasi-izomorfizm
+do kompleksu ilorazowego skupionego w stopniu $0$.
 \end{przyklad}
 
 \begin{definicja}[Kategoria pochodna]
@@ -108,8 +129,9 @@ kompleksów w $\mathcal A$ przez utożsamienie morfizmów
 quasi-izomorfizmów} oznaczamy $D(\mathcal A)$ i nazywamy
 kategorią pochodną. $D^b(\mathcal A)$ oznacza pełną
 podkategorię obiektów o ograniczonej kohomologii.
-W tej kategorii obrazy trójkątów stożkowych są
-\emph{trójkątami wyróżnionymi}.
+W tej kategorii trójkąty izomorficzne z obrazami
+trójkątów stożkowych są \emph{trójkątami wyróżnionymi}.
+Zob. \atlasref{KAT-25::cat:cor:derived-triangulated}{KAT-25: struktura triangulowana}.
 \end{definicja}
 \begin{uwaga}[Co pozostaje poza rachunkiem elementarnym?]
 Sama definicja lokalizacji nie zapewnia automatycznie
@@ -123,9 +145,17 @@ z dosłownym krótkim ciągiem snopów.
 
 \section{Funktory pochodne i dlaczego nie wystarczają snopy \texorpdfstring{$R^qf_*$}{Rq f*}}
 \begin{definicja}[Pochodny obraz prosty i hiperkohomologia]
-Niech $f:X\to Y$ będzie ciągłym odwzorowaniem
+Niech $k$ będzie ciałem, $f:X\to Y$ ciągłym odwzorowaniem
 lokalnie zwartych przestrzeni, a $\mathcal F^\bullet$
 kompleksem snopów $k$-przestrzeni wektorowych na $X$.
+Kompleks $I^\bullet$ jest $K$-iniektywny, gdy każdy
+morfizm z kompleksu acyklicznego do $I^\bullet$ jest
+homotopijny z zerem, zob.
+\atlasref{KAT-25::cat:def:k-projective-injective}{KAT-25: rezolucje K-iniektywne}.
+Korzystamy z istnienia takich rezolucji dla kategorii
+snopów (twierdzenie Spaltensteina o rezolucjach kompleksów)
+i z \atlasref{KAT-25::cat:thm:total-derived-functor}{KAT-25: funktory pochodne},
+które zapewnia niezależność wyniku od wyboru rezolucji.
 Wybieramy quasi-izomorfizm
 $\mathcal F^\bullet\to I^\bullet$ do kompleksu
 $K$-iniektywnego. Definiujemy
@@ -151,18 +181,29 @@ $E_2^{p,q}=H^p(Y,R^qf_*\mathcal F)
 \end{twierdzenie}
 \begin{proof}[Źródło twierdzenia]
 Kompozycja $\Gamma(Y,-)\circ f_*$ jest równa
-$\Gamma(X,-)$. Twierdzenie o ciągu spektralnym
-złożenia funktorów pochodnych (wraz z warunkiem
-acykliczności obrazów rezolucji iniektywnych)
-daje wskazaną stronę $E_2$ i jej zbieżność.
-Sama konstrukcja stożka nie zastępuje tego
-twierdzenia o rezolucjach.
+$\Gamma(X,-)$. Oba funktory są lewostronnie dokładne,
+a kategorie snopów grup abelowych mają dostatecznie wiele
+obiektów iniektywnych. Funktor $f_*$ jest prawym sprzężeniem
+dokładnego funktora $f^{-1}$ (dokładność sprawdzamy na włóknach).
+Jeśli $\mathcal I$ jest iniektywny, to przedłużanie
+morfizmów do $f_*\mathcal I$ wzdłuż monomorfizmu wynika
+przez sprzężenie z przedłużania do $\mathcal I$
+wzdłuż obrazu tego monomorfizmu przez $f^{-1}$.
+Zatem $f_*\mathcal I$ jest iniektywny, w szczególności
+acykliczny względem $\Gamma(Y,-)$.
+Twierdzenie Grothendiecka o ciągu spektralnym złożenia
+funktorów daje więc wskazaną stronę $E_2$.
+Ponieważ $p,q\ge0$, w każdym stopniu całkowitym jest
+skończenie wiele składników filtracji, co zapewnia zbieżność
+do $H^{p+q}(X,\mathcal F)$. Stosujemy tu twierdzenie
+o ciągu spektralnym złożenia jako wynik zewnętrzny.
 \end{proof}
 \begin{uwaga}[Dane kohomologiczne nie określają obiektu]
 W kategorii pochodnej nie jest na ogół prawdą, że
 $K\simeq\bigoplus_qH^q(K)[-q]$.
 Taki rozkład może być blokowany przez nietrywialne
-morfizmy łączące w trójkątach truncacji.
+morfizmy łączące w trójkątach obcięć kanonicznych
+(\atlasref{KAT-25::cat:thm:canonical-truncation-triangle}{KAT-25: trójkąt obcięć}).
 Dlatego obliczenie samych $R^qf_*\mathcal F$ nie dowodzi
 rozkładu $Rf_*\mathcal F$; to właśnie istotna treść
 twierdzenia z rozdziału~\ref{ch:ih-perverse-xiii}.
@@ -171,10 +212,14 @@ twierdzenia z rozdziału~\ref{ch:ih-perverse-xiii}.
 \begin{przyklad}[Te same snopy kohomologii, różne obiekty pochodne]
 \label{ex:derived-not-split-xiv}
 Niech $X=S^2$, a $\Q_X$ będzie snopem stałym.
-Standardowa identyfikacja
+Morfizm z $\Q_X$ do snopu $\mathcal G$ jest określony
+przez obraz sekcji $1$, więc
+$\operatorname{Hom}(\Q_X,\mathcal G)=\Gamma(X,\mathcal G)$.
+Rezolucja iniektywna daje
 $\operatorname{Hom}_{D(X;\Q)}(\Q_X,\Q_X[2])
-\cong H^2(S^2;\Q)\cong\Q$
-pozwala wybrać niezerowy morfizm
+\cong H^2(X,\Q_X)$. Na sferze kohomologia snopu stałego
+zgadza się z kohomologią singularną, zatem
+$H^2(X,\Q_X)\cong\Q$. Pozwala to wybrać niezerowy morfizm
 $e:\Q_X\to\Q_X[2]$.
 Zdefiniujmy $K_e=\operatorname{Cone}(e)[-2]$.
 Z długiego ciągu stożka wynika, że jedynymi
@@ -182,12 +227,17 @@ niezerowymi snopami kohomologii $K_e$ są
 $H^0(K_e)\cong\Q_X$ i $H^1(K_e)\cong\Q_X$.
 Dla $e=0$ otrzymujemy
 $K_0\simeq\Q_X\oplus\Q_X[-1]$.
-Dla $e\ne0$ trójkąt
-$\Q_X\to K_e\to\Q_X[-1]\xrightarrow{e[-1]}\Q_X[1]$
-nie jest rozszczepiony, ponieważ jego morfizm łączący
-jest niezerowy. Jest to trójkąt standardowej truncacji
-$K_e$, więc $K_e$ nie jest izomorficzny z sumą
-$\Q_X\oplus\Q_X[-1]$.
+Dla $e\ne0$ przesunięcie i obrót trójkąta stożka dają
+trójkąt
+$\Q_X\to K_e\to\Q_X[-1]\xrightarrow{-e[-1]}\Q_X[1]$
+(przy konwencji obrotu z minusem).
+Pierwszy obiekt ma kohomologię tylko w stopniu $0$,
+ostatni przed przesunięciem łączącym tylko w stopniu $1$.
+Zatem przez charakterystykę obcięć kanonicznych jest to
+trójkąt obcięć $K_e$ dla granicy $0$.
+Dla sumy $\Q_X\oplus\Q_X[-1]$ odpowiedni trójkąt
+ma zerowy morfizm łączący; naturalność obcięć wyklucza
+izomorfizm tej sumy z $K_e$.
 Widzimy dwa obiekty z izomorficznymi snopami
 kohomologii, lecz różnymi klasami izomorfizmu
 w kategorii pochodnej.
@@ -197,9 +247,15 @@ Niech $e$ będzie generatorem $H^2(S^2;\Q)$. Po zastosowaniu
 $R\Gamma(S^2,-)$ do trójkąta
 $\Q_{S^2}\to K_e\to\Q_{S^2}[-1]\to\Q_{S^2}[1]$
 łączący homomorfizm
-$H^1(S^2;\Q_{S^2}[-1])\to H^2(S^2;\Q_{S^2})$
-jest mnożeniem przez niezerowy skalar w~$\Q$, a więc
-izomorfizmem $\Q\to\Q$. Długi ciąg daje dokładnie
+$\mathbb H^1(S^2,\Q_{S^2}[-1])\to H^2(S^2;\Q)$
+wysyła klasę $1$ na klasę $-e$, przez działanie
+morfizmu łączącego na pochodnych sekcjach globalnych.
+Jest więc izomorfizmem $\Q\to\Q$.
+Pozostałe grupy dwóch skrajnych kompleksów są skupione
+odpowiednio w stopniach $0,2$ oraz $1,3$.
+Dokładność daje izomorfizmy w stopniach $0,3$,
+a w stopniach $1,2$ jądro i kojądro powyższego
+izomorfizmu są zerowe. Długi ciąg daje dokładnie
 $\mathbb H^0(S^2,K_e)\cong\mathbb H^3(S^2,K_e)\cong\Q$
 oraz zanik w pozostałych stopniach. Natomiast dla $e=0$
 mamy $K_0\simeq\Q_{S^2}\oplus\Q_{S^2}[-1]$, skąd
@@ -235,8 +291,9 @@ a $V_{\C}=V_{\Q}\otimes_{\Q}\C$.
 Dla czystej struktury Hodge'a wagi $m$ na $V_{\Q}$
 z filtracją $F^\bullet$ zachodzi
 $V_{\C}=F^pV_{\C}\oplus\overline{F^{m-p+1}V_{\C}}$
-dla każdego $p\in\Z$. Odwrotnie, malejąca skończona
-filtracja $F^\bullet V_{\C}$ spełniająca te równości
+dla każdego $p\in\Z$. Odwrotnie, malejąca filtracja $F^\bullet V_{\C}$
+równa $V_{\C}$ dla dostatecznie małych indeksów i zerowa
+dla dostatecznie dużych indeksów, spełniająca te równości,
 określa jednoznacznie strukturę Hodge'a wagi $m$ przez
 $V^{p,q}=F^pV_{\C}\cap\overline{F^qV_{\C}}$
 dla $p+q=m$.
@@ -285,9 +342,9 @@ H^k(M;\C)=\bigoplus_{p+q=k}H^{p,q}(M),
 \]
 gdzie $\Omega_M^p$ jest snopem holomorficznych $p$-form.
 Ponadto $\overline{H^{p,q}(M)}=H^{q,p}(M)$.
-Jeżeli $M$ jest gładką zespoloną odmianą projektową,
-to $H^k(M;\Q)$ z tym rozkładem jest czystą
-strukturą Hodge'a wagi $k$.
+W szczególności $H^k(M;\Q)$ z tym rozkładem jest czystą
+strukturą Hodge'a wagi $k$. Dotyczy to również każdej
+gładkiej zespolonej odmiany rzutowej.
 \end{twierdzenie}
 \begin{proof}[Dowód z jawnie wskazanymi twierdzeniami analitycznymi]
 Na rozmaitości zespolonej formy zespolone rozkładają
@@ -311,21 +368,32 @@ Twierdzenie Dolbeaulta identyfikuje przestrzeń
 form $\bar\partial$-harmonicznych typu $(p,q)$
 z $H^q(M,\Omega_M^p)$.
 Sprzężenie form harmonicznych zamienia typy
-$(p,q)$ i $(q,p)$. Dla rozmaitości projektowej
-istnienie metryki Kählerowskiej jest klasycznym
-wynikiem geometrycznym. Zatem wszystkie warunki
-definicji struktury Hodge'a są spełnione.
+$(p,q)$ i $(q,p)$. Ponieważ zwarta rozmaitość gładka ma typ homotopijny
+skończonego kompleksu CW, zmiana współczynników daje
+$H^k(M;\Q)\otimes_{\Q}\C\cong H^k(M;\C)$,
+przy czym sprzężenie jest sprzężeniem względem tej struktury
+racjonalnej. Zatem warunki definicji struktury Hodge'a
+są spełnione. Gładka odmiana rzutowa jest zwarta
+i Kählerowska: ograniczamy do niej metrykę
+Fubiniego--Study'ego z przestrzeni rzutowej.
 \end{proof}
 
 \begin{przyklad}[Prosta rzutowa i krzywa eliptyczna]
-Na $\mathbb P^1$ niezerowe grupy Hodge'a to
+Ponieważ $\mathbb P^1$ jest homeomorficzna z $S^2$,
+jej kohomologia zespolona ma wymiar $1$ w stopniach $0,2$
+i znika w pozostałych. W wymiarze zespolonym $1$
+jedyny możliwy typ w stopniu $2$ to $(1,1)$.
+Niezerowe grupy Hodge'a to
 $H^{0,0}(\mathbb P^1)\cong\C$ oraz
 $H^{1,1}(\mathbb P^1)\cong\C$; w szczególności
 $H^1(\mathbb P^1;\C)=0$.
 Jeżeli $E=\C/\Lambda$ jest krzywą eliptyczną,
 to $H^1(E;\C)=H^{1,0}(E)\oplus H^{0,1}(E)$,
-oba składniki są jednowymiarowe: reprezentują je
-odpowiednio klasy form $\dd z$ i $\dd\bar z$.
+oba składniki są jednowymiarowe: formy $\dd z$ i
+$\dd\bar z$ schodzą na iloraz przez kratę $\Lambda$.
+Są harmoniczne dla płaskiej metryki na torusie
+i niezerowe, więc ich klasy są niezerowe.
+Ponieważ torus ma $b_1=2$, wyczerpują cały rozkład.
 W stopniu drugim mamy $H^{1,1}(E)\cong\C$.
 Stąd $h^{p,q}=h^{q,p}$, a $b_1(E)=2$.
 \end{przyklad}
@@ -340,13 +408,18 @@ jest parzyste dla każdego $r\ge0$.
 Dla $p+q=2r+1$ nie zachodzi $p=q$, więc
 składniki $H^{p,q}$ i $H^{q,p}$ tworzą rozłączne
 pary tej samej liczby wymiarów. Sumowanie po
-wszystkich parach daje parzysty wymiar $H^{2r+1}(M;\C)$.
+wszystkich parach daje parzysty wymiar $H^{2r+1}(M;\C)$,
+równy wymiarowi $H^{2r+1}(M;\Q)$ dzięki zmianie współczynników.
 \end{proof}
 
 \section{Ciąg spektralny Hodge'a--de Rhama i jego zakres}
 Niech $X$ będzie gładką zespoloną odmianą algebraiczną.
-Filtracja ``głupia'' $F^p\Omega_X^\bullet=
-\Omega_X^{\ge p}$ prowadzi do ciągu spektralnego
+Filtracja według stopnia form
+$F^p\Omega_X^\bullet=\Omega_X^{\ge p}$ (obcięcie naiwne:
+wyrazy w stopniach poniżej $p$ są zerowe) jest filtracją
+przez podkompleksy. Jej iloraz $F^p/F^{p+1}$ to
+$\Omega_X^p[-p]$. Ciąg spektralny skończonej filtracji
+po zastosowaniu pochodnych sekcji globalnych daje
 \[
 E_1^{p,q}=H^q(X,\Omega_X^p)
 \Longrightarrow\mathbb H^{p+q}(X,\Omega_X^\bullet).
@@ -367,12 +440,31 @@ E_1^{p,q}=H^q(X,\Omega_X^p)
 degeneruje na stronie $E_1$.
 \end{twierdzenie}
 \begin{proof}[Zakres]
-Dla odmian projektowych nad $\C$ jest to konsekwencja
-rozkładu Hodge'a i zgodności filtracji Dolbeaulta.
-W ogólnym gładkim właściwym przypadku stosuje się
-odpowiednie twierdzenie analityczne lub algebraiczne.
-Nie utożsamiamy tej degeneracji z dowolnym
-ciągiem spektralnym dla przestrzeni osobliwych.
+Dla odmian rzutowych nad $\C$ twierdzenie GAGA
+porównuje kohomologię koherentnych snopów form algebraicznych
+i analitycznych. Algebraiczne twierdzenie de Rhama
+Grothendiecka porównuje hiperkohomologię kompleksu
+z kohomologią singularną. Rozkład z Twierdzenia~
+\ref{thm:kahler-hodge-xiv} daje w każdym stopniu $n$
+równość
+\[
+\sum_{p+q=n}\dim_{\C} E_1^{p,q}
+=\dim_{\C}H^n(X^{\mathrm{an}};\C).
+\]
+Przejście na kolejną stronę zastępuje każdy składnik
+jądrem różniczki modulo obraz poprzedniej różniczki,
+więc jego wymiar nie wzrasta. Gdyby jakakolwiek
+różniczka była niezerowa, suma wymiarów w jej stopniu
+źródłowym zmalałaby ściśle, sprzecznie z powyższą
+równością i zbieżnością skończonej filtracji.
+Stąd degeneracja na $E_1$.
+Dla ogólnych gładkich właściwych odmian nad $\C$
+przyjmujemy twierdzenie o degeneracji w charakterystyce
+zerowej jako wynik zewnętrzny (Deligne--Illusie,
+\emph{Relèvements modulo $p^2$ et décomposition du complexe
+de de Rham}, Invent. Math. 89, 1987).
+Nie utożsamiamy tej degeneracji z dowolnym ciągiem
+spektralnym dla przestrzeni osobliwych.
 \end{proof}
 
 \section{Mieszane struktury Hodge'a i osobliwa krzywa węzłowa}
