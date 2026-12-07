@@ -512,7 +512,7 @@ def invariants(r):
   \node[font=\footnotesize,align=center] at (5.5,-0.55)
     {schemat: cały dzielnik $E$\ jest ściągany do $p$};
 \end{tikzpicture}
-\par\smallskip\small Rysunek poglądowy: $E$ jest zespoloną krzywą projektową,
+\par\smallskip\small Rysunek poglądowy: $E$ jest zespoloną krzywą rzutową,
 a nie okręgiem w przestrzeni rzeczywistej.
 \end{center}
 
@@ -525,8 +525,21 @@ Rozdmuchanie początku w $\C^2$ ma model
 \]
 Nad początkiem włókno jest całą prostą rzutową.
 Parametryzujemy jej punkty przez
-$[a:b]=[\cos(\theta/2):e^{\mathrm i\varphi}\sin(\theta/2)]$.
-Odpowiadający punkt sfery jednostkowej ma współrzędne
+$[a:b]=[\cos(\theta/2):e^{\mathrm i\varphi}\sin(\theta/2)]$,
+gdzie $0\le\theta\le\pi$, $0\le\varphi<2\pi$.
+Każdy kierunek ma jednostkowego reprezentanta z $a\ge0$
+rzeczywistym (gdy $a=0$, fazę można wybrać dowolnie).
+Dla dowolnego reprezentanta $(a,b)\ne(0,0)$ przyporządkowanie
+\[
+ [a:b]\longmapsto
+ \frac{(2\Re(\overline a b),2\Im(\overline a b),|a|^2-|b|^2)}
+ {|a|^2+|b|^2}
+\]
+nie zależy od wspólnego niezerowego mnożnika zespolonego,
+gdyż licznik i mianownik mnożą się przez jego moduł do kwadratu.
+Norma obrazu wynosi jeden, ponieważ
+$4|a|^2|b|^2+(|a|^2-|b|^2)^2=(|a|^2+|b|^2)^2$.
+Dla powyższej parametryzacji otrzymujemy współrzędne
 \[
  (\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta).
 \]
@@ -552,34 +565,49 @@ def diameter(theta, phi, n=100):
 \end{lstlisting}
 Wizualizacja nie jest zanurzeniem całego rozdmuchania
 w przestrzeń trójwymiarową: pokazuje wybraną średnicę
-i odpowiadający jej kierunek zespolony.
+i odpowiadający jej kierunek zespolony. Na biegunach
+($\theta=0,\pi$) punkt prawego panelu nie zależy od $\varphi$;
+przy $\theta=\pi$ różne fazy wybierają różne średnice
+tej samej prostej zespolonej.
 \end{przyklad}
 
-\section{Dzielnik kanoniczny i charakterystyczne liczby Chernowskie}
+\section{Wiązka kanoniczna i jej samoprzecięcie}
 \begin{twierdzenie}[Kanoniczna klasa rozdmuchania powierzchni]
 \label{thm:xvii-canonical}
-Niech $S$ będzie gładką zespoloną powierzchnią,
+Niech $S$ będzie gładką spójną zespoloną powierzchnią,
 $p\in S$, a $\pi:\widetilde S=\operatorname{Bl}_pS\to S$
 rozdmuchaniem o dzielniku wyjątkowym $E=\pi^{-1}(p)$.
 Niech $K_S=\bigwedge^2\Omega_S^1=\Omega_S^2$
 oznacza holomorficzną wiązkę kanoniczną.
 Wówczas zachodzi
 $K_{\widetilde S}\cong\pi^*K_S\otimes\mathcal O_{\widetilde S}(E)$.
-Jeżeli $S$ jest ponadto projektowa, to
+Jeżeli $S$ jest ponadto rzutowa, to
 $K_{\widetilde S}^2=K_S^2-1$,
 gdzie kwadrat wiązki oznacza samoprzecięcie jej
 pierwszej klasy Cherna.
 \end{twierdzenie}
 \begin{proof}
-W mapie $y=ux$ różniczkowanie daje
+Różniczka $\pi$ indukuje homomorfizm wiązek liniowych
+$\pi^*K_S\to K_{\widetilde S}$, czyli holomorficzną sekcję
+$K_{\widetilde S}\otimes(\pi^*K_S)^{-1}$.
+W układzie $(x,u)$ z $y=ux$ różniczkowanie daje
 $\dd x\wedge\dd y=x\,\dd x\wedge\dd u$.
-Wyznacznik jakobianu odwzorowania $\pi$
-ma zatem proste zero na $E$.
-W drugiej mapie otrzymujemy zgodny rachunek, toteż
-dzielnik ramifikacji ma krotność jeden wzdłuż $E$.
-Formuła dla wiązki kanonicznej wynika z identyfikacji
-lokalnych generatorów najwyższej potęgi wiązki kostycznej.
-Po wzięciu pierwszej klasy Cherna mamy
+W drugim układzie $(v,y)$ z $x=vy$ otrzymujemy
+$\dd x\wedge\dd y=y\,\dd v\wedge\dd y$.
+Równania $x=0$ i $y=0$ opisują $E$ w odpowiednich
+otoczeniach. Poza $E$ homomorfizm nie znika, bo $\pi$
+jest tam biholomorfizmem. Dzielnik zer tej sekcji jest
+więc dokładnie $E$ z krotnością jeden. Wiązka liniowa
+z sekcją o dzielniku zer $E$ jest izomorficzna z
+$\mathcal O_{\widetilde S}(E)$: w lokalnej ramce sekcja
+jest mnożona przez lokalne równanie $E$, a ilorazy tych
+równań określają funkcje przejścia wiązki dzielnika.
+Stąd $K_{\widetilde S}\otimes(\pi^*K_S)^{-1}
+\cong\mathcal O_{\widetilde S}(E)$.
+Jeżeli $S$ jest rzutowa, to obie powierzchnie są zwarte,
+a $e=\operatorname{PD}_{\widetilde S}[E]
+=c_1(\mathcal O_{\widetilde S}(E))$ jest klasą kohomologiczną
+dzielnika wyjątkowego. Po wzięciu pierwszej klasy Cherna mamy
 $c_1(K_{\widetilde S})=\pi^*c_1(K_S)+e$.
 Wymnażając kwadrat i korzystając z
 Twierdzenia~\ref{thm:xvii-blowup} dla rozdmuchania punktu,
@@ -597,12 +625,18 @@ Lokalny model algebraiczny rozdmuchania wzdłuż podprzestrzeni wraz z opisem w�
 
 \begin{twierdzenie}[Wzór na kohomologię rozdmuchania]
 \label{thm:xvii-blowup-general}
-Niech $X$ będzie gładką zespoloną odmianą projektową,
-a $Z\subset X$ gładką domkniętą pododmianą o zespolonej
+Niech $X$ będzie gładką spójną zespoloną odmianą rzutową
+wymiaru zespolonego $n$, a $i:Z\hookrightarrow X$ niepustą
+gładką domkniętą pododmianą o stałej zespolonej
 kodymensji $r\ge2$. Niech $\widetilde X=\operatorname{Bl}_Z X$,
-$\pi:\widetilde X\to X$, $j:E\hookrightarrow\widetilde X$,
-$p:E=\mathbb P(N_{Z/X})\to Z$ i
-$\xi=c_1(\mathcal O_E(1))$.
+$\pi:\widetilde X\to X$, $j:E\hookrightarrow\widetilde X$
+będzie zanurzeniem dzielnika wyjątkowego, a
+$p:E=\mathbb P(N_{Z/X})\to Z$ jego rzutowaniem.
+Przez $\mathbb P(N_{Z/X})$ rozumiemy wiązkę prostych
+w normalnej wiązce zespolonej $N_{Z/X}$,
+przez $\mathcal O_E(-1)$ jej wiązkę tautologiczną,
+a przez $\xi=c_1(\mathcal O_E(1))$ pierwszą klasę
+Cherna wiązki sprzężonej do tautologicznej.
 Dla każdego $k\in\Z$ istnieje addytywny izomorfizm
 grup kohomologii ze współczynnikami całkowitymi
 \[
@@ -615,16 +649,40 @@ Po przejściu na $\C$ rozkład jest zgodny ze strukturą Hodge'a,
 przy czym nowy składnik $H^{p-a,q-a}(Z)$ przechodzi do
 $H^{p,q}(\widetilde X)$.
 \end{twierdzenie}
-\begin{proof}[Wyprowadzenie z teorii par i formuły wiązki projektowej]
-Odwzorowania $\pi$ i $p$ dają diagram par
+\begin{proof}[Wyprowadzenie z teorii par i formuły wiązki rzutowej]
+W lokalnych współrzędnych centrum ma równania
+$z_1=\cdots=z_r=0$. Rozdmuchanie ma model incydencyjny,
+w którym normalny wektor $(z_1,\ldots,z_r)$ należy do
+wybranej prostej $\ell\in\mathbb P^{r-1}$.
+W otoczeniu kierunku o niezerowej $i$-tej współrzędnej
+współrzędnymi są $z_i$, ilorazy $z_j/z_i$ dla
+$1\le j\le r$, $j\ne i$, i współrzędne wzdłuż centrum.
+Model jest gładki, a $E$ ma równanie $z_i=0$.
+Zmiana współrzędnych normalnych do $Z$ indukuje
+na $E$ zmianę współrzędnych wiązki prostych w $N_{Z/X}$.
+Różniczka $\pi$ indukuje na każdej prostej normalnej
+do $E$ izomorfizm na odpowiadającą jej prostą w
+$p^*N_{Z/X}$ (w opisanym układzie wektor normalny
+przechodzi na wielokrotność wektora kierunku).
+Stąd $N_{E/\widetilde X}\cong\mathcal O_E(-1)$,
+jak w przypadku punktu w lemacie~\ref{lem:xvii-exceptional}.
+Rozdmuchanie jest rzutowe nad $X$, więc $\widetilde X$
+jest zwarta. Odwzorowania $\pi$ i $p$ dają diagram par
 $(\widetilde X,E)\to(X,Z)$.
 Poza $E$ i $Z$ odwzorowanie jest izomorfizmem;
 ponieważ $X$ i $\widetilde X$ są zwarte i Hausdorffa, odwzorowanie
 $\pi$ indukuje homeomorfizm ilorazów
 $\widetilde X/E\cong X/Z$. Istotnie, po ściągnięciu $E$ i $Z$
 do jednego punktu dostajemy ciągłą bijekcję między przestrzeniami
-zwartą i Hausdorffa; jest ona homeomorfizmem. Daje to
-$H^k(X,Z;\Z)\cong H^k(\widetilde X,E;\Z)$.
+zwartą i Hausdorffa; jest ona homeomorfizmem.
+Obie pary są parami dobrymi w sensie twierdzenia
+o ilorazie dla kohomologii względnej: zamknięte
+podrozmaitości $Z$ i $E$ mają otoczenia tubularne
+retraktujące się deformacyjnie na nie.
+Kohomologie względne utożsamiają się więc naturalnie
+z kohomologiami zredukowanymi ilorazów. Otrzymujemy
+izomorfizm $\pi_{\mathrm{rel}}^*:H^k(X,Z;\Z)\to
+H^k(\widetilde X,E;\Z)$, także w stopniu zerowym.
 
 Rozpatrzmy morfizm długich ciągów kohomologii par
 $(X,Z)$ i $(\widetilde X,E)$.
@@ -638,6 +696,7 @@ Obie odmiany $X$ i $\widetilde X$ są gładkie,
 zwarte i zorientowane rzeczywistym wymiarem $2n$,
 a $\pi$ ma stopień $1$, gdyż poza $Z$ jest
 izomorfizmem holomorficznym. Z dualności Poincarégo
+(Twierdzenie~\ref{thm:poincare-dualnosc-16})
 definiujemy przesunięcie w przód w kohomologii
 \[
  \pi_!:=
@@ -667,8 +726,15 @@ $E=\mathbb P(N_{Z/X})\to Z$ mamy rozkład addytywny
  H^k(E;\Z)=
  \bigoplus_{a=0}^{r-1}\xi^a p^*H^{k-2a}(Z;\Z).
 \]
-W szczególności $p^*$ jest iniektywne, a jego
-obraz jest składnikiem $a=0$.
+Na każdym włóknie $\mathbb P^{r-1}$ klasa $\xi$
+ogranicza się do całkowitej klasy hiperpłaszczyzny.
+Potęgi $1,\xi,\ldots,\xi^{r-1}$ ograniczają się do bazy
+wolnego modułu kohomologii włókna nad $\Z$.
+Są to globalne klasy, więc spełniają hipotezy
+Leraya--Hirscha dla lokalnie trywialnej wiązki rzutowej
+nad zwartą rozmaitością $Z$; nie zakładamy braku torsji
+w kohomologii $Z$. W szczególności $p^*$ jest iniektywne,
+a jego obraz jest składnikiem $a=0$.
 Kompozycja
 $j^*\pi^*=p^*i^*$ wyznacza homomorfizm
 \[
@@ -676,8 +742,16 @@ $j^*\pi^*=p^*i^*$ wyznacza homomorfizm
  H^k(E;\Z)/p^*H^k(Z;\Z)
 \]
 zerujący $\operatorname{im}\pi^*$.
-Dla homomorfizmu Gysina
+Homomorfizm Gysina
 $j_*:H^{k-2}(E;\Z)\to H^k(\widetilde X;\Z)$
+powstaje przez izomorfizm Thoma dla zorientowanej
+rzeczywistej wiązki normalnej rzędu dwa, wycięcie
+w otoczeniu tubularnym i przejście od kohomologii
+względnej do absolutnej. Ograniczenie klasy Thoma
+do przekroju zerowego jest klasą Eulera wiązki
+(Twierdzenie~\ref{thm:euler-thom-16}); dla zespolonej
+wiązki liniowej z orientacją zespoloną jest to jej
+pierwsza klasa Cherna. Wobec identyfikacji normalnej
 wzór samoprzecięcia daje
 \[
  j^*j_*\beta
@@ -739,22 +813,41 @@ Wskazany wyżej przekrój wysyła je na
 $-j_*(\xi^{a-1}p^*\beta)$.
 Jest to homomorfizm całkowity i stanowi
 prawą odwrotność $[j^*]$.
-Otrzymujemy więc bez wyboru niekanonicznych
-dopełnień zadany w tezie izomorfizm z
-$\pi^*$ i $j_*$ (zmiana znaku w identyfikacji
-ilorazu nie zmienia obrazu ani bezpośredniości sumy).
+Otrzymujemy więc jawny izomorfizm
+\[
+ (\alpha,(\beta_a)_{a=1}^{r-1})\longmapsto
+ \pi^*\alpha+\sum_{a=1}^{r-1}j_*(\xi^{a-1}p^*\beta_a).
+\]
+Jego surjektywność wynika z dokładności ciągu i istnienia
+przekroju; iniektywność wynika z zastosowania $[j^*]$
+do zerowego obrazu: rozkład Leraya--Hirscha daje
+$\beta_a=0$ dla wszystkich $a$, a potem iniektywność
+$\pi^*$ daje $\alpha=0$. Nie dzielimy tu przez liczby
+całkowite ani nie wybieramy dopełnienia nad ciałem,
+więc argument obejmuje również torsję.
 
 Użytymi zewnętrznymi rezultatami pozostają
 dualność Poincarégo i naturalność iloczynu kap,
-formuła Leraya--Hirscha dla wiązki projektowej,
+formuła Leraya--Hirscha dla wiązki rzutowej,
 konstrukcja homomorfizmu Gysina oraz wzór
 samoprzecięcia; nie ukrywamy tych zależności.
 Zgodność typów Hodge'a wynika stąd, że $\pi^*,p^*$
-są morfizmami struktur Hodge'a, $\xi$ ma typ $(1,1)$,
-a $j_*$ podnosi oba indeksy o $1$.
+zachowują typy (są indukowane przez odwzorowania
+holomorficzne), $\xi$ ma typ $(1,1)$, a $j_*$ podnosi
+oba indeksy o $1$. Ostatnią własność uzasadnia
+parowanie Poincarégo: dla $\beta$ typu $(u,v)$ na $E$
+i klasy $\gamma$ na $\widetilde X$ zachodzi
+$\int_{\widetilde X} j_*\beta\wedge\gamma
+=\int_E\beta\wedge j^*\gamma$ w dopełniających stopniach.
+Prawa strona znika, jeśli typ $\gamma$ nie jest
+$(n-1-u,n-1-v)$. Parowanie na zwartej rozmaitości
+Kählerowskiej jest niedegenerowane między dopełniającymi
+się typami, więc $j_*\beta$ ma typ $(u+1,v+1)$.
+Tym samym $a-1$ mnożeń przez $\xi$ i jeden homomorfizm
+Gysina przesuwają typ o $(a,a)$.
 \end{proof}
 \begin{przyklad}[Rozdmuchanie w krzywej w trójwymiarowej odmianie]
-Niech $X$ będzie gładką projektową trójwymiarową odmianą,
+Niech $X$ będzie gładką rzutową trójwymiarową odmianą,
 a $Z\subset X$ gładką spójną krzywą (zatem $r=2$).
 Wtedy $H^3(\operatorname{Bl}_Z X;\Q)
 \cong H^3(X;\Q)\oplus H^1(Z;\Q)$.
@@ -767,10 +860,18 @@ kohomologię nawet wtedy, gdy nie zmienia dopełnienia centrum.
 \label{prz:xvii-blowup-elliptic-audit}
 Niech $X=\mathbb P^3_\C$, a $Z\subset\mathbb P^2_\C
 \subset\mathbb P^3_\C$ będzie krzywą zadaną równaniem
-$x^3+y^3+z^3=0$ w ustalonej płaszczyźnie projektowej.
+$x^3+y^3+z^3=0$ w ustalonej płaszczyźnie rzutowej.
 Jej pochodne cząstkowe to $3x^2,3y^2,3z^2$;
-nie mogą wszystkie znikać w punkcie projektowym.
+nie mogą wszystkie znikać w punkcie rzutowym.
 Zatem $Z$ jest gładką krzywą płaską stopnia trzy.
+Jest też spójna: gdyby wielomian definiujący miał
+co najmniej dwa różne czynniki jednorodne dodatnich
+stopni, ich krzywe przecinałyby się w $\mathbb P^2$
+z twierdzenia Bézouta, a w punkcie przecięcia gradient
+iloczynu by znikał. Czynnik wielokrotny również
+powodowałby znikanie gradientu na jego krzywej.
+Gładkość wyklucza oba przypadki, więc krzywa jest
+nierozkładalna, a jej analityfikacja spójna.
 Z formuły adjunkcji dla gładkiej krzywej płaskiej
 (wyprowadzonej w teorii wiązek kanonicznych) otrzymujemy
 \[
@@ -824,7 +925,7 @@ mają odpowiednio typy $(1,1)$ i $(2,2)$.
 Ten rachunek pokazuje, że rozdmuchanie w centrum
 dodatniego rodzaju może tworzyć środkową
 kohomologię o nietrywialnych typach Hodge'a,
-nawet gdy wyjściowa przestrzeń projektowa ma
+nawet gdy wyjściowa przestrzeń rzutowa ma
 jedynie klasy diagonalne.
 \end{przyklad}
 
@@ -856,8 +957,12 @@ o dwa. W szczególności $H^1(Z)$ tworzy nowe $H^3$ rozdmuchania.}
 Twierdzenia z rozdziałów~\ref{ch:ih-perverse-xiii},
 \ref{ch:xiv-hodge-monodromia} i~\ref{ch:xvi-szesc-operacji}
 dają alternatywne podejście do hiperpłaszczyzn i rozdmuchań.
-Dla właściwego morfizmu algebraicznego $f$ kompleksy $Rf_*IC_X$
-można badać przez twierdzenie o rozkładzie.
+Dla rzutowego morfizmu algebraicznego $f:X\to Y$
+z gładkim czystowymiarowym źródłem $X$ wymiaru $n$
+kompleks $Rf_*IC_X=Rf_*\Q_X[n]$ można badać przez
+twierdzenie o rozkładzie
+(Twierdzenie~\ref{thm:decomposition-xiii}).
+Pracujemy tutaj nad $\Q$, w normalizacji perwersyjnej.
 Gdy $f$ jest rozdmuchaniem gładkiego centrum,
 dodatkowe składniki kohomologiczne są geometrycznie
 pochodnymi obrazami dzielnika wyjątkowego; ich przesunięcia
@@ -879,36 +984,50 @@ To jest spójne z możliwością reprezentowania $\kappa$
 przez formę Kählera; jednak sama dodatniość kwadratu
 i dodatnie przecięcie z $E$ nie wystarczają w ogólności
 do wykazania Kählerowskości. W tym przykładzie
-Kählerowskość dla małego $\varepsilon$ wynika z osobnego
-twierdzenia o klasach Kählerowskich rozdmuchań.
+Kählerowskość dla całego zakresu $0<\varepsilon<1$
+wynika z konstrukcji formy Kählera na pododmianie
+incydencyjnej w $\mathbb P^2\times\mathbb P^1$,
+przeprowadzonej powyżej w przykładzie rozdmuchania
+$\mathbb P^2$.
 \end{przyklad}
 \begin{przyklad}[Rozdzielenie trzech twierdzeń Lefschetza]
 \emph{Słabe twierdzenie Lefschetza} porównuje kohomologię $X$ i gładkiego
 przekroju $Y=X\cap H$. \emph{Silne twierdzenie Lefschetza} mówi o
 izomorfizmach $L^{n-k}$ wewnątrz kohomologii $X$.
 \emph{Względne silne twierdzenie Lefschetza} dla morfizmów
-projektowych jest twierdzeniem o perwersyjnych snopach kohomologii
-$Rf_*IC_X$; nie należy go używać bez założenia
-projektowości (a więc również właściwości) odwzorowania
-i ustalenia normalizacji perwersyjnej.
+rzutowych jest twierdzeniem o perwersyjnych snopach kohomologii
+$Rf_*IC_X$ (Twierdzenie~\ref{thm:relative-hard-lefschetz-xiii}).
+Dla $f:X\to Y$ o gładkim czystowymiarowym źródle,
+$K=Rf_*\Q_X[n]$ i klasy $\eta=c_1(\mathcal L)$ względnie
+obfitej wiązki liniowej daje izomorfizmy
+$\eta^\ell:{}^pH^{-\ell}(K)\to{}^pH^\ell(K)$ dla $\ell\ge0$.
+Nie wystarcza arbitralna klasa stopnia dwa;
+trzeba sprawdzić rzutowość, względną obfitość, współczynniki
+w $\Q$ oraz normalizację perwersyjną.
 \end{przyklad}
 
 \section{Bilans dowodów i przygotowanie do wspólnej książki}
 W tym rozdziale samodzielnie przeprowadziliśmy topologiczne
 konsekwencje dołączania komórek, liniowoalgebraiczny lemat
 Lefschetza, dowód indeksu Hodge'a z relacji
-Hodge'a--Riemanna oraz obliczenia rozdmuchania w punkcie.
+Hodge'a--Riemanna, obliczenia rozdmuchania w punkcie
+oraz całkowitą addytywną formułę kohomologiczną
+rozdmuchania w gładkim centrum.
 \emph{Jawnymi twierdzeniami pomocniczymi} pozostają:
 Bertini, geometryczne twierdzenie Lefschetza o dołączaniu
 komórek, tożsamości Kählerowskie, twierdzenie Hodge'a
 o reprezentantach harmonicznych, punktowa tożsamość
-prymitywnych form Hodge'a oraz formuła wiązki projektowej.
+prymitywnych form Hodge'a oraz formuła wiązki rzutowej.
+W dowodzie ogólnej formuły rozdmuchania wykorzystujemy
+również dualność Poincarégo, naturalność iloczynu kapowego,
+izomorfizm Thoma i Leraya--Hirscha; nie są one ponownie
+dowodzone w tym rozdziale.
 Ich pełne dowody wymagają teorii, której nie zastępujemy
 kilkoma zdaniami.
 
 W późniejszym połączeniu z geometrią algebraiczną
 warto zachować w tym skrypcie \emph{skutki topologiczne},
 a konstrukcję snopów koherentnych, formułę wiązki
-projektowej w przecięciach algebraicznych i pełne
+rzutowej w przecięciach algebraicznych i pełne
 teorie dzielników wyjaśnić w tomie algebraicznym.
 
