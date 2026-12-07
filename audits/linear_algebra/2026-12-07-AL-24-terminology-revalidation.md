@@ -1,0 +1,5 @@
+# AL-24 — terminologia zanurzenia (07.12.2026)
+
+Na migawce 7e396ed74a8c6dd413c6e1c256ac256bec304105, blob ab63f632b066bbfc5ca8581552231b06d9064656, w dowodzie osadzenia Plückera zastąpiono jedno zdanie: „Otrzymaliśmy immersję.” → „Otrzymaliśmy zanurzenie.” Zgodne z wcześniejszym sformułowaniem twierdzenia. Dowód różniczkowy, wzory, wszystkie etykiety, odsyłacze i przykłady bez zmian. Sprawdzono dokładną pojedynczą zamianę i tożsamość listy etykiet/odsyłaczy. Nowy blob 88852ca138c0eb98b8c3e58073c84fed2b77b196. SHA-256 manifestu 65427509dcabf8de7ba24a9d9278397c7eb08c96db832277de636e7ea274ac58; rozmiar 37188 bajtów. W rejestrze migracji dodano jawny wyjątek po cutover bez zmiany historycznych wartości renames.
+
+Zaliczenia matematyczne 2+1 i przykładów 1+1 zachowują podstawę merytoryczną. Rejestry E3/DG-01 pozostawiono na dotychczasowym blobie do odbioru technicznego nowego źródła i rewalidacji zależnych AL-26/27. CI/PDF i kontrola migracji oczekują na wynik nowego commitu; nie potwierdzono ich w tym raporcie.
