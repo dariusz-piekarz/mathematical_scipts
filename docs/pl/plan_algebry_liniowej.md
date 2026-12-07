@@ -143,7 +143,7 @@ Decyzja użytkownika: rozpocząć uzgodnioną rozbudowę po odbiorze AL-01–25.
 |---|---|---|
 | — | Liniowa geometria symplektyczna | odroczona do GSK; szkic zachowany, poza zakresem rozbudowy AL |
 | 1 | Macierze dodatnie i rachunek blokowy | AL-26; odbiór merytoryczny 2+1 zakończony; integracja techniczna w toku |
-| 2 | Nierówności macierzowe i majoryzacja | oczekuje |
+| 2 | Wartości własne, zasady wariacyjne i nierówności macierzowe | oczekuje; bez majoryzacji i macierzy stochastycznych |
 | 3 | Normy macierzowe i zaburzenia spektralne | oczekuje |
 | 4 | Macierze nieujemne i teoria Perrona–Frobeniusa | oczekuje |
 | 5 | Pary macierzy i postać Kroneckera | oczekuje |
@@ -200,4 +200,8 @@ Integracja AL-26: `chapters/pl/linear_algebra/26-macierze-dodatnie-i-rachunek-bl
 
 Rejestry AL-26 zaktualizowane: inwentaryzacja, DG-01, E0/E3 i centralny rejestr; wcześniejsze dowody 2+1 przeniesiono na kanoniczny blob, bez nadania formalnych statusów. Następnie regresje AL-26, odbiór CI, pełna kontrola resolvera, manifestu i PDF.
 
-Odbiór techniczny AL-26 — etap regresji (07.12.2026): wcześniejszy CI AL/TS 47798406989 PASS, PDF 19 stron (267–285) obejrzany, pełny raport resolvera 47798406927: LA-26 44 odsyłacze wewnętrzne, 4 atlasref, 0 nierozwiązanych; 5 braków globalnych poza AL-26. Dodano celowane regresje AL-26 (143 przypadki lokalnie PASS) do istniejącego workflow. [Raport](../../audits/linear_algebra/2026-12-07-AL-26-technical-regressions.md). Formalne E3/DG-01 pozostają otwarte do odbioru nowego CI. Następnie odbiór nowego przebiegu, potem inwentaryzacja bloku nierówności macierzowych i majoryzacji.
+Odbiór techniczny AL-26 — etap regresji (07.12.2026): wcześniejszy CI AL/TS 47798406989 PASS, PDF 19 stron (267–285) obejrzany, pełny raport resolvera 47798406927: LA-26 44 odsyłacze wewnętrzne, 4 atlasref, 0 nierozwiązanych; 5 braków globalnych poza AL-26. Dodano celowane regresje AL-26 (143 przypadki lokalnie PASS) do istniejącego workflow. [Raport](../../audits/linear_algebra/2026-12-07-AL-26-technical-regressions.md). Formalne E3/DG-01 pozostają otwarte do odbioru nowego CI. Następnie odbiór nowego przebiegu, potem inwentaryzacja bloku wartości własnych, zasad wariacyjnych i nierówności macierzowych.
+
+### Korekta zakresu bloku 2 — decyzja użytkownika (07.12.2026)
+
+Priorytet: wartości własne i ich oszacowania. Uwzględnić iloraz Rayleigha i obie postacie zasady minimaksowej Couranta–Fischera, koła Gerszgorina, nierówności Weyla, przeplatanie Cauchy'ego, zasadę wariacyjną Ky Fana, oszacowania wartości singularnych oraz nierówność śladową von Neumanna (odróżnić od nierówności wielomianowej dla kontrakcji). Normy macierzowe, w tym podstawy norm Schattena, oraz dalsza teoria zaburzeń pozostają w bloku 3, z uzgodnieniem granicy między blokami i istniejącego pokrycia w AL/OP. Usunąć z planowanego bloku teorię majoryzacji (również słabą i logarytmiczną), macierze stochastyczne i podwójnie stochastyczne oraz twierdzenia Hardy’ego–Littlewooda–Pólyi, Birkhoffa, Karamaty, Schura–Horna i wyniki Lidskiego formułowane w języku majoryzacji; nie planować osobnej zasady dominacji Ky Fana opartej na majoryzacji. Nie zmieniać innych uzgodnionych bloków, w szczególności teorii macierzy nieujemnych i Perrona–Frobeniusa; ta decyzja nie zatwierdza rozszerzania ich o macierze stochastyczne. Przed pisaniem sprawdzić właścicieli wyników w aktywnych i archiwalnych źródłach. Zakres nowego materiału, nie usuwanie istniejących twierdzeń. Audyty po 4–6 sekcji, bez ponawiania odbiorów niezmienionych źródeł. Numer rozdziału ustalić przy integracji.
