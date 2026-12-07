@@ -22,7 +22,7 @@ Zachować rozdziały 00–10: pierścienie, geometria afiniczna i rzutowa, osobl
 18. Rodziny płaskie, degeneracje, podstawy deformacji. **05.12.2026: włączono do tomu II po merytorycznym 2+1 i odbiorze E3/DG-01 (13 przykładów, 34 dowody); CI, graf aplikacji i PDF oczekują.**
 19. Odmiany abelowe, jakobiany, izogenie, polaryzacje, odmiany dualne. **05.12.2026: włączono do tomu II po odbiorze merytorycznym (17 przykładów, 53 dowody); formalne E3/DG-01, CI, graf aplikacji i PDF oczekują.**
 20. Grupy algebraiczne, reduktywność, działania i przestrzenie jednorodne.
-21. Geometria toryczna, stożki, wachlarze, wielościany. **07.12.2026: włączono do tomu II po 2+1; 27 sekcji, 67 dowodów, 8 przykładów. Odbiór techniczny i formalne E3/DG-01 otwarte.**
+21. Geometria toryczna, stożki, wachlarze, wielościany. **07.12.2026: włączono do tomu II po 2+1; 27 sekcji, 67 dowodów, 8 przykładów. Formalne E3 i DG-01 nadane 07.12.2026; lokalny odbiór zakończony.**
 
 ## Tom III — geometria zaawansowana
 22. Teoria deformacji i kompleks kotangensowy.
@@ -293,3 +293,5 @@ Najpierw inwentaryzacja sekcji i dowodów obecnych rozdziałów, zwłaszcza 04�
 **Integracja ALG-21 (07.12.2026):** włączono identyczny odebrany blob `a0556f5ae3927c22fcba22ce0d280fba5a3a9bf5` do tomu II (11/11 rozdziałów); zaktualizowano katalog, manifest, inwentaryzację, rejestry, regresję grafu i dedykowany CI. [Raport](../../audits/algebraic_geometry/2026-12-07-ALG-21-integration.md). Następnie odbiór CI, grafu, PDF i archiwów; formalne E3/DG-01 otwarte. Bez rysunków i zmian tomu I.
 
 **Odbiór techniczny ALG-21, partia 01 (07.12.2026):** dedykowany CI 47805457687, globalny ALG 47805457684, manifesty 47805456915, regresja grafu ALG w aplikacji 47805457616, terminologia i listingi PASS. PDF 430 stron, ALG-21 strony fizyczne 367–430 (64 strony obejrzane na miniaturach), artefakt 16052982100. Bramka notacji FAIL z 27 REVIEW; wszystkie konteksty sprawdzone i zarejestrowane indywidualnie jako prawidłowe inkluzje; ponowny CI otwarty. Pełna aplikacja i AT–DG–AG niezaliczone, nie utożsamiać z lokalnym PASS ALG. [Raport](../../audits/algebraic_geometry/2026-12-07-ALG-21-technical-review.md). TeX bez zmian. Formalne E3/DG-01 i kontrola archiwów otwarte.
+
+**Formalny odbiór ALG-21 (07.12.2026):** E3 i DG-01 nadane na blobie `a0556f5ae3927c22fcba22ce0d280fba5a3a9bf5`. Ponowne CI notacji 47806709340 i terminologii 47806709383 PASS; 12 zależności i wejścia kompilacji zgodne. Lokalna kontrola monolitów ALG/AT oraz szkiców ALG-15–20 bez konkurencyjnej teorii torycznej; rozgraniczono ALG-06 (klasyczne przecięcia Hirzebrucha) i ALG-21 (konstrukcja toryczna). [Raport](../../audits/algebraic_geometry/2026-12-07-ALG-21-formal-acceptance.md). Globalna aplikacja, AT–DG–AG i globalny audyt pozostają odrębne. Zwolniono przydział ALG-21. Następnie ALG-22 w tomie III; ALG-18 jest właścicielem podstaw deformacji. Bez rysunków.
