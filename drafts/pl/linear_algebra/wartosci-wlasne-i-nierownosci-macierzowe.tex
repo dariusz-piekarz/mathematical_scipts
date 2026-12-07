@@ -330,5 +330,340 @@ więc koło składa się z jedynej wartości własnej.
 W wymiarze \(0\) widmo w rozumieniu zbioru wartości własnych jest puste.
 \end{proof}
 
-% Następne sekcje: zasada Ky Fana, oszacowania wartości osobliwych,
-% nierówność śladowa von Neumanna. Przykłady i odbiory jeszcze otwarte.
+
+\section{Zasada wariacyjna Ky Fana}
+\label{sec:lin-spectral-ky-fan}
+
+Zasada Couranta--Fischera określa pojedyncze wartości własne.
+Rozważymy teraz sumy kolejnych wartości własnych.
+Ślad macierzy kwadratowej \(C=(c_{ij})_{1\le i,j\le k}\)
+to \(\operatorname{tr}C=\sum_{i=1}^k c_{ii}\)
+(Definicja~\ref{def:lin7-slad}); jego niezmienniczość względem
+zmiany bazy wynika z Twierdzenia~\ref{thm:lin7-slad}.
+Dla operatora na skończenie wymiarowej przestrzeni
+przez ślad rozumiemy ślad jego macierzy w dowolnej bazie.
+
+\begin{twierdzenie}[Zasada wariacyjna Ky Fana]
+\label{thm:lin-spectral-ky-fan}
+Niech \(T=T^*\) na przestrzeni euklidesowej lub unitarnej \(V\)
+wymiaru \(n\ge1\). Dla \(1\le k\le n\) niech \(\mathcal F_k\)
+oznacza zbiór uporządkowanych układów \(k\) wektorów ortonormalnych
+\((u_1,\ldots,u_k)\) w \(V\). Wtedy
+\[
+ \max_{(u_1,\ldots,u_k)\in\mathcal F_k}
+       \sum_{i=1}^k h(u_i,Tu_i)
+ =\sum_{j=1}^k\lambda_j(T),
+ \qquad
+ \min_{(u_1,\ldots,u_k)\in\mathcal F_k}
+       \sum_{i=1}^k h(u_i,Tu_i)
+ =\sum_{j=n-k+1}^n\lambda_j(T).
+\]
+Oba ekstrema są osiągane.
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy ortonormalną bazę własną \((e_1,\ldots,e_n)\)
+operatora \(T\), numerowaną malejąco jak w sekcji
+~\ref{sec:lin-spectral-minmax}.
+Dla dowolnego układu z \(\mathcal F_k\) zapiszmy
+\(u_i=\sum_{j=1}^n c_{ji}e_j\) i połóżmy
+\(w_j=\sum_{i=1}^k|c_{ji}|^2\).
+Ponieważ \(h\) jest liniowy w drugim argumencie,
+\(c_{ji}=h(e_j,u_i)\). Z ortonormalności
+\[
+ \sum_{j=1}^n w_j
+ =\sum_{i=1}^k\sum_{j=1}^n |c_{ji}|^2
+ =\sum_{i=1}^k\|u_i\|^2=k.
+\]
+Ponadto \(0\le w_j\le1\), gdyż nierówność Bessela
+(Stwierdzenie~\ref{prop:lin12-bessel}) dla układu
+\((u_1,\ldots,u_k)\) i wektora \(e_j\) daje
+\(\sum_i|h(u_i,e_j)|^2\le\|e_j\|^2=1\),
+a sprzężona symetria iloczynu skalarnego
+zapewnia \(|h(u_i,e_j)|=|c_{ji}|\).
+Z rozwinięć w bazie własnej otrzymujemy
+\[
+ \sum_{i=1}^k h(u_i,Tu_i)
+ =\sum_{j=1}^n\lambda_j(T) w_j.
+\]
+Dla skrócenia rachunku piszmy \(\lambda_j=\lambda_j(T)\).
+Równość \(\sum_jw_j=k\) daje
+\(\sum_{j\le k}(1-w_j)=\sum_{j>k}w_j\). Stąd
+\[
+ \begin{aligned}
+ \sum_{j=1}^k\lambda_j-\sum_{j=1}^n\lambda_j w_j
+ &=\sum_{j\le k}(\lambda_j-\lambda_k)(1-w_j)\\
+ &\quad+\sum_{j>k}(\lambda_k-\lambda_j)w_j\ge0.
+ \end{aligned}
+\]
+Obie sumy są nieujemne dzięki uporządkowaniu wartości własnych
+i oszacowaniom \(w_j\). Dla układu \((e_1,\ldots,e_k)\)
+otrzymujemy równość, a więc także osiąganie maksimum.
+Stosujemy otrzymany wzór do operatora \(-T\),
+który jest samosprzężony i ma uporządkowane wartości własne
+\(-\lambda_n,\ldots,-\lambda_1\).
+Ponieważ \(h(u_i,-Tu_i)=-h(u_i,Tu_i)\),
+maksimum dla \(-T\) po zmianie znaku daje minimum dla \(T\).
+Jest ono osiągane dla układu \((e_{n-k+1},\ldots,e_n)\).
+Dla \(k=n\) oba ekstrema są równe śladowi \(T\),
+a dla pustego układu (\(k=0\)) wszystkie sumy są zerowe.
+\end{proof}
+
+Jeśli \(A\) jest macierzą hermitowską rozmiaru \(n\times n\),
+a \(U\) macierzą rozmiaru \(n\times k\) o kolumnach \(u_i\),
+to \(U^*U=I_k\) jest równoważne ortonormalności tych kolumn,
+ponieważ \((U^*U)_{ij}=u_i^*u_j\).
+Elementy diagonalne \(U^*AU\) to \(u_i^*Au_i\), stąd
+\[
+ \max_{U^*U=I_k}\operatorname{tr}(U^*AU)
+ =\sum_{j=1}^k\lambda_j(A).
+\]
+Analogiczna postać minimum wynika z drugiego wzoru twierdzenia.
+Nie zakłada się nieujemności wartości własnych \(A\).
+
+\section{Oszacowania wartości osobliwych}
+\label{sec:lin-spectral-singular-bounds}
+
+Niech \(K=\mathbb R\) lub \(\mathbb C\), a
+\(A\in\operatorname{Mat}_{m\times n}(K)\).
+Przyjmujemy definicję wartości osobliwych
+\(\sigma_1(A)\ge\cdots\ge\sigma_p(A)\ge0\), \(p=\min(m,n)\),
+z Definicji~\ref{def:lin15-singular-values}.
+W tej sekcji \(m,n\ge1\). Jeśli jeden z wymiarów wynosi zero,
+lista wartości osobliwych jest pusta i żaden z rozpatrywanych
+indeksów nie jest dopuszczalny.
+
+\begin{twierdzenie}[Zasada minimaksowa dla wartości osobliwych]
+\label{thm:lin-spectral-singular-minmax}
+Dla \(1\le k\le p\) zachodzi
+\[
+ \begin{aligned}
+ \sigma_k(A)
+ &=\max_{\substack{L\subseteq K^n\\\dim L=k}}
+       \min_{x\in L\setminus\{0\}}\frac{\|Ax\|}{\|x\|}\\
+ &=\min_{\substack{L\subseteq K^n\\\dim L=n-k+1}}
+       \max_{x\in L\setminus\{0\}}\frac{\|Ax\|}{\|x\|}.
+ \end{aligned}
+\]
+Wewnętrzne i zewnętrzne ekstrema są osiągane.
+\end{twierdzenie}
+\begin{proof}
+Macierz \(A^*A\) jest hermitowska, a w przypadku rzeczywistym
+symetryczna. Jest dodatnio półokreślona, ponieważ
+\(x^*A^*Ax=\|Ax\|^2\ge0\) dla każdego \(x\in K^n\).
+Zatem spełnia hipotezy zasady Couranta--Fischera
+(Twierdzenie~\ref{thm:lin-spectral-courant-fischer}).
+Dla \(x\ne0\) mamy
+\[
+ R_{A^*A}(x)=\frac{\|Ax\|^2}{\|x\|^2}\ge0,
+ \qquad
+ \lambda_k(A^*A)=\sigma_k(A)^2\quad(1\le k\le p).
+\]
+Pierwiastek nieujemny jest ściśle rosnącą funkcją
+na \([0,\infty)\), więc zachowuje zarówno maksimum,
+jak i minimum każdego niepustego zbioru liczb nieujemnych,
+o ile odpowiednie ekstremum istnieje.
+Biorąc pierwiastki w obu wzorach Couranta--Fischera
+otrzymujemy żądane równości, z tymi samymi podprzestrzeniami
+i wektorami osiągającymi ekstrema.
+\end{proof}
+
+\begin{twierdzenie}[Oszacowanie wartości osobliwych sumy]
+\label{thm:lin-spectral-singular-sum}
+Niech \(A,B\in\operatorname{Mat}_{m\times n}(K)\).
+Jeżeli \(1\le i,j\le p\) oraz \(k=i+j-1\le p\), to
+\[
+ \sigma_k(A+B)\le\sigma_i(A)+\sigma_j(B).
+\]
+\end{twierdzenie}
+\begin{proof}
+Z drugiej postaci Twierdzenia~\ref{thm:lin-spectral-singular-minmax}
+wybieramy podprzestrzeń \(U\subseteq K^n\) wymiaru \(n-i+1\)
+taką, że \(\|Ax\|\le\sigma_i(A)\|x\|\) dla \(x\in U\).
+Analogicznie dla \(B\) i indeksu \(j\) wybieramy \(W\)
+wymiaru \(n-j+1\) z \(\|Bx\|\le\sigma_j(B)\|x\|\)
+dla \(x\in W\). Obie nierówności zachodzą także dla \(x=0\).
+Z Twierdzenia~\ref{thm:lin2-wzor-wymiarowy} dostajemy
+\[
+ \dim(U\cap W)\ge(n-i+1)+(n-j+1)-n=n-k+1.
+\]
+Wybieramy \(L\subseteq U\cap W\) wymiaru \(n-k+1\).
+Dla \(x\in L\setminus\{0\}\) z nierówności trójkąta mamy
+\[
+ \frac{\|(A+B)x\|}{\|x\|}
+ \le \frac{\|Ax\|+\|Bx\|}{\|x\|}
+ \le\sigma_i(A)+\sigma_j(B).
+\]
+Stosując drugi wzór minimaksowy do \(A+B\) i tej podprzestrzeni
+\(L\), otrzymujemy tezę.
+\end{proof}
+
+\begin{twierdzenie}[Oszacowanie wartości osobliwych iloczynu]
+\label{thm:lin-spectral-singular-product}
+Niech \(A\in\operatorname{Mat}_{m\times r}(K)\) i
+\(B\in\operatorname{Mat}_{r\times n}(K)\), gdzie \(m,r,n\ge1\).
+Jeżeli \(1\le i\le\min(m,r)\), \(1\le j\le\min(r,n)\)
+oraz \(k=i+j-1\le\min(m,n)\), to
+\[
+ \sigma_k(AB)\le\sigma_i(A)\sigma_j(B).
+\]
+\end{twierdzenie}
+\begin{proof}
+Z zasady minimaksowej dla wartości osobliwych wybieramy
+\(U\subseteq K^r\) wymiaru \(r-i+1\) i \(W\subseteq K^n\)
+wymiaru \(n-j+1\) takie, że
+\[
+ \|Ay\|\le\sigma_i(A)\|y\|\quad(y\in U),\qquad
+ \|Bx\|\le\sigma_j(B)\|x\|\quad(x\in W).
+\]
+Rozważamy liniowe odwzorowanie \(F\colon W\to K^r/U\),
+\(F(x)=Bx+U\), gdzie przestrzeń ilorazową rozumiemy
+w sensie Definicji~\ref{def:lin2-iloraz}.
+Jej wymiar wynosi \(r-\dim U=i-1\):
+można rozszerzyć bazę \(U\) do bazy \(K^r\),
+a klasy pozostałych wektorów tworzą bazę ilorazu.
+Z twierdzenia o wymiarze jądra i obrazu otrzymujemy
+\[
+ \dim\ker F=\dim W-\dim\operatorname{im} F
+ \ge (n-j+1)-(i-1)=n-k+1.
+\]
+Wybieramy podprzestrzeń \(L\subseteq\ker F\) wymiaru
+\(n-k+1\), który jest dodatni z założenia \(k\le n\).
+Dla \(x\in L\) mamy \(x\in W\) i \(Bx\in U\);
+wobec tego
+\[
+ \|ABx\|\le\sigma_i(A)\|Bx\|
+ \le\sigma_i(A)\sigma_j(B)\|x\|.
+\]
+To obejmuje również przypadek \(Bx=0\) lub zerowej wartości
+osobliwej. Drugi wzór z Twierdzenia
+~\ref{thm:lin-spectral-singular-minmax} dla \(AB\) i \(L\)
+daje tezę. Nie zakładamy odwracalności ani kwadratowości czynników.
+\end{proof}
+
+\section{Nierówność śladowa von Neumanna}
+\label{sec:lin-spectral-von-neumann}
+
+Dla dwóch macierzy tego samego rozmiaru \(m\times n\)
+macierz \(A^*B\) jest kwadratowa rozmiaru \(n\times n\).
+Jej ślad w sensie Definicji~\ref{def:lin7-slad}
+porównamy z wartościami osobliwymi obu czynników.
+Dowód wykorzystuje rozkład SVD, nierówność Cauchy'ego--Schwarza
+i skończone sumowanie przez części, bez dodatkowej teorii porządków.
+
+\begin{twierdzenie}[Nierówność śladowa von Neumanna]
+\label{thm:lin-spectral-von-neumann}
+Niech \(A,B\in\operatorname{Mat}_{m\times n}(K)\),
+\(K=\mathbb R\) lub \(\mathbb C\), \(p=\min(m,n)\).
+Wtedy
+\[
+ |\operatorname{tr}(A^*B)|
+ \le\sum_{i=1}^p\sigma_i(A)\sigma_i(B).
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeśli \(p=0\), macierz \(A^*B\) jest zerowa
+(ewentualnie rozmiaru \(0\times0\)), a obie strony wynoszą zero.
+Zakładamy \(p\ge1\). Oznaczamy \(a_i=\sigma_i(A)\)
+oraz \(b_i=\sigma_i(B)\) dla \(1\le i\le p\).
+Z Twierdzenia~\ref{thm:lin15-svd} istnieją rozwinięcia
+\[
+ A=\sum_{i=1}^p a_i u_i v_i^*,\qquad
+ B=\sum_{j=1}^p b_j s_j t_j^*,
+\]
+gdzie \((u_i)_{i=1}^p,(s_j)_{j=1}^p\) są układami
+ortonormalnymi w \(K^m\), a
+\((v_i)_{i=1}^p,(t_j)_{j=1}^p\) w \(K^n\).
+Równości te wynikają z mnożenia \(U\Sigma V^*\):
+jedynie elementy diagonalne \(\Sigma\) mogą być niezerowe,
+a \(u_i v_i^*\) to iloczyn kolumny przez wiersz.
+Ponieważ dla kolumn \(v,w\in K^n\) mamy
+\(\operatorname{tr}(vw^*)=\sum_{\ell=1}^n v_\ell\overline{w_\ell}=w^*v\),
+liniowość śladu daje
+\[
+ \operatorname{tr}(A^*B)
+ =\sum_{i=1}^p a_i\,u_i^*Bv_i.
+\]
+Rzeczywiście \(A^*B=\sum_i a_i v_i(u_i^*B)\),
+a ślad składnika wynosi \(a_i u_i^*Bv_i\).
+Połóżmy \(z_i=|u_i^*Bv_i|\). Nierówność trójkąta daje
+\[
+ |\operatorname{tr}(A^*B)|\le\sum_{i=1}^p a_i z_i.
+\]
+
+Ustalmy \(1\le k\le p\).
+Korzystając z rozwinięcia \(B\) oraz nierówności
+Cauchy'ego--Schwarza dla \(k\) współrzędnych
+(Stwierdzenie~\ref{thm:lin12-cauchy-schwarz}), otrzymujemy
+\[
+ \begin{aligned}
+ \sum_{i=1}^k z_i
+ &\le\sum_{j=1}^p b_j \sum_{i=1}^k
+              |u_i^*s_j|\,|t_j^*v_i|\\
+ &\le\sum_{j=1}^p b_j \sqrt{\alpha_j\beta_j},
+ \end{aligned}
+\]
+gdzie
+\(\alpha_j=\sum_{i=1}^k|u_i^*s_j|^2\)
+i \(\beta_j=\sum_{i=1}^k|t_j^*v_i|^2\).
+Z nierówności Bessela wynika
+\(0\le\alpha_j,\beta_j\le1\), gdyż \(s_j,t_j\) mają normę \(1\).
+Ponadto, sumując najpierw po \(j\) i stosując Bessela do
+układów \((s_j)\), \((t_j)\), dostajemy
+\[
+ \sum_{j=1}^p\alpha_j
+ \le\sum_{i=1}^k\|u_i\|^2=k,\qquad
+ \sum_{j=1}^p\beta_j
+ \le\sum_{i=1}^k\|v_i\|^2=k.
+\]
+Dla \(w_j=(\alpha_j+\beta_j)/2\) mamy
+\(0\le w_j\le1\), \(\sum_jw_j\le k\)
+oraz \(\sqrt{\alpha_j\beta_j}\le w_j\),
+gdyż \((\sqrt{\alpha_j}-\sqrt{\beta_j})^2\ge0\).
+Wszystkie \(b_j\) są nieujemne.
+Zatem \(\sum_{i=1}^k z_i\le\sum_{j=1}^p b_jw_j\).
+Ponieważ \(b_j\) są malejące, zachodzi
+\[
+ \begin{aligned}
+ \sum_{j=1}^k b_j-\sum_{j=1}^p b_jw_j
+ &=\sum_{j\le k}(b_j-b_k)(1-w_j)\\
+ &\quad+\sum_{j>k}(b_k-b_j)w_j
+       +b_k\left(k-\sum_{j=1}^p w_j\right)\ge0 .
+ \end{aligned}
+\]
+Każdy składnik jest nieujemny dzięki oszacowaniom wag
+i \(b_k\ge0\). Otrzymaliśmy dla każdego \(k\)
+\[
+ \sum_{i=1}^k z_i\le\sum_{j=1}^k b_j.
+\]
+
+Na koniec połóżmy \(a_{p+1}=0\).
+Rozwijając skończone sumy i zmieniając kolejność sumowania,
+mamy
+\[
+ \sum_{i=1}^p a_i z_i
+ =\sum_{k=1}^p(a_k-a_{k+1})\sum_{i=1}^k z_i.
+\]
+W istocie współczynnik przy \(z_i\) w prawej stronie
+to \(\sum_{k=i}^p(a_k-a_{k+1})=a_i\).
+Współczynniki \(a_k-a_{k+1}\) są nieujemne,
+więc podstawiając poprzednie oszacowania dostajemy
+\[
+ \sum_{i=1}^p a_i z_i
+ \le\sum_{k=1}^p(a_k-a_{k+1})\sum_{j=1}^k b_j
+ =\sum_{j=1}^p a_j b_j,
+\]
+gdzie ostatnia równość wynika z tego samego sumowania teleskopowego.
+W połączeniu z oszacowaniem modułu śladu kończy to dowód.
+\end{proof}
+
+Oszacowanie jest osiągalne dla dowolnych dwóch ustalonych
+malejących list nieujemnych liczb \(a_i,b_i\) długości \(p\):
+wystarczy wziąć prostokątne macierze diagonalne \(A,B\)
+z tymi listami na przekątnych, a pozostałymi elementami równymi zero.
+Wówczas \(A^*A\) i \(B^*B\) mają na przekątnych odpowiednie
+kwadraty i ewentualne dodatkowe zera, więc ich wartości osobliwe
+są właśnie zadanymi listami. Macierz \(A^*B\) ma na przekątnej
+\(a_i b_i\) oraz ewentualne zera, skąd jej ślad jest równy
+\(\sum_i a_i b_i\), liczbie nieujemnej.
+
+% Szkic głównych wyników ukończony. Przykłady i odbiory jeszcze otwarte.
