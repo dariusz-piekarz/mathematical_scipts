@@ -101,6 +101,14 @@ def main() -> int:
     if args.companion_only:
         paths = sorted(p for directory in ("chapters/pl", "books/pl", "sources/pl", "drafts/pl", "shared/pl", "latex/pl")
                        for p in (ROOT / directory).rglob("*.tex"))
+        # Regression cases, including inflected forms and line wrapping.
+        for sample in ("macierz towarzysząca", "macierzą towarzyszącą",
+                       "macierzy\ntowarzyszącej", "macierzami towarzyszącymi",
+                       r"macierz \emph{towarzysząca}", "towarzyszące macierze"):
+            assert COMPANION_MATRIX.search(sample), sample
+        for sample in ("macierz stowarzyszona wielomianu", "wiązka stowarzyszona",
+                       "towarzyszące zjawisko", "macierz sprzężona"):
+            assert not COMPANION_MATRIX.search(sample), sample
         errors = []
         for path in paths:
             source = path.read_text(encoding="utf-8")
