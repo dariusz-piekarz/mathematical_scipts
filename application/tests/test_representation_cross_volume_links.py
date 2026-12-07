@@ -13,10 +13,10 @@ from backend.latex_parser import build_database, module_id
 
 ROOT = Path(__file__).resolve().parents[2]
 EXPECTED = {
-    "AA-41": {"LA-18::def:lin16-invariant", "LA-18::prz:lin16-no-invariant-complement"},
+    "AA-41": {"LA-19::def:lin16-invariant", "LA-19::prz:lin16-no-invariant-complement"},
     "AA-42": {"LA-12::def:lin12-hermitowska", "LA-12::def:lin12-ortonormalna"},
-    "AA-57": {"LA-23::def:lin21-commutant", "LA-19::thm:lin17-nilpotent-jordan",
-              "LA-18::def:lin16-invariant"},
+    "AA-57": {"LA-24::def:lin21-commutant", "LA-20::thm:lin17-nilpotent-jordan",
+              "LA-19::def:lin16-invariant"},
     "AA-60": {"LA-12::ch:lin12-euklidesowe-unitarne"},
     "GT-24": {"AA-01::aa:def:grupa", "AA-02::aa:tw:iloraz",
               "AA-03::aa:wn:przechodnie-warstwy"},

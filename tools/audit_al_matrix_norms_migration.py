@@ -29,6 +29,8 @@ def content(path):
 
 def main():
     plan = read(PLAN)
+    if plan["stage"].startswith("cutover"):
+        return verify_after_cutover(plan)
     rows = plan["renames"]
     by_id = {r["old_document"]: r for r in rows}
     by_path = {r["from"]: r for r in rows}
@@ -199,6 +201,67 @@ def main():
           "skipped text files:", len(skipped))
     if conflicts or unresolved or skipped:
         raise SystemExit(1)
+
+
+def verify_after_cutover(plan):
+    paths = plan["approved_order"]
+    book = next(b for b in read("catalog/books.json")["books"] if b["id"] == "linear_algebra" and b["language"] == "pl")
+    assert book["chapters"] == paths
+    assert len(paths) == len(set(paths)) == 28
+    assert set(paths) == {p.relative_to(ROOT).as_posix() for p in (ROOT / "chapters/pl/linear_algebra").glob("*.tex")}
+    assert re.findall(r"\\input\{\.\./\.\./(chapters/pl/linear_algebra/[^}]+)\}", content(book["entrypoint"])) == paths
+    owners = {}
+    manifest = read("catalog/linear_algebra_manifest.json")["chapters"]
+    assert [r["path"] for r in manifest] == paths
+    for row in manifest:
+        data = (ROOT / row["path"]).read_bytes()
+        assert hashlib.sha256(data).hexdigest() == row["sha256"]
+        assert len(data) == row["size_bytes"]
+        ls = LABEL.findall(data.decode("utf-8"))
+        assert len(ls) == len(set(ls))
+        owners["LA-" + Path(row["path"]).name[:2]] = set(ls)
+    all_labels = [l for ls in owners.values() for l in ls]
+    assert len(all_labels) == len(set(all_labels))
+    cfg = read("application/config/ALIASY_PO_SCALENIACH.json")
+    aliases = {}
+    for a in cfg["qualified_label_aliases"]:
+        k = (a["old_document"], a["old_label"])
+        assert k not in aliases or aliases[k] == a
+        aliases[k] = a
+        if a["target_document"] in owners:
+            assert a["target_label"] in owners[a["target_document"]], a
+            if a["old_label"] in owners.get(a["old_document"], set()):
+                assert (a["old_document"], a["old_label"]) == (a["target_document"], a["target_label"]), a
+    count = 0
+    for row in plan["renames"]:
+        assert not (ROOT / row["from"]).exists()
+        data = (ROOT / row["to"]).read_bytes()
+        assert blob(data) == row.get("new_blob", row["blob"])
+        for label in owners[row["new_document"]]:
+            a = aliases[(row["old_document"], label)]
+            assert (a["target_document"], a["target_label"]) == (row["new_document"], label)
+            count += 1
+    assert count == 249
+    assert blob((ROOT / plan["new_chapter"]["to"]).read_bytes()) == plan["new_chapter"]["blob"]
+    assert len(owners["LA-18"]) == 12
+    refs = 0
+    for p in (ROOT / "chapters/pl").rglob("*.tex"):
+        for doc, label in QUALIFIED.findall(p.read_text(encoding="utf-8")):
+            doc = "LA-" + doc.split("-")[1]
+            if label in owners.get(doc, set()):
+                refs += 1
+            else:
+                a = aliases.get((doc, label))
+                assert a is not None, (p, doc, label)
+                if a["target_document"] in owners:
+                    assert a["target_label"] in owners[a["target_document"]], a
+                refs += 1
+    for rel in ("catalog/audit_registry.json", "catalog/example_detail_audit.json", "catalog/global_detail_audit.json", "catalog/global_library_inventory.json"):
+        item = next(b for b in read(rel)["books"] if b["id"] == "linear_algebra")
+        assert [c["path"] for c in item["chapters"]] == paths, rel
+    report = {"stage": "post_cutover_structural_verification", "chapters": len(paths), "labels": len(all_labels), "preserved_moved_labels": count, "qualified_references_checked": refs}
+    OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(report)
 
 if __name__ == "__main__":
     main()

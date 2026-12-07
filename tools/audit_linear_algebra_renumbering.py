@@ -241,6 +241,12 @@ def main():
     parser.add_argument("--out", type=Path, default=Path("al-renumbering-preflight.json"))
     args = parser.parse_args()
     root = args.root.resolve()
+    subsequent = root / 'catalog/linear_algebra_matrix_norms_migration.json'
+    if subsequent.exists() and json.loads(subsequent.read_text(encoding='utf-8'))['stage'].startswith('cutover'):
+        from audit_al_matrix_norms_migration import verify_after_cutover
+        verify_after_cutover(json.loads(subsequent.read_text(encoding='utf-8')))
+        args.out.write_text((root / 'al-matrix-norms-migration-preflight.json').read_text(encoding='utf-8'), encoding='utf-8')
+        return
     plan = read_json(root, PLAN)
     if plan["stage"].startswith("cutover"):
         report = verify_cutover(root)

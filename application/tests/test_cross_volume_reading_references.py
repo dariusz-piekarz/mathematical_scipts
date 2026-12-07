@@ -268,9 +268,9 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
             "LA-10": {"AA-18::aa:tw:tensor-universal",
                       "AA-18::aa:st:tensor-vspace-dimension",
                       "AA-18::aa:tw:tensor-right-exact"},
-            "LA-21": {"AA-17::aa:tw:pid-structure",
+            "LA-22": {"AA-17::aa:tw:pid-structure",
                       "AA-17::aa:tw:smith-normal-form"},
-            "LA-22": {"AA-17::aa:tw:pid-structure"},
+            "LA-23": {"AA-17::aa:tw:pid-structure"},
         }
         modules = set(expected) | {canonical_owner(lab.split("::", 1)[0])
                                    for labels in expected.values() for lab in labels}

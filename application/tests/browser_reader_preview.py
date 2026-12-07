@@ -877,8 +877,8 @@ with sync_playwright() as pw:
         host.locator('button').click()
 
     # ALG 17: Jordan shear, powers and eigenspace dimension.
-    source = (ROOT.parent / 'chapters/pl/linear_algebra/19-postac-jordana.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'LA-19')", source)
+    source = (ROOT.parent / 'chapters/pl/linear_algebra/20-postac-jordana.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'LA-20')", source)
     host = box.locator('[data-plot-id="alg_17_jordan.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -900,8 +900,8 @@ with sync_playwright() as pw:
     host.locator('button').click()
 
     # ALG 22: orthonormal frames and antipodal normals.
-    source = (ROOT.parent / 'chapters/pl/linear_algebra/24-grassmanniany.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'LA-24')", source)
+    source = (ROOT.parent / 'chapters/pl/linear_algebra/25-grassmanniany.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'LA-25')", source)
     host = box.locator('[data-plot-id="alg_22_grassmann.html"]')
     assert host.count()==1
     host.locator('button').click()

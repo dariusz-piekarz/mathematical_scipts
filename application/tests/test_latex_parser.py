@@ -78,7 +78,7 @@ class ParserTests(unittest.TestCase):
         self.assertIn("FA-13::thm:adjoint13", targets)
         self.assertIn("FA-13::thm:orth-decomposition13", targets)
         self.assertIn("AM2-01::prop:operator-norm12", targets)
-        self.assertIn("LA-23::def:lin21-commutant", targets)
+        self.assertIn("LA-24::def:lin21-commutant", targets)
         self.assertIn("FA-28::def:topologies-ap28", targets)
 
     def test_operator_theory_second_chapter_references(self):
