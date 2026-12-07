@@ -185,13 +185,26 @@ class TestAA31DerivationsQuotientsLocalization(unittest.TestCase):
         labels = set()
         for p in root.rglob("*.tex"):
             labels.update(re.findall(r"\\label\{([^{}]+)\}", source(p)))
+        # xr-hyper prefixes belong to the importing book, not to the
+        # global pool of raw labels. Resolve the explicit DA -> AA import
+        # against AA's own active chapters, never against arbitrary sources.
+        da = next(b for b in books if b["language"] == "pl" and b["id"] == "differential_algebra")
+        aa = next(b for b in books if b["language"] == "pl" and b["id"] == "abstract_algebra")
+        da_imports = set()
+        if re.search(r"\\externaldocument\[AA-\]\{abstract_algebra\}",
+                     source(root / "books/pl/differential_algebra.tex")):
+            for p in aa["chapters"]:
+                da_imports.update("AA-" + key for key in
+                                  re.findall(r"\\label\{([^{}]+)\}", source(root / p)))
+        da_paths = set(da["chapters"])
         missing = []
         for p in sorted(paths):
+            visible_labels = labels | da_imports if p in da_paths else labels
             for m in re.finditer(r"\\(?:ref|eqref|autoref|pageref|cref|Cref)\*?\{([^{}]+)\}", source(root / p)):
                 for key in m.group(1).split(","):
                     key = key.strip()
                     # Dynamic macro arguments are checked by the TeX build.
-                    if "\\" not in key and "#" not in key and key not in labels:
+                    if "\\" not in key and "#" not in key and key not in visible_labels:
                         missing.append((p, key))
         self.assertFalse(missing, f"Unresolved algebra references: {missing}")
 

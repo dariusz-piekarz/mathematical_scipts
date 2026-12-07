@@ -16,8 +16,8 @@ class GaloisGraphTest(unittest.TestCase):
         repository = Path(__file__).resolve().parents[2]
         folder = repository / "chapters/pl/differential_algebra"
         aliases = {
-            "02": (("aa:eq:liouville-form", "eq:liouville"),),
-            "03": (("aa:eq:hyperexp-ode", "eq:hyperexp"),
+            "03": (("aa:eq:liouville-form", "eq:liouville"),),
+            "04": (("aa:eq:hyperexp-ode", "eq:hyperexp"),
                    ("aa:eq:elliptic-liouville-form", "eq:elliptic-liouville")),
         }
         for chapter, pairs in aliases.items():
