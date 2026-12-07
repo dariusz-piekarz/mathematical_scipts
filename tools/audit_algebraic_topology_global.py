@@ -90,11 +90,13 @@ def scan(root: Path = ROOT) -> dict:
             labels[m.group(1)].append((rel,at(src,m.start())))
         for m in REF.finditer(src):
             refs.append((m.group(1),rel,at(src,m.start())))
-        for m in BAD_TERM.finditer(src):
-            line = src.splitlines()[at(src,m.start())-1]
-            # Historical LaTeX label IDs are stable identifiers, not prose.
-            if r"\label{" not in line:
-                warnings.append(f"Terminology {m.group(0)} {rel}:{at(src,m.start())}")
+        # Mask identifier arguments only, not the surrounding prose or
+        # the visible second argument of atlasref. Keep line offsets stable.
+        prose = re.sub(
+            r"\\(?:label|ref|eqref|pageref|autoref|nameref|cref|Cref|atlasref)\s*\{[^{}]+\}",
+            lambda m: re.sub(r"[^\n]", " ", m.group(0)), src)
+        for m in BAD_TERM.finditer(prose):
+            warnings.append(f"Terminology {m.group(0)} {rel}:{at(src,m.start())}")
         if chapter in MAPPING_CHAPTERS:
             for m in MAP_WORD.finditer(src):
                 line = src.splitlines()[at(src,m.start())-1]
