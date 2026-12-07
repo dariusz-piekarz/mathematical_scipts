@@ -67,9 +67,10 @@ class GlobalChartTerminologyAudit(unittest.TestCase):
         agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
         self.assertIn("Angielskie „chart” to „mapa”", standard)
         self.assertIn("**mapping**", standard)
-        self.assertIn("translate **chart**", agents)
-        self.assertIn("**„mapa”**", agents)
-        self.assertIn("**„odwzorowanie”**", agents)
+        # AGENTS is now written in Polish; verify both actual editorial rules.
+        self.assertIn("Chart: „mapa”", agents)
+        self.assertIn("nie „karta”", agents)
+        self.assertIn("Mapping/map jako funkcja: „odwzorowanie”", agents)
 
 
 if __name__ == "__main__":
