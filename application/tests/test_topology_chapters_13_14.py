@@ -195,8 +195,10 @@ class TopologyChapterThirteenFourteenAudit(unittest.TestCase):
         ch = self.texts["13"]
         for token in (
             r"$g_t:S^{n-1}\to G$",
-            r"$S^{n-1}\times I$",
-            r"$S^n\times I$",
+            r"$S^{n-1}\times I\to G$",
+            r"$a_-(tx)=g_t(x)g_0(x)^{-1}$",
+            r"$a_-g_0=g_1a_+$",
+            r"$g'=a_-ga_+^{-1}$",
             r"$\widehat g(x)=g(x_0)^{-1}g(x)$",
             r"$H(x_0,t)^{-1}H(x,t)$",
             r"\ref{thm:BG-general-v6}",
@@ -261,8 +263,9 @@ class TopologyChapterThirteenFourteenAudit(unittest.TestCase):
                     (comb(degree, 1) * comb(degree + 1, 1)) % 2,
                     0,
                 )
-        # The complete derivation now explicitly relies on a deep construction lemma.
-        self.assertIn("lemat o potęgach", chapter)
+        # The revised proof identifies equivariant powers with higher diagonals.
+        self.assertIn("potęgi z wyższymi diagonalnymi", chapter)
+        self.assertIn("symetria potęgi poczwórnej", chapter)
         self.assertIn(r"\operatorname{Sq}^2\operatorname{Sq}^2", chapter)
 
     def test_adem_two_generator_polynomial_regression(self):
@@ -310,8 +313,9 @@ class TopologyChapterThirteenFourteenAudit(unittest.TestCase):
     def test_adem_proof_scope_and_external_input_are_explicit(self):
         chapter = self.texts["14"]
         for text in (
-            "spójności potęg poczwórnych",
-            r"\eqref{eq:adem-master-revision}",
+            "symetria potęgi poczwórnej.",
+            r"\label{eq:adem-master-revision}",
+            r"\ref{eq:adem-master-revision}",
             r"$|\operatorname{Sing}X|\to X$",
             r"$\operatorname{Sq}^i(\Sigma z)=",
             "stopień $0$",
@@ -321,10 +325,12 @@ class TopologyChapterThirteenFourteenAudit(unittest.TestCase):
 
     def test_cartan_and_adem_proofs_not_overclaimed(self):
         chapter = self.texts["14"]
-        # The coherently equivariant power construction is an explicit dependency;
-        # the chapter does not claim an independent chain-level construction.
-        self.assertIn("Zakres geometrycznego lematu wejściowego", chapter)
-        self.assertIn("jego pełne udowodnienie", chapter)
+        ## The revised proof has a different boundary of external inputs.
+        self.assertIn("Zależności dowodu", chapter)
+        self.assertIn("twierdzenie normalizacyjne", chapter)
+        self.assertIn("Eilenberga--Zilbera z odwzorowaniem tasowania", chapter)
+        self.assertIn("Te wyniki są osobnymi wejściami.", chapter)
+        self.assertIn("Dla jawnych tożsamości na samych", chapter)
         self.assertIn("relacji Adema", chapter)
 
 
