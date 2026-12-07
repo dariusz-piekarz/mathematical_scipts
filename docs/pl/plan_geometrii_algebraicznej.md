@@ -4,6 +4,8 @@
 
 **Wielkość partii audytowych ALG (decyzja użytkownika 07.12.2026):** odczyty naprawcze, stabilizacyjne i sceptyczne prowadzić domyślnie po 4–6 sekcji na iterację, zamiast po 2–3. Krótsza partia jest dopuszczalna przy domknięciu zakresu, ponownym odczycie lokalnych poprawek lub wyjątkowo obszernym materiale (z uzasadnieniem). Zachować pełny rygor 2+1, aktualne przydziały i dowody pokrycia niezmienionych jednostek.
 
+**Rysunki ALG (decyzja użytkownika 07.12.2026):** na obecnym etapie kontynuować materiał matematyczny, przykłady i audyty, bez dodawania rysunków statycznych i dynamicznych. Rysunki odłożone do osobnej kampanii; nie traktować ich odroczenia jako wykonanego odbioru rysunków.
+
 Zatwierdzony 26.11.2026. Realizacja dopiero po ukończeniu podstawowych tomów i ich audytów. Numeracja robocza, nie zmienia obecnego katalogu.
 
 ## Tom I — klasyczna geometria algebraiczna
@@ -267,3 +269,5 @@ Najpierw inwentaryzacja sekcji i dowodów obecnych rozdziałów, zwłaszcza 04�
 **Inwentaryzacja E3 i przygotowanie integracji ALG-21 (07.12.2026):** 27 sekcji, 67 dowodów, 116 etykiet, brak wydzielonych przykładów, rysunków i listingów; rachunki w argumentacji objęte 2+1. Blob `c0ad954dfc8c9e705b68f855520ad86467a6a53b` bez zmian. [Raport](../../audits/algebraic_geometry/2026-12-07-ALG-21-example-review-integration-preparation.md) zawiera osiem propozycji przykładów i listę aktualnych bramek integracji. Brak przykładów stanowi lukę dydaktyczną; nie zatwierdzono ich dodania. Formalne E3, DG-01, integracja i odbiór techniczny pozostają otwarte. Następnie decyzja użytkownika o przykładach; zachować 2+1 niezmienionego zakresu.
 
 **Rozbudowa przykładów ALG-21, partia 01 (07.12.2026):** polecenie kontynuacji po propozycji ośmiu przykładów interpretujemy jako zgodę na ich dodanie. Bieżąca sesja zachowuje przydział. Dodano 3/8 przykładów (§6, §7, §10), 265 wierszy, bez zmian dotychczasowego tekstu. Blob `5e64559b321421dd3dc1407914fc22f1ab90b0f6`, 119 etykiet, 67 dowodów. [Raport](../../audits/algebraic_geometry/2026-12-07-ALG-21-examples-draft-01.md). Stabilizacja 2+1 zachowana dla pierwotnego zakresu; nowe przykłady przed audytem naprawczym. E3/DG-01 formalne, CI/PDF i integracja otwarte. Następnie przykłady 4–6 (§14, §17, §22).
+
+**Koordynacja kontynuacji ALG-21 (07.12.2026):** po zgłoszeniu blokady przydziału użytkownik polecił iść dalej bez rysunków. Interpretujemy to jako przekazanie bieżącej sesji dalszej rozbudowy przykładów ALG-21; poprzednia sesja nie powinna równolegle zapisywać tego zakresu. Przed przekazaniem potwierdzono niezmieniony blob `5e64559b321421dd3dc1407914fc22f1ab90b0f6`. Zachować dotychczasowe dowody 2+1 i wszystkie etykiety; rysunki odroczone.
