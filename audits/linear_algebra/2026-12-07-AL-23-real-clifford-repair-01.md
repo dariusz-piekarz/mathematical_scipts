@@ -1,0 +1,15 @@
+# AL-23 — audyt naprawczy klasyfikacji rzeczywistej (07.12.2026)
+
+Migawka 7976ed1cc8ae3feb6800894fc7670a01caef3000. Szkic wejściowy 117305d1760d722c3fcc3ece9409dc9a4a4e26b9; AL-23 6d90013dd6c66d347e5ae2ac78b4c1a194aa979e, AL-24 04c9d6f300ef87b458047456aecf0b555806b35d, AA-26 6698847cf3715350598580118c1a00599b211a9f, DG-04 0610a87079855dc2ee98070e5cc27778c5e28ded. Cztery zależności zgodne z przygotowaniem.
+
+## Odczyt wszystkich 5 sekcji i 7 dowodów
+1. Relacje i baza: doprecyzowano własność uniwersalną dla dowolnych obrazów generatorów (jedynka, kwadraty, antykomutowanie) i jawnie rozwinięto kwadrat kombinacji. W reprezentacji zewnętrznej poprawny znak to epsilon plus kontrakcja formą B; kontrakcja nie wymaga dodatniej określoności. Uzupełniono uzasadnienie stopniowania ilorazu, wymiaru obu części i n=0.
+2. Podalgebra parzysta: (ae)^2=-epsilon a^2; dla e ujemnego zachowujemy znaki, dla dodatniego odwracamy. Uzupełniono generowanie jedynki i par, przypadek n=1 i n=0. Element objętości: wykładnik n(n-1)/2+q prawidłowy, komutacja ma znak (-1)^(n-1); dopisano odwracalność i zależność od wybranej uporządkowanej bazy.
+3. Modele wymiaru 1 i 2: X²=Z²=I, J=XZ, J²=-I, XJ=Z, JX=-Z. Obie pary generują I,X,Z,J. Poprawne modele R⊕R, C, H; doprecyzowano bazę H. Rekurencje: delta=-u²v², dla pary mieszanej +1, dla jednakowych znaków -1. Uściślono konstrukcję homomorfizmu według uporządkowania znaków, generowanie całego zwykłego iloczynu tensorowego oraz dobre określenie mnożenia przez wieloliniowość.
+4. Rachunek algebr: dopisano regułę jednostek macierzowych i odwrotność rozdzielności sum prostych. H⊗C: centralność skalarów zespolonych, niezależność czterech macierzy nad C i wymiary 8 nad R. H⊗H: jawne sprawdzenie antymultiplikatywności sprzężenia oraz Phi(a⊗b)Phi(c⊗d)(x)=acx sprzężenie(bd). Projekcja P na część rzeczywistą ma wartość 1 na jedynce oraz 0 na trzech jednostkach urojonych; dopisano rachunek znaków i współrzędnych. Z jednostek macierzowych wynika surjektywność, oba wymiary 16.
+5. Klasyfikacja i okresowość: prześledzono obie rekurencje P_n=M_2(N_{n-2}), N_n=P_{n-2}⊗H, wszystkie 18 wpisów tabeli 0–8 (w tym punkty startowe). Nie zmieniono żadnego typu algebry. Dla ośmiu generatorów kwadrat elementu objętości to +1 dla obu znaków; antykomutuje z każdym generatorem. Doprecyzowano źródło homomorfizmu i jawny wzór dla t=min(p,q), |p-q|=8k+r. Zachowano rozróżnienie między okresowością algebr a topologicznym twierdzeniem Botta.
+
+## Kontrola strukturalna i zakres
+Wirtualne dołączenie szkicu do końca AL-23: 13 nowych etykiet, 8 różnych celów odsyłaczy, brak brakujących, powtórzonych i wyprzedzających celów w sprawdzanym zakresie; bilans środowisk PASS. AL-24 pozostaje przy konwencji Cl(R^n)=Cl_{0,n}; nie zmieniano dowodu klasyfikacji zespolonej. Kontrola lokalna nie jest globalnym resolverem ani kompilacją.
+
+Audyt naprawczy 5/5 sekcji, 7/7 dowodów zakończony. Wszystkie wymagają odczytów stabilizacyjnych 2+1 na poprawionym szkicu. Bez nowych przykładów i rysunków; aktywne rozdziały, manifesty i formalne statusy niezmienione. CI/PDF nie uruchamiano.
