@@ -904,4 +904,241 @@ wektorów w iloczynie tensorowym. Powyżej otrzymaliśmy
 wersję skończenie wymiarową bez potrzeby wprowadzania
 iloczynu skalarnego na iloczynie tensorowym.
 
-% Następna partia: wzory aktualizacji niskiego rzędu.
+
+\section{Aktualizacje macierzy niskiego rzędu}
+\label{sec:lin-positive-block-low-rank}
+
+W tej sekcji \(K\) jest dowolnym ciałem.
+Niech \(n,r\) będą nieujemnymi liczbami całkowitymi.
+Jeżeli \(U\in\operatorname{Mat}_{n\times r}(K)\) i
+\(V\in\operatorname{Mat}_{r\times n}(K)\), to
+\(\operatorname{im}(UV)\subseteq\operatorname{im}U\),
+ponieważ dla każdego \(x\in K^n\) wektor \(UVx=U(Vx)\)
+należy do obrazu \(U\). Obraz \(U\) ma wymiar co najwyżej \(r\),
+gdyż jest rozpięty przez \(r\) kolumn.
+Stąd \(\operatorname{rk}(UV)\le r\).
+Przez aktualizację niskiego rzędu rozumiemy tutaj zastąpienie
+macierzy \(A\) macierzą \(A+UV\), gdy \(r\) jest małe
+w porównaniu z \(n\). Nie wymagamy jednak w twierdzeniach
+nierówności \(r<n\) ani pełnego rzędu \(U,V\).
+Chcemy sprowadzić badanie takiej aktualizacji do obliczeń
+z macierzą rozmiaru \(r\).
+
+\begin{twierdzenie}[Tożsamość wyznacznikowa Sylvestera]
+\label{thm:lin-positive-block-sylvester-det}
+Dla \(X\in\operatorname{Mat}_{n\times r}(K)\) oraz
+\(Y\in\operatorname{Mat}_{r\times n}(K)\) zachodzi
+\[
+ \det(I_n+XY)=\det(I_r+YX).
+\]
+\end{twierdzenie}
+\begin{proof}
+Rozważmy macierz
+\[
+ M=\begin{pmatrix}I_n&X\\-Y&I_r\end{pmatrix}.
+\]
+Blok \(I_n\) jest odwracalny, a jego dopełnienie Schura
+jest równe \(I_r-(-Y)I_n^{-1}X=I_r+YX\).
+Twierdzenie~\ref{thm:lin-positive-block-factor} daje
+\[
+ \det M=\det I_n\,\det(I_r+YX)=\det(I_r+YX).
+\]
+Zamiana kolejności składników \(K^n\oplus K^r\) jest
+izomorfizmem na \(K^r\oplus K^n\). Jeżeli \(P\) jest
+macierzą tej zamiany we współrzędnych standardowych,
+to
+\[
+ PMP^{-1}=\begin{pmatrix}I_r&-Y\\X&I_n\end{pmatrix}.
+\]
+Równość wynika z zastosowania obu macierzy do wektora
+\((v,u)\in K^r\oplus K^n\): najpierw zamieniamy
+składniki, następnie otrzymujemy \((u+Xv,-Yu+v)\),
+a po ponownej zamianie \((v-Yu,u+Xv)\).
+Z multiplikatywności wyznacznika
+(Twierdzenie~\ref{thm:lin6-multiplikatywnosc})
+mamy \(\det(PMP^{-1})=\det M\), ponieważ
+\(\det P\det P^{-1}=\det I_{n+r}=1_K\).
+Stosujemy Twierdzenie~\ref{thm:lin-positive-block-factor}
+do \(PMP^{-1}\), tym razem względem bloku \(I_r\).
+Jego dopełnienie Schura wynosi \(I_n-XI_r^{-1}(-Y)=I_n+XY\).
+Otrzymujemy
+\[
+ \det M=\det(PMP^{-1})=\det(I_n+XY),
+\]
+co w połączeniu z poprzednim wzorem dowodzi tezy.
+Jeżeli \(n=0\) lub \(r=0\), iloczyn po stronie
+niezerowego rozmiaru jest macierzą zerową, więc
+obie strony są równe \(1_K\).
+\end{proof}
+
+\begin{wniosek}[Lemat o wyznaczniku po aktualizacji]
+\label{cor:lin-positive-block-det-update}
+Niech \(A\in\operatorname{Mat}_{n\times n}(K)\) będzie
+odwracalna, \(U\in\operatorname{Mat}_{n\times r}(K)\) oraz
+\(V\in\operatorname{Mat}_{r\times n}(K)\).
+Wówczas
+\[
+ \det(A+UV)=\det A\,\det(I_r+VA^{-1}U).
+\]
+W szczególności \(A+UV\) jest odwracalna dokładnie wtedy,
+gdy \(I_r+VA^{-1}U\) jest odwracalna.
+\end{wniosek}
+\begin{proof}
+Z równości \(A+UV=A(I_n+A^{-1}UV)\) i
+multiplikatywności wyznacznika wynika
+\[
+ \det(A+UV)=\det A\,\det(I_n+A^{-1}UV).
+\]
+Macierze \(X=A^{-1}U\) i \(Y=V\) mają rozmiary
+\(n\times r\) oraz \(r\times n\).
+Twierdzenie~\ref{thm:lin-positive-block-sylvester-det}
+daje
+\(\det(I_n+A^{-1}UV)=\det(I_r+VA^{-1}U)\).
+Stąd otrzymujemy wzór.
+Ponieważ \(\det A\ne0_K\), wyznacznik \(A+UV\)
+jest niezerowy wtedy i tylko wtedy, gdy niezerowy jest
+wyznacznik \(I_r+VA^{-1}U\).
+Twierdzenie~\ref{thm:lin6-odwracalnosc}, zastosowane
+do obu macierzy kwadratowych, daje ostatnią równoważność.
+\end{proof}
+
+\begin{twierdzenie}[Wzór Woodbury'ego]
+\label{thm:lin-positive-block-woodbury}
+Niech \(A\in\operatorname{Mat}_{n\times n}(K)\) będzie
+odwracalna, \(U\in\operatorname{Mat}_{n\times r}(K)\) i
+\(V\in\operatorname{Mat}_{r\times n}(K)\).
+Jeżeli macierz
+\[
+ W=I_r+VA^{-1}U
+\]
+jest odwracalna, to
+\[
+ (A+UV)^{-1}
+ =A^{-1}-A^{-1}UW^{-1}VA^{-1}.
+\]
+Jeżeli ponadto \(C\in\operatorname{Mat}_{r\times r}(K)\)
+jest odwracalna, to \(A+UCV\) jest odwracalna dokładnie wtedy,
+gdy \(C^{-1}+VA^{-1}U\) jest odwracalna.
+W tym przypadku
+\[
+ (A+UCV)^{-1}
+ =A^{-1}-A^{-1}U(C^{-1}+VA^{-1}U)^{-1}VA^{-1},
+\]
+a dla wyznacznika (niezależnie od odwracalności aktualizacji)
+zachodzi
+\[
+ \det(A+UCV)=\det A\,\det C\,
+              \det(C^{-1}+VA^{-1}U).
+\]
+\end{twierdzenie}
+\begin{proof}
+Z Wniosku~\ref{cor:lin-positive-block-det-update}
+odwracalność \(W\) zapewnia odwracalność \(A+UV\).
+Oznaczmy \(G=VA^{-1}U\), więc \(W=I_r+G\).
+Macierz
+\[
+ R=A^{-1}-A^{-1}UW^{-1}VA^{-1}
+\]
+ma rozmiar \(n\times n\).
+Mnożąc ją z lewej przez \(A+UV\), dostajemy
+\[
+\begin{aligned}
+ (A+UV)R
+ &=I_n+UVA^{-1}-UW^{-1}VA^{-1}
+        -UGW^{-1}VA^{-1}\\
+ &=I_n+U\bigl(I_r-(I_r+G)W^{-1}\bigr)VA^{-1}\\
+ &=I_n.
+\end{aligned}
+\]
+W ostatnim przejściu wykorzystujemy \(I_r+G=W\)
+oraz \(WW^{-1}=I_r\).
+Ponieważ \(A+UV\) jest odwracalna, pomnożenie
+ostatniej równości przez jej odwrotność z lewej
+daje \(R=(A+UV)^{-1}\).
+
+Dla aktualizacji \(UCV\) stosujemy pierwszą część
+twierdzenia i Wniosek~\ref{cor:lin-positive-block-det-update}
+z macierzami \(U\) oraz \(CV\), zamiast \(U,V\).
+Odpowiednia macierz rozmiaru \(r\) wynosi
+\[
+ W_C=I_r+CVA^{-1}U
+     =C(C^{-1}+VA^{-1}U).
+\]
+Ponieważ \(C\) jest odwracalna, \(W_C\) jest odwracalna
+dokładnie wtedy, gdy \(C^{-1}+VA^{-1}U\) jest odwracalna:
+mnożenie przez odwracalny czynnik nie zmienia odwracalności.
+Przy spełnieniu tego warunku
+\[
+ W_C^{-1}=(C^{-1}+VA^{-1}U)^{-1}C^{-1},
+ \qquad
+ W_C^{-1}C=(C^{-1}+VA^{-1}U)^{-1}.
+\]
+Podstawienie do pierwszego wzoru daje
+\[
+ (A+UCV)^{-1}
+ =A^{-1}-A^{-1}UW_C^{-1}CVA^{-1}
+ =A^{-1}-A^{-1}U(C^{-1}+VA^{-1}U)^{-1}VA^{-1}.
+\]
+Wzór na wyznacznik wynika z
+\(\det(A+UCV)=\det A\det W_C\) oraz
+\(\det W_C=\det C\det(C^{-1}+VA^{-1}U)\);
+te dwa rachunki nie wymagają odwracalności \(W_C\).
+
+Jeżeli \(C\) jest osobliwa, postać zawierająca \(C^{-1}\)
+nie ma sensu. Nadal można jednak zastosować pierwszą
+część twierdzenia do \(U,CV\), o ile
+\(I_r+CVA^{-1}U\) jest odwracalna.
+Dla \(r=0\) aktualizacja jest zerowa i wzory
+redukują się do odwrotności oraz wyznacznika \(A\).
+Dla \(n=0\) macierz aktualizowana jest pusta,
+a \(I_r+VA^{-1}U=I_r\); w przypadku odwracalnego \(C\)
+iloczyn \(\det C\det C^{-1}\) jest równy \(1_K\).
+\end{proof}
+
+\begin{wniosek}[Wzór Shermana--Morrisona]
+\label{cor:lin-positive-block-sherman-morrison}
+Niech \(A\in\operatorname{Mat}_{n\times n}(K)\) będzie
+odwracalna, \(u\in K^n\) będzie wektorem kolumnowym,
+a \(v\in\operatorname{Mat}_{1\times n}(K)\)
+wektorem wierszowym.
+Niech \(s=1_K+vA^{-1}u\in K\).
+Wtedy
+\[
+ \det(A+uv)=s\det A.
+\]
+Macierz \(A+uv\) jest odwracalna dokładnie wtedy, gdy \(s\ne0_K\),
+i w takim przypadku
+\[
+ (A+uv)^{-1}=A^{-1}-\frac{A^{-1}uvA^{-1}}{s}.
+\]
+Dla \(s=0_K\) zachodzi
+\(\ker(A+uv)=\operatorname{span}\{A^{-1}u\}\).
+\end{wniosek}
+\begin{proof}
+Dla \(r=1\), \(U=u\), \(V=v\) macierz \(W\)
+z Twierdzenia~\ref{thm:lin-positive-block-woodbury}
+ma jedyny współczynnik \(s\).
+Wniosek~\ref{cor:lin-positive-block-det-update}
+daje wzór na wyznacznik i kryterium odwracalności.
+Przy \(s\ne0_K\) wzór Woodbury'ego daje
+żądany wzór, ponieważ \(W^{-1}\) ma współczynnik \(s^{-1}\).
+
+Przyjmijmy teraz \(s=0_K\). Wtedy \(vA^{-1}u=-1_K\),
+zatem \(u\ne0\) i \(A^{-1}u\ne0\).
+Mamy
+\[
+ (A+uv)A^{-1}u=u+u(vA^{-1}u)=0.
+\]
+Wobec liniowości każdy skalar razy \(A^{-1}u\)
+należy do jądra.
+Odwrotnie, jeśli \((A+uv)x=0\), to
+\(Ax=-u(vx)\). Mnożymy tę równość z lewej
+przez \(A^{-1}\) i otrzymujemy
+\(x=-(vx)A^{-1}u\), czyli \(x\) należy do
+\(\operatorname{span}\{A^{-1}u\}\).
+To daje równość podprzestrzeni.
+W przypadku \(n=0\) mamy \(s=1_K\), więc przypadek
+\(s=0_K\) nie występuje.
+\end{proof}
+
+% Następna partia: przykłady obliczeniowe i audyt naprawczy.
