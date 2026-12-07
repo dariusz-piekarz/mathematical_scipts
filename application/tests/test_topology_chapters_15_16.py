@@ -145,8 +145,10 @@ class TopologyChaptersFifteenSixteenAudit(unittest.TestCase):
             with self.subTest(m=m):
                 self.assertEqual(lhs % 2, rhs % 2)
                 self.assertEqual(lhs % 2, 0)
-        self.assertIn("Nie dowodzimy tu tego twierdzenia", src)
-        self.assertIn("Pełny dowód kołańcuchowy", src)
+        self.assertIn(r"\ref{thm:steenrod-cartan-v7}", src)
+        self.assertIn("Jej dowód korzysta z symetrii potęgi poczwórnej", src)
+        self.assertIn("W szczególności nie wyprowadzamy jej tutaj z", src)
+        self.assertIn("rachunków na jednym pierścieniu", src)
 
     def test_klein_bottle_freudenthal_is_abelianization(self):
         src = self.text["16"]
@@ -178,9 +180,9 @@ class TopologyChaptersFifteenSixteenAudit(unittest.TestCase):
             r"$S^{-1}=\varnothing$",
             r"$U=1_B\in H^0(B;\F_2)$",
             r"$\operatorname{Sq}^i(1_B)=0$",
-            r"$w(\xi\oplus\eta)$",
+            r"$w(\xi\oplus\eta)=w(\xi)\smile w(\eta)$",
             r"U_{\xi\oplus\eta}",
-            "Różnowartościowość izomorfizmu Thoma",
+            "Iniektywność izomorfizmu Thoma daje wzór Whitneya.",
         ):
             with self.subTest(token=token):
                 self.assertIn(token, chapter)
@@ -260,11 +262,13 @@ class TopologyChaptersFifteenSixteenAudit(unittest.TestCase):
         ch = self.text["16"]
         for expected in (
             r"$r=j-1$",
-            r"$j>k+1$",
+            r"$j\ge\max(1,2-k,k+2)$",
+            r"$k+j<2(j-1)+1=2j-1$",
             r"$n\ge k+2$",
-            r"$d+j<2j+1$",
-            r"$j\ge d+1$",
-            r"$N$-spójnym odwzorowaniem",
+            r"$d+j\le2j<2j+1$",
+            r"$j\ge\max(1,d)$",
+            r"$\dim W<N$",
+            r"$u_j$ jest zatem $(2j+1)$-spójne.",
         ):
             self.assertIn(expected, ch)
         # Suspension pi_(n+k)(S^n)->pi_(n+k+1)(S^(n+1))
@@ -284,33 +288,38 @@ class TopologyChaptersFifteenSixteenAudit(unittest.TestCase):
     def test_stable_groups_and_Eilenberg_MacLane_structure_maps(self):
         ch = self.text["16"]
         for expected in (
-            r"\varinjlim_{j\ge\max(1,1-k)}",
+            r"\varinjlim_{j\ge\max(1,2-k)}",
             r"$\pi_k(HA)=A$",
             "odwzorowania sprzężone są słabymi równoważnościami",
-            "argumentem Eckmanna--Hiltona",
+            "Argument Eckmanna--Hiltona daje ich zgodność i przemienność.",
         ):
             with self.subTest(expected=expected):
                 self.assertIn(expected, ch)
-        # For pi_k^s(X), k+j >= 1 at the first chosen index.
+        # For pi_k^s(X), k+j >= 2 at the first chosen index (abelian groups).
         for k in range(-40, 41):
-            j = max(1, 1-k)
-            self.assertGreaterEqual(k+j, 1)
-            # All subsequent levels are also positive-degree groups.
-            self.assertTrue(all(k+i>=1 for i in range(j, j+8)))
+            j = max(1, 2-k)
+            self.assertGreaterEqual(k+j, 2)
+            # All subsequent levels are also abelian homotopy groups.
+            self.assertTrue(all(k+i>=2 for i in range(j, j+8)))
         # K(A,n) has one nonzero positive-degree pi group at n.
         for k in range(-9, 10):
             groups_nonzero_at_levels = [
-                n for n in range(max(1, 1-k), 30) if n+k == n
+                n for n in range(max(1, 2-k), 30) if n+k == n
             ]
             self.assertEqual(bool(groups_nonzero_at_levels), k == 0)
 
     def test_HA_zero_level_and_polish_suspension_terminology(self):
         ch = self.text["16"]
         for expected in (
-            r"$K(A,n)\simeq\Omega K(A,n+1)$",
+            r"$K(A,n)\to\Omega K(A,n+1)$",
+            "indukuje identyczność $A$",
+            "więc jest to słaba równoważność.",
             r"$\Omega K(A,1)$",
-            r"$\pi_1(K(A,1))\cong A$",
-            "słabo równoważna dyskretnej przestrzeni",
+            r"$\pi_n(K(A,n))\cong A$",
+            "traktujemy jako przestrzeń dyskretną",
+            "indukuje zatem bijekcję\nskładowych łukowych.",
+            r"w każdej składowej $\Omega K(A,1)$",
+            "są zerowe: w składowej pętli stałej",
             r"\section{Spójność przestrzeni i ekscyzja homotopijna}",
         ):
             with self.subTest(fragment=expected):
@@ -321,7 +330,8 @@ class TopologyChaptersFifteenSixteenAudit(unittest.TestCase):
 
     def test_deep_dependencies_are_explicit_not_overclaimed(self):
         src = self.text["15"] + self.text["16"]
-        self.assertIn("nie pełny niezależny dowód", src)
+        self.assertIn("Nie wyprowadzamy tych ostatnich własności z samej relacji brzegowej.", src)
+        self.assertIn("nie rozstrzyga jeszcze ich liniowej niezależności", src)
         self.assertIn("względem", src)
         self.assertIn("Stabilność", src)
 
