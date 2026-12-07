@@ -15,6 +15,10 @@ Kontrola dotyczy tylko przykładów, kontrprzykładów i obliczeń pełniących 
 - Nie rozciągaj prostych przykładów sztucznie: bezpośrednie rachunki i oczywiste zastosowania definicji nie wymagają zbędnego powtarzania. Długość, liczba formuł ani liczba środowisk LaTeX nie rozstrzygają jakości.
 - Nie dodawaj nowych przykładów bez zgody użytkownika. Jeżeli przykład jest bezwzględnie potrzebny, zgłoś konkretną lukę, proponowany przykład i uzasadnienie; nie dodawaj go samodzielnie. Konieczne uzupełnienia już istniejącego wywodu traktuj jako poprawki.
 
+### Jednorazowa kontrola rachunków (07.12.2026)
+
+Poprawność rachunkową danego przykładu weryfikuj od podstaw tylko raz i dokumentuj wynik. W następnych odczytach korzystaj z tego dowodu na zgodnych źródłach i zależnościach; nie powtarzaj obliczeń ręcznych ani testów numerycznych lub symbolicznych wyłącznie dlatego, że zmieniła się faza audytu. Ponów tylko rachunki dotknięte zmianą danych, metody lub istotnych zależności albo konkretną, uzasadnioną wątpliwością. Głównym celem dalszych odczytów jest adekwatność rozpisania rozwiązania: trudne i nieoczywiste przejścia, konstrukcje oraz zastosowania twierdzeń uzasadniaj szczegółowo, elementarne rachunki mogą być skrótowe, o ile pozostają czytelne i odtwarzalne. Sceptyczny odbiór sprawdza również hipotezy, logikę, przypadki brzegowe i odsyłacze, ale nie wymaga ponownego przeliczenia już zweryfikowanych rachunków.
+
 ## Statusy (wyłącznie przykłady)
 
 | Status | Znaczenie |
