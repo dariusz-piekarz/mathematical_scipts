@@ -406,5 +406,560 @@ więc złożenie pierwszego morfizmu z odwrotnością drugiego
 daje izomorfizm.
 \end{proof}
 
-% Dalsze sekcje: pochodne Hom, pełny kompleks kotangensowy,
-% przechodniość, zmiana bazy i zastosowania do deformacji.
+
+\section{Interpretacja przez pochodne Hom}
+\label{ga:sec:cotangent-derived-hom}
+
+Dla kompleksu $C$ ograniczonego z góry i $A$-modułu $M$,
+traktowanego jako kompleks w stopniu zero, piszemy
+\[
+ \operatorname{Ext}^i_A(C,M)
+   =\operatorname{Hom}_{D(A)}(C,M[i]).
+\]
+Tutaj $D(A)$ jest kategorią pochodną $A$-modułów, a przesunięcie
+ma konwencję $M[i]^n=M^{n+i}$ (por.
+\atlasref{KAT-25::cat:def:complex-shift}{KAT-25} oraz
+\atlasref{KAT-25::cat:thm:derived-ext}{KAT-25}).
+Jeżeli $Q\to C$ jest quasi-izomorfizmem z kompleksu
+ograniczonego z góry złożonego z modułów rzutowych, grupę tę
+obliczamy jako $H^i(\operatorname{Hom}_A^\bullet(Q,M))$.
+Korzystamy z modelu rezolucji rzutowych z
+\atlasref{KAT-25::cat:thm:derived-resolution-models}{KAT-25}.
+Dla modułu $M$ w stopniu zero wyraz stopnia $i$ kompleksu Hom
+jest równy $\operatorname{Hom}_A(Q^{-i},M)$, a różniczka wysyła
+$u$ na $(-1)^{i+1}u d_Q$. Znak nie zmienia jąder ani obrazów.
+
+\begin{twierdzenie}[Niskie stopnie Ext dwuwyrazowego kompleksu]
+\label{ga:thm:cotangent-low-ext}
+Niech $q:P\to A$ będzie prezentacją wielomianową, a $M$ $A$-modułem.
+Istnieją izomorfizmy
+\[
+ \operatorname{Ext}^0_A(C_q,M)=\operatorname{Der}_R(A,M),
+ \qquad
+ \operatorname{Ext}^1_A(C_q,M)\cong\operatorname{coker}\delta,
+\]
+gdzie $\delta$ jest homomorfizmem ze
+stwierdzeń poprzednich sekcji, określonym przez ograniczenie
+derywacji $P\to M$ do $I/I^2$.
+W szczególności druga grupa klasyfikuje rozszerzenia
+o kwadracie zerowym.
+\end{twierdzenie}
+\begin{proof}
+Niech $F=A\otimes_P\Omega^1_{P/R}$ i $U=I/I^2$.
+Moduł $F$ jest wolny. Wybierzmy rezolucję wolną $U$
+\[
+ \cdots\to E_1\to E_0\xrightarrow{\rho}U\to0.
+\]
+Kompleks $Q$ ma wyraz $F$ w stopniu zero, $E_0$ w stopniu
+$-1$, $E_1$ w stopniu $-2$ i dalsze wyrazy rezolucji
+w kolejnych ujemnych stopniach. Różniczka $E_0\to F$
+jest złożeniem $\partial_q\rho$. Ponieważ $\rho$ zeruje
+obraz $E_1$, jest to kompleks. Morfizm do $C_q$ jest
+identycznością na $F$, równy $\rho$ na $E_0$ i zerowy
+w pozostałych stopniach. Jego jądro jest acykliczne:
+w stopniu $-1$ jest to $\ker\rho$, równy obrazowi $E_1$,
+a w niższych stopniach dokładność wynika z rezolucji.
+Morfizm jest surjektywny w każdym stopniu, więc długi
+ciąg kohomologii krótkiego ciągu kompleksów daje
+quasi-izomorfizm $Q\to C_q$.
+Jako ograniczony z góry kompleks wolny $Q$ oblicza pochodne Hom.
+
+W stopniu zero kohomologia Hom składa się z tych
+$u:F\to M$, dla których $u\partial_q\rho=0$.
+Surjektywność $\rho$ daje równoważny warunek
+$u\partial_q=0$. Takie $u$ odpowiadają derywacjom
+$P\to M$ zerującym $I$, czyli derywacjom $A\to M$.
+W stopniu pierwszym cykle są homomorfizmami $E_0\to M$
+zerującymi obraz $E_1$. Dokładność rezolucji daje
+jednoznaczną faktoryzację przez $U$.
+Brzegi po tej identyfikacji są homomorfizmami
+$u\partial_q:U\to M$, gdzie $u:F\to M$ jest dowolny.
+Uniwersalna własność różniczek identyfikuje je z obrazem
+$\delta$. Klasyfikacja rozszerzeń wynika z
+twierdzenia~\ref{ga:thm:cotangent-exal-classification}.
+\end{proof}
+
+Ważne jest użycie rezolucji $I/I^2$: sam kompleks
+$\operatorname{Hom}_A^\bullet(C_q,M)$ wystarcza do
+obliczenia stopni zero i jeden, lecz nie wolno wnioskować
+z jego dwuwyrazowości o znikaniu wszystkich wyższych
+grup Ext. Moduł $I/I^2$ nie musi być rzutowy.
+Ponadto nawet pochodne Hom dwuwyrazowego kompleksu nie
+zastępują pełnego kompleksu przy badaniu przeszkód.
+
+\section{Rezolucja symplicjalna i pełny kompleks kotangensowy}
+\label{ga:sec:cotangent-full}
+
+Konstrukcja opisana niżej stosuje się do dowolnego homomorfizmu
+pierścieni przemiennych z jedynką $R\to A$, bez założenia
+skończonego typu. W odróżnieniu od rezolucji modułowej
+zachowuje w każdym stopniu strukturę algebry.
+
+\begin{definicja}[Standardowa rezolucja wielomianowa]
+\label{ga:def:cotangent-standard-resolution}
+Dla $R$-algebry $B$ niech $T(B)=R[X_b:b\in B]$ będzie
+algebrą wielomianową z jedną zmienną dla każdego elementu
+zbioru bazowego $B$. Dla homomorfizmu $g:B\to B'$
+określamy $T(g)(X_b)=X_{g(b)}$ i zachowujemy $R$.
+Homomorfizmy
+\[
+ e_B:T(B)\to B,\quad X_b\mapsto b,\qquad
+ c_B:T(B)\to T^2(B),\quad X_b\mapsto X_{X_b}
+\]
+są odpowiednio ewaluacją i odwzorowaniem podwajającym
+warstwę zmiennych. Przez $T^j$ rozumiemy $j$-krotne
+złożenie funktora $T$, przy $T^0=\mathrm{id}$.
+Niech $P_n=T^{n+1}(A)$ dla $n\ge0$. Odwzorowania ścian
+oraz degeneracji są określone przez
+\[
+ d_i=T^i(e_{T^{n-i}(A)}):P_n\to P_{n-1},\qquad
+ s_i=T^i(c_{T^{n-i}(A)}):P_n\to P_{n+1}
+ \quad(0\le i\le n).
+\]
+Dla $n=0$ odwzorowanie $d_0$ jest augmentacją $e_A:P_0\to A$.
+Augmentację $\epsilon_n:P_n\to A$ otrzymujemy przez
+kolejne ewaluacje. Tak zdefiniowany augmentowany obiekt
+symplicjalny nazywamy standardową rezolucją wielomianową.
+Por. \emph{The Stacks Project}, definicja 92.3.1,
+Tag 08PL.
+\end{definicja}
+
+Aby sprawdzić strukturę symplicjalną, używamy tożsamości
+$e_{T(B)}c_B=\mathrm{id}_{T(B)}=T(e_B)c_B$ oraz
+$c_{T(B)}c_B=T(c_B)c_B$. Obie pierwsze równości wysyłają
+$X_b$ na $X_b$, ostatnia wysyła $X_b$ po obu stronach
+na $X_{X_{X_b}}$. Naturalność $e,c$ wynika przez sprawdzenie
+na zmiennych: podstawienie indeksu $b$ przez $g(b)$
+komutuje z ewaluacją i podwajaniem.
+Operacje na rozłącznych warstwach $T$ komutują na mocy
+tej naturalności; dla dwóch sąsiednich warstw stosujemy
+trzy podane tożsamości. Dają one tożsamości ścian i
+degeneracji (por.
+\atlasref{KAT-33::cat:prop:simplicial-identities}{KAT-33}).
+W szczególności $\epsilon_{n-1}d_i=\epsilon_n$ i
+$\epsilon_{n+1}s_i=\epsilon_n$.
+
+\begin{definicja}[Kompleks kotangensowy]
+\label{ga:def:cotangent-complex}
+Dla rezolucji z poprzedniej definicji niech
+\[
+ V_n=\Omega^1_{P_n/R}\otimes_{P_n,\epsilon_n}A.
+\]
+Odwzorowanie ściany $d_i:P_n\to P_{n-1}$ indukuje
+homomorfizm $D_i:V_n\to V_{n-1}$, określony na
+generatorach przez
+$(d f)\otimes a\mapsto d(d_i(f))\otimes a$.
+Analogicznie degeneracje indukują homomorfizmy
+$S_i:V_n\to V_{n+1}$. Wzory respektują relacje
+różniczek Kählera, gdyż $d_i$ i $s_i$ zachowują
+dodawanie, mnożenie i $R$; respektują też
+zbilansowanie tensora dzięki zgodności augmentacji.
+Przez $L_{A/R}$ oznaczamy kompleks w stopniach
+niedodatnich, z wyrazem $V_n$ w stopniu $-n$ i różniczką
+$\sum_{i=0}^n(-1)^iD_i$ dla $n\ge1$; różniczka
+wychodząca ze stopnia zero jest zerowa.
+Jest to nienormalizowany kompleks symplicjalnego modułu
+$V_\bullet$. Jako obiekt $D(A)$ jest kompleksem
+kotangensowym $A$ nad $R$ (por. \emph{The Stacks Project},
+definicja 92.3.2, Tag 08PL).
+\end{definicja}
+
+\begin{stwierdzenie}[Własności konstrukcji]
+\label{ga:st:cotangent-complex-terms}
+Kwadrat różniczki w $L_{A/R}$ jest zerowy, a każdy
+jego wyraz jest wolnym $A$-modułem.
+\end{stwierdzenie}
+\begin{proof}
+Z tożsamości ścian mamy $D_iD_j=D_{j-1}D_i$ dla $i<j$
+(z indeksami odnoszącymi się do właściwych stopni).
+W podwójnej sumie opisującej kwadrat różniczki
+składnik $(-1)^{i+j}D_iD_j$ dla $i<j$ paruje się ze
+składnikiem $(-1)^{j-1+i}D_{j-1}D_i$. Pierwsze i drugie
+indeksy w tych parach wyczerpują wszystkie składniki:
+dla pary zewnętrznego i wewnętrznego indeksu $u\ge v$
+odpowiada para $i=v$, $j=u+1$.
+Znaki są przeciwne, więc suma znika.
+Dla $n=1$ różniczka końcowa jest zerowa z definicji.
+Ponieważ $P_n$ jest algebrą wielomianową nad $R$,
+$\Omega^1_{P_n/R}$ ma bazę różniczek zmiennych,
+także dla nieskończonego zbioru zmiennych: każdy
+wielomian zależy tylko od skończenie wielu z nich.
+Tensorowanie z $A$ zamienia sumę prostą kopii $P_n$
+na sumę prostą kopii $A$. Stąd wolność.
+\end{proof}
+
+W następujących twierdzeniach użyjemy kilku wyników
+fundamentalnych pełnej teorii, z dokładnym wskazaniem
+źródeł. Nie utożsamiamy ich dowodów z elementarną
+niezależnością prezentacji z poprzedniej sekcji.
+
+\begin{twierdzenie}[Porównanie z kompleksem prezentacji]
+\label{ga:thm:cotangent-truncation}
+Niech $P\to A$ będzie prezentacją wielomianową.
+Istnieje kanoniczne utożsamienie w kategorii pochodnej
+\[
+ \tau_{\ge-1}L_{A/R}\simeq C_q.
+\]
+Tutaj $\tau_{\ge-1}$ jest obcięciem kohomologicznym:
+wyraz w stopniu $-1$ zastępujemy ilorazem przez obraz
+różniczki ze stopnia $-2$, wyrazy niższe zerujemy,
+a wyrazy wyższe zachowujemy wraz z indukowanymi
+różniczkami.
+\end{twierdzenie}
+\begin{proof}
+Stosujemy twierdzenie porównawcze \emph{The Stacks Project},
+lemat 92.11.3 (Tag 08RB), do homomorfizmu $R\to A$
+i standardowej rezolucji z definicji
+\ref{ga:def:cotangent-standard-resolution}.
+Jego hipotezy wymagają wyłącznie homomorfizmu pierścieni,
+a kompleks naiwny można obliczać z dowolnej prezentacji
+wielomianowej; por. tamże, sekcja 10.134 (Tag 00S0).
+W naszym przypadku kompleks naiwny jest dokładnie
+$C_q$ z różniczką $i+I^2\mapsto 1\otimes di$.
+Stąd wskazane utożsamienie. Pełny dowód twierdzenia
+porównawczego pozostaje w przywołanym źródle.
+\end{proof}
+
+\begin{wniosek}[Pierwsze dwie grupy deformacji]
+\label{ga:cor:cotangent-full-low-ext}
+Dla $i=0,1$ naturalne odwzorowania
+$\operatorname{Ext}^i_A(C_q,M)\to
+\operatorname{Ext}^i_A(L_{A/R},M)$ są izomorfizmami.
+W szczególności $\operatorname{Ext}^1_A(L_{A/R},M)$
+klasyfikuje rozszerzenia o kwadracie zerowym.
+\end{wniosek}
+\begin{proof}
+Trójkąt obcięć ma postać
+$\tau_{\le-2}L_{A/R}\to L_{A/R}\to C_q\to
+(\tau_{\le-2}L_{A/R})[1]$.
+Kompleks $\tau_{\le-2}L_{A/R}$ ma kohomologię
+wyłącznie w stopniach co najwyżej $-2$.
+Wybierając ograniczoną z góry rezolucję rzutową
+zerową powyżej stopnia $-2$, widzimy, że
+$\operatorname{Ext}^j_A(\tau_{\le-2}L_{A/R},M)=0$
+dla $j<2$: odpowiednie wyrazy kompleksu Hom są zerowe.
+Istnienie takiej rezolucji wynika z
+\atlasref{KAT-25::cat:thm:bounded-complex-resolution}{KAT-25}
+po przesunięciu kompleksu do żądanej górnej granicy.
+Zastosowanie kontrawariantnego funktora
+$\operatorname{Hom}_{D(A)}(-,M[i])$ do trójkąta daje
+dokładny fragment
+\[
+ \operatorname{Ext}^{i-1}_A(\tau_{\le-2}L_{A/R},M)
+ \to\operatorname{Ext}^i_A(C_q,M)
+ \to\operatorname{Ext}^i_A(L_{A/R},M)
+ \to\operatorname{Ext}^{i}_A(\tau_{\le-2}L_{A/R},M).
+\]
+Oba skrajne wyrazy znikają dla $i=0,1$.
+Twierdzenie~\ref{ga:thm:cotangent-low-ext} kończy dowód.
+\end{proof}
+
+\section{Funktorialność i trójkąt przechodniości}
+\label{ga:sec:cotangent-transitivity}
+
+Dla komutującego kwadratu homomorfizmów pierścieni
+\[
+ \begin{array}{ccc}
+ R&\longrightarrow&A\\
+ \downarrow&&\downarrow\\
+ R'&\longrightarrow&A'
+ \end{array}
+\]
+standardowe rezolucje nad $R$ i $R'$ są powiązane
+homomorfizmami, określonymi indukcyjnie przez zmianę
+współczynników i wysłanie zmiennej indeksowanej przez $b$
+na zmienną indeksowaną przez obraz $b$ w następnej algebrze.
+Ewaluacje i podwajanie warstw są zgodne z tymi mapami,
+co sprawdzamy na zmiennych, więc otrzymujemy morfizm
+kompleksów
+\[
+ L_{A/R}\otimes_A A'\longrightarrow L_{A'/R'}.
+\]
+Ponieważ użyty model $L_{A/R}$ jest ograniczony z góry
+i złożony z modułów wolnych, tensorowanie tego modelu
+oblicza $L_{A/R}\otimes_A^{\mathbf L} A'$,
+gdzie $\otimes^{\mathbf L}$ jest pochodnym iloczynem
+tensorowym (por. \atlasref{KAT-25::cat:def:total-derived-functor}{KAT-25}).
+Morfizm jest więc określony w $D(A')$.
+
+\begin{twierdzenie}[Trójkąt przechodniości]
+\label{ga:thm:cotangent-transitivity}
+Dla homomorfizmów $R\to A\to B$ istnieje kanoniczny
+trójkąt wyróżniony w $D(B)$:
+\[
+ L_{A/R}\otimes_A^{\mathbf L}B
+ \longrightarrow L_{B/R}
+ \longrightarrow L_{B/A}
+ \longrightarrow (L_{A/R}\otimes_A^{\mathbf L}B)[1].
+\]
+Pierwsze dwie strzałki są indukowane przez funktorialność.
+\end{twierdzenie}
+\begin{proof}
+Jest to twierdzenie fundamentalne kompleksu kotangensowego,
+\emph{The Stacks Project}, twierdzenie 92.7.4 (sekcja Tag 08QR).
+Wymaga jedynie dwóch kolejnych homomorfizmów pierścieni;
+nie wymaga ich płaskości. Stosujemy je do dokładnie
+tych trzech pierścieni $R,A,B$, zachowując pochodny tensor
+w pierwszym wyrazie. Konstrukcja twierdzenia zapewnia
+zgodność pierwszych dwóch strzałek z funktorialnością.
+Dowód pełnego twierdzenia pozostaje w przywołanym źródle;
+nie wyprowadzamy go z samego ciągu różniczek Kählera.
+\end{proof}
+
+\begin{wniosek}[Długi ciąg kohomologii kotangensowej]
+\label{ga:cor:cotangent-transitivity-cohomology}
+Niech $U=L_{A/R}\otimes_A^{\mathbf L}B$.
+Istnieje dokładny fragment
+\[
+ H^{-1}(L_{B/R})\to H^{-1}(L_{B/A})
+ \to \Omega^1_{A/R}\otimes_A B
+ \to\Omega^1_{B/R}\to\Omega^1_{B/A}\to0.
+\]
+\end{wniosek}
+\begin{proof}
+Z trójkąta przechodniości bierzemy długi ciąg kohomologii.
+Mamy $H^0(L_{B/R})=\Omega^1_{B/R}$ oraz
+$H^0(L_{B/A})=\Omega^1_{B/A}$ na podstawie
+twierdzenia~\ref{ga:thm:cotangent-truncation} i
+stwierdzenia~\ref{ga:st:cotangent-h-zero}.
+Wolny model $L_{A/R}$ w stopniach niedodatnich daje
+$H^1(U)=0$. Ponadto $H^0(U)$ jest kojądrem ostatniej
+różniczki po tensorowaniu z $B$, więc z prawostronnej
+dokładności tensora otrzymujemy
+$H^0(U)=H^0(L_{A/R})\otimes_A B
+=\Omega^1_{A/R}\otimes_A B$.
+Podstawienie tych identyfikacji do długiego ciągu daje
+wskazany fragment.
+\end{proof}
+
+\section{Zmiana bazy i morfizmy gładkie}
+\label{ga:sec:cotangent-base-change}
+
+\begin{twierdzenie}[Zmiana bazy przy niezależności względem Tor]
+\label{ga:thm:cotangent-base-change}
+Niech $R\to A$ i $R\to R'$ będą homomorfizmami,
+a $A'=A\otimes_R R'$. Jeżeli
+$\operatorname{Tor}_i^R(A,R')=0$ dla wszystkich $i>0$,
+to naturalny morfizm
+\[
+ L_{A/R}\otimes_A^{\mathbf L} A'\longrightarrow L_{A'/R'}
+\]
+jest izomorfizmem w $D(A')$.
+Warunek zachodzi w szczególności, gdy $A$ lub $R'$
+jest płaskim $R$-modułem.
+\end{twierdzenie}
+\begin{proof}
+Stosujemy \emph{The Stacks Project}, lemat 92.6.2
+(Tag 08QQ). Jego hipoteza mówi, że naturalne odwzorowanie
+$A\otimes_R^{\mathbf L}R'\to A'$ jest
+quasi-izomorfizmem. Kohomologia pochodnego tensora
+w stopniu $-i$ jest $\operatorname{Tor}_i^R(A,R')$
+(por. \atlasref{KAT-24::cat:thm:tor-balanced}{KAT-24}),
+w stopniu zero jest zwykłym tensorem $A'$,
+a dodatnie stopnie są zerowe.
+Założenie zanikania wyższych Tor daje zatem dokładnie
+hipotezę cytowanego lematu. Jego wniosek jest
+żądanym izomorfizmem. Jeżeli jeden z modułów jest
+płaski, wyższe Tor znikają przez obliczenie za pomocą
+rezolucji płaskiej długości zero.
+\end{proof}
+
+\begin{twierdzenie}[Przypadek gładki i etalny]
+\label{ga:thm:cotangent-smooth}
+Jeżeli $R\to A$ jest gładkim homomorfizmem pierścieni,
+to $L_{A/R}\simeq\Omega^1_{A/R}[0]$, gdzie
+$\Omega^1_{A/R}$ jest skończenie generowanym modułem
+rzutowym. Jeżeli homomorfizm jest étale, to $L_{A/R}=0$
+w kategorii pochodnej.
+\end{twierdzenie}
+\begin{proof}
+Dla homomorfizmu gładkiego stosujemy
+\emph{The Stacks Project}, lemat 92.9.1 (Tag 08R5).
+Gładkość w znaczeniu ALG-12
+(\atlasref{ALG-12::ga:def:smooth-standard}{ALG-12})
+jest lokalną gładkością standardową; w szczególności
+jest gładkością wymaganą w lemacie. Moduł różniczek
+jest lokalnie wolny skończonej rangi, co wynika
+z opisu standardowej gładkości przez odwracalny minor
+macierzy Jacobiego (por. \emph{The Stacks Project},
+lemat 10.137.6, Tag 00T7). Na schemacie afinicznym
+skończenie prezentowany moduł lokalnie wolny jest
+skończenie generowanym modułem rzutowym.
+W przypadku étale stosujemy bezpośrednio
+\emph{The Stacks Project}, lemat 92.8.4 (Tag 08R2),
+którego jeden z przypadków dotyczy właśnie takiego
+homomorfizmu. Nie wymagamy dodatkowo skończoności
+morfizmu.
+\end{proof}
+
+\begin{wniosek}
+\label{ga:cor:cotangent-smooth-ext}
+Jeżeli $R\to A$ jest gładki, to dla każdego $A$-modułu
+$M$ mamy $\operatorname{Ext}^i_A(L_{A/R},M)=0$ dla $i>0$.
+\end{wniosek}
+\begin{proof}
+Z poprzedniego twierdzenia kompleks jest reprezentowany
+przez moduł rzutowy w stopniu zero. Taki kompleks jest
+sam swoją rezolucją rzutową, więc kompleks Hom do $M$
+ma tylko wyraz w stopniu zero. Jego wyższa kohomologia
+jest zerowa.
+\end{proof}
+
+\section{Regularne zanurzenia i lokalne zupełne przecięcia}
+\label{ga:sec:cotangent-lci}
+
+Przypominamy, że ciąg $f_1,\ldots,f_c$ w pierścieniu $P$
+jest regularny, jeśli generuje ideał właściwy, a $f_j$
+nie jest dzielnikiem zera: mnożenie przez $f_j$
+jest iniektywne na
+$P/(f_1,\ldots,f_{j-1})$. Dopuszczamy ciąg pusty
+w niezerowym pierścieniu. W tym rozdziale rozpatrujemy
+najpierw prezentacje $R\to P\to A$, gdzie $P$ jest
+algebrą wielomianową skończonego typu, a jądro
+$P\to A$ jest generowane przez ciąg regularny.
+
+\begin{twierdzenie}[Kompleks kotangensowy zupełnego przecięcia]
+\label{ga:thm:cotangent-lci}
+Niech $P=R[x_1,\ldots,x_n]$, $I=(f_1,\ldots,f_c)$,
+$A=P/I$, gdzie $f_1,\ldots,f_c$ jest ciągiem regularnym.
+Wtedy
+\[
+ L_{A/R}\simeq
+ [\,A^c\xrightarrow{J} A^n\,],\qquad
+ J(e_j)=\sum_{i=1}^n
+       [\partial f_j/\partial x_i]\,dx_i
+\]
+w stopniach $-1,0$. Symbole $e_j$ oznaczają wektory
+standardowej bazy $A^c$, a $dx_i$ bazę różniczek
+$A\otimes_P\Omega^1_{P/R}$.
+\end{twierdzenie}
+\begin{proof}
+Ponieważ $P$ jest algebrą wielomianową, na mocy
+twierdzenia~\ref{ga:thm:cotangent-smooth} mamy
+$L_{P/R}\simeq\Omega^1_{P/R}[0]$: algebra wielomianowa
+jest standardowo gładka z pustym układem równań.
+Dla surjekcji $P\to A$ stosujemy
+\emph{The Stacks Project}, lemat 92.14.2
+(sekcja Tag 08SH), ponieważ jądro jest generowane
+przez ciąg regularny, który jest w szczególności
+Koszulowo regularny. Otrzymujemy
+$L_{A/P}\simeq(I/I^2)[1]$.
+Trójkąt przechodniości dla $R\to P\to A$ ma więc
+pierwszy wyraz $A\otimes_P\Omega^1_{P/R}$ w stopniu zero
+i trzeci wyraz $(I/I^2)[1]$ w stopniu $-1$.
+Długi ciąg kohomologii pokazuje, że $H^i(L_{A/R})=0$
+dla $i<-1$ i $i>0$: oba sąsiadujące wyrazy pochodzące
+z pierwszego i trzeciego kompleksu są w tych
+stopniach zerowe. Zatem kanoniczne obcięcie
+$L_{A/R}\to\tau_{\ge-1}L_{A/R}$ jest quasi-izomorfizmem.
+Twierdzenie~\ref{ga:thm:cotangent-truncation} identyfikuje
+to obcięcie z $C_q$.
+
+Moduł $I/I^2$ jest wolny nad $A$ o bazie klas $f_j$:
+jest to własność ideału generowanego przez ciąg regularny,
+udowodniona przy regularnych zanurzeniach w ALG-18
+(zob. \atlasref{ALG-18::ga:ch:flat-families-deformations}{ALG-18},
+sekcja o regularnych zanurzeniach).
+W szczególności nie wystarcza samo istnienie $c$ generatorów.
+W wybranej bazie $\partial_q$ wysyła klasę $f_j$
+na $1\otimes df_j$, co po rozwinięciu różniczki
+wielomianu jest podaną formułą. To identyfikuje
+kompleks z macierzą $J$.
+\end{proof}
+
+\begin{definicja}[Kompleks doskonały i amplituda względem Tor]
+\label{ga:def:cotangent-perfect}
+Kompleks na schemacie jest doskonały, jeśli lokalnie
+jest quasi-izomorficzny ze skończonym kompleksem
+skończenie generowanych modułów lokalnie wolnych.
+Ma amplitudę względem Tor zawartą w $[a,b]$, jeśli
+dla każdego modułu współczynników, umieszczonego
+w stopniu zero, pochodny tensor ma kohomologię
+wyłącznie w stopniach od $a$ do $b$.
+\end{definicja}
+
+Dla lokalnego zupełnego przecięcia, czyli morfizmu
+lokalnie faktoryzującego się przez regularne zamknięte
+zanurzenie i morfizm gładki, kompleks kotangensowy jest
+doskonały o amplitudzie względem Tor zawartej w $[-1,0]$.
+Jest to wersja lokalna powyższego wyniku; dokładne
+twierdzenie o morfizmach lokalnego zupełnego przecięcia
+znajduje się w \emph{The Stacks Project}, twierdzenie
+92.14.4 (Tag 08SH). W przypadku jawnej prezentacji
+z twierdzenia~\ref{ga:thm:cotangent-lci} amplituda
+wynika bezpośrednio z wolności obu wyrazów: zwykły
+tensor z dowolnym modułem oblicza tensor pochodny
+i nie tworzy nowych stopni.
+
+\begin{wniosek}[Grupy Ext dla afinicznego zupełnego przecięcia]
+\label{ga:cor:cotangent-lci-ext}
+Przy założeniach twierdzenia~\ref{ga:thm:cotangent-lci}
+dla każdego $A$-modułu $M$ mamy
+\[
+ \begin{split}
+ \operatorname{Ext}^0_A(L_{A/R},M)&=\ker(J_M),\\
+ \operatorname{Ext}^1_A(L_{A/R},M)&=\operatorname{coker}(J_M),\\
+ \operatorname{Ext}^i_A(L_{A/R},M)&=0\quad(i\ge2),
+ \end{split}
+ \qquad
+ J_M:M^n\to M^c,\quad
+ (m_i)_{i=1}^n\mapsto
+ \left(\sum_i[\partial f_j/\partial x_i]m_i\right)_{j=1}^c.
+\]
+\end{wniosek}
+\begin{proof}
+Dwuwyrazowy kompleks z twierdzenia składa się z modułów
+wolnych, więc pochodne Hom obliczamy bez dalszej
+rezolucji. Hom z $A^n$ do $M$ jest izomorficzny
+z $M^n$ przez wartości na bazie, a Hom z $A^c$ do $M$
+z $M^c$. Prekompozycja z $J$ daje podaną formułę
+$J_M$ (z ewentualnym znakiem minus w różniczce Hom,
+niezmieniającym jądra ani obrazu).
+Kompleks Hom ma stopnie zero i jeden; w pozostałych
+stopniach wyrazy są zerowe. Odczytanie jego kohomologii
+daje wszystkie trzy równości.
+\end{proof}
+
+\begin{przyklad}[Kompleks kotangensowy punktu podwójnego]
+\label{ga:ex:cotangent-double-point}
+Niech $k$ będzie ciałem, $A=k[x]/(x^2)$, a $M=A$.
+Element $x^2$ jest niezerowy w dziedzinie $k[x]$,
+więc tworzy ciąg regularny długości jeden.
+Z twierdzenia~\ref{ga:thm:cotangent-lci} otrzymujemy
+$L_{A/k}\simeq[A\xrightarrow{2x}A]$.
+Jeżeli charakterystyka $k$ jest różna od $2$,
+to dla $a,b\in k$ mamy $2x(a+bx)=2ax$;
+wyrażenie jest zerowe wtedy i tylko wtedy, gdy $a=0$.
+Jądro jest więc $kx$, a obraz również $kx$.
+Zatem $H^{-1}(L_{A/k})=kx$ i
+$H^0(L_{A/k})=A/kx\cong k$.
+Jeżeli charakterystyka wynosi $2$, różniczka jest zerowa
+i obie grupy kohomologii są równe $A$.
+W obu przypadkach $\operatorname{Ext}^2_A(L_{A/k},A)=0$,
+gdyż kompleks jest dwuwyrazowy i wolny.
+Rachunek $\operatorname{Ext}^1$ odtwarza przestrzeń
+pierwszego rzędu z
+\atlasref{ALG-18::ga:ex:family-abstract-double-point-char}{ALG-18};
+nową informacją jest pełny model kompleksu
+i znikanie wyższych Ext.
+
+Przykład pokazuje także, dlaczego w zmianie bazy nie
+wolno pomijać założenia o Tor. Rozważmy niezależnie
+$R=k[t]$, $B=R/(t)=k$ i $R'=k$ przez tę samą projekcję.
+Mamy $B'=B\otimes_R R'=k$. Dla surjekcji $R\to B$
+jądro generuje element regularny $t$, więc lemat
+92.14.2 z Tag 08SH daje $L_{B/R}\simeq k[1]$,
+bo $(t)/(t^2)\cong k$ przez $1\mapsto[t]$.
+Stąd $L_{B/R}\otimes_B^{\mathbf L}B'\simeq k[1]$.
+Z drugiej strony $L_{B'/R'}=L_{k/k}=0$ na mocy
+twierdzenia~\ref{ga:thm:cotangent-smooth} (identyczność
+jest étale). Kompleksy nie są izomorficzne, gdyż ich
+kohomologie w stopniu $-1$ są odpowiednio $k$ i zero.
+Niezachodzący warunek możemy obliczyć z rezolucji
+$0\to k[t]\xrightarrow{t}k[t]\to k\to0$.
+Po tensorowaniu z $k$ mnożenie przez $t$ znika, więc
+$\operatorname{Tor}_1^{k[t]}(k,k)=k\ne0$.
+\end{przyklad}
+
+% Dalsze sekcje: przeszkody, torsory podniesień, globalizacja,
+% funktory deformacji i kryteria Schlessingera.
