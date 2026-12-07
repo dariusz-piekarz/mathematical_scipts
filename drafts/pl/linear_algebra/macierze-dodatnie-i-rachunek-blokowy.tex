@@ -1,0 +1,211 @@
+% Szkic roboczy — poza aktywnym skryptem AL.
+\chapter{Macierze dodatnie i rachunek blokowy}
+\label{ch:lin-positive-block}
+
+W rozdziałach o formach kwadratowych i rozkładach macierzy
+eliminowaliśmy pojedynczą zmienną za pomocą uzupełniania kwadratu
+lub operacji na wierszach. Teraz będziemy eliminować całe grupy
+zmiennych. Pozwala to powiązać odwracalność, rząd i dodatnią
+określoność macierzy z własnościami mniejszych macierzy.
+
+\section{Dopełnienie Schura względem odwracalnego bloku}
+\label{sec:lin-positive-block-schur}
+
+Niech \(K\) będzie dowolnym ciałem, a \(p,q\) nieujemnymi liczbami
+całkowitymi. Rozważamy macierz
+\[
+ M=\begin{pmatrix}A&B\\ C&D\end{pmatrix},
+ \qquad
+ A\in\operatorname{Mat}_{p\times p}(K),\quad
+ B\in\operatorname{Mat}_{p\times q}(K),\quad
+ C\in\operatorname{Mat}_{q\times p}(K),\quad
+ D\in\operatorname{Mat}_{q\times q}(K).
+\]
+Bloki odpowiadają rozkładowi \(K^{p+q}=K^p\oplus K^q\).
+Mnożenie macierzy zgodnie z Definicją~\ref{def:lin4-iloczyn-macierzy}
+daje działanie
+\[
+ M\binom{x}{y}=\binom{Ax+By}{Cx+Dy}
+ \qquad(x\in K^p,\ y\in K^q).
+\]
+W szczególności mnożenie macierzy o zgodnych rozmiarach
+bloków można przeprowadzać przez mnożenie i dodawanie bloków:
+dla każdego ustalonego bloku wyniku suma po indeksie pośrednim
+rozdziela się na sumy po indeksach poszczególnych bloków.
+
+\begin{definicja}[Dopełnienie Schura]
+\label{def:lin-positive-block-schur}
+Jeżeli \(A\) jest odwracalna, to dopełnieniem Schura bloku \(A\)
+w macierzy \(M\) nazywamy macierz
+\[
+ S_A=D-CA^{-1}B\in\operatorname{Mat}_{q\times q}(K).
+\]
+Jeżeli natomiast \(D\) jest odwracalna, to dopełnieniem Schura
+bloku \(D\) nazywamy
+\[
+ S_D=A-BD^{-1}C\in\operatorname{Mat}_{p\times p}(K).
+\]
+\end{definicja}
+
+Przy \(p=1\) pierwsza definicja daje dopełnienie użyte w dowodzie
+Twierdzenia~\ref{thm:lin15-lu}. Nie zakładamy jednak, że którykolwiek
+blok ma rozmiar \(1\), ani że \(M\) jest hermitowska.
+Dla bloku rozmiaru zero stosujemy konwencję, że macierz pusta
+jest macierzą jednostkową na przestrzeni zerowej, a jej wyznacznik
+wynosi \(1_K\).
+
+\begin{twierdzenie}[Eliminacja blokowa]
+\label{thm:lin-positive-block-factor}
+Jeżeli \(A\) jest odwracalna, to
+\[
+ M=
+ \begin{pmatrix}I_p&0\\ CA^{-1}&I_q\end{pmatrix}
+ \begin{pmatrix}A&0\\0&S_A\end{pmatrix}
+ \begin{pmatrix}I_p&A^{-1}B\\0&I_q\end{pmatrix}.
+\]
+W szczególności
+\[
+ \operatorname{rank}M=p+\operatorname{rank}S_A,\qquad
+ \det M=\det A\det S_A.
+\]
+Macierz \(M\) jest odwracalna wtedy i tylko wtedy, gdy \(S_A\)
+jest odwracalna. W tym przypadku
+\[
+ M^{-1}=
+ \begin{pmatrix}
+ A^{-1}+A^{-1}BS_A^{-1}CA^{-1}&-A^{-1}BS_A^{-1}\\
+ -S_A^{-1}CA^{-1}&S_A^{-1}
+ \end{pmatrix}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Iloczyn dwóch prawych czynników wynosi
+\(\begin{pmatrix}A&B\\0&S_A\end{pmatrix}\).
+Po pomnożeniu z lewej przez pierwszy czynnik otrzymujemy
+\(\begin{pmatrix}A&B\\C&CA^{-1}B+S_A\end{pmatrix}=M\).
+Oznaczmy pierwszy czynnik przez \(L\), drugi przez \(E\),
+a trzeci przez \(U\).
+Bezpośrednie mnożenie z obu stron daje
+\[
+ L^{-1}=\begin{pmatrix}I_p&0\\-CA^{-1}&I_q\end{pmatrix},
+ \qquad
+ U^{-1}=\begin{pmatrix}I_p&-A^{-1}B\\0&I_q\end{pmatrix}.
+\]
+W obu rachunkach bloki poza przekątną znoszą się, a na przekątnej
+pozostają macierze jednostkowe. Zatem \(M=LEU\) ma ten sam rząd
+co \(E\): \(U\) odwzorowuje dziedzinę na całą dziedzinę, a \(L\)
+jest izomorfizmem na obrazie \(E\). Ponieważ
+\[
+ \operatorname{im}E=\{(Ax,S_Ay):x\in K^p,\ y\in K^q\}
+                   =K^p\oplus\operatorname{im}S_A,
+\]
+rząd wynosi \(p+\operatorname{rank}S_A\).
+
+Macierze \(L,U\) są odpowiednio dolno- i górnotrójkątne,
+z jedynkami na przekątnej. Z Twierdzenia~\ref{thm:lin6-trojkatna}
+ich wyznaczniki są równe \(1_K\).
+W rozwinięciu wyznacznika \(E\) według permutacji każdy składnik,
+w którym indeks wiersza z pierwszego bloku jest przypisany
+kolumnie z drugiego bloku lub odwrotnie, zawiera czynnik zerowy.
+Pozostałe permutacje zachowują oba bloki. Ich znaki są iloczynami
+znaków dwóch ograniczeń, ponieważ nie ma inwersji między blokami.
+Suma pozostałych składników jest więc iloczynem rozwinięć
+\(\det A\) i \(\det S_A\). Z multiplikatywności wyznacznika
+(Twierdzenie~\ref{thm:lin6-multiplikatywnosc}) wynika
+\(\det M=\det E=\det A\det S_A\).
+
+Ponieważ \(L,U\) są odwracalne, \(M\) jest odwracalna wtedy
+i tylko wtedy, gdy \(E\) jest odwracalna. Przy odwracalnym \(A\)
+jest to równoważne odwracalności \(S_A\): jądro \(E\) jest
+równe \(\{0\}\oplus\ker S_A\), a obie macierze są kwadratowe.
+W takim przypadku
+\[
+ E^{-1}=\begin{pmatrix}A^{-1}&0\\0&S_A^{-1}\end{pmatrix},
+ \qquad M^{-1}=U^{-1}E^{-1}L^{-1}.
+\]
+Mnożymy dwa prawe czynniki:
+\[
+ E^{-1}L^{-1}=
+ \begin{pmatrix}A^{-1}&0\\-S_A^{-1}CA^{-1}&S_A^{-1}\end{pmatrix}.
+\]
+Pomnożenie z lewej przez \(U^{-1}\) daje dokładnie cztery bloki
+odwrotności zapisane w tezie.
+Jeżeli \(p=0\), to \(S_A=D=M\), a jeżeli \(q=0\), to \(M=A\)
+i \(S_A\) jest macierzą pustą. W obu przypadkach rachunki
+redukują się do odpowiednich równości dla jednego bloku.
+\end{proof}
+
+\section{Dodatnia określoność macierzy blokowych}
+\label{sec:lin-positive-block-definite}
+
+Od tej chwili \(K=\mathbb R\) lub \(\mathbb C\).
+Dla macierzy \(T\) symbol \(T^*\) oznacza transpozycję
+nad \(\mathbb R\) i transpozycję ze sprzężeniem zespolonym
+nad \(\mathbb C\), zgodnie z rachunkiem operatorów sprzężonych
+w Stwierdzeniu~\ref{prop:lin13-adjoint-kalkul}.
+Macierz kwadratową \(H=H^*\) nazywamy dodatnio półokreśloną,
+gdy \(x^*Hx\ge0\) dla każdego \(x\), i dodatnio określoną,
+gdy \(x^*Hx>0\) dla każdego niezerowego \(x\).
+Piszemy odpowiednio \(H\ge0\) i \(H>0\).
+Kryterium spektralne obu własności zawiera
+Wniosek~\ref{cor:lin14-definiteness}.
+
+\begin{twierdzenie}[Kryterium Schura dla dodatniej określoności]
+\label{thm:lin-positive-block-definite}
+Niech
+\[
+ H=\begin{pmatrix}A&B\\B^*&D\end{pmatrix},
+ \qquad A=A^*,\quad D=D^*,\quad A>0,
+\]
+z blokami o rozmiarach jak w poprzedniej sekcji. Wówczas
+\(S_A=D-B^*A^{-1}B\) jest hermitowska oraz
+\[
+ H\ge0\ \Longleftrightarrow\ S_A\ge0,\qquad
+ H>0\ \Longleftrightarrow\ S_A>0.
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli \(Ax=0\), to \(x^*Ax=0\), a z \(A>0\) wynika \(x=0\).
+Macierz \(A\) jest kwadratowa i ma zerowe jądro, więc jest
+odwracalna. Ponieważ \(A^*=A\), z rachunku sprzężeń wynika
+\((A^{-1})^*=(A^*)^{-1}=A^{-1}\).
+Stąd \((B^*A^{-1}B)^*=B^*A^{-1}B\), co daje hermitowskość \(S_A\).
+Dla \(x\in K^p\), \(y\in K^q\) mamy
+\[
+\begin{aligned}
+ (x+A^{-1}By)^*A(x+A^{-1}By)
+ &=x^*Ax+x^*By+y^*B^*x+y^*B^*A^{-1}By.
+\end{aligned}
+\]
+Po przeniesieniu ostatniego składnika otrzymujemy tożsamość
+\[
+ \begin{pmatrix}x\\y\end{pmatrix}^{*}H
+ \begin{pmatrix}x\\y\end{pmatrix}
+ =(x+A^{-1}By)^*A(x+A^{-1}By)+y^*S_Ay.
+\]
+Jeżeli \(S_A\ge0\), oba składniki są nieujemne, więc \(H\ge0\).
+Jeżeli \(H\ge0\), dla dowolnego \(y\) podstawiamy
+\(x=-A^{-1}By\); wówczas otrzymujemy \(y^*S_Ay\ge0\).
+To dowodzi pierwszej równoważności.
+
+Jeżeli \(S_A>0\) i \((x,y)\ne(0,0)\), to dla \(y\ne0\)
+drugi składnik jest dodatni, a pierwszy nieujemny.
+Dla \(y=0\) mamy \(x\ne0\), więc pierwszy składnik jest
+dodatni. Zatem \(H>0\). Jeżeli \(H>0\), to dla każdego
+niezerowego \(y\) wektor \((-A^{-1}By,y)\) jest niezerowy.
+Podstawiając go do tożsamości, otrzymujemy \(y^*S_Ay>0\).
+Zatem \(S_A>0\). Warunki pozostają poprawne dla bloków
+rozmiaru zero, ponieważ dodatnia określoność na przestrzeni
+zerowej jest spełniona w sposób pusty.
+\end{proof}
+
+Jeżeli zamiast \(A>0\) przyjmiemy \(D>0\), zamiana kolejności
+składników \(K^p\oplus K^q\) przekształca macierz na
+\(\begin{pmatrix}D&B^*\\ B&A\end{pmatrix}\).
+Przekształcenie to zachowuje dodatnią określoność i półokreśloność:
+wartość formy na \((y,x)\) jest dokładnie wartością pierwotnej
+formy na \((x,y)\), a zamiana jest bijekcją zachowującą wektor
+zerowy. Z Twierdzenia~\ref{thm:lin-positive-block-definite}
+wynikają wówczas odpowiednie kryteria dla \(S_D=A-BD^{-1}B^*\).
+
+% Następna partia: przypadek osobliwy, pseudoodwrotność i warunek obrazu.
