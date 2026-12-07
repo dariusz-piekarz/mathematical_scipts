@@ -80,19 +80,31 @@ jobs:
           \input{../../chapters/pl/algebraic_topology/26-wariacje-struktur-hodge-a-koneksja-gaussa-manina-i-degeneracje.tex}
           \end{document}
           TEX
-      - name: Twice compile LaTeX and fail on broken references or overfull boxes
+      - name: Compile LaTeX to stable labels and fail on broken references or overfull boxes
         working-directory: books/pl
         run: |
-          pdflatex -interaction=nonstopmode -halt-on-error -file-line-error audit_at_25_26.tex > audit_at_25_26_pass1.log || { tail -n 100 audit_at_25_26_pass1.log; exit 1; }
-          pdflatex -interaction=nonstopmode -halt-on-error -file-line-error audit_at_25_26.tex > audit_at_25_26_pass2.log || { tail -n 100 audit_at_25_26_pass2.log; exit 1; }
+          set -euo pipefail
+          stable=0
+          for pass in 1 2 3 4 5; do
+            pdflatex -interaction=nonstopmode -halt-on-error -file-line-error audit_at_25_26.tex > "audit_at_25_26_pass$pass.log" || { tail -n 100 "audit_at_25_26_pass$pass.log"; exit 1; }
+            sha256sum audit_at_25_26.aux audit_at_25_26.toc audit_at_25_26.out > "audit_at_25_26_pass$pass.sha256"
+            if [ "$pass" -ge 2 ] && cmp -s "audit_at_25_26_pass$((pass-1)).sha256" "audit_at_25_26_pass$pass.sha256" && ! grep -Eq 'Label\(s\) may have changed|Rerun to get cross-references right|Rerun to get outlines right' audit_at_25_26.log; then
+              stable=1
+              break
+            fi
+          done
+          test "$stable" -eq 1 || { echo "LaTeX auxiliary files did not stabilize"; exit 1; }
           test -s audit_at_25_26.pdf
-          if grep -Eq 'There were undefined references|LaTeX Warning: Reference .* undefined|undefined citations' audit_at_25_26_pass2.log; then
+          if grep -Eq 'There were undefined references|LaTeX Warning: Reference .* undefined|undefined citations' audit_at_25_26.log; then
             echo "Unresolved reference or citation"; exit 1
           fi
-          if grep -E 'Overfull \\hbox' audit_at_25_26_pass2.log; then
-            echo "Overfull horizontal TeX box found"; exit 1
+          if grep -E 'Overfull \\hbox|Missing character:' audit_at_25_26.log; then
+            echo "Overfull horizontal TeX box or missing glyph found"; exit 1
           fi
+          echo "Stable auxiliary files after pass $pass"
           pdfinfo audit_at_25_26.pdf | grep -E '^Pages:'
+      - name: Verify canonical code-listing configuration
+        run: python tools/sync_code_listings.py --check
       - name: Upload PDF and compilation logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -101,6 +113,6 @@ jobs:
           path: |
             books/pl/audit_at_25_26.pdf
             books/pl/audit_at_25_26.log
-            books/pl/audit_at_25_26_pass1.log
-            books/pl/audit_at_25_26_pass2.log
+            books/pl/audit_at_25_26_pass*.log
+            books/pl/audit_at_25_26_pass*.sha256
           if-no-files-found: warn
