@@ -107,3 +107,7 @@ TeX niezmieniony, blob fcf00aa41c4eb011088e651b45d6ccfa54215125. Zmieniona teori
 ### 02 — druga stabilizacja i sceptyczny odbiór przyrostowy
 
 TeX niezmieniony, blob fcf00aa41c4eb011088e651b45d6ccfa54215125, pięć zależności zgodnych. Zmieniona teoria 3/3 PASS w drugiej stabilizacji (2/2); zmienione przykłady 2/2 po 1+1, Heisenberg/sl2 sceptyczny PASS, pokrycie przykładów 5/5. Osiem historycznych dowodów po uzupełniającym sceptycznym odbiorze 8/8 PASS. Raport `audits/lie_algebras/2026-12-08-LIE-02-targeted-stabilization-02.md`. Nie ponawiać odebranych jednostek ani rachunków. Następnie osobny sceptyczny odczyt trzech zmienionych jednostek, aktualizacja manifestu i odbiór techniczny. Formalne E3/DG-01 otwarte. Nie zlecano dodatkowego CI.
+
+### 02 — sceptyczny odbiór teorii i manifest
+
+TeX niezmieniony, blob fcf00aa41c4eb011088e651b45d6ccfa54215125. Zmieniona teoria 3/3 po 2+1; 13 dowodów zachowanych, przykłady 5/5 merytorycznie odebrane. Raport `audits/lie_algebras/2026-12-08-LIE-02-skeptical-theory-review.md`. CI 48070541570 zatrzymane na nieaktualnym manifeście LIE, przed kompilacją. Przeliczono 17 wpisów i poprawiono wyłącznie 02 (34190 bajtów, SHA-256 091f279948fb080fc44a47ce00c973ba26848fdd9d47e58c138735a4d93670b3). Nie uruchomiono lokalnego generatora ani dodatkowego CI; automatyczny przebieg po zapisie manifestu. Następnie weryfikacja CI, aktualnego PDF i formalne statusy E3/DG-01. Nie ponawiać odbiorów matematycznych.
