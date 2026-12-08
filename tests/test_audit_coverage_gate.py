@@ -72,6 +72,28 @@ class GateTests(unittest.TestCase):
         self.assertIn("direct_e3_eligibility_unverified",self.codes())
         u.update(existing_unchanged_source_blob="source",direct_e3_eligibility_report="audits/0.md",direct_e3_eligibility_report_blob="blob0")
         self.assertTrue(self.run_gate()["structural_evidence_complete"])
+    def test_preserved_reviews_keep_original_blob(self):
+        unit=self.m["units"][2]
+        original=deepcopy(unit["reviews"])
+        for review in original:
+            review["source_blob"]="previous"
+        unit["reviews"]=[]
+        record={"original_source_blob":"previous","new_source_blob":"source",
+                "unit_sha256":unit["content_sha256"],"reviews":original,
+                "reconciliation_report":"audits/4.md","reconciliation_report_blob":"blob4"}
+        out=validate(self.s,self.raw,self.m,self.blobs,self.row,verified_preservation={"ex":record})
+        self.assertTrue(out["structural_evidence_complete"],out["issues"])
+        self.assertEqual(out["reused_review_units"],["ex"])
+        self.assertEqual(original[0]["source_blob"],"previous")
+        self.assertFalse(self.run_gate()["structural_evidence_complete"])
+        record["unit_sha256"]="wrong"
+        out=validate(self.s,self.raw,self.m,self.blobs,self.row,verified_preservation={"ex":record})
+        self.assertFalse(out["structural_evidence_complete"])
+    def test_preservation_cannot_override_new_reviews(self):
+        self.m["units"][2]["reviews"].pop()
+        out=validate(self.s,self.raw,self.m,self.blobs,self.row,verified_preservation={"ex":{}})
+        self.assertFalse(out["structural_evidence_complete"])
+        self.assertEqual(out["reused_review_units"],[])
     def test_mixed_snapshot(self):
         self.m["revision"]="other"
         with self.assertRaises(ValueError):
