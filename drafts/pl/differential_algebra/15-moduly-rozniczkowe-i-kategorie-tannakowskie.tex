@@ -39,8 +39,10 @@ $P\in\mathrm{GL}_n(K)$, nowa macierz układu jest równa
 \[
  B=P^{-1}AP-P^{-1}DP.
 \]
-Morfizm do modułu o macierzy $B$ (o dowolnym rzędzie)
-ma macierz $H$ spełniającą $DH=BH-HA$.
+Morfizm do modułu rzędu $m$ o macierzy $B\in M_m(K)$
+ma macierz $H\in M_{m\times n}(K)$ spełniającą
+$DH=BH-HA$, gdzie $D$ działa na wpisach.
+Dopuszczamy puste macierze dla modułów zerowych.
 \end{stwierdzenie}
 \begin{proof}
 Niech $e_1,\ldots,e_n$ będzie bazą i niech $j$-ta kolumna
@@ -133,9 +135,20 @@ Dla $\ell\in M^*$ i $f\in K$ mamy
 \]
 więc $\nabla_{M^*}\ell$ jest funkcjonałem liniowym.
 Podstawiając $f\ell$ zamiast $\ell$ otrzymujemy
-$D(f)\ell+f\nabla_{M^*}\ell$. Dla morfizmów
-iloczyn tensorowy i odwzorowania dualne komutują
-z tymi operatorami, bezpośrednio z podanych wzorów.
+$D(f)\ell+f\nabla_{M^*}\ell$. Dla morfizmów $H:M\to M'$ i $J:N\to N'$,
+na tensorze prostym mamy
+\[
+ \nabla(Hm\otimes Jn)
+ =H(\nabla_Mm)\otimes Jn+Hm\otimes J(\nabla_Nn),
+\]
+co dowodzi zgodności $H\otimes J$ z operatorem.
+Odwzorowanie dualne $H^*: (M')^*\to M^*$,
+$H^*\ell=\ell\circ H$, spełnia
+\[
+ (\nabla_{M^*}H^*\ell)(m)
+ =D(\ell(Hm))-\ell(H\nabla_Mm)
+ =(H^*\nabla_{(M')^*}\ell)(m).
+\]
 Izomorfizmy łączności, symetrii i jednostki zachowują
 operator, ponieważ na tensorach prostych operator
 różniczkuje po kolei każdy czynnik. Ich tożsamości
@@ -149,9 +162,18 @@ Aby sprawdzić koewaluację $K\to M\otimes M^*$,
 utożsamiamy $m\otimes\ell$ z endomorfizmem
 $x\mapsto\ell(x)m$. Wzór na operator odpowiada
 komutatorowi $T\mapsto\nabla_M T-T\nabla_M$,
-co wynika z reguły Leibniza. Obraz $1$ przez
-koewaluację to endomorfizm identycznościowy,
-więc jest poziomy. Tożsamości trójkątne są
+gdyż dla $T(x)=\ell(x)m$ mamy
+\[
+ \nabla_M(Tx)-T(\nabla_Mx)
+ =(\nabla_{M^*}\ell)(x)m+\ell(x)\nabla_Mm.
+\]
+Obraz $1$ przez koewaluację to
+$\sum_i e_i\otimes e_i^*$ dla bazy $(e_i)$ i bazy
+dualnej $(e_i^*)$, czyli endomorfizm identycznościowy.
+Jest zatem poziomy; reguła Leibniza daje zgodność
+koewaluacji na każdym skalarze. Symetria zamienia
+kolejność czynników w ewaluacji i koewaluacji,
+dając również drugą dualność. Tożsamości trójkątne są
 zwykłymi tożsamościami ewaluacji i koewaluacji
 (Definicja~\ref{cat:def:dual-object}).
 Dokładność tensorowania wynika z dokładności
@@ -201,9 +223,10 @@ Wtedy zarówno $W$, jak i $E^n/W$ mają bazy poziome.
 \begin{proof}
 Niech $d=\dim_E W$. Wybieramy $d$ współrzędnych,
 których projekcja $\pi:W\to E^d$ jest izomorfizmem:
-macierz dowolnej bazy $W$ ma rangę $d$, więc ma
-niezerowy minor rozmiaru $d$. Dla $d=0$ twierdzenie
-o $W$ jest natychmiastowe.
+macierz dowolnej bazy $W$ ma rangę $d$, więc dla
+$d>0$ ma niezerowy minor rozmiaru $d$. Dla $d=0$
+bierzemy pustą bazę $W$; iloraz jest wtedy $E^n$
+z poziomą bazą standardową. W dalszym ciągu $d>0$.
 Niech $w_1,\ldots,w_d$ będą przeciwobrazami wektorów
 standardowych przez $\pi$. Ponieważ
 $D(w_j)\in W$ oraz $\pi D(w_j)=D(\pi w_j)=0$,
@@ -218,7 +241,10 @@ jest zerowy.
 
 \begin{twierdzenie}[Funktor rozwiązań dla ustalonego rozszerzenia]
 \label{da:thm:solution-functor}
-Załóżmy, że $C_E=C$. Pełna podkategoria $\mathcal T_E$
+Załóżmy, że $C_E=C$. Przez
+$\operatorname{Vect}^{\mathrm{fd}}_C$ oznaczamy kategorię
+skończenie wymiarowych przestrzeni nad $C$
+z odwzorowaniami $C$-liniowymi. Pełna podkategoria $\mathcal T_E$
 kategorii $\mathcal D_K$, złożona z modułów, dla których
 $M_E$ ma bazę poziomą, jest zamknięta na sumy proste,
 iloczyny tensorowe, przestrzenie dualne, podmoduły i ilorazy.
@@ -228,15 +254,31 @@ jest $C$-liniowy, wierny, dokładny i symetrycznie monoidalny
 \end{twierdzenie}
 \begin{proof}
 W poziomych bazach operatory są derywacjami współrzędnych.
+Korzystamy z kanonicznych izomorfizmów
+$(M\otimes_K N)_E\simeq M_E\otimes_E N_E$ oraz
+$(M^*)_E\simeq (M_E)^*$. Pierwszy wysyła
+$a\otimes(m\otimes n)$ na
+$(a\otimes m)\otimes(1\otimes n)$; drugi wysyła
+$a\otimes\ell$ na funkcjonał
+$b\otimes m\mapsto ab\ell(m)$.
+Są to izomorfizmy, co sprawdzamy w bazach nad $K$;
+wzory na operatory i reguła Leibniza pokazują,
+że są różniczkowe.
 Sumy baz i tensory prostych wektorów bazowych dają
 odpowiednie bazy poziome; baza dualna jest pozioma
-z wzoru na operator na $M^*$. Po rozszerzeniu skalarów
+ze wzoru na operator na $M^*$. Po rozszerzeniu skalarów
 podmoduł i iloraz są odpowiednimi konstrukcjami nad $E$,
 bo tensorowanie ciałem jest dokładne. Lemat
 \ref{da:lem:trivial-subquotients} daje ich trywializację.
-Podkategoria pełna jest zatem abelowa na mocy
-Stwierdzenia~\ref{da:st:differential-modules-abelian},
+Podkategoria pełna zawiera moduł zerowy i jednostkę,
+jest zamknięta na biprodukty, jądra i kojądra, więc
+jest abelowa na mocy
+Stwierdzenia~\ref{da:st:differential-modules-abelian}
 i dziedziczy strukturę tensorową.
+Przestrzeń elementów poziomych w poziomej bazie
+$M_E$ ma tę samą bazę nad $C$: wektor jest poziomy
+dokładnie wtedy, gdy wszystkie jego współrzędne
+należą do $C$.
 Każdy morfizm przenosi elementy poziome na poziome;
 jego rozszerzenie skalarów w bazach poziomych jest
 macierzą nad $C$, gdyż każda kolumna jest pozioma.
@@ -247,8 +289,17 @@ Dokładność ciągu nad $K$ jest zachowana nad $E$.
 W poziomych bazach jądra, obrazy i rangi macierzy
 nad $C$ przechodzą do odpowiednich konstrukcji nad $E$:
 redukcja wierszowa nad $C$ zachowuje rangę po
-rozszerzeniu ciała. Zatem dokładność nad $E$ daje
-dokładność na poziomych wektorach nad $C$.
+rozszerzeniu ciała. Dla kolejnych strzałek o macierzach
+$P,Q$ mamy $QP=0$ i
+\[
+ \operatorname{rank}_C P=\operatorname{rank}_E P
+ =\dim_E N_E-\operatorname{rank}_E Q
+ =\dim_C\omega_E(N)-\operatorname{rank}_C Q,
+\]
+gdzie $N$ jest obiektem środkowym. Inkluzja obrazu
+w jądro jest więc równością także nad $C$.
+Składanie, identyczność i $C$-liniowość funktora
+wynikają z ograniczania morfizmów do elementów poziomych.
 Naturalne odwzorowanie
 $\omega_E(M)\otimes_C\omega_E(N)\to\omega_E(M\otimes_K N)$
 wysyła tensory poziomych wektorów na ich tensory po
@@ -275,6 +326,13 @@ twierdzenia jest ona zawarta w $\mathcal T_E$.
 Niech $G=\operatorname{Aut}_D(E/K)$, z jego strukturą
 liniowej grupy algebraicznej z
 Twierdzenia~\ref{aa:tw:pv-algebraic-group}.
+Utożsamiamy $G$ z domkniętą podgrupą $\mathrm{GL}_n(C)$
+przez reprezentację na rozwiązaniach $M$. Gdy mowa
+o schemacie grupowym tej grupy, bierzemy jej zredukowaną
+afiniczną algebrę współrzędnych. Nad algebraicznie
+domkniętym $C$ regularne funkcje na tej grupie są
+wyznaczone przez wartości w $C$-punktach (twierdzenie
+Hilberta o zerach).
 
 \begin{twierdzenie}[Działanie grupy i pełna wierność]
 \label{da:thm:pv-solution-equivariance}
@@ -302,7 +360,21 @@ macierze ograniczenia i ilorazu są odpowiednimi
 blokami, zaś macierz dualna jest transpozycją
 macierzy odwrotnej. Dokładność i monoidalność
 funktora rozwiązań pokazują, że te konstrukcje
-odpowiadają konstrukcjom modułów.
+odpowiadają konstrukcjom modułów. Na przestrzeni dualnej
+działanie jest dualne, bo dla funkcjonału $\ell$ i wektora
+$v$ zachodzi $(\sigma\ell)(\sigma v)=\sigma(\ell(v))=\ell(v)$
+na elementach poziomych. Wszystkie wymienione
+identyfikacje są zgodne z działaniem grupy, gdyż
+pochodzą z konstrukcji nad $K$.
+Każdy obiekt generowanej podkategorii powstaje
+przez skończenie wiele takich operacji i izomorfizmów:
+klasa obiektów tak otrzymanych jest zamknięta na te
+operacje i zawiera generatory.
+Równości regularnych funkcji opisujące działanie
+i niezmienniczość podprzestrzeni, sprawdzone
+w $C$-punktach, zachodzą także na schemacie zredukowanym
+(oraz na jego iloczynie z sobą), na mocy twierdzenia
+Hilberta o zerach.
 Każdy morfizm różniczkowy po rozszerzeniu skalarów
 komutuje z $\sigma$, zatem daje morfizm reprezentacji.
 Odwrotnie, niech
@@ -341,7 +413,17 @@ obiektów tworzą zbiór.
 \end{definicja}
 
 Dla przemiennej $C$-algebry z jedynką $S$ piszemy
-$\omega_S=S\otimes_C\omega$. Przez
+$\omega_S=S\otimes_C\omega$, czyli funktor do kategorii
+skończenie generowanych wolnych $S$-modułów.
+Afiniczny schemat grupowy nad $C$ rozumiemy jako
+funktor grupowy reprezentowany przez przemienną
+$C$-algebrę z jedynką $B$: jego wartości to
+$\operatorname{Hom}_{C\text{-alg}}(B,S)$ ze strukturą
+grupy naturalną względem $S$. Nie wymaga się, by $B$
+była skończenie generowana.
+Grupa $\mathrm{GL}(V)$ jako funktor przyporządkowuje
+$S$ grupę odwracalnych $S$-liniowych endomorfizmów
+$S\otimes_C V$. Przez
 $\operatorname{Aut}^{\otimes}(\omega)(S)$ rozumiemy
 grupę naturalnych automorfizmów $S$-liniowych
 funktora $\omega_S$, zachowujących jednostkę i
@@ -368,19 +450,16 @@ Przytaczamy twierdzenie Deligne'a--Milne'a,
 \emph{Tannakian Categories}, twierdzenie 2.11
 (wersja poprawiona z 15 sierpnia 2012).
 Nie dowodzimy ogólnej rekonstrukcji ani
-reprezentowalności w tym rozdziale. Afiniczny
-schemat grupowy jest tu rozumiany jako funktor
-grupowy reprezentowany przez przemienną
-$C$-algebrę z jedynką, czyli przez jej afiniczne
-spektrum; nie musi być skończonego typu.
+reprezentowalności w tym rozdziale.
 
 \begin{twierdzenie}[Odpowiedniość Picarda--Vessiota w języku kategorii]
 \label{da:thm:pv-tannakian-equivalence}
-Przy powyższych założeniach
-$\langle M\rangle_\otimes$ z funktorem $\omega_E$
+Niech $C$ będzie algebraicznie domkniętym ciałem stałych
+ciała różniczkowego $K$ charakterystyki zero, $M$ modułem
+dodatniego rzędu i $E/K$ jego rozszerzeniem Picarda--Vessiota.
+Wówczas $\langle M\rangle_\otimes$ z funktorem $\omega_E$
 jest neutralną kategorią tannakowską nad $C$.
-Funktor ze Stwierdzenia o działaniu grupy
-(Twierdzenie~\ref{da:thm:pv-solution-equivariance})
+Funktor z Twierdzenia~\ref{da:thm:pv-solution-equivariance}
 wyznacza równoważność
 \[
  \langle M\rangle_\otimes\simeq\operatorname{Rep}_C(G),
@@ -407,23 +486,38 @@ Jego istotną surjektywność przyjmujemy z klasycznej
 odpowiedniości tannakowskiej Picarda--Vessiota:
 M.~van der Put, M.~F.~Singer,
 \emph{Galois Theory of Linear Differential Equations},
-twierdzenie 2.33 w paragrafie 2.4 (por. również
-A.~Masuoka, K.~Saito, H.~Umemura,
-\emph{Toward quantization of Galois theory}, 2020,
-twierdzenie 11.1). Wynik dotyczy właśnie kategorii
+twierdzenie 2.33 w paragrafie 2.4,
+przytoczone również przez A.~Masuokę, K.~Saito
+i H.~Umemurę, \emph{Toward quantization of Galois theory},
+2020, twierdzenie 11.1, s.~1409.
+Bezpośrednio dla używanego tutaj funktora przestrzeni
+rozwiązań zob. M.~F.~Singer,
+\emph{Introduction to the Galois Theory of Linear
+Differential Equations}, arXiv:0712.4124v2,
+twierdzenie 1.5.2, s.~41. Wynik dotyczy właśnie kategorii
 generowanej przez moduł i reprezentacji grupy jego
 pierścienia Picarda--Vessiota. W klasycznym przypadku
 z algebraicznie domkniętym ciałem stałych
 charakterystyki zero jest to grupa z DA-05.
 To jest użycie wyniku zewnętrznego, a nie wniosek
 z samej pełnej wierności.
-Po tej równoważności $\omega_E$ jest funktorem
-zapominającym działanie grupy. Identyfikację
-$\operatorname{Aut}^{\otimes}$ funktora
+Po tej równoważności $\omega_E$ odpowiada funktorowi
+zapominającemu działanie grupy. Dla każdej $C$-algebry
+$S$ ograniczenie automorfizmu tensorowego wzdłuż
+równoważności daje automorfizm $\omega_S$. Odwrotnie,
+dla reprezentacji $V$ wybieramy izomorfizm
+$i:F(N)\to V$, gdzie $F$ oznacza tę równoważność,
+i przenosimy składową automorfizmu przez
+$1\otimes i$. Niezależność od wyboru, naturalność
+i zgodność tensorowa wynikają z pełnej wierności
+i naturalności na obiektach $F(N)$; każdy morfizm
+między nimi pochodzi z morfizmu modułów.
+Te operacje są odwrotne i zgodne ze zmianą $S$.
+Identyfikację $\operatorname{Aut}^{\otimes}$ funktora
 zapominającego z $G$ stosujemy w postaci
-stwierdzenia 2.8 Deligne'a--Milne'a; jest to
-identyfikacja funktorów na wszystkich przemiennych
-$C$-algebrach, nie tylko na $C$.
+stwierdzenia 2.8 Deligne'a--Milne'a, s.~19--20;
+jest to identyfikacja funktorów na wszystkich
+przemiennych $C$-algebrach, nie tylko na $C$.
 \end{proof}
 
 \section{Przykłady}
