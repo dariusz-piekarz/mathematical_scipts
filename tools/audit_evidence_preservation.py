@@ -128,16 +128,62 @@ def snapshot(root, ref, manifest):
     extract=json.loads(subprocess.check_output(["node",str(ROOT/"tools/audit_unit_extract.mjs"),str(root),rev,path]))
     return extract,raw,blobs,row
 
+def replay(root, steps):
+    """Recompute every hop from Git; never import a claimed preservation result."""
+    if not isinstance(steps,list) or len(steps)<2:
+        raise ValueError("chain needs at least two snapshots")
+    def pin(ref):
+        return subprocess.check_output(["git","-C",str(root),"rev-parse","--verify","--end-of-options",ref+"^{commit}"]).decode().strip()
+    def ancestor(a,b):
+        if subprocess.run(["git","-C",str(root),"merge-base","--is-ancestor",a,b]).returncode != 0:
+            raise ValueError("chain ancestry mismatch")
+    previous = None
+    carried = {}
+    seen = set()
+    for i, step in enumerate(steps):
+        rev, evidence_ref = pin(step["revision"]), pin(step["evidence_ref"])
+        if rev in seen:
+            raise ValueError("repeated revision")
+        seen.add(rev)
+        ancestor(rev,evidence_ref)
+        m = read_manifest(root,evidence_ref,step["manifest"])
+        s,raw,blobs,row = snapshot(root,rev,m)
+        result = validate(s,raw,m,blobs,row)
+        if i:
+            old,old_result,old_blobs,old_evidence = previous
+            ancestor(old_evidence,rev)
+            rec = read_manifest(root,evidence_ref,step["reconciliation"])
+            permitted={"review_phase_sequence_incomplete","technical_evidence_not_current","direct_e3_eligibility_unverified"}
+            if any(issue["code"] not in permitted for issue in result["issues"]):
+                raise ValueError("chain mapping has unresolved coverage or evidence defects")
+            hop = assess(old,m,old_result,old_blobs,blobs,rec,prior_preservation=carried)
+            result=validate(s,raw,m,blobs,row,verified_preservation=hop["preservation_candidates"])
+            carried={uid:hop["preservation_candidates"][uid] for uid in result["reused_review_units"]}
+        if not result["structural_evidence_complete"]:
+            if i<len(steps)-1:
+                raise ValueError("intermediate evidence incomplete at "+rev)
+        previous=(m,result,blobs,evidence_ref)
+    return {"revisions": [step["revision"] for step in steps], "coverage":result,
+            "preserved_original_reviews":carried,"audit_status_changes":False,
+            "limitations":"All supplied hops replayed; completeness of semantic dependency declarations and review independence remain human responsibilities."}
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root",type=Path,default=ROOT)
-    parser.add_argument("--before",required=True)
-    parser.add_argument("--after",required=True)
-    parser.add_argument("--old-manifest",required=True,help="tracked manifest path at old evidence commit")
-    parser.add_argument("--old-evidence-ref",required=True,help="commit containing the original manifest; may follow the reviewed source commit")
-    parser.add_argument("--new-manifest",type=Path,required=True)
-    parser.add_argument("--reconciliation",type=Path,required=True)
+    parser.add_argument("--chain",type=Path,help="JSON array of pinned revision/evidence_ref/manifest and reconciliation paths")
+    parser.add_argument("--before")
+    parser.add_argument("--after")
+    parser.add_argument("--old-manifest",help="tracked manifest path at old evidence commit")
+    parser.add_argument("--old-evidence-ref",help="commit containing the original manifest; may follow the reviewed source commit")
+    parser.add_argument("--new-manifest",type=Path)
+    parser.add_argument("--reconciliation",type=Path)
     args=parser.parse_args()
+    if args.chain:
+        result=replay(args.root,json.loads(args.chain.read_text(encoding="utf-8"),object_pairs_hook=unique_object))
+        print(json.dumps(result,ensure_ascii=False,indent=2))
+        return 0 if result["coverage"]["structural_evidence_complete"] else 2
+    if not all((args.before,args.after,args.old_manifest,args.old_evidence_ref,args.new_manifest,args.reconciliation)):
+        parser.error("provide --chain or all one-hop arguments")
     # Resolve symbolic refs once.
     pin=lambda ref:subprocess.check_output(["git","-C",str(args.root),"rev-parse","--verify","--end-of-options",ref+"^{commit}"]).decode().strip()
     before,after=pin(args.before),pin(args.after)
