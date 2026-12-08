@@ -104,6 +104,25 @@ class APITests(unittest.TestCase):
         self.assertEqual(res.status_code,200)
         self.assertTrue(all(x["domain"]=="geometria algebraiczna" for x in res.json()["items"]))
 
+    def test_topology_appendix_display_order(self):
+        import json
+        from backend import api
+        catalog = json.loads((api.ROOT.parent / "catalog" / "books.json").read_text(encoding="utf-8"))
+        at = next(b for b in catalog["books"] if b["id"] == "algebraic_topology")
+        from backend.latex_parser import module_id
+        expected = [module_id(Path(p)) for p in at["chapters"]]
+        response = self.client.get("/api/modules", params={"q": "TOP-", "limit": 500})
+        self.assertEqual(response.status_code, 200)
+        items = [m for m in response.json()["items"] if m["id"] in expected]
+        self.assertEqual([m["id"] for m in items], expected)
+        self.assertEqual([m["display_order"] for m in items], list(range(len(expected))))
+        self.assertTrue(all(m["display_group"] == "TOP" for m in items))
+        self.assertEqual(items[-1]["id"], "TOP-31")
+        self.assertEqual(items[-1]["display_id"], "Dodatek A")
+        for i, m in enumerate(items[:-1]):
+            self.assertEqual(m["display_id"], f"TOP-{i:02d}")
+        self.assertEqual(self.client.get("/api/modules/TOP-31").json()["module"]["id"], "TOP-31")
+
     def test_search_modules_by_id(self):
         res=self.client.get("/api/modules?q=ALG-09")
         self.assertEqual(res.json()["total"],1)

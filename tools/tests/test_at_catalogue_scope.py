@@ -17,7 +17,9 @@ class TopologyCatalogueScopeTests(unittest.TestCase):
             path = directory / f"{i:02}-chapter.tex"
             path.touch()
             paths.append(path.relative_to(root).as_posix())
-        return paths
+        return [p for p in paths if not Path(p).name.startswith("31-")] + [
+            p for p in paths if Path(p).name.startswith("31-")
+        ]
 
     def test_expanded_catalogues(self):
         for count in range(32, 38):
@@ -44,9 +46,17 @@ class TopologyCatalogueScopeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             paths = self.make_catalogue(root, 33)
-            changed = paths[-1].replace("32-chapter", "34-chapter")
-            (root / paths[-1]).rename(root / changed)
-            self.assertTrue(chapter_sequence_errors(root, paths[:-1] + [changed]))
+            changed = paths[-2].replace("32-chapter", "34-chapter")
+            (root / paths[-2]).rename(root / changed)
+            self.assertTrue(chapter_sequence_errors(root, paths[:-2] + [changed, paths[-1]]))
+
+    def test_appendix_cannot_precede_new_chapters(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            paths = self.make_catalogue(root, 38)
+            self.assertEqual(chapter_sequence_errors(root, paths), [])
+            self.assertTrue(chapter_sequence_errors(root, sorted(paths)))
+            self.assertTrue(chapter_sequence_errors(root, paths[:-1] + [paths[0]]))
 
     def test_wrong_directory(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1563,9 +1563,21 @@ async function loadAllModules(){
       ids.add(item.id);items.push(item);
     }
     if(items.length===page.total){
-      const ordered=items.filter(m=>Number.isSafeInteger(m.display_order)).sort((a,b)=>a.display_order-b.display_order);
-      let index=0;
-      return items.map(m=>Number.isSafeInteger(m.display_order)?ordered[index++]:m);
+      // Display positions are local to each book, never comparable across books.
+      const groups=new Map();
+      for(const m of items){
+        if(!m.display_group||!Number.isSafeInteger(m.display_order))continue;
+        if(!groups.has(m.display_group))groups.set(m.display_group,[]);
+        groups.get(m.display_group).push(m);
+      }
+      for(const group of groups.values())group.sort((a,b)=>a.display_order-b.display_order);
+      const offsets=new Map();
+      return items.map(m=>{
+        if(!m.display_group||!Number.isSafeInteger(m.display_order))return m;
+        const i=offsets.get(m.display_group)||0;
+        offsets.set(m.display_group,i+1);
+        return groups.get(m.display_group)[i];
+      });
     }
     if(items.length>page.total||page.items.length===0)
       throw new Error("Niepełny indeks rozdziałów. Odśwież aplikację.");

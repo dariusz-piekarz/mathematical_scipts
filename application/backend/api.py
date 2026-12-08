@@ -24,7 +24,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 
-from backend.latex_parser import analyze_selection, get_stats, show_label
+from backend.latex_parser import analyze_selection, get_stats, module_id, show_label
 from backend.label_registry import qualified_occurrence
 from backend.graph_coverage import graph_coverage, reading_reference_issues
 from backend import workspaces
@@ -186,7 +186,7 @@ def modules(domain: str | None = None, q: str = "", limit: Annotated[int,Query(g
     with db_connection() as con:
         sql_where = " AND ".join(where)
         count = con.execute(f"SELECT count(*) FROM documents WHERE {sql_where}",params).fetchone()[0]
-        rows = con.execute(f"SELECT id,title,domain,path,length(content) AS length FROM documents WHERE {sql_where} ORDER BY domain, CASE WHEN id IN ('MOD-24','MOD-25','MOD-26','MOD-27','MOD-28') THEN 0 WHEN id LIKE 'MOD-%' THEN 1 ELSE 0 END, id LIMIT ? OFFSET ?", (*params, limit, offset)).fetchall()
+        rows = con.execute(f"SELECT id,title,domain,path,length(content) AS length FROM documents WHERE {sql_where} ORDER BY domain, CASE WHEN id IN ('MOD-24','MOD-25','MOD-26','MOD-27','MOD-28') THEN 0 WHEN id LIKE 'MOD-%' THEN 1 ELSE 0 END, CASE WHEN id='TOP-31' THEN 'TOP-~' ELSE id END LIMIT ? OFFSET ?", (*params, limit, offset)).fetchall()
         items = [dict(x) for x in rows]
         plan_path = ROOT.parent / "catalog" / "mathematical_analysis_ii_structure_plan.json"
         if plan_path.is_file():
@@ -197,6 +197,20 @@ def modules(domain: str | None = None, q: str = "", limit: Annotated[int,Query(g
                 if item["id"] in order:
                     item["display_order"] = order[item["id"]]
                     item["display_id"] = f'AM2-{order[item["id"]]:02d}'
+                    item["display_group"] = "AM2"
+        catalog_path = ROOT.parent / "catalog" / "books.json"
+        if catalog_path.is_file():
+            catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+            at = next((b for b in catalog["books"] if b["id"] == "algebraic_topology"
+                       and b["language"] == "pl"), None)
+            if at:
+                order = {module_id(Path(p)): i for i, p in enumerate(at["chapters"])}
+                for item in items:
+                    if item["id"] in order:
+                        i = order[item["id"]]
+                        item["display_order"] = i
+                        item["display_id"] = "Dodatek A" if item["id"] == "TOP-31" else f"TOP-{i:02d}"
+                        item["display_group"] = "TOP"
         return {"total":count,"items":items}
 
 
