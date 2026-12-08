@@ -209,3 +209,6 @@ CI 48185536787 success, PDF 26 stron, bez ostrzeżeń, jednokartkowy spis treśc
 
 ### 09.12.2026 — AZ I, kolejność dydaktyczna według Błockiego
 Zapisano kolejność 52 pozycji niezależnie od stabilnych ID. AZ1-05/06/08/09/10/11/07 stanowią rdzeń po pierwszych trzech rozdziałach; AZ1-04 przeniesiony przed AZ1-25. Lokalny wzór Cauchy'ego nie wymaga indeksu; wersja globalna w AZ1-07. Raport audits/complex_analysis_i/2026-12-09-AZ1-classical-order-01.md. Nie zmieniano nazw plików, kodu, rejestrów ani aktywnego tomu. Odbiór ostatniej poprawki układu PDF nadal zależny od CI 48186180167. Następnie przegląd AZ1-05 po odbiorze PDF, z rozliczeniem §3 wykładu i AM II.
+
+### 09.12.2026 — AZ1-01–03, końcowy odbiór lokalny
+CI 48186180167 PASS, PDF 25 stron, 22 identyczne pikselowo z poprzednim odebranym układem, 3 zmienione obejrzane. Rysunek 3.2 na początku strony wraz z dalszym tekstem; bez ostrzeżeń i błędnych wewnętrznych linków. Raport audits/complex_analysis_i/2026-12-09-AZ1-01-03-layout-final-03.md. Lokalny odbiór pierwszych trzech rozdziałów zakończony. Bez ponawiania matematyki, bez zmian ITER6. Następnie AZ1-05 (pozycja 4) — przegląd materiałowy całkowania zespolonego; przed aktywacją rozliczyć technicznie kolejność a stabilny identyfikator.
