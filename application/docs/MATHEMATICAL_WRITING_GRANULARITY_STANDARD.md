@@ -58,6 +58,10 @@ polskojęzycznych tekstów matematycznych.
 
 9. Terminologię sumy zbiorów i innych pojęć określa [globalny standard terminologiczny](../../docs/pl/standardy_terminologiczne.md).
 
+## Obowiązkowa kontrola kompletności DK-01
+
+Przed formalnym DG-01 wymagany jest udokumentowany odczyt kompletności wszystkich definicji, sformułowań wyników, przykładów i wprowadzeń oznaczeń. Każdy obiekt musi mieć określony typ, strukturę macierzystą, zakres kwantyfikacji i założenia; każda operacja — dziedzinę, przeciwdziedzinę, regułę i warunki dobrego określenia. Niejawna przynależność do rozszerzenia ciała, przestrzeni lub innej struktury to defekt blokujący, nawet gdy dowód jest matematycznie poprawny. Nie wolno oczekiwać od czytelnika odtworzenia kontekstu z późniejszego dowodu. Pełne zasady, dowody pokrycia i globalna kampania: [DK-01](../../docs/pl/AUDYT_KOMPLETNOSCI_DEFINICJI.md).
+
 ## Procedura nadrzędna
 
 Kolejność rozbudowy, stabilizację, odbiór techniczny i globalny audyt spójności określa [AGENTS.md](../../AGENTS.md), §5–7. Niniejszy dokument określa szczegółowe kryteria i dowody, nie odrębną kolejność pracy.
