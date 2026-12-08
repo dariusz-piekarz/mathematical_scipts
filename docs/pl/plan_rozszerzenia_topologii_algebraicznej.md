@@ -172,3 +172,6 @@ Przydział ograniczony do `sources/pl/algebraic_topology_candidate/34-homologia-
 
 ## AT-34 — szkic sekcji 3–4 (08.12.2026)
 Blob 4cf731c2582a62e80a1f07737774a6c22d084baa, poprzedni 0cc1fdb283208de7a887bcdd3d831401bf3d1b60, [raport](../../audits/algebraic_topology/2026-12-08-AT-34-draft-02.md). Szkic 4/7, 26 etykiet, 12 dowodów. Sekcje 1–2 identyczne; bez integracji, CI/PDF i zmian rejestrów. Następnie sekcje 5–6, a potem 7. Właściciel szkicu AT-34; pozostałe zakresy bez zmian.
+
+## AT-34 — szkic sekcji 5–6 (08.12.2026)
+Blob 104f2416f320301c88e2d7efff59252e5d868622, poprzedni 4cf731c2582a62e80a1f07737774a6c22d084baa, [raport](../../audits/algebraic_topology/2026-12-08-AT-34-draft-03.md). Szkic 6/7, 42 etykiet, 19 dowodów. Sekcje 1–4 identyczne. Weibel 6.8.2–6.8.3 sprawdzono źródłowo; LHS jawny wynik zewnętrzny. Bez integracji, CI/PDF i zmian rejestrów. Następnie sekcja 7 i audyt naprawczy. Właściciel szkicu AT-34; pozostałe zakresy bez zmian.
