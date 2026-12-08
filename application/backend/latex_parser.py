@@ -57,6 +57,7 @@ REF_COMMANDS = {"ref", "eqref", "pageref", "autoref", "nameref", "cref", "Cref",
 PREFIX_DOMAINS = {
     "AM1": "analiza matematyczna I",
     "AM2": "analiza matematyczna II",
+    "AZ1": "analiza zespolona I",
     "AA": "algebra abstrakcyjna",
     "DA": "algebra różniczkowa", "LIE": "algebry Liego", "TR": "teoria reprezentacji",
     "TS": "teoria sterowania",
@@ -259,6 +260,7 @@ def plain_excerpt(source: str, limit: int = 360) -> str:
 REPOSITORY_CATEGORIES = {
     "mathematical_analysis_i": "AM1",
     "mathematical_analysis_ii": "AM2",
+    "complex_analysis_i": "AZ1",
     "abstract_algebra": "AA",
     "differential_algebra": "DA", "lie_algebras": "LIE", "representation_theory": "TR",
     "differential_geometry_and_topology": "DG",
