@@ -165,3 +165,46 @@ Pozostaje otwarte: wielokrotne przenoszenie dowodów, zmiany redakcyjne
 o zachowanym znaczeniu, atomowa zmiana zakresu przydziału, pełne rozliczenie
 wycofywania szkiców oraz końcowa ocena użyteczności P2. Nie blokują
 odczytowego użycia narzędzi, ale ograniczają automatyzację.
+
+## 7. Łańcuchy odbiorów i wycofanie szkicu — rozszerzenie przygotowawcze
+
+Wielokrotne zachowywanie odbiorów: python tools/audit_evidence_preservation.py
+--root ROOT --chain FILE. FILE jest tablicą kroków. Każdy zawiera revision,
+evidence_ref i manifest (ścieżkę JSON w evidence_ref); kroki od drugiego
+zawierają dodatkowo reconciliation (ścieżkę JSON w evidence_ref).
+Rewizja źródłowa musi być przodkiem odpowiadającego commitu dowodowego,
+a ten przodkiem następnej rewizji źródłowej. Powtórzenie rewizji lub
+pominięcie uzgodnienia blokuje odtworzenie. Narzędzie przelicza bramkę
+każdego kroku na przypiętych danych, a nie wczytuje cudzej listy PASS.
+Każdy pośredni krok wymaga kompletnej struktury dowodowej, w tym aktualnych
+wpisów technicznych; nie wymaga sztucznego tworzenia nowych odbiorów.
+Zachowane jednostki mają oryginalne odczyty, źródłową rewizję, blob i pełną
+historię uzgodnień. Zmiana lub brak wcześniejszego raportu blokuje jego
+dalsze przenoszenie. Nowy poprawny zestaw odczytów zastępuje użycie
+łańcucha dla danej jednostki. To nadal tylko kontrola strukturalna i
+deklarowanego wpływu. Równoważność po zmianie bajtów i starsze dowody
+bez mapy pozostają w dotychczasowej procedurze uzgodnienia.
+
+Wycofanie szkicu: osobny tryb tylko odczytowy
+python tools/audit_draft_retirement.py --root ROOT --base SHA
+--candidate SHA --request FILE. Wniosek zawiera id, actor,
+expected_revision, expected_generation, draft, target, integrated_blob,
+activation_revision, report, report_blob, dependency_blobs i
+dependency_scope_reason oraz jawne potwierdzenia owner_confirmed,
+dependencies_revalidated, historical_evidence_preserved,
+active_references_reviewed, retirement_approved. Wymaga rezerwacji obu
+ścieżek, zakończonej aktywacji, zgodności oryginalnej kopii z aktualnymi
+źródłami, formalnego M/E/CI/PDF na aktualnym blobie i zgodności
+inwentaryzacji. Kandydat ma jednego rodzica i usuwa wyłącznie szkic.
+Historia Git pozostaje dostępna; raport wycofania jest przypięty przed
+usunięciem. Sprawdza się pełną literalną ścieżkę w aktywnych książkach,
+rozdziałach, katalogu i konfiguracji aplikacji, z wyłączeniem samego
+ledger. To nie zastępuje kontroli względnych ścieżek, makr i historycznych
+odwołań przez właściciela. Inne usunięcia nadal blokuje zwykły guard.
+Po publikacji wycofania osobnym commitem amend zwalnia brakującą ścieżkę,
+zachowując aktywny rozdział. Narzędzie nie publikuje ani nie nadaje statusów.
+
+Powyższe rozszerzenia wymagają CI przed scaleniem. Nie uruchamiać ich
+na rzeczywistych szkicach w celu testowania; fixture Git obejmuje
+sztuczne dane. Nadal otwarte są dowody równoważności przy zmienionych
+bajtach, pełny odbiór właścicielski P2 i produkcyjne przydziały P3.

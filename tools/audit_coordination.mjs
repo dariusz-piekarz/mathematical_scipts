@@ -95,6 +95,43 @@ function transition(state, request, snapshot){
   for(const x of assignment.activations)if(snapshot.blobs[x.draft]!==x.draft_blob)fail("stale activation source "+x.draft);
   active.push(assignment);
   if(!Object.hasOwn(snapshot.blobs,request.plan)||!all.includes(request.plan))fail("plan must exist and be reserved");
+ }else if(request.action==="amend"){
+  if(!existing||existing.owner!==actor)fail("assignment owner mismatch");
+  const reason=str(request.reason,"reason");
+  // Full desired scope, not an implicit release/acquire sequence.
+  // Reuse acquisition validation on an in-memory state excluding this
+  // assignment only. Other assignments remain reserved throughout.
+  const scope=request.scope;
+  const fields=["chapters","new_chapters","files","new_reports","drafts","new_drafts","activations"];
+  if(!scope||typeof scope!=="object"||Array.isArray(scope)||
+     Object.keys(scope).some(k=>!fields.includes(k))||
+     !fields.every(k=>Array.isArray(scope[k])))fail("explicit complete scope required");
+  const otherState={...state,active:state.active.filter(a=>a.id!==id)};
+  const proposed=transition(otherState,{...scope,action:"acquire",id,actor,book:existing.book,
+     plan:existing.plan,expected_revision:snapshot.revision,expected_generation:state.generation},snapshot);
+  const next=proposed.active.find(a=>a.id===id);
+  const removed=existing.paths.filter(p=>!next.paths.includes(p)).sort();
+  const added=next.paths.filter(p=>!existing.paths.includes(p)).sort();
+  if(JSON.stringify(removed)!==JSON.stringify(list(request.release_paths,"explicit release paths")))fail("release scope mismatch");
+  const all=[...new Set([...existing.paths,...next.paths])].sort();
+  const expected=request.expected_blobs;
+  if(!expected||typeof expected!=="object"||Array.isArray(expected)||
+     JSON.stringify(Object.keys(expected).sort())!==JSON.stringify(all)||
+     all.some(p=>expected[p]!== (snapshot.blobs[p]??null)))fail("amend stale or incomplete blob scope");
+  // Only a completed exact activation may be discharged here. Cancellation,
+  // renumbering and changed-byte migration remain separate procedures.
+  for(const x of existing.activations??[]){
+   if(next.activations.some(y=>y.draft===x.draft&&y.target===x.target&&y.draft_blob===x.draft_blob))continue;
+   if(snapshot.chapter_owners[x.target]!==existing.book||snapshot.blobs[x.target]!==x.draft_blob||
+      snapshot.blobs[x.draft]!==x.draft_blob||!next.chapters.includes(x.target)||
+      !next.drafts.includes(x.draft))fail("unfinished activation cannot be discarded");
+  }
+  next.acquired_revision=existing.acquired_revision;
+  active[active.indexOf(existing)]=next;
+  const result={schema_version:1,generation:state.generation+1,active:active.sort((a,b)=>a.id.localeCompare(b.id)),
+     last_transition:{action:"amend",id,actor,base_revision:snapshot.revision,reason,added,removed},publication:"proposal_only"};
+  validateState(result,snapshot);
+  return result;
  }else if(request.action==="transfer"||request.action==="release"){
   if(!existing||existing.owner!==actor)fail("assignment owner mismatch");
   str(request.reason,"reason");
@@ -166,6 +203,29 @@ function selfTest(){
  throws("activation source mismatch",()=>transition(empty,{...ar,activations:[{draft,target:q,draft_blob:"old"}]},ds));
  throws("activation requires catalog scope",()=>transition(empty,{...ar,files:[plan]},ds));
  throws("duplicate draft scope",()=>transition(empty,{...dr,new_drafts:[draft]},ds));
+ const scope={chapters:[p],new_chapters:[q],files:[plan,"registry.json"],new_reports:[],drafts:[],new_drafts:[],activations:[]};
+ const amend={action:"amend",id:"a",actor:"chat1",reason:"short registry reservation",scope,release_paths:[],expected_revision:"r",expected_generation:1,expected_blobs:{[p]:"a",[q]:null,[plan]:"b","registry.json":"c"}};
+ const amended=transition(a,amend,s);
+ check("atomic extension preserves chapter and acquisition",amended.active[0].paths.includes(p)&&amended.active[0].paths.includes("registry.json")&&amended.active[0].acquired_revision===a.active[0].acquired_revision&&amended.generation===2);
+ check("old state unchanged",!a.active[0].paths.includes("registry.json"));
+ const shrink={...amend,expected_generation:2,scope:{...scope,files:[plan]},release_paths:["registry.json"]};
+ check("atomic shrink preserves chapter",transition(amended,shrink,s).active[0].paths.includes(p)&&!transition(amended,shrink,s).active[0].paths.includes("registry.json"));
+ throws("implicit release rejected",()=>transition(amended,{...shrink,release_paths:[]},s));
+ throws("stale amend blob",()=>transition(a,{...amend,expected_blobs:{...amend.expected_blobs,[p]:"changed"}},s));
+ throws("incomplete amend scope",()=>transition(a,{...amend,scope:{files:[plan]}},s));
+ throws("wrong amend actor",()=>transition(a,{...amend,actor:"foreign"},s));
+ throws("plan removal rejected",()=>transition(a,{...amend,scope:{...scope,files:["registry.json"]},release_paths:[plan]},s));
+ const secondPlan="other-plan.md";
+ const ss={...s,blobs:{...s.blobs,[secondPlan]:"z"}};
+ const second=transition(a,{action:"acquire",id:"b",actor:"chat2",book:"at",files:[secondPlan,"registry.json"],plan:secondPlan,expected_revision:"r",expected_generation:1},ss);
+ throws("amend cannot take competing reservation",()=>transition(second,{...amend,expected_generation:2},ss));
+ const activated=transition(empty,ar,ds);
+ const pendingScope={chapters:[p],new_chapters:[q],files:[plan,"catalog/books.json"],drafts:[draft],new_drafts:[newDraft],new_reports:[],activations:[]};
+ const pending={action:"amend",id:"a",actor:"chat1",reason:"discharge",scope:pendingScope,release_paths:[],expected_revision:"r",expected_generation:1,expected_blobs:{[p]:"a",[q]:null,[plan]:"b","catalog/books.json":"catalog",[draft]:"draftblob",[newDraft]:null}};
+ throws("unfinished activation cannot be dropped",()=>transition(activated,pending,ds));
+ const done={...ds,blobs:{...ds.blobs,[q]:"draftblob"},chapter_owners:{...ds.chapter_owners,[q]:"aa"}};
+ const discharged=transition(activated,{...pending,scope:{...pendingScope,chapters:[p,q],new_chapters:[]},expected_blobs:{...pending.expected_blobs,[q]:"draftblob"}},done);
+ check("completed activation converted to chapter",discharged.active[0].chapters.includes(q)&&discharged.active[0].activations.length===0&&discharged.active[0].drafts.includes(draft));
  check("deterministic",JSON.stringify(transition(empty,req,s))===JSON.stringify(a));
  return cases;
 }
