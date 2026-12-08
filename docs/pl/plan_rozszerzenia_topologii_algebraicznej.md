@@ -214,3 +214,6 @@ Blob c596285462458c970379d784350ea4f425cd128e, poprzedni be6ad8b2a893ecaf196c575
 
 ## AT-34 — domknięcie pierwszej stabilizacji teorii (08.12.2026)
 Blob c596285462458c970379d784350ea4f425cd128e niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-01-targeted-07.md). Sześć zmienionych jednostek sekcji 7: czysty odczyt, R3/S3 9/9 razem z zachowanymi jednostkami i wstępem. U12 i U39 uzgodnione. Pierwsza stabilizacja teorii 7/7 sekcji. Przykłady i rachunki 1+1 otwarte; bez CI, integracji i statusów formalnych. Następnie druga stabilizacja teorii sekcji 1–2.
+
+## AT-34 — druga stabilizacja sekcji 1–2 (08.12.2026)
+Blob eb2d7be237a2ee417d3445a1a6858a07a7452d36, poprzedni c596285462458c970379d784350ea4f425cd128e. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-02-sections-01-02.md). Odrębny pełny odczyt U01–U12 i 5 dowodów: R3/S3 12/12. Uzupełnienie dwóch odsyłaczy AT-03 i jawnej kategorii Z-modułów nie zmienia dowodu; zachowano stabilizację. Sekcje 3–7 i wszystkie 51 etykiet bez zmian. Druga stabilizacja 2/7 sekcji. Bez CI, integracji i formalnych statusów. Następnie druga stabilizacja teorii sekcji 3–4.
