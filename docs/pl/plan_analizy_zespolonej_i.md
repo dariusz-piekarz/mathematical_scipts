@@ -186,3 +186,6 @@ Przeniesiono reguły różniczkowania przed CR, uporządkowano sekcje i nazwano 
 
 ### 09.12.2026 — AZ1-03, elementarny dowód ZTA
 Dodano osobną sekcję końcową z lematem d'Alemberta, dowodem ZTA i konsekwencją rozkładu liniowego, zgodnie z kolejnością przed teorią Cauchy'ego u Błockiego. 3c9fd39458f028509255c533807f7daaf748b4df → ac367ce65a7fcf30ff1f669c96c7c3f2110546e3. Raport audits/complex_analysis_i/2026-12-09-AZ1-03-fundamental-theorem-algebra-01.md. AZ1-03 jest proponowanym właścicielem dowodu elementarnego; w AZ1-10 odsyłacz zamiast powtórzenia. Rozliczenie innych zastosowań w całej bibliotece jeszcze otwarte. Następnie zbiorczy punktowy odczyt 2+1 nowych jednostek AZ1-02/03, kontrola redakcyjna i odbiór techniczny całego tomu.
+
+### 09.12.2026 — AZ1-02–03, pierwsza stabilizacja uzupełnień
+Pierwszy czysty odczyt 12/12 grup (6 AZ1-02, 6 AZ1-03), R3/S3 PASS w tym zakresie. Raport audits/complex_analysis_i/2026-12-09-AZ1-02-03-blocki-stabilization-01.md. TeX niezmieniony. Aktualne AGENTS/DK-01: nie ponawiać odebranych jednostek po samych naprawach kompletności; 2+1 dotyczy nowej teorii. CI 48183607574 success, artefakt 16227374512 opublikowany, PDF do oględzin. Następnie drugi odrębny odczyt nowej teorii, sceptyczny odbiór i odbiór estetyczny PDF. Formalne rejestry i integracja otwarte.
