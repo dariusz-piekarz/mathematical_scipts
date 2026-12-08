@@ -1,4 +1,4 @@
-name: Complex analysis I - AZ1-01 validation
+name: Complex analysis I - AZ1-01 and AZ1-02 validation
 
 on:
   push:
@@ -9,6 +9,7 @@ on:
       - '.github/workflows/complex-analysis-i-ch01.yml'
       - '.github/ci-requests/complex-analysis-i-ch01.json'
       - 'tools/tests/test_complex_analysis_i_ch01.py'
+      - 'tools/tests/test_complex_analysis_i_ch02.py'
       - 'books/pl/complex_analysis_i.tex'
       - 'application/config/preambles/AZ1.tex'
       - 'application/backend/latex_parser.py'
@@ -43,13 +44,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - name: Scoped tests
+      - name: Existing AZ1-01 regression checks
         run: python3 tools/tests/test_complex_analysis_i_ch01.py -v
+      - name: AZ1-02 scoped tests
+        run: python3 tools/tests/test_complex_analysis_i_ch02.py -v
       - name: Install TeX
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended texlive-lang-polish texlive-science lmodern poppler-utils
-      - name: Compile initial AZ I volume to stable auxiliary files
+      - name: Compile current AZ I volume to stable auxiliary files
         working-directory: books/pl
         run: |
           set -euo pipefail
@@ -60,11 +63,11 @@ jobs:
           diff complex_analysis_i-pass-2.sha complex_analysis_i-pass-3.sha
           if grep -Ei 'undefined references|reference .* undefined|multiply defined|undefined control sequence' complex_analysis_i.log; then exit 1; fi
           pdfinfo complex_analysis_i.pdf
-      - name: Upload initial PDF and evidence
+      - name: Upload current PDF and evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: az1-ch01-pdf-and-logs
+          name: az1-ch01-ch02-pdf-and-logs
           path: |
             books/pl/complex_analysis_i.pdf
             books/pl/complex_analysis_i.log
