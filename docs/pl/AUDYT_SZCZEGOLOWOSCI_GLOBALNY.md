@@ -11,14 +11,14 @@ Migawka `c193f0abc4295a591301b59bfeffb8713652d949`: 25 skryptów katalogowych, 6
 - Czytać każdy dowód, obliczenie, przykład, kontrprzykład i uzasadnienie w uwadze; nie tylko bloki proof.
 - Dla każdej jednostki: wskazać założenia, cel, konstrukcję, dobrze określoność, przejścia rachunkowe, przypadki, hipotezy cytowanych twierdzeń, wniosek. Sprawdzać konkretną treść; długość, liczba wzorów i automatyczne testy nie rozstrzygają kompletności.
 - Dopuszczalne odwołanie do wcześniej udowodnionego twierdzenia zamiast powtarzania dowodu; wymagane wskazanie wyniku i sprawdzenie hipotez. Wynik zewnętrzny oznaczyć jawnie, z dokładnym źródłem.
-- Dla przykładów stosować jednorazową weryfikację rachunkową zgodnie z [audytem przykładów](AUDYT_PRZYKLADOW.md); dalsze odczyty koncentrują się na adekwatności uzasadnień i nie powielają sprawdzonych rachunków bez konkretnej przyczyny. Reguła 2+1 dla dowodów pozostaje bez zmian.
+- Dla przykładów stosować jednorazową weryfikację rachunkową zgodnie z [audytem przykładów](AUDYT_PRZYKLADOW.md); dalsze odczyty koncentrują się na adekwatności uzasadnień i nie powielają sprawdzonych rachunków bez konkretnej przyczyny. Reguła 2+1 dla nowej teorii i zmian wykraczających poza naprawę kompletności pozostaje bez zmian; naprawy R3/S3 wcześniej odebranych jednostek wymagają tylko jednego lokalnego odczytu zgodnie z AGENTS.md §5.1 (decyzja 09.12.2026).
 - Raportować zakres rzeczywiście przeczytany (etykiety lub numery sekcji, także nieoznaczone przykłady), wykryte luki, poprawki, aktualny blob i zakres jeszcze nieprzejrzany.
 - Odbiór wymaga pełnego udokumentowanego pokrycia wszystkich jednostek i spełnienia AGENTS.md §5–6. Wykorzystuj istniejące dowody audytowe zgodne ze źródłem i zależnościami; uzupełniaj wyłącznie brakujące kontrole. Bezpośredni odbiór E3 przykładów nie zastępuje pełnego odbioru DG-01. CI PASS nie jest statusem audytu merytorycznego.
 - Priorytet: wykryte luki w bieżących rozdziałach, następnie pozostałe rozdziały wszystkich skryptów; zachować istniejące identyfikatory i kanonicznych właścicieli. Nie rozszerzać tematyki w trakcie tej kontroli bez zgody.
 
 ## Bramka DK-01 (od 08.12.2026)
 
-Obowiązkowo osobno dokumentować pokrycie kompletności wszystkich definicji, sformułowań i nieformalnych wprowadzeń oznaczeń, łącznie z typami obiektów i ich strukturą macierzystą. Nowy DG-01 pozostaje zablokowany bez udokumentowanej DK-01. Wszystkie historycznie odebrane rozdziały podlegają celowanej kampanii [DK-01](AUDYT_KOMPLETNOSCI_DEFINICJI.md); zachować historyczne dowody i nie ponawiać poprawnych dowodów bez konkretnej przyczyny.
+Obowiązkowo osobno dokumentować pokrycie kompletności wszystkich definicji, sformułowań i nieformalnych wprowadzeń oznaczeń, łącznie z typami obiektów i ich strukturą macierzystą. Nowy DG-01 pozostaje zablokowany bez udokumentowanej DK-01. Wszystkie historycznie odebrane rozdziały podlegają celowanej kampanii [DK-01](AUDYT_KOMPLETNOSCI_DEFINICJI.md); zachować uzyskane odbiory E3/DG-01. Po naprawie R3/S3 wykonać jeden lokalny odczyt zmienionego sformułowania i dowodu; uznać wcześniejszy czysty odczyt po ostatniej poprawce, nie ponawiać 2+1 ani niezmienionych jednostek.
 
 ## Historyczna migawka stanu (29.11.2026)
 
