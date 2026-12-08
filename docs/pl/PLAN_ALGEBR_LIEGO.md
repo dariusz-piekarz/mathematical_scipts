@@ -43,3 +43,7 @@ Nowa teoria 2+1; nowe przykłady 1+1; rachunki weryfikowane od podstaw jednokrot
 ### Punkt wznowienia
 
 Aktywny przydział: rozdział 18, przygotowanie materiału; 01–17 nie modyfikować w tej partii. Brak potwierdzonego odbioru E3/DG-01/CI/PDF nowego materiału. Następny krok: konstrukcja algebry obwiedniej i dowód PBW z kontrolą własności uniwersalnej, filtracji, rozwiązywania niejednoznaczności redukcji; potem moduły indukowane i zastosowanie do Verma. Przed zapisem ponownie odczytać bieżący plan i źródła.
+
+### Aktualizacja po pierwszej partii 18
+
+Szkic: `drafts/pl/lie_algebras/18-uniwersalna-algebra-obwiednia-pbw.tex`, commit 9309a7ed94af776c6067d3a87b32e9658cbb7421, blob 3e5e1138c7c810739c0eb03127f1bc632144d7a2. Zapisano 3 sekcje, 5 dowodów, 8 etykiet. Kontrola statyczna: środowiska zrównoważone, 9 różnych odsyłaczy (w tym 7 zewnętrznych względem szkicu), brakujące cele w odczytanych źródłach: 0. Importy AL wymagają sprawdzenia przy integracji. Nie wykonano pełnego audytu matematycznego, CI ani kontroli PDF. Nie zmieniono aktywnych źródeł i rejestrów statusów. Następna partia: przykłady PBW, moduły indukowane, zgodność konstrukcji Verma z rozdziałem 12, potem audyt naprawczy.
