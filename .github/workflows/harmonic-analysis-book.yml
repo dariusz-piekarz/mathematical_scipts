@@ -4,10 +4,17 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'chapters/pl/harmonic_analysis/**'
-      - 'books/pl/harmonic_analysis.tex'
       - '.github/workflows/harmonic-analysis-book.yml'
+      - '.github/ci-requests/harmonic-analysis-book.json'
+      - 'latex/pl/**'
+      - 'shared/pl/**'
+      - 'application/config/preambles/**'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'catalog/iteration_6_chapter_renames.json'
+      - 'catalog/distribution_harmonic_split_plan.json'
+      - 'tools/audit_distribution_harmonic_split.py'
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 concurrency:
@@ -19,6 +26,11 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow harmonic-analysis-book --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Validate active catalog and reference invariants
         run: python3 tools/audit_distribution_harmonic_split.py
       - name: Compile AF reference context

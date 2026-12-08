@@ -1,4 +1,4 @@
-"""Static routing contract for the ALG, AT, DT, FA, ME and PDE pilot, not a GitHub Actions emulator."""
+"""Static routing contract for the ALG, AT, DT, FA, ME, PDE, GMT and HA pilot, not a GitHub Actions emulator."""
 from pathlib import Path
 import re
 import unittest
@@ -17,7 +17,9 @@ DT_NAMES = [f"distribution-theory-ch{i:02d}-{'audit' if i <= 21 else 'draft'}" f
 FA_NAMES = [f"functional-analysis-ch{i:02d}" for i in list(range(1, 14)) + [26, 27, 28]] + ["functional-analysis-book"]
 ME_NAMES = [f"measure-theory-ch{i:02d}" for i in range(1, 24)] + ["measure-theory-global"]
 PDE_NAMES = [f"partial-differential-equations-ch{i:02d}" for i in range(1, 34)] + ["partial-differential-equations-global"]
-NAMES = ALG_NAMES + AT_NAMES + DT_NAMES + FA_NAMES + ME_NAMES + PDE_NAMES
+GMT_NAMES = [f"measure-theory-ch{i:02d}" for i in range(24, 31)]
+HA_NAMES = ["harmonic-analysis-book", "harmonic-analysis-ha07-ha08-draft"]
+NAMES = ALG_NAMES + AT_NAMES + DT_NAMES + FA_NAMES + ME_NAMES + PDE_NAMES + GMT_NAMES + HA_NAMES
 
 
 def paths_for(source):
@@ -131,6 +133,21 @@ class RoutingTests(unittest.TestCase):
         self.assertIn("uses: ./.github/workflows/algebraic-topology-global-audit.yml", staging)
         for name in ("algebraic-topology-staging-check", "algebraic-topology-resolver", "at-integrated-final-gates"):
             self.assertTrue((WORKFLOWS / f"{name}.yml").is_file())
+
+    def test_gmt_ha_scope_and_preserved_dependencies(self):
+        for path in ["chapters/pl/geometric_measure_theory/03-example.tex",
+                     "books/pl/geometric_measure_theory.tex"]:
+            self.assertFalse(self.routes(path).intersection(GMT_NAMES))
+        for path in ["chapters/pl/harmonic_analysis/08-example.tex",
+                     "books/pl/harmonic_analysis.tex",
+                     "audits/harmonic_analysis/candidates/ha07-discrete-fourier.tex"]:
+            self.assertFalse(self.routes(path).intersection(HA_NAMES + ["functional-analysis-book"]))
+        for i in range(24, 31):
+            self.assertIn(f"measure-theory-ch{i:02d}", self.routes(f"tools/tests/test_measure_theory_ch{i:02d}.py"))
+        self.assertTrue(set(GMT_NAMES).issubset(self.routes("chapters/pl/measure_theory/16-example.tex")))
+        self.assertIn("harmonic-analysis-ha07-ha08-draft", self.routes("tools/stage_ha07_ha08_candidates.py"))
+        self.assertIn("harmonic-analysis-book", self.routes("tools/audit_distribution_harmonic_split.py"))
+        self.assertIn("distribution-theory-ch21-audit", self.routes("chapters/pl/geometric_measure_theory/03-example.tex"))
 
     def test_gate_in_every_checkout(self):
         for name, source in self.sources.items():

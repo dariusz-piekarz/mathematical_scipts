@@ -10,6 +10,8 @@ on:
       - 'books/pl/functional_analysis.tex'
       - 'books/pl/measure_theory.tex'
       - 'books/pl/partial_differential_equations.tex'
+      - 'books/pl/geometric_measure_theory.tex'
+      - 'books/pl/harmonic_analysis.tex'
       - 'catalog/books.json'
       - 'chapters/pl/algebraic_geometry/**'
       - 'chapters/pl/algebraic_topology/**'
@@ -17,6 +19,8 @@ on:
       - 'chapters/pl/functional_analysis/**'
       - 'chapters/pl/measure_theory/**'
       - 'chapters/pl/partial_differential_equations/**'
+      - 'chapters/pl/geometric_measure_theory/**'
+      - 'chapters/pl/harmonic_analysis/**'
       - 'tools/classify_ci_structure.py'
       - '.github/workflows/ci-structure-router.yml'
 permissions:
@@ -31,6 +35,8 @@ jobs:
       fa: ${{ steps.structure.outputs.fa }}
       me: ${{ steps.structure.outputs.me }}
       pde: ${{ steps.structure.outputs.pde }}
+      gmt: ${{ steps.structure.outputs.gmt }}
+      ha: ${{ steps.structure.outputs.ha }}
     steps:
       - uses: actions/checkout@v4
       - id: structure
@@ -52,7 +58,7 @@ jobs:
     uses: ./.github/workflows/algebraic-topology-global-audit.yml
   analysis-books:
     needs: classify
-    if: needs.classify.outputs.dt == 'true' || needs.classify.outputs.fa == 'true'
+    if: needs.classify.outputs.dt == 'true' || needs.classify.outputs.fa == 'true' || needs.classify.outputs.ha == 'true'
     uses: ./.github/workflows/functional-analysis-book.yml
   measure:
     needs: classify
@@ -62,3 +68,35 @@ jobs:
     needs: classify
     if: needs.classify.outputs.pde == 'true'
     uses: ./.github/workflows/partial-differential-equations-global.yml
+  harmonic:
+    needs: classify
+    if: needs.classify.outputs.ha == 'true'
+    uses: ./.github/workflows/harmonic-analysis-book.yml
+  gmt-01:
+    needs: classify
+    if: needs.classify.outputs.gmt == 'true'
+    uses: ./.github/workflows/measure-theory-ch24.yml
+  gmt-02:
+    needs: classify
+    if: needs.classify.outputs.gmt == 'true'
+    uses: ./.github/workflows/measure-theory-ch25.yml
+  gmt-03:
+    needs: classify
+    if: needs.classify.outputs.gmt == 'true'
+    uses: ./.github/workflows/measure-theory-ch26.yml
+  gmt-04:
+    needs: classify
+    if: needs.classify.outputs.gmt == 'true'
+    uses: ./.github/workflows/measure-theory-ch27.yml
+  gmt-05:
+    needs: classify
+    if: needs.classify.outputs.gmt == 'true'
+    uses: ./.github/workflows/measure-theory-ch28.yml
+  gmt-06:
+    needs: classify
+    if: needs.classify.outputs.gmt == 'true'
+    uses: ./.github/workflows/measure-theory-ch29.yml
+  gmt-07:
+    needs: classify
+    if: needs.classify.outputs.gmt == 'true'
+    uses: ./.github/workflows/measure-theory-ch30.yml

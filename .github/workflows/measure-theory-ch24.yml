@@ -5,15 +5,20 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - "chapters/pl/geometric_measure_theory/01-twierdzenia-pokryciowe-vitaliego-i-besicovitcha.tex"
-      - "books/pl/measure_theory.tex"
-      - "books/pl/geometric_measure_theory.tex"
-      - "chapters/pl/measure_theory/**"
-      - "chapters/pl/geometric_measure_theory/**"
-      - "tools/tests/test_measure_theory_ch24.py"
-      - "tools/tests/test_measure_theory_book_integrity.py"
-      - ".github/workflows/measure-theory-ch*.yml"
+      - '.github/workflows/measure-theory-ch24.yml'
+      - '.github/ci-requests/measure-theory-ch24.json'
+      - 'books/pl/measure_theory.tex'
+      - 'chapters/pl/measure_theory/**'
+      - 'tools/tests/test_measure_theory_ch24.py'
+      - 'tools/tests/test_measure_theory_book_integrity.py'
+      - '.github/workflows/measure-theory-ch*.yml'
+      - 'latex/pl/**'
+      - 'shared/pl/**'
+      - 'application/config/preambles/**'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'catalog/iteration_6_chapter_renames.json'
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -28,6 +33,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow measure-theory-ch24 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -43,6 +53,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow measure-theory-ch24 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Install LaTeX packages including lmodern and Polish babel
         run: |
           sudo apt-get update -qq

@@ -126,6 +126,18 @@ class StructureTests(unittest.TestCase):
         result = self.run_case()
         self.assertEqual({group for group, reasons in result.items() if reasons}, {"me", "pde"})
 
+    def test_append_gmt_ha(self):
+        for group in ("gmt", "ha"):
+            self.append(group)
+        self.assertEqual(self.run_case(), {group: [] for group in GROUPS})
+
+    def test_gmt_ha_preamble_changes(self):
+        for group in ("gmt", "ha"):
+            path = f"books/pl/{GROUPS[group][0]}.tex"
+            self.next_drivers[path] = self.drivers[path].replace("report", "book")
+        result = self.run_case()
+        self.assertEqual({group for group, reasons in result.items() if reasons}, {"gmt", "ha"})
+
     def test_dt_counter_change_is_conservative(self):
         self.append("dt")
         path = "books/pl/distribution_theory.tex"

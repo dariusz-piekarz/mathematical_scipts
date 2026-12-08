@@ -1,4 +1,4 @@
-"""Conservative structural-change routing for ALG, AT, DT, FA, ME and PDE."""
+"""Conservative structural-change routing for ALG, AT, DT, FA, ME, PDE, GMT and HA."""
 import argparse
 import json
 from pathlib import Path
@@ -14,6 +14,8 @@ GROUPS = {
     "fa": ("functional_analysis",),
     "me": ("measure_theory",),
     "pde": ("partial_differential_equations",),
+    "gmt": ("geometric_measure_theory",),
+    "ha": ("harmonic_analysis",),
 }
 INPUT = re.compile(r"\\input\{\.\./\.\./(chapters/pl/[^{}\r\n]+\.tex)\}")
 

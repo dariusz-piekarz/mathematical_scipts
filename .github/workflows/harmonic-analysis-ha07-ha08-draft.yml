@@ -4,10 +4,9 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'audits/harmonic_analysis/candidates/ha07-discrete-fourier.tex'
-      - 'audits/harmonic_analysis/candidates/ha08-fast-fourier.tex'
-      - 'tools/stage_ha07_ha08_candidates.py'
       - '.github/workflows/harmonic-analysis-ha07-ha08-draft.yml'
+      - '.github/ci-requests/harmonic-analysis-ha07-ha08-draft.json'
+      - 'tools/stage_ha07_ha08_candidates.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +19,11 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow harmonic-analysis-ha07-ha08-draft --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Stage both candidates and test FFT listing
         run: python3 tools/stage_ha07_ha08_candidates.py
       - name: Validate active catalog and reference invariants
