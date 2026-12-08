@@ -101,16 +101,38 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
                 )
 
     def test_ci_workflow_tracks_reviewed_pair_and_canonical_book(self):
+        name = "algebraic-topology-audit-ch29-30"
         workflow = (
-            ROOT / ".github" / "workflows" /
-            "algebraic-topology-audit-ch29-30.yml"
+            ROOT / ".github" / "workflows" / (name + ".yml")
         ).read_text(encoding="utf-8")
+        # Ordinary edits do not request expensive chapter compilation.
+        block = re.search(
+            r"^    paths:\n((?:      - [^\n]+\n)+)", workflow, re.M
+        )
+        self.assertIsNotNone(block)
+        paths = {line.strip()[2:].strip("'\"")
+                 for line in block[1].splitlines()}
+        self.assertIn(f".github/ci-requests/{name}.json", paths)
+        self.assertIn(f".github/workflows/{name}.yml", paths)
+        self.assertIn("application/tests/test_topology_chapters_29_30.py", paths)
+        self.assertRegex(workflow, r"(?m)^  workflow_dispatch:\s*$")
+        self.assertIn(f"tools/validate_ci_request.py --workflow {name}", workflow)
         for n in ("30", "31"):
-            self.assertIn(
-                '"chapters/pl/algebraic_topology/' + n + '-*.tex"',
-                workflow,
-            )
-        self.assertIn('"books/pl/algebraic_topology.tex"', workflow)
+            self.assertNotIn(f"chapters/pl/algebraic_topology/{n}-*.tex", paths)
+        self.assertNotIn("books/pl/algebraic_topology.tex", paths)
+        for n in ("01", "03", "15", "16"):
+            self.assertIn(f"chapters/pl/differential_geometry_and_topology/{n}-*.tex", paths)
+        for p in ("slabe_twierdzenie_lefschetza.tex",
+                  "rozdmuchanie_punktu_normalna.tex",
+                  "rozdmuchanie_punktu_kohomologia.tex"):
+            self.assertIn(f"shared/pl/{p}", paths)
+        # Preserve the complete compilation context, independently of triggers.
+        inputs = re.findall(
+            r"\\input\{\.\./\.\./chapters/pl/algebraic_topology/([^}]+)\}",
+            workflow,
+        )
+        self.assertEqual(inputs, [p.name for p in self.paths])
+        self.assertIn("algebraic_topology.tex > audit_at_29_30.tex", workflow)
 
     def test_explicit_padic_congruences_and_morse_representatives(self):
         chapter = self.texts["30"]
