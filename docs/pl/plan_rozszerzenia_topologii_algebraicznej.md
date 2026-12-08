@@ -235,3 +235,6 @@ Blob 9f5b5667a68b150ba98c53d9e39d87a49b6e2c98 niezmieniony. [Raport](../../audit
 
 ## AT-34 — sceptyczny odbiór teorii sekcji 5–6 (08.12.2026)
 Blob 9f5b5667a68b150ba98c53d9e39d87a49b6e2c98 niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-skeptical-sections-05-06.md). Odrębny sceptyczny odczyt 16 jednostek teorii (U29 tylko teoria) i 7 dowodów, R3/S3 16/16. Próby podważenia: strony działań, nieskończony indeks, nienormalne podgrupy, nietrywialne akcje ilorazu, acykliczność, znaki totalizacji, nierozszczepialne filtracje, nietrywialna transgresja i ograniczenia Serre'a. Bez defektów i zmian TeX. Sceptyczny odbiór 6/7 sekcji. U21 i kontrprzypadek U29 nadal w 1+1. Bez CI, integracji i statusów formalnych. Następnie sceptyczny odbiór sekcji 7.
+
+## AT-34 — domknięcie sceptycznego odbioru teorii 2+1 (08.12.2026)
+Blob 9f5b5667a68b150ba98c53d9e39d87a49b6e2c98 niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-skeptical-section-07.md). Sceptyczny odczyt sekcji 7: 9 jednostek wraz ze wstępem, 3 dowody, R3/S3 9/9. Teoria 2+1: 7/7 sekcji, 47 jednostek teorii według przyjętego podziału raportów i 22 dowody. Bez zmian TeX, CI, integracji i statusów formalnych. Następnie odbiór przykładów i rachunków 1+1: U21 oraz kontrprzypadek U29.
