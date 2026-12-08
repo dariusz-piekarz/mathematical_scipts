@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check one-hop preservation of explicitly mapped mathematical review evidence.
+"""Check preservation of explicitly mapped mathematical review evidence.
 
 No new reviews are manufactured. Same unit bytes alone never suffice.
 The reconciliation report is a declared review, not a proof of semantics.
@@ -15,7 +15,7 @@ from audit_coverage_gate import validate, THEORY, EXAMPLES
 
 ROOT = Path(__file__).resolve().parents[1]
 
-def assess(old, new, old_result, old_blobs, new_blobs, reconciliation):
+def assess(old, new, old_result, old_blobs, new_blobs, reconciliation, *, prior_preservation=None):
     if old["path"] != new["path"] or old["parser_version"] != new["parser_version"]:
         raise ValueError("migration or parser change requires separate reconciliation")
     if not old_result["structural_evidence_complete"]:
@@ -43,11 +43,27 @@ def assess(old, new, old_result, old_blobs, new_blobs, reconciliation):
     if not isinstance(assessments,dict) or set(assessments)-set(current):
         raise ValueError("unknown unit in reconciliation")
     accepted, pending = {}, []
+    prior_preservation = prior_preservation or {}
     for uid,u in current.items():
         if u["kind"] not in THEORY | EXAMPLES:
             continue
         a, c = previous.get(uid), assessments.get(uid,{})
         reasons=[]
+        inherited = prior_preservation.get(uid) if uid in old_result.get("reused_review_units",[]) else None
+        if uid in old_result.get("reused_review_units",[]) and inherited is None:
+            reasons.append("prior_preservation_missing")
+        if inherited is not None and (a is None or inherited["new_source_blob"] != old["source_blob"] or inherited["unit_sha256"] != a["content_sha256"]):
+            reasons.append("prior_preservation_mismatch")
+        reviews = inherited["reviews"] if inherited is not None else (a or {}).get("reviews",[])
+        history = inherited["history"] if inherited is not None else []
+        eligibility = inherited.get("original_eligibility") if inherited is not None else (
+            {"report":a.get("direct_e3_eligibility_report"),"blob":a.get("direct_e3_eligibility_report_blob")}
+            if a and a.get("route")=="direct_e3" else None)
+        if not reviews:
+            reasons.append("original_reviews_missing")
+        for hop in history:
+            if old_blobs.get(hop["report"]) != hop["report_blob"] or new_blobs.get(hop["report"]) != hop["report_blob"]:
+                reasons.append("earlier_reconciliation_changed_or_missing")
         if a is None:
             reasons.append("no_prior_mapped_unit")
         else:
@@ -78,23 +94,28 @@ def assess(old, new, old_result, old_blobs, new_blobs, reconciliation):
                 if not isinstance(ext,dict) or ext!=right.get("dependency_blobs") or any(old_blobs.get(p)!=b or new_blobs.get(p)!=b for p,b in (ext or {}).items()):
                     reasons.append("transitive_external_dependency_changed")
                 stack.extend(ld)
-            if a.get("route") == "direct_e3" and new_blobs.get(a.get("direct_e3_eligibility_report")) != a.get("direct_e3_eligibility_report_blob"):
+            if a.get("route") == "direct_e3" and (not eligibility or not eligibility["blob"] or new_blobs.get(eligibility["report"]) != eligibility["blob"]):
                 reasons.append("original_direct_e3_eligibility_changed")
-            if any(new_blobs.get(r.get("report"))!=r.get("report_blob") for r in a.get("reviews",[])):
+            if any(new_blobs.get(r.get("report"))!=r.get("report_blob") for r in reviews):
                 reasons.append("original_report_changed_or_missing")
         if not all(c.get(key) is True for key in ("identity_confirmed","context_unchanged","dependency_scope_reviewed","unresolved_impact_addressed")) or not str(c.get("reason","")).strip():
             reasons.append("explicit_reconciliation_missing")
         if reasons:
             pending.append({"unit":uid,"reasons":sorted(set(reasons))})
         else:
-            accepted[uid]={"original_revision":old["revision"],"original_source_blob":old["source_blob"],
-                           "reviews":a["reviews"],"unit_sha256":a["content_sha256"],"reconciliation_report":report,
+            accepted[uid]={"original_revision":inherited["original_revision"] if inherited else old["revision"],
+                           "original_source_blob":inherited["original_source_blob"] if inherited else old["source_blob"],
+                           "reviews":reviews,"unit_sha256":a["content_sha256"],"reconciliation_report":report,
                            "reconciliation_report_blob":reconciliation["report_blob"],
+                           "original_eligibility":eligibility,
+                           "history":[*history,{"before_revision":old["revision"],"after_revision":new["revision"],
+                               "before_blob":old["source_blob"],"after_blob":new["source_blob"],
+                               "report":report,"report_blob":reconciliation["report_blob"]}],
                            "new_source_blob":new["source_blob"]}
     return {"before_revision":old["revision"],"after_revision":new["revision"],"path":new["path"],
             "preservation_candidates":accepted,"pending":pending,
             "audit_status_changes":False,"semantic_equivalence":"reviewer_declared_not_independently_proved",
-            "limitations":"One-hop exact-byte preservation only; technical equivalence with changed bytes, legacy unmapped evidence and chained preservation require separate handling. No automatic PASS."}
+            "limitations":"Exact-byte preservation only. Chains require replay of every pinned step; technical equivalence with changed bytes and legacy unmapped evidence require separate handling. No automatic PASS."}
 
 def read_manifest(root, revision, path):
     return json.loads(subprocess.check_output(["git","-C",str(root),"show",revision+":"+path]),object_pairs_hook=unique_object)
