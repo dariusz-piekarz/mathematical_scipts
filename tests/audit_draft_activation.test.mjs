@@ -41,11 +41,13 @@ try{
  assert.equal(good.write_authorized,false);
  assert.equal(git('rev-parse','HEAD:'+draft),git('rev-parse','HEAD:'+target));
  git('checkout','-qb','altered',b.snapshot.revision);
+ mkdirSync(join(root,'chapters/pl/aa'),{recursive:true});
  save(target,'changed during activation');save(catalog,{schema_version:1,books:[{id:'aa',chapters:[target]}]});
  save(reg,{schema_version:1,books:[{id:'aa',chapters:[{path:target,status:'unknown'}]}]});
  git('add','.');git('commit','-qm','altered copy');
  assert.equal(inspectCommit(root,b.snapshot.revision,'HEAD',request).publication_check,'blocked');
  git('checkout','-qb','remove-draft',b.snapshot.revision);
+ mkdirSync(join(root,'chapters/pl/aa'),{recursive:true});
  copyFileSync(join(root,draft),join(root,target));git('rm','-q',draft);
  save(catalog,{schema_version:1,books:[{id:'aa',chapters:[target]}]});
  save(reg,{schema_version:1,books:[{id:'aa',chapters:[{path:target,status:'unknown'}]}]});
