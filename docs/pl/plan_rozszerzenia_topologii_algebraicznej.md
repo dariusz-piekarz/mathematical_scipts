@@ -181,3 +181,6 @@ Blob f33855ad625266efe6a3307baa0a085dc3072d88, poprzedni 104f2416f320301c88e2d7e
 
 ## AT-34 — audyt naprawczy sekcji 1–2 (08.12.2026)
 Blob 109a3c9f18578dda5e336425a3efd25226ce3ba7, poprzedni f33855ad625266efe6a3307baa0a085dc3072d88. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-repair-01-sections-01-02.md). Pięć dowodów i wszystkie definicje/uwagi sekcji 1–2 odczytane, 18 lokalnych podmian; sekcje 3–7 bez zmian. Audyt naprawczy 2/7, stabilizacja 0/7; bez CI, integracji i statusów. Następnie sekcje 3–4.
+
+## AT-34 — audyt naprawczy sekcji 3–4 (08.12.2026)
+Blob 12a48df6ed0258bdf9d63ce8d54d92e54a4fe6c4, poprzedni 109a3c9f18578dda5e336425a3efd25226ce3ba7. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-repair-02-sections-03-04.md). Siedem dowodów i pozostałe jednostki sekcji 3–4 odczytane, 30 lokalnych podmian; sekcje 1–2 i 5–7 bez zmian. Audyt naprawczy 4/7, stabilizacja 0/7; bez CI, integracji i statusów. Następnie sekcje 5–6.
