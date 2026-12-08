@@ -151,3 +151,6 @@ CI 48174589181 na 253e57560d8e2411028c1cedcd67bd1889f2715d: testy AZ1-01/02/03 P
 
 ### 08.12.2026 — AZ1-03, końcowy lokalny odbiór techniczny
 CI 48174589181, oba zadania PASS, artefakt 16223653550: PDF 20 stron A4, oględziny 20/20, w tym dwa rysunki i tabela; stabilność aux/toc PASS. Źródło fd13d048fb4b02671de502a11d63c3d855d746af bez zmian, szkic wycofany po potwierdzeniu identyczności. Raport audits/complex_analysis_i/2026-12-08-AZ1-03-technical-review-02.md. Lokalny odbiór matematyczny i techniczny zakończony. Centralne aliasy, formalne rejestry i integracja ITER6 otwarte. Następnie AZ1-04 — przekształcenia Möbiusa, przydział wyłącznie drafts/pl/complex_analysis_i/04-przeksztalcenia-mobiusa.tex (najpierw przegląd właścicieli i archiwów, bez zmian innych rozdziałów). Nie ponawiać AZ1-03.
+
+### 08.12.2026 — AZ1-02, korekta terminologiczna
+13 zamian nazw liniowości, 20a2b0cdca7c0addfdadcc11afd6a10fa4ae950c → f2c245e01972b9add1219a0def85cb523f60731e; bez zmian matematyki, etykiet i odsyłaczy. Standard terminologiczny dopisany na gałęzi kandydującej. Raport audits/complex_analysis_i/2026-12-08-AZ1-02-terminology-01.md. Zachowane odbiory merytoryczne, otwarty ponowny odbiór techniczny AZ1-02 oraz aktualnego PDF tomu. Następnie AZ1-04 po potwierdzeniu CI/PDF, nie ponawiać matematyki AZ1-01–03.

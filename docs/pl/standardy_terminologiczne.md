@@ -93,8 +93,8 @@ Zasady przyjęte 21 listopada 2026 r. Obowiązują przy opracowywaniu **wszystki
 
 ## Liniowość względem ciała skalarów
 
-- Stosujemy **$\\mathbb C$-liniowy** i **$\\mathbb R$-liniowy** oraz odpowiednie odmiany: $\\mathbb C$-liniowa, $\\mathbb C$-liniowość, $\\mathbb R$-liniowa, $\\mathbb R$-liniowość. W źródłach LaTeX z ustalonymi makrami zapisujemy odpowiednio `$\\C$-liniowy` i `$\\R$-liniowy`.
-- Nie stosujemy form „zespolonoliniowy”, „rzeczywistoliniowy” ani „zespolona liniowość”, „rzeczywista liniowość” jako nazw liniowości względem tych ciał. Analogicznie zapisujemy $\\mathbb R$-dwuliniowy, gdy istotne jest ciało skalarów. Nie zmieniamy odrębnych pojęć pochodnej zespolonej, różniczki rzeczywistej, różniczkowalności ani antyliniowości. Zachowujemy stabilne etykiety, odsyłacze i historyczne raporty.
+- Stosujemy **$\mathbb C$-liniowy** i **$\mathbb R$-liniowy** oraz odpowiednie odmiany: $\mathbb C$-liniowa, $\mathbb C$-liniowość, $\mathbb R$-liniowa, $\mathbb R$-liniowość. W źródłach LaTeX z ustalonymi makrami zapisujemy odpowiednio `$\C$-liniowy` i `$\R$-liniowy`.
+- Nie stosujemy form „zespolonoliniowy”, „rzeczywistoliniowy” ani „zespolona liniowość”, „rzeczywista liniowość” jako nazw liniowości względem tych ciał. Analogicznie zapisujemy $\mathbb R$-dwuliniowy, gdy istotne jest ciało skalarów. Nie zmieniamy odrębnych pojęć pochodnej zespolonej, różniczki rzeczywistej, różniczkowalności ani antyliniowości. Zachowujemy stabilne etykiety, odsyłacze i historyczne raporty.
 
 ## Audyty
 
