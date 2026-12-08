@@ -55,3 +55,7 @@ Szkic materiałowy ukończony w zakresie zaplanowanym dla 18: przykłady algebry
 ### Audyt naprawczy 18
 
 Odczyt 6/6 sekcji, 9 dowodów i 2 przykładów; korekty w każdej sekcji. Aktualny blob 345bb948899fe7f5afeb6530775abd174b14824d. Raport: `audits/lie_algebras/2026-12-08-LIE-18-repair-review.md` (commit d5c2af71ddbe3bed17c48cc01af0ea042d15cb7a). Rachunki obu przykładów zweryfikowane od podstaw jednokrotnie, bez nadawania czystej stabilizacji. Kontrole statyczne 25/25 celów, środowiska zrównoważone, 15 etykiet bez lokalnych powtórzeń. Stabilizacja teorii 0/2, sceptyczny odczyt i odbiór przykładów 1+1 otwarte, CI/PDF nieuruchomione. Aktywny przydział 18 zachowany. Następny krok: pierwszy czysty odczyt 6 sekcji, wykorzystując zweryfikowane rachunki.
+
+### Pierwsza stabilizacja 18
+
+Odczyt 6/6 sekcji, 9/9 dowodów i 2/2 przykładów, bez zmian TeX-u. Blob 345bb948899fe7f5afeb6530775abd174b14824d; 8/8 bezpośrednich zależności zgodnych z audytem naprawczym. Raport: `audits/lie_algebras/2026-12-08-LIE-18-stabilization-01.md` (commit 93ff2184ce19631ecd0812173999237da500561f). Pierwsza stabilizacja teorii 1/2; czysty odczyt przykładów 1/1 (rachunki z poprzedniego audytu zachowane); sceptyczne odbiory otwarte. Kontrola statyczna: 25/25 celów, 15 etykiet, środowiska zrównoważone. Importy AL/AA, CI/PDF i formalne odbiory otwarte. Następnie druga stabilizacja teorii i odrębny sceptyczny odbiór przykładów.
