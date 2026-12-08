@@ -79,3 +79,31 @@ lokalnego repozytorium bare. Odrębny test zdalnej publikacji GitHub i bramka
 serwerowa pozostają otwarte. Rezerwacja nowych raportów poza rozdziałami
 oraz szczegółowa kontrola zmian wspólnych rejestrów wymagają rozszerzenia
 modelu przed produkcyjnym wdrożeniem.
+
+## Szkice i aktywacja (P3, rozszerzenie pilotażowe)
+
+Pola drafts i new_drafts zawierają odpowiednio istniejące i planowane
+ścieżki TeX w drafts/pl/<book>/ lub sources/pl/<book>_candidate/.
+Archiwa i pozostałe przestrzenie sources/pl nie są automatycznie
+uznawane za szkice. Nie można obchodzić reguły za pomocą files.
+Każda ścieżka pozostaje wyłączna, także plan. Wspólny właściciel kilku
+szkiców może zarezerwować je w jednym przydziale; przydział różnych
+sesji do jednego planu wymaga osobnego uzgodnienia, nie automatycznego
+przekazania. Nie zakłada się żadnej tożsamości sesji z samej nazwy książki.
+
+Aktywacja wymaga jawnego activations: [{draft,target,draft_blob}],
+rezerwacji istniejącego szkicu, nieistniejącego celu w new_chapters,
+planu i catalog/books.json. Bloby szkicu są przypięte podczas rezerwacji.
+Kandydat commitu musi dodawać dokładną kopię szkicu w docelowej książce,
+z jednoczesną rejestracją w katalogu; zmiana lub usunięcie szkicu w tym
+samym commicie jest blokowane. Nadal obowiązuje kontrola wpisów rejestrów,
+manifestu, mastera, etykiet, odsyłaczy oraz CI/PDF według AGENTS.md.
+Bramka nie nadaje statusów i nie sprawdza poprawności matematycznej.
+
+Wybrano aktywację przez kopię, zachowującą szkic dla rozliczenia dowodów,
+a nie automatyczne usunięcie. Po odbiorze należy uzgodnić przejście
+przydziału i wycofanie szkicu. Rozszerzenie już istniejącego przydziału,
+zmiana nazw/porządku, migracja różniąca się bajtowo oraz wycofanie szkicu
+wymagają osobnego etapu. Nie inicjalizować produkcyjnego rejestru przed
+uzgodnieniem wszystkich aktywnych właścicieli. Pilotaż testowy na odrębnej
+gałęzi, bez zmian DA/AT i bez aktywacji produkcyjnych.

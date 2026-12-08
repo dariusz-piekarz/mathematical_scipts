@@ -22,6 +22,20 @@ function inspectChange(base, candidate, parents, changes, state, snapshot, reque
    if(c.old_mode!=="000000"&&c.old_mode!==c.new_mode)issues.push({path:c.path,reason:"mode_change_requires_review"});
    if(c.old_blob!==(snapshot.blobs[c.path]??null))issues.push({path:c.path,reason:"base_blob_mismatch"});
  }
+ // A draft activation is an exact copy, not a simultaneous edit or deletion.
+ // Keep the draft and its historical evidence until a separate retirement.
+ for(const x of a?.activations??[]){
+   const target=changes.find(c=>c.path===x.target);
+   if(!target)continue;
+   if(snapshot.blobs[x.draft]!==x.draft_blob||
+      Object.hasOwn(snapshot.blobs,x.target)||
+      target.old_mode!=="000000"||target.new_mode!=="100644"||
+      target.new_blob!==x.draft_blob||paths.includes(x.draft)||
+      nextCatalog[x.target]!==a.book||!paths.includes("catalog/books.json"))
+      issues.push({path:x.target,reason:"activation_requires_exact_pinned_copy_and_catalog_registration"});
+ }
+ for(const p of [...(a?.drafts??[]),...(a?.new_drafts??[])])
+   if(Object.hasOwn(nextCatalog,p))issues.push({path:p,reason:"draft_cannot_be_active_catalog_path"});
  const all=new Set([...Object.keys(snapshot.chapter_owners),...Object.keys(nextCatalog)]);
  for(const p of all){
    const old=snapshot.chapter_owners[p],now=nextCatalog[p];
@@ -58,6 +72,18 @@ function selfTest(){
  check("new reserved chapter registered",run([add,cat],aq,["base"],{[p]:"aa",[q]:"aa"}).publication_check==="eligible_for_guarded_publication");
  check("new chapter wrong owner",run([add,cat],aq,["base"],{[p]:"aa",[q]:"at"}).publication_check==="blocked");
  check("unregistered new chapter blocked",run([add,cat],aq).publication_check==="blocked");
+ const d="drafts/pl/aa/draft.tex";
+ const ds={...snap,blobs:{...snap.blobs,[d]:"draft"}};
+ const assignment={...state.active[0],paths:[...state.active[0].paths,d].sort(),drafts:[d],activations:[{draft:d,target:q,draft_blob:"draft"}]};
+ const dstate={...state,active:[assignment]};
+ const copy={...add,new_blob:"draft"};
+ const activate=(changes,request=aq,catalog={[p]:"aa",[q]:"aa"},snapshot=ds)=>inspectChange("base","candidate",["base"],changes,dstate,snapshot,request,catalog);
+ check("activation exact copy",activate([copy,cat]).publication_check==="eligible_for_guarded_publication");
+ check("activation changed bytes rejected",activate([add,cat]).publication_check==="blocked");
+ check("activation stale draft rejected",activate([copy,cat],aq,{[p]:"aa",[q]:"aa"},{...ds,blobs:{...ds.blobs,[d]:"changed"}}).publication_check==="blocked");
+ const edit={path:d,old_mode:"100644",new_mode:"100644",old_blob:"draft",new_blob:"changed"};
+ check("activation simultaneous draft edit rejected",activate([copy,cat,edit],{...aq,changed_paths:[...aq.changed_paths,d],expected_blobs:{...aq.expected_blobs,[d]:"draft"}}).publication_check==="blocked");
+ check("draft never registered directly",activate([copy,cat],aq,{[p]:"aa",[q]:"aa",[d]:"aa"}).publication_check==="blocked");
  check("no write authorization",run().write_authorized===false);
  return cases;
 }
