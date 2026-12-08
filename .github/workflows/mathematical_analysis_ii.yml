@@ -1,17 +1,23 @@
 name: Mathematical analysis II validation
 on:
   push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'books/pl/mathematical_analysis_ii.tex'
+      - '.github/workflows/mathematical_analysis_ii.yml'
+      - '.github/ci-requests/mathematical_analysis_ii.json'
       - 'books/pl/extended_differentiation_integration.tex'
       - 'chapters/pl/extended_differentiation_integration/**'
-      - 'chapters/pl/mathematical_analysis_ii/**'
       - 'tests/mathematical/mathematical_analysis_ii/**'
       - 'application/config/preambles/AM2.tex'
       - 'application/backend/figure_preview.py'
       - 'application/scripts/audit_graph_figure_previews.py'
       - 'application/scripts/test_audit_figure_png.py'
-      - '.github/workflows/mathematical_analysis_ii.yml'
+      - 'latex/pl/**'
+      - 'shared/pl/**'
+      - 'application/config/preambles/**'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'catalog/iteration_6_chapter_renames.json'
   pull_request:
     types: [opened, reopened, synchronize, ready_for_review]
     paths:
@@ -26,6 +32,7 @@ on:
       - 'application/scripts/test_audit_figure_png.py'
       - '.github/workflows/mathematical_analysis_ii.yml'
   workflow_dispatch:
+  workflow_call:
 # Coalesce superseded pending automatic runs, but let running audits finish.
 # Keep push/PR refs separate; manual runs retain their own independent group.
 concurrency:
@@ -40,6 +47,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push' && github.ref == 'refs/heads/biblioteka-matematyczna-iteracja-6'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow mathematical_analysis_ii --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Install LaTeX
         run: sudo apt-get update && sudo apt-get install -y texlive-latex-extra texlive-fonts-recommended texlive-lang-polish texlive-science lmodern poppler-utils python3-pil
       - name: Bootstrap RTPC auxiliary reference context

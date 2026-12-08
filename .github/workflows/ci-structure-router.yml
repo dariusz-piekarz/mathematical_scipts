@@ -17,6 +17,15 @@ on:
       - 'books/pl/representation_theory.tex'
       - 'books/pl/lie_algebras.tex'
       - 'books/pl/differential_algebra.tex'
+      - 'books/pl/mathematical_analysis_i.tex'
+      - 'books/pl/mathematical_analysis_ii.tex'
+      - 'books/pl/linear_algebra.tex'
+      - 'books/pl/control_theory.tex'
+      - 'books/pl/general_topology.tex'
+      - 'books/pl/logic_and_set_theory.tex'
+      - 'books/pl/model_theory.tex'
+      - 'books/pl/metamathematics.tex'
+      - 'books/pl/nonclassical_logic.tex'
       - 'catalog/books.json'
       - 'chapters/pl/algebraic_geometry/**'
       - 'chapters/pl/algebraic_topology/**'
@@ -31,6 +40,15 @@ on:
       - 'chapters/pl/representation_theory/**'
       - 'chapters/pl/lie_algebras/**'
       - 'chapters/pl/differential_algebra/**'
+      - 'chapters/pl/mathematical_analysis_i/**'
+      - 'chapters/pl/mathematical_analysis_ii/**'
+      - 'chapters/pl/linear_algebra/**'
+      - 'chapters/pl/control_theory/**'
+      - 'chapters/pl/general_topology/**'
+      - 'chapters/pl/logic_and_set_theory/**'
+      - 'chapters/pl/model_theory/**'
+      - 'chapters/pl/metamathematics/**'
+      - 'chapters/pl/nonclassical_logic/**'
       - 'tools/classify_ci_structure.py'
       - '.github/workflows/ci-structure-router.yml'
 permissions:
@@ -52,6 +70,15 @@ jobs:
       tr: ${{ steps.structure.outputs.tr }}
       lie: ${{ steps.structure.outputs.lie }}
       da: ${{ steps.structure.outputs.da }}
+      am1: ${{ steps.structure.outputs.am1 }}
+      am2: ${{ steps.structure.outputs.am2 }}
+      al: ${{ steps.structure.outputs.al }}
+      ts: ${{ steps.structure.outputs.ts }}
+      to: ${{ steps.structure.outputs.to }}
+      lst: ${{ steps.structure.outputs.lst }}
+      mt: ${{ steps.structure.outputs.mt }}
+      mmt: ${{ steps.structure.outputs.mmt }}
+      ncl: ${{ steps.structure.outputs.ncl }}
     steps:
       - uses: actions/checkout@v4
       - id: structure
@@ -127,3 +154,27 @@ jobs:
     needs: classify
     if: needs.classify.outputs.da == 'true'
     uses: ./.github/workflows/differential-algebra-validation.yml
+  analysis-i:
+    needs: classify
+    if: needs.classify.outputs.am1 == 'true'
+    uses: ./.github/workflows/mathematical_analysis_i.yml
+  analysis-ii:
+    needs: classify
+    if: needs.classify.outputs.am2 == 'true'
+    uses: ./.github/workflows/mathematical_analysis_ii.yml
+  linear-control:
+    needs: classify
+    if: needs.classify.outputs.al == 'true' || needs.classify.outputs.ts == 'true'
+    uses: ./.github/workflows/linear-algebra-chapter.yml
+  general-topology:
+    needs: classify
+    if: needs.classify.outputs.to == 'true'
+    uses: ./.github/workflows/general-topology-chapter.yml
+  logic:
+    needs: classify
+    if: needs.classify.outputs.lst == 'true' || needs.classify.outputs.mt == 'true' || needs.classify.outputs.mmt == 'true' || needs.classify.outputs.ncl == 'true'
+    uses: ./.github/workflows/logic-and-set-theory-chapter.yml
+  nonclassical:
+    needs: classify
+    if: needs.classify.outputs.ncl == 'true'
+    uses: ./.github/workflows/nonclassical-logic-book.yml

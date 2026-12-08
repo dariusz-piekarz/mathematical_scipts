@@ -20,7 +20,9 @@ PDE_NAMES = [f"partial-differential-equations-ch{i:02d}" for i in range(1, 34)] 
 GMT_NAMES = [f"measure-theory-ch{i:02d}" for i in range(24, 31)]
 HA_NAMES = ["harmonic-analysis-book", "harmonic-analysis-ha07-ha08-draft"]
 ALGEBRA_NAMES = ["abstract-algebra-chapter", "aa-tg-validation", "differential-algebra-validation"]
-NAMES = ALG_NAMES + AT_NAMES + DT_NAMES + FA_NAMES + ME_NAMES + PDE_NAMES + GMT_NAMES + HA_NAMES + ALGEBRA_NAMES
+MAIN_NAMES = ["mathematical_analysis_i", "mathematical_analysis_ii", "linear-algebra-chapter",
+              "general-topology-chapter", "logic-and-set-theory-chapter", "nonclassical-logic-book"]
+NAMES = ALG_NAMES + AT_NAMES + DT_NAMES + FA_NAMES + ME_NAMES + PDE_NAMES + GMT_NAMES + HA_NAMES + ALGEBRA_NAMES + MAIN_NAMES
 
 
 def paths_for(source):
@@ -169,6 +171,38 @@ class RoutingTests(unittest.TestCase):
             self.assertIn(f"'chapters/pl/{book}/**'", manifests)
             self.assertIn(f"'catalog/{book}_manifest.json'", manifests)
         self.assertIn("for book in AA TG TR LIE DA", manifests)
+
+    def test_main_books_scope_and_dependencies(self):
+        owners = {
+            "mathematical_analysis_i": ["mathematical_analysis_i"],
+            "mathematical_analysis_ii": ["mathematical_analysis_ii"],
+            "linear-algebra-chapter": ["linear_algebra", "control_theory"],
+            "general-topology-chapter": ["general_topology"],
+            "logic-and-set-theory-chapter": ["logic_and_set_theory", "model_theory", "metamathematics", "nonclassical_logic"],
+            "nonclassical-logic-book": ["nonclassical_logic"],
+        }
+        for workflow, books in owners.items():
+            for book in books:
+                for path in (f"chapters/pl/{book}/01-example.tex", f"books/pl/{book}.tex"):
+                    with self.subTest(workflow=workflow, path=path):
+                        self.assertNotIn(workflow, self.routes(path))
+        self.assertTrue({"mathematical_analysis_i", "mathematical_analysis_ii"}.issubset(
+            self.routes("chapters/pl/extended_differentiation_integration/01-example.tex")))
+        self.assertIn("mathematical_analysis_ii", self.routes("application/backend/figure_preview.py"))
+        self.assertIn("general-topology-chapter", self.routes("books/pl/general_topology_ch01.tex"))
+        self.assertIn("linear-algebra-chapter", self.routes("tools/test_linear_algebra_ch05.py"))
+        self.assertIn("logic-and-set-theory-chapter", self.routes("catalog/logic_model_migration.json"))
+        for name in ("mathematical_analysis_i", "mathematical_analysis_ii"):
+            self.assertIn("  pull_request:", self.sources[name])
+            wrapper = (WORKFLOWS / f"{name}-other-refs.yml").read_text(encoding="utf-8")
+            self.assertIn("    branches-ignore:\n      - biblioteka-matematyczna-iteracja-6", wrapper)
+            self.assertIn(f"uses: ./.github/workflows/{name}.yml", wrapper)
+        for path in ("audits/general_topology/example.md", "audits/linear_algebra/example.md",
+                     "audits/logic_and_set_theory_ch07_audit_01.md"):
+            self.assertFalse(self.routes(path).intersection(MAIN_NAMES))
+        manifests = (WORKFLOWS / "linear-control-manifests.yml").read_text(encoding="utf-8")
+        self.assertIn("--book AL --check", manifests)
+        self.assertIn("--book TS --check", manifests)
 
     def test_gate_in_every_checkout(self):
         for name, source in self.sources.items():

@@ -21,6 +21,15 @@ GROUPS = {
     "tr": ("representation_theory",),
     "lie": ("lie_algebras",),
     "da": ("differential_algebra",),
+    "am1": ("mathematical_analysis_i",),
+    "am2": ("mathematical_analysis_ii",),
+    "al": ("linear_algebra",),
+    "ts": ("control_theory",),
+    "to": ("general_topology",),
+    "lst": ("logic_and_set_theory",),
+    "mt": ("model_theory",),
+    "mmt": ("metamathematics",),
+    "ncl": ("nonclassical_logic",),
 }
 INPUT = re.compile(r"\\input\{\.\./\.\./(chapters/pl/[^{}\r\n]+\.tex)\}")
 

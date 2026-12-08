@@ -5,9 +5,8 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'chapters/pl/general_topology/**'
-      - 'books/pl/general_topology.tex'
-      - 'catalog/books.json'
+      - '.github/workflows/general-topology-chapter.yml'
+      - '.github/ci-requests/general-topology-chapter.json'
       - 'tools/tests/test_general_topology_integration.py'
       - 'tools/tests/test_general_topology_global_audit.py'
       - 'tools/tests/test_general_topology_cross_dependencies.py'
@@ -74,15 +73,24 @@ on:
       - 'books/pl/general_topology_ch24.tex'
       - 'books/pl/general_topology_ch25.tex'
       - 'books/pl/general_topology_ch26.tex'
-      - 'audits/general_topology/**'
-      - '.github/workflows/general-topology-chapter.yml'
+      - 'latex/pl/**'
+      - 'shared/pl/**'
+      - 'application/config/preambles/**'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'catalog/iteration_6_chapter_renames.json'
   workflow_dispatch:
+  workflow_call:
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow general-topology-chapter --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'

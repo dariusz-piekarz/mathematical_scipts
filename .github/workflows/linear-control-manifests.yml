@@ -1,0 +1,25 @@
+name: Linear and control theory manifest validation
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'chapters/pl/linear_algebra/**'
+      - 'chapters/pl/control_theory/**'
+      - 'books/pl/linear_algebra.tex'
+      - 'books/pl/control_theory.tex'
+      - 'catalog/*_manifest.json'
+      - 'catalog/books.json'
+      - 'tools/generate_measure_manifests.py'
+      - '.github/workflows/linear-control-manifests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 tools/generate_measure_manifests.py --book AL --check
+          python3 tools/generate_measure_manifests.py --book TS --check
