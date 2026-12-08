@@ -241,3 +241,6 @@ Blob 9f5b5667a68b150ba98c53d9e39d87a49b6e2c98 niezmieniony. [Raport](../../audit
 
 ## AT-34 — pierwszy odbiór przykładów i rachunków (08.12.2026)
 Blob 9f5b5667a68b150ba98c53d9e39d87a49b6e2c98 niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-examples-01.md). Pierwszy czysty odczyt U21 i kontrprzypadku U29: 2/2, R3/S3 2/2, rachunek i kontrprzykład PASS. Udokumentowano wartości D,N oraz obie parzystości, a dla Ind/Coind argument przeliczalności i przekątniowy. Ścieżka 1+1: pierwszy odbiór 2/2, sceptyczny 0/2. Bez CI, integracji i statusów formalnych. Następnie odrębny sceptyczny odbiór obu jednostek bez powtarzania obliczeń.
+
+## AT-34 — domknięcie odbioru przykładów 1+1 (08.12.2026)
+Blob 9f5b5667a68b150ba98c53d9e39d87a49b6e2c98 niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-examples-skeptical.md). Sceptyczny odczyt U21 i kontrprzypadku U29: 2/2, R3/S3 2/2. Wykorzystano dowody rachunkowe z pierwszego raportu bez ponawiania obliczeń; zgodność źródła i zależności potwierdzona. Ścieżka 1+1 zamknięta 2/2; teoria 2+1 zachowana. Bez CI, integracji i statusów formalnych. Następnie uzgodnienie pokrycia E3/DG-01/DK-01 i brakujących kontroli merytorycznych bez powtarzania odebranych jednostek.
