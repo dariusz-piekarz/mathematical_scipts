@@ -7,6 +7,7 @@ import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { extract, selfTest } from '../tools/audit_unit_extract.mjs';
+import { compare, selfTest as compareSelfTest } from '../tools/audit_unit_compare.mjs';
 
 const root=process.argv[2]??'.';
 const ref=process.argv[3]??'HEAD';
@@ -48,7 +49,12 @@ for(const [path,blob,count] of pilot){
  assert.equal(a.source_blob,blob);
  assert.equal(a.units.filter(u=>u.kind==='proof').length,count);
  if(path.includes('algebraic_topology'))assert.ok(a.commands.some(c=>c.command==='atlasref'&&c.value==='KAT-07::def:pushout'));
- console.log(JSON.stringify({path,blob,bytes:a.source_bytes,units:a.units.length,diagnostics:a.diagnostics.length,proofs:count}));
+ const diff=compare(root,ref,ref,path);
+ assert.equal(diff.source_blob_equal,true);
+ assert.equal(diff.outside_context_equal,true);
+ assert.ok([...diff.matches,...diff.candidates].every(x=>x.content_equal&&!x.identity_confirmed));
+ assert.equal(diff.semantic_coverage,'unverified');
+ console.log(JSON.stringify({path,blob,bytes:a.source_bytes,units:a.units.length,diagnostics:a.diagnostics.length,proofs:count,matched:diff.matches.length,candidates:diff.candidates.length,unresolved:diff.unmatched_before.length}));
 }
 const temp=mkdtempSync(join(tmpdir(),'atlas-extractor-'));
 try{
@@ -72,6 +78,19 @@ try{
  assert.notEqual(a.units[1].content_sha256,b.units[1].content_sha256);
  assert.notEqual(a.revision,b.revision);
  assert.throws(()=>extract(temp,'HEAD','not-catalogued.tex'));
+ const diff=compare(temp,rev,'HEAD',p);
+ assert.equal(diff.matches.length,1);
+ assert.equal(diff.matches[0].content_equal,true);
+ assert.equal(diff.candidates.length,1);
+ assert.equal(diff.candidates[0].basis,'anchored_slot_suggestion');
+ assert.equal(diff.candidates[0].content_equal,false);
+ assert.equal(diff.outside_context_equal,true);
+ writeFileSync(join(temp,p),old.replace('Zażółć','Inna konwencja'));
+ git(temp,'add','.');git(temp,'commit','-qm','context change');
+ const ctx=compare(temp,rev,'HEAD',p);
+ assert.equal(ctx.outside_context_equal,false);
+ assert.ok([...ctx.matches,...ctx.candidates].every(x=>x.content_equal));
  console.log('Temporary Git fixture: PASS');
 }finally{rmSync(temp,{recursive:true,force:true});}
 console.log('Lexical self-tests:',selfTest().length);
+console.log('Comparison self-tests:',compareSelfTest().length);
