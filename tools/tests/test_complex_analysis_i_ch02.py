@@ -16,6 +16,7 @@ DEPS = [
     "chapters/pl/mathematical_analysis_i/05-liczby-zespolone.tex",
     "chapters/pl/mathematical_analysis_ii/15-pochodna-frecheta-i-rozniczka-zupelna.tex",
     "chapters/pl/mathematical_analysis_ii/16-twierdzenia-o-wartosci-sredniej.tex",
+    "chapters/pl/mathematical_analysis_ii/21-twierdzenie-o-funkcji-odwrotnej.tex",
 ]
 
 
@@ -38,16 +39,20 @@ class ComplexDifferentiabilityAcceptance(unittest.TestCase):
                 for p in [CHAPTER] + DEPS]
         doc = docs[0]
         self.assertEqual(doc.id, "AZ1-02")
-        self.assertEqual(len(doc.labels), 18)
-        self.assertEqual(len({label.name for label in doc.labels}), 18)
+        self.assertEqual(len(doc.labels), 22)
+        self.assertEqual(len({label.name for label in doc.labels}), 22)
         self.assertIn("az1:cor:wirtinger-holomorphic", {label.name for label in doc.labels})
         self.assertIn("az1:cor:holomorphic-algebra", {label.name for label in doc.labels})
+        self.assertIn("az1:cor:wirtinger-forms", {label.name for label in doc.labels})
+        self.assertIn("az1:cor:wirtinger-conjugation", {label.name for label in doc.labels})
+        self.assertIn("az1:thm:local-holomorphic-inverse-c1", {label.name for label in doc.labels})
+        self.assertIn("az1:thm:wirtinger-curve-chain", {label.name for label in doc.labels})
         owners = [Owner(d.id, label.name, label.entity_id)
                   for d in docs for label in d.labels]
         qualified = [ref for ref in doc.references if ref.command == "atlasref"]
         local = [ref for ref in doc.references if ref.command != "atlasref"]
-        self.assertEqual(len(qualified), 8)
-        self.assertEqual(len(local), 9)
+        self.assertEqual(len(qualified), 10)
+        self.assertEqual(len(local), 14)
         for ref in qualified:
             with self.subTest(target=ref.target):
                 result = resolve(doc.id, ref.target, owners)
