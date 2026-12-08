@@ -169,3 +169,6 @@ Odrębna gałąź at-advanced-spectral-sequences-integration-staging, commit 1ab
 
 ## AT-34 — szkic sekcji 1–2 (08.12.2026)
 Przydział ograniczony do `sources/pl/algebraic_topology_candidate/34-homologia-i-kohomologia-grup.tex` (właściciel szkicu AT-34; AT-33 odrębny). Blob 0cc1fdb283208de7a887bcdd3d831401bf3d1b60, baza 1dc6c1fa50b3aca48b7bb24d69f4bff180a8b724. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-draft-01.md). Szkic 2/7, 13 etykiet, 5 dowodów, bez przykładów. Bez integracji, CI/PDF i zmian rejestrów. Następnie sekcje 3–4; AT-34 przy aktywacji wstawić przed dodatkiem AT-31. Kontrola pełnych archiwów i źródeł zewnętrznych otwarta.
+
+## AT-34 — szkic sekcji 3–4 (08.12.2026)
+Blob 4cf731c2582a62e80a1f07737774a6c22d084baa, poprzedni 0cc1fdb283208de7a887bcdd3d831401bf3d1b60, [raport](../../audits/algebraic_topology/2026-12-08-AT-34-draft-02.md). Szkic 4/7, 26 etykiet, 12 dowodów. Sekcje 1–2 identyczne; bez integracji, CI/PDF i zmian rejestrów. Następnie sekcje 5–6, a potem 7. Właściciel szkicu AT-34; pozostałe zakresy bez zmian.
