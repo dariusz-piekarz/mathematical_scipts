@@ -6,7 +6,7 @@ Uzgodniono 2026-12-08. Stan początkowy: DA-01–07 lokalnie odebrane, DA-08–0
 |---|---|---|---|
 | DA-08 | Kwadratowy przypadek algorytmu Kovacica | istniejący | audyt naprawczy |
 | DA-09 | Trzeci przypadek algorytmu Kovacica i skończone grupy Galois | istniejący | lokalny odbiór E3/DG-01, CI/PDF PASS; globalne bramki otwarte |
-| DA-10 | Zbiory charakterystyczne, pseudodzielenie i redukcja różniczkowa | wysoki | szkic 6 sekcji, 9 dowodów, 5 przykładów; odczyt naprawczy otwarty |
+| DA-10 | Zbiory charakterystyczne, pseudodzielenie i redukcja różniczkowa | wysoki | audyt naprawczy zakończony; 6 sekcji, 10 dowodów, 7 przykładów; stabilizacja otwarta |
 | DA-11 | Twierdzenie Ritta–Raudenbuscha i rozkład ideałów różniczkowych | wysoki | plan |
 | DA-12 | Różniczkowa geometria algebraiczna i topologia Kolchina | wysoki | plan |
 | DA-13 | Stopień przestępności różniczkowej i wielomian wymiaru Kolchina | wysoki | plan |
