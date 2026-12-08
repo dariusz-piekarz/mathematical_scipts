@@ -192,3 +192,6 @@ Pierwszy czysty odczyt 12/12 grup (6 AZ1-02, 6 AZ1-03), R3/S3 PASS w tym zakresi
 
 ### 09.12.2026 — AZ1-02–03, 2+1 i pierwszy odbiór estetyczny
 Druga stabilizacja i sceptyczny odczyt 12/12 grup, R3/S3 PASS, nowa teoria matematycznie odebrana. Raport audits/complex_analysis_i/2026-12-09-AZ1-02-03-blocki-skeptical-01.md. CI 48183607574 na poprzednich wejściach success, oględziny 26/26 stron PDF ujawniły overfull 14.02574pt, nieekonomiczny spis treści i rysunek w środku późniejszego dowodu. Naprawiono lokalnie układ i nagłówki, bez zmian dowodów i etykiet. Raport audits/complex_analysis_i/2026-12-09-AZ1-01-03-layout-review-01.md. Aktualny PDF do ponownego odbioru; nie ponawiać 2+1. Bez centralnych statusów ani integracji. Następnie kontrola nowego CI, PDF i decyzja o kolejności po AZ1-03.
+
+### 09.12.2026 — AZ1-01–03, drugi odbiór estetyczny
+CI 48185536787 success, PDF 26 stron, bez ostrzeżeń, jednokartkowy spis treści. Pozostała niemal pusta strona rysunku 3.2; zmieniono położenie podziału strony, [!ht] i FloatBarrier, 8bbbaa70d73e3a142b002c96c1730d97e0ac890f → 001141b560460be069d08401104acf85b7d365fa. Raport audits/complex_analysis_i/2026-12-09-AZ1-01-03-layout-review-02.md. Matematyka i etykiety zachowane. Nowy PDF do potwierdzenia, nie ponawiać 2+1. Kolejność dalszych rozdziałów po odbiorze.
