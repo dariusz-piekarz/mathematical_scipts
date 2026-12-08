@@ -224,3 +224,6 @@ Na zgłoszenie użytkownika rozpisano b_k i niepusty zbiór indeksów J oraz min
 
 ### 09.12.2026 — AZ1-05, audyt naprawczy sekcji 1–3
 11 grup odczytu, 15 lokalnych napraw R3/S3, szkic 9ce74f521a1a8ef061527b8ef5c51fc2b9141da5 → 23bcd8699bcaa5f7400309cda99d13a2778a256c. Raport audits/complex_analysis_i/2026-12-09-AZ1-05-repair-01.md. Sekcje 4–5 i AZ1-03 niezmienione. Audyt naprawczy 3/5 sekcji; bez formalnych awansów i CI. Następnie sekcje 4–5.
+
+### 09.12.2026 — AZ1-05, audyt naprawczy sekcji 4–5
+9 grup odczytu, 19 lokalnych napraw, 23bcd8699bcaa5f7400309cda99d13a2778a256c → bcc1eaed900b4ee7de059efd9ea6a2b879029583. Raport audits/complex_analysis_i/2026-12-09-AZ1-05-repair-02.md. Audyt naprawczy 5/5 sekcji, 20 grup łącznie. Rachunek Log po odcinku zweryfikowany od podstaw; zachować dowód rachunku przy dalszym 1+1. Sekcje 1–3 oraz AZ1-03 niezmienione. Następnie pierwsza stabilizacja teorii całego rozdziału i pierwszy czysty odczyt przykładu. Bez CI i aktywacji.
