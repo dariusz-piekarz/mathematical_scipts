@@ -5,10 +5,9 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - "chapters/pl/measure_theory/03-miary-zewnetrzne-i-konstrukcja-caratheodoryego.tex"
-      - "tools/test_measure_theory_ch03_outer.py"
-      - "books/pl/measure_theory.tex"
-      - ".github/workflows/measure-theory-ch03.yml"
+      - '.github/workflows/measure-theory-ch03.yml'
+      - '.github/ci-requests/measure-theory-ch03.json'
+      - 'tools/test_measure_theory_ch03_outer.py'
   workflow_dispatch:
 
 permissions:
@@ -20,6 +19,11 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow measure-theory-ch03 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Check outer measures, Caratheodory and premeasure extensions
         run: python3 tools/test_measure_theory_ch03_outer.py
       - name: Independently stress-test arbitrary cover costs and non-sigma-finite completion
@@ -30,6 +34,11 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow measure-theory-ch03 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Install LaTeX and PDF inspection
         run: |
           sudo apt-get update

@@ -5,11 +5,10 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - "chapters/pl/measure_theory/22-zbieznosc-miar-twierdzenie-portmanteau-i-zwartosc-prochorowa.tex"
-      - "books/pl/measure_theory.tex"
-      - "tools/tests/test_measure_theory_ch22.py"
-      - "tools/tests/test_measure_theory_book_integrity.py"
-      - ".github/workflows/measure-theory-ch22.yml"
+      - '.github/workflows/measure-theory-ch22.yml'
+      - '.github/ci-requests/measure-theory-ch22.json'
+      - 'tools/tests/test_measure_theory_ch22.py'
+      - 'tools/tests/test_measure_theory_book_integrity.py'
   workflow_dispatch:
 
 permissions:
@@ -25,6 +24,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow measure-theory-ch22 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -40,6 +44,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow measure-theory-ch22 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Install LaTeX packages including lmodern and Polish babel
         run: |
           sudo apt-get update -qq

@@ -5,12 +5,11 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - "chapters/pl/measure_theory/04-miara-lebesguea-na-przestrzeni-euklidesowej.tex"
-      - "tools/test_measure_theory_ch04_geometry.py"
-      - "tools/test_measure_theory_ch04_source.py"
-      - "tools/test_measure_theory_ch04_pdf_layout.py"
-      - "books/pl/measure_theory.tex"
-      - ".github/workflows/measure-theory-ch04.yml"
+      - '.github/workflows/measure-theory-ch04.yml'
+      - '.github/ci-requests/measure-theory-ch04.json'
+      - 'tools/test_measure_theory_ch04_geometry.py'
+      - 'tools/test_measure_theory_ch04_source.py'
+      - 'tools/test_measure_theory_ch04_pdf_layout.py'
   workflow_dispatch:
 
 permissions:
@@ -22,6 +21,11 @@ jobs:
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow measure-theory-ch04 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Check exact rational geometry and finite-grid volume
         run: python3 tools/test_measure_theory_ch04_geometry.py
       - name: Check R04 references, TeX structure, Cantor drawing and caption
@@ -32,6 +36,11 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow measure-theory-ch04 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Install Polish LaTeX, TikZ and PDF inspection tools
         run: |
           sudo apt-get update

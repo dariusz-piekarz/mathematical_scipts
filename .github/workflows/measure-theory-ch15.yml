@@ -5,11 +5,10 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - "chapters/pl/measure_theory/15-dualnosc-wypuklosc-i-slaba-zbieznosc-w-przestrzeniach-lp.tex"
-      - "tools/test_measure_theory_ch15.py"
-      - "tools/tests/test_measure_theory_ch15_li_gate.py"
-      - "books/pl/measure_theory.tex"
-      - ".github/workflows/measure-theory-ch15.yml"
+      - '.github/workflows/measure-theory-ch15.yml'
+      - '.github/ci-requests/measure-theory-ch15.json'
+      - 'tools/test_measure_theory_ch15.py'
+      - 'tools/tests/test_measure_theory_ch15_li_gate.py'
   workflow_dispatch:
 
 permissions:
@@ -21,6 +20,11 @@ jobs:
     timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow measure-theory-ch15 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Test Lp midpoint convexity, dual norms, variational energy and weak Rademacher convergence
         run: |
           python3 tools/test_measure_theory_ch15.py
@@ -31,6 +35,11 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow measure-theory-ch15 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Install Polish LaTeX, TikZ and PDF inspection tools
         run: |
           sudo apt-get update

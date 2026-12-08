@@ -5,15 +5,10 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'chapters/pl/partial_differential_equations/18-widmo-operatorow-eliptycznych.tex'
-      - 'chapters/pl/partial_differential_equations/25-rownania-polliniowe-i-eksplozja.tex'
-      - 'chapters/pl/partial_differential_equations/26-operatory-monotoniczne-i-p-laplasjan.tex'
-      - 'chapters/pl/partial_differential_equations/27-reakcja-dyfuzja-i-fale-biegnace.tex'
-      - 'books/pl/partial_differential_equations.tex'
-      - 'catalog/partial_differential_equations_manifest.json'
+      - '.github/workflows/partial-differential-equations-ch27.yml'
+      - '.github/ci-requests/partial-differential-equations-ch27.json'
       - 'latex/pl/code-listings.tex'
       - 'application/config/preambles/PDE.tex'
-      - '.github/workflows/partial-differential-equations-ch27.yml'
   workflow_dispatch:
 
 permissions:
@@ -25,6 +20,11 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow partial-differential-equations-ch27 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Check references and prepare standalone chapter
         run: |
           python3 - <<'PY'

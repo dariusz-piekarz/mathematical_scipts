@@ -1,4 +1,4 @@
-"""Static routing contract for the ALG, AT, DT and FA pilot, not a GitHub Actions emulator."""
+"""Static routing contract for the ALG, AT, DT, FA, ME and PDE pilot, not a GitHub Actions emulator."""
 from pathlib import Path
 import re
 import unittest
@@ -15,7 +15,9 @@ AT_NAMES = [
 ] + ["algebraic-topology-global-audit"]
 DT_NAMES = [f"distribution-theory-ch{i:02d}-{'audit' if i <= 21 else 'draft'}" for i in range(1, 27)]
 FA_NAMES = [f"functional-analysis-ch{i:02d}" for i in list(range(1, 14)) + [26, 27, 28]] + ["functional-analysis-book"]
-NAMES = ALG_NAMES + AT_NAMES + DT_NAMES + FA_NAMES
+ME_NAMES = [f"measure-theory-ch{i:02d}" for i in range(1, 24)] + ["measure-theory-global"]
+PDE_NAMES = [f"partial-differential-equations-ch{i:02d}" for i in range(1, 34)] + ["partial-differential-equations-global"]
+NAMES = ALG_NAMES + AT_NAMES + DT_NAMES + FA_NAMES + ME_NAMES + PDE_NAMES
 
 
 def paths_for(source):
@@ -95,6 +97,27 @@ class RoutingTests(unittest.TestCase):
         for i in list(range(1, 14)) + [26, 27, 28]:
             self.assertIn(f"functional-analysis-ch{i:02d}",
                           self.routes(f"tools/tests/test_functional_analysis_ch{i:02d}.py"))
+
+    def test_me_pde_scope_and_preserved_dependencies(self):
+        for names, paths in [
+            (ME_NAMES, ["chapters/pl/measure_theory/16-example.tex", "books/pl/measure_theory.tex"]),
+            (PDE_NAMES, ["chapters/pl/partial_differential_equations/03-example.tex",
+                         "books/pl/partial_differential_equations.tex",
+                         "catalog/partial_differential_equations_manifest.json"]),
+        ]:
+            for path in paths:
+                with self.subTest(path=path):
+                    self.assertFalse(self.routes(path).intersection(names))
+        self.assertIn("measure-theory-ch15", self.routes("tools/test_measure_theory_ch15.py"))
+        self.assertIn("measure-theory-global", self.routes("tools/measure_theory_pdf_preflight.py"))
+        self.assertIn("distribution-theory-ch21-audit", self.routes("chapters/pl/measure_theory/16-example.tex"))
+        self.assertIn("distribution-theory-ch21-audit", self.routes("chapters/pl/partial_differential_equations/03-example.tex"))
+        self.assertIn("partial-differential-equations-ch12", self.routes("chapters/pl/functional_analysis/13-example.tex"))
+        self.assertIn("partial-differential-equations-ch13", self.routes("application/backend/figure_preview.py"))
+        self.assertIn("partial-differential-equations-ch01", self.routes("tests/mathematical/partial_differential_equations/chapter-01/test_example.py"))
+        for path in ["latex/pl/example.tex", "shared/pl/example.tex",
+                     "application/config/ALIASY_PO_SCALENIACH.json", "catalog/iteration_6_chapter_renames.json"]:
+            self.assertTrue({"measure-theory-global", "partial-differential-equations-global"}.issubset(self.routes(path)))
 
     def test_gate_in_every_checkout(self):
         for name, source in self.sources.items():

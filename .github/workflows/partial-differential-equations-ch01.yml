@@ -5,10 +5,9 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'chapters/pl/partial_differential_equations/01-wprowadzenie-do-pde.tex'
-      - 'books/pl/partial_differential_equations.tex'
-      - 'tests/mathematical/partial_differential_equations/chapter-01/**'
       - '.github/workflows/partial-differential-equations-ch01.yml'
+      - '.github/ci-requests/partial-differential-equations-ch01.json'
+      - 'tests/mathematical/partial_differential_equations/chapter-01/**'
   workflow_dispatch:
 
 permissions:
@@ -20,6 +19,11 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow partial-differential-equations-ch01 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Run executable regression checks
         run: python3 tests/mathematical/partial_differential_equations/chapter-01/test_energy_hadamard.py -v
       - name: Check references and prepare standalone chapter

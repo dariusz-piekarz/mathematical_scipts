@@ -5,18 +5,11 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'chapters/pl/partial_differential_equations/07-dystrybucje-i-slabe-pochodne.tex'
-      - 'chapters/pl/partial_differential_equations/04-rownanie-ciepla.tex'
-      - 'chapters/pl/partial_differential_equations/02-charakterystyki-i-pde-pierwszego-rzedu.tex'
-      - 'chapters/pl/partial_differential_equations/03-rownania-laplace-a-i-poissona.tex'
-      - 'chapters/pl/partial_differential_equations/09-przestrzenie-sobolewa.tex'
-      - 'chapters/pl/partial_differential_equations/08-transformata-fouriera-i-dystrybucje-temperowane.tex'
-      - 'books/pl/partial_differential_equations.tex'
-      - 'catalog/partial_differential_equations_manifest.json'
+      - '.github/workflows/partial-differential-equations-ch07.yml'
+      - '.github/ci-requests/partial-differential-equations-ch07.json'
       - 'latex/pl/code-listings.tex'
       - 'application/config/preambles/PDE.tex'
       - 'tests/mathematical/partial_differential_equations/chapter-07/**'
-      - '.github/workflows/partial-differential-equations-ch07.yml'
   workflow_dispatch:
 
 permissions:
@@ -28,6 +21,11 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow partial-differential-equations-ch07 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Run executable regression checks
         run: python3 tests/mathematical/partial_differential_equations/chapter-07/test_distributions.py -v
       - name: Check references and prepare standalone chapter
