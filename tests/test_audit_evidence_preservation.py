@@ -62,6 +62,33 @@ class PreservationTests(unittest.TestCase):
         self.rec["after_blob"]="other"
         with self.assertRaises(ValueError):
             self.run_check()
+    def test_two_hops_preserve_original_source_and_all_reports(self):
+        first=self.run_check()["preservation_candidates"]
+        self.assertEqual(list(first),["d"])
+        second=deepcopy(self.new)
+        second.update(revision="c",source_blob="latest")
+        second["units"][3]["reviews"]=[]
+        current=deepcopy(second)
+        old=deepcopy(self.new)
+        old["units"][3]["reviews"]=[]
+        nb={**self.nb,"a.tex":"latest","audits/reconcile2.md":"second"}
+        rec=deepcopy(self.rec)
+        rec.update(before_revision="b",after_revision="c",before_blob="new",after_blob="latest",
+                   report="audits/reconcile2.md",report_blob="second",changed_paths=["a.tex","audits/reconcile2.md"])
+        result={"structural_evidence_complete":True,"revision":"b","path":"a.tex","reused_review_units":["d"]}
+        out=assess(old,current,result,self.nb,nb,rec,prior_preservation=first)
+        d=out["preservation_candidates"]["d"]
+        self.assertEqual(d["original_revision"],"a")
+        self.assertEqual(d["original_source_blob"],"old")
+        self.assertEqual(len(d["history"]),2)
+        self.assertEqual(d["reviews"],self.old["units"][3]["reviews"])
+        # A missing prior receipt or modified reconciliation must fail closed.
+        out=assess(old,current,result,self.nb,nb,rec)
+        self.assertNotIn("d",out["preservation_candidates"])
+        nb["audits/reconcile.md"]="changed"
+        rec["changed_paths"].append("audits/reconcile.md")
+        out=assess(old,current,result,self.nb,nb,rec,prior_preservation=first)
+        self.assertNotIn("d",out["preservation_candidates"])
     def test_missing_original_identity(self):
         del self.rec["units"]["d"]
         self.assertFalse(self.run_check()["preservation_candidates"])
