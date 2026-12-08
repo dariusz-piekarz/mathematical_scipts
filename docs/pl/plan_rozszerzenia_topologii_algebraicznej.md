@@ -5,7 +5,7 @@ Stan bazowy: 32 aktywne rozdziały (AT-00–31); E3 i DG-01 odebrane dla istniej
 | Temat | Stan |
 |---|---|
 | Widma i uogólnione teorie homologii i kohomologii | AT-17 aktywny |
-| Wymierna teoria homotopii | Kandydat 32; szkic 7/7, audyt naprawczy 7/7, pierwsza i druga stabilizacja 29/29 jednostek (7/7 sekcji), sceptyczny odbiór 29/29 (7/7 sekcji), teoria 2+1 domknięta, pierwszy odbiór przykładów 7/7, sceptyczny 7/7, odbiór 1+1 domknięty |
+| Wymierna teoria homotopii | Kandydat 32; szkic 7/7, audyt naprawczy 7/7, pierwsza i druga stabilizacja 29/29 jednostek (7/7 sekcji), sceptyczny odbiór 29/29 (7/7 sekcji), teoria 2+1 domknięta, pierwszy odbiór przykładów 7/7, sceptyczny 7/7, odbiór 1+1 domknięty, preflight lokalny 15/15 celów i 8/8 blobów właścicieli, formalny odbiór oczekuje na integrację i CI/PDF |
 | Zaawansowane ciągi spektralne i stabilne grupy homotopii | Oczekuje |
 | Homologia i kohomologia grup | Oczekuje |
 | Ekwiwariantna topologia algebraiczna | Oczekuje |
@@ -81,3 +81,6 @@ Sekcja 5: 4/4 przykładów PASS, TeX niezmieniony. Kontrola niezależna przez mo
 
 ## Sceptyczny odbiór przykładów, partia 2 — 08.12.2026
 Sekcje 6–7: 3/3 przykładów PASS, TeX niezmieniony. Kontrola CE, bezpośredni rachunek kohomologii obu rozwłóknień i wymierny długi ciąg homotopii. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-examples-skeptical-02-sections-06-07.md). Przykłady 1+1: 7/7 w obu odczytach; teoria 2+1 aktualna. Następnie uzgodnienie E3/DG-01 z rejestrami i przygotowanie integracji kandydata. Bez CI/PDF i integracji.
+
+## Uzgodnienie odbiorów i preflight integracji 01 — 08.12.2026
+Kandydat blob d3af05b8e25ae7e2b247713717daf9050738f673. Na migawce a9d3c3ddef7a9334629124d2e1cbfc328862f8da odczytano 32/32 aktywne źródła, 15/15 celów zewnętrznych jednoznacznych, 8/8 blobów właścicieli zgodnych z E/M i inwentaryzacją; 0 kolizji etykiet. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-integration-preflight-01.md). Teoria 2+1 i przykłady 1+1 zachowane. Rejestry aktywnego AT niezmienione; formalne statusy kandydata dopiero po integracji i CI/PDF. Stwierdzono twarde ograniczenia 32 rozdziałów w skanerze, preflight i resolverze. Propozycja: append AT-32 bez renumeracji dotychczasowego zakresu; ewentualny ruch dodatku geometrycznego tylko raz na końcu całej rozbudowy. Następnie przygotować adaptację bramek z zachowaniem warunków historycznej migracji AT-17 i skoordynować z konsolidacją. Pełny skan archiwów, integracja i technika otwarte.
