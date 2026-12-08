@@ -1,0 +1,86 @@
+name: Complex analysis I - AZ1-01 validation
+
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+      - az1-integration-2026-12-08
+    paths:
+      - '.github/workflows/complex-analysis-i-ch01.yml'
+      - '.github/ci-requests/complex-analysis-i-ch01.json'
+      - 'tools/tests/test_complex_analysis_i_ch01.py'
+      - 'books/pl/complex_analysis_i.tex'
+      - 'application/config/preambles/AZ1.tex'
+      - 'application/backend/latex_parser.py'
+      - 'application/backend/generator.py'
+      - 'application/backend/label_registry.py'
+      - 'latex/pl/**'
+      - 'shared/pl/**'
+      - 'catalog/books.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: az1-ch01-${{ github.event_name == 'workflow_dispatch' && format('manual-{0}', github.run_id) || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  az1-ch01:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Confirm exact checkout
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Validate explicit CI request
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow complex-analysis-i-ch01 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Scoped tests
+        run: python3 tools/tests/test_complex_analysis_i_ch01.py -v
+      - name: Install TeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended texlive-lang-polish texlive-science lmodern poppler-utils
+      - name: Compile initial AZ I volume to stable auxiliary files
+        working-directory: books/pl
+        run: |
+          set -euo pipefail
+          for pass in 1 2 3; do
+            pdflatex -halt-on-error -file-line-error -interaction=nonstopmode complex_analysis_i.tex > "complex_analysis_i-pass-$pass.txt"
+            sha256sum complex_analysis_i.aux complex_analysis_i.toc > "complex_analysis_i-pass-$pass.sha"
+          done
+          diff complex_analysis_i-pass-2.sha complex_analysis_i-pass-3.sha
+          if grep -Ei 'undefined references|reference .* undefined|multiply defined|undefined control sequence' complex_analysis_i.log; then exit 1; fi
+          pdfinfo complex_analysis_i.pdf
+      - name: Upload initial PDF and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: az1-ch01-pdf-and-logs
+          path: |
+            books/pl/complex_analysis_i.pdf
+            books/pl/complex_analysis_i.log
+            books/pl/complex_analysis_i-pass-*.txt
+            books/pl/complex_analysis_i-pass-*.sha
+          if-no-files-found: warn
+  shared-listings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Confirm exact checkout
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Validate global listings style
+        run: python3 tools/sync_code_listings.py --check

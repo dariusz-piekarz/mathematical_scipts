@@ -91,3 +91,6 @@ Na źródle 4b8f81eb98c27846177c4a5ba04909e09b6d35a8 sceptyczny odbiór teorii P
 
 ### 08.12.2026 — AZ1-01, punktowy odbiór zakończony
 Odczyty audits/complex_analysis_i/2026-12-08-AZ1-01-targeted-stabilization-02.md, audits/complex_analysis_i/2026-12-08-AZ1-01-targeted-skeptical-01.md: teoria 5/5 po 2+1, przykłady 2/2 po 1+1. Źródło matematyczne niezmienione. Gałąź az1-integration-2026-12-08 na bazie 163977b0aed834df7a8853d7c7d0b3b58f84ec9e, docelowy rozdział chapters/pl/complex_analysis_i/01-geometria-plaszczyzny-zespolonej.tex, blob bd03cbb9094791edcafd20f1205af1a7b0ddaa95 (zmieniony tylko komentarz). Dokument główny i preambuła umieszczone na gałęzi kandydującej. Przydział lokalny przechodzi na tę gałąź; stary szkic historyczny. Raport audits/complex_analysis_i/2026-12-08-AZ1-01-integration-candidate.md. Następnie uzgodnienie katalogu, parsera/generatora i rejestrów z centralnym właścicielem, dedykowana bramka CI, PDF i resolver. Bez ponawiania matematyki.
+
+### 08.12.2026 — AZ1-01, bramka techniczna
+Dodano dedykowane testy i workflow do gałęzi kandydującej, raport audits/complex_analysis_i/2026-12-08-AZ1-01-ci-preparation.md. TeX niezmieniony. Następnie odczyt rzeczywistych wyników CI, weryfikacja PDF, uzgodnienie infrastruktury i rejestrów z centralnym właścicielem. Formalne DK-01/E3/DG-01 otwarte.
