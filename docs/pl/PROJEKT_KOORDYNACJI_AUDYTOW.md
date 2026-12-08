@@ -1,0 +1,63 @@
+# Koordynacja prac równoległych — pilotaż przydziałów
+
+Stan: prototyp na gałęzi przygotowawczej, nie aktywna blokada GitHub.
+Zasady nadrzędne: AGENTS.md §2 i §11. Nie przejmować przydziałów
+istniejących czatów. Nie inicjalizować pustej ewidencji na ITER6.
+
+## Model
+
+Docelowy plik catalog/work_assignments.json zawiera schema_version=1,
+generation i active. Jeden wpis: id, owner (identyfikator sesji podany
+jawnie), book, chapters, new_chapters, files, paths (suma tych trzech),
+plan, acquired_revision. Ścieżki są dokładne; bez globów. Jeden aktywny
+przydział na ścieżkę, w tym wspólny plik. Nowy rozdział musi mieć
+uzgodniony zakres i ścieżkę przed rezerwacją. Katalogowy właściciel
+materiału nie zmienia się automatycznie po zmianie czatu.
+
+Tryby narzędzia:
+- propose ROOT REF REQUEST_JSON: acquire, transfer lub release; wyprowadza
+  proponowany stan, nie zapisuje go;
+- preflight ROOT REF REQUEST_JSON: porównuje expected_revision,
+  expected_generation, id, actor, changed_paths i expected_blobs z
+  przypiętym drzewem. Null oznacza oczekiwanie nieistniejącej ścieżki.
+
+Przeniesienie przydziału wymaga jawnego przekazania, punktu wznowienia
+oraz uzgodnienia z właścicielem. Brak wiadomości albo upływ czasu nie
+zwalnia przydziału. Identyfikator sesji nie jest uwierzytelnieniem.
+
+## Publikacja i granice ochrony
+
+1. Właściciel odczytuje aktualny plan, przydział i HEAD. Zmiany wspólne
+   wymagają rezerwacji dokładnych plików lub osobnego krótkiego etapu
+   integracyjnego. Nie rezerwować wszystkich rejestrów na cały czas
+   tworzenia rozdziału.
+2. Propozycję zmiany przydziału publikuje się jako osobny commit z jednym
+   rodzicem równym odczytanemu HEAD. Nie łączyć z modyfikacją TeX.
+3. Przed aktualizacją ref ponownie odczytać zdalny HEAD. Publikować
+   wyłącznie fast-forward, bez force; przy rozbieżności odrzucić propozycję,
+   ponownie odczytać przydziały i uzgodnić konflikt. W lokalnym Git
+   update-ref z oczekiwanym starym SHA pozwala przetestować CAS.
+4. Przed zapisem treści sprawdzić punkt wznowienia, rzeczywisty diff
+   przygotowywanego commitu (włącznie z usunięciami i migracjami) oraz
+   preflight. Preflight samego deklarowanego wykazu ścieżek nie dowodzi,
+   że przygotowany commit zawiera tylko te zmiany. Sprawdzić HEAD
+   bezpośrednio przed publikacją. Nie używać automatycznego merge
+   w celu obejścia odrzuconej publikacji.
+5. Przy przeniesieniu, usunięciu lub zmianie katalogowego właściciela
+   rozdziału uzgodnić przydziały i plan migracji przed zapisem. Narzędzie
+   nie rozpoznaje jeszcze wszystkich skutków semantycznych migracji.
+
+To mechanizm kooperacyjny. Nie chroni przed klientem omijającym
+procedurę; nie ma jeszcze obowiązkowej bramki serwerowej, sprawdzania
+autentyczności właściciela ani automatycznego porównania diffu commitu.
+Nie zmienia statusów audytowych.
+
+## Warunki aktywacji
+
+- zinwentaryzować rzeczywiste aktywne przydziały z planów i uzgodnić je
+  z właścicielami, wraz ze szkicami poza katalogiem;
+- odebrać testy konfliktów, test publikacji na odrębnej gałęzi oraz
+  sprawdzanie rzeczywistego diffu;
+- uzgodnić obsługę plików wspólnych i migracji;
+- dopiero potem utworzyć rzeczywisty rejestr, z przydziałami, nie pusty,
+  i włączyć mechanizm w instrukcje czatów.
