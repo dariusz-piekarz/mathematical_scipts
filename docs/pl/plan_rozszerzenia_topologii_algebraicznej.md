@@ -5,7 +5,7 @@ Stan bazowy: 32 aktywne rozdziały (AT-00–31); E3 i DG-01 odebrane dla istniej
 | Temat | Stan |
 |---|---|
 | Widma i uogólnione teorie homologii i kohomologii | AT-17 aktywny |
-| Wymierna teoria homotopii | Kandydat 32; szkic 7/7, audyt naprawczy 7/7, pierwsza stabilizacja 7/7, druga stabilizacja 5/7 |
+| Wymierna teoria homotopii | Kandydat 32; szkic 7/7, audyt naprawczy 7/7, pierwsza stabilizacja 7/7, druga stabilizacja 7/7 |
 | Zaawansowane ciągi spektralne i stabilne grupy homotopii | Oczekuje |
 | Homologia i kohomologia grup | Oczekuje |
 | Ekwiwariantna topologia algebraiczna | Oczekuje |
@@ -54,3 +54,6 @@ Sekcje 1–3: 12/12 jednostek, 4/4 dowodów PASS, TeX niezmieniony. Kontrola 28 
 
 ## Druga stabilizacja, partia 2 — 08.12.2026
 Sekcje 4–5: 8/8 jednostek teorii, 6/6 dowodów PASS. TeX niezmieniony. 76 porównań znakowych modulo 2 bez rozbieżności. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-stabilization-02-sections-04-05.md). Druga stabilizacja 5/7. Następnie sekcje 6–7. Bez CI/PDF i integracji.
+
+## Druga stabilizacja, partia 3 — 08.12.2026
+Sekcje 6–7: 9/9 jednostek teorii i 3/3 dowodów PASS. TeX niezmieniony. Test komutatora z gradacją: 732 przypadki, zero rozbieżności. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-stabilization-02-sections-06-07.md). Druga stabilizacja całego rozdziału 7/7, 29/29 jednostek, 13/13 dowodów. Następnie sceptyczny odbiór teorii sekcji 1–3. Bez CI/PDF i integracji.
