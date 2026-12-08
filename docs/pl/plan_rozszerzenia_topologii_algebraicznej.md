@@ -238,3 +238,6 @@ Blob 9f5b5667a68b150ba98c53d9e39d87a49b6e2c98 niezmieniony. [Raport](../../audit
 
 ## AT-34 — domknięcie sceptycznego odbioru teorii 2+1 (08.12.2026)
 Blob 9f5b5667a68b150ba98c53d9e39d87a49b6e2c98 niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-skeptical-section-07.md). Sceptyczny odczyt sekcji 7: 9 jednostek wraz ze wstępem, 3 dowody, R3/S3 9/9. Teoria 2+1: 7/7 sekcji, 47 jednostek teorii według przyjętego podziału raportów i 22 dowody. Bez zmian TeX, CI, integracji i statusów formalnych. Następnie odbiór przykładów i rachunków 1+1: U21 oraz kontrprzypadek U29.
+
+## AT-34 — pierwszy odbiór przykładów i rachunków (08.12.2026)
+Blob 9f5b5667a68b150ba98c53d9e39d87a49b6e2c98 niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-examples-01.md). Pierwszy czysty odczyt U21 i kontrprzypadku U29: 2/2, R3/S3 2/2, rachunek i kontrprzykład PASS. Udokumentowano wartości D,N oraz obie parzystości, a dla Ind/Coind argument przeliczalności i przekątniowy. Ścieżka 1+1: pierwszy odbiór 2/2, sceptyczny 0/2. Bez CI, integracji i statusów formalnych. Następnie odrębny sceptyczny odbiór obu jednostek bez powtarzania obliczeń.
