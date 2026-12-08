@@ -113,6 +113,35 @@ function logicalCycles(graph){
  return {components:cycles,coverage:"supplied_typed_proof_and_definition_edges_only",absence_does_not_establish_acyclicity:true};
 }
 
+function comparisonSeeds(diff,before,after){
+ if(diff.before.revision!==before.revision||diff.after.revision!==after.revision||
+    diff.parser_version!==before.parser_version||diff.parser_version!==after.parser_version)throw Error("comparison/graph snapshot mismatch");
+ const old=new Map(before.nodes.map(n=>[n.id,n])),next=new Map(after.nodes.map(n=>[n.id,n]));
+ for(const [side,nodes] of [[diff.before,old],[diff.after,next]]){
+   const ctx=nodes.get("context:"+side.path);
+   if(!ctx||ctx.source_blob!==side.blob)throw Error("comparison/graph source mismatch");
+ }
+ const a=new Map(),b=new Map();
+ function add(map,nodes,id,reason){
+  if(!nodes.has(id))throw Error("comparison occurrence missing in graph");
+  if(!map.has(id))map.set(id,{id,mode:"uncertain",reasons:[]});
+  if(!map.get(id).reasons.includes(reason))map.get(id).reasons.push(reason);
+ }
+ for(const m of [...diff.matches,...diff.candidates]){
+   if(!m.content_equal||m.location_changed||!m.kind_equal){
+     const reason=!m.content_equal?"changed_bytes":!m.kind_equal?"changed_kind":"changed_location";
+     add(a,old,m.before,reason);add(b,next,m.after,reason);
+   }
+ }
+ for(const id of diff.unmatched_before)add(a,old,id,"unmatched_old_occurrence");
+ for(const id of diff.unmatched_after)add(b,next,id,"unmatched_new_occurrence");
+ if(!diff.outside_context_equal||diff.before.path!==diff.after.path||diff.before.book!==diff.after.book){
+   add(a,old,"context:"+diff.before.path,"changed_or_moved_local_context");
+   add(b,next,"context:"+diff.after.path,"changed_or_moved_local_context");
+ }
+ return {before:[...a.values()],after:[...b.values()],cross_revision_identity:"unverified",external_context:"unverified"};
+}
+
 function selfTest(){
  const cases=[],check=(name,value)=>{if(!value)throw Error(name);cases.push(name);};
  const u=(id,kind="proof",parent=null)=>({occurrence_id:id,kind,parent_occurrence:parent});
@@ -145,6 +174,15 @@ function selfTest(){
  check("mixed commit rejected",rejected);
  rejected=false;try{buildGraph([a],[{...e("A","B","proof"),revision:"old"}]);}catch{rejected=true;}
  check("stale edge rejected",rejected);
+ const oldGraph=buildGraph([s("a",[u("A"),u("deleted")])]);
+ const newGraph=buildGraph([s("a",[u("Z")],[],"r2")]);
+ const diff={parser_version:"p",before:{revision:"r",path:"a",book:"b",blob:"b"},after:{revision:"r2",path:"a",book:"b",blob:"b"},matches:[{before:"A",after:"Z",content_equal:false,kind_equal:true,location_changed:false}],candidates:[],unmatched_before:["deleted"],unmatched_after:[],outside_context_equal:false};
+ const seedPair=comparisonSeeds(diff,oldGraph,newGraph);
+ check("removed old occurrence remains a seed",seedPair.before.some(x=>x.id==="deleted"));
+ check("changed unit seeded in both revisions",seedPair.before.some(x=>x.id==="A")&&seedPair.after.some(x=>x.id==="Z"));
+ check("changed context seeded in both revisions",seedPair.before.some(x=>x.id==="context:a")&&seedPair.after.some(x=>x.id==="context:a"));
+ rejected=false;try{comparisonSeeds({...diff,after:{...diff.after,blob:"bad"}},oldGraph,newGraph);}catch{rejected=true;}
+ check("comparison source mismatch rejected",rejected);
  check("determinism",JSON.stringify(impact(g,[{id:"A",mode:"mathematical"}]))===JSON.stringify(out));
  return cases;
 }
@@ -167,4 +205,4 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
   }
  }catch(e){console.error('audit_unit_impact: '+e.message);process.exitCode=2;}
 }
-export { buildGraph, impact, logicalCycles, selfTest };
+export { buildGraph, impact, logicalCycles, comparisonSeeds, selfTest };
