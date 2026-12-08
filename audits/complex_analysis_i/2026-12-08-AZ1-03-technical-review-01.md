@@ -1,0 +1,5 @@
+# AZ1-03 — częściowy odbiór techniczny
+
+Commit wejść 253e57560d8e2411028c1cedcd67bd1889f2715d, ITER6 06bb282be42b7e02d0fc41c0335dcdb3b1f4ab61. Aktywne źródło fd13d048fb4b02671de502a11d63c3d855d746af identyczne ze szkicem. AM1-19 86d78d009448c7fd734a7bd1c85c22112aa5c95a, AM2-11 e44d2457e289f3ddaf34a90d937859e61bdc5c70, AM2-15 f9998fe334be269035fc0f8191961516a7693aa9 zgodne z odbiorem. 
+
+CI 48174589181, zadanie 147861119550: Confirm exact checkout PASS; Validate explicit CI request PASS; Existing AZ1-01 regression checks PASS; AZ1-02 scoped tests PASS; AZ1-03 scoped tests PASS. Zadanie shared-listings 147861120065 PASS. Test AZ1-03 obejmuje parser, odsyłacze, kolejność i wstrzykniętą mapę aliasów kandydata, nie konfigurację produkcyjną. Bieżące zadanie jeszcze in_progress, etap Install TeX. Brak artefaktu. Kompilacja, stabilność aux/toc i oględziny PDF otwarte. Nie wycofano szkicu ani nie nadano formalnego DK-01/E3/DG-01. Nie uruchamiano dodatkowego CI. Centralna mapa aliasów nadal otwarta. Przydział AZ1-03 bez zmian; AZ1-04 (Möbius) następny po odbiorze lub odrębnej decyzji o przejściu przy blokadzie. Bez ponawiania matematyki.

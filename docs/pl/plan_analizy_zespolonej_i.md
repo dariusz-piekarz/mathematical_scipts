@@ -145,3 +145,6 @@ Aktywny przydział wyłącznie drafts/pl/complex_analysis_i/03-zespolone-funkcje
 
 ### 08.12.2026 — AZ1-03, aktywacja kandydata
 Źródło fd13d048fb4b02671de502a11d63c3d855d746af skopiowane bez zmian do chapters/pl/complex_analysis_i/03-zespolone-funkcje-elementarne.tex; szkic pozostaje do odbioru. Dopisano rozdział do entrypointu i katalogu, test tools/tests/test_complex_analysis_i_ch03.py i rozszerzenie istniejącego workflow. Raport audits/complex_analysis_i/2026-12-08-AZ1-03-activation-01.md. CI/PDF, formalne DK-01/E3/DG-01 i centralne uzgodnienie aliasów otwarte, bez ingerencji w ITER6. Następnie rzeczywisty odbiór techniczny i wycofanie szkicu po PASS; przydział wyłącznie AZ1-03 w obu ścieżkach.
+
+### 08.12.2026 — AZ1-03, częściowy odbiór techniczny
+CI 48174589181 na 253e57560d8e2411028c1cedcd67bd1889f2715d: testy AZ1-01/02/03 PASS, shared-listings PASS; główne zadanie nadal w toku, brak PDF. Raport audits/complex_analysis_i/2026-12-08-AZ1-03-technical-review-01.md. Szkic pozostaje, aliasy i formalne rejestry otwarte, bez dodatkowego CI. Następnie odczyt zakończonego przebiegu, oględziny PDF, wycofanie szkicu po PASS; przydział AZ1-03 bez zmian.
