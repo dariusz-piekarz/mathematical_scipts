@@ -16,6 +16,11 @@ GROUPS = {
     "pde": ("partial_differential_equations",),
     "gmt": ("geometric_measure_theory",),
     "ha": ("harmonic_analysis",),
+    "aa": ("abstract_algebra",),
+    "tg": ("galois_theory",),
+    "tr": ("representation_theory",),
+    "lie": ("lie_algebras",),
+    "da": ("differential_algebra",),
 }
 INPUT = re.compile(r"\\input\{\.\./\.\./(chapters/pl/[^{}\r\n]+\.tex)\}")
 

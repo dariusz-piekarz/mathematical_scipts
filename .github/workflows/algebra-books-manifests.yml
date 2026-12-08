@@ -1,0 +1,37 @@
+name: Algebra books manifest validation
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'chapters/pl/abstract_algebra/**'
+      - 'books/pl/abstract_algebra.tex'
+      - 'catalog/abstract_algebra_manifest.json'
+      - 'chapters/pl/galois_theory/**'
+      - 'books/pl/galois_theory.tex'
+      - 'catalog/galois_theory_manifest.json'
+      - 'chapters/pl/representation_theory/**'
+      - 'books/pl/representation_theory.tex'
+      - 'catalog/representation_theory_manifest.json'
+      - 'chapters/pl/lie_algebras/**'
+      - 'books/pl/lie_algebras.tex'
+      - 'catalog/lie_algebras_manifest.json'
+      - 'chapters/pl/differential_algebra/**'
+      - 'books/pl/differential_algebra.tex'
+      - 'catalog/differential_algebra_manifest.json'
+      - 'catalog/books.json'
+      - 'tools/generate_measure_manifests.py'
+      - '.github/workflows/algebra-books-manifests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate active algebra manifests without compilation
+        run: |
+          for book in AA TG TR LIE DA; do
+            python3 tools/generate_measure_manifests.py --book "$book" --check || exit 1
+          done

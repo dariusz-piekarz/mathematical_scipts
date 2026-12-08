@@ -12,6 +12,11 @@ on:
       - 'books/pl/partial_differential_equations.tex'
       - 'books/pl/geometric_measure_theory.tex'
       - 'books/pl/harmonic_analysis.tex'
+      - 'books/pl/abstract_algebra.tex'
+      - 'books/pl/galois_theory.tex'
+      - 'books/pl/representation_theory.tex'
+      - 'books/pl/lie_algebras.tex'
+      - 'books/pl/differential_algebra.tex'
       - 'catalog/books.json'
       - 'chapters/pl/algebraic_geometry/**'
       - 'chapters/pl/algebraic_topology/**'
@@ -21,6 +26,11 @@ on:
       - 'chapters/pl/partial_differential_equations/**'
       - 'chapters/pl/geometric_measure_theory/**'
       - 'chapters/pl/harmonic_analysis/**'
+      - 'chapters/pl/abstract_algebra/**'
+      - 'chapters/pl/galois_theory/**'
+      - 'chapters/pl/representation_theory/**'
+      - 'chapters/pl/lie_algebras/**'
+      - 'chapters/pl/differential_algebra/**'
       - 'tools/classify_ci_structure.py'
       - '.github/workflows/ci-structure-router.yml'
 permissions:
@@ -37,6 +47,11 @@ jobs:
       pde: ${{ steps.structure.outputs.pde }}
       gmt: ${{ steps.structure.outputs.gmt }}
       ha: ${{ steps.structure.outputs.ha }}
+      aa: ${{ steps.structure.outputs.aa }}
+      tg: ${{ steps.structure.outputs.tg }}
+      tr: ${{ steps.structure.outputs.tr }}
+      lie: ${{ steps.structure.outputs.lie }}
+      da: ${{ steps.structure.outputs.da }}
     steps:
       - uses: actions/checkout@v4
       - id: structure
@@ -100,3 +115,15 @@ jobs:
     needs: classify
     if: needs.classify.outputs.gmt == 'true'
     uses: ./.github/workflows/measure-theory-ch30.yml
+  algebra-regressions:
+    needs: classify
+    if: needs.classify.outputs.aa == 'true' || needs.classify.outputs.tg == 'true' || needs.classify.outputs.tr == 'true' || needs.classify.outputs.lie == 'true' || needs.classify.outputs.da == 'true'
+    uses: ./.github/workflows/abstract-algebra-chapter.yml
+  algebra-books:
+    needs: classify
+    if: needs.classify.outputs.aa == 'true' || needs.classify.outputs.tg == 'true' || needs.classify.outputs.tr == 'true' || needs.classify.outputs.lie == 'true' || needs.classify.outputs.da == 'true'
+    uses: ./.github/workflows/aa-tg-validation.yml
+  differential-algebra:
+    needs: classify
+    if: needs.classify.outputs.da == 'true'
+    uses: ./.github/workflows/differential-algebra-validation.yml

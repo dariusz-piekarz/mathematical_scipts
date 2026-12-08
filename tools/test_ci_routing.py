@@ -19,7 +19,8 @@ ME_NAMES = [f"measure-theory-ch{i:02d}" for i in range(1, 24)] + ["measure-theor
 PDE_NAMES = [f"partial-differential-equations-ch{i:02d}" for i in range(1, 34)] + ["partial-differential-equations-global"]
 GMT_NAMES = [f"measure-theory-ch{i:02d}" for i in range(24, 31)]
 HA_NAMES = ["harmonic-analysis-book", "harmonic-analysis-ha07-ha08-draft"]
-NAMES = ALG_NAMES + AT_NAMES + DT_NAMES + FA_NAMES + ME_NAMES + PDE_NAMES + GMT_NAMES + HA_NAMES
+ALGEBRA_NAMES = ["abstract-algebra-chapter", "aa-tg-validation", "differential-algebra-validation"]
+NAMES = ALG_NAMES + AT_NAMES + DT_NAMES + FA_NAMES + ME_NAMES + PDE_NAMES + GMT_NAMES + HA_NAMES + ALGEBRA_NAMES
 
 
 def paths_for(source):
@@ -148,6 +149,26 @@ class RoutingTests(unittest.TestCase):
         self.assertIn("harmonic-analysis-ha07-ha08-draft", self.routes("tools/stage_ha07_ha08_candidates.py"))
         self.assertIn("harmonic-analysis-book", self.routes("tools/audit_distribution_harmonic_split.py"))
         self.assertIn("distribution-theory-ch21-audit", self.routes("chapters/pl/geometric_measure_theory/03-example.tex"))
+
+    def test_algebra_scope_and_preserved_dependencies(self):
+        for book in ("abstract_algebra", "galois_theory", "representation_theory",
+                     "lie_algebras", "differential_algebra"):
+            for path in (f"chapters/pl/{book}/01-example.tex", f"books/pl/{book}.tex",
+                         f"catalog/{book}_manifest.json"):
+                with self.subTest(path=path):
+                    self.assertFalse(self.routes(path).intersection(ALGEBRA_NAMES))
+        for path in ("catalog/global_detail_audit.json",
+                     "audits/abstract_algebra/ch61_iteration_01.md"):
+            self.assertFalse(self.routes(path).intersection(ALGEBRA_NAMES))
+        self.assertTrue(set(ALGEBRA_NAMES).issubset(self.routes("application/config/ALIASY_PO_SCALENIACH.json")))
+        self.assertTrue({"aa-tg-validation", "abstract-algebra-chapter"}.issubset(
+            self.routes("tools/tests/test_abstract_algebra_ch01.py")))
+        manifests = (WORKFLOWS / "algebra-books-manifests.yml").read_text(encoding="utf-8")
+        for book in ("abstract_algebra", "galois_theory", "representation_theory",
+                     "lie_algebras", "differential_algebra"):
+            self.assertIn(f"'chapters/pl/{book}/**'", manifests)
+            self.assertIn(f"'catalog/{book}_manifest.json'", manifests)
+        self.assertIn("for book in AA TG TR LIE DA", manifests)
 
     def test_gate_in_every_checkout(self):
         for name, source in self.sources.items():
