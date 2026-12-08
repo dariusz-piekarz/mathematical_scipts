@@ -62,6 +62,8 @@ polskojęzycznych tekstów matematycznych.
 
 Przed formalnym DG-01 wymagany jest udokumentowany odczyt kompletności wszystkich definicji, sformułowań wyników, przykładów i wprowadzeń oznaczeń. Każdy obiekt musi mieć określony typ, strukturę macierzystą, zakres kwantyfikacji i założenia; każda operacja — dziedzinę, przeciwdziedzinę, regułę i warunki dobrego określenia. Niejawna przynależność do rozszerzenia ciała, przestrzeni lub innej struktury to defekt blokujący, nawet gdy dowód jest matematycznie poprawny. Nie wolno oczekiwać od czytelnika odtworzenia kontekstu z późniejszego dowodu. Pełne zasady, dowody pokrycia i globalna kampania: [DK-01](../../docs/pl/AUDYT_KOMPLETNOSCI_DEFINICJI.md).
 
+DK-01 wymaga od 08.12.2026 oddzielnego potwierdzenia **R3 (kompletność matematyczna: hipotezy, kompletność definicji, istnienie i dobre określenie konstrukcji, wymagane warunki jednoznaczności)** oraz **S3 (kompletność redakcyjno-semantyczna: typy, struktury macierzyste, kwantyfikatory, indeksy, dziedziny, przeciwdziedziny, notacja i zakres kontekstu)** dla każdej jednostki. Brak któregokolwiek kryterium blokuje DK-01 i nowy DG-01. Stosuj oba przy tworzeniu i w istniejących odczytach, nie jako dodatkowe rundy audytu. Szczegółowy kontrakt i reguły dokumentowania zawiera [DK-01](../../docs/pl/AUDYT_KOMPLETNOSCI_DEFINICJI.md).
+
 ## Procedura nadrzędna
 
 Kolejność rozbudowy, stabilizację, odbiór techniczny i globalny audyt spójności określa [AGENTS.md](../../AGENTS.md), §5–7. Niniejszy dokument określa szczegółowe kryteria i dowody, nie odrębną kolejność pracy.
