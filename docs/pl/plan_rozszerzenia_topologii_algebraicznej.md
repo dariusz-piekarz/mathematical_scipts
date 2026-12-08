@@ -5,7 +5,7 @@ Stan bazowy: 32 aktywne rozdziały (AT-00–31); E3 i DG-01 odebrane dla istniej
 | Temat | Stan |
 |---|---|
 | Widma i uogólnione teorie homologii i kohomologii | AT-17 aktywny |
-| Wymierna teoria homotopii | Kandydat 32; szkic 7/7, audyt naprawczy 7/7, pierwsza i druga stabilizacja 29/29 jednostek (7/7 sekcji), sceptyczny odbiór 29/29 (7/7 sekcji), teoria 2+1 domknięta, pierwszy odbiór przykładów 7/7, sceptyczny 7/7, odbiór 1+1 domknięty, preflight lokalny 15/15 celów i 8/8 blobów właścicieli, adaptacja bramek przygotowana na osobnej gałęzi, preflight CI 48080344460, formalny odbiór oczekuje na integrację i CI/PDF |
+| Wymierna teoria homotopii | Kandydat 32; szkic 7/7, audyt naprawczy 7/7, pierwsza i druga stabilizacja 29/29 jednostek (7/7 sekcji), sceptyczny odbiór 29/29 (7/7 sekcji), teoria 2+1 domknięta, pierwszy odbiór przykładów 7/7, sceptyczny 7/7, odbiór 1+1 domknięty, preflight lokalny 15/15 celów i 8/8 blobów właścicieli, bramki scalone na ITER6, preflight CI 48080344460 PASS, CI po scaleniu oczekuje, formalny odbiór oczekuje na integrację i CI/PDF |
 | Zaawansowane ciągi spektralne i stabilne grupy homotopii | Oczekuje |
 | Homologia i kohomologia grup | Oczekuje |
 | Ekwiwariantna topologia algebraiczna | Oczekuje |
@@ -87,3 +87,6 @@ Kandydat blob d3af05b8e25ae7e2b247713717daf9050738f673. Na migawce a9d3c3ddef7a9
 
 ## Adaptacja bramek zakresowych — 08.12.2026
 Gałąź przygotowawcza at-rational-homotopy-integration-staging, commit b08082caefa692fc3209bf376b335c65527e6037, baza e73839dbaecf3ff1a38b59617d1135e6d00eda79. Trzy narzędzia zakresowe dostosowane do rozszerzanego katalogu z zachowaniem ścisłej numeracji, kompletności plików i historycznych warunków migracji AT-17 (201 etykiet, 402 aliasy). Dodano pięć testów i preflight CI 48080344460. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-integration-preflight-02.md). Bez scalenia, zmian TeX, aktywnego katalogu i rejestrów. Następnie odbiór CI, uzgodnienie z aktualnym ITER6 oraz kontrola pozostałych blokad integracji.
+
+## Scalenie bramek — 08.12.2026
+Commit edeafd3bc56c5e211bb9f34be52d23a439f61305, preflight 48080344460 PASS na gałęzi przygotowawczej, cztery równoległe commity zachowane; różnica względem wcześniejszego headu ITER6 wyłącznie pięć plików bramek. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-integration-preflight-03.md). CI po scaleniu 48081266735 i 48081267044 oczekują. Kandydat bez zmian, 32 aktywne rozdziały i ich rejestry nietknięte. Następnie kontrola pozostałych ograniczeń i właścicieli materiału oraz odbiór CI przed aktywacją AT-32.
