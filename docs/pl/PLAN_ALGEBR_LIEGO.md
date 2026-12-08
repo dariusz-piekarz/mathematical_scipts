@@ -157,3 +157,7 @@ TeX niezmieniony, blob 3e2a5f60f2b4a3abffeff8e221013125df8563a9. Druga stabiliza
 ### 04 — sceptyczny odbiór teorii i aktualizacja manifestu
 
 TeX niezmieniony, blob 3e2a5f60f2b4a3abffeff8e221013125df8563a9. Odrębny sceptyczny odbiór 3/3 zmienionych dowodów PASS (2+1). Pokrycie wszystkich 6 dowodów i przykładu 1/1 domknięte merytorycznie. Przeliczono 17 wpisów manifestu; jedynie 04 wymagał aktualizacji (20130 bajtów, SHA-256 50db01c6d7f3cb95e95359f297f2128c23fcfe487c27e6682d46cf1e8af486e4), commit 56994781a9f89356af17432e33ea3f02d724d17a. Raport `audits/lie_algebras/2026-12-08-LIE-04-skeptical-theory-review.md`. Następnie odbiór CI i wizualny odbiór PDF, bez ponawiania audytów matematycznych. Formalne E3/DG-01 otwarte; aktywny przydział 04.
+
+### 05 — audyt naprawczy podczas oczekiwania na odbiór 04
+
+14 lokalnych doprecyzowań; pięć dowodów zmienionych, trzy dowody i dwa przykłady zachowane, dziewięć etykiet. Blob 7316c39e9fb5d1f93f24a03157fad02509676d0c, 17/17 celów LaTeX i 2/2 kwalifikowanych, środowiska zrównoważone. Raport `audits/lie_algebras/2026-12-08-LIE-05-repair-and-historical-coverage.md`. Nie ponawiano historycznych regresji. Następnie stabilizacja zmienionych jednostek i uzgodnienie pokrycia historycznego. Manifest 05 otwarty. Formalny przydział 04 i jego CI/PDF pozostają otwarte; 05 przygotowany równolegle.
