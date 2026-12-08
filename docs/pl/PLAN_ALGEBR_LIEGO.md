@@ -59,3 +59,7 @@ Odczyt 6/6 sekcji, 9 dowodów i 2 przykładów; korekty w każdej sekcji. Aktual
 ### Pierwsza stabilizacja 18
 
 Odczyt 6/6 sekcji, 9/9 dowodów i 2/2 przykładów, bez zmian TeX-u. Blob 345bb948899fe7f5afeb6530775abd174b14824d; 8/8 bezpośrednich zależności zgodnych z audytem naprawczym. Raport: `audits/lie_algebras/2026-12-08-LIE-18-stabilization-01.md` (commit 93ff2184ce19631ecd0812173999237da500561f). Pierwsza stabilizacja teorii 1/2; czysty odczyt przykładów 1/1 (rachunki z poprzedniego audytu zachowane); sceptyczne odbiory otwarte. Kontrola statyczna: 25/25 celów, 15 etykiet, środowiska zrównoważone. Importy AL/AA, CI/PDF i formalne odbiory otwarte. Następnie druga stabilizacja teorii i odrębny sceptyczny odbiór przykładów.
+
+### Druga stabilizacja 18 i sceptyczny odbiór przykładów
+
+Odczyt całej teorii (9/9 dowodów i jednostki poza proof), odrębny sceptyczny odbiór 2/2 przykładów. TeX niezmieniony, blob 345bb948899fe7f5afeb6530775abd174b14824d, 8/8 zależności zgodnych. Raport: `audits/lie_algebras/2026-12-08-LIE-18-stabilization-02.md` (commit dc39226814d0daf68ede3e3a22f364ceb27bf2f9). Stabilizacja teorii 2/2; przykłady 1+1 zakończone merytorycznie, bez ponawiania rachunków. Kontrola statyczna 25/25 celów, 15 etykiet i środowiska PASS. Pozostaje sceptyczny odbiór teorii, integracja, importy AL/AA, CI/PDF i formalne statusy E3/DG-01. Następnie odrębny sceptyczny odbiór teorii; nie ponawiać odebranych przykładów.
