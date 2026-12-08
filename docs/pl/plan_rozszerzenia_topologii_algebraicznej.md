@@ -190,3 +190,6 @@ Blob 382a27b35f1a566307ef2d32f7dc4ad3d291295d, poprzedni 12a48df6ed0258bdf9d63ce
 
 ## AT-34 — audyt naprawczy sekcji 7 i zamknięcie fazy (08.12.2026)
 Blob 6d997404493b4ffef4f5419867a2d2954cfaf6bc, poprzedni 382a27b35f1a566307ef2d32f7dc4ad3d291295d. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-repair-04-section-07.md). Trzy dowody i pozostałe jednostki sekcji 7 odczytane, 28 lokalnych podmian; sekcje 1–6 bez zmian. Audyt naprawczy 7/7, 22/22 dowodów, łącznie 107 lokalnych podmian. Stabilizacja 0/7; bez CI, integracji i statusów. Następnie pierwsza stabilizacja sekcji 1–2 z pełnym odczytem nowych zależności i mapą jednostek.
+
+## AT-34 — pierwsze odczytanie stabilizacyjne sekcji 1–2 (08.12.2026)
+Blob dfd37b47a03c438b0ea677a1f411f2823d6456aa, poprzedni 6d997404493b4ffef4f5419867a2d2954cfaf6bc. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-01-sections-01-02.md). Odczyt 12/12 jednostek, 6 bez zmian, 6 zmienionych; szczególnie nieuprawnione zastosowanie AT-05 do nieskończonego BG zastąpiono odsyłaczem do porównania w sekcji 7. Sekcje 3–7 identyczne. Nie zaliczono całej partii jako czystej; do ponownego odczytu sześć zmienionych jednostek i uzgodnienie zależności. Bez CI, integracji i statusów. Następnie ukierunkowany odczyt sekcji 1–2, potem pierwsza stabilizacja sekcji 3–4.
