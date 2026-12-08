@@ -14,7 +14,7 @@ function validateState(state,snapshot){
      typeof a.book!=="string"||!a.book.trim()||ids.has(a.id)||!Array.isArray(a.paths)||!a.paths.length)throw Error("invalid active assignment");
   ids.add(a.id);
   if(![a.chapters,a.new_chapters,a.files].every(Array.isArray)||
-     JSON.stringify([...a.paths].sort())!==JSON.stringify([...a.chapters,...a.new_chapters,...a.files].sort())||
+     JSON.stringify([...a.paths].sort())!==JSON.stringify([...a.chapters,...a.new_chapters,...a.files,...(a.new_reports??[])].sort())||
      !a.files.includes(a.plan))throw Error("invalid active scope classification");
   for(const p of a.paths){
    if(typeof p!=="string"||!p||p.startsWith("/")||p.includes("\\")||p.split("/").some(s=>!s||s==="."||s==="..")||p.startsWith(".git/")||p===snapshot.ledger_path||paths.has(p))throw Error("overlapping or invalid active scope");
@@ -22,6 +22,7 @@ function validateState(state,snapshot){
   }
   if(a.book!=="infrastructure"&&!snapshot.books.includes(a.book))throw Error("unknown active book");
   if(a.book==="infrastructure"&&(a.chapters.length||a.new_chapters.length))throw Error("invalid infrastructure scope");
+  if(!Array.isArray(a.new_reports??[])||(a.new_reports??[]).some(p=>!p.startsWith("audits/"+a.book+"/")||!p.endsWith(".md")))throw Error("invalid report scope");
   if(a.files.some(p=>p.startsWith("chapters/pl/")))throw Error("chapter disguised as extra file");
  }
 }
@@ -52,15 +53,17 @@ function transition(state, request, snapshot){
   const chapters=list(request.chapters??[],"chapters");
   const newPaths=list(request.new_chapters??[],"new chapters");
   const extra=list(request.files??[],"files");
-  const all=[...chapters,...newPaths,...extra].sort();
+  const reports=list(request.new_reports??[],"new reports");
+  const all=[...chapters,...newPaths,...extra,...reports].sort();
   if(!all.length||new Set(all).size!==all.length)fail("empty or duplicate scope");
   if(book!=="infrastructure"&&!snapshot.books.includes(book))fail("unknown book");
   if(book==="infrastructure"&&(chapters.length||newPaths.length))fail("infrastructure cannot own chapter content");
   for(const p of chapters)if(snapshot.chapter_owners[p]!==book)fail("wrong chapter owner "+p);
   for(const p of newPaths)if(!/^chapters\/pl\/[^/]+\/[^/]+\.tex$/.test(p)||Object.hasOwn(snapshot.blobs,p)||Object.hasOwn(snapshot.chapter_owners,p))fail("new chapter already exists or invalid "+p);
+  for(const p of reports)if(!p.startsWith("audits/"+book+"/")||!p.endsWith(".md")||Object.hasOwn(snapshot.blobs,p))fail("invalid new report "+p);
   for(const p of extra)if(p.startsWith("chapters/pl/")||p===reserved||!Object.hasOwn(snapshot.blobs,p))fail("invalid existing extra file "+p);
   for(const p of all)if(occupied.has(p))fail("scope conflict "+p);
-  active.push({id,owner:actor,book,paths:all,chapters,new_chapters:newPaths,files:extra,plan:str(request.plan,"plan"),acquired_revision:snapshot.revision});
+  active.push({id,owner:actor,book,paths:all,chapters,new_chapters:newPaths,files:extra,new_reports:reports,plan:str(request.plan,"plan"),acquired_revision:snapshot.revision});
   if(!Object.hasOwn(snapshot.blobs,request.plan)||!all.includes(request.plan))fail("plan must exist and be reserved");
  }else if(request.action==="transfer"||request.action==="release"){
   if(!existing||existing.owner!==actor)fail("assignment owner mismatch");
@@ -114,6 +117,10 @@ function selfTest(){
  throws("duplicate active state",()=>transition({...a,active:[...a.active,...a.active]},hand,s));
  throws("preflight rejects invalid ledger",()=>preflight({...a,active:[...a.active,...a.active]},pre,s));
  check("catalog migration blocks editing",!preflight(a,pre,{...s,chapter_owners:{[p]:"at"}}).conflict_free);
+ const report="audits/aa/test.md";
+ check("reserve new report",transition(empty,{...req,new_reports:[report]},s).active[0].paths.includes(report));
+ throws("foreign report rejected",()=>transition(empty,{...req,new_reports:["audits/at/test.md"]},s));
+ throws("existing report rejected",()=>transition(empty,{...req,new_reports:[report]},{...s,blobs:{...s.blobs,[report]:"exists"}}));
  check("deterministic",JSON.stringify(transition(empty,req,s))===JSON.stringify(a));
  return cases;
 }
