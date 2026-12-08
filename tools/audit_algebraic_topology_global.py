@@ -46,6 +46,29 @@ def at(src: str, pos: int) -> int:
     return src.count("\n", 0, pos) + 1
 
 
+def chapter_sequence_errors(root: Path, paths: list[str], minimum: int = 32) -> list[str]:
+    """Validate the current catalogue without fixing the final extension size."""
+    errors = []
+    directory = Path("chapters/pl/algebraic_topology")
+    if len(paths) < minimum:
+        errors.append(f"Expected at least {minimum} AT chapters, found {len(paths)}")
+    if len(paths) != len(set(paths)):
+        errors.append("Duplicate AT catalogue paths")
+    if any(Path(p).parent != directory or
+           not re.fullmatch(r"\d{2,}-.+\.tex", Path(p).name) for p in paths):
+        errors.append("Invalid AT chapter path")
+    if [Path(p).name.split("-", 1)[0] for p in paths] != [
+            f"{i:02}" for i in range(len(paths))]:
+        errors.append("AT catalogue numbering must be consecutive from TOP-00")
+    disk = {p.relative_to(root).as_posix()
+            for p in (root / directory).glob("*.tex") if p.is_file()}
+    if set(paths) != disk:
+        errors.append("AT catalogue/files differ: missing=" +
+                      repr(sorted(set(paths) - disk)) + ", unlisted=" +
+                      repr(sorted(disk - set(paths))))
+    return errors
+
+
 def scan(root: Path = ROOT) -> dict:
     root = root.resolve()
     catalog = json.loads((root / "catalog/books.json").read_text(encoding="utf-8"))
@@ -59,8 +82,7 @@ def scan(root: Path = ROOT) -> dict:
     planned = [(root/n).resolve() for n in expected]
     errors = []
     warnings = []
-    if len(expected) != 32 or [Path(n).name[:2] for n in expected] != [f"{i:02}" for i in range(32)]:
-        errors.append("Catalog must list TOP-00 through TOP-31 in sequence")
+    errors.extend(chapter_sequence_errors(root, expected))
     if actual != planned:
         errors.append("Actual book inputs differ from catalog ordering (including TOP-00)")
     if book.count(r"\begin{document}") != 1 or book.count(r"\end{document}") != 1:
@@ -141,7 +163,7 @@ def scan(root: Path = ROOT) -> dict:
     for key,path,line in refs:
         if key not in labels:
             errors.append(f"Undefined reference {key} in {path}:{line}")
-    intro = (root/expected[0]).read_text(encoding="utf-8")
+    intro = (root/expected[0]).read_text(encoding="utf-8") if expected and (root/expected[0]).is_file() else ""
     if r"\phantomsection" not in intro.split(r"\addcontentsline",1)[0]:
         errors.append("TOP-00: missing hyperref anchor for TOC")
     if chr(96)*2+"dowód oznacza" in intro:
@@ -159,7 +181,7 @@ def scan(root: Path = ROOT) -> dict:
     title_repeats=[{"title":k,"locations":v} for k,v in titles.items()
                    if len(set(x["chapter"] for x in v))>1]
     return {
-        "audit":"Global TOP-00–TOP-31 (actual main book and shared source)",
+        "audit":f"Global TOP-00–TOP-{max(0, len(expected)-1):02} (actual main book and shared source)",
         "statistics":{
             "chapters":len(expected),"visited_sources":len(chapters),
             "source_lines":sum(x["lines"] for x in chapters),

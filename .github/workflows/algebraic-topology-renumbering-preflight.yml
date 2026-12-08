@@ -4,9 +4,12 @@ on:
   push:
     branches:
       - biblioteka-matematyczna-iteracja-6
+      - at-rational-homotopy-integration-staging
     paths:
       - 'catalog/algebraic_topology_renumbering_preflight.json'
       - 'tools/audit_algebraic_topology_renumbering.py'
+      - 'tools/audit_algebraic_topology_global.py'
+      - 'tools/tests/test_at_catalogue_scope.py'
       - '.github/workflows/algebraic-topology-renumbering-preflight.yml'
   workflow_dispatch:
 
@@ -21,6 +24,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - name: Regression tests for expandable AT catalogue
+        run: python -m unittest discover -s tools/tests -p 'test_at_catalogue_scope.py' -v
       - name: Inventory sources without changing checkout
         run: |
           python tools/audit_algebraic_topology_renumbering.py
