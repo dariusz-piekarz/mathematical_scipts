@@ -225,6 +225,356 @@ przedziały. Twierdzenie \ref{az1:thm:contour-reparam}
 dla tych afinicznych zmian parametru daje tezę.
 \end{proof}
 
-% Dalsze sekcje: odcinki, dodatnia orientacja okręgu i trójkąta;
-% funkcje pierwotne i niezależność od drogi;
-% podstawowe całki na okręgach i przejście do twierdzenia Cauchy'ego.
+\section{Odcinki i dodatnio zorientowane brzegi}
+
+\begin{definicja}[Odcinek skierowany i okrąg]
+\label{az1:def:standard-paths}
+Dla $p,q\in\C$ oznaczamy przez $\sigma_{p,q}:[0,1]\to\C$
+drogę $\sigma_{p,q}(t)=p+t(q-p)$. W zapisie całki
+$\int_{[p,q]}f(z)\,\mathrm dz$ symbol $[p,q]$ oznacza
+tę drogę, nie tylko odcinek jako zbiór.
+Dla $c\in\C$, $r>0$ i $\theta\in\R$ oznaczamy przez
+$\gamma_{c,r,\theta}:[0,2\pi]\to\C$ drogę
+$\gamma_{c,r,\theta}(t)=c+re^{i(\theta+t)}$.
+Nazywamy ją dodatnią parametryzacją okręgu
+$\partial D(c,r)=\{z\in\C:|z-c|=r\}$.
+\end{definicja}
+Dodatni kierunek oznacza ruch przeciwny do ruchu
+wskazówek zegara. Dla dowolnej funkcji ciągłej
+$f:\partial D(c,r)\to\C$ całka po $\gamma_{c,r,\theta}$
+nie zależy od $\theta$. Istotnie, funkcja
+\[
+ t\longmapsto f(c+re^{it})\,ire^{it},\qquad t\in\R,
+\]
+jest ciągła i ma okres $2\pi$.
+Całka z niej po dowolnym przedziale długości $2\pi$
+jest taka sama: po przesunięciu początku o całkowitą
+wielokrotność okresu wystarczy rozciąć przedział
+w punkcie $2\pi$ i przesunąć jego końcowy fragment
+o $-2\pi$. Piszemy więc
+$\int_{\partial D(c,r)}f(z)\,\mathrm dz$ dla całki po
+$\gamma_{c,r,0}$. Zachowujemy tę wartość również
+przy rosnących reparametryzacjach z twierdzenia
+\ref{az1:thm:contour-reparam}.
+
+\begin{wniosek}[Całka po odcinku]
+\label{az1:cor:segment-integral}
+Dla $p,q\in\C$ i ciągłej funkcji $f:[p,q]\to\C$
+zachodzi
+\[
+ \int_{[p,q]} f(z)\,\mathrm dz
+ =(q-p)\int_0^1 f(p+t(q-p))\,\mathrm dt.
+\]
+W szczególności $L(\sigma_{p,q})=|q-p|$ oraz
+\[
+ \left|\int_{[p,q]} f(z)\,\mathrm dz\right|
+ \le |q-p|\max_{z\in[p,q]}|f(z)|.
+\]
+\end{wniosek}
+\begin{proof}
+Pochodna $\sigma_{p,q}'(t)$ jest stała i równa $q-p$.
+Stosujemy definicję całki i wzór na długość drogi,
+a następnie oszacowanie \ref{az1:thm:contour-estimate}.
+Obejmuje to także $p=q$, gdy droga jest stała.
+\end{proof}
+
+\begin{definicja}[Dodatnio zorientowany brzeg trójkąta]
+\label{az1:def:triangle-boundary}
+Niech $p,q,s\in\C$ będą niewspółliniowe, a
+$T=\operatorname{conv}\{p,q,s\}$ ich otoczką wypukłą,
+czyli domkniętym trójkątem. Jeżeli
+$\operatorname{Im}(\overline{q-p}(s-p))>0$,
+to kolejność $p,q,s$ jest dodatnia.
+Brzeg $\partial T$ orientujemy dodatnio, przechodząc
+kolejno wzdłuż odcinków od $p$ do $q$, od $q$ do $s$
+i od $s$ do $p$ (po ewentualnej zamianie dwóch
+wierzchołków, aby uzyskać kolejność dodatnią).
+Dla ciągłej $f:\partial T\to\C$ definiujemy
+\[
+ \int_{\partial T} f(z)\,\mathrm dz
+ =\int_{[p,q]} f(z)\,\mathrm dz
+ +\int_{[q,s]} f(z)\,\mathrm dz
+ +\int_{[s,p]} f(z)\,\mathrm dz,
+\]
+gdzie po prawej stronie użyto kolejności dodatniej.
+\end{definicja}
+Wyznacznik rzeczywistych wektorów $q-p$ i $s-p$ jest
+równy $\operatorname{Im}(\overline{q-p}(s-p))$.
+Niewspółliniowość oznacza, że wyznacznik nie znika.
+Zamiana dwóch wierzchołków zmienia jego znak,
+a cykliczna zmiana wierzchołków go zachowuje.
+Trzy dodatnie uporządkowania dają tę samą sumę całek.
+Jest ona całką po zamkniętej łamanej złożonej
+z trzech odcinków, na mocy
+\ref{az1:prop:contour-concatenation}.
+Odwrócenie kierunku zmienia znak całki.
+W tym rozdziale nie potrzebujemy jeszcze ogólnej
+teorii orientacji brzegów obszarów.
+
+\section{Funkcje pierwotne i niezależność od drogi}
+
+\begin{definicja}[Funkcja pierwotna]
+\label{az1:def:complex-primitive}
+Niech $U\subseteq\C$ będzie otwarty i $f:U\to\C$.
+Funkcją pierwotną funkcji $f$ na $U$ nazywamy
+funkcję $F\in\mathcal O(U)$, dla której
+$F'(z)=f(z)$ dla każdego $z\in U$.
+\end{definicja}
+Nie zakładamy w definicji, że $f$ jest holomorficzna.
+Ustalenie regularności pochodnych funkcji
+holomorficznych należy do dalszej teorii Cauchy'ego.
+
+\begin{twierdzenie}[Całka funkcji mającej funkcję pierwotną]
+\label{az1:thm:contour-fundamental}
+Niech $U\subseteq\C$ będzie otwarty, $f:U\to\C$
+ciągła, $F$ jej funkcją pierwotną na $U$,
+a $\gamma:[a,b]\to U$ drogą. Wówczas
+\[
+ \int_\gamma f(z)\,\mathrm dz
+ =F(\gamma(b))-F(\gamma(a)).
+\]
+Jeżeli droga $\gamma$ jest zamknięta, to całka jest zerowa.
+\end{twierdzenie}
+\begin{proof}
+Na wnętrzu każdego podprzedziału
+$[t_{j-1},t_j]$ podziału z definicji drogi stosujemy
+\atlasref{AZ1-02::az1:thm:wirtinger-curve-chain}{regułę różniczkowania wzdłuż krzywej}:
+\[
+ (F\circ\gamma)'(t)=F'(\gamma(t))\gamma'(t)
+ =f(\gamma(t))\gamma'(t).
+\]
+Funkcja $F\circ\gamma$ jest ciągła również na końcach
+podprzedziału. Jej pochodna we wnętrzu ma całkowalne
+części rzeczywistą i urojoną, gdyż prawa strona wzoru
+przedłuża się tam ciągle do obu końców.
+Stosujemy do obu części
+\atlasref{AM1-30::ma1:thm:newton-leibniz}{wzór Newtona--Leibniza}.
+Dostajemy
+\[
+ \int_{t_{j-1}}^{t_j} f(\gamma(t))\gamma'(t)\,\mathrm dt
+ =F(\gamma(t_j))-F(\gamma(t_{j-1})).
+\]
+Sumując dla $j=1,\ldots,m$, otrzymujemy wzór.
+Dla drogi zamkniętej obie wartości brzegowe są równe.
+\end{proof}
+
+\begin{twierdzenie}[Kryterium istnienia funkcji pierwotnej]
+\label{az1:thm:contour-primitive-criterion}
+Niech $U\subseteq\C$ będzie obszarem, a $f:U\to\C$
+funkcją ciągłą. Następujące warunki są równoważne:
+\begin{enumerate}
+\item Funkcja $f$ ma funkcję pierwotną na $U$.
+\item Całki funkcji $f$ po dowolnych dwóch drogach
+w $U$ o tych samych uporządkowanych końcach są równe.
+\item Całka funkcji $f$ po każdej zamkniętej drodze
+w $U$ jest zerowa.
+\item Całka funkcji $f$ po każdej zamkniętej skończonej
+łamanej w $U$ jest zerowa.
+\end{enumerate}
+Jeżeli te warunki zachodzą, to dla dowolnych $p\in U$
+i $C\in\C$ istnieje dokładnie jedna funkcja pierwotna
+$F$ spełniająca $F(p)=C$. Jest ona dana wzorem
+\[
+ F(z)=C+\int_{\gamma_z} f(\zeta)\,\mathrm d\zeta,
+ \qquad z\in U,
+\]
+gdzie $\gamma_z$ jest dowolną drogą w $U$ od $p$ do $z$.
+\end{twierdzenie}
+\begin{proof}
+Implikacja (1)$\Rightarrow$(2) wynika z twierdzenia
+\ref{az1:thm:contour-fundamental}. Porównanie drogi
+zamkniętej z drogą stałą daje (2)$\Rightarrow$(3).
+Ponieważ skończone łamane są drogami, (3)$\Rightarrow$(4).
+
+Załóżmy (4). Utożsamiamy $U$ z otwartym spójnym zbiorem
+$U_{\R}=\{(x,y)\in\R^2:x+iy\in U\}$ i piszemy
+$f(x+iy)=u(x,y)+iv(x,y)$, gdzie $u,v:U_{\R}\to\R$.
+Z twierdzenia \ref{az1:thm:contour-real-components}
+wynika, że po każdej zamkniętej łamanej w $U_{\R}$
+całki skierowane obu ciągłych pól $(u,-v)$ oraz $(v,u)$
+są zerowe. Na mocy
+\atlasref{AM2-39::ma2:cor:line-polygonal-test}{kryterium łamanych z AM II}
+istnieją $P,Q\in C^1(U_{\R},\R)$ takie, że
+\[
+ P_x=u,\quad P_y=-v,\qquad Q_x=v,\quad Q_y=u.
+\]
+Funkcja $F_0:U\to\C$, dana wzorem
+$F_0(x+iy)=P(x,y)+iQ(x,y)$, jest różniczkowalna
+w sensie rzeczywistym i spełnia
+$(F_0)_x=f$ oraz $(F_0)_y=if$.
+Zatem $(F_0)_{\bar z}=\tfrac12(f+i^2 f)=0$.
+Stosując
+\atlasref{AZ1-02::az1:cor:wirtinger-holomorphic}{kryterium Wirtingera},
+otrzymujemy $F_0\in\mathcal O(U)$ i
+$F_0'=(F_0)_z=f$. Dowodzi to (1), bez powtarzania
+ogólnego dowodu niezależności całki od drogi z AM II.
+
+Dla ustalonego $p$ i $C$ przyjmujemy
+$F=F_0-F_0(p)+C$. Każdy punkt $z\in U$ można
+połączyć z $p$ łamaną na mocy
+\atlasref{AZ1-01::az1:lem:polygonal-domain}{lematu o łamanej w obszarze}.
+Wzór na $F$ wynika z \ref{az1:thm:contour-fundamental}
+dla dowolnej drogi $\gamma_z$.
+Jeżeli $G$ jest inną funkcją pierwotną z $G(p)=C$,
+ten sam wzór daje $G(z)=F(z)$ dla każdego $z\in U$.
+\end{proof}
+
+Z powyższego wynika również, że dla ciągłej $f$
+mającej funkcję pierwotną $F=P+iQ$ w obszarze
+oba rzeczywiste pola $(u,-v)$ i $(v,u)$ są gradientami.
+Istotnie, rzeczywista różniczka $F$ jest mnożeniem
+przez $f$ (charakterystyka różniczkowalności z
+\atlasref{AZ1-02::az1:thm:complex-real-differential}{AZ I}).
+Daje to $P_x=u,P_y=-v,Q_x=v,Q_y=u$.
+Ciągłość $f$ zapewnia klasę $C^1$ funkcji $P,Q$.
+
+\section{Podstawowe całki na okręgach}
+
+\begin{twierdzenie}[Całki całkowitych potęg]
+\label{az1:thm:circle-powers}
+Niech $c\in\C$, $r>0$ oraz $n\in\Z$. Wtedy
+dla dodatnio zorientowanego okręgu zachodzi
+\[
+ \int_{\partial D(c,r)}(z-c)^n\,\mathrm dz
+ =\begin{cases}
+  2\pi i,&n=-1,\\
+  0,&n\ne-1.
+ \end{cases}
+\]
+\end{twierdzenie}
+\begin{proof}
+Na okręgu $z-c\ne0$, więc również potęgi o ujemnych
+wykładnikach są dobrze określone.
+Parametryzacja $\gamma(t)=c+re^{it}$, $0\le t\le2\pi$,
+ma pochodną $\gamma'(t)=ire^{it}$ na mocy
+\atlasref{AZ1-03::ma2:thm:complex-exp}{własności wykładniczej}
+i reguły różniczkowania względem parametru.
+Stąd
+\[
+ \int_{\partial D(c,r)}(z-c)^n\,\mathrm dz
+ =ir^{n+1}\int_0^{2\pi}e^{i(n+1)t}\,\mathrm dt.
+\]
+Dla $n=-1$ prawa strona wynosi $2\pi i$.
+Dla $n\ne-1$ funkcja
+$t\mapsto e^{i(n+1)t}/(i(n+1))$ jest funkcją
+pierwotną względem parametru rzeczywistego.
+Różnica jej wartości na końcach jest zerowa,
+ponieważ $n+1$ jest całkowite.
+\end{proof}
+
+\begin{wniosek}[Przeszkoda w istnieniu funkcji pierwotnej]
+\label{az1:cor:reciprocal-no-primitive}
+Niech $c\in\C$ oraz $0\le r<R\le+\infty$.
+Na pierścieniu $A(c;r,R)=\{z\in\C:r<|z-c|<R\}$
+funkcja $z\mapsto 1/(z-c)$ nie ma funkcji pierwotnej.
+\end{wniosek}
+\begin{proof}
+Wybieramy skończoną liczbę $\rho$ taką, że $r<\rho<R$.
+Okrąg $\partial D(c,\rho)$ leży w rozważanym
+pierścieniu. Całka po nim wynosi $2\pi i$ zgodnie z
+\ref{az1:thm:circle-powers}, natomiast istnienie
+funkcji pierwotnej wymuszałoby zerową całkę na mocy
+\ref{az1:thm:contour-fundamental}.
+\end{proof}
+W szczególności nie istnieje funkcja pierwotna
+funkcji $1/z$ na $\C_*$. Na płaszczyźnie z cięciem
+$D=\C\setminus(-\infty,0]$ funkcją pierwotną jest
+natomiast główna gałąź logarytmu, zgodnie z
+\atlasref{AZ1-03::ma2:thm:log-derivative}{twierdzeniem o pochodnej logarytmu}.
+
+\begin{przyklad}[Całka logarytmu po odcinku]
+\label{az1:ex:integral-log-segment}
+Obliczymy $\int_{[1,i]}\operatorname{Log}z\,\mathrm dz$,
+gdzie $\operatorname{Log}$ jest główną gałęzią logarytmu
+na $D$. Odcinek od $1$ do $i$ zawiera się w $D$:
+jego punkty mają postać $1-t+it$, $t\in[0,1]$,
+i żaden nie należy do $(-\infty,0]$.
+Funkcja $F:D\to\C$ dana przez
+$F(z)=z\operatorname{Log}z-z$ spełnia
+\[
+ F'(z)=\operatorname{Log}z+z/z-1
+ =\operatorname{Log}z.
+\]
+Korzystając z \ref{az1:thm:contour-fundamental} oraz
+$\operatorname{Log}1=0$ i $\operatorname{Log}i=i\pi/2$,
+otrzymujemy
+\[
+ \int_{[1,i]}\operatorname{Log}z\,\mathrm dz
+ =F(i)-F(1)=1-\frac{\pi}{2}-i.
+\]
+\end{przyklad}
+
+\begin{wniosek}[Przejście do granicy pod całką po drodze]
+\label{az1:cor:contour-uniform-limit}
+Niech $\gamma:[a,b]\to\C$ będzie drogą,
+a $f_n:\gamma^*\to\C$, $n\ge1$, ciągłymi funkcjami
+dążącymi jednostajnie do $f:\gamma^*\to\C$.
+Wtedy $f$ jest ciągła i
+\[
+ \lim_{n\to\infty}\int_\gamma f_n(z)\,\mathrm dz
+ =\int_\gamma f(z)\,\mathrm dz.
+\]
+\end{wniosek}
+\begin{proof}
+Jednostajna granica funkcji ciągłych jest ciągła.
+Z liniowości i oszacowania \ref{az1:thm:contour-estimate}
+wynika
+\[
+ \left|\int_\gamma f_n(z)\,\mathrm dz
+       -\int_\gamma f(z)\,\mathrm dz\right|
+ \le L(\gamma)\max_{z\in\gamma^*}|f_n(z)-f(z)|.
+\]
+Prawa strona dąży do zera, ponieważ długość drogi
+jest skończona.
+\end{proof}
+
+\begin{twierdzenie}[Całka jądra Cauchy'ego po okręgu]
+\label{az1:thm:circle-cauchy-kernel}
+Niech $c,w\in\C$, $r>0$ i $|w-c|\ne r$.
+Wówczas
+\[
+ \int_{\partial D(c,r)}\frac{\mathrm d\zeta}{\zeta-w}
+ =\begin{cases}
+  2\pi i,&|w-c|<r,\\
+  0,&|w-c|>r.
+ \end{cases}
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $|w-c|<r$, to dla $\zeta\in\partial D(c,r)$
+mamy
+\[
+ \frac1{\zeta-w}=
+ \frac1{\zeta-c}\frac1{1-(w-c)/(\zeta-c)}
+ =\sum_{k=0}^\infty\frac{(w-c)^k}{(\zeta-c)^{k+1}}.
+\]
+Szereg jest jednostajnie zbieżny na okręgu:
+moduł składnika o indeksie $k$ wynosi
+$r^{-1}(|w-c|/r)^k$, a suma tych oszacowań jest
+skończona. Dla $w=c$ składnik o indeksie zero
+rozumiemy jako $1/(\zeta-c)$.
+Z wniosku \ref{az1:cor:contour-uniform-limit}
+całkujemy sumy częściowe i przechodzimy do granicy.
+Na mocy \ref{az1:thm:circle-powers} jedynie wyraz
+o indeksie $k=0$ ma niezerową całkę, równą $2\pi i$.
+
+Jeżeli $|w-c|>r$, to
+\[
+ \frac1{\zeta-w}
+ =-\frac1{w-c}\frac1{1-(\zeta-c)/(w-c)}
+ =-\sum_{k=0}^\infty\frac{(\zeta-c)^k}{(w-c)^{k+1}}.
+\]
+Moduły składników są ograniczone przez
+$|w-c|^{-1}(r/|w-c|)^k$, co daje jednostajną
+zbieżność na okręgu. Każdy wyraz ma zerową całkę
+na mocy \ref{az1:thm:circle-powers}; ponowne
+zastosowanie \ref{az1:cor:contour-uniform-limit}
+daje wynik.
+\end{proof}
+Gdy $w$ leży na okręgu, funkcja podcałkowa nie jest
+określona na całym śladzie i całka w przyjętym sensie
+nie istnieje. Nie wprowadzamy tu wartości głównej.
+Powyższe obliczenie nie korzysta z twierdzenia
+całkowego Cauchy'ego i będzie wykorzystane w jego
+lokalnych konsekwencjach.
+

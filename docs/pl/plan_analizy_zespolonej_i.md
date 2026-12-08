@@ -215,3 +215,6 @@ CI 48186180167 PASS, PDF 25 stron, 22 identyczne pikselowo z poprzednim odebrany
 
 ### 09.12.2026 — AZ1-05, przegląd materiałowy i szkic sekcji 1–2
 §3 Błockiego (s. 8–10) oraz AM1-30/AM2-35/36/38/39/40 rozliczone w audits/complex_analysis_i/2026-12-09-AZ1-05-material-review-01.md. Przydział wyłącznie drafts/pl/complex_analysis_i/05-calkowanie-zespolone.tex; pozycja 4, ID AZ1-05. Zapisano definicje drogi i całki, rozkład na dwie całki skierowane, ML, orientację i składanie. Następnie odcinki i brzegi, funkcje pierwotne i niezależność od drogi, całki na okręgach. Pełne archiwa, audyt naprawczy, techniczne rozróżnienie ID i kolejności otwarte. Bez aktywacji i CI.
+
+### 09.12.2026 — AZ1-05, ukończenie szkicu
+Sekcje 3–5 zapisano: odcinki i dodatnie brzegi, funkcje pierwotne i kryterium łamanych z AM2-39, całki potęg, logarytm, jednostajna granica i jądro Cauchy'ego na okręgu. Raport audits/complex_analysis_i/2026-12-09-AZ1-05-draft-02.md. Tworzenie 5/5, kontrola statyczna 18 etykiet i wszystkich odsyłaczy; audyty R3/S3 i 2+1, przykład 1+1, pełny resolver oraz kontrakt pozycji/ID pozostają otwarte. Bez aktywacji i CI. Następnie audyt naprawczy całego szkicu, sekcje 1–3, potem 4–5.
