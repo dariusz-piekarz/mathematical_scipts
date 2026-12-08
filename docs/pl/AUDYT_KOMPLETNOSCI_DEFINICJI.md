@@ -14,6 +14,10 @@ Przykład: „Niech t będzie elementem przestępnym” bez wskazania rozszerzen
 
 R3/S3 są składnikami istniejącej DK-01, nie nowymi rundami 2+1/1+1 i nie konkurencyjnym rejestrem. Wykorzystuj istniejące raporty DK-01, jeśli rzeczywiście dowodzą obu kryteriów; w przeciwnym razie uzupełnij wyłącznie brakujące pokrycie. Nie przypisuj retrospektywnie fikcyjnych odczytów i nie anuluj automatycznie historycznych statusów. Poniższe kryteria szczegółowe służą ocenie obu osi.
 
+## Rewalidacja wcześniej odebranego materiału (decyzja 09.12.2026)
+
+W naprawach R3/S3 jednostek z uzyskanym DG-01/E3 wystarcza jeden lokalny odczyt po poprawce. Sprawdź wyłącznie zmienione sformułowanie i jego dowód, konstrukcję lub przykład: kompletność R3/S3 oraz dalszą poprawność matematyczną. Uzupełnienie brakującej hipotezy także należy do tej ścieżki, o ile nie jest nowym wynikiem lub inną zmianą wykraczającą poza naprawę kompletności. Nie zeruj wcześniejszych odbiorów, nie ponawiaj 2+1, 1+1 ani sceptycznego odbioru, nie przeglądaj niezmienionych dowodów. Sprawdź tylko konkretne zastosowania faktycznie dotknięte zmianą. Zaliczone czyste odczyty po ostatniej poprawce wystarczają; nie powtarzaj ich. Po pozytywnym odczycie przejdź do następnej naprawy. Jeżeli odczyt wykryje błąd, napraw go i sprawdź raz zmieniony zakres. Zapisz identyfikator jednostki, poprzedni i aktualny blob, dowód wcześniejszego odbioru i wynik lokalnej rewalidacji. Nie nadaje to brakującego E3/DG-01; odbiór techniczny i brakujące pokrycie DK-01 rozlicz osobno. Reguła ma pierwszeństwo przed ogólną procedurą stabilizacji (AGENTS.md §5.1).
+
 ## Kryteria jednostkowe
 
 1. Obiekty: każdy parametr i zmienna mają jawny typ oraz zbiór macierzysty; zakres indeksów i kwantyfikatorów jest określony.
@@ -25,7 +29,7 @@ R3/S3 są składnikami istniejącej DK-01, nie nowymi rundami 2+1/1+1 i nie konk
 
 ## Egzekwowanie i dowody
 
-Każdy właściciel raportuje identyfikator rozdziału, blob, listę wszystkich jednostek lub pełne zakresy tekstu, wynik każdej jednostki (PASS/defekt/otwarte), poprawki i wpływ na zależności. Nie wystarczy licznik środowisk. Formalny nowy DG-01 blokuje brak udokumentowanej kompletności DK-01. Jeżeli wykryto defekt, zachować historyczne dowody i otworzyć dotknięty zakres; poprawki istotne wymagają stabilizacji 2+1, przykłady 1+1, zmiany czysto redakcyjne wymagają udokumentowanego potwierdzenia niezmienności matematycznej. CI i PDF osobno na aktualnych wejściach. Zakaz nadawania PASS na podstawie skanera.
+Każdy właściciel raportuje identyfikator rozdziału, blob, listę wszystkich jednostek lub pełne zakresy tekstu, wynik każdej jednostki (PASS/defekt/otwarte), poprawki i wpływ na zależności. Nie wystarczy licznik środowisk. Formalny nowy DG-01 blokuje brak udokumentowanej kompletności DK-01. Jeżeli wykryto defekt R3/S3 w odebranym zakresie, zachować uzyskane odbiory i wykonać jedną lokalną rewalidację według powyższej reguły. Dla nowego materiału lub zmian wykraczających poza naprawę kompletności stosować ogólną stabilizację 2+1 / 1+1. Zmiany czysto techniczne bez wpływu na matematykę wymagają udokumentowanego potwierdzenia niezmienności. CI i PDF osobno na aktualnych wejściach. Zakaz nadawania PASS na podstawie skanera.
 
 ## Zakres i kolejka
 
