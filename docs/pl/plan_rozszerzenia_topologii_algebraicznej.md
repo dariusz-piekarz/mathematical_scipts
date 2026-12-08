@@ -90,3 +90,23 @@ Gałąź przygotowawcza at-rational-homotopy-integration-staging, commit b08082c
 
 ## Scalenie bramek — 08.12.2026
 Commit edeafd3bc56c5e211bb9f34be52d23a439f61305, preflight 48080344460 PASS na gałęzi przygotowawczej, cztery równoległe commity zachowane; różnica względem wcześniejszego headu ITER6 wyłącznie pięć plików bramek. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-integration-preflight-03.md). CI po scaleniu 48081266735 i 48081267044 oczekują. Kandydat bez zmian, 32 aktywne rozdziały i ich rejestry nietknięte. Następnie kontrola pozostałych ograniczeń i właścicieli materiału oraz odbiór CI przed aktywacją AT-32.
+
+
+## AT-33 — inwentaryzacja i przydział przygotowawczy (08.12.2026)
+
+Użytkownik zaakceptował rozpoczęcie następnego rozdziału niezależnie od trwającego odbioru technicznego AT-32. Osobny zakres przygotowawczy: `sources/pl/algebraic_topology_candidate/33-zaawansowane-ciagi-spektralne-i-stabilne-grupy-homotopii.tex`; bez ingerencji w źródło AT-32, aktywny katalog, istniejące rozdziały i ich rejestry. Przydział AT-32 pozostaje otwarty w zakresie techniki i integracji.
+
+Odczyt aktualnych źródeł: AT-12 (blob de5f8ed4ad6ecc3835f94fc97daeb4fb86141844: filtracje, różniczki, dokładna para, zbieżność, Serre), AT-14 (4095949e6a1b0ca77f378a35f3cf016c302a13d6: kwadraty Steenroda, Cartan, Adem), AT-16 (d49c5eaebe647487cccafeac2e1d8c40863e930e: stabilne grupy sfer i element Hopfa), AT-17 (d473cdd6899b867b9b1708bb5544e8769bea19e6: widma, Atiyah–Hirzebruch), AT-30 (87a149cdf47a1419372371f3a40776e5b8670c42: granice odwrotne, Milnor), KAT-24 (9cde627131db132316eaf3b358343638bbdfbed8: Ext, Tor, iloczyn Yonedy), KAT-25 (b6833370d6c9516933fcb97d2fc9dd79b0f3cfd8: kategorie pochodne). Nie powielać tych konstrukcji. AT-16 wprost zapowiada ciąg Adamsa. Wyszukiwanie czterech fraz w indeksie GitHub nie zwróciło trafień; indeks obejmuje tylko gałąź domyślną, więc pełna kontrola archiwów i właścicieli pozostaje otwarta.
+
+Roboczy podział zatwierdzonego tematu (do doprecyzowania po kontroli właścicieli):
+1. Uzgodnienie indeksowania kohomologicznego i stabilnego, filtracji Adamsa, problemu zbieżności i rozszerzeń.
+2. Algebra Steenroda modulo 2 jako algebra z gradacją i jej algebra sprzężona w sensie stopniowanym; baza dopuszczalna, koprodukt, moduły i komoduły. Nie powtarzać dowodów relacji Adema.
+3. Kompleks cobar i dwugradowane Ext; dowód różniczki i obliczenia niskich dwustopni.
+4. Wieża Adamsa dla widm, dokładna para, identyfikacja strony E2 oraz zbieżność przy jawnych hipotezach; odróżnienie grup 2-uzupełnionych od lokalizacji.
+5. Niskie stabilne grupy homotopii sfer, klasy h0, h1, h2, różniczki i ukryte rozszerzenia; odróżnienie od samej tablicy E2.
+6. Ciąg Eilenberga–Moore’a i zastosowania do przestrzeni pętli; hipotezy zbieżności i rozróżnienie algebraicznego Tor od wyniku topologicznego.
+7. Granice zakresu: ciąg Maya i Adamsa–Novikova jako orientacja; pełne kobordyzmy zespolone i formalne prawa grupowe pozostają w planowanym osobnym rozdziale. Homologia grup pozostaje w następnym rozdziale.
+
+Literatura do właściwej weryfikacji przed redakcją: J. F. Adams, Stable Homotopy and Generalised Homology (1974); R. M. Switzer, Algebraic Topology—Homotopy and Homology (1975); A. Beaudry i J. A. Campbell, A guide for computing stable homotopy groups (zwłaszcza §4.7); Encyclopedia of Mathematics, Spectral sequence. Wstępnie potwierdzono zasadę strony Ext i uzupełnienia w źródłach przeglądowych; dokładne hipotezy i lokalizatory do sprawdzenia.
+
+Stan: inwentaryzacja celowana, nie pełny skan archiwów. Brak nowego TeX, brak E3/DG-01 i CI/PDF dla AT-33, bez zmiany liczby aktywnych rozdziałów. Następnie kontrola archiwalnych źródeł, dokładnych etykiet i zależności oraz pierwsza partia kandydata.
