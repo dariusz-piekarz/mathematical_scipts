@@ -148,3 +148,6 @@ Aktywny przydział wyłącznie drafts/pl/complex_analysis_i/03-zespolone-funkcje
 
 ### 08.12.2026 — AZ1-03, częściowy odbiór techniczny
 CI 48174589181 na 253e57560d8e2411028c1cedcd67bd1889f2715d: testy AZ1-01/02/03 PASS, shared-listings PASS; główne zadanie nadal w toku, brak PDF. Raport audits/complex_analysis_i/2026-12-08-AZ1-03-technical-review-01.md. Szkic pozostaje, aliasy i formalne rejestry otwarte, bez dodatkowego CI. Następnie odczyt zakończonego przebiegu, oględziny PDF, wycofanie szkicu po PASS; przydział AZ1-03 bez zmian.
+
+### 08.12.2026 — AZ1-03, końcowy lokalny odbiór techniczny
+CI 48174589181, oba zadania PASS, artefakt 16223653550: PDF 20 stron A4, oględziny 20/20, w tym dwa rysunki i tabela; stabilność aux/toc PASS. Źródło fd13d048fb4b02671de502a11d63c3d855d746af bez zmian, szkic wycofany po potwierdzeniu identyczności. Raport audits/complex_analysis_i/2026-12-08-AZ1-03-technical-review-02.md. Lokalny odbiór matematyczny i techniczny zakończony. Centralne aliasy, formalne rejestry i integracja ITER6 otwarte. Następnie AZ1-04 — przekształcenia Möbiusa, przydział wyłącznie drafts/pl/complex_analysis_i/04-przeksztalcenia-mobiusa.tex (najpierw przegląd właścicieli i archiwów, bez zmian innych rozdziałów). Nie ponawiać AZ1-03.
