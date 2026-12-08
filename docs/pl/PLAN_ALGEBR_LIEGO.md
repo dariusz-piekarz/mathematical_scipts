@@ -213,3 +213,11 @@ TeX niezmieniony, blob a8dbca79570b44f821b61bdb22aeb4be0500eb20. Dowody 3,6 drug
 ### 07 — końcowy sceptyczny odbiór i manifest
 
 TeX niezmieniony, blob a8dbca79570b44f821b61bdb22aeb4be0500eb20. Odrębny sceptyczny odbiór 3,6 PASS; wszystkie 5 zmienionych dowodów po 2+1, 3 zachowane dowody i przykład 1+1 odebrane. Pokrycie 8/8 dowodów i 1/1 przykładu domknięte merytorycznie. Przeliczono 17 wpisów manifestu; jedynie 07 wymagał aktualizacji (24596 bajtów, SHA-256 a66fe6744a394396682f4c2d1f92e1e08744378d334d86138ed35862620fea37). Raport `audits/lie_algebras/2026-12-08-LIE-07-skeptical-theory-review.md`. Wspólny CI 05–06 w toku; formalne E3/DG-01 otwarte. Następnie odbiór techniczny 05–06 lub przegląd LIE-08 podczas oczekiwania.
+
+### 08 — przegląd materiałowy i audyt naprawczy
+
+Odczytano cztery historyczne raporty AA-63; wejściowy blob identyczny poza komentarzem. 23 lokalnych doprecyzowań, blob 8a0c977923cac98bdc3342798c34415b3ffe5c24; 5/5 zmienionych dowodów, 3/3 doprecyzowane przykłady, 12 etykiet, 24/24 odsyłaczy. Uzupełniono algebraiczną różniczkę, przeniesienie formy i bazy korzeni, klasyfikację sum. Historyczne regresje zachowane bez powtarzania. Raport `audits/lie_algebras/2026-12-08-LIE-08-repair-and-historical-coverage.md`. Następnie pierwsza stabilizacja teorii i przykładów. Manifest 08 otwarty; wspólne CI 05–06 w toku. Bez dodatkowego CI.
+
+### 08 — pierwsza stabilizacja celowana
+
+Dowody 1,2,3,5 pierwszy czysty odczyt PASS (4/5); dowód 4 skorygowany (zachowanie formy Killinga przez automorfizmy wyprowadzone ze śladu), stabilizacja 0/2+1. Przykłady 1,3 pierwszy odbiór PASS (2/3); przykład 2 doprecyzowano (półprostota sl2, wektory korzeniowe), odbiór od nowa. Blob c99722dfcdc570c0ab5cd510a81f5022ef14cf40, 26/26 odsyłaczy i 7/7 zgodnych zależności. Raport `audits/lie_algebras/2026-12-08-LIE-08-targeted-stabilization-01.md`. Manifest 08 otwarty. Następnie drugi odczyt 1,2,3,5 i pierwszy czysty odczyt 4; sceptyczny odbiór przykładów 1,3 i pierwszy odczyt 2. CI 05–06 w toku. Bez dodatkowego CI.
