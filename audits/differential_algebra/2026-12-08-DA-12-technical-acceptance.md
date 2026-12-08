@@ -10,4 +10,4 @@ Globalne CI 48078472214 failure na Stale manifest: lie_algebras_manifest.json pr
 
 Dodatkowa faktyczna rewalidacja obliczeń SymPy w tym odbiorze: 6/6 pochodnych funkcji wymiernych, redukcja w jetach rzędu 4, obie inkluzje baz Gröbnera dla przecięcia, translacje 10/10 generatorów i zgodność z D 8/8 PASS. Testy skończone nie zastępują dowodów ogólnych.
 
-Lokalne kryteria E3/DG-01 spełnione; zapis formalny w rejestrach do wykonania. Globalny odbiór spójności, cykliczności, resolvera i regresji pozostaje otwarty.
+Lokalne kryteria E3/DG-01 spełnione; zapis formalny: DG-01 8a8fb64e, E3 75041345, inwentaryzacja 5b6f3778, rejestr centralny 6a701975. Wszystkie cztery zapisy potwierdzone. Globalny odbiór spójności, cykliczności, resolvera i regresji pozostaje otwarty.
