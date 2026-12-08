@@ -1,4 +1,12 @@
-# Żądania odbioru CI — pilotaż ALG, AT, DT, FA, ME i PDE
+# Żądania odbioru CI — instrukcja i historia wdrożenia
+
+## Aktualny stan (08.12.2026)
+
+Mechanizm wdrożono na `biblioteka-matematyczna-iteracja-6` przez fast-forward do `c8d023e47ada0cfd57aad909e0ed2e887379df01`. Kontrakt 182 standardowych workflow i odrębny pełny odbiór aplikacji; zakresy nie wszędzie są izolowane do pojedynczego rozdziału. Kontrakt infrastruktury 71/71 PASS (48082297761); CI treści po zmianach LIE 48084648725 PASS. Ostatnie uzgodnienie zmieniło tylko dwa dokumenty DA, bez zmian wejść tych kontroli. Pełny odbiór powdrożeniowy pozostaje otwarty: pierwszy push uruchomił 195 przebiegów, w tym kosztowne kontrole wyzwalane zmianą konfiguracji. Nie jest to dowód rutynowego kosztu kolejnych edycji. Nie anulowano ani nie pominięto bramek. Pełna aplikacja ma odrębny odbiór.
+
+Praktyka: podczas tworzenia i stabilizacji korzystaj z tanich kontroli; po odbiorze matematycznym uruchom najmniejszy bezpieczny workflow ręcznie na właściwym refie lub poprzez pojedynczy znacznik zgodnie z kontraktem poniżej. Przy zmianach strukturalnych i wspólnych nadal działają automatyczne bramki. Wyniki przypisuj do sprawdzonych wejść, nie do samego numeru rozdziału. Właściciel skryptu pozostaje odpowiedzialny za jego odbiór. Poniższe zapisy pilotażu są historią, a nie aktualną deklaracją niewdrożenia.
+
+## Historia pilotażu i kontrakt znacznika
 
 Mechanizm dotyczy 144 workflow ALG, AT, DT, FA, ME i PDE na gałęzi przygotowawczej, nie całej biblioteki. Nie jest aktywny na gałęzi roboczej przed scaleniem. Nie zastępuje obowiązkowych bramek z AGENTS.md.
 
