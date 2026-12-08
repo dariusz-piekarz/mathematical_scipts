@@ -4,14 +4,12 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      # This job compiles the entire DT book and its AF reference context.
-      - 'chapters/pl/distribution_theory/**'
+      - '.github/workflows/distribution-theory-ch25-draft.yml'
+      - '.github/ci-requests/distribution-theory-ch25-draft.json'
       - 'chapters/pl/functional_analysis/**'
       - 'books/pl/functional_analysis.tex'
       - 'latex/pl/**'
       - 'tools/sync_code_listings.py'
-      - 'books/pl/distribution_theory.tex'
-      - '.github/workflows/distribution-theory-ch25-draft.yml'
   workflow_dispatch:
 
 permissions:
@@ -22,6 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow distribution-theory-ch25-draft --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Validate draft and prepare standalone driver
         run: |
           python3 - <<'PY'

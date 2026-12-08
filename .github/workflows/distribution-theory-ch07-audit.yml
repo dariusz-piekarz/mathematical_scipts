@@ -4,8 +4,8 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'chapters/pl/distribution_theory/0[1234567]-*.tex'
       - '.github/workflows/distribution-theory-ch07-audit.yml'
+      - '.github/ci-requests/distribution-theory-ch07-audit.json'
   workflow_dispatch:
 
 permissions:
@@ -16,6 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow distribution-theory-ch07-audit --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Validate chapter and prepare standalone driver
         run: |
           python3 - <<'PY'

@@ -5,7 +5,8 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'chapters/pl/functional_analysis/10-*.tex'
+      - '.github/workflows/functional-analysis-ch10.yml'
+      - '.github/ci-requests/functional-analysis-ch10.json'
       - 'tools/tests/test_functional_analysis_ch10.py'
   workflow_dispatch:
 
@@ -18,6 +19,11 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow functional-analysis-ch10 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Check 10 barrelled, bornological and Banach-Steinhaus contracts
         run: python3 tools/tests/test_functional_analysis_ch10.py
       - name: Prepare TeX wrapper with complete reference context 01-10

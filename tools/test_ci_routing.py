@@ -1,4 +1,4 @@
-"""Static routing contract for the ALG and AT pilot, not a GitHub Actions emulator."""
+"""Static routing contract for the ALG, AT, DT and FA pilot, not a GitHub Actions emulator."""
 from pathlib import Path
 import re
 import unittest
@@ -13,7 +13,9 @@ AT_NAMES = [
     f"algebraic-topology-audit-ch{i:02d}-{i+1:02d}"
     for i in range(1, 31, 2)
 ] + ["algebraic-topology-global-audit"]
-NAMES = ALG_NAMES + AT_NAMES
+DT_NAMES = [f"distribution-theory-ch{i:02d}-{'audit' if i <= 21 else 'draft'}" for i in range(1, 27)]
+FA_NAMES = [f"functional-analysis-ch{i:02d}" for i in list(range(1, 14)) + [26, 27, 28]] + ["functional-analysis-book"]
+NAMES = ALG_NAMES + AT_NAMES + DT_NAMES + FA_NAMES
 
 
 def paths_for(source):
@@ -51,6 +53,8 @@ class RoutingTests(unittest.TestCase):
                      "books/pl/algebraic_geometry_volume_iii.tex",
                      "chapters/pl/algebraic_topology/30-example.tex",
                      "books/pl/algebraic_topology.tex",
+                     "chapters/pl/distribution_theory/26-example.tex",
+                     "books/pl/distribution_theory.tex",
                      "catalog/global_detail_audit.json",
                      "audits/global/example.md"]:
             with self.subTest(path=path):
@@ -79,6 +83,18 @@ class RoutingTests(unittest.TestCase):
             with self.subTest(chapter=i):
                 self.assertIn(f"algebraic-topology-audit-ch{i:02d}-{i+1:02d}",
                               self.routes(f"application/tests/test_topology_chapters_{i:02d}_{i+1:02d}.py"))
+
+    def test_fa_scope_and_preserved_cross_book_dependencies(self):
+        for path in ["chapters/pl/functional_analysis/01-example.tex", "books/pl/functional_analysis.tex"]:
+            with self.subTest(path=path):
+                self.assertFalse(self.routes(path).intersection(FA_NAMES))
+                self.assertIn("distribution-theory-ch21-audit", self.routes(path))
+        self.assertIn("distribution-theory-ch22-draft",
+                      self.routes("chapters/pl/differential_geometry_and_topology/01-example.tex"))
+        self.assertIn("functional-analysis-book", self.routes("catalog/operator_theory_migration.json"))
+        for i in list(range(1, 14)) + [26, 27, 28]:
+            self.assertIn(f"functional-analysis-ch{i:02d}",
+                          self.routes(f"tools/tests/test_functional_analysis_ch{i:02d}.py"))
 
     def test_gate_in_every_checkout(self):
         for name, source in self.sources.items():

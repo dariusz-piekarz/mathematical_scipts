@@ -4,12 +4,8 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'chapters/pl/functional_analysis/**'
-      - 'books/pl/functional_analysis.tex'
-      - 'books/pl/distribution_theory.tex'
       - 'books/pl/harmonic_analysis.tex'
       - 'chapters/pl/harmonic_analysis/**'
-      - 'catalog/books.json'
       - 'application/config/ALIASY_PO_SCALENIACH.json'
       - 'shared/pl/distribution_theory/candidate/**'
       - 'shared/pl/distribution_theory/restructure/**'
@@ -18,7 +14,6 @@ on:
       - 'tools/audit_distribution_harmonic_split.py'
       - 'tools/prepare_distribution_harmonic_split.py'
       - 'tools/tests/test_distribution_theory_restructure.py'
-      - 'chapters/pl/distribution_theory/**'
       - 'catalog/distribution_theory_migration.json'
       - 'catalog/operator_theory_migration.json'
       - 'catalog/operator_theory_af30_preflight.json'
@@ -30,7 +25,15 @@ on:
       - 'tools/tests/test_functional_analysis_*.py'
       - '.github/workflows/functional-analysis-book.yml'
       - '.github/workflows/functional-analysis-ch*.yml'
+      - '.github/ci-requests/functional-analysis-book.json'
+      - 'latex/pl/**'
+      - 'shared/pl/**'
+      - 'application/config/preambles/**'
+      - 'application/backend/latex_parser.py'
+      - 'application/backend/generator.py'
+      - 'catalog/iteration_6_chapter_renames.json'
   workflow_dispatch:
+  workflow_call:
 
 # Preserve independent manual audits; coalesce only obsolete queued pushes.
 concurrency:
@@ -46,6 +49,11 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow functional-analysis-book --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

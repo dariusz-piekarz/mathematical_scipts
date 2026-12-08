@@ -1,7 +1,10 @@
 import copy
 import json
 import unittest
-from classify_ci_structure import GROUPS, classify
+from pathlib import Path
+import subprocess
+import tempfile
+from classify_ci_structure import GROUPS, classify, inspect
 
 
 class StructureTests(unittest.TestCase):
@@ -37,15 +40,15 @@ class StructureTests(unittest.TestCase):
         return p
 
     def test_unchanged(self):
-        self.assertEqual(self.run_case(), {"alg": [], "at": []})
+        self.assertEqual(self.run_case(), {group: [] for group in GROUPS})
 
     def test_append_alg(self):
         self.append()
-        self.assertEqual(self.run_case(), {"alg": [], "at": []})
+        self.assertEqual(self.run_case(), {group: [] for group in GROUPS})
 
     def test_append_at(self):
         self.append("at")
-        self.assertEqual(self.run_case(), {"alg": [], "at": []})
+        self.assertEqual(self.run_case(), {group: [] for group in GROUPS})
 
     def test_append_existing_source(self):
         self.append()
@@ -69,7 +72,7 @@ class StructureTests(unittest.TestCase):
         self.assertTrue(self.run_case()["alg"])
 
     def test_remove(self):
-        self.removed.add(self.old["books"][-1]["chapters"][0])
+        self.removed.add(next(b for b in self.old["books"] if b["id"] == "algebraic_topology")["chapters"][0])
         self.assertTrue(self.run_case()["at"])
 
     def test_catalog_only_append(self):
@@ -79,14 +82,14 @@ class StructureTests(unittest.TestCase):
 
     def test_other_book(self):
         self.new["books"].append(dict(id="other",entrypoint="books/pl/other.tex",chapters=[]))
-        self.assertEqual(self.run_case(), {"alg": [], "at": []})
+        self.assertEqual(self.run_case(), {group: [] for group in GROUPS})
 
     def test_catalog_schema(self):
         self.new["schema_version"] = 2
         self.assertTrue(all(self.run_case().values()))
 
     def test_book_removed(self):
-        self.new["books"].pop()
+        self.new["books"] = [b for b in self.new["books"] if b["id"] != "algebraic_topology"]
         self.assertTrue(self.run_case()["at"])
 
     def test_append_wrong_location(self):
@@ -105,6 +108,55 @@ class StructureTests(unittest.TestCase):
         self.new["books"].append(dict(id="other",entrypoint="books/pl/other.tex",
                                       chapters=[self.old["books"][0]["chapters"][0]]))
         self.assertTrue(self.run_case()["alg"])
+
+    def test_append_dt_fa(self):
+        for group in ("dt", "fa"):
+            self.append(group)
+        self.assertEqual(self.run_case(), {group: [] for group in GROUPS})
+
+    def test_dt_counter_change_is_conservative(self):
+        self.append("dt")
+        path = "books/pl/distribution_theory.tex"
+        self.next_drivers[path] = self.next_drivers[path].replace("\\end{document}", "\\setcounter{section}{42}\n\\end{document}")
+        self.assertTrue(self.run_case()["dt"])
+
+    def test_actual_git_diff_and_checkout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.STDOUT).decode().strip()
+            def write(path, content):
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(content, encoding="utf-8")
+            def commit():
+                git("add", "-A")
+                git("commit", "-qm", "fixture")
+                return git("rev-parse", "HEAD")
+            git("init", "-q")
+            git("config", "user.name", "CI fixture")
+            git("config", "user.email", "ci@example.invalid")
+            write("catalog/books.json", json.dumps(self.old))
+            for path, body in self.drivers.items():
+                write(path, body)
+            for book in self.old["books"]:
+                for path in book["chapters"]:
+                    write(path, "old")
+            before = commit()
+            write(self.old["books"][0]["chapters"][0], "ordinary change")
+            ordinary = commit()
+            self.assertEqual(inspect(root, before, ordinary), {group: [] for group in GROUPS})
+            new_path = self.append("fa")
+            write(new_path, "new")
+            write("catalog/books.json", json.dumps(self.new))
+            write("books/pl/functional_analysis.tex", self.next_drivers["books/pl/functional_analysis.tex"])
+            append = commit()
+            self.assertEqual(inspect(root, ordinary, append), {group: [] for group in GROUPS})
+            write("books/pl/functional_analysis.tex", self.next_drivers["books/pl/functional_analysis.tex"].replace("report", "book"))
+            structural = commit()
+            result = inspect(root, append, structural)
+            self.assertTrue(result["fa"])
+            self.assertFalse(any(result[g] for g in GROUPS if g != "fa"))
 
     def test_malformed_catalog(self):
         with self.assertRaises((ValueError,TypeError)):

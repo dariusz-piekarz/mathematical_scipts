@@ -4,18 +4,8 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'chapters/pl/distribution_theory/0[123456789]-*.tex'
-      - 'chapters/pl/distribution_theory/10-*.tex'
-      - 'chapters/pl/distribution_theory/11-*.tex'
-      - 'chapters/pl/distribution_theory/12-*.tex'
-      - 'chapters/pl/distribution_theory/13-*.tex'
-      - 'chapters/pl/distribution_theory/14-*.tex'
-      - 'chapters/pl/distribution_theory/15-*.tex'
-      - 'chapters/pl/distribution_theory/16-*.tex'
-      - 'chapters/pl/distribution_theory/17-*.tex'
-      - 'chapters/pl/distribution_theory/18-*.tex'
-      - 'chapters/pl/distribution_theory/19-*.tex'
-      - 'chapters/pl/distribution_theory/20-*.tex'
+      - '.github/workflows/distribution-theory-ch20-audit.yml'
+      - '.github/ci-requests/distribution-theory-ch20-audit.json'
       - 'chapters/pl/category_theory/09-*.tex'
       - 'chapters/pl/linear_algebra/10-*.tex'
       - 'chapters/pl/abstract_algebra/18-*.tex'
@@ -29,10 +19,8 @@ on:
       - 'chapters/pl/measure_theory/21-*.tex'
       - 'chapters/pl/functional_analysis/*.tex'
       - 'books/pl/functional_analysis.tex'
-      - 'books/pl/distribution_theory.tex'
       - 'latex/pl/**'
       - 'tools/sync_code_listings.py'
-      - '.github/workflows/distribution-theory-ch20-audit.yml'
   workflow_dispatch:
 
 permissions:
@@ -43,6 +31,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow distribution-theory-ch20-audit --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Verify global code listings style
         run: python3 tools/sync_code_listings.py --check
       - name: Validate chapter and prepare standalone driver

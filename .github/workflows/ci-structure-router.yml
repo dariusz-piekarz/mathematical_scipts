@@ -6,9 +6,13 @@ on:
     paths:
       - 'books/pl/algebraic_geometry*.tex'
       - 'books/pl/algebraic_topology.tex'
+      - 'books/pl/distribution_theory.tex'
+      - 'books/pl/functional_analysis.tex'
       - 'catalog/books.json'
       - 'chapters/pl/algebraic_geometry/**'
       - 'chapters/pl/algebraic_topology/**'
+      - 'chapters/pl/distribution_theory/**'
+      - 'chapters/pl/functional_analysis/**'
       - 'tools/classify_ci_structure.py'
       - '.github/workflows/ci-structure-router.yml'
 permissions:
@@ -19,6 +23,8 @@ jobs:
     outputs:
       alg: ${{ steps.structure.outputs.alg }}
       at: ${{ steps.structure.outputs.at }}
+      dt: ${{ steps.structure.outputs.dt }}
+      fa: ${{ steps.structure.outputs.fa }}
     steps:
       - uses: actions/checkout@v4
       - id: structure
@@ -38,3 +44,7 @@ jobs:
     needs: classify
     if: needs.classify.outputs.at == 'true'
     uses: ./.github/workflows/algebraic-topology-global-audit.yml
+  analysis-books:
+    needs: classify
+    if: needs.classify.outputs.dt == 'true' || needs.classify.outputs.fa == 'true'
+    uses: ./.github/workflows/functional-analysis-book.yml

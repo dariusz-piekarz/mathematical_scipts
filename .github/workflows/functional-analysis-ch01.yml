@@ -5,7 +5,8 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'chapters/pl/functional_analysis/01-*.tex'
+      - '.github/workflows/functional-analysis-ch01.yml'
+      - '.github/ci-requests/functional-analysis-ch01.json'
       - 'tools/tests/test_functional_analysis_ch01.py'
   workflow_dispatch:
 
@@ -18,6 +19,11 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow functional-analysis-ch01 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Test chapter structure, labels, examples, and terminology
         run: python3 tools/tests/test_functional_analysis_ch01.py
       - name: Prepare standalone document from the canonical book preamble

@@ -1,4 +1,4 @@
-"""Conservative structural-change routing for ALG and AT."""
+"""Conservative structural-change routing for ALG, AT, DT and FA."""
 import argparse
 import json
 from pathlib import Path
@@ -10,6 +10,8 @@ from validate_ci_request import git, require, SHA, unique_fields
 GROUPS = {
     "alg": ("algebraic_geometry", "algebraic_geometry_volume_ii", "algebraic_geometry_volume_iii"),
     "at": ("algebraic_topology",),
+    "dt": ("distribution_theory",),
+    "fa": ("functional_analysis",),
 }
 INPUT = re.compile(r"\\input\{\.\./\.\./(chapters/pl/[^{}\r\n]+\.tex)\}")
 
