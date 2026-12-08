@@ -111,3 +111,7 @@ TeX niezmieniony, blob fcf00aa41c4eb011088e651b45d6ccfa54215125, pięć zależno
 ### 02 — sceptyczny odbiór teorii i manifest
 
 TeX niezmieniony, blob fcf00aa41c4eb011088e651b45d6ccfa54215125. Zmieniona teoria 3/3 po 2+1; 13 dowodów zachowanych, przykłady 5/5 merytorycznie odebrane. Raport `audits/lie_algebras/2026-12-08-LIE-02-skeptical-theory-review.md`. CI 48070541570 zatrzymane na nieaktualnym manifeście LIE, przed kompilacją. Przeliczono 17 wpisów i poprawiono wyłącznie 02 (34190 bajtów, SHA-256 091f279948fb080fc44a47ce00c973ba26848fdd9d47e58c138735a4d93670b3). Nie uruchomiono lokalnego generatora ani dodatkowego CI; automatyczny przebieg po zapisie manifestu. Następnie weryfikacja CI, aktualnego PDF i formalne statusy E3/DG-01. Nie ponawiać odbiorów matematycznych.
+
+### 02 — formalne domknięcie
+
+TeX i pięć zależności zgodne, blob fcf00aa41c4eb011088e651b45d6ccfa54215125. Zachowano wszystkie odbiory matematyczne, 13 dowodów i 5 przykładów. CI 48074982319 PASS (13/13), 48074982198 i 48074982167 PASS; PDF 95 stron, fizyczne 15–23 obejrzane, artefakt 16172833950. Raport `audits/lie_algebras/2026-12-08-LIE-02-technical-acceptance.md`. Formalne E3 i DG-01 nadane w obu rejestrach. Nie ponawiać odebranych audytów. Zwalniamy przydział 02; następny przydział 03 — uzgodnienie dowodów historycznych i pokrycia. Rozdział 18 nadal w szkicu.
