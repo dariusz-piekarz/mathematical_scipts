@@ -2,7 +2,7 @@
 // Inspect actual commit trees. Never mutate the remote branch.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { fromGit, preflight, transition } from './audit_coordination.mjs';
 
@@ -90,7 +90,19 @@ function catalogOwners(root,ref){
 export function inspectCommit(root,baseRef,candidateRef,request){
  const {state,snapshot}=fromGit(root,baseRef);
  const base=snapshot.revision,candidate=pin(root,candidateRef);
- return inspectChange(base,candidate,parentsOf(root,candidate),actualDiff(root,base,candidate),state,snapshot,request,catalogOwners(root,candidate));
+ const changes=actualDiff(root,base,candidate);
+ const result=inspectChange(base,candidate,parentsOf(root,candidate),changes,state,snapshot,request,catalogOwners(root,candidate));
+ if(result.publication_check==='blocked')return result;
+ const protectedPaths=new Set(['catalog/books.json','catalog/audit_registry.json','catalog/global_detail_audit.json','catalog/example_detail_audit.json','catalog/global_library_inventory.json']);
+ const paths=changes.map(c=>c.path).filter(p=>protectedPaths.has(p));
+ if(paths.length){
+  const guard=fileURLToPath(new URL('./audit_shared_registry_guard.py',import.meta.url));
+  const checked=JSON.parse(execFileSync(process.env.ATLAS_PYTHON||(process.platform==='win32'?'python':'python3'),
+   [guard,root,base,candidate],{input:JSON.stringify({assignment:state.active.find(a=>a.id===request.id),paths}),maxBuffer:64*1024*1024}).toString('utf8'));
+  result.issues.push(...checked.issues);
+  if(result.issues.length)result.publication_check='blocked';
+ }
+ return result;
 }
 export function inspectLedgerCommit(root,baseRef,candidateRef,request){
  const {state,snapshot}=fromGit(root,baseRef);
