@@ -73,3 +73,19 @@ jobs:
 
       - name: Current canonical registry coverage
         run: python tools/audit_registry_view.py --ref HEAD
+
+      - name: Current chapter extraction smoke test
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          catalog = json.loads(subprocess.check_output(["git", "show", revision + ":catalog/books.json"]))
+          for book in ("abstract_algebra", "mathematical_analysis_i", "algebraic_topology"):
+              path = next(b["chapters"][0] for b in catalog["books"] if b["id"] == book)
+              result = json.loads(subprocess.check_output(["node", "tools/audit_unit_extract.mjs", ".", revision, path]))
+              assert result["revision"] == revision and result["path"] == path
+              assert result["semantic_coverage"] == "unverified"
+              assert all(u["unit_id"] is None for u in result["units"])
+              print(book, len(result["units"]), "lexical occurrences;", len(result["diagnostics"]), "diagnostics")
+          PY
