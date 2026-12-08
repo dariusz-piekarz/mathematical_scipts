@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 
-export const PARSER_VERSION = "lexical-0.1";
+export const PARSER_VERSION = "lexical-0.2";
 
 function scan(source) {
   const mathematical = new Map(Object.entries({
@@ -16,10 +16,10 @@ function scan(source) {
     uwaga:"remark",remark:"remark",obserwacja:"remark",fakt:"proposition",
     figure:"figure",table:"table",tikzpicture:"figure"
   }));
-  const structural = new Set("document enumerate itemize description equation equation* align align* aligned gather gather* gathered multline multline* split cases array matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix smallmatrix center flushleft flushright minipage tabular tabular* longtable subfigure subtable theoremstyle math displaymath alignedat alignat alignat*".split(" "));
+  const structural = new Set("document enumerate itemize description equation equation* align align* aligned gather gather* gathered multline multline* split cases array matrix pmatrix bmatrix Bmatrix vmatrix Vmatrix smallmatrix psmallmatrix bsmallmatrix Bsmallmatrix vsmallmatrix Vsmallmatrix center flushleft flushright minipage tabular tabular* longtable subfigure subtable theoremstyle math displaymath alignedat alignat alignat*".split(" "));
   const opaque = new Set(["verbatim","verbatim*","Verbatim","lstlisting","minted"]);
   const risky = new Set(["newcommand","renewcommand","providecommand","newenvironment","renewenvironment","newtheorem","def","gdef","edef","xdef","let","catcode","csname","input","include","includeonly","scantokens","directlua","if","ifx","ifnum","ifdefined","ifcsname","else","fi","ExplSyntaxOn","makeatletter","makeatother"]);
-  const referenceCommands = new Set(["ref","eqref","pageref","autoref","cref","Cref","nameref","vref"]);
+  const referenceCommands = new Set(["ref","eqref","pageref","autoref","cref","Cref","nameref","vref","atlasref"]);
   const nodes = [], diagnostics = [], stack = [], commands = [];
   let i=0, braces=[];
   function diagnostic(code,start,end,detail) {diagnostics.push({code,start,end,detail});}
@@ -73,6 +73,13 @@ function scan(source) {
       if(!a){diagnostic("unsupported_command_argument",start,i,name);continue;}
       i=a.end;
       const value=a.value.trim();
+      // In a macro declaration, \atlasref is a control sequence being
+      // defined, not a reference. A simple literal target alone is not
+      // evidence of dependency semantics.
+      if(name==="atlasref" && !/^[^{}\s]+::[^{}\s]+$/.test(value)){
+        diagnostic("unresolved_qualified_reference",start,i,value);
+        continue;
+      }
       if(name==="begin"){
         const id=add(value,start,i);
         if(opaque.has(value)){
@@ -155,6 +162,9 @@ function selfTest(){
  check("no mathematical status",a.semantic_coverage==="unverified");
  check("unterminated verb",scan(String.raw`\verb|hello`).diagnostics.some(d=>d.code==="unterminated_inline_verbatim"));
  check("escaped slash does not begin env",scan(String.raw`\\begin{proof}`).nodes.length===0);
+ check("psmallmatrix classified",scan(String.raw`\begin{psmallmatrix}1\end{psmallmatrix}`).nodes[0].kind==="structural");
+ check("qualified reference target",scan(String.raw`\atlasref{GT-04::thm:x}{opis}`).commands[0].value==="GT-04::thm:x");
+ check("unresolved qualified reference diagnosed",scan(String.raw`\atlasref{nieznany}{opis}`).diagnostics.some(d=>d.code==="unresolved_qualified_reference"));
  check("deterministic",JSON.stringify(scan(s))===JSON.stringify(a));
  return cases;
 }
