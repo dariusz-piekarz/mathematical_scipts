@@ -1,0 +1,24 @@
+name: Scoped CI request contract
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+      - workflow-optymalizacja-ci-2026-12-08
+    paths:
+      - 'tools/validate_ci_request.py'
+      - 'tools/test_ci_requests.py'
+      - 'tools/test_ci_routing.py'
+      - '.github/workflows/ci-request-contract.yml'
+      - '.github/workflows/algebraic-geometry-*.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify request validation against temporary Git repositories
+        run: python3 tools/test_ci_requests.py -v
+      - name: Verify routing against actual pilot workflow files
+        run: python3 tools/test_ci_routing.py -v

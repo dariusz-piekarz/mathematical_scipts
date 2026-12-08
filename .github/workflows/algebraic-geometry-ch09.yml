@@ -16,6 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow algebraic-geometry-ch09 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Verify presnop terminology across the current corpus
         run: python3 tools/normalize_polish_terminology.py --check
       - name: Run ALG-09 GAGA, Cech, Hodge and Kähler regressions
