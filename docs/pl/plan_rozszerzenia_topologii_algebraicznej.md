@@ -5,7 +5,7 @@ Stan bazowy: 32 aktywne rozdziały (AT-00–31); E3 i DG-01 odebrane dla istniej
 | Temat | Stan |
 |---|---|
 | Widma i uogólnione teorie homologii i kohomologii | AT-17 aktywny |
-| Wymierna teoria homotopii | Kandydat 32; szkic 7/7, audyt naprawczy 7/7, pierwsza i druga stabilizacja 29/29 jednostek (7/7 sekcji), sceptyczny odbiór 29/29 (7/7 sekcji), teoria 2+1 domknięta, pierwszy odbiór przykładów 7/7, sceptyczny 0/7 |
+| Wymierna teoria homotopii | Kandydat 32; szkic 7/7, audyt naprawczy 7/7, pierwsza i druga stabilizacja 29/29 jednostek (7/7 sekcji), sceptyczny odbiór 29/29 (7/7 sekcji), teoria 2+1 domknięta, pierwszy odbiór przykładów 7/7, sceptyczny 4/7 |
 | Zaawansowane ciągi spektralne i stabilne grupy homotopii | Oczekuje |
 | Homologia i kohomologia grup | Oczekuje |
 | Ekwiwariantna topologia algebraiczna | Oczekuje |
@@ -75,3 +75,6 @@ Sekcja 5: 4/4 przykładów PASS, TeX niezmieniony. Kontrola macierzowa 15 modeli
 
 ## Pierwszy niezależny odbiór przykładów, partia 2 — 08.12.2026
 Sekcje 6–7: 3/3 przykładów PASS, TeX niezmieniony. Kontrola 9 modeli, 297 wymiarów kohomologii, 200 współczynników D² oraz 11 przypadków stopni modelu Liego bez rozbieżności. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-examples-01-sections-06-07.md). Pierwszy odbiór 7/7, sceptyczny 0/7. Teoria 2+1 aktualna. Następnie sceptyczny odbiór przykładów sekcji 5. Bez CI/PDF i integracji.
+
+## Sceptyczny odbiór przykładów, partia 1 — 08.12.2026
+Sekcja 5: 4/4 przykładów PASS, TeX niezmieniony. Kontrola niezależna przez modele Liego sfer, długi ciąg homotopii rozwłóknienia nad CP^k oraz bezpośredni rachunek cykli i brzegów modelu produktu. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-examples-skeptical-01-section-05.md). Pierwszy odbiór 7/7, sceptyczny 4/7. Teoria 2+1 aktualna. Następnie trzy przykłady sekcji 6–7. Bez CI/PDF i integracji.
