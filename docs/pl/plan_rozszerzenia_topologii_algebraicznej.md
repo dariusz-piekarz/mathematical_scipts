@@ -253,3 +253,6 @@ Przeniesiono komplet raportów, aktywny blob c40d47af6909530992eb90251f72a8f6949
 
 ## AT-35 — przegląd materiałowy (09.12.2026)
 Ekwiwariantna topologia algebraiczna: [plan siedmiu sekcji i przegląd właścicieli](../../audits/algebraic_topology/2026-12-09-AT-35-material-inventory.md). Podstawowy zakres: skończone grupy, G-CW, Whitehead, Borel, kategoria orbit i Elmendorf, Bredon, Burnside/Mackey, właściwa stabilna teoria ekwiwariantna. Przegląd celowany zakończony, pełna kontrola archiwów i szczegółowych etykiet otwarta. Bez nowego TeX, CI, formalnych odbiorów i zmian aktywnego katalogu. Następnie kontrola dodatkowych właścicieli i pierwsza partia kandydata (sekcje 1–2).
+
+## AT-35 — pierwsza partia kandydata (09.12.2026)
+Sekcje 1–2/7, blob 6e6e9114afaaa16390258bd12dbc05327a2aac72, 5 dowodów, 3 przykładów, 17 etykiet. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-draft-01.md). Wprowadzono punkty stałe i orbity, homotopie, G-CW oraz ekwiwariantne twierdzenie Whiteheada jako fakt zewnętrzny. Bez CI, stabilizacji i formalnych odbiorów. Następnie sekcje 3–4: Borel i kategoria orbit.
