@@ -154,3 +154,6 @@ CI 48174589181, oba zadania PASS, artefakt 16223653550: PDF 20 stron A4, oględz
 
 ### 08.12.2026 — AZ1-02, korekta terminologiczna
 13 zamian nazw liniowości, 20a2b0cdca7c0addfdadcc11afd6a10fa4ae950c → f2c245e01972b9add1219a0def85cb523f60731e; bez zmian matematyki, etykiet i odsyłaczy. Standard terminologiczny dopisany na gałęzi kandydującej. Raport audits/complex_analysis_i/2026-12-08-AZ1-02-terminology-01.md. Zachowane odbiory merytoryczne, otwarty ponowny odbiór techniczny AZ1-02 oraz aktualnego PDF tomu. Następnie AZ1-04 po potwierdzeniu CI/PDF, nie ponawiać matematyki AZ1-01–03.
+
+### 08.12.2026 — AZ1-02, jawne kryterium Wirtingera
+Dodano wniosek i dowód kryterium punktowego i holomorficzności, z hipotezą różniczkowalności rzeczywistej i odsyłaczem do istniejącego kontrprzykładu. f2c245e01972b9add1219a0def85cb523f60731e → 1f18f8213b47507ba248a7efe6deb56025efd2e1. Raport audits/complex_analysis_i/2026-12-08-AZ1-02-wirtinger-corollary-01.md. Pozostałe źródło identyczne; otwarty punktowy odbiór 2+1 i bieżący CI/PDF, nie ponawiać odebranej teorii i przykładów. Test lokalny dostosowany.

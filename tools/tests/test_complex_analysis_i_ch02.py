@@ -38,14 +38,15 @@ class ComplexDifferentiabilityAcceptance(unittest.TestCase):
                 for p in [CHAPTER] + DEPS]
         doc = docs[0]
         self.assertEqual(doc.id, "AZ1-02")
-        self.assertEqual(len(doc.labels), 16)
-        self.assertEqual(len({label.name for label in doc.labels}), 16)
+        self.assertEqual(len(doc.labels), 17)
+        self.assertEqual(len({label.name for label in doc.labels}), 17)
+        self.assertIn("az1:cor:wirtinger-holomorphic", {label.name for label in doc.labels})
         owners = [Owner(d.id, label.name, label.entity_id)
                   for d in docs for label in d.labels]
         qualified = [ref for ref in doc.references if ref.command == "atlasref"]
         local = [ref for ref in doc.references if ref.command != "atlasref"]
         self.assertEqual(len(qualified), 8)
-        self.assertEqual(len(local), 6)
+        self.assertEqual(len(local), 8)
         for ref in qualified:
             with self.subTest(target=ref.target):
                 result = resolve(doc.id, ref.target, owners)
