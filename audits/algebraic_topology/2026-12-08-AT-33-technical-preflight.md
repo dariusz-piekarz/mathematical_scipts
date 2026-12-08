@@ -1,0 +1,5 @@
+# AT-33 — techniczny preflight (08.12.2026)
+
+Na 1ab6df0e1e566332cfcc479f8668ca7c0953d41c potwierdzono blob e3135093e817233a02e8e3ff8bfc715537e2ebfd, zgodny z odbiorem matematycznym. Wykonawczo: 54/54 unikalne etykiety, 16 proof, poprawne zagnieżdżenie środowisk, 12 zwykłych zewnętrznych celów i 3 kwalifikowane cele KAT-24 (4 wystąpienia). Katalog i książka zawierają 34 pozycje, z AT-32 i AT-33. Zachowano wcześniejszy odbiór 2+1 i 1+1. Nie zmieniano źródła.
+
+Dla AT-32 na b3103ae przebiegi 48084192617, 48084192735 i 48084192740 zakończone success. Dla AT-33 na 1ab6df0 brak push runs: trzy istniejące bramki AT nie obejmowały gałęzi integracyjnej. Dodano wyłącznie filtr tej gałęzi, bez modyfikacji logiki testów. Wyniki nowych przebiegów, odbiór PDF i formalne E3/DG-01 pozostają otwarte. Na migawce ITER6 c252e94 nadal 32 pozycje; porównanie wykazało rozbieżność 2/183 commitów. Bez scalenia i zmian formalnych rejestrów; po odbiorze AT-32 odtworzyć delty na aktualnej bazie, bez nadpisywania równoległych prac.
