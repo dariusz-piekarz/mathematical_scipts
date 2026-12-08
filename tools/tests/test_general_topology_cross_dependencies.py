@@ -47,7 +47,7 @@ def source_dependencies() -> tuple[int, int]:
 
     # Brouwer's theorem is an explicit (non-circular) external dependency.
     topo_alg = (ROOT / "chapters/pl/algebraic_topology/"
-                "19-stopien-indeks-punktu-stalego-i-twierdzenie-lefschetza.tex")
+                "20-stopien-indeks-punktu-stalego-i-twierdzenie-lefschetza.tex")
     text = topo_alg.read_text(encoding="utf-8")
     assert r"\begin{wniosek}[Twierdzenie Brouwera]" in text
     assert "thm:lefschetz-v10" in text

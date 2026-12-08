@@ -27,6 +27,60 @@ def blob(path):
     data = Path(path).read_bytes()
     return hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()
 
+def post_cutover(plan, book, out):
+    """Validate the actual migration without re-running the pre-migration inventory."""
+    paths = book["chapters"]
+    assert len(paths) == len(set(paths)) == plan["new_chapter_count"] == 32
+    assert [Path(p).name[:2] for p in paths] == [f"{i:02}" for i in range(32)]
+    assert set(paths) == {p.as_posix() for p in Path("chapters/pl/algebraic_topology").glob("*.tex")}
+    inputs = re.findall(r"\\input\{\.\./\.\./(chapters/pl/algebraic_topology/[^}]+)\}", read(book["entrypoint"]))
+    assert inputs == paths, "book entrypoint order"
+    owners = {f"TOP-{Path(p).name[:2]}": set(LABEL.findall(mask_comments(read(p)))) for p in paths}
+    candidate = plan["candidate"]
+    assert candidate["to"] in paths and not Path(candidate["from"]).exists()
+    assert set(candidate["current_label_names"]) <= owners["TOP-17"]
+    cfg = js("application/config/ALIASY_PO_SCALENIACH.json")
+    aliases = {}
+    for a in cfg.get("qualified_label_aliases", []):
+        key = (a["old_document"], a["old_label"])
+        target = (a["target_document"], a["target_label"])
+        assert key not in aliases or aliases[key] == target, ("conflicting alias", key)
+        aliases[key] = target
+    preserved = alias_count = 0
+    for row in plan["renames"]:
+        assert row["to"] in paths and not Path(row["from"]).exists(), row
+        target = row["new_document"].replace("AT-", "TOP-")
+        old = row["old_document"].replace("AT-", "TOP-")
+        for label in row["labels"]:
+            assert label in owners[target] and label not in owners[old], (target, label)
+            for prefix in ("AT-", "TOP-"):
+                key = (row["old_document"].replace("AT-", prefix), label)
+                assert aliases.get(key) == (target, label), key
+                alias_count += 1
+            preserved += 1
+    assert preserved == sum(len(r["labels"]) for r in plan["renames"]) == 201
+    assert alias_count == 402
+    registers = {}
+    for rel in ("catalog/books.json", "catalog/audit_registry.json", "catalog/example_detail_audit.json",
+                "catalog/global_detail_audit.json", "catalog/global_library_inventory.json"):
+        item = next(b for b in js(rel)["books"] if b.get("id") == "algebraic_topology")
+        regpaths = [r if isinstance(r, str) else r["path"] for r in item["chapters"]]
+        assert regpaths == paths, rel
+        registers[rel] = len(regpaths)
+    qualified = 0
+    for path in Path("chapters/pl").rglob("*.tex"):
+        for doc, label in re.findall(r"\\atlasref\s*\{(TOP-(?:1[89]|2\d|3[01]))::([^{}]+)\}", mask_comments(read(path))):
+            assert label in owners[doc], (str(path), doc, label)
+            qualified += 1
+    report = {"stage": "post_cutover_validation", "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "chapters": len(paths), "preserved_labels": preserved, "qualified_aliases": alias_count,
+              "qualified_references": qualified, "registers": registers, "errors": [],
+              "scope": "Read-only structural migration verification; no mathematical re-audit or PDF acceptance."}
+    Path(out).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="at-renumbering-preflight.json")
@@ -40,6 +94,8 @@ def main():
     paths = book["chapters"]
     errors = []
     assert len(rows)==len(by_id)==len(by_path)==14
+    if len(paths) == plan["new_chapter_count"]:
+        return post_cutover(plan, book, args.out)
     assert len(paths)==31
     assert [Path(p).name[:2] for p in paths]==[f"{i:02}" for i in range(31)]
     assert set(paths)=={p.as_posix() for p in Path("chapters/pl/algebraic_topology").glob("*.tex")}
