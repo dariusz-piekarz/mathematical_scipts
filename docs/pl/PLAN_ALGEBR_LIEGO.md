@@ -269,3 +269,7 @@ Identyfikator LIE-owner (jawna trwała nazwa zakresu, nie ID czatu). Przydział 
 ### 10 — przydział i przegląd materiałowy
 
 LIE-owner: zwalniamy ukończony przydział 09; aktywna ścieżka `chapters/pl/lie_algebras/10-reprezentacje-wagi-najwyzsze.tex`, wejściowy blob cbdce9da30a84907b545c8517044ebe78fa20455. Zakres 01–17 i wstrzymany szkic 18 bez zmian. Raport `audits/lie_algebras/2026-12-08-LIE-10-material-review.md`: sześć historycznych raportów AA-65, 5 dowodów, 3 definicje i 1 przykład identyczne; różnice tylko komentarz oraz terminologia w dwóch zdaniach. Następnie audyt naprawczy, celowane uzgodnienie zależności i stabilizacja zmienionego zakresu; bez rozszerzenia i powtarzania odebranych rachunków. E3/DG-01 10 otwarte. Brak produkcyjnego ledger, obowiązuje procedura rozdziałowa.
+
+### 10 — audyt naprawczy
+
+27 lokalnych korekt, cztery zmienione dowody, jeden zachowany dosłownie, jeden przykład doprecyzowany. Aktualny blob aafbe842a171b5055729b59ea2aa8245bd8cc24c. 10 etykiet zachowanych, 19/19 celów ref i środowiska PASS. Raport `audits/lie_algebras/2026-12-08-LIE-10-repair-and-historical-coverage.md`. Zależności LIE-02,04,05,06 potwierdzone; historycznych regresji nie powtarzano. Następnie pierwsza stabilizacja czterech zmienionych dowodów i pozostałych jednostek, pierwszy odbiór przykładu i uzgodnienie zachowanego dowodu. Manifest 10 oraz CI/PDF i formalne E3/DG-01 otwarte. Aktywny przydział LIE-owner: chapters/pl/lie_algebras/10-reprezentacje-wagi-najwyzsze.tex, blob aafbe842a171b5055729b59ea2aa8245bd8cc24c.
