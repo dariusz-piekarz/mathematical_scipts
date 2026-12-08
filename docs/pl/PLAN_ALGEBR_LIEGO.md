@@ -221,3 +221,7 @@ Odczytano cztery historyczne raporty AA-63; wejściowy blob identyczny poza kome
 ### 08 — pierwsza stabilizacja celowana
 
 Dowody 1,2,3,5 pierwszy czysty odczyt PASS (4/5); dowód 4 skorygowany (zachowanie formy Killinga przez automorfizmy wyprowadzone ze śladu), stabilizacja 0/2+1. Przykłady 1,3 pierwszy odbiór PASS (2/3); przykład 2 doprecyzowano (półprostota sl2, wektory korzeniowe), odbiór od nowa. Blob c99722dfcdc570c0ab5cd510a81f5022ef14cf40, 26/26 odsyłaczy i 7/7 zgodnych zależności. Raport `audits/lie_algebras/2026-12-08-LIE-08-targeted-stabilization-01.md`. Manifest 08 otwarty. Następnie drugi odczyt 1,2,3,5 i pierwszy czysty odczyt 4; sceptyczny odbiór przykładów 1,3 i pierwszy odczyt 2. CI 05–06 w toku. Bez dodatkowego CI.
+
+### 08 — kolejna stabilizacja celowana
+
+TeX niezmieniony, blob c99722dfcdc570c0ab5cd510a81f5022ef14cf40. Dowody 1,2,3,5 po 2/2 PASS; 4 pierwszy czysty odczyt 1/2 PASS. Przykłady 1,3 po 1+1 PASS; przykład 2 pierwszy czysty odbiór PASS. 7/7 zależności zgodnych. Raport `audits/lie_algebras/2026-12-08-LIE-08-targeted-stabilization-02.md`. Następnie drugi odczyt 4, odrębny sceptyczny odbiór 1,2,3,5 i sceptyczny odbiór przykładu 2. CI 05–06 w toku, manifest 08 i formalne E3/DG-01 otwarte.
