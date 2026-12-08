@@ -157,3 +157,6 @@ CI 48174589181, oba zadania PASS, artefakt 16223653550: PDF 20 stron A4, oględz
 
 ### 08.12.2026 — AZ1-02, jawne kryterium Wirtingera
 Dodano wniosek i dowód kryterium punktowego i holomorficzności, z hipotezą różniczkowalności rzeczywistej i odsyłaczem do istniejącego kontrprzykładu. f2c245e01972b9add1219a0def85cb523f60731e → 1f18f8213b47507ba248a7efe6deb56025efd2e1. Raport audits/complex_analysis_i/2026-12-08-AZ1-02-wirtinger-corollary-01.md. Pozostałe źródło identyczne; otwarty punktowy odbiór 2+1 i bieżący CI/PDF, nie ponawiać odebranej teorii i przykładów. Test lokalny dostosowany.
+
+### 08.12.2026 — AZ1-02, punktowy odbiór Wirtingera zakończony
+Nowy wniosek, dowód i uwaga 3/3 po 2+1, R3/S3 PASS, źródło 1f18f8213b47507ba248a7efe6deb56025efd2e1 bez zmian. Raport audits/complex_analysis_i/2026-12-08-AZ1-02-wirtinger-skeptical-01.md. CI 48177736896 PASS, PDF 20 stron, 5 zmienionych stron 6–10 obejrzane, 15 pozostałych identyczne pikselowo z poprzednim odebranym PDF. Wniosek 2.3.3 na stronie drukowanej 7; raport audits/complex_analysis_i/2026-12-08-AZ1-02-wirtinger-technical-01.md. Lokalny odbiór AZ1-01–03 aktualny, bez dodatkowego CI. Formalne rejestry i aliasy nadal centralnie otwarte. Następnie przegląd materiałowy AZ1-04 — przekształcenia Möbiusa; przydział wyłącznie drafts/pl/complex_analysis_i/04-przeksztalcenia-mobiusa.tex.
