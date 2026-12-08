@@ -109,21 +109,34 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
                     self.texts[k], r"\\" + command + r"\s*\{"
                 )
 
-    def test_ci_workflow_triggers_on_actual_chapters(self):
-        """A paired audit must execute after either reviewed chapter changes."""
+    def test_ci_workflow_tracks_reviewed_pair_and_canonical_book(self):
+        """Explicit requests replace routine chapter triggers, not audit scope."""
+        name = "algebraic-topology-audit-ch27-28"
         workflow = (
-            ROOT / ".github" / "workflows" /
-            "algebraic-topology-audit-ch27-28.yml"
+            ROOT / ".github" / "workflows" / (name + ".yml")
         ).read_text(encoding="utf-8")
+        block = re.search(
+            r"^    paths:\n((?:      - [^\n]+\n)+)", workflow, re.M
+        )
+        self.assertIsNotNone(block)
+        paths = {line.strip()[2:].strip("'\"")
+                 for line in block[1].splitlines()}
+        self.assertIn(f".github/ci-requests/{name}.json", paths)
+        self.assertIn(f".github/workflows/{name}.yml", paths)
+        self.assertIn("application/tests/test_topology_chapters_27_28.py", paths)
+        self.assertRegex(workflow, r"(?m)^  workflow_dispatch:\s*$")
+        self.assertIn(f"tools/validate_ci_request.py --workflow {name}", workflow)
         for number in ("28", "29"):
-            with self.subTest(chapter=number):
-                self.assertIn(
-                    '"chapters/pl/algebraic_topology/' + number + '-*.tex"',
-                    workflow,
-                )
-        self.assertIn('"books/pl/algebraic_topology.tex"', workflow)
+            self.assertNotIn(f"chapters/pl/algebraic_topology/{number}-*.tex", paths)
+        self.assertNotIn("books/pl/algebraic_topology.tex", paths)
         for shared_file in SHARED_FILES:
-            self.assertIn('"shared/pl/' + shared_file + '"', workflow)
+            self.assertIn(f"shared/pl/{shared_file}", paths)
+        inputs = re.findall(
+            r"\\input\{\.\./\.\./chapters/pl/algebraic_topology/([^}]+)\}",
+            workflow,
+        )
+        self.assertEqual(inputs, [p.name for p in self.paths])
+        self.assertIn("algebraic_topology.tex > audit_at_27_28.tex", workflow)
 
     def test_derived_nearby_cycles_are_notated_as_cohomology_sheaves(self):
         """Rpsi is a derived functor, not a sheaf to derive again."""
