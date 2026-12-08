@@ -4,6 +4,7 @@ on:
     branches:
       - audit-unit-model-design-2026-12-08
       - audit-unit-integration-iter6-2026-12-08
+      - audit-pilot-p1-lie07-2026-12-08
       - biblioteka-matematyczna-iteracja-6
     paths:
       - tools/audit_unit_extract.mjs
@@ -88,4 +89,42 @@ jobs:
               assert result["semantic_coverage"] == "unverified"
               assert all(u["unit_id"] is None for u in result["units"])
               print(book, len(result["units"]), "lexical occurrences;", len(result["diagnostics"]), "diagnostics")
+          PY
+
+      - name: P1 LIE-07 real resolver and handoff (read-only)
+        run: |
+          python - <<'PY'
+          import json, subprocess, tempfile
+          from pathlib import Path
+          from collections import Counter
+          rev = "239e1b7f8bd90a93fd903b602a7faf39fc46ca67"
+          catalog = json.loads(subprocess.check_output(["git","show",rev+":catalog/books.json"]))
+          paths = next(b["chapters"][:7] for b in catalog["books"] if b["id"]=="lie_algebras")
+          assert len(paths)==7 and paths[-1].endswith("07-prezentacja-serrea.tex")
+          def run(*args):
+              return json.loads(subprocess.check_output(args))
+          with tempfile.TemporaryDirectory() as td:
+              tmp = Path(td)
+              s = [run("node","tools/audit_unit_extract.mjs",".",rev,p) for p in paths]
+              chapter=s[-1]
+              assert chapter["source_blob"]=="a8dbca79570b44f821b61bdb22aeb4be0500eb20"
+              assert Counter(u["kind"] for u in chapter["units"])["proof"]==8
+              assert not chapter["diagnostics"]
+              extracts=tmp/"extracts.json"
+              extracts.write_text(json.dumps(s),encoding="utf-8")
+              bridge=run("python","tools/audit_unit_resolver_bridge.py","--ref",rev,"--extracts",str(extracts))
+              decisions=[d for d in bridge["decisions"] if d["path"]==paths[-1]]
+              assert len(decisions)==35
+              assert any(d["to"] is not None for d in decisions)
+              assert not bridge["automatic_status_changes"]
+              print("LIE-07 decisions:",json.dumps(Counter(d["reason"] for d in decisions),ensure_ascii=False))
+              for d in decisions:
+                  if d["to"] is None: print("Unresolved:",d["target"],d["reason"])
+              req={"book":"lie_algebras","chapters":[paths[-1]],"owner":"central-read-only-pilot","stage":"P1","next_step":"Owner technical acceptance; P2 only after owner coordination","plan":"docs/pl/PLAN_ALGEBR_LIEGO.md","reports":["audits/lie_algebras/2026-12-08-LIE-07-skeptical-theory-review.md"],"dependencies":paths[:-1],"blockers":["formal E3/DG-01 and owner acceptance not evaluated in P1"]}
+              f=tmp/"request.json"; f.write_text(json.dumps(req),encoding="utf-8")
+              checkpoint=run("python","tools/audit_resume.py","create","--ref",rev,"--input",str(f))
+              f.write_text(json.dumps(checkpoint),encoding="utf-8")
+              checked=run("python","tools/audit_resume.py","check","--ref",rev,"--input",str(f))
+              assert not checked["requires_reconciliation"] and not checked["write_authorized"]
+              print("Checkpoint reproduced; no write authorization.")
           PY
