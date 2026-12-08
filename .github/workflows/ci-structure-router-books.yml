@@ -1,0 +1,164 @@
+name: Scoped CI structural change router 2/3
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'books/pl/abstract_algebra.tex'
+      - 'chapters/pl/abstract_algebra/**'
+      - 'books/pl/galois_theory.tex'
+      - 'chapters/pl/galois_theory/**'
+      - 'books/pl/representation_theory.tex'
+      - 'chapters/pl/representation_theory/**'
+      - 'books/pl/lie_algebras.tex'
+      - 'chapters/pl/lie_algebras/**'
+      - 'books/pl/differential_algebra.tex'
+      - 'chapters/pl/differential_algebra/**'
+      - 'books/pl/mathematical_analysis_i.tex'
+      - 'chapters/pl/mathematical_analysis_i/**'
+      - 'books/pl/mathematical_analysis_ii.tex'
+      - 'chapters/pl/mathematical_analysis_ii/**'
+      - 'books/pl/linear_algebra.tex'
+      - 'chapters/pl/linear_algebra/**'
+      - 'books/pl/control_theory.tex'
+      - 'chapters/pl/control_theory/**'
+      - 'books/pl/general_topology.tex'
+      - 'chapters/pl/general_topology/**'
+      - 'books/pl/logic_and_set_theory.tex'
+      - 'chapters/pl/logic_and_set_theory/**'
+      - 'books/pl/model_theory.tex'
+      - 'chapters/pl/model_theory/**'
+      - 'books/pl/metamathematics.tex'
+      - 'chapters/pl/metamathematics/**'
+      - 'books/pl/nonclassical_logic.tex'
+      - 'chapters/pl/nonclassical_logic/**'
+      - 'books/pl/extended_differentiation_integration.tex'
+      - 'chapters/pl/extended_differentiation_integration/**'
+      - 'books/pl/fractional_calculus.tex'
+      - 'chapters/pl/fractional_calculus/**'
+      - 'books/pl/function_space_geometry.tex'
+      - 'chapters/pl/function_space_geometry/**'
+      - 'books/pl/measure_theory.tex'
+      - 'chapters/pl/measure_theory/**'
+      - 'books/pl/functional_analysis.tex'
+      - 'chapters/pl/functional_analysis/**'
+      - 'books/pl/operator_theory.tex'
+      - 'chapters/pl/operator_theory/**'
+      - 'books/pl/category_theory.tex'
+      - 'chapters/pl/category_theory/**'
+      - 'books/pl/probability_volume_i.tex'
+      - 'chapters/pl/probability_volume_i/**'
+      - 'books/pl/probability_volume_ii.tex'
+      - 'chapters/pl/probability_volume_ii/**'
+      - 'books/pl/probability_volume_iii.tex'
+      - 'chapters/pl/probability_volume_iii/**'
+      - 'books/pl/probability_volume_iv.tex'
+      - 'chapters/pl/probability_volume_iv/**'
+      - 'books/pl/graph_and_knot_theory.tex'
+      - 'chapters/pl/graph_and_knot_theory/**'
+      - 'catalog/books.json'
+      - 'tools/classify_ci_structure.py'
+      - 'tools/validate_ci_request.py'
+      - '.github/workflows/ci-structure-router-books.yml'
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    outputs:
+      alg: ${{ steps.structure.outputs.alg }}
+      at: ${{ steps.structure.outputs.at }}
+      dt: ${{ steps.structure.outputs.dt }}
+      fa: ${{ steps.structure.outputs.fa }}
+      me: ${{ steps.structure.outputs.me }}
+      pde: ${{ steps.structure.outputs.pde }}
+      gmt: ${{ steps.structure.outputs.gmt }}
+      ha: ${{ steps.structure.outputs.ha }}
+      aa: ${{ steps.structure.outputs.aa }}
+      tg: ${{ steps.structure.outputs.tg }}
+      tr: ${{ steps.structure.outputs.tr }}
+      lie: ${{ steps.structure.outputs.lie }}
+      da: ${{ steps.structure.outputs.da }}
+      am1: ${{ steps.structure.outputs.am1 }}
+      am2: ${{ steps.structure.outputs.am2 }}
+      al: ${{ steps.structure.outputs.al }}
+      ts: ${{ steps.structure.outputs.ts }}
+      to: ${{ steps.structure.outputs.to }}
+      lst: ${{ steps.structure.outputs.lst }}
+      mt: ${{ steps.structure.outputs.mt }}
+      mmt: ${{ steps.structure.outputs.mmt }}
+      ncl: ${{ steps.structure.outputs.ncl }}
+      rtpc: ${{ steps.structure.outputs.rtpc }}
+      frac: ${{ steps.structure.outputs.frac }}
+      fsg: ${{ steps.structure.outputs.fsg }}
+      op: ${{ steps.structure.outputs.op }}
+      cat: ${{ steps.structure.outputs.cat }}
+      rp1: ${{ steps.structure.outputs.rp1 }}
+      rp2: ${{ steps.structure.outputs.rp2 }}
+      rp3: ${{ steps.structure.outputs.rp3 }}
+      rp4: ${{ steps.structure.outputs.rp4 }}
+      gw: ${{ steps.structure.outputs.gw }}
+      dg: ${{ steps.structure.outputs.dg }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: structure
+        name: Distinguish structural changes from ordinary append or edits
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 tools/classify_ci_structure.py --before "$BEFORE" --head "$GITHUB_SHA" --output "$GITHUB_OUTPUT"
+  algebra-regressions:
+    needs: classify
+    if: needs.classify.outputs.aa == 'true' || needs.classify.outputs.tg == 'true' || needs.classify.outputs.tr == 'true' || needs.classify.outputs.lie == 'true' || needs.classify.outputs.da == 'true'
+    uses: ./.github/workflows/abstract-algebra-chapter.yml
+  algebra-books:
+    needs: classify
+    if: needs.classify.outputs.aa == 'true' || needs.classify.outputs.tg == 'true' || needs.classify.outputs.tr == 'true' || needs.classify.outputs.lie == 'true' || needs.classify.outputs.da == 'true'
+    uses: ./.github/workflows/aa-tg-validation.yml
+  differential-algebra:
+    needs: classify
+    if: needs.classify.outputs.da == 'true'
+    uses: ./.github/workflows/differential-algebra-validation.yml
+  analysis-i:
+    needs: classify
+    if: needs.classify.outputs.am1 == 'true'
+    uses: ./.github/workflows/mathematical_analysis_i.yml
+  analysis-ii:
+    needs: classify
+    if: needs.classify.outputs.am2 == 'true'
+    uses: ./.github/workflows/mathematical_analysis_ii.yml
+  linear-control:
+    needs: classify
+    if: needs.classify.outputs.al == 'true' || needs.classify.outputs.ts == 'true'
+    uses: ./.github/workflows/linear-algebra-chapter.yml
+  general-topology:
+    needs: classify
+    if: needs.classify.outputs.to == 'true'
+    uses: ./.github/workflows/general-topology-chapter.yml
+  logic:
+    needs: classify
+    if: needs.classify.outputs.lst == 'true' || needs.classify.outputs.mt == 'true' || needs.classify.outputs.mmt == 'true' || needs.classify.outputs.ncl == 'true'
+    uses: ./.github/workflows/logic-and-set-theory-chapter.yml
+  nonclassical:
+    needs: classify
+    if: needs.classify.outputs.ncl == 'true'
+    uses: ./.github/workflows/nonclassical-logic-book.yml
+  rtpc-fsg:
+    needs: classify
+    if: needs.classify.outputs.rtpc == 'true' || needs.classify.outputs.frac == 'true' || needs.classify.outputs.fsg == 'true' || needs.classify.outputs.am1 == 'true' || needs.classify.outputs.am2 == 'true' || needs.classify.outputs.me == 'true' || needs.classify.outputs.fa == 'true'
+    uses: ./.github/workflows/rtpc-fsg-validation.yml
+  operator-theory:
+    needs: classify
+    if: needs.classify.outputs.op == 'true'
+    uses: ./.github/workflows/operator-theory-book.yml
+  category-theory:
+    needs: classify
+    if: needs.classify.outputs.cat == 'true'
+    uses: ./.github/workflows/category-theory-ch00.yml
+  probability:
+    needs: classify
+    if: needs.classify.outputs.rp1 == 'true' || needs.classify.outputs.rp2 == 'true' || needs.classify.outputs.rp3 == 'true' || needs.classify.outputs.rp4 == 'true'
+    uses: ./.github/workflows/probability-xr-hyper.yml
+  graph-algorithms:
+    needs: classify
+    if: needs.classify.outputs.gw == 'true'
+    uses: ./.github/workflows/graph-and-knot-algorithms.yml

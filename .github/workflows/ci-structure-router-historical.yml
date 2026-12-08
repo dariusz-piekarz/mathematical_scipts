@@ -1,0 +1,122 @@
+name: Scoped CI structural change router 3/3
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'books/pl/graph_and_knot_theory.tex'
+      - 'chapters/pl/graph_and_knot_theory/**'
+      - 'books/pl/algebraic_topology.tex'
+      - 'chapters/pl/algebraic_topology/**'
+      - 'books/pl/differential_geometry_and_topology.tex'
+      - 'chapters/pl/differential_geometry_and_topology/**'
+      - 'books/pl/operator_theory.tex'
+      - 'chapters/pl/operator_theory/**'
+      - 'books/pl/algebraic_geometry*.tex'
+      - 'chapters/pl/algebraic_geometry/**'
+      - 'catalog/books.json'
+      - 'tools/classify_ci_structure.py'
+      - 'tools/validate_ci_request.py'
+      - '.github/workflows/ci-structure-router-historical.yml'
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    outputs:
+      alg: ${{ steps.structure.outputs.alg }}
+      at: ${{ steps.structure.outputs.at }}
+      dt: ${{ steps.structure.outputs.dt }}
+      fa: ${{ steps.structure.outputs.fa }}
+      me: ${{ steps.structure.outputs.me }}
+      pde: ${{ steps.structure.outputs.pde }}
+      gmt: ${{ steps.structure.outputs.gmt }}
+      ha: ${{ steps.structure.outputs.ha }}
+      aa: ${{ steps.structure.outputs.aa }}
+      tg: ${{ steps.structure.outputs.tg }}
+      tr: ${{ steps.structure.outputs.tr }}
+      lie: ${{ steps.structure.outputs.lie }}
+      da: ${{ steps.structure.outputs.da }}
+      am1: ${{ steps.structure.outputs.am1 }}
+      am2: ${{ steps.structure.outputs.am2 }}
+      al: ${{ steps.structure.outputs.al }}
+      ts: ${{ steps.structure.outputs.ts }}
+      to: ${{ steps.structure.outputs.to }}
+      lst: ${{ steps.structure.outputs.lst }}
+      mt: ${{ steps.structure.outputs.mt }}
+      mmt: ${{ steps.structure.outputs.mmt }}
+      ncl: ${{ steps.structure.outputs.ncl }}
+      rtpc: ${{ steps.structure.outputs.rtpc }}
+      frac: ${{ steps.structure.outputs.frac }}
+      fsg: ${{ steps.structure.outputs.fsg }}
+      op: ${{ steps.structure.outputs.op }}
+      cat: ${{ steps.structure.outputs.cat }}
+      rp1: ${{ steps.structure.outputs.rp1 }}
+      rp2: ${{ steps.structure.outputs.rp2 }}
+      rp3: ${{ steps.structure.outputs.rp3 }}
+      rp4: ${{ steps.structure.outputs.rp4 }}
+      gw: ${{ steps.structure.outputs.gw }}
+      dg: ${{ steps.structure.outputs.dg }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: structure
+        name: Distinguish structural changes from ordinary append or edits
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 tools/classify_ci_structure.py --before "$BEFORE" --head "$GITHUB_SHA" --output "$GITHUB_OUTPUT"
+  graph-global:
+    needs: classify
+    if: needs.classify.outputs.gw == 'true'
+    uses: ./.github/workflows/graph-and-knot-global-audit.yml
+  historical-1:
+    needs: classify
+    if: needs.classify.outputs.at == 'true' || needs.classify.outputs.dg == 'true'
+    uses: ./.github/workflows/paired-at-dg-cohomology-homology-audit.yml
+  historical-2:
+    needs: classify
+    if: needs.classify.outputs.at == 'true' || needs.classify.outputs.dg == 'true'
+    uses: ./.github/workflows/paired-at-dg-duality-characteristic-audit.yml
+  historical-3:
+    needs: classify
+    if: needs.classify.outputs.at == 'true' || needs.classify.outputs.dg == 'true'
+    uses: ./.github/workflows/paired-at-dg-euler-index-boundary-audit.yml
+  historical-4:
+    needs: classify
+    if: needs.classify.outputs.at == 'true' || needs.classify.outputs.dg == 'true'
+    uses: ./.github/workflows/paired-at-dg-higher-homotopy-hurewicz-audit.yml
+  historical-5:
+    needs: classify
+    if: needs.classify.outputs.at == 'true' || needs.classify.outputs.dg == 'true'
+    uses: ./.github/workflows/paired-at-dg-homotopy-homology-audit.yml
+  historical-6:
+    needs: classify
+    if: needs.classify.outputs.at == 'true' || needs.classify.outputs.dg == 'true'
+    uses: ./.github/workflows/paired-at-dg-morse-homology-audit.yml
+  historical-7:
+    needs: classify
+    if: needs.classify.outputs.at == 'true' || needs.classify.outputs.dg == 'true'
+    uses: ./.github/workflows/paired-at-dg-pontryagin-thom-cobordism-audit.yml
+  historical-8:
+    needs: classify
+    if: needs.classify.outputs.op == 'true'
+    uses: ./.github/workflows/functional-analysis-ch29.yml
+  historical-9:
+    needs: classify
+    if: needs.classify.outputs.op == 'true'
+    uses: ./.github/workflows/functional-analysis-ch30.yml
+  historical-10:
+    needs: classify
+    if: needs.classify.outputs.op == 'true'
+    uses: ./.github/workflows/functional-analysis-ch31.yml
+  historical-11:
+    needs: classify
+    if: needs.classify.outputs.op == 'true'
+    uses: ./.github/workflows/functional-analysis-ch32.yml
+  historical-12:
+    needs: classify
+    if: needs.classify.outputs.op == 'true'
+    uses: ./.github/workflows/functional-analysis-ch33.yml
+  historical-13:
+    needs: classify
+    if: needs.classify.outputs.alg == 'true' || needs.classify.outputs.at == 'true' || needs.classify.outputs.dg == 'true'
+    uses: ./.github/workflows/global-geometry-topology-audit.yml
