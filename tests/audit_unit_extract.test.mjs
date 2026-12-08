@@ -1,0 +1,77 @@
+#!/usr/bin/env node
+// Execution-level acceptance, independent of the lexical self-tests.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { extract, selfTest } from '../tools/audit_unit_extract.mjs';
+
+const root=process.argv[2]??'.';
+const ref=process.argv[3]??'HEAD';
+const git=(cwd,...args)=>execFileSync('git',['-C',cwd,...args],{maxBuffer:64*1024*1024});
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const pilot=[
+ ['chapters/pl/abstract_algebra/01-grupy-podgrupy-i-grupy-cykliczne.tex','8e88435871d142f1c49fdb1c663c13fb8cba3c76',12],
+ ['chapters/pl/mathematical_analysis_i/01-konstrukcja-systemow-liczbowych.tex','75488e7e0ab4f72fe260628ad1c234bcd0c36f78',16],
+ ['chapters/pl/algebraic_topology/01-jezyk-i-podstawowe-konstrukcje-topologiczne.tex','0105de9aa9e49163ae1c6035e6f41b8c7fb2cf90',4]
+];
+function verify(root,ref,path){
+ const a=extract(root,ref,path), b=extract(root,ref,path);
+ assert.deepEqual(a,b);
+ assert.equal(a.semantic_coverage,'unverified');
+ assert.match(a.revision,/^[0-9a-f]{40,64}$/);
+ const raw=git(root,'show',a.revision+':'+path);
+ assert.equal(a.source_bytes,raw.length);
+ assert.equal(a.source_blob,git(root,'rev-parse',a.revision+':'+path).toString().trim());
+ let end=0;
+ for(const s of a.segments){
+  assert.equal(s.range_bytes[0],end);
+  assert.ok(s.range_bytes[1]>end);
+  end=s.range_bytes[1];
+ }
+ assert.equal(end,raw.length);
+ const ids=new Set(a.units.map(u=>u.occurrence_id));
+ assert.equal(ids.size,a.units.length);
+ for(const u of a.units){
+  assert.equal(u.content_sha256,sha(raw.subarray(...u.range_bytes)));
+  assert.equal(u.unit_id,null);
+  assert.equal(u.owner_result_id,null);
+  if(u.parent_occurrence!==null)assert.ok(ids.has(u.parent_occurrence));
+ }
+ return a;
+}
+for(const [path,blob,count] of pilot){
+ const a=verify(root,ref,path);
+ // Frozen pilot expectations only; newer source versions need new evidence.
+ assert.equal(a.source_blob,blob);
+ assert.equal(a.units.filter(u=>u.kind==='proof').length,count);
+ if(path.includes('algebraic_topology'))assert.ok(a.commands.some(c=>c.command==='atlasref'&&c.value==='KAT-07::def:pushout'));
+ console.log(JSON.stringify({path,blob,bytes:a.source_bytes,units:a.units.length,diagnostics:a.diagnostics.length,proofs:count}));
+}
+const temp=mkdtempSync(join(tmpdir(),'atlas-extractor-'));
+try{
+ git(temp,'init','-q');
+ git(temp,'config','user.name','Extractor test');
+ git(temp,'config','user.email','extractor@example.invalid');
+ mkdirSync(join(temp,'catalog')); mkdirSync(join(temp,'chapters'));
+ const p='chapters/test.tex';
+ writeFileSync(join(temp,'catalog/books.json'),JSON.stringify({books:[{id:'test',chapters:[p]}]}));
+ const old=String.raw`Zażółć 😀
+\begin{lemat}\label{x} teza\end{lemat}
+\begin{proof}stary dowód\end{proof}
+`;
+ writeFileSync(join(temp,p),old);
+ git(temp,'add','.');git(temp,'commit','-qm','first');
+ const rev=git(temp,'rev-parse','HEAD').toString().trim();
+ writeFileSync(join(temp,p),old.replace('stary','nowy'));
+ git(temp,'add','.');git(temp,'commit','-qm','second');
+ const a=verify(temp,rev,p), b=verify(temp,'HEAD',p);
+ assert.equal(a.units[0].content_sha256,b.units[0].content_sha256);
+ assert.notEqual(a.units[1].content_sha256,b.units[1].content_sha256);
+ assert.notEqual(a.revision,b.revision);
+ assert.throws(()=>extract(temp,'HEAD','not-catalogued.tex'));
+ console.log('Temporary Git fixture: PASS');
+}finally{rmSync(temp,{recursive:true,force:true});}
+console.log('Lexical self-tests:',selfTest().length);
