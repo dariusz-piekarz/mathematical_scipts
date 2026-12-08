@@ -9,6 +9,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "application"))
+sys.path.insert(0, str(ROOT / "tools"))
+from audit_algebraic_topology_global import chapter_sequence_errors
 from backend.latex_parser import build_database, read_curated_aliases
 
 def main():
@@ -21,8 +23,14 @@ def main():
         with closing(sqlite3.connect(db)) as con:
             con.row_factory = sqlite3.Row
             documents = {r[0] for r in con.execute("SELECT id FROM documents")}
-            top = {f"TOP-{i:02d}" for i in range(32)}
-            assert top == {d for d in documents if d.startswith("TOP-")}
+            catalog = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))
+            books = [b for b in catalog["books"] if b["id"] == "algebraic_topology"]
+            assert len(books) == 1, "unique AT catalogue entry"
+            paths = books[0]["chapters"]
+            sequence_errors = chapter_sequence_errors(ROOT, paths)
+            assert not sequence_errors, sequence_errors
+            top = {f"TOP-{i:02d}" for i in range(len(paths))}
+            assert top == {d for d in documents if d.startswith("TOP-")}, "AT catalogue/index mismatch"
             owners = {}
             for row in con.execute("SELECT document_id,name,entity_id FROM label_occurrences"):
                 owners.setdefault(row["name"], {})[row["document_id"]] = row["entity_id"]

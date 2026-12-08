@@ -7,7 +7,7 @@ import json
 import re
 import subprocess
 from pathlib import Path
-from audit_algebraic_topology_global import mask_comments
+from audit_algebraic_topology_global import mask_comments, chapter_sequence_errors
 
 PLAN = "catalog/algebraic_topology_renumbering_preflight.json"
 LABEL = re.compile(r"\\label\s*\{([^{}]+)\}")
@@ -30,9 +30,9 @@ def blob(path):
 def post_cutover(plan, book, out):
     """Validate the actual migration without re-running the pre-migration inventory."""
     paths = book["chapters"]
-    assert len(paths) == len(set(paths)) == plan["new_chapter_count"] == 32
-    assert [Path(p).name[:2] for p in paths] == [f"{i:02}" for i in range(32)]
-    assert set(paths) == {p.as_posix() for p in Path("chapters/pl/algebraic_topology").glob("*.tex")}
+    assert plan["new_chapter_count"] == 32, "historical AT-17 migration size"
+    sequence_errors = chapter_sequence_errors(Path.cwd(), paths, minimum=plan["new_chapter_count"])
+    assert not sequence_errors, sequence_errors
     inputs = re.findall(r"\\input\{\.\./\.\./(chapters/pl/algebraic_topology/[^}]+)\}", read(book["entrypoint"]))
     assert inputs == paths, "book entrypoint order"
     owners = {f"TOP-{Path(p).name[:2]}": set(LABEL.findall(mask_comments(read(p)))) for p in paths}
@@ -69,8 +69,10 @@ def post_cutover(plan, book, out):
         registers[rel] = len(regpaths)
     qualified = 0
     for path in Path("chapters/pl").rglob("*.tex"):
-        for doc, label in re.findall(r"\\atlasref\s*\{(TOP-(?:1[89]|2\d|3[01]))::([^{}]+)\}", mask_comments(read(path))):
-            assert label in owners[doc], (str(path), doc, label)
+        for doc, label in re.findall(r"\\atlasref\s*\{(TOP-\d{2,})::([^{}]+)\}", mask_comments(read(path))):
+            if int(doc[4:]) < 18:
+                continue  # preserve the historical migration endpoint scope
+            assert doc in owners and label in owners[doc], (str(path), doc, label)
             qualified += 1
     report = {"stage": "post_cutover_validation", "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
               "chapters": len(paths), "preserved_labels": preserved, "qualified_aliases": alias_count,
@@ -94,7 +96,7 @@ def main():
     paths = book["chapters"]
     errors = []
     assert len(rows)==len(by_id)==len(by_path)==14
-    if len(paths) == plan["new_chapter_count"]:
+    if len(paths) >= plan["new_chapter_count"]:
         return post_cutover(plan, book, args.out)
     assert len(paths)==31
     assert [Path(p).name[:2] for p in paths]==[f"{i:02}" for i in range(31)]
