@@ -6,7 +6,27 @@ import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 const LEDGER='catalog/work_assignments.json';
 
+function validateState(state,snapshot){
+ if(state.schema_version!==1||!Array.isArray(state.active)||!Number.isSafeInteger(state.generation)||state.generation<0)throw Error("invalid state");
+ const ids=new Set(),paths=new Set();
+ for(const a of state.active){
+  if(typeof a.id!=="string"||!a.id.trim()||typeof a.owner!=="string"||!a.owner.trim()||
+     typeof a.book!=="string"||!a.book.trim()||ids.has(a.id)||!Array.isArray(a.paths)||!a.paths.length)throw Error("invalid active assignment");
+  ids.add(a.id);
+  if(![a.chapters,a.new_chapters,a.files].every(Array.isArray)||
+     JSON.stringify([...a.paths].sort())!==JSON.stringify([...a.chapters,...a.new_chapters,...a.files].sort())||
+     !a.files.includes(a.plan))throw Error("invalid active scope classification");
+  for(const p of a.paths){
+   if(typeof p!=="string"||!p||p.startsWith("/")||p.includes("\\")||p.split("/").some(s=>!s||s==="."||s==="..")||p.startsWith(".git/")||p===snapshot.ledger_path||paths.has(p))throw Error("overlapping or invalid active scope");
+   paths.add(p);
+  }
+  if(a.book!=="infrastructure"&&!snapshot.books.includes(a.book))throw Error("unknown active book");
+  if(a.book==="infrastructure"&&(a.chapters.length||a.new_chapters.length))throw Error("invalid infrastructure scope");
+  if(a.files.some(p=>p.startsWith("chapters/pl/")))throw Error("chapter disguised as extra file");
+ }
+}
 function transition(state, request, snapshot){
+ validateState(state,snapshot);
  const fail=m=>{throw Error(m)};
  const str=(v,n)=>{if(typeof v!=="string"||!v.trim())fail("invalid "+n);return v};
  const path=p=>{str(p,"path");if(p.startsWith("/")||p.includes("\\")||p.split("/").some(s=>!s||s==="."||s==="..")||p.startsWith(".git/"))fail("invalid path "+p);return p};
@@ -52,14 +72,20 @@ function transition(state, request, snapshot){
 }
 
 function preflight(state, request, snapshot){
+ validateState(state,snapshot);
  if(request.expected_revision!==snapshot.revision||request.expected_generation!==state.generation)throw Error("stale revision or generation");
  const a=state.active.find(a=>a.id===request.id);
  if(!a||a.owner!==request.actor)throw Error("assignment owner mismatch");
  const paths=request.changed_paths;
  if(!Array.isArray(paths)||!paths.length||new Set(paths).size!==paths.length)throw Error("invalid changed paths");
  const outside=paths.filter(p=>!a.paths.includes(p)||p===snapshot.ledger_path);
+ const ownerConflicts=[...a.chapters,...a.new_chapters].filter(p=>{
+  const owner=snapshot.chapter_owners[p];
+  if(a.chapters.includes(p))return owner!==a.book;
+  return owner!==undefined&&owner!==a.book;
+ });
  const stale=paths.filter(p=>!Object.hasOwn(request.expected_blobs,p)||request.expected_blobs[p] !== (snapshot.blobs[p]??null));
- return {revision:snapshot.revision,generation:state.generation,assignment:a.id,outside_scope:outside,stale_paths:stale,conflict_free:outside.length===0&&stale.length===0,write_authorized:false,publication:"requires_current_head_and_non_forced_fast_forward",limitations:"Only declared exact paths; shared registry writes need a separate exclusive assignment. No remote lock or identity authentication."};
+ return {revision:snapshot.revision,generation:state.generation,assignment:a.id,outside_scope:outside,stale_paths:stale,owner_conflicts:ownerConflicts,conflict_free:outside.length===0&&stale.length===0&&ownerConflicts.length===0,write_authorized:false,publication:"requires_current_head_and_non_forced_fast_forward",limitations:"Only declared exact paths; shared registry writes need a separate exclusive assignment. No remote lock or identity authentication."};
 }
 
 function selfTest(){
@@ -86,6 +112,8 @@ function selfTest(){
  check("outside scope",!preflight(a,{...pre,changed_paths:["registry.json"],expected_blobs:{"registry.json":"c"}},s).conflict_free);
  check("ledger cannot be written through content",!preflight(a,{...pre,changed_paths:[ledger],expected_blobs:{[ledger]:null}},s).conflict_free);
  throws("duplicate active state",()=>transition({...a,active:[...a.active,...a.active]},hand,s));
+ throws("preflight rejects invalid ledger",()=>preflight({...a,active:[...a.active,...a.active]},pre,s));
+ check("catalog migration blocks editing",!preflight(a,pre,{...s,chapter_owners:{[p]:"at"}}).conflict_free);
  check("deterministic",JSON.stringify(transition(empty,req,s))===JSON.stringify(a));
  return cases;
 }
