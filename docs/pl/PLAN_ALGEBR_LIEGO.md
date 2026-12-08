@@ -137,3 +137,7 @@ TeX niezmieniony, blob c498caed461e9f0c01ed6887e63662e202aeb441. Odrębny scepty
 ### 03 — rewalidacja terminologiczna
 
 Bramka 48080669708 FAIL (jedno REVIEW LIE-03:375, słowo „włączyć”). Manifesty i regresje PASS w 48080669699. Korekta wyłącznie leksykalna, blob c498caed461e9f0c01ed6887e63662e202aeb441 → 334c2d2d6a020b6157a8b7b0a584ccf5becfe49e, manifest 38563 bajtów, SHA-256 40ce66e43437a9c4366f2752ddc38dc8d04f157d6ee1a0d7a6bff39b29b8200c. Odbiory 2+1 i 1+1 zachowane. Raport `audits/lie_algebras/2026-12-08-LIE-03-terminology-revalidation.md`. Nowe CI/PDF i formalne E3/DG-01 otwarte; przydział 03 zachowany.
+
+### 03 — odbiór techniczny i formalny
+
+Źródło 334c2d2d6a020b6157a8b7b0a584ccf5becfe49e, sześć zależności zgodnych. CI 48081701674 PASS, 48081701416 i 48081701294 PASS. Artefakt 16175738916, revision c1f1e1131bcde795554632d9b162b6f748e8b850, PDF 95 stron; fizyczne 24–32 obejrzane. Formalne E3 i DG-01 odebrane. Globalne bramki osobne: 48081701395 FAIL (manifest TS), 48081701435 FAIL (regresje ALG i DT/AF), aplikacja 48081701479 w toku w chwili odczytu. Nie ingerowano w inne skrypty. Raport `audits/lie_algebras/2026-12-08-LIE-03-technical-acceptance.md`. Zwalniamy przydział 03; następny przydział 04 — przegląd materiału i historycznego pokrycia, bez ponawiania zgodnych audytów. Rozdział 18 nadal w szkicu.
