@@ -63,3 +63,7 @@ Odczyt 6/6 sekcji, 9/9 dowodów i 2/2 przykładów, bez zmian TeX-u. Blob 345bb9
 ### Druga stabilizacja 18 i sceptyczny odbiór przykładów
 
 Odczyt całej teorii (9/9 dowodów i jednostki poza proof), odrębny sceptyczny odbiór 2/2 przykładów. TeX niezmieniony, blob 345bb948899fe7f5afeb6530775abd174b14824d, 8/8 zależności zgodnych. Raport: `audits/lie_algebras/2026-12-08-LIE-18-stabilization-02.md` (commit dc39226814d0daf68ede3e3a22f364ceb27bf2f9). Stabilizacja teorii 2/2; przykłady 1+1 zakończone merytorycznie, bez ponawiania rachunków. Kontrola statyczna 25/25 celów, 15 etykiet i środowiska PASS. Pozostaje sceptyczny odbiór teorii, integracja, importy AL/AA, CI/PDF i formalne statusy E3/DG-01. Następnie odrębny sceptyczny odbiór teorii; nie ponawiać odebranych przykładów.
+
+### Sceptyczny odbiór teorii 18
+
+Odrębny odczyt 9/9 dowodów i wszystkich jednostek teoretycznych poza proof, bez koniecznych korekt. TeX niezmieniony, blob 345bb948899fe7f5afeb6530775abd174b14824d; 8/8 bezpośrednich zależności zgodnych. Raport: `audits/lie_algebras/2026-12-08-LIE-18-skeptical-theory-review.md` (commit 5b49262536cbf599af7ff8e2d1694c6a94d0a823). Teoria 2+1 i przykłady 1+1 zakończone merytorycznie; nie powtarzać audytów zgodnych źródeł. Kontrola statyczna 25/25 celów odsyłaczy, 15 etykiet, środowiska PASS. Aktywny przydział 18 zachowany. Następny krok: integracja rozdziału 18, katalog i manifest, importy AA/AL, lokalne CI i kontrola PDF, następnie formalne E3/DG-01. Dotychczasowe 01–17 bez zmian.
