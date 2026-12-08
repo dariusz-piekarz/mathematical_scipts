@@ -4,9 +4,8 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - "chapters/pl/algebraic_topology/01-jezyk-i-podstawowe-konstrukcje-topologiczne.tex"
-      - "chapters/pl/algebraic_topology/02-podstawy-algebry-abstrakcyjnej-grupy-pierscienie-i-moduly.tex"
-      - ".github/workflows/algebraic-topology-audit-ch01-02.yml"
+      - '.github/workflows/algebraic-topology-audit-ch01-02.yml'
+      - '.github/ci-requests/algebraic-topology-audit-ch01-02.json'
   workflow_dispatch:
 
 jobs:
@@ -14,6 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow algebraic-topology-audit-ch01-02 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Install LaTeX dependencies
         run: |
           sudo apt-get update -qq

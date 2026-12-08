@@ -4,13 +4,20 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - "books/pl/algebraic_topology.tex"
-      - "chapters/pl/algebraic_topology/**"
-      - "shared/pl/**"
-      - "catalog/books.json"
-      - "tools/audit_algebraic_topology_global.py"
-      - "application/tests/test_topology*.py"
-      - ".github/workflows/algebraic-topology-global-audit.yml"
+      - '.github/workflows/algebraic-topology-global-audit.yml'
+      - '.github/ci-requests/algebraic-topology-global-audit.json'
+      - 'shared/pl/**'
+      - 'tools/audit_algebraic_topology_global.py'
+      - 'application/tests/test_topology*.py'
+      - 'latex/pl/**'
+      - 'application/config/preambles/**'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'application/backend/latex_parser.py'
+      - 'application/backend/generator.py'
+      - 'catalog/iteration_6_chapter_renames.json'
+      - 'catalog/algebraic_topology_renumbering_preflight.json'
+      - 'tools/audit_chapter_dependencies.py'
+      - 'tools/tests/test_audit_chapter_dependencies.py'
   workflow_dispatch:
 
 jobs:
@@ -19,6 +26,11 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow algebraic-topology-global-audit --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Source-wide structural, label, duplication and terminology audit
         run: |
           mkdir -p audits/generated

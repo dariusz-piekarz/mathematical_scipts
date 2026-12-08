@@ -4,18 +4,16 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - "chapters/pl/algebraic_topology/29-*.tex"
-      - "chapters/pl/algebraic_topology/30-*.tex"
-      - "books/pl/algebraic_topology.tex"
-      - "chapters/pl/differential_geometry_and_topology/01-*.tex"
-      - "chapters/pl/differential_geometry_and_topology/03-*.tex"
-      - "chapters/pl/differential_geometry_and_topology/15-*.tex"
-      - "chapters/pl/differential_geometry_and_topology/16-*.tex"
-      - "application/tests/test_topology_chapters_29_30.py"
-      - "shared/pl/slabe_twierdzenie_lefschetza.tex"
-      - "shared/pl/rozdmuchanie_punktu_normalna.tex"
-      - "shared/pl/rozdmuchanie_punktu_kohomologia.tex"
-      - ".github/workflows/algebraic-topology-audit-ch29-30.yml"
+      - '.github/workflows/algebraic-topology-audit-ch29-30.yml'
+      - '.github/ci-requests/algebraic-topology-audit-ch29-30.json'
+      - 'chapters/pl/differential_geometry_and_topology/01-*.tex'
+      - 'chapters/pl/differential_geometry_and_topology/03-*.tex'
+      - 'chapters/pl/differential_geometry_and_topology/15-*.tex'
+      - 'chapters/pl/differential_geometry_and_topology/16-*.tex'
+      - 'application/tests/test_topology_chapters_29_30.py'
+      - 'shared/pl/slabe_twierdzenie_lefschetza.tex'
+      - 'shared/pl/rozdmuchanie_punktu_normalna.tex'
+      - 'shared/pl/rozdmuchanie_punktu_kohomologia.tex'
   workflow_dispatch:
 
 jobs:
@@ -23,6 +21,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow algebraic-topology-audit-ch29-30 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Mathematical and structural regression tests
         run: python3 -m unittest discover -s application/tests -p 'test_topology_chapters_29_30.py' -v
       - name: Install LaTeX and PDF inspection utilities

@@ -4,30 +4,9 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - "chapters/pl/algebraic_topology/01-*.tex"
-      - "chapters/pl/algebraic_topology/02-*.tex"
-      - "chapters/pl/algebraic_topology/03-*.tex"
-      - "chapters/pl/algebraic_topology/04-*.tex"
-      - "chapters/pl/algebraic_topology/05-*.tex"
-      - "chapters/pl/algebraic_topology/06-*.tex"
-      - "chapters/pl/algebraic_topology/07-*.tex"
-      - "chapters/pl/algebraic_topology/08-*.tex"
-      - "chapters/pl/algebraic_topology/09-*.tex"
-      - "chapters/pl/algebraic_topology/10-*.tex"
-      - "chapters/pl/algebraic_topology/11-*.tex"
-      - "chapters/pl/algebraic_topology/12-*.tex"
-      - "chapters/pl/algebraic_topology/13-*.tex"
-      - "chapters/pl/algebraic_topology/14-*.tex"
-      - "chapters/pl/algebraic_topology/15-*.tex"
-      - "chapters/pl/algebraic_topology/16-*.tex"
-      - "chapters/pl/algebraic_topology/17-*.tex"
-      - "chapters/pl/algebraic_topology/18-*.tex"
-      - "chapters/pl/algebraic_topology/19-*.tex"
-      - "chapters/pl/algebraic_topology/20-*.tex"
-      - "chapters/pl/algebraic_topology/21-*.tex"
-      - "chapters/pl/algebraic_topology/22-*.tex"
-      - "application/tests/test_topology_chapters_21_22.py"
-      - ".github/workflows/algebraic-topology-audit-ch21-22.yml"
+      - '.github/workflows/algebraic-topology-audit-ch21-22.yml'
+      - '.github/ci-requests/algebraic-topology-audit-ch21-22.json'
+      - 'application/tests/test_topology_chapters_21_22.py'
   workflow_dispatch:
 
 jobs:
@@ -35,6 +14,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow algebraic-topology-audit-ch21-22 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Install LaTeX and PDF inspection utilities
         run: |
           sudo apt-get update -qq
@@ -109,6 +93,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow algebraic-topology-audit-ch21-22 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"

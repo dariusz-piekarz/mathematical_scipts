@@ -1,14 +1,19 @@
-"""Static routing contract for the ALG pilot, not a GitHub Actions emulator."""
+"""Static routing contract for the ALG and AT pilot, not a GitHub Actions emulator."""
 from pathlib import Path
 import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS = ROOT / ".github/workflows"
-NAMES = [
+ALG_NAMES = [
     f"algebraic-geometry-ch{i:02d}{'-draft' if 11 <= i <= 14 else ''}"
     for i in range(25)
 ] + ["algebraic-geometry-global-audit", "algebraic-geometry-final-acceptance"]
+AT_NAMES = [
+    f"algebraic-topology-audit-ch{i:02d}-{i+1:02d}"
+    for i in range(1, 31, 2)
+] + ["algebraic-topology-global-audit"]
+NAMES = ALG_NAMES + AT_NAMES
 
 
 def paths_for(source):
@@ -44,6 +49,8 @@ class RoutingTests(unittest.TestCase):
     def test_no_routine_source_or_report_trigger(self):
         for path in ["chapters/pl/algebraic_geometry/24-example.tex",
                      "books/pl/algebraic_geometry_volume_iii.tex",
+                     "chapters/pl/algebraic_topology/30-example.tex",
+                     "books/pl/algebraic_topology.tex",
                      "catalog/global_detail_audit.json",
                      "audits/global/example.md"]:
             with self.subTest(path=path):
@@ -57,6 +64,21 @@ class RoutingTests(unittest.TestCase):
                      "catalog/iteration_6_chapter_renames.json"]:
             with self.subTest(path=path):
                 self.assertIn(final, self.routes(path))
+                self.assertIn("algebraic-topology-global-audit", self.routes(path))
+
+    def test_at_cross_book_dependencies(self):
+        for path in ["chapters/pl/differential_geometry_and_topology/01-example.tex",
+                     "chapters/pl/differential_geometry_and_topology/03-example.tex",
+                     "chapters/pl/differential_geometry_and_topology/15-example.tex",
+                     "chapters/pl/differential_geometry_and_topology/16-example.tex"]:
+            with self.subTest(path=path):
+                self.assertIn("algebraic-topology-audit-ch29-30", self.routes(path))
+        self.assertIn("algebraic-topology-audit-ch19-20", self.routes("tools/check_at20_morse_listing.py"))
+        self.assertIn("algebraic-topology-global-audit", self.routes("catalog/algebraic_topology_renumbering_preflight.json"))
+        for i in range(3, 31, 2):
+            with self.subTest(chapter=i):
+                self.assertIn(f"algebraic-topology-audit-ch{i:02d}-{i+1:02d}",
+                              self.routes(f"application/tests/test_topology_chapters_{i:02d}_{i+1:02d}.py"))
 
     def test_gate_in_every_checkout(self):
         for name, source in self.sources.items():

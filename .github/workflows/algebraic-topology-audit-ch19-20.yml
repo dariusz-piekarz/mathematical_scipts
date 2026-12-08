@@ -4,11 +4,10 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - "chapters/pl/algebraic_topology/19-*.tex"
-      - "chapters/pl/algebraic_topology/20-*.tex"
-      - "application/tests/test_topology_chapters_19_20.py"
-      - "tools/check_at20_morse_listing.py"
-      - ".github/workflows/algebraic-topology-audit-ch19-20.yml"
+      - '.github/workflows/algebraic-topology-audit-ch19-20.yml'
+      - '.github/ci-requests/algebraic-topology-audit-ch19-20.json'
+      - 'application/tests/test_topology_chapters_19_20.py'
+      - 'tools/check_at20_morse_listing.py'
   workflow_dispatch:
 
 jobs:
@@ -16,6 +15,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow algebraic-topology-audit-ch19-20 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Install LaTeX and PDF inspection utilities
         run: |
           sudo apt-get update -qq
@@ -86,6 +90,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow algebraic-topology-audit-ch19-20 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

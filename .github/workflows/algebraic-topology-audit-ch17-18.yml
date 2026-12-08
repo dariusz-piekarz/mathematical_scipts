@@ -4,10 +4,9 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - "chapters/pl/algebraic_topology/17-*.tex"
-      - "chapters/pl/algebraic_topology/18-*.tex"
-      - "application/tests/test_topology_chapters_17_18.py"
-      - ".github/workflows/algebraic-topology-audit-ch17-18.yml"
+      - '.github/workflows/algebraic-topology-audit-ch17-18.yml'
+      - '.github/ci-requests/algebraic-topology-audit-ch17-18.json'
+      - 'application/tests/test_topology_chapters_17_18.py'
   workflow_dispatch:
 
 jobs:
@@ -15,6 +14,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow algebraic-topology-audit-ch17-18 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Install LaTeX and PDF inspection utilities
         run: |
           sudo apt-get update -qq
