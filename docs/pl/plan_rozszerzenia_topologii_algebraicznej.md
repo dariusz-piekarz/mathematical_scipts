@@ -5,7 +5,7 @@ Stan bazowy: 32 aktywne rozdziały (AT-00–31); E3 i DG-01 odebrane dla istniej
 | Temat | Stan |
 |---|---|
 | Widma i uogólnione teorie homologii i kohomologii | AT-17 aktywny |
-| Wymierna teoria homotopii | Kandydat 32; szkic 7/7, audyt naprawczy 3/7 |
+| Wymierna teoria homotopii | Kandydat 32; szkic 7/7, audyt naprawczy 5/7 |
 | Zaawansowane ciągi spektralne i stabilne grupy homotopii | Oczekuje |
 | Homologia i kohomologia grup | Oczekuje |
 | Ekwiwariantna topologia algebraiczna | Oczekuje |
@@ -34,3 +34,6 @@ Punkt odniesienia: 48c468dbe0b25bbbb20db83dcef8a80f7787d6ad. Sprawdzono nazwy i 
 
 ## Audyt naprawczy, partia 1 — 08.12.2026
 Sekcje 1–3 odczytane i poprawione. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-repair-01.md). Zweryfikowano źródłowo FHT 8.6, 9.6–9.7, 9.8, 10.9–10.10; uzupełniono hipotezy i argumenty dotyczące punktowanych klas homotopii, jednoznacznej podzielności, wolnej algebry z gradacją, derywacji oraz funktora form wielomianowych. Wszystkie 43 etykiety zachowane. Sekcje 4–7 i aktywny katalog bez zmian. Nie jest to czysty odczyt stabilizacyjny. Następnie audyt naprawczy sekcji 4–5.
+
+## Audyt naprawczy, partia 2 — 08.12.2026
+Sekcje 4–5 odczytane i poprawione. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-repair-02.md). Weryfikacja FHT 14.12, 15.11, 17.10, 17.12, 17.15 oraz Hatcher 3.15 i 3.19. Uzupełniono indukcję konstrukcji modelu, odwrotność w dowodzie sztywności, naturalność, przejście współczynników i argumentację Künnetha. Cztery przykłady sprawdzone rachunkowo na etapie naprawczym, niezaliczone w ścieżce 1+1. Wszystkie 43 etykiety zachowane. Sekcje 1–3 i 6–7 bez zmian. Następnie audyt naprawczy sekcji 6–7.
