@@ -1,0 +1,501 @@
+% DA-15 — szkic poza aktywnym skryptem; odbiór matematyczny i techniczny otwarte.
+\chapter{Moduły różniczkowe i kategorie tannakowskie}
+\label{da:ch:differential-modules-tannaka}
+
+W DA-05 układ liniowy prowadził do grupy Galois poprzez
+macierz fundamentalną. Tutaj zapisujemy układ niezależnie
+od wyboru bazy i badamy konstrukcje liniowe na układach.
+Pracujemy z jedną derywacją; nie korzystamy z DA-14.
+
+\section{Moduły różniczkowe i zmiana bazy}
+Niech $(K,D)$ będzie ciałem różniczkowym charakterystyki
+zero w sensie Definicji~\ref{aa:def:differential-field},
+a $C=\ker D$ jego ciałem stałych.
+
+\begin{definicja}[Moduł różniczkowy]
+\label{da:def:differential-module}
+Moduł różniczkowy nad $K$ to skończenie wymiarowa
+przestrzeń wektorowa $M$ nad $K$ wraz z addytywnym
+odwzorowaniem $\nabla_M:M\to M$, spełniającym
+\[
+ \nabla_M(fm)=D(f)m+f\nabla_M(m)
+ \quad(f\in K,\ m\in M).
+\]
+Morfizmem $M\to N$ jest $K$-liniowe odwzorowanie $H$
+takie, że $\nabla_N H=H\nabla_M$. Podmoduł różniczkowy
+jest podprzestrzenią niezmienniczą względem $\nabla_M$.
+Element $m$ nazywamy poziomym, gdy $\nabla_M(m)=0$.
+Moduł trywialny to $K^n$ z derywacją działającą na
+współrzędnych, także dla $n=0$.
+\end{definicja}
+
+\begin{stwierdzenie}[Opis macierzowy]
+\label{da:st:differential-module-matrix}
+W bazie modułu rzędu $n$ (czyli wymiaru $n$ nad $K$)
+operator ma postać $\nabla_M x=Dx-Ax$, gdzie
+$A\in M_n(K)$. Elementy poziome odpowiadają rozwiązaniom
+$Dx=Ax$. Przy zmianie współrzędnych $x=Pz$,
+$P\in\mathrm{GL}_n(K)$, nowa macierz układu jest równa
+\[
+ B=P^{-1}AP-P^{-1}DP.
+\]
+Morfizm do modułu o macierzy $B$ (o dowolnym rzędzie)
+ma macierz $H$ spełniającą $DH=BH-HA$.
+\end{stwierdzenie}
+\begin{proof}
+Niech $e_1,\ldots,e_n$ będzie bazą i niech $j$-ta kolumna
+$-A$ składa się ze współrzędnych $\nabla_M e_j$.
+Reguła Leibniza dla $\sum_jx_je_j$ daje $Dx-Ax$.
+Odwrotnie każdy operator o tej postaci spełnia regułę
+Leibniza. Przy $x=Pz$ dostajemy
+\[
+ D(Pz)-APz=P Dz+(DP-AP)z=P(Dz-Bz).
+\]
+Dla morfizmu o macierzy $H$ równość
+$D(Hx)-BHx=H(Dx-Ax)$ sprowadza się do
+$(DH-BH+HA)x=0$ dla wszystkich $x$.
+Podstawiając wektory bazy otrzymujemy warunek macierzowy;
+warunek ten wystarcza do równości operatorów.
+Dla modułu zerowego stosujemy jedyną możliwą strukturę
+bez zapisywania macierzy fundamentalnej.
+\end{proof}
+
+\section{Kategoria modułów różniczkowych}
+Oznaczmy przez $\mathcal D_K$ kategorię modułów
+różniczkowych nad $K$. Korzystamy z pojęć kategorii
+abelowej, symetrycznej kategorii monoidalnej oraz
+sztywności wprowadzonych odpowiednio w
+Definicjach~\ref{cat:def:abelian},
+\ref{cat:def:braided-symmetric} i
+\ref{cat:def:rigid-compact}. Własności ogólne tych
+kategorii nie wymagają ponownego dowodu.
+
+\begin{stwierdzenie}[Jądra, ilorazy i dokładność]
+\label{da:st:differential-modules-abelian}
+Kategoria $\mathcal D_K$ jest $C$-liniową kategorią
+abelową. Jądro, obraz i kojądro morfizmu otrzymujemy
+z odpowiednich konstrukcji na przestrzeniach nad $K$,
+z indukowanym operatorem różniczkowym.
+\end{stwierdzenie}
+\begin{proof}
+Jeżeli $c\in C$ i $H$ jest morfizmem, to
+$\nabla_N(cH(m))=c\nabla_N H(m)=cH\nabla_M(m)$;
+morfizmy są zamknięte także na dodawanie. Składanie
+jest $C$-dwuliniowe. Suma prosta ma operator działający
+składnikami, więc jest biproduktem, a przestrzeń zerowa
+jest obiektem zerowym.
+Dla $m\in\ker H$ mamy $H\nabla_M(m)=\nabla_N H(m)=0$.
+Podobnie $\nabla_N(Hm)=H\nabla_M(m)$ należy do
+$\operatorname{im}H$. Na ilorazie przez podmoduł $W$
+definiujemy $\nabla(m+W)=\nabla_M(m)+W$;
+niezmienniczość $W$ zapewnia dobre określenie.
+Własności uniwersalne jądra i kojądra jako konstrukcji
+liniowych zachodzą także dla morfizmów różniczkowych:
+ograniczenie i faktoryzacja odwzorowania komutują
+z indukowanymi operatorami. Kanoniczne odwzorowanie
+$M/\ker H\to\operatorname{im}H$ jest izomorfizmem
+liniowym i morfizmem różniczkowym, a jego odwrotność
+również komutuje z operatorami. Kryterium kategorii
+abelowej z Definicji~\ref{cat:def:abelian} jest spełnione.
+\end{proof}
+
+\begin{stwierdzenie}[Iloczyn tensorowy i przestrzeń funkcjonałów]
+\label{da:st:differential-modules-tensor}
+Na $M\otimes_K N$ i na $M^*=\operatorname{Hom}_K(M,K)$
+istnieją operatory zadane wzorami
+\[
+ \nabla(m\otimes n)=\nabla_Mm\otimes n+m\otimes\nabla_Nn,
+ \qquad
+ (\nabla_{M^*}\ell)(m)=D(\ell(m))-\ell(\nabla_Mm).
+\]
+Wraz z jednostką $(K,D)$ i zwykłymi izomorfizmami
+przestrzeni wektorowych czynią $\mathcal D_K$
+symetryczną sztywną kategorią monoidalną. Iloczyn
+tensorowy jest dokładny w każdej zmiennej, a
+$\operatorname{End}_{\mathcal D_K}(K,D)=C$.
+\end{stwierdzenie}
+\begin{proof}
+Dla iloczynu tensorowego najpierw definiujemy operator
+na generatorach addytywnych $m\otimes n$.
+Przy relacji $(fm)\otimes n=m\otimes(fn)$ obrazy
+obu stron są równe
+\[
+ D(f)m\otimes n+
+ f(\nabla_Mm\otimes n+m\otimes\nabla_Nn).
+\]
+Addytywność w każdym argumencie i ta zgodność
+zapewniają dobre określenie; ta sama równość daje
+regułę Leibniza.
+Dla $\ell\in M^*$ i $f\in K$ mamy
+\[
+ D(\ell(fm))-\ell(\nabla_M(fm))
+ = f(D(\ell(m))-\ell(\nabla_Mm)),
+\]
+więc $\nabla_{M^*}\ell$ jest funkcjonałem liniowym.
+Podstawiając $f\ell$ zamiast $\ell$ otrzymujemy
+$D(f)\ell+f\nabla_{M^*}\ell$. Dla morfizmów
+iloczyn tensorowy i odwzorowania dualne komutują
+z tymi operatorami, bezpośrednio z podanych wzorów.
+Izomorfizmy łączności, symetrii i jednostki zachowują
+operator, ponieważ na tensorach prostych operator
+różniczkuje po kolei każdy czynnik. Ich tożsamości
+koherencji są tożsamościami zwykłych przestrzeni
+wektorowych, por. Twierdzenie~\ref{cat:thm:module-monoidal}.
+Ewaluacja $M^*\otimes M\to K$ jest morfizmem:
+\[
+ (\nabla_{M^*}\ell)(m)+\ell(\nabla_Mm)=D(\ell(m)).
+\]
+Aby sprawdzić koewaluację $K\to M\otimes M^*$,
+utożsamiamy $m\otimes\ell$ z endomorfizmem
+$x\mapsto\ell(x)m$. Wzór na operator odpowiada
+komutatorowi $T\mapsto\nabla_M T-T\nabla_M$,
+co wynika z reguły Leibniza. Obraz $1$ przez
+koewaluację to endomorfizm identycznościowy,
+więc jest poziomy. Tożsamości trójkątne są
+zwykłymi tożsamościami ewaluacji i koewaluacji
+(Definicja~\ref{cat:def:dual-object}).
+Dokładność tensorowania wynika z dokładności
+tensorowania przestrzeni nad ciałem i opisu jąder
+oraz kojąder w Stwierdzeniu~\ref{da:st:differential-modules-abelian}.
+Każdy endomorfizm $K$ jest mnożeniem przez $a\in K$,
+a komutowanie z $D$ zachodzi dokładnie dla $Da=0$.
+\end{proof}
+
+\section{Trywializacja i przestrzenie rozwiązań}
+Dla rozszerzenia różniczkowego $E/K$ definiujemy
+$M_E=E\otimes_K M$, z operatorem
+\[
+ \nabla_{M_E}(a\otimes m)=D(a)\otimes m+a\otimes\nabla_Mm.
+\]
+Dobre określenie wynika z relacji równoważącej jak
+w Stwierdzeniu~\ref{da:st:differential-modules-tensor}.
+Piszemy $C_E=\ker(D:E\to E)$ oraz
+$\omega_E(M)=\ker\nabla_{M_E}$, przestrzeń nad $C_E$.
+
+\begin{lemat}[Niezależność elementów poziomych]
+\label{da:lem:horizontal-independence}
+Elementy poziome modułu nad ciałem różniczkowym $E$,
+liniowo niezależne nad $C_E$, są liniowo niezależne
+nad $E$. W szczególności $\dim_{C_E}\omega_E(M)\le
+\dim_K M$.
+\end{lemat}
+\begin{proof}
+Gdyby istniała niezerowa relacja liniowa nad $E$,
+wybierzmy taką z minimalną liczbą niezerowych
+współczynników. Po podzieleniu przez jeden z nich
+ma ona postać $v_1+\sum_{j=2}^k a_jv_j=0$.
+Zastosowanie operatora i poziomość $v_j$ dają
+$\sum_{j=2}^k D(a_j)v_j=0$. Minimalność wymusza
+$D(a_j)=0$ dla wszystkich $j$, także gdy suma jest
+pusta. Początkowa relacja jest więc relacją nad $C_E$,
+sprzeczną z niezależnością. Ograniczenie wymiaru
+wynika stąd, że $M_E$ ma wymiar $\dim_K M$ nad $E$.
+\end{proof}
+
+\begin{lemat}[Podmoduły i ilorazy modułu trywialnego]
+\label{da:lem:trivial-subquotients}
+Niech $W\subseteq E^n$ będzie podprzestrzenią nad $E$
+niezmienniczą względem derywacji współrzędnych.
+Wtedy zarówno $W$, jak i $E^n/W$ mają bazy poziome.
+\end{lemat}
+\begin{proof}
+Niech $d=\dim_E W$. Wybieramy $d$ współrzędnych,
+których projekcja $\pi:W\to E^d$ jest izomorfizmem:
+macierz dowolnej bazy $W$ ma rangę $d$, więc ma
+niezerowy minor rozmiaru $d$. Dla $d=0$ twierdzenie
+o $W$ jest natychmiastowe.
+Niech $w_1,\ldots,w_d$ będą przeciwobrazami wektorów
+standardowych przez $\pi$. Ponieważ
+$D(w_j)\in W$ oraz $\pi D(w_j)=D(\pi w_j)=0$,
+iniektywność $\pi$ daje $D(w_j)=0$. Wektory $w_j$
+należą do $(C_E)^n$ i są tam niezależne.
+Dopełniamy je do bazy $(C_E)^n$; jest ona również
+bazą $E^n$, gdyż wyznacznik macierzy tej bazy
+należy do $C_E^\times$. Obrazy dodatkowych wektorów
+tworzą bazę poziomą ilorazu, także gdy $d=n$ i iloraz
+jest zerowy.
+\end{proof}
+
+\begin{twierdzenie}[Funktor rozwiązań dla ustalonego rozszerzenia]
+\label{da:thm:solution-functor}
+Załóżmy, że $C_E=C$. Pełna podkategoria $\mathcal T_E$
+kategorii $\mathcal D_K$, złożona z modułów, dla których
+$M_E$ ma bazę poziomą, jest zamknięta na sumy proste,
+iloczyny tensorowe, przestrzenie dualne, podmoduły i ilorazy.
+Funktor $\omega_E:\mathcal T_E\to\operatorname{Vect}^{\mathrm{fd}}_C$
+jest $C$-liniowy, wierny, dokładny i symetrycznie monoidalny
+(z izomorfizmami jednostki i iloczynu tensorowego).
+\end{twierdzenie}
+\begin{proof}
+W poziomych bazach operatory są derywacjami współrzędnych.
+Sumy baz i tensory prostych wektorów bazowych dają
+odpowiednie bazy poziome; baza dualna jest pozioma
+z wzoru na operator na $M^*$. Po rozszerzeniu skalarów
+podmoduł i iloraz są odpowiednimi konstrukcjami nad $E$,
+bo tensorowanie ciałem jest dokładne. Lemat
+\ref{da:lem:trivial-subquotients} daje ich trywializację.
+Podkategoria pełna jest zatem abelowa na mocy
+Stwierdzenia~\ref{da:st:differential-modules-abelian},
+i dziedziczy strukturę tensorową.
+Każdy morfizm przenosi elementy poziome na poziome;
+jego rozszerzenie skalarów w bazach poziomych jest
+macierzą nad $C$, gdyż każda kolumna jest pozioma.
+Morfizmy działające identycznie na przestrzeniach
+poziomych mają identyczne rozszerzenia nad $E$,
+więc są identyczne nad $K$. To daje wierność.
+Dokładność ciągu nad $K$ jest zachowana nad $E$.
+W poziomych bazach jądra, obrazy i rangi macierzy
+nad $C$ przechodzą do odpowiednich konstrukcji nad $E$:
+redukcja wierszowa nad $C$ zachowuje rangę po
+rozszerzeniu ciała. Zatem dokładność nad $E$ daje
+dokładność na poziomych wektorach nad $C$.
+Naturalne odwzorowanie
+$\omega_E(M)\otimes_C\omega_E(N)\to\omega_E(M\otimes_K N)$
+wysyła tensory poziomych wektorów na ich tensory po
+rozszerzeniu skalarów. W poziomych bazach wysyła bazę
+na bazę, więc jest izomorfizmem. Jednostka przechodzi
+na $C$, a zgodność z łącznością i symetrią sprawdzamy
+na tensorach prostych.
+\end{proof}
+
+\section{Związek z teorią Picarda--Vessiota}
+Załóżmy teraz, że $C$ jest algebraicznie domknięte.
+Niech $M$ będzie modułem dodatniego rzędu, a $E/K$
+rozszerzeniem Picarda--Vessiota dla układu odpowiadającego
+$M$ ze Stwierdzenia~\ref{da:st:differential-module-matrix}.
+Istnienie $E$ i równość $C_E=C$ wynikają z
+Twierdzenia~\ref{aa:tw:pv-existence-uniqueness}.
+Kolumny macierzy fundamentalnej tworzą bazę poziomą
+$M_E$ z Lematu~\ref{aa:lem:pv-solutions-constants}.
+Niech $\langle M\rangle_\otimes$ oznacza pełną
+podkategorię zamkniętą na izomorfizmy, sumy skończone,
+iloczyny tensorowe, przestrzenie dualne, podmoduły i
+ilorazy, generowaną przez $M$ i jednostkę. Z poprzedniego
+twierdzenia jest ona zawarta w $\mathcal T_E$.
+Niech $G=\operatorname{Aut}_D(E/K)$, z jego strukturą
+liniowej grupy algebraicznej z
+Twierdzenia~\ref{aa:tw:pv-algebraic-group}.
+
+\begin{twierdzenie}[Działanie grupy i pełna wierność]
+\label{da:thm:pv-solution-equivariance}
+Działanie $\sigma(a\otimes m)=\sigma(a)\otimes m$
+dla $\sigma\in G$ wyznacza na $\omega_E(N)$, dla
+$N\in\langle M\rangle_\otimes$, skończenie wymiarową
+reprezentację algebraiczną grupy $G$ (działanie liniowe,
+którego macierz zależy regularnie od elementu grupy).
+Funktor rozwiązań z tym działaniem do kategorii
+$\operatorname{Rep}_C(G)$ takich reprezentacji jest
+w pełni wierny.
+\end{twierdzenie}
+\begin{proof}
+Działanie jest dobrze określone, ponieważ automorfizmy
+ustalają $K$, i komutuje z operatorem różniczkowym,
+ponieważ komutuje z $D$. Na poziomych wektorach
+jest $C$-liniowe. Na $\omega_E(M)$ jest to
+reprezentacja macierzowa z
+Twierdzenia~\ref{aa:tw:pv-automorphism-matrices},
+regularna dla struktury grupy z DA-05.
+Sumy, tensory, przestrzenie dualne oraz niezmiennicze
+podprzestrzenie i ich ilorazy zachowują algebraiczność
+reprezentacji: w bazach dostosowanych do podprzestrzeni
+macierze ograniczenia i ilorazu są odpowiednimi
+blokami, zaś macierz dualna jest transpozycją
+macierzy odwrotnej. Dokładność i monoidalność
+funktora rozwiązań pokazują, że te konstrukcje
+odpowiadają konstrukcjom modułów.
+Każdy morfizm różniczkowy po rozszerzeniu skalarów
+komutuje z $\sigma$, zatem daje morfizm reprezentacji.
+Odwrotnie, niech
+$u:\omega_E(N_1)\to\omega_E(N_2)$ będzie $C$-liniowe
+i zgodne z działaniem $G$. Przedłużamy $u$ jednoznacznie
+$E$-liniowo przez poziome bazy do odwzorowania
+$\widetilde u:(N_1)_E\to(N_2)_E$. Jest ono morfizmem
+różniczkowym, bo w poziomych bazach ma macierz nad $C$.
+Zgodność z $G$ zachodzi na całych modułach po
+rozszerzeniu: na tensorach $av$ obie strony mają
+wartość $\sigma(a)u(\sigma v)$. W bazach pochodzących
+z $K$ zgodność oznacza, że każdy współczynnik macierzy
+$\widetilde u$ jest ustalany przez każdy $\sigma$.
+Z Twierdzenia~\ref{aa:tw:pv-correspondence} mamy $E^G=K$.
+Współczynniki należą więc do $K$. Otrzymane
+$K$-liniowe odwzorowanie jest morfizmem różniczkowym,
+bo równość operatorów po rozszerzeniu skalarów
+implikuje ją nad $K$. Jednoznaczność z wierności
+funktora kończy dowód.
+\end{proof}
+
+\section{Neutralne kategorie tannakowskie}
+\begin{definicja}[Kategoria tannakowska z funktorem włókna]
+\label{da:def:neutral-tannakian}
+Neutralna kategoria tannakowska nad ciałem $C$ to
+(istotnie mała) $C$-liniowa abelowa symetryczna
+sztywna kategoria monoidalna $\mathcal T$, której
+iloczyn jest $C$-liniowy w obu zmiennych i dla
+której $\operatorname{End}(\mathbf 1)=C$, wraz z
+istnieniem wiernego dokładnego $C$-liniowego
+symetrycznego funktora monoidalnego
+$\omega:\mathcal T\to\operatorname{Vect}^{\mathrm{fd}}_C$.
+Taki funktor nazywamy funktorem włókna.
+Istotna małość oznacza, że klasy izomorfizmu
+obiektów tworzą zbiór.
+\end{definicja}
+
+Dla przemiennej $C$-algebry z jedynką $S$ piszemy
+$\omega_S=S\otimes_C\omega$. Przez
+$\operatorname{Aut}^{\otimes}(\omega)(S)$ rozumiemy
+grupę naturalnych automorfizmów $S$-liniowych
+funktora $\omega_S$, zachowujących jednostkę i
+izomorfizmy tensorowe. Zmiana skalarów wzdłuż
+homomorfizmu $S\to S'$ daje homomorfizm tych grup,
+więc otrzymujemy funktor grupowy.
+
+\begin{twierdzenie}[Rekonstrukcja tannakowska -- wynik zewnętrzny]
+\label{da:thm:tannakian-reconstruction}
+Dla neutralnej kategorii tannakowskiej z funktorem
+włókna $\omega$ funktor
+$\operatorname{Aut}^{\otimes}(\omega)$ jest
+reprezentowany przez afiniczny schemat grupowy
+$\mathcal G$ nad $C$. Funktor $\omega$, z naturalnym
+działaniem $\mathcal G$, wyznacza równoważność
+kategorii tensorowych
+$\mathcal T\simeq\operatorname{Rep}_C(\mathcal G)$.
+Tutaj reprezentacja schematu grupowego oznacza
+morfizm schematów grupowych do grupy liniowej
+$\mathrm{GL}(V)$ dla skończenie wymiarowej
+przestrzeni $V$ nad $C$.
+\end{twierdzenie}
+Przytaczamy twierdzenie Deligne'a--Milne'a,
+\emph{Tannakian Categories}, twierdzenie 2.11
+(wersja poprawiona z 15 sierpnia 2012).
+Nie dowodzimy ogólnej rekonstrukcji ani
+reprezentowalności w tym rozdziale. Afiniczny
+schemat grupowy jest tu rozumiany jako funktor
+grupowy reprezentowany przez przemienną
+$C$-algebrę z jedynką, czyli przez jej afiniczne
+spektrum; nie musi być skończonego typu.
+
+\begin{twierdzenie}[Odpowiedniość Picarda--Vessiota w języku kategorii]
+\label{da:thm:pv-tannakian-equivalence}
+Przy powyższych założeniach
+$\langle M\rangle_\otimes$ z funktorem $\omega_E$
+jest neutralną kategorią tannakowską nad $C$.
+Funktor ze Stwierdzenia o działaniu grupy
+(Twierdzenie~\ref{da:thm:pv-solution-equivariance})
+wyznacza równoważność
+\[
+ \langle M\rangle_\otimes\simeq\operatorname{Rep}_C(G),
+ \qquad
+ G\simeq\operatorname{Aut}^{\otimes}(\omega_E).
+\]
+W drugim izomorfizmie $G$ traktujemy jako schemat
+grupowy liniowej grupy algebraicznej, nie tylko
+jako abstrakcyjną grupę jej $C$-punktów.
+\end{twierdzenie}
+\begin{proof}
+Z Twierdzenia~\ref{da:thm:solution-functor} mamy
+dokładny wierny funktor tensorowy. Kategoria jest
+istotnie mała, ponieważ każdy moduł jest izomorficzny
+z $K^n$ z operatorem $D-A$ dla pewnego $n$ i macierzy
+$A$ nad $K$, a takich macierzy jest zbiór. Pozostałe
+aksjomaty wynikają ze Stwierdzeń
+\ref{da:st:differential-modules-abelian} i
+\ref{da:st:differential-modules-tensor}.
+W pełni wierny funktor do $\operatorname{Rep}_C(G)$
+otrzymaliśmy w Twierdzeniu
+\ref{da:thm:pv-solution-equivariance}.
+Jego istotną surjektywność przyjmujemy z klasycznej
+odpowiedniości tannakowskiej Picarda--Vessiota:
+M.~van der Put, M.~F.~Singer,
+\emph{Galois Theory of Linear Differential Equations},
+twierdzenie 2.33 w paragrafie 2.4 (por. również
+A.~Masuoka, K.~Saito, H.~Umemura,
+\emph{Toward quantization of Galois theory}, 2020,
+twierdzenie 11.1). Wynik dotyczy właśnie kategorii
+generowanej przez moduł i reprezentacji grupy jego
+pierścienia Picarda--Vessiota. W klasycznym przypadku
+z algebraicznie domkniętym ciałem stałych
+charakterystyki zero jest to grupa z DA-05.
+To jest użycie wyniku zewnętrznego, a nie wniosek
+z samej pełnej wierności.
+Po tej równoważności $\omega_E$ jest funktorem
+zapominającym działanie grupy. Identyfikację
+$\operatorname{Aut}^{\otimes}$ funktora
+zapominającego z $G$ stosujemy w postaci
+stwierdzenia 2.8 Deligne'a--Milne'a; jest to
+identyfikacja funktorów na wszystkich przemiennych
+$C$-algebrach, nie tylko na $C$.
+\end{proof}
+
+\section{Przykłady}
+\begin{przyklad}[Moduły rzędu jeden]
+\label{da:ex:rank-one-tensor}
+Dla $a\in K$ niech $L_a=Ke_a$, gdzie
+$\nabla(e_a)=-ae_a$. Mamy
+$L_a\otimes_K L_b\simeq L_{a+b}$, ponieważ operator
+na $e_a\otimes e_b$ jest mnożeniem przez $-(a+b)$.
+Dla funkcjonału $e_a^*$ z $e_a^*(e_a)=1$ wzór
+na operator daje $(\nabla e_a^*)(e_a)=a$,
+więc $L_a^*\simeq L_{-a}$.
+Izomorfizm $L_a\to L_b$ ma postać $e_a\mapsto h e_b$,
+$h\in K^\times$. Warunek różniczkowy to
+$Dh-bh=-ah$, czyli $Dh/h=b-a$. Dla
+$K=\mathbb C(x)$, $D=d/dx$, moduły $L_{1/x}$ i
+$L_0$ są izomorficzne: w tej kolejności możemy
+wziąć $h=x^{-1}$. Nie jest to więc klasyfikacja
+modułów rzędu jeden przez samą funkcję $a$.
+\end{przyklad}
+
+\begin{przyklad}[Nierozszczepialne rozszerzenie]
+\label{da:ex:nonsplit-differential-extension}
+Niech $K=\mathbb C(x)$, $D=d/dx$, i niech $M=K^2$
+ma operator $D-A$ dla
+$A=\begin{pmatrix}0&1/x\\0&0\end{pmatrix}$.
+Podmoduł $Ke_1$ i iloraz $M/Ke_1$ są trywialne,
+ponieważ $\nabla e_1=0$ i
+$\nabla e_2=-x^{-1}e_1$. Otrzymujemy krótki ciąg
+dokładny $0\to K\to M\to K\to0$, w którym strzałki
+to $f\mapsto fe_1$ i $ue_1+ve_2\mapsto v$.
+Rozszczepienie wymagałoby poziomego przeciwobrazu
+$1$, czyli $e_2+fe_1$ z $Df=1/x$.
+Funkcja wymierna $f$ ma w zerze rozwinięcie Laurenta
+$\sum_{k\ge k_0} c_kx^k$ ze skończoną częścią
+główną. W pochodnej współczynnik przy $x^{-1}$
+wynosi $0c_0=0$, a w $1/x$ jest równy jeden.
+Takiego $f$ nie ma. Kategoria modułów różniczkowych
+nie musi więc być półprosta mimo sztywności.
+\end{przyklad}
+
+\begin{przyklad}[Wyznacznik jako tensor niezmienniczy]
+\label{da:ex:determinant-tensor}
+Dla modułu rzędu $n\ge1$ o macierzy $A$ rozważmy
+$\bigwedge^n M$, czyli najwyższą potęgę zewnętrzną,
+iloraz potęgi tensorowej przez relacje alternujące.
+Operator na tensorach zachowuje te relacje:
+różniczkowanie tensora z dwoma równymi czynnikami
+daje sumę, w której dwa składniki różniczkujące
+te czynniki znoszą się po przejściu do ilorazu,
+a pozostałe nadal mają równe czynniki.
+W bazie $e_1\wedge\cdots\wedge e_n$ operator
+działa przez $-\operatorname{tr}(A)$, ponieważ
+wyrazy z pozadiagonalnymi współczynnikami mają
+powtórzony czynnik. Jeśli $\operatorname{tr}(A)=0$,
+to moduł wyznacznikowy jest trywialny. Dla ciała
+Picarda--Vessiota i macierzy fundamentalnej $U$
+Twierdzenie o równaniu Abela
+\ref{aa:st:pv-abel-determinant} daje
+$\det U\in C^\times$. Z
+$\sigma U=UM_\sigma$ i niezmienniczości $\det U$
+wynika $\det M_\sigma=1$. Jest to konkretne
+ograniczenie grupy przez zachowanie niezerowego
+elementu najwyższej potęgi zewnętrznej przestrzeni
+rozwiązań. Nie wynika stąd równość grupy z
+$\mathrm{SL}_n(C)$.
+\end{przyklad}
+
+\section{Granice zakresu}
+Rekonstrukcja ogólna i istotna surjektywność
+odpowiedniości Picarda--Vessiota są jawnie cytowane.
+Nie utożsamiamy kategorii tannakowskiej z kategorią
+fuzyjną. Nie wprowadzamy uniwersalnego rozszerzenia
+Picarda--Vessiota ani parametrycznej teorii
+Picarda--Vessiota; druga z nich należy do DA-16.
