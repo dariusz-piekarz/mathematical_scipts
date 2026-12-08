@@ -17,11 +17,12 @@ try{
  git('init','-q');git('config','user.name','Publication test');git('config','user.email','publication@example.invalid');
  mkdirSync(join(root,'chapters/pl/aa'),{recursive:true});mkdirSync(join(root,'catalog'));
  save(chapter,'original');save(plan,'plan');save('other.txt','other');
- save('catalog/books.json',{books:[{id:'aa',chapters:[chapter]}]});
+ save('catalog/books.json',{schema_version:1,books:[{id:'aa',chapters:[chapter]}]});
+ save('catalog/audit_registry.json',{schema_version:1,books:[{id:'aa',chapters:[{path:chapter,status:'unknown'},{path:'unassigned.tex',status:'verified'}]}]});
  save(ledger,{schema_version:1,generation:0,active:[]});
  git('add','.');git('commit','-qm','initial');
  const a=fromGit(root,'HEAD');
- const req={action:'acquire',id:'assignment',actor:'chat1',book:'aa',chapters:[chapter],files:[plan],plan,
+ const req={action:'acquire',id:'assignment',actor:'chat1',book:'aa',chapters:[chapter],files:[plan,'catalog/audit_registry.json'],plan,
    expected_generation:a.state.generation,expected_revision:a.snapshot.revision};
  save(ledger,transition(a.state,req,a.snapshot));git('add',ledger);git('commit','-qm','claim');
  const b=fromGit(root,'HEAD');
@@ -52,5 +53,17 @@ try{
  const current=execFileSync('git',['--git-dir',remote,'rev-parse','refs/heads/work']).toString().trim();
  assert.equal(current,accepted);
  assert.throws(()=>inspectCommit(root,accepted,other,{...pre,expected_revision:accepted}),/expected parent/);
+ git('checkout','-qb','registry-case',b.snapshot.revision);
+ const reg='catalog/audit_registry.json';
+ const regReq={...pre,changed_paths:[reg],expected_blobs:{[reg]:b.snapshot.blobs[reg]}};
+ save(reg,{schema_version:1,books:[{id:'aa',chapters:[{path:chapter,status:'in_progress'},{path:'unassigned.tex',status:'verified'}]}]});
+ git('add',reg);git('commit','-qm','scoped registry change');
+ assert.equal(inspectCommit(root,b.snapshot.revision,'HEAD',regReq).publication_check,'eligible_for_guarded_publication');
+ git('checkout','-qb','registry-conflict',b.snapshot.revision);
+ save(reg,{schema_version:1,books:[{id:'aa',chapters:[{path:chapter,status:'in_progress'},{path:'unassigned.tex',status:'unknown'}]}]});
+ git('add',reg);git('commit','-qm','foreign registry change');
+ const blocked=inspectCommit(root,b.snapshot.revision,'HEAD',regReq);
+ assert.equal(blocked.publication_check,'blocked');
+ assert.ok(blocked.issues.some(x=>x.reason==='unassigned_chapter_entry_changed'));
  console.log('Publication logic:',selfTest().length,'PASS; real diff, ledger transition and non-forced push race PASS');
 }finally{rmSync(tmp,{recursive:true,force:true});}
