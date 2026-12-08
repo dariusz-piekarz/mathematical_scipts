@@ -5,7 +5,7 @@ Stan bazowy: 32 aktywne rozdziały (AT-00–31); E3 i DG-01 odebrane dla istniej
 | Temat | Stan |
 |---|---|
 | Widma i uogólnione teorie homologii i kohomologii | AT-17 aktywny |
-| Wymierna teoria homotopii | Kandydat 32; szkic 7/7, audyt naprawczy 7/7, pierwsza i druga stabilizacja 29/29 jednostek (7/7 sekcji), sceptyczny odbiór 29/29 (7/7 sekcji), teoria 2+1 domknięta, pierwszy odbiór przykładów 7/7, sceptyczny 4/7 |
+| Wymierna teoria homotopii | Kandydat 32; szkic 7/7, audyt naprawczy 7/7, pierwsza i druga stabilizacja 29/29 jednostek (7/7 sekcji), sceptyczny odbiór 29/29 (7/7 sekcji), teoria 2+1 domknięta, pierwszy odbiór przykładów 7/7, sceptyczny 7/7, odbiór 1+1 domknięty |
 | Zaawansowane ciągi spektralne i stabilne grupy homotopii | Oczekuje |
 | Homologia i kohomologia grup | Oczekuje |
 | Ekwiwariantna topologia algebraiczna | Oczekuje |
@@ -78,3 +78,6 @@ Sekcje 6–7: 3/3 przykładów PASS, TeX niezmieniony. Kontrola 9 modeli, 297 wy
 
 ## Sceptyczny odbiór przykładów, partia 1 — 08.12.2026
 Sekcja 5: 4/4 przykładów PASS, TeX niezmieniony. Kontrola niezależna przez modele Liego sfer, długi ciąg homotopii rozwłóknienia nad CP^k oraz bezpośredni rachunek cykli i brzegów modelu produktu. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-examples-skeptical-01-section-05.md). Pierwszy odbiór 7/7, sceptyczny 4/7. Teoria 2+1 aktualna. Następnie trzy przykłady sekcji 6–7. Bez CI/PDF i integracji.
+
+## Sceptyczny odbiór przykładów, partia 2 — 08.12.2026
+Sekcje 6–7: 3/3 przykładów PASS, TeX niezmieniony. Kontrola CE, bezpośredni rachunek kohomologii obu rozwłóknień i wymierny długi ciąg homotopii. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-examples-skeptical-02-sections-06-07.md). Przykłady 1+1: 7/7 w obu odczytach; teoria 2+1 aktualna. Następnie uzgodnienie E3/DG-01 z rejestrami i przygotowanie integracji kandydata. Bez CI/PDF i integracji.
