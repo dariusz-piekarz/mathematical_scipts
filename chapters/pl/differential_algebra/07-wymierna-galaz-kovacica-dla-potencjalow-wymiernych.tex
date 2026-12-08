@@ -1,6 +1,6 @@
-% AA-32: Wymierna gałąź Kovacica dla q w C(x).
+% DA-07: Wymierna gałąź algorytmu Kovacica dla q w C(x).
 % Rozdział samodzielnie dowodzi dokładnej i skończonej procedury
-% dla WSZYSTKICH racjonalnych rozwiązań Riccatiego r'+r^2=q.
+% rozstrzygającej istnienie wymiernego rozwiązania Riccatiego r'+r^2=q.
 % Przypadki Kovacica 2 i 3 pozostają wynikami klasycznymi.
 \chapter{Wymierna gałąź algorytmu Kovacica dla potencjałów wymiernych}
 \chaptermark{Wymierna gałąź Kovacica}
@@ -13,10 +13,12 @@ Dla $q\in\mathbb C(x)$ występują także bieguny
 w skończonych punktach, a ich części główne
 ograniczają możliwe rozwiązania.
 Pokażemy, że również w tym przypadku
-\emph{wszystkie wymierne rozwiązania}
-można znaleźć przez skończoną liczbę
+istnienie \emph{wymiernego rozwiązania}
+można rozstrzygnąć przez skończoną liczbę
 rozgałęzień algebraicznych i układów
-\emph{liniowych}.
+\emph{liniowych}. Wszystkie rozwiązania
+można opisać parametrycznie za pomocą tych układów,
+ale nie muszą tworzyć skończonej listy.
 Zachowujemy rozróżnienie:
 jest to kompletna \emph{pierwsza gałąź}
 algorytmu Kovacica, nie pełny algorytm
@@ -45,15 +47,16 @@ w skończonym punkcie $a$.
 
 \begin{uwaga}[Efektywność obliczeń]
 \label{aa:uw:kov-rational-effective}
-W twierdzeniu o algorytmie zakładamy,
-że współczynniki wielomianów
-dopuszczają dokładną arytmetykę,
-test równości, rozkład wielomianów
-na czynniki nad efektywnym
-algebraicznym rozszerzeniem
-oraz rozwiązywanie równań
-kwadratowych. Wystarcza
-na przykład podciało
+W twierdzeniu o algorytmie przyjmujemy model
+z Definicji~\ref{aa:def:effective-constants},
+łącznie z rozstrzygalnym testem przynależności
+obliczonego elementu do $\mathbb Z_{\ge0}$,
+który w przypadku dodatnim zwraca konkretną
+liczbę całkowitą. Założenia obejmują
+używane efektywne rozszerzenia algebraiczne,
+w szczególności dołączanie pierwiastków
+wielomianów i rozwiązywanie równań kwadratowych.
+Przykładem ciała współczynników jest
 $\overline{\mathbb Q}$.
 Nie utożsamiamy dowolnie
 nazwanych liczb zespolonych
@@ -125,7 +128,7 @@ z drugiego przypadku.
 \begin{lemat}[Skończone listy dopuszczalnych części głównych]
 \label{aa:lem:kov-rational-local-candidates}
 Niech $a$ będzie biegunem funkcji
-$q\in\mathbb C(x)$ stopnia $k$.
+$q\in\mathbb C(x)$ rzędu $k$.
 Dla każdego wymiernego rozwiązania
 $r'+r^2=q$ jego część główna
 $\operatorname{pp}_a(r)$ należy
@@ -217,11 +220,14 @@ Istotnie,
  (1/x^2)' +(1/x^2)^2
  =-2/x^3+1/x^4=q.
 \]
-Nie należy traktować
-takiego bieguna jako
-prostego: jego rząd
-determinuje już wiodący
-wyraz równania.
+Dla drugiego znaku, $c_{-2}=-1$,
+współczynnik przy $x^{-3}$ jest równy
+$2-2c_{-1}=-2$, zatem $c_{-1}=2$
+i drugi kandydat to $-x^{-2}+2x^{-1}$.
+Są to kandydaci na części główne;
+dalsze warunki przy nieskończoności
+rozstrzyga algorytm. Nie należy traktować
+bieguna czwartego rzędu potencjału jako prostego.
 \end{przyklad}
 
 \section{Normalna postać wymiernego rozwiązania}
@@ -477,12 +483,17 @@ wyznacza co najmniej jedno
 takie rozwiązanie, a następnie
 lokalne niezerowe rozwiązanie
 $z''=qz$ postaci
-$z=\exp(\int r\,\mathrm dx)$.
+$z=\exp(\int r\,\mathrm dx)$,
+gdzie całka nieoznaczona oznacza
+wybraną lokalną funkcję pierwotną $r$
+w punkcie regularności $r$ i $q$.
 \end{twierdzenie}
 \begin{proof}
 \emph{Krok 1: bieguny skończone.}
-Rozkładamy mianownik $q$
-i znajdujemy jego skończony
+Zapisujemy $q$ jako iloraz względnie pierwszych
+wielomianów (dla $q=0$ przyjmujemy mianownik $1$).
+Rozkładamy mianownik
+i znajdujemy skończony
 zbiór biegunów $S$
 oraz ich rzędy.
 Jeśli którykolwiek ma
@@ -507,10 +518,14 @@ stosujemy
 Lemat~\ref{aa:lem:kov-rational-infinity}.
 Uzyskujemy skończoną listę
 par $(\omega,n)$.
-Odrzucamy wszystkie,
-dla których wymagany
-stopień $n$ nie jest
-nieujemną liczbą całkowitą.
+Jeżeli część wielomianowa $q$ ma nieparzysty
+dodatni stopień albo $q=O(x^{-1})$,
+lecz $q\ne O(x^{-2})$, lista jest pusta.
+W pozostałych przypadkach stosujemy test
+z Uwagi~\ref{aa:uw:kov-rational-effective}
+do każdej otrzymanej wartości $n$:
+odrzucamy ją albo otrzymujemy konkretny
+nieujemny całkowity stopień.
 Warunki z lematu są konieczne,
 więc niczego nie tracimy.
 
@@ -532,34 +547,38 @@ układu: dodatkowo żądamy
 $P(a)\ne0$ dla każdego
 $a\in S$.
 
-Warunki te także
-można sprawdzić efektywnie:
-rozwiązania zgodnego
-układu liniowego tworzą
-afiniczną przestrzeń $V$.
-Dla każdego $a\in S$
-równanie $P(a)=0$
-wyznacza podzbiór afiniczny
-będący hiperpłaszczyzną
-lub całym $V$.
-Jeżeli dla pewnego $a$
-całe $V$ jest w niej zawarte,
-odrzucamy daną parę
-$(\omega,n)$.
-Jeśli dla żadnego $a$
-tak nie jest, skończona
-suma właściwych
-hiperpłaszczyzn nie pokrywa
-przestrzeni afinicznej
-nad nieskończonym ciałem
-$\mathbb C$. Możemy więc
-wybrać $P\in V$ bez zer
-w $S$, na przykład
-sprawdzając kolejno
-skończenie wiele
-specjalizacji parametrów
-w efektywnym nieskończonym
-podciele współczynników.
+Warunki te także można sprawdzić efektywnie.
+Niech $F\subseteq\mathbb C$ będzie efektywnym
+ciałem zawierającym wszystkie współczynniki
+układu i punkty $S$. Eliminacja liniowa nad $F$
+daje (jeżeli układ jest zgodny) parametryzację
+wszystkich rozwiązań zespolonych
+\[
+ P=P_0+\sum_{j=1}^k t_j Q_j,\qquad
+ t_1,\ldots,t_k\in\mathbb C,
+\]
+gdzie $P_0,Q_1,\ldots,Q_k\in F[x]$,
+a $\deg Q_j<n$.
+Dla każdego $a\in S$ wyrażenie $L_a(t)=P(a)$
+jest afiniczną funkcją parametrów.
+Jeśli któraś z nich jest identycznie zerowa,
+odrzucamy parę $(\omega,n)$.
+W przeciwnym przypadku
+$H(t)=\prod_{a\in S}L_a(t)$ jest niezerowym
+wielomianem stopnia co najwyżej $s=|S|$;
+dla $S=\varnothing$ przyjmujemy $H=1$.
+Istnieje punkt siatki $\{0,1,\ldots,s\}^k$,
+w którym $H$ nie znika. Istotnie, wielomian
+stopnia co najwyżej $s$ w jednej zmiennej
+znikający w $s+1$ różnych punktach jest zerowy.
+W wielu zmiennych stosujemy ten fakt
+kolejno do każdej zmiennej (indukcyjnie do
+współczynników wielomianu w ostatniej zmiennej).
+Dla $k=0$ wystarczy sprawdzić $P_0$.
+Przegląd co najwyżej $(s+1)^k$ punktów siatki
+w $F^k$ daje zatem konkretny dopuszczalny $P$.
+W szczególności nie potrzeba wyznaczać
+dowolnych liczb zespolonych bez reprezentacji.
 Wszystkie pierwiastki $P$
 poza $S$ są automatycznie
 proste: gdyby $b\notin S$
@@ -585,7 +604,13 @@ Z Lematu~\ref{aa:lem:kovacic-riccati}
 dostajemy lokalne niezerowe
 rozwiązanie $z''=qz$
 po dołączeniu elementu
-$z$ o $z'/z=r$.
+$z$ o $z'/z=r$. W ciele zarodków
+meromorficznych w punkcie regularności $r,q$
+wybieramy holomorficzną funkcję pierwotną $r$
+i jej funkcję wykładniczą $z$.
+Tak uzyskane rozszerzenie nie wprowadza
+nowych stałych i jest liouvillowskie
+w sensie Definicji~\ref{aa:def:pv-liouvillian}.
 
 \emph{Zupełność wyniku negatywnego.}
 Niech $r\in\mathbb C(x)$
@@ -616,6 +641,13 @@ może zakończyć się odpowiedzią
 negatywną.
 Dowiedliśmy obu kierunków
 oraz skończoności całej procedury.
+Jeśli zachowamy parametryzację z kroku~3
+dla wszystkich nieodrzuconych gałęzi,
+to warunki $L_a(t)\ne0$ opisują wszystkie
+dopuszczalne wielomiany $P$, a wzór
+$r=\omega+R+P'/P$ opisuje wszystkie
+wymierne rozwiązania. Nie jest to twierdzenie
+o skończoności zbioru samych rozwiązań.
 \end{proof}
 
 \begin{uwaga}[Zakres wyniku]
@@ -665,9 +697,13 @@ daje $n=0$ i $P=1$.
 Zatem $r=x+1/(x-1)$,
 a lokalnym rozwiązaniem
 jest $z=(x-1)e^{x^2/2}$.
-Sprawdzenie $z''/z=q$
-można wykonać bezpośrednio
-lub przez równanie Riccatiego.
+Na obszarze bez punktu $1$ mamy
+$z'/z=x+1/(x-1)=r$,
+a zatem $z''/z=r'+r^2=q$.
+Dla drugiego wyboru $\omega=-x$ otrzymujemy
+$u'+u^2=x^2-3-2/(x-1)$,
+więc wzór na stopień daje $n=6/(-2)=-3$.
+Tę gałąź odrzucamy.
 \end{przyklad}
 
 \begin{przyklad}[Dwa możliwe residua]
@@ -686,16 +722,28 @@ $(n+2)(n+1)=2$
 ma dopuszczalne $n=0$.
 Z $P=1$ otrzymujemy
 $r=2/x$.
-Analogicznie drugi wybór
-$R=-1/x$, $n=0$
-daje $r=-1/x$.
-Oba spełniają
+Dla drugiego wyboru $R=-1/x$ mamy
+$\rho=-1$ i $(n-1)(n-2)=2$,
+a więc $n=0$ lub $n=3$.
+Przy $n=0$ otrzymujemy $r=-1/x$.
+Dla $r=c/x$ bezpośrednio
+$r'+r^2=c(c-1)/x^2=2/x^2$ przy $c=2,-1$.
+Odpowiadają im rozwiązania
+$z_1=x^2$ oraz $z_2=x^{-1}$.
+Przy $n=3$ równanie dla $P$ ma postać
+$P''-2P'/x=0$. Podstawienie
+$P=x^3+a x^2+b x+c_0$ daje
+$-2a-2b/x=0$, czyli $a=b=0$.
+Warunek $P(0)\ne0$ oznacza $c_0\ne0$.
+Otrzymujemy zatem także rodzinę
 \[
- r'+r^2=\frac2{x^2}.
+ r=-\frac1x+\frac{3x^2}{x^3+c_0},
+ \qquad c_0\in\mathbb C\setminus\{0\}.
 \]
-Odpowiadają rozwiązaniom
-$z_1=x^2$ oraz $z_2=x^{-1}$
-równania $z''=(2/x^2)z$.
+Wybór $c_0=0$ nie jest dopuszczalny w tej
+gałęzi, choć dałby $r=2/x$ z pierwszej gałęzi.
+Przykład pokazuje, dlaczego zbiór rozwiązań
+może być nieskończony.
 \end{przyklad}
 
 \begin{przyklad}[Biegun ruchomy i ustalony w jednym równaniu]
@@ -722,9 +770,13 @@ obliczamy
 \]
 Wzór~\eqref{aa:eq:kov-rational-degree-positive}
 daje $n=1$.
-Równanie
-\eqref{aa:eq:kov-rational-P-ode}
-spełnia unormowany
+Podstawiamy $P=x+b$ do równania
+\eqref{aa:eq:kov-rational-P-ode}. Lewa strona jest równa
+\[
+ 2u-\left(2-\frac4{x-1}\right)(x+b)
+ =-4-2b+\frac{4(b+2)}{x-1}.
+\]
+Stąd $b=-2$ i otrzymujemy unormowany
 wielomian $P=x-2$:
 \[
  P''+2uP'+(u'+u^2-q)P
@@ -796,30 +848,40 @@ Przy $n=0$ można
 wybrać $P=1$,
 a wówczas $r=1/x^2$
 jest rozwiązaniem.
-Wystarcza jeden
-pozytywny kandydat;
-algorytm nie musi
-wyliczać wszystkich
-możliwych rozwiązań,
-aby rozstrzygnąć istnienie.
+Dla $n=1$ mielibyśmy $P=x+b$ i
+$P''+2x^{-2}P'=2x^{-2}\ne0$,
+więc nie ma rozwiązania w tej gałęzi.
+Drugi kandydat $R=-x^{-2}+2x^{-1}$
+ma $\rho=2$, stąd $(n+2)(n+1)=0$
+i obie wartości $n$ są ujemne.
+Wystarcza jednak już jeden pozytywny
+kandydat do rozstrzygnięcia istnienia.
 \end{przyklad}
 
 \section{Kontrola połączenia z teorią Galois}
 
-Jeżeli algorytm zwraca
-wymierne $r\in\mathbb C(x)$,
-to w rozszerzeniu
-Picarda--Vessiota równania
-$z''=qz$ istnieje
-niezerowe rozwiązanie
-o logarytmicznej pochodnej
-$r$. Jego jednowymiarowa
-przestrzeń rozwiązań
-jest zachowywana przez
-grupę Galois, więc
-reprezentacja grupy
-w odpowiedniej bazie
-jest trójkątna.
+Jeżeli algorytm zwraca wymierne $r\in K=\mathbb C(x)$,
+to w rozszerzeniu Picarda--Vessiota $E/K$
+równania $z''=qz$ istnieją dwa liniowo niezależne
+nad $\mathbb C$ rozwiązania $z_1,z_2$,
+a ciało stałych $E$ jest równe $\mathbb C$
+(Twierdzenie~\ref{aa:tw:pv-existence-uniqueness}
+i Lemat~\ref{aa:lem:pv-solutions-constants}).
+Połóżmy $w_i=z_i'-rz_i$.
+Ponieważ $r'+r^2=q$, mamy $w_i'=-rw_i$.
+Jeżeli któreś $w_i=0$, bierzemy $z=z_i$.
+W przeciwnym przypadku $(w_1/w_2)'=0$,
+więc $c=w_1/w_2\in\mathbb C$ i
+$z=z_1-cz_2$ jest niezerowym rozwiązaniem
+spełniającym $z'=rz$.
+Dla każdego automorfizmu różniczkowego
+$\sigma\in\operatorname{Aut}_D(E/K)$
+mamy $(\sigma z)'=r\sigma z$,
+zatem $(\sigma z/z)'=0$ i
+$\sigma z/z\in\mathbb C^\times$.
+Prosta $\mathbb C z$ jest więc niezmiennicza,
+a reprezentacja grupy w bazie zaczynającej się
+od $z$ jest górnotrójkątna.
 Jest to kierunek
 \emph{od wymiernego Riccatiego
 do redukowalności reprezentacji}.

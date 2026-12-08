@@ -77,8 +77,14 @@ class CrossAuditAA46to50(unittest.TestCase):
     def test_labels_and_refs_aa43_to_aa50(self):
         contents={n:(ROOT/"chapters/pl"/name).read_text(encoding="utf-8")
                   for n,name in NAMES.items()}
-        labels=[a for source in contents.values() for a in re.findall(r"\\label\{([^{}]+)\}",source)]
-        self.assertEqual(len(labels),len(set(labels)),"duplicate AA43-50 label")
+        # DA-02 was inserted during the split and has no historical AA number.
+        da02=(ROOT/"chapters/pl/differential_algebra/02-pierscienie-i-wielomiany-rozniczkowe.tex").read_text(encoding="utf-8")
+        da02_labels=set(re.findall(r"\\label\{([^{}]+)\}",da02))
+        self.assertTrue({"da:def:differential-ring", "da:def:differential-ideal",
+                         "da:thm:differential-ideal-quotient"} <= da02_labels,
+                        "DA-02 must own the ring, ideal and quotient definitions used by DA-05")
+        labels=[a for source in [*contents.values(), da02] for a in re.findall(r"\\label\{([^{}]+)\}",source)]
+        self.assertEqual(len(labels),len(set(labels)),"duplicate DA01-09 label")
         targets=set(labels)
         for n in range(44,51):
             refs=set(re.findall(r"\\(?:eqref|ref|pageref|autoref)\{([^{}]+)\}",contents[n]))

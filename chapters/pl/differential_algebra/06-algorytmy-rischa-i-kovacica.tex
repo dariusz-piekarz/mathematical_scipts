@@ -1,4 +1,4 @@
-% AA-31 | Algorytmy Rischa i Kovacica — zakres zatwierdzony przez kontynuację.
+% DA-06 | Algorytmy Rischa i Kovacica — zakres zatwierdzony przez kontynuację.
 % Dowody pełne: integracja C(x), redukcja Hermite'a, test Rothsteina--Tragera,
 % r'+hr=s przy h wielomianowym, wymierna galaz Riccatiego dla q wielomianowego.
 % Wyniki cytowane: pelny algorytm Rischa i pelny algorytm Kovacica (przypadki 2, 3).
@@ -38,9 +38,19 @@ testu równości i efektywnego rozkładu
 wielomianów używanych w procedurze
 na czynniki w odpowiednim skończonym
 algebraicznym rozszerzeniu ciała współczynników.
+Jeżeli procedura wymaga rozpoznania stopnia wielomianu
+na podstawie obliczonego elementu ciała, zakładamy
+również rozstrzygalny test przynależności tego elementu
+do $\mathbb Z_{\ge0}$, zwracający w przypadku dodatnim
+odpowiednią liczbę całkowitą. Założenia te dotyczą
+także używanych efektywnych rozszerzeń współczynników.
 Jako podstawowy przykład można przyjąć
 ciało liczb algebraicznych
-$\overline{\mathbb Q}\subset\mathbb C$.
+$\overline{\mathbb Q}\subset\mathbb C$,
+w którym test całkowitości nieujemnej można przeprowadzić
+za pomocą wielomianu minimalnego nad $\mathbb Q$:
+musi on być liniowy, a jego jedyny pierwiastek
+musi być nieujemną liczbą wymierną o mianowniku $1$.
 Twierdzenia matematyczne poniżej formułujemy
 nad $\mathbb C$, a słowo \emph{algorytm}
 oznacza skończoną liczbę wskazanych działań
@@ -161,6 +171,10 @@ pierwiastków wielokrotnych.
 Dla każdego pierwiastka $a$ wielomianu
 $B$ residuum $A/B$ jest równe
 $c_a=A(a)/B'(a)$.
+Jeżeli $A(a)=0$, punkt $a$ jest regularny dla $A/B$,
+a jego residuum jest równe $0$.
+Przypadek $B=1$ sprowadza się do zerowej części właściwej
+i można go pominąć.
 Wielomian
 \begin{equation}\label{aa:eq:rt-resultant}
  T(z)=\operatorname{Res}_x(B(x),A(x)-zB'(x))
@@ -250,9 +264,12 @@ dwóm biegunom o tym samym residuum.
 \section{Efektywna część algorytmu Rischa: krok wykładniczy}
 
 Niech $h\in\mathbb C[x]$ i $s\in\mathbb C(x)$.
-Dla niezerowego $h$ wielomian
-$p(x)=\int h(x)\,\mathrm dx$
-jest niestały; na mocy
+Jeśli $h=0$, wybieramy $t=1$ i całkujemy $s$
+na mocy Twierdzenia~\ref{aa:tw:rational-integration-algorithm}.
+W dalszym rozważaniu kryterium zakładamy $h\ne0$
+i wybieramy wielomianową funkcję pierwotną
+$p(x)=\int h(x)\,\mathrm dx$.
+Wielomian $p$ jest niestały; na mocy
 Lematu~\ref{aa:lem:exp-polynomial-constant-field}
 element $t=e^{p(x)}$ jest
 przestępny nad $\mathbb C(x)$
@@ -261,6 +278,7 @@ Z Twierdzenia
 \ref{aa:tw:hyperexponential-criterion}
 wynika, że element
 $st$ ma elementarną funkcję pierwotną
+nad $\mathbb C(x,t)$ bez nowych stałych
 wtedy i tylko wtedy, gdy
 \begin{equation}\label{aa:eq:risch-first-order}
  r'+hr=s
@@ -386,7 +404,8 @@ wielomianowego rozwiązania
 jednorodnego nie ma.
 
 Jeśli $h=c\in\mathbb C^\times$
-jest stały, operator
+jest stały, to dla $S=0$ przyjmujemy $P=0$.
+Dla $S\ne0$ operator
 $P\mapsto P'+cP$ jest
 odwracalny na każdym
 skończenie wymiarowym
@@ -400,7 +419,6 @@ Można to zobaczyć bezpośrednio:
 spełnia $P'+cP=S$, ponieważ
 suma teleskopuje, a wyższe
 pochodne $S$ znikają.
-Dla $S=0$ przyjmujemy $P=0$.
 We wszystkich przypadkach
 wykonaliśmy skończoną liczbę
 działań. Uzasadniliśmy też
@@ -465,9 +483,10 @@ a nie tylko niepowodzenia heurystycznego programu.
 Właściwy algorytm Rischa
 wychodzi daleko poza pole
 $\mathbb C(x,e^{p(x)})$:
-przetwarza odpowiednio
-reprezentowane wieże
-rozszerzeń elementarnych,
+przetwarza efektywnie reprezentowane wieże
+rozszerzeń elementarnych, wyposażone
+w wymagane procedury obliczeniowe
+(w szczególności rozpoznawania stałych i zera),
 redukuje części algebraiczne
 i przestępne i rozwiązuje
 równania różniczkowe o bardziej
@@ -491,9 +510,11 @@ ogólnego twierdzenia.
 \begin{lemat}[Usunięcie pierwszej pochodnej]
 \label{aa:lem:kovacic-normal-form}
 Niech $a,b\in\mathbb C(x)$.
-Lokalnie, w punkcie bez osobliwości
-odpowiednich funkcji, podstawienie
-$y=z\exp(-\tfrac12\int a(x)\,\mathrm dx)$
+W otoczeniu punktu regularności $a,b$
+wybieramy holomorficzną funkcję pierwotną
+$A_0$ funkcji $a$. Podstawienie
+$y=z\exp(-\tfrac12\int a(x)\,\mathrm dx)$,
+gdzie całka nieoznaczona oznacza wybraną funkcję $A_0$,
 przekształca równanie
 \[
  y''+a(x)y'+b(x)y=0
@@ -504,11 +525,15 @@ w równanie $z''=q(x)z$, gdzie
  \in\mathbb C(x).
 \end{equation}
 Podstawienie jest odwracalne
-w lokalnym rozszerzeniu
-liouvillowskim.
+w lokalnym rozszerzeniu liouvillowskim
+w sensie Definicji~\ref{aa:def:pv-liouvillian}:
+można dołączyć $A_0$ i $\exp(-A_0/2)$
+w ciele zarodków funkcji meromorficznych
+w wybranym punkcie, którego ciałem stałych
+jest $\mathbb C$.
 \end{lemat}
 \begin{proof}
-Niech $g=\exp(-\tfrac12\int a\,\mathrm dx)$;
+Niech $g=\exp(-A_0/2)$;
 wtedy $g'/g=-a/2$.
 Dla $y=gz$ mamy
 $y'=g(z'-az/2)$ oraz
@@ -546,34 +571,38 @@ $z'=rz$ otrzymujemy
 $z''=(r'+r^2)z=qz$.
 \end{proof}
 
-\begin{twierdzenie}[Trzy przypadki Kovacica -- wynik klasyczny]
+\begin{twierdzenie}[Klasyfikacja przypadków algorytmu Kovacica -- wynik klasyczny]
 \label{aa:tw:kovacic-classification}
 Niech $q\in\mathbb C(x)$,
 a współczynniki będą zadane
-efektywnie. Dla równania
+efektywnie w sensie Definicji~\ref{aa:def:effective-constants}.
+Dla równania
 $z''=qz$ klasyczny algorytm
 Kovacica rozstrzyga, czy istnieje
 niezerowe rozwiązanie
 liouvillowskie, i jeśli istnieje,
 konstruuje takie rozwiązanie.
-Wynik klasyfikacyjny dla
-logarytmicznej pochodnej
-$r=z'/z$ dopuszcza następujące
-rodzaje przypadków:
+Na mocy kryterium z Twierdzenia~\ref{aa:tw:pv-liouvillian-criterion}
+wystarczy rozstrzygnąć istnienie algebraicznego rozwiązania
+$r$ równania Riccatiego $r'+r^2=q$.
+Klasyfikacja prowadzi do trzech przypadków dodatnich
+i jednego negatywnego, rozpatrywanych kolejno
+(po wykluczeniu poprzednich):
 \begin{enumerate}
-\item $r\in\mathbb C(x)$
+\item istnieje $r\in\mathbb C(x)$
 (przypadek redukowalny);
-\item $r$ jest algebraiczne
-nad $\mathbb C(x)$ stopnia
-$2$ (przypadek grupy imprymitywnej
-grupy Galois);
-\item $r$ jest algebraiczne
+\item istnieje $r$ algebraiczne
+nad $\mathbb C(x)$ stopnia $2$
+(przypadek imprymitywnej grupy Galois);
+\item wystarczy szukać $r$ algebraicznego
 stopnia $4$, $6$ lub $12$
-(przypadek skończonej
-prymitywnej grupy Galois);
+(przypadek skończonej prymitywnej grupy Galois);
 \item nie ma niezerowego
 rozwiązania liouvillowskiego.
 \end{enumerate}
+W przypadkach dodatnich chodzi o istnienie odpowiedniego $r$,
+a nie o stopień algebraiczny każdej logarytmicznej
+pochodnej rozwiązania równania liniowego.
 W przypadkach 1--3
 algorytm wyszukuje skończoną
 liczbę możliwości wynikających
@@ -601,6 +630,9 @@ udowodnionych w tym rozdziale,
 ani nie traktujemy testu
 gałęzi 1 jako testu
 liouvillowskości w całej klasie.
+Rozszerzenie gałęzi wymiernej na dowolny
+potencjał wymierny oraz przypadki drugi i trzeci
+rozwijamy odpowiednio w rozdziałach DA-07--DA-09.
 \end{uwaga}
 
 \section{Gałąź wymierna Riccatiego dla wielomianowego współczynnika}
@@ -654,7 +686,9 @@ co daje tezę.
 \begin{twierdzenie}[Pełny test wymiernego Riccatiego dla $q$ wielomianowego]
 \label{aa:tw:kovacic-polynomial-rational-decision}
 Niech $q\in\mathbb C[x]$
-będzie zadany efektywnie.
+będzie zadany efektywnie w sensie
+Definicji~\ref{aa:def:effective-constants}, łącznie
+z testem przynależności do $\mathbb Z_{\ge0}$.
 Istnieje skończony algorytm,
 który rozstrzyga, czy
 równanie
@@ -662,10 +696,10 @@ równanie
  r'+r^2=q
 \end{equation}
 ma rozwiązanie $r\in\mathbb C(x)$.
-Jeżeli $q$ jest stałe,
+Jeżeli $q$ jest stałe (w tym $q=0$),
 rozwiązaniem jest dowolny
 stały pierwiastek kwadratowy $q$.
-Jeżeli $\deg q$ jest nieparzysty,
+Dla niestałego $q$, jeżeli $\deg q$ jest nieparzysty,
 nie ma rozwiązania wymiernego.
 Gdy $\deg q=2d\ge2$,
 procedura obejmuje dokładnie
@@ -680,6 +714,9 @@ współczynniki wielomianu $P$
 stopnia $n$.
 \end{twierdzenie}
 \begin{proof}
+Jeśli $q$ jest stałe, także gdy $q=0$,
+wybieramy stałe $r$ z $r^2=q$ i kończymy procedurę.
+W dalszym ciągu zakładamy, że $q$ jest niestałe.
 W Lemacie~\ref{aa:lem:kovacic-rational-poles}
 otrzymaliśmy postać
 $r=\omega+P'/P$, gdzie
@@ -760,10 +797,11 @@ równy $2a_dn$. Dlatego
  n=\frac{[x^{d-1}](q-\omega^2-\omega')}
           {2a_d}.
 \end{equation}
-Jeśli otrzymana liczba
-nie należy do $\mathbb Z_{\ge0}$,
-to wybór $\omega$ jest
-niemożliwy.
+Stosujemy test przynależności do $\mathbb Z_{\ge0}$
+z Definicji~\ref{aa:def:effective-constants}.
+Jeśli otrzymana liczba nie należy do tego zbioru,
+to wybór $\omega$ jest niemożliwy; w przeciwnym
+przypadku test zwraca konkretny stopień $n$.
 
 W pozostałych przypadkach
 podstawiamy
@@ -800,10 +838,9 @@ wyborów $\omega$, ten sam
 stopień $n$ i rozwiązanie
 jednego z badanych układów.
 Algorytm nie odrzuci więc
-żadnego wymiernego rozwiązania.
-Dla $q$ stałego zawsze
-wystarcza stałe $r$
-z $r^2=q$, co kończy dowód.
+żadnego wymiernego rozwiązania w przypadku niestałego $q$.
+W przypadku stałego $q$ istnienie rozwiązania rozstrzygnęliśmy
+na początku dowodu.
 \end{proof}
 
 \begin{przyklad}[Dwa wyniki pozytywne]
@@ -882,8 +919,12 @@ Stąd niezerowa funkcja
  z=x^{-1/4}\exp\left(\tfrac23x^{3/2}\right)
 \]
 spełnia $z'/z=r$, a z Lematu~\ref{aa:lem:kovacic-riccati}
-także $z''=qz$. Jest liouvillowska, gdyż powstaje
+także $z''=qz$. Jest liouvillowska w sensie
+Definicji~\ref{aa:def:pv-liouvillian}, gdyż powstaje
 przez rozszerzenia algebraiczne i wykładnicze.
+Wybieramy je w ciele zarodków funkcji meromorficznych
+w ustalonym punkcie różnym od zera, więc nie powstają
+nowe stałe względem $\mathbb C$.
 Odrzucenie gałęzi wymiernej nie oznacza zatem
 braku rozwiązań liouvillowskich.
 \end{przyklad}
@@ -914,18 +955,19 @@ testowi wymiernemu.
 \item Dla $f\in\mathbb C(x)$
 procedura wymierna
 z~\ref{aa:tw:rational-integration-algorithm}
-wyznacza pochodną wymierną,
-residua i logarytmy, a
+wyznacza wymierną część $R$ funkcji pierwotnej,
+residua i składniki logarytmiczne, a
 test znikania residuów
 rozstrzyga istnienie
 \emph{wymiernej} funkcji pierwotnej.
 \item Dla $s\in\mathbb C(x)$,
 $h\in\mathbb C[x]\setminus\{0\}$
 procedura~\ref{aa:tw:risch-polynomial-h-algorithm}
-i kryterium AA-45
-rozstrzygają elementarność
-funkcji pierwotnej
-$s\exp(\int h\,\mathrm dx)$.
+i kryterium z Twierdzenia~\ref{aa:tw:hyperexponential-criterion}
+rozstrzygają istnienie elementarnej
+funkcji pierwotnej funkcji
+$s\exp(\int h\,\mathrm dx)$, gdzie całka nieoznaczona
+oznacza wybór wielomianowej funkcji pierwotnej $h$.
 \item Dla $z''=qz$ z
 $q\in\mathbb C[x]$
 procedura~\ref{aa:tw:kovacic-polynomial-rational-decision}
