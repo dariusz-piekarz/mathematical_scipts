@@ -220,3 +220,6 @@ Blob eb2d7be237a2ee417d3445a1a6858a07a7452d36, poprzedni c596285462458c970379d78
 
 ## AT-34 — druga stabilizacja sekcji 3–4 (08.12.2026)
 Blob eb2d7be237a2ee417d3445a1a6858a07a7452d36 niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-02-sections-03-04.md). Odrębny pełny odczyt 10 jednostek teorii i 7 dowodów; R3/S3 10/10. U21 wyłączona z 2+1. Porównanie z pierwszą stabilizacją potwierdza identyczność sekcji 3–4. Druga stabilizacja 4/7 sekcji. Bez CI, integracji i statusów formalnych. Następnie druga stabilizacja teorii sekcji 5–6.
+
+## AT-34 — druga stabilizacja sekcji 5–6 (08.12.2026)
+Blob eb2d7be237a2ee417d3445a1a6858a07a7452d36 niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-02-sections-05-06.md). Odrębny pełny odczyt 16 jednostek teorii (w U29 tylko część teoretyczna), 7 dowodów, R3/S3 16/16. Zachowano wcześniejsze testy i weryfikację źródła Weibela; sekcje 5–6 identyczne z pierwszym odbiorem. Druga stabilizacja 6/7 sekcji. U21 i kontrprzypadek U29 w 1+1. Bez CI, integracji i formalnych statusów. Następnie druga stabilizacja sekcji 7 i domknięcie drugiej stabilizacji teorii.
