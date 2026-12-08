@@ -233,3 +233,11 @@ TeX niezmieniony, blob c99722dfcdc570c0ab5cd510a81f5022ef14cf40. Dowód 4 drugi 
 ### 08 — domknięcie merytoryczne
 
 Dowód 4 sceptyczny PASS; wszystkie 5 dowodów po 2+1, 3 przykłady po 1+1. TeX niezmieniony, blob c99722dfcdc570c0ab5cd510a81f5022ef14cf40; 7/7 zależności zgodnych. Manifest 08 zaktualizowany na podstawie źródła; wykonawcza walidacja i formalne E3/DG-01 otwarte. Raport `audits/lie_algebras/2026-12-08-LIE-08-skeptical-closure-01.md`. Następnie odbiór techniczny LIE-08 oraz LIE-09 — podalgebry Cartana i rozkład Fittinga.
+
+### 08 — częściowy odbiór techniczny
+
+Manifesty algebraiczne 48099862709, notacja 48099862710 i terminologia 48099862699 PASS. Odrębny TS manifest FAIL; bez ingerencji. Aktualna kompilacja LIE i PDF niepotwierdzone; E3/DG-01 otwarte. Raport `audits/lie_algebras/2026-12-08-LIE-08-technical-preflight.md`.
+
+### 09 — przegląd materiałowy
+
+Odczytano cztery raporty AA-64, identyczność treści z historycznie odebranym blobem poza komentarzem potwierdzona. 5 dowodów, 2 przykłady, 9 etykiet, 13 celów odsyłaczy (8 zewnętrznych, sprawdzono deklaracje). Zachowano historyczne regresje bez powtarzania. TeX niezmieniony, blob fe879b6eb9566dd507d7417b6c2efdc505bfc47c. Raport `audits/lie_algebras/2026-12-08-LIE-09-material-review.md`. Następnie audyt naprawczy LIE-09 oraz powrót do technicznego odbioru LIE-05–08 po uzyskaniu odpowiedniej kompilacji. Formalne E3/DG-01 otwarte.
