@@ -5,7 +5,7 @@ Stan bazowy: 32 aktywne rozdziały (AT-00–31); E3 i DG-01 odebrane dla istniej
 | Temat | Stan |
 |---|---|
 | Widma i uogólnione teorie homologii i kohomologii | AT-17 aktywny |
-| Wymierna teoria homotopii | Kandydat 32; szkic 7/7, audyt naprawczy 7/7, pierwsza i druga stabilizacja 29/29 jednostek (7/7 sekcji), sceptyczny odbiór 12/29 (3/7 pełnych sekcji) |
+| Wymierna teoria homotopii | Kandydat 32; szkic 7/7, audyt naprawczy 7/7, pierwsza i druga stabilizacja 29/29 jednostek (7/7 sekcji), sceptyczny odbiór 20/29 (5/7 pełnych sekcji) |
 | Zaawansowane ciągi spektralne i stabilne grupy homotopii | Oczekuje |
 | Homologia i kohomologia grup | Oczekuje |
 | Ekwiwariantna topologia algebraiczna | Oczekuje |
@@ -63,3 +63,6 @@ Sekcje 1–3: 11/12 jednostek przyjętych, korekta sformułowania lem:at-rat-coh
 
 ## Lokalna rewalidacja lematu o kohomologii — 08.12.2026
 Stabilizacja 2+1 skorygowanego lem:at-rat-coho-product: 3/3 PASS, bez zmian TeX. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-cohomology-local-revalidation.md). Pierwsza i druga stabilizacja ponownie aktualne 29/29; sceptyczny odbiór 12/29 (3/7 sekcji). Następnie sceptyczny odbiór sekcji 4–5. Bez CI/PDF i integracji.
+
+## Sceptyczny odbiór, partia 2 — 08.12.2026
+Sekcje 4–5: 8/8 jednostek teorii i 6/6 dowodów PASS, TeX niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-skeptical-02-sections-04-05.md). Obie stabilizacje aktualne 29/29; sceptyczny odbiór 20/29 jednostek, 10/13 dowodów, 5/7 sekcji. Następnie sceptyczny odbiór sekcji 6–7. Bez CI/PDF i integracji.
