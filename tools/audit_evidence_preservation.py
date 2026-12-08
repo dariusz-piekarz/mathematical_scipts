@@ -78,6 +78,8 @@ def assess(old, new, old_result, old_blobs, new_blobs, reconciliation):
                 if not isinstance(ext,dict) or ext!=right.get("dependency_blobs") or any(old_blobs.get(p)!=b or new_blobs.get(p)!=b for p,b in (ext or {}).items()):
                     reasons.append("transitive_external_dependency_changed")
                 stack.extend(ld)
+            if a.get("route") == "direct_e3" and new_blobs.get(a.get("direct_e3_eligibility_report")) != a.get("direct_e3_eligibility_report_blob"):
+                reasons.append("original_direct_e3_eligibility_changed")
             if any(new_blobs.get(r.get("report"))!=r.get("report_blob") for r in a.get("reviews",[])):
                 reasons.append("original_report_changed_or_missing")
         if not all(c.get(key) is True for key in ("identity_confirmed","context_unchanged","dependency_scope_reviewed","unresolved_impact_addressed")) or not str(c.get("reason","")).strip():
@@ -86,7 +88,7 @@ def assess(old, new, old_result, old_blobs, new_blobs, reconciliation):
             pending.append({"unit":uid,"reasons":sorted(set(reasons))})
         else:
             accepted[uid]={"original_revision":old["revision"],"original_source_blob":old["source_blob"],
-                           "reviews":a["reviews"],"reconciliation_report":report,
+                           "reviews":a["reviews"],"unit_sha256":a["content_sha256"],"reconciliation_report":report,
                            "reconciliation_report_blob":reconciliation["report_blob"],
                            "new_source_blob":new["source_blob"]}
     return {"before_revision":old["revision"],"after_revision":new["revision"],"path":new["path"],
@@ -135,10 +137,14 @@ def main():
     if any(i["code"] not in permitted for i in new_result["issues"]):
         raise ValueError("new mapping has unresolved coverage or evidence defects")
     result=assess(old,new,old_result,ob,nb,rec)
+    # Recompute preservation inside the same process, never trust an imported
+    # list of candidates. A complete new set of reviews takes precedence.
+    result["coverage_with_preservation"]=validate(ns,nraw,new,nb,nrr,
+        verified_preservation=result["preservation_candidates"])
     result["old_evidence_commit"]=evidence_ref
     result["old_manifest_path"]=args.old_manifest
     print(json.dumps(result,ensure_ascii=False,indent=2))
-    return 0
+    return 0 if result["coverage_with_preservation"]["structural_evidence_complete"] else 2
 if __name__=="__main__":
     try:
         sys.exit(main())
