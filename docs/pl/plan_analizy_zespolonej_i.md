@@ -103,3 +103,6 @@ CI 48119592990 oba zadania PASS, artefakt 16193638532, PDF 5/5 stron obejrzanych
 
 ### 08.12.2026 — AZ1-02, szkic
 Aktywny przydział drafts/pl/complex_analysis_i/02-rozniczkowalnosc-zespolona.tex na gałęzi az1-integration-2026-12-08. Szkic 6 dowodów, 3 przykładów; 16 etykiet, 6 lokalnych i 7 kwalifikowanych wystąpień bez braków statycznych. Raport audits/complex_analysis_i/2026-12-08-AZ1-02-draft-01.md. Nie włączono do katalogu i nie uruchamiano CI. Następnie audyt naprawczy i DK-01 (R3/S3 oddzielnie), bez ponawiania AZ1-01. Zachować odrębne centralne uzgodnienie AZ1-01.
+
+### 08.12.2026 — AZ1-02, audyt naprawczy
+Źródło b7001403e87fe39b034c99e46f6cde9bcf9d8555 → d03ad6e7625e51fe0736348d130b079439a221f4, ITER6 d431a34606be6ab9cff0f72e228f7f206212edb6. Audyt sześciu dowodów, trzech przykładów i tekstu ciągłego; osobna ocena R3/S3 w audits/complex_analysis_i/2026-12-08-AZ1-02-repair-01.md. Brak fałszywych tez i błędnych rachunków, poprawiono jawność struktur, reszty, zmiennych, reguł i zakresów, rozpisano przejścia. Statyka 16 etykiet, 6 lokalnych i 8 kwalifikowanych wystąpień PASS. Rachunki 3/3 sprawdzone od podstaw raz; bez nowych przykładów i twierdzeń. Formalne bramki otwarte, bez CI. Przydział drafts/pl/complex_analysis_i/02-rozniczkowalnosc-zespolona.tex, następnie pierwsza czysta stabilizacja teorii i przykładów. AZ1-01 bez zmian.
