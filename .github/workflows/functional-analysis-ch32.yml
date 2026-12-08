@@ -4,10 +4,7 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'chapters/pl/operator_theory/02-*.tex'
-      - 'chapters/pl/operator_theory/03-*.tex'
-      - 'chapters/pl/operator_theory/13-*.tex'
-      - 'chapters/pl/operator_theory/14-*.tex'
+      - '.github/ci-requests/functional-analysis-ch32.json'
       - 'chapters/pl/functional_analysis/32-*.tex'
       - 'chapters/pl/functional_analysis/33-*.tex'
       - 'chapters/pl/linear_algebra/14-*.tex'
@@ -20,7 +17,11 @@ on:
       - 'application/tests/test_operator_theory_af32_af33_migration.py'
       - 'tools/tests/test_functional_analysis_ch32.py'
       - '.github/workflows/functional-analysis-ch32.yml'
+      - 'shared/pl/**'
+      - 'latex/pl/**'
+      - 'catalog/iteration_6_chapter_renames.json'
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 jobs:
@@ -29,6 +30,11 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow functional-analysis-ch32 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Historical AF32 regressions
         run: python3 tools/tests/test_functional_analysis_ch32.py
       - name: Verify migration inventory and references

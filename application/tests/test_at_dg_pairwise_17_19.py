@@ -8,7 +8,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-AT = ROOT / "chapters/pl/algebraic_topology/17-konstrukcja-pontriagina-thoma-i-podstawy-teorii-kobordyzmow.tex"
+AT = ROOT / "chapters/pl/algebraic_topology/18-konstrukcja-pontriagina-thoma-i-podstawy-teorii-kobordyzmow.tex"
 DG = ROOT / "chapters/pl/differential_geometry_and_topology/19-kobordyzmy-i-rachunek-uchwytow.tex"
 MANIFEST = ROOT / "application/config/KANDYDACI_SCALEN_AT_DG_ETAP_07.json"
 

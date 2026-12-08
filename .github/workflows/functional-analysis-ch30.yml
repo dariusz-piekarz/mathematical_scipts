@@ -4,15 +4,18 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'chapters/pl/operator_theory/05-*.tex'
-      - 'chapters/pl/operator_theory/09-*.tex'
-      - 'chapters/pl/operator_theory/11-*.tex'
+      - '.github/ci-requests/functional-analysis-ch30.json'
       - 'sources/pl/operator_theory_migration_archive/30-teoria-fredholma-i-twierdzenie-riesza-schaudera.tex'
       - 'catalog/operator_theory_af30_preflight.json'
       - 'application/tests/test_operator_theory_af30_migration.py'
       - 'tools/tests/test_functional_analysis_ch30.py'
       - '.github/workflows/functional-analysis-ch30.yml'
+      - 'shared/pl/**'
+      - 'latex/pl/**'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'catalog/iteration_6_chapter_renames.json'
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 jobs:
@@ -21,6 +24,11 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow functional-analysis-ch30 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Historical numerical and proof regressions
         run: python3 tools/tests/test_functional_analysis_ch30.py
       - name: Verify active migration and consumers

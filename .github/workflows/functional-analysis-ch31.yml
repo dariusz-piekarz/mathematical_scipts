@@ -4,11 +4,8 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
+      - '.github/ci-requests/functional-analysis-ch31.json'
       - 'chapters/pl/functional_analysis/31-*.tex'
-      - 'chapters/pl/operator_theory/09-*.tex'
-      - 'chapters/pl/operator_theory/10-*.tex'
-      - 'chapters/pl/operator_theory/12-*.tex'
-      - 'chapters/pl/operator_theory/13-*.tex'
       - 'chapters/pl/mathematical_analysis_ii/07-*.tex'
       - 'chapters/pl/mathematical_analysis_ii/38-*.tex'
       - 'sources/pl/operator_theory_migration_archive/31-*.tex'
@@ -19,7 +16,12 @@ on:
       - 'chapters/pl/mathematical_analysis_ii/12-*.tex'
       - 'tools/tests/test_functional_analysis_ch31.py'
       - '.github/workflows/functional-analysis-ch31.yml'
+      - 'shared/pl/**'
+      - 'latex/pl/**'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'catalog/iteration_6_chapter_renames.json'
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 jobs:
@@ -28,6 +30,11 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow functional-analysis-ch31 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Historical AF31 regressions
         run: python3 tools/tests/test_functional_analysis_ch31.py
       - name: Verify migration inventory and references

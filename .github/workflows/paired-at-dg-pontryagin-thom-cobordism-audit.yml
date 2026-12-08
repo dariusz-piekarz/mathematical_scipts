@@ -1,14 +1,18 @@
-name: AT17-DG19 Pontryagin-Thom cobordism and handle audit
+name: AT17-DG19 Pontryagin-Thom cobordism and handle audit (current AT18; historical ID)
 on:
   push:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - "chapters/pl/algebraic_topology/17-*.tex"
-      - "chapters/pl/differential_geometry_and_topology/19-*.tex"
-      - "application/tests/test_at_dg_pairwise_17_19.py"
-      - "application/config/KANDYDACI_SCALEN_AT_DG_ETAP_07.json"
-      - ".github/workflows/paired-at-dg-pontryagin-thom-cobordism-audit.yml"
+      - '.github/ci-requests/paired-at-dg-pontryagin-thom-cobordism-audit.json'
+      - 'chapters/pl/differential_geometry_and_topology/19-*.tex'
+      - 'application/tests/test_at_dg_pairwise_17_19.py'
+      - 'application/config/KANDYDACI_SCALEN_AT_DG_ETAP_07.json'
+      - '.github/workflows/paired-at-dg-pontryagin-thom-cobordism-audit.yml'
+      - 'shared/pl/**'
+      - 'latex/pl/**'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'catalog/algebraic_topology_renumbering_preflight.json'
   workflow_dispatch:
 
 jobs:
@@ -16,6 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow paired-at-dg-pontryagin-thom-cobordism-audit --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: AT-DG comparative proof and source preservation regressions
         run: python3 -m unittest discover -s application/tests -p 'test_at_dg_pairwise_17_19.py' -v
       - name: Install LaTeX and PDF inspection utilities
@@ -24,45 +33,9 @@ jobs:
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
             texlive-latex-base texlive-latex-recommended texlive-latex-extra \
             texlive-pictures texlive-lang-polish texlive-fonts-recommended lmodern poppler-utils
-      - name: Assemble thirty-chapter dependency-complete AT comparison context
+      - name: Copy canonical AT master with current chapter order
         working-directory: books/pl
-        run: |
-          sed '/^\\begin{document}/,$d' algebraic_topology.tex > audit_at_17_dg19.tex
-          cat >> audit_at_17_dg19.tex <<'TEX'
-          \begin{document}
-          \tableofcontents
-          \input{../../chapters/pl/algebraic_topology/01-jezyk-i-podstawowe-konstrukcje-topologiczne.tex}
-          \input{../../chapters/pl/algebraic_topology/02-podstawy-algebry-abstrakcyjnej-grupy-pierscienie-i-moduly.tex}
-          \input{../../chapters/pl/algebraic_topology/03-algebra-homologiczna-moduly-kompleksy-i-ko-homologie.tex}
-          \input{../../chapters/pl/algebraic_topology/04-homotopia-nakrycia-i-komorkowe-modele-przestrzeni.tex}
-          \input{../../chapters/pl/algebraic_topology/05-homologia-przestrzeni.tex}
-          \input{../../chapters/pl/algebraic_topology/06-wyzsze-grupy-homotopii-i-zwiazek-z-homologia.tex}
-          \input{../../chapters/pl/algebraic_topology/07-fibracje-i-dlugi-ciag-homotopii.tex}
-          \input{../../chapters/pl/algebraic_topology/08-kohomologia-singularna-i-iloczyn-kubkowy.tex}
-          \input{../../chapters/pl/algebraic_topology/09-formy-rozniczkowe-orientacja-i-kohomologia-de-rhama.tex}
-          \input{../../chapters/pl/algebraic_topology/10-homologia-i-kohomologia-c-echa-od-pokryc-do-granic-przestrzeni.tex}
-          \input{../../chapters/pl/algebraic_topology/11-przeciecia-dualnosc-i-klasy-charakterystyczne.tex}
-          \input{../../chapters/pl/algebraic_topology/12-ciagi-spektralne-od-filtracji-do-fibracji-serre-a.tex}
-          \input{../../chapters/pl/algebraic_topology/13-przestrzenie-klasyfikujace-i-teoria-przeszkod.tex}
-          \input{../../chapters/pl/algebraic_topology/14-wieze-postnikowa-iloczyny-whiteheada-i-operacje-steenroda.tex}
-          \input{../../chapters/pl/algebraic_topology/15-operacje-kohomologiczne-naturalnosc-iloczyny-i-relacje.tex}
-          \input{../../chapters/pl/algebraic_topology/16-zawieszenie-twierdzenie-freudenthala-i-homotopia-stabilna.tex}
-          \input{../../chapters/pl/algebraic_topology/17-konstrukcja-pontriagina-thoma-i-podstawy-teorii-kobordyzmow.tex}
-          \input{../../chapters/pl/algebraic_topology/18-homologia-morse-a-od-punktow-krytycznych-do-homologii-singular.tex}
-          \input{../../chapters/pl/algebraic_topology/19-stopien-indeks-punktu-stalego-i-twierdzenie-lefschetza.tex}
-          \input{../../chapters/pl/algebraic_topology/20-zwartosc-i-sklejanie-trajektorii-morse-a-podstawy-analityczne.tex}
-          \input{../../chapters/pl/algebraic_topology/21-indeks-pol-wektorowych-i-twierdzenie-poincarego-hopfa-z-brzegi.tex}
-          \input{../../chapters/pl/algebraic_topology/22-kohomologia-z-nosnikami-zwartymi-i-homologia-borel-moore-a.tex}
-          \input{../../chapters/pl/algebraic_topology/23-kohomologia-snopow-z-nosnikami-i-podstawy-dualnosci-verdiera.tex}
-          \input{../../chapters/pl/algebraic_topology/24-homologia-przeciec-snopy-perwersyjne-i-twierdzenie-o-rozkladzi.tex}
-          \input{../../chapters/pl/algebraic_topology/25-kategorie-pochodne-struktury-hodge-a-cykle-zanikajace-i-monodr.tex}
-          \input{../../chapters/pl/algebraic_topology/26-wariacje-struktur-hodge-a-koneksja-gaussa-manina-i-degeneracje.tex}
-          \input{../../chapters/pl/algebraic_topology/27-szesc-operacji-snopowych-dualnosc-verdiera-i-cykle-specjalizac.tex}
-          \input{../../chapters/pl/algebraic_topology/28-topologia-gladkich-zespolonych-odmian-projektowych-twierdzenia.tex}
-          \input{../../chapters/pl/algebraic_topology/29-dalsze-narzedzia-homotopii-granice-odwrotne-przeszkody-operacj.tex}
-          \input{../../chapters/pl/algebraic_topology/30-minimalne-przypomnienie-geometrii-rozniczkowej.tex}
-          \end{document}
-          TEX
+        run: cp algebraic_topology.tex audit_at_17_dg19.tex
       - name: Triple-compile LaTeX and require stable, resolved references
         working-directory: books/pl
         run: |
@@ -97,6 +70,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow paired-at-dg-pontryagin-thom-cobordism-audit --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Install TeX toolchain
         run: |
           sudo apt-get update -qq

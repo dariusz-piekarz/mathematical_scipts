@@ -174,6 +174,13 @@ class StructureTests(unittest.TestCase):
             self.next_drivers[path] = self.drivers[path].replace("report", "book")
         self.assertEqual({group for group, reasons in self.run_case().items() if reasons}, groups)
 
+    def test_dg_structural_routing(self):
+        self.append("dg")
+        self.assertEqual(self.run_case(), {group: [] for group in GROUPS})
+        path = "books/pl/differential_geometry_and_topology.tex"
+        self.next_drivers[path] = self.next_drivers[path].replace("report", "book")
+        self.assertEqual({group for group, reasons in self.run_case().items() if reasons}, {"dg"})
+
     def test_dt_counter_change_is_conservative(self):
         self.append("dt")
         path = "books/pl/distribution_theory.tex"

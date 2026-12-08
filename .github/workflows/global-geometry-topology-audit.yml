@@ -4,23 +4,27 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - "chapters/pl/algebraic_topology/**"
-      - "chapters/pl/differential_geometry_and_topology/**"
-      - "chapters/pl/algebraic_geometry/**"
-      - "shared/pl/**"
-      - "books/pl/algebraic_topology.tex"
-      - "books/pl/differential_geometry_and_topology.tex"
-      - "books/pl/algebraic_geometry.tex"
-      - "application/scripts/audit_cross_volume_geometry_topology.py"
-      - "application/tests/test_cross_volume_geometry_topology.py"
-      - ".github/workflows/global-geometry-topology-audit.yml"
+      - '.github/ci-requests/global-geometry-topology-audit.json'
+      - 'shared/pl/**'
+      - 'application/scripts/audit_cross_volume_geometry_topology.py'
+      - 'application/tests/test_cross_volume_geometry_topology.py'
+      - '.github/workflows/global-geometry-topology-audit.yml'
+      - 'latex/pl/**'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'catalog/iteration_6_chapter_renames.json'
   workflow_dispatch:
+  workflow_call:
 
 jobs:
   audit-unmerged-volumes:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow global-geometry-topology-audit --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
@@ -49,6 +53,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow global-geometry-topology-audit --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Install LaTeX and PDF inspection tools
         run: |
           sudo apt-get update -qq

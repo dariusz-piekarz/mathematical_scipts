@@ -5,14 +5,17 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - "chapters/pl/measure_theory/15-dualnosc-wypuklosc-i-slaba-zbieznosc-w-przestrzeniach-lp.tex"
-      - "books/pl/measure_theory.tex"
-      - "chapters/pl/measure_theory/10-regularnosc-funkcji-mierzalnych-i-aproksymacja-funkcjami-ciaglymi.tex"
-      - "chapters/pl/measure_theory/14-przestrzenie-lp-i-ich-podstawowe-wlasnosci.tex"
-      - "tools/tests/test_measure_theory_ch15_li_gate.py"
-      - "tools/tests/test_measure_theory_book_integrity.py"
-      - "audits/measure_theory/00-audyt-lii-rozdzial-15-bramka-regresji-2026-11-23.md"
-      - ".github/workflows/measure-theory-ch15-lii-gate.yml"
+      - '.github/ci-requests/measure-theory-ch15-lii-gate.json'
+      - 'books/pl/measure_theory.tex'
+      - 'chapters/pl/measure_theory/10-regularnosc-funkcji-mierzalnych-i-aproksymacja-funkcjami-ciaglymi.tex'
+      - 'chapters/pl/measure_theory/14-przestrzenie-lp-i-ich-podstawowe-wlasnosci.tex'
+      - 'tools/tests/test_measure_theory_ch15_li_gate.py'
+      - 'tools/tests/test_measure_theory_book_integrity.py'
+      - '.github/workflows/measure-theory-ch15-lii-gate.yml'
+      - 'shared/pl/**'
+      - 'latex/pl/**'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'catalog/iteration_6_chapter_renames.json'
   workflow_dispatch:
 
 permissions:
@@ -28,6 +31,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow measure-theory-ch15-lii-gate --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -35,7 +43,7 @@ jobs:
         run: python -m py_compile tools/tests/test_measure_theory_ch15_li_gate.py
       - name: Run 8 independent LII regression cases on real repository sources
         run: python -m unittest discover -s tools/tests -p 'test_measure_theory_ch15_li_gate.py' -v
-      - name: Audit cross-file labels, references and 31-chapter structure
+      - name: Audit cross-file labels, references and current book structure
         run: python -m unittest discover -s tools/tests -p 'test_measure_theory_book_integrity.py' -v
 
   pdf:
@@ -43,13 +51,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow measure-theory-ch15-lii-gate --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Install LaTeX packages including lmodern and Polish babel
         run: |
           sudo apt-get update -qq
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
             latexmk lmodern texlive-latex-base texlive-latex-recommended \
             texlive-latex-extra texlive-fonts-recommended texlive-lang-polish poppler-utils
-      - name: Compile complete 31-chapter book with cross-references
+      - name: Compile current book with cross-references
         run: |
           cd books/pl
           latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error measure_theory.tex

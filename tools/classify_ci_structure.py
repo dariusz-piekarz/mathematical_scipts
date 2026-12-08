@@ -40,6 +40,7 @@ GROUPS = {
     "rp3": ("probability_volume_iii",),
     "rp4": ("probability_volume_iv",),
     "gw": ("graph_and_knot_theory",),
+    "dg": ("differential_geometry_and_topology",),
 }
 INPUT = re.compile(r"\\input\{\.\./\.\./(chapters/pl/[^{}\r\n]+\.tex)\}")
 

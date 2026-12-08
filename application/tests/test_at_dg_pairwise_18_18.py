@@ -13,7 +13,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-AT_PATH = ROOT / "chapters/pl/algebraic_topology/18-homologia-morse-a-od-punktow-krytycznych-do-homologii-singular.tex"
+AT_PATH = ROOT / "chapters/pl/algebraic_topology/19-homologia-morse-a-od-punktow-krytycznych-do-homologii-singular.tex"
 DG_PATH = ROOT / "chapters/pl/differential_geometry_and_topology/18-teoria-morse-a-punkty-krytyczne-uchwyty-i-przeplyw.tex"
 MANIFEST = ROOT / "application/config/KANDYDACI_SCALEN_AT_DG_ETAP_06.json"
 

@@ -72,6 +72,8 @@ jobs:
         continue-on-error: true
         run: python -m scripts.audit_graph_coverage --db data/biblioteka.db --catalog ../catalog/books.json --out data/graph_coverage.json
       - name: Report coordinate chart terminology in all TeX sources
+        id: chart-terminology
+        continue-on-error: true
         run: python scripts/audit_chart_terminology.py --root .. --report data/chart_terminology.json --strict
       - name: Upload complete reference/provenance audit
         if: always()
@@ -105,4 +107,9 @@ jobs:
         if: ${{ always() && steps.graph-coverage.outcome == 'failure' }}
         run: |
           echo "::error::Chapter or graph coverage failed. See reference-provenance-audit; This run does not certify full application tests."
+          exit 1
+      - name: Require successful chart terminology
+        if: ${{ always() && steps.chart-terminology.outcome == 'failure' }}
+        run: |
+          echo '::error::Chart terminology failed. See content-only audit evidence.'
           exit 1

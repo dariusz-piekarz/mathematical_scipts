@@ -24,7 +24,8 @@ MAIN_NAMES = ["mathematical_analysis_i", "mathematical_analysis_ii", "linear-alg
               "general-topology-chapter", "logic-and-set-theory-chapter", "nonclassical-logic-book"]
 ADDITIONAL_NAMES = ["rtpc-fsg-validation", "operator-theory-book", "category-theory-ch00",
                     "probability-xr-hyper", "graph-and-knot-algorithms", "graph-and-knot-global-audit"]
-NAMES = ALG_NAMES + AT_NAMES + DT_NAMES + FA_NAMES + ME_NAMES + PDE_NAMES + GMT_NAMES + HA_NAMES + ALGEBRA_NAMES + MAIN_NAMES + ADDITIONAL_NAMES
+HISTORICAL_NAMES = ["paired-at-dg-cohomology-homology-audit","paired-at-dg-duality-characteristic-audit","paired-at-dg-euler-index-boundary-audit","paired-at-dg-higher-homotopy-hurewicz-audit","paired-at-dg-homotopy-homology-audit","paired-at-dg-morse-homology-audit","paired-at-dg-pontryagin-thom-cobordism-audit","functional-analysis-ch29","functional-analysis-ch30","functional-analysis-ch31","functional-analysis-ch32","functional-analysis-ch33","measure-theory-ch15-lii-gate","global-geometry-topology-audit"]
+NAMES = ALG_NAMES + AT_NAMES + DT_NAMES + FA_NAMES + ME_NAMES + PDE_NAMES + GMT_NAMES + HA_NAMES + ALGEBRA_NAMES + MAIN_NAMES + ADDITIONAL_NAMES + HISTORICAL_NAMES
 
 
 def paths_for(source):
@@ -269,13 +270,46 @@ class RoutingTests(unittest.TestCase):
                 "remaining content diagnostics when manuscript links are broken.").replace(
                 "application test results are reported separately.",
                 "This run does not certify full application tests.")
-            self.assertEqual(expected.strip(), step(content, name).strip(), name)
+            actual = step(content, name)
+            if name == "Report coordinate chart terminology in all TeX sources":
+                actual = actual.replace("        id: chart-terminology\n        continue-on-error: true\n", "")
+            self.assertEqual(expected.strip(), actual.strip(), name)
+        self.assertIn("steps.chart-terminology.outcome == 'failure'", content)
+        self.assertIn("Require successful chart terminology", content)
         for name in ("Run full native Windows suite and classify every skip",
                      "Run application regression tests and classify every skip",
                      "Verify real reading controls, fullscreen, references and TikZ images",
                      "Test real browser Explorer, reader and graph"):
             self.assertIn(name, full)
             self.assertNotIn(name, content)
+
+    def test_historical_gates(self):
+        pairs = [name for name in HISTORICAL_NAMES if name.startswith("paired-at-dg-")]
+        for name in pairs:
+            self.assertIn("run: cp algebraic_topology.tex ", self.sources[name])
+            self.assertNotIn("Assemble thirty-chapter", self.sources[name])
+            self.assertFalse(any(path.startswith("chapters/pl/algebraic_topology/") for path in self.paths[name]))
+            self.assertTrue(any(path.startswith("chapters/pl/differential_geometry_and_topology/") for path in self.paths[name]))
+        for old, current, suffix in [(17,18,"17_19"), (18,19,"18_18"), (21,22,"21_17")]:
+            p = ROOT / f"application/tests/test_at_dg_pairwise_{suffix}.py"
+            source = p.read_text(encoding="utf-8")
+            self.assertNotIn(f"chapters/pl/algebraic_topology/{old}-", source)
+            match = re.search(r'"(chapters/pl/algebraic_topology/[^"]+\.tex)"', source)
+            self.assertIsNotNone(match)
+            self.assertTrue(match[1].startswith(f"chapters/pl/algebraic_topology/{current}-"))
+            self.assertTrue((ROOT / match[1]).is_file())
+        for i in range(29,34):
+            name = f"functional-analysis-ch{i}"
+            self.assertNotIn(name, self.routes("chapters/pl/operator_theory/04-example.tex"))
+            self.assertIn(name, self.routes(f"tools/tests/test_functional_analysis_ch{i}.py"))
+        self.assertNotIn("measure-theory-ch15-lii-gate", self.routes(
+            "chapters/pl/measure_theory/15-dualnosc-wypuklosc-i-slaba-zbieznosc-w-przestrzeniach-lp.tex"))
+        self.assertIn("measure-theory-ch15-lii-gate", self.routes("tools/tests/test_measure_theory_ch15_li_gate.py"))
+        self.assertIn("statuses: write", self.sources["measure-theory-ch15-lii-gate"])
+        light = (WORKFLOWS / "global-geometry-topology-structure.yml").read_text(encoding="utf-8")
+        self.assertIn("Compute deterministic three-book dependency and collision manifest", light)
+        self.assertNotIn("pdflatex", light)
+        self.assertIn("Compile AG-00–10", self.sources["global-geometry-topology-audit"])
 
     def test_gate_in_every_checkout(self):
         for name, source in self.sources.items():
