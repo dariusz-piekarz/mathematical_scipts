@@ -145,3 +145,7 @@ Bramka 48080669708 FAIL (jedno REVIEW LIE-03:375, słowo „włączyć”). Mani
 ### 04 — przegląd materiałowy i audyt naprawczy
 
 Odczytano sześć raportów AA-59. Źródło wejściowe 823f2d5bc1fc28ca747e79f3387b1bf9ff60d780 identyczne poza komentarzem z historycznie odebranym 80070ac0fa8356846c254e0bc9e5b3478c1f5fe1. Wprowadzono 11 lokalnych doprecyzowań, trzy dowody zmienione, trzy zachowane, jeden przykład doprecyzowany, 10 etykiet zachowanych. Blob 3e2a5f60f2b4a3abffeff8e221013125df8563a9. 18/18 jednoznacznych celów LaTeX i 2/2 celów kwalifikowanych, środowiska zrównoważone. Raport `audits/lie_algebras/2026-12-08-LIE-04-repair-and-historical-coverage.md`. Historycznych rachunków nie powtarzano. Następnie pierwszy czysty odczyt zmienionej teorii i przykładu; uzgodnienie zależności historycznych i sceptycznego pokrycia. Manifest wymaga aktualizacji przed końcowym CI, formalne E3/DG-01 otwarte. Aktywny przydział 04.
+
+### 04 — pierwsza stabilizacja celowana
+
+TeX niezmieniony, blob 3e2a5f60f2b4a3abffeff8e221013125df8563a9. Pierwsza stabilizacja 3/3 zmienionych dowodów i 2/2 jednostek PASS; pierwszy odbiór przykładu 1/1 PASS. Zachowane trzy dowody identyczne z AA-59, 10/10 sformułowań wyników historycznych z LIE-02/03 zgodnych, 5/5 blobów zależności bez zmian. Raport `audits/lie_algebras/2026-12-08-LIE-04-targeted-stabilization-01.md`. Następnie druga stabilizacja teorii, sceptyczny odbiór przykładu i uzgodnienie integracji trzech zachowanych dowodów. Formalne E3/DG-01, manifest, CI/PDF otwarte. Aktywny przydział 04.
