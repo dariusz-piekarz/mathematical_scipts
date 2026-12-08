@@ -1,0 +1,126 @@
+#!/usr/bin/env node
+// Coordination proposals only; no remote lock, no mutation.
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+const LEDGER='catalog/work_assignments.json';
+
+function transition(state, request, snapshot){
+ const fail=m=>{throw Error(m)};
+ const str=(v,n)=>{if(typeof v!=="string"||!v.trim())fail("invalid "+n);return v};
+ const path=p=>{str(p,"path");if(p.startsWith("/")||p.includes("\\")||p.split("/").some(s=>!s||s==="."||s==="..")||p.startsWith(".git/"))fail("invalid path "+p);return p};
+ const list=(a,n)=>{if(!Array.isArray(a)||new Set(a).size!==a.length)fail("invalid "+n);return a.map(path).sort()};
+ if(state.schema_version!==1||!Array.isArray(state.active)||!Number.isSafeInteger(state.generation)||state.generation<0)fail("invalid state");
+ if(request.expected_revision!==snapshot.revision||request.expected_generation!==state.generation)fail("stale revision or generation");
+ const reserved=snapshot.ledger_path;
+ const active=state.active.map(a=>({...a,paths:[...a.paths]}));
+ const ids=new Set(),occupied=new Map();
+ for(const a of active){
+  str(a.id,"id");str(a.owner,"owner");str(a.book,"book");
+  if(ids.has(a.id))fail("duplicate assignment");ids.add(a.id);
+  for(const p of list(a.paths,"active paths")){
+   if(p===reserved||occupied.has(p))fail("overlapping or invalid active assignment "+p);
+   occupied.set(p,a.id);
+  }
+ }
+ const id=str(request.id,"id"), actor=str(request.actor,"actor");
+ const existing=active.find(a=>a.id===id);
+ if(request.action==="acquire"){
+  if(existing)fail("assignment already exists");
+  const book=str(request.book,"book");
+  const chapters=list(request.chapters??[],"chapters");
+  const newPaths=list(request.new_chapters??[],"new chapters");
+  const extra=list(request.files??[],"files");
+  const all=[...chapters,...newPaths,...extra].sort();
+  if(!all.length||new Set(all).size!==all.length)fail("empty or duplicate scope");
+  if(book!=="infrastructure"&&!snapshot.books.includes(book))fail("unknown book");
+  if(book==="infrastructure"&&(chapters.length||newPaths.length))fail("infrastructure cannot own chapter content");
+  for(const p of chapters)if(snapshot.chapter_owners[p]!==book)fail("wrong chapter owner "+p);
+  for(const p of newPaths)if(!/^chapters\/pl\/[^/]+\/[^/]+\.tex$/.test(p)||Object.hasOwn(snapshot.blobs,p)||Object.hasOwn(snapshot.chapter_owners,p))fail("new chapter already exists or invalid "+p);
+  for(const p of extra)if(p.startsWith("chapters/pl/")||p===reserved||!Object.hasOwn(snapshot.blobs,p))fail("invalid existing extra file "+p);
+  for(const p of all)if(occupied.has(p))fail("scope conflict "+p);
+  active.push({id,owner:actor,book,paths:all,chapters,new_chapters:newPaths,files:extra,plan:str(request.plan,"plan"),acquired_revision:snapshot.revision});
+  if(!Object.hasOwn(snapshot.blobs,request.plan)||!all.includes(request.plan))fail("plan must exist and be reserved");
+ }else if(request.action==="transfer"||request.action==="release"){
+  if(!existing||existing.owner!==actor)fail("assignment owner mismatch");
+  str(request.reason,"reason");
+  if(request.action==="transfer")existing.owner=str(request.new_owner,"new owner");
+  else active.splice(active.indexOf(existing),1);
+ }else fail("unsupported action");
+ return {schema_version:1,generation:state.generation+1,active:active.sort((a,b)=>a.id.localeCompare(b.id)),last_transition:{action:request.action,id,actor,base_revision:snapshot.revision},publication:"proposal_only"};
+}
+
+function preflight(state, request, snapshot){
+ if(request.expected_revision!==snapshot.revision||request.expected_generation!==state.generation)throw Error("stale revision or generation");
+ const a=state.active.find(a=>a.id===request.id);
+ if(!a||a.owner!==request.actor)throw Error("assignment owner mismatch");
+ const paths=request.changed_paths;
+ if(!Array.isArray(paths)||!paths.length||new Set(paths).size!==paths.length)throw Error("invalid changed paths");
+ const outside=paths.filter(p=>!a.paths.includes(p)||p===snapshot.ledger_path);
+ const stale=paths.filter(p=>!Object.hasOwn(request.expected_blobs,p)||request.expected_blobs[p] !== (snapshot.blobs[p]??null));
+ return {revision:snapshot.revision,generation:state.generation,assignment:a.id,outside_scope:outside,stale_paths:stale,conflict_free:outside.length===0&&stale.length===0,write_authorized:false,publication:"requires_current_head_and_non_forced_fast_forward",limitations:"Only declared exact paths; shared registry writes need a separate exclusive assignment. No remote lock or identity authentication."};
+}
+
+function selfTest(){
+ const cases=[],check=(n,b)=>{if(!b)throw Error(n);cases.push(n)},throws=(n,f)=>{let b=false;try{f()}catch{b=true}check(n,b)};
+ const ledger="catalog/work_assignments.json",p="chapters/pl/aa/01-x.tex",q="chapters/pl/aa/02-y.tex",plan="plan.md";
+ const s={revision:"r",ledger_path:ledger,books:["aa","at"],chapter_owners:{[p]:"aa"},blobs:{[p]:"a",[plan]:"b","registry.json":"c"}};
+ const empty={schema_version:1,generation:0,active:[]};
+ const req={action:"acquire",id:"a",actor:"chat1",book:"aa",chapters:[p],new_chapters:[q],files:[plan],plan,expected_generation:0,expected_revision:"r"};
+ const a=transition(empty,req,s);
+ check("reserve existing and new chapter",a.active[0].paths.length===3&&a.generation===1);
+ throws("same scope conflict",()=>transition(a,{...req,id:"b",actor:"chat2",expected_generation:1},s));
+ throws("stale generation",()=>transition(a,{...req,id:"b"},s));
+ throws("stale head",()=>transition(empty,{...req,expected_revision:"old"},s));
+ throws("wrong catalog owner",()=>transition(empty,{...req,book:"at"},s));
+ throws("infrastructure no chapter editing",()=>transition(empty,{...req,book:"infrastructure"},s));
+ throws("new chapter exists",()=>transition(empty,{...req,new_chapters:[p]},s));
+ const hand={action:"transfer",id:"a",actor:"chat1",new_owner:"chat2",reason:"handoff",expected_generation:1,expected_revision:"r"};
+ const b=transition(a,hand,s);check("explicit transfer",b.active[0].owner==="chat2"&&a.active[0].owner==="chat1");
+ throws("old owner cannot release",()=>transition(b,{...hand,action:"release",expected_generation:2},s));
+ check("explicit release",transition(b,{...hand,action:"release",actor:"chat2",expected_generation:2},s).active.length===0);
+ const pre={id:"a",actor:"chat1",expected_generation:1,expected_revision:"r",changed_paths:[p,q],expected_blobs:{[p]:"a",[q]:null}};
+ check("preflight scope and new path",preflight(a,pre,s).conflict_free&&!preflight(a,pre,s).write_authorized);
+ check("stale source blob",!preflight(a,{...pre,expected_blobs:{[p]:"old",[q]:null}},s).conflict_free);
+ check("outside scope",!preflight(a,{...pre,changed_paths:["registry.json"],expected_blobs:{"registry.json":"c"}},s).conflict_free);
+ check("ledger cannot be written through content",!preflight(a,{...pre,changed_paths:[ledger],expected_blobs:{[ledger]:null}},s).conflict_free);
+ throws("duplicate active state",()=>transition({...a,active:[...a.active,...a.active]},hand,s));
+ check("deterministic",JSON.stringify(transition(empty,req,s))===JSON.stringify(a));
+ return cases;
+}
+
+function git(root,...args){return execFileSync('git',['-C',root,...args],{maxBuffer:64*1024*1024});}
+export function fromGit(root,ref){
+ const revision=git(root,'rev-parse','--verify','--end-of-options',ref+'^{commit}').toString().trim();
+ const blobs=Object.create(null);
+ for(const entry of git(root,'ls-tree','-r','-z',revision).toString('utf8').split('\0')){
+  if(!entry)continue;
+  const i=entry.indexOf('\t'),[mode,type,sha]=entry.slice(0,i).split(' ');
+  if(type==='blob')blobs[entry.slice(i+1)]=sha;
+ }
+ const catalog=JSON.parse(git(root,'show',revision+':catalog/books.json').toString('utf8'));
+ const chapter_owners=Object.create(null);
+ for(const b of catalog.books)for(const p of b.chapters){
+  if(Object.hasOwn(chapter_owners,p))throw Error('duplicate catalog chapter');
+  chapter_owners[p]=b.id;
+ }
+ if(!Object.hasOwn(blobs,LEDGER))throw Error('coordination ledger not initialized; no active assignments inferred');
+ const state=JSON.parse(git(root,'show',revision+':'+LEDGER).toString('utf8'));
+ return {state,snapshot:{revision,ledger_path:LEDGER,books:catalog.books.map(b=>b.id),chapter_owners,blobs}};
+}
+if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
+ try{
+  const args=process.argv.slice(2);
+  if(args.length===1&&args[0]==='--self-test'){
+   const cases=selfTest();console.log(JSON.stringify({passed:cases.length,cases},null,2));
+  }else{
+   if(args.length!==4||!['propose','preflight'].includes(args[0]))throw Error('usage: node tools/audit_coordination.mjs propose|preflight ROOT REF REQUEST_JSON');
+   const [mode,root,ref,file]=args;
+   const {state,snapshot}=fromGit(root,ref);
+   const request=JSON.parse(readFileSync(file,'utf8'));
+   console.log(JSON.stringify(mode==='propose'?transition(state,request,snapshot):preflight(state,request,snapshot),null,2));
+  }
+ }catch(e){console.error('audit_coordination: '+e.message);process.exitCode=2;}
+}
+export {transition,preflight,selfTest};
