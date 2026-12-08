@@ -10,7 +10,7 @@ on:
       - "application/**"
       # Progress log records existing evidence; editing it alone must not queue CI.
       - "!application/docs/ATLAS_DEVELOPMENT_PROGRESS.md"
-      - "chapters/pl/**"
+      - ".github/ci-requests/mathematical-library-app.json"
       - "catalog/books.json"
       # Exact portable preamble mirrors also depend on these canonical sources.
       - "books/pl/mathematical_analysis_ii.tex"
@@ -43,7 +43,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  request-identity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate_sha || github.sha }}
+      - name: Require exact checkout for full application acceptance
+        env:
+          EXPECTED_SHA: ${{ inputs.candidate_sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - name: Validate explicit full application request
+        if: github.event_name == 'push' && !inputs.candidate_sha
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow mathematical-library-app --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
   windows-tests:
+    needs: request-identity
     runs-on: windows-latest
     defaults:
       run:
@@ -87,6 +103,7 @@ jobs:
           path: application/data/windows_unittest_report.json
           if-no-files-found: error
   reader-ui:
+    needs: request-identity
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -138,6 +155,7 @@ jobs:
       - name: Verify last-page shutdown, reload and saved projects
         run: python tests/browser_desktop_lifecycle.py
   index-and-test:
+    needs: request-identity
     runs-on: ubuntu-latest
     defaults:
       run:

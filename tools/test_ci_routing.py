@@ -230,6 +230,53 @@ class RoutingTests(unittest.TestCase):
         self.assertIn("graph-and-knot-global-audit", self.routes("application/backend/figure_preview.py"))
         self.assertIn("  pull_request:", self.sources["rtpc-fsg-validation"])
 
+    def test_application_content_split(self):
+        full = (WORKFLOWS / "mathematical-library-app.yml").read_text(encoding="utf-8")
+        content = (WORKFLOWS / "atlas-content-validation.yml").read_text(encoding="utf-8")
+        full_push = full.split("  workflow_dispatch:", 1)[0]
+        self.assertNotIn('"chapters/pl/**"', full_push)
+        self.assertIn('".github/ci-requests/mathematical-library-app.json"', full_push)
+        for path in ('"application/**"', '"catalog/books.json"', '"books/pl/mathematical_analysis_ii.tex"',
+                     '"!application/docs/ATLAS_DEVELOPMENT_PROGRESS.md"'):
+            self.assertIn(path, full_push)
+        self.assertIn("'chapters/pl/**'", content)
+        self.assertIn("Content-only audit (not full application acceptance)", content)
+        self.assertIn("reference-provenance-audit-content-only", content)
+        self.assertIn("library-index-report-content-only", content)
+        self.assertIn("candidate_sha:", full)
+        self.assertIn("validation_pass:", full)
+        self.assertIn("if: github.event_name == 'push' && !inputs.candidate_sha", full)
+        self.assertEqual(full.count("    needs: request-identity"), 3)
+        self.assertIn("--workflow mathematical-library-app", full)
+        retained_steps = [
+            "Require exact pinned checkout identity", "Install dependencies",
+            "Audit reader macro coverage across canonical chapters",
+            "Build SQLite index from canonical chapters",
+            "Audit all unresolved references and label provenance",
+            "List unresolved references for mathematical review",
+            "Track complete 36-chapter geometry import coverage",
+            "Audit repository-wide chapter and graph coverage",
+            "Report coordinate chart terminology in all TeX sources",
+            "Reject newly broken references outside the reviewed pending baseline",
+            "Require successful chapter and graph coverage",
+        ]
+        def step(source, name):
+            return source.split("      - name: " + name + "\n", 1)[1].split("\n      - ", 1)[0]
+        for name in retained_steps:
+            self.assertIn("      - name: " + name + "\n", content)
+            expected = step(full, name).replace("inputs.candidate_sha || github.sha", "github.sha").replace(
+                "application and browser results when manuscript links are broken.",
+                "remaining content diagnostics when manuscript links are broken.").replace(
+                "application test results are reported separately.",
+                "This run does not certify full application tests.")
+            self.assertEqual(expected.strip(), step(content, name).strip(), name)
+        for name in ("Run full native Windows suite and classify every skip",
+                     "Run application regression tests and classify every skip",
+                     "Verify real reading controls, fullscreen, references and TikZ images",
+                     "Test real browser Explorer, reader and graph"):
+            self.assertIn(name, full)
+            self.assertNotIn(name, content)
+
     def test_gate_in_every_checkout(self):
         for name, source in self.sources.items():
             with self.subTest(name=name):
