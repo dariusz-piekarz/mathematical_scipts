@@ -110,14 +110,19 @@ def main():
     parser.add_argument("--root",type=Path,default=ROOT)
     parser.add_argument("--before",required=True)
     parser.add_argument("--after",required=True)
-    parser.add_argument("--old-manifest",required=True,help="tracked path at before commit")
+    parser.add_argument("--old-manifest",required=True,help="tracked manifest path at old evidence commit")
+    parser.add_argument("--old-evidence-ref",required=True,help="commit containing the original manifest; may follow the reviewed source commit")
     parser.add_argument("--new-manifest",type=Path,required=True)
     parser.add_argument("--reconciliation",type=Path,required=True)
     args=parser.parse_args()
     # Resolve symbolic refs once.
     pin=lambda ref:subprocess.check_output(["git","-C",str(args.root),"rev-parse","--verify","--end-of-options",ref+"^{commit}"]).decode().strip()
     before,after=pin(args.before),pin(args.after)
-    old=read_manifest(args.root,before,args.old_manifest)
+    evidence_ref=pin(args.old_evidence_ref)
+    for ancestor, descendant in ((before,evidence_ref),(evidence_ref,after)):
+        if subprocess.run(["git","-C",str(args.root),"merge-base","--is-ancestor",ancestor,descendant]).returncode != 0:
+            raise ValueError("reviewed source, evidence commit and target must follow ancestry")
+    old=read_manifest(args.root,evidence_ref,args.old_manifest)
     new=json.loads(args.new_manifest.read_text(encoding="utf-8"),object_pairs_hook=unique_object)
     rec=json.loads(args.reconciliation.read_text(encoding="utf-8"),object_pairs_hook=unique_object)
     os,oraw,ob,orr=snapshot(args.root,before,old)
@@ -130,6 +135,8 @@ def main():
     if any(i["code"] not in permitted for i in new_result["issues"]):
         raise ValueError("new mapping has unresolved coverage or evidence defects")
     result=assess(old,new,old_result,ob,nb,rec)
+    result["old_evidence_commit"]=evidence_ref
+    result["old_manifest_path"]=args.old_manifest
     print(json.dumps(result,ensure_ascii=False,indent=2))
     return 0
 if __name__=="__main__":
