@@ -94,6 +94,28 @@ def validate(snapshot, raw, manifest, blobs, row):
             compatible = {"remark","argument","example","example_calculation","counterexample"}
         if not ids or not any(units[uid]["kind"] in compatible for uid in ids):
             issue("lexical_math_unit_unmapped", anchor=anchor, kind=kind)
+    # Each lexical segment inside a mathematical environment must be
+    # mapped to a compatible semantic unit, including nested structural math.
+    # This prevents a one-byte anchor from hiding the rest of a proof.
+    ordered = sorted(spans)
+    cursor = 0
+    for seg in snapshot["segments"]:
+        start, stop = seg["range_bytes"]
+        anchor = seg["owner"]
+        while anchor is not None and lexical[anchor]["kind"] not in LEXICAL:
+            anchor = lexical[anchor]["parent_occurrence"]
+        if anchor is None:
+            continue
+        kind = lexical[anchor]["kind"]
+        compatible = {kind} if kind != "remark" else {"remark","argument","example","example_calculation","counterexample"}
+        while cursor < len(ordered) and ordered[cursor][1] <= start:
+            cursor += 1
+        j = cursor
+        while j < len(ordered) and ordered[j][0] < stop:
+            a,b,uid = ordered[j]
+            if b > start and (units[uid]["kind"] not in compatible or anchor not in units[uid].get("lexical_anchors", [])):
+                issue("mathematical_segment_misclassified",anchor=anchor,unit=uid,range_bytes=[max(a,start),min(b,stop)])
+            j += 1
     # Diagnostics need explicit dispositions; no inferred semantic coverage.
     dispositions = manifest.get("diagnostic_dispositions", [])
     for d in snapshot["diagnostics"]:
@@ -105,7 +127,7 @@ def validate(snapshot, raw, manifest, blobs, row):
         issue("chapter_coverage_evidence_missing")
     # Each review is tied to the exact unit, whole source blob and declared
     # dependency snapshot. Existing historical exceptions are not inferred.
-    seen_ids = set()
+    shared_reviews = {}
     for uid,u in units.items():
         if u["kind"] not in THEORY | EXAMPLES:
             continue
@@ -114,12 +136,17 @@ def validate(snapshot, raw, manifest, blobs, row):
             issue("dependency_evidence_unresolved", unit=uid)
         reviews = u.get("reviews", [])
         phases = []
+        seen_ids = set()
         for r in reviews:
             rid = r.get("review_id")
             if not isinstance(rid,str) or not rid.strip() or rid in seen_ids:
                 issue("duplicate_or_missing_review_id",unit=uid)
             else:
                 seen_ids.add(rid)
+                identity = (r.get("phase"),r.get("report"),r.get("report_blob"))
+                if rid in shared_reviews and shared_reviews[rid] != identity:
+                    issue("shared_review_identity_inconsistent",unit=uid,review_id=rid)
+                shared_reviews[rid] = identity
             if (r.get("clean") is not True or r.get("unit_sha256") != u["content_sha256"]
                     or r.get("source_blob") != snapshot["source_blob"]
                     or r.get("dependency_blobs") != deps
@@ -137,7 +164,7 @@ def validate(snapshot, raw, manifest, blobs, row):
             expected = ["stabilization","skeptical_confirmation"]
         if phases != expected:
             issue("review_phase_sequence_incomplete",unit=uid,expected=expected,observed=phases)
-        if len({r.get("report") for r in reviews}) != len(reviews):
+        if len({r.get("report") for r in reviews}) != len(reviews) or len({r.get("report_blob") for r in reviews}) != len(reviews):
             issue("review_reports_not_distinct",unit=uid)
     if not any(u["kind"] in EXAMPLES for u in units.values()):
         if not str(manifest.get("no_examples_reason","")).strip():
