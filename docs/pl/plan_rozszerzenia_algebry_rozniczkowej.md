@@ -44,3 +44,5 @@ Integracja DK-01 i manifestu zakończona: `9b6ad72d4a081474e4b25c04e6bf6d3b51b99
 ## Naprawy R3/S3 DA-01–04
 
 Aktywny przydział DA-owner: DA-01–04. Naprawiono celowane miejsca z diagnostyki; [raport](../../audits/differential_algebra/2026-12-08-DA-01-04-R3-S3-targeted-repair.md). Stabilizacja zmienionej teorii 2+1 i przykładów 1+1, pełne pokrycie DK-01, rewalidacja zależności oraz aktualizacja manifestu/rejestrów i odbiór techniczny pozostają otwarte. DA-13 odbiór techniczny odroczony na polecenie użytkownika do zakończenia CI; po zmianach DA-01–04 sprawdzić zgodność jego zależności. Nie nadawano nowych formalnych statusów.
+
+Pierwszy odczyt stabilizacyjny DA-01–04 z koniecznymi poprawkami: [raport](../../audits/differential_algebra/2026-12-08-DA-01-04-R3-S3-stabilization-01.md). 13 jednostek teorii i 10 przykładów (w tym 2 dodatkowe jednostki pokrycia); odczyt lokalnie bez dalszych korekt 7/13 teorii, 4/10 przykładów. Pozostałe 6/13 i 6/10 wymagają pierwszego czystego odczytu. Formalne DK-01, rewalidacja zależności, aktualizacja manifestu i rejestrów oraz integracja z ITER6 otwarte.
