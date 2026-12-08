@@ -244,4 +244,4 @@ Odczytano cztery raporty AA-64, identyczność treści z historycznie odebranym 
 
 ### 09 — audyt naprawczy
 
-20 lokalnych zamian, 4 zmienione dowody, 1 zachowany, 2 doprecyzowane przykłady. Blob 48c6932742859a103e862ed2af8673e1719633b0; 9 zachowanych etykiet, 22/22 celów LaTeX, środowiska zrównoważone. Raport `audits/lie_algebras/2026-12-08-LIE-09-repair-and-historical-coverage.md`. Historyczne regresje zachowane. Stabilizacja 2+1 i przykłady 1+1 otwarte, manifest do aktualizacji. Aktywny przydział 09 w kolejce 01–17; 18 wstrzymany. Następnie pierwsza stabilizacja i uzgodnienie zachowanego dowodu. Formalne E3/DG-01 oraz CI/PDF otwarte.
+20 lokalnych zamian, 4 zmienione dowody, 1 zachowany, 2 doprecyzowane przykłady. Blob 689ff3ea47b3658773453b1d1638d2d2a0877419; 9 zachowanych etykiet, 22/22 celów LaTeX, środowiska zrównoważone. Raport `audits/lie_algebras/2026-12-08-LIE-09-repair-and-historical-coverage.md`. Historyczne regresje zachowane. Stabilizacja 2+1 i przykłady 1+1 otwarte, manifest do aktualizacji. Aktywny przydział 09 w kolejce 01–17; 18 wstrzymany. Następnie pierwsza stabilizacja i uzgodnienie zachowanego dowodu. Formalne E3/DG-01 oraz CI/PDF otwarte.

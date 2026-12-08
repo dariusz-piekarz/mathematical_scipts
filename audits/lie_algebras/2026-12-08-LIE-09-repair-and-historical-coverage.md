@@ -1,6 +1,6 @@
 # LIE-09 — audyt naprawczy i pokrycie historyczne (08.12.2026)
 
-Odczyt c2d90ff15da4c288e982eee9c8e2e87a463ec4fa. Wejście fe879b6eb9566dd507d7417b6c2efdc505bfc47c; wyjście 48c6932742859a103e862ed2af8673e1719633b0. Raport poprzedni: 2026-12-08-LIE-09-material-review.md. Cztery raporty AA-64 i udokumentowane regresje zachowano bez ponawiania.
+Odczyt c2d90ff15da4c288e982eee9c8e2e87a463ec4fa. Wejście fe879b6eb9566dd507d7417b6c2efdc505bfc47c; wyjście 689ff3ea47b3658773453b1d1638d2d2a0877419. Raport poprzedni: 2026-12-08-LIE-09-material-review.md. Cztery raporty AA-64 i udokumentowane regresje zachowano bez ponawiania.
 
 ## Zakres zmian (20 lokalnych zamian)
 - Wstęp i uwaga: usunięto trzy tekstowe odwołania do dawnych numerów AA-59/63, zastąpiono stabilnymi etykietami. Wyjaśniono, czego dotyczy odwrotna implikacja.
@@ -19,3 +19,5 @@ Odczyt c2d90ff15da4c288e982eee9c8e2e87a463ec4fa. Wejście fe879b6eb9566dd507d741
 - chapters/pl/lie_algebras/04-podalgebry-cartana-i-rozklad-korzeniowy.tex: 3e2a5f60f2b4a3abffeff8e221013125df8563a9
 - chapters/pl/lie_algebras/08-sprzezonosc-i-klasyfikacja-algebr-liego.tex: c99722dfcdc570c0ab5cd510a81f5022ef14cf40
 Formalne E3/DG-01 otwarte. Stabilizacja zmienionej teorii 0/2+1, przykłady 0/1+1. Manifest wymaga aktualizacji przed końcowym CI. Nie zlecano dodatkowej kompilacji, nie uruchamiano ponownie historycznych testów. Następnie pierwsza stabilizacja zmienionych jednostek i uzgodnienie zachowanego dowodu.
+
+Dodatkowa korekta językowa: wyraźnie odróżniono potęgę operatora równą operatorowi zerowemu od potęgi o wykładniku zero. Blob po korekcie 689ff3ea47b3658773453b1d1638d2d2a0877419; bez zmiany argumentu, etykiet i odsyłaczy. Nie zaliczono czystej stabilizacji.
