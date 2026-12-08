@@ -107,3 +107,34 @@ zmiana nazw/porządku, migracja różniąca się bajtowo oraz wycofanie szkicu
 wymagają osobnego etapu. Nie inicjalizować produkcyjnego rejestru przed
 uzgodnieniem wszystkich aktywnych właścicieli. Pilotaż testowy na odrębnej
 gałęzi, bez zmian DA/AT i bez aktywacji produkcyjnych.
+
+## Atomowa zmiana zakresu (P3)
+
+Tryb propose przyjmuje action: amend dla istniejącego id i bieżącego
+actor. Wymaga expected_revision, expected_generation, reason, pełnego
+scope (tablice chapters, new_chapters, files, new_reports, drafts,
+new_drafts, activations), jawnego release_paths i expected_blobs dla
+sumy starego i nowego zakresu (null dla ścieżki nieistniejącej).
+Właściciel, książka, plan i pierwotna rewizja przydziału nie zmieniają
+się. Pozostałe przydziały pozostają nienaruszone; konflikt choćby jednej
+ścieżki odrzuca całą propozycję. Rejestr zwiększa generation o jeden,
+zapisuje uzasadnienie oraz dodane i zwolnione ścieżki. Publikacja
+wyłącznie jednym commitem ledger-only i fast-forward, po kontroli
+audit_publication.mjs ledger na rzeczywistym diffie. Nie wykonywać
+release/acquire jako dwóch osobnych publikacji.
+
+Po aktywacji identycznego bloba szkicu można przeklasyfikować target
+z new_chapters do chapters, usunąć parę activations, zachować szkic
+i rozdział oraz zwolnić wspólne pliki. Warunek: oba bloby zgodne
+z przypiętym blobem aktywacji, cel wpisany do właściwej książki.
+Niezakończonej aktywacji nie można usunąć tym trybem. Samo
+przeklasyfikowanie nie jest potwierdzeniem formalnego odbioru.
+Wycofanie szkicu, anulowanie nieukończonej aktywacji i migracja
+zmieniająca bajty wymagają osobnego uzgodnienia.
+
+Istniejące nowe ścieżki po utworzeniu należy odpowiednio
+przeklasyfikować (new_drafts -> drafts, new_chapters -> chapters,
+new_reports -> files); pełny zakres walidowany ponownie. Nie
+zwalniać żadnej ścieżki bez jawnej deklaracji i uzgodnienia planu.
+W przypadku nieznanych właścicieli nadal obowiązuje §2 AGENTS.md,
+bez inicjalizacji rejestru na podstawie domysłów.
