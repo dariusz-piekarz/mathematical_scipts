@@ -2,6 +2,18 @@
 
 Decyzja użytkownika 08.12.2026 po wykryciu niejawnego rozszerzenia ciała w DA-13. Obowiązuje wszystkie skrypty i szkice. Jest bramką merytoryczną DG-01, nie zastępuje dowodów i nie stanowi mechanicznego powtórzenia E3.
 
+## R3 i S3 — obowiązkowe kryteria odbioru (08.12.2026)
+
+**R3 (matematyczny):** kompletność wszystkich hipotez potrzebnych do sensowności i prawdziwości, warunków definiujących, konkluzji, istnienia, dobrego określenia i wymaganej jednoznaczności konstrukcji oraz istotnych przypadków brzegowych. Sprawdź również, czy założenia naprawdę wystarczają do wniosku; brakująca hipoteza nie jest tylko usterką stylistyczną.
+
+**S3 (redakcyjno-semantyczny):** jednoznaczne typy, przynależność i relacje obiektów, struktury macierzyste, parametry, kwantyfikatory i ich kolejność, zakresy indeksów, dziedziny, przeciwdziedziny, reguły działania, notacja oraz zakres i zmiany kontekstu lokalnego. Każda zmienna musi być związana lub jawnie ustalona. Dopuszczalne jest dziedziczenie jawnego, jednoznacznego kontekstu; nie wolno odtwarzać go z późniejszego dowodu lub intuicji specjalisty.
+
+Oba kryteria stosuje się do każdej definicji, lematu, twierdzenia, wniosku, przykładu, konstrukcji i sformułowania w tekście ciągłym, już przy tworzeniu materiału, w odczycie naprawczym, stabilizacjach i odbiorze sceptycznym. Dla każdej jednostki raportuj osobno R3 i S3 (PASS/defekt/otwarte); jeden defekt może naruszać oba kryteria. DK-01 jest PASS tylko przy pełnym udokumentowanym pokryciu obu. Defekt blokuje nowy DG-01 również wtedy, gdy późniejszy dowód pozwala domyślić się poprawnego sformułowania.
+
+Przykład: „Niech t będzie elementem przestępnym” bez wskazania rozszerzenia i ciała, nad którym t jest przestępny, narusza S3; jeżeli brak założenia zmienia sens lub prawdziwość wyniku, narusza także R3. Poprawne ramy mogą mieć postać: „Niech K ⊂ L będą ciałami, a t ∈ L będzie przestępny nad K”, z dodatkowymi hipotezami zależnymi od konkretnego wyniku.
+
+R3/S3 są składnikami istniejącej DK-01, nie nowymi rundami 2+1/1+1 i nie konkurencyjnym rejestrem. Wykorzystuj istniejące raporty DK-01, jeśli rzeczywiście dowodzą obu kryteriów; w przeciwnym razie uzupełnij wyłącznie brakujące pokrycie. Nie przypisuj retrospektywnie fikcyjnych odczytów i nie anuluj automatycznie historycznych statusów. Poniższe kryteria szczegółowe służą ocenie obu osi.
+
 ## Kryteria jednostkowe
 
 1. Obiekty: każdy parametr i zmienna mają jawny typ oraz zbiór macierzysty; zakres indeksów i kwantyfikatorów jest określony.
