@@ -177,3 +177,7 @@ TeX niezmieniony, blob 7316c39e9fb5d1f93f24a03157fad02509676d0c. Sceptyczny odbi
 ### 06 — przegląd i audyt naprawczy podczas oczekiwania na CI 04–05
 
 Odczytano sześć raportów AA-61. Źródło wejściowe identyczne z historycznie odebranym poza komentarzem. 14 lokalnych doprecyzowań, blob ee6d0d9bab3a6159adfc713b98807fda5e1731a3, 6 zmienionych dowodów, 1 zachowany, przykład zachowany. 10 etykiet, 20/20 celów LaTeX, środowiska zrównoważone. Raport `audits/lie_algebras/2026-12-08-LIE-06-repair-and-historical-coverage.md`. Następnie stabilizacja zmienionej teorii i uzgodnienie pokrycia historycznego; manifest i CI/PDF otwarte. Nie ponawiać historycznych regresji.
+
+### 06 — pierwsza stabilizacja celowana
+
+TeX niezmieniony, blob ee6d0d9bab3a6159adfc713b98807fda5e1731a3. Pierwsza stabilizacja 6/6 zmienionych dowodów PASS (1/2+1); zachowany dowód i przykład identyczne z odebranym AA-61, integracja zgodna, sceptyczne uzgodnienie otwarte. 5/5 zależności zgodnych. Raport `audits/lie_algebras/2026-12-08-LIE-06-targeted-stabilization-01.md`. Następnie druga stabilizacja i sceptyczne domknięcie pokrycia historycznego. CI 04–05 oczekuje, manifest 06 i formalne E3/DG-01 otwarte.
