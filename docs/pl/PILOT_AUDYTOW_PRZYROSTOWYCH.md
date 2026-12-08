@@ -208,3 +208,42 @@ Powyższe rozszerzenia wymagają CI przed scaleniem. Nie uruchamiać ich
 na rzeczywistych szkicach w celu testowania; fixture Git obejmuje
 sztuczne dane. Nadal otwarte są dowody równoważności przy zmienionych
 bajtach, pełny odbiór właścicielski P2 i produkcyjne przydziały P3.
+
+## 8. Ograniczenie narzutu przy braku checkoutu (08.12.2026)
+
+Pierwszy rzeczywisty przypadek LIE-09: właścicielska mapa 12 zakresów,
+17271 bajtów, niezależnie zgodne 12 hashy i 4 bloby zależności. Nie jest
+to manifest bramki P2. W szczególności typ theorem_proof nie należy
+do KINDS bramki: wynik i dowód wymagają odrębnych jednostek i kotwic
+leksykalnych. Ręczna mapa ma wartość pomocniczą, nie zmieniać jej
+retrospektywnie ani nie ponawiać odebranej matematyki.
+
+Jeżeli brak checkoutu, ale dostępny jest odczyt przypiętych plików
+i wykonawczy izolowany JavaScript, użyć istniejącej funkcji scan z
+audit_unit_extract.mjs w przypiętej wersji (bez uruchamiania jego CLI).
+Wczytać dokładny tekst źródła, sprawdzić blob i rozmiar UTF-8 z Git,
+przeliczyć indeksy znakowe na pozycje bajtowe, zachować wszystkie
+segments i diagnostics, wypisać kandydatów na jednostki oraz odsyłacze.
+Nie przepisywać parsera, zakresów ani hashy ręcznie. Przy braku możliwości
+wykonania tej funkcji stosować zwykły raport właścicielski; nie wymagać
+ręcznej pełnej mapy wyłącznie w celu wykazania adaptacji. Nie deklarować
+wykonania pełnego CLI, resolvera ani bramki pokrycia na podstawie scan.
+
+Potwierdzenie centralne na 942d7c3d24ab2cef23ce9f4eed9066554d142b04:
+scan źródła LIE-09 (blob 689ff3ea47b3658773453b1d1638d2d2a0877419),
+parser lexical-0.2 (blob 5c582c0b7b16ba2f94eb6df56d98e00b826c9b13)
+zwrócił 15 nadrzędnych bloków, 35 rozłącznych segmentów, pełną
+rekonstrukcję tekstu, 5 proof, 2 example, 30 wystąpień odsyłaczy i 0
+diagnostyk. Przykład: twierdzenie i proof mają osobne granice; istnieją
+także fragmenty między środowiskami (np. po proof i po rysunku).
+Klasyfikacja i niejawne zależności wymagają właściciela. Nie przenoszono
+odczytów i nie uruchamiano bramki. Dla szkiców scan tekstu jest pomocą
+odczytową, nie ekstraktem aktywnego rozdziału w katalogu.
+
+Przy następnym nowym lub zmienianym zakresie mierzyć oddzielnie czas
+pozyskania danych i narzędzi, klasyfikacji semantycznej, audytu
+matematycznego oraz uzgodnienia technicznego. Zapisywać liczbę jednostek
+do ponownego odczytu i zachowanych oraz przyczynę zachowania. Nie
+wykonywać drugiego pełnego audytu jako pomiaru kontrolnego. Brak
+porównywalnego pomiaru oznacza brak podstaw do szacowania oszczędności.
+Pełny manifest i P2 nadal wymagają kontraktu §2–3 oraz realnej walidacji.
