@@ -94,3 +94,6 @@ Odczyty audits/complex_analysis_i/2026-12-08-AZ1-01-targeted-stabilization-02.md
 
 ### 08.12.2026 — AZ1-01, bramka techniczna
 Dodano dedykowane testy i workflow do gałęzi kandydującej, raport audits/complex_analysis_i/2026-12-08-AZ1-01-ci-preparation.md. TeX niezmieniony. Następnie odczyt rzeczywistych wyników CI, weryfikacja PDF, uzgodnienie infrastruktury i rejestrów z centralnym właścicielem. Formalne DK-01/E3/DG-01 otwarte.
+
+### 08.12.2026 — AZ1-01, pierwszy odbiór techniczny
+CI 48118921748 oba zadania PASS, artefakt 16193783076; PDF 6 stron obejrzany, samotny akapit końcowy na osobnej stronie. Usunięto wyłącznie redundantną zapowiedź, blob 5bf93e0221433f06078c123e8c6cf685d6531f34, 14/14 formalnych środowisk i wszystkie etykiety/odsyłacze identyczne. Raport audits/complex_analysis_i/2026-12-08-AZ1-01-technical-review-01.md. Ponowna kompilacja konieczna wyłącznie z powodu paginacji; formalne statusy i scalenie otwarte. Zachować wszystkie wcześniejsze odbiory merytoryczne.
