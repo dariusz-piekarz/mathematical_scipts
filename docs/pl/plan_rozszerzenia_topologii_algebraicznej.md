@@ -5,7 +5,7 @@ Stan bazowy: 32 aktywne rozdziały (AT-00–31); E3 i DG-01 odebrane dla istniej
 | Temat | Stan |
 |---|---|
 | Widma i uogólnione teorie homologii i kohomologii | AT-17 aktywny |
-| Wymierna teoria homotopii | Kandydat 32; szkic 7/7, audyt naprawczy 7/7 |
+| Wymierna teoria homotopii | Kandydat 32; szkic 7/7, audyt naprawczy 7/7, pierwsza stabilizacja 3/7 |
 | Zaawansowane ciągi spektralne i stabilne grupy homotopii | Oczekuje |
 | Homologia i kohomologia grup | Oczekuje |
 | Ekwiwariantna topologia algebraiczna | Oczekuje |
@@ -39,3 +39,6 @@ Sekcje 1–3 odczytane i poprawione. [Raport](../../audits/algebraic_topology/20
 Sekcje 4–5 odczytane i poprawione. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-repair-02.md). Weryfikacja FHT 14.12, 15.11, 17.10, 17.12, 17.15 oraz Hatcher 3.15 i 3.19. Uzupełniono indukcję konstrukcji modelu, odwrotność w dowodzie sztywności, naturalność, przejście współczynników i argumentację Künnetha. Cztery przykłady sprawdzone rachunkowo na etapie naprawczym, niezaliczone w ścieżce 1+1. Wszystkie 43 etykiety zachowane. Sekcje 1–3 i 6–7 bez zmian. Następnie audyt naprawczy sekcji 6–7.
 
 Sekcje 6–7 odczytane i poprawione. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-repair-03.md). Audyt naprawczy 7/7, siedem przykładów sprawdzonych rachunkowo w odczycie naprawczym. Stabilizacje 2+1 i odbiór przykładów 1+1 pozostają otwarte. Bez CI/PDF i integracji. Następnie pierwsza stabilizacja teorii.
+
+## Pierwsza stabilizacja, partia 1 — 08.12.2026
+Sekcje 1–3: czysty odczyt, 4/4 dowodów, 12 jednostek bez zmian TeX. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-stabilization-01-sections-01-03.md). Pierwsza stabilizacja 3/7, druga i sceptyczny odbiór 0/7. Ponownie potwierdzono FHT 9.7 oraz 10.9–10.10. Następnie pierwsza stabilizacja sekcji 4–5. Bez CI, PDF i integracji.
