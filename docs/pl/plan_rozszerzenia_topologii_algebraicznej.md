@@ -5,7 +5,7 @@ Stan bazowy: 32 aktywne rozdziały (AT-00–31); E3 i DG-01 odebrane dla istniej
 | Temat | Stan |
 |---|---|
 | Widma i uogólnione teorie homologii i kohomologii | AT-17 aktywny |
-| Wymierna teoria homotopii | Kandydat 32; szkic 7/7, audyt naprawczy 7/7, pierwsza i druga stabilizacja 29/29 jednostek (7/7 sekcji), sceptyczny odbiór 29/29 (7/7 sekcji), teoria 2+1 domknięta, pierwszy odbiór przykładów 7/7, sceptyczny 7/7, odbiór 1+1 domknięty, preflight lokalny 15/15 celów i 8/8 blobów właścicieli, bramki scalone na ITER6, preflight CI 48080344460 PASS, CI po scaleniu oczekuje, formalny odbiór oczekuje na integrację i CI/PDF |
+| Wymierna teoria homotopii | AT-32 aktywny na gałęzi integracyjnej; szkic 7/7, audyt naprawczy 7/7, pierwsza i druga stabilizacja 29/29 jednostek (7/7 sekcji), sceptyczny odbiór 29/29 (7/7 sekcji), teoria 2+1 domknięta, pierwszy odbiór przykładów 7/7, sceptyczny 7/7, odbiór 1+1 domknięty, preflight lokalny 15/15 celów i 8/8 blobów właścicieli, bramki scalone na ITER6, preflight CI 48080344460 PASS, globalne CI po scaleniu FAIL, lokalny odbiór techniczny na gałęzi integracyjnej otwarty |
 | Zaawansowane ciągi spektralne i stabilne grupy homotopii | Oczekuje |
 | Homologia i kohomologia grup | Oczekuje |
 | Ekwiwariantna topologia algebraiczna | Oczekuje |
@@ -90,3 +90,6 @@ Gałąź przygotowawcza at-rational-homotopy-integration-staging, commit b08082c
 
 ## Scalenie bramek — 08.12.2026
 Commit edeafd3bc56c5e211bb9f34be52d23a439f61305, preflight 48080344460 PASS na gałęzi przygotowawczej, cztery równoległe commity zachowane; różnica względem wcześniejszego headu ITER6 wyłącznie pięć plików bramek. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-integration-preflight-03.md). CI po scaleniu 48081266735 i 48081267044 oczekują. Kandydat bez zmian, 32 aktywne rozdziały i ich rejestry nietknięte. Następnie kontrola pozostałych ograniczeń i właścicieli materiału oraz odbiór CI przed aktywacją AT-32.
+
+## Aktywacja przygotowawcza AT-32 — 08.12.2026
+Na gałęzi at-rational-homotopy-integration-staging dodano rozdział jako AT-32/TOP-32 bez renumeracji, na identycznym blobie d3af05b8e25ae7e2b247713717daf9050738f673. Baza ITER6 dd22d6578e90794b92c6180ce84bb35b85a1108e. Katalog i rejestry: 33 pozycje, E0 i DG-01 in_progress do CI/PDF. [Raport](../../audits/algebraic_topology/2026-12-08-AT-32-staged-activation.md). ITER6 pozostaje na 32 rozdziałach. Następnie odbiór lokalnego CI, resolvera i PDF; scalenie po uzgodnieniu blokad i równoległych zmian.
