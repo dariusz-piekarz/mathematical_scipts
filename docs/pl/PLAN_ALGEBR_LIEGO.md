@@ -201,3 +201,7 @@ Odczytano cztery raporty AA-62; wejściowy blob identyczny z odebranym poza kome
 ### 07 — pierwsza stabilizacja celowana
 
 Dowody 2,4,7 pierwszy czysty odczyt PASS (3/5); dwa lokalne doprecyzowania w dowodach 3 i 6 (zakres słów w u^+ i identyfikacja h_i w realizacji euklidesowej), ich stabilizacja 0/2+1. Nowy blob a8dbca79570b44f821b61bdb22aeb4be0500eb20; pierwszy odbiór przykładu 1/1 PASS, zachowane dowody 3/3 zgodne, sceptyczne uzgodnienie otwarte. 20/20 odsyłaczy. Raport `audits/lie_algebras/2026-12-08-LIE-07-targeted-stabilization-01.md`. Manifest 07 otwarty, CI 05–06 w toku. Następnie drugi odczyt 2,4,7 i pierwszy czysty odczyt 3,6 oraz sceptyczny odbiór przykładu.
+
+### 07 — kolejna stabilizacja celowana
+
+TeX niezmieniony, blob a8dbca79570b44f821b61bdb22aeb4be0500eb20. Dowody 2,4,7 stabilizacja 2/2 PASS; dowody 3,6 pierwszy czysty odczyt po korektach 1/2 PASS; przykład G2 1+1 PASS; sceptyczne uzgodnienie trzech zachowanych dowodów 3/3 PASS; 6/6 zależności zgodnych. Raport `audits/lie_algebras/2026-12-08-LIE-07-targeted-stabilization-02.md`. Następnie drugi odczyt 3,6 i odrębny sceptyczny odbiór 2,4,7. CI 05–06 w toku, manifest 07 i formalne E3/DG-01 otwarte.
