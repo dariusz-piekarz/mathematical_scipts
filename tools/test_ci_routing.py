@@ -313,7 +313,10 @@ class RoutingTests(unittest.TestCase):
 
     def test_structural_router_targets_and_catalog_coverage(self):
         from classify_ci_structure import GROUPS
-        router = (WORKFLOWS / "ci-structure-router.yml").read_text(encoding="utf-8")
+        routers = [(WORKFLOWS / name).read_text(encoding="utf-8") for name in ["ci-structure-router.yml","ci-structure-router-books.yml","ci-structure-router-historical.yml"]]
+        router = "\n".join(routers)
+        for shard in routers:
+            self.assertLessEqual(len(re.findall(r"^    uses: ", shard, re.M)), 14)
         targets = re.findall(r"^    uses: \./\.github/workflows/([^\n]+\.yml)$", router, re.M)
         self.assertEqual(len(targets), len(set(targets)))
         self.assertTrue(targets)
