@@ -111,6 +111,8 @@ def export(root, ref, snapshots):
     revision, documents, blobs = load_snapshot(root, ref)
     if not snapshots or len({s["path"] for s in snapshots}) != len(snapshots):
         raise ValueError("empty or duplicate extract scope")
+    if len({s["parser_version"] for s in snapshots}) != 1:
+        raise ValueError("mixed extractor versions")
     rows = build_view(documents, blobs)
     evidence = attach_registry(revision, snapshots, rows)
     # Use the running application's exact resolver version only; never silently
@@ -123,18 +125,24 @@ def export(root, ref, snapshots):
     with tempfile.TemporaryDirectory(prefix="atlas-audit-resolver-") as directory:
         temp = Path(directory)
         # Materialize only source and alias inputs; no checkout mutation.
-        tree = git(root, "ls-tree", "-r", "--name-only", revision, "chapters/pl", "shared/pl", ALIAS)
-        paths = tree.decode("utf-8").splitlines()
+        tree = git(root, "ls-tree", "-r", "-z", "--name-only", revision)
+        paths = [p for p in tree.decode("utf-8").split("\\0") if p]
         if ALIAS not in paths:
             raise ValueError("missing canonical alias file")
         archive = temp / "input.tar"
         with archive.open("wb") as stream:
             subprocess.run(["git", "-C", str(root), "archive", "--format=tar",
-                            revision, "chapters/pl", ALIAS] +
-                           (["shared/pl"] if any(p.startswith("shared/pl/") for p in paths) else []),
+                            revision, "--", ALIAS] +
+                           [p for p in paths if p.endswith(".tex")],
                            stdout=stream, check=True)
         with tarfile.open(archive) as tar:
             tar.extractall(temp, filter="data")
+        # included_labels resolves inputs relative to books/pl; all tracked TeX
+        # files are present, including shared and non-chapter sources.
+        (temp / "books/pl").mkdir(parents=True, exist_ok=True)
+        for p in paths:
+            if p.endswith(".tex") and not (temp / p).is_file():
+                raise ValueError("pinned TeX archive incomplete: " + p)
         db = temp / "index.db"
         build_database(temp / "chapters/pl", db, temp / ALIAS, recursive=True)
         with closing(sqlite3.connect(db)) as con:
