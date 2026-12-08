@@ -205,3 +205,7 @@ Dowody 2,4,7 pierwszy czysty odczyt PASS (3/5); dwa lokalne doprecyzowania w dow
 ### 07 — kolejna stabilizacja celowana
 
 TeX niezmieniony, blob a8dbca79570b44f821b61bdb22aeb4be0500eb20. Dowody 2,4,7 stabilizacja 2/2 PASS; dowody 3,6 pierwszy czysty odczyt po korektach 1/2 PASS; przykład G2 1+1 PASS; sceptyczne uzgodnienie trzech zachowanych dowodów 3/3 PASS; 6/6 zależności zgodnych. Raport `audits/lie_algebras/2026-12-08-LIE-07-targeted-stabilization-02.md`. Następnie drugi odczyt 3,6 i odrębny sceptyczny odbiór 2,4,7. CI 05–06 w toku, manifest 07 i formalne E3/DG-01 otwarte.
+
+### 07 — domknięcie stabilizacji 2/2 i częściowy sceptyczny odbiór
+
+TeX niezmieniony, blob a8dbca79570b44f821b61bdb22aeb4be0500eb20. Dowody 3,6 drugi czysty odczyt PASS; wszystkie 5 zmienionych dowodów po 2/2. Odrębny sceptyczny odbiór 2,4,7 PASS (3/5). Przykład 1+1 i pokrycie historyczne 3/3 zachowane, 6/6 zależności zgodnych. Raport `audits/lie_algebras/2026-12-08-LIE-07-targeted-stabilization-03.md`. Następnie odrębny sceptyczny odbiór 3,6 i manifest. CI 05–06 w toku, formalne E3/DG-01 otwarte.
