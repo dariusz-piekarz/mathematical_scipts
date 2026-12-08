@@ -23,3 +23,11 @@ Następnie aktualny CI treści, lokalna kompilacja AT30/31 oraz odbiór PDF, pot
 - Porównanie gałęzi przy HEAD roboczym e73839dbaecf3ff1a38b59617d1135e6d00eda79: przygotowawcza 27 commitów naprzód, robocza 28 commitów naprzód względem 94f10b0e87e46f0328167e8498dd717ce015691d. Wspólne zmienione ścieżki: catalog/example_detail_audit.json, catalog/global_detail_audit.json i catalog/global_library_inventory.json. 15 ścieżek tylko na roboczej. Wymagane semantyczne uzgodnienie wpisów i zachowanie bieżącej pracy DA, LIE i AT; bez force push. Nie nadano nowych statusów formalnych ani nie scalono.
 
 Następnie: odbiór 48080200955 i PDF, wykonawcze potwierdzenie kontraktu AT28–29, uzgodnienie trzech wspólnych rejestrów i aktualnego HEAD, walidacja kontraktu oraz kontrolowane scalenie.
+
+## Odbiór AT30–31 i uzgodnienie rejestrów — 08.12.2026
+
+CI 48080200955 PASS (18/18 testów, trzykrotny LaTeX, stabilne odsyłacze, brak overfull hbox), commit próbny 5e08a35849aa0305b54f39e392911f6b2690ff3a. Artefakt 16176906297, PDF 492 strony; odczytano render wszystkich 17 stron zmienionego zakresu: AT30 476–487, AT31 488–492, bez widocznych usterek układu, wzorów, rysunków, listingów. Zachowano historię odbioru i przygotowano aktualizację reviewed_blob w obu rejestrach. Nie jest to globalny odbiór aplikacji ani całego PDF.
+
+AT28–29: przebieg 48081514265 na oddzielnej gałęzi próbnej, regresje i dwukrotny LaTeX PASS. Nie zmieniano treści matematycznej.
+
+Uzgodnienie na migawce roboczej d023be1d71435e1cd972fbecee34371fec659dde: 30 zmienionych ścieżek, trzy wspólne rejestry. Trójstronne porównanie obiektów JSON według identyfikatorów książek: zmiany robocze LIE/DA i przygotowawcze AT rozłączne. Zachowano wszystkie 27 ścieżek wyłącznie roboczych oraz wpisy DA/LIE; poprawki AT30/31 nie ingerują w bieżącą integrację wymiernej homotopii. Metadane historyczne rejestrów zachowane; globalne statusy nie awansowane. Uzgodnione drzewo przeznaczone do dalszego odbioru na gałęzi przygotowawczej, bez aktualizacji produkcyjnego refa. Przed produkcyjnym scaleniem konieczna ponowna kontrola aktualnego HEAD, aktualnych wejść i kontraktu infrastruktury.
