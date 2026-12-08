@@ -8,7 +8,7 @@ Zakres zatwierdzony przez użytkownika: jeden tom, 52 rozdziały, klasyczna i za
 - AZ1-02: pochodna i holomorficzność; rachunek funkcji holomorficznych; równania Cauchy'ego–Riemanna; pochodne Wirtingera; lokalna odwrotność; różniczkowanie wzdłuż krzywych.
 - AZ1-03: wykładnicza; funkcje trygonometryczne i hiperboliczne; argument i logarytm; potęgi i pierwiastki; funkcje odwrotne; zasadnicze twierdzenie algebry.
 
-Zachowujemy stabilne etykiety, czytelne nazwy wyników oraz logiczne grupowanie bez powielania dowodów. Numeracja wewnętrzna może zmieniać się w toku przygotowania tomu; odsyłacze pozostają etykietowe. AZ1-03 zawiera również zasadnicze twierdzenie algebry; kolejność dalszych rozdziałów pozostaje do uzgodnienia.
+Zachowujemy stabilne etykiety, czytelne nazwy wyników oraz logiczne grupowanie bez powielania dowodów. Numeracja wewnętrzna może zmieniać się w toku przygotowania tomu; odsyłacze pozostają etykietowe. AZ1-03 zawiera również zasadnicze twierdzenie algebry; kolejność dalszych rozdziałów podano w aktualnej tabeli poniżej.
 
 ## Stan wejściowy i przydział
 - Przypięty odczyt ITER6: df64c6b4022a82971dc6fa53aa1906d2cc2d487e. Brak aktywnego tomu AZ I w katalogu. Nie tworzyć pustego entrypointu, wpisów formalnych E3/DG-01 ani produkcyjnego rejestru przydziałów.
@@ -16,61 +16,72 @@ Zachowujemy stabilne etykiety, czytelne nazwy wyników oraz logiczne grupowanie 
 - Archiwum docs/pl/complex_analysis_materials/zespolone-funkcje-elementarne.tex, blob 521e6759d66da03ec403c7adf3875abc88ba1a58: historyczne 2/2, CI/PDF PASS; zachować raport i wszystkie stabilne etykiety, rozliczyć nowe AM1-19 i AM2-11. Nie nadawać automatycznie nowego PASS.
 - Plan zatwierdzony, pełne pokrycie na poziomie jednostek jeszcze nieustalone. Przed każdym rozdziałem sprawdzić aktywne i archiwalne źródła, zależności, hipotezy, bloby i audyty.
 
-## Kolejność docelowa
-| Rozdział | Tytuł | Zakres i zależności |
-|---|---|---|
-| AZ1-01 | Geometria płaszczyzny zespolonej | Sfera Riemanna, metryka cięciwowa, zbieżność do nieskończoności, obszary; AM1-05/19, TO-08/17, DG-01 |
-| AZ1-02 | Różniczkowalność zespolona | Równania Cauchy'ego–Riemanna, różniczka rzeczywista, pochodne Wirtingera, Looman–Menchoff po teorii Cauchy'ego; AM2-15 |
-| AZ1-03 | Zespolone funkcje elementarne | Migracja archiwum, logarytm i gałęzie, potęgi, funkcje odwrotne, elementarny dowód ZTA; AM1-19, AM2-11 |
-| AZ1-04 | Przekształcenia Möbiusa | Dwustosunek, okręgi uogólnione, punkty stałe, klasyfikacja; 01 |
-| AZ1-05 | Całkowanie zespolone | Całka po krzywej względem dz, funkcje pierwotne i niezależność od drogi; AM2-35–40 |
-| AZ1-06 | Lokalne twierdzenie Cauchy'ego | Goursat bez założenia ciągłości pochodnej, obszary gwiaździste; 02,05 |
-| AZ1-07 | Indeks i globalne twierdzenie Cauchy'ego | Indeks, homotopie, cykle, jednospójność, pierwotne, logarytm i pierwiastki funkcji niezerujących się; AT,05–06 |
-| AZ1-08 | Wzór całkowy Cauchy'ego | Wzory dla pochodnych, oszacowania, Morera; 06–07 |
-| AZ1-09 | Analityczność | Taylor, jednoznaczność, krotność zera i lokalna postać po twierdzeniu o funkcji odwrotnej; AM2-11,08 |
-| AZ1-10 | Podstawowe twierdzenia | Liouville, maksimum i minimum modułu, odwzorowanie otwarte, zastosowania Liouville'a (ZTA — odsyłacz do AZ1-03), Borel–Carathéodory po lemacie Schwarza; 08–09 |
-| AZ1-11 | Granice funkcji holomorficznych | Weierstrass, Hurwitz, zbieżność pochodnych, całki z parametrem zespolonym; AM1-33, AM2-32,08–10 |
-| AZ1-12 | Operator d-bar w jednej zmiennej | Cauchy–Pompeiu, transformata Cauchy'ego, rozwiązanie fundamentalne, holomorficzność dystrybucyjna, lemat Dolbeaulta, Looman–Menchoff; DT, AM2-40,08–11 |
-| AZ1-13 | Szeregi Laurenta | Pierścienie zbieżności, wzory na współczynniki, jednoznaczność; AM2-11,08 |
-| AZ1-14 | Osobliwości izolowane | Twierdzenie o osobliwościach usuwalnych, bieguny, osobliwości istotne, Casorati–Weierstrass; 13 |
-| AZ1-15 | Funkcje meromorficzne | Rzędy, nieskończoność, funkcje wymierne; 01,13–14 |
-| AZ1-16 | Teoria residuów | Twierdzenie o residuach, residuum w nieskończoności; 07,13–15 |
-| AZ1-17 | Zasada argumentu | Rouché, krotności, stabilność i ciągła zależność zer; 09,16 |
-| AZ1-18 | Zastosowania residuów | Całki rzeczywiste, niewłaściwe, wartości główne, szeregi; AM1-32,16–17 |
-| AZ1-19 | Funkcje harmoniczne | Sprzężenie harmoniczne, holomorficzność, własność wartości średniej, maksimum; PDE-03/14,07–10 |
-| AZ1-20 | Problem Dirichleta na dysku i półpłaszczyźnie | Całka Poissona, Harnack, wzór Schwarza; HA-03, PDE-03/14,19 |
-| AZ1-21 | Funkcje subharmoniczne | Własności i charakterystyki, log modułu, regularizacja, dystrybucje; PDE-14, DT,19–20 |
-| AZ1-22 | Teoria potencjału płaskiego | Potencjał logarytmiczny, funkcja Greena, rozkład Riesza, lokalna teoria miary harmonicznej; 12,19–21 |
-| AZ1-23 | Ogólny problem Dirichleta | Perron, bariery, regularność brzegu, miara harmoniczna, funkcja Greena na odpowiednich obszarach; 19–22 |
-| AZ1-24 | Pojemność logarytmiczna | Energia, równowaga, Frostman, polarność, średnica transfinitywna, kryterium Wienera w 2D i osobliwości usuwalne przy właściwych hipotezach; 21–23 |
-| AZ1-25 | Odwzorowania konforemne | Holomorficzna odwrotność, biholomorfizmy, odwzorowania jawne; AM2-21,04,09 |
-| AZ1-26 | Lemat Schwarza i geometria dysku | Schwarz–Pick, przypadki równości, wyższy rząd, automorfizmy, metryka Poincarégo; 04,10,25; tu także Borel–Carathéodory |
-| AZ1-27 | Rodziny normalne | Montel, Vitali, Marty, Zalcman, rodziny meromorficzne; TO-18,01,08,11,26 |
-| AZ1-28 | Twierdzenie Riemanna o odwzorowaniu | Dowód, jednoznaczność, Bloch i Landau jako odrębne wyniki; 07,25–27 |
-| AZ1-29 | Zachowanie na brzegu | Odbicie Schwarza, Carathéodory, końce pierwsze, zbieżność jąder Carathéodory'ego, Schwarz–Christoffel; 20,25–28 |
-| AZ1-30 | Odwzorowania właściwe i wielospójność | Stopień i włókna, skończone iloczyny Blaschkego, pierścienie i moduł, funkcje Ahlforsa, obszary kołowe Koebego; 17,22–29 |
-| AZ1-31 | Funkcje jednolistne | Twierdzenie o polu, Koebe, wzrost i dystorsja, obrót, funkcje gwiaździste i wypukłe; 26–28 |
-| AZ1-32 | Przedłużanie analityczne | Elementy analityczne, monodromia, granice naturalne, twierdzenie Hadamarda o lukach; 07,09,13 |
-| AZ1-33 | Holomorficzne równania różniczkowe | Istnienie i jednoznaczność, zależność od danych, równania liniowe, Frobenius, osobliwości, monodromia; 11,32; RRC/DA |
-| AZ1-34 | Pochodna Schwarza | Reguła składania, niezmienniczość Möbiusa, równania drugiego rzędu, Kraus, Nehari; 04,31,33 |
-| AZ1-35 | Aproksymacja holomorficzna | Runge, Mergelyan, Walsh; AM2-12,07–08,12 |
-| AZ1-36 | Iloczyny holomorficzne | Iloczyny kanoniczne, Weierstrass na C i na obszarach, zadany dzielnik zer; AM2-05,35 |
-| AZ1-37 | Twierdzenie Mittag-Lefflera | Zadane części główne na C i obszarach; 13,35 |
-| AZ1-38 | Funkcje całkowite | Jensen i Poisson–Jensen, rząd, typ, wykładnik zbieżności zer, Hadamard; 19–21,36 |
-| AZ1-39 | Rozkład wartości | Schottky, Picard mały i wielki, Montel z wartościami pomijanymi, Phragmén–Lindelöf; 14,27,38 |
-| AZ1-40 | Teoria Nevanlinny | Charakterystyka, pierwsze i drugie twierdzenie główne, lemat logarytmicznej pochodnej, relacja defektów; 15,38–39 |
-| AZ1-41 | Przestrzeń funkcji holomorficznych | O(Ω), topologia zbieżności na zwartych, Fréchet, operatory; TO-18, AF,11,27 |
-| AZ1-42 | Przestrzenie Hardy'ego | H^p na dysku, granice radialne i nietangencjalne, Fatou, Hardy–Littlewood, F. i M. Riesz, Privalov; ME,HA,20,41 |
-| AZ1-43 | Faktoryzacja Hardy'ego | Warunek Blaschkego, funkcje wewnętrzne i zewnętrzne, czynnik osobliwy, klasy Nevanlinny i Smirnowa; 38,42 |
-| AZ1-44 | Przestrzenie Bergmana i jądra | A^p, ewaluacja, jądra Bergmana/Szegő, wzory transformacji, rzuty; OP-25,42 |
-| AZ1-45 | Interpolacja holomorficzna | Schur, Nevanlinna–Pick, jednoznaczność, wielokrotności, Carathéodory–Fejér, wersja macierzowa; OP-21/25 (rozliczyć właściciela),26,42–44 |
-| AZ1-46 | Zaawansowana teoria H-infinity | Miary i zanurzenie Carlesona, interpolacja nieskończona, twierdzenie o koronie; 42–45 |
-| AZ1-47 | Zespolone funkcje Gamma i Beta | Przedłużenia, residua, iloczyn i wzory funkcyjne; AM1-35,36–38 |
-| AZ1-48 | Funkcja dzeta Riemanna | Przedłużenie, równanie funkcyjne, iloczyn Eulera; AM1-35,47; zastosowania arytmetyczne poza zakresem |
-| AZ1-49 | Funkcje eliptyczne | Kraty, Weierstrass, Jacobi, theta; AM1-35,16,36 |
-| AZ1-50 | Funkcje specjalne i przedłużenia | Hipergeometryczne, Bessela, Airy'ego, Lamberta, polilogarytmy; AM1-35,32–33 |
-| AZ1-51 | Wprowadzenie do powierzchni Riemanna | Atlasy holomorficzne, odwzorowania, przykłady; DG-01,01,25,32,49 |
-| AZ1-52 | Nakrycia i rozgałęzienia | Powierzchnie logarytmu i pierwiastka, nakrycia rozgałęzione, monodromia i przedłużanie na powierzchniach; AT,32,51 |
+## Kolejność docelowa — układ dydaktyczny (09.12.2026)
+
+Poniższa tabela rozdziela kolejność czytania i tworzenia od stabilnego identyfikatora AZ1-NN. Pozycja 1–52 to planowana kolejność w tomie, nie nowe ID. Pierwsze trzy pozycje i wszystkie identyfikatory pozostają bez zmian. Nie aktualizować nazw plików, resolvera ani odsyłaczy historycznych. Przy przyszłej aktywacji rozdziałów kolejność w książce i katalogu musi być zgodna z osobno odebranym kontraktem technicznym (numer wydrukowany nie jest ID).
+
+| Pozycja | ID | Tytuł | Zakres i zależności |
+|---:|---|---|---|
+| 1 | AZ1-01 | Geometria płaszczyzny zespolonej | Sfera Riemanna, metryka cięciwowa, zbieżność do nieskończoności, obszary; AM1-05/19, TO-08/17, DG-01 |
+| 2 | AZ1-02 | Różniczkowalność zespolona | Pochodna i klasy funkcji holomorficznych, CR, Wirtinger, lokalna odwrotność C¹, reguła krzywej; AM2-15/21. Looman–Menchoff wyłącznie w 12. |
+| 3 | AZ1-03 | Zespolone funkcje elementarne | Migracja archiwum, logarytm i gałęzie, potęgi, funkcje odwrotne, elementarny dowód ZTA; AM1-19, AM2-11 |
+| 4 | AZ1-05 | Całkowanie zespolone | Drogi kawałkami C¹, całka względem dz, oszacowanie ML, zmiana parametryzacji, odwrócenie, konkatenacja, funkcje pierwotne i niezależność od drogi; 01–02, AM2-35–40. |
+| 5 | AZ1-06 | Lokalne twierdzenie Cauchy'ego | Goursat dla trójkąta bez ciągłości f′, wersja z jednym punktem wyjątkowym przy ciągłości, istnienie lokalnych pierwotnych, obszary gwiaździste; 02,05. |
+| 6 | AZ1-08 | Wzór całkowy Cauchy'ego | Lokalny wzór na kole bez indeksu, całka z jądrem Cauchy'ego poza śladem drogi, pochodne wszystkich rzędów, wartość średnia, oszacowania Cauchy'ego, Morera; 05–06. Wersja globalna wyłącznie w 07. |
+| 7 | AZ1-09 | Analityczność | Taylor z lokalnego wzoru Cauchy'ego, związek holomorficzności i analityczności, tożsamość, krotność zera i lokalna postać; AM2-11,08; pełna odwrotność po uzyskaniu regularności. |
+| 8 | AZ1-10 | Podstawowe twierdzenia | Liouville, maksimum/minimum modułu, odwzorowanie otwarte, ZTA jako odsyłacz do 03, twierdzenie o odwrotności bez C¹ lub odsyłacz do 09; 08–09. Borel–Carathéodory tylko w 26. |
+| 9 | AZ1-11 | Granice funkcji holomorficznych | Weierstrass, Hurwitz, zbieżność pochodnych, całki z parametrem zespolonym; AM1-33, AM2-32,08–10. Hurwitz dowodzić lokalnie (bez Rouchégo) lub odłożyć pełny dowód do 17. |
+| 10 | AZ1-07 | Indeks i globalne twierdzenie Cauchy'ego | Indeks i jego własności, homotopie, cykle, jednospójność, globalne twierdzenie i globalny wzór Cauchy'ego, pierwotne, logarytm i pierwiastki funkcji niezerujących się; AT,05–06,08–11. Nie używać 13–17 w dowodach. |
+| 11 | AZ1-12 | Operator d-bar w jednej zmiennej | Cauchy–Pompeiu, transformata Cauchy'ego, rozwiązanie fundamentalne, holomorficzność dystrybucyjna, lemat Dolbeaulta, Looman–Menchoff; DT, AM2-40,08–11 |
+| 12 | AZ1-13 | Szeregi Laurenta | Pierścienie zbieżności, wzory na współczynniki, jednoznaczność; AM2-11,08 |
+| 13 | AZ1-14 | Osobliwości izolowane | Twierdzenie o osobliwościach usuwalnych, bieguny, osobliwości istotne, Casorati–Weierstrass; 13 |
+| 14 | AZ1-15 | Funkcje meromorficzne | Rzędy, nieskończoność, funkcje wymierne; 01,13–14 |
+| 15 | AZ1-16 | Teoria residuów | Twierdzenie o residuach, residuum w nieskończoności; 07,13–15 |
+| 16 | AZ1-17 | Zasada argumentu | Rouché, krotności, stabilność i ciągła zależność zer; 09,16 |
+| 17 | AZ1-18 | Zastosowania residuów | Całki rzeczywiste, niewłaściwe, wartości główne, szeregi; AM1-32,16–17 |
+| 18 | AZ1-04 | Przekształcenia Möbiusa | Dwustosunek, okręgi uogólnione, punkty stałe, klasyfikacja pojedynczych przekształceń; 01–02, AA-25. Pełna klasyfikacja automorfizmów dysku pozostaje w 26. |
+| 19 | AZ1-25 | Odwzorowania konforemne | Biholomorfizmy, konforemność, przykłady jawne; odsyłacz do lokalnej odwrotności 02/09–10, nie powtarzać dowodu; 04,09–10,15. |
+| 20 | AZ1-26 | Lemat Schwarza i geometria dysku | Schwarz–Pick, przypadki równości, wyższy rząd, automorfizmy, metryka Poincarégo; 04,10,25; tu także Borel–Carathéodory |
+| 21 | AZ1-27 | Rodziny normalne | Montel, Vitali, Marty, Zalcman, rodziny meromorficzne; TO-18,01,08,11,26 |
+| 22 | AZ1-28 | Twierdzenie Riemanna o odwzorowaniu | Dowód, jednoznaczność, Bloch i Landau jako odrębne wyniki; 07,25–27 |
+| 23 | AZ1-19 | Funkcje harmoniczne | Sprzężenie harmoniczne, holomorficzność, własność wartości średniej, maksimum; PDE-03/14,07–10,25–26. |
+| 24 | AZ1-20 | Problem Dirichleta na dysku i półpłaszczyźnie | Całka Poissona, Harnack, wzór Schwarza; HA-03, PDE-03/14,19 |
+| 25 | AZ1-21 | Funkcje subharmoniczne | Własności i charakterystyki, log modułu, regularizacja, dystrybucje; PDE-14, DT,19–20 |
+| 26 | AZ1-22 | Teoria potencjału płaskiego | Potencjał logarytmiczny, funkcja Greena, rozkład Riesza, lokalna teoria miary harmonicznej; 12,19–21 |
+| 27 | AZ1-23 | Ogólny problem Dirichleta | Perron, bariery, regularność brzegu, miara harmoniczna, funkcja Greena na odpowiednich obszarach; 19–22 |
+| 28 | AZ1-24 | Pojemność logarytmiczna | Energia, równowaga, Frostman, polarność, średnica transfinitywna, kryterium Wienera w 2D i osobliwości usuwalne przy właściwych hipotezach; 21–23 |
+| 29 | AZ1-29 | Zachowanie na brzegu | Odbicie Schwarza, Carathéodory, końce pierwsze, zbieżność jąder Carathéodory'ego, Schwarz–Christoffel; 20,25–28 |
+| 30 | AZ1-30 | Odwzorowania właściwe i wielospójność | Stopień i włókna, skończone iloczyny Blaschkego, pierścienie i moduł, funkcje Ahlforsa, obszary kołowe Koebego; 17,22–29 |
+| 31 | AZ1-31 | Funkcje jednolistne | Twierdzenie o polu, Koebe, wzrost i dystorsja, obrót, funkcje gwiaździste i wypukłe; 26–28 |
+| 32 | AZ1-32 | Przedłużanie analityczne | Elementy analityczne, monodromia, granice naturalne, twierdzenie Hadamarda o lukach; 07,09,13 |
+| 33 | AZ1-33 | Holomorficzne równania różniczkowe | Istnienie i jednoznaczność, zależność od danych, równania liniowe, Frobenius, osobliwości, monodromia; 11,32; RRC/DA |
+| 34 | AZ1-34 | Pochodna Schwarza | Reguła składania, niezmienniczość Möbiusa, równania drugiego rzędu, Kraus, Nehari; 04,31,33 |
+| 35 | AZ1-35 | Aproksymacja holomorficzna | Runge, Mergelyan, Walsh; AM2-12,07–08,12 |
+| 36 | AZ1-36 | Iloczyny holomorficzne | Iloczyny kanoniczne, Weierstrass na C i na obszarach, zadany dzielnik zer; AM2-05,35 |
+| 37 | AZ1-37 | Twierdzenie Mittag-Lefflera | Zadane części główne na C i obszarach; 13,35 |
+| 38 | AZ1-38 | Funkcje całkowite | Jensen i Poisson–Jensen, rząd, typ, wykładnik zbieżności zer, Hadamard; 19–21,36 |
+| 39 | AZ1-39 | Rozkład wartości | Schottky, Picard mały i wielki, Montel z wartościami pomijanymi, Phragmén–Lindelöf; 14,27,38 |
+| 40 | AZ1-40 | Teoria Nevanlinny | Charakterystyka, pierwsze i drugie twierdzenie główne, lemat logarytmicznej pochodnej, relacja defektów; 15,38–39 |
+| 41 | AZ1-41 | Przestrzeń funkcji holomorficznych | O(Ω), topologia zbieżności na zwartych, Fréchet, operatory; TO-18, AF,11,27 |
+| 42 | AZ1-42 | Przestrzenie Hardy'ego | H^p na dysku, granice radialne i nietangencjalne, Fatou, Hardy–Littlewood, F. i M. Riesz, Privalov; ME,HA,20,41 |
+| 43 | AZ1-43 | Faktoryzacja Hardy'ego | Warunek Blaschkego, funkcje wewnętrzne i zewnętrzne, czynnik osobliwy, klasy Nevanlinny i Smirnowa; 38,42 |
+| 44 | AZ1-44 | Przestrzenie Bergmana i jądra | A^p, ewaluacja, jądra Bergmana/Szegő, wzory transformacji, rzuty; OP-25,42 |
+| 45 | AZ1-45 | Interpolacja holomorficzna | Schur, Nevanlinna–Pick, jednoznaczność, wielokrotności, Carathéodory–Fejér, wersja macierzowa; OP-21/25 (rozliczyć właściciela),26,42–44 |
+| 46 | AZ1-46 | Zaawansowana teoria H-infinity | Miary i zanurzenie Carlesona, interpolacja nieskończona, twierdzenie o koronie; 42–45 |
+| 47 | AZ1-47 | Zespolone funkcje Gamma i Beta | Przedłużenia, residua, iloczyn i wzory funkcyjne; AM1-35,36–38 |
+| 48 | AZ1-48 | Funkcja dzeta Riemanna | Przedłużenie, równanie funkcyjne, iloczyn Eulera; AM1-35,47; zastosowania arytmetyczne poza zakresem |
+| 49 | AZ1-49 | Funkcje eliptyczne | Kraty, Weierstrass, Jacobi, theta; AM1-35,16,36 |
+| 50 | AZ1-50 | Funkcje specjalne i przedłużenia | Hipergeometryczne, Bessela, Airy'ego, Lamberta, polilogarytmy; AM1-35,32–33 |
+| 51 | AZ1-51 | Wprowadzenie do powierzchni Riemanna | Atlasy holomorficzne, odwzorowania, przykłady; DG-01,01,25,32,49 |
+| 52 | AZ1-52 | Nakrycia i rozgałęzienia | Powierzchnie logarytmu i pierwiastka, nakrycia rozgałęzione, monodromia i przedłużanie na powierzchniach; AT,32,51 |
+
+### Rozdzielenie wyników lokalnych i globalnych
+
+Zgodnie z wykładem Błockiego (2007, §3–10) po rachunku różniczkowym przechodzimy do całkowania, Goursata, lokalnego wzoru na kole, regularności i analityczności. Indeks, homotopie i globalny wzór następują później; AZ1-08 nie zależy od AZ1-07. W AZ1-06 uwzględnić ciągłą funkcję holomorficzną poza jednym punktem bez wcześniejszego twierdzenia o osobliwości usuwalnej. AZ1-11 nie może korzystać z jeszcze nieudowodnionego Rouchégo. Rozdział Möbiusa przeniesiony przed konforemność, następnie Schwarz i rodziny normalne; potencjał płaski po tej części. Zachowano pozostałe rozszerzenia i wszystkie 52 tematy. Nie jest to dosłowne odwzorowanie wszystkich 33 rozdziałów źródła: m.in. zagadnienia liczb pierwszych, geometria riemannowska i dynamika pozostają poza zatwierdzonym zakresem. Dalsze położenie bloków zaawansowanych może być dopracowane po rozliczeniu ich zależności na poziomie jednostek.
+
+### Aktualny punkt pracy
+
+Po odbiorze estetycznym AZ1-01–03: przegląd materiałowy AZ1-05 (pozycja 4: całkowanie zespolone), z porównaniem §3 Błockiego i istniejącego AM2-35–40. AZ1-04 (Möbius) zachowuje identyfikator oraz raport przeglądu materiałowego; jego tworzenie odłożone do pozycji 18. Przed aktywacją AZ1-05 potwierdzić, że katalog/parser/manifest i testy rozróżniają pozycję 4 od ID AZ1-05. Bez pustego aktywnego rozdziału AZ1-04.
 
 ## Właściciele i zakaz duplikacji
 AM1-05: konstrukcja C, sprzężenie, moduł, interpretacja geometryczna; AM1-19: exp na C, prawa wykładnicze, Euler, de Moivre, pierwiastki. AM1-18/AM2-08–11: teoria ogólna zbieżności i szeregów, w tym Cauchy–Hadamard i różniczkowanie szeregów nad C. AM2-05: iloczyny nieskończone; AM2-12: ogólna aproksymacja; AM2-13–24: rachunek różniczkowy; AM2-35–40: krzywe, formy, Stokes. AM1-35: rzeczywiste funkcje specjalne. AZ I dodaje wyłącznie właściwą strukturę zespoloną i nowe wyniki. TO-08/17/18: spójność, uzwarcenie Aleksandrowa, topologie przestrzeni odwzorowań. DG-01: konstrukcja CP^1, mapy i rzut stereograficzny; AZ1-01: metryka cięciwowa i zastosowania analityczne. AT: ogólne nakrycia i homotopia. HA-03: jądro Poissona; HA-20: rzeczywiste Hardy. PDE-03/14: ogólna teoria harmoniczna, Harnack, Greena i subharmoniczność przy odpowiednich hipotezach. OP-21: istniejący dowód Picka i jednoznaczności; OP-25: ogólna teoria RKHS i mnożników. Nie kopiować dowodów; alternatywny dowód tylko jeśli wnosi istotną metodę, po rozliczeniu właściciela. ME, AF, DT: ogólne narzędzia. AZ II: wiele zmiennych; GAZ: snopy i pełna geometria zespolona; teoria liczb: zastosowania arytmetyczne.
@@ -195,3 +206,6 @@ Druga stabilizacja i sceptyczny odczyt 12/12 grup, R3/S3 PASS, nowa teoria matem
 
 ### 09.12.2026 — AZ1-01–03, drugi odbiór estetyczny
 CI 48185536787 success, PDF 26 stron, bez ostrzeżeń, jednokartkowy spis treści. Pozostała niemal pusta strona rysunku 3.2; zmieniono położenie podziału strony, [!ht] i FloatBarrier, 8bbbaa70d73e3a142b002c96c1730d97e0ac890f → 001141b560460be069d08401104acf85b7d365fa. Raport audits/complex_analysis_i/2026-12-09-AZ1-01-03-layout-review-02.md. Matematyka i etykiety zachowane. Nowy PDF do potwierdzenia, nie ponawiać 2+1. Kolejność dalszych rozdziałów po odbiorze.
+
+### 09.12.2026 — AZ I, kolejność dydaktyczna według Błockiego
+Zapisano kolejność 52 pozycji niezależnie od stabilnych ID. AZ1-05/06/08/09/10/11/07 stanowią rdzeń po pierwszych trzech rozdziałach; AZ1-04 przeniesiony przed AZ1-25. Lokalny wzór Cauchy'ego nie wymaga indeksu; wersja globalna w AZ1-07. Raport audits/complex_analysis_i/2026-12-09-AZ1-classical-order-01.md. Nie zmieniano nazw plików, kodu, rejestrów ani aktywnego tomu. Odbiór ostatniej poprawki układu PDF nadal zależny od CI 48186180167. Następnie przegląd AZ1-05 po odbiorze PDF, z rozliczeniem §3 wykładu i AM II.
