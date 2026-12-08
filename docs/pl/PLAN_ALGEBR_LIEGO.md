@@ -241,3 +241,7 @@ Manifesty algebraiczne 48099862709, notacja 48099862710 i terminologia 480998626
 ### 09 — przegląd materiałowy
 
 Odczytano cztery raporty AA-64, identyczność treści z historycznie odebranym blobem poza komentarzem potwierdzona. 5 dowodów, 2 przykłady, 9 etykiet, 13 celów odsyłaczy (8 zewnętrznych, sprawdzono deklaracje). Zachowano historyczne regresje bez powtarzania. TeX niezmieniony, blob fe879b6eb9566dd507d7417b6c2efdc505bfc47c. Raport `audits/lie_algebras/2026-12-08-LIE-09-material-review.md`. Następnie audyt naprawczy LIE-09 oraz powrót do technicznego odbioru LIE-05–08 po uzyskaniu odpowiedniej kompilacji. Formalne E3/DG-01 otwarte.
+
+### 09 — audyt naprawczy
+
+20 lokalnych zamian, 4 zmienione dowody, 1 zachowany, 2 doprecyzowane przykłady. Blob 48c6932742859a103e862ed2af8673e1719633b0; 9 zachowanych etykiet, 22/22 celów LaTeX, środowiska zrównoważone. Raport `audits/lie_algebras/2026-12-08-LIE-09-repair-and-historical-coverage.md`. Historyczne regresje zachowane. Stabilizacja 2+1 i przykłady 1+1 otwarte, manifest do aktualizacji. Aktywny przydział 09 w kolejce 01–17; 18 wstrzymany. Następnie pierwsza stabilizacja i uzgodnienie zachowanego dowodu. Formalne E3/DG-01 oraz CI/PDF otwarte.
