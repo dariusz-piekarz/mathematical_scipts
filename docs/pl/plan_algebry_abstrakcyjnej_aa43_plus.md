@@ -335,3 +335,39 @@ Zatwierdzone przez użytkownika: zakończyć stabilizację AA-72, następnie prz
 ## Zamknięcie AA-72 — 25 listopada 2026 r.
 
 **AA-72 STABILNY w ustalonym zakresie. AA-01–72: stabilizacja rozdziałowa zakończona.** Audyty V/VI bez nowych usterek; CI 45504497437 i 45504587648 success dla niezmienionego materiału, PDF 444 strony, wszystkie strony AA-72 sprawdzone w audycie V. Niezależna kontrola VI: 45 modeli A2, 8265 porównań krotności i 45 wymiarów PASS. Raport `audits/abstract_algebra/ch72_iteration_06.md`, commit 8d6f0ce2f3699be1f45bda6c8c73174aaac75e6e. Run 45566123175 pozostawał w toku podczas odczytu, Lean nieuruchamiany. **Nie otwierać AA-73.** Następny etap: końcowy audyt przekrojowy AA-01–72 według zapisanej decyzji; cały tom jeszcze niezamknięty.
+
+
+## Aktualny przydział AA — kampania DK-01/R3/S3, 08.12.2026
+
+Użytkownik potwierdził przejęcie właściwych napraw całego aktywnego AA-01–26 przez czat prowadzący dotychczasową kontrolę centralną AA (odpowiedź „k” na jednoznaczne pytanie o przejęcie). Identyfikator właścicielski: **AA-DK01-R3S3-2026-12-08**. Przydział wyłączny dla napraw tej kampanii; nie dotyczy innych skryptów, szkiców ani rozszerzenia zakresu książki. Nie wznawiać historycznych prac AA-43+. Inne czaty nie powinny równolegle modyfikować tego zakresu. Przydział pozostaje aktywny do przekazania lub zakończenia.
+
+Przypięty stan wejściowy: 214fe2427205bc1480fa446ad490995f2c4aa1a7. Aktywny zakres bieżącej partii: AA-01–04 (22 zgłoszenia, 32 zweryfikowane kotwice); dalsze AA-05–26 odroczone do kolejnych partii, objęte tym samym przydziałem. Pierwszy odczyt sformułowań 26/26, 145 zgłoszeń (134 S3, 11 R3+S3). Formalny DK-01 otwarty. Plan napraw: [zbiorczy](../../audits/abstract_algebra/2026-12-08-AA-R3-S3-consolidated-repair-plan.md); [pakiet łączny AA-01–04](../../audits/abstract_algebra/2026-12-08-AA-01-04-R3-S3-joint-validation.md). Następny krok: zastosowanie pakietu po ponownym sprawdzeniu blobów, następnie odbiór zmienionych jednostek 2+1 / 1+1 i brakującego pokrycia DK-01. Nie nadawać PASS historycznym wpisom na nowych źródłach bez dowodów. CI/PDF według AGENTS §5–7.
+
+Dokładny zakres ścieżek (numeracja katalogu w tym refie):
+- AA-01: `chapters/pl/abstract_algebra/01-grupy-podgrupy-i-grupy-cykliczne.tex` — bieżąca partia
+- AA-02: `chapters/pl/abstract_algebra/02-warstwy-lagrange-euler-i-grupy-ilorazowe.tex` — bieżąca partia
+- AA-03: `chapters/pl/abstract_algebra/03-dzialania-grup-orbity-i-rownanie-klas.tex` — bieżąca partia
+- AA-04: `chapters/pl/abstract_algebra/04-twierdzenia-cauchyego-i-sylowa.tex` — bieżąca partia
+- AA-05: `chapters/pl/abstract_algebra/05-szeregi-podnormalne-rozwiazalnosc-i-nilpotentnosc.tex` — odroczony
+- AA-06: `chapters/pl/abstract_algebra/06-iloczyny-proste-polproste-i-rozszerzenia-grup.tex` — odroczony
+- AA-07: `chapters/pl/abstract_algebra/07-grupy-wolne-prezentacje-i-twierdzenie-nielsena-schreiera.tex` — odroczony
+- AA-08: `chapters/pl/abstract_algebra/08-grupy-abelowe-torsja-i-iloczyn-tensorowy.tex` — odroczony
+- AA-09: `chapters/pl/abstract_algebra/09-pierscienie-idealy-i-homomorfizmy.tex` — odroczony
+- AA-10: `chapters/pl/abstract_algebra/10-podzielnosc-dziedziny-euklidesowe-i-idealy-glowne.tex` — odroczony
+- AA-11: `chapters/pl/abstract_algebra/11-pierscienie-wielomianow-i-kryteria-nierozkladalnosci.tex` — odroczony
+- AA-12: `chapters/pl/abstract_algebra/12-pierwiastniki-idealow-i-lokalizacja-pierscieni.tex` — odroczony
+- AA-13: `chapters/pl/abstract_algebra/13-pierscienie-noetherowskie-i-twierdzenie-hilberta.tex` — odroczony
+- AA-14: `chapters/pl/abstract_algebra/14-pierscienie-artinowskie-lokalne-i-lemat-nakayamy.tex` — odroczony
+- AA-15: `chapters/pl/abstract_algebra/15-pierscienie-nieprzemienne-i-algebry-grupowe.tex` — odroczony
+- AA-16: `chapters/pl/abstract_algebra/16-moduly-homomorfizmy-ciagi-dokladne-i-moduly-rzutowe.tex` — odroczony
+- AA-17: `chapters/pl/abstract_algebra/17-moduly-nad-dziedzinami-idealow-glownych-i-postac-smitha.tex` — odroczony
+- AA-18: `chapters/pl/abstract_algebra/18-iloczyn-tensorowy-modulow-i-jego-wlasnosci.tex` — odroczony
+- AA-19: `chapters/pl/abstract_algebra/19-ciala-ulamkow-i-konstrukcje-liczb.tex` — odroczony
+- AA-20: `chapters/pl/abstract_algebra/20-wielomiany-symetryczne-i-wzory-viete.tex` — odroczony
+- AA-21: `chapters/pl/abstract_algebra/21-algebraiczna-niezaleznosc-i-bazy-transcendencji.tex` — odroczony
+- AA-22: `chapters/pl/abstract_algebra/22-lemat-normalizacyjny-noether.tex` — odroczony
+- AA-23: `chapters/pl/abstract_algebra/23-wymiar-krulla-i-lancuchy-idealow-pierwszych.tex` — odroczony
+- AA-24: `chapters/pl/abstract_algebra/24-calokowitosc-i-twierdzenia-o-idealach-pierwszych.tex` — odroczony
+- AA-25: `chapters/pl/abstract_algebra/25-skonczone-podgrupy-pgl2.tex` — odroczony
+- AA-26: `chapters/pl/abstract_algebra/26-binarne-grupy-wieloscienne.tex` — odroczony
+
