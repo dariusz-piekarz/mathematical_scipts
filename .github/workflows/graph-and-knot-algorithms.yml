@@ -5,9 +5,8 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'chapters/pl/graph_and_knot_theory/**'
-      - 'books/pl/graph_and_knot_theory.tex'
-      - 'catalog/books.json'
+      - '.github/workflows/graph-and-knot-algorithms.yml'
+      - '.github/ci-requests/graph-and-knot-algorithms.json'
       - 'tools/tests/test_graph_and_knot_bfs_dfs.py'
       - 'tools/tests/test_graph_and_knot_weighted.py'
       - 'tools/tests/test_graph_and_knot_mst.py'
@@ -17,9 +16,19 @@ on:
       - 'tools/tests/test_graph_and_knot_expanders.py'
       - 'tools/tests/test_graph_and_knot_dual_trees.py'
       - 'tools/tests/test_graph_and_knot_global.py'
-      - 'audits/graph_and_knot_theory/**'
-      - '.github/workflows/graph-and-knot-algorithms.yml'
+      - 'audits/graph_and_knot_theory/*.js'
+      - 'audits/graph_and_knot_theory/*.py'
+      - 'audits/graph_and_knot_theory/*.json'
+      - 'audits/graph_and_knot_theory/**/*.js'
+      - 'audits/graph_and_knot_theory/**/*.py'
+      - 'audits/graph_and_knot_theory/**/*.json'
+      - 'latex/pl/**'
+      - 'shared/pl/**'
+      - 'application/config/preambles/**'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'catalog/iteration_6_chapter_renames.json'
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -30,6 +39,11 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow graph-and-knot-algorithms --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Exhaustive BFS / DFS / DAG / bridges / catalog tests
         run: python3 tools/tests/test_graph_and_knot_bfs_dfs.py
       - name: Cross-chapter BFS and edge-separator regression
@@ -88,6 +102,11 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow graph-and-knot-algorithms --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Install Polish LaTeX and TikZ
         run: |
           sudo apt-get update

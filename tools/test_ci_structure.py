@@ -162,6 +162,18 @@ class StructureTests(unittest.TestCase):
             self.next_drivers[path] = self.drivers[path].replace("report", "book")
         self.assertEqual({group for group, reasons in self.run_case().items() if reasons}, groups)
 
+    def test_append_additional_books(self):
+        for group in ("rtpc", "frac", "fsg", "op", "cat", "rp1", "rp2", "rp3", "rp4", "gw"):
+            self.append(group)
+        self.assertEqual(self.run_case(), {group: [] for group in GROUPS})
+
+    def test_additional_books_preamble_changes(self):
+        groups = {"rtpc", "frac", "fsg", "op", "cat", "rp1", "rp2", "rp3", "rp4", "gw"}
+        for group in groups:
+            path = f"books/pl/{GROUPS[group][0]}.tex"
+            self.next_drivers[path] = self.drivers[path].replace("report", "book")
+        self.assertEqual({group for group, reasons in self.run_case().items() if reasons}, groups)
+
     def test_dt_counter_change_is_conservative(self):
         self.append("dt")
         path = "books/pl/distribution_theory.tex"

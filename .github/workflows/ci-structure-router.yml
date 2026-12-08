@@ -26,6 +26,16 @@ on:
       - 'books/pl/model_theory.tex'
       - 'books/pl/metamathematics.tex'
       - 'books/pl/nonclassical_logic.tex'
+      - 'books/pl/extended_differentiation_integration.tex'
+      - 'books/pl/fractional_calculus.tex'
+      - 'books/pl/function_space_geometry.tex'
+      - 'books/pl/operator_theory.tex'
+      - 'books/pl/category_theory.tex'
+      - 'books/pl/probability_volume_i.tex'
+      - 'books/pl/probability_volume_ii.tex'
+      - 'books/pl/probability_volume_iii.tex'
+      - 'books/pl/probability_volume_iv.tex'
+      - 'books/pl/graph_and_knot_theory.tex'
       - 'catalog/books.json'
       - 'chapters/pl/algebraic_geometry/**'
       - 'chapters/pl/algebraic_topology/**'
@@ -49,6 +59,16 @@ on:
       - 'chapters/pl/model_theory/**'
       - 'chapters/pl/metamathematics/**'
       - 'chapters/pl/nonclassical_logic/**'
+      - 'chapters/pl/extended_differentiation_integration/**'
+      - 'chapters/pl/fractional_calculus/**'
+      - 'chapters/pl/function_space_geometry/**'
+      - 'chapters/pl/operator_theory/**'
+      - 'chapters/pl/category_theory/**'
+      - 'chapters/pl/probability_volume_i/**'
+      - 'chapters/pl/probability_volume_ii/**'
+      - 'chapters/pl/probability_volume_iii/**'
+      - 'chapters/pl/probability_volume_iv/**'
+      - 'chapters/pl/graph_and_knot_theory/**'
       - 'tools/classify_ci_structure.py'
       - '.github/workflows/ci-structure-router.yml'
 permissions:
@@ -79,6 +99,16 @@ jobs:
       mt: ${{ steps.structure.outputs.mt }}
       mmt: ${{ steps.structure.outputs.mmt }}
       ncl: ${{ steps.structure.outputs.ncl }}
+      rtpc: ${{ steps.structure.outputs.rtpc }}
+      frac: ${{ steps.structure.outputs.frac }}
+      fsg: ${{ steps.structure.outputs.fsg }}
+      op: ${{ steps.structure.outputs.op }}
+      cat: ${{ steps.structure.outputs.cat }}
+      rp1: ${{ steps.structure.outputs.rp1 }}
+      rp2: ${{ steps.structure.outputs.rp2 }}
+      rp3: ${{ steps.structure.outputs.rp3 }}
+      rp4: ${{ steps.structure.outputs.rp4 }}
+      gw: ${{ steps.structure.outputs.gw }}
     steps:
       - uses: actions/checkout@v4
       - id: structure
@@ -178,3 +208,27 @@ jobs:
     needs: classify
     if: needs.classify.outputs.ncl == 'true'
     uses: ./.github/workflows/nonclassical-logic-book.yml
+  rtpc-fsg:
+    needs: classify
+    if: needs.classify.outputs.rtpc == 'true' || needs.classify.outputs.frac == 'true' || needs.classify.outputs.fsg == 'true' || needs.classify.outputs.am1 == 'true' || needs.classify.outputs.am2 == 'true' || needs.classify.outputs.me == 'true' || needs.classify.outputs.fa == 'true'
+    uses: ./.github/workflows/rtpc-fsg-validation.yml
+  operator-theory:
+    needs: classify
+    if: needs.classify.outputs.op == 'true'
+    uses: ./.github/workflows/operator-theory-book.yml
+  category-theory:
+    needs: classify
+    if: needs.classify.outputs.cat == 'true'
+    uses: ./.github/workflows/category-theory-ch00.yml
+  probability:
+    needs: classify
+    if: needs.classify.outputs.rp1 == 'true' || needs.classify.outputs.rp2 == 'true' || needs.classify.outputs.rp3 == 'true' || needs.classify.outputs.rp4 == 'true'
+    uses: ./.github/workflows/probability-xr-hyper.yml
+  graph-algorithms:
+    needs: classify
+    if: needs.classify.outputs.gw == 'true'
+    uses: ./.github/workflows/graph-and-knot-algorithms.yml
+  graph-global:
+    needs: classify
+    if: needs.classify.outputs.gw == 'true'
+    uses: ./.github/workflows/graph-and-knot-global-audit.yml

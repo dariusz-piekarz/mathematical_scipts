@@ -1,4 +1,4 @@
-"""Conservative structural-change routing for ALG, AT, DT, FA, ME, PDE, GMT and HA."""
+"""Conservative structural-change routing for registered mathematical books."""
 import argparse
 import json
 from pathlib import Path
@@ -30,6 +30,16 @@ GROUPS = {
     "mt": ("model_theory",),
     "mmt": ("metamathematics",),
     "ncl": ("nonclassical_logic",),
+    "rtpc": ("extended_differentiation_integration",),
+    "frac": ("fractional_calculus",),
+    "fsg": ("function_space_geometry",),
+    "op": ("operator_theory",),
+    "cat": ("category_theory",),
+    "rp1": ("probability_volume_i",),
+    "rp2": ("probability_volume_ii",),
+    "rp3": ("probability_volume_iii",),
+    "rp4": ("probability_volume_iv",),
+    "gw": ("graph_and_knot_theory",),
 }
 INPUT = re.compile(r"\\input\{\.\./\.\./(chapters/pl/[^{}\r\n]+\.tex)\}")
 

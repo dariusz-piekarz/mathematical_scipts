@@ -1,4 +1,4 @@
-"""Static routing contract for the ALG, AT, DT, FA, ME, PDE, GMT and HA pilot, not a GitHub Actions emulator."""
+"""Static routing contract for scoped CI, not a GitHub Actions emulator."""
 from pathlib import Path
 import re
 import unittest
@@ -22,7 +22,9 @@ HA_NAMES = ["harmonic-analysis-book", "harmonic-analysis-ha07-ha08-draft"]
 ALGEBRA_NAMES = ["abstract-algebra-chapter", "aa-tg-validation", "differential-algebra-validation"]
 MAIN_NAMES = ["mathematical_analysis_i", "mathematical_analysis_ii", "linear-algebra-chapter",
               "general-topology-chapter", "logic-and-set-theory-chapter", "nonclassical-logic-book"]
-NAMES = ALG_NAMES + AT_NAMES + DT_NAMES + FA_NAMES + ME_NAMES + PDE_NAMES + GMT_NAMES + HA_NAMES + ALGEBRA_NAMES + MAIN_NAMES
+ADDITIONAL_NAMES = ["rtpc-fsg-validation", "operator-theory-book", "category-theory-ch00",
+                    "probability-xr-hyper", "graph-and-knot-algorithms", "graph-and-knot-global-audit"]
+NAMES = ALG_NAMES + AT_NAMES + DT_NAMES + FA_NAMES + ME_NAMES + PDE_NAMES + GMT_NAMES + HA_NAMES + ALGEBRA_NAMES + MAIN_NAMES + ADDITIONAL_NAMES
 
 
 def paths_for(source):
@@ -203,6 +205,30 @@ class RoutingTests(unittest.TestCase):
         manifests = (WORKFLOWS / "linear-control-manifests.yml").read_text(encoding="utf-8")
         self.assertIn("--book AL --check", manifests)
         self.assertIn("--book TS --check", manifests)
+
+    def test_additional_books_scope_and_dependencies(self):
+        owners = {
+            "rtpc-fsg-validation": ["extended_differentiation_integration", "fractional_calculus", "function_space_geometry"],
+            "operator-theory-book": ["operator_theory"],
+            "category-theory-ch00": ["category_theory"],
+            "probability-xr-hyper": ["probability_volume_i", "probability_volume_ii", "probability_volume_iii", "probability_volume_iv"],
+            "graph-and-knot-algorithms": ["graph_and_knot_theory"],
+            "graph-and-knot-global-audit": ["graph_and_knot_theory"],
+        }
+        for workflow, books in owners.items():
+            for book in books:
+                for path in (f"chapters/pl/{book}/01-example.tex", f"books/pl/{book}.tex"):
+                    with self.subTest(workflow=workflow, path=path):
+                        self.assertNotIn(workflow, self.routes(path))
+        self.assertIn("rtpc-fsg-validation", self.routes("chapters/pl/mathematical_analysis_i/01-example.tex"))
+        self.assertIn("rtpc-fsg-validation", self.routes("chapters/pl/functional_analysis/01-example.tex"))
+        self.assertIn("operator-theory-book", self.routes("tools/tests/test_operator_theory_ch28.py"))
+        self.assertIn("category-theory-ch00", self.routes("tools/tests/test_category_theory_ch01.py"))
+        self.assertIn("probability-xr-hyper", self.routes("application/scripts/verify_probability_aux.py"))
+        self.assertIn("graph-and-knot-algorithms", self.routes("audits/graph_and_knot_theory/test_gkt_cut_bfs_control.js"))
+        self.assertNotIn("graph-and-knot-algorithms", self.routes("audits/graph_and_knot_theory/example.md"))
+        self.assertIn("graph-and-knot-global-audit", self.routes("application/backend/figure_preview.py"))
+        self.assertIn("  pull_request:", self.sources["rtpc-fsg-validation"])
 
     def test_gate_in_every_checkout(self):
         for name, source in self.sources.items():

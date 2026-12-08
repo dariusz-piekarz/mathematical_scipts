@@ -4,23 +4,21 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'books/pl/extended_differentiation_integration.tex'
-      - 'books/pl/fractional_calculus.tex'
-      - 'books/pl/function_space_geometry.tex'
-      - 'chapters/pl/extended_differentiation_integration/**'
-      - 'chapters/pl/fractional_calculus/**'
-      - 'chapters/pl/function_space_geometry/**'
+      - '.github/workflows/rtpc-fsg-validation.yml'
+      - '.github/ci-requests/rtpc-fsg-validation.json'
       - 'chapters/pl/functional_analysis/**'
       - 'chapters/pl/mathematical_analysis_i/**'
       - 'chapters/pl/mathematical_analysis_ii/**'
       - 'chapters/pl/measure_theory/**'
-      - 'catalog/books.json'
       - 'tools/tests/test_functional_analysis_ch1*.py'
       - 'tools/tests/test_rtpc_integral_notation.py'
       - 'tools/tests/test_measure_theory_*.py'
       - 'application/config/ALIASY_PO_SCALENIACH.json'
       - 'application/tests/test_latex_parser.py'
-      - '.github/workflows/rtpc-fsg-validation.yml'
+      - 'latex/pl/**'
+      - 'shared/pl/**'
+      - 'application/config/preambles/**'
+      - 'catalog/iteration_6_chapter_renames.json'
   pull_request:
     branches:
       - biblioteka-matematyczna-iteracja-6
@@ -43,6 +41,7 @@ on:
       - 'application/tests/test_latex_parser.py'
       - '.github/workflows/rtpc-fsg-validation.yml'
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 jobs:
@@ -51,6 +50,11 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow rtpc-fsg-validation --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

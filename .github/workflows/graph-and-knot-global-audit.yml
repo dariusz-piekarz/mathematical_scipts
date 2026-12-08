@@ -5,8 +5,8 @@ on:
     branches:
       - biblioteka-matematyczna-iteracja-6
     paths:
-      - 'chapters/pl/graph_and_knot_theory/**'
-      - 'books/pl/graph_and_knot_theory.tex'
+      - '.github/workflows/graph-and-knot-global-audit.yml'
+      - '.github/ci-requests/graph-and-knot-global-audit.json'
       - 'application/config/preambles/GW.tex'
       - 'application/backend/figure_preview.py'
       - 'application/scripts/audit_graph_figure_previews.py'
@@ -38,8 +38,13 @@ on:
       - 'tools/tests/test_graph_and_knot_cross_chapter_flow.py'
       - 'tools/tests/test_graph_and_knot_cross_chapter_coefficients.py'
       - 'tools/tests/test_graph_and_knot_foundations.py'
-      - '.github/workflows/graph-and-knot-global-audit.yml'
+      - 'latex/pl/**'
+      - 'shared/pl/**'
+      - 'application/config/preambles/**'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'catalog/iteration_6_chapter_renames.json'
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -56,6 +61,11 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow graph-and-knot-global-audit --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Audit all chapter sources, labels, cross-references and duplicated text
         run: python3 tools/tests/test_graph_and_knot_global.py --strict
       - name: Independent historical theorem models (chapters 01-03)
@@ -125,6 +135,11 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow graph-and-knot-global-audit --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Install full Polish TeX support and TikZ
         run: |
           sudo apt-get update
