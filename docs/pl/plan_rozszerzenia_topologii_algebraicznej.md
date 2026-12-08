@@ -250,3 +250,6 @@ Blob 1d1f9137c90ff56b7367cac10fa179a5dbe9f5da, poprzedni 9f5b5667a68b150ba98c53d
 
 ## AT-34 — integracja (09.12.2026)
 Przeniesiono komplet raportów, aktywny blob c40d47af6909530992eb90251f72a8f6949217b8 i formalne odbiory E3/DG-01/DK-01. Uzgodniono równoległe wpisy LIE oraz dwie doprecyzowane zależności AA. [Raport integracyjny](../../audits/algebraic_topology/2026-12-09-AT-34-integration.md). Historyczne CI/PDF PASS; kontrola nowego commitu integracyjnego i globalny odbiór odrębne.
+
+## AT-35 — przegląd materiałowy (09.12.2026)
+Ekwiwariantna topologia algebraiczna: [plan siedmiu sekcji i przegląd właścicieli](../../audits/algebraic_topology/2026-12-09-AT-35-material-inventory.md). Podstawowy zakres: skończone grupy, G-CW, Whitehead, Borel, kategoria orbit i Elmendorf, Bredon, Burnside/Mackey, właściwa stabilna teoria ekwiwariantna. Przegląd celowany zakończony, pełna kontrola archiwów i szczegółowych etykiet otwarta. Bez nowego TeX, CI, formalnych odbiorów i zmian aktywnego katalogu. Następnie kontrola dodatkowych właścicieli i pierwsza partia kandydata (sekcje 1–2).
