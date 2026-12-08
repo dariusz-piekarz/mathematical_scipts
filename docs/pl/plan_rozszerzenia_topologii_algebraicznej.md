@@ -202,3 +202,6 @@ Blob 3b95974cdb7154de2af3c7aed2ab76e0d9ccc2c1, poprzedni 972d823fcd9c7badd72940e
 
 ## AT-34 — ukierunkowany odbiór sekcji 3–4 (08.12.2026)
 Blob 3b95974cdb7154de2af3c7aed2ab76e0d9ccc2c1 niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-01-targeted-03-04.md). Ponownie odczytano 10 zmienionych jednostek: R3/S3 bez dalszych defektów, 9 jednostek teorii czysty pierwszy odczyt, U21 kompletność PASS, 1+1 otwarte. U16 zachowana. Sekcje 1–4: 22 jednostki teorii po pierwszym odczycie (zależność U12 otwarta) i 1 rachunek. Kontrola Leibniza: 33282/33282. Bez CI, integracji i statusów formalnych. Następnie pierwsza stabilizacja sekcji 5–6.
+
+## AT-34 — pierwsze odczytanie stabilizacyjne sekcji 5–6 (08.12.2026)
+Blob be6ad8b2a893ecaf196c5759f9661eb9b4793a93, poprzedni 3b95974cdb7154de2af3c7aed2ab76e0d9ccc2c1. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-01-sections-05-06.md). Odczyt 16 jednostek i 7 dowodów: 1 niezmieniona, 15 zmienionych, 27 podmian. R3/S3 osobno. Uzupełniono transpozycję totalizacji i ograniczono odsyłacz do Serre'a do hipotez AT-12. Sekcje 1–4 i 7 bez zmian. Bez CI, integracji i statusów. Następnie odczyt zmienionych jednostek i uzgodnienie U25, potem sekcja 7.
