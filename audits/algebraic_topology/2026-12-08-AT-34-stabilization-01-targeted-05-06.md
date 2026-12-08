@@ -1,0 +1,30 @@
+# AT-34 — ukierunkowany odbiór pierwszej stabilizacji sekcji 5–6
+
+Właściciel AT-34, gałąź at-34-draft-staging, wyłącznie sources/pl/algebraic_topology_candidate/34-homologia-i-kohomologia-grup.tex. Wejście f19719a16b6c902bd5e46078f23f310760ef3fe4, blob be6ad8b2a893ecaf196c5759f9661eb9b4793a93 (bez zmian). ITER6 ff3d31537f76e2f43cb9cfb73710c4bec71c95f9, pełne drzewo, brak równoległego AT-34 w sprawdzanych ścieżkach. AGENTS.md i dokumenty DK-01/pilotażu bez zmian; KAT-23, KAT-24, AT-12, AT-13, AT-33 mają identyczne bloby jak w poprzednim odczycie. Odczytano pełne twierdzenie cat:thm:enough-injectives-mod wraz z dowodem (KAT-23, de7fcd06f5b70959f6e1a20e8a56da4feb2bf598); jego zakres obejmuje oba pierścienie grupowe. Zachowano wcześniejszy odczyt KAT-24 i AT-12 oraz źródła Weibela, bez powtarzania audytów właścicieli. Porównanie z blobem 3b95974cdb7154de2af3c7aed2ab76e0d9ccc2c1 potwierdziło 15 zmienionych jednostek i jedną identyczną (U25). 
+
+## Odczyt jednostek
+ID | Linie | Jednostka | R3 | S3 | Rodzaj odbioru | Uzasadnienie
+---|---|---|---|---|---|---
+U24 | 1039–1048 | Kontekst sekcji 5 | PASS | PASS | czysty 1. odczyt | H,G,R,S,M oraz stopnie ustalone dla sekcji, bez zmiany matematyki.
+U25 | 1050–1105 | Restrykcja | PASS | PASS | zachowany, wpływ uzgodniony | Tekst identyczny; nowy kontekst potwierdza zakres n, H i M. Ograniczone rezolucje nadal wolne, mapy i porównania bez zmiany sensu. Zachowano wcześniejszy odczyt.
+U26 | 1107–1138 | Indukcja i koindukcja | PASS | PASS | czysty 1. odczyt | R jako bimoduł, Hom względem lewej strony, aksjomaty i morfizmy poprawne; g,r,F jawne.
+U27 | 1140–1192 | Sprzężenia | PASS | PASS | czysty 1. odczyt | Ewaluacja w jedynce i wzory odwrotne zachowują liniowość, naturalność w A,B. Wolność obu stron R zapewnia dokładność.
+U28 | 1194–1240 | Shapiro | PASS | PASS | czysty 1. odczyt | Obie relacje tensorowe, odwrotność i sprzężenie na kompleksach nad S poprawne; H,A,n określone.
+U29 | 1242–1270 | Ind/Coind | PASS | PASS | czysty 1. odczyt | Dla skończonego indeksu funkcja na x ma nośnik Ht^{-1}; S-liniowość i zgodność działania wynikają z (xt)a; wartości na t^{-1} odtwarzają współczynniki. Kontrprzypadek C2^{(Z)} i C2^Z różnią się mocą. Odbiór przykładu 1+1 osobno.
+U30 | 1272–1365 | Transfer | PASS | PASS | czysty 1. odczyt | Typy C_n,U_n i zakres n jawne; th daje ten sam składnik, gt=t'h daje właściwą permutację. Złożenia są d razy identycznością; naturalność i homotopie zachowane.
+U31 | 1367–1381 | Anihilacja | PASS | PASS | czysty 1. odczyt | H={1}, wszystkie dodatnie stopnie znikają, d=|G|. Współczynniki M jawnie ustalone.
+U32 | 1383–1394 | Kontekst sekcji 6 | PASS | PASS | czysty 1. odczyt | N normalna, K=G/N, π i M oraz obie rezolucje ustalone w całej sekcji.
+U33 | 1396–1466 | Działanie ilorazu | PASS | PASS | czysty 1. odczyt | Hom: gF(p)=gF(g^{-1}p); tensor: (q·g^{-1})⊗gm; oba działania zachowują liniowość, N działa identycznościowo. Stopień 0 i porównania zgodne.
+U34 | 1468–1511 | Rozkład funktorów | PASS | PASS | czysty 1. odczyt | Typ inflacji, stabilność, relacje ilorazu i oba sprzężenia poprawne.
+U35 | 1513–1547 | LHS | PASS | PASS | czysty 1. odczyt | Przypięte hipotezy, pierwsza ćwiartka, typy różniczek i zbieżność poprawne; zachowano udokumentowany wcześniejszy odczyt Weibela, brak pełnej konstrukcji złożenia.
+U36 | 1549–1694 | Hipotezy i totalizacje | PASS | PASS | czysty 1. odczyt | Właściwe twierdzenie KAT-23 o istnieniu modułów injektywnych odczytane; zachowanie rzutowości/injektywności przez sprzężenia, dokładność wierszy i kolumn. Transpozycja (-1)^ij daje prawidłowy znak dla każdego z dwóch składników obu różniczek; znika na osiach. Augmentacje K-liniowe i porównania naturalne.
+U37 | 1696–1746 | Mapy brzegowe | PASS | PASS | czysty 1. odczyt | Współczynniki M^N i M_N poprawne; π zachowuje iloczyn i działanie przez inwersję; restrykcja trafia w niezmienniki, iota faktoryzuje przez koinwarianty. Identyfikacja z mapami brzegowymi oparta na wyniku zewnętrznym.
+U38 | 1748–1839 | Ciągi pięciowyrazowe | PASS | PASS | czysty 1. odczyt | Jawny kontekst i typy różniczek. E2^{1,0}, E2^{0,1}, E2^{2,0} oraz odpowiednie wyrazy homologiczne: dozwolone tylko wskazane transgresje; skrajne filtracje, obrazy i jądra poprawne.
+U39 | 1841–1883 | Kontekst Serre'a | PASS | PASS | czysty 1. odczyt | Surjektywność π daje spójność włókna, j≥2 grupy zerowe i π1=N; π0 jako zbiór punktowany. Mapa BN→F jest słabą równoważnością; tylko po przybliżeniu CW wniosek o typie. Nie stosuje się wersji AT-12 do dowolnej bazy BK.
+
+Ponowny odczyt 15 jednostek bez dalszych defektów wymagających zmian źródła. U25 zachowano po uzgodnieniu U24, nie liczono jako nowy pełny odczyt. W U29 nowy kontrprzypadek odrębnie pozostaje w ścieżce przykładów 1+1. U39 ogranicza się do słabej równoważności i kontekstu topologicznego, bez nieudowodnionej identyczności ciągów spektralnych. R3/S3 16/16 w tej partii na obecnym blobie. Nie zalicza to drugiej stabilizacji, sceptycznego odbioru ani formalnej DK-01 całego rozdziału.
+
+## Kontrola pomocnicza
+Kod JS: S3 i nienormalna podgrupa H={1,(12)} rzędu 2, moduł regularny nad F5. Na deterministycznych H-ekwiwariantnych kołańcuchach jednorodnych stopni 0–2 sprawdzono C(f) ekwiwariantne względem G: 1548 przypadków; niezależność od wszystkich ośmiu wyborów reprezentantów trzech lewych warstw: 2064; komutowanie z koróżniczką: 1548; C res = 3 id na deterministycznych G-ekwiwariantnych kołańcuchach: 258. Wszystkie PASS. Dodatkowo 650 sprawdzeń równości znaków transpozycji w obu wersjach na 0≤i,j≤12, z pominięciem niedozwolonych ujemnych stopni. Testy są ograniczonym sprawdzeniem formuł, nie dowodami ogólnymi ani wykonaniem CLI repozytorium lub CI. Nie testowano numerycznie transferu homologicznego; jego dowód odczytano symbolicznie.
+
+Bez zmian TeX, formalnej mapy P2, CI/PDF, integracji i statusów rejestrowych. Następnie pierwsza stabilizacja sekcji 7 wraz z uzgodnieniem U12 i U39 w zakresie zależności od porównania BG. Odbiór rachunków U21 i kontrprzypadku U29 pozostaje otwarty.

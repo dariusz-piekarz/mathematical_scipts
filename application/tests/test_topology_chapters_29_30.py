@@ -8,6 +8,7 @@ from __future__ import annotations
 from collections import Counter
 from math import cos, hypot, isclose, sin, sqrt
 from pathlib import Path
+import json
 import re
 import unittest
 
@@ -47,12 +48,30 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
                 r"\input{../../chapters/pl/algebraic_topology/"
                 + path.name + "}", book
             )
-        self.assertIn(r"\appendix", self.texts["30"])
-        self.assertNotIn(r"\appendix", self.texts["31"])
-        self.assertLess(
-            book.index("30-dalsze-narzedzia"),
-            book.index("31-minimalne-przypomnienie"),
-        )
+        # Appendix placement belongs to the canonical book, not AT-30.
+        for n in ("30", "31"):
+            self.assertNotIn(r"\appendix", self.texts[n])
+        self.assertEqual(len(re.findall(r"(?m)^\s*\\appendix\s*$", book)), 1)
+        main, appendix = re.split(r"(?m)^\s*\\appendix\s*$", book)
+        pattern = r"\\input\{\.\./\.\./chapters/pl/algebraic_topology/([^}]+)\}"
+        main_inputs = re.findall(pattern, main)
+        appendix_inputs = re.findall(pattern, appendix)
+        expected = sorted(p.name for p in AT.glob("[0-9][0-9]-*.tex")
+                          if not p.name.startswith("31-"))
+        self.assertEqual(main_inputs, expected)
+        # AT-31 is reserved for the appendix; skip its Arabic number.
+        if any(p.startswith("32-") for p in main_inputs):
+            self.assertRegex(main, r"(?m)^\\setcounter\{chapter\}\{31\}\s*\n\\input\{\.\./\.\./chapters/pl/algebraic_topology/32-")
+            self.assertEqual(len(re.findall(r"(?m)^\\setcounter\{chapter\}", main)), 1)
+        self.assertEqual(appendix_inputs, [self.paths[-1].name])
+        self.assertEqual(main_inputs + appendix_inputs,
+                         [Path(p).name for p in next(
+                             b["chapters"] for b in json.loads(
+                                 (ROOT / "catalog" / "books.json").read_text(
+                                     encoding="utf-8-sig"
+                                 )
+                             )["books"] if b["id"] == "algebraic_topology"
+                         )])
 
     def test_labels_are_unique_and_forward_references_resolve(self):
         text = "\n".join([*self.texts.values(), *self.shared])

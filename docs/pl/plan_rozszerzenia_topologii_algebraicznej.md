@@ -166,3 +166,87 @@ Odrębna gałąź at-advanced-spectral-sequences-integration-staging, commit 1ab
 
 ## AT-32/33 — końcowy odbiór techniczny i formalne uzgodnienie (08.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-08-AT-32-33-final-technical-acceptance.md). Na 584d6a6dd9221f313a05360a34a2b4dba6732643: preflight 48100855162, resolver 48100855156, pełna kompilacja i audyt 48100855163 PASS. PDF 530 stron, artefakt 16184799251. Wszystkie 39 stron AT-32/33 (492–530) porównane pikselowo z wcześniej odebranym PDF artefakt 16184952368: zero różnic. E3 AT-32/33 i DG-01 AT-32 domknięte; AT-33 DG-01 pozostaje in_progress wyłącznie do uzgodnienia macierzy pokrycia wszystkich jednostek, bez ponownego audytu 16 dowodów i pięciu przykładów. Zachowano 13 nowych commitów ITER6 oraz nowsze wpisy LIE-09, nie przenoszono tymczasowych filtrów workflow. Integracja przygotowana na 1d914e0edb18c02fcc578cd646694090f5ce7b46; rzeczywiste scalenie wymaga potwierdzenia aktualizacji refu.
+
+## AT-34 — szkic sekcji 1–2 (08.12.2026)
+Przydział ograniczony do `sources/pl/algebraic_topology_candidate/34-homologia-i-kohomologia-grup.tex` (właściciel szkicu AT-34; AT-33 odrębny). Blob 0cc1fdb283208de7a887bcdd3d831401bf3d1b60, baza 1dc6c1fa50b3aca48b7bb24d69f4bff180a8b724. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-draft-01.md). Szkic 2/7, 13 etykiet, 5 dowodów, bez przykładów. Bez integracji, CI/PDF i zmian rejestrów. Następnie sekcje 3–4; AT-34 przy aktywacji wstawić przed dodatkiem AT-31. Kontrola pełnych archiwów i źródeł zewnętrznych otwarta.
+
+## AT-34 — szkic sekcji 3–4 (08.12.2026)
+Blob 4cf731c2582a62e80a1f07737774a6c22d084baa, poprzedni 0cc1fdb283208de7a887bcdd3d831401bf3d1b60, [raport](../../audits/algebraic_topology/2026-12-08-AT-34-draft-02.md). Szkic 4/7, 26 etykiet, 12 dowodów. Sekcje 1–2 identyczne; bez integracji, CI/PDF i zmian rejestrów. Następnie sekcje 5–6, a potem 7. Właściciel szkicu AT-34; pozostałe zakresy bez zmian.
+
+## AT-34 — szkic sekcji 5–6 (08.12.2026)
+Blob 104f2416f320301c88e2d7efff59252e5d868622, poprzedni 4cf731c2582a62e80a1f07737774a6c22d084baa, [raport](../../audits/algebraic_topology/2026-12-08-AT-34-draft-03.md). Szkic 6/7, 42 etykiet, 19 dowodów. Sekcje 1–4 identyczne. Weibel 6.8.2–6.8.3 sprawdzono źródłowo; LHS jawny wynik zewnętrzny. Bez integracji, CI/PDF i zmian rejestrów. Następnie sekcja 7 i audyt naprawczy. Właściciel szkicu AT-34; pozostałe zakresy bez zmian.
+
+## AT-34 — szkic sekcji 7 (08.12.2026)
+Blob f33855ad625266efe6a3307baa0a085dc3072d88, poprzedni 104f2416f320301c88e2d7efff59252e5d868622, [raport](../../audits/algebraic_topology/2026-12-08-AT-34-draft-04.md). Szkic teorii 7/7, 51 etykiet, 22 dowodów. Sekcje 1–6 identyczne. Uzupełniono lokalne współczynniki i zgodność iloczynu na BG. Bez integracji, CI/PDF i zmian rejestrów. Następnie audyt naprawczy sekcji 1–2, inwentaryzacja jednostek i argumentów poza proof; potem kolejne partie audytu. Właściciel szkicu AT-34; pozostałe zakresy bez zmian.
+
+## AT-34 — audyt naprawczy sekcji 1–2 (08.12.2026)
+Blob 109a3c9f18578dda5e336425a3efd25226ce3ba7, poprzedni f33855ad625266efe6a3307baa0a085dc3072d88. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-repair-01-sections-01-02.md). Pięć dowodów i wszystkie definicje/uwagi sekcji 1–2 odczytane, 18 lokalnych podmian; sekcje 3–7 bez zmian. Audyt naprawczy 2/7, stabilizacja 0/7; bez CI, integracji i statusów. Następnie sekcje 3–4.
+
+## AT-34 — audyt naprawczy sekcji 3–4 (08.12.2026)
+Blob 12a48df6ed0258bdf9d63ce8d54d92e54a4fe6c4, poprzedni 109a3c9f18578dda5e336425a3efd25226ce3ba7. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-repair-02-sections-03-04.md). Siedem dowodów i pozostałe jednostki sekcji 3–4 odczytane, 30 lokalnych podmian; sekcje 1–2 i 5–7 bez zmian. Audyt naprawczy 4/7, stabilizacja 0/7; bez CI, integracji i statusów. Następnie sekcje 5–6.
+
+## AT-34 — audyt naprawczy sekcji 5–6 (08.12.2026)
+Blob 382a27b35f1a566307ef2d32f7dc4ad3d291295d, poprzedni 12a48df6ed0258bdf9d63ce8d54d92e54a4fe6c4. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-repair-03-sections-05-06.md). Siedem dowodów i pozostałe jednostki sekcji 5–6 odczytane, 31 lokalnych podmian; sekcje 1–4 i 7 bez zmian. Audyt naprawczy 6/7, stabilizacja 0/7; bez CI, integracji i statusów. Następnie sekcja 7.
+
+## AT-34 — audyt naprawczy sekcji 7 i zamknięcie fazy (08.12.2026)
+Blob 6d997404493b4ffef4f5419867a2d2954cfaf6bc, poprzedni 382a27b35f1a566307ef2d32f7dc4ad3d291295d. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-repair-04-section-07.md). Trzy dowody i pozostałe jednostki sekcji 7 odczytane, 28 lokalnych podmian; sekcje 1–6 bez zmian. Audyt naprawczy 7/7, 22/22 dowodów, łącznie 107 lokalnych podmian. Stabilizacja 0/7; bez CI, integracji i statusów. Następnie pierwsza stabilizacja sekcji 1–2 z pełnym odczytem nowych zależności i mapą jednostek.
+
+## AT-34 — pierwsze odczytanie stabilizacyjne sekcji 1–2 (08.12.2026)
+Blob dfd37b47a03c438b0ea677a1f411f2823d6456aa, poprzedni 6d997404493b4ffef4f5419867a2d2954cfaf6bc. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-01-sections-01-02.md). Odczyt 12/12 jednostek, 6 bez zmian, 6 zmienionych; szczególnie nieuprawnione zastosowanie AT-05 do nieskończonego BG zastąpiono odsyłaczem do porównania w sekcji 7. Sekcje 3–7 identyczne. Nie zaliczono całej partii jako czystej; do ponownego odczytu sześć zmienionych jednostek i uzgodnienie zależności. Bez CI, integracji i statusów. Następnie ukierunkowany odczyt sekcji 1–2, potem pierwsza stabilizacja sekcji 3–4.
+
+## AT-34 — ukierunkowana stabilizacja 1–2 (08.12.2026)
+Blob 972d823fcd9c7badd72940ee08f51aa47efbe8d7, poprzedni dfd37b47a03c438b0ea677a1f411f2823d6456aa. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-01-targeted-02.md). Sześć poprawionych jednostek ponownie odczytano; wszystkie argumenty matematyczne bez dalszych poprawek. Wprowadzono jedno jawne wspólne ustalenie kontekstu G,R,M i indeksów (S3); U02–U12 i sekcje 3–7 znakowo niezmienione. R3/S3 udokumentowano osobno dla odczytanej partii; DK-01 niezamknięta. Pomocnicza kontrola d²=0 na S3: 9324 przypadków. Bez CI i integracji. Następnie uzgodnienie kontekstu i dalsza stabilizacja sekcji 3–4.
+
+## AT-34 — pierwsza stabilizacja sekcji 3–4 (08.12.2026)
+Blob 3b95974cdb7154de2af3c7aed2ab76e0d9ccc2c1, poprzedni 972d823fcd9c7badd72940ee08f51aa47efbe8d7. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-01-sections-03-04.md). Uzgodniono kontekst sekcji 1–2 (12/12 jednostek; zależność U12 od sekcji 7 otwarta). Pierwszy odczyt sekcji 3–4: 11 jednostek, 7 dowodów, 1 czysta, 10 zmienionych, 17 podmian; R3/S3 oddzielnie. Sekcje 1–2 i 5–7 bez zmian. Bez CI, integracji, formalnej DK-01 i statusów. Następnie odczyt zmienionych jednostek sekcji 3–4, potem sekcje 5–6.
+
+## AT-34 — ukierunkowany odbiór sekcji 3–4 (08.12.2026)
+Blob 3b95974cdb7154de2af3c7aed2ab76e0d9ccc2c1 niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-01-targeted-03-04.md). Ponownie odczytano 10 zmienionych jednostek: R3/S3 bez dalszych defektów, 9 jednostek teorii czysty pierwszy odczyt, U21 kompletność PASS, 1+1 otwarte. U16 zachowana. Sekcje 1–4: 22 jednostki teorii po pierwszym odczycie (zależność U12 otwarta) i 1 rachunek. Kontrola Leibniza: 33282/33282. Bez CI, integracji i statusów formalnych. Następnie pierwsza stabilizacja sekcji 5–6.
+
+## AT-34 — pierwsze odczytanie stabilizacyjne sekcji 5–6 (08.12.2026)
+Blob be6ad8b2a893ecaf196c5759f9661eb9b4793a93, poprzedni 3b95974cdb7154de2af3c7aed2ab76e0d9ccc2c1. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-01-sections-05-06.md). Odczyt 16 jednostek i 7 dowodów: 1 niezmieniona, 15 zmienionych, 27 podmian. R3/S3 osobno. Uzupełniono transpozycję totalizacji i ograniczono odsyłacz do Serre'a do hipotez AT-12. Sekcje 1–4 i 7 bez zmian. Bez CI, integracji i statusów. Następnie odczyt zmienionych jednostek i uzgodnienie U25, potem sekcja 7.
+
+## AT-34 — ukierunkowany odbiór sekcji 5–6 (08.12.2026)
+Blob be6ad8b2a893ecaf196c5759f9661eb9b4793a93 niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-01-targeted-05-06.md). 15 zmienionych jednostek odczytano bez dalszych defektów R3/S3, U25 zachowano po uzgodnieniu kontekstu. R3/S3 16/16. Kontrole transferu kohomologicznego i znaków transpozycji PASS. Pierwsza stabilizacja 6/7 sekcji z otwartą zależnością U12, rachunki 1+1 otwarte. Bez CI, integracji i statusów formalnych. Następnie pierwsza stabilizacja sekcji 7.
+
+## AT-34 — pierwsze odczytanie stabilizacyjne sekcji 7 (08.12.2026)
+Blob c596285462458c970379d784350ea4f425cd128e, poprzedni be6ad8b2a893ecaf196c5759f9661eb9b4793a93. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-01-section-07.md). Odczyt 8 jednostek etykietowanych oraz wstępu: 6 zmienionych, 3 niezmienione; 11 podmian, jawne R3/S3. Uzgodniono logiczny wpływ U12 i U39; ostateczne domknięcie U12 po czystym odczycie sekcji 7. Sekcje 1–6 niezmienione, 51 etykiet zachowanych. Pierwsza stabilizacja nadal 6/7 sekcji. Bez CI, integracji i statusów formalnych. Następnie ukierunkowany odbiór 6 zmienionych jednostek sekcji 7.
+
+## AT-34 — domknięcie pierwszej stabilizacji teorii (08.12.2026)
+Blob c596285462458c970379d784350ea4f425cd128e niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-01-targeted-07.md). Sześć zmienionych jednostek sekcji 7: czysty odczyt, R3/S3 9/9 razem z zachowanymi jednostkami i wstępem. U12 i U39 uzgodnione. Pierwsza stabilizacja teorii 7/7 sekcji. Przykłady i rachunki 1+1 otwarte; bez CI, integracji i statusów formalnych. Następnie druga stabilizacja teorii sekcji 1–2.
+
+## AT-34 — druga stabilizacja sekcji 1–2 (08.12.2026)
+Blob eb2d7be237a2ee417d3445a1a6858a07a7452d36, poprzedni c596285462458c970379d784350ea4f425cd128e. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-02-sections-01-02.md). Odrębny pełny odczyt U01–U12 i 5 dowodów: R3/S3 12/12. Uzupełnienie dwóch odsyłaczy AT-03 i jawnej kategorii Z-modułów nie zmienia dowodu; zachowano stabilizację. Sekcje 3–7 i wszystkie 51 etykiet bez zmian. Druga stabilizacja 2/7 sekcji. Bez CI, integracji i formalnych statusów. Następnie druga stabilizacja teorii sekcji 3–4.
+
+## AT-34 — druga stabilizacja sekcji 3–4 (08.12.2026)
+Blob eb2d7be237a2ee417d3445a1a6858a07a7452d36 niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-02-sections-03-04.md). Odrębny pełny odczyt 10 jednostek teorii i 7 dowodów; R3/S3 10/10. U21 wyłączona z 2+1. Porównanie z pierwszą stabilizacją potwierdza identyczność sekcji 3–4. Druga stabilizacja 4/7 sekcji. Bez CI, integracji i statusów formalnych. Następnie druga stabilizacja teorii sekcji 5–6.
+
+## AT-34 — druga stabilizacja sekcji 5–6 (08.12.2026)
+Blob eb2d7be237a2ee417d3445a1a6858a07a7452d36 niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-02-sections-05-06.md). Odrębny pełny odczyt 16 jednostek teorii (w U29 tylko część teoretyczna), 7 dowodów, R3/S3 16/16. Zachowano wcześniejsze testy i weryfikację źródła Weibela; sekcje 5–6 identyczne z pierwszym odbiorem. Druga stabilizacja 6/7 sekcji. U21 i kontrprzypadek U29 w 1+1. Bez CI, integracji i formalnych statusów. Następnie druga stabilizacja sekcji 7 i domknięcie drugiej stabilizacji teorii.
+
+## AT-34 — domknięcie drugiej stabilizacji teorii (08.12.2026)
+Blob 9f5b5667a68b150ba98c53d9e39d87a49b6e2c98, poprzedni eb2d7be237a2ee417d3445a1a6858a07a7452d36. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-02-section-07.md). Odrębny drugi odczyt sekcji 7: 9 jednostek wraz ze wstępem, 3 dowody, R3/S3 9/9. Jedna korekta terminologiczna bez zmiany sensu i zależności. Druga stabilizacja teorii 7/7 sekcji, łącznie 47 jednostek teorii według podziału raportów i 22 dowody. U21 i kontrprzypadek U29 w 1+1. Bez CI, integracji i statusów formalnych. Następnie sceptyczny odbiór teorii sekcji 1–2.
+
+## AT-34 — sceptyczny odbiór teorii sekcji 1–2 (08.12.2026)
+Blob 9f5b5667a68b150ba98c53d9e39d87a49b6e2c98 niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-skeptical-sections-01-02.md). Odrębny sceptyczny odczyt U01–U12 i 5 dowodów, R3/S3 12/12. Próby podważenia: niepełna dokładność funktorów dla C2, błędna inwersja w brzegu dla S3, grupa trywialna, nieskończone G, strony modułów, normalizacja i porównanie BG. Bez defektów i zmian TeX. Sceptyczny odbiór 2/7 sekcji. Bez CI, integracji i statusów formalnych. Następnie sceptyczny odbiór teorii sekcji 3–4.
+
+## AT-34 — sceptyczny odbiór teorii sekcji 3–4 (08.12.2026)
+Blob 9f5b5667a68b150ba98c53d9e39d87a49b6e2c98 niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-skeptical-sections-03-04.md). Odrębny sceptyczny odczyt 10 jednostek teorii i 7 dowodów, R3/S3 10/10. Próby podważenia: nietrywialne działania, normalizacja i znaki kocykli, ekwiwariantność iloczynu kubkowego, stopnie zerowe, nieprzemienne pierścienie, parzystość rezolucji cyklicznych, granice uśredniania. U21 w osobnym 1+1. Bez defektów i zmian TeX. Sceptyczny odbiór 4/7 sekcji. Bez CI, integracji i statusów formalnych. Następnie sceptyczny odbiór teorii sekcji 5–6.
+
+## AT-34 — sceptyczny odbiór teorii sekcji 5–6 (08.12.2026)
+Blob 9f5b5667a68b150ba98c53d9e39d87a49b6e2c98 niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-skeptical-sections-05-06.md). Odrębny sceptyczny odczyt 16 jednostek teorii (U29 tylko teoria) i 7 dowodów, R3/S3 16/16. Próby podważenia: strony działań, nieskończony indeks, nienormalne podgrupy, nietrywialne akcje ilorazu, acykliczność, znaki totalizacji, nierozszczepialne filtracje, nietrywialna transgresja i ograniczenia Serre'a. Bez defektów i zmian TeX. Sceptyczny odbiór 6/7 sekcji. U21 i kontrprzypadek U29 nadal w 1+1. Bez CI, integracji i statusów formalnych. Następnie sceptyczny odbiór sekcji 7.
+
+## AT-34 — domknięcie sceptycznego odbioru teorii 2+1 (08.12.2026)
+Blob 9f5b5667a68b150ba98c53d9e39d87a49b6e2c98 niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-skeptical-section-07.md). Sceptyczny odczyt sekcji 7: 9 jednostek wraz ze wstępem, 3 dowody, R3/S3 9/9. Teoria 2+1: 7/7 sekcji, 47 jednostek teorii według przyjętego podziału raportów i 22 dowody. Bez zmian TeX, CI, integracji i statusów formalnych. Następnie odbiór przykładów i rachunków 1+1: U21 oraz kontrprzypadek U29.
+
+## AT-34 — pierwszy odbiór przykładów i rachunków (08.12.2026)
+Blob 9f5b5667a68b150ba98c53d9e39d87a49b6e2c98 niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-examples-01.md). Pierwszy czysty odczyt U21 i kontrprzypadku U29: 2/2, R3/S3 2/2, rachunek i kontrprzykład PASS. Udokumentowano wartości D,N oraz obie parzystości, a dla Ind/Coind argument przeliczalności i przekątniowy. Ścieżka 1+1: pierwszy odbiór 2/2, sceptyczny 0/2. Bez CI, integracji i statusów formalnych. Następnie odrębny sceptyczny odbiór obu jednostek bez powtarzania obliczeń.
+
+## AT-34 — domknięcie odbioru przykładów 1+1 (08.12.2026)
+Blob 9f5b5667a68b150ba98c53d9e39d87a49b6e2c98 niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-examples-skeptical.md). Sceptyczny odczyt U21 i kontrprzypadku U29: 2/2, R3/S3 2/2. Wykorzystano dowody rachunkowe z pierwszego raportu bez ponawiania obliczeń; zgodność źródła i zależności potwierdzona. Ścieżka 1+1 zamknięta 2/2; teoria 2+1 zachowana. Bez CI, integracji i statusów formalnych. Następnie uzgodnienie pokrycia E3/DG-01/DK-01 i brakujących kontroli merytorycznych bez powtarzania odebranych jednostek.
+
+## AT-34 — uzgodnienie pokrycia merytorycznego E3/DG-01/DK-01 (08.12.2026)
+Blob 1d1f9137c90ff56b7367cac10fa179a5dbe9f5da, poprzedni 9f5b5667a68b150ba98c53d9e39d87a49b6e2c98. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-material-acceptance-E3-DG01-DK01.md). 48/48 odrębnych jednostek tekstowych (47 teorii, 2 zakresy przykładowe z U29 wspólnym), 22/22 dowodów, R3/S3 48/48, E3 merytoryczne 2/2, DG-01 merytoryczne 7/7. Siedem uzupełnień dokumentacyjno-notacyjnych w U04/U05/U23/U32/U36, matematyka niezmieniona, bez zerowania 2+1/1+1. 51 etykiet, 53 celów odsyłaczy istniejących w źródłach. Uzgodniono zmianę AA-06. Bez CLI/P2/CI/PDF, integracji i statusów w rejestrach. Następnie przygotowanie integracyjne i odbiór techniczny AT-34.
+
+## AT-34 — integracja (09.12.2026)
+Przeniesiono komplet raportów, aktywny blob c40d47af6909530992eb90251f72a8f6949217b8 i formalne odbiory E3/DG-01/DK-01. Uzgodniono równoległe wpisy LIE oraz dwie doprecyzowane zależności AA. [Raport integracyjny](../../audits/algebraic_topology/2026-12-09-AT-34-integration.md). Historyczne CI/PDF PASS; kontrola nowego commitu integracyjnego i globalny odbiór odrębne.
