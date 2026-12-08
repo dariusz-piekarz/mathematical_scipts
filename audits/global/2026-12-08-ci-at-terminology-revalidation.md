@@ -12,3 +12,14 @@ CI 48077405343 PASS; 48077405335: alias DA10, indeks, graf, odsyłacze PASS, ter
   - nowy blob: f8299aa8e1629f667114c2311753d5b91ad65584
 
 Następnie aktualny CI treści, lokalna kompilacja AT30/31 oraz odbiór PDF, potem formalne uzgodnienie i kontrolowane wdrożenie. Pozostałe źródła i wpisy rejestrów niezmienione. Bez scalenia produkcyjnego.
+
+## Odbiór wykonawczy i naprawa kontraktów testów
+
+- 48079222221 (ca2355d7b048ee99d2e8a2cac86de6583c8fdd53): content-only PASS; 722 dokumenty, 18023 etykiety, 0 nierozwiązanych i 0 niejednoznacznych odsyłaczy, 0 kolizji wewnątrz skryptu. Ścisły skan terminologii: 0 nieoczekiwanych wystąpień, 43 dopuszczalne użycia w znaczeniu kart do gry. Pełne bramki grafu i terminologii na końcu workflow były pominięte w tym trybie; skan terminologii wykonano i sprawdzono jego log. Import DG: 20/36, zakres niekompletny. Nie jest to odbiór pełnej aplikacji.
+- 48079366509 (c78471e3dbb11a05359a2385d3e1c4a8993d33bb): 17/18 testów PASS, jeden FAIL w test_ci_workflow_tracks_reviewed_pair_and_canonical_book z powodu wymagania dawnych wyzwalaczy własnych rozdziałów i dokumentu książki. Kompilacji nie rozpoczęto, PDF nie powstał.
+- f16a1006772557ee1a6b76cda042b0b3b2276310: dostosowano kontrakt AT30–31 do jawnego znacznika CI, workflow_dispatch, walidatora żądania, zachowanych zależności DG/shared i pełnego kontekstu 31 rozdziałów; pozostałe testy i TeX bez zmian. Identyczny blob testu 88e4d587b37dbb459c98bf128ab0865ab1a5fcd8 na gałęzi próbnej w 5e08a35849aa0305b54f39e392911f6b2690ff3a.
+- 48080200955: ponowne testy regresyjne PASS; kompilacja w toku w chwili zapisu, PDF jeszcze nieodebrany.
+- 8f9abae2ef553d60eadd04d4739dd815e4fca196: analogiczna korekta kontraktu AT28–29, zachowanie 29 uporządkowanych wejść kompilacji, znacznika, ręcznego uruchomienia i zależności shared. Kontrola statyczna wykonana; wykonawcza pozostaje otwarta. Przejrzano pozostałe dostępne testy par AT03–AT27 pod kątem metod testujących workflow; nie znaleziono analogicznej metody. Historyczna ścieżka testu AT01–02 nie istnieje pod sprawdzoną nazwą; wymaga osobnego odczytu rzeczywistej konfiguracji.
+- Porównanie gałęzi przy HEAD roboczym e73839dbaecf3ff1a38b59617d1135e6d00eda79: przygotowawcza 27 commitów naprzód, robocza 28 commitów naprzód względem 94f10b0e87e46f0328167e8498dd717ce015691d. Wspólne zmienione ścieżki: catalog/example_detail_audit.json, catalog/global_detail_audit.json i catalog/global_library_inventory.json. 15 ścieżek tylko na roboczej. Wymagane semantyczne uzgodnienie wpisów i zachowanie bieżącej pracy DA, LIE i AT; bez force push. Nie nadano nowych statusów formalnych ani nie scalono.
+
+Następnie: odbiór 48080200955 i PDF, wykonawcze potwierdzenie kontraktu AT28–29, uzgodnienie trzech wspólnych rejestrów i aktualnego HEAD, walidacja kontraktu oraz kontrolowane scalenie.
