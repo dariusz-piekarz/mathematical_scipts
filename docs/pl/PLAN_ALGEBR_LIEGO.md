@@ -165,3 +165,7 @@ TeX niezmieniony, blob 3e2a5f60f2b4a3abffeff8e221013125df8563a9. Odrębny scepty
 ### 05 — pierwsza stabilizacja celowana
 
 TeX niezmieniony, blob 7316c39e9fb5d1f93f24a03157fad02509676d0c. Pierwsza stabilizacja 5/5 zmienionych dowodów i wprowadzenia PASS. Identyczność trzech zachowanych dowodów i dwóch przykładów z odebraną wersją AA-60 potwierdzona; integracja sprawdzona, odrębne sceptyczne potwierdzenie otwarte. 7/7 zależności zgodnych. Raport `audits/lie_algebras/2026-12-08-LIE-05-targeted-stabilization-01.md`. Następnie druga stabilizacja i sceptyczne uzgodnienie pokrycia historycznego. CI LIE-04 nadal oczekuje, formalne E3/DG-01 obu rozdziałów otwarte.
+
+### 05 — druga stabilizacja i domknięcie pokrycia historycznego
+
+TeX niezmieniony, blob 7316c39e9fb5d1f93f24a03157fad02509676d0c. Druga stabilizacja 5/5 zmienionych dowodów PASS (2/2); sceptyczne uzgodnienie 3/3 zachowanych dowodów i 2/2 przykładów PASS, 7/7 zależności zgodnych. Raport `audits/lie_algebras/2026-12-08-LIE-05-targeted-stabilization-02.md`. Następnie odrębny sceptyczny odbiór pięciu zmienionych dowodów, potem manifest i odbiór techniczny. CI LIE-04 nadal oczekuje; formalne E3/DG-01 obu rozdziałów otwarte.
