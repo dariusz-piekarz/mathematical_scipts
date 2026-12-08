@@ -10,7 +10,7 @@ Uzgodniono 2026-12-08. Stan początkowy: DA-01–07 lokalnie odebrane, DA-08–0
 | DA-11 | Twierdzenie Ritta–Raudenbuscha i rozkład ideałów różniczkowych | wysoki | teoria 2+1 (8/8), przykłady 1+1 (5/5) PASS; lokalny odbiór E3/DG-01 i niezależne CI/PDF PASS; globalne bramki otwarte |
 | DA-12 | Różniczkowa geometria algebraiczna i topologia Kolchina | wysoki | teoria 2+1 (8/8), przykłady 1+1 (5/5) PASS; lokalny odbiór E3/DG-01 i niezależne CI/PDF PASS; globalne bramki otwarte |
 | DA-13 | Stopień przestępności różniczkowej i wielomian wymiaru Kolchina | wysoki | zintegrowany bez renumeracji; teoria 2+1 (8/8), przykłady 1+1 (5/5) PASS; formalny odbiór i CI/PDF otwarte |
-| DA-14 | Równania różniczkowe cząstkowe w ujęciu algebraicznym | średni | aktywny przydział: czat właściciela DA; szkic poza skryptem; audyt naprawczy teorii 7/7 zakończony, stabilizacja 2+1 i przykłady 1+1 otwarte; kanoniczna własność lematu Dicksona do pełnego potwierdzenia przed integracją |
+| DA-14 | Równania różniczkowe cząstkowe w ujęciu algebraicznym | średni | aktywny przydział: czat właściciela DA; szkic poza skryptem; audyt naprawczy teorii 7/7 zakończony; pierwsza stabilizacja 4/7 czysta, 3 jednostki do rewalidacji po doprecyzowaniu redukcji; druga i sceptyczna stabilizacja oraz przykłady 1+1 otwarte; kanoniczna własność lematu Dicksona do pełnego potwierdzenia przed integracją |
 | DA-15 | Moduły różniczkowe i kategorie tannakowskie | wysoki | plan |
 | DA-16 | Parametryczna teoria Picarda–Vessiota | średni | plan |
 | DA-17 | Silnie normalne rozszerzenia Kolchina | średni | plan |
