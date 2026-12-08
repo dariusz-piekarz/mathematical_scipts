@@ -6,6 +6,8 @@ on:
       - '.github/workflows/at-integrated-final-gates.yml'
       - 'chapters/pl/algebraic_topology/**'
       - 'chapters/pl/algebraic_geometry/**'
+      - 'chapters/pl/galois_theory/**'
+      - 'catalog/galois_theory_manifest.json'
       - 'shared/pl/**'
       - 'application/backend/latex_parser.py'
       - 'application/config/ALIASY_PO_SCALENIACH.json'
@@ -27,9 +29,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - name: Verify ALG manifests
+      - name: Verify ALG and TG manifests
         run: |
-          for book in ALG ALG-II ALG-III; do
+          for book in ALG ALG-II ALG-III TG; do
             python tools/generate_measure_manifests.py --book "$book" --check
           done
       - name: Install dependencies
@@ -67,10 +69,12 @@ jobs:
         run: |
           python tools/normalize_polish_terminology.py --check
           python tools/check_terminology.py --changed-from "$(git merge-base HEAD origin/biblioteka-matematyczna-iteracja-6)"
-      - name: Global companion matrix and Lebesgue notation
+      - name: Global companion matrix terminology
+        if: always()
+        run: python tools/check_terminology.py --companion-only
+      - name: Global Lebesgue notation
         if: always()
         run: |
-          python tools/check_terminology.py --companion-only
           python tools/check_lebesgue_notation.py --self-test
           python tools/check_lebesgue_notation.py
       - name: Canonical code listing style
