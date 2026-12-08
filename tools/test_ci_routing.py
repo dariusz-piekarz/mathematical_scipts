@@ -323,6 +323,11 @@ class RoutingTests(unittest.TestCase):
         for target in targets:
             source = (WORKFLOWS / target).read_text(encoding="utf-8")
             self.assertIn("  workflow_call:", source, target)
+            if "statuses: write" in source:
+                callers = [job for shard in routers for job in re.split(r"(?=^  [a-z][a-z0-9-]*:\\n)", shard, flags=re.M)
+                           if f"    uses: ./.github/workflows/{target}" in job]
+                self.assertEqual(len(callers), 1)
+                self.assertIn("      statuses: write", callers[0], target)
         for group, ids in GROUPS.items():
             self.assertIn(f"{group}: "+ "${{ steps.structure.outputs." + group + " }}", router)
             self.assertIn(f"needs.classify.outputs.{group} == 'true'", router)
