@@ -2,6 +2,14 @@
 
 Zakres zatwierdzony przez użytkownika: jeden tom, 52 rozdziały, klasyczna i zaawansowana analiza jednej zmiennej. Poniższe numery porządkują zależności przed pierwszą integracją; nie są renumeracją żadnego aktywnego skryptu. Id roboczy AZ1, katalog docelowy complex_analysis_i. Obowiązuje AGENTS.md.
 
+## Aktualny układ pierwszych trzech rozdziałów (09.12.2026)
+
+- AZ1-01: notacja geometryczna i obszary; sfera Riemanna i metryka cięciwowa; inwersja i porównanie metryk.
+- AZ1-02: pochodna i holomorficzność; rachunek pochodnej i działania na funkcjach holomorficznych; równania Cauchy'ego–Riemanna; pochodne Wirtingera; lokalna odwrotność; różniczkowanie wzdłuż krzywych.
+- AZ1-03: wykładnicza; funkcje trygonometryczne i hiperboliczne; argument i logarytm; potęgi i pierwiastki; funkcje odwrotne.
+
+Zachowujemy stabilne etykiety, czytelne nazwy wyników oraz logiczne grupowanie bez powielania dowodów. Numeracja wewnętrzna może zmieniać się w toku przygotowania tomu; odsyłacze pozostają etykietowe. ZTA oraz kolejność rozdziałów po AZ1-03 nadal do uzgodnienia.
+
 ## Stan wejściowy i przydział
 - Przypięty odczyt ITER6: df64c6b4022a82971dc6fa53aa1906d2cc2d487e. Brak aktywnego tomu AZ I w katalogu. Nie tworzyć pustego entrypointu, wpisów formalnych E3/DG-01 ani produkcyjnego rejestru przydziałów.
 - Właściciel roboczy: czat AZ I, przydział wyłącznie do lokalnego planu oraz szkicu AZ1-01 w drafts/pl/complex_analysis_i/. Gałąź przygotowawcza az1-plan-i-szkic-01. Inne skrypty tylko do odczytu. Integracja do ITER6 po uzgodnieniu aktualnego HEAD i odbiorze.
@@ -172,3 +180,6 @@ Rozdziały 1–2 wykładu (s. 1–8) rozliczono wobec AM1-05/19 i AZ1-01–03. A
 
 ### 08.12.2026 — AZ1-03, pokrycie wykładu Błockiego
 Uzupełniono geometrię i sprzężenie wykładniczej, charakterystykę różniczkową oraz arg/Arg na C_* z konwencją [-π,π); gałąź na D jako ograniczenie. fd13d048fb4b02671de502a11d63c3d855d746af → 53fecafcd04559381c4ba8e535d43129f04918e1, test rozdziela 21 historycznych etykiet i 3 nowe. Raport audits/complex_analysis_i/2026-12-08-AZ1-03-blocki-alignment-01.md. ZTA i lemat d'Alemberta nadal wymagają rozliczenia właściciela; nie przyznano pełnego pokrycia. Następnie ustalenie ZTA, stabilizacja 2+1 tylko nowych jednostek AZ1-02/03, odbiór techniczny; AZ1-04 nadal wstrzymany.
+
+### 09.12.2026 — AZ1-01–03, uporządkowanie materiału
+Przeniesiono reguły różniczkowania przed CR, uporządkowano sekcje i nazwano wyniki. Zgodność całych dowodów i przykładów oraz etykiet i odsyłaczy potwierdzona. Raport audits/complex_analysis_i/2026-12-09-AZ1-01-03-editorial-organization-01.md. Nowe bloby: 14c1eda52c8ec4cbb773263453e587f094a5ff45, 5cde1393831bfd91502f6b5ab7d45dbd82367242, 3c9fd39458f028509255c533807f7daaf748b4df. Odbiory historyczne zachowano, 2+1 nowych uzupełnień i aktualny odbiór PDF otwarte. Bez renumeracji rozdziałów, bez zmian ITER6. Następnie rozliczenie ZTA, zbiorcza stabilizacja i odbiór aktualnego tomu.
