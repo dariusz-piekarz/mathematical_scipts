@@ -13,7 +13,10 @@ współczynniki należą do pierścienia z dzielnikami zera.
 \begin{definicja}\label{aa:def:symmetric-poly}
 Niech $A$ będzie przemiennym pierścieniem z jedynką
 i niech $n\ge1$ będzie liczbą całkowitą. Grupa $S_n$ składa się
-ze wszystkich bijekcji zbioru $\{1,\ldots,n\}$ na siebie.
+ze wszystkich bijekcji zbioru $\{1,\ldots,n\}$ na siebie, z działaniem
+składania odwzorowań. Każde $\sigma\in S_n$ wyznacza homomorfizm
+pierścienia $A[X_1,\ldots,X_n]$ w siebie, ustalający $A$,
+przez podstawienie $X_i\mapsto X_{\sigma(i)}$ dla $i=1,\ldots,n$.
 Wielomian $f\in A[X_1,\ldots,X_n]$ jest
 \emph{symetryczny}, jeśli dla każdej permutacji $\sigma\in S_n$
 zachodzi
@@ -22,8 +25,10 @@ zachodzi
 \]
 Zbiór wszystkich takich wielomianów, z działaniami odziedziczonymi
 z $A[X_1,\ldots,X_n]$, oznaczamy przez
-$A[X_1,\ldots,X_n]^{S_n}$.
-Dla $0\le k\le n$ oznaczamy przez $e_k$ $k$-ty
+$A[X_1,\ldots,X_n]^{S_n}$. Jest to podpierścień: suma, różnica
+i iloczyn wielomianów ustalanych przez wszystkie te homomorfizmy
+również są przez nie ustalane, podobnie jak jedynka.
+Dla $k\in\{0,\ldots,n\}$ oznaczamy przez $e_k$ $k$-ty
 \emph{elementarny wielomian symetryczny}:
 \[
  e_0=1,\qquad
@@ -52,7 +57,7 @@ symetrycznych.
 
 \begin{twierdzenie}[Podstawowe twierdzenie o wielomianach symetrycznych]\label{aa:tw:fundamental-symmetric}
 Dla każdego przemiennego pierścienia $A$ z jedynką
-i każdego $n\ge1$ homomorfizm pierścieni
+i każdej liczby całkowitej $n\ge1$ homomorfizm pierścieni
 \[
  \Phi:A[T_1,\ldots,T_n]\longrightarrow
  A[X_1,\ldots,X_n]^{S_n},\qquad
@@ -88,6 +93,11 @@ $c$ i o większym jednomianie. To przeczy wyborowi wyrazu
 wiodącego. Wniosek nie wymaga dzielenia przez żaden element $A$.
 
 \textbf{Krok 2: eliminacja wyrazu wiodącego.}
+Niech $f\in A[X_1,\ldots,X_n]^{S_n}$. Jeśli $f=0$, jego
+przeciwobrazem jest $P=0$. Dla wykazania surjektywności w pozostałym
+przypadku przyjmujemy $f\ne0$. Stopień całkowity niezerowego
+wielomianu to maksimum sum wykładników jego jednomianów
+o niezerowych współczynnikach.
 Wyrazem wiodącym $e_k$ jest $X_1\cdots X_k$ z
 współczynnikiem $1_A$. Dla $a_1\ge\cdots\ge a_n$ kładziemy
 $a_{n+1}=0$ i rozpatrujemy
@@ -155,7 +165,8 @@ Otrzymujemy $\Phi(P)\ne0$, co dowodzi iniektywności.
 
 \begin{przyklad}[Algorytm dla dwóch zmiennych]\label{aa:prz:symmetric-algorithm}
 Weźmy $f=X_1^2+X_2^2+X_1X_2$ nad $\mathbb Z$.
-Wyrazem wiodącym jest $X_1^2$, więc odejmujemy $e_1^2$:
+W porządku leksykograficznym $X_1>X_2$ ustalonym w dowodzie
+Twierdzenia~\ref{aa:tw:fundamental-symmetric} wyrazem wiodącym jest $X_1^2$, więc odejmujemy $e_1^2$:
 \[
  f-e_1^2
  =X_1^2+X_2^2+X_1X_2-(X_1^2+2X_1X_2+X_2^2)
@@ -183,9 +194,11 @@ Niech $A=\mathbb Z$ i
 $f=X_1^2X_2+X_1^2X_3+X_2^2X_1+X_2^2X_3+X_3^2X_1+X_3^2X_2$.
 Jest to suma wszystkich jednomianów $X_i^2X_j$ z $i\ne j$;
 permutacja zmiennych jedynie zmienia kolejność sześciu składników.
-Wyraz wiodący w porządku leksykograficznym jest $X_1^2X_2$.
-Odpowiada mu wektor wykładników $(2,1,0)$, a więc
-$M_a=e_1^{2-1}e_2^{1-0}=e_1e_2$.
+W porządku leksykograficznym $X_1>X_2>X_3$ ustalonym w dowodzie
+Twierdzenia~\ref{aa:tw:fundamental-symmetric} wyraz wiodący to $X_1^2X_2$.
+Odpowiada mu wektor wykładników $a=(2,1,0)$, a wielomian
+$M_a$ według reguły z tego dowodu jest równy
+$e_1^{2-1}e_2^{1-0}=e_1e_2$.
 Rozwijając iloczyn, otrzymujemy
 \[
  e_1e_2=f+3X_1X_2X_3=f+3e_3.
@@ -211,11 +224,13 @@ dlaczego nie musimy znać poszczególnych pierwiastków,
 aby obliczać niektóre wyrażenia z ich udziałem.
 
 \begin{twierdzenie}[Wzory Viète'a]\label{aa:tw:vieta-general}
-Niech $K$ będzie ciałem, $n\ge1$ i
+Niech $K$ będzie ciałem, $n$ dodatnią liczbą całkowitą i
 $f(X)=X^n+c_1X^{n-1}+\cdots+c_n\in K[X]$.
-Niech $L/K$ będzie ciałem rozkładu $f$, a
+Niech $L/K$ będzie rozszerzeniem, w którym $f$ rozkłada się
+na czynniki liniowe (na przykład jego ciałem rozkładu), a
 $\alpha_1,\ldots,\alpha_n\in L$ jego pierwiastkami,
-wypisanymi z krotnościami algebraicznymi.
+wypisanymi z krotnościami algebraicznymi. Wielomiany $e_k$
+odczytujemy nad $L$.
 Wówczas dla każdej liczby $k\in\{1,\ldots,n\}$ zachodzi
 $e_k(\alpha_1,\ldots,\alpha_n)=(-1)^kc_k$.
 \end{twierdzenie}
@@ -237,8 +252,9 @@ daje $c_k=(-1)^ke_k$. Mnożąc przez $(-1)^k$
 
 \begin{przyklad}[Suma kwadratów pierwiastków]\label{aa:prz:symmetric-squares}
 Dla monicznego wielomianu
-$f(X)=X^3-2X^2+3X-4\in\mathbb Q[X]$ mamy ze wzorów
-Viète'a $e_1(\alpha_1,\alpha_2,\alpha_3)=2$ oraz
+$f(X)=X^3-2X^2+3X-4\in\mathbb Q[X]$ niech $L$ będzie jego
+ciałem rozkładu nad $\mathbb Q$, a $\alpha_1,\alpha_2,\alpha_3\in L$
+jego pierwiastkami z krotnościami. Mamy ze wzorów Viète'a $e_1(\alpha_1,\alpha_2,\alpha_3)=2$ oraz
 $e_2(\alpha_1,\alpha_2,\alpha_3)=3$.
 Rozwijając kwadrat sumy, otrzymujemy
 \[
@@ -252,7 +268,9 @@ Obliczenie nie wymaga wyznaczania żadnego z trzech pierwiastków.
 
 \begin{przyklad}[Suma sześcianów]
 Niech $f(X)=X^3+c_1X^2+c_2X+c_3$ będzie moniczny
-nad dowolnym ciałem $K$. Tożsamość w pierścieniu
+nad dowolnym ciałem $K$. Niech $L$ będzie jego ciałem rozkładu
+nad $K$, a $\alpha_1,\alpha_2,\alpha_3\in L$ jego pierwiastkami
+z krotnościami. Tożsamość w pierścieniu
 $\mathbb Z[U,V,W]$ daje
 \[
  U^3+V^3+W^3=(U+V+W)^3
@@ -260,7 +278,7 @@ $\mathbb Z[U,V,W]$ daje
 \]
 Dla pierwiastków $f$, po podstawieniu
 $e_1=-c_1$, $e_2=c_2$, $e_3=-c_3$, otrzymujemy
-$\sum_j\alpha_j^3=-c_1^3+3c_1c_2-3c_3$.
+$\sum_{j=1}^3\alpha_j^3=-c_1^3+3c_1c_2-3c_3$.
 Ponieważ wykorzystana tożsamość ma współczynniki
 całkowite, ten sam wzór jest poprawny również
 w charakterystykach $2$ i $3$ (odczytując odpowiednie
@@ -268,7 +286,7 @@ współczynniki w $K$).
 \end{przyklad}
 
 \begin{przyklad}[Kontrprzykład: symetria nie oznacza liniowości w $e_k$]\label{aa:prz:symmetric-nonlinear}
-Wielomian $X_1^2+X_2^2$ jest symetryczny, lecz nie ma
+W pierścieniu $\mathbb Z[X_1,X_2]$ wielomian $X_1^2+X_2^2$ jest symetryczny, lecz nie ma
 postaci $a e_1+b e_2$ dla $a,b\in\mathbb Z$:
 $e_1=X_1+X_2$ ma tylko wyrazy stopnia $1$, a
 $e_2=X_1X_2$ jest jednomianem stopnia $2$ bez
@@ -279,7 +297,7 @@ $X_1^2+X_2^2=e_1^2-2e_2$.
 \end{przyklad}
 
 \begin{uwaga}[Ostrzeżenie w dodatniej charakterystyce]
-W charakterystyce $2$ tożsamość
+Niech $K$ będzie ciałem charakterystyki $2$. W $K[X_1,X_2]$ tożsamość
 $X_1^2+X_2^2=e_1^2-2e_2$ upraszcza się do
 $X_1^2+X_2^2=e_1^2$.
 Nie wolno zatem próbować odzyskać $e_2$ z sumy
@@ -294,12 +312,12 @@ a nie jedynie suma kwadratów.
 Niech $K$ będzie ciałem, $f\in K[X]$ wielomianem
 rozdzielczym dodatniego stopnia i niech $L/K$ będzie jego
 ciałem rozkładu (terminologia i własności z TG-01 i TG-02).
-Grupa $G=\operatorname{Gal}(L/K)$ składa się z automorfizmów
+Oznaczmy $n=\deg f$. Grupa $G=\operatorname{Gal}(L/K)$ składa się z automorfizmów
 $L$ ustalających $K$. Dla $\sigma\in G$ oraz pierwiastka
-$\alpha$ mamy $f(\sigma(\alpha))=\sigma(f(\alpha))=0$.
+$\alpha\in L$ wielomianu $f$ mamy $f(\sigma(\alpha))=\sigma(f(\alpha))=0$.
 Odwracalność $\sigma$ daje permutację pierwiastków $f$.
-Każdy wielomian symetryczny o współczynnikach w $K$,
-obliczony na tych pierwiastkach, należy do $K$:
+Dla każdego wielomianu symetrycznego $P\in K[X_1,\ldots,X_n]$
+jego wartość obliczona na tych $n$ pierwiastkach należy do $K$:
 wynika to bezpośrednio z Twierdzenia~\ref{aa:tw:fundamental-symmetric}
 i wzorów Viète'a (Twierdzenie~\ref{aa:tw:vieta-general}),
 zastosowanych do unormowanego wielomianu $f/a$, gdzie
