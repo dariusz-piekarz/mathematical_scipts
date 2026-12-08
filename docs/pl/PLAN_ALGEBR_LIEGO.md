@@ -115,3 +115,7 @@ TeX niezmieniony, blob fcf00aa41c4eb011088e651b45d6ccfa54215125. Zmieniona teori
 ### 02 — formalne domknięcie
 
 TeX i pięć zależności zgodne, blob fcf00aa41c4eb011088e651b45d6ccfa54215125. Zachowano wszystkie odbiory matematyczne, 13 dowodów i 5 przykładów. CI 48074982319 PASS (13/13), 48074982198 i 48074982167 PASS; PDF 95 stron, fizyczne 15–23 obejrzane, artefakt 16172833950. Raport `audits/lie_algebras/2026-12-08-LIE-02-technical-acceptance.md`. Formalne E3 i DG-01 nadane w obu rejestrach. Nie ponawiać odebranych audytów. Zwalniamy przydział 02; następny przydział 03 — uzgodnienie dowodów historycznych i pokrycia. Rozdział 18 nadal w szkicu.
+
+### 03 — pokrycie historyczne i audyt naprawczy
+
+Odczytano siedem raportów AA-58; źródło wejściowe zgodne z historycznie odebranym blobem poza komentarzem numeracyjnym. Siedem lokalnych korekt w LIE-03, blob 6e14e7458294983a00f47b761cac5cd229b29d1f, 11 dowodów, 3 przykłady, 18 etykiet zachowane, 22/22 celów LaTeX i cztery kwalifikowane cele zlokalizowane. Dwa dowody zmienione (Cartan macierzowy i formy klasyczne), dwa przykłady doprecyzowane rachunkowo, trzeci tylko tytuł. Historyczne rachunki zachowane. Raport `audits/lie_algebras/2026-12-08-LIE-03-repair-and-historical-coverage.md`. Stabilizacja zmienionej teorii 0/2+1, przykładów 0/1+1. Uzgodnić wyłącznie brakujące dowody historycznego pokrycia, bez ponawiania obliczeń. Manifest do aktualizacji przed końcowym CI, formalne E3/DG-01 otwarte. Aktywny przydział 03, 18 w szkicu.
