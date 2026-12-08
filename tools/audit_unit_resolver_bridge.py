@@ -126,7 +126,7 @@ def export(root, ref, snapshots):
         temp = Path(directory)
         # Materialize only source and alias inputs; no checkout mutation.
         tree = git(root, "ls-tree", "-r", "-z", "--name-only", revision)
-        paths = [p for p in tree.decode("utf-8").split("\\0") if p]
+        paths = [p for p in tree.decode("utf-8").split("\0") if p]
         if ALIAS not in paths:
             raise ValueError("missing canonical alias file")
         archive = temp / "input.tar"
