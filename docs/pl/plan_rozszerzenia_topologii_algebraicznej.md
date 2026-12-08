@@ -217,3 +217,6 @@ Blob c596285462458c970379d784350ea4f425cd128e niezmieniony. [Raport](../../audit
 
 ## AT-34 — druga stabilizacja sekcji 1–2 (08.12.2026)
 Blob eb2d7be237a2ee417d3445a1a6858a07a7452d36, poprzedni c596285462458c970379d784350ea4f425cd128e. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-02-sections-01-02.md). Odrębny pełny odczyt U01–U12 i 5 dowodów: R3/S3 12/12. Uzupełnienie dwóch odsyłaczy AT-03 i jawnej kategorii Z-modułów nie zmienia dowodu; zachowano stabilizację. Sekcje 3–7 i wszystkie 51 etykiet bez zmian. Druga stabilizacja 2/7 sekcji. Bez CI, integracji i formalnych statusów. Następnie druga stabilizacja teorii sekcji 3–4.
+
+## AT-34 — druga stabilizacja sekcji 3–4 (08.12.2026)
+Blob eb2d7be237a2ee417d3445a1a6858a07a7452d36 niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-02-sections-03-04.md). Odrębny pełny odczyt 10 jednostek teorii i 7 dowodów; R3/S3 10/10. U21 wyłączona z 2+1. Porównanie z pierwszą stabilizacją potwierdza identyczność sekcji 3–4. Druga stabilizacja 4/7 sekcji. Bez CI, integracji i statusów formalnych. Następnie druga stabilizacja teorii sekcji 5–6.
