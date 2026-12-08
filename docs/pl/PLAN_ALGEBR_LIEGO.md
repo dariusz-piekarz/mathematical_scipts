@@ -225,3 +225,7 @@ Dowody 1,2,3,5 pierwszy czysty odczyt PASS (4/5); dowód 4 skorygowany (zachowan
 ### 08 — kolejna stabilizacja celowana
 
 TeX niezmieniony, blob c99722dfcdc570c0ab5cd510a81f5022ef14cf40. Dowody 1,2,3,5 po 2/2 PASS; 4 pierwszy czysty odczyt 1/2 PASS. Przykłady 1,3 po 1+1 PASS; przykład 2 pierwszy czysty odbiór PASS. 7/7 zależności zgodnych. Raport `audits/lie_algebras/2026-12-08-LIE-08-targeted-stabilization-02.md`. Następnie drugi odczyt 4, odrębny sceptyczny odbiór 1,2,3,5 i sceptyczny odbiór przykładu 2. CI 05–06 w toku, manifest 08 i formalne E3/DG-01 otwarte.
+
+### 08 — domknięcie stabilizacji 2/2 i częściowy sceptyczny odbiór
+
+TeX niezmieniony, blob c99722dfcdc570c0ab5cd510a81f5022ef14cf40. Dowód 4 drugi czysty odczyt PASS; wszystkie 5 dowodów po 2/2. Odrębny sceptyczny odbiór 1,2,3,5 PASS (4/5); przykład 2 sceptyczny PASS, wszystkie 3 przykłady po 1+1. 7/7 zależności zgodnych. Raport `audits/lie_algebras/2026-12-08-LIE-08-targeted-stabilization-03.md`. Następnie odrębny sceptyczny odbiór dowodu 4 i manifest. CI 05–06 w toku, formalne E3/DG-01 otwarte.
