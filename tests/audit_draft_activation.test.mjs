@@ -40,6 +40,22 @@ try{
  assert.equal(good.publication_check,'eligible_for_guarded_publication',JSON.stringify(good.issues));
  assert.equal(good.write_authorized,false);
  assert.equal(git('rev-parse','HEAD:'+draft),git('rev-parse','HEAD:'+target));
+ // After activation, preserve the chapter and draft reservation while
+ // releasing shared files. This is one ledger-only commit.
+ const activated=fromGit(root,'HEAD');
+ const previous=activated.state.active[0];
+ const scope={chapters:[target],new_chapters:[],files:[plan],new_reports:[],drafts:[draft],new_drafts:[],activations:[]};
+ const amend={action:'amend',id:req.id,actor:req.actor,reason:'activation integrated; release shared files',
+    scope,release_paths:[catalog,reg],expected_revision:activated.snapshot.revision,expected_generation:activated.state.generation,
+    expected_blobs:Object.fromEntries(previous.paths.map(p=>[p,activated.snapshot.blobs[p]??null]))};
+ const next=transition(activated.state,amend,activated.snapshot);
+ assert.equal(next.active[0].acquired_revision,previous.acquired_revision);
+ assert.deepEqual(next.active[0].paths,[target,plan,draft].sort());
+ save(ledger,next);git('add',ledger);git('commit','-qm','atomically amend assignment');
+ const amended=fromGit(root,'HEAD');
+ assert.equal(inspectLedgerCommit(root,activated.snapshot.revision,amended.snapshot.revision,amend).publication_check,'eligible_for_guarded_publication');
+ assert.throws(()=>transition(amended.state,amend,amended.snapshot),/stale revision or generation/);
+
  git('checkout','-qb','altered',b.snapshot.revision);
  mkdirSync(join(root,'chapters/pl/aa'),{recursive:true});
  save(target,'changed during activation');save(catalog,{schema_version:1,books:[{id:'aa',chapters:[target]}]});
