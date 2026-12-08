@@ -6,9 +6,9 @@ Zakres zatwierdzony przez użytkownika: jeden tom, 52 rozdziały, klasyczna i za
 
 - AZ1-01: notacja geometryczna i obszary; sfera Riemanna i metryka cięciwowa; inwersja i porównanie metryk.
 - AZ1-02: pochodna i holomorficzność; rachunek pochodnej i działania na funkcjach holomorficznych; równania Cauchy'ego–Riemanna; pochodne Wirtingera; lokalna odwrotność; różniczkowanie wzdłuż krzywych.
-- AZ1-03: wykładnicza; funkcje trygonometryczne i hiperboliczne; argument i logarytm; potęgi i pierwiastki; funkcje odwrotne.
+- AZ1-03: wykładnicza; funkcje trygonometryczne i hiperboliczne; argument i logarytm; potęgi i pierwiastki; funkcje odwrotne; zasadnicze twierdzenie algebry.
 
-Zachowujemy stabilne etykiety, czytelne nazwy wyników oraz logiczne grupowanie bez powielania dowodów. Numeracja wewnętrzna może zmieniać się w toku przygotowania tomu; odsyłacze pozostają etykietowe. ZTA oraz kolejność rozdziałów po AZ1-03 nadal do uzgodnienia.
+Zachowujemy stabilne etykiety, czytelne nazwy wyników oraz logiczne grupowanie bez powielania dowodów. Numeracja wewnętrzna może zmieniać się w toku przygotowania tomu; odsyłacze pozostają etykietowe. AZ1-03 zawiera również zasadnicze twierdzenie algebry; kolejność dalszych rozdziałów pozostaje do uzgodnienia.
 
 ## Stan wejściowy i przydział
 - Przypięty odczyt ITER6: df64c6b4022a82971dc6fa53aa1906d2cc2d487e. Brak aktywnego tomu AZ I w katalogu. Nie tworzyć pustego entrypointu, wpisów formalnych E3/DG-01 ani produkcyjnego rejestru przydziałów.
@@ -21,14 +21,14 @@ Zachowujemy stabilne etykiety, czytelne nazwy wyników oraz logiczne grupowanie 
 |---|---|---|
 | AZ1-01 | Geometria płaszczyzny zespolonej | Sfera Riemanna, metryka cięciwowa, zbieżność do nieskończoności, obszary; AM1-05/19, TO-08/17, DG-01 |
 | AZ1-02 | Różniczkowalność zespolona | Równania Cauchy'ego–Riemanna, różniczka rzeczywista, pochodne Wirtingera, Looman–Menchoff po teorii Cauchy'ego; AM2-15 |
-| AZ1-03 | Zespolone funkcje elementarne | Migracja archiwum, logarytm i gałęzie, potęgi, funkcje odwrotne; AM1-19, AM2-11 |
+| AZ1-03 | Zespolone funkcje elementarne | Migracja archiwum, logarytm i gałęzie, potęgi, funkcje odwrotne, elementarny dowód ZTA; AM1-19, AM2-11 |
 | AZ1-04 | Przekształcenia Möbiusa | Dwustosunek, okręgi uogólnione, punkty stałe, klasyfikacja; 01 |
 | AZ1-05 | Całkowanie zespolone | Całka po krzywej względem dz, funkcje pierwotne i niezależność od drogi; AM2-35–40 |
 | AZ1-06 | Lokalne twierdzenie Cauchy'ego | Goursat bez założenia ciągłości pochodnej, obszary gwiaździste; 02,05 |
 | AZ1-07 | Indeks i globalne twierdzenie Cauchy'ego | Indeks, homotopie, cykle, jednospójność, pierwotne, logarytm i pierwiastki funkcji niezerujących się; AT,05–06 |
 | AZ1-08 | Wzór całkowy Cauchy'ego | Wzory dla pochodnych, oszacowania, Morera; 06–07 |
 | AZ1-09 | Analityczność | Taylor, jednoznaczność, krotność zera i lokalna postać po twierdzeniu o funkcji odwrotnej; AM2-11,08 |
-| AZ1-10 | Podstawowe twierdzenia | Liouville, maksimum i minimum modułu, odwzorowanie otwarte, zasadnicze twierdzenie algebry (rozliczyć AA), Borel–Carathéodory po lemacie Schwarza; 08–09 |
+| AZ1-10 | Podstawowe twierdzenia | Liouville, maksimum i minimum modułu, odwzorowanie otwarte, zastosowania Liouville'a (ZTA — odsyłacz do AZ1-03), Borel–Carathéodory po lemacie Schwarza; 08–09 |
 | AZ1-11 | Granice funkcji holomorficznych | Weierstrass, Hurwitz, zbieżność pochodnych, całki z parametrem zespolonym; AM1-33, AM2-32,08–10 |
 | AZ1-12 | Operator d-bar w jednej zmiennej | Cauchy–Pompeiu, transformata Cauchy'ego, rozwiązanie fundamentalne, holomorficzność dystrybucyjna, lemat Dolbeaulta, Looman–Menchoff; DT, AM2-40,08–11 |
 | AZ1-13 | Szeregi Laurenta | Pierścienie zbieżności, wzory na współczynniki, jednoznaczność; AM2-11,08 |
@@ -183,3 +183,6 @@ Uzupełniono geometrię i sprzężenie wykładniczej, charakterystykę różnicz
 
 ### 09.12.2026 — AZ1-01–03, uporządkowanie materiału
 Przeniesiono reguły różniczkowania przed CR, uporządkowano sekcje i nazwano wyniki. Zgodność całych dowodów i przykładów oraz etykiet i odsyłaczy potwierdzona. Raport audits/complex_analysis_i/2026-12-09-AZ1-01-03-editorial-organization-01.md. Nowe bloby: 14c1eda52c8ec4cbb773263453e587f094a5ff45, 5cde1393831bfd91502f6b5ab7d45dbd82367242, 3c9fd39458f028509255c533807f7daaf748b4df. Odbiory historyczne zachowano, 2+1 nowych uzupełnień i aktualny odbiór PDF otwarte. Bez renumeracji rozdziałów, bez zmian ITER6. Następnie rozliczenie ZTA, zbiorcza stabilizacja i odbiór aktualnego tomu.
+
+### 09.12.2026 — AZ1-03, elementarny dowód ZTA
+Dodano osobną sekcję końcową z lematem d'Alemberta, dowodem ZTA i konsekwencją rozkładu liniowego, zgodnie z kolejnością przed teorią Cauchy'ego u Błockiego. 3c9fd39458f028509255c533807f7daaf748b4df → ac367ce65a7fcf30ff1f669c96c7c3f2110546e3. Raport audits/complex_analysis_i/2026-12-09-AZ1-03-fundamental-theorem-algebra-01.md. AZ1-03 jest proponowanym właścicielem dowodu elementarnego; w AZ1-10 odsyłacz zamiast powtórzenia. Rozliczenie innych zastosowań w całej bibliotece jeszcze otwarte. Następnie zbiorczy punktowy odczyt 2+1 nowych jednostek AZ1-02/03, kontrola redakcyjna i odbiór techniczny całego tomu.

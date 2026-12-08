@@ -43,7 +43,8 @@ EXPECTED = [
     "ma2:fig:inverse-cuts",
     "ma2:thm:principal-arcosh"
 ]
-NEW_LABELS = ["az1:cor:exp-geometry","az1:cor:exp-ode","az1:def:principal-argument"]
+NEW_LABELS = ["az1:cor:exp-geometry", "az1:cor:exp-ode", "az1:def:principal-argument",
+              "az1:lem:dalembert", "az1:thm:fundamental-algebra"]
 
 def parse(path):
     return parse_document((ROOT / path).read_text(encoding="utf-8"), path)
@@ -67,16 +68,16 @@ class ComplexElementaryAcceptance(unittest.TestCase):
         docs = [parse(p) for p in [CHAPTER] + DEPS]
         doc = docs[0]
         self.assertEqual(doc.id, "AZ1-03")
-        self.assertEqual(len(doc.labels), 24)
+        self.assertEqual(len(doc.labels), 26)
         self.assertEqual({label.name for label in doc.labels}, set(EXPECTED + NEW_LABELS))
         self.assertEqual({label.name for label in parse(ARCHIVE).labels}, set(EXPECTED))
         owners = [Owner(d.id, label.name, label.entity_id)
                   for d in docs for label in d.labels]
         qualified = [ref for ref in doc.references if ref.command == "atlasref"]
         local = [ref for ref in doc.references if ref.command != "atlasref"]
-        self.assertEqual(len(qualified), 33)
+        self.assertEqual(len(qualified), 34)
         self.assertEqual(len({ref.target for ref in qualified}), 19)
-        self.assertEqual(len(local), 22)
+        self.assertEqual(len(local), 23)
         for ref in qualified:
             with self.subTest(target=ref.target):
                 result = resolve(doc.id, ref.target, owners)
