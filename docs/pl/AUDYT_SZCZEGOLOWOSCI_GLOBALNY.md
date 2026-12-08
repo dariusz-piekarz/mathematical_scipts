@@ -16,6 +16,10 @@ Migawka `c193f0abc4295a591301b59bfeffb8713652d949`: 25 skryptów katalogowych, 6
 - Odbiór wymaga pełnego udokumentowanego pokrycia wszystkich jednostek i spełnienia AGENTS.md §5–6. Wykorzystuj istniejące dowody audytowe zgodne ze źródłem i zależnościami; uzupełniaj wyłącznie brakujące kontrole. Bezpośredni odbiór E3 przykładów nie zastępuje pełnego odbioru DG-01. CI PASS nie jest statusem audytu merytorycznego.
 - Priorytet: wykryte luki w bieżących rozdziałach, następnie pozostałe rozdziały wszystkich skryptów; zachować istniejące identyfikatory i kanonicznych właścicieli. Nie rozszerzać tematyki w trakcie tej kontroli bez zgody.
 
+## Bramka DK-01 (od 08.12.2026)
+
+Obowiązkowo osobno dokumentować pokrycie kompletności wszystkich definicji, sformułowań i nieformalnych wprowadzeń oznaczeń, łącznie z typami obiektów i ich strukturą macierzystą. Nowy DG-01 pozostaje zablokowany bez udokumentowanej DK-01. Wszystkie historycznie odebrane rozdziały podlegają celowanej kampanii [DK-01](AUDYT_KOMPLETNOSCI_DEFINICJI.md); zachować historyczne dowody i nie ponawiać poprawnych dowodów bez konkretnej przyczyny.
+
 ## Historyczna migawka stanu (29.11.2026)
 
 ALG-12 otwarty ponownie z powodu nadmiernie skrótowych przykładów; pierwsza poprawka objęła osiem przykładów. ALG-11 i ALG-13 wymagają ponownego pełnego audytu standardu. W GA nie przechodzić do ALG-14 przed zamknięciem otwartych kontroli. Pozostałe skrypty są objęte rejestrem, ale nie zostały na nowo przeczytane. Historyczne raporty pozostają świadectwem ówczesnego zakresu, nie nowej weryfikacji.
