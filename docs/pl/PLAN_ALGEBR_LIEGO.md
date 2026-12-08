@@ -1,0 +1,45 @@
+# Algebry Liego — plan rozbudowy i odbioru (08.12.2026)
+
+Zakres uzgodniony z użytkownikiem 08.12.2026: Algebry Liego → grupy topologiczne → teoria reprezentacji → grupy Liego. Niniejszy plan dotyczy tylko `lie_algebras`. Nie zmieniać numeracji, istniejących ścieżek, identyfikatorów, etykiet LaTeX ani celów odsyłaczy rozdziałów 01–17. Nie przenosić reprezentacji samych algebr Liego do teorii reprezentacji grup. Nie rozbudowywać tu teorii grup Liego.
+
+## Stan wejściowy
+
+Odczytano bieżący katalog (blob bff6bb1148162cc9552863e1b4fe3c7abcf82d8c), źródła 01–17 w zakresie sekcji, etykiet i jawnych odsyłaczy, oba rejestry (E efd751b1c6d96133e3b08c8522562b6798c572da, M 88a542f3a6aefef171beb5a94df913b79a37b57c), AGENTS.md d42c0852f2c088205c3b521ccda2410ffad61955. Stan formalny: 17 rozdziałów E0, 17 pending DG-01; wcześniejsze raporty AA zachować jako dowody historyczne do porównania, nie jako automatyczny PASS. Rozdział 02 ma odnotowaną migrację techniczną odsyłaczy AL. Brak pełnego odbioru merytorycznego w tym odczycie.
+
+| Rozdziały | Zakres istniejący | Punkty kontroli |
+|---|---|---|
+| 01 | Macierze Cartana, korzenie, grupa Weyla | zależność od teorii reprezentacji, klasyfikacja i realizacja |
+| 02–03 | Definicje, ideały, reprezentacje, Engel, Lie, radykał, forma Killinga, kryteria Cartana | hipotezy o ciele i skończonym wymiarze, przypadki zerowe, rewalidacja migracji AL |
+| 04–06 | Podalgebry Cartana, rozkład korzeniowy, sl2, relacje Serre'a | kolejność definicji, normalizacja, ciągi korzeniowe |
+| 07–09 | Prezentacja Serre'a, sprzężoność, klasyfikacja, rozkład Fittinga | konstrukcja wolnej algebry w 07 jest istniejącym właścicielem podstaw; nie dublować; sprawdzić argumenty istnienia i regularności |
+| 10–12 | Wagi najwyższe, operator Casimira, pierwszy lemat Whiteheada, twierdzenie Weyla, moduły Verma | pierwszy lemat Whiteheada pozostaje w 11; konstrukcja Verma w 12 z prezentacji Serre'a nie wymaga PBW |
+| 13–17 | Charaktery, mianownik i wzory Weyla, wzór krotności Kostanta | rachunki w przykładach, hipotezy i formalne mnożenie |
+
+## Uzgodnione rozszerzenie — numery docelowe
+
+| Nr | Zakres | Główne zależności |
+|---|---|---|
+| 18 | Uniwersalna algebra obwiednia, twierdzenie Poincarégo–Birkhoffa–Witta, filtracja, algebra stowarzyszona, moduły indukowane | 02, AL-11, 06–07; zastosowanie do 12 |
+| 19 | Kohomologia Chevalleya–Eilenberga, kompleks i d²=0, H⁰/H¹/H² | 02, 18, algebra homologiczna; istniejący pierwszy lemat Whiteheada 11 |
+| 20 | Rozszerzenia abelowe i klasy kohomologii, drugi lemat Whiteheada, rozkład Leviego i sprzężoność | 03, 11, 19 |
+| 21 | Twierdzenie Ado, wierne reprezentacje | 02, 18, 20 |
+| 22 | Rzeczywiste formy zespolonych algebr półprostych, zespolenie | 03–09 |
+| 23 | Inwolucje Cartana, rozkłady Cartana i podstawy klasyfikacji rzeczywistej | 22 |
+| 24 | Wolne i gradowane algebry Liego, własność uniwersalna, bazy i gradacja | 07 (zachować właściciela konstrukcji), 18 |
+| 25 | Algebry Kaca–Moody'ego, uogólnione macierze Cartana | 01, 06–07, 24 |
+| 26 | Algebry afiniczne, algebry pętli, algebra Witta i algebra Virasoro | 19–20, 25 |
+| 27 | Kategoria O, rezolucje BGG, dalsza teoria reprezentacji | 10–18, 19 |
+
+Nie dodawać opcjonalnych rozszerzeń poza tym zakresem bez odrębnej decyzji. Przed każdą częścią ustalić właściciela wyniku również w źródłach archiwalnych; powyższa inwentaryzacja jest strukturalna, nie pełnym przeszukaniem semantycznym archiwów.
+
+### Kolejność i PBW
+
+Pierwszy etap: 18. Zachować numery 01–17. Istniejący dowód 12 opiera się bezpośrednio na prezentacji Serre'a (blob c9685c4eb2db414904ff47174ca616fe0172ea20, twierdzenie aa:tw:verma-universal); nie ma w nim zależności od jeszcze nieudowodnionego PBW. Wprowadzić PBW przed wykorzystywaniem go w nowych dowodach i wykazać w 18 zgodność konstrukcji modułu indukowanego z istniejącą konstrukcją Verma. Po odbiorze można dodać w 12 jawny odsyłacz tematyczny do alternatywnej konstrukcji bez zmiany dowodu i etykiet. Nie tworzyć cyklu dowodowego. W AL-11 pozostają algebry tensorowa i symetryczna (etykiety def:lin11-tensorowa, thm:lin11-tensorowa-uniwersalna, def:lin11-symetryczna, thm:lin11-sym-baza). W AA-15 pozostaje wolna algebra łączna (aa:def:nc-free-associative). Przygotowanie 18 obejmuje kontrolę importów odsyłaczy do AL/AA przy integracji.
+
+### Odbiór
+
+Nowa teoria 2+1; nowe przykłady 1+1; rachunki weryfikowane od podstaw jednokrotnie, o ile nie ma zmian. E3 i DG-01 wykorzystują istniejące dowody pokrycia. Integracja dopiero po odbiorze merytorycznym; lokalne CI i PDF po integracji. Istniejące rozdziały: porównanie raportów i blobów, uzupełnienie brakującego pokrycia, bez ponawiania ważnych audytów. Globalny audyt zależności, spójności, terminologii, odsyłaczy, aplikacji i końcowy CI/PDF dopiero po pełnym zakresie. Stosować AGENTS.md §2, §5–7 i §11.
+
+### Punkt wznowienia
+
+Aktywny przydział: rozdział 18, przygotowanie materiału; 01–17 nie modyfikować w tej partii. Brak potwierdzonego odbioru E3/DG-01/CI/PDF nowego materiału. Następny krok: konstrukcja algebry obwiedniej i dowód PBW z kontrolą własności uniwersalnej, filtracji, rozwiązywania niejednoznaczności redukcji; potem moduły indukowane i zastosowanie do Verma. Przed zapisem ponownie odczytać bieżący plan i źródła.
