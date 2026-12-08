@@ -218,3 +218,6 @@ CI 48186180167 PASS, PDF 25 stron, 22 identyczne pikselowo z poprzednim odebrany
 
 ### 09.12.2026 — AZ1-05, ukończenie szkicu
 Sekcje 3–5 zapisano: odcinki i dodatnie brzegi, funkcje pierwotne i kryterium łamanych z AM2-39, całki potęg, logarytm, jednostajna granica i jądro Cauchy'ego na okręgu. Raport audits/complex_analysis_i/2026-12-09-AZ1-05-draft-02.md. Tworzenie 5/5, kontrola statyczna 18 etykiet i wszystkich odsyłaczy; audyty R3/S3 i 2+1, przykład 1+1, pełny resolver oraz kontrakt pozycji/ID pozostają otwarte. Bez aktywacji i CI. Następnie audyt naprawczy całego szkicu, sekcje 1–3, potem 4–5.
+
+### 09.12.2026 — AZ1-03, doprecyzowanie lematu d'Alemberta
+Na zgłoszenie użytkownika rozpisano b_k i niepusty zbiór indeksów J oraz minimalność m; teza i metoda bez zmian. Jednorazowy odczyt zmienionego dowodu PASS (R3/S3). 001141b560460be069d08401104acf85b7d365fa → b4e469f4bbaeb09a24b91fcee83df12f023b26fc, raport audits/complex_analysis_i/2026-12-09-AZ1-03-dalembert-index-clarification.md. Poprzedni odbiór merytoryczny zachowany; aktualny CI/PDF do sprawdzenia. AZ1-05 nadal oczekuje audytu naprawczego sekcji 1–3.
