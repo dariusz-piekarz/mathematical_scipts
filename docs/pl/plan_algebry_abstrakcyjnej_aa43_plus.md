@@ -371,3 +371,7 @@ Dokładny zakres ścieżek (numeracja katalogu w tym refie):
 - AA-25: `chapters/pl/abstract_algebra/25-skonczone-podgrupy-pgl2.tex` — odroczony
 - AA-26: `chapters/pl/abstract_algebra/26-binarne-grupy-wieloscienne.tex` — odroczony
 
+
+### AA-01–04 — pakiet napraw zastosowany (08.12.2026)
+
+Właściciel AA-DK01-R3S3-2026-12-08. Zastosowano 32/32 zamian dotyczących 22 zgłoszeń; 22/145 w kampanii. Źródła aktualne w odczycie af35cd10209f6972aff3768724ecd84be8adb0fd: AA-01 9adeb574fe22e4fb2376ed82f295bfac1e63d502; AA-02 22704d0d9f4b20265708262673220ae9ec73509f; AA-03 11b4178f0c6a9959a97d7f23799c1a45c0f58a95; AA-04 2ea7bcab69bdc5c1c82bd0f2c69b70824f9799d2. Odczyt zwrotny 4/4 zgodny, etykiety 96/96, nowe cele ref 3/3, środowiska zachowane. [Raport](../../audits/abstract_algebra/2026-12-08-AA-01-04-R3-S3-repair-application.md), commit 0672a9494da8f343bab5b4b0031f82968d729bd3. Konflikt równoległego zapisu DA rozstrzygnięty przez ponowny odczyt, bez force. Formalne zamknięcie 0/22, pierwsza i druga stabilizacja zmienionej teorii oraz sceptyczny odbiór otwarte, przykłady 1+1 otwarte, DK-01 i odbiór techniczny otwarte. Nie zlecano dodatkowego CI. Następny krok: pierwsza stabilizacja zmienionych jednostek AA-01–04 oraz uzupełnienie brakującej kontroli R3/S3 konstrukcji w dowodach; nie ponawiać odebranych rachunków bez przyczyny. AA-05–26 nadal odroczone.
