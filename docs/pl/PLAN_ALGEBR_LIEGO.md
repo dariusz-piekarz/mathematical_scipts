@@ -193,3 +193,7 @@ TeX niezmieniony, blob ee6d0d9bab3a6159adfc713b98807fda5e1731a3. Sceptyczny odbi
 ### 04 — odbiór techniczny i formalny
 
 Źródło 3e2a5f60f2b4a3abffeff8e221013125df8563a9, 5/5 zależności zgodnych na aktualnym i walidowanym commicie. CI 48086933183, 48087185292, 48087184951 PASS. Artefakt 16182381405, revision 88883e1f33035f40e465e415149ee1d05f336db4, PDF 95 stron; fizyczne 33–37 obejrzane, log czysty. Formalne E3 i DG-01 PASS. Raport `audits/lie_algebras/2026-12-08-LIE-04-technical-acceptance.md`. LIE-05 i LIE-06 manifesty oraz bramki terminologiczne PASS; kompilacja i PDF aktualnych wersji otwarte. Globalne bramki odrębne; zwalniamy przydział 04.
+
+### 07 — przegląd materiałowy i audyt naprawczy
+
+Odczytano cztery raporty AA-62; wejściowy blob identyczny z odebranym poza komentarzem. 15 lokalnych doprecyzowań, blob 49d01f0fbdbbecd33ac851069132b681a58774e0, 5 zmienionych dowodów, 3 zachowane, przykład zmieniony tylko odsyłaczowo. 11 etykiet i 19/19 celów LaTeX. Jawnie rozdzielono projekcje wagowe od hipotezy półprostoty. Raport `audits/lie_algebras/2026-12-08-LIE-07-repair-and-historical-coverage.md`. Następnie pierwsza stabilizacja zmienionych dowodów i odbiór przykładu; manifest otwarty. Wspólny CI 05–06 48093143952 w toku, bramka PASS. Bez dodatkowego CI.
