@@ -5,7 +5,7 @@ Zakres zatwierdzony przez użytkownika: jeden tom, 52 rozdziały, klasyczna i za
 ## Aktualny układ pierwszych trzech rozdziałów (09.12.2026)
 
 - AZ1-01: notacja geometryczna i obszary; sfera Riemanna i metryka cięciwowa; inwersja i porównanie metryk.
-- AZ1-02: pochodna i holomorficzność; rachunek pochodnej i działania na funkcjach holomorficznych; równania Cauchy'ego–Riemanna; pochodne Wirtingera; lokalna odwrotność; różniczkowanie wzdłuż krzywych.
+- AZ1-02: pochodna i holomorficzność; rachunek funkcji holomorficznych; równania Cauchy'ego–Riemanna; pochodne Wirtingera; lokalna odwrotność; różniczkowanie wzdłuż krzywych.
 - AZ1-03: wykładnicza; funkcje trygonometryczne i hiperboliczne; argument i logarytm; potęgi i pierwiastki; funkcje odwrotne; zasadnicze twierdzenie algebry.
 
 Zachowujemy stabilne etykiety, czytelne nazwy wyników oraz logiczne grupowanie bez powielania dowodów. Numeracja wewnętrzna może zmieniać się w toku przygotowania tomu; odsyłacze pozostają etykietowe. AZ1-03 zawiera również zasadnicze twierdzenie algebry; kolejność dalszych rozdziałów pozostaje do uzgodnienia.
@@ -189,3 +189,6 @@ Dodano osobną sekcję końcową z lematem d'Alemberta, dowodem ZTA i konsekwenc
 
 ### 09.12.2026 — AZ1-02–03, pierwsza stabilizacja uzupełnień
 Pierwszy czysty odczyt 12/12 grup (6 AZ1-02, 6 AZ1-03), R3/S3 PASS w tym zakresie. Raport audits/complex_analysis_i/2026-12-09-AZ1-02-03-blocki-stabilization-01.md. TeX niezmieniony. Aktualne AGENTS/DK-01: nie ponawiać odebranych jednostek po samych naprawach kompletności; 2+1 dotyczy nowej teorii. CI 48183607574 success, artefakt 16227374512 opublikowany, PDF do oględzin. Następnie drugi odrębny odczyt nowej teorii, sceptyczny odbiór i odbiór estetyczny PDF. Formalne rejestry i integracja otwarte.
+
+### 09.12.2026 — AZ1-02–03, 2+1 i pierwszy odbiór estetyczny
+Druga stabilizacja i sceptyczny odczyt 12/12 grup, R3/S3 PASS, nowa teoria matematycznie odebrana. Raport audits/complex_analysis_i/2026-12-09-AZ1-02-03-blocki-skeptical-01.md. CI 48183607574 na poprzednich wejściach success, oględziny 26/26 stron PDF ujawniły overfull 14.02574pt, nieekonomiczny spis treści i rysunek w środku późniejszego dowodu. Naprawiono lokalnie układ i nagłówki, bez zmian dowodów i etykiet. Raport audits/complex_analysis_i/2026-12-09-AZ1-01-03-layout-review-01.md. Aktualny PDF do ponownego odbioru; nie ponawiać 2+1. Bez centralnych statusów ani integracji. Następnie kontrola nowego CI, PDF i decyzja o kolejności po AZ1-03.
