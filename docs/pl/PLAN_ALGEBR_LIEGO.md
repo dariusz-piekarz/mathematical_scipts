@@ -345,3 +345,8 @@ Run 48169712361, job 147844063663, head 626366bdfbd81413a4abfa8f18d30237d0560575
 ### 12 — przejęcie przydziału i pierwszy odczyt stabilizacyjny
 
 Użytkownik wyraźnie zatwierdził przejęcie roli LIE-owner przez ten czat. Kanoniczny blob 8c4daf6e72624f8fccf438f01ff37f209f4ace71 → 9bc75d67cb910f72920df49aa20a638275be8075; 30 lokalnych zamian, 8 etykiet, środowiska zrównoważone. Raport `audits/lie_algebras/2026-12-08-LIE-12-targeted-stabilization-01.md`. Wszystkie dowody 0/2+1, przykład 0/1+1, DK-01 otwarta. Bez scalania alternatywnej gałęzi, dodatkowego CI, P2 i formalnego awansu. Uzgodnienie M/E oraz inwentaryzacji otwarte po błędach połączenia. Aktywny przydział LIE-owner (ten czat): chapters/pl/lie_algebras/12-moduly-verma-i-klasyfikacja-reprezentacji.tex, blob 9bc75d67cb910f72920df49aa20a638275be8075. Następnie uzgodnienie rejestrów, pierwszy czysty odczyt 6 dowodów i przykładu, kontrola celów ref i manifest po stabilizacji; zbiorczy odbiór techniczny 10–12. Szkic 18 odroczony.
+
+
+### 12 — pierwszy czysty odczyt
+
+Źródło bez zmian, blob 9bc75d67cb910f72920df49aa20a638275be8075. Pierwszy czysty odczyt teorii 6/6, przykład 1/1; R3/S3 jednostkowo PASS w raporcie `audits/lie_algebras/2026-12-08-LIE-12-targeted-stabilization-02.md`. 22/22 celów ref, 7/7 zależności zgodnych. Uzgodniono M/E i inwentaryzację, bez formalnych awansów. Historyczne rachunki zachowano; bez CI, PDF i P2. Aktywny przydział LIE-owner (ten czat): chapters/pl/lie_algebras/12-moduly-verma-i-klasyfikacja-reprezentacji.tex, blob 9bc75d67cb910f72920df49aa20a638275be8075. Następnie drugi czysty odczyt teorii; odrębny sceptyczny odbiór teorii i przykładu; potem manifest i zbiorczy odbiór techniczny 10–12. Szkic 18 odroczony.
