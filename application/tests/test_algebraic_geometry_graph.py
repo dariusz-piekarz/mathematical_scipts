@@ -37,7 +37,7 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("ALG-14", "AA-13", "aa:tw:hilbert-basis"),
             ("ALG-14", "CAT-23", "cat:def:resolutions"),
             ("ALG-14", "CAT-24", "cat:def:derived-functors"),
-            ("ALG-14", "TOP-23", "def:sheaf-cohom-v12"),
+            ("ALG-14", "TOP-24", "def:sheaf-cohom-v12"),
             ("ALG-15", "ALG-14", "ga:thm:projective-twist-cohomology"),
             ("ALG-15", "ALG-13", "ga:st:locally-free-operations"),
             ("ALG-15", "ALG-13", "ga:thm:affine-qcoh-equivalence"),
@@ -239,9 +239,9 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("ALG-24", "ALG-20", "ga:st:alg-group-orbit-dimension"),
             ("ALG-24", "ALG-23", "ga:def:hilb-quot-schemes"),
             ("ALG-24", "ALG-23", "ga:thm:quot-grothendieck"),
-            ("TOP-28", "ALG-05", "tw:ga5-smooth-center-model"),
-            ("TOP-28", "ALG-09", "tw:ga9-hard-lefschetz"),
-            ("TOP-28", "ALG-10", "tw:ga10-index"),
+            ("TOP-29", "ALG-05", "tw:ga5-smooth-center-model"),
+            ("TOP-29", "ALG-09", "tw:ga9-hard-lefschetz"),
+            ("TOP-29", "ALG-10", "tw:ga10-index"),
         )
         needed = {canonical_owner(doc) for source, target, _ in expected for doc in (source, target)}
         needed.update("ALG-%02d" % n for n in range(25))
@@ -342,9 +342,9 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                             "WHERE document_id=? AND name=?", (target, label)
                         ).fetchall(), [(entity,)])
                         self.assertGreaterEqual(edges[(source, target)]["reading"], 1)
-                for source, target in (("TOP-28", "ALG-05"),
-                                       ("TOP-28", "ALG-09"),
-                                       ("TOP-28", "ALG-10")):
+                for source, target in (("TOP-29", "ALG-05"),
+                                       ("TOP-29", "ALG-09"),
+                                       ("TOP-29", "ALG-10")):
                     self.assertGreaterEqual(edges[(source, target)]["reading"], 1)
                 legacy = con.execute(
                     "SELECT source_document,target_label FROM references_tex "

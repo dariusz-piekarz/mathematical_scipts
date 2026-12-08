@@ -272,7 +272,7 @@ function buildProsePreview(container, source, moduleId) {
         if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-06' && value.replace(/\\_/g,'_')==='rp3_euler_maruyama.html'){flush();addAtlasPlotHost(parent(),'rp3_euler_maruyama.html',moduleId,'atlas');continue;}
         if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-05' && value.replace(/\\_/g,'_')==='rp3_05_geometric_brownian.html'){flush();addAtlasPlotHost(parent(),'rp3_05_geometric_brownian.html',moduleId,'atlas');continue;}
         if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-04' && value.replace(/\\_/g,'_')==='rp3_ito_stratonovich.html'){flush();addAtlasPlotHost(parent(),'rp3_ito_stratonovich.html',moduleId,'atlas');continue;}
-        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='AT-25'){const id=value.replace(/\\_/g,'_');if(['at_25_vanishing_cycle.html','at_25_root_monodromy.html'].includes(id)){flush();addAtlasPlotHost(parent(),id,moduleId,'atlas');continue;}}
+        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='AT-26'){const id=value.replace(/\\_/g,'_');if(['at_25_vanishing_cycle.html','at_25_root_monodromy.html'].includes(id)){flush();addAtlasPlotHost(parent(),id,moduleId,'atlas');continue;}}
         if(command==='footnote')el.className='preview-footnote';parse(value,el,true);append(el);continue;
       }
       if(['ref','eqref','pageref','autoref','nameref','cref','Cref','vref','Vref','atlasref'].includes(command)) {
@@ -333,19 +333,19 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'AM2-16':'am2_14_remainder.html',
   'AM2-17':'am2_15_mixed.html',
   'AM2-18':'am2_16_taylor.html',
-  'AT-22':Object.freeze(['at_22_compact_support.html','at_22_borel_moore.html']),
-    'AT-24':Object.freeze(['at_24_cone_perversity.html']),
-    'AT-30':Object.freeze(['at_30_tubular_neighborhood.html','at_30_transversality.html']),
-    'AT-29':Object.freeze(['at_29_inverse_limit.html','at_29_suspension.html']),
-    'AT-28':Object.freeze(['at_28_blowup_directions.html','at_28_blowup_intersection.html']),
-    'AT-27':Object.freeze(['at_27_punctured_disk.html','at_27_compact_support.html']),
-    'AT-26':Object.freeze(['at_26_legendre_periods.html','at_26_legendre_monodromy.html']),
-    'AT-25':Object.freeze(['at_25_vanishing_cycle.html','at_25_root_monodromy.html']),
-  'AT-21':'at_21_annulus_field.html',
-  'AT-20':'at_20_morse_flow.html',
-  'AT-19':'at_19_fixed_index.html',
-  'AT-18':'at_18_morse.html',
-  'AT-17':'at_17_pontryagin_thom.html',
+  'AT-23':Object.freeze(['at_22_compact_support.html','at_22_borel_moore.html']),
+    'AT-25':Object.freeze(['at_24_cone_perversity.html']),
+    'AT-31':Object.freeze(['at_30_tubular_neighborhood.html','at_30_transversality.html']),
+    'AT-30':Object.freeze(['at_29_inverse_limit.html','at_29_suspension.html']),
+    'AT-29':Object.freeze(['at_28_blowup_directions.html','at_28_blowup_intersection.html']),
+    'AT-28':Object.freeze(['at_27_punctured_disk.html','at_27_compact_support.html']),
+    'AT-27':Object.freeze(['at_26_legendre_periods.html','at_26_legendre_monodromy.html']),
+    'AT-26':Object.freeze(['at_25_vanishing_cycle.html','at_25_root_monodromy.html']),
+  'AT-22':'at_21_annulus_field.html',
+  'AT-21':'at_20_morse_flow.html',
+  'AT-20':'at_19_fixed_index.html',
+  'AT-19':'at_18_morse.html',
+  'AT-18':'at_17_pontryagin_thom.html',
   'AT-13':'at_13_mobius.html',
   'AT-11':'at_11_intersection.html',
   'AT-09':'at_09_periods.html',
@@ -380,15 +380,15 @@ const ATLAS_AM2_PLOTS=Object.freeze({
 // These existing Atlas illustrations supplement the reader, rather than a
 // listing in the manuscript. Require both the chapter ID and its source label.
 const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
-  'AT-21':'ch:poincare-hopf-v11',
-  'AT-22':'ch:compact-bm-v11',
-  'AT-24':'ch:ih-perverse-xiii',
-  'AT-25':'ch:xiv-hodge-monodromia',
-  'AT-26':'ch:xv-vhs-degeneracje',
-  'AT-27':'ch:xvi-szesc-operacji',
-  'AT-28':'ch:xvii-topologia-odmian',
-  'AT-29':'ch:xviii-domkniecie',
-  'AT-30':'ch:dodatek-geometria',
+  'AT-22':'ch:poincare-hopf-v11',
+  'AT-23':'ch:compact-bm-v11',
+  'AT-25':'ch:ih-perverse-xiii',
+  'AT-26':'ch:xiv-hodge-monodromia',
+  'AT-27':'ch:xv-vhs-degeneracje',
+  'AT-28':'ch:xvi-szesc-operacji',
+  'AT-29':'ch:xvii-topologia-odmian',
+  'AT-30':'ch:xviii-domkniecie',
+  'AT-31':'ch:dodatek-geometria',
   // P1-06 uses only explicit inline anchors, never the chapter-end fallback.
   'P1-07':'ch:convergence',
   'P1-08':'ch:lln',
@@ -494,20 +494,20 @@ function addAtlasPlot(parent,source,moduleId){
   // Recognize this literal export form without executing the Python factory.
   matches.push(...source.matchAll(/^\s*figure\(\)\.write_html\("([a-z0-9_]+\.html)"\)\s*$/gm));
   // Match the existing notebook-style listings to their registered browser figures.
-  const notebookId=plotModuleId==='AT-21' && /ax\.quiver\(r\*c,r\*s/.test(source) ? 'at_21_annulus_field.html'
-    : plotModuleId==='AT-22' && /cumulative_trapezoid\(f,x/.test(source) ? 'at_22_compact_support.html'
-    : plotModuleId==='AT-22' && /edges\s*=\s*Counter\(\)/.test(source) ? 'at_22_borel_moore.html'
-    : plotModuleId==='AT-24' && /def\s+project\(u,v,r\)/.test(source) && /IntSlider\(min=0,max=1/.test(source) ? 'at_24_cone_perversity.html'
-    : plotModuleId==='AT-26' && /def tau\(x\)/.test(source) ? 'at_26_legendre_periods.html'
-    : plotModuleId==='AT-26' && /def monodromy\(n\)/.test(source) ? 'at_26_legendre_monodromy.html'
-    : plotModuleId==='AT-27' && /def stalk_dimensions\(/.test(source) ? 'at_27_punctured_disk.html'
-    : plotModuleId==='AT-27' && /def compact_arc\(/.test(source) ? 'at_27_compact_support.html'
-    : plotModuleId==='AT-28' && /def direction\(/.test(source) ? 'at_28_blowup_directions.html'
-    : plotModuleId==='AT-28' && /def intersection_form\(/.test(source) ? 'at_28_blowup_intersection.html'
-    : plotModuleId==='AT-29' && /def residue_edges\(/.test(source) ? 'at_29_inverse_limit.html'
-    : plotModuleId==='AT-29' && /def suspension\(/.test(source) ? 'at_29_suspension.html'
-    : plotModuleId==='AT-30' && /def tubular\(/.test(source) ? 'at_30_tubular_neighborhood.html'
-    : plotModuleId==='AT-30' && /def intersections\(/.test(source) ? 'at_30_transversality.html'
+  const notebookId=plotModuleId==='AT-22' && /ax\.quiver\(r\*c,r\*s/.test(source) ? 'at_21_annulus_field.html'
+    : plotModuleId==='AT-23' && /cumulative_trapezoid\(f,x/.test(source) ? 'at_22_compact_support.html'
+    : plotModuleId==='AT-23' && /edges\s*=\s*Counter\(\)/.test(source) ? 'at_22_borel_moore.html'
+    : plotModuleId==='AT-25' && /def\s+project\(u,v,r\)/.test(source) && /IntSlider\(min=0,max=1/.test(source) ? 'at_24_cone_perversity.html'
+    : plotModuleId==='AT-27' && /def tau\(x\)/.test(source) ? 'at_26_legendre_periods.html'
+    : plotModuleId==='AT-27' && /def monodromy\(n\)/.test(source) ? 'at_26_legendre_monodromy.html'
+    : plotModuleId==='AT-28' && /def stalk_dimensions\(/.test(source) ? 'at_27_punctured_disk.html'
+    : plotModuleId==='AT-28' && /def compact_arc\(/.test(source) ? 'at_27_compact_support.html'
+    : plotModuleId==='AT-29' && /def direction\(/.test(source) ? 'at_28_blowup_directions.html'
+    : plotModuleId==='AT-29' && /def intersection_form\(/.test(source) ? 'at_28_blowup_intersection.html'
+    : plotModuleId==='AT-30' && /def residue_edges\(/.test(source) ? 'at_29_inverse_limit.html'
+    : plotModuleId==='AT-30' && /def suspension\(/.test(source) ? 'at_29_suspension.html'
+    : plotModuleId==='AT-31' && /def tubular\(/.test(source) ? 'at_30_tubular_neighborhood.html'
+    : plotModuleId==='AT-31' && /def intersections\(/.test(source) ? 'at_30_transversality.html'
     : plotModuleId==='P1-10' && /def conditional_projection\(/.test(source) ? 'rp1_10_conditional_projection.html'
     : plotModuleId==='P1-12' && /def markov_distribution\(/.test(source) ? 'rp1_12_markov.html' : null;
   for(const id of ids){

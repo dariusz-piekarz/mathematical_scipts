@@ -1,4 +1,4 @@
-"""Execute the actual AT-20 listing and its ipywidgets callbacks.
+"""Execute the actual AT-21 listing and its ipywidgets callbacks.
 
 Run with numpy, plotly and ipywidgets installed. This is a headless kernel
 test, not a browser-rendering or frontend integration test.
@@ -25,7 +25,7 @@ def main():
         source, re.S,
     )
     candidates = [s for s in listings if "at_20_morse_flow.html" in s]
-    assert len(candidates) == 1, "Expected exactly one AT-20 flow listing"
+    assert len(candidates) == 1, "Expected exactly one AT-21 flow listing"
 
     namespace = {"__name__": "__main__"}
     previous = Path.cwd()
@@ -72,7 +72,7 @@ def main():
                 assert "Plotly.newPlot" in html.read_text(encoding="utf-8")
         finally:
             os.chdir(previous)
-    print("AT-20 listing: initial callback, four slider changes and HTML export PASS")
+    print("AT-21 listing: initial callback, four slider changes and HTML export PASS")
 
 
 if __name__ == "__main__":

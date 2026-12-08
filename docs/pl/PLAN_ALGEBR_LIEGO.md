@@ -1,0 +1,81 @@
+# Algebry Liego — plan rozbudowy i odbioru (08.12.2026)
+
+Zakres uzgodniony z użytkownikiem 08.12.2026: Algebry Liego → grupy topologiczne → teoria reprezentacji → grupy Liego. Niniejszy plan dotyczy tylko `lie_algebras`. Nie zmieniać numeracji, istniejących ścieżek, identyfikatorów, etykiet LaTeX ani celów odsyłaczy rozdziałów 01–17. Nie przenosić reprezentacji samych algebr Liego do teorii reprezentacji grup. Nie rozbudowywać tu teorii grup Liego.
+
+## Stan wejściowy
+
+Odczytano bieżący katalog (blob bff6bb1148162cc9552863e1b4fe3c7abcf82d8c), źródła 01–17 w zakresie sekcji, etykiet i jawnych odsyłaczy, oba rejestry (E efd751b1c6d96133e3b08c8522562b6798c572da, M 88a542f3a6aefef171beb5a94df913b79a37b57c), AGENTS.md d42c0852f2c088205c3b521ccda2410ffad61955. Stan formalny: 17 rozdziałów E0, 17 pending DG-01; wcześniejsze raporty AA zachować jako dowody historyczne do porównania, nie jako automatyczny PASS. Rozdział 02 ma odnotowaną migrację techniczną odsyłaczy AL. Brak pełnego odbioru merytorycznego w tym odczycie.
+
+| Rozdziały | Zakres istniejący | Punkty kontroli |
+|---|---|---|
+| 01 | Macierze Cartana, korzenie, grupa Weyla | zależność od teorii reprezentacji, klasyfikacja i realizacja |
+| 02–03 | Definicje, ideały, reprezentacje, Engel, Lie, radykał, forma Killinga, kryteria Cartana | hipotezy o ciele i skończonym wymiarze, przypadki zerowe, rewalidacja migracji AL |
+| 04–06 | Podalgebry Cartana, rozkład korzeniowy, sl2, relacje Serre'a | kolejność definicji, normalizacja, ciągi korzeniowe |
+| 07–09 | Prezentacja Serre'a, sprzężoność, klasyfikacja, rozkład Fittinga | konstrukcja wolnej algebry w 07 jest istniejącym właścicielem podstaw; nie dublować; sprawdzić argumenty istnienia i regularności |
+| 10–12 | Wagi najwyższe, operator Casimira, pierwszy lemat Whiteheada, twierdzenie Weyla, moduły Verma | pierwszy lemat Whiteheada pozostaje w 11; konstrukcja Verma w 12 z prezentacji Serre'a nie wymaga PBW |
+| 13–17 | Charaktery, mianownik i wzory Weyla, wzór krotności Kostanta | rachunki w przykładach, hipotezy i formalne mnożenie |
+
+## Uzgodnione rozszerzenie — numery docelowe
+
+| Nr | Zakres | Główne zależności |
+|---|---|---|
+| 18 | Uniwersalna algebra obwiednia, twierdzenie Poincarégo–Birkhoffa–Witta, filtracja, algebra stowarzyszona, moduły indukowane | 02, AL-11, 06–07; zastosowanie do 12 |
+| 19 | Kohomologia Chevalleya–Eilenberga, kompleks i d²=0, H⁰/H¹/H² | 02, 18, algebra homologiczna; istniejący pierwszy lemat Whiteheada 11 |
+| 20 | Rozszerzenia abelowe i klasy kohomologii, drugi lemat Whiteheada, rozkład Leviego i sprzężoność | 03, 11, 19 |
+| 21 | Twierdzenie Ado, wierne reprezentacje | 02, 18, 20 |
+| 22 | Rzeczywiste formy zespolonych algebr półprostych, zespolenie | 03–09 |
+| 23 | Inwolucje Cartana, rozkłady Cartana i podstawy klasyfikacji rzeczywistej | 22 |
+| 24 | Wolne i gradowane algebry Liego, własność uniwersalna, bazy i gradacja | 07 (zachować właściciela konstrukcji), 18 |
+| 25 | Algebry Kaca–Moody'ego, uogólnione macierze Cartana | 01, 06–07, 24 |
+| 26 | Algebry afiniczne, algebry pętli, algebra Witta i algebra Virasoro | 19–20, 25 |
+| 27 | Kategoria O, rezolucje BGG, dalsza teoria reprezentacji | 10–18, 19 |
+
+Nie dodawać opcjonalnych rozszerzeń poza tym zakresem bez odrębnej decyzji. Przed każdą częścią ustalić właściciela wyniku również w źródłach archiwalnych; powyższa inwentaryzacja jest strukturalna, nie pełnym przeszukaniem semantycznym archiwów.
+
+### Kolejność i PBW
+
+Pierwszy etap: 18. Zachować numery 01–17. Istniejący dowód 12 opiera się bezpośrednio na prezentacji Serre'a (blob c9685c4eb2db414904ff47174ca616fe0172ea20, twierdzenie aa:tw:verma-universal); nie ma w nim zależności od jeszcze nieudowodnionego PBW. Wprowadzić PBW przed wykorzystywaniem go w nowych dowodach i wykazać w 18 zgodność konstrukcji modułu indukowanego z istniejącą konstrukcją Verma. Po odbiorze można dodać w 12 jawny odsyłacz tematyczny do alternatywnej konstrukcji bez zmiany dowodu i etykiet. Nie tworzyć cyklu dowodowego. W AL-11 pozostają algebry tensorowa i symetryczna (etykiety def:lin11-tensorowa, thm:lin11-tensorowa-uniwersalna, def:lin11-symetryczna, thm:lin11-sym-baza). W AA-15 pozostaje wolna algebra łączna (aa:def:nc-free-associative). Przygotowanie 18 obejmuje kontrolę importów odsyłaczy do AL/AA przy integracji.
+
+### Odbiór
+
+Nowa teoria 2+1; nowe przykłady 1+1; rachunki weryfikowane od podstaw jednokrotnie, o ile nie ma zmian. E3 i DG-01 wykorzystują istniejące dowody pokrycia. Integracja dopiero po odbiorze merytorycznym; lokalne CI i PDF po integracji. Istniejące rozdziały: porównanie raportów i blobów, uzupełnienie brakującego pokrycia, bez ponawiania ważnych audytów. Globalny audyt zależności, spójności, terminologii, odsyłaczy, aplikacji i końcowy CI/PDF dopiero po pełnym zakresie. Stosować AGENTS.md §2, §5–7 i §11.
+
+### Punkt wznowienia
+
+Aktywny przydział: rozdział 18, przygotowanie materiału; 01–17 nie modyfikować w tej partii. Brak potwierdzonego odbioru E3/DG-01/CI/PDF nowego materiału. Następny krok: konstrukcja algebry obwiedniej i dowód PBW z kontrolą własności uniwersalnej, filtracji, rozwiązywania niejednoznaczności redukcji; potem moduły indukowane i zastosowanie do Verma. Przed zapisem ponownie odczytać bieżący plan i źródła.
+
+### Aktualizacja po pierwszej partii 18
+
+Szkic: `drafts/pl/lie_algebras/18-uniwersalna-algebra-obwiednia-pbw.tex`, commit 9309a7ed94af776c6067d3a87b32e9658cbb7421, blob 3e5e1138c7c810739c0eb03127f1bc632144d7a2. Zapisano 3 sekcje, 5 dowodów, 8 etykiet. Kontrola statyczna: środowiska zrównoważone, 9 różnych odsyłaczy (w tym 7 zewnętrznych względem szkicu), brakujące cele w odczytanych źródłach: 0. Importy AL wymagają sprawdzenia przy integracji. Nie wykonano pełnego audytu matematycznego, CI ani kontroli PDF. Nie zmieniono aktywnych źródeł i rejestrów statusów. Następna partia: przykłady PBW, moduły indukowane, zgodność konstrukcji Verma z rozdziałem 12, potem audyt naprawczy.
+
+### Aktualizacja po drugiej partii 18
+
+Szkic materiałowy ukończony w zakresie zaplanowanym dla 18: przykłady algebry abelowej i Heisenberga, zanurzenie algebry obwiedniej podalgebry, wolność prawego modułu, indukcja i jej własność uniwersalna, izomorfizm z modułem Verma z 12 i baza wagowa. Commit materiału 5ea15f0e90443356a330cd0e21f7ff0b1f28375a; korekty lokalne 5f16be6dcec8f1a4fcb0e951a280e3f36b2f8d92, aktualny blob a0f28d48260b08496a4557bfa127f46de47ff2bc. Korekty: dowód bazy słów dla dowolnej bazy, uogólnienie bazy symetrycznej poza skończony wymiar (przez rzut na skończenie wymiarową podprzestrzeń), odsyłacz do lematu o bazie korzeni prostych i jawne ograniczenie argumentu funkcji partycji do jej dziedziny. Kontrola statyczna: 6 sekcji, 9 dowodów, 2 jawne przykłady, 15 etykiet, 23/23 różnych celów odsyłaczy znalezionych; 0 powtórzonych etykiet lokalnych, 0 błędów zagnieżdżenia środowisk. Zależności: 02-algebry-liego-twierdzenia-engela-i-liego.tex 98ad29e456a50565615d318245de4735151ca760; 05-reprezentacje-sl2-i-uklady-korzeni.tex b65d87c07483a37724a0d43bec925a797496cb0f; 06-generatory-i-relacje-serrea.tex 9a3c6da0713be0cad3f5a0b2f4ac2997c261c6fb; 12-moduly-verma-i-klasyfikacja-reprezentacji.tex c9685c4eb2db414904ff47174ca616fe0172ea20; 17-wzor-krotnosci-kostanta.tex 02c558c6f468eb4b15291f7868cfd64b7b8b5bed; 11-algebry-tensorowa-symetryczna-i-zewnetrzna.tex ff1ca39cbd4b715c610635abe9ed8768206656d4; 18-iloczyn-tensorowy-modulow-i-jego-wlasnosci.tex be03b5ffdaef6e8833da46e147799df82b0c322c. Importy etykiet AL oraz AA wymagają uzgodnienia przy integracji. Nie przeprowadzono pełnego audytu naprawczego, odrębnych czystych odczytów, CI ani odbioru PDF. Nie zmieniono aktywnych rozdziałów ani rejestrów formalnych. Aktywny przydział 18 pozostaje. Następny krok: pełny audyt naprawczy sześciu sekcji z kontrolą hipotez, redukcji PBW, modułów indukowanych i obu przykładów; następnie stabilizacja.
+
+### Audyt naprawczy 18
+
+Odczyt 6/6 sekcji, 9 dowodów i 2 przykładów; korekty w każdej sekcji. Aktualny blob 345bb948899fe7f5afeb6530775abd174b14824d. Raport: `audits/lie_algebras/2026-12-08-LIE-18-repair-review.md` (commit d5c2af71ddbe3bed17c48cc01af0ea042d15cb7a). Rachunki obu przykładów zweryfikowane od podstaw jednokrotnie, bez nadawania czystej stabilizacji. Kontrole statyczne 25/25 celów, środowiska zrównoważone, 15 etykiet bez lokalnych powtórzeń. Stabilizacja teorii 0/2, sceptyczny odczyt i odbiór przykładów 1+1 otwarte, CI/PDF nieuruchomione. Aktywny przydział 18 zachowany. Następny krok: pierwszy czysty odczyt 6 sekcji, wykorzystując zweryfikowane rachunki.
+
+### Pierwsza stabilizacja 18
+
+Odczyt 6/6 sekcji, 9/9 dowodów i 2/2 przykładów, bez zmian TeX-u. Blob 345bb948899fe7f5afeb6530775abd174b14824d; 8/8 bezpośrednich zależności zgodnych z audytem naprawczym. Raport: `audits/lie_algebras/2026-12-08-LIE-18-stabilization-01.md` (commit 93ff2184ce19631ecd0812173999237da500561f). Pierwsza stabilizacja teorii 1/2; czysty odczyt przykładów 1/1 (rachunki z poprzedniego audytu zachowane); sceptyczne odbiory otwarte. Kontrola statyczna: 25/25 celów, 15 etykiet, środowiska zrównoważone. Importy AL/AA, CI/PDF i formalne odbiory otwarte. Następnie druga stabilizacja teorii i odrębny sceptyczny odbiór przykładów.
+
+### Druga stabilizacja 18 i sceptyczny odbiór przykładów
+
+Odczyt całej teorii (9/9 dowodów i jednostki poza proof), odrębny sceptyczny odbiór 2/2 przykładów. TeX niezmieniony, blob 345bb948899fe7f5afeb6530775abd174b14824d, 8/8 zależności zgodnych. Raport: `audits/lie_algebras/2026-12-08-LIE-18-stabilization-02.md` (commit dc39226814d0daf68ede3e3a22f364ceb27bf2f9). Stabilizacja teorii 2/2; przykłady 1+1 zakończone merytorycznie, bez ponawiania rachunków. Kontrola statyczna 25/25 celów, 15 etykiet i środowiska PASS. Pozostaje sceptyczny odbiór teorii, integracja, importy AL/AA, CI/PDF i formalne statusy E3/DG-01. Następnie odrębny sceptyczny odbiór teorii; nie ponawiać odebranych przykładów.
+
+### Sceptyczny odbiór teorii 18
+
+Odrębny odczyt 9/9 dowodów i wszystkich jednostek teoretycznych poza proof, bez koniecznych korekt. TeX niezmieniony, blob 345bb948899fe7f5afeb6530775abd174b14824d; 8/8 bezpośrednich zależności zgodnych. Raport: `audits/lie_algebras/2026-12-08-LIE-18-skeptical-theory-review.md` (commit 5b49262536cbf599af7ff8e2d1694c6a94d0a823). Teoria 2+1 i przykłady 1+1 zakończone merytorycznie; nie powtarzać audytów zgodnych źródeł. Kontrola statyczna 25/25 celów odsyłaczy, 15 etykiet, środowiska PASS. Aktywny przydział 18 zachowany. Następny krok: integracja rozdziału 18, katalog i manifest, importy AA/AL, lokalne CI i kontrola PDF, następnie formalne E3/DG-01. Dotychczasowe 01–17 bez zmian.
+
+### Zmiana kolejności na polecenie użytkownika — przegląd 01–17
+
+Wstrzymano integrację 18 (merytorycznie odebrany szkic 345bb948899fe7f5afeb6530775abd174b14824d); nie otwierać kolejnych nowych rozdziałów przed przeglądem 01–17. Aktywny przydział: 01, najpierw uzgodnienie szczegółowych dowodów historycznych AA-56 i brakującego pokrycia. Odczytano 17/17 końcowych raportów historycznych, porównano 17/17 aktualnych źródeł z historycznie odebranymi blobami; zgodność po wyłączeniu udokumentowanych zmian komentarzy, terminologii, tematycznych odsyłaczy i pustych wierszy. Łącznie 109 jawnych dowodów, 35 jawnych przykładów, 188 wystąpień etykiet. Raport: `audits/lie_algebras/2026-12-08-LIE-01-17-historical-evidence-reconciliation.md` (commit 5a5bafeb2f7c611d63dbd16b67ad8a1a342691ee). To uzgodnienie dowodów, nie formalne E3/DG-01. Kolejka: 01, 02, 03, 04–06, 07–09, 10–12, 13–17 (dostosować do faktycznego pokrycia). Wykorzystywać ważne historyczne dowody, uzupełniać tylko braki i rewalidować zmienione zakresy. Szczególne ryzyka: odsyłacze kwalifikowane i podpisy w 02, atlasref w 05, historyczne numery AA w treści; zachować etykiety. Formalne rejestry 0/17 E3, 0/17 DG-01. CI i PDF jeszcze niepotwierdzone dla wydzielonego skryptu. Po przeglądzie wrócić do integracji 18 i rozbudowy zgodnie z uzgodnionym planem.
+
+### 01 — uzgodnienie pokrycia historycznego i audyt naprawczy
+
+Odczytano pięć raportów AA-56, wszystkie 871 wierszy źródła, 10 dowodów, 4 przykłady i jednostki poza środowiskami; wprowadzono 13 lokalnych korekt szczegółowości, bez nowych twierdzeń ani przykładów. Aktualny blob f94f29b0d39dfb9645ab2faa7dcc05474d907318, commit d2338290714c08158019259feb3bf2955fee4cb5. Raport `audits/lie_algebras/2026-12-08-LIE-01-repair-and-historical-coverage.md` (commit a1465decba9e540ca801f46e35752f484e158335). Zachowano wszystkie 18 etykiet i 17/17 celów odsyłaczy, 8 z 10 dowodów bez zmian. RT-05 zgodny z historycznym odbiorem poza komentarzem numeracyjnym. Dalszy zakres: czysty odczyt zmienionych jednostek (wstęp, klasyfikacja, wniosek McKaya), cztery przykłady 1+1; bez powtarzania enumeracji i niezmienionych audytów. Uzupełnić brakujące pokrycie DG-01, potem odbiór techniczny. E3/DG-01 niezaliczone formalnie. Aktywny przydział 01. Rozdział 18 wciąż wstrzymany.
+
+### 01 — pierwszy odczyt przyrostowy
+
+Wstęp i wniosek McKaya: pierwszy czysty odczyt 2/3 zmienionych jednostek. Dowód klasyfikacji wymagał lokalnego doprecyzowania kongruencji; G2 wymagał ograniczenia beta do zbioru korzeni. Pozostałe trzy przykłady przeszły czysty odczyt (3/4). Blob po poprawkach b7c0d58b4fd43c8f4153a76b6f66a038e907389a, commit 0f6db90c4bdfa4c3a71d4a518af59c25f818dee7. Raport `audits/lie_algebras/2026-12-08-LIE-01-targeted-stabilization-01.md` (commit 4dc33c48e9a3071a7141a28f8a65c9d531d15817). Zachowano 18 etykiet, 17/17 celów odsyłaczy, wszystkie 10 dowodów i 4 przykłady, historyczne rachunki i niezmienione jednostki. Bez CI/PDF, bez formalnego E3/DG-01. Następnie pierwszy czysty odczyt klasyfikacji i G2, drugi wstępu i wniosku oraz sceptyczny odbiór trzech przykładów bez nowych zmian; następnie domknięcie brakującego pokrycia. Aktywny przydział 01, rozdział 18 nadal w szkicu.

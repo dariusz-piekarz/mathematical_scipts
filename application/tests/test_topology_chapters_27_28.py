@@ -1,7 +1,7 @@
-"""AT-27/28 mathematical regressions, preserved labels, dependencies and TeX.
+"""AT-28/29 mathematical regressions, preserved labels, dependencies and TeX.
 
 These tests intentionally keep the three historical shared mathematical modules
-used by AT-28 rather than copying their old labels into a second source.
+used by AT-29 rather than copying their old labels into a second source.
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.paths = sorted(
-            path for n in range(1, 29)
+            path for n in range(1, 30)
             for path in AT.glob(f"{n:02d}-*.tex")
         )
         cls.texts = {
@@ -40,7 +40,7 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
 
     def test_book_includes_twenty_eight_canonical_chapters(self):
         self.assertEqual(
-            set(self.texts), {f"{n:02d}" for n in range(1, 29)}
+            set(self.texts), {f"{n:02d}" for n in range(1, 30)}
         )
         book = BOOK.read_text(encoding="utf-8-sig")
         for p in self.paths:
@@ -56,7 +56,7 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
         self.assertEqual(
             len(labels), len(set(labels)), "label collision in current volume"
         )
-        for key in ("27", "28"):
+        for key in ("28", "29"):
             with self.subTest(chapter=key):
                 refs = set(re.findall(
                     r"\\(?:ref|eqref|pageref|autoref|nameref)\s*\{([^}]+)\}",
@@ -64,15 +64,15 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
                 ))
                 self.assertFalse(refs - set(labels), refs - set(labels))
         for key, label in (
-            ("27", "ch:xvi-szesc-operacji"),
-            ("27", "thm:xvi-localization"),
-            ("28", "ch:xvii-topologia-odmian"),
-            ("28", "thm:xvii-blowup-general"),
+            ("28", "ch:xvi-szesc-operacji"),
+            ("28", "thm:xvi-localization"),
+            ("29", "ch:xvii-topologia-odmian"),
+            ("29", "thm:xvii-blowup-general"),
         ):
             self.assertIn(r"\label{" + label + "}", self.texts[key])
 
     def test_shared_modules_are_canonical_and_guarded(self):
-        chapter = self.texts["28"]
+        chapter = self.texts["29"]
         for name in SHARED_FILES:
             self.assertIn(r"\input{../../shared/pl/" + name + "}", chapter)
             self.assertIn(r"\ifcsname ", self.shared[name])
@@ -92,7 +92,7 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
 
     def test_balanced_environments_in_chapters_and_shared(self):
         for name, source in (
-            *[(f"AT-{k}", self.texts[k]) for k in ("27", "28")],
+            *[(f"AT-{k}", self.texts[k]) for k in ("28", "29")],
             *list(self.shared.items()),
         ):
             with self.subTest(file=name):
@@ -100,7 +100,7 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
                 closes = Counter(re.findall(r"\\end\{([^}]+)\}", source))
                 self.assertEqual(opens, closes)
                 self.assertGreaterEqual(opens["proof"] + opens["przyklad"], 1)
-        for k in ("27", "28"):
+        for k in ("28", "29"):
             self.assertGreaterEqual(
                 len(re.findall(r"\\begin\{tikzpicture\}", self.texts[k])), 2
             )
@@ -115,7 +115,7 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
             ROOT / ".github" / "workflows" /
             "algebraic-topology-audit-ch27-28.yml"
         ).read_text(encoding="utf-8")
-        for number in ("27", "28"):
+        for number in ("28", "29"):
             with self.subTest(chapter=number):
                 self.assertIn(
                     '"chapters/pl/algebraic_topology/' + number + '-*.tex"',
@@ -127,7 +127,7 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
 
     def test_derived_nearby_cycles_are_notated_as_cohomology_sheaves(self):
         """Rpsi is a derived functor, not a sheaf to derive again."""
-        source = self.texts["27"]
+        source = self.texts["28"]
         self.assertIn(r"(\mathcal H^q(R\psi_fk_X))_x", source)
         for obsolete in (
             r"R^q\psi_f", r"R^0\psi_f", r"R^1\psi_f",
@@ -138,16 +138,16 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
     def test_polish_compound_words_are_preserved(self):
         """A global terminology replacement must not corrupt 'konsekwencje'."""
         self.assertIn("konsekwencje elementarnych rachunków",
-                      self.texts["27"])
-        self.assertIn("konsekwencje dołączania komórek",
                       self.texts["28"])
-        for chapter in ("27", "28"):
+        self.assertIn("konsekwencje dołączania komórek",
+                      self.texts["29"])
+        for chapter in ("28", "29"):
             self.assertNotIn("konciągi", self.texts[chapter])
             self.assertNotRegex(self.texts[chapter].lower(),
                                 r"\binjektywn\w*")
 
     def test_fixed_math_commands_and_approved_polish(self):
-        for k in ("27", "28"):
+        for k in ("28", "29"):
             src = self.texts[k]
             self.assertNotIn(r"\\mathcal", src)
             self.assertNotIn(r"f:X\\to Y", src)
@@ -157,7 +157,7 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
             )
 
     def test_punctured_disk_derived_pushforward(self):
-        chapter = self.texts["27"]
+        chapter = self.texts["28"]
         self.assertIn(r"\label{prz:xvi-punctured-disc-audit}", chapter)
         self.assertIn(r"\label{fig:xvi-punctured-disc-audit}", chapter)
         # H^0(D)=k -> H^0(D*)=k is identity.
@@ -173,7 +173,7 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
         self.assertIn(r"(R^1j_*k_U)_0\cong k", chapter)
 
     def test_elliptic_blowup_betti_hodge_and_euler(self):
-        chapter = self.texts["28"]
+        chapter = self.texts["29"]
         self.assertIn(r"\label{prz:xvii-blowup-elliptic-audit}", chapter)
         self.assertIn(r"\label{fig:xvii-elliptic-blowup-audit}", chapter)
         # Genus of a smooth degree-3 plane curve.
@@ -193,7 +193,7 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
         self.assertIn(r"h^{1,2}(\widetilde X)", chapter)
 
     def test_integral_blowup_proof_has_all_four_steps(self):
-        chapter = self.texts["28"]
+        chapter = self.texts["29"]
         for phrase in (
             r"\pi_!\pi^*\alpha",
             r"\pi_*[\widetilde X]=[X]",
@@ -205,7 +205,7 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
 
 
     def test_at27_audited_functor_hypotheses_and_polish_terms(self):
-        chapter = self.texts["27"]
+        chapter = self.texts["28"]
         for fragment in (
             r"$f_*$ i $f_!$ są lewostronnie dokładne",
             "zachowują trójkąty wyróżnione",
@@ -243,11 +243,11 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
         ordinary = {0: 1, 1: 0}
         for q in (0, 1):
             self.assertEqual(compact_support[q], ordinary[1-q])
-        self.assertIn(r"i^!k_X\simeq k_{\{0\}}[-2]", self.texts["27"])
+        self.assertIn(r"i^!k_X\simeq k_{\{0\}}[-2]", self.texts["28"])
 
 
     def test_at28_self_contained_lefschetz_hodge_and_canonical_hypotheses(self):
-        source = self.texts["28"]
+        source = self.texts["29"]
         for snippet in (
             r"w którym składniki różnych stopni są ortogonalne",
             r"$[\Lambda,L]|_{V^k}=(n-k)\id$ dla każdego $k$",

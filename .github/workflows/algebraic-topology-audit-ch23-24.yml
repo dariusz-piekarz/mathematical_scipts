@@ -1,4 +1,4 @@
-name: Algebraic topology chapters 23-24 TeX audit
+name: Algebraic topology chapters 24-25 TeX audit
 on:
   push:
     branches:
@@ -25,7 +25,7 @@ jobs:
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
             texlive-latex-base texlive-latex-recommended texlive-latex-extra \
             texlive-pictures texlive-lang-polish texlive-fonts-recommended lmodern poppler-utils
-      - name: Assemble twenty-four-chapter dependency-complete audit
+      - name: Assemble 25-chapter dependency-complete audit
         working-directory: books/pl
         run: |
           sed '/^\\begin{document}/,$d' algebraic_topology.tex > audit_at_23_24.tex
@@ -48,14 +48,15 @@ jobs:
           \input{../../chapters/pl/algebraic_topology/14-wieze-postnikowa-iloczyny-whiteheada-i-operacje-steenroda.tex}
           \input{../../chapters/pl/algebraic_topology/15-operacje-kohomologiczne-naturalnosc-iloczyny-i-relacje.tex}
           \input{../../chapters/pl/algebraic_topology/16-zawieszenie-twierdzenie-freudenthala-i-homotopia-stabilna.tex}
-          \input{../../chapters/pl/algebraic_topology/17-konstrukcja-pontriagina-thoma-i-podstawy-teorii-kobordyzmow.tex}
-          \input{../../chapters/pl/algebraic_topology/18-homologia-morse-a-od-punktow-krytycznych-do-homologii-singular.tex}
-          \input{../../chapters/pl/algebraic_topology/19-stopien-indeks-punktu-stalego-i-twierdzenie-lefschetza.tex}
-          \input{../../chapters/pl/algebraic_topology/20-zwartosc-i-sklejanie-trajektorii-morse-a-podstawy-analityczne.tex}
-          \input{../../chapters/pl/algebraic_topology/21-indeks-pol-wektorowych-i-twierdzenie-poincarego-hopfa-z-brzegi.tex}
-          \input{../../chapters/pl/algebraic_topology/22-kohomologia-z-nosnikami-zwartymi-i-homologia-borel-moore-a.tex}
-          \input{../../chapters/pl/algebraic_topology/23-kohomologia-snopow-z-nosnikami-i-podstawy-dualnosci-verdiera.tex}
-          \input{../../chapters/pl/algebraic_topology/24-homologia-przeciec-snopy-perwersyjne-i-twierdzenie-o-rozkladzi.tex}
+          \input{../../chapters/pl/algebraic_topology/17-widma-i-uogolnione-teorie-kohomologii.tex}
+          \input{../../chapters/pl/algebraic_topology/18-konstrukcja-pontriagina-thoma-i-podstawy-teorii-kobordyzmow.tex}
+          \input{../../chapters/pl/algebraic_topology/19-homologia-morse-a-od-punktow-krytycznych-do-homologii-singular.tex}
+          \input{../../chapters/pl/algebraic_topology/20-stopien-indeks-punktu-stalego-i-twierdzenie-lefschetza.tex}
+          \input{../../chapters/pl/algebraic_topology/21-zwartosc-i-sklejanie-trajektorii-morse-a-podstawy-analityczne.tex}
+          \input{../../chapters/pl/algebraic_topology/22-indeks-pol-wektorowych-i-twierdzenie-poincarego-hopfa-z-brzegi.tex}
+          \input{../../chapters/pl/algebraic_topology/23-kohomologia-z-nosnikami-zwartymi-i-homologia-borel-moore-a.tex}
+          \input{../../chapters/pl/algebraic_topology/24-kohomologia-snopow-z-nosnikami-i-podstawy-dualnosci-verdiera.tex}
+          \input{../../chapters/pl/algebraic_topology/25-homologia-przeciec-snopy-perwersyjne-i-twierdzenie-o-rozkladzi.tex}
           \end{document}
           TEX
       - name: Compile LaTeX until labels and auxiliary files stabilize
@@ -122,9 +123,9 @@ jobs:
         run: python -m pip install numpy matplotlib ipywidgets
       - name: Verify canonical listing style
         run: python tools/sync_code_listings.py --check
-      - name: Run AT-23/24 regression tests
+      - name: Run AT-24/24 regression tests
         run: python -m unittest discover -s application/tests -p test_topology_chapters_23_24.py -v
-      - name: Execute AT-24 listing and test both slider values
+      - name: Execute AT-25 listing and test both slider values
         env:
           MPLBACKEND: Agg
         run: |
@@ -133,7 +134,7 @@ jobs:
           import re
           import matplotlib.pyplot as plt
           from ipywidgets import IntSlider
-          source, = Path("chapters/pl/algebraic_topology").glob("24-*.tex")
+          source, = Path("chapters/pl/algebraic_topology").glob("25-*.tex")
           listings = re.findall(r"\\begin\{lstlisting\}\[language=Python\]\s*\n(.*?)\\end\{lstlisting\}", source.read_text(encoding="utf-8"), re.S)
           assert len(listings) == 1, "Review listing coverage when adding a listing"
           rendered = []
@@ -155,5 +156,5 @@ jobs:
           rendered.clear()
           slider.value = 0
           assert rendered == [("p(3) = 0", 3)], rendered
-          print("AT-24 listing: real slider callbacks and both figures PASS")
+          print("AT-25 listing: real slider callbacks and both figures PASS")
           PY

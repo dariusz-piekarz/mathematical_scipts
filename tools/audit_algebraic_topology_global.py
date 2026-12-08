@@ -21,7 +21,7 @@ END = re.compile(r"\\end\s*\{([^{}]+)\}")
 TITLE = re.compile(r"\\begin\{(twierdzenie|lemat|stwierdzenie|wniosek)\}(?:\[([^\]]+)\])?")
 BAD_TERM = re.compile(r"\btensorowan\w*|\bsekwencj\w*|\bseskwilin\w*|\bdual\b", re.I | re.U)
 MAP_WORD = re.compile(r"(?<!\w)(?:mapa|mapy|mapę|mapą|mapie)(?!\w)", re.I | re.U)
-MAPPING_CHAPTERS = {"02", "12", "13", "14", "24", "27"}
+MAPPING_CHAPTERS = {"02", "12", "13", "14", "25", "28"}
 
 
 def mask_comments(raw: str) -> str:
@@ -59,8 +59,8 @@ def scan(root: Path = ROOT) -> dict:
     planned = [(root/n).resolve() for n in expected]
     errors = []
     warnings = []
-    if len(expected) != 31 or [Path(n).name[:2] for n in expected] != [f"{i:02}" for i in range(31)]:
-        errors.append("Catalog must list TOP-00 through TOP-30 in sequence")
+    if len(expected) != 32 or [Path(n).name[:2] for n in expected] != [f"{i:02}" for i in range(32)]:
+        errors.append("Catalog must list TOP-00 through TOP-31 in sequence")
     if actual != planned:
         errors.append("Actual book inputs differ from catalog ordering (including TOP-00)")
     if book.count(r"\begin{document}") != 1 or book.count(r"\end{document}") != 1:
@@ -90,11 +90,13 @@ def scan(root: Path = ROOT) -> dict:
             labels[m.group(1)].append((rel,at(src,m.start())))
         for m in REF.finditer(src):
             refs.append((m.group(1),rel,at(src,m.start())))
-        for m in BAD_TERM.finditer(src):
-            line = src.splitlines()[at(src,m.start())-1]
-            # Historical LaTeX label IDs are stable identifiers, not prose.
-            if r"\label{" not in line:
-                warnings.append(f"Terminology {m.group(0)} {rel}:{at(src,m.start())}")
+        # Mask identifier arguments only, not the surrounding prose or
+        # the visible second argument of atlasref. Keep line offsets stable.
+        prose = re.sub(
+            r"\\(?:label|ref|eqref|pageref|autoref|nameref|cref|Cref|atlasref)\s*\{[^{}]+\}",
+            lambda m: re.sub(r"[^\n]", " ", m.group(0)), src)
+        for m in BAD_TERM.finditer(prose):
+            warnings.append(f"Terminology {m.group(0)} {rel}:{at(src,m.start())}")
         if chapter in MAPPING_CHAPTERS:
             for m in MAP_WORD.finditer(src):
                 line = src.splitlines()[at(src,m.start())-1]
@@ -157,7 +159,7 @@ def scan(root: Path = ROOT) -> dict:
     title_repeats=[{"title":k,"locations":v} for k,v in titles.items()
                    if len(set(x["chapter"] for x in v))>1]
     return {
-        "audit":"Global TOP-00–TOP-30 (actual main book and shared source)",
+        "audit":"Global TOP-00–TOP-31 (actual main book and shared source)",
         "statistics":{
             "chapters":len(expected),"visited_sources":len(chapters),
             "source_lines":sum(x["lines"] for x in chapters),

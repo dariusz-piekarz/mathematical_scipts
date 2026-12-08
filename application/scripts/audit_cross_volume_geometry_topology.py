@@ -34,14 +34,14 @@ REVIEW_PAIRS = (
     ("AT-06", "DG-09", "Wyższe grupy homotopii"),
     ("AT-09", "DG-10", "Formy i kohomologia de Rhama"),
     ("AT-11", "DG-17", "Dualność i klasy charakterystyczne"),
-    ("AT-18", "DG-18", "Homologia Morse'a i przepływy"),
-    ("AT-28", "AG-10", "Słaby i silny Lefschetz, przecięcia, rozdmuchania"),
-    ("AT-28", "AG-09", "Kähler i twierdzenia Hodge'a"),
-    ("AT-28", "AG-06", "Rozdmuchanie i powierzchnie"),
-    ("AT-30", "DG-01", "Rozmaitości, przestrzenie styczne"),
-    ("AT-30", "DG-03", "Algebra zewnętrzna"),
-    ("AT-30", "DG-15", "Sard i transwersalność"),
-    ("AT-30", "DG-16", "Otoczenia tubularne"),
+    ("AT-19", "DG-18", "Homologia Morse'a i przepływy"),
+    ("AT-29", "AG-10", "Słaby i silny Lefschetz, przecięcia, rozdmuchania"),
+    ("AT-29", "AG-09", "Kähler i twierdzenia Hodge'a"),
+    ("AT-29", "AG-06", "Rozdmuchanie i powierzchnie"),
+    ("AT-31", "DG-01", "Rozmaitości, przestrzenie styczne"),
+    ("AT-31", "DG-03", "Algebra zewnętrzna"),
+    ("AT-31", "DG-15", "Sard i transwersalność"),
+    ("AT-31", "DG-16", "Otoczenia tubularne"),
 )
 
 SHARED = {

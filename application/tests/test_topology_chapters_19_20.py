@@ -1,4 +1,4 @@
-"""AT-19/20 rigorous audit regressions: Lefschetz, Morse compactification.
+"""AT-20/21 rigorous audit regressions: Lefschetz, Morse compactification.
 
 Keep original labels, compare dependency chain and cross-volume references,
 check actual matrix and explicit ODE/Green calculations. The independent
@@ -22,7 +22,7 @@ class TopologyNineteenTwentyAudit(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.files = sorted(AT.glob("0[1-9]-*.tex")) + sorted(
-            f for n in range(10, 21)
+            f for n in range(10, 22)
             for f in AT.glob(f"{n:02d}-*.tex")
         )
         cls.texts = {
@@ -32,7 +32,7 @@ class TopologyNineteenTwentyAudit(unittest.TestCase):
 
     def test_canonical_book_loads_all_twenty_chapters(self):
         self.assertEqual(
-            set(self.texts), {f"{i:02d}" for i in range(1, 21)}
+            set(self.texts), {f"{i:02d}" for i in range(1, 22)}
         )
         book = BOOK.read_text(encoding="utf-8-sig")
         for file in self.files:
@@ -44,12 +44,12 @@ class TopologyNineteenTwentyAudit(unittest.TestCase):
 
     def test_historical_labels_survive_with_no_duplicates(self):
         historical = {
-            "19": (
+            "20": (
                 "ch:lefschetz-v10", "lem:hopf-trace-v10",
                 "thm:lefschetz-v10", "def:fixed-index-v10",
                 "thm:lefschetz-hopf-v10",
             ),
-            "20": (
+            "21": (
                 "ch:morse-analytic-v11",
                 "lem:morse-energy-analytic-v11",
                 "lem:morse-transit-v11", "def:broken-morse-v11",
@@ -74,7 +74,7 @@ class TopologyNineteenTwentyAudit(unittest.TestCase):
         labels = set(re.findall(
             r"\\label\s*\{([^}]+)\}", "\n".join(self.texts.values())
         ))
-        for ch in ("19", "20"):
+        for ch in ("20", "21"):
             refs = re.findall(
                 r"\\(?:ref|eqref|autoref|pageref|nameref)\s*\{([^}]+)\}",
                 self.texts[ch],
@@ -83,7 +83,7 @@ class TopologyNineteenTwentyAudit(unittest.TestCase):
             self.assertEqual(set(refs) - labels, set())
 
     def test_diagrams_and_environments_are_independent(self):
-        for ch in ("19", "20"):
+        for ch in ("20", "21"):
             source = self.texts[ch]
             self.assertEqual(
                 Counter(re.findall(r"\\begin\{([^}]+)\}", source)),
@@ -102,7 +102,7 @@ class TopologyNineteenTwentyAudit(unittest.TestCase):
 
     def test_reference_closure_and_environment_nesting(self):
         """Reject dangling refs and mismatched nested LaTeX environments."""
-        for ch in ("19", "20"):
+        for ch in ("20", "21"):
             src = self.texts[ch]
             with self.subTest(chapter=ch):
                 starts = re.findall(
@@ -131,7 +131,7 @@ class TopologyNineteenTwentyAudit(unittest.TestCase):
                 self.assertFalse(stack, f"Unclosed environments: {stack}")
 
     def test_correct_polish_mathematical_terms(self):
-        for ch in ("19", "20"):
+        for ch in ("20", "21"):
             self.assertNotRegex(
                 self.texts[ch].lower(),
                 r"\btensorowan\w*|\btensorowali\w*"
@@ -147,12 +147,12 @@ class TopologyNineteenTwentyAudit(unittest.TestCase):
         ).read_text(encoding="utf-8-sig")
         for label in ("thm:potega-zewn-operatora", "thm:minory-lambda"):
             self.assertIn(r"\label{" + label + "}", tensor_source)
-            self.assertIn(label, self.texts["19"])
+            self.assertIn(label, self.texts["20"])
         self.assertIn(r"\label{ch:teoria-morsea}", morse_source)
-        self.assertEqual(self.texts["20"].count(r"\atlasref{DG-18::ch:teoria-morsea}"), 1)
+        self.assertEqual(self.texts["21"].count(r"\atlasref{DG-18::ch:teoria-morsea}"), 1)
 
     def test_lefschetz_torus_two_fixed_points_and_indices(self):
-        ch = self.texts["19"]
+        ch = self.texts["20"]
         self.assertIn(r"\label{prz:lefschetz-torus-dwa-indeksy}", ch)
         self.assertIn(r"\label{fig:lefschetz-torus-dwa-indeksy}", ch)
         A = ((2, 1), (1, 0))
@@ -182,7 +182,7 @@ class TopologyNineteenTwentyAudit(unittest.TestCase):
 
     def test_lefschetz_index_chart_and_self_contained_statements(self):
         """Guard local-index definition, its coordinate domain and proper wording."""
-        src = self.texts["19"]
+        src = self.texts["20"]
         for fragment in (
             r"Niech $X$ będzie skończonym kompleksem CW.",
             r"$\varphi(p)=0$",
@@ -204,7 +204,7 @@ class TopologyNineteenTwentyAudit(unittest.TestCase):
 
     def test_morse_gluing_statements_are_self_contained(self):
         """All key assertions explicitly quantify their objects and flow data."""
-        source = self.texts["20"]
+        source = self.texts["21"]
         for fragment in (
             r"$X=-\operatorname{grad}_g f$",
             r"$a,b\in\R$ z $a<b$",
@@ -242,7 +242,7 @@ class TopologyNineteenTwentyAudit(unittest.TestCase):
         )
 
     def test_scalar_hyperbolic_green_inverse_is_uniform(self):
-        ch = self.texts["20"]
+        ch = self.texts["21"]
         self.assertIn(r"\label{lem:morse-scalar-green}", ch)
         for lam in (-4.0, -1.5, 0.4, 2.0):
             # Unique bounded solution to u' + lam*u = sin(t).
@@ -263,7 +263,7 @@ class TopologyNineteenTwentyAudit(unittest.TestCase):
                     )
 
     def test_torus_odes_and_smooth_gluing_parameter(self):
-        ch = self.texts["20"]
+        ch = self.texts["21"]
         self.assertIn(r"\label{prz:morse-torus-gluing-explicit}", ch)
         self.assertIn(r"\label{fig:morse-torus-gluing-explicit}", ch)
         self.assertIn(r"s=b-a", ch)
@@ -299,7 +299,7 @@ class TopologyNineteenTwentyAudit(unittest.TestCase):
             )
 
     def test_general_gluing_gap_is_still_explicit(self):
-        ch = self.texts["20"]
+        ch = self.texts["21"]
         self.assertIn(r"o prawym odwrotnym", ch)
         self.assertIn("nie zastępuje ogólnego lematu", ch)
         normalized = " ".join(ch.split())

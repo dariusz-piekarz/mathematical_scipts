@@ -1,4 +1,4 @@
-"""AT-29/30 mathematical audit: lim^1, tubular neighborhoods and transversality.
+"""AT-30/31 mathematical audit: lim^1, tubular neighborhoods and transversality.
 
 All computations use only the Python standard library. No figure, data,
 program, or package external to the source tree is required.
@@ -22,7 +22,7 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.paths = [
-            next(AT.glob(f"{n:02d}-*.tex")) for n in range(1, 31)
+            next(AT.glob(f"{n:02d}-*.tex")) for n in range(1, 32)
         ]
         cls.texts = {
             p.name[:2]: p.read_text(encoding="utf-8-sig")
@@ -39,7 +39,7 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
 
     def test_canonical_book_includes_all_thirty(self):
         self.assertEqual(
-            set(self.texts), {f"{n:02d}" for n in range(1, 31)}
+            set(self.texts), {f"{n:02d}" for n in range(1, 32)}
         )
         book = BOOK.read_text(encoding="utf-8-sig")
         for path in self.paths:
@@ -47,11 +47,11 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
                 r"\input{../../chapters/pl/algebraic_topology/"
                 + path.name + "}", book
             )
-        self.assertIn(r"\appendix", self.texts["29"])
-        self.assertNotIn(r"\appendix", self.texts["30"])
+        self.assertIn(r"\appendix", self.texts["30"])
+        self.assertNotIn(r"\appendix", self.texts["31"])
         self.assertLess(
-            book.index("29-dalsze-narzedzia"),
-            book.index("30-minimalne-przypomnienie"),
+            book.index("30-dalsze-narzedzia"),
+            book.index("31-minimalne-przypomnienie"),
         )
 
     def test_labels_are_unique_and_forward_references_resolve(self):
@@ -59,26 +59,26 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
         labels = re.findall(r"\\label\s*\{([^}]+)\}", text)
         self.assertEqual(len(labels), len(set(labels)))
         known = set(labels)
-        for n in ("29", "30"):
+        for n in ("30", "31"):
             refs = set(re.findall(
                 r"\\(?:ref|eqref|pageref|autoref|nameref)\s*\{([^}]+)\}",
                 self.texts[n],
             ))
             self.assertFalse(refs - known, sorted(refs - known))
         for label, n in (
-            ("ch:xviii-domkniecie", "29"),
-            ("thm:xviii-milnor", "29"),
-            ("prz:xviii-lim1-2adic-audit", "29"),
-            ("fig:xviii-lim1-2adic-audit", "29"),
-            ("ch:dodatek-geometria", "30"),
-            ("prz:at30-okrag-regularny", "30"),
-            ("prz:at30-transwersalnosc-prostych", "30"),
-            ("fig:at30-stycznosc-transwersalnosc", "30"),
+            ("ch:xviii-domkniecie", "30"),
+            ("thm:xviii-milnor", "30"),
+            ("prz:xviii-lim1-2adic-audit", "30"),
+            ("fig:xviii-lim1-2adic-audit", "30"),
+            ("ch:dodatek-geometria", "31"),
+            ("prz:at30-okrag-regularny", "31"),
+            ("prz:at30-transwersalnosc-prostych", "31"),
+            ("fig:at30-stycznosc-transwersalnosc", "31"),
         ):
             self.assertIn(r"\label{" + label + "}", self.texts[n])
 
     def test_environments_tikz_and_source_independence(self):
-        for n in ("29", "30"):
+        for n in ("30", "31"):
             with self.subTest(chapter=n):
                 src = self.texts[n]
                 begin = Counter(re.findall(r"\\begin\{([^}]+)\}", src))
@@ -105,7 +105,7 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
             ROOT / ".github" / "workflows" /
             "algebraic-topology-audit-ch29-30.yml"
         ).read_text(encoding="utf-8")
-        for n in ("29", "30"):
+        for n in ("30", "31"):
             self.assertIn(
                 '"chapters/pl/algebraic_topology/' + n + '-*.tex"',
                 workflow,
@@ -113,7 +113,7 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
         self.assertIn('"books/pl/algebraic_topology.tex"', workflow)
 
     def test_explicit_padic_congruences_and_morse_representatives(self):
-        chapter = self.texts["29"]
+        chapter = self.texts["30"]
         self.assertIn(r"3\sum_{m=0}^M4^m=4^{M+1}-1", chapter)
         self.assertIn("sparametryzowanymi przedstawicielami", chapter)
         self.assertIn(r"\nabla_g f(\gamma_R)", chapter)
@@ -124,7 +124,7 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
             self.assertEqual((3 * partial + 1) % (2 ** precision), 0)
 
     def test_transverse_intersection_local_signs_cancel(self):
-        chapter = self.texts["30"]
+        chapter = self.texts["31"]
         self.assertIn(
             r"\operatorname{sgn}\det((-y,x),(1,0))",
             chapter,
@@ -139,7 +139,7 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
             )
 
     def test_mittag_leffler_counterexample_is_explicit(self):
-        src = self.texts["29"]
+        src = self.texts["30"]
         self.assertIn(r"\label{prz:xviii-lim1-2adic-audit}", src)
         self.assertIn(r"\varprojlim{}^1(\Z,\times2)", src)
         # Sum of even powers of 2 equals -1/3 in Z_2.
@@ -160,14 +160,14 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
             ))
 
     def test_morse_linearization_uses_covariant_derivative(self):
-        src = self.texts["29"]
+        src = self.texts["30"]
         self.assertIn(r"\nabla_s\xi", src)
         self.assertIn("trywializacji równoległej", src)
         self.assertIn(r"\label{lem:xviii-uniform-right-inverse}", src)
         self.assertIn("nie przedstawiamy jako udowodnionego", src)
 
     def test_derivations_and_smooth_framings_are_qualified(self):
-        src = self.texts["30"]
+        src = self.texts["31"]
         self.assertIn(r"D(fg)=f(p)D(g)+g(p)D(f)", src)
         self.assertIn("gładkich", src)
         self.assertIn("gładkiej", src)
@@ -182,7 +182,7 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
             self.assertEqual(src.count(r"\atlasref{DG-" + ch + "::" + label + "}"), 1)
 
     def test_circle_regular_value_normal_and_tubular_inverse(self):
-        src = self.texts["30"]
+        src = self.texts["31"]
         self.assertIn(r"\label{prz:at30-okrag-regularny}", src)
         self.assertIn(r"\Phi^{-1}(X,Y,Z)", src)
         for theta in (0.0, 0.4, 1.7, 3.1, 4.8):
@@ -205,7 +205,7 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
                     ))
 
     def test_tangent_line_and_transverse_perturbation(self):
-        src = self.texts["30"]
+        src = self.texts["31"]
         self.assertIn(
             r"\label{prz:at30-transwersalnosc-prostych}", src
         )
@@ -224,7 +224,7 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
 
 
     def test_at29_actual_inverse_chain_system_homology_counterexample(self):
-        source = self.texts["29"]
+        source = self.texts["30"]
         for fragment in (
             r"C^{(j)}_1=\Z\xrightarrow{\ \times p^j\ }",
             r"$u_j:C^{(j+1)}_*\to C^{(j)}_*$",
@@ -251,7 +251,7 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
             self.assertEqual((3*x+1) % mod, 0)
 
     def test_at29_obstruction_and_adem_hypotheses_are_localized(self):
-        src = self.texts["29"]
+        src = self.texts["30"]
         for fragment in (
             r"$\underline{\pi_q(F)}$ oznacza lokalny system",
             r"$s_q:B^{(q)}\to E$",
@@ -268,7 +268,7 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
             self.assertEqual(left, right, f"m={m}")
 
     def test_at29_morse_nonlinear_chart_and_right_inverse_are_explicit(self):
-        src = self.texts["29"]
+        src = self.texts["30"]
         for fragment in (
             r"$\exp_{\gamma_R}(\xi)$",
             r"$D_RQ_R=\id_{\mathcal Y_\delta}$",
@@ -283,7 +283,7 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
 
 
     def test_at30_audited_self_contained_manifold_sard_tubular_formulations(self):
-        src = self.texts["30"]
+        src = self.texts["31"]
         for item in (
             r"$p\in M$ \emph{przestrzeń styczna}",
             r"formy różniczkowe stopnia $k$",
@@ -320,7 +320,7 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
 
     def test_at30_tubular_bijection_normal_framing_and_intersection(self):
         from math import pi
-        src = self.texts["30"]
+        src = self.texts["31"]
         for token in (
             r"$\Phi^{-1}\circ\Phi=\id$",
             r"$\Phi\circ\Phi^{-1}=\id$",

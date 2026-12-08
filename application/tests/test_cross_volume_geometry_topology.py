@@ -90,9 +90,9 @@ class CrossVolumeAuditTest(unittest.TestCase):
                  self.report["overlap_candidates"]}
         for item in (
             ("AT-02", "DG-05"), ("AT-03", "DG-06"),
-            ("AT-09", "DG-10"), ("AT-28", "AG-10"),
-            ("AT-28", "AG-09"), ("AT-30", "DG-01"),
-            ("AT-30", "DG-15"), ("AT-30", "DG-16"),
+            ("AT-09", "DG-10"), ("AT-29", "AG-10"),
+            ("AT-29", "AG-09"), ("AT-31", "DG-01"),
+            ("AT-31", "DG-15"), ("AT-31", "DG-16"),
         ):
             self.assertIn(item, pairs)
         for item in self.report["overlap_candidates"]:

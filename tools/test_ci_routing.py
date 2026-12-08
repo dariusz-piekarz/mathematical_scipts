@@ -119,6 +119,19 @@ class RoutingTests(unittest.TestCase):
                      "application/config/ALIASY_PO_SCALENIACH.json", "catalog/iteration_6_chapter_renames.json"]:
             self.assertTrue({"measure-theory-global", "partial-differential-equations-global"}.issubset(self.routes(path)))
 
+    def test_at_renumbering_scope(self):
+        for first in range(17, 30, 2):
+            name = f"algebraic-topology-audit-ch{first:02d}-{first+1:02d}"
+            self.assertIn(f"name: Algebraic topology chapters {first+1}-{first+2} TeX audit",
+                          self.sources[name])
+        self.assertIn("TOP-00..TOP-31", self.sources["algebraic-topology-global-audit"])
+        staging = (WORKFLOWS / "algebraic-topology-global-staging.yml").read_text(encoding="utf-8")
+        self.assertIn("      - at-17-renumbering-staging", staging)
+        self.assertNotIn("      - biblioteka-matematyczna-iteracja-6", staging)
+        self.assertIn("uses: ./.github/workflows/algebraic-topology-global-audit.yml", staging)
+        for name in ("algebraic-topology-staging-check", "algebraic-topology-resolver", "at-integrated-final-gates"):
+            self.assertTrue((WORKFLOWS / f"{name}.yml").is_file())
+
     def test_gate_in_every_checkout(self):
         for name, source in self.sources.items():
             with self.subTest(name=name):
