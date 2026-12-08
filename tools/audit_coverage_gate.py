@@ -26,7 +26,7 @@ LEXICAL = THEORY | {"example", "counterexample"}
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
-def validate(snapshot, raw, manifest, blobs, row):
+def validate(snapshot, raw, manifest, blobs, row, *, verified_preservation=None):
     issues = []
     def issue(code, **details):
         issues.append({"code": code, **details})
@@ -128,6 +128,8 @@ def validate(snapshot, raw, manifest, blobs, row):
     # Each review is tied to the exact unit, whole source blob and declared
     # dependency snapshot. Existing historical exceptions are not inferred.
     shared_reviews = {}
+    reused = []
+    preserved = verified_preservation or {}
     for uid,u in units.items():
         if u["kind"] not in THEORY | EXAMPLES:
             continue
@@ -135,6 +137,17 @@ def validate(snapshot, raw, manifest, blobs, row):
         if not dependencies_ok(deps) or not str(u.get("dependency_scope_reason","")).strip():
             issue("dependency_evidence_unresolved", unit=uid)
         reviews = u.get("reviews", [])
+        original_blob = snapshot["source_blob"]
+        reused_record = preserved.get(uid)
+        if reused_record is not None and not reviews:
+            if (reused_record.get("new_source_blob") != snapshot["source_blob"]
+                    or reused_record.get("unit_sha256") != u["content_sha256"]
+                    or not report_ok(reused_record.get("reconciliation_report"), reused_record.get("reconciliation_report_blob"))):
+                issue("preservation_record_mismatch", unit=uid)
+            else:
+                reviews = reused_record["reviews"]
+                original_blob = reused_record["original_source_blob"]
+                reused.append(uid)
         phases = []
         seen_ids = set()
         for r in reviews:
@@ -148,7 +161,7 @@ def validate(snapshot, raw, manifest, blobs, row):
                     issue("shared_review_identity_inconsistent",unit=uid,review_id=rid)
                 shared_reviews[rid] = identity
             if (r.get("clean") is not True or r.get("unit_sha256") != u["content_sha256"]
-                    or r.get("source_blob") != snapshot["source_blob"]
+                    or r.get("source_blob") != original_blob
                     or r.get("dependency_blobs") != deps
                     or not report_ok(r.get("report"),r.get("report_blob"))):
                 issue("review_evidence_inconsistent",unit=uid,review_id=rid)
@@ -157,7 +170,7 @@ def validate(snapshot, raw, manifest, blobs, row):
             expected = ["stabilization","stabilization","skeptical_confirmation"]
         elif u.get("route") == "direct_e3":
             expected = ["direct_e3_review"]
-            if (u.get("existing_unchanged_source_blob") != snapshot["source_blob"]
+            if uid not in reused and (u.get("existing_unchanged_source_blob") != snapshot["source_blob"]
                     or not report_ok(u.get("direct_e3_eligibility_report"),u.get("direct_e3_eligibility_report_blob"))):
                 issue("direct_e3_eligibility_unverified",unit=uid)
         else:
@@ -176,7 +189,7 @@ def validate(snapshot, raw, manifest, blobs, row):
         if not e["recorded_acceptance"] or e["source_blob_state"] != "same_blob":
             issue("technical_evidence_not_current",dimension=d)
     return {"revision":snapshot["revision"],"path":path,"issues":issues,
-            "mapped_units":len(units),"structural_evidence_complete":not issues,
+            "mapped_units":len(units),"reused_review_units":reused,"structural_evidence_complete":not issues,
             "technical_recorded_evidence":technical,"mathematical_correctness":"not_assessed",
             "dependency_completeness":"not_independently_verified","audit_status_changes":False,
             "limitations":"Validates declared coverage and evidence correspondence only. No PASS or review independence is inferred. Historical evidence is not invalidated."}
