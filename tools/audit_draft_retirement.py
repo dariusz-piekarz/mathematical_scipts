@@ -73,6 +73,10 @@ def inspect(root,base_ref,candidate_ref,req):
     catalog={p:b["id"] for b in docs["catalog"]["books"] for p in b["chapters"]}
     row=next(r for r in build_view(docs,blobs) if r["path"]==target)
     result=inspect_scope(base,candidate,parents,diff,req,assignment,blobs,catalog,row)
+    for p in (draft,target):
+        entry=git(root,"ls-tree","-z",base,"--",p).split(b"\0")[0]
+        if not entry.startswith(b"100644 blob "):
+            raise ValueError("retirement requires regular non-executable TeX files")
     # Verify a real ancestor that first registered the identical target.
     activation=pin(root,req["activation_revision"])
     if subprocess.run(["git","-C",str(root),"merge-base","--is-ancestor",activation,base]).returncode:
