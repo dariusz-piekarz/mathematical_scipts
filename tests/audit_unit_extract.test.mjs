@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { extract, selfTest } from '../tools/audit_unit_extract.mjs';
 import { compare, selfTest as compareSelfTest } from '../tools/audit_unit_compare.mjs';
+import { fromGit, impact, comparisonSeeds, logicalCycles, selfTest as impactSelfTest } from '../tools/audit_unit_impact.mjs';
 
 const root=process.argv[2]??'.';
 const ref=process.argv[3]??'HEAD';
@@ -56,6 +57,12 @@ for(const [path,blob,count] of pilot){
  assert.equal(diff.semantic_coverage,'unverified');
  console.log(JSON.stringify({path,blob,bytes:a.source_bytes,units:a.units.length,diagnostics:a.diagnostics.length,proofs:count,matched:diff.matches.length,candidates:diff.candidates.length,unresolved:diff.unmatched_before.length}));
 }
+const pilotGraph=fromGit(root,ref,pilot.map(x=>x[0]));
+assert.equal(pilotGraph.scope.length,3);
+assert.equal(pilotGraph.dependency_coverage,'unverified');
+assert.ok(pilotGraph.unresolved.some(x=>x.reason==='qualified_resolver_required'));
+assert.ok(pilotGraph.edges.some(x=>x.origin==='literal_reference_candidate'));
+assert.equal(logicalCycles(pilotGraph).absence_does_not_establish_acyclicity,true);
 const temp=mkdtempSync(join(tmpdir(),'atlas-extractor-'));
 try{
  git(temp,'init','-q');
@@ -85,6 +92,12 @@ try{
  assert.equal(diff.candidates[0].basis,'anchored_slot_suggestion');
  assert.equal(diff.candidates[0].content_equal,false);
  assert.equal(diff.outside_context_equal,true);
+ const ga=fromGit(temp,rev,[p]),gb=fromGit(temp,'HEAD',[p]);
+ const seeds=comparisonSeeds(diff,ga,gb);
+ assert.equal(seeds.before.length,1);
+ assert.equal(seeds.after.length,1);
+ assert.equal(impact(gb,seeds.after).review_queue.length,1);
+ assert.equal(impact(gb,seeds.after).automatic_status_changes,false);
  writeFileSync(join(temp,p),old.replace('Zażółć','Inna konwencja'));
  git(temp,'add','.');git(temp,'commit','-qm','context change');
  const ctx=compare(temp,rev,'HEAD',p);
@@ -94,3 +107,4 @@ try{
 }finally{rmSync(temp,{recursive:true,force:true});}
 console.log('Lexical self-tests:',selfTest().length);
 console.log('Comparison self-tests:',compareSelfTest().length);
+console.log('Impact self-tests:',impactSelfTest().length);
