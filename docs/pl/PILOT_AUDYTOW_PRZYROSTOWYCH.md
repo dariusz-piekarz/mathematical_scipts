@@ -1,6 +1,6 @@
 # Pilotaż audytów przyrostowych — instrukcja dla czatów skryptowych
 
-Stan: przygotowanie pilotażu, nie aktywacja na ITER6. Nadrzędne AGENTS.md
+Stan: infrastruktura P0 i rozszerzenie szkiców P3 na ITER6; P1 odebrany wykonawczo; P2 i aktywacja przydziałów nadal otwarte. Nadrzędne AGENTS.md
 §1–7 i §11. Nie modyfikować statusów historycznych tylko z powodu pilotażu.
 Nie wprowadzać nowych przykładów lub zakresów bez uzgodnienia z użytkownikiem.
 
@@ -101,3 +101,67 @@ dla rozdziałów bez map jednostek.
 
 Nie traktować sukcesu testów syntetycznych jako odbioru P1/P2.
 Nie wykonywać dodatkowych pełnych audytów w celu zaliczenia pilotażu.
+
+## 6. Stopniowe wdrożenie bez przerywania prac (08.12.2026)
+
+Infrastruktura podstawowa: 239e1b7f8bd90a93fd903b602a7faf39fc46ca67.
+Rozszerzenie szkiców: 3c2dfc44a668d59253a741fc79151f23e8adaccd,
+CI na gałęzi przygotowawczej 48099914152 PASS. P1: CI 48097497058,
+35/35 odsyłaczy LIE-07 oraz odtwarzalny punkt wznowienia; nie jest to
+odbiór matematyczny. Odbiór P2 przez właściciela nadal niepotwierdzony.
+Symulowany rejestr na audit-assignment-genesis-test-2026-12-08 nigdy
+nie może być scalony do ITER6.
+
+### Właściciele — najbliższe naturalne wznowienie
+
+Nie przerywać stabilizacji ani odbioru technicznego w toku. Przy
+najbliższym rozpoczęciu partii odczytać AGENTS.md i ten dokument, przypiąć
+HEAD, odczytać plan i rejestry oraz zapisać punkt wznowienia. Właściciel
+potwierdza w swoim planie:
+- identyfikator właścicielski (jawna trwała nazwa, nie domniemane ID czatu),
+- dokładne ścieżki aktywne i szkice, przewidywane nowe ścieżki,
+- etap, bloby, raporty i następny krok, zakresy odroczone,
+- czy przydział jest wyłączny, przekazany czy zwolniony; przy konflikcie
+  nie zmieniać zakresu do uzgodnienia z drugim właścicielem.
+
+W pierwszej kolejności pilotaż LIE, następnie DA i AT (szkice i integracja).
+Właściciel stosuje narzędzia odczytowe do następnej rzeczywiście potrzebnej
+partii; nie powtarza zakończonych audytów w celu migracji. Jeśli nie ma
+wykonawczego dostępu do Git/Node/Python, zapisuje ograniczenie i stosuje
+dotychczasową procedurę. Centralny czat nie deklaruje wykonania w innych
+czatach. P2 jest zaliczony dopiero po odczycie rzeczywistego raportu
+właściciela i potwierdzeniu pokrycia, wpływu zmian oraz kosztu pracy.
+LIE-08 został już poddany dalszym odczytom; nie wymaga ich ponowienia.
+Jeśli brak mapy jednostek, wybrać kolejną potrzebną partię w LIE.
+
+### P3: aktywacja rejestru dopiero po uzgodnieniu
+
+Na podstawie potwierdzonych lokalnych deklaracji centralny czat
+przygotowuje propozycję pełnej inicjalizacji z przypiętym HEAD i
+rzeczywistymi zakresami; weryfikuje brak nakładania się ścieżek, obecność
+planów i stan szkiców. Nie zastępuje nieznanego przydziału pustym.
+Zachować rozdział między trwałym przydziałem treści a krótką rezerwacją
+wspólnych rejestrów i katalogu. Zmiana zakresu już istniejącego przydziału
+i zwolnienie szkicu po aktywacji wymagają uzgodnienia; nie wykonywać
+nieatomowego release/acquire podczas równoległej pracy.
+
+Publikować inicjalizację dopiero po potwierdzeniu wszystkich bieżących
+właścicieli i braku rozbieżności HEAD, oddzielnym commitem, bez force.
+Do tego czasu nie traktować nieistniejącego ledger jako blokady
+dotychczasowej procedury §2 AGENTS.md. Mechanizm nie jest serwerowym
+uwierzytelnieniem ani automatycznym nadawaniem statusów.
+
+### P4: kolejność
+
+Po odebraniu P2 i uzgodnieniu P3: LIE -> DA/AT -> pozostałe aktualnie
+pracujące skrypty, następnie skrypty wznawiane później. Odbiory historyczne
+zachować. Formalne bramki per jednostka stosować do zakresu posiadającego
+mapę semantyczną i odpowiednie dowody; dla starszych danych utrzymać
+dotychczasową ścieżkę rozdziałową. Globalne CI, PDF i audyt spójności
+pozostają zgodne z AGENTS.md; nie uruchamiać ich dodatkowo tylko na
+potrzeby wdrożenia.
+
+Pozostaje otwarte: wielokrotne przenoszenie dowodów, zmiany redakcyjne
+o zachowanym znaczeniu, atomowa zmiana zakresu przydziału, pełne rozliczenie
+wycofywania szkiców oraz końcowa ocena użyteczności P2. Nie blokują
+odczytowego użycia narzędzi, ale ograniczają automatyzację.
