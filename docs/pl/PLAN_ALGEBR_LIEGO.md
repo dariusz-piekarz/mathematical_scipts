@@ -189,3 +189,7 @@ TeX niezmieniony, blob ee6d0d9bab3a6159adfc713b98807fda5e1731a3. Druga stabiliza
 ### 06 — sceptyczny odbiór teorii i aktualizacja manifestu
 
 TeX niezmieniony, blob ee6d0d9bab3a6159adfc713b98807fda5e1731a3. Sceptyczny odbiór 6/6 zmienionych dowodów PASS (2+1), pokrycie 7 dowodów i przykładu domknięte merytorycznie; 5/5 zależności zgodnych. Przeliczono 17 wpisów manifestu; jedynie 06 wymagał aktualizacji (21117 bajtów, SHA-256 144a09b7e0f3f974666359e37db5adf7f33166d544aae0941195ce3d4fe0b273). Raport `audits/lie_algebras/2026-12-08-LIE-06-skeptical-theory-review.md`. LIE-04 CI PASS, artefakt 16182381405 do wizualnego odbioru; manifest LIE-05 PASS, bramka oczekuje. Następnie odbiór techniczny bez ponawiania audytów matematycznych. Formalne E3/DG-01 04–06 otwarte.
+
+### 04 — odbiór techniczny i formalny
+
+Źródło 3e2a5f60f2b4a3abffeff8e221013125df8563a9, 5/5 zależności zgodnych na aktualnym i walidowanym commicie. CI 48086933183, 48087185292, 48087184951 PASS. Artefakt 16182381405, revision 88883e1f33035f40e465e415149ee1d05f336db4, PDF 95 stron; fizyczne 33–37 obejrzane, log czysty. Formalne E3 i DG-01 PASS. Raport `audits/lie_algebras/2026-12-08-LIE-04-technical-acceptance.md`. LIE-05 i LIE-06 manifesty oraz bramki terminologiczne PASS; kompilacja i PDF aktualnych wersji otwarte. Globalne bramki odrębne; zwalniamy przydział 04.
