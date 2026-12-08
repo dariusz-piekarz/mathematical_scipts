@@ -178,3 +178,6 @@ Blob 104f2416f320301c88e2d7efff59252e5d868622, poprzedni 4cf731c2582a62e80a1f077
 
 ## AT-34 — szkic sekcji 7 (08.12.2026)
 Blob f33855ad625266efe6a3307baa0a085dc3072d88, poprzedni 104f2416f320301c88e2d7efff59252e5d868622, [raport](../../audits/algebraic_topology/2026-12-08-AT-34-draft-04.md). Szkic teorii 7/7, 51 etykiet, 22 dowodów. Sekcje 1–6 identyczne. Uzupełniono lokalne współczynniki i zgodność iloczynu na BG. Bez integracji, CI/PDF i zmian rejestrów. Następnie audyt naprawczy sekcji 1–2, inwentaryzacja jednostek i argumentów poza proof; potem kolejne partie audytu. Właściciel szkicu AT-34; pozostałe zakresy bez zmian.
+
+## AT-34 — audyt naprawczy sekcji 1–2 (08.12.2026)
+Blob 109a3c9f18578dda5e336425a3efd25226ce3ba7, poprzedni f33855ad625266efe6a3307baa0a085dc3072d88. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-repair-01-sections-01-02.md). Pięć dowodów i wszystkie definicje/uwagi sekcji 1–2 odczytane, 18 lokalnych podmian; sekcje 3–7 bez zmian. Audyt naprawczy 2/7, stabilizacja 0/7; bez CI, integracji i statusów. Następnie sekcje 3–4.
