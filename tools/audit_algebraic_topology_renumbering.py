@@ -65,7 +65,8 @@ def post_cutover(plan, book, out):
                 "catalog/global_detail_audit.json", "catalog/global_library_inventory.json"):
         item = next(b for b in js(rel)["books"] if b.get("id") == "algebraic_topology")
         regpaths = [r if isinstance(r, str) else r["path"] for r in item["chapters"]]
-        assert regpaths == paths, rel
+        # Evidence registries are keyed by stable source path, not display position.
+        assert len(regpaths) == len(paths) and set(regpaths) == set(paths), rel
         registers[rel] = len(regpaths)
     qualified = 0
     for path in Path("chapters/pl").rglob("*.tex"):

@@ -57,9 +57,11 @@ def chapter_sequence_errors(root: Path, paths: list[str], minimum: int = 32) -> 
     if any(Path(p).parent != directory or
            not re.fullmatch(r"\d{2,}-.+\.tex", Path(p).name) for p in paths):
         errors.append("Invalid AT chapter path")
-    if [Path(p).name.split("-", 1)[0] for p in paths] != [
-            f"{i:02}" for i in range(len(paths))]:
-        errors.append("AT catalogue numbering must be consecutive from TOP-00")
+    ids = [Path(p).name.split("-", 1)[0] for p in paths]
+    # TOP-31 is a stable identifier for appendix A, not its display position.
+    expected_ids = [f"{i:02}" for i in range(len(paths)) if i != 31] + ["31"]
+    if ids != expected_ids:
+        errors.append("AT catalogue must contain consecutive stable IDs with TOP-31 last")
     disk = {p.relative_to(root).as_posix()
             for p in (root / directory).glob("*.tex") if p.is_file()}
     if set(paths) != disk:
@@ -85,6 +87,11 @@ def scan(root: Path = ROOT) -> dict:
     errors.extend(chapter_sequence_errors(root, expected))
     if actual != planned:
         errors.append("Actual book inputs differ from catalog ordering (including TOP-00)")
+    appendix = list(re.finditer(r"\\appendix\b", book))
+    input_matches = list(INPUT.finditer(book))
+    if (len(appendix) != 1 or len(input_matches) < 2 or
+            not input_matches[-2].end() <= appendix[0].start() < input_matches[-1].start()):
+        errors.append("AT appendix must start exactly once, immediately before the final chapter input")
     if book.count(r"\begin{document}") != 1 or book.count(r"\end{document}") != 1:
         errors.append("Malformed book document environment")
     if book.count(r"\tableofcontents") != 1:
@@ -155,8 +162,8 @@ def scan(root: Path = ROOT) -> dict:
                 shared.add(child.relative_to(root).as_posix())
             visit(child,chapter,depth+1)
 
-    for chapter,path in enumerate(planned):
-        visit(path,f"{chapter:02}")
+    for source, path in zip(expected, planned):
+        visit(path, Path(source).name.split("-", 1)[0])
     for key,locations in labels.items():
         if len(locations)>1:
             errors.append(f"Duplicate label {key}: {locations}")
