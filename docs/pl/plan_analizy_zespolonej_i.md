@@ -169,3 +169,6 @@ Na polecenie użytkownika podstawowym punktem odniesienia odtąd jest Z. Błocki
 
 ### 08.12.2026 — AZ I, drugi przegląd pokrycia Błockiego
 Rozdziały 1–2 wykładu (s. 1–8) rozliczono wobec AM1-05/19 i AZ1-01–03. AZ1-02: cztery dodatkowe wyniki (formy dz/dbar z, sprzężenie, lokalna odwrotność C¹, reguła krzywej), blob 37ebc924caed3c015fecd07dc389f352a1c85267, test dostosowany. Raport audits/complex_analysis_i/2026-12-08-AZ1-blocki-coverage-02.md. Następnie uzupełnienie AZ1-03 o brakujące własności wykładniczej i notację argumentu, rozliczenie właściciela ZTA; 2+1 wyłącznie nowych jednostek. Proponowana kolejność rdzenia zgodna z wykładem, bez renumeracji przed uzgodnieniem. AZ1-04 nadal wstrzymany; przydział celowanych uzupełnień AZ1-02/03.
+
+### 08.12.2026 — AZ1-03, pokrycie wykładu Błockiego
+Uzupełniono geometrię i sprzężenie wykładniczej, charakterystykę różniczkową oraz arg/Arg na C_* z konwencją [-π,π); gałąź na D jako ograniczenie. fd13d048fb4b02671de502a11d63c3d855d746af → 53fecafcd04559381c4ba8e535d43129f04918e1, test rozdziela 21 historycznych etykiet i 3 nowe. Raport audits/complex_analysis_i/2026-12-08-AZ1-03-blocki-alignment-01.md. ZTA i lemat d'Alemberta nadal wymagają rozliczenia właściciela; nie przyznano pełnego pokrycia. Następnie ustalenie ZTA, stabilizacja 2+1 tylko nowych jednostek AZ1-02/03, odbiór techniczny; AZ1-04 nadal wstrzymany.

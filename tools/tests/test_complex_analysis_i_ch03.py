@@ -43,6 +43,7 @@ EXPECTED = [
     "ma2:fig:inverse-cuts",
     "ma2:thm:principal-arcosh"
 ]
+NEW_LABELS = ["az1:cor:exp-geometry","az1:cor:exp-ode","az1:def:principal-argument"]
 
 def parse(path):
     return parse_document((ROOT / path).read_text(encoding="utf-8"), path)
@@ -66,16 +67,16 @@ class ComplexElementaryAcceptance(unittest.TestCase):
         docs = [parse(p) for p in [CHAPTER] + DEPS]
         doc = docs[0]
         self.assertEqual(doc.id, "AZ1-03")
-        self.assertEqual(len(doc.labels), 21)
-        self.assertEqual({label.name for label in doc.labels}, set(EXPECTED))
+        self.assertEqual(len(doc.labels), 24)
+        self.assertEqual({label.name for label in doc.labels}, set(EXPECTED + NEW_LABELS))
         self.assertEqual({label.name for label in parse(ARCHIVE).labels}, set(EXPECTED))
         owners = [Owner(d.id, label.name, label.entity_id)
                   for d in docs for label in d.labels]
         qualified = [ref for ref in doc.references if ref.command == "atlasref"]
         local = [ref for ref in doc.references if ref.command != "atlasref"]
-        self.assertEqual(len(qualified), 29)
-        self.assertEqual(len({ref.target for ref in qualified}), 17)
-        self.assertEqual(len(local), 20)
+        self.assertEqual(len(qualified), 33)
+        self.assertEqual(len({ref.target for ref in qualified}), 19)
+        self.assertEqual(len(local), 22)
         for ref in qualified:
             with self.subTest(target=ref.target):
                 result = resolve(doc.id, ref.target, owners)
@@ -87,7 +88,7 @@ class ComplexElementaryAcceptance(unittest.TestCase):
                 self.assertIsNotNone(result.owner)
                 self.assertEqual(result.owner.document_id, doc.id)
         for d in docs[1:]:
-            self.assertFalse(set(EXPECTED) & {label.name for label in d.labels}, d.id)
+            self.assertFalse(set(EXPECTED + NEW_LABELS) & {label.name for label in d.labels}, d.id)
 
     def test_candidate_alias_contract_not_production_configuration(self):
         docs = [parse(p) for p in [CHAPTER] + DEPS]

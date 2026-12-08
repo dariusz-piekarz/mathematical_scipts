@@ -1,0 +1,13 @@
+# AZ1-03 — pokrycie wykładu Błockiego, funkcja wykładnicza i argument
+Wejście 1ca6896020b9ed446ee68ed6c43834938087fc22, ITER6 97ebb1c19ed2af53bb451896156f2f65b476f7e4. Wykład Z. Błockiego, Funkcje analityczne (UJ 2007), https://gamma.im.uj.edu.pl/~blocki/publ/ln/fan_teor.pdf, s. 1–3, sprawdzone obrazy stron PDF. Zgodnie z konwencją autora Arg na C_* przyjmuje wartości w [-π,π), a nie w (-π,π]; na D=C\(-∞,0] oba standardowe wybory pokrywają się. 
+
+| Jednostka | R3 | S3 | Zakres |
+|---|---|---|---|
+| az1:cor:exp-geometry i dowód | PASS | PASS | Sprzężenie, obrazy obu pełnych prostych, różnowartościowość i okresowość; parametry rzeczywiste, półprosta bez 0. |
+| az1:cor:exp-ode i dowód | PASS | PASS | Rzeczywista zmienna i dowolne λ, przypadek λ=0 też objęty; holomorficzna wersja na obszarze z dowolnymi p,c. Reguła krzywej i wniosek o zerowej pochodnej z AZ1-02. |
+| az1:def:principal-argument i uwaga | PASS | PASS | C_* jawne, jednoznaczna wartość na przedziale półotwartym, arg z jest zbiorem; ujemna półoś i nieciągłość wykazane ciągiem. |
+| ma2:thm:principal-log (jedno zdanie) | PASS | PASS | Wskazano ograniczenie globalnej funkcji Arg do D; wcześniejszy dowód i wzór pozostają identyczne. |
+
+Kontrola naprawcza punktowa; nie jest stabilizacją. Stare źródło fd13d048fb4b02671de502a11d63c3d855d746af, nowe 53fecafcd04559381c4ba8e535d43129f04918e1. Po usunięciu dwóch wstawień i przywróceniu zdania o Arg otrzymujemy dokładnie poprzednie źródło. 24 etykiet, 22 lokalnych i 33 kwalifikowanych wystąpień (19 różnych). Test rozróżnia 21 etykiet historycznych od 3 nowych; aliasy proponowane wyłącznie dla historycznych, bez zmian archiwum. Test nieodebrany wykonawczo. Bez powtarzania dotychczasowych dowodów. 
+
+ZTA: sprawdzono AA-11, AA-19, TG-01, TG-05, AM1-04/05/15/19 (przypięte źródła); nie znaleziono jawnego dowodu ZTA ani lematu d'Alemberta w tych odczytach. Nie dowodzi to nieobecności w całym repozytorium i archiwach. Wykład Błockiego s. 2–3 ma elementarny dowód przed rachunkiem całkowym. Zatem pozostaje rozliczyć pełniej właściciela i w razie braku umieścić dowód elementarny w AZ1-03, a w AZ1-10 odsyłacz i ewentualnie odrębne zastosowanie Liouville'a bez ponownego dowodu kanonicznego. Nie zadeklarowano pełnego pokrycia. Odbiór 2+1 nowych jednostek AZ1-02/03 i techniczny CI/PDF otwarte. Nie zlecano dodatkowego CI poza automatycznym wyzwalaczem zmian strukturalnych. ITER6 niezmieniony.
