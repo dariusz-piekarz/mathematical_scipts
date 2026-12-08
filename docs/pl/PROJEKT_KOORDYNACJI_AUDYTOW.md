@@ -49,7 +49,8 @@ zwalnia przydziału. Identyfikator sesji nie jest uwierzytelnieniem.
 
 To mechanizm kooperacyjny. Nie chroni przed klientem omijającym
 procedurę; nie ma jeszcze obowiązkowej bramki serwerowej, sprawdzania
-autentyczności właściciela ani automatycznego porównania diffu commitu.
+autentyczności właściciela. Porównanie rzeczywistego diffu przygotowano
+w narzędziu audit_publication.mjs; jego odbiór wykonawczy jest otwarty.
 Nie zmienia statusów audytowych.
 
 ## Warunki aktywacji
@@ -61,3 +62,20 @@ Nie zmienia statusów audytowych.
 - uzgodnić obsługę plików wspólnych i migracji;
 - dopiero potem utworzyć rzeczywisty rejestr, z przydziałami, nie pusty,
   i włączyć mechanizm w instrukcje czatów.
+
+## Kontrola przygotowanego commitu (08.12.2026)
+
+Narzędzie tools/audit_publication.mjs ma dwa tryby: content i ledger.
+Wywołanie: node tools/audit_publication.mjs content|ledger ROOT BASE CANDIDATE REQUEST_JSON.
+Oba tryby wymagają dokładnie jednego rodzica równego BASE. Content odczytuje
+surowy diff Git bez rozpoznawania przeniesień, porównuje rzeczywiste ścieżki
+z deklaracją, sprawdza poprzednie bloby i przydział. Usunięcia, zmiany trybu,
+pliki nieregularne i zmiany właściciela katalogowego wymagają osobnego
+uzgodnienia migracji. Dodany rozdział musi mieć przydział i wpis w katalogu.
+Ledger wymaga wyłącznie zmiany rejestru przydziałów i zgodności z obliczoną
+propozycją. Żaden tryb nie wykonuje push ani nie nadaje uprawnienia do zapisu.
+Testy obejmują dwa konkurencyjne commity i zwykły push do tymczasowego
+lokalnego repozytorium bare. Odrębny test zdalnej publikacji GitHub i bramka
+serwerowa pozostają otwarte. Rezerwacja nowych raportów poza rozdziałami
+oraz szczegółowa kontrola zmian wspólnych rejestrów wymagają rozszerzenia
+modelu przed produkcyjnym wdrożeniem.
