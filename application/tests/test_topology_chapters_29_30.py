@@ -59,6 +59,10 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
         expected = sorted(p.name for p in AT.glob("[0-9][0-9]-*.tex")
                           if not p.name.startswith("31-"))
         self.assertEqual(main_inputs, expected)
+        # AT-31 is reserved for the appendix; skip its Arabic number.
+        if any(p.startswith("32-") for p in main_inputs):
+            self.assertRegex(main, r"(?m)^\\setcounter\{chapter\}\{31\}\s*\n\\input\{\.\./\.\./chapters/pl/algebraic_topology/32-")
+            self.assertEqual(len(re.findall(r"(?m)^\\setcounter\{chapter\}", main)), 1)
         self.assertEqual(appendix_inputs, [self.paths[-1].name])
         self.assertEqual(main_inputs + appendix_inputs,
                          [Path(p).name for p in next(
