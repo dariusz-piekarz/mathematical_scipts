@@ -181,3 +181,7 @@ Odczytano sześć raportów AA-61. Źródło wejściowe identyczne z historyczni
 ### 06 — pierwsza stabilizacja celowana
 
 TeX niezmieniony, blob ee6d0d9bab3a6159adfc713b98807fda5e1731a3. Pierwsza stabilizacja 6/6 zmienionych dowodów PASS (1/2+1); zachowany dowód i przykład identyczne z odebranym AA-61, integracja zgodna, sceptyczne uzgodnienie otwarte. 5/5 zależności zgodnych. Raport `audits/lie_algebras/2026-12-08-LIE-06-targeted-stabilization-01.md`. Następnie druga stabilizacja i sceptyczne domknięcie pokrycia historycznego. CI 04–05 oczekuje, manifest 06 i formalne E3/DG-01 otwarte.
+
+### 06 — druga stabilizacja i domknięcie pokrycia historycznego
+
+TeX niezmieniony, blob ee6d0d9bab3a6159adfc713b98807fda5e1731a3. Druga stabilizacja 6/6 zmienionych dowodów PASS (2/2); sceptyczne uzgodnienie zachowanego dowodu i przykładu 2/2 PASS; 5/5 zależności zgodnych. Raport `audits/lie_algebras/2026-12-08-LIE-06-targeted-stabilization-02.md`. Następnie odrębny sceptyczny odbiór sześciu zmienionych dowodów, manifest i odbiór techniczny. Kompilacja 04 w toku, manifest 05 PASS; pozostałe bramki i formalne E3/DG-01 otwarte.
