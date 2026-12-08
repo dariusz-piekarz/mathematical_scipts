@@ -209,3 +209,7 @@ TeX niezmieniony, blob a8dbca79570b44f821b61bdb22aeb4be0500eb20. Dowody 2,4,7 st
 ### 07 — domknięcie stabilizacji 2/2 i częściowy sceptyczny odbiór
 
 TeX niezmieniony, blob a8dbca79570b44f821b61bdb22aeb4be0500eb20. Dowody 3,6 drugi czysty odczyt PASS; wszystkie 5 zmienionych dowodów po 2/2. Odrębny sceptyczny odbiór 2,4,7 PASS (3/5). Przykład 1+1 i pokrycie historyczne 3/3 zachowane, 6/6 zależności zgodnych. Raport `audits/lie_algebras/2026-12-08-LIE-07-targeted-stabilization-03.md`. Następnie odrębny sceptyczny odbiór 3,6 i manifest. CI 05–06 w toku, formalne E3/DG-01 otwarte.
+
+### 07 — końcowy sceptyczny odbiór i manifest
+
+TeX niezmieniony, blob a8dbca79570b44f821b61bdb22aeb4be0500eb20. Odrębny sceptyczny odbiór 3,6 PASS; wszystkie 5 zmienionych dowodów po 2+1, 3 zachowane dowody i przykład 1+1 odebrane. Pokrycie 8/8 dowodów i 1/1 przykładu domknięte merytorycznie. Przeliczono 17 wpisów manifestu; jedynie 07 wymagał aktualizacji (24596 bajtów, SHA-256 a66fe6744a394396682f4c2d1f92e1e08744378d334d86138ed35862620fea37). Raport `audits/lie_algebras/2026-12-08-LIE-07-skeptical-theory-review.md`. Wspólny CI 05–06 w toku; formalne E3/DG-01 otwarte. Następnie odbiór techniczny 05–06 lub przegląd LIE-08 podczas oczekiwania.
