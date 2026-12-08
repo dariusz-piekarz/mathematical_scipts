@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { extract } from './audit_unit_extract.mjs';
 
-function buildGraph(snapshots, confirmed=[]){
+function buildGraph(snapshots, confirmed=[], bridge=null){
  const nodes=[], edges=[], unresolved=[], diagnostics=[], labels=new Map(), byId=new Map(), contexts=new Map();
  if(!snapshots.length)throw Error("empty snapshot scope");
  const revision=snapshots[0].revision, version=snapshots[0].parser_version;
@@ -34,9 +34,31 @@ function buildGraph(snapshots, confirmed=[]){
    labels.get(cmd.value).push(owner);
   }
  }
+ const canonical=new Map();
+ if(bridge!==null){
+  if(bridge.revision!==revision||bridge.parser_version!==version||
+     JSON.stringify([...bridge.scope].sort())!==JSON.stringify([...contexts.keys()].sort()))
+    throw Error("resolver bridge snapshot mismatch");
+  for(const d of bridge.decisions){
+    const c=byId.get(contexts.get(d.path));
+    if(!c||c.source_blob!==d.source_blob)throw Error("resolver source mismatch");
+    const k=JSON.stringify([d.path,d.offset_bytes,d.command,d.target]);
+    if(canonical.has(k))throw Error("duplicate resolver decision");
+    if(d.to!==null&&(!byId.has(d.to)||d.reason!=="canonical_reference_candidate"))
+      throw Error("invalid resolver target");
+    canonical.set(k,d);
+  }
+ }
  for(const s of snapshots)for(const cmd of s.commands.filter(c=>c.command!=="label")){
   const from=cmd.owner??contexts.get(s.path);
   if(!byId.has(from)||byId.get(from).path!==s.path)throw Error("invalid reference owner");
+  if(bridge!==null){
+   const k=JSON.stringify([s.path,cmd.range_bytes[0],cmd.command,cmd.value]);
+   const d=canonical.get(k);
+   if(d?.to)edges.push({from,to:d.to,type:"unknown",origin:"canonical_reference_candidate",target:cmd.value,canonical_status:d.canonical_status});
+   else unresolved.push({from,target:cmd.value,command:cmd.command,reason:d?.reason??"missing_canonical_decision"});
+   continue;
+  }
   const targets=labels.get(cmd.value)??[];
   // Qualified targets require the Atlas resolver, not suffix matching.
   if(cmd.command==="atlasref"||targets.length!==1){
@@ -52,7 +74,7 @@ function buildGraph(snapshots, confirmed=[]){
   edges.push({from:e.from,to:e.to,type:e.type,origin:"supplied_typed_evidence",evidence:e.evidence});
  }
  // A reviewed typed edge does not silently erase separately found candidate edges.
- return {revision,parser_version:version,nodes,edges,unresolved,diagnostics,scope:[...contexts.keys()],dependency_coverage:"unverified",limitations:"Supplied chapters only. Literal references and containment are candidates. Typed evidence is supplied, not independently verified. Qualified aliases and implicit dependencies require resolution."};
+ return {revision,parser_version:version,nodes,edges,unresolved,diagnostics,scope:[...contexts.keys()],resolver_mode:bridge===null?"literal_candidates":"canonical_bridge",registry_evidence:bridge?.registry_evidence??null,dependency_coverage:"unverified",limitations:"Supplied chapters only. Literal references and containment are candidates. Typed evidence is supplied, not independently verified. Qualified aliases and implicit dependencies require resolution."};
 }
 
 function impact(graph,seeds){
@@ -183,13 +205,22 @@ function selfTest(){
  check("changed context seeded in both revisions",seedPair.before.some(x=>x.id==="context:a")&&seedPair.after.some(x=>x.id==="context:a"));
  rejected=false;try{comparisonSeeds({...diff,after:{...diff.after,blob:"bad"}},oldGraph,newGraph);}catch{rejected=true;}
  check("comparison source mismatch rejected",rejected);
+ const canonicalSource=s("a",[u("A"),u("B")],[{...r("OLD-01::x","B","atlasref"),range_bytes:[10,20]}]);
+ const bridge={revision:"r",parser_version:"p",scope:["a"],decisions:[{path:"a",source_blob:"b",offset_bytes:10,command:"atlasref",target:"OLD-01::x",to:"A",reason:"canonical_reference_candidate",canonical_status:"alias_resolved"}]};
+ const bridged=buildGraph([canonicalSource],[],bridge);
+ check("canonical alias is candidate not proof",bridged.edges.some(e=>e.from==="B"&&e.to==="A"&&e.type==="unknown"&&e.origin==="canonical_reference_candidate"));
+ check("missing bridge decision unresolved",buildGraph([canonicalSource],[],{...bridge,decisions:[]}).unresolved[0].reason==="missing_canonical_decision");
+ rejected=false;try{buildGraph([canonicalSource],[],{...bridge,revision:"old"});}catch{rejected=true;}
+ check("stale resolver snapshot rejected",rejected);
+ rejected=false;try{buildGraph([canonicalSource],[],{...bridge,decisions:[{...bridge.decisions[0],source_blob:"bad"}]});}catch{rejected=true;}
+ check("resolver blob mismatch rejected",rejected);
  check("determinism",JSON.stringify(impact(g,[{id:"A",mode:"mathematical"}]))===JSON.stringify(out));
  return cases;
 }
 
-export function fromGit(root,ref,paths,confirmed=[]){
+export function fromGit(root,ref,paths,confirmed=[],bridge=null){
  const revision=execFileSync('git',['-C',root,'rev-parse','--verify','--end-of-options',ref+'^{commit}']).toString().trim();
- return buildGraph(paths.map(path=>extract(root,revision,path)),confirmed);
+ return buildGraph(paths.map(path=>extract(root,revision,path)),confirmed,bridge);
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
  try{
@@ -197,10 +228,10 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
   if(args.length===1&&args[0]==='--self-test'){
    const cases=selfTest();console.log(JSON.stringify({passed:cases.length,cases},null,2));
   }else{
-   if(args.length<3||args.length>4)throw Error('usage: node tools/audit_unit_impact.mjs ROOT REF REQUEST_JSON [EDGES_JSON] | --self-test');
-   const [root,ref,requestFile,edgesFile]=args;
+   if(args.length<3||args.length>5)throw Error('usage: node tools/audit_unit_impact.mjs ROOT REF REQUEST_JSON [EDGES_JSON|-] [BRIDGE_JSON] | --self-test');
+   const [root,ref,requestFile,edgesFile,bridgeFile]=args;
    const request=JSON.parse(readFileSync(requestFile,'utf8'));
-   const graph=fromGit(root,ref,request.paths,edgesFile?JSON.parse(readFileSync(edgesFile,'utf8')):[]);
+   const graph=fromGit(root,ref,request.paths,edgesFile&&edgesFile!=='-'?JSON.parse(readFileSync(edgesFile,'utf8')):[],bridgeFile?JSON.parse(readFileSync(bridgeFile,'utf8')):null);
    console.log(JSON.stringify({graph,impact:impact(graph,request.seeds??[]),logical_cycles:logicalCycles(graph)},null,2));
   }
  }catch(e){console.error('audit_unit_impact: '+e.message);process.exitCode=2;}
