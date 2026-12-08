@@ -245,3 +245,7 @@ Odczytano cztery raporty AA-64, identyczność treści z historycznie odebranym 
 ### 09 — audyt naprawczy
 
 20 lokalnych zamian, 4 zmienione dowody, 1 zachowany, 2 doprecyzowane przykłady. Blob 689ff3ea47b3658773453b1d1638d2d2a0877419; 9 zachowanych etykiet, 22/22 celów LaTeX, środowiska zrównoważone. Raport `audits/lie_algebras/2026-12-08-LIE-09-repair-and-historical-coverage.md`. Historyczne regresje zachowane. Stabilizacja 2+1 i przykłady 1+1 otwarte, manifest do aktualizacji. Aktywny przydział 09 w kolejce 01–17; 18 wstrzymany. Następnie pierwsza stabilizacja i uzgodnienie zachowanego dowodu. Formalne E3/DG-01 oraz CI/PDF otwarte.
+
+### 09 — pierwsza stabilizacja celowana
+
+TeX niezmieniony, blob 689ff3ea47b3658773453b1d1638d2d2a0877419. Pierwszy czysty odczyt 4/4 zmienionych dowodów i pozostałych zmienionych jednostek PASS (1/2); 2/2 przykładów pierwszy odbiór PASS. Zachowany dowód zgodny z AA-64, integracja PASS, sceptyczne uzgodnienie otwarte. 4/4 bezpośrednie zależności zgodne. Raport `audits/lie_algebras/2026-12-08-LIE-09-targeted-stabilization-01.md`. Starszy wspólny CI 05–06 48093143952 PASS; aktualne CI/PDF i manifest 09 oraz formalne E3/DG-01 otwarte. Następnie druga stabilizacja, sceptyczny odbiór przykładów i zachowanego dowodu.
