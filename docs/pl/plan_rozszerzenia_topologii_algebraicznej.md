@@ -175,3 +175,6 @@ Blob 4cf731c2582a62e80a1f07737774a6c22d084baa, poprzedni 0cc1fdb283208de7a887bcd
 
 ## AT-34 — szkic sekcji 5–6 (08.12.2026)
 Blob 104f2416f320301c88e2d7efff59252e5d868622, poprzedni 4cf731c2582a62e80a1f07737774a6c22d084baa, [raport](../../audits/algebraic_topology/2026-12-08-AT-34-draft-03.md). Szkic 6/7, 42 etykiet, 19 dowodów. Sekcje 1–4 identyczne. Weibel 6.8.2–6.8.3 sprawdzono źródłowo; LHS jawny wynik zewnętrzny. Bez integracji, CI/PDF i zmian rejestrów. Następnie sekcja 7 i audyt naprawczy. Właściciel szkicu AT-34; pozostałe zakresy bez zmian.
+
+## AT-34 — szkic sekcji 7 (08.12.2026)
+Blob f33855ad625266efe6a3307baa0a085dc3072d88, poprzedni 104f2416f320301c88e2d7efff59252e5d868622, [raport](../../audits/algebraic_topology/2026-12-08-AT-34-draft-04.md). Szkic teorii 7/7, 51 etykiet, 22 dowodów. Sekcje 1–6 identyczne. Uzupełniono lokalne współczynniki i zgodność iloczynu na BG. Bez integracji, CI/PDF i zmian rejestrów. Następnie audyt naprawczy sekcji 1–2, inwentaryzacja jednostek i argumentów poza proof; potem kolejne partie audytu. Właściciel szkicu AT-34; pozostałe zakresy bez zmian.
