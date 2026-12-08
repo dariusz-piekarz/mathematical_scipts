@@ -91,6 +91,11 @@ Zasady przyjęte 21 listopada 2026 r. Obowiązują przy opracowywaniu **wszystki
 - Angielskie *companion matrix* nazywamy wyłącznie **macierzą stowarzyszoną wielomianu** (liczba mnoga: „macierze stowarzyszone”). Nie używamy nazwy „macierz towarzysząca” ani jej odmian dla tego pojęcia.
 - Zasada obowiązuje globalnie w skryptach, nagłówkach, podpisach, indeksach, planach i kolejnych audytach. Zachowujemy stabilne etykiety, odsyłacze, angielskie identyfikatory oraz historyczne raporty. Inne znaczenia słowa „towarzyszący” nie podlegają zamianie.
 
+## Liniowość względem ciała skalarów
+
+- Stosujemy **$\\mathbb C$-liniowy** i **$\\mathbb R$-liniowy** oraz odpowiednie odmiany: $\\mathbb C$-liniowa, $\\mathbb C$-liniowość, $\\mathbb R$-liniowa, $\\mathbb R$-liniowość. W źródłach LaTeX z ustalonymi makrami zapisujemy odpowiednio `$\\C$-liniowy` i `$\\R$-liniowy`.
+- Nie stosujemy form „zespolonoliniowy”, „rzeczywistoliniowy” ani „zespolona liniowość”, „rzeczywista liniowość” jako nazw liniowości względem tych ciał. Analogicznie zapisujemy $\\mathbb R$-dwuliniowy, gdy istotne jest ciało skalarów. Nie zmieniamy odrębnych pojęć pochodnej zespolonej, różniczki rzeczywistej, różniczkowalności ani antyliniowości. Zachowujemy stabilne etykiety, odsyłacze i historyczne raporty.
+
 ## Audyty
 
 W każdym audycie sprawdzamy konsekwentnie te terminy w treści, twierdzeniach, przykładach, podpisach rysunków i komentarzach LaTeX, bez naruszania historycznych etykiet odsyłaczy. Terminologia nie może zmieniać poprawnego znaczenia matematycznego.
