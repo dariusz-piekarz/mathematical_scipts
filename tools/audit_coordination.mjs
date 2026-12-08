@@ -6,6 +6,26 @@ import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 const LEDGER='catalog/work_assignments.json';
 
+// Only explicit book-owned draft namespaces, not archives or other sources.
+function draftPath(p,book){
+ return typeof p==="string"&&p.endsWith(".tex")&&
+  (p.startsWith("drafts/pl/"+book+"/")||p.startsWith("sources/pl/"+book+"_candidate/"))&&
+  p.split("/").length===4;
+}
+function draftLike(p){return /^(drafts|sources)\/pl\/.*\.tex$/.test(p);}
+function validActivation(a,snapshot){
+ const pairs=a.activations??[];
+ if(!Array.isArray(pairs))throw Error("invalid activations");
+ const sources=new Set(),targets=new Set();
+ for(const x of pairs){
+  if(!x||!a.drafts?.includes(x.draft)||!a.new_chapters.includes(x.target)||
+     !x.target.startsWith("chapters/pl/"+a.book+"/")||
+     !a.files.includes("catalog/books.json")||
+     typeof x.draft_blob!=="string"||!x.draft_blob||
+     sources.has(x.draft)||targets.has(x.target))throw Error("invalid activation pair");
+  sources.add(x.draft);targets.add(x.target);
+ }
+}
 function validateState(state,snapshot){
  if(state.schema_version!==1||!Array.isArray(state.active)||!Number.isSafeInteger(state.generation)||state.generation<0)throw Error("invalid state");
  const ids=new Set(),paths=new Set();
@@ -14,7 +34,7 @@ function validateState(state,snapshot){
      typeof a.book!=="string"||!a.book.trim()||ids.has(a.id)||!Array.isArray(a.paths)||!a.paths.length)throw Error("invalid active assignment");
   ids.add(a.id);
   if(![a.chapters,a.new_chapters,a.files].every(Array.isArray)||
-     JSON.stringify([...a.paths].sort())!==JSON.stringify([...a.chapters,...a.new_chapters,...a.files,...(a.new_reports??[])].sort())||
+     JSON.stringify([...a.paths].sort())!==JSON.stringify([...a.chapters,...a.new_chapters,...a.files,...(a.new_reports??[]),...(a.drafts??[]),...(a.new_drafts??[])].sort())||
      !a.files.includes(a.plan))throw Error("invalid active scope classification");
   for(const p of a.paths){
    if(typeof p!=="string"||!p||p.startsWith("/")||p.includes("\\")||p.split("/").some(s=>!s||s==="."||s==="..")||p.startsWith(".git/")||p===snapshot.ledger_path||paths.has(p))throw Error("overlapping or invalid active scope");
@@ -23,7 +43,10 @@ function validateState(state,snapshot){
   if(a.book!=="infrastructure"&&!snapshot.books.includes(a.book))throw Error("unknown active book");
   if(a.book==="infrastructure"&&(a.chapters.length||a.new_chapters.length))throw Error("invalid infrastructure scope");
   if(!Array.isArray(a.new_reports??[])||(a.new_reports??[]).some(p=>!p.startsWith("audits/"+a.book+"/")||!p.endsWith(".md")))throw Error("invalid report scope");
-  if(a.files.some(p=>p.startsWith("chapters/pl/")))throw Error("chapter disguised as extra file");
+  if(![a.drafts??[],a.new_drafts??[]].every(Array.isArray)||
+    [...(a.drafts??[]),...(a.new_drafts??[])].some(p=>a.book==="infrastructure"||!draftPath(p,a.book)))throw Error("invalid draft scope");
+  if(a.files.some(p=>p.startsWith("chapters/pl/")||draftLike(p)))throw Error("chapter or draft disguised as extra file");
+  validActivation(a,snapshot);
  }
 }
 function transition(state, request, snapshot){
@@ -54,16 +77,23 @@ function transition(state, request, snapshot){
   const newPaths=list(request.new_chapters??[],"new chapters");
   const extra=list(request.files??[],"files");
   const reports=list(request.new_reports??[],"new reports");
-  const all=[...chapters,...newPaths,...extra,...reports].sort();
+  const drafts=list(request.drafts??[],"drafts");
+  const newDrafts=list(request.new_drafts??[],"new drafts");
+  const all=[...chapters,...newPaths,...extra,...reports,...drafts,...newDrafts].sort();
   if(!all.length||new Set(all).size!==all.length)fail("empty or duplicate scope");
   if(book!=="infrastructure"&&!snapshot.books.includes(book))fail("unknown book");
   if(book==="infrastructure"&&(chapters.length||newPaths.length))fail("infrastructure cannot own chapter content");
   for(const p of chapters)if(snapshot.chapter_owners[p]!==book)fail("wrong chapter owner "+p);
   for(const p of newPaths)if(!/^chapters\/pl\/[^/]+\/[^/]+\.tex$/.test(p)||Object.hasOwn(snapshot.blobs,p)||Object.hasOwn(snapshot.chapter_owners,p))fail("new chapter already exists or invalid "+p);
   for(const p of reports)if(!p.startsWith("audits/"+book+"/")||!p.endsWith(".md")||Object.hasOwn(snapshot.blobs,p))fail("invalid new report "+p);
-  for(const p of extra)if(p.startsWith("chapters/pl/")||p===reserved||!Object.hasOwn(snapshot.blobs,p))fail("invalid existing extra file "+p);
+  for(const p of drafts)if(book==="infrastructure"||!draftPath(p,book)||!Object.hasOwn(snapshot.blobs,p)||Object.hasOwn(snapshot.chapter_owners,p))fail("invalid existing draft "+p);
+  for(const p of newDrafts)if(book==="infrastructure"||!draftPath(p,book)||Object.hasOwn(snapshot.blobs,p)||Object.hasOwn(snapshot.chapter_owners,p))fail("invalid new draft "+p);
+  for(const p of extra)if(p.startsWith("chapters/pl/")||draftLike(p)||p===reserved||!Object.hasOwn(snapshot.blobs,p))fail("invalid existing extra file "+p);
   for(const p of all)if(occupied.has(p))fail("scope conflict "+p);
-  active.push({id,owner:actor,book,paths:all,chapters,new_chapters:newPaths,files:extra,new_reports:reports,plan:str(request.plan,"plan"),acquired_revision:snapshot.revision});
+  const assignment={id,owner:actor,book,paths:all,chapters,new_chapters:newPaths,files:extra,new_reports:reports,drafts,new_drafts:newDrafts,activations:request.activations??[],plan:str(request.plan,"plan"),acquired_revision:snapshot.revision};
+  validActivation(assignment,snapshot);
+  for(const x of assignment.activations)if(snapshot.blobs[x.draft]!==x.draft_blob)fail("stale activation source "+x.draft);
+  active.push(assignment);
   if(!Object.hasOwn(snapshot.blobs,request.plan)||!all.includes(request.plan))fail("plan must exist and be reserved");
  }else if(request.action==="transfer"||request.action==="release"){
   if(!existing||existing.owner!==actor)fail("assignment owner mismatch");
@@ -87,6 +117,7 @@ function preflight(state, request, snapshot){
   if(a.chapters.includes(p))return owner!==a.book;
   return owner!==undefined&&owner!==a.book;
  });
+ for(const p of [...(a.drafts??[]),...(a.new_drafts??[])])if(Object.hasOwn(snapshot.chapter_owners,p)||(a.drafts??[]).includes(p)&&!Object.hasOwn(snapshot.blobs,p))ownerConflicts.push(p);
  const stale=paths.filter(p=>!Object.hasOwn(request.expected_blobs,p)||request.expected_blobs[p] !== (snapshot.blobs[p]??null));
  return {revision:snapshot.revision,generation:state.generation,assignment:a.id,outside_scope:outside,stale_paths:stale,owner_conflicts:ownerConflicts,conflict_free:outside.length===0&&stale.length===0&&ownerConflicts.length===0,write_authorized:false,publication:"requires_current_head_and_non_forced_fast_forward",limitations:"Only declared exact paths; shared registry writes need a separate exclusive assignment. No remote lock or identity authentication."};
 }
@@ -121,6 +152,20 @@ function selfTest(){
  check("reserve new report",transition(empty,{...req,new_reports:[report]},s).active[0].paths.includes(report));
  throws("foreign report rejected",()=>transition(empty,{...req,new_reports:["audits/at/test.md"]},s));
  throws("existing report rejected",()=>transition(empty,{...req,new_reports:[report]},{...s,blobs:{...s.blobs,[report]:"exists"}}));
+ const draft="drafts/pl/aa/draft.tex",newDraft="sources/pl/aa_candidate/next.tex";
+ const ds={...s,blobs:{...s.blobs,[draft]:"draftblob","catalog/books.json":"catalog"}};
+ const dr={...req,drafts:[draft],new_drafts:[newDraft]};
+ const da=transition(empty,dr,ds);
+ check("existing and new drafts reserved",da.active[0].paths.includes(draft)&&da.active[0].paths.includes(newDraft));
+ throws("draft cannot be disguised",()=>transition(empty,{...req,files:[plan,draft]},ds));
+ throws("foreign draft rejected",()=>transition(empty,{...req,book:"at",chapters:[],new_chapters:[],drafts:[draft]},ds));
+ throws("archive namespace rejected",()=>transition(empty,{...req,new_drafts:["sources/pl/aa_migration_archive/x.tex"]},ds));
+ throws("existing draft as new rejected",()=>transition(empty,{...req,new_drafts:[draft]},ds));
+ const ar={...dr,files:[plan,"catalog/books.json"],activations:[{draft,target:q,draft_blob:"draftblob"}]};
+ check("activation pair reserved",transition(empty,ar,ds).active[0].activations.length===1);
+ throws("activation source mismatch",()=>transition(empty,{...ar,activations:[{draft,target:q,draft_blob:"old"}]},ds));
+ throws("activation requires catalog scope",()=>transition(empty,{...ar,files:[plan]},ds));
+ throws("duplicate draft scope",()=>transition(empty,{...dr,new_drafts:[draft]},ds));
  check("deterministic",JSON.stringify(transition(empty,req,s))===JSON.stringify(a));
  return cases;
 }
