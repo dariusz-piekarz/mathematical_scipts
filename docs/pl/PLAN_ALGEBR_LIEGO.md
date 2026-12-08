@@ -153,3 +153,7 @@ TeX niezmieniony, blob 3e2a5f60f2b4a3abffeff8e221013125df8563a9. Pierwsza stabil
 ### 04 — druga stabilizacja i sceptyczny odbiór przykładu
 
 TeX niezmieniony, blob 3e2a5f60f2b4a3abffeff8e221013125df8563a9. Druga stabilizacja 3/3 zmienionych dowodów i 2/2 jednostek PASS (2/2). Sceptyczny odbiór przykładu 1/1 PASS (1+1). Integracja trzech zachowanych dowodów domknięta; 5/5 zależności zgodnych, brak lokalnego cyklu. Raport `audits/lie_algebras/2026-12-08-LIE-04-targeted-stabilization-02.md`. Następnie odrębny sceptyczny odbiór trzech zmienionych dowodów, manifest i odbiór techniczny. Formalne E3/DG-01 otwarte; aktywny przydział 04.
+
+### 04 — sceptyczny odbiór teorii i aktualizacja manifestu
+
+TeX niezmieniony, blob 3e2a5f60f2b4a3abffeff8e221013125df8563a9. Odrębny sceptyczny odbiór 3/3 zmienionych dowodów PASS (2+1). Pokrycie wszystkich 6 dowodów i przykładu 1/1 domknięte merytorycznie. Przeliczono 17 wpisów manifestu; jedynie 04 wymagał aktualizacji (20130 bajtów, SHA-256 50db01c6d7f3cb95e95359f297f2128c23fcfe487c27e6682d46cf1e8af486e4), commit 56994781a9f89356af17432e33ea3f02d724d17a. Raport `audits/lie_algebras/2026-12-08-LIE-04-skeptical-theory-review.md`. Następnie odbiór CI i wizualny odbiór PDF, bez ponawiania audytów matematycznych. Formalne E3/DG-01 otwarte; aktywny przydział 04.
