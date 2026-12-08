@@ -196,3 +196,6 @@ Blob dfd37b47a03c438b0ea677a1f411f2823d6456aa, poprzedni 6d997404493b4ffef4f5419
 
 ## AT-34 — ukierunkowana stabilizacja 1–2 (08.12.2026)
 Blob 972d823fcd9c7badd72940ee08f51aa47efbe8d7, poprzedni dfd37b47a03c438b0ea677a1f411f2823d6456aa. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-01-targeted-02.md). Sześć poprawionych jednostek ponownie odczytano; wszystkie argumenty matematyczne bez dalszych poprawek. Wprowadzono jedno jawne wspólne ustalenie kontekstu G,R,M i indeksów (S3); U02–U12 i sekcje 3–7 znakowo niezmienione. R3/S3 udokumentowano osobno dla odczytanej partii; DK-01 niezamknięta. Pomocnicza kontrola d²=0 na S3: 9324 przypadków. Bez CI i integracji. Następnie uzgodnienie kontekstu i dalsza stabilizacja sekcji 3–4.
+
+## AT-34 — pierwsza stabilizacja sekcji 3–4 (08.12.2026)
+Blob 3b95974cdb7154de2af3c7aed2ab76e0d9ccc2c1, poprzedni 972d823fcd9c7badd72940ee08f51aa47efbe8d7. [Raport](../../audits/algebraic_topology/2026-12-08-AT-34-stabilization-01-sections-03-04.md). Uzgodniono kontekst sekcji 1–2 (12/12 jednostek; zależność U12 od sekcji 7 otwarta). Pierwszy odczyt sekcji 3–4: 11 jednostek, 7 dowodów, 1 czysta, 10 zmienionych, 17 podmian; R3/S3 oddzielnie. Sekcje 1–2 i 5–7 bez zmian. Bez CI, integracji, formalnej DK-01 i statusów. Następnie odczyt zmienionych jednostek sekcji 3–4, potem sekcje 5–6.
