@@ -96,6 +96,9 @@ def pure_append(old, new, additions, old_chapters, new_chapters):
 def classify(old_raw, new_raw, read_old, read_new, added, removed):
     old_meta, old = catalog(old_raw)
     new_meta, new = catalog(new_raw)
+    known = {key for ids in GROUPS.values() for key in ids}
+    unknown = (set(old) | set(new)) - known
+    require(not unknown, f"Unregistered CI book routing: {sorted(unknown)}")
     result = {}
     for group, ids in GROUPS.items():
         reasons = []

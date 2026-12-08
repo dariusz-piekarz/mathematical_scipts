@@ -311,6 +311,24 @@ class RoutingTests(unittest.TestCase):
         self.assertNotIn("pdflatex", light)
         self.assertIn("Compile AG-00–10", self.sources["global-geometry-topology-audit"])
 
+    def test_structural_router_targets_and_catalog_coverage(self):
+        from classify_ci_structure import GROUPS
+        router = (WORKFLOWS / "ci-structure-router.yml").read_text(encoding="utf-8")
+        targets = re.findall(r"^    uses: \./\.github/workflows/([^\n]+\.yml)$", router, re.M)
+        self.assertEqual(len(targets), len(set(targets)))
+        self.assertTrue(targets)
+        for target in targets:
+            source = (WORKFLOWS / target).read_text(encoding="utf-8")
+            self.assertIn("  workflow_call:", source, target)
+        for group, ids in GROUPS.items():
+            self.assertIn(f"{group}: "+ "${{ steps.structure.outputs." + group + " }}", router)
+            self.assertIn(f"needs.classify.outputs.{group} == 'true'", router)
+            self.assertIn(f"'chapters/pl/{ids[0]}/**'", router)
+            for book in ids:
+                self.assertTrue(f"'books/pl/{book}.tex'" in router or
+                                (book.startswith("algebraic_geometry") and
+                                 "'books/pl/algebraic_geometry*.tex'" in router), book)
+
     def test_gate_in_every_checkout(self):
         for name, source in self.sources.items():
             with self.subTest(name=name):

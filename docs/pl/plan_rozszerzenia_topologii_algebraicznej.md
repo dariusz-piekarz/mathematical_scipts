@@ -5,7 +5,7 @@ Stan bazowy: 32 aktywne rozdziały (AT-00–31); E3 i DG-01 odebrane dla istniej
 | Temat | Stan |
 |---|---|
 | Widma i uogólnione teorie homologii i kohomologii | AT-17 aktywny |
-| Wymierna teoria homotopii | Kandydat 32; pięć z siedmiu sekcji roboczych |
+| Wymierna teoria homotopii | Kandydat 32; szkic 7/7, audyt naprawczy 7/7, pierwsza stabilizacja 7/7, druga stabilizacja 3/7 |
 | Zaawansowane ciągi spektralne i stabilne grupy homotopii | Oczekuje |
 | Homologia i kohomologia grup | Oczekuje |
 | Ekwiwariantna topologia algebraiczna | Oczekuje |
@@ -28,3 +28,26 @@ Punkt odniesienia: 48c468dbe0b25bbbb20db83dcef8a80f7787d6ad. Sprawdzono nazwy i 
 
 ## Druga partia — 08.12.2026
 Źródło bazowe 81f148c1f175b6015f4dade0d3ae51c639d8faae, blob 12b8999738248299bc1755cee431e331d84e2d79. Dopisano sekcje 4–5: pełny dowód konstrukcji minimalnego modelu stopień po stopniu (uzupełnienie obrazu w H^n, następnie zabicie jądra w H^{n+1}), dowód sztywności quasi-izomorfizmu między minimalnymi algebrami, jawnie wydzielone twierdzenia porównawcze, model potęgowy, przykłady sfer parzystych i nieparzystych, zespolonych przestrzeni rzutowych i iloczynu S²×S², dowód modelu iloczynu i formalności wymienionych przestrzeni. Dla k=0 wyodrębniono punkt. Sprawdzono strukturę środowisk, unikalność etykiet oraz istnienie wszystkich lokalnych i czterech zewnętrznych celów ref na bieżących źródłach AT-06/11/14. Rejestry i aktywny katalog bez zmian. Źródła zewnętrzne FHT 12(c), 13(c) oraz Hatcher 3.2 wskazane; sprawdzono spis treści FHT, pełna weryfikacja numerów twierdzeń i hipotez pozostaje do odbioru. Obliczenia mają status szkicu, nie stanowią jeszcze odrębnego audytu 1+1. Stan kandydata: 5/7 sekcji, 10 dowodów, 4 przykładów, 29 etykiet. Brak CI/PDF. Kolejne sekcje 6–7; potem pełny odbiór według DG-01 i E3.
+
+## Trzecia partia — 08.12.2026
+Źródło bazowe 8834ce70215d79e8b3a09867af59305f0afc556a, blob f46c7deed4a37945b8742c00e3a372b16b71e761. Dopisano sekcje 6–7: algebry Liego z dodatnią gradacją homologiczną i różniczką, nawias na homologii, wolne modele minimalne Quillena, pełny dowód struktury wolnej algebry Liego na jednym generatorze, obliczenie modelu sfery i powiązanie z kwadratem Whiteheada, względne modele Sullivana, dowód poprawności ilorazu przez ideał bazy, model rozwłóknienia produktowego i kwaternionowego rozwłóknienia Hopfa (łącznie z lokalną trywializacją i obliczeniem kohomologii modelu). Twierdzenia zewnętrzne FHT: rozdziały 21–24 (stwierdzenie 24.1 i przykład 1 rozdziału 24), twierdzenia 14.12 i 15.3, stwierdzenie 15.5 i wniosek po nim; zweryfikowano zakres na podstawie tekstu rozdziałów 15 i 24 dostępnego w publicznym podglądzie, bez dowodzenia twierdzeń porównawczych. Pełna kontrola źródłowa i konwencji znaków pozostaje do odbioru. Statycznie: 7/7 sekcji, 13 dowodów, 7 przykładów, 5 faktów zewnętrznych, 43 etykiet; wszystkie środowiska domknięte, etykiety unikalne, 7 różnych zewnętrznych celów ref istnieje w bieżących AT-06/07/11/14. Aktywny katalog, 32 rozdziały i ich formalne statusy bez zmian. Brak CI/PDF i brak zaliczonej stabilizacji. Następnie audyt naprawczy, zaczynając od sekcji 1–3, sprawdzenie źródeł i właścicieli, potem sekcje 4–7; formalne E3/DG-01 po wymaganych odczytach i odbiorze technicznym.
+
+## Audyt naprawczy, partia 1 — 08.12.2026
+Sekcje 1–3 odczytane i poprawione. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-repair-01.md). Zweryfikowano źródłowo FHT 8.6, 9.6–9.7, 9.8, 10.9–10.10; uzupełniono hipotezy i argumenty dotyczące punktowanych klas homotopii, jednoznacznej podzielności, wolnej algebry z gradacją, derywacji oraz funktora form wielomianowych. Wszystkie 43 etykiety zachowane. Sekcje 4–7 i aktywny katalog bez zmian. Nie jest to czysty odczyt stabilizacyjny. Następnie audyt naprawczy sekcji 4–5.
+
+## Audyt naprawczy, partia 2 — 08.12.2026
+Sekcje 4–5 odczytane i poprawione. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-repair-02.md). Weryfikacja FHT 14.12, 15.11, 17.10, 17.12, 17.15 oraz Hatcher 3.15 i 3.19. Uzupełniono indukcję konstrukcji modelu, odwrotność w dowodzie sztywności, naturalność, przejście współczynników i argumentację Künnetha. Cztery przykłady sprawdzone rachunkowo na etapie naprawczym, niezaliczone w ścieżce 1+1. Wszystkie 43 etykiety zachowane. Sekcje 1–3 i 6–7 bez zmian. Następnie audyt naprawczy sekcji 6–7.
+
+Sekcje 6–7 odczytane i poprawione. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-repair-03.md). Audyt naprawczy 7/7, siedem przykładów sprawdzonych rachunkowo w odczycie naprawczym. Stabilizacje 2+1 i odbiór przykładów 1+1 pozostają otwarte. Bez CI/PDF i integracji. Następnie pierwsza stabilizacja teorii.
+
+## Pierwsza stabilizacja, partia 1 — 08.12.2026
+Sekcje 1–3: czysty odczyt, 4/4 dowodów, 12 jednostek bez zmian TeX. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-stabilization-01-sections-01-03.md). Pierwsza stabilizacja 3/7, druga i sceptyczny odbiór 0/7. Ponownie potwierdzono FHT 9.7 oraz 10.9–10.10. Następnie pierwsza stabilizacja sekcji 4–5. Bez CI, PDF i integracji.
+
+## Pierwsza stabilizacja, partia 2 — 08.12.2026
+Sekcje 4–5: 8/8 jednostek teorii i 6/6 dowodów PASS, bez zmian matematycznych. Uzupełniono cytowanie FHT 12.9–12.10, ponownie sprawdzono 14.12 i 15.11. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-stabilization-01-sections-04-05.md). Pierwsza stabilizacja 5/7. Odbiór przykładów 1+1 osobno. Następnie sekcje 6–7. Bez CI/PDF i integracji.
+
+## Pierwsza stabilizacja, partia 3 — 08.12.2026
+Sekcje 6–7: 9/9 jednostek teorii i 3/3 dowodów PASS, TeX niezmieniony. Ponownie potwierdzono FHT 24.1, §24(b), 15.5 i wniosek, 13.16. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-stabilization-01-sections-06-07.md). Pierwsza stabilizacja całego rozdziału 7/7, 13/13 dowodów. Następnie druga stabilizacja sekcji 1–3. Bez CI/PDF i integracji.
+
+## Druga stabilizacja, partia 1 — 08.12.2026
+Sekcje 1–3: 12/12 jednostek, 4/4 dowodów PASS, TeX niezmieniony. Kontrola 28 równości znakowych modulo 2 bez błędów. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-stabilization-02-sections-01-03.md). Druga stabilizacja 3/7. Następnie sekcje 4–5. Bez CI/PDF i integracji.

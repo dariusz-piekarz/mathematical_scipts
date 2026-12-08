@@ -109,11 +109,17 @@ class CIRequestTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid event SHA"):
             self.check(self.base, "0" * 40)
 
+    def test_symlink_marker(self):
+        (self.root / self.marker).parent.mkdir(parents=True, exist_ok=True)
+        (self.root / self.marker).symlink_to("source.tex")
+        with self.assertRaisesRegex(ValueError, "ordinary non-executable file"):
+            self.check(self.commit())
+
     def test_deleted_marker(self):
         self.request()
         parent = self.commit()
         (self.root / self.marker).unlink()
-        with self.assertRaises(subprocess.CalledProcessError):
+        with self.assertRaisesRegex(ValueError, "ordinary non-executable file"):
             self.check(self.commit(), parent)
 
 

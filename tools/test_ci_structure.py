@@ -80,9 +80,10 @@ class StructureTests(unittest.TestCase):
         self.next_drivers = self.drivers.copy()
         self.assertTrue(self.run_case()["alg"])
 
-    def test_other_book(self):
+    def test_unregistered_book_fails_closed(self):
         self.new["books"].append(dict(id="other",entrypoint="books/pl/other.tex",chapters=[]))
-        self.assertEqual(self.run_case(), {group: [] for group in GROUPS})
+        with self.assertRaisesRegex(ValueError, "Unregistered CI book routing"):
+            self.run_case()
 
     def test_catalog_schema(self):
         self.new["schema_version"] = 2
@@ -105,8 +106,8 @@ class StructureTests(unittest.TestCase):
         self.assertTrue(self.run_case()["alg"])
 
     def test_cross_book_ownership(self):
-        self.new["books"].append(dict(id="other",entrypoint="books/pl/other.tex",
-                                      chapters=[self.old["books"][0]["chapters"][0]]))
+        target = next(b for b in self.new["books"] if b["id"] == "algebraic_topology")
+        target["chapters"].append(self.old["books"][0]["chapters"][0])
         self.assertTrue(self.run_case()["alg"])
 
     def test_append_dt_fa(self):
@@ -224,6 +225,15 @@ class StructureTests(unittest.TestCase):
             result = inspect(root, append, structural)
             self.assertTrue(result["fa"])
             self.assertFalse(any(result[g] for g in GROUPS if g != "fa"))
+
+    def test_live_catalog_coverage(self):
+        root = Path(__file__).resolve().parents[1]
+        catalog = json.loads((root / "catalog/books.json").read_text(encoding="utf-8"))
+        registered = [book for ids in GROUPS.values() for book in ids]
+        self.assertEqual(len(registered), len(set(registered)))
+        self.assertEqual(set(registered), {book["id"] for book in catalog["books"]})
+        for book in catalog["books"]:
+            self.assertTrue((root / book["entrypoint"]).is_file(), book["id"])
 
     def test_malformed_catalog(self):
         with self.assertRaises((ValueError,TypeError)):

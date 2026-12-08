@@ -49,6 +49,8 @@ def validate(root, workflow, before, head, fetch_missing=False):
     headers = git(root, "cat-file", "-p", head).decode("utf-8").split("\n\n", 1)[0]
     parents = re.findall(r"^parent ([0-9a-f]{40})$", headers, re.M)
     require(parents == [before], "CI request must be a single non-merge commit")
+    entry = git(root, "ls-tree", "-z", head, "--", marker)
+    require(entry.startswith(b"100644 blob "), "CI marker must be an ordinary non-executable file")
     raw = git(root, "show", f"{head}:{marker}")
     require(len(raw) <= 8192, "CI request exceeds 8192 bytes")
     data = json.loads(raw, object_pairs_hook=unique_fields)
