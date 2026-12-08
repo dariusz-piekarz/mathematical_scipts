@@ -289,3 +289,7 @@ Odczyt 978f70dcb3a4e004b715cdbb2c610e2ae91692e1. Dowody 1 i 4 drugi czysty odczy
 ### 10 — czwarta partia stabilizacyjna
 
 TeX bez zmian, blob 6acaf291bdbf941ce699c1afdfc920d43e271e8f. Pierwszy czysty odczyt poprawionego dowodu 2 PASS (1/2), sceptyczny odbiór dowodów 1 i 4 PASS (2+1). Dowody 3 i 5 oraz przykład zachowują odbiory, R3/S3 pełne na zgodnym źródle. Pięć zależności zgodnych, 10 etykiet, 20/20 celów ref, środowiska zrównoważone. Raport `audits/lie_algebras/2026-12-08-LIE-10-targeted-stabilization-04.md`. Bez ponawiania regresji, dodatkowego CI i deklarowania P2. Następnie drugi czysty odczyt 2, potem odrębny sceptyczny odbiór 2 i manifest; formalne E3/DG-01 i CI/PDF otwarte. Aktywny przydział LIE-owner: chapters/pl/lie_algebras/10-reprezentacje-wagi-najwyzsze.tex, blob 6acaf291bdbf941ce699c1afdfc920d43e271e8f.
+
+### 10 — piąta partia stabilizacyjna
+
+TeX bez zmian, blob 6acaf291bdbf941ce699c1afdfc920d43e271e8f. Drugi czysty odczyt dowodu 2 PASS (2/2); wszystkie cztery zmienione dowody po dwóch czystych odczytach, dowody 1,3,4 po 2+1, 5 historycznie uzgodniony, przykład po 1+1. R3/S3 pełne. Pięć zależności zgodnych, 10 etykiet, 20/20 celów ref, środowiska zrównoważone. Raport `audits/lie_algebras/2026-12-08-LIE-10-targeted-stabilization-05.md`. Bez ponawiania regresji, dodatkowego CI i deklarowania P2. Następnie odrębny sceptyczny odbiór 2 i aktualizacja manifestu; formalne E3/DG-01 i CI/PDF otwarte. Aktywny przydział LIE-owner: chapters/pl/lie_algebras/10-reprezentacje-wagi-najwyzsze.tex, blob 6acaf291bdbf941ce699c1afdfc920d43e271e8f.
