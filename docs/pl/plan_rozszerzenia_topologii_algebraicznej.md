@@ -5,7 +5,7 @@ Stan bazowy: 32 aktywne rozdziały (AT-00–31); E3 i DG-01 odebrane dla istniej
 | Temat | Stan |
 |---|---|
 | Widma i uogólnione teorie homologii i kohomologii | AT-17 aktywny |
-| Wymierna teoria homotopii | Kandydat 32; szkic 7/7, audyt naprawczy 7/7, pierwsza stabilizacja 7/7, druga stabilizacja 3/7 |
+| Wymierna teoria homotopii | Kandydat 32; szkic 7/7, audyt naprawczy 7/7, pierwsza i druga stabilizacja 29/29 jednostek (7/7 sekcji), sceptyczny odbiór 29/29 (7/7 sekcji), teoria 2+1 domknięta, odbiór przykładów 1+1 otwarty |
 | Zaawansowane ciągi spektralne i stabilne grupy homotopii | Oczekuje |
 | Homologia i kohomologia grup | Oczekuje |
 | Ekwiwariantna topologia algebraiczna | Oczekuje |
@@ -51,3 +51,21 @@ Sekcje 6–7: 9/9 jednostek teorii i 3/3 dowodów PASS, TeX niezmieniony. Ponown
 
 ## Druga stabilizacja, partia 1 — 08.12.2026
 Sekcje 1–3: 12/12 jednostek, 4/4 dowodów PASS, TeX niezmieniony. Kontrola 28 równości znakowych modulo 2 bez błędów. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-stabilization-02-sections-01-03.md). Druga stabilizacja 3/7. Następnie sekcje 4–5. Bez CI/PDF i integracji.
+
+## Druga stabilizacja, partia 2 — 08.12.2026
+Sekcje 4–5: 8/8 jednostek teorii, 6/6 dowodów PASS. TeX niezmieniony. 76 porównań znakowych modulo 2 bez rozbieżności. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-stabilization-02-sections-04-05.md). Druga stabilizacja 5/7. Następnie sekcje 6–7. Bez CI/PDF i integracji.
+
+## Druga stabilizacja, partia 3 — 08.12.2026
+Sekcje 6–7: 9/9 jednostek teorii i 3/3 dowodów PASS. TeX niezmieniony. Test komutatora z gradacją: 732 przypadki, zero rozbieżności. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-stabilization-02-sections-06-07.md). Druga stabilizacja całego rozdziału 7/7, 29/29 jednostek, 13/13 dowodów. Następnie sceptyczny odbiór teorii sekcji 1–3. Bez CI/PDF i integracji.
+
+## Sceptyczny odbiór, partia 1 — 08.12.2026
+Sekcje 1–3: 11/12 jednostek przyjętych, korekta sformułowania lem:at-rat-coho-product (H* zamiast H^n jako algebra; jawny stopień mnożenia). Dowód zachowany. Reset 2+1 wyłącznie tego lematu, obie stabilizacje aktualnie 28/29 jednostek. Sceptyczny odbiór 11/29, pełne sekcje 1 i 3. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-skeptical-01-sections-01-03.md). Następnie lokalna pierwsza stabilizacja lematu, druga i sceptyczny odbiór; potem sekcje 4–5. Bez CI/PDF i integracji.
+
+## Lokalna rewalidacja lematu o kohomologii — 08.12.2026
+Stabilizacja 2+1 skorygowanego lem:at-rat-coho-product: 3/3 PASS, bez zmian TeX. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-cohomology-local-revalidation.md). Pierwsza i druga stabilizacja ponownie aktualne 29/29; sceptyczny odbiór 12/29 (3/7 sekcji). Następnie sceptyczny odbiór sekcji 4–5. Bez CI/PDF i integracji.
+
+## Sceptyczny odbiór, partia 2 — 08.12.2026
+Sekcje 4–5: 8/8 jednostek teorii i 6/6 dowodów PASS, TeX niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-skeptical-02-sections-04-05.md). Obie stabilizacje aktualne 29/29; sceptyczny odbiór 20/29 jednostek, 10/13 dowodów, 5/7 sekcji. Następnie sceptyczny odbiór sekcji 6–7. Bez CI/PDF i integracji.
+
+## Sceptyczny odbiór, partia 3 — 08.12.2026
+Sekcje 6–7: 9/9 jednostek teorii i 3/3 dowodów PASS, TeX niezmieniony. Ponownie zweryfikowano FHT 24.1–24.2 i 15.5 z wnioskiem. [Raport](../../audits/algebraic_topology/2026-12-08-AT-rational-homotopy-skeptical-03-sections-06-07.md). Teoria 2+1 domknięta: 29/29 jednostek, 13/13 dowodów i 7/7 sekcji w każdym odczycie. Następnie pierwszy niezależny odbiór rachunkowy przykładów sekcji 5 (4), potem sekcji 6–7 (3). Bez CI/PDF i integracji.
