@@ -97,3 +97,9 @@ Dodano dedykowane testy i workflow do gałęzi kandydującej, raport audits/comp
 
 ### 08.12.2026 — AZ1-01, pierwszy odbiór techniczny
 CI 48118921748 oba zadania PASS, artefakt 16193783076; PDF 6 stron obejrzany, samotny akapit końcowy na osobnej stronie. Usunięto wyłącznie redundantną zapowiedź, blob 5bf93e0221433f06078c123e8c6cf685d6531f34, 14/14 formalnych środowisk i wszystkie etykiety/odsyłacze identyczne. Raport audits/complex_analysis_i/2026-12-08-AZ1-01-technical-review-01.md. Ponowna kompilacja konieczna wyłącznie z powodu paginacji; formalne statusy i scalenie otwarte. Zachować wszystkie wcześniejsze odbiory merytoryczne.
+
+### 08.12.2026 — AZ1-01, ponowny odbiór techniczny
+CI 48119592990 oba zadania PASS, artefakt 16193638532, PDF 5/5 stron obejrzanych, korekta paginacji skuteczna. Blob 5bf93e0221433f06078c123e8c6cf685d6531f34; raport audits/complex_analysis_i/2026-12-08-AZ1-01-technical-review-02.md. Lokalny odbiór techniczny zakończony, formalne wpisy i centralne uzgodnienie otwarte.
+
+### 08.12.2026 — AZ1-02, szkic
+Aktywny przydział drafts/pl/complex_analysis_i/02-rozniczkowalnosc-zespolona.tex na gałęzi az1-integration-2026-12-08. Szkic 6 dowodów, 3 przykładów; 16 etykiet, 6 lokalnych i 7 kwalifikowanych wystąpień bez braków statycznych. Raport audits/complex_analysis_i/2026-12-08-AZ1-02-draft-01.md. Nie włączono do katalogu i nie uruchamiano CI. Następnie audyt naprawczy i DK-01 (R3/S3 oddzielnie), bez ponawiania AZ1-01. Zachować odrębne centralne uzgodnienie AZ1-01.
