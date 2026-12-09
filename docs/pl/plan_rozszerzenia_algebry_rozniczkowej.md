@@ -103,3 +103,7 @@ DA-05–08: czwarta partia odczytana jednorazowo (17 jednostek i 3 zakresy tekst
 
 
 DA-05–08: przygotowano integrację na aktualnym ITER6 490f9b5415b65fc2d73ae8c44f808356863a602f; manifest i rejestry M/E oraz inwentaryzacja uzgodnione. [Raport](../../audits/differential_algebra/2026-12-09-DA-05-08-integration-preflight.md). Zachowane historyczne odbiory; aktualne CI/PDF otwarte. DA-09–12 następna partia.
+
+## Naprawy R3/S3 DA-09–12
+
+Aktywny przydział DA-owner: DA-09–12. Pierwszy odczyt diagnostyczny czterech źródeł i wybranych powiązanych dowodów: [raport](../../audits/differential_algebra/2026-12-09-DA-09-12-R3-S3-diagnostic-01.md), commit e9bcfdb3fe360676745ea0b9b535e4040b8ff9ef. Zarejestrowano 29 grup zgłoszeń (DA-09: 10, DA-10: 8, DA-11: 5, DA-12: 6). Nie jest to pełne pokrycie DK-01. TeX i formalne rejestry niezmienione. Następnie celowane naprawy, uzupełnienie odczytu tekstu ciągłego i konstrukcji oraz jedna lokalna rewalidacja zmienionych jednostek z zachowaniem wcześniejszych E3/DG-01. Dedykowane CI DA-05–08 #48271702480 PASS, globalna bramka #48271702394 FAIL; wizualny odbiór PDF i przyczyny globalnego FAIL odrębnie, bez blokowania diagnostyki.
