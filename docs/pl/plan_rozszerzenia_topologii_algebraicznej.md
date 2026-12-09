@@ -307,3 +307,6 @@ U62 czysty odczyt PASS, pierwsza stabilizacja teorii 64/64. Druga stabilizacja s
 
 ## AT-35 — sceptyczny odbiór teorii sekcji 3–4 (09.12.2026)
 17/17 jednostek, 7/7 dowodów, R3/S3 PASS. Sprawdzono niespójne włókna, nieabelowe G, zbieżność ciągu Borela i lokalizację Elmendorfa; ponowny odczyt źródłowy Miller 67.2 i Elmendorf tw.1. Łącznie sceptyczny odbiór 31/64 (48,4375%). Blob 22a1e4bb8a69f6e11be085de1e03bc4b8a212e8f, TeX i zależności niezmienione. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-skeptical-sections-03-04.md). Bez CI i formalnych awansów. Następnie sceptyczny odbiór sekcji 5–6.
+
+## AT-35 — sceptyczny odbiór teorii sekcji 5–6 (09.12.2026)
+14/14 jednostek, 6/6 dowodów, R3/S3 PASS. Domknięto pełny odczyt źródłowy May I.4 (s.19–22). Łącznie sceptyczny odbiór 45/64 (70,3125%). Blob 22a1e4bb8a69f6e11be085de1e03bc4b8a212e8f, TeX i zależności niezmienione. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-skeptical-sections-05-06.md). Przykłady osobno, skan archiwów otwarty, bez CI i formalnych awansów. Następnie sceptyczny odbiór sekcji 7.
