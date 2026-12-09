@@ -257,3 +257,6 @@ CI 48253451794 PASS, artefakt 16259996338; PDF 34 strony, 83/83 cele odsyłaczy,
 
 ### 09.12.2026 — AZ1-06, przegląd materiałowy
 Rozliczono §4 Błockiego, AZ1-01/02/05 oraz AM2-39/40. Cztery sekcje: wersja C¹ i rozcinanie, Goursat na trójkącie, jeden punkt wyjątkowy, pierwotne na obszarach gwiaździstych i lokalne. Raport audits/complex_analysis_i/2026-12-09-AZ1-06-material-review-01.md. Bez używania wzoru Cauchy'ego, osobliwości usuwalnych ani ciągłości f′. Pełna kontrola archiwów otwarta. Tworzenie 0/4; następnie szkic sekcji 1–2, wyłącznie na gałęzi AZ I.
+
+### 09.12.2026 — AZ1-06, szkic sekcji 1–2
+Zapisano wersję Greena dla koła, rozcinanie odcinków i trójkątów, cykl współliniowy oraz dowód Cauchy'ego–Goursata bez ciągłości pochodnej. Tworzenie 2/4 sekcji, 6 etykiet i statyczna kontrola odsyłaczy. Raport audits/complex_analysis_i/2026-12-09-AZ1-06-draft-01.md. Bez aktywacji, audytów formalnych i CI. Następnie punkt wyjątkowy i funkcje pierwotne na obszarach gwiaździstych.

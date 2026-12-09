@@ -1,0 +1,320 @@
+% AZ1-06 — szkic, pozycja 5. Bez aktywacji.
+\chapter{Lokalne twierdzenie Cauchy'ego}
+\label{az1:ch:local-cauchy}
+
+\noindent\textbf{Cel rozdziału.}
+Wykażemy zerowanie całek funkcji holomorficznych
+po brzegach trójkątów bez założenia ciągłości pochodnej.
+Następnie wykorzystamy ten wynik do konstrukcji funkcji
+pierwotnych na obszarach gwiaździstych.
+Stosujemy dodatnią orientację okręgów i brzegów trójkątów
+z poprzedniego rozdziału
+(\atlasref{AZ1-05::az1:def:standard-paths}{okrąg},
+\atlasref{AZ1-05::az1:def:triangle-boundary}{trójkąt}).
+Metryką na $\C$ jest w tym rozdziale metryka euklidesowa
+$d_{\C}(z,w)=|z-w|$ dla $z,w\in\C$.
+
+\section{Motywacja i rozcinanie trójkątów}
+
+\begin{stwierdzenie}[Wersja ze wzoru Greena]
+\label{az1:prop:cauchy-green-disk}
+Niech $U\subseteq\C$ będzie otwarty, $c\in\C$, $r>0$
+oraz $\overline{D(c,r)}\subseteq U$.
+Jeżeli $f\in\mathcal O(U)\cap C^1(U,\C)$, gdzie klasę
+$C^1$ rozumiemy w sensie rzeczywistym, to
+\[
+ \int_{\partial D(c,r)}f(z)\,\mathrm dz=0.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Utożsamiamy $\C$ z $\R^2$ przez $x+iy\mapsto(x,y)$.
+Niech $U_{\R}=\{(x,y)\in\R^2:x+iy\in U\}$ oraz
+$f(x+iy)=u(x,y)+iv(x,y)$, gdzie $u,v:U_{\R}\to\R$
+są klasy $C^1$. Oznaczmy przez $B$ rzeczywiste koło
+otwarte odpowiadające $D(c,r)$.
+Domknięcie $\overline B$ jest zwartą gładką
+dwuwymiarową podrozmaitością z brzegiem,
+a jej wnętrzem jest $B$. Dodatnia orientacja
+brzegu odpowiada orientacji okręgu w AZ I.
+Ponadto $u,v$ są klasy $C^1$ na otwartym
+otoczeniu $\overline B$.
+Korzystamy z
+\atlasref{AZ1-05::az1:thm:contour-real-components}{rozkładu całki zespolonej}
+oraz dwukrotnie z
+\atlasref{AM2-40::ma2:thm:green-circulation}{twierdzenia Greena}:
+\[
+\begin{aligned}
+ \int_{\partial D(c,r)} f(z)\,\mathrm dz
+ &=\int_{\partial B}(u\,\mathrm dx-v\,\mathrm dy)
+    +i\int_{\partial B}(v\,\mathrm dx+u\,\mathrm dy)\\
+ &=\int_B(-v_x-u_y)\,\mathrm d\lambda_2
+    +i\int_B(u_x-v_y)\,\mathrm d\lambda_2,
+\end{aligned}
+\]
+gdzie $\lambda_2$ jest dwuwymiarową miarą Lebesgue'a.
+Z holomorficzności $f$ i
+\atlasref{AZ1-02::az1:thm:cauchy-riemann}{równań Cauchy'ego--Riemanna}
+mamy $u_x=v_y$ oraz $u_y=-v_x$ na $B$.
+Obie funkcje podcałkowe są zatem tożsamościowo zerowe.
+\end{proof}
+
+Powyższy argument jest przydatny także w szerszych
+dziedzinach o gładkim brzegu, przy zachowaniu hipotez
+twierdzenia Greena. Nie stosujemy przytoczonej wersji
+tego twierdzenia bezpośrednio do trójkątów z narożami.
+Przede wszystkim nie wykazaliśmy jeszcze, że dowolna
+funkcja holomorficzna jest klasy $C^1$ w sensie
+rzeczywistym. Potrzebujemy dowodu opartego jedynie
+na istnieniu pochodnej zespolonej.
+
+\begin{lemat}[Rozcięcie odcinka]
+\label{az1:lem:segment-subdivision}
+Niech $p,q\in\C$, $w\in[p,q]$ oraz
+$f:[p,q]\to\C$ będzie ciągła. Wówczas
+\[
+ \int_{[p,q]}f(z)\,\mathrm dz
+ =\int_{[p,w]}f(z)\,\mathrm dz
+  +\int_{[w,q]}f(z)\,\mathrm dz.
+\]
+\end{lemat}
+\begin{proof}
+Dla $p=q$ wszystkie trzy drogi są stałe,
+więc ich całki są zerowe. Dla $w=p$ lub $w=q$
+jeden składnik po prawej jest całką po drodze stałej,
+a drugi jest równy lewej stronie.
+W pozostałym przypadku $p\ne q$ oraz
+$w=p+\theta(q-p)$ dla pewnego $\theta\in(0,1)$.
+Na mocy
+\atlasref{AZ1-05::az1:cor:segment-integral}{wzoru na całkę po odcinku}
+i podstawienia $t=\theta s$ mamy
+\[
+\begin{aligned}
+ \int_{[p,w]}f(z)\,\mathrm dz
+ &=\theta(q-p)\int_0^1
+             f(p+s\theta(q-p))\,\mathrm ds\\
+ &=(q-p)\int_0^\theta f(p+t(q-p))\,\mathrm dt.
+\end{aligned}
+\]
+Podobnie, ponieważ $q-w=(1-\theta)(q-p)$,
+podstawienie $t=\theta+(1-\theta)s$ daje
+\[
+ \int_{[w,q]}f(z)\,\mathrm dz
+ =(q-p)\int_\theta^1 f(p+t(q-p))\,\mathrm dt.
+\]
+Sumując obie równości i stosując addytywność
+rzeczywistej całki Riemanna składowo, otrzymujemy tezę.
+\end{proof}
+
+\begin{wniosek}[Cykl współliniowy]
+\label{az1:cor:collinear-cycle}
+Niech $p,q,s\in\C$ leżą na jednej prostej
+(dopuszczamy równość punktów), a
+$f:\operatorname{conv}\{p,q,s\}\to\C$ będzie ciągła.
+Wtedy
+\[
+ \int_{[p,q]}f(z)\,\mathrm dz
+ +\int_{[q,s]}f(z)\,\mathrm dz
+ +\int_{[s,p]}f(z)\,\mathrm dz=0.
+\]
+\end{wniosek}
+\begin{proof}
+Jeżeli wszystkie punkty są równe, każda całka jest
+zerowa. W przeciwnym przypadku wybieramy dwa
+skrajne punkty i punkt pomiędzy nimi.
+Cykliczna zmiana kolejności nie zmienia sumy całek,
+a odwrócenie cyklu zmienia jej znak na mocy
+\atlasref{AZ1-05::az1:thm:contour-reparam}{reguły zmiany orientacji}.
+Wystarczy zatem rozpatrzyć przypadek $q\in[p,s]$.
+Lemat \ref{az1:lem:segment-subdivision} daje wtedy
+sumę pierwszych dwóch całek równą całce po $[p,s]$,
+która znosi się z całką po $[s,p]$.
+\end{proof}
+
+\begin{lemat}[Podział trójkąta przez środki boków]
+\label{az1:lem:triangle-midpoint-subdivision}
+Niech $p,q,s\in\C$ będą niewspółliniowe i
+uporządkowane dodatnio. Niech
+$T=\operatorname{conv}\{p,q,s\}$ i
+\[
+ a=\tfrac12(p+q),\qquad b=\tfrac12(q+s),
+ \qquad c=\tfrac12(s+p).
+\]
+Oznaczmy przez $T_1,T_2,T_3,T_4$ domknięte trójkąty
+o dodatnio uporządkowanych wierzchołkach odpowiednio
+$(p,a,c)$, $(a,q,b)$, $(c,b,s)$ i $(a,b,c)$.
+Wówczas dla każdej ciągłej funkcji $f:T\to\C$
+zachodzi
+\[
+ \int_{\partial T}f(z)\,\mathrm dz
+ =\sum_{j=1}^4\int_{\partial T_j}f(z)\,\mathrm dz.
+\]
+Każdy z czterech trójkątów jest zawarty w $T$
+i jest podobny do $T$ ze skalą długości $1/2$.
+\end{lemat}
+\begin{proof}
+Trzy trójkąty przy wierzchołkach są obrazami $T$
+w homotetiach o skali $1/2$ i środkach odpowiednio
+$p,q,s$. Środkowy trójkąt jest obrazem $T$
+przez odwzorowanie $z\mapsto(p+q+s-z)/2$,
+które wysyła $p,q,s$ odpowiednio na $b,c,a$.
+Wszystkie te odwzorowania zachowują orientację
+i skalują odległości przez $1/2$.
+Wierzchołki należą do $T$, więc z wypukłości $T$
+całe cztery trójkąty są zawarte w $T$.
+W sumie całek po ich dodatnio zorientowanych
+brzegach odcinki wewnętrzne występują parami
+$[a,c]$ i $[c,a]$, $[b,a]$ i $[a,b]$,
+$[c,b]$ i $[b,c]$. Całki w każdej parze
+znoszą się z reguły zmiany orientacji.
+Pozostaje suma po odcinkach
+\[
+ [p,a],\ [a,q],\ [q,b],\ [b,s],\
+ [s,c],\ [c,p].
+\]
+Trzy zastosowania lematu \ref{az1:lem:segment-subdivision}
+dają całki po $[p,q]$, $[q,s]$ i $[s,p]$, czyli
+całkę po $\partial T$.
+\end{proof}
+
+W dalszych rozcięciach korzystamy z tego samego
+rachunku: brzeg każdego niezdegenerowanego
+podtrójkąta orientujemy dodatnio, całki po wspólnych
+odcinkach o przeciwnych kierunkach znosimy,
+a sąsiednie fragmenty boku zewnętrznego łączymy
+za pomocą lematu \ref{az1:lem:segment-subdivision}.
+
+\section{Twierdzenie Cauchy'ego--Goursata}
+
+Dla niepustego zwartego zbioru $K\subseteq\C$ piszemy
+\[
+ \operatorname{diam}_{d_{\C}}K
+ =\max_{z,w\in K}d_{\C}(z,w).
+\]
+Maksimum istnieje z ciągłości metryki na zwartym
+iloczynie $K\times K$. Dla domkniętego
+niezdegenerowanego trójkąta $T$ oznaczamy przez
+$\ell(T)$ sumę długości jego trzech boków, czyli
+długość dodatnio zorientowanej łamanej brzegowej.
+Ta ostatnia równość wynika z addytywności długości
+i wzoru na długość odcinka z AZ I.
+
+\begin{twierdzenie}[Cauchy--Goursat dla trójkąta]
+\label{az1:thm:cauchy-goursat-triangle}
+Niech $U\subseteq\C$ będzie otwarty i
+$f\in\mathcal O(U)$. Jeżeli $T\subseteq U$ jest
+domkniętym niezdegenerowanym trójkątem, to
+\[
+ \int_{\partial T}f(z)\,\mathrm dz=0.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla każdego domkniętego niezdegenerowanego
+trójkąta $S\subseteq T$ oznaczmy
+$I(S)=\int_{\partial S}f(z)\,\mathrm dz$,
+z dodatnią orientacją brzegu.
+Całka istnieje, ponieważ holomorficzność $f$
+zapewnia jej ciągłość na $U$.
+
+Połóżmy $T_0=T$. Z lematu
+\ref{az1:lem:triangle-midpoint-subdivision} po podziale
+$T_0$ na cztery trójkąty wynika, że moduł całki
+po co najmniej jednym z ich brzegów jest nie mniejszy
+niż $|I(T_0)|/4$. Istotnie, gdyby wszystkie cztery
+moduły były mniejsze, nierówność trójkąta dla ich sumy
+przeczyłaby równości całek z lematu.
+Wybieramy taki trójkąt jako $T_1$.
+Powtarzając konstrukcję dla $T_n$,
+otrzymujemy ciąg domkniętych trójkątów
+$(T_n)_{n\ge0}$ spełniający dla każdego $n\ge0$
+\[
+ T_{n+1}\subseteq T_n,\qquad
+ |I(T_n)|\le4|I(T_{n+1})|.
+\]
+Oznaczmy $L=\ell(T)$ oraz
+$D=\operatorname{diam}_{d_{\C}}T$.
+Każdy krok skaluje długości przez $1/2$,
+więc przez indukcję
+\[
+ \ell(T_n)=2^{-n}L,\qquad
+ \operatorname{diam}_{d_{\C}}T_n=2^{-n}D,\qquad
+ |I(T)|\le4^n|I(T_n)|.
+\]
+
+Każdy $T_n$ jest niepustym domkniętym podzbiorem
+zwartego $T$; zstępująca rodzina tych zbiorów ma
+własność skończonych przecięć. Ze zwartości $T$
+istnieje zatem punkt
+$z_*\in\bigcap_{n=0}^{\infty}T_n$.
+Punkt ten jest jedyny: dla dowolnych dwóch punktów
+$z_*,w_*$ przecięcia zachodzi
+$d_{\C}(z_*,w_*)\le 2^{-n}D$ dla każdego $n\ge0$,
+a stąd $z_*=w_*$. Ponieważ $z_*\in T\subseteq U$,
+funkcja $f$ jest różniczkowalna w sensie zespolonym
+w $z_*$, nawet gdy ten punkt należy do brzegu $T$.
+
+Zdefiniujmy funkcję $A:\C\to\C$ przez
+\[
+ A(z)=f(z_*)+f'(z_*)(z-z_*).
+\]
+Ma ona funkcję pierwotną na $\C$, mianowicie
+$H(z)=f(z_*)(z-z_*)+
+\tfrac12 f'(z_*)(z-z_*)^2$;
+reguły różniczkowania dają $H'=A$.
+Zatem dla każdego $n\ge0$ na mocy
+\atlasref{AZ1-05::az1:thm:contour-fundamental}{wzoru na całkę funkcji mającej pierwotną}
+całka funkcji $A$ po $\partial T_n$ jest zerowa.
+Z liniowości
+(\atlasref{AZ1-05::az1:thm:contour-estimate}{AZ I})
+otrzymujemy
+\[
+ I(T_n)=\int_{\partial T_n}(f(z)-A(z))\,\mathrm dz.
+\]
+
+Niech $\varepsilon>0$. Z definicji pochodnej zespolonej
+(\atlasref{AZ1-02::az1:def:complex-derivative}{AZ I})
+istnieje $\delta>0$ taka, że dla każdego $z\in U$
+o $0<|z-z_*|<\delta$ zachodzi
+\[
+ \left|
+ \frac{f(z)-f(z_*)}{z-z_*}-f'(z_*)
+ \right|<\varepsilon.
+\]
+Po pomnożeniu przez $|z-z_*|$ dostajemy
+$|f(z)-A(z)|\le\varepsilon|z-z_*|$,
+również dla $z=z_*$, gdzie obie strony są zerowe.
+Wybieramy $n$ tak duże, by $2^{-n}D<\delta$.
+Wtedy dla każdego $z\in T_n$ mamy
+$|z-z_*|\le2^{-n}D$, a więc
+\[
+ |f(z)-A(z)|\le\varepsilon\,2^{-n}D.
+\]
+Stosując oszacowanie całki przez długość drogi
+i maksimum modułu funkcji podcałkowej
+(\atlasref{AZ1-05::az1:thm:contour-estimate}{AZ I}),
+otrzymujemy
+\[
+\begin{aligned}
+ |I(T_n)|
+ &\le \ell(T_n)\max_{z\in\partial T_n}|f(z)-A(z)|\\
+ &\le (2^{-n}L)\,\varepsilon\,2^{-n}D
+   =4^{-n}\varepsilon LD.
+\end{aligned}
+\]
+Wobec wcześniejszej nierówności
+$|I(T)|\le4^n|I(T_n)|$ wynika stąd
+\[
+ |I(T)|\le\varepsilon LD.
+\]
+Liczby $L,D$ są skończone i nie zależą od
+$\varepsilon$. Ponieważ $\varepsilon>0$ było dowolne,
+$I(T)=0$.
+\end{proof}
+
+Zauważmy, że w dowodzie użyliśmy ciągłości $f$
+oraz istnienia pochodnej w punkcie $z_*$,
+a nie ciągłości funkcji $f'$.
+W szczególności nie opieramy się na późniejszym
+twierdzeniu o analityczności funkcji holomorficznych.
+
+% Dalsze sekcje: jeden punkt wyjątkowy; funkcje pierwotne
+% na obszarach gwiaździstych i lokalne funkcje pierwotne.
