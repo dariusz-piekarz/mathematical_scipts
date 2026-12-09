@@ -358,3 +358,6 @@ R3/S3 14/14 grup ostatniej partii (4 formalne, 10 tekstu ciągłego). Łącznie 
 
 ## Globalny audyt AT — etap 29 (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-global-consistency-29.md). AT-17–24: 101 jednostek, łącznie 25/36 (69,44%), 410 jednostek. D18 domknięcie porównania widm; D21–D31: kobordyzmy, Morse, indeksy, snopy. D22 i D24 powtórzony argument, D23 częściowe pokrycie porównania homologii Morse'a z DG-18. D27/D28 zachować różne dowody. Bez zmian TeX i formalnych odbiorów. Następnie AT-25–35, szczególnie AT-24/26/28 oraz ALG/KAT.
+
+## Globalny audyt AT — etap 30 (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-global-consistency-30.md). AT-25–35: 252 jednostki, łącznie 36/36 źródeł (100% inwentaryzacji), 662 jednostki według wzorców TeX. Macierz D01–D45 (nie 45 błędów). D32–35: stożki, Verdier, Leray, cykle pobliskie/zanikające; D36–39 styki ALG; D40–45 przypomnienia i specjalizacje. Kolejka pierwsza D02/D07/D10–D12, potem D32–D35. D09 oraz międzytomowe DG/KAT/ALG i archiwa pozostają otwarte. Bez zmian TeX i statusów. Następnie realizacja pierwszej partii napraw z lokalnym odbiorem.
