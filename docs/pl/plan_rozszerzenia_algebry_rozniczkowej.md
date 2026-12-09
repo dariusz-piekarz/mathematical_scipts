@@ -91,3 +91,6 @@ DA-05–08: lokalny odczyt 17 wcześniejszych zamian ujawnił potrzebę drugiej 
 
 
 DA-05–08: lokalny odczyt drugiej partii (22 zamiany) zakończony; kontynuacja diagnostyki z trzecią partią 33 celowanych zamian. [Raport](../../audits/differential_algebra/2026-12-09-DA-05-08-R3-S3-targeted-repair-03.md). Odczyt najnowszych zmian oraz pozostałe pokrycie DK-01 otwarte. Historyczne E3/DG-01 zachowane. Dedykowane CI DA-01–04/13 #48262426682 PASS na `bf1bd4d6f89abcb8bcc2ba9deb93c3bfb4638f2a`; PDF do wizualnego odbioru.
+
+
+DA-05–08: odczyt trzeciej partii (33 zamiany) i inwentaryzacja jednostek formalnych oraz tekstu ciągłego. Ostatnie 23 lokalne doprecyzowania wymagają jednorazowego odczytu; zakres wskazany w [raporcie](../../audits/differential_algebra/2026-12-09-DA-05-08-R3-S3-coverage-reconciliation.md). DK-01 otwarte do ostatniego odczytu i uzgodnienia dowodów, bez ponawiania historycznych audytów. Rejestry, manifest, integracja i CI odrębne.
