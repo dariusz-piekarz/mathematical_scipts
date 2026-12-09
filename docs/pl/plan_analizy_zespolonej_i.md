@@ -500,3 +500,6 @@ Tworzenie 6/6. Lokalna rozwiązywalność, jądro, lemat Dolbeaulta; Looman–Me
 
 ### 09.12.2026 — AZ1-12, audyt naprawczy 01
 Odczyt całych 6 sekcji, 21 etykiet jednostek i 19 dowodów. 31 lokalnych zmian, w tym doprecyzowanie przestrzeni, zależności PDE/DT, form Dolbeaulta, miary produktowej i zastosowania Baire'a. Oszacowanie Loomana–Menchoffa 8AM bez zmiany. Blob 82335b419a849c91613bae086a7d007a291f69df, raport audits/complex_analysis_i/2026-12-09-AZ1-12-repair-audit-01.md, statyka 22 etykiet, 19 dowodów, 51 odsyłaczy. Audyt naprawczy zakończony; pierwsza czysta stabilizacja 0/2. Bez aktywacji, CI szkicu i formalnych awansów. Następnie pierwsza stabilizacja.
+
+### 09.12.2026 — AZ1-12, pierwsza czysta stabilizacja
+PASS 1/2, R3 21/21, S3 21/21, 19/19 dowodów. Źródło bez zmian (82335b419a849c91613bae086a7d007a291f69df). Ponowny pełny odczyt i weryfikacja metody Loomana–Menchoffa ze źródłem Narasimhana §1.6. 32/32 kwalifikowanych wystąpień (31 celów, 16 plików), 19/19 lokalnych, 22 unikatowe etykiety, środowiska zbilansowane. Raport audits/complex_analysis_i/2026-12-09-AZ1-12-stabilization-01.md. Bez wykonawczego resolvera, kompilacji, formalnych awansów i zmian ITER6. Następnie druga czysta stabilizacja.
