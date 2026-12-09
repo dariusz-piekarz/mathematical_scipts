@@ -373,3 +373,6 @@ R3/S3 14/14 grup ostatniej partii (4 formalne, 10 tekstu ciągłego). Łącznie 
 
 ## Globalny audyt AT — etap 34 (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-global-consistency-34.md). D12 sceptyczny PASS (2+1), D07 drugi czysty odczyt (2/2), sceptyczny otwarty. D02/D10/D11 nie otwierano. Wdrożono D32–D35 w AT-26/28; zachowano 32/32 etykiety. Właściciele KAT-25, AT-24, AT-26, zachowano nowe zakresy zastosowań. Bez formalnych awansów i CI/PDF. Następnie sceptyczny D07, pierwszy niezależny odczyt D32–D35.
+
+## Globalny audyt AT — etap 35 (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-global-consistency-35.md). D07 sceptyczny PASS, pierwsza partia D02/D07/D10–D12 lokalnie odebrana. D32–D35: pierwszy niezależny odczyt 4/4, poprawność matematyczna PASS, D33 czysty; w D32/D34/D35 doprecyzowano strzałki stożka, hipotezy Leraya i działanie grupy nakrycia. Zachowano 32 etykiety. Bez CI/PDF i formalnych awansów. Następnie odczyt korekt S3 oraz ograniczone potwierdzenia drugiej partii.
