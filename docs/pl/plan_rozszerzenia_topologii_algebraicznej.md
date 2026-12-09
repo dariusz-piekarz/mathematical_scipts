@@ -502,3 +502,7 @@ Ponowne żądanie CI: commit 4b63bb0a6b5c9af26977a850baff53d731daf357, reviewed_
 
 ## AT-36 — pierwsza stabilizacja, lokalny odbiór 5–6 i odczyt 7 (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-36-stabilization-01d.md). Pierwszy odczyt 7/7, czysta pierwsza stabilizacja 6/7. Potwierdzono poprawki 5–6. Sekcja 7: 12 celowanych zmian, m.in. teleskop lokalizacji (Cnossen §7.2), naturalność typizacji, multiplikatywność przekroju BP i kontrola kierunku generatorów t_n. Ravenel 4.1.12, 4.1.18–19, A2.1.26–27 oraz Rognes §3 sprawdzone. Sekcje 1–6 niezmienione; 54/54 etykiety, 27/27 dowodów. Bez formalnego odbioru, CI i aktywacji. Następnie lokalny odbiór 7 i druga stabilizacja 1–2.
+
+
+## AT-36 — zamknięcie pierwszej stabilizacji, drugi odczyt 1–2 (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-stabilization-02a.md). Pierwsza czysta stabilizacja 7/7. Drugi odczyt 2/7, czysta druga stabilizacja całych sekcji 0/7. Potwierdzono poprawki sekcji 7, w tym lokalizację i współoperacje BP. Sekcje 1–2: 5 celowanych napraw (konfiguracje poziomów, zakres indeksów PT, addytywność i homotopia ściągnięć produktowych). 54/54 etykiety, 27/27 dowodów, sekcje 3–7 niezmienione. Bez formalnego odbioru i CI. Następnie lokalny odbiór 1–2 i druga stabilizacja 3–4.
