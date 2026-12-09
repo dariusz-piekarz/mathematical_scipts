@@ -248,3 +248,6 @@ Docelowy odczyt grupy 2 PASS, teoria 19/19 lokalnie 2+1 (z redakcyjnym domknięc
 
 ### 09.12.2026 — AZ1-05, aktywacja na gałęzi AZ I
 Aktywny rozdział czwarty z zachowanym ID AZ1-05 i blobem 33a89d47427f9b8eb25141b7b898d630dbdea65a. Katalog i książka zgodne, test ch05 zainstalowany, workflow rozszerzony o kontrolę numeru 4 oraz artefakt całego tomu. Raport audits/complex_analysis_i/2026-12-09-AZ1-05-activation-01.md. Szkic zachowany do odbioru technicznego; rejestry tylko proponowane. Bez zmian ITER6. CI/PDF i wykonawcze testy otwarte.
+
+### 09.12.2026 — AZ I, odbiór techniczny czterech rozdziałów
+CI 48252272683 PASS, artefakt 16259291514, PDF 34 strony, 83 wewnętrzne cele odsyłaczy poprawne, AZ1-05 numer 4 w AUX i test stabilnego ID PASS. Przegląd renderów wykrył krótki samotny akapit na końcu AZ1-03 (fizyczna strona 26). Wyłącznie podział strony przed zasadniczym twierdzeniem algebry, bez zmiany matematyki. Raport audits/complex_analysis_i/2026-12-09-AZ1-01-05-technical-review-01.md. Końcowy odbiór typografii po rewalidacji; formalne rejestry i centralna integracja nadal otwarte.
