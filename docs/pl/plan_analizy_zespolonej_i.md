@@ -317,3 +317,6 @@ CI 48275379770 PASS, PDF 51 stron, 119/119 celów odsyłaczy, AUX/TOC stabilne. 
 
 ### 09.12.2026 — AZ1-09, przegląd materiałowy
 Rozliczono §7–8 Błockiego i istniejącą teorię szeregów AM2-11. Cztery sekcje: rozwinięcie Taylora; analityczność i jednoznaczność; zera, krotność i zasada identyczności; lokalna postać i odwrotność. Bez powielania teorii AM2-11, bez Weierstrassa, Rouchégo, maksimum i globalnego twierdzenia o otwartości w dowodach. Raport audits/complex_analysis_i/2026-12-09-AZ1-09-material-review-01.md. Tworzenie 0/4, archiwa otwarte. Następnie szkic sekcji 1–2.
+
+### 09.12.2026 — AZ1-09, szkic sekcji 1–2
+Tworzenie 2/4: rozwinięcie Taylora, promienie, oszacowania, analityczność i jednoznaczność. Raport audits/complex_analysis_i/2026-12-09-AZ1-09-draft-01.md. Kontrola statyczna PASS; bez aktywacji, nowych przykładów, CI i formalnych awansów. Następnie sekcje 3–4.
