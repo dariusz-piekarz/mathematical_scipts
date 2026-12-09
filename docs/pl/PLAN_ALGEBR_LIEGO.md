@@ -703,3 +703,6 @@ Wpis LIE-22 dodano do DG-01 drafts, in_progress, reviewed_blob 3581d3b675c49809f
 
 ### LIE-23 — tworzenie grupy 1 (09.12.2026)
 Szkic `drafts/pl/lie_algebras/23-inwolucje-i-rozklady-cartana.tex`: 1/5 grup, 5 jednostek etykietowanych, 4 dowody; niezmienniczość Killinga, inwolucja Cartana, rozkład i jego własności, sprzężenie operatorów dołączonych, przypadek ujemnie określonej formy Killinga. R3/S3 przy pisaniu, bez zakładania istnienia ogólnej inwolucji Cartana. Raport `audits/lie_algebras/2026-12-09-LIE-23-construction-part-01.md`. Struktura PASS (6 etykiet). Bez aktywacji, audytów formalnych, CI/PDF/P2. Następnie grupa 2 — rachunek spektralny samosprzężonych automorfizmów.
+
+### LIE-23 — tworzenie grupy 2 (09.12.2026)
+Szkic: 2/5 grup, 9 jednostek etykietowanych, 8 dowodów. Nawias przestrzeni własnych, automorfizmy |A|^t oraz sgn(A), transport przez liniową/antyliniową inwolucję i wzór F*=τF^{-1}τ. R3/S3 przy pisaniu; grupa 1 bez zmian. Raport `audits/lie_algebras/2026-12-09-LIE-23-construction-part-02.md`. Struktura PASS (10 etykiet). Bez aktywacji, audytów formalnych, CI/PDF/P2. Następnie grupa 3 — istnienie inwolucji Cartana.
