@@ -332,3 +332,6 @@ Przejrzano 12 grup (łącznie 22). Uściślono rozkład, krotność, składowe s
 
 ### 09.12.2026 — AZ1-09, pierwsza stabilizacja teorii
 Pierwszy czysty odczyt 22/22, R3/S3 PASS na blobie f19902d8567bb532817c8e7b965e4466107565d5. 17 etykiet, 14 dowodów, 63 wystąpienia odsyłaczy sprawdzone statycznie. Osiem zależności zgodnych z audytem naprawczym, trzy zewnętrzne zgodne z ITER6. Raport audits/complex_analysis_i/2026-12-09-AZ1-09-stabilization-01.md. TeX niezmieniony. Bez CI, aktywacji i formalnych awansów, pełne archiwa i resolver otwarte. Następnie druga stabilizacja 22 grup.
+
+### 09.12.2026 — AZ1-09, druga stabilizacja teorii
+Drugi czysty odczyt 22/22, R3/S3 PASS, teoria 2/2 na niezmienionym blobie f19902d8567bb532817c8e7b965e4466107565d5. Sprawdzono sytuacje graniczne oraz łańcuchy dowodowe AM2-11, AZ1-03, AZ1-02. Statyka PASS, osiem zależności niezmienionych, trzy zewnętrzne zgodne z ITER6. Raport audits/complex_analysis_i/2026-12-09-AZ1-09-stabilization-02.md. Bez CI, aktywacji i formalnych awansów; archiwa i resolver otwarte. Następnie sceptyczny odbiór wszystkich 22 grup.
