@@ -280,3 +280,6 @@ Odczytano 17 jednostek (5 dowodów, 3 przykłady, 5 definicji, 1 fakt, 3 akapity
 
 ## AT-35 — pierwsza stabilizacja teorii sekcji 1–2 (09.12.2026)
 Pierwszy czysty odczyt 14/14 jednostek teorii tej partii (5/5 dowodów), 2/7 sekcji. Blob 9d48f6d5e3823d55f57eace1e173072b88434b9b, TeX niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-stabilization-01-sections-01-02.md). R3/S3 sprawdzone osobno, zależności zgodne, źródła May ponownie potwierdzone. Przykłady pozostają w osobnej ścieżce 1+1. Bez formalnych odbiorów i CI. Następnie pierwsza stabilizacja sekcji 3–4.
+
+## AT-35 — pierwsza stabilizacja sekcji 3–4 (09.12.2026)
+17/17 jednostek odczytanych, 7/7 dowodów; 15/17 czystych odczytów, U30 i U33 po lokalnych naprawach wymagają czystej kontroli. Korekta gramatyczna U27 bez zmiany matematyki. Blob ecb04e2241a3c24d54dacb28d0ceff7b9142679a. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-stabilization-01-sections-03-04.md). Sekcje 1–2 i 5–7 zachowane. Bez CI i formalnych odbiorów. Następnie odczyt U30/U33, potem sekcje 5–6.
