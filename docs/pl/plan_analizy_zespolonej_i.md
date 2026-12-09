@@ -242,3 +242,6 @@ Przyjęto nazwę metryka sferyczna, znormalizowana do średnicy 1 i odróżniona
 
 ### 09.12.2026 — AZ1-05, sceptyczny odbiór
 18/19 grup teorii bez zmian, przykład 1+1 PASS. Grupa 2: dodano jawne przejście od długości z całką Lebesgue'a do Riemanna przez AM2-29 i odsyłacz o skończonych zmianach z AM1-30. Lokalna kontrola po naprawie PASS, odrębny docelowy odczyt tylko tej grupy otwarty. Szkic bcc1eaed900b4ee7de059efd9ea6a2b879029583 → 33a89d47427f9b8eb25141b7b898d630dbdea65a, raport audits/complex_analysis_i/2026-12-09-AZ1-05-skeptical-01.md. Nie ponawiać pozostałych jednostek. Bez CI i formalnych awansów. Następnie domknięcie grupy 2 i kontrakt ID/pozycja.
+
+### 09.12.2026 — AZ1-05, domknięcie lokalne i przygotowanie aktywacji
+Docelowy odczyt grupy 2 PASS, teoria 19/19 lokalnie 2+1 (z redakcyjnym domknięciem), przykład 1+1 PASS. TeX bez zmian (33a89d47427f9b8eb25141b7b898d630dbdea65a). Kontrakt pozycji 4 / ID AZ1-05 sprawdzony statycznie, kandydat testu docs/pl/complex_analysis_materials/az1-integration/test_complex_analysis_i_ch05.py.in, raport audits/complex_analysis_i/2026-12-09-AZ1-05-targeted-closure-01.md. Nie uruchomiono testu, generatora, pełnego resolvera ani CI. Formalne DK-01/E3/DG-01, archiwa i rejestr centralny otwarte. Następnie aktywacja i jeden zbiorczy CI/PDF z rozszerzonym zakresem.
