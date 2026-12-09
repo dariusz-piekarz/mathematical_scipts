@@ -284,3 +284,6 @@ Aktywny rozdział piąty, ID AZ1-06, dokładny blob 68c16ad379255f512c872928efc2
 
 ### 09.12.2026 — AZ1-08, przegląd materiałowy
 Rozliczono §5 i tw. 6.1 Błockiego oraz zależności AZ1-02/05/06. Cztery sekcje: lokalny wzór na kole, całki z jądrem i pochodne wszystkich rzędów, wartość średnia i oszacowania, Morera. Bez AZ1-07, analityczności, Liouville'a i późniejszych osobliwości w dowodach. Raport audits/complex_analysis_i/2026-12-09-AZ1-08-material-review-01.md. Tworzenie 0/4; archiwa otwarte. CI AZ1-06 48261329067 zakończony success, odbiór artefaktu/PDF otwarty. Następnie odbiór PDF i szkic sekcji 1–2.
+
+### 09.12.2026 — AZ I, lokalny odbiór techniczny pięciu rozdziałów
+CI 48261329067 PASS, PDF 43 strony, 101/101 celów odsyłaczy, wizualnie odebrano spis treści i dziewięć nowych stron; 33 wcześniejsze identyczne. Wycofano identyczny szkic AZ1-06. Raport audits/complex_analysis_i/2026-12-09-AZ1-01-06-technical-final-01.md. Formalne rejestry, archiwa i centralna integracja pozostają otwarte. Następnie tworzenie AZ1-08.
