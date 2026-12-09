@@ -685,3 +685,6 @@ Szkic: 4/5 grup, 19 jednostek etykietowanych; definicja formy rozszczepionej, rz
 
 ### LIE-22 — tworzenie grupy 5 (09.12.2026)
 Szkic: 5/5 grup, 22 jednostek etykietowanych; definicja formy zwartej, forma hermitowska i kryterium określoności, konstrukcja sprzężenia z relacji Serre'a, dowód dodatniości na h i wszystkich przestrzeniach korzeniowych przez indukcję i wzory L(m). Grupy 1–4 bez zmian. R3/S3 podczas pisania. Raport `audits/lie_algebras/2026-12-09-LIE-22-construction-part-04.md`. Unikatowość etykiet i zagnieżdżenie środowisk PASS. Bez aktywacji, audytów formalnych, CI/PDF/P2 i E3/DG-01. Następnie pełny audyt naprawczy LIE-22 i stabilizacje 2+1.
+
+### LIE-22 — audyt naprawczy (09.12.2026)
+Odczyt 5/5 sekcji, 22/22 jednostek etykietowanych, 17/17 dowodów i tekstu ciągłego. 19 lokalnych korekt kompletności i języka, osobne oceny R3/S3 w raporcie `audits/lie_algebras/2026-12-09-LIE-22-repair-audit.md`. Zachowano 23 etykiet; 37/37 celów ref jednoznacznych źródłowo, struktura PASS. Nie jest to stabilizacja. Bez aktywacji, formalnych E3/DG-01/DK-01, CI/PDF/P2. Następnie pierwsza czysta stabilizacja LIE-22, integracja LIE-18–21 niezależnie.
