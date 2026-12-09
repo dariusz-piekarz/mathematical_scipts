@@ -299,3 +299,6 @@ Zapisano sekcje 3–4: wartość średnia, nierówności Cauchy'ego również dl
 
 ### 09.12.2026 — AZ1-08, audyt naprawczy sekcji 3–4
 8 grup odczytu, 12 lokalnych zmian R3/S3. Rozliczono parametryzację i końce przedziału, maksimum i nierówności, granicę promieni, hipotezy Morery i wszystkie implikacje lokalnej charakterystyki. Raport audits/complex_analysis_i/2026-12-09-AZ1-08-repair-02.md. Audyt naprawczy 4/4; 17 grup łącznie. Sekcje 1–2 niezmienione. Bez aktywacji, CI i formalnych awansów. Następnie pierwsza czysta stabilizacja 17 grup.
+
+### 09.12.2026 — AZ1-08, pierwsza stabilizacja teorii
+Pierwszy czysty odczyt 17/17 grup, R3/S3 PASS na blobie ef92fab91e4c586a2c6f4d2b47a7015d13536905. 11 etykiet, 10 dowodów, 39 wystąpień odsyłaczy sprawdzonych statycznie. Trzy zależności AM zgodne z ITER6. Raport audits/complex_analysis_i/2026-12-09-AZ1-08-stabilization-01.md. TeX niezmieniony; bez nowych przykładów, aktywacji, CI i formalnych awansów. Pełne archiwa i resolver otwarte. Następnie druga stabilizacja wszystkich 17 grup teorii.
