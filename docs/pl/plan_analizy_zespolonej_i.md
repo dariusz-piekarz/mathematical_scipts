@@ -230,3 +230,6 @@ Na zgłoszenie użytkownika rozpisano b_k i niepusty zbiór indeksów J oraz min
 
 ### 09.12.2026 — AZ1-05, pierwsza stabilizacja
 Pierwszy czysty odczyt 19/19 grup teorii i pierwszy odczyt 1/1 przykładu, R3/S3 PASS na blobie bcc1eaed900b4ee7de059efd9ea6a2b879029583. Cztery zależności AM zgodne z ITER6. Rachunku przykładu nie ponawiano (repair-02). Raport audits/complex_analysis_i/2026-12-09-AZ1-05-stabilization-01.md. TeX niezmieniony. Bez CI AZ1-05 i formalnych awansów. Odrębny CI AZ1-01–03 po doprecyzowaniu d'Alemberta 48188895904 success, PDF nieoglądany. Następnie druga stabilizacja teorii i odrębny sceptyczny odbiór.
+
+### 09.12.2026 — AZ I, notacja metryk
+Decyzja użytkownika: d_X, skrót d wyłącznie po jawnym wcześniejszym ustaleniu jednej metryki w całym rozdziale. Standard zapisano na gałęzi AZ I, poprawiono AZ1-01 i AZ1-02, lokalna rewalidacja notacji PASS, bez zmian matematyki. Raport audits/complex_analysis_i/2026-12-09-AZ1-metric-notation-01.md. Centralny standard wymaga uzgodnienia z ITER6, nowy CI/PDF otwarte. AZ1-05 bez zmian; kontynuować drugą stabilizację.
