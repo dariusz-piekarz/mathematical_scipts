@@ -265,3 +265,6 @@ Sekcje 1–6/7, blob c27d26ce7c4caeda677f76063bd9a118832bc02d, 18 dowodów, 7 pr
 
 ## AT-35 — domknięcie redakcji kandydata (09.12.2026)
 Sekcje 7/7, blob 02caeb231063d2b536841bafdce27d51d7968984, 21 dowodów, 7 przykładów, 64 etykiet. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-draft-04.md). Dodano sfery reprezentacji, RO(G), kompletne uniwersum, właściwą stabilną teorię ekwiwariantną, powiązania Mackey/Bredon/Burnside. Warunkowy temat Smitha/lokalizacji odłożono. Kontrola strukturalna PASS, pełny audyt matematyczny i źródłowy otwarty. Bez CI, stabilizacji i formalnych odbiorów. Następnie audyt naprawczy sekcji 1–2.
+
+## AT-35 — audyt naprawczy sekcji 1–2 (09.12.2026)
+Odczytano 17 jednostek (5 dowodów, 3 przykłady, 5 definicji, 1 fakt, 3 akapity/wprowadzenia); blob 3f7b4bcf8c24cacf0e2258b3ad7887a180c3669a. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-repair-sections-01-02.md). Naprawiono kompletność definicji G-CW, wykazanie warunków CW dla punktów stałych i orbit, typy i uzasadnienia działań, funktorialności i przykładów. May 1982 i 1996 zweryfikowane bezpośrednio; kontrola archiwów celowana, globalny skan treści otwarty. Sekcje 3–7 niezmienione. Bez CI, stabilizacji i formalnych odbiorów. Następnie audyt naprawczy sekcji 3–4.
