@@ -482,3 +482,8 @@ Właściciel AA-DK01-R3S3-2026-12-08. Na wejściu 9700001d85a61dccd4623f89f94bc1
 ### AA — regresje wspólnego CI rozliczone (09.12.2026)
 
 Na polecenie użytkownika ograniczone przejęcie 11 regresji #18. Skorygowano 11 asercji na podstawie aktualnych właścicieli etykiet, porównania dodanych odsyłaczy i dwóch doprecyzowanych zapisów matematycznych; bez zmian TeX-u, manifestów i odbiorów. Końcowy commit 9e208ca0195431e989bb4c07154c9994e8e3ae41. CI 48289634170, job 148253375773: manifesty i pełna regresja PASS, instalacja TeX w toku. Odrębny CI 48289634008 otwarty. Raport `audits/abstract_algebra/2026-12-09-AA-11-regression-reconciliation.md`. Następnie wizualny odbiór aktualnego PDF i końcowe rozliczenie rejestrów AA, bez powtarzania odebranych audytów matematycznych.
+
+
+### AA — pełny wspólny CI PASS (09.12.2026)
+
+CI 48289634170 na 9e208ca0195431e989bb4c07154c9994e8e3ae41, job 148253375773, zakończony sukcesem: manifesty PASS, 3730 testów OK, wszystkie pięć PDF po stabilizacji AUX/TOC, artefakt 16277120345. AA PDF 235 stron; pełna wizualna kontrola AA nie została wykonana w zadaniu usunięcia blokady LIE. Osobny split CI 48289634008 FAIL w testach całego repozytorium (14 porażek poza etapem zaliczonej regresji algebraicznej). Zachować wcześniejsze formalne dowody i rozliczyć aktualny odbiór AA bez powtarzania audytów matematycznych.

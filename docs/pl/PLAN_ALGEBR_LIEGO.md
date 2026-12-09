@@ -560,3 +560,8 @@ Na b0c37ea95b314a3b55cd7702d6b0e4671cc61845 potwierdzono 17/17 źródeł w M/E i
 ### Wznowienie LIE-18 po naprawie AA (09.12.2026)
 
 Użytkownik polecił naprawić AA i kontynuować 18 oraz kolejne rozdziały zgodnie z planem. 11 regresji naprawionych w 9e208ca0195431e989bb4c07154c9994e8e3ae41; CI 48289634170 manifesty/regresje PASS, kompilacja/PDF otwarte. Szkic 18 345bb948899fe7f5afeb6530775abd174b14824d zgodny z wcześniejszym odbiorem teorii 2+1 i przykładów 1+1. Wszystkie 8 bezpośrednich zależności zmienione, 8/8 aktualnych zastosowań uzgodnionych źródłowo; raport `audits/lie_algebras/2026-12-09-LIE-18-dependency-r3-s3-preflight.md`. Odczyt kompletności wskazał doprecyzowania R3/S3 przed integracją, bez powtarzania rachunków. Nie aktywowano 18, nie nadano formalnych statusów. Następnie lokalne naprawy R3/S3 i rewalidacja, integracja, odbiór techniczny; LIE-19 kohomologia Chevalleya–Eilenberga, dalej wg planu.
+
+
+### LIE-01–17 — pełny CI i odbiór PDF PASS (09.12.2026)
+
+CI 48289634170 na 9e208ca0195431e989bb4c07154c9994e8e3ae41: manifesty, 3730 testów OK, stabilizacja AUX/TOC i artefakt 16277120345 PASS. LIE 116 stron, obejrzano układ 116/116, bez usterek blokujących; 17/17 aktualnych blobów na przebiegu zgodnych z kandydatami M/E. Raport `audits/lie_algebras/2026-12-09-LIE-01-17-technical-ci-pdf.md`. Nie utożsamiać z formalnym uzgodnieniem zależności i rejestrów: historyczne statusy 9/17, aktualny odbiór techniczny CI/PDF 17/17, formalny zapis 10–17 pozostaje otwarty. Bramka kontekstowa 9 REVIEW poza LIE, odrębny split CI FAIL w testach repozytorium; P2 nie rozliczony. #18 wąska blokada usunięta. Kontynuować lokalne doprecyzowania LIE-18 i uzgodnienie formalnych rejestrów 01–17 bez powtarzania odebranych audytów. Potem integracja 18 i dalszy plan.
