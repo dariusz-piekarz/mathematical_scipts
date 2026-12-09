@@ -688,3 +688,6 @@ Szkic: 5/5 grup, 22 jednostek etykietowanych; definicja formy zwartej, forma her
 
 ### LIE-22 — audyt naprawczy (09.12.2026)
 Odczyt 5/5 sekcji, 22/22 jednostek etykietowanych, 17/17 dowodów i tekstu ciągłego. 19 lokalnych korekt kompletności i języka, osobne oceny R3/S3 w raporcie `audits/lie_algebras/2026-12-09-LIE-22-repair-audit.md`. Zachowano 23 etykiet; 37/37 celów ref jednoznacznych źródłowo, struktura PASS. Nie jest to stabilizacja. Bez aktywacji, formalnych E3/DG-01/DK-01, CI/PDF/P2. Następnie pierwsza czysta stabilizacja LIE-22, integracja LIE-18–21 niezależnie.
+
+### LIE-22 — pierwsza czysta stabilizacja (09.12.2026)
+Blob 3581d3b675c49809f6590b6f228e3fc5ba1f09fe bez zmian. 1/2: 5/5 sekcji, 22/22 jednostek, 17/17 dowodów, tekst ciągły; R3/S3 osobno PASS, bez koniecznych poprawek. 7/7 zależności zgodnych z audytem naprawczym; wcześniejsza kontrola 37/37 celów ref i 23 etykiet zachowuje ważność. Raport `audits/lie_algebras/2026-12-09-LIE-22-stabilization-01.md`. Bez aktywacji, formalnych E3/DG-01/DK-01, CI/PDF/P2. Następnie druga czysta stabilizacja.
