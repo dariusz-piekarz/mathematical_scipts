@@ -464,3 +464,6 @@ Pozycja 11, przydział drafts/pl/complex_analysis_i/12-operator-d-bar-w-jednej-z
 
 ### 09.12.2026 — AZ1-07, doprecyzowanie dziedzin
 Na pytanie użytkownika rozróżniono zbiór otwarty i obszar na początku rozdziału i sekcji 2–6. Wszystkie bloki teorii i dowodów oraz etykiety i odsyłacze niezmienione; jednorazowa kontrola nowych kontekstów PASS. Blob b25f9573ab431c98da7fc8ef0e48608abf7b5591, raport audits/complex_analysis_i/2026-12-09-AZ1-07-open-set-domain-clarification.md. Ponowny odbiór techniczny oczekuje, bez ponawiania historycznych audytów. AZ1-12 pozostaje następny.
+
+### 09.12.2026 — AZ1-12, szkic sekcji 1–2
+Tworzenie 2/6. Operator dystrybucyjny, parowanie bez sprzężenia, zgodność z klasycznym, Δ=4∂∂bar, lokalna całkowalność E i tożsamość fundamentalna przez AZ1-07. Jawne U otwarte, bez spójności. Blob f13ef957fb5b07e8d9be88fa52cf05a93db64cba, raport audits/complex_analysis_i/2026-12-09-AZ1-12-draft-01.md. Statyka 7 etykiet, 5 dowodów, 12 odsyłaczy. CI poprawki AZ1-07 48339817444 success, PDF jeszcze nieodebrany. Bez aktywacji, nowego CI, formalnych awansów i zmian ITER6. Następnie sekcje 3–4.
