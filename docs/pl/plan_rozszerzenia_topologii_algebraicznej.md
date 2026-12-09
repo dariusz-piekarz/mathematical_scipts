@@ -474,3 +474,7 @@ Ponowne żądanie CI: commit 4b63bb0a6b5c9af26977a850baff53d731daf357, reviewed_
 
 ## AT-36 — audyt naprawczy sekcji 1–2 (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-36-repair-01.md). Odczyt naprawczy 2/7. Uzupełniono R3/S3 stabilnych struktur, pustej rozmaitości, kołnierzy, orientacji, sumy i produktu, map widma oraz ilorazów Thoma. Zweryfikowano Cnossen §10.2–10.3 (HTML), doprecyzowano źródła i zakres twierdzeń zewnętrznych. 54/54 etykiety i 27/27 dowodów zachowane; sekcje 3–7 niezmienione. Bez formalnego odbioru, CI i aktywacji. Następnie audyt naprawczy 3–4.
+
+
+## AT-36 — audyt naprawczy sekcji 3–4 (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-repair-02.md). Odczyt naprawczy 4/7 sekcji, 24 celowanych zamian. Uściślono orientację MU jako klasę Eulera wiązki funkcjonałów, model przestrzeni Thoma i zgodność przekroju zerowego, hipotezy i typy, granicę Milnora, gradację, podstawienia oraz morfizmy praw formalnych. Miller §2 s. 42–45 sprawdzony; pełna weryfikacja ogólnej wersji twierdzenia o wiązce rzutowej i klas Thoma pozostaje otwarta. 54/54 etykiety, 27/27 dowodów, reszta sekcji niezmieniona. Bez formalnego odbioru, CI i aktywacji. Następnie 5–6, weryfikacja konwencji Quillena i współoperacji.
