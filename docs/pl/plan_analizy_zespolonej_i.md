@@ -473,3 +473,6 @@ Na polecenie użytkownika doprecyzowano istniejącą regułę S3 w AGENTS.md na 
 
 ### 09.12.2026 — AZ I, przekrojowa kontrola S3, partia 2
 Pełny odczyt AZ1-03/05, 27+22 lokalnych zastąpień, pojedynczy lokalny odczyt PASS; etykiety, odsyłacze i matematyczne hipotezy zachowane. Bloby 9145e9aacb6b6c731006cd1145e7c0a1a4cdbdde, 6222a5802e34522ed653c221130382be4ec78243. Raport audits/complex_analysis_i/2026-12-09-AZ1-S3-context-types-02.md. Pokrycie 4/11; odbiór techniczny nowych blobów otwarty, historyczne zachowane. Bez centralnych awansów i zmian ITER6. Następnie AZ1-06/08.
+
+### 09.12.2026 — AZ I, przekrojowa kontrola S3, partia 3
+Pełny odczyt AZ1-06/08, 22+20 lokalnych zastąpień; jednorazowy odbiór zmienionych jednostek PASS. Konteksty dziedzin, typy obiektów pomocniczych, metryki, parametryzacje i funkcje podcałkowe. Etykiety, odsyłacze, hipotezy i rachunki zachowane. Bloby eab47f367439aabfbadbf3b7351e2b7886b2ed31, 364977f823fb630b0b4527625b960e003c1d8ba8. Raport audits/complex_analysis_i/2026-12-09-AZ1-S3-context-types-03.md. Pokrycie 6/11; aktualny odbiór techniczny otwarty, bez formalnych awansów i zmian ITER6. Następnie AZ1-09/10.
