@@ -1041,21 +1041,23 @@ nadal ma sens.
 \end{proof}
 
 \paragraph{Geometria rozkładu SVD.}
-Niech $U$ i $V$ będą obrotami płaszczyzny oraz
-$\Sigma=\operatorname{diag}(2,s)$, gdzie $0\le s\le2$.
+Niech \(K=\mathbb R\), a \(U,V\in\operatorname{Mat}_{2\times2}(\mathbb R)\)
+będą macierzami obrotów płaszczyzny.
+Niech \(\Sigma=\operatorname{diag}(2,s)\), \(s\in[0,2]\).
 Przekształcenie $A=U\Sigma V^T$ działa kolejno przez
 obrót $V^T$, skalowanie $\Sigma$ i obrót $U$.
 Obrót $V^{\mathsf T}$ zachowuje okrąg jednostkowy,
 więc dla $s>0$ po skalowaniu otrzymujemy punkty
-$(2\cos t,s\sin t)$, spełniające równanie
-$x^2/4+y^2/s^2=1$. Obrót $U$ zachowuje długości
-półosi. Dla $s=0$ otrzymujemy odcinek
-$\{2aUe_1:a\in[-1,1]\}$.
-W kolejnych etapach wizualizacji kolorowe wektory
-przedstawiają obrazy kolumn macierzy $V$ przez
-identyczność, $V^{\mathsf T}$, $\Sigma V^{\mathsf T}$
-oraz $U\Sigma V^{\mathsf T}$. Ustalono kąty obrotów
-$U,V$ odpowiednio na $35^\circ$ i $25^\circ$.
+\((2\cos t,s\sin t)\) dla \(t\in[0,2\pi]\), spełniające równanie
+\(x^2/4+y^2/s^2=1\) w standardowych współrzędnych \(x,y\)
+przed końcowym obrotem. Obrót \(U\) zachowuje długości półosi.
+Dla \(s=0\) otrzymujemy odcinek \(\{2aUe_1:a\in[-1,1]\}\),
+gdzie \(e_1=(1,0)^{\mathsf T}\).
+W czterech etapach wizualizacji (indeksy \(0,1,2,3\))
+kolorowe wektory przedstawiają obrazy kolumn \(V\) przez
+\(I_2\), \(V^{\mathsf T}\), \(\Sigma V^{\mathsf T}\)
+oraz \(U\Sigma V^{\mathsf T}\). Ustalono kąty obrotów \(U,V\)
+odpowiednio na \(35^\circ\) i \(25^\circ\); kod przelicza stopnie na radiany.
 \begin{lstlisting}[language=Python]
 import numpy as np
 import plotly.graph_objects as go
@@ -1100,7 +1102,11 @@ Niech \(A=U\Sigma V^*\)
 będzie rozkładem SVD
 z
 Twierdzenia~\ref{thm:lin15-svd}
-i \(r=\operatorname{rk}A\).
+i \(r=\operatorname{rk}A\), gdzie \(m,n,p\) są jak w tym twierdzeniu.
+Kolumny \(U\) oznaczamy \(u_i\in K^m\), \(1\leq i\leq m\),
+a kolumny \(V\) przez \(v_j\in K^n\), \(1\leq j\leq n\).
+Dopełnienie jądra bierzemy w \(K^n\); normy wektorów w \(K^m,K^n\)
+są standardowe.
 Wówczas
 \[
  \begin{aligned}
@@ -1117,13 +1123,13 @@ przekształcenia \(A\) norma
 operatorowa wynosi
 \[
  \|A\|_{\mathrm{op}}
- :=\sup_{x\ne0}\frac{\|Ax\|}{\|x\|}
+ :=\sup_{x\in K^n\setminus\{0\}}\frac{\|Ax\|}{\|x\|}
  =\sigma_1(A).
 \]
-Jeżeli \(A=0\), przyjmujemy
-\(\|A\|_{\mathrm{op}}=0\).
-Dla normy Frobeniusa
-\(\|A\|_F^2:=\sum_{i,j}|A_{ij}|^2\)
+Jeżeli \(A=0\) i \(n>0\), supremum ilorazów norm wynosi \(0\).
+Przy \(n=0\) przyjmujemy \(\|A\|_{\mathrm{op}}=0\).
+Dla normy Frobeniusa na \(\operatorname{Mat}_{m\times n}(K)\)
+\(\|A\|_F^2:=\sum_{i=1}^m\sum_{j=1}^n|A_{ij}|^2\)
 zachodzi
 \[
  \|A\|_F^2
@@ -1131,7 +1137,7 @@ zachodzi
 \]
 \end{stwierdzenie}
 \begin{proof}
-Dla \(x=\sum_{i=1}^n c_iv_i\) mamy
+Dla \(x=\sum_{i=1}^n c_iv_i\in K^n\), \(c_i\in K\), mamy
 \(Ax=\sum_{i=1}^r c_i\sigma_i u_i\).
 Zatem obraz zawiera się w rozpiętości pierwszych
 \(r\) wektorów \(u_i\), a każdy taki \(u_i\) należy
@@ -1142,7 +1148,7 @@ gdy \(c_1=\cdots=c_r=0\).
 Ostatni wzór wynika z ortonormalności bazy \((v_i)\).
 Dla \(r=0\) pierwsza rozpiętość jest zerowa,
 a jądrem jest całe \(K^n\).
-Jeśli \(x=\sum_{j=1}^n c_jv_j\),
+Jeśli \(x=\sum_{j=1}^n c_jv_j\in K^n\), \(c_j\in K\),
 to
 \[
  \|Ax\|^2
@@ -1161,10 +1167,8 @@ Norma Frobeniusa spełnia
  \|A\|_F^2
  =\operatorname{tr}(A^*A),
 \]
-ponieważ elementem \(j\)-tym
-przekątnej \(A^*A\)
-jest suma kwadratów modułów
-elementów \(j\)-tej kolumny.
+ponieważ dla \(1\leq j\leq n\) element \(j\)-ty przekątnej \(A^*A\)
+jest równy \(\sum_{i=1}^m|A_{ij}|^2\).
 Z diagonalizacji \(A^*A=V(\Sigma^*\Sigma)V^*\)
 i niezmienniczości śladu przy podobieństwie
 otrzymujemy
@@ -1184,6 +1188,8 @@ Niech
  A=\begin{pmatrix}3&0&0\\0&2&0\end{pmatrix}
  \in\operatorname{Mat}_{2\times3}(\mathbb R).
 \]
+Traktujemy \(A\) jako odwzorowanie \(\mathbb R^3\to\mathbb R^2\)
+ze standardowymi iloczynami skalarnymi i normami.
 Macierz \(A^*A\) jest równa
 \(\operatorname{diag}(9,4,0)\).
 Jej wartości własne to \(9,4,0\),
@@ -1192,7 +1198,8 @@ więc \(p=\min(2,3)=2\),
 i \(\operatorname{rk}A=2\).
 Wystarczy wybrać
 \(U=I_2\), \(V=I_3\)
-oraz \(\Sigma=A\).
+oraz \(\Sigma=A\in\operatorname{Mat}_{2\times3}(\mathbb R)\).
+Niech \(e_3\) będzie trzecim standardowym wektorem \(\mathbb R^3\).
 Dostajemy
 \[
  \|A\|_{\mathrm{op}}=3,\qquad
@@ -1215,23 +1222,25 @@ nawet macierzą kwadratową.
 Niech \(E,F\) będą skończenie wymiarowymi przestrzeniami
 euklidesowymi lub unitarnymi nad tym samym ciałem
 \(K=\mathbb R\) albo \(K=\mathbb C\).
-Na \(E\otimes_K F\) istnieje dokładnie jeden
-iloczyn skalarny spełniający
+Oznaczmy ich iloczyny skalarne przez \(h_E,h_F\).
+Na \(G=E\otimes_K F\) istnieje dokładnie jeden
+iloczyn skalarny \(h\colon G\times G\to K\) spełniający
 \[
  h(x\otimes y,x'\otimes y')
- =h_E(x,x')h_F(y,y').
+ =h_E(x,x')h_F(y,y')\qquad(x,x'\in E,\ y,y'\in F).
 \]
 Iloczyn tensorowy dwóch baz ortonormalnych
 jest bazą ortonormalną względem \(h\).
 \end{stwierdzenie}
 \begin{proof}
-Wybierzmy bazy ortonormalne \((e_i)_{i=1}^m\),
-\((f_j)_{j=1}^n\). Na mocy
+Niech \(m=\dim_K E\), \(n=\dim_K F\).
+Wybierzmy bazy ortonormalne \((e_i)_{i=1}^m\), \((f_j)_{j=1}^n\). Na mocy
 Twierdzenia~\ref{thm:lin10-baza}
-tensory \(e_i\otimes f_j\) stanowią bazę.
-Dla \(z=\sum_{i,j}c_{ij}e_i\otimes f_j\)
-oraz \(t=\sum_{i,j}d_{ij}e_i\otimes f_j\)
-określamy
+tensory \(e_i\otimes f_j\) dla \(1\leq i\leq m,\ 1\leq j\leq n\)
+stanowią bazę. W tej części sumy po \(i,j\) przebiegają te zakresy.
+Dla \(z=\sum_{i,j}c_{ij}e_i\otimes f_j\in G\)
+oraz \(t=\sum_{i,j}d_{ij}e_i\otimes f_j\in G\),
+\(c_{ij},d_{ij}\in K\), określamy
 \[
  h(z,t)=\sum_{i,j}\overline{c_{ij}}d_{ij},
 \]
@@ -1264,11 +1273,13 @@ jest pusty, a suma wynosi zero.
 \label{thm:lin15-schmidt}
 Niech \(E,F\) będą skończenie wymiarowymi
 przestrzeniami euklidesowymi lub unitarnymi nad
-tym samym ciałem. Każdy tensor \(z\in E\otimes F\)
-ma przedstawienie
+tym samym ciałem \(K\in\{\mathbb R,\mathbb C\}\).
+Na \(E\otimes_K F\) przyjmujemy normę z poprzedniego stwierdzenia.
+Każdy tensor \(z\in E\otimes_K F\) ma przedstawienie dla pewnego
+\(r\in\mathbb N_0\):
 \[
  z=\sum_{i=1}^{r}s_i u_i\otimes w_i,
- \qquad s_1\ge\cdots\ge s_r>0,
+ \qquad s_i>0\ (1\leq i\leq r),\quad s_i\geq s_{i+1}\ (1\leq i<r),
 \]
 gdzie \((u_i)_{i=1}^{r}\) i \((w_i)_{i=1}^{r}\)
 są rodzinami ortonormalnymi odpowiednio w \(E,F\).
@@ -1279,23 +1290,27 @@ Ponadto \(\|z\|^2=\sum_{i=1}^{r}s_i^2\).
 Dla \(z=0\) przyjmujemy \(r=0\) i sumę pustą.
 \end{twierdzenie}
 \begin{proof}
-Wybierzmy bazy ortonormalne \((e_a)\), \((f_b)\)
-i zapiszmy \(z=\sum_{a,b}c_{ab}e_a\otimes f_b\).
-Macierz współczynników \(C=(c_{ab})\) ma rozkład
-\(C=U\Sigma V^*\) z Twierdzenia~\ref{thm:lin15-svd}.
-Niech \(r=\operatorname{rk}C\), \(s_i=\sigma_i(C)>0\)
-dla \(i\le r\). Definiujemy
+Niech \(m=\dim_K E\), \(n=\dim_K F\).
+Wybierzmy bazy ortonormalne \((e_a)_{a=1}^m\), \((f_b)_{b=1}^n\)
+i zapiszmy \(z=\sum_{a=1}^m\sum_{b=1}^n c_{ab}e_a\otimes f_b\),
+gdzie \(C=(c_{ab})\in\operatorname{Mat}_{m\times n}(K)\).
+Macierz \(C\) ma rozkład \(C=U\Sigma V^*\) z Twierdzenia~\ref{thm:lin15-svd},
+gdzie \(U,V\) są kwadratowe odpowiednio rozmiarów \(m,n\),
+a \(\Sigma\) ma rozmiar \(m\times n\).
+Niech \(r=\operatorname{rk}C\), \(s_i=\sigma_i(C)>0\) dla \(1\leq i\leq r\).
+Dla tych indeksów definiujemy
 \[
- u_i=\sum_a U_{ai}e_a,\qquad
- w_i=\sum_b\overline{V_{bi}}f_b.
+ u_i=\sum_{a=1}^m U_{ai}e_a,\qquad
+ w_i=\sum_{b=1}^n\overline{V_{bi}}f_b.
 \]
 Rodziny są ortonormalne: kolumny \(U\) oraz
 \(\overline V\) tworzą bazy ortonormalne, gdyż
 \[
  (\overline V)^*\overline V
- =\overline{V^*V}=I.
+ =\overline{V^*V}=I_n.
 \]
-Ponieważ \(c_{ab}=\sum_i s_i U_{ai}\overline{V_{bi}}\),
+Ponieważ \(c_{ab}=\sum_{i=1}^r s_i U_{ai}\overline{V_{bi}}\)
+dla \(1\leq a\leq m,\ 1\leq b\leq n\),
 tensor po prawej stronie ma te same współczynniki
 co \(z\). Liczba \(r\) jest rzędem tensora na mocy
 Twierdzenia~\ref{thm:lin10-rzad}.
@@ -1304,9 +1319,10 @@ Aby wykazać jednoznaczność dodatnich współczynników,
 rozważmy dowolny rozkład o wymaganej postaci.
 Uzupełnijmy obie rodziny do baz ortonormalnych
 i oznaczmy ich macierze współrzędnych w ustalonych
-bazach przez \(P,Q\). Macierze te są unitarne
-(lub ortogonalne). Wówczas
-\(C=P D Q^{\mathsf T}\), gdzie \(D\) jest prostokątną
+bazach przez \(P\in\operatorname{Mat}_{m\times m}(K)\),
+\(Q\in\operatorname{Mat}_{n\times n}(K)\). Macierze te są unitarne
+(lub ortogonalne). Wówczas \(C=P D Q^{\mathsf T}\), gdzie
+\(D\in\operatorname{Mat}_{m\times n}(K)\) jest prostokątną
 macierzą diagonalną z dodatnimi współczynnikami rozkładu
 i zerami na pozostałych miejscach.
 Ponieważ \(\overline Q\) jest unitarna
@@ -1325,7 +1341,9 @@ któregokolwiek czynnika.
 
 \begin{uwaga}
 W przypadku zespolonym nie wolno w dowodzie
-zastąpić \(\overline{V_{bi}}\) przez \(V_{bi}\):
+zastąpić \(\overline{V_{bi}}\) przez \(V_{bi}\), gdzie \(V\) jest
+macierzą z SVD macierzy współczynników \(C\),
+a sprzężenie dotyczy współczynników w ustalonych bazach ortonormalnych:
 iloczyn tensorowy jest dwuliniowy, a rozkład SVD
 zawiera sprzężoną transpozycję \(V^*\).
 Jednoznaczność współczynników nie oznacza
@@ -1339,7 +1357,8 @@ jednoznaczności obu rodzin wektorów.
 \label{thm:lin15-kronecker-svd}
 Niech \(A\in\operatorname{Mat}_{m\times n}(K)\),
 \(B\in\operatorname{Mat}_{p\times q}(K)\), gdzie
-\(K=\mathbb R\) lub \(\mathbb C\).
+\(m,n,p,q\in\mathbb N_0\) oraz \(K\in\{\mathbb R,\mathbb C\}\).
+Iloczyn Kroneckera ma rozmiar \(mp\times nq\).
 Dodatnie wartości osobliwe \(A\otimes B\)
 są, z uwzględnieniem krotności, wszystkimi iloczynami
 \[
@@ -1362,15 +1381,18 @@ dostajemy
  =(A^*A)\otimes(B^*B).
 \]
 Niech \((v_i)_{i=1}^{n}\) i \((w_j)_{j=1}^{q}\)
-będą ortonormalnymi bazami wektorów własnych
-odpowiednio \(A^*A\) i \(B^*B\), o wartościach własnych
-\(\lambda_i\ge0\), \(\mu_j\ge0\).
+będą ortonormalnymi bazami odpowiednio \(K^n,K^q\) w standardowych
+iloczynach skalarnych, złożonymi z wektorów własnych \(A^*A\) i \(B^*B\),
+o wartościach własnych \(\lambda_i\ge0\) (\(1\leq i\leq n\))
+i \(\mu_j\ge0\) (\(1\leq j\leq q\)).
 Istnienie baz wynika z dowodu
 Twierdzenia~\ref{thm:lin15-svd}.
-W bazach standardowych utożsamiamy przestrzeń
-\(K^n\otimes K^q\) z \(K^{nq}\) w porządku
-leksykograficznym z Twierdzenia~\ref{thm:lin10-baza}.
-Tensory \(v_i\otimes w_j\) tworzą bazę i spełniają
+Izomorfizm \(K^n\otimes_K K^q\to K^{nq}\) wysyła
+tensory standardowych wektorów bazowych na standardową bazę
+w porządku leksykograficznym z Twierdzenia~\ref{thm:lin10-baza}.
+W tej identyfikacji macierz Kroneckera reprezentuje iloczyn tensorowy
+operatorów. Tensory \(v_i\otimes w_j\) tworzą bazę i spełniają
+dla \(1\leq i\leq n,\ 1\leq j\leq q\)
 \[
  ((A^*A)\otimes(B^*B))(v_i\otimes w_j)
  =\lambda_i\mu_j(v_i\otimes w_j).
@@ -1391,7 +1413,8 @@ zgodnie z tezą.
 
 \begin{wniosek}[Normy iloczynu Kroneckera]
 \label{cor:lin15-kronecker-normy}
-Przy założeniach poprzedniego twierdzenia zachodzą
+Przy założeniach poprzedniego twierdzenia, dla norm operatorowych
+i Frobeniusa na odpowiednich przestrzeniach macierzy, zachodzą
 \[
  \|A\otimes B\|_{\mathrm{op}}
  =\|A\|_{\mathrm{op}}\|B\|_{\mathrm{op}},
@@ -1406,9 +1429,9 @@ a druga z sumy kwadratów wartości osobliwych:
 \[
  \begin{aligned}
  \|A\otimes B\|_F^2
- &=\sum_{i,j}\sigma_i(A)^2\sigma_j(B)^2\\
- &=\Big(\sum_i\sigma_i(A)^2\Big)
-   \Big(\sum_j\sigma_j(B)^2\Big).
+ &=\sum_{i=1}^{\min(m,n)}\sum_{j=1}^{\min(p,q)}\sigma_i(A)^2\sigma_j(B)^2\\
+ &=\Big(\sum_{i=1}^{\min(m,n)}\sigma_i(A)^2\Big)
+   \Big(\sum_{j=1}^{\min(p,q)}\sigma_j(B)^2\Big).
  \end{aligned}
 \]
 Sumy przebiegają wszystkie wartości osobliwe
@@ -1421,8 +1444,8 @@ rozmiarze), obie normy iloczynu są zerowe.
 
 \begin{uwaga}
 Dla macierzy prostokątnych liczba wszystkich par
-wartości osobliwych czynników, wraz z zerowymi,
-może być mniejsza niż \(\min(mp,nq)\).
+wartości osobliwych czynników, wraz z zerowymi, wynosi
+\(\min(m,n)\min(p,q)\) i może być mniejsza niż \(\min(mp,nq)\).
 Dlatego twierdzenie formułujemy dla dodatnich
 wartości i osobno dopełniamy listę zerami.
 \end{uwaga}
@@ -1433,13 +1456,14 @@ wartości i osobno dopełniamy listę zerami.
 \begin{twierdzenie}[Twierdzenie Eckarta--Younga]
 \label{thm:lin15-eckart-young}
 Niech \(K=\mathbb R\) lub \(\mathbb C\),
-\(A\in\operatorname{Mat}_{m\times n}(K)\),
+\(m,n\in\mathbb N_0\), \(A\in\operatorname{Mat}_{m\times n}(K)\),
 \(p=\min(m,n)\) i \(r=\operatorname{rk}A\).
 Niech
 \(A=U\Sigma V^*\)
-będzie rozkładem SVD,
-a \(\sigma_1\ge\cdots\ge\sigma_r>0\)
-jego dodatnimi wartościami osobliwymi.
+będzie rozkładem SVD, z kolumnami \(u_j\in K^m\) macierzy \(U\)
+i \(v_j\in K^n\) macierzy \(V\) w odpowiednich zakresach indeksów.
+Niech \(\sigma_j=\sigma_j(A)>0\) dla \(1\leq j\leq r\).
+Normy operatorowe i Frobeniusa dotyczą \(\operatorname{Mat}_{m\times n}(K)\).
 Dla \(r<j\le p\) przyjmijmy \(\sigma_j=0\),
 aby wzory obejmowały także \(r=0\)
 i \(k\ge r\).
@@ -1449,7 +1473,8 @@ określmy
  A_k=\sum_{j=1}^{\min(k,r)}
                    \sigma_j u_jv_j^*.
 \]
-Wtedy \(\operatorname{rk}A_k=\min(k,r)\)
+Wtedy \(A_k\in\operatorname{Mat}_{m\times n}(K)\),
+\(\operatorname{rk}A_k=\min(k,r)\)
 i dla każdej macierzy
 \(B\in\operatorname{Mat}_{m\times n}(K)\)
 o \(\operatorname{rk}B\le k\)
@@ -1486,15 +1511,15 @@ macierz \(B\) jest zawsze jednoznaczna.
 Każdy operator
 \(u_jv_j^*\) wysyła
 \(x\in K^n\) na
-\(h(v_j,x)u_j\).
+\(h(v_j,x)u_j\), gdzie \(h\) jest standardowym iloczynem skalarnym \(K^n\).
 Jego obraz leży
 w prostej rozpiętej przez \(u_j\).
 Ponieważ wektory \(u_1,\ldots,u_r\)
 oraz \(v_1,\ldots,v_r\)
 są ortonormalne,
 \(A_kv_j=\sigma_j u_j\)
-dla \(j\le\min(k,r)\),
-a \(A_kv_j=0\) dla pozostałych \(j\).
+dla \(1\leq j\leq\min(k,r)\),
+a \(A_kv_j=0\) dla \(\min(k,r)<j\leq n\).
 Stąd
 \(\operatorname{rk}A_k=\min(k,r)\).
 Dla różnicy
@@ -1536,7 +1561,7 @@ Istnieje więc niezerowy
 \(x\in E\cap\ker B\),
 który normalizujemy do \(\|x\|=1\).
 Wtedy \(Bx=0\),
-a zapis \(x=\sum_{j=1}^{k+1}c_jv_j\)
+a zapis \(x=\sum_{j=1}^{k+1}c_jv_j\), \(c_j\in K\),
 i ortonormalność \(u_j\) dają
 \[
  \begin{aligned}
@@ -1551,10 +1576,10 @@ Zatem
 \(\|A-B\|_{\mathrm{op}}\ge\sigma_{k+1}\).
 
 Dla normy Frobeniusa
-niech \(W=\operatorname{im}B\),
-a \(P_W\) będzie rzutem
-ortogonalnym na \(W\).
-Dla każdego \(v_j\)
+niech \(W=\operatorname{im}B\subseteq K^m\),
+a \(P_W\colon K^m\to K^m\) będzie rzutem ortogonalnym na \(W\).
+W rachunkach \(P_W\) oznacza również jego standardową macierz,
+a \(I=I_m\). Dla \(1\leq j\leq n\)
 wektor \(Bv_j\) należy do \(W\);
 z twierdzenia o najlepszym
 przybliżeniu otrzymujemy
@@ -1562,8 +1587,8 @@ przybliżeniu otrzymujemy
  \|(A-B)v_j\|^2
  \ge\|(I-P_W)Av_j\|^2.
 \]
-Dla dowolnej macierzy \(C\) o \(n\) kolumnach
-suma \(\sum_j\|Cv_j\|^2\) jest równa
+Dla dowolnej macierzy \(C\in\operatorname{Mat}_{d\times n}(K)\),
+\(d\in\mathbb N_0\), suma \(\sum_{j=1}^n\|Cv_j\|^2\) jest równa
 \(\operatorname{tr}(V^*C^*CV)=\operatorname{tr}(C^*C)
 =\|C\|_F^2\), ponieważ \(V\) jest unitarną
 (odpowiednio ortogonalną) macierzą o kolumnach \(v_j\).
@@ -1579,26 +1604,27 @@ Stąd
  \end{aligned}
 \]
 gdzie
-\(a_j:=\|P_Wu_j\|^2\in[0,1]\).
+\(a_j:=\|P_Wu_j\|^2\in[0,1]\) dla \(1\leq j\leq r\).
 Ponadto
 \(\sum_{j=1}^r a_j\le\dim W\le k\):
 wybierając ortonormalną bazę
-\((w_1,\ldots,w_s)\) przestrzeni \(W\),
-otrzymujemy
+\((w_1,\ldots,w_s)\) przestrzeni \(W\), \(s=\dim_K W\),
+i oznaczając przez \(h\) standardowy iloczyn skalarny \(K^m\) w tym rachunku, otrzymujemy
 \[
  \sum_{j=1}^r a_j
  =\sum_{\ell=1}^s\sum_{j=1}^r
         |h(w_\ell,u_j)|^2
  \le\sum_{\ell=1}^s\|w_\ell\|^2=s.
 \]
-Ostatnia nierówność jest
-nierównością Bessela.
+Ostatnia nierówność jest nierównością Bessela dla \(w_\ell\)
+względem ortonormalnej rodziny \((u_j)_{j=1}^r\),
+bo \(|h(w_\ell,u_j)|=|h(u_j,w_\ell)|\).
 
 Jeśli \(k=0\), to \(B=0\)
 i teza jest natychmiastowa.
 Jeśli \(1\le k<r\),
 monotoniczność \(\sigma_j\)
-oraz \(\sum_j a_j\le k\)
+oraz \(\sum_{j=1}^r a_j\le k\)
 dają
 \[
  \begin{aligned}
@@ -1627,7 +1653,9 @@ co kończy dowód.
 
 \begin{przyklad}[Aproksymacja macierzy rzędu jeden]
 \label{prz:lin15-rank-one}
-Dla macierzy
+Niech \(K\in\{\mathbb R,\mathbb C\}\), \(k=1\). Dla norm
+operatorowej i Frobeniusa na \(\operatorname{Mat}_{2\times2}(K)\)
+rozważmy macierz
 \[
  A=\begin{pmatrix}3&0\\0&2\end{pmatrix}
 \]
@@ -1657,7 +1685,8 @@ w żadnej z tych dwóch norm.
 \begin{definicja}[Pseudoodwrotność]
 \label{def:lin15-pseudoinverse}
 Niech \(K=\mathbb R\) lub \(\mathbb C\)
-oraz \(A\in\operatorname{Mat}_{m\times n}(K)\).
+oraz \(m,n\in\mathbb N_0\), \(A\in\operatorname{Mat}_{m\times n}(K)\).
+Niech \(p=\min(m,n)\) i \(r=\operatorname{rk}A\).
 Dla rozkładu SVD
 \(A=U\Sigma V^*\) definiujemy
 \[
@@ -1671,12 +1700,13 @@ ma na przekątnej elementy
  (\Sigma^+)_{ii}=
  \begin{cases}
  1/\sigma_i,&1\le i\le r,\\
- 0,&i>r,
+ 0_K,&r<i\leq p,
  \end{cases}
- \qquad r=\operatorname{rk}A,
+ \qquad(1\leq i\leq p),
 \]
 a wszystkie pozostałe elementy
-są zerowe.
+są równe \(0_K\). Niezależność konstrukcji od wyboru SVD
+wykażemy w Twierdzeniu~\ref{thm:lin15-pseudoinverse}.
 Macierz \(A^+\) nazywamy
 \emph{pseudoodwrotnością
 Moore'a--Penrose'a}.
@@ -1684,8 +1714,10 @@ Moore'a--Penrose'a}.
 
 \begin{twierdzenie}[Pseudoodwrotność i najmniejsze kwadraty]
 \label{thm:lin15-pseudoinverse}
-Niech \(A\in\operatorname{Mat}_{m\times n}(K)\)
-dla \(K=\mathbb R\) lub \(\mathbb C\).
+Niech \(m,n\in\mathbb N_0\), \(K\in\{\mathbb R,\mathbb C\}\),
+\(A\in\operatorname{Mat}_{m\times n}(K)\). Macierze \(A,A^+\) traktujemy
+jako odwzorowania odpowiednio \(K^n\to K^m\), \(K^m\to K^n\)
+ze standardowymi iloczynami skalarnymi i normami.
 Wówczas macierz \(A^+\)
 jest niezależna od wyboru
 rozkładu SVD i spełnia
@@ -1706,6 +1738,8 @@ Mamy
  \qquad
  A^+A=P_{(\ker A)^\perp}.
 \]
+Rzuty zapisujemy jako macierze w standardowych bazach \(K^m,K^n\);
+dopełnienie \((\ker A)^\perp\) bierzemy w \(K^n\).
 Dla każdego \(y\in K^m\)
 wektor \(x_{\min}=A^+y\)
 jest jedynym rozwiązaniem
@@ -1762,7 +1796,7 @@ Jej obraz to \(\operatorname{im}A\):
 z jednej strony obraz \(AX\)
 jest podprzestrzenią
 \(\operatorname{im}A\),
-a z drugiej dla \(Av\)
+a z drugiej dla \(v\in K^n\)
 mamy \(AX(Av)=Av\).
 Z
 Twierdzenia~\ref{thm:lin13-projection-characterization}
@@ -1775,7 +1809,7 @@ jest rzutem ortogonalnym
 na swój obraz. Z
 \(AXA=A\) wynika
 \(\ker(XA)=\ker A\):
-gdy \(XA v=0\), mamy
+dla \(v\in K^n\), gdy \(XA v=0\), mamy
 \(Av=AXAv=0\), a odwrotnie, jeśli \(Av=0\),
 to również \(XAv=0\).
 Dlatego
@@ -1800,8 +1834,10 @@ o takim obrazie,
 będący rozwiązaniem
 najmniejszych kwadratów
 o najmniejszej normie.
-Zatem \(Xy=A^+y\)
-dla każdego \(y\),
+Wektor \(A^+y\) spełnia tę samą charakterystykę:
+\(AA^+y=P_{\operatorname{im}A}y\) i
+\(A^+y=(A^+A)A^+y\in(\ker A)^\perp\), na mocy wcześniej
+udowodnionych tożsamości. Zatem \(Xy=A^+y\) dla każdego \(y\in K^m\),
 co daje \(X=A^+\).
 W szczególności
 definicja przez SVD
@@ -1816,7 +1852,8 @@ Twierdzenia~\ref{thm:lin13-ls-minnorm}.
 
 \begin{przyklad}[Pseudoodwrotność macierzy osobliwej]
 \label{prz:lin15-pseudoinverse}
-Dla macierzy
+Ustalmy \(K=\mathbb R\) i standardowy iloczyn skalarny na \(\mathbb R^2\).
+Dla macierzy \(A\in\operatorname{Mat}_{2\times2}(\mathbb R)\)
 \[
  A=\begin{pmatrix}1&1\\2&2\end{pmatrix}
 \]
@@ -1826,9 +1863,9 @@ mamy \(r=1\) oraz
  \begin{pmatrix}1&2\\1&2\end{pmatrix}.
 \]
 Istotnie \(A=ab^{\mathsf T}\)
-dla \(a=(1,2)^{\mathsf T}\)
-i \(b=(1,1)^{\mathsf T}\).
-Wektory \(u_1=a/\sqrt5\), \(v_1=b/\sqrt2\)
+dla \(a=(1,2)^{\mathsf T}\in\mathbb R^2\)
+i \(b=(1,1)^{\mathsf T}\in\mathbb R^2\).
+Wektory \(u_1=a/\sqrt5\), \(v_1=b/\sqrt2\) należą do \(\mathbb R^2\),
 mają normę \(1\), a
 \[
  A=\sqrt{10}\,u_1v_1^{\mathsf T}.
@@ -1841,10 +1878,10 @@ Z definicji pseudoodwrotności
  A^+=\frac1{\sqrt{10}}v_1u_1^{\mathsf T}
  =\frac{ba^{\mathsf T}}{10}.
 \]
-Dla \(y=(1,0)^{\mathsf T}\)
+Dla \(y=(1,0)^{\mathsf T}\in\mathbb R^2\)
 dostajemy
 \[
- A^+y=(1/10,1/10)^{\mathsf T},
+ x_{\min}=A^+y=(1/10,1/10)^{\mathsf T},
 \]
 czyli dokładnie rozwiązanie
 o najmniejszej normie
@@ -1858,17 +1895,17 @@ Przykładzie~\ref{prz:lin13-rank-deficient}.
 \begin{definicja}[Dodatni pierwiastek macierzy]
 \label{def:lin15-positive-square-root}
 Niech \(K=\mathbb R\) lub \(\mathbb C\),
-a \(H\in\operatorname{Mat}_{n\times n}(K)\)
+\(n\in\mathbb N_0\), a \(H\in\operatorname{Mat}_{n\times n}(K)\)
 będzie hermitowska
 i dodatnio półokreślona.
 Z rzeczywistego lub zespolonego twierdzenia
 spektralnego oraz Wniosku~\ref{cor:lin14-definiteness}
 otrzymujemy rozkład
 \(H=V\operatorname{diag}(\lambda_1,\ldots,
-\lambda_n)V^*\), gdzie \(\lambda_i\ge0\),
-a \(V\) jest macierzą unitarną nad \(\mathbb C\)
+\lambda_n)V^*\), gdzie \(\lambda_i\in[0,\infty)\) dla \(1\leq i\leq n\),
+a \(V\in\operatorname{Mat}_{n\times n}(K)\) jest unitarną nad \(\mathbb C\)
 lub ortogonalną nad \(\mathbb R\).
-Dla takiego rozkładu definiujemy
+Dla takiego rozkładu definiujemy \(H^{1/2}\in\operatorname{Mat}_{n\times n}(K)\):
 \[
  H^{1/2}
  :=V\operatorname{diag}(\sqrt{\lambda_1},
@@ -1877,7 +1914,7 @@ Dla takiego rozkładu definiujemy
 Ponieważ \(V^*V=I_n\) i pierwiastki
 \(\sqrt{\lambda_i}\) są rzeczywiste i nieujemne,
 macierz \(H^{1/2}\) jest hermitowska,
-a dla \(x\in K^n\) i \(y=V^*x\) mamy
+a dla \(x\in K^n\) i \(y=V^*x\in K^n\) mamy
 \[
  x^*H^{1/2}x=\sum_{i=1}^n\sqrt{\lambda_i}|y_i|^2\ge0.
 \]
@@ -1893,12 +1930,11 @@ z jednoznaczności wykazanej poniżej.
 
 \begin{stwierdzenie}[Jednoznaczność dodatniego pierwiastka]
 \label{prop:lin15-positive-root}
-Dla każdej hermitowskiej
-dodatnio półokreślonej macierzy
-\(H\in\operatorname{Mat}_{n\times n}(K)\)
-istnieje dokładnie jedna
-hermitowska dodatnio półokreślona
-macierz \(S\) spełniająca \(S^2=H\).
+Niech \(K\in\{\mathbb R,\mathbb C\}\), \(n\in\mathbb N_0\).
+Dla każdej hermitowskiej dodatnio półokreślonej macierzy
+\(H\in\operatorname{Mat}_{n\times n}(K)\) istnieje dokładnie jedna
+hermitowska dodatnio półokreślona macierz
+\(S\in\operatorname{Mat}_{n\times n}(K)\) spełniająca \(S^2=H\).
 Jest nią \(H^{1/2}\)
 z
 Definicji~\ref{def:lin15-positive-square-root}.
@@ -1919,20 +1955,21 @@ Twierdzenia~\ref{thm:lin14-simultaneous}
 mają wspólną ortonormalną bazę własną.
 Na wektorze tej bazy
 o wartości własnej
-\(s\ge0\) dla \(S\)
+\(s\in[0,\infty)\) dla \(S\)
 macierz \(H=S^2\)
 ma wartość własną \(s^2\).
-Dla każdej wartości własnej \(\lambda\) macierzy \(H\)
+Dla każdej \(\lambda\in\sigma_K(H)\)
 wektory wspólnej bazy odpowiadające \(\lambda\)
 tworzą bazę przestrzeni \(E_\lambda(H)\):
-porównanie współrzędnych w równaniu \(Hx=\lambda x\)
+porównanie współrzędnych w równaniu \(Hx=\lambda x\), \(x\in K^n\),
 wymusza zerowanie współrzędnych przy innych
 wartościach własnych.
 Na każdym z tych wektorów \(S\) działa
 przez mnożenie przez \(s=\sqrt{\lambda}\),
 gdyż \(s^2=\lambda\) i \(s\ge0\).
 Z liniowości wynika, że
-\(S|_{E_\lambda(H)}=\sqrt{\lambda}\,I_{E_\lambda(H)}\).
+\(S|_{E_\lambda(H)}=\sqrt{\lambda}\,\operatorname{id}_{E_\lambda(H)}\)
+jako endomorfizmy \(E_\lambda(H)\).
 Ponieważ przestrzeń \(K^n\) jest sumą prostą
 przestrzeni własnych \(H\), te ograniczenia
 jednoznacznie wyznaczają \(S\), niezależnie od
@@ -1950,7 +1987,8 @@ Wersję rozkładu biegunowego dla ograniczonego operatora działającego w zespo
 \begin{twierdzenie}[Kanoniczny rozkład biegunowy]
 \label{thm:lin15-polar}
 Niech \(K=\mathbb R\) lub \(\mathbb C\),
-a \(A\in\operatorname{Mat}_{m\times n}(K)\).
+\(m,n\in\mathbb N_0\), a \(A\in\operatorname{Mat}_{m\times n}(K)\).
+Na \(K^n,K^m\) przyjmujemy standardowe iloczyny skalarne i normy.
 Niech
 \[
  |A|:=(A^*A)^{1/2}
@@ -1968,6 +2006,9 @@ Ponadto
 \[
  WW^*=P_{\operatorname{im}A}.
 \]
+Rzuty są brane odpowiednio w \(K^n\) (na \((\ker A)^\perp\))
+i \(K^m\) (na \(\operatorname{im}A\)) oraz zapisane jako macierze
+w bazach standardowych.
 Macierz \(W\) jest
 \emph{izometrią częściową}:
 zachowuje normy wektorów
@@ -1981,7 +2022,7 @@ macierz \(W\) jest unitarna
 \begin{proof}
 Wybierzmy SVD
 \(A=U\Sigma V^*\)
-o rzędzie \(r\).
+o rzędzie \(r=\operatorname{rk}A\).
 Z definicji dodatniego
 pierwiastka
 \[
@@ -1989,10 +2030,11 @@ pierwiastka
  =V\operatorname{diag}
   (\sigma_1,\ldots,\sigma_r,0,\ldots,0)V^*.
 \]
+Przekątna w ostatnim wzorze ma \(n\) elementów.
 Niech \(E\in\operatorname{Mat}_{m\times n}(K)\)
 będzie macierzą o elementach \(E_{ij}=1_K\)
 dla \(i=j\le r\) oraz \(E_{ij}=0_K\)
-dla pozostałych par \((i,j)\).
+dla pozostałych par \((i,j)\), \(1\leq i\leq m,\ 1\leq j\leq n\).
 Kładziemy
 \[
  W=UEV^*.
@@ -2005,9 +2047,9 @@ Wówczas
 \]
 Macierz \(W\) działa
 na ortonormalnych wektorach
-\(v_i\) następująco:
-\(Wv_i=u_i\) dla \(i\le r\)
-oraz \(Wv_i=0\) dla \(i>r\).
+\(v_i\in K^n\) (kolumnach \(V\)) następująco:
+\(Wv_i=u_i\in K^m\) dla \(1\leq i\leq r\)
+oraz \(Wv_i=0\) dla \(r<i\leq n\).
 Stąd
 \(\ker W=\operatorname{span}\{v_{r+1},\ldots,v_n\}
 =\ker A\).
@@ -2026,10 +2068,12 @@ oraz analogicznie
 \]
 Jeśli \(v\in(\ker A)^\perp\),
 to
-\(\|Wv\|^2=h(v,W^*Wv)=\|v\|^2\).
+\(\|Wv\|_{K^m}^2=h_{K^n}(v,W^*Wv)=\|v\|_{K^n}^2\),
+gdzie \(h_{K^n}\) jest standardowym iloczynem skalarnym \(K^n\),
+a indeksy norm wskazują przestrzenie.
 
 Pokażemy jednoznaczność.
-Niech \(X\) będzie inną
+Niech \(X\in\operatorname{Mat}_{m\times n}(K)\) będzie inną
 macierzą z własnościami
 \(A=X|A|\) i
 \(\ker X=\ker A\).
@@ -2040,7 +2084,7 @@ co wynika wprost z
 diagonalizacji \(|A|\)
 w bazie \(v_i\), dla
 każdego \(z\in(\ker A)^\perp\)
-istnieje \(y\) takie, że
+istnieje \(y\in K^n\) takie, że
 \(z=|A|y\).
 Wtedy
 \[
@@ -2054,24 +2098,28 @@ wynika \(X=W\).
 Jeśli \(A\) jest kwadratowa
 i odwracalna, ma \(r=n=m\);
 wtedy \(W^*W=WW^*=I_n\),
-czyli \(W\) jest unitarna.
+czyli \(W\) jest unitarna nad \(\mathbb C\) (ortogonalna nad \(\mathbb R\)).
 \end{proof}
 
 \begin{uwaga}[Odwracalność i niejednoznaczność innych wersji]
 \label{rem:lin15-polar-unitary}
-Dla odwracalnej macierzy
-kwadratowej wszystkie wartości osobliwe są dodatnie,
+Niech \(K\in\{\mathbb R,\mathbb C\}\),
+\(A\in\operatorname{Mat}_{n\times n}(K)\), \(n\in\mathbb N_0\),
+\(r=\operatorname{rk}A\) i \(|A|\) jak w Twierdzeniu~\ref{thm:lin15-polar}.
+Dla odwracalnej \(A\) wszystkie wartości osobliwe są dodatnie,
 więc \(|A|\) jest odwracalna.
 Mnożąc \(A=W|A|\) z prawej strony przez \(|A|^{-1}\),
-otrzymujemy \(W=A(A^*A)^{-1/2}\).
+otrzymujemy \(W=A(A^*A)^{-1/2}\), gdzie
+\((A^*A)^{-1/2}:=|A|^{-1}\).
 Jeżeli natomiast \(A\)
 jest kwadratowa i osobliwa,
 częściową izometrię \(W\)
 można rozszerzyć do macierzy
-unitarnej (ortogonalnej nad \(\mathbb R\)) \(Q\):
+unitarnej (ortogonalnej nad \(\mathbb R\))
+\(Q\in\operatorname{Mat}_{n\times n}(K)\):
 na \((\ker A)^\perp\) zachowujemy \(W\), a na
-\(\ker A\) wybieramy izometrię na
-\((\operatorname{im}A)^\perp\).
+\(\ker A\subseteq K^n\) wybieramy liniową izometrię na
+\((\operatorname{im}A)^\perp\subseteq K^n\) ze standardowymi normami.
 Taki wybór jest możliwy, gdyż obie ostatnie
 przestrzenie mają wymiar \(n-r\).
 Ponieważ \(|A|\) ma obraz \((\ker A)^\perp\),
@@ -2091,7 +2139,8 @@ częściową izometrię.
 
 \begin{stwierdzenie}[Rząd i odwracalność w różnych rozkładach]
 \label{prop:lin15-summary}
-Niech \(A\in\operatorname{Mat}_{n\times n}(K)\).
+Niech \(n\in\mathbb N_0\), \(A\in\operatorname{Mat}_{n\times n}(K)\).
+W poniższych rozkładach czynniki \(P,L,U\) są macierzami tego samego rozmiaru.
 \begin{enumerate}[label=(\roman*)]
 \item Dla dowolnego ciała \(K\)
       istnieje rozkład PLU;
@@ -2102,7 +2151,7 @@ Niech \(A\in\operatorname{Mat}_{n\times n}(K)\).
       dodatnio określona, to
       istnieje jednoznaczny
       rozkład \(A=LL^*\)
-      z dodatnią przekątną \(L\).
+z dolnotrójkątną \(L\) o dodatniej rzeczywistej przekątnej.
 \item Jeśli \(K=\mathbb R\) lub \(\mathbb C\),
       to istnieje rozkład SVD,
       również przy \(A\) osobliwej.
@@ -2143,11 +2192,14 @@ Przy dodatnio określonej
 macierzy hermitowskiej
 rozkład Choleskiego wykorzystuje
 jej szczególną strukturę.
-Rozkład QR pozwala rozwiązywać
-zadania najmniejszych kwadratów
-bez formowania macierzy \(A^*A\),
-która może pogarszać uwarunkowanie
-numeryczne. Rozkład SVD
+Dla \(A\in\operatorname{Mat}_{m\times n}(K)\),
+\(K\in\{\mathbb R,\mathbb C\}\), \(m,n\in\mathbb N_0\), \(m\geq n\),
+omawiany rozkład QR pozwala rozwiązywać zadania najmniejszych kwadratów
+bez formowania macierzy \(A^*A\), która może pogarszać uwarunkowanie numeryczne.
+Przy liniowo niezależnych kolumnach \(A=QR\) daje odwracalną \(R\)
+i równanie \(Rx=Q^*y\) dla danych \(y\in K^m\).
+Przy niepełnym rzędzie trzeba rozwiązać zadanie dla osobliwej \(R\)
+bez zakładania jej odwracalności. Rozkład SVD
 uwidacznia rząd, jądro,
 wartości osobliwe oraz
 najlepszą aproksymację
@@ -2170,53 +2222,31 @@ numerycznej.
 \section{Podsumowanie}
 \label{sec:lin15-podsumowanie}
 
-Dla macierzy kwadratowej
-nad dowolnym ciałem rozkład
-PLU istnieje zawsze,
-a przy niezerowych wszystkich
-wiodących minorach istnieje
-jednoznaczny rozkład LU
-z ustaloną normalizacją.
-Macierz hermitowska
-dodatnio określona ma
-jednoznaczny rozkład Choleskiego.
-Dla macierzy rzeczywistych
-i zespolonych o liczbie
-wierszy co najmniej równej
-liczbie kolumn istnieje
-rozkład QR z ortonormalnymi
-kolumnami \(Q\);
-przy niezależnych kolumnach
-i dodatniej przekątnej \(R\)
-jest on jednoznaczny.
-Bez ograniczeń na kształt
-i rząd macierzy istnieje
-rozkład według wartości
-osobliwych \(A=U\Sigma V^*\).
-Wartości osobliwe wyznaczają
-rząd, normy operatorową
-i Frobeniusa, a obcięcie SVD
-daje najlepsze przybliżenie
-macierzą rzędu co najwyżej \(k\).
-Rozkład Schmidta przenosi SVD na iloczyn tensorowy
-dwóch przestrzeni z iloczynem skalarnym.
-Dodatnie wartości osobliwe iloczynu Kroneckera
-są parami iloczynów dodatnich wartości osobliwych
-czynników, a pełną listę uzupełniamy zerami.
-Pseudoodwrotność
-Moore'a--Penrose'a opisuje
-najmniejszą normę rozwiązania
-najmniejszych kwadratów.
-Rozkład biegunowy
-\(A=W|A|\) oddziela
-dodatni pierwiastek
-\(A^*A\) od kanonicznej
-częściowej izometrii.
-Wszystkie twierdzenia
-zostały sformułowane
-z uwzględnieniem wymiaru,
-rzędu, rodzaju ciała
-i wymaganej określoności,
-tak aby nie stosować
-rozkładów poza zakresem
-ich założeń.
+Dla macierzy kwadratowej nad dowolnym ciałem rozkład PLU
+istnieje zawsze, a przy niezerowych wszystkich wiodących minorach
+istnieje jednoznaczny rozkład LU z ustaloną normalizacją.
+W dalszych wynikach przyjmujemy \(K\in\{\mathbb R,\mathbb C\}\).
+Macierz hermitowska dodatnio określona ma jednoznaczny rozkład
+Choleskiego \(H=LL^*\) z dolnotrójkątną \(L\) o dodatniej rzeczywistej przekątnej.
+Dla \(A\in\operatorname{Mat}_{m\times n}(K)\), \(m,n\in\mathbb N_0\),
+\(m\geq n\), istnieje zredukowany rozkład QR z ortonormalnymi
+kolumnami \(Q\) i nieujemną rzeczywistą przekątną \(R\).
+Przy niezależnych kolumnach i dodatniej przekątnej \(R\) zredukowany
+rozkład jest jednoznaczny; nie dotyczy to na ogół uzupełnienia do pełnego QR.
+
+Dla dowolnych \(m,n\in\mathbb N_0\) i dowolnego rzędu macierzy
+nad \(K\) istnieje rozkład według wartości osobliwych \(A=U\Sigma V^*\).
+Wartości osobliwe wyznaczają rząd, normę operatorową (dla standardowych
+norm wektorów) i normę Frobeniusa, a obcięcie SVD daje najlepsze
+przybliżenie macierzą rzędu co najwyżej \(k\) dla \(0\leq k\leq\min(m,n)\),
+\(k\in\mathbb N_0\).
+Rozkład Schmidta przenosi SVD na iloczyn tensorowy dwóch skończenie
+wymiarowych przestrzeni z iloczynem skalarnym nad tym samym \(K\).
+Dodatnie wartości osobliwe iloczynu Kroneckera są iloczynami par
+dodatnich wartości osobliwych czynników (z krotnościami), a pełną listę
+uzupełniamy zerami. Pseudoodwrotność Moore'a--Penrose'a daje rozwiązanie
+najmniejszych kwadratów o najmniejszej normie.
+Rozkład biegunowy \(A=W|A|\) oddziela dodatni pierwiastek \(A^*A\)
+od kanonicznej częściowej izometrii.
+Wszystkie wymienione wyniki obowiązują przy wskazanych założeniach
+dotyczących wymiaru, rzędu, ciała i określoności.
