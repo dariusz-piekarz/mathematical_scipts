@@ -272,3 +272,6 @@ Zapisano sekcje 3–4: punkt wyjątkowy (wszystkie położenia względem trójk�
 
 ### 09.12.2026 — AZ1-06, pierwsza stabilizacja teorii
 Pierwszy czysty odczyt 19/19 grup, R3/S3 PASS na blobie ae0fc1831170ada80c91fb9891b025c1ba9f5ff1. Cztery zależności AM zgodne z ITER6. Raport audits/complex_analysis_i/2026-12-09-AZ1-06-stabilization-01.md. TeX niezmieniony; brak nowych przykładów. Bez CI, aktywacji i formalnych awansów. Następnie druga stabilizacja teorii.
+
+### 09.12.2026 — AZ1-06, drugi odczyt teorii
+17/19 grup czystych, dwie lokalne korekty R3/S3 (jawny kwantyfikator FIP i zakres det_R), kontrola lokalna PASS. TeX ae0fc1831170ada80c91fb9891b025c1ba9f5ff1 → 68c16ad379255f512c872928efc2983a196a2b26, bez zmiany matematyki i etykiet. Raport audits/complex_analysis_i/2026-12-09-AZ1-06-stabilization-02.md. Następnie docelowy czysty odczyt wyłącznie grup 9 i 11, domknięcie drugiej stabilizacji, potem sceptyczny odbiór. Bez CI i formalnych awansów.
