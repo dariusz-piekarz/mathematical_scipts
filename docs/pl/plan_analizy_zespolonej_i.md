@@ -371,3 +371,9 @@ Sceptyczny odczyt 15/15, R3 i S3 osobno 15/15, teoria 2+1 na niezmienionym blobi
 
 ### 09.12.2026 — AZ1-10, aktywacja na gałęzi AZ I
 Aktywny identyczny blob b506b344ca33b8b432a6d1a23c233954abb1695f, pozycja 8, ID AZ1-10. Katalog i książka zgodne; test ch10, 9 etykiet i 25 odsyłaczy statycznie, 8 zgodnych źródeł. Rozszerzono CI i kandydat integracyjny, zachowano szkic do odbioru PDF. Raport audits/complex_analysis_i/2026-12-09-AZ1-10-activation-01.md. Produkcyjny manifest, formalne rejestry i pełne archiwa otwarte. Bez zmian ITER6. Następnie odczyt CI i PDF ośmiu rozdziałów.
+
+### 09.12.2026 — AZ1-10, odbiór techniczny
+CI 48295672021 PASS, artefakt 16280711063, 65 stron, 160/160 celów odsyłaczy, AUX/TOC stabilne. 59/60 stron wcześniejszego PDF identycznych pikselowo, zmiana wyłącznie w spisie treści; odebrano nowe strony 61–65. Raport audits/complex_analysis_i/2026-12-09-AZ1-01-10-technical-final-01.md. Aktywny TeX bez zmian. Formalne rejestry centralne, manifest produkcyjny, archiwa i integracja ITER6 otwarte.
+
+### 09.12.2026 — AZ1-11, przegląd materiałowy
+Rozliczono tw. 6.4 i 14.4–5 Błockiego oraz AM1-18/33, AM2-09/32, AZ1-08–10. Cztery sekcje: zbieżność lokalnie jednostajna; Weierstrass i szeregi; lokalny Hurwitz bez Rouchégo; całki z parametrem zespolonym. Montel wyłącznie w AZ1-27, pełna stabilność krotności w AZ1-17. Przydział wyłącznie drafts/pl/complex_analysis_i/11-granice-funkcji-holomorficznych.tex oraz lokalny plan i raporty. Raport audits/complex_analysis_i/2026-12-09-AZ1-11-material-review-01.md. Tworzenie 0/4, pełny skan archiwów i formalne odbiory otwarte, bez CI i zmian ITER6. Następnie tworzenie sekcji 1–2.
