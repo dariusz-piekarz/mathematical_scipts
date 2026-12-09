@@ -523,3 +523,6 @@ Ponowne żądanie CI: commit 4b63bb0a6b5c9af26977a850baff53d731daf357, reviewed_
 
 ## AT-36 — sceptyczny odbiór teorii zamknięty (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-36-skeptical-02.md). Lokalny odbiór napraw 3–4 PASS; sceptyczny odczyt 6–7 PASS, łącznie 7/7. Odsyłacze zewnętrzne potwierdzone treściowo 9/9, w tym pięć do rozdziału o widmach i kohomologii uogólnionej. Blob 28e7cc8bfc6a146fb11b59d231ecd9544d4b6fc2 niezmieniony; 54 etykiety, 27 dowodów, statyczna kontrola PASS. Bez formalnych awansów, CI i PDF. Następnie inwentaryzacja i odbiór przykładów 1+1 oraz sprawdzenie ich pokrycia materiałowego. Pełny przegląd archiwów pozostaje otwarty.
+
+## AT-36 — inwentaryzacja przykładów (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-example-inventory.md). 7/7 sekcji przejrzanych, 0 samodzielnych przykładów; rachunki w dowodach pozostają częścią odebranej teorii. Zaproponowano 8 przykładów pokrywających wszystkie sekcje, do zgody użytkownika zgodnie z AGENTS §3. Nie zmieniono TeX ani nie zaliczono pustego 1+1. Korekta ewidencyjna: właściciel odsyłaczy widmowych to AT-17, a PT to AT-18; poprzednie ustalenie 9/9 treściowo zachowane. Pełny skan archiwów otwarty. Następnie, po zgodzie, dopisanie przykładów i odbiór 1+1; bez powtarzania odebranej teorii.
