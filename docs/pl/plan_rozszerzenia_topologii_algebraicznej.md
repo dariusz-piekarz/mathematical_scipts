@@ -283,3 +283,6 @@ Pierwszy czysty odczyt 14/14 jednostek teorii tej partii (5/5 dowodów), 2/7 sek
 
 ## AT-35 — pierwsza stabilizacja sekcji 3–4 (09.12.2026)
 17/17 jednostek odczytanych, 7/7 dowodów; 15/17 czystych odczytów, U30 i U33 po lokalnych naprawach wymagają czystej kontroli. Korekta gramatyczna U27 bez zmiany matematyki. Blob ecb04e2241a3c24d54dacb28d0ceff7b9142679a. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-stabilization-01-sections-03-04.md). Sekcje 1–2 i 5–7 zachowane. Bez CI i formalnych odbiorów. Następnie odczyt U30/U33, potem sekcje 5–6.
+
+## AT-35 — czysty odczyt U30/U33 i pierwsza stabilizacja sekcji 5–6 (09.12.2026)
+2/2 po naprawach i 14/14 nowych jednostek teorii (6/6 dowodów) bez defektów. Łącznie 45/64 (70,3%), sekcje 1–6. Blob ecb04e2241a3c24d54dacb28d0ceff7b9142679a, TeX niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-stabilization-01-sections-05-06.md). Przykłady osobno, pełny odczyt May I.4 i skan archiwów otwarte. Bez CI i formalnych odbiorów. Następnie pierwsza stabilizacja sekcji 7.
