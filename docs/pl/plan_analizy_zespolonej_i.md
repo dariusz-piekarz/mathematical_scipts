@@ -263,3 +263,6 @@ Zapisano wersję Greena dla koła, rozcinanie odcinków i trójkątów, cykl wsp
 
 ### 09.12.2026 — AZ1-06, ukończenie szkicu
 Zapisano sekcje 3–4: punkt wyjątkowy (wszystkie położenia względem trójkąta), kryterium trójkątów na obszarze gwiaździstym i lokalne pierwotne. Tworzenie 4/4, 10 etykiet i statyczna kontrola odsyłaczy. Raport audits/complex_analysis_i/2026-12-09-AZ1-06-draft-02.md. Bez nowych przykładów, aktywacji, CI i formalnych awansów. Następnie audyt naprawczy sekcji 1–2.
+
+### 09.12.2026 — AZ1-06, audyt naprawczy sekcji 1–2
+10 grup odczytu, 14 lokalnych napraw R3/S3. Uzupełniono hipotezy Greena, orientację i pokrycie podziału, typy i zwartość oraz źródłowe odsyłacze. 8161e04ec07fb9082cf9b95782ad51c2e8d244b7 → d5f3b1ddb6352be23ddc2f38825801f8aa3c0e26. Raport audits/complex_analysis_i/2026-12-09-AZ1-06-repair-01.md. Sekcje 3–4 bez zmian. Audyt naprawczy 2/4, bez formalnych awansów i CI. Następnie sekcje 3–4.
