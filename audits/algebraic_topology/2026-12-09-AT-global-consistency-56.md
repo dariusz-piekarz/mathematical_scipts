@@ -1,0 +1,15 @@
+# AT — globalny audyt spójności, etap 56: naprawy po CI
+
+09.12.2026. Wejście b0026570f186e15a86e8402675fa21ad606a1b39.
+
+## Odczyt przebiegów
+- Globalne CI 48352170414 (6838d79d8b665a10db778fd23513dc4de4994d5f), job 148475417614: kontrola dokładnego żądania PASS, audyt struktury/etykiet/terminologii PASS, testy audytora 7/7 PASS, regresje 218/219, FAIL test_consistent_polish_terminology w test_topology_chapters_11_12.py: słowo "tensorowanie" w AT-12. Instalacja TeX i potrójna kompilacja pominięte. Artefakt 16309470117 to raport (2186 B), nie aktualny PDF.
+- Bramka notacji 48352170249, job 148475416498: self-tests PASS, 1 nierozstrzygnięte trafienie z 167 kandydatów, AT-33 w. 984, embedding-context d65e83d5d6084a69c5ac4974bbd88d0b2db949ed0183879d363b2ac617251859. To samo trafienie w 48348137953. Odczyt rzeczywistego źródła: "z włączeniami tych składników" w dowodzie izomorfizmu dla sumy klinowej. Zatem oba FAIL dotyczą AT, nie równoległych prac.
+- Resolver 48348138103 zakończony PASS dla 111e54b6. Porównanie z 7768abe1 wykazało zmianę dwóch źródeł AT, rejestrów, raportów, planów i równoległego szkicu LIE; nie przenosimy tego PASS na nowy ref. Nowy automatyczny resolver 48353882398, notacja 48353882210, AT-DG-AG 48353882383, terminologia 48353882247, indeks 48353882201 zlecone przez zmianę źródeł; odczyt wyników otwarty.
+
+## Naprawy
+- AT-12: 3b29d1b717f69bb08a2362e4d87c673e37bcac57 -> bf69056a20e6afded94ddc6dc2545e80b6ad2ebd, commit 77dcaf81f31ff68490bfb6f4cb60ab8aa2c3ff8e. "Tensorowanie" zastąpiono tworzeniem iloczynu tensorowego krótkiego ciągu kompleksów z kompleksem łańcuchów włókna. Odczyt po zapisie: matematycznie identyczne twierdzenie o dokładności (wolność grup w każdym stopniu, sumy proste), ten sam przeplot i długi ciąg. Lokalny R3/S3 PASS, 17/17 etykiet i 6/6 przykładów identycznych. Skan całego źródła wzorcem z nieudanego testu: 0 trafień. Nie deklarujemy wykonania testu Python.
+- AT-33: d7bb5dc87c65f6af63248fe299bd8d76a8e4b72b -> 9bd15bcfb938e0bcf82970ec9e173ac5a2b79a6d, commit 7768abe11feede3d5ebccb62b28f528be33f20d0. Zamiast nieprecyzyjnego "włączenia" podano kanoniczne odwzorowania składników do sumy klinowej. Odczyt po zapisie: są to strzałki koproduktu, zgodność mapy f -> f^* i argument o skończonej liczbie składników w ustalonym stopniu pozostają bez zmian. Lokalny R3/S3 PASS, 54/54 etykiet i 5/5 przykładów identycznych. Trafienie z logu usunięto; nie zmieniano walidatora ani wyjątków.
+- 71/71 etykiet i 11/11 przykładów zachowane; jednorazowa rewalidacja dotkniętych zdań. Nie ponawiano E3/DG-01 ani rachunków. W AT-34/35 cele zależności odebrane w etapie 55 nie są dotknięte: AT-12 zmiana wcześniejszego uzasadnienia lematu pary dyskowej, AT-33 zmiana po lem:at-adv-bar. W AT-33 zależność do AT-12 nadal dotyczy niezmienionego thm:serre-general-v6. Uzgodnić kandydatów aktualnych blobów w istniejących pending i zachować dowody FAIL w historii technicznej, bez nadawania PASS.
+
+Następnie ponowne pojedyncze żądanie globalnego CI na aktualnym refie i kontrola automatycznych bramek. PDF nadal otwarty, także krótkie strony końcowe AT-08/11 i pełny semantyczny skan archiwów.
