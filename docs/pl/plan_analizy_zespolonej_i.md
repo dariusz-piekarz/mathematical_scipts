@@ -275,3 +275,6 @@ Pierwszy czysty odczyt 19/19 grup, R3/S3 PASS na blobie ae0fc1831170ada80c91fb98
 
 ### 09.12.2026 — AZ1-06, drugi odczyt teorii
 17/19 grup czystych, dwie lokalne korekty R3/S3 (jawny kwantyfikator FIP i zakres det_R), kontrola lokalna PASS. TeX ae0fc1831170ada80c91fb9891b025c1ba9f5ff1 → 68c16ad379255f512c872928efc2983a196a2b26, bez zmiany matematyki i etykiet. Raport audits/complex_analysis_i/2026-12-09-AZ1-06-stabilization-02.md. Następnie docelowy czysty odczyt wyłącznie grup 9 i 11, domknięcie drugiej stabilizacji, potem sceptyczny odbiór. Bez CI i formalnych awansów.
+
+### 09.12.2026 — AZ1-06, domknięcie drugiej stabilizacji i sceptyczny odbiór
+Docelowy odczyt dwóch zmienionych dowodów PASS, zachowano pozostałe 17. Druga stabilizacja 19/19; odrębny sceptyczny odbiór 19/19 PASS, bez defektów. Teoria 2+1 lokalnie zamknięta na blobie 68c16ad379255f512c872928efc2983a196a2b26. Raporty audits/complex_analysis_i/2026-12-09-AZ1-06-targeted-stabilization-02.md i audits/complex_analysis_i/2026-12-09-AZ1-06-skeptical-01.md. 9 dowodów, 0 przykładów, 43 wystąpienia odsyłaczy sprawdzone statycznie. Bez zmian TeX, CI, aktywacji i formalnych awansów. Następnie przygotowanie techniczne aktywacji jako pozycji 5 i rozliczenie formalnych rejestrów.
