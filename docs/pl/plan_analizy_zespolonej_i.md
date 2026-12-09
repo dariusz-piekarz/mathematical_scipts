@@ -227,3 +227,6 @@ Na zgłoszenie użytkownika rozpisano b_k i niepusty zbiór indeksów J oraz min
 
 ### 09.12.2026 — AZ1-05, audyt naprawczy sekcji 4–5
 9 grup odczytu, 19 lokalnych napraw, 23bcd8699bcaa5f7400309cda99d13a2778a256c → bcc1eaed900b4ee7de059efd9ea6a2b879029583. Raport audits/complex_analysis_i/2026-12-09-AZ1-05-repair-02.md. Audyt naprawczy 5/5 sekcji, 20 grup łącznie. Rachunek Log po odcinku zweryfikowany od podstaw; zachować dowód rachunku przy dalszym 1+1. Sekcje 1–3 oraz AZ1-03 niezmienione. Następnie pierwsza stabilizacja teorii całego rozdziału i pierwszy czysty odczyt przykładu. Bez CI i aktywacji.
+
+### 09.12.2026 — AZ1-05, pierwsza stabilizacja
+Pierwszy czysty odczyt 19/19 grup teorii i pierwszy odczyt 1/1 przykładu, R3/S3 PASS na blobie bcc1eaed900b4ee7de059efd9ea6a2b879029583. Cztery zależności AM zgodne z ITER6. Rachunku przykładu nie ponawiano (repair-02). Raport audits/complex_analysis_i/2026-12-09-AZ1-05-stabilization-01.md. TeX niezmieniony. Bez CI AZ1-05 i formalnych awansów. Odrębny CI AZ1-01–03 po doprecyzowaniu d'Alemberta 48188895904 success, PDF nieoglądany. Następnie druga stabilizacja teorii i odrębny sceptyczny odbiór.
