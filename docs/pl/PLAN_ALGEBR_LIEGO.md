@@ -424,3 +424,5 @@ Preflight 168adf85fd42d6ce6e1bfbe7f029e6a571dba3ca: 12/26 długości AA niezgodn
 ### 15 — pierwszy czysty odczyt
 
 Źródło bez zmian, blob d6d882df0d94dba70ce6d55a0580a25b9aef8e10; pierwszy odczyt teorii 12/12 (4/4 dowodów) i przykładów 2/2 PASS; R3/S3 jednostkowo 14/14, 9/9 zależności zgodnych, 31/31 jawnych celów ref z raportu naprawczego. Raport `audits/lie_algebras/2026-12-09-LIE-15-targeted-stabilization-01.md`. Zachowano WCF-01/02/03 bez ponawiania obliczeń. Uzgodnienie M/E i inwentaryzacji oczekuje; bez lokalnego checkoutu, P2, dodatkowego CI i formalnych awansów. Aktywny przydział LIE-owner: chapters/pl/lie_algebras/15-wzor-charakterow-weyla.tex, blob d6d882df0d94dba70ce6d55a0580a25b9aef8e10. Następnie drugi czysty odczyt teorii i sceptyczny odbiór przykładów, potem sceptyczny odbiór teorii, DK-01 i manifest. Odbiór techniczny 10–14 odroczony, szkic 18 wstrzymany.
+
+Uzgodnienie metadanych zakończono: M a24d4ab064b202e8f0abd94d991fc3e0b7aff40e, E a76fca4d932ea6a0ce958cf27eb18b0bdee10ef3, inwentaryzacja 0227fb48baeca858016f06ddca766f5a3c001b95. Formalne DG-01 i E3 pozostają otwarte; następnie drugi czysty odczyt teorii i sceptyczny odbiór przykładów.
