@@ -356,3 +356,6 @@ Dopisano twierdzenie o odwzorowaniu otwartym przez lokalną postać AZ1-09, wari
 
 ### 09.12.2026 — AZ1-10, audyt naprawczy sekcji 1–2
 11 grup rozliczonych oddzielnie R3/S3. Naprawiono zakres definicji modułu i ekstremów, właściwy odsyłacz O(U), kolejność konwencji Taylora, jawność przypadków i uzasadnień maksimum/minimum. Tezy zachowane, sekcja 3 identyczna bajtowo. Audyt naprawczy 2/3, statyka PASS: 9 etykiet, 7 dowodów, 25 wystąpień odsyłaczy. Raport audits/complex_analysis_i/2026-12-09-AZ1-10-repair-01.md. Bez CI, aktywacji i formalnych awansów. Następnie audyt naprawczy sekcji 3.
+
+### 09.12.2026 — AZ1-10, audyt naprawczy sekcji 3
+Rozliczono 4 grupy, łącznie 15. Uściślono topologie i kwantyfikatory, ograniczenia holomorficzne, argument składowych spójnych i hipotezy lokalnej odwrotności. Sekcje 1–2 identyczne bajtowo. Audyt naprawczy 3/3, R3/S3 po naprawach 15/15, statyka PASS. Raport audits/complex_analysis_i/2026-12-09-AZ1-10-repair-02.md. Bez CI, aktywacji i formalnych awansów. Następnie pierwsza czysta stabilizacja 15 grup teorii.
