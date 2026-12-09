@@ -491,3 +491,6 @@ CI 48348526624 success, 10/10 zestawów testów i kompilacja PASS dla cbede1af40
 
 ### 09.12.2026 — AZ I, korekta składu AZ1-03
 Usunięto wymuszone łamanie przed rysunkiem 3.2 i dopuszczono [!htbp], pozostawiono barierę pływaków i całą treść matematyczną. Odwracalność zmian sprawdzona bajtowo. Blob 6a7235de1819226b60878f91af8cbda40b2aefe2, raport audits/complex_analysis_i/2026-12-09-AZ1-S3-layout-repair-01.md. CI/PDF oczekujące; następnie kontynuacja AZ1-12 sekcji 3–4. Bez zmian ITER6.
+
+### 09.12.2026 — AZ1-12, szkic sekcji 3–4
+Tworzenie 4/6. Transformata Cauchy'ego L¹_c, rozwiązanie dystrybucyjne, ciągłość dla danych ograniczonych, gładkość dla testów, zachowanie poza nośnikiem, holomorficzność dystrybucyjna przez lemat Weyla i wniosek dla funkcji lokalnie całkowalnych. Wykorzystano ogólne wyniki DT-07 zamiast powielania dowodu. Blob 4ad4461771df8e065bb0b5300a72d01d75e6879d, raport audits/complex_analysis_i/2026-12-09-AZ1-12-draft-02.md, statyka 14 etykiet, 11 dowodów, 30 odsyłaczy. Bez aktywacji i formalnych awansów. Następnie sekcje 5–6.
