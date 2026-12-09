@@ -715,3 +715,6 @@ Szkic: 4/5 grup, 15 jednostek etykietowanych, 14 dowodów. Sprzężoność inwol
 
 ### LIE-23 — tworzenie grupy 5 (09.12.2026)
 Szkic: 5/5 grup, 19 jednostek etykietowanych, 18 dowodów. Konstrukcja formy rzeczywistej z inwolucji formy zwartej, surjektywność i injektywność na klasach, redukcja klasyfikacji rzeczywistych algebr prostych. R3/S3 przy pisaniu; grupy 1–4 bez zmian. Raport `audits/lie_algebras/2026-12-09-LIE-23-construction-part-05.md`. Struktura PASS (20 etykiet). Pokrycie planu 23/27 rozdziałów z napisanym materiałem, 22/27 odebranych matematycznie. Bez aktywacji, audytów formalnych, CI/PDF/P2. Następnie audyt naprawczy LIE-23.
+
+### LIE-23 — audyt naprawczy (09.12.2026)
+Odczyt 5/5 sekcji, 19/19 jednostek, 18/18 dowodów i tekst ciągły; 19 lokalnych zmian kompletności i języka, R3/S3 osobno PASS po korektach. Zachowano 20 etykiet, 34/34 celów ref jednoznacznych źródłowo; struktura PASS. Raport `audits/lie_algebras/2026-12-09-LIE-23-repair-audit.md`. Nie jest to stabilizacja. Bez aktywacji, formalnych E3/DG-01/DK-01, CI/PDF/P2. Następnie pierwsza czysta stabilizacja LIE-23.
