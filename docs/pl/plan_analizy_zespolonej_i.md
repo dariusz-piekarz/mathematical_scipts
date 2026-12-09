@@ -323,3 +323,6 @@ Tworzenie 2/4: rozwinięcie Taylora, promienie, oszacowania, analityczność i j
 
 ### 09.12.2026 — AZ1-09, szkic sekcji 3–4
 Tworzenie 4/4: lokalny rozkład, krotność, identyczność, izolowanie zer, lokalna odwrotność i postać potęgowa, lokalne przeciwobrazy oraz różnowartościowość. Sekcje 1–2 niezmienione. Raport audits/complex_analysis_i/2026-12-09-AZ1-09-draft-02.md. Kontrola statyczna PASS. Bez aktywacji, nowych przykładów, CI i formalnych awansów. Następnie audyt naprawczy sekcji 1–2.
+
+### 09.12.2026 — AZ1-09, audyt naprawczy sekcji 1–2
+Przejrzano 10 grup; uściślono konwencję potęgi zerowej, typ współczynników, parametryzację przy granicy pod całką, promień nieskończony, niezależność oszacowań, lokalność pochodnych i kryterium różniczki. Raport audits/complex_analysis_i/2026-12-09-AZ1-09-repair-01.md. Audyt naprawczy 2/4, sekcje 3–4 identyczne. Statyka PASS. Bez CI, aktywacji i formalnych awansów. Następnie audyt naprawczy sekcji 3–4.
