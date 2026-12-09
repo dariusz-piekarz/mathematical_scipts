@@ -538,3 +538,6 @@ Ponowne żądanie CI: commit 4b63bb0a6b5c9af26977a850baff53d731daf357, reviewed_
 
 ## AT-36 — staging integracyjny (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-36-integration-preflight-01.md). Baza ITER6 e32c58a0e2ef3c094683671f07fb7dfd970b2558, gałąź at-36-integration-staging. Skan 36 aktywnych źródeł AT: 0 kolizji z 62 etykietami; celowany skan 13 dodatkowych aktywnych i archiwalnych plików bez innego właściciela. Wstawiono odebrany blob bez zmian po AT-35, przed dodatkiem; 37 pozycji w katalogu i czterech rejestrach. Bez formalnego E3/DG-01 i odbioru technicznego; pozostały pełny skan globalny, wykonawczy P2, CI/resolver/PDF. ITER6 bez aktywacji. Następnie uzgodnić wyzwolenie CI na stagingu i odebrać wyniki.
+
+## AT-36 — uruchomienie odbioru technicznego na stagingu (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-technical-ci-start.md). Wejście CI 213158b1cd73f4d253805c5fe8a29704091026be. Potwierdzone przebiegi: preflight 48385422065, resolver 48385421863, globalny AT 48385421874 — w toku. Tylko lokalne filtry push stagingu rozszerzone, kryteria bez zmian. ITER6 przesunął się równolegle do 1866d5338af57895c0001e6ce220c4a814b08437; integracja wymaga uzgodnienia aktualnych wejść i rejestrów, bez przenoszenia filtrów. Następnie odbiór logów CI, resolvera i PDF; formalne E3/DG-01 otwarte.
