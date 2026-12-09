@@ -287,3 +287,6 @@ Rozliczono §5 i tw. 6.1 Błockiego oraz zależności AZ1-02/05/06. Cztery sekcj
 
 ### 09.12.2026 — AZ I, lokalny odbiór techniczny pięciu rozdziałów
 CI 48261329067 PASS, PDF 43 strony, 101/101 celów odsyłaczy, wizualnie odebrano spis treści i dziewięć nowych stron; 33 wcześniejsze identyczne. Wycofano identyczny szkic AZ1-06. Raport audits/complex_analysis_i/2026-12-09-AZ1-01-06-technical-final-01.md. Formalne rejestry, archiwa i centralna integracja pozostają otwarte. Następnie tworzenie AZ1-08.
+
+### 09.12.2026 — AZ1-08, szkic sekcji 1–2
+Zapisano lokalny wzór Cauchy'ego, różniczkowanie całek z jądrem, wzór dla wszystkich pochodnych i regularność rzeczywistą C∞. Tworzenie 2/4, 6 etykiet, statyczna kontrola odsyłaczy. Raport audits/complex_analysis_i/2026-12-09-AZ1-08-draft-01.md. Bez aktywacji i CI. Następnie wartość średnia, nierówności Cauchy'ego i Morera.
