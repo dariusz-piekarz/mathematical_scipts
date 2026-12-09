@@ -458,3 +458,7 @@ Ponowne żądanie CI: commit 4b63bb0a6b5c9af26977a850baff53d731daf357, reviewed_
 
 ## AT-36 — szkic sekcji 1–2 (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-36-draft-01.md). Celowany przegląd DG-17/19/20 i ALG-07/15 zakończony w zakresie tytułów, etykiet i terminów; pełne archiwa nadal otwarte. Szkic 2/7, 12 etykiet, 5 dowodów. Stabilne struktury zespolone normalne, porównanie istnienia struktury stycznej, kobordyzmy i widmo MU. R3/S3 przy pisaniu, bez formalnego odbioru. Bez aktywacji, nowych CI i zmian rejestrów. Następnie sekcje 3–4.
+
+
+## AT-36 — szkic sekcji 3–4 (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-draft-02.md). Szkic 4/7, 28 etykiet, 14 dowodów. Orientacje zespolone, klasy Cherna, kohomologia produktów CP, granica Milnora, formalne prawa grupowe i ścisłe izomorfizmy. Sekcje 1–2 bez zmian treści. R3/S3 od tworzenia, bez formalnego odbioru. Bez aktywacji i dodatkowych CI. Następnie sekcje 5–6 — pierścień Lazarda, Quillen i współoperacje.
