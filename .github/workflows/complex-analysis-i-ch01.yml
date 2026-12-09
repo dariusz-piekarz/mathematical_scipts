@@ -1,4 +1,4 @@
-name: Complex analysis I - four-chapter validation (AZ1-01–03, AZ1-05)
+name: Complex analysis I - five-chapter validation (AZ1-01–03, AZ1-05–06)
 
 on:
   push:
@@ -12,6 +12,7 @@ on:
       - 'tools/tests/test_complex_analysis_i_ch02.py'
       - 'tools/tests/test_complex_analysis_i_ch03.py'
       - 'tools/tests/test_complex_analysis_i_ch05.py'
+      - 'tools/tests/test_complex_analysis_i_ch06.py'
       - 'chapters/pl/complex_analysis_i/**'
       - 'books/pl/complex_analysis_i.tex'
       - 'application/config/preambles/AZ1.tex'
@@ -55,6 +56,8 @@ jobs:
         run: python3 tools/tests/test_complex_analysis_i_ch03.py -v
       - name: AZ1-05 scoped tests and stable ID / display order
         run: python3 tools/tests/test_complex_analysis_i_ch05.py -v
+      - name: AZ1-06 scoped tests and stable ID / display order
+        run: python3 tools/tests/test_complex_analysis_i_ch06.py -v
       - name: Install TeX
         run: |
           sudo apt-get update
@@ -70,12 +73,13 @@ jobs:
           diff complex_analysis_i-pass-2.sha complex_analysis_i-pass-3.sha
           if grep -Ei 'undefined references|reference .* undefined|multiply defined|undefined control sequence' complex_analysis_i.log; then exit 1; fi
           grep -F '\newlabel{az1:ch:complex-integration}{{4}' complex_analysis_i.aux
+          grep -F '\newlabel{az1:ch:local-cauchy}{{5}' complex_analysis_i.aux
           pdfinfo complex_analysis_i.pdf
       - name: Upload current PDF and evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: az1-four-chapters-pdf-and-logs
+          name: az1-five-chapters-pdf-and-logs
           path: |
             books/pl/complex_analysis_i.pdf
             books/pl/complex_analysis_i.log

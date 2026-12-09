@@ -278,3 +278,6 @@ Pierwszy czysty odczyt 19/19 grup, R3/S3 PASS na blobie ae0fc1831170ada80c91fb98
 
 ### 09.12.2026 — AZ1-06, domknięcie drugiej stabilizacji i sceptyczny odbiór
 Docelowy odczyt dwóch zmienionych dowodów PASS, zachowano pozostałe 17. Druga stabilizacja 19/19; odrębny sceptyczny odbiór 19/19 PASS, bez defektów. Teoria 2+1 lokalnie zamknięta na blobie 68c16ad379255f512c872928efc2983a196a2b26. Raporty audits/complex_analysis_i/2026-12-09-AZ1-06-targeted-stabilization-02.md i audits/complex_analysis_i/2026-12-09-AZ1-06-skeptical-01.md. 9 dowodów, 0 przykładów, 43 wystąpienia odsyłaczy sprawdzone statycznie. Bez zmian TeX, CI, aktywacji i formalnych awansów. Następnie przygotowanie techniczne aktywacji jako pozycji 5 i rozliczenie formalnych rejestrów.
+
+### 09.12.2026 — AZ1-06, aktywacja na gałęzi AZ I
+Aktywny rozdział piąty, ID AZ1-06, dokładny blob 68c16ad379255f512c872928efc2983a196a2b26. Katalog i książka zgodne, test ch06 i workflow rozszerzone, kontrola AUX numeru 5 i zachowany numer 4. Raport audits/complex_analysis_i/2026-12-09-AZ1-06-activation-01.md. Szkic zachowany do odbioru technicznego; rejestry tylko proponowane, bez formalnego E3/DG-01/DK-01. CI/PDF i wykonawcze testy otwarte, bez zmian ITER6.
