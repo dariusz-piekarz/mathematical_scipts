@@ -215,7 +215,7 @@ with sync_playwright() as pw:
     text = box.inner_text()
     assert r'\providecommand' not in text and r'\noindent' not in text and r'\atlasref' not in text
     assert 'Dlaczego izomorfizm' in box.locator('h3').first.inner_text()
-    assert box.locator('.ref-link').filter(has_text='AA-37:').count() == 1
+    assert box.locator('.ref-link').filter(has_text='AA-21:').count() == 1
     assert box.locator('.katex').count() > 20
     assert page.locator('#mathPreviewStatus').is_hidden(), page.locator('#mathPreviewStatus').inner_text()
     assert box.locator('.preview-block-title').filter(has_text='Definicja').count() > 0
