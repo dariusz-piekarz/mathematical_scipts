@@ -486,3 +486,7 @@ Ponowne żądanie CI: commit 4b63bb0a6b5c9af26977a850baff53d731daf357, reviewed_
 
 ## AT-36 — audyt naprawczy sekcji 7 (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-36-repair-04.md). Odczyt naprawczy 7/7 sekcji, 31 celowanych zamian (łącznie 99). Uściślono kryterium Cartiera, naturalną typizację i jej idempotent, rekurencję Hazewinkela, interpretację współoperacji BP i wysokość. Ravenel A2.1.17–26 i Rognes §3 sprawdzone w PDF. 54/54 etykiety i 27/27 dowodów zachowane; sekcje 1–6 niezmienione. Otwarte dokładne zależności zewnętrzne i pozostałe archiwa; bez formalnego odbioru, CI i aktywacji. Następnie pierwsza stabilizacja 1–2.
+
+
+## AT-36 — pierwsza stabilizacja, odczyt 1–2 z naprawami (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-stabilization-01a.md). 8 celowanych zmian, m.in. transport normalnej przy sklejaniu, klasyfikacja wiązek, metryka i stabilizacja ściągnięcia PT, wymiary sfer przy iloczynie. Nie jest to czysty odbiór sekcji 1–2; odczyt niezmienionych jednostek udokumentowany, naprawy wymagają lokalnego czystego odczytu. Sekcje 3–7 bez zmian. 54/54 etykiety, 27/27 dowodów. Otwarte zależności źródłowe, bez formalnego awansu i CI. Następnie lokalny odbiór napraw 1–2 i pierwsza stabilizacja 3–4.
