@@ -338,3 +338,6 @@ Drugi czysty odczyt 22/22, R3/S3 PASS, teoria 2/2 na niezmienionym blobie f19902
 
 ### 09.12.2026 — AZ1-09, sceptyczny odbiór teorii
 Sceptyczny odczyt 22/22 PASS, teoria 2+1 na niezmienionym blobie f19902d8567bb532817c8e7b965e4466107565d5. Próby falsyfikacji, przypadki degeneracji, lokalne łańcuchy zależności dowodowych bez cykli. Statyka PASS, osiem zależności zgodnych, trzy zewnętrzne zgodne z ITER6. Raport audits/complex_analysis_i/2026-12-09-AZ1-09-skeptical-01.md. Bez nowych przykładów, CI, aktywacji i formalnych awansów. Następnie przygotowanie integracji jako pozycji 7 i odbiór techniczny.
+
+### 09.12.2026 — AZ1-09, aktywacja na gałęzi AZ I
+Aktywny identyczny blob f19902d8567bb532817c8e7b965e4466107565d5, pozycja 7, ID AZ1-09. Dopisano katalog i input, test ch09 oraz rozszerzenie dotychczasowego CI; 17 etykiet, 63 odsyłacze statycznie. Rozszerzono kandydat integracyjny i proponowaną inwentaryzację. Raport audits/complex_analysis_i/2026-12-09-AZ1-09-activation-01.md. Szkic pozostawiono do odbioru PDF. Pełne archiwa, resolver i manifest produkcyjny otwarte, bez zmian ITER6. Następnie odczyt CI i PDF siedmiu rozdziałów.
