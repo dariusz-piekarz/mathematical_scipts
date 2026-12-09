@@ -377,3 +377,6 @@ CI 48295672021 PASS, artefakt 16280711063, 65 stron, 160/160 celów odsyłaczy, 
 
 ### 09.12.2026 — AZ1-11, przegląd materiałowy
 Rozliczono tw. 6.4 i 14.4–5 Błockiego oraz AM1-18/33, AM2-09/32, AZ1-08–10. Cztery sekcje: zbieżność lokalnie jednostajna; Weierstrass i szeregi; lokalny Hurwitz bez Rouchégo; całki z parametrem zespolonym. Montel wyłącznie w AZ1-27, pełna stabilność krotności w AZ1-17. Przydział wyłącznie drafts/pl/complex_analysis_i/11-granice-funkcji-holomorficznych.tex oraz lokalny plan i raporty. Raport audits/complex_analysis_i/2026-12-09-AZ1-11-material-review-01.md. Tworzenie 0/4, pełny skan archiwów i formalne odbiory otwarte, bez CI i zmian ITER6. Następnie tworzenie sekcji 1–2.
+
+### 09.12.2026 — AZ1-11, tworzenie sekcji 1–2
+Szkic drafts/pl/complex_analysis_i/11-granice-funkcji-holomorficznych.tex, blob a1d0cb5d21165c54593da52eab8e873bdcba6648. Tworzenie 2/4: lokalna zbieżność, półnormy, Weierstrass, pochodne i szeregi. Statyka: 5 etykiet, 3 dowody, 16 wystąpień odsyłaczy z celami w sprawdzonym zakresie. R3/S3 uwzględniono podczas pisania, formalne odbiory otwarte. Raport audits/complex_analysis_i/2026-12-09-AZ1-11-draft-01.md. Bez aktywacji, CI, pełnego resolvera i zmian ITER6. Następnie tworzenie sekcji 3–4.
