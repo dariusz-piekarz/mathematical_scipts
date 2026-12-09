@@ -200,3 +200,6 @@ DA-16: audyt naprawczy sekcji 4–5, 30 lokalnych zamian, osobna diagnostyka R3/
 
 
 DA-16: pierwsza stabilizacja, sekcje 1–3: 5/9 grup czystych, 4/9 z lokalnymi uzupełnieniami (4 zamiany). [Raport](../../audits/differential_algebra/2026-12-09-DA-16-stabilization-01-part-01.md). Zweryfikowano niezależność topologii grupy PPV od macierzy fundamentalnej i doprecyzowano konteksty. Sekcje 4–5 niezmienione, bez formalnego odbioru. Następnie pierwszy czysty odczyt czterech zmienionych grup oraz pierwsza stabilizacja sekcji 4–5. Bez nowych przykładów, CI/PDF i aktywacji. DA-owner zachowany; routing odrębny.
+
+
+DA-16: pierwsza stabilizacja, partia 02: 11/12 grup czystych, łącznie 16/17. [Raport](../../audits/differential_algebra/2026-12-09-DA-16-stabilization-01-part-02.md). W dowodzie charakterystyki grup stałych odwołano się do kanonicznego twierdzenia o lokalizacji różniczkowej DA-02, blob 7b5a9bef7ad0ae3dda5a2fecd7638ca2c7b6b539; tylko ta jednostka oczekuje pierwszego czystego odczytu. Zależności 5/5, kontrola strukturalna PASS. Następnie lokalny odczyt poprawionego dowodu i druga stabilizacja sekcji 1–3. Bez nowych przykładów, formalnego awansu, CI/PDF i aktywacji; DA-owner zachowany, routing odrębny.
