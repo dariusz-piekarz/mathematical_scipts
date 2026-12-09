@@ -1,0 +1,107 @@
+% LIE-19 — szkic roboczy, pierwsza partia; nie włączono do skryptu.
+\chapter{Kohomologia Chevalleya--Eilenberga}
+\label{lie:ch:ce-cohomology}
+
+\section{Kołańcuchy algebry Liego}
+
+W rozdziale~\ref{aa:ch:lie-algebras} wprowadziliśmy moduły nad algebrami Liego, a w Definicji~\ref{aa:def:lie-one-cocycle} pojęcia $1$-kocyklu i $1$-kobrzegu. Teraz skonstruujemy przestrzenie kołańcuchów we wszystkich stopniach oraz odwzorowania liniowe między kolejnymi przestrzeniami. Po wykazaniu, że złożenie dwóch kolejnych odwzorowań jest zerowe, będziemy mogli zastosować ogólną konstrukcję kohomologii kompleksu kołańcuchowego (\atlasref{TOP-03::def:kohomologia-algebraiczna}{TOP-03: kompleks kołańcuchowy i kohomologia}).
+
+W całym rozdziale, o ile jawnie nie przyjmiemy dodatkowych założeń, $K$ oznacza dowolne ciało, $\mathfrak g$ algebrę Liego nad $K$ w sensie Definicji~\ref{aa:def:lie-algebra}, a $M$ przestrzeń wektorową nad $K$ wyposażoną w strukturę $\mathfrak g$-modułu z Definicji~\ref{aa:def:lie-representation}. Nie zakładamy skończoności wymiarów tych przestrzeni. Działanie $\mathfrak g\times M\to M$ zapisujemy $(x,m)\mapsto x\cdot m$. Jest ono dwuliniowe nad $K$ i dla wszystkich $x,y\in\mathfrak g$ oraz $m\in M$ spełnia
+\[
+ [x,y]\cdot m=x\cdot(y\cdot m)-y\cdot(x\cdot m).
+\]
+Nawias Liego jest naprzemienny, czyli $[x,x]=0$ dla każdego $x\in\mathfrak g$, również w charakterystyce dwa.
+
+Dla przestrzeni wektorowych $V,W$ nad $K$ przez $\operatorname{Hom}_K(V,W)$ oznaczamy przestrzeń wszystkich odwzorowań $K$-liniowych z $V$ do $W$. Dla każdej nieujemnej liczby całkowitej $n$ piszemy $\Lambda^n_K\mathfrak g$ na oznaczenie potęgi zewnętrznej przestrzeni $\mathfrak g$ nad $K$ (Definicja~\ref{def:lin11-zewnetrzna}). W szczególności $\Lambda^0_K\mathfrak g=K$, $\Lambda^1_K\mathfrak g=\mathfrak g$, a $\Lambda^n_K\mathfrak g$ dla $n\geq1$ jest rozpięta przez iloczyny $x_1\wedge\cdots\wedge x_n$ dla $x_1,\ldots,x_n\in\mathfrak g$.
+
+\begin{definicja}[Kołańcuchy]
+\label{lie:def:ce-cochains}
+Dla każdej liczby całkowitej $n$ definiujemy przestrzeń $n$-kołańcuchów algebry Liego $\mathfrak g$ o współczynnikach w module $M$ przez
+\[
+ C^n(\mathfrak g,M)=
+ \begin{cases}
+  \operatorname{Hom}_K(\Lambda^n_K\mathfrak g,M),&n\geq0,\\
+  \{0\},&n<0.
+ \end{cases}
+\]
+Jej elementy nazywamy $n$-kołańcuchami.
+\end{definicja}
+
+Dla $n\geq1$ będziemy utożsamiali $f\in C^n(\mathfrak g,M)$ z odwzorowaniem
+\[
+ \mathfrak g^n\longrightarrow M,\qquad
+ (x_1,\ldots,x_n)\longmapsto f(x_1\wedge\cdots\wedge x_n).
+\]
+Jest ono $n$-liniowe i naprzemienne: jego wartość jest zerowa, jeżeli dwa argumenty są równe. Odwrotnie, każde $n$-liniowe naprzemienne odwzorowanie $\mathfrak g^n\to M$ wyznacza dokładnie jeden element $C^n(\mathfrak g,M)$ na mocy Twierdzenia~\ref{thm:lin11-potega-wedge-uniwersalna}. Utożsamienie jest liniowe, gdyż ewaluacja na iloczynach zewnętrznych zachowuje dodawanie odwzorowań i mnożenie przez skalary. Będziemy zatem pisali $f(x_1,\ldots,x_n)$ zamiast $f(x_1\wedge\cdots\wedge x_n)$.
+
+W stopniu zero utożsamiamy $C^0(\mathfrak g,M)=\operatorname{Hom}_K(K,M)$ z $M$ za pomocą ewaluacji $f\mapsto f(1)$. Jest to izomorfizm przestrzeni wektorowych: odwzorowaniem odwrotnym jest przyporządkowanie wektorowi $m\in M$ odwzorowania $K\to M$, $a\mapsto am$, ponieważ dla dowolnego $a\in K$ zachodzi $f(a)=af(1)$. W zapisie wieloliniowym kołańcuchu stopnia zero wartość na pustej liście argumentów oznacza właśnie $f(1)$.
+
+Przypomnijmy, że z naprzemienności odwzorowania wieloliniowego wynika zmiana znaku przy zamianie dwóch argumentów. Istotnie, w tych dwóch miejscach podstawiamy $u+v$ dla $u,v\in\mathfrak g$ i rozwijamy zerową wartość przez wieloliniowość. Wyrazy z parami $(u,u)$ i $(v,v)$ znikają, więc wartości z parami $(u,v)$ i $(v,u)$ sumują się do zera. Odwrotnie, sam warunek zmiany znaku nie zapewnia naprzemienności w charakterystyce dwa. Dlatego w dalszych dowodach będziemy sprawdzali wprost zerowanie przy powtarzających się argumentach.
+
+\section{Różniczka Chevalleya--Eilenberga}
+
+Dla każdej nieujemnej liczby całkowitej $n$ skracamy zapis $C^n(\mathfrak g,M)$ do $C^n$; dla $n<0$ także piszemy $C^n=\{0\}$. Przyjmujemy następującą konwencję indeksowania. Dla $x_0,\ldots,x_n\in\mathfrak g$ zapis $(x_0,\ldots,\widehat{x_i},\ldots,x_n)$ oznacza listę z pominięciem argumentu o indeksie $i$. Przy dwóch znakach pominięcia usuwamy oba wskazane argumenty. Pozostałe argumenty zachowują swój pierwotny porządek.
+
+\begin{twierdzenie}[Konstrukcja różniczki]
+\label{lie:thm:ce-differential}
+Dla każdej nieujemnej liczby całkowitej $n$ istnieje dokładnie jedno odwzorowanie liniowe $d^n:C^n\to C^{n+1}$ takie, że dla każdego $f\in C^n$ i wszystkich $x_0,\ldots,x_n\in\mathfrak g$ zachodzi
+\begin{equation}
+\label{lie:eq:ce-differential}
+\begin{aligned}
+ (d^nf)(x_0,\ldots,x_n)
+ &=\sum_{i=0}^n(-1)^i x_i\cdot
+ f(x_0,\ldots,\widehat{x_i},\ldots,x_n)\\
+ &\quad+\sum_{0\leq i<j\leq n}(-1)^{i+j}
+ f([x_i,x_j],x_0,\ldots,\widehat{x_i},\ldots,
+                  \widehat{x_j},\ldots,x_n).
+\end{aligned}
+\end{equation}
+W drugim składniku nawias jest zawsze pierwszym argumentem kołańcuchu $f$. Sumę po pustym zbiorze indeksów rozumiemy jako wektor zerowy w $M$, a znaki $(-1)^i$ i $(-1)^{i+j}$ jako skalary w $K$. Dla $n=0$, przy utożsamieniu $C^0=M$, wzór ma postać $(d^0m)(x)=x\cdot m$ dla $m\in M$ i $x\in\mathfrak g$.
+\end{twierdzenie}
+\begin{proof}
+Dla $n=0$ odwzorowanie $x\mapsto x\cdot m$ jest liniowe względem $x$ dzięki dwuliniowości działania. Wyznacza więc element $C^1$ dla każdego $m\in M$; przyporządkowanie $m\mapsto d^0m$ jest liniowe dzięki liniowości działania względem $m$.
+
+Niech teraz $n\geq1$ i $f\in C^n$. Oznaczmy przez $A_f$ i $B_f$ odwzorowania $\mathfrak g^{n+1}\to M$ dane odpowiednio pierwszą i drugą sumą w prawej stronie \eqref{lie:eq:ce-differential}. W każdym wyrazie pierwszej sumy argument o indeksie $i$ występuje tylko jako czynnik działający, a pozostałe argumenty występują po jednym razie w $f$. W każdym wyrazie drugiej sumy argumenty o indeksach $i,j$ występują w dwuliniowym nawiasie, a pozostałe w odrębnych miejscach $f$. Dwuliniowość działania i nawiasu oraz wieloliniowość $f$ zapewniają liniowość każdego wyrazu względem każdego z $n+1$ argumentów. Zatem $A_f$ i $B_f$ są $(n+1)$-liniowe.
+
+Wykażemy, że obie sumy znikają, gdy argumenty na dwóch kolejnych pozycjach są równe. Ustalmy $r\in\{0,\ldots,n-1\}$ i załóżmy $x_r=x_{r+1}$. W pierwszej sumie każdy wyraz o indeksie $i\notin\{r,r+1\}$ zawiera w $f$ oba równe argumenty, więc jest zerowy. Dwa pozostałe wyrazy mają ten sam czynnik działający oraz identyczną listę argumentów $f$, a ich współczynniki $(-1)^r$ i $(-1)^{r+1}$ są przeciwne. Stąd $A_f(x_0,\ldots,x_n)=0$.
+
+W drugiej sumie rozróżniamy trzy przypadki.
+\begin{enumerate}
+ \item Gdy para $(i,j)$ nie zawiera żadnego z indeksów $r,r+1$, oba równe argumenty pozostają w liście argumentów $f$. Wartość wyrazu jest zerowa przez naprzemienność $f$.
+ \item Gdy $(i,j)=(r,r+1)$, nawias $[x_r,x_{r+1}]=[x_r,x_r]$ jest zerowy, więc wyraz znika przez liniowość $f$ względem pierwszego argumentu.
+ \item Pozostają pary zawierające dokładnie jeden z indeksów $r,r+1$. Dla każdego $k\in\{0,\ldots,n\}\setminus\{r,r+1\}$ grupujemy dwa wyrazy odpowiadające parom złożonym z $k$ oraz odpowiednio $r$ i $r+1$ (w każdej parze mniejszy indeks zapisujemy jako pierwszy). Jeśli $k<r$, nawiasy mają postać $[x_k,x_r]$ i $[x_k,x_{r+1}]$. Jeśli $k>r+1$, mają postać $[x_r,x_k]$ i $[x_{r+1},x_k]$. W obu przypadkach nawiasy są równe. Po usunięciu odpowiednich par pozostaje identyczna lista argumentów, gdyż $x_r=x_{r+1}$ i te dwa argumenty stoją obok siebie. Współczynniki $(-1)^{k+r}$ oraz $(-1)^{k+r+1}$ są przeciwne. Zatem suma tych dwóch wyrazów jest zerowa.
+\end{enumerate}
+Wyczerpuje to wszystkie pary indeksów, więc $B_f(x_0,\ldots,x_n)=0$. Argument działa również dla $n=1$, gdy druga suma ma tylko jeden wyraz.
+
+Pozostaje przejść od zerowania przy równych argumentach na sąsiednich pozycjach do naprzemienności. Niech $F:\mathfrak g^{n+1}\to M$ będzie dowolnym $(n+1)$-liniowym odwzorowaniem o wykazanej własności zerowania. Podstawienie $u+v$ na dwie sąsiednie pozycje i rozwinięcie przez wieloliniowość daje
+\[
+ F(\ldots,u,v,\ldots)+F(\ldots,v,u,\ldots)=0
+ \qquad(u,v\in\mathfrak g),
+\]
+przy dowolnie ustalonych pozostałych argumentach z $\mathfrak g$. Stąd zamiana sąsiednich argumentów zmienia znak wartości. Jeżeli dwa argumenty na pozycjach $p<q$ są równe, przesuwamy argument z pozycji $q$ na pozycję $p+1$ za pomocą $q-p-1$ zamian sąsiednich argumentów. Nowa wartość jest zerowa, bo dwa równe argumenty stoją obok siebie. Pierwotna wartość różni się od niej jedynie znakiem, więc również jest zerowa. W tym rozumowaniu nie dzieliliśmy przez $2$.
+
+Stosując ten argument do $A_f$ oraz $B_f$, otrzymujemy naprzemienność obu odwzorowań, a tym samym ich sumy. Własność uniwersalna potęgi zewnętrznej (Twierdzenie~\ref{thm:lin11-potega-wedge-uniwersalna}, dla przestrzeni $\mathfrak g$ i przestrzeni docelowej $M$) daje dokładnie jedno odwzorowanie liniowe $\Lambda^{n+1}_K\mathfrak g\to M$, którego wartości na iloczynach zewnętrznych są zadane wzorem \eqref{lie:eq:ce-differential}. Jest to element $d^nf\in C^{n+1}$.
+
+Dla $f,g\in C^n$ oraz $a,b\in K$ prawa strona \eqref{lie:eq:ce-differential} zastosowana do $af+bg$ jest sumą $a$ razy prawej strony dla $f$ i $b$ razy prawej strony dla $g$. Na mocy jednoznaczności odwzorowania z potęgi zewnętrznej otrzymujemy $d^n(af+bg)=a\,d^nf+b\,d^ng$. Dowodzi to liniowości $d^n$ i kończy dowód.
+\end{proof}
+
+\begin{definicja}[Różniczka Chevalleya--Eilenberga]
+\label{lie:def:ce-differential}
+Odwzorowania $d^n:C^n(\mathfrak g,M)\to C^{n+1}(\mathfrak g,M)$ z Twierdzenia~\ref{lie:thm:ce-differential} nazywamy różniczkami Chevalleya--Eilenberga. Dla $n<0$ przyjmujemy za $d^n$ jedyne odwzorowanie liniowe z przestrzeni zerowej $C^n$ do $C^{n+1}$. Jeżeli stopień kołańcuchu $f$ jest jednoznaczny, piszemy $df$ zamiast $d^nf$.
+\end{definicja}
+
+Dla każdego $f\in C^1$ i wszystkich $x,y\in\mathfrak g$ wzór \eqref{lie:eq:ce-differential} daje
+\[
+ (d^1f)(x,y)=x\cdot f(y)-y\cdot f(x)-f([x,y]).
+\]
+W szczególności dla $m\in M$ mamy
+\[
+\begin{aligned}
+ (d^1d^0m)(x,y)
+ &=x\cdot(y\cdot m)-y\cdot(x\cdot m)-[x,y]\cdot m\\
+ &=0,
+\end{aligned}
+\]
+na mocy tożsamości definiującej strukturę $\mathfrak g$-modułu. Zatem $d^1\circ d^0=0$. W następnej sekcji wykażemy analogiczną równość w każdym stopniu.
+
+% Następna partia: pełny dowód d^{n+1}d^n=0, kohomologia i niskie stopnie.
