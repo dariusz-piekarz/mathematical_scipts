@@ -1,0 +1,20 @@
+# AT — globalny audyt spójności, etap 32: lokalny odczyt D02/D07/D10–D12
+
+09.12.2026. Migawka odczytu bfd5196d74c24af9fe5a7555a473c9a93058ff0f. Sprawdzono cztery bloby z etapu 31 oraz odpowiednie wypowiedzi właścicieli AT-02:702–820, AT-03:239–254, 805 i nast., 1098–1136, AT-08:19–37, 183 i nast. Nie ponawiano odczytów niezmienionych dowodów i przykładów.
+
+| ID | Odczyt | R3 | S3 | Uzasadnienie i akcja |
+|---|---|---|---|---|
+| D02 | AT-08:742–783 | PASS matematyczny | defekt → naprawa | W AT-02 wolne prezentacje istnieją dla dowolnych grup abelowych, także nieskończenie generowanych; porównanie i homotopia dają kanoniczne izomorfizmy jąder. W AT-08 nie nazwano jawnie u', p, p' i drugiej prezentacji. Uzupełniono obie prezentacje, typy h,g i konstrukcję h_0 z wolności, h_1 z iniektywności u'. Różnica h_1-k_1=tu znika po tensorowaniu na jądrze; składanie i zaniki pozostają bez zmian. |
+| D07 | AT-32:345 | PASS matematyczny | defekt → naprawa | AT-03 definiuje kompleksy o indeksach całkowitych; nie ma przeszkody ujemnych stopni po odwróceniu gradacji. Jednak E^{-n} oznaczało cały kompleks, a zastosować twierdzenie trzeba do wydzielonego acyklicznego składnika. Nazwano go S^j=B^j⊕T^j i jawnie określono C_n=S^{-n}, typ różniczki oraz kontrakcji. Dodano hipotezę dopełnień przez wybór baz. W S^j jądrem jest B^j, obraz poprzedniej różniczki jest B^j, stąd acykliczność. Dotychczasowy argument tensorowy zachowuje znak (-1)^{|c|-1} i (-1)^{|c|}; złożenie kontrakcji daje identyczność. |
+| D10 | AT-09:1914–1938 | PASS | PASS | Hom_R z rzeczywistego kompleksu i Hom_Z z całkowitego są kanonicznie izomorficzne przez ograniczenie i przedłużenie wartości na bazie. Brzeg jest przedłużeniem skalarnym, więc izomorfizmy komutują z kobrzegiem. Notacja H_sing i przejście do gładkich sympleksów zachowane; nie zmienia się odwzorowanie całkowania. |
+| D11 | AT-11:76–101 | PASS | PASS | thm:field-hom-dual z AT-03 ma dokładnie naturalną ewaluację z tej wypowiedzi. Skończoność triangulacji daje dopełnienia w każdym stopniu. Przejście od C_k do Hom i reguła dla k=0 bez zmian. |
+| D12 | AT-11:127–178 | PASS | PASS | Restrykcja na afiniczne uporządkowane sympleksy jest surjektywna na poziomie kołańcuchów, ponieważ te sympleksy stanowią podzbiór bazy singularnej. Przedłużenie przez zero działa bez skończoności K. Ściany respektują kolejność i standardową parametryzację, więc restrykcja komutuje z kobrzegiem i iloczynem kubkowym. Leibniz w AT-08 przenosi się z zachowaniem znaku; dobrze określoność i łączność w dalszym fragmencie są bez zmian. Nie użyto surjektywności na kohomologii jako surjektywności na kołańcuchach. |
+
+## Zmiany po odczycie
+- AT-08 f8c5011bbb7d0207122d6d02070b28dde179cfd0 → 6bd643c72f3f274550f0e9814a919f472e047bb4.
+- AT-32 6c058306a33637b2b2e5dd7992e822782d1e1ac1 → 192efab25751af87904f755cbd2ba4c9c3d6a234.
+- AT-09 fa0fe87987b414ab527d8d811f1e12e16ce9b4d1 i AT-11 9721170f5fd49d69e9c99137bd05e534d8c32ccf pozostają bez zmian.
+Zachowano wszystkie 54 etykiety obu ponownie redagowanych źródeł. Nowe poprawki D02/D07 są doprecyzowaniem R3/S3 i wymagają jednego odczytu tylko poprawionych fragmentów po zapisie. Własność źródeł odsyłaczy sprawdzono w rzeczywistej treści, nie przez sam tytuł. Nie wykonano pełnego resolvera ani globalnego skanu nowych etykiet.
+
+## Odbiory
+Pierwszy niezależny odczyt pięciu zgłoszeń wykonany, trzy czyste (D10–D12), dwa z lokalnymi korektami S3. D12 zmienia metodę uzasadnienia tożsamości na przeniesienie przez restrykcję, zatem dla nowego fragmentu przewidziane jeszcze drugie potwierdzenie i sceptyczny odbiór zgodnie z §5.1 AGENTS. D07 zastępuje fragment konstrukcyjny zastosowaniem wcześniejszego twierdzenia; należy potwierdzić ten nowy argument w odpowiednim ograniczonym zakresie, bez powtarzania rachunku tensorowego. D02/D10/D11 zachowują poprzednie wyniki i ich zakres, nie otwierać niezmienionych dowodów. Zachowano historyczne E3/DG-01; rejestry na aktualnych blobach, manifest i odbiór techniczny pozostają otwarte. Bez CI/PDF. Następnie odczyt dwóch poprawek S3, lokalna stabilizacja D12 (oraz zmienionego użycia w D07), a później D32–D35.
