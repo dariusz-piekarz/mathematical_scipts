@@ -370,3 +370,6 @@ R3/S3 14/14 grup ostatniej partii (4 formalne, 10 tekstu ciągłego). Łącznie 
 
 ## Globalny audyt AT — etap 33 (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-global-consistency-33.md). Lokalny odczyt D02/D07 po korektach S3 oraz drugi czysty odczyt D12: PASS R3/S3. Łącznie 5/5 zgłoszeń ma czysty odczyt aktualnego zakresu. D12 2/2, sceptyczny otwarty; D07 1/2 po ostatnim doprecyzowaniu, dalsze potwierdzenie tylko zastosowania AT-03. D02 jednorazowa rewalidacja zakończona; D10/D11 nie otwierano. Katalog nie zawiera osobnego manifestu AT; uzgodnić istniejące rejestry i indeksy, nie tworzyć nowego. Bez zmian TeX/CI/PDF. Następnie ograniczone potwierdzenia D07/D12 i naprawy D32–D35.
+
+## Globalny audyt AT — etap 34 (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-global-consistency-34.md). D12 sceptyczny PASS (2+1), D07 drugi czysty odczyt (2/2), sceptyczny otwarty. D02/D10/D11 nie otwierano. Wdrożono D32–D35 w AT-26/28; zachowano 32/32 etykiety. Właściciele KAT-25, AT-24, AT-26, zachowano nowe zakresy zastosowań. Bez formalnych awansów i CI/PDF. Następnie sceptyczny D07, pierwszy niezależny odczyt D32–D35.
