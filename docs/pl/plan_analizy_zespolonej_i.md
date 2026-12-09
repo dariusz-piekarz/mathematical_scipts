@@ -518,3 +518,6 @@ Rozliczono §11 Błockiego, s. 29–31 (tw. 11.1–11.3) oraz AM2-08/09/11, AZ1-
 
 ### 09.12.2026 — AZ1-12, odbiór techniczny i kosmetyczna korekta
 CI 48359305475 PASS, 11/11 zestawów testów, artefakt 16310398846, PDF 109 stron, stabilne AUX/TOC, 242/242 odsyłacze. Rysunek 3.2 naprawiony; odbiór wcześniejszych 10 rozdziałów PASS. Jedno ostrzeżenie 0,58522 pt w AZ1-12, dodano wyłącznie przerwę akapitową przed warunkiem R∩E=∅, treść po normalizacji białych znaków identyczna. Blob 360ad0e9d427630fa55ae1cd3c04f2f97b3b87c2, raport audits/complex_analysis_i/2026-12-09-AZ1-12-technical-review-01.md. Ponowny odbiór techniczny AZ1-12 otwarty. Bez powtarzania 2+1, formalnych awansów i zmian ITER6. Następnie tworzenie AZ1-13 sekcji 1–2.
+
+### 09.12.2026 — AZ1-13, szkic sekcji 1–2
+Tworzenie 2/4. Definicje pierścienia i szeregu Laurenta, promienie zbieżności, zbieżność normalna, wzór pierścieniowy i niezależność całek, twierdzenie Laurenta z pełnym dowodem i oszacowaniem współczynników. Blob d7b38dfd36f29fedef6d3fd28dc8e17b98002c98, raport audits/complex_analysis_i/2026-12-09-AZ1-13-draft-01.md, statyka 7 etykiet, 4 dowodów i 13 odsyłaczy. Bez aktywacji, audytów formalnych i zmian ITER6. Następnie sekcje 3–4.
