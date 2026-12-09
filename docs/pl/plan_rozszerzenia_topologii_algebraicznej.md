@@ -517,3 +517,6 @@ Ponowne żądanie CI: commit 4b63bb0a6b5c9af26977a850baff53d731daf357, reviewed_
 
 ## AT-36 — druga stabilizacja zamknięta (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-36-stabilization-02d.md). Lokalny odbiór napraw sekcji 5–6 PASS; drugi odczyt sekcji 7 PASS, R3/S3 bez nowego defektu. Pierwsza i druga stabilizacja 7/7 w rozliczeniu jednostkowym. TeX niezmieniony (blob a0d9552214e205ede4bf6e96e181f51efc2b0fa2), 54 unikalne etykiety, 27 środowisk proof, statyczna kontrola begin/end PASS. Bez formalnych awansów i odbioru CI/PDF. Następnie sceptyczny odbiór całej teorii AT-36.
+
+## AT-36 — sceptyczny odbiór, pierwsza partia (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-skeptical-01.md). Sceptyczny odczyt 1–5 i kontrola krzyżowa 6–7; uzupełniono naturalność prawa formalnego (R3) oraz zapowiedź sekcji Lazarda (S3). 54 etykiety, 27 dowodów, 7 sekcji, statyczna kontrola PASS. Potwierdzono 4/9 różnych odsyłaczy zewnętrznych. Następnie lokalny odbiór zmian 3–4, weryfikacja pięciu odsyłaczy AT-31 i domknięcie sceptycznego odczytu 6–7. Bez formalnych awansów, CI i PDF.
