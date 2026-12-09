@@ -385,3 +385,6 @@ R3/S3 14/14 grup ostatniej partii (4 formalne, 10 tekstu ciągłego). Łącznie 
 
 ## Globalny audyt AT — etap 38 (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-global-consistency-38.md). Sceptyczny odbiór D32/D34/D35 PASS, D33 wcześniej PASS. Druga partia 4/4 merytorycznie zamknięta (2+1 i R3/S3); pierwsza partia 5/5 zachowana. Łącznie 9/9 lokalnych zgłoszeń naprawczych odebranych, nie cały D01–D45. TeX bez zmian. Rejestry sześciu zmienionych źródeł, resolver, CI/PDF oraz pozostałe styki globalne otwarte. Następnie uzgodnienie techniczne AT-08,09,11,26,28,32.
+
+## Globalny audyt AT — etap 39 (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-global-consistency-39.md). Uzgodniono 6 aktualnych źródeł AT-08/09/11/26/28/32 w M/E/inwentaryzacji przez pending_consolidation_revalidation, zachowano formalne reviewed_blob i historyczne odbiory. 64/64 jawne przykłady identyczne, brak usuniętych etykiet, 2 nowe cele AT-08. W rejestrze 12 CI/PDF in_progress, nie PASS. Wybrano wspólne globalne CI dla sześciu źródeł, ponieważ AT-32 nie ma izolowanego workflow. Następnie osobny znacznik CI, resolver i odbiór PDF. Pozostałe styki i archiwa otwarte.
