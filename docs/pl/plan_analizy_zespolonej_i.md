@@ -482,3 +482,6 @@ Pełny odczyt AZ1-09/10, 23+17 lokalnych zastąpień, pojedynczy lokalny odbiór
 
 ### 09.12.2026 — AZ I, przekrojowa kontrola S3, partia 5
 Pełny odczyt AZ1-11/07, 19+36 lokalnych zastąpień, pojedynczy lokalny odczyt PASS. Zachowano konwencję dziedzin AZ1-07 i wszystkie hipotezy, rachunki, etykiety, odsyłacze. Bloby d65646d3192f9a5a5396e7f7d8767c84af357ffe, 0d5943891f4f73a96bde6b81d0f84c0c32684ed4, zsynchronizowane szkice. Raport audits/complex_analysis_i/2026-12-09-AZ1-S3-context-types-05.md. Pokrycie 10/11, łącznie 202 zastąpień. Odbiór techniczny otwarty; bez centralnych awansów i zmian ITER6. Następnie szkic AZ1-12 i podsumowanie.
+
+### 09.12.2026 — AZ I, przekrojowa kontrola S3, podsumowanie
+AZ1-12 szkic 2/6: 17 lokalnych zastąpień, pojedynczy lokalny odczyt PASS, źródło 08f09e62a4ad57d3df5d1f971cb60f7412c13f6e. Kontrola 11/11 istniejących plików (10 aktywnych i szkic), 219 zastąpień łącznie. Raport audits/complex_analysis_i/2026-12-09-AZ1-S3-context-types-06.md. Bez ponownego pełnego audytu matematycznego lub formalnych awansów. CI 48348526624 w toku dla cbede1af4053a677767fb72ebf273abea628944f, odbiór PDF otwarty. Wznowiono plan tworzenia AZ1-12 od sekcji 3–4. ITER6 bez zmian.
