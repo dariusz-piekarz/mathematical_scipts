@@ -266,3 +266,6 @@ Zapisano sekcje 3–4: punkt wyjątkowy (wszystkie położenia względem trójk�
 
 ### 09.12.2026 — AZ1-06, audyt naprawczy sekcji 1–2
 10 grup odczytu, 14 lokalnych napraw R3/S3. Uzupełniono hipotezy Greena, orientację i pokrycie podziału, typy i zwartość oraz źródłowe odsyłacze. 8161e04ec07fb9082cf9b95782ad51c2e8d244b7 → d5f3b1ddb6352be23ddc2f38825801f8aa3c0e26. Raport audits/complex_analysis_i/2026-12-09-AZ1-06-repair-01.md. Sekcje 3–4 bez zmian. Audyt naprawczy 2/4, bez formalnych awansów i CI. Następnie sekcje 3–4.
+
+### 09.12.2026 — AZ1-06, audyt naprawczy sekcji 3–4
+9 grup odczytu, 18 lokalnych napraw R3/S3, szkic d5f3b1ddb6352be23ddc2f38825801f8aa3c0e26 → ae0fc1831170ada80c91fb9891b025c1ba9f5ff1. Uzupełniono wyznaczniki, znoszenie krawędzi, hipotezy i oszacowanie ilorazu różnicowego na obszarze gwiaździstym. Raport audits/complex_analysis_i/2026-12-09-AZ1-06-repair-02.md. Audyt naprawczy 4/4, 19 grup łącznie. Sekcje 1–2 bez zmian. Bez CI i formalnych awansów. Następnie pierwsza czysta stabilizacja 19 grup teorii.
