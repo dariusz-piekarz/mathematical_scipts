@@ -380,3 +380,9 @@ Rozliczono tw. 6.4 i 14.4–5 Błockiego oraz AM1-18/33, AM2-09/32, AZ1-08–10.
 
 ### 09.12.2026 — AZ1-11, tworzenie sekcji 1–2
 Szkic drafts/pl/complex_analysis_i/11-granice-funkcji-holomorficznych.tex, blob a1d0cb5d21165c54593da52eab8e873bdcba6648. Tworzenie 2/4: lokalna zbieżność, półnormy, Weierstrass, pochodne i szeregi. Statyka: 5 etykiet, 3 dowody, 16 wystąpień odsyłaczy z celami w sprawdzonym zakresie. R3/S3 uwzględniono podczas pisania, formalne odbiory otwarte. Raport audits/complex_analysis_i/2026-12-09-AZ1-11-draft-01.md. Bez aktywacji, CI, pełnego resolvera i zmian ITER6. Następnie tworzenie sekcji 3–4.
+
+### 09.12.2026 — AZ1-10, dwa dodatkowe dowody ZTA
+Na polecenie użytkownika zachowano dowód elementarny w AZ1-03, dodano dowody z Liouville'a i zasady maksimum w AZ1-10. Aktywny blob b506b344ca33b8b432a6d1a23c233954abb1695f → 59178ec593ffaa75288aaa78402276d215a3bef4, commit 72fdd875208054a9f6eb5938fbe913460107a4c9. Wszystkie 7 wcześniejszych dowodów identyczne, 9 etykiet bez zmian, test zakresowy dostosowany, CI 48305657033 success. Nowy punktowy audyt R3/S3 i stabilizacja 2+1 wyłącznie nowych jednostek oraz odbiór PDF otwarte. Raport audits/complex_analysis_i/2026-12-09-AZ1-10-zta-alternative-proofs-01.md. Bez zmian ITER6.
+
+### 09.12.2026 — AZ1-11, tworzenie sekcji 3–4
+Szkic 4/4 sekcji, blob a98f596ffe7f8fc5076bf9b6ccbbba7dc733b449. Hurwitz bez Rouchégo, granice funkcji różnowartościowych, całki Riemanna z parametrem zespolonym i całki niewłaściwe przy jednostajnej kontroli ogonów. Statyka: 10 etykiet, 8 dowodów, 32 wystąpienia odsyłaczy z celami w sprawdzonym zakresie, bez kolizji z dziesięcioma bezpośrednimi zależnościami. Raport audits/complex_analysis_i/2026-12-09-AZ1-11-draft-02.md. Bez aktywacji, kompilacji szkicu i formalnego awansu. Następnie audyt naprawczy sekcji 1–2 AZ1-11 oraz punktowy odbiór nowych jednostek AZ1-10 i PDF. Pełne archiwa, resolver i centralne rejestry otwarte.
