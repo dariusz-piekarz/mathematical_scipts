@@ -308,3 +308,6 @@ Drugi czysty odczyt 17/17, R3/S3 PASS, teoria 2/2 na niezmienionym blobie ef92fa
 
 ### 09.12.2026 — AZ1-08, sceptyczny odbiór teorii
 Sceptyczny odczyt 17/17 PASS, teoria 2+1 na blobie ef92fab91e4c586a2c6f4d2b47a7015d13536905. Sprawdzono brak cyklu między AZ1-05/06 a wzorem Cauchy'ego i Morerą, przypadki brzegowe oraz zgodność ośmiu zależności. Raport audits/complex_analysis_i/2026-12-09-AZ1-08-skeptical-01.md. TeX niezmieniony; bez nowych przykładów, CI, aktywacji i formalnych awansów. Następnie przygotowanie integracji jako pozycji 6 i rozliczenie archiwów oraz mapowań przed odbiorem technicznym.
+
+### 09.12.2026 — AZ1-08, aktywacja na gałęzi AZ I
+Aktywny identyczny blob ef92fab91e4c586a2c6f4d2b47a7015d13536905, pozycja 6, ID AZ1-08. Dopisano katalog i input, test ch08 i rozszerzenie dotychczasowego CI; brak kolizji etykiet w bezpośrednich zależnościach. Raport audits/complex_analysis_i/2026-12-09-AZ1-08-activation-01.md. Szkic zachowany do odbioru PDF. Pełne archiwa, resolver produkcyjny i rejestry centralne otwarte, bez zmian ITER6. Następnie odczyt CI i PDF sześciu rozdziałów.
