@@ -476,3 +476,6 @@ Pełny odczyt AZ1-03/05, 27+22 lokalnych zastąpień, pojedynczy lokalny odczyt 
 
 ### 09.12.2026 — AZ I, przekrojowa kontrola S3, partia 3
 Pełny odczyt AZ1-06/08, 22+20 lokalnych zastąpień; jednorazowy odbiór zmienionych jednostek PASS. Konteksty dziedzin, typy obiektów pomocniczych, metryki, parametryzacje i funkcje podcałkowe. Etykiety, odsyłacze, hipotezy i rachunki zachowane. Bloby eab47f367439aabfbadbf3b7351e2b7886b2ed31, 364977f823fb630b0b4527625b960e003c1d8ba8. Raport audits/complex_analysis_i/2026-12-09-AZ1-S3-context-types-03.md. Pokrycie 6/11; aktualny odbiór techniczny otwarty, bez formalnych awansów i zmian ITER6. Następnie AZ1-09/10.
+
+### 09.12.2026 — AZ I, przekrojowa kontrola S3, partia 4
+Pełny odczyt AZ1-09/10, 23+17 lokalnych zastąpień, pojedynczy lokalny odbiór PASS. Jawne typy i konteksty: szeregi, zera i składowe, funkcje pomocnicze, topologie, obszary. Dwa analityczne dowody ZTA zachowane merytorycznie. Etykiety i odsyłacze bez zmian. Bloby a4d65eb2a4b36b2d7c34be313b291b8da818c559, fc45bb597160c6dbfff3f1b79ed2557c43bc3c7c. Raport audits/complex_analysis_i/2026-12-09-AZ1-S3-context-types-04.md. Pokrycie 8/11; aktualny odbiór techniczny otwarty. Bez formalnych awansów i zmian ITER6. Następnie AZ1-11/07.
