@@ -29,30 +29,33 @@ gdy jawnie ograniczymy je do
 Macierze mogą mieć rozmiar zerowy; dla
 pustych macierzy przyjmujemy standardowe
 umowy dotyczące wyznacznika i identyczności.
-Dla \(K=\mathbb R,\mathbb C\) symbol \(A^*\)
-oznacza transpozycję ze sprzężeniem zespolonym, a na
-\(K^n\) używamy standardowego iloczynu
-skalarnego, liniowego w drugim argumencie.
+Dla \(K\in\{\mathbb R,\mathbb C\}\), \(m,n\in\mathbb N_0\) i
+\(A\in\operatorname{Mat}_{m\times n}(K)\) symbol \(A^*\in
+\operatorname{Mat}_{n\times m}(K)\) oznacza transpozycję ze sprzężeniem.
+Na \(K^n\) używamy standardowego iloczynu skalarnego, liniowego
+w drugim argumencie, oraz indukowanej przez niego normy.
 
 \section{Rozkłady trójkątne i eliminacja Gaussa}
 \label{sec:lin15-lu}
 
 \begin{definicja}[Rozkłady LU i PLU]
 \label{def:lin15-lu}
-Niech \(A\in\operatorname{Mat}_{n\times n}(K)\).
+Niech \(n\in\mathbb N_0\), \(A\in\operatorname{Mat}_{n\times n}(K)\).
+W obu rozkładach czynniki \(L,U\) (oraz \(P\) w PLU) należą
+do \(\operatorname{Mat}_{n\times n}(K)\).
 \emph{Rozkładem LU} macierzy \(A\) nazywamy
 równość
 \[
  A=LU,
 \]
 gdzie \(L\) jest macierzą dolnotrójkątną
-o jedynkach na przekątnej, a \(U\) jest
+o elementach \(1_K\) na przekątnej, a \(U\) jest
 macierzą górnotrójkątną.
 \emph{Rozkładem PLU} nazywamy równość
 \[
  PA=LU,
 \]
-gdzie \(P\) jest macierzą permutacji,
+gdzie \(P\) jest macierzą permutacji zbioru \(\{1,\ldots,n\}\),
 a \(L,U\) spełniają te same warunki.
 Jedynki na przekątnej \(L\) służą
 ustaleniu normalizacji czynników.
@@ -60,7 +63,7 @@ ustaleniu normalizacji czynników.
 
 \begin{twierdzenie}[Rozkład LU bez zamian wierszy]
 \label{thm:lin15-lu}
-Niech \(A\in\operatorname{Mat}_{n\times n}(K)\).
+Niech \(n\in\mathbb N_0\), \(A\in\operatorname{Mat}_{n\times n}(K)\).
 Dla \(k=1,\ldots,n\) oznaczmy przez
 \(\Delta_k\) wyznacznik podmacierzy
 \(A\) złożonej z pierwszych \(k\)
@@ -83,23 +86,23 @@ Przy \(n=0\) obie macierze są puste,
 a teza pozostaje prawdziwa.
 \end{twierdzenie}
 \begin{proof}
-Wymiar \(n=0\) nie wymaga dowodu.
+Prowadzimy indukcję względem \(n\in\mathbb N_0\).
+Dla \(n=0\) jedyna para pustych macierzy spełnia tezę.
 Dla \(n=1\) jedynym rozkładem
 jest \(L=(1)\), \(U=A\);
 założenie mówi, że
 jedyny element \(A\) jest niezerowy.
 
-Załóżmy \(n\ge2\) i zapiszmy
+Niech \(n\ge2\) i załóżmy tezę dla wymiaru \(n-1\). Zapiszmy
 \[
  A=\begin{pmatrix}a&b\\c&C\end{pmatrix},
 \]
-gdzie \(a\in K\), \(b\) jest
-wierszem, \(c\) kolumną,
-a \(C\) macierzą kwadratową
-rozmiaru \((n-1)\times(n-1)\).
+gdzie \(a\in K\), \(b\in\operatorname{Mat}_{1\times(n-1)}(K)\),
+\(c\in\operatorname{Mat}_{(n-1)\times1}(K)\),
+\(C\in\operatorname{Mat}_{(n-1)\times(n-1)}(K)\).
 Z założenia
 \(a=\Delta_1\ne0\).
-Definiujemy \emph{dopełnienie Schura}
+Definiujemy dopełnienie Schura \(S\in\operatorname{Mat}_{(n-1)\times(n-1)}(K)\):
 \[
  S=C-ca^{-1}b.
 \]
@@ -125,8 +128,9 @@ stopnia \(j\). Wobec niezerowości
 \(a\) i \(\Delta_{j+1}\)
 wszystkie wiodące wyznaczniki
 \(S\) są niezerowe.
-Z założenia indukcyjnego
-istnieje rozkład \(S=L_SU_S\).
+Z założenia indukcyjnego istnieje rozkład \(S=L_SU_S\),
+gdzie \(L_S,U_S\in\operatorname{Mat}_{(n-1)\times(n-1)}(K)\)
+spełniają warunki LU.
 Wówczas
 \[
  L=\begin{pmatrix}1&0\\ca^{-1}&L_S\end{pmatrix},
@@ -147,15 +151,14 @@ Pierwsza kolumna \(L\)
 jest wówczas jednoznacznie
 wyznaczona przez pierwszą
 kolumnę \(A\):
-\(L_{i1}=A_{i1}a^{-1}\) dla \(i>1\).
+\(L_{i1}=A_{i1}a^{-1}\) dla \(2\leq i\leq n\).
 Pozostałe bloki \(L_S,U_S\)
 muszą spełniać \(S=L_SU_S\)
 i są jednoznaczne przez indukcję.
 
-Wreszcie wiodąca podmacierz
-\(A\) stopnia \(k\) jest
-iloczynem wiodących podmacierzy
-\(L,U\) stopnia \(k\).
+Wreszcie dla \(1\leq k\leq n\) wiodąca podmacierz
+\(A\) rozmiaru \(k\times k\) jest iloczynem wiodących
+podmacierzy \(L,U\) tego rozmiaru.
 Ponieważ pierwsza ma
 wyznacznik równy \(1_K\),
 otrzymujemy
@@ -171,7 +174,7 @@ Jeśli \(A\in\operatorname{Mat}_{n\times n}(K)\)
 spełnia założenia
 Twierdzenia~\ref{thm:lin15-lu},
 to istnieją jednoznaczne macierze
-\(L,D,R\) takie, że
+\(L,D,R\in\operatorname{Mat}_{n\times n}(K)\) takie, że
 \[
  A=LDR,
 \]
@@ -182,7 +185,8 @@ a \(R\) górnotrójkątna
 z jedynkami na przekątnej.
 Elementy diagonalne \(D\)
 są równe
-\(D_{kk}=\Delta_k/\Delta_{k-1}\).
+\(D_{kk}=\Delta_k/\Delta_{k-1}\) dla \(1\leq k\leq n\),
+gdzie \(\Delta_k\) pochodzą z Twierdzenia~\ref{thm:lin15-lu}.
 \end{wniosek}
 \begin{proof}
 Niech \(A=LU\) będzie jedynym
@@ -190,7 +194,8 @@ rozkładem z poprzedniego twierdzenia.
 Wszystkie \(U_{kk}\) są niezerowe.
 Kładziemy
 \(D=\operatorname{diag}(U_{11},\ldots,U_{nn})\)
-oraz \(R=D^{-1}U\).
+oraz \(R=D^{-1}U\). Odwracalność \(D\) zachodzi także
+dla \(n=0\), gdy \(D\) jest pustą macierzą jednostkową.
 Wówczas \(R\) jest górnotrójkątna
 i ma jedynki na przekątnej,
 a \(LDR=LU=A\).
@@ -207,12 +212,13 @@ wyznacza \(D'=D\), a potem
 
 \begin{przyklad}[Eliminacja bez zamiany wierszy]
 \label{prz:lin15-lu}
-Pracujemy nad \(\mathbb R\). Dla macierzy
+Pracujemy nad \(\mathbb R\). Macierze \(A,L,U\) mają rozmiar \(2\times2\).
+Dla macierzy
 \[
  A=\begin{pmatrix}2&1\\4&3\end{pmatrix}
 \]
-wiodące wyznaczniki wynoszą
-\(\Delta_1=2\) i \(\Delta_2=2\).
+wyznaczniki wiodących podmacierzy rozmiaru \(1\times1\) i \(2\times2\)
+wynoszą odpowiednio \(\Delta_1=2\), \(\Delta_2=2\); \(\Delta_0=1\).
 Wobec tego rozkład LU
 istnieje i jest jednoznaczny:
 \[
@@ -233,14 +239,10 @@ i \(\Delta_2/\Delta_1=1\).
 
 \begin{twierdzenie}[Istnienie rozkładu PLU]
 \label{thm:lin15-plu}
-Dla każdej macierzy kwadratowej
-\(A\in\operatorname{Mat}_{n\times n}(K)\)
-nad dowolnym ciałem \(K\),
-również dla macierzy osobliwej,
-istnieje macierz permutacji \(P\),
-dolnotrójkątna \(L\) z jedynkami
-na przekątnej oraz górnotrójkątna \(U\)
-takie, że \(PA=LU\).
+Dla każdej macierzy kwadratowej \(A\in\operatorname{Mat}_{n\times n}(K)\),
+\(n\in\mathbb N_0\), nad dowolnym ciałem \(K\), również osobliwej,
+istnieją \(P,L,U\in\operatorname{Mat}_{n\times n}(K)\) spełniające
+warunki rozkładu PLU z Definicji~\ref{def:lin15-lu}, takie, że \(PA=LU\).
 Nie twierdzimy, że taki
 rozkład jest jednoznaczny.
 \end{twierdzenie}
@@ -253,9 +255,10 @@ jest zerowa, zapiszmy
 \[
  A=\begin{pmatrix}0&b\\0&C\end{pmatrix}.
 \]
-Z indukcji istnieją
-\(P',L',U'\) dla \(C\), przy czym
-\(P'C=L'U'\).
+Tu \(b\in\operatorname{Mat}_{1\times(n-1)}(K)\),
+\(C\in\operatorname{Mat}_{(n-1)\times(n-1)}(K)\).
+Z indukcji istnieją \(P',L',U'\) rozmiaru \((n-1)\times(n-1)\)
+spełniające \(P'C=L'U'\). Przy \(n=1\) te bloki są puste.
 Połóżmy
 \[
  P=\begin{pmatrix}1&0\\0&P'\end{pmatrix},
@@ -275,7 +278,7 @@ kształty.
 
 Jeśli pierwsza kolumna
 nie jest zerowa, wybierzmy
-permutację wierszy \(P_0\),
+macierz permutacji wierszy \(P_0\in\operatorname{Mat}_{n\times n}(K)\),
 która przenosi niezerowy
 element tej kolumny
 na pierwszą pozycję.
@@ -284,11 +287,11 @@ Zapiszmy
  P_0A=\begin{pmatrix}a&b\\c&C\end{pmatrix},
  \qquad a\ne0.
 \]
-Niech
-\(S=C-ca^{-1}b\).
-Z założenia indukcyjnego
-istnieje
-\(P'S=L'U'\).
+Tu \(b,C\) mają takie rozmiary jak w pierwszym przypadku,
+a \(c\in\operatorname{Mat}_{(n-1)\times1}(K)\).
+Niech \(S=C-ca^{-1}b\in\operatorname{Mat}_{(n-1)\times(n-1)}(K)\).
+Z założenia indukcyjnego istnieją \(P',L',U'\) rozmiaru
+\((n-1)\times(n-1)\) spełniające \(P'S=L'U'\).
 Definiujemy
 \[
  \begin{split}
@@ -322,7 +325,9 @@ jest zamknięta.
 
 \begin{przyklad}[Konieczność zamiany wierszy]
 \label{prz:lin15-pivot}
-Niech
+Nad dowolnym ciałem \(K\) rozważmy \(A\in\operatorname{Mat}_{2\times2}(K)\)
+(zapisane liczby całkowite oznaczają ich obrazy w \(K\)).
+Niech \(P,L,U\) oznaczają czynniki rozmiaru \(2\times2\).
 \[
  A=\begin{pmatrix}0&2\\1&3\end{pmatrix}.
 \]
@@ -347,11 +352,12 @@ To poprawny rozkład PLU.
 
 \begin{uwaga}[Rozwiązywanie układów trójkątnych]
 \label{rem:lin15-triangular}
-Dla odwracalnej macierzy \(A\)
-o rozkładzie \(PA=LU\)
+Dla \(A\in\operatorname{GL}_n(K)\), \(n\in\mathbb N_0\), i \(b\in K^n\)
+ustalmy rozkład \(PA=LU\) z Twierdzenia~\ref{thm:lin15-plu}.
+Szukamy \(x\in K^n\).
 układ \(Ax=b\) jest równoważny
 \(LUx=Pb\), gdyż \(P\) jest odwracalna.
-Wprowadzając \(y=Ux\), otrzymujemy dwa układy
+Wprowadzając \(y=Ux\in K^n\), otrzymujemy dwa układy
 \(Ly=Pb\) i \(Ux=y\).
 Oba mają jednoznaczne rozwiązania: \(L\) jest
 odwracalna, a \(U=L^{-1}PA\) również jest odwracalna.
@@ -360,7 +366,7 @@ przez podstawianie w przód,
 drugi przez podstawianie wstecz.
 Nie jest do tego potrzebne
 obliczanie macierzy \(A^{-1}\).
-W rachunku numerycznym o skończonej
+Dla \(K\in\{\mathbb R,\mathbb C\}\) w rachunku numerycznym o skończonej
 precyzji wybór elementu głównego
 ma dodatkowo znaczenie dla stabilności
 obliczeń; algebraiczne twierdzenie
@@ -374,11 +380,11 @@ oszacowania błędu zaokrągleń.
 \begin{twierdzenie}[Rozkład Choleskiego]
 \label{thm:lin15-cholesky}
 Niech \(K=\mathbb R\) lub \(\mathbb C\),
-a \(H\in\operatorname{Mat}_{n\times n}(K)\)
+\(n\in\mathbb N_0\), a \(H\in\operatorname{Mat}_{n\times n}(K)\)
 będzie macierzą hermitowską
 i dodatnio określoną:
 \(H^*=H\) oraz
-\(x^*Hx>0\) dla każdego \(x\ne0\).
+\(x^*Hx>0\) dla każdego \(x\in K^n\setminus\{0\}\).
 Istnieje dokładnie jedna
 macierz dolnotrójkątna
 \(L\in\operatorname{Mat}_{n\times n}(K)\)
@@ -401,11 +407,11 @@ Dla \(n\ge1\) zapiszmy
 \]
 gdzie \(a\in\mathbb R\),
 \(b\in K^{n-1}\),
-a \(C=C^*\).
+a \(C=C^*\in\operatorname{Mat}_{(n-1)\times(n-1)}(K)\).
 Dodatnia określoność zastosowana
 do pierwszego wektora bazowego
 daje \(a>0\).
-Tworzymy dopełnienie Schura
+Tworzymy dopełnienie Schura \(S\in\operatorname{Mat}_{(n-1)\times(n-1)}(K)\):
 \[
  S=C-\frac1a bb^*.
 \]
@@ -415,7 +421,7 @@ Hermitowskość wynika z
 \(C^*=C\) i \((bb^*)^*=bb^*\).
 Dla \(z\in K^{n-1}\setminus\{0\}\)
 weźmy
-\(x=(-a^{-1}b^*z,z)^{\mathsf T}\).
+\(x=\binom{-a^{-1}b^*z}{z}\in K^n\).
 Wektor \(x\) jest niezerowy,
 a mnożenie blokowe daje
 \[
@@ -427,7 +433,7 @@ Lewa strona jest dodatnia;
 zatem \(z^*Sz>0\).
 Na mocy założenia indukcyjnego
 istnieje jedyna dolnotrójkątna
-macierz \(L_S\) o dodatniej
+macierz \(L_S\in\operatorname{Mat}_{(n-1)\times(n-1)}(K)\) o dodatniej
 przekątnej taka, że
 \(S=L_SL_S^*\).
 Definiujemy
@@ -450,7 +456,7 @@ są dodatnie.
 
 Dla jednoznaczności rozważmy
 dowolną dolnotrójkątną
-\(\widetilde L\) z dodatnią
+\(\widetilde L\in\operatorname{Mat}_{n\times n}(K)\) z dodatnią
 rzeczywistą przekątną
 spełniającą
 \(H=\widetilde L\widetilde L^*\).
@@ -459,16 +465,17 @@ spełnia \(\widetilde L_{11}^2=a\),
 więc \(\widetilde L_{11}=\sqrt a\).
 Porównanie pierwszej kolumny
 poza przekątną daje dokładnie
-\(b/\sqrt a\). Pozostały blok
-musi zatem spełniać
-\(S=\widetilde L_S\widetilde L_S^*\).
+\(b/\sqrt a\). Pozostały dolny prawy blok
+\(\widetilde L_S\in\operatorname{Mat}_{(n-1)\times(n-1)}(K)\)
+musi zatem spełniać \(S=\widetilde L_S\widetilde L_S^*\).
 Jednoznaczność indukcyjna
 daje \(\widetilde L_S=L_S\).
 \end{proof}
 
 \begin{przyklad}[Rozkład Choleskiego nad \(\mathbb C\)]
 \label{prz:lin15-cholesky}
-Niech
+Ustalmy \(K=\mathbb C\). Niech \(H,L\) będą macierzami
+rozmiaru \(2\times2\); rozważmy
 \[
  H=\begin{pmatrix}4&2i\\-2i&5\end{pmatrix}.
 \]
@@ -477,7 +484,7 @@ Wtedy \(H^*=H\), a
  z^*Hz=
  4\left|z_1+\frac i2z_2\right|^2
  +4|z_2|^2>0
- \qquad(z\ne0).
+ \qquad(z=(z_1,z_2)^{\mathsf T}\in\mathbb C^2\setminus\{0\}).
 \]
 Macierz
 \[
@@ -502,11 +509,12 @@ Dodatnia półokreśloność nie wystarcza
 do twierdzenia o jedynym czynniku
 trójkątnym z \emph{dodatnią}
 przekątną. Na przykład
-macierz \(\operatorname{diag}(1,0)\)
+macierz \(H=\operatorname{diag}(1,0)\in\operatorname{Mat}_{2\times2}(K)\),
+\(K\in\{\mathbb R,\mathbb C\}\),
 jest dodatnio półokreślona,
 ale w każdym takim rozkładzie z dolnotrójkątną
-macierzą \(L\) drugi wiersz \(L\) musi być zerowy,
-gdyż \((LL^*)_{22}=\sum_j|L_{2j}|^2=0\).
+macierzą \(L\in\operatorname{Mat}_{2\times2}(K)\) drugi wiersz \(L\)
+musi być zerowy, gdyż \((LL^*)_{22}=\sum_{j=1}^2|L_{2j}|^2=0\).
 W szczególności \(L_{22}=0\), a nie \(L_{22}>0\).
 Ogólne rozkłady dla macierzy
 półokreślonych wymagają odrębnego
