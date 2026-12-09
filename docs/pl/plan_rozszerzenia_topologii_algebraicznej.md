@@ -382,3 +382,6 @@ R3/S3 14/14 grup ostatniej partii (4 formalne, 10 tekstu ciągłego). Łącznie 
 
 ## Globalny audyt AT — etap 37 (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-global-consistency-37.md). D32/D34/D35 drugi czysty odczyt PASS, D33 sceptyczny PASS. Stabilizacja drugiej partii 8/8, sceptyczny odbiór 1/4. R3/S3 PASS w lokalnym zakresie. Bez zmian TeX, bez powtarzania pierwszej partii i przykładów, bez CI/PDF i nowych awansów. Następnie sceptyczny odbiór D32/D34/D35.
+
+## Globalny audyt AT — etap 38 (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-global-consistency-38.md). Sceptyczny odbiór D32/D34/D35 PASS, D33 wcześniej PASS. Druga partia 4/4 merytorycznie zamknięta (2+1 i R3/S3); pierwsza partia 5/5 zachowana. Łącznie 9/9 lokalnych zgłoszeń naprawczych odebranych, nie cały D01–D45. TeX bez zmian. Rejestry sześciu zmienionych źródeł, resolver, CI/PDF oraz pozostałe styki globalne otwarte. Następnie uzgodnienie techniczne AT-08,09,11,26,28,32.
