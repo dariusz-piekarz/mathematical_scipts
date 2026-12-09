@@ -538,3 +538,18 @@ Ponowne żądanie CI: commit 4b63bb0a6b5c9af26977a850baff53d731daf357, reviewed_
 
 ## AT-36 — kontrola przed integracją, część 1 (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-36-integration-preflight-01.md). Przypięty HEAD 02bc7ab5; blob kandydata 9302090e2951f2a7d37df6cb558a4282f81467b0 zgodny z odbiorem. 36/36 aktywnych źródeł AT bez kolizji z 62 etykietami AT-36, 9/9 celów odsyłaczy u właścicieli AT-17/18/33 na zgodnych blobach. Potwierdzono pozycję po AT-35 przed dodatkiem. Bez zmian źródła, statusów, CI/PDF i aktywacji; odczyt konektorem bez wykonawczego P2. Następnie domknięcie kontroli właścicieli i archiwów, globalna kontrola etykiet, staging i odbiór techniczny. Nie ponawiać odebranej matematyki.
+
+## AT-36 — staging integracyjny (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-staging-activation.md). Baza ITER6 e32c58a0e2ef3c094683671f07fb7dfd970b2558, gałąź at-36-integration-staging. Skan 36 aktywnych źródeł AT: 0 kolizji z 62 etykietami; celowany skan 13 dodatkowych aktywnych i archiwalnych plików bez innego właściciela. Wstawiono odebrany blob bez zmian po AT-35, przed dodatkiem; 37 pozycji w katalogu i czterech rejestrach. Bez formalnego E3/DG-01 i odbioru technicznego; pozostały pełny skan globalny, wykonawczy P2, CI/resolver/PDF. ITER6 bez aktywacji. Następnie uzgodnić wyzwolenie CI na stagingu i odebrać wyniki.
+
+## AT-36 — uruchomienie odbioru technicznego na stagingu (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-technical-ci-start.md). Wejście CI 213158b1cd73f4d253805c5fe8a29704091026be. Potwierdzone przebiegi: preflight 48385422065, resolver 48385421863, globalny AT 48385421874 — w toku. Tylko lokalne filtry push stagingu rozszerzone, kryteria bez zmian. ITER6 przesunął się równolegle do 1866d5338af57895c0001e6ce220c4a814b08437; integracja wymaga uzgodnienia aktualnych wejść i rejestrów, bez przenoszenia filtrów. Następnie odbiór logów CI, resolvera i PDF; formalne E3/DG-01 otwarte.
+
+## AT-36 — lokalna korekta składu PDF (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-pdf-layout-repair.md). Jeden wiersz `\\newpage` przed podsekcją 36.7.4, blob 279e88ff530efc33884926ec0025aa46fb104378; usunięcie wiersza odtwarza źródło 9302090e2951f2a7d37df6cb558a4282f81467b0 znakowo. Teoria 2+1, przykłady 1+1 i R3/S3 zachowane. Poprzedni CI i PDF nie dotyczą nowego bloba. Następnie osobne żądanie globalnego CI, odbiór zmienionych stron PDF, uzgodnienie rejestrów i ITER6. Bez formalnych awansów.
+
+## AT-36 — końcowy odbiór techniczny i formalny (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-final-technical-acceptance.md). Blob 279e88ff530efc33884926ec0025aa46fb104378; zachowane 2+1, 1+1 i R3/S3. CI 48390299271 PASS, resolver 48390228644 PASS, PDF 16327421853: 618 stron, 615/618 render-identycznych, trzy zmienione strony obejrzane, skład PASS. E3/DG-01 formalnie zamknięte lokalnie na stagingu, cztery rejestry uzgodnione. Następnie integracja na aktualnym ITER6 i odbiór zmienionych wejść, bez filtrów stagingu. Pełny skan archiwów, P2 i globalny odbiór pozostają otwarte.
+
+## AT-36 — integracja ITER6 (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-integration-iter6.md). Staging 00854ad3aa7381ded52b8a00bd48b6777cb87dfd, baza 0eb520c0c76175e45e120e4272771820f5aaaa4e; 37 pozycji aktywnych po wstawieniu AT-36 przed dodatkiem, zachowano 36/36 wcześniejszych źródeł, cztery rejestry i historię lokalnego E3/DG-01. Bez przenoszenia filtrów stagingu i znacznika. Następnie odbiór aktualnego ITER6 (CI/resolver/PDF), uzgodnienie techniczne rejestrów i kontynuacja globalnego audytu. Bez ponawiania odebranej matematyki.
