@@ -709,3 +709,6 @@ Szkic: 2/5 grup, 9 jednostek etykietowanych, 8 dowodów. Nawias przestrzeni wła
 
 ### LIE-23 — tworzenie grupy 3 (09.12.2026)
 Szkic: 3/5 grup, 12 jednostek etykietowanych, 11 dowodów. Komutujące sprzężenie zwarte przez A=στ i P=|A|, istnienie inwolucji Cartana, bijekcja z komutującymi zwartymi sprzężeniami oraz forma zwarta k⊕ip. R3/S3 przy pisaniu; grupy 1–2 bez zmian. Raport `audits/lie_algebras/2026-12-09-LIE-23-construction-part-03.md`. Struktura PASS (13 etykiet). Bez aktywacji, audytów formalnych, CI/PDF/P2. Następnie grupa 4 — jednoznaczność z dokładnością do sprzężenia.
+
+### LIE-23 — tworzenie grupy 4 (09.12.2026)
+Szkic: 4/5 grup, 15 jednostek etykietowanych, 14 dowodów. Sprzężoność inwolucji Cartana przez A^{-1/2}, niezależność wymiarów k,p i sygnatura Killinga, sprzężoność form zwartych przez A^{1/2}. R3/S3 przy pisaniu; grupy 1–3 bez zmian. Raport `audits/lie_algebras/2026-12-09-LIE-23-construction-part-04.md`. Struktura PASS (16 etykiet). Bez aktywacji, audytów formalnych, CI/PDF/P2. Następnie grupa 5 — podstawy klasyfikacji rzeczywistej.
