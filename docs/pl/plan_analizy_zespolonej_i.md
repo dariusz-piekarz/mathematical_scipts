@@ -311,3 +311,6 @@ Sceptyczny odczyt 17/17 PASS, teoria 2+1 na blobie ef92fab91e4c586a2c6f4d2b47a70
 
 ### 09.12.2026 — AZ1-08, aktywacja na gałęzi AZ I
 Aktywny identyczny blob ef92fab91e4c586a2c6f4d2b47a7015d13536905, pozycja 6, ID AZ1-08. Dopisano katalog i input, test ch08 i rozszerzenie dotychczasowego CI; brak kolizji etykiet w bezpośrednich zależnościach. Raport audits/complex_analysis_i/2026-12-09-AZ1-08-activation-01.md. Szkic zachowany do odbioru PDF. Pełne archiwa, resolver produkcyjny i rejestry centralne otwarte, bez zmian ITER6. Następnie odczyt CI i PDF sześciu rozdziałów.
+
+### 09.12.2026 — AZ1-08, lokalny odbiór techniczny
+CI 48275379770 PASS, PDF 51 stron, 119/119 celów odsyłaczy, AUX/TOC stabilne. Obejrzano spis treści i siedem nowych stron; 41 wcześniejszych stron identycznych pikselowo po przesunięciu o jedną stronę. Wycofano identyczny szkic AZ1-08. Raport audits/complex_analysis_i/2026-12-09-AZ1-01-08-technical-final-01.md. Bez zmian aktywnego TeX i ITER6. Formalne rejestry, archiwa i pełny resolver/manifest otwarte. Następnie przegląd materiałowy AZ1-09.
