@@ -488,3 +488,6 @@ AZ1-12 szkic 2/6: 17 lokalnych zastąpień, pojedynczy lokalny odczyt PASS, źr�
 
 ### 09.12.2026 — AZ I, odbiór zbiorczy S3, etap techniczny 1
 CI 48348526624 success, 10/10 zestawów testów i kompilacja PASS dla cbede1af4053a677767fb72ebf273abea628944f; PDF 96 stron, AUX/TOC stabilne, 216/216 odsyłaczy z istniejącymi celami. Obejrzano wszystkie strony w montażach. Nowa regresja układu: duży odstęp na stronie fizycznej 25 przed rysunkiem 3.2; krótkie końce rozdziałów 7/9 do oceny kosmetycznej. CI PASS, formalny odbiór składu PDF otwarty. Raport audits/complex_analysis_i/2026-12-09-AZ1-S3-context-types-technical-01.md. Następnie minimalna korekta składu i kontynuacja AZ1-12 (3–4), bez powtarzania audytów.
+
+### 09.12.2026 — AZ I, korekta składu AZ1-03
+Usunięto wymuszone łamanie przed rysunkiem 3.2 i dopuszczono [!htbp], pozostawiono barierę pływaków i całą treść matematyczną. Odwracalność zmian sprawdzona bajtowo. Blob 6a7235de1819226b60878f91af8cbda40b2aefe2, raport audits/complex_analysis_i/2026-12-09-AZ1-S3-layout-repair-01.md. CI/PDF oczekujące; następnie kontynuacja AZ1-12 sekcji 3–4. Bez zmian ITER6.
