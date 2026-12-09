@@ -256,3 +256,6 @@ Ekwiwariantna topologia algebraiczna: [plan siedmiu sekcji i przegląd właścic
 
 ## AT-35 — pierwsza partia kandydata (09.12.2026)
 Sekcje 1–2/7, blob 6e6e9114afaaa16390258bd12dbc05327a2aac72, 5 dowodów, 3 przykładów, 17 etykiet. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-draft-01.md). Wprowadzono punkty stałe i orbity, homotopie, G-CW oraz ekwiwariantne twierdzenie Whiteheada jako fakt zewnętrzny. Bez CI, stabilizacji i formalnych odbiorów. Następnie sekcje 3–4: Borel i kategoria orbit.
+
+## AT-35 — druga partia kandydata (09.12.2026)
+Sekcje 1–4/7, blob 82b7d61eb587787e4528d61bba0adc54d6c791dd, 12 dowodów, 3 przykłady, 33 etykiet. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-draft-02.md). Dodano konstrukcję Borela i kategorię orbit, Elmendorf jako fakt zewnętrzny, systemy współczynników i reprezentowalne funktory abelowe. Kontrola strukturalna PASS; audyt matematyczny i pełny odczyt archiwów otwarte. Bez CI, stabilizacji i formalnych odbiorów. Następnie sekcje 5–6: Bredon, Burnside i Mackey.
