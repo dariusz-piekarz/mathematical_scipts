@@ -4,7 +4,7 @@ Zakres zatwierdzony przez użytkownika: jeden tom, 52 rozdziały, klasyczna i za
 
 ## Aktualny układ pierwszych trzech rozdziałów (09.12.2026)
 
-- AZ1-01: notacja geometryczna i obszary; sfera Riemanna i metryka cięciwowa; inwersja i porównanie metryk.
+- AZ1-01: notacja geometryczna i obszary; sfera Riemanna i metryka sferyczna; inwersja i porównanie metryk.
 - AZ1-02: pochodna i holomorficzność; rachunek funkcji holomorficznych; równania Cauchy'ego–Riemanna; pochodne Wirtingera; lokalna odwrotność; różniczkowanie wzdłuż krzywych.
 - AZ1-03: wykładnicza; funkcje trygonometryczne i hiperboliczne; argument i logarytm; potęgi i pierwiastki; funkcje odwrotne; zasadnicze twierdzenie algebry.
 
@@ -22,7 +22,7 @@ Poniższa tabela rozdziela kolejność czytania i tworzenia od stabilnego identy
 
 | Pozycja | ID | Tytuł | Zakres i zależności |
 |---:|---|---|---|
-| 1 | AZ1-01 | Geometria płaszczyzny zespolonej | Sfera Riemanna, metryka cięciwowa, zbieżność do nieskończoności, obszary; AM1-05/19, TO-08/17, DG-01 |
+| 1 | AZ1-01 | Geometria płaszczyzny zespolonej | Sfera Riemanna, metryka sferyczna, zbieżność do nieskończoności, obszary; AM1-05/19, TO-08/17, DG-01 |
 | 2 | AZ1-02 | Różniczkowalność zespolona | Pochodna i klasy funkcji holomorficznych, CR, Wirtinger, lokalna odwrotność C¹, reguła krzywej; AM2-15/21. Looman–Menchoff wyłącznie w 12. |
 | 3 | AZ1-03 | Zespolone funkcje elementarne | Migracja archiwum, logarytm i gałęzie, potęgi, funkcje odwrotne, elementarny dowód ZTA; AM1-19, AM2-11 |
 | 4 | AZ1-05 | Całkowanie zespolone | Drogi kawałkami C¹, całka względem dz, oszacowanie ML, zmiana parametryzacji, odwrócenie, konkatenacja, funkcje pierwotne i niezależność od drogi; 01–02, AM2-35–40. |
@@ -84,7 +84,7 @@ Zgodnie z wykładem Błockiego (2007, §3–10) po rachunku różniczkowym przec
 Po odbiorze estetycznym AZ1-01–03: przegląd materiałowy AZ1-05 (pozycja 4: całkowanie zespolone), z porównaniem §3 Błockiego i istniejącego AM2-35–40. AZ1-04 (Möbius) zachowuje identyfikator oraz raport przeglądu materiałowego; jego tworzenie odłożone do pozycji 18. Przed aktywacją AZ1-05 potwierdzić, że katalog/parser/manifest i testy rozróżniają pozycję 4 od ID AZ1-05. Bez pustego aktywnego rozdziału AZ1-04.
 
 ## Właściciele i zakaz duplikacji
-AM1-05: konstrukcja C, sprzężenie, moduł, interpretacja geometryczna; AM1-19: exp na C, prawa wykładnicze, Euler, de Moivre, pierwiastki. AM1-18/AM2-08–11: teoria ogólna zbieżności i szeregów, w tym Cauchy–Hadamard i różniczkowanie szeregów nad C. AM2-05: iloczyny nieskończone; AM2-12: ogólna aproksymacja; AM2-13–24: rachunek różniczkowy; AM2-35–40: krzywe, formy, Stokes. AM1-35: rzeczywiste funkcje specjalne. AZ I dodaje wyłącznie właściwą strukturę zespoloną i nowe wyniki. TO-08/17/18: spójność, uzwarcenie Aleksandrowa, topologie przestrzeni odwzorowań. DG-01: konstrukcja CP^1, mapy i rzut stereograficzny; AZ1-01: metryka cięciwowa i zastosowania analityczne. AT: ogólne nakrycia i homotopia. HA-03: jądro Poissona; HA-20: rzeczywiste Hardy. PDE-03/14: ogólna teoria harmoniczna, Harnack, Greena i subharmoniczność przy odpowiednich hipotezach. OP-21: istniejący dowód Picka i jednoznaczności; OP-25: ogólna teoria RKHS i mnożników. Nie kopiować dowodów; alternatywny dowód tylko jeśli wnosi istotną metodę, po rozliczeniu właściciela. ME, AF, DT: ogólne narzędzia. AZ II: wiele zmiennych; GAZ: snopy i pełna geometria zespolona; teoria liczb: zastosowania arytmetyczne.
+AM1-05: konstrukcja C, sprzężenie, moduł, interpretacja geometryczna; AM1-19: exp na C, prawa wykładnicze, Euler, de Moivre, pierwiastki. AM1-18/AM2-08–11: teoria ogólna zbieżności i szeregów, w tym Cauchy–Hadamard i różniczkowanie szeregów nad C. AM2-05: iloczyny nieskończone; AM2-12: ogólna aproksymacja; AM2-13–24: rachunek różniczkowy; AM2-35–40: krzywe, formy, Stokes. AM1-35: rzeczywiste funkcje specjalne. AZ I dodaje wyłącznie właściwą strukturę zespoloną i nowe wyniki. TO-08/17/18: spójność, uzwarcenie Aleksandrowa, topologie przestrzeni odwzorowań. DG-01: konstrukcja CP^1, mapy i rzut stereograficzny; AZ1-01: metryka sferyczna i zastosowania analityczne. AT: ogólne nakrycia i homotopia. HA-03: jądro Poissona; HA-20: rzeczywiste Hardy. PDE-03/14: ogólna teoria harmoniczna, Harnack, Greena i subharmoniczność przy odpowiednich hipotezach. OP-21: istniejący dowód Picka i jednoznaczności; OP-25: ogólna teoria RKHS i mnożników. Nie kopiować dowodów; alternatywny dowód tylko jeśli wnosi istotną metodę, po rozliczeniu właściciela. ME, AF, DT: ogólne narzędzia. AZ II: wiele zmiennych; GAZ: snopy i pełna geometria zespolona; teoria liczb: zastosowania arytmetyczne.
 Dynamika, quasikonforemność, Teichmüller, pełna teoria powierzchni Riemanna, modularność, de Branges (pełny dowód), pojemność analityczna, Loewner i Arakelian poza zatwierdzonymi 52 jako ewentualne osobne rozszerzenia; nie rozpoczynać bez decyzji. Przy trudnych twierdzeniach (np. korona, Mergelyan, drugie twierdzenie główne Nevanlinny) nie zastępować dowodu deklaracją PASS; jawnie rozliczyć wymagane lematy.
 
 ## Odbiór
@@ -236,3 +236,6 @@ Decyzja użytkownika: d_X, skrót d wyłącznie po jawnym wcześniejszym ustalen
 
 ### 09.12.2026 — AZ1-05, druga stabilizacja teorii
 Drugi czysty odczyt 19/19, R3/S3 PASS, szkic bcc1eaed900b4ee7de059efd9ea6a2b879029583 bez zmian. Zmiany notacji metryk w AZ1-01/02 rozliczone, bez wpływu na zależności matematyczne. Raport audits/complex_analysis_i/2026-12-09-AZ1-05-stabilization-02.md. Przykład pozostaje po pierwszym czystym odczycie, bez ponawiania rachunku. Następnie sceptyczny odbiór teorii i przykładu; bez CI AZ1-05, formalnych awansów i integracji.
+
+### 09.12.2026 — AZ I, metryka sferyczna
+Przyjęto nazwę metryka sferyczna, znormalizowana do średnicy 1 i odróżniona od geodezyjnej. Zmieniono AZ1-01 i plan, zachowano wzory, dowody, etykiety. Przywrócono poprawną strukturę standardów po wykryciu powielenia dokumentu. Raport audits/complex_analysis_i/2026-12-09-AZ1-spherical-metric-01.md. Nowy CI/PDF i centralne uzgodnienie otwarte. AZ1-05 bez zmian.
