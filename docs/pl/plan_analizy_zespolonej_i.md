@@ -341,3 +341,6 @@ Sceptyczny odczyt 22/22 PASS, teoria 2+1 na niezmienionym blobie f19902d8567bb53
 
 ### 09.12.2026 — AZ1-09, aktywacja na gałęzi AZ I
 Aktywny identyczny blob f19902d8567bb532817c8e7b965e4466107565d5, pozycja 7, ID AZ1-09. Dopisano katalog i input, test ch09 oraz rozszerzenie dotychczasowego CI; 17 etykiet, 63 odsyłacze statycznie. Rozszerzono kandydat integracyjny i proponowaną inwentaryzację. Raport audits/complex_analysis_i/2026-12-09-AZ1-09-activation-01.md. Szkic pozostawiono do odbioru PDF. Pełne archiwa, resolver i manifest produkcyjny otwarte, bez zmian ITER6. Następnie odczyt CI i PDF siedmiu rozdziałów.
+
+### 09.12.2026 — AZ1-09, lokalny odbiór techniczny
+CI fe0399b64bb6ed7f8da0c0e60dffc459b20057e9, run 48285787437 PASS; artefakt 16273712109, PDF 60 stron, 149/149 odsyłaczy, AUX/TOC stabilne. Obejrzano 9 nowych stron i spis treści; 48 stron poprzedniej treści identycznych pikselowo. Lokalny odbiór techniczny PASS, szkic wycofany po potwierdzeniu identycznego bloba. Raport audits/complex_analysis_i/2026-12-09-AZ1-01-09-technical-final-01.md. Bez formalnych awansów i zmian ITER6; następnie przegląd materiałowy AZ1-10.
