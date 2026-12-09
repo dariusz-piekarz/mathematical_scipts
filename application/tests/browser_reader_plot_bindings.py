@@ -8,15 +8,15 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 URL = os.environ.get('MATLIB_TEST_URL', 'http://127.0.0.1:8765')
 CASES = {
-    21: ['at_21_annulus_field.html'],
-    22: ['at_22_compact_support.html', 'at_22_borel_moore.html'],
-    24: ['at_24_cone_perversity.html'],
-    25: ['at_25_vanishing_cycle.html', 'at_25_root_monodromy.html'],
-    26: ['at_26_legendre_periods.html', 'at_26_legendre_monodromy.html'],
-    27: ['at_27_punctured_disk.html', 'at_27_compact_support.html'],
-    28: ['at_28_blowup_directions.html', 'at_28_blowup_intersection.html'],
-    29: ['at_29_inverse_limit.html', 'at_29_suspension.html'],
-    30: ['at_30_tubular_neighborhood.html', 'at_30_transversality.html'],
+    22: ['at_21_annulus_field.html'],
+    23: ['at_22_compact_support.html', 'at_22_borel_moore.html'],
+    25: ['at_24_cone_perversity.html'],
+    26: ['at_25_vanishing_cycle.html', 'at_25_root_monodromy.html'],
+    27: ['at_26_legendre_periods.html', 'at_26_legendre_monodromy.html'],
+    28: ['at_27_punctured_disk.html', 'at_27_compact_support.html'],
+    29: ['at_28_blowup_directions.html', 'at_28_blowup_intersection.html'],
+    30: ['at_29_inverse_limit.html', 'at_29_suspension.html'],
+    31: ['at_30_tubular_neighborhood.html', 'at_30_transversality.html'],
 }
 
 
@@ -322,10 +322,10 @@ with sync_playwright() as pw:
     assert box.locator('section[aria-label="Interaktywne ilustracje Atlasu"]').count() == 0
     assert page.locator('#showFull').is_hidden()
 
-    source20 = chapter(20)
-    listing = next(block for block in re.findall(r'\\begin\{lstlisting\}.*?\\end\{lstlisting\}', source20, re.S)
+    morse_source = chapter(21)
+    listing = next(block for block in re.findall(r'\\begin\{lstlisting\}.*?\\end\{lstlisting\}', morse_source, re.S)
                    if 'at_20_morse_flow.html' in block)
-    render(listing, 'TOP-20')
+    render(listing, 'TOP-21')
     inspect('at_20_morse_flow.html', 'listing')
     # A registered ID is insufficient: require its exact literal export call.
     for invalid in (
@@ -335,19 +335,19 @@ with sync_playwright() as pw:
         'figure().write_html("unregistered.html")',
         '# figure().write_html("at_20_morse_flow.html")',
     ):
-        render('\\begin{lstlisting}\n' + invalid + '\n\\end{lstlisting}', 'TOP-20')
+        render('\\begin{lstlisting}\n' + invalid + '\n\\end{lstlisting}', 'TOP-21')
         assert box.locator('.atlas-plot-host').count() == 0, invalid
 
-    source21 = heading(chapter(21))
+    hopf_heading = heading(chapter(22))
     for source, module in (
-        (source21, 'TOP-22'),
-        (source21.replace('ch:poincare-hopf-v11', 'ch:unknown'), 'TOP-21'),
-        (r'\label{ch:poincare-hopf-v11}', 'TOP-21'),
-        (r'\chapter{Fragment bez etykiety}', 'TOP-21'),
+        (hopf_heading, 'TOP-21'),
+        (hopf_heading.replace('ch:poincare-hopf-v11', 'ch:unknown'), 'TOP-22'),
+        (r'\label{ch:poincare-hopf-v11}', 'TOP-22'),
+        (r'\chapter{Fragment bez etykiety}', 'TOP-22'),
     ):
         render(source, module)
         assert box.locator('.atlas-plot-host').count() == 0, (source, module)
-    render(source21 + '\n\\begin{lstlisting}\nfig.write_html("at_21_annulus_field.html", include_plotlyjs=True)\n\\end{lstlisting}', 'TOP-21')
+    render(hopf_heading + '\n\\begin{lstlisting}\nfig.write_html("at_21_annulus_field.html", include_plotlyjs=True)\n\\end{lstlisting}', 'TOP-22')
     assert box.locator('.atlas-plot-host').count() == 1
     assert box.locator('[data-plot-origin="atlas"]').count() == 0
     assert not errors, errors

@@ -20,15 +20,16 @@ EXPECTED = {
     "DG-10": {"LA-11::thm:lin11-formy-alt", "TOP-09::thm:de-rham"},
     "DG-17": {"TOP-11::thm:poincare-dualnosc-16", "TOP-13::thm:BG-general-v6"},
     "TOP-09": {"LA-11::thm:lin11-formy-alt", "DG-10::thm:stokes-formy"},
-    "TOP-13": {"LA-29::def:lin29-grass-taut"},
-    "TOP-17": {"DG-15::thm:transwersalny-przeciwobraz",
+    "TOP-13": {"LA-25::def:lin29-grass-taut"},
+    "TOP-18": {"DG-15::thm:transwersalny-przeciwobraz",
                "DG-16::thm:otoczenie-tubularne", "DG-17::thm:euler-thom-16"},
 }
 
 
 class GeometryCrossVolumeLinks(unittest.TestCase):
     def test_canonical_references_and_graph(self):
-        required = {(canonical_owner(src), lab, canonical_owner(lab.split("::", 1)[0]))
+        required = {(canonical_owner(src), lab, ("LA-25" if lab == "LA-25::def:lin29-grass-taut" else
+                     canonical_owner(lab.split("::", 1)[0])))
                     for src, labels in EXPECTED.items() for lab in labels}
         self.assertEqual(len(required), 16)
         wanted = {canonical_owner(src) for src in EXPECTED} | {dst for _, _, dst in required}

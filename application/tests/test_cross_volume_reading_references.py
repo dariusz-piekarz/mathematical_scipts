@@ -174,26 +174,26 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
         expected = {
             "ALG-05": {"AA-40::aa:prz:integral-cusp-normalization",
                        "AA-18::aa:def:flat-module",
-                       "TOP-28::thm:xvii-blowup-general"},
+                       "TOP-29::thm:xvii-blowup-general"},
             "ALG-06": {"TOP-11::thm:przeciecie-kubek-16",
-                       "TOP-28::thm:xvii-canonical",
-                       "TOP-28::thm:xvii-hodge-index"},
+                       "TOP-29::thm:xvii-canonical",
+                       "TOP-29::thm:xvii-hodge-index"},
             "ALG-07": {"TOP-11::thm:przeciecie-kubek-16",
                        "TOP-11::sec:klasy-char-16",
-                       "TOP-28::ch:xvii-topologia-odmian"},
+                       "TOP-29::ch:xvii-topologia-odmian"},
             "ALG-08": {"AA-37::aa:tw:transcendence-degree",
                        "TOP-11::thm:forma-przeciecia-16",
-                       "TOP-28::thm:xvii-blowup-general"},
-            "ALG-09": {"TOP-23::def:sheaf-v12",
-                       "TOP-23::def:sheaf-cohom-v12",
-                       "TOP-25::thm:kahler-hodge-xiv"},
+                       "TOP-29::thm:xvii-blowup-general"},
+            "ALG-09": {"TOP-24::def:sheaf-v12",
+                       "TOP-24::def:sheaf-cohom-v12",
+                       "TOP-26::thm:kahler-hodge-xiv"},
             "ALG-10": {"TOP-09::thm:de-rham",
                        "TOP-11::thm:poincare-dualnosc-16",
-                       "TOP-28::ch:xvii-topologia-odmian",
-                       "TOP-28::thm:xvii-blowup-general",
-                       "TOP-28::thm:xvii-hard-lefschetz",
-                       "TOP-25::def:nearby-vanishing-xiv",
-                       "TOP-25::thm:picard-lefschetz-xiv"},
+                       "TOP-29::ch:xvii-topologia-odmian",
+                       "TOP-29::thm:xvii-blowup-general",
+                       "TOP-29::thm:xvii-hard-lefschetz",
+                       "TOP-26::def:nearby-vanishing-xiv",
+                       "TOP-26::thm:picard-lefschetz-xiv"},
         }
         modules = set(expected) | {canonical_owner(lab.split("::", 1)[0])
                                    for labels in expected.values() for lab in labels}
@@ -224,7 +224,8 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
                     " LEFT JOIN entities t ON r.target_entity=t.id"
                     " WHERE r.command='atlasref' AND r.source_document LIKE 'ALG-%'"
                 ).fetchall()
-                required = {(src, lab, canonical_owner(lab.split("::", 1)[0]))
+                required = {(src, reading_literal(src, *lab.split("::", 1)),
+                             canonical_owner(lab.split("::", 1)[0]))
                             for src, labels in expected.items() for lab in labels}
                 actual = {(r["source_document"], r["target_label"], r["target_document"])
                           for r in rows}

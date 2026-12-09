@@ -271,7 +271,7 @@ class APITests(unittest.TestCase):
         self.assertEqual(response.status_code, 200, response.text)
         data = response.json()
         self.assertTrue(data["edges"])
-        self.assertTrue(any(n["module"] == "TOP-28" for n in data["nodes"]))
+        self.assertTrue(any(n["module"] == "TOP-29" for n in data["nodes"]))
 
     def test_graph_bad_domain(self):
         params={"left":"nonsense","right":"topologia algebraiczna"}

@@ -420,7 +420,7 @@ class GraphCoverageTest(unittest.TestCase):
             ("KAT-04", "TOP-03", "uwaga:les-naturalnosc"),
             ("KAT-08", "TOP-10", "thm:solenoid-v4"),
             ("KAT-08", "TOP-10", "prz:cech-lim-niedokladnosc"),
-            ("KAT-08", "TOP-29", "thm:xviii-ml"),
+            ("KAT-08", "TOP-30", "thm:xviii-ml"),
             ("KAT-09", "AA-16", "aa:tw:modules-free-universal"),
             ("KAT-09", "AA-18", "aa:tw:tensor-universal"),
             ("TOP-03", "KAT-04", "cat:ex:connecting-natural"),

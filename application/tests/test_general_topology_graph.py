@@ -20,7 +20,7 @@ class GeneralTopologyGraphTest(unittest.TestCase):
             ("GT-11", "FA-10", "thm:banach-steinhaus-lcs"),
             ("GT-11", "FA-11", "thm:open-mapping11"),
             ("GT-11", "FA-11", "thm:closed-graph11"),
-            ("GT-23", "TOP-19", "thm:lefschetz-v10"),
+            ("GT-23", "TOP-20", "thm:lefschetz-v10"),
             ("GT-04", "KAT-07", "cat:ex:top-pull-push"),
             ("KAT-07", "GT-04", "thm:topog-iloraz-uniwersalnosc"),
         )

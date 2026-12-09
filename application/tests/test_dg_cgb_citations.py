@@ -38,7 +38,7 @@ class GaussBonnetCitationTests(unittest.TestCase):
         self.assertIn(r"\mathcal B_g=\nu^*\Psi_\nabla", boundary)
         self.assertIn(r"\mathrm d(s^*\Psi_\nabla)=-e_\nabla", boundary)
         self.assertIn(r"\int_{M\setminus\bigcup_j B_j}e_\nabla", boundary)
-        self.assertIn(r"\atlasref{TOP-21::ch:poincare-hopf-v11}", boundary)
+        self.assertIn(r"\atlasref{TOP-22::ch:poincare-hopf-v11}", boundary)
         self.assertIn(r"\label{eq:chern-gb-brzeg-idea}", text)
 
 
