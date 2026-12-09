@@ -239,3 +239,6 @@ Drugi czysty odczyt 19/19, R3/S3 PASS, szkic bcc1eaed900b4ee7de059efd9ea6a2b8790
 
 ### 09.12.2026 — AZ I, metryka sferyczna
 Przyjęto nazwę metryka sferyczna, znormalizowana do średnicy 1 i odróżniona od geodezyjnej. Zmieniono AZ1-01 i plan, zachowano wzory, dowody, etykiety. Przywrócono poprawną strukturę standardów po wykryciu powielenia dokumentu. Raport audits/complex_analysis_i/2026-12-09-AZ1-spherical-metric-01.md. Nowy CI/PDF i centralne uzgodnienie otwarte. AZ1-05 bez zmian.
+
+### 09.12.2026 — AZ1-05, sceptyczny odbiór
+18/19 grup teorii bez zmian, przykład 1+1 PASS. Grupa 2: dodano jawne przejście od długości z całką Lebesgue'a do Riemanna przez AM2-29 i odsyłacz o skończonych zmianach z AM1-30. Lokalna kontrola po naprawie PASS, odrębny docelowy odczyt tylko tej grupy otwarty. Szkic bcc1eaed900b4ee7de059efd9ea6a2b879029583 → 33a89d47427f9b8eb25141b7b898d630dbdea65a, raport audits/complex_analysis_i/2026-12-09-AZ1-05-skeptical-01.md. Nie ponawiać pozostałych jednostek. Bez CI i formalnych awansów. Następnie domknięcie grupy 2 i kontrakt ID/pozycja.
