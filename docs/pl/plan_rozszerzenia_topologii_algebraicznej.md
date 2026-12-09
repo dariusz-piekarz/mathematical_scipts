@@ -498,3 +498,7 @@ Ponowne żądanie CI: commit 4b63bb0a6b5c9af26977a850baff53d731daf357, reviewed_
 
 ## AT-36 — pierwsza stabilizacja, lokalny odbiór 3–4 i odczyt 5–6 (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-36-stabilization-01c.md). Pierwszy odczyt 6/7, czysta pierwsza stabilizacja 4/7. Potwierdzono poprawki 3–4. Sekcje 5–6: 11 celowanych zmian, źródło zaniku nieparzystych stopni (Milnor s.517), Ravenel 4.1.7–8 i 4.1.11, typy i relacje tensora oraz mapa na tensorze algebroidów. Sekcje 1–4 i 7 niezmienione; 54/54 etykiety, 27/27 dowodów. Bez formalnego odbioru, CI i aktywacji. Następnie lokalny odbiór 5–6 i pierwsza stabilizacja 7.
+
+
+## AT-36 — pierwsza stabilizacja, lokalny odbiór 5–6 i odczyt 7 (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-stabilization-01d.md). Pierwszy odczyt 7/7, czysta pierwsza stabilizacja 6/7. Potwierdzono poprawki 5–6. Sekcja 7: 12 celowanych zmian, m.in. teleskop lokalizacji (Cnossen §7.2), naturalność typizacji, multiplikatywność przekroju BP i kontrola kierunku generatorów t_n. Ravenel 4.1.12, 4.1.18–19, A2.1.26–27 oraz Rognes §3 sprawdzone. Sekcje 1–6 niezmienione; 54/54 etykiety, 27/27 dowodów. Bez formalnego odbioru, CI i aktywacji. Następnie lokalny odbiór 7 i druga stabilizacja 1–2.
