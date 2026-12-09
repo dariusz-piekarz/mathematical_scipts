@@ -64,7 +64,7 @@ class BasicTheoremsAcceptance(unittest.TestCase):
         local = [ref for ref in doc.references if ref.command != "atlasref"]
         self.assertEqual(len(qualified), 18)
         self.assertEqual(len({ref.target for ref in qualified}), 16)
-        self.assertEqual(len(local), 7)
+        self.assertEqual(len(local), 9)
         for ref in qualified:
             with self.subTest(target=ref.target):
                 result = resolve(doc.id, ref.target, owners)
