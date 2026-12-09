@@ -359,3 +359,6 @@ Dopisano twierdzenie o odwzorowaniu otwartym przez lokalną postać AZ1-09, wari
 
 ### 09.12.2026 — AZ1-10, audyt naprawczy sekcji 3
 Rozliczono 4 grupy, łącznie 15. Uściślono topologie i kwantyfikatory, ograniczenia holomorficzne, argument składowych spójnych i hipotezy lokalnej odwrotności. Sekcje 1–2 identyczne bajtowo. Audyt naprawczy 3/3, R3/S3 po naprawach 15/15, statyka PASS. Raport audits/complex_analysis_i/2026-12-09-AZ1-10-repair-02.md. Bez CI, aktywacji i formalnych awansów. Następnie pierwsza czysta stabilizacja 15 grup teorii.
+
+### 09.12.2026 — AZ1-10, pierwsza stabilizacja teorii
+Pierwszy czysty odczyt 15/15, R3 i S3 osobno 15/15, niezmieniony blob b506b344ca33b8b432a6d1a23c233954abb1695f. Statyka PASS, 9 etykiet, 7 dowodów, 25 odsyłaczy, 8 zgodnych zależności. Raport audits/complex_analysis_i/2026-12-09-AZ1-10-stabilization-01.md. Bez CI, aktywacji i formalnych awansów; archiwa i resolver otwarte. Następnie druga czysta stabilizacja 15 grup.
