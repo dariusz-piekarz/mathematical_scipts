@@ -682,3 +682,6 @@ Szkic: 3/5 grup, 16 jednostek etykietowanych; dodano zgodność form Killinga, p
 
 ### LIE-22 — tworzenie grupy 4 (09.12.2026)
 Szkic: 4/5 grup, 19 jednostek etykietowanych; definicja formy rozszczepionej, rzeczywisty rozkład korzeniowy, istnienie przez prezentację Serre'a. Jednoznaczność sprzężenia przy ustalonych generatorach, bez dodatkowego twierdzenia o klasyfikacji. Grupy 1–3 bez zmian. R3/S3 podczas pisania. Raport `audits/lie_algebras/2026-12-09-LIE-22-construction-part-03.md`. Unikatowość etykiet i zagnieżdżenie środowisk PASS. Bez aktywacji, audytów formalnych, CI/PDF/P2 i E3/DG-01. Następnie grupa 5 — forma zwarta.
+
+### LIE-22 — tworzenie grupy 5 (09.12.2026)
+Szkic: 5/5 grup, 22 jednostek etykietowanych; definicja formy zwartej, forma hermitowska i kryterium określoności, konstrukcja sprzężenia z relacji Serre'a, dowód dodatniości na h i wszystkich przestrzeniach korzeniowych przez indukcję i wzory L(m). Grupy 1–4 bez zmian. R3/S3 podczas pisania. Raport `audits/lie_algebras/2026-12-09-LIE-22-construction-part-04.md`. Unikatowość etykiet i zagnieżdżenie środowisk PASS. Bez aktywacji, audytów formalnych, CI/PDF/P2 i E3/DG-01. Następnie pełny audyt naprawczy LIE-22 i stabilizacje 2+1.
