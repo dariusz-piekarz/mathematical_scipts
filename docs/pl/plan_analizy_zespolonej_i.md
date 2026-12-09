@@ -293,3 +293,6 @@ Zapisano lokalny wzór Cauchy'ego, różniczkowanie całek z jądrem, wzór dla 
 
 ### 09.12.2026 — AZ1-08, ukończenie szkicu
 Zapisano sekcje 3–4: wartość średnia, nierówności Cauchy'ego również dla koła otwartego, Morera i lokalna charakterystyka holomorficzności. Tworzenie 4/4, 11 etykiet, 10 dowodów i 28 wystąpień odsyłaczy sprawdzonych statycznie. Raport audits/complex_analysis_i/2026-12-09-AZ1-08-draft-02.md. Bez aktywacji, CI i formalnych awansów. Następnie audyt naprawczy sekcji 1–2.
+
+### 09.12.2026 — AZ1-08, audyt naprawczy sekcji 1–2
+9 grup odczytu, 19 lokalnych zmian R3/S3. Uzupełniono powiększenie koła, jawne typy i jednostajną granicę jądra, indukcję globalnego istnienia pochodnych i kryterium C∞ z AM2-17. Raport audits/complex_analysis_i/2026-12-09-AZ1-08-repair-01.md. Audyt naprawczy 2/4, sekcje 3–4 niezmienione. Bez aktywacji, CI i formalnych awansów. Następnie audyt naprawczy sekcji 3–4.
