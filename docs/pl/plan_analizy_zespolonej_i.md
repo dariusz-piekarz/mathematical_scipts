@@ -497,3 +497,6 @@ Tworzenie 4/6. Transformata Cauchy'ego L¹_c, rozwiązanie dystrybucyjne, ciąg�
 
 ### 09.12.2026 — AZ1-12, szkic sekcji 5–6
 Tworzenie 6/6. Lokalna rozwiązywalność, jądro, lemat Dolbeaulta; Looman–Menchoff z pełnym dowodem prostokątowym, Baire'em i regularnością miary. Wersja z istniejącymi wszędzie pochodnymi. Blob baed4b25f947e24728ae77d56e7cf1288402aff3, raport audits/complex_analysis_i/2026-12-09-AZ1-12-draft-03.md, statyka 22 etykiet, 19 dowodów, 42 odsyłaczy. CI korekty składu AZ1-03 48351809132 success, PDF jeszcze nieodebrany. Bez aktywacji i formalnych awansów. Następnie audyt naprawczy AZ1-12.
+
+### 09.12.2026 — AZ1-12, audyt naprawczy 01
+Odczyt całych 6 sekcji, 21 etykiet jednostek i 19 dowodów. 31 lokalnych zmian, w tym doprecyzowanie przestrzeni, zależności PDE/DT, form Dolbeaulta, miary produktowej i zastosowania Baire'a. Oszacowanie Loomana–Menchoffa 8AM bez zmiany. Blob 82335b419a849c91613bae086a7d007a291f69df, raport audits/complex_analysis_i/2026-12-09-AZ1-12-repair-audit-01.md, statyka 22 etykiet, 19 dowodów, 51 odsyłaczy. Audyt naprawczy zakończony; pierwsza czysta stabilizacja 0/2. Bez aktywacji, CI szkicu i formalnych awansów. Następnie pierwsza stabilizacja.
