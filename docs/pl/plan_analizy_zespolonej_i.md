@@ -314,3 +314,6 @@ Aktywny identyczny blob ef92fab91e4c586a2c6f4d2b47a7015d13536905, pozycja 6, ID 
 
 ### 09.12.2026 — AZ1-08, lokalny odbiór techniczny
 CI 48275379770 PASS, PDF 51 stron, 119/119 celów odsyłaczy, AUX/TOC stabilne. Obejrzano spis treści i siedem nowych stron; 41 wcześniejszych stron identycznych pikselowo po przesunięciu o jedną stronę. Wycofano identyczny szkic AZ1-08. Raport audits/complex_analysis_i/2026-12-09-AZ1-01-08-technical-final-01.md. Bez zmian aktywnego TeX i ITER6. Formalne rejestry, archiwa i pełny resolver/manifest otwarte. Następnie przegląd materiałowy AZ1-09.
+
+### 09.12.2026 — AZ1-09, przegląd materiałowy
+Rozliczono §7–8 Błockiego i istniejącą teorię szeregów AM2-11. Cztery sekcje: rozwinięcie Taylora; analityczność i jednoznaczność; zera, krotność i zasada identyczności; lokalna postać i odwrotność. Bez powielania teorii AM2-11, bez Weierstrassa, Rouchégo, maksimum i globalnego twierdzenia o otwartości w dowodach. Raport audits/complex_analysis_i/2026-12-09-AZ1-09-material-review-01.md. Tworzenie 0/4, archiwa otwarte. Następnie szkic sekcji 1–2.
