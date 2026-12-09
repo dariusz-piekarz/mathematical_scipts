@@ -724,3 +724,6 @@ Blob 55eb1f8f906537fff9da123b64d11c8288cd308c bez zmian; 1/2: 5/5 sekcji, 19/19 
 
 ### LIE-23 — druga czysta stabilizacja (09.12.2026)
 Blob 55eb1f8f906537fff9da123b64d11c8288cd308c bez zmian; 2/2: 5/5 sekcji, 19/19 jednostek, 18/18 dowodów, tekst ciągły 6/6; R3/S3 osobno PASS, bez koniecznych poprawek. 4/4 bezpośrednich zależności zgodnych, 34/34 celów ref i 20 etykiet zachowane. Raport `audits/lie_algebras/2026-12-09-LIE-23-stabilization-02.md`. Bez aktywacji, formalnych E3/DG-01/DK-01, CI/PDF/P2. Następnie sceptyczny odbiór.
+
+### LIE-23 — sceptyczny odbiór, DK-01 i uzgodnienie rejestru (09.12.2026)
+19/19 jednostek, 18/18 dowodów, 6/6 bloków kontekstu; R3/S3 osobno PASS. Dwie stabilizacje na 55eb1f8f906537fff9da123b64d11c8288cd308c, sceptyczny odbiór PASS i lokalny odbiór korekty redakcyjnej tekstu G4 (jedno doprecyzowanie zakresu), nowy blob 6c246c658e8882623793daf84f165ef25b3be5c5; wszystkie bloki matematyczne bez zmian. 4/4 zależności, 34/34 celów ref, 20 etykiet. Raport `audits/lie_algebras/2026-12-09-LIE-23-skeptical-acceptance.md`. DG-01 drafts in_progress z aktualnym blobem; DK-01 PASS dla szkicu, bez formalnych E3/DG-01, aktywacji, CI/PDF/P2. 23/27 napisanych i odebranych matematycznie. Następnie przegląd materiałowy LIE-24, niezależnie od integracji LIE-18–23.
