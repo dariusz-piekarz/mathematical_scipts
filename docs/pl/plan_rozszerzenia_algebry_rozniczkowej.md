@@ -80,3 +80,6 @@ Przygotowanie integracji DA-01–04 z ITER6 ee511b0bd1e058bafbb311fc73730e0e46e6
 Uzgodnienie DK-01 DA-01–04: [raport](../../audits/differential_algebra/2026-12-09-DA-01-04-DK-01-reconciliation.md). Merytoryczne R3/S3 63/63 teorii i 27/27 przykładów; pełne pokrycie 4/4, historyczne E3/DG-01 zachowane. Rejestry M/E i inwentaryzacja uzgodnione na staging; dalsze zastosowania do celowanej kontroli: DA-05/06/08/10–13. CI/PDF i globalny resolver oraz fast-forward pozostają otwarte. Nie powtarzać audytów matematycznych.
 
 Kontrola wpływu DA-01–04 na DA-05–13: [raport](../../audits/differential_algebra/2026-12-09-DA-05-13-dependency-impact-review.md). 37/37 jawnych wystąpień zgodnych w zakresie zmienionych warunków; 7 rozdziałów z odsyłaczami, DA-07/09 brak jawnych odsyłaczy. TeX niezmieniony. Bez ponawiania pełnych dowodów lub awansów statusów. Następnie uzgodnienie aktualnego ITER6 i wspólnych rejestrów, osobne żądanie differential-algebra-validation, odbiór PDF; DA-05–08 kolejna partia R3/S3.
+
+
+DA-04: cztery korekty terminologii map oraz indywidualne akceptacje trzech całek nieoznaczonych; manifest i rejestry uzgodnione. [Raport](../../audits/differential_algebra/2026-12-09-DA-04-CI-context-terminology-repair.md). Historyczne odbiory zachowane; bieżący CI/PDF otwarte. DA-05–08 rozwijane na osobnej gałęzi `da-r3-s3-05-08-repair-20261209`.
