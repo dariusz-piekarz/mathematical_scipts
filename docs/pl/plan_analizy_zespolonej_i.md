@@ -416,3 +416,6 @@ Aktywny identyczny blob 85a8aaca49d7abd4f19894a71e52cb9022438b06, pozycja 9, ID 
 
 ### 09.12.2026 — AZ1-11, odbiór techniczny
 CI 48312398426 PASS (oba zadania), artefakt 16288892327, PDF 73 strony, 180/180 nazwanych celów odsyłaczy, AUX/TOC stabilne. 65/66 wcześniejszych stron identycznych pikselowo; zmiana wyłącznie w spisie treści, obejrzano nowe strony 67–73. Raport audits/complex_analysis_i/2026-12-09-AZ1-11-technical-final-01.md. Aktywny TeX niezmieniony; zachowano 2+1 i zaktualizowano lokalnego kandydata. Formalne rejestry, pełny resolver, archiwa i ITER6 otwarte. Następnie przegląd materiałowy AZ1-07.
+
+### 09.12.2026 — AZ1-07, przegląd materiałowy
+Rozliczono §10 Błockiego, s. 22–28 (oględziny 7 stron): Cauchy–Pompeiu, indeks, cykle i lemat separacji, dowód Dixona, homotopie, pierwotne/logarytmy/pierwiastki i spójność dopełnienia w sferze. Skorygowano w planie literówkę w lemacie 10.3 (indeks 0 poza U, nie poza K). Sześć sekcji; bez używania AZ1-13–17 i bez dublowania AM/AT. Raport audits/complex_analysis_i/2026-12-09-AZ1-07-material-review-01.md. Przydział szkicu drafts/pl/complex_analysis_i/07-indeks-i-globalne-twierdzenie-cauchyego.tex, tworzenie 0/6. Pełne archiwa, dokładne hipotezy AT i formalne odbiory otwarte. Bez zmian ITER6. Następnie tworzenie sekcji 1–2.
