@@ -454,3 +454,7 @@ Ponowne żądanie CI: commit 4b63bb0a6b5c9af26977a850baff53d731daf357, reviewed_
 
 ## AT-36 — wstępny przegląd materiałowy (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-36-material-inventory.md). Właściciel AT-36: sesja kontynuująca rozbudowę AT; wyłączny zakres przyszłego szkicu `sources/pl/algebraic_topology_candidate/36-kobordyzmy-zespolone-i-formalne-prawa-grupowe.tex`. Ustalono siedem sekcji: stabilne struktury zespolone, MU, orientacje, formalne prawa grupowe, Lazard/Quillen, współoperacje, BP i wysokość. Właściciele AT-17/18/33 potwierdzeni źródłowo; monolit historyczny bez odrębnego rozdziału. Celowane DG/ALG i pozostałe archiwa otwarte. Szkic 0/7, bez zmian aktywnych rozdziałów, rejestrów i nowych CI. R3/S3 od początku. Następnie odczyt zależności DG/ALG i tworzenie sekcji 1–2, niezależnie od CI składu.
+
+
+## AT-36 — szkic sekcji 1–2 (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-draft-01.md). Celowany przegląd DG-17/19/20 i ALG-07/15 zakończony w zakresie tytułów, etykiet i terminów; pełne archiwa nadal otwarte. Szkic 2/7, 12 etykiet, 5 dowodów. Stabilne struktury zespolone normalne, porównanie istnienia struktury stycznej, kobordyzmy i widmo MU. R3/S3 przy pisaniu, bez formalnego odbioru. Bez aktywacji, nowych CI i zmian rejestrów. Następnie sekcje 3–4.
