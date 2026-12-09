@@ -506,3 +506,7 @@ Ponowne żądanie CI: commit 4b63bb0a6b5c9af26977a850baff53d731daf357, reviewed_
 
 ## AT-36 — zamknięcie pierwszej stabilizacji, drugi odczyt 1–2 (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-36-stabilization-02a.md). Pierwsza czysta stabilizacja 7/7. Drugi odczyt 2/7, czysta druga stabilizacja całych sekcji 0/7. Potwierdzono poprawki sekcji 7, w tym lokalizację i współoperacje BP. Sekcje 1–2: 5 celowanych napraw (konfiguracje poziomów, zakres indeksów PT, addytywność i homotopia ściągnięć produktowych). 54/54 etykiety, 27/27 dowodów, sekcje 3–7 niezmienione. Bez formalnego odbioru i CI. Następnie lokalny odbiór 1–2 i druga stabilizacja 3–4.
+
+
+## AT-36 — druga stabilizacja, lokalny odbiór 1–2 i odczyt 3–4 (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-stabilization-02b.md). Pierwszy odczyt 7/7, drugi odczyt 4/7, czysty drugi odczyt 2/7. Potwierdzono poprawki 1–2. Sekcje 3–4: 5 celowanych zmian, kofibracja w argumencie komórkowym, normalizacja Thoma na włóknach i łączność podstawień. Lurie wykł. 4–5 ponownie sprawdzone. 54/54 etykiety, 27/27 dowodów, sekcje 1–2 i 5–7 niezmienione. Bez formalnego odbioru i CI. Następnie lokalny odbiór 3–4 i drugi odczyt 5–6.
