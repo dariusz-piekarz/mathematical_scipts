@@ -470,3 +470,7 @@ Ponowne żądanie CI: commit 4b63bb0a6b5c9af26977a850baff53d731daf357, reviewed_
 
 ## AT-36 — szkic sekcji 7 (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-36-draft-04.md). Szkic 7/7, 54 etykiet, 27 dowodów. Lokalizacja, logarytm, p-typowość, idempotent, BP, szeregi mnożenia, wysokość i niezmienniczość. Sekcje 1–6 bez zmian treści. R3/S3 od tworzenia, bez formalnego odbioru. Bez aktywacji i dodatkowych CI. Następnie audyt naprawczy sekcji 1–2, z pełną weryfikacją źródeł zewnętrznych w kolejnych partiach.
+
+
+## AT-36 — audyt naprawczy sekcji 1–2 (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-repair-01.md). Odczyt naprawczy 2/7. Uzupełniono R3/S3 stabilnych struktur, pustej rozmaitości, kołnierzy, orientacji, sumy i produktu, map widma oraz ilorazów Thoma. Zweryfikowano Cnossen §10.2–10.3 (HTML), doprecyzowano źródła i zakres twierdzeń zewnętrznych. 54/54 etykiety i 27/27 dowodów zachowane; sekcje 3–7 niezmienione. Bez formalnego odbioru, CI i aktywacji. Następnie audyt naprawczy 3–4.
