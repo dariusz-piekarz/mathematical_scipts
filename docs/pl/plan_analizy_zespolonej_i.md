@@ -452,3 +452,6 @@ Odczyt 50/50 grup, R3 50/50 i S3 50/50 PASS, nowych defektów 0. Stabilizacja 2/
 
 ### 09.12.2026 — AZ1-07, aktywacja
 Dokładny blob 74d3dafa989b5c62b4106630d5fcead0b3bdf143 przeniesiony do chapters/pl/complex_analysis_i/07-indeks-i-globalne-twierdzenie-cauchyego.tex, stabilny ID AZ1-07, pozycja drukowana 10. 12/12 zależności bez zmian, 85 odsyłaczy statycznie, brak kolizji i odsyłaczy wstecz w sprawdzonym zakresie. Książka i katalog zgodne, test e5d15508af6888fbfb8a27a68113030557164b86 oraz workflow rozszerzone bez osłabiania poprzednich bramek. Raport audits/complex_analysis_i/2026-12-09-AZ1-07-activation-01.md. Aktywnych 10/52, CI/PDF oczekujące, formalne rejestry i ITER6 bez zmian.
+
+### 09.12.2026 — AZ1-07, naprawa techniczna CI
+CI 48328481049 FAIL na 4 odsyłaczach AT-04; parser stosuje TOP-04. Wszystkie 9 wcześniejszych testów i shared-listings PASS, kompilacja pominięta. Zamieniono tylko kwalifikator na TOP-04 w czterech wystąpieniach; cele w tym samym blobie AT, bez zmian merytorycznych. Nowy wspólny blob aktywnego źródła i szkicu 8f27286a97c00a801786e8764a7afac3527b77bf. Raport audits/complex_analysis_i/2026-12-09-AZ1-07-technical-repair-01.md. Ponowne CI z dotychczasowymi bramkami, odbiór PDF otwarty, bez zmian ITER6.
