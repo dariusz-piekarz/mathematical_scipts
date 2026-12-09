@@ -316,3 +316,6 @@ U62 czysty odczyt PASS, pierwsza stabilizacja teorii 64/64. Druga stabilizacja s
 
 ## AT-35 — czysty odczyt przykładów (09.12.2026)
 7/7 przykładów po pierwszym czystym odczycie, R3/S3 7/7. Wszystkie środowiska identyczne bajtowo z odpowiednimi wersjami po audycie naprawczym; zależności zgodne, rachunków nie powtarzano. Teoria 2+1 64/64 zachowana. Blob 22a1e4bb8a69f6e11be085de1e03bc4b8a212e8f, TeX niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-examples-clean-review.md). Bez formalnych awansów i CI. Następnie odrębny sceptyczny odbiór przykładów 7/7.
+
+## AT-35 — sceptyczny odbiór przykładów i zamknięcie odczytów matematycznych (09.12.2026)
+Przykłady 7/7 po 1+1; teoria 64/64 po 2+1 (21/21 dowodów), pokrycie R3/S3 71/71. Zachowano dowody rachunkowe, bez ponawiania. Blob 22a1e4bb8a69f6e11be085de1e03bc4b8a212e8f, TeX i 14 plików zależności zgodne. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-examples-skeptical-review.md). Bez formalnych E3/DG-01, aktywacji i CI/PDF. Skan właścicieli/archiwów i P2 otwarte. Następnie preflight integracyjny AT-35, domknięcie brakującej kontroli właścicieli i przygotowanie właściwego CI.
