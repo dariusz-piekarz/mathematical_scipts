@@ -514,3 +514,6 @@ Ponowne żądanie CI: commit 4b63bb0a6b5c9af26977a850baff53d731daf357, reviewed_
 
 ## AT-36 — druga stabilizacja, lokalny odbiór 3–4 i odczyt 5–6 (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-36-stabilization-02c.md). Pierwsza stabilizacja 7/7, drugi odczyt 6/7, czysty drugi odczyt 4/7. Potwierdzono poprawki 3–4. Sekcje 5–6: 9 celowanych zmian, rozdzielenie generatorów Lazarda i logarytmu, konwencja przeciwnego grupoidu, naturalność oraz zgodność wszystkich map algebroidu także na pierścieniu bazowym. Ravenel 4.1.7–8, 4.1.11 i Rognes §2.2–2.3 sprawdzone. 54/54 etykiety, 27/27 dowodów, sekcje 1–4 i 7 niezmienione. Bez formalnego odbioru i CI. Następnie lokalny odbiór 5–6 i drugi odczyt 7.
+
+## AT-36 — druga stabilizacja zamknięta (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-stabilization-02d.md). Lokalny odbiór napraw sekcji 5–6 PASS; drugi odczyt sekcji 7 PASS, R3/S3 bez nowego defektu. Pierwsza i druga stabilizacja 7/7 w rozliczeniu jednostkowym. TeX niezmieniony (blob a0d9552214e205ede4bf6e96e181f51efc2b0fa2), 54 unikalne etykiety, 27 środowisk proof, statyczna kontrola begin/end PASS. Bez formalnych awansów i odbioru CI/PDF. Następnie sceptyczny odbiór całej teorii AT-36.
