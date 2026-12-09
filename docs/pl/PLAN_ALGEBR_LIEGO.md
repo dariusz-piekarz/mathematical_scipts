@@ -712,3 +712,6 @@ Szkic: 3/5 grup, 12 jednostek etykietowanych, 11 dowodów. Komutujące sprzęże
 
 ### LIE-23 — tworzenie grupy 4 (09.12.2026)
 Szkic: 4/5 grup, 15 jednostek etykietowanych, 14 dowodów. Sprzężoność inwolucji Cartana przez A^{-1/2}, niezależność wymiarów k,p i sygnatura Killinga, sprzężoność form zwartych przez A^{1/2}. R3/S3 przy pisaniu; grupy 1–3 bez zmian. Raport `audits/lie_algebras/2026-12-09-LIE-23-construction-part-04.md`. Struktura PASS (16 etykiet). Bez aktywacji, audytów formalnych, CI/PDF/P2. Następnie grupa 5 — podstawy klasyfikacji rzeczywistej.
+
+### LIE-23 — tworzenie grupy 5 (09.12.2026)
+Szkic: 5/5 grup, 19 jednostek etykietowanych, 18 dowodów. Konstrukcja formy rzeczywistej z inwolucji formy zwartej, surjektywność i injektywność na klasach, redukcja klasyfikacji rzeczywistych algebr prostych. R3/S3 przy pisaniu; grupy 1–4 bez zmian. Raport `audits/lie_algebras/2026-12-09-LIE-23-construction-part-05.md`. Struktura PASS (20 etykiet). Pokrycie planu 23/27 rozdziałów z napisanym materiałem, 22/27 odebranych matematycznie. Bez aktywacji, audytów formalnych, CI/PDF/P2. Następnie audyt naprawczy LIE-23.
