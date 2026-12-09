@@ -88,3 +88,6 @@ DA-01–04 zintegrowane fast-forward na `05be9ceb17eb7afe7971472ef86d4dbd4b0d15d
 
 
 DA-05–08: lokalny odczyt 17 wcześniejszych zamian ujawnił potrzebę drugiej partii napraw, w tym uzupełnienia argumentu w lemacie o śladzie (DA-08). [Raport](../../audits/differential_algebra/2026-12-09-DA-05-08-R3-S3-targeted-repair-02.md). Odbiór po ostatnich poprawkach oraz reszta diagnostyki DK-01 otwarte; bez pełnego ponawiania E3/DG-01.
+
+
+DA-05–08: lokalny odczyt drugiej partii (22 zamiany) zakończony; kontynuacja diagnostyki z trzecią partią 33 celowanych zamian. [Raport](../../audits/differential_algebra/2026-12-09-DA-05-08-R3-S3-targeted-repair-03.md). Odczyt najnowszych zmian oraz pozostałe pokrycie DK-01 otwarte. Historyczne E3/DG-01 zachowane. Dedykowane CI DA-01–04/13 #48262426682 PASS na `bf1bd4d6f89abcb8bcc2ba9deb93c3bfb4638f2a`; PDF do wizualnego odbioru.
