@@ -83,3 +83,23 @@ Kontrola wpływu DA-01–04 na DA-05–13: [raport](../../audits/differential_al
 
 
 DA-04: cztery korekty terminologii map oraz indywidualne akceptacje trzech całek nieoznaczonych; manifest i rejestry uzgodnione. [Raport](../../audits/differential_algebra/2026-12-09-DA-04-CI-context-terminology-repair.md). Historyczne odbiory zachowane; bieżący CI/PDF otwarte. DA-05–08 rozwijane na osobnej gałęzi `da-r3-s3-05-08-repair-20261209`.
+
+
+## Naprawy R3/S3 DA-05–08
+
+DA-01–04 zintegrowane fast-forward na `05be9ceb17eb7afe7971472ef86d4dbd4b0d15d7`; CI/PDF otwarte. DA-05–08: pierwsze celowane poprawki w czterech źródłach, [raport](../../audits/differential_algebra/2026-12-09-DA-05-08-R3-S3-targeted-repair-01.md). Pełne pokrycie i jednorazowa lokalna rewalidacja zmienionych jednostek pozostają otwarte. Bez formalnego awansu i bez powtarzania odebranych audytów. Gałąź robocza.
+
+
+DA-05–08: lokalny odczyt 17 wcześniejszych zamian ujawnił potrzebę drugiej partii napraw, w tym uzupełnienia argumentu w lemacie o śladzie (DA-08). [Raport](../../audits/differential_algebra/2026-12-09-DA-05-08-R3-S3-targeted-repair-02.md). Odbiór po ostatnich poprawkach oraz reszta diagnostyki DK-01 otwarte; bez pełnego ponawiania E3/DG-01.
+
+
+DA-05–08: lokalny odczyt drugiej partii (22 zamiany) zakończony; kontynuacja diagnostyki z trzecią partią 33 celowanych zamian. [Raport](../../audits/differential_algebra/2026-12-09-DA-05-08-R3-S3-targeted-repair-03.md). Odczyt najnowszych zmian oraz pozostałe pokrycie DK-01 otwarte. Historyczne E3/DG-01 zachowane. Dedykowane CI DA-01–04/13 #48262426682 PASS na `bf1bd4d6f89abcb8bcc2ba9deb93c3bfb4638f2a`; PDF do wizualnego odbioru.
+
+
+DA-05–08: odczyt trzeciej partii (33 zamiany) i inwentaryzacja jednostek formalnych oraz tekstu ciągłego. Ostatnie 23 lokalne doprecyzowania wymagają jednorazowego odczytu; zakres wskazany w [raporcie](../../audits/differential_algebra/2026-12-09-DA-05-08-R3-S3-coverage-reconciliation.md). DK-01 otwarte do ostatniego odczytu i uzgodnienia dowodów, bez ponawiania historycznych audytów. Rejestry, manifest, integracja i CI odrębne.
+
+
+DA-05–08: czwarta partia odczytana jednorazowo (17 jednostek i 3 zakresy tekstu ciągłego), dwie korekty językowe DA-06 odczytane. Pokrycie DK-01 53/53 teorii i 24/24 przykładów, zakresy tekstu ciągłego przyjęte merytorycznie. [Raport](../../audits/differential_algebra/2026-12-09-DA-05-08-DK-01-local-acceptance.md). Zachowano E3/DG-01; rejestry, manifest, integracja, CI/PDF pozostają otwarte.
+
+
+DA-05–08: przygotowano integrację na aktualnym ITER6 490f9b5415b65fc2d73ae8c44f808356863a602f; manifest i rejestry M/E oraz inwentaryzacja uzgodnione. [Raport](../../audits/differential_algebra/2026-12-09-DA-05-08-integration-preflight.md). Zachowane historyczne odbiory; aktualne CI/PDF otwarte. DA-09–12 następna partia.
