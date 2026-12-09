@@ -260,3 +260,6 @@ Rozliczono §4 Błockiego, AZ1-01/02/05 oraz AM2-39/40. Cztery sekcje: wersja C�
 
 ### 09.12.2026 — AZ1-06, szkic sekcji 1–2
 Zapisano wersję Greena dla koła, rozcinanie odcinków i trójkątów, cykl współliniowy oraz dowód Cauchy'ego–Goursata bez ciągłości pochodnej. Tworzenie 2/4 sekcji, 6 etykiet i statyczna kontrola odsyłaczy. Raport audits/complex_analysis_i/2026-12-09-AZ1-06-draft-01.md. Bez aktywacji, audytów formalnych i CI. Następnie punkt wyjątkowy i funkcje pierwotne na obszarach gwiaździstych.
+
+### 09.12.2026 — AZ1-06, ukończenie szkicu
+Zapisano sekcje 3–4: punkt wyjątkowy (wszystkie położenia względem trójkąta), kryterium trójkątów na obszarze gwiaździstym i lokalne pierwotne. Tworzenie 4/4, 10 etykiet i statyczna kontrola odsyłaczy. Raport audits/complex_analysis_i/2026-12-09-AZ1-06-draft-02.md. Bez nowych przykładów, aktywacji, CI i formalnych awansów. Następnie audyt naprawczy sekcji 1–2.
