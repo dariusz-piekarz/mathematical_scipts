@@ -277,3 +277,6 @@ Odczytano 17 jednostek (5 dowodów, 3 przykłady, 5 definicji, 1 fakt, 3 akapity
 
 ## AT-35 — audyt naprawczy sekcji 7 (09.12.2026)
 19 jednostek, 3 dowody, blob 9d48f6d5e3823d55f57eace1e173072b88434b9b. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-repair-section-07.md). Naprawiono stosowalność sfer reprezentacji i zawieszenia w CW, definicję uniwersum, gradację, dokładność i typy homotopijnych funktorów Mackeya. Odczytano wskazane strony Greenleesa–Maya i Hilla. Audyt naprawczy 7/7 sekcji; dodatkowe źródła i pełny globalny skan nadal otwarte. Bez CI i formalnych odbiorów. Następnie pierwsza stabilizacja teorii sekcji 1–2, z kontrolą nowych odsyłaczy i źródeł.
+
+## AT-35 — pierwsza stabilizacja teorii sekcji 1–2 (09.12.2026)
+Pierwszy czysty odczyt 14/14 jednostek teorii tej partii (5/5 dowodów), 2/7 sekcji. Blob 9d48f6d5e3823d55f57eace1e173072b88434b9b, TeX niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-stabilization-01-sections-01-02.md). R3/S3 sprawdzone osobno, zależności zgodne, źródła May ponownie potwierdzone. Przykłady pozostają w osobnej ścieżce 1+1. Bez formalnych odbiorów i CI. Następnie pierwsza stabilizacja sekcji 3–4.
