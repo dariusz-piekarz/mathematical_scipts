@@ -281,3 +281,6 @@ Docelowy odczyt dwóch zmienionych dowodów PASS, zachowano pozostałe 17. Druga
 
 ### 09.12.2026 — AZ1-06, aktywacja na gałęzi AZ I
 Aktywny rozdział piąty, ID AZ1-06, dokładny blob 68c16ad379255f512c872928efc2983a196a2b26. Katalog i książka zgodne, test ch06 i workflow rozszerzone, kontrola AUX numeru 5 i zachowany numer 4. Raport audits/complex_analysis_i/2026-12-09-AZ1-06-activation-01.md. Szkic zachowany do odbioru technicznego; rejestry tylko proponowane, bez formalnego E3/DG-01/DK-01. CI/PDF i wykonawcze testy otwarte, bez zmian ITER6.
+
+### 09.12.2026 — AZ1-08, przegląd materiałowy
+Rozliczono §5 i tw. 6.1 Błockiego oraz zależności AZ1-02/05/06. Cztery sekcje: lokalny wzór na kole, całki z jądrem i pochodne wszystkich rzędów, wartość średnia i oszacowania, Morera. Bez AZ1-07, analityczności, Liouville'a i późniejszych osobliwości w dowodach. Raport audits/complex_analysis_i/2026-12-09-AZ1-08-material-review-01.md. Tworzenie 0/4; archiwa otwarte. CI AZ1-06 48261329067 zakończony success, odbiór artefaktu/PDF otwarty. Następnie odbiór PDF i szkic sekcji 1–2.
