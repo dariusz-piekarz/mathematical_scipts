@@ -329,3 +329,6 @@ Przejrzano 10 grup; uściślono konwencję potęgi zerowej, typ współczynnikó
 
 ### 09.12.2026 — AZ1-09, audyt naprawczy sekcji 3–4
 Przejrzano 12 grup (łącznie 22). Uściślono rozkład, krotność, składowe spójne, zwartość zbioru zer, lokalną postać i różnowartościowość. Usunięto duplikację dowodu liczby pierwiastków z AM1-19. Raport audits/complex_analysis_i/2026-12-09-AZ1-09-repair-02.md. Audyt naprawczy 4/4; sekcje 1–2 identyczne. Statyka PASS. Bez CI, aktywacji i formalnych awansów. Następnie pierwsza czysta stabilizacja 22 grup teorii.
+
+### 09.12.2026 — AZ1-09, pierwsza stabilizacja teorii
+Pierwszy czysty odczyt 22/22, R3/S3 PASS na blobie f19902d8567bb532817c8e7b965e4466107565d5. 17 etykiet, 14 dowodów, 63 wystąpienia odsyłaczy sprawdzone statycznie. Osiem zależności zgodnych z audytem naprawczym, trzy zewnętrzne zgodne z ITER6. Raport audits/complex_analysis_i/2026-12-09-AZ1-09-stabilization-01.md. TeX niezmieniony. Bez CI, aktywacji i formalnych awansów, pełne archiwa i resolver otwarte. Następnie druga stabilizacja 22 grup.
