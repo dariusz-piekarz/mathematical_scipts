@@ -679,3 +679,6 @@ Szkic `drafts/pl/lie_algebras/22-zespolenie-i-formy-rzeczywiste.tex`: 2/5 grup, 
 
 ### LIE-22 — tworzenie grupy 3 (09.12.2026)
 Szkic: 3/5 grup, 16 jednostek etykietowanych; dodano zgodność form Killinga, półprostotę, ideały stabilne, orbity prostych ideałów, alternatywę dla prostoty rzeczywistej i ograniczenie skalarów. Grupy 1–2 bez zmian. R3/S3 podczas pisania. Raport `audits/lie_algebras/2026-12-09-LIE-22-construction-part-02.md`. Unikatowość etykiet i zagnieżdżenie środowisk PASS. Bez aktywacji, audytów formalnych, CI/PDF/P2 i E3/DG-01. Następnie grupa 4 — forma rozszczepiona z prezentacji Serre'a.
+
+### LIE-22 — tworzenie grupy 4 (09.12.2026)
+Szkic: 4/5 grup, 19 jednostek etykietowanych; definicja formy rozszczepionej, rzeczywisty rozkład korzeniowy, istnienie przez prezentację Serre'a. Jednoznaczność sprzężenia przy ustalonych generatorach, bez dodatkowego twierdzenia o klasyfikacji. Grupy 1–3 bez zmian. R3/S3 podczas pisania. Raport `audits/lie_algebras/2026-12-09-LIE-22-construction-part-03.md`. Unikatowość etykiet i zagnieżdżenie środowisk PASS. Bez aktywacji, audytów formalnych, CI/PDF/P2 i E3/DG-01. Następnie grupa 5 — forma zwarta.
