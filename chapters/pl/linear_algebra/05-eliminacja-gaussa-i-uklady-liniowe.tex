@@ -32,7 +32,8 @@ Definicją~\ref{def:lin4-macierz}.
 Niech \(m,n\in\mathbb N_0\) i
 \(A\in\operatorname{Mat}_{m\times n}(K)\).
 \emph{Elementarną operacją na wierszach} nazywamy
-jedno z następujących przekształceń:
+jedno z następujących przekształceń, gdzie \(R_i\) oznacza
+\(i\)-ty wiersz aktualnej macierzy:
 \begin{enumerate}[label=(\roman*)]
 \item zamianę miejscami dwóch różnych wierszy
 \(R_i\leftrightarrow R_j\), \(i\ne j\);
@@ -46,7 +47,7 @@ czyli \(R_i\leftarrow R_i+\lambda R_j\), gdzie
 W każdym przypadku indeksy wierszy należą do
 \(\{1,\ldots,m\}\). Dla \(m=0\) nie ma
 żadnej operacji do wykonania.
-Dwie macierze tego samego rozmiaru nazywamy
+Dwie macierze \(A,B\in\operatorname{Mat}_{m\times n}(K)\) nazywamy
 \emph{wierszowo równoważnymi}, gdy jedną można
 otrzymać z drugiej przez skończony ciąg
 operacji elementarnych, także ciąg pusty.
@@ -129,9 +130,8 @@ macierzy rozszerzonej, a nie jedynie na \(A\).
 \begin{wniosek}[Równoważne układy liniowe]
 \label{cor:lin5-rownowazne-uklady}
 Niech \(A\in\operatorname{Mat}_{m\times n}(K)\),
-\(b\in K^m\), a \(P\) będzie odwracalną
-macierzą rozmiaru \(m\times m\).
-Wtedy układy \(Ax=b\) i \(PAx=Pb\)
+\(b\in K^m\), a \(P\in\operatorname{Mat}_{m\times m}(K)\) będzie odwracalna.
+Wtedy układy \(Ax=b\) i \(PAx=Pb\) z niewiadomą \(x\in K^n\)
 mają dokładnie ten sam zbiór rozwiązań.
 W szczególności można wykonywać te same
 operacje elementarne na wierszach macierzy
@@ -149,7 +149,8 @@ macierz elementarną z lewej strony.
 
 \begin{uwaga}[Czego nie zachowują operacje wierszowe?]
 \label{rem:lin5-obraz-wiersze}
-Jeżeli \(B=PA\) i \(P\) jest odwracalna,
+Niech \(A,B\in\operatorname{Mat}_{m\times n}(K)\).
+Jeżeli \(B=PA\) dla odwracalnej \(P\in\operatorname{Mat}_{m\times m}(K)\),
 to dla \(x\in K^n\) równość \(Bx=0\)
 jest równoważna \(PAx=0\), a po pomnożeniu
 przez \(P^{-1}\) — równości \(Ax=0\).
@@ -158,14 +159,14 @@ Stąd \(\ker B=\ker A\). Ponadto
  \operatorname{im}B
  =\{PAx:x\in K^n\}=P(\operatorname{im}A).
 \]
-Ograniczenie \(P\) do \(\operatorname{im}A\)
+Ograniczenie \(L_P\colon K^m\to K^m,\ y\mapsto Py\), do \(\operatorname{im}A\)
 jest izomorfizmem na \(\operatorname{im}B\),
 z odwrotnością daną przez ograniczenie \(P^{-1}\).
 W szczególności \(\operatorname{rk}B=\operatorname{rk}A\),
 ale obrazy \(A\) i \(B\) nie muszą być
 identycznymi podprzestrzeniami \(K^m\).
 Na przykład dla
-\(A=(1,0)^{\mathsf T}\) i \(B=(0,1)^{\mathsf T}\)
+\(A=(1,0)^{\mathsf T}\) i \(B=(0,1)^{\mathsf T}\) w \(\operatorname{Mat}_{2\times1}(K)\)
 zamiana wierszy zachowuje rząd \(1\),
 lecz zmienia obraz.
 \end{uwaga}
@@ -211,7 +212,8 @@ Można je otrzymać skończoną liczbą
 elementarnych operacji na wierszach.
 \end{twierdzenie}
 \begin{proof}
-Podamy algorytm wraz z uzasadnieniem.
+Podamy algorytm wraz z uzasadnieniem. Przez \(a_{ij}\)
+oznaczamy w każdym kroku wyrazy aktualnej macierzy.
 Ustawiamy numer aktualnego wiersza \(r=1\)
 i przeglądamy kolumny \(j=1,\ldots,n\)
 w rosnącej kolejności. Jeżeli \(r>m\),
@@ -219,7 +221,7 @@ kończymy; dalsze kolumny nie mogą
 dostarczyć nowych wierszy niezerowych.
 
 W rozpatrywanej kolumnie \(j\) szukamy
-wiersza \(k\geq r\) z niezerowym wyrazem
+wiersza \(k\in\{r,\ldots,m\}\) z niezerowym wyrazem
 w tej kolumnie. Gdy takiego wiersza nie ma,
 przechodzimy do następnej kolumny.
 Gdy istnieje, zamieniamy wiersze \(k\) i \(r\)
@@ -227,14 +229,12 @@ Gdy istnieje, zamieniamy wiersze \(k\) i \(r\)
 Element \(a_{rj}\) jest teraz niezerowy,
 więc wolno pomnożyć wiersz \(r\)
 przez \(a_{rj}^{-1}\), uzyskując jedynkę.
-Od każdego wiersza \(i>r\) odejmujemy
-\(a_{ij}\) razy nowy wiersz \(r\);
+Dla każdego \(i\in\{r+1,\ldots,m\}\) odczytujemy aktualne \(a_{ij}\)
+i odejmujemy od wiersza \(i\) ten skalar razy nowy wiersz \(r\);
 zerujemy zatem wszystkie wyrazy pod pivotem.
-Zwiększamy \(r\) o \(1\).
-
 Po wybraniu pivotu w kolumnie \(j\)
-wszystkie wiersze poniżej \(r\) mają zera
-w kolumnach wcześniej wybranych:
+wszystkie wiersze o indeksach większych niż aktualne \(r\) mają zera
+w kolumnie \(j\) i w kolumnach wcześniej wybranych:
 były tam wyzerowane podczas poprzednich
 etapów, a kombinacje tych wierszy
 nie wprowadzają nowych niezerowych wyrazów.
@@ -242,6 +242,7 @@ Jeżeli pewną kolumnę pominięto z powodu
 samych zer pod aktualnym wierszem,
 kolejne operacje na tych niższych wierszach
 również zachowują w tej kolumnie zera.
+Po wykonaniu kroku z pivotem zwiększamy \(r\) o \(1\).
 Stąd kolejne wybrane pivoty występują
 w ściśle rosnących kolumnach,
 a wiersze niewybrane, jeśli pozostały,
@@ -343,11 +344,11 @@ W szczególności liczba pivotów nie zależy
 od wyborów wykonanych w algorytmie.
 \end{twierdzenie}
 \begin{proof}
-Niech \(p_1<\cdots<p_r\) będą indeksami
-kolumn elementów wiodących.
-W układzie jednorodnym \(Ux=0\)
-pozostałe \(n-r\) współrzędnych, tj.
-\(x_j\) dla \(j\notin\{p_1,\ldots,p_r\}\),
+Niech \(p_1<\cdots<p_r\) będą indeksami kolumn elementów wiodących,
+po jednym dla każdego \(i\in\{1,\ldots,r\}\).
+Oznaczmy \(J=\{1,\ldots,n\}\setminus\{p_1,\ldots,p_r\}\).
+W układzie jednorodnym \(Ux=0\) z niewiadomą \(x\in K^n\)
+pozostałe \(n-r\) współrzędnych, tj. \(x_j\) dla \(j\in J\),
 nazywamy \emph{zmiennymi swobodnymi}
 i można je wybrać dowolnie. Rzeczywiście,
 w wierszu \(i\) wszystkie wyrazy przed
@@ -367,9 +368,9 @@ Otrzymujemy jedyne rozwiązanie o zadanych
 współrzędnych swobodnych; wiersze zerowe
 nie nakładają dodatkowych warunków.
 
-Rzut z \(\ker U\) na kolumnę \(n-r\)
-współrzędnych swobodnych jest liniową
-bijekcją na \(K^{n-r}\):
+Uporządkujmy \(J=\{j_1<\cdots<j_{n-r}\}\).
+Rzut \(\ker U\to K^{n-r}\), \(x\mapsto(x_{j_1},\ldots,x_{j_{n-r}})^{\mathsf T}\),
+jest liniową bijekcją:
 istnienie i jednoznaczność wynika
 z opisanego podstawiania wstecz,
 a liniowość z liniowości rzutu.
@@ -430,16 +431,16 @@ Niech \(m,n\in\mathbb N_0\),
 oraz \(b\in K^m\).
 Następujące warunki są równoważne:
 \begin{enumerate}[label=(\roman*)]
-\item układ \(Ax=b\) ma rozwiązanie;
+\item układ \(Ax=b\) ma rozwiązanie \(x\in K^n\);
 \item \(b\in\operatorname{im}A\);
 \item \(\operatorname{rk}A=\operatorname{rk}[A\mid b]\);
 \item po sprowadzeniu \([A\mid b]\) do postaci
 schodkowej nie występuje wiersz
-\((0,\ldots,0\mid\beta)\) z \(\beta\ne0_K\).
+\((0,\ldots,0\mid\beta)\) z \(\beta\in K\setminus\{0_K\}\).
 \end{enumerate}
 Jeżeli układ jest zgodny i
 \(r=\operatorname{rk}A\), to jego zbiór rozwiązań
-jest warstwą podprzestrzeni wymiaru \(n-r\).
+jest warstwą w \(K^n\) podprzestrzeni \(\ker A\) wymiaru \(n-r\).
 \end{twierdzenie}
 \begin{proof}
 Równoważność (i) i (ii) jest
@@ -472,8 +473,8 @@ a podstawianie wstecz, z dowolnym wyborem
 zmiennych swobodnych, wyznacza rozwiązanie.
 Równoważne są więc (i) i (iv).
 
-Dla zgodnego układu rozwiązania mają
-postać \(x_0+\ker A\) na mocy
+Dla zgodnego układu ustalmy jedno rozwiązanie \(x_0\in K^n\).
+Wszystkie rozwiązania mają postać \(x_0+\ker A\) na mocy
 Twierdzenia~\ref{thm:lin4-zbior-rozwiazan},
 a wymiar \(\ker A\) wynosi \(n-r\)
 na mocy Twierdzenia~\ref{thm:lin5-rzad-pivoty}.
@@ -484,9 +485,11 @@ nie jest podprzestrzenią \(K^n\): nie zawiera
 
 \begin{przyklad}[Układ zgodny i niezgodny]
 \label{prz:lin5-uklad-rozszerzony}
-Rozpatrzmy macierz \(A\) z
+Ustalmy \(K=\mathbb R\). Rozpatrzmy macierz
+\(A\in\operatorname{Mat}_{3\times4}(\mathbb R)\) z
 Przykładu~\ref{prz:lin5-pierwsza-eliminacja}
-i \(b=(3,7,4)^{\mathsf T}\in\mathbb R^3\).
+i układ \(Ax=b\) z niewiadomą \(x\in\mathbb R^4\)
+oraz \(b=(3,7,4)^{\mathsf T}\in\mathbb R^3\).
 Wykonując kolejno
 \(R_2\leftarrow R_2-2R_1\),
 \(R_3\leftarrow R_3-R_1\),
@@ -528,7 +531,7 @@ Stąd wszystkie rozwiązania mają postać
 Liczba zmiennych swobodnych jest równa
 \(4-\operatorname{rk}A=2\).
 Jeśli zamiast \(b\) weźmiemy
-\(b'=(3,7,5)^{\mathsf T}\),
+\(b'=(3,7,5)^{\mathsf T}\in\mathbb R^3\),
 te same pierwsze trzy operacje wytwarzają
 wiersz \((0,0,0,0\mid1)\).
 Układ \(Ax=b'\) nie ma rozwiązania;
@@ -547,37 +550,39 @@ Niech \(m,n\in\mathbb N_0\) i
 Niech \(R\) będzie postacią schodkową
 zredukowaną \(A\), a
 \(p_1<\cdots<p_r\) jej kolumnami bazowymi.
-Dla każdej kolumny swobodnej
-\(f\notin\{p_1,\ldots,p_r\}\)
+Niech \(J=\{1,\ldots,n\}\setminus\{p_1,\ldots,p_r\}\)
+będzie zbiorem indeksów kolumn swobodnych.
+Dla każdego \(f\in J\)
 definiujemy \(v^{(f)}\in K^n\) przez warunki
 \[
 \begin{aligned}
  v^{(f)}_f&=1_K,\\
  v^{(f)}_{p_i}&=-R_{if}\quad(1\leq i\leq r),\\
  v^{(f)}_g&=0_K
- \quad\text{dla każdej swobodnej }g\ne f.
+ \quad(g\in J\setminus\{f\}).
 \end{aligned}
 \]
-Wówczas rodzina \(\bigl(v^{(f)}\bigr)_f\)
+Wówczas rodzina \(\bigl(v^{(f)}\bigr)_{f\in J}\)
 stanowi bazę \(\ker A\).
 \end{twierdzenie}
 \begin{proof}
-Wiersz \(i\) macierzy \(R\) daje równanie
+Dla \(1\leq i\leq r\) wiersz \(i\) macierzy \(R\) daje równanie
 \[
  x_{p_i}+
- \sum_{f\ \text{swobodna}}R_{if}x_f=0_K,
+ \sum_{f\in J}R_{if}x_f=0_K,
 \]
 ponieważ w pozostałych kolumnach bazowych
-ma same zera. Wektor \(v^{(f)}\)
+ma same zera. Dla każdego \(f\in J\) wektor \(v^{(f)}\)
 spełnia każde z tych równań,
 zatem należy do \(\ker R=\ker A\).
 
 Dla dowolnego \(x\in\ker A\)
 porównanie wszystkich współrzędnych
 swobodnych i powyższe równania dają
-\(x=\sum_f x_fv^{(f)}\),
+\(x=\sum_{f\in J} x_fv^{(f)}\),
 czyli rodzina rozpina jądro.
-Jeśli \(\sum_f\lambda_fv^{(f)}=0\),
+Jeśli dla \(\lambda_f\in K\), \(f\in J\), zachodzi
+\(\sum_{f\in J}\lambda_fv^{(f)}=0_{K^n}\),
 to współrzędna swobodna o indeksie \(f\)
 wynosi \(\lambda_f\), więc wszystkie
 współczynniki są zerowe. Rodzina jest
@@ -602,16 +607,16 @@ obrazu \(A\) jako podprzestrzeni \(K^m\).
 \end{twierdzenie}
 \begin{proof}
 Z odwracalności operacji elementarnych
-istnieje odwracalna macierz \(P\)
+istnieje odwracalna macierz \(P\in\operatorname{Mat}_{m\times m}(K)\)
 taka, że \(R=PA\).
 Kolumny \(R\) o indeksach \(p_i\)
 są odpowiednio wektorami
-\(e_i\in K^m\), \(1\leq i\leq r\).
+\(e_i\in K^m\) bazy standardowej, \(1\leq i\leq r\).
 Są więc liniowo niezależne.
 
-Dla dowolnej macierzy \(M\) oznaczmy
-przez \(M_{\bullet j}\) jej \(j\)-tą kolumnę.
-Każda inna kolumna \(R\) ma niezerowe
+Dla \(M\in\operatorname{Mat}_{a\times b}(K)\), \(a,b\in\mathbb N_0\),
+oznaczmy przez \(M_{\bullet j}\in K^a\) jej \(j\)-tą kolumnę (\(1\leq j\leq b\)).
+Każda kolumna \(R\) o indeksie \(j\in\{1,\ldots,n\}\) ma niezerowe
 współrzędne co najwyżej w pierwszych
 \(r\) wierszach i jest kombinacją
 tych kolumn bazowych:
@@ -631,11 +636,11 @@ i obraz jest zerowy.
 
 \begin{przyklad}[Jądro i obraz z jednego rachunku]
 \label{prz:lin5-bazy}
-Dla macierzy \(A\) z
+Nad \(K=\mathbb R\) dla macierzy \(A\in\operatorname{Mat}_{3\times4}(\mathbb R)\) z
 Przykładu~\ref{prz:lin5-pierwsza-eliminacja}
 postać zredukowana ma kolumny bazowe
 \(1,3\), a kolumny swobodne \(2,4\).
-Z równań \(x_1+2x_2-x_4=0\)
+Dla \(x\in\ker A\subseteq\mathbb R^4\) z równań \(x_1+2x_2-x_4=0\)
 oraz \(x_3+x_4=0\) otrzymujemy
 \(x_1=-2x_2+x_4\), \(x_3=-x_4\).
 Wstawiając kolejno \((x_2,x_4)=(1,0)\)
@@ -648,7 +653,7 @@ Twierdzenia~\ref{thm:lin5-baza-jadra} bazę jądra
  \right\}.
 \]
 Na mocy Twierdzenia~\ref{thm:lin5-baza-obrazu}
-bazę obrazu tworzą \emph{pierwsza i trzecia
+bazę obrazu \(\operatorname{im}A\subseteq\mathbb R^3\) tworzą \emph{pierwsza i trzecia
 kolumna pierwotnej macierzy}:
 \[
  \left\{
@@ -656,7 +661,7 @@ kolumna pierwotnej macierzy}:
  \begin{pmatrix}1\\3\\2\end{pmatrix}
  \right\}.
 \]
-Są one niezależne, bo równanie
+Są one niezależne, bo dla \(\alpha,\beta\in\mathbb R\) równanie
 \(\alpha(1,2,1)+\beta(1,3,2)=0\)
 daje z pierwszej współrzędnej
 \(\alpha=-\beta\), a z drugiej
@@ -684,8 +689,9 @@ postać schodkową zredukowaną.
 \begin{proof}
 Istnienie wynika z
 Twierdzenia~\ref{thm:lin5-gauss}.
-Niech \(R,S\) będą dwiema zredukowanymi
-postaciami macierzy \(A\).
+Niech \(R,S\in\operatorname{Mat}_{m\times n}(K)\) będą dwiema
+postaciami schodkowymi zredukowanymi wierszowo równoważnymi z \(A\).
+Wiersze utożsamiamy z krotkami w \(K^n\).
 Operacje wierszowe nie zmieniają
 przestrzeni rozpiętej przez wiersze:
 każdy nowy wiersz jest kombinacją starych,
@@ -695,11 +701,11 @@ mają tę samą przestrzeń wierszy \(H\subseteq K^n\).
 
 Załóżmy, że niezerowe wiersze \(R\)
 mają pierwsze niezerowe wyrazy w kolumnach
-\(p_1<\cdots<p_r\). Dla niezerowej
-kombinacji wierszy \(R\) pierwszy
-niezerowy wyraz leży w jednej z kolumn
-\(p_i\). Rzeczywiście, wybieramy
-najmniejszy indeks \(i\), przy którym
+\(p_1<\cdots<p_r\). Niech \(h\in H\setminus\{0\}\).
+Zapiszmy \(h\) jako kombinację niezerowych wierszy \(R\)
+ze współczynnikami w \(K\), nie wszystkimi zerowymi.
+Pierwszy niezerowy wyraz \(h\) leży w jednej z kolumn \(p_i\):
+wybieramy najmniejszy indeks \(i\in\{1,\ldots,r\}\), przy którym
 współczynnik wiersza jest niezerowy.
 W kolumnach wcześniejszych niż \(p_i\)
 wszystkie użyte wiersze mają zera,
@@ -716,9 +722,9 @@ Jest on określony samą przestrzenią \(H\),
 dlatego macierz \(S\) ma te same
 indeksy kolumn bazowych.
 
-Niech \(u_i\) będzie \(i\)-tym niezerowym
+Dla \(i\in\{1,\ldots,r\}\) niech \(u_i\) będzie \(i\)-tym niezerowym
 wierszem \(R\), a \(v_i\) takim wierszem \(S\).
-Ponieważ obie macierze są zredukowane,
+Ponieważ obie macierze są zredukowane, dla \(j\in\{1,\ldots,r\}\)
 \((u_i)_{p_j}=(v_i)_{p_j}\)
 wynosi \(1_K\) dla \(j=i\)
 i \(0_K\) dla \(j\ne i\).
@@ -750,8 +756,8 @@ do drugiej przez skończony ciąg operacji.
 \label{thm:lin5-gauss-jordan-odwrotnosc}
 Niech \(n\in\mathbb N_0\) i
 \(A\in\operatorname{Mat}_{n\times n}(K)\).
-Wykonujmy te same elementarne operacje
-na obu blokach macierzy \([A\mid I_n]\),
+Wykonajmy skończony ciąg elementarnych operacji na całej
+macierzy \([A\mid I_n]\), a więc te same operacje na obu blokach,
 tak aby lewy blok uzyskał postać
 schodkową zredukowaną \(R\).
 Wówczas \(R=I_n\) dokładnie wtedy,
@@ -760,9 +766,12 @@ prawy blok końcowej macierzy jest równy
 \(A^{-1}\).
 \end{twierdzenie}
 \begin{proof}
-Łącznie wszystkie operacje odpowiadają
-mnożeniu z lewej strony przez pewną
-odwracalną macierz \(P\).
+Niech \(P\in\operatorname{Mat}_{n\times n}(K)\) będzie iloczynem
+macierzy elementarnych odpowiadających kolejnym operacjom
+(w kolejności ich mnożenia z lewej strony).
+Przy pustym ciągu przyjmujemy \(P=I_n\).
+Macierz \(P\) jest odwracalna, a wszystkie operacje łącznie
+odpowiadają mnożeniu z lewej strony przez \(P\).
 Wynikiem jest więc \([PA\mid P]\),
 gdzie \(R=PA\).
 Jeśli \(A\) jest odwracalna,
