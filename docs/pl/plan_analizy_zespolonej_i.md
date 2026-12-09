@@ -347,3 +347,6 @@ CI fe0399b64bb6ed7f8da0c0e60dffc459b20057e9, run 48285787437 PASS; artefakt 1627
 
 ### 09.12.2026 — AZ1-10, przegląd materiałowy
 Rozliczono §6 i §8 Błockiego (tw. 6.2–3, 8.3–4) oraz właścicieli AZ1-03/08/09, GT-03 i odrębny zakres PDE-03. Trzy sekcje: funkcje całkowite i Liouville; maksimum/minimum modułu (w tym wersje brzegowe); odwzorowanie otwarte z lokalnej postaci AZ1-09. ZTA i lokalna odwrotność jedynie odsyłacze, bez powtarzania dowodów. Przydział wyłącznie drafts/pl/complex_analysis_i/10-podstawowe-twierdzenia.tex, tworzenie 0/3. Raport audits/complex_analysis_i/2026-12-09-AZ1-10-material-review-01.md. Pełne archiwa, resolver i formalne odbiory otwarte, bez CI i zmian ITER6. Następnie szkic sekcji 1–2.
+
+### 09.12.2026 — AZ1-10, szkic sekcji 1–2
+Utworzono definicję funkcji całkowitej, Liouville'a, mocną i słabą zasadę maksimum, maksimum/minimum na brzegu i zasadę minimum. ZTA wyłącznie odsyłacz. R3/S3 uwzględniono przy pisaniu; statyka PASS, 8 etykiet, 6 dowodów, 15 wystąpień odsyłaczy. Tworzenie 2/3, raport audits/complex_analysis_i/2026-12-09-AZ1-10-draft-01.md. Bez aktywacji, CI i formalnych awansów. Następnie sekcja 3 — odwzorowania otwarte.
