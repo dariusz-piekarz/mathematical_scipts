@@ -35,6 +35,7 @@ Zasady przyjęte 21 listopada 2026 r. Obowiązują przy opracowywaniu **wszystki
 - W znaczeniu *chart* **nie stosujemy** „karta”, „karty”, „karcie”, „kartę”, „kartą”, „kart”, „kartami”, „kartach” itd. Jedynie zwykłe znaczenia niezwiązane z mapą współrzędnych (np. karty do gry) pozostają bez zmian.
 - Angielskie **mapping** oraz **map** w znaczeniu funkcji między przestrzeniami tłumaczymy jako **odwzorowanie**. Wyraz „mapa” jest zarezerwowany dla *chart*, a nie używany jako ogólny synonim odwzorowania.
 - Zmiany przeprowadzamy kontekstowo, z zachowaniem polskiej gramatyki, definicji matematycznych oraz historycznych etykiet LaTeX; w szczególności nie zmieniamy mechanicznie każdej sylaby „kart” ani nazw \(\backslash\mathrm{label}\) i \(\backslash\mathrm{ref}\).
+- Bramka regresji `chart-terminology.yml` sprawdza zmienione źródła TeX, w tym szkice i archiwa. `python tools/check_chart_terminology.py --self-test` testuje odmianę i konteksty; `--paths` pozwala sprawdzić materiał przed zapisem lub integracją, `--all` uruchamia pełny audyt. Identyfikatory odsyłaczy są wyłączone; przypadki spoza kontekstów geometrycznych wymagają oceny semantycznej.
 - Zasada jest **globalna**, dotyczy wszystkich polskojęzycznych skryptów Biblioteki oraz każdego kolejnego audytu i uzupełnienia.
 
 ## 6. Pierwszy i drugi aksjomat przeliczalności
