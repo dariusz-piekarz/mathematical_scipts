@@ -520,3 +520,6 @@ Ponowne żądanie CI: commit 4b63bb0a6b5c9af26977a850baff53d731daf357, reviewed_
 
 ## AT-36 — sceptyczny odbiór, pierwsza partia (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-36-skeptical-01.md). Sceptyczny odczyt 1–5 i kontrola krzyżowa 6–7; uzupełniono naturalność prawa formalnego (R3) oraz zapowiedź sekcji Lazarda (S3). 54 etykiety, 27 dowodów, 7 sekcji, statyczna kontrola PASS. Potwierdzono 4/9 różnych odsyłaczy zewnętrznych. Następnie lokalny odbiór zmian 3–4, weryfikacja pięciu odsyłaczy AT-31 i domknięcie sceptycznego odczytu 6–7. Bez formalnych awansów, CI i PDF.
+
+## AT-36 — sceptyczny odbiór teorii zamknięty (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-skeptical-02.md). Lokalny odbiór napraw 3–4 PASS; sceptyczny odczyt 6–7 PASS, łącznie 7/7. Odsyłacze zewnętrzne potwierdzone treściowo 9/9, w tym pięć do rozdziału o widmach i kohomologii uogólnionej. Blob 28e7cc8bfc6a146fb11b59d231ecd9544d4b6fc2 niezmieniony; 54 etykiety, 27 dowodów, statyczna kontrola PASS. Bez formalnych awansów, CI i PDF. Następnie inwentaryzacja i odbiór przykładów 1+1 oraz sprawdzenie ich pokrycia materiałowego. Pełny przegląd archiwów pozostaje otwarty.
