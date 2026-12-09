@@ -462,3 +462,7 @@ Ponowne żądanie CI: commit 4b63bb0a6b5c9af26977a850baff53d731daf357, reviewed_
 
 ## AT-36 — szkic sekcji 3–4 (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-36-draft-02.md). Szkic 4/7, 28 etykiet, 14 dowodów. Orientacje zespolone, klasy Cherna, kohomologia produktów CP, granica Milnora, formalne prawa grupowe i ścisłe izomorfizmy. Sekcje 1–2 bez zmian treści. R3/S3 od tworzenia, bez formalnego odbioru. Bez aktywacji i dodatkowych CI. Następnie sekcje 5–6 — pierścień Lazarda, Quillen i współoperacje.
+
+
+## AT-36 — szkic sekcji 5–6 (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-draft-03.md). Szkic 6/7, 42 etykiet, 21 dowodów. Pierścień Lazarda, uniwersalność, gradacja, Quillen, ścisłe izomorfizmy, algebroid Hopfa i współoperacje MU. Sekcje 1–4 bez zmian treści. Zachowano konwencje AT-33, rozdzielono wyniki dowodzone i zewnętrzne. R3/S3 od tworzenia, bez formalnego odbioru. Bez aktywacji i dodatkowych CI. Następnie sekcja 7 — BP, p-typowość i wysokość.
