@@ -326,3 +326,6 @@ Tworzenie 4/4: lokalny rozkład, krotność, identyczność, izolowanie zer, lok
 
 ### 09.12.2026 — AZ1-09, audyt naprawczy sekcji 1–2
 Przejrzano 10 grup; uściślono konwencję potęgi zerowej, typ współczynników, parametryzację przy granicy pod całką, promień nieskończony, niezależność oszacowań, lokalność pochodnych i kryterium różniczki. Raport audits/complex_analysis_i/2026-12-09-AZ1-09-repair-01.md. Audyt naprawczy 2/4, sekcje 3–4 identyczne. Statyka PASS. Bez CI, aktywacji i formalnych awansów. Następnie audyt naprawczy sekcji 3–4.
+
+### 09.12.2026 — AZ1-09, audyt naprawczy sekcji 3–4
+Przejrzano 12 grup (łącznie 22). Uściślono rozkład, krotność, składowe spójne, zwartość zbioru zer, lokalną postać i różnowartościowość. Usunięto duplikację dowodu liczby pierwiastków z AM1-19. Raport audits/complex_analysis_i/2026-12-09-AZ1-09-repair-02.md. Audyt naprawczy 4/4; sekcje 1–2 identyczne. Statyka PASS. Bez CI, aktywacji i formalnych awansów. Następnie pierwsza czysta stabilizacja 22 grup teorii.
