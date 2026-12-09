@@ -611,7 +611,7 @@ Kontrola statyczna wszystkich trzech końcowych źródeł: 124/124 etykiety zach
 Wejście 72e39d435c23417e482e9098b4cd885d34706620, końcowe źródła 79f33449f16e87758e625bca5fca1ddad5b5535e. Wznowienie po przerwaniu zapisu raportu: plan niezmieniony, zmiany równoległe wyłącznie w AM1; bloby AT zgodne. Odczyt AGENTS, standardów, planu i rejestrów; zakres AT-03–04. Wykorzystano wcześniejsze odczyty i raport 46, bez powtarzania odebranych rachunków, E3 ani stabilizacji. Oceny poniżej są lokalnym odbiorem źródłowym DK-01, nie formalnym odnowieniem DG-01 ani odbiorem technicznym.
 
 ### AT-03
-Blob 5ddf6a34da051dc54b95eec5908ec75a47b0aea0 -> 0d9e32a21c87f5f4e3d8f76cef84a17d073f427b (2060 wierszy). Uzupełniono odczyt 1–379, 448–1265, 1288–1495, 1576–1595, 1681–2074 wejścia, pozostałe zakresy pokryte w poprzednich partiach. Wynik według wierszy końcowych:
+Blob 5ddf6a34da051dc54b95eec5908ec75a47b0aea0 -> 0d9e32a21c87f5f4e3d8f76cef84a17d073f427b (2059 wierszy). Uzupełniono odczyt 1–379, 448–1265, 1288–1495, 1576–1595, 1681–2074 wejścia, pozostałe zakresy pokryte w poprzednich partiach. Wynik według wierszy końcowych:
 - 1–62: R3 PASS, S3 PASS; cykl, brzeg i iloraz przed użyciem, torsja i przypomnienie izomorfizmu.
 - 63–218: R3 PASS, S3 PASS; indeksy ciągów, typy rozszczepienia, liniowość i zgodność przekroju, warunek m>=2 w przykładzie.
 - 219–376: R3 PASS, S3 PASS; stopnie, klasy, morfizmy i złożenia stopniowe, zachowanie cykli i brzegów.
@@ -621,7 +621,7 @@ Blob 5ddf6a34da051dc54b95eec5908ec75a47b0aea0 -> 0d9e32a21c87f5f4e3d8f76cef84a17
 - 1258–1482: R3 PASS, S3 PASS; podkompleks, względne grupy, dopełnienia i Hom, typy ilorazów oraz trzy zagnieżdżone kompleksy, zakres filtracji i wniosku.
 - 1483–1581: R3 PASS, S3 PASS; suma i przecięcie stopniowe, znaki w MV, w istniejącym przykładzie jawne podkompleksy i różniczki oraz delta_1. Ostatnie korekty lokalnie odczytane.
 - 1582–1968: R3 PASS, S3 PASS; redukcja modulo m, struktury modułowe, iota w rozszerzeniu skalarów, zapis ułamka tensorowego, ciała bazowe i rozszerzenia, kwantyfikacja torsji i sumy Eulera.
-- 1969–2060: R3 PASS, S3 PASS; lemat pięciu, typy strzałek i zakres indeksów, tekst końcowy.
+- 1968–2059: R3 PASS, S3 PASS; lemat pięciu, typy strzałek i zakres indeksów, tekst końcowy.
 
 ### AT-04
 Blob 42d53c2357a96cfa97325268a2b9afbcabe7a536 -> 2f9c415001ae94d1a5b61d542f3aa7733f178f40 (1778 wierszy). Uzupełniono odczyt wejścia 1–352, 416–498, 619–785, 871–1394, 1481–1679, 1751–1807; pozostałe zakresy z wcześniejszych partii. Wynik według końcowych wierszy:
@@ -632,3 +632,6 @@ Blob 42d53c2357a96cfa97325268a2b9afbcabe7a536 -> 2f9c415001ae94d1a5b61d542f3aa77
 - 1363–1778: R3 PASS, S3 PASS; dołączenie komórek, charakterystyczne odwzorowanie D^0, odróżnienie otwartej komórki od otwartego zbioru w X, grupy podstawowe torusa i RP2, odpowiednie punkty bazowe i znaczenie relacji.
 
 Kontrola statyczna: 117/117 etykiet AT-03/04 zachowane w kolejności, 33 dowody i 19 przykładów, te same środowiska, begin/end PASS, nowe zwykłe odsyłacze wskazują istniejące etykiety, AA-07 sprawdzony punktowo. AT-00–04 lokalne pokrycie źródłowe R3/S3: 5/37 (13,51%); techniczne CI/PDF, resolver, uzgodnienie rejestrów i globalne zależności pozostają otwarte. Brak P2 wykonawczego i pełnego skanu archiwów. Nie podmieniano reviewed_blob historycznych rejestrów. Następnie AT-05–08, bez ponownego otwierania AT-00–04 poza rzeczywistą zmianą zależności.
+
+## AT — DK-01, rozpoczęcie AT-05 (09.12.2026)
+Zakres właściciela AT-05–08 po odbiorze lokalnym AT-00–04; wejście 72af0f2840074531e27d036eb79253313b9a796d. AT-05: 42ddcff91f02a599ad1d6c18f847254cea8a827f -> 801c7e528d6370f05322276fad85dc5a04193af9; odczyt 1–249 wejścia, wprowadzenie i sekcja 1. R3 naprawy: różniczki dla wszystkich stopni, przynależność ścian do K, jawny wzór różniczki w Delta-kompleksie i uzasadnienie kwadratu zero przez wcześniejszy rachunek znaków, przypadek pustego K w H0. S3 naprawy: przestrzeń X, typy łańcuchów, porządek wierzchołków, znak i indeksy, generatory a klasy, graf krawędzi, znaczenie liczb Bettiego. Odczyt zmienionych sformułowań, ostatnie korekty lokalne; nie dodano przykładów. Pokrycie diagnostyczne 235/2045 wierszy aktualnego źródła, pozostałe sekcje niezmienione znakowo (true). Kontrola statyczna etykiet 55/55, begin/end PASS. R3/S3 sekcji 1 wymagają końcowego lokalnego odczytu ostatniego delta; cały AT-05 otwarty. E3/DG-01 historyczne zachowane, brak nowego CI. Następnie AT-05 od sekcji 2 (łańcuchy singularne i niezmienniczość homotopijna), a potem sekcje 3–8. Nie powtarzać odbiorów AT-00–04.
