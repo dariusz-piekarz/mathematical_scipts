@@ -85,3 +85,6 @@ Kontrola wpływu DA-01–04 na DA-05–13: [raport](../../audits/differential_al
 ## Naprawy R3/S3 DA-05–08
 
 DA-01–04 zintegrowane fast-forward na `05be9ceb17eb7afe7971472ef86d4dbd4b0d15d7`; CI/PDF otwarte. DA-05–08: pierwsze celowane poprawki w czterech źródłach, [raport](../../audits/differential_algebra/2026-12-09-DA-05-08-R3-S3-targeted-repair-01.md). Pełne pokrycie i jednorazowa lokalna rewalidacja zmienionych jednostek pozostają otwarte. Bez formalnego awansu i bez powtarzania odebranych audytów. Gałąź robocza.
+
+
+DA-05–08: lokalny odczyt 17 wcześniejszych zamian ujawnił potrzebę drugiej partii napraw, w tym uzupełnienia argumentu w lemacie o śladzie (DA-08). [Raport](../../audits/differential_algebra/2026-12-09-DA-05-08-R3-S3-targeted-repair-02.md). Odbiór po ostatnich poprawkach oraz reszta diagnostyki DK-01 otwarte; bez pełnego ponawiania E3/DG-01.
