@@ -179,7 +179,10 @@ class EisensteinCyclotomicInterface(unittest.TestCase):
                 for z in re.findall(
                     r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}",
                     all_sources[f])]
-        self.assertEqual(len(refs), 24)
+        # AA-11 now explicitly identifies the multivariable polynomial ring.
+        self.assertEqual(len(refs), 25)
+        self.assertIn("aa:def:multi-polynomial", re.findall(
+            r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", all_sources[focus[0]]))
         self.assertEqual(set(refs) - set(labels), set())
         for label in (
             "aa:tw:eisenstein", "aa:prz:x4plus1",

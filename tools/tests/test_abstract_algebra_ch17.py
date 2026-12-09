@@ -64,7 +64,10 @@ class AA17Regression(unittest.TestCase):
         self.assertEqual(TEXT.count(r"\end{przyklad}"),4)
 
     def test_03_refs(self):
-        self.assertEqual(len(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}",TEXT)),11)
+        refs = re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", TEXT)
+        self.assertEqual(len(refs), 12)
+        # Both applications: classification over Z and the torsion definition.
+        self.assertEqual(refs.count("aa:tw:pid-structure"), 2)
 
     def test_04_general_pid_smith(self):
         self.assertIn("odwracalne zmiany baz",TEXT)

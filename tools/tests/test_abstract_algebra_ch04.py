@@ -219,7 +219,18 @@ class SylowAudit(unittest.TestCase):
         assert_files=[WD/'01-grupy-podgrupy-i-grupy-cykliczne.tex',WD/'02-warstwy-lagrange-euler-i-grupy-ilorazowe.tex',WD/'03-dzialania-grup-orbity-i-rownanie-klas.tex',CH4]
         all_labels=set().union(*(set(re.findall(r'\\label\{([^}]+)\}',f.read_text())) for f in assert_files))
         refs=set(re.findall(r'\\(?:ref|eqref|pageref|autoref|nameref)\{([^}]+)\}',s))
-        self.assertTrue(refs<=all_labels,repr(refs-all_labels))
+        # The local polynomial-ring construction and simple-group definition
+        # explicitly point forward to their canonical treatments.
+        forward = {
+            '05-szeregi-podnormalne-rozwiazalnosc-i-nilpotentnosc.tex': {'aa:def:prosta'},
+            '11-pierscienie-wielomianow-i-kryteria-nierozkladalnosci.tex': {
+                'aa:def:poly-ring', 'aa:lem:poly-ring-axioms'},
+        }
+        self.assertEqual(refs - all_labels, set().union(*forward.values()))
+        for filename, targets in forward.items():
+            owned = re.findall(r'\\label\{([^}]+)\}', (WD / filename).read_text(encoding='utf-8'))
+            for target in targets:
+                self.assertEqual(owned.count(target), 1, target)
 
 def is_prime_power(n,p):
     if n<1:return False

@@ -53,7 +53,7 @@ class SourceIntegrity(unittest.TestCase):
             self.assertIn(term,text)
     def test_gaussian_ramification(self):
         text=source_text()
-        for term in ['aa:prz:integral-gaussian-two',r'(2)=\mathfrak q^2',
+        for term in ['aa:prz:integral-gaussian-two',r'(2)B=\mathfrak q^2',
                      r'\varepsilon^2=0',r'\mathbb F_2[T]/((T+1)^2)']:
             self.assertIn(term,text)
     def test_no_circular_dependency_dimension(self):

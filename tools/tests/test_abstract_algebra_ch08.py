@@ -19,7 +19,16 @@ class Chapter08(unittest.TestCase):
     def test_internal_references(self):
         labels = set(re.findall(r"\\label\{([^}]+)\}", TEXT))
         refs = set(re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^}]+)\}", TEXT))
-        self.assertTrue(refs <= labels, refs - labels)
+        # The Z-module treatment remains self-contained; these two references
+        # lead to the general module and tensor-product constructions.
+        external = {
+            "16-moduly-homomorfizmy-ciagi-dokladne-i-moduly-rzutowe.tex": "aa:def:modules-free",
+            "18-iloczyn-tensorowy-modulow-i-jego-wlasnosci.tex": "aa:tw:tensor-universal",
+        }
+        self.assertEqual(refs - labels, set(external.values()))
+        for filename, target in external.items():
+            owner = (ROOT / "chapters/pl/abstract_algebra" / filename).read_text("utf8")
+            self.assertEqual(owner.count(r"\label{" + target + "}"), 1, target)
 
     def test_universal_naturality(self):
         self.assertIn("Izomorfizm jest naturalny", TEXT)

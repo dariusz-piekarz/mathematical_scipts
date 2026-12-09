@@ -44,7 +44,10 @@ class AA02Regression(unittest.TestCase):
         self.assertEqual(len(labels),33)
         self.assertEqual(len(set(labels)),33)
         self.assertTrue(all(l.startswith("aa:") for l in labels))
-        self.assertTrue(set(refs).issubset(all_labels))
+        # AA-02 gives a local ring construction and points forward to AA-09.
+        self.assertEqual(set(refs) - all_labels, {"aa:def:pierscien"})
+        aa09 = (ROOT / "chapters/pl/abstract_algebra/09-pierscienie-idealy-i-homomorfizmy.tex").read_text("utf-8")
+        self.assertEqual(aa09.count(r"\label{aa:def:pierscien}"), 1)
         self.assertEqual(AA02.count(r"\begin{proof}"),23)
         self.assertEqual(AA02.count(r"\end{proof}"),23)
 

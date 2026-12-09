@@ -61,7 +61,9 @@ class AA07Regression(unittest.TestCase):
     def test_02_internal_references(self):
         ls=set(re.findall(r"\\label\{([^}]+)\}",SRC))
         rs=set(re.findall(r"\\(?:ref|eqref|autoref|pageref|nameref)\{([^}]+)\}",SRC))
-        self.assertEqual(rs-ls, {"aa:def:finite-multiset"})
+        self.assertEqual(rs-ls, {"aa:def:finite-multiset", "aa:def:dzialanie"})
+        action_owner = (ROOT/"chapters/pl/abstract_algebra/03-dzialania-grup-orbity-i-rownanie-klas.tex").read_text("utf8")
+        self.assertEqual(action_owner.count(r"\label{aa:def:dzialanie}"), 1)
         prior=(ROOT/"chapters/pl/abstract_algebra/05-szeregi-podnormalne-rozwiazalnosc-i-nilpotentnosc.tex").read_text("utf8")
         self.assertIn(r"\label{aa:def:finite-multiset}",prior)
         self.assertLess(SRC.index(r"\mathrm{SO}(3)=\{"),SRC.index(r"\label{tw:banach-tarski}"))

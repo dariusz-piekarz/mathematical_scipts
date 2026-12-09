@@ -389,7 +389,8 @@ class ReviewIII(unittest.TestCase):
     def test_01_structural_labels(self):
         labels=re.findall(r'\\label\{([^}]+)\}',TEXT)
         refs=re.findall(r'\\(?:ref|eqref)\{([^}]+)\}',TEXT)
-        self.assertEqual((len(labels),len(set(labels)),len(refs)),(20,20,6))
+        self.assertEqual((len(labels),len(set(labels)),len(refs)),(20,20,7))
+        self.assertEqual(refs.count("aa:def:complex-as-pairs"), 2)
         self.assertTrue(set(refs)<=set(labels))
 
     def test_02_structural_proofs(self):

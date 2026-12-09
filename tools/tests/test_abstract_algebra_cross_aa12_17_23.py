@@ -157,7 +157,13 @@ class TraceSmithLocalizationInterface(unittest.TestCase):
         refs=[m for p in focus
               for m in re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}",
                                   sources[p])]
-        self.assertEqual(len(refs),34)
+        # R3/S3 identifies the residue-field map, polynomial ring, and
+        # torsion definition in the example over a domain.
+        self.assertEqual(len(refs),37)
+        local_refs = re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", sources[focus[0]])
+        self.assertIn("aa:tw:localization-residue-field", local_refs)
+        self.assertIn("aa:def:multi-polynomial", local_refs)
+        self.assertEqual(re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", sources[focus[1]]).count("aa:tw:pid-structure"), 2)
         self.assertFalse(set(refs)-set(labels),set(refs)-set(labels))
         for name in ("aa:def:localization","aa:tw:localization-universal",
                      "aa:tw:smith-uniqueness","aa:def:determinantal-ideals",
