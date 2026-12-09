@@ -361,3 +361,6 @@ R3/S3 14/14 grup ostatniej partii (4 formalne, 10 tekstu ciągłego). Łącznie 
 
 ## Globalny audyt AT — etap 30 (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-global-consistency-30.md). AT-25–35: 252 jednostki, łącznie 36/36 źródeł (100% inwentaryzacji), 662 jednostki według wzorców TeX. Macierz D01–D45 (nie 45 błędów). D32–35: stożki, Verdier, Leray, cykle pobliskie/zanikające; D36–39 styki ALG; D40–45 przypomnienia i specjalizacje. Kolejka pierwsza D02/D07/D10–D12, potem D32–D35. D09 oraz międzytomowe DG/KAT/ALG i archiwa pozostają otwarte. Bez zmian TeX i statusów. Następnie realizacja pierwszej partii napraw z lokalnym odbiorem.
+
+## Globalny audyt AT — etap 31 (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-global-consistency-31.md). Wdrożenie D02/D07/D10–D12 w AT-08,09,11,32. Zachowano 169 etykiet, dodano dwie w AT-08. Własność Tor AT-02, ściągalność i ewaluacja AT-03, kohomologia singularna i reguła Leibniza AT-08; lokalne zastosowania zachowane. Kontrola redakcyjna i strukturalna kandydatów pozytywna. Historyczne odbiory zachowane; aktualność czterech blobów, lokalny odczyt po zapisie, właściwa stabilizacja zmienionych dowodów, manifesty, rejestry, CI/PDF otwarte. Następnie lokalny odczyt D02/D07/D10–D12 i kontrola celów, potem D32–D35.
