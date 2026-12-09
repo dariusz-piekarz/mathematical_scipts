@@ -206,3 +206,7 @@ DA-16: pierwsza stabilizacja, partia 02: 11/12 grup czystych, łącznie 16/17. [
 
 
 DA-16: domknięto pierwszą stabilizację 17/17 grup; druga stabilizacja sekcji 1–3 czysta 9/17 grup. [Raport](../../audits/differential_algebra/2026-12-09-DA-16-stabilization-02-part-01.md). TeX bez zmian, blob 802f57a78ffbad94f51fadbb774472b01feaa982, 5/5 zgodnych zależności, R3/S3 PASS w odczytanym zakresie. Następnie druga stabilizacja sekcji 4–5 (8 grup), później sceptyczny odbiór. Bez nowych przykładów, formalnych awansów, CI/PDF i aktywacji; DA-owner zachowany, routing odrębny.
+
+DA-16: odtworzono zapis wyniku drugiej stabilizacji sekcji 4–5 (8/8 PASS) bez ponawiania audytu. [Raport](../../audits/differential_algebra/2026-12-09-DA-16-stabilization-02-part-02.md). Pierwsza i druga stabilizacja 17/17.
+
+DA-16: sceptyczny odbiór teorii 17/17 grup PASS w lokalnym odczycie, R3/S3 osobno PASS, TeX bez zmian, blob `802f57a78ffbad94f51fadbb774472b01feaa982`, zależności 5/5 zgodne. [Raport](../../audits/differential_algebra/2026-12-09-DA-16-skeptical-theory-review.md). Teoria 2+1 merytorycznie zakończona; formalne statusy otwarte, pełny grep archiwów nieukończony. Następnie uzgodnienie propozycji przykładów, odbiór przykładów po zgodzie, rozliczenie DK-01 i preflight integracji. Bez zmian wspólnych rejestrów, aktywacji i CI/PDF. DA-owner zachowany; globalny routing odrębny.
