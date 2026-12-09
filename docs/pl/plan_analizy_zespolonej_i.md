@@ -251,3 +251,9 @@ Aktywny rozdział czwarty z zachowanym ID AZ1-05 i blobem 33a89d47427f9b8eb25141
 
 ### 09.12.2026 — AZ I, odbiór techniczny czterech rozdziałów
 CI 48252272683 PASS, artefakt 16259291514, PDF 34 strony, 83 wewnętrzne cele odsyłaczy poprawne, AZ1-05 numer 4 w AUX i test stabilnego ID PASS. Przegląd renderów wykrył krótki samotny akapit na końcu AZ1-03 (fizyczna strona 26). Wyłącznie podział strony przed zasadniczym twierdzeniem algebry, bez zmiany matematyki. Raport audits/complex_analysis_i/2026-12-09-AZ1-01-05-technical-review-01.md. Końcowy odbiór typografii po rewalidacji; formalne rejestry i centralna integracja nadal otwarte.
+
+### 09.12.2026 — AZ I, końcowy lokalny odbiór techniczny
+CI 48253451794 PASS, artefakt 16259996338; PDF 34 strony, 83/83 cele odsyłaczy, rastry zmienione wyłącznie na stronach 25–26, obie odebrane. Wycofano identyczny szkic AZ1-05 po odbiorze. Raport audits/complex_analysis_i/2026-12-09-AZ1-01-05-technical-final-02.md. Formalne rejestry, archiwa, globalny resolver i integracja pozostają otwarte.
+
+### 09.12.2026 — AZ1-06, przegląd materiałowy
+Rozliczono §4 Błockiego, AZ1-01/02/05 oraz AM2-39/40. Cztery sekcje: wersja C¹ i rozcinanie, Goursat na trójkącie, jeden punkt wyjątkowy, pierwotne na obszarach gwiaździstych i lokalne. Raport audits/complex_analysis_i/2026-12-09-AZ1-06-material-review-01.md. Bez używania wzoru Cauchy'ego, osobliwości usuwalnych ani ciągłości f′. Pełna kontrola archiwów otwarta. Tworzenie 0/4; następnie szkic sekcji 1–2, wyłącznie na gałęzi AZ I.
