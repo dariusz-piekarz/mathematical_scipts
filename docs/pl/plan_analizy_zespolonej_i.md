@@ -479,3 +479,6 @@ Pełny odczyt AZ1-06/08, 22+20 lokalnych zastąpień; jednorazowy odbiór zmieni
 
 ### 09.12.2026 — AZ I, przekrojowa kontrola S3, partia 4
 Pełny odczyt AZ1-09/10, 23+17 lokalnych zastąpień, pojedynczy lokalny odbiór PASS. Jawne typy i konteksty: szeregi, zera i składowe, funkcje pomocnicze, topologie, obszary. Dwa analityczne dowody ZTA zachowane merytorycznie. Etykiety i odsyłacze bez zmian. Bloby a4d65eb2a4b36b2d7c34be313b291b8da818c559, fc45bb597160c6dbfff3f1b79ed2557c43bc3c7c. Raport audits/complex_analysis_i/2026-12-09-AZ1-S3-context-types-04.md. Pokrycie 8/11; aktualny odbiór techniczny otwarty. Bez formalnych awansów i zmian ITER6. Następnie AZ1-11/07.
+
+### 09.12.2026 — AZ I, przekrojowa kontrola S3, partia 5
+Pełny odczyt AZ1-11/07, 19+36 lokalnych zastąpień, pojedynczy lokalny odczyt PASS. Zachowano konwencję dziedzin AZ1-07 i wszystkie hipotezy, rachunki, etykiety, odsyłacze. Bloby d65646d3192f9a5a5396e7f7d8767c84af357ffe, 0d5943891f4f73a96bde6b81d0f84c0c32684ed4, zsynchronizowane szkice. Raport audits/complex_analysis_i/2026-12-09-AZ1-S3-context-types-05.md. Pokrycie 10/11, łącznie 202 zastąpień. Odbiór techniczny otwarty; bez centralnych awansów i zmian ITER6. Następnie szkic AZ1-12 i podsumowanie.
