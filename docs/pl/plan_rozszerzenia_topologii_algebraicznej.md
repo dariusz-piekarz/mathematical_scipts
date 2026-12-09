@@ -490,3 +490,7 @@ Ponowne żądanie CI: commit 4b63bb0a6b5c9af26977a850baff53d731daf357, reviewed_
 
 ## AT-36 — pierwsza stabilizacja, odczyt 1–2 z naprawami (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-36-stabilization-01a.md). 8 celowanych zmian, m.in. transport normalnej przy sklejaniu, klasyfikacja wiązek, metryka i stabilizacja ściągnięcia PT, wymiary sfer przy iloczynie. Nie jest to czysty odbiór sekcji 1–2; odczyt niezmienionych jednostek udokumentowany, naprawy wymagają lokalnego czystego odczytu. Sekcje 3–7 bez zmian. 54/54 etykiety, 27/27 dowodów. Otwarte zależności źródłowe, bez formalnego awansu i CI. Następnie lokalny odbiór napraw 1–2 i pierwsza stabilizacja 3–4.
+
+
+## AT-36 — pierwsza stabilizacja, lokalny odbiór 1–2 i odczyt 3–4 (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-stabilization-01b.md). Pierwszy odczyt 4/7, czysta pierwsza stabilizacja 2/7. Lokalnie potwierdzono poprawki 1–2, odczytano klasyfikację Cnossena 9.2.4. Sekcje 3–4: 8 celowanych zmian, m.in. źródło klas Thoma (Lurie wykł. 5), argument komórkowy wiązki rzutowej, potęgi ideału szeregów i składanie morfizmów. Pozostałe sekcje znakowo niezmienione, 54/54 etykiety i 27/27 dowodów. Bez formalnego odbioru, CI i aktywacji. Następnie lokalny odbiór 3–4 i pierwsza stabilizacja 5–6.
