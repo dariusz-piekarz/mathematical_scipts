@@ -494,3 +494,6 @@ Usunięto wymuszone łamanie przed rysunkiem 3.2 i dopuszczono [!htbp], pozostaw
 
 ### 09.12.2026 — AZ1-12, szkic sekcji 3–4
 Tworzenie 4/6. Transformata Cauchy'ego L¹_c, rozwiązanie dystrybucyjne, ciągłość dla danych ograniczonych, gładkość dla testów, zachowanie poza nośnikiem, holomorficzność dystrybucyjna przez lemat Weyla i wniosek dla funkcji lokalnie całkowalnych. Wykorzystano ogólne wyniki DT-07 zamiast powielania dowodu. Blob 4ad4461771df8e065bb0b5300a72d01d75e6879d, raport audits/complex_analysis_i/2026-12-09-AZ1-12-draft-02.md, statyka 14 etykiet, 11 dowodów, 30 odsyłaczy. Bez aktywacji i formalnych awansów. Następnie sekcje 5–6.
+
+### 09.12.2026 — AZ1-12, szkic sekcji 5–6
+Tworzenie 6/6. Lokalna rozwiązywalność, jądro, lemat Dolbeaulta; Looman–Menchoff z pełnym dowodem prostokątowym, Baire'em i regularnością miary. Wersja z istniejącymi wszędzie pochodnymi. Blob baed4b25f947e24728ae77d56e7cf1288402aff3, raport audits/complex_analysis_i/2026-12-09-AZ1-12-draft-03.md, statyka 22 etykiet, 19 dowodów, 42 odsyłaczy. CI korekty składu AZ1-03 48351809132 success, PDF jeszcze nieodebrany. Bez aktywacji i formalnych awansów. Następnie audyt naprawczy AZ1-12.
