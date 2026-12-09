@@ -503,3 +503,6 @@ Odczyt całych 6 sekcji, 21 etykiet jednostek i 19 dowodów. 31 lokalnych zmian,
 
 ### 09.12.2026 — AZ1-12, pierwsza czysta stabilizacja
 PASS 1/2, R3 21/21, S3 21/21, 19/19 dowodów. Źródło bez zmian (82335b419a849c91613bae086a7d007a291f69df). Ponowny pełny odczyt i weryfikacja metody Loomana–Menchoffa ze źródłem Narasimhana §1.6. 32/32 kwalifikowanych wystąpień (31 celów, 16 plików), 19/19 lokalnych, 22 unikatowe etykiety, środowiska zbilansowane. Raport audits/complex_analysis_i/2026-12-09-AZ1-12-stabilization-01.md. Bez wykonawczego resolvera, kompilacji, formalnych awansów i zmian ITER6. Następnie druga czysta stabilizacja.
+
+### 09.12.2026 — AZ1-12, druga czysta stabilizacja
+PASS 2/2, R3 21/21, S3 21/21, 19/19 dowodów; źródło bez zmian (82335b419a849c91613bae086a7d007a291f69df). Odczyt styków DT-07/01, RTPC-03, PDE-07, GT-11 i AZ1-06; przypadki brzegowe LM oraz lokalna dokładność zweryfikowane. 22 unikatowe etykiety, 19 odsyłaczy lokalnych, 32 kwalifikowane wystąpienia, wcześniejsza weryfikacja celów zachowana. Raport audits/complex_analysis_i/2026-12-09-AZ1-12-stabilization-02.md. Bez kompilacji, aktywacji, formalnych awansów i zmian ITER6. Następnie sceptyczny odbiór 2+1.
