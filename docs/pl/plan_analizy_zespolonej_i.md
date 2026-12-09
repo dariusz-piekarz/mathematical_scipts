@@ -386,3 +386,9 @@ Na polecenie użytkownika zachowano dowód elementarny w AZ1-03, dodano dowody z
 
 ### 09.12.2026 — AZ1-11, tworzenie sekcji 3–4
 Szkic 4/4 sekcji, blob a98f596ffe7f8fc5076bf9b6ccbbba7dc733b449. Hurwitz bez Rouchégo, granice funkcji różnowartościowych, całki Riemanna z parametrem zespolonym i całki niewłaściwe przy jednostajnej kontroli ogonów. Statyka: 10 etykiet, 8 dowodów, 32 wystąpienia odsyłaczy z celami w sprawdzonym zakresie, bez kolizji z dziesięcioma bezpośrednimi zależnościami. Raport audits/complex_analysis_i/2026-12-09-AZ1-11-draft-02.md. Bez aktywacji, kompilacji szkicu i formalnego awansu. Następnie audyt naprawczy sekcji 1–2 AZ1-11 oraz punktowy odbiór nowych jednostek AZ1-10 i PDF. Pełne archiwa, resolver i centralne rejestry otwarte.
+
+### 09.12.2026 — AZ1-10, punktowy odbiór ZTA i PDF
+Pierwszy czysty odczyt pięciu nowych grup R3/S3 5/5, bez zmian bloba 59178ec593ffaa75288aaa78402276d215a3bef4. Nowe jednostki 1/2, sceptyczny odbiór otwarty. CI 48305657033, artefakt 16285881543, PDF 66 stron, 162 odsyłacze, bez wykrytych wad składu, różnice renderów 3, 62–65 i dodana 66. Raport audits/complex_analysis_i/2026-12-09-AZ1-10-zta-targeted-review-01.md. Nie ponawiano wcześniejszych odbiorów.
+
+### 09.12.2026 — AZ1-11, audyt naprawczy sekcji 1–2
+10 grup, dziewięć lokalnych korekt R3/S3; nowy blob f474e126af06cba762be131acc71c335138972fd. Sekcje 3–4 identyczne. Statyka 10 etykiet, 32 odsyłacze, 8 dowodów. Audyt naprawczy 2/4 sekcji, stabilizacje otwarte. Raport audits/complex_analysis_i/2026-12-09-AZ1-11-repair-01.md. Bez aktywacji, nowego CI i zmian ITER6. Następnie audyt naprawczy sekcji 3–4 i drugi odczyt nowych jednostek ZTA.
