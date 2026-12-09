@@ -1142,9 +1142,9 @@ with sync_playwright() as pw:
         }""",[phase,amplitude]),(phase,amplitude)
     host.locator('button').click()
 
-    # AT 17: collapse map on a framed normal disk.
-    source = (ROOT.parent / 'chapters/pl/algebraic_topology/17-konstrukcja-pontriagina-thoma-i-podstawy-teorii-kobordyzmow.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'TOP-17')", source)
+    # AT 18: collapse map on a framed normal disk.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/18-konstrukcja-pontriagina-thoma-i-podstawy-teorii-kobordyzmow.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'TOP-18')", source)
     host = box.locator('[data-plot-id="at_17_pontryagin_thom.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -1167,9 +1167,9 @@ with sync_playwright() as pw:
         }""",list(values)),values
     host.locator('button').click()
 
-    # AT 18: Morse sublevels and critical heights.
-    source = (ROOT.parent / 'chapters/pl/algebraic_topology/18-homologia-morse-a-od-punktow-krytycznych-do-homologii-singular.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'TOP-18')", source)
+    # AT 19: Morse sublevels and critical heights.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/19-homologia-morse-a-od-punktow-krytycznych-do-homologii-singular.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'TOP-19')", source)
     host = box.locator('[data-plot-id="at_18_morse.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -1193,9 +1193,9 @@ with sync_playwright() as pw:
         }""",h),h
     host.locator('button').click()
 
-    # AT 19: normalized displacement and signed winding.
-    source = (ROOT.parent / 'chapters/pl/algebraic_topology/19-stopien-indeks-punktu-stalego-i-twierdzenie-lefschetza.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'TOP-19')", source)
+    # AT 20: normalized displacement and signed winding.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/20-stopien-indeks-punktu-stalego-i-twierdzenie-lefschetza.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'TOP-20')", source)
     host = box.locator('[data-plot-id="at_19_fixed_index.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -1220,9 +1220,9 @@ with sync_playwright() as pw:
         }""",[k,phase]),(k,phase)
     host.locator('button').click()
 
-    # AT 20: negative gradient flow on the embedded torus.
-    source = (ROOT.parent / 'chapters/pl/algebraic_topology/20-zwartosc-i-sklejanie-trajektorii-morse-a-podstawy-analityczne.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'TOP-20')", source)
+    # AT 21: negative gradient flow on the embedded torus.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/21-zwartosc-i-sklejanie-trajektorii-morse-a-podstawy-analityczne.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'TOP-21')", source)
     host = box.locator('[data-plot-id="at_20_morse_flow.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -1253,9 +1253,9 @@ with sync_playwright() as pw:
         }""",[u,v,t]),(u,v,t)
     host.locator('button').click()
 
-    # AT 21: annulus field, outward normals and nonisolated zeros.
-    source = (ROOT.parent / 'chapters/pl/algebraic_topology/21-indeks-pol-wektorowych-i-twierdzenie-poincarego-hopfa-z-brzegi.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'TOP-21')", source)
+    # AT 22: annulus field, outward normals and nonisolated zeros.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/22-indeks-pol-wektorowych-i-twierdzenie-poincarego-hopfa-z-brzegi.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'TOP-22')", source)
     host = box.locator('[data-plot-id="at_21_annulus_field.html"]')
     assert host.count()==1
     host.locator('button').click()
@@ -1285,9 +1285,9 @@ with sync_playwright() as pw:
         }""",lam),lam
     host.locator('button').click()
 
-    # AT 22: compact support and locally finite boundary.
-    source = (ROOT.parent / 'chapters/pl/algebraic_topology/22-kohomologia-z-nosnikami-zwartymi-i-homologia-borel-moore-a.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'TOP-22')", source)
+    # AT 23: compact support and locally finite boundary.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/23-kohomologia-z-nosnikami-zwartymi-i-homologia-borel-moore-a.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'TOP-23')", source)
     for identifier,values in (('compact_support',[0,.35,1,2]),('borel_moore',[1,3,8])):
         host=box.locator(f'[data-plot-id="at_22_{identifier}.html"]')
         assert host.count()==1
@@ -1321,9 +1321,9 @@ with sync_playwright() as pw:
             }""",[identifier,value]),(identifier,value)
         host.locator('button').click()
 
-    # AT 24: projected cone geometry and perversity.
-    source = (ROOT.parent / 'chapters/pl/algebraic_topology/24-homologia-przeciec-snopy-perwersyjne-i-twierdzenie-o-rozkladzi.tex').read_text(encoding='utf-8')
-    page.evaluate("latex => renderSimplified(latex, 'TOP-24')", source)
+    # AT 25: projected cone geometry and perversity.
+    source = (ROOT.parent / 'chapters/pl/algebraic_topology/25-homologia-przeciec-snopy-perwersyjne-i-twierdzenie-o-rozkladzi.tex').read_text(encoding='utf-8')
+    page.evaluate("latex => renderSimplified(latex, 'TOP-25')", source)
     host=box.locator('[data-plot-id="at_24_cone_perversity.html"]')
     assert host.count()==1
     host.locator('button').click()
