@@ -274,3 +274,6 @@ Odczytano 17 jednostek (5 dowodów, 3 przykłady, 5 definicji, 1 fakt, 3 akapity
 
 ## AT-35 — audyt naprawczy sekcji 5–6 (09.12.2026)
 18 jednostek, 6 dowodów i 4 przykłady, blob a7226647ba0509b4240f19b6180b0d20bba211ef. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-repair-sections-05-06.md). Naprawiono zakres AT-05 przez rozszerzenie z AT-06, rozpisano operator pryzmatu, doprecyzowano wariancję, typy, rozkład orbit i aksjomaty Mackeya. Rachunki czterech przykładów sprawdzono; pełny odczyt May I.4 i globalna kontrola archiwów otwarte. Sekcje 1–4 i 7 niezmienione. Bez CI i formalnych odbiorów. Następnie audyt naprawczy sekcji 7.
+
+## AT-35 — audyt naprawczy sekcji 7 (09.12.2026)
+19 jednostek, 3 dowody, blob 9d48f6d5e3823d55f57eace1e173072b88434b9b. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-repair-section-07.md). Naprawiono stosowalność sfer reprezentacji i zawieszenia w CW, definicję uniwersum, gradację, dokładność i typy homotopijnych funktorów Mackeya. Odczytano wskazane strony Greenleesa–Maya i Hilla. Audyt naprawczy 7/7 sekcji; dodatkowe źródła i pełny globalny skan nadal otwarte. Bez CI i formalnych odbiorów. Następnie pierwsza stabilizacja teorii sekcji 1–2, z kontrolą nowych odsyłaczy i źródeł.
