@@ -368,3 +368,6 @@ Drugi czysty odczyt 15/15, R3/S3 osobno 15/15, teoria 2/2 na niezmienionym blobi
 
 ### 09.12.2026 — AZ1-10, sceptyczny odbiór teorii
 Sceptyczny odczyt 15/15, R3 i S3 osobno 15/15, teoria 2+1 na niezmienionym blobie b506b344ca33b8b432a6d1a23c233954abb1695f. Próby falsyfikacji hipotez, przypadków zera i brzegu, niespójnego U oraz punktów krytycznych; lokalna kontrola zależności bez wykrytego cyklu. Statyka PASS. Raport audits/complex_analysis_i/2026-12-09-AZ1-10-skeptical-01.md. Bez nowych przykładów, CI, aktywacji i formalnych awansów. Następnie przygotowanie integracji jako pozycji 8 i odbiór techniczny.
+
+### 09.12.2026 — AZ1-10, aktywacja na gałęzi AZ I
+Aktywny identyczny blob b506b344ca33b8b432a6d1a23c233954abb1695f, pozycja 8, ID AZ1-10. Katalog i książka zgodne; test ch10, 9 etykiet i 25 odsyłaczy statycznie, 8 zgodnych źródeł. Rozszerzono CI i kandydat integracyjny, zachowano szkic do odbioru PDF. Raport audits/complex_analysis_i/2026-12-09-AZ1-10-activation-01.md. Produkcyjny manifest, formalne rejestry i pełne archiwa otwarte. Bez zmian ITER6. Następnie odczyt CI i PDF ośmiu rozdziałów.
