@@ -305,3 +305,6 @@ Pierwszy czysty odczyt 17/17 grup, R3/S3 PASS na blobie ef92fab91e4c586a2c6f4d2b
 
 ### 09.12.2026 — AZ1-08, druga stabilizacja teorii
 Drugi czysty odczyt 17/17, R3/S3 PASS, teoria 2/2 na niezmienionym blobie ef92fab91e4c586a2c6f4d2b47a7015d13536905. Wszystkie osiem zależności zgodne z pierwszym odczytem, trzy AM zgodne z aktualnym ITER6. Raport audits/complex_analysis_i/2026-12-09-AZ1-08-stabilization-02.md. Bez CI, aktywacji i formalnych awansów; archiwa i resolver otwarte. Następnie odrębny sceptyczny odbiór 17 grup teorii.
+
+### 09.12.2026 — AZ1-08, sceptyczny odbiór teorii
+Sceptyczny odczyt 17/17 PASS, teoria 2+1 na blobie ef92fab91e4c586a2c6f4d2b47a7015d13536905. Sprawdzono brak cyklu między AZ1-05/06 a wzorem Cauchy'ego i Morerą, przypadki brzegowe oraz zgodność ośmiu zależności. Raport audits/complex_analysis_i/2026-12-09-AZ1-08-skeptical-01.md. TeX niezmieniony; bez nowych przykładów, CI, aktywacji i formalnych awansów. Następnie przygotowanie integracji jako pozycji 6 i rozliczenie archiwów oraz mapowań przed odbiorem technicznym.
