@@ -296,3 +296,6 @@ Zapisano sekcje 3–4: wartość średnia, nierówności Cauchy'ego również dl
 
 ### 09.12.2026 — AZ1-08, audyt naprawczy sekcji 1–2
 9 grup odczytu, 19 lokalnych zmian R3/S3. Uzupełniono powiększenie koła, jawne typy i jednostajną granicę jądra, indukcję globalnego istnienia pochodnych i kryterium C∞ z AM2-17. Raport audits/complex_analysis_i/2026-12-09-AZ1-08-repair-01.md. Audyt naprawczy 2/4, sekcje 3–4 niezmienione. Bez aktywacji, CI i formalnych awansów. Następnie audyt naprawczy sekcji 3–4.
+
+### 09.12.2026 — AZ1-08, audyt naprawczy sekcji 3–4
+8 grup odczytu, 12 lokalnych zmian R3/S3. Rozliczono parametryzację i końce przedziału, maksimum i nierówności, granicę promieni, hipotezy Morery i wszystkie implikacje lokalnej charakterystyki. Raport audits/complex_analysis_i/2026-12-09-AZ1-08-repair-02.md. Audyt naprawczy 4/4; 17 grup łącznie. Sekcje 1–2 niezmienione. Bez aktywacji, CI i formalnych awansów. Następnie pierwsza czysta stabilizacja 17 grup.
