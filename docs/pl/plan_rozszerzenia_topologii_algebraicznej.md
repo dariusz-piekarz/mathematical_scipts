@@ -478,3 +478,7 @@ Ponowne żądanie CI: commit 4b63bb0a6b5c9af26977a850baff53d731daf357, reviewed_
 
 ## AT-36 — audyt naprawczy sekcji 3–4 (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-36-repair-02.md). Odczyt naprawczy 4/7 sekcji, 24 celowanych zamian. Uściślono orientację MU jako klasę Eulera wiązki funkcjonałów, model przestrzeni Thoma i zgodność przekroju zerowego, hipotezy i typy, granicę Milnora, gradację, podstawienia oraz morfizmy praw formalnych. Miller §2 s. 42–45 sprawdzony; pełna weryfikacja ogólnej wersji twierdzenia o wiązce rzutowej i klas Thoma pozostaje otwarta. 54/54 etykiety, 27/27 dowodów, reszta sekcji niezmieniona. Bez formalnego odbioru, CI i aktywacji. Następnie 5–6, weryfikacja konwencji Quillena i współoperacji.
+
+
+## AT-36 — audyt naprawczy sekcji 5–6 (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-repair-03.md). Odczyt naprawczy 6/7 sekcji, 22 celowanych zamian. Uściślono pierścień docelowy twierdzenia Quillena i osobny zanik nieparzystych stopni, konwencję O(1), generatory MU/BP, typy i gradacje oraz strukturę algebroidu Hopfa i zgodność współoperacji. Odczytano Rognesa §2.1–2.3 (preprint PDF), Millera s. 47–48 i tekst Quillena §2–3. 54/54 etykiety, 27/27 dowodów zachowane; pozostałe sekcje niezmienione. Bez formalnego odbioru, CI i aktywacji. Następnie audyt naprawczy sekcji 7.
