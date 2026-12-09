@@ -443,3 +443,6 @@ Odczyt 50/50, R3 bez nowego defektu 50/50, S3/redakcja 42/50 bez zmian, 8 grup z
 
 ### 09.12.2026 — AZ1-07, domknięcie pierwszej stabilizacji
 Czysty odczyt 8 zmienionych grup i 11 styków zależności (19/19 R3 i S3 PASS); wraz z wcześniejszym niezależnym odczytem 50/50 R3 i S3, stabilizacja 1/2 zamknięta przyrostowo. TeX niezmieniony, blob 2e5856320e88a8cb35b341820b96151b3ffa91d6. Statyka 27 etykiet, 21 dowodów, 85 odsyłaczy i brak kolizji w 12 sprawdzonych plikach. Raport audits/complex_analysis_i/2026-12-09-AZ1-07-stabilization-01.md. Bez wykonawczego resolvera, pełnych archiwów, CI, formalnych E3/DG-01 i zmian ITER6. Następnie druga niezależna stabilizacja 50 grup, później sceptyczny odbiór.
+
+### 09.12.2026 — AZ1-07, druga niezależna stabilizacja
+Odczyt 50/50 grup, R3 50/50 i S3 50/50 PASS, nowych defektów 0. Stabilizacja 2/2, TeX niezmieniony (blob 2e5856320e88a8cb35b341820b96151b3ffa91d6), wszystkie 12 zależności niezmienione. Statyka 27 etykiet, 21 dowodów, 85 odsyłaczy, bez kolizji w sprawdzonym zakresie. Raport audits/complex_analysis_i/2026-12-09-AZ1-07-stabilization-02.md. Bez wykonawczego resolvera, pełnego skanu archiwów, kompilacji, CI, formalnego E3/DG-01 i zmian ITER6. Następnie sceptyczny odbiór wszystkich 50 grup.
