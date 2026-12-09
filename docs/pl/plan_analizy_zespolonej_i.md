@@ -413,3 +413,6 @@ Drugi czysty odczyt 23/23, R3 i S3 osobno 23/23, teoria 2/2 na niezmienionym blo
 
 ### 09.12.2026 — AZ1-11, aktywacja na gałęzi AZ I
 Aktywny identyczny blob 85a8aaca49d7abd4f19894a71e52cb9022438b06, pozycja 9, ID AZ1-11. Książka i katalog zgodne, test ch11 i workflow rozszerzone, zachowano poprzednie bramki. Zaktualizowano lokalnego kandydata i projekty wpisów rejestrów, bez formalnego awansu. 9/52 aktywnych na gałęzi AZ I. Raport audits/complex_analysis_i/2026-12-09-AZ1-11-activation-01.md. CI/PDF otwarte, bez zmian ITER6. Następnie odbiór techniczny i AZ1-07.
+
+### 09.12.2026 — AZ1-11, odbiór techniczny
+CI 48312398426 PASS (oba zadania), artefakt 16288892327, PDF 73 strony, 180/180 nazwanych celów odsyłaczy, AUX/TOC stabilne. 65/66 wcześniejszych stron identycznych pikselowo; zmiana wyłącznie w spisie treści, obejrzano nowe strony 67–73. Raport audits/complex_analysis_i/2026-12-09-AZ1-11-technical-final-01.md. Aktywny TeX niezmieniony; zachowano 2+1 i zaktualizowano lokalnego kandydata. Formalne rejestry, pełny resolver, archiwa i ITER6 otwarte. Następnie przegląd materiałowy AZ1-07.
