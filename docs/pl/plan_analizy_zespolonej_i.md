@@ -521,3 +521,6 @@ CI 48359305475 PASS, 11/11 zestawów testów, artefakt 16310398846, PDF 109 stro
 
 ### 09.12.2026 — AZ1-13, szkic sekcji 1–2
 Tworzenie 2/4. Definicje pierścienia i szeregu Laurenta, promienie zbieżności, zbieżność normalna, wzór pierścieniowy i niezależność całek, twierdzenie Laurenta z pełnym dowodem i oszacowaniem współczynników. Blob d7b38dfd36f29fedef6d3fd28dc8e17b98002c98, raport audits/complex_analysis_i/2026-12-09-AZ1-13-draft-01.md, statyka 7 etykiet, 4 dowodów i 13 odsyłaczy. Bez aktywacji, audytów formalnych i zmian ITER6. Następnie sekcje 3–4.
+
+### 09.12.2026 — AZ1-13, szkic sekcji 3–4
+Tworzenie 4/4. Jednoznaczność współczynników przez całkowanie po okręgu, rozkład regularny/osobliwy z warunkiem granicy zero w nieskończoności (jednoznaczność przez Liouville'a), znikanie współczynników dla ograniczonych funkcji, różniczkowanie, całkowanie po drodze oraz kryterium pierwotnej a_{-1}=0 z lokalną poprawką logarytmiczną. Blob 5578276bd1e5adbc68f30c84b08a3f9a1c3048be, commit 562044b0365dfac3f0f8a46435978112cc3c99a1. Statyka: 4 sekcje, 13 unikatowych etykiet, 10 dowodów, 14 kwalifikowanych wystąpień, lokalne cele istnieją, środowiska zbilansowane. Bez aktywacji, wykonawczego resolvera, kompilacji i formalnych awansów; ITER6 bez zmian. Następnie przykłady i audyt naprawczy R3/S3.
