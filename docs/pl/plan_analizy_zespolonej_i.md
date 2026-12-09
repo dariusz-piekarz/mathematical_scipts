@@ -455,3 +455,6 @@ Dokładny blob 74d3dafa989b5c62b4106630d5fcead0b3bdf143 przeniesiony do chapters
 
 ### 09.12.2026 — AZ1-07, naprawa techniczna CI
 CI 48328481049 FAIL na 4 odsyłaczach AT-04; parser stosuje TOP-04. Wszystkie 9 wcześniejszych testów i shared-listings PASS, kompilacja pominięta. Zamieniono tylko kwalifikator na TOP-04 w czterech wystąpieniach; cele w tym samym blobie AT, bez zmian merytorycznych. Nowy wspólny blob aktywnego źródła i szkicu 8f27286a97c00a801786e8764a7afac3527b77bf. Raport audits/complex_analysis_i/2026-12-09-AZ1-07-technical-repair-01.md. Ponowne CI z dotychczasowymi bramkami, odbiór PDF otwarty, bez zmian ITER6.
+
+### 09.12.2026 — AZ1-07, końcowy lokalny odbiór techniczny
+CI 48331410006 success na 55c33cdf058e9d0d9e7be43bd6ead95a07a2c46b; oba zadania PASS, 10 testów rozdziałów PASS. PDF artefakt 16300200471, 92 strony; 72/73 wspólnych renderów identyczne, zmiana tylko spisu treści, obejrzano stronę 3 i 74–92. AUX/TOC stabilne, log bez ostrzeżeń i błędów, 216/216 nazwanych odsyłaczy istnieje. Rozdział 10, strona drukowana 71. Raport audits/complex_analysis_i/2026-12-09-AZ1-07-technical-final-01.md. Lokalnie CI/PDF PASS, 10/52 aktywnych; centralne rejestry, archiwa i pełny resolver otwarte. Bez zmian TeX i ITER6.
