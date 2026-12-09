@@ -350,3 +350,6 @@ Rozliczono §6 i §8 Błockiego (tw. 6.2–3, 8.3–4) oraz właścicieli AZ1-03
 
 ### 09.12.2026 — AZ1-10, szkic sekcji 1–2
 Utworzono definicję funkcji całkowitej, Liouville'a, mocną i słabą zasadę maksimum, maksimum/minimum na brzegu i zasadę minimum. ZTA wyłącznie odsyłacz. R3/S3 uwzględniono przy pisaniu; statyka PASS, 8 etykiet, 6 dowodów, 15 wystąpień odsyłaczy. Tworzenie 2/3, raport audits/complex_analysis_i/2026-12-09-AZ1-10-draft-01.md. Bez aktywacji, CI i formalnych awansów. Następnie sekcja 3 — odwzorowania otwarte.
+
+### 09.12.2026 — AZ1-10, szkic sekcji 3 i domknięcie tworzenia
+Dopisano twierdzenie o odwzorowaniu otwartym przez lokalną postać AZ1-09, wariant dla niespójnego U i odsyłacze do lokalnej odwrotności. Sekcje 1–2 identyczne bajtowo. Tworzenie 3/3, statyka PASS: 9 etykiet, 7 dowodów, 24 wystąpień odsyłaczy. Raport audits/complex_analysis_i/2026-12-09-AZ1-10-draft-02.md. Bez aktywacji, CI, zmian ITER6 i formalnych awansów. Następnie audyt naprawczy sekcji 1–2.
