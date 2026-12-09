@@ -691,3 +691,6 @@ Odczyt 5/5 sekcji, 22/22 jednostek etykietowanych, 17/17 dowodów i tekstu ciąg
 
 ### LIE-22 — pierwsza czysta stabilizacja (09.12.2026)
 Blob 3581d3b675c49809f6590b6f228e3fc5ba1f09fe bez zmian. 1/2: 5/5 sekcji, 22/22 jednostek, 17/17 dowodów, tekst ciągły; R3/S3 osobno PASS, bez koniecznych poprawek. 7/7 zależności zgodnych z audytem naprawczym; wcześniejsza kontrola 37/37 celów ref i 23 etykiet zachowuje ważność. Raport `audits/lie_algebras/2026-12-09-LIE-22-stabilization-01.md`. Bez aktywacji, formalnych E3/DG-01/DK-01, CI/PDF/P2. Następnie druga czysta stabilizacja.
+
+### LIE-22 — druga czysta stabilizacja (09.12.2026)
+Blob 3581d3b675c49809f6590b6f228e3fc5ba1f09fe bez zmian; 2/2 stabilizacji, 5/5 sekcji, 22/22 jednostek, 17/17 dowodów, tekst ciągły i R3/S3 PASS. 7/7 zależności zgodnych, 37/37 celów ref i 23 etykiety zachowane. Raport `audits/lie_algebras/2026-12-09-LIE-22-stabilization-02.md`. Pokrycie planu 22/27 rozdziałów (81,48%), 21/27 odebranych matematycznie. Bez aktywacji, formalnych E3/DG-01/DK-01, CI/PDF/P2. Następnie sceptyczny odbiór LIE-22.
