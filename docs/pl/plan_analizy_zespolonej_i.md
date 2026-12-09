@@ -392,3 +392,9 @@ Pierwszy czysty odczyt pięciu nowych grup R3/S3 5/5, bez zmian bloba 59178ec593
 
 ### 09.12.2026 — AZ1-11, audyt naprawczy sekcji 1–2
 10 grup, dziewięć lokalnych korekt R3/S3; nowy blob f474e126af06cba762be131acc71c335138972fd. Sekcje 3–4 identyczne. Statyka 10 etykiet, 32 odsyłacze, 8 dowodów. Audyt naprawczy 2/4 sekcji, stabilizacje otwarte. Raport audits/complex_analysis_i/2026-12-09-AZ1-11-repair-01.md. Bez aktywacji, nowego CI i zmian ITER6. Następnie audyt naprawczy sekcji 3–4 i drugi odczyt nowych jednostek ZTA.
+
+### 09.12.2026 — AZ1-11, audyt naprawczy sekcji 3–4
+13 grup, 25 lokalnych zmian, łącznie 23 grupy w całym szkicu. Blob 85a8aaca49d7abd4f19894a71e52cb9022438b06. Sekcje 1–2 identyczne. Uściślono izolowanie zer, ograniczenia do składowych, promienie, typy i kwantyfikatory całek oraz jednostajną kontrolę ogonów. Statyka: 10 etykiet, 8 dowodów, 33 odsyłacze, środowiska zbilansowane. Audyt naprawczy 4/4. Raport audits/complex_analysis_i/2026-12-09-AZ1-11-repair-02.md. Bez kompilacji szkicu, formalnych statusów i zmian ITER6.
+
+### 09.12.2026 — AZ1-10, druga stabilizacja nowych dowodów ZTA
+Drugi czysty odczyt 5/5, R3 i S3 osobno PASS, teoria nowych jednostek 2/2 na niezmienionym blobie 59178ec593ffaa75288aaa78402276d215a3bef4. Zachowano CI/PDF i odbiory wcześniejszych siedmiu dowodów. Raport audits/complex_analysis_i/2026-12-09-AZ1-10-zta-stabilization-02.md. Następnie sceptyczny odbiór ZTA oraz pierwsza czysta stabilizacja 23 grup AZ1-11. Pełne archiwa, resolver i formalne rejestry centralne otwarte.
