@@ -203,3 +203,6 @@ DA-16: pierwsza stabilizacja, sekcje 1–3: 5/9 grup czystych, 4/9 z lokalnymi u
 
 
 DA-16: pierwsza stabilizacja, partia 02: 11/12 grup czystych, łącznie 16/17. [Raport](../../audits/differential_algebra/2026-12-09-DA-16-stabilization-01-part-02.md). W dowodzie charakterystyki grup stałych odwołano się do kanonicznego twierdzenia o lokalizacji różniczkowej DA-02, blob 7b5a9bef7ad0ae3dda5a2fecd7638ca2c7b6b539; tylko ta jednostka oczekuje pierwszego czystego odczytu. Zależności 5/5, kontrola strukturalna PASS. Następnie lokalny odczyt poprawionego dowodu i druga stabilizacja sekcji 1–3. Bez nowych przykładów, formalnego awansu, CI/PDF i aktywacji; DA-owner zachowany, routing odrębny.
+
+
+DA-16: domknięto pierwszą stabilizację 17/17 grup; druga stabilizacja sekcji 1–3 czysta 9/17 grup. [Raport](../../audits/differential_algebra/2026-12-09-DA-16-stabilization-02-part-01.md). TeX bez zmian, blob 802f57a78ffbad94f51fadbb774472b01feaa982, 5/5 zgodnych zależności, R3/S3 PASS w odczytanym zakresie. Następnie druga stabilizacja sekcji 4–5 (8 grup), później sceptyczny odbiór. Bez nowych przykładów, formalnych awansów, CI/PDF i aktywacji; DA-owner zachowany, routing odrębny.
