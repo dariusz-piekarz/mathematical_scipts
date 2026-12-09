@@ -322,3 +322,6 @@ Przykłady 7/7 po 1+1; teoria 64/64 po 2+1 (21/21 dowodów), pokrycie R3/S3 71/7
 
 ## AT-35 — aktywacja przygotowawcza (09.12.2026)
 Gałąź at-35-integration-staging, blob 22a1e4bb8a69f6e11be085de1e03bc4b8a212e8f bez zmian, 36 pozycji w katalogu AT, przed dodatkiem AT-31. 64 etykiety bez kolizji z 39 plikami tomu; 25 archiwalnych źródeł przeskanowanych. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-staged-activation.md). Zachowano wszystkie odbiory merytoryczne, formalne E3/DG-01 otwarte. Pozostałe skrypty/archiwa, P2, CI, resolver, PDF i uzgodnienie aktualnego ITER6 otwarte.
+
+## AT-35 — lokalny odbiór końcowy (09.12.2026)
+E3 i DG-01 na stagingu: PASS, DK-01 71/71 R3/S3; teoria 64/64 po 2+1, 21/21 dowodów, przykłady 7/7 po 1+1. Blob ddb03634fe49487b50338fd5c293283cde053e4f, CI 48277394079, resolver 48277365081, PDF artefakt 16269917811 (578 stron; AT-35 fizyczne 549–573, dodatek 574–578, porównanie 29/30 stron identycznych i wizualny odbiór zmienionej 564). [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-final-technical-acceptance.md). P2 pilotażu i pozostały globalny skan archiwów otwarte, bez dodatkowego odbioru historycznych jednostek. Następnie przygotować integrację z aktualnym ITER6, zachować wszystkie równoległe wpisy i wykluczyć lokalne filtry stagingu.
