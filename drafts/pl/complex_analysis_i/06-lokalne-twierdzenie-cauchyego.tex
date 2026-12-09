@@ -407,8 +407,9 @@ twierdzeniu o analityczności funkcji holomorficznych.
 \begin{twierdzenie}[Cauchy--Goursat z punktem wyjątkowym]
 \label{az1:thm:cauchy-goursat-exception}
 Niech $U\subseteq\C$ będzie otwarty, $a\in U$,
-a $f:U\to\C$ będzie funkcją ciągłą na $U$
-i holomorficzną na $U\setminus\{a\}$.
+a $f:U\to\C$ będzie funkcją ciągłą na $U$,
+której ograniczenie do otwartego zbioru
+$U\setminus\{a\}$ jest holomorficzne.
 Dla każdego domkniętego niezdegenerowanego
 trójkąta $T\subseteq U$ zachodzi
 \[
@@ -420,6 +421,10 @@ Jeżeli $a\notin T$, stosujemy twierdzenie
 \ref{az1:thm:cauchy-goursat-triangle}
 w zbiorze otwartym $U\setminus\{a\}$.
 Załóżmy zatem, że $a\in T$.
+Wszystkie rozważane dalej całki po odcinkach
+i brzegach podtrójkątów istnieją, ponieważ ich
+ślady są zawarte w $T\subseteq U$, a $f$ jest
+ciągła na $U$.
 
 Najpierw rozpatrzmy przypadek, w którym $a$ jest
 wierzchołkiem $T$. Pozostałe wierzchołki oznaczmy
@@ -435,11 +440,23 @@ o wierzchołkach odpowiednio
  (b_t,b,c),\qquad (b_t,c,c_t).
 \]
 Wszystkie trzy kolejności są dodatnie. Istotnie,
-jeżeli $\Delta=\operatorname{Im}
-(\overline{b-a}(c-a))>0$, to wyznaczniki
-odpowiadające tym trzem uporządkowaniom wynoszą
-odpowiednio $t^2\Delta$, $(1-t)\Delta$
-oraz $t(1-t)\Delta$.
+oznaczmy $v=b-a$, $w=c-a$ oraz
+$\Delta=\operatorname{Im}(\overline v w)>0$.
+W zapisie $\det_{\R}(v,w)=\operatorname{Im}(\overline v w)$
+wyznacznik obliczamy dla dwóch wektorów w $\R^2$
+odpowiadających liczbom zespolonym $v,w$.
+Dla wskazanych uporządkowań, korzystając z
+$\R$-dwuliniowości i antysymetrii wyznacznika,
+otrzymujemy kolejno
+\[
+\begin{aligned}
+ \det_{\R}(tv,tw)&=t^2\Delta,\\
+ \det_{\R}((1-t)v,w-tv)&=(1-t)\Delta,\\
+ \det_{\R}(w-tv,tw-tv)&=t(1-t)\Delta.
+\end{aligned}
+\]
+Każda z tych liczb jest dodatnia dla $0<t<1$,
+zatem wszystkie trzy trójkąty są niezdegenerowane.
 Wszystkie trzy trójkąty są zawarte w $T$
 z wypukłości tego zbioru.
 Ponadto $a\notin S_t\cup R_t$.
@@ -447,24 +464,36 @@ Aby to sprawdzić, zapisujemy punkty płaszczyzny
 w jednoznacznej postaci $a+x(b-a)+y(c-a)$,
 gdzie $x,y\in\R$; jednoznaczność wynika
 z niewspółliniowości $a,b,c$.
-Na obu trójkątach $S_t,R_t$ mamy $x+y\ge t$,
+W tych współrzędnych wierzchołki $b_t,b,c,c_t$
+mają odpowiednio współrzędne $(t,0),(1,0),(0,1),(0,t)$.
+Na obu trójkątach $S_t,R_t$ mamy więc $x+y\ge t$,
 gdyż nierówność ta zachodzi w ich wierzchołkach
 i jest zachowana przez kombinacje wypukłe.
-Punkt $a$ ma $x=y=0$.
+Punkt $a$ ma $x=y=0$, a $t>0$, więc nie należy
+do żadnego z tych dwóch trójkątów.
 
 Sumując całki po dodatnio zorientowanych brzegach
 $T_t,S_t,R_t$, znosimy całki po parach odcinków
 $[b_t,c_t]$, $[c_t,b_t]$ oraz
-$[c,b_t]$, $[b_t,c]$.
+$[c,b_t]$, $[b_t,c]$, na mocy
+\atlasref{AZ1-05::az1:thm:contour-reparam}{reguły zmiany orientacji}.
 Pozostają całki po odcinkach
 \[
  [a,b_t],\ [b_t,b],\ [b,c],\
  [c,c_t],\ [c_t,a].
 \]
-Na mocy lematu \ref{az1:lem:segment-subdivision}
-ich suma jest całką po $\partial T$.
-Twierdzenie \ref{az1:thm:cauchy-goursat-triangle}
-zastosowane w $U\setminus\{a\}$ daje
+Dwukrotnie stosując lemat
+\ref{az1:lem:segment-subdivision}, do boków
+$[a,b]$ i $[c,a]$, otrzymujemy
+\[
+ \int_{\partial T}f(z)\,\mathrm dz
+ =\int_{\partial T_t}f(z)\,\mathrm dz
+  +\int_{\partial S_t}f(z)\,\mathrm dz
+  +\int_{\partial R_t}f(z)\,\mathrm dz.
+\]
+Ponieważ $S_t,R_t\subseteq U\setminus\{a\}$,
+twierdzenie \ref{az1:thm:cauchy-goursat-triangle}
+zastosowane w tym otwartym zbiorze daje
 \[
  \int_{\partial S_t}f(z)\,\mathrm dz
  =\int_{\partial R_t}f(z)\,\mathrm dz=0.
@@ -496,25 +525,42 @@ dodatnim uporządkowaniem wierzchołków $T$.
 Jeżeli $a$ leży we wnętrzu $T$, bierzemy trzy
 domknięte trójkąty o wierzchołkach
 $(p,q,a)$, $(q,s,a)$ i $(s,p,a)$.
-Są one niezdegenerowane i dodatnio uporządkowane:
-punkt wewnętrzny $a$ leży po lewej stronie każdego
-z dodatnio skierowanych boków $[p,q],[q,s],[s,p]$.
-Można to sprawdzić, zapisując
-$a=\alpha p+\beta q+\gamma s$,
-gdzie $\alpha,\beta,\gamma>0$ i
-$\alpha+\beta+\gamma=1$.
-Jeżeli
-$\Delta=\operatorname{Im}(\overline{q-p}(s-p))$,
-to odpowiednie wyznaczniki wynoszą
-$\gamma\Delta,\alpha\Delta,\beta\Delta$.
+Zapiszmy $a=\alpha p+\beta q+\gamma s$,
+gdzie $\alpha,\beta,\gamma\in\R$ są dodatnie
+i $\alpha+\beta+\gamma=1$.
+Dodatniość współczynników wynika z tego,
+że afiniczne odwzorowanie
+$(x,y)\mapsto p+x(q-p)+y(s-p)$ jest odwracalne
+i wysyła wnętrze trójkąta
+$\{(x,y)\in\R^2:x\ge0,\ y\ge0,\ x+y\le1\}$
+na wnętrze $T$.
+Przy oznaczeniu
+$\Delta=\operatorname{Im}(\overline{q-p}(s-p))>0$
+mamy
+\[
+\begin{aligned}
+ \det_{\R}(q-p,a-p)&=\gamma\Delta,\\
+ \det_{\R}(s-q,a-q)&=\alpha\Delta,\\
+ \det_{\R}(p-s,a-s)&=\beta\Delta.
+\end{aligned}
+\]
+Pierwsza równość wynika z
+$a-p=\beta(q-p)+\gamma(s-p)$,
+a pozostałe z cyklicznej zmiany wierzchołków.
+Wszystkie wyznaczniki są dodatnie,
+więc trójkąty są niezdegenerowane i mają
+dodatnie uporządkowanie wierzchołków.
 Wszystkie te trójkąty zawierają się w $T$
 i mają $a$ jako wierzchołek.
 Całka po brzegu każdego z nich jest zatem zerowa
 na mocy już udowodnionego przypadku.
-Sumując trzy całki, znosimy każdą parę
-wewnętrznych odcinków o przeciwnych kierunkach;
-pozostają całki po $[p,q],[q,s],[s,p]$.
-Ich suma jest równa całce po $\partial T$.
+Sumując trzy całki, znosimy całki po parach
+$[q,a]$ i $[a,q]$, $[s,a]$ i $[a,s]$
+oraz $[p,a]$ i $[a,p]$.
+Pozostają całki po $[p,q],[q,s],[s,p]$,
+których suma jest równa całce po $\partial T$.
+Stąd również w tym przypadku całka po $\partial T$
+jest zerowa.
 
 Jeżeli $a$ leży na brzegu $T$, lecz nie jest jego
 wierzchołkiem, po cyklicznym przeoznaczeniu
@@ -522,9 +568,13 @@ możemy przyjąć, że
 $a=p+t(q-p)$ dla pewnego $t\in(0,1)$.
 Bierzemy dwa domknięte trójkąty o wierzchołkach
 $(p,a,s)$ i $(a,q,s)$.
-Odpowiednie wyznaczniki wynoszą $t\Delta$
-i $(1-t)\Delta$, gdzie
-$\Delta=\operatorname{Im}(\overline{q-p}(s-p))>0$.
+Dla $v=q-p$, $w=s-p$ i
+$\Delta=\operatorname{Im}(\overline v w)>0$
+odpowiednie wyznaczniki wynoszą
+\[
+ \det_{\R}(tv,w)=t\Delta,\qquad
+ \det_{\R}((1-t)v,w-tv)=(1-t)\Delta.
+\]
 Trójkąty są więc niezdegenerowane, dodatnio
 uporządkowane i zawarte w $T$.
 Każdy z nich ma $a$ jako wierzchołek,
@@ -551,8 +601,11 @@ względem punktu $p\in U$, jeżeli
 $[p,z]\subseteq U$ dla każdego $z\in U$.
 Zbiór gwiaździsty jest połączony łamanymi:
 dowolne dwa punkty $z,w\in U$ można połączyć
-odcinkami $[z,p]$ i $[p,w]$. W szczególności
-jest spójny. Jeśli ponadto $U$ jest otwarty,
+odcinkami $[z,p]$ i $[p,w]$.
+Jest więc spójny, gdyż jest sumą spójnych
+odcinków $[p,z]$, $z\in U$, mających wspólny
+punkt $p$.
+Jeśli ponadto $U$ jest otwarty,
 to jest obszarem w sensie
 \atlasref{AZ1-01::az1:def:domain}{definicji obszaru}.
 Każdy niepusty zbiór wypukły jest gwiaździsty
@@ -572,7 +625,7 @@ trójkąta $T\subseteq U$ zachodzi
 \]
 \end{enumerate}
 Jeżeli te warunki zachodzą, to funkcja $F:U\to\C$
-określona wzorem
+określona dla każdego $z\in U$ wzorem
 \[
  F(z)=\int_{[p,z]}f(\zeta)\,\mathrm d\zeta
 \]
@@ -591,9 +644,9 @@ dla każdego $z\in U$.
 Całka po stałej drodze od $p$ do $p$ jest zerowa,
 więc $F(p)=0$.
 
-Ustalmy $z\in U$ i wybierzmy $r>0$ takie, że
-$D(z,r)\subseteq U$. Niech $h\in\C$,
-$0<|h|<r$. Odcinek $[z,z+h]$ leży w $D(z,r)$,
+Ustalmy $z\in U$. Z otwartości $U$ wybieramy
+$r\in(0,+\infty)$ takie, że $D(z,r)\subseteq U$.
+Niech $h\in\C$ spełnia $0<|h|<r$. Odcinek $[z,z+h]$ leży w $D(z,r)$,
 ponieważ dla każdego $t\in[0,1]$
 \[
  |z+th-z|=t|h|\le |h|<r.
@@ -602,9 +655,9 @@ Niech $K=\operatorname{conv}\{p,z,z+h\}$.
 Wykażemy, że $K\subseteq U$.
 Dowolny $w\in K$ ma postać
 $w=\alpha p+\beta z+\gamma(z+h)$,
-gdzie $\alpha,\beta,\gamma\ge0$ oraz
+gdzie $\alpha,\beta,\gamma\in[0,1]$ oraz
 $\alpha+\beta+\gamma=1$.
-Jeżeli $\beta+\gamma=0$, to $w=p$.
+Jeżeli $\beta+\gamma=0$, to $\alpha=1$ i $w=p$.
 W przeciwnym przypadku punkt
 \[
  y=\frac{\beta z+\gamma(z+h)}{\beta+\gamma}
@@ -641,16 +694,28 @@ i dzieląc przez $h\ne0$, dostajemy
  \frac{F(z+h)-F(z)}h
  =\int_0^1 f(z+th)\,\mathrm dt.
 \]
-Wobec tego
+Z liniowości całki i $\int_0^1 f(z)\,\mathrm dt=f(z)$
+wynika
+\[
+ \frac{F(z+h)-F(z)}h-f(z)
+ =\int_0^1\bigl(f(z+th)-f(z)\bigr)\,\mathrm dt.
+\]
+Traktujemy tę ostatnią całkę jako całkę zespoloną
+po odcinku $[0,1]$ funkcji
+$t\mapsto f(z+th)-f(z)$. Na mocy oszacowania
+\atlasref{AZ1-05::az1:cor:segment-integral}{całki po odcinku}
+otrzymujemy
 \[
  \left|\frac{F(z+h)-F(z)}h-f(z)\right|
  \le\max_{\zeta\in[z,z+h]}|f(\zeta)-f(z)|.
 \]
+Maksimum istnieje z ciągłości funkcji podcałkowej
+na zwartym odcinku.
 Prawa strona dąży do zera przy $h\to0$.
 Istotnie, dla każdego $\varepsilon>0$ z ciągłości
 $f$ w $z$ istnieje $\delta>0$ takie, że
-$|f(\zeta)-f(z)|<\varepsilon$ dla
-$\zeta\in U$ spełniających $|\zeta-z|<\delta$.
+$|f(\zeta)-f(z)|<\varepsilon$ dla każdego
+$\zeta\in U$ spełniającego $d_{\C}(\zeta,z)<\delta$.
 Jeżeli $0<|h|<\min\{r,\delta\}$,
 warunek ten zachodzi na całym odcinku $[z,z+h]$.
 W konsekwencji $F'(z)=f(z)$.
@@ -671,10 +736,11 @@ warunkiem dotyczącym tylko brzegów trójkątów.
 \begin{wniosek}[Twierdzenie Cauchy'ego na obszarze gwiaździstym]
 \label{az1:cor:cauchy-star-shaped}
 Niech $U\subseteq\C$ będzie otwarty i gwiaździsty
-względem $p\in U$. Jeżeli $f:U\to\C$ jest ciągła
-na $U$ oraz holomorficzna na $U$ lub na
-$U\setminus\{a\}$ dla pewnego $a\in U$, to $f$
-ma na $U$ funkcję pierwotną
+względem $p\in U$. Niech $f:U\to\C$ będzie ciągła
+na $U$ i niech zachodzi co najmniej jeden z warunków:
+$f\in\mathcal O(U)$ albo istnieje $a\in U$ takie,
+że $f|_{U\setminus\{a\}}\in\mathcal O(U\setminus\{a\})$.
+Wtedy $f$ ma na $U$ funkcję pierwotną
 \[
  F(z)=\int_{[p,z]}f(\zeta)\,\mathrm d\zeta,
  \qquad z\in U.
@@ -704,9 +770,10 @@ i niepustych otwartych zbiorów wypukłych.
 \begin{wniosek}[Lokalne funkcje pierwotne]
 \label{az1:cor:local-primitive}
 Niech $U\subseteq\C$ będzie otwarty,
-a $f:U\to\C$ ciągła na $U$ i holomorficzna na $U$
-lub na $U\setminus\{a\}$ dla pewnego $a\in U$.
-Dla każdego $p\in U$ oraz każdego $r>0$ takiego,
+a $f:U\to\C$ ciągła na $U$. Załóżmy, że
+$f\in\mathcal O(U)$ albo istnieje $a\in U$ takie,
+że $f|_{U\setminus\{a\}}\in\mathcal O(U\setminus\{a\})$.
+Dla każdego $p\in U$ oraz każdego $r\in(0,+\infty)$ takiego,
 że $D(p,r)\subseteq U$, ograniczenie $f|_{D(p,r)}$
 ma funkcję pierwotną na $D(p,r)$.
 W szczególności $f$ ma funkcję pierwotną
@@ -724,10 +791,14 @@ Istnienie przynajmniej jednego takiego promienia
 $r$ wynika z otwartości $U$.
 \end{proof}
 
-Zerowanie całek po zamkniętych drogach na dowolnym
-obszarze nie wynika z samej holomorficzności funkcji:
-przypomnijmy funkcję $z\mapsto 1/z$ na
-$\C\setminus\{0\}$ z
-\atlasref{AZ1-05::az1:cor:reciprocal-no-primitive}{poprzedniego rozdziału}.
+Zerowanie całek po wszystkich zamkniętych drogach
+w dowolnym obszarze nie wynika z samej holomorficzności
+funkcji: holomorficzna funkcja
+$f:\C\setminus\{0\}\to\C$, $f(z)=1/z$,
+nie ma na tym obszarze funkcji pierwotnej
+(\atlasref{AZ1-05::az1:cor:reciprocal-no-primitive}{AZ I}).
+Z ogólnego kryterium funkcji pierwotnej
+(\atlasref{AZ1-05::az1:thm:contour-primitive-criterion}{AZ I})
+wynika, że istnieje tam zamknięta droga o niezerowej całce.
 Globalne twierdzenie Cauchy'ego wymaga odpowiednich
 warunków topologicznych dotyczących drogi i obszaru.
