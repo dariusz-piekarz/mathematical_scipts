@@ -233,3 +233,6 @@ Pierwszy czysty odczyt 19/19 grup teorii i pierwszy odczyt 1/1 przykładu, R3/S3
 
 ### 09.12.2026 — AZ I, notacja metryk
 Decyzja użytkownika: d_X, skrót d wyłącznie po jawnym wcześniejszym ustaleniu jednej metryki w całym rozdziale. Standard zapisano na gałęzi AZ I, poprawiono AZ1-01 i AZ1-02, lokalna rewalidacja notacji PASS, bez zmian matematyki. Raport audits/complex_analysis_i/2026-12-09-AZ1-metric-notation-01.md. Centralny standard wymaga uzgodnienia z ITER6, nowy CI/PDF otwarte. AZ1-05 bez zmian; kontynuować drugą stabilizację.
+
+### 09.12.2026 — AZ1-05, druga stabilizacja teorii
+Drugi czysty odczyt 19/19, R3/S3 PASS, szkic bcc1eaed900b4ee7de059efd9ea6a2b879029583 bez zmian. Zmiany notacji metryk w AZ1-01/02 rozliczone, bez wpływu na zależności matematyczne. Raport audits/complex_analysis_i/2026-12-09-AZ1-05-stabilization-02.md. Przykład pozostaje po pierwszym czystym odczycie, bez ponawiania rachunku. Następnie sceptyczny odbiór teorii i przykładu; bez CI AZ1-05, formalnych awansów i integracji.
