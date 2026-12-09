@@ -295,3 +295,6 @@ U62 czysty odczyt PASS, pierwsza stabilizacja teorii 64/64. Druga stabilizacja s
 
 ## AT-35 — druga stabilizacja sekcji 3–4 (09.12.2026)
 17/17 jednostek, 7/7 dowodów, R3/S3 PASS, 12/12 zewnętrznych celów odsyłaczy. Łącznie druga stabilizacja 31/64 (48,4375%). Blob 22a1e4bb8a69f6e11be085de1e03bc4b8a212e8f, TeX niezmieniony. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-stabilization-02-sections-03-04.md). Bez CI i formalnych awansów. Następnie druga stabilizacja sekcji 5–6.
+
+## AT-35 — druga stabilizacja sekcji 5–6 (09.12.2026)
+14/14 jednostek, 6/6 dowodów, R3/S3 PASS. Łącznie druga stabilizacja 45/64 (70,3125%). Blob 22a1e4bb8a69f6e11be085de1e03bc4b8a212e8f, TeX i zależności niezmienione. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-stabilization-02-sections-05-06.md). Przykłady osobno, bez CI i formalnych awansów. Następnie druga stabilizacja sekcji 7.
