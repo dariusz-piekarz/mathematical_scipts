@@ -479,3 +479,561 @@ ani liczbą punktów jej śladu. Rozróżnienie drogi
 i śladu jest konieczne: odwrócenie orientacji lub
 wielokrotne przejście po tej samej krzywej może
 zmienić indeks, mimo że ślad pozostaje ten sam.
+
+\section{Łańcuchy, cykle i lemat separacyjny}
+
+\begin{definicja}[Łańcuch i cykl dróg]
+\label{az1:def:contour-cycle}
+Niech $U\subseteq\C$ będzie otwarty. Łańcuchem dróg
+w $U$ nazywamy skończoną sumę formalną
+\[
+ \Gamma=\sum_{j=1}^N n_j\gamma_j,
+ \qquad n_j\in\Z,
+\]
+gdzie $N$ jest nieujemną liczbą całkowitą,
+a $\gamma_j:[a_j,b_j]\to U$ są drogami w sensie
+AZ1-05. Sumę rozumiemy jako element wolnej grupy
+abelowej na zbiorze dróg w $U$: współczynniki
+jednakowych dróg sumujemy, a składniki o współczynniku
+zero pomijamy. Dla $N=0$ otrzymujemy łańcuch zerowy.
+Śladem $\Gamma^*$ nazywamy sumę śladów dróg o
+niezerowych współczynnikach w tak zredukowanym zapisie;
+dla łańcucha zerowego $\Gamma^*=\varnothing$.
+
+Brzegiem łańcucha nazywamy element wolnej grupy
+abelowej na zbiorze punktów $U$ dany wzorem
+\[
+ \partial\Gamma=\sum_{j=1}^N n_j
+       \bigl([\gamma_j(b_j)]-[\gamma_j(a_j)]\bigr),
+\]
+gdzie $[p]$ oznacza generator odpowiadający punktowi
+$p\in U$. Łańcuch $\Gamma$ nazywamy cyklem, jeżeli
+$\partial\Gamma=0$, czyli dla każdego punktu suma
+współczynników dróg kończących się w nim jest
+równa sumie współczynników dróg zaczynających się
+w nim.
+\end{definicja}
+
+Dla łańcucha $\Gamma$ i ciągłej funkcji
+$g:\Gamma^*\to\C$ definiujemy
+\[
+ \int_\Gamma g(\zeta)\,\mathrm d\zeta
+ =\sum_{j=1}^N n_j\int_{\gamma_j}g(\zeta)\,\mathrm d\zeta
+\]
+w zredukowanym zapisie, z wartością zero dla
+łańcucha zerowego. Jeżeli funkcja jest określona na
+większym zbiorze, całkujemy jej ograniczenie do śladu.
+Ślad jest zwarty, jako skończona suma zwartych śladów.
+Liniowość i oszacowanie całki po drodze
+(\atlasref{AZ1-05::az1:thm:contour-estimate}{AZ I})
+dają dla $\Gamma^*\ne\varnothing$
+\[
+ \left|\int_\Gamma g(\zeta)\,\mathrm d\zeta\right|
+ \le L_\Gamma\max_{\zeta\in\Gamma^*}|g(\zeta)|,
+ \qquad L_\Gamma=\sum_{j=1}^N |n_j|L(\gamma_j).
+\]
+Dla łańcucha zerowego przyjmujemy $L_\Gamma=0$.
+Wolno zastąpić składnik $-\gamma_j$ w sensie
+ujemnego współczynnika przez drogę o odwróconej
+orientacji na potrzeby obliczenia całki i brzegu.
+Nie jest to równość generatorów wolnej grupy.
+To samo dotyczy zastępowania kilku kolejnych
+odcinków ich złożeniem.
+
+\begin{lemat}[Rozkład całki po cyklu na całki po drogach zamkniętych]
+\label{az1:lem:cycle-decomposition}
+Niech $\Gamma$ będzie cyklem dróg w otwartym
+$U\subseteq\C$. Istnieje skończona rodzina dróg
+zamkniętych $\eta_1,\ldots,\eta_m$ w $U$,
+gdzie $m\ge0$ jest całkowite, których ślady
+zawierają się w $\Gamma^*$, taka, że dla każdej
+ciągłej funkcji $g:\Gamma^*\to\C$
+\[
+ \int_\Gamma g(\zeta)\,\mathrm d\zeta
+ =\sum_{\ell=1}^m\int_{\eta_\ell}g(\zeta)\,\mathrm d\zeta.
+\]
+\end{lemat}
+\begin{proof}
+Każdy składnik o współczynniku $n>0$
+zastępujemy $n$ kopiami tej samej drogi,
+a składnik o współczynniku $n<0$ zastępujemy
+$|n|$ kopiami drogi o odwróconej orientacji.
+Reguła odwrócenia z
+\atlasref{AZ1-05::az1:thm:contour-reparam}{AZ I}
+zachowuje wartość całki w tej reprezentacji.
+Każdą kopię traktujemy jako skierowaną krawędź
+skończonego grafu, którego wierzchołkami są jej
+początki i końce. Warunek $\partial\Gamma=0$
+oznacza, że w każdym wierzchołku liczba krawędzi
+wchodzących jest równa liczbie wychodzących,
+z uwzględnieniem wielokrotności i pętli.
+
+Jeżeli graf nie ma krawędzi, kończymy konstrukcję.
+W przeciwnym razie wybieramy krawędź i idziemy
+kolejnymi skierowanymi krawędziami, aż po raz
+pierwszy powtórzy się wierzchołek. Przed tym
+powtórzeniem nie możemy utknąć w nowym wierzchołku:
+weszliśmy do niego, a zatem istnieje krawędź
+wychodząca, której jeszcze nie używaliśmy.
+Ponieważ wierzchołków jest skończenie wiele,
+powtórzenie następuje. Fragment między dwoma
+wystąpieniami tego wierzchołka tworzy zamknięty
+ciąg krawędzi. Usuwamy tylko te krawędzie,
+pozostawiając ewentualny początkowy fragment
+w grafie. W każdym wierzchołku usunięto tyle
+samo krawędzi wchodzących co wychodzących,
+więc pozostały graf nadal jest zbilansowany.
+
+Każde powtórzenie usuwa co najmniej jedną krawędź.
+Po skończenie wielu krokach wszystkie krawędzie
+zostają rozdzielone między zamknięte ciągi.
+Złożenie dróg w każdym ciągu daje drogę zamkniętą
+o śladzie zawartym w $\Gamma^*$.
+Z addytywności całki przy składaniu dróg
+(\atlasref{AZ1-05::az1:prop:contour-concatenation}{AZ I})
+otrzymujemy żądaną równość, jednocześnie dla
+wszystkich ciągłych $g$. Dla cyklu zerowego
+bierzemy rodzinę pustą.
+\end{proof}
+
+\begin{definicja}[Indeks cyklu i warunek zerowego indeksu]
+\label{az1:def:cycle-index}
+Niech $\Gamma$ będzie cyklem dróg w otwartym
+$U\subseteq\C$. Jego indeks określamy przez
+\[
+ \operatorname{Ind}_\Gamma(w)=\frac{1}{2\pi i}
+       \int_\Gamma\frac{\mathrm d\zeta}{\zeta-w}
+ \qquad(w\in\C\setminus\Gamma^*).
+\]
+Mówimy, że cykl ma zerowy indeks poza $U$, jeżeli
+$\operatorname{Ind}_\Gamma(w)=0$ dla każdego
+$w\in\C\setminus U$. Warunek ma sens, gdyż
+$\Gamma^*\subseteq U$.
+\end{definicja}
+
+Z lematu \ref{az1:lem:cycle-decomposition} wynika,
+że indeks cyklu jest sumą indeksów dróg
+zamkniętych otrzymanych w tym lemacie, w każdym
+punkcie poza $\Gamma^*$. Jest więc całkowity,
+lokalnie stały na $\C\setminus\Gamma^*$ i zerowy
+dla dostatecznie dużego $|w|$
+(twierdzenia \ref{az1:thm:winding-integer}
+i \ref{az1:thm:winding-local-constancy}).
+Dla cyklu zerowego jest identycznie zerowy na $\C$.
+Z liniowości całki indeks jest addytywny
+w każdym punkcie poza sumą śladów dodawanych
+cykli. Nie określamy go w punktach śladu nawet
+wtedy, gdy dla szczególnej reprezentacji można
+usunąć osobliwość całki.
+
+\begin{lemat}[Indeks brzegu kwadratu]
+\label{az1:lem:square-index}
+Niech $Q\subseteq\C$ będzie domkniętym kwadratem
+o dodatniej długości boku, z bokami równoległymi
+do osi rzeczywistej i urojonej.
+Niech $\Gamma_Q$ będzie sumą jego czterech
+dodatnio skierowanych krawędzi, każda z
+współczynnikiem $1$. Jest to cykl w $\C$ i
+\[
+ \operatorname{Ind}_{\Gamma_Q}(w)=
+ \begin{cases}
+ 1,&w\in\operatorname{int}Q,\\
+ 0,&w\in\C\setminus Q.
+ \end{cases}
+\]
+\end{lemat}
+\begin{proof}
+Złożenie czterech odcinków w kolejności dodatniej
+daje drogę zamkniętą $\eta$ o śladzie $\partial Q$.
+Jej indeks jest równy indeksowi $\Gamma_Q$
+poza tym śladem. Niech $c$ będzie środkiem kwadratu,
+a $s>0$ połową długości boku.
+Zaczynamy od punktu $c+s-is$ i przechodzimy
+najpierw prawą krawędź do $c+s+is$.
+Na tej krawędzi ciągły argument różnicy $\zeta-c$
+jest równy $\arctan(y/s)$, gdzie
+$\zeta=c+s+iy$, $-s\le y\le s$.
+Wartości końcowe argumentu to $-\pi/4$ i $\pi/4$.
+Każda następna krawędź jest obrotem tej samej
+skierowanej krawędzi względem $c$ o kąt
+odpowiednio $\pi/2$, $\pi$ i $3\pi/2$.
+Dodając te kąty do argumentu z pierwszej krawędzi,
+otrzymujemy zgodne wartości na wspólnych końcach
+i ciągły argument na całej drodze.
+Jego łączny przyrost wynosi $4(\pi/2)=2\pi$.
+Twierdzenie \ref{az1:thm:winding-integer} daje
+indeks $1$ w $c$. Wnętrze kwadratu jest spójne,
+więc lokalna stałość daje wartość $1$ w całym
+wnętrzu.
+
+Zewnętrze kwadratu jest spójne i nieograniczone:
+dla każdego jego punktu półprosta wychodząca
+radialnie od $c$ przez ten punkt pozostaje poza
+kwadratem od tego punktu dalej. Takimi półprostymi
+można dojść do wspólnego dostatecznie dużego
+okręgu o środku $c$, leżącego poza kwadratem,
+i połączyć punkty jego łukiem.
+Stąd indeks w zewnętrzu jest zerowy na mocy
+twierdzenia \ref{az1:thm:winding-local-constancy}.
+\end{proof}
+
+\begin{lemat}[Cykl separujący zbiór zwarty]
+\label{az1:lem:separating-cycle}
+Niech $U\subseteq\C$ będzie otwarty i
+$K\subseteq U$ zwarty. Istnieje cykl $\Gamma$
+złożony ze skończenie wielu odcinków skierowanych
+w $U\setminus K$ taki, że
+\[
+ \operatorname{Ind}_\Gamma(w)=1\quad(w\in K),
+ \qquad
+ \operatorname{Ind}_\Gamma(w)=0\quad(w\in\C\setminus U).
+\]
+\end{lemat}
+\begin{proof}
+Jeżeli $K=\varnothing$, bierzemy cykl zerowy.
+Załóżmy, że $K\ne\varnothing$. Wybieramy
+$\delta>0$ taką, że wszystkie punkty odległe
+od $K$ o mniej niż $\delta$ należą do $U$.
+Istotnie, gdy $\C\setminus U\ne\varnothing$,
+odległość niepustego zwartego $K$ od rozłącznego
+domkniętego $\C\setminus U$ jest dodatnia:
+funkcja odległości od tego domkniętego zbioru
+jest ciągła, dodatnia na $K$ i osiąga minimum.
+Możemy wziąć połowę tego minimum.
+Gdy $U=\C$, bierzemy dowolne $\delta>0$.
+
+Ustalmy $h>0$ z $\sqrt{2}h<\delta$.
+Rozpatrujemy siatkę domkniętych kwadratów
+\[
+ Q_{p,q}=\{x+iy:ph\le x\le(p+1)h,\ 
+                    qh\le y\le(q+1)h\},
+ \qquad p,q\in\Z.
+\]
+Wybieramy wszystkie kwadraty przecinające $K$.
+Jest ich skończenie wiele, ponieważ $K$ jest
+ograniczony i $h>0$. Każdy punkt wybranego
+kwadratu jest odległy o co najwyżej $\sqrt{2}h$
+od pewnego punktu $K$, więc wszystkie wybrane
+kwadraty zawierają się w $U$.
+Niech $P$ będzie ich sumą jako zbiorów.
+
+Suma cykli brzegowych wszystkich wybranych
+kwadratów ma zerowy brzeg. W tej sumie każda
+wspólna krawędź dwóch wybranych kwadratów
+występuje raz w każdym kierunku. Usuwamy obie
+skierowane krawędzie takiej pary. Nie zmieniamy
+tym wartości całek ciągłych funkcji określonych
+na całej siatce wybranych krawędzi, na mocy
+reguły odwrócenia drogi. Nie zmieniamy też
+brzegu łańcucha, ponieważ brzegi tej pary sumują
+się do zera. Pozostały łańcuch $\Gamma$ jest
+zatem cyklem. Wszystkie jego krawędzie leżą w $U$.
+
+Każdy $w\in K$ leży we wnętrzu $P$.
+W istocie wszystkie kwadraty siatki zawierające
+$w$ są wybrane. Jest ich jeden, dwa lub cztery
+w zależności od położenia $w$ względem siatki.
+Ich suma zawiera otoczenie $w$, bo najbliższe
+linie siatki nieprzechodzące przez $w$ są
+w dodatniej odległości od niego.
+Jeżeli krawędź siatki zawierałaby punkt $w\in K$,
+oba przylegające do niej kwadraty byłyby wybrane,
+a krawędź zostałaby usunięta. Dotyczy to także
+punktów końcowych krawędzi. Stąd
+$\Gamma^*\cap K=\varnothing$ i $\Gamma$ jest
+cyklem w $U\setminus K$.
+
+Dla punktu $v$ nieleżącego na żadnej krawędzi
+wybranych kwadratów całka jądra $1/(\zeta-v)$
+jest określona na wszystkich tych krawędziach.
+Ich usunięte pary znoszą się, toteż
+\[
+ \operatorname{Ind}_\Gamma(v)
+ =\sum_{Q\ {\rm wybrany}}\operatorname{Ind}_{\Gamma_Q}(v).
+\]
+Na mocy lematu \ref{az1:lem:square-index}
+suma jest równa $1$ we wnętrzu dowolnego wybranego
+kwadratu i $0$ poza $P$, gdyż wnętrza kwadratów
+są parami rozłączne.
+Dla $v\in\C\setminus U$ mamy $v\notin P$,
+więc otrzymujemy indeks zero.
+
+Pozostaje ustalić indeks w punktach $K$
+leżących na usuniętych krawędziach siatki.
+Dla $w\in K$ wybieramy otwarte koło wokół $w$
+zawarte we wnętrzu $P$ i rozłączne z $\Gamma^*$.
+Takie koło istnieje, ponieważ $w\in\operatorname{int}P$
+i $\Gamma^*$ jest domknięty oraz nie zawiera $w$.
+W tym kole można wybrać punkt $v$ poza liniami
+siatki, a zatem we wnętrzu wybranego kwadratu.
+Indeks cyklu jest stały na tym spójnym kole,
+więc $\operatorname{Ind}_\Gamma(w)
+=\operatorname{Ind}_\Gamma(v)=1$.
+To kończy dowód.
+\end{proof}
+
+Lemat daje cykl, niekoniecznie jedną prostą
+drogę zamkniętą. Konstrukcja dopuszcza zarówno
+wiele rozłącznych składowych, jak i otwory
+w sumie wybranych kwadratów. Nie wymaga
+gładkości brzegu $U$.
+
+\section{Globalne twierdzenie i wzór Cauchy'ego}
+
+\begin{twierdzenie}[Globalne twierdzenie Cauchy'ego i wzór całkowy]
+\label{az1:thm:global-cauchy}
+Niech $U\subseteq\C$ będzie otwarty, a $\Gamma$
+cyklem dróg w $U$. Następujące warunki są równoważne:
+\begin{enumerate}
+\item $\operatorname{Ind}_\Gamma(w)=0$ dla każdego
+$w\in\C\setminus U$;
+\item dla każdej funkcji $f\in\mathcal O(U)$ zachodzi
+\[
+ \int_\Gamma f(\zeta)\,\mathrm d\zeta=0;
+\]
+\item dla każdej funkcji $f\in\mathcal O(U)$ i każdego
+$z\in U\setminus\Gamma^*$ zachodzi
+\[
+ \operatorname{Ind}_\Gamma(z) f(z)
+ =\frac{1}{2\pi i}\int_\Gamma
+               \frac{f(\zeta)}{\zeta-z}\,\mathrm d\zeta.
+\]
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Wykażemy najpierw implikację $1\Rightarrow3$
+metodą Dixona. Załóżmy warunek 1 i ustalmy
+$f\in\mathcal O(U)$.
+Dla cyklu zerowego teza wynika z definicji całki;
+w dalszej części przyjmujemy $\Gamma^*\ne\varnothing$.
+
+Na $U\times U$ definiujemy funkcję
+$H:U\times U\to\C$ wzorem
+\[
+ H(z,\zeta)=
+ \begin{cases}
+ \dfrac{f(\zeta)-f(z)}{\zeta-z},&z\ne\zeta,\\[4pt]
+ f'(z),&z=\zeta.
+ \end{cases}
+\]
+Wykażemy, że $H$ jest ciągła w topologii
+produktowej, a dla każdego $\zeta\in U$
+funkcja $H(\cdot,\zeta):U\to\C$ jest holomorficzna.
+Poza przekątną oba stwierdzenia wynikają
+z ciągłości i holomorficzności $f$ oraz
+niezerowania mianownika.
+
+Ustalmy $c\in U$ i wybierzmy skończone $R>0$
+z $\overline{D(c,R)}\subseteq U$.
+Dla $z,\zeta\in D(c,R)$ mamy z lokalnego wzoru
+Cauchy'ego i wzoru dla pierwszej pochodnej
+(\atlasref{AZ1-08::az1:thm:cauchy-integral-disk}{AZ I},
+\atlasref{AZ1-08::az1:thm:cauchy-higher-derivatives}{AZ I})
+\[
+ H(z,\zeta)=\frac{1}{2\pi i}
+ \int_{\partial D(c,R)}
+       \frac{f(\xi)}{(\xi-z)(\xi-\zeta)}\,\mathrm d\xi,
+\]
+gdzie okrąg jest dodatnio zorientowany.
+Dla $z\ne\zeta$ wynika to z tożsamości
+\[
+ \frac{1}{\zeta-z}
+ \left(\frac1{\xi-\zeta}-\frac1{\xi-z}\right)
+ =\frac1{(\xi-z)(\xi-\zeta)};
+\]
+dla $z=\zeta$ jest to wzór dla $f'(z)$.
+Na zwartym produkcie
+$\overline{D(c,R/2)}\times\overline{D(c,R/2)}
+\times\partial D(c,R)$ funkcja podcałkowa jest
+ciągła, ponieważ oba mianowniki mają moduł
+co najmniej $R/2$. Jest więc jednostajnie ciągła.
+Oszacowanie całki przez długość okręgu razy
+maksimum modułu różnicy funkcji podcałkowych
+daje ciągłość $H$ na mniejszym kole w obu zmiennych.
+Dla ustalonego $\zeta\in D(c,R)$ ten sam wzór
+przedstawia $H(\cdot,\zeta)$ jako całkę z jądrem
+Cauchy'ego i ciągłym licznikiem
+$\xi\mapsto f(\xi)/(\xi-\zeta)$ na okręgu.
+Z \atlasref{AZ1-08::az1:thm:cauchy-kernel-derivative}{twierdzenia o jądrze Cauchy'ego}
+wynika holomorficzność na $D(c,R)$.
+W szczególności oba stwierdzenia obowiązują
+w otoczeniu dowolnego punktu przekątnej.
+Nie korzystamy tu z globalnego wzoru.
+
+Na $U$ definiujemy
+\[
+ A(z)=\frac1{2\pi i}\int_\Gamma
+                             H(z,\zeta)\,\mathrm d\zeta.
+\]
+Dla każdego $z\in U$ całka istnieje dzięki
+ciągłości $H(z,\cdot)$ na $\Gamma^*$.
+Funkcja $A:U\to\C$ jest holomorficzna.
+Istotnie, dla każdej drogi $\gamma_j$ w
+zredukowanym zapisie $\Gamma$ rozkładamy
+przedział parametryzacji na skończenie wiele
+podprzedziałów $[\alpha,\beta]$, na których
+$\gamma_j$ jest klasy $C^1$.
+Na każdym takim podprzedziale funkcja
+\[
+ (z,t)\longmapsto H(z,\gamma_j(t))\gamma_j'(t)
+ \quad\text{na }U\times[\alpha,\beta]
+\]
+jest ciągła (używamy ciągłego przedłużenia
+pochodnej do końców) i holomorficzna względem
+$z$ dla każdego ustalonego $t$.
+Z \atlasref{AZ1-11::az1:thm:holomorphic-parameter-integral}{twierdzenia o całce z parametrem zespolonym}
+jej całka po $[\alpha,\beta]$ jest holomorficzna.
+Zmiana wartości pochodnej w punktach podziału
+nie zmienia całki Riemanna, więc $A$ jest
+skończoną kombinacją liniową takich całek.
+Stąd $A\in\mathcal O(U)$.
+
+Na otwartym zbiorze $\C\setminus\Gamma^*$
+definiujemy drugą funkcję holomorficzną
+\[
+ B(z)=\frac1{2\pi i}\int_\Gamma
+                  \frac{f(\zeta)}{\zeta-z}\,\mathrm d\zeta.
+\]
+Holomorficzność wynika z twierdzenia o jądrze
+Cauchy'ego zastosowanego do każdego składnika
+$\Gamma$. Dla $z\in U\setminus\Gamma^*$ z definicji
+$H$ i liniowości całki mamy
+\[
+ A(z)=B(z)-f(z)\operatorname{Ind}_\Gamma(z).
+\]
+
+Niech
+\[
+ W=\{z\in\C\setminus\Gamma^*:
+                   \operatorname{Ind}_\Gamma(z)=0\}.
+\]
+Z lokalnej stałości indeksu $W$ jest otwarty.
+Warunek 1 oznacza, że $\C\setminus U\subseteq W$,
+a więc $U\cup W=\C$.
+Na $U\cap W$ zachodzi $A=B$.
+Możemy zatem określić funkcję $F:\C\to\C$ przez
+\[
+ F(z)=
+ \begin{cases}
+  A(z),&z\in U,\\
+  B(z),&z\in W.
+ \end{cases}
+\]
+Wzory są zgodne na części wspólnej. Ponieważ
+$U,W$ są otwarte, w każdym punkcie $F$ jest
+lokalnie jedną z dwóch funkcji holomorficznych.
+Zatem $F$ jest holomorficzna na całej $\C$.
+
+Dla dostatecznie dużego $|z|$ indeks cyklu
+jest zerowy, a więc $z\in W$ i $F(z)=B(z)$,
+nawet jeśli $z\in U$.
+Niech $R_0=\max_{\zeta\in\Gamma^*}|\zeta|$
+i $M_f=\max_{\zeta\in\Gamma^*}|f(\zeta)|$.
+Dla $|z|>R_0$ mamy
+\[
+ |B(z)|\le \frac{L_\Gamma M_f}{2\pi(|z|-R_0)}
+ \longrightarrow0\qquad(|z|\to+\infty).
+\]
+W konsekwencji $F$ jest ograniczona poza
+pewnym kołem, a na jego domknięciu jest
+ograniczona przez ciągłość i zwartość.
+Z \atlasref{AZ1-10::az1:thm:liouville}{twierdzenia Liouville'a}
+$F$ jest stała, a z granicy w nieskończoności
+$F=0$ na $\C$. W szczególności $A=0$ na $U$.
+Równość $A(z)=B(z)-f(z)\operatorname{Ind}_\Gamma(z)$
+daje warunek 3.
+
+Teraz załóżmy warunek 3 i ustalmy
+$g\in\mathcal O(U)$. Jeżeli $\Gamma$ jest zerowy,
+warunek 2 jest natychmiastowy. W przeciwnym
+razie istnieje $z_0\in U\setminus\Gamma^*$.
+Aby to uzasadnić, weźmy punkt $\zeta_0\in\Gamma^*$
+o maksymalnej części rzeczywistej. Z otwartości
+$U$ dla dostatecznie małego $\varepsilon>0$
+punkt $z_0=\zeta_0+\varepsilon$ należy do $U$,
+lecz nie należy do $\Gamma^*$.
+Funkcja $f:U\to\C$ określona przez
+$f(\zeta)=(\zeta-z_0)g(\zeta)$ jest holomorficzna
+i $f(z_0)=0$. Stosując warunek 3 dla tej funkcji
+w punkcie $z_0$, otrzymujemy
+\[
+ 0=\frac1{2\pi i}\int_\Gamma
+         \frac{(\zeta-z_0)g(\zeta)}{\zeta-z_0}\,
+         \mathrm d\zeta
+  =\frac1{2\pi i}\int_\Gamma g(\zeta)\,\mathrm d\zeta.
+\]
+Dowodzi to $3\Rightarrow2$.
+
+Wreszcie załóżmy warunek 2.
+Dla dowolnego $w\in\C\setminus U$ funkcja
+$\zeta\mapsto1/(\zeta-w)$ jest holomorficzna
+na $U$. Jej całka po $\Gamma$ jest zerowa
+na mocy warunku 2. Po podzieleniu przez
+$2\pi i$ dostajemy warunek 1.
+Jeżeli $U=\C$, warunek 1 jest spełniony
+w sposób pusty. Jeżeli $U=\varnothing$,
+jedynym cyklem jest zerowy i wszystkie
+warunki są spełnione.
+\end{proof}
+
+\begin{wniosek}[Globalny wzór Cauchy'ego dla pochodnych]
+\label{az1:cor:global-cauchy-derivatives}
+Niech $U\subseteq\C$ będzie otwarty, $f\in\mathcal O(U)$,
+a $\Gamma$ cyklem dróg w $U$ o zerowym indeksie
+poza $U$. Dla każdego całkowitego $k\ge0$
+i każdego $z\in U\setminus\Gamma^*$ zachodzi
+\[
+ \operatorname{Ind}_\Gamma(z)f^{(k)}(z)
+ =\frac{k!}{2\pi i}\int_\Gamma
+       \frac{f(\zeta)}{(\zeta-z)^{k+1}}\,\mathrm d\zeta,
+\]
+gdzie $f^{(0)}=f$.
+\end{wniosek}
+\begin{proof}
+Dla ustalonego $z\in U\setminus\Gamma^*$ istnieje
+otwarte koło o środku $z$ zawarte w tym zbiorze,
+na którym indeks cyklu jest stały.
+Na tym kole stosujemy wzór z twierdzenia
+\ref{az1:thm:global-cauchy} i różniczkujemy go
+$k$ razy. Po lewej stronie indeks jest stałym
+czynnikiem; po prawej stronie używamy
+\atlasref{AZ1-08::az1:thm:cauchy-kernel-derivative}{twierdzenia o różniczkowaniu jądra Cauchy'ego}
+kolejno dla wykładników $1,\ldots,k$ i dla
+każdej drogi w skończonej sumie $\Gamma$.
+Dla $k=0$ nie wykonujemy różniczkowania.
+Iloczyn czynników $1,\ldots,k$ jest równy $k!$,
+co daje tezę w punkcie $z$.
+\end{proof}
+
+\begin{wniosek}[Globalne twierdzenie dla jednej drogi]
+\label{az1:cor:global-cauchy-path}
+Niech $U\subseteq\C$ będzie otwarty,
+$\gamma$ drogą zamkniętą w $U$, a
+$f\in\mathcal O(U)$. Jeżeli
+$\operatorname{Ind}_\gamma(w)=0$ dla każdego
+$w\in\C\setminus U$, to
+\[
+ \int_\gamma f(\zeta)\,\mathrm d\zeta=0.
+\]
+Ponadto dla $z\in U\setminus\gamma^*$ i każdego
+całkowitego $k\ge0$ zachodzi
+\[
+ \frac{k!}{2\pi i}\int_\gamma
+    \frac{f(\zeta)}{(\zeta-z)^{k+1}}\,\mathrm d\zeta
+ =\operatorname{Ind}_\gamma(z)f^{(k)}(z).
+\]
+\end{wniosek}
+\begin{proof}
+Łańcuch z jednym składnikiem $\gamma$ o
+współczynniku $1$ jest cyklem, ponieważ
+$\gamma$ jest zamknięta. Jego całka i indeks
+są całką i indeksem tej drogi. Stosujemy
+twierdzenie \ref{az1:thm:global-cauchy}
+oraz wniosek \ref{az1:cor:global-cauchy-derivatives}.
+\end{proof}
+
+Nie zakładamy w tych wynikach, że cały zbiór
+$U$ jest obszarem jednospójnym. Warunek
+zerowego indeksu poza $U$ dotyczy konkretnego
+cyklu. W szczególności wzór dla pochodnych nie
+wymaga, aby indeks wewnątrz $U$ wynosił $1$.
