@@ -320,3 +320,6 @@ Rozliczono §7–8 Błockiego i istniejącą teorię szeregów AM2-11. Cztery se
 
 ### 09.12.2026 — AZ1-09, szkic sekcji 1–2
 Tworzenie 2/4: rozwinięcie Taylora, promienie, oszacowania, analityczność i jednoznaczność. Raport audits/complex_analysis_i/2026-12-09-AZ1-09-draft-01.md. Kontrola statyczna PASS; bez aktywacji, nowych przykładów, CI i formalnych awansów. Następnie sekcje 3–4.
+
+### 09.12.2026 — AZ1-09, szkic sekcji 3–4
+Tworzenie 4/4: lokalny rozkład, krotność, identyczność, izolowanie zer, lokalna odwrotność i postać potęgowa, lokalne przeciwobrazy oraz różnowartościowość. Sekcje 1–2 niezmienione. Raport audits/complex_analysis_i/2026-12-09-AZ1-09-draft-02.md. Kontrola statyczna PASS. Bez aktywacji, nowych przykładów, CI i formalnych awansów. Następnie audyt naprawczy sekcji 1–2.
