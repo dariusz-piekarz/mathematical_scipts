@@ -94,3 +94,6 @@ DA-05–08: lokalny odczyt drugiej partii (22 zamiany) zakończony; kontynuacja 
 
 
 DA-05–08: odczyt trzeciej partii (33 zamiany) i inwentaryzacja jednostek formalnych oraz tekstu ciągłego. Ostatnie 23 lokalne doprecyzowania wymagają jednorazowego odczytu; zakres wskazany w [raporcie](../../audits/differential_algebra/2026-12-09-DA-05-08-R3-S3-coverage-reconciliation.md). DK-01 otwarte do ostatniego odczytu i uzgodnienia dowodów, bez ponawiania historycznych audytów. Rejestry, manifest, integracja i CI odrębne.
+
+
+DA-05–08: czwarta partia odczytana jednorazowo (17 jednostek i 3 zakresy tekstu ciągłego), dwie korekty językowe DA-06 odczytane. Pokrycie DK-01 53/53 teorii i 24/24 przykładów, zakresy tekstu ciągłego przyjęte merytorycznie. [Raport](../../audits/differential_algebra/2026-12-09-DA-05-08-DK-01-local-acceptance.md). Zachowano E3/DG-01; rejestry, manifest, integracja, CI/PDF pozostają otwarte.
