@@ -197,3 +197,6 @@ DA-16: audyt naprawczy sekcji 1–3, 19 celowanych zamian, osobna diagnostyka R3
 
 
 DA-16: audyt naprawczy sekcji 4–5, 30 lokalnych zamian, osobna diagnostyka R3/S3 ośmiu grup. [Raport](../../audits/differential_algebra/2026-12-09-DA-16-repair-02.md). Audyt naprawczy i diagnostyka 5/5 sekcji, 17 grup łącznie, bez czystej stabilizacji. Rozdzielono grupy abstrakcyjne od obrazów w dowodzie gęstości, rozpisano konstrukcję przedłużeń i kompatybilność, doprecyzowano konteksty. Sekcje 1–3 bez zmian; kontrola strukturalna PASS. Bez nowych przykładów, formalnych odbiorów, CI/PDF i zmian aktywnej książki. Następnie pierwsza stabilizacja teorii sekcji 1–3, potem 4–5. DA-owner zachowany; routing odrębny.
+
+
+DA-16: pierwsza stabilizacja, sekcje 1–3: 5/9 grup czystych, 4/9 z lokalnymi uzupełnieniami (4 zamiany). [Raport](../../audits/differential_algebra/2026-12-09-DA-16-stabilization-01-part-01.md). Zweryfikowano niezależność topologii grupy PPV od macierzy fundamentalnej i doprecyzowano konteksty. Sekcje 4–5 niezmienione, bez formalnego odbioru. Następnie pierwszy czysty odczyt czterech zmienionych grup oraz pierwsza stabilizacja sekcji 4–5. Bez nowych przykładów, CI/PDF i aktywacji. DA-owner zachowany; routing odrębny.
