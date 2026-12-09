@@ -676,3 +676,6 @@ Aktywny przydział LIE-owner: LIE-22, przyszły szkic `drafts/pl/lie_algebras/22
 
 ### LIE-22 — tworzenie grup 1–2 (09.12.2026)
 Szkic `drafts/pl/lie_algebras/22-zespolenie-i-formy-rzeczywiste.tex`: 2/5 grup, 10 jednostek etykietowanych, zespolenie i jego własność uniwersalna, formy rzeczywiste i sprzężenia, izomorfizmy form. R3/S3 uwzględniono podczas pisania. Raport `audits/lie_algebras/2026-12-09-LIE-22-construction-part-01.md`. Kontrola zagnieżdżenia środowisk i unikatowości etykiet PASS; bez formalnego audytu naprawczego, stabilizacji, odbioru sceptycznego, CI/PDF/P2 i E3/DG-01. Aktywne źródła i rejestry bez zmian. Następnie grupa 3 — forma Killinga, półprostota, ideały stabilne i prostota rzeczywista.
+
+### LIE-22 — tworzenie grupy 3 (09.12.2026)
+Szkic: 3/5 grup, 16 jednostek etykietowanych; dodano zgodność form Killinga, półprostotę, ideały stabilne, orbity prostych ideałów, alternatywę dla prostoty rzeczywistej i ograniczenie skalarów. Grupy 1–2 bez zmian. R3/S3 podczas pisania. Raport `audits/lie_algebras/2026-12-09-LIE-22-construction-part-02.md`. Unikatowość etykiet i zagnieżdżenie środowisk PASS. Bez aktywacji, audytów formalnych, CI/PDF/P2 i E3/DG-01. Następnie grupa 4 — forma rozszczepiona z prezentacji Serre'a.
