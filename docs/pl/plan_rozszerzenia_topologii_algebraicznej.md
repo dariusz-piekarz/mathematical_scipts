@@ -262,3 +262,6 @@ Sekcje 1–4/7, blob 82b7d61eb587787e4528d61bba0adc54d6c791dd, 12 dowodów, 3 pr
 
 ## AT-35 — trzecia partia kandydata (09.12.2026)
 Sekcje 1–6/7, blob c27d26ce7c4caeda677f76063bd9a118832bc02d, 18 dowodów, 7 przykładów, 51 etykiet. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-draft-03.md). Dodano homologię i kohomologię Bredona, pierścień Burnside'a, funktory Mackeya z formułą podwójnych warstw i przykłady z planu. Kontrola strukturalna PASS; audyt matematyczny, źródłowy i pełna kontrola archiwów otwarte. Bez CI, stabilizacji i formalnych odbiorów. Następnie sekcja 7: właściwa stabilna teoria ekwiwariantna.
+
+## AT-35 — domknięcie redakcji kandydata (09.12.2026)
+Sekcje 7/7, blob 02caeb231063d2b536841bafdce27d51d7968984, 21 dowodów, 7 przykładów, 64 etykiet. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-draft-04.md). Dodano sfery reprezentacji, RO(G), kompletne uniwersum, właściwą stabilną teorię ekwiwariantną, powiązania Mackey/Bredon/Burnside. Warunkowy temat Smitha/lokalizacji odłożono. Kontrola strukturalna PASS, pełny audyt matematyczny i źródłowy otwarty. Bez CI, stabilizacji i formalnych odbiorów. Następnie audyt naprawczy sekcji 1–2.
