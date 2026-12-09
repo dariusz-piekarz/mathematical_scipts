@@ -544,3 +544,6 @@ Ponowne żądanie CI: commit 4b63bb0a6b5c9af26977a850baff53d731daf357, reviewed_
 
 ## AT-36 — lokalna korekta składu PDF (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-36-pdf-layout-repair.md). Jeden wiersz `\\newpage` przed podsekcją 36.7.4, blob 279e88ff530efc33884926ec0025aa46fb104378; usunięcie wiersza odtwarza źródło 9302090e2951f2a7d37df6cb558a4282f81467b0 znakowo. Teoria 2+1, przykłady 1+1 i R3/S3 zachowane. Poprzedni CI i PDF nie dotyczą nowego bloba. Następnie osobne żądanie globalnego CI, odbiór zmienionych stron PDF, uzgodnienie rejestrów i ITER6. Bez formalnych awansów.
+
+## AT-36 — końcowy odbiór techniczny i formalny (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-final-technical-acceptance.md). Blob 279e88ff530efc33884926ec0025aa46fb104378; zachowane 2+1, 1+1 i R3/S3. CI 48390299271 PASS, resolver 48390228644 PASS, PDF 16327421853: 618 stron, 615/618 render-identycznych, trzy zmienione strony obejrzane, skład PASS. E3/DG-01 formalnie zamknięte lokalnie na stagingu, cztery rejestry uzgodnione. Następnie integracja na aktualnym ITER6 i odbiór zmienionych wejść, bez filtrów stagingu. Pełny skan archiwów, P2 i globalny odbiór pozostają otwarte.
