@@ -268,3 +268,6 @@ Sekcje 7/7, blob 02caeb231063d2b536841bafdce27d51d7968984, 21 dowodów, 7 przyk�
 
 ## AT-35 — audyt naprawczy sekcji 1–2 (09.12.2026)
 Odczytano 17 jednostek (5 dowodów, 3 przykłady, 5 definicji, 1 fakt, 3 akapity/wprowadzenia); blob 3f7b4bcf8c24cacf0e2258b3ad7887a180c3669a. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-repair-sections-01-02.md). Naprawiono kompletność definicji G-CW, wykazanie warunków CW dla punktów stałych i orbit, typy i uzasadnienia działań, funktorialności i przykładów. May 1982 i 1996 zweryfikowane bezpośrednio; kontrola archiwów celowana, globalny skan treści otwarty. Sekcje 3–7 niezmienione. Bez CI, stabilizacji i formalnych odbiorów. Następnie audyt naprawczy sekcji 3–4.
+
+## AT-35 — audyt naprawczy sekcji 3–4 (09.12.2026)
+17 jednostek, 7 dowodów, blob 9db2c95b9ab49db98ed662d69d91b68afff31b8f. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-repair-sections-03-04.md). Naprawiono kompletność Borela, warunki CGWH, zgodność pierścienia grupowego z AT-34 i uzasadnienie lokalizacji Elmendorfa. Serre i Elmendorf zweryfikowane bezpośrednio; dodatkowe źródła i pełny globalny skan archiwów otwarte. Sekcje 1–2 i 5–7 niezmienione. Bez CI i formalnych odbiorów. Następnie audyt naprawczy sekcji 5–6.
