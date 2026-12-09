@@ -1,0 +1,31 @@
+name: DA-14 ownership scan (isolated)
+on:
+  push:
+    branches:
+      - da14-ownership-scan-20261209
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: aab825604d1ba971003e3b1a8d3a8791f840af22
+          persist-credentials: false
+      - name: Scan pinned source tree
+        run: |
+          set -eu
+          git rev-parse HEAD > revision.txt
+          git ls-files '*.tex' > tex-paths.txt
+          git ls-files -s '*.tex' > tex-blobs.txt
+          git grep -n -i -E 'Dickson|Gr.bner|Groebner|antyłańcuch|antichain|nieporównywaln|porządek współrzędn|componentwise|jednomianow|monomial|well.quasi|quasi.porządek|podciąg niemalejący|minimaln.{0,80}(skończenie|skończon)|skończenie.{0,80}minimaln' -- '*.tex' > ownership-hits.txt || test "$?" -eq 1
+          wc -l tex-paths.txt ownership-hits.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: da14-ownership-scan
+          path: |
+            revision.txt
+            tex-paths.txt
+            tex-blobs.txt
+            ownership-hits.txt
