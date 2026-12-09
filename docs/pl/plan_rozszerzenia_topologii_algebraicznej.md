@@ -259,3 +259,6 @@ Sekcje 1–2/7, blob 6e6e9114afaaa16390258bd12dbc05327a2aac72, 5 dowodów, 3 prz
 
 ## AT-35 — druga partia kandydata (09.12.2026)
 Sekcje 1–4/7, blob 82b7d61eb587787e4528d61bba0adc54d6c791dd, 12 dowodów, 3 przykłady, 33 etykiet. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-draft-02.md). Dodano konstrukcję Borela i kategorię orbit, Elmendorf jako fakt zewnętrzny, systemy współczynników i reprezentowalne funktory abelowe. Kontrola strukturalna PASS; audyt matematyczny i pełny odczyt archiwów otwarte. Bez CI, stabilizacji i formalnych odbiorów. Następnie sekcje 5–6: Bredon, Burnside i Mackey.
+
+## AT-35 — trzecia partia kandydata (09.12.2026)
+Sekcje 1–6/7, blob c27d26ce7c4caeda677f76063bd9a118832bc02d, 18 dowodów, 7 przykładów, 51 etykiet. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-draft-03.md). Dodano homologię i kohomologię Bredona, pierścień Burnside'a, funktory Mackeya z formułą podwójnych warstw i przykłady z planu. Kontrola strukturalna PASS; audyt matematyczny, źródłowy i pełna kontrola archiwów otwarte. Bez CI, stabilizacji i formalnych odbiorów. Następnie sekcja 7: właściwa stabilna teoria ekwiwariantna.
