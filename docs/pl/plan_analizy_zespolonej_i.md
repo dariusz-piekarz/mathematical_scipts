@@ -512,3 +512,6 @@ Lokalne 2+1 PASS, R3 21/21, S3 21/21, dowody 19/19. Brak zmian TeX (82335b419a84
 
 ### 09.12.2026 — AZ1-12, aktywacja
 Aktywny na gałęzi kandydackiej jako rozdział drukowany 11, dokładny blob 82335b419a849c91613bae086a7d007a291f69df, test 9b6a9972f8f8ad8002e7f4a487fd4ec607fe2349. Książka i katalog 11 wejść, poprzednie 10 bez zmian. CI rozszerzone bez usuwania poprzednich kontroli, lokalne wpisy kandydackie uzgodnione. Raport audits/complex_analysis_i/2026-12-09-AZ1-12-activation-01.md. CI/PDF i formalne odbiory otwarte, bez zmian ITER6. Następnie odbiór techniczny i AZ1-13.
+
+### 09.12.2026 — AZ1-13, przegląd materiałowy
+Rozliczono §11 Błockiego, s. 29–31 (tw. 11.1–11.3) oraz AM2-08/09/11, AZ1-05/07/08/09/11. Cztery sekcje: pierścień zbieżności, istnienie rozwinięcia przez globalny wzór Cauchy'ego, jednoznaczność i oszacowania, różniczkowanie i pierwotna. W dowodzie używać wyłącznie wewnętrznych promieni; rozróżnić przypadki r=0, R=∞ i r≥R. Wzory na współczynniki bez powtarzania teorii AM II. Klasyfikacja osobliwości AZ1-14, residua AZ1-16. Raport audits/complex_analysis_i/2026-12-09-AZ1-13-material-review-01.md. Przydział drafts/pl/complex_analysis_i/13-szeregi-laurenta.tex; tworzenie 0/4, pełne archiwa otwarte. CI AZ1-12: 11/11 zestawów testów PASS, kompilacja w toku przy sprawdzeniu. Bez zmian ITER6. Następnie tworzenie sekcji 1–2.
