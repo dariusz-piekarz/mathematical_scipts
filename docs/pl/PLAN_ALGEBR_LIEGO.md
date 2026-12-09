@@ -706,3 +706,6 @@ Szkic `drafts/pl/lie_algebras/23-inwolucje-i-rozklady-cartana.tex`: 1/5 grup, 5 
 
 ### LIE-23 — tworzenie grupy 2 (09.12.2026)
 Szkic: 2/5 grup, 9 jednostek etykietowanych, 8 dowodów. Nawias przestrzeni własnych, automorfizmy |A|^t oraz sgn(A), transport przez liniową/antyliniową inwolucję i wzór F*=τF^{-1}τ. R3/S3 przy pisaniu; grupa 1 bez zmian. Raport `audits/lie_algebras/2026-12-09-LIE-23-construction-part-02.md`. Struktura PASS (10 etykiet). Bez aktywacji, audytów formalnych, CI/PDF/P2. Następnie grupa 3 — istnienie inwolucji Cartana.
+
+### LIE-23 — tworzenie grupy 3 (09.12.2026)
+Szkic: 3/5 grup, 12 jednostek etykietowanych, 11 dowodów. Komutujące sprzężenie zwarte przez A=στ i P=|A|, istnienie inwolucji Cartana, bijekcja z komutującymi zwartymi sprzężeniami oraz forma zwarta k⊕ip. R3/S3 przy pisaniu; grupy 1–2 bez zmian. Raport `audits/lie_algebras/2026-12-09-LIE-23-construction-part-03.md`. Struktura PASS (13 etykiet). Bez aktywacji, audytów formalnych, CI/PDF/P2. Następnie grupa 4 — jednoznaczność z dokładnością do sprzężenia.
