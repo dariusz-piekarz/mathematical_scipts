@@ -141,7 +141,7 @@ function buildProsePreview(container, source, moduleId) {
       if(command==='markboth'){group();group();continue;}
       // Suppress only the internal equation-label bookkeeping block, not arbitrary TeX.
       if(command==='makeatletter'){
-        const bookkeeping=/^(?:\s|%[^\n]*\n)*\\protected@edef\s*\\@currentlabel\s*\{\s*\\p@equation\s*\\theequation\s*\}(?:\s|%[^\n]*\n)*\\ifdefined\s*\\theHequation(?:\s|%[^\n]*\n)*\\edef\s*\\@currentHref\s*\{\s*equation\.\\theHequation\s*\}(?:\s|%[^\n]*\n)*\\fi(?:\s|%[^\n]*\n)*\\makeatother\b/.exec(text.slice(i));
+        const bookkeeping=/^(?:\s|%[^\n]*\n)*\\protected@edef\s*\\@currentlabel\s*\{\s*\\p@equation\s*\\theequation\s*\}(?:\s|%[^\n]*\n)*\\ifdefined\s*\\theHequation(?:\s|%[^\n]*\n)*\\edef\s*\\@currentHref\s*\{\s*equation\.\\theHequation\s*\}(?:\s|%[^\n]*\n)*\\fi(?:\s|%[^\n]*\n)*(?:\\label\s*\{[^{}\r\n]+\}(?:\s|%[^\n]*\n)*)?\\makeatother\b/.exec(text.slice(i));
         if(bookkeeping){i+=bookkeeping[0].length;continue;}
       }
       if(command==='phantomsection'||command==='FloatBarrier')continue;

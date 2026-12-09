@@ -21,6 +21,22 @@ with sync_playwright() as pw:
     assert page.evaluate(r"() => displayTitle('\\vec{C} \\varphi')") == r'\vec{C} \varphi'
     assert page.evaluate(r"() => displayTitle('\\v{c} \\v S')") == 'č Š'
     print('TOP-10: caron in metadata and reader heading OK', flush=True)
+    # Historical equation aliases must never expose TeX bookkeeping as prose.
+    for module, title, labels in (
+        ('DA-03', 'Postać Liouville', ('eq:liouville',)),
+        ('DA-04', 'Kryteria', ('eq:hyperexp', 'eq:elliptic-liouville')),
+    ):
+        page.evaluate("code => openModule(code)", module)
+        reader = page.locator('#simplified')
+        reader.locator('h2').filter(has_text='Liouville' if module == 'DA-03' else title).wait_for(timeout=60000)
+        raw = page.locator('#latexSource').text_content()
+        for label in labels:
+            assert r'\label{' + label + '}' in raw, (module, label)
+        visible = reader.inner_text()
+        for command in ('makeatletter', 'makeatother', '@currentlabel', '@currentHref', 'theHequation', 'protected@edef'):
+            assert command not in visible, (module, command)
+        assert reader.locator('.katex').count() > 0, module
+    print('DA-03/04: historical equation aliases hidden in reader; original source retained', flush=True)
     # AM2-28 must work through the actual indexed reader route, before other figure tests.
     page.evaluate("() => openModule('AM2-28')")
     am28 = page.locator('#simplified')
