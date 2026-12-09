@@ -721,3 +721,6 @@ Odczyt 5/5 sekcji, 19/19 jednostek, 18/18 dowodów i tekst ciągły; 19 lokalnyc
 
 ### LIE-23 — pierwsza czysta stabilizacja (09.12.2026)
 Blob 55eb1f8f906537fff9da123b64d11c8288cd308c bez zmian; 1/2: 5/5 sekcji, 19/19 jednostek, 18/18 dowodów, tekst ciągły 6/6; R3/S3 osobno PASS, bez koniecznych poprawek. 4/4 bezpośrednich zależności zgodnych, 34/34 celów ref i 20 etykiet zachowane. Raport `audits/lie_algebras/2026-12-09-LIE-23-stabilization-01.md`. Bez aktywacji, formalnych E3/DG-01/DK-01, CI/PDF/P2. Następnie druga czysta stabilizacja.
+
+### LIE-23 — druga czysta stabilizacja (09.12.2026)
+Blob 55eb1f8f906537fff9da123b64d11c8288cd308c bez zmian; 2/2: 5/5 sekcji, 19/19 jednostek, 18/18 dowodów, tekst ciągły 6/6; R3/S3 osobno PASS, bez koniecznych poprawek. 4/4 bezpośrednich zależności zgodnych, 34/34 celów ref i 20 etykiet zachowane. Raport `audits/lie_algebras/2026-12-09-LIE-23-stabilization-02.md`. Bez aktywacji, formalnych E3/DG-01/DK-01, CI/PDF/P2. Następnie sceptyczny odbiór.
