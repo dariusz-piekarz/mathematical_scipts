@@ -404,3 +404,6 @@ Nowe grupy 5/5, R3/S3 osobno PASS, lokalne 2+1 domknięte na niezmienionym blobi
 
 ### 09.12.2026 — AZ1-11, pierwsza stabilizacja
 23/23 grup, R3 i S3 osobno 23/23, czysty odczyt 1/2 na niezmienionym blobie 85a8aaca49d7abd4f19894a71e52cb9022438b06. Statyka: 10 etykiet, 8 dowodów, 33 odsyłacze, brak brakujących celów w sprawdzonych źródłach. Raport audits/complex_analysis_i/2026-12-09-AZ1-11-stabilization-01.md. Bez wykonawczego P2, pełnego resolvera, pełnych archiwów, CI i formalnych awansów. Następnie druga czysta stabilizacja 23 grup AZ1-11.
+
+### 09.12.2026 — AZ1-11, druga stabilizacja
+Drugi czysty odczyt 23/23, R3 i S3 osobno 23/23, teoria 2/2 na niezmienionym blobie 85a8aaca49d7abd4f19894a71e52cb9022438b06. Odczyt hipotez przywołanych wyników, kontrola przejść granicznych i lokalnych zależności. Statyka 10 etykiet, 8 dowodów, 33 odsyłacze, 10 zgodnych zależności. Raport audits/complex_analysis_i/2026-12-09-AZ1-11-stabilization-02.md. Bez wykonawczego P2, pełnego resolvera, pełnych archiwów, CI i formalnych awansów. Następnie sceptyczny odbiór wszystkich 23 grup AZ1-11.
