@@ -271,3 +271,6 @@ Odczytano 17 jednostek (5 dowodów, 3 przykłady, 5 definicji, 1 fakt, 3 akapity
 
 ## AT-35 — audyt naprawczy sekcji 3–4 (09.12.2026)
 17 jednostek, 7 dowodów, blob 9db2c95b9ab49db98ed662d69d91b68afff31b8f. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-repair-sections-03-04.md). Naprawiono kompletność Borela, warunki CGWH, zgodność pierścienia grupowego z AT-34 i uzasadnienie lokalizacji Elmendorfa. Serre i Elmendorf zweryfikowane bezpośrednio; dodatkowe źródła i pełny globalny skan archiwów otwarte. Sekcje 1–2 i 5–7 niezmienione. Bez CI i formalnych odbiorów. Następnie audyt naprawczy sekcji 5–6.
+
+## AT-35 — audyt naprawczy sekcji 5–6 (09.12.2026)
+18 jednostek, 6 dowodów i 4 przykłady, blob a7226647ba0509b4240f19b6180b0d20bba211ef. [Raport](../../audits/algebraic_topology/2026-12-09-AT-35-repair-sections-05-06.md). Naprawiono zakres AT-05 przez rozszerzenie z AT-06, rozpisano operator pryzmatu, doprecyzowano wariancję, typy, rozkład orbit i aksjomaty Mackeya. Rachunki czterech przykładów sprawdzono; pełny odczyt May I.4 i globalna kontrola archiwów otwarte. Sekcje 1–4 i 7 niezmienione. Bez CI i formalnych odbiorów. Następnie audyt naprawczy sekcji 7.
