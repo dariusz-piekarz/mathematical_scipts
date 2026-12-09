@@ -1,0 +1,21 @@
+# LIE-16 — sceptyczny odbiór teorii i DK-01 (09.12.2026)
+
+Źródło chapters/pl/lie_algebras/16-wzor-wymiarowy-weyla.tex, blob 9793ceb246e39d2fc84d3871cc2bfc6ab328acb6. Ponowny odczyt na gałęzi po zapisaniu b1867f08bf4dd3c2f5a9ff1c8c29057a1dea75d4 i 41bf28cc7bb9e393e4f7682146f2d1bbfcc495b7. Odrębny sceptyczny odczyt po dwóch czystych odczytach wszystkich 12 jednostek teorii (raporty targeted-stabilization-01/02/03). Zależności przypięte zgodnie z raportem naprawczym, 9/9 zgodnych na d21b082d130757f9edd2ffe69f44ba889fe99098. DIM-01/02 bez powtórnego liczenia.
+
+| Jednostka | R3 | S3 | Próba podważenia i wynik |
+|---|---|---|---|
+| 5–11, kontekst | PASS | PASS | K może nie zanurzać się w C; używane są wyłącznie całkowite współrzędne wag i wymierne parowania, przedłużone do E. Półprostota, nie prostota, wystarcza do wszystkich zastosowań. rho należy do P. |
+| 15–21, definicja | PASS | PASS | Symbol e^mu jest formalnym elementem bazy, nie wartością rzeczywistej funkcji wykładniczej; rozszerzenie z bazy jest jednoznaczne, również dla v=0 i t=0. |
+| 22–26, własności | PASS | PASS | Nie ma nieskończonych sum ani problemu z przechodzeniem do granicy pod sumą; zachowanie jedynki i mnożenia wynika z reguły na bazie. Augmentacja charakteru daje wymiar, nie liczbę różnych wag. |
+| 28–40, teza symetrii | PASS | PASS | Działa również dla wag osobliwych i niedominujących; nie wprowadzono dzielenia przez alternant. rho jest dozwolonym argumentem. |
+| 41–52, dowód symetrii | PASS | PASS | Inwersja w W zachowuje znak, a izometria przenosi w na drugi argument jako w^-1. Po zamianie indeksu skończona suma jest dokładnie drugim alternantem; znak wykładnika w mianowniku odpowiada e^-alpha. |
+| 54–67, teza rzędu | PASS | PASS | Ścisła dominacja zapewnia dodatnie parowania ze wszystkimi dodatnimi korzeniami. Dla wagi na ścianie wniosek nie byłby prawdziwy, ale hipoteza ją wyklucza. k całkowite, potęga zerowa określona. |
+| 68–80, dowód rzędu | PASS | PASS | Każdy czynnik ma niezerowy współczynnik liniowy b_alpha, a czynnik wykładniczy ma wyraz stały 1; iloczyn ma dokładnie rząd N, bez kasowania wyrazów wiodących. Szereg po podzieleniu przez t usuwa osobliwość w 0. Porównanie współczynników daje moment N! razy iloczyn, nie jego odwrotność. |
+| 84–94, teza wzoru | PASS | PASS | lambda może leżeć na ścianie lub być zerem, ale lambda+rho jest ściśle dominująca. Mianowniki niezerowe w obu postaciach. Wymiar nad K porównywany jako liczba całkowita. |
+| 95–108, dowód wzoru | PASS | PASS | Specjalizacja tożsamości iloczynowej omija niedozwolone podstawienie do ilorazu 0/0. Dla każdego rzeczywistego t różnego od zera mianownik nie znika; normalizacja przez t^N obowiązuje dla obu stron, także przy t<0. Granica znormalizowanego mianownika dodatnia. Zgodność formy i wartości na h_alpha rozciąga się przez wymierną bazę, nie przez nieistniejące rozszerzenie K-liniowe do E. |
+| 110–119, wniosek | PASS | PASS | Wielomian z Q[X] opisuje wartości dla m całkowitego nieujemnego; nie twierdzi się istnienia modułu dla dowolnego X. Stopień liczy czynniki niestałe, również dla wag na ścianach i lambda=0. |
+| 120–122, dowód wniosku | PASS | PASS | m lambda należy do P_+. Parowania nieujemne, denominatory dodatnie i wymierne. Iloczyn współczynników wiodących niezerowy, stałe czynniki to 1; dla lambda=0 wielomian stały 1 ma stopień 0. |
+| 183, zakończenie | PASS | PASS | Równe wymiary nie implikują izomorfizmu; omega1 i omega2 to różne wagi najwyższe A2, a oba wymiary są wcześniej obliczone. |
+
+## Zestawienie DK-01
+Teoria 12/12 po 2+1, 4/4 dowodów. Przykłady 3/3 po 1+1 (example-skeptical-01: A1/A2, example-skeptical-02: B2/G2). R3 15/15, S3 15/15, brak otwartych jednostek matematycznych w rozdziale. DK-01 merytorycznie PASS. Pokrycie obejmuje wiersze 5–11, 15–26, 28–52, 54–80, 84–108, 110–122, 126–181, 183; pominięte jedynie nagłówki, puste wiersze i techniczne etykiety. Wcześniejsza statyczna kontrola 25/25 jawnych celów odsyłaczy i 9 etykiet zachowuje ważność na zgodnych blobach. Historyczne DIM-01/02 zachowane. TeX niezmieniony. Brak dodatkowego CI, wykonawczego P2 i aktualnego PDF. Formalne DG-01/E3 pozostają otwarte; manifest wymaga aktualizacji i odbioru technicznego. Nie nadawano formalnego statusu na podstawie samego audytu matematycznego.
