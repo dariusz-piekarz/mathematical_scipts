@@ -482,3 +482,7 @@ Ponowne żądanie CI: commit 4b63bb0a6b5c9af26977a850baff53d731daf357, reviewed_
 
 ## AT-36 — audyt naprawczy sekcji 5–6 (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-36-repair-03.md). Odczyt naprawczy 6/7 sekcji, 22 celowanych zamian. Uściślono pierścień docelowy twierdzenia Quillena i osobny zanik nieparzystych stopni, konwencję O(1), generatory MU/BP, typy i gradacje oraz strukturę algebroidu Hopfa i zgodność współoperacji. Odczytano Rognesa §2.1–2.3 (preprint PDF), Millera s. 47–48 i tekst Quillena §2–3. 54/54 etykiety, 27/27 dowodów zachowane; pozostałe sekcje niezmienione. Bez formalnego odbioru, CI i aktywacji. Następnie audyt naprawczy sekcji 7.
+
+
+## AT-36 — audyt naprawczy sekcji 7 (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-repair-04.md). Odczyt naprawczy 7/7 sekcji, 31 celowanych zamian (łącznie 99). Uściślono kryterium Cartiera, naturalną typizację i jej idempotent, rekurencję Hazewinkela, interpretację współoperacji BP i wysokość. Ravenel A2.1.17–26 i Rognes §3 sprawdzone w PDF. 54/54 etykiety i 27/27 dowodów zachowane; sekcje 1–6 niezmienione. Otwarte dokładne zależności zewnętrzne i pozostałe archiwa; bez formalnego odbioru, CI i aktywacji. Następnie pierwsza stabilizacja 1–2.
