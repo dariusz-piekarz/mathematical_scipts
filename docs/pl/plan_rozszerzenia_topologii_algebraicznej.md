@@ -355,3 +355,6 @@ R3/S3 14/14 grup ostatniej partii (4 formalne, 10 tekstu ciągłego). Łącznie 
 
 ## Globalny audyt AT — etap 28 (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-global-consistency-28.md). Skan AT-09–16: 149 jednostek; kumulatywnie 17/36 (47,22%), 309 jednostek. D10–D12: powtórzenia definicji kohomologii, dowodu identyfikacji nad ciałem oraz rachunku Leibniza. D13–D18: rozgraniczenie nerwów, Thoma, klasyfikacji wiązek, wejść symplicjalnych KAT-33/35 i Cartana/Adema. D19/D20: DG-10 i DG-17 aktywne, 49 par tytułów, 11 identycznych treści i 5 identycznych dowodów w wybranym porównaniu. Własność międzytomowa wymaga uzgodnienia; nie modyfikowano DG. Następnie AT-17–24 i styki DG-18–20. Bez zmian TeX, CI/PDF i statusów.
+
+## Globalny audyt AT — etap 29 (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-global-consistency-29.md). AT-17–24: 101 jednostek, łącznie 25/36 (69,44%), 410 jednostek. D18 domknięcie porównania widm; D21–D31: kobordyzmy, Morse, indeksy, snopy. D22 i D24 powtórzony argument, D23 częściowe pokrycie porównania homologii Morse'a z DG-18. D27/D28 zachować różne dowody. Bez zmian TeX i formalnych odbiorów. Następnie AT-25–35, szczególnie AT-24/26/28 oraz ALG/KAT.
