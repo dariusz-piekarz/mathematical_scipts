@@ -509,3 +509,6 @@ PASS 2/2, R3 21/21, S3 21/21, 19/19 dowodów; źródło bez zmian (82335b419a849
 
 ### 09.12.2026 — AZ1-12, sceptyczny odbiór i przygotowanie integracji
 Lokalne 2+1 PASS, R3 21/21, S3 21/21, dowody 19/19. Brak zmian TeX (82335b419a849c91613bae086a7d007a291f69df), brak samodzielnych przykładów. Statyka 22 etykiety, 32 kwalifikowane wystąpienia (31 celów), 19 lokalnych, 23 pliki sprawdzone pod kątem kolizji i bezpośrednich odsyłaczy powrotnych. Raport audits/complex_analysis_i/2026-12-09-AZ1-12-skeptical-01.md. Kandydat testu docs/pl/complex_analysis_materials/az1-integration/test_complex_analysis_i_ch12.py.in, blob 9b6a9972f8f8ad8002e7f4a487fd4ec607fe2349, raport audits/complex_analysis_i/2026-12-09-AZ1-12-integration-preparation-01.md; pozycja drukowana 11, stabilny AZ1-12. Bez aktywacji, wykonania testów, formalnych E3/DG-01 i zmian ITER6. Następnie aktywacja i CI.
+
+### 09.12.2026 — AZ1-12, aktywacja
+Aktywny na gałęzi kandydackiej jako rozdział drukowany 11, dokładny blob 82335b419a849c91613bae086a7d007a291f69df, test 9b6a9972f8f8ad8002e7f4a487fd4ec607fe2349. Książka i katalog 11 wejść, poprzednie 10 bez zmian. CI rozszerzone bez usuwania poprzednich kontroli, lokalne wpisy kandydackie uzgodnione. Raport audits/complex_analysis_i/2026-12-09-AZ1-12-activation-01.md. CI/PDF i formalne odbiory otwarte, bez zmian ITER6. Następnie odbiór techniczny i AZ1-13.
