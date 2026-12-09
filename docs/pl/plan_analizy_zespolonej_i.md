@@ -290,3 +290,6 @@ CI 48261329067 PASS, PDF 43 strony, 101/101 celów odsyłaczy, wizualnie odebran
 
 ### 09.12.2026 — AZ1-08, szkic sekcji 1–2
 Zapisano lokalny wzór Cauchy'ego, różniczkowanie całek z jądrem, wzór dla wszystkich pochodnych i regularność rzeczywistą C∞. Tworzenie 2/4, 6 etykiet, statyczna kontrola odsyłaczy. Raport audits/complex_analysis_i/2026-12-09-AZ1-08-draft-01.md. Bez aktywacji i CI. Następnie wartość średnia, nierówności Cauchy'ego i Morera.
+
+### 09.12.2026 — AZ1-08, ukończenie szkicu
+Zapisano sekcje 3–4: wartość średnia, nierówności Cauchy'ego również dla koła otwartego, Morera i lokalna charakterystyka holomorficzności. Tworzenie 4/4, 11 etykiet, 10 dowodów i 28 wystąpień odsyłaczy sprawdzonych statycznie. Raport audits/complex_analysis_i/2026-12-09-AZ1-08-draft-02.md. Bez aktywacji, CI i formalnych awansów. Następnie audyt naprawczy sekcji 1–2.
