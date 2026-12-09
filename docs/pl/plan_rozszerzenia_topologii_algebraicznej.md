@@ -541,3 +541,6 @@ Ponowne żądanie CI: commit 4b63bb0a6b5c9af26977a850baff53d731daf357, reviewed_
 
 ## AT-36 — uruchomienie odbioru technicznego na stagingu (09.12.2026)
 [Raport](../../audits/algebraic_topology/2026-12-09-AT-36-technical-ci-start.md). Wejście CI 213158b1cd73f4d253805c5fe8a29704091026be. Potwierdzone przebiegi: preflight 48385422065, resolver 48385421863, globalny AT 48385421874 — w toku. Tylko lokalne filtry push stagingu rozszerzone, kryteria bez zmian. ITER6 przesunął się równolegle do 1866d5338af57895c0001e6ce220c4a814b08437; integracja wymaga uzgodnienia aktualnych wejść i rejestrów, bez przenoszenia filtrów. Następnie odbiór logów CI, resolvera i PDF; formalne E3/DG-01 otwarte.
+
+## AT-36 — lokalna korekta składu PDF (09.12.2026)
+[Raport](../../audits/algebraic_topology/2026-12-09-AT-36-pdf-layout-repair.md). Jeden wiersz `\\newpage` przed podsekcją 36.7.4, blob 279e88ff530efc33884926ec0025aa46fb104378; usunięcie wiersza odtwarza źródło 9302090e2951f2a7d37df6cb558a4282f81467b0 znakowo. Teoria 2+1, przykłady 1+1 i R3/S3 zachowane. Poprzedni CI i PDF nie dotyczą nowego bloba. Następnie osobne żądanie globalnego CI, odbiór zmienionych stron PDF, uzgodnienie rejestrów i ITER6. Bez formalnych awansów.
