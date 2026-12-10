@@ -1,4 +1,4 @@
-% DA-19 — szkic, sekcje 1–2/6; bez formalnego odbioru.
+% DA-19 — szkic, sekcje 1–3/6; bez formalnego odbioru.
 \chapter{Eliminacja różniczkowa i algorytm Rosenfelda--Gröbnera}
 \label{da:ch:rosenfeld-groebner}
 
@@ -685,8 +685,12 @@ względem $h_{<w}(H)$ liczymy w $R_{<w}$, nie w całym $R$.
 Niech $\mathcal A\subseteq R\setminus K$ i $H\subseteq R$
 będą skończone. Zbiór $\mathcal A$ nazywamy różniczkowo
 trójkątnym, jeżeli jego elementy mają parami różne zmienne
-wiodące oraz żadna z nich nie jest właściwą pochodną
-innej zmiennej wiodącej tego zbioru.
+wiodące i zbiór jest częściowo autoredukowany w sensie
+Definicji~\ref{da:def:rg-partial-full-reduction}.
+W szczególności żadna ze zmiennych wiodących nie jest
+właściwą pochodną innej zmiennej wiodącej tego zbioru.
+Sam ten warunek dotyczący zmiennych wiodących nie
+zastępuje wzajemnej częściowej redukcji wielomianów.
 Dla takiego zbioru każda para różnych elementów ze
 wspólną pochodną wiodącą ma nieporównywalne wielowskaźniki.
 Parę $\{A,B\}\subseteq\mathcal A$ o wspólnej pochodnej
@@ -774,3 +778,547 @@ Przy dopisywaniu równania do układu reszta może być
 zastąpieniem równania wyłącznie na gałęzi, na której
 odpowiedni mnożnik jest niezerowy. Dokładne reguły
 rozgałęziania będą przedmiotem dalszych sekcji.
+
+\section{Układy regularne, lemat Rosenfelda i lemat Lazarda}
+\label{da:sec:rg-regular-systems}
+
+Zachowujemy ciało $(K,\Delta)$ charakterystyki zero,
+pierścień $R$, zbiór zmiennych formalnych $\mathcal Y$
+oraz ustalone uporządkowanie różniczkowe $\prec$
+z sekcji~\ref{da:sec:rg-systems}--\ref{da:sec:rg-reduction}.
+Dla skończonych zbiorów $\mathcal A,H\subseteq R$
+piszemy $(\mathcal A)_R$ na oznaczenie zwykłego ideału
+pierścienia $R$ generowanego przez $\mathcal A$
+i $h_H=\prod_{h\in H}h$ (pusty iloczyn wynosi $1$).
+W odróżnieniu od ideału $[\mathcal A]_\Delta$,
+generowanie $(\mathcal A)_R$ nie obejmuje automatycznie
+pochodnych elementów $\mathcal A$.
+
+\begin{definicja}[Układ regularny i jego ideały]
+\label{da:def:rg-regular-system}
+Niech $\mathcal A\subseteq R\setminus K$ i $H\subseteq R$
+będą skończonymi zbiorami.
+Układ $(\mathcal A,H)$ nazywamy regularnym względem
+$\prec$, jeżeli:
+\begin{enumerate}
+\item $\mathcal A$ jest różniczkowo trójkątny, czyli
+jego elementy mają parami różne zmienne wiodące
+i są wzajemnie częściowo zredukowane;
+\item dla każdego $A\in\mathcal A$ mamy $S_A\in H$,
+a każdy element $H$ jest częściowo zredukowany
+względem $\mathcal A$;
+\item układ jest koherentny w sensie
+Definicji~\ref{da:def:rg-coherence}.
+\end{enumerate}
+Definiujemy dwa ideały w $R$:
+\[
+ \mathfrak d=[\mathcal A]_\Delta:h_H^\infty,
+ \qquad
+ \mathfrak b=(\mathcal A)_R:h_H^\infty.
+\]
+Ideał $\mathfrak d$ nazywamy regularnym ideałem
+różniczkowym określonym przez $(\mathcal A,H)$.
+Ideał $\mathfrak b$ jest jego algebraicznym odpowiednikiem.
+Rozróżniamy regularność układu i jego niesprzeczność;
+definicja regularności sama nie wyklucza $\mathfrak d=R$.
+Nie wymaga też pełnej autoredukcji $\mathcal A$ ani
+przynależności wszystkich $I_A$ do $H$.
+\end{definicja}
+
+Przyjmujemy wersję z pracy F.~Bouliera, D.~Lazarda,
+F.~Olliviera i M.~Petitot,
+\emph{Computing representations for radicals of finitely
+generated differential ideals}, Applicable Algebra in
+Engineering, Communication and Computing 20 (2009),
+73--121, DOI: 10.1007/s00200-009-0091-7
+(Definicje 13, 19, 22 oraz Twierdzenia 23, 25
+w numeracji preprintu autorów).
+Warunek koherencji z
+Definicji~\ref{da:def:rg-coherence} odpowiada ich
+ograniczeniu do pewnej zmiennej $v$ ściśle mniejszej
+od najmniejszej wspólnej pochodnej $w$.
+Istotnie, dla takiej pary zapiszmy
+\[
+ R_{\le v}=K[z\in\mathcal Y:z\preceq v],
+ \qquad
+ \mathcal A_{\le v}=
+ \{D^\gamma A:A\in\mathcal A,\ \gamma\in\mathbb N_0^s,\
+                    D^\gamma u_A\preceq v\},
+\]
+gdzie $z\preceq v$ oznacza $z\prec v$ lub $z=v$.
+Jeżeli istnieje zapis
+\[
+ M C(A,B)=\sum_{\ell=1}^{n}q_\ell D^{\gamma_\ell}A_\ell
+\]
+w $R_{<w}$, w którym $M$ jest iloczynem potęg
+elementów $H\cap R_{<w}$,
+$n\in\mathbb N_0$, $q_\ell\in R_{<w}$,
+$A_\ell\in\mathcal A$ oraz
+$D^{\gamma_\ell}u_{A_\ell}\prec w$ dla $1\le\ell\le n$,
+to wszystkie występujące wielomiany mają łącznie
+skończenie wiele zmiennych, każda z nich jest mniejsza
+od $w$. Jako $v\prec w$ wybieramy największą z nich,
+dołączając w razie potrzeby $u_A$ do zbioru rozpatrywanych
+zmiennych (dla pary nieredukcyjnej $u_A\prec w$).
+Wtedy zapis zachodzi już w $R_{\le v}$, a użyte pochodne
+należą do $\mathcal A_{\le v}$.
+Odwrotnie każdy taki zapis dla pewnego $v\prec w$
+jest zapisem w $R_{<w}$. Iloczyny potęg elementów
+skończonego zbioru nierówności i potęgi ich iloczynu
+określają to samo nasycenie: wystarczy uzupełnić
+wykładniki do wspólnego maksimum. Zmiana znaku
+wielomianu pary nie wpływa na przynależność do ideału.
+
+\begin{lemat}[Przedłużanie zgodności do wyższych wspólnych pochodnych]
+\label{da:lem:rg-prolonged-coherence}
+Niech $(\mathcal A,H)$ będzie układem regularnym.
+Ustalmy różne $A,B\in\mathcal A$ ze zmiennymi wiodącymi
+$u_A=y_{i,\alpha}$ oraz $u_B=y_{i,\beta}$
+($1\le i\le m$, $\alpha,\beta\in\mathbb N_0^s$).
+Niech $\lambda_j=\max(\alpha_j,\beta_j)$ dla $1\le j\le s$.
+Dla każdego $\tau\in\mathbb N_0^s$ takiego, że
+$\tau_j\ge\lambda_j$ dla $1\le j\le s$, połóżmy
+$v=y_{i,\tau}$ oraz
+\[
+ C_\tau=S_B D^{\tau-\alpha}A
+             -S_A D^{\tau-\beta}B .
+\]
+Wówczas
+\[
+ C_\tau\in\mathfrak a_{<v}(\mathcal A):h_{<v}(H)^\infty
+ \quad\text{w }R_{<v}.
+\]
+\end{lemat}
+\begin{proof}
+Różniczkowa trójkątność daje nieporównywalność
+$\alpha,\beta$ w porządku współrzędnych.
+Zatem oba wykładniki operatorów różniczkowych
+$\tau-\alpha$ i $\tau-\beta$ są niezerowe.
+Oba różniczkowane wielomiany mają zmienną wiodącą $v$
+i odpowiednio współczynniki wiodące $S_A,S_B$.
+Wyrazy zawierające $v$ w $C_\tau$ znoszą się,
+więc $C_\tau\in R_{<v}$.
+
+Stosujemy indukcję względem $|\tau-\lambda|$.
+Dla $\tau=\lambda$ teza jest warunkiem koherencji.
+Załóżmy, że zachodzi dla pewnego $\tau$,
+i ustalmy $j\in\{1,\ldots,s\}$.
+Oznaczmy $v'=D_j v$ i
+$h=h_{<v}(H)^n$, gdzie $n\in\mathbb N_0$ wybieramy tak,
+aby $h C_\tau\in\mathfrak a_{<v}(\mathcal A)$.
+Jeżeli $z\prec v$, to $D_jz\prec D_jv=v'$.
+Ze wzoru derywacji wielomianu wynika więc
+$D_j(R_{<v})\subseteq R_{<v'}$.
+Ponadto derywacja $D_j$ każdego generatora
+$D^\gamma T$ ideału $\mathfrak a_{<v}(\mathcal A)$
+($T\in\mathcal A$) jest generatorem
+$\mathfrak a_{<v'}(\mathcal A)$, ponieważ jej
+zmienną wiodącą jest $D_jD^\gamma u_T\prec v'$.
+Z reguły iloczynu wnioskujemy, że
+\[
+ D_j(h C_\tau)\in\mathfrak a_{<v'}(\mathcal A).
+\]
+Mnożymy tę przynależność przez $h$ i odejmujemy
+$(D_jh)h C_\tau$, który również należy do tego ideału,
+gdyż $hC_\tau\in\mathfrak a_{<v}(\mathcal A)$.
+Otrzymujemy
+\[
+ h^2 D_j C_\tau\in\mathfrak a_{<v'}(\mathcal A).
+\]
+Niech $P=D^{\tau-\alpha}A$, $Q=D^{\tau-\beta}B$.
+Oba są generatorami $\mathfrak a_{<v'}(\mathcal A)$,
+gdyż ich wspólna zmienna wiodąca $v$ poprzedza $v'$.
+Mamy
+\[
+ D_jC_\tau
+ =C_{\tau+\varepsilon_j}+(D_jS_B)P-(D_jS_A)Q.
+\]
+Separanty $S_A,S_B$ należą do $R_{<v}$,
+a ich pochodne do $R_{<v'}$.
+Odejmując dwa ostatnie składniki pomnożone przez $h^2$,
+otrzymujemy
+$h^2 C_{\tau+\varepsilon_j}\in\mathfrak a_{<v'}(\mathcal A)$.
+Ponieważ $H\cap R_{<v}\subseteq H\cap R_{<v'}$,
+iloczyn $h^2$ dzieli pewną potęgę $h_{<v'}(H)$.
+Daje to tezę dla $\tau+\varepsilon_j$.
+Każdy wielowskaźnik $\tau\ge\lambda$ w porządku
+współrzędnych uzyskuje się od $\lambda$ przez
+skończenie wiele takich kroków.
+\end{proof}
+
+\begin{twierdzenie}[Lemat Rosenfelda]
+\label{da:thm:rg-rosenfeld}
+Niech $(\mathcal A,H)$ będzie układem regularnym,
+a $\mathfrak d,\mathfrak b$ jego ideałami z
+Definicji~\ref{da:def:rg-regular-system}.
+Jeżeli $f\in R$ jest częściowo zredukowany
+względem $\mathcal A$, to
+\[
+ f\in\mathfrak d\quad\Longleftrightarrow\quad
+ f\in\mathfrak b.
+\]
+\end{twierdzenie}
+\begin{proof}
+Inkluzja $\mathfrak b\subseteq\mathfrak d$
+wynika z $(\mathcal A)_R\subseteq[\mathcal A]_\Delta$.
+Jeżeli $h_H=0$, oba ideały są całym $R$, zatem możemy
+założyć $h_H\ne0$. Piszemy $h=h_H$.
+Rozpatrujemy zwykłą lokalizację $T=R[h^{-1}]$
+względem zbioru potęg $h$; konstrukcja jest możliwa,
+bo $R$ jest dziedziną całkowitości i $h\ne0$.
+Każdy element $H$ jest odwracalny w $T$, ponieważ
+jest czynnikiem $h$. W szczególności odwracalne są
+wszystkie separanty $S_A$ dla $A\in\mathcal A$.
+Przynależność $f\in\mathfrak d$ jest równoważna
+przynależności obrazu $f/1$ do ideału $T$
+generowanego przez wszystkie $D^\gamma A$,
+$A\in\mathcal A$, $\gamma\in\mathbb N_0^s$.
+Wynika to z definicji nasycenia: każdy zapis
+w lokalizacji ma skończenie wiele mianowników
+będących potęgami $h$, które można usunąć przez
+pomnożenie przez dostatecznie wysoką potęgę $h$.
+Podobnie $f\in\mathfrak b$ jest równoważne
+$f/1\in(\mathcal A)_T$.
+Utożsamiamy elementy $R$ z ich obrazami w $T$.
+
+Załóżmy $f\in\mathfrak d$ i $f\notin\mathfrak b$.
+Istnieją skończone zapisy $f$ jako sumy wielokrotności
+elementów $\mathcal A$ i ich pochodnych o dodatnim rzędzie,
+ze współczynnikami w $T$. Każdy taki zapis musi
+zawierać przynajmniej jeden generator o dodatnim
+rzędzie różniczkowania, gdyż w przeciwnym razie
+$f\in(\mathcal A)_T$.
+Dla każdego zapisu bierzemy największą zmienną wiodącą
+spośród tych generatorów, które są pochodnymi
+o dodatnim rzędzie (nie spośród zmiennych współczynników
+ani nieróżniczkowanych elementów $\mathcal A$).
+Z dobrego uporządkowania $\mathcal Y$ wybieramy zapis,
+dla którego ta największa zmienna $v$ jest najmniejsza
+z możliwych.
+
+Wszystkie generatory o dodatnim rzędzie różniczkowania
+i zmiennej wiodącej $v$ mają postać
+\[
+ P_i=D^{\gamma_i}A_i=S_{A_i}v+B_i,
+ \qquad B_i\in R_{<v},\quad |\gamma_i|>0,
+ \qquad 1\le i\le k ,
+\]
+gdzie $k\ge1$ jest liczbą różnych takich generatorów,
+$A_i\in\mathcal A$ oraz $\gamma_i\in\mathbb N_0^s$.
+Dla ustalonego $A_i$ wielowskaźnik $\gamma_i$
+jest wyznaczony przez $v$, więc różne $P_i$
+odpowiadają różnym $A_i$.
+Dla $i>1$ zmienne wiodące $A_1,A_i$
+mają wspólną pochodną $v$; trójkątność zapewnia,
+że ich wielowskaźniki są nieporównywalne.
+Z Lematu~\ref{da:lem:rg-prolonged-coherence}
+otrzymujemy
+\[
+ S_{A_1}P_i-S_{A_i}P_1
+ \in\mathfrak a_{<v}(\mathcal A):h_{<v}(H)^\infty.
+\]
+W $T$ wszystkie czynniki $h_{<v}(H)$ są odwracalne.
+Dlatego różnica po lewej stronie należy w $T$
+do ideału generowanego przez pochodne elementów
+$\mathcal A$ o zmiennych wiodących mniejszych od $v$,
+w tym pochodne rzędu zero.
+Dzieląc przez $S_{A_1}$, otrzymujemy zapis $P_i$
+jako wielokrotności $P_1$ oraz skończonej sumy
+wielokrotności tych niższych generatorów.
+Podstawiając takie zapisy dla wszystkich $i>1$,
+zastępujemy wyjściowy zapis przez
+\[
+ f=cP_1+\sum_{\ell=1}^{a}c_\ell G_\ell ,
+ \qquad c,c_\ell\in T,\quad a\in\mathbb N_0,
+\]
+gdzie każdy $G_\ell$ jest albo elementem $\mathcal A$,
+albo jego pochodną o dodatnim rzędzie i zmiennej
+wiodącej ściśle mniejszej od $v$.
+
+Każdy wielomian $G_\ell$ jest niezależny od $v$.
+Dla pochodnych o mniejszej zmiennej wiodącej wynika
+to z definicji zmiennej wiodącej.
+Dla elementów $\mathcal A$ wynika to z ich wzajemnej
+częściowej redukcji, gdyż $v$ jest właściwą pochodną
+$u_{A_1}$; sam $A_1$ także nie zawiera $v$, bo
+$u_{A_1}\prec v$.
+Podobnie $f$ i każdy element $H$ są niezależne od $v$
+na mocy częściowej redukcji.
+Niech
+\[
+ B=K[z\in\mathcal Y:z\ne v][h^{-1}].
+\]
+Jest to podpierścień $T$, a $T=B[v]$, gdyż $h$
+nie zależy od $v$.
+W $B$ leżą $S_{A_1},B_1$; ponadto $S_{A_1}$ jest
+odwracalny w $B$, bo jest czynnikiem $h$,
+niezależnym od $v$.
+Definiujemy homomorfizm $B$-algebr
+$\psi:T=B[v]\to B$ przez podstawienie
+$v\mapsto -B_1/S_{A_1}$.
+Jest dobrze określony z własności uniwersalnej
+pierścienia wielomianów. Z definicji
+$\psi(P_1)=0$, natomiast
+$\psi(f)=f$ i $\psi(G_\ell)=G_\ell$.
+Stosując $\psi$ do ostatniego zapisu, dostajemy
+\[
+ f=\sum_{\ell=1}^{a}\psi(c_\ell)G_\ell.
+\]
+Jest to zapis w $T$, w którym nie ma żadnego
+generatora będącego pochodną o dodatnim rzędzie
+i zmiennej wiodącej większej lub równej $v$.
+Jeżeli nie ma już takich pochodnych wcale,
+otrzymujemy $f\in\mathfrak b$, wbrew założeniu.
+W przeciwnym razie największa z ich zmiennych
+wiodących jest mniejsza od $v$, wbrew minimalności.
+Sprzeczność kończy dowód.
+\end{proof}
+
+Dowód jest przystosowaniem argumentu minimalnej
+zmiennej wiodącej z Twierdzenia 23 wskazanej pracy.
+Nie korzysta z założenia, że zbiór wszystkich
+poprzedników zmiennej $v$ jest skończony.
+Lemat~\ref{da:lem:rg-prolonged-coherence} kontroluje
+wyższe wspólne pochodne, a podstawienie algebraiczne
+usuwa najwyższą spośród pochodnych występujących
+w konkretnym skończonym zapisie.
+
+\begin{twierdzenie}[Algebraiczny lemat Lazarda --- wynik zewnętrzny]
+\label{da:thm:rg-lazard-algebraic}
+Niech $k$ będzie ciałem charakterystyki zero,
+$X$ skończonym zbiorem algebraicznie niezależnych
+zmiennych formalnych, a $P=k[X]$ pierścieniem
+wielomianów. Ustalmy ścisły porządek liniowy na $X$.
+Niech $G\subseteq P\setminus k$ będzie skończonym
+zbiorem wielomianów o parami różnych zmiennych
+wiodących (w sensie tego porządku).
+Niech $U\subseteq P$ będzie skończonym zbiorem,
+zawierającym formalną pochodną każdego $g\in G$
+względem jego zmiennej wiodącej.
+Jeżeli $b=\prod_{u\in U}u$ (pusty iloczyn wynosi $1$)
+oraz $(G)_P:b^\infty\ne P$, to ideał
+$(G)_P:b^\infty$ jest radykalny.
+\end{twierdzenie}
+
+Przytaczamy bez dowodu część 1 Twierdzenia 3
+z pracy Bouliera, Lazarda, Olliviera i Petitot
+wskazanej powyżej, sekcja 2, wraz z hipotezami
+Definicji 2. Druga część ich twierdzenia, dotycząca
+wymiarów i parametrów składowych pierwszych,
+nie jest potrzebna do poniższego zastosowania.
+W przypadku $(G)_P:b^\infty=P$ radykalność
+również zachodzi, ponieważ cały pierścień
+jest ideałem równym swojemu pierwiastkowi.
+W szczególności nie jest wymagane, aby współczynniki
+wiodące wszystkich wielomianów należały do $U$.
+
+Wprowadzamy pierścień częściowo zredukowanych
+wielomianów względem $\mathcal A$:
+\[
+ \mathcal Y_0=
+ \mathcal Y\setminus
+ \{D^\gamma u_A:A\in\mathcal A,\
+                 \gamma\in\mathbb N_0^s,\ |\gamma|>0\},
+ \qquad R_0=K[\mathcal Y_0]\subseteq R .
+\]
+Wielomian należy do $R_0$ dokładnie wtedy,
+gdy jest częściowo zredukowany względem $\mathcal A$.
+Dla regularnego układu mamy
+$\mathcal A\cup H\subseteq R_0$: w przypadku
+$\mathcal A$ wynika to z trójkątności i z tego,
+że wielomian nie zawiera właściwych pochodnych
+własnej zmiennej wiodącej; w przypadku $H$
+jest to osobna hipoteza regularności.
+Podpierścień $R_0$ jest zwykłą $K$-algebrą wielomianową,
+nie zakładamy, że derywacje zachowują $R_0$.
+
+\begin{stwierdzenie}[Skończony pierścień algebraiczny]
+\label{da:st:rg-finite-algebraic-ring}
+Niech $(\mathcal A,H)$ będzie układem regularnym.
+Wybierzmy skończony zbiór $X_0\subseteq\mathcal Y_0$
+zawierający wszystkie zmienne występujące w elementach
+$\mathcal A\cup H$, i połóżmy $P_0=K[X_0]$,
+\[
+ \mathfrak b_0=(\mathcal A)_{P_0}:h_H^\infty .
+\]
+Wówczas $\mathfrak b=\mathfrak b_0 R$,
+$\mathfrak b\cap R_0=\mathfrak b_0R_0$,
+a $\mathfrak b_0$ i $\mathfrak b$ są radykalne.
+Ponadto
+\[
+ \mathfrak d\cap R_0=\mathfrak b_0R_0 .
+\]
+\end{stwierdzenie}
+\begin{proof}
+Pierścień $R$ jest pierścieniem wielomianów
+nad $P_0$ w zmiennych z $\mathcal Y\setminus X_0$.
+Dla każdego $g\in R$ możemy zapisać go jako
+skończoną sumę różnych jednomianów w tych
+dodatkowych zmiennych ze współczynnikami w $P_0$.
+Przynależność $g$ do $(\mathcal A)_R$
+jest równoważna przynależności każdego z tych
+współczynników do $(\mathcal A)_{P_0}$:
+w jedną stronę rozwijamy współczynniki skończonej
+sumy wielokrotności generatorów, w drugą składamy
+takie sumy dla poszczególnych współczynników.
+
+Ponieważ $h_H\in P_0$, przynależność
+$g\in(\mathcal A)_R:h_H^\infty$ jest równoważna
+istnieniu jednego $n\in\mathbb N_0$, dla którego
+wszystkie współczynniki $h_H^ng$ należą do
+$(\mathcal A)_{P_0}$.
+Z kolei warunek, by każdy współczynnik $g$
+należał do $\mathfrak b_0$, daje taki wspólny
+wykładnik przez wzięcie maksimum ze skończenie
+wielu wykładników. Dla $g=0$ możemy przyjąć $n=0$.
+Otrzymujemy $\mathfrak b=\mathfrak b_0R$.
+W przypadku $g\in R_0$ jego jednomiany używają tylko
+dodatkowych zmiennych z $\mathcal Y_0\setminus X_0$,
+co daje również $\mathfrak b\cap R_0=\mathfrak b_0R_0$.
+
+Jeżeli $\mathfrak b_0=P_0$, radykalność jest bezpośrednia.
+W przeciwnym przypadku stosujemy
+Twierdzenie~\ref{da:thm:rg-lazard-algebraic}
+do $k=K$, $X=X_0$, $G=\mathcal A$ oraz $U=H$.
+Hipotezy są spełnione: zmienne wiodące $\mathcal A$
+są różne, porządek jest ograniczeniem $\prec$,
+wszystkie separanty należą do $H$, a obliczanie
+ich jako formalnych pochodnych w $P_0$
+daje te same wielomiany co w $R$.
+Wynika stąd radykalność $\mathfrak b_0$.
+Zatem $P_0/\mathfrak b_0$ nie ma niezerowych
+elementów nilpotentnych.
+Pierścień $R/\mathfrak b$ jest pierścieniem
+wielomianów nad $P_0/\mathfrak b_0$ w zmiennych
+z $\mathcal Y\setminus X_0$.
+Taki pierścień również nie ma niezerowych
+elementów nilpotentnych.
+Istotnie, niezerowy wielomian zależy od skończenie
+wielu zmiennych; porządkujemy jego jednomiany
+leksykograficznie względem wybranej kolejności tych
+zmiennych. W każdej dodatniej potędze wielomianu
+współczynnik najwyższego jednomianu jest odpowiednią
+potęgą jego niezerowego współczynnika wiodącego
+i nie może zniknąć, ponieważ pierścień
+współczynników jest zredukowany.
+Dowodzi to radykalności $\mathfrak b$.
+
+Na mocy Lematu~\ref{da:thm:rg-rosenfeld}
+dla każdego $g\in R_0$ zachodzi
+$g\in\mathfrak d$ wtedy i tylko wtedy,
+gdy $g\in\mathfrak b$.
+Ostatnia równość wynika z poprzednio ustalonej
+kontrakcji $\mathfrak b\cap R_0=\mathfrak b_0R_0$.
+\end{proof}
+
+\begin{twierdzenie}[Radykalność regularnego ideału różniczkowego]
+\label{da:thm:rg-regular-radical}
+Niech $(\mathcal A,H)$ będzie układem regularnym,
+a $\mathfrak b$ jego ideałem algebraicznym.
+Niech $R_0$ będzie pierścieniem częściowo
+zredukowanych wielomianów względem $\mathcal A$;
+wybierzmy $X_0$, $P_0$ i $\mathfrak b_0$ jak w
+Stwierdzeniu~\ref{da:st:rg-finite-algebraic-ring}.
+Ideał $\mathfrak d=[\mathcal A]_\Delta:h_H^\infty$
+jest radykalnym ideałem różniczkowym i
+\[
+ \mathfrak d=J(\mathcal A,H).
+\]
+Dla dowolnego $f\in R$ i dowolnej częściowej reszty
+$r\in R_0$ otrzymanej metodą z
+Twierdzenia~\ref{da:thm:rg-reduction} zachodzi
+\[
+ f\in J(\mathcal A,H)
+ \quad\Longleftrightarrow\quad r\in\mathfrak b.
+\]
+Ponadto układ jest sprzeczny nad $K$ dokładnie wtedy,
+gdy $\mathfrak b=R$, równoważnie $\mathfrak b_0=P_0$.
+\end{twierdzenie}
+\begin{proof}
+Ideał $[\mathcal A]_\Delta$ jest różniczkowy.
+Argument różniczkowania nasycenia z
+Twierdzenia~\ref{da:thm:rg-saturation} stosuje się
+do dowolnego ideału różniczkowego, nie wymaga
+jego radykalności: z $h_H^nf\in[\mathcal A]_\Delta$
+wynika $h_H^{n+1}D_jf\in[\mathcal A]_\Delta$
+dla każdego $1\le j\le s$.
+Zatem $\mathfrak d$ jest ideałem różniczkowym.
+
+Dla $f\in R$ częściowa redukcja daje
+$Mf-r\in[\mathcal A]_\Delta$, gdzie
+$M$ jest iloczynem potęg separantów elementów
+$\mathcal A$. Wszystkie należą do $H$.
+Istnieją zatem $n\in\mathbb N_0$ i $L\in R$
+takie, że $LM=h_H^n$ (uzupełniamy wykładniki
+poszczególnych czynników).
+Z definicji nasycenia mnożenie przez $h_H$
+na $R/\mathfrak d$ jest injektywne.
+W szczególności $Mf\in\mathfrak d$ implikuje
+$f\in\mathfrak d$, ponieważ $LMf=h_H^nf$.
+Zatem
+\[
+ f\in\mathfrak d
+ \quad\Longleftrightarrow\quad r\in\mathfrak d
+ \quad\Longleftrightarrow\quad r\in\mathfrak b,
+\]
+gdzie druga równoważność wynika z częściowej redukcji
+$r$ i Lematu~\ref{da:thm:rg-rosenfeld}.
+
+Jeżeli $f^q\in\mathfrak d$ dla dodatniej liczby
+całkowitej $q$, to $M^qf^q-r^q\in\mathfrak d$,
+gdyż $Mf-r\in\mathfrak d$ i potęgowanie zachowuje
+równość w pierścieniu ilorazowym.
+Wynika stąd $r^q\in\mathfrak d$.
+Ponieważ $r^q\in R_0$, lemat Rosenfelda daje
+$r^q\in\mathfrak b$.
+Ideał $\mathfrak b$ jest radykalny na mocy
+Stwierdzenia~\ref{da:st:rg-finite-algebraic-ring},
+więc $r\in\mathfrak b$, a z powyższej równoważności
+$f\in\mathfrak d$. Dowodzi to radykalności.
+Z Twierdzenia~\ref{da:thm:rg-saturation} mamy
+\[
+ J(\mathcal A,H)
+ =\sqrt{[\mathcal A]_\Delta:h_H^\infty}
+ =\sqrt{\mathfrak d}=\mathfrak d .
+\]
+Równoważność przynależności jest więc udowodniona.
+
+Z Twierdzenia~\ref{da:thm:rg-universal-consequences}
+układ jest sprzeczny dokładnie wtedy, gdy $1\in\mathfrak d$.
+Wielomian $1$ jest częściowo zredukowany,
+więc równoważnie $1\in\mathfrak b$.
+Ze Stwierdzenia~\ref{da:st:rg-finite-algebraic-ring}
+i porównania współczynników mamy
+$1\in\mathfrak b$ dokładnie wtedy, gdy $1\in\mathfrak b_0$.
+\end{proof}
+
+Ostatnie twierdzenie odpowiada w zakresie radykalności
+części 1 Twierdzenia 25 oraz w zakresie przynależności
+Wnioskowi 24 wskazanej pracy. Nie wnioskujemy z niego,
+że $\mathfrak d$ musi być pierwszy.
+W szczególności równość $\mathfrak d=J(\mathcal A,H)$
+nie zastępuje testu niesprzeczności: regularne układy
+mogą określać ideał niewłaściwy.
+
+Dla niesprzecznego układu regularnego każdy element
+$H$ jest niezerowy modulo $\mathfrak d$ i modulo
+$\mathfrak b$ oraz nie jest dzielnikiem zera w żadnym
+z tych ilorazów. Dokładniej, jeśli $u\in H$ i $uf$
+należy do odpowiedniego nasycenia, to także $h_H f$
+należy do niego, bo $u$ jest czynnikiem $h_H$.
+Z definicji nasycenia otrzymujemy przynależność $f$.
+Dla właściwego ideału oznacza to, że obraz $u$
+jest niezerowy i mnożenie przez niego jest injektywne.
+Ta obserwacja uzasadnia późniejsze użycie mnożników
+na gałęziach regularnych; dla współczynników wiodących,
+które nie należą do $H$, nie zakładamy tej własności.
+
+Charakterystyka przynależności sprowadza nieskończony
+problem różniczkowy do problemu algebraicznego.
+Dla danej częściowej reszty $r$ wystarczy powiększyć
+skończony $X_0$ o zmienne występujące w $r$
+i sprawdzić nasycenie zwykłego ideału w odpowiednim
+skończonym pierścieniu wielomianów.
+Sposób wykonania tego testu za pomocą eliminacji
+algebraicznej zostanie omówiony po konstrukcji
+rozkładu na układy regularne.
