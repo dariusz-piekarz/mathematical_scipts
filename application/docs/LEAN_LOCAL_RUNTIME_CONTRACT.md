@@ -356,3 +356,43 @@ exec/migracji. Piny i pochodzenie pracowników ustala zaufany nadzorca.
 Pełny nadzorca, twarde zakończenie, limit zadań, rzeczywiste przygotowanie
 pracowników modelu i niezależny odbiór pozostają otwarte. Nie uruchomiono
 modelu, nie podłączono adaptera/API i nie nadano execution_allowed/certificate.
+
+## Limit zadań jądra w cgroup (11.12.2026)
+
+`ProcessGroup.create(..., task_limit=N)` opcjonalnie wymaga delegowanego
+kontrolera `pids` i ustawia `pids.max=N`, a następnie odczytuje przyjętą
+wartość. Zakres pilota: całkowite N od 1 do 4096; bool, brak delegacji,
+błąd zapisu lub niezgodny odczyt blokują żądanie. Produkcyjny konstruktor
+nie włącza kontrolerów w grupie rodzica. Dotychczasowy runner zarejestrowanych
+plików Lean zachowuje swoją ścieżkę bez tego opcjonalnego argumentu.
+
+Zgodnie z [dokumentacją jądra Linux](https://docs.kernel.org/admin-guide/cgroup-v2.html#pid)
+kontroler liczy zadania/TID, w tym wątki. Nie utożsamiamy jego licznika
+ze spisem procesów `cgroup.procs` ani z budżetem CPU. Przekroczenie limitu
+przez fork/clone jest odrzucane, ale zmiana organizacji grup lub obniżenie
+limitu może pozostawić `pids.current > pids.max`; ten stan jest tu blokowany.
+
+`observe_process_memory_group(..., task_limit=N)` przy obu odczytach wymaga
+`pids.max=N` i kanonicznego dodatniego `pids.current` nie mniejszego od liczby
+obserwowanych procesów i nie większego od N. Każdy odczyt pliku jest ograniczony
+do 32 B. Zwraca `task_limit` i ostatni `task_count`; nie nadaje uprawnień.
+
+Wewnętrzny obserwator HTTP wymaga jawnego `expected_task_limit` od zaufanego
+nadzorcy; brak argumentu blokuje wysłanie i zamyka gniazdo. Sprawdza kontrolę
+dla lidera i każdego pracownika przed i po HTTP. Limit jest częścią porównania
+próbek; liczba zadań może zmieniać się wewnątrz limitu. Brak danych, inny limit
+lub licznik poza zakresem blokują próbę i wycofują kompletny tekst odpowiedzi.
+Profil CPU nie jest źródłem domyślnego limitu wątków. Przyszły nadzorca musi
+użyć tej samej wartości przy tworzeniu i obserwacji grupy; nie pochodzi ona z GUI.
+
+Natywna próba wykorzystuje dedykowaną delegację i limit dwóch zadań: proces
+Python z jednym dodatkowym wątkiem. Wymaga rzeczywistej odmowy następnego
+fork i następnego wątku oraz wzrostu licznika `pids.events`, zgodnej obserwacji
+limitu/licznika i odrzucenia innego limitu. Bootstrap CI włącza `pids` wyłącznie
+w swojej prywatnej delegacji i wymaga 3/3 testów bez pominięć.
+
+Próbki nie zapewniają ciągłej niezmienności konfiguracji ani braku migracji;
+zaufany nadzorca musi kontrolować pisarzy i uprawnienia do cgroup, utrzymywać
+izolację oraz twardy termin i zakończenie. Sam limit zadań nie domyka pełnego
+nadzorcy i niezależnego odbioru. Bez modelu/inferencji, adaptera/API i zmian
+execution_allowed/certificate.

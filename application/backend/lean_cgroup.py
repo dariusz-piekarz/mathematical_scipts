@@ -22,6 +22,7 @@ CPU_PERIOD_US = 100000
 MAX_CPU_EQUIVALENTS = 16
 MAX_OBSERVED_PROCESSES = 256
 MAX_GROUP_ENTRIES = 512
+MAX_GROUP_TASKS = 4096
 
 
 def _member_pids(raw: bytes) -> tuple[int, ...]:
@@ -100,13 +101,16 @@ class ProcessGroup:
         self.path = path
 
     @classmethod
-    def create(cls, limit_mb: int, *, cpu_equivalents: int | None = None) -> "ProcessGroup":
-        """Optional aggregate CPU bandwidth quota, not a thread-count limit."""
+    def create(cls, limit_mb: int, *, cpu_equivalents: int | None = None,
+               task_limit: int | None = None) -> "ProcessGroup":
+        """Optional CPU bandwidth and pids-controller task (including thread) cap."""
         if type(limit_mb) is not int or not MIN_MEMORY_MB <= limit_mb <= MAX_MEMORY_MB:
             raise ValueError("Niepoprawny limit pamięci cgroup.")
         if cpu_equivalents is not None and (type(cpu_equivalents) is not int
                                              or not 1 <= cpu_equivalents <= MAX_CPU_EQUIVALENTS):
             raise ValueError("Niepoprawny limit CPU cgroup.")
+        if task_limit is not None and (type(task_limit) is not int or not 1 <= task_limit <= MAX_GROUP_TASKS):
+            raise ValueError("Niepoprawny limit zadań cgroup.")
         parent = _delegated_parent()
         if cpu_equivalents is not None:
             try:
@@ -114,6 +118,12 @@ class ProcessGroup:
                     raise CgroupUnavailable("Kontroler cpu nie jest delegowany.")
             except (OSError, UnicodeError) as exc:
                 raise CgroupUnavailable("Nie można sprawdzić delegacji CPU.") from exc
+        if task_limit is not None:
+            try:
+                if "pids" not in (parent / "cgroup.subtree_control").read_text(encoding="ascii").split():
+                    raise CgroupUnavailable("Kontroler pids nie jest delegowany.")
+            except (OSError, UnicodeError) as exc:
+                raise CgroupUnavailable("Nie można sprawdzić delegacji pids.") from exc
         try:
             path = Path(tempfile.mkdtemp(prefix="matlib-lean-", dir=parent))
         except OSError as exc:
@@ -132,6 +142,9 @@ class ProcessGroup:
                 (path / "cpu.max").write_text(quota, encoding="ascii")
                 (path / "cpu.max.burst").write_text("0", encoding="ascii")
                 controls.extend((("cpu.max", quota), ("cpu.max.burst", "0")))
+            if task_limit is not None:
+                (path / "pids.max").write_text(str(task_limit), encoding="ascii")
+                controls.append(("pids.max", str(task_limit)))
             for name, expected in controls:
                 if (path / name).read_text(encoding="ascii").strip() != expected:
                     raise CgroupUnavailable("Ograniczenia pamięci cgroup nie zostały przyjęte.")
@@ -170,11 +183,14 @@ class ProcessGroup:
 
 def observe_process_memory_group(pid: int, group_path: Path, limit_mb: int, *,
                                  outer_deadline: float | None = None,
-                                 cpu_equivalents: int | None = None) -> dict:
+                                 cpu_equivalents: int | None = None,
+                                 task_limit: int | None = None) -> dict:
     """Read-only membership and control snapshots of a dedicated leaf cgroup.
 
     Trusted supervisor controls the mount, path, writers and group lifetime.
     Optional CPU bandwidth snapshot is not a bound on thread count.
+    Optional pids.max caps kernel tasks, including threads; pids.current can
+    vary between samples but must remain within the requested cap.
     Members are process IDs, not thread IDs or an ancestry/identity proof.
     Child cgroups are unsupported; they would hide recursive membership.
     Not proof of continuous containment, GPU limits or authorization.
@@ -183,6 +199,7 @@ def observe_process_memory_group(pid: int, group_path: Path, limit_mb: int, *,
             "memory_group_identity": None, "memory_limit_bytes": None,
             "cpu_quota_us": None, "cpu_period_us": None,
             "member_pids": None, "member_count": None,
+            "task_limit": None, "task_count": None,
             "limits_enforced": False, "execution_allowed": False}
 
     def reject(error):
@@ -195,6 +212,8 @@ def observe_process_memory_group(pid: int, group_path: Path, limit_mb: int, *,
     if cpu_equivalents is not None and (type(cpu_equivalents) is not int
                                          or not 1 <= cpu_equivalents <= MAX_CPU_EQUIVALENTS):
         return reject("invalid_cpu_limit")
+    if task_limit is not None and (type(task_limit) is not int or not 1 <= task_limit <= MAX_GROUP_TASKS):
+        return reject("invalid_task_limit")
     if outer_deadline is not None:
         try:
             if type(outer_deadline) not in (int, float) or not math.isfinite(outer_deadline):
@@ -240,6 +259,7 @@ def observe_process_memory_group(pid: int, group_path: Path, limit_mb: int, *,
             info = os.fstat(group)
             key = info.st_dev, info.st_ino
             baseline_members = None
+            task_count = None
             for _ in range(2):
                 if identity._exited(pidfd):
                     return reject("process_exited")
@@ -275,6 +295,15 @@ def observe_process_memory_group(pid: int, group_path: Path, limit_mb: int, *,
                     if (read_at(group, "cpu.max", 64).strip() != quota
                             or read_at(group, "cpu.max.burst", 64).strip() != b"0"):
                         return reject("cpu_group_control_mismatch")
+                if task_limit is not None:
+                    if read_at(group, "pids.max", 32) != f"{task_limit}\n".encode("ascii"):
+                        return reject("task_group_control_mismatch")
+                    raw_tasks = read_at(group, "pids.current", 32)
+                    if re.fullmatch(rb"[1-9][0-9]{0,3}\n", raw_tasks) is None:
+                        return reject("task_group_count_invalid")
+                    task_count = int(raw_tasks)
+                    if not len(members) <= task_count <= task_limit:
+                        return reject("task_group_count_exceeded")
                 current = os.stat(path, follow_symlinks=False)
                 if (current.st_dev, current.st_ino) != key:
                     return reject("memory_group_identity_changed")
@@ -288,5 +317,6 @@ def observe_process_memory_group(pid: int, group_path: Path, limit_mb: int, *,
             "memory_group_snapshot_observed": True, "memory_group_identity": key,
             "memory_limit_bytes": expected,
             "member_pids": baseline_members, "member_count": len(baseline_members),
+            "task_limit": task_limit, "task_count": task_count,
             "cpu_quota_us": None if cpu_equivalents is None else cpu_equivalents * CPU_PERIOD_US,
             "cpu_period_us": None if cpu_equivalents is None else CPU_PERIOD_US}

@@ -82,6 +82,13 @@ def _library_snapshot(libraries):
     return (libraries['snapshot_sha256'], libraries['verified_file_count'], libraries['verified_bytes'])
 
 
+def _task_snapshot(memory, expected):
+    if (type(memory.get('task_limit')) is not int or memory['task_limit'] != expected
+            or type(memory.get('task_count')) is not int
+            or not memory['member_count'] <= memory['task_count'] <= expected):
+        raise _Blocked('task_limit_snapshot_required')
+
+
 def _source_snapshot(path: Path, expected_sha256: str, deadline: float) -> tuple:
     """No-follow traversal, bounded hashing and recheck of all held names."""
     if (not isinstance(path, Path) or path.anchor != '/' or len(str(path)) > 4096
@@ -151,6 +158,7 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
                      expected_input_sha256: str,
                      dependency_pins: dict | None = None,
                      worker_pins: dict | None = None,
+                     expected_task_limit: int | None = None,
                      outer_deadline: float | None = None) -> dict:
     """Consume one socket; publish text only after matching post-checks.
 
@@ -165,6 +173,8 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
     worker_pins maps every other group PID to its trusted runtime_sha256 and
     dependency_pins. Missing pins allow only a leader-only group, never unknown
     workers. All pidfds remain held across HTTP. This is not an ancestry proof.
+    expected_task_limit is the mandatory supervisor-selected pids.max, including
+    threads. Observed task counts may vary, while the cap must match throughout.
     """
     base = {'status': 'blocked', 'output_text': None, 'exchange_attempted': False,
             'snapshots_match': False, 'peer_process_bound': False,
@@ -186,6 +196,8 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
                 raise _Blocked('runtime_digest_required')
             pins = _library_pins(dependency_pins)
             workers = _worker_specs(worker_pins, pid)
+            if (type(expected_task_limit) is not int or not 1 <= expected_task_limit <= cgroup.MAX_GROUP_TASKS):
+                raise _Blocked('task_limit_required')
             if (type(source_bindings) is not tuple or not 1 <= len(source_bindings) <= 16
                     or any(type(pair) is not tuple or len(pair) != 2 for pair in source_bindings)
                     or any(not isinstance(pair[0], Path) for pair in source_bindings)
@@ -258,8 +270,10 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
                 memory = require(cgroup.observe_process_memory_group(
                     pid, memory_group_path, checked['profile']['limits']['ram_mib'],
                     cpu_equivalents=checked['profile']['limits']['cpu_threads'],
+                    task_limit=expected_task_limit,
                     outer_deadline=deadline), 'memory_group_snapshot_observed')
                 members = _members(memory, pid)
+                _task_snapshot(memory, expected_task_limit)
                 if members != tuple(sorted((pid, *workers))):
                     raise _Blocked('worker_inventory_mismatch')
                 worker_keys = []
@@ -286,9 +300,12 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
                     worker_memory = require(cgroup.observe_process_memory_group(
                         worker, memory_group_path, checked['profile']['limits']['ram_mib'],
                         cpu_equivalents=checked['profile']['limits']['cpu_threads'],
+                        task_limit=expected_task_limit,
                         outer_deadline=deadline), 'memory_group_snapshot_observed')
+                    worker_members = _members(worker_memory, worker)
+                    _task_snapshot(worker_memory, expected_task_limit)
                     if (worker_namespace.get('network_namespace_identity') != namespace['network_namespace_identity']
-                            or _members(worker_memory, worker) != members
+                            or worker_members != members
                             or any(worker_memory.get(field) != memory[field] for field in
                                    ('memory_group_identity', 'memory_limit_bytes', 'cpu_quota_us', 'cpu_period_us'))):
                         raise _Blocked('worker_context_mismatch')
@@ -308,7 +325,7 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
                         memory['memory_limit_bytes'], memory['cpu_quota_us'], memory['cpu_period_us'],
                         artifacts['manifest_sha256'], artifacts['verified_blob_count'],
                         artifacts['verified_bytes'], artifact._snapshot(os.fstat(root)),
-                        *library_key, members, tuple(worker_keys))
+                        *library_key, members, tuple(worker_keys), memory['task_limit'])
 
             before = snapshot()
             descriptor = require(peer.observe_tcp_peer(raw_profile, connection, pid=pid,

@@ -102,7 +102,7 @@ class NativeInferenceObserverTests(unittest.TestCase):
                                  verified_blob_count=3, verified_bytes=20)
         self.memory_result = dict(status='memory_group_snapshot_observed', memory_group_identity=(1, 2),
                                   memory_limit_bytes=8192 * 1024**2, cpu_quota_us=400000, cpu_period_us=100000,
-                                  member_pids=(os.getpid(),), member_count=1)
+                                  member_pids=(os.getpid(),), member_count=1, task_limit=128, task_count=2)
         self.namespace_result = dict(status='network_namespace_snapshot_observed', network_namespace_identity=(4, 5))
         self.maps_result = dict(status='executable_maps_snapshot_observed',
                                 mappings_snapshot_observed=True, snapshot_sha256='b' * 64,
@@ -134,6 +134,7 @@ class NativeInferenceObserverTests(unittest.TestCase):
                       source_bindings=((self.source, self.source_pin),), model_input=text,
                       expected_profile_sha256=hashlib.sha256(raw).hexdigest(),
                       expected_input_sha256=hashlib.sha256(text.encode()).hexdigest(),
+                      expected_task_limit=128,
                       dependency_pins={'/trusted/library.so': 'c' * 64})
         kwargs.update(changes)
         requests, errors, deadlines = [], [], []
@@ -312,6 +313,55 @@ class NativeInferenceObserverTests(unittest.TestCase):
                 self.assertEqual(result['error'], 'mapping_dependency_pins_invalid')
                 self.assertFalse(result['exchange_attempted'])
                 self.assertEqual(requests, [b''])
+
+    def test_missing_or_invalid_task_limit_never_sends_http(self):
+        for limit in (None, True, 0, -1, 4097, '128', 1.5):
+            with self.subTest(limit=limit):
+                result, requests, _ = self.exchange(expected_task_limit=limit)
+                self.assertEqual(result['error'], 'task_limit_required')
+                self.assertFalse(result['exchange_attempted'])
+                self.assertEqual(requests, [b''])
+
+    def test_incomplete_or_exceeded_task_snapshot_blocks_http(self):
+        for field, value in (('task_limit', None), ('task_limit', True), ('task_limit', 129),
+                             ('task_count', None), ('task_count', True), ('task_count', 0),
+                             ('task_count', 129)):
+            with self.subTest(field=field, value=value):
+                result, requests, _ = self.exchange(memory_hook=lambda *a, **k: {
+                    **self.memory_result, field: value})
+                self.assertEqual(result['error'], 'task_limit_snapshot_required')
+                self.assertEqual(requests, [b''])
+
+    def test_changed_task_limit_after_http_discards_complete_text(self):
+        count = 0
+        def hook(*args, **kwargs):
+            nonlocal count
+            count += 1
+            self.assertEqual(kwargs['task_limit'], 128)
+            return {**self.memory_result, 'task_limit': 128 if count == 1 else 129}
+        result, requests, _ = self.exchange(memory_hook=hook)
+        self.assertEqual(result['error'], 'task_limit_snapshot_required')
+        self.assertTrue(result['exchange_attempted'])
+        self.assertEqual(len(requests), 1)
+
+    def test_varying_task_count_within_cap_is_allowed(self):
+        count = 0
+        def hook(*args, **kwargs):
+            nonlocal count
+            count += 1
+            return {**self.memory_result, 'task_count': 2 if count == 1 else 4}
+        result, requests, _ = self.exchange(memory_hook=hook)
+        self.assertEqual(result['status'], 'untrusted_text_with_snapshots', result)
+        self.assertEqual(len(requests), 1)
+
+    def test_worker_must_have_task_limit_snapshot_too(self):
+        worker, pins = self.start_worker()
+        def hook(pid, *args, **kwargs):
+            self.assertEqual(kwargs['task_limit'], 128)
+            return {**self.memory_result, 'task_limit': None if pid == worker.pid else 128}
+        result, requests, _ = self.exchange(worker_pins=pins, memory_hook=hook)
+        self.assertEqual(result['error'], 'task_limit_snapshot_required')
+        self.assertEqual(requests, [b''])
 
     def test_incomplete_or_invalid_group_members_never_send_http(self):
         for members, count in ((None, 1), ([], 0), ((), 0), ((True,), 1),

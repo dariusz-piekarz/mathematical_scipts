@@ -26,7 +26,8 @@ class LeanCgroupTests(unittest.TestCase):
                     lean_cgroup._member_pids(invalid)
 
     def _synthetic_group_observation(self, *, changed=None, child=False, maximum=None,
-                                     child_after_read=False):
+                                     child_after_read=False, task_limit=None, task_max=b'8\n',
+                                     task_current=b'2\n'):
         """Real directory descriptors and self pidfd; synthetic cgroup files."""
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
@@ -39,6 +40,9 @@ class LeanCgroupTests(unittest.TestCase):
                      'memory.swap.max': '0', 'memory.oom.group': '1'}
             for name, value in files.items():
                 (group / name).write_bytes(value.encode('ascii'))
+            if task_limit is not None:
+                (group / 'pids.max').write_bytes(task_max)
+                (group / 'pids.current').write_bytes(task_current)
             if child:
                 (group / 'nested').mkdir()
             actual_open, actual_parser = os.open, lean_cgroup._member_pids
@@ -63,7 +67,66 @@ class LeanCgroupTests(unittest.TestCase):
                  patch.object(lean_cgroup, '_member_pids', side_effect=parse), \
                  patch.object(lean_cgroup, 'MAX_GROUP_ENTRIES',
                               lean_cgroup.MAX_GROUP_ENTRIES if maximum is None else maximum):
-                return lean_cgroup.observe_process_memory_group(os.getpid(), group, 512)
+                return lean_cgroup.observe_process_memory_group(os.getpid(), group, 512, task_limit=task_limit)
+
+    def test_task_limit_validation_and_delegation_before_creation(self):
+        for limit in (True, 0, -1, 4097, '8', 1.5):
+            with self.subTest(limit=limit):
+                with self.assertRaises(ValueError):
+                    lean_cgroup.ProcessGroup.create(512, task_limit=limit)
+                result = lean_cgroup.observe_process_memory_group(1, Path('/unused'), 512, task_limit=limit)
+                self.assertEqual(result['error'], 'invalid_task_limit')
+        with tempfile.TemporaryDirectory() as tmp:
+            parent = Path(tmp)
+            control = parent / 'cgroup.subtree_control'
+            control.write_text('memory', encoding='ascii')
+            with patch.object(lean_cgroup, '_delegated_parent', return_value=parent), \
+                 patch.object(lean_cgroup.tempfile, 'mkdtemp') as create:
+                with self.assertRaisesRegex(lean_cgroup.CgroupUnavailable, 'pids'):
+                    lean_cgroup.ProcessGroup.create(512, task_limit=8)
+                create.assert_not_called()
+
+    def test_task_limit_is_written_and_read_back_before_return(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            parent = Path(tmp)
+            (parent / 'cgroup.subtree_control').write_text('memory pids', encoding='ascii')
+            group = parent / 'matlib-lean-tasks'
+            group.mkdir()
+            (group / 'cgroup.kill').write_text('', encoding='ascii')
+            actual_read = Path.read_text
+            for reject in (False, True):
+                def read(path, *args, **kwargs):
+                    if reject and path.name == 'pids.max':
+                        return 'max\n'
+                    return actual_read(path, *args, **kwargs)
+                with self.subTest(reject=reject), \
+                     patch.object(lean_cgroup, '_delegated_parent', return_value=parent), \
+                     patch.object(lean_cgroup.tempfile, 'mkdtemp', return_value=str(group)), \
+                     patch.object(Path, 'read_text', read):
+                    if reject:
+                        with self.assertRaises(lean_cgroup.CgroupUnavailable):
+                            lean_cgroup.ProcessGroup.create(512, task_limit=8)
+                    else:
+                        lean_cgroup.ProcessGroup.create(512, task_limit=8)
+                        self.assertEqual((group / 'pids.max').read_text(), '8')
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux cgroup v2 only")
+    def test_task_snapshots_are_bounded_and_fail_closed(self):
+        result = self._synthetic_group_observation(task_limit=8)
+        self.assertEqual(result['status'], 'memory_group_snapshot_observed', result)
+        self.assertEqual((result['task_limit'], result['task_count']), (8, 2))
+        for options, error in (
+                ({'task_max': b'max\n'}, 'task_group_control_mismatch'),
+                ({'task_max': b'9\n'}, 'task_group_control_mismatch'),
+                ({'task_current': b'0\n'}, 'task_group_count_invalid'),
+                ({'task_current': b'09\n'}, 'task_group_count_invalid'),
+                ({'task_current': b'9\n'}, 'task_group_count_exceeded'),
+                ({'task_current': b'1' * 33}, 'memory_group_snapshot_io_error')):
+            with self.subTest(options=options):
+                result = self._synthetic_group_observation(task_limit=8, **options)
+                self.assertEqual(result['error'], error)
+                self.assertIsNone(result['task_limit'])
+                self.assertIsNone(result['task_count'])
 
     @unittest.skipUnless(sys.platform.startswith("linux"), "Linux cgroup v2 only")
     def test_member_snapshot_with_real_descriptors_and_synthetic_controls(self):
@@ -269,6 +332,88 @@ class LeanCgroupTests(unittest.TestCase):
         result = lean_cgroup.observe_process_memory_group(1, Path("/unused"), 512,
                                                           outer_deadline=float("nan"))
         self.assertEqual(result["error"], "invalid_deadline")
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux cgroup v2 only")
+    def test_native_task_limit_when_delegated(self):
+        import subprocess
+        import select
+        import time
+
+        if not lean_cgroup.available():
+            self.skipTest("No delegated memory controller on this host")
+        try:
+            group = lean_cgroup.ProcessGroup.create(512, task_limit=2)
+        except lean_cgroup.CgroupUnavailable:
+            self.skipTest("No delegated pids controller or task limit unavailable")
+        code = """
+import errno, os, sys, threading
+stop = threading.Event()
+running = threading.Thread(target=stop.wait)
+running.start()
+try:
+    try:
+        pid = os.fork()
+    except OSError as exc:
+        assert exc.errno == errno.EAGAIN, exc
+    else:
+        if pid == 0:
+            os._exit(0)
+        os.waitpid(pid, 0)
+        raise AssertionError('fork exceeded pids.max')
+    extra = threading.Thread(target=lambda: None)
+    try:
+        extra.start()
+    except RuntimeError:
+        pass
+    else:
+        extra.join()
+        raise AssertionError('thread exceeded pids.max')
+    print('ready', flush=True)
+    sys.stdin.buffer.read()
+finally:
+    stop.set()
+    running.join(timeout=3)
+    assert not running.is_alive()
+"""
+        try:
+            command = [sys.executable, str(Path(lean_cgroup_exec.__file__)), str(group.path),
+                       '--', sys.executable, '-I', '-c', code]
+            with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                  stderr=subprocess.PIPE) as child:
+                try:
+                    self.assertTrue(select.select([child.stdout], [], [], 5)[0])
+                    self.assertEqual(child.stdout.readline(), b'ready\n')
+                    result = lean_cgroup.observe_process_memory_group(
+                        child.pid, group.path, 512, task_limit=2,
+                        outer_deadline=time.monotonic() + 3)
+                    self.assertEqual(result['status'], 'memory_group_snapshot_observed', result)
+                    self.assertEqual((result['task_limit'], result['task_count']), (2, 2))
+                    self.assertEqual(result['member_pids'], (child.pid,))
+                    events = dict(line.split() for line in (group.path / 'pids.events').read_text().splitlines())
+                    self.assertGreaterEqual(int(events['max']), 2)
+                    self.assertFalse(result['limits_enforced'])
+                    self.assertFalse(result['execution_allowed'])
+                    negative = lean_cgroup.observe_process_memory_group(child.pid, group.path, 512, task_limit=3)
+                    self.assertEqual(negative['error'], 'task_group_control_mismatch')
+                finally:
+                    child.stdin.close()
+                    try:
+                        child.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        child.kill()
+                        child.wait(timeout=5)
+                        raise
+            self.assertEqual(child.returncode, 0)
+        finally:
+            self.assertFalse(group.kill_and_remove())
+
+    def test_task_limit_skip_classification_is_exact(self):
+        from scripts.atlas_ci_report import classify_skip
+        name = 'tests.test_lean_cgroup.LeanCgroupTests.test_native_task_limit_when_delegated'
+        reason = 'No delegated pids controller or task limit unavailable'
+        self.assertEqual(classify_skip(name, reason), 'host_cgroup')
+        self.assertEqual(classify_skip(name, reason + ' changed'), 'unreviewed')
+        self.assertEqual(classify_skip(name.replace('test_native_task_limit', 'test_other_limit'), reason), 'unreviewed')
 
     @unittest.skipUnless(sys.platform.startswith("linux"), "Linux cgroup v2 only")
     def test_native_cpu_quota_when_delegated(self):

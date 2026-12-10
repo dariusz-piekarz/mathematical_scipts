@@ -10,14 +10,15 @@ esac
 parent="/sys/fs/cgroup$relative"
 grep -qw memory "$parent/cgroup.controllers"
 grep -qw cpu "$parent/cgroup.controllers"
+grep -qw pids "$parent/cgroup.controllers"
 mkdir "$parent/client"
 echo "$$" > "$parent/client/cgroup.procs"
-echo '+memory +cpu' > "$parent/cgroup.subtree_control"
+echo '+memory +cpu +pids' > "$parent/cgroup.subtree_control"
 export MATLIB_LEAN_CGROUP_PARENT="$parent"
 "$1" -c 'import sys, unittest
-suite = unittest.defaultTestLoader.loadTestsFromNames(["tests.test_lean_cgroup.LeanCgroupTests.test_real_cgroup_is_used_when_delegated", "tests.test_lean_cgroup.LeanCgroupTests.test_native_cpu_quota_when_delegated"])
+suite = unittest.defaultTestLoader.loadTestsFromNames(["tests.test_lean_cgroup.LeanCgroupTests.test_real_cgroup_is_used_when_delegated", "tests.test_lean_cgroup.LeanCgroupTests.test_native_cpu_quota_when_delegated", "tests.test_lean_cgroup.LeanCgroupTests.test_native_task_limit_when_delegated"])
 result = unittest.TextTestRunner(verbosity=2).run(suite)
-sys.exit(0 if result.wasSuccessful() and result.testsRun == 2 and not result.skipped else 1)'
+sys.exit(0 if result.wasSuccessful() and result.testsRun == 3 and not result.skipped else 1)'
 
 # Exercise integrated network and memory snapshots under the same delegation.
 if [ "$#" -eq 1 ]; then
