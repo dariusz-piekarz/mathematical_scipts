@@ -794,3 +794,6 @@ Sekcja 3, 10 grup, 5 dowodów, w. 505–894 wejścia. 7 grup z defektem S3, brak
 
 ### 10.12.2026 — AZ1-25, audyt naprawczy 3/3
 Sekcja 4, 14 grup, 2 dowody formalne oraz argument niezależności map, w. 919–1257 wejścia. 1 grupa R3 i 9 grup S3 (w tym wspólna); 22 lokalnych zastąpień. Blob 8e0d4ffef53e6a087cfc66c2c046a9a17f108344, pokrycie naprawcze 1304/1304, 15/15 dowodów, 41 grup, 3/3 partii. Zachowano sekcje 1–3 i 23 etykiet. Raport audits/complex_analysis_i/2026-12-10-AZ1-25-repair-03.md. Bez nowych przykładów, aktywacji, stabilizacji (0/2), formalnych awansów, CI/PDF i zmian ITER6. Pełne archiwa i resolver otwarte. Następnie pierwsza czysta stabilizacja 1/3 — sekcje 1–2 (17 grup, 8 dowodów).
+
+### 10.12.2026 — AZ1-25, pierwsza stabilizacja, partia 1/3
+Odrębny czysty odczyt sekcji 1–2: 17/17 grup, 8/8 dowodów, w. 1–504; R3/S3 osobno PASS, bez nowych defektów i zmian TeX. Blob 8e0d4ffef53e6a087cfc66c2c046a9a17f108344, sześć bezpośrednich zależności, 13 lokalnych i 18 kwalifikowanych wystąpień rozpoznanych w partii. Narastająco 17/41 grup, 8/15 dowodów, 504/1304 wierszy; pełne rundy 0/2. Raport audits/complex_analysis_i/2026-12-10-AZ1-25-stabilization-01-part-01.md. Bez nowych przykładów, aktywacji, formalnych awansów, CI/PDF i zmian ITER6. Pełne archiwa i resolver otwarte. Następnie pierwsza stabilizacja 2/3 — sekcja 3 (10 grup, 5 dowodów).
