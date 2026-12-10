@@ -1,4 +1,4 @@
-% DA-19 — szkic, sekcja 1/6; bez formalnego odbioru.
+% DA-19 — szkic, sekcje 1–2/6; bez formalnego odbioru.
 \chapter{Eliminacja różniczkowa i algorytm Rosenfelda--Gröbnera}
 \label{da:ch:rosenfeld-groebner}
 
@@ -388,3 +388,389 @@ wyklucza nieskończony ciąg ściśle malejący: zbiór
 wyrazów takiego ciągu miałby najmniejszy element,
 po którym występowałby jeszcze mniejszy.
 W następnej sekcji wykorzystamy właśnie tę własność.
+
+\section{Redukcja przy wielu derywacjach i pary krytyczne}
+\label{da:sec:rg-reduction}
+
+Zachowujemy $(K,\Delta)$, $R$, $\mathcal Y$ i indeksy
+z poprzedniej sekcji. Ustalamy uporządkowanie różniczkowe
+$\prec$ z Definicji~\ref{da:def:rg-elimination-ranking}.
+W twierdzeniach algorytmicznych zakładamy dodatkowo, że
+porównywanie dwóch zmiennych formalnych w tym porządku
+jest obliczalne; porządek blokowy z
+Twierdzenia~\ref{da:thm:rg-ranking-well-order} spełnia
+ten warunek.
+
+Dla $A\in R\setminus K$ przypominamy pojęcia z
+Definicji~\ref{da:def:leader-rank-initial}, odnosząc je
+do ustalonego tutaj porządku. Zmienna wiodąca $u_A$ jest
+największą zmienną występującą w $A$. Piszemy
+$d_A=\deg_{u_A} A\ge1$, przez $I_A$ oznaczamy
+współczynnik przy $u_A^{d_A}$, a przez $S_A$ separant,
+czyli formalną pochodną $\partial A/\partial u_A$.
+Współczynnik $I_A$ nie zależy od $u_A$, natomiast
+$S_A\ne0$, ponieważ $K$ ma charakterystykę zero.
+Ranga $A$ to para $(u_A,d_A)$, porównywana leksykograficznie
+według $\prec$ i zwykłego porządku dodatnich liczb całkowitych.
+
+\begin{definicja}[Redukcja częściowa i pełna]
+\label{da:def:rg-partial-full-reduction}
+Niech $A\in R\setminus K$ i $f\in R$.
+Wielomian $f$ jest częściowo zredukowany względem $A$,
+jeżeli nie zawiera żadnej zmiennej $D^\gamma u_A$ dla
+$\gamma\in\mathbb N_0^s$, $|\gamma|>0$.
+Jest w pełni zredukowany względem $A$, jeżeli dodatkowo
+$f=0$ lub $\deg_{u_A}f<d_A$ (dla niezerowego wielomianu
+niezależnego od zmiennej jego stopień względem niej
+wynosi zero).
+Redukcję względem zbioru $\mathcal A\subseteq R\setminus K$
+rozumiemy jako spełnienie odpowiedniego warunku względem
+każdego $A\in\mathcal A$.
+Zbiór $\mathcal A$ jest autoredukowany, gdy każdy jego
+element jest w pełni zredukowany względem każdego
+innego elementu tego zbioru. Jest częściowo autoredukowany,
+gdy zachodzi analogiczny warunek redukcji częściowej.
+Pusty zbiór spełnia oba warunki.
+Jest to notacja DA-10 i
+Definicji~\ref{da:def:partial-reduced}, stosowana teraz
+także do porządków eliminacyjnych.
+\end{definicja}
+
+Jeżeli $\mathcal A$ jest autoredukowany, jego różne elementy
+mają różne zmienne wiodące: przy wspólnej zmiennej wiodącej
+wzajemna redukcja pełna wymuszałaby dwie przeciwne ścisłe
+nierówności stopni. Dwie zmienne wiodące z tej samej
+rodziny $y_{i,\alpha}$ nie mogą mieć porównywalnych
+wielowskaźników w porządku współrzędnych, ponieważ większa
+byłaby właściwą pochodną mniejszej. Z Lematu~\ref{da:lem:partial-dickson}
+oraz skończoności liczby rodzin wynika więc skończoność
+$\mathcal A$. Ten argument z DA-14 nie wymaga porządku
+zgodnego z całkowitym rzędem.
+
+Dla każdej zmiennej $w\in\mathcal Y$ oznaczamy przez
+$R_{<w}=K[v\in\mathcal Y:v\prec w]$ podpierścień $R$,
+a dla $\mathcal A\subseteq R\setminus K$ przez
+\[
+ \mathfrak a_{<w}(\mathcal A)
+   =\bigl(D^\gamma A:
+      A\in\mathcal A,\ \gamma\in\mathbb N_0^s,\
+      D^\gamma u_A\prec w\bigr)_{R_{<w}}
+\]
+zwykły ideał w $R_{<w}$ generowany przez wskazane
+wielomiany. Dla uzasadnienia, że generatory należą do
+tego podpierścienia, zauważmy, że dla $\gamma=0$ jest
+to własność zmiennej wiodącej. Dla $|\gamma|>0$ stosujemy
+dowód drugiej części Lematu~\ref{da:lem:partial-separant}:
+korzysta on wyłącznie z reguły derywacji wielomianu,
+charakterystyki zero oraz dwóch aksjomatów uporządkowania
+różniczkowego, nie ze skończoności zbiorów poprzedników.
+W szczególności otrzymujemy
+\[
+ D^\gamma A=S_A D^\gamma u_A+B_{\gamma,A},
+ \qquad B_{\gamma,A}\in R_{<D^\gamma u_A}.
+\]
+Separant należy do tego samego podpierścienia i jest
+niezerowy, więc $D^\gamma A$ ma zmienną wiodącą
+$D^\gamma u_A$ i stopień jeden względem niej.
+
+\begin{twierdzenie}[Redukcja różniczkowa z kontrolą zmiennych]
+\label{da:thm:rg-reduction}
+Niech $\mathcal A\subseteq R\setminus K$ będzie skończonym
+zbiorem i $f\in R$. Istnieją $r,M\in R$ takie, że
+$r$ jest częściowo zredukowany względem $\mathcal A$,
+$M$ jest iloczynem nieujemnych potęg separantów
+elementów $\mathcal A$ oraz
+\[
+ Mf-r\in[\mathcal A]_\Delta.
+\]
+Jeżeli ponadto $\mathcal A$ jest częściowo autoredukowany
+i jego elementy mają parami różne zmienne wiodące,
+można uzyskać resztę w pełni zredukowaną, dopuszczając
+w $M$ także nieujemne potęgi współczynników wiodących.
+W szczególności dotyczy to zbiorów autoredukowanych.
+
+Dla każdego $w\in\mathcal Y$, jeżeli $f\in R_{<w}$,
+obie konstrukcje można przeprowadzić tak, że
+$M,r\in R_{<w}$ i
+\[
+ Mf-r\in\mathfrak a_{<w}(\mathcal A).
+\]
+Przy efektywności ustalonej na początku rozdziału
+i obliczalnym porównywaniu zmiennych konstrukcje są
+skończonymi algorytmami. Nie twierdzimy, że reszta jest
+niezależna od wyborów dokonywanych podczas redukcji.
+\end{twierdzenie}
+\begin{proof}
+Ustalamy $g=f$ i $M=1$. W pierwszej fazie, dopóki $g$
+zawiera właściwą pochodną zmiennej wiodącej któregoś
+elementu $\mathcal A$, wybieramy największą taką
+zmienną $v$ (istnieje, bo wielomian ma skończenie wiele
+zmiennych). Wybieramy $A\in\mathcal A$ i
+$\gamma\in\mathbb N_0^s$, $|\gamma|>0$, z
+$v=D^\gamma u_A$.
+W pierścieniu $R=B[v]$, gdzie
+$B=K[z\in\mathcal Y:z\ne v]$ jest dziedziną całkowitości,
+stosujemy Twierdzenie~\ref{da:thm:pseudodivision}
+do $g$ i $D^\gamma A$. Ten ostatni ma stopień jeden
+względem $v$ i współczynnik wiodący $S_A$.
+Otrzymujemy
+\[
+ S_A^e g=Q D^\gamma A+g_1
+ \qquad(e\in\mathbb N_0,\ Q,g_1\in R),
+\]
+gdzie $g_1$ nie zależy od $v$.
+Zastępujemy $M$ przez $S_A^e M$, a $g$ przez $g_1$.
+Zachowujemy niezmiennik $Mf-g\in[\mathcal A]_\Delta$,
+gdyż
+\[
+ S_A^e Mf-g_1
+ =S_A^e(Mf-g)+Q D^\gamma A .
+\]
+W pojedynczym kroku pseudodzielenia wybór współczynnika
+względem $v$ nie wprowadza nowych zmiennych.
+Separant i pozostałe zmienne dzielnika są mniejsze od $v$.
+Wielomian $g_1$ nie zawiera więc żadnej nowej zmiennej
+większej od $v$, a $v$ został usunięty. Tym samym,
+jeśli pozostaje zabroniona pochodna, największa taka
+zmienna ściśle maleje w każdym kroku zewnętrznym.
+Twierdzenie~\ref{da:thm:rg-ranking-well-order} wyklucza
+nieskończony ciąg takich kroków. Każde pseudodzielenie
+też kończy się, zatem otrzymujemy resztę częściową.
+
+Przy dodatkowych założeniach drugiej fazy ustawiamy
+elementy $\mathcal A$ w malejącym porządku ich różnych
+zmiennych wiodących. Dla każdego z nich, oznaczonego
+przez $A$, pseudodzielimy aktualny $g$ przez $A$ względem
+$u_A$, w dziedzinie wielomianów w pozostałych zmiennych.
+Mamy
+\[
+ I_A^e g=Q A+g_1,\qquad
+ g_1=0\ \text{lub}\ \deg_{u_A}g_1<d_A
+\]
+dla pewnych $e\in\mathbb N_0$ i $Q,g_1\in R$.
+Zastępując $M$ przez $I_A^eM$ i $g$ przez $g_1$,
+zachowujemy ten sam niezmiennik.
+Ani $A$, ani $I_A$ nie zawierają właściwych pochodnych
+zmiennych wiodących zbioru: własnej z aksjomatu
+$u_A\prec D_j u_A$, pozostałych z częściowej autoredukcji.
+Częściowa redukcja nie zostaje więc utracona.
+Dla zmiennej $z\succ u_A$ dzielnik i jego współczynnik
+wiodący są niezależne od $z$. Każdy krok
+pseudodzielenia ma postać
+$I_A g-bu_A^k A$, gdzie $b$ jest współczynnikiem
+aktualnego $g$ w zmiennej $u_A$ i $k\in\mathbb N_0$.
+Stopień względem $z$ nie rośnie, ponieważ stopień
+$b$ względem $z$ nie przekracza stopnia $g$ względem $z$.
+Warunki pełnej redukcji już uzyskane dla większych
+zmiennych wiodących pozostają zatem spełnione.
+Po co najwyżej $\lvert\mathcal A\rvert$ pseudodzieleniach
+otrzymujemy żądaną resztę pełną. Jeżeli w którejkolwiek
+fazie $g=0$, można od razu zakończyć.
+
+Jeżeli $f\in R_{<w}$, w pierwszej fazie zawsze $v\prec w$,
+a dzielnik, separant, iloraz i reszta należą do $R_{<w}$:
+pseudodzielenie można wykonać w pierścieniu
+$K[z\prec w:z\ne v][v]$. W drugiej fazie pomijamy
+dzielenie, gdy warunek stopnia już zachodzi. W pozostałych
+krokach $u_A$ występuje w aktualnym $g$, więc $u_A\prec w$,
+a wszystkie wielomiany używane w dzieleniu należą do
+$R_{<w}$. W obu fazach każdy wykorzystany dzielnik jest
+generatorem $\mathfrak a_{<w}(\mathcal A)$.
+Indukcja po krokach, za pomocą tych samych równości
+niezmienniczych, dowodzi ograniczonej przynależności.
+Dla $\mathcal A=\varnothing$ przyjmujemy $r=f$ i $M=1$.
+
+Wykonanie każdego kroku wymaga skończenie wielu operacji
+na współczynnikach i porównań zmiennych. Sprawdzenie,
+czy $v=y_{i,\beta}$ jest właściwą pochodną
+$u_A=y_{k,\alpha}$, sprowadza się do testów $i=k$,
+$\beta_j\ge\alpha_j$ dla $1\le j\le s$ oraz
+$\beta\ne\alpha$; wtedy $\gamma=\beta-\alpha$.
+Nie trzeba przeszukiwać nieskończonego zbioru
+poprzedników. Dowodzi to efektywności.
+\end{proof}
+
+Dla skończonego $\mathcal A\subseteq R\setminus K$ piszemy
+$H_{\mathcal A}=\prod_{A\in\mathcal A}I_A S_A$.
+Jeżeli $M$ jest mnożnikiem z twierdzenia o redukcji,
+to istnieje $N\in\mathbb N_0$ oraz $L\in R$ będący
+iloczynem pozostałych potęg tych czynników,
+dla których $LM=H_{\mathcal A}^N$. Wystarczy wybrać
+$N$ nie mniejsze od każdego wykładnika w konstrukcji $M$.
+Dla pustego zbioru przyjmujemy $L=M=1$, $N=0$.
+W szczególności dla każdej otrzymanej reszty $r$
+\[
+ f\in[\mathcal A]_\Delta:H_{\mathcal A}^\infty
+ \quad\Longleftrightarrow\quad
+ r\in[\mathcal A]_\Delta:H_{\mathcal A}^\infty .
+\]
+Istotnie, oba wielomiany $Mf$ oraz $r$ mają różnicę
+w $[\mathcal A]_\Delta$. Jeżeli $f$ należy do nasycenia,
+to należy do niego $Mf$, a więc także $r$.
+Jeżeli $r$ należy do nasycenia, to $Mf$ i $LMf$
+również należą. Z $LM=H_{\mathcal A}^N$ oraz definicji
+nasycenia wynika przynależność $f$.
+Sama niezerowość reszty nie rozstrzyga jeszcze
+nieprzynależności do ideału.
+
+\begin{definicja}[Para krytyczna bez porównywalnych pochodnych wiodących]
+\label{da:def:rg-critical-pair}
+Niech $A,B\in R\setminus K$ będą różne, a ich zmienne
+wiodące niech mają postać $u_A=y_{i,\alpha}$ i
+$u_B=y_{k,\beta}$, gdzie $1\le i,k\le m$,
+$\alpha,\beta\in\mathbb N_0^s$.
+Mówimy, że zmienne te mają wspólną pochodną, gdy
+istnieją $\mu,\nu\in\mathbb N_0^s$ takie, że
+$D^\mu u_A=D^\nu u_B$. Zachodzi to dokładnie wtedy,
+gdy $i=k$. Jeśli $i=k$, definiujemy
+$\lambda\in\mathbb N_0^s$ przez
+$\lambda_j=\max(\alpha_j,\beta_j)$ dla $1\le j\le s$.
+Zmienna $w=y_{i,\lambda}$ jest najmniejszą wspólną
+pochodną: każda wspólna pochodna ma postać $D^\eta w$,
+$\eta\in\mathbb N_0^s$, a każda właściwa pochodna $w$
+jest od niej większa.
+
+Jeżeli $i=k$ i $\alpha,\beta$ są nieporównywalne
+w porządku współrzędnych, parę $\{A,B\}$ nazywamy
+parą krytyczną o nieporównywalnych pochodnych wiodących.
+Dla ustalonej kolejności $(A,B)$ definiujemy wielomian
+\[
+ C(A,B)=
+ S_B D^{\lambda-\alpha}A-
+ S_A D^{\lambda-\beta}B .
+\]
+Zmiana kolejności zmienia znak wielomianu.
+Jest to wielomian typu $\Delta$ dla pary nieredukcyjnej.
+Dla pary z różnymi rodzinami zmiennych nie ma
+wspólnej pochodnej; dla porównywalnych pochodnych
+wiodących potrzebny jest odrębny przypadek redukcyjny
+(podany poniżej dla potrzeb algorytmu).
+\end{definicja}
+
+\begin{stwierdzenie}[Obniżenie zmiennej wiodącej]
+\label{da:st:rg-critical-cancellation}
+Dla pary krytycznej o nieporównywalnych pochodnych
+wiodących z poprzedniej definicji mamy
+$C(A,B)\in R_{<w}\cap[A,B]_\Delta$, gdzie
+$[A,B]_\Delta=[\{A,B\}]_\Delta$.
+\end{stwierdzenie}
+\begin{proof}
+Oba wielowskaźniki $\lambda-\alpha$ i $\lambda-\beta$
+są niezerowe, ponieważ $\alpha,\beta$ są nieporównywalne.
+Z wzoru na pochodne wielomianów otrzymujemy
+\[
+ D^{\lambda-\alpha} A=S_A w+P_A,\qquad
+ D^{\lambda-\beta} B=S_B w+P_B,
+ \qquad P_A,P_B\in R_{<w}.
+\]
+Separanty $S_A,S_B$ również należą do $R_{<w}$, ponieważ
+$u_A,u_B\prec w$. Po podstawieniu składniki
+$S_A S_B w$ skracają się i pozostaje
+$S_B P_A-S_A P_B\in R_{<w}$.
+Przynależność do ideału różniczkowego wynika z jego
+zamknięcia na derywacje, mnożenie przez elementy $R$
+i odejmowanie.
+\end{proof}
+
+Do sformułowania warunku koherencji potrzebne są
+nasycenia w podpierścieniach. Dla skończonego
+$H\subseteq R$ i $w\in\mathcal Y$ piszemy
+$h_{<w}(H)=\prod_{h\in H\cap R_{<w}}h\in R_{<w}$,
+z pustym iloczynem równym $1$.
+Nasycenie ideału $\mathfrak a_{<w}(\mathcal A)$
+względem $h_{<w}(H)$ liczymy w $R_{<w}$, nie w całym $R$.
+
+\begin{definicja}[Rozwiązana para i koherencja układu trójkątnego]
+\label{da:def:rg-coherence}
+Niech $\mathcal A\subseteq R\setminus K$ i $H\subseteq R$
+będą skończone. Zbiór $\mathcal A$ nazywamy różniczkowo
+trójkątnym, jeżeli jego elementy mają parami różne zmienne
+wiodące oraz żadna z nich nie jest właściwą pochodną
+innej zmiennej wiodącej tego zbioru.
+Dla takiego zbioru każda para różnych elementów ze
+wspólną pochodną wiodącą ma nieporównywalne wielowskaźniki.
+Parę $\{A,B\}\subseteq\mathcal A$ o wspólnej pochodnej
+$w$ najmniejszej w sensie
+Definicji~\ref{da:def:rg-critical-pair} nazywamy rozwiązaną
+przez układ $(\mathcal A,H)$, gdy
+\[
+ C(A,B)\in \mathfrak a_{<w}(\mathcal A):h_{<w}(H)^\infty.
+\]
+Układ jest koherentny, jeżeli każda taka para jest
+rozwiązana. Gdy nie ma takich par, warunek zachodzi
+bez dodatkowych wymagań. W szczególności dotyczy to
+różniczkowo trójkątnego zbioru przy jednej derywacji.
+Jest to warunek rozwiązania par dla układu trójkątnego
+z pracy Bouliera, Lazarda, Olliviera i Petitot,
+\emph{Computing representations for radicals of finitely
+generated differential ideals}, Definicje 17--19,
+w zapisie korzystającym ze zmiennych ściśle mniejszych
+od $w$. Przynależność oznacza istnienie skończonego
+zapisu, nawet jeśli $R_{<w}$ ma nieskończenie wiele
+zmiennych.
+\end{definicja}
+
+\begin{stwierdzenie}[Wystarczający test rozwiązania pary]
+\label{da:st:rg-coherence-test}
+Niech $\mathcal A$ będzie skończonym różniczkowo
+trójkątnym zbiorem i $H$ skończonym zbiorem zawierającym
+$I_A$ i $S_A$ dla każdego $A\in\mathcal A$.
+Jeżeli częściowa redukcja $C(A,B)$ względem
+$\mathcal A$ z Twierdzenia~\ref{da:thm:rg-reduction}
+daje resztę zero, para jest rozwiązana przez
+$(\mathcal A,H)$. To samo zachodzi dla pełnej redukcji,
+gdy spełnione są jej dodatkowe hipotezy.
+\end{stwierdzenie}
+\begin{proof}
+Ze Stwierdzenia~\ref{da:st:rg-critical-cancellation}
+wielomian $C(A,B)$ należy do $R_{<w}$. Ograniczony wariant
+twierdzenia o redukcji daje
+$MC(A,B)\in\mathfrak a_{<w}(\mathcal A)$, gdzie każdy
+czynnik występujący w konstrukcji $M$ jest separantem
+lub współczynnikiem wiodącym dzielnika o zmiennej
+wiodącej mniejszej od $w$.
+Jeżeli dzielnikiem jest pochodna $D^\gamma A$,
+to $u_A\prec D^\gamma u_A\prec w$, więc $S_A\in R_{<w}$.
+Jeżeli dzielnikiem jest $A$, również $I_A\in R_{<w}$.
+Z założenia czynniki należą do $H\cap R_{<w}$.
+Istnieją więc $N\in\mathbb N_0$ i $L\in R_{<w}$
+takie, że $LM=h_{<w}(H)^N$; wystarczy dobrać
+$N$ nie mniejsze od wszystkich łącznych wykładników
+przy poszczególnych czynnikach.
+Po pomnożeniu przynależności przez $L$ otrzymujemy
+$h_{<w}(H)^NC(A,B)\in\mathfrak a_{<w}(\mathcal A)$,
+czyli żądany warunek koherencji.
+\end{proof}
+
+Nie należy zastępować warunku koherencji słabszym
+warunkiem $C(A,B)\in[\mathcal A]_\Delta$,
+gdyż ten ostatni wynika już z samej konstrukcji
+wielomianu pary. Niezerowa reszta z konkretnej redukcji
+także nie jest dowodem niespełnienia koherencji:
+podany test jest warunkiem wystarczającym, a nie
+stwierdzeniem o jednoznaczności reszt.
+
+Dla algorytmu ukończenia układu trzeba ponadto rozpatrywać
+pary spoza zbioru trójkątnego. Jeżeli dwa różne
+$A,B\in R\setminus K$ mają zmienne wiodące z tej samej rodziny
+pochodnych i $u_B=D^\gamma u_A$ dla
+$\gamma\in\mathbb N_0^s$, $|\gamma|>0$, to dzielnik
+$D^\gamma A$ jest liniowy w $u_B$ z separantem $S_A$.
+Pseudodzielenie $B$ przez ten dzielnik daje
+\[
+ S_A^e B-QD^\gamma A=r
+\]
+dla $e\in\mathbb N_0$ i $Q,r\in R$, gdzie
+$r\in R_{<u_B}$. Jeżeli $u_B=u_A$ i $d_A<d_B$,
+stosujemy pseudodzielenie przez $A$ zamiast jego
+pochodnej, otrzymując
+$I_A^e B-QA=r$ z $r=0$ lub $\deg_{u_B}r<d_A$.
+Wówczas ranga niezerowej niestałej reszty jest
+mniejsza od rangi $A$ i $B$.
+To są przypadki par redukcyjnych o różnych rangach
+w sensie wskazanej pracy (Definicja 18); przypadek
+równych rang nie należy do tej konwencji par.
+Przy dopisywaniu równania do układu reszta może być
+zastąpieniem równania wyłącznie na gałęzi, na której
+odpowiedni mnożnik jest niezerowy. Dokładne reguły
+rozgałęziania będą przedmiotem dalszych sekcji.
