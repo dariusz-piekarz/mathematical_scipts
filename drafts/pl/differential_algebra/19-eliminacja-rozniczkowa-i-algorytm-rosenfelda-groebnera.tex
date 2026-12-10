@@ -1,4 +1,4 @@
-% DA-19 — szkic, sekcje 1–4/6; bez formalnego odbioru.
+% DA-19 — szkic, sekcje 1–5/6; bez formalnego odbioru.
 \chapter{Eliminacja różniczkowa i algorytm Rosenfelda--Gröbnera}
 \label{da:ch:rosenfeld-groebner}
 
@@ -1895,3 +1895,523 @@ Nie twierdzimy, że rozkład jest minimalny,
 że jego składowe są pierwsze ani że wszystkie
 wybory w algorytmie prowadzą do identycznej
 rodziny układów regularnych.
+
+\section{Przynależność do ideału i eliminacja}
+\label{da:sec:rg-membership-elimination}
+
+Zachowujemy założenia sekcji~\ref{da:sec:rg-algorithm},
+w tym efektywność działań, testu równości i derywacji
+na $K$ oraz obliczalność uporządkowania różniczkowego.
+Najpierw sprowadzimy test przynależności do każdego
+ideału regularnego do przynależności do zwykłego ideału
+w skończenie wielu zmiennych. Następnie wykorzystamy
+uporządkowanie eliminacyjne do obliczenia kontrakcji,
+czyli przecięcia ideału z podpierścieniem odpowiadającym
+zachowywanym rodzinom pochodnych.
+
+\begin{lemat}[Nasycenie przez eliminację zmiennej pomocniczej]
+\label{da:lem:rg-algebraic-saturation-elimination}
+Niech $k$ będzie ciałem, $X$ skończonym zbiorem
+zmiennych formalnych, $P=k[X]$, $G\subseteq P$
+skończonym zbiorem i $h\in P$. Dla nowej zmiennej
+formalnej $t$ nad $P$ połóżmy
+\[
+ \mathfrak c=(G\cup\{1-th\})_{P[t]} .
+\]
+Wówczas
+\[
+ (G)_P:h^\infty=\mathfrak c\cap P.
+\]
+\end{lemat}
+\begin{proof}
+Dla $h=0$ obie strony są całym $P$:
+każde $f\in P$ spełnia $hf=0\in(G)_P$,
+a do $\mathfrak c$ należy $1-th=1$.
+Załóżmy więc $h\ne0$.
+Jeżeli $f\in\mathfrak c\cap P$, to po podstawieniu
+$t=h^{-1}$ w lokalizacji $P[h^{-1}]$
+otrzymujemy przedstawienie $f$ jako skończonej
+sumy wielokrotności elementów $G$ ze współczynnikami
+w $P[h^{-1}]$. Mnożąc tę równość przez potęgę $h$
+o wykładniku nie mniejszym od wykładników wszystkich
+mianowników, uzyskujemy $h^nf\in(G)_P$
+dla pewnego $n\in\mathbb N_0$.
+Równość po usunięciu mianowników zachodzi w $P$,
+gdyż $P$ jest dziedziną całkowitości i jego
+odwzorowanie do $P[h^{-1}]$ jest injektywne.
+Daje to jedną inkluzję.
+
+Jeżeli $h^nf\in(G)_P$, to dla $n\ge1$ mamy
+\[
+ f=t^nh^nf+(1-th)f\sum_{j=0}^{n-1}(th)^j .
+\]
+Pierwszy składnik należy do $(G)_{P[t]}$,
+a drugi do $(1-th)_{P[t]}$, więc $f\in\mathfrak c$.
+Dla $n=0$ bezpośrednio $f\in(G)_P\subseteq\mathfrak c$.
+Ponieważ $f\in P$, otrzymujemy drugą inkluzję.
+\end{proof}
+
+Przypominamy używaną tu własność zwykłych baz Gröbnera.
+Dla pierścienia wielomianów nad ciałem porządkiem
+jednomianowym nazywamy dobry porządek liniowy na
+jednomianach, zgodny z mnożeniem i mający jednomian
+$1$ jako najmniejszy element. Jednomianem wiodącym
+niezerowego wielomianu jest jego największy jednomian
+w tym porządku. Baza Gröbnera ideału jest skończonym
+zbiorem jego niezerowych elementów takim, że jednomian
+wiodący każdego niezerowego elementu ideału jest
+podzielny przez jednomian wiodący pewnego elementu
+bazy. Korzystamy z klasycznego twierdzenia Buchbergera,
+wprowadzonego jako wynik zewnętrzny w
+sekcji~\ref{da:sec:rg-algorithm}: nad efektywnym ciałem
+można obliczyć taką bazę ze skończonego zbioru
+generatorów dla obliczalnego porządku jednomianowego.
+Dla ideału zerowego dopuszczamy bazę pustą.
+
+\begin{stwierdzenie}[Algebraiczna kontrakcja przez bazę Gröbnera]
+\label{da:st:rg-groebner-contraction}
+Niech $k$ będzie efektywnym ciałem i $X,Z$ rozłącznymi
+skończonymi zbiorami zmiennych formalnych.
+Niech $\mathfrak c\subseteq k[X,Z]$ będzie ideałem
+zadanym przez skończony zbiór generatorów.
+Wybierzmy leksykograficzny porządek jednomianowy,
+w którym wszystkie zmienne $Z$ poprzedzają
+w porównaniu wykładników wszystkie zmienne $X$
+(tzn. każdy jednomian zawierający zmienną $Z$
+jest większy od każdego jednomianu w samych $X$).
+Jeżeli $B$ jest bazą Gröbnera $\mathfrak c$
+względem tego porządku, to
+\[
+ \mathfrak c\cap k[X]=(B\cap k[X])_{k[X]}.
+\]
+Zbiór $B\cap k[X]$ jest również bazą Gröbnera
+tej kontrakcji dla ograniczenia porządku.
+\end{stwierdzenie}
+\begin{proof}
+Niech $f\in\mathfrak c\cap k[X]$ będzie niezerowy.
+Z własności bazy istnieje $b\in B$, którego
+jednomian wiodący dzieli jednomian wiodący $f$.
+Jednomian wiodący $b$ zawiera zatem tylko zmienne $X$.
+Gdyby w $b$ wystąpił jednomian zawierający zmienną
+$Z$, byłby on większy od jednomianu wiodącego $b$,
+wbrew jego definicji. Stąd $b\in k[X]$,
+co dowodzi własności bazy dla kontrakcji.
+Aby udowodnić generowanie, odejmujemy od $f$
+odpowiednią wielokrotność $b$ przez jednomian
+w $X$ i skalar z $k$, tak aby skasować wyraz wiodący.
+Pozostajemy w $\mathfrak c\cap k[X]$.
+Jeżeli otrzymana reszta nie jest zerem, jej jednomian
+wiodący jest ściśle mniejszy od poprzedniego,
+bo porządek jest zgodny z mnożeniem.
+Ponawiamy krok; dobre uporządkowanie wyklucza
+nieskończony ciąg spadków. W skończenie wielu krokach
+otrzymujemy zero, więc $f$ jest sumą wielokrotności
+elementów $B\cap k[X]$ ze współczynnikami w $k[X]$.
+Dla $f=0$ wystarczy suma pusta.
+Odwrotna inkluzja wynika z $B\subseteq\mathfrak c$
+i zamknięcia ideału na mnożenie przez elementy $k[X]$.
+Argument obejmuje puste $X$ lub $Z$.
+\end{proof}
+
+Ta sama własność bazy daje test przynależności
+w skończenie wielu zmiennych: dzielimy wielomian
+przez bazę, usuwając każdy wyraz podzielny przez
+jednomian wiodący któregoś elementu bazy.
+Wielomian resztowy nie zawiera takich jednomianów.
+Różnica wielomianu wyjściowego i reszty należy
+do ideału generowanego przez bazę. Jeżeli wielomian
+wyjściowy należy do ideału, niezerowa reszta
+miałaby jednomian wiodący podzielny przez
+jednomian wiodący pewnego elementu bazy,
+wbrew warunkowi na resztę. Jeżeli reszta jest zerem,
+wielomian wyjściowy należy do ideału.
+Zakończenie dzielenia wynika z malejącego
+największego jeszcze nierozpatrzonego jednomianu:
+wyraz niepodzielny przenosimy do reszty, a wyraz
+podzielny kasujemy przez odjęcie wielokrotności
+elementu bazy, wprowadzając tylko mniejsze jednomiany.
+
+\begin{twierdzenie}[Algorytmiczny test konsekwencji różniczkowej]
+\label{da:thm:rg-membership-test}
+Niech $(F,H)$ będzie skończonym układem w $R$,
+a $f\in R$. Niech $(\mathcal A_j,H_j)$,
+$1\le j\le n$, $n\in\mathbb N_0$, będą
+układami regularnymi zwróconymi przez algorytm
+Rosenfelda--Gröbnera z
+Twierdzenia~\ref{da:thm:rg-algorithm}.
+Dla każdego $j$ obliczamy częściową resztę $r_j$
+wielomianu $f$ względem $\mathcal A_j$
+i wybieramy skończony zbiór zmiennych $X_j$
+zawierający wszystkie zmienne występujące w
+$\mathcal A_j\cup H_j\cup\{r_j\}$.
+Niech $P_j=K[X_j]$ i $h_j=h_{H_j}$.
+Dla nowej zmiennej $t_j$ nad $P_j$ definiujemy
+\[
+ \mathfrak c_j=(\mathcal A_j\cup\{1-t_jh_j\})_{P_j[t_j]}.
+\]
+Wówczas
+\[
+ f\in J(F,H)
+ \quad\Longleftrightarrow\quad
+ (\forall j\in\{1,\ldots,n\})\ r_j\in\mathfrak c_j .
+\]
+Warunek po prawej można rozstrzygnąć przez skończenie
+wiele zwykłych testów przynależności do ideałów
+w pierścieniach wielomianów w skończenie wielu zmiennych.
+Dla $n=0$ warunek jest prawdziwy dla każdego $f$.
+\end{twierdzenie}
+\begin{proof}
+Z Twierdzenia~\ref{da:thm:rg-algorithm} wynika,
+że $f\in J(F,H)$ dokładnie wtedy, gdy $f$
+należy do każdego $J(\mathcal A_j,H_j)$.
+Dla ustalonego $j$ stosujemy
+Twierdzenie~\ref{da:thm:rg-regular-radical}:
+częściowa redukcja wystarcza do otrzymania
+równoważności
+\[
+ f\in J(\mathcal A_j,H_j)
+ \quad\Longleftrightarrow\quad
+ r_j\in(\mathcal A_j)_R:h_j^\infty .
+\]
+Wszystkie zmienne w $X_j$ można wybrać spośród
+zmiennych częściowo zredukowanych względem
+$\mathcal A_j$, bo należą do wielomianów
+już częściowo zredukowanych.
+Ze Stwierdzenia~\ref{da:st:rg-finite-algebraic-ring}
+i jego dowodu przez porównywanie współczynników
+w dodatkowych zmiennych otrzymujemy
+\[
+ \bigl((\mathcal A_j)_R:h_j^\infty\bigr)\cap P_j
+       =(\mathcal A_j)_{P_j}:h_j^\infty .
+\]
+Należący do $P_j$ wielomian $r_j$ jest więc
+w tym ostatnim ideale dokładnie wtedy,
+gdy należy do $\mathfrak c_j$, na mocy
+Lematu~\ref{da:lem:rg-algebraic-saturation-elimination}.
+Dla każdego $j$ wykonujemy zwykłe dzielenie
+przez bazę Gröbnera $\mathfrak c_j$.
+Liczba składowych, liczby zmiennych i wszystkie
+obliczenia są skończone na mocy przyjętych hipotez
+i wskazanych twierdzeń algorytmicznych.
+Jeżeli nie ma składowych, przecięcie ideałów
+jest całym $R$, zgodnie z konwencją
+Twierdzenia~\ref{da:thm:rg-algorithm}.
+\end{proof}
+
+Na mocy Twierdzenia~\ref{da:thm:rg-universal-consequences}
+test ten rozstrzyga również, czy $f=0$ zachodzi
+w każdym rozwiązaniu $(F,H)$ we wszystkich
+rozszerzeniach różniczkowych $K$.
+Nie wymaga wyboru jednego ustalonego ciała
+zawierającego wszystkie rozwiązania.
+Jeżeli $f$ jest niezerową stałą, przynależność
+oznacza sprzeczność układu; w szczególności
+test dla $f=1$ jest testem sprzeczności.
+Nie wymaga się, aby reszty $r_j$ były zerowe
+jako wielomiany: mogą być niezerowymi elementami
+odpowiednich algebraicznych ideałów nasyconych.
+
+\subsection{Kontrakcja do zachowywanych rodzin pochodnych}
+
+Niech $L\subseteq\{1,\ldots,m\}$ będzie zbiorem
+indeksów zachowywanych zmiennych różniczkowych.
+Dopuszczamy $L=\varnothing$ oraz
+$L=\{1,\ldots,m\}$.
+Oznaczmy
+\[
+ \mathcal Y_L=\{y_{i,\alpha}:i\in L,\
+                        \alpha\in\mathbb N_0^s\},
+ \qquad R_L=K[\mathcal Y_L].
+\]
+Podpierścień $R_L$ jest zachowywany przez wszystkie
+derywacje $D_j$ i jest różniczkowym pierścieniem
+wielomianów w rodzinach o indeksach $L$.
+Dla $L=\varnothing$ przyjmujemy $R_L=K$.
+Zakładamy odtąd, że uporządkowanie $\prec$
+jest eliminacyjne względem podziału na zachowywane
+i eliminowane rodziny: każda zmienna
+z $\mathcal Y_L$ poprzedza każdą zmienną
+z $\mathcal Y\setminus\mathcal Y_L$.
+Jeżeli jeden z tych zbiorów jest pusty,
+warunek jest pusty. W pozostałych przypadkach
+porządek istnieje na mocy
+Twierdzenia~\ref{da:thm:rg-ranking-well-order}.
+
+Dla regularnego układu $(\mathcal A,H)$
+wprowadźmy
+\[
+ \mathcal A_L=\{A\in\mathcal A:u_A\in\mathcal Y_L\}.
+\]
+Z warunku eliminacyjnego wynika
+$\mathcal A_L=\mathcal A\cap R_L$:
+jeśli zmienna wiodąca należy do zachowywanej rodziny,
+wszystkie pozostałe zmienne wielomianu są mniejsze,
+a więc również zachowywane.
+Odwrotna inkluzja wynika z definicji zmiennej wiodącej.
+Dla $A\in\mathcal A_L$ także $S_A\in R_L$.
+Niech
+\[
+ S_L=\prod_{A\in\mathcal A_L}S_A\in R_L .
+\]
+Pusty iloczyn ma wartość $1$.
+Niech $R_0=K[\mathcal Y_0]$ będzie pierścieniem
+częściowo zredukowanych wielomianów względem
+$\mathcal A$ z sekcji~\ref{da:sec:rg-regular-systems},
+a $R_{0,L}=K[\mathcal Y_0\cap\mathcal Y_L]$.
+Jest to dokładnie pierścień wielomianów z $R_L$
+częściowo zredukowanych względem $\mathcal A_L$:
+właściwa pochodna zmiennej wiodącej elementu
+$\mathcal A\setminus\mathcal A_L$ należy do rodziny
+eliminowanej, więc nie występuje w żadnym elemencie $R_L$.
+
+\begin{twierdzenie}[Skończona reprezentacja kontrakcji składowej]
+\label{da:thm:rg-component-contraction}
+Niech $(\mathcal A,H)$ będzie regularnym układem
+w $R$ i niech
+\[
+ \mathfrak d=J(\mathcal A,H),\qquad
+ \mathfrak b=(\mathcal A)_R:h_H^\infty.
+\]
+Przyjmijmy powyższe oznaczenia oraz wybierzmy
+skończony zbiór $X_0\subseteq\mathcal Y_0$
+zawierający wszystkie zmienne wielomianów
+$\mathcal A\cup H$.
+Niech $P_0=K[X_0]$,
+$X_L=X_0\cap\mathcal Y_L$ i $P_L=K[X_L]$.
+Dla nowej zmiennej $t$ nad $P_0$ definiujemy
+\[
+ \mathfrak c=(\mathcal A\cup\{1-th_H\})_{P_0[t]}.
+\]
+Obliczmy bazę Gröbnera $B$ ideału $\mathfrak c$
+dla porządku jednomianowego eliminującego zmienne
+$(X_0\setminus X_L)\cup\{t\}$ przed $X_L$,
+jak w Stwierdzeniu~\ref{da:st:rg-groebner-contraction}.
+Niech $G_L=B\cap P_L$. Wówczas
+\[
+ \mathfrak d\cap R_L
+  =[\mathcal A_L\cup G_L]_{\Delta,R_L}:S_L^\infty ,
+\]
+gdzie $[\cdot]_{\Delta,R_L}$ oznacza ideał
+różniczkowy generowany w $R_L$, a nasycenie
+obliczamy w $R_L$.
+W szczególności prawa strona jest radykalnym
+ideałem różniczkowym w $R_L$.
+\end{twierdzenie}
+\begin{proof}
+Z Lematu~\ref{da:lem:rg-algebraic-saturation-elimination}
+i Stwierdzenia~\ref{da:st:rg-groebner-contraction}
+mamy
+\[
+ \bigl((\mathcal A)_{P_0}:h_H^\infty\bigr)\cap P_L
+    =\mathfrak c\cap P_L=(G_L)_{P_L}.
+\]
+Oznaczmy $\mathfrak b_0=(\mathcal A)_{P_0}:h_H^\infty$.
+Na mocy Stwierdzenia~\ref{da:st:rg-finite-algebraic-ring}
+zachodzi $\mathfrak b=\mathfrak b_0R$.
+Wykażemy, że
+\[
+ \mathfrak b\cap R_{0,L}=(G_L)_{R_{0,L}}.
+\]
+Istotnie, każdy $g\in R_{0,L}$ zapisujemy jako
+wielomian w zmiennych
+$(\mathcal Y_0\cap\mathcal Y_L)\setminus X_L$
+ze współczynnikami w $P_L$.
+Żadna z tych dodatkowych zmiennych nie należy do $X_0$:
+gdyby należała, byłaby w $X_0\cap\mathcal Y_L=X_L$.
+Przy rozpatrywaniu $g$ w $R$ nad $P_0$
+zapis ten jest więc jego rozwinięciem
+w dodatkowych zmiennych, z zerowymi współczynnikami
+przy niewystępujących jednomianach.
+Z porównania współczynników w dowodzie
+Stwierdzenia~\ref{da:st:rg-finite-algebraic-ring}
+wynika, że $g\in\mathfrak b_0R$ dokładnie wtedy,
+gdy każdy jego współczynnik należy do $\mathfrak b_0$.
+Współczynniki należą do $P_L$, więc oznacza to
+przynależność do $\mathfrak b_0\cap P_L=(G_L)_{P_L}$.
+Ponowne porównanie współczynników, tym razem w
+$R_{0,L}$ nad $P_L$, daje żądaną równość.
+
+Ideał $\mathfrak d\cap R_L$ jest różniczkowy
+i radykalny, ponieważ $\mathfrak d$ ma obie
+te własności, a $R_L$ jest zachowywany przez derywacje.
+Zawiera $\mathcal A_L$ oraz $G_L$:
+pierwszy zbiór należy do $\mathcal A$,
+drugi do $\mathfrak b\cap R_{0,L}\subseteq\mathfrak d\cap R_L$.
+Każdy separant z iloczynu $S_L$ należy do $H$.
+Jeżeli $S_L^ng\in\mathfrak d$ dla $g\in R_L$,
+to mnożąc przez brakujące czynniki otrzymujemy
+$h_H^Ng\in\mathfrak d$ dla pewnego $N\in\mathbb N_0$.
+Można wybrać $N$ większe lub równe łącznym
+wykładnikom każdego czynnika w $S_L^n$,
+także gdy różne równania mają ten sam separant.
+Z nasycenia $\mathfrak d$ względem $h_H$ wynika
+$g\in\mathfrak d$.
+Stąd $\mathfrak d\cap R_L$ zawiera prawą stronę
+równości z twierdzenia.
+
+Dla odwrotnej inkluzji weźmy $f\in\mathfrak d\cap R_L$.
+Stosujemy częściową redukcję względem
+$\mathcal A_L$ w $R_L$, używając ograniczenia $\prec$;
+jeżeli $\mathcal A_L$ jest pusta, przyjmujemy $r=f$,
+$M=1$. Z Twierdzenia~\ref{da:thm:rg-reduction}
+otrzymujemy resztę $r\in R_{0,L}$ i mnożnik $M$
+będący iloczynem potęg separantów elementów
+$\mathcal A_L$, takie że
+\[
+ Mf-r\in[\mathcal A_L]_{\Delta,R_L}.
+\]
+W przypadku $L=\varnothing$ redukcja jest pusta
+i ta sama relacja zachodzi bez użycia twierdzenia.
+Ponieważ $f\in\mathfrak d$, również $r\in\mathfrak d$.
+Wielomian $r$ jest częściowo zredukowany
+względem całej $\mathcal A$, więc
+Lemat~\ref{da:thm:rg-rosenfeld} daje
+$r\in\mathfrak b$.
+Z udowodnionej na początku równości mamy
+$r\in(G_L)_{R_{0,L}}$.
+W szczególności
+$Mf\in[\mathcal A_L\cup G_L]_{\Delta,R_L}$.
+Ponieważ $M$ dzieli pewną potęgę $S_L$
+w $R_L$, otrzymujemy
+$f\in[\mathcal A_L\cup G_L]_{\Delta,R_L}:S_L^\infty$.
+Dowodzi to drugiej inkluzji.
+Radykalność prawej strony wynika z ustalonej równości.
+\end{proof}
+
+\begin{wniosek}[Eliminacja różniczkowa całego układu]
+\label{da:cor:rg-system-contraction}
+Niech $(F,H)$ będzie skończonym układem,
+a $(\mathcal A_j,H_j)$, $1\le j\le n$,
+rozkładem regularnym uzyskanym przez algorytm
+w powyższym uporządkowaniu eliminacyjnym.
+Dla każdego $j$ niech $\mathcal A_{j,L}$,
+$G_{j,L}$ oraz $S_{j,L}$ będą obiektami
+obliczonymi z tej składowej w
+Twierdzeniu~\ref{da:thm:rg-component-contraction}.
+Wówczas
+\[
+ J(F,H)\cap R_L=
+ \bigcap_{j=1}^n
+ \left([\mathcal A_{j,L}\cup G_{j,L}]_{\Delta,R_L}
+                    :S_{j,L}^{\infty}\right),
+\]
+gdzie nasycenia wykonujemy przed przecięciem.
+Przy $n=0$ wynik jest całym $R_L$.
+Wszystkie dane po prawej stronie są skończone
+i obliczalne. Nie twierdzimy, że układy
+$(\mathcal A_{j,L}\cup G_{j,L},\{S_{j,L}\})$
+są regularne w sensie
+Definicji~\ref{da:def:rg-regular-system}.
+\end{wniosek}
+\begin{proof}
+Przecinamy rozkład z Twierdzenia~\ref{da:thm:rg-algorithm}
+z $R_L$. Przynależność do przecięcia i do $R_L$
+jest równoważna przynależności do każdej kontrakcji
+z osobna. Do każdej składowej stosujemy
+Twierdzenie~\ref{da:thm:rg-component-contraction}.
+Dla pustego rozkładu $R\cap R_L=R_L$.
+Skończoność i obliczalność wynikają z algorytmu
+Rosenfelda--Gröbnera oraz skończonych eliminacji
+algebraicznych w tym twierdzeniu.
+\end{proof}
+
+Nie wystarcza na ogół zachować samych równań
+$\mathcal A_{j,L}$: eliminowane równania
+i nierówności mogą nakładać dodatkowe algebraiczne
+warunki na zachowane zmienne, uwzględnione w $G_{j,L}$.
+Otrzymana reprezentacja jest przecięciem nasyceń
+ideałów różniczkowych generowanych przez skończone
+zbiory, a nie twierdzeniem, że ich zwykła suma
+generuje ideał eliminacyjny.
+Dla niesprzecznego układu i $L=\varnothing$
+kontrakcja jest ideałem zerowym w $K$,
+ponieważ właściwy ideał w $R$ nie zawiera żadnej
+niezerowej stałej. Dla $L=\{1,\ldots,m\}$
+kontrakcja jest całym ideałem wyjściowym
+$J(F,H)$ (niekoniecznie całym pierścieniem).
+
+\subsection{Znaczenie geometryczne kontrakcji}
+
+Niech $E/K$ będzie rozszerzeniem różniczkowym
+i $\pi_L:E^m\to E^{|L|}$ rzutem na współrzędne
+o indeksach z $L$, zapisane w porządku rosnącym.
+Dla $L=\varnothing$ przyjmujemy $E^0$ jako
+jednopunktowy zbiór pustych krotek.
+Wielomiany z $R_L$ ewaluujemy na $E^{|L|}$
+przez przypisanie zachowanym zmiennym ich współrzędnych
+i formalnym pochodnym odpowiednich pochodnych
+tych współrzędnych. Niech
+\[
+ \mathfrak e_L=J(F,H)\cap R_L.
+\]
+Dla $T\subseteq R_L$ oznaczamy przez $V_{E,L}(T)$
+zbiór punktów $b\in E^{|L|}$ spełniających
+$g(b)=0$ dla każdego $g\in T$.
+Są to zbiory domknięte topologii Kolchina
+definiowanej nad $K$ w $E^{|L|}$.
+
+\begin{stwierdzenie}[Równania projekcji we wszystkich rozszerzeniach]
+\label{da:st:rg-projection-consequences}
+Przy powyższych oznaczeniach dla każdego $g\in R_L$
+zachodzi
+\[
+ g\in\mathfrak e_L
+ \quad\Longleftrightarrow\quad
+ (\forall E/K)(\forall b\in\pi_L(V_E(F,H)))\
+             g(b)=0,
+\]
+gdzie pierwszy kwantyfikator przebiega wszystkie
+rozszerzenia różniczkowe $E/K$.
+W szczególności dla każdego ustalonego $E/K$ mamy
+\[
+ \pi_L(V_E(F,H))\subseteq V_{E,L}(\mathfrak e_L).
+\]
+Jeżeli ponadto każde $g\in R$ nienależące do $J(F,H)$
+jest niezerowe w pewnym punkcie $a\in V_E(F,H)$
+tego ustalonego $E^m$, to
+\[
+ \overline{\pi_L(V_E(F,H))}^{\,\mathrm{Kol},K}
+                =V_{E,L}(\mathfrak e_L),
+\]
+gdzie kreska oznacza domknięcie w topologii
+Kolchina definiowanej nad $K$.
+\end{stwierdzenie}
+\begin{proof}
+Dla $a\in E^m$ i $g\in R_L$ mamy
+$g(a)=g(\pi_L(a))$, gdyż ewaluacja $g$ używa
+tylko zachowanych współrzędnych i ich pochodnych.
+Twierdzenie~\ref{da:thm:rg-universal-consequences}
+stosowane do $g$ jako elementu $R$ daje pierwszą
+równoważność oraz inkluzję.
+
+Przy dodatkowym założeniu każdy $g\in R_L$
+znikający na $\pi_L(V_E(F,H))$ musi należeć
+do $J(F,H)$: w przeciwnym razie istnieje
+$a\in V_E(F,H)$ z $g(a)\ne0$, więc również
+$g(\pi_L(a))\ne0$, sprzeczność.
+Ideał wszystkich wielomianów z $R_L$
+znikających na tej projekcji jest zatem
+dokładnie $\mathfrak e_L$.
+W topologii Kolchina nad $K$ najmniejszy zbiór
+domknięty zawierający dany podzbiór jest zbiorem
+zer wszystkich wielomianów nad $K$ znikających
+na nim: każdy domknięty zbiór zawierający
+ten podzbiór jest określony przez pewien podzbiór
+tych wielomianów, a zbiór zer całego ideału
+sam jest domknięty i zawiera dany podzbiór.
+Jest to argument z DA-12
+(Twierdzenie~\ref{da:thm:kolchin-closure}),
+stosujący się do wielu derywacji, ponieważ
+używa tylko definicji zbiorów zer i topologii.
+Otrzymujemy żądaną równość.
+\end{proof}
+
+Bez dodatkowego założenia na $E$ nie wynika
+równość z domknięciem projekcji w tym ustalonym
+ciele. Nawet przy spełnieniu tego założenia
+równość dotyczy domknięcia, a nie samej projekcji.
+Kontrakcja opisuje równaniowe konsekwencje
+na zachowanych zmiennych; nie rozstrzyga sama,
+czy dany punkt można podnieść do rozwiązania
+z uwzględnieniem wszystkich pierwotnych nierówności
+w tym samym rozszerzeniu.
