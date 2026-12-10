@@ -791,3 +791,6 @@ Sekcje 1–2, 17 grup i 8 dowodów, 473/1202 wierszy wejścia. Jeden defekt R3 (
 
 ### 10.12.2026 — AZ1-25, audyt naprawczy 2/3
 Sekcja 3, 10 grup, 5 dowodów, w. 505–894 wejścia. 7 grup z defektem S3, brak nowych R3; 17 lokalnych zastąpień. Blob c1826c050850596f23751cbbcd664cf44395bf4a, pokrycie narastająco 918/1257, 13/15 dowodów. Zachowano sekcje 1–2 i 4 oraz 23 etykiet. Raport audits/complex_analysis_i/2026-12-10-AZ1-25-repair-02.md. Bez nowych przykładów, aktywacji, stabilizacji (0/2), formalnych awansów, CI/PDF i zmian ITER6. Pełne archiwa i resolver otwarte. Następnie audyt naprawczy 3/3 — sekcja 4, dwa dowody, mapy sfery i klasyfikacja Möbiusa.
+
+### 10.12.2026 — AZ1-25, audyt naprawczy 3/3
+Sekcja 4, 14 grup, 2 dowody formalne oraz argument niezależności map, w. 919–1257 wejścia. 1 grupa R3 i 9 grup S3 (w tym wspólna); 22 lokalnych zastąpień. Blob 8e0d4ffef53e6a087cfc66c2c046a9a17f108344, pokrycie naprawcze 1304/1304, 15/15 dowodów, 41 grup, 3/3 partii. Zachowano sekcje 1–3 i 23 etykiet. Raport audits/complex_analysis_i/2026-12-10-AZ1-25-repair-03.md. Bez nowych przykładów, aktywacji, stabilizacji (0/2), formalnych awansów, CI/PDF i zmian ITER6. Pełne archiwa i resolver otwarte. Następnie pierwsza czysta stabilizacja 1/3 — sekcje 1–2 (17 grup, 8 dowodów).
