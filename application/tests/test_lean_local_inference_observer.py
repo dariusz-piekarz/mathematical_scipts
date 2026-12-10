@@ -1,4 +1,8 @@
-"""Real source/PID/TCP checks; isolation/store fixtures are explicitly synthetic."""
+"""Real source/PID/TCP checks; isolation/store/map fixtures are synthetic.
+
+One integration case uses real mapped files and hashes with synthetic mount flags.
+No test starts a model or grants permission to run inference.
+"""
 from contextlib import ExitStack
 import hashlib
 import os
@@ -7,6 +11,7 @@ import socket
 import tempfile
 import threading
 import time
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -16,6 +21,23 @@ from tests.test_lean_local_inference_transport import reply
 
 
 class ObserverPlatformTests(unittest.TestCase):
+    def test_omitted_dependency_pins_close_socket_without_observation(self):
+        connection = socket.socket()
+        with patch.object(observer.identity, 'supported', return_value=True), \
+             patch.object(observer.maps, 'observe_executable_maps') as inspect, \
+             patch.object(observer.wire, 'exchange_connected_response') as send:
+            result = observer.observe_response(
+                profile(b'weights'), connection, pid=1, expected_runtime_sha256='0' * 64,
+                expected_manifest_sha256='0' * 64, model_root_fd=0, models_path='/models',
+                host_netns_fd=0, runtime_netns_fd=0, memory_group_path=Path('/group'),
+                source_bindings=(), model_input='data', expected_profile_sha256='0' * 64,
+                expected_input_sha256='0' * 64)
+        self.assertEqual(result['error'], 'mapping_dependency_pins_invalid')
+        self.assertEqual(connection.fileno(), -1)
+        self.assertIsNone(result['output_text'])
+        inspect.assert_not_called()
+        send.assert_not_called()
+
     def test_only_exact_native_observer_skips_are_classified(self):
         from scripts.atlas_ci_report import classify_skip
         name = 'tests.test_lean_local_inference_observer.NativeInferenceObserverTests.test_shared_deadline_is_not_restarted'
@@ -60,8 +82,12 @@ class NativeInferenceObserverTests(unittest.TestCase):
         self.memory_result = dict(status='memory_group_snapshot_observed', memory_group_identity=(1, 2),
                                   memory_limit_bytes=8192 * 1024**2, cpu_quota_us=400000, cpu_period_us=100000)
         self.namespace_result = dict(status='network_namespace_snapshot_observed', network_namespace_identity=(4, 5))
+        self.maps_result = dict(status='executable_maps_snapshot_observed',
+                                mappings_snapshot_observed=True, snapshot_sha256='b' * 64,
+                                verified_file_count=1, verified_bytes=20)
 
-    def exchange(self, *, mutate=None, store_hook=None, memory_hook=None, namespace_hook=None, **changes):
+    def exchange(self, *, mutate=None, store_hook=None, memory_hook=None, namespace_hook=None,
+                 maps_hook=None, **changes):
         raw, text = profile(b'weights'), 'complete input'
         kwargs = dict(pid=os.getpid(), expected_runtime_sha256=self.binary_pin,
                       expected_manifest_sha256='a' * 64, model_root_fd=self.rootfd,
@@ -69,7 +95,8 @@ class NativeInferenceObserverTests(unittest.TestCase):
                       memory_group_path=Path('/synthetic-cgroup'),
                       source_bindings=((self.source, self.source_pin),), model_input=text,
                       expected_profile_sha256=hashlib.sha256(raw).hexdigest(),
-                      expected_input_sha256=hashlib.sha256(text.encode()).hexdigest())
+                      expected_input_sha256=hashlib.sha256(text.encode()).hexdigest(),
+                      dependency_pins={'/trusted/library.so': 'c' * 64})
         kwargs.update(changes)
         requests, errors, deadlines = [], [], []
         accepted = threading.Event()
@@ -80,6 +107,8 @@ class NativeInferenceObserverTests(unittest.TestCase):
                                             side_effect=memory_hook, return_value=self.memory_result))
             stack.enter_context(patch.object(observer.network, 'observe_network_namespace',
                                             side_effect=namespace_hook, return_value=self.namespace_result))
+            stack.enter_context(patch.object(observer.maps, 'observe_executable_maps',
+                                            side_effect=maps_hook, return_value=self.maps_result))
             listener = stack.enter_context(socket.socket(socket.AF_INET, socket.SOCK_STREAM))
             listener.bind(('127.0.0.1', 0))
             listener.listen(1)
@@ -224,10 +253,110 @@ class NativeInferenceObserverTests(unittest.TestCase):
         def store_hook(*args, **kwargs):
             seen.append(kwargs['outer_deadline'])
             return self.store_result
-        result, _, wire_deadlines = self.exchange(store_hook=store_hook, outer_deadline=deadline)
+        map_deadlines = []
+        def maps_hook(*args, **kwargs):
+            map_deadlines.append(kwargs['outer_deadline'])
+            self.assertEqual(kwargs['pid'], os.getpid())
+            self.assertEqual(kwargs['dependency_pins'], {'/trusted/library.so': 'c' * 64})
+            return self.maps_result
+        result, _, wire_deadlines = self.exchange(store_hook=store_hook, maps_hook=maps_hook,
+                                                 outer_deadline=deadline)
         self.assertEqual(result['status'], 'untrusted_text_with_snapshots', result)
         self.assertEqual(seen, [deadline, deadline])
         self.assertEqual(wire_deadlines, [deadline])
+        self.assertEqual(map_deadlines, [deadline, deadline])
+
+    def test_missing_or_invalid_library_pins_never_send_http(self):
+        for pins in (None, {}, [], {'/lib.so': 'bad'}, {'//lib.so': 'a' * 64},
+                     {'/lib.so': True}, {None: 'a' * 64}):
+            with self.subTest(pins=pins):
+                result, requests, _ = self.exchange(dependency_pins=pins)
+                self.assertEqual(result['error'], 'mapping_dependency_pins_invalid')
+                self.assertFalse(result['exchange_attempted'])
+                self.assertEqual(requests, [b''])
+
+    def test_preflight_library_failure_blocks_http(self):
+        for error in ('mapping_dependency_unlisted', 'runtime_binary_digest_mismatch',
+                      'mapping_mount_not_read_only', 'process_exited'):
+            with self.subTest(error=error):
+                result, requests, _ = self.exchange(maps_hook=lambda *a, **k: {
+                    'status': 'blocked', 'error': error})
+                self.assertEqual(result['error'], error)
+                self.assertFalse(result['exchange_attempted'])
+                self.assertEqual(requests, [b''])
+
+    def test_postflight_library_failure_discards_complete_text(self):
+        count = 0
+        def hook(*args, **kwargs):
+            nonlocal count
+            count += 1
+            return self.maps_result if count == 1 else {
+                'status': 'blocked', 'error': 'mapping_dependency_unlisted'}
+        result, requests, _ = self.exchange(maps_hook=hook)
+        self.assertEqual(result['error'], 'mapping_dependency_unlisted')
+        self.assertTrue(result['exchange_attempted'])
+        self.assertEqual(len(requests), 1)
+        self.assertEqual(count, 2)
+
+    def test_changed_library_snapshot_or_coverage_discards_text(self):
+        for field, value in (('snapshot_sha256', 'd' * 64), ('verified_file_count', 2),
+                             ('verified_bytes', 21)):
+            count = 0
+            def hook(*args, **kwargs):
+                nonlocal count
+                count += 1
+                return {**self.maps_result, **({field: value} if count == 2 else {})}
+            with self.subTest(field=field):
+                result, requests, _ = self.exchange(maps_hook=hook)
+                self.assertEqual(result['error'], 'inference_snapshots_changed')
+                self.assertTrue(result['exchange_attempted'])
+                self.assertEqual(len(requests), 1)
+
+    def test_incomplete_mapping_success_is_rejected(self):
+        for field, value in (('mappings_snapshot_observed', False), ('snapshot_sha256', None),
+                             ('verified_file_count', True), ('verified_bytes', 0)):
+            with self.subTest(field=field):
+                result, requests, _ = self.exchange(maps_hook=lambda *a, **k: {
+                    **self.maps_result, field: value})
+                self.assertEqual(result['error'], 'mapping_snapshot_required')
+                self.assertEqual(requests, [b''])
+
+    def test_caller_cannot_change_pins_during_exchange(self):
+        pins = {'/trusted/library.so': 'c' * 64}
+        observed = []
+        def hook(*args, **kwargs):
+            observed.append(dict(kwargs['dependency_pins']))
+            # Even a checker mutating its argument must not change the baseline.
+            kwargs['dependency_pins'].clear()
+            return self.maps_result
+        result, _, _ = self.exchange(dependency_pins=pins, maps_hook=hook,
+                                     mutate=lambda: pins.clear())
+        self.assertEqual(result['status'], 'untrusted_text_with_snapshots', result)
+        self.assertEqual(observed, [{'/trusted/library.so': 'c' * 64}] * 2)
+
+    def test_real_library_hashes_bracket_tcp_with_synthetic_mount_flags(self):
+        paths = {line.split(None, 5)[5].decode('utf-8')
+                 for line in Path('/proc/self/maps').read_bytes().splitlines()
+                 if b'x' in line.split()[1] and len(line.split(None, 5)) == 6
+                 and line.split(None, 5)[5].startswith(b'/')}
+        pins = {}
+        for path in paths:
+            with open(path, 'rb') as stream:
+                pins[path] = hashlib.file_digest(stream, 'sha256').hexdigest()
+        real_observe = observer.maps.observe_executable_maps
+        results = []
+        def hook(*args, **kwargs):
+            result = real_observe(*args, **kwargs)
+            results.append(result)
+            return result
+        with patch.object(observer.maps.os, 'fstatvfs',
+                          return_value=SimpleNamespace(f_flag=os.ST_RDONLY)):
+            result, requests, _ = self.exchange(dependency_pins=pins, maps_hook=hook)
+        self.assertEqual(result['status'], 'untrusted_text_with_snapshots', result)
+        self.assertEqual(len(requests), 1)
+        self.assertEqual(len(results), 2)
+        self.assertEqual(results[0]['snapshot_sha256'], results[1]['snapshot_sha256'])
+        self.assertEqual(results[0]['verified_file_count'], len(pins))
 
     def test_post_store_failure_suppresses_complete_response(self):
         count = 0

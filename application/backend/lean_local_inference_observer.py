@@ -25,6 +25,7 @@ from backend import lean_local_inference_transport as wire
 from backend import lean_local_network_namespace as network
 from backend import lean_local_process_identity as identity
 from backend import lean_local_runtime as runtime
+from backend import lean_local_runtime_maps as maps
 from backend import lean_local_store as store
 from backend import lean_local_tcp_peer as peer
 
@@ -102,6 +103,7 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
                      memory_group_path: Path, source_bindings: tuple,
                      model_input: str, expected_profile_sha256: str,
                      expected_input_sha256: str,
+                     dependency_pins: dict | None = None,
                      outer_deadline: float | None = None) -> dict:
     """Consume one socket; publish text only after matching post-checks.
 
@@ -111,6 +113,8 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
     directory/namespace descriptors are duplicated and remain caller-owned.
     A pidfd holds process identity across checks; TCP ownership is sampled
     only before sending, because the transport requires EOF afterward.
+    dependency_pins is a mandatory independently trusted path/SHA256 allowlist.
+    It is copied before observation and cannot be learned from the HTTP peer.
     """
     base = {'status': 'blocked', 'output_text': None, 'exchange_attempted': False,
             'snapshots_match': False, 'peer_process_bound': False,
@@ -130,6 +134,11 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
                 raise _Blocked('invalid_process_id')
             if not runtime._match(runtime._SHA, expected_runtime_sha256):
                 raise _Blocked('runtime_digest_required')
+            if (type(dependency_pins) is not dict or not 1 <= len(dependency_pins) <= maps.MAX_FILES
+                    or any(not maps._canonical_path(path) or not runtime._match(runtime._SHA, digest)
+                           for path, digest in dependency_pins.items())):
+                raise _Blocked('mapping_dependency_pins_invalid')
+            pins = dict(dependency_pins)
             if (type(source_bindings) is not tuple or not 1 <= len(source_bindings) <= 16
                     or any(type(pair) is not tuple or len(pair) != 2 for pair in source_bindings)
                     or any(not isinstance(pair[0], Path) for pair in source_bindings)
@@ -181,6 +190,16 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
                 process = require(identity.verify_process_executable(
                     raw_profile, pid=pid, expected_runtime_sha256=expected_runtime_sha256,
                     outer_deadline=deadline), 'process_executable_snapshot_verified')
+                libraries = require(maps.observe_executable_maps(
+                    raw_profile, pid=pid, dependency_pins=dict(pins),
+                    outer_deadline=deadline), 'executable_maps_snapshot_observed')
+                if (libraries.get('mappings_snapshot_observed') is not True
+                        or not runtime._match(runtime._SHA, libraries.get('snapshot_sha256'))
+                        or type(libraries.get('verified_file_count')) is not int
+                        or not 1 <= libraries['verified_file_count'] <= maps.MAX_FILES
+                        or type(libraries.get('verified_bytes')) is not int
+                        or not 1 <= libraries['verified_bytes'] <= maps.MAX_TOTAL_BYTES):
+                    raise _Blocked('mapping_snapshot_required')
                 namespace = require(network.observe_network_namespace(
                     raw_profile, pid=pid, host_netns_fd=host, runtime_netns_fd=target,
                     outer_deadline=deadline), 'network_namespace_snapshot_observed')
@@ -200,7 +219,9 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
                         namespace['network_namespace_identity'], memory['memory_group_identity'],
                         memory['memory_limit_bytes'], memory['cpu_quota_us'], memory['cpu_period_us'],
                         artifacts['manifest_sha256'], artifacts['verified_blob_count'],
-                        artifacts['verified_bytes'], artifact._snapshot(os.fstat(root)))
+                        artifacts['verified_bytes'], artifact._snapshot(os.fstat(root)),
+                        libraries['snapshot_sha256'], libraries['verified_file_count'],
+                        libraries['verified_bytes'])
 
             before = snapshot()
             descriptor = require(peer.observe_tcp_peer(raw_profile, connection, pid=pid,

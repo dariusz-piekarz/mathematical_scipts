@@ -259,12 +259,37 @@ i próbek mapowań wskazanego procesu. Nie potwierdza wydawcy bibliotek,
 prywatnie zmienionych stron pamięci, potomków, niewykonywalnych wag ani
 ciągłej niezmienności. Nieużyte piny nie są weryfikowane. Wszystkie flagi
 dostępności, izolacji, modelu, wykonania i certyfikacji pozostają false.
-Moduł nie jest podłączony do obserwatora HTTP, adaptera ani API.
+Moduł jest podłączony do wewnętrznego obserwatora HTTP zgodnie z kontraktem
+poniżej; nie jest podłączony do adaptera ani API.
 
 `scripts.lean_runtime_maps_probe` sprawdza wyłącznie własny zaufany proces
 Python pod nieuprzywilejowanym użytkownikiem i rzeczywistymi montowaniami
 tylko do odczytu, a także odrzucenie błędnego SHA. Nie uruchamia modelu.
 Regresje obejmują rzeczywiste pliki/PID na Linux i jawnie syntetyczne flagi
 montowań; odrębna próba systemd kontroluje rzeczywiste flagi. Wyniki i bloby
-znajdują się w dzienniku Atlasu. Pełny nadzorca, integracja obserwatora,
+znajdują się w dzienniku Atlasu. Pełny nadzorca, jego integracja z obserwatorem,
 kontrola potomków i wymagany niezależny odbiór nadal pozostają otwarte.
+
+## Obowiązkowe mapowania przed i po HTTP (10.12.2026)
+
+`lean_local_inference_observer.observe_response` wymaga `dependency_pins`:
+zamkniętej listy kanonicznych ścieżek i SHA-256 pochodzącej od zaufanego
+nadzorcy. Brak lub błąd listy blokuje żądanie i zamyka przekazane gniazdo.
+Obserwator kopiuje piny przed kontrolami; zmiana słownika wywołującego
+podczas wymiany nie zmienia punktu odniesienia. Każda kontrola dostaje
+osobną kopię. Pinów nie pobiera się z odpowiedzi HTTP lub modelu.
+
+Przed wysłaniem HTTP i po kompletnej odpowiedzi obserwator wywołuje
+`observe_executable_maps` dla tego samego PID i tych samych pinów, we
+wspólnym terminie całej wymiany. Wynik musi zawierać pozytywną obserwację,
+pełny skrót próbki i dodatnie liczniki w limitach kontrolera. Skrót i oba
+liczniki są częścią porównywanych próbek razem ze źródłami, binarką,
+namespace, cgroup i magazynem. Błąd przed wysłaniem blokuje HTTP; błąd
+lub zmiana po odpowiedzi usuwa tekst i zwraca blocked. Gniazdo jest
+zamykane również po odmowie. Nie ma ścieżki pominięcia kontroli bibliotek.
+
+Integracja pozostaje wewnętrznym składnikiem, bez uruchamiania modelu,
+wywołania adaptera lub zmiany execution_allowed/certificate. Wciąż nie
+poświadcza zawartości prywatnych stron pamięci, bibliotek potomków,
+faktycznie użytych wag ani ciągłej izolacji. Rzeczywista inferencja,
+nadzorca i niezależny odbiór bezpieczeństwa pozostają otwarte.

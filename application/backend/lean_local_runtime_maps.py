@@ -4,7 +4,8 @@ Internal supervisor primitive, not a launcher or authorization gate. The caller
 must trust procfs, the selected process and pins, prevent hostile host writers,
 and enforce hard deadlines externally. Samples do not attest publisher identity,
 resident memory, descendants, continuous containment, or loaded model weights.
-No adapter or inference observer calls this module yet.
+The internal inference observer requires these samples before and after HTTP;
+no application adapter calls this module or authorizes execution from its result.
 """
 from __future__ import annotations
 
