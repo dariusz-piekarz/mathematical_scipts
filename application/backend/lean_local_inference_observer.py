@@ -30,10 +30,56 @@ from backend import lean_local_store as store
 from backend import lean_local_tcp_peer as peer
 
 MAX_SOURCE_BYTES = 2 * 1024**2
+MAX_WORKERS = 8
 
 
 class _Blocked(Exception):
     pass
+
+
+def _library_pins(pins):
+    if (type(pins) is not dict or not 1 <= len(pins) <= maps.MAX_FILES
+            or any(not maps._canonical_path(path) or not runtime._match(runtime._SHA, digest)
+                   for path, digest in pins.items())):
+        raise _Blocked('mapping_dependency_pins_invalid')
+    return dict(pins)
+
+
+def _worker_specs(pins, leader):
+    """Copy trusted per-PID executable and library pins before any I/O."""
+    if pins is None:
+        return {}
+    if type(pins) is not dict or len(pins) > MAX_WORKERS:
+        raise _Blocked('worker_pins_invalid')
+    copied = {}
+    for pid, spec in pins.items():
+        if (type(pid) is not int or not 1 <= pid <= 2**31 - 1 or pid == leader
+                or type(spec) is not dict or set(spec) != {'runtime_sha256', 'dependency_pins'}
+                or not runtime._match(runtime._SHA, spec['runtime_sha256'])):
+            raise _Blocked('worker_pins_invalid')
+        copied[pid] = (spec['runtime_sha256'], _library_pins(spec['dependency_pins']))
+    return copied
+
+
+def _members(memory, pid):
+    members = memory.get('member_pids')
+    if (type(members) is not tuple or not 1 <= len(members) <= cgroup.MAX_OBSERVED_PROCESSES
+            or any(type(member) is not int or not 1 <= member <= 2**31 - 1 for member in members)
+            or tuple(sorted(set(members))) != members or pid not in members
+            or type(memory.get('member_count')) is not int or memory['member_count'] != len(members)):
+        raise _Blocked('group_members_snapshot_required')
+    return members
+
+
+def _library_snapshot(libraries):
+    if (libraries.get('mappings_snapshot_observed') is not True
+            or not runtime._match(runtime._SHA, libraries.get('snapshot_sha256'))
+            or type(libraries.get('verified_file_count')) is not int
+            or not 1 <= libraries['verified_file_count'] <= maps.MAX_FILES
+            or type(libraries.get('verified_bytes')) is not int
+            or not 1 <= libraries['verified_bytes'] <= maps.MAX_TOTAL_BYTES):
+        raise _Blocked('mapping_snapshot_required')
+    return (libraries['snapshot_sha256'], libraries['verified_file_count'], libraries['verified_bytes'])
 
 
 def _source_snapshot(path: Path, expected_sha256: str, deadline: float) -> tuple:
@@ -104,6 +150,7 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
                      model_input: str, expected_profile_sha256: str,
                      expected_input_sha256: str,
                      dependency_pins: dict | None = None,
+                     worker_pins: dict | None = None,
                      outer_deadline: float | None = None) -> dict:
     """Consume one socket; publish text only after matching post-checks.
 
@@ -115,6 +162,9 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
     only before sending, because the transport requires EOF afterward.
     dependency_pins is a mandatory independently trusted path/SHA256 allowlist.
     It is copied before observation and cannot be learned from the HTTP peer.
+    worker_pins maps every other group PID to its trusted runtime_sha256 and
+    dependency_pins. Missing pins allow only a leader-only group, never unknown
+    workers. All pidfds remain held across HTTP. This is not an ancestry proof.
     """
     base = {'status': 'blocked', 'output_text': None, 'exchange_attempted': False,
             'snapshots_match': False, 'peer_process_bound': False,
@@ -134,11 +184,8 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
                 raise _Blocked('invalid_process_id')
             if not runtime._match(runtime._SHA, expected_runtime_sha256):
                 raise _Blocked('runtime_digest_required')
-            if (type(dependency_pins) is not dict or not 1 <= len(dependency_pins) <= maps.MAX_FILES
-                    or any(not maps._canonical_path(path) or not runtime._match(runtime._SHA, digest)
-                           for path, digest in dependency_pins.items())):
-                raise _Blocked('mapping_dependency_pins_invalid')
-            pins = dict(dependency_pins)
+            pins = _library_pins(dependency_pins)
+            workers = _worker_specs(worker_pins, pid)
             if (type(source_bindings) is not tuple or not 1 <= len(source_bindings) <= 16
                     or any(type(pair) is not tuple or len(pair) != 2 for pair in source_bindings)
                     or any(not isinstance(pair[0], Path) for pair in source_bindings)
@@ -161,6 +208,14 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
             timely()
             pidfd = os.pidfd_open(pid, 0)
             stack.callback(os.close, pidfd)
+            worker_fds = {}
+            for worker in sorted(workers):
+                timely()
+                if identity._exited(pidfd):
+                    raise _Blocked('process_exited')
+                held = os.pidfd_open(worker, 0)
+                stack.callback(os.close, held)
+                worker_fds[worker] = held
             descriptors = []
             for fd in (model_root_fd, host_netns_fd, runtime_netns_fd):
                 timely()
@@ -175,6 +230,9 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
                 timely()
                 if identity._exited(pidfd):
                     raise _Blocked('process_exited')
+                for held in worker_fds.values():
+                    if identity._exited(held):
+                        raise _Blocked('worker_exited')
 
             def require(result, status):
                 guard()
@@ -193,13 +251,7 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
                 libraries = require(maps.observe_executable_maps(
                     raw_profile, pid=pid, dependency_pins=dict(pins),
                     outer_deadline=deadline), 'executable_maps_snapshot_observed')
-                if (libraries.get('mappings_snapshot_observed') is not True
-                        or not runtime._match(runtime._SHA, libraries.get('snapshot_sha256'))
-                        or type(libraries.get('verified_file_count')) is not int
-                        or not 1 <= libraries['verified_file_count'] <= maps.MAX_FILES
-                        or type(libraries.get('verified_bytes')) is not int
-                        or not 1 <= libraries['verified_bytes'] <= maps.MAX_TOTAL_BYTES):
-                    raise _Blocked('mapping_snapshot_required')
+                library_key = _library_snapshot(libraries)
                 namespace = require(network.observe_network_namespace(
                     raw_profile, pid=pid, host_netns_fd=host, runtime_netns_fd=target,
                     outer_deadline=deadline), 'network_namespace_snapshot_observed')
@@ -207,14 +259,42 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
                     pid, memory_group_path, checked['profile']['limits']['ram_mib'],
                     cpu_equivalents=checked['profile']['limits']['cpu_threads'],
                     outer_deadline=deadline), 'memory_group_snapshot_observed')
-                members = memory.get('member_pids')
-                if (type(members) is not tuple or not 1 <= len(members) <= cgroup.MAX_OBSERVED_PROCESSES
-                        or any(type(member) is not int or not 1 <= member <= 2**31 - 1
-                               for member in members)
-                        or tuple(sorted(set(members))) != members or pid not in members
-                        or type(memory.get('member_count')) is not int
-                        or memory['member_count'] != len(members)):
-                    raise _Blocked('group_members_snapshot_required')
+                members = _members(memory, pid)
+                if members != tuple(sorted((pid, *workers))):
+                    raise _Blocked('worker_inventory_mismatch')
+                worker_keys = []
+                for worker in sorted(workers):
+                    guard()
+                    executable_pin, dependencies = workers[worker]
+                    executable = require(identity.verify_process_executable(
+                        raw_profile, pid=worker, expected_runtime_sha256=executable_pin,
+                        outer_deadline=deadline), 'process_executable_snapshot_verified')
+                    if (executable.get('process_executable_snapshot_verified') is not True
+                            or executable.get('process_executable_sha256') != executable_pin
+                            or type(executable.get('process_executable_bytes')) is not int
+                            or not 1 <= executable['process_executable_bytes'] <= 512 * 1024**2
+                            or type(executable.get('process_executable_file_identity')) is not tuple
+                            or len(executable['process_executable_file_identity']) != 6):
+                        raise _Blocked('worker_executable_snapshot_required')
+                    worker_libraries = require(maps.observe_executable_maps(
+                        raw_profile, pid=worker, dependency_pins=dict(dependencies),
+                        outer_deadline=deadline), 'executable_maps_snapshot_observed')
+                    worker_library_key = _library_snapshot(worker_libraries)
+                    worker_namespace = require(network.observe_network_namespace(
+                        raw_profile, pid=worker, host_netns_fd=host, runtime_netns_fd=target,
+                        outer_deadline=deadline), 'network_namespace_snapshot_observed')
+                    worker_memory = require(cgroup.observe_process_memory_group(
+                        worker, memory_group_path, checked['profile']['limits']['ram_mib'],
+                        cpu_equivalents=checked['profile']['limits']['cpu_threads'],
+                        outer_deadline=deadline), 'memory_group_snapshot_observed')
+                    if (worker_namespace.get('network_namespace_identity') != namespace['network_namespace_identity']
+                            or _members(worker_memory, worker) != members
+                            or any(worker_memory.get(field) != memory[field] for field in
+                                   ('memory_group_identity', 'memory_limit_bytes', 'cpu_quota_us', 'cpu_period_us'))):
+                        raise _Blocked('worker_context_mismatch')
+                    worker_keys.append((worker, executable['process_executable_sha256'],
+                                        executable['process_executable_bytes'],
+                                        executable['process_executable_file_identity'], worker_library_key))
                 artifacts = require(store.verify_store(
                     raw_profile, root_fd=root, models_path=models_path, require_read_only=True,
                     expected_manifest_sha256=expected_manifest_sha256,
@@ -228,8 +308,7 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
                         memory['memory_limit_bytes'], memory['cpu_quota_us'], memory['cpu_period_us'],
                         artifacts['manifest_sha256'], artifacts['verified_blob_count'],
                         artifacts['verified_bytes'], artifact._snapshot(os.fstat(root)),
-                        libraries['snapshot_sha256'], libraries['verified_file_count'],
-                        libraries['verified_bytes'], members)
+                        *library_key, members, tuple(worker_keys))
 
             before = snapshot()
             descriptor = require(peer.observe_tcp_peer(raw_profile, connection, pid=pid,

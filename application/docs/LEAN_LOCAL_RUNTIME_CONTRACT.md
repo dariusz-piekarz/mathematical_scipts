@@ -323,3 +323,36 @@ procesy, migracje i ponowne użycie PID między próbkami mogą pozostać
 niewykryte; inwentarz nie zastępuje pidfd poszczególnych pracowników,
 kontroli ich kodu, namespace, limitu zadań i twardego zakończenia grupy.
 Nie zmieniono flag wykonania lub certyfikacji ani podłączenia adaptera.
+
+## Tożsamość i kod pracowników podczas HTTP (10.12.2026)
+
+Obserwator przyjmuje teraz `worker_pins`: słownik PID → specyfikacja
+z dokładnie dwoma polami `runtime_sha256` i `dependency_pins`. Są to
+niezależne zaufane piny binarki i mapowanych plików każdego pracownika,
+dostarczone przez przyszłego nadzorcę, nie przez GUI lub odpowiedź modelu.
+Specyfikacje są kopiowane wraz ze słownikami bibliotek przed I/O.
+Brak argumentu lub pusty słownik pozwala wyłącznie na grupę zawierającą
+sam proces główny. Zbiór PID grupy musi być dokładnie zgodny z przypisaniami.
+
+Pilot obsługuje najwyżej ośmiu pracowników obok procesu głównego. Każdy
+ma odrębny `pidfd` otwarty przed obserwacjami i utrzymany podczas HTTP
+aż do końcowych kontroli. Wyjście dowolnego przypisanego procesu blokuje
+próbę. Dla każdego pracownika przed i po HTTP wymagane są obserwacje
+binarki, jej metadanych i SHA-256, wykonywalnych mapowań z osobnymi pinami,
+tej samej oddzielnej przestrzeni sieciowej i tej samej grupy pamięci/CPU
+o zgodnym składzie. Wynik binarki musi być kompletny, a metadane,
+digesty i liczniki bibliotek są porównywane między próbkami.
+
+Wszystkie kontrole dzielą termin całej wymiany; nie restartują limitu.
+Obowiązują dotychczasowe limity na binarkę (512 MiB) i mapowania (128 MiB)
+każdego procesu, stąd maksymalny koszt rośnie z liczbą pracowników.
+Nie ma wspólnego cache ani pomijania kontroli między próbkami. Błąd
+preflight blokuje wysłanie, błąd lub zmiana po odpowiedzi usuwa tekst;
+gniazdo i własne uchwyty są zamykane także przy odmowie.
+
+Ta integracja sprawdza wskazane procesy w próbkach, nie ich pokrewieństwo,
+wszystkie wątki, zawartość prywatnych stron pamięci ani nieprzerwany brak
+exec/migracji. Piny i pochodzenie pracowników ustala zaufany nadzorca.
+Pełny nadzorca, twarde zakończenie, limit zadań, rzeczywiste przygotowanie
+pracowników modelu i niezależny odbiór pozostają otwarte. Nie uruchomiono
+modelu, nie podłączono adaptera/API i nie nadano execution_allowed/certificate.

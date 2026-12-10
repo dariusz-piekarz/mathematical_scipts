@@ -8,6 +8,8 @@ import hashlib
 import os
 from pathlib import Path
 import socket
+import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -21,6 +23,25 @@ from tests.test_lean_local_inference_transport import reply
 
 
 class ObserverPlatformTests(unittest.TestCase):
+    def test_worker_spec_validation_and_deep_copy_without_io(self):
+        spec = {'runtime_sha256': 'a' * 64, 'dependency_pins': {'/worker.so': 'b' * 64}}
+        supplied = {2: spec}
+        copied = observer._worker_specs(supplied, 1)
+        supplied.clear()
+        spec['dependency_pins'].clear()
+        spec['runtime_sha256'] = 'c' * 64
+        self.assertEqual(copied, {2: ('a' * 64, {'/worker.so': 'b' * 64})})
+        self.assertEqual(observer._worker_specs(None, 1), {})
+        for pins in ([], {True: {}}, {1: {}}, {0: {}}, {2**31: {}}, {2: None},
+                     {2: {'runtime_sha256': 'a' * 64}},
+                     {2: {'runtime_sha256': True, 'dependency_pins': {'/x': 'b' * 64}}},
+                     {2: {'runtime_sha256': 'a' * 64, 'dependency_pins': {}}},
+                     {2: {'runtime_sha256': 'a' * 64, 'dependency_pins': {'/x': 'b' * 64}, 'extra': True}},
+                     {i: {} for i in range(2, observer.MAX_WORKERS + 3)}):
+            with self.subTest(pins=pins):
+                with self.assertRaises(observer._Blocked):
+                    observer._worker_specs(pins, 1)
+
     def test_omitted_dependency_pins_close_socket_without_observation(self):
         connection = socket.socket()
         with patch.object(observer.identity, 'supported', return_value=True), \
@@ -86,6 +107,22 @@ class NativeInferenceObserverTests(unittest.TestCase):
         self.maps_result = dict(status='executable_maps_snapshot_observed',
                                 mappings_snapshot_observed=True, snapshot_sha256='b' * 64,
                                 verified_file_count=1, verified_bytes=20)
+
+    def start_worker(self):
+        worker = subprocess.Popen([sys.executable, '-I', '-c',
+                                   "import sys; print('ready', flush=True); sys.stdin.buffer.read()"],
+                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        def cleanup():
+            if worker.poll() is None:
+                worker.kill()
+            worker.communicate(timeout=5)
+        self.addCleanup(cleanup)
+        import select
+        self.assertTrue(select.select([worker.stdout], [], [], 5)[0])
+        self.assertEqual(worker.stdout.readline(), b'ready\n')
+        self.memory_result.update(member_pids=tuple(sorted((os.getpid(), worker.pid))), member_count=2)
+        return worker, {worker.pid: {'runtime_sha256': self.binary_pin,
+                                    'dependency_pins': {'/trusted/worker.so': 'd' * 64}}}
 
     def exchange(self, *, mutate=None, store_hook=None, memory_hook=None, namespace_hook=None,
                  maps_hook=None, **changes):
@@ -311,9 +348,194 @@ class NativeInferenceObserverTests(unittest.TestCase):
             return self.memory_result if count == 1 else {
                 **self.memory_result, 'member_pids': members, 'member_count': 2}
         result, requests, _ = self.exchange(memory_hook=hook)
+        self.assertEqual(result['error'], 'worker_inventory_mismatch')
+        self.assertTrue(result['exchange_attempted'])
+        self.assertEqual(len(requests), 1)
+
+    def test_real_worker_executable_and_pidfds_bracket_http(self):
+        worker, pins = self.start_worker()
+        deadline = time.monotonic() + 10
+        calls = []
+        opened = []
+        actual_open = os.pidfd_open
+        def open_pidfd(pid, flags=0):
+            fd = actual_open(pid, flags)
+            if pid == worker.pid:
+                opened.append(fd)
+            return fd
+        def maps_hook(*args, **kwargs):
+            calls.append((kwargs['pid'], kwargs['outer_deadline'], dict(kwargs['dependency_pins'])))
+            return self.maps_result
+        def during_exchange():
+            # The first descriptor is owned by the outer observer, whereas
+            # the executable checker closes its own short-lived descriptors.
+            self.assertTrue(os.fstat(opened[0]).st_ino)
+            self.assertFalse(observer.identity._exited(opened[0]))
+        with patch.object(os, 'pidfd_open', side_effect=open_pidfd):
+            result, requests, _ = self.exchange(worker_pins=pins, maps_hook=maps_hook,
+                                                 outer_deadline=deadline, mutate=during_exchange)
+        self.assertEqual(result['status'], 'untrusted_text_with_snapshots', result)
+        self.assertEqual(len(requests), 1)
+        self.assertEqual([pid for pid, _, _ in calls], [os.getpid(), worker.pid] * 2)
+        self.assertEqual([limit for _, limit, _ in calls], [deadline] * 4)
+        self.assertEqual([libraries for pid, _, libraries in calls if pid == worker.pid],
+                         [{'/trusted/worker.so': 'd' * 64}] * 2)
+        with self.assertRaises(OSError):
+            os.fstat(opened[0])
+
+    def test_unpinned_missing_and_bad_worker_block_before_http(self):
+        worker, pins = self.start_worker()
+        for supplied, error in ((None, 'worker_inventory_mismatch'),
+                                ({}, 'worker_inventory_mismatch'),
+                                ({worker.pid: {**pins[worker.pid], 'runtime_sha256': '0' * 64}},
+                                 'runtime_binary_digest_mismatch'),
+                                ({worker.pid: {}}, 'worker_pins_invalid')):
+            with self.subTest(supplied=supplied):
+                result, requests, _ = self.exchange(worker_pins=supplied)
+                self.assertEqual(result['error'], error)
+                self.assertFalse(result['exchange_attempted'])
+                self.assertEqual(requests, [b''])
+        self.memory_result.update(member_pids=(os.getpid(),), member_count=1)
+        result, requests, _ = self.exchange(worker_pins=pins)
+        self.assertEqual(result['error'], 'worker_inventory_mismatch')
+        self.assertEqual(requests, [b''])
+
+    def test_actual_worker_exit_during_http_discards_complete_text(self):
+        worker, pins = self.start_worker()
+        def terminate():
+            worker.kill()
+            worker.wait(timeout=5)
+        result, requests, _ = self.exchange(worker_pins=pins, mutate=terminate)
+        self.assertEqual(result['error'], 'worker_exited')
+        self.assertTrue(result['exchange_attempted'])
+        self.assertEqual(len(requests), 1)
+
+    def test_worker_library_change_and_postflight_failure_discard_text(self):
+        worker, pins = self.start_worker()
+        for failed in (False, True):
+            count = 0
+            def hook(*args, **kwargs):
+                nonlocal count
+                if kwargs['pid'] == worker.pid:
+                    count += 1
+                    if count == 2:
+                        return ({'status': 'blocked', 'error': 'mapping_dependency_unlisted'} if failed
+                                else {**self.maps_result, 'snapshot_sha256': 'e' * 64})
+                return self.maps_result
+            with self.subTest(failed=failed):
+                result, requests, _ = self.exchange(worker_pins=pins, maps_hook=hook)
+                self.assertEqual(result['error'], 'mapping_dependency_unlisted' if failed
+                                 else 'inference_snapshots_changed')
+                self.assertTrue(result['exchange_attempted'])
+                self.assertEqual(len(requests), 1)
+
+    def test_worker_namespace_and_group_must_match_leader(self):
+        worker, pins = self.start_worker()
+        for kind in ('namespace', 'memory'):
+            def namespace_hook(*args, **kwargs):
+                return {**self.namespace_result, **({'network_namespace_identity': (6, 7)}
+                        if kind == 'namespace' and kwargs['pid'] == worker.pid else {})}
+            def memory_hook(pid, *args, **kwargs):
+                return {**self.memory_result, **({'memory_group_identity': (9, 10)}
+                        if kind == 'memory' and pid == worker.pid else {})}
+            with self.subTest(kind=kind):
+                result, requests, _ = self.exchange(worker_pins=pins, namespace_hook=namespace_hook,
+                                                     memory_hook=memory_hook)
+                self.assertEqual(result['error'], 'worker_context_mismatch')
+                self.assertEqual(requests, [b''])
+
+    def test_worker_pin_mutation_does_not_change_trusted_baseline(self):
+        worker, pins = self.start_worker()
+        observed = []
+        def hook(*args, **kwargs):
+            if kwargs['pid'] == worker.pid:
+                observed.append(dict(kwargs['dependency_pins']))
+                kwargs['dependency_pins'].clear()
+            return self.maps_result
+        def mutate():
+            pins[worker.pid]['dependency_pins'].clear()
+            pins[worker.pid]['runtime_sha256'] = '0' * 64
+            pins.clear()
+        result, _, _ = self.exchange(worker_pins=pins, maps_hook=hook, mutate=mutate)
+        self.assertEqual(result['status'], 'untrusted_text_with_snapshots', result)
+        self.assertEqual(observed, [{'/trusted/worker.so': 'd' * 64}] * 2)
+
+    def test_worker_executable_identity_change_discards_text(self):
+        worker, pins = self.start_worker()
+        actual_check = observer.identity.verify_process_executable
+        count = 0
+        def check(*args, **kwargs):
+            nonlocal count
+            result = actual_check(*args, **kwargs)
+            if kwargs['pid'] == worker.pid:
+                count += 1
+                if count == 2:
+                    key = list(result['process_executable_file_identity'])
+                    key[1] += 1
+                    result = {**result, 'process_executable_file_identity': tuple(key)}
+            return result
+        with patch.object(observer.identity, 'verify_process_executable', side_effect=check):
+            result, requests, _ = self.exchange(worker_pins=pins)
         self.assertEqual(result['error'], 'inference_snapshots_changed')
         self.assertTrue(result['exchange_attempted'])
         self.assertEqual(len(requests), 1)
+
+    def test_incomplete_worker_executable_evidence_blocks_http(self):
+        worker, pins = self.start_worker()
+        actual_check = observer.identity.verify_process_executable
+        for field, value in (('process_executable_snapshot_verified', False),
+                             ('process_executable_sha256', None),
+                             ('process_executable_bytes', True),
+                             ('process_executable_file_identity', None)):
+            def check(*args, **kwargs):
+                result = actual_check(*args, **kwargs)
+                return {**result, field: value} if kwargs['pid'] == worker.pid else result
+            with self.subTest(field=field), \
+                 patch.object(observer.identity, 'verify_process_executable', side_effect=check):
+                result, requests, _ = self.exchange(worker_pins=pins)
+                self.assertEqual(result['error'], 'worker_executable_snapshot_required')
+                self.assertEqual(requests, [b''])
+
+    def test_worker_exits_during_preflight_so_http_is_never_sent(self):
+        worker, pins = self.start_worker()
+        def hook(*args, **kwargs):
+            worker.kill()
+            worker.wait(timeout=5)
+            return self.maps_result
+        result, requests, _ = self.exchange(worker_pins=pins, maps_hook=hook)
+        self.assertEqual(result['error'], 'worker_exited')
+        self.assertFalse(result['exchange_attempted'])
+        self.assertEqual(requests, [b''])
+
+    def test_real_worker_library_hashes_with_synthetic_mount_flags(self):
+        worker, pins = self.start_worker()
+        def dependencies(pid):
+            paths = {line.split(None, 5)[5].decode('utf-8')
+                     for line in Path(f'/proc/{pid}/maps').read_bytes().splitlines()
+                     if b'x' in line.split()[1] and len(line.split(None, 5)) == 6
+                     and line.split(None, 5)[5].startswith(b'/')}
+            result = {}
+            for path in paths:
+                with open(path, 'rb') as stream:
+                    result[path] = hashlib.file_digest(stream, 'sha256').hexdigest()
+            return result
+        pins[worker.pid]['dependency_pins'] = dependencies(worker.pid)
+        actual_observe = observer.maps.observe_executable_maps
+        seen = []
+        def hook(*args, **kwargs):
+            result = actual_observe(*args, **kwargs)
+            seen.append((kwargs['pid'], result))
+            return result
+        with patch.object(observer.maps.os, 'fstatvfs',
+                          return_value=SimpleNamespace(f_flag=os.ST_RDONLY)):
+            result, requests, _ = self.exchange(worker_pins=pins, maps_hook=hook,
+                                                 dependency_pins=dependencies(os.getpid()))
+        self.assertEqual(result['status'], 'untrusted_text_with_snapshots', result)
+        self.assertEqual(len(requests), 1)
+        worker_samples = [sample for pid, sample in seen if pid == worker.pid]
+        self.assertEqual(len(worker_samples), 2)
+        self.assertEqual(worker_samples[0]['snapshot_sha256'], worker_samples[1]['snapshot_sha256'])
+        self.assertEqual(worker_samples[0]['verified_file_count'], len(pins[worker.pid]['dependency_pins']))
 
     def test_postflight_group_members_failure_discards_text(self):
         count = 0
