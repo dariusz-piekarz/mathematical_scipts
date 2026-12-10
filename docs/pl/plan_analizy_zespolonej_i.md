@@ -701,3 +701,6 @@ Drugi czysty odczyt 9/9 grup i 4/4 dowodów, w. 1–493, R3/S3 osobno PASS, bez 
 
 ### 10.12.2026 — AZ1-18, druga stabilizacja sekcji 3–4
 Drugi czysty odczyt 8/8 grup i 4/4 dowodów, w. 494–983, R3/S3 osobno PASS, bez poprawek. Blob 24a49df86818ed189ac9f72f1229495d4956f0ec bez zmian, osiem zależności zgodnych. Narastająco druga stabilizacja 17/22 grup, 8/11 dowodów, 4/6 sekcji, 983/1456 wierszy; pełne rundy 1/2. Raport audits/complex_analysis_i/2026-12-10-AZ1-18-stabilization-02-part-02.md. Bez nowych przykładów, aktywacji, formalnych awansów, CI/PDF szkicu, zmian rejestrów i ITER6. Pełny resolver i archiwa otwarte. Następnie druga stabilizacja sekcji 5–6 (5 grup, 3 dowody).
+
+### 10.12.2026 — AZ1-18, domknięcie drugiej stabilizacji
+Drugi czysty odczyt 5/5 grup i 3/3 dowodów sekcji 5–6, w. 984–1456, R3/S3 osobno PASS, bez poprawek. Blob 24a49df86818ed189ac9f72f1229495d4956f0ec bez zmian, osiem zależności zgodnych. Narastająco druga stabilizacja 22/22 grup, 11/11 dowodów, 6/6 sekcji, 1456/1456 wierszy; pełne rundy 2/2. Raport audits/complex_analysis_i/2026-12-10-AZ1-18-stabilization-02-completion.md. Bez nowych przykładów, aktywacji, formalnych awansów, CI/PDF szkicu, zmian rejestrów i ITER6. Pełny resolver i archiwa otwarte. Następnie odrębny sceptyczny odbiór całego AZ1-18 (22 grupy, 11 dowodów).
