@@ -1,7 +1,20 @@
-# Lokalny pilot Lean na Windows — aktualizacja 05.12.2026
+# Lokalny pilot Lean na Windows — aktualizacja 10.12.2026
 
 Status: **środowisko WSL gotowe do prób / transport testing / inferencja blocked**.
 Nie wykonano inferencji. Szczegółowe dowody znajdują się w dzienniku Atlasu.
+
+Wznowienie 10.12: uzupełniono brakujące wyzwalacze i listy testów protokołu,
+transportu i obserwatora w szybkim CI Linux/Windows. Lokalnie WSL: 28 testów
+PASS bez pominięć; Windows: 28 PASS z 12 jawnymi pominięciami prób Linux;
+pełna lista szybkiego joba Windows: 293 PASS z 48 pominięciami. To próby
+syntetyczne, bez modelu. Pełny lokalny zestaw aplikacji zakończył się FAIL
+(1318 testów, 10 failures, 12 errors, 90 skipów, 10 unreviewed), m.in.
+z powodu braków środowiska testowego oraz niezgodności z bieżącymi źródłami.
+Nie potwierdzono nowego pełnego CI. Odtworzone cztery wejścia mają ten sam
+SHA-256 pakietu co 05.12: `1b60217d31031caf8b2148b3584b7461df807d98ea391297b729ad5c17b7a4cc`.
+Szczegóły, baza testów i następny krok: wpis 10.12 w
+[dzienniku Atlasu](ATLAS_DEVELOPMENT_PROGRESS.md).
+
 Pliki w
 `config/local_lean_pilot/` są kandydatem do eksperymentu, nie aktywną
 konfiguracją serwera ani zgodą na wykonanie. Adapter `local_model` nadal
