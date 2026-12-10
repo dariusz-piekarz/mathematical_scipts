@@ -1,0 +1,390 @@
+% DA-19 — szkic, sekcja 1/6; bez formalnego odbioru.
+\chapter{Eliminacja różniczkowa i algorytm Rosenfelda--Gröbnera}
+\label{da:ch:rosenfeld-groebner}
+
+W DA-10 i DA-14 wprowadziliśmy metody redukcji wielomianów
+różniczkowych odpowiednio dla jednej derywacji i dla wielu
+komutujących derywacji. Teraz interesuje nas skończona
+reprezentacja konsekwencji układu równań z warunkami
+niezerowania. Warunki te pozwalają oddzielić przypadki,
+w których można dzielić przez współczynniki, od przypadków
+ich zerowania. Celem jest eliminacja algebraiczna, nie
+rozwiązywanie analitycznych zagadnień początkowych.
+
+\section{Układy różniczkowe, nasycenie i porządek eliminacyjny}
+\label{da:sec:rg-systems}
+
+W całym rozdziale, o ile nie zaznaczono inaczej, ustalamy
+dodatnie liczby całkowite $s,m$ oraz ciało różniczkowe
+$(K,\Delta)$ charakterystyki zero z rodziną
+$\Delta=(D_1,\ldots,D_s)$ komutujących derywacji
+(Definicja~\ref{da:def:partial-differential-field}).
+Piszemy $\mathbb N_0=\{0,1,\ldots\}$.
+Dla $\alpha\in\mathbb N_0^s$ oznaczamy
+$D^\alpha=D_1^{\alpha_1}\cdots D_s^{\alpha_s}$ oraz
+$|\alpha|=\sum_{j=1}^s\alpha_j$. Symbol $\varepsilon_j$
+oznacza $j$-ty wektor jednostkowy w $\mathbb N_0^s$.
+Z Twierdzenia~\ref{da:thm:partial-polynomial-universal}
+bierzemy pierścień
+\[
+ R=K\{y_1,\ldots,y_m\}_\Delta
+   =K[y_{i,\alpha}:1\le i\le m,\ \alpha\in\mathbb N_0^s],
+ \qquad y_i=y_{i,0},
+\]
+gdzie $0$ jest zerowym wielowskaźnikiem. Derywacja $D_j$
+na $R$ przedłuża odpowiednią derywację na $K$ i wysyła
+$y_{i,\alpha}$ na $y_{i,\alpha+\varepsilon_j}$.
+Dla każdego rozszerzenia różniczkowego $(E,\Delta_E)/(K,\Delta)$
+i $a\in E^m$ zapis $f(a)$, $f\in R$, oznacza wartość
+homomorfizmu różniczkowego $\operatorname{ev}_a:R\to E$
+wysyłającego $y_{i,\alpha}$ na $D^\alpha a_i$.
+
+W twierdzeniach algebraicznych nie zakładamy obliczalności $K$.
+W twierdzeniach algorytmicznych dodatkowo będziemy wymagać
+efektywnej reprezentacji elementów $K$, obliczalnych działań
+ciała (w tym odwracania elementów niezerowych), rozstrzygalnego
+testu równości oraz obliczalnych derywacji $D_j:K\to K$.
+Ewentualne dalsze wymagania dotyczące obliczeń algebraicznych
+będą podawane przy konkretnym algorytmie.
+
+\begin{definicja}[Układ równań i nierówności różniczkowych]
+\label{da:def:rg-system}
+Niech $F,H\subseteq R$ będą skończonymi zbiorami, także
+pustymi. Parę $(F,H)$ nazywamy układem różniczkowym.
+Dla rozszerzenia różniczkowego $E/K$ definiujemy zbiór
+\[
+ V_E(F,H)=\{a\in E^m:
+    (\forall f\in F)\ f(a)=0,\quad
+    (\forall h\in H)\ h(a)\ne0\}.
+\]
+Nierówności oznaczają wyłącznie warunki niezerowania,
+a nie nierówności w uporządkowanym ciele.
+Oznaczamy $h_H=\prod_{h\in H}h\in R$, przy czym pusty
+iloczyn jest równy $1$. Ponieważ $E$ jest ciałem,
+warunki niezerowania są równoważne $h_H(a)\ne0$.
+Układ nazywamy sprzecznym nad $K$, jeśli nie ma rozwiązania
+w żadnym rozszerzeniu różniczkowym $E/K$.
+\end{definicja}
+
+Przypominamy z DA-14, że ideał różniczkowy względem $\Delta$
+jest ideałem $I\subseteq R$ spełniającym $D_jI\subseteq I$
+dla każdego $1\le j\le s$. Dla dowolnego zbioru $T\subseteq R$
+oznaczamy przez $[T]_\Delta$ najmniejszy ideał różniczkowy
+zawierający $T$, czyli zwykły ideał generowany przez
+$D^\alpha t$ dla $t\in T$, $\alpha\in\mathbb N_0^s$.
+Pierwiastek ideału $I\subseteq R$ oznaczamy przez
+$\sqrt I=\{f\in R:\exists n\ge1,\ n\in\mathbb N_0,\ f^n\in I\}$.
+Rozszerzamy notację z Definicji~\ref{da:def:radical-differential-generation}
+na rodzinę $\Delta$ i piszemy
+$\{T\}_\Delta=\sqrt{[T]_\Delta}$.
+Twierdzenie~\ref{da:thm:differential-radical} zastosowane
+oddzielnie do każdej derywacji $D_j$ pokazuje, że
+$\{T\}_\Delta$ jest ideałem różniczkowym: $R$ jest algebrą
+nad $\mathbb Q$, a $[T]_\Delta$ jest zachowywany przez
+każdą z derywacji. Jest to najmniejszy radykalny ideał
+różniczkowy zawierający $T$.
+
+\begin{definicja}[Ideał związany z układem]
+\label{da:def:rg-system-ideal}
+Dla ideału $I\subseteq R$ i $h\in R$ przypominamy
+nasycenie (Definicja~\ref{da:def:differential-saturation})
+w zapisie
+\[
+ I:h^\infty=\{f\in R:\exists n\in\mathbb N_0,\ h^nf\in I\}.
+\]
+Przyjmujemy $h^0=1$, również dla $h=0$.
+Dla układu $(F,H)$ definiujemy jego ideał
+\[
+ J(F,H)=\{F\}_\Delta:h_H^\infty .
+\]
+\end{definicja}
+
+\begin{twierdzenie}[Własności nasycenia układu]
+\label{da:thm:rg-saturation}
+Dla dowolnego układu $(F,H)$ ideał $J(F,H)$ jest radykalnym
+ideałem różniczkowym. Zachodzi
+\[
+ J(F,H)=\sqrt{[F]_\Delta:h_H^\infty}.
+\]
+Mnożenie przez $h_H$ jest injektywne na $R/J(F,H)$.
+Jeżeli $H=\varnothing$, to $J(F,H)=\{F\}_\Delta$;
+jeżeli $0\in H$, to $J(F,H)=R$.
+\end{twierdzenie}
+\begin{proof}
+Niech $h=h_H$ oraz $I=\{F\}_\Delta$.
+Nasycenie dowolnego ideału $I$ jest ideałem:
+dla dwóch elementów nasycenia można użyć wspólnego
+wykładnika, równego maksimum wykładników świadczących
+o ich przynależności, a mnożenie przez dowolny element
+$R$ zachowuje warunek przynależności do $I$.
+Jeżeli $h^nf\in I$, to $h^{n+1}f\in I$.
+Dla $1\le j\le s$ różniczkujemy ostatnią równość
+w sensie przynależności do ideału i otrzymujemy
+\[
+ h^{n+1}D_jf+(n+1)h^n(D_jh)f\in I .
+\]
+Drugi składnik należy do $I$, gdyż $h^nf\in I$.
+Stąd $h^{n+1}D_jf\in I$, więc $D_jf\in I:h^\infty$.
+Jeśli $f^q\in I:h^\infty$ dla dodatniej liczby całkowitej
+$q$, to $h^nf^q\in I$ dla pewnego $n\in\mathbb N_0$.
+Mnożąc przez $h^{n(q-1)}$, dostajemy $(h^nf)^q\in I$.
+Radykalność $I$ daje $h^nf\in I$, a więc $f\in I:h^\infty$.
+
+Dla dowodu równości niech $B=[F]_\Delta$.
+Jeśli $f\in\sqrt B:h^\infty$, to $(h^nf)^q\in B$
+dla pewnych $n\in\mathbb N_0$, $q\ge1$. Wobec tego
+$f^q\in B:h^\infty$, czyli $f\in\sqrt{B:h^\infty}$.
+Odwrotnie, z $h^nf^q\in B$ wynika $(h^nf)^q\in B$
+po pomnożeniu przez $h^{n(q-1)}$, a zatem
+$f\in\sqrt B:h^\infty$.
+
+Jeśli $hf\in I:h^\infty$, to $h^{n+1}f\in I$
+dla pewnego $n\in\mathbb N_0$, więc $f\in I:h^\infty$.
+To dowodzi injektywności wskazanego mnożenia,
+również gdy iloraz jest pierścieniem zerowym.
+Dwa przypadki brzegowe wynikają z $h=1$ i $h=0$.
+\end{proof}
+
+\begin{twierdzenie}[Konsekwencje układu we wszystkich rozszerzeniach]
+\label{da:thm:rg-universal-consequences}
+Dla każdego układu $(F,H)$ i każdego $g\in R$ zachodzi
+równoważność
+\[
+ g\in J(F,H)
+ \quad\Longleftrightarrow\quad
+ \text{dla każdego rozszerzenia różniczkowego }E/K
+ \text{ i każdego }a\in V_E(F,H)\text{ mamy }g(a)=0.
+\]
+W szczególności układ jest sprzeczny nad $K$ wtedy i tylko
+wtedy, gdy $J(F,H)=R$.
+\end{twierdzenie}
+\begin{proof}
+Niech $h=h_H$ oraz $I=\{F\}_\Delta$.
+Dla $a\in V_E(F,H)$ jądro ewaluacji jest pierwszym
+ideałem różniczkowym zawierającym $F$, a więc również $I$.
+Z $h^ng\in I$ i $h(a)\ne0$ wynika $g(a)=0$.
+
+Dla odwrotnej implikacji załóżmy $g\notin I:h^\infty$.
+Wtedy $(hg)^n\notin I$ dla każdego $n\in\mathbb N_0$:
+dla $n=0$ przynależność oznaczałaby $I=R$, a dla $n\ge1$
+oznaczałaby $(h^ng)^n\in I$ po pomnożeniu przez
+$h^{n(n-1)}$, więc $h^ng\in I$ z radykalności.
+Niech $M=\{(hg)^n:n\in\mathbb N_0\}$.
+Rozważamy rodzinę radykalnych ideałów różniczkowych
+zawierających $I$ i rozłącznych z $M$.
+Jest niepusta, a suma zbiorów każdego niepustego łańcucha
+tej rodziny nadal jest ideałem radykalnym, zachowywanym
+przez wszystkie $D_j$ i rozłącznym z $M$.
+Istotnie, dwa elementy sumy należą do jednego składnika,
+a warunki radykalności i zamknięcia na derywacje sprawdzamy
+w składniku zawierającym odpowiedni element.
+Pusty łańcuch ma ograniczenie górne $I$.
+Z lematu Zorna otrzymujemy maksymalny taki ideał $P$.
+
+Wykażemy, że $P$ jest pierwszy. Jest właściwy,
+bo $1\in M$. Niech $u,v\in R$ oraz $uv\in P$.
+W zredukowanym pierścieniu różniczkowym $R/P$ oznaczamy
+obrazy elementów kreską. Stosując do każdej indukowanej
+derywacji Lemat~\ref{da:lem:zero-product-derivatives},
+otrzymujemy
+\[
+ (D^\alpha\bar u)(D^\beta\bar v)=0
+ \qquad(\alpha,\beta\in\mathbb N_0^s).
+\]
+Dokładniej, zaczynamy od $\bar u\bar v=0$ i indukujemy
+względem $|\alpha|+|\beta|$, zwiększając jeden indeks
+o wektor $\varepsilon_j$; lemat dla derywacji $D_j$
+pozwala różniczkować jeden czynnik przy zachowaniu
+zerowania iloczynu. Komutowanie derywacji pozwala
+zapisać wynik w notacji wielowskaźnikowej.
+Zatem w $R/P$ iloczyn zwykłych ideałów generowanych
+przez wszystkie pochodne $\bar u$ i $\bar v$ jest zerowy.
+
+Gdyby $u,v\notin P$, oba radykalne ideały różniczkowe
+$\{P\cup\{u\}\}_\Delta$ i $\{P\cup\{v\}\}_\Delta$
+ściśle zawierałyby $P$, więc z jego maksymalności
+każdy przecinałby $M$.
+Istniałyby $k,l\in\mathbb N_0$ i dodatnie liczby
+całkowite $p,q$ takie, że
+\[
+ (hg)^{kp}\in[P\cup\{u\}]_\Delta,\qquad
+ (hg)^{lq}\in[P\cup\{v\}]_\Delta.
+\]
+W ilorazie przez $P$ obrazy tych dwóch ideałów są
+generowane przez odpowiednie pochodne $\bar u,\bar v$,
+gdyż wszystkie elementy $P$ i ich pochodne znikają.
+Ich iloczyn jest zerowy, a zatem
+$(hg)^{kp+lq}\in P\cap M$, sprzeczność.
+To dowodzi pierwszości $P$.
+
+Pierścień $R/P$ jest dziedziną całkowitości z rodziną
+indukowanych derywacji. Niezerowy element $K$ jest
+odwracalny w $R$, więc $P\cap K=(0)$.
+Niech $E=\operatorname{Frac}(R/P)$ będzie ciałem ułamków.
+Na mocy Stwierdzenia~\ref{da:st:differential-localization}
+każda derywacja przedłuża się jednoznacznie na $E$.
+Ich komutatory są derywacjami znikającymi na $R/P$;
+z reguły ilorazu znikają również na $E$.
+W ten sposób $E$ jest rozszerzeniem różniczkowym $K$.
+Dla $a=(\bar y_1,\ldots,\bar y_m)\in E^m$
+ewaluacja $\operatorname{ev}_a$ jest złożeniem
+homomorfizmu ilorazowego i zanurzenia w $E$,
+na mocy jednoznaczności z
+Twierdzenia~\ref{da:thm:partial-polynomial-universal}.
+Ponieważ $F\subseteq P$ i $hg\notin P$,
+mamy $a\in V_E(F,H)$ oraz $g(a)\ne0$.
+Otrzymaliśmy zaprzeczenie prawej strony równoważności.
+
+Na koniec stosujemy równoważność do $g=1$.
+Jedynka nie znika w żadnym punkcie, więc warunek
+po prawej zachodzi dokładnie dla układu sprzecznego.
+\end{proof}
+
+\begin{stwierdzenie}[Rozgałęzienie układu]
+\label{da:st:rg-branching}
+Niech $(F,H)$ będzie układem i $b\in R$.
+Dla każdego rozszerzenia różniczkowego $E/K$ mamy
+rozłączną sumę zbiorów
+\[
+ V_E(F,H)=V_E(F\cup\{b\},H)\ \cup\
+          V_E(F,H\cup\{b\}).
+\]
+Ponadto
+\[
+ J(F,H)=J(F\cup\{b\},H)\cap J(F,H\cup\{b\}).
+\]
+W szczególności
+$J(F,H\cup\{b\})=J(F,H):b^\infty$.
+\end{stwierdzenie}
+\begin{proof}
+Każdy punkt spełniający układ wyjściowy spełnia dokładnie
+jeden z warunków $b(a)=0$, $b(a)\ne0$.
+Każdy punkt jednej z dwóch gałęzi spełnia też układ
+wyjściowy, co daje rozłączną sumę.
+Na mocy Twierdzenia~\ref{da:thm:rg-universal-consequences}
+wielomian znika we wszystkich rozwiązaniach układu
+wyjściowego wtedy i tylko wtedy, gdy znika we wszystkich
+rozwiązaniach każdej gałęzi. To daje równość ideałów.
+
+Dla dowodu ostatniej równości połóżmy $I=\{F\}_\Delta$
+oraz $h=h_H$. Dla dowolnego $f\in R$
+przynależność $f\in (I:h^\infty):b^\infty$ oznacza
+istnienie $n,k\in\mathbb N_0$ z $h^nb^kf\in I$.
+Mnożenie przez brakujące potęgi do wykładnika
+$\max(n,k)$ dowodzi $f\in I:(hb)^\infty$.
+Odwrotna inkluzja wynika z wyboru równych wykładników.
+Jeżeli $b\notin H$, to $h_{H\cup\{b\}}=hb$.
+Jeżeli $b\in H$, to $h_{H\cup\{b\}}=h$,
+a $I:h^\infty=I:(hb)^\infty$:
+zapisując $h=bc$ z $c\in R$, warunek $(hb)^nf\in I$
+po pomnożeniu przez $c^n$ daje $h^{2n}f\in I$;
+odwrotna inkluzja wynika z mnożenia przez $b^n$.
+Obejmuje to także zerowe czynniki.
+\end{proof}
+
+Dla ustalonego rozszerzenia różniczkowego $E/K$ topologię
+Kolchina na $E^m$ rozumiemy jako topologię, której zbiory
+domknięte mają postać $V_E(T,\varnothing)$ dla dowolnych
+$T\subseteq R$, gdzie w tym zapisie dopuszczamy także
+nieskończone zbiory równań. Jest to konstrukcja z
+Definicji~\ref{da:def:kolchin-topology} rozszerzona na
+rodzinę $\Delta$: dowolne przecięcia odpowiadają sumom
+zbiorów równań, a suma dwóch zbiorów zer odpowiada
+zbiorowi wszystkich iloczynów równań z obu zbiorów,
+ponieważ wartości leżą w ciele. Zbiór $E^m$ odpowiada
+pustemu zbiorowi równań, a pusty zbiór punktów równaniu $1=0$.
+Mamy $V_E(F,H)=V_E(F,\varnothing)\setminus V_E(\{h_H\},\varnothing)$.
+Z twierdzenia o konsekwencjach wynika
+$V_E(F,H)\subseteq V_E(J(F,H),\varnothing)$.
+Nie utożsamiamy tego ostatniego zbioru ze zbiorem
+rozwiązań z nierównościami ani z jego domknięciem
+w dowolnym ustalonym $E^m$: równoważność twierdzenia
+dotyczy wszystkich rozszerzeń, nie wyłącznie punktów
+w jednym z góry wybranym ciele.
+
+\begin{definicja}[Uporządkowanie różniczkowe i eliminacyjne]
+\label{da:def:rg-elimination-ranking}
+Niech $\mathcal Y=\{y_{i,\alpha}:1\le i\le m,\
+\alpha\in\mathbb N_0^s\}$ będzie zbiorem zmiennych formalnych
+pierścienia $R$. Ścisły porządek liniowy $\prec$ na
+$\mathcal Y$ nazywamy uporządkowaniem różniczkowym, gdy
+dla wszystkich $u,v\in\mathcal Y$ oraz $1\le j\le s$
+\[
+ u\prec D_j u,\qquad u\prec v\ \Longrightarrow\
+ D_j u\prec D_j v .
+\]
+Jest to uogólnienie warunków z
+Definicji~\ref{da:def:differential-ranking}, bez narzucania
+pierwszeństwa całkowitego rzędu pochodnej.
+
+Niech $B_1,\ldots,B_t$ ($1\le t\le m$) będą
+parami rozłącznymi niepustymi podzbiorami
+$\{1,\ldots,m\}$ o sumie równej temu zbiorowi.
+Przez $b(i)\in\{1,\ldots,t\}$ oznaczamy jedyny indeks bloku
+zawierającego $i$. Uporządkowanie różniczkowe nazywamy
+eliminacyjnym względem tej uporządkowanej rodziny bloków,
+jeżeli $b(i)<b(k)$ implikuje
+$y_{i,\alpha}\prec y_{k,\beta}$ dla wszystkich
+$\alpha,\beta\in\mathbb N_0^s$.
+\end{definicja}
+
+\begin{twierdzenie}[Dobre uporządkowanie i konstrukcja blokowa]
+\label{da:thm:rg-ranking-well-order}
+Każde uporządkowanie różniczkowe na $\mathcal Y$ jest dobre,
+czyli każdy niepusty podzbiór $\mathcal Y$ ma najmniejszy element.
+Dla każdej rodziny bloków z poprzedniej definicji istnieje
+uporządkowanie eliminacyjne dane porównaniem leksykograficznym
+krotek
+\[
+ (b(i),|\alpha|,i,\alpha_1,\ldots,\alpha_s)
+ \qquad (y_{i,\alpha}\in\mathcal Y).
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech $\prec$ będzie uporządkowaniem różniczkowym.
+Z pierwszego warunku i przechodniości wynika, że dla
+$\alpha,\beta\in\mathbb N_0^s$ takich, iż
+$\alpha_j\le\beta_j$ dla wszystkich $j$ i $\alpha\ne\beta$,
+mamy $y_{i,\alpha}\prec y_{i,\beta}$: przechodzimy
+od $\alpha$ do $\beta$ przez dodawanie wektorów
+jednostkowych. Niech $U\subseteq\mathcal Y$ będzie
+niepustym zbiorem. Dla $1\le i\le m$ definiujemy
+$A_i=\{\alpha\in\mathbb N_0^s:y_{i,\alpha}\in U\}$.
+Lemat~\ref{da:lem:partial-dickson} daje skończony
+zbiór minimalnych wielowskaźników w każdym $A_i$
+(względem porządku współrzędnych) oraz zapewnia,
+że każdy $\beta\in A_i$ dominuje pewien z nich.
+Zatem skończony zbiór $C\subseteq U$ złożony ze zmiennych
+odpowiadających tym minimalnym wielowskaźnikom jest
+niepusty. Wybierzmy jego najmniejszy element $u$
+w porządku liniowym $\prec$.
+Dla każdego $v=y_{i,\beta}\in U$ istnieje $w\in C$
+takie, że $w=v$ lub $w\prec v$ z powyższej
+własności porządku. Ponieważ $u=w$ lub $u\prec w$,
+mamy $u=v$ lub $u\prec v$. Stąd $u$ jest najmniejsze w $U$.
+
+W konstrukcji blokowej krotki jednoznacznie identyfikują
+zmienne, więc porównanie leksykograficzne definiuje
+ścisły porządek liniowy. Zastąpienie $\alpha$ przez
+$\alpha+\varepsilon_j$ zachowuje blok i indeks $i$,
+a zwiększa $|\alpha|$ o jeden, dlatego
+$y_{i,\alpha}\prec D_jy_{i,\alpha}$.
+Przy porównaniu dwóch krotek jednoczesne dodanie
+$\varepsilon_j$ do obu wielowskaźników zwiększa
+oba rzędy o jeden i obie $j$-te współrzędne o jeden;
+pozostałe składowe nie zmieniają się. Pierwsza
+nierówna składowa zachowuje swój kierunek.
+Porządek jest więc zgodny z derywacjami.
+Pierwsza składowa krotki zapewnia warunek eliminacyjny,
+a pierwsza część dowodu zapewnia dobre uporządkowanie.
+\end{proof}
+
+Przy co najmniej dwóch blokach każdy element bloku
+wyższego ma nieskończenie wiele poprzedników, ponieważ
+w bloku niższym występują pochodne dowolnego rzędu.
+Nie wolno więc uzasadniać zakończenia redukcji przez
+skończoność zbioru poprzedników. Dobre uporządkowanie
+wyklucza nieskończony ciąg ściśle malejący: zbiór
+wyrazów takiego ciągu miałby najmniejszy element,
+po którym występowałby jeszcze mniejszy.
+W następnej sekcji wykorzystamy właśnie tę własność.
