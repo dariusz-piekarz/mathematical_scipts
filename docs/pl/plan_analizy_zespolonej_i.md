@@ -743,3 +743,6 @@ Sekcja 3: 3442cdcb0b4f62cfd2833ee60c8f3e379b01d432 → 4ea3bf7a51ca75076d02b76e9
 
 ### 10.12.2026 — AZ1-04, audyt naprawczy 3/3
 Sekcje 4–5: 4ea3bf7a51ca75076d02b76e99b2a66321a2570b → 059e3ade09bfe6f1c89a98e166491d271a61fd65; 731 wierszy wejścia, 16 grup, 8 dowodów, 27 lokalnych zmian. R3: 2 grupy (jednoznaczność mnożnika i ślad), S3 i DG-01 rozliczone w raporcie audits/complex_analysis_i/2026-12-10-AZ1-04-repair-03.md. Narastająco 5/5 sekcji, 37 grup, 20/20 dowodów, 1526/1526 wierszy pierwotnego szkicu; 35 etykiet zachowanych. Audyt naprawczy 3/3, stabilizacja 0/2. Bez nowych przykładów, aktywacji, formalnych awansów i zmian ITER6. Pełne archiwa, resolver, CI/PDF otwarte. Następnie pierwsza czysta stabilizacja sekcji 1–2 (14 grup, 7 dowodów), potem sekcji 3 i 4–5.
+
+### 10.12.2026 — AZ1-04, pierwsza stabilizacja, partia 1/3
+Pierwszy odrębny czysty odczyt sekcji 1–2, 14/14 grup, 7/7 dowodów, w. 1–562, R3/S3 osobno PASS, bez nowych defektów i zmian TeX. Blob 059e3ade09bfe6f1c89a98e166491d271a61fd65, cztery zależności zgodne. Narastająco 14/37 grup, 7/20 dowodów, 2/5 sekcji, 562/1641 wierszy; pełne rundy 0/2. Raport audits/complex_analysis_i/2026-12-10-AZ1-04-stabilization-01-part-01.md. Bez nowych przykładów, aktywacji, formalnych awansów, CI/PDF i zmian ITER6. Pełne archiwa i resolver otwarte. Następnie pierwsza stabilizacja sekcji 3 (7 grup, 5 dowodów).
