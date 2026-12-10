@@ -1,4 +1,4 @@
-% DA-19 — szkic, sekcje 1–3/6; bez formalnego odbioru.
+% DA-19 — szkic, sekcje 1–4/6; bez formalnego odbioru.
 \chapter{Eliminacja różniczkowa i algorytm Rosenfelda--Gröbnera}
 \label{da:ch:rosenfeld-groebner}
 
@@ -1322,3 +1322,576 @@ skończonym pierścieniu wielomianów.
 Sposób wykonania tego testu za pomocą eliminacji
 algebraicznej zostanie omówiony po konstrukcji
 rozkładu na układy regularne.
+
+\section{Algorytm Rosenfelda--Gröbnera}
+\label{da:sec:rg-algorithm}
+
+Pracujemy w pierścieniu $R=K\{y_1,\ldots,y_m\}_\Delta$
+z sekcji~\ref{da:sec:rg-systems}, nad ciałem różniczkowym
+charakterystyki zero z ustaloną skończoną rodziną komutujących
+derywacji. Przyjmujemy efektywne działania w ciele $K$,
+rozstrzygalny test równości, obliczalność derywacji
+i obliczalne uporządkowanie różniczkowe $\prec$.
+Wejściem jest dowolny układ $(F,H)$ skończonych
+zbiorów wielomianów różniczkowych w $R$.
+Rozpatrujemy wariant algorytmu z Twierdzenia 28
+Bouliera, Lazarda, Olliviera i Petitot (cytowanego
+w sekcji~\ref{da:sec:rg-regular-systems}),
+bez odrzucania par na podstawie dodatkowych kryteriów
+Buchbergera. Wybór ten jest dopuszczony przez funkcję
+\emph{complete} na rysunku 2 tej pracy: można zachować
+całe oba zbiory par. Wynik algorytmiczny i techniczna
+część dowodu o zachowaniu niezmienników zostaną
+jawnie przytoczone z tej pracy.
+
+\begin{definicja}[Autoredukcja rang]
+\label{da:def:rg-autoreduced-ranks}
+Niech $\mathcal A\subseteq R\setminus K$ będzie
+skończonym zbiorem. Mówimy, że jego rangi są
+autoredukowane, jeżeli zmienne wiodące elementów
+$\mathcal A$ są parami różne i żadna nie jest
+właściwą pochodną innej.
+Rangą zbioru nazywamy uporządkowany rosnąco ciąg
+rang jego elementów. Dwie takie rangi porównujemy
+leksykograficznie, przy czym jeśli krótszy ciąg
+jest początkowym fragmentem dłuższego,
+to dłuższy ma niższą rangę. W szczególności
+każda niepusta ranga zbioru jest niższa od pustej.
+Rangę niezerowego wielomianu stałego uznajemy za
+niższą od każdej rangi wielomianu niestałego;
+wielomian zerowy będziemy usuwać z list równań.
+\end{definicja}
+
+Warunek na rangi nie oznacza jeszcze, że wielomiany
+są wzajemnie częściowo zredukowane.
+Jest jednak równoważny autoredukcji zbioru jednomianów
+$u_A^{d_A}$, $A\in\mathcal A$, w sensie
+Definicji~\ref{da:def:rg-partial-full-reduction}.
+Różniczkowo trójkątny zbiór ma autoredukowane rangi,
+ale w trakcie algorytmu wykorzystujemy również zbiory,
+które nie są różniczkowo trójkątne.
+
+\begin{lemat}[Pełna redukcja przy autoredukcji rang]
+\label{da:lem:rg-interleaved-reduction}
+Niech $\mathcal A$ ma autoredukowane rangi i $f\in R$.
+Można obliczyć wielomian $r\in R$ w pełni zredukowany
+względem $\mathcal A$ oraz iloczyn $M$ nieujemnych
+potęg współczynników wiodących i separantów elementów
+$\mathcal A$ taki, że $Mf-r\in[\mathcal A]_\Delta$.
+Jeżeli $f\notin K$, to każda niezerowa reszta ma rangę
+nie większą niż $f$. Dla każdego ograniczenia
+$w\in\mathcal Y$ z $f\in R_{<w}$ można ponadto
+zapewnić $M,r\in R_{<w}$ i
+$Mf-r\in\mathfrak a_{<w}(\mathcal A)$.
+\end{lemat}
+\begin{proof}
+Dla $f=0$ lub $f\in K$ przyjmujemy $r=f$, $M=1$.
+Dla pozostałych $f$ rozpoczynamy od $g=f$, $M=1$.
+W danym kroku nazywamy zmienną $v$ występującą w $g$
+naruszającą warunek redukcji, jeżeli jest właściwą
+pochodną zmiennej wiodącej elementu $\mathcal A$
+lub jest zmienną wiodącą pewnego $A\in\mathcal A$
+i $\deg_vg\ge d_A$.
+Jeżeli nie ma takiej zmiennej, kończymy.
+W przeciwnym razie wybieramy największą z nich.
+
+W pierwszym przypadku pseudodzielimy $g$
+przez odpowiednie $D^\gamma A$, którego zmienną
+wiodącą jest $v$ i które jest liniowe względem $v$.
+W drugim pseudodzielimy $g$ przez $A$ względem $v$.
+Oba przypadki są rozłączne, ponieważ rangi
+$\mathcal A$ są autoredukowane.
+W każdym przypadku mamy zapis
+\[
+ c^e g=Q B+g_1
+\]
+w $R$, gdzie $B$ jest użytym dzielnikiem,
+$c$ jego współczynnikiem wiodącym względem $v$,
+$Q,g_1\in R$ i $e\in\mathbb N_0$.
+W pierwszym przypadku $c=S_A$ i $g_1$ nie zależy od $v$,
+w drugim $c=I_A$ i $g_1=0$ lub $\deg_vg_1<d_A$.
+Zastępujemy $g$ przez $g_1$, $M$ przez $c^e M$.
+Niezmiennik $Mf-g\in[\mathcal A]_\Delta$
+jest zachowany przez równość
+$c^e Mf-g_1=c^e(Mf-g)+QB$.
+
+Każdy pojedynczy krok pseudodzielenia jest postaci
+$c g-bv^k B$, gdzie $b$ jest współczynnikiem
+aktualnego wielomianu w zmiennej $v$,
+a $k\in\mathbb N_0$.
+Dla każdej zmiennej $z\succ v$ wielomiany $c$ i $B$
+są niezależne od $z$; stopień $b$ względem $z$
+nie przekracza stopnia aktualnego wielomianu względem $z$.
+Stopień względem żadnej zmiennej większej od $v$
+nie wzrasta, a nowe zmienne mogą być tylko mniejsze
+od $v$. Po pełnym pseudodzieleniu sam warunek
+redukcji dla $v$ jest spełniony.
+Zatem kolejna największa zmienna naruszająca
+warunek redukcji, jeśli istnieje, jest ściśle mniejsza
+od $v$. Dobre uporządkowanie z
+Twierdzenia~\ref{da:thm:rg-ranking-well-order}
+zapewnia zakończenie.
+
+W szczególności największa zmienna wielomianu
+nie wzrasta, a jej stopień, jeśli ta zmienna
+pozostaje największa, nie wzrasta: przy redukcji
+w niej stopień maleje, przy redukcji w niższej
+zmiennej stosujemy powyższe oszacowanie.
+Daje to warunek na rangę reszty.
+Jeżeli początkowo $f\in R_{<w}$, każda użyta zmienna
+$v$ i wszystkie zmienne dzielnika oraz jego
+współczynnika wiodącego należą do zbioru
+zmiennych mniejszych od $w$.
+Pseudodzielenie wykonujemy wtedy w $R_{<w}$,
+a każdy użyty dzielnik jest generatorem
+$\mathfrak a_{<w}(\mathcal A)$.
+Ten sam niezmiennik, lecz w tym zwykłym ideale,
+dowodzi ostatniego stwierdzenia.
+\end{proof}
+
+Powyższa redukcja różni się od dwuetapowego
+algorytmu z Twierdzenia~\ref{da:thm:rg-reduction}:
+pseudodzielenie algebraiczne może ponownie
+wprowadzić niższe właściwe pochodne.
+Wybór największej zmiennej naruszającej dowolny
+z obu warunków pozwala na przeplatanie obu
+rodzajów kroków.
+
+\begin{definicja}[Stan kolejki obliczeń]
+\label{da:def:rg-queue-state}
+Stanem pojedynczej gałęzi nazywamy czwórkę
+$G=(\mathcal A,\mathcal D,\mathcal P,\mathcal S)$,
+gdzie $\mathcal A\subseteq R\setminus K$ jest
+skończonym zbiorem już przyjętych równań,
+$\mathcal P\subseteq R$ skończonym zbiorem równań
+oczekujących, $\mathcal S\subseteq R$ skończonym
+zbiorem warunków niezerowania, a $\mathcal D$
+skończonym zbiorem nieuporządkowanych par
+różnych wielomianów z $R\setminus K$.
+Każda para w $\mathcal D$ ma wspólną pochodną
+zmiennych wiodących i różne rangi.
+Dla pary redukcyjnej $\{A,B\}$ oznaczamy jej
+elementy tak, że $\operatorname{rank}A<
+\operatorname{rank}B$ oraz $u_B=D^\gamma u_A$
+dla $\gamma\in\mathbb N_0^s$.
+Wielomian pary redukcyjnej jest pełną resztą $B$
+względem jednoelementowego zbioru $\{D^\gamma A\}$.
+Dla pary nieredukcyjnej wielomianem pary jest
+$C(A,B)$ z Definicji~\ref{da:def:rg-critical-pair},
+z wybraną kolejnością elementów.
+Przez $C_e$ oznaczamy wybrany wielomian pary $e$;
+wybory reszt i znaków zachowujemy spójnie dla
+tej pary podczas danego wykonania algorytmu.
+
+Oznaczmy przez $\mathcal B(\mathcal D)$ zbiór
+większych rangą elementów wszystkich par redukcyjnych
+z $\mathcal D$. Stanowi on zbiór dodatkowych równań,
+które muszą być jeszcze rozliczone.
+Definiujemy
+\[
+ F_G=\mathcal A\cup\mathcal P\cup\mathcal B(\mathcal D),
+ \qquad
+ I(G)=J(F_G,\mathcal S).
+\]
+Stan reprezentuje układ $(F_G,\mathcal S)$,
+a nie tylko układ równań z $\mathcal A$.
+\end{definicja}
+
+W szczególności para może zawierać wielomian,
+który nie należy już do $\mathcal A$.
+Usunięcie go z $\mathcal A$ w trakcie uzupełniania
+nie oznacza automatycznie usunięcia go z $F_G$.
+
+\begin{stwierdzenie}[Trzy gałęzie równania]
+\label{da:st:rg-three-branches}
+Niech $q\in R\setminus K$, $v=u_q$ i $d=d_q$,
+a $i=I_q$ i $a=S_q$.
+Połóżmy
+\[
+ q_i=q-i v^d,\qquad q_a=dq-va.
+\]
+Każdy z niezerowych wielomianów $i,q_i,a,q_a$
+ma niższą rangę niż $q$.
+Jeśli $q\in J(F_G,\mathcal S)$,
+to zachodzi równość
+\begin{align*}
+ I(G)={}&J(F_G\cup\{i,q_i\},\mathcal S)\\
+ &{}\cap J(F_G\cup\{a,q_a\},\mathcal S\cup\{i\})\\
+ &{}\cap J(F_G\cup\{q\},\mathcal S\cup\{i,a\}).
+\end{align*}
+\end{stwierdzenie}
+\begin{proof}
+Wielomian $i$ nie zależy od $v$, wielomian $a$
+ma względem $v$ stopień $d-1$, a wyraz stopnia $d$
+w obu $q_i$ i $q_a$ znika: we wzorze na $q_a$
+współczynnik przy $v^d$ jest $di-di=0$.
+Nie powstają zmienne większe od $v$.
+To daje nierówności rang, obejmujące również
+niezerowe stałe.
+
+W każdym rozwiązaniu układu $(F_G,\mathcal S)$
+w dowolnym rozszerzeniu różniczkowym $E/K$
+zachodzi $q=0$, zgodnie z
+Twierdzeniem~\ref{da:thm:rg-universal-consequences}.
+Rozbijamy zbiór rozwiązań na trzy rozłączne części:
+$i=0$, $i\ne0$ i $a=0$, oraz $i\ne0$ i $a\ne0$.
+W pierwszej części $q=0$ pociąga $q_i=0$;
+w drugiej $q=0$ pociąga $q_a=0$.
+Odwrotnie na pierwszej gałęzi $q=i v^d+q_i=0$,
+a na drugiej $dq=va+q_a=0$; liczba całkowita
+$d\ge1$ jest niezerowa i odwracalna w $E$.
+Trzecia gałąź zachowuje równanie $q=0$.
+Zatem suma zbiorów rozwiązań trzech układów
+jest zbiorem rozwiązań pierwotnego układu.
+Twierdzenie o konsekwencjach we wszystkich
+rozszerzeniach daje równość radykalnych ideałów.
+\end{proof}
+
+\subsection{Reguły aktualizacji kolejki}
+
+Dla skończonego zbioru $T\subseteq R\setminus K$
+oznaczamy przez $\operatorname{Pairs}(T)$ zbiór
+par elementów o różnych rangach, których zmienne
+wiodące mają wspólną pochodną.
+Przez $\mathcal Q$ oznaczamy skończony zbiór
+czwórek oczekujących na przetworzenie, a przez
+$\mathcal L$ zbiór uzyskanych układów regularnych.
+Zaczynamy od
+\[
+ \mathcal Q=\{(\varnothing,\varnothing,F,H)\},
+ \qquad \mathcal L=\varnothing.
+\]
+W każdej iteracji usuwamy wybrany $G\in\mathcal Q$.
+Jeżeli $0\in\mathcal S$ lub
+$\mathcal P$ zawiera niezerowy element $K$,
+odrzucamy gałąź jako sprzeczną. Z $\mathcal P$
+można usuwać wszystkie zera.
+
+Jeśli $\mathcal P\ne\varnothing$, wybieramy
+$q_0\in\mathcal P$ i kładziemy
+$\mathcal P^*=\mathcal P\setminus\{q_0\}$,
+$\mathcal D^*=\mathcal D$.
+Jeśli $\mathcal P=\varnothing$ i $\mathcal D\ne\varnothing$,
+wybieramy $e\in\mathcal D$, kładziemy $q_0=C_e$,
+$\mathcal D^*=\mathcal D\setminus\{e\}$ i
+$\mathcal P^*=\mathcal P$.
+Obliczamy pełną resztę $q$ wielomianu $q_0$
+względem $\mathcal A$ metodą z
+Lematu~\ref{da:lem:rg-interleaved-reduction}.
+Jeśli $q=0$, do $\mathcal Q$ wstawiamy
+$(\mathcal A,\mathcal D^*,\mathcal P^*,\mathcal S)$.
+Jeśli $q$ jest niezerowym elementem $K$,
+odrzucamy gałąź: na osiągalnych stanach $q\in I(G)$,
+co uzasadnia cytowany niżej wynik o niezmiennikach.
+
+Dla $q\notin K$ tworzymy $i,a,q_i,q_a$ jak w
+Stwierdzeniu~\ref{da:st:rg-three-branches}
+i wstawiamy do kolejki dwie czwórki
+\[
+ \begin{split}
+ G_i&=(\mathcal A,\mathcal D^*,
+             \mathcal P^*\cup\{i,q_i\},\mathcal S),\\
+ G_a&=(\mathcal A,\mathcal D^*,
+             \mathcal P^*\cup\{a,q_a\},\mathcal S\cup\{i\}).
+ \end{split}
+\]
+Trzecią czwórkę $G_+$ wyznaczamy przez
+\[
+\begin{split}
+ \mathcal A'&=\{q\}\cup\{p\in\mathcal A:
+       u_p\ne D^\gamma u_q
+                   \text{ dla każdego }\gamma\in\mathbb N_0^s\},\\
+ \mathcal D'&=\mathcal D^*\cup
+       \{e\in\operatorname{Pairs}(\mathcal A\cup\{q\}):
+                                          q\in e\},\\
+ G_+&=(\mathcal A',\mathcal D',\mathcal P^*,
+                         \mathcal S\cup\{i,a\}).
+\end{split}
+\]
+W zapisie warunku dla $\mathcal A'$ dopuszczamy
+$\gamma=0$, więc usuwamy także wielomian
+o tej samej zmiennej wiodącej i większym stopniu.
+Nie usuwamy natomiast jego równania z reprezentowanego
+układu bez rozliczenia: odpowiednia para redukcyjna
+należy do $\mathcal D'$, a ten wielomian należy
+do $\mathcal B(\mathcal D')$.
+Ponieważ $q$ jest w pełni zredukowany względem
+$\mathcal A$, jego ranga jest różna od rang
+wszystkich elementów $\mathcal A$.
+Wszystkie nowo utworzone pary są więc dopuszczalne.
+Do $\mathcal Q$ wstawiamy $G_+$.
+
+\subsection{Niezmienniki i warunek zakończenia gałęzi}
+
+Dla $v\in\mathcal Y$ i skończonego
+$T\subseteq R\setminus K$ używamy $R_{\le v}$
+i $T_{\le v}$ w sensie sekcji o układach regularnych:
+$T_{\le v}$ zawiera wszystkie $D^\gamma p$,
+$p\in T$, ze zmienną wiodącą co najwyżej $v$.
+Do $T$ wolno również dołączyć stałe, przyjmując
+wtedy, że należą do $T_{\le v}$ dla każdego $v$;
+ich pochodne leżą w generowanym przez nie ideale.
+Przez $(T_{\le v})_{R_{\le v}}$ oznaczamy zwykły
+ideał w tym pierścieniu.
+
+Poniższe warunki odpowiadają niezmiennikom I1--I6
+z sekcji 5 cytowanej pracy, w szczególnym wariancie
+bez pomijania par. Dla pary o różnych zmiennych
+wiodących warunek jej rozwiązania oznacza
+$C_e\in\mathfrak a_{<w}(F_G):h_{<w}(\mathcal S)^\infty$,
+gdzie $w$ jest najmniejszą wspólną pochodną.
+Jeżeli $F_G$ zawiera stałą niezerową,
+ideał generowany w tym podpierścieniu jest całym
+podpierścieniem; zera można pominąć.
+Dla par o tej samej zmiennej wiodącej potrzebny
+jest dodatkowy warunek redukcyjny poniżej;
+takie pary nie należą do $\operatorname{Pairs}(\mathcal A)$,
+gdy rangi $\mathcal A$ są autoredukowane.
+
+\begin{enumerate}
+\item[(N1)] Rangi $\mathcal A$ są autoredukowane.
+\item[(N2)] Dla pary redukcyjnej $\{p,t\}\in\mathcal D$
+z większą rangą $p$ oraz $\operatorname{rank}t=(v,d_t)$
+niech $T$ będzie zbiorem elementów $F_G$ o randze
+nie większej od rangi $t$ (włączamy stałe).
+Wówczas
+\[
+ t\in(T_{\le v})_{R_{\le v}}:
+               \Bigl(\prod_{b\in\mathcal S\cap R_{\le v}}b\Bigr)^\infty.
+\]
+\item[(N3)] Każda para z $\operatorname{Pairs}(\mathcal A)$
+jest albo w $\mathcal D$, albo rozwiązana przez
+$(F_G,\mathcal S)$ w ograniczeniu ściśle poniżej
+jej najmniejszej wspólnej pochodnej.
+\item[(N4)] Jeśli $p\in\mathcal A$ lub $p$ jest elementem
+którejś pary w $\mathcal D$, to $I_p,S_p\in\mathcal S$.
+\item[(N5)] Dla każdej nieredukcyjnej pary $e\in\mathcal D$
+mamy $C_e\in I(G)$.
+\item[(N6)] Każda para w $\mathcal D$ ma różne rangi.
+\end{enumerate}
+
+W początkowej czwórce wszystkie warunki zachodzą,
+bo $\mathcal A=\mathcal D=\varnothing$.
+Warunki (N1), (N4), (N6) kontrolują postać danych;
+(N2), (N3), (N5) wyrażają wymagania algebraiczne,
+których nie zastępuje test samej postaci danych.
+Przy (N2), (N4), (N5) każda wybrana reszta $q$
+należy do $I(G)$: jeśli $q_0\in\mathcal P$, jest to
+konsekwencja równania i odwracalności mnożników
+na zbiorze rozwiązań. Dla pary redukcyjnej
+mniejszy element należy do $I(G)$ z (N2),
+a większy z definicji $F_G$. Pseudodzielenie
+daje zatem równanie znikające w każdym rozwiązaniu,
+także dla pochodnych tych równań.
+Dla pary nieredukcyjnej stosujemy (N5).
+Kolejna pełna redukcja zachowuje zerowanie,
+ponieważ wszystkie jej mnożniki należą do
+zbioru iloczynów potęg elementów $\mathcal S$,
+z (N4). Z Twierdzenia~\ref{da:thm:rg-universal-consequences}
+wynika $q\in I(G)$.
+
+Jeżeli $\mathcal P=\mathcal D=\varnothing$,
+same warunki (N1)--(N6) nie mówią jeszcze,
+że $\mathcal A$ jest różniczkowo trójkątny.
+Wykonujemy końcową redukcję częściową równań:
+dopóki w pewnym $p\in\mathcal A$ występuje
+właściwa pochodna $z=D^\gamma u_t$,
+$t\in\mathcal A$, $|\gamma|>0$, wybieramy największą
+taką zmienną w całym zbiorze.
+Pseudodzielimy $p$ przez $D^\gamma t$ względem $z$,
+uzyskując resztę $\bar p$.
+Mamy $z\prec u_p$, ponieważ z (N1) wynika
+$z\ne u_p$, a $p$ zawiera $z$.
+Jeśli ranga $\bar p$ spada lub $\bar p=0$,
+odrzucamy gałąź jako sprzeczną (uzasadnienie
+w przytoczonej niżej Propozycji 31).
+W przeciwnym razie zastępujemy $p$ przez $\bar p$
+i dołączamy $I_{\bar p},S_{\bar p}$ do $\mathcal S$.
+Zachowujemy poprzednie nierówności.
+
+Redukcja kończy się: przy ustalonej randze zbioru
+nie zmieniają się zmienne wiodące, a każde
+pseudodzielenie usuwa zmienną $z$ z jednego
+wielomianu i nie wprowadza żadnej nowej
+właściwej pochodnej większej lub równej $z$.
+Po skończonej liczbie kroków dotyczących tego samego
+$z$ największa zabroniona zmienna ściśle maleje.
+Dobre uporządkowanie wyklucza nieskończony ciąg
+takich zmian. Po zakończeniu wzajemnej redukcji
+częściowej zastępujemy każdy element $\mathcal S$
+jego resztą częściową względem aktualnego
+$\mathcal A$. Współczynniki wiodące i separanty
+tego zbioru są już częściowo zredukowane
+i można pozostawić je bez zmian.
+Otrzymujemy kandydat $(\bar{\mathcal A},\bar{\mathcal S})$
+na układ regularny.
+
+Do sprawdzenia jego niesprzeczności stosujemy
+Twierdzenie~\ref{da:thm:rg-regular-radical}.
+Wybieramy skończony zbiór zmiennych $X_0$ zawierający
+wszystkie zmienne występujące w
+$\bar{\mathcal A}\cup\bar{\mathcal S}$.
+Niech $P_0=K[X_0]$, $h=h_{\bar{\mathcal S}}$
+i $t$ będzie nową zmienną formalną nad $P_0$.
+W $P_0[t]$ tworzymy ideał
+\[
+ \mathfrak c=(\bar{\mathcal A}\cup\{1-th\})_{P_0[t]}.
+\]
+Ideał $\mathfrak c$ jest całym pierścieniem
+dokładnie wtedy, gdy
+$(\bar{\mathcal A})_{P_0}:h^\infty=P_0$.
+Istotnie, jeśli $h=0$, oba warunki zachodzą.
+Jeśli $h\ne0$, odwzorowanie $t\mapsto h^{-1}$
+daje izomorfizm $P_0[t]/(1-th)\cong P_0[h^{-1}]$
+z własności uniwersalnej lokalizacji i pierścienia
+wielomianów. W lokalizacji ideał generowany przez
+$\bar{\mathcal A}$ jest całym pierścieniem
+dokładnie wtedy, gdy jakaś potęga $h$ należy do
+$(\bar{\mathcal A})_{P_0}$ (usuwamy skończoną
+liczbę mianowników w przedstawieniu jedynki).
+To jest właśnie warunek nasycenia.
+Można więc rozstrzygnąć sprzeczność przez zwykły
+algorytm baz Gröbnera w $P_0[t]$ i test,
+czy jego zredukowana baza dla $\mathfrak c$
+jest równa $\{1\}$.
+Korzystamy tu z klasycznego twierdzenia o algorytmie
+Buchbergera dla skończenie wielu zmiennych
+nad efektywnym ciałem; nie odtwarzamy jego dowodu
+w tym rozdziale (por. Boulier i in., sekcja 1.1).
+Jeżeli układ jest sprzeczny, odrzucamy gałąź;
+w przeciwnym przypadku dołączamy go do $\mathcal L$.
+
+\begin{twierdzenie}[Twierdzenie algorytmiczne Rosenfelda--Gröbnera]
+\label{da:thm:rg-algorithm}
+Dla skończonego układu $(F,H)$ nad efektywnym ciałem
+różniczkowym charakterystyki zero z $s$ komutującymi
+derywacjami i obliczalnym uporządkowaniem różniczkowym
+opisany algorytm kończy się po skończenie wielu
+iteracjach. Zwraca skończony zbiór $\mathcal L$
+niesprzecznych układów regularnych
+$(\mathcal A_j,H_j)$, $1\le j\le n$, $n\in\mathbb N_0$,
+taki że
+\[
+ J(F,H)=
+ \bigcap_{j=1}^n[\mathcal A_j]_\Delta:h_{H_j}^{\infty}.
+\]
+Dla $n=0$ przecięcie po pustej rodzinie ideałów
+oznacza cały pierścień $R$.
+\end{twierdzenie}
+
+Jest to Twierdzenie 28 Bouliera, Lazarda, Olliviera
+i Petitot, sekcja 5 i rysunki 1--2, zastosowane
+w wariancie zachowującym wszystkie pary.
+Przytaczamy jego wynik oraz następujące składniki
+dowodu z tej samej pracy, nie podając ich ponownie
+w całości:
+\begin{itemize}
+\item Propozycje 39--44: zachowanie warunków
+(N1)--(N6) podczas uzupełniania zbioru
+$\mathcal A$ i równość
+$I(G_+)=I(G):(ia)^\infty$.
+\item Propozycja 47 oraz Lemat 48 i Propozycje 49--52:
+zachowanie niezmienników i równoważność
+$I(G)=I(G_i)\cap I(G_a)\cap I(G_+)$,
+a w przypadku $q=0$ zachowanie ideału przy usunięciu
+przetworzonego równania lub pary.
+\item Propozycje 29--35: poprawność końcowej
+redukcji, zachowanie koherencji i ideału;
+spadek rangi w tym etapie oznacza sprzeczność.
+\item Lemat 53 i dowód Twierdzenia 28:
+dobre ufundowanie porządku stanów i skończoność
+całego procesu rozgałęziania.
+\end{itemize}
+W źródle warunek I3 dopuszcza dodatkowo rozwiązanie
+par przez kryterium łańcuchowe (Propozycja 27).
+W wybranym wariancie nie stosujemy tego kryterium
+do usuwania par. Dlatego w (N3) wystarcza
+alternatywa bezpośrednio rozwiązanej pary i pary
+oczekującej. W przypadku (N2) i (N3) używamy
+równoważnej notacji ograniczonych podpierścieni
+z sekcji~\ref{da:sec:rg-regular-systems}.
+W szczególności redukcje w (N3) muszą zachowywać
+ograniczenie rangi; nie wystarcza zwykła
+przynależność $C_e\in I(G)$.
+
+\begin{stwierdzenie}[Niezmiennik globalny kolejki]
+\label{da:st:rg-global-queue-invariant}
+Na każdym etapie opisanego algorytmu zachodzi
+\[
+ J(F,H)=
+ \left(\bigcap_{G\in\mathcal Q}I(G)\right)
+ \cap
+ \left(\bigcap_{(\mathcal B,U)\in\mathcal L}
+                  J(\mathcal B,U)\right).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Początkowo $\mathcal Q$ zawiera tylko czwórkę,
+dla której $F_G=F$ i $\mathcal S=H$,
+a $\mathcal L$ jest pusta.
+Przecięcie po pustym zbiorze jest $R$,
+więc równość zachodzi.
+W pojedynczej iteracji z kolejki usuwamy
+jedną czwórkę $G$.
+W przypadku trzech potomków przytoczona
+Propozycja 47 daje dokładnie równość $I(G)$
+z przecięciem ich ideałów. W przypadku $q=0$
+przytoczony wynik o usuwaniu zadania zachowuje $I(G)$.
+Jeśli gałąź jest sprzeczna, $I(G)=R$ i usunięcie
+takiego składnika nie zmienia przecięcia.
+Jeśli z czwórki końcowej otrzymujemy regularny układ
+$(\mathcal B,U)$, Propozycje 29--35 wraz z testem
+sprzeczności zapewniają $I(G)=J(\mathcal B,U)$.
+Zastępujemy wówczas czynnik w pierwszym przecięciu
+tym samym ideałem w drugim przecięciu.
+Jeśli nowa czwórka lub układ już występują w zbiorze,
+pominięcie duplikatu nie zmienia przecięcia.
+Indukcja po liczbie iteracji kończy dowód.
+\end{proof}
+
+Dla przejrzystości odnotujmy rolę porządku stanów
+w zewnętrznym dowodzie zakończenia.
+Przy uzupełnianiu $\mathcal A$ ranga zbioru
+ściśle maleje: $q$ zastępuje elementy wyższej rangi
+o zmiennych wiodących będących jego pochodnymi
+lub jest dodawany jako nowy element.
+Przy niezmienionej $\mathcal A$ i pobraniu pary
+liczba par oczekujących maleje; na gałęziach
+osobliwych mogą pojawić się nowe równania,
+ale nie nowe pary. Przy pobraniu równania
+i niezmienionych $\mathcal A,\mathcal D$
+zastępujemy jedno równanie przez skończenie wiele
+równań niższej rangi, zgodnie ze
+Stwierdzeniem~\ref{da:st:rg-three-branches}
+i warunkiem na rangę reszty.
+Usunięcie równania bez zastąpienia jest szczególnym
+przypadkiem tej ostatniej operacji.
+Rangi autoredukowane mają dobrze ufundowany
+porządek (Lemat 53 i jego przywołana tam zależność).
+W konsekwencji nieskończona ścieżka musiałaby
+od pewnego miejsca mieć stałą rangę
+$\mathcal A$, stałą liczbę par i nieskończenie
+wiele zastąpień równania przez niższe rangi.
+Z lematu Königa o drzewach skończenie rozgałęzionych
+wynikałaby nieskończona ścieżka kolejnych potomków
+jednego równania, o ściśle malejących rangach.
+Jest to niemożliwe przez dobre uporządkowanie
+zmiennych i dodatnich stopni.
+Tak samo skończona liczba potomków każdego stanu
+i brak nieskończonej ścieżki dają skończoność
+drzewa stanów. To wyjaśnia, dlaczego samo
+zakończenie pojedynczego pseudodzielenia
+nie byłoby jeszcze dowodem zakończenia algorytmu.
+Pełna kontrola porządku rang autoredukowanych
+i zachowania (N1)--(N6) pozostaje tu przytoczonym
+wynikiem zewnętrznym, a nie osobnym dowodem
+zastępującym źródłowe Twierdzenie 28.
+
+Po zakończeniu $\mathcal Q=\varnothing$,
+więc niezmiennik globalny oraz
+Twierdzenie~\ref{da:thm:rg-regular-radical}
+dają żądany rozkład na ideały różniczkowe.
+Nie twierdzimy, że rozkład jest minimalny,
+że jego składowe są pierwsze ani że wszystkie
+wybory w algorytmie prowadzą do identycznej
+rodziny układów regularnych.
