@@ -90,8 +90,8 @@ class DbarAcceptance(unittest.TestCase):
                   for d in docs for label in d.labels]
         qualified = [ref for ref in doc.references if ref.command == "atlasref"]
         local = [ref for ref in doc.references if ref.command != "atlasref"]
-        self.assertEqual(len(qualified), 32)
-        self.assertEqual(len({ref.target for ref in qualified}), 31)
+        self.assertEqual(len(qualified), 33)
+        self.assertEqual(len({ref.target for ref in qualified}), 32)
         self.assertEqual(len(local), 19)
         for ref in qualified:
             with self.subTest(target=ref.target):
