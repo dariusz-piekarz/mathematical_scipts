@@ -20,6 +20,22 @@ MIN_MEMORY_MB = 512
 MAX_MEMORY_MB = 65536
 CPU_PERIOD_US = 100000
 MAX_CPU_EQUIVALENTS = 16
+MAX_OBSERVED_PROCESSES = 256
+MAX_GROUP_ENTRIES = 512
+
+
+def _member_pids(raw: bytes) -> tuple[int, ...]:
+    """Conservative cgroup.procs subset; repeated/zero/ambiguous IDs block."""
+    if not raw.endswith(b"\n") or len(raw) > 4096:
+        raise ValueError("invalid group members")
+    lines = raw[:-1].split(b"\n")
+    if (not 1 <= len(lines) <= MAX_OBSERVED_PROCESSES
+            or any(re.fullmatch(rb"[1-9][0-9]{0,9}", line) is None for line in lines)):
+        raise ValueError("invalid group members")
+    members = tuple(sorted(int(line) for line in lines))
+    if members[-1] > 2**31 - 1 or len(set(members)) != len(members):
+        raise ValueError("invalid group members")
+    return members
 
 
 class CgroupUnavailable(RuntimeError):
@@ -155,15 +171,18 @@ class ProcessGroup:
 def observe_process_memory_group(pid: int, group_path: Path, limit_mb: int, *,
                                  outer_deadline: float | None = None,
                                  cpu_equivalents: int | None = None) -> dict:
-    """Read-only leader and memory-control snapshots of a dedicated cgroup.
+    """Read-only membership and control snapshots of a dedicated leaf cgroup.
 
     Trusted supervisor controls the mount, path, writers and group lifetime.
     Optional CPU bandwidth snapshot is not a bound on thread count.
+    Members are process IDs, not thread IDs or an ancestry/identity proof.
+    Child cgroups are unsupported; they would hide recursive membership.
     Not proof of continuous containment, GPU limits or authorization.
     """
     base = {"status": "blocked", "memory_group_snapshot_observed": False,
             "memory_group_identity": None, "memory_limit_bytes": None,
             "cpu_quota_us": None, "cpu_period_us": None,
+            "member_pids": None, "member_count": None,
             "limits_enforced": False, "execution_allowed": False}
 
     def reject(error):
@@ -220,6 +239,7 @@ def observe_process_memory_group(pid: int, group_path: Path, limit_mb: int, *,
             stack.callback(os.close, process)
             info = os.fstat(group)
             key = info.st_dev, info.st_ino
+            baseline_members = None
             for _ in range(2):
                 if identity._exited(pidfd):
                     return reject("process_exited")
@@ -227,11 +247,25 @@ def observe_process_memory_group(pid: int, group_path: Path, limit_mb: int, *,
                     return reject("memory_group_timeout")
                 if read_at(process, "cgroup", 4096).splitlines() != [entry]:
                     return reject("memory_group_membership_mismatch")
-                members = read_at(group, "cgroup.procs", 65536).splitlines()
-                if any(not x.isdigit() or len(x) > 10 for x in members):
+                # cgroup.procs covers this group only. Never mistake it for
+                # recursive coverage if a supervisor supplies a non-leaf.
+                with os.scandir(group) as entries:
+                    for count, item in enumerate(entries, 1):
+                        if expired():
+                            return reject("memory_group_timeout")
+                        if count > MAX_GROUP_ENTRIES:
+                            return reject("memory_group_entries_exceeded")
+                        if item.is_dir(follow_symlinks=False) or item.is_symlink():
+                            return reject("memory_group_not_leaf")
+                try:
+                    members = _member_pids(read_at(group, "cgroup.procs", 4096))
+                except ValueError:
                     return reject("memory_group_members_invalid")
-                if str(pid).encode("ascii") not in members:
+                if pid not in members:
                     return reject("memory_group_membership_mismatch")
+                if baseline_members is not None and members != baseline_members:
+                    return reject("memory_group_members_changed")
+                baseline_members = members
                 for name, value in (("memory.max", str(expected).encode("ascii")),
                                     ("memory.swap.max", b"0"), ("memory.oom.group", b"1")):
                     if read_at(group, name, 64).strip() != value:
@@ -253,5 +287,6 @@ def observe_process_memory_group(pid: int, group_path: Path, limit_mb: int, *,
     return {**base, "status": "memory_group_snapshot_observed", "error": None,
             "memory_group_snapshot_observed": True, "memory_group_identity": key,
             "memory_limit_bytes": expected,
+            "member_pids": baseline_members, "member_count": len(baseline_members),
             "cpu_quota_us": None if cpu_equivalents is None else cpu_equivalents * CPU_PERIOD_US,
             "cpu_period_us": None if cpu_equivalents is None else CPU_PERIOD_US}

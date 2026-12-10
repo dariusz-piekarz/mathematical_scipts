@@ -293,3 +293,33 @@ wywołania adaptera lub zmiany execution_allowed/certificate. Wciąż nie
 poświadcza zawartości prywatnych stron pamięci, bibliotek potomków,
 faktycznie użytych wag ani ciągłej izolacji. Rzeczywista inferencja,
 nadzorca i niezależny odbiór bezpieczeństwa pozostają otwarte.
+
+## Skład nadzorowanej grupy przed i po HTTP (10.12.2026)
+
+`lean_cgroup.observe_process_memory_group` odczytuje teraz również skład
+dedykowanej grupy z `cgroup.procs`: najwyżej 4096 B i 256 różnych,
+dodatnich PID w zakresie 1–2147483647. Wymaga kanonicznego zapisu ASCII
+z końcem wiersza LF i obecności obserwowanego PID. Powtórzone lub
+niepoprawne identyfikatory blokują próbę; jest to celowo konserwatywny
+podzbiór, także jeśli jądro zwróci przejściowo powtórzone PID.
+Posortowane krotki `member_pids` i `member_count` są zwracane wyłącznie
+po dwóch zgodnych odczytach. Kolejność wierszy nie wpływa na porównanie.
+
+Kontrola wymaga grupy bez podgrup: ograniczone przeglądanie otwartego
+katalogu (najwyżej 512 wpisów) odrzuca podkatalogi i dowiązania.
+`cgroup.procs` nie obejmuje rekurencyjnie podgrup, więc taki przypadek
+pozostaje blocked. Zaufany nadzorca nadal kontroluje montowanie,
+uprawnienia, pisarzy i czas życia grupy.
+
+Obserwator HTTP wymaga kompletnego inwentarza z kontrolera i porównuje
+go przed i po wymianie. Brak danych blokuje wysłanie; zmiana składu,
+podgrupa lub błąd po odpowiedzi usuwa cały tekst. Uruchomienie pracownika
+podczas HTTP również blokuje bieżącą próbę. Przyszły nadzorca musi jawnie
+obsłużyć przygotowanie i weryfikację pracowników przed takim przebiegiem.
+
+Są to próbki przynależności procesów, nie spis wątków, dowód pokrewieństwa,
+poświadczenie kodu potomków ani dowód ciągłej izolacji. Krótkotrwałe
+procesy, migracje i ponowne użycie PID między próbkami mogą pozostać
+niewykryte; inwentarz nie zastępuje pidfd poszczególnych pracowników,
+kontroli ich kodu, namespace, limitu zadań i twardego zakończenia grupy.
+Nie zmieniono flag wykonania lub certyfikacji ani podłączenia adaptera.

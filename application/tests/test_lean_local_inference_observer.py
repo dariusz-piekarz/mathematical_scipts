@@ -80,7 +80,8 @@ class NativeInferenceObserverTests(unittest.TestCase):
                                  store_launch_path_observed=True, manifest_sha256='a' * 64,
                                  verified_blob_count=3, verified_bytes=20)
         self.memory_result = dict(status='memory_group_snapshot_observed', memory_group_identity=(1, 2),
-                                  memory_limit_bytes=8192 * 1024**2, cpu_quota_us=400000, cpu_period_us=100000)
+                                  memory_limit_bytes=8192 * 1024**2, cpu_quota_us=400000, cpu_period_us=100000,
+                                  member_pids=(os.getpid(),), member_count=1)
         self.namespace_result = dict(status='network_namespace_snapshot_observed', network_namespace_identity=(4, 5))
         self.maps_result = dict(status='executable_maps_snapshot_observed',
                                 mappings_snapshot_observed=True, snapshot_sha256='b' * 64,
@@ -274,6 +275,57 @@ class NativeInferenceObserverTests(unittest.TestCase):
                 self.assertEqual(result['error'], 'mapping_dependency_pins_invalid')
                 self.assertFalse(result['exchange_attempted'])
                 self.assertEqual(requests, [b''])
+
+    def test_incomplete_or_invalid_group_members_never_send_http(self):
+        for members, count in ((None, 1), ([], 0), ((), 0), ((True,), 1),
+                               ((0,), 1), ((2**31,), 1), ((os.getpid(),), True),
+                               ((os.getpid(),), 2), ((os.getpid(), os.getpid()), 2),
+                               ((os.getpid() + 1,), 1), ((os.getpid()+1, os.getpid()), 2),
+                               (tuple(range(1, observer.cgroup.MAX_OBSERVED_PROCESSES + 2)),
+                                observer.cgroup.MAX_OBSERVED_PROCESSES + 1)):
+            with self.subTest(members=members, count=count):
+                result, requests, _ = self.exchange(memory_hook=lambda *a, **k: {
+                    **self.memory_result, 'member_pids': members, 'member_count': count})
+                self.assertEqual(result['error'], 'group_members_snapshot_required')
+                self.assertFalse(result['exchange_attempted'])
+                self.assertEqual(requests, [b''])
+
+    def test_incomplete_group_postflight_discards_complete_text(self):
+        count = 0
+        def hook(*args, **kwargs):
+            nonlocal count
+            count += 1
+            return self.memory_result if count == 1 else {
+                **self.memory_result, 'member_pids': None}
+        result, requests, _ = self.exchange(memory_hook=hook)
+        self.assertEqual(result['error'], 'group_members_snapshot_required')
+        self.assertTrue(result['exchange_attempted'])
+        self.assertEqual(len(requests), 1)
+
+    def test_group_member_change_after_http_discards_text(self):
+        count = 0
+        def hook(*args, **kwargs):
+            nonlocal count
+            count += 1
+            members = tuple(sorted((os.getpid(), os.getpid() + 1)))
+            return self.memory_result if count == 1 else {
+                **self.memory_result, 'member_pids': members, 'member_count': 2}
+        result, requests, _ = self.exchange(memory_hook=hook)
+        self.assertEqual(result['error'], 'inference_snapshots_changed')
+        self.assertTrue(result['exchange_attempted'])
+        self.assertEqual(len(requests), 1)
+
+    def test_postflight_group_members_failure_discards_text(self):
+        count = 0
+        def hook(*args, **kwargs):
+            nonlocal count
+            count += 1
+            return self.memory_result if count == 1 else {
+                'status': 'blocked', 'error': 'memory_group_not_leaf'}
+        result, requests, _ = self.exchange(memory_hook=hook)
+        self.assertEqual(result['error'], 'memory_group_not_leaf')
+        self.assertTrue(result['exchange_attempted'])
+        self.assertEqual(len(requests), 1)
 
     def test_preflight_library_failure_blocks_http(self):
         for error in ('mapping_dependency_unlisted', 'runtime_binary_digest_mismatch',

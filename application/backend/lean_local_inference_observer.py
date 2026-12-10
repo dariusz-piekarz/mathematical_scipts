@@ -207,6 +207,14 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
                     pid, memory_group_path, checked['profile']['limits']['ram_mib'],
                     cpu_equivalents=checked['profile']['limits']['cpu_threads'],
                     outer_deadline=deadline), 'memory_group_snapshot_observed')
+                members = memory.get('member_pids')
+                if (type(members) is not tuple or not 1 <= len(members) <= cgroup.MAX_OBSERVED_PROCESSES
+                        or any(type(member) is not int or not 1 <= member <= 2**31 - 1
+                               for member in members)
+                        or tuple(sorted(set(members))) != members or pid not in members
+                        or type(memory.get('member_count')) is not int
+                        or memory['member_count'] != len(members)):
+                    raise _Blocked('group_members_snapshot_required')
                 artifacts = require(store.verify_store(
                     raw_profile, root_fd=root, models_path=models_path, require_read_only=True,
                     expected_manifest_sha256=expected_manifest_sha256,
@@ -221,7 +229,7 @@ def observe_response(raw_profile: bytes, connection: socket.socket, *, pid: int,
                         artifacts['manifest_sha256'], artifacts['verified_blob_count'],
                         artifacts['verified_bytes'], artifact._snapshot(os.fstat(root)),
                         libraries['snapshot_sha256'], libraries['verified_file_count'],
-                        libraries['verified_bytes'])
+                        libraries['verified_bytes'], members)
 
             before = snapshot()
             descriptor = require(peer.observe_tcp_peer(raw_profile, connection, pid=pid,

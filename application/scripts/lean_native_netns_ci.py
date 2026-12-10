@@ -757,6 +757,8 @@ with subprocess.Popen(
                             cpu_equivalents=CPU_EQUIVALENTS)
                         require(observed["status"] == "memory_group_snapshot_observed" and
                                 observed["memory_group_identity"] == (info.st_dev, info.st_ino) and
+                                observed["member_pids"] == tuple(sorted((pid, descendant_pid))) and
+                                observed["member_count"] == 2 and
                                 (observed["cpu_quota_us"], observed["cpu_period_us"]) == (100000, 100000),
                                 "cgroup member observation failed: " + str(observed["error"]))
                     outside = lean_cgroup.observe_process_memory_group(

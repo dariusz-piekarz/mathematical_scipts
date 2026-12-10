@@ -12,6 +12,84 @@ from backend import lean_cgroup, lean_cgroup_exec, lean_process
 
 
 class LeanCgroupTests(unittest.TestCase):
+    def test_member_parser_is_bounded_canonical_and_order_independent(self):
+        self.assertEqual(lean_cgroup._member_pids(b"42\n1\n"), (1, 42))
+        self.assertEqual(lean_cgroup._member_pids(b"2147483647\n"), (2**31 - 1,))
+        maximum = lean_cgroup.MAX_OBSERVED_PROCESSES
+        raw = b"".join(str(i).encode('ascii') + b"\n" for i in range(1, maximum + 1))
+        self.assertEqual(len(lean_cgroup._member_pids(raw)), maximum)
+        for invalid in (b"", b"0\n", b"01\n", b"1\n1\n", b"1\n\n", b"+1\n",
+                        b" 1\n", b"1 \n", b"2147483648\n", b"99999999999\n",
+                        b"\xff\n", b"1\r\n", b"1\v2\n", b"1", raw + b"999\n"):
+            with self.subTest(raw=invalid):
+                with self.assertRaises(ValueError):
+                    lean_cgroup._member_pids(invalid)
+
+    def _synthetic_group_observation(self, *, changed=None, child=False, maximum=None,
+                                     child_after_read=False):
+        """Real directory descriptors and self pidfd; synthetic cgroup files."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            group = root / 'matlib-lean-members'
+            group.mkdir()
+            proc = root / 'synthetic-proc'
+            proc.mkdir()
+            (proc / 'cgroup').write_bytes(b'0::/matlib-lean-members\n')
+            files = {'cgroup.procs': str(os.getpid()) + '\n', 'memory.max': str(512 * 1024**2),
+                     'memory.swap.max': '0', 'memory.oom.group': '1'}
+            for name, value in files.items():
+                (group / name).write_bytes(value.encode('ascii'))
+            if child:
+                (group / 'nested').mkdir()
+            actual_open, actual_parser = os.open, lean_cgroup._member_pids
+            from backend import lean_local_process_identity as identity
+            # Wrapping os.open must not change capability discovery: the
+            # wrapper is absent from os.supports_dir_fd although it forwards it.
+            actual_supported = identity.supported()
+            def open_at(path, *args, **kwargs):
+                if path == '/proc/' + str(os.getpid()):
+                    path = proc
+                return actual_open(path, *args, **kwargs)
+            def parse(raw):
+                result = actual_parser(raw)
+                if changed is not None:
+                    (group / 'cgroup.procs').write_bytes(changed)
+                if child_after_read:
+                    (group / 'late-child').mkdir(exist_ok=True)
+                return result
+            with patch.object(lean_cgroup, 'CGROUP_MOUNT', root), \
+                 patch.object(identity, 'supported', return_value=actual_supported), \
+                 patch.object(os, 'open', side_effect=open_at), \
+                 patch.object(lean_cgroup, '_member_pids', side_effect=parse), \
+                 patch.object(lean_cgroup, 'MAX_GROUP_ENTRIES',
+                              lean_cgroup.MAX_GROUP_ENTRIES if maximum is None else maximum):
+                return lean_cgroup.observe_process_memory_group(os.getpid(), group, 512)
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux cgroup v2 only")
+    def test_member_snapshot_with_real_descriptors_and_synthetic_controls(self):
+        result = self._synthetic_group_observation()
+        self.assertEqual(result['status'], 'memory_group_snapshot_observed', result)
+        self.assertEqual(result['member_pids'], (os.getpid(),))
+        self.assertEqual(result['member_count'], 1)
+        self.assertFalse(result['limits_enforced'])
+        self.assertFalse(result['execution_allowed'])
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Linux cgroup v2 only")
+    def test_changed_invalid_and_hidden_members_are_blocked(self):
+        for options, error in (
+                ({'changed': f'{os.getpid()}\n{os.getpid()+1}\n'.encode('ascii')},
+                 'memory_group_members_changed'),
+                ({'changed': b'0\n'}, 'memory_group_members_invalid'),
+                ({'child': True}, 'memory_group_not_leaf'),
+                ({'child_after_read': True}, 'memory_group_not_leaf'),
+                ({'maximum': 1}, 'memory_group_entries_exceeded')):
+            with self.subTest(options=options):
+                result = self._synthetic_group_observation(**options)
+                self.assertEqual(result['error'], error)
+                self.assertIsNone(result['member_pids'])
+                self.assertIsNone(result['member_count'])
+                self.assertFalse(result['execution_allowed'])
+
     def test_total_limit_configuration_rejects_invalid_values(self):
         for raw in ("0", "256", "65537", "-1", "invalid", " 8192", "1024MB"):
             with self.subTest(value=raw), patch.dict(
@@ -219,6 +297,8 @@ class LeanCgroupTests(unittest.TestCase):
                     self.assertEqual(result["status"], "memory_group_snapshot_observed", result)
                     self.assertEqual((result["cpu_quota_us"], result["cpu_period_us"]),
                                      (100000, 100000))
+                    self.assertEqual(result['member_pids'], (child.pid,))
+                    self.assertEqual(result['member_count'], 1)
                     self.assertFalse(result["limits_enforced"])
                     negative = lean_cgroup.observe_process_memory_group(
                         child.pid, group.path, 512, cpu_equivalents=2)
