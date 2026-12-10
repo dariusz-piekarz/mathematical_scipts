@@ -16,6 +16,7 @@ import unittest
 # Suite-specific skips have to be covered by the separate native/pinned jobs.
 # Unknown test IDs or reasons are deliberately classified as 'unreviewed'.
 EXPECTED_SKIPS = (
+    ("tests.test_lean_local_runtime_maps.NativeRuntimeMapsTests.", "Linux executable maps require pidfd and no-follow", "posix_native"),
     ("tests.test_lean_local_inference_observer.NativeInferenceObserverTests.", "Linux inference observer requires pidfd and no-follow", "posix_native"),
     # Native Linux report descriptors, pipes, process groups and metrics stay
     # exercised by index-and-test on Linux; Windows does not emulate isolation.

@@ -232,3 +232,39 @@ Pochodzenie pakietów systemowych, wszystkie przyszłe biblioteki inferencji,
 sterowniki i wykluczenie wrogich zapisów przez hosta pozostają w kontrakcie
 zaufanego środowiska. Nie deklarujemy potwierdzenia pamięci już załadowanej
 przez linker ani ciągłej niezmienności między próbkami.
+
+## Wewnętrzna kontrola mapowań procesu (10.12.2026)
+
+`lean_local_runtime_maps.observe_executable_maps` jest odrębnym składnikiem
+przyszłego nadzorcy. Przyjmuje PID oraz niezależnie przypiętą listę ścieżek
+i SHA-256, utrzymuje pidfd i otwarty katalog procesu, a pliki odczytuje przez
+jego przytrzymany katalog główny. Wszystkie składniki ścieżek plikowych
+otwierane są bez podążania za dowiązaniami. Kernelowe `/proc/PID/root`
+stanowi jawny wyjątek; na końcu sprawdzana jest tożsamość tego katalogu.
+Wymagane są zaufany procfs, wybrany proces i piny oraz wykluczenie wrogich
+pisarzy hosta. Moduł nie pozyskuje automatycznie zaufanych pinów od procesu.
+
+Limit inwentarza wynosi 1 MiB i 4096 wierszy, najwyżej 128 plików oraz
+128 MiB łącznie hashowanych plików. Każde wykonywalne mapowanie plikowe
+wymaga zgodności dev/inode i pełnego SHA-256 oraz montowania tylko do
+odczytu przed i po hashowaniu. Zapisywalny kod, pliki usunięte, nieznane
+zależności, niejednoznaczne ścieżki i anonimowy kod są odrzucane. Wyjątki
+kernelowe ograniczono do `[vdso]` i `[vsyscall]` z zerowym offsetem/dev/inode.
+Nazwy zakodowane sekwencjami ucieczki procfs są nieobsługiwane. Wykonywalna
+część inwentarza jest ponownie odczytywana przed zwrotem. Wspólny termin
+może tylko skracać limit profilu; twarda terminacja nadal należy do nadzorcy.
+
+Wynik `executable_maps_snapshot_observed` dotyczy tylko odczytanych plików
+i próbek mapowań wskazanego procesu. Nie potwierdza wydawcy bibliotek,
+prywatnie zmienionych stron pamięci, potomków, niewykonywalnych wag ani
+ciągłej niezmienności. Nieużyte piny nie są weryfikowane. Wszystkie flagi
+dostępności, izolacji, modelu, wykonania i certyfikacji pozostają false.
+Moduł nie jest podłączony do obserwatora HTTP, adaptera ani API.
+
+`scripts.lean_runtime_maps_probe` sprawdza wyłącznie własny zaufany proces
+Python pod nieuprzywilejowanym użytkownikiem i rzeczywistymi montowaniami
+tylko do odczytu, a także odrzucenie błędnego SHA. Nie uruchamia modelu.
+Regresje obejmują rzeczywiste pliki/PID na Linux i jawnie syntetyczne flagi
+montowań; odrębna próba systemd kontroluje rzeczywiste flagi. Wyniki i bloby
+znajdują się w dzienniku Atlasu. Pełny nadzorca, integracja obserwatora,
+kontrola potomków i wymagany niezależny odbiór nadal pozostają otwarte.
