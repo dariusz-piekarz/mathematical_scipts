@@ -74,9 +74,9 @@ class ArgumentPrincipleAcceptance(unittest.TestCase):
                   for d in docs for label in d.labels]
         qualified = [ref for ref in doc.references if ref.command == "atlasref"]
         local = [ref for ref in doc.references if ref.command != "atlasref"]
-        self.assertEqual(len(qualified), 30)
-        self.assertEqual(len({ref.target for ref in qualified}), 27)
-        self.assertEqual(len(local), 19)
+        self.assertEqual(len(qualified), 33)
+        self.assertEqual(len({ref.target for ref in qualified}), 30)
+        self.assertEqual(len(local), 20)
         for ref in qualified:
             with self.subTest(target=ref.target):
                 result = resolve(doc.id, ref.target, owners)
