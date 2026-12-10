@@ -695,3 +695,6 @@ Rewalidacja definicji PV i twierdzenia o residuach zakończona pomyślnie. Sekcj
 
 ### 10.12.2026 — AZ1-18, domknięcie pierwszej stabilizacji
 Rewalidacja trzech zmienionych grup sekcji 5–6 bez poprawek, R3/S3 osobno PASS. Zachowano 19 wcześniejszych czystych grup. Narastająco 22/22 grup, 11/11 dowodów, 6/6 sekcji, 1456/1456 wierszy, pełna stabilizacja 1/2. Źródło bez zmian, blob 24a49df86818ed189ac9f72f1229495d4956f0ec; osiem zależności zgodnych. Raport audits/complex_analysis_i/2026-12-10-AZ1-18-stabilization-01-completion.md. Bez nowych przykładów, aktywacji, formalnych awansów, CI/PDF szkicu, zmian rejestrów i ITER6. Pełny resolver i archiwa otwarte. Następnie druga stabilizacja sekcji 1–2 (9 grup, 4 dowody).
+
+### 10.12.2026 — AZ1-18, druga stabilizacja sekcji 1–2
+Drugi czysty odczyt 9/9 grup i 4/4 dowodów, w. 1–493, R3/S3 osobno PASS, bez poprawek. Blob 24a49df86818ed189ac9f72f1229495d4956f0ec bez zmian, osiem zależności zgodnych. Narastająco druga stabilizacja 9/22 grup, 4/11 dowodów, 2/6 sekcji, 493/1456 wierszy; pełne rundy 1/2. Raport audits/complex_analysis_i/2026-12-10-AZ1-18-stabilization-02-part-01.md. Bez nowych przykładów, aktywacji, formalnych awansów, CI/PDF szkicu, zmian rejestrów i ITER6. Pełny resolver i archiwa otwarte. Następnie druga stabilizacja sekcji 3–4 (8 grup, 4 dowody).
