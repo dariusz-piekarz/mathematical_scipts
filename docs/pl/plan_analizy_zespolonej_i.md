@@ -746,3 +746,6 @@ Sekcje 4–5: 4ea3bf7a51ca75076d02b76e99b2a66321a2570b → 059e3ade09bfe6f1c89a9
 
 ### 10.12.2026 — AZ1-04, pierwsza stabilizacja, partia 1/3
 Pierwszy odrębny czysty odczyt sekcji 1–2, 14/14 grup, 7/7 dowodów, w. 1–562, R3/S3 osobno PASS, bez nowych defektów i zmian TeX. Blob 059e3ade09bfe6f1c89a98e166491d271a61fd65, cztery zależności zgodne. Narastająco 14/37 grup, 7/20 dowodów, 2/5 sekcji, 562/1641 wierszy; pełne rundy 0/2. Raport audits/complex_analysis_i/2026-12-10-AZ1-04-stabilization-01-part-01.md. Bez nowych przykładów, aktywacji, formalnych awansów, CI/PDF i zmian ITER6. Pełne archiwa i resolver otwarte. Następnie pierwsza stabilizacja sekcji 3 (7 grup, 5 dowodów).
+
+### 10.12.2026 — AZ1-04, pierwsza stabilizacja, partia 2/3
+Pierwszy odrębny czysty odczyt sekcji 3, 7/7 grup, 5/5 dowodów, w. 563–863, R3/S3 osobno PASS, bez nowych defektów i zmian TeX. Blob 059e3ade09bfe6f1c89a98e166491d271a61fd65, cztery zależności zgodne. Narastająco 21/37 grup, 12/20 dowodów, 3/5 sekcji, 863/1641 wierszy; pełne rundy 0/2. Raport audits/complex_analysis_i/2026-12-10-AZ1-04-stabilization-01-part-02.md (b72530e60542ed72eb47bab454fbc88b86b34fb4). Bez nowych przykładów, aktywacji, formalnych awansów, CI/PDF i zmian ITER6. Pełne archiwa i resolver otwarte. Następnie pierwsza stabilizacja sekcji 4–5 (16 grup, 8 dowodów).
