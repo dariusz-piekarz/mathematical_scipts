@@ -1,4 +1,4 @@
-% DA-19 — szkic, sekcje 1–5/6; bez formalnego odbioru.
+% DA-19 — kompletny szkic, sekcje 1–6/6; bez formalnego odbioru.
 \chapter{Eliminacja różniczkowa i algorytm Rosenfelda--Gröbnera}
 \label{da:ch:rosenfeld-groebner}
 
@@ -2415,3 +2415,282 @@ na zachowanych zmiennych; nie rozstrzyga sama,
 czy dany punkt można podnieść do rozwiązania
 z uwzględnieniem wszystkich pierwotnych nierówności
 w tym samym rozszerzeniu.
+
+\section{Zakres i ograniczenia metody}
+\label{da:sec:rg-scope}
+
+Zachowujemy pierścień $R=K\{y_1,\ldots,y_m\}_\Delta$
+i konwencje rozdziału. Rozróżnimy trzy własności:
+radykalność pojedynczego ideału, jego pierwszość
+oraz nieredundantność całego rozkładu.
+Radykalność składowych regularnych udowodniono
+w Twierdzeniu~\ref{da:thm:rg-regular-radical}.
+Nie wynika z niej pierwszość.
+
+\begin{twierdzenie}[Algebraiczne kryterium pierwszości składowej regularnej]
+\label{da:thm:rg-prime-criterion}
+Niech $(\mathcal A,H)$ będzie regularnym układem
+w $R$ i niech
+\[
+ \mathfrak d=J(\mathcal A,H),\qquad
+ \mathfrak b=(\mathcal A)_R:h_H^\infty.
+\]
+Niech $R_0$ będzie pierścieniem częściowo zredukowanych
+wielomianów względem $\mathcal A$ z sekcji~\ref{da:sec:rg-regular-systems}.
+Wybierzmy skończony zbiór zmiennych $X_0\subseteq\mathcal Y_0$, gdzie
+$R_0=K[\mathcal Y_0]$,
+zawierający wszystkie zmienne występujące
+w $\mathcal A\cup H$ i połóżmy
+\[
+ P_0=K[X_0],\qquad
+ \mathfrak b_0=(\mathcal A)_{P_0}:h_H^\infty.
+\]
+Wówczas następujące warunki są równoważne:
+\begin{enumerate}
+\item $\mathfrak d$ jest pierwszym ideałem $R$;
+\item $\mathfrak b_0$ jest pierwszym ideałem $P_0$;
+\item $\mathfrak b$ jest pierwszym ideałem $R$.
+\end{enumerate}
+W każdym z warunków pierwszość obejmuje właściwość
+ideału (jego nierówność z całym pierścieniem).
+\end{twierdzenie}
+\begin{proof}
+Na mocy Stwierdzenia~\ref{da:st:rg-finite-algebraic-ring}
+mamy $\mathfrak b=\mathfrak b_0R$,
+$\mathfrak d\cap R_0=\mathfrak b_0R_0$.
+Porównanie współczynników w rozwinięciu względem
+zmiennych spoza $X_0$ daje
+\[
+ \mathfrak d\cap P_0
+ =(\mathfrak b_0R_0)\cap P_0
+ =\mathfrak b_0.
+\]
+Kontrakcja pierwszego ideału do podpierścienia
+z tą samą jedynką jest pierwsza: nie zawiera jedynki,
+a jeśli iloczyn dwóch elementów podpierścienia należy
+do kontrakcji, to jeden z czynników należy do ideału
+pierwszego, więc i do kontrakcji.
+Stąd (1) implikuje (2).
+
+Jeżeli $\mathfrak b_0$ jest pierwszy, iloraz
+$P_0/\mathfrak b_0$ jest dziedziną całkowitości.
+Iloraz $R/\mathfrak b$ jest pierścieniem wielomianów
+nad tą dziedziną w zmiennych spoza $X_0$.
+Jest więc dziedziną całkowitości: każdy iloczyn
+dwóch niezerowych wielomianów można obliczyć
+w podpierścieniu o skończonej liczbie zmiennych,
+który jest dziedziną całkowitości.
+Dostajemy (3).
+
+Załóżmy teraz (3). Z
+Twierdzenia~\ref{da:thm:rg-regular-radical}
+wynika, że $\mathfrak d$ jest właściwy,
+gdyż $\mathfrak b$ jest właściwy.
+Niech $f,g\in R$ i $fg\in\mathfrak d$.
+Stosujemy częściową redukcję względem $\mathcal A$
+osobno do $f$ i $g$, uzyskując
+$r_f,r_g\in R_0$ oraz mnożniki $M_f,M_g\in R$
+będące iloczynami nieujemnych potęg separantów.
+Mamy
+\[
+ M_f f-r_f\in[\mathcal A]_\Delta,\qquad
+ M_g g-r_g\in[\mathcal A]_\Delta .
+\]
+W pierścieniu ilorazowym $R/\mathfrak d$
+zachodzi zatem
+$r_fr_g=M_fM_gfg=0$, czyli $r_fr_g\in\mathfrak d$.
+Ponieważ $R_0$ jest podpierścieniem,
+iloczyn $r_fr_g$ jest częściowo zredukowany
+względem $\mathcal A$.
+Lemat~\ref{da:thm:rg-rosenfeld} daje
+$r_fr_g\in\mathfrak b$.
+Z pierwszości $\mathfrak b$ mamy
+$r_f\in\mathfrak b$ lub $r_g\in\mathfrak b$.
+Ponowne zastosowanie
+Twierdzenia~\ref{da:thm:rg-regular-radical}
+daje $f\in\mathfrak d$ lub $g\in\mathfrak d$.
+To dowodzi pierwszości $\mathfrak d$.
+
+Jeżeli układ jest sprzeczny, wszystkie trzy ideały
+są całymi odpowiednimi pierścieniami na mocy
+Twierdzenia~\ref{da:thm:rg-regular-radical}
+i wszystkie trzy warunki są fałszywe.
+Dowód obejmuje także $\mathcal A=\varnothing$,
+gdy częściowa redukcja nie wykonuje żadnego kroku.
+\end{proof}
+
+Powyższe kryterium jest równoważnością algebraiczną,
+nie automatycznym testem pierwszości wynikającym
+z samego obliczenia bazy Gröbnera.
+Aby uczynić z niego algorytm rozstrzygający pierwszość,
+potrzeba jeszcze procedury testującej pierwszość
+zwykłego ideału w skończenie wielu zmiennych nad $K$.
+Nie zakładamy jej dostępności dla każdego efektywnie
+przedstawionego ciała. Twierdzenie o rozkładzie
+Rosenfelda--Gröbnera nie wymaga tego dodatkowego testu.
+
+\subsection{Rozkład regularny a rozkład na ideały pierwsze}
+
+Niech $J$ będzie właściwym radykalnym ideałem
+różniczkowym w $R$ i niech
+$J=\bigcap_{j=1}^n\mathfrak d_j$ będzie jego
+skończonym rozkładem na właściwe regularne ideały
+różniczkowe, gdzie $n\ge1$.
+Składnik $\mathfrak d_i$ nazywamy redundantnym
+w tej rodzinie, jeżeli usunięcie go nie zmienia
+przecięcia. Rodzinę nazywamy nieredundantną,
+gdy żaden jej składnik nie jest redundantny.
+Jak wcześniej, przecięcie po pustej rodzinie
+oznacza cały pierścień $R$.
+
+\begin{stwierdzenie}[Minimalność po uzyskaniu pierwszości]
+\label{da:st:rg-minimal-prime-components}
+Jeżeli wszystkie $\mathfrak d_j$ są pierwsze,
+to po usunięciu powtórzeń i składników zawierających
+inne składniki pozostaje dokładnie rodzina zwykłych
+ideałów pierwszych minimalnych nad $J$.
+W szczególności są one różniczkowe, a uzyskana
+rodzina jest nieredundantna i jednoznaczna
+wśród nieredundantnych skończonych rozkładów $J$
+na ideały pierwsze.
+\end{stwierdzenie}
+\begin{proof}
+Jeżeli $i\ne j$ i $\mathfrak d_i\subseteq\mathfrak d_j$,
+to $\mathfrak d_i\cap\mathfrak d_j=\mathfrak d_i$,
+więc usunięcie $\mathfrak d_j$ nie zmienia przecięcia.
+Po skończenie wielu takich operacjach pozostaje
+niepusta rodzina parami nieporównywalnych ideałów.
+Dla dowolnego zwykłego ideału pierwszego $\mathfrak p$
+zawierającego $J$ przynajmniej jeden z pozostałych
+składników jest zawarty w $\mathfrak p$:
+w przeciwnym razie można byłoby wybrać
+z każdego składnika element spoza $\mathfrak p$,
+a iloczyn tych skończenie wielu elementów należałby
+do przecięcia $J\subseteq\mathfrak p$,
+wbrew pierwszości.
+Każdy minimalny ideał pierwszy nad $J$ jest zatem
+jednym z pozostałych składników.
+Odwrotnie, jeśli $J\subseteq\mathfrak p
+\subseteq\mathfrak d_i$ i $\mathfrak p$ jest pierwszy,
+to pewien pozostały $\mathfrak d_j$ jest zawarty
+w $\mathfrak p$. Nieporównywalność wymusza
+$j=i$ i $\mathfrak p=\mathfrak d_i$.
+Zatem każdy pozostały składnik jest minimalny.
+Gdyby któryś był redundantny, przecięcie pozostałych
+byłoby w nim zawarte. Ten sam argument z iloczynem
+dawałby inny składnik zawarty w nim, co przeczy
+nieporównywalności. Dla rodziny jednoelementowej
+redundancję wyklucza właściwość składnika.
+Argument działa dla każdej skończonej rodziny
+ideałów pierwszych o przecięciu $J$, więc daje
+również jednoznaczność rodziny nieredundantnej.
+Jest to algebraiczny argument z
+Twierdzenia~\ref{da:thm:minimal-differential-primes}
+w DA-11, niezależny od liczby derywacji.
+\end{proof}
+
+Jeżeli niektóre składniki regularne nie są pierwsze,
+warunku nieporównywalności nie można użyć
+jako ogólnego kryterium nieredundantności.
+Dokładne kryterium usunięcia składnika
+$\mathfrak d_i$ ma postać
+\[
+ \bigcap_{j\ne i}\mathfrak d_j\subseteq\mathfrak d_i.
+\]
+Istotnie, po oznaczeniu przecięcia po lewej przez $T$
+usunięcie składnika zachowuje wynik dokładnie wtedy,
+gdy $T\cap\mathfrak d_i=T$, czyli
+$T\subseteq\mathfrak d_i$.
+W przypadku pierwszych składników argument z iloczynem
+w powyższym dowodzie sprowadza ten warunek
+do zawierania jednego z pozostałych składników.
+Dla dowolnych regularnych składników nie zakładamy
+takiego uproszczenia. Nie deklarujemy też algorytmu
+minimalizacji bez uzasadnienia dodatkowych testów
+inkluzji i pierwszości.
+
+\subsection{Przypadki brzegowe i zależność od porządku}
+
+Dla skończonego układu $(F,H)$ zachodzą następujące
+przypadki graniczne:
+\begin{itemize}
+\item Gdy $0\in H$ lub $F$ zawiera niezerową stałą,
+układ jest sprzeczny we wszystkich rozszerzeniach,
+$J(F,H)=R$ i rozkład na niesprzeczne układy regularne
+jest pusty.
+\item Jeżeli wszystkie elementy $F$ są zerowe
+i $0\notin H$, to $J(F,H)=(0)$.
+Rzeczywiście $[\{0\}]_\Delta=(0)$ jest radykalny,
+a $h_H\ne0$, gdyż $R$ jest dziedziną całkowitości.
+Zatem jego nasycenie względem $h_H$ jest zerowe.
+Sam układ nierówności może jednak ograniczać
+zbiór punktów w konkretnym rozszerzeniu.
+W szczególności dla $F=H=\varnothing$
+regularny układ $(\varnothing,\varnothing)$
+przedstawia ideał zerowy.
+\item Dla dowolnego układu rozkład pusty oznacza
+ideał $R$, nie $(0)$.
+Jeżeli rozkład na właściwe ideały jest niepusty,
+jego przecięcie jest właściwe, gdyż jest zawarte
+w każdym składniku. W połączeniu z
+Twierdzeniem~\ref{da:thm:rg-universal-consequences}
+daje to równoważność pustego rozkładu i sprzeczności
+układu we wszystkich rozszerzeniach.
+\end{itemize}
+
+Zmiana obliczalnego uporządkowania różniczkowego
+może zmienić zmienne wiodące, separanty, reszty,
+kształt i liczbę składowych rozkładu.
+Jednak ideał przedstawiony przez przecięcie
+składowych jest zawsze tym samym $J(F,H)$:
+jego definicja z sekcji~\ref{da:sec:rg-systems}
+nie zależy od uporządkowania, a
+Twierdzenie~\ref{da:thm:rg-algorithm}
+identyfikuje wynik algorytmu z tym ideałem.
+Analogicznie dla ustalonego $L\subseteq\{1,\ldots,m\}$
+ideał $J(F,H)\cap R_L$ nie zależy od wyboru
+porządku eliminacyjnego, chociaż jego skończona
+reprezentacja z Wniosku~\ref{da:cor:rg-system-contraction}
+może się zmieniać.
+
+\subsection{Efektywność i granice wniosków}
+
+Wynik algorytmiczny wykorzystuje skończoną liczbę
+zmiennych różniczkowych i derywacji, charakterystykę
+zero, komutowanie derywacji, skończone wejście,
+efektywne działania ciała oraz obliczalność porządku.
+Każda z derywacji może działać nietrywialnie na $K$.
+Nie wymaga się, by ciało $K$ było różniczkowo
+domknięte, ani by wszystkie rozwiązania należały do $K$.
+Efektywność nie oznacza tu oszacowania kosztu:
+zakończenie w skończenie wielu krokach
+nie dostarcza samo w sobie praktycznego ograniczenia
+liczby gałęzi, rzędów pochodnych lub stopni
+wielomianów pośrednich. W rozdziale nie udowodniono
+żadnego oszacowania złożoności.
+
+Algorytm przedstawia radykalne konsekwencje
+różniczkowe, nie dowolny nieradykalny ideał
+różniczkowy. W szczególności z równości
+$J(F,\varnothing)=\sqrt{[F]_\Delta}$
+nie wynika równość z $[F]_\Delta$.
+Test przynależności rozstrzyga konsekwencje
+we wszystkich rozszerzeniach; nie rozstrzyga
+automatycznie istnienia rozwiązania w zadanym
+ciele funkcji, warunków początkowych ani
+analitycznego przedłużania rozwiązania.
+Eliminacja daje kontrakcję ideału i, pod dodatkowymi
+hipotezami, domknięcie projekcji opisane w
+Stwierdzeniu~\ref{da:st:rg-projection-consequences}.
+Nie zastępuje testu podnoszenia konkretnego punktu.
+
+Podsumowując, regularna reprezentacja jest
+skończona mimo nieskończonego zbioru formalnych
+pochodnych. Jej poprawność wynika z połączenia
+koherencji, redukcji częściowej, lematu Rosenfelda,
+algebraicznego lematu Lazarda oraz twierdzenia
+o zakończeniu algorytmu Rosenfelda--Gröbnera.
+Dowody redukcji i kontrakcji nie zastępują
+cytowanych wyników algorytmicznych;
+w szczególności nie należy utożsamiać przedstawienia
+matematycznego z przetestowaną implementacją.
