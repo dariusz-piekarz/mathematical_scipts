@@ -53,6 +53,31 @@ class LeanConceptContextTests(unittest.TestCase):
         self.assertEqual(context.resolve_definition(
             self.con, "LST-01", "def:unregistered", "0"*64)["status"], "unsupported")
 
+    def test_removed_family_types_or_positive_length_are_stale(self):
+        anchor = next(a for a in context._ANCHORS if a["label"] == "def:lin-niezaleznosc")
+        original = self.con.execute("SELECT content FROM documents WHERE id=?",
+                                    (anchor["module"],)).fetchone()[0]
+        for removed in (
+            "Niech \\(I\\) będzie zbiorem indeksów, a \\(v_i\\in V\\) dla każdego \\(i\\in I\\).\n",
+            "dla dowolnego \\(m\\in\\mathbb N\\) dodatniego i ",
+        ):
+            with self.subTest(removed=removed):
+                modified = anchor["source"].replace(removed, "", 1)
+                self.assertNotEqual(modified, anchor["source"])
+                changed = original.replace(anchor["source"], modified, 1)
+                parsed = latex_parser.parse_document(changed, anchor["path"])
+                label = next(l for l in parsed.labels if l.name == anchor["label"])
+                entity = next(e for e in parsed.entities if e.id == label.entity_id)
+                self.con.execute("UPDATE documents SET content=?,sha256=? WHERE id=?",
+                                 (changed, hashlib.sha256(changed.encode()).hexdigest(), anchor["module"]))
+                self.con.execute("UPDATE entities SET end_offset=?,end_line=? WHERE id=?",
+                                 (entity.end, entity.end_line, entity.id))
+                result = self.call(anchor, hashlib.sha256(modified.encode()).hexdigest())
+                self.assertEqual(result["status"], "stale_source", result)
+                self.assertEqual(result["candidates"], [])
+                self.assertFalse(result["certificate"])
+                self.con.rollback()
+
     def test_wrong_index_owner_or_digest_is_refused(self):
         anchor = context._ANCHORS[0]
         self.con.execute("UPDATE documents SET sha256=? WHERE id=?",

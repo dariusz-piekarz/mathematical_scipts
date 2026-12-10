@@ -10,10 +10,31 @@ pełna lista szybkiego joba Windows: 293 PASS z 48 pominięciami. To próby
 syntetyczne, bez modelu. Pełny lokalny zestaw aplikacji zakończył się FAIL
 (1318 testów, 10 failures, 12 errors, 90 skipów, 10 unreviewed), m.in.
 z powodu braków środowiska testowego oraz niezgodności z bieżącymi źródłami.
-Nie potwierdzono nowego pełnego CI. Odtworzone cztery wejścia mają ten sam
+Pełny CI nadal nie ma zaliczenia. Odtworzone cztery wejścia mają ten sam
 SHA-256 pakietu co 05.12: `1b60217d31031caf8b2148b3584b7461df807d98ea391297b729ad5c17b7a4cc`.
 Szczegóły, baza testów i następny krok: wpis 10.12 w
 [dzienniku Atlasu](ATLAS_DEVELOPMENT_PROGRESS.md).
+
+Kontynuacja 10.12: poprawny odczyt Actions z filtrem `event=push` potwierdził
+[fast #48498667948](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/48498667948)
+PASS na poprzednim kandydacie; wcześniejszy wniosek o braku przebiegów był
+błędny. Pełny app #48498667898 zakończył się FAIL. Usunięto lokalny brak
+klienta HTTP i Node.js oraz odświeżono dokładną kotwicę niezależności liniowej
+po odczycie aktualnej definicji LA-01. Nadal jest to kandydatura needs_review,
+bez zatwierdzenia semantyki lub wykonania Lean. Nowa lista szybkiego zestawu
+Windows: 308 testów PASS / 48 pominięć. Nowy pełny lokalny raport:
+1423 testy, 11 failures, **0 errors i 0 unreviewed skipów**, wynik FAIL.
+Pozostałe zgłoszenia i aktualne CI są rozliczane oddzielnie w dzienniku.
+
+Klient testowy jest zainstalowany w istniejącym `.venv` przez
+`uv pip install --python .venv/Scripts/python.exe httpx`, zgodnie z CI.
+Node jest dostępny bez instalacji globalnej; przed lokalnymi testami w nowej
+sesji PowerShell dodaj go do PATH wyłącznie tej sesji:
+
+```powershell
+$env:PATH = "$env:LOCALAPPDATA\Atlas\tools\node-v26.15.0-win-x64;$env:PATH"
+node --version
+```
 
 Pliki w
 `config/local_lean_pilot/` są kandydatem do eksperymentu, nie aktywną

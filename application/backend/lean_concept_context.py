@@ -11,7 +11,7 @@ import sqlite3
 
 from backend import latex_parser, lean_concepts
 
-ANCHOR_VERSION = "0.1.0"
+ANCHOR_VERSION = "0.1.1"
 MAX_DOCUMENT_CHARS = 1_000_000
 
 # Exact source snapshots, deliberately not fuzzy matches. A changed
@@ -71,7 +71,7 @@ _ANCHORS = [
                 "linear_algebra.independent"
             ]
         ],
-        "source": "\\begin{definicja}[Niezależność liniowa]\n\\label{def:lin-niezaleznosc}\nRodzinę wektorów \\((v_i)_{i\\in I}\\) nazywamy\n\\emph{liniowo niezależną}, jeżeli dla dowolnych parami\nróżnych \\(i_1,\\ldots,i_m\\in I\\) i skalarów\n\\(a_1,\\ldots,a_m\\in K\\) równość\n\\(a_1v_{i_1}+\\cdots+a_mv_{i_m}=0_V\\)\npociąga \\(a_1=\\cdots=a_m=0_K\\).\nJeśli ten warunek nie zachodzi, rodzina jest\n\\emph{liniowo zależna}.\nPusta rodzina jest liniowo niezależna.\n\\end{definicja}"
+        "source": "\\begin{definicja}[Niezależność liniowa]\n\\label{def:lin-niezaleznosc}\nNiech \\(I\\) będzie zbiorem indeksów, a \\(v_i\\in V\\) dla każdego \\(i\\in I\\).\nRodzinę \\((v_i)_{i\\in I}\\) nazywamy\n\\emph{liniowo niezależną}, jeżeli dla dowolnego \\(m\\in\\mathbb N\\) dodatniego i dowolnych parami\nróżnych \\(i_1,\\ldots,i_m\\in I\\) i skalarów\n\\(a_1,\\ldots,a_m\\in K\\) równość\n\\(a_1v_{i_1}+\\cdots+a_mv_{i_m}=0_V\\)\npociąga \\(a_1=\\cdots=a_m=0_K\\).\nJeśli ten warunek nie zachodzi, rodzina jest\n\\emph{liniowo zależna}.\nPusta rodzina jest liniowo niezależna.\n\\end{definicja}"
     },
     {
         "module": "LA-03",
