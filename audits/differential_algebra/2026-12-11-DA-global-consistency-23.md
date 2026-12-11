@@ -4,7 +4,7 @@ DA-owner. Migawka odczytu 577a9e380856b29a123b6e07b03b2585fdc21da1. Kontynuacja 
 
 ## Druga warstwa
 
-Ponownie pobrano 18 bezpośrednich rozdziałów zewnętrznych. Zidentyfikowano 84 wystąpienia kwalifikowanych odsyłaczy rozdział::etykieta, których ścieżki docelowe rozpoznano w drzewie (0 nierozpoznanych ścieżek w tej klasie). 22 nowe ścieżki. Pobranie w jednej partii przekroczyło limit wywołań; odczyt wykonano w trzech mniejszych grupach. Skan pełnych tekstów po usunięciu komentarzy: 22/22, 1013 wystąpień odsyłaczy (licznik prostego wzorca, nie wynik resolvera), brak trafień słownika DA i brak odsyłaczy z badanych rodzin DA/da:/historycznych aa:. Nie zaliczono dokładnego rozpoznania wszystkich etykiet w 84 wystąpieniach ani pełnego grafu niekwalifikowanych celów.
+Ponownie pobrano 18 bezpośrednich rozdziałów zewnętrznych. Zidentyfikowano 84 wystąpienia kwalifikowanych odsyłaczy rozdział::etykieta, których ścieżki docelowe rozpoznano w drzewie (0 nierozpoznanych ścieżek w tej klasie). 22 nowe ścieżki. Pobranie w jednej partii przekroczyło limit wywołań; odczyt wykonano w trzech mniejszych grupach. Skan pełnych tekstów po usunięciu komentarzy: 22/22, 1004 wystąpień odsyłaczy (licznik prostego wzorca, nie wynik resolvera), brak trafień słownika DA i brak odsyłaczy z badanych rodzin DA/da:/historycznych aa:. Nie zaliczono dokładnego rozpoznania wszystkich etykiet w 84 wystąpieniach ani pełnego grafu niekwalifikowanych celów.
 
 | Skrypt | Rozdziały |
 |---|---|
