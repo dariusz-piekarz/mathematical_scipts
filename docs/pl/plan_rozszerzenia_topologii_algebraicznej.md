@@ -956,3 +956,7 @@ Aktualny blob f8349a1fd613e07bd1de70127b0f3a5f71812477; 9/9 sekcji, 4428/4428 wi
 ## AT — AT-13 kontrola przed CI (11.12.2026)
 
 Blob f8349a1fd613e07bd1de70127b0f3a5f71812477 -> b2a99442b0cd4983e7b2527c0c7802709131576c; pięć lokalnych zgłoszeń embedding-context naprawiono i jednorazowo sprawdzono, bez resetu R3/S3 i historycznych E3/DG-01. Resolver 48880903608 PASS na commicie 937b064, bramka terminologiczna 48881804068 FAIL (136 globalnych zgłoszeń, 5 w AT-13 przed poprawką); wynik na nowym blobie otwarty. [Raport](../../audits/algebraic_topology/2026-12-11-AT-13-DK01-technical-preflight.md). Następnie osobny znacznik algebraic-topology-audit-ch13-14, sprawdzenie CI, PDF i aktualnych bramek. Globalny lokalny DK-01 14/37.
+
+## AT — AT-13 diagnostyka CI i korekta składu (11.12.2026)
+
+CI 48882244962 FAIL: oba przebiegi utworzyły PDF (373 strony po drugim), dwa odsyłacze AT-10 do AT-30 poza skróconym kontekstem i trzy overfull w AT-07/11/12; poprawiono wyłącznie skład. Globalna bramka 48882244916: 131/296, zero zgłoszeń AT-13. [Raport](../../audits/algebraic_topology/2026-12-11-AT-13-DK01-ci-diagnostics.md). Historyczne odbiory zachowane; bez nowych formalnych PASS. Przydział AT-13 techniczny pozostaje. Następnie osobne żądanie algebraic-topology-global-audit, kontrola PDF i bramek. Globalny lokalny DK-01 14/37.
