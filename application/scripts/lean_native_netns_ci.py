@@ -634,9 +634,9 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
     probe_result = probe.connect_ex(('127.0.0.1', int(sys.argv[1])))
 # Never bind the synthetic HTTP listener in the real Ollama namespace:
 # closing its TCP connection can leave port 11434 in TIME_WAIT.
-if len(sys.argv) == 9 and sys.argv[8] == "--supervised":
+if len(sys.argv) == 10 and sys.argv[8] == "--supervised":
     from scripts.lean_supervised_exec_fixture import exercise
-    exercise(Path(sys.argv[6]), int(sys.argv[4]), memory_group)
+    exercise(Path(sys.argv[6]), int(sys.argv[4]), memory_group, sys.argv[9])
 elif len(sys.argv) == 11:
     exercise_ollama_version(*sys.argv[8:11], Path(sys.argv[6]), int(sys.argv[4]), memory_group)
 else:
@@ -723,12 +723,16 @@ with subprocess.Popen(
                                           if use_memory_group and smoke is None else "")
         if supervised:
             prepared["deadline"] = time.monotonic() + 20
-            (fixture_dir / "prepared.json").write_text(json.dumps(prepared), encoding="ascii")
+            info = group.path.parent.stat()
+            prepared["service"] = dict(path=str(group.path.parent), identity=[info.st_dev, info.st_ino])
+            prepared_bytes = json.dumps(prepared).encode("ascii")
+            (fixture_dir / "prepared.json").write_bytes(prepared_bytes)
         with subprocess.Popen(command + [str(port), str(Path(__file__).resolve().parents[1]),
                                              expected_runtime_sha256, str(os.getpid()),
                                              str(group.path) if group is not None else "",
                                              str(fixture_dir) if fixture_dir is not None else "", fixture_pin]
-                              + (list(smoke) if smoke is not None else ["--supervised"] if supervised else []),
+                              + (list(smoke) if smoke is not None else
+                                 ["--supervised", hashlib.sha256(prepared_bytes).hexdigest()] if supervised else []),
                               stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, stderr=None, text=False,
                               pass_fds=(listener.fileno(),)) as child:
@@ -819,7 +823,7 @@ with subprocess.Popen(
     print("ATLAS_NATIVE_NETNS_DESCENDANT_OBSERVED: same namespace, restrictions, cleanup; offline unverified")
     print("ATLAS_NATIVE_NETNS_HOST_SOCKET_REJECTED: no socket descriptors, host listener unreachable; offline unverified")
     if supervised:
-        print("ATLAS_NATIVE_SUPERVISED_ELF_HTTP: five pipeline cases passed; fixed synthetic response, no model")
+        print("ATLAS_NATIVE_SUPERVISED_ELF_HTTP: six backend controller cases passed; fixed synthetic response, no model")
     elif smoke is None:
         print("ATLAS_NATIVE_NETNS_HTTP_OBSERVED: real loopback wire reader, synthetic version response; offline unverified")
         print("ATLAS_NATIVE_NETNS_PINNED_HTTP_OBSERVED: fixture executable pin and TCP descriptor sampled; offline unverified")

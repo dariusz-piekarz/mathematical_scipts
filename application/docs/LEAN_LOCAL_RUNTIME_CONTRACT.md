@@ -563,3 +563,60 @@ Nie potwierdza rzeczywistego modelu, licencji, autorstwa odpowiedzi lub pełnej
 izolacji dowolnego wrogiego procesu. Zgodność semantyczna szkicu, prawdziwy Lean
 oraz niezależny odbiór pozostają odrębne. Włączenie modelu, adaptera i uprawnień
 nadal zablokowane; execution_allowed=false, certificate=false.
+
+
+## Wewnętrzny kontroler przygotowanego startu — 11.12.2026
+
+`backend/lean_local_launcher.py:run_prepared` jest wewnętrznym elementem
+zaufanej usługi, bez wywołania z adaptera/API. Wymaga już przygotowanej izolacji
+systemowej, dedykowanego jednowątkowego kontrolera Linux i zewnętrznego zarządcy
+kończącego całą usługę. Nie tworzy namespace ani montowań i nie nadaje zgody
+na uruchomienie modelu. Zaufany etap przygotowania dostarcza niezmienne bajty
+opisu żądania i ich niezależny SHA oraz trzy pożyczone deskryptory: katalogu
+magazynu, namespace hosta i namespace runtime. Deskryptory są duplikowane;
+wywołujący zachowuje oryginały.
+
+Opis ma najwyżej 256 KiB i dokładny schemat v1, bez dodatkowych pól: SHA profilu,
+binarki, manifestu i pełnego wejścia, trzy ścieżki stałego planu, piny źródeł
+oraz bibliotek, limit zadań, termin monotoniczny i ścieżkę/tożsamość usługi.
+Nie akceptuje argv, env, shell, callbacku ani nieprzypiętych workerów. Parser
+odrzuca duplikaty kluczy, nadmierną głębokość, niepełne typy/piny i niezgodne
+wejście przed fork. Termin pochodzi z tego samego zegara monotonicznego hosta;
+profil i outer_deadline mogą go tylko skrócić. Nie jest restartowany po exec
+lub połączeniu. Błędne przygotowanie nie uprawnia do naprawienia go danymi modelu.
+
+Kontroler sprawdza własne UID/GID, grupy, capabilities, NoNewPrivs i liczbę
+wątków. Przypięta usługa musi istnieć pod cgroup system.slice, mieć zgodne
+urządzenie/inode, zawierać kontroler dokładnie w client i być faktycznym
+rodzicem delegacji. Członkostwo jest powtarzane po utworzeniu grupy, przed HTTP
+i po obserwacji. **Nie potwierdza to KillMode, RuntimeMaxSec, konfiguracji
+systemd ani autoryzacji**: ustawienia i ich ciągłe egzekwowanie nadal należą do
+zaufanego zewnętrznego zarządcy. Próby CI oddzielnie sprawdzają mechanizm
+zakończenia całej usługi po utracie głównego kontrolera.
+
+Stałe dziecko w nowej sesji zamyka inne odziedziczone deskryptory, kieruje stdio
+do /dev/null, trafia do prywatnej grupy RAM/CPU/pids i wywołuje wyłącznie
+exec_pinned_ollama. Odmowa biegnie ograniczonym kanałem, którego zamknięcie
+CLOEXEC i żywotność pidfd poprzedzają nieblokujące łączenie z ustalonym loopback.
+Samo TCP nie poświadcza peer: przed żądaniem właściwy observe_response ponawia
+wszystkie dotychczasowe kontrole PID/binarki/mapowań/namespace/magazynu/cgroup/
+źródeł/gniazda i protokołu. Zakres kontrolera początkowo obejmuje tylko leader,
+bez nieznanych procesów roboczych. Nie ma fallbacku do innego endpointu.
+
+W każdej przejętej próbie wymagane są sprzątanie tej samej grupy oraz zebranie
+własnego dziecka. Brak pidfd nie omija zebrania własnego, jeszcze nieodebranego
+PID. Podmiana grupy, nieznana jej tożsamość lub niepotwierdzone sprzątanie
+wycofują tekst; nie wolno zabijać innego celu. Tekst jest wycofywany również
+przy błędzie zebrania dziecka po poprawnej obserwacji. Budżety sprzątania i
+zbierania pochodzą z istniejącego nadzorcy i są odrębne od terminu żądania.
+Operacje jądra nie są gwarancją czasu rzeczywistego; awaria kontrolera nadal
+wymaga zarządcy. Wrogie zapisy, migracje i zmiany montowań pozostają wykluczone.
+
+Próba supervised korzysta teraz z tego backendu i sześciu scenariuszy: dodatni,
+zły pin ELF, zmieniony opis, zmienione wejście, podmieniona tożsamość usługi
+i timeout. Bazowe dane próby są haszowane na hoście przed namespace, a pin
+przekazywany odrębnie; celowe warianty ujemne tworzy wyłącznie zaufany fixture.
+To stały ELF i syntetyczne dane, bez modelu. Kontrola pids przed exec pozostaje
+w odrębnej istniejącej próbie natywnej. Niezależny odbiór i produkcyjne wejście
+zarządcy nadal otwarte; model/adapter/API pozostają niewłączone,
+execution_allowed=false, certificate=false.
