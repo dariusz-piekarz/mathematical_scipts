@@ -897,3 +897,6 @@ Sekcje 3–4: Vitali, Baire, granica punktowa, granice sferyczne, normalność i
 
 ### 11.12.2026 — AZ1-27, tworzenie 3/3
 Sekcje 5–6: pochodna sferyczna, oszacowanie odcinkowe, zbieżność pochodnych sferycznych, Marty, przeskalowanie, Zalcman (obie implikacje, normalizacja). Szkic 6/6 sekcji, 1287 wierszy, 14 dowodów, 25 etykiet; 25 lokalnych i 31 kwalifikowanych wystąpień (20 celów). Raport audits/complex_analysis_i/2026-12-11-AZ1-27-writing-03.md. Bez nowych przykładów, aktywacji, CI/PDF, formalnych awansów i zmian ITER6. Następnie audyt naprawczy 1/3 — sekcje 1–3, sześć dowodów, R3/S3 oddzielnie.
+
+### 11.12.2026 — AZ1-27, audyt naprawczy 1/3
+Sekcje 1–3, 6/14 dowodów, wejściowe w. 1–459. R3: brak fałszywych tez; S3/DG-01: 24 lokalnych zamian, m.in. notacja, odległość i pogrubienie w Montelu, oszacowanie całki, przekątna, kwantyfikatory Vitaliego i Baire'a. Sekcje 4–6 zachowane bajtowo. Narastająco 1368 wierszy, 25 etykiet zachowanych. Raport audits/complex_analysis_i/2026-12-11-AZ1-27-repair-01.md. Otwarty dokładny właściciel równoważności zwartości i zwartości ciągowej w przestrzeni metrycznej, pełny skan archiwów i kontrola ITER6; bez nowych przykładów, aktywacji, CI/PDF, formalnych awansów i zmian ITER6. Następnie audyt naprawczy 2/3 — sekcja 4, dwa dowody, R3/S3 osobno.
