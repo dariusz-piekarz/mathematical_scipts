@@ -998,3 +998,7 @@ Odczyt §22 Błockiego, s. 65–70. Podział: 22.1–5 AZ1-19, 22.6 AZ1-30, 22.7
 ### 11.12.2026 — AZ1-19, tworzenie 1/2
 
 Sekcje 1–2 z R3/S3 przy pisaniu: laplasjan i Wirtinger, harmoniczne składowe, holomorficzna pochodna, wzór złożenia, sprzężenie lokalne, log modułu, kryterium pierwotnej i równoważność jednospójności. PDE-03 właściciel istnienia sprzężenia, bez powtarzania dowodu; blob zgodny z aktualnym ITER6. Szkic 2b7b04d8c5895999fe8a3df8851348749fb7d770, 417 wierszy, 8 dowodów, 13 etykiet. Raport audits/complex_analysis_i/2026-12-11-AZ1-19-writing-01.md. Bez aktywacji, formalnych awansów, produkcyjnego resolvera i CI szkicu. Następnie sekcje 3–4.
+
+### 11.12.2026 — AZ1-19, tworzenie 2/2
+
+Sekcje 3–4: lokalny szereg harmoniczny, regularność i średnie z PDE-03, równoważność harmoniczności funkcji ciągłej ze średnią okręgową i kołową (przejście przez różniczkowanie całki radialnej), maksimum/minimum, oszacowanie i jednoznaczność zagadnienia Dirichleta. Sekcje 1–2 zachowane. Szkic d93e6ee2217ed14a01de0fa9b35db81ff35eddd7, 757 wierszy, 14 dowodów, 21 etykiet; tworzenie 4/4. Raport audits/complex_analysis_i/2026-12-11-AZ1-19-writing-02.md. Bez aktywacji, formalnych awansów, produkcyjnego resolvera i CI szkicu. CI korekty nazwy AZ1-28 success, odbiór odświeżonego PDF otwarty. Następnie audyt naprawczy R3/S3 sekcji 1–4.
