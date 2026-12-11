@@ -15,7 +15,7 @@ def simpson(f,a,b,n):
     h=(b-a)/n
     return h/3*(f(a)+f(b)+sum((4 if j%2 else 2)*f(a+j*h) for j in range(1,n)))
 
-class Chapter36(unittest.TestCase):
+class Chapter37(unittest.TestCase):
     def test_rectangle_linear(self):
         for n in (1,2,4,10):
             l,r,m,t=sums(lambda x:x,F(0),F(1),n)
@@ -111,9 +111,22 @@ class Chapter36(unittest.TestCase):
             self.assertLessEqual(abs(simpson(f,F(0),F(1),n)-simpson(g,F(0),F(1),n)),F(1,100))
     def test_listing(self):
         src=(Path(__file__).resolve().parents[4]/"chapters/pl/mathematical_analysis_i/37-kwadratury-numeryczne.tex").read_text(encoding="utf8")
-        code=re.search(r"\\begin\{lstlisting\}\[style=python\](.*?)\\end\{lstlisting\}",src,re.S).group(1)
-        ns={}
-        exec(code.split("for n in (4, 8, 16, 32):")[0],ns)
+        from contextlib import redirect_stdout
+        from io import StringIO
+
+        listings = re.findall(
+            r"\\begin\{lstlisting\}\[([^\]]*)\](.*?)\\end\{lstlisting\}",
+            src, re.S)
+        python_listings = [
+            code for options, code in listings
+            if re.search(r"(?:^|,)\s*style\s*=\s*python\s*(?:,|$)", options)
+        ]
+        self.assertEqual(len(python_listings), 1, "Expected one Python listing")
+        ns = {}
+        output = StringIO()
+        with redirect_stdout(output):
+            exec(compile(python_listings[0], "AM1-37 listing", "exec"), ns)
+        self.assertEqual(len(output.getvalue().splitlines()), 4)
         self.assertAlmostEqual(ns["simpson"](lambda x:x**3,0,1,4),.25)
         for n in (0,1,3,-2,2.5):
             with self.assertRaises(ValueError):
