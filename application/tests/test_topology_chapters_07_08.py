@@ -54,7 +54,8 @@ class TopologyChapterSevenEightTests(unittest.TestCase):
         # Check each forward target against its actual canonical chapter.
         forward = {"07": {"ch:ciagi-spektralne-v5": "12",
                           "thm:serre-general-v6": "12"},
-                   "08": {"thm:de-rham": "09"}}
+                   "08": {"thm:de-rham": "09", "def:forma-rozniczkowa": "09",
+                          "thm:formy-d": "09"}}
         book = BOOK.read_text(encoding="utf-8-sig")
         for targets in forward.values():
             for target, chapter in targets.items():
