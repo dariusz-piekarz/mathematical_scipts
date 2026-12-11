@@ -476,3 +476,45 @@ operacje nieprzerywalne oraz awaria/SIGKILL samego nadzorcy wymagają zewnętrzn
 zarządcy cyklu życia. Wywołujący nadal odpowiada za uprawnienia, brak migracji,
 izolację, start runtime i niezależny odbiór. Model/inferencja i adapter/API
 pozostają niewłączone, execution_allowed=false, certificate=false.
+
+## Zewnętrzny cykl życia — próba natywna, 11.12.2026
+
+`scripts/lean_native_lifecycle_ci.py` jest wyłącznie próbą CI, nie produkcyjnym
+launcherem. Zaufany sterownik root tworzy losowo nazwaną, krótkotrwałą usługę
+systemd; cała praca testowa ma jawny niezerowy UID/GID. Kontroler znajduje się
+w podgrupie client, runtime i jego potomek w oddzielnej prywatnej grupie
+utworzonej przez istniejący ProcessGroup (512 MiB, CPU=1, pids.max=8).
+Potomek tworzy osobną sesję; obydwa procesy ignorują SIGTERM. Żaden z nich
+nie uruchamia modelu ani połączenia sieciowego.
+
+Jawne właściwości: Type=exec, ExitType=main, Restart=no,
+KillMode=control-group, KillSignal=SIGTERM, TimeoutStopSec=1s,
+SendSIGKILL=yes, FinalKillSignal=SIGKILL, RuntimeMaxSec=8,
+Delegate=yes, NoNewPrivileges=yes. Sterownik odczytuje ich rzeczywiste
+wartości, MainPID, przynależność wszystkich procesów, UID/GID i NoNewPrivs;
+przed zwolnieniem kontrolera utrzymuje trzy pidfd. Osobno sprawdza
+zwykłe wyjście z kodem 0, samobójczy SIGKILL i zablokowanie kontrolera.
+W każdej próbie wymagane są zakończenie trzech przypiętych procesów,
+usunięcie całej cgroup usługi i brak restartu. Kod kontrolera nie sprząta.
+Brak systemd, delegacji albo uprawnień jest błędem próby, nie skip/PASS.
+
+Po zwykłym wyjściu kontrolera ExecMainCode=1/ExecMainStatus=0, lecz
+Result=timeout, ponieważ oporni potomkowie wymuszają eskalację po
+TimeoutStopSec. Po SIGKILL jest signal/2/9, a po RuntimeMaxSec timeout/2/9.
+Ten oczekiwany błąd usługi testowej nie jest niepowodzeniem sprzątania
+ani sukcesem inferencji. Dokumentacja mechanizmu:
+[systemd.kill](https://www.freedesktop.org/software/systemd/man/latest/systemd.kill.html)
+i [systemd.service](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html).
+
+Dowód dotyczy stałej, zaufanej próby, systemd i cgroup v2 na badanym hoście.
+To nie dowód pełnej izolacji modelu ani produkcyjnego powiązania launchera
+z usługą. Zaufane pozostają checkout, Python, procfs, zarządca i wyłączne
+uprawnienia do usługi/grup; nie dopuszczamy wrogich migracji, zmian montowań,
+uprawnień ani konfiguracji zarządcy. Nie gwarantujemy czasu rzeczywistego
+lub obsługi awarii samego systemd/jądra. Budżet 8 s obejmuje życie całej
+usługi testowej, a 1 s eskalację zatrzymania; tolerancja sterownika nie
+wydłuża tych limitów. W przyszłej integracji budżet musi objąć także start,
+izolację i obserwację. Produkcyjny nadzorca nadal wymaga zewnętrznego
+właściciela cyklu życia przed dopuszczeniem uruchomienia. Model/inferencja,
+adapter/API i uprawnienia pozostają niewłączone; niezależny odbiór pending,
+execution_allowed=false, certificate=false.

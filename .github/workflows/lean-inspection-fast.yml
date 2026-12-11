@@ -71,6 +71,7 @@ on:
       - "application/backend/lean_cgroup_exec.py"
       - "application/tests/test_lean_cgroup.py"
       - "application/scripts/lean_native_cgroup_ci.sh"
+      - "application/scripts/lean_native_lifecycle_ci.py"
       - "application/tests/test_lean_introspection.py"
       - "application/tests/test_lean_formalization.py"
       - "application/tests/test_lean_run_lock.py"
@@ -167,6 +168,12 @@ jobs:
             --property=Delegate=yes --property=MemoryAccounting=yes \
             --working-directory="$PWD" \
             /bin/bash "$PWD/scripts/lean_native_cgroup_ci.sh" "$(command -v python)"
+
+      - name: Verify external cleanup after controller exit, SIGKILL and deadline
+        working-directory: application
+        run: |
+          sudo "$(command -v python)" -m scripts.lean_native_lifecycle_ci \
+            --uid="$(id -u)" --gid="$(id -g)" --python="$(command -v python)"
 
       - name: Verify mapped library pins on actual read-only mounts
         working-directory: application
