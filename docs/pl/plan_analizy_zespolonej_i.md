@@ -978,3 +978,7 @@ Odrębny odczyt 5/5 sekcji, 10/10 dowodów, 1008/1008 wierszy i tekstu ciągłeg
 ### 11.12.2026 — AZ1-28, kontrola przedintegracyjna
 
 Odbiór 2+1 zachowany na blobie 1516b28da26c519094a64e96ef1130849c5ddafc. Skan 21 aktywnych źródeł AZ I i dwóch pokrewnych źródeł bez kolizji wyników; AZ1-07 tylko zapowiada odwrotność. Aktualny ITER6 7830833dc6efd6689cb7c19372e00f47a489762e, zmieniony AM1-30 zgodny po odczycie tezy i dowodu Newtona–Leibniza. 21/21 zgodnych pozycji książki, katalogu, kandydata i czterech lokalnych list. Przygotowano test zakresowy AZ1-28 i wpis oczekującej aktywacji. Raport audits/complex_analysis_i/2026-12-11-AZ1-28-integration-preparation-01.md. Pełny skan archiwów/globalnych importerów, centralne rejestry, polityka manifestu i resolver produkcyjny otwarte. Bez aktywacji, CI/PDF i ITER6. Następnie kontrola 21 testów, atomowa aktywacja jako pozycja 22 oraz CI/PDF.
+
+### 11.12.2026 — AZ1-28, atomowa aktywacja lokalna
+
+Odczyt warunków strukturalnych 21 istniejących testów potwierdza zgodność z dopisaniem pozycji 22. Aktywowano dokładny blob 1516b28da26c519094a64e96ef1130849c5ddafc bez zmian TeX; książka, katalog i cztery lokalne listy rejestrów po 22 wpisy. Test AZ1-28, filtr workflow, kontrola AUX numeru 22 i nowa nazwa artefaktu. Raport audits/complex_analysis_i/2026-12-11-AZ1-28-activation-01.md. Odbiór 2+1 zachowany; CI/PDF otwarte, bez formalnych awansów i zmian ITER6. Następnie rzeczywisty odbiór techniczny całych 22 rozdziałów.
