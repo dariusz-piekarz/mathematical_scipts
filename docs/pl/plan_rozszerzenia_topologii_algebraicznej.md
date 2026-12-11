@@ -896,3 +896,7 @@ Blob 234a38332b519859ab4e1b84177e074be58ba044 -> 992a46bbb17ac9bbcbe6adee886dc01
 ## AT — DK-01, AT-12 sekcja 10 (11.12.2026)
 
 Blob 992a46bbb17ac9bbcbe6adee886dc01c8d45e131 -> ed876b6806a7e06e6ac0589bba5181c77b9af929; 35 grup doprecyzowań R3/S3, lokalna rewalidacja sekcji 10, historyczne E3/DG-01 zachowane. Pokrycie 2984/3067 wierszy, 10/12 sekcji, globalnie 12/37. Raport: [sekcja 10](../../audits/algebraic_topology/2026-12-11-AT-12-DK01-section-10.md). Otwarte: sekcje 11–12, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-12 sekcje 11–12 — przestrzenie pętli, ograniczenia i podsumowanie metody.
+
+## AT — DK-01, AT-12 sekcje 11–12 (11.12.2026)
+
+Blob ed876b6806a7e06e6ac0589bba5181c77b9af929 -> 66fc5774640b0e98dd7d554b8dc5bb312d1ca092; 11 grup doprecyzowań R3/S3, lokalna rewalidacja sekcji 11–12, historyczne E3/DG-01 zachowane. Pokrycie 3122/3122 wierszy, 12/12 sekcji; globalnie 12/37 do zbiorczego uzgodnienia. Raport: [sekcje 11–12](../../audits/algebraic_topology/2026-12-11-AT-12-DK01-sections-11-12.md). Otwarte: zbiorczy lokalny odbiór, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF.
