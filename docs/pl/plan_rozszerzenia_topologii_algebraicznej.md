@@ -864,3 +864,7 @@ Blob a42b40b64baf578f33705a2f42cded6713eb7eca -> 4c4a830b2bc41709e603cf265f570d8
 ## AT — DK-01, AT-11 zbiorczy lokalny odbiór (11.12.2026)
 
 Aktualny blob 4c4a830b2bc41709e603cf265f570d8fad03b64f, 13/13 sekcji, 5900/5900 wierszy; 12/12 raportów dostępnych, 13/13 zakresów znakowo identycznych z blobami odbiorczymi, 51/51 etykiet, 16 przykładów, 20 dowodów (środowiska proof); sekwencja środowisk merytorycznych i etykiet zgodna z historyczną. Globalny lokalny DK-01: 12/37 (32,43%), bez nowych formalnych statusów E3/DG-01. Raport: [zbiorczy odbiór](../../audits/algebraic_topology/2026-12-11-AT-11-DK01-local-close.md). Otwarte: pełny resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze, bieżące CI/PDF; osobne zadanie pełnego twierdzenia o triangulacji. Następnie AT-12 — rozpoznanie zakresu i pierwsza partia DK-01.
+
+## AT — DK-01, AT-12 sekcje 1–3 (11.12.2026)
+
+Aktywny przydział: właściciel AT, AT-12. Blob 210ed4d182674e71aeb68eec185a7ada77f049da -> 2c5a8a5f3d6db3921bd8e38b65a1a6a0013c7eed; 28 grup doprecyzowań R3/S3, lokalna rewalidacja sekcji 1–3, zachowane historyczne E3/DG-01. Pokrycie 299/2011 wierszy, 3/12 sekcji, globalnie 12/37. Raport: [sekcje 1–3](../../audits/algebraic_topology/2026-12-11-AT-12-DK01-sections-01-03.md). Różnice historyczne sekcji 5–7, 10–11 do rozliczenia we właściwych partiach. Otwarte: sekcje 4–12, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-12 sekcje 4–5 — zbieżność i dokładna para.
