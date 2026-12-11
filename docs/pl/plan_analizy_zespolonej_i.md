@@ -940,3 +940,7 @@ Aktywny dokładny blob 36f80c73dc9607692892084528bd825f78ac022e, ID AZ1-27, pozy
 
 ### 11.12.2026 — AZ1-27, naprawa techniczna
 CI 48803285735: 21/21 testów i listingi success, kompilacja failure; pobrany i zweryfikowany artefakt 16532401011 bez PDF. Log: niezdefiniowane mathscr w w. 176. Dodano mathrsfs do książki i preambuły aplikacyjnej, źródło rozdziału niezmienione (36f80c73dc9607692892084528bd825f78ac022e); bez resetu 2+1. Raport audits/complex_analysis_i/2026-12-11-AZ1-27-technical-repair-01.md. Ponowny CI/PDF na commicie naprawczym, bez formalnych awansów i zmian ITER6.
+
+
+### 11.12.2026 — AZ1-27, odbiór techniczny PASS
+CI 48803846689 na 015d80a35d2ba26f498136dabf7a0174507159ab: 21/21 testów, listingi, trzy przebiegi LaTeX, stabilność AUX/TOC, numer 21, artefakt success; terminologia 48803846574 success. Artefakt 16534530359 zweryfikowany, PDF 232 strony, SHA256 b1f14486b79d177b6d6f37391e48ea8e9d67455486e01085e9beb59a2028c410; 15/15 nowych stron PDF 218–232 (druk 213–227) obejrzanych, brak zauważonych defektów, log bez ostrzeżeń typograficznych. Źródło 36f80c73dc9607692892084528bd825f78ac022e bez zmian, lokalny odbiór techniczny 21/21 aktywnych; centralne uzgodnienia i formalne statusy otwarte. Raport audits/complex_analysis_i/2026-12-11-AZ1-27-technical-review-01.md. Następnie przegląd materiałowy AZ1-28.
