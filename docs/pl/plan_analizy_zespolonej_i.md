@@ -994,3 +994,7 @@ Zgodnie z poleceniem użytkownika oraz Błockim (Funkcje analityczne, 2007, s. 6
 ### 11.12.2026 — AZ1-19, przegląd materiałowy
 
 Odczyt §22 Błockiego, s. 65–70. Podział: 22.1–5 AZ1-19, 22.6 AZ1-30, 22.7–12 AZ1-20. Kwerenda PDE-03/14, HA-03 i AZ1-02/07/08/25/28. Właściciel ogólnych twierdzeń harmonicznych PDE-03, AZ1-19 właściciel związku z holomorficznością i dodatkowej charakterystyki jednospójności. Plan czterech sekcji w audits/complex_analysis_i/2026-12-11-AZ1-19-material-review-01.md. Przed pisaniem doczytać dokładne tezy/etykiety i aktualne zależności ITER6; pełne archiwa otwarte. AZ1-29 po AZ1-19–24. Bez aktywacji i zmian formalnych.
+
+### 11.12.2026 — AZ1-19, tworzenie 1/2
+
+Sekcje 1–2 z R3/S3 przy pisaniu: laplasjan i Wirtinger, harmoniczne składowe, holomorficzna pochodna, wzór złożenia, sprzężenie lokalne, log modułu, kryterium pierwotnej i równoważność jednospójności. PDE-03 właściciel istnienia sprzężenia, bez powtarzania dowodu; blob zgodny z aktualnym ITER6. Szkic 2b7b04d8c5895999fe8a3df8851348749fb7d770, 417 wierszy, 8 dowodów, 13 etykiet. Raport audits/complex_analysis_i/2026-12-11-AZ1-19-writing-01.md. Bez aktywacji, formalnych awansów, produkcyjnego resolvera i CI szkicu. Następnie sekcje 3–4.
