@@ -842,3 +842,6 @@ Schwarz–Pick (dwie postacie, przypadki równości), pomost DG-11/13/14, metryk
 
 ### 11.12.2026 — AZ1-26, sekcja 5 i domknięcie tworzenia
 Borel–Carathéodory (supremum na dysku otwartym, przypadek A=0, r=0, wersja z maksimum na okręgu). Szkic 5/5 sekcji, 1083 wierszy, 13 dowodów, 21 etykiet, 15 lokalnych i 37 kwalifikowanych wystąpień rozpoznanych. Raport audits/complex_analysis_i/2026-12-11-AZ1-26-writing-03.md. Błocki §20–21: rozliczenie 20.1–20.3,20.5,21.1–21.4; 20.6–20.7 później w AZ1-28, otwarta weryfikacja właścicieli Aut(C), sprzężenia grup, Aut(H)/PSL(2,R) oraz ćwiczenia o nieizomorficzności grup. Bez rozszerzania zakresu, nowych przykładów, aktywacji i zmian ITER6. Następnie audyt naprawczy 1/3 — sekcje 1–3 (5 dowodów), osobne R3/S3.
+
+### 11.12.2026 — AZ1-26, audyt naprawczy 1/3
+Sekcje 1–3, 5/13 dowodów, 415/1083 wierszy wejścia, 21 grup jednostek. 0 R3, 12 poprawek S3, 4 doprecyzowania DG-01; szkic 1147 wierszy, 21/21 etykiet zachowanych, 14/14 lokalnych i 41/41 kwalifikowanych wystąpień rozpoznanych. Sekcje 4–5 bez zmian. Raport audits/complex_analysis_i/2026-12-11-AZ1-26-repair-01.md. Stabilizacja 0/2; bez nowych przykładów, aktywacji, awansów, CI i ITER6. Następnie audyt naprawczy 2/3 — sekcja 4, sześć dowodów, R3/S3 i styki DG-11/13/14.
