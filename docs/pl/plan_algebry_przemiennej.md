@@ -1,0 +1,79 @@
+# Algebra przemienna (AP) — plan wydzielenia i rozwoju
+
+**Przydział:** AP-owner; etap 0 — inwentaryzacja i plan, bez uprawnienia do równoległej modyfikacji rozdziałów należących do AA/ALG. Punkt wejścia: 6fc41f33e9c153540cbbeb9a894ce6d3b7921568. Decyzja użytkownika: wydzielić AP po lokalnym domknięciu DA; ogólne twierdzenie Buchbergera ma otrzymać właściciela w AP. Obowiązuje AGENTS.md i procedura migracji §10.
+
+## 1. Inwentaryzacja wstępna
+
+Odczyt nagłówków sekcji oraz liczników środowisk z pełnych źródeł 22 aktywnych rozdziałów: AA-09–24 (16, 10975 wierszy), ALG-00/01/04/16/17/18 (6, 19829 wierszy). Razem 30804 wiersze, 800 wystąpień label i 449 bloków proof (liczniki leksykalne, nie liczba unikatowych wyników ani pokrycie audytem). Katalog 35 książek, brak AP. Pozostałe źródła zidentyfikowano na poziomie nazw, nie wykonano jeszcze pełnego skanu archiwów ani jednostek.
+
+| Źródło | Wiersze | Etykiety | Dowody | Proponowana decyzja |
+|---|---:|---:|---:|---|
+| AA-09 | 815 | 41 | 19 | Zachować ogólną teorię pierścieni, ideałów i ilorazów; AP odsyła |
+| AA-10 | 590 | 26 | 9 | Zachować arytmetykę dziedzin, PID/UFD w AA |
+| AA-11 | 865 | 37 | 19 | Zachować wielomiany, Gauss, Eisenstein; AP rozwija ideały wielomianowe |
+| AA-12 | 951 | 36 | 16 | Kandydat do przeniesienia w całości: pierwiastniki i lokalizacja |
+| AA-13 | 528 | 21 | 10 | Kandydat do przeniesienia: noetherowskość i Hilbert |
+| AA-14 | 746 | 25 | 15 | Kandydat do przeniesienia: Artin, pierścienie lokalne, Nakayama |
+| AA-15 | 575 | 25 | 11 | Pozostaje w AA: nieprzemienne pierścienie |
+| AA-16 | 1159 | 36 | 17 | Pozostaje w AA: ogólna teoria modułów |
+| AA-17 | 621 | 16 | 9 | Pozostaje w AA: PID i Smith |
+| AA-18 | 868 | 20 | 12 | Pozostaje w AA: ogólny tensor i podstawowa płaskość; AP rozwija kryteria |
+| AA-19 | 534 | 20 | 9 | Pozostaje w AA: ciała ułamków i konstrukcje liczb |
+| AA-20 | 330 | 9 | 2 | Pozostaje w AA: wielomiany symetryczne |
+| AA-21 | 525 | 15 | 7 | Pozostaje w AA: algebraiczna niezależność i bazy transcendencji |
+| AA-22 | 421 | 9 | 3 | Kandydat do przeniesienia: normalizacja Noether |
+| AA-23 | 634 | 20 | 10 | Kandydat do przeniesienia: wymiar Krulla |
+| AA-24 | 813 | 23 | 11 | Kandydat do przeniesienia: całkowitość, lying-over/going-up, wymiar |
+| ALG-00 | 1758 | 25 | 33 | Porównać jednostki z AA/AP; zachować niezbędny most geometryczny |
+| ALG-01 | 1839 | 29 | 29 | Zachować geometrię afiniczną; rozważyć przeniesienie lematu Zariskiego i algebraicznego rdzenia Nullstellensatz |
+| ALG-04 | 6328 | 107 | 70 | Wydzielić czysto algebraiczne jednostki sekcji 2–5; zachować snopy, krzywe i residua |
+| ALG-16 | 2649 | 73 | 34 | Wydzielić algebraiczne wyniki o modułach stopniowanych i funkcji Hilberta; Proj, obfitość i geometria pozostają |
+| ALG-17 | 4793 | 121 | 70 | Główne źródło zaawansowanej AP: filtracje, Artin–Rees, wymiar, głębokość, Koszul, CM/Gorenstein, Serre; zachować geometryczną interpretację |
+| ALG-18 | 2462 | 66 | 34 | Algebraiczna płaskość nad PID/DVR, wybrane kryteria i algebra Reesa do oceny; rodziny i deformacje pozostają |
+
+Sześć całorozdziałowych kandydatów AA-12/13/14/22/23/24: 4093 wiersze, 134 etykiety, 65 dowodów. Kolejność AP należy ustalić na grafie wyników, nie na numeracji AA. Całkowitość powinna poprzedzać zastosowania normalizacji/wymiaru, z rozdzieleniem zależnych jednostek jeśli potrzeba.
+
+## 2. Własność i ochrona odbiorów
+
+Na migawce wszystkie 16 AA mają niezgodne reviewed_blob w M/E względem źródła, AA-17 M in_progress/E0, pozostałe historycznie verified/E3; CI/PDF stale w całym badanym zakresie AA. Sześć ALG: M verified/E3 i reviewed_blob zgodny ze źródłem; CI pass, PDF pass dla 00/01/04/16/17, status PDF ALG-18 niepotwierdzony w odczytanym polu. Nie przenosić automatycznie statusów; przed każdym ruchem sprawdzić aktualną własność czatu, bloby, raporty DK-01 i zgodność zakresu jednostek. Nie ponawiać odebranych niezmienionych dowodów.
+
+Inne interfejsy: CAT-23/24 pozostają właścicielem ogólnej teorii rezolucji i Ext/Tor; AP — zastosowania do modułów nad pierścieniami przemiennymi. AT-02/03 i DG-06 pozostają interfejsami topologicznymi. LA-10/11 — tensor i algebra zewnętrzna przestrzeni wektorowych. OP-24 — kompleks Koszula w teorii operatorów; odsyłać do algebraicznego kompleksu z AP bez przenoszenia widma Taylora. DA-19 pozostaje właścicielem eliminacji różniczkowej, nie zwykłego Buchbergera. TR-03 (niezmienniki grup skończonych) i ALG-24 (GIT) zachowują specjalistyczny materiał. TG — zachować teorię ciał i Galois; MOD-25 — teorię modeli wartościowań. Zależności szczegółowe wymagają odczytu jednostek.
+
+## 3. Proponowana mapa AP (robocza, nie aktywna numeracja)
+
+| AP | Temat | Źródło / kandydat na uzupełnienie |
+|---|---|---|
+| 01 | Ideały, pierwiastniki, spektrum i zbiory podstawowo otwarte | AA-12 + ALG-04; przypomnienie AA-09 bez powielania dowodu |
+| 02 | Lokalizacja pierścieni i modułów; własności lokalne | AA-12 + ALG-04 |
+| 03 | Noetherowskość i twierdzenie Hilberta o bazie | AA-13 |
+| 04 | Pierścienie artinowskie, lokalne, Nakayama | AA-14 |
+| 05 | Moduły skończenie generowane, prezentacje, tensor, kryteria płaskości | ALG-04/18; AA-16/18 jako właściciel podstaw |
+| 06 | Rozszerzenia całkowite, domknięcie całkowite, ideały pierwsze | AA-24 + ALG-04 |
+| 07 | Normalizacja Noether, lemat Zariskiego, algebraiczny Nullstellensatz | AA-22, ALG-01/04 |
+| 08 | Wymiar Krulla, wysokość, twierdzenia o ideałach głównych i wysokości | AA-23/24, ALG-17; sprawdzić brakujące dowody |
+| 09 | Ideały prymarne, rozkład prymarny, ideały pierwsze stowarzyszone | AA-13, ALG-04/17; zbadać kompletność |
+| 10 | Bazy Gröbnera, redukcja, kryterium i algorytm Buchbergera | Nowy kanoniczny dowód; użyć zastanego materiału, jeśli odnaleziony |
+| 11 | Eliminacja, syzygie, obliczenia w ilorazach | AP-10; zakres do uzgodnienia, odróżnić DA-19 |
+| 12 | Pierścienie i moduły stopniowane, szereg i wielomian Hilberta | ALG-16 |
+| 13 | Filtracje, algebra Reesa, Artin–Rees, przecięcie Krulla, uzupełnienia | ALG-17/18; sprawdzić zakres uzupełnień |
+| 14 | Wymiar lokalny i wielomian Hilberta–Samuela | ALG-17 |
+| 15 | Pierścienie dyskretnego wartościowania, Dedekinda i normalność | ALG-03/15/17/18, MOD-25; inwentaryzacja dodatkowa |
+| 16 | Regularne pierścienie lokalne, ciągi regularne i kompleks Koszula | ALG-17; CAT-23/24 jako podstawa |
+| 17 | Głębokość, Ext/Tor nad pierścieniem lokalnym, Cohen–Macaulay | ALG-17 |
+| 18 | Warunki Serre'a, normalność i przecięcia zupełne | ALG-17 |
+| 19 | Moduły kanoniczne i pierścienie Gorensteina | ALG-17 |
+| 20 | Różniczki Kählera, gładkość i étale w ujęciu algebraicznym | ALG-04/12/22; nie przenosić geometrii schematów ani kompleksu kotangensowego bez analizy |
+
+Dodatkowe tematy (m.in. płaskość wierna i zejście, wymiar rzutowy, twierdzenie Auslandera–Buchsbauma, regularność homologiczna, lokalna kohomologia, dualność lokalna) są kandydatami na osobną decyzję po ustaleniu braków. Nie uznawać ich za istniejące ani dodawać nowych przykładów bez zgody.
+
+## 4. Kolejka prac i warunki migracji
+
+0. Inwentaryzacja wstępna — wykonana w powyższym zakresie.
+1. Inwentaryzacja jednostek (etykieta, hipotezy, dowód, przykłady, źródło, blob, status, odsyłacze) AA-09–14 i ALG-00/04; porównać duplikaty, zdecydować co zostaje w AA. Równolegle tylko odczyt archiwów i planów, bez przejmowania aktywnej pracy.
+2. Analogicznie AA-16–24 i ALG-01/16–18, następnie interfejsy ALG-03/12/15/22, CAT/OP/DA/TR. Przejrzeć monolit ALG, drafts/pl, sources/pl oraz archiwa; mapa właścicieli i graf logiczny na poziomie wyników. Zweryfikować Buchbergera.
+3. Uzgodnić finalną strukturę, numerację, historyczne aliasy AA/ALG i zakres aktywnych przydziałów. Zachować stare etykiety, unikać drugiego właściciela oraz cyklu dowodowego AA↔AP↔ALG. Nie usuwać starych rozdziałów przed przygotowaniem wszystkich przekierowań.
+4. Przygotować atomową migrację z masterami, manifestami, katalogiem i czterema rejestrami, kolejkami, preambułami, identyfikatorami AP w aplikacji, aliasami kwalifikowanymi, importerami, workflow, testami i planami AA/ALG/DA. Zachować dowody odbiorów na identycznych jednostkach; nowe/istotnie zmienione wyniki stabilizować 2+1, przykłady 1+1, DK-01 R3/S3 według AGENTS. Nie nadawać statusów z samych liczników.
+5. Odbiór lokalny oraz CI/PDF AP, AA, odpowiednich tomów ALG i zależności DA; sprawdzić resolver, graf, eksport i czytnik. Bez globalnego PASS aplikacji dopóki wcześniejsze regresje AT/ALG/LA pozostają nierozliczone.
+6. Rozwój AP, w tym pełny dowód ogólnego Buchbergera, po zatwierdzeniu zakresu i uzyskaniu odpowiedniej własności.
+
+**Stan:** 0 aktywnych rozdziałów AP; nie utworzono mastera, manifestu, aliasów ani statusów. Plan jest propozycją struktury, nie decyzją o usunięciu materiału. Następny krok: szczegółowa mapa jednostek AA-09–14 / ALG-00/04 z porównaniem rzeczywistych dowodów i etykiet. 
