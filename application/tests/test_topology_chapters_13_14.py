@@ -120,9 +120,11 @@ class TopologyChapterThirteenFourteenAudit(unittest.TestCase):
         )[0]
         for token in (
             r"H^n(K;A)\cong\operatorname{Hom}(H_n(K;\Z),A)",
-            r"c\in C^n(K;A)",
-            r"wartością $\delta c$",
-            r"$\pi_j(L)=0$ dla $j>n$",
+            r"c\in C^n_{\mathrm{cell}}(K;A)",
+            r"wartością komórkowej koróżniczki",
+            r"$\delta c$ na danej $(n+1)$-komórce, równą zeru",
+            r"$j+1>n+1$",
+            r"$\pi_j(L)=0$ i $L$ jest",
             r"twierdzenie Whiteheada",
         ):
             self.assertIn(token, proof)
@@ -182,25 +184,29 @@ class TopologyChapterThirteenFourteenAudit(unittest.TestCase):
     def test_Milnor_join_local_trivializations_are_explicit(self):
         ch = self.texts["13"]
         for token in (
-            r"$EG\to BG:=EG/G$",
+            r"$p_G:EG\to BG:=EG/G$",
             r"$V_i=\{t_i>0\}\subset EG$",
-            r"$U_i=V_i/G$",
+            r"$U_i=V_i/G=p_G(V_i)$",
             r"e\longmapsto e\cdot g_i(e)^{-1}",
             r"$g_i(eh)=g_i(e)h$",
-            r"$V_i\cong U_i\times G$",
+            r"$U_i\times G\to V_i$",
+            r"$(x,h)\mapsto s_i(x)h$",
+            r"$V_i\to U_i\times G$",
+            r"$e\mapsto(p_G(e),g_i(e))$",
+            "Są wzajemnie odwrotne",
         ):
             self.assertIn(token, ch)
 
     def test_clutching_has_both_directions_and_based_normalization(self):
         ch = self.texts["13"]
         for token in (
-            r"$g_t:S^{n-1}\to G$",
-            r"$S^{n-1}\times I\to G$",
+            r"$g_t(x)=H(x,t)$",
+            r"$H:S^{n-1}\times I\to G$",
             r"$a_-(tx)=g_t(x)g_0(x)^{-1}$",
             r"$a_-g_0=g_1a_+$",
             r"$g'=a_-ga_+^{-1}$",
             r"$\widehat g(x)=g(x_0)^{-1}g(x)$",
-            r"$H(x_0,t)^{-1}H(x,t)$",
+            r"\widehat H(x,t)=H(x_0,t)^{-1}H(x,t)",
             r"\ref{thm:BG-general-v6}",
         ):
             self.assertIn(token, ch)
