@@ -884,3 +884,7 @@ Blob 470da285639b254fad35f8ec473c0d852e08eeea -> e159ad946c81170588119f5d943235e
 ## AT — DK-01, AT-12 sekcja 6, partia 3 (11.12.2026)
 
 Blob e159ad946c81170588119f5d943235e8c0907b86 -> 1d3ff468a9e1becec9befff369a8b3532c5ca557; 27 grup doprecyzowań R3/S3, lokalna rewalidacja partii 3 sekcji 6, historyczne E3/DG-01 zachowane. Pokrycie 1992/2769 wierszy, 6/12 pełnych sekcji, globalnie 12/37. Raport: [sekcja 6, partia 3](../../audits/algebraic_topology/2026-12-11-AT-12-DK01-section-06-part-03.md). Sekcja 6 ukończona lokalnie. Otwarte: sekcje 7–12, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-12 sekcja 7 — wersja kohomologiczna, filtracja malejąca i transgresja.
+
+## AT — DK-01, AT-12 sekcja 7 (11.12.2026)
+
+Blob 1d3ff468a9e1becec9befff369a8b3532c5ca557 -> 234a38332b519859ab4e1b84177e074be58ba044; 29 grup doprecyzowań R3/S3, kontrola lokalna sekcji 7, historyczne E3/DG-01 zachowane. Pokrycie 2347/2872 wierszy, 7/12 sekcji, globalnie 12/37. Raport: [sekcja 7](../../audits/algebraic_topology/2026-12-11-AT-12-DK01-section-07.md). Otwarte: sekcje 8–12, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-12 sekcje 8–9 — fibracja Hopfa i butelka Kleina.
