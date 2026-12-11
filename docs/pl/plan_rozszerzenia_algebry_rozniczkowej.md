@@ -390,3 +390,21 @@ DA — [globalna kontrola, partia 23](../../audits/differential_algebra/2026-12-
 DA — [globalna kontrola, partia 24](../../audits/differential_algebra/2026-12-11-DA-global-consistency-24.md): 62/62 dodatkowych niekwalifikowanych celów pierwszej warstwy łącznie; rozstrzygnięte konkretne ścieżki AA-22/23 ↔ ALG-04 i ALG-04 ↔ ALG-14, bez wykrytego cyklu dowodowego w tym zakresie. DA-owner.
 
 DA — [globalna kontrola, partia 25](../../audits/differential_algebra/2026-12-11-DA-global-consistency-25.md): CAT-23/24 23 wystąpienia, 14/14 aliasów i etykiet poprawnych statycznie; dodatkowe 46 rozdziałów, łącznie 86 zewnętrznych i 3346 wystąpień w teście 364 kwalifikowanych aliasów DA, zero trafień zwrotnych. Ograniczony skan, nie pełne domknięcie grafu. Następnie aktualny produkcyjny resolver, analiza osiągalności i celowana kontrola ewentualnych powrotów; rejestry, CI/PDF DA-02 i pełna aplikacja. AP po DA. DA-owner.
+
+DA — [globalna kontrola, partia 26](../../audits/differential_algebra/2026-12-11-DA-global-consistency-26.md): Pierwszy produkcyjny graf 735 dokumentów, 23906 rozwiązanych odsyłaczy, 0 nierozwiązanych. Rozpoznana jedyna bezpośrednia krawędź powrotna AA-25 → DA-09; graf wewnętrzny DA to DAG. DA-owner.
+
+DA — [globalna kontrola, partia 27](../../audits/differential_algebra/2026-12-11-DA-global-consistency-27.md): Aktualizacja grafu (3196 krawędzi), przekrój wszystkich jawnych cykli przez DA, analiza semantyczna krawędzi powrotnej; nie stwierdzono cyklu dowodowego. Nie usuwano odsyłaczy. DA-owner.
+
+DA — [globalna kontrola, partia 28](../../audits/differential_algebra/2026-12-11-DA-global-consistency-28.md): Ukierunkowana kontrola 20 rozdziałów zewnętrznych (40516 wierszy), w tym AA-25/26. Nie stwierdzono powrotnego użycia wyniku DA w dowodzie w badanym zakresie. DA-owner.
+
+DA — [globalna kontrola, partia 29](../../audits/differential_algebra/2026-12-11-DA-global-consistency-29.md): Uzgodnienie korekty DA-02 z czterema rejestrami, historyczne odbiory zachowane; przygotowanie ponownego CI/PDF. DA-owner.
+
+DA — [globalna kontrola, partia 30](../../audits/differential_algebra/2026-12-11-DA-global-consistency-30.md): CI 48771688454 PASS, PDF 196 stron (195 identycznych renderów, zmieniona strona 17 odebrana); 61/61 historycznych rozbieżności zależności przypisanych do raportów. Formalny odbiór M/E/CI/PDF 19/19, bez ponawiania dowodów. DA-owner.
+
+DA — [globalna kontrola, partia 31](../../audits/differential_algebra/2026-12-11-DA-global-consistency-31.md): Kontrola strukturalna rejestrów i przypięte żądanie pełnego odbioru aplikacyjnego 48773781929. DA-owner.
+
+DA — [globalna kontrola, partia 32](../../audits/differential_algebra/2026-12-11-DA-global-consistency-32.md): Rzeczywiste bloby DA zgodne 19/19 w pięciu polach czterech rejestrów; 735/735 zgodnych ścieżek. Produkcyjny resolver na fa844fa: 23915 rozwiązanych, 0 nierozwiązanych/niejednoznacznych; graf 3197 krawędzi, DA DAG (54). Przekrój AA-25 → DA-09 i wniosek semantyczny partii 27 zachowane. Pełne CI aplikacji zablokowane przez chart w AT-36. DA-owner.
+
+DA — [globalna kontrola, partia 33](../../audits/differential_algebra/2026-12-11-DA-global-consistency-33.md): Natywny read-only walidator 48774351139 PASS, 9/9 testów. Windows 1347 PASS, 21 FAIL, 131 sklasyfikowanych SKIP w poprzednim CI; wykryto dwa problemy DA (preambuła generatora i test czytnika z limitem podglądu). Zsynchronizowano preambułę, test przełączono na istniejącą trasę pełnego źródła z zachowaniem asercji. Atomowa korekta terminologii AT-36 (mapa zamiast karta) w kanonicznym źródle i kopii candidate, odrębna rewalidacja AT pozostaje otwarta. Ponowne żądanie pełnego CI 48785431409; pozostałe regresje AT/ALG wymagają rozliczenia. DA-owner.
+
+**Bramka końcowa DA:** odbiór skryptu M/E/CI/PDF, archiwów w udokumentowanym zakresie, semantycznego audytu zależności, produkcyjnego resolvera na wskazanej migawce i natywnego walidatora rejestrów udokumentowany. Pełny odbiór aplikacyjny nadal otwarty. Nie ponawiać odebranych audytów; nie przyznawać PASS aplikacji na podstawie samego resolvera. AP — wydzielenie algebry przemiennej z AA/ALG i uzupełnienie ogólnego twierdzenia Buchbergera — po zamknięciu DA. DA-owner.
