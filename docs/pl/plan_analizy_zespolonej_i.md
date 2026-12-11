@@ -839,3 +839,6 @@ Błocki 2007 §20–21 oraz §31: w sekcji 4 przypomnienie tensora i długości 
 
 ### 11.12.2026 — AZ1-26, tworzenie sekcji 3–4
 Schwarz–Pick (dwie postacie, przypadki równości), pomost DG-11/13/14, metryki i zupełność, kontraktywność, wszystkie izometrie, geodezyjne z parametryzacją przez automorfizmy. Rozliczenie §21 Błockiego z zachowaniem normalizacji DG; bez dublowania teorii ogólnej. Szkic 4/5 sekcji, 902 wierszy, 11 dowodów, 18 etykiet, 13 lokalnych i 32 kwalifikowanych wystąpień rozpoznanych. Raport audits/complex_analysis_i/2026-12-11-AZ1-26-writing-02.md. Bez nowych przykładów, aktywacji, formalnych awansów, CI i ITER6. Następnie sekcja 5 — Borel–Carathéodory i lokalne domknięcie tworzenia.
+
+### 11.12.2026 — AZ1-26, sekcja 5 i domknięcie tworzenia
+Borel–Carathéodory (supremum na dysku otwartym, przypadek A=0, r=0, wersja z maksimum na okręgu). Szkic 5/5 sekcji, 1083 wierszy, 13 dowodów, 21 etykiet, 15 lokalnych i 37 kwalifikowanych wystąpień rozpoznanych. Raport audits/complex_analysis_i/2026-12-11-AZ1-26-writing-03.md. Błocki §20–21: rozliczenie 20.1–20.3,20.5,21.1–21.4; 20.6–20.7 później w AZ1-28, otwarta weryfikacja właścicieli Aut(C), sprzężenia grup, Aut(H)/PSL(2,R) oraz ćwiczenia o nieizomorficzności grup. Bez rozszerzania zakresu, nowych przykładów, aktywacji i zmian ITER6. Następnie audyt naprawczy 1/3 — sekcje 1–3 (5 dowodów), osobne R3/S3.
