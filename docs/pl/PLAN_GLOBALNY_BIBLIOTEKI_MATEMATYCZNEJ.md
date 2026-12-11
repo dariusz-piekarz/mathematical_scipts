@@ -27,12 +27,12 @@ Plan globalny określa zakresy, priorytety i właścicieli tematyki, a nie bież
 | P1 | DT/Fourier, RRC, MOD, NL, MM, LTM, CAT i RP1–4 | domknięcie rozpoczętych tematów i audytów, nie ponawiać zaliczonych bez powodu |
 | P1 | Kontrola integracji całej biblioteki: etykiety, graf pojęć, CI, PDF, aplikacja | raporty na zgodnych blobach, nie sam licznik testów |
 | P1 | AF: rozbudowa teorii operatorów; ALG: rozbudowa geometrii algebraicznej | audyt pokrycia, niezależne moduły |
-| P2 | AZ I–II, geometria klasyczna, RZUD, teoria liczb i arytmetyka | po ustaleniu zależności i pokrycia |
+| P2 | AZ I–III, geometria klasyczna, RZUD, teoria liczb i arytmetyka | po ustaleniu zależności i pokrycia |
 | P2 | Liczby p-adyczne i analiza niearchimedesowa, analiza niestandardowa | AA, TL, ME, AF, MOD i LTM |
 | P2 | Rozdzielenie DG na geometrię i topologię różniczkową; następnie osobne specjalizacje wymiaru 4 | mapa etykiet, audyt pokrycia DG/AT/GT/RRC |
 | P2 | Algebra przemienna i nieprzemienna; geometria różniczkowa orbifoldów (szczególnie ważna dla użytkownika) | po inwentaryzacji AA/ALG/CAT/DG/GT; ustalić kolejność zależności |
 | P2 | GLR, GM, podstawy GSK i gładkiej teorii osobliwości | po właściwych podstawach AA/LA/TO/ME/DG/TD; audyt materiału do migracji |
-| P3 | TG3, zaawansowana GSK i OS, GAZ I–II, GNP, DG4/TD4 | po odpowiednich podstawach, z osobnymi modułami bez cykli zależności |
+| P3 | TG3, zaawansowana GSK i OS, GAZ I–III, GNP, DG4/TD4 | po odpowiednich podstawach, z osobnymi modułami bez cykli zależności |
 
 P0 w wątku AM ma ścisłą kolejność AM II → AM I → RTPC. FSG i inne rozpoczęte wątki mogą być prowadzone osobno pod warunkiem bezpiecznej koordynacji i braku utraty zależności. Nie włączać automatyzacji tym planem.
 
@@ -223,7 +223,7 @@ P0 w wątku AM ma ścisłą kolejność AM II → AM I → RTPC. FSG i inne rozp
 | M12 | DG, ME31, AM II | DG/FSG/ME | dżety i geometria: właściciel geometryczny, ME zachowuje zastosowania miarowe |
 | M13 | DG01–20, AT09/11/17–21/30 | DG/TD | zatwierdzone rozdzielenie; DG01–04/10–16 jako kandydaci geometryczni, DG15–20 jako kandydaci topologiczni; rozdzielić na poziomie sekcji, unikać podwójnych etykiet |
 | M14 | GT22–34, DG/AT, RRC | DG4/TD4 | odrębne opracowania geometrii i topologii czterowymiarowej; zachować GT jako źródło teorii węzłów i splotów |
-| M15 | LA/AA/DG/ALG/AM I | GK/AZ I–II | geometrie modelowe i rzutowe, grupy przekształceń, gotowe zespolone funkcje elementarne; dowody algebraiczne pozostają u właścicieli |
+| M15 | LA/AA/DG/ALG/AM I | GK/AZ I–III | geometrie modelowe i rzutowe, grupy przekształceń, gotowe zespolone funkcje elementarne; dowody algebraiczne pozostają u właścicieli |
 | M16 | AF/LA/RRC/AA/FSG | RZUD | ODE, przepływy, układy dynamiczne, stabilność, sterowanie tylko w zakresie potrzebnym dla ODE; istniejące dowody i zastosowania zachować |
 | M17 | MOD/LTM/AM I/AA/ME | AN/PA | ultrailoczyny i transfer, liczby hiperrzeczywiste, liczby p-adyczne i wartościowania; odróżniać analizę niestandardową od niearchimedesowskiej |
 | M18 | AA09–18, 37–40; ALG00/04 | AP | algebra przemienna: porównać pełne tezy i dowody, wydzielić materiał zaawansowany; AA zachowuje kurs podstawowy, ALG zastosowania geometryczne |
@@ -257,17 +257,25 @@ Kierunki zatwierdzone przez użytkownika; poniższe szczegółowe programy i rob
 2. Holomorficzność, równania Cauchy'ego–Riemanna, całki po krzywych, twierdzenie i wzór Cauchy'ego, twierdzenie Morery, rozwinięcia Taylora i Laurenta, osobliwości.
 3. Residua, zasada argumentu, Rouché, całki rzeczywiste, funkcje meromorficzne, iloczyny Weierstrassa, Mittag–Leffler.
 4. Odwzorowania konforemne, automorfizmy dysku, Schwarz–Pick, rodziny normalne, Montel, twierdzenie Riemanna o odwzorowaniu, twierdzenia Picarda.
-5. Funkcje harmoniczne i subharmoniczne, problem Dirichleta, jądro Poissona, teoria potencjału i przestrzenie Hardy'ego/Bergmana w dysku; podstawy powierzchni Riemanna.
+5. Funkcje harmoniczne i subharmoniczne, problem Dirichleta, jądro Poissona, teoria potencjału płaskiego i przestrzenie Hardy'ego/Bergmana w dysku. Plan AZ I: 50 rozdziałów; powierzchnie Riemanna i nakrycia zespolone przeniesione do AZ II.
 6. Zależności: AM I/II, TO, ME; algebraiczna konstrukcja liczb pozostaje AM I/AA; pełny formalizm snopowy GAZ/CAT.
 
-#### AZ II — Analiza zespolona wielu zmiennych
+#### AZ II — Powierzchnie Riemanna
+Decyzja użytkownika 11.12.2026: osobny tom między AZ I i AZ III. Wstępny plan: [plan AZ II](plan_analizy_zespolonej_ii.md). Dawne nienapisane AZ1-51/52 przeniesione do tego tomu.
+1. Atlasy holomorficzne, odwzorowania i nakrycia rozgałęzione, monodromia, uniformizacja.
+2. Funkcje i formy meromorficzne, dzielniki, powierzchnie zwarte, okresy i teoria Riemanna–Rocha.
+3. Potencjał, Dirichlet, Green, klasyfikacja powierzchni otwartych i metryki zespolone; ogólne narzędzia topologiczne i riemannowskie pozostają w AT/GT/DG.
+4. Szczegółowy podział rozdziałów oraz granice z ALG/GAZ wymagają osobnego uzgodnienia; nie tworzyć pustego aktywnego tomu.
+
+#### AZ III — Analiza zespolona wielu zmiennych
+[Plan AZ III](plan_analizy_zespolonej_iii.md). Zachowany dotychczasowy zakres wielowymiarowy pod nowym numerem tomu.
 1. Holomorficzność w C^n, szeregi wielowymiarowe, Hartogs, twierdzenia o osobnej holomorficzności, dziedziny zbieżności.
 2. Obszary holomorficzności, otoczki holomorficzne, funkcje plurisubharmoniczne, pseudowypukłość, forma Leviego, problem Leviego.
 3. Formy typu (p,q), operator d-bar, całkowe reprezentacje i rozwiązywanie d-bar, oszacowania L² i regularność przy odpowiednich hipotezach.
 4. Obszary klasyczne, odwzorowania właściwe, biholomorfizmy, automorfizmy, geometria brzegu.
 5. Jądra Bergmana i Szegő, metryki i odległości Carathéodory'ego, Kobayashiego i Bergmana, twierdzenie Lemperta, geodezyjne zespolone.
 6. Interpolacja Nevanlinny–Picka, zagadnienia ekstremalne, funkcje wewnętrzne, związki z teorią operatorów (AF).
-7. Zależności: AZ I, AM II, ME, AF, DG; algebra lokalna i snopy analityczne rozwijane w GAZ, nie powielać ich pełnej teorii.
+7. Zależności: AZ I, AM II, ME, AF, DG; AZ II tylko tam, gdzie jest rzeczywiście potrzebny; algebra lokalna i snopy analityczne rozwijane w GAZ, nie powielać ich pełnej teorii.
 
 #### GK — Geometria klasyczna: euklidesowa, afiniczna, hiperboliczna, sferyczna, eliptyczna i rzutowa
 
@@ -325,14 +333,14 @@ Decyzja użytkownika z 28.11.2026: jeden tom o klasycznych geometriach, prowadzo
 2. Przestrzenie analityczne zredukowane i niezredukowane, morfizmy, wymiar, składowe, regularność i osobliwości.
 3. Snopy analityczne, moduły koherentne, twierdzenia Oki o koherencji, lokalna teoria przecięć, krotności, normalizacja.
 4. Rozdmuchania, rozwiązywanie osobliwości, przykłady krzywych i powierzchni, porównanie lokalnych pierścieni z ALG.
-5. Zależności: AZ II, AA algebra przemienna, CAT snopy, ALG lokalne metody.
+5. Zależności: AZ III, AA algebra przemienna, CAT snopy, ALG lokalne metody.
 
 #### GAZ II — Geometria analityczna zespolona: teoria globalna (proponowany tom II)
 1. Przestrzenie Steina, holomorficzna wypukłość i oddzielanie, twierdzenia Cartana A/B, kohomologia snopów koherentnych.
 2. Wiązki holomorficzne, dywizory, grupy Picarda, twierdzenia Cousina, kohomologia Dolbeaulta, dualność Serre'a.
 3. Właściwe odwzorowania analityczne, twierdzenia Remmerta, obrazy proste, rodziny i deformacje; przestrzenie moduli w uzasadnionym zakresie.
 4. Rozmaitości zwarte zespolone i rozmaitości Kählera, Hodge, twierdzenia o zanurzeniu, Chow, GAGA i precyzyjne porównanie z geometrią algebraiczną.
-5. Zależności: GAZ I, AZ II, DG (metryki i formy), CAT (formalizm kohomologiczny), ALG. Nie utożsamiać AZ II z GAZ I/II.
+5. Zależności: GAZ I, AZ III, DG (metryki i formy), CAT (formalizm kohomologiczny), ALG. Nie utożsamiać AZ II ani AZ III z GAZ I/II.
 
 #### RZUD — Równania różniczkowe zwyczajne i układy dynamiczne (jeden skrypt)
 1. Równania pierwszego rzędu, metody elementarne, istnienie i jednoznaczność Peana i Picarda–Lindelöfa, ciągła zależność od danych, przedłużanie rozwiązań, eksplozja.
@@ -370,7 +378,7 @@ Zatwierdzony kierunek: osobne skrypty geometrii i topologii różniczkowej, z po
 - Operatory ograniczone w przestrzeniach Banacha i Hilberta, sprzężone, zwarte, Fredholma, ideały, ślad i klasy Schattena; aproksymacja i wartości osobliwe.
 - Operatory nieograniczone: dziedziny, domknięcie i domykalność, sprzężenie, rdzenie, operatory symetryczne, samosprzężone, rozszerzenia i indeksy defektu, operatory normalne; odróżniać symetrię od samosprzężoności.
 - Widmo, rezolwenta i typy widma, rachunek funkcyjny wielomianowy, holomorficzny, ciągły i borelowski, twierdzenia spektralne, miary spektralne, rozkład polarny, pierwiastek dodatni.
-- Algebry Banacha, C*-algebry, reprezentacja Gelfanda, konstrukcja GNS, algebry von Neumanna (po ustaleniu zakresu), teoria perturbacji, półgrupy C_0, Hille–Yosida, Stone, Lumer–Phillips; połączenia z RRC, mechaniką kwantową, RZUD i AZ II.
+- Algebry Banacha, C*-algebry, reprezentacja Gelfanda, konstrukcja GNS, algebry von Neumanna (po ustaleniu zakresu), teoria perturbacji, półgrupy C_0, Hille–Yosida, Stone, Lumer–Phillips; połączenia z RRC, mechaniką kwantową, RZUD i AZ III.
 - Przed dopisaniem porównać AF26–33, LA14–28, RRC12/18, ME i DT; istniejących dowodów nie powielać. Rozdzielenie na osobny tom operatorowy rozważyć dopiero przy rozroście, obecnie rozwijać AF.
 
 **ALG — geometria algebraiczna (zatwierdzone pogłębienie):**
@@ -526,7 +534,7 @@ Użytkownik zatwierdził geometrię symplektyczną i kontaktową, grupy Liego i 
 
 **Migracja M26:** DG15–16/18, ME31, AM II 20, ALG03/05/06, AA51–55, AT24–27, GT23–24; w przyszłości GAZ I i AP. Przejąć dowody klasyfikacyjne i teorię osobliwości, nie powielać ogólnej teorii dżetów ani pełnej teorii rozwiązywania osobliwości z ALG/GAZ. Ustalić właściciela każdego wyniku; np. algebraiczna konstrukcja rozdmuchania w ALG, analiza i topologia konkretnej osobliwości w OS.
 
-**Zależności:** AM II, DG/TD, AA/AP, AZ I–II, ALG/GAZ podstawowe, AT. GSK, ORB, TG3 i DG4/TD4 wykorzystują moduły specjalistyczne. Podstawowe części gładkie OS mogą powstać wcześniej niż część zespolona.
+**Zależności:** AM II, DG/TD, AA/AP, AZ I–III, ALG/GAZ podstawowe, AT. GSK, ORB, TG3 i DG4/TD4 wykorzystują moduły specjalistyczne. Podstawowe części gładkie OS mogą powstać wcześniej niż część zespolona.
 
 ### 5.7. Propozycje nadal oczekujące na zatwierdzenie
 
@@ -562,8 +570,8 @@ Użytkownik zatwierdził geometrię symplektyczną i kontaktową, grupy Liego i 
 | Prawdopodobieństwo/procesy/całki stochastyczne/statystyka | RP1/RP2/RP3/RP4 | RRC, GT, RTPC |
 | Operatory i widmo | AF | RRC, DT, FSG, DG4 |
 | Planimetria, stereometria, klasyczne twierdzenia, geometrie modelowe, rzutowe i program Kleina | GK | AM I/II, LA, DG, ALG, AZ, PA |
-| Analiza holomorficzna | AZ I (jedna zmienna), AZ II (wiele zmiennych) | GAZ, ALG, AF |
-| Geometria przestrzeni analitycznych | GAZ I–II | AZ, ALG, AT |
+| Analiza holomorficzna | AZ I (jedna zmienna), AZ II (powierzchnie Riemanna), AZ III (wiele zmiennych) | GAZ, ALG, AF |
+| Geometria przestrzeni analitycznych | GAZ I–III | AZ, ALG, AT |
 | ODE i układy dynamiczne | RZUD | DG, FSG, RRC, RP3 |
 | Geometria różniczkowa ogólna i czterowymiarowa | DG, DG4 | TD, TD4, RRC |
 | Topologia różniczkowa ogólna i czterowymiarowa | TD, TD4 | AT, GT, DG |
@@ -619,7 +627,7 @@ Indeks JSON zawiera wszystkie aktywne pliki z blobami w migawce i ścieżki rapo
 - [ ] RTPC: mapa źródło–cel–etykiety, rejestracja i audyty migracji AM I, AF, AM II, ME.
 - [ ] FSG: sprawdzić aktualność kandydata i migrację AF14–15 bez zerwania AM II.
 - [ ] Uzupełnić rejestr per rozdział dla wszystkich książek, poczynając od aktywnych wątków; wykorzystać już wykonane audyty.
-- [ ] Przygotować mapy pokrycia i zależności AZ I–II, GK, RZUD, GAZ I–II, AN i PA; nie tworzyć pustych skryptów.
+- [ ] Przygotować mapy pokrycia i zależności AZ I–III, GK, RZUD, GAZ I–III, AN i PA; nie tworzyć pustych skryptów.
 - [ ] Przygotować szczegółową mapę rozdzielenia DG/TD/DG4/TD4, z inwentaryzacją GT/AT/RRC i audytów źródłowych.
 - [ ] AF: teoria operatorów i ALG: pogłębienie geometrii algebraicznej — audyty pokrycia i kolejność rozwoju.
 - [ ] AP/ANP: audyt pokrycia AA/ALG/CAT, mapa kanonicznych etykiet i program samodzielnych skryptów.
