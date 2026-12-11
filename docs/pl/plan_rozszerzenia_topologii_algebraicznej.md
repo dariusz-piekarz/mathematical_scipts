@@ -840,3 +840,7 @@ Blob 1a6d2c6f79d492f8eca6590ab381babd596cafb0 -> a37342844dbaa08b8f47cb3b02624b4
 ## AT — DK-01, AT-11 sekcja 8 (11.12.2026)
 
 Blob a37342844dbaa08b8f47cb3b02624b4ead5f3e0e -> 979d941e31483d70d0aeb459904d782e2fec5c3f; 28 grup doprecyzowań R3/S3, lokalna rewalidacja sekcji 8, zachowane historyczne E3/DG-01. Pokrycie 3157/5111 wierszy, 8/13 sekcji, globalnie 11/37. Raport: [sekcja 8](../../audits/algebraic_topology/2026-12-11-AT-11-DK01-section-08.md). Otwarte: sekcje 9–13, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-11 sekcja 9 — wiązki nad sferami i funkcje sklejające.
+
+## AT — DK-01, AT-11 sekcja 9 (11.12.2026)
+
+Blob 979d941e31483d70d0aeb459904d782e2fec5c3f -> 9a1507aaf4b88108c1c78de6deb764b00cafcf18; 31 grup doprecyzowań R3/S3, lokalna rewalidacja sekcji 9, zachowane historyczne E3/DG-01. Pokrycie 3549/5240 wierszy, 9/13 sekcji, globalnie 11/37. Raport: [sekcja 9](../../audits/algebraic_topology/2026-12-11-AT-11-DK01-section-09.md). Otwarte: sekcje 10–13, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-11 sekcja 10 — klasy charakterystyczne.
