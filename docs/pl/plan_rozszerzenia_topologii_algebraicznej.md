@@ -852,3 +852,7 @@ Blob 9a1507aaf4b88108c1c78de6deb764b00cafcf18 -> ab80ef8fb04df53c463f8e293edb78e
 ## AT — DK-01, AT-11 sekcja 11 (11.12.2026)
 
 Blob ab80ef8fb04df53c463f8e293edb78e90577df8e -> bbbd1b048fa993c74ddebe39a1c31e6aca9cef50; 41 grup doprecyzowań R3/S3, lokalna rewalidacja sekcji 11, zachowane historyczne E3/DG-01. Pokrycie 4852/5591 wierszy, 11/13 sekcji, globalnie 11/37. Raport: [sekcja 11](../../audits/algebraic_topology/2026-12-11-AT-11-DK01-section-11.md). Otwarte: sekcje 12–13, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-11 sekcja 12 — twierdzenie Poincarego–Hopfa.
+
+## AT — DK-01, AT-11 sekcja 12 (11.12.2026)
+
+Blob bbbd1b048fa993c74ddebe39a1c31e6aca9cef50 -> a42b40b64baf578f33705a2f42cded6713eb7eca; 36 grup doprecyzowań R3/S3, lokalna rewalidacja sekcji 12, zachowane historyczne E3/DG-01. Pokrycie 5297/5734 wierszy, 12/13 sekcji, globalnie 11/37. Raport: [sekcja 12](../../audits/algebraic_topology/2026-12-11-AT-11-DK01-section-12.md). Otwarte: sekcja 13, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-11 sekcja 13 — forma przecięcia i przygotowanie do chirurgii.
