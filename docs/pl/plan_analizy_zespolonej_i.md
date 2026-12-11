@@ -918,3 +918,6 @@ Sekcje 5–6, 6 dowodów, 679 wierszy; R3/S3 bez nowych defektów, 10/10 kwalifi
 
 ### 11.12.2026 — AZ1-27, druga stabilizacja, partia 1/3
 Sekcje 1–3, 6/14 dowodów, 585/1615 wierszy. Czysty niezależny odczyt R3/S3, brak nowych defektów i zmian źródła (36f80c73dc9607692892084528bd825f78ac022e); 18/18 celów kwalifikowanych w 11 rozdziałach potwierdzonych statycznie. Runda 1/2, druga stabilizacja 1/3. Raport audits/complex_analysis_i/2026-12-11-AZ1-27-stabilization-2-01.md. Bez aktywacji, CI/PDF, nowych przykładów i ITER6. Następnie druga stabilizacja sekcji 4, dwa dowody.
+
+### 11.12.2026 — AZ1-27, druga stabilizacja, partia 2/3
+Sekcja 4, dwa dowody, 349 wierszy, narastająco 8/14 dowodów i 935/1615 wierszy. Czysty niezależny odczyt R3/S3, bez zmian źródła (36f80c73dc9607692892084528bd825f78ac022e); 14/14 celów kwalifikowanych w sześciu źródłach potwierdzonych statycznie. Runda 1/2, druga stabilizacja 2/3. Raport audits/complex_analysis_i/2026-12-11-AZ1-27-stabilization-2-02.md. Bez aktywacji, CI/PDF, nowych przykładów, formalnych awansów i ITER6. Następnie druga stabilizacja sekcji 5–6, sześć dowodów, domknięcie rundy.
