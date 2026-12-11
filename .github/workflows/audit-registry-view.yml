@@ -7,6 +7,7 @@ on:
       - 'tools/audit_registry_view.py'
       - 'tools/test_audit_registry_view.py'
       - '.github/workflows/audit-registry-view.yml'
+      - '.github/ci-requests/audit-registry-view.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +21,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - name: Validate explicit registry-view request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python tools/validate_ci_request.py --workflow audit-registry-view --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Test evidence and snapshot invariants
         run: python tools/test_audit_registry_view.py -v
       - name: Read current committed registry without changing statuses
