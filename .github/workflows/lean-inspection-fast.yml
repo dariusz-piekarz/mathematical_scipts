@@ -72,6 +72,7 @@ on:
       - "application/tests/test_lean_cgroup.py"
       - "application/scripts/lean_native_cgroup_ci.sh"
       - "application/scripts/lean_native_lifecycle_ci.py"
+      - "application/scripts/lean_supervised_exec_fixture.py"
       - "application/tests/test_lean_introspection.py"
       - "application/tests/test_lean_formalization.py"
       - "application/tests/test_lean_run_lock.py"
@@ -166,6 +167,9 @@ jobs:
             --unit="atlas-lean-cgroup-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
             --uid="$(id -u)" --gid="$(id -g)" \
             --property=Delegate=yes --property=MemoryAccounting=yes \
+            --property=Type=exec --property=ExitType=main --property=Restart=no \
+            --property=KillMode=control-group --property=TimeoutStopSec=1 \
+            --property=SendSIGKILL=yes --property=RuntimeMaxSec=120 \
             --working-directory="$PWD" \
             /bin/bash "$PWD/scripts/lean_native_cgroup_ci.sh" "$(command -v python)"
 

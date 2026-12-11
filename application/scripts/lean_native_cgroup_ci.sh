@@ -22,7 +22,8 @@ sys.exit(0 if result.wasSuccessful() and result.testsRun == 4 and not result.ski
 
 # Exercise integrated network and memory snapshots under the same delegation.
 if [ "$#" -eq 1 ]; then
-  exec "$1" scripts/lean_native_netns_ci.py --memory-group
+  "$1" scripts/lean_native_netns_ci.py --memory-group
+  exec "$1" scripts/lean_native_netns_ci.py --supervised
 fi
 if [ "$#" -eq 5 ] && [ "$2" = "--ollama-smoke" ]; then
   # The synthetic and real listeners run in separate network namespaces.

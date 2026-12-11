@@ -176,13 +176,15 @@ def exercise_local_http(expected_runtime_sha256, host_pid, memory_group_path=Non
         require(not worker.is_alive() and not errors, "fixture server failed: " + repr(errors))
 
 
-def build_exec_fixture(directory):
+def build_exec_fixture(directory, *, supervised=False):
     """Compile a tiny CI-only ELF; never download or execute Ollama."""
     compiler = shutil.which("cc")
     require(compiler is not None, "missing fixture C compiler")
     source = directory / "fixture.c"
     executable = directory / "fixture"
-    source.write_text(r'''
+    if supervised:
+        from scripts.lean_supervised_exec_fixture import C_SOURCE
+    source.write_text(C_SOURCE if supervised else r'''
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -594,6 +596,7 @@ sys.exit(23)
 
 def main():
     args = sys.argv[1:]
+    supervised = args == ["--supervised"]
     smoke = None
     if len(args) == 4 and args[0] == "--ollama-smoke":
         from backend import lean_local_runtime as runtime
@@ -609,8 +612,8 @@ def main():
         require(ipc_key() != host_ipc, "service IPC namespace is not separate from runner")
         smoke = (exe, pin, version)
     else:
-        require(args in ([], ["--memory-group"]), "invalid fixture options")
-    use_memory_group = args == ["--memory-group"] or smoke is not None
+        require(args in ([], ["--memory-group"], ["--supervised"]), "invalid fixture options")
+    use_memory_group = args in (["--memory-group"], ["--supervised"]) or smoke is not None
     require(sys.platform == "linux" and os.getuid() != 0,
             "native namespace test requires non-root Linux")
     require(network.identity.supported(), "pidfd/procfs unavailable")
@@ -631,7 +634,10 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
     probe_result = probe.connect_ex(('127.0.0.1', int(sys.argv[1])))
 # Never bind the synthetic HTTP listener in the real Ollama namespace:
 # closing its TCP connection can leave port 11434 in TIME_WAIT.
-if len(sys.argv) == 11:
+if len(sys.argv) == 9 and sys.argv[8] == "--supervised":
+    from scripts.lean_supervised_exec_fixture import exercise
+    exercise(Path(sys.argv[6]), int(sys.argv[4]), memory_group)
+elif len(sys.argv) == 11:
     exercise_ollama_version(*sys.argv[8:11], Path(sys.argv[6]), int(sys.argv[4]), memory_group)
 else:
     exercise_local_http(sys.argv[3], int(sys.argv[4]), memory_group)
@@ -660,7 +666,11 @@ with subprocess.Popen(
     command = [sudo, "-n", unshare, "--mount", "--propagation", "private", "--net", "--", "/bin/sh", "-ec",
                '"$1" link set dev lo up; shift; models=$1; shift; '
                'if [ -n "$models" ]; then mount --bind "$models" "$models"; '
-               'mount -o remount,bind,ro "$models"; fi; exec "$@"',
+               'mount -o remount,bind,ro "$models"; '
+               'if [ -f "${models%/models}/prepared.json" ]; then '
+               'exe="${models%/models}/fixture"; mount --bind "$exe" "$exe"; '
+               'mount -o remount,bind,ro "$exe"; '
+               'mount --bind /usr/lib /usr/lib; mount -o remount,bind,ro /usr/lib; fi; fi; exec "$@"',
                "atlas-netns", ip, "", setpriv,
                "--reuid", str(os.getuid()), "--regid", str(os.getgid()),
                "--clear-groups", "--bounding-set=-all", "--inh-caps=-all",
@@ -675,7 +685,17 @@ with subprocess.Popen(
         if use_memory_group:
             fixture_dir = Path(stack.enter_context(tempfile.TemporaryDirectory())).resolve()
             if smoke is None:
-                fixture_pin = build_exec_fixture(fixture_dir)
+                fixture_pin = build_exec_fixture(fixture_dir, supervised=supervised)
+                if supervised:
+                    source = b"fixed synthetic source, never a library theorem"
+                    (fixture_dir / "source.txt").write_bytes(source)
+                    manifest = fixture_dir / "models/manifests/registry.ollama.ai/library/fixture/q4"
+                    prepared = dict(runtime_pin=fixture_pin,
+                                    manifest_pin=hashlib.sha256(manifest.read_bytes()).hexdigest(),
+                                    source_pin=hashlib.sha256(source).hexdigest(),
+                                    input=source.decode("ascii"),
+                                    dependencies=pin_smoke_dependencies(
+                                        fixture_dir / "fixture", time.monotonic() + 10))
             else:
                 (fixture_dir / "home").mkdir(mode=0o700)
                 (fixture_dir / "models").mkdir(mode=0o700)
@@ -701,16 +721,19 @@ with subprocess.Popen(
         # into the restricted Python processes. This is a fixed CI fixture.
         command[command.index(ip) + 1] = (str(fixture_dir / "models")
                                           if use_memory_group and smoke is None else "")
+        if supervised:
+            prepared["deadline"] = time.monotonic() + 20
+            (fixture_dir / "prepared.json").write_text(json.dumps(prepared), encoding="ascii")
         with subprocess.Popen(command + [str(port), str(Path(__file__).resolve().parents[1]),
                                              expected_runtime_sha256, str(os.getpid()),
                                              str(group.path) if group is not None else "",
                                              str(fixture_dir) if fixture_dir is not None else "", fixture_pin]
-                              + (list(smoke) if smoke is not None else []),
+                              + (list(smoke) if smoke is not None else ["--supervised"] if supervised else []),
                               stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, stderr=None, text=False,
                               pass_fds=(listener.fileno(),)) as child:
             try:
-                require(bool(select.select([child.stdout], [], [], 80 if smoke is not None else 10)[0]),
+                require(bool(select.select([child.stdout], [], [], 80 if smoke is not None else 25 if supervised else 10)[0]),
                         "namespace child did not report readiness")
                 fields = child.stdout.readline(128).split()
                 require(len(fields) == 6 and all(x.isdigit() for x in fields),
@@ -795,7 +818,9 @@ with subprocess.Popen(
     print("ATLAS_NATIVE_NETNS_RESTRICTED_SNAPSHOT: loopback only, zero capabilities, no-new-privs; offline unverified")
     print("ATLAS_NATIVE_NETNS_DESCENDANT_OBSERVED: same namespace, restrictions, cleanup; offline unverified")
     print("ATLAS_NATIVE_NETNS_HOST_SOCKET_REJECTED: no socket descriptors, host listener unreachable; offline unverified")
-    if smoke is None:
+    if supervised:
+        print("ATLAS_NATIVE_SUPERVISED_ELF_HTTP: five pipeline cases passed; fixed synthetic response, no model")
+    elif smoke is None:
         print("ATLAS_NATIVE_NETNS_HTTP_OBSERVED: real loopback wire reader, synthetic version response; offline unverified")
         print("ATLAS_NATIVE_NETNS_PINNED_HTTP_OBSERVED: fixture executable pin and TCP descriptor sampled; offline unverified")
         print("ATLAS_NATIVE_NETNS_BRACKETED_HTTP_OBSERVED: namespace sampled before and after version exchange; offline unverified")

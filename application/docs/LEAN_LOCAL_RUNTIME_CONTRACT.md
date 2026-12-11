@@ -518,3 +518,48 @@ izolację i obserwację. Produkcyjny nadzorca nadal wymaga zewnętrznego
 właściciela cyklu życia przed dopuszczeniem uruchomienia. Model/inferencja,
 adapter/API i uprawnienia pozostają niewłączone; niezależny odbiór pending,
 execution_allowed=false, certificate=false.
+
+
+## Spójna próba ELF/HTTP — integracja CI, 11.12.2026
+
+`scripts/lean_supervised_exec_fixture.py` łączy istniejące elementy w stałej
+próbie CI. `lean_native_netns_ci.py --supervised` przygotowuje syntetyczny
+magazyn i źródło, niezależne piny ELF/manifestu/bibliotek oraz termin monotoniczny
+przed startem przestrzeni izolowanej. Uprzywilejowana część tworzy prywatne
+montowania i namespace sieci z samym loopback; magazyn, ELF i /usr/lib są
+montowane tylko do odczytu. Po setpriv kontroler i jego dzieci mają niezerowy
+UID/GID, puste grupy dodatkowe, zerowe capabilities i NoNewPrivs=1. Nie zmieniamy
+montowań hosta: propagacja jest prywatna. Zaufane checkout, systemd/procfs,
+binarki narzędzi i wyłączność zapisów nadal stanowią warunki próby.
+
+Kontroler pozostaje poza prywatną grupą runtime. Dziecko trafia do nowej
+ProcessGroup (512 MiB/CPU1/pids128) i wykonuje deskryptorowy exec_pinned_ollama
+z tym samym limitem oraz terminem, który następnie otrzymuje supervise_response.
+Gotowość ELF jest czytana nieblokująco i w ograniczonym rozmiarze. Połączenie TCP
+oraz pidfd należą do konkretnego nowo uruchomionego procesu. Obserwator rzeczywiście
+sprawdza źródło, magazyn i jego ścieżkę, pliki wykonywalnych mapowań na montowaniach
+ro, namespace, RAM/CPU/pids i członków cgroup, gniazdo peer oraz protokół przed/po
+wymianie. Żadna z tych kontroli nie jest atrapą. Jedynie serwer, bajty magazynu,
+źródło i odpowiedź są stałymi danymi testowymi: ELF nie ładuje modelu.
+
+Pięć scenariuszy: dodatni, błędny pin ELF, niezgodny limit zadań, zmieniony pin
+wejścia i brak odpowiedzi do terminu. Pierwsze dwie odmowy startu wymagają
+zakończenia launchera z kodem 23 przed sprzątaniem; pozostałe obejmuje istniejący
+nadzorca. Każdy scenariusz wymaga usunięcia swojej grupy oraz zebrania własnego
+procesu. Dodatni wynik jest tylko niezaufanym tekstem po sprzątaniu; w odmowach
+tekst musi być None, execution_allowed=false i certificate=false.
+
+Przygotowany termin 20 s obejmuje start namespace i całą serię pięciu krótkich
+prób, bez restartu pomiędzy exec a HTTP. Ostatni scenariusz ma dodatkowo wcześniej
+ustalony krótszy termin 0,8 s wspólny dla jego startu i obserwacji. Osobne budżety
+sprzątania istniejącego nadzorcy pozostają jawne. Otaczająca całą suitę delegacji
+usługa CI ma Type=exec, ExitType=main, Restart=no, KillMode=control-group,
+TimeoutStopSec=1, SendSIGKILL=yes i RuntimeMaxSec=120; ten limit obejmuje także
+inne próby tego zadania, nie nadaje dodatkowego czasu ani prawa do późnego tekstu.
+Odrębne trzy testy utraty głównego kontrolera nadal weryfikują zewnętrzny systemd.
+
+To spójny prototyp wykonawczy w CI, nadal nie produkcyjny launcher ani API.
+Nie potwierdza rzeczywistego modelu, licencji, autorstwa odpowiedzi lub pełnej
+izolacji dowolnego wrogiego procesu. Zgodność semantyczna szkicu, prawdziwy Lean
+oraz niezależny odbiór pozostają odrębne. Włączenie modelu, adaptera i uprawnień
+nadal zablokowane; execution_allowed=false, certificate=false.
