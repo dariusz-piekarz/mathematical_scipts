@@ -909,3 +909,6 @@ Sekcje 5–6, 6/6 dowodów w partii, narastająco 14/14. R3: bez nowych defektó
 
 ### 11.12.2026 — AZ1-27, pierwsza stabilizacja, partia 1/3 (z naprawą)
 Sekcje 1–3, sześć dowodów odczytanych; GT-12 potwierdza kierunek zwartość ⇒ zwartość ciągowa, odwrotny kierunek uzupełniono w istniejącym dowodzie bez nowego twierdzenia. Cztery zamiany, punktowa rewalidacja; czysty odczyt zmienionych jednostek jeszcze otwarty, runda 0/2. Narastająco 1615 wierszy, 25 etykiet zachowanych. Raport audits/complex_analysis_i/2026-12-11-AZ1-27-stabilization-1-01.md. Następnie czysty odczyt zmienionych jednostek 1–2 i pierwsza stabilizacja sekcji 4. Bez aktywacji, CI/PDF, nowych przykładów i ITER6.
+
+### 11.12.2026 — AZ1-27, pierwsza stabilizacja, partia 2/3
+Czysta rewalidacja zmienionych jednostek 1–2; niezależny odczyt sekcji 4 (2 dowody). R3/S3 bez nowych defektów, źródło niezmienione (36f80c73dc9607692892084528bd825f78ac022e), sekcji 3 nie powtarzano. Pierwsza stabilizacja 2/3 partii, 8/14 dowodów, 935/1615 wierszy; pełne rundy 0/2. 14/14 celów kwalifikowanych sekcji 4 potwierdzonych statycznie. Raport audits/complex_analysis_i/2026-12-11-AZ1-27-stabilization-1-02.md. Następnie sekcje 5–6, sześć dowodów. Bez aktywacji, CI/PDF i ITER6.
