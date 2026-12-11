@@ -32,7 +32,7 @@ Plan globalny określa zakresy, priorytety i właścicieli tematyki, a nie bież
 | P2 | Rozdzielenie DG na geometrię i topologię różniczkową; następnie osobne specjalizacje wymiaru 4 | mapa etykiet, audyt pokrycia DG/AT/GT/RRC |
 | P2 | Algebra przemienna i nieprzemienna; geometria różniczkowa orbifoldów (szczególnie ważna dla użytkownika) | po inwentaryzacji AA/ALG/CAT/DG/GT; ustalić kolejność zależności |
 | P2 | GLR, GM, podstawy GSK i gładkiej teorii osobliwości | po właściwych podstawach AA/LA/TO/ME/DG/TD; audyt materiału do migracji |
-| P3 | TG3, zaawansowana GSK i OS, GAZ I–III, GNP, DG4/TD4 | po odpowiednich podstawach, z osobnymi modułami bez cykli zależności |
+| P3 | TG3, zaawansowana GSK i OS, GAZ I–II, GNP, DG4/TD4 | po odpowiednich podstawach, z osobnymi modułami bez cykli zależności |
 
 P0 w wątku AM ma ścisłą kolejność AM II → AM I → RTPC. FSG i inne rozpoczęte wątki mogą być prowadzone osobno pod warunkiem bezpiecznej koordynacji i braku utraty zależności. Nie włączać automatyzacji tym planem.
 
@@ -571,7 +571,7 @@ Użytkownik zatwierdził geometrię symplektyczną i kontaktową, grupy Liego i 
 | Operatory i widmo | AF | RRC, DT, FSG, DG4 |
 | Planimetria, stereometria, klasyczne twierdzenia, geometrie modelowe, rzutowe i program Kleina | GK | AM I/II, LA, DG, ALG, AZ, PA |
 | Analiza holomorficzna | AZ I (jedna zmienna), AZ II (powierzchnie Riemanna), AZ III (wiele zmiennych) | GAZ, ALG, AF |
-| Geometria przestrzeni analitycznych | GAZ I–III | AZ, ALG, AT |
+| Geometria przestrzeni analitycznych | GAZ I–II | AZ, ALG, AT |
 | ODE i układy dynamiczne | RZUD | DG, FSG, RRC, RP3 |
 | Geometria różniczkowa ogólna i czterowymiarowa | DG, DG4 | TD, TD4, RRC |
 | Topologia różniczkowa ogólna i czterowymiarowa | TD, TD4 | AT, GT, DG |
@@ -627,7 +627,7 @@ Indeks JSON zawiera wszystkie aktywne pliki z blobami w migawce i ścieżki rapo
 - [ ] RTPC: mapa źródło–cel–etykiety, rejestracja i audyty migracji AM I, AF, AM II, ME.
 - [ ] FSG: sprawdzić aktualność kandydata i migrację AF14–15 bez zerwania AM II.
 - [ ] Uzupełnić rejestr per rozdział dla wszystkich książek, poczynając od aktywnych wątków; wykorzystać już wykonane audyty.
-- [ ] Przygotować mapy pokrycia i zależności AZ I–III, GK, RZUD, GAZ I–III, AN i PA; nie tworzyć pustych skryptów.
+- [ ] Przygotować mapy pokrycia i zależności AZ I–III, GK, RZUD, GAZ I–II, AN i PA; nie tworzyć pustych skryptów.
 - [ ] Przygotować szczegółową mapę rozdzielenia DG/TD/DG4/TD4, z inwentaryzacją GT/AT/RRC i audytów źródłowych.
 - [ ] AF: teoria operatorów i ALG: pogłębienie geometrii algebraicznej — audyty pokrycia i kolejność rozwoju.
 - [ ] AP/ANP: audyt pokrycia AA/ALG/CAT, mapa kanonicznych etykiet i program samodzielnych skryptów.

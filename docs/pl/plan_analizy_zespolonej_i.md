@@ -954,3 +954,7 @@ Nieaktywny szkic drafts/pl/complex_analysis_i/28-twierdzenie-riemanna-o-odwzorow
 
 ### 11.12.2026 — AZ1-28, tworzenie sekcji 4–5 i domknięcie szkicu
 886 wierszy, 5/5 sekcji, 10 dowodów formalnych, 19 etykiet, 11 lokalnych i 21 kwalifikowanych wystąpień (15 różnych celów), dziewięć zależności, statyczna kontrola środowisk i celów bez rozbieżności. Sekcje 1–3 bez zmian merytorycznych. Bloch z jawną stałą 1/32, Landau jako konsekwencja, rozróżnienie gałęzi odwrotnej i zawierania dysku, definicje stałych i nierówność 1/32<=B<=L<=1. Raport audits/complex_analysis_i/2026-12-11-AZ1-28-writing-02.md. Bez nowych formalnych przykładów, aktywacji, formalnych awansów, CI/PDF i ITER6. Następnie audyt naprawczy R3/S3 sekcji 1–3 (6 dowodów), potem sekcji 4–5.
+
+
+### 11.12.2026 — AZ1-28, audyt naprawczy 1/2
+Sekcje 1–3, 454 wiersze źródła wejściowego fca2ae3fc2eda54fd50032d188012133d7fac835, 6/10 dowodów; R3 bez stwierdzonych defektów, poprawiono S3 w sześciu grupach jednostek (wstęp, biholomorfizm, niepustość, ekstremum, jednoznaczność, kryteria). 922 wierszy po naprawie, 19 etykiet, 11 lokalnych i 21 kwalifikowanych wystąpień zachowanych; 13/13 różnych celów w audytowanej partii sprawdzonych na 8 zgodnych zależnościach. Sekcje 4–5 identyczne. Raport audits/complex_analysis_i/2026-12-11-AZ1-28-repair-01.md. Przywrócono trzy omyłkowe zapisy GAZ I–III do GAZ I–II w planie globalnym, bez zmian decyzji AZ I–III i ITER6. Nie zaliczono czystej stabilizacji ani formalnego DK-01. Następnie audyt naprawczy sekcji 4–5 (4 dowody i tekst ciągły).
