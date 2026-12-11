@@ -246,7 +246,7 @@ class TopologyChapterElevenTwelveAudit(unittest.TestCase):
 
     def test_klein_bottle_twisted_monodromy_and_extensions(self):
         ch = self.text["12"]
-        self.assertIn(r"E^2_{0,1}=\Z/2", ch)
+        self.assertIn(r"E^2_{0,1}\cong\Z/2", ch)
         self.assertIn(r"H_1(K;\Z)\cong\Z\oplus\Z/2", ch)
         # Circle with degree -1 transport has cellular boundary (-1)-1=-2.
         transport = -1
@@ -282,8 +282,11 @@ class TopologyChapterElevenTwelveAudit(unittest.TestCase):
 
     def test_transgression_starts_at_positive_degree(self):
         ch = self.text["12"]
-        self.assertIn(r"Niech $q\ge1$ i niech $u\in E_2^{0,q}$", ch)
-        self.assertIn(r"$d_2,\ldots,d_q$", ch)
+        self.assertIn(r"$q\ge1$ będzie liczbą całkowitą", ch)
+        self.assertIn(r"$u\in E_2^{0,q}$", ch)
+        self.assertIn(r"dla każdego $2\le r\le q$", ch)
+        self.assertIn(r"$d_r:E_r^{0,q}\to E_r^{r,q-r+1}$", ch)
+        self.assertIn("Dla $q=1$ warunek jest pusty", ch)
         self.assertIn(r"$d_{q+1}u\in E_{q+1}^{q+1,0}$", ch)
         for q in range(1, 10):
             # Transgression d_{q+1} has cohomological bidegree
