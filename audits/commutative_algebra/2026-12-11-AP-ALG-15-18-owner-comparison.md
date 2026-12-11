@@ -23,7 +23,7 @@ Rejestry: catalog/example_detail_audit.json, global_detail_audit.json i audit_re
 | AP-13 | ALG-16: Veronese i generowanie, nasycenie jednorodne, funkcja/szereg/wielomian Hilberta, addytywność, filtracja jednorodna pierwsza, jednorodna normalizacja (291,363,435,667–792,994–1024,1177–1226) | Formalny szereg Laurenta, skończenie generowane stopniowane moduły nad standardowo stopniowanym pierścieniem wielomianów, przesunięcia stopni. Filtracja wymaga algebraicznego kryterium pierwszości jednorodnej z dowodu ga:lem:proj-homogeneous-prime-chart, wydzielić pomocniczy argument bez Proj. Jednorodna normalizacja nad nieskończonym k daje parametry w stopniu 1 również przy dzielnikach zera; nie zastępuje jej ogólna AA-22 ani liniowa wersja ALG-04 dla dziedzin. |
 | AP-14 | ALG-17: gr, generowanie i lokalizacja gr, Rees, Artin–Rees, zgodność filtracji podmodułu, Krull intersection, rząd i dziedzinowość gr; ALG-18: D_I(A), włókna i lokalizacja | AP-09 dostarcza edim i generatory, AP-03 noetherowskość, AP-04 Nakayama. Dodatkowa krawędź AP-06→AP-14: płaskość rozszerzonej Reesa nad k[t] używa kryterium PID. Nie mylić zwykłej Reesa z rozszerzoną, t=0 i t≠0; zachować izomorfizmy oraz skończoność typu przy podanych założeniach. |
 | AP-15 | Uzupełnienia adyczne | Z czterech źródeł nie wynika pełny kurs uzupełnień; Artin–Rees to podstawa, nie automatyczny odbiór AP-15. Bez nowego materiału na tym etapie. |
-| AP-16 | ALG-17: Hilbert–Samuel, ograniczenie wymiaru, parametry, ograniczenie liczby generatorów m-prymarnego, wymiar i wysokość (559–940, z wyłączeniem lematów AP-10) | Zachować konwencję H_M(n)=długość M/m^n M, n≥1; argument sumowania wielomianu Hilberta i długości. Dowód wysokości po Hilbercie–Samuelu, nie w AP-09. Wykorzystuje AP-13/14/10, wysokość lokalną z AA-23/AP-09. |
+| AP-16 | ALG-17: Hilbert–Samuel, ograniczenie wymiaru, parametry, ograniczenie liczby generatorów m-prymarnego, wymiar i wysokość (559–940, z wyłączeniem lematów AP-10; przykład 151–191) | Zachować konwencję H_M(n)=długość M/m^n M, n≥0 (H_M(0)=0); argument sumowania wielomianu Hilberta i długości. Dowód wysokości po Hilbercie–Samuelu, nie w AP-09. Wykorzystuje AP-13/14/10, wysokość lokalną z AA-23/AP-09. |
 | AP-17 | ALG-15: normalność lokalna, normalna lokalna dziedzina dim 1→DVR, przecięcie lokalizacji wysokości 1, podwójne sprzężenie modułu ułamkowego | Pierwszy wynik ma dodatkowy wniosek o schemacie, zostawić w ALG; twierdzenie DVR korzysta z tw:dvr ALG-04 (AP-17). Przecięcie wysokości 1 ma samodzielny dowód bez Serre'a; zachować, w tym pustą rodzinę. Podwójne sprzężenie M^{∨∨} wewnątrz Frac(A), M niezerowy skończenie generowany podmoduł, używa obu twierdzeń. Nie przenosić całej teorii snopów ułamkowych, klas dywizorów ani Picarda. Pełny zakres Dedekinda do dalszej inwentaryzacji. |
 | AP-18 | ALG-17: regularność przez gr, iloraz regularny, regularne parametry, regularność⇔DVR, ciągi regularne i Koszul (950–1256,2300–2654); ALG-18: filtrowana iniektywność, colon, gr_I i Sym dla ciągu regularnego (1089–1244) | Regularność dim 1 nie zakłada dziedzinowości, korzysta z gr i AP-17. Koszul: różniczka i znaki, rozszerzenie o element, dokładność dodatnich homologii iff regularność przy lokalnym noetherowskim A, niezerowym skończenie generowanym M i elementach m; samodualność, permutacje. gr_I wynik dla ciągu regularnego zachowuje pełny argument indukcji i przypadek e=0; nie odsyłać wstecz z AP-14 do AP-18. |
 | AP-19 | ALG-17: głębokość przez Ext, spadek wymiaru, CM, parametry modułu, lokalizacja (1562–2288) | AP-10 (Ass i nośnik), AP-16 (wymiar i parametry), AP-18 (regularność). Zachować niezerowy skończenie generowany moduł nad niezerowym lokalnym noetherowskim A, dowody lokalizacyjne i maksymalną długość ciągów regularnych. CAT-24 jako interfejs Ext. |
@@ -185,8 +185,8 @@ Etykiety rozdziałów i sekcji pozostają historycznie w ALG do uzgodnienia zasi
 | 17 | 71 | `ga:def:local-associated-graded` | AP-14 |
 | 17 | 89 | `ga:thm:local-graded-surjection` | AP-14 |
 | 17 | 120 | `ga:lem:local-graded-localization` | AP-14 |
-| 17 | 151 | `ga:ex:local-affine-regular` | ALG-17 |
-| 17 | 192 | `ga:ex:local-node-and-dual-numbers` | ALG-17 |
+| 17 | 151 | `ga:ex:local-affine-regular` | AP-16 |
+| 17 | 192 | `ga:ex:local-node-and-dual-numbers` | AP-14 |
 | 17 | 240 | `ga:sec:local-artin-rees` | ALG-17 |
 | 17 | 248 | `ga:def:local-rees` | AP-14 |
 | 17 | 267 | `ga:lem:local-rees-finite` | AP-14 |
@@ -296,7 +296,7 @@ Etykiety rozdziałów i sekcji pozostają historycznie w ALG do uzgodnienia zasi
 | 17 | 4506 | `ga:sec:local-strict-hierarchy` | ALG-17 |
 | 17 | 4518 | `ga:lem:local-ci-quadratic-bound` | AP-20 |
 | 17 | 4599 | `ga:ex:local-gorenstein-not-ci` | AP-21 |
-| 17 | 4674 | `ga:ex:local-hilbert-samuel-examples` | AP-16 |
+| 17 | 4674 | `ga:ex:local-hilbert-samuel-examples` | AP-21 |
 | 17 | 4719 | `ga:sec:local-algebra-summary` | ALG-17 |
 | 18 | 2 | `ga:ch:flat-families-deformations` | ALG-18 |
 | 18 | 5 | `ga:sec:family-flat-introduction` | ALG-18 |
@@ -379,4 +379,8 @@ Ekstrakcja leksykalna odsyłaczy z etykietowanych tez i bezpośrednio następuj�
 | ga:ex:local-hilbert-samuel-examples | AP-16 | ga:ex:local-node-and-dual-numbers | ALG-17 |
 | ga:ex:local-hilbert-samuel-examples | AP-16 | ga:thm:local-regular-graded | AP-18 |
 
-Każdą taką krawędź rozliczyć przed migracją; w szczególności kryterium jednorodnej pierwszości wydzielić z dowodu mapy Proj, a pozostałe krawędzie do zastosowań geometrycznych rozróżnić jako lekturę lub rzeczywistą przesłankę. Kontrola liczbowa: 327 unikatowych etykiet, 126 kandydatów AP, 201 pozostaje w ALG na etapie projektowym. Bez nadania statusów, bez uruchamiania testów. Następnie dokładne granice bloków ALG-00/01/04 i ALG-15–18, wszystkie odsyłacze/aliasy oraz interfejsy ALG-03/12/22; uzgodnienie właścicieli przed wykonaniem migracji. Uzupełnić krawędź AP-06→AP-14 i AP-10→AP-16 oraz AP-09→AP-14 w projekcie v2, bez zmiany kolejności numeracji.
+Każdą taką krawędź rozliczyć przed migracją; w szczególności kryterium jednorodnej pierwszości wydzielić z dowodu mapy Proj, a pozostałe krawędzie do zastosowań geometrycznych rozróżnić jako lekturę lub rzeczywistą przesłankę. Kontrola liczbowa po korekcie przykładów: 327 unikatowych etykiet, 128 kandydatów AP, 199 pozostaje w ALG na etapie projektowym. Bez nadania statusów, bez uruchamiania testów. Następnie dokładne granice bloków ALG-00/01/04 i ALG-15–18, wszystkie odsyłacze/aliasy oraz interfejsy ALG-03/12/22; uzgodnienie właścicieli przed wykonaniem migracji. Uzupełnić krawędź AP-06→AP-14 i AP-10→AP-16 oraz AP-09→AP-14 w projekcie v2, bez zmiany kolejności numeracji.
+
+### Uzupełnienie po odczycie przykładów
+
+Powyższa tabela krawędzi jest migawką pierwszej klasyfikacji (7 trafień). Po pełnym odczycie przykładów ALG-17 w.151–239 i 4674–4717 skorygowano trzy cele w tabeli etykiet: przykład lokalizacji wielomianowej do AP-16 (używa twierdzenia Hilberta–Samuela o wymiarze), węzeł i liczby dualne do AP-14 (obliczenie gr i edim; zachować kontekst geometryczny w ALG), zbiorczy przykład Hilberta–Samuela do AP-21, ponieważ używa regularności z AP-18 i pierścienia D z bezpośrednio poprzedzającego przykładu Gorensteina niebędącego CI. Nie przenosić ostatniego przykładu jako całości do AP-16 bez zmiany jego zależności. Wstępne siedem krawędzi: po tych korektach pozostają trzy jawne przypadki do rozliczenia (filtracja pierwsza→algebraiczny składnik map Proj, przykład hiperpłaszczyzny→przykład Veronese'a, kontrprzykład Serre'a→przykład normalizacji ostrza). Dodatkowo odsyłacz węzła do sekcji ALG-16 dotyczy definicji standardowego stopniowania: przy migracji kierować do AP-13, nie usuwać sekcji ALG. Definicja H_M(n) obejmuje n=0 i H_M(0)=0. Bilans końcowy 128 AP i 199 ALG; zakres nadal projektowy.
