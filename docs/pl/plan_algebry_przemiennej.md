@@ -76,4 +76,6 @@ Dodatkowe tematy (m.in. płaskość wierna i zejście, wymiar rzutowy, twierdzen
 5. Odbiór lokalny oraz CI/PDF AP, AA, odpowiednich tomów ALG i zależności DA; sprawdzić resolver, graf, eksport i czytnik. Bez globalnego PASS aplikacji dopóki wcześniejsze regresje AT/ALG/LA pozostają nierozliczone.
 6. Rozwój AP, w tym pełny dowód ogólnego Buchbergera, po zatwierdzeniu zakresu i uzyskaniu odpowiedniej własności.
 
-**Stan:** 0 aktywnych rozdziałów AP; nie utworzono mastera, manifestu, aliasów ani statusów. Plan jest propozycją struktury, nie decyzją o usunięciu materiału. Następny krok: szczegółowa mapa jednostek AA-09–14 / ALG-00/04 z porównaniem rzeczywistych dowodów i etykiet. 
+**Stan:** 0 aktywnych rozdziałów AP; nie utworzono mastera, manifestu, aliasów ani statusów. Plan jest propozycją struktury, nie decyzją o usunięciu materiału. Następny krok: szczegółowa mapa jednostek AA-09–14 / ALG-00/04 z porównaniem rzeczywistych dowodów i etykiet.
+
+AP — [inwentaryzacja jednostek, partia 01](../../audits/commutative_algebra/2026-12-11-AP-inventory-01.md): 8/8 rozdziałów pierwszej grupy odczytanych strukturalnie, 465 wystąpień środowisk formalnych. Porównano wskazane tezy i fragmenty dowodów; rozdzielono ogólną arytmetykę AA, czystą AP i zastosowania ALG. Szczególne wyniki ALG-04 (dokładność lokalizacji, płaskość, dokładny kompleks lokalizacji) nie mogą zniknąć przy deduplikacji. Pełna mapa wszystkich dowodów, archiwa i odsyłacze pozostają otwarte. Bez aktywacji i zmian źródeł. Następnie AA-16–24 / ALG-01/16–18. AP-owner.
