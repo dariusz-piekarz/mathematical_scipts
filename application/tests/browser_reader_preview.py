@@ -26,7 +26,9 @@ with sync_playwright() as pw:
         ('DA-03', 'Postać Liouville', ('eq:liouville',)),
         ('DA-04', 'Kryteria', ('eq:hyperexp', 'eq:elliptic-liouville')),
     ):
-        page.evaluate("code => openModule(code)", module)
+        # Long chapters may truncate the default preview before a historical label.
+        # Exercise the actual full-source reader route rather than relaxing the check.
+        page.evaluate("code => openModule(code, true)", module)
         reader = page.locator('#simplified')
         reader.locator('h2').filter(has_text='Liouville' if module == 'DA-03' else title).wait_for(timeout=60000)
         raw = page.locator('#latexSource').text_content()
