@@ -643,3 +643,38 @@ Przed scaleniem wykonać inwentaryzację jednostek obu skryptów, porównać hip
 - Partia AM2-37–40, część druga (39–40): [raport diagnostyczny](../../audits/mathematical_analysis_ii/2026-12-11-AM2-39-40-R3-S3-diagnostic.md), odczyt 1–1606 i 1–1985 (tekst matematyczny i podpisy, bez wykonania grafiki/listingów), 141 jednostek, 131 zgłoszeń (129 tylko S3, 2 R3+S3). Bloby zgodne z rejestrami, zachowane wcześniejsze odbiory 31 dowodów i 29 przykładów, E0 i DG-01 in_progress. R3: fragment paraboloidy nad domkniętym kwadratem traktować jako borelowski fragment gładkiego wykresu; jawne 1≤k≤n w sumowaniu po fragmentach. Partia 10/10 zakończona: 233 jednostek, 217 zgłoszeń (214 tylko S3, 3 R3+S3). Kampania łącznie 1479 jednostek, 1377 zgłoszeń (1356 tylko S3, 21 R3+S3), diagnostyczny odczyt tekstu 40/40, 10/10 partii, naprawy 0/1377, rewalidacja 0/1377. Następnie uzgodnienie raportów i aktualnych blobów oraz naprawy od AM2-01, po poprawkach jeden lokalny odczyt wcześniej odebranych jednostek. Bez zmian TeX, statusów, CI/PDF/WebGL; scalenie DG-10/11 na etapie napraw AM2-38–40 z zachowaniem euklidesowych specjalizacji, Reynoldsa, naroży i składania.
 
 - Uzgodnienie diagnostyki: 18 raportów, 40/40 zgodnych blobów, 1479 jednostek, 1377 zgłoszeń (1356 tylko S3, 21 R3+S3), bez rozbieżności liczników. Rozpoczęto naprawy AM2-01: [raport](../../audits/mathematical_analysis_ii/2026-12-11-AM2-01-R3-S3-repair.md), 41 zmian w 13 zgłoszonych zakresach, 13/1377 zgłoszeń z poprawką, 0/1377 po lokalnej rewalidacji, 0/40 rozdziałów po odbiorze. Zachowane etykiety, odsyłacze, środowiska i kod; nie zmieniono historycznych rejestrów przed rewalidacją. Następnie jeden lokalny odczyt AM2-01 i naprawy AM2-02–04. CI/PDF i resolver otwarte.
+
+### DK-01 — punkt wznowienia po naprawach AM2-01–04
+
+Właściciel: AM2-DK01-R3S3-2026-12-11. Diagnostyka 40/40 rozdziałów, 1479 jednostek, 1377 zgłoszeń (1356 wyłącznie S3, 21 R3+S3). Naprawy obejmują 58/1377 zgłoszeń, w tym 45 nowych w AM2-02–04. Lokalna rewalidacja AM2-01: 13/13 zgłoszonych zakresów po poprawce. Podstawą zachowania wcześniejszych odbiorów jest raport [uzgodnienia DG-01/E3](../../audits/mathematical_analysis_ii/AM2-01-04-uzgodnienie-DG01-E3-2026-12-04.md), blob bd304da76dd09a31473c05312378e4dad1ff00ab. Nie powtarzano stabilizacji 2+1 ani 1+1.
+
+AM2-01: pojedynczy lokalny odczyt zmienionych sformułowań i odpowiednich argumentów wykazał potrzebę jawnego rozróżnienia norm w dowodzie gęstości c00 w l^p oraz c0. Poprawkę zapisano i odczytano ponownie tylko zmieniony fragment. Lokalnie potwierdzono poprawność R3 i S3 w 13 zakresach zgłoszonych w raporcie (numeracja źródła diagnostycznego):
+
+| Zakres | R3 lokalnie | S3 lokalnie |
+|---|---|---|
+| 19–134 | potwierdzone | potwierdzone |
+| 135–159 | potwierdzone | potwierdzone |
+| 160–183 | potwierdzone | potwierdzone |
+| 184–228 | potwierdzone | potwierdzone |
+| 229–295 | potwierdzone | potwierdzone |
+| 296–314 | potwierdzone | potwierdzone |
+| 315–346 | potwierdzone | potwierdzone |
+| 347–364 | potwierdzone | potwierdzone |
+| 365–377 | potwierdzone | potwierdzone |
+| 378–415 | potwierdzone | potwierdzone |
+| 416–515 | potwierdzone | potwierdzone |
+| 533–570 | potwierdzone | potwierdzone |
+| 571–601 | potwierdzone | potwierdzone |
+
+Nie jest to formalny odbiór rozdziału: aktualne zależności globalne, rejestry i odbiór techniczny pozostają otwarte.
+
+| Rozdział | Zgłoszenia z poprawką | Rewalidacja lokalna | Blob diagnostyczny | Blob po poprawkach | Commit źródła |
+|---|---:|---:|---|---|---|
+| AM2-01 | 13 | 13 | 49f21b748fe650e4df659601e251e245fd9b34f0 | d59f49a4be995e49ad0414898c1f0ba57d5d4f52 | e40f2b0671520d7db0c4ee4ca4aae6c4744c7a2c |
+| AM2-02 | 16 | 0 | 6dd441091f169d0a96ffa7237ef4f3e580a1b808 | 300abf83c031054401bc08ff240e602d893a6c06 | f9851f455671abb9fde3147a094a596b64a9301e |
+| AM2-03 | 10 | 0 | 60fd9ab5505de4acd282339162a7d667c006c661 | 695315a1cc8f441f2f404a224037e8e7150b7795 | 69f129e4dca6a797a0963a49fe955cf6b36315fa |
+| AM2-04 | 19 | 0 | 89ebb85ee2412b17b88a2ced4891120d961584aa | 628df3174407eea672d98d287b2e269359526b05 | 2c103a416229a96d12329d9fbc02670853e6ded0 |
+
+Blob AM2-01 przed rewalidacją: 425cd4f0c042d9e30d23910b3090986247e579f0. W AM2-02 wykonano 41 lokalnych operacji redakcyjnych, w AM2-03 — 43, w AM2-04 — 69. Dotyczą odpowiednio typowania ciągów i szeregów, konstrukcji przestawień i mnożników oraz iloczynu Cauchy'ego (w szczególności oddzielenia dwuliniowości od ciągłości). Liczba operacji nie jest liczbą niezależnie odebranych zgłoszeń. Wszystkie 45 zgłoszeń w tych trzech rozdziałach oczekuje jednego lokalnego odczytu R3/S3. Porównanie blobów diagnostycznych z aktualnymi: listy label/ref/atlasref oraz begin/end identyczne; bloki TikZ/listingów/verbatim identyczne 4/4. Nie wykonano CI/PDF, resolvera ani kontroli WebGL. Nie zmieniono rejestrów centralnych i nie nadano formalnego PASS. Historyczne E3/DG-01 pozostają zachowane.
+
+Następnie: pojedyncza lokalna rewalidacja AM2-02–04 (45 zgłoszeń), aktualizacja odpowiednich wpisów rejestrów po uzyskaniu wymaganych dowodów i odbiór techniczny bloku; następnie naprawy AM2-05–08. Pozostałe nienaprawione zgłoszenia kampanii: 1319/1377.
