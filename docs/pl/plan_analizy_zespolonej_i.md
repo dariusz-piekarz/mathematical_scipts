@@ -936,3 +936,7 @@ Odrębny odczyt 6/6 sekcji, 14/14 dowodów, 1615/1615 wierszy na blobie 36f80c73
 
 ### 11.12.2026 — AZ1-27, atomowa aktywacja
 Aktywny dokładny blob 36f80c73dc9607692892084528bd825f78ac022e, ID AZ1-27, pozycja 21. 20 istniejących testów przejrzanych strukturalnie, dodano test 27 (blob 0652a71137c3e48c4a2c5ea897f2a61b877475e5), książka, katalog i cztery lokalne listy zgodne po 21 wpisów. Workflow rozszerzony o test, filtr, AUX i artefakt 21 rozdziałów, wszystkie wcześniejsze bramki zachowane. Raport audits/complex_analysis_i/2026-12-11-AZ1-27-activation-01.md. Bez formalnego awansu, zmian ITER6 i ponownego audytu matematycznego. Następnie odczyt faktycznego CI/PDF na dokładnym commicie aktywacji.
+
+
+### 11.12.2026 — AZ1-27, naprawa techniczna
+CI 48803285735: 21/21 testów i listingi success, kompilacja failure; pobrany i zweryfikowany artefakt 16532401011 bez PDF. Log: niezdefiniowane mathscr w w. 176. Dodano mathrsfs do książki i preambuły aplikacyjnej, źródło rozdziału niezmienione (36f80c73dc9607692892084528bd825f78ac022e); bez resetu 2+1. Raport audits/complex_analysis_i/2026-12-11-AZ1-27-technical-repair-01.md. Ponowny CI/PDF na commicie naprawczym, bez formalnych awansów i zmian ITER6.
