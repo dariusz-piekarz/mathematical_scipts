@@ -916,3 +916,7 @@ Blob a3121397084fcfb44b8e1d90e9cd866524802808 -> 70f1d108030156e192b5e74dc89c02a
 ## AT — DK-01, AT-13 sekcja 4 (11.12.2026)
 
 Blob 70f1d108030156e192b5e74dc89c02a5c4373e7e -> 64e3572752a0d04b2b4f9f97bc347fa52667a421; 39 grup doprecyzowań R3/S3, lokalna rewalidacja sekcji 4, historyczne E3/DG-01 zachowane. Pokrycie 951/2511 wierszy, 4/9 sekcji, globalnie 13/37. Raport: [sekcja 4](../../audits/algebraic_topology/2026-12-11-AT-13-DK01-section-04.md). Otwarte: sekcje 5–9, pełny resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-13 sekcja 5, partia 1 — ogólna konstrukcja EG i BG.
+
+## AT — DK-01, AT-13 sekcja 5, partia 1 (11.12.2026)
+
+Blob 64e3572752a0d04b2b4f9f97bc347fa52667a421 -> 3e76c92e8a67693d8f596cb91396d06fe55d68d1; 25 grup doprecyzowań R3/S3, lokalna rewalidacja modelu Milnora, historyczne E3/DG-01 zachowane. Pokrycie 1171/2612 wierszy, 4/9 pełnych sekcji i partia 1 sekcji 5, globalnie 13/37. Raport: [sekcja 5, partia 1](../../audits/algebraic_topology/2026-12-11-AT-13-DK01-section-05-part-01.md). Otwarte: dalsza sekcja 5, sekcje 6–9, pełny resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-13 sekcja 5, partia 2 — klasyfikacja numerowalnych wiązek głównych, kroki 1–4.
