@@ -16,6 +16,9 @@ import unittest
 # Suite-specific skips have to be covered by the separate native/pinned jobs.
 # Unknown test IDs or reasons are deliberately classified as 'unreviewed'.
 EXPECTED_SKIPS = (
+    ("tests.test_lean_local_supervisor.", "Linux supervisor requires fork, pidfd and no-follow", "posix_native"),
+    ("tests.test_lean_local_supervisor.NativeCgroupSupervisorTests.", "No delegated memory controller on this host", "host_cgroup"),
+    ("tests.test_lean_local_supervisor.NativeCgroupSupervisorTests.", "No delegated pids controller or task limit unavailable", "host_cgroup"),
     ("tests.test_lean_cgroup.LeanCgroupTests.test_native_task_limit_when_delegated", "No delegated pids controller or task limit unavailable", "host_cgroup"),
     ("tests.test_lean_local_runtime_maps.NativeRuntimeMapsTests.", "Linux executable maps require pidfd and no-follow", "posix_native"),
     ("tests.test_lean_local_inference_observer.NativeInferenceObserverTests.", "Linux inference observer requires pidfd and no-follow", "posix_native"),

@@ -421,3 +421,58 @@ To powiązanie limitu z próbkami przed startem, nie pełny nadzorca, twardy
 termin lub niezależny odbiór. Zaufany wywołujący musi wykluczyć zmianę
 konfiguracji i migracje po odczycie. Brak autoryzacji modelu/inferencji,
 adaptera/API i zmian execution_allowed/certificate.
+
+## Jednorazowy nadzór obserwacji i zakończenia grupy (11.12.2026)
+
+`lean_local_supervisor.supervise_response` nadzoruje jedną wymianę dla już
+przygotowanego i osobno autoryzowanego runtime. Nie uruchamia serwera/modelu,
+nie tworzy izolacji i nie jest wywoływany przez adapter lub API.
+Zaufany wywołujący przekazuje na wyłączność połączone gniazdo i prywatną
+`ProcessGroup` oraz słownik argumentów obserwacji. Ścieżka grupy wynika
+wyłącznie z przekazanego obiektu; nie można jej podmienić argumentem HTTP.
+Wymagany dedykowany jednowątkowy nadzorca Linux poza grupą runtime,
+zaufany procfs/montowanie i brak innych pisarzy/zarządców grupy.
+Sam tekst wejścia jest ograniczany przed fork zarówno liczbą znaków,
+jak i bajtów UTF-8. Pełną kopertę żądania nadal sprawdza istniejący protokół.
+
+Przed przejęciem grupy weryfikowane są platforma, jednowątkowość, ustawienie
+SO_LINGER i kanoniczna prywatna ścieżka pod punktem montowania cgroup.
+Grupa zawierająca nadzorcę lub będąca jego przodkiem jest odrzucana.
+Stan `cleanup_status=not_owned` oznacza, że własność nie została przejęta
+i dalsze sprzątanie pozostaje obowiązkiem wywołującego. Gniazdo jest zużywane
+i zamykane także przy odmowie; katalog i deskryptory namespace pozostają
+własnością wywołującego.
+
+Rodzic uruchamia przez fork stały proces obserwatora w odrębnej sesji.
+Proces ten zamyka inne odziedziczone deskryptory, kieruje stdio do /dev/null
+i wywołuje istniejący `observe_response`, zachowując wskazane deskryptory
+modelu, namespace oraz gniazdo. Nie przyjmuje dowolnego callbacku ani polecenia
+z zewnątrz. Wynik płynie ograniczonym kanałem (najwyżej 512 KiB, z marginesem
+na sekwencje ucieczki JSON), odczytywanym nieblokująco przez rodzica.
+PID obserwatora jest utrzymany przez pidfd; wynik wymaga EOF, zakończenia
+procesu z kodem 0 i potwierdzonego zebrania dziecka. Termin jest wspólny dla
+całej obserwacji i może jedynie skrócić limit profilu. Wynik zauważony dopiero
+po terminie jest odrzucany. Proces lub potomek trzymający kanał nie wydłuża
+czasu oczekiwania: rodzic kończy sesję i obserwatora przez SIGKILL.
+
+Po każdej przejętej próbie, także przy błędzie argumentów lub timeout,
+osobny stały proces sprzątania ponownie sprawdza tożsamość grupy i wywołuje
+istniejące `kill_and_remove`. Ma jawny odrębny budżet 2 s; odebranie/zebranie
+każdego dziecka ma dodatkowo co najwyżej 1 s. To czas sprzątania, nie ponowiona
+inferencja ani restart jej budżetu. Błąd, przekroczenie czasu, podmiana grupy
+lub niepotwierdzone zebranie dziecka oznaczają `cleanup_status=unconfirmed`
+i brak tekstu. Zakończenie nawet poprawnej obserwacji nie wystarcza do wyniku.
+
+Dopiero potwierdzone usunięcie grupy pozwala zwrócić ograniczony tekst
+UTF-8 ze statusem `untrusted_text_after_cleanup` i pinem żądania.
+Wynik obserwatora nie może nadać uprawnień lub certyfikacji. Próbki źródeł
+dotyczą chwili obserwacji; przed użyciem szkicu nadal obowiązuje sprawdzenie
+przypiętego źródła. Nie ma poświadczenia ciągłej izolacji, kodu prywatnej
+pamięci ani faktycznego załadowania modelu.
+
+Te ograniczenia dotyczą oczekiwania i zatrzymywania procesów w działającym
+nadzorcy; nie są gwarancją systemu czasu rzeczywistego. Planista jądra,
+operacje nieprzerywalne oraz awaria/SIGKILL samego nadzorcy wymagają zewnętrznego
+zarządcy cyklu życia. Wywołujący nadal odpowiada za uprawnienia, brak migracji,
+izolację, start runtime i niezależny odbiór. Model/inferencja i adapter/API
+pozostają niewłączone, execution_allowed=false, certificate=false.
