@@ -1014,3 +1014,7 @@ Odczyt sekcji 3–4, w. 499–840, sześć dowodów, 22 celowanych zastąpień S
 ### 11.12.2026 — AZ1-19, pierwsza stabilizacja
 
 Pełny czysty odczyt 933/933 wierszy, 14/14 dowodów i tekst ciągły na blobie e64f9d0384b4c5d2e0fa493a7ce65878dfd1c5e5. R3/S3 osobno PASS, bez nowych defektów i zmian TeX. 13/13 zależności zgodnych z raportami naprawczymi; wszystkie 25 celów kwalifikowanych istnieją jednoznacznie, 30 wystąpień; 17 lokalnych i 21 etykiet. Raport audits/complex_analysis_i/2026-12-11-AZ1-19-stabilization-01.md. Stabilizacja 1/2, sceptyczny odbiór otwarty. Bez aktywacji, formalnych awansów, produkcyjnego resolvera i CI szkicu. Następnie druga stabilizacja całego rozdziału.
+
+### 11.12.2026 — AZ1-19, druga stabilizacja
+
+Drugi odrębny czysty odczyt 933/933 wierszy, 14/14 dowodów, 24 grup jednostek na blobie e64f9d0384b4c5d2e0fa493a7ce65878dfd1c5e5. R3/S3 osobno PASS, bez nowych defektów i zmian TeX. 13/13 blobów zależności zgodnych z pierwszym odczytem, 25/25 celów kwalifikowanych i 30/30 wystąpień, 17/17 lokalnych, 21 etykiet. Brak bezpośrednich kwalifikowanych odsyłaczy zwrotnych AZ1-19 w 13 zależnościach. Raport audits/complex_analysis_i/2026-12-11-AZ1-19-stabilization-02.md. Stabilizacja 2/2; sceptyczny odbiór otwarty. Bez formalnych awansów, aktywacji, produkcyjnego resolvera, pełnych archiwów i CI szkicu. Następnie sceptyczny odbiór 2+1.
