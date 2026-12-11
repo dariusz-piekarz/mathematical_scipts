@@ -970,3 +970,7 @@ Odczyt 1008/1008 wierszy, 5/5 sekcji, 10/10 dowodów i jednostki tekstu ciągłe
 ### 11.12.2026 — AZ1-28, druga stabilizacja (2/2)
 
 Pełny odrębny odczyt 1008/1008 wierszy, 5/5 sekcji, 10/10 dowodów i tekst ciągły; R3/S3 bez nowych defektów, źródło 1516b28da26c519094a64e96ef1130849c5ddafc bez zmian. 19 etykiet, 11 lokalnych i 22 kwalifikowane wystąpienia (16 celów), 10/10 zgodnych blobów zależności. Lokalna stabilizacja matematyczna 2/2. Raport audits/complex_analysis_i/2026-12-11-AZ1-28-stabilization-02.md. Formalne DK-01/E3/DG-01, archiwa, aktualny ITER6, resolver wykonawczy i CI/PDF otwarte. Bez aktywacji. Następnie odrębny sceptyczny odbiór 2+1 całego AZ1-28.
+
+### 11.12.2026 — AZ1-28, sceptyczny odbiór 2+1
+
+Odrębny odczyt 5/5 sekcji, 10/10 dowodów, 1008/1008 wierszy i tekstu ciągłego, R3/S3 bez nowych defektów, źródło 1516b28da26c519094a64e96ef1130849c5ddafc bez zmian. Próby obalenia: nieograniczony obszar, stała granica, brzeg dysku, pominięte zero, wybór pierwiastka, punkty krytyczne, nieskończone i nieosiągnięte suprema. 10/10 zgodnych zależności, kontrola bezpośrednich odwołań do Riemanna i ponowny odczyt dowodu AZ1-07 potwierdzają niecykliczność argumentu. Lokalny odbiór 2+1 zakończony. Raport audits/complex_analysis_i/2026-12-11-AZ1-28-skeptical-01.md. Formalne DK-01/E3/DG-01, pełny skan archiwów, aktualny ITER6, resolver, CI/PDF i aktywacja otwarte. Następnie kontrola przedintegracyjna i właściciele wyników, bez ponawiania dowodów.
