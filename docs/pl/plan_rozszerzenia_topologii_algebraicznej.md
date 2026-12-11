@@ -844,3 +844,7 @@ Blob a37342844dbaa08b8f47cb3b02624b4ead5f3e0e -> 979d941e31483d70d0aeb459904d782
 ## AT — DK-01, AT-11 sekcja 9 (11.12.2026)
 
 Blob 979d941e31483d70d0aeb459904d782e2fec5c3f -> 9a1507aaf4b88108c1c78de6deb764b00cafcf18; 31 grup doprecyzowań R3/S3, lokalna rewalidacja sekcji 9, zachowane historyczne E3/DG-01. Pokrycie 3549/5240 wierszy, 9/13 sekcji, globalnie 11/37. Raport: [sekcja 9](../../audits/algebraic_topology/2026-12-11-AT-11-DK01-section-09.md). Otwarte: sekcje 10–13, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-11 sekcja 10 — klasy charakterystyczne.
+
+## AT — DK-01, AT-11 sekcja 10 (11.12.2026)
+
+Blob 9a1507aaf4b88108c1c78de6deb764b00cafcf18 -> ab80ef8fb04df53c463f8e293edb78e90577df8e; 34 grup doprecyzowań R3/S3, lokalna rewalidacja sekcji 10, zachowane historyczne E3/DG-01. Pokrycie 4196/5414 wierszy, 10/13 sekcji, globalnie 11/37. Raport: [sekcja 10](../../audits/algebraic_topology/2026-12-11-AT-11-DK01-section-10.md). Otwarte: sekcje 11–13, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-11 sekcja 11 — klasa Thoma i Eulera.
