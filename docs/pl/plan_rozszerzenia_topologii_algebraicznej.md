@@ -832,3 +832,7 @@ Blob 91f0b9cf67d4b8f424a2f739064dfd8824b1eec5 -> 579953770e188cdbb31e5684184b270
 ## AT — DK-01, AT-11 sekcje 5–6 (11.12.2026)
 
 Blob 579953770e188cdbb31e5684184b27063350e988 -> 1a6d2c6f79d492f8eca6590ab381babd596cafb0; 40 grup doprecyzowań R3/S3, lokalna rewalidacja sekcji 5–6, zachowane historyczne E3/DG-01. Pokrycie 2270/4707 wierszy, 6/13 sekcji, globalnie 11/37. Raport: [sekcje 5–6](../../audits/algebraic_topology/2026-12-11-AT-11-DK01-sections-05-06.md). Otwarte: sekcje 7–13, pełny resolver, skan archiwów, formalne uzgodnienie rejestrów i aktualne CI/PDF, walidatory wykonawcze. Następnie AT-11 sekcja 7 — dualność Poincarégo–Lefschetza.
+
+## AT — DK-01, AT-11 sekcja 7 (11.12.2026)
+
+Blob 1a6d2c6f79d492f8eca6590ab381babd596cafb0 -> a37342844dbaa08b8f47cb3b02624b4ead5f3e0e; 36 grup doprecyzowań R3/S3, lokalna rewalidacja sekcji 7, zachowane historyczne E3/DG-01. Pokrycie 2778/4949 wierszy, 7/13 sekcji, globalnie 11/37. Raport: [sekcja 7](../../audits/algebraic_topology/2026-12-11-AT-11-DK01-section-07.md). Otwarte: sekcje 8–13, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-11 sekcja 8 — dualność Aleksandra i kohomologia Čecha.
