@@ -920,3 +920,7 @@ Blob 70f1d108030156e192b5e74dc89c02a5c4373e7e -> 64e3572752a0d04b2b4f9f97bc347fa
 ## AT — DK-01, AT-13 sekcja 5, partia 1 (11.12.2026)
 
 Blob 64e3572752a0d04b2b4f9f97bc347fa52667a421 -> 3e76c92e8a67693d8f596cb91396d06fe55d68d1; 25 grup doprecyzowań R3/S3, lokalna rewalidacja modelu Milnora, historyczne E3/DG-01 zachowane. Pokrycie 1171/2612 wierszy, 4/9 pełnych sekcji i partia 1 sekcji 5, globalnie 13/37. Raport: [sekcja 5, partia 1](../../audits/algebraic_topology/2026-12-11-AT-13-DK01-section-05-part-01.md). Otwarte: dalsza sekcja 5, sekcje 6–9, pełny resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-13 sekcja 5, partia 2 — klasyfikacja numerowalnych wiązek głównych, kroki 1–4.
+
+## AT — DK-01, AT-13 sekcja 5, partia 2 (11.12.2026)
+
+Blob 3e76c92e8a67693d8f596cb91396d06fe55d68d1 -> 3c36c5b2f0e7b4cd6f529c593537e1f3d0830d32; lokalna rewalidacja twierdzenia o klasyfikacji i czterech kroków dowodu, historyczne E3/DG-01 zachowane. Pokrycie 1503/2773 wierszy, 4/9 pełnych sekcji i partie 1–2 sekcji 5, globalnie 13/37. Raport: [sekcja 5, partia 2](../../audits/algebraic_topology/2026-12-11-AT-13-DK01-section-05-part-02.md). Otwarte: dalsza sekcja 5, sekcje 6–9, pełny resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-13 sekcja 5, partia 3 — klasyfikacja wiązek wektorowych: redukcja grupy strukturalnej, modele Stiefela i Grassmanna.
