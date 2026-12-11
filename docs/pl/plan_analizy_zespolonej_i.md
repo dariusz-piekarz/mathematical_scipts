@@ -924,3 +924,7 @@ Sekcja 4, dwa dowody, 349 wierszy, narastająco 8/14 dowodów i 935/1615 wierszy
 
 ### 11.12.2026 — AZ1-27, druga stabilizacja 3/3 (rundy 2/2)
 Sekcje 5–6, 6 dowodów, 679 wierszy; czysty odczyt R3/S3, 10/10 celów kwalifikowanych w sześciu źródłach potwierdzonych. Druga stabilizacja 3/3, 14/14 dowodów, 1615/1615 wierszy. Cała runda bez zmian źródła (36f80c73dc9607692892084528bd825f78ac022e); lokalnie 2/2 rundy stabilizacyjne. Raport audits/complex_analysis_i/2026-12-11-AZ1-27-stabilization-2-03.md. Bez formalnych awansów, aktywacji, CI/PDF, nowych przykładów i ITER6. Następnie sceptyczny odbiór 2+1, potem kontrola przedintegracyjna.
+
+
+### 11.12.2026 — AZ1-27, sceptyczny odbiór 2+1
+Odrębny odczyt 6/6 sekcji, 14/14 dowodów, 1615/1615 wierszy na blobie 36f80c73dc9607692892084528bd825f78ac022e; R3/S3 bez nowych defektów, TeX niezmieniony. 25 etykiet, 27/27 lokalnych wystąpień, 28/28 różnych celów kwalifikowanych w 12 rozdziałach (46 wystąpień), bloby zgodne z raportami stabilizacji. Próby obalenia obejmowały granicę nieskończoną, bieguny wielokrotne, brak spójności, pustą rodzinę i przeskalowanie Zalcmana. Lokalny odbiór 2+1 zakończony. Raport audits/complex_analysis_i/2026-12-11-AZ1-27-skeptical-01.md. Bez formalnego awansu, aktywacji, CI/PDF, wykonawczego resolvera, pełnego skanu archiwów i aktualnego uzgodnienia ITER6. Następnie kontrola przedintegracyjna.
