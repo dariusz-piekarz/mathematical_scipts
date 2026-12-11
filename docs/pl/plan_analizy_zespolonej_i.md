@@ -1010,3 +1010,7 @@ Odczyt sekcji 1–2, w. 1–416, 8/14 dowodów. 21 lokalnych zastąpień S3/DG-0
 ### 11.12.2026 — AZ1-19, audyt naprawczy 2/2
 
 Odczyt sekcji 3–4, w. 499–840, sześć dowodów, 22 celowanych zastąpień S3/DG-01. R3 bez nowych defektów zakresu tez; doprecyzowano regularność, szereg i jego jednoznaczność, średnie, całkowanie biegunowe i różniczkowanie całki, ekstrema i jednoznaczność. Blob 7d6745f89e7cecd0557accf7d1f743b1f2452356 → e64f9d0384b4c5d2e0fa493a7ce65878dfd1c5e5, 933 wierszy, 14/14 dowodów, 21/21 etykiet. Sekcje 1–2 identyczne. AM2-17/30 i PDE-03 zgodne z ITER6, AM1-30 zgodność hipotez sprawdzona mimo różnicy blobów. Raport audits/complex_analysis_i/2026-12-11-AZ1-19-repair-02.md. Audyt naprawczy 4/4; stabilizacja 0/2. Bez aktywacji, formalnych awansów, produkcyjnego resolvera i CI szkicu. Następnie pierwsza czysta stabilizacja.
+
+### 11.12.2026 — AZ1-19, pierwsza stabilizacja
+
+Pełny czysty odczyt 933/933 wierszy, 14/14 dowodów i tekst ciągły na blobie e64f9d0384b4c5d2e0fa493a7ce65878dfd1c5e5. R3/S3 osobno PASS, bez nowych defektów i zmian TeX. 13/13 zależności zgodnych z raportami naprawczymi; wszystkie 25 celów kwalifikowanych istnieją jednoznacznie, 30 wystąpień; 17 lokalnych i 21 etykiet. Raport audits/complex_analysis_i/2026-12-11-AZ1-19-stabilization-01.md. Stabilizacja 1/2, sceptyczny odbiór otwarty. Bez aktywacji, formalnych awansów, produkcyjnego resolvera i CI szkicu. Następnie druga stabilizacja całego rozdziału.
