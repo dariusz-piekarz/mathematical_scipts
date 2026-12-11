@@ -64,13 +64,25 @@ class TopologyChapterNineTenTests(unittest.TestCase):
         labels = set(re.findall(
             r"\\label\s*\{([^}]+)\}", "\n".join(self.texts.values())
         ))
+        forward = {"09": {}, "10": {"thm:alexander-v4": "11", "thm:xviii-ml": "30"}}
+        for targets in forward.values():
+            for target, chapter in targets.items():
+                files = sorted(AT.glob(f"{chapter}-*.tex"))
+                self.assertEqual(len(files), 1)
+                source = files[0].read_text(encoding="utf-8-sig")
+                self.assertEqual(re.findall(
+                    r"\\label\s*\{([^}]+)\}", source).count(target), 1)
+                self.assertNotIn(target, labels)
+                self.assertIn(
+                    r"\input{../../chapters/pl/algebraic_topology/" + files[0].name + "}",
+                    self.book)
         for num in ("09", "10"):
             refs = re.findall(
                 r"\\(?:ref|eqref|autoref|pageref|nameref)\s*\{([^}]+)\}",
                 self.texts[num]
             )
             self.assertGreater(len(refs), 5)
-            self.assertEqual(set(refs) - labels, set())
+            self.assertEqual(set(refs) - labels, set(forward[num]))
 
     def test_latex_environments_and_image_independence(self):
         for num, figures in (("09", 6), ("10", 2)):
@@ -114,7 +126,7 @@ class TopologyChapterNineTenTests(unittest.TestCase):
         ):
             self.assertIn(r"\label{" + label + "}", source)
         self.assertIn(r"C_*^\infty", source)
-        self.assertIn(r"H(r)^{-1}H(I)", source)
+        self.assertIn(r"H^k(r_M)^{-1}H^k(I_M)", source)
 
     def test_cech_continuity_and_hawaiian_earring_product_vs_sum(self):
         source = self.texts["10"]
