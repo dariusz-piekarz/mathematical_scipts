@@ -856,3 +856,7 @@ Blob ab80ef8fb04df53c463f8e293edb78e90577df8e -> bbbd1b048fa993c74ddebe39a1c31e6
 ## AT — DK-01, AT-11 sekcja 12 (11.12.2026)
 
 Blob bbbd1b048fa993c74ddebe39a1c31e6aca9cef50 -> a42b40b64baf578f33705a2f42cded6713eb7eca; 36 grup doprecyzowań R3/S3, lokalna rewalidacja sekcji 12, zachowane historyczne E3/DG-01. Pokrycie 5297/5734 wierszy, 12/13 sekcji, globalnie 11/37. Raport: [sekcja 12](../../audits/algebraic_topology/2026-12-11-AT-11-DK01-section-12.md). Otwarte: sekcja 13, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-11 sekcja 13 — forma przecięcia i przygotowanie do chirurgii.
+
+## AT — DK-01, AT-11 sekcja 13 (11.12.2026)
+
+Blob a42b40b64baf578f33705a2f42cded6713eb7eca -> 4c4a830b2bc41709e603cf265f570d8fad03b64f; 44 grup doprecyzowań R3/S3, lokalna rewalidacja sekcji 13, zachowane historyczne E3/DG-01. Pokrycie 5900/5900 wierszy, 13/13 sekcji. Globalnie 11/37 do zbiorczego odbioru AT-11. Raport: [sekcja 13](../../audits/algebraic_topology/2026-12-11-AT-11-DK01-section-13.md). Otwarte: zbiorcze uzgodnienie zakresów lokalnych, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie zbiorczy lokalny odbiór AT-11.
