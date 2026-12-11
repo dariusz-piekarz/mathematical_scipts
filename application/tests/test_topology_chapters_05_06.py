@@ -123,7 +123,7 @@ class TopologyChapterFiveSixAudit(unittest.TestCase):
         self.assertIn(r"\label{prz:pi1-klein-hurewicz}", ch)
         self.assertIn(r"\ref{prz:homologia-butelka-kleina}", ch)
         self.assertIn("2b=0", ch)
-        self.assertIn(r"\pi_1(K)_{\mathrm{ab}}", ch)
+        self.assertIn(r"\pi_1(K,v)_{\mathrm{ab}}", ch)
 
 
 if __name__ == "__main__":
