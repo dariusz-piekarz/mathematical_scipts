@@ -904,3 +904,7 @@ Blob ed876b6806a7e06e6ac0589bba5181c77b9af929 -> 66fc5774640b0e98dd7d554b8dc5bb3
 ## AT — DK-01, AT-12 zbiorczy lokalny odbiór (11.12.2026)
 
 Aktualny blob 66fc5774640b0e98dd7d554b8dc5bb312d1ca092, 12/12 sekcji, 3122/3122 wierszy, 9/9 raportów i zakresów zgodnych znakowo, ciągłość blobów, 17 etykiet, 16 dowodów, 6 przykładów; sekwencja środowisk merytorycznych zgodna z historyczną. 238 grup doprecyzowań. Globalny lokalny DK-01: 13/37 (35,14%). Raport: [zbiorczy odbiór](../../audits/algebraic_topology/2026-12-11-AT-12-DK01-local-close.md). Historyczne E3/DG-01 zachowane. Zwolniono przydział AT-12; otwarte pełny resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-13 — rozpoznanie zakresu i pierwsza partia DK-01.
+
+## AT — DK-01, AT-13 sekcje 1–2 (11.12.2026)
+
+Aktywny przydział: właściciel AT, AT-13. Blob aab968a4e677ea29594378a4d57261ac50772fcf -> a3121397084fcfb44b8e1d90e9cd866524802808; 28 grup doprecyzowań R3/S3, lokalna rewalidacja sekcji 1–2, historyczne E3/DG-01 zachowane. Pokrycie 264/2331 wierszy, 2/9 sekcji, globalnie 13/37. Raport: [sekcje 1–2](../../audits/algebraic_topology/2026-12-11-AT-13-DK01-sections-01-02.md). Otwarte: sekcje 3–9, pełny resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-13 sekcja 3 — kohomologia jako zbiór klas homotopii.
