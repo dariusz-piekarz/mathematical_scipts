@@ -950,3 +950,7 @@ Decyzja użytkownika: AZ II powierzchnie Riemanna, AZ III wiele zmiennych. AZ1-5
 
 ### 11.12.2026 — AZ1-28, tworzenie sekcji 1–3
 Nieaktywny szkic drafts/pl/complex_analysis_i/28-twierdzenie-riemanna-o-odwzorowaniu.tex: 455 wierszy, 3/5 sekcji, 6 dowodów, 11 etykiet, 6 lokalnych i 17 kwalifikowanych wystąpień (13 celów), statycznie rozpoznanych na ośmiu zależnościach. Konstrukcja rodziny przez pierwiastek, ekstremum przez Montela, surjektywność przez ścisłe zwiększenie pochodnej, jednoznaczność i domknięcie kryteriów AZ1-07 bez cyklu. R3/S3 uwzględnione przy pisaniu, formalny audyt otwarty. Raport audits/complex_analysis_i/2026-12-11-AZ1-28-writing-01.md. Następnie sekcje 4–5 — Bloch i Landau. Bez nowych formalnych przykładów, aktywacji, CI/PDF i ITER6.
+
+
+### 11.12.2026 — AZ1-28, tworzenie sekcji 4–5 i domknięcie szkicu
+886 wierszy, 5/5 sekcji, 10 dowodów formalnych, 19 etykiet, 11 lokalnych i 21 kwalifikowanych wystąpień (15 różnych celów), dziewięć zależności, statyczna kontrola środowisk i celów bez rozbieżności. Sekcje 1–3 bez zmian merytorycznych. Bloch z jawną stałą 1/32, Landau jako konsekwencja, rozróżnienie gałęzi odwrotnej i zawierania dysku, definicje stałych i nierówność 1/32<=B<=L<=1. Raport audits/complex_analysis_i/2026-12-11-AZ1-28-writing-02.md. Bez nowych formalnych przykładów, aktywacji, formalnych awansów, CI/PDF i ITER6. Następnie audyt naprawczy R3/S3 sekcji 1–3 (6 dowodów), potem sekcji 4–5.
