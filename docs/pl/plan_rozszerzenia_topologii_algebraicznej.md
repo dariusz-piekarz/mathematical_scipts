@@ -944,3 +944,7 @@ Blob df215a534a5cac1c773ba4502c597e419dc6ee27 -> 3ad244481490189798420b324a2a9d5
 ## AT — DK-01, AT-13 sekcja 7 (11.12.2026)
 
 Blob 3ad244481490189798420b324a2a9d50447d3eba -> 5fbbdb37d131bf2dce08781f32e20516c5b43a6f; lokalna rewalidacja twierdzenia o konstrukcji przez równik (trzy kroki) i przykładu z klasą Cherna, sekcja 7 domknięta; historyczne E3/DG-01 zachowane. Pokrycie 3710/3997 wierszy, 7/9 pełnych sekcji, globalnie 13/37. Raport: [sekcja 7](../../audits/algebraic_topology/2026-12-11-AT-13-DK01-section-07.md). Otwarte: sekcje 8–9, pełny resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-13 sekcja 8 — dodatkowe konstrukcje, lemat o dołączaniu komórek w konstrukcji K(G,n), przykłady i granice hipotez.
+
+## AT — DK-01, AT-13 sekcja 8 (11.12.2026)
+
+Blob 5fbbdb37d131bf2dce08781f32e20516c5b43a6f -> 8640ca3125a789ce78677bba1d38a68e897874df; 17 grup doprecyzowań, lokalna rewalidacja lematu o komórkach, uwagi i czterech przykładów, sekcja 8 domknięta; historyczne E3/DG-01 zachowane. Pokrycie 4370/4387 wierszy, 8/9 pełnych sekcji, globalnie 13/37. Raport: [sekcja 8](../../audits/algebraic_topology/2026-12-11-AT-13-DK01-section-08.md). Otwarte: sekcja 9, pełny resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-13 sekcja 9 — podsumowanie, kontrola argumentacji ciągłej, zbiorcze uzgodnienie zakresów i lokalne domknięcie DK-01 bez ponawiania odebranych dowodów.
