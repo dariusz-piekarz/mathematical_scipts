@@ -845,3 +845,7 @@ Borel–Carathéodory (supremum na dysku otwartym, przypadek A=0, r=0, wersja z 
 
 ### 11.12.2026 — AZ1-26, audyt naprawczy 1/3
 Sekcje 1–3, 5/13 dowodów, 415/1083 wierszy wejścia, 21 grup jednostek. 0 R3, 12 poprawek S3, 4 doprecyzowania DG-01; szkic 1147 wierszy, 21/21 etykiet zachowanych, 14/14 lokalnych i 41/41 kwalifikowanych wystąpień rozpoznanych. Sekcje 4–5 bez zmian. Raport audits/complex_analysis_i/2026-12-11-AZ1-26-repair-01.md. Stabilizacja 0/2; bez nowych przykładów, aktywacji, awansów, CI i ITER6. Następnie audyt naprawczy 2/3 — sekcja 4, sześć dowodów, R3/S3 i styki DG-11/13/14.
+
+### 11.12.2026 — AZ1-26, audyt naprawczy 2/3
+
+Sekcja 4, sześć dowodów, w. 480–967 wejścia, 0 nowych defektów R3, doprecyzowania S3/DG-01 (21 lokalnych zastąpień; szczegóły w raporcie). DG-11/13/14: 3/3 blobów zgodnych z ITER6, normalizacja 4 i krzywizna -1, brak bezpośredniego odsyłacza zwrotnego. Szkic 1187 wierszy; 21 etykiet i 13 dowodów zachowanych, 11/13 dowodów oraz 4/5 sekcji w audycie naprawczym. Raport audits/complex_analysis_i/2026-12-11-AZ1-26-repair-02.md. Stabilizacja 0/2; bez nowych przykładów, aktywacji, formalnych awansów, CI/PDF i ITER6. Pełne archiwa, rejestry centralne i resolver otwarte. Następnie audyt naprawczy 3/3 — sekcja 5, dwa dowody Borela–Carathéodory'ego i lokalne domknięcie audytu.
