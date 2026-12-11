@@ -1002,3 +1002,7 @@ Sekcje 1–2 z R3/S3 przy pisaniu: laplasjan i Wirtinger, harmoniczne składowe,
 ### 11.12.2026 — AZ1-19, tworzenie 2/2
 
 Sekcje 3–4: lokalny szereg harmoniczny, regularność i średnie z PDE-03, równoważność harmoniczności funkcji ciągłej ze średnią okręgową i kołową (przejście przez różniczkowanie całki radialnej), maksimum/minimum, oszacowanie i jednoznaczność zagadnienia Dirichleta. Sekcje 1–2 zachowane. Szkic d93e6ee2217ed14a01de0fa9b35db81ff35eddd7, 757 wierszy, 14 dowodów, 21 etykiet; tworzenie 4/4. Raport audits/complex_analysis_i/2026-12-11-AZ1-19-writing-02.md. Bez aktywacji, formalnych awansów, produkcyjnego resolvera i CI szkicu. CI korekty nazwy AZ1-28 success, odbiór odświeżonego PDF otwarty. Następnie audyt naprawczy R3/S3 sekcji 1–4.
+
+### 11.12.2026 — AZ1-19, audyt naprawczy 1/2
+
+Odczyt sekcji 1–2, w. 1–416, 8/14 dowodów. 21 lokalnych zastąpień S3/DG-01; brak zmian zakresu tez i brak fałszywych twierdzeń. Doprecyzowano metryki, składowy laplasjan, pochodne, regułę łańcuchową, T_f, sprzężenie i normalizację, logarytm, pierwotną i lokalną stałość. Blob d93e6ee2217ed14a01de0fa9b35db81ff35eddd7 → 7d6745f89e7cecd0557accf7d1f743b1f2452356, 840 wierszy. Sekcje 3–4 identyczne, 21 etykiet zachowanych. Raport audits/complex_analysis_i/2026-12-11-AZ1-19-repair-01.md. Stabilizacja 0/2; bez nowych przykładów, aktywacji i formalnych awansów. Następnie sekcje 3–4, sześć dowodów, domknięcie audytu naprawczego.
