@@ -990,3 +990,7 @@ CI 48824225589 success na 2be58d416194b4c604036b386f2bc546567f0249: 22/22 kroki 
 ### 11.12.2026 — AZ1-28, korekta nazwy i kolejność dalszych prac
 
 Zgodnie z poleceniem użytkownika oraz Błockim (Funkcje analityczne, 2007, s. 63, §21, odniesienie do tw. 20.6) zmieniono tytuł rozdziału i głównego twierdzenia na „Twierdzenie Riemanna o odwzorowaniu konforemnym”. Blob 1516b28da26c519094a64e96ef1130849c5ddafc → cc4de72fad9ec9defb980e93293668c87c721271, tylko dwa nagłówki, dowody i etykiety identyczne; odbiór matematyczny zachowany, odświeżenie CI/PDF wymagane. Raport audits/complex_analysis_i/2026-12-11-AZ1-28-title-correction-01.md. Wcześniejsza zapowiedź AZ1-29 jako bezpośrednio kolejnego rozdziału była niezgodna z zatwierdzonym planem: po pozycji 22 następuje AZ1-19 (funkcje harmoniczne), potem AZ1-20–24, a AZ1-29 na pozycji 29, z zależnością od AZ1-20. Nie zmieniano kolejności planu.
+
+### 11.12.2026 — AZ1-19, przegląd materiałowy
+
+Odczyt §22 Błockiego, s. 65–70. Podział: 22.1–5 AZ1-19, 22.6 AZ1-30, 22.7–12 AZ1-20. Kwerenda PDE-03/14, HA-03 i AZ1-02/07/08/25/28. Właściciel ogólnych twierdzeń harmonicznych PDE-03, AZ1-19 właściciel związku z holomorficznością i dodatkowej charakterystyki jednospójności. Plan czterech sekcji w audits/complex_analysis_i/2026-12-11-AZ1-19-material-review-01.md. Przed pisaniem doczytać dokładne tezy/etykiety i aktualne zależności ITER6; pełne archiwa otwarte. AZ1-29 po AZ1-19–24. Bez aktywacji i zmian formalnych.
