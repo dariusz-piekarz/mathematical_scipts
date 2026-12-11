@@ -966,3 +966,7 @@ Sekcje 4–5, 432 wiersze wejściowe 158ee8afa5526e64c6d5cb7520f5577587764e76, 4
 
 ### 11.12.2026 — AZ1-28, pierwsza stabilizacja
 Odczyt 1008/1008 wierszy, 5/5 sekcji, 10/10 dowodów i jednostki tekstu ciągłego, R3/S3 bez nowych defektów matematycznych i semantycznych. Jedna mechaniczna korekta językowa (nadmiarowe „a” w w. 720), porównanie całego źródła potwierdza brak innych zmian; lokalnie ponownie odczytano akapit. Zachowano wszystkie 19 etykiet, 11 lokalnych i 22 kwalifikowane wystąpienia, 16 celów, 10/10 zgodnych zależności. Odczyt dowodu kryteriów AZ1-07 bez cyklu. Raport audits/complex_analysis_i/2026-12-11-AZ1-28-stabilization-01.md. Stabilizacja matematyczna 1/2; następnie druga stabilizacja i odrębny sceptyczny odbiór. Formalne DK-01/E3/DG-01, archiwa, aktualny ITER6 i CI/PDF otwarte. Bez aktywacji.
+
+### 11.12.2026 — AZ1-28, druga stabilizacja (2/2)
+
+Pełny odrębny odczyt 1008/1008 wierszy, 5/5 sekcji, 10/10 dowodów i tekst ciągły; R3/S3 bez nowych defektów, źródło 1516b28da26c519094a64e96ef1130849c5ddafc bez zmian. 19 etykiet, 11 lokalnych i 22 kwalifikowane wystąpienia (16 celów), 10/10 zgodnych blobów zależności. Lokalna stabilizacja matematyczna 2/2. Raport audits/complex_analysis_i/2026-12-11-AZ1-28-stabilization-02.md. Formalne DK-01/E3/DG-01, archiwa, aktualny ITER6, resolver wykonawczy i CI/PDF otwarte. Bez aktywacji. Następnie odrębny sceptyczny odbiór 2+1 całego AZ1-28.
