@@ -51,27 +51,28 @@ class TopologyChapterSevenEightTests(unittest.TestCase):
     def test_all_references_resolve_in_first_eight_chapters_or_explicit_forward_target(self):
         declared = set(re.findall(
             r"\\label\s*\{([^}]+)\}", "\n".join(self.texts.values())))
-        # AT-08 announces the additive de Rham theorem without using it
-        # as a premise. Verify this forward reference against AT-09,
-        # not against an unchecked allowlist.
-        forward_target = "thm:de-rham"
-        next_files = sorted(AT.glob("09-*.tex"))
-        self.assertEqual(len(next_files), 1)
-        next_file = next_files[0]
-        next_text = next_file.read_text(encoding="utf-8-sig")
-        self.assertEqual(re.findall(
-            r"\\label\s*\{([^}]+)\}", next_text).count(forward_target), 1)
-        self.assertNotIn(forward_target, declared)
+        # Check each forward target against its actual canonical chapter.
+        forward = {"07": {"ch:ciagi-spektralne-v5": "12",
+                          "thm:serre-general-v6": "12"},
+                   "08": {"thm:de-rham": "09"}}
         book = BOOK.read_text(encoding="utf-8-sig")
-        self.assertIn(
-            r"\input{../../chapters/pl/algebraic_topology/" + next_file.name + "}",
-            book)
+        for targets in forward.values():
+            for target, chapter in targets.items():
+                files = sorted(AT.glob(f"{chapter}-*.tex"))
+                self.assertEqual(len(files), 1)
+                source = files[0].read_text(encoding="utf-8-sig")
+                self.assertEqual(re.findall(
+                    r"\\label\s*\{([^}]+)\}", source).count(target), 1)
+                self.assertNotIn(target, declared)
+                self.assertIn(
+                    r"\input{../../chapters/pl/algebraic_topology/" + files[0].name + "}",
+                    book)
         for num in ("07", "08"):
             refs = re.findall(
                 r"\\(?:ref|eqref|autoref|pageref|nameref)\s*\{([^}]+)\}",
                 self.texts[num])
             self.assertGreater(len(refs), 0)
-            allowed = {forward_target} if num == "08" else set()
+            allowed = set(forward[num])
             self.assertEqual(set(refs) - declared, allowed)
 
     def test_no_external_assets_balanced_environments(self):
@@ -97,8 +98,8 @@ class TopologyChapterSevenEightTests(unittest.TestCase):
         self.assertIn(r"\label{prz:fib-hopf-nietrywialna}", src)
         self.assertIn(r"\label{fig:fib-hopf}", src)
         self.assertIn(r"\frac{\overline u}{|u|}", src)
-        self.assertIn(r"\pi_2(S^2)", src)
-        self.assertIn(r"\pi_1(S^1)", src)
+        self.assertIn(r"\pi_2(S^2,b_0)", src)
+        self.assertIn(r"\pi_1(S^1,1)", src)
         # s_1(1/u) = (\bar u/|u|) s_0(u), checked at u=i:
         # s_0(i)=(1,i)/sqrt(2), s_1(-i)=(-i,1)/sqrt(2).
         u = 1j
@@ -111,8 +112,8 @@ class TopologyChapterSevenEightTests(unittest.TestCase):
     def test_klein_mapping_torus_reverses_generator(self):
         src = self.texts["07"]
         self.assertIn(r"\label{prz:fib-klein-monodromia}", src)
-        self.assertIn(r"a b a^{-1}=b^{-1}", src)
-        self.assertIn(r"\pi_1(K)", src)
+        self.assertIn(r"aba^{-1}=b^{-1}", src)
+        self.assertIn(r"\pi_1(K,e_0)", src)
 
     def test_aw_cup_proof_has_correct_middle_term_cancellation(self):
         src = self.texts["08"]
