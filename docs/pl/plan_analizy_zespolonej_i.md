@@ -894,3 +894,6 @@ Przydział drafts/pl/complex_analysis_i/27-rodziny-normalne.tex, lokalny plan i 
 
 ### 11.12.2026 — AZ1-27, tworzenie 2/3
 Sekcje 3–4: Vitali, Baire, granica punktowa, granice sferyczne, normalność i równociągłość. Zachowano poprzednie sekcje, wykorzystano Ascoliego AM2-19 bez powtórzenia. Narastająco 718 wierszy, 4/6 sekcji, 8 dowodów, 16 etykiet; 12 lokalnych i 23 kwalifikowanych wystąpień (19 celów). Raport audits/complex_analysis_i/2026-12-11-AZ1-27-writing-02.md. Bez nowych przykładów, aktywacji, CI/PDF, formalnych awansów i zmian ITER6. Następnie sekcje 5–6 — pochodna sferyczna, Marty i Zalcman.
+
+### 11.12.2026 — AZ1-27, tworzenie 3/3
+Sekcje 5–6: pochodna sferyczna, oszacowanie odcinkowe, zbieżność pochodnych sferycznych, Marty, przeskalowanie, Zalcman (obie implikacje, normalizacja). Szkic 6/6 sekcji, 1287 wierszy, 14 dowodów, 25 etykiet; 25 lokalnych i 31 kwalifikowanych wystąpień (20 celów). Raport audits/complex_analysis_i/2026-12-11-AZ1-27-writing-03.md. Bez nowych przykładów, aktywacji, CI/PDF, formalnych awansów i zmian ITER6. Następnie audyt naprawczy 1/3 — sekcje 1–3, sześć dowodów, R3/S3 oddzielnie.
