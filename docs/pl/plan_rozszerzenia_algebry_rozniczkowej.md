@@ -382,3 +382,11 @@ DA — [globalna kontrola, partia 19](../../audits/differential_algebra/2026-12-
 DA — [globalna kontrola, partia 20](../../audits/differential_algebra/2026-12-11-DA-global-consistency-20.md): szczegółowe uzgodnienie wszystkich 11/11 par, w tym pełny odczyt różnic DA-02/10–14 przez wersje pośrednie. Brak stwierdzonej utraty treści matematycznej. Jedna usterka językowa DA-02. DA-owner.
 
 DA — [globalna kontrola, partia 21](../../audits/differential_algebra/2026-12-11-DA-global-consistency-21.md): usunięto zbędne „to” w DA-02, blob `09464c8b705e81122d1f1557e03821d7f0276077`, manifest uzgodniony. Archiwa domknięte w zakresie ustalonego skanu i porównania (bez pełnej historii Git). Zachowano historyczne odbiory; aktualne CI/PDF i rejestry otwarte. Następnie niejawne zależności przechodnie, aktualny resolver i aplikacja. AP po DA. DA-owner.
+
+DA — [globalna kontrola, partia 22](../../audits/differential_algebra/2026-12-11-DA-global-consistency-22.md): pierwsza warstwa 18/18, ograniczenia map dependency_blobs, rozpoznano relację AA-18 ↔ ALG-04 do kontroli wyników. DA-owner.
+
+DA — [globalna kontrola, partia 23](../../audits/differential_algebra/2026-12-11-DA-global-consistency-23.md): druga warstwa kwalifikowana 22/22, 1004 odsyłacze, 13/13 dodatkowych niekwalifikowanych celów AA/TG, odsyłacze AA-18 ↔ ALG-04 tematyczne. DA-owner.
+
+DA — [globalna kontrola, partia 24](../../audits/differential_algebra/2026-12-11-DA-global-consistency-24.md): 62/62 dodatkowych niekwalifikowanych celów pierwszej warstwy łącznie; rozstrzygnięte konkretne ścieżki AA-22/23 ↔ ALG-04 i ALG-04 ↔ ALG-14, bez wykrytego cyklu dowodowego w tym zakresie. DA-owner.
+
+DA — [globalna kontrola, partia 25](../../audits/differential_algebra/2026-12-11-DA-global-consistency-25.md): CAT-23/24 23 wystąpienia, 14/14 aliasów i etykiet poprawnych statycznie; dodatkowe 46 rozdziałów, łącznie 86 zewnętrznych i 3346 wystąpień w teście 364 kwalifikowanych aliasów DA, zero trafień zwrotnych. Ograniczony skan, nie pełne domknięcie grafu. Następnie aktualny produkcyjny resolver, analiza osiągalności i celowana kontrola ewentualnych powrotów; rejestry, CI/PDF DA-02 i pełna aplikacja. AP po DA. DA-owner.
