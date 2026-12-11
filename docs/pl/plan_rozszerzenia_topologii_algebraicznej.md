@@ -888,3 +888,7 @@ Blob e159ad946c81170588119f5d943235e8c0907b86 -> 1d3ff468a9e1becec9befff369a8b35
 ## AT — DK-01, AT-12 sekcja 7 (11.12.2026)
 
 Blob 1d3ff468a9e1becec9befff369a8b3532c5ca557 -> 234a38332b519859ab4e1b84177e074be58ba044; 29 grup doprecyzowań R3/S3, kontrola lokalna sekcji 7, historyczne E3/DG-01 zachowane. Pokrycie 2347/2872 wierszy, 7/12 sekcji, globalnie 12/37. Raport: [sekcja 7](../../audits/algebraic_topology/2026-12-11-AT-12-DK01-section-07.md). Otwarte: sekcje 8–12, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-12 sekcje 8–9 — fibracja Hopfa i butelka Kleina.
+
+## AT — DK-01, AT-12 sekcje 8–9 (11.12.2026)
+
+Blob 234a38332b519859ab4e1b84177e074be58ba044 -> 992a46bbb17ac9bbcbe6adee886dc01c8d45e131; 15 grup doprecyzowań R3/S3, lokalna rewalidacja sekcji 8–9, historyczne E3/DG-01 zachowane. Pokrycie 2532/2962 wierszy, 9/12 sekcji, globalnie 12/37. Raport: [sekcje 8–9](../../audits/algebraic_topology/2026-12-11-AT-12-DK01-sections-08-09.md). Otwarte: sekcje 10–12, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-12 sekcja 10 — wiązki sferowe, klasa Eulera i ciąg Gysina.
