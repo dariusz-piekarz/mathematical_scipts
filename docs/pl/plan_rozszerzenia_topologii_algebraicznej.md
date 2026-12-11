@@ -836,3 +836,7 @@ Blob 579953770e188cdbb31e5684184b27063350e988 -> 1a6d2c6f79d492f8eca6590ab381bab
 ## AT — DK-01, AT-11 sekcja 7 (11.12.2026)
 
 Blob 1a6d2c6f79d492f8eca6590ab381babd596cafb0 -> a37342844dbaa08b8f47cb3b02624b4ead5f3e0e; 36 grup doprecyzowań R3/S3, lokalna rewalidacja sekcji 7, zachowane historyczne E3/DG-01. Pokrycie 2778/4949 wierszy, 7/13 sekcji, globalnie 11/37. Raport: [sekcja 7](../../audits/algebraic_topology/2026-12-11-AT-11-DK01-section-07.md). Otwarte: sekcje 8–13, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-11 sekcja 8 — dualność Aleksandra i kohomologia Čecha.
+
+## AT — DK-01, AT-11 sekcja 8 (11.12.2026)
+
+Blob a37342844dbaa08b8f47cb3b02624b4ead5f3e0e -> 979d941e31483d70d0aeb459904d782e2fec5c3f; 28 grup doprecyzowań R3/S3, lokalna rewalidacja sekcji 8, zachowane historyczne E3/DG-01. Pokrycie 3157/5111 wierszy, 8/13 sekcji, globalnie 11/37. Raport: [sekcja 8](../../audits/algebraic_topology/2026-12-11-AT-11-DK01-section-08.md). Otwarte: sekcje 9–13, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-11 sekcja 9 — wiązki nad sferami i funkcje sklejające.
