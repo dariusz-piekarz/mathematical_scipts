@@ -1,0 +1,7 @@
+# AM1 — odbiór CI i wizualny PDF (11.12.2026)
+
+Właściciel AM1-DK01-R3S3-2026-12-09; migawka odbioru 6452a8aeeb6d3ae561303f2457e0799d4050320b. CI 48764025367, job 149911025593, commit 85c94c78b70774e29859435991a63fae9c1bda39: 461/461 testów, bootstrap zależności i kompilacja PASS, 368 stron, końcowy log zero overfull. Artefakt 16512026381, diagnostyka 16511614491. Standardy 48765575948: zero REVIEW/ERROR AM1, globalne 128 poza zakresem.
+
+Pobrano PDF z artefaktu; 368 stron, 301 zakładek (37 rozdziałów poziomu 1), brak stron bez tekstu. Porównano render wszystkich stron z poprzednim artefaktem 16499103273 w skali 0,65; 358/368 identycznych. Zmiany na stronach fizycznych 2, 42–47, 76, 278, 323; obejrzano ich miniatury, a miejsca napraw na stronach 42, 43, 76, 278, 323 w skali 1,3. Poprawione wzory mieszczą się w kolumnie. Pozostałe nieblokujące ostrzeżenia underfull/hyperref; bez twierdzenia o pełnym audycie zakładek. Odbiór układu oparty na wcześniejszym przeglądzie i aktualnym porównaniu.
+
+W rejestrze kanonicznym CI 37/37, PDF 37/37 na bieżących blobach; poprzednie rekordy zachowano w historii. Nie awansowano S ani nie ponawiano E3/DG-01. Walidatory wykonawcze rejestrów, CLI, globalne listingi, aktualny szczegółowy resolver AM1 i formalny S pozostają otwarte. Porównano zakres zmian od migawki CI; nie znaleziono zmian źródeł AM1 ani sprawdzonych wejść kompilacji. Lista zmian innych skryptów i raportów nie jest dowodem odbioru pełnego Atlasu.
