@@ -65,7 +65,9 @@ class LebesgueOnTheLine(unittest.TestCase):
         for target in ("ME-04::thm:lebesgue-exists", "ME-08::thm:riemann-criterion",
                        "GMT-02::thm:FTC-lebesgue-25", "AM2-29::ma2:ch:lebesgue-euclidean"):
             self.assertIn(r"\atlasref{" + target + "}", source)
-        self.assertIn(r"\ref{rtpc:thm:ac-lebesgue}", source)
+        self.assertIn(r"\atlasref{RTPC-03::rtpc:thm:ac-lebesgue}", source)
+        self.assertIn(r"\atlasref{ME-13::thm:change-variables-13}", source)
+        self.assertNotIn(r"\ref{rtpc:thm:ac-lebesgue}", source)
 
 
 if __name__ == "__main__":
