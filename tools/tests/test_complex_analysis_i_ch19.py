@@ -33,7 +33,7 @@ DEPS = [
     "chapters/pl/complex_analysis_i/25-odwzorowania-konforemne.tex",
     "chapters/pl/complex_analysis_i/26-lemat-schwarza-i-geometria-dysku.tex",
     "chapters/pl/complex_analysis_i/27-rodziny-normalne.tex",
-    "chapters/pl/complex_analysis_i/19-twierdzenie-riemanna-o-odwzorowaniu.tex"
+    "chapters/pl/complex_analysis_i/28-twierdzenie-riemanna-o-odwzorowaniu.tex"
 ]
 EXTERNAL_DEPS = [
     "chapters/pl/mathematical_analysis_i/30-calka-riemanna.tex",
@@ -81,7 +81,7 @@ class HarmonicFunctionsAcceptance(unittest.TestCase):
         self.assertEqual(inputs.index(CHAPTER), 22)
         self.assertEqual(inputs.count(CHAPTER), 1)
         self.assertFalse(any(Path(p).name.startswith("19-") for p in inputs[:22]))
-        self.assertNotIn("drafts/pl/complex_analysis_i/28-", source)
+        self.assertNotIn("drafts/pl/complex_analysis_i/19-", source)
         self.assertEqual(parse(CHAPTER).id, "AZ1-19")
 
     def test_scoped_parser_and_resolver(self):

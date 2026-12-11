@@ -1026,3 +1026,7 @@ Odrębny sceptyczny odczyt 933/933 wierszy, 14/14 dowodów i 24 grup jednostek n
 ### 11.12.2026 — AZ1-19, kontrola przedintegracyjna i aktywacja
 
 Teoria 2+1 zachowana na identycznym blobie e64f9d0384b4c5d2e0fa493a7ce65878dfd1c5e5. Skan 22/22 aktywnych rozdziałów, właściciele PDE-03/14, HA-03 i AZ I; aktualny ITER6 0d27f6963b0883759842c903bceb23024d6596bb, 3/4 bezpośrednie zależności zewnętrzne identyczne, AM1-30 kompatybilny po odczycie ma1:thm:riemann-fundamental. Przejrzano warunki 22 istniejących testów. Raport audits/complex_analysis_i/2026-12-11-AZ1-19-integration-preparation-01.md. Atomowa aktywacja AZ1-19 jako pozycji drukowanej 23 na gałęzi kandydata, książka/katalog i cztery listy lokalne 23/23, bez formalnych awansów. Test zakresowy i workflow uzupełnione, bez wykonawczego PASS. Raport audits/complex_analysis_i/2026-12-11-AZ1-19-activation-01.md. Centralne rejestry, polityka manifestu, pełne archiwa, produkcyjny resolver i CI/PDF otwarte. Następnie rzeczywisty CI/PDF 23 rozdziałów.
+
+### 11.12.2026 — AZ1-19, naprawa techniczna
+
+CI 48888421823: 22/22 wcześniejsze zestawy PASS, nowy test FAIL/ERROR przez błędną ścieżkę poprzednika AZ1-28. Naprawiono dwie ścieżki w teście, bez osłabiania asercji i bez zmian TeX. Raport audits/complex_analysis_i/2026-12-11-AZ1-19-technical-repair-01.md. Ponowny CI/PDF otwarty.
