@@ -860,3 +860,7 @@ Blob bbbd1b048fa993c74ddebe39a1c31e6aca9cef50 -> a42b40b64baf578f33705a2f42cded6
 ## AT — DK-01, AT-11 sekcja 13 (11.12.2026)
 
 Blob a42b40b64baf578f33705a2f42cded6713eb7eca -> 4c4a830b2bc41709e603cf265f570d8fad03b64f; 44 grup doprecyzowań R3/S3, lokalna rewalidacja sekcji 13, zachowane historyczne E3/DG-01. Pokrycie 5900/5900 wierszy, 13/13 sekcji. Globalnie 11/37 do zbiorczego odbioru AT-11. Raport: [sekcja 13](../../audits/algebraic_topology/2026-12-11-AT-11-DK01-section-13.md). Otwarte: zbiorcze uzgodnienie zakresów lokalnych, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie zbiorczy lokalny odbiór AT-11.
+
+## AT — DK-01, AT-11 zbiorczy lokalny odbiór (11.12.2026)
+
+Aktualny blob 4c4a830b2bc41709e603cf265f570d8fad03b64f, 13/13 sekcji, 5900/5900 wierszy; 12/12 raportów dostępnych, 13/13 zakresów znakowo identycznych z blobami odbiorczymi, 51/51 etykiet, 16 przykładów, 20 dowodów (środowiska proof); sekwencja środowisk merytorycznych i etykiet zgodna z historyczną. Globalny lokalny DK-01: 12/37 (32,43%), bez nowych formalnych statusów E3/DG-01. Raport: [zbiorczy odbiór](../../audits/algebraic_topology/2026-12-11-AT-11-DK01-local-close.md). Otwarte: pełny resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze, bieżące CI/PDF; osobne zadanie pełnego twierdzenia o triangulacji. Następnie AT-12 — rozpoznanie zakresu i pierwsza partia DK-01.
