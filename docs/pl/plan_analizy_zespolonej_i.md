@@ -982,3 +982,7 @@ Odbiór 2+1 zachowany na blobie 1516b28da26c519094a64e96ef1130849c5ddafc. Skan 2
 ### 11.12.2026 — AZ1-28, atomowa aktywacja lokalna
 
 Odczyt warunków strukturalnych 21 istniejących testów potwierdza zgodność z dopisaniem pozycji 22. Aktywowano dokładny blob 1516b28da26c519094a64e96ef1130849c5ddafc bez zmian TeX; książka, katalog i cztery lokalne listy rejestrów po 22 wpisy. Test AZ1-28, filtr workflow, kontrola AUX numeru 22 i nowa nazwa artefaktu. Raport audits/complex_analysis_i/2026-12-11-AZ1-28-activation-01.md. Odbiór 2+1 zachowany; CI/PDF otwarte, bez formalnych awansów i zmian ITER6. Następnie rzeczywisty odbiór techniczny całych 22 rozdziałów.
+
+### 11.12.2026 — AZ1-28, lokalny odbiór techniczny
+
+CI 48824225589 success na 2be58d416194b4c604036b386f2bc546567f0249: 22/22 kroki testowe, listingi, trzy przebiegi LaTeX, stabilność AUX/TOC i numer 22; terminologia 48824225606 success. Artefakt 16542623780 zweryfikowany; PDF 242 strony, SHA256 9b83b38b76cbe747589290a86995c7a3b9aeff65b27d3597d45e6cf87eb885ad; obejrzano 10/10 nowych stron PDF 233–242 (druk 228–237), bez zauważonych defektów. Odbiór lokalny 22/22, plan AZ I 22/50. Raport audits/complex_analysis_i/2026-12-11-AZ1-28-technical-review-01.md. Bez zmian TeX, centralnych rejestrów i ITER6. Następnie przegląd materiałowy kolejnego rozdziału według planu.

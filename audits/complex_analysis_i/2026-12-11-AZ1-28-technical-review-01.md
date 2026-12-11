@@ -1,0 +1,7 @@
+# AZ1-28 — lokalny odbiór techniczny
+
+11.12.2026. Commit aktywacyjny 2be58d416194b4c604036b386f2bc546567f0249, źródło 1516b28da26c519094a64e96ef1130849c5ddafc. CI 48824225589 success: job 150120954896, 22/22 zakresowych kroków testowych success, trzy przebiegi LaTeX, kontrola zgodności AUX/TOC i numeru drukowanego 22, upload success. Job 150120955806 (listingi) success; terminologia 48824225606 success.
+
+Artefakt 16542623780 pobrany i rozpakowany; SHA256 ZIP f092c7abbe1da5bfa94f6e48f814ac0daa5a58162aa406a667377f5109e56e01 zgodny z metadanymi GitHub. PDF 242 strony A4, SHA256 9b83b38b76cbe747589290a86995c7a3b9aeff65b27d3597d45e6cf87eb885ad. Pliki pass-2.sha i pass-3.sha identyczne; AUX zawiera az1:ch:riemann-mapping = 22, strona drukowana 228. W końcowym logu brak ostrzeżeń typograficznych, niezdefiniowanych odsyłaczy i wielokrotnych definicji (trafienie słowa warning dotyczy opisu pakietu infwarerr). 
+
+Wyrenderowano i obejrzano wszystkie 10 nowych stron PDF 233–242 (druk 228–237), w dwóch arkuszach po 5 stron. Kontrola układu, nagłówków, wzorów, podziałów stron, końców dowodów i kompletności rozdziału: bez zauważonych defektów wymagających naprawy. Nie deklaruje się ponownego wizualnego audytu wcześniejszych 232 stron. Lokalny odbiór techniczny AZ1-28 PASS, 22/22 aktywne rozdziały odebrane lokalnie; 22/50 planu AZ I. Nie zmieniano TeX, ITER6 ani centralnych rejestrów; formalne statusy, pełne archiwa, globalny resolver i manifest pozostają otwarte. Następnie przegląd materiałowy kolejnego rozdziału według planu AZ I.
