@@ -964,3 +964,7 @@ CI 48882244962 FAIL: oba przebiegi utworzyły PDF (373 strony po drugim), dwa od
 ## AT — AT-13 uzgodnienie regresji (11.12.2026)
 
 CI 48887370904: 204/219 regresji, 7/7 audytora, kompilacja pominięta. 12 korekt terminologicznych AT-05/10/11/12/13; uzgodniono asercje pięciu plików testowych bez osłabiania kontroli. CI 48888289544: 218/219; ostatni test odsyłaczy AT-08 poprawiono w 81c18b2 po weryfikacji właściciela AT-09. [Raport](../../audits/algebraic_topology/2026-12-11-AT-13-DK01-regression-reconciliation.md). Końcowy wynik CI/PDF otwarty; przydział techniczny AT-13 zachowany, globalny DK-01 14/37. Następnie odbiór aktualnego CI i PDF.
+
+## AT — AT-13 odbiór techniczny lokalny (11.12.2026)
+
+CI 48888956162 na 81c18b2 PASS: 219/219 regresji, 7/7 audytora, 0 błędów strukturalnych, trzy kompilacje. Artefakt 16575981159, 729 stron; lokalna kontrola wizualna 39/39 stron AT-13 (315–353), trzy poprawione miejsca AT-07/11/12 i odsyłacze AT-10. Blob AT-13 baa937f791cd4c54ee310d1b652bb2758e280c6f zgodny z CI. [Raport](../../audits/algebraic_topology/2026-12-11-AT-13-DK01-technical-acceptance.md). Niezależne bramki terminologiczna i aplikacyjna FAIL; skrócony workflow 07–08 FAIL. Formalne rejestry, archiwa i pełny resolver otwarte do uzgodnienia kampanii. Zamknięto lokalny odbiór techniczny AT-13; zwolniono przydział AT-13. Aktywny przydział: właściciel AT, AT-14 DK-01, sekcje 1–2. Globalny lokalny DK-01 14/37.
