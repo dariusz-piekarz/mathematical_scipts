@@ -948,3 +948,7 @@ Blob 3ad244481490189798420b324a2a9d50447d3eba -> 5fbbdb37d131bf2dce08781f32e2051
 ## AT — DK-01, AT-13 sekcja 8 (11.12.2026)
 
 Blob 5fbbdb37d131bf2dce08781f32e20516c5b43a6f -> 8640ca3125a789ce78677bba1d38a68e897874df; 17 grup doprecyzowań, lokalna rewalidacja lematu o komórkach, uwagi i czterech przykładów, sekcja 8 domknięta; historyczne E3/DG-01 zachowane. Pokrycie 4370/4387 wierszy, 8/9 pełnych sekcji, globalnie 13/37. Raport: [sekcja 8](../../audits/algebraic_topology/2026-12-11-AT-13-DK01-section-08.md). Otwarte: sekcja 9, pełny resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-13 sekcja 9 — podsumowanie, kontrola argumentacji ciągłej, zbiorcze uzgodnienie zakresów i lokalne domknięcie DK-01 bez ponawiania odebranych dowodów.
+
+## AT — DK-01, AT-13 zbiorczy lokalny odbiór (11.12.2026)
+
+Aktualny blob f8349a1fd613e07bd1de70127b0f3a5f71812477; 9/9 sekcji, 4428/4428 wierszy, 12/12 zakresów, 11/11 wcześniejszych raportów zgodnych znakowo, ciągłość blobów, 11 etykiet, 10 dowodów i 14 przykładów. R3/S3 lokalnie domknięte. Globalny lokalny DK-01: 14/37 (37,84%). Raport: [zbiorczy odbiór](../../audits/algebraic_topology/2026-12-11-AT-13-DK01-local-close.md). Historyczne E3/DG-01 zachowane. Przydział AT-13 pozostaje dla odbioru technicznego, bez dalszej rozbudowy. Otwarte pełny resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-13 — zlecenie najmniejszego bezpiecznego zakresu CI, kontrola artefaktu PDF i następnie AT-14 zgodnie z kolejką DK-01.
