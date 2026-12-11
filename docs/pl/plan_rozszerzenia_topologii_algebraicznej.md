@@ -960,3 +960,7 @@ Blob f8349a1fd613e07bd1de70127b0f3a5f71812477 -> b2a99442b0cd4983e7b2527c0c78027
 ## AT — AT-13 diagnostyka CI i korekta składu (11.12.2026)
 
 CI 48882244962 FAIL: oba przebiegi utworzyły PDF (373 strony po drugim), dwa odsyłacze AT-10 do AT-30 poza skróconym kontekstem i trzy overfull w AT-07/11/12; poprawiono wyłącznie skład. Globalna bramka 48882244916: 131/296, zero zgłoszeń AT-13. [Raport](../../audits/algebraic_topology/2026-12-11-AT-13-DK01-ci-diagnostics.md). Historyczne odbiory zachowane; bez nowych formalnych PASS. Przydział AT-13 techniczny pozostaje. Następnie osobne żądanie algebraic-topology-global-audit, kontrola PDF i bramek. Globalny lokalny DK-01 14/37.
+
+## AT — AT-13 uzgodnienie regresji (11.12.2026)
+
+CI 48887370904: 204/219 regresji, 7/7 audytora, kompilacja pominięta. 12 korekt terminologicznych AT-05/10/11/12/13; uzgodniono asercje pięciu plików testowych bez osłabiania kontroli. CI 48888289544: 218/219; ostatni test odsyłaczy AT-08 poprawiono w 81c18b2 po weryfikacji właściciela AT-09. [Raport](../../audits/algebraic_topology/2026-12-11-AT-13-DK01-regression-reconciliation.md). Końcowy wynik CI/PDF otwarty; przydział techniczny AT-13 zachowany, globalny DK-01 14/37. Następnie odbiór aktualnego CI i PDF.
