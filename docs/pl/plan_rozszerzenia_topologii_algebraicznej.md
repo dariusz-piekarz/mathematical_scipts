@@ -900,3 +900,7 @@ Blob 992a46bbb17ac9bbcbe6adee886dc01c8d45e131 -> ed876b6806a7e06e6ac0589bba5181c
 ## AT — DK-01, AT-12 sekcje 11–12 (11.12.2026)
 
 Blob ed876b6806a7e06e6ac0589bba5181c77b9af929 -> 66fc5774640b0e98dd7d554b8dc5bb312d1ca092; 11 grup doprecyzowań R3/S3, lokalna rewalidacja sekcji 11–12, historyczne E3/DG-01 zachowane. Pokrycie 3122/3122 wierszy, 12/12 sekcji; globalnie 12/37 do zbiorczego uzgodnienia. Raport: [sekcje 11–12](../../audits/algebraic_topology/2026-12-11-AT-12-DK01-sections-11-12.md). Otwarte: zbiorczy lokalny odbiór, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF.
+
+## AT — DK-01, AT-12 zbiorczy lokalny odbiór (11.12.2026)
+
+Aktualny blob 66fc5774640b0e98dd7d554b8dc5bb312d1ca092, 12/12 sekcji, 3122/3122 wierszy, 9/9 raportów i zakresów zgodnych znakowo, ciągłość blobów, 17 etykiet, 16 dowodów, 6 przykładów; sekwencja środowisk merytorycznych zgodna z historyczną. 238 grup doprecyzowań. Globalny lokalny DK-01: 13/37 (35,14%). Raport: [zbiorczy odbiór](../../audits/algebraic_topology/2026-12-11-AT-12-DK01-local-close.md). Historyczne E3/DG-01 zachowane. Zwolniono przydział AT-12; otwarte pełny resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-13 — rozpoznanie zakresu i pierwsza partia DK-01.
