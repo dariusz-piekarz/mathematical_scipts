@@ -1,0 +1,831 @@
+% AP-02 | Algebra przemienna | NIEAKTYWNY SZKIC MIGRACYJNY
+% Podstawa f8d5479f87e57bda01234723b43c84175e6f0e05; bez formalnego odbioru AP, bez aktywacji.
+\chapter{Lokalizacja pierścieni i modułów; własności lokalne}
+\label{aa:ch:lokalizacja}
+\providecommand{\atlasref}[2]{#2}
+
+W całym rozdziale pierścienie są przemienne z jedynką, także
+pierścień zerowy. Zbiór multiplikatywny rozumiemy jak w
+Definicji~\ref{aa:def:multiplicative-set} w AP-01.
+\section{Lokalizacja: konstrukcja przez pary i usuwanie mianowników}
+
+Na początek niech $R$ będzie przemiennym pierścieniem z jedynką,
+a $S\subseteq R$ dowolnym zbiorem multiplikatywnym.
+Nie wystarczy przyjąć na $R\times S$ relacji
+$(a,s)\sim(a',s')$ wtedy i tylko wtedy, gdy $as'=a's$,
+dla $(a,s),(a',s')\in R\times S$. W pierścieniach z dzielnikami zera
+tak zdefiniowana relacja nie musi być przechodnia.
+Należy dopuścić dodatkowy czynnik należący do $S$.
+
+\begin{przyklad}[Zawodność naiwnej relacji na ułamkach]
+\label{aa:prz:naive-local-relation}
+W $R=\mathbb Z/6\mathbb Z$ weźmy
+$S=\{[1],[2],[4]\}$; jest to zbiór multiplikatywny
+niezawierający zera. W relacji zadanej wyłącznie
+równością iloczynów krzyżowych mamy
+$( [0],[1])\sim([0],[2])$, ponieważ $0=0$,
+oraz $([0],[2])\sim([3],[1])$, ponieważ
+$[0]\cdot[1]=[3]\cdot[2]=[0]$.
+Jednak $([0],[1])\not\sim([3],[1])$, gdyż
+$[0]\cdot[1]\ne[3]\cdot[1]$.
+Relacja nie jest więc przechodnia. W poprawnej
+konstrukcji mnożnik $[2]\in S$ zeruje różnicę
+$[0]\cdot[1]-[3]\cdot[1]=[3]$.
+\end{przyklad}
+
+\begin{definicja}[Lokalizacja pierścienia]
+\label{aa:def:localization}
+Niech $R$ będzie przemiennym pierścieniem z jedynką,
+a $S\subseteq R$ dowolnym zbiorem multiplikatywnym.
+Na $R\times S$ definiujemy relację
+\[
+ (a,s)\sim(b,t)
+ \quad\Longleftrightarrow\quad
+ \exists u\in S:\ u(at-bs)=0_R.
+\]
+Klasę pary $(a,s)$ oznaczamy $a/s$. Zbiór klas
+nazywamy \emph{lokalizacją} $R$ względem $S$ i oznaczamy
+$S^{-1}R$. Na klasach określamy działania
+\[
+ \frac as+\frac bt=\frac{at+bs}{st},\qquad
+ \frac as\cdot\frac bt=\frac{ab}{st}.
+\]
+\end{definicja}
+
+\begin{twierdzenie}[Poprawność konstrukcji lokalizacji]
+\label{aa:tw:localization-well-defined}
+Niech $R$ będzie przemiennym pierścieniem z jedynką,
+a $S\subseteq R$ dowolnym zbiorem multiplikatywnym.
+Dla $(a,s),(b,t)\in R\times S$ określmy
+$(a,s)\sim(b,t)$ wtedy i tylko wtedy, gdy istnieje $u\in S$
+takie, że $u(at-bs)=0_R$. Wówczas $\sim$ jest relacją
+równoważności na $R\times S$, a wzory
+\[
+\frac as+\frac bt=\frac{at+bs}{st},\qquad
+\frac as\cdot\frac bt=\frac{ab}{st}
+\]
+są dobrze określone na klasach i czynią $S^{-1}R$
+przemiennym pierścieniem z jedynką. Odwzorowanie
+$\iota:R\to S^{-1}R$, $a\mapsto a/1_R$, jest
+homomorfizmem pierścieni; każdy $s/1_R$ dla $s\in S$
+jest jednostką lokalizacji o odwrotności $1_R/s$.
+\end{twierdzenie}
+\begin{proof}
+Jeśli $0_R\in S$, oba zbiory ideałów pierwszych są puste:
+każdy ideał zawiera $0_R$, a $S^{-1}R$ jest pierścieniem
+zerowym. Dalej zakładamy $0_R\notin S$.
+
+Jeżeli $0_R\in S$, to $0_T=f(0_R)$ musi być jednostką,
+a więc $0_T=1_T$ i $T$ jest pierścieniem zerowym. Z pierścienia
+zerowego do pierścienia zerowego istnieje dokładnie jeden
+homomorfizm zachowujący jedynkę, zgodny z podanym wzorem.
+W pozostałej części dowodu zakładamy $0_R\notin S$.
+
+\emph{Relacja równoważności.} Zwrotność wynika z
+$1_R(as-sa)=0_R$, a symetria z zamiany znaku
+różnicy. Dla przechodniości załóżmy
+$(a,s)\sim(b,t)$ oraz $(b,t)\sim(c,v)$.
+Istnieją $u,w\in S$ takie, że
+$u(at-bs)=0_R$ i $w(bv-ct)=0_R$.
+Pomnóżmy pierwszą równość przez $wv$,
+a drugą przez $us$. Po dodaniu otrzymujemy
+\[
+ uwt(av-cs)=0_R.
+\]
+Ponieważ $uwt\in S$, zachodzi $(a,s)\sim(c,v)$.
+
+\emph{Niezależność działań od reprezentantów.}
+Załóżmy $(a,s)\sim(a',s')$ i $(b,t)\sim(b',t')$.
+Wtedy pewne $u,w\in S$ zerują odpowiednio
+$as'-a's$ oraz $bt'-b't$. Dla dodawania różnica
+liczników po sprowadzeniu wyników do wspólnego mianownika
+jest równa
+\[
+ (at+bs)s't'-(a't'+b's')st
+ =tt'(as'-a's)+ss'(bt'-b't).
+\]
+Po pomnożeniu przez $uw\in S$ oba składniki
+po prawej znikają, więc sumy wyznaczają tę samą klasę.
+Podobnie dla mnożenia różnica wynosi
+\[
+ ab s't'-a'b' st
+ =bt'(as'-a's)+a's(bt'-b't),
+\]
+która również znika po pomnożeniu przez $uw$.
+Mianowniki wynikowych ułamków należą do $S$.
+
+\emph{Aksjomaty pierścienia.} Łączność i przemienność
+obu działań oraz rozdzielność wynikają z odpowiednich
+tożsamości w $R$ po sprowadzeniu ułamków do wspólnych
+mianowników. Dla przykładu
+$((a/s)+(b/t))+(c/v)=(atv+bsv+cst)/(stv)$,
+co nie zależy od nawiasowania. Elementem zerowym
+jest $0_R/1_R$, elementem przeciwnym do $a/s$
+jest $(-a)/s$, a jedynką $1_R/1_R$. Jeżeli $0_R\notin S$,
+te dwie klasy są różne: ich równość wymagałaby
+$u(1_R-0_R)=0_R$ dla pewnego $u\in S$, czyli $0_R\in S$.
+Jeżeli $0_R\in S$, wybór $u=0_R$ pokazuje, że wszystkie pary
+są równoważne; lokalizacja jest pierścieniem zerowym.
+
+Wzory na działania pokazują, że $\iota$ zachowuje
+dodawanie, mnożenie i jedynkę. Dla $s\in S$ mamy
+$(s/1_R)(1_R/s)=s/s=1_R/1_R$,
+ponieważ $s\cdot1_R-1_R\cdot s=0_R$.
+Stąd $s/1_R$ jest odwracalny.
+\end{proof}
+
+\begin{stwierdzenie}[Kiedy element staje się zerem?]
+\label{aa:st:local-zero-kernel}
+Niech $R$ będzie przemiennym pierścieniem z jedynką,
+a $S\subseteq R$ zbiorem multiplikatywnym niezawierającym
+zera. Niech $\iota:R\to S^{-1}R$ będzie homomorfizmem
+kanonicznym, $\iota(a)=a/1_R$. Dla $a\in R$ zachodzi
+$\iota(a)=0$ w $S^{-1}R$ wtedy i tylko wtedy,
+gdy istnieje $s\in S$ z $sa=0_R$.
+W szczególności $\iota$ jest różnowartościowe, jeśli
+żaden element $S$ nie jest dzielnikiem zera.
+Gdy $R$ jest dziedziną całkowitości, warunek ten zachodzi
+automatycznie dla $0_R\notin S$.
+\end{stwierdzenie}
+\begin{proof}
+Równość $a/1_R=0_R/1_R$ oznacza z definicji relacji
+istnienie $s\in S$ z
+$s(a\cdot1_R-0_R\cdot1_R)=sa=0_R$.
+Jeśli żaden element $s\in S$ nie jest dzielnikiem zera,
+równość ta wymusza $a=0_R$,
+więc jądro $\iota$ jest zerowe.
+\end{proof}
+
+\begin{przyklad}[Lokalizacja liczb całkowitych]
+\label{aa:prz:local-z}
+Dla $R=\mathbb Z$ i $S=\{2^n:n\ge0\}$
+lokalizacja jest pierścieniem
+$\mathbb Z[1/2]=\{a/2^n:a\in\mathbb Z,\ n\ge0\}\subset\mathbb Q$.
+Dołączyliśmy odwrotność liczby $2$, ale nie
+odwrotność liczby $3$. Gdyby $1/3=a/2^n$,
+to $3a=2^n$, co wymagałoby $3\mid 2^n$,
+a to jest niemożliwe.
+
+Przy $S=\{2^a3^b:a,b\in\mathbb N_0\}$ otrzymujemy
+$\mathbb Z[1/6]$, a jego jednostkami są dokładnie
+liczby $\pm2^m3^n$, gdzie $m,n\in\mathbb Z$.
+Rzeczywiście, te liczby mają odwrotności tej samej postaci.
+Jeżeli ułamek $u/(2^a3^b)$ jest jednostką, to po
+pomnożeniu przez odwrotność również należącą do
+$\mathbb Z[1/6]$ jego licznik $u$ musi dzielić pewną
+liczbę postaci $2^c3^d$ w $\mathbb Z$. Jednoznaczny
+rozkład na czynniki w $\mathbb Z$ wymusza
+$u=\pm2^r3^s$ dla pewnych $r,s\ge0$.
+\end{przyklad}
+
+\section{Własność uniwersalna lokalizacji i zachowanie ideałów}
+Interpretację tej własności w języku reprezentowalności podano w \atlasref{KAT-09::cat:ex:localization-rep}{KAT-09: lokalizacja jako obiekt reprezentujący}.
+
+\begin{twierdzenie}[Własność uniwersalna lokalizacji]
+\label{aa:tw:localization-universal}
+Niech $R,T$ będą przemiennymi pierścieniami z jedynką,
+$S\subseteq R$ dowolnym zbiorem multiplikatywnym i $f:R\to T$
+homomorfizmem zachowującym jedynkę, takim, że
+$f(s)\in T^\times$ dla każdego $s\in S$.
+Niech $\iota:R\to S^{-1}R$ oznacza homomorfizm
+kanoniczny $\iota(a)=a/1_R$. Istnieje dokładnie jeden
+homomorfizm pierścieni $\bar f:S^{-1}R\to T$
+spełniający $\bar f\circ\iota=f$.
+Jest zadany wzorem $\bar f(a/s)=f(a)f(s)^{-1}$.
+\end{twierdzenie}
+\begin{proof}
+Najpierw sprawdzamy niezależność od reprezentantów.
+Jeśli $a/s=b/t$, to pewne $u\in S$ spełnia
+$u(at-bs)=0_R$. Po zastosowaniu $f$ dostajemy
+$f(u)(f(a)f(t)-f(b)f(s))=0_T$.
+Ponieważ $f(u)$ jest jednostką, możemy pomnożyć
+przez $f(u)^{-1}$, a następnie przez
+$f(s)^{-1}f(t)^{-1}$, otrzymując
+$f(a)f(s)^{-1}=f(b)f(t)^{-1}$.
+Zatem wzór ma jednoznaczny sens na klasach.
+Zachowanie dodawania i mnożenia wynika ze zwykłych
+wzorów na działania na ułamkach; jedynka przechodzi
+na $f(1_R)f(1_R)^{-1}=1_T$.
+
+Dla jednoznaczności zauważmy, że w lokalizacji
+$a/s=(a/1_R)(s/1_R)^{-1}$.
+Każdy homomorfizm przedłużający $f$ musi więc
+wysyłać $a/s$ na $f(a)f(s)^{-1}$. Otrzymana mapa
+jest jedynym możliwym przedłużeniem.
+\end{proof}
+
+\begin{definicja}[Rozszerzenie ideału do lokalizacji]
+\label{aa:def:ideal-extension-local}
+Niech $R$ będzie przemiennym pierścieniem z jedynką,
+$S\subseteq R$ zbiorem multiplikatywnym niezawierającym
+zera, a $I\subseteq R$ ideałem. Przez $S^{-1}I$ oznaczamy
+zbiór
+\[
+ S^{-1}I=\{z\in S^{-1}R:\exists a\in I\ \exists s\in S\quad z=a/s\}.
+\]
+Wymagamy istnienia takiego reprezentanta, nie tego,
+by każdy reprezentant miał licznik w $I$. Jest to ideał pierścienia
+$S^{-1}R$ i nazywamy go \emph{rozszerzeniem ideału} $I$.
+\end{definicja}
+\begin{lemat}[Rozszerzenie ideału jest ideałem]
+\label{aa:lem:local-ideal-is-ideal}
+Niech $R$ będzie przemiennym pierścieniem z jedynką,
+$S\subseteq R$ zbiorem multiplikatywnym niezawierającym
+zera, a $I\subseteq R$ ideałem. Wtedy zbiór $S^{-1}I$
+jest ideałem pierścienia $S^{-1}R$.
+\end{lemat}
+\begin{proof}
+Element $0/1$ należy do $S^{-1}I$, bo $0\in I$.
+Jeśli $a/s,b/t\in S^{-1}I$, gdzie $a,b\in I$, to
+$(a/s)-(b/t)=(at-bs)/(st)$, a $at-bs\in I$,
+ponieważ $I$ jest ideałem. Zatem zbiór jest podgrupą
+addytywną. Dla dowolnego $c/u\in S^{-1}R$ mamy
+$(c/u)(a/s)=ca/(us)$, a $ca\in I$.
+To dowodzi zamkniętości na mnożenie przez elementy lokalizacji.
+\end{proof}
+
+\begin{lemat}[Przynależność do rozszerzenia ideału]
+\label{aa:lem:local-ideal-membership}
+Niech $R$ będzie przemiennym pierścieniem z jedynką,
+$S\subseteq R$ zbiorem multiplikatywnym niezawierającym
+zera, a $I\subseteq R$ ideałem. Dla $a\in R$ i $s\in S$ zachodzi
+$a/s\in S^{-1}I$ wtedy i tylko wtedy, gdy
+istnieje $u\in S$ takie, że $ua\in I$.
+Ponadto $S^{-1}I$ jest ideałem właściwym wtedy
+i tylko wtedy, gdy $I\cap S=\varnothing$.
+\end{lemat}
+\begin{proof}
+Jeżeli $a/s=b/t$ dla $b\in I$, $t\in S$,
+to istnieje $v\in S$ z $v(at-bs)=0$.
+Wobec tego $(vt)a=(vs)b\in I$, a $vt\in S$.
+Odwrotnie, jeśli $ua\in I$, to
+$a/s=(ua)/(us)$, ponieważ iloczyny krzyżowe są
+równe, zatem ułamek należy do $S^{-1}I$.
+
+Ideał $S^{-1}I$ jest całym pierścieniem dokładnie wtedy,
+gdy zawiera jedynkę $1_R/1_R$. Z pierwszej części
+jest to równoważne istnieniu $u\in S$ z
+$u\cdot1_R=u\in I$, czyli $I\cap S\ne\varnothing$.
+\end{proof}
+
+\begin{twierdzenie}[Kontrakcja rozszerzonego ideału i nasycenie]
+\label{aa:tw:localization-saturation}
+Niech $R$ będzie przemiennym pierścieniem z jedynką,
+$S\subseteq R$ zbiorem multiplikatywnym niezawierającym
+zera, a $I\subseteq R$ ideałem. Niech
+$\iota:R\to S^{-1}R$, $\iota(a)=a/1_R$, będzie
+homomorfizmem kanonicznym. Przeciwobraz ideału
+$S^{-1}I$ ma postać
+\[
+ \iota^{-1}(S^{-1}I)=I^S
+ :=\{a\in R:\ \exists s\in S\ \ sa\in I\}.
+\]
+W szczególności $I^S$ jest ideałem zawierającym $I$.
+Równość $I^S=I$ nie musi zachodzić.
+\end{twierdzenie}
+\begin{proof}
+Z Lematu~\ref{aa:lem:local-ideal-membership} wynika,
+że $a/1\in S^{-1}I$ dokładnie wtedy, gdy $sa\in I$
+dla pewnego $s\in S$. To jest dokładnie definicja
+przeciwobrazu oraz zbioru $I^S$.
+Przeciwobraz ideału przez homomorfizm jest ideałem:
+jeśli $a,b\in I^S$, to $sa,tb\in I$ dla pewnych
+$s,t\in S$, zatem $st(a-b)=t(sa)-s(tb)\in I$;
+ponadto $s(ra)=r(sa)\in I$ dla każdego $r\in R$.
+Wreszcie $I\subseteq I^S$, gdyż $1\in S$.
+\end{proof}
+
+\begin{przyklad}[Nasycenie może powiększyć ideał]
+\label{aa:prz:localization-saturation-z}
+Niech $R=\mathbb Z$, $S=\{2^n:n\ge0\}$
+oraz $I=(6)$. Mamy $I^S=(3)$.
+Jeśli $a\in I^S$, to dla pewnego $n$ liczba $6$
+dzieli $2^na$, co wymusza $3\mid a$.
+Odwrotnie, gdy $3\mid a$, liczba $2a$ jest
+podzielna przez $6$, więc $a\in I^S$.
+W lokalizacji $\mathbb Z[1/2]$ ideały generowane
+przez $6$ i przez $3$ są jednak identyczne,
+ponieważ $6=2\cdot3$ i $2$ stało się jednostką.
+\end{przyklad}
+
+\begin{twierdzenie}[Pierwiastnik ideału a lokalizacja]
+\label{aa:tw:localization-radical}
+Niech $R$ będzie przemiennym pierścieniem z jedynką,
+$S\subseteq R$ zbiorem multiplikatywnym
+niezawierającym zera, a $I\subseteq R$ ideałem.
+W pierścieniu $S^{-1}R$ zachodzi równość ideałów
+\[
+ \sqrt{S^{-1}I}=S^{-1}(\sqrt I).
+\]
+\end{twierdzenie}
+\begin{proof}
+Weźmy $a/s\in S^{-1}(\sqrt I)$.
+Z definicji rozszerzenia ideału istnieją
+$b\in\sqrt I$ i $t\in S$ takie, że $a/s=b/t$.
+Ponieważ $b\in\sqrt I$, istnieje liczba naturalna
+$n\ge1$ z $b^n\in I$. Stąd
+$(a/s)^n=b^n/t^n\in S^{-1}I$, czyli
+$a/s\in\sqrt{S^{-1}I}$. To daje pierwsze zawieranie.
+
+Dla zawierania odwrotnego niech
+$a/s\in\sqrt{S^{-1}I}$. Dla pewnego $n\ge1$
+mamy $a^n/s^n\in S^{-1}I$.
+Na mocy Lematu~\ref{aa:lem:local-ideal-membership}
+istnieje $u\in S$ takie, że $ua^n\in I$.
+Ponieważ $I$ jest ideałem, także
+$(ua)^n=u^{n-1}(ua^n)\in I$.
+Z definicji pierwiastnika wynika $ua\in\sqrt I$.
+Równość ułamków $a/s=(ua)/(us)$ jest poprawna,
+gdyż oba iloczyny krzyżowe są równe $aus$.
+Ponieważ $ua\in\sqrt I$ i $us\in S$,
+otrzymujemy $a/s\in S^{-1}(\sqrt I)$.
+Równość ideałów została udowodniona.
+\end{proof}
+
+\begin{przyklad}[Pierwiastniki po odwróceniu dwójki]
+\label{aa:prz:localization-radical-example}
+Niech $R=\mathbb Z$, $I=(12)$ oraz
+$S=\{2^n:n\in\mathbb N_0\}$.
+W pierścieniu $\mathbb Z$ zachodzi
+$\sqrt{(12)}=(6)$: liczba całkowita ma pewną
+potęgę podzielną przez $12=2^2\cdot3$ wtedy
+i tylko wtedy, gdy sama jest podzielna przez
+$2$ i $3$. Po odwróceniu liczby $2$ mamy
+$S^{-1}(12)=(3)$ i $S^{-1}(6)=(3)$,
+gdzie ideały zapisano już w $\mathbb Z[1/2]$.
+Istotnie, $12=3\cdot 2^2$ i $6=3\cdot2$,
+a potęgi $2$ są jednostkami lokalizacji.
+Twierdzenie daje więc
+$\sqrt{(3)}=(3)$ w $\mathbb Z[1/2]$,
+co zgadza się także z faktem, że
+$\mathbb Z[1/2]/(3)\cong\mathbb F_3$ jest ciałem.
+Istotnie, redukcja modulo $3$ wysyła $2$ na jednostkę,
+więc własność uniwersalna daje homomorfizm
+$a/2^n\mapsto[a][2]^{-n}$. Jest on surjektywny,
+a jego jądro składa się dokładnie z ułamków o liczniku
+podzielnym przez $3$, czyli z ideału $(3)$ lokalizacji.
+\end{przyklad}
+
+\section{Ideały pierwsze po lokalizacji i pierścienie lokalne}
+\begin{twierdzenie}[Odpowiedniość ideałów pierwszych przy lokalizacji]
+\label{aa:tw:prime-local-correspondence}
+Niech $R$ będzie przemiennym pierścieniem z jedynką,
+a $S\subseteq R$ zbiorem multiplikatywnym niezawierającym zera.
+Niech $\iota:R\to S^{-1}R$ oznacza homomorfizm
+kanoniczny $\iota(a)=a/1_R$. Przyporządkowania
+$P\mapsto S^{-1}P$ oraz $Q\mapsto\iota^{-1}(Q)$
+są wzajemnie odwrotnymi
+bijekcjami między ideałami pierwszymi $P$ pierścienia $R$
+spełniającymi $P\cap S=\varnothing$ a ideałami
+pierwszymi $Q$ lokalizacji $S^{-1}R$.
+Obie operacje zachowują i odzwierciedlają inkluzję.
+\end{twierdzenie}
+\begin{proof}
+Niech $P$ będzie ideałem pierwszym pierścienia $R$
+rozłącznym z $S$. Rozszerzenie $S^{-1}P$ jest właściwe
+na mocy Lematu~\ref{aa:lem:local-ideal-membership}.
+Jeśli iloczyn $(a/s)(b/t)=ab/(st)$ należy do tego
+ideału, istnieje $u\in S$ z $uab\in P$.
+Ponieważ $u\notin P$ i $P$ jest pierwszy, otrzymujemy
+$ab\in P$, a następnie $a\in P$ lub $b\in P$.
+Zatem przynajmniej jeden z ułamków $a/s$, $b/t$
+należy do $S^{-1}P$, co dowodzi jego pierwszości.
+Ponadto $a/1_R\in S^{-1}P$ dokładnie wtedy,
+gdy $ua\in P$ dla pewnego $u\in S$.
+Pierwszość $P$ i $u\notin P$ dają wtedy $a\in P$.
+W ten sposób przeciwobraz $S^{-1}P$ jest równy $P$.
+
+Odwrotnie, niech $Q$ będzie ideałem pierwszym $S^{-1}R$
+i połóżmy $P=\iota^{-1}(Q)$. Przeciwobraz ideału
+pierwszego przez homomorfizm jest pierwszy:
+$ab\in P$ oznacza $\iota(a)\iota(b)\in Q$, więc
+$\iota(a)\in Q$ lub $\iota(b)\in Q$.
+Ponieważ elementy $\iota(s)$ dla $s\in S$ są jednostkami,
+nie mogą należeć do właściwego ideału $Q$, zatem
+$P\cap S=\varnothing$.
+Wreszcie dla każdego $a/s\in S^{-1}R$ zachodzi
+\[
+ \frac as\in Q
+ \quad\Longleftrightarrow\quad
+ \frac a1=\frac s1\frac as\in Q
+ \quad\Longleftrightarrow\quad a\in P.
+\]
+W pierwszej równoważności wykorzystaliśmy odwracalność
+$s/1$: z przynależności $a/1$ do ideału wynika
+przynależność $(s/1)^{-1}(a/1)=a/s$.
+Stąd $Q=S^{-1}P$, a obie konstrukcje są odwrotne.
+Jeżeli $P_1\subseteq P_2$, to każdy ułamek z licznikiem
+w $P_1$ ma licznik w $P_2$, więc $S^{-1}P_1\subseteq S^{-1}P_2$.
+Przeciwobrazy zachowują inkluzje; zastosowanie operacji
+odwrotnej pokazuje też, że inkluzje są odzwierciedlane.
+\end{proof}
+
+Uzupełnijmy tę odpowiedniość o konkretny opis ilorazu lokalizacji.
+Niech $A$ będzie niezerowym pierścieniem przemiennym z jedynką,
+$S\subseteq A$ zbiorem multiplikatywnym, $1\in S$, $0\notin S$,
+a $\mathfrak p\subsetneq A$ ideałem pierwszym rozłącznym z $S$.
+Oznaczmy przez $\overline S$ obraz $S$ przez naturalny rzut
+$A\to A/\mathfrak p$.
+Jest to zbiór multiplikatywny zawierający jedynkę i niezawierający
+zera, ponieważ $\mathfrak p\cap S=\varnothing$.
+Korzystamy z Definicji~\ref{aa:def:localization} w tym rozdziale.
+Dla $a\in A$ i $s\in S$ określmy odwzorowanie wzorem
+\[
+\Phi:S^{-1}A\longrightarrow
+\overline S^{-1}(A/\mathfrak p),\qquad
+\Phi(a/s)=(a+\mathfrak p)/(s+\mathfrak p).
+\]
+Jest ono dobrze określone: jeśli $a/s=a'/s'$, to istnieje
+$t\in S$ z $t(as'-a's)=0$ w $A$ i ten sam warunek
+przechodzi do ilorazu, gdzie $t+\mathfrak p\in\overline S$.
+Dla $a\in A$ zapiszmy $\bar a=a+\mathfrak p$.
+Z definicji działań na ułamkach i działań w pierścieniu ilorazowym
+dla $a,b\in A$ oraz $s,t\in S$ otrzymujemy
+\[
+\begin{aligned}
+ \Phi(a/s+b/t)&=\frac{\overline{at+bs}}{\overline{st}}
+ =\frac{\bar a\bar t+\bar b\bar s}{\bar s\bar t}
+ =\Phi(a/s)+\Phi(b/t),\\
+ \Phi((a/s)(b/t))&=\frac{\overline{ab}}{\overline{st}}
+ =\frac{\bar a\bar b}{\bar s\bar t}
+ =\Phi(a/s)\Phi(b/t).
+\end{aligned}
+\]
+Ponadto $\Phi(1/1)=\bar 1/\bar 1$, czyli jedynka przechodzi
+na jedynkę. Zatem $\Phi$ jest homomorfizmem pierścieni.
+Jest on surjektywny, ponieważ każdy ułamek po prawej ma
+licznik postaci $\bar a$ i mianownik postaci $\bar s$ dla pewnych
+$a\in A$ oraz $s\in S$.
+Ponadto $\Phi(a/s)=0$ dokładnie wtedy, gdy dla pewnego
+$t\in S$ zachodzi $ta\in\mathfrak p$.
+Pierwszość $\mathfrak p$ oraz $t\notin\mathfrak p$ dają
+$a\in\mathfrak p$; w drugą stronę wystarczy wziąć $t=1$.
+Na mocy Lematu~\ref{aa:lem:local-ideal-membership} warunek
+istnienia takiego $t$ jest równoważny przynależności
+$a/s\in S^{-1}\mathfrak p$.
+Jądro $\Phi$ jest więc równe $S^{-1}\mathfrak p$.
+Z pierwszego twierdzenia o izomorfizmie pierścieni
+(Twierdzenie~\atlasref{AA-09::aa:tw:ring-isomorphism}{AA-09: pierwsze twierdzenie o izomorfizmie}) i surjektywności
+$\Phi$ otrzymujemy
+\[
+ (S^{-1}A)/(S^{-1}\mathfrak p)\cong
+ \overline S^{-1}(A/\mathfrak p).
+\]
+Ponieważ $A/\mathfrak p$ jest dziedziną całkowitości,
+a każdy element $\overline S$ jest niezerowy, jedynka lokalizacji
+nie jest zerem: jej równość z zerem wymagałaby istnienia
+niezerowego $\bar u\in\overline S$ z $\bar u\bar 1=0$.
+Jeżeli iloczyn dwóch ułamków $\bar a/\bar s$ i $\bar b/\bar t$
+jest zerem, to istnieje $\bar u\in\overline S$ takie, że
+$\bar u\bar a\bar b=0$. W dziedzinie i przy $\bar u\ne0$
+otrzymujemy $\bar a=0$ lub $\bar b=0$, a więc jeden z ułamków
+jest zerem. Lokalizacja po prawej stronie jest zatem
+niezerową dziedziną.
+
+
+\begin{definicja}[Pierścień lokalny]
+\label{aa:def:local-ring}
+Niech $R$ będzie przemiennym, niezerowym pierścieniem
+z jedynką. Pierścień $R$ nazywamy \emph{lokalnym},
+jeśli ma dokładnie jeden ideał maksymalny.
+Dla ideału pierwszego $P\subsetneq R$ definiujemy
+\emph{lokalizację w ideale pierwszym}
+$R_P=(R\setminus P)^{-1}R$.
+Zbiór $R\setminus P$ jest multiplikatywny:
+$1_R\notin P$, a jeśli $a,b\notin P$, to
+$ab\notin P$ na mocy pierwszości $P$.
+\end{definicja}
+
+\begin{twierdzenie}[Lokalizacja w ideale pierwszym jest pierścieniem lokalnym]
+\label{aa:tw:localization-at-prime}
+Niech $R$ będzie przemiennym pierścieniem z jedynką,
+a $P\subsetneq R$ ideałem pierwszym. Wtedy
+$R_P=(R\setminus P)^{-1}R$ jest pierścieniem lokalnym,
+a jego jedynym ideałem maksymalnym jest
+$PR_P=(R\setminus P)^{-1}P$.
+Dla $a\in R$ i $s\in R\setminus P$ element
+$a/s\in R_P$ jest jednostką wtedy i tylko wtedy,
+gdy $a\notin P$.
+\end{twierdzenie}
+\begin{proof}
+Dla $s\notin P$ element $s/1$ jest jednostką.
+Jeśli $a\notin P$, także $a/1$ jest jednostką,
+a więc $a/s=(a/1)(s/1)^{-1}$ jest jednostką.
+Jeżeli $a\in P$, to $a/s\in PR_P$, które jest
+ideałem właściwym na mocy rozłączności
+$P\cap(R\setminus P)=\varnothing$.
+Żadna jednostka nie leży w ideale właściwym,
+więc taki ułamek nie jest jednostką.
+
+Udowodniliśmy, że zbiór elementów nieodwracalnych
+pierścienia $R_P$ jest dokładnie $PR_P$.
+Jeśli $J\subsetneq R_P$ jest dowolnym ideałem właściwym,
+nie może zawierać jednostki, więc wszystkie jego
+elementy należą do $PR_P$. Stąd $J\subseteq PR_P$.
+Wynika z tego, że $PR_P$ jest maksymalny i że każdy
+inny ideał maksymalny musi być równy $PR_P$.
+\end{proof}
+
+\begin{twierdzenie}[Ciało reszt lokalizacji]
+\label{aa:tw:localization-residue-field}
+Niech $R$ będzie przemiennym pierścieniem z jedynką,
+a $P\subsetneq R$ jego ideałem pierwszym. Niech
+$R_P=(R\setminus P)^{-1}R$ i $PR_P=(R\setminus P)^{-1}P$.
+Wówczas
+\[
+ R_P/PR_P\ \longrightarrow\ \operatorname{Frac}(R/P),
+ \qquad (a/s)+PR_P\longmapsto (a+P)/(s+P)
+\]
+jest naturalnym izomorfizmem dla $a\in R$, $s\in R\setminus P$.
+Po prawej stronie występuje ciało ułamków dziedziny
+całkowitości $R/P$.
+\end{twierdzenie}
+\begin{proof}
+Ponieważ $P$ jest pierwszy, $R/P$ jest dziedziną,
+a więc ma ciało ułamków opisane w
+Lemacie~\ref{aa:lem:fracfield-well-defined}.
+Dla $a\in R$ i $s\in R\setminus P$ określmy
+\[
+ \Phi(a/s)=(a+P)/(s+P)\in\operatorname{Frac}(R/P).
+\]
+Mianownik jest niezerowy. Jeśli $a/s=b/t$,
+to dla pewnego $u\notin P$ mamy $u(at-bs)=0$.
+Po przejściu do $R/P$ i skróceniu niezerowej klasy
+$u+P$ otrzymujemy $(a+P)(t+P)=(b+P)(s+P)$;
+zatem $\Phi$ jest dobrze określone. Ze wzorów na
+ułamki wynika, że jest homomorfizmem pierścieni.
+Każdy element $\operatorname{Frac}(R/P)$ ma postać
+$(a+P)/(s+P)$ z $s\notin P$, więc $\Phi$ jest
+surjektywny. Ułamek $a/s$ należy do jądra dokładnie
+wtedy, gdy $a+P=0$, czyli $a\in P$; to z kolei
+jest równoważne $a/s\in PR_P$ na mocy
+Twierdzenia~\ref{aa:tw:localization-at-prime}.
+Pierwsze twierdzenie o izomorfizmie kończy dowód.
+\end{proof}
+
+W ramach Twierdzenia~\ref{aa:tw:localization-residue-field}
+oznaczmy przez $\iota:R\to R_P$, $a\mapsto a/1$,
+mapę lokalizacji, przez $\pi:R\to R/P$, $a\mapsto a+P$,
+mapę ilorazową, przez $\jmath:R/P\to\operatorname{Frac}(R/P)$,
+$b+P\mapsto(b+P)/(1+P)$, zanurzenie w ciało ułamków,
+oraz przez $\Phi:R_P\to\operatorname{Frac}(R/P)$,
+$a/s\mapsto(a+P)/(s+P)$, homomorfizm z dowodu.
+Poniższy diagram tych homomorfizmów jest komutatywny;
+$\ker\Phi=PR_P$.
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\node (R) at (0,1.8) {$R$};
+\node (Loc) at (5.0,1.8) {$R_P$};
+\node (Quot) at (0,0) {$R/P$};
+\node (Frac) at (5.0,0) {$\operatorname{Frac}(R/P)$};
+\draw[->] (R) -- node[above] {$\iota$} (Loc);
+\draw[->] (R) -- node[left] {$\pi$} (Quot);
+\draw[->] (Loc) -- node[right] {$\Phi$} (Frac);
+\draw[->] (Quot) -- node[below] {$\jmath$} (Frac);
+\end{tikzpicture}
+\end{center}
+W obu drogach z $R$ do $\operatorname{Frac}(R/P)$
+element $a$ przechodzi w $(a+P)/(1+P)$.
+
+\begin{przyklad}[Pierścień liczb wymiernych o mianownikach niepodzielnych przez $5$]
+\label{aa:prz:z-local-five}
+Dla $R=\mathbb Z$ i $P=(5)$ mamy
+$\mathbb Z_{(5)}=\{a/b:\ a,b\in\mathbb Z,\ 5\nmid b\}\subset\mathbb Q$.
+Na przykład $7/12$ i $1/3$ należą do tego pierścienia,
+a $1/5$ nie należy: gdyby $1/5=a/b$ z $5\nmid b$,
+z równości $b=5a$ wynikałaby sprzeczność.
+Element $a/b$ jest jednostką dokładnie wtedy,
+gdy $5\nmid a$, bo wówczas jego odwrotność $b/a$
+również ma mianownik niepodzielny przez $5$.
+Jedynym ideałem maksymalnym jest
+$5\mathbb Z_{(5)}$, a ciało reszt jest izomorficzne
+z $\mathbb F_5$ poprzez $a/b\mapsto[a][b]^{-1}$.
+\end{przyklad}
+
+\begin{przyklad}[Lokalizacja wielomianów w ideale $(x)$]
+\label{aa:prz:local-kxy}
+Weźmy $R=K[x,y]$ nad ciałem $K$ oraz
+$P=(x)$. Jest to ideał pierwszy, bo
+$K[x,y]/(x)\cong K[y]$ jest dziedziną całkowitości.
+Pierścień $R_P$ zawiera odwrotności wszystkich
+wielomianów spoza $(x)$, czyli tych, których
+wartość po podstawieniu $x=0$ jest niezerowym
+wielomianem zmiennej $y$.
+W szczególności $y$ staje się jednostką w $R_P$,
+ponieważ $y\notin(x)$, ale $x$ pozostaje nieodwracalny.
+Jedynym ideałem maksymalnym $R_P$ jest $(x)R_P$.
+Nie należy mylić tej konstrukcji z $K[x,x^{-1}]$,
+w którym odwracamy potęgi $x$. W tym pierścieniu
+$x$ jest jednostką, ale pierścień nie jest lokalny.
+Jeśli ciało $K$ ma co najmniej trzy elementy,
+wybierzmy $c\in K\setminus\{0,1\}$. Ideały $(x-1)$
+i $(x-c)$ są różne i maksymalne, ponieważ podstawienie
+odpowiednio $x=1$ i $x=c$ daje surjekcje
+$K[x,x^{-1}]\to K$ o tych właśnie jądrach.
+Jeśli $K=\mathbb F_2$, można zamiast drugiego użyć
+ideału $(x^2+x+1)$. Wielomian $p=x^2+x+1$ nie ma
+pierwiastka w $\mathbb F_2$, bo dla $x=0$ i $x=1$
+przyjmuje wartość $1$; jako wielomian stopnia dwa jest
+zatem nierozkładalny. W ciele $\mathbb F_2[x]/(p)$
+zachodzi $[x]([x]+[1])=[1]$, gdyż
+$x(x+1)=p-1=p+1$ w charakterystyce $2$.
+Stąd klasa $x$ jest odwracalna. Własność uniwersalna
+lokalizacji daje surjekcję
+$\mathbb F_2[x,x^{-1}]\to\mathbb F_2[x]/(p)$,
+która wysyła $f/x^n$ na $[f][x]^{-n}$.
+Jej jądro składa się dokładnie z ułamków o liczniku
+podzielnym przez $p$, czyli jest ideałem $(p)$
+pierścienia Laurenta. Zatem
+$\mathbb F_2[x,x^{-1}]/(p)\cong\mathbb F_2[x]/(p)$
+jest ciałem. Ideał $(p)$ w pierścieniu Laurenta
+jest więc maksymalny i różny od $(x-1)$, ponieważ
+$p(1)=1\ne0$.
+Istotna różnica jest następująca:
+\emph{odwrócenie jednego elementu nie oznacza lokalizacji
+w jednym ideale pierwszym}.
+\end{przyklad}
+
+\begin{uwaga}[Sprostowanie dotyczące pierścieni z dzielnikami zera]
+\label{aa:uw:localization-zerodivisors}
+W pierścieniu z dzielnikami zera lokalizacja może
+zidentyfikować dwa różne elementy. Na przykład
+w $R=\mathbb Z/6\mathbb Z$ dla
+$S=\{[1],[2],[4]\}$ mamy $[3]\cdot[2]=[0]$,
+więc klasa $[3]/[1]$ w $S^{-1}R$ jest zerowa.
+Lokalizacja jest tu izomorficzna z $\mathbb F_3$:
+redukcja modulo $3$ wysyła każdy element $S$ na
+jednostkę $\mathbb F_3$, więc z własności uniwersalnej
+otrzymujemy surjektywny homomorfizm
+$S^{-1}R\to\mathbb F_3$. Jeżeli $[a]/[2^n]$ ma obraz
+zerowy, to $3\mid a$; wtedy $[a]$ w $R$ jest klasą
+$[0]$ lub $[3]$, a obie stają się zerem w lokalizacji.
+Homomorfizm jest więc także różnowartościowy.
+Nie wolno zatem w ogólnym przypadku zastępować relacji
+z Definicji~\ref{aa:def:localization} przez zwykłą
+równość iloczynów krzyżowych bez dodatkowego czynnika.
+\end{uwaga}
+
+
+\section{Lokalizacja modułów i dokładność}
+\begin{definicja}[Lokalizacja modułu]
+Niech $S\subseteq A$ będzie multiplikatywny, a $M$
+$A$-modułem. Definiujemy $S^{-1}M$ jako klasy par
+$(m,s)$ modulo relacji
+$(m,s)\sim(n,t)$ wtedy i tylko wtedy, gdy istnieje
+$u\in S$ takie, że $u(tm-sn)=0$ w $M$.
+Działania to $(m/s)+(n/t)=(tm+sn)/(st)$ oraz
+$(a/s)(m/t)=(am)/(st)$. Jest to $S^{-1}A$-moduł.
+\end{definicja}
+Dla homomorfizmu $f:M\to N$ definiujemy
+$S^{-1}f:S^{-1}M\to S^{-1}N$ przez
+$(S^{-1}f)(m/s)=f(m)/s$. Wzór jest dobrze określony:
+z $u(tm-sn)=0$ wynika $u(tf(m)-sf(n))=0$.
+Wzory działań pokazują liniowość. Dla $S=A\setminus
+\mathfrak p$ zapisujemy również $M_{\mathfrak p}=S^{-1}M$.
+Ciąg homomorfizmów jest dokładny w danym module, gdy
+obraz poprzedniego homomorfizmu jest jądrem następnego.
+
+\begin{twierdzenie}[Lokalizacja zachowuje dokładność]
+\label{tw:loc-exact}
+Niech $A$ będzie pierścieniem, $S\subseteq A$ zbiorem
+multiplikatywnym i
+$M'\xrightarrow{f}M\xrightarrow{g}M''$ ciągiem
+$A$-modułów. Jeśli $\im f=\ker g$, to
+$\im(S^{-1}f)=\ker(S^{-1}g)$. W szczególności
+lokalizacja zachowuje krótkie ciągi dokładne.
+\end{twierdzenie}
+\begin{proof}
+Ponieważ $gf=0$, również $(S^{-1}g)(S^{-1}f)=0$,
+więc obraz zawiera się w jądrze. Odwrotnie,
+niech $m/s\in S^{-1}M$ należy do jądra
+$S^{-1}g$. Z definicji równości ułamków istnieje
+$u\in S$ takie, że $u\,g(m)=0$. Zatem
+$g(um)=0$, czyli $um=f(m')$ dla pewnego $m'\in M'$.
+W lokalizacji mamy
+$m/s=(um)/(us)=f(m')/(us)$, więc $m/s$
+należy do obrazu. Aby uzyskać pełną dokładność
+krótkiego ciągu, stosujemy argument do obu kolejnych
+par odwzorowań; na lewym końcu bierzemy $M'=0$.
+\end{proof}
+
+\section{Dokładny kompleks lokalizacji}
+Niech $A$ będzie pierścieniem przemiennym z jedynką, $M$ modułem
+nad $A$ i $f_0,\ldots,f_r\in A$, gdzie $r\ge0$. Dla każdego
+$g\in A$ oznaczamy przez $M_g$ lokalizację względem potęg $g$,
+dopuszczając moduł zerowy, jeśli pewna potęga $g$ jest zerem.
+Dla $J\subseteq\{0,\ldots,r\}$ oznaczmy $f_J=\prod_{j\in J}f_j$,
+przy czym $f_{\varnothing}=1$. Jeżeli $J\subseteq K$, to
+$\rho_{JK}:M_{f_J}\to M_{f_K}$ oznacza kanoniczny homomorfizm
+lokalizacji, który wysyła $m/f_J^n$ na
+$m(f_{K\setminus J})^n/f_K^n$. Jest on dobrze określony:
+równość ułamków po pomnożeniu przez potęgę $f_J$ pozostaje
+prawdziwa po przejściu do $M_{f_K}$. Homomorfizmy te spełniają
+$\rho_{KL}\rho_{JK}=\rho_{JL}$ dla $J\subseteq K\subseteq L$,
+co wynika z powyższych wzorów i rozłączności dołączanych indeksów.
+
+Dla $q\ge0$ niech $C^q=\prod_{|J|=q+1}M_{f_J}$, gdzie indeksy
+w $J$ zapisujemy rosnąco; dla $q>r$ przyjmujemy $C^q=0$.
+Definiujemy $d^q:C^q\to C^{q+1}$ wzorem
+\[
+(d^qc)_K=\sum_{a=0}^{q+1}(-1)^a
+ \rho_{K\setminus\{i_a\},K}(c_{K\setminus\{i_a\}}),
+\qquad K=\{i_0<\cdots<i_{q+1}\}.
+\]
+W złożeniu $d^{q+1}d^q$ każdy składnik z pominięciem dwóch
+indeksów $i_a,i_b$, $a<b$, występuje ze znakami
+$(-1)^a(-1)^{b-1}$ i $(-1)^b(-1)^a$. Homomorfizmy
+$\rho$ składają się do tego samego homomorfizmu, zatem
+składniki znoszą się parami i $d^{q+1}d^q=0$.
+Dla $\epsilon:M\to C^0$ zadanej rodziną $m/1$ mamy
+$d^0\epsilon=0$, ponieważ obie składowe na każdej parze
+indeksów są obrazem tego samego elementu $m$.
+
+\begin{twierdzenie}[Dokładny kompleks lokalizacji]
+\label{tw:affine-cech-exact}
+Niech $A$ będzie pierścieniem przemiennym z jedynką,
+$M$ dowolnym $A$-modułem i $f_0,\ldots,f_r\in A$
+takimi, że $(f_0,\ldots,f_r)=A$. Wtedy kompleks
+\[
+0\longrightarrow M\xrightarrow{\epsilon}
+\prod_iM_{f_i}\xrightarrow{d^0}
+\prod_{i<j}M_{f_if_j}\xrightarrow{d^1}\cdots
+\xrightarrow{d^{r-1}}M_{f_0\cdots f_r}\longrightarrow0
+\]
+jest dokładny; $\epsilon(m)$ jest rodziną obrazów
+$m$ we wszystkich lokalizacjach, a różniczki są
+określone powyższym wzorem na $d^q$.
+\end{twierdzenie}
+\begin{proof}
+Pokażemy najpierw, że dokładność ciągu modułów nad
+$A$ można sprawdzić po lokalizacji we wszystkich
+ideałach pierwszych. Jeśli $N$ jest niezerowym
+$A$-modułem, wybieramy $0\ne n\in N$ i ideał
+maksymalny $\mathfrak m$ zawierający właściwy ideał
+$\operatorname{Ann}(n)=\{a\in A:an=0\}$.
+Wówczas $n/1\ne0$ w $N_{\mathfrak m}$:
+gdyby $n/1=0$, pewien $s\notin\mathfrak m$
+spełniałby $sn=0$, co przeczy zawieraniu
+$\operatorname{Ann}(n)\subseteq\mathfrak m$.
+Dla kompleksu z różniczkami $d^q$ dokładność
+w stopniu $q$ jest równoważna zerowaniu się modułu
+$\ker d^q/\operatorname{im}d^{q-1}$.
+Dokładność lokalizacji (twierdzenie~\ref{tw:loc-exact})
+zapewnia, że lokalizacja tego ilorazu jest ilorazem
+jądra przez obraz zlokalizowanych różniczek.
+Jeśli kompleks po każdej lokalizacji jest dokładny,
+każdy taki iloraz musi być zerowy na mocy poprzedniego
+argumentu. Kierunek przeciwny wynika bezpośrednio
+z dokładności lokalizacji.
+
+Ustalmy więc $\mathfrak p\in\Spec A$. Ponieważ
+$(f_0,\ldots,f_r)=A$, istnieje indeks $j$ z
+$f_j\notin\mathfrak p$. W pierścieniu $A_{\mathfrak p}$
+element $f_j$ jest jednostką. Ponieważ iloczyny
+w kompleksie są skończone, ich lokalizacje są
+iloczynami zlokalizowanych modułów (skończony
+iloczyn jest sumą prostą). Po lokalizacji całego
+kompleksu w $\mathfrak p$ nadal oznaczamy jego
+wyrazy przez $C^q$ i wprowadźmy dodatkowy homomorfizm
+$h:C^q\to C^{q-1}$, który do składowej indeksowanej
+przez $(i_0,\ldots,i_{q-1})$ przypisuje składową
+indeksowaną przez $(j,i_0,\ldots,i_{q-1})$ z odpowiednim
+znakiem permutacji; jeśli indeks $j$ już występuje,
+kładziemy tę składową równą zeru. Odwzorowanie jest
+poprawnie określone, ponieważ dołączenie $f_j$
+nie zmienia lokalizacji po przejściu do $A_{\mathfrak p}$.
+Dla $q=0$ przyjmujemy $h:C^0\to M_{\mathfrak p}$,
+$h((m_i))=m_j$.
+
+Bezpośrednio z naprzemiennego wzoru na różniczkę
+wynikają tożsamości
+$h\epsilon=\operatorname{id}$ na $M_{\mathfrak p}$
+oraz $dh+hd=\operatorname{id}$ na każdym $C^q$.
+Aby sprawdzić je jawnie, rozszerzamy zapis kołańcuchów
+na dowolnie uporządkowane wielowskaźniki przez
+antysymetrię i kładziemy zero przy powtórzonym indeksie.
+Wówczas $(hc)_{i_0\ldots i_{q-1}}=c_{j i_0\ldots i_{q-1}}$
+przez kanoniczną identyfikację lokalizacji.
+Dla $q\ge1$, po wykonaniu wszystkich ograniczeń,
+\[
+\begin{aligned}
+(dhc)_{i_0\ldots i_q}
+ &=\sum_{a=0}^q(-1)^a c_{j i_0\ldots\widehat{i_a}\ldots i_q},\\
+(hdc)_{i_0\ldots i_q}
+ &=c_{i_0\ldots i_q}
+   +\sum_{a=0}^q(-1)^{a+1}c_{j i_0\ldots\widehat{i_a}\ldots i_q}.
+\end{aligned}
+\]
+Równości zachodzą także wtedy, gdy $j$ już należy
+do wielowskaźnika, ponieważ naprzemienny wzór
+różniczki znika na wielowskaźnikach z powtórzeniami.
+Zapis $|_i$ oznacza tu kanoniczny obraz w składowej
+indeksowanej przez $i$ po lokalizacji w $\mathfrak p$.
+Dla $q=0$ mamy $(\epsilon hc)_i=c_j|_{i}$
+oraz $(hdc)_i=c_i-c_j|_{i}$, gdzie używamy
+identyfikacji po lokalizacji w $\mathfrak p$.
+Suma w każdym stopniu wynosi $c$; ponadto
+$h\epsilon=\id$ wynika z odwracalności $f_j$.
+Zatem zlokalizowany kompleks jest ściągalny, a więc
+dokładny. Stwierdzona na początku lokalna zasada
+dokładności kończy dowód.
+\end{proof}
