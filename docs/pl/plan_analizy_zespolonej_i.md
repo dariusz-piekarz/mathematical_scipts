@@ -1030,3 +1030,7 @@ Teoria 2+1 zachowana na identycznym blobie e64f9d0384b4c5d2e0fa493a7ce65878dfd1c
 ### 11.12.2026 — AZ1-19, naprawa techniczna
 
 CI 48888421823: 22/22 wcześniejsze zestawy PASS, nowy test FAIL/ERROR przez błędną ścieżkę poprzednika AZ1-28. Naprawiono dwie ścieżki w teście, bez osłabiania asercji i bez zmian TeX. Raport audits/complex_analysis_i/2026-12-11-AZ1-19-technical-repair-01.md. Ponowny CI/PDF otwarty.
+
+### 11.12.2026 — AZ1-19, odbiór techniczny
+
+CI 48888825467 success na 353a90873857f00c686499696b841583cec90157: 23/23 zestawy testów, listingi, trzy przebiegi LaTeX, stabilność AUX/TOC, numer drukowany 23. Artefakt 16574544890; PDF 250 stron, SHA256 bc8492dd1ca9ec1a8e70089dfd4c9819e55e88c9d4c7a24d22973f7a507b95d6. Obejrzano 8/8 nowych stron (PDF 243–250, druk 238–245), bez zauważonych defektów. Odbiór lokalny AZ1-19 zakończony, źródło i 2+1 zachowane, stan tomu 23/50 aktywnych. Raport audits/complex_analysis_i/2026-12-11-AZ1-19-technical-review-01.md. Centralne formalne rejestry, manifest, pełne archiwa, produkcyjny resolver i wycofanie szkicu otwarte. Następnie AZ1-20 — przegląd materiałowy, jądro Poissona i zagadnienie Dirichleta, pozycja 24.
