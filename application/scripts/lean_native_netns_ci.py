@@ -82,6 +82,7 @@ def check_process_snapshot(pid, target):
 
 MEMORY_MIB = 512
 CPU_EQUIVALENTS = 1
+TASK_LIMIT = 128
 
 
 def fixture_profile():
@@ -240,7 +241,7 @@ import os, sys
 from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 from backend import lean_local_runtime_binary as binary
-from scripts.lean_native_netns_ci import fixture_profile
+from scripts.lean_native_netns_ci import fixture_profile, TASK_LIMIT
 directory = Path(sys.argv[2])
 exe = directory / "fixture"
 with exe.open("rb") as f, open("/proc/" + sys.argv[4] + "/ns/net", "rb") as host, \
@@ -252,7 +253,8 @@ with exe.open("rb") as f, open("/proc/" + sys.argv[4] + "/ns/net", "rb") as host
             executable=str(exe), models=str(directory / "models"),
             private_home=str(directory / "home"), host_netns_fd=host.fileno(),
             runtime_netns_fd=target.fileno(), memory_group_path=Path(sys.argv[5]),
-            model_root_fd=root, expected_manifest_sha256=sys.argv[6])
+            model_root_fd=root, expected_manifest_sha256=sys.argv[6],
+            expected_task_limit=int(sys.argv[7]) if len(sys.argv) > 7 else TASK_LIMIT)
     finally:
         os.close(root)
     print(result["error"], flush=True)
@@ -263,6 +265,10 @@ sys.exit(23)
     manifest_pin = hashlib.sha256(
         (directory / "models/manifests/registry.ollama.ai/library/fixture/q4").read_bytes()).hexdigest()
     args = [str(host_pid), str(memory_group), manifest_pin]
+    bad_limit = subprocess.run(command + [pin] + args + [str(TASK_LIMIT + 1)],
+                               cwd=directory / "home", input=b"", stdout=subprocess.PIPE, timeout=10)
+    require(bad_limit.returncode == 23 and bad_limit.stdout.strip() == b"task_group_control_mismatch",
+            "wrong task cap reached exec: " + repr(bad_limit.stdout))
     bad = subprocess.run(command + ["0" * 64] + args, cwd=directory / "home",
                          input=b"", stdout=subprocess.PIPE, timeout=10)
     require(bad.returncode == 23 and bad.stdout.strip() == b"runtime_binary_digest_mismatch",
@@ -304,8 +310,8 @@ sys.exit(23)
                 require(observed["status"] == "network_namespace_snapshot_observed",
                         "post-exec namespace mismatch")
             memory = lean_cgroup.observe_process_memory_group(
-                child.pid, memory_group, MEMORY_MIB, cpu_equivalents=CPU_EQUIVALENTS)
-            require(memory["status"] == "memory_group_snapshot_observed",
+                child.pid, memory_group, MEMORY_MIB, cpu_equivalents=CPU_EQUIVALENTS, task_limit=TASK_LIMIT)
+            require(memory["status"] == "memory_group_snapshot_observed" and memory['task_limit'] == TASK_LIMIT,
                     "post-exec cgroup mismatch")
         finally:
             child.stdin.close()
@@ -480,6 +486,7 @@ from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 from backend import lean_local_runtime_binary as binary
 from scripts.lean_smoke_socket_filter import install_and_probe, probe_exec_filter
+from scripts.lean_native_netns_ci import TASK_LIMIT
 try:
     probe_exec_filter()
 except RuntimeError:
@@ -495,7 +502,7 @@ with exe.open("rb") as f, open("/proc/" + sys.argv[5] + "/ns/net", "rb") as host
         executable=str(exe), models=str(directory / "models"),
         private_home=str(directory / "home"), host_netns_fd=host.fileno(),
         runtime_netns_fd=target.fileno(), memory_group_path=Path(sys.argv[6]),
-        outer_deadline=float(sys.argv[8]))
+        outer_deadline=float(sys.argv[8]), expected_task_limit=TASK_LIMIT)
     print(result["error"], file=sys.stderr, flush=True)
 sys.exit(23)
 """
@@ -672,7 +679,8 @@ with subprocess.Popen(
             else:
                 (fixture_dir / "home").mkdir(mode=0o700)
                 (fixture_dir / "models").mkdir(mode=0o700)
-        group = (lean_cgroup.ProcessGroup.create(MEMORY_MIB, cpu_equivalents=CPU_EQUIVALENTS)
+        group = (lean_cgroup.ProcessGroup.create(MEMORY_MIB, cpu_equivalents=CPU_EQUIVALENTS,
+                                                task_limit=TASK_LIMIT)
                  if use_memory_group else None)
         if group is not None:
             def clean_group():
@@ -795,6 +803,7 @@ with subprocess.Popen(
             print("ATLAS_NATIVE_NETNS_CGROUP_HTTP_OBSERVED: same fixture process, network and memory snapshots; offline unverified")
             print("ATLAS_NATIVE_NETNS_CPU_HTTP_OBSERVED: CPU bandwidth sampled across HTTP; offline unverified")
             print("ATLAS_NATIVE_PINNED_ELF_EXEC_OBSERVED: synthetic ELF, wrong digest rejected, post-exec identity and controls observed")
+            print("ATLAS_NATIVE_TASK_LIMIT_EXEC_OBSERVED: task cap checked before ELF exec, wrong cap rejected, post-exec cap observed")
             print("ATLAS_NATIVE_LAUNCH_STORE_OBSERVED: synthetic manifest and blobs bound to OLLAMA_MODELS before ELF exec; wrong manifest pin rejected; no model")
             print("ATLAS_NATIVE_STORE_READ_ONLY: private mount, append and create rejected with EROFS after exec; no model")
     if smoke is not None:

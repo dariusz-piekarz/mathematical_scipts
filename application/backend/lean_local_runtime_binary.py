@@ -181,7 +181,8 @@ def exec_pinned_ollama(raw_profile: bytes | None, fd: int, *,
                        host_netns_fd: int, runtime_netns_fd: int,
                        memory_group_path, outer_deadline: float | None = None,
                        model_root_fd: int | None = None,
-                       expected_manifest_sha256: str | None = None) -> dict:
+                       expected_manifest_sha256: str | None = None,
+                       expected_task_limit: int | None = None) -> dict:
     """Internal Linux exec primitive, never an API/GUI entry point.
 
     Call only in a dedicated, trusted single-threaded supervisor child,
@@ -193,6 +194,8 @@ def exec_pinned_ollama(raw_profile: bytes | None, fd: int, *,
     manifest pin: the exact OLLAMA_MODELS path and its contents are sampled
     under the same deadline before exec. Omitting both retains the version
     smoke primitive; it supplies no model-store evidence or authorization.
+    All exec variants require the supervisor's explicit pids.max. The same
+    group's task cap is sampled initially and again immediately before exec.
     """
     from backend import lean_cgroup as cgroup
     from backend import lean_local_network_namespace as network
@@ -214,6 +217,8 @@ def exec_pinned_ollama(raw_profile: bytes | None, fd: int, *,
         return reject("runtime_exec_store_binding_required")
     if model_root_fd is not None and (type(model_root_fd) is not int or model_root_fd < 3):
         return reject("invalid_root_descriptor")
+    if (type(expected_task_limit) is not int or not 1 <= expected_task_limit <= cgroup.MAX_GROUP_TASKS):
+        return reject("runtime_exec_task_limit_required")
     plan = checked["launch_plan"]
     request = plan["resource_request"]
     deadline = time.monotonic() + request["timeout_seconds"]
@@ -238,11 +243,27 @@ def exec_pinned_ollama(raw_profile: bytes | None, fd: int, *,
             runtime_netns_fd=runtime_netns_fd, outer_deadline=deadline)
         if ns["status"] != "network_namespace_snapshot_observed":
             return reject(ns["error"])
-        mem = cgroup.observe_process_memory_group(
-            os.getpid(), memory_group_path, request["ram_mib"],
-            cpu_equivalents=request["cpu_equivalents"], outer_deadline=deadline)
-        if mem["status"] != "memory_group_snapshot_observed":
-            return reject(mem["error"])
+        def observe_group():
+            return cgroup.observe_process_memory_group(
+                os.getpid(), memory_group_path, request["ram_mib"],
+                cpu_equivalents=request["cpu_equivalents"], task_limit=expected_task_limit,
+                outer_deadline=deadline)
+
+        def task_snapshot_observed(result):
+            key = result.get("memory_group_identity")
+            return (result.get("memory_group_snapshot_observed") is True
+                    and type(key) is tuple and len(key) == 2
+                    and all(type(value) is int and value > 0 for value in key)
+                    and type(result.get("task_limit")) is int
+                    and result["task_limit"] == expected_task_limit
+                    and type(result.get("task_count")) is int
+                    and 1 <= result["task_count"] <= expected_task_limit)
+
+        mem = observe_group()
+        if mem.get("status") != "memory_group_snapshot_observed":
+            return reject(mem.get("error") or "runtime_exec_group_unobserved")
+        if not task_snapshot_observed(mem):
+            return reject("runtime_exec_task_limit_unbound")
         initial = os.fstat(fd)
         if (not stat.S_ISREG(initial.st_mode) or initial.st_mode & (stat.S_ISUID | stat.S_ISGID)
                 or not initial.st_mode & 0o111):
@@ -279,6 +300,13 @@ def exec_pinned_ollama(raw_profile: bytes | None, fd: int, *,
         descriptor_error = _exec_descriptor_error()
         if descriptor_error:
             return reject(descriptor_error)
+        current_group = observe_group()
+        if current_group.get("status") != "memory_group_snapshot_observed":
+            return reject(current_group.get("error") or "runtime_exec_group_unobserved")
+        if not task_snapshot_observed(current_group):
+            return reject("runtime_exec_task_limit_unbound")
+        if current_group["memory_group_identity"] != mem["memory_group_identity"]:
+            return reject("runtime_exec_group_changed")
         if time.monotonic() >= deadline:
             return reject("runtime_exec_timeout")
         os.execve(fd, plan["argv"], plan["env"])

@@ -396,3 +396,28 @@ zaufany nadzorca musi kontrolować pisarzy i uprawnienia do cgroup, utrzymywać
 izolację oraz twardy termin i zakończenie. Sam limit zadań nie domyka pełnego
 nadzorcy i niezależnego odbioru. Bez modelu/inferencji, adaptera/API i zmian
 execution_allowed/certificate.
+
+## Limit zadań przed deskryptorowym exec (11.12.2026)
+
+`exec_pinned_ollama` wymaga teraz jawnego `expected_task_limit` od zaufanego
+nadzorcy, także w próbie samej wersji bez magazynu modelu. Brak lub wartość
+spoza 1–4096 blokuje kontrolę przed hashowaniem binarki i magazynu; bool
+nie jest liczbą dopuszczalną w tym kontrakcie.
+
+Kontroler cgroup otrzymuje tę samą wartość przy pierwszej kontroli i ponownie
+po kontroli magazynu oraz deskryptorów, bezpośrednio przed exec. Każdy wynik
+musi potwierdzać obserwację, tożsamość grupy, dokładny limit i dodatnią liczbę
+zadań nieprzekraczającą limitu. Brak danych, błąd lub zmiana tożsamości grupy
+zatrzymują start; wzrost liczby zadań w granicach limitu nie jest sam w sobie
+błędem. Wspólny termin pozostaje kontrolowany również po drugiej obserwacji.
+
+Natywna próba CI używa jawnego limitu 128 w swojej prywatnej grupie. Błędne
+oczekiwanie 129 musi zatrzymać testowy ELF przed exec. Dodatnia próba wymaga
+wykonania rzeczywistego deskryptorowego exec i odczytu limitu po starcie;
+dotychczasowe odmowy złego pinu binarki i manifestu pozostają wymagane.
+Próba rzeczywistej Ollama nadal dotyczy tylko wersji i pustego magazynu.
+
+To powiązanie limitu z próbkami przed startem, nie pełny nadzorca, twardy
+termin lub niezależny odbiór. Zaufany wywołujący musi wykluczyć zmianę
+konfiguracji i migracje po odczycie. Brak autoryzacji modelu/inferencji,
+adaptera/API i zmian execution_allowed/certificate.

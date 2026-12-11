@@ -79,7 +79,7 @@ class ExecIdentityTests(unittest.TestCase):
                 profile(b"weights"), 5, expected_runtime_sha256="0" * 64,
                 executable="/opt/atlas/ollama", models="/srv/models",
                 private_home="/run/private", host_netns_fd=3, runtime_netns_fd=4,
-                memory_group_path="/unused")
+                memory_group_path="/unused", expected_task_limit=128)
         self.assertEqual(result["error"], "runtime_exec_identity_unsafe")
         self.assertFalse(result["execution_allowed"])
         self.assertFalse(result["certificate"])
@@ -88,7 +88,10 @@ class ExecIdentityTests(unittest.TestCase):
 
 
 class ExecStoreBindingTests(unittest.TestCase):
-    def run_exec(self, *, store_result=None, changed_binary=False, **options):
+    group_result = {'status': 'memory_group_snapshot_observed', 'memory_group_snapshot_observed': True,
+                    'memory_group_identity': (1, 2), 'task_limit': 128, 'task_count': 1}
+
+    def run_exec(self, *, store_result=None, changed_binary=False, group_hook=None, **options):
         from backend import lean_cgroup, lean_local_network_namespace, lean_local_store
         info = SimpleNamespace(st_mode=stat.S_IFREG | 0o755, st_dev=1, st_ino=2,
                                st_size=4, st_mtime_ns=1, st_ctime_ns=1)
@@ -108,7 +111,7 @@ class ExecStoreBindingTests(unittest.TestCase):
             replace(lean_local_network_namespace, "observe_network_namespace",
                     return_value={"status": "network_namespace_snapshot_observed"})
             replace(lean_cgroup, "observe_process_memory_group",
-                    return_value={"status": "memory_group_snapshot_observed"})
+                    side_effect=group_hook, return_value=self.group_result)
             replace(binary.os, "fstat", side_effect=lambda *a, **k: SimpleNamespace(**vars(info)))
             replace(binary.os, "stat", side_effect=lambda *a, **k: SimpleNamespace(**vars(info)))
             replace(binary.os, "pread", return_value=b"\x7fELF")
@@ -122,7 +125,7 @@ class ExecStoreBindingTests(unittest.TestCase):
                     info.st_mtime_ns += 1
                 return store_result
             checked_store = replace(lean_local_store, "verify_store", side_effect=check_store)
-            arguments = dict(model_root_fd=8, expected_manifest_sha256="1" * 64)
+            arguments = dict(model_root_fd=8, expected_manifest_sha256="1" * 64, expected_task_limit=128)
             arguments.update(options)
             result = binary.exec_pinned_ollama(
                 profile(b"weights"), 5, expected_runtime_sha256="0" * 64,
@@ -132,6 +135,64 @@ class ExecStoreBindingTests(unittest.TestCase):
         self.assertFalse(result["execution_allowed"])
         self.assertFalse(result["certificate"])
         return result, execute, checked_store, verifier
+
+    def test_explicit_task_limit_is_required_before_any_binary_or_store_check(self):
+        for limit in (None, True, 0, -1, 4097, '128', 1.5):
+            with self.subTest(limit=limit):
+                result, execute, checked, verifier = self.run_exec(expected_task_limit=limit)
+                self.assertEqual(result['error'], 'runtime_exec_task_limit_required')
+                execute.assert_not_called()
+                checked.assert_not_called()
+                verifier.assert_not_called()
+
+    def test_same_task_limit_and_deadline_are_checked_twice(self):
+        calls = []
+        def hook(*args, **kwargs):
+            calls.append(kwargs)
+            return self.group_result
+        result, execute, _, verifier = self.run_exec(group_hook=hook)
+        self.assertEqual(result['error'], 'runtime_exec_unexpected_return')
+        execute.assert_called_once()
+        self.assertEqual(len(calls), 2)
+        self.assertEqual([x['task_limit'] for x in calls], [128, 128])
+        self.assertEqual([x['outer_deadline'] for x in calls],
+                         [verifier.call_args.kwargs['outer_deadline']] * 2)
+
+    def test_missing_incomplete_or_wrong_task_evidence_prevents_exec(self):
+        for field, value in (('task_limit', None), ('task_limit', True), ('task_limit', 129),
+                             ('task_count', None), ('task_count', 0), ('task_count', 129),
+                             ('memory_group_identity', None), ('memory_group_snapshot_observed', False)):
+            with self.subTest(field=field):
+                result, execute, checked, verifier = self.run_exec(group_hook=lambda *a, **k: {
+                    **self.group_result, field: value})
+                self.assertEqual(result['error'], 'runtime_exec_task_limit_unbound')
+                execute.assert_not_called()
+                checked.assert_not_called()
+                verifier.assert_not_called()
+
+    def test_postflight_task_failure_or_group_replacement_prevents_exec(self):
+        for change, error in (({'status': 'blocked', 'error': 'task_group_control_mismatch'},
+                                'task_group_control_mismatch'),
+                               ({'task_limit': 129}, 'runtime_exec_task_limit_unbound'),
+                               ({'memory_group_identity': (3, 4)}, 'runtime_exec_group_changed')):
+            count = 0
+            def hook(*args, **kwargs):
+                nonlocal count
+                count += 1
+                return {**self.group_result, **(change if count == 2 else {})}
+            with self.subTest(change=change):
+                result, execute, checked, verifier = self.run_exec(group_hook=hook)
+                self.assertEqual(result['error'], error)
+                self.assertEqual(count, 2)
+                checked.assert_called_once()
+                verifier.assert_called_once()
+                execute.assert_not_called()
+
+    def test_version_smoke_cannot_omit_the_task_limit(self):
+        result, execute, _, _ = self.run_exec(model_root_fd=None, expected_manifest_sha256=None,
+                                              expected_task_limit=None)
+        self.assertEqual(result['error'], 'runtime_exec_task_limit_required')
+        execute.assert_not_called()
 
     def test_exact_environment_store_and_shared_deadline_precede_exec(self):
         result, execute, checked, verifier = self.run_exec()
@@ -353,6 +414,6 @@ class RuntimeBinaryTests(unittest.TestCase):
                     self.raw, self.fd, expected_runtime_sha256=self.pin,
                     executable="/opt/atlas/ollama", models="/srv/models",
                     private_home="/run/private", host_netns_fd=3, runtime_netns_fd=4,
-                    memory_group_path="/unused")
+                    memory_group_path="/unused", expected_task_limit=128)
                 self.assertEqual(result["error"], "runtime_exec_identity_unsafe")
                 self.assertFalse(result["execution_allowed"])
