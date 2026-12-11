@@ -876,3 +876,7 @@ Blob 2c5a8a5f3d6db3921bd8e38b65a1a6a0013c7eed -> 90e81c70e2049cac7aa728aea539c17
 ## AT — DK-01, AT-12 sekcja 6, partia 1 (11.12.2026)
 
 Blob 90e81c70e2049cac7aa728aea539c1705834565b -> 470da285639b254fad35f8ec473c0d852e08eeea; 35 grup doprecyzowań R3/S3, lokalna rewalidacja pierwszej partii sekcji 6, zachowane historyczne E3/DG-01. Pokrycie 1146/2388 wierszy, 5/12 pełnych sekcji, globalnie 12/37. Raport: [sekcja 6, partia 1](../../audits/algebraic_topology/2026-12-11-AT-12-DK01-section-06-part-01.md). Różnice historyczne pierwszej partii sekcji 6 uzgodnione. Otwarte: pozostała sekcja 6, sekcje 7–12, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-12 sekcja 6, partia 2 — thm:serre-v5 i porównanie z fibracją przestrzeni dróg.
+
+## AT — DK-01, AT-12 sekcja 6, partia 2 (11.12.2026)
+
+Blob 470da285639b254fad35f8ec473c0d852e08eeea -> e159ad946c81170588119f5d943235e8c0907b86; 28 grup doprecyzowań R3/S3, lokalna rewalidacja partii 2 sekcji 6, historyczne E3/DG-01 zachowane. Pokrycie 1571/2589 wierszy, 5/12 pełnych sekcji, globalnie 12/37. Raport: [sekcja 6, partia 2](../../audits/algebraic_topology/2026-12-11-AT-12-DK01-section-06-part-02.md). Otwarte: partia 3 sekcji 6, sekcje 7–12, resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-12 sekcja 6, partia 3 — lokalny rachunek nad komórką i ogólne twierdzenie Serre'a.
