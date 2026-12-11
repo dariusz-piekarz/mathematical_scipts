@@ -940,3 +940,7 @@ Blob 3d6a67e8f5543eb40cbe5e6bb6d06613521b910d -> df215a534a5cac1c773ba4502c597e4
 ## AT — DK-01, AT-13 sekcja 6, partia 2 (11.12.2026)
 
 Blob df215a534a5cac1c773ba4502c597e419dc6ee27 -> 3ad244481490189798420b324a2a9d50447d3eba; 16 grup doprecyzowań R3/S3, lokalna rewalidacja wniosku o klasie Eulera i trzech przykładów, sekcja 6 domknięta; historyczne E3/DG-01 zachowane. Pokrycie 3392/3794 wierszy, 6/9 pełnych sekcji, globalnie 13/37. Raport: [sekcja 6, partia 2](../../audits/algebraic_topology/2026-12-11-AT-13-DK01-section-06-part-02.md). Otwarte: sekcje 7–9, pełny resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-13 sekcja 7 — funkcje sklejające i wiązki nad sferami, twierdzenie o konstrukcji przez równik oraz przykłady z kontrolą konwencji znaków.
+
+## AT — DK-01, AT-13 sekcja 7 (11.12.2026)
+
+Blob 3ad244481490189798420b324a2a9d50447d3eba -> 5fbbdb37d131bf2dce08781f32e20516c5b43a6f; lokalna rewalidacja twierdzenia o konstrukcji przez równik (trzy kroki) i przykładu z klasą Cherna, sekcja 7 domknięta; historyczne E3/DG-01 zachowane. Pokrycie 3710/3997 wierszy, 7/9 pełnych sekcji, globalnie 13/37. Raport: [sekcja 7](../../audits/algebraic_topology/2026-12-11-AT-13-DK01-section-07.md). Otwarte: sekcje 8–9, pełny resolver, archiwa, formalne uzgodnienie rejestrów, walidatory wykonawcze i aktualne CI/PDF. Następnie AT-13 sekcja 8 — dodatkowe konstrukcje, lemat o dołączaniu komórek w konstrukcji K(G,n), przykłady i granice hipotez.
