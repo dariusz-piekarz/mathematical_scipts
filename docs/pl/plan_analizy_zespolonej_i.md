@@ -43,7 +43,7 @@ Poniższa tabela rozdziela kolejność czytania i tworzenia od stabilnego identy
 | 19 | AZ1-25 | Odwzorowania konforemne | Biholomorfizmy, konforemność, przykłady jawne; odsyłacz do lokalnej odwrotności 02/09–10, nie powtarzać dowodu; 04,09–10,15. |
 | 20 | AZ1-26 | Lemat Schwarza i geometria dysku | Schwarz–Pick, przypadki równości, wyższy rząd, automorfizmy, metryka Poincarégo; 04,10,25; tu także Borel–Carathéodory |
 | 21 | AZ1-27 | Rodziny normalne | Montel, Vitali, Marty, Zalcman, rodziny meromorficzne; TO-18,01,08,11,26 |
-| 22 | AZ1-28 | Twierdzenie Riemanna o odwzorowaniu | Dowód, jednoznaczność, Bloch i Landau jako odrębne wyniki; 07,25–27 |
+| 22 | AZ1-28 | Twierdzenie Riemanna o odwzorowaniu konforemnym | Dowód, jednoznaczność, Bloch i Landau jako odrębne wyniki; 07,25–27 |
 | 23 | AZ1-19 | Funkcje harmoniczne | Sprzężenie harmoniczne, holomorficzność, własność wartości średniej, maksimum; PDE-03/14,07–10,25–26. |
 | 24 | AZ1-20 | Problem Dirichleta na dysku i półpłaszczyźnie | Całka Poissona, Harnack, wzór Schwarza; HA-03, PDE-03/14,19 |
 | 25 | AZ1-21 | Funkcje subharmoniczne | Własności i charakterystyki, log modułu, regularizacja, dystrybucje; PDE-14, DT,19–20 |
@@ -986,3 +986,7 @@ Odczyt warunków strukturalnych 21 istniejących testów potwierdza zgodność z
 ### 11.12.2026 — AZ1-28, lokalny odbiór techniczny
 
 CI 48824225589 success na 2be58d416194b4c604036b386f2bc546567f0249: 22/22 kroki testowe, listingi, trzy przebiegi LaTeX, stabilność AUX/TOC i numer 22; terminologia 48824225606 success. Artefakt 16542623780 zweryfikowany; PDF 242 strony, SHA256 9b83b38b76cbe747589290a86995c7a3b9aeff65b27d3597d45e6cf87eb885ad; obejrzano 10/10 nowych stron PDF 233–242 (druk 228–237), bez zauważonych defektów. Odbiór lokalny 22/22, plan AZ I 22/50. Raport audits/complex_analysis_i/2026-12-11-AZ1-28-technical-review-01.md. Bez zmian TeX, centralnych rejestrów i ITER6. Następnie przegląd materiałowy kolejnego rozdziału według planu.
+
+### 11.12.2026 — AZ1-28, korekta nazwy i kolejność dalszych prac
+
+Zgodnie z poleceniem użytkownika oraz Błockim (Funkcje analityczne, 2007, s. 63, §21, odniesienie do tw. 20.6) zmieniono tytuł rozdziału i głównego twierdzenia na „Twierdzenie Riemanna o odwzorowaniu konforemnym”. Blob 1516b28da26c519094a64e96ef1130849c5ddafc → cc4de72fad9ec9defb980e93293668c87c721271, tylko dwa nagłówki, dowody i etykiety identyczne; odbiór matematyczny zachowany, odświeżenie CI/PDF wymagane. Raport audits/complex_analysis_i/2026-12-11-AZ1-28-title-correction-01.md. Wcześniejsza zapowiedź AZ1-29 jako bezpośrednio kolejnego rozdziału była niezgodna z zatwierdzonym planem: po pozycji 22 następuje AZ1-19 (funkcje harmoniczne), potem AZ1-20–24, a AZ1-29 na pozycji 29, z zależnością od AZ1-20. Nie zmieniano kolejności planu.
