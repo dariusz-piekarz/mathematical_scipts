@@ -1086,3 +1086,7 @@ Właściciel AT. Blob 4600cbccc9656a2d273134e5c344b72fbc2c4238 -> 5e1fd1a65d753f
 ## AT — AT-16 DK-01, sekcja 4, partia 2 (12.12.2026)
 
 Właściciel AT. Blob 5e1fd1a65d753f1c6abe494b185835925adbd8e9 -> f55d097cea3f2a94890e02dd541a900b07000cf5. Lokalnie odebrano twierdzenie o pierwszym stabilnym elemencie Hopfa, dowód, przykład stabilizacji, rysunek i uwagę; domknięto sekcję 4. Pokrycie 2206/2630 wierszy, 4/7 sekcji, 8/10 dowodów, 3/5 przykładów. Etykiety i pozostałe jednostki zachowane. Globalny lokalny DK-01 16/37. Historyczne E3/DG-01 zachowane. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-section-04-part-02.md). Resolver, CI/PDF, archiwa i rejestry otwarte. Następnie sekcja 5 — stabilne odwzorowania między skończonymi kompleksami, składanie klas i stabilizacja przez adjunkcję.
+
+## AT — AT-16 DK-01, sekcja 5 (12.12.2026)
+
+Właściciel AT. Blob f55d097cea3f2a94890e02dd541a900b07000cf5 -> 9148406e4a9ae439ce0d9be7bf99e382f4a64e6c. Lokalnie odebrano definicję klas stabilnych, strukturę grupy i składanie, stwierdzenie o stabilizacji z dowodem (adjunkcja, kryterium komórkowe, korekta radialna, HEP) i uwagę. Pokrycie 2477/2698 wierszy, 5/7 sekcji, 9/10 dowodów, 3/5 przykładów. Etykiety i pozostałe jednostki zachowane. Globalny lokalny DK-01 16/37. Historyczne E3/DG-01 zachowane. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-section-05.md). Resolver, CI/PDF, archiwa i rejestry otwarte. Następnie sekcja 6 — widma, widmo sferyczne, widmo Eilenberga–Mac Lane'a i reprezentacja kohomologii.
