@@ -1112,3 +1112,8 @@ Na przypiętym 84d3c97b91ec69c94f91cc7973b63cfcd07325de odczytano kandydatów no
 ### 12.12.2026 — AZ I, lokalny odbiór notacji miar
 
 Na 0f82fa8bc9bd5ed07b2af71f07cf7524dc466e47 lokalna rewalidacja zmienionych fragmentów AZ1-12/19/20/21 zakończona; zachowano wcześniejsze audyty w niezmienionym zakresie. CI 48957477212 success (24/24 zestawy, resolver zakresowy, listingi, LaTeX), artefakt 16609971048, PDF 263 strony, SHA256 0cde4677ba09361efb9398737103c7ff3ad1423827503c3cd8d554c14caf4b4a. Zgodne AUX/TOC; porównanie tekstu: 18 zmienionych stron, oględziny miniatur 18/18, szczegółowe 109,248,249,251. Bez zauważonych defektów. Raport audits/complex_analysis_i/2026-12-12-AZ1-measure-notation-local-acceptance.md. Centralne formalne rejestry, archiwa historyczne i produkcyjny resolver otwarte. AZ1-21 nieaktywny, bez formalnego odbioru całej teorii. Następnie domknięcie sekcji 2 i tworzenie sekcji 3.
+
+
+### 12.12.2026 — AZ1-21, tworzenie partii 2
+
+Decyzja językowa: regularyzacja, nie regularizacja; dopisano do standardu. Domknięto sekcję 2 (składanie z niemalejącą funkcją wypukłą, dodatnie potęgi modułu, regularyzowana obwiednia supremum; bez założenia mierzalności punktowego supremum). Rozpoczęto sekcję 3 (monotoniczność średnich okręgowych i po dyskach, granica punktowa). 677 wierszy, 12 dowodów, 17 etykiet; 11 lokalnych i 9 kwalifikowanych wystąpień. Dotychczasowy tekst zachowany; bez nowych przykładów, aktywacji, formalnych awansów i CI/PDF. Następnie regularyzacja radialnym jądrem gładkim: dobrze określoność, gładkość, subharmoniczność, monotoniczność i zbieżność L¹_loc oraz punktowa. Przydział AZ1-21 bez zmian.

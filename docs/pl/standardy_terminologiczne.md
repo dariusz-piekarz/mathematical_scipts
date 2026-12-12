@@ -124,3 +124,8 @@ W każdym audycie sprawdzamy konsekwentnie te terminy w treści, twierdzeniach, 
 - Miara Lebesgue'a na prostej i płaszczyźnie: odpowiednio $\lambda_1$ i $\lambda_2$, zgodnie z regułą globalną. W całkach Lebesgue'a używamy $\mathrm d\lambda_j$; różniczki Riemanna zachowujemy tylko tam, gdzie całka jest rzeczywiście całką Riemanna.
 - Na okręgu $C=\partial D(a,r)$, $r>0$, znormalizowaną miarę długości oznaczamy $\mu_C$; jest to dopełnienie obrazu $\frac1{2\pi}\lambda_1|_{[0,2\pi)}$ przez $t\mapsto a+re^{it}$. Nieznormalizowana miara długości na $C$ jest równa $2\pi r\,\mu_C$. W szczególności na okręgu jednostkowym $\mathbb T$ piszemy $\mu_{\mathbb T}$.
 - Nie używamy w AZ samodzielnych $m$ ani $\sigma$ na oznaczenie tych miar. Nie utożsamiamy $\mu_C$ z miarą Lebesgue'a na prostej ani z $\lambda_2$. Każdy symbol miary wprowadzamy jawnie przed pierwszym użyciem; przy zmianie rozdziału przywołujemy definicję. Inne znaczenia $m$ i $\sigma$ pozostają bez zmian.
+
+
+## Regularyzacja
+
+- Zgodnie z decyzją użytkownika z 12.12.2026 stosujemy nazwę **regularyzacja** (regularyzować, regularyzowany) dla matematycznej operacji regularization, zamiast formy „regularizacja” i jej odmian. Dotyczy m.in. splotów, aproksymacji i obwiedni półciągłych. Nie zmieniamy odrębnego pojęcia regularności ani poprawnego terminu „wygładzanie”, gdy opisuje konkretną operację. Zachowujemy stabilne etykiety, ścieżki i historyczne raporty.
