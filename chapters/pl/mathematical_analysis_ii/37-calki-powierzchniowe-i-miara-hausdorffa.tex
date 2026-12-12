@@ -11,9 +11,20 @@ je do powierzchni i hiperpowierzchni. Czynnik długości
 zastąpimy czynnikiem pola, a następnie wykorzystamy
 ten rachunek do obliczania mas powierzchniowych,
 momentów oraz całek po zbiorach poziomicowych.
-Dla regularnej różnowartościowej parametryzacji
-$\sigma:U\subseteq\R^k\to M\subseteq\R^n$
-oraz borelowskiego $B\subseteq U$ mamy
+Niech $n,k$ będą liczbami całkowitymi, $1\le k\le n$,
+$U\subseteq\R^k$ zbiorem otwartym,
+a $\sigma:U\to\R^n$ immersją klasy $C^1$, czyli
+$\operatorname{rank}D\sigma(u)=k$ dla każdego $u\in U$.
+Niech $B\subseteq U$ będzie borelowski i niech
+$\sigma|_B$ będzie różnowartościowa.
+Oznaczmy przez $\lambda_k$ miarę Lebesgue'a w $\R^k$,
+a przez $\mathcal H^k$ miarę Hausdorffa w $\R^n$
+z normalizacją z poprzedniego rozdziału.
+Jakobian Grama $J_k\sigma:U\to(0,\infty)$ określamy
+wzorem $J_k\sigma(u)=\sqrt{\det(D\sigma(u)^{\mathsf T}D\sigma(u))}$.
+Dla borelowskiej funkcji $f:\sigma(B)\to[0,\infty]$
+lub borelowskiej funkcji $f:\sigma(B)\to\R$ całkowalnej
+względem $\mathcal H^k$ mamy
 \[
  \int_{\sigma(B)} f(x)\,\mathrm d\mathcal H^k(x)
  =\int_B f(\sigma(u))
@@ -23,8 +34,10 @@ oraz borelowskiego $B\subseteq U$ mamy
 przy założeniach twierdzenia
 \ref{ma2:thm:lebesgue-hausdorff-parametric}.
 Dla $k=2$, $n=3$ czynnik Grama przyjmuje postać
-$\|\partial_1\sigma\times\partial_2\sigma\|_2$,
-bo wyznacznik macierzy Grama dwóch wektorów jest
+$J_2\sigma(u)=\|\partial_1\sigma(u)\times
+\partial_2\sigma(u)\|_2$ dla $u\in U$, gdzie
+$\partial_i\sigma(u)\in\R^3$ ($i=1,2$) są kolumnami
+macierzy pochodnej, bo wyznacznik macierzy Grama dwóch wektorów jest
 kwadratem normy ich iloczynu wektorowego.
 Dla hiperpowierzchni w $\R^n$, $n\ge2$,
 bierzemy $k=n-1$. W $\R$ hiperpowierzchnia
@@ -41,7 +54,11 @@ Jakobian Grama jest czynnikiem zmiany lokalnego pola
 (\ref{ma2:lem:surface-linear-area} i
 \ref{ma2:thm:lebesgue-hausdorff-parametric}).
 Poniższy rysunek ilustruje go dla płaskiego fragmentu
-i jego rzutu. Dla gęstości $f$ stosujemy ponadto
+w $\R^3$, którego pole mierzymy przez $\mathcal H^2$,
+i jego rzutu ortogonalnego na płaszczyznę parametrów
+(utożsamioną z $\R^2$, z miarą $\lambda_2$).
+Dla skończonej nieujemnej borelowskiej gęstości $f$
+na borelowskim fragmencie podrozmaitości stosujemy ponadto
 interpretację objętości w dodatkowym wymiarze
 z \ref{ma2:prop:surface-subgraph-volume}.
 
@@ -63,19 +80,24 @@ od pola rzutu na płaszczyznę parametrów.}
 \end{figure}
 
 \paragraph{Wizualizacja interaktywna.}
-Na kwadracie $Q=[0,1]^2$ rozważmy wykres
+Na kwadracie $Q=[0,1]^2\subseteq\R^2$ rozważmy wykres
+odwzorowania $\sigma_a:\R^2\to\R^3$,
 $\sigma_a(x,y)=(x,y,a(x^2+y^2))$, gdzie $a=1$.
-Dzielimy $Q$ na $n^2$ kwadratów i nad każdym
-rysujemy fragment płaszczyzny stycznej w środku
-$(u_i,v_j)$ komórki. Suma ich pól wynosi
+Dla całkowitego $m\ge1$ dzielimy $Q$ na $m^2$
+kwadratów o boku $1/m$ i nad każdym rysujemy fragment
+płaszczyzny stycznej w środku $(u_i,v_j)$ komórki,
+gdzie $u_i=(i-\tfrac12)/m$, $v_j=(j-\tfrac12)/m$,
+$i,j=1,\ldots,m$. Suma ich pól wynosi
 \[
- S_n=\frac1{n^2}\sum_{i,j=1}^n
+ S_m=\frac1{m^2}\sum_{i,j=1}^m
  \sqrt{1+4a^2(u_i^2+v_j^2)}
  \longrightarrow
  \int_Q\sqrt{1+4a^2(x^2+y^2)}\,\mathrm d\lambda_2(x,y).
 \]
-Suwak zmienia $n$. Pole odniesienia
-jest obliczane numerycznie na gęstej siatce.
+Granica zachodzi przy $m\to\infty$ z twierdzenia
+o sumach Riemanna dla ciągłej funkcji na $Q$.
+Suwak zmienia $m$ od $2$ do $20$ (w kodzie \texttt{n}).
+Pole odniesienia jest obliczane numerycznie na gęstej siatce.
 \begin{lstlisting}[language=Python]
 import numpy as np
 import plotly.graph_objects as go
@@ -144,15 +166,20 @@ fig.write_html("am2_37_surface_projection.html", include_plotlyjs=True)
 
 \begin{przyklad}[Wykres funkcji skalarnej]
 \label{ma2:ex:surface-graph}
-Niech $U\subseteq\R^k$ będzie otwarty, $B\subseteq U$
-borelowski, a $g:U\to\R$ klasy $C^1$.
-Odwzorowanie $\sigma(u)=(u,g(u))$ jest zanurzeniem:
+Niech $k\ge1$ będzie całkowite, $U\subseteq\R^k$
+będzie otwarty, $B\subseteq U$ borelowski,
+a $g:U\to\R$ klasy $C^1$.
+Odwzorowanie $\sigma:U\to\R^{k+1}$,
+$\sigma(u)=(u,g(u))$ dla $u\in U$, jest zanurzeniem:
 pochodna ma blok jednostkowy, a odwrotność
 na obraz jest rzutem na pierwsze $k$ współrzędnych.
-Dla funkcji $f$ spełniającej założenia
-\ref{ma2:cor:surface-weighted-area} mamy z
+Dla borelowskiej funkcji $f:\sigma(B)\to[0,\infty]$
+lub borelowskiej funkcji $f:\sigma(B)\to\R$ całkowalnej
+względem $\mathcal H^k$, jak w
+\ref{ma2:cor:surface-weighted-area}, mamy z
 \ref{ma2:ex:graph-area-factor}
-$J_k\sigma=\sqrt{1+\|\nabla g\|_2^2}$.
+$J_k\sigma(u)=\sqrt{1+\|\nabla g(u)\|_2^2}$ dla $u\in U$,
+gdzie $\nabla g:U\to\R^k$ jest gradientem $g$.
 Stąd
 \[
  \int_{\sigma(B)} f(x)\,\mathrm d\mathcal H^k(x)
@@ -163,14 +190,19 @@ Jeżeli $g$ jest stała, jakobian jest równy jeden.
 Ogólnie $J_k\sigma\ge1$, więc pole wykresu
 nad $B$ jest nie mniejsze niż $\lambda_k(B)$.
 Jeśli $\lambda_k(B)<\infty$ i gradient jest
-niezerowy na podzbiorze $B$ dodatniej miary,
-nierówność jest ostra.
+niezerowy na podzbiorze $B$ dodatniej miary $\lambda_k$,
+nierówność jest ostra, ponieważ całka nieujemnej
+różnicy $J_k\sigma-1$ na $B$ jest wtedy dodatnia
+(a $\lambda_k(B)$ jest skończona).
 \end{przyklad}
 
 \begin{przyklad}[Pole fragmentu paraboloidy]
 \label{ma2:ex:surface-paraboloid}
-Niech $g(x,y)=x^2+y^2$ oraz $B=\{(x,y):x^2+y^2\le R^2\}$,
-$R>0$. Z poprzedniego przykładu
+Niech $R>0$, $g:\R^2\to\R$ będzie dana wzorem
+$g(x,y)=x^2+y^2$, a $B=\{(x,y)\in\R^2:x^2+y^2\le R^2\}$.
+Oznaczmy $\sigma:\R^2\to\R^3$,
+$\sigma(x,y)=(x,y,g(x,y))$.
+Z poprzedniego przykładu
 i współrzędnych biegunowych z rozdziału
 \ref{ma2:ch:multiple-integrals}
 \[
@@ -182,22 +214,33 @@ i współrzędnych biegunowych z rozdziału
 \]
 Różnica między tym wynikiem a polem rzutu $\pi R^2$
 jest dodatnia, ponieważ czynnik pod pierwiastkiem
-jest większy od jedności poza środkiem koła.
+jest większy od jedności dla $r\in(0,R]$,
+a środek koła ma miarę $\lambda_2$ zero.
+Porównujemy miarę $\mathcal H^2$ wykresu w $\R^3$
+z miarą $\lambda_2$ dysku w $\R^2$.
 \end{przyklad}
 
 \paragraph{Wizualizacja interaktywna: zmienna gęstość.}
-Na fragmencie paraboloidy $S=\sigma(Q)$,
-gdzie $Q=[0,1]^2$ i $\sigma(x,y)=(x,y,x^2+y^2)$,
-przyjmujemy gęstość $f(x,y,z)=1+z$.
+Na fragmencie paraboloidy $S=\sigma(Q)\subseteq\R^3$,
+gdzie $Q=[0,1]^2\subseteq\R^2$ i
+$\sigma:\R^2\to\R^3$, $\sigma(x,y)=(x,y,x^2+y^2)$,
+przyjmujemy gęstość $f:S\to[0,\infty)$,
+$f(x,y,z)=1+z$.
 Masa powierzchniowa wynosi
 \[
  \int_S f\,\mathrm d\mathcal H^2
  =\int_Q(1+x^2+y^2)\sqrt{1+4x^2+4y^2}
  \,\mathrm d\lambda_2(x,y).
 \]
+Dzielimy $Q$ na $m^2$ kwadratów o boku $1/m$,
+gdzie $m\ge1$ jest całkowite. Środki komórek to
+$(u_i,v_j)$, $u_i=(i-\tfrac12)/m$, $v_j=(j-\tfrac12)/m$,
+$i,j=1,\ldots,m$.
 Kolor fragmentu stycznego oznacza gęstość
-w środku komórki. Sumujemy iloczyny gęstości
-i pól fragmentów, a nie same pola.
+$f(\sigma(u_i,v_j))$ w punkcie nad środkiem komórki.
+Sumujemy iloczyny gęstości i pól fragmentów,
+a nie same pola; suwak zmienia $m$ od $2$ do $20$
+(w kodzie \texttt{n}).
 \begin{lstlisting}[language=Python]
 import numpy as np
 import plotly.graph_objects as go
@@ -246,10 +289,15 @@ fig.write_html("am2_37_density.html", include_plotlyjs=True)
 
 \begin{przyklad}[Płaszczyzna w przestrzeni czterowymiarowej]
 \label{ma2:ex:surface-codimension-two}
-Dla $\sigma(s,t)=(s,t,s+t,s-t)$ na $\R^2$
-macierz Grama ma postać $3I_2$, a $J_2\sigma=3$.
-Zatem obraz kwadratu jednostkowego ma miarę
-$\mathcal H^2$ równą $3$, chociaż leży w $\R^4$.
+Dla odwzorowania $\sigma:\R^2\to\R^4$,
+$\sigma(s,t)=(s,t,s+t,s-t)$, macierz pochodnej
+$D\sigma$ ma rozmiar $4\times2$ i kolumny
+$(1,0,1,1)^{\mathsf T}$ oraz $(0,1,1,-1)^{\mathsf T}$.
+Są one ortogonalne i mają kwadraty norm równe $3$.
+Macierz Grama ma zatem postać $3I_2$, gdzie $I_2$
+jest macierzą jednostkową rozmiaru $2$, a $J_2\sigma=3$.
+Dla $E=[0,1]^2$ mamy $\lambda_2(E)=1$, zatem obraz
+$\sigma(E)$ ma miarę $\mathcal H^2$ w $\R^4$ równą $3$.
 Wzór na pole nie wymaga iloczynu wektorowego,
 który w zwykłej postaci jest szczególnym
 narzędziem przestrzeni trójwymiarowej.
@@ -262,7 +310,8 @@ narzędziem przestrzeni trójwymiarowej.
 \begin{przyklad}[Pole sfery i czaszy sferycznej]
 \label{ma2:ex:surface-sphere}
 Niech $R>0$ oraz $S_R^2=\{x\in\R^3:\|x\|_2=R\}$.
-Rozważmy
+Rozważmy parametryzację
+$\sigma:(0,\pi)\times(0,2\pi)\to\R^3$ daną przez
 \[
  \sigma(\theta,\phi)=R(\sin\theta\cos\phi,
  \sin\theta\sin\phi,\cos\theta),
@@ -276,7 +325,10 @@ jest zawarty w obrazie gładkiej krzywej
 $t\mapsto R(\sin t,0,\cos t)$, $t\in\R$.
 Ma więc zerową miarę $\mathcal H^2$ na mocy
 \ref{ma2:lem:surface-lower-dimension}.
-Bezpośrednie różniczkowanie daje
+Niech $\sigma_\theta=\partial_\theta\sigma$ i
+$\sigma_\phi=\partial_\phi\sigma$ będą kolumnami
+macierzy pochodnej w punkcie $(\theta,\phi)$
+z dziedziny parametryzacji. Bezpośrednie różniczkowanie daje
 $\langle\sigma_\theta,\sigma_\phi\rangle=0$,
 $\|\sigma_\theta\|_2=R$ oraz
 $\|\sigma_\phi\|_2=R\sin\theta$.
@@ -288,11 +340,18 @@ Wzór \ref{ma2:cor:surface-weighted-area} daje
  =2\pi R^2\int_0^\pi\sin\theta\,\mathrm d\lambda_1(\theta)
  =4\pi R^2.
 \]
-Dla czaszy $z\ge R-h$, $0<h<2R$, bierzemy
-$\theta_0=\arccos(1-h/R)$. Całkowanie do
-$\theta_0$ daje $2\pi R^2(1-\cos\theta_0)=2\pi Rh$.
-Wzór obejmuje też $h=0$ i $h=2R$ przez bezpośrednią
-identyfikację czaszy z punktem lub całą sferą.
+Dla $h\in[0,2R]$ czaszą na sferze jest zbiór
+$C_h=\{x\in S_R^2:x_3\ge R-h\}$.
+Niech $\theta_0=\arccos(1-h/R)\in[0,\pi]$.
+Jeżeli $0<h<2R$, pomijamy południk, biegun oraz
+okrąg odpowiadający $\theta=\theta_0$; są to zbiory
+$\mathcal H^2$-zerowe, gdyż każdy jest zawarty
+w obrazie gładkiej krzywej. Całkowanie dla
+$0<\theta<\theta_0$ daje
+$\mathcal H^2(C_h)=2\pi R^2(1-\cos\theta_0)=2\pi Rh$.
+Dla $h=0$ czasza jest punktem o mierze zero,
+a dla $h=2R$ jest całą sferą o mierze $4\pi R^2$,
+więc wzór obejmuje oba końce.
 \end{przyklad}
 
 \begin{lstlisting}[style=python,caption={Czasza sferyczna w Plotly}]
@@ -318,9 +377,16 @@ fig.write_html("am2_33_spherical_cap.html", include_plotlyjs=True)
 
 \begin{przyklad}[Środek masy cienkiej półsfery]
 \label{ma2:ex:surface-hemisphere-mass}
-Niech $M=\{x\in S_R^2:x_3\ge0\}$ ma jednostkową
-gęstość powierzchniową względem $\mathcal H^2$.
-Z symetrii $c_1=c_2=0$, a masa wynosi $2\pi R^2$.
+Niech $R>0$, $M=\{x\in S_R^2:x_3\ge0\}$ i
+$\rho:M\to[0,\infty)$ będzie stałą gęstością $1$
+względem $\mathcal H^2$ w $\R^3$.
+Masa $m=\int_M\rho\,\mathrm d\mathcal H^2=2\pi R^2$
+jest dodatnia i skończona. Środek masy
+$c=(c_1,c_2,c_3)\in\R^3$ ma współrzędne
+$c_i=m^{-1}\int_M x_i\rho(x)\,\mathrm d\mathcal H^2(x)$,
+$i=1,2,3$ (momenty są skończone ze zwartości $M$).
+Z symetrii $c_1=c_2=0$. Dla półsfery zakres kąta
+$\theta$ to $[0,\pi/2]$.
 Moment pierwszego rzędu względem wysokości to
 \[
  \int_M x_3\,\mathrm d\mathcal H^2(x)
@@ -335,14 +401,19 @@ jest rozłożona po powierzchni, nie po objętości.
 
 \begin{przyklad}[Drugi moment na sferze]
 \label{ma2:ex:surface-sphere-moment}
-Na sferze $S_R^2$ funkcja $x\mapsto x_3^2$ ma całkę
+Niech $R>0$. Na sferze $S_R^2\subseteq\R^3$
+funkcja $x\mapsto x_3^2$ ma całkę
 \[
  \int_{S_R^2} x_3^2\,\mathrm d\mathcal H^2(x)
  =2\pi R^4\int_0^\pi\cos^2\theta\sin\theta\,
  \mathrm d\lambda_1(\theta)=\frac{4\pi R^4}{3}.
 \]
-Niezależna kontrola: przez symetrię trzy całki
-z $x_i^2$ są równe, a ich suma to
+Niezależna kontrola: dla $i=1,2,3$ funkcje
+$x\mapsto x_i^2$ są ograniczone na zwartej sferze,
+która ma skończoną miarę $\mathcal H^2$.
+Permutacje współrzędnych są izometriami zachowującymi
+sferę i miarę Hausdorffa, więc trzy całki są równe,
+a ich suma to
 $R^2\mathcal H^2(S_R^2)=4\pi R^4$.
 \end{przyklad}
 
