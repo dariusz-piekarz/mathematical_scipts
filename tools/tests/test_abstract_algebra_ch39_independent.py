@@ -30,10 +30,16 @@ class IndependentStructure(unittest.TestCase):
         s=source()
         refs=set(re.findall(r'\\(?:ref|eqref)\{([^}]+)\}',s))
         labels=set(re.findall(r'\\label\{([^}]+)\}',s))
-        self.assertEqual(refs-labels, {'aa:def:localization','aa:lem:local-ideal-membership','aa:tw:ring-isomorphism','aa:ch:pierscienie','aa:tw:gauss-irreducibility','aa:tw:prime-local-correspondence'})
-    def test_unique_20_labels(self):
+        self.assertEqual(refs-labels, {'aa:ch:pierscienie','aa:tw:gauss-irreducibility'})
+    def test_unique_19_labels_and_migrated_owner(self):
         labs=re.findall(r'\\label\{([^}]+)\}',source())
-        self.assertEqual(len(labs),20)
+        self.assertEqual(len(labs),19)
+        self.assertNotIn('aa:tw:krull-localization-primes', labs)
+        s=source()
+        ap = (HERE.parents[2] / "chapters/pl/commutative_algebra/02-lokalizacja-pierscieni-i-modulow.tex").read_text(encoding="utf-8")
+        for label in ("aa:def:localization", "aa:tw:prime-local-correspondence"):
+            self.assertIn(r"\atlasref{AP-02::" + label + "}", s)
+            self.assertEqual(ap.count(r"\label{" + label + "}"), 1)
         self.assertEqual(len(labs),len(set(labs)))
     def test_plane_dimension_claim(self):
         s=source()
@@ -60,8 +66,10 @@ class IndependentStructure(unittest.TestCase):
         self.assertIn('dodatkowego argumentu',source())
     def test_proofs_balanced(self):
         s=source()
-        self.assertEqual(s.count(r'\begin{proof}'),10)
-        self.assertEqual(s.count(r'\end{proof}'),10)
+        self.assertEqual(s.count(r'\begin{proof}'),9)
+        self.assertEqual(s.count(r'\end{proof}'),9)
+        ap = (HERE.parents[2] / "chapters/pl/commutative_algebra/02-lokalizacja-pierscieni-i-modulow.tex").read_text(encoding="utf-8")
+        self.assertRegex(ap, r"(?s)\\label\{aa:tw:prime-local-correspondence\}.*?\\end\{twierdzenie\}\s*\\begin\{proof\}.*?\\end\{proof\}")
     def test_seven_examples(self):
         self.assertEqual(source().count(r'\begin{przyklad}'),7)
     def test_no_bad_terminology(self):
