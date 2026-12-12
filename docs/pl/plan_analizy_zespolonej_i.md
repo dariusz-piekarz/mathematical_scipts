@@ -1167,3 +1167,8 @@ Rewalidacja 19 grup korekt sekcji 3–4 zakończona lokalnie; czysty odczyt sekc
 ### 12.12.2026 — AZ1-21, stabilizacja 2, partia 1
 
 Czysty drugi odczyt sekcji 1–2 (10/22 dowodów, 2/5 sekcji, definicje i tekst ciągły); R3/S3 PASS lokalny, zero nowych korekt. Blob eb364e00378b724a096b8c7fa1d8222c8c03536a, niezmieniony od pierwszej stabilizacji. Bezpośrednie zależności zgodne, raport audits/complex_analysis_i/2026-12-12-AZ1-21-stabilization-2-part-1.md. Nie uruchomiono produkcyjnego resolvera ani CI/PDF; pełne archiwa i formalne rejestry otwarte. Następnie druga stabilizacja sekcji 3–4 (9 dowodów), a potem sekcji 5. Bez formalnego awansu.
+
+
+### 12.12.2026 — AZ1-21, stabilizacja 2, partia 2
+
+Czysty drugi odczyt sekcji 3–4: 9/9 dowodów, definicje, konstrukcje i tekst ciągły, R3/S3 PASS lokalny, zero korekt. Łącznie 19/22 dowodów i 4/5 sekcji drugiej stabilizacji. Niezmieniony blob eb364e00378b724a096b8c7fa1d8222c8c03536a; bezpośrednie zależności zgodne. Raport audits/complex_analysis_i/2026-12-12-AZ1-21-stabilization-2-part-2.md. Produkcyjny resolver, pełna kontrola archiwów, formalne rejestry i CI/PDF pozostają otwarte. Następnie druga stabilizacja sekcji 5 (3 jednostki dowodowe), potem sceptyczny odbiór. Bez formalnego awansu.
