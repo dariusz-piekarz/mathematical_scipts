@@ -1030,3 +1030,7 @@ Właściciel AT. Blob f982f30acd9c6181fb97cb2978d485568d8f25fb -> 172808a61894ed
 ## AT — AT-15 DK-01, sekcja 6 (12.12.2026)
 
 Właściciel AT. Blob 172808a61894ed40f2c89042a1784f8c6f1753b6 -> e63641e9b803a6eb77ecb39d80acbbeb8ee7d1b3; doprecyzowano twierdzenie i oba kroki dowodu klasy Thoma, wniosek Whitneya z dowodem, przykład tautologiczny i uwagę o zgodności definicji. Pokrycie 1555/1565 wierszy, 6/7 sekcji, 8/8 dowodów, 7/7 przykładów; etykiety, odsyłacze oraz sekcje 1–5 i 7 zachowane. Globalny lokalny DK-01 15/37. [Raport](../../audits/algebraic_topology/2026-12-12-AT-15-DK01-section-06.md). Historyczne odbiory zachowane; aktualne CI/PDF, pełny resolver, rejestry i archiwa otwarte. Następnie sekcja 7 i lokalne domknięcie AT-15.
+
+## AT — AT-15 DK-01, domknięcie lokalne (12.12.2026)
+
+Właściciel AT pozostaje przy AT-15 do odbioru technicznego. Blob e63641e9b803a6eb77ecb39d80acbbeb8ee7d1b3 -> d2bca73c5cf9b4baad4a88e0bb2e97e7edffb312. Sekcja 7 i pięć końcowych doprecyzowań sekcji 6 odebrane lokalnie; uzgodniono pięć wcześniejszych raportów. Pokrycie 1576/1576 wierszy, 7/7 sekcji, 8/8 dowodów, 7/7 przykładów, 12/12 etykiet. Globalny lokalny DK-01 16/37. [Raport](../../audits/algebraic_topology/2026-12-12-AT-15-DK01-local-close.md). Historyczne E3/DG-01 zachowane. Aktualne CI/PDF, pełny resolver, rejestry i archiwa otwarte. Następnie odbiór techniczny AT-15.
