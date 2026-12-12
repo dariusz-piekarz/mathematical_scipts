@@ -64,12 +64,16 @@ class LabelRegistryTests(unittest.TestCase):
         target = root / "chapters/pl/commutative_algebra/02-lokalizacja-pierscieni-i-modulow.tex"
         master = root / "books/pl/differential_algebra.tex"
         self.assertIn(r"\externaldocument[AA-]{abstract_algebra}", master.read_text(encoding="utf-8"))
-        self.assertIn(r"\ref{AA-aa:tw:localization-saturation}", source.read_text(encoding="utf-8"))
+        self.assertIn(r"\externaldocument[AP-]{commutative_algebra}", master.read_text(encoding="utf-8"))
+        self.assertIn(r"\ref{AP-aa:tw:localization-saturation}", source.read_text(encoding="utf-8"))
         self.assertEqual(target.read_text(encoding="utf-8").count(r"\label{aa:tw:localization-saturation}"), 1)
         owner = Owner("AP-02", "aa:tw:localization-saturation")
         decision = resolve("DA-10", "AA-aa:tw:localization-saturation", [owner], aliases=aliases)
         self.assertEqual((decision.status, decision.owner), ("alias_resolved", owner))
-        self.assertEqual(resolve("DA-11", "AA-aa:tw:localization-saturation", [owner], aliases=aliases).status, "missing")
+        current = resolve("DA-10", "AP-aa:tw:localization-saturation", [owner], aliases=aliases)
+        self.assertEqual((current.status, current.owner), ("alias_resolved", owner))
+        for prefix in ("AA-", "AP-"):
+            self.assertEqual(resolve("DA-11", prefix + "aa:tw:localization-saturation", [owner], aliases=aliases).status, "missing")
 
     def test_distribution_chapter_identifier(self):
         self.assertEqual(module_id(Path("chapters/pl/distribution_theory/03-dystrybucje.tex")), "DT-03")

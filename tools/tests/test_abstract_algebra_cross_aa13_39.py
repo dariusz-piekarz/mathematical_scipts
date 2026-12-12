@@ -296,7 +296,7 @@ class NoetherianKrullCrossAudit(unittest.TestCase):
                     "aa:tw:noether-localizations",
                     "aa:def:krull-dimension",
                     "aa:cor:krull-nilradical",
-                    "aa:tw:krull-localization-primes",
+                    "aa:tw:prime-local-correspondence",
                     "aa:tw:krull-product-dimension"):
             self.assertIn(lab, labels)
 

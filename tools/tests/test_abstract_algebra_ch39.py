@@ -54,14 +54,22 @@ class SourceChecks(unittest.TestCase):
     def test_proofs_balanced(self):
         s=latex_source()
         self.assertEqual(s.count(r"\begin{proof}"),s.count(r"\end{proof}"))
-        self.assertGreaterEqual(s.count(r"\begin{proof}"),10)
+        self.assertEqual(s.count(r"\begin{proof}"),9)
+        ap = (CURRENT.parents[2] / "chapters/pl/commutative_algebra/02-lokalizacja-pierscieni-i-modulow.tex").read_text(encoding="utf-8")
+        self.assertRegex(ap, r"(?s)\\label\{aa:tw:prime-local-correspondence\}.*?\\end\{twierdzenie\}\s*\\begin\{proof\}.*?\\end\{proof\}")
     def test_examples_preserved(self):
         s=latex_source()
         self.assertEqual(s.count(r"\begin{przyklad}"),7)
     def test_reference_targets_local_or_known(self):
         s=latex_source();labels=set(re.findall(r"\\label\{([^}]+)\}",s))
         refs=set(re.findall(r"\\ref\{([^}]+)\}",s))
-        self.assertEqual(refs-labels,{"aa:def:localization","aa:lem:local-ideal-membership","aa:tw:ring-isomorphism","aa:ch:pierscienie","aa:tw:gauss-irreducibility","aa:tw:prime-local-correspondence"})
+        self.assertEqual(refs-labels,{"aa:ch:pierscienie","aa:tw:gauss-irreducibility"})
+        ap = (CURRENT.parents[2] / "chapters/pl/commutative_algebra/02-lokalizacja-pierscieni-i-modulow.tex").read_text(encoding="utf-8")
+        for label in ("aa:def:localization", "aa:tw:prime-local-correspondence"):
+            self.assertIn(r"\atlasref{AP-02::" + label + "}", s)
+            self.assertEqual(ap.count(r"\label{" + label + "}"), 1)
+        self.assertIn(r"\label{aa:lem:local-ideal-membership}", ap)
+        self.assertIn(r"\atlasref{AA-09::aa:tw:ring-isomorphism}", ap)
     def test_figure_unchanged(self):
         s=latex_source()
         self.assertIn(r"\label{aa:fig:crossed-lines}",s)

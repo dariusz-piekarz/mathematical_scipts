@@ -159,7 +159,7 @@ class ALG10Regressions(unittest.TestCase):
         src=SOURCE.read_text(encoding="utf-8")
         block=src.split(r"\label{st:ga10-hodge-ineq}",1)[1].split(
             r"\end{stwierdzenie}",1)[0]
-        self.assertIn("dzielnikiem obszernym",block)
+        self.assertIn("dzielnikiem obfitym",block)
         self.assertIn(r"N^1(S)_{\R}",block)
 
     def test_picard_is_group_of_isomorphism_classes(self):
@@ -174,7 +174,7 @@ class ALG10Regressions(unittest.TestCase):
         s = SOURCE.read_text(encoding="utf-8")
         block = s.split("[Hodge'a o indeksie", 1)[1].split(
             r"\end{twierdzenie}", 1)[0]
-        self.assertIn("dzielnikiem obszernym", block)
+        self.assertIn("dzielnikiem obfitym", block)
         self.assertNotIn("dzielnikiem ample", block)
         self.assertNotRegex(s, r"\bample\b")
     def test_tikz_and_environment_balance(self):
