@@ -8,8 +8,16 @@ Mapowanie dotyczy `thm:lin-span-minimalny` z LA-01. Blob TeX to
 `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`, a blob Lean to
 `ac4d707ae60d3dc37ecef7a0119d6b5fafc04944`.
 Manifest obejmuje 16 mapowań, w tym 5 z wpisanym `approved` i 11 ze statusem
-`needs_review`. Stan partii to `testing` do właściwego CI. Następna planowana
-partia obejmuje `prop:lin-span-reguly`.
+`needs_review`. Test manifestu przeszedł 19/19. Obie deklaracje skompilowały
+się lokalnie i wykazały `propext`, `Classical.choice` i `Quot.sound`.
+Na `1b07a984a647ded8e36e8d561f258230f6223f17` przeszły
+[audyt Lean/Mathlib #49009911030](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49009911030)
+i [bramka notacji #49009911033](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49009911033).
+[Pełny CI Atlasu #49009911070](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49009911070)
+zgłosił niepowodzenie testów czytnika i regresji Linux/Windows. Pełny odbiór
+aplikacji pozostaje otwarty w zakresie integracji Atlasu.
+Przydział tej partii zwolniono po kontroli technicznej Lean. Mapowanie czeka na
+niezależną ocenę semantyczną. Następna partia obejmuje `prop:lin-span-reguly`.
 
 ## Lean L1.3 — skończona rodzina właściwych podprzestrzeni, 12.12.2026
 
