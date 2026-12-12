@@ -1,0 +1,52 @@
+# Zakresowe bramki integracji i trwałe dowody — projekt 12.12.2026
+
+Decyzja użytkownika: skrypt wraz z rzeczywistymi zależnościami jest jednostką
+odbioru. Istniejące, niezwiązane defekty nie blokują scalenia; nowe regresje,
+błędy zakresu, nieznane istotne zależności i faktyczne konflikty Git blokują.
+Nie wolno oznaczać niezaliczonych kontroli jako PASS.
+
+## Trzy niezależne wyniki
+
+1. Odbiór skryptu: źródła, zależności matematyczne, kompilacyjne, jawne odsyłacze,
+   lokalna terminologia, E3/DG-01 i PDF. Dowód przypięty do rzeczywistych wejść
+   (bloby, konfiguracja, wersja narzędzia), nie do zmieniającego się HEAD.
+2. Bramka regresji: porównanie przypiętej bazy i kandydata, również odsyłacze
+   przychodzące z innych książek. Nowy brak, dwuznaczność, zmiana właściciela
+   odsyłacza lub kolizja w jednej przestrzeni nazw blokuje. Identyczny klucz
+   etykiety w różnych książkach nie jest sam przez się defektem, jeśli resolver
+   potwierdza jednoznaczne cele. Istniejące problemy poza zakresem są raportowane.
+3. Globalny stan biblioteki: kompletna diagnostyka i kolejka właścicieli.
+   Wynik globalny nie zastępuje bramki regresji i nie może blokować niezależnej
+   książki tylko z powodu historycznego błędu. Zmiany wspólnego parsera, makr,
+   schematu lub nieznanego wpływu nadal wymagają rozszerzonego odbioru.
+
+Nie stosować prostego wyjątku po nazwie skryptu. Zakres musi obejmować wszystkie
+zmienione źródła i istotne zależności. Różnice bazy po odbiorze wymagają
+porównania wejść i ponownej kontroli tylko dotkniętego zakresu. Brak danych
+o zależności lub brak artefaktu to stan otwarty, nie PASS.
+
+## Trwałość decyzji leksykalnych
+
+Stare ID zawiera hash całego pliku. Zachowujemy je, a przy zatwierdzonej
+mig­racji zapisujemy równolegle wersjonowane ID kontekstu: ścieżka, reguła,
+token, nagłówek, dokładny akapit i sąsiednie akapity oraz pozycja w akapicie.
+Nie przenosimy decyzji dla niejednoznacznych identycznych kontekstów.
+Zmiana kontekstu wymaga ponownego odczytu tylko danego zgłoszenia; ERROR
+ma pierwszeństwo. To dowód oceny leksykalnej, nie dowód matematyczny.
+Migracja jest generowana z rzeczywistych zgodnych historycznych ID, bez
+usuwania ich lub automatycznego zatwierdzania nierozstrzygniętych trafień.
+
+## Pilotaż (bez zmiany ochrony produkcji)
+
+- tools/scoped_merge_gate.py porównuje dwa indeksy SQLite; jawne odsyłacze,
+  ich tranzytywne zależności oraz wszystkie zmienione dokumenty. Osobno
+  wykrywa nowe regresje globalne i zmianę właściciela odsyłacza.
+- tools/check_math_standards.py obsługuje trwałe ID i eksport propozycji
+  migracji (--export-context-registry); zwykła globalna kontrola pozostaje
+  rygorystyczna. Nie nadpisuje rejestru.
+- tools/test_scoped_merge_evidence.py: testy pozytywne i negatywne.
+- Kolejne wdrożenie: zweryfikować pełne indeksy na przypiętym LIE, rozliczyć
+  zależności niejawne i kompilacyjne, zatwierdzić migrowany rejestr, rozdzielić
+  workflow blokujący PR od globalnej kolejki, sprawdzić ochronę gałęzi oraz
+  zachowanie dowodów po scaleniach. Dopiero po tym zmienić wymagane statusy
+  i §2.1 AGENTS.md. Pilotaż nie jest jeszcze zgodą na merge LIE ani PASS CI.
