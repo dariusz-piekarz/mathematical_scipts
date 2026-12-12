@@ -976,3 +976,7 @@ Aktywny przydział: właściciel AT, AT-14. Blob ff5486e8d6c6a632d59cb88de4d77d2
 ## AT — AT-14 DK-01, sekcja 3 (12.12.2026)
 
 Właściciel AT. Blob 8e7c52600158b371259d252a02d3b6dace42f997 -> d9a0b25f419448016beef620e4f802af13216b51; 14 grup doprecyzowań i cztery korekty końcowe; lokalny odbiór twierdzenia, dowodu, uwagi i przykładu. Zachowano 17 etykiet, sekcje 1–2 i 4–8 bez zmian. Pokrycie 926/2914 wierszy, 3/8 sekcji, globalnie 14/37. [Raport](../../audits/algebraic_topology/2026-12-12-AT-14-DK01-section-03.md). Historyczne E3/DG-01 zachowane; aktualne CI/PDF, pełny resolver, archiwa i rejestry otwarte. Następnie sekcja 4 — iloczyny Whiteheada i komórka górna iloczynu sfer.
+
+## AT — AT-14 DK-01, sekcja 4 (12.12.2026)
+
+Właściciel AT. Blob d9a0b25f419448016beef620e4f802af13216b51 -> d9f995f06e036b18bd951d43ec525dda7fa15243; 30 grup doprecyzowań i osiem korekt końcowych. Lokalny odbiór dwóch definicji, dwóch twierdzeń z dowodami, dwóch przykładów, uwagi i rysunku. Zachowano 17 etykiet i wszystkie odsyłacze; sekcje 1–3 i 5–8 bez zmian. Pokrycie 1409/3010 wierszy, 4/8 sekcji, 6 dowodów i 4 przykłady, globalnie 14/37. [Raport](../../audits/algebraic_topology/2026-12-12-AT-14-DK01-section-04.md). Historyczne E3/DG-01 zachowane; aktualne CI/PDF, pełny resolver, archiwa i rejestry otwarte. Następnie sekcja 5 — podnoszenie przez wieżę Postnikowa i wyższe przeszkody.
