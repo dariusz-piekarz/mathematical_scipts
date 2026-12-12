@@ -69,10 +69,11 @@ Zasady przyjęte 21 listopada 2026 r. Obowiązują przy opracowywaniu **wszystki
 - Zasada globalna, obowiązująca we wszystkich polskojęzycznych skryptach, planach, podpisach i audytach. Zachowujemy stabilne etykiety LaTeX i angielskie identyfikatory.
 
 
-## Zwartość ciągowa (AZ)
+## Zwartość ciągowa
 
-- W polskojęzycznych tomach Analizy zespolonej termin *sequential compactness* oddajemy jako **zwartość ciągowa**, a *sequentially compact* jako **ciągowo zwarty** (z odpowiednią fleksją). Nie stosujemy określeń „zwartość sekwencyjna” ani „sekwencyjnie zwarty”.
-- Zasada dotyczy definicji, twierdzeń, dowodów, nagłówków i bieżących audytów AZ. Zachowujemy stabilne etykiety LaTeX oraz rozróżnienie zwartości i zwartości ciągowej w ogólnych przestrzeniach topologicznych.
+- Globalnie w całej Bibliotece: *sequential compactness* to **zwartość ciągowa**, a *sequentially compact* to **ciągowo zwarty** (z odpowiednią fleksją). Nie stosujemy „zwartość sekwencyjna”, „sekwencyjnie zwarty” ani ich odmian.
+- Reguła obowiązuje we wszystkich polskojęzycznych skryptach, szkicach, nagłówkach, podpisach, planach i audytach. Zachowujemy stabilne etykiety LaTeX oraz odróżnienie zwartości od zwartości ciągowej w ogólnych przestrzeniach topologicznych.
+- Bramka CI `sequential-compactness-terminology.yml`: `python tools/check_sequential_compactness.py --self-test` oraz `python tools/check_sequential_compactness.py` (pełny skan źródeł TeX).
 
 ## Notacja miary Lebesgue'a
 
