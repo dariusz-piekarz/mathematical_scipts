@@ -1152,3 +1152,7 @@ LIE-owner; kandydat a0d39fd3650fe6f07df9ff1932c498ace4fb7e3e, ITER6 d998e5dd4e28
 
 ### LIE — końcowy CI, resolver i kontrola PDF (12.12.2026)
 LIE-owner; kandydat 2efadd808a34847218d0088c5189a29456ae12dc; raport audits/lie_algebras/2026-12-12-LIE-final-ci-resolver-pdf.md. Izolowany CI 48996516238: 2/2 PASS, 3730/3730 regresji, 6/6 manifestów, siedem PDF do stabilizacji aux/toc, LIE 322 strony. Resolver 25047/25047, 0 braków, 0 niejednoznaczności. Pobrany PDF przejrzany na 322 miniaturach i 12 stronach szczegółowych, bez zauważonych defektów układu. Globalna bramka notacyjna nadal FAIL poza LIE. Następnie uzgodnienie technicznych wpisów rejestrowych z dowodami, aktualnych HEAD i centralnych blokad; integracja ITER6 otwarta. Bez zmian TeX i bez powtórzenia audytów.
+
+
+### LIE — końcowe uzgodnienie rejestrów technicznych (12.12.2026)
+LIE-owner; raport audits/lie_algebras/2026-12-12-LIE-final-technical-registry.md. 27/27 CI/PDF PASS w rejestrze kanonicznym na aktualnych blobach kandydata, E3/DG-01 27/27 zachowane, aktualne dowody techniczne w M/E i inwentaryzacji; 188/188 E i 188/188 M map zależności zgodnych z Git. Historyczne bloby i dowody zachowane, ograniczenie selektora E3 wymaga uzgodnienia centralnego. Bez zmian TeX, ITER6 i cudzych wpisów. Następnie uzgodnienie z bieżącym ITER6 i centralne blokady przed integracją.
