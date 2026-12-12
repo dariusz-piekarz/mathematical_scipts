@@ -1,0 +1,89 @@
+# Lokalny onboarding Lean w WSL 2
+
+Stan sprawdzony 12.12.2026 na Windows 10 Home 19045, Ubuntu 24.04 w WSL 2.
+Repozytorium: `C:\Users\DXD\Desktop\projekty\Latex\mathematical_scipts` na Windows,
+`/mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts` w Ubuntu.
+Kopia robocza samego projektu Lean: `/home/dariusz/atlas-lean-pilot`.
+Konto w Ubuntu: `dariusz`. Nie użyto kluczy API ani zmiennych dostawców chmurowych.
+
+## Wykonane i sprawdzone
+
+- Użytkownik włączył składniki Windows `Microsoft-Windows-Subsystem-Linux` oraz
+  `VirtualMachinePlatform` i uruchomił komputer ponownie. Odczyt CIM potwierdził
+  `InstallState=1` dla obu składników.
+- W 32-bitowym PowerShellu użytkownika natywny program WSL jest dostępny przez
+  `& "$env:WINDIR\Sysnative\wsl.exe"`. W sesji 64-bitowej użyto
+  `C:\Windows\System32\wsl.exe`.
+- Użytkownik wykonał aktualizację `wsl --update --web-download`; sprawdzono WSL
+  `3.0.5.0` i jądro `6.18.58.1-1`. Ubuntu-24.04 przekonwertowano poleceniem
+  `wsl --set-version Ubuntu-24.04 2`. `wsl --list --verbose` pokazało wersję 2,
+  a `uname -r` zwróciło `6.18.58.1-microsoft-standard-WSL2`.
+- W Ubuntu pobrano oficjalny instalator elan do
+  `/home/dariusz/elan-init.sh` i wykonano:
+
+  ```sh
+  sh /home/dariusz/elan-init.sh -y --no-modify-path
+  ```
+
+- Do `/home/dariusz/atlas-lean-pilot` skopiowano z `application/lean/`
+  `lakefile.toml`, `lean-toolchain`, `mathlib-source-lock.json`, `src/` i
+  `checks/`. W tym katalogu wykonano:
+
+  ```sh
+  /home/dariusz/.elan/bin/lake --version
+  /home/dariusz/.elan/bin/lake update
+  git -C .lake/packages/mathlib rev-parse HEAD
+  /home/dariusz/.elan/bin/lake env lean --version
+  ```
+
+  Wynik: Lake `5.0.0` z Lean `4.26.0`, Mathlib
+  `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`. `lake update` pobrał i
+  rozpakował 7727 plików cache Mathlib, zakończył się sukcesem. Lokalny
+  `lake-manifest.json` powstał w kopii WSL, nie w repozytorium Windows.
+- W tej kopii wykonano także `lake env lean` na krótkim dowodzie
+  `example (p : Prop) : p -> p := by exact id`. Proces zakończył się kodem 0.
+- Uruchomiono `lake env lean src/LST01_SyntaxValuations.lean`, lecz po ponad
+  32 minutach bez wyniku przerwano proces. To **nie jest** zaliczona kompilacja
+  tego pliku. Podczas próby proces odczytał ponad 80 GB danych, a na hoście
+  z 8 GB RAM pozostało około 0,5 GB wolnej pamięci.
+- W WSL, z katalogu `application` w bieżącym repozytorium Windows, wykonano
+  `python3 -m unittest tests.test_lean_ci_audit -v`: 18 testów, `OK`.
+  To test rejestru i audytora CI, bez kompilacji Mathlib.
+- Eksperymentalna kopia LST-02 z `import Mathlib.Data.Nat.Basic` w katalogu
+  tymczasowym zakończyła się kodem 1 bez diagnostyki Lean przy małym zapasie
+  pamięci hosta. Nie zmieniono importu w projekcie i nie uznano próby za test
+  poprawności formalizacji.
+
+## Polecenia do samodzielnego powtórzenia
+
+W 32-bitowym PowerShellu sprawdź dystrybucję i uruchom Ubuntu:
+
+```powershell
+& "$env:WINDIR\Sysnative\wsl.exe" --list --verbose
+& "$env:WINDIR\Sysnative\wsl.exe" -d Ubuntu-24.04
+```
+
+W powłoce Ubuntu ustaw ścieżkę w bieżącej sesji i sprawdź przypięte środowisko:
+
+```sh
+export PATH="$HOME/.elan/bin:$PATH"
+cd /home/dariusz/atlas-lean-pilot
+lean --version
+lake --version
+git -C .lake/packages/mathlib rev-parse HEAD
+lake env lean src/LST01_SyntaxValuations.lean
+```
+
+Ostatnia komenda jest rzeczywistą kompilacją formalizacji i może być kosztowna
+na tym komputerze. Lokalna próba z 12.12.2026 została przerwana; przed
+ponowieniem sprawdź dostępną pamięć i aktualność plików skopiowanych z repo.
+Sama instalacja Lean, pobranie cache i prosty dowód testowy nie nadają statusu
+`verified` ani certyfikatu zgodności z polskim źródłem LaTeX.
+
+## Ograniczenia
+
+Przy uruchamianiu zwykłego użytkownika WSL zgłaszał ostrzeżenie o nieudanym
+starcie sesji użytkownika systemd. Polecenia Linuksa działały; przyczyny
+ostrzeżenia nie naprawiono w ramach instalacji Lean. Kopia WSL jest odrębna od
+bieżącej gałęzi Git; przed przeniesieniem wyników formalizacji trzeba ponownie
+sprawdzić aktualne bloby źródeł i zgodność rejestru.
