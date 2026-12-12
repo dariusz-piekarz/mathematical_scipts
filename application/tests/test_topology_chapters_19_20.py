@@ -70,17 +70,34 @@ class TopologyNineteenTwentyAudit(unittest.TestCase):
         )
         self.assertEqual(len(all_labels), len(set(all_labels)))
 
-    def test_at19_and_20_references_resolve_with_prior_chapters(self):
+    def test_at20_and_21_references_resolve_with_actual_dependencies(self):
         labels = set(re.findall(
             r"\\label\s*\{([^}]+)\}", "\n".join(self.texts.values())
         ))
+        # AT-20 section 7 explicitly points forward to the canonical
+        # vector-field treatment in AT-22. Resolve those labels in the
+        # actual master, not via a hard-coded exception for missing refs.
+        target = AT / "22-indeks-pol-wektorowych-i-twierdzenie-poincarego-hopfa-z-brzegi.tex"
+        self.assertIn(
+            r"\input{../../chapters/pl/algebraic_topology/" + target.name + "}",
+            BOOK.read_text(encoding="utf-8-sig"),
+        )
+        target_labels = re.findall(
+            r"\\label\s*\{([^}]+)\}", target.read_text(encoding="utf-8-sig")
+        )
+        forward = {"lem:field-fixed-v11", "cor:PH-closed-v11"}
+        for label in forward:
+            self.assertEqual(target_labels.count(label), 1)
+            self.assertNotIn(label, labels)
         for ch in ("20", "21"):
             refs = re.findall(
                 r"\\(?:ref|eqref|autoref|pageref|nameref)\s*\{([^}]+)\}",
                 self.texts[ch],
             )
             self.assertGreaterEqual(len(refs), 3)
-            self.assertEqual(set(refs) - labels, set())
+            if ch == "20":
+                self.assertTrue(forward.issubset(refs))
+            self.assertEqual(set(refs) - (labels | (forward if ch == "20" else set())), set())
 
     def test_diagrams_and_environments_are_independent(self):
         for ch in ("20", "21"):
@@ -186,13 +203,13 @@ class TopologyNineteenTwentyAudit(unittest.TestCase):
         for fragment in (
             r"Niech $X$ będzie skończonym kompleksem CW.",
             r"$\varphi(p)=0$",
-            r"$B=B(0,\varepsilon)$",
-            r"$f(\varphi^{-1}(\overline B))\subset U$",
-            r"$p$ był jedynym punktem stałym",
-            r"$F=\varphi\circ f\circ\varphi^{-1}$",
+            r"$B=B(0,\varepsilon)\subset\R^n$",
+            r"$f(\varphi^{-1}(\overline B))\subseteq U$",
+            r"jedynym punktem stałym w $\varphi^{-1}(\overline B)$",
+            r"$F=\varphi\circ f\circ\varphi^{-1}|_{\overline B}$",
             r"Niech $M$ będzie gładką rozmaitością bez brzegu",
             r"$\operatorname{ind}_p(f)$ jest niezależny",
-            r"będzie odwzorowaniem $[x]\mapsto[Ax]$",
+            r"Określamy $f_A:T^d\to T^d$ przez $[x]\mapsto[Ax]$",
         ):
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, src)
