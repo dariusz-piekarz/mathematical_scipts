@@ -1026,3 +1026,7 @@ Właściciel AT. Blob 212cf4b9778ae6413af176bc5eac660d6cda7e4c -> f982f30acd9c61
 ## AT — AT-15 DK-01, sekcja 5 (12.12.2026)
 
 Właściciel AT. Blob f982f30acd9c6181fb97cb2978d485568d8f25fb -> 172808a61894ed40f2c89042a1784f8c6f1753b6; siedem grup doprecyzowań i sześć korekt końcowych. Lokalnie odebrane lemat o iloczynach na zawieszeniu, twierdzenie o zawieszeniu CP² i uwaga o stabilności. Jawna homotopia, izomorfizmy algebr, względny iloczyn zewnętrzny oraz stopień zero doprecyzowane. Pokrycie 1164/1469 wierszy, 5/7 sekcji, 6/8 dowodów, 6/7 przykładów; 12 etykiet i odsyłacze zachowane. Sekcje 1–4 i 6–7 bez zmian znakowo. Globalny lokalny DK-01 15/37. [Raport](../../audits/algebraic_topology/2026-12-12-AT-15-DK01-section-05.md). Historyczne odbiory zachowane; aktualne CI/PDF, pełny resolver, rejestry i archiwa otwarte. Następnie sekcja 6 — wiązki wektorowe, przestrzeń Thoma i wzór charakterystyczny.
+
+## AT — AT-15 DK-01, sekcja 6 (12.12.2026)
+
+Właściciel AT. Blob 172808a61894ed40f2c89042a1784f8c6f1753b6 -> e63641e9b803a6eb77ecb39d80acbbeb8ee7d1b3; doprecyzowano twierdzenie i oba kroki dowodu klasy Thoma, wniosek Whitneya z dowodem, przykład tautologiczny i uwagę o zgodności definicji. Pokrycie 1555/1565 wierszy, 6/7 sekcji, 8/8 dowodów, 7/7 przykładów; etykiety, odsyłacze oraz sekcje 1–5 i 7 zachowane. Globalny lokalny DK-01 15/37. [Raport](../../audits/algebraic_topology/2026-12-12-AT-15-DK01-section-06.md). Historyczne odbiory zachowane; aktualne CI/PDF, pełny resolver, rejestry i archiwa otwarte. Następnie sekcja 7 i lokalne domknięcie AT-15.
