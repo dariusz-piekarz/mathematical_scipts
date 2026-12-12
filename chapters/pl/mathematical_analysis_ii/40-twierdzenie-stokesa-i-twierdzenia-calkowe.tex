@@ -663,17 +663,26 @@ $(e_1,e_2,e_3)$ jest standardową bazą $\R^3$.
 
 \begin{przyklad}[Półsfera i jej brzeg]
 \label{ma2:ex:stokes-hemisphere}
-Niech $M=\{x^2+y^2+z^2=R^2,\ z\ge0\}$,
-$R>0$, z normalną zewnętrzną.
-Dla $F=(-y/2,x/2,0)$ otrzymujemy
+Niech $R>0$ i
+$M=\{(x,y,z)\in\R^3:x^2+y^2+z^2=R^2,\ z\ge0\}$.
+Orientujemy półsferę polem jednostkowych wektorów
+normalnych $a:M\to\R^3$, $a(p)=p/R$.
+Dla pola $F:\R^3\to\R^3$,
+$F(x,y,z)=(-y/2,x/2,0)$, otrzymujemy
 $\operatorname{rot}F=(0,0,1)$.
-Na równiku normalna powierzchni jest radialna,
-a wektor $w$ skierowany na zewnątrz półsfery
-jest równy $(0,0,-1)$.
-Zatem $T=a\times w$ jest skierowany przeciwnie
+W każdym punkcie $p\in\partial M$ (na równiku)
+jednostkowy wektor $w(p)\in T_pM$, prostopadły
+do $T_p\partial M$ i skierowany na zewnątrz
+półsfery, jest równy $(0,0,-1)$.
+Zatem dodatni jednostkowy wektor styczny
+$T(p)=a(p)\times w(p)$ jest skierowany przeciwnie
 do ruchu wskazówek zegara, patrząc z dodatniej
-półosi $z$. Parametryzacja
-$\gamma(t)=(R\cos t,R\sin t,0)$ jest dodatnia.
+półosi $z$. Droga
+$\gamma:[0,2\pi]\to\partial M$,
+$\gamma(t)=(R\cos t,R\sin t,0)$,
+obiega brzeg jednokrotnie w dodatnim kierunku
+(poza identyfikacją końców). Istotnie,
+$\gamma'(t)=R\,T(\gamma(t))$.
 Całka po brzegu wynosi
 \[
  \int_0^{2\pi}\langle F(\gamma(t)),\gamma'(t)\rangle
@@ -682,27 +691,45 @@ Całka po brzegu wynosi
 Niezależna kontrola całki po półsferze:
 współrzędne sferyczne z
 \ref{ma2:ex:surface-sphere} dają
-$a_3=\cos\theta$ i czynnik pola $R^2\sin\theta$.
+$a_3=\cos\theta$ i czynnik pola $R^2\sin\theta$
+dla kąta biegunowego $\theta\in[0,\pi/2]$
+i kąta azymutalnego $\phi\in[0,2\pi]$;
+pominięte brzegi dziedziny parametrów mają obrazy
+o zerowej mierze $\mathcal H^2$.
 Zatem strumień rotacji wynosi
 \[
  2\pi R^2\int_0^{\pi/2}\cos\theta\sin\theta\,
  \mathrm d\lambda_1(\theta)=\pi R^2.
 \]
-Taki sam wynik otrzymujemy dla płaskiego koła
-o tym samym brzegu, z normalną ku górze,
-gdyż rotacja ma iloczyn skalarny z normalną
-równy $1$.
+Taki sam wynik otrzymujemy dla koła
+$K=\{(x,y,0)\in\R^3:x^2+y^2\le R^2\}$
+z jednostkowym wektorem normalnym $(0,0,1)$.
+Orientacja jego brzegu jest taka sama jak dla $M$,
+a iloczyn skalarny rotacji z tym wektorem jest równy
+$1$, więc strumień wynosi $\mathcal H^2(K)=\pi R^2$.
 \end{przyklad}
 
 \paragraph{Wizualizacja interaktywna.}
-Na górnej półsferze jednostkowej wyróżniamy czaszę
-o osi $n=(1/2,0,\sqrt3/2)$ i kącie rozwarcia $\pi/4$ i obracamy wektor
-$c_\alpha=(\sin\alpha,0,\cos\alpha)$.
-Dla pola $F_\alpha(p)=\tfrac12 c_\alpha\times p$
+Niech $n=(1/2,0,\sqrt3/2)\in\R^3$ będzie
+wektorem jednostkowym, a
+$S=\{p\in\R^3:\|p\|_2=1,\ \langle p,n\rangle\ge\cos(\pi/4)\}$
+czaszą na górnej półsferze jednostkowej, z polem
+jednostkowych wektorów normalnych $a(p)=p$.
+Dla parametru $\alpha\in\R$ obracamy wektor
+$c_\alpha=(\sin\alpha,0,\cos\alpha)\in\R^3$.
+Dla pola $F_\alpha:\R^3\to\R^3$,
+$F_\alpha(p)=\tfrac12 c_\alpha\times p$,
 mamy $\operatorname{rot}F_\alpha=c_\alpha$.
-Obie całki w twierdzeniu Stokesa są równe
+Strumień przez $S$ i całka po dodatnio
+zorientowanym brzegu $\partial S$ są równe
 $\tfrac{\pi}{2}\langle c_\alpha,n\rangle$.
-Powierzchnia i jej brzeg pozostają nieruchome.
+Istotnie, w sferycznych współrzędnych o osi $n$
+składowe prostopadłe do $n$ znoszą się po całkowaniu
+w kącie azymutalnym, a składowa osiowa daje
+$2\pi\int_0^{\pi/4}\cos\theta\sin\theta\,
+\mathrm d\lambda_1(\theta)=\pi/2$.
+Równość całki brzegowej wynika ze Stokesa.
+Czasza i jej brzeg pozostają nieruchome.
 \begin{lstlisting}[language=Python]
 import numpy as np
 import plotly.graph_objects as go
@@ -752,12 +779,15 @@ fig.write_html("am2_40_stokes.html", include_plotlyjs=True)
 
 \begin{wniosek}[Niezależność strumienia rotacji od powierzchni]
 \label{ma2:cor:stokes-surface-independence}
-Niech dwie zwarte zorientowane gładkie powierzchnie
-$M_1,M_2\subseteq\R^3$ mają ten sam brzeg
-z tą samą orientacją indukowaną.
-Jeżeli $F$ jest klasy $C^1$ na otoczeniu
-$M_1\cup M_2$, to strumienie $\operatorname{rot}F$
-przez te powierzchnie są równe.
+Niech $M_1,M_2\subseteq\R^3$ będą zwartymi
+zorientowanymi gładkimi podrozmaitościami wymiaru $2$
+z brzegiem, o wspólnym brzegu
+$\partial M_1=\partial M_2=C$ i jednakowych
+orientacjach indukowanych na $C$.
+Niech $U\subseteq\R^3$ będzie otwartym otoczeniem
+$M_1\cup M_2$, a $F:U\to\R^3$ polem klasy $C^1$.
+Wtedy strumienie $\operatorname{rot}F$ przez
+$M_1$ i $M_2$, z ich zadanymi orientacjami, są równe.
 \end{wniosek}
 \begin{proof}
 Na mocy \ref{ma2:thm:classical-stokes} oba
@@ -771,13 +801,19 @@ wspólnie bryłę.
 
 \begin{twierdzenie}[Twierdzenie Gaussa--Ostrogradskiego]
 \label{ma2:thm:gauss-divergence}
-Niech $n\ge2$ i niech $D\subseteq\R^n$
-będzie ograniczonym obszarem, którego domknięcie
-$M$ jest gładką $n$-wymiarową podrozmaitością
-z brzegiem i wnętrzem $D$.
-Niech $a$ będzie zewnętrzną jednostkową normalną
-do $\partial M$, a $F=(F_1,\ldots,F_n)$
-polem klasy $C^1$ na otwartym otoczeniu $M$.
+Niech $n\ge2$ będzie liczbą całkowitą,
+a $D\subseteq\R^n$ niepustym ograniczonym
+otwartym zbiorem spójnym, którego domknięcie
+$M=\overline D$ jest gładką $n$-wymiarową
+podrozmaitością z brzegiem i wnętrzem $D$.
+Niech $U\subseteq\R^n$ będzie otwartym otoczeniem
+$M$, a $F=(F_1,\ldots,F_n):U\to\R^n$ polem
+klasy $C^1$. Niech $a:\partial M\to\R^n$
+będzie polem jednostkowych wektorów normalnych
+skierowanych na zewnątrz $M$. Operator
+$\operatorname{div}:C^1(U,\R^n)\to C^0(U,\R)$
+określamy wzorem $\operatorname{div}F=
+\sum_{i=1}^n\partial_i F_i$.
 Wtedy
 \[
  \boxed{\displaystyle
@@ -785,7 +821,6 @@ Wtedy
  =\int_{\partial M}\langle F(p),a(p)\rangle\,
  \mathrm d\mathcal H^{n-1}(p).}
 \]
-Tutaj $\operatorname{div}F=\sum_{i=1}^n\partial_i F_i$.
 \end{twierdzenie}
 \begin{proof}
 Zbiór $M$ jest zwarty, jako domknięty i ograniczony
@@ -793,8 +828,10 @@ podzbiór $\R^n$. Orientujemy go standardowo, a jego
 brzeg orientacją indukowaną, której normalna jest
 zewnętrzna na mocy
 \ref{ma2:def:boundary-orientation}.
-Rozważamy formę strumienia z
-\ref{ma2:thm:flux-form}:
+Niech $\iota:M\to U$ i $j:\partial M\to M$
+będą zanurzeniami kanonicznymi.
+Rozważamy formę strumienia $\beta_F$ stopnia $n-1$
+klasy $C^1$ na $U$ z \ref{ma2:thm:flux-form}:
 \[
  \beta_F=\sum_{i=1}^n(-1)^{i-1}F_i\,
  \mathrm dx_1\wedge\cdots\wedge
@@ -806,16 +843,23 @@ Z rachunku przeprowadzonego w dowodzie
  \mathrm d\beta_F=(\operatorname{div}F)\,
  \mathrm dx_1\wedge\cdots\wedge\mathrm dx_n.
 \]
+Forma $\iota^*\beta_F$ jest klasy $C^1$
+i ma zwarty nośnik, ponieważ $M$ jest zwarta.
 Twierdzenie \ref{ma2:thm:general-stokes}
-dla ograniczenia $\beta_F$ do $M$ daje
-równość całki z $\mathrm d\beta_F$ i całki
-z cofnięcia $\beta_F$ na brzeg.
+oraz przemienność pochodnej zewnętrznej z cofnięciem
+dają
+\[
+ \int_M\iota^*(\mathrm d\beta_F)
+ =\int_{\partial M}j^*(\iota^*\beta_F).
+\]
 Pierwsza całka jest całką z dywergencji
-względem $\lambda_n$, a brzeg ma miarę
-$\lambda_n$ zero według
-\ref{ma2:cor:surface-boundary}.
-Druga jest strumieniem na mocy
-\ref{ma2:thm:flux-form}.
+względem $\lambda_n$ na $M$ ze standardową
+orientacją. Ponieważ $\lambda_n(\partial M)=0$
+według \ref{ma2:cor:surface-boundary},
+można ją zastąpić całką po $D=M\setminus\partial M$.
+Druga jest strumieniem przez $\partial M$,
+z miarą $\mathcal H^{n-1}$ i polem wektorów
+normalnych $a$, na mocy \ref{ma2:thm:flux-form}.
 \end{proof}
 
 Dywergencja mierzy lokalną gęstość strumienia
@@ -824,8 +868,16 @@ bezpośrednio za pomocą małych kul.
 
 \begin{wniosek}[Lokalna interpretacja dywergencji]
 \label{ma2:cor:divergence-local-flux}
-Niech $n\ge2$. Dla pola $F$ klasy $C^1$ w otoczeniu
-$p\in\R^n$ zachodzi
+Niech $n\ge2$ będzie liczbą całkowitą,
+$U\subseteq\R^n$ zbiorem otwartym, $p\in U$
+i $F:U\to\R^n$ polem klasy $C^1$.
+Dla dostatecznie małego $\varepsilon>0$ kula otwarta
+$B(p,\varepsilon)=\{x\in\R^n:\|x-p\|_2<\varepsilon\}$
+ma domknięcie zawarte w $U$.
+Na jej sferze brzegowej $\partial B(p,\varepsilon)$
+zewnętrzny jednostkowy wektor normalny w $x$
+jest równy $(x-p)/\varepsilon$.
+Zachodzi
 \[
  \operatorname{div}F(p)=
  \lim_{\varepsilon\to0^+}
@@ -836,22 +888,40 @@ $p\in\R^n$ zachodzi
 \]
 \end{wniosek}
 \begin{proof}
-Dla dostatecznie małych $\varepsilon>0$
-stosujemy \ref{ma2:thm:gauss-divergence} do kuli.
-Iloraz jest średnią wartością dywergencji
-na kuli. Moduł różnicy między tą średnią
+Dla dostatecznie małego $\varepsilon>0$
+domknięcie kuli jest zwartą gładką podrozmaitością
+wymiaru $n$ z brzegiem, zawartą w $U$.
+Stosujemy \ref{ma2:thm:gauss-divergence}.
+Ponieważ $0<\lambda_n(B(p,\varepsilon))<\infty$,
+iloraz jest średnią
+\[
+ \frac{1}{\lambda_n(B(p,\varepsilon))}
+ \int_{B(p,\varepsilon)}\operatorname{div}F(x)
+ \,\mathrm d\lambda_n(x).
+\]
+Moduł różnicy między tą średnią
 a $\operatorname{div}F(p)$ nie przekracza
 $\sup_{x\in B(p,\varepsilon)}
-|\operatorname{div}F(x)-\operatorname{div}F(p)|$,
-co dąży do zera przez ciągłość.
+|\operatorname{div}F(x)-\operatorname{div}F(p)|$:
+wynika to z nierówności trójkąta dla całki i
+oszacowania całkowanej różnicy przez supremum.
+Dla każdego $\delta>0$ ciągłość dywergencji
+w $p$ daje $r>0$ takie, że przy $\|x-p\|_2<r$
+i $x\in U$ różnica jest mniejsza niż $\delta$.
+Dla $0<\varepsilon<r$ supremum nie przekracza
+$\delta$, co dowodzi granicy.
 \end{proof}
 
 \begin{przyklad}[Pole radialne i pole hipersfery]
 \label{ma2:ex:gauss-radial}
-Dla pola $F(x)=x$ w $\R^n$ mamy
-$\operatorname{div}F=n$, a na sferze
-$S_R^{n-1}$, $R>0$, zewnętrzna normalna
-$a(x)=x/R$ daje $\langle F,a\rangle=R$.
+Niech $n\ge2$ będzie liczbą całkowitą, a
+$F:\R^n\to\R^n$ polem identycznościowym, $F(x)=x$.
+Mamy $\operatorname{div}F=n$. Dla $R>0$
+na sferze $S_R^{n-1}=\{x\in\R^n:\|x\|_2=R\}$
+zewnętrzne pole jednostkowych wektorów normalnych
+$a:S_R^{n-1}\to\R^n$, $a(x)=x/R$, daje
+$\langle F(x),a(x)\rangle=R$.
+Oznaczmy $v_n=\lambda_n(B(0,1))$.
 Z twierdzenia Gaussa wynika
 \[
  R\mathcal H^{n-1}(S_R^{n-1})
@@ -864,15 +934,20 @@ za pomocą całkowania radialnego.
 \end{przyklad}
 
 \paragraph{Wizualizacja interaktywna.}
-Na nieruchomej kuli jednostkowej rozważamy pole
-$F(p)=p$. Z twierdzenia Gaussa otrzymujemy
+Na domknięciu nieruchomej kuli jednostkowej
+$B(0,1)\subseteq\R^3$ rozważamy ograniczenie pola
+$F:\R^3\to\R^3$, $F(p)=p$.
+Z twierdzenia Gaussa otrzymujemy
 \[
  \int_{B(0,1)}3\,\mathrm d\lambda_3
  =\int_{S_1^2}1\,\mathrm d\mathcal H^2=4\pi.
 \]
-Dla jednostkowych kierunków $u$ przesuwamy strzałki
+Dla kierunków $u\in S_1^2$ przesuwamy strzałki
 o stałej długości od środka wzdłuż promieni:
-ich punkty zaczepienia to $su$, a kierunki to $u$.
+ich punkty zaczepienia to $su$, a kierunki to $u$,
+gdzie parametr wizualizacji $s\in[0,1.4]$.
+Strzałki nie przedstawiają wartości $F(su)=su$
+dla zmiennego $s$, lecz stałe wektory kierunkowe.
 Parametr $s$ zmienia jedynie położenie symboli graficznych,
 nie wartości pola $F$ ani promień kuli.
 \begin{lstlisting}[language=Python]
@@ -911,25 +986,38 @@ fig.write_html("am2_40_gauss.html", include_plotlyjs=True)
 
 \begin{przyklad}[Pole z osobliwością w początku układu]
 \label{ma2:ex:gauss-singular}
-Na $\R^n\setminus\{0\}$, $n\ge2$, rozważmy
-$F(x)=x/\|x\|^n$. Różniczkowanie daje
+Niech $n\ge2$ będzie liczbą całkowitą,
+$U=\R^n\setminus\{0\}$, a $F:U\to\R^n$
+polem danym wzorem $F(x)=x/\|x\|_2^n$.
+Dla $x\in U$ i $i=1,\ldots,n$ mamy
+$\partial_i F_i(x)=\|x\|_2^{-n}
+-n x_i^2\|x\|_2^{-n-2}$, więc
 \[
  \operatorname{div}F(x)
  =n\|x\|^{-n}-n\|x\|^{-n-2}
    \sum_{i=1}^n x_i^2=0.
 \]
-Na sferze o promieniu $R>0$ z normalną
-zewnętrzną mamy $\langle F,a\rangle=R^{1-n}$.
+Na sferze $S_R^{n-1}$ o promieniu $R>0$,
+z jednostkowym polem wektorów normalnych
+$a(x)=x/R$, mamy $\langle F(x),a(x)\rangle=R^{1-n}$.
 Z \ref{ma2:cor:surface-hypersphere}
 wynika, że strumień wynosi $nv_n$,
 niezależnie od $R$.
 Nie przeczy to twierdzeniu Gaussa:
 pole nie jest określone w początku układu.
-Na obszarze $\{r<\|x\|<R\}$, $0<r<R$,
-twierdzenie obowiązuje, a strumienie po
-obu składowych brzegu mają wartości $nv_n$
-i $-nv_n$, gdyż normalna na wewnętrznej
-sferze jest skierowana ku środkowi.
+Dla $0<r<R$ niech
+$D=\{x\in\R^n:r<\|x\|_2<R\}$ i
+$M=\overline D$; jest to zwarta gładka
+podrozmaitość z brzegiem zawarta w $U$,
+a $D$ jest spójny dla $n\ge2$.
+Twierdzenie Gaussa obowiązuje na $D$.
+Pole zewnętrznych jednostkowych wektorów normalnych
+ma postać $a(x)=x/R$ na $S_R^{n-1}$
+i $a(x)=-x/r$ na $S_r^{n-1}$.
+Strumienie przez te składowe brzegu wynoszą
+odpowiednio $nv_n$ i $-nv_n$, gdzie
+$v_n=\lambda_n(B(0,1))$, więc całkowity strumień
+wynosi zero, zgodnie z zerową dywergencją.
 \end{przyklad}
 
 
