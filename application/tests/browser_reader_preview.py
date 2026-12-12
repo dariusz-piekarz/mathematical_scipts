@@ -59,6 +59,11 @@ with sync_playwright() as pw:
     page.evaluate("() => openModule('AM2-29')")
     am29 = page.locator('#simplified')
     am29.locator('h2').filter(has_text="Całka Lebesgue").wait_for(timeout=60000)
+    # A figure near the end of this chapter may be outside the default preview.
+    show_full = page.locator('#showFull')
+    if show_full.is_visible():
+        show_full.click()
+        show_full.wait_for(state='hidden', timeout=60000)
     am29.locator('.atlas-tikz-preview').first.wait_for(timeout=60000)
     assert am29.locator('.atlas-tikz-preview').count() == 2, 'AM2-29 static figures'
     page.wait_for_function("""() => {

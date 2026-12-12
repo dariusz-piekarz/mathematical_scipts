@@ -1,5 +1,22 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Atlas — test pełnego podglądu rysunków AM2-29, 12.12.2026
+
+Rozpoznanie z `21c8b8799` obejmuje wyłącznie warunek otwarcia czytnika
+w `application/tests/browser_reader_preview.py`. W źródle AM2-29
+o blobie `b638547519cd89821bfec132fe7d6c8ef5a7a16a` pozycje początku
+rysunków liczone od zera wynoszą 5 891 i 33 951 po ujednoliceniu końców
+wierszy. Limit domyślnego podglądu z `module_detail` to 32 000 znaków.
+To wyjaśnia asercję `AM2-29 static figures` w
+[przebiegu #49033771203](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49033771203/job/150823739448).
+
+Test rozwija rzeczywisty przycisk pełnego tekstu, gdy jest widoczny, i czeka,
+aż zniknie po zakończeniu pobierania. Nadal sprawdza dokładnie dwa podglądy,
+załadowanie obu obrazów i dotychczasowe wykresy interaktywne. Blob
+testu: `5ed0ca418b9b6ae511f2f4e60e71f73bc6c3d46a`. Stan `testing`
+do rzeczywistego przebiegu czytnika. Odrębny odbiór 82 figur TikZ przez AM2
+jest [zapisany w planie skryptu](../../docs/pl/plan_analizy_matematycznej_ii.md).
+
 ## Lean L1.3/L1.4 — odczyt regresji Atlasu i raportów katalogu, 12.12.2026
 
 Na kandydacie `92f1505553a077872b5a8e4d450320d6a2750441`

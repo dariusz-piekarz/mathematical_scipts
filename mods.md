@@ -1,5 +1,13 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Atlas — test pełnego podglądu rysunków AM2-29
+
+Drugi rysunek znajduje się za limitem 32 000 znaków domyślnego podglądu.
+Test oczekiwał obu figur w skróconym tekście. Teraz otwiera pełny tekst
+przyciskiem czytnika, gdy przycisk jest dostępny. Zachowano wymóg dwóch
+podglądów, załadowania obrazów i istniejące kontrole wykresów. Sprawdzenie
+w rzeczywistej przeglądarce wykonuje zadanie `reader-ui`.
+
 ## Atlas — rozliczenie CI na kandydacie L1.3
 
 Dopisano wynik pomiaru katalogu Lean z kanonicznego indeksu oraz porównanie

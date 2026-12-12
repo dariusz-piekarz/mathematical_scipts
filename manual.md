@@ -1,5 +1,18 @@
 # Lokalny onboarding Lean w WSL 2
 
+## Atlas — powtórzenie testu przeglądarkowego AM2-29
+
+Z katalogu `application`, po zainstalowaniu zależności z `requirements.txt`,
+Playwright i jego Chromium oraz po zbudowaniu indeksu jak w zadaniu `reader-ui`,
+uruchom:
+
+```sh
+python -m scripts.check_reader_ui --figures
+```
+
+Wariant z figurami wymaga również pdfLaTeX i Poppler. Polecenie jest ścieżką
+odtworzenia używaną przez GitHub Actions. Wynik zmienionego testu jest w dzienniku.
+
 ## Atlas — odtworzenie kontroli katalogu Lean
 
 Poniższe polecenie wykonano w CI na `92f150555` z katalogu
