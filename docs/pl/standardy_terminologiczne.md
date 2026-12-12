@@ -101,3 +101,8 @@ Zasady przyjęte 21 listopada 2026 r. Obowiązują przy opracowywaniu **wszystki
 ## Audyty
 
 W każdym audycie sprawdzamy konsekwentnie te terminy w treści, twierdzeniach, przykładach, podpisach rysunków i komentarzach LaTeX, bez naruszania historycznych etykiet odsyłaczy. Terminologia nie może zmieniać poprawnego znaczenia matematycznego.
+
+
+## Regularyzacja
+
+- Zgodnie z decyzją użytkownika z 12.12.2026 stosujemy nazwę **regularyzacja** (regularyzować, regularyzowany) dla matematycznej operacji regularization, zamiast formy „regularizacja” i jej odmian. Dotyczy m.in. splotów, aproksymacji i obwiedni półciągłych. Nie zmieniamy odrębnego pojęcia regularności ani poprawnego terminu „wygładzanie”, gdy opisuje konkretną operację. Zachowujemy stabilne etykiety, ścieżki i historyczne raporty.
