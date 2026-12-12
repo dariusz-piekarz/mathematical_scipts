@@ -1289,13 +1289,18 @@ wymaga odrębnego sprawdzenia.
 
 
 \paragraph{Wizualizacja interaktywna.}
-Suwak zmienia promień $r$ kostkowego otoczenia
-punktu, osi oraz płaszczyzny w ograniczonej
-kostce $[-1,1]^3$. Ich objętości to
-$8r^3$, $8r^2$ i $8r$ dla $0<r\le1$.
+W kostce $Q_0=[-1,1]^3\subseteq\R^3$
+rozpatrujemy domknięte otoczenia promienia $r\in(0,1]$
+w normie supremum punktu $0\in\R^3$, osi $z$
+oraz płaszczyzny $z=0$, przecięte z $Q_0$.
+Są to odpowiednio prostokąty $[-r,r]^3$,
+$[-r,r]^2\times[-1,1]$ i $[-1,1]^2\times[-r,r]$.
+Ich miary $\lambda_3$ wynoszą $8r^3$, $8r^2$ i $8r$.
+Suwak wybiera wartości $r$ z dyskretnej listy
+w kodzie (od $0{,}025$ do $0{,}8$).
 Są to otoczenia w normie supremum, nie
-otoczenia euklidesowe. Widać, że wykładnik
-zależy od kowymiaru.
+otoczenia euklidesowe. Wykładnik potęgi $r$
+jest równy kowymiarowi odpowiedniego zbioru osobliwości.
 \begin{lstlisting}[language=Python]
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
@@ -1355,24 +1360,35 @@ fig.write_html("am2_27_tubes.html", include_plotlyjs=True)
 
 \section{Zależność granicy od wyczerpania}
 
-Dla funkcji ze znakiem, która nie jest
-całkowalna bezwzględnie, granica całek
-po wyczerpaniu może istnieć, lecz nie
-musi być niezależna od wyczerpania.
-Nie należy takiej granicy nazywać
-całką Lebesgue'a.
+Niech $A\in\mathcal L_n$, a $f:A\to\R$ będzie
+mierzalna i niecałkowalna w sensie Lebesgue'a,
+czyli $\int_A |f|\,\mathrm d\lambda_n=+\infty$.
+Dla wyczerpania mierzalnego $(A_j)_{j\ge1}$ zbioru $A$,
+na którym wszystkie ograniczenia $f|_{A_j}$ są
+całkowalne, granica całek po $A_j$ może istnieć,
+lecz nie musi być niezależna od wyczerpania.
+W szczególności skończona granica tych całek
+nie jest całką Lebesgue'a z $f$ na $A$.
+Jeżeli obie części nieujemne $f^+$ i $f^-$ mają
+nieskończone całki, całka z $f$ jest nieokreślona
+także w sensie rozszerzonym.
 
 \begin{przyklad}[Dowolna wartość granicy przy tej samej osobliwości]
 \label{ma2:ex:improper-asymmetric-cut}
-Na $A=B(0,1)\setminus\{0\}$ określmy
+Niech $n\ge1$ będzie liczbą całkowitą,
+$A=B(0,1)\setminus\{0\}\subseteq\R^n$,
+a $\operatorname{sgn}:\R\to\{-1,0,1\}$ będzie funkcją
+równą $-1$ dla argumentów ujemnych, $0$ w zerze
+i $1$ dla argumentów dodatnich.
+Dla $x=(x_1,\ldots,x_n)\in A$ określamy
+mierzalną funkcję $f:A\to\R$ wzorem
 \[
- f(x)=\frac{\operatorname{sgn}(x_1)}{\|x\|_2^n},
+ f(x)=\frac{\operatorname{sgn}(x_1)}{\|x\|_2^n}.
 \]
-przyjmując $\operatorname{sgn}(0)=0$.
-Oznaczmy $c=nv_n/2>0$.
+Oznaczmy $c=nv_n/2>0$, gdzie $v_n=\lambda_n(B(0,1))$.
 Dla $0<r<1$ całka z $\|x\|_2^{-n}$
 na każdym z dwóch półpierścieni
-$\{r<\|x\|_2<1,\ \pm x_1>0\}$
+$\{x\in\R^n:r<\|x\|_2<1,\ \pm x_1>0\}$
 wynosi $c\log(1/r)$.
 Istotnie, odwzorowanie $x\mapsto-x$
 zachowuje miarę Lebesgue'a
@@ -1381,21 +1397,26 @@ i zamienia półpierścienie. Ich całki
 z funkcji radialnej są równe, co wynika
 najpierw dla funkcji prostych, a następnie
 przez zbieżność monotoniczną.
-Hiperpłaszczyzna $x_1=0$ jest zerowa,
+Hiperpłaszczyzna $\{x\in\R^n:x_1=0\}$ ma miarę
+$\lambda_n$ zero
+(\atlasref{ME-04::lem:hyperplane-null}{lemat o hiperpłaszczyznach}),
 więc każda całka stanowi połowę całki
 z przykładu \ref{ma2:ex:improper-radial-power}.
 
-W szczególności całki z $f^+$ i $f^-$
-na $A$ są nieskończone. Całka Lebesgue'a
+Dla $f^+=\max(f,0)$ i $f^-=\max(-f,0)$ na $A$
+przejście z $r\downarrow0$ przez zbieżność monotoniczną
+pokazuje, że obie całki na $A$ są nieskończone. Całka Lebesgue'a
 z $f$ nie istnieje, nawet jako całka
 o wartości rozszerzonej.
-Przy symetrycznym odcięciu kuli promienia
-$\varepsilon$ obie części dokładnie się
-znoszą, zatem granica całek wynosi zero.
+Dla każdego $\varepsilon\in(0,1)$ przy symetrycznym
+odcięciu, tj. na $\{x\in A:\|x\|_2\ge\varepsilon\}$,
+obie części są całkowalne i dokładnie się znoszą.
+Zatem granica całek przy $\varepsilon\downarrow0$
+wynosi zero.
 
-Niech jednak $\alpha,\beta>0$ i
-$0<\varepsilon<\min(1/\alpha,1/\beta)$.
-Rozpatrzmy zbiór
+Niech jednak $\alpha,\beta\in(0,\infty)$ i
+$\varepsilon\in(0,\min(1/\alpha,1/\beta))$.
+Rozpatrzmy borelowski zbiór $A_\varepsilon\subseteq A$
 \[
  A_\varepsilon=
  \{x\in A:x_1\ge0,\ \|x\|_2\ge\alpha\varepsilon\}
@@ -1404,14 +1425,18 @@ Rozpatrzmy zbiór
 \]
 Jeżeli $0<\varepsilon'<\varepsilon$,
 to $A_\varepsilon\subseteq A_{\varepsilon'}$.
-Dla każdego ciągu $\varepsilon_j\downarrow0$
-z podanego zakresu mamy
-$\bigcup_j A_{\varepsilon_j}=A$:
+Każdy $A_\varepsilon$ ma skończoną miarę $\lambda_n$,
+a $f$ jest na nim ograniczona, ponieważ
+$\|x\|_2\ge\min(\alpha,\beta)\varepsilon>0$.
+Dla każdego ciągu $(\varepsilon_j)_{j\ge1}$
+malejącego do zera w podanym zakresie mamy
+$\bigcup_{j\ge1} A_{\varepsilon_j}=A$:
 każdy punkt o dodatnim promieniu zostaje
 włączony, gdy obie granice odcięcia są
 mniejsze od jego promienia. Różnice
 między nierównościami ostrymi i nieostrymi
-dotyczą tylko zbiorów miary zero.
+dotyczą tylko sfer i hiperpłaszczyzny, które mają
+miarę $\lambda_n$ zero.
 Obliczenie daje
 \[
  \int_{A_\varepsilon} f(x)\,\mathrm d\lambda_n(x)
@@ -1419,33 +1444,44 @@ Obliczenie daje
   -c\log\frac1{\beta\varepsilon}
  =c\log\frac{\beta}{\alpha}.
 \]
-Wybierając $\alpha=1$ oraz
-$\beta=\exp(L/c)$, otrzymujemy granicę
-równą dowolnej zadanej liczbie $L\in\R$.
+Dla dowolnej zadanej liczby $L\in\R$ wybieramy
+$\alpha=1$ oraz $\beta=\exp(L/c)>0$; otrzymujemy
+granicę równą $L$.
 Nawet monotoniczne wyczerpanie dziedziny
 nie zapewnia więc niezależności wyniku.
 
 Jeżeli wymagamy zwartych zbiorów Jordana
-zawartych w $A$, bierzemy
+zawartych w $A$, ograniczamy
+$\varepsilon$ do przedziału
+$(0,\min(1/(1+\alpha),1/(1+\beta)))$
+i bierzemy $K_\varepsilon\subseteq A$ dane wzorem
 $K_\varepsilon=A_\varepsilon\cap
-\{x:\|x\|_2\le1-\varepsilon\}$.
+\{x\in\R^n:\|x\|_2\le1-\varepsilon\}$.
 Są to zbiory domknięte w $\R^n$ (dolne
 ograniczenie promienia jest dodatnie,
 górne mniejsze od $1$), ograniczone i
 rosnące przy $\varepsilon\downarrow0$.
-Ich suma dla $\varepsilon_j\downarrow0$
-jest równa $A$. Dla dostatecznie małego
-$\varepsilon$ oba półpierścienie istnieją,
+Dla każdego ciągu $(\varepsilon_j)_{j\ge1}$
+malejącego do zera w tym zakresie ich suma
+jest równa $A$, ponieważ dolne ograniczenia
+promienia maleją do zera, a górne rośnie do $1$.
+W wybranym zakresie zachodzi zarówno
+$\alpha\varepsilon<1-\varepsilon$,
+jak i $\beta\varepsilon<1-\varepsilon$.
+Oba półpierścienie są więc niepuste,
 a wspólny składnik $c\log(1-\varepsilon)$
 znosi się w różnicy. Zbiory są zwarte,
 ich brzegi zawierają się w skończonej
 sumie sfer i hiperpłaszczyźnie, więc są
-mierzalne w sensie Jordana.
-Funkcja $f$ jest ograniczona na każdym
-z nich i ciągła poza hiperpłaszczyzną
-miary zero. Po przedłużeniu przez zero
-zbiór nieciągłości jest zawarty w sumie
-tej hiperpłaszczyzny i brzegów zbioru.
+mierzalne w sensie Jordana na mocy
+twierdzenia \ref{ma2:thm:jordan-criterion}.
+Ograniczenie $f|_{K_\varepsilon}:K_\varepsilon\to\R$
+jest ograniczone i ciągłe w topologii podprzestrzeni
+poza hiperpłaszczyzną miary $\lambda_n$ zero.
+Przedłużenie przez zero na domknięty prostokąt
+$[-2,2]^n$ ma zbiór nieciągłości (względem tego
+prostokąta) zawarty w sumie tej hiperpłaszczyzny
+i brzegu $K_\varepsilon$ w $\R^n$.
 Kryterium Lebesgue'a
 (\ref{ma2:thm:riemann-box-lebesgue-criterion})
 i zgodność całek
@@ -1473,25 +1509,36 @@ dają ten sam wynik dla całek Riemanna.
  node[above left,inner sep=1pt] {$\beta\varepsilon$};
 \node at (0,-1.38) {$\alpha\varepsilon<\beta\varepsilon$};
 \end{tikzpicture}
-\caption{Asymetryczne odcięcie osobliwości w wymiarze $2$:
-odrębne promienie w dodatniej i ujemnej półpłaszczyźnie.
-Zacieniowane części są dziedzinami całkowania.}
+\caption{Asymetryczne odcięcie osobliwości w $\R^2$:
+promienie $\alpha\varepsilon$ i $\beta\varepsilon$
+w półpłaszczyznach $x_1>0$ i $x_1<0$, gdzie
+$\alpha,\beta>0$ oraz $0<\alpha\varepsilon<\beta\varepsilon<1$.
+Zacieniowane półpierścienie przedstawiają
+$A_\varepsilon\subseteq B(0,1)\setminus\{0\}$
+z dokładnością do zbiorów miary $\lambda_2$ zero.}
 \label{ma2:fig:improper-asymmetric-cut}
 \end{figure}
 
 \begin{przyklad}[Zależność granicy od wyczerpania w nieskończoności]
 \label{ma2:ex:improper-asymmetric-infinity}
-Niech $A=\{x:\|x\|_2\ge1\}$ i
-$f(x)=\operatorname{sgn}(x_1)\|x\|_2^{-n}$.
+Niech $n\ge1$ będzie liczbą całkowitą,
+$A=\{x\in\R^n:\|x\|_2\ge1\}$, a $f:A\to\R$
+funkcją mierzalną daną wzorem
+$f(x)=\operatorname{sgn}(x_1)\|x\|_2^{-n}$
+dla $x=(x_1,\ldots,x_n)\in A$,
+z funkcją znaku jak w poprzednim przykładzie.
 Z rachunku półpierścieni w przykładzie
 \ref{ma2:ex:improper-asymmetric-cut} (teraz
 dla promieni od $1$ do $R$) wynika, że
-obie całki z $f^+$ i $f^-$ są nieskończone,
-a dla $R>1$ całka na $A\cap B(0,R)$
-wynosi zero. Zatem granica całek po tych kulach jest równa zero.
+obie całki z $f^+$ i $f^-$ na $A$ są nieskończone
+(przez przejście z $R\uparrow\infty$), a dla
+$R\in(1,\infty)$ całka na $A\cap B(0,R)$
+wynosi zero. Każde ograniczenie jest całkowalne,
+bo $|f|\le1$ i obszar ma skończoną miarę.
+Zatem granica całek po tych odcięciach jest równa zero.
 
-Dla $\alpha,\beta>0$ i
-$R>\max(1/\alpha,1/\beta)$ ograniczmy
+Dla $\alpha,\beta\in(0,\infty)$ i
+$R\in(\max(1/\alpha,1/\beta),\infty)$ ograniczmy
 dodatni półpierścień przez $\alpha R$,
 a ujemny przez $\beta R$. Dokładniej
 \[
@@ -1500,11 +1547,15 @@ a ujemny przez $\beta R$. Dokładniej
  \cup
  \{x\in A:x_1\le0,\ \|x\|_2\le\beta R\}.
 \]
-Zbiory $K_R$ są zwarte i mierzalne
-w sensie Jordana, gdyż ich brzegi
-są zawarte w skończonej sumie sfer
-i hiperpłaszczyźnie. Dla $R_j\uparrow\infty$
-tworzą wyczerpanie $A$. Pisząc $c=nv_n/2$,
+Zbiory $K_R\subseteq A$ są domknięte i ograniczone,
+a więc zwarte. Są mierzalne w sensie Jordana,
+gdyż ich brzegi są zawarte w skończonej sumie sfer
+i hiperpłaszczyźnie miary $\lambda_n$ zero.
+Dla każdego niemalejącego ciągu $(R_j)_{j\ge1}$
+z podanego zakresu, dążącego do $+\infty$,
+tworzą wyczerpanie mierzalne $A$: rosną wraz z $R$
+i każdy punkt $A$ należy do któregoś $K_{R_j}$.
+Pisząc $c=nv_n/2>0$ i pomijając zerowe brzegi,
 otrzymujemy
 \[
  \int_{K_R}f(x)\,\mathrm d\lambda_n(x)
