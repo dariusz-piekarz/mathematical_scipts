@@ -443,7 +443,7 @@ def project_files(con:sqlite3.Connection, modules:list[str], entities:list[str],
             names=[x.strip() for x in match.group(2).split(',')]
             new=[rewrites[module].get(x,x) for x in names]
             if new!=names:
-                edits.append((match.start(1),match.end(1),','.join(new)))
+                edits.append((match.start(2),match.end(2),','.join(new)))
         for start,end,value in sorted(edits,reverse=True):
             content=content[:start]+value+content[end:]
         return content
