@@ -137,11 +137,11 @@ class LocalProjectiveFlatInterface(unittest.TestCase):
                 self.assertFalse(any(len(P) == len(R) ** n for n in range(4)))
     def test_source_theorems_labels_and_selected_references(self):
         files = {
-            14: "14-pierscienie-artinowskie-lokalne-i-lemat-nakayamy.tex",
+            14: "04-pierscienie-artinowskie-lokalne-i-lemat-nakayamy.tex",
             16: "16-moduly-homomorfizmy-ciagi-dokladne-i-moduly-rzutowe.tex",
             18: "18-iloczyn-tensorowy-modulow-i-jego-wlasnosci.tex",
         }
-        sources = {i: (ROOT / "chapters/pl/abstract_algebra" / f).read_text(encoding="utf-8")
+        sources = {i: (ROOT / "chapters/pl" / ("commutative_algebra" if i == 14 else "abstract_algebra") / f).read_text(encoding="utf-8")
                    for i, f in files.items()}
         labels = [v for src in sources.values() for v in re.findall(r"\\label\{([^{}]+)\}", src)]
         self.assertEqual(len(labels), 81)
@@ -152,7 +152,9 @@ class LocalProjectiveFlatInterface(unittest.TestCase):
             self.assertIn(req, labels)
         refs = {i: set(re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", src))
                 for i, src in sources.items()}
-        self.assertFalse(refs[14] - set(labels))
+        ap_labels = set().union(*(set(re.findall(r"\\label\{([^{}]+)\}", p.read_text(encoding="utf-8")))
+                                   for p in (ROOT / "chapters/pl/commutative_algebra").glob("*.tex")))
+        self.assertFalse(refs[14] - ap_labels)
         # AA-16 uses the finite-multiset definition from AA-05.
         self.assertEqual(refs[16] - set(labels), {"aa:def:finite-multiset"})
         aa05 = ROOT / "chapters/pl/abstract_algebra/05-szeregi-podnormalne-rozwiazalnosc-i-nilpotentnosc.tex"

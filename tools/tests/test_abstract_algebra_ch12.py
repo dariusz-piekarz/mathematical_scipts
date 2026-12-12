@@ -4,8 +4,13 @@ from pathlib import Path
 from fractions import Fraction
 
 ROOT=Path(__file__).resolve().parents[2]
-SRC=ROOT/'chapters/pl/abstract_algebra/12-pierwiastniki-idealow-i-lokalizacja-pierscieni.tex'
-TXT=SRC.read_text(encoding='utf-8')
+AP01, AP02, AP03 = (
+    (ROOT / 'chapters/pl/commutative_algebra' / name).read_text(encoding='utf-8')
+    for name in ('01-idealy-pierwiastniki-i-spektrum.tex',
+                 '02-lokalizacja-pierscieni-i-modulow.tex',
+                 '03-noetherowskosc-i-twierdzenie-hilberta.tex')
+)
+TXT = '\n'.join((AP01, AP02, AP03))
 
 def ideals(n):
     return [{x for x in range(n) if x%d==0} for d in range(1,n+1) if n%d==0]
@@ -203,17 +208,25 @@ class StructuralChecks(unittest.TestCase):
     def test_26_existing_labels_unique(self):
         labs=re.findall(r'\\label\{([^}]+)\}',TXT)
         self.assertEqual(len(labs),len(set(labs)))
-        self.assertGreaterEqual(len(labs),36)
+        historical = (
+            ('aa:def:ideal-radical','aa:tw:radical-ideal','aa:tw:radical-product','aa:st:nilradical-reduced','aa:prz:radical-examples','aa:prz:nilradical-z12','aa:lem:prime-avoid-S','aa:tw:radical-intersection-primes','aa:uw:radical-geometry','aa:prz:real-zero-set-not-radical','aa:def:multiplicative-set'),
+            ('aa:ch:lokalizacja','aa:prz:naive-local-relation','aa:def:localization','aa:tw:localization-well-defined','aa:st:local-zero-kernel','aa:prz:local-z','aa:tw:localization-universal','aa:def:ideal-extension-local','aa:lem:local-ideal-is-ideal','aa:lem:local-ideal-membership','aa:tw:localization-saturation','aa:prz:localization-saturation-z','aa:tw:localization-radical','aa:prz:localization-radical-example','aa:tw:prime-local-correspondence','aa:def:local-ring','aa:tw:localization-at-prime','aa:tw:localization-residue-field','aa:prz:z-local-five','aa:prz:local-kxy','aa:uw:localization-zerodivisors'),
+            ('aa:def:noetherian-ring-intro','aa:tw:noetherian-acc','aa:prz:noetherian-example','aa:uw:ring-further'),
+        )
+        self.assertEqual(sum(map(len,historical)),36)
+        for source, expected in zip((AP01, AP02, AP03), historical):
+            self.assertTrue(set(expected) <= set(re.findall(r'\\label\{([^}]+)\}',source)))
     def test_27_proofs_preserved_and_balanced(self):
-        for env in ('twierdzenie','lemat','stwierdzenie','definicja','proof','przyklad','uwaga'):
-            self.assertEqual(TXT.count('\\begin{'+env+'}'),TXT.count('\\end{'+env+'}'))
-        self.assertEqual(TXT.count('\\begin{proof}'),16)
+        for source, count in zip((AP01, AP02, AP03), (7, 12, 12)):
+            for env in ('twierdzenie','lemat','stwierdzenie','definicja','proof','przyklad','uwaga'):
+                self.assertEqual(source.count('\\begin{'+env+'}'),source.count('\\end{'+env+'}'))
+            self.assertEqual(source.count('\\begin{proof}'),count)
     def test_28_radical_primality_and_empty_intersection_stated(self):
-        self.assertIn('przecięcie po pustej rodzinie oznacza cały $R$',TXT)
-        self.assertIn('\\sqrt{S^{-1}I}=S^{-1}(\\sqrt I)',TXT)
+        self.assertIn('przecięcie po pustej rodzinie oznacza cały $R$',AP01)
+        self.assertIn('\\sqrt{S^{-1}I}=S^{-1}(\\sqrt I)',AP02)
     def test_29_standalone_assumptions_for_localization(self):
         for token in ('Niech $R$ będzie przemiennym pierścieniem z jedynką','homomorfizmem kanonicznym','$\\iota(a)=a/1_R$'):
-            self.assertIn(token,TXT)
+            self.assertIn(token,AP02)
     def test_30_terminology_consistency(self):
         self.assertNotIn('Pierwiastek ideału',TXT)
         self.assertNotIn('niedzielnikiem zera',TXT)
@@ -283,8 +296,8 @@ class AuditIIMath(unittest.TestCase):
             self.assertEqual(generated,{0})
             ideals=[{0} for _ in range(6)]
             self.assertTrue(all(I==ideals[0] for I in ideals))
-        self.assertIn('Jeśli $m=0$',TXT)
-        self.assertLess(TXT.index('Jeśli $m=0$'), TXT.index(r'N=\max\{n_1,\ldots,n_m\}'))
+        self.assertIn('Jeśli $m=0$',AP03)
+        self.assertLess(AP03.index('Jeśli $m=0$'), AP03.index(r'N=\max\{n_1,\ldots,n_m\}'))
 
     def test_38_strict_nofinite_generation_chain(self):
         # Over F2, x_(n+1) evaluated at x_1=...=x_n=0 stays nonzero.

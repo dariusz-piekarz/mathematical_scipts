@@ -136,7 +136,7 @@ class TestAA31DerivationsQuotientsLocalization(unittest.TestCase):
                              sorted(expected))
         sources={
             9:(base/"09-pierscienie-idealy-i-homomorfizmy.tex").read_text(encoding="utf-8"),
-            12:(base/"12-pierwiastniki-idealow-i-lokalizacja-pierscieni.tex").read_text(encoding="utf-8"),
+            12:(base.parent/"commutative_algebra/02-lokalizacja-pierscieni-i-modulow.tex").read_text(encoding="utf-8"),
             43:(base.parent/"differential_algebra/01-ciala-rozniczkowe-derywacje-i-rozszerzenia.tex").read_text(encoding="utf-8"),
         }
         for label in ("aa:def:ideal","aa:tw:ring-quotient"):
@@ -154,7 +154,7 @@ class TestAA31DerivationsQuotientsLocalization(unittest.TestCase):
         from collections import defaultdict
         root = Path(__file__).resolve().parents[2]
         books = json.loads((root / "catalog/books.json").read_text(encoding="utf-8"))["books"]
-        ids = {"abstract_algebra", "galois_theory", "representation_theory",
+        ids = {"abstract_algebra", "commutative_algebra", "galois_theory", "representation_theory",
                "lie_algebras", "differential_algebra"}
         paths = [p for b in books if b["language"] == "pl" and b["id"] in ids
                  for p in b["chapters"]]
@@ -175,26 +175,28 @@ class TestAA31DerivationsQuotientsLocalization(unittest.TestCase):
         import re
         root = Path(__file__).resolve().parents[2]
         books = json.loads((root / "catalog/books.json").read_text(encoding="utf-8"))["books"]
-        ids = {"abstract_algebra", "galois_theory", "representation_theory",
+        ids = {"abstract_algebra", "commutative_algebra", "galois_theory", "representation_theory",
                "lie_algebras", "differential_algebra"}
         paths = {p for b in books if b["language"] == "pl" and b["id"] in ids
                  for p in b["chapters"]}
         def source(p):
             return re.sub(r"(?<!\\)%[^\n]*", "", p.read_text(encoding="utf-8"))
-        # Include external Atlas sources, not just the five migrated books.
+        # Include external Atlas sources, not just the six algebra books.
         labels = set()
         for p in root.rglob("*.tex"):
             labels.update(re.findall(r"\\label\{([^{}]+)\}", source(p)))
         # xr-hyper prefixes belong to the importing book, not to the
-        # global pool of raw labels. Resolve the explicit DA -> AA import
-        # against AA's own active chapters, never against arbitrary sources.
+        # global pool of raw labels. Resolve the explicit DA -> AA/AP imports
+        # against the imported book's own active chapters, never against arbitrary sources.
         da = next(b for b in books if b["language"] == "pl" and b["id"] == "differential_algebra")
-        aa = next(b for b in books if b["language"] == "pl" and b["id"] == "abstract_algebra")
         da_imports = set()
-        if re.search(r"\\externaldocument\[AA-\]\{abstract_algebra\}",
-                     source(root / "books/pl/differential_algebra.tex")):
-            for p in aa["chapters"]:
-                da_imports.update("AA-" + key for key in
+        driver = source(root / "books/pl/differential_algebra.tex")
+        for book_id, prefix in (("abstract_algebra", "AA-"), ("commutative_algebra", "AP-")):
+            if r"\externaldocument[" + prefix + "]{" + book_id + "}" not in driver:
+                continue
+            book = next(b for b in books if b["language"] == "pl" and b["id"] == book_id)
+            for p in book["chapters"]:
+                da_imports.update(prefix + key for key in
                                   re.findall(r"\\label\{([^{}]+)\}", source(root / p)))
         da_paths = set(da["chapters"])
         missing = []

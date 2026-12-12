@@ -5,7 +5,7 @@ import sqlite3
 from contextlib import closing
 import tempfile
 import unittest
-from tests.canonical_migration_fixture import ALIASES, canonical_owner, reference_status, reading_literal
+from tests.canonical_migration_fixture import ALIASES, canonical_owner, reference_status, reading_literal, expected_owner, expected_label
 
 from backend.graph_coverage import graph_coverage
 from backend.latex_parser import build_database, module_id
@@ -58,7 +58,7 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("ALG-17", "ALG-03", "def:local-ring-point"),
             ("ALG-17", "AA-39", "aa:def:krull-dimension"),
             ("ALG-17", "AA-14", "aa:tw:nakayama-minimal-generators"),
-            ("ALG-17", "ALG-04", "tw:lokalizacja-plaska"),
+            ("ALG-17", "AP-06", "tw:lokalizacja-plaska"),
             ("ALG-17", "AA-39", "aa:tw:krull-localization-primes"),
             ("ALG-17", "ALG-16", "ga:sec:proj-hilbert-polynomial"),
             ("ALG-17", "AA-13", "aa:tw:hilbert-basis"),
@@ -84,13 +84,13 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("ALG-17", "CAT-24", "cat:thm:tor-balanced"),
             ("ALG-18", "ALG-12", "ga:ex:flat-nodal-family"),
             ("ALG-18", "ALG-12", "ga:thm:flat-stability"),
-            ("ALG-18", "AA-18", "aa:tw:tensor-right-exact"),
+            ("AP-06", "AA-18", "aa:tw:tensor-right-exact"),
             ("ALG-18", "ALG-12", "ga:lem:affine-flat"),
             ("ALG-18", "ALG-16", "ga:thm:proj-hilbert-euler"),
             ("ALG-18", "ALG-16", "ga:cor:proj-scheme-hilbert-euler"),
-            ("ALG-18", "KAT-24", "cat:thm:derived-les"),
-            ("ALG-18", "KAT-24", "cat:thm:tor-balanced"),
-            ("ALG-18", "KAT-24", "cat:cor:tor-flat"),
+            ("AP-06", "KAT-24", "cat:thm:derived-les"),
+            ("AP-06", "KAT-24", "cat:thm:tor-balanced"),
+            ("AP-06", "KAT-24", "cat:cor:tor-flat"),
             ("ALG-18", "ALG-14", "ga:thm:serre-projective"),
             ("ALG-18", "ALG-14", "ga:thm:finite-acyclic-cech"),
             ("ALG-18", "ALG-14", "ga:thm:affine-cohomology-vanishing"),
@@ -242,8 +242,15 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("TOP-29", "ALG-05", "tw:ga5-smooth-center-model"),
             ("TOP-29", "ALG-09", "tw:ga9-hard-lefschetz"),
             ("TOP-29", "ALG-10", "tw:ga10-index"),
+            ('ALG-04', 'AP-06', 'tw:lokalizacja-plaska'),
+            ('ALG-12', 'AP-06', 'ap:thm:flat-local-ring-map'),
+            ('ALG-18', 'AP-06', 'ga:thm:family-pid-flat'),
+            ('ALG-18', 'AP-06', 'ga:lem:family-flat-complex'),
+            ('ALG-18', 'AP-06', 'ga:thm:family-dual-flat'),
+            ('ALG-18', 'AP-06', 'ga:thm:family-higher-flat'),
+            ('ALG-23', 'AP-06', 'ga:thm:family-dual-flat'),
         )
-        needed = {canonical_owner(doc) for source, target, _ in expected for doc in (source, target)}
+        needed = {canonical_owner(source) for source, _, _ in expected} | {expected_owner(source, target, label) for source, target, label in expected}
         needed.update("ALG-%02d" % n for n in range(25))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
@@ -267,7 +274,7 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             with closing(sqlite3.connect(db)) as con, con:
                 edges = {(e["source"], e["target"]): e for e in graph_coverage(con)["edges"]}
                 for original_source, original_target, label in expected:
-                    source, target = canonical_owner(original_source), canonical_owner(original_target)
+                    source, target = canonical_owner(original_source), expected_owner(original_source, original_target, label)
                     literal = reading_literal(original_source, original_target, label)
                     with self.subTest(source=source, target=target, label=label):
                         rows = con.execute(
@@ -277,6 +284,15 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                             (source, literal),
                         ).fetchall()
                         expected_counts = {
+                            ('AP-06', 'AA-18', 'aa:tw:tensor-right-exact'): 2,
+                            ('AP-06', 'KAT-24', 'cat:thm:derived-les'): 3,
+                            ('AP-06', 'KAT-24', 'cat:thm:tor-balanced'): 3,
+                            ('AP-06', 'KAT-24', 'cat:cor:tor-flat'): 3,
+                            ('ALG-18', 'AP-06', 'ga:thm:family-pid-flat'): 4,
+                            ('ALG-18', 'AP-06', 'ga:lem:family-flat-complex'): 4,
+                            ('ALG-18', 'AP-06', 'ga:thm:family-dual-flat'): 3,
+                            ('ALG-18', 'AP-06', 'ga:thm:family-higher-flat'): 3,
+                            ("ALG-01", "AA-13", "aa:tw:hilbert-basis"): 3,
                             ("ALG-24", "ALG-20", "ga:def:alg-group-action"): 2,
                             ("ALG-22", "ALG-18", "ga:def:family-higher-deformation"): 2,
                             ("ALG-22", "KAT-09", "cat:ex:kahler-rep"): 2,
@@ -339,7 +355,7 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                         self.assertIsNotNone(entity)
                         self.assertEqual(con.execute(
                             "SELECT entity_id FROM label_occurrences "
-                            "WHERE document_id=? AND name=?", (target, label)
+                            "WHERE document_id=? AND name=?", (target, expected_label(literal))
                         ).fetchall(), [(entity,)])
                         self.assertGreaterEqual(edges[(source, target)]["reading"], 1)
                 for source, target in (("TOP-29", "ALG-05"),

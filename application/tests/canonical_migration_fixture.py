@@ -105,8 +105,51 @@ CURRENT_READING_LITERALS = {
 }
 
 
+# Explicit label-level AP migration; a chapter-level map is not valid for AA-12/13.
+AP_TARGETS = {
+    ("AA-12", "aa:tw:radical-intersection-primes"): ("AP-01", "aa:tw:radical-intersection-primes"),
+    ("AA-12", "aa:def:ideal-radical"): ("AP-01", "aa:def:ideal-radical"),
+    ("AA-12", "aa:def:localization"): ("AP-02", "aa:def:localization"),
+    ("AA-12", "aa:tw:localization-universal"): ("AP-02", "aa:tw:localization-universal"),
+    ("AA-13", "aa:tw:hilbert-basis"): ("AP-03", "aa:tw:hilbert-basis"),
+    ("AA-13", "aa:tw:noether-submodules-fg"): ("AP-03", "aa:tw:noether-submodules-fg"),
+    ("AA-14", "aa:tw:nakayama-minimal-generators"): ("AP-04", "aa:tw:nakayama-minimal-generators"),
+    ("AA-14", "aa:tw:nakayama-jacobson-general"): ("AP-04", "aa:tw:nakayama-jacobson-general"),
+    ("AA-23", "aa:tw:krull-localization-primes"): ("AP-02", "aa:tw:prime-local-correspondence"),
+    ("ALG-01", "tw:hilbert-basis"): ("AP-03", "aa:tw:hilbert-basis"),
+    ("ALG-04", "lem:nakayama"): ("AP-04", "aa:tw:nakayama-local"),
+    ("ALG-04", "tw:loc-up"): ("AP-02", "aa:tw:localization-universal"),
+    ("ALG-04", "ga:def:prime-spectrum"): ("AP-01", "ga:def:prime-spectrum"),
+}
+
+# Actual rewritten source literals, independent from aliases under test.
+AP_REWRITTEN = {
+    ("ALG-01", "AA-12", "aa:tw:radical-intersection-primes"): "AP-01",
+    ("ALG-01", "AA-13", "aa:tw:hilbert-basis"): "AP-03",
+    ("ALG-04", "AA-12", "aa:tw:localization-universal"): "AP-02",
+}
+
+
+def target_occurrence(literal):
+    doc, label = literal.split("::", 1)
+    return AP_TARGETS.get((doc, label), (doc, label))
+
+
+def expected_owner(source, historical_target, label):
+    literal = reading_literal(source, historical_target, label)
+    doc, name = literal.split("::", 1)
+    if doc.startswith("AP-"):
+        return doc
+    return AP_TARGETS.get((doc, name), (canonical_owner(historical_target), name))[0]
+
+
+def expected_label(literal):
+    return target_occurrence(literal)[1]
+
+
 def reading_literal(source, historical_target, label):
-    return CURRENT_READING_LITERALS.get((source, historical_target, label), historical_target) + "::" + label
+    key = (source, historical_target, label)
+    return AP_REWRITTEN.get(key, CURRENT_READING_LITERALS.get(key, historical_target)) + "::" + label
 
 
 def canonical_owner(document):
@@ -129,7 +172,7 @@ def assert_reference_targets(test, con, required):
             test.assertTrue(rows)
             labels = con.execute(
                 "SELECT entity_id FROM label_occurrences WHERE document_id=? AND name=?",
-                (target, literal.split("::", 1)[1]),
+                (target, expected_label(literal)),
             ).fetchall()
             test.assertEqual(len(labels), 1)
             test.assertIsNotNone(labels[0][0])

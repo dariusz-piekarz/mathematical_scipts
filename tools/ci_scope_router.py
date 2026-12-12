@@ -28,10 +28,10 @@ REFERENCE_GATE_ONLY = {'tools/check_math_standards.py','tools/scoped_merge_gate.
                        '.github/workflows/math-standards.yml',
                        '.github/workflows/scoped-merge-evidence-pilot.yml'}
 RTPC_WORKFLOW = '.github/workflows/rtpc-fsg-validation.yml'
-ALGEBRA_BOOKS = {'abstract_algebra','galois_theory','differential_algebra','representation_theory',
+ALGEBRA_BOOKS = {'abstract_algebra','commutative_algebra','galois_theory','differential_algebra','representation_theory',
                  'lie_algebras','category_theory','linear_algebra'}
 # Exact existing per-book reader preambles; unknown names are not silently exempted.
-PREAMBLES = {'AA':'abstract_algebra','TR':'representation_theory','LIE':'lie_algebras','DA':'differential_algebra',
+PREAMBLES = {'AA':'abstract_algebra','AP':'commutative_algebra','TR':'representation_theory','LIE':'lie_algebras','DA':'differential_algebra',
              'TG':'galois_theory','TOP':'algebraic_topology','KAT':'category_theory','DG':'differential_geometry_and_topology',
              'DT':'distribution_theory','HA':'harmonic_analysis','FA':'functional_analysis','OP':'operator_theory',
              'GT':'general_topology','GW':'graph_and_knot_theory','LA':'linear_algebra','TS':'control_theory',

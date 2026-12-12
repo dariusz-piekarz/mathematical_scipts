@@ -6,6 +6,8 @@ on:
     paths:
       - 'books/pl/abstract_algebra.tex'
       - 'chapters/pl/abstract_algebra/**'
+      - 'books/pl/commutative_algebra.tex'
+      - 'chapters/pl/commutative_algebra/**'
       - 'books/pl/galois_theory.tex'
       - 'chapters/pl/galois_theory/**'
       - 'books/pl/representation_theory.tex'
@@ -75,6 +77,7 @@ jobs:
       gmt: ${{ steps.structure.outputs.gmt }}
       ha: ${{ steps.structure.outputs.ha }}
       aa: ${{ steps.structure.outputs.aa }}
+      ap: ${{ steps.structure.outputs.ap }}
       tg: ${{ steps.structure.outputs.tg }}
       tr: ${{ steps.structure.outputs.tr }}
       lie: ${{ steps.structure.outputs.lie }}
@@ -108,15 +111,15 @@ jobs:
         run: python3 tools/classify_ci_structure.py --before "$BEFORE" --head "$GITHUB_SHA" --output "$GITHUB_OUTPUT"
   algebra-regressions:
     needs: classify
-    if: needs.classify.outputs.aa == 'true' || needs.classify.outputs.tg == 'true' || needs.classify.outputs.tr == 'true' || needs.classify.outputs.lie == 'true' || needs.classify.outputs.da == 'true'
+    if: needs.classify.outputs.aa == 'true' || needs.classify.outputs.ap == 'true' || needs.classify.outputs.tg == 'true' || needs.classify.outputs.tr == 'true' || needs.classify.outputs.lie == 'true' || needs.classify.outputs.da == 'true'
     uses: ./.github/workflows/abstract-algebra-chapter.yml
   algebra-books:
     needs: classify
-    if: needs.classify.outputs.aa == 'true' || needs.classify.outputs.tg == 'true' || needs.classify.outputs.tr == 'true' || needs.classify.outputs.lie == 'true' || needs.classify.outputs.da == 'true'
+    if: needs.classify.outputs.aa == 'true' || needs.classify.outputs.ap == 'true' || needs.classify.outputs.tg == 'true' || needs.classify.outputs.tr == 'true' || needs.classify.outputs.lie == 'true' || needs.classify.outputs.da == 'true'
     uses: ./.github/workflows/aa-tg-validation.yml
   differential-algebra:
     needs: classify
-    if: needs.classify.outputs.da == 'true'
+    if: needs.classify.outputs.da == 'true' || needs.classify.outputs.ap == 'true'
     uses: ./.github/workflows/differential-algebra-validation.yml
   analysis-i:
     needs: classify

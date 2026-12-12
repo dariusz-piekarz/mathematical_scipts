@@ -131,12 +131,12 @@ class TraceSmithLocalizationInterface(unittest.TestCase):
 
     def test_source_labels_and_references(self):
         folder=ROOT/"chapters/pl/abstract_algebra"
-        all_files = sorted(p for book in ("abstract_algebra", "galois_theory", "representation_theory", "lie_algebras", "differential_algebra")
+        all_files = sorted(p for book in ("abstract_algebra", "commutative_algebra", "galois_theory", "representation_theory", "lie_algebras", "differential_algebra")
                          for p in (folder.parent / book).glob("[0-9][0-9]-*.tex"))
         import json
         root = Path(__file__).resolve().parents[2]
         catalog = json.loads((root / "catalog/books.json").read_text(encoding="utf-8"))
-        ids = {"abstract_algebra": 26, "galois_theory": 16,
+        ids = {"abstract_algebra": 26, "commutative_algebra": 4, "galois_theory": 16,
                "representation_theory": 5, "lie_algebras": 17, "differential_algebra": 8}
         for book_id, count in ids.items():
             expected = next(book["chapters"] for book in catalog["books"]
@@ -149,21 +149,24 @@ class TraceSmithLocalizationInterface(unittest.TestCase):
                 for m in re.findall(r"\\label\{([^{}]+)\}",src)]
         self.assertEqual(len(labels),len(set(labels)))
         focus=(
-          "12-pierwiastniki-idealow-i-lokalizacja-pierscieni.tex",
+          "01-idealy-pierwiastniki-i-spektrum.tex",
+          "02-lokalizacja-pierscieni-i-modulow.tex",
+          "03-noetherowskosc-i-twierdzenie-hilberta.tex",
           "17-moduly-nad-dziedzinami-idealow-glownych-i-postac-smitha.tex",
           "04-slad-norma-i-wyroznik.tex",
         )
-        self.assertEqual(sum(len(re.findall(r"\\label\{",sources[p])) for p in focus),82)
+        self.assertEqual(sum(len(re.findall(r"\\label\{",sources[p])) for p in focus),103)
         refs=[m for p in focus
               for m in re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}",
                                   sources[p])]
         # R3/S3 identifies the residue-field map, polynomial ring, and
         # torsion definition in the example over a domain.
-        self.assertEqual(len(refs),37)
-        local_refs = re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", sources[focus[0]])
+        self.assertEqual(len(refs),56)
+        local_refs = re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", sources[focus[1]])
         self.assertIn("aa:tw:localization-residue-field", local_refs)
-        self.assertIn("aa:def:multi-polynomial", local_refs)
-        self.assertEqual(re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", sources[focus[1]]).count("aa:tw:pid-structure"), 2)
+        self.assertIn(r"\atlasref{AA-11::aa:def:multi-polynomial}", sources[focus[2]])
+        self.assertIn("aa:def:multi-polynomial", labels)
+        self.assertEqual(re.findall(r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", sources[focus[3]]).count("aa:tw:pid-structure"), 2)
         self.assertFalse(set(refs)-set(labels),set(refs)-set(labels))
         for name in ("aa:def:localization","aa:tw:localization-universal",
                      "aa:tw:smith-uniqueness","aa:def:determinantal-ideals",
