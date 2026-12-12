@@ -1,5 +1,18 @@
 # Lokalny onboarding Lean w WSL 2
 
+## LA-01 — skończona rodzina właściwych podprzestrzeni
+
+Test manifestu wykonano w WSL Ubuntu 24.04 z wynikiem 19/19.
+Polecenie kompilacji korzysta z Lean 4.26.0 i Mathlib
+`2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`.
+
+```sh
+cd /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application
+python3 -m unittest tests.test_lean_ci_audit -q
+cd /home/dariusz/atlas-lean-pilot
+~/.elan/bin/lake env lean /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application/lean/src/LA01_FiniteSubspaceUnion.lean
+```
+
 ## LA-01 — kryterium dla dwóch podprzestrzeni
 
 Test manifestu wykonano w WSL Ubuntu 24.04 z wynikiem 19/19.
