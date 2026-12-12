@@ -5,12 +5,20 @@
 
 \section{Dlaczego rachunek punktów krytycznych wykrywa topologię?}
 W teorii singularnej grupy łańcuchów są zwykle nieskończenie generowane,
-ponieważ generatory stanowią wszystkie sympleksy singularne. Dla zwartej
-gładkiej rozmaitości można skonstruować znacznie mniejszy kompleks:
-jego generatorami będą punkty krytyczne jednej funkcji, a różniczkę
-wyznaczymy, licząc odpowiednio zorientowane trajektorie gradientowe.
-Zaskakujący jest fakt, że jego homologia nie zależy od wybranej
-funkcji ani metryki: odzyskujemy zwykłą homologię singularną.
+ponieważ generatory stanowią wszystkie sympleksy singularne. Niech
+$M$ będzie zwartą gładką rozmaitością bez brzegu. Skonstruujemy
+znacznie mniejszy kompleks grup abelowych: jego generatorami będą
+punkty krytyczne funkcji Morse'a $f:M\to\R$ (funkcji gładkiej,
+której wszystkie punkty krytyczne są niezdegenerowane; ścisłą
+definicję podajemy w następnej sekcji). Wybierzemy gładką metrykę
+riemannowską $g$ tak, aby $(f,g)$ spełniała warunek Morse'a--Smale'a,
+czyli warunek transwersalności rozmaitości stabilnych i niestabilnych
+przepływu pola $-\operatorname{grad}_g f$, zdefiniowany w sekcji
+o przepływie gradientowym. Różniczkę wyznaczymy, licząc odpowiednio
+zorientowane trajektorie tego przepływu. Homologia tak otrzymanego
+kompleksu nie zależy, z dokładnością do izomorfizmu, od wyboru takiej
+pary: odzyskujemy zwykłą homologię singularną $M$ o współczynnikach
+całkowitych.
 Przedstawimy dwa obrazy tej samej konstrukcji: geometryczny (trajektorie)
 i komórkowy (doczepianie uchwytów).
 Pełny geometryczny rachunek uchwytów znajduje się w
@@ -23,17 +31,38 @@ Sarda: wprowadza ono osobny, głęboki argument analityczny.
 
 \section{Funkcja Morse'a, indeks i lokalny model}
 \begin{definicja}[Punkt niezdegenerowany i indeks Morse'a]
-Niech $M$ będzie gładką rozmaitością bez brzegu o wymiarze $n$,
-a $f\in C^\infty(M,\R)$. Punkt $p\in M$ nazywamy \emph{krytycznym}, jeśli $\dd f_p=0$.
-W dowolnym układzie współrzędnych wokół $p$ określmy w takim
-punkcie formę $\operatorname{Hess}_p f$ przez macierz drugich
-pochodnych funkcji zapisanej we współrzędnych.
-Jest ona niezależna od wyboru współrzędnych jako
-forma dwuliniowa na $T_pM$, gdyż
-składniki zależne od pochodnych pierwszego rzędu znikają dla $\dd f_p=0$.
-Punkt krytyczny jest \emph{niezdegenerowany}, gdy hesjan nie ma jądra.
-\emph{Indeksem} $\lambda(p)$ nazywamy wymiar maksymalnej podprzestrzeni,
-na której $\operatorname{Hess}_pf$ jest ujemnie określony.
+Niech $M$ będzie gładką rozmaitością bez brzegu o wymiarze
+$n\geq0$, a $f\in C^\infty(M,\R)$. Punkt $p\in M$ nazywamy
+\emph{krytycznym}, jeśli różniczka $\dd f_p:T_pM\to\R$
+jest odwzorowaniem zerowym.
+Dla punktu krytycznego $p$ wybierzmy mapę
+$\varphi:U\to V\subset\R^n$, gdzie $U$ jest otwartym otoczeniem
+$p$ w $M$, $V$ jest otwarty i $\varphi(p)=0$. Niech
+$F=f\circ\varphi^{-1}:V\to\R$.
+\emph{Hesjanem} $\operatorname{Hess}_p f:T_pM\times T_pM\to\R$
+nazywamy symetryczną formę dwuliniową określoną przez
+\[
+ \operatorname{Hess}_p f(v,w)=
+ \sum_{i,j=1}^n\partial_i\partial_j F(0)
+ (\dd\varphi_p v)_i(\dd\varphi_p w)_j,\qquad v,w\in T_pM.
+\]
+Przy zmianie mapy reguła łańcuchowa dla drugiej różniczki daje
+składnik z drugą różniczką $F$ zastosowaną do obrazów wektorów
+przez pierwszą różniczkę zmiany współrzędnych oraz składnik
+z pierwszą różniczką $F$ zastosowaną do drugiej różniczki tej zmiany.
+Drugi składnik znika, ponieważ $\dd F_0=0$; pierwszy przekształca
+obie współrzędne wektorów stycznych dokładnie według reguły
+zmiany mapy. Forma jest więc niezależna od wyboru mapy.
+Punkt krytyczny $p$ jest \emph{niezdegenerowany}, gdy
+\[
+ \{v\in T_pM:\ \forall w\in T_pM\
+                    \operatorname{Hess}_p f(v,w)=0\}=\{0\}.
+\]
+\emph{Indeksem Morse'a} $\lambda(p)$ w punkcie niezdegenerowanym
+nazywamy największy wymiar podprzestrzeni liniowej $L\subset T_pM$,
+dla której $\operatorname{Hess}_p f(v,v)<0$ dla każdego
+$v\in L\setminus\{0\}$. Podprzestrzeń zerowa jest dopuszczalna,
+więc maksimum istnieje i należy do $\{0,\ldots,n\}$.
 Funkcja jest \emph{funkcją Morse'a}, jeżeli wszystkie jej punkty
 krytyczne są niezdegenerowane.
 Zbiór punktów krytycznych oznaczamy przez
@@ -46,35 +75,57 @@ $\operatorname{Crit}(f):=\{p\in M:\dd f_p=0\}$.
 \label{thm:morse-lemma-v10}
 Niech $M$ będzie gładką rozmaitością bez brzegu o wymiarze $n\ge0$,
 $f\in C^\infty(M,\R)$, a $p\in M$ jej niezdegenerowanym punktem
-krytycznym o indeksie $\lambda\in\{0,\ldots,n\}$. Wtedy istnieją
-gładkie współrzędne $(x_1,\ldots,x_n)$, w których
-$p$ ma współrzędne $0$ oraz
+krytycznym o indeksie $\lambda=\lambda(p)\in\{0,\ldots,n\}$.
+Wtedy istnieje gładka mapa $\psi:U\to V$, gdzie $U$ jest
+otwartym otoczeniem $p$ w $M$, a $V$ otwartym otoczeniem
+$0$ w $\R^n$, taka że $\psi(p)=0$ i dla każdego
+$x=(x_1,\ldots,x_n)\in V$ zachodzi
 \[
- f(x)=f(p)-\sum_{i=1}^{\lambda}x_i^2+
+ (f\circ\psi^{-1})(x)=f(p)-\sum_{i=1}^{\lambda}x_i^2+
                 \sum_{i=\lambda+1}^{n}x_i^2.
 \]
 W szczególności niezdegenerowane punkty krytyczne są izolowane.
 \end{twierdzenie}
 \begin{proof}
-Dla $n=0$ punkt $p$ jest otwarty w $M$,
-a wzór z pustymi sumami jest natychmiastowy.
+Dla $n=0$ zbiór $\{p\}$ jest otwarty w $M$ i mapa
+$\{p\}\to\R^0=\{0\}$ daje żądany wzór z pustymi sumami.
 Niech dalej $n\ge1$.
-Przyjmijmy lokalne współrzędne z $p=0$. Ponieważ
-$\mathrm df_0=0$, dwukrotne zastosowanie wzoru Newtona--Leibniza daje
+Wybierzmy mapę $\varphi:U_0\to V_0\subset\R^n$ z
+$\varphi(p)=0$ i zmniejszmy $V_0$ do otwartej kuli o środku $0$,
+a $U_0$ do jej przeciwobrazu. Na czas dowodu oznaczmy
+funkcję $f\circ\varphi^{-1}:V_0\to\R$ przez $F$.
+Dla $x\in V_0$ cały odcinek $tx$, $t\in[0,1]$,
+należy do $V_0$. Ponieważ $\mathrm dF_0=0$, dwukrotne
+zastosowanie wzoru Newtona--Leibniza do funkcji $t\mapsto F(tx)$ daje
 \[
-f(x)-f(0)=\int_{t\in[0,1]}(1-t)\,\D^2f(tx)[x,x] \,\dd t
-=x^\top A(x)x,
-\quad A(x)=\int_{t\in[0,1]}(1-t)\,\operatorname{Hess}f(tx)\,\dd t.
+ F(x)-F(0)=\int_{t\in[0,1]}(1-t)\,\D^2F(tx)[x,x]\,\dd t
+          =x^\top A(x)x,
 \]
-Macierz $A(x)$ jest symetryczna i gładka oraz
-$A(0)=\tfrac12\operatorname{Hess}_0f$ jest odwracalna.
+gdzie
+\[
+ A(x)=\int_{t\in[0,1]}(1-t)
+             (\partial_i\partial_jF(tx))_{i,j=1}^n\,\dd t
+             \in\R^{n\times n}.
+\]
+Macierz $A(x)$ jest symetryczna i gładka (różniczkujemy
+pod całką po zwartym przedziale, lokalnie w $V_0$).
+Macierz $A(0)=\tfrac12(\partial_i\partial_j F(0))_{i,j=1}^n$
+jest odwracalna i ma $\lambda$ ujemnych wartości własnych,
+liczonych z krotnościami, na mocy definicji indeksu
+i prawa bezwładności form symetrycznych.
 Po jednej stałej liniowej zmianie współrzędnych
-możemy założyć $A(0)=J=\operatorname{diag}(-I_\lambda,I_{n-\lambda})$.
-Załóżmy najpierw $0<\lambda<n$ i rozpiszmy
-$A(x)$ względem $\R^\lambda\oplus\R^{n-\lambda}$:
+możemy założyć $A(0)=J=\operatorname{diag}(-I_\lambda,I_{n-\lambda})$,
+gdzie $I_k$ jest macierzą jednostkową rozmiaru $k$; po zmianie
+współrzędnych ponownie ograniczamy dziedzinę do kuli wokół $0$.
+Załóżmy najpierw $0<\lambda<n$. Zapiszmy
+$x=(x_-,x_+)\in\R^\lambda\oplus\R^{n-\lambda}$ i rozpiszmy
+$A(x)$ względem tego rozkładu:
 \[
  A(x)=\begin{pmatrix}P(x)&Q(x)\\ Q(x)^{\mathsf T}&C(x)\end{pmatrix}.
 \]
+Bloki $P(x)$ i $C(x)$ są symetryczne rozmiarów
+odpowiednio $\lambda$ i $n-\lambda$, a
+$Q(x)\in\R^{\lambda\times(n-\lambda)}$.
 W punkcie zerowym mamy $P(0)=-I_\lambda$,
 $Q(0)=0$ oraz $C(0)=I_{n-\lambda}$.
 Po zmniejszeniu otoczenia $P(x)$ pozostaje ujemnie
@@ -96,36 +147,52 @@ Zdefiniujmy zatem
  y_-=(-P(x))^{1/2}(x_-+P(x)^{-1}Q(x)x_+),\qquad
  y_+=S(x)^{1/2}x_+.
 \]
-Dodatni pierwiastek kwadratowy macierzy dodatnio określonej
-zależy gładko od jej współczynników. Wystarcza nam
-otoczenie $I$: dla symetrycznej macierzy $E$
-o normie operatorowej mniejszej od $1$ stosujemy
+Dla macierzy symetrycznej dodatnio określonej jej dodatni
+pierwiastek kwadratowy oznacza jedyną symetryczną macierz
+dodatnio określoną, której kwadrat jest równy danej macierzy
+(istnienie i jednoznaczność wynikają z twierdzenia spektralnego).
+Potrzebujemy gładkiej zależności pierwiastka w otoczeniu macierzy
+jednostkowej $I$. Dla symetrycznej macierzy $E$ tego samego
+rozmiaru, o normie operatorowej mniejszej od $1$, stosujemy
 szereg dwumianowy
 $\sqrt{I+E}=\sum_{j=0}^\infty\binom{1/2}{j}E^j$.
-Na każdej kuli $\|E\|\le r<1$ pochodna rzędu $s$
-składnika $E^j$ ma normę ograniczoną przez
+Dla każdego całkowitego $s\geq0$ i $0<r<1$, na kuli
+$\|E\|\leq r$ norma operatorowa $s$-liniowej różniczki
+odwzorowania $E\mapsto E^j$ jest ograniczona przez
 $j(j-1)\cdots(j-s+1)r^{j-s}$ dla $j\ge s$
-(a dla $j<s$ znika). Odpowiednie szeregi
-majorant są zbieżne, więc suma jest gładka.
+(a dla $j<s$ różniczka znika); dla $s=0$ stosujemy normę
+samej macierzy $E^j$. Oszacowanie wynika z reguły iloczynu:
+różniczkujemy $s$ różnych czynników spośród $j$, w ustalonej
+kolejności, pozostawiając $j-s$ czynników $E$.
+Po przemnożeniu przez $|\binom{1/2}{j}|$ szereg majorant
+jest zbieżny dla każdego ustalonego $s$ i $r<1$
+(z kryterium ilorazowego), więc suma jest gładka.
 Twierdzenie spektralne redukuje jej kwadrat
 i dodatnią określoność do skalarnej funkcji
 $\sqrt{1+t}$ dla $|t|<1$. Ponieważ $P(0)=-I$, $Q(0)=0$,
-$S(0)=I$, różniczka odwzorowania
-$x\mapsto(y_-(x),y_+(x))$ w zerze jest identycznością;
+$S(0)=I$, różniczka gładkiego odwzorowania
+$Y:x\mapsto(y_-(x),y_+(x))$ z dostatecznie małego otoczenia
+$0$ w $\R^n$ do $\R^n$ w zerze jest identycznością;
 pochodne macierzy są mnożone przez współrzędne $x$,
 więc nie wnoszą dodatkowych składników. Z twierdzenia
 o funkcji odwrotnej mamy lokalny dyfeomorfizm i postać
-$f=f(0)-|y_-|^2+|y_+|^2$.
+$F(x)=F(0)-|y_-(x)|^2+|y_+(x)|^2$.
 Przy $\lambda=0$ cały $A(x)$ jest dodatnio określony,
-więc bierzemy $y=A(x)^{1/2}x$; dla $\lambda=n$
-używamy $y=(-A(x))^{1/2}x$. W tych przypadkach
-nie wprowadzamy bloków o zerowym wymiarze.
-Ta postać pokazuje też, że $p$ jest izolowanym punktem krytycznym.
+więc bierzemy $Y(x)=A(x)^{1/2}x$; dla $\lambda=n$
+używamy $Y(x)=(-A(x))^{1/2}x$. W obu przypadkach
+macierz pod pierwiastkiem jest równa $I$ w zerze,
+zatem $Y$ jest gładkie w jego otoczeniu i $\dd Y_0=I$;
+twierdzenie o funkcji odwrotnej znów daje lokalny dyfeomorfizm.
+Ograniczając dziedzinę do takiego otoczenia, składamy
+$\psi=Y\circ\varphi$ i uzyskujemy żądaną postać funkcji.
+Jej różniczka we współrzędnych $y$ znika jedynie dla $y=0$,
+więc $p$ jest izolowanym punktem krytycznym.
 \end{proof}
 
 \begin{wniosek}[Skończoność punktów krytycznych]
-Jeżeli $M$ jest zwartą rozmaitością bez brzegu, a $f:M\to\R$ jest
-funkcją Morse'a, to zbiór $\operatorname{Crit}(f)$ jest skończony.
+Jeżeli $M$ jest zwartą gładką rozmaitością bez brzegu, a
+$f:M\to\R$ jest funkcją Morse'a, to zbiór
+$\operatorname{Crit}(f)$ jest skończony.
 \end{wniosek}
 \begin{proof}
 Zbiór krytyczny jest domknięty, gdyż jest miejscem zerowym ciągłej
