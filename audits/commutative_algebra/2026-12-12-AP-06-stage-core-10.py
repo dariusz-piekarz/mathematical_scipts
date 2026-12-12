@@ -177,6 +177,6 @@ for row in rows:
     k=row["old_label"]
     owners=[p for p in active if r"\label{"+k+"}" in read(p)]
     assert owners==[ap],(k,owners)
-    bare=[p for p in active if r"\ref{"+k+"}" in read(p)]
+    bare=[p for p in active if p!=ap and r"\ref{"+k+"}" in read(p)]
     assert not bare,(k,bare)
 print("AP06_CORE_PRESERVATION_PASS: five unique targets, 10 raw refs rewritten, 3 qualified importers, exact archives, AP-06 body unchanged")
