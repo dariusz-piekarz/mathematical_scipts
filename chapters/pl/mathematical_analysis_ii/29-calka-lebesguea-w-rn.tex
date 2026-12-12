@@ -241,10 +241,12 @@ fig.write_html("am2_29_lebesgue.html", include_plotlyjs=True)
 
 \section{Miara i całka na zbiorach w \texorpdfstring{$\R^n$}{R\textasciicircum n}}
 
-Niech $n\ge1$ i niech $\lambda_n$ oznacza
-zupełną miarę Lebesgue'a na $\R^n$.
-Dla prostokąta $Q=\prod_{j=1}^n[a_j,b_j]$,
-gdzie $a_j\le b_j$, mamy
+Dla ustalonego $n\in\mathbb N$, $n\ge1$, używamy
+wprowadzonego na początku rozdziału sigma-ciała $\mathcal L_n$
+i zupełnej miary $\lambda_n:\mathcal L_n\to[0,\infty]$.
+Dla prostokąta $Q=\prod_{j=1}^n[a_j,b_j]\subseteq\R^n$,
+gdzie $a_j,b_j\in\R$ oraz $a_j\le b_j$ dla $j=1,\ldots,n$
+(dopuszczamy boki o długości zero), mamy
 \[
  \lambda_n(Q)=\prod_{j=1}^n(b_j-a_j).
 \]
@@ -256,9 +258,9 @@ i zupełność
 
 \begin{definicja}
 \label{ma2:def:lebesgue-domain-integral}
-Niech $A\subseteq\R^n$ będzie mierzalny.
-Dla mierzalnej funkcji nieujemnej
-$f:A\to[0,\infty]$ definiujemy
+Niech $A\in\mathcal L_n$. Dla funkcji nieujemnej
+$f:A\to[0,\infty]$, mierzalnej względem sigma-ciała
+śladowego na $A$, definiujemy
 \[
  \int_A f(x)\,\mathrm d\lambda_n(x)
  =\sup\left\{
@@ -267,12 +269,27 @@ $f:A\to[0,\infty]$ definiujemy
  c_j\in(0,\infty)
  \right\},
 \]
-gdzie $A_j$ są parami rozłącznymi
-mierzalnymi podzbiorami $A$, $m$ jest
-skończone, a do supremum dołączamy wartość
-$0$ odpowiadającą funkcji zerowej.
-Dla mierzalnej funkcji rzeczywistej $f$
-kładziemy $f^+=\max(f,0)$ i $f^-=\max(-f,0)$.
+gdzie $m\in\mathbb N$, $m\ge1$, zbiory $A_j\in\mathcal L_n$,
+$j=1,\ldots,m$, są parami rozłącznymi podzbiorami $A$,
+a $\chi_{A_j}:A\to\{0,1\}$ jest funkcją charakterystyczną
+zbioru $A_j$ na $A$. Nierówność pod supremum obowiązuje
+w każdym punkcie $A$, supremum bierzemy w $[0,\infty]$
+i do zbioru wartości dołączamy $0$, odpowiadające funkcji zerowej.
+
+Mierzalną funkcję $f:A\to[0,\infty]$ nazywamy całkowalną,
+jeżeli $\int_A f\,\mathrm d\lambda_n<\infty$.
+Nie wymaga to skończoności $f$ w każdym punkcie $A$:
+zbiór $E=\{x\in A:f(x)=+\infty\}$ jest wówczas mierzalny
+i ma miarę zero, ponieważ dla każdej liczby całkowitej
+$k\ge1$ mamy $k\chi_E\le f$, gdzie $\chi_E:A\to\{0,1\}$,
+a więc z definicji
+$k\lambda_n(E)\le\int_A f\,\mathrm d\lambda_n<\infty$.
+Gdyby $\lambda_n(E)>0$, lewe strony nie byłyby ograniczone.
+
+Dla mierzalnej funkcji rzeczywistej $f:A\to\R$
+określamy funkcje $f^+,f^-:A\to[0,\infty)$ wzorami
+$f^+(x)=\max\{f(x),0\}$ i $f^-(x)=\max\{-f(x),0\}$
+dla $x\in A$.
 Jeśli $\int_A |f|\,\mathrm d\lambda_n<\infty$,
 nazywamy $f$ całkowalną i definiujemy
 \[
@@ -282,7 +299,8 @@ nazywamy $f$ całkowalną i definiujemy
 \]
 \end{definicja}
 
-W szczególności dla $B\subseteq A$ mierzalnego
+W szczególności dla $B\in\mathcal L_n$, $B\subseteq A$,
+i funkcji charakterystycznej $\chi_B:A\to\{0,1\}$ mamy
 \[
  \int_A\chi_B(x)\,\mathrm d\lambda_n(x)=\lambda_n(B).
 \]
@@ -296,8 +314,11 @@ dopuszczamy różnicy $\infty-\infty$.
 
 \begin{stwierdzenie}[Przedłużenie przez zero]
 \label{ma2:prop:lebesgue-zero-extension}
-Dla mierzalnego $A\subseteq\R^n$ i mierzalnej
-funkcji $f:A\to\R$ (lub $f:A\to[0,\infty]$) niech
+Niech $A\in\mathcal L_n$ i niech $f:A\to\R$
+lub $f:A\to[0,\infty]$ będzie mierzalna względem
+sigma-ciała śladowego na $A$. Określamy
+$\widetilde f:\R^n\to\R$ (odpowiednio
+$\widetilde f:\R^n\to[0,\infty]$) wzorem
 \[
  \widetilde f(x)=
  \begin{cases}
@@ -305,62 +326,89 @@ funkcji $f:A\to\R$ (lub $f:A\to[0,\infty]$) niech
  0,&x\notin A.
  \end{cases}
 \]
-Wówczas $\widetilde f$ jest mierzalna,
-a całka $f$ na $A$ jest równa całce
-$\widetilde f$ na $\R^n$, jeżeli $f$
-jest nieujemna lub całkowalna.
+Wzór obowiązuje dla każdego $x\in\R^n$.
+Wówczas $\widetilde f$ jest mierzalna. Jeżeli $f$
+jest nieujemna lub jest rzeczywista i całkowalna,
+to
+\[
+ \int_A f\,\mathrm d\lambda_n
+ =\int_{\R^n}\widetilde f\,\mathrm d\lambda_n.
+\]
+W przypadku nieujemnym dopuszczamy wartość $+\infty$;
+w przypadku rzeczywistej funkcji całkowalnej także
+$\widetilde f$ jest całkowalna.
 \end{stwierdzenie}
 \begin{proof}
-Dla borelowskiego $B$ w przeciwdziedzinie
+Dla dowolnego zbioru borelowskiego $B$ w przeciwdziedzinie $f$
 (w przypadku wartości rozszerzonych przyjmujemy
 borelowskie sigma-ciało na $[0,\infty]$) przeciwobraz
 $\widetilde f^{-1}(B)$ jest równy
-$f^{-1}(B)$ lub $f^{-1}(B)\cup(\R^n\setminus A)$,
-w zależności od tego, czy $0\in B$.
-Oba zbiory są mierzalne, gdyż $A$
-jest mierzalny, a mierzalność $f$
-rozumiemy względem ograniczenia sigma-ciała do $A$.
-Dla $f\ge0$ funkcje proste pod $\widetilde f$
-są zerowe poza $A$, więc ich ograniczenia
-do $A$ dają dokładnie te same wartości całek
-prostych co w definicji
+$f^{-1}(B)\subseteq A$ (jeżeli $0\notin B$) lub
+$f^{-1}(B)\cup(\R^n\setminus A)$ (jeżeli $0\in B$).
+Oba zbiory należą do $\mathcal L_n$: przeciwobraz
+$f^{-1}(B)$ należy do sigma-ciała śladowego na $A$,
+a $\R^n\setminus A\in\mathcal L_n$.
+Dla nieujemnej $f$ każda nieujemna mierzalna funkcja
+prosta $s:\R^n\to[0,\infty)$, spełniająca
+$s\le\widetilde f$ punktowo, jest zerowa poza $A$,
+więc jej ograniczenie $s|_A:A\to[0,\infty)$ daje
+dokładnie tę samą wartość całki prostej co w definicji
 \ref{ma2:def:lebesgue-domain-integral}.
-Odwrotnie, każdą funkcję prostą pod $f$
-przedłużamy przez zero. Supremum jest więc
-takie samo. Dla funkcji ze znakiem stosujemy
-wynik do $f^+$ i $f^-$ osobno; równość dla
-$|f|$ zapewnia również całkowalność przedłużenia.
+Odwrotnie, każdą nieujemną mierzalną funkcję prostą
+$t:A\to[0,\infty)$ spełniającą $t\le f$ punktowo
+przedłużamy przez zero na $\R^n$. Jej przedłużenie
+jest mierzalne, proste, nie przekracza $\widetilde f$
+i ma tę samą całkę prostą. Supremum jest więc
+takie samo. Dla rzeczywistej funkcji całkowalnej stosujemy
+wynik do $f^+,f^-:A\to[0,\infty)$ osobno; ich przedłużenia
+są równe odpowiednio $(\widetilde f)^+$ i $(\widetilde f)^-$.
+Równość dla $|f|:A\to[0,\infty)$ daje
+$\int_{\R^n}|\widetilde f|\,\mathrm d\lambda_n
+=\int_A|f|\,\mathrm d\lambda_n<\infty$,
+więc przedłużenie jest całkowalne.
 \end{proof}
 
 \section{Zgodność z całką Riemanna na zbiorach Jordana}
 
-Całkę Riemanna $I_A(f)$ na ograniczonym zbiorze
-mierzalnym w sensie Jordana zdefiniowano w sekcji
+Dla ograniczonego zbioru $A\subseteq\R^n$ mierzalnego
+w sensie Jordana i ograniczonej funkcji $f:A\to\R$
+oznaczenie $I_A(f)$ oznacza całkę Riemanna, o ile istnieje.
+Zdefiniowano ją w sekcji
 \ref{ma2:sec:riemann-jordan-domain} przez przedłużenie
 funkcji przez zero na prostokąt. Teraz porównamy
 jej wartość z całką względem miary Lebesgue'a.
 
 \begin{twierdzenie}
 \label{ma2:thm:lebesgue-jordan-agreement}
-Jeżeli $A\subseteq\R^n$ jest ograniczonym
-zbiorem mierzalnym w sensie Jordana,
-a $f:A\to\R$ jest ograniczona i ciągła
-względnie na $A$, to $f$ jest całkowalna
+Niech $n\in\mathbb N$, $n\ge1$. Jeżeli $A\subseteq\R^n$
+jest ograniczonym zbiorem mierzalnym w sensie Jordana
+(dopuszczamy $A=\varnothing$), a $f:A\to\R$ jest ograniczona
+i ciągła względem topologii podprzestrzeni $A$, to $f$ jest całkowalna
 w sensie Riemanna i Lebesgue'a na $A$,
 a obie całki są równe.
 \end{twierdzenie}
 \begin{proof}
 Całkowalność Riemanna wynika ze stwierdzenia
 \ref{ma2:prop:riemann-jordan-domain}.
-Z kryterium Jordana \ref{ma2:thm:jordan-criterion}
-zbiór $A$ jest mierzalny względem miary Lebesgue'a.
-Wybierzmy prostokąt zawierający $\overline A$
-we wnętrzu i zastosujmy do przedłużenia przez zero
-twierdzenie \ref{ma2:thm:riemann-box-lebesgue}.
-Przedłużenie jest całkowalne względem miary
-Lebesgue'a, a jego całka jest równa $I_A(f)$.
+Wybierzmy niedegenerowany domknięty prostokąt $Q\subseteq\R^n$
+zawierający $\overline A$ we wnętrzu (domknięcie i wnętrze
+w $\R^n$). Istnieje on dzięki ograniczoności $A$, także
+dla $A=\varnothing$. Z kryterium Jordana
+\ref{ma2:thm:jordan-criterion} zastosowanego w $Q$ wynika
+$A\in\mathcal L_n$. Przedłużenie przez zero
+$\widetilde f_Q:Q\to\R$ jest całkowalne w sensie Riemanna
+na mocy definicji $I_A(f)$. Twierdzenie
+\ref{ma2:thm:riemann-box-lebesgue} daje mierzalność
+i całkowalność $\widetilde f_Q$ na $Q$ względem miary
+Lebesgue'a oraz równość jej całki z $I_A(f)$.
+Ograniczenie $\widetilde f_Q|_A=f$ jest mierzalne
+względem sigma-ciała śladowego na $A$ i całkowalne, ponieważ
+$\int_A|f|\,\mathrm d\lambda_n\le
+\int_Q|\widetilde f_Q|\,\mathrm d\lambda_n<\infty$.
 Stwierdzenie \ref{ma2:prop:lebesgue-zero-extension}
-daje żądaną równość po ograniczeniu do $A$.
+zastosowane do $\widetilde f_Q$ na $Q$ i do $f$ na $A$
+daje tę samą całkę na $\R^n$, gdyż ich przedłużenia
+przez zero pokrywają się w każdym punkcie.
 \end{proof}
 
 Wynik ten pozwala obliczać całki
@@ -369,25 +417,30 @@ zbiorach Jordana za pomocą dowolnego
 z dwóch rachunków. W szczególności funkcja
 ciągła na zwartym zbiorze Jordana spełnia
 warunek ograniczoności. Na zbiorze niezamkniętym
-ciągłość nie wystarcza: funkcja $f(x)=1/x$
-na $(0,1]$ jest ciągła, lecz nieograniczona.
+ciągłość nie wystarcza: funkcja $f:(0,1]\to\R$,
+$f(x)=1/x$, jest ciągła, lecz nieograniczona.
 Jej całkę omówimy w kontekście całek z osobliwościami.
 
-Jeśli $I_A(f)$ istnieje, to niezależnie od
-ciągłości $f$ twierdzenie
-\ref{ma2:thm:riemann-box-lebesgue} zastosowane
-do przedłużenia przez zero daje
+Jeśli dla ograniczonego $A\subseteq\R^n$ mierzalnego
+w sensie Jordana i ograniczonej funkcji $f:A\to\R$
+całka $I_A(f)$ istnieje, to niezależnie od ciągłości $f$
+twierdzenie \ref{ma2:thm:riemann-box-lebesgue} zastosowane
+do przedłużenia przez zero na prostokąt zawierający
+$\overline A$ we wnętrzu daje mierzalność i całkowalność
+przedłużenia oraz, przez ograniczenie do $A$ i ten sam
+argument co w powyższym dowodzie,
 \[
  I_A(f)=\int_A f(x)\,\mathrm d\lambda_n(x).
 \]
 W drugą stronę całkowalność Lebesgue'a
 nie zapewnia całkowalności Riemanna.
-Na $Q=[0,1]^n$ funkcja
-$\chi_{\mathbb Q^n\cap Q}$ jest równa zero
+Dla $Q=[0,1]^n$ funkcja
+$\chi_{\mathbb Q^n\cap Q}:Q\to\{0,1\}$ jest równa zero
 poza przeliczalnym zbiorem, więc jej całka
 Lebesgue'a wynosi zero. Każdy niezdegenerowany
-podprostokąt zawiera punkty tego zbioru
-oraz jego dopełnienia, zatem wszystkie
+podprostokąt $Q'\subseteq Q$ zawiera punkty tego zbioru
+oraz jego dopełnienia, gdyż oba są gęste w $Q$,
+zatem wszystkie
 dolne sumy Darboux są zerowe, a wszystkie
 górne równe $1$. W kolejnych
 sekcjach rozważymy przechodzenie
