@@ -1,5 +1,23 @@
 # Lokalny onboarding Lean w WSL 2
 
+## LA-01: kryterium podprzestrzeni (wykonano 12.12.2026)
+
+W istniejącej kopii WSL Ubuntu 24.04 wykonano:
+
+```sh
+cp /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application/lean/src/LA01_SubspaceCriterion.lean /home/dariusz/atlas-lean-pilot/LA01_SubspaceCriterion.lean
+cd /home/dariusz/atlas-lean-pilot
+~/.elan/bin/lake env lean LA01_SubspaceCriterion.lean
+cd /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application
+python3 -m unittest tests.test_lean_ci_audit -q
+```
+
+Lean 4.26.0 z Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`:
+kompilacja zakończyła się kodem 0; oba `#print axioms` zwróciły `propext`.
+Testy manifestu: 19, OK. Przed powtórzeniem sprawdź aktualny blob źródła
+LaTeX i ponownie skopiuj plik Lean. Nowy szkic nie ma jeszcze wyniku CI na
+opublikowanym commicie ani niezależnej recenzji semantycznej.
+
 Stan sprawdzony 12.12.2026 na Windows 10 Home 19045, Ubuntu 24.04 w WSL 2.
 Repozytorium: `C:\Users\DXD\Desktop\projekty\Latex\mathematical_scipts` na Windows,
 `/mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts` w Ubuntu.

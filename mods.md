@@ -1,5 +1,20 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## LA-01: kryterium podprzestrzeni, 12.12.2026
+
+Problem: uzgodniony pilot L1.3 miał formalizację konsekwencji aksjomatów,
+ale nie kryterium podprzestrzeni z następnego twierdzenia LA-01. Dodano
+`LA01_SubspaceCriterion.lean` z dwiema równoważnościami łączącymi dokładnie
+trzy warunki źródłowe. W manifeście zapisano etykietę i status `needs_review`;
+test pochodzenia sprawdza obie etykiety LA-01 i listy deklaracji. Nie
+zmieniono kanonicznego TeX ani uprawnień runnera.
+
+Wpływ: pilot ma jeden dodatkowy szkic, który będzie kompilowany przez
+workflow Lean. Kompromis: istnienie `Submodule K V` jest reprezentacją
+warunku (i), więc zgodność tej reprezentacji z definicją w TeX wymaga
+niezależnej recenzji. Lokalnie wykonano kompilację Lean (kod 0, oba aksjomaty
+`propext`) i 19 testów manifestu (OK). CI dla nowego commitu pozostaje otwarte.
+
 Problem: lokalny WSL 2 działał, ale konto Ubuntu `dariusz` nie miało `elan`,
 `lean` ani `lake`; brakowało zatem lokalnej ścieżki do odtworzenia kompilacji
 formalizacji z `application/lean/`.

@@ -1,5 +1,18 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — LA-01, 12.12.2026
+
+Poprzedni szkic `lem:lin-aksjomaty-konsekwencje` ma [właściwy CI Lean PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/48979798251)
+na `6977f9b8794f5fd52215e2a619f617d7344da337`; pełny CI aplikacji
+[#48979798246](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/48979798246)
+ma osobny FAIL czytnika i regresji. Przygotowano następną małą partię:
+`thm:lin-kryterium-podprzestrzeni`, dwa twierdzenia Lean reprezentujące trzy
+warunki z kanonicznego TeX (blob `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`).
+Lokalnie Lean 4.26.0/Mathlib: kompilacja PASS, oba `#print axioms` tylko
+`propext`; test manifestu 19/19 PASS. Stan nowej partii: `testing` do CI
+na opublikowanym SHA; niezależna recenzja semantyczna nadal otwarta,
+`needs_review`, `certificate=false`. Następny krok: CI i recenzja zakresu.
+
 **Plan:** [ATLAS_DEVELOPMENT_ROADMAP.md](ATLAS_DEVELOPMENT_ROADMAP.md).  
 **Inicjalizacja:** 22.11.2026, przed rozpoczęciem zaplanowanego pierwszego uruchomienia 23.11.2026 o 00:00 Europe/Warsaw.  
 **Gałąź:** `biblioteka-matematyczna-iteracja-6`.
