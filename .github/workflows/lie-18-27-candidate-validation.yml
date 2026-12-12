@@ -18,8 +18,8 @@ jobs:
           fetch-depth: 2
       - name: Verify exact candidate inputs
         run: |
-          test "$(git rev-parse HEAD^)" = "d5262a7d8e3b36d564bf331b4cbdd0f69bcda89b"
-          diff -u <(printf '%b\n' '.github/workflows/lie-18-27-candidate-validation.yml\napplication/config/preambles/LIE.tex\naudits/lie_algebras/2026-12-12-LIE-18-27-candidate-ci-repair-02.md\nbooks/pl/lie_algebras.tex\ndocs/pl/PLAN_ALGEBR_LIEGO.md') <(git diff --name-only HEAD^ HEAD | LC_ALL=C sort)
+          test "$(git rev-parse HEAD^)" = "3c0352ee9c92ebbe0b74f87cefe5a115781edc39"
+          diff -u <(printf '%b\n' '.github/workflows/lie-18-27-candidate-validation.yml\naudits/lie_algebras/2026-12-12-LIE-18-27-candidate-ci-repair-03.md\ncatalog/example_detail_audit.json\ncatalog/global_detail_audit.json\ncatalog/global_library_inventory.json\ncatalog/lie_algebras_manifest.json\nchapters/pl/lie_algebras/25-algebry-kaca-moodyego.tex\nchapters/pl/lie_algebras/27-kategoria-o-i-rezolucje-bgg.tex\ndocs/pl/PLAN_ALGEBR_LIEGO.md') <(git diff --name-only HEAD^ HEAD | LC_ALL=C sort)
       - name: Record revision
         run: git rev-parse HEAD | tee validated-revision.txt
       - name: Validate manifests
@@ -45,24 +45,28 @@ jobs:
           previous=""
           stable=0
           for pass in 1 2 3 4 5 6 7 8; do
-            for book in linear_algebra abstract_algebra galois_theory differential_algebra representation_theory lie_algebras; do
+            for book in category_theory linear_algebra abstract_algebra galois_theory differential_algebra representation_theory lie_algebras; do
               pdflatex -interaction=nonstopmode -halt-on-error -file-line-error "$book.tex"
             done
-            current=$(for book in linear_algebra abstract_algebra galois_theory differential_algebra representation_theory lie_algebras; do sha256sum "$book.aux" "$book.toc"; done)
+            current=$(for book in category_theory linear_algebra abstract_algebra galois_theory differential_algebra representation_theory lie_algebras; do sha256sum "$book.aux" "$book.toc"; done)
             if [ "$current" = "$previous" ]; then stable=1; break; fi
             previous="$current"
           done
           test "$stable" = 1
-          for book in linear_algebra abstract_algebra galois_theory differential_algebra representation_theory lie_algebras; do
+          failed=0
+          for book in category_theory linear_algebra abstract_algebra galois_theory differential_algebra representation_theory lie_algebras; do
             test -s "$book.pdf"
-            if grep -Ei 'undefined (references|citations)|Reference .* undefined|multiply defined|Rerun to get cross-references right|No file .*\.aux|No file .*\.AUX|Overfull \\[hv]box|Missing character|destination with the same identifier' "$book.log"; then exit 1; fi
+            if grep -Ei 'undefined (references|citations)|Reference .* undefined|multiply defined|Rerun to get cross-references right|No file .*\.aux|No file .*\.AUX|Overfull \\[hv]box|Missing character|destination with the same identifier' "$book.log"; then echo "Log gate failed: $book"; failed=1; fi
           done
+          test "$failed" = 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: algebra-books-validation
           path: |
             validated-revision.txt
+            books/pl/category_theory.pdf
+            books/pl/category_theory.log
             books/pl/linear_algebra.pdf
             books/pl/linear_algebra.log
             books/pl/abstract_algebra.pdf
@@ -87,7 +91,7 @@ jobs:
           python-version: '3.12'
       - name: Exact candidate and structural validation
         run: |
-          test "$(git rev-parse HEAD^)" = "d5262a7d8e3b36d564bf331b4cbdd0f69bcda89b"
+          test "$(git rev-parse HEAD^)" = "3c0352ee9c92ebbe0b74f87cefe5a115781edc39"
           python tools/test_audit_registry_view.py
           python tools/audit_registry_view.py --ref HEAD --book lie_algebras
           python tools/sync_code_listings.py --check
@@ -105,8 +109,18 @@ jobs:
               draft=p(x.replace('chapters/','drafts/',1)).read_text()
               if x==paths[17]:
                   draft=draft.replace(r'\mathbb N_0^{\Phi^+} takich, że',r'\mathbb N_0^{\Phi^+}$ takich, że').replace(r'\label{lie:ch:pbw}',r'\label{lie:ch:pbw}'+'\n'+r'\chaptermark{Uniwersalna algebra obwiednia i PBW}')
+              if x==paths[24]:
+                  assert draft.count("Realizacją macierzy $A$ nazywamy trójkę\n$(\\mathfrak h,(h_i)_{i\\in I},(\\alpha_i)_{i\\in I})$,\ngdzie $\\mathfrak h$ jest zespoloną przestrzenią wektorową")==1
+                  draft=draft.replace("Realizacją macierzy $A$ nazywamy trójkę\n$(\\mathfrak h,(h_i)_{i\\in I},(\\alpha_i)_{i\\in I})$,\ngdzie $\\mathfrak h$ jest zespoloną przestrzenią wektorową","Realizacją macierzy $A$ nazywamy trójkę\n\\[\n (\\mathfrak h,(h_i)_{i\\in I},(\\alpha_i)_{i\\in I}),\n\\]\ngdzie $\\mathfrak h$ jest zespoloną przestrzenią wektorową")
+                  assert draft.count("funkcjonałów w przestrzeni\n$\\mathfrak h^*=\\operatorname{Hom}_{\\mathbb C}(\\mathfrak h,\\mathbb C)$,\nspełniającą wraz z rodziną $(h_i)_{i\\in I}$ warunki")==1
+                  draft=draft.replace("funkcjonałów w przestrzeni\n$\\mathfrak h^*=\\operatorname{Hom}_{\\mathbb C}(\\mathfrak h,\\mathbb C)$,\nspełniającą wraz z rodziną $(h_i)_{i\\in I}$ warunki","funkcjonałów w przestrzeni\n\\[\n \\mathfrak h^*=\\operatorname{Hom}_{\\mathbb C}(\\mathfrak h,\\mathbb C),\n\\]\nspełniającą wraz z rodziną $(h_i)_{i\\in I}$ warunki")
+                  assert draft.count("Ustalmy odtąd realizację\n$(\\mathfrak h,(h_i)_{i\\in I},(\\alpha_i)_{i\\in I})$\nmacierzy $A$. Jej kratą korzeni nazywamy podgrupę")==1
+                  draft=draft.replace("Ustalmy odtąd realizację\n$(\\mathfrak h,(h_i)_{i\\in I},(\\alpha_i)_{i\\in I})$\nmacierzy $A$. Jej kratą korzeni nazywamy podgrupę","Ustalmy odtąd realizację\n\\[\n (\\mathfrak h,(h_i)_{i\\in I},(\\alpha_i)_{i\\in I})\n\\]\nmacierzy $A$. Jej kratą korzeni nazywamy podgrupę")
+              if x==paths[26]:
+                  assert draft.count(" \\widetilde M^j=\\{v\\in\\widetilde M(\\xi):\n          \\widetilde B(v,w)\\in t^jA\\\n          \\text{dla każdego }w\\in\\widetilde M(\\xi)\\},\n \\qquad\n M^j(\\xi)=(\\widetilde M^j+t\\widetilde M(\\xi))/\n                         t\\widetilde M(\\xi)\n       \\subseteq M(\\xi),")==1
+                  draft=draft.replace(" \\widetilde M^j=\\{v\\in\\widetilde M(\\xi):\n          \\widetilde B(v,w)\\in t^jA\\\n          \\text{dla każdego }w\\in\\widetilde M(\\xi)\\},\n \\qquad\n M^j(\\xi)=(\\widetilde M^j+t\\widetilde M(\\xi))/\n                         t\\widetilde M(\\xi)\n       \\subseteq M(\\xi),"," \\begin{gathered}\n \\widetilde M^j=\\{v\\in\\widetilde M(\\xi):\n          \\widetilde B(v,w)\\in t^jA\\\n          \\text{ dla każdego }w\\in\\widetilde M(\\xi)\\},\\\\\n M^j(\\xi)=(\\widetilde M^j+t\\widetilde M(\\xi))/\n                         t\\widetilde M(\\xi)\n       \\subseteq M(\\xi),\n \\end{gathered}")
               assert p(x).read_text()==draft, x
-          print('27/27 catalog and registry paths, 10/10 source copies match except two explicitly checked technical corrections')
+          print('27/27 catalog and registry paths, 10/10 source copies match after explicitly checked technical corrections')
           PY
       - name: Diagnose and run routing contract
         if: always()
