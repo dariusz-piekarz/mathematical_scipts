@@ -37,7 +37,7 @@ jobs:
         run: git rev-parse HEAD | tee validated-revision.txt
       - name: Validate manifests
         run: |
-          for book in AA TG TR LIE DA; do
+          for book in AA AP TG TR LIE DA; do
             python3 tools/generate_measure_manifests.py --book "$book" --check || exit 1
           done
       - uses: actions/setup-python@v5
@@ -58,15 +58,15 @@ jobs:
           previous=""
           stable=0
           for pass in 1 2 3 4 5 6 7 8; do
-            for book in abstract_algebra galois_theory differential_algebra representation_theory lie_algebras; do
+            for book in abstract_algebra commutative_algebra galois_theory differential_algebra representation_theory lie_algebras; do
               pdflatex -interaction=nonstopmode -halt-on-error -file-line-error "$book.tex"
             done
-            current=$(for book in abstract_algebra galois_theory differential_algebra representation_theory lie_algebras; do sha256sum "$book.aux" "$book.toc"; done)
+            current=$(for book in abstract_algebra commutative_algebra galois_theory differential_algebra representation_theory lie_algebras; do sha256sum "$book.aux" "$book.toc"; done)
             if [ "$current" = "$previous" ]; then stable=1; break; fi
             previous="$current"
           done
           test "$stable" = 1
-          for book in abstract_algebra galois_theory differential_algebra representation_theory lie_algebras; do
+          for book in abstract_algebra commutative_algebra galois_theory differential_algebra representation_theory lie_algebras; do
             test -s "$book.pdf"
             if grep -Ei 'undefined (references|citations)|Reference .* undefined|multiply defined|Rerun to get cross-references right|No file .*\.aux|No file .*\.AUX|Overfull \\[hv]box|Missing character|destination with the same identifier' "$book.log"; then exit 1; fi
           done
@@ -78,6 +78,10 @@ jobs:
             validated-revision.txt
             books/pl/abstract_algebra.pdf
             books/pl/abstract_algebra.log
+            books/pl/commutative_algebra.pdf
+            books/pl/commutative_algebra.log
+            books/pl/commutative_algebra.aux
+            books/pl/commutative_algebra.toc
             books/pl/galois_theory.pdf
             books/pl/galois_theory.log
             books/pl/representation_theory.pdf
