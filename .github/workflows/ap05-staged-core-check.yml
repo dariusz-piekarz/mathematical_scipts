@@ -1,0 +1,59 @@
+# Temporary isolated check; exclude from production integration.
+name: AP-05 staged core check
+on:
+  push:
+    branches:
+      - ap-05-inactive-draft-2026-12-12
+    paths:
+      - '.github/workflows/ap05-staged-core-check.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e385eb49148013ee58d797021e7ddf6482a86f36
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 0d2157ca7ee5df3c4870120d0c72417aa756d9c4
+          path: draft
+          persist-credentials: false
+      - name: Apply core patch locally and verify preservation
+        working-directory: candidate
+        run: |
+          set -eu
+          git apply --check ../draft/audits/commutative_algebra/2026-12-12-AP-05-staged-core-10.patch
+          git apply ../draft/audits/commutative_algebra/2026-12-12-AP-05-staged-core-10.patch
+          python3 - <<'PY'
+          import pathlib, subprocess, re
+          aa = 'chapters/pl/abstract_algebra/13-pierscienie-noetherowskie-i-twierdzenie-hilberta.tex'
+          ap = 'chapters/pl/commutative_algebra/05-moduly-skonczenie-prezentowane-i-idealy-fittinga.tex'
+          old = subprocess.check_output(['git','show','HEAD:'+aa]).decode()
+          now = pathlib.Path(aa).read_text()
+          draft = (pathlib.Path('../draft')/ap.replace('chapters/','drafts/',1)).read_text()
+          current = pathlib.Path(ap).read_text()
+          assert now.endswith('\n'.join(old.split('\n')[62:]))
+          assert current.splitlines()[4:] == draft.splitlines()[4:]
+          assert len(re.findall(r'\\label\{[^}]+\}',now)) == 3
+          assert len(re.findall(r'\\label\{[^}]+\}',current)) == 13
+          print('PRESERVATION_PASS')
+          PY
+      - name: Generate and check manifests from local staging commit
+        working-directory: candidate
+        run: |
+          git add chapters/pl/abstract_algebra/13-pierscienie-noetherowskie-i-twierdzenie-hilberta.tex chapters/pl/commutative_algebra/05-moduly-skonczenie-prezentowane-i-idealy-fittinga.tex
+          git -c user.name='AP-05 isolated check' -c user.email='ap05-check@example.invalid' commit -m 'Local source staging only'
+          for book in AA AP; do
+            python3 tools/generate_measure_manifests.py --book "$book"
+            python3 tools/generate_measure_manifests.py --book "$book" --check
+          done
+      - name: Targeted regression and resolver tests
+        working-directory: candidate
+        run: |
+          python3 -m unittest discover -s tools/tests -p test_abstract_algebra_ch13.py -v
+          python3 -m unittest discover -s application/tests -p test_ap_migration.py -v
