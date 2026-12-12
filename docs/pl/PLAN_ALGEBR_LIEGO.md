@@ -1164,3 +1164,7 @@ LIE-owner; raport audits/lie_algebras/2026-12-12-LIE-current-base-reconciliation
 
 ### LIE — przekazanie do centralnego odbioru integracyjnego
 Raport audits/lie_algebras/2026-12-12-LIE-central-handoff.md. Resolver scalonego kandydata 48999277435 PASS 25062/25062; gradacja i zwartość ciągowa PASS. Lokalne zadania LIE domknięte; PR #21 draft, centralne bramki i końcowy resolver na uzgodnionej migawce ITER6 otwarte. Bez ponawiania audytów ani kompilacji identycznych wejść.
+
+
+### LIE — uzgodnienie rejestrów AT/LIE z kolejną migawką ITER6
+Raport audits/lie_algebras/2026-12-12-LIE-current-base-reconciliation-05.md. 4/4 rejestry scalone semantycznie, 5 pozostałych ścieżek przejętych. Zmiany zależności LIE: 0. Centralna integracja i resolver końcowej migawki pozostają otwarte.
