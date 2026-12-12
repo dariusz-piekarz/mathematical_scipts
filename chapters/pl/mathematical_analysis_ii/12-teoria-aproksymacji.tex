@@ -1206,19 +1206,23 @@ węzłów nie jest automatyczna.
 
 \begin{definicja}
 \label{ma2:def:approx-interpolation}
-Niech $a<b$, $n\ge0$ i niech
+Niech $a,b\in\R$, $a<b$, $n\in\N_0$ i niech
 $x_0,\ldots,x_n\in[a,b]$ będą parami różne.
 Dla danych $y_0,\ldots,y_n\in\R$ wielomianem interpolującym
 nazywamy wielomian $p\in\mathcal P_n$
 spełniający $p(x_j)=y_j$ dla $j=0,\ldots,n$.
-Jeżeli $y_j=f(x_j)$, piszemy $I_nf=p$,
-przy czym operator $I_n$ zależy także od węzłów.
+Dla funkcji $f:[a,b]\to\R$ i danych $y_j=f(x_j)$
+piszemy $I_nf=p$. Po wykazaniu istnienia i jednoznaczności
+otrzymamy operator $I_n:\R^{[a,b]}\to\mathcal P_n$,
+zależny od ustalonego układu węzłów; jego ograniczenie
+do $C([a,b])$ rozpatrzymy dalej.
 \end{definicja}
 
 \begin{twierdzenie}[Wzór interpolacyjny Lagrange'a]
 \label{ma2:thm:approx-lagrange}
 Wielomian interpolujący z definicji \ref{ma2:def:approx-interpolation}
-istnieje i jest jedyny. Ma postać
+istnieje i jest jedyny w $\mathcal P_n$. Dla każdego
+$x\in\R$ ma postać
 \[
  p(x)=\sum_{j=0}^n y_j L_j(x),\qquad
  L_j(x)=\prod_{\substack{0\le i\le n\\i\ne j}}
@@ -1228,7 +1232,7 @@ istnieje i jest jedyny. Ma postać
 \begin{proof}
 Mianowniki nie znikają, ponieważ węzły są
 parami różne. Dla $n=0$ pusty iloczyn wynosi $1$.
-Każdy $L_j$ jest wielomianem stopnia co najwyżej $n$.
+Każdy $L_j$, $j\in\{0,\ldots,n\}$, należy do $\mathcal P_n$.
 Podstawienie $x=x_k$ daje $L_j(x_k)=0$ dla
 $k\ne j$ oraz $L_j(x_j)=1$.
 Stąd wskazany wielomian spełnia wszystkie warunki.
@@ -1302,18 +1306,18 @@ we wzorze \ref{ma2:thm:approx-lagrange}.
 
 \begin{twierdzenie}[Wzór interpolacyjny Newtona]
 \label{ma2:thm:approx-newton}
-Dla danych $f(x_0),\ldots,f(x_n)$ w parami
-różnych węzłach z definicji
-\ref{ma2:def:approx-interpolation}
-wielomian interpolujący ma postać
+Niech $f:[a,b]\to\R$, a $x_0,\ldots,x_n$ będą
+parami różnymi węzłami z definicji
+\ref{ma2:def:approx-interpolation}.
+Dla każdego $x\in\R$ wielomian interpolujący ma postać
 \[
  I_nf(x)=\sum_{j=0}^n f[x_0,\ldots,x_j]
                 \prod_{i=0}^{j-1}(x-x_i).
 \]
 \end{twierdzenie}
 \begin{proof}
-Niech $p_j$ oznacza wielomian interpolujący na pierwszych
-$j+1$ węzłach. Dla $j=0$ mamy $p_0=f(x_0)$.
+Dla $j\in\{0,\ldots,n\}$ niech $p_j\in\mathcal P_j$
+oznacza wielomian interpolujący na pierwszych $j+1$ węzłach. Dla $j=0$ mamy $p_0=f(x_0)$.
 Dla $j\ge1$ różnica $p_j-p_{j-1}$ ma stopień
 co najwyżej $j$ i znika w $x_0,\ldots,x_{j-1}$.
 Z twierdzenia o czynniku liniowym
@@ -1331,7 +1335,8 @@ kończy dowód.
 
 \begin{przyklad}[Tablica różnic dzielonych]
 \label{ma2:ex:approx-newton-table}
-Interpolujemy $f(x)=x^3$ w punktach $0,1,2$.
+Interpolujemy funkcję $f:\R\to\R$, $f(x)=x^3$, w punktach
+$0,1,2$ (na przykład na przedziale $[0,3]$).
 Z definicji różnic dzielonych otrzymujemy
 \[
 \begin{array}{c|r|r|r}
@@ -1360,10 +1365,13 @@ w postaci Newtona.
 
 \begin{twierdzenie}[Reszta interpolacyjna]
 \label{ma2:thm:approx-interpolation-remainder}
-Niech $a<b$, $n\ge0$ i niech $f$ będzie rzeczywista
-klasy $C^{n+1}$ na otoczeniu $[a,b]$.
+Niech $a,b\in\R$, $a<b$, $n\in\N_0$ i niech
+$U\subseteq\R$ będzie zbiorem otwartym zawierającym $[a,b]$.
+Niech $f:U\to\R$ będzie klasy $C^{n+1}$.
 Niech $x_0,\ldots,x_n\in[a,b]$
-będą parami różne. Oznaczmy
+będą parami różne. Oznaczmy przez $I_nf$ wielomian
+interpolujący ograniczenie $f|_{[a,b]}$, a przez $W\in\mathcal P_{n+1}$
+wielomian węzłowy
 \[
  W(x)=\prod_{j=0}^n(x-x_j).
 \]
@@ -1380,9 +1388,9 @@ W węzłach błąd jest zerowy. W szczególności
 \]
 \end{twierdzenie}
 \begin{proof}
-Ustalmy $x$ różne od węzłów i połóżmy
-$c=(f(x)-I_nf(x))/W(x)$.
-Funkcja
+Ustalmy $x\in[a,b]$ różne od węzłów i połóżmy
+$c=(f(x)-I_nf(x))/W(x)\in\R$.
+Funkcja $g:U\to\R$ określona wzorem
 $g(t)=f(t)-I_nf(t)-cW(t)$
 znika w $n+2$ parami różnych punktach.
 Uporządkujmy je rosnąco. Twierdzenie Rolle'a (\atlasref{AM1-21::ma1:thm:rolle}{AM I, twierdzenie Rolle'a})
@@ -1403,18 +1411,18 @@ zerowy błąd w węzłach.
 
 \begin{wniosek}[Twierdzenie o wartości średniej dla różnic dzielonych]
 \label{ma2:cor:approx-divided-mean}
-Jeżeli $m\ge1$, $f$ jest klasy $C^m$
-na otoczeniu przedziału zawierającego
-parami różne punkty $x_0,\ldots,x_m$,
-to dla pewnego $\xi$ pomiędzy skrajnymi
-węzłami zachodzi
+Niech $m\in\N_+$, $x_0,\ldots,x_m\in\R$ będą parami różne,
+a $U\subseteq\R$ będzie otwartym otoczeniem przedziału
+$[\min_j x_j,\max_j x_j]$. Jeżeli $f:U\to\R$ jest klasy $C^m$,
+to dla pewnego $\xi\in(\min_j x_j,\max_j x_j)$ zachodzi
 \[
  f[x_0,\ldots,x_m]=\frac{f^{(m)}(\xi)}{m!}.
 \]
 \end{wniosek}
 \begin{proof}
 Stosujemy \ref{ma2:thm:approx-interpolation-remainder}
-dla $n=m-1$ w punkcie $x=x_m$.
+dla $n=m-1$, na przedziale $[\min_j x_j,\max_j x_j]$,
+w punkcie $x=x_m$, przy węzłach $x_0,\ldots,x_{m-1}$.
 Ze wzoru Newtona (\ref{ma2:thm:approx-newton}) wynika
 \[
  f(x_m)-I_{m-1}f(x_m)=
@@ -1427,8 +1435,8 @@ iloczynu daje tezę.
 
 \begin{twierdzenie}[Optymalne węzły dla oszacowania reszty]
 \label{ma2:thm:approx-chebyshev-interpolation}
-Dla $a<b$, $n\ge0$ oznaczmy $c=(a+b)/2$,
-$\ell=(b-a)/2$.
+Niech $a,b\in\R$, $a<b$, $n\in\N_0$. Oznaczmy $c=(a+b)/2$,
+$\ell=(b-a)/2>0$.
 Spośród wszystkich układów $n+1$ różnych
 węzłów na $[a,b]$ normę supremum iloczynu
 $\prod_{j=0}^n(x-x_j)$ minimalizuje,
@@ -1438,8 +1446,8 @@ z dokładnością do kolejności, układ
  \qquad j=0,\ldots,n.
 \]
 Minimum wynosi $\ell^{n+1}2^{-n}$.
-Dla tych węzłów oraz $f$ klasy $C^{n+1}$
-na otoczeniu $[a,b]$ otrzymujemy
+Dla tych węzłów oraz $f:U\to\R$ klasy $C^{n+1}$,
+gdzie $U\subseteq\R$ jest otwartym otoczeniem $[a,b]$, otrzymujemy
 \[
  \|f-I_nf\|_\infty
  \le \frac{\ell^{n+1}}{2^n(n+1)!}
@@ -1479,7 +1487,7 @@ na mocy \ref{ma2:cor:approx-chebyshev-interval}.
 
 \begin{przyklad}[Interpolacja a najlepsza aproksymacja]
 \label{ma2:ex:approx-interpolation-difference}
-Dla $f(x)=x^2$ na $[-1,1]$ i $n=1$
+Dla funkcji $f:[-1,1]\to\R$, $f(x)=x^2$, i $n=1$
 interpolacja w końcach przedziału daje
 $I_1f=1$, z błędem normy $1$.
 W węzłach Czebyszewa $\pm1/\sqrt2$
@@ -1495,10 +1503,12 @@ w $\mathcal P_1$ na mocy
 
 \begin{definicja}
 \label{ma2:def:approx-lebesgue-constant}
-Dla ustalonego układu $n+1$ różnych węzłów
+Niech $a,b\in\R$, $a<b$, $n\in\N_0$. Dla ustalonego
+układu $n+1$ parami różnych węzłów
 $x_0,\ldots,x_n\in[a,b]$ oraz wielomianów
-bazowych $L_j$ z \ref{ma2:thm:approx-lagrange}
-określamy funkcję Lebesgue'a i stałą Lebesgue'a:
+bazowych $L_j\in\mathcal P_n$ z \ref{ma2:thm:approx-lagrange}
+określamy funkcję Lebesgue'a $\mathcal L_n:[a,b]\to[0,\infty)$
+i stałą Lebesgue'a $\Lambda_n\in[0,\infty)$:
 \[
  \mathcal L_n(x)=\sum_{j=0}^n|L_j(x)|,\qquad
  \Lambda_n=\max_{x\in[a,b]}\mathcal L_n(x).
@@ -1511,8 +1521,10 @@ funkcję Lebesgue'a od miary Lebesgue'a $\lambda_n$.
 
 \begin{twierdzenie}
 \label{ma2:thm:approx-lebesgue-norm}
-Operator interpolacji $I_n:C([a,b])\to C([a,b])$
-jest ograniczonym operatorem liniowym,
+Dla ustalonego przedziału i układu węzłów z poprzedniej
+definicji operator interpolacji $I_n:C([a,b])\to C([a,b])$
+jest ograniczonym operatorem liniowym (obie przestrzenie
+wyposażamy w normę supremum),
 a jego norma operatorowa wynosi $\Lambda_n$.
 Ponadto $\Lambda_n\ge1$ i dla każdej
 $f\in C([a,b])$ zachodzi nierówność Lebesgue'a
@@ -1528,8 +1540,8 @@ Dla $x\in[a,b]$ mamy
                     \sum_{j=0}^n|L_j(x)|,
 \]
 więc $\|I_n\|\le\Lambda_n$.
-Niech $x_*$ będzie punktem maksimum
-$\mathcal L_n$. Wybieramy $y_j=1$, jeśli
+Niech $x_*\in[a,b]$ będzie punktem maksimum
+funkcji $\mathcal L_n$. Wybieramy $y_j=1$, jeśli
 $L_j(x_*)\ge0$, oraz $y_j=-1$ w przeciwnym
 przypadku. Istnieje $g\in C([a,b])$ o
 $\|g\|_\infty=1$ i $g(x_j)=y_j$:
@@ -1554,9 +1566,10 @@ Biorąc infimum po $p$, otrzymujemy tezę.
 
 \begin{wniosek}[Wpływ błędów w danych]
 \label{ma2:cor:approx-data-error}
-Jeżeli $p,\widetilde p\in\mathcal P_n$
-interpolują w tych samych węzłach odpowiednio
-dane $y_j$ i $\widetilde y_j$, to
+Dla ustalonego układu $n+1$ węzłów z definicji stałej
+Lebesgue'a, jeżeli $p,\widetilde p\in\mathcal P_n$
+interpolują odpowiednio dane rzeczywiste
+$(y_j)_{j=0}^n$ i $(\widetilde y_j)_{j=0}^n$, to
 \[
  \|p-\widetilde p\|_\infty
  \le\Lambda_n\max_{0\le j\le n}|y_j-\widetilde y_j|.
@@ -1571,7 +1584,8 @@ równych znakom $L_j(x_*)$, jak w dowodzie
 \ref{ma2:thm:approx-lebesgue-norm}.
 \end{proof}
 
-Dla kolejnych układów węzłów warunek
+Dla $f\in C([a,b])$ i ciągu układów węzłów (po $n+1$
+parami różnych punktów w $[a,b]$ dla każdego $n\in\N_0$) warunek
 $(1+\Lambda_n)E_n(f)\to0$ jest dostateczny
 do jednostajnej zbieżności wielomianów interpolujących.
 Sama gęstość wielomianów zapewnia jedynie
@@ -1585,8 +1599,10 @@ a błędami zaokrągleń konkretnego algorytmu.
 
 \begin{twierdzenie}[Logarytmiczne oszacowanie stałej Lebesgue'a]
 \label{ma2:thm:approx-lebesgue-chebyshev}
-Niech $n\ge1$ i niech $x_0,\ldots,x_n$
-będą zerami $T_{n+1}$ na $[-1,1]$.
+Niech $n\in\N_+$ i niech $x_0,\ldots,x_n$
+będą wszystkimi zerami $T_{n+1}$ na $[-1,1]$, w dowolnej
+kolejności. Przez $\Lambda_n$ rozumiemy stałą Lebesgue'a
+tego układu.
 Wtedy
 \[
  \Lambda_n\le \pi+4(1+\log n).
@@ -1596,8 +1612,8 @@ obrazów tych węzłów na dowolnym przedziale
 $[a,b]$, $a<b$.
 \end{twierdzenie}
 \begin{proof}
-Piszemy $N=n+1$,
-$\varphi_j=(2j+1)\pi/(2N)$ oraz
+Piszemy $N=n+1\in\N_+$ i, po uporządkowaniu węzłów,
+$\varphi_j=(2j+1)\pi/(2N)$ dla $j=0,\ldots,n$ oraz
 $x_j=\cos\varphi_j$.
 Niech $x=\cos\theta$ dla $\theta\in[0,\pi]$.
 Dla $x$ różnego od węzłów ze wzoru Lagrange'a
@@ -1650,7 +1666,7 @@ i porównania z cięciwą.
 Podstawiając $u=|\theta-\varphi|/2$,
 otrzymujemy żądane oszacowanie.
 
-Wybieramy indeks $j_*$, dla którego
+Wybieramy indeks $j_*\in\{0,\ldots,n\}$, dla którego
 $|\theta-\varphi_{j_*}|$ jest najmniejsze.
 Kąty $\varphi_j$ są rozmieszczone
 w odległości $\pi/N$, a skrajne kąty
@@ -1695,7 +1711,8 @@ po $[-1,1]$. To daje ostatnią tezę.
 
 \begin{stwierdzenie}[Dolne oszacowanie wzrostu]
 \label{ma2:prop:approx-lebesgue-chebyshev-lower}
-Dla tych samych węzłów, przy $N=n+1\ge2$,
+Dla $n\in\N_+$ i układu wszystkich zer $T_{n+1}$ na
+$[-1,1]$, przy $N=n+1\ge2$,
 \[
  \Lambda_n\ge \frac{\sqrt2}{\pi}
  \log(\lfloor N/2\rfloor+1).
@@ -1710,7 +1727,7 @@ W punkcie $x=1$ poprzedni wzór daje
  {N(1-\cos\varphi_j)}
  =\frac1N\cot(\varphi_j/2).
 \]
-Niech $M=\lfloor N/2\rfloor$. Dla $0\le j<M$
+Niech $M=\lfloor N/2\rfloor\in\N_+$. Dla $0\le j<M$
 mamy $0<\varphi_j<\pi/2$,
 więc $\cos(\varphi_j/2)\ge1/\sqrt2$
 oraz $\sin(\varphi_j/2)\le\varphi_j/2$.
@@ -1732,7 +1749,7 @@ dużych $n$.
 
 \begin{wniosek}[Kryterium zbieżności oparte na module ciągłości]
 \label{ma2:cor:approx-chebyshev-modulus}
-Niech $f\in C([a,b])$, $a<b$. Dla wielomianów interpolujących
+Niech $a,b\in\R$, $a<b$, i $f\in C([a,b])$. Dla wielomianów interpolujących
 $I_nf$ w afinicznych obrazach zer $T_{n+1}$,
 $n\ge1$, zachodzi
 \[
@@ -1747,14 +1764,17 @@ zbieżności jednostajnej jest
  \omega_f(\delta)\log(1/\delta)=0.
 \]
 Warunek ten jest spełniony na przykład, jeśli
-moduł ciągłości spełnia warunek Diniego
+moduł ciągłości spełnia warunek Diniego (całka
+Lebesgue'a względem jednowymiarowej miary Lebesgue'a
+$\lambda_1$ na $\R$, po przedziale $(0,1)$; funkcja
+podcałkowa jest mierzalna dzięki monotoniczności $\omega_f$):
 \[
  \int_0^1\frac{\omega_f(t)}{t}\,
  \mathrm d\lambda_1(t)<\infty.
 \]
 \end{wniosek}
 \begin{proof}
-Dla $g(s)=f(a+(b-a)s)$, $s\in[0,1]$,
+Dla $g:[0,1]\to\R$, $g(s)=f(a+(b-a)s)$,
 z definicji modułu ciągłości wynika
 $\omega_g(t)=\omega_f((b-a)t)$.
 \atlasref{AM1-18::ma2:thm:approx-bernstein}{Twierdzenie o aproksymacji wielomianami Bernsteina z AM I}
@@ -1794,9 +1814,9 @@ $\chi_{(0,\sqrt{\delta})}$).
 
 \begin{wniosek}[Zbieżność interpolacji funkcji hölderowskich]
 \label{ma2:cor:approx-chebyshev-holder}
-Niech $f\in C([a,b])$, $a<b$,
-i załóżmy, że dla pewnych $H\ge0$
-oraz $0<\alpha\le1$ zachodzi
+Niech $a,b\in\R$, $a<b$, $f\in C([a,b])$,
+i załóżmy, że dla pewnych $H\in[0,\infty)$
+oraz $\alpha\in(0,1]$ dla wszystkich $x,y\in[a,b]$ zachodzi
 $|f(x)-f(y)|\le H|x-y|^\alpha$.
 Wtedy wielomiany interpolujące w węzłach Czebyszewa
 zbiegają jednostajnie do $f$, a dla $n\ge1$
@@ -1807,7 +1827,7 @@ zbiegają jednostajnie do $f$, a dla $n\ge1$
 \]
 \end{wniosek}
 \begin{proof}
-Dla $g(t)=f(a+(b-a)t)$ mamy
+Dla $g:[0,1]\to\R$, $g(t)=f(a+(b-a)t)$, mamy
 $\omega_g(\delta)\le H(b-a)^\alpha\delta^\alpha$.
 Z \atlasref{AM1-18::ma2:thm:approx-bernstein}{twierdzenia o aproksymacji wielomianami Bernsteina z AM I} i
 afinicznego podstawienia z dowodu
@@ -1840,14 +1860,16 @@ $E_n(f)\log(n+1)\to0$.
 
 \begin{twierdzenie}[Wzór barycentryczny]
 \label{ma2:thm:approx-barycentric}
-Niech $n\ge0$, $a<b$, $x_0,\ldots,x_n\in[a,b]$
-będą parami różnymi węzłami, a $y_0,\ldots,y_n\in\R$
-danymi. Niech
+Niech $n\in\N_0$, $a,b\in\R$, $a<b$,
+$x_0,\ldots,x_n\in[a,b]$ będą parami różnymi węzłami,
+a $y_0,\ldots,y_n\in\R$ danymi. Niech
+$W\in\mathcal P_{n+1}$ i $w_j\in\R\setminus\{0\}$, $j=0,\ldots,n$,
+będą określone wzorami
 \[
  W(x)=\prod_{j=0}^n(x-x_j),\qquad
  w_j=\frac1{\prod_{i\ne j}(x_j-x_i)}.
 \]
-Dla $x$ różnego od wszystkich węzłów
+Dla $x\in\R$ różnego od wszystkich węzłów
 wielomian interpolujący danych $y_j$ ma postać
 \[
  p(x)=\frac{\displaystyle\sum_{j=0}^n
@@ -1877,12 +1899,13 @@ czynnika wynika ze skrócenia ułamka.
 
 \begin{wniosek}[Wagi dla dwóch układów węzłów]
 \label{ma2:cor:approx-barycentric-weights}
-Niech $a<b$. Dla węzłów równomiernych $x_j=a+jh$,
-$h=(b-a)/n$, $n\ge1$, można przyjąć
+Niech $a,b\in\R$, $a<b$. Dla węzłów równomiernych
+$x_j=a+jh$, $j=0,\ldots,n$, $h=(b-a)/n$, $n\in\N_+$,
+można przyjąć
 \[
  w_j=(-1)^j\binom nj.
 \]
-Dla węzłów Czebyszewa na $[a,b]$, gdzie $n\ge0$,
+Dla węzłów Czebyszewa na $[a,b]$, gdzie $n\in\N_0$,
 $c=(a+b)/2$, $\ell=(b-a)/2$,
 $x_j=c+\ell\cos\theta_j$,
 $\theta_j=(2j+1)\pi/(2(n+1))$,
@@ -1930,20 +1953,20 @@ implementacji w arytmetyce zmiennoprzecinkowej.
 
 \begin{przyklad}[Dokładna reszta dla funkcji Rungego]
 \label{ma2:ex:approx-runge-exact}
-Niech $f(x)=1/(1+25x^2)$ na $[-1,1]$.
-Rozpatrujemy $n\ge1$ i symetryczny
-układ $n+1$ różnych węzłów, czyli układ,
-który wraz z $x$ zawiera $-x$.
-Wówczas $p=I_nf$ jest parzysty, ponieważ
+Niech $f:[-1,1]\to\R$, $f(x)=1/(1+25x^2)$.
+Rozpatrujemy $n\in\N_+$ i symetryczny układ $n+1$
+parami różnych węzłów $x_0,\ldots,x_n\in[-1,1]$,
+czyli układ, który wraz z każdym węzłem $x$ zawiera $-x$.
+Wówczas $p=I_nf\in\mathcal P_n$ jest parzysty, ponieważ
 $p(-x)$ interpoluje te same dane co $p(x)$:
 $f(-x_j)=f(x_j)$ i $-x_j$ również jest węzłem.
 Jednoznaczność z \ref{ma2:thm:approx-lagrange}
 daje $p(-x)=p(x)$ na całej prostej.
-Wielomian $W(x)=\prod_{j=0}^n(x-x_j)$
+Wielomian $W\in\mathcal P_{n+1}$, $W(x)=\prod_{j=0}^n(x-x_j)$,
 spełnia $W(-x)=(-1)^{n+1}W(x)$,
 ponieważ podstawienie $-x$ zamienia węzły
 na przeciwne, a ich zbiór jest symetryczny.
-Wielomian $R(x)=1-(1+25x^2)p(x)$ jest parzysty
+Wielomian $R\in\mathcal P_{n+2}$, $R(x)=1-(1+25x^2)p(x)$, jest parzysty
 i znika we wszystkich węzłach.
 Stąd $W$ dzieli $R$ przez kolejne zastosowania
 twierdzenia o czynniku liniowym dla różnych węzłów.
@@ -1955,7 +1978,7 @@ $\deg R\le n+1$ i $R=CW$.
 Ponieważ otrzymane równości są tożsamościami
 wielomianów o rzeczywistych współczynnikach,
 obowiązują również po podstawieniu liczby zespolonej.
-Podstawienie $z=i/5$ daje
+Podstawienie $z=i/5\in\mathbb C$ (gdzie $i^2=-1$) daje
 $R(i/5)=1$. Ponieważ $W(i/5)\ne0$,
 otrzymujemy odpowiednio
 $C=1/((i/5)W(i/5))$ lub $C=1/W(i/5)$.
@@ -1977,14 +2000,14 @@ z analizy zespolonej.
 
 \begin{twierdzenie}[Rozbieżność interpolacji w węzłach równomiernych]
 \label{ma2:thm:approx-runge-divergence}
-Dla $f(x)=1/(1+25x^2)$ na $[-1,1]$
-oraz węzłów $x_j=-1+2j/n$, $0\le j\le n$, $n\ge1$,
+Dla funkcji $f:[-1,1]\to\R$, $f(x)=1/(1+25x^2)$,
+oraz węzłów $x_j=-1+2j/n$, $j=0,\ldots,n$, $n\in\N_+$,
 błąd interpolacji w normie supremum
 dąży do nieskończoności przy $n\to\infty$.
 \end{twierdzenie}
 \begin{proof}
-Niech $W_n$ oznacza wielomian węzłowy.
-Dla $s_n=1-1/n$ zachodzi
+Niech $W_n\in\mathcal P_{n+1}$ oznacza wielomian węzłowy
+dla tego układu. Dla $s_n=1-1/n\in[-1,1]$ zachodzi
 \[
  |W_n(s_n)|=(2/n)^{n+1}
                    \frac12\prod_{k=1}^n(k-1/2).
@@ -2056,7 +2079,7 @@ z szeregu wykładniczego
 $e^{1/3}<\sum_{k\ge0}(1/3)^k=3/2$,
 więc mianownik jest mniejszy od $9/5$.
 Ponieważ granica pierwiastków $n$-tego stopnia
-jest większa od $1$, dla pewnego $q>1$
+jest większa od $1$, dla pewnego $q\in\R$, $q>1$,
 iloraz jest co najmniej $q^n$ przy dostatecznie
 dużych $n$. Dąży zatem do nieskończoności.
 Stosujemy \ref{ma2:ex:approx-runge-exact}
@@ -2074,10 +2097,10 @@ tego błędu punktowego.
 
 \begin{twierdzenie}[Zbieżność dla funkcji Rungego w węzłach Czebyszewa]
 \label{ma2:thm:approx-runge-chebyshev}
-Dla funkcji $f(x)=1/(1+25x^2)$ na $[-1,1]$
-i węzłów będących
-zerami $T_{n+1}$ wielomiany interpolujące dla wszystkich
-$n\ge1$ zbiegają jednostajnie do $f$.
+Dla funkcji $f:[-1,1]\to\R$, $f(x)=1/(1+25x^2)$,
+i układu wszystkich $n+1$ zer $T_{n+1}$ na $[-1,1]$,
+ciąg wielomianów interpolujących $(I_nf)_{n\in\N_+}$
+zbiega jednostajnie do $f$ na $[-1,1]$.
 Jeżeli $\rho=(1+\sqrt{26})/5>1$, to
 \[
  \|f-I_nf\|_\infty
@@ -2088,12 +2111,13 @@ Jeżeli $\rho=(1+\sqrt{26})/5>1$, to
 Węzły są symetryczne, gdyż
 $T_{n+1}(-x)=(-1)^{n+1}T_{n+1}(x)$,
 co wynika z rekurencji.
-Ponadto $W_n=2^{-n}T_{n+1}$.
+Ponadto wielomian węzłowy $W_n\in\mathcal P_{n+1}$
+spełnia $W_n=2^{-n}T_{n+1}$.
 Dla dowolnego niezerowego $w\in\mathbb C$
 rekurencja Czebyszewa daje
 \[
  T_m((w+w^{-1})/2)=(w^m+w^{-m})/2
- \qquad(m\ge0).
+ \qquad(m\in\N_0).
 \]
 Istotnie, wzór jest prawdziwy dla $m=0,1$,
 a podstawienie obu poprzednich wyrazów
@@ -2221,8 +2245,10 @@ w $161$ punktach.}
 
 \begin{przyklad}[Porównanie numeryczne]
 \label{ma2:ex:approx-runge-table}
-Dla funkcji Rungego obliczono wartości błędów
-bezwzględnych na siatce $4001$ równomiernych
+Dla funkcji Rungego $f(x)=1/(1+25x^2)$ na $[-1,1]$
+i każdego $n$ z poniższej tabeli obliczono wartości
+$|f(x)-I_nf(x)|$ dla obu układów $n+1$ węzłów
+na siatce $4001$ równomiernych
 punktów przedziału $[-1,1]$, używając wzoru
 \ref{ma2:thm:approx-barycentric}.
 Poniższe liczby są przybliżonymi maksimami
