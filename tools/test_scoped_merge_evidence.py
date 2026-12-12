@@ -1,4 +1,6 @@
 import unittest
+import os
+import subprocess
 from collections import Counter
 from check_math_standards import context_scan, apply_approval, export_context_approvals
 from scoped_merge_gate import Snapshot, gate
@@ -53,6 +55,47 @@ class ScopedGateTests(unittest.TestCase):
     def test_local_duplicate_occurrence(self):
         s=snap(labels=[('LIE-01','x'),('LIE-01','x')])
         self.assertFalse(gate(s,s,{'LIE-01'})['passed'])
+
+class PinnedMergeParentTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root=Path(self.temp.name)
+        def git(*args):
+            return subprocess.check_output(['git','-C',str(self.root),*args],stderr=subprocess.DEVNULL,text=True).strip()
+        self.git=git
+        git('init','-b','base')
+        git('config','user.email','ci@example.invalid')
+        git('config','user.name','CI')
+        git('commit','--allow-empty','-m','event base')
+        self.event=git('rev-parse','HEAD')
+        git('switch','-c','pr')
+        git('commit','--allow-empty','-m','PR head')
+        self.head=git('rev-parse','HEAD')
+        git('switch','base')
+        git('commit','--allow-empty','-m','advanced base')
+        self.base=git('rev-parse','HEAD')
+        git('update-ref','refs/remotes/origin/base',self.base)
+        git('merge','--no-ff','pr','-m','synthetic merge')
+        self.merge=git('rev-parse','HEAD')
+        workflow=(Path(__file__).resolve().parents[1]/'.github/workflows/math-standards.yml').read_text(encoding='utf-8')
+        block=workflow.split('      - name: Route actual PR merge tree\n',1)[1]
+        run=block.split('        run: |\n',1)[1].split('          git worktree add',1)[0]
+        self.script='\n'.join(line[10:] for line in run.splitlines())
+    def execute(self,**overrides):
+        env={**os.environ,'GITHUB_SHA':self.merge,'EVENT_BASE':self.event,
+             'BASE_REF':'base','PR_HEAD':self.head,'GITHUB_ENV':str(self.root/'env'),
+             **overrides}
+        return subprocess.run(['bash','-c',self.script],cwd=self.root,env=env,capture_output=True,text=True)
+    def test_advanced_base_is_pinned(self):
+        self.assertEqual(self.execute().returncode,0)
+        self.assertEqual((self.root/'env').read_text(),f'BASE={self.base}\n')
+    def test_wrong_pr_head_rejected(self):
+        self.assertNotEqual(self.execute(PR_HEAD=self.event).returncode,0)
+    def test_unrelated_event_base_rejected(self):
+        self.assertNotEqual(self.execute(EVENT_BASE=self.head).returncode,0)
+    def test_wrong_merge_sha_rejected(self):
+        self.assertNotEqual(self.execute(GITHUB_SHA=self.base).returncode,0)
 
 class ApprovedMigrationTests(unittest.TestCase):
     def setUp(self):
