@@ -1078,3 +1078,7 @@ Teoria 2+1 zachowana na identycznym blobie f6d5020713482d22259fcfd315407d11f3017
 ### 12.12.2026 — AZ1-20, odbiór techniczny
 
 CI 48952795094 success na 440ae7343bb0b84a809dfb50b51265f72ec08acd: 24/24 zestawy, listingi, bramka terminologiczna, trzy przebiegi LaTeX, stabilność AUX/TOC, numer drukowany 24. Artefakt 16607935865; PDF 263 strony, SHA256 e2d0d5f236d199fdbdd118d249b9399875b330108d590e790cc0d1d65b8c7141. Obejrzano 13/13 nowych stron (PDF 251–263, druk 246–258), bez zauważonych defektów. Lokalny odbiór AZ1-20 zakończony, źródło i 2+1 zachowane, stan tomu 24/50 aktywnych. Raport audits/complex_analysis_i/2026-12-12-AZ1-20-technical-review-01.md. Centralne formalne rejestry, manifest, pełne archiwa, produkcyjny resolver i wycofanie szkicu otwarte. Następnie przegląd materiałowy AZ1-21.
+
+### 12.12.2026 — AZ1-20, korekta notacji Lebesgue'a
+
+Skan notacyjny 24 aktywnych rozdziałów AZ I; 11 wystąpień dt/dv w całkach Lebesgue'a AZ1-20 poprawiono na dλ₁, dwie korekty kontekstu. Oba źródła f6d5020713482d22259fcfd315407d11f3017ddf → f5684106a455b6923256794dcad82f508d7867aa, porównanie odwracalnej zmiany potwierdza identyczność pozostałej treści i odsyłaczy, 2+1 zachowane. Raport audits/complex_analysis_i/2026-12-12-AZ1-20-lebesgue-notation-repair.md. CI/PDF poprzedniego bloba historyczny; odświeżenie wymagane. Wstrzymano przegląd AZ1-21 do rozliczenia tej korekty. Bez zmian centralnych.
