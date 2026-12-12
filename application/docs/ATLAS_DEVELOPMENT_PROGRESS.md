@@ -1,5 +1,16 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — minimalność rozpiętości, 12.12.2026
+
+Na bazie `929442bf4` dodano deklaracje `la01_span_isLeast` oraz
+`la01_span_eq_intersection` w `application/lean/src/LA01_SpanMinimality.lean`.
+Mapowanie dotyczy `thm:lin-span-minimalny` z LA-01. Blob TeX to
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`, a blob Lean to
+`ac4d707ae60d3dc37ecef7a0119d6b5fafc04944`.
+Manifest obejmuje 16 mapowań, w tym 5 z wpisanym `approved` i 11 ze statusem
+`needs_review`. Stan partii to `testing` do właściwego CI. Następna planowana
+partia obejmuje `prop:lin-span-reguly`.
+
 ## Lean L1.3 — skończona rodzina właściwych podprzestrzeni, 12.12.2026
 
 Na bazie `718ec586d` dodano deklarację `la01_finite_proper_subspace_union_ne_univ`
@@ -8,9 +19,16 @@ Mapowanie dotyczy `thm:lin-skonczona-unia-nieskonczone-cialo` z LA-01, blob TeX
 `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`. Blob Lean to
 `8d98adbbef2c169d2449657b1076ce19765d8919`.
 Manifest obejmuje 15 mapowań, w tym 5 z wpisanym `approved` i 10 ze statusem
-`needs_review`. Test manifestu przeszedł 19/19.
-Stan partii to `testing` do właściwego CI. Następna planowana
-partia obejmuje `thm:lin-span-minimalny`.
+`needs_review`. Test manifestu przeszedł 19/19. Lokalna kompilacja zwróciła
+kod 0 i raport `propext`, `Classical.choice`, `Quot.sound`.
+Na `97847486d5d4238455e42e23171ecb6dd228f896` przeszły
+[audyt Lean/Mathlib #49006991253](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49006991253)
+i [bramka notacji #49006991238](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49006991238).
+[Pełny CI Atlasu #49006991323](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49006991323)
+zgłosił niepowodzenie testów czytnika i regresji Linux/Windows.
+Pełny odbiór aplikacji pozostaje otwarty w zakresie integracji Atlasu.
+Przydział tej partii zwolniono po kontroli technicznej Lean. Mapowanie czeka na
+niezależną ocenę semantyczną. Następna partia obejmuje `thm:lin-span-minimalny`.
 
 ## Lean L1.3 — kryterium dla dwóch podprzestrzeni, 12.12.2026
 

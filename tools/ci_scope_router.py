@@ -1,0 +1,290 @@
+#!/usr/bin/env python3
+"""Route PR technical checks by actual changes, never by the PR title.
+Unknown/shared inputs conservatively require the full scope. Audit-only paths
+do not establish audit acceptance; the existing audit contracts still apply.
+"""
+from __future__ import annotations
+import argparse
+from collections import Counter
+import json
+import re
+from pathlib import Path
+import subprocess
+from ci_input_fingerprint import read_tree, fingerprint
+from check_math_standards import context_scan, apply_approval
+
+RTPC_BOOKS = {'mathematical_analysis_i','mathematical_analysis_ii',
+              'functional_analysis','measure_theory','extended_differentiation_integration',
+              'fractional_calculus','function_space_geometry'}
+EVIDENCE_ONLY = {'catalog/math_standards_reviews.json','catalog/audit_registry.json',
+                 'catalog/global_detail_audit.json','catalog/example_detail_audit.json',
+                 'catalog/global_library_inventory.json','catalog/example_detail_queue.json',
+                 'application/data/AUDYT_ROZDZIALOW.csv','AGENTS.md','tools/test_ci_routing.py'}
+# These files implement or test reference/lexical routing; the RTPC compile
+# job does not import them. A change still requires the reference contract.
+REFERENCE_GATE_ONLY = {'tools/check_math_standards.py','tools/scoped_merge_gate.py',
+                       'tools/ci_input_fingerprint.py','tools/ci_scope_router.py',
+                       'tools/test_scoped_merge_evidence.py',
+                       '.github/workflows/math-standards.yml',
+                       '.github/workflows/scoped-merge-evidence-pilot.yml'}
+RTPC_WORKFLOW = '.github/workflows/rtpc-fsg-validation.yml'
+ALGEBRA_BOOKS = {'abstract_algebra','galois_theory','differential_algebra','representation_theory',
+                 'lie_algebras','category_theory','linear_algebra'}
+# Exact existing per-book reader preambles; unknown names are not silently exempted.
+PREAMBLES = {'AA':'abstract_algebra','TR':'representation_theory','LIE':'lie_algebras','DA':'differential_algebra',
+             'TG':'galois_theory','TOP':'algebraic_topology','KAT':'category_theory','DG':'differential_geometry_and_topology',
+             'DT':'distribution_theory','HA':'harmonic_analysis','FA':'functional_analysis','OP':'operator_theory',
+             'GT':'general_topology','GW':'graph_and_knot_theory','LA':'linear_algebra','TS':'control_theory',
+             'LST':'logic_and_set_theory','MMT':'metamathematics','NCL':'nonclassical_logic','ME':'measure_theory',
+             'GMT':'geometric_measure_theory','MOD':'model_theory','PDE':'partial_differential_equations',
+             'P1':'probability_volume_i','P2':'probability_volume_ii','P3':'probability_volume_iii','P4':'probability_volume_iv',
+             'AM1':'mathematical_analysis_i','AM2':'mathematical_analysis_ii','RTPC':'extended_differentiation_integration',
+             'RU':'fractional_calculus','FSG':'function_space_geometry'}
+
+def catalog(root):
+    data=json.loads((root/'catalog/books.json').read_text(encoding='utf-8'))
+    books={}
+    for b in data['books']:
+        if b.get('language')!='pl':
+            continue
+        if b['id'] in books:
+            raise ValueError('Duplicate book id: '+b['id'])
+        books[b['id']]=b
+    return data,books
+
+def book_paths(b):
+    return {b['entrypoint'],*b['chapters'],*b.get('supplements',[])}
+
+def route(before,after,changed,*,rtpc_validation_unchanged=False):
+    bdata,bbooks=before
+    cdata,cbooks=after
+    paths={}
+    for books in (bbooks,cbooks):
+        for book,b in books.items():
+            for path in book_paths(b):
+                paths.setdefault(path,set()).add(book)
+    all_books=bbooks.keys()|cbooks.keys()
+    for name in all_books:
+        paths.setdefault('catalog/'+name+'_manifest.json',set()).add(name)
+    for code,name in PREAMBLES.items():
+        if name in all_books:
+            paths.setdefault('application/config/preambles/'+code+'.tex',set()).add(name)
+    alg={b for b in all_books if b.startswith('algebraic_geometry')}
+    if alg:
+        paths['application/config/preambles/ALG.tex']=alg
+    algebra=all_books & ALGEBRA_BOOKS
+    if algebra:
+        paths['.github/workflows/aa-tg-validation.yml']=algebra
+    selected=set()
+    full=False
+    rtpc_full=False
+    for p in changed:
+        if p=='catalog/books.json':
+            if {k:v for k,v in bdata.items() if k!='books'} != {k:v for k,v in cdata.items() if k!='books'}:
+                full=rtpc_full=True
+            # Non-Polish entries and ordering can affect the shared catalogue.
+            if [x for x in bdata['books'] if x.get('language')!='pl'] != [x for x in cdata['books'] if x.get('language')!='pl']:
+                full=rtpc_full=True
+            selected |= {k for k in bbooks.keys()|cbooks.keys() if bbooks.get(k)!=cbooks.get(k)}
+            # Reordering existing book entries is a shared catalogue change.
+            common=bbooks.keys()&cbooks.keys()
+            if [k for k in bbooks if k in common] != [k for k in cbooks if k in common]:
+                full=rtpc_full=True
+        elif p in paths:
+            selected |= paths[p]
+        elif p.startswith('drafts/pl/') and len(p.split('/'))>3 and p.split('/')[2] in all_books:
+            selected.add(p.split('/')[2])
+        elif p in REFERENCE_GATE_ONLY:
+            full=True
+        elif p==RTPC_WORKFLOW and rtpc_validation_unchanged:
+            # The independently tested routing wrapper changed, not the
+            # compilation job or its workflow-level execution inputs.
+            continue
+        elif p in EVIDENCE_ONLY or p.startswith(('audits/','docs/','application/docs/')) or p in {'README.md','CHANGELOG.md','manual.md'}:
+            continue
+        else:
+            # Aliases, macros, workflows, tests, parser and unregistered sources
+            # are not safely scoped by path alone.
+            full=rtpc_full=True
+    rtpc_required=rtpc_full or bool(selected&RTPC_BOOKS)
+    if full:
+        selected |= all_books
+    return {'full':full,'books':sorted(selected),'reference_required':bool(selected or full),
+            'rtpc_required':rtpc_required,'changed_paths':sorted(changed)}
+
+def git(root,*args):
+    return subprocess.check_output(['git','-C',str(root),*args])
+
+def read_findings(root):
+    registry=root/'catalog/math_standards_reviews.json'
+    if not registry.is_file():
+        raise ValueError('Missing terminology registry')
+    approvals=json.loads(registry.read_text(encoding='utf-8'))
+    findings=[]
+    for folder in ('chapters/pl','books/pl'):
+        for file in sorted((root/folder).rglob('*.tex')):
+            findings.extend(apply_approval(f,approvals) for f in
+                            context_scan(file.read_text(encoding='utf-8'),file.relative_to(root).as_posix()))
+    return findings
+
+def term_key(f):
+    return (f.get('context_id') or f['id'],f['status'])
+
+def terminology(before,after,paths,full=False):
+    pending=Counter(term_key(f) for f in before if f['status']!='PASS')
+    blocked,unrelated=[],[]
+    for f in after:
+        if f['status']=='PASS':
+            continue
+        k=term_key(f)
+        old=pending[k]>0
+        if old:
+            pending[k]-=1
+        if full or f['path'] in paths or not old:
+            blocked.append(f)
+        else:
+            unrelated.append(f)
+    return {'passed':not blocked,'blocking':blocked,'unrelated_existing':unrelated,
+            'global_pending':len(blocked)+len(unrelated),'candidate_findings':len(after)}
+
+
+
+def rtpc_execution_body(source):
+    """Normalize only the known scope wrapper, preserving all execution inputs.
+
+    This is deliberately not a generic YAML parser. Any unexpected structure
+    returns None and therefore forces validation. Scope job is separately tested.
+    """
+    prefix,sep,jobs=source.partition('\njobs:\n')
+    if not sep or jobs.count('\n  validation:\n')>1:
+        return None
+    if jobs.startswith('  validation:\n'):
+        validation=jobs
+    elif jobs.startswith('  scope:\n') and '\n  validation:\n' in jobs:
+        wrapper,sep,tail=jobs.partition('\n  validation:\n')
+        if any(not line.startswith('    ') for line in wrapper.splitlines()[1:] if line.strip()):
+            return None
+        validation='  validation:\n'+tail
+        expected="  validation:\n    needs: scope\n    if: needs.scope.outputs.required == 'true'\n"
+        if not validation.startswith(expected):
+            return None
+        validation='  validation:\n'+validation[len(expected):]
+    else:
+        return None
+    if any(re.match(r'^\S|^  \S',line) for line in validation.splitlines()[1:] if line.strip()):
+        return None
+    return prefix+'\njobs:\n'+validation
+
+def same_rtpc_execution(base_root,candidate_root):
+    old=rtpc_execution_body((base_root/RTPC_WORKFLOW).read_text(encoding='utf-8'))
+    new=rtpc_execution_body((candidate_root/RTPC_WORKFLOW).read_text(encoding='utf-8'))
+    return old is not None and old==new
+
+
+def index_identity(root, revision):
+    # Resolver reads every canonical TeX source, literal imported TeX anywhere
+    # in the tree, alias configuration and its Python implementation. Include
+    # symlink entries and the whole backend conservatively. Never reuse based
+    # solely on a branch name or an incomplete declared dependency list.
+    _,entries=read_tree(root,revision)
+    paths=[p for p,v in entries.items() if p.endswith('.tex') or v[0]=='120000']
+    paths.append('application/config/ALIASY_PO_SCALENIACH.json')
+    return fingerprint(entries,paths,['application/backend'],
+                       ['application/backend/latex_parser.py',
+                        'application/backend/label_registry.py',
+                        'application/backend/included_labels.py'],
+                       'canonical-index-v1; python3.13; recursive')['fingerprint']
+
+def catalog_scope(books, names, root):
+    chapters,supplements=set(),set()
+    for name in names:
+        if name not in books:
+            continue
+        b=books[name]
+        chapters.update(b['chapters'])
+        supplements.update(b.get('supplements',[]))
+    for p in chapters|supplements:
+        if not (root/p).is_file():
+            raise ValueError('Missing declared source: '+p)
+    return chapters,supplements
+
+def require_index_coverage(chapters,indexed):
+    missing=chapters-indexed
+    if missing:
+        raise ValueError('Catalog chapters missing from indices: '+str(sorted(missing)))
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--base-root',type=Path,required=True)
+    p.add_argument('--candidate-root',type=Path,required=True)
+    p.add_argument('--base-sha',required=True)
+    p.add_argument('--candidate-sha',required=True)
+    p.add_argument('--report',type=Path,required=True)
+    p.add_argument('--route-only',action='store_true')
+    p.add_argument('--base-db',type=Path)
+    p.add_argument('--candidate-db',type=Path)
+    a=p.parse_args()
+    for root,sha in ((a.base_root,a.base_sha),(a.candidate_root,a.candidate_sha)):
+        if git(root,'rev-parse','HEAD').decode().strip()!=sha:
+            raise ValueError('Checkout identity mismatch')
+    changed=set(git(a.candidate_root,'diff','--name-only','--no-renames','-z',a.base_sha,a.candidate_sha).decode().split('\0'))-{''}
+    before,after=catalog(a.base_root),catalog(a.candidate_root)
+    report=route(before,after,changed,rtpc_validation_unchanged=same_rtpc_execution(a.base_root,a.candidate_root) if RTPC_WORKFLOW in changed else False)
+    report.update(base_sha=a.base_sha,candidate_sha=a.candidate_sha)
+    if report['reference_required']:
+        first=index_identity(a.base_root,a.base_sha)
+        second=index_identity(a.candidate_root,a.candidate_sha)
+        report['index_inputs']={'base':first,'candidate':second,'identical':first==second}
+    if a.route_only:
+        a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        return 0
+    scoped_paths=set()
+    for books in (before[1],after[1]):
+        for name in report['books']:
+            if name in books:
+                scoped_paths |= book_paths(books[name])
+    if report['reference_required']:
+        from scoped_merge_gate import load_db,gate
+        if a.base_db is None or a.candidate_db is None:
+            raise ValueError('Reference indices required by route')
+        b,c=load_db(a.base_db),load_db(a.candidate_db)
+        def canon(path):
+            return path if path.startswith('chapters/') else 'chapters/'+path
+        ids={d for s in (b,c) for d,(path,_) in s.docs.items() if canon(path) in scoped_paths}
+        # The canonical parser explicitly excludes supplements; validate their
+        # physical existence and disclose this scope rather than demanding
+        # nonexistent document IDs or silently accepting missing chapters.
+        bc,bs=catalog_scope(before[1],report['books'],a.base_root)
+        cc,cs=catalog_scope(after[1],report['books'],a.candidate_root)
+        require_index_coverage(bc,{canon(path) for path,_ in b.docs.values()})
+        require_index_coverage(cc,{canon(path) for path,_ in c.docs.values()})
+        report['unindexed_supplements']=sorted(bs|cs)
+        if report['full']:
+            ids |= b.docs.keys()|c.docs.keys()
+        refs=gate(b,c,ids)
+        report['references']=refs
+        if report['unindexed_supplements']:
+            report['limitations_supplements']='Declared supplements require separate compilation/asset evidence; not canonical index documents.'
+        for s in (b,c):
+            for d in refs['reference_scope']:
+                if d in s.docs:
+                    scoped_paths.add(canon(s.docs[d][0]))
+        # Include the entrypoint of each explicitly reached book.
+        for books in (before[1],after[1]):
+            for book in books.values():
+                if scoped_paths & set(book['chapters']+book.get('supplements',[])):
+                    scoped_paths.add(book['entrypoint'])
+    else:
+        report['references']={'required':False,'reason':'No changed reference inputs under conservative routing'}
+    report['terminology']=terminology(read_findings(a.base_root),read_findings(a.candidate_root),scoped_paths,report['full'])
+    report['passed']=report['terminology']['passed'] and report['references'].get('passed',True)
+    report['limitations']=['Explicit references and lexical standards only; required compilation, implicit dependencies, E3/DG-01 and PDF evidence are separate.']
+    a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(f"Scoped PR: {'PASS' if report['passed'] else 'FAIL'}, books={len(report['books'])}, full={report['full']}, "
+          f"terminology blockers={len(report['terminology']['blocking'])}, "
+          f"unrelated existing terminology={len(report['terminology']['unrelated_existing'])}")
+    return int(not report['passed'])
+
+if __name__=='__main__':
+    raise SystemExit(main())

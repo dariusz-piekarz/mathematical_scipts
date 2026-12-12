@@ -1,5 +1,19 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## LA-01 — minimalność rozpiętości
+
+Dodano formalizację istniejącego twierdzenia `thm:lin-span-minimalny`.
+Pierwsza deklaracja używa `IsLeast` w zbiorze podprzestrzeni zawierających
+dany zbiór wektorów. Druga opisuje zbiór elementów rozpiętości jako
+przecięcie indeksowane dokładnie tymi podprzestrzeniami. Dowody korzystają
+z `Submodule.subset_span` i `Submodule.span_le` z Mathlib. Twierdzenia
+obejmują pusty zbiór wektorów, a sama rozpiętość jest elementem rodziny
+podprzestrzeni użytej w przecięciu.
+
+Manifest wiąże jedną etykietę LaTeX z dwiema deklaracjami w stanie
+`needs_review`. Istniejący test sprawdza etykietę oraz wykaz deklaracji.
+Polecenia kompilacji i testu zapisano w `manual.md`.
+
 ## LA-01 — skończona rodzina właściwych podprzestrzeni
 
 Dodano formalizację istniejącego twierdzenia

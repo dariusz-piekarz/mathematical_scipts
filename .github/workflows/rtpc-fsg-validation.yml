@@ -45,7 +45,37 @@ on:
 permissions:
   contents: read
 jobs:
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      required: ${{ steps.route.outputs.required }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: route
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" != pull_request ]; then
+            echo "required=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          test "$(git rev-parse HEAD^1)" = "$BASE"
+          git worktree add --detach "$RUNNER_TEMP/rtpc-scope-base" "$BASE"
+          python3 tools/ci_scope_router.py --base-root "$RUNNER_TEMP/rtpc-scope-base" --candidate-root . --base-sha "$BASE" --candidate-sha "$GITHUB_SHA" --route-only --report rtpc-scope.json
+          python3 -c 'import json; print("required="+str(json.load(open("rtpc-scope.json"))["rtpc_required"]).lower())' >> "$GITHUB_OUTPUT"
+          cat rtpc-scope.json
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: rtpc-scope
+          path: rtpc-scope.json
   validation:
+    needs: scope
+    if: needs.scope.outputs.required == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
