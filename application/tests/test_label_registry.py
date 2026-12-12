@@ -61,12 +61,12 @@ class LabelRegistryTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         aliases = read_curated_aliases(root / "application/config/ALIASY_PO_SCALENIACH.json")
         source = root / "chapters/pl/differential_algebra/10-zbiory-charakterystyczne-pseudodzielenie-i-redukcja.tex"
-        target = root / "chapters/pl/abstract_algebra/12-pierwiastniki-idealow-i-lokalizacja-pierscieni.tex"
+        target = root / "chapters/pl/commutative_algebra/02-lokalizacja-pierscieni-i-modulow.tex"
         master = root / "books/pl/differential_algebra.tex"
         self.assertIn(r"\externaldocument[AA-]{abstract_algebra}", master.read_text(encoding="utf-8"))
         self.assertIn(r"\ref{AA-aa:tw:localization-saturation}", source.read_text(encoding="utf-8"))
         self.assertEqual(target.read_text(encoding="utf-8").count(r"\label{aa:tw:localization-saturation}"), 1)
-        owner = Owner("AA-12", "aa:tw:localization-saturation")
+        owner = Owner("AP-02", "aa:tw:localization-saturation")
         decision = resolve("DA-10", "AA-aa:tw:localization-saturation", [owner], aliases=aliases)
         self.assertEqual((decision.status, decision.owner), ("alias_resolved", owner))
         self.assertEqual(resolve("DA-11", "AA-aa:tw:localization-saturation", [owner], aliases=aliases).status, "missing")
