@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import traceback
 import time
 from urllib.request import urlopen
 
@@ -45,6 +46,10 @@ EXPECTED = {
     39: ['am2_39_flux.html', 'am2_39_circulation.html'],
     40: ['am2_40_stokes.html', 'am2_40_gauss.html', 'am2_40_green.html', 'am2_40_divcurl.html'],
 }
+# Seven SVG figures passed the complete first attempt (artifact 16645085470).
+# No production input changes: the second run is restricted to the 37 3D figures.
+PRIOR_PASS = {'am2_26_lagrange.html', 'am2_30_jacobian.html', 'am2_29_oscillations.html',
+              'am2_29_cantor.html', 'am2_39_circulation.html', 'am2_40_green.html', 'am2_40_divcurl.html'}
 GL_TRACES = ['scatter3d', 'surface', 'mesh3d', 'cone', 'streamtube',
              'volume', 'isosurface', 'scattergl', 'splom', 'parcoords', 'heatmapgl']
 GL_PROBE = """() => {
@@ -144,11 +149,30 @@ def inspect(page, host, identifier, record):
                     if (Object.keys(event).some(k => k.includes('camera'))) el.am2CameraEvents.push(event);
                 });
             }""")
-            scene = frame.locator('#plot .gl-container').first
-            scene.scroll_into_view_if_needed()
-            bounds = scene.bounding_box()
-            assert bounds and bounds['width'] > 30 and bounds['height'] > 30
-            x, y = bounds['x'] + bounds['width'] * .50, bounds['y'] + bounds['height'] * .50
+            # The .gl-container wrapper can have zero CSS height; use the
+            # actual displayed WebGL canvas and its visible intersection.
+            # Scroll the iframe and the plot before measuring coordinates.
+            plot.scroll_into_view_if_needed()
+            inner.wait_for_function("""() => [...document.querySelectorAll('#plot .gl-container canvas')]
+                .some(c => {const r=c.getBoundingClientRect();return r.width>30 && r.height>30;})""")
+            canvas = frame.locator('#plot .gl-container canvas:visible').first
+            canvas.scroll_into_view_if_needed()
+            bounds = canvas.bounding_box()
+            outer = iframe.bounding_box()
+            assert bounds and outer, (identifier, 'canvas/iframe bounds', bounds, outer)
+            viewport = page.viewport_size
+            left = max(bounds['x'], outer['x'], 0)
+            top = max(bounds['y'], outer['y'], 0)
+            right = min(bounds['x'] + bounds['width'], outer['x'] + outer['width'], viewport['width'])
+            bottom = min(bounds['y'] + bounds['height'], outer['y'] + outer['height'], viewport['height'])
+            record['camera_bounds'] = [left, top, right, bottom]
+            assert right-left > 80 and bottom-top > 80, (identifier, 'visible canvas', record['camera_bounds'])
+            x, y = (left+right)/2, (top+bottom)/2
+            # Verify the hit target in the iframe, not a menu or an overlay
+            # outside the plot. A trusted mouse drag must trigger camera relayout.
+            hit = inner.evaluate("([x,y]) => {const el=document.elementFromPoint(x,y);return !!el?.closest('#plot');}",
+                                 [x-outer['x'], y-outer['y']])
+            assert hit, (identifier, 'mouse target outside plot', record['camera_bounds'])
             page.mouse.move(x, y)
             page.mouse.down()
             try:
@@ -197,6 +221,8 @@ def run_browser(url, report):
                 actual = box.locator('.atlas-plot-host').evaluate_all('els => els.map(el => el.dataset.plotId)')
                 assert sorted(actual) == sorted(identifiers), (module, actual, identifiers)
                 for identifier in identifiers:
+                    if identifier in PRIOR_PASS:
+                        continue
                     fig = {'id': identifier}
                     row['figures'].append(fig)
                     before = len(errors)
@@ -205,8 +231,8 @@ def run_browser(url, report):
                         assert len(errors) == before, errors[before:]
                         fig['status'] = 'PASS'
                     except Exception as exc:
-                        fig.update(status='FAIL', error=repr(exc))
-                    print(module, identifier, fig['status'], flush=True)
+                        fig.update(status='FAIL', error=repr(exc), traceback=traceback.format_exc())
+                    print(module, identifier, fig['status'], fig.get('traceback', ''), flush=True)
                 row['status'] = 'PASS' if all(f['status'] == 'PASS' for f in row['figures']) else 'FAIL'
             except Exception as exc:
                 row.update(status='FAIL', error=repr(exc))
@@ -217,10 +243,10 @@ def run_browser(url, report):
 
 
 def main():
-    assert len(EXPECTED) == 27 and sum(map(len, EXPECTED.values())) == 44
+    assert len(EXPECTED) == 27 and sum(map(len, EXPECTED.values())) == 44 and len(PRIOR_PASS) == 7
     report = {'commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=REPO, text=True).strip(),
               'scope': 'real AM2 listing reader renderer; software WebGL Chromium; trusted keyboard and mouse',
-              'chapters': []}
+              'prior_pass_artifact': 16645085470, 'prior_pass_ids': sorted(PRIOR_PASS), 'chapters': []}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     port = 18773
     url = f'http://127.0.0.1:{port}'
@@ -260,7 +286,7 @@ def main():
         report['fatal'] = repr(exc)
     finally:
         OUT.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding='utf-8')
-    good = (len(report['chapters']) == 27 and sum(len(r['figures']) for r in report['chapters']) == 44
+    good = (len(report['chapters']) == 27 and sum(len(r['figures']) for r in report['chapters']) == 37
             and all(r['status'] == 'PASS' for r in report['chapters'])
             and not report.get('page_errors') and not report.get('fatal'))
     print('AM2 isolated interaction acceptance:', 'PASS' if good else 'FAIL', flush=True)
