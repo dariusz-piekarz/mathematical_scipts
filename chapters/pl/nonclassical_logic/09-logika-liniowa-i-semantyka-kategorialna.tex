@@ -1,0 +1,2102 @@
+\chapter{Logika liniowa i semantyka kategorialna}
+\label{ch:ncl-linear-logic}
+
+W poprzednim rozdziale badaliśmy rachunki, w których
+kolejność i liczba wystąpień formuł mają znaczenie
+(por. Definicję~\ref{def:ncl-substructural-structural-rules}).
+Logika liniowa zachowuje kontrolę liczby wystąpień,
+lecz w swojej zwykłej wersji dopuszcza wymianę.
+Wyróżnia dwie pary spójników: multiplikatywne
+oraz addytywne. Ponadto pozwala wyróżnić formuły,
+dla których wolno korzystać z osłabiania i kontrakcji.
+
+Rozpoczniemy od klasycznej logiki liniowej zdań,
+w której negacja jest inwolucją i stosuje się
+sekwenty jednostronne. Osobno omówimy fragment
+intuicjonistyczny i jego interpretację w kategoriach
+symetrycznych monoidalnie domkniętych. Ogólna teoria
+kategorii monoidalnych, ich koherencji i obiektów
+dualnych pozostaje przedmiotem rozdziałów CAT-19--21
+skryptu \emph{Teoria kategorii}; tutaj wykorzystamy
+te pojęcia do interpretacji konkretnych reguł logicznych.
+
+\section{Język i negacja liniowa}
+
+\subsection{Spójniki i stałe}
+
+\begin{definicja}[Formuły w postaci normalnej względem negacji]
+\label{def:ncl-linear-formulas}
+Niech $p_0,p_1,\ldots$ będą zmiennymi zdaniowymi.
+Dla każdej zmiennej $p$ wprowadzamy drugi literał
+$p^\perp$, syntaktycznie od niej różny.
+Zbiór formuł logiki liniowej jest najmniejszym
+zbiorem zawierającym wszystkie literały $p,p^\perp$,
+cztery stałe $1,\bot,\top,0$ oraz zamkniętym
+na następujące operacje:
+\[
+\begin{array}{ll}
+ A\otimes B,\quad A\mathbin{\bindnasrepma}B
+    & \text{(multiplikatywne)},\\
+ A\mathbin{\&}B,\quad A\oplus B
+    & \text{(addytywne)},\\
+ !A,\quad ?A & \text{(eksponenty)}.
+\end{array}
+\]
+Każda formuła ma skończone drzewo składniowe.
+\end{definicja}
+
+Symbol $\otimes$ oznacza koniunkcję multiplikatywną
+(iloczyn tensorowy), a $\bindnasrepma$ alternatywę
+multiplikatywną (ang. \emph{par}).
+Spójnik $\&$ oznacza koniunkcję addytywną,
+a $\oplus$ alternatywę addytywną.
+Stałe $1,\bot$ są jednostkami odpowiednich
+spójników multiplikatywnych, natomiast
+$\top,0$ jednostkami odpowiednich spójników
+addytywnych. W szczególności nie utożsamiamy
+$1$ z $\top$ ani $\bot$ z $0$.
+Symbol $!$ oznacza eksponent umożliwiający
+kontrolowane ponowne wykorzystanie zasobu,
+natomiast $?$ jest jego odpowiednikiem po negacji.
+Znaczenie tych rozróżnień wynika z reguł rachunku,
+a nie z interpretacji spójników jako zwykłych
+operacji boolowskich.
+
+\begin{definicja}[Negacja liniowa]
+\label{def:ncl-linear-negation}
+Negację $A^\perp$ określamy rekurencyjnie
+na całym zbiorze formuł. Dla literałów i stałych
+przyjmujemy
+\[
+\begin{aligned}
+ (p)^\perp&=p^\perp,& (p^\perp)^\perp&=p,\\
+ 1^\perp&=\bot,& \bot^\perp&=1,\\
+ \top^\perp&=0,& 0^\perp&=\top.
+\end{aligned}
+\]
+Dla spójników binarnych i eksponentów przyjmujemy
+\[
+\begin{aligned}
+ (A\otimes B)^\perp&=A^\perp\bindnasrepma B^\perp,\\
+ (A\bindnasrepma B)^\perp&=A^\perp\otimes B^\perp,\\
+ (A\mathbin{\&}B)^\perp&=A^\perp\oplus B^\perp,\\
+ (A\oplus B)^\perp&=A^\perp\mathbin{\&}B^\perp,\\
+ (!A)^\perp&=?A^\perp,\\
+ (?A)^\perp&=!A^\perp .
+\end{aligned}
+\]
+W ostatnich dwóch równościach prawa strona oznacza
+odpowiednio $?(A^\perp)$ i $!(A^\perp)$.
+\end{definicja}
+
+W ten sposób negacja złożonej formuły jest
+obliczaną operacją na formułach, a nie dodatkowym
+węzłem składniowym. Jej wynik ma negację
+wyłącznie w literałach. Rekurencja jest dobrze
+określona, ponieważ odwołuje się jedynie do
+bezpośrednich argumentów spójników i eksponentów;
+każda formuła jest skończona i ma jednoznacznie
+określony główny symbol.
+
+\begin{twierdzenie}[Inwolucyjność negacji liniowej]
+\label{thm:ncl-linear-negation-involution}
+Dla każdej formuły $A$ zachodzi syntaktyczna
+równość
+\[
+ (A^\perp)^\perp=A.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dowodzimy tezy przez indukcję po budowie formuły.
+Dla $p,p^\perp$ teza wynika z pierwszych dwóch
+równości Definicji~\ref{def:ncl-linear-negation}.
+Dla każdej stałej dwukrotna negacja daje
+\[
+ 1^{\perp\perp}=\bot^\perp=1,\quad
+ \bot^{\perp\perp}=1^\perp=\bot,
+ \qquad
+ \top^{\perp\perp}=0^\perp=\top,\quad
+ 0^{\perp\perp}=\top^\perp=0.
+\]
+Załóżmy teraz, że teza zachodzi dla $U,V$.
+Jeżeli $A=U\otimes V$, to
+\[
+ (A^\perp)^\perp
+ =(U^\perp\bindnasrepma V^\perp)^\perp
+ =(U^\perp)^\perp\otimes(V^\perp)^\perp
+ =U\otimes V.
+\]
+Jeżeli $A=U\bindnasrepma V$, to
+\[
+ (A^\perp)^\perp
+ =(U^\perp\otimes V^\perp)^\perp
+ =(U^\perp)^\perp\bindnasrepma(V^\perp)^\perp
+ =U\bindnasrepma V.
+\]
+Dla spójników addytywnych mamy odpowiednio
+\[
+\begin{aligned}
+ ((U\mathbin{\&}V)^\perp)^\perp
+ &=(U^\perp\oplus V^\perp)^\perp
+ =U\mathbin{\&}V,\\
+ ((U\oplus V)^\perp)^\perp
+ &=(U^\perp\mathbin{\&}V^\perp)^\perp
+ =U\oplus V.
+\end{aligned}
+\]
+W każdej równości końcowej zastosowaliśmy
+założenia indukcyjne dla obu argumentów.
+Dla eksponentów, korzystając z założenia
+indukcyjnego dla $U$, otrzymujemy
+\[
+ ((!U)^\perp)^\perp=(!(U^{\perp\perp}))=!U,
+ \qquad
+ ((?U)^\perp)^\perp=(?(U^{\perp\perp}))=?U.
+\]
+W pierwszym rachunku zastosowaliśmy kolejno
+negację $!$ i $?$; w drugim w odwrotnej kolejności.
+Wyczerpuje to wszystkie przypadki definicji
+formuły.
+\end{proof}
+
+\begin{definicja}[Implikacja liniowa]
+\label{def:ncl-linear-implication}
+Implikacja liniowa jest skrótem składniowym:
+\[
+ A\multimap B:=A^\perp\bindnasrepma B.
+\]
+Nie dodajemy jej jako niezależnego spójnika
+w języku jednostronnym.
+\end{definicja}
+
+\begin{stwierdzenie}[Negacja implikacji liniowej]
+\label{prop:ncl-linear-implication-negation}
+Dla dowolnych formuł $A,B$ mamy
+\[
+ (A\multimap B)^\perp=A\otimes B^\perp.
+\]
+Ponadto $A\multimap B=B^\perp\multimap A^\perp$
+z dokładnością do zamiany argumentów
+spójnika $\bindnasrepma$.
+\end{stwierdzenie}
+\begin{proof}
+Z definicji implikacji, prawa negacji dla
+$\bindnasrepma$ i
+Twierdzenia~\ref{thm:ncl-linear-negation-involution}
+otrzymujemy
+\[
+ (A^\perp\bindnasrepma B)^\perp
+ =(A^\perp)^\perp\otimes B^\perp
+ =A\otimes B^\perp.
+\]
+Z kolei
+$B^\perp\multimap A^\perp
+ =(B^\perp)^\perp\bindnasrepma A^\perp
+ =B\bindnasrepma A^\perp$.
+Jest to wynik zamiany dwóch argumentów
+w formule $A^\perp\bindnasrepma B$.
+Nie twierdzimy, że te dwie formuły mają
+identyczne drzewa składniowe. Ich wzajemną
+dowodliwość uzasadnimy w
+Stwierdzeniu~\ref{prop:ncl-linear-par-commutativity}.
+\end{proof}
+
+\begin{przyklad}[Obliczanie negacji]
+\label{ex:ncl-linear-negation}
+Niech $A=!(p\otimes q^\perp)\mathbin{\&}(r\oplus1)$.
+Wówczas
+\[
+\begin{aligned}
+ A^\perp
+ &=(!(p\otimes q^\perp))^\perp
+     \oplus(r\oplus1)^\perp\\
+ &=?(p^\perp\bindnasrepma q)
+     \oplus(r^\perp\mathbin{\&}\bot).
+\end{aligned}
+\]
+Pierwsze przejście jest prawem negacji dla $\&$;
+w drugim zastosowaliśmy kolejno negację
+eksponentu, iloczynu tensorowego, alternatywy
+addytywnej, literału oraz stałej $1$.
+\end{przyklad}
+
+\section{Sekwenty jednostronne}
+
+\begin{definicja}[Kontekst multizbiorowy]
+\label{def:ncl-linear-context}
+Kontekstem jest skończony multizbiór formuł,
+czyli funkcja $m$ ze zbioru formuł w zbiór
+$\mathbb N_0=\{0,1,\ldots\}$, której nośnik
+$\{A:m(A)>0\}$ jest skończony.
+Wartość $m(A)$ jest liczbą wystąpień $A$.
+Zapis $\Gamma,\Delta$ oznacza sumę
+multizbiorową, czyli dodawanie krotności,
+a zapis $\Gamma,A$ dodanie jednego
+wystąpienia formuły $A$.
+Pusty kontekst $\varepsilon$ ma wszystkie
+krotności równe zero.
+Sekwent jednostronny zapisujemy
+$\vdash\Gamma$. Symbol $\vdash$ jest tutaj
+częścią zapisu sekwentu, a nie samodzielnym
+stwierdzeniem istnienia dowodu.
+\end{definicja}
+
+Konteksty $(p,q)$ i $(q,p)$ opisują ten sam
+multizbiór, natomiast $(p,p,q)$ opisuje inny.
+Równość kontekstów oznacza równość wszystkich
+krotności; nie zależy od kolejności ich wypisania.
+Dodawanie krotności jest łączne i przemienne
+oraz ma element neutralny $\varepsilon$.
+Zatem wymiana jest wbudowana w zapis.
+Nie jest tak z osłabianiem ani kontrakcją:
+dodanie lub usunięcie wystąpienia zmienia
+multizbiór i nie stanowi samej zmiany zapisu.
+
+Dwustronny sekwent, w którym poprzednik
+składa się z formuł $A_1,\ldots,A_m$,
+a następnik z $B_1,\ldots,B_n$, reprezentujemy
+w języku jednostronnym przez
+\[
+ \vdash A_1^\perp,\ldots,A_m^\perp,B_1,\ldots,B_n.
+\]
+Jest to konwencja interpretacji położenia
+formuł; nie oznacza jeszcze twierdzenia
+o równoważności dowolnych rachunków dwustronnych
+i jednostronnych. W szczególności implikacja
+$A\multimap B$ odpowiada parze $A^\perp,B$
+za pośrednictwem reguły dla $\bindnasrepma$.
+
+\subsection{Fragment multiplikatywny}
+
+\begin{definicja}[Rachunek MLL z jednostkami]
+\label{def:ncl-linear-mll}
+Fragment multiplikatywny klasycznej logiki
+liniowej (MLL) ma język ograniczony do
+literałów, $1,\bot,\otimes,\bindnasrepma$.
+W wersji z jednostkami i cięciem przyjmujemy
+aksjomaty oraz reguły
+\[
+ \dfrac{}{\vdash p^\perp,p}\ (\mathrm{ax}),
+ \qquad
+ \dfrac{}{\vdash1}\ (1),
+\]
+\[
+ \dfrac{\vdash\Gamma,A\qquad\vdash\Delta,B}
+       {\vdash\Gamma,\Delta,A\otimes B}\ (\otimes),
+\]
+\[
+ \dfrac{\vdash\Gamma,A,B}
+       {\vdash\Gamma,A\bindnasrepma B}\ (\bindnasrepma),
+ \qquad
+ \dfrac{\vdash\Gamma}{\vdash\Gamma,\bot}\ (\bot),
+\]
+\[
+ \dfrac{\vdash\Gamma,A\qquad\vdash\Delta,A^\perp}
+       {\vdash\Gamma,\Delta}\ (\mathrm{cut}).
+\]
+W aksjomacie $(\mathrm{ax})$ symbol $p$ oznacza
+zmienną zdaniową. W pozostałych regułach
+$A,B$ są dowolnymi formułami fragmentu,
+a $\Gamma,\Delta$ dowolnymi skończonymi
+kontekstami, także pustymi.
+Dowód jest skończonym drzewem sekwentów,
+z liśćmi będącymi aksjomatami i węzłami
+wewnętrznymi odpowiadającymi instancjom reguł.
+Rachunek bez cięcia otrzymujemy, usuwając
+$(\mathrm{cut})$.
+\end{definicja}
+
+W regule $\otimes$ dzielimy kontekst między
+dwie przesłanki: każde wystąpienie z kontekstu
+wniosku należy do jednej z nich.
+W regule $\bindnasrepma$ obie formuły
+występują w tej samej przesłance.
+Wymiana jest już uwzględniona przez
+multizbiorowy charakter kontekstów.
+Nie dodajemy reguł pozwalających dopisać
+lub powielić dowolną formułę.
+Reguła $\bot$ dotyczy wyłącznie określonej
+stałej multiplikatywnej.
+
+\begin{lemat}[Rozwinięcie identyczności w MLL]
+\label{lem:ncl-linear-mll-identity}
+Dla każdej formuły $A$ fragmentu MLL
+sekwent $\vdash A^\perp,A$ ma dowód bez cięcia
+z atomowymi aksjomatami identyczności.
+\end{lemat}
+\begin{proof}
+Stosujemy indukcję po budowie $A$.
+Jeśli $A=p$ lub $A=p^\perp$, sekwent jest
+aksjomatem $(\mathrm{ax})$; w drugim przypadku
+korzystamy z równości multizbiorów
+$\{p,p^\perp\}=\{p^\perp,p\}$ z krotnościami jeden.
+Jeśli $A=1$ lub $A=\bot$, żądany sekwent
+$\vdash1,\bot$ otrzymujemy z aksjomatu
+$\vdash1$ przez regułę $\bot$.
+
+Niech $A=U\otimes V$. Założenie indukcyjne
+daje dowody bez cięcia $\vdash U^\perp,U$
+i $\vdash V^\perp,V$. Łącząc je regułą
+$\otimes$, a następnie regułą $\bindnasrepma$,
+otrzymujemy
+\[
+ \dfrac{
+ \dfrac{\vdash U^\perp,U\qquad\vdash V^\perp,V}
+       {\vdash U^\perp,V^\perp,U\otimes V}\ (\otimes)}
+ {\vdash U^\perp\bindnasrepma V^\perp,U\otimes V}\
+ (\bindnasrepma).
+\]
+Na mocy definicji negacji jest to
+$\vdash A^\perp,A$.
+
+Niech $A=U\bindnasrepma V$. Używamy tych samych
+dwóch dowodów indukcyjnych, tym razem
+stosując $\otimes$ do wystąpień $U^\perp,V^\perp$,
+a następnie $\bindnasrepma$ do $U,V$:
+\[
+ \dfrac{
+ \dfrac{\vdash U,U^\perp\qquad\vdash V,V^\perp}
+       {\vdash U,V,U^\perp\otimes V^\perp}\ (\otimes)}
+ {\vdash U^\perp\otimes V^\perp,U\bindnasrepma V}\
+ (\bindnasrepma).
+\]
+Reguły działają na multizbiorach, więc
+przestawienie wypisanych formuł jest legalne.
+Znów otrzymaliśmy $\vdash A^\perp,A$.
+W obu przypadkach nowe dowody nie zawierają
+cięcia, ponieważ dowody przesłanek go
+nie zawierają i użyto wyłącznie reguł
+logicznych. Indukcja jest zakończona.
+\end{proof}
+
+\begin{stwierdzenie}[Przemienność alternatywy multiplikatywnej]
+\label{prop:ncl-linear-par-commutativity}
+Dla dowolnych formuł $A,B$ języka MLL oba sekwenty
+\[
+ \vdash(A\bindnasrepma B)^\perp,B\bindnasrepma A,
+ \qquad
+ \vdash(B\bindnasrepma A)^\perp,A\bindnasrepma B
+\]
+mają dowody bez cięcia.
+\end{stwierdzenie}
+\begin{proof}
+Z Lematu~\ref{lem:ncl-linear-mll-identity} mamy
+dowody bez cięcia $\vdash A,A^\perp$ oraz
+$\vdash B,B^\perp$. Stosujemy regułę $\otimes$
+do wystąpień $A^\perp,B^\perp$ i otrzymujemy
+$\vdash A,B,A^\perp\otimes B^\perp$.
+Następnie stosujemy regułę $\bindnasrepma$
+do $B,A$ w tej kolejności; kontekst jest
+multizbiorem, więc wybór takiej kolejności jest
+legalny. Otrzymujemy
+$\vdash A^\perp\otimes B^\perp,B\bindnasrepma A$,
+czyli pierwszy sekwent. Zamiana ról $A,B$
+daje drugi. Żaden krok nie używa cięcia.
+\end{proof}
+
+W całym języku logiki liniowej ten sam argument
+działa po zastąpieniu lematu o identyczności
+MLL przez Lemat~\ref{lem:ncl-linear-exponential-identity}.
+W szczególności implikacja $A\multimap B$
+jest wzajemnie dowodliwa z
+$B^\perp\multimap A^\perp$.
+
+\begin{przyklad}[Liniowa implikacja identycznościowa]
+\label{ex:ncl-linear-identity-implication}
+Dla każdej formuły $A$ fragmentu MLL mamy
+dowód bez cięcia
+\[
+ \dfrac{\vdash A^\perp,A}
+       {\vdash A^\perp\bindnasrepma A}\ (\bindnasrepma).
+\]
+Dowód przesłanki istnieje na mocy
+Lematu~\ref{lem:ncl-linear-mll-identity}.
+Wniosek to sekwent $\vdash A\multimap A$.
+\end{przyklad}
+
+\begin{przyklad}[Zastosowanie implikacji liniowej]
+\label{ex:ncl-linear-application}
+Dla formuł $A,B$ fragmentu MLL rozważmy
+dwustronny zapis $A,A\multimap B\Rightarrow B$.
+W zapisie jednostronnym chcemy otrzymać
+$\vdash A^\perp,(A\multimap B)^\perp,B$.
+Z
+Lematu~\ref{lem:ncl-linear-mll-identity}
+i reguły $\otimes$ dostajemy
+\[
+ \dfrac{\vdash A^\perp,A\qquad\vdash B,B^\perp}
+       {\vdash A^\perp,B,A\otimes B^\perp}\ (\otimes).
+\]
+Stwierdzenie~\ref{prop:ncl-linear-implication-negation}
+identyfikuje ostatni czynnik z
+$(A\multimap B)^\perp$.
+Otrzymujemy zatem żądany sekwent bez cięcia.
+Każdy z dwóch dowodów identyczności został
+użyty raz; nie powielaliśmy ani nie usuwaliśmy
+dowolnych formuł.
+\end{przyklad}
+
+W dalszej części rozdziału zbadamy ograniczenia
+tego fragmentu, dodamy spójniki addytywne
+oraz eksponenty. Pełność rozszerzeń i eliminację
+cięcia będziemy formułować z dokładnym wskazaniem
+rachunku, do którego odnoszą się dane twierdzenia.
+
+
+\subsection{Niezmiennik bilansu wystąpień}
+
+\begin{definicja}[Bilans formuły multiplikatywnej]
+\label{def:ncl-linear-mll-balance}
+Ustalmy zmienną zdaniową $p$. Dla każdej formuły
+fragmentu MLL definiujemy liczbę całkowitą $b_p(A)$
+rekurencyjnie:
+\[
+\begin{aligned}
+ b_p(p)&=1,& b_p(p^\perp)&=-1,\\
+ b_p(q)&=0,& b_p(q^\perp)&=0\quad(q\ne p),\\
+ b_p(1)&=0,& b_p(\bot)&=0,\\
+ b_p(A\otimes B)&=b_p(A)+b_p(B),\\
+ b_p(A\bindnasrepma B)&=b_p(A)+b_p(B).
+\end{aligned}
+\]
+Dla kontekstu $\Gamma$ przyjmujemy
+$b_p(\Gamma)=\sum_A m_\Gamma(A)b_p(A)$, gdzie
+$m_\Gamma(A)$ oznacza krotność formuły $A$.
+Suma ma skończenie wiele niezerowych składników;
+dla pustego kontekstu jej wartość wynosi zero.
+\end{definicja}
+
+\begin{lemat}[Bilans negacji]
+\label{lem:ncl-linear-mll-balance-negation}
+Dla każdej formuły $A$ fragmentu MLL zachodzi
+$b_p(A^\perp)=-b_p(A)$.
+\end{lemat}
+\begin{proof}
+Stosujemy indukcję po budowie $A$.
+Jeśli $A$ jest literałem, negacja zamienia
+literał dodatni i ujemny, którym definicja
+przypisuje przeciwne wartości.
+Dla $A=1$ oraz $A=\bot$ obie strony równości
+wynoszą zero.
+Dla $A=U\otimes V$ definicja negacji
+i założenia indukcyjne dają
+\[
+ b_p(A^\perp)
+ =b_p(U^\perp\bindnasrepma V^\perp)
+ =-b_p(U)-b_p(V)=-b_p(A).
+\]
+Dla $A=U\bindnasrepma V$ otrzymujemy
+\[
+ b_p(A^\perp)
+ =b_p(U^\perp\otimes V^\perp)
+ =-b_p(U)-b_p(V)=-b_p(A).
+\]
+Rozpatrzyliśmy wszystkie konstruktory języka MLL.
+\end{proof}
+
+\begin{twierdzenie}[Warunek bilansu w MLL]
+\label{thm:ncl-linear-mll-balance}
+Jeżeli sekwent $\vdash\Gamma$ ma dowód w rachunku
+MLL z Definicji~\ref{def:ncl-linear-mll},
+to dla każdej zmiennej zdaniowej $p$
+zachodzi $b_p(\Gamma)=0$.
+Twierdzenie obejmuje dowody zawierające cięcie.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $p$ i zastosujmy indukcję względem
+wysokości drzewa dowodu.
+Bilans aksjomatu atomowego $\vdash q^\perp,q$
+wynosi zero na mocy
+Lematu~\ref{lem:ncl-linear-mll-balance-negation};
+bilans aksjomatu $\vdash1$ również wynosi zero.
+
+Dla reguły $\otimes$ hipoteza indukcyjna
+daje $b_p(\Gamma)+b_p(A)=0$ i
+$b_p(\Delta)+b_p(B)=0$. Z addytywności
+bilansu względem sumy multizbiorowej
+oraz definicji tensora otrzymujemy
+\[
+\begin{aligned}
+ b_p(\Gamma,\Delta,A\otimes B)
+ &=b_p(\Gamma)+b_p(\Delta)+b_p(A)+b_p(B)\\
+ &=0.
+\end{aligned}
+\]
+Reguła $\bindnasrepma$ zachowuje wartość
+$b_p(\Gamma)+b_p(A)+b_p(B)$, gdyż
+$b_p(A\bindnasrepma B)=b_p(A)+b_p(B)$.
+Reguła $\bot$ dodaje do bilansu zero.
+
+Dla cięcia hipoteza indukcyjna daje
+$b_p(\Gamma)+b_p(A)=0$ oraz
+$b_p(\Delta)+b_p(A^\perp)=0$.
+Na mocy lematu ich suma jest równa
+$b_p(\Gamma)+b_p(\Delta)$.
+Bilans wniosku cięcia wynosi więc zero.
+Każdy węzeł dowodu zachowuje żądany warunek,
+co kończy indukcję.
+\end{proof}
+
+\begin{wniosek}[Niedopuszczalność nieograniczonych reguł strukturalnych]
+\label{cor:ncl-linear-mll-no-weakening-contraction}
+W MLL ani osłabianie
+$\vdash\Gamma\;/\;\vdash\Gamma,A$,
+ani kontrakcja
+$\vdash\Gamma,A,A\;/\;\vdash\Gamma,A$
+nie są regułami dopuszczalnymi.
+\end{wniosek}
+\begin{proof}
+Aksjomat $\vdash p^\perp,p$ jest dowodliwy,
+ale wynik osłabiania $\vdash p^\perp,p,p$
+ma bilans $-1+1+1=1$ względem $p$.
+Twierdzenie~\ref{thm:ncl-linear-mll-balance}
+wyklucza zatem jego dowodliwość.
+Aby obalić dopuszczalność kontrakcji,
+stosujemy tensor do ujemnych wystąpień
+dwóch kopii aksjomatu:
+\[
+ \dfrac{\vdash p,p^\perp\qquad\vdash p,p^\perp}
+       {\vdash p,p,p^\perp\otimes p^\perp}\ (\otimes).
+\]
+Wniosek kontrakcji miałby postać
+$\vdash p,p^\perp\otimes p^\perp$.
+Jego bilans wynosi $1-1-1=-1$, więc
+ten sekwent nie jest dowodliwy.
+Oba kontrprzykłady używają atomu $p$
+jako formuły podlegającej regule strukturalnej.
+\end{proof}
+
+\begin{uwaga}[Bilans nie wystarcza do dowodliwości bez cięcia]
+\label{rem:ncl-linear-mll-balance-not-sufficient}
+Pusty sekwent ma bilans zero względem każdej zmiennej,
+ale nie ma dowodu bez cięcia w MLL: każdy aksjomat
+i każda reguła inna niż cięcie ma niepusty wniosek.
+Nie można zatem wyprowadzić pełności rachunku
+z samego niezmiennika bilansu.
+Niedowodliwość pustego sekwentu w rachunku z cięciem
+wykażemy we Wniosku~\ref{cor:ncl-linear-mll-empty-sequent}.
+\end{uwaga}
+
+\section{Eliminacja cięcia w rachunku multiplikatywnym}
+
+\begin{lemat}[Dopuszczalność cięcia dla dowodów bez cięcia]
+\label{lem:ncl-linear-mll-cut-admissible}
+Jeżeli sekwenty $\vdash\Gamma,A$ oraz
+$\vdash\Delta,A^\perp$ mają dowody bez cięcia w MLL,
+to $\vdash\Gamma,\Delta$ również ma taki dowód.
+\end{lemat}
+\begin{proof}
+W obu sekwentach wyróżniamy konkretne wystąpienie
+formuły cięcia, nawet gdy w kontekście występują
+inne jej kopie. Indukcję prowadzimy względem pary
+$(c(A),h_1+h_2)$ uporządkowanej leksykograficznie,
+gdzie $c(A)$ jest liczbą spójników binarnych w $A$,
+a $h_1,h_2$ są wysokościami danych dowodów.
+Negacja zachowuje liczbę spójników.
+
+Jeżeli jeden z dowodów kończy się aksjomatem atomowym
+i zawiera wyróżnione wystąpienie, jego pozostałym
+kontekstem jest przeciwny literał. Drugi dowód jest
+wtedy dokładnie dowodem żądanego wniosku (z uwzględnieniem
+multizbiorowego charakteru kontekstów).
+
+Załóżmy, że ostatnia reguła jednego z dowodów
+nie wprowadza wyróżnionego wystąpienia. W przypadku
+reguły $\bindnasrepma$ lub $\bot$ wystąpienie to należy
+do kontekstu jedynej przesłanki. Stosujemy hipotezę
+indukcyjną do dowodu tej przesłanki i drugiego
+danego dowodu, a następnie odtwarzamy ostatnią
+regułę, której formuły głównej nie zmieniliśmy.
+W przypadku $\otimes$ wyróżnione wystąpienie należy
+do dokładnie jednej z dwóch przesłanek. Stosujemy
+hipotezę indukcyjną do tej przesłanki i drugiego
+danego dowodu, po czym łączymy uzyskany dowód
+z niezmienionym dowodem drugiej przesłanki przez
+$\otimes$. Kontekst z drugiego danego dowodu
+zostaje wprowadzony tylko raz. W obu przypadkach
+rozmiar formuły cięcia pozostaje stały, a suma
+wysokości maleje. Aksjomat $1$ nie ma wystąpień
+kontekstowych, więc nie wymaga takiej redukcji.
+Argument działa symetrycznie dla obu dowodów.
+
+Pozostaje przypadek, w którym oba ostatnie kroki
+wprowadzają formuły cięcia. Dla pary $1,\bot$
+dowody kończą się odpowiednio aksjomatem $\vdash1$
+i regułą $\bot$ zastosowaną do $\vdash\Delta$.
+Po usunięciu obu stałych wnioskiem jest właśnie
+$\vdash\Delta$, którego dowód już mamy.
+Dla pary $\bot,1$ rozumowanie jest symetryczne.
+
+Jeżeli $A=U\otimes V$, to dane dowody kończą się
+regułami $\otimes$ oraz $\bindnasrepma$:
+\[
+\begin{array}{c}
+\vdash\Gamma_1,U\qquad\vdash\Gamma_2,V\\
+\hline
+\vdash\Gamma_1,\Gamma_2,U\otimes V
+\end{array}
+\qquad
+\begin{array}{c}
+\vdash\Delta,U^\perp,V^\perp\\
+\hline
+\vdash\Delta,U^\perp\bindnasrepma V^\perp .
+\end{array}
+\]
+Najpierw stosujemy hipotezę indukcyjną do cięcia
+względem $U$ i otrzymujemy dowód bez cięcia
+$\vdash\Gamma_1,\Delta,V^\perp$.
+Następnie stosujemy ją do cięcia względem $V$
+z dowodem $\vdash\Gamma_2,V$, otrzymując
+$\vdash\Gamma_1,\Gamma_2,\Delta$.
+Obie formuły cięcia mają mniej spójników niż $A$,
+więc wysokość pośredniego dowodu nie ma znaczenia.
+Jeżeli $A=U\bindnasrepma V$, zamieniamy role
+dwóch dowodów i stosujemy tę samą redukcję
+do $A^\perp=U^\perp\otimes V^\perp$.
+Wyczerpaliśmy wszystkie reguły rachunku bez cięcia.
+\end{proof}
+
+\begin{twierdzenie}[Eliminacja cięcia w MLL z jednostkami]
+\label{thm:ncl-linear-mll-cut-elimination}
+Każdy sekwent dowodliwy w MLL jest dowodliwy
+bez reguły cięcia.
+\end{twierdzenie}
+\begin{proof}
+Przeprowadzamy indukcję względem wysokości dowodu.
+Aksjomaty nie wymagają zmiany. Jeżeli ostatnia reguła
+nie jest cięciem, zastępujemy dowody jej przesłanek
+dowodami bez cięcia, otrzymanymi z hipotezy indukcyjnej,
+i stosujemy tę samą regułę. Jeżeli ostatnia reguła
+jest cięciem, hipoteza indukcyjna daje dowody bez cięcia
+obu jej przesłanek, a Lemat~\ref{lem:ncl-linear-mll-cut-admissible}
+daje dowód bez cięcia wniosku.
+\end{proof}
+
+\begin{wniosek}[Niedowodliwość pustego sekwentu]
+\label{cor:ncl-linear-mll-empty-sequent}
+Pusty sekwent $\vdash$ nie jest dowodliwy w MLL.
+\end{wniosek}
+\begin{proof}
+Każdy dowód bez cięcia ma niepusty sekwent w korzeniu,
+ponieważ wszystkie aksjomaty oraz wszystkie wnioski
+reguł bez cięcia zawierają co najmniej jedną formułę.
+Twierdzenie~\ref{thm:ncl-linear-mll-cut-elimination}
+przenosi tę własność na dowolny sekwent dowodliwy.
+\end{proof}
+
+\begin{wniosek}[Własność podformuły i rozstrzygalność MLL]
+\label{cor:ncl-linear-mll-decidable}
+Każdy dowodliwy sekwent MLL ma dowód, w którym
+wszystkie formuły są podformułami formuł sekwentu
+końcowego. Dowodliwość w MLL jest rozstrzygalna.
+\end{wniosek}
+\begin{proof}
+Wybieramy dowód bez cięcia. Czytając każdą regułę
+od wniosku do przesłanek, zachowujemy formuły kontekstu
+albo zastępujemy formułę główną jej bezpośrednimi
+podformułami, albo usuwamy $\bot$. Iteracja daje
+własność podformuły.
+
+Niech rozmiar formuły będzie liczbą wszystkich
+wystąpień literałów, stałych i spójników binarnych,
+a rozmiar sekwentu sumą rozmiarów jego formuł
+z uwzględnieniem krotności. Wsteczne użycie
+$\bindnasrepma$, $\otimes$ lub $\bot$ zmniejsza
+rozmiar każdej przesłanki względem wniosku:
+w pierwszym przypadku usuwamy jeden spójnik,
+w drugim rozdzielamy kontekst i usuwamy spójnik
+$\otimes$, w trzecim usuwamy stałą.
+Dla ustalonego skończonego multizbioru istnieje
+skończenie wiele wyborów formuły głównej oraz,
+w przypadku $\otimes$, rozdziałów kontekstu.
+Możemy więc rekurencyjnie sprawdzić wszystkie
+możliwe ostatnie reguły bez cięcia i rozpoznać
+liście będące aksjomatami. Ścisły spadek rozmiaru
+zapewnia zakończenie, a eliminacja cięcia zapewnia,
+że nie pomijamy dowodliwych sekwentów.
+\end{proof}
+
+Eliminację cięcia udowodniliśmy dla MLL z jednostkami,
+bez reguły mieszania i bez eksponentów. Rozstrzygalności
+tego fragmentu nie należy automatycznie przenosić
+na jego rozszerzenia.
+
+\section{Fragment multiplikatywno-addytywny}
+
+\begin{definicja}[Rachunek MALL]
+\label{def:ncl-linear-mall}
+Rachunek MALL otrzymujemy z MLL, dopuszczając
+spójniki $\mathbin{\&},\oplus$, stałe $\top,0$
+oraz następujące reguły:
+\[
+ \dfrac{\vdash\Gamma,A\qquad\vdash\Gamma,B}
+       {\vdash\Gamma,A\mathbin{\&}B}\ (\mathbin{\&}),
+ \qquad
+ \dfrac{\vdash\Gamma,A_i}
+       {\vdash\Gamma,A_1\oplus A_2}\ (\oplus_i)
+       \quad(i=1,2),
+\]
+\[
+ \dfrac{}{\vdash\Gamma,\top}\ (\top).
+\]
+Dla stałej $0$ nie ma osobnej reguły wprowadzania.
+W regule $\mathbin{\&}$ konteksty obu przesłanek
+są równe jako multizbiory, a nie tylko jako zbiory.
+\end{definicja}
+
+Reguła $\mathbin{\&}$ różni się od reguły
+$\otimes$: w pierwszej ten sam kontekst
+służy do dwóch alternatywnych wyprowadzeń,
+w drugiej kontekst dzielimy pomiędzy przesłanki.
+Nie jest to ogólna reguła kontrakcji.
+
+\begin{lemat}[Rozwinięcie identyczności w MALL]
+\label{lem:ncl-linear-mall-identity}
+Dla każdej formuły $A$ języka MALL sekwent
+$\vdash A^\perp,A$ ma dowód bez cięcia.
+\end{lemat}
+\begin{proof}
+Indukcję względem budowy formuły rozpoczynamy
+jak w Lemacie~\ref{lem:ncl-linear-mll-identity}.
+Przypadki spójników multiplikatywnych przebiegają
+tak samo, przy czym ich argumenty mogą już zawierać
+spójniki addytywne.
+Dla $0$ i $\top$ korzystamy z aksjomatu
+$\vdash 0,\top$.
+Niech $A=U\mathbin{\&}V$. Z indukcyjnych dowodów
+$\vdash U^\perp,U$ i $\vdash V^\perp,V$
+przez odpowiednie reguły $\oplus_1$ i $\oplus_2$
+otrzymujemy
+\[
+ \vdash U^\perp\oplus V^\perp,U,\qquad
+ \vdash U^\perp\oplus V^\perp,V.
+\]
+Kontekst $U^\perp\oplus V^\perp$ jest w obu
+sekwentach taki sam, więc stosujemy $\mathbin{\&}$
+i uzyskujemy $\vdash A^\perp,A$.
+Dla $A=U\oplus V$ przeprowadzamy tę samą
+konstrukcję dla $A^\perp=U^\perp\mathbin{\&}V^\perp$,
+używając dowodów identyczności argumentów $U,V$
+oraz inwolucyjności negacji. Nie odwołujemy się
+tu do hipotezy indukcyjnej dla $A^\perp$,
+lecz jedynie do już udowodnionych przypadków
+argumentów i do opisanej konstrukcji.
+\end{proof}
+
+\begin{twierdzenie}[Eliminacja cięcia w MALL z jednostkami]
+\label{thm:ncl-linear-mall-cut-elimination}
+Każdy sekwent dowodliwy w MALL ma dowód bez cięcia.
+\end{twierdzenie}
+\begin{proof}
+Najpierw dowodzimy dopuszczalności pojedynczego
+cięcia na dwóch dowodach bez cięcia. Stosujemy
+indukcję leksykograficzną względem liczby spójników
+binarnych formuły cięcia oraz sumy wysokości dowodów,
+jak w Lemacie~\ref{lem:ncl-linear-mll-cut-admissible}.
+Rozpatrujemy konkretne wyróżnione wystąpienia
+$A$ i $A^\perp$ w sekwentach
+$\vdash\Gamma,A$ i $\vdash\Delta,A^\perp$.
+
+Przypadki atomowego aksjomatu oraz przesuwania cięcia
+przez reguły multiplikatywne pozostają takie same.
+Jeżeli ostatnią regułą jest $\oplus_i$, a formuła
+cięcia należy do kontekstu, wykonujemy cięcie
+na jedynej przesłance i ponownie stosujemy
+$\oplus_i$. Suma wysokości maleje.
+Jeżeli ostatnia reguła ma postać
+\[
+ \dfrac{\vdash\Gamma',A,U\qquad\vdash\Gamma',A,V}
+       {\vdash\Gamma',A,U\mathbin{\&}V},
+\]
+a wyróżnione wystąpienie $A$ jest kontekstowe,
+stosujemy hipotezę indukcyjną oddzielnie do
+obu przesłanek i dowodu $\vdash\Delta,A^\perp$.
+Otrzymujemy $\vdash\Gamma',\Delta,U$ oraz
+$\vdash\Gamma',\Delta,V$. Reguła $\mathbin{\&}$
+daje $\vdash\Gamma',\Delta,U\mathbin{\&}V$.
+W obu zastosowaniach indukcji suma wysokości
+jest mniejsza; w kontekście wniosku $\Delta$
+występuje tylko z pierwotnymi krotnościami.
+Jeżeli wyróżnione wystąpienie jest kontekstowe
+w aksjomacie $\top$, wniosek cięcia nadal
+zawiera wystąpienie $\top$ wprowadzone przez
+ten aksjomat. Jest więc sam aksjomatem $\top$.
+Te argumenty działają symetrycznie dla drugiego dowodu.
+
+Pozostaje przypadek, w którym oba ostatnie kroki
+wprowadzają wyróżnione formuły. Dla pary spójników
+$\otimes,\bindnasrepma$ oraz pary jednostek $1,\bot$
+stosujemy redukcje multiplikatywne.
+Jeżeli $A=U_1\mathbin{\&}U_2$, drugi dowód
+wprowadza $U_1^\perp\oplus U_2^\perp$
+przez pewną regułę $\oplus_i$.
+Jego przesłanka ma postać $\vdash\Delta,U_i^\perp$.
+Spośród dwóch przesłanek reguły $\mathbin{\&}$
+wybieramy $\vdash\Gamma,U_i$. Hipoteza indukcyjna
+dla formuły $U_i$ daje $\vdash\Gamma,\Delta$,
+ponieważ $U_i$ zawiera mniej spójników niż $A$.
+Przypadek $A=U_1\oplus U_2$ jest symetryczny.
+Para $\top,0$ nie może być równocześnie główna
+w obu ostatnich krokach, ponieważ $0$ nie ma
+reguły wprowadzania. Atomowy aksjomat został już
+rozpatrzony. To kończy dowód dopuszczalności cięcia.
+
+Na koniec stosujemy indukcję względem wysokości
+dowolnego dowodu: najpierw usuwamy cięcia
+z dowodów wszystkich przesłanek ostatniej reguły,
+a następnie, jeśli ostatnia reguła jest cięciem,
+stosujemy udowodnioną dopuszczalność.
+Jeżeli nie jest cięciem, odtwarzamy ją bez zmian.
+\end{proof}
+
+\begin{wniosek}[Rozstrzygalność MALL]
+\label{cor:ncl-linear-mall-decidable}
+Dowodliwość w MALL jest rozstrzygalna.
+\end{wniosek}
+\begin{proof}
+Korzystając z eliminacji cięcia, przeszukujemy
+wyłącznie dowody bez cięcia. Miara rozmiaru sekwentu
+z Wniosku~\ref{cor:ncl-linear-mll-decidable}
+jest określona także dla spójników i stałych
+addytywnych. Wsteczne użycie $\oplus_i$
+usuwa spójnik i niewybrany argument;
+wsteczne użycie $\mathbin{\&}$ w każdej
+z dwóch przesłanek usuwa spójnik i jeden
+argument. Zatem rozmiar każdej przesłanki
+jest mniejszy od rozmiaru wniosku.
+Aksjomat $\top$ rozpoznajemy po obecności
+$\top$ w sekwencie, a pozostałe aksjomaty
+jak w MLL. Każdy krok ma skończenie wiele
+możliwości, zaś głębokość przeszukiwania jest
+ograniczona rozmiarem sekwentu początkowego.
+Przeszukiwanie kończy się i jest zupełne.
+\end{proof}
+
+\begin{przyklad}[Projekcje i kanoniczne morfizmy do koproduktu addytywnego]
+\label{ex:ncl-linear-mall-projections}
+Dla dowolnych $A,B$ języka MALL formuły
+\[
+ (A\mathbin{\&}B)\multimap A,\qquad
+ (A\mathbin{\&}B)\multimap B,\qquad
+ A\multimap(A\oplus B),\qquad
+ B\multimap(A\oplus B)
+\]
+są dowodliwe. Dla pierwszej stosujemy kolejno
+identyczność $\vdash A^\perp,A$, regułę
+$\oplus_1$ do $A^\perp$ oraz $\bindnasrepma$.
+Otrzymujemy
+$\vdash (A^\perp\oplus B^\perp)\bindnasrepma A$,
+czyli żądaną formułę.
+Dla drugiej używamy identyczności dla $B$
+i reguły $\oplus_2$.
+Dla trzeciej stosujemy $\oplus_1$ do $A$
+w identyczności $\vdash A^\perp,A$,
+a następnie $\bindnasrepma$.
+Dla czwartej analogicznie wybieramy drugi argument.
+\end{przyklad}
+
+\section{Eksponenty i kontrolowane reguły strukturalne}
+
+\begin{definicja}[Rachunek z eksponentami]
+\label{def:ncl-linear-exponential-rules}
+Do MALL dodajemy następujące reguły:
+\[
+ \dfrac{\vdash\Gamma,A}{\vdash\Gamma,?A}
+       \ (\mathrm{der}),
+ \qquad
+ \dfrac{\vdash\Gamma}{\vdash\Gamma,?A}
+       \ (\mathrm{weak}),
+ \qquad
+ \dfrac{\vdash\Gamma,?A,?A}{\vdash\Gamma,?A}
+       \ (\mathrm{contr}),
+\]
+\[
+ \dfrac{\vdash?\Gamma,A}{\vdash?\Gamma,!A}
+       \ (\mathrm{prom}).
+\]
+Zapis $?\Gamma$ oznacza kontekst złożony wyłącznie
+z formuł postaci $?B$, otrzymany przez zastosowanie
+$?$ do każdego wystąpienia w $\Gamma$.
+Warunek ten dotyczy całego kontekstu promocji;
+w szczególności dopuszcza kontekst pusty.
+\end{definicja}
+
+Pierwszą regułę nazywamy derelikcją, drugą
+osłabianiem, trzecią kontrakcją, czwartą promocją.
+W zapisie jednostronnym osłabianie i kontrakcja
+dotyczą wyłącznie formuł zaczynających się od $?$.
+Po przeniesieniu formuł na lewą stronę sekwentu
+odpowiadają one formułom zaczynającym się od $!$.
+
+\begin{lemat}[Identyczność dla języka z eksponentami]
+\label{lem:ncl-linear-exponential-identity}
+Dla każdej formuły $A$ pełnego języka z
+Definicji~\ref{def:ncl-linear-formulas} sekwent
+$\vdash A^\perp,A$ ma dowód bez cięcia.
+\end{lemat}
+\begin{proof}
+Powtarzamy indukcję dla MALL, rozpatrując dodatkowo
+dwa przypadki. Dla $A=!U$ z dowodu identyczności
+dla $U$ otrzymujemy
+\[
+ \dfrac{
+ \dfrac{\vdash U^\perp,U}{\vdash ?(U^\perp),U}
+       \ (\mathrm{der})}
+ {\vdash ?(U^\perp),!U}\ (\mathrm{prom}).
+\]
+Promocja jest legalna, bo jedyną formułą kontekstu
+jest $?(U^\perp)$. Dla $A=?U$ stosujemy derelikcję
+do $U$ i promocję do $U^\perp$, otrzymując
+$\vdash ?U,!(U^\perp)$. Multizbiorowość kontekstu
+oraz definicja negacji dają wymaganą identyczność.
+\end{proof}
+
+\begin{przyklad}[Usuwanie i powielanie zasobu oznaczonego eksponentem]
+\label{ex:ncl-linear-exponential-copy}
+Dla dowolnego $A$ można wyprowadzić formuły
+$!A\multimap1$, $!A\multimap A$ oraz
+$!A\multimap(!A\otimes !A)$.
+Pierwszą otrzymujemy z aksjomatu $\vdash1$,
+dodając przez osłabianie $?(A^\perp)$
+i stosując $\bindnasrepma$.
+Drugą uzyskujemy z identyczności dla $A$,
+derelikcji względem $A^\perp$ i reguły
+$\bindnasrepma$.
+Dla trzeciej dwie kopie dowodu identyczności
+$\vdash ?(A^\perp),!A$ łączymy przez $\otimes$.
+Dostajemy
+\[
+ \vdash ?(A^\perp),?(A^\perp),!A\otimes !A.
+\]
+Kontrakcja redukuje dwie kopie $?(A^\perp)$
+do jednej, a reguła $\bindnasrepma$ daje
+wymaganą implikację. Wszystkie trzy konstrukcje
+są bez cięcia.
+\end{przyklad}
+
+\begin{uwaga}
+Dowody rozstrzygalności MLL i MALL nie stosują się
+bezpośrednio do rachunku z eksponentami:
+kontrakcja czytana od wniosku do przesłanki zwiększa
+rozmiar sekwentu. Także dowód dopuszczalności cięcia wymaga nowych
+redukcji, w szczególności dla interakcji promocji
+z kontrakcją. Podamy go w
+Twierdzeniu~\ref{thm:ncl-linear-full-cut-elimination}.
+\end{uwaga}
+
+\section{Intuicjonistyczny fragment multiplikatywny}
+
+\begin{definicja}[Rachunek IMLL]
+\label{def:ncl-linear-imll}
+Formuły intuicjonistycznej logiki liniowej
+multiplikatywnej budujemy ze zmiennych, jednostki
+$1$ oraz spójników $\otimes,\multimap$.
+Sekwent ma postać $\Gamma\Rightarrow A$,
+gdzie $\Gamma$ jest skończonym multizbiorem,
+a następnik składa się z jednej formuły.
+Przyjmujemy reguły
+\[
+ \dfrac{}{A\Rightarrow A}\ (\mathrm{id}),\qquad
+ \dfrac{\Gamma\Rightarrow A\qquad\Delta,A\Rightarrow B}
+       {\Gamma,\Delta\Rightarrow B}\ (\mathrm{cut}),
+\]
+\[
+ \dfrac{}{\varepsilon\Rightarrow 1}\ (1R),\qquad
+ \dfrac{\Gamma\Rightarrow B}{\Gamma,1\Rightarrow B}\ (1L),
+\]
+\[
+ \dfrac{\Gamma\Rightarrow A\qquad\Delta\Rightarrow B}
+       {\Gamma,\Delta\Rightarrow A\otimes B}\ (\otimes R),
+ \qquad
+ \dfrac{\Gamma,A,B\Rightarrow C}
+       {\Gamma,A\otimes B\Rightarrow C}\ (\otimes L),
+\]
+\[
+ \dfrac{\Gamma,A\Rightarrow B}
+       {\Gamma\Rightarrow A\multimap B}\ (\multimap R),
+ \qquad
+ \dfrac{\Gamma\Rightarrow A\qquad\Delta,B\Rightarrow C}
+       {\Gamma,\Delta,A\multimap B\Rightarrow C}\
+       (\multimap L).
+\]
+Nie ma ogólnych reguł osłabiania ani kontrakcji.
+\end{definicja}
+
+\begin{stwierdzenie}[Przejście do rachunku klasycznego]
+\label{prop:ncl-linear-imll-translation}
+Jeżeli $\Gamma\Rightarrow A$ jest dowodliwy w IMLL,
+to jego tłumaczenie $\vdash\Gamma^\perp,A$ jest
+dowodliwe w MLL. Formuły tłumaczymy zachowując
+zmienne, $1$ i $\otimes$, a $\multimap$ zastępując
+skrótem z Definicji~\ref{def:ncl-linear-implication}.
+Zapis $\Gamma^\perp$ oznacza multizbiór negacji
+przetłumaczonych formuł kontekstu.
+\end{stwierdzenie}
+\begin{proof}
+Stosujemy indukcję względem dowodu IMLL.
+Identyczność tłumaczy się na rozwiniętą
+identyczność MLL z
+Lematu~\ref{lem:ncl-linear-mll-identity}.
+Cięcie tłumaczy się na cięcie względem
+odpowiedniej formuły. Reguła $1R$ przechodzi
+na aksjomat $\vdash1$, a $1L$ na regułę $\bot$,
+bo $1^\perp=\bot$.
+Reguła $\otimes R$ przechodzi na $\otimes$,
+natomiast $\otimes L$ na $\bindnasrepma$,
+gdyż $(A\otimes B)^\perp
+=A^\perp\bindnasrepma B^\perp$.
+Dla $\multimap R$ z przesłanki
+$\vdash\Gamma^\perp,A^\perp,B$ otrzymujemy
+przez $\bindnasrepma$ sekwent
+$\vdash\Gamma^\perp,A^\perp\bindnasrepma B$.
+Dla $\multimap L$ przetłumaczone przesłanki to
+$\vdash\Gamma^\perp,A$ i
+$\vdash\Delta^\perp,B^\perp,C$.
+Reguła $\otimes$ daje
+\[
+ \vdash\Gamma^\perp,\Delta^\perp,C,A\otimes B^\perp,
+\]
+co jest tłumaczeniem wniosku, ponieważ
+$(A\multimap B)^\perp=A\otimes B^\perp$.
+Wyczerpuje to wszystkie reguły IMLL.
+\end{proof}
+
+\section{Semantyka w kategoriach symetrycznych monoidalnie domkniętych}
+
+Przypominamy tylko te elementy teorii kategorii,
+które są potrzebne do interpretacji rachunku.
+Ogólne twierdzenia o koherencji kategorii
+monoidalnych i konstrukcje funktorów sprzężonych
+należą do skryptu \emph{Teoria kategorii}.
+
+\begin{definicja}[Model monoidalnie domknięty IMLL]
+\label{def:ncl-linear-imll-model}
+Modelem IMLL jest lokalnie mała kategoria
+symetryczna monoidalna $(\mathcal C,\otimes,I)$
+wraz z obiektem $[A,B]$ dla każdej pary obiektów
+$A,B$ i naturalnymi bijekcjami
+\[
+ \operatorname{Hom}_{\mathcal C}(X\otimes A,B)
+ \simeq
+ \operatorname{Hom}_{\mathcal C}(X,[A,B]).
+\]
+Prawy argument $A$ tensora jest tutaj ustalony;
+funktor $-\otimes A$ jest lewym sprzężonym
+funktora $[A,-]$. Przypisanie zmiennym obiektów
+rozszerzamy przez
+\[
+ \llbracket 1\rrbracket=I,\qquad
+ \llbracket A\otimes B\rrbracket
+ =\llbracket A\rrbracket\otimes\llbracket B\rrbracket,
+ \qquad
+ \llbracket A\multimap B\rrbracket
+ =[\llbracket A\rrbracket,\llbracket B\rrbracket].
+\]
+Kontekst interpretujemy jako tensor jego wystąpień,
+a kontekst pusty jako $I$. Wybieramy dla każdego
+multizbioru reprezentanta uporządkowanego i
+nawiasowanie; przy stosowaniu reguł wybieramy
+potrzebne izomorfizmy strukturalne. Nie utożsamiamy
+różnych permutacji identycznych wystąpień na poziomie
+morfizmów. Do poprawności w sensie istnienia
+morfizmu wystarcza możliwość dokonania takich wyborów.
+\end{definicja}
+
+\begin{stwierdzenie}[Ewaluacja i transpozycja]
+\label{prop:ncl-linear-imll-evaluation}
+Dla dowolnych obiektów $A,B$ istnieje morfizm
+$\mathrm{ev}_{A,B}:[A,B]\otimes A\to B$.
+Dla każdego morfizmu $f:X\otimes A\to B$
+istnieje dokładnie jeden morfizm
+$\widehat f:X\to[A,B]$ spełniający
+\[
+ f=\mathrm{ev}_{A,B}\circ
+ (\widehat f\otimes\operatorname{id}_A).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Morfizm ewaluacji jest obrazem odwrotnym
+$\operatorname{id}_{[A,B]}$ względem bijekcji
+dla $X=[A,B]$. Niech $\widehat f$ będzie obrazem
+$f$ względem bijekcji dla $X$.
+Naturalność bijekcji w $X$ oznacza, że obraz
+$\mathrm{ev}_{A,B}\circ(\widehat f\otimes
+\operatorname{id}_A)$ jest równy
+$\operatorname{id}_{[A,B]}\circ\widehat f=\widehat f$.
+Injektywność daje żądaną równość, a bijektywność
+daje jednoznaczność $\widehat f$.
+\end{proof}
+
+\begin{twierdzenie}[Poprawność IMLL]
+\label{thm:ncl-linear-imll-categorical-soundness}
+Jeśli sekwent $\Gamma\Rightarrow A$ ma dowód w IMLL,
+to dla każdego modelu i wartościowania zmiennych
+istnieje morfizm
+$\llbracket\Gamma\rrbracket\to\llbracket A\rrbracket$.
+\end{twierdzenie}
+\begin{proof}
+Dla czytelności zapisujemy obiekty odpowiadające
+formułom tymi samymi literami, a obiekty kontekstów
+literami $G,D$. Indukcję prowadzimy po drzewie dowodu.
+W identyczności wybieramy morfizm identycznościowy.
+Cięcie, dla morfizmów przesłanek $f:G\to A$
+i $g:D\otimes A\to B$, interpretujemy złożeniem
+\[
+ G\otimes D
+ \longrightarrow D\otimes G
+ \xrightarrow{\operatorname{id}_D\otimes f}
+ D\otimes A\xrightarrow{g}B,
+\]
+gdzie pierwsza strzałka jest symetrią.
+Regułę $1R$ interpretujemy przez $\operatorname{id}_I$,
+a $1L$ przez złożenie izomorfizmu
+$G\otimes I\to G$ z morfizmem przesłanki.
+Dla $\otimes R$ bierzemy tensor
+$f\otimes g:G\otimes D\to A\otimes B$.
+Dla $\otimes L$ używamy izomorfizmu
+$G\otimes(A\otimes B)\simeq(G\otimes A)\otimes B$
+i morfizmu przesłanki.
+Regułę $\multimap R$ interpretujemy przez
+transpozycję z poprzedniego stwierdzenia.
+
+Dla $\multimap L$ niech $f:G\to A$ oraz
+$g:D\otimes B\to C$ będą morfizmami przesłanek.
+Morfizmem wniosku jest złożenie
+\[
+\begin{aligned}
+ (G\otimes D)\otimes[A,B]
+ &\longrightarrow D\otimes([A,B]\otimes G)\\
+ &\xrightarrow{\operatorname{id}_D\otimes
+   (\operatorname{id}_{[A,B]}\otimes f)}
+ D\otimes([A,B]\otimes A)\\
+ &\xrightarrow{\operatorname{id}_D\otimes\mathrm{ev}_{A,B}}
+ D\otimes B\xrightarrow{g}C.
+\end{aligned}
+\]
+Pierwszą strzałkę konstruujemy z symetrii
+i łączności tensora. W każdym przypadku
+dodatkowe uporządkowanie i nawiasowanie
+reprezentantów kontekstów realizujemy
+izomorfizmami strukturalnymi.
+Konstrukcje obejmują wszystkie reguły,
+co kończy indukcję.
+\end{proof}
+
+\begin{przyklad}[Uporządkowany monoid z residuum jako model]
+\label{ex:ncl-linear-imll-posetal-model}
+Niech $(L,\le,\cdot,e,\to)$ będzie uporządkowanym
+przemiennym monoidem z residuum spełniającym
+\[
+ x\cdot a\le b\quad\Longleftrightarrow\quad
+ x\le a\to b.
+\]
+Traktujemy $L$ jako kategorię, w której istnieje
+dokładnie jeden morfizm $x\to y$ dla $x\le y$,
+a w przeciwnym przypadku nie ma morfizmu.
+Monotoniczność mnożenia zapewnia bifunktorialność,
+a prawa monoidu dają strukturę symetryczną
+monoidalną z jednostką $e$.
+Obiektem wewnętrznych morfizmów jest $[a,b]=a\to b$.
+Residuum daje bijekcje odpowiednich zbiorów morfizmów,
+które są jednocześnie puste albo jednoelementowe.
+Ich naturalność wynika z tego, że w kategorii
+porządkowej między ustalonymi obiektami istnieje
+co najwyżej jeden morfizm. Otrzymujemy zatem model
+monoidalnie domknięty.
+\end{przyklad}
+
+\begin{przyklad}[Przestrzenie wektorowe]
+\label{ex:ncl-linear-imll-vector-spaces}
+Dla ustalonego ciała $K$ kategoria przestrzeni
+wektorowych nad $K$ z mapami liniowymi jest
+symetryczna monoidalnie domknięta względem
+algebraicznego iloczynu tensorowego, jednostki $K$
+i przestrzeni $\operatorname{Hom}_K(A,B)$
+wszystkich map liniowych $A\to B$.
+Istotnie, mapa liniowa $f:X\otimes A\to B$
+wyznacza mapę liniową
+$\widehat f:X\to\operatorname{Hom}_K(A,B)$ przez
+$\widehat f(x)(a)=f(x\otimes a)$.
+Odwrotnie, dla mapy liniowej $g:X\to
+\operatorname{Hom}_K(A,B)$ przyporządkowanie
+$(x,a)\mapsto g(x)(a)$ jest dwuliniowe.
+Własność uniwersalna tensora wyznacza dokładnie
+jedną mapę liniową $X\otimes A\to B$ o tych
+wartościach na tensorach prostych.
+Obie konstrukcje są wzajemnie odwrotne;
+naturalność wynika z podstawienia map liniowych
+w argumenty. Ewaluacja ma postać $T\otimes a\mapsto T(a)$.
+\end{przyklad}
+
+\begin{stwierdzenie}[Brak naturalnego kopiowania wektorów]
+\label{prop:ncl-linear-imll-no-natural-copy}
+Niech $K$ będzie dowolnym ciałem. Każda transformacja naturalna
+$\delta:\operatorname{Id}\to(-\otimes-)\circ\Delta$
+w kategorii przestrzeni wektorowych nad $K$,
+gdzie $\Delta(V)=(V,V)$ i $\Delta(T)=(T,T)$,
+ma wszystkie składowe zerowe.
+\end{stwierdzenie}
+\begin{proof}
+Przestrzeń $K\otimes_K K$ jest jednowymiarowa
+z wektorem bazowym $1\otimes1$, więc istnieje
+$c\in K$ taki, że $\delta_K(1)=c(1\otimes1)$.
+Dla $v\in V$ naturalność względem mapy
+liniowej $f_v:K\to V$, $t\mapsto tv$ daje
+\[
+ \delta_V(v)=(f_v\otimes f_v)(\delta_K(1))
+             =c(v\otimes v).
+\]
+W przestrzeni $K^2$ wybierzmy bazę $e_1,e_2$.
+Z liniowości $\delta_{K^2}$ otrzymujemy
+\[
+ c(e_1\otimes e_2+e_2\otimes e_1)=0,
+\]
+porównując wartość w $e_1+e_2$ z sumą wartości
+w $e_1$ i $e_2$. Tensory $e_i\otimes e_j$
+tworzą bazę $K^2\otimes_K K^2$, więc współczynnik
+przy $e_1\otimes e_2$ musi być zerem, czyli $c=0$.
+Wynika stąd $\delta_V(v)=0$ dla wszystkich
+$V$ i $v$. Argument działa również w charakterystyce
+dwa i nie wymaga dodatkowego założenia o ciele.
+\end{proof}
+
+Wniosek o braku naturalnego kopiowania nie jest
+twierdzeniem o braku jakichkolwiek map $V\to V\otimes V$.
+Dotyczy naturalności względem wszystkich map liniowych.
+Sam model przestrzeni wektorowych nie wystarcza też
+do wykazania niedowodliwości sekwentu w semantyce
+rozumianej jedynie jako istnienie morfizmu, gdyż między
+dowolnymi dwiema przestrzeniami istnieje mapa zerowa.
+Do pełności potrzebna jest odpowiednio bogata klasa
+modeli lub model syntaktyczny.
+
+\subsection{Pełność semantyki w sensie istnienia morfizmu}
+
+\begin{lemat}[Pakowanie kontekstu]
+\label{lem:ncl-linear-imll-context-packing}
+Dla kontekstu $\Gamma$ niech $T(\Gamma)$ oznacza
+formułę otrzymaną przez połączenie jego wystąpień
+tensorem, w ustalonej kolejności i nawiasowaniu,
+przy czym $T(\varepsilon)=1$. Wówczas
+$\Gamma\Rightarrow B$ jest dowodliwy wtedy i tylko
+wtedy, gdy dowodliwy jest $T(\Gamma)\Rightarrow B$.
+\end{lemat}
+\begin{proof}
+Dla kontekstu niepustego stosujemy regułę $\otimes L$
+kolejno od wewnętrznych węzłów wybranego drzewa
+nawiasowania, uzyskując pojedynczą formułę.
+Dla kontekstu pustego stosujemy $1L$.
+W przeciwnym kierunku budujemy dowód
+$\Gamma\Rightarrow T(\Gamma)$: dla każdego
+wystąpienia mamy identyczność, a w każdym
+węźle drzewa stosujemy $\otimes R$ do
+dwóch rozłącznych podmultizbiorów wystąpień.
+Dla kontekstu pustego stosujemy $1R$.
+Cięcie z $T(\Gamma)\Rightarrow B$ daje
+$\Gamma\Rightarrow B$.
+\end{proof}
+
+\begin{lemat}[Syntaktyczna residuacja]
+\label{lem:ncl-linear-imll-residuation}
+W rachunku IMLL dowodliwość $X\otimes A\Rightarrow B$
+jest równoważna dowodliwości $X\Rightarrow A\multimap B$.
+\end{lemat}
+\begin{proof}
+Na mocy pakowania kontekstu pierwsza dowodliwość
+jest równoważna dowodliwości $X,A\Rightarrow B$.
+Reguła $\multimap R$ daje stąd drugą.
+Odwrotnie, z identyczności dla $A,B$ i reguły
+$\multimap L$ otrzymujemy
+$A,A\multimap B\Rightarrow B$.
+Cięcie z $X\Rightarrow A\multimap B$ daje
+$X,A\Rightarrow B$; reguła $\otimes L$ kończy dowód.
+\end{proof}
+
+\begin{twierdzenie}[Model syntaktyczny IMLL]
+\label{thm:ncl-linear-imll-syntactic-model}
+Niech $A\preceq B$ oznacza dowodliwość
+$A\Rightarrow B$ w IMLL i niech
+$A\sim B$ oznacza $A\preceq B$ oraz $B\preceq A$.
+Na zbiorze klas $L$ istnieje struktura
+uporządkowanego przemiennego monoidu z residuum,
+określona przez
+\[
+ [A]\le[B]\Longleftrightarrow A\preceq B,\qquad
+ [A]\cdot[B]=[A\otimes B],\qquad
+ e=[1],\qquad [A]\to[B]=[A\multimap B].
+\]
+\end{twierdzenie}
+\begin{proof}
+Identyczność i cięcie zapewniają zwrotność
+i przechodniość $\preceq$. Stąd $\sim$ jest
+relacją równoważności, a porządek na klasach
+jest dobrze określony i antysymetryczny.
+
+Jeśli $A\preceq A'$ oraz $B\preceq B'$,
+reguły $\otimes R$ i $\otimes L$ dają
+$A\otimes B\preceq A'\otimes B'$.
+Zatem tensor jest monotoniczny i dobrze określony
+na klasach. Jeśli $A'\preceq A$ oraz $B\preceq B'$,
+stosujemy $\multimap L$ do tych dwóch sekwentów,
+uzyskując $A',A\multimap B\Rightarrow B'$.
+Reguła $\multimap R$ daje
+$A\multimap B\preceq A'\multimap B'$.
+Wynika stąd antymonotoniczność w pierwszym
+argumencie, monotoniczność w drugim i dobre
+określenie residuum na klasach.
+
+Każde z wyrażeń $(A\otimes B)\otimes C$ oraz
+$A\otimes(B\otimes C)$ jest dowodliwe z kontekstu
+$A,B,C$ przez identyczności i dwukrotne użycie
+$\otimes R$. Pakowanie kontekstu na oba sposoby
+daje wzajemną dowodliwość tych wyrażeń.
+Analogicznie z kontekstu $A,B$ otrzymujemy
+$A\otimes B$ i $B\otimes A$, a następnie
+ich wzajemną dowodliwość. To dowodzi łączności
+i przemienności na klasach.
+Z $A\Rightarrow A$ przez $1L$ i $\otimes L$
+otrzymujemy $A\otimes1\Rightarrow A$.
+Z identyczności i $1R$ przez $\otimes R$
+otrzymujemy $A\Rightarrow A\otimes1$.
+Zatem $[1]$ jest jednostką.
+Wreszcie Lemat~\ref{lem:ncl-linear-imll-residuation}
+daje warunek residuacji na klasach.
+\end{proof}
+
+\begin{twierdzenie}[Pełność semantyki kategorialnej IMLL]
+\label{thm:ncl-linear-imll-categorical-completeness}
+Sekwent $\Gamma\Rightarrow B$ jest dowodliwy
+w IMLL wtedy i tylko wtedy, gdy przy każdym
+wartościowaniu w każdej lokalnie małej kategorii
+symetrycznej monoidalnie domkniętej istnieje morfizm
+$\llbracket\Gamma\rrbracket\to\llbracket B\rrbracket$.
+Wystarczy rozważać kategorie porządkowe wyznaczone
+przez uporządkowane przemienne monoidy z residuum.
+\end{twierdzenie}
+\begin{proof}
+Kierunek od lewej do prawej wynika z
+Twierdzenia~\ref{thm:ncl-linear-imll-categorical-soundness}.
+Odwrotnie, model syntaktyczny z poprzedniego
+twierdzenia jest kategorią monoidalnie domkniętą
+na mocy konstrukcji z
+Przykładu~\ref{ex:ncl-linear-imll-posetal-model}.
+W wartościowaniu kanonicznym $p\mapsto[p]$
+indukcja po budowie formuły daje
+$\llbracket A\rrbracket=[A]$.
+Interpretacja kontekstu jest klasą $[T(\Gamma)]$.
+Istnienie morfizmu w tej kategorii oznacza
+$[T(\Gamma)]\le[B]$, czyli dowodliwość
+$T(\Gamma)\Rightarrow B$. Pakowanie kontekstu
+daje żądany sekwent.
+\end{proof}
+
+Twierdzenie dotyczy istnienia dowodu, nie równości
+dwóch dowodów jako morfizmów. Model porządkowy
+utożsamia wszystkie dowody o tych samych końcach,
+więc nie jest twierdzeniem o wolnej kategorii
+symetrycznej monoidalnie domkniętej.
+
+\section{Kategorie gwiazdkowo-autonomiczne}
+
+\begin{definicja}[Obiekt dualizujący]
+\label{def:ncl-linear-dualizing-object}
+Niech $\mathcal C$ będzie kategorią symetryczną
+monoidalnie domkniętą, a $D$ jej obiektem.
+Oznaczmy $A^\perp=[A,D]$. Z ewaluacji i symetrii
+tensora otrzymujemy mapę
+$A\otimes[A,D]\to D$, której transpozycją jest
+kanoniczny morfizm
+\[
+ d_A:A\longrightarrow[[A,D],D].
+\]
+Obiekt $D$ nazywamy dualizującym, jeśli $d_A$
+jest izomorfizmem dla każdego $A$.
+Kategorię wyposażoną w taki obiekt nazywamy
+kategorią gwiazdkowo-autonomiczną.
+\end{definicja}
+
+\begin{stwierdzenie}[Alternatywa multiplikatywna]
+\label{prop:ncl-linear-star-autonomous-par}
+W kategorii gwiazdkowo-autonomicznej definiujemy
+\[
+ A\bindnasrepma B=(A^\perp\otimes B^\perp)^\perp .
+\]
+Istnieją naturalne izomorfizmy
+\[
+ A^\perp\bindnasrepma B\simeq[A,B],
+ \qquad I^\perp\simeq D.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Z domknięcia monoidalnego i łączności tensora
+wynika naturalny izomorfizm
+$[U\otimes V,D]\simeq[U,[V,D]]$:
+dla każdego $X$ stosujemy kolejno bijekcje
+\[
+\begin{aligned}
+ \operatorname{Hom}(X,[U\otimes V,D])
+ &\simeq\operatorname{Hom}(X\otimes(U\otimes V),D)\\
+ &\simeq\operatorname{Hom}((X\otimes U)\otimes V,D)\\
+ &\simeq\operatorname{Hom}(X,[U,[V,D]]).
+\end{aligned}
+\]
+Naturalność w $X$ daje izomorfizm obiektów
+przez lemat Yonedy. Dlatego
+$A^\perp\bindnasrepma B
+=[A^{\perp\perp}\otimes B^\perp,D]
+\simeq[A,B^{\perp\perp}]\simeq[A,B]$,
+gdzie użyliśmy izomorfizmów dualizujących.
+Podobnie $\operatorname{Hom}(X,[I,D])
+\simeq\operatorname{Hom}(X\otimes I,D)
+\simeq\operatorname{Hom}(X,D)$ naturalnie w $X$,
+co daje $I^\perp\simeq D$.
+\end{proof}
+
+\begin{przyklad}[Skończenie wymiarowe przestrzenie wektorowe]
+\label{ex:ncl-linear-star-autonomous-fdvec}
+W kategorii skończenie wymiarowych przestrzeni
+wektorowych nad $K$ obiektem dualizującym jest $K$.
+Rzeczywiście, $[V,K]=V^*$ jest przestrzenią
+wszystkich funkcjonałów liniowych na $V$, a $d_V(v)$ jest
+funkcjonałem $\varphi\mapsto\varphi(v)$ na $V^*$.
+Jest to mapa liniowa i injektywna, ponieważ
+dla każdego niezerowego $v$ można rozszerzyć
+$\{v\}$ do bazy i skonstruować funkcjonał
+o wartości $1$ w $v$. Przestrzenie $V,V^{**}$
+mają ten sam skończony wymiar, zatem $d_V$
+jest także surjektywna. Naturalność wynika
+z równości $(d_W\circ f)(v)(\psi)
+=\psi(f(v))=(f^{**}\circ d_V)(v)(\psi)$.
+\end{przyklad}
+
+Obiekt dualizujący odpowiada stałej $\bot$,
+natomiast $I$ odpowiada stałej $1$.
+Konstrukcja nie zakłada ich izomorficzności.
+Pełna interpretacja dowodów klasycznej logiki
+liniowej oraz interpretacja eksponentów wymagają
+dodatkowej analizy struktury modelu.
+
+\subsection{Interpretacja sekwentów klasycznych}
+
+\begin{definicja}[Interpretacja jednostronna]
+\label{def:ncl-linear-classical-categorical-sequent}
+W kategorii gwiazdkowo-autonomicznej interpretujemy
+negację przez $A^\perp=[A,D]$, stałe $1,\bot$
+przez $I,D$ oraz spójniki multiplikatywne przez
+tensor i alternatywę z
+Stwierdzenia~\ref{prop:ncl-linear-star-autonomous-par}.
+Sekwent $\vdash A_1,\ldots,A_n$ jest prawdziwy,
+jeżeli istnieje morfizm
+\[
+ A_1^\perp\otimes\cdots\otimes A_n^\perp\longrightarrow D.
+\]
+Dla pustego kontekstu dziedziną jest $I$.
+Pomijamy nawiasowanie i jawne wypisywanie izomorfizmów
+strukturalnych; wszystkie zmiany kolejności realizujemy
+przez symetrię.
+\end{definicja}
+
+\begin{twierdzenie}[Poprawność kategorialna MLL]
+\label{thm:ncl-linear-mll-categorical-soundness}
+Każdy sekwent dowodliwy w MLL jest prawdziwy
+w każdej kategorii gwiazdkowo-autonomicznej
+przy dowolnym przypisaniu obiektów zmiennym.
+\end{twierdzenie}
+\begin{proof}
+Dzięki eliminacji cięcia wystarczy interpretować
+dowody bez cięcia. W poniższych konstrukcjach
+$G$ i $E$ oznaczają tensory negacji formuł
+odpowiednich kontekstów.
+Aksjomat $\vdash A,A^\perp$ interpretujemy przez
+ewaluację $A^\perp\otimes A\to D$,
+używając $A^{\perp\perp}\simeq A$.
+Aksjomat $\vdash1$ interpretujemy przez
+izomorfizm $I^\perp\simeq D$.
+Reguła $\bot$ przechodzi na dołączenie
+czynnika $D^\perp\simeq I$, gdyż
+$D\simeq I^\perp$ i podwójna negacja jest
+izomorficzna z identycznością.
+
+Dla reguły $\bindnasrepma$ morfizm przesłanki
+$G\otimes A^\perp\otimes B^\perp\to D$
+jest zarazem, po zastosowaniu izomorfizmu
+$(A\bindnasrepma B)^\perp\simeq
+A^\perp\otimes B^\perp$, morfizmem wniosku.
+Dla reguły $\otimes$ morfizmy przesłanek
+$G\otimes A^\perp\to D$ oraz
+$E\otimes B^\perp\to D$ transponujemy do
+$G\to A^{\perp\perp}\simeq A$ oraz
+$E\to B^{\perp\perp}\simeq B$.
+Tensor tych morfizmów daje $G\otimes E\to A\otimes B$.
+Składamy tensor tego ostatniego morfizmu
+z identycznością na $(A\otimes B)^\perp$
+z ewaluacją, po zastosowaniu symetrii:
+\[
+ G\otimes E\otimes(A\otimes B)^\perp
+ \longrightarrow (A\otimes B)\otimes(A\otimes B)^\perp
+ \longrightarrow D.
+\]
+Jest to morfizm interpretujący wniosek reguły.
+Wszystkie reguły bez cięcia zachowują zatem
+prawdziwość sekwentu.
+\end{proof}
+
+\section{Semantyka eksponentów i komonady}
+
+Rozważmy kategorię symetryczną monoidalną
+$\mathcal C$ oraz kategorię kartezjańską
+$\mathcal E$ (z produktami skończonymi).
+Poniższa konstrukcja jest standardowym źródłem
+modeli logiki liniowej z eksponentami.
+
+\begin{definicja}[Sprzężenie liniowo-nieliniowe]
+\label{def:ncl-linear-lnl-adjunction}
+Zakładamy sprzężenie $F:\mathcal E\rightleftarrows
+\mathcal C:G$, gdzie $F$ jest lewym sprzężonym
+i silnym funktorem symetrycznym monoidalnym.
+Struktura monoidalna $\mathcal E$ jest kartezjańska.
+Mamy naturalne izomorfizmy
+\[
+ F(X\times Y)\simeq FX\otimes FY,\qquad
+ F(1_{\mathcal E})\simeq I.
+\]
+Jednostkę i kojednostkę sprzężenia oznaczamy
+odpowiednio przez $\eta:\operatorname{Id}\to GF$
+i $\epsilon:FG\to\operatorname{Id}$.
+\end{definicja}
+
+\begin{stwierdzenie}[Komonada eksponentu]
+\label{prop:ncl-linear-lnl-comonad}
+Funktor $!=FG$ wraz z kojednostką $\epsilon$
+i komultiplikacją $\delta_A=F\eta_{GA}$ jest
+komonadą na $\mathcal C$.
+\end{stwierdzenie}
+\begin{proof}
+Komultiplikacja ma typ
+$FGA\to FG FGA=!!A$. Naturalność wynika
+z naturalności jednostki sprzężenia.
+Pierwsze prawo kojednostki
+$\epsilon_{!A}\delta_A=\operatorname{id}_{!A}$
+jest identycznością trójkątną
+$\epsilon_{FGA}F\eta_{GA}=\operatorname{id}_{FGA}$.
+Drugie prawo, $!\epsilon_A\delta_A=\operatorname{id}_{!A}$,
+wynika z zastosowania $F$ do identyczności
+$G\epsilon_A\eta_{GA}=\operatorname{id}_{GA}$.
+Dla kołączności stosujemy naturalność $\eta$
+względem morfizmu $\eta_{GA}:GA\to GFGA$:
+\[
+ GF(\eta_{GA})\eta_{GA}
+ =\eta_{GFGA}\eta_{GA}.
+\]
+Po zastosowaniu $F$ otrzymujemy
+$!\delta_A\delta_A=\delta_{!A}\delta_A$.
+\end{proof}
+
+\begin{stwierdzenie}[Kopiowanie i usuwanie zasobów]
+\label{prop:ncl-linear-lnl-comonoids}
+Każdy obiekt $!A$ ma naturalną strukturę
+przemiennego komonoidu z morfizmami
+\[
+ c_A:!A\to!A\otimes!A,\qquad w_A:!A\to I.
+\]
+Są one obrazami przez $F$ przekątnej
+$GA\to GA\times GA$ i jedynego morfizmu
+$GA\to1_{\mathcal E}$, po uwzględnieniu
+izomorfizmów monoidalnych.
+\end{stwierdzenie}
+\begin{proof}
+W kategorii kartezjańskiej przekątna jest
+kołączna, ponieważ oba złożenia do produktu
+trzech kopii obiektu mają wszystkie trzy
+projekcje równe identyczności.
+Jest przemienna, bo zamiana dwóch czynników
+nie zmienia pary identyczności. Obie
+identyczności kojednostki wynikają z tego,
+że po usunięciu jednego czynnika pozostaje
+identyczność. Silny funktor monoidalny
+przenosi te równości na odpowiednie diagramy
+w $\mathcal C$; warunki koherencji zapewniają
+zgodność z łącznością i jednostką tensora.
+Naturalność $c_A,w_A$ wynika z naturalności
+przekątnej i jedynego morfizmu do obiektu końcowego.
+\end{proof}
+
+\begin{stwierdzenie}[Interpretacja promocji]
+\label{prop:ncl-linear-lnl-promotion}
+Dla dowolnego morfizmu
+$f:!A_1\otimes\cdots\otimes!A_n\to B$
+istnieje morfizm
+$f^\sharp:!A_1\otimes\cdots\otimes!A_n\to!B$
+spełniający $\epsilon_B f^\sharp=f$.
+Dopuszczamy $n=0$, kiedy dziedziną jest $I$.
+\end{stwierdzenie}
+\begin{proof}
+Niech $X=GA_1\times\cdots\times GA_n$
+w $\mathcal E$. Dla $n=0$ wybieramy
+$X=1_{\mathcal E}$. Struktura monoidalna $F$
+daje izomorfizm $u:FX\to!A_1\otimes\cdots\otimes!A_n$.
+Przez sprzężenie $fu:FX\to B$
+ma transpozycję $g:X\to GB$, spełniającą
+$\epsilon_B Fg=fu$.
+Definiujemy $f^\sharp=Fg\,u^{-1}$.
+Wówczas $\epsilon_B f^\sharp=fu\,u^{-1}=f$.
+\end{proof}
+
+Kojednostka, komonoid i promocja wyjaśniają
+odpowiednio możliwość użycia zasobu $!A$,
+jego powielania lub usuwania oraz wprowadzania
+eksponentu z kontekstu złożonego wyłącznie
+z zasobów tego rodzaju. W modelu klasycznym
+definiuje się ponadto $?A=(!(A^\perp))^\perp$.
+Nie wynika stąd, że dowolna komonada na dowolnej
+kategorii daje model logiki liniowej; potrzebna
+jest zgodność z tensorem i regułami strukturalnymi.
+
+\begin{przyklad}[Wolna przestrzeń wektorowa]
+\label{ex:ncl-linear-lnl-free-vector}
+Niech $\mathcal E$ będzie kategorią zbiorów,
+a $\mathcal C$ kategorią wszystkich przestrzeni
+wektorowych nad ustalonym ciałem $K$.
+Funktor $F$ przypisuje zbiorowi wolną przestrzeń
+wektorową o tym zbiorze jako bazie, zaś $G$
+zapomina strukturę liniową. Własność uniwersalna
+wolnej przestrzeni daje sprzężenie.
+Izomorfizm $F(X\times Y)\to FX\otimes FY$
+przypisuje wektorowi bazowemu $[x,y]$
+tensor $[x]\otimes[y]$; jest izomorfizmem,
+bo tensory wektorów bazowych tworzą bazę.
+Analogicznie $F$ jednoelementowego zbioru
+jest izomorficzne z $K$.
+Łączność, symetria i jednostkowość tych
+izomorfizmów sprawdza się na wektorach bazowych,
+na których wszystkie odpowiednie złożenia
+mają te same wartości.
+Dla wektora $v\in A$ odpowiadający mu symbol
+bazowy $[v]\in!A$ spełnia
+\[
+ \epsilon_A([v])=v,\qquad
+ c_A([v])=[v]\otimes[v],\qquad w_A([v])=1,
+ \qquad \delta_A([v])=[[v]].
+\]
+Mapy te przedłużamy liniowo z bazy.
+Nie oznacza to istnienia naturalnej liniowej
+mapy $v\mapsto v\otimes v$ na $A$;
+kopiujemy symbole bazowe w innej przestrzeni.
+Przykład dotyczy intuicjonistycznej struktury
+eksponentu, nie zakłada dualizującego obiektu
+w kategorii wszystkich przestrzeni wektorowych.
+\end{przyklad}
+
+\section{Eliminacja cięcia w pełnej logice liniowej}
+
+Przez pełny rachunek zdaniowy rozumiemy tutaj MALL
+z czterema regułami eksponentów z
+Definicji~\ref{def:ncl-linear-exponential-rules},
+bez reguły mieszania. W dowodzie eliminacji cięcia
+kontrakcję obsługujemy przez jednoczesne zastępowanie
+wielu wyróżnionych wystąpień.
+
+\begin{twierdzenie}[Eliminacja cięcia z eksponentami]
+\label{thm:ncl-linear-full-cut-elimination}
+Jeżeli sekwent ma dowód w pełnym rachunku zdaniowym
+logiki liniowej, to ma dowód bez cięcia.
+\end{twierdzenie}
+\begin{proof}
+Niech $r(A)$ oznacza liczbę wszystkich wystąpień
+symboli w formule $A$ (literałów, stałych, spójników
+binarnych i eksponentów). Negacja zachowuje tę liczbę.
+Dowodzimy dopuszczalności cięcia na dwóch dowodach
+bez cięcia przez indukcję względem rangi $r(A)$
+formuły cięcia, a dla ustalonej rangi przez indukcję
+względem sumy wysokości obu dowodów.
+
+\smallskip
+\noindent\textit{Lemat pomocniczy dla promocji.}
+Przyjmijmy, że cięcia niższej rangi są dopuszczalne
+i mamy dowód bez cięcia $\vdash K,B$, gdzie $K$
+składa się wyłącznie z formuł rozpoczynających się
+od $?$.
+Niech $D$ będzie dowodem bez cięcia sekwentu
+$\vdash\Delta$ z dowolną liczbą wyróżnionych wystąpień
+$?(B^\perp)$. Przez $\Delta'$ oznaczmy multizbiór
+pozostałych wystąpień. Wówczas istnieje dowód
+bez cięcia $\vdash K,\Delta'$. Wykorzystamy
+wyłącznie dopuszczalność cięć rangi mniejszej
+od $r(!B)$.
+
+Dowodzimy tego przez indukcję względem wysokości $D$.
+Gdy brak wyróżnionych wystąpień, dodajemy do $D$
+kolejno wszystkie formuły $K$ przez osłabianie
+dla $?$; obejmuje to również przypadek $K$ pustego.
+Gdy występuje wyróżnienie i ostatnim krokiem
+jest aksjomat, może to być wyłącznie aksjomat
+$\top$ (aksjomat atomowy oraz $1$ nie zawierają
+wyróżnionych formuł). Po usunięciu wyróżnień
+$\top$ nadal należy do kontekstu, więc żądany
+sekwent jest instancją tego samego aksjomatu.
+
+Jeżeli formuła główna ostatniej reguły nie jest
+wyróżniona, przenosimy wyróżnienia na odpowiadające
+im wystąpienia w przesłankach. W szczególności
+dla kontrakcji niewyróżnionego wystąpienia
+żadna z jego dwóch kopii nie jest wyróżniona.
+Dla reguły z jedną przesłanką stosujemy hipotezę
+indukcyjną i odtwarzamy regułę. W przypadku promocji
+jest to legalne, ponieważ wszystkie nowo dodane
+formuły $K$ zaczynają się od $?$. Dla $\mathbin{\&}$
+przenosimy wyróżnienia na obie kopie kontekstu,
+otrzymujemy w obu przesłankach ten sam dodatkowy
+kontekst $K$ i ponownie stosujemy regułę.
+Dla $\otimes$ rozdzielamy wyróżnienia między
+przesłanki zgodnie z rozdziałem kontekstu.
+Indukcja daje każdej przesłance jedną kopię $K$,
+także gdy w danej przesłance nie ma wyróżnień.
+Po regule $\otimes$ mamy dwie kopie $K$;
+dla każdej formuły występującej w $K$ stosujemy
+kontrakcję tyle razy, ile wynosi jej krotność w $K$.
+Jeżeli ta formuła występuje także w pozostałym
+kontekście, jego krotność zachowujemy. Pozostaje
+jedna kopia całego multizbioru $K$.
+
+Jeżeli formuła główna jest wyróżniona, ostatnią
+regułą może być tylko osłabianie, kontrakcja
+lub derelikcja dla $?(B^\perp)$.
+W przypadku osłabiania usuwamy to wystąpienie
+i stosujemy hipotezę indukcyjną do przesłanki
+z pozostałymi wyróżnieniami.
+W przypadku kontrakcji wyróżniamy obie kopie
+w przesłance i również stosujemy hipotezę
+indukcyjną. Liczba wyróżnień może wzrosnąć,
+ale wysokość dowodu maleje.
+W przypadku derelikcji pozostawiamy
+wprowadzane wystąpienie $B^\perp$ niewyróżnione
+i stosujemy indukcję do pozostałych wyróżnień.
+Otrzymujemy dowód bez cięcia
+$\vdash K,\Delta',B^\perp$.
+Cięcie z danym dowodem $\vdash K,B$ ma niższą
+rangę, więc jest dopuszczalne przez główną
+hipotezę indukcyjną. Daje $\vdash K,K,\Delta'$.
+Kontrakcja formuł $K$ daje żądany wniosek.
+To kończy indukcję pomocniczą.
+
+\smallskip
+\noindent\textit{Dopuszczalność pojedynczego cięcia.}
+Niech dane będą dowody bez cięcia
+$\vdash\Gamma,A$ i $\vdash\Delta,A^\perp$
+z wyróżnionymi wystąpieniami formuł cięcia.
+Aksjomat atomowy zawierający wyróżnione
+wystąpienie rozpatrujemy jak dla MLL.
+Aksjomat $\top$, w którym wyróżnione
+wystąpienie jest kontekstowe, daje wniosek
+cięcia będący również aksjomatem $\top$.
+
+Jeżeli wyróżnione wystąpienie $!B$ jest
+wprowadzane w ostatnim kroku promocji,
+jego dowód kończy się
+\[
+ \dfrac{\vdash K,B}{\vdash K,!B}\ (\mathrm{prom}).
+\]
+Drugi dowód ma wyróżnione wystąpienie
+$?(B^\perp)$. Stosujemy lemat pomocniczy,
+wyróżniając w nim to jedno wystąpienie.
+Otrzymujemy dokładnie wniosek cięcia.
+Wszystkie użyte w lemacie cięcia mają rangę
+ściśle mniejszą od $r(!B)$, więc argument
+nie odwołuje się do dopuszczalności cięć
+aktualnej rangi. Symetrycznie rozpatrujemy
+przypadek promocji w drugim dowodzie.
+
+Dla pozostałych przypadków przesuwamy cięcie
+przez ostatnią regułę, o ile wyróżnione wystąpienie
+jest kontekstowe. Dla reguł MALL postępujemy
+jak w dowodzie
+Twierdzenia~\ref{thm:ncl-linear-mall-cut-elimination}.
+Dla derelikcji, osłabiania i kontrakcji, których
+formuła główna nie jest wyróżniona,
+przesuwamy cięcie na jedyną przesłankę
+i odtwarzamy regułę dotyczącą niewyróżnionych
+wystąpień. Suma wysokości maleje.
+Pozostaje ustalić legalność tego kroku
+dla promocji z kontekstową formułą cięcia.
+W takim wypadku formuła cięcia zaczyna się od $?$,
+a jej negacja w drugim dowodzie od $!$.
+Nie przesuwamy cięcia przez tę promocję:
+jeżeli drugi dowód kończy się promocją główną,
+stosujemy lemat pomocniczy. W przeciwnym razie
+wyróżnione wystąpienie $!$ w drugim dowodzie
+jest kontekstowe i możemy przesunąć cięcie
+przez jego ostatnią regułę. Reguła ta nie może
+być promocją z kontekstowym $!$, bo warunek
+promocji tego zabrania. Jeśli jest aksjomatem
+$\top$, stosujemy przypadek już rozpatrzony.
+Także w tej sytuacji suma wysokości maleje.
+
+Gdy obie formuły cięcia są główne, pary
+spójników multiplikatywnych i addytywnych
+oraz jednostek redukujemy tak jak w MALL.
+W parach eksponentów jedna z formuł zaczyna
+się od $!$ i musiała być wprowadzona promocją,
+co zostało objęte lematem pomocniczym.
+Nie istnieją inne pary głównych formuł cięcia.
+Wyczerpuje to przypadki indukcji.
+
+\smallskip
+\noindent\textit{Usunięcie wszystkich cięć.}
+Indukujemy względem wysokości dowolnego dowodu.
+Zastępujemy dowody przesłanek ostatniej reguły
+dowodami bez cięcia. Dla reguły innej niż cięcie
+odtwarzamy ją; dla cięcia stosujemy udowodnioną
+dopuszczalność pojedynczego cięcia.
+\end{proof}
+
+\begin{wniosek}[Niesprzeczność w sensie pustego sekwentu]
+\label{cor:ncl-linear-full-empty-sequent}
+Pusty sekwent nie jest dowodliwy w pełnej zdaniowej
+logice liniowej.
+\end{wniosek}
+\begin{proof}
+Każdy aksjomat i każda reguła inna niż cięcie
+ma niepusty wniosek. Po eliminacji cięcia
+pusty sekwent nie może więc być korzeniem dowodu.
+\end{proof}
+
+Eliminacja cięcia nie daje tutaj automatycznie
+rozstrzygalności: wsteczna kontrakcja pozwala
+zwiększać krotność wystąpień bez ustalonego
+ograniczenia.
+
+
+\subsection{Poprawność pełnej semantyki klasycznej}
+
+\begin{twierdzenie}[Poprawność rachunku z addytywami i eksponentami]
+\label{thm:ncl-linear-full-categorical-soundness}
+Niech $\mathcal C$ będzie kategorią gwiazdkowo-autonomiczną
+z produktami i koproduktami skończonymi, wyposażoną
+w sprzężenie liniowo-nieliniowe z
+Definicji~\ref{def:ncl-linear-lnl-adjunction}.
+Interpretujemy $A\mathbin{\&}B$ jako produkt,
+$A\oplus B$ jako koprodukt, $\top$ jako obiekt
+końcowy, $0$ jako obiekt początkowy, $!A$ jako
+$FGA$ oraz $?A$ jako $(!(A^\perp))^\perp$.
+Wówczas każdy dowodliwy sekwent pełnej klasycznej
+logiki liniowej jest prawdziwy w sensie
+Definicji~\ref{def:ncl-linear-classical-categorical-sequent}.
+\end{twierdzenie}
+\begin{proof}
+Kontrawariantny funktor $A\mapsto A^\perp$
+jest równoważnością z kategorią przeciwną,
+ponieważ kanoniczna podwójna negacja jest
+naturalnym izomorfizmem z identycznością.
+Przekształca więc produkty w koprodukty,
+koprodukty w produkty, obiekt końcowy w początkowy
+i początkowy w końcowy. Przykładowo morfizmy
+z $(A\mathbin{\&}B)^\perp$ do $X$ odpowiadają
+morfizmom z $X^\perp$ do produktu $A\mathbin{\&}B$,
+czyli parom morfizmów do $A,B$, a przez negację
+parom morfizmów z $A^\perp,B^\perp$ do $X$.
+Daje to własność uniwersalną koproduktu.
+Wszystkie prawa negacji dla języka rachunku
+są więc spełnione z dokładnością do izomorfizmu,
+w tym $(?A)^\perp\simeq !(A^\perp)$
+oraz $(!A)^\perp\simeq ?(A^\perp)$.
+
+Na mocy eliminacji cięcia
+(Twierdzenie~\ref{thm:ncl-linear-full-cut-elimination})
+wystarczy indukować względem dowodu bez cięcia.
+Reguły MLL interpretujemy dokładnie jak w
+Twierdzeniu~\ref{thm:ncl-linear-mll-categorical-soundness}.
+Oznaczmy przez $G_0$ tensor negacji formuł kontekstu.
+
+Dla reguły $\mathbin{\&}$ dane są dwa morfizmy
+$G_0\otimes A^\perp\to D$ i
+$G_0\otimes B^\perp\to D$.
+Funktor $G_0\otimes-$ jest lewym sprzężonym,
+przez domknięcie i symetrię, a więc zachowuje
+koprodukty. Wobec tego oba morfizmy wyznaczają
+morfizm
+\[
+ G_0\otimes(A^\perp\oplus B^\perp)\to D,
+\]
+który jest interpretacją wniosku.
+Dla $\oplus_i$ morfizm przesłanki
+$G_0\otimes A_i^\perp\to D$ składamy z tensorem
+identyczności na $G_0$ i odpowiedniej projekcji
+$A_1^\perp\mathbin{\&}A_2^\perp\to A_i^\perp$.
+W przypadku aksjomatu $\top$ dziedzina
+$G_0\otimes 0$ jest obiektem początkowym
+(gdyż ten sam lewy sprzężony zachowuje pusty
+koprodukt), zatem istnieje wymagany morfizm do $D$.
+
+Dla derelikcji, osłabiania i kontrakcji morfizmy
+przesłanek mają odpowiednio postać
+\[
+ G_0\otimes A^\perp\to D,\qquad
+ G_0\to D,\qquad
+ G_0\otimes!(A^\perp)\otimes!(A^\perp)\to D.
+\]
+Prekomponujemy je odpowiednio z tensorem
+identyczności na $G_0$ i morfizmu
+$\epsilon_{A^\perp}$, $w_{A^\perp}$ lub
+$c_{A^\perp}$. W przypadku osłabiania dodatkowo
+używamy izomorfizmu $G_0\otimes I\simeq G_0$.
+We wszystkich przypadkach uzyskujemy morfizm
+$G_0\otimes!(A^\perp)\to D$, interpretujący
+wniosek z wystąpieniem $?A$.
+
+Dla promocji kontekst $?A_1,\ldots,?A_n$
+interpretowany przez negacje ma tensor
+$K=!(A_1^\perp)\otimes\cdots\otimes!(A_n^\perp)$.
+Morfizm przesłanki $K\otimes B^\perp\to D$
+transponujemy do $K\to B^{\perp\perp}\simeq B$.
+Stwierdzenie~\ref{prop:ncl-linear-lnl-promotion}
+daje morfizm $K\to!B$. Składając jego tensor
+z identycznością na $(!B)^\perp$ z ewaluacją
+(po symetrii), otrzymujemy
+$K\otimes(!B)^\perp\to D$, interpretujący
+wniosek promocji. Wyczerpaliśmy reguły rachunku.
+\end{proof}
+
+Nie twierdzimy, że sama prawdziwość w jednym takim
+modelu implikuje dowodliwość. Powyższy wynik
+jest twierdzeniem o poprawności; pełność
+klasycznej semantyki z eksponentami i równość
+interpretacji dowodów wymagają odrębnych twierdzeń.
+
+\section{Sieci dowodowe we fragmencie multiplikatywnym}
+
+Ograniczamy się do MLL bez jednostek i cięć.
+Wystąpienia formuł rozróżniamy nawet wtedy,
+gdy mają identyczne etykiety.
+
+\begin{definicja}[Struktura dowodowa i przełączenie]
+\label{def:ncl-linear-proof-net-switching}
+Dla sekwentu złożonego z formuł bez jednostek
+rozważamy las ich drzew składniowych.
+Wierzchołkami są wszystkie wystąpienia podformuł,
+a krawędziami połączenia spójników z argumentami.
+Dołączamy doskonałe skojarzenie liści, łączące
+każde wystąpienie $p$ z wystąpieniem $p^\perp$.
+Każdą taką strukturę nazywamy strukturą dowodową.
+Przełączenie polega na pozostawieniu dokładnie
+jednej z dwóch krawędzi od każdego wierzchołka
+$\bindnasrepma$ do jego argumentów. Pozostawiamy
+wszystkie krawędzie tensora oraz skojarzenia.
+Graf rozpatrujemy jako nieskierowany.
+\end{definicja}
+
+\begin{stwierdzenie}[Konieczność kryterium przełączeń]
+\label{prop:ncl-linear-net-necessity}
+Struktura wyznaczona przez dowód bez cięcia
+w MLL bez jednostek ma własność, że każdy
+jej graf przełączenia jest drzewem.
+\end{stwierdzenie}
+\begin{proof}
+W aksjomacie atomowym dwa liście połączone
+krawędzią skojarzenia tworzą drzewo.
+Indukujemy względem ostatniej reguły.
+Dla $\bindnasrepma$ dodajemy nowy wierzchołek
+nad dwoma korzeniami formuł w grafie przesłanki.
+W każdym przełączeniu nowy wierzchołek jest
+połączony dokładnie jedną krawędzią z grafem
+przełączenia przesłanki. Dołączenie liścia
+do drzewa daje drzewo.
+Dla $\otimes$ grafy przełączeń dwóch przesłanek
+są rozłączne, ponieważ odpowiadają rozłącznym
+wystąpieniom kontekstu. Na mocy indukcji są
+drzewami. Dołączamy jeden nowy wierzchołek
+i po jednej krawędzi do każdego z tych drzew.
+Graf pozostaje spójny i nie ma cyklu:
+ewentualny cykl przechodzący przez nowy wierzchołek
+wymagałby dodatkowego połączenia obu drzew.
+Innych reguł w rozpatrywanym fragmencie nie ma.
+\end{proof}
+
+\begin{twierdzenie}[Kryterium Danosa--Regniera]
+\label{thm:ncl-linear-net-sequentialization}
+Niepusta struktura dowodowa MLL bez jednostek
+jest wyznaczona przez pewien dowód sekwentowy
+bez cięcia wtedy i tylko wtedy, gdy każdy jej
+graf przełączenia jest drzewem.
+\end{twierdzenie}
+
+Konieczność udowodniliśmy powyżej. Dostateczność
+jest twierdzeniem o sekwencjalizacji sieci dowodowych;
+odsyłamy do V.~Danosa i L.~Regniera,
+\emph{The Structure of Multiplicatives},
+Archive for Mathematical Logic 28 (1989), 181--203.
+Nie przytaczamy tutaj pełnego dowodu dostateczności.
+Nie rozszerzamy też tego kryterium bez zmian
+na jednostki, eksponenty ani regułę mieszania.
+
+\begin{przyklad}[Bilans atomów a poprawność sieci]
+\label{ex:ncl-linear-net-balance-counterexample}
+Rozważmy sekwent $\vdash p\bindnasrepma p^\perp,
+q\bindnasrepma q^\perp$ dla różnych zmiennych.
+Bilans każdej zmiennej wynosi zero.
+Skojarzenie jest jednak wymuszone: liście $p,p^\perp$
+są połączone ze sobą, podobnie $q,q^\perp$.
+Każdy graf przełączenia składa się z dwóch
+rozłącznych składowych, po jednej dla każdej
+formuły sekwentu. Nie jest drzewem.
+Na mocy konieczności kryterium i eliminacji cięcia
+sekwent nie jest dowodliwy w MLL bez jednostek.
+Eliminacja cięcia i własność podformuły w MLL
+z jednostkami pokazują, że dodanie jednostek
+do rachunku nie zmienia tego wniosku:
+dowód bez cięcia takiego sekwentu nie może
+zawierać jednostek.
+\end{przyklad}
+
+
+\begin{przyklad}[Sieć dowodowa i jej przełączenia]
+\label{ex:ncl-linear-proof-net-switching}
+Sekwent $\vdash p^\perp,q^\perp,p\otimes q$ ma dowód
+otrzymany przez zastosowanie reguły $\otimes$
+do dwóch aksjomatów atomowych.
+W jego strukturze dowodowej nie występuje
+$\bindnasrepma$, więc istnieje tylko jedno
+przełączenie. Graf ma pięć wierzchołków
+i cztery krawędzie: dwie krawędzie składniowe
+oraz dwie krawędzie skojarzenia. Jest ścieżką,
+a zatem drzewem.
+
+Rysunek~\ref{fig:ncl-linear-net-switching} przedstawia
+natomiast strukturę dla dowodliwego sekwentu
+$\vdash p^\perp\bindnasrepma q^\perp,p\otimes q$,
+otrzymanego przez dodatkowe zastosowanie reguły
+$\bindnasrepma$. W każdym przełączeniu usuwamy
+jedną z krawędzi wychodzących z tego spójnika.
+Pozostaje drzewo, ponieważ po usunięciu jednej
+krawędzi cyklu graf jest nadal spójny i nie ma cykli.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.2cm,y=0.8cm]
+\node (par) at (0,2) {$\bindnasrepma$};
+\node (pneg) at (-1,1) {$p^\perp$};
+\node (qneg) at (1,1) {$q^\perp$};
+\node (p) at (-1,0) {$p$};
+\node (q) at (1,0) {$q$};
+\node (ten) at (0,-1) {$\otimes$};
+\draw (par)--(pneg) (par)--(qneg);
+\draw (ten)--(p) (ten)--(q);
+\draw[dashed] (pneg)--(p) (qneg)--(q);
+\node at (0,-1.7) {Struktura dowodowa};
+\begin{scope}[xshift=4.5cm]
+\node (spar) at (0,2) {$\bindnasrepma$};
+\node (spneg) at (-1,1) {$p^\perp$};
+\node (sqneg) at (1,1) {$q^\perp$};
+\node (sp) at (-1,0) {$p$};
+\node (sq) at (1,0) {$q$};
+\node (sten) at (0,-1) {$\otimes$};
+\draw (spar)--(spneg);
+\draw (sten)--(sp) (sten)--(sq);
+\draw[dashed] (spneg)--(sp) (sqneg)--(sq);
+\node at (0,-1.7) {Jedno przełączenie};
+\end{scope}
+\end{tikzpicture}
+\caption{Struktura dowodowa i jeden graf przełączenia.
+Linie przerywane oznaczają skojarzenia literałów.}
+\label{fig:ncl-linear-net-switching}
+\end{figure}

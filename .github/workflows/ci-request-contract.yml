@@ -1,0 +1,63 @@
+name: Scoped CI request contract
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+      - workflow-optymalizacja-ci-2026-12-08
+    paths:
+      - 'tools/validate_ci_request.py'
+      - 'tools/test_ci_requests.py'
+      - 'tools/test_ci_routing.py'
+      - 'tools/classify_ci_structure.py'
+      - 'tools/test_ci_structure.py'
+      - '.github/workflows/ci-structure-router*.yml'
+      - '.github/workflows/ci-request-smoke.yml'
+      - '.github/workflows/ci-request-contract.yml'
+      - '.github/workflows/algebraic-geometry-*.yml'
+      - '.github/workflows/algebraic-topology-*.yml'
+      - '.github/workflows/distribution-theory-*.yml'
+      - '.github/workflows/functional-analysis-*.yml'
+      - '.github/workflows/measure-theory-*.yml'
+      - '.github/workflows/partial-differential-equations-*.yml'
+      - '.github/workflows/harmonic-analysis-*.yml'
+      - '.github/workflows/abstract-algebra-chapter.yml'
+      - '.github/workflows/aa-tg-validation.yml'
+      - '.github/workflows/differential-algebra-validation.yml'
+      - '.github/workflows/algebra-books-manifests.yml'
+      - '.github/workflows/mathematical_analysis_i*.yml'
+      - '.github/workflows/mathematical_analysis_ii*.yml'
+      - '.github/workflows/linear-algebra-chapter.yml'
+      - '.github/workflows/general-topology-chapter.yml'
+      - '.github/workflows/logic-and-set-theory-chapter.yml'
+      - '.github/workflows/nonclassical-logic-book.yml'
+      - '.github/workflows/linear-control-manifests.yml'
+      - '.github/workflows/rtpc-fsg-validation.yml'
+      - '.github/workflows/operator-theory-book.yml'
+      - '.github/workflows/category-theory-ch00.yml'
+      - '.github/workflows/probability-xr-hyper.yml'
+      - '.github/workflows/graph-and-knot-algorithms.yml'
+      - '.github/workflows/graph-and-knot-global-audit.yml'
+      - '.github/workflows/mathematical-library-app.yml'
+      - '.github/workflows/atlas-content-validation.yml'
+      - '.github/workflows/paired-at-dg-*.yml'
+      - '.github/workflows/global-geometry-topology-*.yml'
+      - 'application/tests/test_at_dg_pairwise_*.py'
+      - 'application/tests/test_label_registry.py'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify request validation against temporary Git repositories
+        run: python3 tools/test_ci_requests.py -v
+      - name: Verify routing against actual pilot workflow files
+        run: python3 tools/test_ci_routing.py -v
+      - name: Verify structural-change classifier
+        run: python3 tools/test_ci_structure.py -v
+
+      - name: Verify actual scoped aliases and label ownership
+        run: python3 -m unittest discover -s application/tests -p 'test_label_registry.py' -v

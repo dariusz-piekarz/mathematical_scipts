@@ -1,0 +1,7 @@
+# ALG-18 — audyt naprawczy, część 1 (sekcje 1–4)
+
+Źródło przed korektami: ab95df83d3642b77d807d788b40f23fcca921a79, po korektach blob 24b8911db903cff5dc06fb1bf90b2d65be339c42.
+
+Odczytano wszystkie 11 dowodów i 4 przykłady pierwszych czterech sekcji. Kryterium PID: doprecyzowano skończony świadek relacji tensorowych. Kryterium DVR, nasycenie i domknięcie globalne: sprawdzono poprawność inkluzji, lokalizację, sklejanie, minimalność i przypadek bez założenia noetherowskości B. Rodzina rzutowa: dodano brakujące jawne przejście między płaskością morfizmu a płaskością obrazu prostego snopa strukturalnego nad bazą; sprawdzono lokalizację skończenie generowanego płaskiego modułu, Nakayamę, kompleks Čecha, dowolną zmianę bazy, stopień wielomianu, skręcenie i addytywność Eulera. Doprecyzowano źródła Tor, acykliczności i prezentacji stopniowanej. Przykłady: uwzględniono wszystkie punkty bazy, wykazano gładkość stożkowej przez dwie mapy afiniczne niezależnie od charakterystyki, uzupełniono dokładność ciągu dla dwóch prostych i pokrycie przykładu nad bazą niezredukowaną.
+
+Zweryfikowano 15 różnych kwalifikowanych celów sekcji 1–4 w kanonicznych źródłach ALG-12, AA-18, ALG-16, KAT-24, ALG-14, AA-14 oraz wszystkie lokalne etykiety całego szkicu pod kątem istnienia celów i unikatowości. Brak nowych przykładów i twierdzeń. Korekty oznaczają audyt naprawczy, nie czysty odczyt stabilizacyjny; stabilizacja 0/2. Sekcje 5–11, pełny CI/PDF, E3/DG-01 i integracja pozostają otwarte. Nie dowodzono tu ogólnej odwrotności kryterium Hilberta nad zredukowaną bazą.

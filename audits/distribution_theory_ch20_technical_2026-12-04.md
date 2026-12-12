@@ -1,0 +1,11 @@
+# DT-20 — odbiór techniczny i E3, 04.12.2026
+
+Źródło: `chapters/pl/distribution_theory/20-induktywne-iloczyny-tensorowe.tex`, blob `20cf7d4f4f7cd2bd8bfed149299ac822329e5dfc`. Potwierdzono zgodność źródła i wszystkich dziewięciu zależności z udokumentowanym 2+1: [pierwsza stabilizacja](distribution_theory_ch20_stabilization_1_2026-12-04.md), [druga stabilizacja](distribution_theory_ch20_stabilization_2_2026-12-04.md), [sceptyczne potwierdzenie](distribution_theory_ch20_skeptical_2026-12-04.md).
+
+- Commit kompilacji: 52181bbdeb75725b7fa42a9511a90d27571d769e.
+- [CI DT-20](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/47331022894), job 145034366244: completed/success. Wszystkie kroki PASS: standard listingów, struktura i odsyłacze, kompilacja AF, kompilacja DT-01–20, diagnostyka logu i archiwizacja PDF. [Bramka notacji i terminologii](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/47331022675): completed/success.
+- Artefakt 15839798197, dt20-audit-pdf, pobrany; zawiera dt20_audit.pdf i dt20_audit.log. PDF ma 174 strony. Rozdział DT-20 zajmuje strony 167–174.
+- Oględziny wszystkich ośmiu stron po renderowaniu: 167–168 — definicja, uniwersalność i diagram z poprawnymi kierunkami oraz czytelnymi etykietami strzałek, początek dowodu izomorfizmu; 169–170 — oszacowania szeregów, niezależność konstrukcji, pełny kontrprzykład 20.6 z jądrem; 171–172 — ścisłość porównania topologii, interpretacja jądra, przykład 20.10 z przekątną; 173–174 — zestawienie izomorfizmów, argument o topologiach przestrzeni sprzężonych, uwagi końcowe i odsyłacz KAT-09. Wzory i tekst czytelne, bez obcięć, nakładania i brakujących znaków; odsyłacze wewnętrzne rozstrzygnięte. Odsyłacz KAT-09 w tym izolowanym PDF ma postać tekstową; jego cel zweryfikowany w CI. Ostatnia strona krótsza, zawiera pełne zakończenie, bez potrzeby sztucznego wypełniania. 
+- Odbiór E3 obejmuje oba przykłady na aktualnym blobie i trzy odrębne dowody czystych audytów. Odbiór ogólny DT-20 obejmuje siedem dowodów, dwa przykłady, cztery uwagi, definicję i diagram. Nie dodano nowych przykładów i nie zmieniono źródła w fazie technicznej.
+
+**DT-20 — PASS matematyczne 2+1, CI PASS, kontrola wizualna PASS, E3.** Zakres odbioru DT-20; nie jest to potwierdzenie pełnej aplikacji ani całego tomu.

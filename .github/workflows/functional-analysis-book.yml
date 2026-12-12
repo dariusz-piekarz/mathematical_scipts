@@ -1,0 +1,197 @@
+name: Functional analysis - full book audit
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'shared/pl/distribution_theory/candidate/**'
+      - 'shared/pl/distribution_theory/restructure/**'
+      - 'catalog/distribution_theory_structure_plan.json'
+      - 'catalog/distribution_harmonic_split_plan.json'
+      - 'tools/audit_distribution_harmonic_split.py'
+      - 'tools/prepare_distribution_harmonic_split.py'
+      - 'tools/tests/test_distribution_theory_restructure.py'
+      - 'catalog/distribution_theory_migration.json'
+      - 'catalog/operator_theory_migration.json'
+      - 'catalog/operator_theory_af30_preflight.json'
+      - 'catalog/operator_theory_af31_preflight.json'
+      - 'catalog/operator_theory_af32_af33_preflight.json'
+      - 'tools/prepare_functional_analysis_context.py'
+      - 'tools/tests/distribution_migration_sources.py'
+      - 'tools/tests/test_distribution_theory_foundations.py'
+      - 'tools/tests/test_functional_analysis_*.py'
+      - '.github/workflows/functional-analysis-book.yml'
+      - '.github/workflows/functional-analysis-ch*.yml'
+      - '.github/ci-requests/functional-analysis-book.json'
+      - 'latex/pl/**'
+      - 'shared/pl/**'
+      - 'application/config/preambles/**'
+      - 'application/backend/latex_parser.py'
+      - 'application/backend/generator.py'
+      - 'catalog/iteration_6_chapter_renames.json'
+  workflow_dispatch:
+  workflow_call:
+
+# Preserve independent manual audits; coalesce only obsolete queued pushes.
+concurrency:
+  group: atlas-functional-analysis-book-${{ github.event_name == 'workflow_dispatch' && format('manual-{0}', github.run_id) || github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  full-book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow functional-analysis-book --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Execute all chapter and book regression files
+        run: |
+          set -o pipefail
+          python3 - <<'PY' | tee fa-regressions.log
+          import subprocess, sys
+          from pathlib import Path
+          tests = sorted(Path('tools/tests').glob('test_functional_analysis_*.py'))
+          assert len(tests) == 36, tests
+          tests.append(Path('tools/tests/test_distribution_theory_foundations.py'))
+          tests.append(Path('tools/tests/test_distribution_theory_restructure.py'))
+          failed = []
+          for path in tests:
+              print(f'RUN {path}', flush=True)
+              result = subprocess.run([sys.executable, str(path)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+              print(result.stdout, flush=True)
+              if result.returncode:
+                  failed.append(str(path))
+          print(f'FA regression files: {len(tests)-len(failed)}/{len(tests)} passed', flush=True)
+          if failed:
+              print('Failed:', failed, flush=True)
+              sys.exit(1)
+          PY
+      - name: Audit staged DT/HA migration
+        run: python3 tools/audit_distribution_harmonic_split.py > dt-ha-preflight.json
+      - name: Compile actual master with title and table of contents
+        if: always()
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: functional_analysis.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile distribution theory with AF reference context
+        if: always()
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: distribution_theory.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Recompile AF after DT reference generation
+        if: always()
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: functional_analysis.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile independent harmonic analysis book
+        if: always()
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: harmonic_analysis.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Verify PDF and final diagnostics
+        if: always()
+        run: |
+          set -e
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq poppler-utils
+          fi
+          cd books/pl
+          test -s functional_analysis.pdf
+          test -s functional_analysis.log
+          test -s functional_analysis.toc
+          pdfinfo functional_analysis.pdf
+          pdftotext -layout functional_analysis.pdf functional_analysis.txt
+          grep -q 'Analiza funkcjonalna' functional_analysis.txt
+          grep -q 'Spis treści' functional_analysis.txt
+          grep -q 'Własności aproksymacji przestrzeni Banacha' functional_analysis.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, json
+          toc = Path('functional_analysis.toc').read_text()
+          ids = re.findall(r'\\contentsline\s*\{section\}\s*\{\\numberline\s*\{([^}]+)\}',toc)
+          expected = [str(i) for i in range(1,16)]+['15A','15B']+[str(i) for i in range(16,34)]
+          catalog = json.loads(Path('../../catalog/books.json').read_text())
+          if any(b['id'] == 'distribution_theory' for b in catalog['books']):
+              expected = [i for i in expected if not (i.isdigit() and 17 <= int(i) <= 25)]
+          op_migration = json.loads(Path('../../catalog/operator_theory_migration.json').read_text())
+          if op_migration['status'] in {'active_pending_validation', 'active'}:
+              expected.remove('29')
+          af30 = json.loads(Path('../../catalog/operator_theory_af30_preflight.json').read_text())
+          if af30['status'] in {'active_pending_validation', 'active'}:
+              expected.remove('30')
+          af31 = json.loads(Path('../../catalog/operator_theory_af31_preflight.json').read_text())
+          if af31['status'] in {'active_pending_validation', 'active'}:
+              expected.remove('31')
+          spectral = json.loads(Path('../../catalog/operator_theory_af32_af33_preflight.json').read_text())
+          for row in spectral['migrations']:
+              if row['status'] in {'active_pending_validation', 'active'}:
+                  expected.remove(row['source_document'].split('-')[1])
+          plan = json.loads(Path('../../catalog/distribution_harmonic_split_plan.json').read_text())
+          for prefix, master in [('DT','distribution_theory'),('HA','harmonic_analysis')]:
+              toc = Path(master+'.toc').read_text()
+              actual = re.findall(r'\\contentsline\s*\{section\}\s*\{\\numberline\s*\{([^}]+)\}',toc)
+              expected_split = [str(int(r['new_document'].split('-')[1])) for r in plan['chapters'] if r['target_path'] and r['new_document'].startswith(prefix+'-')]
+              assert actual == expected_split, (prefix, actual, expected_split)
+              print(prefix, 'TOC:', actual)
+          if any(b['id'] == 'extended_differentiation_integration' for b in catalog['books']):
+              expected = [i for i in expected if i not in {'14','15','15A','15B'}]
+          if any(b['id'] == 'function_space_geometry' for b in catalog['books']):
+              expected.remove('16')
+          print('TOC sections:', ids)
+          assert ids == expected
+          PY
+          test -s distribution_theory.pdf
+          test -s distribution_theory.log
+
+
+          pdftotext -layout distribution_theory.pdf distribution_theory.txt
+          grep -q 'Teoria dystrybucji' distribution_theory.txt
+          test -s harmonic_analysis.pdf
+          test -s harmonic_analysis.log
+          pdftotext -layout harmonic_analysis.pdf harmonic_analysis.txt
+          grep -q 'Analiza harmoniczna' harmonic_analysis.txt
+          if grep -E 'Undefined control sequence|There were undefined references|There were multiply-defined labels|LaTeX Warning: (Reference|Citation).*undefined|Overfull \\hbox|Missing character|destination with the same identifier|Missing DT reference' functional_analysis.log distribution_theory.log harmonic_analysis.log; then
+            echo 'Final LaTeX diagnostics failed.'
+            exit 1
+          fi
+      - name: Upload actual book and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: functional-analysis-full-book
+          path: |
+            fa-regressions.log
+            dt-ha-preflight.json
+            books/pl/functional_analysis.pdf
+            books/pl/functional_analysis.log
+            books/pl/functional_analysis.toc
+            books/pl/functional_analysis.txt
+            books/pl/distribution_theory.pdf
+            books/pl/distribution_theory.log
+            books/pl/distribution_theory.toc
+            books/pl/distribution_theory.txt
+            books/pl/harmonic_analysis.pdf
+            books/pl/harmonic_analysis.log
+            books/pl/harmonic_analysis.toc
+            books/pl/harmonic_analysis.txt
+          if-no-files-found: warn

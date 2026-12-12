@@ -1,0 +1,3 @@
+# OP09 — stabilizacja 02 i aktywacja, 29.11.2026
+
+Kandydat 9beb94a18a1f02c50c8eac66b37da93dba5a8ed7. Doprecyzowano równoważność odwracalności i bijektywności operatora na przestrzeni Banacha, faktoryzację rezolwenty i oszacowanie do twierdzenia Liouville'a. Aktywowano część II, dodano rozdział do mastera i katalogu oraz regresję parsera. Zachowano wszystkie etykiety i odsyłacze kandydata, sprawdzone w stabilizacji 01. Bez zmian AF31 i AM2-07. Kandydat zachowany jako migawka; pełny cross-check archiwalny i migracja historycznych etykiet otwarte. Nie wykonano lokalnego uruchomienia testu ani kompilacji; CI i PDF nowej rewizji do potwierdzenia. Licznik czystych stabilizacji 0.

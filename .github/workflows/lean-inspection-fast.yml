@@ -1,0 +1,241 @@
+name: Lean inspection - fast regression checks
+
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - ".gitattributes"
+      - "application/start.ps1"
+      - "application/scripts/windows_python.ps1"
+      - "application/tests/windows_startup.ps1"
+      - "application/scripts/lean_offline_fixture.py"
+      - "application/tests/test_lean_offline_fixture.py"
+      - "application/scripts/lean_artifact_manifest.py"
+      - "application/tests/test_lean_artifact_manifest.py"
+      - "application/backend/lean_local_runtime.py"
+      - "application/tests/test_lean_local_runtime.py"
+      - "application/backend/lean_local_artifact.py"
+      - "application/tests/test_lean_local_artifact.py"
+      - "application/backend/lean_local_manifest.py"
+      - "application/tests/test_lean_local_manifest.py"
+      - "application/backend/lean_local_blobs.py"
+      - "application/tests/test_lean_local_blobs.py"
+      - "application/backend/lean_local_store.py"
+      - "application/tests/test_lean_local_store.py"
+      - "application/backend/lean_local_runtime_binary.py"
+      - "application/tests/test_lean_local_runtime_binary.py"
+      - "application/backend/lean_local_process_identity.py"
+      - "application/tests/test_lean_local_process_identity.py"
+      - "application/backend/lean_local_runtime_version.py"
+      - "application/tests/test_lean_local_runtime_version.py"
+      - "application/backend/lean_local_version_transport.py"
+      - "application/tests/test_lean_local_version_transport.py"
+      - "application/backend/lean_local_process_version.py"
+      - "application/tests/test_lean_local_process_version.py"
+      - "application/scripts/lean_native_netns_ci.py"
+      - "application/backend/lean_local_network_namespace.py"
+      - "application/tests/test_lean_local_network_namespace.py"
+      - "application/backend/lean_local_tcp_peer.py"
+      - "application/tests/test_lean_local_tcp_peer.py"
+      - "application/backend/lean_local_inference_protocol.py"
+      - "application/tests/test_lean_local_inference_protocol.py"
+      - "application/backend/lean_local_inference_transport.py"
+      - "application/tests/test_lean_local_inference_transport.py"
+      - "application/backend/lean_local_inference_observer.py"
+      - "application/tests/test_lean_local_inference_observer.py"
+      - "application/backend/lean_local_runtime_maps.py"
+      - "application/backend/lean_local_supervisor.py"
+      - "application/backend/lean_local_launcher.py"
+      - "application/tests/test_lean_local_launcher.py"
+      - "application/tests/test_lean_local_supervisor.py"
+      - "application/tests/test_lean_local_runtime_maps.py"
+      - "application/scripts/lean_runtime_maps_probe.py"
+      - "application/scripts/atlas_ci_report.py"
+      - "application/backend/lean_concepts.py"
+      - "application/tests/test_lean_concepts.py"
+      - "application/backend/lean_concept_context.py"
+      - "application/tests/test_lean_concept_context.py"
+      - "chapters/pl/logic_and_set_theory/01-zdania-i-spojniki-logiczne.tex"
+      - "chapters/pl/linear_algebra/01-przestrzenie-wektorowe.tex"
+      - "chapters/pl/linear_algebra/03-odwzorowania-liniowe-jadro-i-obraz.tex"
+      - "application/backend/lean_introspection.py"
+      - "application/backend/lean_inspection_snapshot.py"
+      - "application/backend/lean_source_provenance.py"
+      - "application/backend/lean_catalog.py"
+      - "application/backend/lean_formalization.py"
+      - "application/backend/lean_results.py"
+      - "application/backend/lean_environment.py"
+      - "application/backend/lean_run_lock.py"
+      - "application/backend/lean_windows_job.py"
+      - "application/backend/lean_process.py"
+      - "application/backend/lean_cgroup.py"
+      - "application/backend/lean_cgroup_exec.py"
+      - "application/tests/test_lean_cgroup.py"
+      - "application/scripts/lean_native_cgroup_ci.sh"
+      - "application/scripts/lean_native_lifecycle_ci.py"
+      - "application/scripts/lean_supervised_exec_fixture.py"
+      - "application/tests/test_lean_introspection.py"
+      - "application/tests/test_lean_formalization.py"
+      - "application/tests/test_lean_run_lock.py"
+      - "application/tests/test_lean_windows_job.py"
+      - "application/scripts/benchmark_lean_fingerprint.py"
+      - "application/scripts/benchmark_lean_paths.py"
+      - "application/scripts/profile_lean_olean_cpu.py"
+      - "application/tests/test_lean_fingerprint_benchmark.py"
+      - "application/tests/test_lean_paths_benchmark.py"
+      - "application/tests/test_lean_olean_cpu_profile.py"
+      - "application/tests/test_lean_environment.py"
+      - "application/tests/test_lean_results.py"
+      - "application/tests/test_lean_inspection_snapshot.py"
+      - "application/tests/test_lean_source_provenance.py"
+      - "application/tests/test_lean_inspection_browser.py"
+      - "application/frontend/app.js"
+      - "application/requirements.txt"
+      - ".github/workflows/lean-inspection-fast.yml"
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      candidate_sha:
+        description: "Full immutable commit SHA"
+        required: true
+        type: string
+      validation_pass:
+        description: "Independent validation pass ID"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ inputs.validation_pass && format('atlas-fast-{0}-{1}', github.run_id, inputs.validation_pass) || format('lean-inspection-fast-{0}', github.ref) }}
+  cancel-in-progress: false
+
+jobs:
+  lean-introspection-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout current revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate_sha || github.sha }}
+
+      - name: Require exact pinned checkout identity on Linux
+        env:
+          EXPECTED_SHA: ${{ inputs.candidate_sha || github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install API test requirements
+        working-directory: application
+        run: python -m pip install -r requirements.txt
+
+      - name: Require Node for JavaScript regression tests
+        run: node --version
+
+      - name: Exercise Lean introspection and browser contract without global LaTeX index
+        working-directory: application
+        run: |
+          python -m unittest \
+            tests.test_lean_offline_fixture tests.test_lean_artifact_manifest \
+            tests.test_lean_local_runtime tests.test_lean_local_artifact tests.test_lean_local_manifest tests.test_lean_local_blobs tests.test_lean_local_store tests.test_lean_local_runtime_binary tests.test_lean_local_process_identity tests.test_lean_local_runtime_version tests.test_lean_local_version_transport tests.test_lean_local_process_version tests.test_lean_local_tcp_peer tests.test_lean_local_network_namespace \
+            tests.test_lean_local_inference_protocol tests.test_lean_local_inference_transport tests.test_lean_local_inference_observer \
+            tests.test_lean_local_runtime_maps \
+            tests.test_lean_local_supervisor \
+            tests.test_lean_local_launcher \
+            tests.test_lean_concepts tests.test_lean_concept_context \
+            tests.test_lean_introspection \
+            tests.test_lean_formalization \
+            tests.test_lean_run_lock \
+            tests.test_lean_cgroup \
+            tests.test_lean_windows_job \
+            tests.test_lean_fingerprint_benchmark \
+            tests.test_lean_paths_benchmark \
+            tests.test_lean_olean_cpu_profile \
+            tests.test_lean_environment \
+            tests.test_lean_results \
+            tests.test_lean_inspection_snapshot \
+            tests.test_lean_source_provenance \
+            tests.test_lean_inspection_browser -v
+
+      - name: Verify native delegated cgroup v2 with a real unprivileged process
+        working-directory: application
+        run: |
+          sudo systemd-run --wait --pipe --collect \
+            --unit="atlas-lean-cgroup-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --uid="$(id -u)" --gid="$(id -g)" \
+            --property=Delegate=yes --property=MemoryAccounting=yes \
+            --property=Type=exec --property=ExitType=main --property=Restart=no \
+            --property=KillMode=control-group --property=TimeoutStopSec=1 \
+            --property=SendSIGKILL=yes --property=RuntimeMaxSec=120 \
+            --working-directory="$PWD" \
+            /bin/bash "$PWD/scripts/lean_native_cgroup_ci.sh" "$(command -v python)"
+
+      - name: Verify external cleanup after controller exit, SIGKILL and deadline
+        working-directory: application
+        run: |
+          sudo "$(command -v python)" -m scripts.lean_native_lifecycle_ci \
+            --uid="$(id -u)" --gid="$(id -g)" --python="$(command -v python)"
+
+      - name: Verify mapped library pins on actual read-only mounts
+        working-directory: application
+        run: |
+          sudo systemd-run --wait --pipe --collect \
+            --unit="atlas-lean-maps-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --uid="$(id -u)" --gid="$(id -g)" \
+            --property=ProtectSystem=strict --property=ProtectHome=read-only \
+            --property=PrivateNetwork=yes --property=PrivateDevices=yes \
+            --property=NoNewPrivileges=yes --property=RuntimeMaxSec=30 \
+            --property=MemoryMax=512M --working-directory="$PWD" \
+            "$(command -v python)" -m scripts.lean_runtime_maps_probe
+
+      - name: Verify native separate network namespace with unprivileged process
+        working-directory: application
+        run: python scripts/lean_native_netns_ci.py
+
+      - name: Explicitly distinguish parser tests from kernel validation
+        run: |
+          echo "These tests use mocked Lean subprocess results."
+          echo "The separate Lean 4 - kernel and axiom audit workflow is mandatory for real Lean verification."
+
+  windows-native-runner:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout current revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate_sha || github.sha }}
+
+      - name: Require exact pinned checkout identity on Windows
+        shell: pwsh
+        env:
+          EXPECTED_SHA: ${{ inputs.candidate_sha || github.sha }}
+        run: |
+          if ((git rev-parse HEAD).Trim() -ne $env:EXPECTED_SHA) { throw "Wrong checkout SHA" }
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Verify native Windows OS lock and Job Object subprocess isolation
+        working-directory: application
+        shell: pwsh
+        run: python -m unittest tests.test_lean_offline_fixture tests.test_lean_artifact_manifest tests.test_lean_local_runtime tests.test_lean_local_artifact tests.test_lean_local_manifest tests.test_lean_local_blobs tests.test_lean_local_store tests.test_lean_local_runtime_binary tests.test_lean_local_process_identity tests.test_lean_local_runtime_version tests.test_lean_local_version_transport tests.test_lean_local_process_version tests.test_lean_local_tcp_peer tests.test_lean_local_network_namespace tests.test_lean_local_inference_protocol tests.test_lean_local_inference_transport tests.test_lean_local_inference_observer tests.test_lean_local_runtime_maps tests.test_lean_local_supervisor tests.test_lean_local_launcher tests.test_lean_concepts tests.test_lean_concept_context tests.test_lean_run_lock tests.test_lean_windows_job tests.test_lean_environment tests.test_lean_results tests.test_lean_olean_cpu_profile tests.test_lean_paths_benchmark -v
+
+      - name: Verify Windows startup environment creation and repair
+        working-directory: application
+        shell: pwsh
+        run: ./tests/windows_startup.ps1 -BasePython (Get-Command python).Source
+
+      - name: Bound Windows result scope
+        shell: pwsh
+        run: |
+          Write-Output "Tests native Windows file locks and Job Objects with Python processes."
+          Write-Output "It does not compile any Lean source or certify LaTeX equivalence."
+

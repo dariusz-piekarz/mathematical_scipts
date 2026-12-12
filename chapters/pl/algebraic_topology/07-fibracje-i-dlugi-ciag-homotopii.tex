@@ -1,168 +1,894 @@
 \chapter{Fibracje i długi ciąg homotopii}
 \label{ch:fibracje-v4}
 
+\providecommand{\atlasref}[2]{#2}
+
+
 \section{Dlaczego samo włókno nie wystarcza?}
-Wiązka nakryciowa pozwala jednoznacznie podnosić drogi. W wiązce
-okręgowej podniesień jest zazwyczaj wiele, ale można je wybierać
+Nakrycie w sensie Definicji~\ref{def:nakrycie} pozwala
+jednoznacznie podnosić drogi, gdy ustalimy początek podniesienia
+(Twierdzenie~\ref{thm:podnoszenie-nakrycie}). W lokalnie
+trywialnej wiązce o włóknie homeomorficznym z okręgiem
+(pojęcie wiązki definiujemy poniżej) podniesień jest zazwyczaj
+wiele, ale można je wybierać
 \emph{ciągle w rodzinach}. Właśnie tej cechy potrzeba, aby porównywać
 homotopię włókna, przestrzeni całkowitej i podstawy. Wszystkie
-przestrzenie w tym rozdziale rozpatrujemy z ich topologiami; dla
-przestrzeni odwzorowań stosujemy topologię zwarto-otwartą.
+przestrzenie w tym rozdziale rozpatrujemy z ich topologiami.
+Zapisujemy $I=[0,1]$ z topologią standardową. Iloczyny
+mają topologię produktową, a podzbiory topologię podprzestrzeni,
+o ile nie wskazano inaczej. Dla każdej liczby całkowitej $k\geq1$
+niech $D^k$ będzie domkniętym dyskiem jednostkowym w $\R^k$
+z brzegiem $\partial D^k=S^{k-1}$, czyli sferą jednostkową w $\R^k$. Przyjmujemy $D^0=I^0$
+jako przestrzeń jednopunktową oraz $\partial D^0=\partial I^0=\varnothing$.
+
+\begin{definicja}[Topologia zwarto-otwarta]
+Dla przestrzeni topologicznych $K,Y$ przez $Y^K$ oznaczamy
+zbiór ciągłych odwzorowań $K\to Y$, wyposażony w topologię
+o podbazie zbiorów
+\[
+ [C,U]=\{g\in Y^K:g(C)\subseteq U\},
+\]
+gdzie $C\subseteq K$ jest zwarty, a $U\subseteq Y$ otwarty.
+Jest to topologia zwarto-otwarta.
+\end{definicja}
+
+\begin{lemat}[Ciągłość rodzin dróg]
+\label{lem:fib-zwarto-otwarta}
+Niech $Z,Y$ będą dowolnymi przestrzeniami topologicznymi,
+$Y^I$ przestrzenią dróg z topologią zwarto-otwartą,
+a $G:Z\to Y^I$ dowolnym odwzorowaniem.
+Wówczas $G$ jest ciągłe wtedy i tylko wtedy, gdy
+$H:Z\times I\to Y$, $H(z,t)=G(z)(t)$, jest ciągłe.
+\end{lemat}
+\begin{proof}
+Najpierw sprawdźmy ciągłość ewaluacji
+$\operatorname{ev}:Y^I\times I\to Y$, $(g,t)\mapsto g(t)$.
+Ustalmy $(g,t)\in Y^I\times I$. Jeżeli $g(t)\in U$
+dla otwartego $U\subseteq Y$, to istnieje
+domknięty podprzedział $C\subseteq I$ zawierający $t$
+w swoim wnętrzu względem $I$ i zawarty w $g^{-1}(U)$.
+Otoczenie $[C,U]\times\operatorname{int}_I C$ punktu $(g,t)$
+jest wysyłane do $U$. Zatem ciągłość $G$ implikuje
+ciągłość rodziny przez złożenie z ewaluacją.
+
+Odwrotnie, niech $H(z,t)=G(z)(t)$ będzie ciągłe.
+Dla $z_0\in Z$ i zbioru podbazy $[C,U]$ załóżmy, że
+$G(z_0)\in[C,U]$. Jeśli $C=\varnothing$, przeciwobraz
+jest całym $Z$. W przeciwnym razie $H^{-1}(U)$ zawiera
+$\{z_0\}\times C$. Dla każdego $t\in C$ wybieramy
+otoczenia otwarte $V_t\ni z_0$, $W_t\ni t$
+z $V_t\times W_t\subseteq H^{-1}(U)$.
+Ze zwartości $C$ wybieramy skończenie wiele $W_t$
+pokrywających $C$. Przecięcie odpowiadających im $V_t$
+jest otoczeniem $z_0$, którego obraz przez $G$ leży
+w $[C,U]$. Przeciwobrazy zbiorów podbazy są więc
+otwarte, co dowodzi ciągłości $G$.
+\end{proof}
 
 \begin{definicja}[Własność podnoszenia homotopii]
-Niech $p:E\to B$ będzie ciągłe, $Z$ przestrzenią topologiczną,
-$f:Z\to E$ ciągłe oraz $H:Z\times I\to B$ homotopią spełniającą
-$H(z,0)=p(f(z))$. Mówimy, że $p$ ma \emph{własność podnoszenia
-homotopii względem $Z$}, jeżeli istnieje ciągłe
-$\widetilde H:Z\times I\to E$ o
-$\widetilde H(z,0)=f(z)$ oraz $p\widetilde H=H$.
+Niech $E,B,Z$ będą przestrzeniami topologicznymi,
+a $p:E\to B$ odwzorowaniem ciągłym.
+Mówimy, że $p$ ma \emph{własność podnoszenia homotopii
+względem $Z$}, jeżeli dla każdego odwzorowania ciągłego
+$f:Z\to E$ i każdej homotopii $H:Z\times I\to B$
+spełniającej $H(z,0)=p(f(z))$ dla każdego $z\in Z$
+istnieje odwzorowanie ciągłe
+$\widetilde H:Z\times I\to E$ takie, że
+$\widetilde H(z,0)=f(z)$ dla każdego $z\in Z$ oraz $p\circ\widetilde H=H$.
 Odwzorowanie $p$ nazywamy \emph{fibracją Hurewicza}, jeśli posiada tę
 własność dla każdego $Z$, oraz \emph{fibracją Serre'a}, jeśli posiada ją
-dla wszystkich dysków $Z=D^k$, $k\ge0$. Włóknem nad $b\in B$ nazywamy
-$F_b=p^{-1}(b)$.
+dla wszystkich dysków $Z=D^k$, gdzie $k$ jest dowolną
+nieujemną liczbą całkowitą. Nie wymagamy surjektywności $p$.
+Włóknem nad $b\in B$ nazywamy podprzestrzeń
+$F_b=p^{-1}(\{b\})\subseteq E$, która może być pusta.
 \end{definicja}
 
 \begin{przyklad}
-Rzut $B\times F\to B$ jest fibracją Hurewicza: przy
-$f(z)=(f_B(z),f_F(z))$ można wziąć
-$\widetilde H(z,t)=(H(z,t),f_F(z))$. Nakrycie także jest fibracją
-Hurewicza: lokalna jednoznaczność podnoszenia dróg umożliwia
-podnoszenie całych rodzin. Włókna tej samej fibracji nad różnymi punktami podstawy nie
-muszą być homeomorficzne, lecz nad łukowo spójną podstawą
-fibracji Hurewicza są równoważne homotopijnie.
+Niech $B,F,Z$ będą przestrzeniami topologicznymi.
+Dla rzutu $p:B\times F\to B$ i ciągłych
+$f=(f_B,f_F):Z\to B\times F$, $H:Z\times I\to B$
+z $H(z,0)=f_B(z)$ dla każdego $z\in Z$ definiujemy
+$\widetilde H:Z\times I\to B\times F$ wzorem
+$\widetilde H(z,t)=(H(z,t),f_F(z))$.
+Jest ciągłe jako odwzorowanie o ciągłych współrzędnych
+i spełnia oba warunki podniesienia. Rzut jest więc fibracją
+Hurewicza także wtedy, gdy $F=\varnothing$: istnienie $f$
+wymusza wówczas $Z=\varnothing$, a jedyne podniesienie
+z pustej dziedziny spełnia warunki.
+Niech teraz $p:E\to B$ będzie nakryciem, a $f:Z\to E$,
+$H:Z\times I\to B$ ciągłymi danymi podnoszenia
+z $p\circ f=H(\cdot,0)$. Nakrycie także jest fibracją Hurewicza. Dla każdego $z\in Z$
+podnosimy drogę $t\mapsto H(z,t)$ z punktu $f(z)$.
+Aby wykazać ciągłość podniesień w rodzinie, ustalmy $z_0\in Z$.
+Przeciwobrazy otoczeń równomiernie nakrytych przez
+ciągłą drogę $H(z_0,\cdot)$ tworzą otwarte pokrycie
+zwartego metrycznego $I$. Na mocy
+Lematu~\ref{lem:at-liczba-lebesguea} dzielimy $I$
+na skończenie wiele domkniętych podprzedziałów,
+tak aby obraz każdego podprzedziału przez $H(z_0,\cdot)$
+leżał w otoczeniu równomiernie nakrytym. Z ciągłości $H$
+i zwartości podprzedziałów wynika, że dla każdego z nich
+$K$ i odpowiedniego otwartego $U\subseteq B$ istnieje
+otwarte $V\ni z_0$ z $V\times K\subseteq H^{-1}(U)$:
+wybieramy prostokątne otoczenia punktów $\{z_0\}\times K$,
+skończone podpokrycie w drugiej współrzędnej i przecinamy
+otoczenia $z_0$. Przecięcie tych $V$ dla wszystkich
+podprzedziałów daje jedno otoczenie dla całej rodziny. Na pierwszym podprzedziale
+wybieramy arkusz zawierający $f(z_0)$ i zwężamy otoczenie
+tak, aby $f(z)$ należało do tego arkusza dla wszystkich
+$z$ z rozważanego otoczenia. Na każdym kolejnym
+podprzedziale ciągłość już otrzymanej wartości początkowej
+pozwala analogicznie wybrać jeden arkusz i ponownie zwęzić
+otoczenie. W każdej z tych części podniesienie jest złożeniem
+$H$ z odwrotnością homeomorfizmu arkusza na otoczenie podstawy.
+Lemat o sklejaniu (\atlasref{GT-03::thm:topog-sklejanie-domkniete}{GT-03}) daje ciągłość w otoczeniu $\{z_0\}\times I$;
+jednoznaczność podnoszenia dróg zapewnia zgodność tych
+lokalnych konstrukcji. Tak otrzymana funkcja
+$\widetilde H:Z\times I\to E$ jest ciągła, spełnia
+$p\circ\widetilde H=H$ i $\widetilde H(\cdot,0)=f$.
+Dla pustego $Z$ wystarcza jedyne odwzorowanie z pustej dziedziny.
+Włókna fibracji Hurewicza nad punktami tej samej składowej
+łukowej podstawy są równoważne homotopijnie, choć nie muszą
+być homeomorficzne (uzasadnienie w następnej sekcji).
 \end{przyklad}
 
 \begin{lemat}[Względne podnoszenie na komórce]
 \label{lem:fib-wzgledne-v4}
-Niech $p:E\to B$ będzie fibracją Serre'a, $k\ge0$,
-$H:D^k\times I\to B$ i
-$L=(D^k\times\{0\})\cup(\partial D^k\times I)$.
-Każda mapa $h:L\to E$ spełniająca $ph=H|_L$ rozszerza się do mapy
-$\widetilde H:D^k\times I\to E$ spełniającej
-$p\widetilde H=H$. Dla pary CW $(X,A)$ analogicznie można podnieść
-homotopię na $X\times I$, jeżeli podniesienie zadano na
-$(X\times\{0\})\cup(A\times I)$.
+Niech $p:E\to B$ będzie fibracją Serre'a między przestrzeniami
+topologicznymi, $k\geq0$ liczbą całkowitą, $H:D^k\times I\to B$
+odwzorowaniem ciągłym i
+$L=(D^k\times\{0\})\cup(\partial D^k\times I)$ podprzestrzenią
+$D^k\times I$.
+Każde odwzorowanie ciągłe $h:L\to E$ spełniające
+$p\circ h=H|_L$ rozszerza się do odwzorowania ciągłego
+$\widetilde H:D^k\times I\to E$ spełniającego
+$p\circ\widetilde H=H$.
+Jeżeli $X$ jest kompleksem CW, $A\subseteq X$ jego podkompleksem,
+$H:X\times I\to B$ jest ciągłe, a odwzorowanie ciągłe
+$h:(X\times\{0\})\cup(A\times I)\to E$
+spełnia $p\circ h=H|_{(X\times\{0\})\cup(A\times I)}$,
+to istnieje ciągłe podniesienie $\widetilde H:X\times I\to E$
+rozszerzające $h$ i spełniające $p\circ\widetilde H=H$.
 \end{lemat}
 \begin{proof}
 Dla $k=0$ jest to własność podnoszenia dla punktu. Gdy $k\ge1$,
 $D^k\times I$ jest kulą topologiczną, a $L$ jest jej brzegiem
-z usuniętym wnętrzem górnej $k$-ściany. Istnieje homeomorfizm par
+z usuniętą częścią $(\operatorname{int}D^k)\times\{1\}$. Istnieje homeomorfizm par
 $(D^k\times I,L)\cong(D^k\times I,D^k\times\{0\})$:
-obie podprzestrzenie są domkniętymi $k$-dyskami w brzegu kuli;
-identyfikujemy brzeg ze sferą i przesuwamy odpowiedni dysk na dolną
-półsferę, po czym przedłużamy homeomorfizm radialnie do kuli.
-Po przeniesieniu diagramu mamy standardową własność podnoszenia.
+aby go skonstruować, przeskalujmy współrzędną czasu
+do przedziału $[-1,1]$ i utożsammy $D^k$ z kulą jednostkową.
+Radialny homeomorfizm ze standardowej kuli $D^{k+1}$
+na walec $D^k\times[-1,1]$ dany jest na promieniu
+$r(u,v)$, gdzie $u\in\R^k$, $v\in\R$,
+$\|u\|^2+v^2=1$ oraz $0<r\leq1$, wzorem
+\[
+ r(u,v)\longmapsto
+ \frac{r(u,v)}{\max(\|u\|,|v|)}.
+\]
+Środek przechodzi na środek. Jest to homeomorfizm,
+gdyż na każdym promieniu liniowo przeskalowuje odcinek
+do odcinka o dodatniej długości zależnej ciągle od kierunku;
+odwrotność używa odwrotnego przeskalowania. Na sferze jednostkowej piszemy
+$(u,v)=(\sin\theta\,\omega,\cos\theta)$, gdzie
+$\omega\in S^{k-1}$ i $\theta\in[0,\pi]$.
+Przeciwobraz $L$ na sferze to obszar $\theta\geq\pi/4$,
+a przeciwobraz dolnej ściany to obszar $\theta\geq3\pi/4$.
+Wybieramy rosnący, odcinkami liniowy homeomorfizm
+$[0,\pi]\to[0,\pi]$ wysyłający $\pi/4$ na $3\pi/4$
+i zachowujący końce. Zmieniamy przez niego $\theta$,
+nie zmieniając $\omega$. Na biegunach odwzorowanie jest
+dobrze określone i ciągłe, podobnie jak jego odwrotność.
+Przedłużamy je radialnie do kuli i przenosimy na walec.
+Otrzymujemy homeomorfizm par
+$\Phi:(D^k\times I,L)\to(D^k\times I,D^k\times\{0\})$.
+Dla homotopii $H\circ\Phi^{-1}$ i początkowego podniesienia
+$x\mapsto h(\Phi^{-1}(x,0))$ dla $x\in D^k$ stosujemy
+własność Serre'a, otrzymując podniesienie $K:D^k\times I\to E$.
+Wówczas $\widetilde H=K\circ\Phi$ rozszerza $h$ i
+$p\circ\widetilde H=H$.
 
-Dla CW-pary przeprowadzamy indukcję po szkieletach $X$.
-Wchodząc na nową komórkę $e^k$ używamy jej mapy
-charakterystycznej $D^k\to X$; podniesienie jest już określone
-na $\partial D^k\times I$ i $D^k\times\{0\}$, więc działa pierwszy
-krok. Na wspólnych brzegach otrzymane mapy zgadzają się ze
-starszym podniesieniem. Topologia słaba CW, a następnie fakt,
-że $I$ jest lokalnie zwarty, zapewniają ciągłość mapy sklejonej
-na $X\times I$. Nie zakładamy jednoznaczności podniesienia.
+Dla pary CW $(X,A)$ przeprowadzamy indukcję po
+$A\cup X^k$, gdzie $X^k$ jest $k$-szkieletem, zaczynając
+od $A$ (przy $A=\varnothing$ od pustego zbioru).
+Dla każdej nowej $k$-komórki spoza $A$ o odwzorowaniu
+charakterystycznym $\chi:D^k\to X$ podnosimy
+$H\circ(\chi\times\id_I)$; na $\partial D^k\times I$
+dane pochodzą z wcześniejszego etapu, a na $D^k\times\{0\}$
+z $h$. Są zgodne na przecięciu i ciągłe po sklejeniu,
+więc działa pierwszy krok. Na komórkach $A$ zachowujemy $h$.
+Na wspólnych brzegach otrzymane odwzorowania zgadzają się ze
+starszym podniesieniem. Na każdym etapie podniesienie jest
+ciągłe z tego samego argumentu, który stosujemy do całego $X$
+poniżej: podkompleks $A\cup X^k$ ma topologię słabą względem
+swoich odwzorowań charakterystycznych. Umożliwia to użycie
+ciągłego podniesienia z poprzedniego etapu w kolejnym.
+Ciągłość na całym $X\times I$ można sprawdzić, przechodząc
+do odwzorowania $X\to E^I$ przypisującego punktowi jego
+podniesioną drogę. Z Lematu~\ref{lem:fib-zwarto-otwarta} wynika, że złożenia tego odwzorowania
+ze wszystkimi odwzorowaniami charakterystycznymi są ciągłe,
+gdyż odpowiadają ciągłym podniesieniom na $D^k\times I$.
+Topologia słaba CW daje ciągłość $X\to E^I$; ciągłość
+ewaluacji daje ciągłość $X\times I\to E$.
+Nie zakładamy jednoznaczności podniesienia.
+\end{proof}
+
+\begin{definicja}[Lokalnie trywialna wiązka]
+Niech $E,B,F$ będą przestrzeniami topologicznymi, a
+$p:E\to B$ ciągłą surjekcją. Mówimy, że $p$ jest lokalnie trywialną wiązką
+o typowym włóknie $F$, jeżeli dla każdego $b\in B$ istnieją
+otwarte otoczenie $U\subseteq B$ punktu $b$ i homeomorfizm
+$\psi_U:p^{-1}(U)\to U\times F$ spełniający
+$\operatorname{pr}_1\circ\psi_U=p|_{p^{-1}(U)}$.
+Odwzorowanie $\psi_U$ nazywamy lokalną trywializacją.
+Dla każdego $b\in U$ ograniczenie $\psi_U$ do włókna
+$F_b=p^{-1}(\{b\})$ jest homeomorfizmem na
+$\{b\}\times F$, a więc identyfikuje włókno z $F$.
+\end{definicja}
+
+\begin{lemat}[Lokalnie trywialna wiązka jest fibracją Serre'a]
+\label{lem:fib-wiazka-serre-v4}
+Niech $p:E\to B$ będzie lokalnie trywialną wiązką
+o typowym włóknie $F$. Wówczas $p$
+jest fibracją Serre'a.
+\end{lemat}
+\begin{proof}
+Niech $k\geq0$ będzie liczbą całkowitą. Własność
+podnoszenia dla $D^k$ równoważnie sprawdzamy dla
+homeomorficznej kostki $I^k$. Niech $H:I^k\times I\to B$
+będzie ciągłą homotopią, a $f:I^k\to E$ ciągłym podniesieniem
+jej wartości początkowych, czyli $p\circ f=H(\cdot,0)$.
+Przeciwobrazy otoczeń trywializujących tworzą otwarte pokrycie
+zwartego metrycznego sześcianu $I^k\times I$.
+Z Lematu~\ref{lem:at-liczba-lebesguea} wybieramy tak drobny skończony
+podział kostkowy (iloczyn siatki w $I^k$ i podziału czasu),
+aby obraz każdej domkniętej kostki leżał w jednym otoczeniu
+trywializującym.
+
+Niech $0=t_0<t_1<\cdots<t_N=1$ będzie wybranym
+podziałem czasu. Przedłużamy podniesienie kolejno na warstwy
+czasu $[t_j,t_{j+1}]$ dla $0\leq j<N$. W obrębie warstwy postępujemy według
+rosnących wymiarów komórek przestrzennych. Dla domkniętej komórki przestrzennej siatki
+$Q\cong I^m$ o wymiarze $0\leq m\leq k$ podniesienie
+jest już określone na
+$L_Q=(Q\times\{t_j\})\cup(\partial Q\times[t_j,t_{j+1}])$.
+Wybieramy trywializację $\psi_U$ nad otwartym $U$ takim,
+że $H(Q\times[t_j,t_{j+1}])\subseteq U$. Dotychczasowe
+podniesienie $h:L_Q\to E$ ma obraz w $p^{-1}(U)$,
+więc jego współrzędna włóknowa
+$g=\operatorname{pr}_2\circ\psi_U\circ h:L_Q\to F$
+jest ciągła.
+Istnieje retrakcja $r:Q\times[t_j,t_{j+1}]\to L_Q$:
+homeomorfizm par z dowodu Lematu~\ref{lem:fib-wzgledne-v4}
+przenosi $L_Q$ na dolną ścianę, na którą rzut jest retrakcją
+(dla $m=0$ wystarczy odwzorowanie stałe).
+Rozszerzamy współrzędną włóknową przez $g\circ r$,
+a za współrzędną podstawy przyjmujemy $H$.
+Po powrocie z trywializacji otrzymujemy ciągłe podniesienie
+$(x,t)\mapsto\psi_U^{-1}(H(x,t),g(r(x,t)))$ na pryzmacie,
+zgodne z $h$ na $L_Q$, gdyż $r|_{L_Q}=\id_{L_Q}$.
+Konstrukcje na wspólnych ścianach zgadzają się,
+a lemat o sklejaniu dla skończonego pokrycia domkniętego
+(\atlasref{GT-03::thm:topog-sklejanie-domkniete}{GT-03}) daje ciągłe podniesienie
+na całym $I^k\times I$.
 \end{proof}
 
 \begin{twierdzenie}[Długi ciąg dokładny fibracji]
 \label{thm:fib-les-v4}
-Niech $p:E\to B$ będzie fibracją Serre'a, $e_0\in E$,
-$b_0=p(e_0)$ oraz $F=p^{-1}(b_0)$. Wówczas istnieje naturalny
-ciąg dokładny grup homotopii
+Niech $p:E\to B$ będzie fibracją Serre'a między przestrzeniami
+topologicznymi, $e_0\in E$ punktem bazowym,
+$b_0=p(e_0)$ oraz $F=p^{-1}(\{b_0\})$ włóknem z topologią
+podprzestrzeni. Niech $i:F\hookrightarrow E$ będzie włączeniem.
+Wówczas istnieje naturalny ciąg dokładny grup homotopii
+(z końcowym fragmentem zbiorów z wyróżnionym elementem), który dla każdej liczby całkowitej $n\geq2$
+zawiera fragment
 \[
 \cdots\to\pi_n(F,e_0)\xrightarrow{i_*}\pi_n(E,e_0)
 \xrightarrow{p_*}\pi_n(B,b_0)\xrightarrow{\partial}\pi_{n-1}(F,e_0)
 \to\cdots.
 \]
-Na końcu otrzymujemy $\pi_1(B,b_0)\to\pi_0(F)\to\pi_0(E)\to\pi_0(B)$;
-tu dokładność rozumie się dla zbiorów z wyróżnionym punktem.
-Dla $n=2$ grupa po prawej może być nieprzemienna, choć obraz
-homomorfizmu $\partial$ jest wtedy przemienny.
+Końcowy fragment ma postać
+\[
+ \pi_1(F,e_0)\xrightarrow{i_*}\pi_1(E,e_0)
+ \xrightarrow{p_*}\pi_1(B,b_0)\xrightarrow{\partial}
+ \pi_0(F)\xrightarrow{i_*}\pi_0(E)\xrightarrow{p_*}\pi_0(B).
+\]
+Zbiory składowych łukowych mają wyróżnione elementy
+$[e_0]$ (w $F$ i $E$) oraz $[b_0]$ (w $B$).
+Strzałki $i_*,p_*$ są indukowane przez $i,p$, a $\partial$
+oznacza odwzorowanie łączące (określamy je w dowodzie).
+Naturalność oznacza, że dla drugiej fibracji $p':E'\to B'$
+z punktem $e'_0$ i $b'_0=p'(e'_0)$ oraz ciągłych odwzorowań
+$u:E\to E'$ i $v:B\to B'$ z $p'\circ u=v\circ p$
+i $u(e_0)=e'_0$ (stąd $v(b_0)=b'_0$), wszystkie kwadraty
+między odpowiednimi wyrazami ciągów są przemienne.
+Strzałki pionowe są indukowane przez $u,v$ i ograniczenie
+$u|_F:F\to (p')^{-1}(\{b'_0\})$.
+Dokładność w zbiorze z wyróżnionym punktem oznacza równość
+obrazu poprzedniej strzałki z przeciwobrazem wyróżnionego
+elementu przez następną. Nie twierdzimy, że ostatnie
+$p_*$ jest surjekcją, jeśli $p$ nie jest surjekcją.
+Dla $n=2$ grupa $\pi_1(F,e_0)$ może być nieprzemienna,
+choć obraz homomorfizmu $\partial:\pi_2(B,b_0)\to\pi_1(F,e_0)$
+jest przemienną podgrupą. W niskich stopniach
+oznaczenia $\pi_0$ odnoszą się do składowych łukowych,
+a nie do grup.
 \end{twierdzenie}
 \begin{proof}
-Z długiego ciągu pary $(E,F)$ wystarczy otrzymać naturalne
-izomorfizmy $\pi_n(E,F,e_0)\cong\pi_n(B,b_0)$ dla $n\ge2$
-oraz odpowiednią bijekcję w stopniu $1$.
-Użyjmy kostkowego opisu grup względnych: wyróżniona ściana
-$I^{n-1}\times\{0\}$ jest odwzorowywana do $F$, a wszystkie
-pozostałe ściany do $e_0$. Aby podnieść mapę
-$(I^n,\partial I^n)\to(B,b_0)$, traktujemy jej ostatnią
-współrzędną jako czas; na jednej skrajnej ścianie i na ścianach
-bocznych ustalamy $e_0$. Lemat~\ref{lem:fib-wzgledne-v4}
-rozszerza podniesienie. Otrzymujemy surjektywność.
+Korzystamy z Twierdzenia~\ref{thm:les-pi} o długim ciągu pary
+$(E,F)$. Dla każdej liczby całkowitej $n\geq1$ odwzorowanie trójek
+$p:(E,F,e_0)\to(B,\{b_0\},b_0)$ indukuje
+\[
+ P_n:\pi_n(E,F,e_0)\longrightarrow\pi_n(B,b_0),
+ \qquad [u]\longmapsto[p\circ u].
+\]
+Tu identyfikujemy $\pi_n(B,\{b_0\},b_0)$ z $\pi_n(B,b_0)$
+w modelu kostkowym, ponieważ obraz całego brzegu leży w punkcie.
+Odwzorowanie jest dobrze określone, gdyż homotopia względna
+po złożeniu z $p$ staje się homotopią względem brzegu.
+Wykażemy, że jest to izomorfizm dla $n\geq2$
+i bijekcja zbiorów z wyróżnionym punktem dla $n=1$.
 
-Jeśli dwie mapy względne $u,v$ mają homotopijne obrazy w $B$,
-podnosimy najpierw homotopię ich obrazów, przytrzymując ściany
-z wartością $e_0$. Otrzymujemy $u\simeq u'$ z $pu'=pv$.
-Następnie podnosimy stałą w czasie homotopię $pv$, przy
-z góry ustalonych wartościach $u'$ i $v$ na obu podstawach
-kostki $I^n\times I$ i na pozostałych ścianach bocznych.
-Ten ustalony fragment brzegu jest dyskiem $n$-wymiarowym:
-komplementem w brzegu całej kostki jest wnętrze
-$\bigl(I^{n-1}\times\{0\}\bigr)\times I$. Ten sam argument
-z homeomorfizmem par, co w lemacie, daje homotopię
-$u'\simeq v$ przez mapy względne. Jest to iniektywność.
-Zgodność z działaniem grupowym wynika z zachowania
-sklejania kostek przez $p$. Wstawienie uzyskanych identyfikacji
-do długiego ciągu pary daje tezę.
+W modelu kostkowym z Definicji~\ref{def:pi-wzgledne}
+oznaczmy $C=I^{n-1}\times\{0\}$, a przez $J$ sumę pozostałych
+domkniętych ścian współwymiaru $1$ kostki $I^n$,
+czyli $(\partial I^{n-1}\times I)\cup(I^{n-1}\times\{1\})$. Dla surjektywności weźmy reprezentanta
+$a:(I^n,\partial I^n)\to(B,b_0)$. Odwracamy ostatnią
+współrzędną kostki, aby górna ściana była początkową.
+Na tej ścianie i na ścianach bocznych zadajemy stałe
+podniesienie $e_0$. Lemat~\ref{lem:fib-wzgledne-v4}
+(przeniesiony z dysku na homeomorficzną kostkę)
+daje ciągłe podniesienie $u:I^n\to E$ na całej kostce, które na $J$ jest
+równe $e_0$, a na $C$ ma obraz w $F$, ponieważ $a(C)=\{b_0\}$.
+Stąd $P_n[u]=[a]$.
+
+Dla iniektywności niech $u,v:(I^n,\partial I^n,J)\to(E,F,e_0)$
+będą ciągłymi reprezentantami względnymi, a $A:I^n\times I\to B$
+ciągłą homotopią od $p\circ u$ do $p\circ v$ nieruchomą
+na $\partial I^n$, o wartości $b_0$ na tym brzegu.
+Na $I^n\times\{0\}$ zadajemy $u$, a na $J\times I$
+stałą wartość $e_0$. Względne podnoszenie dla pary CW
+$(I^n,J)$ daje homotopię od $u$ do pewnego $u'$,
+gdzie $u':I^n\to E$ i $p\circ u'=p\circ v$. Jest ona względna, ponieważ
+$A(C\times I)=\{b_0\}$.
+
+Rozważmy teraz homotopię stałą w czasie, $(x,t)\mapsto pv(x)$,
+z podniesieniem zadanym na zbiorze
+\[
+ M=(I^n\times\{0,1\})\cup(J\times I):
+\]
+na obu podstawach zadajemy odpowiednio $u'$ i $v$,
+a na $J\times I$ wartość $e_0$. Dane zgadzają się na
+przecięciach. Zbiór $M$ jest sumą wszystkich ścian
+kostki $I^{n+1}$ poza wnętrzem ściany $C\times I$.
+Po permutacji i ewentualnym odwróceniu współrzędnych
+jest dokładnie zbiorem $L$ z Lematu~\ref{lem:fib-wzgledne-v4}
+(w wersji kostkowej). Otrzymujemy podniesienie na całej
+kostce, czyli homotopię od $u'$ do $v$, która jest względna,
+gdyż $pv(C)=\{b_0\}$. To dowodzi iniektywności także dla $n=1$.
+
+Dla $n\geq2$ sklejanie reprezentantów w pierwszej
+współrzędnej w modelu względnym i absolutnym jest zachowane
+przez składanie z $p$, więc $P_n$ jest homomorfizmem grup.
+Dla $n=1$ wysyła wyróżnioną klasę stałą na element neutralny.
+Naturalność wynika z przemienności odpowiednich diagramów
+odwzorowań trójek. Ponadto $P_n\circ j_*=p_*$, gdzie
+$j_*:\pi_n(E,e_0)\to\pi_n(E,F,e_0)$ jest strzałką
+ciągu pary indukowaną przez identyczność $E$. Zastępując w ciągu pary wyrazy względne
+przez $\pi_n(B,b_0)$ przy użyciu $P_n$, otrzymujemy
+odwzorowania łączące $\partial_{\mathrm{fib}}
+=\partial_{\mathrm{para}}\circ P_n^{-1}:
+\pi_n(B,b_0)\to\pi_{n-1}(F,e_0)$ dla $n\geq2$
+(dla $n=1$ przeciwdziedziną jest $\pi_0(F)$ i jest to
+odwzorowanie zbiorów z wyróżnionym punktem).
+
+W stopniu $0$ pozostaje sprawdzić dokładność w $\pi_0(E)$.
+Składowa punktu $e\in E$ należy do przeciwobrazu
+wyróżnionej składowej $[b_0]$ przez $p_*:\pi_0(E)\to\pi_0(B)$ wtedy
+i tylko wtedy, gdy $p(e)$ można połączyć drogą z $b_0$.
+Podnosząc taką drogę od $e$ (własność podnoszenia homotopii
+dla $D^0$),
+otrzymujemy drogę kończącą się w $F$. Zatem $[e]$
+leży w obrazie $\pi_0(F)\to\pi_0(E)$. Odwrotna inkluzja
+wynika z $p(F)=\{b_0\}$. Dokładność w pozostałych miejscach,
+w tym w $\pi_1(B,b_0)$ i $\pi_0(F)$, wynika z ciągu pary.
+Przy naszej konwencji ścian $\partial$ w stopniu $1$
+przypisuje pętli składową początku jej podniesienia
+kończącego się w $e_0$.
 \end{proof}
 
 \begin{uwaga}[Jak obliczać homomorfizm łączący?]
-Dla $a:(D^n,S^{n-1})\to(B,b_0)$ podnosimy $a$ po
-ustaleniu $e_0$ na odpowiedniej części brzegu. Restrykcja
-podniesienia do pozostałej ściany leży w $F$ i reprezentuje
-$\partial[a]\in\pi_{n-1}(F,e_0)$. Wybór orientacji kostki
-może zmienić znak $\partial$, dlatego należy zachować
-jedną konwencję w całym rachunku.
+Przy oznaczeniach i założeniach Twierdzenia~\ref{thm:fib-les-v4}
+niech $n\geq2$ będzie liczbą całkowitą, a
+$a:(I^n,\partial I^n)\to(B,b_0)$ odwzorowaniem ciągłym.
+Oznaczmy przez $C=I^{n-1}\times\{0\}$ wyróżnioną ścianę,
+a przez $J$ sumę pozostałych domkniętych ścian
+współwymiaru $1$ kostki $I^n$.
+Lemat~\ref{lem:fib-wzgledne-v4} pozwala wybrać
+podniesienie $\widetilde a:I^n\to E$ odwzorowania $a$
+takie, że $\widetilde a|_J=e_0$.
+Ponieważ $a(C)=\{b_0\}$ oraz $\partial C\subseteq J$,
+ograniczenie $\widetilde a|_C$ reprezentuje klasę
+\[
+ \partial[a]=[\widetilde a|_C]\in\pi_{n-1}(F,e_0).
+\]
+Ograniczenie do $C$ jest tu traktowane jako odwzorowanie
+kostki $I^{n-1}$ przez identyfikację $x\mapsto(x,0)$.
+Dobre określenie klasy, niezależne od wyboru podniesienia
+i reprezentanta $a$, wynika z izomorfizmu $P_n$ i konstrukcji
+$\partial_{\mathrm{fib}}$ w dowodzie twierdzenia.
+Zmiana konwencji orientacji i sklejania może zastąpić
+tę klasę klasą odwrotną, dlatego w całym rachunku
+zachowujemy jedną konwencję.
 \end{uwaga}
 
 \section{Transport wzdłuż drogi i monodromia}
+
+\noindent\emph{Powiązania tematyczne w Bibliotece matematycznej:} \atlasref{AA-03::aa:def:dzialanie}{AA-03: algebraiczne działania grup}.
+
 \begin{stwierdzenie}
-Niech $p:E\to B$ będzie fibracją Hurewicza, a $\gamma:I\to B$
-drogą od $b_0$ do $b_1$. Istnieje transport ciągły
-$T_\gamma:F_{b_0}\to F_{b_1}$ będący równoważnością
-homotopijną. Jego klasa homotopii zależy tylko od klasy
-$\gamma$ względem końców.
+Niech $p:E\to B$ będzie fibracją Hurewicza między przestrzeniami
+topologicznymi, a $\gamma:I\to B$ drogą ciągłą od $b_0=\gamma(0)$
+do $b_1=\gamma(1)$. Oznaczamy $F_b=p^{-1}(\{b\})$ z topologią
+podprzestrzeni. Każde ciągłe podniesienie
+$\widetilde H:F_{b_0}\times I\to E$ rodziny $(x,t)\mapsto\gamma(t)$
+spełniające $p(\widetilde H(x,t))=\gamma(t)$ i
+$\widetilde H(x,0)=x$ dla $(x,t)\in F_{b_0}\times I$
+wyznacza ciągły transport
+$T_\gamma:F_{b_0}\to F_{b_1}$, $T_\gamma(x)=\widetilde H(x,1)$.
+Takie podniesienie istnieje, każdy otrzymany transport jest
+równoważnością homotopijną, a jego klasa homotopii nieopartej
+zależy tylko od klasy drogi $\gamma$ względem końców.
 \end{stwierdzenie}
 \begin{proof}
 Stosujemy własność podnoszenia do $Z=F_{b_0}$,
-$f:F_{b_0}\hookrightarrow E$ i $H(x,t)=\gamma(t)$, a następnie
+$f:F_{b_0}\hookrightarrow E$ i $H:F_{b_0}\times I\to B$, $H(x,t)=\gamma(t)$, a następnie
 kładziemy $T_\gamma(x)=\widetilde H(x,1)$.
-Podobnie wybieramy transport wzdłuż drogi odwróconej.
-Aby wykazać, że są to odwrotności z dokładnością do homotopii,
-zauważmy, że $\gamma*\overline\gamma$ jest homotopijna względem
-końców drodze stałej. Złączone podniesienia dają transport wzdłuż
-złożenia; własność podnoszenia homotopii rodzin dróg zapewnia
-homotopię z transportem wzdłuż drogi stałej. Ten ostatni można
-wybrać jako identyczność. Analogicznie dowodzimy
-$T_\gamma T_{\overline\gamma}\simeq\id$.
+Ciągłość do włókna wynika z ciągłości ograniczenia do chwili $1$
+i z $p(\widetilde H(x,1))=b_1$. Jeśli jedno z włókien jest puste,
+to drugie również: w przeciwnym razie można podnieść drogę
+lub drogę odwrotną z punktu niepustego włókna (własność
+podnoszenia względem punktu). W tym przypadku jedyne
+odwzorowanie między pustymi włóknami jest homeomorfizmem.
+
+Wykażmy niezależność klasy homotopii od wyboru podniesienia
+i od reprezentanta drogi. Niech $\gamma_0,\gamma_1:I\to B$
+będą drogami od $b_0$ do $b_1$, homotopijnymi względem końców
+przez ciągłe $\Gamma:I\times I\to B$ z
+$\Gamma(t,i)=\gamma_i(t)$ dla $i=0,1$ oraz
+$\Gamma(0,s)=b_0$, $\Gamma(1,s)=b_1$ dla każdego $s\in I$.
+Niech $\widetilde H_i:F_{b_0}\times I\to E$ ($i=0,1$) będą dowolnymi
+ciągłymi podniesieniami $\gamma_i$ zaczynającymi się
+od włączenia $F_{b_0}\hookrightarrow E$.
+Na trzech bokach kwadratu parametrów $(t,s)$,
+danych przez $s=0$, $s=1$ i $t=0$,
+zadajemy odpowiednio $\widetilde H_0$,
+$\widetilde H_1$ i odwzorowanie $(x,s)\mapsto x$.
+Na przecięciach dane zgadzają się, bo
+$\widetilde H_0(x,0)=x=\widetilde H_1(x,0)$.
+Definiują więc ciągłe odwzorowanie $h:F_{b_0}\times L\to E$
+przez sklejanie na trzech domkniętych podzbiorach,
+gdzie $L=(I\times\{0,1\})\cup(\{0\}\times I)$.
+Mamy $p(h(x,t,s))=\Gamma(t,s)$ dla $(t,s)\in L$.
+Zbiór $L$ jest łukiem w brzegu kwadratu.
+Po zamianie lub odwróceniu współrzędnych stosujemy
+homeomorfizm par skonstruowany w dowodzie
+Lematu~\ref{lem:fib-wzgledne-v4} dla $k=1$,
+przenoszący ten łuk na dolny bok $I\times\{0\}$.
+Niech $\Phi:(I^2,L)\to(I^2,I\times\{0\})$
+będzie tak otrzymanym homeomorfizmem par. Dla
+$\Gamma\circ\Phi^{-1}$ (niezależnej od $x$) i początkowych
+danych $(x,u)\mapsto h(x,\Phi^{-1}(u,0))$ stosujemy
+własność podnoszenia homotopii względem $F_{b_0}\times I$.
+Po złożeniu podniesienia z $\id_{F_{b_0}}\times\Phi$
+otrzymujemy ciągłe $\mathcal H:F_{b_0}\times I^2\to E$
+rozszerzające $h$ i spełniające $p(\mathcal H(x,t,s))=\Gamma(t,s)$.
+Jego ograniczenie $(x,s)\mapsto\mathcal H(x,1,s)$ jest homotopią
+w $F_{b_1}$ między dwoma wybranymi transportami.
+Argument obejmuje również różne podniesienia tej samej drogi.
+
+Wybierzmy teraz podniesienie $\widetilde K:F_{b_1}\times I\to E$
+drogi odwrotnej $\overline\gamma(t)=\gamma(1-t)$
+zaczynające się od włączenia $F_{b_1}\hookrightarrow E$.
+Podniesienie konkatenacji $\gamma*\overline\gamma$ (najpierw
+$\gamma$, potem $\overline\gamma$, każda w połowie czasu) ma wzór
+$\widetilde H(x,2t)$ dla $0\leq t\leq1/2$ i
+$\widetilde K(T_\gamma(x),2t-1)$ dla $1/2\leq t\leq1$.
+Jest ciągłe przez sklejanie, ponieważ w chwili $1/2$
+obie wartości są równe $T_\gamma(x)$.
+Otrzymujemy transport $T_{\overline\gamma}\circ T_\gamma$.
+Ta droga jest homotopijna względem końców
+drodze stałej, dla której można wybrać
+podniesienie stałe. Z udowodnionej
+niezależności wynika
+$T_{\overline\gamma}\circ T_\gamma\simeq\id_{F_{b_0}}$.
+Zamieniając role $\gamma$ i $\overline\gamma$, stosujemy
+ten sam argument do $\overline\gamma*\gamma$, która jest
+homotopijna względem końców do drogi stałej w $b_1$,
+i otrzymujemy $T_\gamma\circ T_{\overline\gamma}\simeq\id_{F_{b_1}}$.
 \end{proof}
 
-\begin{przyklad}[Butelka Kleina]
-Dla $K=(S^1\times I)/((z,1)\sim(\overline z,0))$
-rzut na $I/(0\sim1)\cong S^1$ jest wiązką o włóknie $S^1$.
-Monodromia działa na $\pi_1(S^1)=\Z$ przez $m\mapsto-m$.
-Z tego wynika prezentacja
-$\pi_1(K)\cong\langle a,b\mid aba^{-1}=b^{-1}\rangle$.
-Grupa nie jest iloczynem prostym dwóch kopii $\Z$.
+Przy powyższych założeniach niech $b_2\in B$, a $\eta:I\to B$
+będzie drogą od $b_1$ do $b_2$. Sklejenie podniesień
+(z tym samym przeskalowaniem czasu) daje
+$T_{\gamma*\eta}\simeq T_\eta\circ T_\gamma$, gdzie
+$\gamma*\eta$ oznacza najpierw przebiegnięcie $\gamma$, a potem
+$\eta$. Dla pętli w $b_0$ otrzymujemy więc prawe działanie
+$\pi_1(B,b_0)$ na grupie homologii singularnej
+$H_q(F_{b_0};\Z)$ dla każdej liczby całkowitej $q\geq0$:
+dla $u\in H_q(F_{b_0};\Z)$ i $[\gamma]\in\pi_1(B,b_0)$
+kładziemy $u\cdot[\gamma]=(T_\gamma)_*u$.
+Jest ono dobrze określone z niezmienniczości homotopijnej
+homologii (Twierdzenie~\ref{thm:homotopia-singularna}).
+Transport wzdłuż drogi stałej indukuje identyczność, a wzór
+na konkatenację daje $u\cdot([\gamma][\eta])=(u\cdot[\gamma])\cdot[\eta]$.
+To działanie przez automorfizmy grupy abelowej nazywamy
+\emph{monodromią}. Lewe działanie określa wzór
+$[\gamma]\cdot u=(T_{\overline\gamma})_*u$. Transport nie musi zachowywać wybranego
+punktu włókna. Dlatego działanie na opartych grupach
+homotopii wymaga dodatkowego uzgodnienia punktów bazowych.
+
+Niech teraz $p:E\to B$ będzie dowolną fibracją Serre'a
+między przestrzeniami topologicznymi. Nie zakładamy istnienia
+ciągłego transportu całego włókna, gdyż nie musi ono być
+kompleksem CW.
+Można jednak skonstruować monodromię homologiczną za pomocą
+fibracji cofniętej wzdłuż drogi $\gamma:I\to B$:
+\[
+ E_\gamma=\{(t,e)\in I\times E:p(e)=\gamma(t)\}.
+\]
+Zbiór $E_\gamma$ ma topologię podprzestrzeni $I\times E$.
+Rzut $p_\gamma:E_\gamma\to I$, $(t,e)\mapsto t$, jest
+fibracją Serre'a. Ogólniej, dla ciągłego $g:Q\to B$ z przestrzeni
+topologicznej $Q$ cofnięcie $E_g=\{(q,e)\in Q\times E:p(e)=g(q)\}$
+ma tę własność: dla ciągłych $H:D^k\times I\to Q$
+i $f=(f_Q,f_E):D^k\to E_g$ z $f_Q=H(\cdot,0)$ podnosimy
+$g\circ H$ względem $f_E$. Otrzymane ciągłe podniesienie
+$K:D^k\times I\to E$ spełnia $p\circ K=g\circ H$,
+więc $(H,K):D^k\times I\to E_g$ jest żądanym podniesieniem.
+Dotyczy to każdej liczby całkowitej $k\geq0$.
+Włączenia $j_i:F_{\gamma(i)}\to E_\gamma$, $e\mapsto(i,e)$,
+dla $i=0,1$, są słabymi równoważnościami homotopijnymi
+w sensie Definicji~\ref{def:slaba-rownowaznosc}.
+Ponieważ $I$ jest ściągalny, Twierdzenie~\ref{thm:fib-les-v4}
+dla $p_\gamma$ z dowolnym punktem bazowym $(i,e)$, gdzie
+$e\in F_{\gamma(i)}$, daje izomorfizmy
+$\pi_n(F_{\gamma(i)},e)\to\pi_n(E_\gamma,(i,e))$
+dla każdego $n\geq1$ (także dla $n=1$, ponieważ
+$\pi_2(I,i)=0=\pi_1(I,i)$).
+Na składowych łukowych surjektywność wynika z podnoszenia
+dróg: dla $(t,e)\in E_\gamma$ podnosimy drogę $s\mapsto
+(1-s)t+si$ od $(t,e)$; jej koniec leży we włóknie nad $i$. Dla iniektywności niech $\alpha:I\to E_\gamma$ łączy
+dwa punkty włókna nad $i$. Rzut $p_\gamma\circ\alpha$
+jest pętlą w $i$ i ma homotopię do stałej w $i$ względem
+końców przez liniową interpolację w $I$. Podnosimy ją z
+początkowym $\alpha$ i stałymi końcami przez
+Lemat~\ref{lem:fib-wzgledne-v4} dla $(I,\partial I)$.
+Końcowa droga leży w tym samym włóknie, więc punkty
+należą do jednej jego składowej łukowej. Jeśli włókno
+jest puste, surjektywność na składowych oznacza, że
+$E_\gamma$ także jest puste. W szczególności, jeżeli
+$E_\gamma$ i oba włókna mają typ homotopijny kompleksów CW,
+Twierdzenie~\ref{thm:whitehead} daje równoważności homotopijne $j_i$:
+po złożeniu z równoważnościami do modeli CW otrzymujemy
+słabą równoważność między kompleksami CW, a jej odwrotność
+homotopijną przenosimy na pierwotne przestrzenie.
+Dla liczby całkowitej $q\geq0$ transport w homologii od $0$ do $1$ ma postać
+$(j_1)_*^{-1}\circ(j_0)_*:H_q(F_{\gamma(0)};\Z)\to H_q(F_{\gamma(1)};\Z)$.
+Aby nie wymagać typu CW przestrzeni całkowitej ani włókna,
+udowodnimy potrzebny fakt homologiczny bezpośrednio.
+
+\begin{lemat}
+\label{lem:fib-homologia-kontrakcja}
+Niech $p':Y\to Q$ będzie fibracją Serre'a między przestrzeniami
+topologicznymi, a $q_0\in Q$ i $c:Q\times I\to Q$ ciągłą
+kontrakcją do $q_0$ nieruchomą na $q_0$, to znaczy
+$c(q,0)=q$, $c(q,1)=q_0$, $c(q_0,t)=q_0$ dla wszystkich
+$q\in Q$, $t\in I$. Wówczas włączenie
+$i:A=(p')^{-1}(\{q_0\})\hookrightarrow Y$ indukuje
+izomorfizm $i_*:H_n(A;\Z)\to H_n(Y;\Z)$ dla każdej liczby
+całkowitej $n\geq0$.
+\end{lemat}
+\begin{proof}
+Dla każdego $n\geq0$ i każdego ciągłego sympleksu singularnego
+$\sigma:\Delta^n\to Y$ (gdzie $\Delta^n$ jest standardowym
+domkniętym $n$-sympleksem)
+skonstruujemy homotopię $G_\sigma:\Delta^n\times I\to Y$
+podnoszącą $(x,t)\mapsto c(p'(\sigma(x)),t)$,
+z $G_\sigma(x,0)=\sigma(x)$.
+Wybieramy ją indukcyjnie względem $n$, wymagając zgodności
+ze wszystkimi ścianami: dla $n\geq1$ i $0\leq i\leq n$ niech
+$\delta_i:\Delta^{n-1}\to\Delta^n$ będzie standardowym
+włączeniem ściany przeciwległej $i$-temu wierzchołkowi. Wymagamy,
+aby dla każdego $(x,t)\in\Delta^{n-1}\times I$
+\[
+ G_\sigma(\delta_i(x),t)=G_{\sigma\circ\delta_i}(x,t).
+\]
+Dla $n=0$ stosujemy podnoszenie dróg, wybierając podniesienie
+dla każdego punktu $Y$ (dla punktów $A$ stałe). Jeśli $Y$ jest
+puste, nie ma sympleksów i obie grupy homologii są zerowe. W kolejnym
+wymiarze wybieramy dokładnie jedną homotopię dla każdego
+odwzorowania $\sigma$, niezależnie od tego, ile razy występuje
+ono jako ściana innych sympleksów. Dla $n=1$ ściany są rozłączne.
+Dla $n\geq2$ homotopie ścian zgadzają się na przecięciach:
+dla $i<j$ tożsamość włączeń ścian
+$\delta_j\circ\delta_i=\delta_i\circ\delta_{j-1}$
+(w odpowiednich wymiarach) i warunek indukcyjny sprowadzają
+oba ograniczenia do homotopii tego samego $(n-2)$-sympleksu.
+Wraz z $\sigma$ w chwili $0$ dają więc ciągłe
+podniesienie na $(\partial\Delta^n\times I)\cup
+(\Delta^n\times\{0\})$. Lemat~\ref{lem:fib-wzgledne-v4}
+przedłuża je na cały pryzmat, ponieważ $\Delta^n$ jest
+homeomorficzny z $D^n$ przez homeomorfizm przenoszący brzegi
+na siebie. Dla każdego sympleksu
+o obrazie w $A$ wybieramy homotopię stałą w czasie;
+jest to zgodne z indukcją na ścianach.
+Wybory dotyczą zbioru sympleksów singularnych wszystkich
+wymiarów.
+
+Dla każdego $n\geq0$ definiujemy homomorfizm
+$R_n:C_n(Y;\Z)\to C_n(A;\Z)$ grup singularnych łańcuchów
+przez przedłużenie $\Z$-liniowe reguły
+$R_n(\sigma)=G_\sigma(\cdot,1)$. Wartości leżą w $A$, bo
+$p'(G_\sigma(x,1))=c(p'(\sigma(x)),1)=q_0$.
+Warunek na ścianach zapewnia $\partial R_n=R_{n-1}\partial$
+dla $n\geq1$ przez naprzemienną sumę ograniczeń, a dla $n=0$
+obie strony są zerowe (przyjmujemy $R_{-1}=0$).
+Otrzymujemy odwzorowanie kompleksów $R$.
+Dla włączenia $i:A\hookrightarrow Y$ mamy $R i_\#=\id$,
+gdzie $i_\#$ jest indukowanym odwzorowaniem kompleksów.
+Stosując do każdego $G_\sigma$ operator pryzmatu z dowodu
+Twierdzenia~\ref{thm:homotopia-singularna}, otrzymujemy
+homomorfizmy pryzmatyczne $P_n:C_n(Y;\Z)\to C_{n+1}(Y;\Z)$,
+przedłużając liniowo sumy zorientowanych sympleksów pryzmatu
+dla poszczególnych $G_\sigma$. Otrzymujemy
+$\partial P_n+P_{n-1}\partial=i_\#R_n-\id_{C_n(Y;\Z)}$
+(przy $P_{-1}=0$), czyli homotopię łańcuchową.
+Istotnie, rachunek brzegu pryzmatu daje dwie podstawy
+$i_\#R(\sigma)-\sigma$, a ściany boczne odpowiadają
+operatorowi pryzmatu na $\partial\sigma$ dzięki
+wymuszonej zgodności homotopii ścian. Nie jest potrzebna
+globalna homotopia na $Y\times I$.
+W konsekwencji $i_*$ i $R_*$ są wzajemnie odwrotnymi
+izomorfizmami.
+\end{proof}
+
+Dla każdej drogi $\gamma:I\to B$ i każdej liczby całkowitej
+$q\geq0$ definiujemy zatem transport homologii
+$\tau_\gamma=(j_1)_*^{-1}\circ(j_0)_*:
+H_q(F_{\gamma(0)};\Z)\to H_q(F_{\gamma(1)};\Z)$.
+Lemat~\ref{lem:fib-homologia-kontrakcja} stosuje się
+do przedziału z kontrakcją $c(t,s)=(1-s)t+si$ nieruchomą
+na $i$ dla $i=0,1$, więc oba izomorfizmy istnieją bez
+założeń CW. Jeżeli $\gamma_0$ i $\gamma_1$ są homotopijne
+względem końców przez $\Gamma:I^2\to B$, cofamy
+fibrację wzdłuż $\Gamma$. W jej przestrzeni całkowitej
+każde z czterech włączeń włókien narożnych indukuje
+izomorfizm homologii, na mocy tego samego lematu dla kwadratu
+z liniową kontrakcją do odpowiedniego narożnika.
+Włączenia włókien do cofnięć wzdłuż boków, a następnie
+do cofnięcia nad kwadratem, są zgodne z włączeniami
+narożników. Jeśli $a,b$ są końcami danego boku, a
+$k_a,k_b$ oznaczają włączenia włókien w przestrzeń nad kwadratem,
+to z faktoryzacji przez przestrzeń nad bokiem wynika
+$(k_b)_*\circ\tau_{\mathrm{bok}}=(k_a)_*$,
+gdzie $\tau_{\mathrm{bok}}$ jest transportem wzdłuż drogi
+wyznaczonej przez ten bok (od $a$ do $b$). Transport wzdłuż każdego boku jest więc
+złożeniem izomorfizmu z włókna początkowego do homologii
+przestrzeni całkowitej nad kwadratem z odwrotnością
+izomorfizmu dla włókna końcowego. Pionowe boki odpowiadają
+drogom stałym, dla których cofnięcie jest iloczynem
+$I\times F_b$, gdzie $b$ jest wartością danej drogi stałej,
+i transport jest identycznością.
+Przemienność diagramu daje $\tau_{\gamma_0}=\tau_{\gamma_1}$.
+
+Dla dowolnych dróg $\gamma,\eta:I\to B$ z
+$\gamma(1)=\eta(0)$ i konkatenacji $\gamma*\eta$ stosujemy ten sam argument
+do cofnięcia nad $I$, jego podprzedziałów
+$[0,1/2]$, $[1/2,1]$ i trzech włókien.
+Po utożsamieniu podprzedziałów z $I$ otrzymujemy
+$\tau_{\gamma*\eta}=\tau_\eta\circ\tau_\gamma$.
+Dla drogi stałej transport jest identycznością, ponieważ
+oba włączenia do iloczynu $I\times F_b$ są homotopijne.
+W ten sposób przypisanie $b\mapsto H_q(F_b;\Z)$,
+$[\gamma]\mapsto\tau_\gamma$ jest \emph{systemem lokalnym}:
+funktorem z grupoidu fundamentalnego podstawy (obiekty to
+punkty $B$, morfizmy to klasy dróg względem końców, składanie
+to konkatenacja) do kategorii grup abelowych i homomorfizmów.
+Dla pętli daje ono prawe działanie przez automorfizmy jak wyżej.
+Jeżeli istnieje ciągłe podniesienie
+$\widetilde H:F_{\gamma(0)}\times I\to E$ rodziny dróg
+$\gamma$ zaczynające się od włączenia, to transport
+$T_\gamma(e)=\widetilde H(e,1)$ jest ciągły, a homotopia
+$F_{\gamma(0)}\times I\to E_\gamma$,
+$(e,t)\mapsto(t,\widetilde H(e,t))$
+łączy $j_0$ z $j_1\circ T_\gamma$. Stąd
+$\tau_\gamma=(T_\gamma)_*$, zgodnie z poprzednią
+konstrukcją dla fibracji Hurewicza.
+
+\begin{przyklad}[Butelka Kleina: monodromia odwraca orientację]
+\label{prz:fib-klein-monodromia}
+Niech $S^1=\{z\in\C:|z|=1\}$ z topologią podprzestrzeni
+i niech $K$ będzie butelką Kleina z topologią ilorazową:
+\[
+ K=(S^1\times I)/\bigl((z,1)\sim(\overline z,0)\bigr),
+\]
+gdzie relacja równoważności jest generowana przez podane
+identyfikacje dla wszystkich $z\in S^1$.
+Odwzorowanie $p:K\to I/(0\sim1)\cong S^1$,
+$p([z,t])=[t]$ (klasę $[t]$ utożsamiamy z $e^{2\pi it}$),
+jest dobrze określoną ciągłą surjekcją, ponieważ rzut na
+drugą współrzędną złożony z projekcją ilorazową podstawy
+jest stały na klasach relacji. Jest lokalnie trywialną
+wiązką o typowym włóknie $S^1$. Istotnie, nad łukiem nieprzechodzącym
+przez punkt sklejania mamy zwykły iloczyn łuku z $S^1$;
+nad krótkim łukiem przechodzącym przez punkt sklejania
+wybieramy $0<\varepsilon<1/2$ i współrzędną rzeczywistą
+$r\in(-\varepsilon,\varepsilon)$ w podstawie. Trywializacja
+przypisuje $[z,t]$ parę $([t],z)$ dla $0\leq t<\varepsilon$
+i $([t],\overline z)$ dla $1-\varepsilon<t\leq1$,
+zgodnie z $r=t$ lub $r=t-1$.
+Na sklejonych końcach formuły są zgodne, a odwrotność
+wysyła $([r],u)$ na $[u,r]$ dla $r\geq0$ i
+$[\overline u,r+1]$ dla $r\leq0$. Ciągłość trywializacji wynika z ciągłości formuł na
+dwóch rozłącznych pasach przeciwobrazu otwartego łuku
+i z definicji topologii ilorazowej (ograniczenie odwzorowania
+ilorazowego nad otwartym zbiorem jest ilorazowe).
+Ciągłość odwrotności wynika ze sklejania na dwóch
+względnie domkniętych półprzedziałach $r\geq0$ i $r\leq0$.
+Możemy również wykazać bezpośrednio, że $p$ jest fibracją
+Hurewicza. Zapiszmy $K$ jako iloraz $S^1\times\R$ przez
+relację $(z,r+1)\sim(\overline z,r)$ dla $(z,r)\in S^1\times\R$.
+Jest to ten sam iloraz: każdy orbitowy reprezentant ma
+parametr w $[0,1]$, a na tym przedziale jedyne dodatkowe
+identyfikacje dotyczą końców. Włączenie pasa $S^1\times I$
+indukuje ciągłą bijekcję, której odwrotność jest ciągła
+na obrazach otwartych pasów długości mniejszej od $1$
+(po przesunięciu do $[0,1]$ i sklejeniu przy końcach).
+Niech $Z$ będzie przestrzenią topologiczną, $H:Z\times I\to S^1$
+ciągłą homotopią, a $f:Z\to K$ ciągłym odwzorowaniem
+z $p\circ f=H(\cdot,0)$. Na każdym z otwartych zbiorów
+$V\subseteq Z$ otrzymanych jako przeciwobrazy krótkich łuków
+przez $p\circ f$ wybieramy ciągłych przedstawicieli
+$f(x)=[u(x),r(x)]$ z $u:V\to S^1$, $r:V\to\R$.
+Dla pustego $Z$ jedyne podniesienie jest wystarczające.
+Nakrycie $\R\to\R/\Z\cong S^1$, $r\mapsto[r]$,
+pozwala podnieść ograniczenie $H|_{V\times I}$ do rzeczywistych
+parametrów $\widetilde r:V\times I\to\R$ z
+$\widetilde r(x,0)=r(x)$ (nakrycia są fibracjami Hurewicza
+na mocy przykładu z pierwszej sekcji). Lokalna ciągła formuła
+$(x,t)\mapsto[u(x),\widetilde r(x,t)]$ daje podniesienie
+$H|_{V\times I}$ zgodne z $f$ w chwili $0$.
+Dla dwóch przedstawicieli tego samego $f(x)$ różnica
+parametrów jest liczbą całkowitą $m=m(x)$, a współrzędna
+$u$ zmienia się przez $\rho^m$, gdzie $\rho(u)=\overline u$
+jest inwolucją (dla ujemnych $m$ stosujemy jej odwrotność).
+Jednoznaczność podnoszenia drogi przez nakrycie dla każdego
+ustalonego $x$ gwarantuje to samo przesunięcie
+$\widetilde r$ przez cały czas. Zatem lokalne formuły
+wyznaczają to samo odwzorowanie w $K$ i sklejają się
+do ciągłego podniesienia na $Z\times I$.
+
+Utożsamiamy włókno nad $b_0=[0]$ z $S^1$ przez
+$z\mapsto[z,0]$. Rodzina podniesień $S^1\times I\to K$,
+$(z,t)\mapsto[z,t]$, drogi $t\mapsto[t]$ zaczyna się
+od $[z,0]$, a kończy w $[z,1]=[\overline z,0]$.
+Zatem transport wzdłuż tej pętli jest odbiciem $\rho$ okręgu.
+Zachowuje punkt $1$, więc indukuje automorfizm
+$\pi_1(S^1,1)\cong\Z$, $m\mapsto-m$, ponieważ dla $m\in\Z$
+i $s\in I$
+$\overline{e^{2\pi i m s}}=e^{-2\pi i m s}$.
+
+Przyjmijmy punkt bazowy $e_0=[1,0]\in K$.
+Niech $a,b\in\pi_1(K,e_0)$ będą klasami pętli
+$t\mapsto[1,t]$ i $s\mapsto[e^{2\pi is},0]$ odpowiednio.
+Pierwsza pochodzi z przekroju podstawy, a druga z generatora
+grupy podstawowej włókna. Monodromia w $H_1(S^1;\Z)$
+również jest mnożeniem przez $-1$ z naturalności
+abelianizacji (Twierdzenie~\ref{thm:hurewicz-h1}).
+Ciągłe odwzorowanie kwadratu $I^2\to K$,
+$(s,t)\mapsto[e^{2\pi i s},t]$, ma dolny brzeg
+$b$, górny brzeg $b^{-1}$ (przy rosnącym $s$) oraz oba
+pionowe brzegi $a$. Przy konkatenacji od lewej do prawej brzeg kwadratu
+(zaczynając w lewym dolnym rogu i idąc w prawo) ma klasę
+$baba^{-1}$, ponieważ górny brzeg przebiegamy w odwrotnym
+kierunku. Ta klasa jest trywialna, gdyż kwadrat ją wypełnia,
+więc $aba^{-1}=b^{-1}$.
+Na mocy Lematu~\ref{lem:fib-wiazka-serre-v4} i długiego
+ciągu dokładnego (Twierdzenie~\ref{thm:fib-les-v4}), ponieważ
+$\pi_2(S^1,1)=0$ z nakrycia $\R\to S^1$
+(Stwierdzenie~\ref{prop:pi-n-nakrycie}) i włókno jest
+łukowo spójne, otrzymujemy krótki ciąg dokładny grup
+\[
+ 1\to\Z\xrightarrow{i_*}\pi_1(K,e_0)\xrightarrow{p_*}\Z\to1,
+\]
+gdzie $1$ oznacza grupę trywialną, a obie kopie $\Z$
+utożsamiamy z grupami podstawowymi okręgów przez generatory
+dodatniego obiegu. Przekrój $s:S^1\to K$, $s([t])=[1,t]$,
+jest dobrze określony i ciągły przez topologię ilorazową
+oraz zachowuje bazę. Indukowany homomorfizm $s_*$ rozszczepia ten ciąg,
+gdyż $p\circ s=\id_{S^1}$, stąd $p_*\circ s_*=\id_{\pi_1(S^1,1)}$.
+Każdy element $\pi_1(K,e_0)$ ma więc jednoznaczną postać $b^m a^n$
+dla $(m,n)\in\Z^2$:
+$n$ jest jego obrazem przez $p_*$, a po pomnożeniu z prawej
+strony przez $a^{-n}$ otrzymujemy element jądra,
+jednoznacznie równy $b^m$.
+Relacja sprzężenia daje
+$(b^m a^n)(b^{m'}a^{n'})=b^{m+(-1)^n m'}a^{n+n'}$
+dla wszystkich $m,n,m',n'\in\Z$. Jednoznaczność postaci normalnej
+wyklucza dodatkowe relacje i daje iloczyn półprosty
+$\Z\rtimes_{(-1)}\Z$: druga kopia $\Z$ działa na pierwszej
+przez $n\mapsto(m\mapsto(-1)^n m)$.
+Wynika stąd prezentacja
+\[
+ \pi_1(K,e_0)\cong
+ \langle a,b\mid aba^{-1}=b^{-1}\rangle.
+\]
+Nie jest to iloczyn prosty $\Z\times\Z$:
+jego grupa jest nieprzemienna.
+Po abelianizacji dostajemy relację $2[b]=0$, gdzie $[b]$
+oznacza obraz elementu $b$ w abelianizacji; nie ma innych
+relacji poza przemiennością, więc abelianizacja jest
+izomorficzna z $\Z\oplus\Z/2\Z$, zgodnie z
+Przykładem~\ref{prz:pi1-klein-hurewicz}.
 \end{przyklad}
 
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \fill[manifoldblue!7] (0,0) rectangle (5,2.45);
+  \draw[manifoldblue!65!black,thick] (0,0) rectangle (5,2.45);
+  \draw[->,manifoldgold!85!black,very thick]
+     (.6,-.15)--(4.35,-.15) node[midway,below=3pt] {$t:0\to1$};
+  \draw[->,manifoldred,thick] (0,.38)--(0,2.0);
+  \draw[->,manifoldred,thick] (5,2.0)--(5,.38);
+  \node[manifoldred,left=3pt] at (0,1.24) {$z$};
+  \node[manifoldred,right=3pt] at (5,1.24) {$\overline z$};
+  \node at (2.5,1.35) {$S^1\times I$};
+  \node[below] at (0,0) {$0$};
+  \node[below] at (5,0) {$1$};
+\end{tikzpicture}
+\caption{Walec ze sklejeniem końców przez sprzężenie
+zespolone: transport wokół podstawy odwraca orientację
+włókna, więc działa na $\pi_1(S^1,1)\cong\Z$ przez $m\mapsto-m$.
+Rysunek jest schematem identyfikacji, nie zanurzeniem butelki Kleina.}
+\label{fig:fib-klein-monodromia}
+\end{figure}
+
 \section{Fibracja przestrzeni dróg}
-Dla punktowanej przestrzeni $(B,b_0)$ określmy
-$PB=\{\gamma:I\to B:\gamma(0)=b_0\}$ oraz
-$\Omega B=\{\gamma\in PB:\gamma(1)=b_0\}$.
 \begin{twierdzenie}
-Ewaluacja $\mathrm{ev}_1:PB\to B$, $\gamma\mapsto\gamma(1)$,
-jest fibracją Hurewicza z włóknem $\Omega B$, a $PB$ jest
-ściągalna. Dla $n\ge2$ zachodzi
+Niech $B$ będzie przestrzenią topologiczną, $b_0\in B$
+punktem bazowym, a $I=[0,1]$ przedziałem z topologią standardową.
+Przestrzenie
+\[
+ PB=\{\gamma\in B^I:\gamma(0)=b_0\},
+ \qquad
+ \Omega B=\{\gamma\in PB:\gamma(1)=b_0\}
+\]
+wyposażmy w topologie podprzestrzeni pochodzące z topologii
+zwarto-otwartej na $B^I$. Niech $c_{b_0}:I\to B$ oznacza drogę stałą o wartości $b_0$.
+Przestrzenie $PB$ i $\Omega B$ nazywamy odpowiednio przestrzenią
+dróg rozpoczynających się w $b_0$ i przestrzenią pętli opartych w $b_0$.
+Odwzorowanie ewaluacji
+$\mathrm{ev}_1:PB\to B$, $\gamma\mapsto\gamma(1)$,
+jest fibracją Hurewicza o włóknie nad $b_0$ równym
+$\Omega B$, a $PB$ jest ściągalna do $c_{b_0}$.
+Obraz $\mathrm{ev}_1$ jest składową łukową $b_0$; nie
+zakładamy spójności łukowej całej podstawy.
+Dla każdej liczby całkowitej $n\ge2$ zachodzi
+naturalny izomorfizm grup
 $\pi_n(B,b_0)\cong\pi_{n-1}(\Omega B,c_{b_0})$;
-ponadto $\pi_1(B,b_0)$ jest w naturalnej bijekcji z
-$\pi_0(\Omega B)$.
+ponadto $\pi_1(B,b_0)$ jest w naturalnej bijekcji zbiorów
+z wyróżnionym elementem z $\pi_0(\Omega B)$, gdzie wyróżniamy
+składową $c_{b_0}$. Naturalność dotyczy ciągłych odwzorowań
+przestrzeni z punktami bazowymi.
 \end{twierdzenie}
 \begin{proof}
-Niech $f:Z\to PB$ oraz $H:Z\times I\to B$ spełniają
-$H(z,0)=f(z)(1)$. Wybieramy podniesienie $\widetilde H(z,t)$
-łącząc najpierw $f(z)$, a następnie przebiegając odcinek
-$H(z,s)$ dla $0\le s\le t$. Żeby zachować warunek
+Niech $Z$ będzie dowolną przestrzenią topologiczną,
+a $f:Z\to PB$ i $H:Z\times I\to B$ ciągłymi
+odwzorowaniami spełniającymi $H(z,0)=f(z)(1)$ dla każdego $z\in Z$.
+Dla $(z,t)\in Z\times I$ definiujemy funkcję
+$\widetilde H(z,t):I\to B$, łącząc najpierw drogę $f(z)$,
+a następnie drogę $s\mapsto H(z,s)$ ograniczoną do $[0,t]$. Żeby zachować warunek
 $\widetilde H(z,0)=f(z)$, stosujemy zmienny podział parametru:
 \[
 \widetilde H(z,t)(u)=
@@ -171,89 +897,555 @@ f(z)\!\left(\dfrac{u}{1-t/2}\right),&0\le u\le1-t/2,\\[4pt]
 H\!\left(z,2u-2+t\right),&1-t/2\le u\le1.
 \end{cases}
 \]
-Przy $t=0$ drugi przedział jest jednopunktowy; obie gałęzie
-mają zgodną wartość na styku, a koniec drogi to $H(z,t)$.
-Lemat o sklejaniu i własność wykładnicza topologii
-zwarto-otwartej dla zwartego, lokalnie zwartego $I$ dają
-ciągłość całej rodziny. Homotopia
-$R_s(\gamma)(u)=\gamma((1-s)u)$ ściąga $PB$ do drogi stałej.
-Teraz stosujemy Twierdzenie~\ref{thm:fib-les-v4}.
+Na styku $u=1-t/2$ pierwsza gałąź daje $f(z)(1)$,
+a druga $H(z,0)$, więc są zgodne. Przy $t=0$ drugi
+przedział jest jednopunktowy i $\widetilde H(z,0)=f(z)$.
+Przy $u=0$ otrzymujemy $f(z)(0)=b_0$, a przy $u=1$
+otrzymujemy $H(z,t)$. Zatem $\widetilde H(z,t)\in PB$
+i $\mathrm{ev}_1\circ\widetilde H=H$.
+Na pierwszej części argument $u/(1-t/2)$ należy do $I$,
+a na drugiej $2u-2+t$ należy do $[0,t]$.
+Mianownik $1-t/2$ jest co najmniej $1/2$.
+Ciągłość pierwszej formuły wynika z ciągłości $f$ i ewaluacji
+$B^I\times I\to B$ z dowodu Lematu~\ref{lem:fib-zwarto-otwarta},
+drugiej z ciągłości $H$. Obie części są domknięte w
+$Z\times I\times I$, więc otrzymujemy ciągłe odwzorowanie
+trzech zmiennych. Lemat~\ref{lem:fib-zwarto-otwarta} daje ciągłość
+$\widetilde H:Z\times I\to PB$, ponieważ wszystkie drogi
+zaczynają się w $b_0$ (ciągłość do $B^I$ i topologia
+podprzestrzeni na $PB$). Ewaluacja w chwili $1$ również
+jest ciągła jako ograniczenie ewaluacji na $B^I\times I$
+do $PB\times\{1\}$. Jej obraz jest składową łukową $b_0$
+z definicji drogi, a jej włókno nad $b_0$ jest dokładnie
+$\Omega B$ z podaną topologią. Ponieważ $Z$ było dowolne,
+otrzymujemy fibrację Hurewicza.
+Definiujemy $R:PB\times I\to PB$ przez
+$R(\gamma,s)(u)=\gamma((1-s)u)$ dla $\gamma\in PB$, $s,u\in I$.
+Wartości są drogami rozpoczynającymi się w $b_0$.
+Ciągłość ewaluacji daje ciągłość funkcji trzech zmiennych,
+a Lemat~\ref{lem:fib-zwarto-otwarta} ciągłość $R$.
+Mamy $R(\gamma,0)=\gamma$, $R(\gamma,1)=c_{b_0}$ oraz
+$R(c_{b_0},s)=c_{b_0}$.
+Fibracja Hurewicza jest fibracją Serre'a. W długim ciągu
+z Twierdzenia~\ref{thm:fib-les-v4}, opartym w $c_{b_0}$,
+obie grupy $\pi_n(PB,c_{b_0})$ i $\pi_{n-1}(PB,c_{b_0})$
+są trywialne dla $n\geq2$ ze ściągalności $PB$. Dokładność
+daje więc izomorfizm łączący
+$\partial:\pi_n(B,b_0)\to\pi_{n-1}(\Omega B,c_{b_0})$. W stopniu $1$ identyfikujemy
+$\pi_1(B,b_0)$ bezpośrednio z klasami homotopii pętli
+względem końców, czyli składowymi łukowymi $\Omega B$
+(Lemat~\ref{lem:fib-zwarto-otwarta} identyfikuje ciągłe
+drogi w $\Omega B$ z homotopiami pętli zachowującymi oba
+końce). Ta bijekcja wysyła klasę stałą na składową $c_{b_0}$.
+Przy konwencji ścian z ciągu dokładnego jego strzałka
+łącząca przypisuje klasie pętli $a:I\to B$ opartej w $b_0$
+klasę drogi odwrotnej: ciągłe podniesienie
+$I\to PB$, $t\mapsto (u\mapsto a(1-u(1-t)))$,
+kończy się w $c_{b_0}$, ma ewaluację $a(t)$, a zaczyna
+się od $u\mapsto a(1-u)$. Ciągłość wynika ponownie
+z lematu o rodzinach dróg. Dla ciągłego odwzorowania
+opartego $g:(B,b_0)\to(B',b'_0)$ składanie dróg z $g$
+daje ciągłe odwzorowania przestrzeni dróg i pętli
+(dla zwartego $C\subseteq I$ i otwartego $U\subseteq B'$
+przeciwobraz podbazowego $[C,U]$ to $[C,g^{-1}(U)]$
+w odpowiedniej podprzestrzeni), przemienne z ewaluacją.
+Naturalność izomorfizmów wynika z naturalności ciągu
+dokładnego, a bijekcji w stopniu $1$ z definicji.
 \end{proof}
 
 \section{Fibracja Hopfa: poprawny wzór i obliczenie}
 \begin{twierdzenie}
 \label{thm:hopf-v4}
-Odwzorowanie
-$h:S^3\to S^2\subset\C\times\R$ dane wzorem
+Niech $S^3=\{(z,w)\in\C^2:|z|^2+|w|^2=1\}$,
+$S^2=\{(v,r)\in\C\times\R:|v|^2+r^2=1\}$ oraz
+$S^1=\{\lambda\in\C:|\lambda|=1\}$, wszystkie z topologiami
+podprzestrzeni. Odwzorowanie $h:S^3\to S^2$ dane wzorem
 \[
 h(z,w)=(2z\overline w,\ |z|^2-|w|^2),\qquad
 |z|^2+|w|^2=1,
 \]
 jest lokalnie trywialną wiązką o włóknie $S^1$.
-W konsekwencji $\pi_3(S^2)\cong\Z$, a $[h]$ jest generatorem.
+Dla $e_0=(1,0)\in S^3$ i $b_0=h(e_0)=(0,1)\in S^2$
+mamy $\pi_3(S^2,b_0)\cong\Z$, a klasa opartego odwzorowania
+$h:(S^3,e_0)\to(S^2,b_0)$ jest jej generatorem.
 \end{twierdzenie}
 \begin{proof}
-Równość $4|z\overline w|^2+(|z|^2-|w|^2)^2=1$
-pokazuje, że obraz należy do $S^2$.
+Dla $(z,w)\in S^3$ równość
+$4|z\overline w|^2+(|z|^2-|w|^2)^2=(|z|^2+|w|^2)^2=1$
+pokazuje, że obraz należy do $S^2$. Ciągłość $h$ wynika
+z ciągłości obu współrzędnych.
 Dla $\lambda\in S^1$ mamy
 $h(\lambda z,\lambda w)=h(z,w)$, ponieważ
 $\lambda\overline\lambda=1$.
-Dlatego $h$ przechodzi na $\C P^1$.
-Dla $z\ne0$ współrzędna $u=w/z$ jednoznacznie opisuje
-prostą zespoloną, której jednostkowy przedstawiciel to
-$s(u)=(1,u)/\sqrt{1+|u|^2}$. Mapa
-$(u,\lambda)\mapsto\lambda s(u)$ jest homeomorfizmem
-lokalnej trywializacji. Analogicznie postępujemy dla $w\ne0$.
-W tych współrzędnych $h$ daje standardową identyfikację
-$\C P^1\cong S^2$, więc jest wiązką $S^1\to S^3\to S^2$.
-Z ciągu dokładnego oraz $\pi_k(S^1)=0$ dla $k\ge2$ dostajemy
-$\pi_3(S^3)\xrightarrow{\cong}\pi_3(S^2)$.
-Ponieważ $S^3$ jest $2$-spójna, twierdzenie Hurewicza daje
-$\pi_3(S^3)\cong H_3(S^3;\Z)=\Z$; obraz klasy identyczności
-jest klasą $h$.
+Grupa $S^1$ działa na $S^3$ przez mnożenie obu współrzędnych
+przez $\lambda$. Dwie pary jednostkowe reprezentują tę samą
+prostą zespoloną wtedy i tylko wtedy, gdy różnią się takim
+mnożeniem. Zatem $\C P^1$ jest ilorazem $S^3/S^1$ również topologicznie:
+projekcja $\C^2\setminus\{0\}\to\C P^1$ jest ilorazowa,
+a ciągła normalizacja $(z,w)\mapsto(z,w)/\sqrt{|z|^2+|w|^2}$
+daje odwrotne ciągłe odwzorowanie z $\C P^1$ do $S^3/S^1$
+przez własność ilorazu. Stąd $h$ indukuje ciągłe
+odwzorowanie $\widehat h:\C P^1\to S^2$.
+Na otwartym zbiorze $U_0=\{[z:w]\in\C P^1:z\ne0\}$
+współrzędna $u=w/z\in\C$ jednoznacznie opisuje prostą
+zespoloną, której jednostkowy przedstawiciel to
+$s_0(u)=(1,u)/\sqrt{1+|u|^2}$. Oznaczmy przez
+$q:S^3\to\C P^1$ projekcję ilorazową. Odwzorowanie
+$\C\times S^1\to q^{-1}(U_0)$, $(u,\lambda)\mapsto\lambda s_0(u)$,
+jest homeomorfizmem lokalnej trywializacji: jego ciągła
+odwrotność ma postać $(z,w)\mapsto(w/z,z/|z|)$.
+Oba złożenia są identycznościami, ponieważ $z\ne0$
+i $|z|=(1+|w/z|^2)^{-1/2}$.
+Na otwartym zbiorze $U_1=\{[z:w]\in\C P^1:w\ne0\}$
+współrzędna $v=z/w\in\C$ daje analogiczny homeomorfizm
+$(v,\lambda)\mapsto\lambda(v,1)/\sqrt{1+|v|^2}$
+z $\C\times S^1$ na $q^{-1}(U_1)$, o odwrotności
+$(z,w)\mapsto(z/w,w/|w|)$.
+W tych współrzędnych $\widehat h$ ma wzory
+$\widehat h([1:u])=(2\overline u,1-|u|^2)/(1+|u|^2)$
+oraz $\widehat h([v:1])=(2v,|v|^2-1)/(1+|v|^2)$.
+Na sferze, poza biegunem $(0,-1)$, odwrotna współrzędna
+wynosi $u=\overline \xi/(1+r)$ dla $(\xi,r)\in S^2$,
+a poza $(0,1)$ wynosi $v=\xi/(1-r)$. Są ciągłe i po podstawieniu do odpowiednich wzorów
+$\widehat h$ dają $(\xi,r)$; złożenia w przeciwnym kierunku
+dają odpowiednio $u$ i $v$. Na przecięciu spełniają $uv=1$,
+gdyż $|\xi|^2=1-r^2$.
+Otrzymujemy homeomorfizm $\C P^1\cong S^2$ zgodny
+z Przykładem~\ref{prz:rzutowe-wymiar-jeden-top-intro}.
+Ponieważ $h=\widehat h\circ q$, powyższe trywializacje
+dają lokalnie trywialną wiązkę $h:S^3\to S^2$
+o typowym włóknie $S^1$. W szczególności każde włókno
+jest dokładnie jedną orbitą działania $S^1$.
+Prześledźmy funkcje przejścia.
+Na części, gdzie $z\ne0$, wybieramy przekrój
+$s_0(u)=(1,u)/\sqrt{1+|u|^2}$, $u=w/z$;
+na części, gdzie $w\ne0$, wybieramy
+$s_1(v)=(v,1)/\sqrt{1+|v|^2}$, $v=z/w$.
+Na przecięciu $u\in\C\setminus\{0\}$ i $v=1/u$.
+Ponieważ $\sqrt{1+|1/u|^2}=\sqrt{1+|u|^2}/|u|$,
+otrzymujemy
+\[
+ s_1(1/u)=\frac{\overline u}{|u|}\,s_0(u).
+\]
+Dla $\lambda\in S^1$ punkt $\lambda s_1(1/u)$ ma
+w pierwszej trywializacji współrzędną włóknową
+$\lambda\overline u/|u|$. Funkcja przejścia od drugiej
+trywializacji do pierwszej jest więc mnożeniem przez
+$\overline u/|u|$. Na równiku $|u|=1$ ma postać
+$u\mapsto\overline u$ i stopień $-1$: pętla
+$t\mapsto e^{2\pi it}$ przechodzi na odwrotną.
+Znaku nie można interpretować bez określenia,
+w którą stronę przechodzimy między trywializacjami;
+istotna jest bezwzględna wartość stopnia, równa $1$.
+
+Lemat~\ref{lem:fib-wiazka-serre-v4} pozwala zastosować
+do tej wiązki długi ciąg dokładny fibracji Serre'a.
+Włókno nad $b_0=(0,1)$ identyfikujemy z $S^1$
+przez $\lambda\mapsto(\lambda,0)$, z bazą $1$.
+Z ciągu i Wniosku~\ref{cor:pi-szkielety}, który daje
+$\pi_2(S^3,e_0)=\pi_1(S^3,e_0)=0$, wynika
+\[
+ \partial:\pi_2(S^2,b_0)\xrightarrow{\ \cong\ }\pi_1(S^1,1).
+\]
+Ponieważ $\pi_1(S^1,1)\cong\Z$, obie grupy są
+izomorficzne z $\Z$. Po wyborze generatorów $\partial$
+jest izomorfizmem $\Z\to\Z$, więc na generatorze
+ma wartość $+1$ albo $-1$, zależnie od orientacji.
+W ten sposób wzór lokalnych funkcji przejścia
+jest zgodny z obliczeniem homotopijnym.
+
+Nakrycie $\R\to S^1$, $t\mapsto e^{2\pi it}$,
+i Stwierdzenie~\ref{prop:pi-n-nakrycie} dają
+$\pi_3(S^1,1)=\pi_2(S^1,1)=0$, gdyż $\R$ jest ściągalna.
+Dokładność tego samego ciągu daje izomorfizm
+$h_*:\pi_3(S^3,e_0)\xrightarrow{\cong}\pi_3(S^2,b_0)$.
+Nadajemy $S^3$ strukturę CW z wierzchołkiem $e_0$
+i jedną $3$-komórką. Ponieważ jest łukowo spójna i na mocy
+Wniosku~\ref{cor:pi-szkielety} znikają jej grupy w stopniach
+$1,2$, jest $2$-spójna. Twierdzenie~\ref{thm:hurewicz-wyzszy}
+daje
+$\pi_3(S^3,e_0)\cong H_3(S^3;\Z)\cong\Z$
+(Twierdzenie~\ref{thm:homologia-sfer}).
+Klasa identyczności sfery odpowiada jej klasie orientacji
+przez definicję odwzorowania Hurewicza, więc jest generatorem.
+Jej obraz przez $h_*$ jest klasą $h$, która generuje
+$\pi_3(S^2,b_0)$.
 \end{proof}
 \begin{uwaga}
-Zapis $2zw$ bez sprzężenia jest \emph{błędny}:
+W przyjętej konwencji działania diagonalnego $S^1$
+i identyfikacji $\C P^1$ ze sferą zapis $2zw$ bez
+sprzężenia nie daje podanego odwzorowania Hopfa:
 po pomnożeniu obu współrzędnych przez $\lambda\in S^1$
 pierwsza współrzędna zmieniłaby się przez czynnik $\lambda^2$.
-Włókna nie byłyby zatem orbitami działania $S^1$.
+Dla $zw\ne0$ i $\lambda^2\ne1$ obrazy punktów tej
+samej orbity są różne. Włókna nie byłyby więc orbitami
+tego działania (nie wyklucza to równoważnych konwencji
+z odpowiednią zmianą współrzędnych i działania).
 \end{uwaga}
+
+\begin{przyklad}[Dlaczego fibracja Hopfa nie jest iloczynem]
+\label{prz:fib-hopf-nietrywialna}
+Rozważmy wiązkę $h:S^3\to S^2$ z Twierdzenia~\ref{thm:hopf-v4}
+i punkt $b_0=(0,1)$ w podstawie. Gdyby była trywialna, mielibyśmy
+homeomorfizm $S^3\cong S^2\times S^1$
+zgodny z rzutami na $S^2$. To jest niemożliwe:
+dla każdego $e\in S^3$ mamy $\pi_1(S^3,e)=0$, ale przy bazie
+$(b_0,1)$ mamy
+\[
+ \pi_1(S^2\times S^1,(b_0,1))
+ \cong\pi_1(S^2,b_0)\times\pi_1(S^1,1)
+ \cong\Z.
+\]
+Izomorfizm dla iloczynu wynika z rozkładania pętli
+i homotopii na obie współrzędne; sfera $S^2$ jest
+jednospójna. Wszystkie rozważane przestrzenie są łukowo
+spójne, więc wybór bazy nie wpływa na sprzeczność.
+W rzeczywistości nie istnieje nawet ciągły przekrój
+$s:S^2\to S^3$ spełniający $h\circ s=\id_{S^2}$.
+Gdyby istniał, wybierając $s(b_0)$ za punkt bazowy $S^3$,
+to $s:(S^2,b_0)\to(S^3,s(b_0))$ i
+$h:(S^3,s(b_0))\to(S^2,b_0)$ byłyby odwzorowaniami opartymi.
+Na $\pi_2$ dostalibyśmy
+$h_*\circ s_*=\id_{\pi_2(S^2,b_0)}$.
+Tymczasem $\pi_2(S^3,s(b_0))=0$
+(Wniosek~\ref{cor:pi-szkielety}), podczas gdy
+$\pi_2(S^2,b_0)\cong\Z$ z poprzedniego twierdzenia.
+Złożenie przez grupę trywialną nie może być identycznością;
+sprzeczność.
+Ten przykład odróżnia własność lokalnego
+podnoszenia od możliwości dokonania globalnego wyboru.
+\end{przyklad}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \draw[manifoldblue!75!black,thick] (0,0) circle (1.2);
+  \draw[densely dashed,manifoldblue!50] (-1.2,0) arc[start angle=180,end angle=360,x radius=1.2,y radius=.35];
+  \draw[manifoldblue!75!black] (1.2,0) arc[start angle=0,end angle=180,x radius=1.2,y radius=.35];
+  \node[above] at (0,1.32) {$S^2\cong\C P^1$};
+  \draw[manifoldred,thick] (-3.9,.2) circle (.65);
+  \draw[manifoldred,thick] (3.9,.2) circle (.65);
+  \node[above,manifoldred] at (-3.9,1.05) {$S^1$};
+  \node[above,manifoldred] at (3.9,1.05) {$S^1$};
+  \draw[->,thick] (-3.0,.2)--(-1.45,.2);
+  \draw[->,thick] (3.0,.2)--(1.45,.2);
+  \node[below] at (0,-1.4)
+      {$S^1\longrightarrow S^3\xrightarrow{\ h\ }S^2$};
+\end{tikzpicture}
+\caption{Schemat fibracji Hopfa: nad każdym punktem
+sfery jest okrąg, ale całość nie jest iloczynem
+$S^2\times S^1$. Stopień funkcji przejścia wynosi $\pm1$.}
+\label{fig:fib-hopf}
+\end{figure}
+
+\paragraph{Rzut stereograficzny włókien Hopfa.}
+Dla ustalonego kąta polarnego $\theta\in(0,\pi)$
+i kąta azymutalnego $\varphi\in\R/(2\pi\Z)$ punkt podstawy
+ma współrzędne $(\sin\theta\,e^{i\varphi},\cos\theta)$
+w $\C\times\R$. Parametryzujemy jego włókno przez
+$t\in\R/(2\pi\Z)$ wzorem
+\[
+(z_1,z_2)=
+\bigl(\cos(\theta/2)e^{i(t+\varphi)},
+\sin(\theta/2)e^{it}\bigr).
+\]
+Podstawienie do wzoru $h$ daje wskazany punkt podstawy
+dla każdego $t$, a zmiana $t$ przebiega całą orbitę $S^1$.
+Utożsamiamy $\C^2$ z $\R^4$ w kolejności
+$(\Re z_1,\Im z_1,\Re z_2,\Im z_2)$.
+Rzut stereograficzny z punktu $N=(0,0,0,1)$ na hiperpłaszczyznę
+$N^\perp\cong\R^3$ ma wzór
+$(x_1,x_2,x_3,x_4)\mapsto(x_1,x_2,x_3)/(1-x_4)$
+dla punktów $S^3\setminus\{N\}$. Dla ustalonego $\theta$
+przekształca te włókna w okręgi na jednym torusie. Istotnie, pisząc $a=\cos(\theta/2)$,
+$b=\sin(\theta/2)$, ich obrazy mają współrzędne
+\[
+ (x,y,z)=\frac{(a\cos(t+\varphi),a\sin(t+\varphi),b\cos t)}
+ {1-b\sin t}.
+\]
+Tu $0<a,b<1$, $a^2+b^2=1$, więc $1-b\sin t>0$.
+Dla $\rho=\sqrt{x^2+y^2}=a/(1-b\sin t)$ mamy
+\[
+ \rho^2+z^2
+ =\frac{1-b^2\sin^2t}{(1-b\sin t)^2}
+ =\frac{1+b\sin t}{1-b\sin t}
+ =\frac{2\rho}{a}-1.
+\]
+Stąd $(\rho-1/a)^2+z^2=b^2/a^2$, czyli obraz leży
+na torusie obrotowym o promieniu głównym $1/a$ i promieniu
+przekroju $b/a$ (pierwszy jest większy od drugiego).
+W istocie jest to obraz całej rodziny: równanie torusa
+jest równoważne $\rho^2+z^2=2\rho/a-1$, przy czym
+$\rho\geq(1-b)/a>0$. Odwrotny rzut stereograficzny
+daje $|z_1|=2\rho/(1+\rho^2+z^2)=a$,
+$|z_2|=b$. Obie fazy można zatem zapisać jako $t+\varphi$
+i $t$.
+Aby wykazać, że każde z rozważanych włókien przechodzi na okrąg,
+oznaczmy biegun rzutu przez $N=(0,0,0,1)$,
+a przez $V\subseteq\R^4$ rzeczywistą płaszczyznę liniową
+wymiaru $2$, odpowiadającą prostej zespolonej wybranego
+włókna, czyli $V=\C(z_1,z_2)$ dla jego punktu $(z_1,z_2)$.
+Mamy $V\cap S^3$ równe temu włóknu.
+Ponieważ $\theta\in(0,\pi)$, mamy $N\notin V$.
+Przestrzeń $W=V+\R N$ ma wymiar $3$. Rzut stereograficzny
+z $N$ przenosi $W\cap S^3\setminus\{N\}$ na płaszczyznę liniową wymiaru $2$,
+$W\cap N^\perp$, co wynika bezpośrednio ze wzoru rzutu
+i wzoru odwrotnego poniżej. Ponieważ $W=V\oplus\R N$,
+definiujemy funkcjonał liniowy $\ell:W\to\R$ przez
+$\ell(v+cN)=c$ dla $v\in V$, $c\in\R$.
+Ma on $\ker\ell=V$ i $\ell(N)=1$.
+Odwrotny rzut stereograficzny punktu $y\in W\cap N^\perp$
+ma postać $(2y+(\|y\|^2-1)N)/(1+\|y\|^2)$.
+Warunek przynależności do $V$ przyjmuje więc postać
+$\|y\|^2+2\ell(y)-1=0$. Po uzupełnieniu kwadratu
+jest to równanie okręgu w tej płaszczyźnie: zapisując
+$\ell(y)=\langle y,d\rangle$ z wektorem
+$d\in W\cap N^\perp$ względem iloczynu euklidesowego,
+otrzymujemy $\|y+d\|^2=1+\|d\|^2$.
+Promień jest dodatni, a każdy punkt tego okręgu
+po odwrotnym rzucie leży w $V\cap S^3$.
+Splecenie dwóch włókien można również dostrzec w $S^3$:
+dla wybranego włókna wybieramy jego jednostkowy
+reprezentant i uzupełniamy go do bazy ortonormalnej $\C^2$.
+Unitarne odwzorowanie liniowe wysyłające tę bazę na
+standardową przenosi włókno na $\{(z,0):|z|=1\}$
+i zachowuje rodziny orbit $S^1$, ponieważ jest zespolone liniowe.
+Dopełnienie $X=\{(z,w)\in S^3:w\ne0\}$ tego okręgu
+ma silną retrakcję deformacyjną na
+$A=\{(0,w):|w|=1\}$, daną homotopią $X\times I\to X$ przez
+\[
+ (z,w)\longmapsto
+ \frac{((1-s)z,w)}{\sqrt{(1-s)^2|z|^2+|w|^2}},\qquad s\in I.
+\]
+Mianownik jest dodatni dla $w\ne0$, a druga współrzędna
+pozostaje niezerowa. Wzór jest ciągły, dla $s=0$ daje
+identyczność, dla $s=1$ punkt $(0,w/|w|)\in A$
+i dla wszystkich $s$ ustala $A$ punktowo.
+Każde inne włókno ma parametryzację
+$\lambda\mapsto(\lambda z,\lambda w)$ dla $\lambda\in S^1$,
+$w\ne0$. Po złożeniu z retrakcją i identyfikacją $A\cong S^1$
+otrzymujemy $\lambda\mapsto\lambda w/|w|$, obrót stopnia $1$.
+Zatem pętla jednokrotnie przebiegająca inne włókno
+nie jest homotopijna do stałej w $X$, bo po retrakcji
+dawałaby pętlę stopnia $0$ w okręgu.
+Listing ilustruje torus i pięć włókien dla wybranego
+kąta polarnego; suwak zmienia szerokość geograficzną
+od $-60^\circ$ do $60^\circ$, więc $\theta$ pozostaje
+w przedziale $[30^\circ,150^\circ]$. Pomijamy bieguny
+podstawy, dla których powyższa parametryzacja torusa
+degeneruje się.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+t = np.linspace(0,2*np.pi,181)
+p = np.linspace(0,2*np.pi,61)
+T,P = np.meshgrid(t,p)
+def project(theta,p,t):
+    a,b = np.cos(theta/2),np.sin(theta/2)
+    d = 1-b*np.sin(t)
+    return a*np.cos(t+p)/d,a*np.sin(t+p)/d,b*np.cos(t)/d
+
+fig = go.Figure()
+x,y,z = project(np.pi/2,P,T)
+fig.add_surface(x=x,y=y,z=z,opacity=.12,
+    showscale=False)
+for p in np.linspace(0,2*np.pi,5,endpoint=False):
+    x,y,z = project(np.pi/2,p,t)
+    fig.add_scatter3d(x=x,y=y,z=z,mode="lines")
+steps = []
+for lat in range(-60,61,5):
+    theta = np.deg2rad(90-lat)
+    coords = [project(theta,P,T)]
+    coords += [project(theta,p,t) for p in
+        np.linspace(0,2*np.pi,5,endpoint=False)]
+    steps.append(dict(label=str(lat),method="update",
+        args=[dict(x=[v[0] for v in coords],
+                   y=[v[1] for v in coords],
+                   z=[v[2] for v in coords])]))
+fig.update_layout(scene=dict(aspectmode="data"),
+    sliders=[dict(active=12,steps=steps)])
+fig.write_html("at_07_hopf.html", include_plotlyjs=True)
+\end{lstlisting}
+
 
 \section{Zastąpienie odwzorowania fibracją}
 \begin{twierdzenie}
-Niech $f:X\to B$ będzie ciągłe. Zdefiniujmy
-$E_f=\{(x,\gamma)\in X\times B^I:\gamma(0)=f(x)\}$,
-$q(x,\gamma)=\gamma(1)$ i $j(x)=(x,c_{f(x)})$.
-Wtedy $q:E_f\to B$ jest fibracją Hurewicza,
-$j:X\to E_f$ jest równoważnością homotopijną oraz $qj=f$.
+Niech $X,B$ będą przestrzeniami topologicznymi,
+a $f:X\to B$ odwzorowaniem ciągłym. Przestrzeń dróg
+$B^I$ wyposażamy w topologię zwarto-otwartą, a
+\[
+ E_f=\{(x,\gamma)\in X\times B^I:\gamma(0)=f(x)\}
+\]
+w topologię podprzestrzeni iloczynu. Dla $b\in B$ oznaczamy
+przez $c_b:I\to B$ drogę stałą o wartości $b$.
+Definiujemy
+\[
+ q:E_f\to B,\quad q(x,\gamma)=\gamma(1),
+ \qquad j:X\to E_f,\quad j(x)=(x,c_{f(x)}).
+\]
+Wtedy $q$ jest fibracją Hurewicza, $j$ jest równoważnością
+homotopijną oraz $q\circ j=f$. Obraz $q$ jest sumą
+składowych łukowych $B$ spotykających $f(X)$.
 \end{twierdzenie}
 \begin{proof}
-Podnosząc homotopię w $B$, dopisujemy do drugiej współrzędnej
-$(x,\gamma)$ odpowiedni odcinek drogi; zmienną parametryzację
-wybieramy jak w dowodzie dla $PB$. Pierwsza współrzędna jest
-niezmienna, więc $\gamma(0)=f(x)$ pozostaje prawdziwe.
-Rzut $r:E_f\to X$ jest lewą odwrotnością $j$,
-a $K_s(x,\gamma)=(x,\gamma((1-s)\,\cdot))$ jest
-homotopią od $\id_{E_f}$ do $jr$.
+Odwzorowanie $q$ jest ciągłe jako złożenie rzutu na
+$B^I$ i ewaluacji. Dla każdego $x\in X$ para
+$(x,c_{f(x)})$ należy do $E_f$. Odwzorowanie $j$ jest
+ciągłe na mocy Lematu~\ref{lem:fib-zwarto-otwarta}
+zastosowanego do ciągłego $(x,u)\mapsto f(x)$ na $X\times I$
+oraz ciągłości pierwszej współrzędnej. Mamy
+$q(j(x))=c_{f(x)}(1)=f(x)$.
+
+Niech $Z$ będzie dowolną przestrzenią topologiczną,
+$g:Z\to E_f$ ciągłym odwzorowaniem początkowym,
+$g(z)=(x(z),\gamma_z)$, oraz $H:Z\times I\to B$
+ciągłą homotopią z $H(z,0)=\gamma_z(1)$ dla każdego $z\in Z$.
+Obie współrzędne $z\mapsto x(z)\in X$ oraz
+$z\mapsto\gamma_z\in B^I$ są ciągłe.
+Definiujemy $\widetilde H:Z\times I\to E_f$ przez
+$\widetilde H(z,t)=(x(z),\widetilde\gamma_{z,t})$, gdzie
+dla $u\in I$
+\[
+ \widetilde\gamma_{z,t}(u)=
+ \begin{cases}
+ \gamma_z(u/(1-t/2)),&0\leq u\leq1-t/2,\\
+ H(z,2u-2+t),&1-t/2\leq u\leq1.
+ \end{cases}
+\]
+Tak jak w konstrukcji podniesienia dla $PB$, argumenty obu
+gałęzi należą do $I$, mianownik jest dodatni, a na styku
+$u=1-t/2$ obie wartości są równe $\gamma_z(1)=H(z,0)$.
+Na dwóch domkniętych podzbiorach $Z\times I\times I$
+formuły są ciągłe z ciągłości ewaluacji i $H$;
+sklejają się więc do ciągłej funkcji trzech zmiennych.
+Lemat~\ref{lem:fib-zwarto-otwarta} daje ciągłość
+$(z,t)\mapsto\widetilde\gamma_{z,t}$ do $B^I$.
+Ponieważ $\widetilde\gamma_{z,t}(0)=\gamma_z(0)=f(x(z))$,
+pary należą do $E_f$ i $\widetilde H$ jest ciągłe do tej
+podprzestrzeni. Ponadto
+$\widetilde\gamma_{z,t}(1)=H(z,t)$ oraz
+$\widetilde\gamma_{z,0}=\gamma_z$, również na jednopunktowym
+drugim przedziale przy $t=0$. Stąd
+$q\circ\widetilde H=H$ i $\widetilde H(\cdot,0)=g$.
+Dowolność $Z$ daje własność Hurewicza.
+
+Niech $r:E_f\to X$, $r(x,\gamma)=x$, będzie ciągłym rzutem.
+Mamy $r\circ j=\id_X$. Definiujemy $K:E_f\times I\to E_f$
+przez
+\[
+ K((x,\gamma),s)=(x,\gamma_s),\qquad
+ \gamma_s(u)=\gamma((1-s)u)\quad(u\in I).
+\]
+Każda $\gamma_s$ rozpoczyna się w $f(x)$, a ciągłość
+$(x,\gamma,s,u)\mapsto\gamma((1-s)u)$ i
+Lemat~\ref{lem:fib-zwarto-otwarta} dają ciągłość $K$.
+Mamy $K(\cdot,0)=\id_{E_f}$ i $K(\cdot,1)=j\circ r$.
+Dla każdego $x\in X$ i $s\in I$ zachodzi
+$K(j(x),s)=j(x)$. Zatem $j$ jest równoważnością
+homotopijną z odwrotnością homotopijną $r$, a obraz $j$
+jest silnym retraktem deformacyjnym $E_f$.
+Ponadto $j$ jest zanurzeniem topologicznym: jest
+iniektywne z $r\circ j=\id_X$, a ograniczenie $r$ do
+$j(X)$ jest jego ciągłą odwrotnością.
+Punkt $b\in B$ należy do obrazu $q$ wtedy i tylko wtedy,
+gdy istnieje $x\in X$ i droga od $f(x)$ do $b$, co jest
+równoważne warunkowi na składowe łukowe. Dla pustego $X$
+przestrzeń $E_f$ jest pusta, wszystkie powyższe konstrukcje
+pozostają dobrze określone, a obraz $q$ jest pusty.
 \end{proof}
 
-Włóknem homotopijnym $f$ nad $b_0$ nazywamy
-$\operatorname{hofib}_{b_0}(f)=q^{-1}(b_0)$.
-Dla każdej mapy można więc zastosować ciąg dokładny
-\emph{włókno homotopijne -- dziedzina -- przeciwdziedzina}.
+Dla odwzorowania $f:X\to B$ z powyższego twierdzenia
+i dowolnego $b_0\in B$ \emph{włóknem homotopijnym} nazywamy
+podprzestrzeń
+\[
+ \operatorname{hofib}_{b_0}(f)=q^{-1}(\{b_0\})
+ =\{(x,\gamma)\in E_f:\gamma(1)=b_0\}.
+\]
+Jeżeli wybieramy $x_0\in X$ i $b_0=f(x_0)$,
+to $e_0=(x_0,c_{b_0})$ jest punktem tego włókna.
+Niech $i:\operatorname{hofib}_{b_0}(f)\hookrightarrow E_f$
+będzie włączeniem. Ponieważ $q$ jest fibracją Serre'a,
+Twierdzenie~\ref{thm:fib-les-v4} i izomorfizmy
+$j_*:\pi_n(X,x_0)\to\pi_n(E_f,e_0)$ (dla całkowitych
+$n\geq1$) dają ciąg dokładny z fragmentami
+\[
+\begin{gathered}
+ \cdots\to\pi_n(\operatorname{hofib}_{b_0}(f),e_0)
+ \xrightarrow{(r\circ i)_*}
+ \pi_n(X,x_0)\xrightarrow{f_*}\pi_n(B,b_0)\\
+ \xrightarrow{\partial}
+ \pi_{n-1}(\operatorname{hofib}_{b_0}(f),e_0)\to\cdots
+ \qquad(n\geq2).
+\end{gathered}
+\]
+Pierwsza strzałka wynika z $r_*=j_*^{-1}$, druga z
+$q\circ j=f$, a $\partial$ jest odwzorowaniem łączącym
+fibracji $q$. W stopniach $1$ i $0$ stosujemy końcowy
+fragment ciągu fibracji ze zbiorami składowych łukowych,
+identyfikując $\pi_0(E_f)$ z $\pi_0(X)$ przez $j_*$.
+Dla dowolnego $b_0$ trzeba najpierw wybrać punkt włókna
+homotopijnego, czyli parę $(x_0,\gamma_0)$, gdzie
+$\gamma_0:I\to B$ prowadzi od $f(x_0)$ do $b_0$.
+Rzut $r$ przenosi tę bazę na $x_0$, a $q$ na $b_0$.
+Dla $n\geq1$ rzut indukuje izomorfizm
+$r_*:\pi_n(E_f,(x_0,\gamma_0))\to\pi_n(X,x_0)$,
+ponieważ jest równoważnością homotopijną. Homomorfizm
+$\pi_n(X,x_0)\to\pi_n(B,b_0)$ w otrzymanym ciągu
+jest wtedy złożeniem $f_*:\pi_n(X,x_0)\to\pi_n(B,f(x_0))$
+i izomorfizmu zmiany bazy wzdłuż $\gamma_0$.
+Istotnie, homotopia $K$ łączy $(x_0,\gamma_0)$ z
+$j(x_0)$ po drodze $s\mapsto K((x_0,\gamma_0),s)$.
+Rzut $r$ wysyła ją na drogę stałą w $x_0$, a $q$
+na drogę $s\mapsto\gamma_0(1-s)$. Odwrócenie tej drogi
+i naturalność zmiany bazy względem $r,q$ dają żądane
+złożenie, ponieważ $q\circ j=f$. Bez punktu włókna
+nie ma opartego ciągu grup homotopii.
 
-\section{Granice metody i zapowiedź ciągu Serre'a}
-Długi ciąg dokładny mierzy grupy homotopii, ale nie wyznacza
-sam z siebie pierścienia kohomologii $E$. Dla fibracji Serre'a
-$F\to E\to B$ o podstawie łukowo spójnej i przestrzeniach
-odpowiedniego typu CW ciąg spektralny Serre'a w homologii
-ma drugą stronę
-$E^2_{p,q}=H_p(B;\mathcal H_q(F;\Z))$,
-gdzie $\mathcal H_q(F;\Z)$ jest systemem lokalnym wyznaczonym
-przez monodromię. Jego zbieżność oznacza filtrację $H_{p+q}(E)$,
-a nie bezpośrednie utożsamienie z sumą wyrazów strony drugiej.
-Gdy monodromia jest trywialna, lokalne współczynniki można
-zastąpić stałymi. Nie stosujemy tu tego ciągu bez osobnego
-dowodu jego konstrukcji i warunków zbieżności.
+\section{Granice metody i zapowiedź ciągu spektralnego Serre'a}
+Długi ciąg dokładny fibracji mierzy grupy homotopii,
+ale nie wyznacza sam z siebie pierścienia kohomologii
+przestrzeni całkowitej $E$. Dla fibracji Serre'a
+$p:E\to B$ między przestrzeniami topologicznymi, o łukowo
+spójnej podstawie CW, wybieramy punkt $b_0\in B$
+z niepustym włóknem $F=p^{-1}(\{b_0\})$. Wtedy $p$
+jest surjekcją, gdyż każdą drogę od $b_0$ można podnieść
+od punktu $F$ (własność Serre'a dla $D^0$).
+W tych warunkach klasyczny homologiczny ciąg spektralny Serre'a
+z całkowitymi współczynnikami ma drugą stronę
+\[
+ E^2_{s,t}\cong H_s(B;\mathcal H_t(F;\Z)),
+ \qquad s,t\in\Z,\quad s,t\geq0.
+\]
+System lokalny $\mathcal H_t(F;\Z)$ przypisuje punktowi
+$b\in B$ grupę $H_t(p^{-1}(\{b\});\Z)$ i klasie drogi
+opisany wyżej izomorfizm transportu w homologii.
+Grupy po prawej są grupami homologii z tymi lokalnymi
+współczynnikami. Różniczki na stronie o całkowitym numerze
+$r\geq2$ mają typ
+$d^r:E^r_{s,t}\to E^r_{s-r,t+r-1}$, przy czym wyrazy
+o ujemnym indeksie są zerowe.
+Zbieżność do homologii oznacza w każdym całkowitym
+stopniu $n\geq0$ rosnącą filtrację podgrup
+\[
+ 0=L_{-1}\subseteq L_0\subseteq\cdots\subseteq L_n=H_n(E;\Z),
+ \qquad L_s/L_{s-1}\cong E^\infty_{s,n-s}\quad(0\leq s\leq n),
+\]
+gdzie $E^\infty$ oznacza ustabilizowane wyrazy ciągu.
+Nie oznacza ona bezpośredniego utożsamienia homologii
+z sumą wyrazów strony drugiej ani nawet automatycznego
+rozszczepienia filtracji.
+Gdy monodromia na $H_t(F;\Z)$ jest trywialna, można
+zastąpić system lokalny stałym o wartości $H_t(F;\Z)$:
+transport od $b_0$ do dowolnego punktu jest wówczas
+niezależny od klasy wybranej drogi, bo różnica dwóch
+takich wyborów daje pętlę w $b_0$.
+Tutaj jest to tylko zapowiedź, a nie przesłanka używana
+w dowodach niniejszego rozdziału. Konstrukcja, różniczki
+i zbieżność w przypadku skończeniewymiarowej podstawy CW
+i włókien o typie homotopijnym CW zostaną udowodnione w
+Rozdziale~\ref{ch:ciagi-spektralne-v5},
+w Twierdzeniu~\ref{thm:serre-general-v6}.
+Nie używamy tu ogólniejszego twierdzenia bez dowodu.
 \clearpage
 

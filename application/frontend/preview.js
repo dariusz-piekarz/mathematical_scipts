@@ -1,0 +1,637 @@
+/* Safe, deliberately limited TeX prose reader. Math is passed unchanged to KaTeX. */
+// Tokenize Python listings as text; never interpret source as HTML.
+function colorPythonListing(pre,source){
+  const tokens=/#.*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?\b|\b(?:import|from|as|def|class|return|for|in|while|if|elif|else|try|except|finally|with|yield|raise|break|continue|pass|lambda|and|or|not|is|None|True|False|assert|del|global|nonlocal)\b/g;
+  let last=0;
+  for(const m of source.matchAll(tokens)){
+    pre.append(document.createTextNode(source.slice(last,m.index)));
+    const span=document.createElement("span"), token=m[0];
+    span.textContent=token;
+    span.style.color=token[0]==="#"?"#64748b":/^['"]/.test(token)?"#15803d":/^\d/.test(token)?"#b45309":"#7c3aed";
+    pre.append(span);last=m.index+token.length;
+  }
+  pre.append(document.createTextNode(source.slice(last)));
+}
+function buildProsePreview(container, source, moduleId) {
+  const fragment=document.createDocumentFragment();
+  const complexExpAnchors=new WeakSet();
+  // Sticky matching avoids allocating the unconsumed suffix at every token.
+  const at=(pattern,text,offset)=>{pattern.lastIndex=offset;return pattern.exec(text);};
+  // Match the indexer's semantic environment families (including starred aliases).
+  const environmentGroups = {
+    result:{twierdzenie:'Twierdzenie',theorem:'Twierdzenie',lemat:'Lemat',lemma:'Lemat',
+      stwierdzenie:'Stwierdzenie',proposition:'Stwierdzenie',wniosek:'Wniosek',corollary:'Wniosek',
+      fakt:'Fakt',fact:'Fakt',claim:'Teza',teza:'Teza','tezа':'Teza'},
+    definition:{definicja:'Definicja',definition:'Definicja',oznaczenie:'Oznaczenie',notation:'Oznaczenie'},
+    example:{przyklad:'Przykład',example:'Przykład',kontrprzyklad:'Kontrprzykład',counterexample:'Kontrprzykład'},
+    remark:{uwaga:'Uwaga',remark:'Uwaga',remarks:'Uwagi',obserwacja:'Obserwacja',observation:'Obserwacja'},
+    exercise:{zadanie:'Zadanie',exercise:'Zadanie',problem:'Zadanie',cwiczenie:'Ćwiczenie','ćwiczenie':'Ćwiczenie'},
+    proof:{proof:'Dowód',dowod:'Dowód','dowód':'Dowód'}
+  };
+  const environments=new Map(Object.entries(environmentGroups).flatMap(([kind,names])=>
+    Object.entries(names).map(([name,label])=>[name,{kind,label}])));
+  function tablePreview(source, root) {
+    const wrapper=document.createElement('div'), table=document.createElement('table');
+    wrapper.className='preview-table-scroll';table.className='preview-table';wrapper.append(table);root.append(wrapper);
+    let cells=[], cell='', depth=0, environmentDepth=0, lastRow=null;
+    const finishRow=()=>{
+      cells.push(cell);cell='';
+      if(cells.some(value=>value.trim())){
+        lastRow=table.insertRow();
+        for(const value of cells)parse(value,lastRow.insertCell(),true);
+      }
+      cells=[];
+    };
+    for(let i=0;i<source.length;){
+      if(source[i]==='%'){while(i<source.length&&source[i]!=='\n')i++;continue;}
+      const math=at(/(\$\$|\$|\\\[|\\\()/y,source,i);
+      if(math){
+        const left=math[0], right=left==='\\['?'\\]':left==='\\('?'\\)':left;
+        const start=i;i+=left.length;
+        while(i<source.length&&!source.startsWith(right,i))i+=source[i]==='\\'?2:1;
+        if(i<source.length)i+=right.length;
+        cell+=source.slice(start,i);continue;
+      }
+      const env=at(/\\(begin|end)\{[^}]+\}/y,source,i);
+      if(env){environmentDepth+=env[1]==='begin'?1:-1;cell+=env[0];i+=env[0].length;continue;}
+      if(depth===0&&environmentDepth===0){
+        const rule=at(/\\(?:hline|toprule|midrule|bottomrule)\b/y,source,i);
+        if(rule){
+          if(cell.trim()||cells.length)finishRow();
+          (lastRow||table).classList.add(lastRow?'preview-rule-bottom':'preview-rule-top');
+          i+=rule[0].length;continue;
+        }
+        if(source.startsWith('\\\\',i)){
+          finishRow();i+=2;
+          const spacing=at(/\s*\[[^\]]*\]/y,source,i);if(spacing)i+=spacing[0].length;
+          continue;
+        }
+        if(source[i]==='&'){cells.push(cell);cell='';i++;continue;}
+      }
+      if(source[i]==='\\'&&i+1<source.length){cell+=source.slice(i,i+2);i+=2;continue;}
+      if(source[i]==='{')depth++;else if(source[i]==='}')depth--;
+      cell+=source[i++];
+    }
+    finishRow();
+  }
+  function parse(text, root, inline=false) {
+    let i=0, paragraph=null;
+    const parents=[root];
+    const parent=()=>parents[parents.length-1];
+    const flush=()=>{paragraph=null;};
+    const target=()=>inline?root:(paragraph||(paragraph=document.createElement('p'),parent().append(paragraph),paragraph));
+    const append=value=>target().append(typeof value==='string'?document.createTextNode(value):value);
+    function whitespace(){
+      while(i<text.length){
+        if(/\s/.test(text[i])){i++;continue;}
+        if(text[i]==='%'){while(i<text.length&&text[i]!=='\n')i++;continue;}
+        break;
+      }
+    }
+    function group(open='{',close='}') {
+      whitespace(); if(text[i]!==open)return null;
+      const start=++i;let depth=1;
+      while(i<text.length){
+        if(text[i]==='\\'){i+=2;continue;}
+        // Braces in TeX comments do not belong to the argument.
+        if(text[i]==='%'){while(i<text.length&&text[i]!=='\n')i++;continue;}
+        if(text[i]===open)depth++;
+        if(text[i]===close && --depth===0){const value=text.slice(start,i);i++;return value;}
+        i++;
+      }
+      return text.slice(start);
+    }
+    while(i<text.length) {
+      if(text[i]==='%'){while(i<text.length && text[i]!=='\n')i++;continue;}
+      if(text[i]==='$' || text.startsWith('\\[',i) || text.startsWith('\\(',i) || (text[i]==='\\' && at(/\\begin\{(?:equation\*?|align\*?|alignat\*?|gather\*?|multline\*?|CD)\}/y,text,i))) {
+        const start=i;
+        let left=text[i]==='$'?(text[i+1]==='$'?'$$':'$'):text.slice(i,i+2), right=left;
+        if(left==='\\[')right='\\]';else if(left==='\\(')right='\\)';
+        if(text.startsWith('\\begin',i)){left=at(/\\begin\{[^}]+\}/y,text,i)[0];right=left.replace('begin','end');}
+        i+=left.length;
+        while(i<text.length && !text.startsWith(right,i)){if(text[i]==='\\' && !text.startsWith(right,i))i+=2;else i++;}
+        if(i<text.length)i+=right.length;
+        append(text.slice(start,i));continue;
+      }
+      if(text[i]==='\n') {let end=i;while(text[end]==='\n'||text[end]==='\r'||text[end]===' '||text[end]==='\t')end++;if(text.slice(i,end).split('\n').length>2 && !inline)flush();else append(' ');i=end;continue;}
+      if(text[i]==='{'){const value=group();parse(value||'',target(),true);continue;}
+      if(text[i]==='}'){i++;continue;}
+      if(text[i]!=='\\'){const start=i;while(i<text.length && !/[\\$%\n{}]/.test(text[i]))i++;append(text.slice(start,i).replace(/~/g,'\u00a0').replace(/---/g,'—').replace(/--/g,'–'));continue;}
+      i++;
+      const commandStart=i-1;
+      // TeX text accents, including braced and unbraced forms.
+      const accents={'"':'\u0308',"'":'\u0301','`':'\u0300','^':'\u0302','~':'\u0303','=':'\u0304','.':'\u0307','c':'\u0327','v':'\u030c','u':'\u0306','H':'\u030b','r':'\u030a','k':'\u0328'};
+      const accent=text[i];
+      if(Object.hasOwn(accents,accent)&&(!/[a-zA-Z]/.test(accent)||!/[a-zA-Z]/.test(text[i+1]||''))){
+        i++;whitespace();
+        const base=text[i]==='{'?group():text.startsWith('\\i',i)?(i+=2,'i'):text.startsWith('\\j',i)?(i+=2,'j'):text[i++];
+        if(base)append((base+accents[accent]).normalize('NFC'));
+        continue;
+      }
+      const match=at(/[a-zA-Z]+\*?/y,text,i);
+      if(!match){const symbol=text[i++];append(symbol==='\\'?' ':symbol==='%'?'%':symbol==='&'?'&':symbol==='$'?'$':symbol||'');continue;}
+      const command=match[0].replace(/\*$/,'');i+=match[0].length;
+      if(['newcommand','renewcommand','providecommand','DeclareMathOperator'].includes(command)) {group();while(true){whitespace();if(text[i]!=='[')break;group('[',']');}group();continue;}
+      if(['label','index','bibliographystyle','bibliography'].includes(command)){group();continue;}
+      // Table-of-contents writes are metadata, not visible prose or headings.
+      if(command==='addcontentsline'){group();group();group();continue;}
+      if(command==='addtocontents'){group();group();continue;}
+      // Running page headers are print metadata, not reader content.
+      if(['chaptermark','sectionmark','subsectionmark','markright'].includes(command)){group();continue;}
+      if(command==='markboth'){group();group();continue;}
+      // Suppress only the internal equation-label bookkeeping block, not arbitrary TeX.
+      if(command==='makeatletter'){
+        const bookkeeping=/^(?:\s|%[^\n]*\n)*\\protected@edef\s*\\@currentlabel\s*\{\s*\\p@equation\s*\\theequation\s*\}(?:\s|%[^\n]*\n)*\\ifdefined\s*\\theHequation(?:\s|%[^\n]*\n)*\\edef\s*\\@currentHref\s*\{\s*equation\.\\theHequation\s*\}(?:\s|%[^\n]*\n)*\\fi(?:\s|%[^\n]*\n)*(?:\\label\s*\{[^{}\r\n]+\}(?:\s|%[^\n]*\n)*)?\\makeatother\b/.exec(text.slice(i));
+        if(bookkeeping){i+=bookkeeping[0].length;continue;}
+      }
+      if(command==='phantomsection'||command==='FloatBarrier')continue;
+      if(['setcounter','addtocounter'].includes(command)){group();group();continue;}
+      if(['stepcounter','refstepcounter'].includes(command)){group();continue;}
+      if(['noindent','indent','smallskip','medskip','bigskip','newpage','clearpage','centering','begingroup','endgroup'].includes(command))continue;
+      if(command==='texorpdfstring') {
+        const visible=group()||'';group();
+        parse(visible,target(),true);continue;
+      }
+      if(['chapter','section','subsection','subsubsection','paragraph'].includes(command)) {
+        whitespace();if(text[i]==='[')group('[',']');const title=group()||'';
+        if(inline){parse(title,root,true);continue;}
+        flush();const heading=document.createElement(command==='chapter'?'h2':command==='section'?'h3':'h4');parse(title,heading,true);parent().append(heading);continue;
+      }
+      if(command==='begin'||command==='end') {
+        const env=group()||'';whitespace();const title=text[i]==='['?group('[',']'):null;
+        if(command==='begin'&&['tabular','tabular*'].includes(env)){
+          if(env==='tabular*')group();
+          group(); // Column specifications are layout metadata, not cell text.
+          const token=/\\(begin|end)\{tabular\*?\}/g;token.lastIndex=i;
+          let nesting=1, end=text.length, after=text.length, next;
+          while((next=token.exec(text))){
+            nesting+=next[1]==='begin'?1:-1;
+            if(nesting===0){end=next.index;after=token.lastIndex;break;}
+          }
+          if(!inline)flush();tablePreview(text.slice(i,end),inline?root:parent());i=after;continue;
+        }
+        // A print-only minipage keeps a drawing and caption on one PDF page.
+        // Consume its optional positioning/height arguments and mandatory width,
+        // without inserting layout syntax or changing the center plot anchor.
+        if(env==='minipage'){
+          if(command==='begin'){
+            whitespace();
+            while(text[i]==='['){group('[',']');whitespace();}
+            group();
+          }
+          continue;
+        }
+        if(inline)continue;
+        flush();
+        if(command==='end'){
+          if(parents.length>1){
+            const closed=parents.pop();
+            if(env==='center'&&complexExpAnchors.has(closed)&&!fragment.querySelector('[data-plot-id="am1_19_complex_exp.html"]')){
+              addAtlasPlotHost(parent(),'am1_19_complex_exp.html',moduleId,'atlas');
+            }
+          }
+          continue;
+        }
+        if(['tikzpicture','tikzcd','picture'].includes(env)){
+          const closing='\\end{'+env+'}', end=text.indexOf(closing,i);
+          i=end<0?text.length:end+closing.length;
+          const figure=document.createElement('figure');figure.className='preview-figure atlas-tikz-preview';
+          const figureSource=text.slice(commandStart,i);
+          parent().append(figure);loadTikzFigure(figure,figureSource,moduleId);
+          // AM1-19: bind only the canonical Euler diagram, after its caption.
+          if(end>=0&&env==='tikzpicture'&&atlasPlotModuleId(moduleId)==='AM1-19'&&
+            figureSource.includes('node[above left] {$e^{it}$};')&&
+            figureSource.includes('node[above right] {$e^{u+it}$};')){
+            complexExpAnchors.add(parent());
+          }
+          continue;
+        }
+        if(['lstlisting','verbatim'].includes(env)){
+          const end=text.indexOf('\\end{'+env+'}',i);
+          const code=document.createElement('pre');code.className='preview-listing';code.textContent=text.slice(i,end<0?text.length:end);
+          i=end<0?text.length:end+env.length+6;
+          if(env==='lstlisting'){
+            const source=code.textContent;
+            addAtlasPlot(parent(),source,moduleId);
+            if(/(?:language\s*=\s*Python|style\s*=\s*python)\b/i.test(title||'')){
+              code.replaceChildren();colorPythonListing(code,source);
+            }
+          }
+          const details=document.createElement('details');
+          details.className='preview-code-details';
+          const summary=document.createElement('summary');
+          summary.textContent='Pokaż kod';
+          details.addEventListener('toggle',()=>{
+            summary.textContent=details.open?'Zwiń kod':'Pokaż kod';
+          });
+          details.append(summary,code);
+          parent().append(details);continue;
+        }
+        const block=document.createElement('div');block.className='preview-block';
+        const semantic=environments.get(env.replace(/\*$/,''));
+        if(semantic){
+          block.dataset.environmentKind=semantic.kind;
+          if(semantic.kind!=='proof')block.classList.add('preview-statement');
+          const label=document.createElement('strong');label.className='preview-block-title';
+          label.textContent=semantic.label+(title?' — ':'');
+          if(title)parse(title,label,true);
+          block.append(label);
+        }
+        parent().append(block);parents.push(block);continue;
+      }
+      if(command==='item'){if(!inline)flush();whitespace();const label=text[i]==='['?group('[',']'):'•';append((label||'•')+' ');continue;}
+      if(['small','footnotesize','scriptsize','normalsize','large'].includes(command))continue;
+      if(command==='includegraphics'){
+        whitespace();if(text[i]==='[')group('[',']');
+        const filename=(group()||'').trim();
+        const figure=document.createElement('figure');figure.className='preview-figure';
+        if(filename==='am2_22_implicit_static.png'){
+          const image=document.createElement('img');
+          image.alt='Dwutorus i przekrój płaszczyzną';
+          image.style.cssText='max-width:100%;height:auto;display:block;margin:auto';
+          image.src='/api/graphics/'+encodeURIComponent(filename);
+          image.addEventListener('error',()=>{figure.textContent='Nie udało się wczytać rysunku: '+filename;});
+          figure.append(image);
+        }else{figure.textContent='Rysunek niezarejestrowany: '+filename;}
+        if(inline)root.append(figure);else{flush();parent().append(figure);}
+        continue;
+      }
+      if(command==='caption'){const caption=document.createElement('p');caption.className='preview-caption';parse(group()||'',caption,true);flush();parent().append(caption);continue;}
+      if(['emph','textit','textbf','texttt','textrm','textnormal','underline','footnote'].includes(command)) {
+        const value=group()||'', el=document.createElement(command==='textbf'?'strong':command==='emph'||command==='textit'?'em':command==='texttt'?'code':'span');
+        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P1-06'){const id=value.replace(/\\_/g,'_');if(ATLAS_AM2_PLOTS['P1-06'].includes(id)){flush();addAtlasPlotHost(parent(),id,moduleId,'atlas');continue;}}
+        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-08' && value.replace(/\\_/g,'_')==='rp3_08_girsanov.html'){flush();addAtlasPlotHost(parent(),'rp3_08_girsanov.html',moduleId,'atlas');continue;}
+        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-09' && value.replace(/\\_/g,'_')==='rp3_09_cameron_martin.html'){flush();addAtlasPlotHost(parent(),'rp3_09_cameron_martin.html',moduleId,'atlas');continue;}
+        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-10' && value.replace(/\\_/g,'_')==='rp3_10_levy.html'){flush();addAtlasPlotHost(parent(),'rp3_10_levy.html',moduleId,'atlas');continue;}
+        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-11' && value.replace(/\\_/g,'_')==='rp3_11_poisson_measure.html'){flush();addAtlasPlotHost(parent(),'rp3_11_poisson_measure.html',moduleId,'atlas');continue;}
+        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-12' && value.replace(/\\_/g,'_')==='rp3_12_jump_ito.html'){flush();addAtlasPlotHost(parent(),'rp3_12_jump_ito.html',moduleId,'atlas');continue;}
+        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-13' && value.replace(/\\_/g,'_')==='rp3_13_jump_ou.html'){flush();addAtlasPlotHost(parent(),'rp3_13_jump_ou.html',moduleId,'atlas');continue;}
+        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-15' && value.replace(/\\_/g,'_')==='rp3_15_wiener_functionals.html'){flush();addAtlasPlotHost(parent(),'rp3_15_wiener_functionals.html',moduleId,'atlas');continue;}
+        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-16' && value.replace(/\\_/g,'_')==='rp3_16_wick_rotation.html'){flush();addAtlasPlotHost(parent(),'rp3_16_wick_rotation.html',moduleId,'atlas');continue;}
+        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-07' && value.replace(/\\_/g,'_')==='rp3_07_feynman_kac.html'){flush();addAtlasPlotHost(parent(),'rp3_07_feynman_kac.html',moduleId,'atlas');continue;}
+        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-06' && value.replace(/\\_/g,'_')==='rp3_euler_maruyama.html'){flush();addAtlasPlotHost(parent(),'rp3_euler_maruyama.html',moduleId,'atlas');continue;}
+        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-05' && value.replace(/\\_/g,'_')==='rp3_05_geometric_brownian.html'){flush();addAtlasPlotHost(parent(),'rp3_05_geometric_brownian.html',moduleId,'atlas');continue;}
+        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='P3-04' && value.replace(/\\_/g,'_')==='rp3_ito_stratonovich.html'){flush();addAtlasPlotHost(parent(),'rp3_ito_stratonovich.html',moduleId,'atlas');continue;}
+        if(command==='texttt' && !inline && atlasPlotModuleId(moduleId)==='AT-26'){const id=value.replace(/\\_/g,'_');if(['at_25_vanishing_cycle.html','at_25_root_monodromy.html'].includes(id)){flush();addAtlasPlotHost(parent(),id,moduleId,'atlas');continue;}}
+        if(command==='footnote')el.className='preview-footnote';parse(value,el,true);append(el);continue;
+      }
+      if(['ref','eqref','pageref','autoref','nameref','cref','Cref','vref','Vref','atlasref'].includes(command)) {
+        const label=group()||'', title=command==='atlasref'?group():null;
+        const labels=command==='atlasref'?[label]:label.split(',').map(value=>value.trim()).filter(Boolean);
+        labels.forEach((value,index)=>{if(index)append(', ');append(createReferenceLink(value,moduleId,{caption:title,command}));});continue;
+      }
+      // hyperref uses one optional label and a mandatory, formatted caption.
+      if(command==='hyperref'){
+        const checkpoint=i, label=group('[',']'), caption=label===null?null:group();
+        if(label!==null&&label.trim()&&caption!==null){
+          const link=createReferenceLink(label.trim(),moduleId,{caption:caption||null,command});
+          if(caption){link.replaceChildren();parse(caption,link,true);}
+          append(link);continue;
+        }
+        // Preserve unsupported/malformed forms instead of swallowing prose.
+        i=checkpoint;
+      }
+      if(command==='href'){group();const value=group()||'';parse(value,target(),true);continue;}
+      if(command==='url'){append(group()||'');continue;}
+      if(['LaTeX','TeX','ldots','dots','quad','qquad','hfill','par'].includes(command)){if(command==='par'&&!inline)flush();else append(command==='LaTeX'?'LaTeX':command==='TeX'?'TeX':command==='dots'||command==='ldots'?'…':' ');continue;}
+      // Unsupported commands remain visible, rather than silently dropping content.
+      append('\\'+match[0]);
+    }
+  }
+  parse(source.replace(/\r\n/g,'\n'),fragment);
+  container.replaceChildren(fragment);
+  appendAtlasChapterPlots(container,source,moduleId);
+}
+
+// Only explicitly registered repository figures can be opened.
+// TeX listings are inspected for a literal identifier, never evaluated.
+const ATLAS_AM2_PLOTS=Object.freeze({
+  'AM1-19':'am1_19_complex_exp.html',
+  'P1-06':["rp1_06_bernoulli.html","rp1_06_binomial.html","rp1_06_geometric.html","rp1_06_negative_binomial.html","rp1_06_hypergeometric.html","rp1_06_poisson.html","rp1_06_uniform.html","rp1_06_exponential.html","rp1_06_normal.html","rp1_06_gamma.html","rp1_06_chi_square.html","rp1_06_beta.html","rp1_06_student.html","rp1_06_cauchy.html","rp1_06_lognormal.html","rp1_06_fisher.html","rp1_06_weibull.html","rp1_06_laplace.html","rp1_06_pareto.html"],
+  'P1-07':'rp1_07_convergence.html',
+  'P1-08':'rp1_08_lln.html',
+  'P1-09':'rp1_09_clt.html',
+  'P1-10':'rp1_10_conditional_projection.html',
+  'P1-12':'rp1_12_markov.html',
+  'P1-13':'rp1_13_stopping_time.html',
+  'P1-14':'rp1_14_martingale_transform.html',
+  'P2-04':'rp2_04_poisson.html',
+  'P2-05':'rp2_05_markov.html',
+  'P2-06':'rp2_06_gaussian.html',
+  'P2-07':'rp2_07_wiener.html',
+  'P2-08':'rp2_08_brownian.html',
+  'P2-10':'rp2_10_branching.html',
+  'P2-13':'rp2_13_covariation.html',
+  'P2-14':'rp2_14_compensation.html',
+  'AM2-01':'am2_01_norm_balls.html',
+  'AM2-08':'am2_08_peaks.html',
+  'AM2-09':'am2_09_sums.html',
+  'AM2-11':'am2_36_geometric.html',
+  'AM2-13':'am2_11_paths.html',
+  'AM2-14':'am2_12_direction.html',
+  'AM2-15':Object.freeze(['am2_13_frechet.html','am2_15_tangent_plane.html']),
+  'AM2-16':'am2_14_remainder.html',
+  'AM2-17':'am2_15_mixed.html',
+  'AM2-18':'am2_16_taylor.html',
+  'AT-23':Object.freeze(['at_22_compact_support.html','at_22_borel_moore.html']),
+    'AT-25':Object.freeze(['at_24_cone_perversity.html']),
+    'AT-31':Object.freeze(['at_30_tubular_neighborhood.html','at_30_transversality.html']),
+    'AT-30':Object.freeze(['at_29_inverse_limit.html','at_29_suspension.html']),
+    'AT-29':Object.freeze(['at_28_blowup_directions.html','at_28_blowup_intersection.html']),
+    'AT-28':Object.freeze(['at_27_punctured_disk.html','at_27_compact_support.html']),
+    'AT-27':Object.freeze(['at_26_legendre_periods.html','at_26_legendre_monodromy.html']),
+    'AT-26':Object.freeze(['at_25_vanishing_cycle.html','at_25_root_monodromy.html']),
+  'AT-22':'at_21_annulus_field.html',
+  'AT-21':'at_20_morse_flow.html',
+  'AT-20':'at_19_fixed_index.html',
+  'AT-19':'at_18_morse.html',
+  'AT-18':'at_17_pontryagin_thom.html',
+  'AT-13':'at_13_mobius.html',
+  'AT-11':'at_11_intersection.html',
+  'AT-09':'at_09_periods.html',
+  'AT-08':'at_08_cup.html',
+  'AT-07':'at_07_hopf.html',
+  'AT-06':'at_06_degree.html',
+  'AT-05':'at_05_homology.html',
+  'AT-04':Object.freeze(['at_04_homotopy.html','at_04_covering.html']),
+  'ALG-22':'alg_22_grassmann.html',
+  'ALG-17':'alg_17_jordan.html',
+  'ALG-15':Object.freeze(['alg_15_qr.html','alg_15_svd.html']),
+  'ALG-14':'alg_14_eigenvectors.html',
+  'ALG-13':Object.freeze(['alg_13_projection.html','alg_13_gram_schmidt.html']),
+  'AM2-20':Object.freeze(['am2_17_saddle.html','am2_20_hessian.html']),
+  'AM2-21':'am2_18_inverse.html',
+  'AM2-22':Object.freeze(['am2_19_implicit.html','am2_22_local_implicit.html']),
+  'AM2-23':'am2_20_rank.html',
+  'AM2-25':'am2_21_tangent.html',
+  'AM2-26':Object.freeze(['am2_22_constrained.html','am2_26_lagrange.html']),
+  'AM2-27':'am2_23_gradient.html',
+  'AM2-28':Object.freeze(['am2_28_darboux.html','am2_28_riemann.html']),
+  'AM2-29':Object.freeze(['am2_29_lebesgue.html','am2_26_layers.html']),
+  'AM2-30':Object.freeze(['am2_30_sections.html','am2_30_jacobian.html','am2_30_curvilinear_cells.html']),
+  'AM2-31':'am2_27_tubes.html',
+  'AM2-34':'am2_26_gram.html',
+  'AM2-35':Object.freeze(['am2_29_arclength.html','am2_29_oscillations.html','am2_29_cantor.html']),
+  'AM2-36':'am2_36_curtain.html',
+  'AM2-37':Object.freeze(['am2_33_spherical_cap.html','am2_33_torus.html','am2_37_surface_projection.html','am2_37_density.html']),
+  'AM2-39':Object.freeze(['am2_39_flux.html','am2_39_circulation.html']),
+  'AM2-40':Object.freeze(['am2_40_stokes.html','am2_40_gauss.html','am2_40_green.html','am2_40_divcurl.html'])
+});
+// These existing Atlas illustrations supplement the reader, rather than a
+// listing in the manuscript. Require both the chapter ID and its source label.
+const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
+  'AT-22':'ch:poincare-hopf-v11',
+  'AT-23':'ch:compact-bm-v11',
+  'AT-25':'ch:ih-perverse-xiii',
+  'AT-26':'ch:xiv-hodge-monodromia',
+  'AT-27':'ch:xv-vhs-degeneracje',
+  'AT-28':'ch:xvi-szesc-operacji',
+  'AT-29':'ch:xvii-topologia-odmian',
+  'AT-30':'ch:xviii-domkniecie',
+  'AT-31':'ch:dodatek-geometria',
+  // P1-06 uses only explicit inline anchors, never the chapter-end fallback.
+  'P1-07':'ch:convergence',
+  'P1-08':'ch:lln',
+  'P1-09':'ch:clt',
+  'P1-10':'ch:condexp',
+  'P1-12':'ch:markov',
+  'P1-13':'ch:filtracje',
+  'P1-14':'ch:martyngaly'
+});
+const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
+  'am1_19_complex_exp.html':'Zespolona funkcja wykładnicza — obrót i skalowanie',
+  'at_21_annulus_field.html':'Pole wektorowe na pierścieniu',
+  'at_22_compact_support.html':'Nośnik zwarty',
+  'at_22_borel_moore.html':'Łańcuchy lokalnie skończone',
+  'at_24_cone_perversity.html':'Stożek i perwersyjność',
+  'at_25_vanishing_cycle.html':'Cykl zanikający',
+  'at_25_root_monodromy.html':'Monodromia pierwiastków',
+  'at_26_legendre_periods.html':'Okresy Legendre’a',
+  'at_26_legendre_monodromy.html':'Monodromia Legendre’a',
+  'at_27_punctured_disk.html':'Nakłuty dysk',
+  'at_27_compact_support.html':'Kohomologia z nośnikami zwartymi',
+  'at_28_blowup_directions.html':'Kierunki rozdmuchania',
+  'at_28_blowup_intersection.html':'Przecięcia po rozdmuchaniu',
+  'at_29_inverse_limit.html':'Granica odwrotna',
+  'at_29_suspension.html':'Zawieszenie',
+  'at_30_tubular_neighborhood.html':'Otoczenie tubularne',
+  'at_30_transversality.html':'Transwersalność',
+  'rp1_06_bernoulli.html':'Rozkład Bernoulliego',
+  'rp1_06_binomial.html':'Rozkład dwumianowy',
+  'rp1_06_geometric.html':'Rozkład geometryczny',
+  'rp1_06_negative_binomial.html':'Rozkład ujemny dwumianowy',
+  'rp1_06_hypergeometric.html':'Rozkład hipergeometryczny',
+  'rp1_06_poisson.html':'Rozkład Poissona',
+  'rp1_06_uniform.html':'Rozkład jednostajny',
+  'rp1_06_exponential.html':'Rozkład wykładniczy',
+  'rp1_06_normal.html':'Rozkład normalny',
+  'rp1_06_gamma.html':'Rozkład gamma',
+  'rp1_06_chi_square.html':'Rozkład chi-kwadrat',
+  'rp1_06_beta.html':'Rozkład beta',
+  'rp1_06_student.html':'Rozkład t-Studenta',
+  'rp1_06_cauchy.html':'Rozkład Cauchy’ego',
+  'rp1_06_lognormal.html':'Rozkład logarytmiczno-normalny',
+  'rp1_06_fisher.html':'Rozkład Fishera–Snedecora',
+  'rp1_06_weibull.html':'Rozkład Weibulla',
+  'rp1_06_laplace.html':'Rozkład Laplace’a',
+  'rp1_06_pareto.html':'Rozkład Pareta',
+  'rp1_07_convergence.html':'Rodzaje zbieżności',
+  'rp1_08_lln.html':'Prawo wielkich liczb',
+  'rp1_09_clt.html':'Centralne twierdzenie graniczne',
+  'rp1_10_conditional_projection.html':'Warunkowa wartość oczekiwana jako rzut',
+  'rp1_12_markov.html':'Dwustanowy łańcuch Markowa',
+  'rp1_13_stopping_time.html':'Czas zatrzymania błądzenia losowego',
+  'rp1_14_martingale_transform.html':'Transformacja martyngałowa',
+  'rp3_08_girsanov.html':'Zmiana rozkładu przy zmianie miary — twierdzenie Girsanowa',
+  'rp3_09_cameron_martin.html':'Przesunięcia Camerona–Martina i energia dyadyczna',
+  'rp3_10_levy.html':'Trajektorie procesów Lévy’ego',
+  'rp3_11_poisson_measure.html':'Losowa miara skoków i kompensacja',
+  'rp3_12_jump_ito.html':'Poprawka skokowa we wzorze Itô',
+  'rp3_13_jump_ou.html':'Skokowy proces Ornsteina–Uhlenbecka',
+  'rp3_15_wiener_functionals.html':'Funkcjonały trajektorii Wienera',
+  'rp3_16_wick_rotation.html':'Obrót Wicka dla modu własnego',
+  'rp3_07_feynman_kac.html':'Formuła Feynmana–Kaca dla równania ciepła',
+  'rp3_euler_maruyama.html':'Metoda Eulera–Maruyamy',
+  'rp3_05_geometric_brownian.html':'Geometryczny ruch Browna',
+  'rp3_ito_stratonovich.html':'Całki Itô i Stratonovicha',
+  'rp2_04_poisson.html':'Proces Poissona',
+  'rp2_05_markov.html':'Łańcuch Markowa w czasie ciągłym',
+  'rp2_06_gaussian.html':'Procesy gaussowskie i ich kowariancje',
+  'rp2_07_wiener.html':'Skalowanie procesu Wienera',
+  'rp2_08_brownian.html':'Wielowymiarowy ruch Browna',
+  'rp2_10_branching.html':'Proces Galtona–Watsona',
+  'rp2_13_covariation.html':'Wariacja kwadratowa i kowariacja',
+  'rp2_14_compensation.html':'Kompensacja procesu Poissona'
+});
+function atlasPlotModuleId(moduleId){
+  return typeof moduleId==='string'?moduleId.replace(/^LA-/, 'ALG-').replace(/^TOP-/, 'AT-'):'';
+}
+function appendAtlasChapterPlots(container,source,moduleId){
+  const owner=atlasPlotModuleId(moduleId);
+  if(!Object.hasOwn(ATLAS_CHAPTER_PLOT_ANCHORS,owner))return;
+  const heading=source.match(/^\s*\\chapter\{[^\r\n]*\}\s*\\label\{([^{}\r\n]+)\}/);
+  if(!heading||heading[1]!==ATLAS_CHAPTER_PLOT_ANCHORS[owner])return;
+  const registered=ATLAS_AM2_PLOTS[owner];
+  const ids=Array.isArray(registered)?registered:[registered];
+  const present=new Set([...container.querySelectorAll('.atlas-plot-host')].map(el=>el.dataset.plotId));
+  const missing=ids.filter(id=>!present.has(id));
+  if(!missing.length)return;
+  const section=document.createElement('section'),title=document.createElement('h2');
+  title.textContent='Interaktywne ilustracje Atlasu';
+  section.setAttribute('aria-label',title.textContent);
+  section.append(title);
+  for(const id of missing)addAtlasPlotHost(section,id,moduleId,'atlas');
+  container.append(section);
+}
+function addAtlasPlot(parent,source,moduleId){
+  // Backend document IDs differ from the printed chapter abbreviations.
+  const plotModuleId=atlasPlotModuleId(moduleId);
+  if(!Object.hasOwn(ATLAS_AM2_PLOTS,plotModuleId))return;
+  const registered=ATLAS_AM2_PLOTS[plotModuleId];
+  const ids=Array.isArray(registered)?registered:[registered];
+  const matches=[...source.matchAll(/^\s*fig\.write_html\("([a-z0-9_]+\.html)",\s*include_plotlyjs=True(?:,\s*post_script=script)?\s*\)\s*$/gm)];
+  matches.push(...source.matchAll(/^\s*fig\.write_html\("([a-z0-9_]+\.html)"\)\s*$/gm));
+  // Recognize this literal export form without executing the Python factory.
+  matches.push(...source.matchAll(/^\s*figure\(\)\.write_html\("([a-z0-9_]+\.html)"\)\s*$/gm));
+  // Match the existing notebook-style listings to their registered browser figures.
+  const notebookId=plotModuleId==='AT-22' && /ax\.quiver\(r\*c,r\*s/.test(source) ? 'at_21_annulus_field.html'
+    : plotModuleId==='AT-23' && /cumulative_trapezoid\(f,x/.test(source) ? 'at_22_compact_support.html'
+    : plotModuleId==='AT-23' && /edges\s*=\s*Counter\(\)/.test(source) ? 'at_22_borel_moore.html'
+    : plotModuleId==='AT-25' && /def\s+project\(u,v,r\)/.test(source) && /IntSlider\(min=0,max=1/.test(source) ? 'at_24_cone_perversity.html'
+    : plotModuleId==='AT-27' && /def tau\(x\)/.test(source) ? 'at_26_legendre_periods.html'
+    : plotModuleId==='AT-27' && /def monodromy\(n\)/.test(source) ? 'at_26_legendre_monodromy.html'
+    : plotModuleId==='AT-28' && /def stalk_dimensions\(/.test(source) ? 'at_27_punctured_disk.html'
+    : plotModuleId==='AT-28' && /def compact_arc\(/.test(source) ? 'at_27_compact_support.html'
+    : plotModuleId==='AT-29' && /def direction\(/.test(source) ? 'at_28_blowup_directions.html'
+    : plotModuleId==='AT-29' && /def intersection_form\(/.test(source) ? 'at_28_blowup_intersection.html'
+    : plotModuleId==='AT-30' && /def residue_edges\(/.test(source) ? 'at_29_inverse_limit.html'
+    : plotModuleId==='AT-30' && /def suspension\(/.test(source) ? 'at_29_suspension.html'
+    : plotModuleId==='AT-31' && /def tubular\(/.test(source) ? 'at_30_tubular_neighborhood.html'
+    : plotModuleId==='AT-31' && /def intersections\(/.test(source) ? 'at_30_transversality.html'
+    : plotModuleId==='P1-10' && /def conditional_projection\(/.test(source) ? 'rp1_10_conditional_projection.html'
+    : plotModuleId==='P1-12' && /def markov_distribution\(/.test(source) ? 'rp1_12_markov.html' : null;
+  for(const id of ids){
+  if(id!==notebookId&&!matches.some(m=>m[1]===id))continue;
+  addAtlasPlotHost(parent,id,moduleId,'listing');
+  }
+}
+function addAtlasPlotHost(parent,id,moduleId,origin){
+  const title=({'at_06_degree.html':'Stopień odwzorowania sfery','at_05_homology.html':'Cykle i brzegi','at_04_covering.html':'Podnoszenie drogi','at_04_homotopy.html':'Homotopia dróg','alg_22_grassmann.html':'Rozmaitość Grassmanna','alg_17_jordan.html':'Geometria postaci Jordana','alg_15_qr.html':'Geometria rozkładu QR','alg_15_svd.html':'Geometria rozkładu SVD','alg_14_eigenvectors.html':'Wartości i wektory własne','alg_13_gram_schmidt.html':'Ortogonalizacja Grama–Schmidta','alg_13_projection.html':'Rzut ortogonalny na płaszczyznę','am2_40_divcurl.html':'Dywergencja i rotacja','am2_26_lagrange.html':'Mnożniki Lagrange’a','am2_22_local_implicit.html':'Lokalny wykres sfery','am2_20_hessian.html':'Wartości własne hesjanu','am2_24_local_volume.html':'Lokalny wkład','am2_24_signed_volume.html':'Objętość ze znakiem','am2_28_darboux.html':'Sumy Darboux','am2_28_riemann.html':'Sumy Riemanna','am2_29_lebesgue.html':'Całka Lebesgue’a','am2_26_layers.html':'Przekroje poziome','am2_26_gram.html':'Macierz Grama','am2_27_tubes.html':'Otoczenia poprzeczne','am2_29_arclength.html':'Parametr długości łuku','am2_29_oscillations.html':'Próg prostowalności','am2_29_cantor.html':'Funkcja Cantora','am2_30_sections.html':'Przekroje bryły','am2_30_jacobian.html':'Lokalna zmiana pola','am2_30_curvilinear_cells.html':'Komórki walcowe i sferyczne','am2_33_spherical_cap.html':'Czasza sferyczna','am2_33_torus.html':'Torus','am2_37_surface_projection.html':'Pole powierzchni','am2_36_curtain.html':'Pole pionowej powierzchni','am2_37_density.html':'Zmienna gęstość powierzchniowa','am2_39_circulation.html':'Całka krzywoliniowa skierowana','am2_39_flux.html':'Strumień przez paraboloidę','am2_40_stokes.html':'Twierdzenie Stokesa','am2_40_gauss.html':'Twierdzenie Gaussa–Ostrogradskiego','am2_40_green.html':'Twierdzenie Greena'})[id];
+  const is2D=['at_22_compact_support.html','at_22_borel_moore.html','at_21_annulus_field.html','at_19_fixed_index.html','at_11_intersection.html','at_08_cup.html','at_05_homology.html','at_04_covering.html','at_04_homotopy.html','alg_17_jordan.html','alg_15_qr.html','alg_15_svd.html','alg_14_eigenvectors.html','am2_26_lagrange.html','am2_40_divcurl.html','am2_29_oscillations.html','am2_29_cantor.html','am2_30_jacobian.html','am2_39_circulation.html','am2_40_green.html'].includes(id);
+  const plotKind=origin==='atlas'||id.startsWith('rp2_')?'wykres':is2D?'wykres 2D':'wykres 3D';
+  const caption=ATLAS_CHAPTER_PLOT_TITLES[id]||title;
+  const openLabel='Otwórz '+plotKind+' (Plotly)'+(caption?' — '+caption:'');
+  const host=document.createElement('div'),button=document.createElement('button');
+  host.className='atlas-plot-host';host.dataset.plotId=id;host.dataset.plotOrigin=origin;button.className='ghost-btn';
+  button.type='button';button.textContent=openLabel;
+  button.setAttribute('aria-expanded','false');
+  let frame=null;
+  button.addEventListener('click',()=>{
+    if(frame){
+      frame.remove();frame=null;button.textContent=openLabel;
+      button.setAttribute('aria-expanded','false');return;
+    }
+    frame=document.createElement('iframe');
+    frame.title='Interaktywny '+plotKind+' — '+moduleId+(caption?' — '+caption:'');
+    frame.setAttribute('sandbox','allow-scripts');
+    frame.referrerPolicy='no-referrer';
+    frame.className='atlas-plot-frame';
+    frame.src='/assets/plots/viewer.html?id='+encodeURIComponent(id);
+    host.append(frame);button.textContent='Zamknij '+plotKind+(caption?' — '+caption:'');
+    button.setAttribute('aria-expanded','true');
+  });
+  host.append(button);parent.append(host);
+}
+
+// Limit expensive dynamic figure requests, independently of static SVGs.
+const TIKZ_CONCURRENCY=3, tikzQueue=[], tikzActive=new Set();
+let tikzPumpScheduled=false,tikzObserver=null;
+function scheduleTikzPump(){
+  if(tikzPumpScheduled)return;
+  tikzPumpScheduled=true;
+  queueMicrotask(()=>{
+    tikzPumpScheduled=false;
+    pumpTikzQueue();
+  });
+}
+function pumpTikzQueue(){
+  while(tikzActive.size<TIKZ_CONCURRENCY && tikzQueue.length){
+    const job=tikzQueue.shift();
+    if(!job.figure.isConnected){job.resolve();continue;}
+    tikzActive.add(job);
+    if(!tikzObserver){
+      tikzObserver=new MutationObserver(()=>{
+        for(const active of tikzActive)
+          if(!active.figure.isConnected)active.controller.abort();
+      });
+      tikzObserver.observe(document.documentElement,{childList:true,subtree:true});
+    }
+    runTikzFigure(job).finally(()=>{
+      tikzActive.delete(job);job.resolve();scheduleTikzPump();
+    });
+  }
+  if(!tikzActive.size && !tikzQueue.length && tikzObserver){
+    tikzObserver.disconnect();tikzObserver=null;
+  }
+}
+function loadTikzFigure(figure,source,moduleId,skipStatic=false){
+  const entry=!skipStatic&&typeof atlasTikzPreviews!=='undefined'?atlasTikzPreviews.get(source.replace(/\r\n/g,'\n')):null;
+  if(entry){
+    const image=document.createElement('img');image.src='/assets/figures/'+entry.file;image.alt=entry.alt;
+    image.onerror=()=>{
+      if(figure.isConnected && image.parentNode===figure)loadTikzFigure(figure,source,moduleId,true);
+    };
+    figure.replaceChildren(image);return Promise.resolve();
+  }
+  const status=document.createElement('figcaption');status.textContent='Składanie rysunku…';status.setAttribute('role','status');figure.replaceChildren(status);
+  // Parsing builds a detached fragment synchronously. Start only after it
+  // has been inserted; obsolete queued figures never reach the backend.
+  return new Promise(resolve=>{
+    tikzQueue.push({figure,source,moduleId,status,resolve,controller:new AbortController()});
+    scheduleTikzPump();
+  });
+}
+function displayTikzBlob(figure,blob,moduleId,signal){
+  const objectUrl=URL.createObjectURL(blob);
+  return new Promise((resolve,reject)=>{
+    const image=document.createElement('img');image.alt='Rysunek matematyczny z rozdziału '+moduleId;
+    let settled=false;
+    const finish=error=>{
+      if(settled)return;
+      settled=true;
+      image.onload=null;image.onerror=null;
+      signal.removeEventListener('abort',cancel);
+      URL.revokeObjectURL(objectUrl);
+      if(error)reject(error);else resolve();
+    };
+    const cancel=()=>{image.removeAttribute('src');finish();};
+    image.onload=()=>finish();
+    image.onerror=()=>finish(new Error('Nie udało się odczytać obrazu rysunku.'));
+    signal.addEventListener('abort',cancel,{once:true});
+    if(signal.aborted || !figure.isConnected){cancel();return;}
+    image.src=objectUrl;figure.replaceChildren(image);
+  });
+}
+async function runTikzFigure({figure,source,moduleId,status,controller}){
+  const signal=controller.signal;
+  const current=()=>!signal.aborted&&figure.isConnected;
+  try{
+    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(source.replace(/\r\n/g,'\n')));
+    if(!current())return;
+    const id=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+    const url='/api/modules/'+encodeURIComponent(moduleId)+'/figures/'+id+'.png';
+    const response=await fetch(url,{signal});
+    if(!current())return;
+    if(!response.ok){const error=await response.json();throw new Error(error.detail||'Nie udało się załadować rysunku.');}
+    const blob=await response.blob();
+    if(!current())return;
+    await displayTikzBlob(figure,blob,moduleId,signal);
+  }catch(error){
+    if(!current())return;
+    status.textContent=error.message;
+    figure.replaceChildren(status);
+    const details=document.createElement('details'),summary=document.createElement('summary'),code=document.createElement('pre');
+    summary.textContent='Pokaż źródło rysunku';code.textContent=source;details.append(summary,code);figure.append(details);
+    const retry=document.createElement('button');retry.className='ghost-btn';retry.textContent='Ponów składanie rysunku';retry.onclick=()=>loadTikzFigure(figure,source,moduleId);figure.append(retry);
+  }
+}

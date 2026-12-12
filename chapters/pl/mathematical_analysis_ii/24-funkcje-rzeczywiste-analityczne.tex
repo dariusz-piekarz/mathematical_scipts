@@ -1,0 +1,1378 @@
+\chapter{Funkcje rzeczywiste analityczne}
+\label{ma2:ch:real-analytic}
+
+W rozdziale \ref{ma2:ch:power-series} badaliśmy
+zbieżność szeregów potęgowych jednej zmiennej,
+a w rozdziale \ref{ma2:ch:taylor} otrzymaliśmy
+wzory Taylora skończonego rzędu.
+Teraz rozważymy pytanie, kiedy funkcję można
+odtworzyć z jej pochodnych wszystkich rzędów.
+Rozróżnienie gładkości i analityczności jest
+zasadnicze: istnienie wszystkich pochodnych
+nie gwarantuje jeszcze, że ich wartości
+w jednym punkcie wyznaczają funkcję w otoczeniu.
+
+\section{Analityczność jednej zmiennej}
+
+W całym rozdziale przyjmujemy $\N_0=\{0,1,\ldots\}$,
+a $f^{(0)}=f$ dla funkcji jednej zmiennej.
+
+\begin{definicja}
+\label{ma2:def:real-analytic-one}
+Niech $I\subseteq\R$ będzie zbiorem otwartym.
+Funkcja $f:I\to\R$ jest rzeczywista analityczna
+w punkcie $a\in I$, jeżeli istnieje $r>0$
+takie, że $(a-r,a+r)\subseteq I$ oraz
+istnieją liczby $c_j\in\R$ ($j\in\N_0$) takie, że dla każdego $h\in\R$ z $|h|<r$
+szereg po prawej stronie jest zbieżny w $\R$ i zachodzi
+\[
+ f(a+h)=\sum_{j=0}^\infty c_jh^j,\qquad |h|<r.
+\]
+Funkcja jest analityczna na $I$, gdy jest
+analityczna w każdym jego punkcie.
+Zbiór takich funkcji $I\to\R$ oznaczamy $C^\omega(I)$.
+\end{definicja}
+
+\begin{stwierdzenie}
+\label{ma2:prop:analytic-taylor-one}
+Niech $I\subseteq\R$ będzie otwarty, $f:I\to\R$ i $a\in I$.
+Jeżeli $f$ jest analityczna w $a$, to
+istnieje $r>0$ takie, że $(a-r,a+r)\subseteq I$, funkcja $f$ jest tam gładka,
+a jej rozwinięcie jest jednoznaczne i dla każdego $h\in(-r,r)$ ma postać
+\[
+ f(a+h)=\sum_{j=0}^\infty
+ \frac{f^{(j)}(a)}{j!}h^j.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Niech $(c_j)_{j\in\N_0}$ będzie ciągiem współczynników rzeczywistych
+rozwinięcia $f$ w otoczeniu $a$ z definicji analityczności.
+Różniczkujemy szereg potęgowy dowolną
+skończoną liczbę razy wewnątrz jego przedziału
+zbieżności, stosując
+\ref{ma2:thm:power-derivative-radius}
+oraz \ref{ma2:thm:power-derivative}.
+Po podstawieniu $h=0$ otrzymujemy
+$f^{(j)}(a)=j!c_j$ dla każdego $j\in\N_0$.
+Jednoznaczność jest również treścią
+\ref{ma2:cor:power-coefficients}.
+\end{proof}
+
+\begin{stwierdzenie}[Kryterium reszty Taylora]
+\label{ma2:prop:analytic-taylor-remainder}
+Niech $a\in\R$, $I\subseteq\R$ będzie otwartym otoczeniem $a$,
+a $f:I\to\R$ będzie klasy $C^\infty$ w pewnym otwartym otoczeniu $a$ zawartym w $I$.
+Funkcja jest analityczna w $a$ wtedy i tylko wtedy,
+gdy dla pewnego $r>0$, takiego że $(a-r,a+r)$ jest zawarty w tym otoczeniu gładkości,
+i każdego $h\in\R$ z $|h|<r$ zachodzi (indeksy $N,j\in\N_0$)
+\[
+ \lim_{N\to\infty}
+ \left(f(a+h)-\sum_{j=0}^N
+ \frac{f^{(j)}(a)}{j!}h^j\right)=0.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Warunek jest dokładnie warunkiem zbieżności
+sum częściowych szeregu Taylora do funkcji.
+Konieczność wynika z
+\ref{ma2:prop:analytic-taylor-one},
+a dostateczność z definicji
+\ref{ma2:def:real-analytic-one}.
+\end{proof}
+
+\begin{twierdzenie}[Kryterium oszacowań pochodnych]
+\label{ma2:thm:analytic-derivative-bound}
+Niech $a\in\R$, $r>0$ i $f:(a-r,a+r)\to\R$ będzie klasy $C^\infty$.
+Jeżeli istnieją $C,A\in(0,\infty)$ takie, że
+\[
+ |f^{(j)}(x)|\le C A^j j!
+ \qquad (j\in\N_0,\ x\in(a-r,a+r)),
+\]
+to $f$ jest analityczna na tym przedziale.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $b\in(a-r,a+r)$ i wybierzmy
+$0<\delta<\min\{r-|b-a|,1/A\}$.
+Dla $h\in\R$ z $|h|<\delta$ cały odcinek od $b$ do $b+h$
+leży w dziedzinie podanego oszacowania.
+Dla $h=0$ reszta jest zerowa. Dla $h\ne0$ i $N\in\N_0$ z reszty Lagrange'a
+(\ref{ma2:thm:taylor-lagrange}) otrzymujemy
+\[
+ \left|f(b+h)-\sum_{j=0}^N
+ \frac{f^{(j)}(b)}{j!}h^j\right|
+ \le C(A|h|)^{N+1}.
+\]
+Prawa strona dąży do zera, ponieważ $A|h|<1$.
+Stosujemy \ref{ma2:prop:analytic-taylor-remainder}.
+\end{proof}
+
+\begin{przyklad}[Funkcja gładka, lecz nieanalityczna]
+\label{ma2:ex:analytic-flat}
+Niech $f:\R\to\R$ będzie dana następującym wzorem dla $x\in\R$:
+\[
+ f(x)=
+ \begin{cases}
+ \exp(-1/x^2),&x\ne0,\\
+ 0,&x=0.
+ \end{cases}
+\]
+Dla $x\in\R\setminus\{0\}$ każda pochodna ma postać
+$f^{(j)}(x)=P_j(1/x)\exp(-1/x^2)$
+z pewnym wielomianem $P_j\in\R[T]$, $j\in\N_0$.
+Istotnie, $P_0=1$, a różniczkowanie daje dla $t\in\R$
+($P_j'$ oznacza pochodną wielomianu)
+\[
+ P_{j+1}(t)=-t^2 P_j'(t)+2t^3P_j(t).
+\]
+Dla dowolnego $m\in\N_0$
+mamy $|t|^m\exp(-t^2)\to0$ przy $t\in\R$, $|t|\to\infty$:
+na przykład z szeregu wykładniczego
+$\exp(t^2)\ge t^{2N}/N!$ dla $N\in\N_0$ z $2N>m$.
+Indukcyjnie $f^{(j)}(0)=0$ dla wszystkich $j\in\N_0$,
+gdyż iloraz różnicowy $(f^{(j)}(x)-f^{(j)}(0))/x$ dla $x\ne0$
+także jest wielomianem w $1/x$ pomnożonym przez
+$\exp(-1/x^2)$ i ma granicę zero.
+Ta sama granica zapewnia ciągłość każdej
+pochodnej w zerze.
+Szereg Taylora w zerze jest więc tożsamościowo
+zerowy, lecz $f(x)>0$ dla $x\ne0$.
+Funkcja nie jest analityczna w zerze.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.83\linewidth,height=5.3cm,
+ axis lines=middle,xlabel={$x$},ylabel={$y$},
+ xmin=-2,xmax=2,ymin=-.12,ymax=.95,
+ domain=-2:2,samples=200,
+ legend style={at={(.5,.97)},anchor=north}]
+\addplot[blue!75!black,very thick] coordinates {
+ (-2.000,0.77880078) (-1.975,0.77385623) (-1.950,0.76875352) (-1.925,0.76348637) (-1.900,0.75804820)
+ (-1.875,0.75243216) (-1.850,0.74663109) (-1.825,0.74063752) (-1.800,0.73444367) (-1.775,0.72804142)
+ (-1.750,0.72142229) (-1.725,0.71457748) (-1.700,0.70749780) (-1.675,0.70017371) (-1.650,0.69259528)
+ (-1.625,0.68475222) (-1.600,0.67663385) (-1.575,0.66822909) (-1.550,0.65952652) (-1.525,0.65051434)
+ (-1.500,0.64118039) (-1.475,0.63151219) (-1.450,0.62149696) (-1.425,0.61112166) (-1.400,0.60037304)
+ (-1.375,0.58923770) (-1.350,0.57770216) (-1.325,0.56575298) (-1.300,0.55337689) (-1.275,0.54056088)
+ (-1.250,0.52729242) (-1.225,0.51355970) (-1.200,0.49935179) (-1.175,0.48465904) (-1.150,0.46947339)
+ (-1.125,0.45378877) (-1.100,0.43760164) (-1.075,0.42091153) (-1.050,0.40372171) (-1.025,0.38603996)
+ (-1.000,0.36787944) (-0.975,0.34925970) (-0.950,0.33020776) (-0.925,0.31075940) (-0.900,0.29096046)
+ (-0.875,0.27086833) (-0.850,0.25055344) (-0.825,0.23010079) (-0.800,0.20961139) (-0.775,0.18920345)
+ (-0.750,0.16901332) (-0.725,0.14919561) (-0.700,0.12992261) (-0.675,0.11138224) (-0.650,0.09377435)
+ (-0.625,0.07730474) (-0.600,0.06217652) (-0.575,0.04857848) (-0.550,0.03667041) (-0.525,0.02656614)
+ (-0.500,0.01831564) (-0.475,0.01188910) (-0.450,0.00716698) (-0.425,0.00394096) (-0.400,0.00193045)
+ (-0.375,0.00081599) (-0.350,0.00028493) (-0.325,0.00007733) (-0.300,0.00001495) (-0.275,0.00000181)
+ (-0.250,0.00000011) (-0.225,0.00000000) (-0.200,0.00000000) (-0.175,0.00000000) (-0.150,0.00000000)
+ (-0.125,0.00000000) (-0.100,0.00000000) (-0.075,0.00000000) (-0.050,0.00000000) (-0.025,0.00000000)
+ (0.000,0.00000000) (0.025,0.00000000) (0.050,0.00000000) (0.075,0.00000000) (0.100,0.00000000)
+ (0.125,0.00000000) (0.150,0.00000000) (0.175,0.00000000) (0.200,0.00000000) (0.225,0.00000000)
+ (0.250,0.00000011) (0.275,0.00000181) (0.300,0.00001495) (0.325,0.00007733) (0.350,0.00028493)
+ (0.375,0.00081599) (0.400,0.00193045) (0.425,0.00394096) (0.450,0.00716698) (0.475,0.01188910)
+ (0.500,0.01831564) (0.525,0.02656614) (0.550,0.03667041) (0.575,0.04857848) (0.600,0.06217652)
+ (0.625,0.07730474) (0.650,0.09377435) (0.675,0.11138224) (0.700,0.12992261) (0.725,0.14919561)
+ (0.750,0.16901332) (0.775,0.18920345) (0.800,0.20961139) (0.825,0.23010079) (0.850,0.25055344)
+ (0.875,0.27086833) (0.900,0.29096046) (0.925,0.31075940) (0.950,0.33020776) (0.975,0.34925970)
+ (1.000,0.36787944) (1.025,0.38603996) (1.050,0.40372171) (1.075,0.42091153) (1.100,0.43760164)
+ (1.125,0.45378877) (1.150,0.46947339) (1.175,0.48465904) (1.200,0.49935179) (1.225,0.51355970)
+ (1.250,0.52729242) (1.275,0.54056088) (1.300,0.55337689) (1.325,0.56575298) (1.350,0.57770216)
+ (1.375,0.58923770) (1.400,0.60037304) (1.425,0.61112166) (1.450,0.62149696) (1.475,0.63151219)
+ (1.500,0.64118039) (1.525,0.65051434) (1.550,0.65952652) (1.575,0.66822909) (1.600,0.67663385)
+ (1.625,0.68475222) (1.650,0.69259528) (1.675,0.70017371) (1.700,0.70749780) (1.725,0.71457748)
+ (1.750,0.72142229) (1.775,0.72804142) (1.800,0.73444367) (1.825,0.74063752) (1.850,0.74663109)
+ (1.875,0.75243216) (1.900,0.75804820) (1.925,0.76348637) (1.950,0.76875352) (1.975,0.77385623)
+ (2.000,0.77880078)
+};
+\addlegendentry{$f$}
+\addplot[red!80!black,dashed,thick] {0};
+\addlegendentry{szereg Taylora w $0$}
+\end{axis}
+\end{tikzpicture}
+\caption{Wszystkie pochodne funkcji $f$ w zerze
+znikają, chociaż funkcja jest dodatnia poza zerem.}
+\label{ma2:fig:analytic-flat}
+\end{figure}
+
+\section{Szeregi potęgowe wielu zmiennych}
+
+Niech $n\in\N$, $n\ge1$. Dla wielowskaźnika
+$\alpha=(\alpha_1,\ldots,\alpha_n)\in\N_0^n$ i $h=(h_1,\ldots,h_n)\in\R^n$
+stosujemy oznaczenia
+$|\alpha|=\sum_{i=1}^n\alpha_i$,
+$\alpha!=\prod_{i=1}^n\alpha_i!$,
+$h^\alpha=\prod_{i=1}^n h_i^{\alpha_i}$ (przyjmujemy $h_i^0=1$ również dla $h_i=0$)
+oraz $\partial^\alpha=\partial_1^{\alpha_1}
+\cdots\partial_n^{\alpha_n}$ dla funkcji o odpowiedniej regularności, zgodnie
+z definicją \ref{ma2:def:multiindex} i rozdziałem
+\ref{ma2:ch:taylor}. Dla wielowskaźnika zerowego $0=(0,\ldots,0)\in\N_0^n$ przyjmujemy $\partial^0f=f$.
+Dla $r>0$ niech
+$Q_r^{(n)}=\{h\in\R^n:\|h\|_\infty<r\}$.
+Piszemy $Q_r$ zamiast $Q_r^{(n)}$, gdy wymiar wynika z kontekstu;
+$\overline{Q_r}=\{h\in\R^n:\|h\|_\infty\le r\}$.
+
+\begin{definicja}
+\label{ma2:def:analytic-multi}
+Niech $U\subseteq\R^n$ będzie otwarty.
+Funkcja $f:U\to\R$ jest analityczna w $a\in U$,
+jeżeli dla pewnego $r>0$, $a+Q_r\subseteq U$,
+istnieje rodzina rzeczywistych współczynników
+$(c_\alpha)_{\alpha\in\N_0^n}\in\R^{\N_0^n}$ taka, że (sumy biegną po $\N_0^n$,
+a pierwszy warunek zapewnia sumowalność rodziny w drugim szeregu)
+\[
+ \sum_\alpha |c_\alpha|r^{|\alpha|}<\infty,
+ \qquad
+ f(a+h)=\sum_\alpha c_\alpha h^\alpha
+ \quad (h\in Q_r).
+\]
+Analityczność na $U$ oznacza analityczność
+w każdym punkcie $U$. Zbiór takich funkcji $U\to\R$ oznaczamy $C^\omega(U)$.
+Dla $m\in\N$, $m\ge1$, odwzorowanie $f=(f_1,\ldots,f_m):U\to\R^m$ jest analityczne,
+gdy każda składowa $f_i:U\to\R$ ($i=1,\ldots,m$) jest analityczna.
+\end{definicja}
+
+Wybór sześcianu zamiast kuli nie zmienia
+lokalnego charakteru definicji:
+każde otoczenie punktu zawiera taki sześcian.
+Wymaganie sumowalności przy promieniu $r$
+nie jest warunkiem zbieżności na maksymalnym
+obszarze szeregu. Jeśli szereg $\sum_{\alpha\in\N_0^n}c_\alpha h^\alpha$
+o rzeczywistych współczynnikach jest bezwzględnie
+zbieżny dla każdego $h\in Q_R$, gdzie $R>0$,
+to wystarczy wybrać $0<r<R$ i skorzystać z bezwzględnej zbieżności
+w punkcie $(r,\ldots,r)\in Q_R$. Otrzymujemy sumowalność przy promieniu $r$.
+
+Dla $n=1$ definicja \ref{ma2:def:analytic-multi}
+jest równoważna definicji
+\ref{ma2:def:real-analytic-one}.
+Istotnie, jeśli szereg $\sum_{j\in\N_0}c_jh^j$, $c_j\in\R$, jest zbieżny dla
+$h\in\R$ z $|h|<R$, gdzie $R>0$, to dla $0<r<R$ jest bezwzględnie
+zbieżny w $h=r$ na mocy
+\ref{ma2:thm:cauchy-hadamard}.
+Dostajemy $\sum_j|c_j|r^j<\infty$.
+Implikacja odwrotna wynika z porównania
+$|c_jh^j|\le |c_j|r^j$ dla $|h|<r$.
+
+\begin{twierdzenie}[Różniczkowanie szeregu wielowymiarowego]
+\label{ma2:thm:analytic-multi-derivative}
+Niech $r>0$, $(c_\alpha)_{\alpha\in\N_0^n}\in\R^{\N_0^n}$.
+Jeżeli $\sum_\alpha |c_\alpha|r^{|\alpha|}<\infty$,
+to szereg $\sum_\alpha c_\alpha h^\alpha$
+oraz wszystkie szeregi otrzymane przez
+różniczkowanie wyraz po wyrazie dowolnego
+skończonego rzędu są jednostajnie
+i bezwzględnie zbieżne na każdym domkniętym
+sześcianie $\overline{Q_s}$, $0<s<r$.
+Funkcja $f:Q_r\to\R$ będąca sumą szeregu jest klasy $C^\infty$ na $Q_r$,
+a dla każdego wielowskaźnika $\beta\in\N_0^n$ i $h\in Q_r$ zachodzi
+poniższa równość, w której $\alpha\ge\beta$ oznacza
+$\alpha_i\ge\beta_i$ dla wszystkich $i=1,\ldots,n$:
+\[
+ \partial^\beta f(h)=
+ \sum_{\alpha\ge\beta} c_\alpha
+ \frac{\alpha!}{(\alpha-\beta)!}h^{\alpha-\beta}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $\beta\in\N_0^n$ i $s\in(0,r)$, oznaczmy $m=|\beta|\in\N_0$.
+Dla $m\ge1$ i $\alpha\in\N_0^n$ z $\alpha\ge\beta$
+mamy $\alpha!/(\alpha-\beta)!\le|\alpha|^m$,
+gdyż iloczyn zawiera $m$ czynników,
+z których żaden nie przekracza $|\alpha|$.
+Zatem dla $h\in\R^n$ z $\|h\|_\infty\le s$
+\[
+ \left|c_\alpha\frac{\alpha!}{(\alpha-\beta)!}
+ h^{\alpha-\beta}\right|
+ \le |c_\alpha|r^{|\alpha|}
+ s^{-m}|\alpha|^m(s/r)^{|\alpha|}.
+\]
+Ciąg $(l^m(s/r)^l)_{l\ge1}$, gdzie $l$ przebiega dodatnie liczby całkowite, jest ograniczony:
+iloraz kolejnych wyrazów
+dąży do $s/r<1$.
+Dla $m=0$ stosujemy bezpośrednio
+$|h^\alpha|\le r^{|\alpha|}$.
+Kryterium Weierstrassa
+(\ref{ma2:thm:weierstrass-test}) daje więc
+zbieżność jednostajną oraz jednostajną
+zbieżność szeregu modułów.
+Dla $N\in\N_0$ rozważmy sumy częściowe
+$S_N:Q_r\to\R$, $S_N(h)=\sum_{|\alpha|\le N}c_\alpha h^\alpha$.
+Suma jest skończona, gdyż na każdym stopniu całkowitym jest skończenie wiele wielowskaźników.
+Są to ograniczenia wielomianów do $Q_r$, a ich pochodne
+wszystkich ustalonych rzędów mają
+jednostajne granice na $\overline{Q_s}$ (zbieżność w przestrzeni $C(\overline{Q_s},\R)$ z normą supremum).
+Stosując twierdzenie o różniczkowaniu
+granicy jednostajnej
+(\atlasref{RTPC-19::ma2:thm:uniform-derivative}{RTPC-19: granice pochodnych})
+do każdej zmiennej osobno, na odcinkach
+równoległych do osi zawartych w $\overline{Q_s}$ (w pozostałych współrzędnych ustalamy punkt),
+otrzymujemy wzór dla pochodnych pierwszego
+rzędu. Indukcyjnie stosujemy ten sam argument
+do sum częściowych pochodnych niższych rzędów.
+Ich granice są ciągłe jako jednostajne granice
+funkcji ciągłych. Istnienie i ciągłość wszystkich
+pochodnych cząstkowych do dowolnego skończonego
+rzędu daje gładkość w sensie Frécheta na mocy
+\ref{ma2:thm:ck-partials}.
+Każdy punkt $Q_r$ należy do wnętrza
+pewnego takiego mniejszego sześcianu.
+\end{proof}
+
+\begin{wniosek}[Jednoznaczność szeregu Taylora]
+\label{ma2:cor:analytic-multi-coefficients}
+Niech $U\subseteq\R^n$ będzie otwarty, $f:U\to\R$ i $a\in U$.
+Jeżeli $f$ jest analityczna w $a$ i ma rozwinięcie
+$f(a+h)=\sum_{\alpha\in\N_0^n} c_\alpha h^\alpha$ dla $h\in Q_r$,
+gdzie $r>0$, $a+Q_r\subseteq U$, $c_\alpha\in\R$ i $\sum_\alpha|c_\alpha|r^{|\alpha|}<\infty$,
+to jest gładka na $a+Q_r$ oraz dla każdego $\alpha\in\N_0^n$
+\[
+ c_\alpha=\frac{\partial^\alpha f(a)}{\alpha!}.
+\]
+W szczególności rozwinięcie jest jednoznaczne.
+\end{wniosek}
+\begin{proof}
+Stosujemy \ref{ma2:thm:analytic-multi-derivative}
+do funkcji $Q_r\ni h\mapsto f(a+h)\in\R$ i podstawiamy $h=0_{\R^n}$.
+W szeregu pochodnej o wielowskaźniku $\alpha\in\N_0^n$
+pozostaje jedynie wyraz o indeksie $\alpha$,
+gdyż dla każdego innego dopuszczalnego indeksu
+$\gamma\in\N_0^n$ z $\gamma\ge\alpha$ mamy $|\gamma-\alpha|>0$.
+Wyraz ten ma wartość $\alpha!c_\alpha$.
+\end{proof}
+
+\begin{przyklad}[Analityczność na prostych nie zapewnia analityczności łącznej]
+\label{ma2:ex:analytic-on-lines-not-joint}
+Niech $f:\R^2\to\R$ będzie dana dla $(x,y)\in\R^2$ wzorem
+\[
+ f(x,y)=
+ \begin{cases}
+ \dfrac{x^2y^2}{x^2+y^2},&(x,y)\ne(0,0),\\
+ 0,&(x,y)=(0,0).
+ \end{cases}
+\]
+Poza początkiem układu jest to funkcja
+wymierna o niezerowym mianowniku.
+Dla $p,v\in\R^2$, $v\ne0$, takich że prosta
+$\{p+tv:t\in\R\}$ nie zawiera początku układu,
+funkcja $\R\ni t\mapsto f(p+tv)\in\R$ jest analityczna:
+licznik i mianownik są wielomianami,
+a odwrotność mianownika ma lokalne rozwinięcie
+w szereg geometryczny.
+Dla prostej przechodzącej przez początek,
+parametryzowanej jako $(x,y)=t(a,b)$,
+gdzie $(a,b)\in\R^2\setminus\{(0,0)\}$, mamy dla wszystkich $t\in\R$
+\[
+ f(ta,tb)=t^2\frac{a^2b^2}{a^2+b^2}.
+\]
+Jest to wielomian parametru, zatem również
+analityczna funkcja jednej zmiennej.
+
+Co więcej, $f$ jest klasy $C^1$ na $\R^2$.
+Istotnie, z $4x^2y^2\le(x^2+y^2)^2$
+wynika $|f(x,y)|\le(x^2+y^2)/4$,
+a więc $Df(0,0)$ jest operatorem zerowym w $\mathcal L(\R^2,\R)$
+(w ilorazie definiującym pochodną używamy normy euklidesowej).
+W szczególności $\partial_x f(0,0)=\partial_y f(0,0)=0$.
+Dla $(x,y)\in\R^2\setminus\{(0,0)\}$ pochodne cząstkowe
+$\partial_x f,\partial_y f:\R^2\to\R$ mają wartości
+\[
+ \partial_x f(x,y)=\frac{2xy^4}{(x^2+y^2)^2},
+ \qquad
+ \partial_y f(x,y)=\frac{2yx^4}{(x^2+y^2)^2}.
+\]
+Moduły tych pochodnych są ograniczone
+odpowiednio przez $2|x|$ i $2|y|$,
+co daje ich ciągłość w zerze.
+
+Gdyby $f$ była dwukrotnie różniczkowalna
+w zerze, wzór Taylora
+\ref{ma2:thm:taylor-peano} dawałby
+$f(h)=Q(h)+o(\|h\|_2^2)$ przy $h\in\R^2$, $h\to0$, dla pewnego
+wielomianu jednorodnego drugiego stopnia
+$Q:\R^2\to\R$, $Q(x,y)=Ax^2+Bxy+Cy^2$, gdzie $A,B,C\in\R$.
+Podstawiając $h=tv$ dla ustalonego $v\in\R^2\setminus\{0\}$
+i $t\in\R\setminus\{0\}$, dzieląc przez $t^2$ i przechodząc do granicy $t\to0$,
+otrzymujemy $f(v)=Q(v)$, ponieważ $f(tv)=t^2f(v)$ i $Q(tv)=t^2Q(v)$.
+Wartości w $(1,0)$ i $(0,1)$ wymuszają
+$A=C=0$, a wartości w $(1,1)$ i $(1,-1)$
+wymuszają odpowiednio $B=1/2$ i $-B=1/2$.
+Jest to sprzeczność.
+Funkcja nie ma więc drugiej pochodnej
+Frécheta w zerze, a na mocy
+\ref{ma2:thm:analytic-multi-derivative}
+nie jest tam analityczna.
+\end{przyklad}
+
+\section{Zmiana środka rozwinięcia}
+
+\begin{twierdzenie}[Przesunięcie środka szeregu]
+\label{ma2:thm:analytic-recenter}
+Niech $n\in\N$, $n\ge1$, $a\in\R^n$, $r>0$,
+$f:a+Q_r\to\R$, $(c_\alpha)_{\alpha\in\N_0^n}\in\R^{\N_0^n}$.
+Załóżmy, że $f(a+h)=\sum_\alpha c_\alpha h^\alpha$ dla każdego $h\in Q_r$
+i $\sum_\alpha |c_\alpha|r^{|\alpha|}<\infty$.
+Dla $v\in Q_r$ połóżmy $b=a+v$.
+Dla $\alpha,\beta\in\N_0^n$, $\alpha\ge\beta$ w sensie współrzędnościowym,
+oznaczmy $\binom{\alpha}{\beta}=\prod_{i=1}^n\binom{\alpha_i}{\beta_i}$.
+Dla każdego $s\in(0,r-\|v\|_\infty)$ istnieje rodzina
+$(d_\beta)_{\beta\in\N_0^n}$ współczynników rzeczywistych, dla której zachodzi
+\[
+ f(b+w)=\sum_\beta d_\beta w^\beta
+ \quad(w\in Q_s),\qquad
+ d_\beta=\sum_{\alpha\ge\beta}
+ \binom{\alpha}{\beta}c_\alpha v^{\alpha-\beta}
+ \quad(\beta\in\N_0^n),
+\]
+gdzie sumy biegną po wielowskaźnikach z $\N_0^n$.
+Ponadto $\sum_\beta |d_\beta|s^{|\beta|}<\infty$.
+W szczególności suma szeregu jest analityczna
+na całym $a+Q_r$.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $w\in Q_s$. Dla każdego $\alpha\in\N_0^n$
+stosujemy wzór dwumianowy do każdej współrzędnej:
+\[
+ (v+w)^\alpha
+ =\sum_{\beta\le\alpha}\binom{\alpha}{\beta}
+ v^{\alpha-\beta}w^\beta.
+\]
+Sumowalność rodziny powstałej po rozwinięciu, indeksowanej przez
+pary $(\alpha,\beta)\in\N_0^n\times\N_0^n$ z $\beta\le\alpha$,
+wynika z $|w_i|\le s$ dla $i=1,\ldots,n$ i z oszacowania
+\[
+ \begin{aligned}
+ &\sum_\alpha |c_\alpha|
+ \sum_{\beta\le\alpha}\binom{\alpha}{\beta}
+ |v^{\alpha-\beta}|s^{|\beta|}\\
+ &\qquad=\sum_\alpha |c_\alpha|
+ \prod_{i=1}^n(|v_i|+s)^{\alpha_i}
+ \le\sum_\alpha |c_\alpha|r^{|\alpha|}<\infty .
+ \end{aligned}
+\]
+Możemy więc zmienić kolejność sumowania
+i pogrupować wyrazy według potęg $w^\beta$
+na mocy \ref{ma2:thm:family-grouping}.
+Ponieważ $s>0$, dla każdego ustalonego $\beta\in\N_0^n$
+suma modułów współczynników definiujących
+$d_\beta$ jest skończona (wystarczy podzielić
+odpowiednie oszacowanie przez $s^{|\beta|}$).
+To daje wzór na $d_\beta$ oraz
+$\sum_\beta|d_\beta|s^{|\beta|}
+\le\sum_\alpha|c_\alpha|r^{|\alpha|}$.
+Jednoznaczność z
+\ref{ma2:cor:analytic-multi-coefficients}
+pokazuje także, że
+$d_\beta=\partial^\beta f(b)/\beta!$.
+\end{proof}
+
+\begin{wniosek}[Lokalne oszacowania wszystkich pochodnych]
+\label{ma2:cor:analytic-local-derivative-bound}
+Niech $n\in\N$, $n\ge1$, $U\subseteq\R^n$ będzie otwartym
+otoczeniem punktu $a\in\R^n$, a $f:U\to\R$ funkcją analityczną w $a$.
+Wtedy istnieją $s,C,A\in(0,\infty)$ takie, że $a+Q_s\subseteq U$
+i zachodzi
+\[
+ |\partial^\beta f(x)|\le C A^{|\beta|}\beta!
+ \qquad(x\in a+Q_s,\ \beta\in\N_0^n).
+\]
+\end{wniosek}
+\begin{proof}
+Wybieramy rozwinięcie z
+\ref{ma2:def:analytic-multi} o promieniu $r>0$ i współczynnikach
+$c_\alpha\in\R$ ($\alpha\in\N_0^n$).
+Przyjmijmy $s=r/3$ i
+$C=1+\sum_\alpha|c_\alpha|r^{|\alpha|}$.
+Dla $v\in Q_s$ i $x=a+v$ dowód
+\ref{ma2:thm:analytic-recenter} daje oszacowanie współczynników $(d_\beta)_{\beta\in\N_0^n}$ rozwinięcia w punkcie $x$:
+$\sum_\beta |d_\beta|s^{|\beta|}\le C$.
+Stąd $|d_\beta|\le Cs^{-|\beta|}$.
+Ponieważ $d_\beta=\partial^\beta f(x)/\beta!$,
+wystarczy przyjąć $A=1/s$.
+\end{proof}
+
+\begin{twierdzenie}[Wielowymiarowe kryterium analityczności]
+\label{ma2:thm:analytic-multi-bound}
+Niech $n\in\N$, $n\ge1$, $a\in\R^n$, $r>0$,
+$f:a+Q_r\to\R$ będzie klasy $C^\infty$.
+Jeżeli dla pewnych $C,A\in(0,\infty)$ zachodzi
+\[
+ |\partial^\beta f(x)|\le C A^{|\beta|}\beta!
+ \qquad(x\in a+Q_r,\ \beta\in\N_0^n),
+\]
+to $f$ jest analityczna na $a+Q_r$.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $b\in a+Q_r$ i wybierzmy
+$0<s<\min\{r-\|b-a\|_\infty,1/(nA)\}$.
+Dla $h\in\overline{Q_s}$ rozważamy otwarty zbiór
+$I_h=\{t\in\R:b+th\in a+Q_r\}$ i funkcję $g:I_h\to\R$,
+$g(t)=f(b+th)$. Z wyboru $s$ wynika $[0,1]\subseteq I_h$:
+dla $t\in[0,1]$ mamy $\|b+th-a\|_\infty\le\|b-a\|_\infty+s<r$.
+Wielokrotne zastosowanie reguły łańcuchowej
+i wzoru wielomianowego daje dla $j\in\N_0$ i $t\in I_h$
+\[
+ g^{(j)}(t)=\sum_{|\alpha|=j}
+ \frac{j!}{\alpha!}\partial^\alpha f(b+th)h^\alpha.
+\]
+Dokładniej, \ref{ma2:prop:line-higher} daje
+$g^{(j)}(t)=D^jf(b+th)[h^j]$, a wzór
+\ref{ma2:cor:multiindex-diagonal} daje
+jego rozwinięcie wielowskaźnikowe dla $j\ge1$.
+Dla $j=0$ jest to definicja $g$ (potęgi zerowe mają wartość $1$, również gdy $h=0$).
+Zatem dla $t\in[0,1]$ i $j\in\N_0$
+\[
+ \frac{|g^{(j)}(t)|}{j!}
+ \le C A^j\sum_{|\alpha|=j}|h^\alpha|
+ \le C(nA\|h\|_\infty)^j.
+\]
+Ostatnia nierówność wynika z rozwinięcia
+$(|h_1|+\cdots+|h_n|)^j$, w którym każdy
+współczynnik wielomianowy jest co najmniej $1$.
+Dla $N\in\N_0$ z reszty Lagrange'a
+(\ref{ma2:thm:taylor-lagrange}) dla $g$ na $[0,1]$ wynika więc
+\[
+ \left|f(b+h)-\sum_{|\alpha|\le N}
+ \frac{\partial^\alpha f(b)}{\alpha!}h^\alpha\right|
+ \le C(nA\|h\|_\infty)^{N+1}.
+\]
+Prawa strona dąży do zera, jednostajnie dla
+$\|h\|_\infty\le s$, ponieważ $nAs<1$.
+Dla rzeczywistych współczynników
+$c_\alpha=\partial^\alpha f(b)/\alpha!$, $\alpha\in\N_0^n$,
+mamy ponadto
+\[
+ \sum_\alpha |c_\alpha|s^{|\alpha|}
+ \le C\sum_{j=0}^\infty (nAs)^j<\infty,
+\]
+gdyż dla każdego $j\in\N_0$ liczba wielowskaźników stopnia $j$
+jest nie większa od $n^j$ (każdy jest
+licznikiem wystąpień liter w pewnym słowie
+długości $j$ nad alfabetem $n$-elementowym).
+Spełnione są zatem oba warunki definicji
+\ref{ma2:def:analytic-multi}.
+\end{proof}
+
+\section{Działania na funkcjach analitycznych}
+
+W poniższych dowodach użyteczny będzie
+rachunek szeregów z bezwzględnie sumowalnymi
+współczynnikami. Dla $n\in\N$, $n\ge1$, oraz $r>0$ oznaczmy przez
+$\mathcal A_r^{(n)}\subseteq\R^{\N_0^n}$ przestrzeń rzeczywistych rodzin
+$c=(c_\alpha)_{\alpha\in\N_0^n}$ (z działaniami współrzędnościowymi) takich, że
+\[
+ \|c\|_r=\sum_\alpha |c_\alpha|r^{|\alpha|}<\infty.
+\]
+Norma $\|\cdot\|_r:\mathcal A_r^{(n)}\to[0,\infty)$ jest określona powyższym wzorem.
+Rodzinę $c$ utożsamiamy z formalnym szeregiem potęgowym $\sum_\alpha c_\alpha h^\alpha$,
+natomiast jego sumę traktujemy jako funkcję $Q_r\to\R$,
+$h\mapsto\sum_\alpha c_\alpha h^\alpha$.
+Dla każdego $h\in Q_r$ ewaluacja $\operatorname{ev}_h:\mathcal A_r^{(n)}\to\R$
+jest dana przez $\operatorname{ev}_h(c)=\sum_\alpha c_\alpha h^\alpha$ i spełnia
+$|\operatorname{ev}_h(c)|\le\|c\|_r$, więc jest dobrze określona i ciągła.
+Nie utożsamiamy normy $\|\cdot\|_r$ z normą supremum funkcji będącej sumą szeregu.
+
+\begin{lemat}[Norma współczynników i iloczyn Cauchy'ego]
+\label{ma2:lem:analytic-series-algebra}
+Dla $n\in\N$, $n\ge1$, i $r>0$ przestrzeń
+$\mathcal A_r^{(n)}$ z normą $\|\cdot\|_r$
+jest zupełna.
+Dla $c,d\in\mathcal A_r^{(n)}$ iloczyn określony wzorem
+\[
+ (cd)_\gamma=\sum_{\substack{\alpha,\beta\in\N_0^n\\\alpha+\beta=\gamma}}c_\alpha d_\beta,
+ \qquad \gamma\in\N_0^n,
+\]
+należy do $\mathcal A_r^{(n)}$ (otrzymujemy działanie
+$\mathcal A_r^{(n)}\times\mathcal A_r^{(n)}\to\mathcal A_r^{(n)}$) i spełnia
+$\|cd\|_r\le\|c\|_r\|d\|_r$.
+Dla każdego $h\in Q_r$ zachodzi
+$\operatorname{ev}_h(cd)=\operatorname{ev}_h(c)\operatorname{ev}_h(d)$.
+Z tym iloczynem $\mathcal A_r^{(n)}$ jest rzeczywistą przemienną algebrą Banacha z jedynką.
+\end{lemat}
+\begin{proof}
+Odwzorowanie $\mathcal A_r^{(n)}\to\ell^1(\N_0^n,\R)$,
+$(c_\alpha)\mapsto(r^{|\alpha|}c_\alpha)$, jest liniową izometrią na przestrzeń
+rzeczywistych rodzin bezwzględnie sumowalnych:
+odwzorowanie odwrotne mnoży współrzędną
+indeksowaną przez $\alpha$ przez $r^{- |\alpha|}$.
+Dla $n\ge1$
+zbiór indeksów jest przeliczalnie nieskończony,
+więc dowolna bijekcja $\{1,2,\ldots\}\to\N_0^n$ identyfikuje
+izometrycznie tę przestrzeń z rzeczywistą przestrzenią ciągów $\ell^1$,
+zupełną na mocy \atlasref{FA-12::thm:seq-banach12}{FA-12: zupełność przestrzeni ciągowych}.
+Dla każdego $\gamma\in\N_0^n$ w definicji iloczynu
+występuje skończenie wiele par indeksów.
+Sumowanie nieujemnych wyrazów daje
+\[
+ \begin{aligned}
+ \|cd\|_r
+ &\le \sum_{\alpha,\beta}|c_\alpha||d_\beta|
+ r^{|\alpha|+|\beta|}\\
+ &=\|c\|_r\|d\|_r .
+ \end{aligned}
+\]
+Dla $h\in Q_r$ rodzina
+$(c_\alpha d_\beta h^{\alpha+\beta})_{(\alpha,\beta)\in\N_0^n\times\N_0^n}$
+jest bezwzględnie sumowalna na mocy
+tego samego oszacowania.
+Grupowanie według $\gamma=\alpha+\beta$
+(\ref{ma2:thm:family-grouping})
+daje tożsamość dla sum szeregów.
+Jedynka tej rzeczywistej algebry to szereg stały $1$,
+czyli rodzina z wyrazem stałym $1$ i wszystkimi pozostałymi współczynnikami zerowymi;
+jej norma wynosi $1$,
+a jej łączność, rozdzielność i przemienność wynikają
+z odpowiednich własności iloczynu funkcji
+i jednoznaczności współczynników na mocy
+\ref{ma2:cor:analytic-multi-coefficients}.
+\end{proof}
+
+\begin{wniosek}
+\label{ma2:cor:analytic-algebra}
+Niech $U\subseteq\R^n$ będzie otwarty.
+Jeżeli $f,g:U\to\R$ są analityczne, to
+$f+g$, $fg$, wszystkie pochodne cząstkowe $f$
+oraz $\xi f$ dla $\xi\in\R$ są analityczne.
+Funkcja $1/f$ jest analityczna na otwartym zbiorze
+$\{x\in U:f(x)\ne0\}$.
+\end{wniosek}
+\begin{proof}
+W ustalonym punkcie $a\in U$ wybieramy wspólny promień $r>0$ rozwinięć
+z $a+Q_r\subseteq U$, zmniejszając w razie potrzeby promienie obu szeregów,
+tak by obie rodziny współczynników należały do $\mathcal A_r^{(n)}$.
+Suma i mnożenie przez skalar zachowują
+bezwzględną sumowalność współczynników,
+a dla iloczynu stosujemy
+\ref{ma2:lem:analytic-series-algebra}.
+Dla $\beta\in\N_0^n$ różniczkowanie $\partial^\beta$ zachowuje tę własność
+dla współczynników rozwinięcia w $a$ przy każdym mniejszym promieniu $s\in(0,r)$, dzięki
+oszacowaniom z
+\ref{ma2:thm:analytic-multi-derivative}.
+
+Jeżeli $a\in U$ i $f(a)\ne0$, piszemy dla $h\in Q_r$
+$f(a+h)=f(a)(1-u(h))$, gdzie $u:Q_r\to\R$,
+$u(h)=1-f(a+h)/f(a)$, a $u(0)=0$.
+Przez $u$ oznaczamy również odpowiadający tej funkcji szereg w $\mathcal A_r^{(n)}$.
+Ma on zerowy wyraz stały, więc przy $0<s<r$ zachodzi dla norm współczynników
+\[
+ \|u\|_s\le(s/r)\|u\|_r.
+\]
+Wybieramy $s$ tak małe, by $\|u\|_s<1$.
+Z submultiplikatywności normy
+i zupełności przestrzeni
+$\mathcal A_s^{(n)}$ wynika zbieżność
+szeregu $\sum_{j=0}^\infty u^j$ w tej przestrzeni (potęgi w algebrze,
+$u^0=1$, $j\in\N_0$):
+suma norm jest ograniczona przez
+$\sum_{j=0}^\infty\|u\|_s^j$.
+Dla każdego $h\in Q_s$ mamy
+$|u(h)|\le\|u\|_s<1$, więc suma
+jest równa $1/(1-u(h))$.
+Istotnie, wartości sum częściowych zbiegają
+do wartości szeregu granicznego, gdyż
+ewaluacja $\operatorname{ev}_h:\mathcal A_s^{(n)}\to\R$ spełnia
+$|v(h)|\le\|v\|_s$ dla każdego $v\in\mathcal A_s^{(n)}$.
+Po podzieleniu przez $f(a)$ otrzymujemy
+analityczność funkcji $1/f$ w punkcie $a$.
+\end{proof}
+
+\begin{twierdzenie}[Złożenie odwzorowań analitycznych]
+\label{ma2:thm:analytic-composition}
+Niech $n,m,p\in\N$, $n,m,p\ge1$, a $U\subseteq\R^n$, $V\subseteq\R^m$
+będą otwarte, a $g:U\to V$ i $f:V\to\R^p$
+odwzorowaniami analitycznymi.
+Wtedy odwzorowanie $f\circ g:U\to\R^p$ jest analityczne (składowo) na $U$.
+\end{twierdzenie}
+\begin{proof}
+Wystarczy rozważyć dowolną składową $f_l:V\to\R$, $l\in\{1,\ldots,p\}$;
+w dalszym rachunku oznaczamy ją przez $f$.
+Ustalmy $a\in U$ oraz $b=g(a)\in V$.
+Dla pewnego $r>0$ z $b+Q_r^{(m)}\subseteq V$ mamy rozwinięcie
+$f(b+z)=\sum_{\alpha\in\N_0^m}c_\alpha z^\alpha$ dla $z\in Q_r^{(m)}$,
+gdzie $c_\alpha\in\R$ i $\sum_\alpha|c_\alpha|r^{|\alpha|}<\infty$.
+Dla składowych $g_i:U\to\R$ ($i=1,\ldots,m$) wybieramy promienie $r_i>0$,
+$a+Q_{r_i}^{(n)}\subseteq U$, i piszemy
+$g_i(a+h)=b_i+u_i(h)$ dla $h\in Q_{r_i}^{(n)}$, gdzie
+$u_i:Q_{r_i}^{(n)}\to\R$ jest sumą szeregu z $\mathcal A_{r_i}^{(n)}$.
+Tym samym symbolem oznaczamy szereg.
+Każdy szereg $u_i$ ma zerowy wyraz stały.
+Z poprzedniego dowodu wynika, że
+$\|u_i\|_s\to0$ przy $s\to0^+$.
+Wybieramy wspólny promień $s$ mniejszy
+od promieni rozwinięć wszystkich $u_i$,
+tak mały, aby $u_i\in\mathcal A_s^{(n)}$ i $\|u_i\|_s<r$ dla wszystkich
+$i=1,\ldots,m$ oraz $a+Q_s^{(n)}\subseteq U$.
+W przestrzeni $\mathcal A_s^{(n)}$ (z potęgami liczonymi w tej algebrze) mamy
+\[
+ \sum_\alpha\left\|c_\alpha
+ \prod_{i=1}^m u_i^{\alpha_i}\right\|_s
+ \le \sum_\alpha |c_\alpha|r^{|\alpha|}<\infty
+\]
+na mocy \ref{ma2:lem:analytic-series-algebra}.
+Zupełność daje zatem sumę będącą
+szeregiem potęgowym w $h$.
+Dla $h\in Q_s^{(n)}$ mamy $|u_i(h)|\le\|u_i\|_s<r$ dla każdego $i$,
+a więc $g(a+h)\in b+Q_r^{(m)}$.
+Wartość szeregu jest równa $f(g(a+h))$, ponieważ ewaluacja
+$\operatorname{ev}_h:\mathcal A_s^{(n)}\to\R$ jest ciągła względem
+$\|\cdot\|_s$ i zachowuje iloczyny.
+To dowodzi tezy w punkcie $a$.
+\end{proof}
+
+\begin{przyklad}[Analityczność lokalna a promień szeregu Taylora]
+\label{ma2:ex:analytic-local-radius}
+Funkcja $f:\R\to\R$, $f(x)=1/(1+x^2)$ dla $x\in\R$, jest analityczna
+na całej prostej, ponieważ mianownik jest
+wielomianem nigdzie niezerowym; stosujemy
+\ref{ma2:cor:analytic-algebra}.
+Jednak jej szereg Taylora w zerze ma postać
+$\sum_{j=0}^\infty(-1)^j x^{2j}$ (z indeksami $j\in\N_0$),
+jest równy $f(x)$ dla $|x|<1$ i ma promień zbieżności $R=1$, jak wykazano w przykładzie
+\ref{ma2:ex:power-log-arctan}.
+Jednoznaczność współczynników wynika z
+\ref{ma2:prop:analytic-taylor-one}.
+Analityczność na całej dziedzinie nie oznacza
+zatem, że szereg Taylora w jednym ustalonym
+punkcie odtwarza funkcję na całej dziedzinie.
+\end{przyklad}
+
+\section{Twierdzenie o identyczności}
+
+\begin{twierdzenie}[Twierdzenie o identyczności]
+\label{ma2:thm:analytic-identity}
+Niech $n\in\N$, $n\ge1$, $U\subseteq\R^n$ będzie spójnym zbiorem
+otwartym, a $f,g:U\to\R$ funkcjami analitycznymi.
+Jeżeli istnieje niepusty otwarty zbiór $W\subseteq U$ taki, że $f|_W=g|_W$,
+to $f=g$ na całym $U$.
+To samo zachodzi, jeśli istnieje $a\in U$ takie, że dla każdego $\alpha\in\N_0^n$
+zachodzi $\partial^\alpha f(a)=\partial^\alpha g(a)$ (w tym dla $\alpha=0$).
+\end{twierdzenie}
+\begin{proof}
+Niech $u=f-g:U\to\R$, co jest funkcją analityczną
+na mocy \ref{ma2:cor:analytic-algebra}.
+Rozważmy zbiór $Z\subseteq U$:
+\[
+ Z=\{x\in U:\partial^\alpha u(x)=0
+                   \text{ dla każdego }\alpha\in\N_0^n\}.
+\]
+Jest względnie domknięty w $U$ jako
+przecięcie zbiorów zerowych ciągłych funkcji $\partial^\alpha u:U\to\R$,
+$\alpha\in\N_0^n$.
+Jeżeli $x\in Z$, to wszystkie współczynniki
+rozwinięcia $u$ w $x$ są zerowe, na mocy
+\ref{ma2:cor:analytic-multi-coefficients}.
+Funkcja $u$ jest więc zerowa w pewnym otwartym otoczeniu punktu $x$
+zawartym w $U$, a w tym otoczeniu znikają również wszystkie jej pochodne. Zatem $Z$ jest względnie otwarty.
+W pierwszym przypadku $W\subseteq Z$, gdyż $u$ znika na otwartym $W$;
+w drugim przypadku $a\in Z$. Zatem $Z$ jest niepusty.
+Spójność $U$ daje $Z=U$, a w szczególności
+$u=0$ na $U$.
+\end{proof}
+
+\begin{wniosek}[Izolowane zera w jednej zmiennej]
+\label{ma2:cor:analytic-isolated-zeros}
+Niech $I\subseteq\R$ będzie otwartym przedziałem,
+a $f:I\to\R$ funkcją analityczną,
+która nie jest tożsamościowo zerowa.
+Każde jej zero $a\in I$ (czyli $f(a)=0$) jest izolowane w $I$ i ma
+skończony rząd: istnieją $m\in\N$, $m\ge1$, otwarte otoczenie $J\subseteq I$
+punktu $a$ i funkcja analityczna $g:J\to\R$, $g(a)\ne0$,
+takie że dla każdego $x\in J$ zachodzi $f(x)=(x-a)^m g(x)$.
+\end{wniosek}
+\begin{proof}
+Gdyby wszystkie pochodne w $a$ były zerowe,
+to \ref{ma2:thm:analytic-identity} dawałoby
+$f=0$ na $I$. Istnieje więc najmniejszy
+indeks $m\in\N$, $m\ge1$, dla którego $c_m\ne0$, gdzie
+$c_j=f^{(j)}(a)/j!\in\R$ ($j\in\N_0$) są współczynnikami Taylora.
+Wybieramy $r>0$ tak, by $(a-r,a+r)\subseteq I$ i by na tym przedziale
+zachodziło rozwinięcie Taylora. Wyłączamy czynnik
+$(x-a)^m$ i definiujemy na $J=(a-r,a+r)$ funkcję
+$g(x)=\sum_{j=m}^\infty c_j(x-a)^{j-m}$; pozostały szereg jest zbieżny
+w tym samym otwartym przedziale zbieżności,
+gdyż przy każdym dodatnim mniejszym promieniu
+jego suma modułów jest sumą modułów ogona
+pierwotnego szeregu podzieloną przez
+promień podniesiony do potęgi $m$.
+Każdy punkt $J$ należy do pewnego przedziału $(a-\rho,a+\rho)$
+z $0<\rho<r$, na którego brzegu szereg współczynników jest bezwzględnie sumowalny
+w powyższym sensie. Z \ref{ma2:thm:analytic-recenter} zastosowanego w wymiarze $1$
+wynika analityczność $g$ w każdym punkcie $J$.
+Ponieważ $g(a)=c_m\ne0$, ciągłość zapewnia
+$g(x)\ne0$ w pewnym otwartym otoczeniu $a$ zawartym w $J$.
+W tym otoczeniu $f(x)=(x-a)^mg(x)$ znika tylko dla $x=a$.
+\end{proof}
+
+\begin{przyklad}[Ograniczenia twierdzenia o identyczności]
+\label{ma2:ex:analytic-identity-limitations}
+Dla funkcji analitycznej $f:I\to\R$ na otwartym przedziale $I\subseteq\R$
+istnienie punktu skupienia $a\in I$ zbioru zer funkcji
+wymusza tożsamościowe zerowanie się funkcji na $I$:
+w przeciwnym przypadku punkt skupienia
+byłby zerem przez ciągłość, wbrew
+\ref{ma2:cor:analytic-isolated-zeros}.
+W wielu zmiennych nie wystarczy istnienie
+punktu skupienia zbioru zer.
+Funkcja $f:\R^2\to\R$, $f(x,y)=x$, jest analityczna na $\R^2$,
+znika na całej osi $\{0\}\times\R$, ale nie jest
+tożsamościowo zerowa.
+Spójność dziedziny także jest istotna:
+funkcja $g:(-2,-1)\cup(1,2)\to\R$ równa $0$ na $(-2,-1)$ i $1$ na $(1,2)$
+jest analityczna na sumie tych przedziałów,
+chociaż znika tylko na jednej składowej.
+\end{przyklad}
+
+\section{Analityczne twierdzenie o funkcji uwikłanej}
+
+Zupełność przestrzeni szeregów z lematu
+\ref{ma2:lem:analytic-series-algebra}
+pozwala dowieść analityczności rozwiązania
+równania uwikłanego bez korzystania z analizy
+zespolonej. Istotna jest kontrakcja w normie
+współczynników, a nie tylko w normie supremum
+funkcji: granica w tej ostatniej normie
+nie musi być analityczna, jak pokaże przykład
+\ref{ma2:ex:analytic-uniform-limit}.
+
+\begin{twierdzenie}[Analityczne twierdzenie o funkcji uwikłanej]
+\label{ma2:thm:analytic-implicit}
+Niech $n,m\in\N$, $n,m\ge1$, a $F:W\to\R^m$ będzie odwzorowaniem
+analitycznym na otwartym zbiorze
+$W\subseteq\R^n\times\R^m$.
+Niech $(a,b)\in W$, $F(a,b)=0_{\R^m}$
+i niech pochodna częściowa $D_yF(a,b)\in\mathcal L(\R^m,\R^m)$
+będzie odwracalna (równoważnie: jej macierz w bazach standardowych jest odwracalna).
+Istnieją otwarte otoczenia $U\subseteq\R^n$ punktu $a$
+i $V\subseteq\R^m$ punktu $b$, $U\times V\subseteq W$,
+oraz odwzorowanie analityczne $g:U\to V$
+takie, że $g(a)=b$ i
+\[
+ \{(x,y)\in U\times V:F(x,y)=0_{\R^m}\}
+ =\{(x,g(x)):x\in U\}.
+\]
+Dla tych ustalonych $U,V$ odwzorowanie $g:U\to V$ spełniające
+powyższą równość jest jednoznaczne.
+\end{twierdzenie}
+\begin{proof}
+Przez przesunięcie rozumiemy zastąpienie dziedziny zbiorem
+$\{(x,y)\in\R^n\times\R^m:(a+x,b+y)\in W\}$
+i funkcji odwzorowaniem $(x,y)\mapsto F(a+x,b+y)$.
+Zachowujemy dla przesuniętej dziedziny i przesuniętego odwzorowania oznaczenia $W,F$.
+W nowych współrzędnych badany punkt to $(0_{\R^n},0_{\R^m})$;
+symbole $a,b$ zachowują pierwotne wartości, potrzebne przy cofnięciu przesunięcia.
+Niech $B=D_yF(0,0)\in\mathcal L(\R^m,\R^m)$; z założenia istnieje
+$B^{-1}\in\mathcal L(\R^m,\R^m)$.
+Definiujemy $H:W\to\R^m$ dla $(x,y)\in W$ wzorem
+\[
+ H(x,y)=y-B^{-1}F(x,y).
+\]
+Jest to odwzorowanie analityczne na mocy
+\ref{ma2:cor:analytic-algebra}, stosowanego
+do składowych. Równanie $F(x,y)=0_{\R^m}$
+jest równoważne równaniu $y=H(x,y)$.
+Ponadto $H(0,0)=0_{\R^m}$ oraz $D_yH(0,0)=0_{\mathcal L(\R^m,\R^m)}$,
+gdyż $D_yH(0,0)=I_{\R^m}-B^{-1}B$, gdzie $I_{\R^m}$ jest operatorem identycznościowym.
+
+Z analityczności w zerze każdej z $m$ składowych wybieramy wspólny promień $R>0$,
+nie większy od promieni ich rozwinięć, taki że
+$Q_R^{(n)}\times Q_R^{(m)}\subseteq W$. Dla każdej składowej
+$H_i:W\to\R$, $i=1,\ldots,m$, i $(x,y)\in Q_R^{(n)}\times Q_R^{(m)}$
+mamy rozwinięcie o współczynnikach $c_{i,\alpha,\beta}\in\R$,
+gdzie $\alpha\in\N_0^n$, $\beta\in\N_0^m$:
+\[
+ H_i(x,y)=\sum_{\alpha,\beta}
+ c_{i,\alpha,\beta}x^\alpha y^\beta,\qquad
+ \sum_{\alpha,\beta}|c_{i,\alpha,\beta}|
+ R^{|\alpha|+|\beta|}<\infty .
+\]
+Przez $e_j\in\N_0^m$, $j=1,\ldots,m$, oznaczamy wielowskaźnik
+o współrzędnej $j$ równej $1$ i pozostałych współrzędnych zerowych.
+W indeksach współczynników zera oznaczają wielowskaźniki zerowe
+odpowiednio w $\N_0^n$ i $\N_0^m$.
+Mamy $c_{i,0,0}=0$ i $c_{i,0,e_j}=0$ dla wszystkich $i,j=1,\ldots,m$,
+na mocy \ref{ma2:cor:analytic-multi-coefficients}.
+
+Dla $s>0$ rozważmy rzeczywistą przestrzeń wektorową
+$E_s=(\mathcal A_s^{(n)})^m$
+z normą $\|u\|_{E_s}=\max_{1\le i\le m}\|u_i\|_s$
+dla $u=(u_1,\ldots,u_m)\in E_s$. W rachunkach na $E_s$ piszemy
+krótko $\|u\|=\|u\|_{E_s}$.
+Jest ona zupełna dzięki
+\ref{ma2:lem:analytic-series-algebra}:
+ciąg Cauchy'ego w normie maksimum jest
+ciągiem Cauchy'ego w każdej składowej,
+a skończoność liczby składowych zapewnia
+zbieżność w normie maksimum do wektora granic.
+Ewaluacja w zerze to liniowe odwzorowanie
+$\operatorname{ev}_0:E_s\to\R^m$,
+$u\mapsto(u_1(0),\ldots,u_m(0))$.
+Oznaczmy przez $E_s^0=\ker\operatorname{ev}_0$ podprzestrzeń elementów
+o zerowych wyrazach stałych. Jest ona domknięta:
+wartość wyrazu stałego każdego szeregu
+ma moduł nie większy od jego normy.
+Dla $0<s,t\le R/2$ definiujemy odwzorowanie
+$\mathcal T_s:\overline B_{E_s}(0,t)\to E_s$, gdzie
+$\overline B_{E_s}(0,t)=\{u\in E_s:\|u\|\le t\}$.
+Dla $u$ z tej kuli i $i=1,\ldots,m$ definiujemy $i$-tą składową obrazu
+$\mathcal T_s(u)$ następującym wzorem (symbol $x^\alpha$ oznacza formalny jednomian
+w $\mathcal A_s^{(n)}$, a potęgi $u_j$ są liczone w tej algebrze):
+\[
+ (\mathcal T_s(u))_i
+ =\sum_{\alpha,\beta}
+ c_{i,\alpha,\beta}x^\alpha
+ \prod_{j=1}^m u_j^{\beta_j}.
+\]
+Zbieżność w normie wynika z oszacowania
+sumy norm przez
+$\sum_{\alpha,\beta}|c_{i,\alpha,\beta}|
+s^{|\alpha|}t^{|\beta|}$, która jest skończona
+ponieważ $s,t<R$. Stosujemy zupełność
+$\mathcal A_s^{(n)}$ i twierdzenie
+\ref{ma2:thm:absolute-family}.
+Wykorzystaliśmy tu
+$\|x^\alpha\|_s=s^{|\alpha|}$
+oraz submultiplikatywność normy.
+Jeśli $u\in E_s^0$, to także
+$\mathcal T_s(u)\in E_s^0$: ciągła ewaluacja
+w zerze zachowuje iloczyny i pozwala przejść
+do granicy sumy definiującej $\mathcal T_s(u)$.
+Daje wektor $H(0,0)=0_{\R^m}$.
+
+Dla $0<s,t\le R/2$, $u,v\in\overline B_{E_s}(0,t)$
+i $\beta\in\N_0^m$ z $|\beta|\ge1$ mamy
+\[
+ \left\|\prod_{j=1}^m u_j^{\beta_j}
+       -\prod_{j=1}^m v_j^{\beta_j}\right\|_s
+ \le |\beta|t^{|\beta|-1}\|u-v\|.
+\]
+Aby to uzasadnić, rozpisujemy oba iloczyny
+jako iloczyny $|\beta|$ czynników.
+Zastępując kolejno po jednym czynniku
+pierwszego iloczynu odpowiednim czynnikiem
+drugiego, otrzymujemy sumę $|\beta|$
+różnic. Każda zawiera jeden czynnik różnicowy,
+o normie co najwyżej $\|u-v\|$, i pozostałe
+czynniki o normach co najwyżej $t$.
+Z submultiplikatywności i nierówności
+trójkąta wynika oszacowanie.
+Dla $|\beta|=0$ odpowiednie iloczyny są
+równe jedynce i ich różnica znika.
+Stosując nierówność trójkąta do skończonych
+sum, a następnie przechodząc do granicy
+w normie, otrzymujemy
+\[
+ \|\mathcal T_s(u)-\mathcal T_s(v)\|
+ \le L(s,t)\|u-v\|,
+\]
+gdzie dla $0<s,t\le R/2$ definiujemy nieujemną liczbę $L(s,t)$
+(jej skończoność wykażemy poniżej):
+\[
+ L(s,t)=\max_{1\le i\le m}\sum_{\substack{\alpha\in\N_0^n,\,\beta\in\N_0^m\\|\beta|\ge1}}
+ |c_{i,\alpha,\beta}|s^{|\alpha|}
+ |\beta|t^{|\beta|-1}.
+\]
+
+Wykażemy, że można dobrać $t$, a następnie $s$,
+tak aby $L(s,t)\le1/2$ i
+$\|\mathcal T_s(0)\|\le t/4$.
+Dla $0<s,t\le R/2$, każdego $i=1,\ldots,m$ i każdej pary
+$(\alpha,\beta)\in\N_0^n\times\N_0^m$ z $|\beta|\ge1$
+odpowiedni składnik sumy definiującej $L(s,t)$ jest ograniczony przez
+\[
+ \frac{1}{R}|c_{i,\alpha,\beta}|
+ R^{|\alpha|+|\beta|}
+ |\beta|2^{-(|\beta|-1)}.
+\]
+Ciąg $(l2^{-(l-1)})_{l\ge1}$, gdzie $l$ przebiega dodatnie liczby całkowite,
+jest ograniczony, więc majoranta jest sumowalna i $L(s,t)\in[0,\infty)$.
+Jeśli $s=t\to0^+$, każdy składnik
+o $|\alpha|+|\beta|\ge2$ dąży do zera.
+Jedynymi pozostałymi składnikami
+byłyby te z $\alpha=0$, $|\beta|=1$,
+ale ich współczynniki znikają.
+Z sumowalności majoranty wynika $L(t,t)\to0$ w $\R$ przy $t\to0^+$:
+dla dowolnego $\varepsilon>0$ wybieramy
+w każdej z $m$ sum skończony zbiór par $(\alpha,\beta)$,
+poza którym suma majorant jest mniejsza
+od $\varepsilon/2$. Na tym skończonym zbiorze
+suma składników jest mniejsza od $\varepsilon/2$
+dla dostatecznie małego $t$. Możemy wybrać
+wspólne ograniczenie na $t$ dla wszystkich
+$m$ składowych. To kończy argument bez
+korzystania z teorii miary.
+Wybieramy $t\in(0,R/2)$ tak, aby
+$L(t,t)\le1/2$. Dla $s\in(0,t]$ mamy
+$L(s,t)\le L(t,t)$.
+Ponieważ $c_{i,0,0}=0$ dla $i=1,\ldots,m$,
+mamy $\mathcal T_s(0)\in E_s^0$ oraz
+\[
+ \|\mathcal T_s(0)\|
+ =\max_{1\le i\le m}\sum_{\alpha\in\N_0^n\setminus\{0\}}
+ |c_{i,\alpha,0}|s^{|\alpha|}\longrightarrow0
+ \quad(s\to0^+).
+\]
+Wystarczy oszacować tę sumę przez
+$(s/R)\sum_\alpha |c_{i,\alpha,0}|R^{|\alpha|}$.
+Po ustaleniu $t$ wybieramy zatem $s\in(0,t]$ tak małe,
+aby $\|\mathcal T_s(0)\|\le t/4$.
+
+Dla $u\in\overline B_{E_s^0}(0,t)=\{v\in E_s^0:\|v\|\le t\}$ mamy
+\[
+ \|\mathcal T_s(u)\|
+ \le\|\mathcal T_s(0)\|+L(s,t)\|u\|
+ \le 3t/4.
+\]
+Ograniczenie $\mathcal T_s$ do $\overline B_{E_s^0}(0,t)$
+jest więc samoodwzorowaniem tej kuli i kontrakcją ze stałą $1/2$.
+Dla kompletności rozpiszmy argument
+punktu stałego. Niech $u^{(0)}=0$ będzie zerowym wektorem szeregów w $E_s^0$;
+dla $k\in\N_0$ kładziemy $u^{(k+1)}=\mathcal T_s(u^{(k)})$.
+Wszystkie wyrazy należą do tej kuli, a
+\[
+ \|u^{(k+1)}-u^{(k)}\|
+ \le 2^{-k}\|u^{(1)}-u^{(0)}\|.
+\]
+Dla $k,p\in\N_0$, $p>k$, sumowanie tej nierówności daje
+\[
+ \|u^{(p)}-u^{(k)}\|
+ \le 2^{1-k}\|u^{(1)}-u^{(0)}\|.
+\]
+Prawa strona dąży do zera niezależnie od $p$,
+więc ciąg jest ciągiem Cauchy'ego.
+Zupełność $E_s^0$ i domkniętość kuli dają granicę
+$u\in\overline B_{E_s^0}(0,t)$ w normie $E_s$. Przechodząc w poprzednim oszacowaniu
+z $p\to\infty$, otrzymujemy także oszacowanie
+błędu iteracji
+$\|u-u^{(k)}\|\le 2^{1-k}\|u^{(1)}\|$.
+Nierówność Lipschitza zapewnia ciągłość $\mathcal T_s$ na kuli,
+więc przejście do granicy w $u^{(k+1)}=\mathcal T_s(u^{(k)})$ daje
+$u=\mathcal T_s(u)$.
+Dwa punkty stałe musiałyby mieć
+odległość nie większą od połowy
+swojej odległości, więc są równe.
+Ponadto $\|u\|\le3t/4$ z oszacowania
+dla obrazu kuli.
+
+Niech $g:Q_s^{(n)}\to Q_t^{(m)}$ będzie odwzorowaniem
+$g(x)=(u_1(x),\ldots,u_m(x))$, gdzie $u_i\in\mathcal A_s^{(n)}$
+i $u_i(x)$ oznacza ewaluację szeregu w $x\in Q_s^{(n)}$.
+Z poniższego oszacowania wynika, że wartości rzeczywiście należą do $Q_t^{(m)}$.
+Z \ref{ma2:thm:analytic-recenter}
+wynika analityczność $g$ na całym $Q_s$.
+Zerowe wyrazy stałe dają $g(0_{\R^n})=0_{\R^m}$,
+a dla każdego $x\in Q_s^{(n)}$ oszacowanie normy daje
+$\|g(x)\|_\infty=\max_{1\le i\le m}|u_i(x)|
+\le\max_{1\le i\le m}\|u_i\|_s=\|u\|\le3t/4<t$.
+Ewaluacja $\operatorname{ev}_x:E_s\to\R^m$ jest ciągła,
+a ewaluacje poszczególnych szeregów
+$\mathcal A_s^{(n)}\to\R$ zachowują iloczyny, jak w dowodzie
+\ref{ma2:thm:analytic-composition}.
+Zatem tożsamość w $E_s$ daje
+$g(x)=H(x,g(x))$, czyli $F(x,g(x))=0_{\R^m}$ dla każdego $x\in Q_s^{(n)}$.
+
+Pozostaje jednoznaczność rozwiązania
+punktowego, która nie wynika jeszcze
+z jednoznaczności szeregu w $E_s$.
+Dla ustalonego $x\in Q_s^{(n)}$ i $y,z\in\overline{Q_t^{(m)}}$
+(oba argumenty $(x,y),(x,z)$ należą do $W$)
+to samo teleskopowe oszacowanie iloczynów
+liczb rzeczywistych daje
+\[
+ \|H(x,y)-H(x,z)\|_\infty
+ \le L(s,t)\|y-z\|_\infty.
+\]
+Jeżeli $y\in Q_t^{(m)}$ i $F(x,y)=0_{\R^m}$,
+wówczas $y=H(x,y)$
+i powyższa nierówność dla $z=g(x)$
+wymusza $y=g(x)$.
+Bierzemy w przesuniętych współrzędnych $U=Q_s^{(n)}$ oraz $V=Q_t^{(m)}$.
+Po cofnięciu przesunięcia otrzymujemy otwarte otoczenia
+$U=a+Q_s^{(n)}$ i $V=b+Q_t^{(m)}$ w pierwotnych współrzędnych,
+a szukane odwzorowanie ma postać $x\mapsto b+g(x-a)$,
+gdzie po prawej stronie $g$ oznacza rozwiązanie w przesuniętych współrzędnych.
+\end{proof}
+
+\begin{przyklad}[Analityczna gałąź rozwiązania]
+\label{ma2:ex:analytic-implicit-quadratic}
+Rozważmy funkcję $F:\R^2\to\R$, $F(x,y)=y-y^2-x$ dla $(x,y)\in\R^2$.
+W punkcie $(0,0)$ mamy $F(0,0)=0$ i $\partial_y F(0,0)=1$,
+więc istnieje otwarty przedział $I\subseteq\R$ zawierający $0$
+i analityczne rozwiązanie $g:I\to\R$ równania $F(x,g(x))=0$,
+z $g(0)=0$.
+W pewnym otwartym otoczeniu zera zawartym w $I$ mamy
+$g(x)=\sum_{j\ge1}a_jx^j$, gdzie $a_j\in\R$ i $j$ przebiega dodatnie liczby całkowite.
+Wobec tego
+z równania $g(x)=x+g(x)^2$ i jednoznaczności
+współczynników wynika
+\[
+ a_1=1,\qquad a_j=\sum_{i=1}^{j-1}a_i a_{j-i}
+ \quad(j\ge2).
+\]
+W szczególności $a_2=1$, $a_3=2$, $a_4=5$.
+Lokalna gałąź ma więc, dla $x$ w odpowiednio małym otoczeniu zera, rozwinięcie
+$g(x)=x+x^2+2x^3+5x^4+\cdots$.
+Po ewentualnym zmniejszeniu $I$ do przedziału zawartego w $(-\infty,1/4)$
+rozwiązanie można także znaleźć jawnie dla $x\in I$:
+\[
+ g(x)=\frac{1-\sqrt{1-4x}}{2}.
+\]
+Wybór znaku wynika z warunku $g(0)=0$,
+a jednoznaczność z
+\ref{ma2:thm:analytic-implicit}.
+W przykładzie widać różnicę między
+formalnym wyznaczaniem współczynników
+a dowodem zbieżności szeregu:
+sama rekurencja nie uzasadnia analityczności,
+natomiast twierdzenie zapewnia dodatni
+promień zbieżności.
+\end{przyklad}
+
+\section{Analityczne twierdzenie o funkcji odwrotnej}
+
+\begin{twierdzenie}[Analityczne twierdzenie o funkcji odwrotnej]
+\label{ma2:thm:analytic-inverse}
+Niech $n\in\N$, $n\ge1$, a $f:U\to\R^n$ będzie analityczne
+na otwartym zbiorze $U\subseteq\R^n$.
+Jeżeli $a\in U$ i $Df(a)\in\mathcal L(\R^n,\R^n)$ jest izomorfizmem liniowym,
+to istnieją otwarte otoczenia $U_0\subseteq U$
+punktu $a$ i $V_0\subseteq\R^n$ punktu $f(a)$ takie,
+że $f|_{U_0}:U_0\to V_0$ jest bijekcją, a jej
+odwrotność $(f|_{U_0})^{-1}:V_0\to U_0$ jest analityczna.
+\end{twierdzenie}
+\begin{proof}
+Niech $b=f(a)\in\R^n$. Rozważmy odwzorowanie
+$F:\R^n\times U\to\R^n$, $F(y,x)=f(x)-y$ dla $y\in\R^n$, $x\in U$.
+Jest analityczne, ponieważ składowe $f(x)$
+są analityczne także jako funkcje $(y,x)$
+(z ich rozwinięć wystarczy wziąć współczynniki
+z zerowym wielowskaźnikiem w zmiennej $y$).
+Mamy $F(b,a)=0_{\R^n}$ i $D_xF(b,a)=Df(a)\in\mathcal L(\R^n,\R^n)$.
+Z \ref{ma2:thm:analytic-implicit} otrzymujemy
+otwarte otoczenia $V_0\subseteq\R^n$ punktu $b$ i $W_0\subseteq U$
+punktu $a$ oraz analityczne $g:V_0\to W_0$,
+takie że dla każdego $y\in V_0$ mamy $f(g(y))=y$,
+a każdy $x\in W_0$ z $f(x)=y$ jest równy $g(y)$.
+Kładziemy $U_0=W_0\cap f^{-1}(V_0)$, gdzie
+$f^{-1}(V_0)=\{x\in U:f(x)\in V_0\}$ jest przeciwobrazem.
+Zbiór $U_0$ jest otwarty w $\R^n$ dzięki ciągłości $f$ i otwartości $U,W_0,V_0$.
+Dla $y\in V_0$ mamy $g(y)\in U_0$,
+a dla $x\in U_0$ jednoznaczność rozwiązania
+daje $g(f(x))=x$.
+Po ograniczeniu przeciwdziedziny $g$ do $U_0$
+odwzorowania $f|_{U_0}:U_0\to V_0$ i $g:V_0\to U_0$ są wzajemnie odwrotne. Ponadto $a\in U_0$, ponieważ
+$a\in W_0$ i $f(a)=b\in V_0$.
+\end{proof}
+
+\begin{przyklad}[Odwrotność funkcji wielomianowej]
+\label{ma2:ex:analytic-inverse-cubic}
+Funkcja $f:\R\to\R$, $f(x)=x+x^3$ dla $x\in\R$, jest analityczna
+i $f'(x)=1+3x^2>0$. Jest ściśle rosnąca
+z granicami $\pm\infty$ na odpowiednich
+końcach prostej, więc jest bijekcją (z twierdzenia o wartości pośredniej).
+Jej odwrotność $g=f^{-1}:\R\to\R$ jest analityczna w każdym
+punkcie na mocy \ref{ma2:thm:analytic-inverse}.
+Ponieważ $f$ jest nieparzysta, $g$ również
+jest nieparzysta: dla każdego $y\in\R$ mamy $f(-g(y))=-y$,
+a jednoznaczność przeciwobrazu daje
+$g(-y)=-g(y)$.
+Z równania $g(y)+g(y)^3=y$ i wzoru na
+iloczyn Cauchy'ego (\ref{ma2:lem:analytic-series-algebra})
+otrzymujemy
+przy $y\in\R$, $y\to0$,
+\[
+ g(y)=y-y^3+3y^5+O(y^7).
+\]
+Niech $a_j\in\R$, $j\in\N_0$, będą współczynnikami szeregu Taylora $g$ w zerze.
+Istotnie, pisząc $g(y)=a_1y+a_3y^3+a_5y^5
++O(y^7)$, porównujemy współczynniki:
+$a_1=1$, $a_3+a_1^3=0$,
+$a_5+3a_1^2a_3=0$.
+Reszta jest rzędu $O(y^7)$ dzięki
+zbieżności szeregu i nieparzystości:
+wybieramy $r>0$ tak, by $\sum_{j\ge7}|a_j|r^j<\infty$ i by szereg
+odtwarzał $g$ dla $|y|\le r$; wówczas dla
+$|y|\le r$ moduł ogona nie przekracza
+$|y|^7r^{-7}\sum_{j\ge7}|a_j|r^j$.
+\end{przyklad}
+
+\begin{przyklad}[Konieczność założenia o różniczce]
+\label{ma2:ex:analytic-inverse-singular}
+Funkcja $f:\R\to\R$, $f(x)=x^3$, jest analityczną
+bijekcją, ale $f'(0)=0$.
+Jej odwrotność $g:\R\to\R$, $g(y)=\sqrt[3]{y}$, spełnia $g(0)=0$
+i nie jest różniczkowalna w zerze, ponieważ
+dla $y\in\R\setminus\{0\}$ iloraz $g(y)/y=|y|^{-2/3}$
+dąży do $+\infty$ w rozszerzonej prostej rzeczywistej przy $y\to0$.
+Nie istnieje więc skończona pochodna $g'(0)$.
+Tym bardziej nie jest w zerze analityczna.
+Sama lokalna różnowartościowość nie wystarcza
+zatem do analityczności odwrotności.
+\end{przyklad}
+
+
+\begin{przyklad}[Granica jednostajna funkcji analitycznych]
+\label{ma2:ex:analytic-uniform-limit}
+Dla $j\in\N$, $j\ge1$, funkcja $f_j:\R\to\R$,
+$f_j(x)=\sqrt{x^2+1/j}$ dla $x\in\R$, jest analityczna.
+Istotnie, funkcja $(0,\infty)\to(0,\infty)$, $t\mapsto\sqrt t$, jest
+analityczna jako odwrotność bijekcji $(0,\infty)\to(0,\infty)$,
+$s\mapsto s^2$:
+pochodna $2s$ tej ostatniej funkcji nie znika dla $s>0$, więc stosujemy
+\ref{ma2:thm:analytic-inverse} w każdym punkcie.
+Wielomian $x\mapsto x^2+1/j$ ma dla każdego $x\in\R$ wartość dodatnią.
+Analityczność $f_j$ wynika następnie z
+\ref{ma2:thm:analytic-composition}.
+Dla każdego $x\in\R$ mamy
+\[
+ 0\le \sqrt{x^2+1/j}-|x|
+ =\frac{1/j}{\sqrt{x^2+1/j}+|x|}
+ \le \frac{1}{\sqrt j}.
+\]
+Otrzymujemy zbieżność jednostajną do funkcji $f:\R\to\R$, $f(x)=|x|$,
+na całej prostej, ponieważ $\sup_{x\in\R}|f_j(x)-f(x)|\le 1/\sqrt j$. Funkcja graniczna nie jest
+nawet różniczkowalna w zerze, a więc nie jest
+analityczna. W szczególności nie wystarczyłoby
+w dowodzie \ref{ma2:thm:analytic-implicit}
+wykazać jednostajnej zbieżności analitycznych
+iteracji do rozwiązania.
+\end{przyklad}
+
+\section{Zbiory zer i identyczność w sensie miarowym}
+
+W tej części korzystamy dodatkowo z podstaw
+miary Lebesgue'a. Jej zastosowania do całek
+omówimy w rozdziale \ref{ma2:ch:lebesgue-euclidean},
+a uogólnienie argumentu o wykresach na miary
+Hausdorffa w lemacie
+\ref{ma2:lem:surface-lower-dimension}.
+Poniższy dowód nie wymaga tych późniejszych wyników.
+
+\begin{twierdzenie}[Zbiór zer funkcji analitycznej i miara Lebesgue'a]
+\label{ma2:thm:analytic-zero-set-null}
+Niech $n\in\N$, $n\ge1$, $U\subseteq\R^n$ będzie niepustym
+spójnym zbiorem otwartym, a $f:U\to\R$ funkcją
+analityczną, która nie jest tożsamościowo zerowa.
+Oznaczmy przez $\lambda_n$ zupełną miarę Lebesgue'a w $\R^n$,
+a przez $\lambda_n^*$ odpowiadającą jej miarę zewnętrzną.
+Wtedy zbiór
+\[
+ Z(f)=\{x\in U:f(x)=0\}\subseteq U
+\]
+jest mierzalny w sensie Lebesgue'a i $\lambda_n(Z(f))=0$.
+Dokładniej, $Z(f)$ zawiera się w sumie co najwyżej przeliczalnej rodziny
+gładkich podrozmaitości bez brzegu zanurzonych w $U$, każda wymiaru $n-1$
+(niekoniecznie zawartych w $Z(f)$).
+\end{twierdzenie}
+\begin{proof}
+Dla $x\in Z(f)$ z twierdzenia
+\ref{ma2:thm:analytic-identity} wynika, że
+nie wszystkie pochodne cząstkowe $f$ w $x$
+są zerowe. Niech $m\in\N$, $m\ge1$, będzie najmniejszym
+rzędem niezerowej pochodnej w $x$. Wybieramy
+wielowskaźnik $\alpha\in\N_0^n$ o $|\alpha|=m$ taki,
+że $\partial^\alpha f(x)\ne0$, oraz indeks $j\in\{1,\ldots,n\}$
+z $\alpha_j\ge1$. Niech $e_j\in\N_0^n$ oznacza wielowskaźnik o $j$-tej
+współrzędnej równej $1$ i pozostałych zerowych.
+Dla $\beta=\alpha-e_j\in\N_0^n$
+mamy wtedy
+\[
+ \partial^\beta f(x)=0,\qquad
+ \partial_j(\partial^\beta f)(x)\ne0.
+\]
+Jeżeli $\beta=0$, to $\partial^\beta f=f$, więc także w tym przypadku
+pierwsza równość wynika z wyboru $x$.
+Pochodne mieszane można przestawiać,
+ponieważ $f$ jest gładka
+(\ref{ma2:thm:analytic-multi-derivative}
+i \ref{ma2:thm:schwarz}).
+Dla każdego wielowskaźnika $\beta\in\N_0^n$
+rozważmy funkcję $\partial^\beta f:U\to\R$ i jej gradient
+$\nabla(\partial^\beta f):U\to\R^n$; definiujemy zbiór $M_\beta\subseteq U$:
+\[
+ M_\beta=\{y\in U:\partial^\beta f(y)=0,\
+                 \nabla(\partial^\beta f)(y)\ne0\}.
+\]
+Wykazaliśmy, że $Z(f)\subseteq\bigcup_\beta M_\beta$.
+Każdy niepusty $M_\beta$ jest gładką
+podrozmaitością wymiaru $n-1$: w otoczeniu
+każdego jego punktu pewna pochodna cząstkowa
+funkcji $\partial^\beta f$ jest niezerowa,
+więc dla $n\ge2$ analityczne twierdzenie
+o funkcji uwikłanej
+\ref{ma2:thm:analytic-implicit} opisuje
+zbiór zer lokalnie jako wykres funkcji analitycznej
+$g:V\to\R$, gdzie $V\subseteq\R^{n-1}$ jest otwarty,
+po ewentualnej permutacji współrzędnych.
+Otoczenia można przy tym zmniejszyć tak,
+aby wybrana pochodna pozostawała niezerowa; w tym otoczeniu
+wykres jest dokładnie fragmentem $M_\beta$.
+Dla $n=1$ każdy punkt $M_\beta$ jest izolowany,
+ponieważ pochodna funkcji $\partial^\beta f:U\to\R$
+ma w pewnym otwartym przedziale zawartym w $U$ i zawierającym ten punkt
+stały niezerowy znak
+i z twierdzenia o wartości średniej funkcja
+jest tam ściśle monotoniczna. Zatem niepusty $M_\beta$ w tym przypadku
+jest podrozmaitością bez brzegu wymiaru $0$.
+
+Korzystamy teraz z podstawowych własności
+miary Lebesgue'a
+(\atlasref{ME-04::ch:lebesgue}{teoria miary i całki}).
+Dla $n=1$ zbiór dyskretny $M_\beta$ jest
+co najwyżej przeliczalny dzięki istnieniu
+przeliczalnej bazy otoczeń, więc $\lambda_1^*(M_\beta)=0$,
+a zatem $\lambda_1(M_\beta)=0$.
+Dla $n\ge2$ przestrzeń $M_\beta$ z topologią podprzestrzeni $\R^n$
+spełnia drugi aksjomat przeliczalności, a zatem z otwartego pokrycia
+lokalnymi fragmentami wykresów można wybrać podpokrycie co najwyżej przeliczalne
+(każdy fragment jest otwarty w $M_\beta$).
+Wykażemy, że każdy taki wykres ma miarę zewnętrzną $\lambda_n^*$ równą zero.
+Otwartą dziedzinę $V\subseteq\R^{n-1}$ funkcji $g:V\to\R$ pokrywamy
+przeliczalnie wieloma domkniętymi sześcianami zawartymi w $V$,
+np. sześcianami o wymiernych wierzchołkach.
+Na każdym takim sześcianie $K\subseteq V$ o boku $a>0$
+funkcja $g|_K:K\to\R$ jest Lipschitzowska względem normy euklidesowej
+z pewną stałą $L\ge0$,
+na mocy ograniczoności pochodnej i nierówności
+wartości średniej.
+Dla $N\in\N$, $N\ge1$, dzieląc $K$ na $N^{n-1}$ sześcianów
+o boku $a/N$, otrzymujemy pokrycie wykresu $g|_K$ w $\R^n$
+prostopadłościanami o podstawach tych sześcianów
+i wysokości co najwyżej
+$2(L+1)a\sqrt{n-1}/N$: na każdym małym sześcianie
+odległość od wybranego punktu podstawy jest nie większa od
+$a\sqrt{n-1}/N$, więc wartości funkcji mieszczą się w przedziale
+o środku w wartości w tym punkcie i promieniu $(L+1)a\sqrt{n-1}/N$.
+Łączna objętość jest nie większa niż
+$2(L+1)a^n\sqrt{n-1}/N$, co dąży do zera.
+Permutacje współrzędnych zachowują miarę zewnętrzną Lebesgue'a.
+Z oszacowania i dowolności $N$ wynika, że wykres $g|_K$ ma miarę zewnętrzną zero.
+Przeliczalna podaddytywność $\lambda_n^*$ daje zerowość miary zewnętrznej
+każdego wykresu i każdego $M_\beta$. Ponieważ $\N_0^n$ jest przeliczalna
+i $Z(f)\subseteq\bigcup_{\beta\in\N_0^n} M_\beta$, otrzymujemy $\lambda_n^*(Z(f))=0$.
+Wszystkie zbiory o mierze zewnętrznej zero są mierzalne w sensie
+Lebesgue'a, a zupełna miara Lebesgue'a jest na nich równa zeru.
+W szczególności $\lambda_n(Z(f))=0$.
+Zbiór $Z(f)$ jest ponadto borelowski,
+jako względnie domknięty w otwartym $U$.
+\end{proof}
+
+\begin{wniosek}[Identyczność na zbiorze dodatniej miary]
+\label{ma2:cor:analytic-identity-positive-measure}
+Niech $n\in\N$, $n\ge1$, a $f,g:U\to\R$ będą analityczne na spójnym
+otwartym zbiorze $U\subseteq\R^n$. Jeżeli istnieje zbiór $E\subseteq U$
+mierzalny względem miary Lebesgue'a $\lambda_n$ w $\R^n$,
+taki że $\lambda_n(E)>0$ i $f(x)=g(x)$ dla każdego $x\in E$,
+to $f=g$ na całym $U$.
+\end{wniosek}
+\begin{proof}
+Stosujemy \ref{ma2:thm:analytic-zero-set-null}
+do analitycznej funkcji $h=f-g:U\to\R$.
+Gdyby nie była tożsamościowo zerowa,
+to $\lambda_n(Z(h))=0$, wbrew $E\subseteq Z(h)$ i $\lambda_n(E)>0$.
+\end{proof}
+
+W wielu zmiennych zbiór zer może być
+nieprzeliczalny i mieć punkty skupienia,
+jak w przykładzie
+\ref{ma2:ex:analytic-identity-limitations}.
+Dla funkcji analitycznych $f,g:U\to\R$ na spójnym otwartym
+$U\subseteq\R^n$ dodatnia miara $\lambda_n$ mierzalnego zbioru,
+na którym funkcje są równe, jest jednak wystarczającym warunkiem identyczności,
+nawet jeśli ten zbiór ma puste wnętrze względem $U$.

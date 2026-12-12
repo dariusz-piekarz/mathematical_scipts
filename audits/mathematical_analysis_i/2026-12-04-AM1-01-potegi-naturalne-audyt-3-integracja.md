@@ -1,0 +1,15 @@
+# AM1-01 — sceptyczny audyt potęg naturalnych i integracja (04.12.2026)
+
+Zakres wyłącznie nowego fragmentu; dwa wcześniejsze czyste audyty: be23757f742752167ea774095c90adabcf6a025d, 490b2df3e182db2c9ab3152f77b0638cc2186bd3. Ponownie odczytano niezmieniony dokument roboczy 1760a3be4f7a7d127a3494c5c5b54e1378c68e6a oraz zależność 10e89b233c269782cb23e27ccee6aa451c85c8dd.
+
+## Odrębny audyt potwierdzający
+- Próba podważenia definicji: a=0, n=0 i przypadek iloczynu pustego są zgodne z rekursją i nie przesądzają o granicach o zmiennych wykładnikach. Dla dowolnego a mnożenie przez a jest odwzorowaniem N w N; twierdzenie o rekursji jest przyjęte przed konstrukcją działań. Interpretacja n czynników wymaga jedynie łączności.
+- Próba podważenia praw: dla m=0, n=0 i zerowych podstaw wszystkie równości zachodzą bez dzielenia przez zero; dla m,n>0 kroki indukcyjne używają wyłącznie uprzednio wykazanych praw. Iterowanie korzysta z prawa sumy wykładników, nie z dowodzonego prawa; potęga iloczynu korzysta z przemienności. Przejście do innych struktur wymaga elementu neutralnego, łączności i przemienności, a zgodność z zanurzeniem wynika z zachowania jedynki i iloczynu. Nie potrzebuje pierwiastków ani logarytmów.
+- Porządek: próba zastosowania ścisłej nierówności przy mnożeniu przez zero jest wykluczona osobnym przypadkiem a=0. Dodatniość b^n użyta w drugim porównaniu jest wcześniej wykazana, ponieważ b>a>=0. Monotoniczność podstawy przy wykładniku 0 byłaby fałszywa; zakres n>0 jest jawny. Dla a=0 i a=1 brak ścisłego wzrostu względem wykładnika jest uwzględniony. Dla a>1 kolejne potęgi rosną, a definicja porządku zapewnia skończony krok od m do n.
+- Szczegółowość i język: ponownie przeczytano wszystkie definicje, dowody i uzasadnienia towarzyszące; przypadki 0 i 1 objaśniają konieczne ograniczenia, bez potrzeby dodatkowych przykładów w tym zakresie. Nie znaleziono koniecznej korekty. Terminologia zgodna z odczytanymi standardami.
+- Zależności: pierwsze odsyłacze prowadzą do wcześniejszych ma1:thm:nat-laws i ma1:thm:nat-order. Zbadano 36 aktywnych źródeł AM I pod kątem trzech nowych etykiet; nie znaleziono kolizji.
+
+Wynik: 2+1 czyste audyty merytoryczne fragmentu, przed integracją. Nie jest to niezależna recenzja człowieka.
+
+## Integracja
+Źródło przed: 10e89b233c269782cb23e27ccee6aa451c85c8dd; po: 0d05f05daecc0ed34a9450af94cae84ca5e6884d. Wstawiono dokładnie tekst z bloku latex dokumentu roboczego przed sekcją Liczby całkowite, po dowodzie porządku naturalnego. Test odtworzenia: usunięcie wstawionego tekstu i separatora daje bajtowo wcześniejszy rozdział. Zachowano 18 etykiet, dodano 3, wszystkie unikatowe w rozdziale. Dwa nowe odsyłacze wskazują wcześniejsze twierdzenia. Nie zmieniono dotychczasowych definicji ani zależności merytorycznych; pierwsze użycia potęg w późniejszej konstrukcji Z i Q są po nowej definicji. Zaktualizowano inwentarz oraz otwarty rejestr szczegółowości, bez zaliczenia całego AM1-01. E3 nadal E0. Pełne CI i PDF niepotwierdzone. Dalszy etap: potęgi całkowite i znak podstawy w osobnym fragmencie roboczym.

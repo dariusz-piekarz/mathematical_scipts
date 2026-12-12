@@ -1,0 +1,18 @@
+# AT-34 — ukierunkowany czysty odbiór sekcji 7 i zamknięcie pierwszej stabilizacji teorii
+
+Właściciel AT-34, gałąź at-34-draft-staging. Wejście 1cacc63d29a8fbd6cad3d654595a6872198aa151; blob c596285462458c970379d784350ea4f425cd128e, niezmieniony. Zależności odczytane na ITER6 7b5f3fb68e49e41031f06c6ff2b1b0c9dab0875b. Odrębny ponowny odczyt źródła po zapisaniu poprawek (linie 1884–2184 i 2185–koniec) w dwóch partiach; nie jest to niezależna recenzja ludzka. Porównanie całego prefiksu przed sekcją 7 potwierdza znakową niezmienność sekcji 1–6 względem c1ad80c00dd28e8b8362f73caf33d624575151a9.
+
+| Jednostka | R3 | S3 | Odbiór |
+|---|---|---|---|
+| def:at-group-local-system | PASS | PASS | CW i punkt bazowy określone, R jawne; nakrycie istnieje. Wolność i tranzytywność: klasa beta' * bar(beta) jest jedyna. Identyfikacja włókna po zmianie podniesienia to g^{-1}; na arkuszach odwrotność ciągła, transport zgodny z klasą i składaniem. |
+| def:at-group-local-chains | PASS | PASS | Kontekst z definicji jawny. W stopniu n brzeg zmienia włókno tylko na ścianie 0; w stopniu n+1 koróżniczka stosuje transport odwrotny. Zero i stopnie ujemne ustalone. |
+| thm:at-group-local-complex | PASS | PASS | Delta^n spełnia hipotezy kryterium podnoszenia również dla n=0. Orbity podniesień wolne, tensor z prawym działaniem c*g=g^{-1}c respektuje relację równoważącą; Hom jest lewostronnie liniowy. Pierwsze ściany zgodne z transportami, pozostałe bez transportu; naturalność wynika z liniowości v. |
+| thm:at-group-bg-comparison | PASS | PASS | Punkt bazowy, R, system lokalny, stopień i naturalność w M jawne. Augmentacja liniowa, dokładność w stopniu 0 i dodatnich, wolność po obu stronach; Tor z KAT-24 i Ext z definicji oraz porównanie rezolucji z KAT-23 mają spełnione hipotezy. |
+| rem:at-group-acyclic-cover | PASS | PASS | Nakrycie jednospójnego typu CW, mapa do punktu ma izomorfizmy homologii również w stopniu 0, więc homologiczne kryterium Whiteheada daje ściągalność. Nie wyprowadza się dokładności z samej grupy podstawowej. |
+| prop:at-group-bg-cup | PASS | PASS | G,R,M,N,L,p,q i typ obu iloczynów jawne. Ekwiwariantność zapewnia niezależność reprezentantów oraz zgodność transportu. Reguła Leibniza: pierwsza suma i druga suma pokrywają wszystkie ściany, dwa dodatkowe wyrazy znoszą się, p=0 i q=0 dopuszczalne. Charakterystyczne sympleksy dają mapę rezolucji podnoszącą identyczność, także dla degeneracji; prekompozycja z mapą zachowuje iloczyn, z tylną ścianą przemnożoną przez g_1...g_p. |
+
+Wstęp, rem:at-group-local-monodromy i rem:at-group-discrete zachowują odbiór po uzgodnieniu wpływu poprawek. W szczególności konwencja odwrotnej monodromii AT-13 i definicja lewego działania nie zmieniły się. R3/S3 9/9 dla jednostek sekcji 7 wraz ze wstępem; sześć zmienionych jednostek ma teraz czysty pierwszy odczyt. Nie wykonano drugiej stabilizacji ani odbioru sceptycznego.
+
+U12: porównanie w sekcji 7 dowodzi obiecanej zgodności z (ko)homologią BG dla modułu trywialnego i dowolnego lewego modułu, bez skończoności CW. W dowodzie używane są konstrukcje bar oraz porównania rezolucji, nie sama uwaga U12; zależność bez cyklu. U39: zachowana identyfikacja grupy podstawowej i interpretacja topologiczna, bez utożsamiania LHS i Serre'a; zależność tematyczna. Zamknięto otwartą zależność U12 i uzgodniono U39 bez ponawiania historycznych audytów.
+
+Pierwsza stabilizacja teorii 7/7 sekcji. Odbiór przykładów/rachunków 1+1 (w tym U21 i U29) odrębnie otwarty. Formalne DK-01, E3, DG-01, CI/PDF i integracja otwarte. Nie uruchomiono lokalnych walidatorów ani CI, nie zmieniono źródła TeX w tym odbiorze. Następnie druga stabilizacja teorii sekcji 1–2, z wykorzystaniem dotychczasowej dokumentacji, bez ponawiania pierwszej stabilizacji.

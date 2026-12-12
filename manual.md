@@ -1,0 +1,183 @@
+# Lokalny onboarding Lean w WSL 2
+
+## LA-01 — skończona rodzina właściwych podprzestrzeni
+
+Test manifestu wykonano w WSL Ubuntu 24.04 z wynikiem 19/19.
+Kompilację wykonano w Lean 4.26.0 i Mathlib
+`2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`.
+
+```sh
+cd /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application
+python3 -m unittest tests.test_lean_ci_audit -q
+cd /home/dariusz/atlas-lean-pilot
+~/.elan/bin/lake env lean /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application/lean/src/LA01_FiniteSubspaceUnion.lean
+```
+
+Wynik kompilacji to kod 0. Raport aksjomatów wykazał `propext`,
+`Classical.choice` i `Quot.sound`. Przypięty audyt Lean/Mathlib przeszedł
+na tym samym pliku. [Przebieg #49006991253](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49006991253)
+
+## LA-01 — kryterium dla dwóch podprzestrzeni
+
+Test manifestu wykonano w WSL Ubuntu 24.04 z wynikiem 19/19.
+Kompilację wykonano w Lean 4.26.0 i Mathlib
+`2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`.
+
+```sh
+cd /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application
+python3 -m unittest tests.test_lean_ci_audit -q
+cd /home/dariusz/atlas-lean-pilot
+~/.elan/bin/lake env lean /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application/lean/src/LA01_TwoSubspaces.lean
+```
+
+Wynik końcowej kompilacji to kod 0. Raport aksjomatów wykazał `propext`,
+`Classical.choice` i `Quot.sound`. Przypięty audyt Lean/Mathlib także przeszedł.
+[Przebieg #49004182476](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49004182476)
+
+## LA-01 — rodziny podprzestrzeni
+
+Test manifestu wykonano w WSL Ubuntu 24.04 z katalogu
+`/mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application`.
+Polecenie `python3 -m unittest tests.test_lean_ci_audit -q` dało 19/19.
+Kompilację wykonano w istniejącej kopii środowiska Lean 4.26.0
+z Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`.
+
+```sh
+cd /home/dariusz/atlas-lean-pilot
+~/.elan/bin/lake env lean /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application/lean/src/LA01_SubspaceFamilies.lean
+```
+
+Wynik kompilacji to kod 0. Kontrola aksjomatów wykazała `propext` dla
+przecięcia oraz `propext` i `Quot.sound` dla obu wersji sumy.
+
+## LA-01: kryterium podprzestrzeni (wykonano 12.12.2026)
+
+W istniejącej kopii WSL Ubuntu 24.04 wykonano:
+
+```sh
+cp /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application/lean/src/LA01_SubspaceCriterion.lean /home/dariusz/atlas-lean-pilot/LA01_SubspaceCriterion.lean
+cd /home/dariusz/atlas-lean-pilot
+~/.elan/bin/lake env lean LA01_SubspaceCriterion.lean
+cd /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application
+python3 -m unittest tests.test_lean_ci_audit -q
+```
+
+Lean 4.26.0 z Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`:
+kompilacja zakończyła się kodem 0; oba `#print axioms` zwróciły `propext`.
+Testy manifestu: 19, OK. Przed powtórzeniem sprawdź aktualny blob źródła
+LaTeX i ponownie skopiuj plik Lean. Wykonano też CI Lean/Mathlib
+[#48996456225](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/48996456225)
+na opublikowanym `7a9304c665a017489c7af210a60254e26f099842`: PASS.
+Niezależna recenzja semantyczna pozostaje otwarta.
+
+Stan sprawdzony 12.12.2026 na Windows 10 Home 19045, Ubuntu 24.04 w WSL 2.
+Repozytorium: `C:\Users\DXD\Desktop\projekty\Latex\mathematical_scipts` na Windows,
+`/mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts` w Ubuntu.
+Kopia robocza samego projektu Lean: `/home/dariusz/atlas-lean-pilot`.
+Konto w Ubuntu: `dariusz`. Nie użyto kluczy API ani zmiennych dostawców chmurowych.
+
+## Wykonane i sprawdzone
+
+- Użytkownik włączył składniki Windows `Microsoft-Windows-Subsystem-Linux` oraz
+  `VirtualMachinePlatform` i uruchomił komputer ponownie. Odczyt CIM potwierdził
+  `InstallState=1` dla obu składników.
+- W 32-bitowym PowerShellu użytkownika natywny program WSL jest dostępny przez
+  `& "$env:WINDIR\Sysnative\wsl.exe"`. W sesji 64-bitowej użyto
+  `C:\Windows\System32\wsl.exe`.
+- Użytkownik wykonał aktualizację `wsl --update --web-download`; sprawdzono WSL
+  `3.0.5.0` i jądro `6.18.58.1-1`. Ubuntu-24.04 przekonwertowano poleceniem
+  `wsl --set-version Ubuntu-24.04 2`. `wsl --list --verbose` pokazało wersję 2,
+  a `uname -r` zwróciło `6.18.58.1-microsoft-standard-WSL2`.
+- W Ubuntu pobrano oficjalny instalator elan do
+  `/home/dariusz/elan-init.sh` i wykonano:
+
+  ```sh
+  sh /home/dariusz/elan-init.sh -y --no-modify-path
+  ```
+
+- Do `/home/dariusz/atlas-lean-pilot` skopiowano z `application/lean/`
+  `lakefile.toml`, `lean-toolchain`, `mathlib-source-lock.json`, `src/` i
+  `checks/`. W tym katalogu wykonano:
+
+  ```sh
+  /home/dariusz/.elan/bin/lake --version
+  /home/dariusz/.elan/bin/lake update
+  git -C .lake/packages/mathlib rev-parse HEAD
+  /home/dariusz/.elan/bin/lake env lean --version
+  ```
+
+  Wynik: Lake `5.0.0` z Lean `4.26.0`, Mathlib
+  `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`. `lake update` pobrał i
+  rozpakował 7727 plików cache Mathlib, zakończył się sukcesem. Lokalny
+  `lake-manifest.json` powstał w kopii WSL, nie w repozytorium Windows.
+- W tej kopii wykonano także `lake env lean` na krótkim dowodzie
+  `example (p : Prop) : p -> p := by exact id`. Proces zakończył się kodem 0.
+- Uruchomiono `lake env lean src/LST01_SyntaxValuations.lean`, lecz po ponad
+  32 minutach bez wyniku przerwano proces. To **nie jest** zaliczona kompilacja
+  tego pliku. Podczas próby proces odczytał ponad 80 GB danych, a na hoście
+  z 8 GB RAM pozostało około 0,5 GB wolnej pamięci.
+- W WSL, z katalogu `application` w bieżącym repozytorium Windows, wykonano
+  `python3 -m unittest tests.test_lean_ci_audit -v`: 18 testów, `OK`.
+  To test rejestru i audytora CI, bez kompilacji Mathlib.
+- Eksperymentalna kopia LST-02 z `import Mathlib.Data.Nat.Basic` w katalogu
+  tymczasowym zakończyła się kodem 1 bez diagnostyki Lean przy małym zapasie
+  pamięci hosta. Nie zmieniono importu w projekcie i nie uznano próby za test
+  poprawności formalizacji.
+
+## Polecenia do samodzielnego powtórzenia
+
+W 32-bitowym PowerShellu sprawdź dystrybucję i uruchom Ubuntu:
+
+```powershell
+& "$env:WINDIR\Sysnative\wsl.exe" --list --verbose
+& "$env:WINDIR\Sysnative\wsl.exe" -d Ubuntu-24.04
+```
+
+W powłoce Ubuntu ustaw ścieżkę w bieżącej sesji i sprawdź przypięte środowisko:
+
+```sh
+export PATH="$HOME/.elan/bin:$PATH"
+cd /home/dariusz/atlas-lean-pilot
+lean --version
+lake --version
+git -C .lake/packages/mathlib rev-parse HEAD
+lake env lean src/LST01_SyntaxValuations.lean
+```
+
+Ostatnia komenda jest rzeczywistą kompilacją formalizacji i może być kosztowna
+na tym komputerze. Lokalna próba z 12.12.2026 została przerwana; przed
+ponowieniem sprawdź dostępną pamięć i aktualność plików skopiowanych z repo.
+Sama instalacja Lean, pobranie cache i prosty dowód testowy nie nadają statusu
+`verified` ani certyfikatu zgodności z polskim źródłem LaTeX.
+
+## LA-01: lokalna kompilacja szkicu (wykonano 12.12.2026)
+
+W WSL Ubuntu 24.04 wykonano poniższe polecenia. Kopia środowiska Lean znajduje
+się w `/home/dariusz/atlas-lean-pilot`; ścieżkę źródła repozytorium trzeba
+dostosować, jeżeli repo przeniesiono.
+
+```sh
+cp /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application/lean/src/LA01_ScalarConsequences.lean /home/dariusz/atlas-lean-pilot/LA01_ScalarConsequences.lean
+cd /home/dariusz/atlas-lean-pilot
+~/.elan/bin/lake env lean LA01_ScalarConsequences.lean
+```
+
+Kompilacja zakończyła się kodem 0; Lean 4.26.0, Mathlib commit
+`2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`. Osobno wykonano z katalogu
+`application` repozytorium:
+
+```sh
+python3 -m unittest tests.test_lean_ci_audit -q
+```
+
+Wynik: 19 testów, OK. Przed powtórzeniem kompilacji skopiuj aktualny plik
+Lean i sprawdź wersję oraz commit Mathlib. Wykonanie tych poleceń nie
+potwierdza jeszcze niezależnej zgodności semantycznej z LaTeX.
+
+## Ograniczenia
+
+Przy uruchamianiu zwykłego użytkownika WSL zgłaszał ostrzeżenie o nieudanym
+starcie sesji użytkownika systemd. Polecenia Linuksa działały; przyczyny
+ostrzeżenia nie naprawiono w ramach instalacji Lean. Kopia WSL jest odrębna od
+bieżącej gałęzi Git; przed przeniesieniem wyników formalizacji trzeba ponownie
+sprawdzić aktualne bloby źródeł i zgodność rejestru.

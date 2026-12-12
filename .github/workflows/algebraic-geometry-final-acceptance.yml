@@ -1,0 +1,117 @@
+name: ALG final three-volume and resolver acceptance
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - '.github/workflows/algebraic-geometry-final-acceptance.yml'
+      - '.github/ci-requests/algebraic-geometry-final-acceptance.json'
+      - 'application/tests/test_algebraic_geometry_graph.py'
+      - 'application/tests/canonical_migration_fixture.py'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'application/backend/latex_parser.py'
+      - 'application/backend/generator.py'
+      - 'application/config/preambles/**'
+      - 'latex/pl/**'
+      - 'shared/pl/**'
+      - 'catalog/iteration_6_chapter_renames.json'
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  resolver:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow algebraic-geometry-final-acceptance --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify all three manifests
+        run: |
+          for book in ALG ALG-II ALG-III; do
+            python3 tools/generate_measure_manifests.py --book "$book" --check
+          done
+      - name: Install application dependencies
+        run: python -m pip install -r application/requirements.txt
+      - name: Build full canonical index with historical aliases
+        working-directory: application
+        run: |
+          mkdir -p data
+          result=0
+          python backend/latex_parser.py index --source ../chapters/pl --recursive --db data/alg_final.db --aliases config/ALIASY_PO_SCALENIACH.json --report data/alg_final_index.json || result=$?
+          test "$result" = 0 || test "$result" = 2
+      - name: Verify every outgoing ALG reading reference and incoming resolved ALG link
+        working-directory: application
+        run: |
+          python - <<'PY'
+          import json, sqlite3
+          from pathlib import Path
+          with sqlite3.connect("data/alg_final.db") as con:
+              rows = con.execute("SELECT source_document,target_label,status,target_document,target_entity FROM references_tex WHERE command='atlasref' AND (source_document LIKE 'ALG-%' OR target_document LIKE 'ALG-%' OR target_label LIKE 'ALG-%::%')").fetchall()
+              assert rows, "No ALG reading references indexed"
+              bad = [row for row in rows if row[2] not in ("external_resolved", "alias_resolved", "local_resolved") or not row[3] or row[4] is None]
+              report = dict(commit=__import__("os").environ["GITHUB_SHA"], occurrences=len(rows), alias_resolved=sum(row[2]=="alias_resolved" for row in rows), unresolved=bad)
+              Path("data/alg_final_resolver.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+              print(json.dumps(report,ensure_ascii=False))
+              assert not bad, bad
+          PY
+      - name: Run existing exact graph and historical alias regression
+        if: always()
+        working-directory: application
+        run: python -m unittest tests.test_algebraic_geometry_graph -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alg-final-resolver
+          path: |
+            application/data/alg_final_index.json
+            application/data/alg_final_resolver.json
+          if-no-files-found: warn
+  compile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        book: [algebraic_geometry, algebraic_geometry_volume_ii, algebraic_geometry_volume_iii]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow algebraic-geometry-final-acceptance --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - name: Compile canonical volume
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: ${{ matrix.book }}.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Verify PDF and final log
+        env:
+          BOOK: ${{ matrix.book }}
+        run: |
+          python3 - <<'PY'
+          import os,re
+          from pathlib import Path
+          p=Path("books/pl")/os.environ["BOOK"]
+          pdf=p.with_suffix(".pdf")
+          assert pdf.is_file() and pdf.stat().st_size>10000, pdf
+          s=p.with_suffix(".log").read_text(encoding="utf-8",errors="replace")
+          for pat in (r'LaTeX Warning: Reference .* undefined',r'LaTeX Warning: Citation .* undefined',r'There were undefined references',r'Rerun to get cross-references right',r'Label\(s\) may have changed',r'(?m)^! '):
+              assert not re.search(pat,s),(p,pat)
+          print(os.environ["GITHUB_SHA"],p,pdf.stat().st_size,"PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alg-final-${{ matrix.book }}
+          path: |
+            books/pl/${{ matrix.book }}.pdf
+            books/pl/${{ matrix.book }}.log
+          if-no-files-found: warn

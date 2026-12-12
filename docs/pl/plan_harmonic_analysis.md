@@ -1,0 +1,180 @@
+# Plan rozbudowy: Analiza harmoniczna (HA)
+
+Stan bazowy 29.11.2026 po podziale: 15 aktywnych, 10 nowych, 25 docelowo. Obecnie 25 aktywnych, 0 do aktywacji; HA07 i HA08: pełna kompilacja, integracja DT/HA i kontrola PDF PASS; globalna regresja aplikacji w toku; HA17 i HA19: kompilacja książek i CI aplikacji po aktywacji HA19 zaliczone (46287732605, 46287732475). [Pierwotny plan wspólny](../../catalog/distribution_theory_structure_plan.json); [manifest migracji](../../catalog/distribution_harmonic_split_plan.json).
+
+## Zasady
+
+Zachować etykiety, aliasy, dowody i istniejące źródła. Nie dublować DT, HA, AF, ME ani PDE. Dla aktywnych rozdziałów najpierw sprawdzić pokrycie. Nowe rozdziały aktywować dopiero po opracowaniu materiału. Każdy etap: szczegółowe dowody, notacja, terminologia, odsyłacze, rysunki, kompilacja, kontrola PDF i niezależny audyt kontrolny. Status istniejącego źródła nie oznacza pełnego audytu. Poniższe doprecyzowania zakresu to proponowane kryteria ukończenia wcześniej przyjętych tematów.
+
+## Rozdziały
+
+### Szeregi Fouriera
+
+#### HA-01 — Układy ortogonalne i współczynniki Fouriera
+
+**ISTNIEJE — sprawdzić i uzupełnić.** Dawny DT-24. [Źródło](../../chapters/pl/harmonic_analysis/01-uklady-ortogonalne-i-wspolczynniki-fouriera.tex).
+
+Klasyczna teoria szeregów Fouriera funkcji okresowych na R: okres 2π i dowolny okres 2L, postać rzeczywista i zespolona, wyprowadzenie wzorów na współczynniki, ortogonalność, przedłużenia okresowe, rozwinięcia sinusowe i cosinusowe funkcji zadanych na przedziale; przykłady obliczeniowe i rysunki.
+
+#### HA-02 — Jądro Dirichleta i zbieżność punktowa
+
+**AKTYWNY — dwa przebiegi stabilizacji kandydata i kontrola PDF PASS; regresja po aktywacji oczekuje.** Dawny planowany DT-25. [Źródło](../../chapters/pl/harmonic_analysis/02-jadro-dirichleta-i-zbieznosc-punktowa.tex). [Audyt](../../audits/harmonic_analysis/ha02_audyt_kontrolny_2026-11-29.md). CI: [pierwszy PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46308609995), [drugi PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46309378330).
+
+Jądro Dirichleta, wzór na sumy częściowe, klasyczne warunki Dirichleta i Diniego, wartości w punktach skoku, przykłady i rysunki.
+
+#### HA-03 — Jądra Fejéra i Poissona, metody sumowalności i Parseval
+
+**ISTNIEJE — sprawdzić i uzupełnić.** Dawny DT-26. [Źródło](../../chapters/pl/harmonic_analysis/03-jadra-fejera-i-poissona.tex).
+
+Jądra Fejéra i Poissona, metody Cesàro i Abela, aproksymacja jedności na okręgu, zupełność układu trygonometrycznego i tożsamość Parsevala.
+
+#### HA-04 — Zbieżność jednostajna, zjawisko Gibbsa i rozbieżność
+
+**ISTNIEJE — sprawdzić i uzupełnić.** Dawny DT-27. [Źródło](../../chapters/pl/harmonic_analysis/04-zbieznosc-jednostajna-i-punktowa.tex).
+
+Zbieżność jednostajna i bezwzględna, warunki wynikające z regularności funkcji, zjawisko Gibbsa z ilustracjami, kontrprzykłady rozbieżności.
+
+#### HA-05 — Sumowalność i zbieżność średnich w Lp
+
+**AKTYWNY — dwa przebiegi stabilizacji i kontrola PDF PASS; regresja po aktywacji oczekuje.** Dawny DT-28. [Źródło](../../chapters/pl/harmonic_analysis/05-sumowalnosc-i-zbieznosc-srednich.tex). [Audyt](../../audits/harmonic_analysis/ha05_audyt_kontrolny_2026-11-29.md). CI: [pierwszy PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46317045310), [drugi PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46317434472).
+
+Zbieżność średnich Fejéra i Poissona w Lp, rozróżnienie średnich i zwykłych sum częściowych; M. Riesz przez odsyłacz do HA15, sformułowanie i konsekwencje Carlesona–Hunta bez pełnego dowodu (dawny DT58).
+
+#### HA-06 — Wielowymiarowe szeregi Fouriera i dystrybucje okresowe
+
+**AKTYWNY — dwa przebiegi stabilizacji PASS.** Dawny DT-29. [Źródło](../../chapters/pl/harmonic_analysis/06-wielowymiarowe-szeregi-fouriera-i-dystrybucje-okresowe.tex).
+
+Szeregi Fouriera na torusie wielowymiarowym i dystrybucje okresowe, po uprzednim rozwinięciu klasycznej teorii jednowymiarowej.
+
+### Dyskretna analiza Fouriera
+
+#### HA-07 — Dyskretna transformacja Fouriera
+
+**AKTYWNY — dwa przebiegi stabilizacji, pełna kompilacja HA, integracja DT/HA i kontrola PDF po aktywacji PASS.** Dawny DT-30. [CI kandydata](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46323546219), [ponowna stabilizacja](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46368857249), [CI książki](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46368829330), [integracja](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46368829297). [Źródło](../../chapters/pl/harmonic_analysis/07-dyskretna-transformacja-fouriera.tex).
+
+DFT, odwrotność, ortogonalność, Parseval, splot dyskretny i cykliczny oraz twierdzenie o splocie; przykłady.
+
+#### HA-08 — Algorytmy szybkiej transformacji Fouriera
+
+**AKTYWNY — dwa przebiegi stabilizacji, pełna kompilacja HA, integracja DT/HA i kontrola PDF po aktywacji PASS.** Dawny DT-31. [CI kandydata](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46323546219), [ponowna stabilizacja](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46368857249), [CI książki](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46368829330), [integracja](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46368829297). [Źródło](../../chapters/pl/harmonic_analysis/08-algorytmy-szybkiej-transformacji-fouriera.tex).
+
+FFT Cooleya–Tukeya, złożoność, odwrotna FFT, kod; zwięźle próbkowanie, Shannon, aliasing i okna.
+
+### Całki osobliwe i klasyczna analiza harmoniczna
+
+#### HA-09 — Operator maksymalny Hardy'ego–Littlewooda
+
+**AKTYWNY — pierwszy audyt matematyczny z poprawkami zakończony; stabilizacja CI i kontrola PDF oczekują.** Dawny DT-41. [Raport](../../audits/harmonic_analysis/ha09_audyt_01_2026-11-30.md). [Źródło](../../chapters/pl/harmonic_analysis/09-operator-maksymalny.tex).
+
+Kontrola twierdzeń pokryciowych, słabego typu (1,1), silnego typu (p,p), różniczkowania całek i aproksymacji.
+
+#### HA-10 — Interpolacja rzeczywista i twierdzenie Marcinkiewicza
+
+**ISTNIEJE — sprawdzić i uzupełnić.** Dawny DT-42. [Źródło](../../chapters/pl/harmonic_analysis/10-interpolacja-rzeczywista.tex).
+
+Po wydzieleniu materiału do HA19: podstawowa interpolacja, funkcje rozkładu, diagonalne twierdzenie Marcinkiewicza i lemat CZ. Dwa czyste przebiegi wspólnego kandydata, audyt kontrolny i regresje po aktywacji PASS.
+
+#### HA-11 — Wartości główne, jądra całek osobliwych i mnożniki L2
+
+**ISTNIEJE — sprawdzić i uzupełnić.** Dawny DT-43. [Źródło](../../chapters/pl/harmonic_analysis/11-wartosci-glowne-i-mnozniki-l2.tex).
+
+Kontrola wartości głównych, jąder i mnożników L2; nie powielać HA12–16.
+
+#### HA-12 — Transformacja Hilberta
+
+**ISTNIEJE — rozwinięty, kontrola do potwierdzenia.** Dawny DT-44. [Źródło](../../chapters/pl/harmonic_analysis/12-transformacja-hilberta.tex).
+
+Kontrola istniejącej teorii Hilberta, Poissona, H2 i wersji okresowej; M. Riesz i przypadki końcowe w HA15/21.
+
+#### HA-13 — Transformaty Riesza
+
+**ISTNIEJE — rozwinięty, kontrola do potwierdzenia.** Dawny DT-45. [Źródło](../../chapters/pl/harmonic_analysis/13-transformaty-riesza.tex).
+
+Kontrola transformat Riesza w L2, projekcji Helmholtza i Stokesa; teoria Lp i końcowa w HA15/21.
+
+#### HA-14 — Rozkład i teoria Calderóna–Zygmunda
+
+**ISTNIEJE — audyt rozpoczętej rozbudowy zakończony.** Dawny DT-46. [Źródło](../../chapters/pl/harmonic_analysis/14-rozklad-i-teoria-calderona-zygmunda.tex).
+
+Istniejąca rozbudowa i audyt rozkładu CZ, warunku Hörmandera, typów słabych i mocnych oraz przedłużenia L1 zakończone przed podziałem.
+
+#### HA-15 — Maksymalne obcięcia i zbieżność wartości głównych
+
+**ISTNIEJE — audyt rozpoczętej rozbudowy zakończony.** Dawny DT-47. [Źródło](../../chapters/pl/harmonic_analysis/15-maksymalne-obciecia-i-zbieznosc.tex).
+
+Maksymalne obcięcia, Cotlar, zbieżność wartości głównych, M. Riesz i rachunek Lp Riesza; kontrola po migracji.
+
+#### HA-16 — Mnożniki Fouriera i twierdzenie Michlina–Hörmandera
+
+**ISTNIEJE — audyt rozpoczętej rozbudowy zakończony.** Dawny DT-48. [Źródło](../../chapters/pl/harmonic_analysis/16-mnozniki-fouriera-michlin-hormander.tex).
+
+Michlin–Hörmander, kryterium dyadyczne, zastosowania eliptyczne, ciepło i resolwenta; kontrola po migracji.
+
+#### HA-17 — Potencjały Riesza i twierdzenie Hardy'ego–Littlewooda–Sobolewa
+
+**AKTYWNY — dwa przebiegi stabilizacji i audyt kontrolny zakończone; CI książek PASS; regresje aplikacji wymagają ponowienia po korekcie prefiksu PDE-10.** Dawny DT-49. [Źródło](../../chapters/pl/harmonic_analysis/17-potencjaly-riesza-i-hls.tex). [Audyt kontrolny](../../audits/harmonic_analysis/ha17_audyt_kontrolny_2026-11-29.md). CI kandydata: [pierwszy PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46281957642), [drugi PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46282475502). PDF kandydata 166 stron; kontrola wizualna HA17 zaliczona. CI książek po aktywacji 46283035583 PASS. CI aplikacji 46283035696 wykrył błędny prefiks RRC-10; poprawka `d2251ee` na PDE-10, ponowne CI książek 46283745142 PASS, CI aplikacji 46283745231 niepotwierdzone odrębnie; późniejsze CI 46287732475 PASS.
+
+Jądro Riesza, transformata, skalowanie, HLS z dowodem (np. oszacowanie Hedberga), słaby typ dla p=1, warunki wykładników i zastosowania do Sobolewa; bez ostrych stałych.
+
+#### HA-18 — Potencjały Bessela, przestrzenie Sobolewa i zasada nieoznaczoności
+
+**ISTNIEJE — rozwinięty, kontrola do potwierdzenia.** Dawny DT-50. [Źródło](../../chapters/pl/harmonic_analysis/18-potencjaly-bessela-sobolew-i-nieoznaczonosc.tex).
+
+Istniejące potencjały Bessela, Sobolew, zanurzenia, dualność i nieoznaczoność; kontrola braków i PDF, bez powielania PDE.
+
+#### HA-19 — Przestrzenie Lorentza i przestrzenie interpolacyjne
+
+**AKTYWNY — dwa czyste przebiegi, audyt kontrolny i regresje po aktywacji PASS.** Dawny DT-51. [Źródło](../../chapters/pl/harmonic_analysis/19-przestrzenie-lorentza-i-interpolacyjne.tex). [Raport audytu kontrolnego](../../audits/harmonic_analysis/ha10_ha19_audyt_kontrolny_2026-11-29.md). [Mapa relokacji](../../catalog/ha19_relocation_draft.json). Zachowano 28 etykiet przeniesionych, 6 pozostałych w HA10 oraz nową etykietę sekcji. [CI 1 PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46286346220), [CI 2 PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46286746828). Kontrola wizualna 18 stron według raportu stabilizacji; drugi przebieg: 661 rozdziałów, 1063 poprawne odsyłacze czytelnicze, 8 testów migracji.
+
+Funkcja rozkładu, przestawienie malejące, L^{p,q}, relacje z Lp i słabym Lp, zanurzenia, nierówności i interpolacja metodą K.
+
+### Zaawansowana analiza harmoniczna
+
+#### HA-20 — Przestrzenie Hardy'ego
+
+**ISTNIEJE — audyt rozpoczętej rozbudowy zakończony.** Dawny DT-52. [Źródło](../../chapters/pl/harmonic_analysis/20-przestrzenie-hardyego.tex).
+
+Atomy, funkcje maksymalne Poissona, Riesz, Whitney, równoważne charakterystyki H1; audyt merytoryczny zakończony.
+
+#### HA-21 — Przestrzeń BMO i sprzężenie z H1
+
+**ISTNIEJE — audyt rozpoczętej rozbudowy zakończony.** Dawny DT-53. [Źródło](../../chapters/pl/harmonic_analysis/21-bmo-i-dualnosc.tex).
+
+BMO modulo stałe, John–Nirenberg, sprzężenie z H1, przypadki końcowe Hilberta/Riesza; audyt merytoryczny zakończony.
+
+#### HA-22 — Wagi Muckenhoupta i ważone przestrzenie Lp
+
+**AKTYWNY — dwa czyste przebiegi, audyt kontrolny i regresje po aktywacji PASS.** Dawny DT-54. [Źródło](../../chapters/pl/harmonic_analysis/22-wagi-muckenhoupta.tex), 1684 wiersze, 23 etykiety. Opracowano klasy A1/Ap, wagi potęgowe, ważone oszacowania maksymalne, odwrotną nierówność Höldera, potęgową kontrolę podzbiorów A∞, otwartość skali Ap, funkcję maksymalną ostrą, dobre lambda, ważoną nierówność Feffermana–Steina oraz ważone oszacowania CZ i transformat Hilberta/Riesza. Dowód CZ zawiera niezależną kontrolę obciętych całek i wspólną aproksymację w L2 i Lp(w). Zakres planowanego podstawowego materiału opracowany; [Audyt 01](../../audits/harmonic_analysis/ha22_audyt_01_wagi_maksymalne_2026-11-29.md) definicji, klas wag, wag potęgowych i maksymalnych zakończony z poprawkami (pierwsze 684 wiersze). [Audyt 02](../../audits/harmonic_analysis/ha22_audyt_02_Ainfty_2026-11-29.md) odwrotnej nierówności Höldera, A-infty i otwartości Ap zakończony z poprawkami. [Audyt 03](../../audits/harmonic_analysis/ha22_audyt_03_CZ_2026-11-29.md) dobrego lambda, Feffermana–Steina i CZ zakończony z poprawkami. Pierwszy audyt matematyczny całego HA22 zakończony. [Stabilizacja](../../audits/harmonic_analysis/ha22_stabilizacja_01_2026-11-29.md): [CI 1 PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46291415255), [CI 2 PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46291779761), [audyt kontrolny](../../audits/harmonic_analysis/ha22_audyt_kontrolny_2026-11-29.md). Kompilacja książek 46292342924 PASS. CI aplikacji 46292342920 anulowane, późniejszy przebieg 46292380815 PASS na identycznym aktywnym blobie HA22.
+
+Wagi A_p, A_1 i potrzebny zakres A_infty, przykłady, ważona nierówność maksymalna i podstawowe ważone oszacowania CZ; bez ostrych zależności od charakterystyk.
+
+#### HA-23 — Teoria Littlewooda–Paleya
+
+**AKTYWNY — dwa czyste przebiegi i audyt kontrolny; regresje po aktywacji oczekują.** Dawny DT-55. [Źródło](../../chapters/pl/harmonic_analysis/23-teoria-littlewooda-paleya.tex), 1882 wiersze, 21 etykiet. Rozkłady jednorodny i niejednorodny, jądra, rekonstrukcja w Lp, różnica na końcu p=1, funkcje kwadratowe, pełne oszacowania L2 i nierówności Chinczyna dla niezależnych znaków. Wykorzystano istniejącą konstrukcję rozkładu jedności w HA16, bez powielania. Dodano jednostajne oszacowania mnożników z losowymi znakami przez twierdzenie Michlina, obustronne nierówności Littlewooda–Paleya dla obu rozkładów i 1<p<∞, bloki pomocnicze, oszacowanie ogona oraz bezwarunkową rekonstrukcję z ograniczonymi współczynnikami. Dodano mnożniki o ograniczonych współczynnikach skali, przykład wyboru pasm, niejednorodną rekonstrukcję na S', skalę Bessela H^{s,p} dla wszystkich rzeczywistych s i 1<p<∞, jej pełną charakteryzację przez ważone funkcje kwadratowe, opis H^s i W^{m,2} oraz przejście do HA24. Zakres planowanego podstawowego materiału opracowany. [Audyt 01](../../audits/harmonic_analysis/ha23_audyt_01_rozklady_randomizacja_2026-11-29.md) rozkładów, rekonstrukcji, L2 i nierówności Chinczyna zakończony z poprawkami. [Audyt 02](../../audits/harmonic_analysis/ha23_audyt_02_nierownosci_2026-11-29.md) głównych nierówności dla 1<p<∞ i rekonstrukcji bezwarunkowej zakończony z poprawkami. [Audyt 03](../../audits/harmonic_analysis/ha23_audyt_03_bessel_2026-11-29.md) mnożników, dystrybucji temperowanych i przestrzeni Bessela zakończony z poprawkami. Pierwszy audyt całego rozdziału zakończony. [CI kandydata 46297567468](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46297567468): preflight 21 etykiet, odsyłacze lokalne i 33 importy DT, tymczasowa aktywacja oraz globalny indeks/graf — PASS; kompilacja i diagnostyka PASS. [Stabilizacja](../../audits/harmonic_analysis/ha23_stabilizacja_01_2026-11-29.md) i kontrola wizualna PASS. [Drugi CI 46298245139](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46298245139) PASS, identyczny blob. [Audyt kontrolny](../../audits/harmonic_analysis/ha23_audyt_kontrolny_2026-11-29.md). Aplikacyjne regresje po aktywacji HA23: 46299683793, oba zadania PASS, potwierdzono identyczny blob HA23 na rewizji 51e37808732817303aa24062235ca6f21862d9e3. Dwa przebiegi HA24 zawierają aktywny HA23 i potwierdzają kompilację oraz graf; odrębny przebieg pełnego kanonicznego skryptu pozostaje do potwierdzenia.
+
+Rozkład dyadyczny, funkcje kwadratowe, nierówności Littlewooda–Paleya dla 1<p<∞, rekonstrukcja i zastosowania do mnożników i Sobolewa.
+
+#### HA-24 — Przestrzenie Besowa i Triebel–Lizorkina
+
+**AKTYWNY — dwa czyste przebiegi na identycznym blobie, dwa odczyty i kontrola PDF; regresje po aktywacji oczekują.** Dawny DT-56. [Źródło](../../chapters/pl/harmonic_analysis/24-przestrzenie-besowa-i-triebel-lizorkina.tex), 2666 wierszy, 31 etykiet. Ustalono zakres normowany: B dla 1≤p,q≤∞, F dla 1<p<∞ i 1<q≤∞. Normy mieszane, definicje, przekątna B=F, szybki zanik bloków testu, ciągłe włożenie w S', zupełność i relacja F^{s}_{p,2}=H^{s,p}. Udowodniono oszacowanie maksymalne z dowolną nieujemną lokalnie całkowalną gęstością oraz wektorową nierówność Feffermana–Steina w całym przyjętym zakresie F (1<p<∞, 1<q≤∞), rozdzielając q<p, q=p, p<q<∞ i q=∞. Dodano definicję dopuszczalnego rozkładu, kontrolę nakładania nośników (w tym indeksu zero), jednostajne oszacowania jąder i zgodność realizacji na L∞, pełne dowody niezależności obu norm oraz przykład przesunięcia skali. Dodano porównania norm mieszanych, zmianę wykładników sumowania i gładkości, nierówność Bernsteina oraz zanurzenia Sobolewa w skalach B i F (w F również na krytycznej prostej bez relacji q0,q1 przy p0<p1), z wnioskami dla skali Bessela. Dodano charakterystykę Höldera–Zygmunda przez różnice dowolnego całkowitego rzędu m>s>0, konstrukcję gładkich reprezentantów bloków, identyfikację z C_b^{k,α} dla niecałkowitego s=k+α i zanurzenia Höldera–Zygmunda. Rozpisano odwrotne oszacowania w przykładzie przesunięcia skali oraz dodano obliczenia norm mieszanych dla rozłącznych i pokrywających się nośników, modulowanego pakietu częstotliwości, kontrprzykład lacunarny dla każdego całkowitego k≥1. Zakres planowanego materiału opracowany. [Audyt 01](../../audits/harmonic_analysis/ha24_audyt_01_definicje_maksymalna_2026-11-29.md): pierwsze cztery podsekcje, 7 dowodów, 2 definicje i obliczenia w tekście, poprawki zakończone; [Audyt 02](../../audits/harmonic_analysis/ha24_audyt_02_rozklady_zanurzenia_2026-11-29.md): niezależność rozkładu, normy mieszane, Bernstein, zanurzenia Sobolewa, 10 dowodów i przykład przesunięcia skali, poprawki zakończone. [Audyt 03](../../audits/harmonic_analysis/ha24_audyt_03_holder_zygmund_2026-11-29.md): Hölder–Zygmund, 4 dowody, 2 definicje, uwaga i trzy końcowe przykłady; poprawki zakończone. Pierwszy audyt całego rozdziału (21 dowodów, 5 definicji, 4 przykłady) zakończony. [Pierwszy przebieg stabilizacji CI 46303789560](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46303789560) PASS 14/14 na blobie 94bc3796505b81bf5a0539d8f46f70731759fc3f. [Odrębny odczyt przykładów](../../audits/harmonic_analysis/ha24_audyt_przykladow_kontrolny_2026-11-29.md): 4/4 i tekst ciągły; dwa doprecyzowania wprowadzone, [raport](../../audits/harmonic_analysis/ha24_audyt_przykladow_poprawki_2026-11-29.md). Aktualny blob cf7baee8bc5a0f317e4a38bbfd83c920a82ceb62; [ponowna stabilizacja 46304837433](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46304837433) PASS 14/14. [Audyt kontrolny 02 i PDF](../../audits/harmonic_analysis/ha24_audyt_kontrolny_02_2026-11-29.md): drugi odczyt 21/21 dowodów, 5/5 definicji, 4/4 przykładów; PDF 228 stron, obejrzano 177–202, bez widocznych usterek. Drugi czysty przebieg na aktualnym blobie PASS 14/14; aktywacja bez zmiany treści i aktualizacja rejestrów szczegółowości oraz E3. Pozostały regresje po aktywacji. [Drugi przebieg](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/46305443188).
+
+Niejednorodne przestrzenie Besowa i Triebel–Lizorkina, niezależność rozkładu w ustalonym zakresie, relacje z Sobolewem i Hölderem, podstawowe zanurzenia; bez pełnej teorii granicznej.
+
+#### HA-25 — Analiza harmoniczna na grupach lokalnie zwartych i dualność Pontriagina
+
+**ISTNIEJE — rozwinięty, kontrola do potwierdzenia.** Dawny DT-57. [Źródło](../../chapters/pl/harmonic_analysis/25-splot-na-grupach.tex).
+
+Kontrola istniejącej analizy na grupach lokalnie zwartych: Haar (ME), splot, reprezentacja regularna, Fourier na grupach abelowych, Bochner, Plancherel, Pontriagin; bez osobnego kursu reprezentacji.
+
+## Kolejność
+
+1. HA17 — aktywowany; późniejsze CI książek i aplikacji PASS.
+2. HA19 — aktywowany; CI książek i aplikacji PASS.
+3. HA22 — aktywowany, regresje po aktywacji PASS.
+4. HA23 — aktywowany, regresje po aktywacji do potwierdzenia; HA24 — rozpoczęty.
+5. HA01–08 — wszystkie aktywne; HA07 i HA08 po stabilizacji i kontroli PDF PASS; wcześniejsze rozdziały sprawdzać według zapisanych audytów.
+6. Kontrola istniejących HA09–16, HA18, HA20–21 i HA25; nie powtarzać wykonanej rozbudowy.
+
+## Uzgodnione ograniczenia
+
+Dawny DT32 w HA07; DT33–34 w HA08; DT58 w HA05 (Carleson–Hunt bez pełnego dowodu, M. Riesz w HA15). Transformacja Z (dawny DT40) odłożona. Bez samodzielnego kursu przetwarzania sygnałów i teorii reprezentacji. Miara Haara pozostaje w ME.

@@ -1,0 +1,20 @@
+# AL-17 — sceptyczny odbiór teorii i przykładu Perrona
+
+Data: 2026-12-07. Blob 9a4e07619eda64faff518ce4a0813e0aefd56146. Odrębny odczyt po dwóch stabilizacjach. Zakres: wyłącznie sekcje 17.8–17.9. Bez zmian TeX.
+
+## Próby zakwestionowania teorii
+
+1. Nieujemność nie oznacza dodatniej określoności; definicja odnosi się do elementów w ustalonej bazie standardowej. Test na e_j działa także dla zerowych kolumn i dla wymiaru 1. Oszacowanie spektralne nie wymaga symetrii ani odwracalności. Maksymalny iloraz |z_j|/u_j jest dodatni nawet przy zerowych współrzędnych z; dowód dopuszcza zespolone wartości własne i lambda=0.
+2. Potencjalny brak osiągania minimum na otwartym sympleksie: wykluczony przez jednostajne oszacowanie (Ax)_i>=m>0. Dla dowolnego ciągu minimalizującego można odrzucić początkowe wyrazy i ograniczyć f przez M+1; wtedy każda współrzędna jest >=m/(M+1). Granica podciągu pozostaje w S, a ciągłość daje minimum. To niezależnie potwierdza argument podpoziomicy. Nie potrzeba twierdzenia Brouwera.
+3. Próba dopuszczenia minimum z nierównymi ilorazami: d=ru-Au>=0, d!=0 implikuje Ad>0. Normalizacja Au ma dodatni mianownik i zachowuje ilorazy; każda z skończenie wielu nierówności jest ścisła, więc ich maksimum jest <r. Nie ma luki między nierównością współrzędną a równaniem własnym. Dodatniość minimum i identyfikacja z promieniem spektralnym nie używają jeszcze późniejszych części twierdzenia.
+4. Próba dopuszczenia innej wartości własnej na okręgu spektralnym: w indeksie maksymalnego |z_i|/u_i oba ograniczenia muszą być równościami. Ścisła dodatniość każdego a_ij wymusza |z_j|=c u_j>0 dla wszystkich j, następnie wspólną fazę. Niezależnie, dla liczb w_j=a_ij z_j, równość trójkąta daje sumę po parach |w_j||w_k|-Re(w_j conjugate(w_k)) równą zero; każdy składnik jest nieujemny, więc każda para ma identyczną fazę. Stąd z jest wielokrotnością u i lambda=r. Nie założono, że macierz ma bazę własną.
+5. Próba zakwestionowania prostoty algebraicznej mimo jednowymiarowej przestrzeni własnej: v^T u>0, więc Cu i ker(v^T) są rozłączne poza zerem i rozpinają C^n. Oba składniki niezmiennicze; drugi nie posiada r jako wartości własnej, gdyż wszystkie wektory własne dla r leżą w pierwszym. Rozkład wielomianu charakterystycznego na czynniki daje krotność dokładnie jeden, także gdy pozostałe wartości własne mają bloki niediagonalizowalne. Przypadek n=1 uwzględniony.
+6. Próba podważenia dolnej granicy ilorazowej: v^T Ax=r v^T x, a każda waga v_i x_i/(v^T x)>0 i suma wag równa 1. Zatem nie wolno wyciągnąć mocniejszej granicy dla dowolnych wektorów z zerowymi współrzędnymi; źródło tego nie robi. Jednoznaczność dotyczy dodatnich prawych wektorów własnych, nie wymaga normalizacji v^T u=1. Żadne z twierdzeń nie zostało rozszerzone na wszystkie macierze nieujemne bez hipotez.
+
+## Sceptyczny odbiór przykładu (1/1)
+
+Wykorzystano czystą kontrolę rachunkową z raportu 2026-12-07-AL-17-perron-repair-01.md, na identycznym blobie. Nie powtarzano rachunków. Sprawdzono cel każdego fragmentu: macierz ściśle dodatnia demonstruje wartość dominującą, oba wektory własne i granice ilorazowe; macierz zamiany współrzędnych obala ścisłą dominację po osłabieniu hipotezy, a macierz jednostkowa obala prostotę. Przykład nie twierdzi, że nieujemność zawsze wyklucza prostotę lub dominację; kontrprzykłady logicznie wystarczają do wykazania braku ogólnej implikacji. Rozróżnienie dodatniości współrzędnej i określoności w 17.8 pozostaje poprawne. Nie wykryto nowej wątpliwości rachunkowej.
+
+## Wynik
+
+Teoria 2/2 sekcje i 2/2 dowody, procedura 2+1 zakończona PASS. Przykład 1/1, procedura 1+1 zakończona PASS. Pięć uprzednio zapisanych blobów zależności zgodnych z bieżącym drzewem. 29 lokalnych etykiet unikalnych, 2 nowych odsyłaczy rozwiązywalnych lokalnie. Bez ponawiania dawnego zakresu 7 sekcji / 10 dowodów / 3 przykładów. CI AL/TS 47861460138 PASS na źródle; pełny resolver, wizualny odbiór PDF i formalne DG-01/E3 pozostają otwarte. Globalna bramka z tego commitu miała usterki ALG-24, nie AL-17.

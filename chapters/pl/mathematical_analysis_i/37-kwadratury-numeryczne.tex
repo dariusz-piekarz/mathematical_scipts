@@ -1,0 +1,196 @@
+\chapter{Kwadratury numeryczne}
+\label{ma1:ch:numerical-quadrature}
+
+Kwadratura numeryczna zastępuje całkę skończoną sumą wartości funkcji z odpowiednimi wagami. Rozróżniamy błąd metody w arytmetyce dokładnej, błąd danych i błąd obliczeń zmiennoprzecinkowych. O ile nie wskazano inaczej, ustalamy $a,b\in\R$ z $a<b$ i rzeczywistą funkcję $f:[a,b]\to\R$ całkowalną w sensie Riemanna. Dla $n\in\N_+$ przyjmujemy $h=(b-a)/n>0$ i $x_j=a+jh$ dla $j=0,\ldots,n$. Oznaczamy $I(f)=I_{[a,b]}(f)=\int_a^b f(x)\,\dd x$; dla innego przedziału $[u,v]$ zapis $I_{[u,v]}(f)$ oznacza całkę ograniczenia funkcji do tego przedziału. Zapis $C^r([a,b])$, $r\in\N_0$, stosujemy zgodnie z konwencją pochodnych ciągle przedłużonych do końców z rozdziału \ref{ma1:ch:higher-derivatives}.
+
+\section{Prostokąty i punkty środkowe}
+\begin{definicja}
+\label{ma1:def:quadrature}
+Kwadraturą na $[a,b]$ nazywamy funkcjonał liniowy na przestrzeni rzeczywistych funkcji całkowalnych w sensie Riemanna na $[a,b]$, określony wzorem $Q(f)=\sum_{j=1}^m w_j f(\xi_j)$, gdzie $m\in\N_+$, $\xi_j\in[a,b]$ i $w_j\in\R$ dla $j=1,\ldots,m$. Funkcjonał działa na funkcjach punktowych, nie na klasach równości prawie wszędzie. Dla $k\in\N_0$ jest dokładny dla wielomianów stopnia co najwyżej $k$, jeśli $Q(p)=I(p)$ dla każdego ograniczenia do $[a,b]$ wielomianu $p\in\R[X]$ stopnia co najwyżej $k$, w tym wielomianu zerowego.
+\end{definicja}
+Dla podziału równomiernego z $n\in\N_+$ podprzedziałami i krokiem $h=(b-a)/n$ definiujemy wartości kwadratur (dla ustalonej funkcji $f$ piszemy $L_n=L_n(f)$, $R_n=R_n(f)$, $M_n=M_n(f)$):
+\[
+ L_n=h\sum_{j=0}^{n-1} f(x_j),\quad
+ R_n=h\sum_{j=1}^n f(x_j),\quad
+ M_n=h\sum_{j=1}^n f((x_{j-1}+x_j)/2).
+\]
+Są to sumy Riemanna ze znacznikami odpowiednio w lewych końcach, prawych końcach i środkach komórek podziału. Ponieważ średnica podziału $h=(b-a)/n\to0$ przy $n\to\infty$, z twierdzenia \ref{ma1:thm:riemann-darboux-equivalence} wszystkie trzy sumy dążą do $I(f)$ dla każdej funkcji całkowalnej w sensie Riemanna.
+\begin{twierdzenie}
+\label{ma1:thm:rectangle-error}
+Jeśli $f:[a,b]\to\R$ jest klasy $C^1([a,b])$, to dla każdego $n\in\N_+$
+\[
+ |I(f)-L_n|,\ |I(f)-R_n|\le \frac{(b-a)h}{2}\max_{x\in[a,b]}|f'(x)|.
+\]
+Jeśli $f$ jest klasy $C^2([a,b])$, to dla każdego $n\in\N_+$
+\[
+ |I(f)-M_n|\le\frac{(b-a)h^2}{24}\max_{x\in[a,b]}|f''(x)|.
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech $K=\max_{x\in[a,b]}|f'(x)|$. Ustalmy $j\in\{1,\ldots,n\}$ i $u=x_{j-1}$. Dla każdego $x\in[u,u+h]$ twierdzenie Lagrange'a \ref{ma1:thm:lagrange} daje $|f(x)-f(u)|\le K(x-u)$ (dla $x=u$ nierówność jest oczywista). Całkując po $[u,u+h]$, otrzymujemy $|\int_u^{u+h}f(x)\,\dd x-hf(u)|\le K h^2/2$. Dla prawego końca używamy $|f(x)-f(u+h)|\le K(u+h-x)$ i tego samego oszacowania. Sumowanie modułów lokalnych błędów po $n$ komórkach oraz $nh=b-a$ dają pierwszą tezę.
+
+Przy $f\in C^2([a,b])$ połóżmy $K_2=\max_{x\in[a,b]}|f''(x)|$ i na tej samej komórce $m=u+h/2$. Twierdzenie Taylora z resztą Lagrange'a (\ref{ma1:thm:taylor-remainders} i \ref{ma1:cor:taylor-error-bound}) daje dla $x\in[u,u+h]$ oszacowanie $|f(x)-f(m)-f'(m)(x-m)|\le K_2(x-m)^2/2$, również dla $x=m$, gdy obie strony są zerowe. Całka składnika liniowego po komórce wynosi zero. Podstawiając $t=x-m$, mamy $\int_{-h/2}^{h/2}t^2\,\dd t=h^3/12$. Stąd $|\int_u^{u+h}f(x)\,\dd x-hf(m)|\le K_2h^3/24$. Sumujemy po wszystkich komórkach i korzystamy z $nh=b-a$.
+\end{proof}
+
+\section{Metoda trapezów}
+\begin{definicja}
+\label{ma1:def:trapezoid}
+Dla $n\in\N_+$ złożona kwadratura trapezów ma wartość $T_n=T_n(f)$ postaci (dla $n=1$ pusta suma wynosi zero)
+\[
+ T_n=h\left(\frac{f(a)+f(b)}2+\sum_{j=1}^{n-1}f(x_j)\right).
+\]
+\end{definicja}
+Porównanie współczynników wartości w węzłach daje $T_n=(L_n+R_n)/2$ w arytmetyce dokładnej. Stąd $T_n(f)\to I(f)$ przy $n\to\infty$ dla każdej funkcji całkowalnej w sensie Riemanna na $[a,b]$.
+\begin{twierdzenie}
+\label{ma1:thm:trapezoid-error}
+Dla $f:[a,b]\to\R$ klasy $C^2([a,b])$ i $n\in\N_+$ mamy
+\[
+ |I(f)-T_n|\le\frac{(b-a)h^2}{12}\max_{x\in[a,b]}|f''(x)|.
+\]
+Jeśli $f''(x)\ge0$ dla wszystkich $x\in(a,b)$, to $M_n\le I(f)\le T_n$; jeśli $f''(x)\le0$ dla wszystkich $x\in(a,b)$, nierówności są odwrócone.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $j\in\{1,\ldots,n\}$, $u=x_{j-1}$, $v=x_j$, więc $v-u=h$. Na $[u,v]$ określamy $w:[u,v]\to\R$, $w(x)=(x-u)(v-x)/2\ge0$. Mamy $w(u)=w(v)=0$, $w'(u)=h/2$, $w'(v)=-h/2$, $w''(x)=-1$. Dwukrotne całkowanie przez części (twierdzenie \ref{ma1:thm:integration-by-parts} i podstawowe twierdzenie rachunku całkowego dla funkcji klasy $C^1$ na przedziale zwartym) daje
+\[
+ \int_u^v w(x)f''(x)\,\dd x=[wf']_u^v-[w'f]_u^v+\int_u^v w''(x)f(x)\,\dd x.
+\]
+Po wstawieniu wartości brzegowych otrzymujemy
+\[
+ \int_u^v w(x)f''(x)\,\dd x
+ =\frac h2(f(u)+f(v))-\int_u^v f(x)\,\dd x.
+\]
+Ponieważ $w\ge0$ oraz $\int_u^v w(x)\,\dd x=\frac12\int_0^h t(h-t)\,\dd t=h^3/12$, moduł lokalnego błędu nie przekracza $h^3\max_{x\in[a,b]}|f''(x)|/12$. Sumowanie daje oszacowanie i przy $f''\ge0$ znak $I(f)\le T_n$. Dla punktu środkowego $m=(u+v)/2$ przy $f''\ge0$ wypukłość $f$ na $(a,b)$ z twierdzenia \ref{ma1:thm:convex-second-derivative}, rozszerzona na $[a,b]$ przez ciągłość, daje $f(m)\le(f(m-t)+f(m+t))/2$ dla $t\in[0,h/2]$. Całkując tę nierówność względem $t$ na $[0,h/2]$ i stosując podstawienia $x=m-t$ oraz $x=m+t$, otrzymujemy $hf(m)\le\int_u^v f(x)\,\dd x$. Sumowanie po komórkach daje $M_n\le I(f)$. Przy $f''\le0$ stosujemy oba wyniki do $-f$.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=3cm,>=Stealth]
+ \draw[->] (-.08,0)--(1.15,0) node[right] {$x$};
+ \draw[->] (0,-.08)--(0,1.15) node[above] {$y$};
+ \fill[blue!12] (0,0)--(.5,.25)--(1,1)--(1,0)--cycle;
+ \draw[blue!70!black,thick] (0,0)--(.5,.25)--(1,1);
+ \draw[teal!70!black,thick,domain=0:1,samples=70] plot (\x,{\x*\x});
+ \draw[dashed] (.5,0)--(.5,.25);
+ \node[blue!70!black,above left] at (.77,.7) {sieczne};
+ \node[teal!70!black,right] at (.72,.5) {$y=x^2$};
+ \node[below] at (.5,0) {$1/2$};
+ \node[below] at (1,0) {$1$};
+\end{tikzpicture}
+
+\small Rysunek: dla funkcji wypukłej łamana interpolacyjna leży nad wykresem. Pole pod łamaną jest sumą pól trapezów.
+\end{center}
+
+\section{Kwadratura Simpsona}
+\begin{twierdzenie}
+\label{ma1:thm:simpson}
+Niech $n\in\N_+$ będzie parzyste. Złożona kwadratura Simpsona ma wartość $S_n=S_n(f)$ postaci (suma wewnętrznych węzłów parzystych dla $n=2$ jest pusta)
+\[
+ S_n=\frac h3\left(f(x_0)+f(x_n)
+ +4\sum_{j=1}^{n/2} f(x_{2j-1})
+ +2\sum_{j=1}^{n/2-1} f(x_{2j})\right).
+\]
+Jest dokładna dla wielomianów stopnia co najwyżej $3$. Jeśli $f:[a,b]\to\R$ jest klasy $C^4([a,b])$, to
+\[
+ |I(f)-S_n|\le\frac{(b-a)h^4}{180}\max_{x\in[a,b]}|f^{(4)}(x)|.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla $j=1,\ldots,n/2$ ustalamy blok $[x_{2j-2},x_{2j}]=[m-h,m+h]$, gdzie $m=x_{2j-1}$. Lokalna kwadratura na tym bloku ma wartość $Q_{[m-h,m+h]}(f)=h(f(m-h)+4f(m)+f(m+h))/3$. W zmiennej $t=x-m\in[-h,h]$ sprawdzamy bazę $1,t,t^2,t^3$: dla funkcji stałej $1$ całka i kwadratura wynoszą $2h$, dla nieparzystych $t,t^3$ obie są zerowe, a dla $t^2$ obie wynoszą $2h^3/3$. Liniowość daje dokładność na każdym bloku dla wielomianów stopnia co najwyżej $3$, a sumowanie daje dokładność złożonej kwadratury.
+
+Dla $f\in C^4([a,b])$, aby wyprowadzić stałą błędu, określamy $K:[-h,h]\to[0,+\infty)$ wzorem
+\[
+ K(t)=
+ \begin{cases}
+ (h+t)^3(h-3t)/72,&-h\le t\le0,\\
+ (h-t)^3(h+3t)/72,&0\le t\le h.
+ \end{cases}
+\]
+Funkcja $K$ jest nieujemna, gdyż czynniki na obu połówkach są nieujemne. Na dodatniej połowie
+\[
+ K(t)=h^4/72-h^2t^2/12+ht^3/9-t^4/24.
+\]
+Stąd na $(0,h)$ mamy $K'(t)=-h^2t/6+ht^2/3-t^3/6$, $K''(t)=-h^2/6+2ht/3-t^2/2$, $K'''(t)=2h/3-t$. Na $(-h,0)$ korzystamy z parzystości $K$ (pochodne nieparzystego rzędu zmieniają znak). Na wnętrzach obu połówek $K^{(4)}(t)=-1$; w punktach $\pm h$ wartości $K,K',K''$ znikają, zaś $K'''(-h)=h/3$, $K'''(h)=-h/3$ w sensie przedłużeń z wnętrza. W zerze wartości i granice pierwszych dwóch pochodnych obu wielomianów są zgodne, więc $K$ jest klasy $C^2([-h,h])$, ale $K'''(0^-)=-2h/3$, $K'''(0^+)=2h/3$. Określamy $G:[-h,h]\to\R$, $G(t)=f(m+t)$, klasy $C^4$. Dla $[\alpha,\beta]=[-h,0]$ albo $[0,h]$ czterokrotne całkowanie przez części na odpowiedniej połówce (wartości $K'''$ na końcach pochodzą z jej wielomianu) daje
+\[
+ \int_\alpha^\beta K(t)G^{(4)}(t)\,\dd t
+ =[KG'''-K'G''+K''G'-K'''G]_\alpha^\beta
+ +\int_\alpha^\beta K^{(4)}(t)G(t)\,\dd t.
+\]
+Dodając obie tożsamości i wstawiając obliczone wartości brzegowe, otrzymujemy
+\[
+ \int_{-h}^h K(t)f^{(4)}(m+t)\,\dd t
+ =\frac h3(f(m-h)+4f(m)+f(m+h))
+ -\int_{-h}^h f(m+t)\,\dd t.
+\]
+Istotnie, wyrazy z $K,K',K''$ na krańcach znikają, a w zerze redukują się przy dodawaniu tożsamości. Pozostaje $-K'''G$: na krańcach daje $h(f(m-h)+f(m+h))/3$, a skok w zerze daje $4hf(m)/3$. Składnik całkowy z $K^{(4)}=-1$ daje ujemną całkę z $G$. Bezpośrednio
+\[
+ \int_{-h}^h K(t)\,\dd t
+ =\frac{2}{72}\int_0^h (h-t)^3(h+3t)\,\dd t
+ =\frac{h^5}{90}.
+\]
+W ostatniej równości podstawiamy $z=h-t$ i otrzymujemy $(2/72)\int_0^h z^3(4h-3z)\,\dd z=h^5/90$. Z nieujemności $K$ moduł różnicy między lokalną kwadraturą i całką nie przekracza $h^5\max_{x\in[a,b]}|f^{(4)}(x)|/90$. Liczba bloków wynosi $n/2$, więc z nierówności trójkąta i $nh=b-a$ błąd globalny nie przekracza $(b-a)h^4\max_{x\in[a,b]}|f^{(4)}(x)|/180$. Węzły wewnętrzne wspólne dwóm blokom otrzymują podwojoną wagę brzegową, co daje podany wzór.
+\end{proof}
+Dla dowolnego $n\in\N_+$ i tej samej funkcji na $[a,b]$ porównujemy $T_n$ o kroku $h$ z $T_{2n}$ i $S_{2n}$ o kroku $h/2$. Zachodzi $S_{2n}=(4T_{2n}-T_n)/3$: węzły o nieparzystych indeksach mają wagę $4(h/2)/3$, wewnętrzne parzyste $2(h/2)/3$, a skrajne $(h/2)/3$. Ponieważ $T_n,T_{2n}\to I(f)$ przy $n\to\infty$, mamy $S_{2n}\to I(f)$ dla każdej funkcji całkowalnej w sensie Riemanna na $[a,b]$, co obejmuje wszystkie parzyste liczby podprzedziałów.
+
+\section{Dobór liczby podprzedziałów}
+\begin{przyklad}
+\label{ma1:ex:quadrature-exp}
+Ustalmy $[a,b]=[0,1]$ i $f:[0,1]\to\R$, $f(x)=e^x$. Niech $I=I_{[0,1]}(f)$, $n\in\N_+$ i $h=1/n$. Wszystkie pochodne dodatnich rzędów są równe $e^x$ i osiągają maksimum $e$ na $[0,1]$, więc
+\[
+ |I-M_n|\le e/(24n^2),\quad
+ |I-T_n|\le e/(12n^2),\quad
+ |I-S_n|\le e/(180n^4)
+\]
+dla parzystego $n$ w ostatnim oszacowaniu. Aby zapewnić błąd nie większy niż $\varepsilon>0$, wystarczy dla Simpsona wybrać najmniejszą dodatnią parzystą liczbę $n$ nie mniejszą niż $(e/(180\varepsilon))^{1/4}$. Dla $\varepsilon=10^{-6}$ możemy wziąć $n=12$, ponieważ $e<3$ i $3/(180\cdot12^4)<10^{-6}$. Dokładna wartość całki wynosi $e-1$.
+\end{przyklad}
+Powyższe oszacowania wymagają wskazanych klas $C^1$, $C^2$ i $C^4$ na przedziale zwartym, nie tylko formalnego istnienia pochodnej. Dla $f:[0,1]\to\R$, $f(x)=\sqrt{x}$, pochodna $f''(x)=-1/(4x^{3/2})$ istnieje na $(0,1)$, lecz nie jest ograniczona przy $0$, zatem nie zachodzi hipoteza klasy $C^2$. Nie wolno używać oszacowań opartych na maksimum $|f''|$, lecz zbieżność samych sum wynika z ciągłości $f$ i wcześniej wykazanej zbieżności kwadratur.
+
+\section{Dwupunktowa kwadratura Gaussa}
+\begin{twierdzenie}
+\label{ma1:thm:gauss-two-point}
+Na $[-1,1]$ dla funkcji $f:[-1,1]\to\R$ całkowalnej w sensie Riemanna oznaczmy lokalnie $I(f)=I_{[-1,1]}(f)$. Kwadratura
+\[
+ Q(f)=f(-1/\sqrt3)+f(1/\sqrt3)
+\]
+jest dokładna dla wielomianów stopnia co najwyżej $3$, ale nie stopnia $4$. Dla $f\in C^4([-1,1])$ zachodzi $|I(f)-Q(f)|\le\max_{x\in[-1,1]}|f^{(4)}(x)|/135$.
+\end{twierdzenie}
+\begin{proof}
+Szukamy symetrycznego wzoru $w(f(-c)+f(c))$, gdzie $c\in(0,1)$, $w\in\R$. Z dokładności dla $1$ otrzymujemy $2w=2$, a dla $x^2$ mamy $2wc^2=2/3$. Stąd $w=1$, $c=1/\sqrt3$. Dla $x,x^3$ obie strony są zerowe przez nieparzystość. Liniowość daje dokładność dla wszystkich wielomianów stopnia co najwyżej $3$. Dla $x^4$ kwadratura daje $2/9$, a całka $2/5$, więc nie ma dokładności stopnia $4$.
+
+Niech $f\in C^4([-1,1])$. Szukamy wielomianu $p\in\R[X]$ stopnia co najwyżej $3$ o wartościach i pierwszych pochodnych zgodnych z $f$ w $\pm c$. Liniowe odwzorowanie $p\mapsto(p(-c),p(c),p'(-c),p'(c))$ z czterowymiarowej przestrzeni tych wielomianów do $\R^4$ ma jądro zerowe, gdyż wielomian w jądrze jest podzielny przez $(X^2-c^2)^2$ stopnia $4$. Z równości wymiarów odwzorowanie jest bijekcją, więc istnieje dokładnie jeden taki $p$. Ustalmy $x\in[-1,1]\setminus\{-c,c\}$ i połóżmy $A=(f(x)-p(x))/(x^2-c^2)^2\in\R$. Funkcja $g:[-1,1]\to\R$, $g(t)=f(t)-p(t)-A(t^2-c^2)^2$, jest klasy $C^4$, ma trzy różne zera $-c,c,x$ oraz $g'(-c)=g'(c)=0$. Z twierdzenia Rolle'a (\ref{ma1:thm:rolle}) na dwóch przedziałach między kolejnymi trzema zerami otrzymujemy dwa różne zera $g'$ w ich wnętrzach, różne również od obu węzłów (także gdy $x$ jest końcem przedziału). Zatem $g'$ ma co najmniej cztery różne zera, a kolejne zastosowania twierdzenia Rolle'a dają co najmniej trzy zera $g''$, dwa $g'''$ i pewne $\zeta\in(-1,1)$ z $g^{(4)}(\zeta)=0$. Ponieważ $p^{(4)}=0$ i czwarta pochodna wielomianu $(t^2-c^2)^2$ wynosi $24$, dostajemy $A=f^{(4)}(\zeta)/24$. W konsekwencji dla każdego $x\in[-1,1]$
+$|f(x)-p(x)|\le\max_{y\in[-1,1]}|f^{(4)}(y)|(x^2-1/3)^2/24$, również w węzłach, gdzie obie strony są zerowe.
+Ponieważ $Q(f)=Q(p)$ z warunków interpolacji, a $Q(p)=I(p)$ z dokładności,
+\[
+ |I(f)-Q(f)|\le\frac{\max_{y\in[-1,1]}|f^{(4)}(y)|}{24}
+ \int_{-1}^1(x^2-1/3)^2\,\dd x=\frac{\max_{y\in[-1,1]}|f^{(4)}(y)|}{135}.
+\]
+Całka wielomianu wynosi $2/5-4/9+2/9=8/45$.
+\end{proof}
+Na dowolnym $[a,b]$ z $a,b\in\R$, $a<b$, dla rzeczywistej funkcji $f:[a,b]\to\R$ całkowalnej w sensie Riemanna podstawienie afiniczne $x=m+rt$, $m=(a+b)/2$, $r=(b-a)/2>0$, $t\in[-1,1]$, daje węzły $m\pm r/\sqrt3$ i obie wagi równe $r$. Dla $G:[-1,1]\to\R$, $G(t)=f(m+rt)$, mamy $I_{[a,b]}(f)=rI_{[-1,1]}(G)$ oraz $Q_{[a,b]}(f)=rQ_{[-1,1]}(G)$, gdzie $Q$ oznacza dwupunktową kwadraturę Gaussa na odpowiednim przedziale. Przy $f\in C^4([a,b])$ reguła łańcuchowa daje $G^{(4)}(t)=r^4 f^{(4)}(m+rt)$. Stąd $|I_{[a,b]}(f)-Q_{[a,b]}(f)|\le r^5\max_{x\in[a,b]}|f^{(4)}(x)|/135$.
+
+\section{Zagęszczanie podziału i błędy zaokrągleń}
+Niech $I\in\R$ będzie ustaloną wartością całki, a $Q_h\in\R$ wartościami kwadratury dla tej samej funkcji przy dopuszczalnych krokach $h>0$ dążących do zera, wraz z ich połówkami. Jeżeli $I-Q_h=ch^p+o(h^p)$ przy $h\to0^+$ po tych krokach, gdzie $p>0$ i $c\in\R$ są niezależne od $h$, to
+\[
+ I-Q_{h/2}=\frac{Q_{h/2}-Q_h}{2^p-1}+o(h^p).
+\]
+Istotnie, wstawiając $h/2$ w rozwinięcie i korzystając z $o((h/2)^p)=o(h^p)$, otrzymujemy $I-Q_{h/2}=c2^{-p}h^p+o(h^p)$. Odejmując rozwinięcia, mamy $Q_{h/2}-Q_h=ch^p(1-2^{-p})+o(h^p)$. Dzieląc przez $2^p-1>0$, otrzymujemy żądane rozwinięcie również przy $c=0$. Sama znajomość górnego oszacowania błędu rzędu $O(h^p)$ nie wystarcza do tej tożsamości. Różnica dwóch obliczeń może przypadkowo być mała. Na przykład funkcja wielomianowa $P:[0,1]\to\R$, $P(x)=\prod_{j=0}^4(x-j/4)^2$, zeruje się we wszystkich węzłach obu wzorów $S_2,S_4$ na $[0,1]$, więc $S_2(P)=S_4(P)=0$. Natomiast $P\ge0$ oraz $P(1/8)>0$, zatem z ciągłości $\int_0^1P(x)\,\dd x>0$. Nie traktujemy więc różnicy kwadratur ani wynikającej z niej estymaty jako gwarantowanego ograniczenia błędu bez dodatkowych hipotez.
+
+Dla kwadratury $Q$ z $m\in\N_+$ węzłami $\xi_j\in[a,b]$ i wagami $w_j\in\R$ ($j=1,\ldots,m$) załóżmy, że zamiast $f(\xi_j)$ otrzymujemy dane $f(\xi_j)+e_j$, gdzie $e_j\in\R$, $|e_j|\le\eta$ dla ustalonego $\eta\ge0$. W arytmetyce dokładnej różnica wartości wynosi $\sum_{j=1}^m w_j e_j$, a jej moduł nie przekracza $\eta\sum_{j=1}^m|w_j|$ przez nierówność trójkąta. Dla nieujemnych wag i kwadratury dokładnej dla stałych $\sum_{j=1}^m|w_j|=\sum_{j=1}^m w_j=b-a$, co wynika z zastosowania do funkcji $1$. Odrębnie należy oszacować błędy reprezentacji węzłów, wag i arytmetyki maszynowej w mnożeniu i sumowaniu. Zmniejszanie kroku nie usuwa automatycznie tych błędów.
+
+\begin{przyklad}[Implementacja w Pythonie]
+\label{ma1:ex:quadrature-python}
+Poniższy kod wykorzystuje złożony wzór Simpsona. Warunki użycia: skończone $a,b\in\R$, $a<b$, rzeczywista funkcja $f:[a,b]\to\R$ całkowalna w sensie Riemanna, której wartości można obliczać, i $n\in\N_+$ parzyste. Kod sprawdza tylko warunek na $n$. Krok to $h=(b-a)/n$, a węzły wewnętrzne o indeksach $j=1,\ldots,n-1$ otrzymują wagi $4$ lub $2$ przed pomnożeniem przez $h/3$. Funkcja \texttt{math.fsum} ogranicza błąd sumowania, ale nie gwarantuje dokładności pozostałych operacji. Dla $n=4,8,16,32$ drukujemy przybliżony błąd względem numerycznej wartości $\exp(1)-1$; nie jest to certyfikowane oszacowanie ani arytmetyka przedziałowa.
+\begin{lstlisting}[language=Python,style=python]
+from math import exp, fsum
+
+def simpson(f, a, b, n):
+    if not isinstance(n, int) or n <= 0 or n % 2:
+        raise ValueError("n must be positive and even")
+    h = (b - a) / n
+    terms = ( (4 if j % 2 else 2) * f(a + j*h)
+              for j in range(1, n) )
+    return (h/3) * (f(a) + f(b) + fsum(terms))
+
+for n in (4, 8, 16, 32):
+    q = simpson(exp, 0, 1, n)
+    print(n, q, abs(q - (exp(1)-1)))
+\end{lstlisting}
+\end{przyklad}
+Dla zbieżnej całki niewłaściwej o dokładnej wartości $I\in\R$ wybieramy domknięty ograniczony przedział $[u,v]$ wewnątrz dziedziny z $u<v$, na którym spełnione są hipotezy wybranej kwadratury. Najpierw kontrolujemy błąd obcięcia $|I-I_{[u,v]}(f)|$ na podstawie rozdziału \ref{ma1:ch:improper-integrals} (przy dwóch niewłaściwych końcach kontrolujemy obcięcia niezależnie). Dla wartości kwadratury $Q=Q_{[u,v]}(f)$ w arytmetyce dokładnej i obliczonej wartości $Q_{\mathrm{num}}$ nierówność trójkąta daje $|I-Q_{\mathrm{num}}|\le |I-I_{[u,v]}(f)|+|I_{[u,v]}(f)-Q|+|Q-Q_{\mathrm{num}}|$. Certyfikacja całkowitego błędu wymaga osobnego oszacowania wszystkich trzech składników.

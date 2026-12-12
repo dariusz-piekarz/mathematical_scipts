@@ -1,0 +1,14 @@
+# AL-10 — sceptyczny odbiór uzupełnień tensorowych (07.12.2026)
+
+Migawka 37fbe9021d1171321458a50f0c0fa68711c5d7c9. Szkic ecd717605e18a9dce35fd6760a2ece33e3bfd7a8; zgodność z obiema stabilizacjami. Zależności: AL-10 91f14ea934623c83a80989c2553ced96b55fa759, AL-06 c6d7e6cb8f07f6a3fdd8c2fd1310571d5d73e508, AL-07 a46d4d5447752bef389a711697654c8de3bd95e0. Nie ponawiano odczytów niezmienionych dowodów kanonicznych.
+
+## Próby podważenia tez
+1. Wektoryzacja: PASS. Próba odwrócenia kolejności czynników odpada: indeks wiersza B^T⊗A to (q,p), a nie (p,q). Dla prostokątnych macierzy także rozmiary w obu mnożeniach są zgodne; w przypadku pustej dziedziny wynik może mieć dodatni rozmiar, lecz jest zerowy. Dowód działa w charakterystyce dowolnej i nie wymaga sprzężenia.
+2. Niezmienniki Kroneckera: PASS. W dowodzie podobieństwa P jest odwracalna niezależnie od osobliwości A i B; nie zakłada się istnienia wartości własnych w K. W faktoryzacji blokowej wykładnik n odpowiada A, m odpowiada B. W charakterystyce 2 znak permutacji nadal spełnia wymaganą własność. Pozorna sprzeczność z odwracalnością w wymiarze zero jest jawnie wyłączona z równoważności. Dowód odwrotności nie wymaga dodatkowego założenia przemienności macierzy.
+3. Ślad częściowy: PASS. Warunek na S⊗T wystarcza: jednostki macierzowe czynników przechodzą bijektywnie na jednostki macierzowe całości. Nie użyto dzielenia przez wymiar ani dodatniości. Wzór bazowy zawiera ewaluację z bazy dualnej, a nie niekanoniczne utożsamienie przestrzeni z jej dualną. W przypadku zerowego czynnika dziedzina jest zerowa i jedyna mapa liniowa spełnia warunek.
+4. Rachunek śladów częściowych: PASS. Tożsamość cykliczna dotyczy czynnika kontraktowanego, nie dowolnego operatora na całości. Własność bimodułowa dotyczy czynnika pozostającego. Oba wzory indeksowe zachowują kolejność wejścia i wyjścia. Gdy charakterystyka dzieli wymiar czynnika, ślad częściowy identyczności może być zerowy: to zgodne z definicją. Nie ma ukrytej normalizacji.
+
+Dodatkowa kontrola obliczeniowa (deterministyczne macierze nad F2, F3, F5, rozmiary czynników 1–3): 216 porównań wzorów vec, zachowania śladu całkowitego, własności bimodułowej i cykliczności — PASS. Test pomocniczy, nie dowód i nie audyt przykładów. Nie zastępuje przypadków zerowego wymiaru, sprawdzonych wyżej algebraicznie.
+
+## Wynik
+3/3 sekcji, 4/4 dowodów — sceptyczny odbiór PASS. Teoria szkicu 2+1 zakończona, TeX niezmieniony. 12 różnych celów odsyłaczy występuje dokładnie raz w sprawdzanych źródłach. Przy integracji warto doprecyzować w zdaniu wprowadzającym, że oznaczenia tr_V i tr_W wskazują pozycję czynnika nawet gdy V=W; nie jest to zmiana tez ani rachunków. Przykłady nie zostały dodane i nie były przedmiotem odbioru. Aktywny rozdział, manifest i rejestr formalny niezmienione. Integracja, globalny resolver, CI, PDF i formalne E3/DG-01 pozostają otwarte. Następnie kontrola rzeczywistej luki AL-11 i przygotowanie rozkładu Schmidta w AL-15.

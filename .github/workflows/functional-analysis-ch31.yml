@@ -1,0 +1,60 @@
+name: Operator theory - AF31 migration audit
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - '.github/ci-requests/functional-analysis-ch31.json'
+      - 'chapters/pl/functional_analysis/31-*.tex'
+      - 'chapters/pl/mathematical_analysis_ii/07-*.tex'
+      - 'chapters/pl/mathematical_analysis_ii/38-*.tex'
+      - 'sources/pl/operator_theory_migration_archive/31-*.tex'
+      - 'catalog/operator_theory_af31_preflight.json'
+      - 'application/tests/test_operator_theory_af31_migration.py'
+      - 'application/tests/test_latex_parser.py'
+      - 'application/backend/latex_parser.py'
+      - 'chapters/pl/mathematical_analysis_ii/12-*.tex'
+      - 'tools/tests/test_functional_analysis_ch31.py'
+      - '.github/workflows/functional-analysis-ch31.yml'
+      - 'shared/pl/**'
+      - 'latex/pl/**'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'catalog/iteration_6_chapter_renames.json'
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  audit-ch31:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow functional-analysis-ch31 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - name: Historical AF31 regressions
+        run: python3 tools/tests/test_functional_analysis_ch31.py
+      - name: Verify migration inventory and references
+        run: python3 application/tests/test_operator_theory_af31_migration.py
+      - name: Verify OP13 parser regression
+        working-directory: application
+        run: python3 -m unittest tests.test_latex_parser.ParserTests.test_operator_theory_thirteenth_chapter_references -v
+      - name: Compile actual OP master
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: operator_theory.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Check OP diagnostics
+        run: |
+          test -s books/pl/operator_theory.pdf
+          if grep -Ei 'Undefined control sequence|undefined references|multiply defined labels|Overfull \\hbox|Missing character' books/pl/operator_theory.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: migrated-af31-op-pdf
+          path: |
+            books/pl/operator_theory.pdf
+            books/pl/operator_theory.log

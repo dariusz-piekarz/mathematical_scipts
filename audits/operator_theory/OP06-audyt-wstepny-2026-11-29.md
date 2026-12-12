@@ -1,0 +1,5 @@
+# OP06 — kandydat, 29.11.2026
+
+Migawka 685e7d8467df3a090f800549fd0bd24c2d314f81. AF29 3170f46d2594cc2693678d2425b28a94c95199e8: zachowano dowód zwartości operatora całkowego i dodano ścisłą równość normy Hilberta–Schmidta przez Parsevala i Tonellego. Nowa treść: S2 (niezależność bazy, sprzężenie, ideał, zupełność i aproksymacja), ślad dodatni przez pierwiastek, wariacyjna norma śladowa, faktoryzacja S1 przez S2, ideał i zupełność, ślad liniowy i cykliczność, przykłady ścisłych zawierań. Przyjęto na tym etapie przestrzenie ośrodkowe, także skończenie wymiarowe i zerowe; ogólny przypadek i wartości osobliwe do dalszej kontroli. Nie użyto twierdzenia spektralnego; wykorzystano OP03. 13 etykiet, 11 lokalnych ref rozwiązanych statycznie w OP03/06, stos środowisk zbilansowany; odsyłacz FA29 potwierdzony w źródle. Nie sprawdzono pełnego archiwum, kandydat nieaktywny, bez kompilacji, CI i PDF. AF29 bez zmian.
+
+OP05: blob 5afda044cc942e2378851f008526709e5db85b89 zgodny z aktywacją 2e8161c; w trakcie tej sesji CI OP 46259817238 było in_progress, CI Atlasu 46259817274 cancelled. Nie zaliczono czystej stabilizacji OP05 ani nie sprawdzono PDF tej wersji.

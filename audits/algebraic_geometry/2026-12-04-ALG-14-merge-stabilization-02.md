@@ -1,0 +1,23 @@
+# ALG-14 — druga czysta stabilizacja zmienionego zakresu (DG-01 + E3)
+
+04.12.2026. Drugi odczyt zmienionego zakresu na blobie ab1ff035211aaa78c3aa1112b163e39969a8ebaa (commit db51729d8edb5262531aef99c5175ffaf8b4296e). Pierwsza stabilizacja: 2026-12-04-ALG-14-merge-stabilization-01.md. Wcześniejszy materiał ma udokumentowane pokrycie matematyczne 2+1; niniejsza kontrola obejmuje siedem jednostek dodanych przy scaleniu oraz ich zależności, nie stanowi ponownego pełnego audytu wszystkich 35 dowodów.
+
+## Drugi odczyt
+
+1. Kubika: niezerowość dehomogenizacji także dla wielomianu rozkładalnego i niezmienionej charakterystyki. Przy d=0 długi ciąg zawiera H¹(C,O_C)≅H²(P,O(−3))=k i H²(C,O_C)=0. Przy d≥1 H²(P,O(d−3))=0; H¹(P,O(d−3))=0 daje iloraz części jednorodnych. Weryfikacja wymiaru również dla d=1,2. Hipotezy nie wymagają całkowitości C.
+2. Pierścień z nilpotentem: wolność bazy Laurenta wynika z jednoznaczności współczynników nad A, a nie z faktu bycia dziedziną. Przejście t⁻³ odpowiada generatorom T_i⁻³; różniczka i iloraz dają dokładnie dwie klasy. Redukcja modulo ε identyfikuje A²⊗_A k z k², podczas gdy tensor monomorfizmu ideału (ε) daje nieiniektywną mapę k→k.
+3. Podwojony początek: przekątna jest quasi-zwarta na czterech otwartych iloczynu, ale jej obraz na mieszanym otwartym nie jest domknięty. Na obu otwartych i przecięciu stosuje się znikanie afiniczne. Jądro, obraz i iloraz obliczono bez założenia rozdzieloności; baza klas Laurenta pozostaje bazą po rozszerzeniu ciała. Nieskończony wymiar H¹ wyklucza koherencję R¹f_*O nad Spec k.
+4. Przykład niepłaski na P¹: odwracalność macierzy przejścia, poprawność odwrotnej, rozdzielenie zakresów wykładników i jedyny możliwy wspólny współczynnik b. Nad k[s] warunek sb=0 wymusza b=0; lokalizacja względem dowolnego niezerowego elementu nie zmienia tego argumentu. Na s=0 dopuszczalny jest b≠0, więc morfizm porównawczy 0→k zawodzi. Rzutowość i płaskość morfizmu oraz lokalna wolność snopa są zachowane.
+5. Parowanie: sprawdzono dokładność dualnego krótkiego ciągu przez lokalne rozszczepienie, regułę Leibniza na uporządkowanych indeksach, niezależność reprezentantów oraz naturalność względem ewaluacji. Dla stopni q oraz n−q−1 oba dodatkowe składniki mają przeciwne znaki; z brzegu iloczynu podniesień wynika znak (−1)^{q+1}. Acykliczność wszystkich przecięć i dokładność sekcji na nich uzasadniają podniesienia.
+6. Dualność Pⁿ: n=0 osobno, stopień n+1 zerowy. Po zmianie znaku łącznika porównanie długich ciągów komutuje. Sprawdzono użycie generowania w konstrukcji surjekcji, lokalną wolność jądra przez odwracalny minor, a następnie diagramowy argument: surjektywność wszystkich Φ^q przed użyciem jej dla K w dowodzie iniektywności. Nie ma kolistego odwołania do twierdzenia cytowanego. Ogólna dualność dla właściwego gładkiego schematu pozostaje cytowana.
+7. Ext punktu w P²: sprawdzono znikanie snopa Hom do ω na źdźbłach, dokładność ciągu Koszula w każdej z trzech standardowych map afinicznych, także gdy charakterystyka k wynosi dwa; oba skręcenia O(−1), O(−2) dają znikanie wszystkich globalnych grup Ext do ω. Dwa długie ciągi Ext w pierwszym argumencie dają Ext^j(F,ω)≅H^j(P,O(−3)); wyłącznie j=2 daje k. Rachunek niezależny od ogólnej dualności.
+
+Dodatkowe skończone kontrole obliczeniowe: symbolicznie porównano współczynniki obu stron reguły Leibniza dla wszystkich 36 par stopni 0≤a,b≤5, traktując wartości składowych jako formalne niezależne symbole; PASS. Sprawdzono również tożsamość wymiaru dla kubiki w 100 stopniach d=1,...,100; PASS. Testy nie zastępują dowodów ogólnych.
+
+## Zależności i technika
+
+Ponownie odczytano aktualne źródło i wszystkie 8 zależności. Każdy blob identyczny z zapisanym w raporcie pierwszej stabilizacji (ALG-04, ALG-05, ALG-12, ALG-13, AA-13, CAT-23, CAT-24, TOP-23). Wszystkie 38 różnych zewnętrznych celów istnieje. Nie zmieniły się również sześć sprawdzonych dokumentów standardów. 69 unikalnych etykiet, 131 poprawnych odsyłaczy lokalnych.
+
+Nie wykryto koniecznych korekt w sprawdzonym zakresie. Bez zmian TeX, bez nowych przykładów. Stabilizacja zmienionego zakresu 2/2; procedura 2+1 2/3. Zachowano dowód wcześniejszego odbioru niezmienionego materiału, zgodnie z kontrolą równoważności zależności z pierwszej stabilizacji. Nie deklarujemy formalnego E3 ani DG-01 przed końcową kontrolą. Istniejący CI szkicu 47366476636 i globalna bramka standardów 47366476279 PASS dla niezmienionego źródła; bez nowego uruchomienia CI. Aktualny PDF (artefakt 15857346046), integracja do aktywnego tomu, końcowe CI tomu i rejestry pozostają otwarte.
+
+Następnie sceptyczny audyt potwierdzający zmieniony zakres, potem odbiór techniczny i integracja.

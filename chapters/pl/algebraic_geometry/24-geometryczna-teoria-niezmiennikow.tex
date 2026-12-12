@@ -1,0 +1,1464 @@
+\chapter{Geometryczna teoria niezmienników}
+\label{ga:ch:git}
+
+Geometryczna teoria niezmienników (GIT) bada ilorazy
+działań algebraicznych także wtedy, gdy zbiór orbit
+nie ma naturalnej struktury odmiany algebraicznej.
+Zaczniemy od przypadku afinicznego, następnie przejdziemy
+do działań na schematach rzutowych i linearyzacji
+wiązek liniowych.
+
+\section{Działanie na algebrze funkcji i niezmienniki}
+\label{ga:sec:git-invariants}
+
+Niech $k$ będzie algebraicznie domkniętym ciałem,
+$G$ afiniczną grupą algebraiczną nad $k$,
+$B=k[G]$ jej algebrą Hopfa
+(\atlasref{ALG-20::ga:def:alg-group-hopf}{ALG-20}), a $X=\Spec A$
+afinicznym schematem skończonego typu nad $k$.
+Działanie lewostronne $a:G\times X\to X$ rozumiemy
+jak w definicji \atlasref{ALG-20::ga:def:alg-group-action}{ALG-20}.
+Odpowiada mu homomorfizm $k$-algebr
+$a^*:A\to B\otimes_k A$.
+
+Aby otrzymać prawy komoduł odpowiadający lewostronnej
+reprezentacji na funkcjach, użyjemy morfizmu
+$(g,x)\mapsto g^{-1}x$. Oznaczamy przez
+$\delta:A\to A\otimes_k B$ jego homomorfizm na funkcjach,
+po zamianie kolejności czynników tensorowych.
+Na punktach o wartościach w $k$ oznacza to
+$(g\cdot f)(x)=f(g^{-1}x)$.
+Dla dowolnej przemiennej $k$-algebry $C$ i
+$g,h\in G(C)$ działanie na $A\otimes_k C$ spełnia
+$g\cdot(h\cdot f)=(gh)\cdot f$: obie funkcje
+są cofnięciami przez $x\mapsto h^{-1}g^{-1}x$.
+Równość dotyczy morfizmów po każdej zmianie bazy,
+więc także uniwersalnych punktów w $G\times G$.
+Tożsamość działania i element neutralny dają
+$(\delta\otimes\id_B)\delta=(\id_A\otimes\Delta)\delta$
+oraz $(\id_A\otimes\varepsilon)\delta=\id_A$,
+gdzie $\Delta$ i $\varepsilon$ są komnożeniem i kojednostką
+algebry Hopfa $B$. Przez prawy komoduł rozumiemy
+przestrzeń z odwzorowaniem liniowym spełniającym
+te dwie tożsamości; zgodność z reprezentacjami
+skończenie wymiarowymi opisuje
+\atlasref{ALG-20::ga:thm:alg-group-rep-comodule}{ALG-20}.
+Ponadto $\delta$ jest homomorfizmem algebr.
+
+\begin{definicja}[Algebra niezmienników]
+\label{ga:def:git-invariant-ring}
+Algebrą niezmienników działania na $X$ nazywamy
+\[
+ A^G=\{f\in A:\delta(f)=f\otimes1\}.
+\]
+\end{definicja}
+Jest to podalgebra $A$, ponieważ $\delta$ zachowuje
+dodawanie, mnożenie, skalary i jedynkę.
+Niezmienniczość można równoważnie wyrazić jako
+$a^*f=1\otimes f$: zamiana czynników i odwracanie
+elementu grupy są odwracalne.
+
+\begin{lemat}[Lokalna skończoność reprezentacji]
+\label{ga:lem:git-local-finiteness}
+Każdy element prawego komodułu $V$ nad $B$ należy
+do skończenie wymiarowego podkomodułu.
+\end{lemat}
+\begin{proof}
+Dla $v=0$ wystarczy podkomoduł zerowy.
+Dla $v\ne0$ zapiszmy
+$\delta(v)=\sum_{i=1}^r v_i\otimes b_i$
+z liniowo niezależnymi $b_i\in B$; można to zrobić
+wybierając bazę skończenie wymiarowej przestrzeni
+drugich czynników w dowolnym zapisie tensora.
+Niech $W=\operatorname{span}_k(v_1,\ldots,v_r)$.
+Tożsamość komodułu daje
+\[
+ \sum_i\delta(v_i)\otimes b_i
+ =\sum_i v_i\otimes\Delta(b_i)\in W\otimes B\otimes B.
+\]
+Dla każdego $j$ wybierzmy funkcjonał liniowy
+$\ell_j:B\to k$ przyjmujący na $b_i$ wartość
+$\delta_{ij}$ (symbol Kroneckera).
+Po zastosowaniu $\id_V\otimes\id_B\otimes\ell_j$
+otrzymujemy $\delta(v_j)\in W\otimes B$.
+Zatem $W$ jest podkomodułem.
+Z tożsamości kojednostki wynika
+$v=\sum_i\varepsilon(b_i)v_i\in W$.
+\end{proof}
+
+\section{Reduktywność liniowa i operator Reynoldsa}
+\label{ga:sec:git-reynolds}
+
+\begin{definicja}[Liniowa reduktywność]
+\label{ga:def:git-linearly-reductive}
+Grupa $G$ jest liniowo reduktywna, jeżeli każda
+skończenie wymiarowa reprezentacja algebraiczna $G$
+jest sumą prostą reprezentacji prostych, czyli
+niezerowych reprezentacji bez niezerowych właściwych
+podreprezentacji. Dla dowolnego komodułu $V$
+oznaczamy przez $V^G$ podprzestrzeń wektorów
+$v$ spełniających $\delta(v)=v\otimes1$.
+\end{definicja}
+Na razie posługujemy się tą hipotezą bez zastępowania
+jej reduktywnością w sensie strukturalnej teorii grup.
+Dla grup diagonalizowalnych zachodzi ona na mocy
+rozkładu wagowego
+(\atlasref{ALG-20::ga:cor:alg-group-diagonalizable-semisimple}{ALG-20}).
+
+\begin{stwierdzenie}[Rzut na niezmienniki]
+\label{ga:st:git-reynolds}
+Jeżeli $G$ jest liniowo reduktywna, to dla każdego
+prawego komodułu $V$ istnieje naturalny ekwiwariantny
+rzut liniowy $\rho_V:V\to V^G$, będący identycznością
+na $V^G$. Funktor niezmienników jest dokładny.
+\end{stwierdzenie}
+\begin{proof}
+Najpierw niech $V$ będzie skończenie wymiarowy.
+Każdy prosty składnik jest albo trywialny
+(jednowymiarowy z trywialnym działaniem), albo ma
+zerową przestrzeń niezmienników.
+Istotnie niezerowy niezmiennik rozpina trywialną
+podreprezentację, która z prostoty musi być całym
+składnikiem. Homomorfizm między trywialną a
+nietrywialną prostą reprezentacją jest zerowy:
+niezerowy homomorfizm prostych reprezentacji byłby
+izomorfizmem, z uwagi na jego jądro i obraz.
+W wybranym rozkładzie prostym rzutujemy na sumę
+trywialnych składników, równą $V^G$.
+Rzut jest jedynym ekwiwariantnym odwzorowaniem do
+$V^G$ będącym identycznością na $V^G$, ponieważ
+musi znikać na wszystkich nietrywialnych prostych
+składnikach.
+
+Jeżeli $F:V\to W$ jest homomorfizmem skończenie
+wymiarowych reprezentacji, to $F$ zachowuje
+niezmienniki. Obraz prostego składnika jest zerowy
+albo izomorficzny z nim. Stąd dla każdego składnika
+$\rho_W F=F\rho_V$, a przez liniowość równość
+zachodzi na całym $V$.
+
+Dla dowolnego $V$ i $v\in V$ wybieramy skończenie
+wymiarowy podkomoduł $W$ zawierający $v$ na mocy
+lematu \ref{ga:lem:git-local-finiteness} i przyjmujemy
+$\rho_V(v)=\rho_W(v)$. Dla dwóch wyborów $W_1,W_2$
+ich suma jest skończenie wymiarowym podkomodułem;
+naturalność względem obu zanurzeń zapewnia zgodność
+wyników. Ta sama własność zastosowana do sumy
+podkomodułów zawierających dwa zadane wektory dowodzi
+liniowości. Ekwiwariantność i naturalność wynikają
+z przypadku skończenie wymiarowego, gdyż obraz
+skończenie wymiarowego podkomodułu jest również
+skończenie wymiarowym podkomodułem.
+Każdy niezmiennik $v$ należy do trywialnego
+podkomodułu $kv$, zatem $\rho_V(v)=v$ także
+bez założenia skończonego wymiaru.
+
+W krótkim ciągu dokładnym reprezentacji
+$0\to U\to V\xrightarrow{q} W\to0$
+jądro odwzorowania $V^G\to W^G$ jest dokładnie
+obrazem $U^G$: identyfikujemy $U$ z podkomodułem
+$V$ i bierzemy niezmienniki w jądrze $q$.
+Dla $w\in W^G$ wybieramy $v\in V$ z $q(v)=w$.
+Naturalność daje $q(\rho_V(v))=\rho_W(w)=w$,
+więc odwzorowanie $V^G\to W^G$ jest surjektywne.
+\end{proof}
+
+Dla algebry funkcji $A$ odwzorowanie $\rho_A$
+nazywamy operatorem Reynoldsa. Jeżeli $c\in A^G$,
+mnożenie przez $c$ jest homomorfizmem komodułów,
+ponieważ $\delta(ca)=(c\otimes1)\delta(a)$.
+Naturalność daje
+\[
+ \rho_A(ca)=c\rho_A(a).
+\]
+Nie twierdzimy, że operator Reynoldsa jest
+homomorfizmem algebr.
+
+\section{Skończone generowanie algebry niezmienników}
+\label{ga:sec:git-finite-generation}
+
+\begin{twierdzenie}[Skończone generowanie]
+\label{ga:thm:git-finite-generation}
+Jeżeli $G$ jest liniowo reduktywna, a $A$ jest
+skończenie generowaną przemienną $k$-algebrą
+z działaniem algebraicznym $G$, to $A^G$ jest
+skończenie generowaną $k$-algebrą.
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy skończony układ generatorów algebry $A$.
+Z lematu \ref{ga:lem:git-local-finiteness} wynika,
+że każdy generator należy do skończenie wymiarowego
+podkomodułu. Suma tych podkomodułów jest skończenie
+wymiarowym podkomodułem $V\subset A$.
+Algebra symetryczna $S=\operatorname{Sym}_k V$,
+czyli algebra wielomianowa na bazie $V$,
+dziedziczy działanie z $V$ zachowujące stopnie:
+odwzorowanie $\delta_V:V\to V\otimes B\subset
+S\otimes B$ przedłuża się jednoznacznie do
+homomorfizmu algebr $S\to S\otimes B$.
+Tożsamości komodułu sprawdzamy na generatorach
+$V$, co wystarcza, ponieważ obie strony są
+homomorfizmami algebr.
+Włączenie $V\to A$ indukuje surjektywny
+homomorfizm algebr $S\to A$, ekwiwariantny,
+gdyż oba działania są zgodne na generatorach.
+Dokładność niezmienników ze stwierdzenia
+\ref{ga:st:git-reynolds} daje surjekcję
+$S^G\to A^G$. Wystarczy więc dowieść skończonego
+generowania $S^G$.
+
+Niezmienniki w $S$ tworzą podalgebrę stopniowaną,
+ponieważ działanie zachowuje każdą składową $S_d$.
+Niech $I$ będzie ideałem $S$ generowanym przez
+wszystkie jednorodne niezmienniki dodatniego stopnia.
+Pierścień $S$ jest noetherowski na mocy twierdzenia
+Hilberta o bazie
+(\atlasref{AA-13::aa:tw:hilbert-basis}{AA-13},
+stosowanego kolejno do skończenie wielu zmiennych
+nad noetherowskim ciałem $k$). Istnieje więc skończony zbiór
+$f_1,\ldots,f_m$ jednorodnych niezmienników
+dodatniego stopnia generujący $I$.
+Istotnie skończenie wiele dowolnych generatorów $I$
+można wyrazić przy użyciu skończenie wielu elementów
+pierwotnego zbioru generatorów; ich łączna lista
+generuje już cały $I$.
+
+Pokażemy indukcyjnie względem stopnia $d$, że
+każdy jednorodny $f\in S^G_d$ należy do
+$k[f_1,\ldots,f_m]$. Dla $d=0$ jest to prawdą,
+bo $S_0=k$. Jeżeli $d>0$, to $f\in I$, więc
+$f=\sum_i a_i f_i$. Biorąc składową stopnia $d$,
+możemy przyjąć, że $a_i$ jest jednorodny stopnia
+$d-\deg f_i$, a dla ujemnej wartości jest zerowy.
+Rzut Reynoldsa zachowuje stopnie na mocy naturalności
+względem zanurzeń jednorodnych składowych.
+Zatem
+\[
+ f=\rho_S(f)=\sum_i\rho_S(a_i) f_i.
+\]
+Każdy niezerowy współczynnik $\rho_S(a_i)$ jest
+niezmiennikiem stopnia ściśle mniejszego od $d$,
+więc należy do $k[f_1,\ldots,f_m]$ z założenia
+indukcyjnego. To samo zachodzi dla $f$.
+Każdy niezmiennik jest skończoną sumą jednorodnych
+niezmienników, co kończy dowód.
+\end{proof}
+
+\section{Iloraz afiniczny i jego własności}
+\label{ga:sec:git-affine-quotient}
+
+\begin{definicja}[Afiniczny iloraz niezmiennikowy]
+\label{ga:def:git-affine-quotient}
+Dla $X=\Spec A$ kładziemy
+$X/\!/G=\Spec(A^G)$. Włączenie $A^G\to A$
+indukuje morfizm $\pi:X\to X/\!/G$.
+\end{definicja}
+Jeżeli $G$ jest liniowo reduktywna, twierdzenie \ref{ga:thm:git-finite-generation}
+gwarantuje, że iloraz jest skończonego
+typu nad $k$.
+
+\begin{stwierdzenie}[Własność uniwersalna wśród schematów afinicznych]
+\label{ga:st:git-affine-universal}
+Dla każdego afinicznego schematu $Y$ nad $k$ i
+morfizmu $f:X\to Y$ niezmienniczego względem $G$,
+czyli spełniającego $f\circ a=f\circ\operatorname{pr}_X$,
+istnieje dokładnie jeden morfizm $\bar f:X/\!/G\to Y$
+taki, że $f=\bar f\circ\pi$.
+\end{stwierdzenie}
+\begin{proof}
+Niech $Y=\Spec C$. Morfizm $f$ odpowiada homomorfizmowi
+$f^*:C\to A$. Warunek niezmienniczości oznacza
+$a^*f^*(c)=1\otimes f^*(c)$ dla każdego $c\in C$,
+czyli $f^*(C)\subset A^G$.
+Istnieje zatem homomorfizm $C\to A^G$ dany tą samą
+regułą co $f^*$; złożenie z włączeniem do $A$ daje
+$f^*$. Jest jedyny, ponieważ włączenie jest
+injektywne. Przejście do spektrów daje tezę.
+\end{proof}
+
+Przez niezmienniczy ideał $I$ rozumiemy ideał
+spełniający $\delta(I)\subset I\otimes B$;
+warunek ten pozwala indukować komoduł na $A/I$.
+
+\begin{stwierdzenie}[Surjektywność i rozdzielanie podzbiorów]
+\label{ga:st:git-affine-surjective-separation}
+Załóżmy, że $G$ jest liniowo reduktywna.
+Morfizm $\pi$ jest surjektywny.
+Jeżeli dwa rozłączne zamknięte podschematy $X$
+są określone przez niezmiennicze ideały $I,J$,
+to ich obrazy pod $\pi$ są rozłączne.
+\end{stwierdzenie}
+\begin{proof}
+Niech $R=A^G$, a $\mathfrak p$ będzie ideałem
+pierwszym w $R$. Lokalizujemy względem
+$T=R\setminus\mathfrak p$. Ponieważ $\rho_A$ jest
+$R$-liniowy i jest identycznością na $R$, otrzymujemy
+$R_{\mathfrak p}$-liniowy rzut
+$T^{-1}A\to R_{\mathfrak p}$.
+Gdyby $\mathfrak pT^{-1}A$ był całym pierścieniem,
+to $1=\sum_i p_i a_i$ dla $p_i\in\mathfrak p$
+i $a_i\in T^{-1}A$. Po zastosowaniu rzutu mielibyśmy
+$1\in\mathfrak pR_{\mathfrak p}$, sprzecznie
+z właściwością tego ideału. Istnieje więc ideał
+maksymalny $T^{-1}A$ zawierający $\mathfrak pT^{-1}A$.
+Jego przecięcie z $R_{\mathfrak p}$ jest ideałem
+właściwym zawierającym maksymalny ideał
+$\mathfrak pR_{\mathfrak p}$, a więc jest mu równe.
+Odpowiadający mu ideał pierwszy $A$ leży nad
+$\mathfrak p$. To dowodzi surjektywności.
+
+Rozłączność zamkniętych podschematów oznacza
+$I+J=A$, zatem istnieją $u\in I$, $v\in J$
+z $u+v=1$. Ponieważ $I,J$ są podkomodułami,
+naturalność rzutu względem ich zanurzeń w $A$
+daje $\rho_A(u)\in I\cap R$ i
+$\rho_A(v)\in J\cap R$.
+Ponadto $\rho_A(u)+\rho_A(v)=1$.
+Obraz $\Spec(A/I)$ leży w zbiorze zer
+$\rho_A(u)$ w $\Spec R$, a obraz $\Spec(A/J)$
+w zbiorze zer $\rho_A(v)$. Zbiory te są
+rozłączne, ponieważ suma obu funkcji jest jedynką.
+\end{proof}
+
+\begin{przyklad}[Działanie torusa o przeciwnych wagach]
+\label{ga:ex:git-opposite-weights}
+Niech $G=\mathbb G_m$ działa na $\mathbb A^2_k$
+przez $t\cdot(x,y)=(tx,t^{-1}y)$.
+Dla funkcji współrzędnych działanie na funkcjach
+ma wagi $-1$ i $1$, ponieważ cofnięcie przez
+$(x,y)\mapsto(t^{-1}x,ty)$ mnoży funkcje
+współrzędnych odpowiednio przez $t^{-1}$ i $t$.
+Monom $x^ay^b$ ma wagę $b-a$.
+Monomy tworzą bazę $k[x,y]$, a rozkład wagowy
+jest sumą prostą. Niezmienniki to więc dokładnie
+kombinacje monomów z $a=b$, czyli wielomiany w $xy$.
+Nie istnieje niezerowy wielomian $P(z)\in k[z]$
+spełniający $P(xy)=0$, ponieważ potęgi $(xy)^n$
+są różnymi monomami i są liniowo niezależne.
+Otrzymujemy $k[x,y]^G=k[xy]\cong k[z]$,
+a iloraz $\mathbb A^2_k/\!/G$ jest prostą afiniczną
+z morfizmem $(x,y)\mapsto xy$.
+
+Dla $c\in k\setminus\{0\}$ włókno $xy=c$ ma
+jedną orbitę na punktach $k$: dla dwóch punktów
+$(x,y),(x',y')$ wybieramy $t=x'/x$, co daje
+$t^{-1}y=xy/x'=c/x'=y'$.
+Włókno nad $0$ jest sumą osi współrzędnych:
+$(xy)=(x)\cap(y)$, gdyż każdy wielomian podzielny
+przez obie zmienne jest podzielny przez ich iloczyn.
+Zawiera trzy orbity: początek układu oraz każdą
+z osi bez początku. Na każdej z dwóch przebitych
+osi działanie jest przechodnie, a osie są
+zachowywane przez działanie. Domknięcie każdej
+przebitej osi zawiera początek, ponieważ jest
+ona gęsta na odpowiedniej osi. Iloraz nie rozróżnia
+zatem orbit o wspólnym punkcie domknięcia.
+\end{przyklad}
+
+\section{Domknięcia orbit i dobre ilorazy}
+\label{ga:sec:git-good-quotient}
+
+W tym paragrafie zakładamy dodatkowo, że $G$ jest
+spójną gładką liniową grupą algebraiczną, liniowo
+reduktywną. Dla dowolnego niezmienniczego ideału
+$I\subset A$ dokładność funktora niezmienników
+z \ref{ga:st:git-reynolds} daje surjekcję
+$A^G\to(A/I)^G$ o jądrze $I\cap A^G$.
+Ponieważ strzałka jest homomorfizmem algebr,
+otrzymujemy izomorfizm
+\[
+ (A/I)^G\cong A^G/(I\cap A^G).
+\]
+
+\begin{stwierdzenie}[Lokalizacja i obrazy domkniętych podschematów]
+\label{ga:st:git-localization-closed}
+Niech $R=A^G$. Dla każdego $f\in R$ zachodzi
+$(A_f)^G=R_f$ (przez naturalne zanurzenie).
+Jeśli $I$ jest niezmienniczym ideałem, to
+\[
+ \pi(V(I))=V(I\cap R).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Lokalizacja $A_f$ ma naturalną strukturę komodułu,
+ponieważ $\delta(f)=f\otimes1$. Homomorfizm
+$R_f\to A_f$ jest injektywny z dokładności
+lokalizacji. Zastosujmy rzut Reynoldsa do komodułu $A_f$,
+który nie musi być skończenie wymiarowy.
+Jeżeli $a/f^n$ jest niezmiennikiem, to
+$\rho_{A_f}(a/f^n)=a/f^n$. Z naturalności względem
+homomorfizmu komodułów $A\to A_f$ oraz mnożenia
+przez niezmiennik $f^{-n}$ otrzymujemy
+$\rho_{A_f}(a/f^n)=\rho_A(a)/f^n$.
+Stąd każdy niezmiennik należy do obrazu $R_f$.
+
+Dla drugiej tezy morfizm z $V(I)=\Spec(A/I)$
+do $\Spec R$ faktoryzuje przez
+$\Spec(R/(I\cap R))=\Spec((A/I)^G)$.
+Pierwsza strzałka tej faktoryzacji jest surjektywna
+na mocy \ref{ga:st:git-affine-surjective-separation},
+zastosowanego do algebry $A/I$ z indukowanym
+działaniem. Druga strzałka jest zamkniętym
+zanurzeniem o obrazie $V(I\cap R)$.
+\end{proof}
+
+\begin{definicja}[Dobry iloraz]
+\label{ga:def:git-good-quotient}
+Niech $G$ działa na schemacie $X$ skończonego typu
+nad $k$. Niezmienniczy morfizm $q:X\to Y$, gdzie
+$Y$ jest schematem skończonego typu nad $k$,
+nazywamy dobrym ilorazem, jeżeli jest afiniczny
+i surjektywny oraz:
+\begin{enumerate}
+\item naturalny homomorfizm snopów
+$\mathcal O_Y\to(q_*\mathcal O_X)^G$ jest
+izomorfizmem;
+\item obrazy zamkniętych niezmienniczych podzbiorów
+są domknięte;
+\item obrazy dwóch rozłącznych zamkniętych
+niezmienniczych podzbiorów są rozłączne.
+\end{enumerate}
+Snop niezmienników w punkcie pierwszym przypisuje
+otwartemu $U\subset Y$ niezmiennicze funkcje
+regularne na $q^{-1}(U)$.
+\end{definicja}
+
+Przy naszych założeniach zamknięty podzbiór
+zachowywany przez $G(k)$, wyposażony w zredukowaną
+strukturę, jest niezmienniczym podschematem.
+Rzeczywiście iloczyn $G$ z tym podschematem jest
+zredukowany, ponieważ $k$ jest doskonałe i oba
+czynniki są zredukowane. Funkcje z radykalnego
+ideału tego podschematu po cofnięciu przez
+działanie znikają na wszystkich punktach
+domkniętych iloczynu, a więc znikają jako funkcje
+regularne. Działanie faktoryzuje przez podschemat.
+Uzasadnia to przejście od ideałów niezmienniczych
+do zamkniętych zbiorów w poniższych zastosowaniach.
+
+\begin{wniosek}[Dobry iloraz afiniczny]
+\label{ga:cor:git-affine-good}
+Przy założeniach tego paragrafu morfizm
+$\pi:X\to\Spec(A^G)$ jest dobrym ilorazem.
+\end{wniosek}
+\begin{proof}
+Niech $R=A^G$. Morfizm $\pi$ jest niezmienniczy,
+gdyż każdy element $R$ spełnia $a^*f=1\otimes f$,
+czyli oba złożenia $\pi\circ a$ i
+$\pi\circ\operatorname{pr}_X$ mają ten sam
+homomorfizm algebr. Jest afiniczny jako
+morfizm schematów afinicznych i surjektywny z \ref{ga:st:git-affine-surjective-separation}.
+Na podstawowych otwartych $D(f)\subset\Spec R$
+izomorfizm snopów wynika z
+$(A_f)^G=R_f$; te zbiory tworzą bazę topologii,
+a identyfikacje są zgodne z ograniczeniami.
+Domkniętość obrazów daje
+\ref{ga:st:git-localization-closed}, a rozdzielanie
+obrazów daje \ref{ga:st:git-affine-surjective-separation},
+zastosowane do zredukowanych podschematów
+odpowiadających badanym zbiorom.
+\end{proof}
+
+\begin{twierdzenie}[Jedyna domknięta orbita we włóknie]
+\label{ga:thm:git-closed-fiber-orbit}
+Niech $R=A^G$. Dla każdego $y\in(\Spec R)(k)$ włókno $\pi^{-1}(y)$
+zawiera dokładnie jedną domkniętą orbitę.
+Dla $x,x'\in X(k)$ zachodzi równoważność
+\[
+ \pi(x)=\pi(x')
+ \quad\Longleftrightarrow\quad
+ \overline{G(k)x}\cap\overline{G(k)x'}\ne\varnothing,
+\]
+gdzie domknięcia rozpatrujemy w topologii Zariskiego
+schematu $X$.
+\end{twierdzenie}
+\begin{proof}
+Włókno nad $y$ jest niepustym domkniętym
+niezmienniczym podschematem, skończonego typu
+i rozdzielonym nad $k$. Grupa jest spójna i liniowa.
+Możemy więc zastosować lemat o istnieniu
+domkniętej orbity
+(\atlasref{ALG-20::ga:lem:alg-group-closed-orbit}{ALG-20}).
+Orbita domknięta we włóknie jest także domknięta
+w $X$, ponieważ włókno jest domknięte.
+Dwie różne domknięte orbity byłyby rozłącznymi
+zamkniętymi niezmienniczymi podzbiorami.
+Ich obrazy musiałyby być rozłączne, chociaż oba
+są równe $\{y\}$. To dowodzi jednoznaczności.
+
+Jeśli $\pi(x)=\pi(x')=y$, to domknięcia obu orbit
+zawierają się we włóknie. Każde z nich jest
+niepustym niezmienniczym zredukowanym
+podschematem afinicznym skończonego typu,
+więc ten sam lemat daje w każdym domkniętą
+orbitę. Z jednoznaczności musi to być ta sama
+orbita. W przeciwnym kierunku, gdy domknięcia
+mają punkt wspólny, oba zawierają go w odpowiednich
+domkniętych włóknach nad $\pi(x)$ i $\pi(x')$.
+Różne włókna są rozłączne, zatem obrazy są równe.
+\end{proof}
+
+\section{Reduktywność w charakterystyce zero}
+\label{ga:sec:git-characteristic-zero}
+
+Reduktywność grupy w sensie strukturalnym,
+czyli trywialność radykału unipotentnego,
+jest pojęciem zdefiniowanym w
+\atlasref{ALG-20::ga:def:alg-group-reductive-semisimple}{ALG-20}.
+Nie jest to definicja reduktywności liniowej.
+
+\begin{twierdzenie}[Całkowita redukowalność w charakterystyce zero]
+\label{ga:thm:git-reductive-char-zero}
+Jeżeli $k$ jest algebraicznie domknięte,
+$\operatorname{char} k=0$, a $G$ jest spójną
+gładką reduktywną liniową grupą algebraiczną
+nad $k$, to $G$ jest liniowo reduktywna.
+\end{twierdzenie}
+\noindent
+\textit{Źródło zewnętrzne.}
+J.~Alper, \textit{Stacks and Moduli}, wersja
+z 23 lutego 2023 r., twierdzenie C.4.7, s.~427,
+oraz równoważności z twierdzenia C.4.2.
+Źródło definiuje reduktywność liniową przez
+dokładność funktora niezmienników; wyjaśnijmy
+przejście do naszej definicji. Dla podreprezentacji
+$U\subset V$ skończenie wymiarowych przestrzeni
+morfizm ograniczenia $\operatorname{Hom}_k(V,U)
+\to\operatorname{Hom}_k(U,U)$ jest surjektywny:
+każde odwzorowanie z $U$ przedłużamy liniowo
+na dopełnieniu. Jest ekwiwariantny względem
+działania $(g\cdot F)=g_U\circ F\circ g_V^{-1}$
+(a na celu analogicznie z $U$).
+Dokładność niezmienników podnosi identyczność
+$U$ do ekwiwariantnego rzutu $V\to U$.
+Jądro tego rzutu jest niezmienniczym dopełnieniem.
+Indukcja względem wymiaru, rozszczepiając
+niezerową właściwą podreprezentację, daje
+rozkład na reprezentacje proste.
+Korzystamy z zewnętrznego twierdzenia o dokładności
+bez powtarzania jego dowodu.
+
+\begin{wniosek}[Afiniczny GIT w charakterystyce zero]
+\label{ga:cor:git-char-zero-affine}
+Dla spójnej gładkiej reduktywnej liniowej grupy algebraicznej
+nad algebraicznie domkniętym ciałem charakterystyki
+zero iloraz afiniczny działania na afinicznym
+schemacie skończonego typu jest schematem skończonego
+typu, jest dobrym ilorazem i każde jego włókno
+nad punktem domkniętym zawiera jedyną domkniętą
+orbitę.
+\end{wniosek}
+\begin{proof}
+Twierdzenie \ref{ga:thm:git-reductive-char-zero}
+zapewnia hipotezę reduktywności liniowej.
+Twierdzenie \ref{ga:thm:git-finite-generation}
+daje skończone generowanie algebry niezmienników,
+wniosek \ref{ga:cor:git-affine-good} daje dobry
+iloraz, a twierdzenie
+\ref{ga:thm:git-closed-fiber-orbit} opisuje włókna.
+Każdy punkt domknięty ilorazu jest $k$-punktem,
+ponieważ iloraz jest skończonego typu nad
+algebraicznie domkniętym ciałem.
+\end{proof}
+
+W charakterystyce dodatniej reduktywność liniowa
+jest silniejszą hipotezą (por. Alper, twierdzenie C.4.7
+oraz przykład C.4.8). Nie można stosować
+operatora Reynoldsa z
+\ref{ga:st:git-reynolds} jedynie na podstawie
+reduktywności strukturalnej. Teoria niezmienników
+grup reduktywnych w charakterystyce dodatniej
+wykorzystuje reduktywność geometryczną; jej pełny
+wykład nie jest potrzebny w obecnym zakresie.
+Wyniki udowodnione dla grup liniowo reduktywnych
+pozostają jednak ważne w każdej charakterystyce,
+gdy spełnione są ich pozostałe hipotezy.
+
+\section{Linearyzacja wiązek liniowych}
+\label{ga:sec:git-linearization}
+
+Niech teraz $X$ będzie niepustym schematem rzutowym
+nad $k$ z działaniem $a$ afinicznej grupy $G$
+jak w §1, o algebrze współrzędnych $B=k[G]$, a
+$\mathcal L$ snopem odwracalnym na $X$.
+Nie zakładamy, że samo zachowywanie klasy
+izomorfizmu snopa wystarcza do skonstruowania
+działania na jego przestrzeni sekcji.
+
+\begin{definicja}[Linearyzacja]
+\label{ga:def:git-linearization}
+Linearyzacją snopa $\mathcal L$ nazywamy
+izomorfizm snopów
+\[
+ \theta:\operatorname{pr}_X^*\mathcal L
+ \longrightarrow a^*\mathcal L
+\]
+na $G\times X$, który nad elementem neutralnym
+jest identycznością i spełnia warunek kocyklu.
+Zapisując $\theta_{g,x}:\mathcal L_x\to
+\mathcal L_{gx}$ dla indukowanych odwzorowań
+włókien, warunek ten ma postać
+\[
+ \theta_{gh,x}=\theta_{g,hx}\circ\theta_{h,x}.
+\]
+Równość jest wymagana jako równość izomorfizmów
+cofniętych snopów na $G\times G\times X$,
+nie tylko jako równość dla $k$-punktów.
+\end{definicja}
+
+Iloczyn tensorowy dwóch linearyzacji daje
+linearyzację iloczynu tensorowego snopów,
+ponieważ identyczność i składanie zachowują
+iloczyny tensorowe. W szczególności otrzymujemy
+linearyzację $\mathcal L^{\otimes n}$ dla $n\ge1$,
+a dla $n=0$ naturalną linearyzację $\mathcal O_X$.
+
+\begin{stwierdzenie}[Działanie na pierścieniu sekcji]
+\label{ga:st:git-section-action}
+Linearyzacja $\mathcal L$ indukuje algebraiczną
+reprezentację $G$ na każdej przestrzeni
+$H^0(X,\mathcal L^{\otimes n})$ i działanie przez
+automorfizmy stopniowane na pierścieniu
+\[
+ S=R(X,\mathcal L)=
+ \bigoplus_{n\ge0}H^0(X,\mathcal L^{\otimes n}).
+\]
+Dla $g\in G(k)$ działanie na sekcji $s$ jest
+zadane przez
+\[
+ (g\cdot s)(x)=
+ \theta^{(n)}_{g,g^{-1}x}(s(g^{-1}x)).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Oznaczmy $\mathcal F=\mathcal L^{\otimes n}$.
+Sekcję $s$ cofamy przez morfizm
+$(g,x)\mapsto g^{-1}x$. Następnie stosujemy
+izomorfizm linearyzacji cofnięty przez
+$(g,x)\mapsto(g,g^{-1}x)$. Otrzymujemy
+sekcję $\operatorname{pr}_X^*\mathcal F$ na
+$G\times X$.
+
+Wykażemy, że przestrzeń takich sekcji jest równa
+$H^0(X,\mathcal F)\otimes_k B$.
+Wybieramy skończone pokrycie afiniczne $X$
+otwartymi $U_i$. Przecięcia $U_i\cap U_j$
+są afiniczne, gdyż $X$ jest rozdzielony.
+Globalne sekcje są jądrem różnicy dwóch
+odwzorowań ograniczających
+\[
+ \prod_i \Gamma(U_i,\mathcal F)
+ \longrightarrow
+ \prod_{i,j}\Gamma(U_i\cap U_j,\mathcal F).
+\]
+Po pomnożeniu schematu przez $\Spec B$
+sekcje na tych afinicznych zbiorach otrzymujemy
+przez zastosowanie iloczynu tensorowego modułów z $B$ nad $k$.
+Funktor iloczynu tensorowego nad ciałem jest dokładny i zachowuje
+skończone iloczyny modułów. Zachowuje więc także
+powyższe jądro, co daje żądany izomorfizm.
+
+Opisany homomorfizm z przestrzeni globalnych sekcji
+do jej iloczynu tensorowego z $B$ spełnia tożsamości
+komodułu: tożsamość kojednostki wynika z
+linearyzacji nad elementem neutralnym, a
+kołączność z warunku kocyklu, zastosowanego
+do $g,h$ i punktu $(gh)^{-1}x$. Mamy bowiem
+\[
+ \theta_{g,g^{-1}x}\circ
+ \theta_{h,h^{-1}g^{-1}x}
+ =\theta_{gh,(gh)^{-1}x}.
+\]
+To jest równość cofniętych izomorfizmów snopów,
+więc daje odpowiednią tożsamość komodułu.
+Przestrzeń sekcji jest skończenie wymiarowa,
+ponieważ $\mathcal F$ jest koherentna na
+schemacie rzutowym nad ciałem. Otrzymaliśmy zatem
+reprezentację algebraiczną.
+Linearyzacja na potęgach tensorowych jest zgodna
+z mnożeniem sekcji: na $G\times X$ cofnięcie
+iloczynu jest iloczynem cofnięć, a izomorfizm
+potęgi $n+m$ jest iloczynem tensorowym
+izomorfizmów dla potęg $n$ i $m$.
+Otrzymujemy zatem zgodność mnożenia z komodułem,
+nie tylko z działaniem na punktach $k$.
+Komoduł zachowuje też stopnie i jedynkę,
+więc jego suma prosta daje działanie na całym
+pierścieniu.
+\end{proof}
+
+Jeżeli $\chi:G\to\mathbb G_m$ jest charakterem,
+to $\chi(g)\theta_{g,x}$ również definiuje
+linearyzację: multiplikatywność $\chi$ zapewnia
+warunek kocyklu, a $\chi(e)=1$ zapewnia
+normalizację. Na sekcjach potęgi $n$ nowe
+działanie różni się od starego czynnikiem
+$\chi(g)^n$. W szczególności wybór linearyzacji
+może zmienić pierścień niezmienników.
+
+\section{Półstabilność i konstrukcja rzutowego ilorazu}
+\label{ga:sec:git-projective-quotient}
+
+Przyjmijmy, że $X$ jest niepustą całkowitą odmianą
+rzutową nad algebraicznie domkniętym ciałem $k$,
+$G$ jest spójną gładką liniową grupą algebraiczną,
+liniowo reduktywną, a $\mathcal L$ obfitą
+linearyzowaną wiązką liniową. Założenie całkowitości
+oznacza tu zredukowanie i nierozkładalność.
+Pierścień $S=R(X,\mathcal L)$ jest skończenie
+generowany nad $k$ oraz $X\cong\operatorname{Proj}S$
+na mocy
+\atlasref{ALG-16::ga:thm:proj-ample-section-ring}{ALG-16}.
+Korzystamy jedynie z tych dwóch wniosków
+przywołanego twierdzenia.
+
+\begin{definicja}[Punkty półstabilne]
+\label{ga:def:git-semistable}
+Niech $s\in S_n^G$ dla $n>0$. Przez $X_s$
+oznaczamy otwarty podschemat, na którym sekcja
+$s$ nie znika w włóknie odpowiedniego snopa.
+Zbiorem półstabilnym względem linearyzacji
+$\mathcal L$ nazywamy otwarty podschemat
+\[
+ X^{ss}(\mathcal L)=\bigcup_{n>0}\ \bigcup_{s\in S_n^G}X_s.
+\]
+Punkty spoza tego podschematu nazywamy
+niestabilnymi.
+\end{definicja}
+Każde $X_s$ jest niezmiennicze, ponieważ
+niezmienniczość sekcji i odwracalność
+$\theta_{g,x}$ zachowują warunek niezerowości
+jej wartości. Pod izomorfizmem z $\operatorname{Proj}S$
+zbiór $X_s$ odpowiada standardowemu otwartemu
+$D_+(s)$; w szczególności jest afiniczny, a
+jego algebra funkcji regularnych jest równa
+$S_{(s)}=(S_s)_0$. Utożsamienie jest
+ekwiwariantne: jednorodny ułamek $a/s^r$
+stopnia zero odpowiada ilorazowi sekcji
+tej samej potęgi wiązki na $X_s$.
+Zgodność działania na sekcjach i zachowanie $s$
+dają zgodność na ułamkach.
+
+\begin{twierdzenie}[Rzutowy iloraz GIT]
+\label{ga:thm:git-projective-quotient}
+Istnieje dobry iloraz
+\[
+ q:X^{ss}(\mathcal L)\longrightarrow
+ Y=\operatorname{Proj}(S^G).
+\]
+Schemat $Y$ jest rzutowy nad $k$.
+Dla każdego jednorodnego niezmiennika $s$
+dodatniego stopnia zachodzi
+$q^{-1}(D_+(s))=X_s$, a ograniczenie $q$ jest
+ilorazem afinicznym
+\[
+ X_s=\Spec S_{(s)}
+ \longrightarrow \Spec (S^G)_{(s)}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Twierdzenie \ref{ga:thm:git-finite-generation}
+zastosowane do stopniowanej algebry $S$ i działania
+z \ref{ga:st:git-section-action} daje skończone
+generowanie $S^G$. Jest to algebra stopniowana,
+bo działanie zachowuje stopnie.
+Jej część stopnia zero jest równa $k$: globalne
+funkcje regularne na całkowitej odmianie rzutowej
+nad algebraicznie domkniętym ciałem są stałe.
+Istotnie morfizm do prostej afinicznej zadany
+taką funkcją ma domknięty obraz w prostej
+rzutowej, ponieważ $X$ jest właściwy i prosta
+rzutowa jest rozdzielona. Obraz omija punkt
+w nieskończoności, zatem jest skończony,
+a z nierozkładalności $X$ jest jednym punktem.
+Zredukowanie $X$ daje równość funkcji ze stałą.
+Jeśli brak niezerowych elementów dodatniego
+stopnia, zarówno $Y$, jak i $X^{ss}$ są puste,
+i twierdzenie zachodzi dla pustego morfizmu.
+W przeciwnym razie oznaczmy $R=S^G$.
+Z jednorodnych składowych skończonego zbioru
+generatorów otrzymujemy generatory jednorodne
+$u_1,\ldots,u_l$ dodatnich stopni $d_i$.
+Niech $D$ będzie wspólną wielokrotnością $d_i$,
+a $T$ podalgebrą $R^{(D)}$ generowaną przez
+$u_i^{D/d_i}$, które w nowym stopniowaniu mają
+stopień jeden. Każdy jednomian w $u_i$ można
+zapisać jako iloczyn jednomianu w tych potęgach
+i jednomianu o wykładnikach $0\le a_i<D/d_i$,
+dzieląc wykładniki z resztą. Dla jednomianu
+stopnia podzielnego przez $D$ również drugi
+czynnik ma stopień podzielny przez $D$.
+W konsekwencji $R^{(D)}$ jest skończenie
+generowanym stopniowanym $T$-modułem.
+Wybierzmy jednorodne generatory modułu $b_j$
+stopni $e_j\ge0$ i liczbę całkowitą
+$r\ge\max(1,\max_j e_j)$.
+Dla $m\ge1$ składowa stopnia $mr$
+jest sumą $T_{mr-e_j}b_j$.
+Ponieważ $T$ jest generowana w stopniu jeden,
+każdy element $T_{mr-e_j}$ jest sumą
+iloczynów $m-1$ elementów $T_r$ i jednego
+elementu $T_{r-e_j}$ (grupujemy czynniki
+jednomianu). Zatem $R^{(Dr)}$ jest generowana
+przez swoją składową stopnia jeden, która
+jest skończenie wymiarowa nad $k$.
+Niezmienniczość Proj względem konstrukcji
+Veronese'a
+(\atlasref{ALG-16::ga:thm:proj-veronese-invariance}{ALG-16})
+daje $Y\cong\operatorname{Proj}R^{(Dr)}$,
+a surjekcja z pierścienia wielomianowego
+ze zmiennymi stopnia jeden daje zamknięte
+zanurzenie w przestrzeń rzutową.
+Argument ten jest potrzebny, ponieważ lemat
+\atlasref{ALG-16::ga:lem:proj-veronese-generation}{ALG-16}
+zakłada już generowanie w stopniu jeden.
+
+Dla $s\in S_d^G$, $d>0$, lokalizacja $S_s$
+jest stopniowaną algebrą z działaniem $G$.
+Rozpatrujemy niezerowe $s$; dla $s=0$ obie
+mapy są puste. Z
+\ref{ga:st:git-localization-closed} otrzymujemy
+$(S_s)^G=(S^G)_s$. Wzięcie części stopnia zero
+po obu stronach daje
+\[
+ (S_{(s)})^G=(S^G)_{(s)}.
+\]
+Dlatego na każdym $X_s$ mamy dobry iloraz
+afiniczny $q_s$ do $D_+(s)\subset Y$.
+
+Niech $t\in S_e^G$ dla $e>0$. W mapie $D_+(s)$
+przecięcie z $D_+(t)$ jest wyznaczone przez
+niezmiennik $t^d/s^e$ stopnia zero
+(\atlasref{ALG-16::ga:thm:proj-chart-transitions}{ALG-16}).
+Jego przeciwobraz przez $q_s$ jest właśnie
+$X_{st}=X_s\cap X_t$: odwracalność tej funkcji
+oznacza niezerowość $t$ w punkcie, w którym
+$s$ jest już niezerowa.
+Na tym przecięciu oba morfizmy odpowiadają
+włączeniu $(S^G)_{(st)}\to S_{(st)}$.
+Zatem mapy są zgodne na przecięciach i sklejają
+się do $q$.
+
+Pokażemy równość $q^{-1}(D_+(s))=X_s$.
+Z konstrukcji zachodzi jedno zawieranie.
+Jeśli $x\in X^{ss}$ i $q(x)\in D_+(s)$,
+to $x$ leży w pewnym $X_t$, a $q_t(x)$ należy
+do przecięcia $D_+(t)\cap D_+(s)$.
+Poprzednie obliczenie przeciwobrazu w mapie
+$X_t$ daje $x\in X_t\cap X_s$.
+Otrzymujemy drugie zawieranie.
+Ponieważ mapy $D_+(s)$ pokrywają $Y$,
+morfizm $q$ jest afiniczny i surjektywny
+oraz spełnia warunek izomorfizmu snopów.
+Jeśli $C$ jest zamkniętym niezmienniczym
+podzbiorem $X^{ss}$, to
+$q(C)\cap D_+(s)=q_s(C\cap X_s)$
+jest domknięty w $D_+(s)$.
+Domkniętość jest lokalna na celu, więc
+$q(C)$ jest domknięty. Tak samo rozłączność
+obrazów dwóch rozłącznych zamkniętych
+niezmienniczych zbiorów można sprawdzić
+na każdej mapie $D_+(s)$, gdzie wynika
+z dobrego ilorazu afinicznego.
+To dowodzi wszystkich warunków definicji
+\ref{ga:def:git-good-quotient}.
+\end{proof}
+
+\begin{wniosek}[Włókna ilorazu rzutowego]
+\label{ga:cor:git-projective-fibers}
+Każde włókno $q$ nad $k$-punktem zawiera
+jedną orbitę domkniętą w $X^{ss}(\mathcal L)$.
+Dwa $k$-punkty półstabilne mają ten sam obraz
+dokładnie wtedy, gdy domknięcia ich orbit
+w $X^{ss}(\mathcal L)$ mają punkt wspólny.
+\end{wniosek}
+\begin{proof}
+Dla $y\in Y(k)$ wybieramy mapę $D_+(s)$
+zawierającą $y$. Całe włókno leży w $X_s$,
+gdzie twierdzenie \ref{ga:thm:git-closed-fiber-orbit}
+zapewnia jedyną domkniętą orbitę.
+Włókno jest domknięte w $X^{ss}$, a więc
+domknięcie orbity obliczone w $X_s$ jest
+takie samo jak jej domknięcie w $X^{ss}$.
+Dla dwóch punktów o tym samym obrazie
+stosujemy równoważność z tego samego twierdzenia
+na mapie $X_s$. Jeśli domknięcia orbit
+przecinają się, ich wspólny punkt należy
+do obu domkniętych włókien, więc obrazy
+punktów muszą być równe.
+\end{proof}
+
+\section{Stabilność i iloraz geometryczny}
+\label{ga:sec:git-stability}
+
+Zachowujemy założenia poprzedniego paragrafu,
+przyjmujemy dodatkowo $\operatorname{char} k=0$ oraz
+reduktywność strukturalną $G$ i
+oznaczenie $q:X^{ss}(\mathcal L)\to Y$.
+Orbity i stabilizatory rozumiemy w sensie
+\atlasref{ALG-20::ga:def:alg-group-action}{ALG-20}
+oraz twierdzenia o lokalnie domkniętej orbicie
+\atlasref{ALG-20::ga:thm:alg-group-orbit-locally-closed}{ALG-20}.
+
+\begin{definicja}[Punkty stabilne i ściśle półstabilne]
+\label{ga:def:git-stable}
+Punkt $x\in X^{ss}(\mathcal L)(k)$ nazywamy
+stabilnym, jeżeli jego orbita jest domknięta
+w $X^{ss}(\mathcal L)$ i jego stabilizator
+schematowy $G_x$ jest skończony nad $k$.
+Punkt półstabilny, który nie jest stabilny,
+nazywamy ściśle półstabilnym.
+\end{definicja}
+
+Warunek skończoności stabilizatora nie oznacza,
+że stabilizator jest trywialny.
+Ponieważ $G_x$ jest afinicznym schematem
+skończonego typu nad $k$, jest skończony
+dokładnie wtedy, gdy ma wymiar zero:
+wymiar zero oznacza, że jego algebra
+współrzędnych jest artinowska i skończenie
+wymiarowa nad $k$.
+
+\begin{lemat}[Włókno punktu stabilnego]
+\label{ga:lem:git-stable-fiber}
+Jeżeli $x$ jest stabilny, to zbiór $k$-punktów
+włókna $q^{-1}(q(x))$ jest dokładnie orbitą
+$G(k)x$. W szczególności wszystkie jego
+$k$-punkty są stabilne.
+\end{lemat}
+\begin{proof}
+Niech $O$ oznacza orbitę $x$. Z twierdzenia
+o wymiarze orbity
+(\atlasref{ALG-20::ga:st:alg-group-orbit-dimension}{ALG-20})
+mamy $\dim O=\dim G$, ponieważ $\dim G_x=0$.
+Jeżeli $z$ jest $k$-punktem tego samego włókna,
+to z \ref{ga:cor:git-projective-fibers} i istnienia
+domkniętej orbity w domknięciu orbity $z$
+wynika $O\subseteq\overline{G(k)z}$.
+Gdyby orbita $z$ była różna od $O$,
+to $O$ leżałaby w jej brzegu.
+Orbita $z$ jest nierozkładalna, ponieważ $G$
+jest spójna, i otwarta w swoim domknięciu.
+Jej niepusty brzeg ma zatem wymiar ściśle
+mniejszy niż wymiar orbity $z$.
+Dostalibyśmy
+\[
+ \dim G=\dim O<\dim G(k)z\le\dim G,
+\]
+gdzie ostatnia nierówność wynika z tego,
+że orbita jest obrazem morfizmu z $G$.
+Sprzeczność dowodzi tezy.
+Stabilizatory punktów jednej orbity są sprzężone,
+więc pozostałe punkty tej orbity również są stabilne.
+\end{proof}
+
+\begin{definicja}[Iloraz geometryczny]
+\label{ga:def:git-geometric-quotient}
+Dobry iloraz $p:U\to Z$ nazywamy geometrycznym,
+jeżeli dla każdego algebraicznie domkniętego
+rozszerzenia $K/k$ zbiór $K$-punktów każdego
+włókna nad $K$-punktem $Z$ jest jedną orbitą
+$G(K)$.
+\end{definicja}
+Jest to warunek dotyczący punktów geometrycznych,
+nie twierdzenie o zredukowaniu włókien
+ani o istnieniu lokalnego przekroju ilorazu.
+
+\begin{twierdzenie}[Otwarty zbiór stabilny]
+\label{ga:thm:git-stable-open}
+Punkty stabilne są $k$-punktami niezmienniczego
+otwartego podschematu $X^s$ schematu $X^{ss}$.
+Istnieje otwarty podschemat $Y^s\subseteq Y$
+taki, że $X^s=q^{-1}(Y^s)$, a ograniczenie
+$q:X^s\to Y^s$ jest ilorazem geometrycznym.
+\end{twierdzenie}
+\begin{proof}
+Niech $D$ będzie zbiorem punktów $x\in X^{ss}$,
+dla których stabilizator nad ciałem reszt
+$\kappa(x)$ ma dodatni wymiar.
+Zbiór ten jest domknięty. Stosujemy tutaj
+twierdzenie o górnej półciągłości lokalnego
+wymiaru włókna morfizmu lokalnie skończonego typu
+(The Stacks Project, Tag~02FZ).
+Morfizm schematu stabilizatorów
+\[
+ H=\{(g,x):gx=x\}\longrightarrow X^{ss}
+\]
+jest skończonego typu, a jego przekrój
+$x\mapsto(e,x)$ pozwala odczytać wymiar włókna
+w elemencie neutralnym. W grupie algebraicznej
+wymiar w elemencie neutralnym jest równy
+wymiarowi grupy: po rozszerzeniu do algebraicznego
+domknięcia ciała reszt translacje przenoszą
+punkty domknięte między sobą i zachowują
+wymiary lokalne włókna.
+Zastosowanie półciągłości do obrazu przekroju
+daje domkniętość $D$.
+
+Sprzęganie stabilizatorów dowodzi niezmienniczości
+$D$. Ponieważ $q$ jest dobrym ilorazem,
+$q(D)$ jest domknięte. Kładziemy
+$Y^s=Y\setminus q(D)$ oraz $X^s=q^{-1}(Y^s)$.
+Dla $y\in Y^s(k)$ jedyna domknięta orbita
+w jego włóknie ma stabilizator wymiaru zero,
+więc jest stabilna. Lemat \ref{ga:lem:git-stable-fiber}
+pokazuje, że całe włókno na $k$-punktach
+składa się z tej orbity. Odwrotnie, dla punktu
+stabilnego ten sam lemat pokazuje, że włókno
+nie zawiera żadnego $k$-punktu $D$. Gdyby
+przecięcie włókna z $D$ było niepuste,
+jako schemat skończonego typu nad $k$
+miałoby $k$-punkt. Zatem obraz punktu
+stabilnego należy do $Y^s$.
+
+Pokryjmy $Y^s$ podstawowymi otwartymi
+$D(f)$ w afinicznych mapach $D_+(s)$ ilorazu.
+Na każdej takiej mapie ograniczenie $q$ jest
+ilorazem afinicznym: lokalizacja algebry funkcji
+dziedziny względem niezmiennika $f$ ma pierścień
+niezmienników równy lokalizacji pierścienia
+niezmienników, na mocy
+\ref{ga:st:git-localization-closed}.
+Z \ref{ga:cor:git-affine-good} dostajemy
+afiniczność, surjektywność, izomorfizm snopów
+oraz oba warunki dotyczące obrazów zamkniętych
+niezmienniczych zbiorów na każdej mapie.
+Wszystkie te warunki są lokalne na celu,
+więc ograniczenie $q$ do $X^s$ jest dobrym ilorazem.
+
+Aby otrzymać twierdzenie o punktach geometrycznych,
+niech $K/k$ będzie algebraicznie domkniętym
+rozszerzeniem. Funktor iloczynu tensorowego z $K$ zachowuje
+jądro homomorfizmu
+$\delta-(a\mapsto a\otimes1)$, więc
+$(A\otimes_k K)^{G_K}=A^G\otimes_k K$
+na każdej afinicznej mapie ilorazu.
+Grupa $G_K$ jest spójna i reduktywna
+(reduktywność jest własnością geometryczną),
+a z \ref{ga:thm:git-reductive-char-zero}
+jest liniowo reduktywna.
+Zatem każda afiniczna mapa ilorazu po zmianie
+bazy na $K$ jest dobrym ilorazem.
+Jeśli $y\in Y^s(K)$, każdy $K$-punkt jego
+włókna ma stabilizator wymiaru zero:
+punkt bazowy dziedziny nie należy do $D$,
+a stabilizator po rozszerzeniu ciała reszt
+do $K$ zachowuje wymiar.
+Włókno znajduje się w jednej z niezmienniczych
+map afinicznych nad $K$. Ma jedyną domkniętą
+orbitę, której wymiar jest równy $\dim G_K$.
+Gdyby inna orbita znajdowała się we włóknie,
+domknięcie tej orbity zawierałoby domkniętą
+orbitę w swoim brzegu, a z nierówności
+wymiarów z dowodu \ref{ga:lem:git-stable-fiber}
+wynikałaby sprzeczność. Otrzymujemy dokładnie
+jedną orbitę na punktach geometrycznych.
+\end{proof}
+
+\section{Kryterium Hilberta--Mumforda}
+\label{ga:sec:git-hilbert-mumford}
+
+W tym i następnych paragrafach zakładamy
+$\operatorname{char} k=0$ oraz reduktywność
+spójnej liniowej grupy algebraicznej $G$.
+Niech $\lambda:\mathbb G_m\to G$ będzie
+kocharakterem, to znaczy homomorfizmem
+grup algebraicznych. Dla $x\in X(k)$ istnieje
+granica
+\[
+ x_0=\lim_{t\to0}\lambda(t)x.
+\]
+Przez granicę rozumiemy wartość w zerze
+przedłużenia morfizmu orbity z $\mathbb G_m$
+do $\mathbb A^1$. Istnienie i jednoznaczność
+wynikają z właściwości $X$ oraz kryterium
+waluacyjnego dla pierścienia lokalnego
+$k[t]_{(t)}$. Morfizm na tym pierścieniu,
+który jest lokalizacją $k[t]$, rozciąga się
+do pewnego otoczenia zera, ponieważ $X$
+jest skończonej prezentacji nad $k$;
+na przecięciu z $\mathbb G_m$ zgadza się
+z pierwotnym morfizmem z rozdzieloności $X$.
+Punkt $x_0$ jest ustalony przez $\lambda$:
+dla $a\in k^\times$ przedłużenia morfizmów
+$t\mapsto\lambda(a)\lambda(t)x$ i
+$t\mapsto\lambda(at)x$ są równe, więc
+$\lambda(a)x_0=x_0$.
+
+\begin{definicja}[Waga Hilberta--Mumforda]
+\label{ga:def:git-hm-weight}
+Niech $\mu^{\mathcal L}(x,\lambda)$ będzie
+jedyną liczbą całkowitą $w$ taką, że
+$\lambda(t)$ działa na jednowymiarowym
+włóknie $\mathcal L_{x_0}$ przez mnożenie
+przez $t^w$.
+\end{definicja}
+Jest to konwencja wagi na włóknie wiązki
+obfitej, a nie na włóknie wiązki przeciwnej.
+
+\begin{stwierdzenie}[Wzór na wagę w przestrzeni rzutowej]
+\label{ga:st:git-hm-weight-formula}
+Niech $\mathbb P(V)$ oznacza przestrzeń prostych
+w skończenie wymiarowej reprezentacji $V$.
+Dla standardowej linearyzacji $\mathcal O(1)$,
+jeśli $x=[v]$ oraz
+\[
+ v=\sum_m v_m,\qquad \lambda(t)v_m=t^m v_m,
+\]
+to
+\[
+ \mu^{\mathcal O(1)}(x,\lambda)
+ =-\min\{m:v_m\ne0\}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Niech $m_0$ będzie najmniejszą z występujących
+wag. Dla $t\ne0$ punkt $\lambda(t)[v]$
+jest równy punktowi reprezentowanemu przez
+$t^{-m_0}\lambda(t)v=\sum_m t^{m-m_0}v_m$.
+Ten wektor jest wielomianowy w $t$ i w zerze
+jest równy $v_{m_0}\ne0$.
+Zatem $x_0=[v_{m_0}]$. Na włóknie
+tautologicznej wiązki $\mathcal O(-1)$,
+czyli na prostej $kv_{m_0}$, waga wynosi $m_0$.
+Na wiązce $\mathcal Hom(\mathcal O(-1),\mathcal O)$, czyli
+$\mathcal O(1)$, działanie jest przez $t^{-m_0}$,
+co daje podany wzór.
+\end{proof}
+
+\begin{twierdzenie}[Kryterium Hilberta--Mumforda]
+\label{ga:thm:git-hm}
+Niech $X$ będzie całkowitą odmianą rzutową
+nad algebraicznie domkniętym ciałem
+charakterystyki zero, $G$ spójną reduktywną
+liniową grupą algebraiczną, a $\mathcal L$
+obfitą linearyzowaną wiązką liniową.
+Punkt $x\in X(k)$ jest półstabilny wtedy
+i tylko wtedy, gdy
+\[
+ \mu^{\mathcal L}(x,\lambda)\ge0
+\]
+dla każdego kocharakteru $\lambda$.
+Punkt $x$ jest stabilny wtedy i tylko wtedy,
+gdy dla każdego nietrywialnego kocharakteru
+zachodzi $\mu^{\mathcal L}(x,\lambda)>0$.
+\end{twierdzenie}
+
+\noindent\textit{Źródło zewnętrzne.}
+D. Mumford, J. Fogarty, F. Kirwan,
+\textit{Geometric Invariant Theory}, wyd. 3,
+Springer, 1994. Dokładne sformułowanie
+w naszej konwencji podaje V.~Hoskins,
+\textit{Moduli Problems and Geometric Invariant Theory},
+notatki wykładowe, 2015, definicja 6.15 i twierdzenie
+6.18, s.~48; przez podgrupę jednoparametrową
+rozumie się tu nietrywialny kocharakter
+w warunku ostrej nierówności.
+Pełny dowód kryterium numerycznego pozostawiamy
+temu źródłu. Przy konwencji najmniejszej wagi
+wektora nierówności mają przeciwne znaki
+do przyjętych tutaj, jak pokazuje
+\ref{ga:st:git-hm-weight-formula}.
+
+Zastąpienie $\mathcal L$ przez $\mathcal L^r$
+dla $r>0$ nie zmienia półstabilności:
+niezmiennicza sekcja potęgi $\mathcal L$
+nieznikająca w $x$ daje przez podniesienie
+do potęgi $r$ niezmienniczą sekcję potęgi
+$\mathcal L^r$, również nieznikającą w $x$.
+Przeciwny kierunek wynika z tego, że potęga
+$\mathcal L^r$ jest potęgą $\mathcal L$.
+Nie zmienia się więc także stabilność,
+którą określiliśmy przez domkniętość orbity
+w zbiorze półstabilnym i skończoność stabilizatora.
+Waga na włóknie potęgi wynosi
+$r\mu^{\mathcal L}(x,\lambda)$.
+Pozwala to stosować kryterium po zastąpieniu
+obfitej wiązki jej bardzo obfitą potęgą.
+
+\section{Działanie torusa i zmiana linearyzacji}
+\label{ga:sec:git-torus-example}
+
+\begin{przyklad}[Trzy linearyzacje na prostej rzutowej]
+\label{ga:ex:git-torus-linearization}
+Niech $G=\mathbb G_m$ działa na $X=\mathbb P^1_k$
+przez
+\[
+ t\cdot[x:y]=[tx:t^{-1}y].
+\]
+Rozważamy standardową linearyzację $\mathcal O(1)$
+indukowaną przez reprezentację o wagach $1,-1$
+oraz jej skręcenia przez charaktery
+$\chi_c(t)=t^c$ dla $c\in\mathbb Z$.
+Oznaczmy odpowiednio linearyzowane wiązki
+przez $\mathcal L_c$.
+
+Na sekcjach $H^0(\mathbb P^1,\mathcal O(n))$
+monom $x^ay^b$, gdzie $a+b=n$, ma przy
+standardowej linearyzacji wagę $-a+b$:
+sekcje identyfikujemy z jednorodnymi wielomianami,
+a działanie jest cofnięciem przez
+$(x,y)\mapsto(t^{-1}x,ty)$.
+Po skręceniu charakterem waga staje się
+$-a+b+cn$. Warunek niezmienniczości
+jest zatem równoważny układowi
+\[
+ a+b=n,\qquad a-b=cn,
+\]
+czyli
+$a=(1+c)n/2$ i $b=(1-c)n/2$.
+Rozpatrzymy wszystkie możliwe wartości
+całkowite $c$.
+
+Dla $c=0$ niezmienniki dodatniego stopnia
+istnieją tylko dla parzystych $n=2r$ i są
+wielokrotnościami $(xy)^r$. Pierścień
+niezmienników jest $k[xy]$, z generatorem
+stopnia dwa. Zbiór półstabilny jest
+$\{[x:y]:xy\ne0\}$. Jest on jedną orbitą:
+współrzędna $z=x/y\in k^\times$ przechodzi
+na $t^2z$, a każda liczba niezerowa w $k$
+ma pierwiastek kwadratowy.
+Stabilizator jest określony równaniem $t^2=1$,
+więc jego algebra współrzędnych
+$k[t,t^{-1}]/(t^2-1)$ ma wymiar dwa nad $k$.
+Stabilizator jest zatem skończony. Wszystkie punkty
+półstabilne są stabilne.
+Iloraz jest punktem, gdyż
+$\operatorname{Proj}k[xy]=\operatorname{Spec}k$:
+jedyna standardowa mapa dodatniego generatora
+ma pierścień stopnia zero równy $k$.
+
+Dla $c=1$ warunek niezmienniczości daje
+$a=n$, $b=0$, a pierścień niezmienników
+jest $k[x]$ z generatorem stopnia jeden.
+Zbiór półstabilny to $x\ne0$.
+W tej mapie afinicznej współrzędna punktu $u=y/x$
+przechodzi na $t^{-2}u$. Dla każdego $u,u'\ne0$
+równanie $t^2=u/u'$ ma rozwiązanie w $k^\times$.
+Istnieją dwie orbity: $u=0$ oraz $u\ne0$,
+której domknięcie zawiera zero.
+Pierwsza orbita jest ustalona przez całe $G$,
+druga nie jest domknięta w zbiorze półstabilnym.
+Wobec tego nie ma punktów stabilnych,
+a iloraz ponownie jest punktem.
+Analogicznie dla $c=-1$ równania dają
+$a=0$, $b=n$, pierścień $k[y]$ oraz mapę
+$y\ne0$. Współrzędna $x/y$ ma działanie
+$t^2(x/y)$; orbita niezerowa ma w domknięciu
+zero, którego stabilizator jest całym $G$.
+Także w tym przypadku zbiór stabilny jest
+pusty i iloraz jest punktem.
+
+Jeżeli $|c|>1$, to dla każdego $n>0$
+jedna z liczb $(1+c)n/2,(1-c)n/2$
+jest ujemna. Nie ma więc niezmienniczych
+monomów dodatniego stopnia, a ponieważ
+monomy są bazą wagową, nie ma również
+niezerowych niezmienniczych sekcji dodatniego
+stopnia. Wtedy pierścień niezmienników
+jest $k$ skupionym w stopniu zero, zbiór
+półstabilny jest pusty i jego iloraz jest pusty.
+
+Sprawdźmy zgodność z kryterium numerycznym
+dla punktu o obu współrzędnych niezerowych.
+Każdy kocharakter ma postać
+$\lambda_m(t)=t^m$ dla $m\in\mathbb Z$.
+Wagi wektora wynoszą $m,-m$, więc
+z \ref{ga:st:git-hm-weight-formula} waga
+standardowa wynosi $|m|$.
+Skręcenie przez $\chi_c$ dodaje do wagi
+na włóknie liczbę $cm$.
+Otrzymujemy
+\[
+ \mu^{\mathcal L_c}([x:y],\lambda_m)=|m|+cm.
+\]
+Warunek nieujemności dla wszystkich $m$
+jest równoważny $-1\le c\le1$:
+dla $m>0$ wyrażenie wynosi $(1+c)m$,
+a dla $m<0$ wynosi $(1-c)(-m),$
+a warunek dodatniości dla wszystkich
+$m\ne0$ jest równoważny $-1<c<1$.
+Dla $[1:0]$ waga standardowa wynosi $-m$,
+a po skręceniu $(c-1)m$.
+Jest ona nieujemna dla wszystkich $m$
+dokładnie dla $c=1$, nigdy zaś dodatnia
+dla wszystkich niezerowych $m$.
+Dla $[0:1]$ otrzymujemy $(c+1)m$,
+więc półstabilność zachodzi dokładnie
+dla $c=-1$, a stabilność nie zachodzi
+dla żadnego $c$.
+Zgadza się to z bezpośrednimi obliczeniami.
+\end{przyklad}
+
+Przykład pokazuje, że samo działanie grupy
+na odmianie nie wyznacza zbioru półstabilnego.
+Do jego określenia potrzebna jest linearyzacja.
+Nie należy też utożsamiać dobrego ilorazu
+z ilorazem geometrycznym: dla $c=1$
+dwie różne orbity mają wspólny obraz.
+
+\section{Związek GIT z przestrzeniami moduli}
+\label{ga:sec:git-moduli}
+
+Rozdział \atlasref{ALG-23::ga:def:hilb-quot-schemes}{ALG-23}
+wprowadza schematy parametryzujące rodziny
+podschematów oraz ilorazów ustalonego snopa i omawia ich konstrukcję.
+W zadaniach moduli interesują nas często
+obiekty z pominięciem wybranych współrzędnych
+lub prezentacji. To prowadzi do działań
+grup na schematach parametryzujących.
+
+Niech $W$ będzie skończenie wymiarową
+przestrzenią wektorową, $Z$ schematem
+rzutowym, $\mathcal M$ bardzo obfitą wiązką
+liniową na $Z$ i $m\ge0$ liczbą całkowitą.
+Ustalmy snop
+$\mathcal E=W\otimes_k(\mathcal M^{\otimes m})^{-1}$.
+Dla ustalonego wielomianu Hilberta $P$
+rozpatrujemy
+\[
+ Q=\operatorname{Quot}^{P,\mathcal M}_{\mathcal E/Z/k},
+\]
+przy czym wielomian Hilberta obliczamy
+względem $\mathcal M$. Istnienie i rzutowość
+$Q$ daje
+\atlasref{ALG-23::ga:thm:quot-grothendieck}{ALG-23}.
+Punkt $k$-wymierny tego schematu jest klasą
+surjekcji $u:\mathcal E\to\mathcal F$,
+z identyfikacją surjekcji o izomorficznych
+celach zgodną z odwzorowaniem $u$.
+
+\begin{stwierdzenie}[Działanie zmiany prezentacji]
+\label{ga:st:git-quot-action}
+Grupa $\operatorname{GL}(W)$ działa algebraicznie
+na $Q$, a na $k$-punktach działanie jest
+zadane przez
+\[
+ g\cdot[u]=[u\circ(g^{-1}\otimes\id)].
+\]
+Dwa punkty tej samej orbity mają izomorficzne
+snopy będące celami surjekcji.
+\end{stwierdzenie}
+\begin{proof}
+Dla dowolnego schematu bazowego $T$ nad $k$
+element $g\in\operatorname{GL}(W)(T)$
+indukuje automorfizm snopa $\mathcal E_T$
+przez działanie na lokalnie wolnym snopie
+$W\otimes_k\mathcal O_T$, cofniętym na $Z_T$.
+Zapis $g\otimes\id$ oznacza działanie na tym
+czynniku snopa, z identycznością na czynniku
+pochodzącym z wiązki liniowej.
+Złożenie surjekcji $u_T$ z odwrotnością tego
+automorfizmu jest ponownie surjekcją na
+ten sam snop. Płaskość nad $T$ i ustalony
+wielomian Hilberta celu pozostają bez zmian.
+Jeśli dwa ilorazy są równoważne przez
+izomorfizm celów, to po tym samym złożeniu
+pozostają równoważne.
+Konstrukcja jest naturalna względem zmiany
+bazy $T'\to T$, ponieważ cofnięcie
+zachowuje składanie i odwrotności izomorfizmów.
+Daje zatem naturalną transformację
+funktorów punktów $\operatorname{GL}(W)\times Q\to Q$,
+a reprezentowalność daje odpowiadający jej
+morfizm schematów.
+Tożsamość działania wynika z
+$(gh)^{-1}=h^{-1}g^{-1}$:
+\[
+ u\circ h^{-1}\circ g^{-1}
+ =u\circ(gh)^{-1}.
+\]
+Element neutralny nie zmienia surjekcji.
+Wreszcie cel surjekcji nie zmienia się
+w trakcie konstrukcji, co daje ostatnią tezę.
+\end{proof}
+
+Na całym $Q$ odwrotna implikacja nie wynika
+z powyższego stwierdzenia. Izomorficzność
+celów nie musi oznaczać, że dowolne dwie
+prezentacje różnią się zmianą bazy $W$.
+W szczególnym przypadku można to sprawdzić
+bezpośrednio.
+
+\begin{stwierdzenie}[Prezentacje przez pełną przestrzeń sekcji]
+\label{ga:st:git-quot-framing}
+Załóżmy, że dwa punkty $Q(k)$ reprezentowane
+przez $u_i:\mathcal E\to\mathcal F_i$,
+$i=1,2$, mają tę własność, że homomorfizmy
+\[
+ \alpha_i:W\longrightarrow
+ H^0(Z,\mathcal F_i\otimes\mathcal M^{\otimes m})
+\]
+indukowane przez $u_i$ są izomorfizmami.
+Wtedy punkty należą do tej samej orbity
+$\operatorname{GL}(W)$ dokładnie wtedy,
+gdy $\mathcal F_1\cong\mathcal F_2$.
+\end{stwierdzenie}
+\begin{proof}
+Konieczność wynika z
+\ref{ga:st:git-quot-action}.
+Niech $\varphi:\mathcal F_1\to\mathcal F_2$
+będzie izomorfizmem. Po zastosowaniu iloczynu tensorowego z
+$\mathcal M^{\otimes m}$ i wzięciu sekcji
+globalnych otrzymujemy izomorfizm
+$\varphi_m:H^0(Z,\mathcal F_1\otimes\mathcal M^{\otimes m})
+\to H^0(Z,\mathcal F_2\otimes\mathcal M^{\otimes m})$.
+Definiujemy
+$g=\alpha_2^{-1}\varphi_m\alpha_1\in\operatorname{GL}(W)$.
+Wówczas $\varphi_m\alpha_1=\alpha_2g$.
+Homomorfizmy z $W\otimes_k\mathcal O_Z$
+do snopa $\mathcal F_2\otimes\mathcal M^{\otimes m}$
+są jednoznacznie zadane przez odpowiadające
+im odwzorowania z $W$ do sekcji globalnych:
+wystarczy sprawdzić obrazy elementów bazy $W$.
+Z powyższej równości wynika więc
+$\varphi u_1=u_2\circ(g\otimes\id)$
+po zastosowaniu iloczynu tensorowego z wiązką $\mathcal M^{\otimes(-m)}$.
+Stąd $u_2=\varphi\circ u_1\circ(g^{-1}\otimes\id)$,
+czyli oba punkty są w tej samej orbicie.
+\end{proof}
+
+Skalary w $\operatorname{GL}(W)$ działają
+trywialnie na punktach Quot, a nawet
+na funktorze Quot: złożenie z odwrotnym
+skalarem na źródle jest równoważne
+pomnożeniu celu przez ten sam odwrotny
+skalar. Nie można zatem oczekiwać
+skończonych stabilizatorów dla pełnej
+grupy ogólnej liniowej, gdy $\dim W>0$.
+W konstrukcjach moduli stosuje się między
+innymi grupę specjalną liniową lub
+grupę rzutową ogólną liniową i odpowiednio
+dobraną linearyzację.
+
+Jeśli w konkretnym zadaniu skonstruujemy
+niezmienniczą całkowitą odmianę rzutową
+parametryzującą prezentacje oraz obfitą linearyzowaną
+wiązkę, przy założeniach dotyczących grupy i ciała
+z §8, to twierdzenie
+\ref{ga:thm:git-projective-quotient}
+zapewnia dobry iloraz zbioru półstabilnego.
+Jeżeli ponadto ciało ma charakterystykę zero,
+a grupa jest reduktywna w sensie strukturalnym,
+to na zbiorze stabilnym twierdzenie
+\ref{ga:thm:git-stable-open} zapewnia
+iloraz geometryczny.
+Jeżeli ponadto orbity odpowiadają dokładnie
+klasom izomorfizmu rozpatrywanych obiektów,
+to punkty geometrycznego ilorazu są
+w bijekcji z tymi klasami.
+
+Sama taka bijekcja nie dowodzi jednak
+reprezentowalności funktora moduli ani
+własności uniwersalnej grubej przestrzeni
+moduli. Trzeba jeszcze zbadać rodziny nad
+dowolnymi bazami, zgodność konstrukcji
+ze zmianą bazy i własność uniwersalną.
+W przypadku punktów ściśle półstabilnych
+dobry iloraz może utożsamiać różne orbity
+na podstawie przecięcia ich domknięć.
+To właśnie rozróżnienie między schematem
+parametryzującym prezentacje, ilorazem orbit
+stabilnych i dobrym ilorazem stanowi główny
+powód wprowadzenia GIT w teorii moduli.

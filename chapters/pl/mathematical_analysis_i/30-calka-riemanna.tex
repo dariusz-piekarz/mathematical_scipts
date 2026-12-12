@@ -1,0 +1,738 @@
+\chapter{Całka Riemanna}
+\providecommand{\atlasref}[2]{#2}
+\label{ma1:ch:riemann-integral}
+
+W rozdziale \ref{ma1:ch:primitives} szukaliśmy funkcji o zadanej pochodnej. Teraz niezależnie od tego zagadnienia skonstruujemy całkę oznaczoną funkcji ograniczonej na przedziale domkniętym. Dopiero po tej konstrukcji wykażemy jej związek z funkcjami pierwotnymi. W całym rozdziale, o ile nie zaznaczono inaczej, ustalamy $a,b\in\R$, $a<b$, przedział domknięty $I=[a,b]$ i rozpatrujemy funkcje $f:I\to\R$. Konwencję dla równych lub odwróconych końców wprowadzimy po udowodnieniu addytywności.
+
+\section{Podziały przedziału i sumy Darboux}
+\begin{definicja}
+\label{ma1:def:riemann-partition}
+Przy powyższych założeniach o $a,b,I$ podziałem przedziału $I$ nazywamy skończony ciąg $P=(x_0,\ldots,x_n)$ punktów $I$, gdzie $n\in\N_+$ oraz $a=x_0<x_1<\cdots<x_n=b$. Zbiór wszystkich takich podziałów oznaczamy przez $\mathcal P(I)$. Dla każdego podziału $P=(x_0,\ldots,x_n)$ będziemy oznaczać jego komórki przez $I_i=[x_{i-1},x_i]$ i ich długości przez $\Delta x_i=x_i-x_{i-1}>0$ dla $i=1,\ldots,n$. Definiujemy funkcję $\mathcal P(I)\to(0,\infty)$ wzorem
+\[
+ |P|=\max_{1\le i\le n}\Delta x_i.
+\]
+Liczbę $|P|$ nazywamy średnicą podziału. Dla $P,Q\in\mathcal P(I)$ mówimy, że $Q$ jest rozdrobnieniem $P$, jeśli zbiór punktów $P$ zawiera się w zbiorze punktów $Q$. Suma mnogościowa zbiorów punktów dwóch podziałów, uporządkowana rosnąco jako ciąg, jest ich wspólnym rozdrobnieniem.
+\end{definicja}
+\begin{definicja}
+\label{ma1:def:darboux-sums}
+Niech $f:I\to\R$ będzie ograniczona i niech $P=(x_0,\ldots,x_n)\in\mathcal P(I)$. Dla $i=1,\ldots,n$ oznaczamy $I_i=[x_{i-1},x_i]\subseteq I$ i definiujemy liczby $m_i,M_i\in\R$ oraz sumy $L(f,P),U(f,P)\in\R$:
+\[
+ m_i=\inf_{x\in I_i}f(x),\qquad M_i=\sup_{x\in I_i}f(x),\qquad
+ L(f,P)=\sum_{i=1}^n m_i\Delta x_i,\qquad
+ U(f,P)=\sum_{i=1}^n M_i\Delta x_i.
+\]
+Są to odpowiednio suma dolna i suma górna Darboux, określone na parach $(f,P)$ z funkcją ograniczoną $f:I\to\R$ i podziałem $P\in\mathcal P(I)$. Ich różnica wynosi $\sum_{i=1}^n\omega_i\Delta x_i$, gdzie $\omega_i=M_i-m_i\in[0,\infty)$ jest oscylacją $f$ na $I_i$.
+\end{definicja}
+Kresy istnieją dzięki ograniczoności $f$ i zupełności $\R$, ponieważ wszystkie $I_i$ są niepuste. Nie muszą być osiągane. Na przykład funkcja $f:[0,1]\to\R$ dana przez $f(x)=x$ dla $0<x<1$ i $f(0)=f(1)=1/2$ ma kres dolny $0$ i górny $1$: wartości $f(1/n)$ i $f(1-1/n)$ dla $n\in\N_+$, $n\ge2$, dążą odpowiednio do $0$ i $1$, lecz wszystkie wartości funkcji należą do $(0,1)$. W ogólnym kontekście $f:I\to\R$ ograniczonej i nieujemnej sumy można interpretować geometrycznie jako sumy iloczynów długości boków prostokątów $I_i\times[0,m_i]$ zawartych w zbiorze $\{(x,y)\in I\times\R:0\le y\le f(x)\}$ i prostokątów $I_i\times[0,M_i]$, których suma mnogościowa pokrywa ten zbiór. Dla funkcji zmieniających znak są to sumy ze znakiem.
+
+\begin{center}
+\begin{tikzpicture}[x=5.2cm,y=3.2cm,>=Stealth]
+ \draw[->] (-.07,0)--(1.12,0) node[right] {$x$};
+ \draw[->] (0,-.07)--(0,1.15) node[above] {$y$};
+ \foreach \i in {0,1,2,3}{
+   \pgfmathsetmacro{\l}{\i/4}
+   \pgfmathsetmacro{\r}{(\i+1)/4}
+   \pgfmathsetmacro{\lo}{\l*\l}
+   \pgfmathsetmacro{\hi}{\r*\r}
+   \fill[blue!18] (\l,0) rectangle (\r,\lo);
+   \fill[orange!30] (\l,\lo) rectangle (\r,\hi);
+   \draw[orange!80!black] (\l,0) rectangle (\r,\hi);
+   \draw[blue!65!black] (\l,\lo)--(\r,\lo);
+ }
+ \draw[very thick,black,domain=0:1,samples=100] plot (\x,{\x*\x});
+ \foreach \i in {1,2,3,4}{
+   \pgfmathsetmacro{\t}{\i/4}
+   \draw (\t,-.018)--(\t,.018);
+   \node[below] at (\t,-.02) {$x_{\i}$};
+ }
+ \node[below left] at (0,0) {$x_0$};
+ \node[above left] at (.88,.83) {$f(x)=x^2$};
+\end{tikzpicture}
+
+\small Rysunek: suma dolna (niebieska) i suma górna (niebieska wraz z pomarańczową częścią) dla $f(x)=x^2$ i czterech równych podprzedziałów $[0,1]$. Pomarańczowa część przedstawia różnicę sum.
+\end{center}
+
+\begin{lemat}
+\label{ma1:lem:darboux-refinement}
+Niech $f:I\to\R$ będzie ograniczona, $P,Q\in\mathcal P(I)$ i niech $Q$ będzie rozdrobnieniem $P$. Wtedy
+\[
+ L(f,P)\le L(f,Q)\le U(f,Q)\le U(f,P).
+\]
+Ponadto dla dowolnych $P,R\in\mathcal P(I)$ zachodzi $L(f,P)\le U(f,R)$.
+\end{lemat}
+\begin{proof}
+Przy założeniach lematu każdy podprzedział $[x_{i-1},x_i]$ podziału $P=(x_0,\ldots,x_n)$, $i=1,\ldots,n$, jest sumą mnogościową kolejnych podprzedziałów podziału $Q$. Kres dolny na każdym mniejszym przedziale jest nie mniejszy niż kres dolny na większym, a kres górny jest nie większy niż kres górny na większym. Mnożymy te nierówności przez dodatnie długości mniejszych przedziałów i sumujemy; suma ich długości jest długością większego przedziału, ponieważ przyrosty teleskopują. Otrzymujemy zewnętrzne nierówności. Środkowa wynika z porównania kresu dolnego z górnym na każdej komórce $Q$. Dla dowolnych $P,R\in\mathcal P(I)$ bierzemy ich wspólne rozdrobnienie $Q$; wtedy $L(f,P)\le L(f,Q)\le U(f,Q)\le U(f,R)$.
+\end{proof}
+\begin{definicja}
+\label{ma1:def:riemann-integral}
+Dla ograniczonej funkcji $f:I\to\R$ definiujemy liczby rzeczywiste, całkę dolną i górną na ustalonym $I$, biorąc kresy po wszystkich $P\in\mathcal P(I)$:
+\[
+ \underline{\mathcal I}(f)=\sup_{P\in\mathcal P(I)} L(f,P),\qquad
+ \overline{\mathcal I}(f)=\inf_{P\in\mathcal P(I)} U(f,P).
+\]
+Jeżeli te liczby są równe, mówimy, że $f$ jest całkowalna w sensie Riemanna na $[a,b]$, a wspólną wartość oznaczamy przez $\int_a^b f(x)\,\dd x$.
+\end{definicja}
+Wybieramy $m,M\in\R$ takie, że $m\le f(x)\le M$ dla każdego $x\in I$. Wszystkie sumy leżą w $[m(b-a),M(b-a)]$, a $\mathcal P(I)$ jest niepusty, gdyż zawiera $(a,b)$ jako ciąg dwuelementowy. Oba kresy są więc skończone. Z lematu \ref{ma1:lem:darboux-refinement}, najpierw biorąc supremum po $P\in\mathcal P(I)$, a następnie infimum po $R\in\mathcal P(I)$, dostajemy $\underline{\mathcal I}(f)\le\overline{\mathcal I}(f)$.
+
+
+\begin{twierdzenie}[Kryterium Darboux]
+\label{ma1:thm:darboux-criterion}
+Funkcja ograniczona $f:I\to\R$ jest całkowalna w sensie Riemanna na $I$ wtedy i tylko wtedy, gdy dla każdego $\varepsilon>0$ istnieje $P\in\mathcal P(I)$ takie, że $U(f,P)-L(f,P)<\varepsilon$.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli obie całki są równe $A\in\R$, to dla dowolnego $\varepsilon>0$ z definicji kresów wybieramy $P,R\in\mathcal P(I)$ takie, że $L(f,P)>A-\varepsilon/2$ i $U(f,R)<A+\varepsilon/2$. Dla ich wspólnego rozdrobnienia $Q\in\mathcal P(I)$ mamy $U(f,Q)-L(f,Q)\le U(f,R)-L(f,P)<\varepsilon$. Odwrotnie, dla każdego $P\in\mathcal P(I)$ mamy
+\[
+ 0\le\overline{\mathcal I}(f)-\underline{\mathcal I}(f)
+ \le U(f,P)-L(f,P).
+\]
+Lewa różnica całek nie zależy od $P$. Jeżeli dla każdego $\varepsilon>0$ możemy dobrać $P$ tak, że prawa strona jest mniejsza od $\varepsilon$, to różnica całek jest zerowa.
+\end{proof}
+
+\section{Sumy Riemanna i równoważność konstrukcji}
+\begin{definicja}
+\label{ma1:def:riemann-sum}
+Niech $f:I\to\R$ będzie dowolną funkcją, $P=(x_0,\ldots,x_n)\in\mathcal P(I)$, a $\xi=(\xi_1,\ldots,\xi_n)\in\prod_{i=1}^n[x_{i-1},x_i]$ ciągiem punktów wyróżnionych. Definiujemy sumę Riemanna $S(f,P,\xi)\in\R$ wzorem
+\[
+ S(f,P,\xi)=\sum_{i=1}^n f(\xi_i)\Delta x_i.
+\]
+Granica sum Riemanna przy $|P|\to0$ wynosi $A\in\R$, jeżeli dla każdego $\varepsilon>0$ istnieje $\delta>0$ takie, że dla każdego $P=(x_0,\ldots,x_n)\in\mathcal P(I)$ o $|P|<\delta$ i każdego $\xi\in\prod_{i=1}^n[x_{i-1},x_i]$ mamy $|S(f,P,\xi)-A|<\varepsilon$. Funkcję $f:I\to\R$ nazywamy całkowalną w sensie Riemanna według tej definicji, jeżeli istnieje taka skończona granica $A$. Jest ona jednoznaczna: dla dwóch granic $A,A'\in\R$ i dowolnego $\varepsilon>0$ wybieramy podział o średnicy mniejszej od obu dodatnich liczb $\delta$ odpowiadających dokładności $\varepsilon/2$ (dzieląc $I$ na dostatecznie wiele równych części). Dla dowolnego ciągu znaczników $\xi$ tego podziału, oznaczając $S=S(f,P,\xi)\in\R$, otrzymujemy $|A-A'|\le |A-S|+|S-A'|<\varepsilon$. Oznaczamy tę granicę przez $\int_a^b f(x)\,\dd x$.
+\end{definicja}
+Istnienie skończonej granicy sum Riemanna $A\in\R$ dla $f:I\to\R$ wymusza ograniczoność $f$. Istotnie, wybieramy $\delta>0$ odpowiadające dokładności $1$ w definicji granicy i ustalamy $P=(x_0,\ldots,x_n)\in\mathcal P(I)$ o średnicy mniejszej od $\delta$. Jeśli $f$ byłaby nieograniczona, na co najmniej jednym podprzedziale $I_i=[x_{i-1},x_i]$, $i\in\{1,\ldots,n\}$, byłaby nieograniczona co do modułu: w przeciwnym razie maksimum skończenie wielu ograniczeń dla komórek pokrywających $I$ ograniczałoby moduł $f$ na całym $I$. Ustalając wszystkie pozostałe punkty wyróżnione i zmieniając tylko $\xi_i\in I_i$, otrzymalibyśmy sumy postaci $K+\Delta x_i f(\xi_i)$, gdzie $K\in\R$ jest ustaloną sumą pozostałych wkładów (zerem dla pustej sumy). Moduły tych sum byłyby nieograniczone, ponieważ $\Delta x_i>0$. Przeczy to warunkowi $|S(f,P,\xi)-A|<1$ dla każdego wyboru punktów wyróżnionych.
+
+Jeżeli natomiast $f:I\to\R$ jest ograniczona, to dla każdego podziału $P=(x_0,\ldots,x_n)\in\mathcal P(I)$ i każdego wyboru $\xi\in\prod_{i=1}^n I_i$ zachodzi $L(f,P)\le S(f,P,\xi)\le U(f,P)$, ponieważ $m_i\le f(\xi_i)\le M_i$ dla wszystkich $i=1,\ldots,n$.
+
+
+\begin{twierdzenie}
+\label{ma1:thm:riemann-darboux-equivalence}
+Dla ograniczonej funkcji $f:I\to\R$ całkowalność z definicji \ref{ma1:def:riemann-integral} jest równoważna istnieniu skończonej granicy sum Riemanna przy $|P|\to0$. W obu przypadkach otrzymujemy tę samą wartość.
+\end{twierdzenie}
+\begin{proof}
+Załóżmy całkowalność według definicji \ref{ma1:def:riemann-integral} i oznaczmy całkę przez $A\in\R$. Ustalmy $\varepsilon>0$ i wybierzmy $P_0\in\mathcal P(I)$ z $U(f,P_0)-L(f,P_0)<\varepsilon/2$ na mocy kryterium Darboux. Niech $k\in\N_0$ oznacza liczbę jego punktów wewnętrznych, a $B>0$ spełnia $|f(x)|\le B$ dla wszystkich $x\in I$.
+
+Dla dowolnego $P=(x_0,\ldots,x_n)\in\mathcal P(I)$ weźmy wspólne rozdrobnienie $Q\in\mathcal P(I)$ podziałów $P,P_0$. Podprzedział $P$ zmienia się w tym rozdrobnieniu tylko wtedy, gdy zawiera w swoim wnętrzu punkt $P_0$. Takich podprzedziałów jest co najwyżej $k$, ponieważ ich wnętrza są parami rozłączne i w każdym znajduje się przynajmniej jeden punkt wewnętrzny $P_0$. Ich łączna długość jest nie większa niż $k|P|$. Punkty $P_0$ pokrywające się z końcami podprzedziałów $P$ nie powodują ich rozdrobnienia. Na każdej takiej komórce $I_i$ podziału $P$, o długości $\Delta x_i$, zarówno stary wkład do sumy górnej, jak i suma nowych wkładów należą do przedziału $[-B\Delta x_i,B\Delta x_i]$. Różnica jest więc nie większa niż $2B\Delta x_i$. Te same oszacowania obowiązują dla wkładów do sumy dolnej, ponieważ również wszystkie kresy dolne należą do $[-B,B]$. Z lematu \ref{ma1:lem:darboux-refinement} wynika
+\[
+ \begin{split}
+ U(f,P)&\le U(f,Q)+2Bk|P|\le U(f,P_0)+2Bk|P|,\\
+ L(f,P)&\ge L(f,Q)-2Bk|P|\ge L(f,P_0)-2Bk|P|.
+ \end{split}
+\]
+Ponieważ $L(f,P_0)\le A\le U(f,P_0)$ oraz dla dowolnego wyboru $\xi\in\prod_{i=1}^n I_i$ zachodzi $L(f,P)\le S(f,P,\xi)\le U(f,P)$, mamy
+\[
+ -\bigl(U(f,P_0)-L(f,P_0)\bigr)-2Bk|P|
+ \le S(f,P,\xi)-A
+ \le U(f,P_0)-L(f,P_0)+2Bk|P|.
+\]
+Każda suma Riemanna dla $P$ spełnia zatem
+\[
+ |S(f,P,\xi)-A|<\varepsilon/2+2Bk|P|.
+\]
+Wybieramy $\delta=\varepsilon/(4B(k+1))>0$, także gdy $k=0$. Wtedy prawa strona jest mniejsza od $\varepsilon$ dla każdego $P\in\mathcal P(I)$ o $|P|<\delta$, niezależnie od wyboru punktów wyróżnionych.
+
+Odwrotnie, załóżmy warunek graniczny dla sum Riemanna z granicą $A\in\R$. Dla dowolnego $\varepsilon>0$ wybieramy $\delta>0$ odpowiadające dokładności $\varepsilon/4$ i podział $P=(x_0,\ldots,x_n)\in\mathcal P(I)$ o średnicy mniejszej od $\delta$ (na przykład podział na $n\in\N_+$ równych części dla $n>(b-a)/\delta$). Z definicji kresów, niezależnie od tego, czy są osiągane, dla każdego $i=1,\ldots,n$ można wybrać $\xi_i^+,\xi_i^-\in I_i$ tak, aby
+\[
+ M_i-f(\xi_i^+)<\frac{\varepsilon}{4(b-a)},\qquad
+ f(\xi_i^-)-m_i<\frac{\varepsilon}{4(b-a)}.
+\]
+Po pomnożeniu przez długości i zsumowaniu otrzymujemy
+$U(f,P)<S(f,P,\xi^+)+\varepsilon/4<A+\varepsilon/2$
+oraz $L(f,P)>S(f,P,\xi^-)-\varepsilon/4>A-\varepsilon/2$.
+Zatem $U(f,P)-L(f,P)<\varepsilon$. Kryterium Darboux daje całkowalność. Jeżeli $J\in\R$ oznacza uzyskaną całkę na ustalonym $I$ (niezależną od wybranego $P$), to $L(f,P)\le J\le U(f,P)$, więc $|J-A|<\varepsilon/2$. Ponieważ $\varepsilon>0$ było dowolne, mamy $J=A$.
+\end{proof}
+Istotna jest dowolność podziałów i punktów wyróżnionych. Zbieżność sum dla jednego szczególnego ciągu podziałów i jednego wyboru punktów nie wystarcza.
+
+\section{Kryteria całkowalności i kontrprzykłady}
+\begin{twierdzenie}
+\label{ma1:thm:riemann-continuous}
+Każda funkcja $f:I\to\R$ ciągła względem $I=[a,b]$ jest całkowalna w sensie Riemanna na $I$.
+\end{twierdzenie}
+\begin{proof}
+Funkcja jest ograniczona z twierdzenia \ref{ma1:cor:interval-extrema} i jednostajnie ciągła z twierdzenia \ref{ma1:cor:interval-uniform}. Dla $\varepsilon>0$ istnieje $\delta>0$ takie, że $|f(s)-f(t)|<\varepsilon/(2(b-a))$ dla wszystkich $s,t\in I$ z $|s-t|<\delta$. Wybieramy $P=(x_0,\ldots,x_n)\in\mathcal P(I)$ o $|P|<\delta$ przez podział na dostatecznie wiele równych części. Dla tego podziału oscylacja na każdej komórce $I_i$, $i=1,\ldots,n$, jest nie większa niż $\varepsilon/(2(b-a))$ (możemy wziąć punkty osiągania maksimum i minimum). Stąd $U(f,P)-L(f,P)\le\varepsilon/2<\varepsilon$. Stosujemy kryterium Darboux.
+\end{proof}
+\begin{twierdzenie}
+\label{ma1:thm:riemann-monotone}
+Każda funkcja $f:I\to\R$ monotoniczna (niemalejąca lub nierosnąca) na $I$ jest całkowalna w sensie Riemanna na $I$.
+\end{twierdzenie}
+\begin{proof}
+Dla dowolnego $P=(x_0,\ldots,x_n)\in\mathcal P(I)$, jeśli $f$ jest niemalejąca, to dla $i=1,\ldots,n$ mamy $m_i=f(x_{i-1})$, $M_i=f(x_i)$, a wartości funkcji leżą pomiędzy $f(a)$ i $f(b)$. Zatem
+\[
+ U(f,P)-L(f,P)\le |P|\sum_{i=1}^n(f(x_i)-f(x_{i-1}))
+ =|P|(f(b)-f(a)).
+\]
+Dla funkcji nierosnącej mamy $m_i=f(x_i)$ i $M_i=f(x_{i-1})$ dla $i=1,\ldots,n$; sumowanie różnic $f(x_{i-1})-f(x_i)$ daje oszacowanie $|P|(f(a)-f(b))$, a wartości $f$ leżą między $f(b)$ i $f(a)$. W obu przypadkach funkcja jest ograniczona, a różnica sum jest nie większa od $|P||f(b)-f(a)|$. Jeśli $f(a)=f(b)$, różnica sum jest zerowa. W przeciwnym razie dla dowolnego $\varepsilon>0$ wybieramy podział o średnicy mniejszej niż $\varepsilon/|f(b)-f(a)|$. Kryterium Darboux daje całkowalność.
+\end{proof}
+\begin{twierdzenie}
+\label{ma1:thm:riemann-finite-discontinuities}
+Niech $f:I\to\R$ będzie ograniczona i ciągła względem $I$ w każdym punkcie $I\setminus D$, gdzie $D\subseteq I$ jest zbiorem skończonym. Wówczas $f$ jest całkowalna w sensie Riemanna na $I$.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $B>0$ takie, że $|f(x)|\le B$ dla wszystkich $x\in I$, i dowolne $\varepsilon>0$. Oznaczmy $k=|D|\in\N_0$. Gdy $k=0$, stosujemy twierdzenie \ref{ma1:thm:riemann-continuous}. Gdy $k>0$, zapisujemy $D=\{d_1,\ldots,d_k\}$ z parami różnymi $d_j\in I$. Wybieramy $\rho>0$ mniejsze od $(b-a)/2$ oraz $\varepsilon/(8Bk)$, a gdy $k\ge2$, także od połowy najmniejszej odległości między różnymi $d_j$. Dla każdego $j=1,\ldots,k$ bierzemy domknięty podprzedział $J_j\subseteq I$
+\[
+ J_j=[\max(a,d_j-\rho),\min(b,d_j+\rho)].
+\]
+Każdy $J_j$, $j=1,\ldots,k$, ma dodatnią długość, zawiera $d_j$ we wnętrzu względem $[a,b]$ i nie przecina żadnego innego $J_i$. Suma długości jest nie większa niż $2k\rho<\varepsilon/(4B)$. Do podziału dodajemy $a,b$ oraz wszystkie końce $J_j$. Na nich łączny wkład do różnicy sum jest mniejszy od $2B\varepsilon/(4B)=\varepsilon/2$.
+
+Pozostałe odcinki o dodatniej długości pomiędzy tymi przedziałami są domknięte i nie zawierają punktów nieciągłości: końce wewnętrzne wybranych przedziałów nie są tymi punktami. Na każdym z tych odcinków funkcja jest ciągła. Jest ich skończenie wiele, powiedzmy $\ell\in\N_0$. Jeżeli $\ell>0$, wybieramy na każdym podział z różnicą sum mniejszą od $\varepsilon/(2\ell)$ na mocy twierdzenia \ref{ma1:thm:riemann-continuous} zastosowanego do ciągłego ograniczenia i kryterium Darboux. Łączymy wszystkie podziały. Wkłady na pozostałych odcinkach sumują się do mniej niż $\varepsilon/2$; gdy $\ell=0$, ich wkład wynosi zero. Cała różnica sum jest mniejsza od $\varepsilon$.
+\end{proof}
+\begin{przyklad}
+\label{ma1:ex:riemann-dirichlet}
+Funkcja charakterystyczna $\chi_{\Q\cap I}:I\to\{0,1\}\subseteq\R$ nie jest całkowalna w sensie Riemanna na $I$. Każdy podprzedział dodatniej długości zawiera liczbę wymierną oraz niewymierną. Dla przypomnienia: dla $u,v\in\R$, $u<v$, wybieramy $N\in\N_+$ z $N(v-u)>1$, a następnie $m\in\Z$ z $Nu<m<Nv$; wtedy $m/N\in(u,v)$. Wybierając wymierną w $(u-\sqrt2,v-\sqrt2)$ i dodając $\sqrt2$, otrzymujemy liczbę niewymierną w $(u,v)$. Zatem dla dowolnego $P=(x_0,\ldots,x_n)\in\mathcal P(I)$ i $i=1,\ldots,n$ mamy $m_i=0$, $M_i=1$. Stąd $L(\chi_{\Q\cap I},P)=0$, $U(\chi_{\Q\cap I},P)=b-a$, co przeczy kryterium Darboux. Wybierając wszystkie znaczniki wymierne w odpowiednich komórkach, dostajemy sumę Riemanna $b-a$, a wybierając wszystkie niewymierne, dostajemy zero, nawet dla dowolnie małych średnic.
+\end{przyklad}
+
+\begin{przyklad}[Całka Darboux funkcji Thomae'a]
+\label{ma1:ex:thomae-riemann}
+W tym przykładzie zmieniamy przedział na $[0,1]$ i przez $T:[0,1]\to[0,1]$ oznaczamy ograniczenie funkcji Thomae'a z przykładu \ref{ma1:ex:thomae} do $[0,1]$. Definicję, dowód istnienia granicy przekłutej oraz wykres podano w tamtym przykładzie. Tutaj wykażemy, że $T$ jest całkowalna w sensie Darboux i ma całkę równą zeru.
+Dla dowolnego $P\in\mathcal P([0,1])$ mamy $L(T,P)=0$, gdyż każdy podprzedział zawiera liczbę niewymierną, a $T\ge0$. Ustalmy $\varepsilon>0$ i wybierzmy $N\in\N_+$ z $1/N<\varepsilon/2$. Niech $E_N=\{p/q\in[0,1]:p\in\Z,\ q\in\N_+,\ \gcd(|p|,q)=1,\ q\le N\}$. Jest to zbiór skończony z argumentu o ograniczonych mianownikach w przykładzie \ref{ma1:ex:thomae}. Oznaczmy $k=|E_N|\in\N_+$ (zbiór zawiera $0$). Wybieramy podział $P\in\mathcal P([0,1])$ o średnicy mniejszej niż $\varepsilon/(4k)$. Każdy punkt $E_N$ należy do co najwyżej dwóch domkniętych podprzedziałów, dlatego podprzedziałów przecinających $E_N$ jest co najwyżej $2k$, a suma ich długości nie przekracza $2k|P|$. Na nich $T\le1$, zaś na pozostałych $T\le1/N$, ponieważ każdy ich punkt jest niewymierny lub ma mianownik większy niż $N$ w zapisie nieskracalnym. Otrzymujemy
+\[
+0\le U(T,P)-L(T,P)=U(T,P)
+\le 2k|P|+\frac1N<\varepsilon.
+\]
+Z kryterium Darboux wynika całkowalność w sensie Darboux. Ponieważ każda suma dolna wynosi zero, wspólna wartość obu całek Darboux jest równa zeru, czyli $\int_0^1 T(x)\,\dd x=0$.
+\end{przyklad}
+
+\section{Zawartość Jordana i całka Riemanna}
+
+Zbiorem elementarnym $E\subseteq\R$ nazywamy skończoną sumę mnogościową ograniczonych przedziałów dowolnego typu, także jednopunktowych; dopuszczamy sumę pustą, czyli $\varnothing$. Długością niepustego ograniczonego przedziału o końcach $u,v\in\R$, $u\le v$, nazywamy $v-u$, niezależnie od tego, czy końce należą do przedziału. W szczególności długość przedziału jednopunktowego wynosi zero. Przyjmujemy $|\varnothing|=0$.
+
+Dla ustalonej reprezentacji niepustego $E$ uporządkujmy rosnąco wszystkie różne końce występujących w niej niepustych przedziałów, $t_0<\cdots<t_m$ ($m\in\N_0$). Na każdej otwartej komórce $(t_{i-1},t_i)$, $i=1,\ldots,m$, członkostwo w $E$ jest stałe: żaden z przedziałów reprezentacji nie ma końca wewnątrz komórki. Poza odcinkiem $[t_0,t_m]$ zbiór $E$ jest pusty. Definiujemy długość $|E|\in[0,\infty)$ (nie liczebność zbioru) jako sumę długości $t_i-t_{i-1}$ tych komórek, które są zawarte w $E$; należące do $E$ pojedyncze punkty $t_i$ mają długość zero. Gdy $m=0$, suma jest pusta i wynosi zero. Dodanie dalszych punktów rozdrobnienia nie zmienia wyniku: długości nowych komórek w każdej dawnej komórce sumują się do jej długości, a nowe pojedyncze punkty mają długość zero. Dla dwóch reprezentacji $E$ używamy wspólnego rozdrobnienia wyznaczonego przez sumę mnogościową zbiorów ich końców. Na każdej jego komórce obie reprezentacje opisują ten sam zbiór $E$, więc wynik jest jednakowy. Długość jest zatem dobrze określona i równa sumie długości przedziałów reprezentacji o parami rozłącznych wnętrzach.
+
+Dla dwóch zbiorów elementarnych $E,H\subseteq\R$ przyjmujemy wspólne rozdrobnienie zbioru końców ich reprezentacji. Jeśli oba są puste, rozważane niżej własności zachodzą bezpośrednio; w przeciwnym razie zbiór końców jest niepusty. W każdej otwartej komórce członkostwo w każdym z nich jest stałe, a w punktach końcowych członkostwo rozpatrujemy osobno. Wynika stąd, że $H\setminus E$ i $E\cap H$ są elementarne: są sumami skończenie wielu takich otwartych komórek i punktów. Jeżeli $E\subseteq H$, każda komórka zaliczana do długości $E$ jest zaliczana do długości $H$, a pozostałe komórki zaliczane do długości $H$ składają się na długość $H\setminus E$. Zatem $|E|\le|H|$ oraz $|H\setminus E|=|H|-|E|$, także dla zbiorów pustych.
+
+Dla ograniczonego zbioru $A\subseteq\R$ definiujemy zawartości dolną i górną Jordana:
+\[
+ c_*(A)=\sup\{|E|:E\subseteq A,\ E\ \text{elementarny}\},\qquad
+ c^*(A)=\inf\{|H|:A\subseteq H,\ H\ \text{elementarny}\}.
+\]
+Zbiór dopuszczalnych przybliżeń dolnych zawiera $\varnothing$, a górnych zawiera dowolny ograniczony przedział domknięty pokrywający $A$. Dla dowolnych dopuszczalnych przybliżeń $E,H$ mamy $E\subseteq H$, więc $|E|\le|H|$. Ustalony przedział pokrywający $A$ ogranicza z góry wszystkie długości przybliżeń dolnych, a zero ogranicza z dołu długości przybliżeń górnych. Oba kresy są zatem dobrze określonymi liczbami w $[0,\infty)$ i $c_*(A)\le c^*(A)$. Zbiór $A$ nazywamy mierzalnym w sensie Jordana, jeżeli $c_*(A)=c^*(A)$; wspólną wartość oznaczamy przez $c(A)$ i nazywamy zawartością Jordana zbioru $A$.
+
+\begin{twierdzenie}[Elementarne kryterium całkowalności funkcji charakterystycznej]
+\label{ma1:thm:jordan-elementary}
+Dla zbioru $A\subseteq I=[a,b]$ funkcja charakterystyczna $\chi_A:I\to\{0,1\}\subseteq\R$ jest całkowalna w sensie Riemanna wtedy i tylko wtedy, gdy $c_*(A)=c^*(A)$. W takim przypadku $c(A)=\int_a^b\chi_A(x)\,\mathrm dx$.
+\end{twierdzenie}
+\begin{proof}
+Niech $P=(x_0,\ldots,x_n)\in\mathcal P(I)$. Suma mnogościowa domkniętych komórek $I_i$ zawartych w $A$ jest zbiorem elementarnym zawartym w $A$, a jej długość jest sumą dolną $L(\chi_A,P)$, ponieważ kres dolny wynosi $1$ dokładnie na takich komórkach, a na pozostałych $0$. Suma mnogościowa domkniętych komórek przecinających $A$ zawiera $A$, a jej długość jest sumą górną $U(\chi_A,P)$, ponieważ kres górny wynosi $1$ dokładnie na tych komórkach. W obu przypadkach komórki mają rozłączne wnętrza, a jeśli żadnej nie wybrano, suma jest pusta i ma długość zero. Zatem
+\[
+ L(\chi_A,P)\le c_*(A)\le c^*(A)\le U(\chi_A,P).
+\]
+Jeżeli $\chi_A$ jest całkowalna w sensie Riemanna,
+to kres górny sum dolnych i kres dolny sum górnych
+są równe całce Riemanna. Biorąc te kresy w powyższych
+nierównościach, otrzymujemy
+\[
+ \int_a^b\chi_A(x)\,\mathrm dx
+ \le c_*(A)\le c^*(A)
+ \le\int_a^b\chi_A(x)\,\mathrm dx.
+\]
+Wszystkie wielkości są zatem równe.
+
+Odwrotnie, jeżeli $c_*(A)=c^*(A)$, dla dowolnego $\varepsilon>0$ wybieramy zbiory elementarne $E,H$ takie, że $E\subseteq A\subseteq H$ i $|H|-|E|<\varepsilon/2$, korzystając z definicji obu kresów. Zastępując w razie potrzeby $H$ przez elementarny zbiór $H\cap I$, zachowujemy te inkluzje i oszacowanie długości dzięki monotoniczności. Mamy więc $E\subseteq A\subseteq H\subseteq I$. Niech $K\subseteq I$ będzie skończonym zbiorem końców niepustych przedziałów w wybranych reprezentacjach $E,H$ (dla zbioru pustego wybieramy pustą reprezentację). Oznaczmy przez $k\in\N_0$ liczbę punktów zbioru $K$. Tworzymy podział zawierający $K\cup\{a,b\}$ i rozdrabniamy go do podziału $P\in\mathcal P(I)$ o tak małej średnicy, aby $2k|P|<\varepsilon/2$; jeśli $k=0$, wyrażenie to wynosi zero dla każdego podziału. Każdy punkt $K$ należy do co najwyżej dwóch domkniętych komórek, więc łączna długość komórek dotykających $K$, liczonych bez powtórzeń, jest nie większa niż $2k|P|$. Każda pozostała komórka, na której $\chi_A$ nie jest stała, musi leżeć w $H\setminus E$: członkostwo w $E$ i w $H$ jest na niej stałe, a zawieranie się w $E$ lub rozłączność z $H$ wymuszałaby stałość $\chi_A$. Suma mnogościowa tych pozostałych niejednorodnych komórek jest elementarna i zawarta w $H\setminus E$, a ponieważ wnętrza komórek są rozłączne, suma ich długości nie przekracza $|H\setminus E|=|H|-|E|<\varepsilon/2$. Oscylacja $\chi_A$ na każdej komórce wynosi $0$ lub $1$, więc różnica sum Darboux jest mniejsza niż $\varepsilon$. Kryterium Darboux daje całkowalność w sensie Riemanna.
+\end{proof}
+Związek zawartości Jordana z miarą Lebesgue'a omówimy po skonstruowaniu tej miary w rozdziale \ref{ma1:ch:lebesgue-integral}.
+
+\section{Własności całki oznaczonej}
+\begin{twierdzenie}
+\label{ma1:thm:riemann-algebra}
+Niech $f,g:[a,b]\to\R$ będą całkowalne w sensie Riemanna i niech $\alpha,\beta\in\R$. Wówczas funkcje $\alpha f+\beta g$, $fg$ oraz $|f|$ są całkowalne na $[a,b]$. Ponadto
+\[
+ \int_a^b(\alpha f+\beta g)\,\dd x
+ =\alpha\int_a^b f\,\dd x+\beta\int_a^b g\,\dd x.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla dowolnego podziału $P\in\mathcal P([a,b])$ i dowolnego dopuszczalnego ciągu punktów wyróżnionych $\xi$ suma Riemanna funkcji $\alpha f+\beta g$ jest sumą odpowiednich sum pomnożonych przez skalary. Niech $A=\int_a^b f\,\dd x$ i $C=\int_a^b g\,\dd x$. Dla zadanej liczby $\varepsilon>0$ wybieramy progi $\delta_f,\delta_g>0$ z definicji całki Riemanna dla dokładności $\varepsilon/(1+|\alpha|+|\beta|)$ i odpowiednio funkcji $f,g$. Przyjmujemy $\delta=\min(\delta_f,\delta_g)>0$. Dla każdego $P$ o $|P|<\delta$ i każdego dopuszczalnego $\xi$ nierówność trójkąta daje błąd mniejszy od $\varepsilon$ względem $\alpha A+\beta C$. Twierdzenie \ref{ma1:thm:riemann-darboux-equivalence} dowodzi całkowalności i wzoru.
+
+Niech $B>0$ będzie wspólnym ograniczeniem modułów $|f(x)|,|g(x)|$ dla wszystkich $x\in[a,b]$. Dla dowolnego podziału $P=(x_0,\ldots,x_n)\in\mathcal P([a,b])$, każdego $i=1,\ldots,n$ i dowolnych $s,t\in I_i=[x_{i-1},x_i]$ mamy
+\[
+ |f(s)g(s)-f(t)g(t)|\le B|g(s)-g(t)|+B|f(s)-f(t)|.
+\]
+Oscylacja ograniczonej funkcji $h:E\to\R$ na niepustym zbiorze $E$ jest równa $\sup_{s,t\in E}|h(s)-h(t)|$. Istotnie, dla liczb $m=\inf_{x\in E}h(x)$ i $M=\sup_{x\in E}h(x)$ zachodzi $|h(s)-h(t)|\le M-m$ dla wszystkich $s,t\in E$. Dla dowolnego $\eta>0$ wybieramy $s,t\in E$ z $h(s)>M-\eta/2$ i $h(t)<m+\eta/2$. Wówczas $|h(s)-h(t)|\ge h(s)-h(t)>M-m-\eta$. Dowolność $\eta$ daje przeciwną nierówność. Zatem oscylacja iloczynu na podprzedziale jest nie większa niż $B$ razy suma oscylacji czynników. Dla dowolnego $\varepsilon>0$ wybieramy podziały przedziału $[a,b]$, dla których różnice sum Darboux odpowiednio funkcji $f$ i $g$ są mniejsze od $\varepsilon/(2B)$. Na ich wspólnym rozdrobnieniu $Q=(y_0,\ldots,y_n)$ różnice nadal spełniają te oszacowania. Sumując oszacowania oscylacji na $[y_{i-1},y_i]$ z wagami $y_i-y_{i-1}$ dla $i=1,\ldots,n$, otrzymujemy
+\[
+ U(fg,Q)-L(fg,Q)
+ \le B\bigl(U(f,Q)-L(f,Q)+U(g,Q)-L(g,Q)\bigr)
+ <\varepsilon.
+\]
+Iloczyn jest ograniczony przez $B^2$, więc stosujemy kryterium Darboux. Dla modułu korzystamy, dla dowolnych $s,t$ w jednej komórce dowolnego podziału, z nierówności $||f(s)|-|f(t)||\le |f(s)-f(t)|$, co daje nie większą oscylację niż dla $f$. Kryterium Darboux kończy dowód.
+\end{proof}
+
+\begin{twierdzenie}
+\label{ma1:thm:riemann-order}
+Niech $f,g:[a,b]\to\R$ będą całkowalne w sensie Riemanna. Jeżeli $f(x)\le g(x)$ dla każdego $x\in[a,b]$, to $\int_a^b f\,\dd x\le\int_a^b g\,\dd x$. Jeżeli liczby $m,M\in\R$ spełniają $m\le f(x)\le M$ dla każdego $x\in[a,b]$, to
+\[
+ m(b-a)\le\int_a^b f\,\dd x\le M(b-a),\qquad
+ \left|\int_a^b f\,\dd x\right|\le\int_a^b |f|\,\dd x.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla dowolnego podziału $P\in\mathcal P([a,b])$ i dowolnego dopuszczalnego ciągu punktów wyróżnionych $\xi$ zachodzi $S(f,P,\xi)\le S(g,P,\xi)$. Wybieramy ciąg podziałów na $n\in\N_+$ równych części i dowolne dopuszczalne punkty wyróżnione dla każdego z nich; ich średnice dążą do zera, więc obie sumy dążą do odpowiednich całek. Przejście do granicy zachowuje nieostrą nierówność. Całka funkcji stałej o wartości $c\in\R$ na $[a,b]$ wynosi $c(b-a)$, gdyż każda jej suma Riemanna jest równa tej liczbie. Porównujemy $f$ z funkcjami stałymi o wartościach $m,M$. Nierówności $-|f(x)|\le f(x)\le |f(x)|$ dla $x\in[a,b]$ wraz z liniowością i całkowalnością modułu dają ostatnią tezę.
+\end{proof}
+
+\begin{twierdzenie}[Addytywność względem przedziału]
+\label{ma1:thm:riemann-additivity}
+Niech $a,c,b\in\R$, $a<c<b$, i niech $f:[a,b]\to\R$ będzie ograniczona. Jest ona całkowalna w sensie Riemanna na $[a,b]$ wtedy i tylko wtedy, gdy jej ograniczenia do $[a,c]$ i $[c,b]$ są całkowalne w tym sensie. Wówczas
+\[
+ \int_a^b f\,\dd x=\int_a^c f\,\dd x+\int_c^b f\,\dd x.
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $f$ jest całkowalna na całym przedziale, dla $\varepsilon>0$ wybieramy podział z różnicą sum mniejszą od $\varepsilon$ i dodajemy do niego punkt $c$. Różnica nie wzrasta. Jest ona sumą dwóch nieujemnych różnic dla podziałów ograniczonych do obu przedziałów, więc każda z nich jest mniejsza od $\varepsilon$. Kryterium Darboux daje całkowalność ograniczeń.
+
+Odwrotnie, dla dowolnego $\varepsilon>0$ wybieramy dla obu ograniczeń podziały z różnicą sum Darboux mniejszą od $\varepsilon/2$. Łączymy je w podział $P$ przedziału $[a,b]$, porządkując rosnąco sumę zbiorów ich punktów (wspólny punkt $c$ występuje raz). Różnica sum na całym przedziale jest sumą obu różnic, więc jest mniejsza od $\varepsilon$. Aby wyznaczyć wartość całki, oznaczmy $A_1=\int_a^c f\,\dd x$ i $A_2=\int_c^b f\,\dd x$. Dla połączonego podziału $P$ liczba $A_1+A_2$ leży pomiędzy $L(f,P)$ i $U(f,P)$, podobnie jak całka na całym przedziale. Moduł różnicy tych dwóch liczb jest mniejszy od $\varepsilon$. Dowolność $\varepsilon$ daje wzór.
+\end{proof}
+Dla funkcji $f:[a,b]\to\R$ całkowalnej w sensie Riemanna z twierdzenia \ref{ma1:thm:riemann-additivity} przez kolejne cięcia wynika całkowalność na każdym domkniętym podprzedziale $[u,v]\subseteq[a,b]$ o $u<v$. Dla $u,v\in[a,b]$ przyjmujemy $\int_u^u f\,\dd x=0$ oraz $\int_v^u f\,\dd x=-\int_u^v f\,\dd x$ dla $u<v$. Wówczas addytywność zachodzi dla dowolnego porządku trzech punktów należących do $[a,b]$. Istotnie, dla trzech różnych punktów $r,s,t\in[a,b]$, $r<s<t$, oznaczmy $A=\int_r^s f\,\dd x\in\R$ i $C=\int_s^t f\,\dd x\in\R$. Wówczas całki w kierunku rosnącym mają wartości $A,C,A+C$, a w kierunku malejącym ich przeciwności. Przypisując punktom $r,s,t$ odpowiednio liczby $0,A,A+C$, każdą całkę między tymi punktami otrzymujemy jako różnicę liczby przypisanej końcowi i początkowi. Takie różnice spełniają addytywność w dowolnej kolejności. Jeżeli dwa punkty są równe, teza wynika z całki zerowej lub zmiany orientacji. Na jednopunktowym podprzedziale całkę określamy powyższą konwencją jako zero.
+
+\begin{wniosek}
+\label{ma1:cor:riemann-finite-changes}
+Niech $f,g:[a,b]\to\R$, przy czym $f$ jest całkowalna w sensie Riemanna, a zbiór $D=\{x\in[a,b]:f(x)\ne g(x)\}$ jest skończony. Wtedy $g$ jest całkowalna w sensie Riemanna na $[a,b]$ i $\int_a^b g\,\dd x=\int_a^b f\,\dd x$.
+\end{wniosek}
+\begin{proof}
+Niech $k$ oznacza liczbę elementów zbioru $D$ (dopuszczamy $k=0$). Funkcja $h=g-f:[a,b]\to\R$ jest zerowa poza skończonym zbiorem $D$, więc istnieje $B>0$ takie, że $|h(x)|\le B$ dla wszystkich $x\in[a,b]$. Dla dowolnego podziału $P\in\mathcal P([a,b])$ co najwyżej $2k$ jego komórek zawiera punkt zbioru $D$ (punkt może być wspólnym końcem dwóch). Zatem dla dowolnego dopuszczalnego ciągu punktów wyróżnionych $\xi$ zachodzi $|S(h,P,\xi)|\le 2kB|P|$. Sumy dążą do zera przy $|P|\to0$, więc z twierdzenia \ref{ma1:thm:riemann-darboux-equivalence} funkcja $h$ jest całkowalna i jej całka wynosi zero. Liniowość dla $g=f+h$ daje tezę.
+\end{proof}
+
+\section{Twierdzenie o wartości średniej i przykłady}
+\begin{twierdzenie}[O wartości średniej dla całek]
+\label{ma1:thm:riemann-mean-value}
+Niech $f,g:[a,b]\to\R$, przy czym $f$ jest ciągła, $g$ jest całkowalna w sensie Riemanna oraz $g(x)\ge0$ dla każdego $x\in[a,b]$. Istnieje $\xi\in[a,b]$ takie, że
+\[
+ \int_a^b fg\,\dd x=f(\xi)\int_a^b g\,\dd x.
+\]
+W szczególności $\int_a^b f\,\dd x=f(\xi)(b-a)$ dla pewnego $\xi\in[a,b]$.
+\end{twierdzenie}
+\begin{proof}
+Niech $m=\min_{x\in[a,b]}f(x)$ i $M=\max_{x\in[a,b]}f(x)$ będą liczbami rzeczywistymi, istniejącymi z twierdzenia \ref{ma1:cor:interval-extrema}. Z nieujemności $g$ wynika $mg\le fg\le Mg$ punktowo na $[a,b]$. Funkcja $f$ jest całkowalna z twierdzenia \ref{ma1:thm:riemann-continuous}, więc całkowalność iloczynu i porównanie całek dają
+$m\int_a^b g(x)\,\dd x\le\int_a^b f(x)g(x)\,\dd x\le M\int_a^b g(x)\,\dd x$.
+Z porównania $g$ z funkcją zerową wynika $\int_a^b g(x)\,\dd x\ge0$. Jeżeli $\int_a^b g(x)\,\dd x=0$, to również $\int_a^b f(x)g(x)\,\dd x=0$, więc dowolne $\xi\in[a,b]$ spełnia wzór. Jeżeli $\int_a^b g(x)\,\dd x>0$, dzielimy przez tę liczbę i otrzymujemy iloraz leżący w $[m,M]$. Funkcja $f$ osiąga oba kresy; stosując twierdzenie o wartości pośredniej \ref{ma1:thm:intermediate-value} na odcinku między punktami ich osiągania (lub wybierając dowolny punkt, gdy $m=M$), otrzymujemy $\xi\in[a,b]$ w którym $f$ przyjmuje wartość otrzymanego ilorazu. Wybór funkcji stałej $g:[a,b]\to\R$, $g(x)=1$, daje szczególny przypadek.
+\end{proof}
+\begin{przyklad}
+\label{ma1:ex:riemann-square}
+Obliczymy $\int_0^1 x^2\,\dd x$ dla funkcji $f:[0,1]\to\R$, $f(x)=x^2$, bez użycia funkcji pierwotnej. Dla $n\in\N_+$ bierzemy podział $P_n=(i/n)_{i=0}^n$ i ciąg punktów wyróżnionych $\xi^{(n)}=(i/n)_{i=1}^n$ złożony z prawych końców. Suma Riemanna $S_n=S(f,P_n,\xi^{(n)})\in\R$ wynosi
+\[
+ S_n=\frac1{n^3}\sum_{i=1}^n i^2
+ =\frac{n(n+1)(2n+1)}{6n^3}.
+\]
+Tożsamość dla sumy kwadratów dla $n\in\N_+$ wynika z indukcji: dla $n=1$ obie strony wynoszą $1$, a krok indukcyjny ma postać
+\[
+ \frac{n(n+1)(2n+1)}6+(n+1)^2
+ =\frac{(n+1)(2n^2+7n+6)}6
+ =\frac{(n+1)(n+2)(2n+3)}6.
+\] Ponieważ $|P_n|=1/n\to0$ przy $n\to\infty$ w $\N_+$ i $f$ jest ciągła na $[0,1]$, twierdzenie \ref{ma1:thm:riemann-continuous} daje całkowalność, a twierdzenie \ref{ma1:thm:riemann-darboux-equivalence} daje całkę równą $\lim_{n\to\infty} S_n=1/3$.
+\end{przyklad}
+\begin{przyklad}
+\label{ma1:ex:riemann-step}
+Niech $a,c,b\in\R$, $a<c<b$. Funkcja charakterystyczna $\chi_{[c,b]}:[a,b]\to\{0,1\}\subseteq\R$ przyjmuje wartość $1$ na $[c,b]$ i $0$ na $[a,c)$. Jest całkowalna w sensie Riemanna na $[a,b]$ na mocy twierdzenia \ref{ma1:thm:riemann-finite-discontinuities}: jest ograniczona i ciągła względem swojej dziedziny poza punktem $c$. Jej ograniczenie do $[a,c]$ różni się od funkcji zerowej wyłącznie w $c$, więc na mocy wniosku \ref{ma1:cor:riemann-finite-changes} całka na tym przedziale jest zerowa. Na $[c,b]$ jest stała równa $1$, więc całka wynosi $b-c$. Addytywność daje $\int_a^b\chi_{[c,b]}(x)\,\dd x=b-c$.
+\end{przyklad}
+
+\section{Podstawowe twierdzenie rachunku całkowego}
+\begin{twierdzenie}
+\label{ma1:thm:riemann-fundamental}
+Niech $f:[a,b]\to\R$ będzie całkowalna w sensie Riemanna i niech $x_0\in[a,b]$. Funkcja $F:[a,b]\to\R$ określona wzorem
+\[
+ F(x)=\int_{x_0}^x f(t)\,\dd t,\qquad x\in[a,b],
+\]
+jest ciągła względem dziedziny $[a,b]$. Jeżeli $f$ jest ciągła w punkcie $x\in(a,b)$, to $F$ jest różniczkowalna w $x$ i $F'(x)=f(x)$. Jeżeli $f$ jest prawostronnie ciągła w $a$, to $F$ ma w $a$ pochodną prawostronną równą $f(a)$. Jeżeli $f$ jest lewostronnie ciągła w $b$, to $F$ ma w $b$ pochodną lewostronną równą $f(b)$.
+\end{twierdzenie}
+\begin{proof}
+Niech $B\ge0$ będzie liczbą rzeczywistą taką, że $|f(t)|\le B$ dla wszystkich $t\in[a,b]$. Addytywność i oszacowanie całki dają dla dowolnych $u,v\in[a,b]$ z $u<v$
+\[
+ |F(v)-F(u)|=\left|\int_u^v f(t)\,\dd t\right|\le B(v-u).
+\]
+A zatem $F$ jest Lipschitzowska (dla $B=0$ jest stała), w szczególności ciągła.
+
+Ustalmy punkt $x\in(a,b)$ ciągłości $f$ i przyrost $h\in\R\setminus\{0\}$ taki, że $x+h\in[a,b]$. Addytywność, liniowość i całka funkcji stałej (z uwzględnieniem orientacji dla $h<0$) dają
+\[
+ \frac{F(x+h)-F(x)}h-f(x)
+ =\frac1h\int_x^{x+h}(f(t)-f(x))\,\dd t.
+\]
+Dla $\varepsilon>0$ z ciągłości $f$ wybieramy $\delta>0$, aby $|f(t)-f(x)|<\varepsilon/2$, gdy $|t-x|<\delta$ i $t\in[a,b]$. Jeżeli $0<|h|<\delta$ i $x+h\in[a,b]$, każdy $t\in[\min(x,x+h),\max(x,x+h)]$ spełnia ten warunek. Stosując oszacowanie całki na przedziale z końcami w kolejności rosnącej, otrzymujemy
+\[
+ \left|\frac{F(x+h)-F(x)}h-f(x)\right|
+ \le\frac{\varepsilon}{2|h|}|h|=\frac{\varepsilon}{2}<\varepsilon.
+\]
+Z definicji pochodnej dostajemy $F'(x)=f(x)$. Przy $x=a$ i prawostronnej ciągłości $f$ ten sam rachunek stosujemy do $h>0$ z $a+h\in[a,b]$, otrzymując pochodną prawostronną równą $f(a)$. Przy $x=b$ i lewostronnej ciągłości $f$ stosujemy go do $h<0$ z $b+h\in[a,b]$, otrzymując pochodną lewostronną równą $f(b)$.
+\end{proof}
+\begin{wniosek}
+\label{ma1:cor:continuous-primitive-existence}
+Niech $I\subseteq\R$ będzie niepustym otwartym przedziałem (dopuszczamy przedziały nieograniczone), a $f:I\to\R$ funkcją ciągłą. Wówczas $f$ ma funkcję pierwotną na $I$. Dla dowolnego $x_0\in I$ dokładnie jedna funkcja pierwotna $F:I\to\R$ spełnia warunek $F(x_0)=0$ i jest dana wzorem
+\[
+ F(x)=\int_{x_0}^x f(t)\,\dd t,\qquad x\in I.
+\]
+\end{wniosek}
+\begin{proof}
+Dla każdego $x\in I$ domknięty odcinek $[\min(x_0,x),\max(x_0,x)]$ zawiera się w $I$. Jeżeli $x\ne x_0$, całka jest określona na tym odcinku przez twierdzenie \ref{ma1:thm:riemann-continuous} i konwencję orientacji; dla $x=x_0$ przyjmujemy wartość zero. Aby sprawdzić pochodną w ustalonym $x\in I$, wybieramy domknięty przedział zawarty w $I$, zawierający $x_0$ oraz $x$ we wnętrzu; taki przedział istnieje, ponieważ $I$ jest otwartym przedziałem zawierającym oba punkty. Na tym przedziale stosujemy twierdzenie \ref{ma1:thm:riemann-fundamental}; otrzymujemy $F'(x)=f(x)$. Całka od $x_0$ do $x_0$ wynosi zero. Jednoznaczność wynika z wniosku \ref{ma1:cor:primitive-normalization}.
+\end{proof}
+Tym samym udowodniliśmy zapowiedź z rozdziału \ref{ma1:ch:primitives}.
+
+\begin{twierdzenie}[Wzór Newtona--Leibniza]
+\label{ma1:thm:newton-leibniz}
+Niech $f:[a,b]\to\R$ będzie całkowalna w sensie Riemanna. Jeżeli $G:[a,b]\to\R$ jest ciągła na $[a,b]$, różniczkowalna na $(a,b)$ i $G'(x)=f(x)$ dla każdego $x\in(a,b)$, to
+\[
+ \int_a^b f(x)\,\dd x=G(b)-G(a).
+\]
+Nie wymagamy istnienia pochodnych na końcach.
+\end{twierdzenie}
+\begin{proof}
+Niech $P=(x_i)_{i=0}^n\in\mathcal P([a,b])$, gdzie $n\in\N_+$, będzie dowolnym podziałem. Dla $i=1,\ldots,n$ oznaczamy $\Delta x_i=x_i-x_{i-1}$. Na każdym podprzedziale $[x_{i-1},x_i]$ funkcja $G$ jest ciągła i różniczkowalna w jego wnętrzu, więc twierdzenie Lagrange'a \ref{ma1:thm:lagrange} daje $\xi_i\in(x_{i-1},x_i)$ takie, że $G(x_i)-G(x_{i-1})=G'(\xi_i)\Delta x_i=f(\xi_i)\Delta x_i$. Niech $\xi=(\xi_i)_{i=1}^n$ będzie otrzymanym ciągiem punktów wyróżnionych. Sumując, otrzymujemy dokładnie
+\[
+ \sum_{i=1}^n\bigl(G(x_i)-G(x_{i-1})\bigr)
+ =G(b)-G(a)=S(f,P,\xi).
+\] Wybieramy podziały $P_n$ przedziału $[a,b]$ na $n\in\N_+$ równych części i odpowiadające im ciągi punktów wyróżnionych z twierdzenia Lagrange'a. Ich średnice dążą do zera przy $n\to\infty$, a całkowalność $f$ i twierdzenie \ref{ma1:thm:riemann-darboux-equivalence} dają granicę sum równą całce. Lewa strona równości dla sum jest niezależna od podziału, więc otrzymujemy tezę.
+\end{proof}
+Jeżeli $f:[a,b]\to\R$ jest ciągła, można także odjąć od $G$ funkcję $F:[a,b]\to\R$ z twierdzenia \ref{ma1:thm:riemann-fundamental}, dla ustalonego $x_0\in[a,b]$. Różnica ma zerową pochodną we wnętrzu i jest ciągła na końcach, więc jest stała z twierdzenia Lagrange'a. Powyższy dowód obejmuje jednak również całkowalne pochodne nieciągłe.
+
+\begin{przyklad}
+\label{ma1:ex:riemann-newton-leibniz}
+Dla funkcji $f:[0,1]\to\R$, $f(x)=x^2$, oraz $g:[1,2]\to\R$, $g(x)=1/x$, z tablicy funkcji pierwotnych w rozdziale \ref{ma1:ch:primitives} mamy odpowiednio funkcje ciągłe $G_1:[0,1]\to\R$, $G_1(x)=x^3/3$, i $G_2:[1,2]\to\R$, $G_2(x)=\log x$ (gdzie $\log$ oznacza logarytm naturalny); mają one pochodne odpowiednio $f$ i $g$ we wnętrzach swoich dziedzin. Zapis $[G(x)]_a^b$ dla funkcji $G:[a,b]\to\R$ oznacza $G(b)-G(a)$, a nie iloraz. Obie funkcje podcałkowe są ciągłe na wskazanych przedziałach, więc są całkowalne. Ze wzoru Newtona--Leibniza otrzymujemy
+\[
+ \int_0^1 x^2\,\dd x=\left[\frac{x^3}{3}\right]_0^1=\frac13,\qquad
+ \int_1^2\frac{\dd x}{x}=[\log x]_1^2=\log2.
+\]
+Na żadnym domkniętym przedziale o dodatniej długości zawierającym zero (także jako koniec) nie wolno stosować drugiego wzoru w sensie całki Riemanna, gdyż funkcja $x\mapsto 1/x$ nie jest określona w zerze, a na niezerowej części takiego przedziału jest nieograniczona. Całki niewłaściwe omówimy osobno.
+\end{przyklad}
+
+\section{Całkowanie ciągów i szeregów funkcyjnych}
+\begin{twierdzenie}
+\label{ma1:thm:riemann-uniform-limit}
+Niech $a,b\in\R$, $a<b$, oraz niech $(f_n)_{n\in\N_+}$ będzie ciągiem funkcji $f_n:[a,b]\to\R$ całkowalnych w sensie Riemanna. Jeżeli ciąg ten jest jednostajnie zbieżny na $[a,b]$ do funkcji $f:[a,b]\to\R$, to $f$ jest całkowalna w sensie Riemanna oraz
+\[
+ \lim_{n\to\infty}\int_a^b f_n(x)\,\dd x
+ =\int_a^b f(x)\,\dd x.
+\]
+\end{twierdzenie}
+\begin{proof}
+Wybierając $n\in\N_+$ tak, by $|f_n(x)-f(x)|\le1$ dla wszystkich $x\in[a,b]$, widzimy, że $f$ jest ograniczona, gdyż $f_n$ jest ograniczona. Ustalmy $\varepsilon>0$ i $\eta=\varepsilon/(4(b-a))>0$. Wybierzmy $n\in\N_+$ tak, by $\sup_{x\in[a,b]}|f_n(x)-f(x)|<\eta$. Dla dowolnego podziału $P\in\mathcal P([a,b])$ i każdej jego komórki $J$ mamy $\sup_J f\le\sup_J f_n+\eta$ i $\inf_J f\ge\inf_J f_n-\eta$. Zatem
+\[
+ U(f,P)-L(f,P)\le U(f_n,P)-L(f_n,P)+2\eta(b-a).
+\]
+Z całkowalności wybranej funkcji $f_n$ wybieramy $P$ z różnicą sum mniejszą od $\varepsilon/2$. Wtedy różnica sum dla $f$ jest mniejsza od $\varepsilon$. Kryterium Darboux \ref{ma1:thm:darboux-criterion} daje całkowalność $f$. Teraz dla każdego $n\in\N_+$ z liniowości i oszacowania całki mamy
+\[
+ \left|\int_a^b f_n(x)\,\dd x-\int_a^b f(x)\,\dd x\right|
+ \le (b-a)\sup_{x\in[a,b]}|f_n(x)-f(x)|\longrightarrow0\qquad(n\to\infty).
+\]
+\end{proof}
+
+\begin{przyklad}
+\label{ma1:ex:parameter-moving-spike}
+Sama zbieżność punktowa nie wystarcza. Dla każdej liczby $n\in\N_+$, $n\ge2$, definiujemy funkcję $f_n:[0,1]\to\R$ następującym wzorem dla $x\in[0,1]$:
+\[
+ f_n(x)=
+ \begin{cases}
+ n^2x,&0\le x\le1/n,\\
+ 2n-n^2x,&1/n\le x\le2/n,\\
+ 0,&2/n\le x\le1.
+ \end{cases}
+\]
+Wartości na wspólnych końcach zgadzają się, więc $f_n$ jest ciągła na $[0,1]$ i całkowalna w sensie Riemanna z twierdzenia \ref{ma1:thm:riemann-continuous}. Dla $x=0$ każda wartość jest zerowa, a dla ustalonego $x\in(0,1]$ mamy $f_n(x)=0$ od chwili, gdy $n>2/x$. Zatem ciąg $(f_n)_{n\ge2}$ zbiega punktowo do funkcji zerowej na $[0,1]$. Z addytywności i wzoru Newtona--Leibniza na dwóch liniowych fragmentach (na $[2/n,1]$ całka wynosi zero, także dla $n=2$) otrzymujemy
+\[
+ \int_0^1 f_n(x)\,\dd x
+ =\left[\frac{n^2x^2}{2}\right]_0^{1/n}
+ +\left[2nx-\frac{n^2x^2}{2}\right]_{1/n}^{2/n}
+ =\frac12+\frac12=1.
+\]
+Maksimum funkcji $f_n$ wynosi $n$ i jest osiągane w punkcie $1/n\in[0,1]$, więc zbieżność nie jest jednostajna. Granica całek wynosi $1$, natomiast całka funkcji granicznej na $[0,1]$ wynosi $0$.
+\end{przyklad}
+\begin{center}
+\begin{tikzpicture}[x=6.5cm,y=.67cm,>=Stealth]
+ \draw[->] (-.03,0)--(1.08,0) node[right] {$x$};
+ \draw[->] (0,-.15)--(0,6.6) node[above] {$y$};
+ \draw[blue!70!black,thick] (0,0)--(.5,2)--(1,0);
+ \draw[teal!70!black,thick] (0,0)--(.25,4)--(.5,0);
+ \draw[orange!85!black,thick] (0,0)--({1/6},6)--({1/3},0);
+ \node[blue!70!black,right] at (.5,2) {$n=2$};
+ \node[teal!70!black,right] at (.25,4) {$n=4$};
+ \node[orange!85!black,right] at ({1/6},6) {$n=6$};
+ \node[below] at (0,0) {$0$};
+ \node[below] at (1,0) {$1$};
+\end{tikzpicture}
+
+\small Rysunek: trójkątne wykresy $f_n$ zwężają się, a ich wysokości rosną. Pole każdego trójkąta wynosi $1$. Dla każdego ustalonego $x$ wartość funkcji ostatecznie znika.
+\end{center}
+
+\begin{wniosek}[Całkowanie szeregu w sensie Riemanna]
+\label{ma1:cor:riemann-termwise-integration}
+Niech $a,b\in\R$, $a<b$, oraz niech $u_n:[a,b]\to\R$ dla $n\in\N_0$ będą
+całkowalne w sensie Riemanna. Jeżeli szereg $\sum_{n=0}^\infty u_n$ (o sumach częściowych $S_N:[a,b]\to\R$, $S_N(x)=\sum_{n=0}^N u_n(x)$ dla $N\in\N_0$ i $x\in[a,b]$)
+jest jednostajnie zbieżny na $[a,b]$ do funkcji $S:[a,b]\to\R$, to $S$
+jest całkowalna w sensie Riemanna i
+\[
+ \int_a^b S(x)\,\dd x
+ =\sum_{n=0}^\infty \int_a^b u_n(x)\,\dd x.
+\]
+Ponadto szereg $\sum_{n=0}^\infty V_n$ funkcji $V_n:[a,b]\to\R$ określonych przez $V_n(x)=\int_a^x u_n(t)\,\dd t$ dla $x\in[a,b]$
+jest jednostajnie zbieżny na $[a,b]$ do funkcji $V:[a,b]\to\R$ danej wzorem $V(x)=\int_a^x S(t)\,\dd t$. Zachodzi
+\[
+ \int_a^x S(t)\,\dd t
+ =\sum_{n=0}^\infty\int_a^x u_n(t)\,\dd t,\qquad x\in[a,b].
+\]
+\end{wniosek}
+\begin{proof}
+Dla każdego $N\in\N_0$ suma częściowa $S_N$ jest całkowalna
+na mocy liniowości \ref{ma1:thm:riemann-algebra}.
+Z jednostajnej zbieżności i twierdzenia
+\ref{ma1:thm:riemann-uniform-limit} wynika całkowalność
+$S$ oraz zbieżność całek sum częściowych do całki $S$.
+Liniowość pozwala zapisać każdą taką całkę jako skończoną
+sumę całek, co dowodzi pierwszej równości.
+Dla każdego $x\in(a,b]$ ograniczenia funkcji całkowalnych do $[a,x]$ są całkowalne
+z twierdzenia \ref{ma1:thm:riemann-additivity}; dla $x=a$
+obie strony drugiej równości i wszystkie $V_n(a)$ są zerowe. Dla $x\in(a,b]$ i $N\in\N_0$ z liniowości i oszacowania
+\ref{ma1:thm:riemann-order} mamy
+\[
+ \left|\int_a^x S(t)\,\dd t
+ -\sum_{n=0}^N\int_a^x u_n(t)\,\dd t\right|
+ \le(b-a)\sup_{t\in[a,b]}|S(t)-S_N(t)|.
+\]
+Prawa strona dąży do zera przy $N\to\infty$ niezależnie od $x$ (dla $x=a$ lewa strona jest zerowa), co daje
+drugą równość i jednostajną zbieżność.
+\end{proof}
+
+\begin{przyklad}[Całkowanie szeregu geometrycznego]
+\label{ma1:ex:riemann-termwise-integration}
+Dla $n\in\N_0$ rozważmy funkcję $u_n:[0,1/2]\to\R$, $u_n(x)=x^n$ dla $x\in[0,1/2]$, z konwencją $u_0(x)=1$ także dla $x=0$. Mamy $|u_n(x)|\le2^{-n}$ dla wszystkich $n\in\N_0$ i $x\in[0,1/2]$.
+Kryterium Weierstrassa \ref{ma1:thm:weierstrass-test}, zastosowane do wyrazów od $n=1$ (dodanie $u_0$ nie zmienia jednostajnej zbieżności), daje jednostajną zbieżność, a wzór na sumę szeregu geometrycznego \ref{ma1:thm:geometric-series} daje funkcję sumy $S:[0,1/2]\to\R$, $S(x)=1/(1-x)$. Wyrazy są ciągłe, a więc całkowalne w sensie
+Riemanna na mocy twierdzenia \ref{ma1:thm:riemann-continuous}. Z wniosku \ref{ma1:cor:riemann-termwise-integration}
+i wzoru Newtona--Leibniza \ref{ma1:thm:newton-leibniz}
+wynika
+\[
+ \log 2=\int_0^{1/2}\frac{\dd x}{1-x}
+ =\sum_{n=0}^\infty \frac{1}{(n+1)2^{n+1}}.
+\]
+Pierwszą całkę obliczamy za pomocą funkcji pierwotnej $-\log(1-x)$, gdzie $\log$ oznacza logarytm naturalny,
+a całki poszczególnych $u_n$ za pomocą funkcji pierwotnych $x^{n+1}/(n+1)$ dla $n\in\N_0$.
+\end{przyklad}
+
+\begin{twierdzenie}[Całkowanie szeregu potęgowego]
+\label{ma1:thm:power-series-integration}
+Niech $(a_n)_{n\in\N_0}$ będzie ciągiem liczb rzeczywistych, $x_0\in\R$, a $R\in(0,+\infty]$ promieniem zbieżności szeregu potęgowego $\sum_{n=0}^\infty a_n(x-x_0)^n$. Niech
+$I=\{x\in\R:|x-x_0|<R\}$ będzie otwartym przedziałem (dla $R=+\infty$ mamy $I=\R$), a $S:I\to\R$ funkcją sumy tego szeregu,
+$S(x)=\sum_{n=0}^\infty a_n(x-x_0)^n$ dla $x\in I$, przy konwencji $(x-x_0)^0=1$. Wtedy
+\[
+ \int_{x_0}^x S(t)\,\dd t
+ =\sum_{n=0}^\infty\frac{a_n}{n+1}(x-x_0)^{n+1}
+ \qquad (x\in I).
+\]
+Szereg po prawej stronie jest szeregiem potęgowym o środku $x_0$, o rzeczywistych współczynnikach $b_0=0$ i $b_{n+1}=a_n/(n+1)$ dla $n\in\N_0$, i ma promień zbieżności $R$.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego $x\in I$, $x\ne x_0$, wybieramy skończoną liczbę $r>0$ taką,
+że $|x-x_0|<r<R$. Z twierdzenia
+\ref{ma1:thm:cauchy-hadamard} szereg jest jednostajnie
+zbieżny na $[x_0-r,x_0+r]$ (zbieżność normalna implikuje jednostajną). Wszystkie wyrazy są ciągłe,
+więc całkowalne na tym przedziale na mocy twierdzenia
+\ref{ma1:thm:riemann-continuous}. Wniosek
+\ref{ma1:cor:riemann-termwise-integration} stosujemy na
+domkniętym przedziale $[\min(x_0,x),\max(x_0,x)]$; dla $x<x_0$ zmieniamy znak
+zgodnie z konwencją orientacji całki. Wzór Newtona--Leibniza \ref{ma1:thm:newton-leibniz}
+dla funkcji pierwotnej zmiennej $t\in I$ danej wzorem $a_n(t-x_0)^{n+1}/(n+1)$, $n\in\N_0$, daje
+każdy wyraz żądanego szeregu. Dla $x=x_0$ obie strony są zerowe.
+
+Wykazana zbieżność w całym przedziale $I$ daje promień
+$R_2\in[0,+\infty]$, $R_2\ge R$, dla szeregu scałkowanego. Jeżeli $R_2>R$, to $R$ jest skończony i
+wybieramy skończone liczby $s,\rho>0$ z $R<s<\rho<R_2$. Z twierdzenia
+\ref{ma1:thm:cauchy-hadamard} szereg
+$\sum_{n=0}^\infty |a_n|\rho^{n+1}/(n+1)$ jest zbieżny.
+Dla każdego $n\in\N_0$ mamy
+\[
+ |a_n|s^n=\frac{|a_n|\rho^{n+1}}{n+1}
+ \frac{n+1}{\rho}(s/\rho)^n.
+\]
+Dodatni ciąg $((n+1)(s/\rho)^n/\rho)_{n\in\N_0}$ jest ograniczony, ponieważ iloraz
+kolejnych wyrazów dąży do $s/\rho<1$, więc od pewnego indeksu
+wyrazy maleją. Z porównania szereg $\sum_{n=0}^\infty |a_n|s^n$ byłby
+zbieżny, wbrew $s>R$. Dla $R=+\infty$ już $R_2\ge R$
+rozstrzyga tezę.
+\end{proof}
+
+\begin{przyklad}[Rozwinięcie logarytmu]
+\label{ma1:ex:power-series-integration}
+Dla $x\in(-1,1)$ stosujemy twierdzenie
+\ref{ma1:thm:power-series-integration} do szeregu
+geometrycznego o promieniu $1$, o funkcji sumy $S:(-1,1)\to\R$, $S(t)=\sum_{n=0}^\infty t^n=1/(1-t)$ dla $t\in(-1,1)$, z konwencją $t^0=1$.
+Funkcja pierwotna $-\log(1-t)$ na $(-1,1)$, gdzie $\log$ jest logarytmem naturalnym, daje
+\[
+ -\log(1-x)=\int_0^x\frac{\dd t}{1-t}
+ =\sum_{n=0}^\infty\frac{x^{n+1}}{n+1}.
+\]
+Wzór obowiązuje również dla $-1<x<0$, gdyż całka ma
+odwróconą orientację, oraz dla $x=0$, gdy obie strony są zerowe.
+Osobno badamy zbieżność szeregu liczbowego w punktach brzegowych $x=\pm1$, poza dziedziną powyższej tożsamości. Nie można tam powołać się na samo twierdzenie o szeregu
+potęgowym; przy $x=1$ szereg jest harmoniczny i rozbieżny (a $\log(1-x)$ jest nieokreślony),
+a przy $x=-1$ szereg $\sum_{n=0}^\infty(-1)^{n+1}/(n+1)$ jest
+zbieżny z kryterium Leibniza \ref{ma1:thm:leibniz-series} (po zmianie znaku i indeksowania). Identyfikacja jego sumy wymaga
+odrębnego argumentu, np. twierdzenia o granicy radialnej
+\ref{ma1:thm:power-abel-boundary}.
+\end{przyklad}
+
+\begin{twierdzenie}[Reprezentacje całkowe logarytmu i arcusa tangensa]
+\label{ma1:thm:log-arctan-integral}
+Niech $\log:(0,+\infty)\to\R$ będzie logarytmem naturalnym, a $\arctan:\R\to(-\pi/2,\pi/2)$ arcusem tangensem z rozdziału o funkcjach elementarnych. Dla wszystkich $x\in(0,+\infty)$ oraz $y\in\R$ zachodzą równości
+\[
+ \log x=\int_1^x\frac{\dd t}{t},\qquad
+ \arctan y=\int_0^y\frac{\dd t}{1+t^2}.
+\]
+W szczególności dla dodatnich liczb rzeczywistych $e$ i $\pi$ z wcześniejszych konstrukcji \ref{ma1:def:euler-number} i \ref{ma1:thm:pi-construction} mamy
+\[
+ \int_1^e\frac{\dd t}{t}=1,\qquad
+ \pi=4\int_0^1\frac{\dd t}{1+t^2}.
+\]
+Liczba $e$ jest jedyną dodatnią liczbą $x$ spełniającą
+$\int_1^x\dd t/t=1$.
+\end{twierdzenie}
+\begin{proof}
+Dla $x\in(0,+\infty)$ odcinek $[\min(1,x),\max(1,x)]$ leży w $(0,+\infty)$,
+więc funkcja $(0,+\infty)\to\R$, $t\mapsto1/t$, jest na nim ciągła. Dla $y\in\R$
+funkcja $\R\to\R$, $t\mapsto1/(1+t^2)$, jest ciągła na odcinku $[\min(0,y),\max(0,y)]$,
+ponieważ $1+t^2>0$. Obie funkcje są całkowalne na tych odcinkach
+na mocy twierdzenia \ref{ma1:thm:riemann-continuous}, gdy końce są różne.
+Z twierdzeń \ref{ma1:thm:exp-log-derivatives} i
+\ref{ma1:thm:inverse-trig-derivatives} znamy ich funkcje pierwotne:
+$\log t$ oraz $\arctan t$. Wzór Newtona--Leibniza
+\ref{ma1:thm:newton-leibniz} daje pierwsze dwie równości, ponieważ
+$\log1=0$ i $\arctan0=0$ (z definicji odwrotności tangensa).
+Dla $0<x<1$ lub $y<0$ korzystamy odpowiednio z konwencji zmiany orientacji
+całki podanej po twierdzeniu \ref{ma1:thm:riemann-additivity};
+dla $x=1$ lub $y=0$ odpowiednia całka jest zerowa.
+
+Ponieważ $\log e=1$, otrzymujemy całkową charakterystykę $e$.
+Jednoznaczność wynika ze ścisłego wzrostu logarytmu
+(twierdzenie \ref{ma1:thm:real-exp-log}).
+Ze wzorów redukcyjnych \ref{ma1:cor:trig-reduction} mamy
+$\cos(\pi/4)=\sin(\pi/4)$, a z konstrukcji liczby $\pi$
+(twierdzenie \ref{ma1:thm:pi-construction}) cosinus jest dodatni
+w $\pi/4$. Zatem $\tan(\pi/4)=1$. Ponieważ $\pi/4\in(-\pi/2,\pi/2)$,
+z twierdzenia \ref{ma1:thm:tan-inverse} wynika $\arctan1=\pi/4$.
+Podstawienie $y=1$ do drugiej równości daje wzór dla $\pi$.
+\end{proof}
+
+\begin{twierdzenie}[Szereg Leibniza dla liczby $\pi$]
+\label{ma1:thm:pi-leibniz-series}
+Dla każdej liczby $N\in\N_0$ zachodzą poniższe równości, w których $R_N\in\R$ oznacza resztę przybliżenia $\pi/4$ przez sumę częściową:
+\[
+ \frac\pi4=\sum_{k=0}^N\frac{(-1)^k}{2k+1}+R_N,\qquad
+ R_N=(-1)^{N+1}\int_0^1\frac{t^{2N+2}}{1+t^2}\,\dd t,
+\]
+przy czym
+\[
+ 0\le(-1)^{N+1}R_N\le\frac1{2N+3}.
+\]
+W szczególności
+\[
+ \pi=4\sum_{k=0}^\infty\frac{(-1)^k}{2k+1},\qquad
+ \left|\pi-4\sum_{k=0}^N\frac{(-1)^k}{2k+1}\right|
+ \le\frac4{2N+3}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $N\in\N_0$. Dla każdego $z\in[0,+\infty)$ pomnożenie skończonej sumy
+$\sum_{k=0}^N(-z)^k$ (przy konwencji $(-z)^0=1$, także dla $z=0$) przez $1+z$ daje $1-(-z)^{N+1}$,
+ponieważ wszystkie składniki o wykładnikach od $1$ do $N$ się redukują.
+Dzieląc przez $1+z>0$ i przenosząc ostatni składnik, otrzymujemy
+\[
+ \frac1{1+z}=\sum_{k=0}^N(-z)^k+\frac{(-z)^{N+1}}{1+z}.
+\]
+Dla $z=t^2$, $t\in[0,1]$, wszystkie składniki tej równości, rozpatrywane jako funkcje $[0,1]\to\R$, są ciągłe,
+a więc całkowalne. Liniowość całki Riemanna
+\ref{ma1:thm:riemann-algebra}, stosowana do skończonej sumy, oraz wzór
+\ref{ma1:thm:newton-leibniz} dają
+\[
+ \int_0^1\frac{\dd t}{1+t^2}
+ =\sum_{k=0}^N\frac{(-1)^k}{2k+1}
+  +(-1)^{N+1}\int_0^1\frac{t^{2N+2}}{1+t^2}\,\dd t,
+\]
+gdyż dla każdego $k=0,\ldots,N$ funkcja $t\mapsto t^{2k+1}/(2k+1)$ ma pochodną $t^{2k}$ we wnętrzu $[0,1]$ i jest ciągła na tym przedziale.
+Na mocy twierdzenia \ref{ma1:thm:log-arctan-integral} lewa strona
+wynosi $\pi/4$. Dla $0\le t\le1$ mamy
+$0\le t^{2N+2}/(1+t^2)\le t^{2N+2}$, więc monotoniczność całki
+\ref{ma1:thm:riemann-order} i wzór Newtona--Leibniza dają
+$0\le(-1)^{N+1}R_N\le1/(2N+3)$. W szczególności ciąg $(R_N)_{N\in\N_0}$ dąży do zera przy $N\to\infty$,
+co uzasadnia przejście do granicy sum częściowych.
+Mnożąc oszacowanie modułu reszty przybliżenia $\pi/4$ przez $4$, otrzymujemy oszacowanie błędu przybliżenia $\pi$.
+Nie korzystaliśmy z całkowania szeregu nieskończonego wyraz po wyrazie.
+\end{proof}
+
+\begin{wniosek}[Suma szeregu harmonicznego naprzemiennego]
+\label{ma1:cor:log-two-alternating-series}
+Dla logarytmu naturalnego zachodzi
+\[
+ \log2=\sum_{k=0}^\infty\frac{(-1)^k}{k+1}.
+\]
+Dla każdego $N\in\N_0$ moduł różnicy $\log 2-\sum_{k=0}^N(-1)^k/(k+1)$
+jest nie większy niż $1/(N+2)$.
+\end{wniosek}
+\begin{proof}
+Funkcja $[0,1]\to\R$, $t\mapsto\log(1+t)$, jest ciągła na $[0,1]$ i ma pochodną
+$1/(1+t)$ w jego wnętrzu na mocy reguły łańcuchowej
+\ref{ma1:thm:chain-rule} i twierdzenia \ref{ma1:thm:exp-log-derivatives}.
+Funkcja podcałkowa $[0,1]\to\R$, $t\mapsto1/(1+t)$, jest ciągła, więc wzór Newtona--Leibniza daje
+$\int_0^1\dd t/(1+t)=\log2$.
+Dla każdego $N\in\N_0$ stosujemy skończoną tożsamość z dowodu twierdzenia
+\ref{ma1:thm:pi-leibniz-series} tym razem dla $z=t\in[0,1]$. Całkując skończoną
+sumę i ciągłą resztę na $[0,1]$, otrzymujemy
+\[
+ \log2=\sum_{k=0}^N\frac{(-1)^k}{k+1}
+ +(-1)^{N+1}\int_0^1\frac{t^{N+1}}{1+t}\,\dd t.
+\]
+Ponieważ $0\le t^{N+1}/(1+t)\le t^{N+1}$ na $[0,1]$,
+moduł całki resztowej jest nie większy niż
+$\int_0^1t^{N+1}\,\dd t=1/(N+2)$.
+Przejście do granicy przy $N\to\infty$ identyfikuje sumę szeregu z przykładu
+\ref{ma1:ex:alternating-harmonic} jako $\log2$.
+\end{proof}
+
+\section{Ograniczenia całki Riemanna i norma całkowa}
+\begin{uwaga}[Słabości całki Riemanna]
+Zbieżność punktowa nie zachowuje całkowalności: niech $(q_j)_{j\in\N_+}$ będzie wyliczeniem bez powtórzeń zbioru $\Q\cap[0,1]$. Dla $n\in\N_+$ funkcje charakterystyczne $\chi_{\{q_1,\dots,q_n\}}:[0,1]\to\R$ są całkowalne z wniosku \ref{ma1:cor:riemann-finite-changes}, gdyż różnią się od funkcji zerowej tylko w skończonej liczbie punktów. Zbiegają punktowo na $[0,1]$ do funkcji $\chi_{\Q\cap[0,1]}:[0,1]\to\R$, która nie jest całkowalna (przykład \ref{ma1:ex:riemann-dirichlet}). Całka Riemanna nie obejmuje funkcji nieograniczonych ani wszystkich pochodnych (istnieją różniczkowalne funkcje o nieograniczonej pochodnej).
+
+Niech $a,b\in\R$, $a<b$. Oznaczmy przez $\mathcal R[a,b]$ rzeczywistą przestrzeń liniową funkcji $f:[a,b]\to\R$ całkowalnych w sensie Riemanna, z działaniami punktowymi. Z twierdzenia \ref{ma1:thm:riemann-algebra} działania te oraz branie modułu zachowują całkowalność. Określamy seminormę $\|\cdot\|_1:\mathcal R[a,b]\to[0,+\infty)$ wzorem
+\[
+ \|f\|_1=\int_a^b|f(x)|\,\dd x,\qquad f\in\mathcal R[a,b].
+\]
+Nieujemność wynika z monotoniczności całki, jednorodność z $|\alpha f(x)|=|\alpha||f(x)|$ dla $\alpha\in\R$, $x\in[a,b]$, a podaddytywność z $|f(x)+g(x)|\le|f(x)|+|g(x)|$ dla $f,g\in\mathcal R[a,b]$ i $x\in[a,b]$, wraz z liniowością i monotonicznością całki.
+
+Niech $\lambda_1$ oznacza jednowymiarową miarę Lebesgue'a, ograniczaną do rozważanego przedziału. Jej zbiory miary zero wyznaczają znaczenie zwrotu „prawie wszędzie”. Jądro seminormy jest podprzestrzenią liniową
+\[
+ K_{a,b}=\{f\in\mathcal R[a,b]: f=0\ \lambda_1\text{-prawie wszędzie}\}.
+\]
+Istotnie, korzystamy ze zgodności całek Riemanna i Lebesgue'a (\atlasref{ME-08::thm:riemann-to-lebesgue}{ME-08: zgodność całek}) oraz faktu, że dla nieujemnej funkcji mierzalnej całka Lebesgue'a jest zerowa dokładnie wtedy, gdy funkcja jest zerowa prawie wszędzie. Dla $f\in\mathcal R[a,b]$ oznaczamy przez $[f]=f+K_{a,b}$ jej klasę w przestrzeni ilorazowej $\mathcal R[a,b]/K_{a,b}$. Seminorma wyznacza normę na tej przestrzeni:
+\[
+ \|[f]\|_1=\int_a^b|f(x)|\,\dd x.
+\]
+Dla $f,g\in\mathcal R[a,b]$, jeżeli $[f]=[g]$, to $f-g\in K_{a,b}$, a więc $\|f-g\|_1=0$. Z obu nierówności trójkąta wynika $\bigl|\|f\|_1-\|g\|_1\bigr|\le\|f-g\|_1=0$, co dowodzi niezależności od reprezentanta. Jednorodność i nierówność trójkąta przechodzą na klasy, a $\|[f]\|_1=0$ dokładnie wtedy, gdy $[f]=K_{a,b}$, czyli jest klasą zerową. Przestrzeń ta nie jest zupełna dla żadnego $a<b$: poniżej udowodnimy to dla $[0,1]$ i przeniesiemy wynik na dowolny taki przedział. Dla przedziału jednopunktowego, przy konwencji całki zerowej, analogiczny iloraz jest przestrzenią zerową, a więc jest zupełny.
+\end{uwaga}
+\begin{przyklad}[Dlaczego brakuje zupełności]
+Dla każdego $n\in\N_+$ niech $f_n:[0,1]\to\R$ będzie dana wzorem $f_n(x)=\min\{n,x^{-1/2}\}$ dla $x\in(0,1]$ oraz $f_n(0)=n$. Każda $f_n$ jest ciągła na $[0,1]$, w szczególności stała na $[0,n^{-2}]$ i równa $x^{-1/2}$ na $[n^{-2},1]$. Dla $m,n\in\N_+$, $m\ge n$, mamy $f_m(x)\ge f_n(x)$ dla wszystkich $x\in[0,1]$. Dzieląc całkę $f_n$ w punkcie $n^{-2}$ (dla $n=1$ druga część ma całkę zerową) i stosując wzór Newtona--Leibniza na obu odcinkach dodatniej długości, obliczamy całkę $f_n$. Ponieważ $f_m-f_n\ge0$, z liniowości otrzymujemy również normę różnicy:
+\[
+ \int_0^1 f_n(x)\,\dd x=\frac1n+2(1-1/n)=2-1/n,
+ \qquad
+ \|f_m-f_n\|_1=1/n-1/m\le 1/n.
+\]
+Zatem ciąg klas $([f_n])_{n\in\N_+}$ w $\mathcal R[0,1]/K_{0,1}$ spełnia warunek Cauchy'ego: z oszacowania dla $m\ge n$ i symetrii normy otrzymujemy dla wszystkich $m,n\in\N_+$ oszacowanie $\|[f_m]-[f_n]\|_1\le 1/\min(m,n)$.
+
+Zdefiniujmy funkcję $f:[0,1]\to\R$ wzorem $f(x)=x^{-1/2}$ dla $x\in(0,1]$ oraz $f(0)=0$. Jest ona nieujemna i mierzalna, gdyż jest ciągła na $(0,1]$, a singleton $\{0\}$ jest mierzalny. Poza zbiorem $\{0\}$ miary zero mamy $f_n(x)\le f(x)$ dla wszystkich $n$ oraz $f_n(x)\to f(x)$; ciąg $f_n$ jest punktowo niemalejący również w zerze. Z \atlasref{ME-08::thm:mct-ae}{ME-08: twierdzenia o zbieżności monotonicznej prawie wszędzie} i zgodności obu całek wynika
+\[
+ \int_{[0,1]} f\,\mathrm d\lambda_1=2.
+\]
+W szczególności $f$ jest całkowalna w sensie Lebesgue'a. Oznaczmy przez $L^1(\lambda_1)$ przestrzeń klas funkcji całkowalnych w sensie Lebesgue'a na $[0,1]$ względem ograniczenia $\lambda_1$ do $[0,1]$, modulo równość prawie wszędzie. W zapisie normy utożsamiamy funkcję z jej klasą. Ponieważ $f\ge f_n$ prawie wszędzie, mamy
+\[
+ \|f-f_n\|_{L^1(\lambda_1)}
+ =\int_{[0,1]}|f-f_n|\,\mathrm d\lambda_1
+ =\int_{[0,1]}(f-f_n)\,\mathrm d\lambda_1
+ =2-(2-1/n)=1/n.
+\]
+Gdyby ciąg klas $[f_n]$ miał granicę reprezentowaną przez $g\in\mathcal R[0,1]$, to zgodność całek dawałaby $\|g-f_n\|_{L^1(\lambda_1)}=\|[g]-[f_n]\|_1\to0$. Z nierówności trójkąta wynikałoby $\|g-f\|_{L^1(\lambda_1)}=0$, a więc $g=f$ prawie wszędzie. Tymczasem istnieje liczba $B\ge0$ taka, że $|g(x)|\le B$ dla wszystkich $x\in[0,1]$. Na przedziale $(0,(B+1)^{-2})\subseteq[0,1]$ o dodatniej mierze zachodzi $f(x)>B+1>B$, co jest sprzeczne z równością prawie wszędzie. Zatem $\mathcal R[0,1]/K_{0,1}$ nie jest zupełna.
+\end{przyklad}
+
+Przenieśmy wynik na dowolny przedział $[a,b]$ z $a,b\in\R$, $a<b$. Niech $\ell=b-a>0$ i niech $\phi:[0,1]\to[a,b]$, $\phi(t)=a+\ell t$, będzie rosnącą bijekcją. Dla funkcji $f:[0,1]\to\R$ definiujemy funkcję $Tf:[a,b]\to\R$ przez
+\[
+ (Tf)(x)=\ell^{-1}f\bigl((x-a)/\ell\bigr),\qquad x\in[a,b].
+\]
+Dla każdego $n\in\N_+$ i podziału $P=(t_0,\dots,t_n)$ przedziału $[0,1]$ i dopuszczalnego ciągu punktów wyróżnionych $\xi=(\xi_1,\dots,\xi_n)$ otrzymujemy podział $Q=(\phi(t_0),\dots,\phi(t_n))$ przedziału $[a,b]$ i ciąg punktów wyróżnionych $\zeta=(\phi(\xi_1),\dots,\phi(\xi_n))$. Każdy podział z punktami wyróżnionymi przedziału $[a,b]$ powstaje w ten sposób, gdyż $\phi$ jest rosnącą bijekcją. Zachodzą równości
+\[
+ |Q|=\ell|P|,\qquad
+ S(Tf,Q,\zeta)=\sum_{i=1}^n\ell^{-1}f(\xi_i)\ell(t_i-t_{i-1})=S(f,P,\xi).
+\]
+Z definicji całki Riemanna i twierdzenia \ref{ma1:thm:riemann-darboux-equivalence} wynika zatem, że $Tf$ jest całkowalna wtedy i tylko wtedy, gdy $f$ jest całkowalna, i w takim przypadku ich całki na odpowiednich przedziałach są równe. Istotnie, dla dowolnej dokładności $\varepsilon>0$ próg średnicy $\delta>0$ dla sum funkcji $f$ daje próg $\ell\delta$ dla sum funkcji $Tf$, a próg $\delta'>0$ dla sum funkcji $Tf$ daje próg $\delta'/\ell$ dla sum funkcji $f$. W obu kierunkach wykorzystujemy tę samą granicę sum oraz bijekcję podziałów z punktami wyróżnionymi.
+
+Wobec tego $T:\mathcal R[0,1]\to\mathcal R[a,b]$ jest liniową bijekcją z odwrotnością $(T^{-1}g)(t)=\ell g(a+\ell t)$ dla $g\in\mathcal R[a,b]$ i $t\in[0,1]$. Ponieważ dla każdego $f\in\mathcal R[0,1]$ zachodzi $|Tf|=T|f|$, z tej samej równości całek dla $|f|$ otrzymujemy $\|Tf\|_1=\|f\|_1$ (po obu stronach seminormy na odpowiednich przedziałach). W szczególności $T(K_{0,1})=K_{a,b}$. Odwzorowanie
+\[
+ \widetilde T:\mathcal R[0,1]/K_{0,1}\longrightarrow\mathcal R[a,b]/K_{a,b},
+ \qquad \widetilde T([f])=[Tf],
+\]
+jest dobrze określone, bo różnica reprezentantów należąca do $K_{0,1}$ przechodzi do $K_{a,b}$. Jest liniowe i surjektywne z liniowości i surjektywności $T$. Zachowuje normy klas, więc jest izometrią: dla dowolnych dwóch klas normę ich różnicy zachowuje dzięki liniowości. Obraz ciągu Cauchy'ego z powyższego przykładu jest więc ciągiem Cauchy'ego. Gdyby miał granicę w $\mathcal R[a,b]/K_{a,b}$, surjektywność i zachowanie odległości przez $\widetilde T$ dawałyby granicę ciągu wyjściowego w $\mathcal R[0,1]/K_{0,1}$, co jest sprzeczne z przykładem. To dowodzi niezupełności dla wszystkich $a<b$.

@@ -1,0 +1,7 @@
+# AM1-19 — audyt naprawczy postaci logarytmicznej Bertranda
+
+Projekt 8eeb398884124a4b11a0e3cee7f0c1d2a3d8ac62 → e683c257bc7eb2d0d2a43b8bd09767be97d84c4c (0103402). Zależności: AM1-08 1af2ecf738f6386d1f96cf56479f3bae98cd3f0c, AM1-09 fe2c07ea2993a63faf44bb26f20d490c59e223a4, AM1-19 bf25b4a0efe576a185b3adfb80a29f90df5c6cc6.
+
+Przeczytano oba dowody i uwagę z zastosowaniem dwóch wcześniejszych przykładów. Lemat: dodatnie H_n, zastosowanie granicy logarytmicznej do 1/k, ustalenie N przed sumowaniem, dokładne teleskopowanie od N do n, dzielenie przez H_n, granice stałych składników, przejście od n+1 do n i odwrócenie dodatniego ilorazu dla n>=2. Uzupełniono wskazanie właściciela sum harmonicznych i jawne odesłania do definicji granic skrajnych oraz kryterium ich równości. Wniosek: B_n=(H_n/log n)L_n, oba współczynniki dodatnie i wzajemnie odwrotne; przy liminf>1 progi 1<s<t, przy limsup<1 progi 0<t<s<1 i osobne znaki x_n. Wybór t jest możliwy także dla granic nieskończonych odpowiedniego znaku. Dopisano odsyłacz dla górnego progu i jawny wzór B_n. Uwaga: doprecyzowano konkretne granice 2, 0, 1, 1 z przykładów w AM1-09; nie wprowadzono nowych przykładów.
+
+Stabilizacja 0/2 po poprawkach. Bez integracji. Nie potwierdzono CI/PDF AM1-09.

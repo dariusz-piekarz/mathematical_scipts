@@ -1,0 +1,9 @@
+# AM2-19–21 — odbiór techniczny przykładów (04.12.2026)
+
+PDF artefaktu 15842668036, CI 47338501694, commit 9628021cce8482b9a19c12383fcb96d2284bdb0d. Obejrzano render wszystkich 41 stron PDF 167–207 (drukowane 160–200), w arkuszach po maksymalnie pięć stron. Ekstrakcja tekstu: brak ciągów ??. Nie stwierdzono istotnych usterek układu ani obcięcia wzorów.
+
+- AM2-19, blob 6e3f1da7166066f7b1032c9ca5394c435dd71d61, PDF 167–187: zero formalnych środowisk przykładów, konstrukcje i kontrprzykłady w tekście, trzy tabele porównawcze na PDF 186. Układ i tabele czytelne. Brak listingów i rysunków. Odbiór E3 na podstawie wcześniejszego odbioru merytorycznego, zgodności bloba, CI i kontroli PDF.
+- AM2-20, blob 1cb06e9d73e1ab9b84b54e03954380d5ae08c250, PDF 188–199: sześć formalnych przykładów, jeden formalnie numerowany rysunek (dwa wykresy na PDF 194) oraz para wykresów nienumerowanych na PDF 192. Dwa listingi. Odtworzono kod Hessianu w Plotly 6.5.2, HTML am2_20_hessian.html (23361217 bajtów); 289 stanów, domyślny indeks 216 odpowiada a=b=1. Odtworzono kod siodła bez fig.show(), HTML am2_17_saddle.html (5758043 bajtów); 41 stanów, sprawdzono numerycznie f(x,cx²)=(c−1)(c−2)x⁴ dla wszystkich stanów. Drobna uwaga: podział drugiego listingu między stronami 193–194 z rysunkiem przed jego końcówką. Interakcja przeglądarkowa niepotwierdzona.
+- AM2-21, blob 3e51cfbd4e69847b85fac72f41dd2168cf954015, PDF 200–207: sześć formalnych przykładów, dwa rysunki: składowe funkcji i odwrotności oraz obraz siatki. Odtworzono listing z zachowaniem post_script, HTML am2_18_inverse.html (5360865 bajtów). Numeryczna kontrola odwrotności rodziny (x,y)↦(x,y+ax²) dla 21 wartości a. Na początku PDF 205 widoczna końcowa pusta ramka listingu, drobna niedoskonałość typograficzna. Nie wykonano testu suwaka JavaScript/WebGL w przeglądarce.
+
+Nie zmieniono źródeł i nie powtarzano audytów matematycznych. Generowanie HTML nie zastępuje testu interakcji. E3 dla AM2-20–21 pozostaje otwarte.

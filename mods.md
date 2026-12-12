@@ -1,0 +1,153 @@
+# Zmiany lokalne — onboarding Lean, 12.12.2026
+
+## LA-01 — skończona rodzina właściwych podprzestrzeni
+
+Dodano formalizację istniejącego twierdzenia
+`thm:lin-skonczona-unia-nieskonczone-cialo`. Indeks `Fin (n + 1)`
+realizuje warunek dodatniej liczby podprzestrzeni. `Infinite K` oznacza
+nieskończoność ciała, a `U i ≠ ⊤` właściwość każdej podprzestrzeni.
+Twierdzenie z Mathlib dostarcza wektor poza całą rodziną. Z równości sumy
+zbiorów z `Set.univ` wynikałaby przynależność tego wektora do co najmniej
+jednej podprzestrzeni. Dowód wykorzystuje istniejącą formalizację Mathlib,
+a zgodność sformułowania z LaTeX pozostaje przedmiotem recenzji.
+
+Nowy wpis manifestu ma status `needs_review`. Istniejący test obejmuje
+etykietę źródłową i kompletność wykazu deklaracji. Polecenia sprawdzenia
+są w `manual.md`.
+
+## LA-01 — kryterium dla dwóch podprzestrzeni
+
+Dodano formalizację istniejącego twierdzenia `thm:lin-unia`. Istnienie
+podmodułu o zadanym zbiorze elementów reprezentuje warunek, że suma
+zbiorów dwóch podprzestrzeni jest podprzestrzenią. Lean weryfikuje
+równoważność z zawieraniem w jednym z dwóch kierunków. Dowód wykorzystuje
+wektory z obu różnic zbiorów oraz domknięcie na odejmowanie, zgodnie
+z dowodem LaTeX. Klasyczny wybór świadków jest jawny w dowodzie.
+
+Nowy wpis manifestu ma status `needs_review`. Istniejący test obejmuje
+etykietę źródłową i kompletność wykazu deklaracji. Polecenia kompilacji
+i audytu manifestu są w `manual.md`.
+Kompilator wykazał, że `not_forall` wystarcza do wybrania obu świadków,
+więc usunięto zbędny argument z listy dla `simp`.
+
+## LA-01 — rodziny podprzestrzeni
+
+Rozszerzono pilotaż o przecięcia oraz sumy zbiorów rodzin podprzestrzeni
+skierowanych w górę, wraz z przypadkiem rodziny liniowo uporządkowanej.
+Dowody konstruują podmoduł o jawnie podanym zbiorze elementów. Kwantyfikator
+ogólny w przecięciu obejmuje pusty zbiór indeksów. Dla sumy `Nonempty I`
+daje podprzestrzeń zawierającą zero, a skierowanie daje wspólną podprzestrzeń
+dla dodawanych wektorów. Dowód przypadku liniowo uporządkowanego wybiera
+większą z dwóch podprzestrzeni i stosuje wynik dla rodziny skierowanej.
+
+Manifest wiąże dwa sformułowania LaTeX z trzema deklaracjami w jednym pliku.
+Test sprawdza etykiety, statusy i kompletność wykazu deklaracji per plik.
+Oba wpisy są szkicami z otwartą recenzją semantyczną. Test manifestu
+przeszedł 19/19. Kompilacja w przypiętym Lean i Mathlib potwierdziła
+wszystkie trzy dowody oraz raporty aksjomatów.
+
+## LA-01: kryterium podprzestrzeni, 12.12.2026
+
+Problem: uzgodniony pilot L1.3 miał formalizację konsekwencji aksjomatów,
+ale nie kryterium podprzestrzeni z następnego twierdzenia LA-01. Dodano
+`LA01_SubspaceCriterion.lean` z dwiema równoważnościami łączącymi dokładnie
+trzy warunki źródłowe. W manifeście zapisano etykietę i status `needs_review`;
+test pochodzenia sprawdza obie etykiety LA-01 i listy deklaracji. Nie
+zmieniono kanonicznego TeX ani uprawnień runnera.
+
+Wpływ: pilot ma jeden dodatkowy szkic, który będzie kompilowany przez
+workflow Lean. Kompromis: istnienie `Submodule K V` jest reprezentacją
+warunku (i), więc zgodność tej reprezentacji z definicją w TeX wymaga
+niezależnej recenzji. Lokalnie wykonano kompilację Lean (kod 0, oba aksjomaty
+`propext`) i 19 testów manifestu (OK). CI Lean/Mathlib #48996456225 na
+opublikowanym SHA `7a9304c665a017489c7af210a60254e26f099842`
+zakończył się PASS. Pełny CI aplikacji #48996456228 zakończył się FAIL;
+nie przyznano odbioru aplikacji ani zgodności semantycznej.
+
+Problem: lokalny WSL 2 działał, ale konto Ubuntu `dariusz` nie miało `elan`,
+`lean` ani `lake`; brakowało zatem lokalnej ścieżki do odtworzenia kompilacji
+formalizacji z `application/lean/`.
+
+Rozwiązanie: zainstalowano elan w profilu użytkownika Ubuntu i przygotowano
+odrębną kopię wejść Lean w `/home/dariusz/atlas-lean-pilot`. Lean 4.26.0 i
+Mathlib przypięto istniejącymi plikami projektu; `lake update` pobrał zależności
+i gotowe artefakty. Instrukcje oraz podział na polecenia wykonane i przygotowane
+zapisano w `manual.md`.
+
+Wpływ: lokalne narzędzia Lean i Mathlib są dostępne w WSL. Nie zmieniono kodu,
+konfiguracji, manifestu formalizacji ani kanonicznych źródeł `.tex` w
+repozytorium. Nie przyznano nowego statusu dowodowi ani certyfikatu aplikacji.
+
+Kompromis: kopia w systemie plików WSL przyspiesza pracę na wielu plikach
+Mathlib, lecz jest odrębna od checkoutu Windows i wymaga kontroli zgodności
+źródeł przed dalszym użyciem. Pełny cache zajmuje kilka gigabajtów.
+
+Sprawdzenie: `lake --version` podało Lean 4.26.0; `git rev-parse HEAD` w
+`.lake/packages/mathlib` podało
+`2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`; `lake update` zakończyło się
+sukcesem po pobraniu i rozpakowaniu 7727 artefaktów. Krótki dowód
+`example (p : Prop) : p -> p := by exact id` skompilował się kodem 0.
+Próba kompilacji `LST01_SyntaxValuations.lean` trwała ponad 32 minuty bez
+wyniku i została przerwana przy dużym zużyciu zasobów (ponad 80 GB odczytu,
+około 0,5 GB wolnej pamięci hosta). Nie zaliczono lokalnego PASS tego pliku;
+wcześniejsze wyniki CI z planu pozostają osobnymi dowodami dla swoich SHA.
+
+## Kontrola LST-02 po onboardingu
+
+Problem: pakiet niezależnej recenzji LST-02 dotyczy starszego commita, a
+aktualny rozdział i manifest mają inne bloby. Porównano je z kandydatem:
+cztery twierdzenia źródłowe i osiem deklaracji Lean nie zmieniły się;
+różnice `.tex` dotyczą przykładów poza tymi twierdzeniami, a różnice
+manifestu dotyczą wpisów LST-01. Wynik czterech kontroli zakresu, bloby i
+ograniczenia zapisano w
+`application/docs/LEAN_L13_LST02_CURRENT_SOURCE_CHECK_2026-12-12.md`.
+W WSL uruchomiono 18 testów `tests.test_lean_ci_audit` — wszystkie przeszły.
+Nie zmieniono statusów mapowań, źródeł matematycznych ani kodu aplikacji;
+nie wykonano niezależnej recenzji semantycznej ani pełnego lokalnego Lean.
+Sprawdzono ponadto, że audytor modeli skończonych i jego testy zachowały
+historyczne bloby. Eksperyment z węższym importem Mathlib wykonano tylko
+w pliku tymczasowym; zakończył się bez diagnostyki, więc nie przeniesiono
+go do projektu ani nie przypisano mu wyniku kompilacji.
+Zweryfikowano też, że defekt raportowania `draft` z issue #12 został już
+naprawiony w przodku bieżącego HEAD i ma historyczny techniczny odbiór;
+nie wprowadzono duplikującej poprawki.
+
+## Decyzja o kolejności rozwoju Lean, 12.12.2026
+
+Problem: użytkownik nie ma osoby mogącej wykonać wymagany niezależny odbiór;
+dotychczasowe zakazy przejścia do kolejnych partii zatrzymywały także
+rozwój szkiców. Na jego jawną decyzję zmieniono plan Atlasu i plan Lean:
+po wymaganych kontrolach technicznych można kontynuować nowe partie jako
+`draft`/`needs_review`, z osobnym commitem i pushem za ukończony punkt.
+Dopiski w pakietach odbiorowych LST-02 i L1.4.3 wyjaśniają pierwszeństwo
+nowej reguły bez przepisywania historycznych dowodów. Formalne statusy,
+certyfikacja i uprawnienia do uruchamiania modelu pozostają nieprzyznane;
+otwarte defekty, brak CI i cudze aktywne przydziały nadal wymagają
+rozliczenia. Nie zmieniono kodu, manifestu, źródeł `.lean` ani `.tex`.
+Sprawdzenie tej partii: porównanie aktualnych blobów przed zapisem oraz
+`git diff --check`; nie uruchamiano kompilacji, ponieważ nie zmieniono jej
+wejść.
+
+## Szkic LA-01: konsekwencje aksjomatów, 12.12.2026
+
+Problem: pilotaż L1.3 miał zero mapowań LA-01, mimo że pierwsza partia
+formalizacji może już być rozwijana jako szkic. Wybrano istniejący lemat
+`lem:lin-aksjomaty-konsekwencje` z niezmienionego AL-01 (blob
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`). Dodano cztery osobne
+deklaracje Lean, bo lemat zawiera cztery merytoryczne klauzule; w manifeście
+pozostaje jedno mapowanie źródłowej etykiety. Założenia `Field K`,
+`AddCommGroup V`, `Module K V` obejmują dowolną charakterystykę i nie
+wprowadzają skończonego wymiaru. Dowód ostatniej klauzuli używa mnożenia
+przez skalar odwrotny przy `a ≠ 0`.
+
+Zmieniono tylko nowy plik Lean, manifest, celowany test rejestru oraz
+dokumentację. Rozdział LaTeX i przydział jego właściciela pozostają
+nienaruszone. Stan `needs_review` zachowuje brak niezależnego odbioru;
+nie przyznano certyfikatu ani uprawnień wykonawczych. Kompromis: lokalny
+wynik kompilacji potwierdza deklaracje Lean, lecz nie zastępuje 2+1 na
+opublikowanym SHA ani recenzji semantycznej.
+
+Sprawdzenie: `lake env lean LA01_ScalarConsequences.lean` w WSL/Lean 4.26.0
+z przypiętym Mathlib zakończyło się kodem 0; `#print axioms` zapisano w
+`application/docs/LEAN_L13_LA01_SCALAR_DRAFT_2026-12-12.md`.
+`python3 -m unittest tests.test_lean_ci_audit -q`: 19 testów, OK.

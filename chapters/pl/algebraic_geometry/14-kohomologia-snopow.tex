@@ -1,0 +1,4679 @@
+\chapter{Kohomologia snopów}
+\label{ga:ch:sheaf-cohomology}
+\providecommand{\atlasref}[2]{#2}
+
+\section{Kategoria snopów modułów i kohomologia}
+\label{ga:sec:sheaf-cohomology-definition}
+Dokładność sekcji globalnych na snopach quasi-koherentnych
+na schemacie afinicznym z
+\atlasref{ALG-13::ga:thm:qc-exact}{ALG-13}
+nie jest jeszcze dowodem znikania wyższych
+funktorów pochodnych w kategorii wszystkich snopów modułów.
+Wykorzystamy teorię rezolucji i funktorów pochodnych z
+\atlasref{CAT-23::cat:def:resolutions}{CAT-23} oraz
+\atlasref{CAT-24::cat:def:derived-functors}{CAT-24}.
+Wersję topologiczną dla snopów przestrzeni wektorowych
+omówiono w \atlasref{TOP-24::def:sheaf-cohom-v12}{TOP-24}.
+
+\paragraph{Konwencje notacyjne.}
+Dla snopa $\mathcal F$ na $X$ zapis $\mathcal F(U)$
+oznacza $\Gamma(U,\mathcal F|_U)$, a dla otwartego
+podschematu $U\subseteq X$ zapis $H^q(U,\mathcal F)$
+oznacza $H^q(U,\mathcal F|_U)$. Rozróżniamy źdźbło
+$\mathcal F_x$ i kiełek $s_x\in\mathcal F_x$ sekcji
+$s$ określonej na otoczeniu $x$, zgodnie z
+\atlasref{ALG-04::def:stalk}{definicją źdźbła (ALG-04)}.
+Homomorfizmy między modułami oznaczamy przez
+$\operatorname{Hom}$, globalne morfizmy snopów
+modułów przez $\operatorname{Hom}_X$, a snop takich
+lokalnych morfizmów przez $\mathcal Hom_{\mathcal O_X}$.
+Jeżeli pierścień działania lub schemat są jasne
+z kontekstu, pomijamy odpowiedni indeks.
+
+\begin{lemat}[Sprzężenie dla snopa skupionego w punkcie]
+\label{ga:lem:stalk-skyscraper-adjunction}
+Niech $X$ będzie schematem, $x\in X$ oraz
+$J$ modułem nad $\mathcal O_{X,x}$.
+Snop $\mathcal S_x(J)$ jest dany wzorem
+\[
+ \mathcal S_x(J)(U)=
+ \begin{cases}J,&x\in U,\\0,&x\notin U.\end{cases}
+\]
+Ograniczenia między otwartymi zawierającymi $x$
+są identycznościami, a pozostałe są zerowe.
+Dla dowolnych trzech zagnieżdżonych otwartych
+złożenie ograniczeń jest ograniczeniem bezpośrednim:
+jeśli najmniejszy otwarty zawiera $x$, wszystkie
+strzałki są identycznościami; w przeciwnym razie
+moduł docelowy jest zerowy.
+Działanie $\mathcal O_X(U)$ na $J$ odbywa się
+przez homomorfizm $\mathcal O_X(U)\to\mathcal O_{X,x}$
+przypisujący sekcji jej kiełek.
+Dla każdego snopa $\mathcal F$ modułów nad $\mathcal O_X$ mamy
+naturalny izomorfizm
+\[
+ \operatorname{Hom}_X(\mathcal F,\mathcal S_x(J))
+ \cong \operatorname{Hom}_{\mathcal O_{X,x}}(\mathcal F_x,J).
+\]
+\end{lemat}
+\begin{proof}
+Dla pokrycia $U=\bigcup_iU_i$ rozważmy rodzinę
+zgodnych sekcji. Jeżeli $x\notin U$, wszystkie sekcje
+są zerowe i mają jedyne sklejenie.
+Jeżeli $x\in U$, co najmniej jedno $U_i$ zawiera $x$.
+Dla dowolnych dwóch takich otwartych ich przecięcie
+zawiera $x$, więc zgodność oznacza równość wartości
+w $J$. Wspólna wartość jest jedyną sekcją na $U$
+o zadanych ograniczeniach, również na otwartych
+niezawierających $x$, gdzie ograniczenie jest zerowe.
+Ograniczenia są liniowe, gdyż kiełek funkcji
+nie zmienia się po ograniczeniu do otoczenia $x$.
+
+Źdźbło $(\mathcal S_x(J))_x$ jest równe $J$,
+ponieważ wszystkie otoczenia $x$ mają moduł sekcji
+$J$ i identyczności jako przejścia.
+Morfizm $\varphi:\mathcal F\to\mathcal S_x(J)$
+wysyłamy na $\varphi_x$.
+Odwrotnie dla $u:\mathcal F_x\to J$ definiujemy
+\[
+ \varphi_U(s)=
+ \begin{cases}u(s_x),&x\in U,\\0,&x\notin U.\end{cases}
+\]
+Jeżeli $x\in U$, to dla $a\in\mathcal O_X(U)$
+mamy $u((as)_x)=u(a_xs_x)=a_xu(s_x)$.
+Jeśli $V\subseteq U$ zawiera $x$, równość
+$(s|_V)_x=s_x$ zapewnia zgodność ograniczeń.
+Jeśli $x\notin V$, oba złożenia są zerowe.
+Mamy zatem morfizm snopów modułów.
+Na źdźble odtwarza on $u$, ponieważ każdy kiełek
+ma reprezentanta na pewnym otoczeniu $x$.
+Z kolei pierwotne $\varphi_U(s)$ dla $x\in U$
+jest równe $\varphi_x(s_x)$, ponieważ ograniczenia
+w $\mathcal S_x(J)$ między otoczeniami $x$
+są identycznościami.
+Obie konstrukcje są odwrotne.
+Naturalność w obu zmiennych wynika ze wzorów:
+wstępne złożenie zastępuje $s_x$ jego obrazem,
+a końcowe złożenie zastępuje $u(s_x)$ jego obrazem.
+\end{proof}
+
+\begin{twierdzenie}[Dostatecznie wiele snopów iniektywnych]
+\label{ga:thm:sheaves-enough-injectives}
+Kategoria $\operatorname{Mod}(\mathcal O_X)$ wszystkich
+snopów $\mathcal O_X$-modułów na dowolnym schemacie $X$
+jest abelowa i ma dostatecznie wiele obiektów iniektywnych.
+\end{twierdzenie}
+\begin{proof}
+Jądra są obliczane na otwartych, obrazy i kojądra
+przez snopifikację odpowiednich presnopów.
+Przejście do źdźbła zachowuje jądra i kojądra.
+Dla jądra: jeśli kiełek $s_x$ ma zerowy obraz,
+możemy zmniejszyć otoczenie reprezentanta $s$ tak,
+aby jego obraz był zerowy już na tym otoczeniu.
+Dla kojądra: snopifikacja nie zmienia źdźbeł,
+a kiełek klasy sekcji w presnopie ilorazowym
+jest zerowy dokładnie wtedy, gdy na pewnym
+mniejszym otoczeniu sekcja należy do obrazu.
+Zatem źdźbło kojądra jest kojądrem homomorfizmu
+źdźbeł. W szczególności źdźbła zachowują obrazy
+jako jądra kojąder i wykrywają dokładność:
+snop o zerowych wszystkich źdźbłach jest zerowy
+z jednoznaczności sklejania. Porównaj także
+\atlasref{ALG-13::ga:thm:qc-exact}{ALG-13}.
+Kanoniczny morfizm koobrazu do obrazu jest
+izomorfizmem na każdym źdźble, ponieważ tak jest
+w kategorii modułów nad pierścieniem lokalnym.
+Jest zatem izomorfizmem snopów.
+Dodawanie morfizmów jest określone na sekcjach,
+a złożenie jest obustronnie addytywne, ponieważ
+morfizmy na sekcjach są liniowe. Snop zerowy jest
+obiektem zerowym. Skończone sumy proste są określone
+na sekcjach; kanoniczne zanurzenia i rzuty spełniają
+równania biproduktu, gdyż spełniają je moduły sekcji.
+Otrzymujemy kategorię addytywną z jądrami i kojądrami.
+Sprawdzony izomorfizm koobrazu z obrazem daje
+abelowość.
+
+\textbf{Krok 1. Iniektywność snopa skupionego w punkcie.}
+Jeżeli $J$ jest iniektywnym $\mathcal O_{X,x}$-modułem,
+to $\mathcal S_x(J)$ jest iniektywny.
+Istotnie, niech $i:\mathcal F\to\mathcal G$ będzie
+monomorfizmem i $u:\mathcal F\to\mathcal S_x(J)$ morfizmem.
+Morfizm $i_x$ jest iniektywny z dokładności źdźbeł.
+Z lematu~\ref{ga:lem:stalk-skyscraper-adjunction}
+morfizm $u$ odpowiada homomorfizmowi $u_x:\mathcal F_x\to J$.
+Z iniektywności $J$ istnieje $v_x:\mathcal G_x\to J$
+z $v_xi_x=u_x$. Odpowiadający mu morfizm
+$v:\mathcal G\to\mathcal S_x(J)$ spełnia $vi=u$
+z naturalności sprzężenia.
+
+\textbf{Krok 2. Iloczyny obiektów iniektywnych.}
+Iloczyn rodziny snopów $(\mathcal I_i)_{i\in L}$
+ma na otwartym $U$ moduł sekcji
+$\prod_{i\in L}\mathcal I_i(U)$.
+Aksjomat snopa i własność uniwersalna iloczynu
+zachodzą współrzędna po współrzędnej.
+Jeżeli każdy $\mathcal I_i$ jest iniektywny,
+to morfizm z dowolnego podsnopa do iloczynu
+przedłużamy przez przedłużenie wszystkich
+morfizmów współrzędnościowych (aksjomat wyboru)
+i zastosowanie własności uniwersalnej iloczynu.
+Iloczyn jest więc iniektywny.
+Nie utożsamiamy źdźbła nieskończonego iloczynu
+z iloczynem źdźbeł.
+
+\textbf{Krok 3. Zanurzenie dowolnego snopa.}
+Dla każdego $x\in X$ wybieramy monomorfizm
+$\iota_x:\mathcal F_x\to J_x$ do iniektywnego
+$\mathcal O_{X,x}$-modułu, korzystając z
+\atlasref{CAT-23::cat:thm:enough-injectives-mod}{CAT-23}.
+Sprzężenie z lematu~\ref{ga:lem:stalk-skyscraper-adjunction}
+i własność uniwersalna iloczynu dają morfizm
+\[
+ \iota:\mathcal F\longrightarrow
+       \prod_{x\in X}\mathcal S_x(J_x).
+\]
+Na otwartym $U$ sekcja $s$ przechodzi na rodzinę
+$(\iota_x(s_x))_{x\in U}$ z zerami dla $x\notin U$.
+Jeżeli rodzina jest zerowa, to $s_x=0$ dla każdego
+$x\in U$ z iniektywności $\iota_x$.
+Istnieją więc otoczenia $V_x\subseteq U$,
+na których $s|_{V_x}=0$.
+Tworzą one pokrycie $U$, więc z jednoznaczności
+sklejania $s=0$. Morfizm $\iota$ jest monomorfizmem,
+a snop docelowy jest iniektywny na mocy kroków 1 i 2.
+Dla pustego schematu jedyny snop jest zerowy.
+\end{proof}
+
+\begin{definicja}[Kohomologia snopa modułów]
+\label{ga:def:scheme-sheaf-cohomology}
+Niech $X$ będzie schematem i $A=\Gamma(X,\mathcal O_X)$.
+Dla snopa $\mathcal F$ modułów wybieramy rezolucję
+iniektywną w kategorii wszystkich snopów modułów:
+\[
+ 0\to\mathcal F\to\mathcal I^0\xrightarrow{d^0}
+ \mathcal I^1\xrightarrow{d^1}\mathcal I^2\to\cdots.
+\]
+Definiujemy $A$-moduły
+\[
+ H^q(X,\mathcal F)=R^q\Gamma(X,-)(\mathcal F)
+   =H^q(\Gamma(X,\mathcal I^\bullet)),\qquad q\ge0.
+\]
+Przed obliczeniem kohomologii kompleksu pomijamy
+koaugmentację; w stopniu zerowym moduł brzegów jest zerowy.
+\end{definicja}
+
+\begin{stwierdzenie}[Długi ciąg dokładny kohomologii]
+\label{ga:st:scheme-cohomology-les}
+Niech $X$ będzie schematem. Funktory $H^q(X,-)$ dla
+$q\ge0$ są addytywne i niezależne od wyboru
+rezolucji z dokładnością do kanonicznych izomorfizmów.
+Zachodzi $H^0(X,\mathcal F)\cong\Gamma(X,\mathcal F)$.
+Krótki ciąg dokładny snopów modułów
+$0\to\mathcal F\to\mathcal G\to\mathcal H\to0$
+indukuje naturalny długi ciąg dokładny
+\[
+\begin{split}
+0&\to H^0(X,\mathcal F)\to H^0(X,\mathcal G)
+\to H^0(X,\mathcal H)\\
+ &\xrightarrow{\partial}H^1(X,\mathcal F)
+ \to H^1(X,\mathcal G)\to H^1(X,\mathcal H)\to\cdots.
+\end{split}
+\]
+Wszystkie strzałki są $\Gamma(X,\mathcal O_X)$-liniowe.
+\end{stwierdzenie}
+\begin{proof}
+Oznaczmy $A=\Gamma(X,\mathcal O_X)$.
+Funktor $\Gamma(X,-)$ jest addytywny, ponieważ
+dodawanie morfizmów odbywa się na sekcjach.
+Jest lewostronnie dokładny: jądro morfizmu snopów
+$p:\mathcal G\to\mathcal H$ ma na $X$ moduł sekcji
+$\ker(\mathcal G(X)\to\mathcal H(X))$.
+Nie wynika stąd surjektywność na sekcjach.
+Twierdzenie~\ref{ga:thm:sheaves-enough-injectives}
+zapewnia dostatecznie wiele obiektów iniektywnych,
+a kategoria $A$-modułów jest abelowa.
+Stosujemy więc
+\atlasref{CAT-24::cat:thm:derived-well-defined}{twierdzenie o funktorach pochodnych (CAT-24)}
+oraz
+\atlasref{CAT-24::cat:thm:derived-les}{twierdzenie o długich ciągach dokładnych (CAT-24)}.
+Identyfikacja stopnia zerowego wynika bezpośrednio
+z lewostronnej dokładności:
+$\ker\Gamma(d^0)=\Gamma(\ker d^0)\cong\Gamma(X,\mathcal F)$.
+Ponieważ funktor przyjmuje wartości w $A$-modułach,
+także morfizmy łączące są $A$-liniowe.
+\end{proof}
+
+\begin{uwaga}
+Nie zastępujemy kategorii wszystkich snopów modułów
+automatycznie kategorią $\operatorname{QCoh}(X)$:
+należałoby osobno uzasadnić istnienie odpowiednich
+rezolucji oraz porównanie funktorów pochodnych.
+Dokładność sekcji na snopach quasi-koherentnych
+na afinicznym $X$ nie dowodzi jeszcze znikania
+kohomologii z powyższej definicji.
+\end{uwaga}
+
+\section{Brak prawostronnej dokładności sekcji globalnych}
+\label{ga:sec:global-sections-obstruction}
+\begin{przyklad}[Niezerowa kohomologia przebitej płaszczyzny]
+\label{ga:ex:punctured-plane-h1}
+Niech $k$ będzie ciałem, $B=k[t,x]$,
+$X=D(t)\cup D(x)\subseteq\Spec B$.
+Wykażemy, że $H^1(X,\mathcal O_X)\ne0$.
+
+\textbf{Krok 1. Krótki ciąg dokładny snopów.}
+Definiujemy morfizmy na sekcjach
+\[
+ 0\to\mathcal O_X\xrightarrow{\alpha}\mathcal O_X^2
+ \xrightarrow{\beta}\mathcal O_X\to0,
+ \quad
+ \alpha(c)=(-xc,tc),\quad\beta(a,b)=ta+xb.
+\]
+Są liniowe i zgodne z ograniczeniami.
+Mamy $\beta\alpha(c)=-txc+xtc=0$.
+Na $D(t)$ funkcja $t$ jest jednostką:
+$\beta(u/t,0)=u$, a jeśli $ta+xb=0$, to
+$(a,b)=(-xb/t,b)=\alpha(b/t)$.
+Ponadto $\alpha(c)=0$ implikuje $tc=0$ i $c=0$.
+Na $D(x)$ funkcja $x$ jest jednostką:
+$\beta(0,u/x)=u$, a jeśli $ta+xb=0$, to
+$(a,b)=(a,-ta/x)=\alpha(-a/x)$.
+Z $xc=0$ wynika $c=0$.
+Ponieważ te otwarte pokrywają $X$, ciąg jest
+dokładny na każdym źdźble, a zatem dokładny jako
+ciąg snopów. Wszystkie trzy snopy są quasi-koherentne,
+bo są wolne skończonego rzędu.
+
+\textbf{Krok 2. Obliczenie sekcji globalnych.}
+Ponieważ $B$ jest dziedziną, $B_t,B_x,B_{tx}$
+zanurzają się w jego ciele ułamków.
+Aksjomat snopa identyfikuje sekcje globalne z
+$B_t\cap B_x$: para zgodnych sekcji to dwie
+reprezentacje tego samego ułamka.
+Jeżeli $P/t^m=Q/x^n$ dla $P,Q\in B$, $m,n\ge0$,
+to $x^nP=t^mQ$. Ideał $(t)$ jest pierwszy,
+gdyż $B/(t)\cong k[x]$, a $x^n\notin(t)$.
+Dla $m>0$ wynika stąd $P=tP_1$.
+Skracając przez $t$ w dziedzinie otrzymujemy
+$x^nP_1=t^{m-1}Q$.
+Po $m$ powtórzeniach $P=t^mP_m$, czyli ułamek
+należy do $B$; dla $m=0$ ułamek ma postać $P/1$.
+Odwrotna inkluzja wynika z kanonicznych zanurzeń.
+Zatem $\Gamma(X,\mathcal O_X)=B$.
+Rachunek wystąpił już w
+\atlasref{ALG-13::ga:ex:nonflat-base-change}{przykładzie niepłaskiej zmiany bazy (ALG-13)}.
+
+\textbf{Krok 3. Przeszkoda globalna.}
+Homomorfizm sekcji indukowany przez $\beta$
+to $B^2\to B$, $(a,b)\mapsto ta+xb$.
+Jego obraz jest ideałem $(t,x)$.
+Ewaluacja $B\to k$, $P\mapsto P(0,0)$,
+jest surjekcją o jądrze $(t,x)$: każdy jednomian
+o dodatnim stopniu zawiera czynnik $t$ lub $x$.
+W szczególności $1\notin(t,x)$.
+Sekcja $1$ ma lokalne podniesienia $(1/t,0)$
+oraz $(0,1/x)$, lecz nie ma podniesienia globalnego.
+
+\textbf{Krok 4. Przejście do kohomologii.}
+Z długiego ciągu dokładnego ze stwierdzenia
+\ref{ga:st:scheme-cohomology-les} otrzymujemy
+\[
+ B^2\xrightarrow{(t,x)}B\xrightarrow{\partial}
+ H^1(X,\mathcal O_X)\to H^1(X,\mathcal O_X^2).
+\]
+Dokładność w $B$ daje $\ker\partial=(t,x)$.
+Wobec tego $\partial$ indukuje monomorfizm
+\[
+ k\cong B/(t,x)\hookrightarrow H^1(X,\mathcal O_X).
+\]
+Mamy $\partial(1)\ne0$. Nie twierdzimy, że cała
+grupa kohomologii jest równa $k$.
+
+\textbf{Krok 5. Różnica lokalnych podniesień.}
+Na $D(tx)$ otrzymujemy
+\[
+ (1/t,0)-(0,1/x)=(1/t,-1/x)=\alpha(-1/(tx)).
+\]
+W pierścieniu $B_{tx}=k[t^{\pm1},x^{\pm1}]$
+rozwinięcie w jednomiany Laurenta jest jednoznaczne:
+ewentualną skończoną równość liniowej kombinacji
+różnych jednomianów z zerem mnożymy przez dostatecznie
+wysokie potęgi $t,x$. Otrzymujemy równość w $B$,
+w której wszystkie wykładniki są nieujemne i nadal
+parami różne są pary wykładników. Niezależność bazy
+wielomianów wymusza zerowanie współczynników.
+W $B_t=k[t^{\pm1},x]$ wykładniki $x$ są nieujemne,
+a w $B_x=k[t,x^{\pm1}]$ wykładniki $t$ są nieujemne.
+Każdy element $B_t+B_x$ ma więc współczynnik
+przy $t^{-1}x^{-1}$ równy zero.
+Sekcja $-1/(tx)$ ma tam współczynnik $-1\ne0$,
+więc nie należy do $B_t+B_x$.
+Związek tej klasy kompleksu Čecha z klasą
+$\partial(1)$ (z uwzględnieniem konwencji znaków)
+uzasadnimy po udowodnieniu twierdzenia porównawczego.
+\end{przyklad}
+
+\section{Snopy wiotkie i rezolucje acykliczne}
+\label{ga:sec:flasque-sheaves}
+
+\begin{definicja}[Snop wiotki i snop acykliczny]
+\label{ga:def:flasque-sheaf}
+Snop $\mathcal F$ modułów na schemacie $X$
+nazywamy wiotkim (ang.\ \emph{flasque}, \emph{flabby}),
+jeżeli dla każdej inkluzji otwartych $V\subseteq U$
+homomorfizm ograniczenia
+$\mathcal F(U)\to\mathcal F(V)$ jest surjektywny.
+Snop $\mathcal F$ jest acykliczny dla sekcji globalnych
+na $X$, jeżeli $H^q(X,\mathcal F)=0$ dla wszystkich
+$q\ge1$. Wiotkość jest warunkiem dotyczącym wszystkich
+ograniczeń, a acykliczność dla sekcji globalnych
+dotyczy ustalonego schematu.
+\end{definicja}
+
+\begin{lemat}[Podnoszenie sekcji przy wiotkim jądrze]
+\label{ga:lem:flasque-kernel-lifting}
+Niech $X$ będzie schematem, a
+\[
+ 0\to\mathcal F\xrightarrow{i}\mathcal G
+ \xrightarrow{p}\mathcal H\to0
+\]
+krótkim ciągiem dokładnym snopów
+$\mathcal O_X$-modułów. Jeżeli $\mathcal F$ jest
+wiotki, to dla każdego otwartego $U\subseteq X$
+ciąg sekcji
+\[
+ 0\to\mathcal F(U)\xrightarrow{i_U}\mathcal G(U)
+ \xrightarrow{p_U}\mathcal H(U)\to0
+\]
+jest dokładny.
+\end{lemat}
+\begin{proof}
+Lewostronna dokładność wynika z obliczania jąder
+na otwartych. Wykażemy surjektywność $p_U$.
+Ustalmy $h\in\mathcal H(U)$.
+Dla każdego $x\in U$ surjektywność $p_x$
+daje kiełek $g_x\in\mathcal G_x$
+o obrazie $h_x$.
+Wybieramy jego reprezentanta $g$ na otoczeniu $W$
+punktu $x$, zawartym w $U$.
+Równość kiełków $p_x(g_x)=h_x$ oznacza,
+że po ewentualnym zmniejszeniu $W$ mamy
+$p_W(g)=h|_W$. Każdy punkt ma więc otoczenie,
+na którym $h$ ma podniesienie.
+
+\textbf{Krok 1. Uporządkowanie częściowych podniesień.}
+Niech $\mathcal P$ będzie zbiorem par $(V,g)$,
+gdzie $V\subseteq U$ jest otwarty, $g\in\mathcal G(V)$
+oraz $p_V(g)=h|_V$.
+Piszemy $(V,g)\le(W,k)$, jeżeli $V\subseteq W$
+oraz $k|_V=g$. Relacja jest zwrotna i przechodnia
+z własności ograniczeń. Jeżeli zachodzi w obie strony,
+to $V=W$ oraz $g=k$, jest więc porządkiem częściowym.
+Zbiór $\mathcal P$ jest niepusty: zawiera parę
+z pustym otwartym i zerową sekcją.
+
+Dla dowolnego niepustego łańcucha
+$(V_\lambda,g_\lambda)$ w $\mathcal P$ kładziemy
+$V=\bigcup_\lambda V_\lambda$.
+Dla dwóch indeksów odpowiednie pary są porównywalne,
+zatem sekcje mają równe ograniczenia do przecięcia.
+Aksjomat snopa daje jedyną sekcję $g\in\mathcal G(V)$
+o tych ograniczeniach.
+Sekcje $p_V(g)$ i $h|_V$ mają równe ograniczenia
+do każdego $V_\lambda$, więc są równe na $V$.
+Para $(V,g)$ jest ograniczeniem górnym łańcucha.
+Pusty łańcuch także ma ograniczenie górne.
+Lemat Zorna daje element maksymalny $(V,g)$.
+
+\textbf{Krok 2. Przedłużenie przez kolejne otoczenie.}
+Przypuśćmy, że $V\ne U$. Wybieramy $x\in U\setminus V$
+i otoczenie $W\subseteq U$ punktu $x$ z podniesieniem
+$k\in\mathcal G(W)$ sekcji $h|_W$.
+Na $V\cap W$ mamy
+\[
+ p_{V\cap W}(g|_{V\cap W}-k|_{V\cap W})=0.
+\]
+Lewostronna dokładność sekcji na $V\cap W$
+daje jedyną sekcję $a\in\mathcal F(V\cap W)$
+taką, że $i(a)=g|_{V\cap W}-k|_{V\cap W}$.
+Wiotkość $\mathcal F$ zastosowana do
+$V\cap W\subseteq W$ daje $b\in\mathcal F(W)$
+z $b|_{V\cap W}=a$.
+Zastępujemy $k$ sekcją $k'=k+i_W(b)$.
+Ponieważ $pi=0$, nadal $p_W(k')=h|_W$.
+Ponadto na przecięciu
+\[
+ k'|_{V\cap W}=k|_{V\cap W}+i(a)=g|_{V\cap W}.
+\]
+Sekcje $g,k'$ sklejają się do sekcji
+$\widetilde g\in\mathcal G(V\cup W)$.
+Jej obraz przez $p$ jest równy $h|_{V\cup W}$,
+co sprawdzamy na pokryciu $V,W$.
+Para $(V\cup W,\widetilde g)$ jest ściśle większa
+od $(V,g)$, ponieważ zawiera $x$.
+Przeczy to maksymalności. Zatem $V=U$
+i sekcja $g$ jest szukanym globalnym podniesieniem.
+\end{proof}
+
+\begin{wniosek}[Wiotkość kojądra]
+\label{ga:cor:flasque-cokernel}
+Niech $X$ będzie schematem. W krótkim ciągu dokładnym
+$0\to\mathcal F\to\mathcal G\to\mathcal H\to0$
+snopów $\mathcal O_X$-modułów, jeśli $\mathcal F$ oraz $\mathcal G$
+są wiotkie, to $\mathcal H$ jest wiotki.
+\end{wniosek}
+\begin{proof}
+Oznaczmy epimorfizm $\mathcal G\to\mathcal H$ przez $p$.
+Niech $V\subseteq U$ będą otwarte i
+$h\in\mathcal H(V)$.
+Lemat~\ref{ga:lem:flasque-kernel-lifting}
+daje $g\in\mathcal G(V)$ o obrazie $h$.
+Wiotkość $\mathcal G$ daje przedłużenie
+$\widehat g\in\mathcal G(U)$.
+Jeśli $\widehat h=p_U(\widehat g)$, to
+\[
+ \widehat h|_V=p_V(\widehat g|_V)=p_V(g)=h,
+\]
+co dowodzi surjektywności każdego ograniczenia
+snopa $\mathcal H$.
+\end{proof}
+
+\begin{stwierdzenie}[Snopy iniektywne są wiotkie]
+\label{ga:st:injective-flasque}
+Niech $X$ będzie schematem. Każdy iniektywny
+snop $\mathcal O_X$-modułów jest wiotki.
+\end{stwierdzenie}
+\begin{proof}
+Snop $\mathcal S_x(J)$ z lematu
+\ref{ga:lem:stalk-skyscraper-adjunction} jest wiotki:
+dla $V\subseteq U$ ograniczenie jest albo
+identycznością na $J$, albo homomorfizmem do
+modułu zerowego. Oba są surjektywne.
+Iloczyn dowolnej rodziny snopów wiotkich
+jest wiotki, ponieważ ograniczenia działają
+współrzędna po współrzędnej, a rodzinę
+przedłużeń możemy wybrać za pomocą aksjomatu wyboru.
+
+Niech $\mathcal I$ będzie iniektywny.
+Konstrukcja z dowodu twierdzenia
+\ref{ga:thm:sheaves-enough-injectives}
+daje monomorfizm
+$j:\mathcal I\to\mathcal P=\prod_{x\in X}\mathcal S_x(J_x)$.
+Iniektywność $\mathcal I$ zastosowana do $j$
+i $\id_{\mathcal I}$ daje morfizm
+$r:\mathcal P\to\mathcal I$ spełniający $rj=\id_{\mathcal I}$.
+Niech $V\subseteq U\subseteq X$ będą otwarte.
+Dla $s\in\mathcal I(V)$ wybieramy przedłużenie
+$t\in\mathcal P(U)$ sekcji $j_V(s)$,
+korzystając z wiotkości $\mathcal P$.
+Wtedy
+\[
+ r_U(t)|_V=r_V(t|_V)=r_V(j_V(s))=s.
+\]
+Każda sekcja na $V$ ma więc przedłużenie do $U$.
+Nie potrzeba założenia quasi-zwartości ani
+noetherowskości schematu.
+\end{proof}
+
+\begin{twierdzenie}[Acykliczność snopów wiotkich]
+\label{ga:thm:flasque-acyclic}
+Jeżeli $\mathcal F$ jest wiotkim snopem modułów
+na schemacie $X$, to
+\[
+ H^q(U,\mathcal F|_U)=0
+ \qquad(q\ge1)
+\]
+dla każdego otwartego podschematu $U\subseteq X$.
+\end{twierdzenie}
+\begin{proof}
+Ograniczenie snopa wiotkiego do $U$ jest wiotkie,
+gdyż każde otwarte w $U$ jest otwarte w $X$
+i homomorfizmy ograniczeń są te same.
+Wystarczy więc udowodnić tezę dla $U=X$,
+gdyż dowód stosuje się również do schematu $U$.
+
+Wybieramy rezolucję iniektywną
+$0\to\mathcal F\to\mathcal I^0\to\mathcal I^1\to\cdots$.
+Oznaczmy $\mathcal K^0=\mathcal F$. Rekurencyjnie
+niech $\mathcal K^{n+1}$ będzie kojądrem zanurzenia
+$\mathcal K^n\to\mathcal I^n$. Dla $n=0$ zanurzenie
+jest dane przez rezolucję. W każdym kolejnym stopniu
+kojądro utożsamia się z obrazem różniczki $d^n$,
+ponieważ obraz zanurzenia jest jądrem $d^n$.
+To daje następne zanurzenie do $\mathcal I^{n+1}$.
+Dokładność rezolucji daje krótkie ciągi
+\[
+ 0\to\mathcal K^n\xrightarrow{i_n}\mathcal I^n
+ \xrightarrow{p_n}\mathcal K^{n+1}\to0
+\]
+oraz rozkład różniczki $d^n=i_{n+1}p_n$.
+Wszystkie $\mathcal I^n$ są wiotkie ze
+stwierdzenia~\ref{ga:st:injective-flasque}.
+Snop $\mathcal K^0$ jest wiotki z założenia.
+Jeżeli $\mathcal K^n$ jest wiotki, to wniosek
+\ref{ga:cor:flasque-cokernel} zastosowany do
+powyższego krótkiego ciągu daje wiotkość
+$\mathcal K^{n+1}$. Indukcja daje wiotkość
+wszystkich $\mathcal K^n$.
+
+Lemat~\ref{ga:lem:flasque-kernel-lifting}
+daje krótkie ciągi dokładne sekcji globalnych
+\[
+ 0\to\Gamma(X,\mathcal K^n)
+ \xrightarrow{\Gamma(i_n)}\Gamma(X,\mathcal I^n)
+ \xrightarrow{\Gamma(p_n)}\Gamma(X,\mathcal K^{n+1})
+ \to0.
+\]
+Dla $n\ge1$, ponieważ $\Gamma(i_{n+1})$ jest
+iniektywne, mamy
+\[
+\begin{aligned}
+ \ker\Gamma(d^n)
+ &=\ker\Gamma(p_n)=\operatorname{im}\Gamma(i_n),\\
+ \operatorname{im}\Gamma(d^{n-1})
+ &=\operatorname{im}\bigl(\Gamma(i_n)\Gamma(p_{n-1})\bigr)\\
+ &=\operatorname{im}\Gamma(i_n).
+\end{aligned}
+\]
+Ostatnia równość wynika z surjektywności
+$\Gamma(p_{n-1})$.
+Cykle i brzegi kompleksu sekcji są więc
+równe w każdym dodatnim stopniu.
+Z definicji~\ref{ga:def:scheme-sheaf-cohomology}
+otrzymujemy $H^n(X,\mathcal F)=0$ dla $n\ge1$.
+\end{proof}
+
+\begin{stwierdzenie}[Obliczanie kohomologii przez rezolucje wiotkie]
+\label{ga:st:flasque-resolution-computation}
+Niech $X$ będzie schematem, $\mathcal F$ snopem
+$\mathcal O_X$-modułów, a
+$0\to\mathcal F\to\mathcal A^0\to\mathcal A^1\to\cdots$
+dokładnym ciągiem snopów.
+Jeżeli wszystkie $\mathcal A^n$ są acykliczne dla
+sekcji globalnych na $X$, w szczególności jeżeli
+są wiotkie, to istnieją naturalne izomorfizmy
+\[
+ H^q(X,\mathcal F)\cong H^q(\Gamma(X,\mathcal A^\bullet))
+ \qquad(q\ge0).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Kategoria snopów $\mathcal O_X$-modułów
+jest abelowa i ma dostatecznie wiele obiektów
+iniektywnych z twierdzenia
+\ref{ga:thm:sheaves-enough-injectives}.
+Funktor $\Gamma(X,-)$ jest addytywny
+i lewostronnie dokładny, a jego wyższe
+funktory pochodne to $H^q(X,-)$.
+Z założenia $\mathcal A^\bullet$ jest więc
+rezolucją acykliczną dla tego funktora.
+Stosujemy
+\atlasref{CAT-24::cat:thm:acyclic-resolution}{twierdzenie o rezolucjach acyklicznych (CAT-24)}.
+Otrzymane izomorfizmy są zgodne z morfizmami
+rezolucji przedłużającymi morfizmy snopów.
+Jeżeli $\mathcal A^n$ są wiotkie, ich acykliczność
+wynika z twierdzenia~\ref{ga:thm:flasque-acyclic}.
+Nie musimy wymagać, aby były iniektywne.
+\end{proof}
+
+\begin{przyklad}[Wiotkość a acykliczność: dwa snopy na prostej afinicznej]
+\label{ga:ex:flasque-affine-line}
+Niech $k$ będzie ciałem, $X=\Spec k[t]$,
+a $\eta=(0)$ jego punkt generyczny.
+Rozważmy snop skupiony w punkcie $\mathcal S_\eta(k(t))$
+z lematu~\ref{ga:lem:stalk-skyscraper-adjunction},
+gdzie $k(t)$ jest ciałem funkcji wymiernych.
+Sprawdzimy jego wiotkość, acykliczność i quasi-koherencję,
+a następnie porównamy go ze snopem strukturalnym.
+
+\textbf{Krok 1. Identyfikacja sekcji.}
+Każdy niepusty otwarty w $X$ zawiera $\eta$:
+zawiera pewien niepusty podstawowy otwarty $D(f)$,
+a $f\ne0$, więc $f\notin(0)$.
+Ponadto $\mathcal O_{X,\eta}=k[t]_{(0)}=k(t)$,
+ponieważ lokalizujemy względem wszystkich
+niezerowych wielomianów.
+Snop $\mathcal S_\eta(k(t))$ ma zatem
+na każdym niepustym otwartym moduł sekcji $k(t)$,
+z identycznościami jako ograniczeniami.
+Dla pustego otwartego moduł sekcji jest zerowy.
+
+\textbf{Krok 2. Obliczenie kohomologii.}
+Wszystkie ograniczenia tego snopa są surjektywne,
+także ograniczenia do pustego otwartego.
+Snop jest wiotki, więc twierdzenie
+\ref{ga:thm:flasque-acyclic} daje
+\[
+ H^0(X,\mathcal S_\eta(k(t)))=k(t),\qquad
+ H^q(X,\mathcal S_\eta(k(t)))=0\quad(q\ge1).
+\]
+Jest on również quasi-koherentny: na każdym
+podstawowym otwartym $D(f)$ z $f\ne0$ mamy
+$k(t)_f=k(t)$, ponieważ $f$ jest jednostką
+w $k(t)$; dla $f=0$ lokalizacja jest zerowa.
+Dla inkluzji dwóch niepustych podstawowych otwartych
+homomorfizm między lokalizacjami utożsamia się
+z identycznością na $k(t)$: wszystkie odwracane
+wielomiany są już jednostkami. Dla pustego otwartego
+obydwa homomorfizmy mają zerowy moduł docelowy.
+Te zgodne identyfikacje na bazie otwartych dają
+izomorfizm $\widetilde{k(t)}\cong\mathcal S_\eta(k(t))$,
+na mocy konstrukcji snopa modułu w
+\atlasref{ALG-13::ga:thm:affine-qcoh-equivalence}{ALG-13}.
+
+\textbf{Krok 3. Porównanie ze snopem strukturalnym.}
+Dla $\mathcal O_X$ ograniczenie do $D(t)$
+jest homomorfizmem
+\[
+ k[t]\longrightarrow k[t,t^{-1}],\quad P\longmapsto P/1.
+\]
+Nie jest surjektywne: gdyby $P/1=t^{-1}$,
+to z iniektywności lokalizacji dziedziny
+wynikałoby $tP=1$ w $k[t]$.
+Ewaluacja w $t=0$ dałaby $0=1$, sprzeczność.
+Snop $\mathcal O_X$ nie jest zatem wiotki.
+Jest jednak quasi-koherentny. Dopiero
+twierdzenie o znikaniu kohomologii snopów
+quasi-koherentnych na schematach afinicznych,
+które udowodnimy w dalszej części rozdziału,
+pozwoli wywnioskować jego acykliczność.
+W szczególności nie należy utożsamiać
+wiotkości z acyklicznością.
+\end{przyklad}
+
+\section{Znikanie kohomologii na schematach afinicznych}
+\label{ga:sec:affine-cohomology-vanishing}
+
+\begin{definicja}[Kompleks \texorpdfstring{Čecha}{Cecha} pokrycia skończonego]
+\label{ga:def:finite-cech-complex}
+Niech $r\ge0$ będzie liczbą całkowitą, a
+$\mathcal U=(U_i)_{0\le i\le r}$ niech będzie
+skończonym pokryciem otwartym schematu $X$,
+a $\mathcal L$ snopem $\mathcal O_X$-modułów.
+Indeksy w kompleksie należą do $\{0,\ldots,r\}$.
+Dla $I=(i_0<\cdots<i_p)$ piszemy
+$U_I=U_{i_0}\cap\cdots\cap U_{i_p}$ i kładziemy
+\[
+ C^p(\mathcal U,\mathcal L)=
+ \prod_{i_0<\cdots<i_p}\mathcal L(U_I),\qquad p\ge0.
+\]
+Dla $I=(i_0<\cdots<i_{p+1})$ różniczka
+$\delta:C^p\to C^{p+1}$ jest dana wzorem
+\[
+ (\delta c)_{i_0\ldots i_{p+1}}
+ =\sum_{a=0}^{p+1}(-1)^a
+ c_{i_0\ldots\widehat{i_a}\ldots i_{p+1}}|_{U_I}.
+\]
+Dla $p>r$ przyjmujemy $C^p=0$.
+Augmentacja $\epsilon:\Gamma(X,\mathcal L)\to C^0$
+jest rodziną ograniczeń.
+Kohomologię nieaugmentowanego kompleksu oznaczamy
+przez $\check H^p(\mathcal U,\mathcal L)$.
+\end{definicja}
+\begin{proof}[Sprawdzenie relacji kompleksu]
+W składowej $\delta^2c$ o indeksach
+$i_0<\cdots<i_{p+2}$ ustalmy dwa usuwane indeksy
+na pozycjach $a<b$. Gdy najpierw usuwamy pozycję
+$a$, pozycja drugiego indeksu zmniejsza się o jeden;
+łączny znak wynosi $(-1)^{a+b-1}$.
+W odwrotnej kolejności łączny znak wynosi
+$(-1)^{a+b}$. Ograniczenia sekcji w obu składnikach
+są równe, więc składniki się znoszą.
+Każdy składnik należy do dokładnie jednej takiej
+pary. Stąd $\delta^2=0$.
+Ponadto $\delta\epsilon=0$, a aksjomat snopa
+identyfikuje $\ker\delta:C^0\to C^1$
+z obrazem iniektywnej augmentacji.
+\end{proof}
+
+\begin{lemat}[Dokładność kompleksu \texorpdfstring{Čecha}{Cecha} dla snopa iniektywnego]
+\label{ga:lem:injective-cech-exact}
+Niech $X$ będzie schematem. Dla skończonego
+pokrycia otwartego $\mathcal U$ schematu $X$
+i iniektywnego snopa $\mathcal I$ modułów na $X$
+kompleks augmentowany
+\[
+ 0\to\Gamma(X,\mathcal I)\xrightarrow{\epsilon}
+ C^0(\mathcal U,\mathcal I)\xrightarrow{\delta}
+ C^1(\mathcal U,\mathcal I)\to\cdots
+\]
+jest dokładny.
+\end{lemat}
+\begin{proof}
+\textbf{Krok 1. Snop skupiony w punkcie.}
+Rozważmy $\mathcal S_x(J)$ z lematu
+\ref{ga:lem:stalk-skyscraper-adjunction}.
+Niech $L_x=\{i:x\in U_i\}$.
+Zbiór ten jest niepusty, ponieważ $\mathcal U$
+pokrywa $X$. Sekcje na $U_I$ są równe $J$,
+gdy wszystkie indeksy należą do $L_x$,
+a w przeciwnym przypadku są zerowe.
+Kompleks sekcji redukuje się więc do kompleksu
+\[
+ 0\to J\to\prod_{i\in L_x}J
+ \to\prod_{\substack{i<j\\i,j\in L_x}}J\to\cdots,
+\]
+w którym niezerowe homomorfizmy ograniczeń
+są identycznościami na $J$.
+Wybieramy $j\in L_x$.
+Rozszerzamy notację $c_{i_0\ldots i_p}$
+na dowolnie uporządkowane indeksy w $L_x$,
+zmieniając znak według znaku permutacji;
+dla powtórzonych indeksów wartość jest zerowa.
+Dla $p\ge1$ definiujemy $h:C^p\to C^{p-1}$:
+\[
+ (hc)_{i_0\ldots i_{p-1}}=c_{j i_0\ldots i_{p-1}},
+\]
+a dla $p=0$ przyjmujemy $h(c)=c_j\in J$.
+Mamy $h\epsilon=\id_J$.
+Dla $p\ge1$ i $I=(i_0,\ldots,i_p)$
+obliczamy
+\[
+\begin{aligned}
+ (\delta hc)_I&=\sum_{a=0}^{p}(-1)^a
+             c_{j i_0\ldots\widehat{i_a}\ldots i_p},\\
+ (h\delta c)_I&=c_I+\sum_{a=0}^{p}(-1)^{a+1}
+             c_{j i_0\ldots\widehat{i_a}\ldots i_p}.
+\end{aligned}
+\]
+Jeżeli $j$ jest jednym z indeksów $I$,
+w drugim wzorze składnik $c_I$ znosi się
+ze składnikiem odpowiadającym usunięciu indeksu $j$;
+pozostałe składniki mają powtórzony indeks i są zerowe.
+Istotnie, gdy $j=i_a$, przeniesienie $j$ z początku
+na pozycję $a$ wnosi znak $(-1)^a$, a łączny znak
+tego składnika to $(-1)^{a+1}(-1)^a=-1$. W każdym przypadku suma wynosi $c_I$.
+W stopniu zero mamy
+$(\epsilon hc)_i=c_j$ i
+$(h\delta c)_i=c_i-c_j$, również dla $i=j$.
+Zatem $\delta h+h\delta=\id$ z uwzględnieniem
+augmentacji w stopniu zero.
+Każdy cykl w dodatnim stopniu jest więc
+brzegiem, a w stopniu zero należy do obrazu
+augmentacji. Kompleks jest dokładny.
+
+\textbf{Krok 2. Iloczyny i retrakcje.}
+Dla snopa $\mathcal P=\prod_{x\in X}\mathcal S_x(J_x)$
+kompleks augmentowany jest iloczynem kompleksów
+z kroku 1: oba sposoby uporządkowania współrzędnych
+mają te same sekcje, a różniczki działają
+współrzędna po współrzędnej.
+Iloczyn dokładnych kompleksów modułów jest
+dokładny: dla rodziny cykli wybieramy
+w każdej współrzędnej przeciwobraz przez różniczkę,
+co jest możliwe dzięki dokładności i aksjomatowi wyboru.
+Rodzina tych przeciwobrazów jest elementem
+odpowiedniego iloczynu.
+Iniektywność augmentacji także sprawdza się
+we wszystkich współrzędnych.
+
+Z twierdzenia~\ref{ga:thm:sheaves-enough-injectives}
+istnieje monomorfizm $j:\mathcal I\to\mathcal P$
+do takiego iloczynu. Iniektywność $\mathcal I$
+daje retrakcję $r:\mathcal P\to\mathcal I$,
+$rj=\id_{\mathcal I}$.
+Morfizmy $j,r$ indukują morfizmy kompleksów
+augmentowanych, ponieważ komutują z ograniczeniami.
+Dla cyklu $c$ kompleksu $\mathcal I$
+element $j(c)$ jest cyklem kompleksu $\mathcal P$,
+więc $j(c)=\delta b$ (w stopniu zero używamy
+augmentacji zamiast $\delta$).
+Stąd $c=rj(c)=\delta r(b)$.
+Iniektywność augmentacji wynika z aksjomatu snopa.
+Dla pustego $X$ wszystkie moduły sekcji są zerowe.
+To kończy dowód.
+\end{proof}
+
+\begin{lemat}[Porównanie z kompleksem podwójnym pokrycia]
+\label{ga:lem:cech-double-total}
+Niech $\mathcal F$ będzie snopem modułów na schemacie $X$,
+$\mathcal U$ skończonym pokryciem otwartym, a
+$\mathcal F\to\mathcal I^\bullet$ rezolucją iniektywną.
+Połóżmy
+\[
+ B^{p,q}=C^p(\mathcal U,\mathcal I^q),
+ \qquad
+ T^n=\bigoplus_{p+q=n}B^{p,q},\qquad
+ D|_{B^{p,q}}=\delta+(-1)^p d,
+\]
+gdzie $d$ jest różniczką rezolucji działającą
+na sekcjach, a $p,q\ge0$.
+Augmentacja w kierunku poziomym indukuje izomorfizmy
+\[
+ H^n(X,\mathcal F)\xrightarrow{\sim}H^n(T^\bullet).
+\]
+Ponadto dla każdego $p$ kohomologia pionowego
+kompleksu $B^{p,\bullet}$ w stopniu $q$
+jest kanonicznie izomorficzna z
+$\prod_{|I|=p+1}H^q(U_I,\mathcal F|_{U_I})$.
+\end{lemat}
+\begin{proof}
+\textbf{Krok 1. Kompleks totalny.}
+Ponieważ $d$ pochodzi od morfizmów snopów,
+komutuje z ograniczeniami, więc $d\delta=\delta d$.
+Dla $b\in B^{p,q}$ mamy
+\[
+ D^2b=\delta^2b+(-1)^{p+1}d\delta b
+                 +(-1)^p\delta db+d^2b=0.
+\]
+W szczególności oba składniki mieszane znoszą się.
+Suma prosta definiująca $T^n$ jest skończona.
+Augmentacja $\epsilon:\Gamma(X,\mathcal I^q)\to B^{0,q}$
+komutuje z $d$, a $\delta\epsilon=0$.
+Jest zatem morfizmem kompleksów do $T^\bullet$.
+
+\textbf{Krok 2. Surjektywność na kohomologii.}
+Niech $z\in T^n$ będzie cyklem.
+Zapiszmy $z=\sum_p z_p$, gdzie $z_p\in B^{p,n-p}$.
+Jeżeli największy indeks $p$ z niezerowym $z_p$
+jest dodatni, to z $Dz=0$ wynika $\delta z_p=0$:
+składowa równania o indeksie poziomym $p+1$
+nie zawiera składnika pionowego, ponieważ $z_{p+1}=0$.
+Z lematu~\ref{ga:lem:injective-cech-exact}
+wiersz $\mathcal I^{n-p}$ jest dokładny.
+Istnieje zatem $b\in B^{p-1,n-p}$ z $\delta b=z_p$.
+Element $z-Db$ reprezentuje tę samą klasę,
+a jego składowa pozioma $p$ jest zerowa.
+Jedyna inna zmieniona składowa ma indeks $p-1$.
+Powtarzamy operację: największy dodatni indeks
+maleje przy każdym kroku, więc po skończonej
+liczbie kroków otrzymujemy
+cykl $z'$ skoncentrowany w $B^{0,n}$.
+Równanie $Dz'=0$ daje osobno
+$\delta z'=0$ i $dz'=0$.
+Dokładność w stopniu poziomym zero daje jedyne
+$s\in\Gamma(X,\mathcal I^n)$ z $\epsilon(s)=z'$.
+Ponieważ $\epsilon(ds)=dz'=0$,
+iniektywność augmentacji daje $ds=0$.
+Klasa $s$ przechodzi na klasę $z$.
+
+\textbf{Krok 3. Iniektywność na kohomologii.}
+Niech $s\in\Gamma(X,\mathcal I^n)$ będzie cyklem
+i $\epsilon(s)=Db$ dla $b\in T^{n-1}$.
+Dla $n=0$ mamy $T^{-1}=0$, więc $\epsilon(s)=0$;
+z iniektywności augmentacji wynika $s=0$.
+Dla $n\ge1$ piszemy $b=\sum_p b_p$,
+$b_p\in B^{p,n-1-p}$, i eliminujemy kolejno
+składowe o dodatnim indeksie poziomym.
+Jeżeli $p>0$ jest największym takim indeksem,
+z równania $Db=\epsilon(s)$ wynika $\delta b_p=0$,
+bo prawa strona ma jedynie indeks poziomy zero.
+Dokładność wiersza daje $a$ o indeksie poziomym
+$p-1$ z $\delta a=b_p$.
+Zastępując $b$ przez $b-Da$, nie zmieniamy $Db$,
+ponieważ $D^2=0$, a usuwamy składową $p$.
+Po skończonej liczbie kroków zostaje
+$b'\in B^{0,n-1}$.
+Mamy $\delta b'=0$ z równania $Db'=\epsilon(s)$.
+Dokładność wiersza daje $t\in\Gamma(X,\mathcal I^{n-1})$
+z $\epsilon(t)=b'$.
+Wobec tego $\epsilon(dt)=db'=\epsilon(s)$,
+a iniektywność augmentacji daje $dt=s$.
+Zatem klasa $s$ jest zerowa.
+Razem z krokiem 2 otrzymujemy pierwszy izomorfizm.
+
+\textbf{Krok 4. Kohomologia kolumn.}
+Ograniczenie rezolucji iniektywnej do otwartego $U_I$
+pozostaje dokładne, ponieważ nie zmienia źdźbeł
+w punktach $U_I$. Wszystkie $\mathcal I^q|_{U_I}$
+są wiotkie na mocy stwierdzenia
+\ref{ga:st:injective-flasque} i definicji wiotkości.
+Są więc acykliczne na $U_I$ z twierdzenia
+\ref{ga:thm:flasque-acyclic}.
+Stwierdzenie~\ref{ga:st:flasque-resolution-computation}
+identyfikuje kohomologię kompleksu
+$\Gamma(U_I,\mathcal I^\bullet)$ z
+$H^q(U_I,\mathcal F|_{U_I})$.
+Kompleks $B^{p,\bullet}$ jest skończonym iloczynem
+takich kompleksów. Jądro, obraz i iloraz przez
+obraz oblicza się współrzędna po współrzędnej:
+rodzina należy do obrazu dokładnie wtedy, gdy
+każda jej współrzędna należy do odpowiedniego obrazu.
+Daje to drugi izomorfizm.
+W tym dowodzie nie korzystamy z iniektywności
+ograniczeń snopów iniektywnych; wystarcza ich wiotkość.
+\end{proof}
+
+\begin{twierdzenie}[Znikanie kohomologii na schemacie afinicznym]
+\label{ga:thm:affine-cohomology-vanishing}
+Niech $A$ będzie dowolnym pierścieniem przemiennym
+z jedynką, $X=\Spec A$, a $M$ dowolnym $A$-modułem.
+Wówczas
+\[
+ H^0(X,\widetilde M)\cong M,\qquad
+ H^n(X,\widetilde M)=0\quad(n\ge1).
+\]
+Nie zakładamy noetherowskości ani skończonego
+generowania modułu $M$.
+\end{twierdzenie}
+\begin{proof}
+Stopień zerowy wynika z konstrukcji snopa modułu
+(\atlasref{ALG-13::ga:thm:affine-qcoh-equivalence}{ALG-13})
+i stwierdzenia~\ref{ga:st:scheme-cohomology-les}:
+$H^0(X,\widetilde M)\cong\Gamma(X,\widetilde M)\cong M$.
+Jeżeli $X$ jest pusty, to $A$ jest pierścieniem
+zerowym: każdy niezerowy pierścień przemienny
+z jedynką ma ideał maksymalny, a więc punkt widma.
+Wtedy także każdy unitarny $A$-moduł jest zerowy,
+a kategoria snopów na $X$ jest zerowa. Teza zachodzi.
+Dalej zakładamy $X\ne\varnothing$.
+
+\textbf{Krok 1. Indukcja i lokalne znikanie klasy.}
+Indukujemy po $n\ge1$, jednocześnie dla wszystkich
+pierścieni i modułów. Zakładamy znikanie w stopniach
+$1,\ldots,n-1$ dla wszystkich schematów afinicznych
+i snopów quasi-koherentnych; dla $n=1$
+założenie indukcyjne jest puste.
+Niech $\mathcal F=\widetilde M$ i niech
+$\xi\in H^n(X,\mathcal F)$.
+Wybieramy rezolucję iniektywną
+$\mathcal F\to\mathcal I^\bullet$
+oraz reprezentanta $s\in\Gamma(X,\mathcal I^n)$
+klasy $\xi$, takiego że $ds=0$.
+Dokładność rezolucji na źdźbłach daje dla
+każdego $x\in X$ kiełek $b_x\in\mathcal I^{n-1}_x$
+z $db_x=s_x$.
+Wybieramy jego reprezentanta na otoczeniu $x$;
+równość kiełków pozwala zmniejszyć to otoczenie
+tak, aby równość $db=s$ zachodziła na nim
+jako równość sekcji.
+Ponieważ podstawowe otwarte tworzą bazę,
+możemy wybrać takie otoczenie postaci $D(f)$.
+Quasi-zwartość $X$ daje skończone pokrycie
+$\mathcal U=(D(f_i))_{0\le i\le r}$
+na którym istnieją lokalne przeciwobrazy $s$.
+
+\textbf{Krok 2. Znikanie klasy w kompleksie totalnym.}
+Stosujemy lemat~\ref{ga:lem:cech-double-total}.
+Obraz $\xi$ w kohomologii kompleksu totalnego
+jest reprezentowany przez cykl
+$z=\epsilon(s)\in B^{0,n}$.
+Z kroku 1 istnieje $b\in B^{0,n-1}$ z $db=z$.
+Ponieważ $Db=\delta b+db$, cykl $z-Db$
+ma składową o indeksie poziomym zero równą zero.
+Jego pozostała składowa (jeśli niezerowa)
+leży w $B^{1,n-1}$.
+
+Dla $1\le p<n$ załóżmy, że aktualny cykl $z$
+(reprezentujący tę samą klasę po poprzednich
+odejmowaniach brzegów) ma zerowe składowe
+o indeksie poziomym mniejszym od $p$. Niech $z_p$ będzie
+jego składową w $B^{p,n-p}$.
+Z równania $Dz=0$ wynika $dz_p=0$,
+gdyż składnik poziomy $\delta z_{p-1}$ jest zerowy.
+Każde przecięcie $U_I$ jest podstawowym otwartym
+$D(\prod_{i\in I}f_i)$, a więc schematem afinicznym,
+na którym $\mathcal F|_{U_I}$ jest snopem
+lokalizacji $M$. Stopień $n-p$ należy do zakresu
+$1,\ldots,n-1$.
+Z założenia indukcyjnego i lematu
+\ref{ga:lem:cech-double-total}
+kohomologia pionowa w tym stopniu znika.
+Istnieje zatem $c\in B^{p,n-p-1}$ z
+$d c=(-1)^p z_p$.
+Wówczas $z-Dc$ ma także składową $p$ równą zero,
+a wcześniejsze składowe pozostają zerowe.
+Jeśli odpowiedni moduł $B^{p,n-p}$ jest zerowy,
+możemy po prostu przyjąć $c=0$.
+Po skończonej liczbie kroków otrzymujemy
+cykl skoncentrowany w $B^{n,0}$.
+Dla $n>r$ moduł ten jest zerowy, a zatem
+już otrzymaliśmy klasę zerową.
+
+\textbf{Krok 3. Użycie rachunku lokalizacji.}
+Jeżeli $n\le r$, niech $z'\in B^{n,0}$
+będzie otrzymanym cyklem.
+Mamy $dz'=0$ i $\delta z'=0$, gdyż są to
+różne składowe równania $Dz'=0$.
+Lewostronna dokładność sekcji i
+$0\to\mathcal F\to\mathcal I^0\to\mathcal I^1$
+identyfikują $\ker d$ w $B^{n,0}$ z
+$C^n(\mathcal U,\mathcal F)$.
+Niech $a$ będzie jedynym kołańcuchem
+w tym ostatnim module odpowiadającym $z'$.
+Komutowanie z ograniczeniami i iniektywność
+$\mathcal F\to\mathcal I^0$ dają $\delta a=0$.
+Ponieważ $D(f_i)$ pokrywają $X$,
+ideał $(f_0,\ldots,f_r)$ jest równy $A$:
+w przeciwnym razie byłby zawarty w ideale
+maksymalnym, a punkt odpowiadający temu ideałowi
+nie należałby do żadnego $D(f_i)$.
+Na każdym przecięciu moduł sekcji jest równy
+$M_{\prod_{i\in I}f_i}$; wszystkie homomorfizmy
+ograniczeń są kanonicznymi lokalizacjami.
+Zatem kompleks $C^\bullet(\mathcal U,\mathcal F)$
+jest dokładnie kompleksem z twierdzenia
+\atlasref{ALG-04::tw:affine-cech-exact}{o dokładności kompleksu lokalizacji (ALG-04)}.
+Ponieważ $n\ge1$, istnieje $a_0\in C^{n-1}(\mathcal U,\mathcal F)$
+z $\delta a_0=a$.
+Niech $b_0\in B^{n-1,0}$ będzie jego obrazem.
+Mamy $db_0=0$ oraz $\delta b_0=z'$,
+więc $Db_0=z'$.
+Klasa cyklu $z'$ jest zerowa.
+
+Na mocy iniektywności porównania z lematu
+\ref{ga:lem:cech-double-total}
+pierwotna klasa $\xi$ jest zerowa.
+Ponieważ była dowolna, $H^n(X,\widetilde M)=0$.
+Indukcja jest zakończona.
+Nie zakładaliśmy wcześniej, że pokrycie afiniczne
+jest acykliczne we wszystkich stopniach:
+korzystaliśmy jedynie ze znikania w stopniach
+ściśle mniejszych od aktualnego $n$.
+\end{proof}
+
+\begin{wniosek}
+\label{ga:cor:affine-qc-acyclic}
+Każdy snop quasi-koherentny na schemacie afinicznym
+jest acykliczny dla sekcji globalnych.
+W szczególności snop strukturalny prostej afinicznej
+z przykładu~\ref{ga:ex:flasque-affine-line}
+jest acykliczny, ale nie jest wiotki.
+\end{wniosek}
+\begin{proof}
+Zapiszmy dowolny schemat afiniczny jako $\Spec A$.
+Równoważność kategorii modułów nad $A$ i snopów
+quasi-koherentnych na $\Spec A$ z
+\atlasref{ALG-13::ga:thm:affine-qcoh-equivalence}{ALG-13}
+przedstawia snop quasi-koherentny na $\Spec A$
+w postaci $\widetilde M$.
+Stosujemy twierdzenie
+\ref{ga:thm:affine-cohomology-vanishing}.
+Dla prostej afinicznej bierzemy $A=M=k[t]$;
+brak wiotkości wykazano w przywołanym przykładzie.
+\end{proof}
+
+\section{Porównanie kohomologii Čecha i kohomologii snopów}
+\label{ga:sec:cech-cohomology-comparison}
+
+\begin{twierdzenie}[Porównanie dla skończonego pokrycia acyklicznego]
+\label{ga:thm:finite-acyclic-cech}
+Niech $X$ będzie schematem, $\mathcal F$ snopem
+$\mathcal O_X$-modułów, a $\mathcal U=(U_i)_{0\le i\le r}$
+skończonym pokryciem otwartym, gdzie $r\ge0$ jest
+liczbą całkowitą. Załóżmy, że dla każdego niepustego
+$I\subseteq\{0,\ldots,r\}$ oraz każdego $q\ge1$
+zachodzi
+\[
+ H^q(U_I,\mathcal F|_{U_I})=0.
+\]
+Wówczas istnieją kanoniczne izomorfizmy
+\[
+ \check H^n(\mathcal U,\mathcal F)
+ \xrightarrow{\sim}H^n(X,\mathcal F)
+ \qquad(n\ge0).
+\]
+Są naturalne względem morfizmów snopów spełniających
+hipotezę acykliczności na tym samym pokryciu.
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy rezolucję iniektywną
+$\mathcal F\xrightarrow{j}\mathcal I^\bullet$
+i oznaczmy przez $B^{p,q}$ oraz $T^\bullet$
+kompleksy z lematu~\ref{ga:lem:cech-double-total}.
+Morfizm $j$ indukuje monomorfizm
+\[
+ J:C^p(\mathcal U,\mathcal F)\to B^{p,0}.
+\]
+Jego obraz jest dokładnie jądrem pionowej
+różniczki $d:B^{p,0}\to B^{p,1}$,
+ponieważ sekcje globalne na każdym $U_I$
+są lewostronnie dokładne.
+Morfizm $J$ komutuje z $\delta$,
+a na jego obrazie różniczka $D$ jest równa $\delta$.
+Jest zatem morfizmem kompleksów
+$C^\bullet(\mathcal U,\mathcal F)\to T^\bullet$.
+Pokażemy, że indukuje izomorfizm kohomologii.
+
+\textbf{Krok 1. Surjektywność.}
+Niech $z\in T^n$ będzie cyklem dla $n\ge0$.
+Piszemy $z=\sum_p z_p$, gdzie $z_p\in B^{p,n-p}$,
+a składowe spoza pierwszej ćwiartki są zerowe.
+Jeżeli pewna składowa $z$ ma dodatni stopień
+pionowy, wybieramy najmniejszy indeks poziomy $p$
+z niezerową składową $z_p\in B^{p,n-p}$.
+Wtedy $p<n$. Równanie $Dz=0$ w składowej
+$B^{p,n-p+1}$ ma postać
+\[
+ \delta z_{p-1}+(-1)^p dz_p=0,
+\]
+przy czym $z_{p-1}=0$ (również dla $p=0$).
+Zatem $dz_p=0$. Z lematu
+\ref{ga:lem:cech-double-total} i hipotezy
+acykliczności kohomologia kolumny w stopniu $n-p>0$
+jest zerowa.
+Istnieje $b\in B^{p,n-p-1}$ z
+$db=(-1)^p z_p$.
+Zastępujemy $z$ przez $z-Db$.
+Składowa o indeksie $p$ jest teraz zerowa,
+a jedyna inna możliwa zmiana dotyczy indeksu $p+1$.
+Klasa kohomologii pozostaje ta sama. Przy każdym
+niezerowym kroku najmniejszy indeks poziomy rośnie;
+nie może przekroczyć $n$, więc procedura się kończy.
+Po skończonej liczbie kroków otrzymujemy cykl
+$z'\in B^{n,0}$ (lub zero, gdy $n>r$).
+Mamy $dz'=0$ i $\delta z'=0$, ponieważ odpowiednie
+składowe $Dz'$ mają różne pary stopni $(p,q)$.
+Istnieje więc jedyne $a\in C^n(\mathcal U,\mathcal F)$
+z $J(a)=z'$.
+Z równości $J(\delta a)=\delta z'=0$
+i iniektywności $J$ dostajemy $\delta a=0$.
+Wynika stąd, że klasa $z$ jest obrazem klasy $a$.
+
+\textbf{Krok 2. Iniektywność.}
+Niech $a\in C^n(\mathcal U,\mathcal F)$
+będzie cyklem i załóżmy, że $J(a)=Db$
+dla $b\in T^{n-1}$.
+Gdy $n=0$, mamy $b=0$, a z iniektywności
+$J$ wynika $a=0$.
+Dla $n\ge1$ piszemy $b=\sum_p b_p$,
+$b_p\in B^{p,n-1-p}$, i usuwamy wszystkie
+składowe o dodatnim stopniu pionowym.
+Jeżeli $p<n-1$ jest najmniejszym indeksem
+poziomym z niezerową składową $b_p$,
+z równania $Db=J(a)\in B^{n,0}$ wynika $db_p=0$,
+gdyż $b_{p-1}=0$.
+Stopień pionowy $n-1-p$ jest dodatni,
+więc acykliczność kolumny daje
+$c\in B^{p,n-2-p}$ z $dc=(-1)^p b_p$.
+Zastąpienie $b$ przez $b-Dc$ usuwa składową $p$
+i nie zmienia $Db$, ponieważ $D^2=0$.
+Powtarzając tę operację co najwyżej $n-1$ razy
+(za każdym razem najmniejszy niezerowy indeks
+rośnie), otrzymujemy $b'\in B^{n-1,0}$ z $Db'=J(a)$.
+Dla $n=1$ od początku $b\in B^{0,0}$.
+Ponieważ prawa strona ma stopień pionowy zero,
+mamy $db'=0$. Istnieje więc
+$a'\in C^{n-1}(\mathcal U,\mathcal F)$
+z $J(a')=b'$.
+Wtedy $J(\delta a')=\delta b'=J(a)$,
+a iniektywność $J$ daje $\delta a'=a$.
+Klasa $a$ jest zatem zerowa.
+
+\textbf{Krok 3. Kanoniczność i naturalność.}
+Augmentacja $\epsilon:\Gamma(X,\mathcal I^\bullet)
+\to T^\bullet$ z lematu~\ref{ga:lem:cech-double-total}
+indukuje izomorfizm na kohomologii.
+Izomorfizm z tezy definiujemy jako
+\[
+ (H^n(\epsilon))^{-1}\circ H^n(J).
+\]
+Dla morfizmu $\varphi:\mathcal F\to\mathcal G$
+wybieramy przedłużenie do morfizmu rezolucji
+iniektywnych na mocy
+\atlasref{CAT-23::cat:cor:injective-comparison}{twierdzenia porównawczego (CAT-23)}.
+Przedłużenie indukuje morfizm kompleksów podwójnych,
+ponieważ komutuje z różniczkami i ograniczeniami.
+Komutuje również z obiema augmentacjami.
+Wobec tego odpowiedni kwadrat izomorfizmów
+jest przemienny po przejściu do kohomologii.
+Na kohomologii snopów otrzymany morfizm
+nie zależy od wybranego przedłużenia
+na mocy
+\atlasref{CAT-24::cat:thm:derived-well-defined}{twierdzenia o dobrze określonych funktorach pochodnych (CAT-24)}.
+Po zastosowaniu tego argumentu do identyczności
+snopa i dwóch rezolucji dostajemy zgodność
+izomorfizmów ze zmianą rezolucji.
+Dowodzi to kanoniczności oraz naturalności.
+\end{proof}
+
+\begin{wniosek}[Skończone pokrycia afiniczne schematów rozdzielonych]
+\label{ga:cor:separated-affine-cech}
+Niech $R$ będzie pierścieniem przemiennym z jedynką,
+$S=\Spec R$, a $f:X\to S$ rozdzielonym
+morfizmem schematów, $X$ schematem quasi-zwartym,
+a $\mathcal F$ quasi-koherentnym snopem $\mathcal O_X$-modułów.
+Dla dowolnego skończonego pokrycia afinicznego
+$\mathcal U=(U_i)_{0\le i\le r}$ schematu $X$
+zachodzi
+\[
+ H^n(X,\mathcal F)\cong\check H^n(\mathcal U,\mathcal F),
+ \qquad H^n(X,\mathcal F)=0\quad(n>r).
+\]
+W szczególności wynik dotyczy quasi-zwartych
+schematów rozdzielonych nad $\Spec\Z$.
+\end{wniosek}
+\begin{proof}
+Quasi-zwartość i istnienie bazy afinicznej
+zapewniają istnienie skończonego pokrycia.
+Pokażemy, że przecięcie dowolnych dwóch
+otwartych afinicznych $V=\Spec A$ i $W=\Spec B$
+w $X$ jest afiniczne.
+Z definicji
+\atlasref{ALG-12::ga:def:separated-morphism}{morfizmu rozdzielonego (ALG-12)}
+diagonalna $\Delta_f:X\to X\times_S X$
+jest zanurzeniem zamkniętym.
+Otwarty podschemat $V\times_S W$
+jest równy przecięciu przeciwobrazów $V,W$
+przez odpowiednie rzutowania.
+Na mocy
+\atlasref{ALG-12::ga:thm:general-fibre-product}{twierdzenia o produkcie włóknistym (ALG-12)}
+ma postać $\Spec(A\otimes_R B)$.
+Jego przeciwobraz przez diagonalną to $V\cap W$,
+ponieważ $p_1\Delta_f=p_2\Delta_f=\id_X$.
+Ograniczenie zanurzenia zamkniętego do otwartego
+w celu jest zanurzeniem zamkniętym: opis przez
+iloraz pierścienia na afinicznych otwartych
+pozostaje ważny po ograniczeniu.
+Zatem $V\cap W$ jest zamkniętym podschematem
+afinicznego schematu $\Spec(A\otimes_R B)$,
+czyli ma postać $\Spec((A\otimes_R B)/J)$
+dla pewnego ideału $J$.
+W szczególności jest afiniczne (również wtedy,
+gdy jest puste i iloraz jest pierścieniem zerowym).
+
+Indukcja po liczbie otwartych daje afiniczność
+każdego skończonego przecięcia $U_I$.
+Ograniczenie $\mathcal F|_{U_I}$ jest quasi-koherentne,
+ponieważ quasi-koherencja jest własnością lokalną;
+na afinicznym $U_I$ stosujemy równoważność z
+\atlasref{ALG-13::ga:thm:affine-qcoh-equivalence}{ALG-13}.
+Z twierdzenia~\ref{ga:thm:affine-cohomology-vanishing}
+mamy $H^q(U_I,\mathcal F|_{U_I})=0$ dla $q>0$.
+Wszystkie hipotezy twierdzenia
+\ref{ga:thm:finite-acyclic-cech} są więc spełnione.
+Wreszcie $C^n(\mathcal U,\mathcal F)=0$ dla $n>r$,
+co daje znikanie w tych stopniach.
+Dla pustego $X$ kohomologia jest zerowa we wszystkich
+stopniach, niezależnie od wyboru pokrycia.
+\end{proof}
+
+\begin{stwierdzenie}[Morfizm łączący przez różnice lokalnych podniesień]
+\label{ga:st:cech-connecting-lifts}
+Niech $X$ będzie schematem, a
+$0\to\mathcal F\xrightarrow{i}\mathcal G
+\xrightarrow{p}\mathcal H\to0$ krótkim
+ciągiem dokładnym snopów modułów na $X$,
+a $\mathcal U=(U_i)$ skończonym pokryciem
+acyklicznym dla $\mathcal F$ w sensie twierdzenia
+\ref{ga:thm:finite-acyclic-cech}.
+Jeżeli $h\in\Gamma(X,\mathcal H)$ ma lokalne
+podniesienia $g_i\in\mathcal G(U_i)$, tzn.
+$p_{U_i}(g_i)=h|_{U_i}$ dla każdego $i$, to jego
+obraz przez morfizm łączący
+$\partial:\Gamma(X,\mathcal H)\to H^1(X,\mathcal F)$
+odpowiada klasie kołańcucha
+\[
+ a_{ij}=i^{-1}(g_j|_{U_i\cap U_j}-g_i|_{U_i\cap U_j})
+ \qquad(i<j)
+\]
+w kohomologii Čecha, przy konwencji różniczki
+z definicji~\ref{ga:def:finite-cech-complex}.
+Symbol $i^{-1}$ oznacza odwrotność
+izomorfizmu $\mathcal F(U_i\cap U_j)$
+z jądrem homomorfizmu $p$ na tym otwartym.
+\end{stwierdzenie}
+\begin{proof}
+Różnica lokalnych podniesień ma obraz zero
+przez $p$, więc sekcja $a_{ij}$ istnieje i jest jednoznacznie wyznaczona
+z lewostronnej dokładności na przecięciu.
+Na potrójnym przecięciu mamy
+\[
+ i(a_{jk}-a_{ik}+a_{ij})=
+ (g_k-g_j)-(g_k-g_i)+(g_j-g_i)=0.
+\]
+Ponieważ $i$ jest iniektywne na sekcjach,
+$\delta a=0$.
+Jeżeli zmienimy $g_i$ na inne podniesienia $g'_i$,
+istnieją jedyne $b_i\in\mathcal F(U_i)$
+z $g'_i-g_i=i(b_i)$.
+Wtedy $a'_{ij}-a_{ij}=b_j|_{U_i\cap U_j}
+-b_i|_{U_i\cap U_j}$, czyli $a'-a=\delta b$.
+Klasa nie zależy od lokalnych podniesień.
+
+Dla identyfikacji znaku i klasy używamy
+\atlasref{CAT-24::cat:thm:derived-les}{konstrukcji długiego ciągu funktorów pochodnych (CAT-24)}.
+Lemat o podkowie dla rezolucji iniektywnych
+(\atlasref{CAT-23::cat:thm:horseshoe}{CAT-23})
+daje krótki ciąg rezolucji
+\[
+ 0\to\mathcal I^\bullet\xrightarrow{\iota}
+ \mathcal J^\bullet\xrightarrow{\pi}
+ \mathcal K^\bullet\to0,
+\]
+zgodny z koaugmentacjami $\mathcal F,\mathcal G,\mathcal H$
+i rozkładalny w każdym stopniu.
+Oznaczmy koaugmentacje przez $j_F,j_G,j_H$.
+Rozkładalność zapewnia surjektywność
+$\Gamma(X,\mathcal J^0)\to\Gamma(X,\mathcal K^0)$:
+prawa odwrotność snopowego epimorfizmu $\pi^0$
+indukuje prawą odwrotność na sekcjach globalnych.
+Wybierzmy $v\in\Gamma(X,\mathcal J^0)$
+z $\pi(v)=j_H(h)$.
+Ponieważ $\pi(dv)=d\pi(v)=d j_H(h)=0$,
+dokładność na sekcjach w stopniu pierwszym daje
+jedyne $s\in\Gamma(X,\mathcal I^1)$ z $\iota(s)=dv$.
+Z $d^2v=0$ i iniektywności $\iota$ wynika $ds=0$.
+Z definicji morfizmu łączącego dla tego krótkiego
+ciągu kompleksów klasa $[s]$ jest równa $\partial(h)$.
+
+Na $U_i$ sekcja $j_G(g_i)-v|_{U_i}$
+ma obraz zero w $\mathcal K^0(U_i)$.
+Istnieje jedyne $w_i\in\mathcal I^0(U_i)$ z
+$\iota(w_i)=j_G(g_i)-v|_{U_i}$.
+Ponieważ $d j_G(g_i)=0$, zastosowanie różniczki
+daje $\iota(dw_i)=-dv|_{U_i}=-\iota(s|_{U_i})$.
+Iniektywność $\iota$ na sekcjach daje
+$dw_i=-s|_{U_i}$.
+Na przecięciu zgodność koaugmentacji z $i$ daje
+\[
+ \iota(w_j-w_i)=j_G(g_j-g_i)=\iota(j_F(a_{ij})).
+\]
+Stąd $w_j-w_i=j_F(a_{ij})$.
+W kompleksie totalnym dla $\mathcal I^\bullet$
+kołańcuch $w=(w_i)$ należy do $B^{0,0}$,
+a obliczone równości dają
+\[
+ Dw=J(a)-\epsilon(s).
+\]
+Zatem $[J(a)]=[\epsilon(s)]$ w $H^1(T^\bullet)$.
+Definicja kanonicznego porównania w twierdzeniu
+\ref{ga:thm:finite-acyclic-cech} identyfikuje
+$[a]$ z $\partial(h)$, jak chcieliśmy wykazać.
+\end{proof}
+
+\begin{przyklad}[Pełna kohomologia przebitej płaszczyzny afinicznej]
+\label{ga:ex:punctured-plane-full-cohomology}
+Niech $k$ będzie ciałem, $B=k[t,x]$,
+$X=D(t)\cup D(x)\subseteq\Spec B$.
+Dokończymy obliczenia z przykładu
+\ref{ga:ex:punctured-plane-h1}.
+
+\textbf{Krok 1. Zastosowanie twierdzenia porównawczego.}
+Otwarte $D(t),D(x)$ oraz ich przecięcie $D(tx)$
+są afiniczne, ponieważ są podstawowymi otwartymi
+w $\Spec B$.
+Snop strukturalny na każdym z nich jest quasi-koherentny.
+Twierdzenie~\ref{ga:thm:affine-cohomology-vanishing}
+daje znikanie jego wyższych grup kohomologii
+na wszystkich trzech otwartych.
+Twierdzenie~\ref{ga:thm:finite-acyclic-cech}
+identyfikuje więc $H^\bullet(X,\mathcal O_X)$
+z kohomologią kompleksu
+\[
+ B_t\oplus B_x\xrightarrow{\delta}B_{tx},
+ \qquad \delta(u,v)=v|_{D(tx)}-u|_{D(tx)},
+\]
+umieszczonego w stopniach zero i jeden.
+Lokalizacje zanurzają się w $k(t,x)$,
+zatem różniczka ma po prostu postać $v-u$.
+Jądro składa się z par dwóch reprezentacji
+wspólnego elementu $B_t\cap B_x=B$,
+jak wykazano w przykładzie~\ref{ga:ex:punctured-plane-h1}.
+Obraz $\delta$ jest dokładnie sumą $B_t+B_x$:
+każda różnica należy do sumy, a dowolne $u+v$ z
+$u\in B_t$, $v\in B_x$ jest równe $\delta(-u,v)$.
+Ponieważ następny wyraz kompleksu jest zerowy,
+cały $B_{tx}$ jest modułem cykli w stopniu jeden.
+Otrzymujemy
+\[
+ H^0(X,\mathcal O_X)=B,\qquad
+ H^1(X,\mathcal O_X)\cong B_{tx}/(B_t+B_x),\qquad
+ H^q(X,\mathcal O_X)=0\quad(q\ge2).
+\]
+
+\textbf{Krok 2. Jawna baza przestrzeni ilorazowej.}
+W pierścieniu Laurenta
+$B_{tx}=k[t^{\pm1},x^{\pm1}]$
+jednomiany $t^a x^b$ dla $(a,b)\in\Z^2$
+tworzą bazę nad $k$: generowanie wynika
+z opisu przez ułamki, a niezależność
+z pomnożenia skończonej kombinacji różnych
+jednomianów równej zeru przez dostatecznie
+wysokie potęgi $t,x$.
+W otrzymanej równości wielomianowej wszystkie
+współczynniki są zerowe.
+Podprzestrzeń $B_t+B_x$ jest rozpięta
+przez jednomiany spełniające $b\ge0$ lub $a\ge0$.
+Istotnie $B_t$ ma bazę jednomianów z $b\ge0$,
+a $B_x$ z $a\ge0$; każda skończona kombinacja
+jednomianów z sumy tych zbiorów rozkłada się
+na sumę elementu $B_t$ i elementu $B_x$.
+Pozostałe jednomiany, o obu wykładnikach ujemnych,
+wyznaczają bazę ilorazu.
+Jeżeli oznaczymy ich klasy przez
+$e_{m,n}=[t^{-m}x^{-n}]$ dla $m,n\ge1$, to
+\[
+ H^1(X,\mathcal O_X)\cong
+ \bigoplus_{m,n\ge1} k e_{m,n}.
+\]
+Każdy element jest skończoną kombinacją tych klas.
+Jeżeli taka kombinacja jest zerowa,
+odpowiedni wielomian Laurenta należy do $B_t+B_x$;
+z jednoznaczności współczynników wszystkie
+jej współczynniki przy ujemnych obu wykładnikach
+muszą być zerowe.
+To dowodzi niezależności klas w ilorazie.
+W szczególności grupa kohomologii jest
+nieskończenie wymiarowa nad $k$.
+
+\textbf{Krok 3. Struktura modułu nad $B$.}
+Mnożenie przez $t$ oraz $x$ jest dane wzorami
+\[
+ te_{m,n}=
+ \begin{cases} e_{m-1,n},&m>1,\\0,&m=1,\end{cases}
+ \qquad
+ xe_{m,n}=
+ \begin{cases} e_{m,n-1},&n>1,\\0,&n=1.\end{cases}
+\]
+Na przykład dla $m=1$ otrzymujemy klasę $x^{-n}$,
+która znika w ilorazie, ponieważ $x^{-n}\in B_x$.
+Dla $n=1$ iloczyn $xe_{m,1}$ jest klasą $t^{-m}$,
+która znika, ponieważ $t^{-m}\in B_t$.
+W pozostałych przypadkach wynik jest odpowiednim
+jednomianem o obu wykładnikach ujemnych.
+Współczynniki z $k$ działają skalarnie,
+a ponieważ $B=k[t,x]$, wzory określają całe
+działanie pierścienia.
+Podmoduł elementów anihilowanych jednocześnie
+przez $t$ i $x$ to dokładnie $k e_{1,1}$.
+Rzeczywiście z $t\sum c_{m,n}e_{m,n}=0$
+i niezależności bazy dostajemy $c_{m,n}=0$
+dla $m>1$. Z warunku anihilowania przez $x$
+otrzymujemy również $c_{1,n}=0$ dla $n>1$.
+Klasa $e_{1,1}$ jest niezerowa i anihilowana
+przez oba wielomiany.
+
+\textbf{Krok 4. Identyfikacja klasy z morfizmu łączącego.}
+W poprzednim przykładzie rozważaliśmy
+$\alpha(c)=(-xc,tc)$ i $\beta(a,b)=ta+xb$.
+Na $U_0=D(t)$ bierzemy podniesienie
+$g_0=(1/t,0)$ sekcji $1$, a na $U_1=D(x)$
+podniesienie $g_1=(0,1/x)$.
+Przy przyjętej konwencji różniczki
+\[
+ g_1-g_0=(-1/t,1/x)=\alpha(1/(tx)).
+\]
+Stwierdzenie~\ref{ga:st:cech-connecting-lifts}
+daje więc dokładnie $\partial(1)=e_{1,1}$.
+Jego znak jest przeciwny do różnicy w kolejności
+$g_0-g_1$ obliczonej w poprzednim przykładzie.
+W charakterystyce dwa oba znaki się pokrywają.
+Uzyskane wcześniej zanurzenie
+$B/(t,x)\hookrightarrow H^1(X,\mathcal O_X)$
+identyfikuje $B/(t,x)$ z podmodułem $k e_{1,1}$,
+a nie z całą grupą kohomologii.
+\end{przyklad}
+
+\section{Ciąg Mayera--Vietorisa}
+\label{ga:sec:scheme-mayer-vietoris}
+\begin{twierdzenie}[Ciąg Mayera--Vietorisa dla snopów modułów]
+\label{ga:thm:scheme-mayer-vietoris}
+Niech $X$ będzie schematem i $X=U\cup V$,
+gdzie $U,V$ są otwartymi
+podschematami, a $\mathcal F$ snopem $\mathcal O_X$-modułów.
+Przyjmijmy, że w zapisie $H^q(W,\mathcal F)$
+dla $W\subseteq X$ chodzi o kohomologię ograniczenia
+$\mathcal F|_W$. Istnieje naturalny długi ciąg dokładny
+\[
+\begin{split}
+0&\to H^0(X,\mathcal F)
+ \to H^0(U,\mathcal F)\oplus H^0(V,\mathcal F)
+ \to H^0(U\cap V,\mathcal F)\\
+ &\xrightarrow{\partial}H^1(X,\mathcal F)
+ \to H^1(U,\mathcal F)\oplus H^1(V,\mathcal F)
+ \to H^1(U\cap V,\mathcal F)\to\cdots.
+\end{split}
+\]
+Pierwszy rodzaj strzałek w każdym stopniu
+jest parą ograniczeń, drugi różnicą ograniczeń
+w kolejności $V$ minus $U$.
+Wszystkie strzałki są liniowe nad $\Gamma(X,\mathcal O_X)$.
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy rezolucję iniektywną
+$\mathcal F\to\mathcal I^\bullet$.
+Dla każdego $q\ge0$ rozważmy ciąg
+\[
+ 0\to\mathcal I^q(X)\xrightarrow{a}
+ \mathcal I^q(U)\oplus\mathcal I^q(V)
+ \xrightarrow{b}\mathcal I^q(U\cap V)\to0,
+\]
+gdzie $a(s)=(s|_U,s|_V)$ oraz
+$b(u,v)=v|_{U\cap V}-u|_{U\cap V}$.
+Jednoznaczność sklejania zapewnia iniektywność $a$.
+Jeżeli $b(u,v)=0$, sekcje mają równe ograniczenia
+do przecięcia, a aksjomat snopa daje jedyną
+sekcję $s$ na $X$ z $a(s)=(u,v)$.
+Odwrotnie $ba=0$ z przechodniości ograniczeń.
+Ze stwierdzenia~\ref{ga:st:injective-flasque}
+snop $\mathcal I^q$ jest wiotki.
+Dla $w\in\mathcal I^q(U\cap V)$ możemy więc
+wybrać $v\in\mathcal I^q(V)$ o ograniczeniu $w$.
+Mamy $b(0,v)=w$, co dowodzi surjektywności.
+Cały ciąg jest dokładny.
+
+Różniczki rezolucji komutują z ograniczeniami.
+Dostajemy krótki ciąg kompleksów kołańcuchowych
+dokładny w każdym stopniu.
+Stosujemy
+\atlasref{CAT-24::cat:thm:abelian-homology-les}{twierdzenie o długim ciągu dokładnym kohomologii kompleksów (CAT-24)}.
+Kohomologia lewego kompleksu jest z definicji
+kohomologią $\mathcal F$ na $X$.
+Dla $W=U,V,U\cap V$ ograniczenie rezolucji
+pozostaje dokładne na źdźbłach, a jej wyrazy
+są wiotkie, więc acykliczne na $W$.
+Stwierdzenie~\ref{ga:st:flasque-resolution-computation}
+identyfikuje kohomologię kompleksu
+$\mathcal I^\bullet(W)$ z $H^\bullet(W,\mathcal F)$.
+Kohomologia skończonej sumy dwóch kompleksów
+jest sumą ich kohomologii, gdyż jądra i obrazy
+są obliczane współrzędna po współrzędnej.
+Zgodność izomorfizmów z ograniczeniami wynika
+z porównania rezolucji acyklicznych:
+na $W$ możemy przedłużyć identyczność $\mathcal F|_W$
+do morfizmu ograniczonej rezolucji w wybraną
+rezolucję iniektywną na $W$.
+Dowolne dwa takie przedłużenia są homotopijne
+na mocy
+\atlasref{CAT-23::cat:cor:injective-comparison}{CAT-23}.
+Ich obrazy przez sekcje indukują tę samą
+strzałkę kohomologii. Tak definiowane ograniczenia
+są zgodne z dalszym ograniczaniem przez złożenie
+morfizmów porównawczych.
+Wobec tego długi ciąg ma wskazane strzałki.
+
+Dla morfizmu snopów wybieramy morfizm
+rezolucji iniektywnych przedłużający ten morfizm.
+Daje on morfizm krótkich ciągów kompleksów,
+bo komutuje z ograniczeniami. Naturalność
+morfizmów łączących i niezależność kohomologii
+od wyboru rezolucji dają naturalność całego ciągu.
+Wszystkie konstrukcje sekcji i kompleksów
+są liniowe nad pierścieniem sekcji strukturalnych
+na $X$, działającym przez ograniczenia.
+\end{proof}
+
+\begin{wniosek}[Pokrycie dwiema częściami acyklicznymi]
+\label{ga:cor:mv-acyclic-two-opens}
+Niech $X$ będzie schematem pokrytym dwoma otwartymi
+$U,V$, a $\mathcal F$ snopem $\mathcal O_X$-modułów.
+Jeżeli snopy $\mathcal F|_U,\mathcal F|_V,\mathcal F|_{U\cap V}$
+są acykliczne dla sekcji globalnych na odpowiednich
+otwartych, to
+\[
+\begin{split}
+ H^1(X,\mathcal F)&\cong
+ \mathcal F(U\cap V)/
+ \{v|_{U\cap V}-u|_{U\cap V}:u\in\mathcal F(U),\
+ v\in\mathcal F(V)\},\\
+ H^q(X,\mathcal F)&=0\qquad(q\ge2).
+\end{split}
+\]
+\end{wniosek}
+\begin{proof}
+W długim ciągu dokładnym strzałka
+$\mathcal F(U\cap V)\to H^1(X,\mathcal F)$
+jest surjektywna, ponieważ następujący po niej
+moduł $H^1(U,\mathcal F)\oplus H^1(V,\mathcal F)$
+jest zerowy. Jej jądrem jest obraz różnicy
+ograniczeń, co daje izomorfizm z ilorazem.
+Dla $q\ge2$ fragment
+\[
+ H^{q-1}(U\cap V,\mathcal F)\to H^q(X,\mathcal F)
+ \to H^q(U,\mathcal F)\oplus H^q(V,\mathcal F)
+\]
+ma oba skrajne moduły zerowe. Dokładność daje
+zerowość środkowego modułu.
+\end{proof}
+
+\begin{uwaga}[Zgodność znaków z porównaniem Čecha]
+\label{ga:rem:mv-cech-sign}
+W przypadku pokrycia acyklicznego dwoma otwartymi
+$U_0=U$, $U_1=V$ trzeba rozróżnić znak izomorfizmu
+z morfizmu łączącego Mayera--Vietorisa i znak
+porównania z twierdzenia~\ref{ga:thm:finite-acyclic-cech}.
+Przy konwencji $b(u,v)=v|_{U\cap V}-u|_{U\cap V}$
+oraz $D=\delta+(-1)^p d$ są one przeciwne.
+Rzeczywiście niech $c\in\mathcal F(U\cap V)$.
+W rezolucji iniektywnej wybieramy
+$w\in\mathcal I^0(U)\oplus\mathcal I^0(V)$
+z $\delta w=J(c)$, co jest możliwe
+z wiotkości $\mathcal I^0$.
+Ponieważ $d\delta w=dJ(c)=0$,
+mamy $\delta dw=0$.
+Z aksjomatu snopa istnieje jedyne
+$s\in\mathcal I^1(X)$ z $\epsilon(s)=dw$.
+Jest cyklem, gdyż $\epsilon(ds)=d^2w=0$,
+a augmentacja jest iniektywna.
+Morfizm łączący Mayera--Vietorisa wysyła $c$
+na $[s]$ zgodnie z konwencją podniesienia
+i zastosowania różniczki w krótkim ciągu kompleksów.
+Tymczasem $Dw=J(c)+\epsilon(s)$,
+więc $[J(c)]=-[\epsilon(s)]$ w kohomologii
+kompleksu totalnego. Kanoniczne porównanie Čecha
+wysyła zatem klasę $c$ na $-[s]$.
+Nie zmienia to dokładności ani wzoru na iloraz
+we wniosku~\ref{ga:cor:mv-acyclic-two-opens};
+wyjaśnia jedynie różnicę konwencji.
+\end{uwaga}
+
+\section{Kohomologia snopów skręconych na przestrzeni rzutowej}
+\label{ga:sec:projective-twist-cohomology}
+Rachunek na prostej rzutowej jest już przeprowadzony
+w \atlasref{ALG-04::tw:p1-coh}{ALG-04}.
+Teraz uogólnimy go na dowolny wymiar i dowolny
+pierścień podstawy, wykorzystując twierdzenie
+o porównaniu kohomologii.
+
+\begin{lemat}[Sekcje snopa skręconego na standardowych otwartych]
+\label{ga:lem:projective-twist-charts}
+Niech $R$ będzie pierścieniem przemiennym z jedynką,
+$n\ge0$ liczbą całkowitą, a $S=R[T_0,\ldots,T_n]$
+pierścieniem ze zwykłym stopniowaniem,
+$X=\operatorname{Proj}S=\PP^n_R$ oraz
+$U_i=D_+(T_i)$. Dla $m\in\Z$ snop $\mathcal O_X(m)$
+jest lokalnie wolny rzędu jeden, a dla niepustego
+zbioru indeksów $I\subseteq\{0,\ldots,n\}$
+zachodzi
+\[
+ \Gamma(U_I,\mathcal O_X(m))
+ =\bigl(S[(T_i)^{-1}:i\in I]\bigr)_m.
+\]
+Indeks $m$ oznacza jednorodną część stopnia $m$.
+Ograniczenia odpowiadają dalszym lokalizacjom.
+\end{lemat}
+\begin{proof}
+Standardowe otwarte są afiniczne na mocy
+\atlasref{ALG-05::st:ga5-proj-charts}{ALG-05}
+i pokrywają $X$. Ich skończone przecięcia są
+$D_+(\prod_{i\in I}T_i)$.
+Odwrócenie iloczynu jest równoważne
+odwróceniu wszystkich jego czynników:
+odwrotność $T_i$ jest iloczynem pozostałych
+czynników podzielonym przez cały iloczyn.
+Oznaczmy $S_I=S[(T_i)^{-1}:i\in I]$.
+Wobec tego $U_I=\Spec (S_I)_0$.
+
+Na $U_i$ definiujemy wolny snop $\mathcal O_{U_i}e_i$ z generatorem $e_i$,
+któremu formalnie odpowiada jednorodny element $T_i^m$.
+Na $U_i\cap U_j$ identyfikujemy generatory wzorem
+\[
+ e_j=(T_j/T_i)^m e_i.
+\]
+Współczynnik jest jednostką stopnia zero.
+Na potrójnym przecięciu mamy
+$(T_\ell/T_j)^m(T_j/T_i)^m=(T_\ell/T_i)^m$,
+a zamiana $i$ z $j$ daje współczynnik odwrotny.
+Wobec tego identyfikacje spełniają warunek kocyklu.
+Snop $\mathcal O_X(m)$ otrzymujemy przez sklejanie:
+na otwartym sekcje są rodzinami lokalnych sekcji
+zgodnych przez wskazane identyfikacje.
+Aksjomat snopa wynika ze sklejania na poszczególnych
+$U_i$ i jednoznaczności na ich przecięciach.
+Jego ograniczenie do $U_i$ jest wolne rzędu jeden,
+gdyż dowolna sekcja na otwartym zawartym w $U_i$
+wyznacza wszystkie pozostałe lokalne składowe
+przez zgodne przejścia.
+Zatem jest quasi-koherentny.
+
+Dla $i\in I$ moduł sekcji na $U_I$ identyfikujemy
+z $(S_I)_0 e_i$. Homomorfizm
+$(S_I)_0 e_i\to(S_I)_m$ wysyłający $a e_i$
+na $aT_i^m$ ma odwrotność
+$b\mapsto (bT_i^{-m})e_i$.
+Oba wzory mają odpowiednie stopnie
+i są wzajemnie odwrotne, ponieważ $T_i$
+jest jednostką w $S_I$.
+Wybór innego $j\in I$ daje tę samą identyfikację:
+$a e_j=a(T_j/T_i)^m e_i$,
+a obie sekcje odpowiadają elementowi $aT_j^m$.
+Dla $I\subseteq J$ ograniczenie zachowuje
+formalny generator $T_i^m$, a współczynnik
+przechodzi przez $(S_I)_0\to(S_J)_0$.
+Stąd wynika zgodność z lokalizacjami.
+\end{proof}
+
+\begin{twierdzenie}[Kohomologia snopów skręconych]
+\label{ga:thm:projective-twist-cohomology}
+Niech $R$ będzie pierścieniem przemiennym z jedynką,
+$n\ge1$ liczbą całkowitą, $m\in\Z$,
+$S=R[T_0,\ldots,T_n]$ ze zwykłym stopniowaniem
+oraz $X=\PP^n_R$. Wtedy
+\[
+\begin{aligned}
+ H^0(X,\mathcal O_X(m))&\cong S_m,\\
+ H^q(X,\mathcal O_X(m))&=0 &&(0<q<n\ \text{lub}\ q>n),\\
+ H^n(X,\mathcal O_X(m))&\cong
+ \bigoplus_{\substack{b_0,\ldots,b_n\ge1\\
+                     b_0+\cdots+b_n=-m}}
+ R[T_0^{-b_0}\cdots T_n^{-b_n}].
+\end{aligned}
+\]
+W ostatnim wzorze $R[T^{-\mathbf b}]$ oznacza
+wolny podmoduł rzędu jeden generowany przez klasę
+$[T^{-\mathbf b}]$ w kohomologii, a nie pierścień
+wielomianów. Przyjmujemy $S_m=0$ dla $m<0$.
+Pusta suma prosta jest modułem zerowym.
+W szczególności dla $R=k$ będącego ciałem,
+przy oznaczeniu $h^q(X,\mathcal G)=\dim_k H^q(X,\mathcal G)$,
+mamy
+\[
+\begin{aligned}
+ h^0(X,\mathcal O_X(m))&=
+ \begin{cases}\binom{m+n}{n},&m\ge0,\\0,&m<0,\end{cases}\\
+ h^n(X,\mathcal O_X(m))&=
+ \begin{cases}\binom{-m-1}{n},&m\le-n-1,\\0,&m>-n-1.\end{cases}
+\end{aligned}
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $R$ jest pierścieniem zerowym,
+wszystkie moduły w tezie są zerowe.
+Przyjmijmy zatem $R\ne0$.
+
+\textbf{Krok 1. Kompleks pokrycia standardowego.}
+Każde $U_I$ jest afiniczne, a snop skręcony jest
+quasi-koherentny z lematu~\ref{ga:lem:projective-twist-charts}.
+Z twierdzenia~\ref{ga:thm:affine-cohomology-vanishing}
+pokrycie jest acykliczne.
+Twierdzenie~\ref{ga:thm:finite-acyclic-cech}
+oblicza kohomologię przez kompleks
+\[
+ C^p=\bigoplus_{|I|=p+1}(S_I)_m,\qquad
+ 0\le p\le n,
+\]
+z naprzemienną różniczką lokalizacji.
+Iloczyn w definicji kompleksu jest skończony,
+więc możemy używać sumy prostej.
+Dla $p>n$ wyrazy są zerowe.
+
+\textbf{Krok 2. Rozkład według wykładników.}
+W każdym $S_I$ mamy bazę nad $R$ z jednomianów
+$T^{\mathbf a}=T_0^{a_0}\cdots T_n^{a_n}$,
+gdzie $a_j\in\Z$ i $a_j\ge0$ dla $j\notin I$.
+Generowanie wynika z opisu lokalizacji.
+Aby sprawdzić niezależność, mnożymy skończoną
+kombinację różnych jednomianów równą zeru
+przez potęgi zmiennych odwróconych w $S_I$
+tak, aby wszystkie wykładniki były nieujemne.
+Homomorfizm $S\to S_I$ jest iniektywny:
+mnożenie przez każdą zmienną przesuwa wykładniki
+i nie anihiluje żadnego niezerowego wielomianu,
+także gdy $R$ ma dzielniki zera.
+W otrzymanej równości wielomianowej wszystkie
+współczynniki są zatem zerowe.
+Część stopnia $m$ ma bazę z tych jednomianów,
+dla których $\sum_j a_j=m$.
+
+Dla wektora $\mathbf a$ o sumie $m$ oznaczmy
+$N(\mathbf a)=\{j:a_j<0\}$.
+Jednomian $T^{\mathbf a}$ występuje w składowej
+indeksowanej przez $I$ dokładnie wtedy,
+gdy $N(\mathbf a)\subseteq I$.
+Ograniczenie do większego przecięcia zachowuje
+ten sam jednomian, dlatego różniczka
+nie miesza wektorów wykładników.
+Kompleks rozkłada się w sumę prostą kompleksów
+$C^\bullet_{\mathbf a}$, gdzie w stopniu $p$
+\[
+ C^p_{\mathbf a}=
+ \bigoplus_{\substack{|I|=p+1\\N(\mathbf a)\subseteq I}}R.
+\]
+Każdy kołańcuch ma skończenie wiele niezerowych
+składowych względem $\mathbf a$, ponieważ pokrycie
+jest skończone i każda sekcja jest wielomianem Laurenta.
+Jądra i obrazy różniczek rozkładają się
+na sumy proste odpowiednich jąder i obrazów:
+dla cyklu o skończonym nośniku wybieramy
+przeciwobrazy tylko w jego niezerowych składowych.
+Możemy więc obliczać kohomologię osobno
+dla każdego $\mathbf a$.
+
+\textbf{Krok 3. Brak ujemnych wykładników.}
+Jeżeli $N(\mathbf a)=\varnothing$,
+kompleks $C^\bullet_{\mathbf a}$ jest zwykłym
+kompleksem pełnego sympleksu indeksów z wartościami $R$.
+Po dołączeniu augmentacji $R\to C^0_{\mathbf a}$
+jest dokładny przez kontrakcję opisaną w dowodzie
+lematu~\ref{ga:lem:injective-cech-exact}:
+wybieramy indeks $j$, wstawiamy go na początek
+i stosujemy naprzemienność składowych.
+Zatem bez augmentacji jedyną kohomologią
+jest $R$ w stopniu zero, reprezentowany
+przez rodzinę równych współczynników.
+Suma po wszystkich takich wektorach wykładników
+daje dokładnie $S_m$.
+
+\textbf{Krok 4. Niepusty właściwy zbiór ujemnych wykładników.}
+Niech $\varnothing\ne N(\mathbf a)\ne\{0,\ldots,n\}$.
+Wybieramy $j\notin N(\mathbf a)$.
+Rozszerzamy każdą składową $c_I$ naprzemiennie
+na dowolnie uporządkowane indeksy, a gdy indeksy
+się powtarzają lub nie zawierają całego $N(\mathbf a)$,
+kładziemy $c_I=0$.
+Definiujemy $h:C^p_{\mathbf a}\to C^{p-1}_{\mathbf a}$
+dla $p\ge1$ przez
+\[
+ (hc)_{i_0\ldots i_{p-1}}=c_{j i_0\ldots i_{p-1}},
+ \qquad h|_{C^0_{\mathbf a}}=0.
+\]
+Wzór zachowuje warunek nośnika:
+dołączenie $j\notin N(\mathbf a)$
+nie może uzupełnić brakującego indeksu z $N(\mathbf a)$.
+Zatem gdy $I$ nie zawiera $N(\mathbf a)$,
+także $I\cup\{j\}$ go nie zawiera.
+Różniczka również zachowuje ten warunek,
+bo podzbiór $I$ bez któregoś indeksu z $N(\mathbf a)$
+nie może zawierać całego $N(\mathbf a)$.
+
+Dla $p\ge1$ rachunek naprzemienny daje
+\[
+\begin{aligned}
+ (\delta hc)_{i_0\ldots i_p}
+ &=\sum_{a=0}^p(-1)^a
+ c_{j i_0\ldots\widehat{i_a}\ldots i_p},\\
+ (h\delta c)_{i_0\ldots i_p}
+ &=c_{i_0\ldots i_p}
+ +\sum_{a=0}^p(-1)^{a+1}
+ c_{j i_0\ldots\widehat{i_a}\ldots i_p}.
+\end{aligned}
+\]
+Drugi wzór jest ważny również przy powtórzeniu $j$:
+jeśli $j=i_a$, składnik z pominięciem $i_a$
+ma znak $(-1)^{a+1}(-1)^a=-1$ po uporządkowaniu
+indeksów, więc znosi $c_{i_0\ldots i_p}$.
+Pozostałe składniki mają powtórzony indeks $j$
+i są zerowe.
+Stąd $\delta h+h\delta=\id$.
+Dla $p=0$ mamy $c_j=0$, ponieważ $N(\mathbf a)$
+jest niepusty i nie zawiera $j$.
+Zatem $(h\delta c)_i=c_i-c_j=c_i$.
+To sprawdza tę samą tożsamość w stopniu zero,
+bez dołączania augmentacji.
+Każdy cykl w każdym stopniu jest więc brzegiem
+(w stopniu zero jedyny cykl jest zerowy).
+Ten typ wektorów wykładników nie wnosi kohomologii.
+
+\textbf{Krok 5. Wszystkie wykładniki ujemne.}
+Jeżeli $N(\mathbf a)=\{0,\ldots,n\}$,
+warunek $N(\mathbf a)\subseteq I$ wymaga
+$I=\{0,\ldots,n\}$. Kompleks ma więc tylko
+jeden niezerowy wyraz, równy $R$ w stopniu $n$.
+Daje to jeden wolny generator kohomologii
+$[T^{\mathbf a}]$ w stopniu $n$.
+Pisząc $a_i=-b_i$, dostajemy dokładnie warunki
+$b_i\ge1$ i $\sum_i b_i=-m$.
+Kroki 3--5 wyczerpują wszystkie możliwości,
+co dowodzi wzorów modułowych.
+
+\textbf{Krok 6. Liczba generatorów.}
+Nad ciałem wymiar $S_m$ dla $m\ge0$
+jest liczbą $(n+1)$-tek nieujemnych liczb całkowitych
+o sumie $m$. Reprezentujemy taką krotkę przez
+$m$ jednakowych symboli rozdzielonych $n$ kreskami:
+liczba symboli przed pierwszą kreską,
+między kolejnymi kreskami i po ostatniej
+jest dokładnie szukaną krotką.
+Wybór położeń $n$ kresek spośród $m+n$ miejsc
+daje $\binom{m+n}{n}$ możliwości.
+W stopniu $n$ podstawiamy $c_i=b_i-1\ge0$.
+Wtedy $\sum_i c_i=-m-n-1$, więc istnieją
+takie krotki dokładnie dla $m\le-n-1$.
+Ten sam rachunek daje
+$\binom{(-m-n-1)+n}{n}=\binom{-m-1}{n}$.
+\end{proof}
+
+\begin{uwaga}
+Dla $n=0$ przestrzeń $\PP^0_R$ jest afiniczna
+i izomorficzna z $\Spec R$: jedyny standardowy
+otwarty to $D_+(T_0)$, a część stopnia zero
+pierścienia $R[T_0,T_0^{-1}]$ jest równa $R$.
+Na tej całej przestrzeni każdy $\mathcal O(m)$
+jest wolny rzędu jeden z generatorem $T_0^m$.
+Zatem $H^0(\PP^0_R,\mathcal O(m))\cong R$
+dla wszystkich $m\in\Z$, a wyższe stopnie znikają
+na mocy twierdzenia~\ref{ga:thm:affine-cohomology-vanishing}
+dla modułu $R$ nad $R$.
+Dlatego w twierdzeniu
+\ref{ga:thm:projective-twist-cohomology} założono $n\ge1$:
+w wymiarze zero oba skrajne stopnie pokrywają się.
+\end{uwaga}
+
+\begin{przyklad}[Trzy snopy skręcone na płaszczyźnie rzutowej]
+\label{ga:ex:p2-twist-cohomology}
+Niech $X=\PP^2_k$ nad dowolnym ciałem $k$.
+Obliczymy kohomologię $\mathcal O(2)$,
+$\mathcal O(-2)$ oraz $\mathcal O(-4)$.
+Stosujemy twierdzenie~\ref{ga:thm:projective-twist-cohomology}
+dla $R=k$, $n=2$. Standardowe otwarte i ich
+przecięcia są afiniczne, a skręcenia są quasi-koherentne
+z lematu~\ref{ga:lem:projective-twist-charts}, więc
+pokrycie jest acykliczne. W szczególności dla wszystkich
+trzech skręceń $H^q=0$ przy $q>2$.
+
+\textbf{Krok 1. Stopień dodatni.}
+Dla $m=2$ nieujemne trójki wykładników
+o sumie dwa dają sześć jednomianów
+\[
+ T_0^2,\quad T_0T_1,\quad T_0T_2,\quad
+ T_1^2,\quad T_1T_2,\quad T_2^2.
+\]
+Są różnymi elementami bazy wielomianów
+jednorodnych, więc dają bazę $H^0$.
+Nie istnieją trzy dodatnie liczby o sumie $-2$,
+a pośredni stopień znika z twierdzenia
+\ref{ga:thm:projective-twist-cohomology}.
+Stąd $(h^0,h^1,h^2)=(6,0,0)$.
+
+\textbf{Krok 2. Ujemny stopień bez kohomologii.}
+Dla $m=-2$ nie ma nieujemnych trójek
+o sumie $-2$, ani dodatnich trójek o sumie dwa,
+gdyż ich suma byłaby co najmniej trzy.
+Zatem $H^0$ i $H^2$ są zerowe.
+Także $H^1$ i wszystkie wyższe stopnie znikają.
+Otrzymujemy snop niezerowy, którego cała
+kohomologia na $X$ jest zerowa:
+snop jest niezerowy, gdyż na $U_0$ jest wolny
+rzędu jeden nad niezerowym pierścieniem.
+
+\textbf{Krok 3. Stopień z niezerową kohomologią najwyższą.}
+Dla $m=-4$ dodatnie trójki o sumie cztery
+to $(2,1,1),(1,2,1),(1,1,2)$.
+Na potrójnym przecięciu odpowiadają im klasy
+\[
+ [T_0^{-2}T_1^{-1}T_2^{-1}],\quad
+ [T_0^{-1}T_1^{-2}T_2^{-1}],\quad
+ [T_0^{-1}T_1^{-1}T_2^{-2}].
+\]
+Żaden z tych jednomianów nie występuje
+na przecięciu tylko dwóch standardowych otwartych:
+na takim przecięciu wykładnik pominiętej zmiennej
+musi być nieujemny.
+Różniczki z przecięć dwóch otwartych zachowują
+wykładniki, dlatego żadna niezerowa kombinacja
+tych trzech klas nie jest brzegiem.
+Twierdzenie~\ref{ga:thm:projective-twist-cohomology}
+wyklucza inne generatory.
+Otrzymujemy $(h^0,h^1,h^2)=(0,0,3)$.
+
+\textbf{Krok 4. Mnożenie przez współrzędną.}
+Mnożenie przez $T_0$ wyznacza morfizm
+$\mathcal O(-4)\to\mathcal O(-3)$,
+ponieważ zwiększa stopień jednorodny o jeden
+i komutuje z lokalizacjami z lematu
+\ref{ga:lem:projective-twist-charts}.
+W $H^2(X,\mathcal O(-3))$ jedynym generatorem
+jest $[T_0^{-1}T_1^{-1}T_2^{-1}]$.
+Pierwsza klasa z kroku 3 przechodzi na ten generator.
+Pozostałe przechodzą na klasy jednomianów
+o wykładniku $T_0$ równym zero.
+Te jednomiany należą do obrazu różniczki:
+występują już w składowej dla $U_1\cap U_2$,
+a jej wkład do potrójnego przecięcia ma znak $+1$.
+Ich klasy są więc zerowe.
+Morfizm na $H^2$ jest surjektywny,
+a jego jądro jest rozpięte przez drugą i trzecią
+klasę z kroku 3. Jest to jawny przykład
+funktorialności kohomologii względem morfizmu snopów.
+\end{przyklad}
+
+\section{Twierdzenia Serre'a o generowaniu i znikaniu}
+\label{ga:sec:serre-vanishing-finiteness}
+
+Dla snopa $\mathcal O_X$-modułów $\mathcal F$ na $X=\PP^n_R$ piszemy
+$\mathcal F(m)=\mathcal F\otimes_{\mathcal O_X}\mathcal O(m)$.
+Na standardowym otwartym $U_j$ utożsamiamy ten snop
+z $\mathcal F|_{U_j}$ za pomocą generatora $T_j^m$.
+Mnożenie przez $T_i$ jest morfizmem
+$\mathcal F(m)\to\mathcal F(m+1)$, który
+w tych trywializacjach jest mnożeniem przez $T_i/T_j$.
+Wzory przejścia z lematu~\ref{ga:lem:projective-twist-charts}
+sprawdzają zgodność tych opisów.
+Funktor iloczynu tensorowego z ustalonym snopem odwracalnym
+jest dokładny, bo na każdym źdźble jest izomorficzny
+z funktorem iloczynu tensorowego z wolnym modułem rzędu jeden.
+W szczególności zachowuje krótkie ciągi dokładne.
+Mamy naturalny izomorfizm
+$\mathcal F(a)(b)\cong\mathcal F(a+b)$:
+na $U_j$ identyfikuje iloczyn generatorów
+$T_j^a\otimes T_j^b$ z $T_j^{a+b}$,
+a na przecięciach współczynniki przejścia
+mnożą się zgodnie z dodawaniem wykładników.
+
+\begin{definicja}[Generowanie przez sekcje globalne]
+\label{ga:def:globally-generated}
+Snop $\mathcal F$ modułów na schemacie $X$
+jest generowany przez sekcje globalne, jeżeli
+morfizm ewaluacji
+\[
+ \bigoplus_{s\in\Gamma(X,\mathcal F)}
+       \mathcal O_X\longrightarrow\mathcal F,
+ \qquad (a_s)_s\longmapsto\sum_s a_s s
+\]
+jest epimorfizmem snopów.
+Równoważnie kiełki sekcji globalnych generują
+$\mathcal F_x$ nad $\mathcal O_{X,x}$ dla każdego $x$.
+Jeżeli wystarcza skończona rodzina sekcji,
+mówimy o generowaniu przez skończenie wiele sekcji.
+\end{definicja}
+Morfizm ewaluacji jest wyznaczony przez morfizmy
+$\mathcal O_X\to\mathcal F$, $a\mapsto as$, na składnikach
+sumy prostej. Wzór na sekcjach sumy presnopów
+przedłuża się jednoznacznie po snopifikacji.
+Źdźbło sumy prostej snopów jest sumą prostą źdźbeł:
+dla skończonej rodziny kiełków wybieramy wspólne
+otoczenie ich reprezentantów przez przecięcie
+skończenie wielu otwartych; gdy wszystkie kiełki
+znikają, zmniejszamy otoczenie tak, by wszystkie
+reprezentanty tej skończonej rodziny zniknęły.
+Snopifikacja nie zmienia źdźbeł. Morfizm na źdźbłach
+wysyła $(a_s)_s$ na $\sum_s a_s s_x$, a jego obraz
+jest dokładnie podmodułem generowanym przez kiełki
+sekcji globalnych. Kryterium surjektywności na źdźbłach
+daje więc deklarowaną równoważność.
+
+\begin{lemat}[Przedłużanie sekcji po skręceniu]
+\label{ga:lem:extend-section-twist}
+Niech $R$ będzie pierścieniem przemiennym z jedynką,
+$n\ge0$ liczbą całkowitą, $X=\PP^n_R$, a $\mathcal F$
+quasi-koherentnym snopem $\mathcal O_X$-modułów.
+Ustalmy indeks $0\le i\le n$,
+$U_i=D_+(T_i)$,
+a $s\in\Gamma(U_i,\mathcal F)$.
+Istnieją $N\ge0$ i $\sigma\in\Gamma(X,\mathcal F(N))$
+takie, że
+\[
+ \sigma|_{U_i}=s\otimes T_i^N.
+\]
+\end{lemat}
+\begin{proof}
+\textbf{Krok 1. Usuwanie mianowników na otwartych.}
+Na $U_j$ niech $A_j=\Gamma(U_j,\mathcal O_X)$,
+$M_j=\Gamma(U_j,\mathcal F)$
+i $u_j=T_i/T_j\in A_j$.
+Przecięcie $U_i\cap U_j$ jest w $U_j$
+otwartym podstawowym $D(u_j)$.
+Z quasi-koherencji i
+\atlasref{ALG-13::ga:lem:qc-sections-localization}{lematu o lokalizacji sekcji (ALG-13)}
+mamy $\mathcal F(U_i\cap U_j)\cong(M_j)_{u_j}$.
+Ograniczenie $s$ do przecięcia ma więc reprezentację
+$m_j/u_j^{a_j}$ z $m_j\in M_j$ i $a_j\ge0$.
+Dla $j=i$ wybieramy $a_i=0$, $m_i=s$, $u_i=1$.
+Niech $N_0=\max_j a_j$.
+W trywializacji snopa $\mathcal F(N_0)$ na $U_j$
+definiujemy
+\[
+ v_j=(u_j^{N_0-a_j}m_j)\otimes T_j^{N_0}.
+\]
+Na $U_i\cap U_j$ współczynnik tej sekcji
+jest równy $u_j^{N_0}s$, a zatem
+$v_j=s\otimes T_i^{N_0}$ na tym przecięciu.
+Nie twierdzimy jeszcze, że sekcje $v_j$
+są zgodne na wszystkich przecięciach.
+
+\textbf{Krok 2. Usuwanie różnic na przecięciach.}
+Dla każdej pary $j,\ell$ rozważmy różnicę
+\[
+ w_{j\ell}=v_j|_{U_j\cap U_\ell}
+             -v_\ell|_{U_j\cap U_\ell}.
+\]
+Jest to sekcja $\mathcal F(N_0)$ na afinicznym
+$U_j\cap U_\ell$. Jej ograniczenie do przecięcia
+z $U_i$ jest zerowe z kroku 1.
+W trywializacji przez $T_j^{N_0}$
+jest ona elementem modułu sekcji $\mathcal F$
+na $U_j\cap U_\ell$, który znika po lokalizacji
+względem $u_j$.
+Z definicji lokalizacji modułu istnieje
+$b_{j\ell}\ge0$ takie, że
+$u_j^{b_{j\ell}} w_{j\ell}=0$.
+W tym równaniu używamy działania funkcji $u_j$
+na sekcje snopa $\mathcal F(N_0)$.
+Ponieważ par jest skończenie wiele, istnieje
+$L\ge0$ większe lub równe wszystkim $b_{j\ell}$.
+Jeżeli par nie ma, bierzemy $L=0$.
+Mnożymy $v_j$ przez $T_i^L$,
+otrzymując sekcje $\widehat v_j$ snopa
+$\mathcal F(N_0+L)$ na $U_j$.
+Na przecięciu $U_j\cap U_\ell$ różnica nowych
+sekcji odpowiada w trywializacji przez
+$T_j^{N_0+L}$ iloczynowi $u_j^L$
+i współczynnika $w_{j\ell}$.
+Jest zatem zerowa.
+Sekcje $\widehat v_j$ są zgodne na wszystkich
+przecięciach i sklejają się do globalnej $\sigma$.
+Na $U_i$ mamy
+$\widehat v_i=s\otimes T_i^{N_0+L}$.
+Wystarczy przyjąć $N=N_0+L$.
+\end{proof}
+
+\begin{twierdzenie}[Generowanie po dostatecznie dużym skręceniu]
+\label{ga:thm:serre-generation}
+Niech $R$ będzie pierścieniem przemiennym z jedynką,
+$n\ge0$ liczbą całkowitą, a $\mathcal F$ snopem
+quasi-koherentnym typu skończonego na $X=\PP^n_R$.
+Istnieje $m_0\ge0$ takie, że dla każdego $m\ge m_0$
+snop $\mathcal F(m)$ jest generowany przez
+skończenie wiele sekcji globalnych.
+W szczególności istnieje epimorfizm
+$\mathcal O_X(-m_0)^{\oplus r}\to\mathcal F$
+dla pewnego skończonego $r\ge0$.
+\end{twierdzenie}
+\begin{proof}
+Na każdym $U_i$ moduł $M_i$ sekcji $\mathcal F$
+jest skończenie generowany na mocy
+\atlasref{ALG-13::ga:lem:qc-affine-finite}{ALG-13}.
+Wybierzmy jego generatory $s_{i,1},\ldots,s_{i,r_i}$.
+Z lematu~\ref{ga:lem:extend-section-twist}
+dla każdego generatora istnieje $N_{i,a}\ge0$
+i globalna sekcja $\sigma_{i,a}$ snopa
+$\mathcal F(N_{i,a})$, której ograniczenie
+jest równe $s_{i,a}\otimes T_i^{N_{i,a}}$.
+Niech $m_0$ będzie maksimum tych liczb
+oraz zera. Dla $m\ge m_0$ sekcje
+\[
+ \tau_{i,a}=T_i^{m-N_{i,a}}\sigma_{i,a}
+       \in\Gamma(X,\mathcal F(m))
+\]
+ograniczają się na $U_i$ do $s_{i,a}\otimes T_i^m$.
+W trywializacji przez $T_i^m$ są więc
+dokładnie wybranymi generatorami $M_i$.
+Odpowiadający im morfizm z wolnego snopa
+jest surjektywny na źdźbłach nad $U_i$:
+lokalizacja zachowuje generowanie modułu.
+Ponieważ $U_i$ pokrywają $X$, morfizm ze
+wszystkimi $\tau_{i,a}$ jest epimorfizmem
+$\mathcal O_X^{\oplus r}\to\mathcal F(m)$,
+gdzie $r=\sum_i r_i$.
+Dla $m=m_0$ stosujemy funktor $-\otimes_{\mathcal O_X}\mathcal O_X(-m_0)$.
+Dokładność tego funktora
+oraz identyfikacja kolejnych skręceń
+dają żądany epimorfizm.
+Nie było potrzebne założenie noetherowskości $R$.
+\end{proof}
+
+\begin{twierdzenie}[Znikanie Serre'a i skończoność kohomologii]
+\label{ga:thm:serre-projective}
+Niech $R$ będzie noetherowskim pierścieniem
+przemiennym z jedynką, $n\ge0$ liczbą całkowitą,
+$X=\PP^n_R$, a $\mathcal F$ snopem koherentnym na $X$.
+Wtedy dla każdego $m\in\Z$ i $q\ge0$
+$H^q(X,\mathcal F(m))$ jest skończenie generowanym
+$R$-modułem. Istnieje również $m_1\ge0$ takie, że
+\[
+ H^q(X,\mathcal F(m))=0
+ \qquad(m\ge m_1,\ q>0).
+\]
+\end{twierdzenie}
+\begin{proof}
+\textbf{Krok 1. Krótkie ciągi z wolnych snopów skręconych.}
+Schemat $X$ ma skończone pokrycie standardowe
+o pierścieniach wielomianowych nad $R$.
+Pierścienie te są noetherowskie przez
+\atlasref{AA-13::aa:tw:hilbert-basis}{twierdzenie Hilberta o bazie (AA-13)}.
+Zatem $X$ jest lokalnie noetherowski.
+Snop koherentny $\mathcal F$ jest quasi-koherentny
+i typu skończonego, więc z twierdzenia
+\ref{ga:thm:serre-generation} istnieje epimorfizm
+z $\mathcal O_X(-a)^{\oplus r}$ dla pewnych całkowitych
+$a,r\ge0$. Biorąc jego jądro, otrzymujemy krótki ciąg dokładny
+\[
+ 0\to\mathcal K\to\mathcal E\to\mathcal F\to0,
+ \qquad \mathcal E=\mathcal O_X(-a)^{\oplus r}.
+\]
+Snop $\mathcal E$ jest koherentny:
+jest lokalnie wolny skończonego rzędu,
+a na lokalnie noetherowskim schemacie
+snopy quasi-koherentne typu skończonego
+są koherentne na mocy
+\atlasref{ALG-13::ga:thm:coherence-noetherian}{ALG-13}.
+Jądro $\mathcal K$ jest quasi-koherentne z
+\atlasref{ALG-13::ga:thm:qc-exact}{dokładności równoważności afinicznej (ALG-13)}.
+Na każdym standardowym afinicznym $U_j$ jest snopem
+jądra homomorfizmu skończenie generowanych modułów
+nad pierścieniem noetherowskim. Jądro jest więc
+skończenie generowane na mocy
+\atlasref{AA-13::aa:tw:noether-submodules-fg}{AA-13},
+a ponieważ $U_j$ pokrywają $X$, snop $\mathcal K$ jest typu
+skończonego i na mocy przywołanego twierdzenia
+jest koherentny. W szczególności możemy stosować
+do $\mathcal K$ te same argumenty co do $\mathcal F$.
+Dla dowolnego $m\in\Z$ mamy krótki ciąg dokładny
+\[
+ 0\to\mathcal K(m)\to
+       \mathcal O_X(m-a)^{\oplus r}
+       \to\mathcal F(m)\to0.
+\]
+Z twierdzenia~\ref{ga:thm:projective-twist-cohomology}
+(w wymiarze zero z następującej po nim uwagi)
+kohomologia każdego wyrazu
+$\mathcal O_X(m-a)^{\oplus r}$ jest skończenie
+generowana, gdyż ma skończoną bazę nad $R$.
+W dodatnich stopniach znika dla $m\ge a$.
+Addytywność kohomologii pozwala stosować
+ten rachunek do skończonej sumy.
+
+\textbf{Krok 2. Ograniczenie stopni.}
+Każde przecięcie standardowych otwartych
+jest afiniczne, a ograniczenia snopa koherentnego
+są quasi-koherentne. Z twierdzeń
+\ref{ga:thm:affine-cohomology-vanishing}
+i \ref{ga:thm:finite-acyclic-cech}
+kohomologia każdego snopa koherentnego
+na $X$ znika dla $q>n$,
+ponieważ pokrycie ma $n+1$ elementów.
+Nie zakładamy tu znikania dla dużych skręceń.
+
+\textbf{Krok 3. Skończone generowanie przez indukcję zstępującą.}
+Indukujemy zstępująco po $q=n,n-1,\ldots,0$,
+jednocześnie dla wszystkich snopów koherentnych
+i wszystkich skręceń.
+Dla stopni $q>n$ teza wynika z kroku 2.
+Zakładamy skończone generowanie w stopniu $q+1$.
+Z długiego ciągu dokładnego dla ciągu z kroku 1
+otrzymujemy
+\[
+ H^q(X,\mathcal E(m))\to H^q(X,\mathcal F(m))
+ \xrightarrow{\partial}H^{q+1}(X,\mathcal K(m)).
+\]
+Niech $P$ będzie obrazem pierwszej strzałki,
+a $Q$ obrazem $\partial$.
+Moduł $P$ jest skończenie generowany jako iloraz
+skończenie generowanego $H^q(X,\mathcal E(m))$.
+Moduł $Q$ jest podmodułem skończenie generowanego
+$H^{q+1}(X,\mathcal K(m))$.
+Noetherowskość $R$ daje jego skończone generowanie,
+korzystając z
+\atlasref{AA-13::aa:tw:noether-submodules-fg}{twierdzenia o podmodułach modułów skończenie generowanych (AA-13)}.
+Dokładność daje krótki ciąg
+$0\to P\to H^q(X,\mathcal F(m))\to Q\to0$.
+Wybieramy skończony zbiór generatorów $P$
+oraz przeciwobrazy skończonego zbioru generatorów $Q$.
+Generują one moduł środkowy: od dowolnego elementu
+odejmujemy kombinację przeciwobrazów o tym samym
+obrazie w $Q$, a różnica należy do $P$.
+W ten sposób uzyskujemy skończone generowanie
+w stopniu $q$. Indukcja jest zakończona.
+
+\textbf{Krok 4. Znikanie przez indukcję zstępującą.}
+Jeżeli $n=0$, wyższe stopnie znikają już w kroku 2.
+Dla $n\ge1$ indukujemy po $q=n,n-1,\ldots,1$.
+Zakładamy, że dla każdego snopa koherentnego
+$\mathcal G$ istnieje próg $b(\mathcal G,q+1)$,
+od którego $H^{q+1}(X,\mathcal G(m))=0$.
+Dla $q=n$ założenie to zapewnia krok 2.
+Stosujemy je do $\mathcal K$ z kroku 1.
+Dla $m\ge\max\{a,b(\mathcal K,q+1),0\}$
+w powyższym fragmencie długiego ciągu
+oba skrajne moduły są zerowe:
+lewy z rachunku snopów skręconych,
+prawy z hipotezy indukcyjnej.
+Dokładność daje $H^q(X,\mathcal F(m))=0$.
+W ten sposób dla każdego $1\le q\le n$
+otrzymujemy próg (zależny od $\mathcal F$ i $q$).
+Ich maksimum wraz z zerem daje wspólne $m_1$.
+Dla $q>n$ znikanie jest niezależne od skręcenia.
+\end{proof}
+
+\begin{wniosek}[Twierdzenia Serre'a na schemacie rzutowym]
+\label{ga:cor:serre-projective-scheme}
+Niech $R$ będzie noetherowskim pierścieniem
+przemiennym z jedynką, $n\ge0$ liczbą całkowitą,
+$i:Y\hookrightarrow\PP^n_R$ zanurzeniem zamkniętym,
+$\mathcal L=i^*\mathcal O(1)$,
+a $\mathcal F$ koherentnym snopem na $Y$.
+Oznaczmy $\mathcal F(m)=\mathcal F\otimes_{\mathcal O_Y}\mathcal L^{\otimes m}$,
+dla $m<0$ używając odpowiednich potęg snopa odwrotnego.
+Wówczas:
+\begin{enumerate}
+ \item $H^q(Y,\mathcal F(m))$ jest skończenie
+       generowanym $R$-modułem dla każdego $q\ge0$ i $m\in\Z$;
+ \item dla dostatecznie dużych $m$ snop $\mathcal F(m)$
+       jest generowany przez skończenie wiele sekcji globalnych;
+ \item dla dostatecznie dużych $m$ mamy
+       $H^q(Y,\mathcal F(m))=0$ dla wszystkich $q>0$.
+\end{enumerate}
+\end{wniosek}
+\begin{proof}
+Piszemy $X=\PP^n_R$. Na każdym standardowym
+$U_j=\Spec A_j$ przeciwobraz $i^{-1}(U_j)$
+ma postać $\Spec(A_j/J_j)$.
+Ograniczenie $\mathcal F$ do tego schematu
+jest quasi-koherentne i typu skończonego z koherencji,
+więc z afinicznej równoważności i lematu
+\atlasref{ALG-13::ga:lem:qc-affine-finite}{ALG-13}
+jest snopem skończenie generowanego
+$A_j/J_j$-modułu $M_j$.
+Jako $A_j$-moduł $M_j$ jest również skończenie
+generowany: każdy współczynnik z ilorazu
+podnosimy do współczynnika z $A_j$.
+Na podstawowym otwartym $D(f)\subseteq U_j$
+sekcje $i_*\mathcal F$ są równe
+$(M_j)_{\bar f}$, gdzie $\bar f$ oznacza obraz $f$.
+Ta lokalizacja jest naturalnie równa $(M_j)_f$:
+w obu modułach reprezentacje to $m/f^d$
+z tą samą relacją równoważności, bo działanie $f$
+na $M_j$ jest działaniem $\bar f$.
+Otrzymujemy zatem
+$(i_*\mathcal F)|_{U_j}\cong\widetilde{M_j}$.
+Snop $i_*\mathcal F$ jest quasi-koherentny typu
+skończonego na pokryciu $U_j$. Pierścienie $A_j$
+są noetherowskie przez twierdzenie Hilberta o bazie
+nad noetherowskim $R$, więc $X$ jest lokalnie
+noetherowski. Zatem $i_*\mathcal F$ jest koherentny
+na mocy \atlasref{ALG-13::ga:thm:coherence-noetherian}{ALG-13}.
+
+Izomorfizm
+\[
+ i_*\mathcal F(m)\cong(i_*\mathcal F)(m)
+\]
+wynika z wzoru projekcji dla snopa lokalnie wolnego
+z \atlasref{ALG-13::ga:thm:qc-projection}{ALG-13}.
+Można go też sprawdzić wprost na $U_j$,
+gdzie oba snopy mają ten sam moduł sekcji $M_j$
+pomnożony formalnie przez generator $T_j^m$,
+a wzory przejścia są identyczne.
+
+Pokrycie $U_j$ schematu $X$ oraz pokrycie
+$i^{-1}(U_j)$ schematu $Y$ są acykliczne
+dla odpowiednich snopów quasi-koherentnych,
+ponieważ wszystkie skończone przecięcia są afiniczne.
+Dla $Y$ wynika to z faktu, że przeciwobraz
+afinicznego otwartego przez zanurzenie zamknięte
+jest schematem afinicznym.
+Kompleksy Čecha są identyczne przez definicję
+obrazu prostego: dla każdego $I$ mamy
+\[
+ (i_*\mathcal F(m))(U_I)=\mathcal F(m)(i^{-1}(U_I)),
+\]
+z tymi samymi homomorfizmami ograniczeń.
+Twierdzenie~\ref{ga:thm:finite-acyclic-cech}
+daje naturalne izomorfizmy
+$H^q(Y,\mathcal F(m))\cong H^q(X,(i_*\mathcal F)(m))$.
+Twierdzenie~\ref{ga:thm:serre-projective}
+daje punkty 1 i 3.
+
+Z twierdzenia~\ref{ga:thm:serre-generation}
+globalne sekcje $(i_*\mathcal F)(m)$
+generują ten snop dla dostatecznie dużych $m$.
+Są to dokładnie globalne sekcje $\mathcal F(m)$
+przez powyższe identyfikacje.
+Na $i^{-1}(U_j)$ działanie $A_j$ na module sekcji
+faktoryzuje się przez $A_j/J_j$. Dla punktu $y\in Y$
+źdźbło $(i_*\mathcal F(m))_{i(y)}$ jest równe
+$\mathcal F(m)_y$, ponieważ przeciwobrazy otoczeń
+$i(y)$ tworzą bazę otoczeń $y$ (zanurzenie zamknięte
+jest homeomorfizmem na obraz).
+Jeżeli rodzina kiełków generuje moduł nad
+pierścieniem lokalnym $X$ w punkcie obrazu,
+to generuje go również nad odpowiednim
+ilorazem, czyli pierścieniem lokalnym $Y$.
+To daje punkt 2.
+Nie korzystaliśmy z ogólnego twierdzenia
+o skończoności dla morfizmów właściwych;
+tutaj dowód dotyczy ustalonego zanurzenia rzutowego.
+\end{proof}
+
+\begin{przyklad}[Kohomologia snopa strukturalnego stożkowej rzutowej]
+\label{ga:ex:projective-conic-cohomology}
+Niech $k$ będzie ciałem, $X=\PP^2_k$,
+a $Y$ zamkniętym podschematem określonym
+przez jednorodny wielomian
+$F=T_0T_2-T_1^2$ stopnia dwa.
+Oznaczmy przez $i:Y\hookrightarrow X$
+zanurzenie zamknięte.
+Nie zakładamy charakterystyki zero. Niech $m\in\Z$.
+
+\textbf{Krok 1. Ciąg dokładny.}
+Mnożenie przez $F$ daje ciąg
+\[
+ 0\to\mathcal O_X(m-2)
+ \xrightarrow{\cdot F}\mathcal O_X(m)
+ \to i_*\mathcal O_Y(m)\to0.
+\]
+Na $U_j$ po trywializacji obu snopów
+jest to ciąg modułów
+$0\to A_j\xrightarrow{\cdot (F/T_j^2)}
+A_j\to A_j/(F/T_j^2)\to0$,
+gdzie $A_j=k[T_\ell/T_j:\ell\ne j]$.
+Dla $j=0,1,2$ odpowiednie wielomiany to kolejno
+\[
+ T_2/T_0-(T_1/T_0)^2,\qquad
+ (T_0/T_1)(T_2/T_1)-1,\qquad
+ T_0/T_2-(T_1/T_2)^2.
+\]
+Każdy jest niezerowy, ponieważ składa się z dwóch
+różnych jednomianów o niezerowych współczynnikach,
+także w charakterystyce dwa.
+Ponieważ $A_j$ jest dziedziną,
+pierwszy homomorfizm jest iniektywny,
+a ostatni jest kanonicznym ilorazem.
+Ciąg jest dokładny na pokryciu, więc na $X$.
+Zgodność lokalnych ilorazów wynika z definicji
+zamkniętego podschematu oraz trywializacji skręceń.
+
+\textbf{Krok 2. Sekcje dla $m\ge0$.}
+Z dowodu wniosku~\ref{ga:cor:serre-projective-scheme}
+mamy $H^q(X,i_*\mathcal O_Y(m))\cong H^q(Y,\mathcal O_Y(m))$:
+zamknięte zanurzenie daje afiniczne przeciwobrazy
+standardowych otwartych i te same kompleksy Čecha.
+Z długiego ciągu kohomologii oraz twierdzenia
+\ref{ga:thm:projective-twist-cohomology} dla $n=2$
+wynika $H^1(X,\mathcal O_X(m-2))=0$. Stąd
+\[
+ H^0(Y,\mathcal O_Y(m))\cong S_m/F S_{m-2},
+ \qquad S=k[T_0,T_1,T_2].
+\]
+Mnożenie przez $F$ w $S$ jest iniektywne
+z braku dzielników zera.
+Dla $m\ge2$ wymiar ilorazu wynosi
+\[
+ \binom{m+2}{2}-\binom m2
+ =\frac{(m+2)(m+1)-m(m-1)}{2}
+ =\frac{4m+2}{2}=2m+1.
+\]
+Dla $m=0,1$ składnik $S_{m-2}$ jest zerowy,
+a wymiary $S_m$ to odpowiednio $1$ i $3$,
+co daje ten sam wzór.
+Dla $m\ge0$ mamy ponadto
+$H^2(X,\mathcal O_X(m-2))=0$,
+gdyż $m-2\ge-2$.
+Z dokładności fragmentu
+$H^1(X,\mathcal O_X(m))\to H^1(Y,\mathcal O_Y(m))
+\to H^2(X,\mathcal O_X(m-2))$ wynika
+$H^1(Y,\mathcal O_Y(m))=0$.
+
+\textbf{Krok 3. Ujemne skręcenie.}
+Dla $m=-1$ oba moduły sekcji globalnych
+snopów na $X$ są zerowe, a $H^1$ obu snopów
+również znika. Stąd $H^0(Y,\mathcal O_Y(-1))=0$.
+Z długiego ciągu dokładnego otrzymujemy fragment
+\[
+ 0=H^1(X,\mathcal O_X(-1))\to H^1(Y,\mathcal O_Y(-1))
+ \to H^2(X,\mathcal O_X(-3))\to H^2(X,\mathcal O_X(-1))=0.
+\]
+Środkowa strzałka jest iniektywna i surjektywna
+z dokładności, więc
+\[
+ H^1(Y,\mathcal O_Y(-1))
+ \cong H^2(X,\mathcal O_X(-3))\cong k,
+\]
+gdyż $H^2(X,\mathcal O_X(-1))=0$.
+Generator po prawej to klasa
+$[T_0^{-1}T_1^{-1}T_2^{-1}]$.
+Widzimy zatem konkretnie niezerową kohomologię
+przy ujemnym skręceniu, mimo znikania
+w dodatnich stopniach dla $m\ge0$.
+
+\textbf{Krok 4. Wyższe stopnie.}
+Otwarte $Y\cap U_0$ i $Y\cap U_2$ pokrywają $Y$:
+gdyby jednorodny ideał pierwszy punktu zawierał
+$T_0,T_2$, to z relacji $T_0T_2=T_1^2$ zawierałby
+też $T_1$, wbrew definicji $\operatorname{Proj}$.
+Oba otwarte i ich przecięcie są afiniczne jako
+zamknięte podschematy odpowiednich otwartych
+w $X$. Ponieważ $\mathcal O_Y(m)=i^*\mathcal O_X(m)$ jest
+lokalnie wolny rzędu jeden, jest quasi-koherentny.
+Twierdzenie~\ref{ga:thm:affine-cohomology-vanishing}
+daje acykliczność obu otwartych i ich przecięcia,
+więc wniosek~\ref{ga:cor:mv-acyclic-two-opens}
+daje $H^q(Y,\mathcal O_Y(m))=0$ dla wszystkich
+$q\ge2$ i wszystkich $m\in\Z$.
+\end{przyklad}
+
+\begin{przyklad}[Kohomologia krzywej sześciennej bez założenia gładkości]
+\label{ga:ex:projective-cubic-cohomology}
+Niech $k$ będzie ciałem, $P=\mathbb P_k^2$ i $C=V_+(F)$,
+gdzie $F$ jest niezerowym jednorodnym wielomianem stopnia trzy.
+Niech $i:C\hookrightarrow P$ będzie zanurzeniem zamkniętym.
+Kohomologię $i_*\mathcal O_C(d)$ utożsamiamy z kohomologią $\mathcal O_C(d)$
+jak w dowodzie wniosku~\ref{ga:cor:serre-projective-scheme}.
+Nie zakładamy, że $F$ jest nierozkładalny ani że $C$ jest gładka.
+Mnożenie przez $F$ daje ciąg dokładny
+\[
+ 0\to\mathcal O_P(-3)\xrightarrow{\cdot F}\mathcal O_P
+       \to i_*\mathcal O_C\to0.
+\]
+Istotnie na $U_j$ homomorfizm po trywializacji jest mnożeniem
+przez $F/T_j^3$ w dziedzinie $k[T_l/T_j:l\ne j]$.
+Wielomian ten jest niezerowy: różne jednomiany jednorodne
+tego samego stopnia pozostają różne po podstawieniu $T_j=1$.
+Mnożenie jest więc iniektywne, a jego kojądro jest pierścieniem
+zamkniętego podschematu $C\cap U_j$.
+
+Dla $d=0$ mamy $H^0(P,\mathcal O_P)=k$,
+$H^0(P,\mathcal O_P(-3))=0$, obie grupy w stopniu jeden są zerowe,
+$H^2(P,\mathcal O_P)=0$ i $H^2(P,\mathcal O_P(-3))=k$
+z bazą klasy $(T_0T_1T_2)^{-1}$. Długi ciąg dokładny daje
+$H^0(C,\mathcal O_C)\cong k$ i $H^1(C,\mathcal O_C)\cong k$;
+$H^q(C,\mathcal O_C)=0$ dla $q\geq2$, ponieważ także
+$H^3(P,\mathcal O_P(-3))=0$.
+Po skręceniu przez $\mathcal O_P(d)$ dla $d\geq1$ mamy
+$H^2(P,\mathcal O_P(d-3))=0$, bo $d-3\geq-2$.
+Zatem $H^q(C,\mathcal O_C(d))=0$ dla każdego $q>0$.
+W stopniu zero dokładność daje iloraz $S_d/F S_{d-3}$,
+gdzie $S=k[T_0,T_1,T_2]$. Dla $d=1,2$ jego wymiar wynosi
+odpowiednio $3,6$, a dla $d\geq3$ jest równy
+\[
+ \binom{d+2}{2}-\binom{d-1}{2}=3d.
+\]
+Zatem dla wszystkich $d\geq1$ wymiar wynosi $3d$, a próg
+znikania w tym przykładzie to dokładnie $1$, ponieważ
+$H^1(C,\mathcal O_C)\ne0$.
+\end{przyklad}
+
+\section{Wyższe obrazy proste}
+\label{ga:sec:higher-direct-images}
+
+\begin{definicja}[Wyższy obraz prosty]
+\label{ga:def:higher-direct-image}
+Niech $f:X\to Y$ będzie morfizmem schematów.
+Dla snopa $\mathcal F$ modułów na $X$ wybieramy
+rezolucję iniektywną $\mathcal F\to\mathcal I^\bullet$
+w kategorii wszystkich snopów $\mathcal O_X$-modułów.
+Definiujemy snopy $\mathcal O_Y$-modułów
+\[
+ R^qf_*\mathcal F=\mathcal H^q(f_*\mathcal I^\bullet),
+ \qquad q\ge0,
+\]
+gdzie $\mathcal H^q$ oznacza kohomologię kompleksu
+w kategorii snopów, a nie kohomologię sekcji globalnych.
+\end{definicja}
+Funktor $f_*$ jest addytywny i lewostronnie dokładny:
+dla jądra morfizmu $\varphi:\mathcal F\to\mathcal G$
+na każdym otwartym $V\subseteq Y$ mamy
+\[
+ (f_*\ker\varphi)(V)=
+ \ker\bigl(\mathcal F(f^{-1}(V))\to
+           \mathcal G(f^{-1}(V))\bigr).
+\]
+To jest moduł sekcji jądra $f_*\varphi$ na $V$;
+identyfikacje komutują z ograniczeniami.
+Działanie $\mathcal O_Y(V)$ odbywa się przez
+$f^\#:\mathcal O_Y(V)\to\mathcal O_X(f^{-1}(V))$.
+Z twierdzenia~\ref{ga:thm:sheaves-enough-injectives}
+kategoria źródłowa jest abelowa i ma dostatecznie
+wiele obiektów iniektywnych. Kategoria docelowa
+jest również abelowa. Zatem ogólna teoria
+\atlasref{CAT-24::cat:thm:derived-well-defined}{funktorów pochodnych (CAT-24)}
+zapewnia niezależność definicji od rezolucji
+i funktorialność. Ponadto
+$R^0f_*\mathcal F\cong f_*\mathcal F$
+z lewostronnej dokładności, a krótki ciąg dokładny
+$0\to\mathcal F\to\mathcal G\to\mathcal L\to0$
+indukuje naturalny długi ciąg dokładny
+\[
+\begin{split}
+0&\to f_*\mathcal F\to f_*\mathcal G\to f_*\mathcal L\\
+ &\to R^1f_*\mathcal F\to R^1f_*\mathcal G
+ \to R^1f_*\mathcal L\to R^2f_*\mathcal F\to\cdots
+\end{split}
+\]
+na mocy
+\atlasref{CAT-24::cat:thm:derived-les}{twierdzenia o długich ciągach (CAT-24)}.
+
+\begin{stwierdzenie}[Opis wyższego obrazu prostego przez snopifikację]
+\label{ga:st:higher-direct-image-sheafification}
+Dla dowolnego morfizmu schematów $f:X\to Y$,
+snopa $\mathcal O_X$-modułów $\mathcal F$ i $q\ge0$
+snop $R^qf_*\mathcal F$ jest
+kanonicznie izomorficzny ze snopifikacją presnopa
+\[
+ V\longmapsto H^q(f^{-1}(V),\mathcal F|_{f^{-1}(V)}).
+\]
+W szczególności dla $y\in Y$ mamy
+\[
+ (R^qf_*\mathcal F)_y
+ \cong\varinjlim_{V\ni y}
+ H^q(f^{-1}(V),\mathcal F|_{f^{-1}(V)}).
+\]
+Granica prosta jest wzięta po otwartych otoczeniach $y$,
+uporządkowanych przez odwrotną inkluzję,
+ze strzałkami danymi przez ograniczenia.
+\end{stwierdzenie}
+\begin{proof}
+Niech $\mathcal F\to\mathcal I^\bullet$
+będzie rezolucją iniektywną.
+Na każdym $f^{-1}(V)$ ograniczenie tej rezolucji
+jest dokładne na źdźbłach, a jego wyrazy
+są wiotkie przez stwierdzenie
+\ref{ga:st:injective-flasque}.
+Są więc acykliczne na $f^{-1}(V)$.
+Ze stwierdzenia~\ref{ga:st:flasque-resolution-computation}
+otrzymujemy kanoniczny izomorfizm
+\[
+ H^q((f_*\mathcal I^\bullet)(V))
+ \cong H^q(f^{-1}(V),\mathcal F|_{f^{-1}(V)}).
+\]
+Izomorfizmy komutują z ograniczeniami:
+rezolucje na mniejszych otwartych są ograniczeniami
+tej samej rezolucji, a porównanie rezolucji
+acyklicznych z iniektywnymi jest niezależne
+od przedłużenia identyczności, tak jak w dowodzie
+twierdzenia~\ref{ga:thm:scheme-mayer-vietoris}.
+Daje to izomorfizm presnopów modułów.
+
+Dla kompleksu snopów $\mathcal C^\bullet$
+naturalny morfizm presnopa
+$V\mapsto H^q(\mathcal C^\bullet(V))$
+do snopa $\mathcal H^q(\mathcal C^\bullet)$
+wysyła klasę cyklu sekcji na jej klasę
+w ilorazie snopa cykli przez snop brzegów.
+Morfizm jest dobrze określony, ponieważ
+brzeg sekcji należy do snopa brzegów.
+Na źdźble w $y$ jest izomorfizmem:
+każdy kiełek cyklu ma reprezentanta będącego
+cyklem sekcji na pewnym otoczeniu,
+po zmniejszeniu otoczenia tak, aby
+różniczka reprezentanta była zerowa.
+Jeżeli kiełek cyklu jest brzegiem,
+wybieramy reprezentanta odpowiedniego
+kiełka przeciwobrazu w stopniu $q-1$
+i zmniejszamy otoczenie tak, aby
+równość z różniczką zachodziła na sekcjach.
+Dla rozważanych kompleksów nieujemnie stopniowanych
+w stopniu zero nie ma brzegów: zerowy kiełek cyklu
+jest reprezentowany przez sekcję, która znika na
+pewnym mniejszym otoczeniu. To daje odpowiednio
+surjektywność i iniektywność
+na źdźbłach. Snopifikacja presnopa
+ma te same źdźbła co presnop, więc indukowany
+morfizm snopów jest izomorfizmem.
+Stosujemy ten argument do
+$\mathcal C^\bullet=f_*\mathcal I^\bullet$.
+Wzór na źdźbło wynika wprost z definicji
+źdźbła presnopa i zachowywania źdźbeł
+przez snopifikację.
+\end{proof}
+
+\begin{lemat}[Lokalizacja kohomologii nad bazą afiniczną]
+\label{ga:lem:localization-scheme-cohomology}
+Niech $A$ będzie pierścieniem przemiennym z jedynką,
+$f:X\to\Spec A$ morfizmem quasi-zwartym
+i quasi-rozdzielonym, a $\mathcal F$ quasi-koherentnym
+snopem modułów na $X$. Dla $a\in A$ piszemy
+$X_a=f^{-1}(D(a))$. Kanoniczny homomorfizm
+\[
+ H^q(X,\mathcal F)_a\longrightarrow
+ H^q(X_a,\mathcal F|_{X_a})
+\]
+jest izomorfizmem dla każdego $q\ge0$.
+\end{lemat}
+\begin{proof}
+Ograniczenie kohomologii do $X_a$ jest $A$-liniowe,
+a w pierścieniu funkcji strukturalnych na $X_a$
+obraz $a$ jest jednostką.
+Kohomologia po prawej jest więc $A_a$-modułem.
+Własność uniwersalna lokalizacji wyznacza
+kanoniczny homomorfizm wysyłający $c/a^d$
+na $a^{-d}c|_{X_a}$.
+Dla $X_a$ pustego przyjmujemy zerowy moduł sekcji
+i kohomologii. Rozpatrzymy najpierw przypadek pokrycia z afinicznymi
+przecięciami, a następnie ogólny.
+
+\textbf{Krok 1. Skończone pokrycie z afinicznymi przecięciami.}
+Załóżmy, że $X$ ma skończone pokrycie afiniczne
+$(U_i)$, którego wszystkie skończone przecięcia $U_I$
+dla niepustych zbiorów indeksów $I$ są afiniczne
+(puste przecięcie w sensie zbioru punktów jest
+schematem afinicznym $\Spec 0$).
+Dla $U_I=\Spec B_I$ morfizm strukturalny
+do $\Spec A$ odpowiada homomorfizmowi
+$\alpha_I:A\to B_I$.
+Punkt $U_I$ o ideale pierwszym $\mathfrak p$
+należy do $X_a$ wtedy i tylko wtedy,
+gdy $a\notin\alpha_I^{-1}(\mathfrak p)$,
+czyli $\alpha_I(a)\notin\mathfrak p$.
+Stąd $U_I\cap X_a=D_{U_I}(\alpha_I(a))$.
+Jest to otwarty afiniczny.
+Zatem pokrycia $(U_i)$ i $(U_i\cap X_a)$
+są acykliczne dla odpowiednich ograniczeń
+$\mathcal F$ na mocy
+\ref{ga:thm:affine-cohomology-vanishing}.
+Lemat o lokalizacji sekcji
+\atlasref{ALG-13::ga:lem:qc-sections-localization}{(ALG-13)}
+daje kanoniczne izomorfizmy
+\[
+ \Gamma(U_I,\mathcal F)_a
+ \cong\Gamma(U_I\cap X_a,\mathcal F).
+\]
+Działanie $a$ przez $A$ jest działaniem
+$\alpha_I(a)$ przez $B_I$, więc oba opisy
+lokalizacji mają te same ułamki i relacje.
+Izomorfizmy komutują z ograniczeniami:
+dla $s/a^d$ oba złożenia dają $a^{-d}$
+razy ograniczenie sekcji $s$.
+Lokalizacja komutuje ze skończonymi iloczynami,
+ponieważ dla skończonej rodziny ułamków można
+wybrać wspólny mianownik, a dla rodziny
+elementów znikających po lokalizacji
+wspólną potęgę anihilującą.
+Dostajemy izomorfizm kompleksów
+\[
+ C^\bullet((U_i),\mathcal F)_a
+ \cong C^\bullet((U_i\cap X_a),\mathcal F|_{X_a}).
+\]
+Dokładność lokalizacji
+(\atlasref{ALG-04::tw:loc-exact}{ALG-04})
+daje zachowanie jąder, obrazów i ilorazu
+jądra przez obraz, więc kohomologia
+zlokalizowanego kompleksu jest lokalizacją
+jego kohomologii.
+Twierdzenie~\ref{ga:thm:finite-acyclic-cech}
+identyfikuje kohomologie obu kompleksów
+z odpowiednimi grupami kohomologii snopów.
+Porównanie komutuje z ograniczeniem pokrycia
+do $X_a$: w konstrukcji z kompleksu podwójnego
+ograniczamy wybraną rezolucję iniektywną,
+której wyrazy pozostają acykliczne na otwartych.
+Można następnie porównać ją z rezolucją
+iniektywną na $X_a$; morfizm porównawczy
+komutuje z obiema augmentacjami.
+Wiersze ograniczonej rezolucji pozostają dokładne
+dla rozważanego pokrycia: retrakcja z iloczynu
+snopów skupionych z dowodu
+\ref{ga:lem:injective-cech-exact} ogranicza się
+do retrakcji na $X_a$, a dla punktu spoza $X_a$
+ograniczenie snopa skupionego jest zerowe.
+Otrzymany izomorfizm jest więc dokładnie
+kanonicznym homomorfizmem z tezy.
+W szczególności argument działa, gdy $f$
+jest rozdzielony, ponieważ wówczas
+\ref{ga:cor:separated-affine-cech}
+zapewnia afiniczność skończonych przecięć.
+
+\textbf{Krok 2. Rozkład na dwa otwarte w przypadku ogólnym.}
+Z quasi-zwartości $f$ schemat $X$ ma skończone
+pokrycie afiniczne $U_1,\ldots,U_r$.
+Z quasi-rozdzieloności $f$ przecięcie
+$U_i\cap U_j$ jest quasi-zwarte:
+jest przeciwobrazem afinicznego otwartego
+$U_i\times_{\Spec A}U_j$ przez quasi-zwartą
+diagonalną. Ten argument został rozpisany w
+\atlasref{ALG-13::ga:thm:qc-pushforward}{dowodzie quasi-koherencji obrazu prostego (ALG-13)}.
+Wystarczy rozpatrzyć $X\ne\varnothing$,
+ponieważ kohomologia pustego schematu jest zerowa.
+
+Indukujemy po liczbie $r$ otwartych, dowodząc
+nieco ogólniejszego stwierdzenia: wystarcza istnienie
+skończonego pokrycia afinicznego, którego każde
+przecięcie dwóch elementów jest quasi-zwarte.
+Dla $r=1$ działa krok 1.
+Niech $r>1$ i załóżmy wynik dla pokryć
+mających co najwyżej $r-1$ elementów.
+Kładziemy $V=U_1\cup\cdots\cup U_{r-1}$,
+$W=U_r$. Otwarte $V,W$ są quasi-zwarte.
+Przecięcie $V\cap W$ jest skończoną sumą
+quasi-zwartych otwartych $U_i\cap W$,
+a więc jest quasi-zwarte.
+Ponieważ $V\cap W$ jest quasi-zwartym otwartym
+w afinicznym $W$, można pokryć je skończenie wieloma
+otwartymi podstawowymi $D_W(b_j)$ zawartymi
+w $V\cap W$. Każde ich skończone przecięcie to
+$D_W(\prod_j b_j)$, zatem jest afiniczne.
+Jeżeli $V\cap W$ jest pusty, jego kohomologia
+jest zerowa. W pozostałych przypadkach krok 1
+działa dla $V\cap W$, a dla $W$ działa zawsze.
+Dla $V$ działa hipoteza indukcyjna:
+przecięcia wybranych otwartych nadal są
+quasi-zwarte, czyli spełniają warunek używany
+w tym dowodzie. Nie trzeba ponownie sprawdzać
+quasi-zwartości i quasi-rozdzieloności
+morfizmu na wszystkich otwartych bazy.
+
+\textbf{Krok 3. Porównanie ciągów Mayera--Vietorisa.}
+Rozważmy długi ciąg dokładny z twierdzenia
+\ref{ga:thm:scheme-mayer-vietoris} dla $X=V\cup W$
+i zlokalizujmy wszystkie jego moduły względem $a$.
+Pozostaje on dokładny.
+Drugim ciągiem jest ciąg Mayera--Vietorisa
+dla $X_a=V_a\cup W_a$, gdzie
+$V_a=V\cap X_a$, $W_a=W\cap X_a$.
+Ograniczenia i mnożenie przez odwrotność $a$
+dają morfizm między tymi ciągami.
+Zgodność morfizmów łączących z ograniczeniami
+wynika z konstrukcji za pomocą krótkich ciągów
+kompleksów sekcji tej samej rezolucji wiotkiej
+na $X$ oraz jej ograniczenia do $X_a$.
+Po lokalizacji zgodność zachowuje się, gdyż
+wszystkie strzałki są liniowe nad $A$.
+
+Dla $q\ge1$ porównujemy dokładne fragmenty
+pięciowyrazowe, których środkowym modułem
+jest $H^q(X,\mathcal F)_a$:
+\[
+\begin{split}
+ (H^{q-1}(V)\oplus H^{q-1}(W))_a
+ &\to H^{q-1}(V\cap W)_a\to H^q(X)_a\\
+ &\to (H^q(V)\oplus H^q(W))_a
+ \to H^q(V\cap W)_a.
+\end{split}
+\]
+W tym zapisie pominięto snop w argumentach.
+Cztery skrajne pionowe homomorfizmy do ciągu
+dla $X_a$ są izomorfizmami z kroku 2.
+Dla jasności sprawdźmy wniosek o środkowym
+homomorfizmie dla dowolnych dwóch takich
+dokładnych ciągów $L\to M\to N\to P\to Q$
+i $L'\to M'\to N'\to P'\to Q'$.
+Jeżeli $n\in N$ przechodzi na zero w $N'$,
+to jego obraz w $P$ jest zerowy przez
+iniektywność $P\to P'$. Zatem $n$ pochodzi
+od $m\in M$. Obraz $m$ w $M'$ należy
+do obrazu $L'\to M'$; podnosimy odpowiedni
+element $L'$ do $L$. Po odjęciu jego obrazu
+w $M$ otrzymujemy element o zerowym obrazie
+w $M'$, czyli zero. Stąd $n=0$.
+Odwrotnie, dla $n'\in N'$ podnosimy jego
+obraz w $P'$ do $p\in P$. Obraz $p$ w $Q$
+jest zerowy z iniektywności $Q\to Q'$.
+Istnieje więc $n\in N$ o obrazie $p$.
+Różnica $n'$ i obrazu $n$ należy do obrazu
+$M'\to N'$. Podnosimy odpowiedni element
+$M'$ do $M$ i dodajemy jego obraz w $N$
+do $n$. Otrzymujemy przeciwobraz $n'$.
+Środkowy homomorfizm jest izomorfizmem.
+
+Dla $q=0$ wystarczy porównać jądra strzałek
+$H^0(V)\oplus H^0(W)\to H^0(V\cap W)$.
+Izomorfizmy obu modułów i przemienność
+identyfikują jądra w obu ciągach.
+Indukcja jest zakończona.
+\end{proof}
+
+\begin{twierdzenie}[Quasi-koherencja wyższych obrazów prostych]
+\label{ga:thm:higher-direct-image-qc}
+Niech $f:X\to Y$ będzie quasi-zwartym i quasi-rozdzielonym
+morfizmem schematów, a $\mathcal F$ quasi-koherentnym
+snopem $\mathcal O_X$-modułów. Dla każdego $q\ge0$
+snop $R^qf_*\mathcal F$ jest quasi-koherentny.
+Dla każdego otwartego afinicznego $V=\Spec A$
+w $Y$ mamy kanoniczny izomorfizm
+\[
+ (R^qf_*\mathcal F)|_V
+ \cong\widetilde{H^q(f^{-1}(V),\mathcal F|_{f^{-1}(V)})}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Ograniczenie morfizmu $f$ do $f^{-1}(V)\to V$
+jest quasi-zwarte i quasi-rozdzielone,
+jak sprawdzono w pierwszym kroku dowodu
+\atlasref{ALG-13::ga:thm:qc-pushforward}{ALG-13}.
+Niech $M=H^q(f^{-1}(V),\mathcal F|_{f^{-1}(V)})$.
+Dla każdego $D(a)\subseteq V$ z lematu
+\ref{ga:lem:localization-scheme-cohomology}
+mamy kanoniczny izomorfizm
+$M_a\cong H^q(f^{-1}(D(a)),\mathcal F|_{f^{-1}(D(a))})$.
+Jeżeli $D(b)\subseteq D(a)$,
+to $a$ jest jednostką w $A_b$: gdyby jego obraz
+nie był jednostką, należałby do pewnego ideału
+maksymalnego $A_b$, odpowiadającego punktowi
+$D(b)$ spoza $D(a)$. Dla $A_b=0$ oba moduły
+sekcji na $D(b)$ są zerowe.
+Ograniczenie obrazu $c/a^d$ do $f^{-1}(D(b))$
+jest równe $a^{-d}c|_{f^{-1}(D(b))}$.
+Tę samą wartość daje homomorfizm
+$M_a\to M_b$ i następnie kanoniczny
+izomorfizm dla $b$.
+Zatem izomorfizmy są zgodne na bazie
+otwartych podstawowych.
+
+Presnop ze stwierdzenia
+\ref{ga:st:higher-direct-image-sheafification}
+jest na tej bazie izomorficzny z ograniczeniem
+snopa $\widetilde M$.
+Po snopifikacji otrzymujemy izomorfizm
+snopów na $V$: zgodność na bazie daje
+morfizm po snopifikacji, a izomorfizmy
+na otoczeniach podstawowych dają
+izomorfizmy na wszystkich źdźbłach.
+Ponieważ snopifikacja komutuje z ograniczeniem
+do otwartego (ma te same źdźbła i tę samą
+lokalną własność uniwersalną),
+snop po lewej to $(R^qf_*\mathcal F)|_V$.
+Teza zachodzi na każdym otwartym afinicznym $V$.
+\end{proof}
+
+\begin{wniosek}[Morfizmy afiniczne i rzutowe]
+\label{ga:cor:affine-projective-direct-images}
+Niech $f:X\to Y$ będzie morfizmem schematów,
+a $\mathcal F$ quasi-koherentnym snopem na $X$.
+\begin{enumerate}
+ \item Jeżeli $f$ jest afiniczny,
+       to $R^qf_*\mathcal F=0$ dla $q>0$.
+ \item Jeżeli $Y$ jest lokalnie noetherowski,
+       $f$ jest morfizmem rzutowym i $\mathcal F$
+       jest koherentny, to wszystkie
+       $R^qf_*\mathcal F$ są koherentne.
+\end{enumerate}
+\end{wniosek}
+\begin{proof}
+Dla morfizmu afinicznego przeciwobraz każdego
+otwartego afinicznego $V$ jest afiniczny.
+Z twierdzenia~\ref{ga:thm:affine-cohomology-vanishing}
+presnop ze stwierdzenia
+\ref{ga:st:higher-direct-image-sheafification}
+jest w dodatnich stopniach zerowy na bazie,
+a więc jego snopifikacja jest zerowa.
+
+Dla morfizmu rzutowego mamy lokalnie nad
+otwartym afinicznym $V=\Spec A$ zanurzenie
+zamknięte $f^{-1}(V)\hookrightarrow\PP^n_A$.
+Schemat rzutowy nad $V$ jest quasi-zwarty,
+bo ma skończone pokrycie zamkniętymi
+podschematami standardowych otwartych
+przestrzeni rzutowej; jest też rozdzielony
+nad $V$. Wynika to również z właściwości
+morfizmów rzutowych
+\atlasref{ALG-12::ga:thm:projective-proper}{(ALG-12)}.
+Quasi-zwartość i quasi-rozdzieloność są lokalne
+na schemacie docelowym, więc stosujemy
+twierdzenie~\ref{ga:thm:higher-direct-image-qc}.
+Ponieważ $Y$ jest lokalnie noetherowski,
+$A$ jest noetherowski.
+Wniosek~\ref{ga:cor:serre-projective-scheme}
+dla skręcenia zero zapewnia, że moduł
+$H^q(f^{-1}(V),\mathcal F|_{f^{-1}(V)})$
+jest skończenie generowany nad $A$.
+Z twierdzenia o quasi-koherencji wyższych
+obrazów prostych i
+\atlasref{ALG-13::ga:thm:coherence-noetherian}{charakterystyki koherencji na schematach lokalnie noetherowskich (ALG-13)}
+wynika koherencja $(R^qf_*\mathcal F)|_V$.
+Ponieważ koherencja jest lokalna, otrzymujemy tezę.
+Nie dowodzi to jeszcze ogólnego twierdzenia
+o koherencji wyższych obrazów prostych
+dla dowolnego morfizmu właściwego.
+\end{proof}
+
+\begin{przyklad}[Wyższy obraz prosty na względnej prostej rzutowej]
+\label{ga:ex:relative-p1-higher-direct-image}
+Niech $A$ będzie dowolnym pierścieniem przemiennym
+z jedynką, $Y=\Spec A$, $X=\PP^1_A$
+oraz $f:X\to Y$ morfizmem strukturalnym.
+Obliczymy $R^qf_*\mathcal O_X(-2)$ dla $q\ge0$.
+Jeżeli $A=0$, obydwa schematy są puste i wszystkie
+rozważane snopy są zerowe. Dalej niech $A\ne0$.
+
+\textbf{Krok 1. Hipotezy i kompleks.}
+Przestrzeń rzutowa jest rzutowa nad $Y$, a więc
+właściwa na mocy
+\atlasref{ALG-12::ga:thm:projective-proper}{ALG-12}.
+W szczególności $f$ jest quasi-zwarty i rozdzielony,
+a zatem quasi-rozdzielony, ponieważ zanurzenie
+zamknięte (w tym diagonalna) jest quasi-zwarte.
+Snop $\mathcal O_X(-2)$ jest quasi-koherentny
+z lematu~\ref{ga:lem:projective-twist-charts}.
+Zatem twierdzenie
+\ref{ga:thm:higher-direct-image-qc}
+przedstawia każdy wyższy obraz prosty
+jako snop odpowiedniego modułu kohomologii.
+Dla $S=A[T_0,T_1]$ kompleks standardowego
+pokrycia, w stopniach $0,1$, ma postać
+\[
+ (S_{T_0})_{-2}\oplus(S_{T_1})_{-2}
+ \xrightarrow{\delta}(S_{T_0T_1})_{-2},
+ \qquad \delta(u,v)=v-u.
+\]
+Otwarte i ich przecięcie są afiniczne, więc z
+twierdzeń~\ref{ga:thm:affine-cohomology-vanishing}
+i~\ref{ga:thm:finite-acyclic-cech} kompleks ten
+oblicza kohomologię snopa skręconego.
+
+\textbf{Krok 2. Jądro, obraz i iloraz.}
+Z twierdzenia
+\ref{ga:thm:projective-twist-cohomology}
+mamy $H^0(X,\mathcal O_X(-2))=0$,
+ponieważ nie istnieją nieujemne wykładniki
+o sumie $-2$.
+W stopniu pierwszym jedynym wektorem
+ujemnych wykładników o sumie $-2$
+jest $(-1,-1)$. Istotnie, na przecięciu bazę
+stanowią $T_0^aT_1^{-2-a}$ dla $a\in\Z$.
+W obrazie $\delta$ występują dokładnie kombinacje
+jednomianów z $a\ge0$ lub $-2-a\ge0$:
+pierwszy warunek opisuje składową $U_1$,
+drugi składową $U_0$. Każdy taki jednomian
+jest obrazem z jednej składowej, z odpowiednim znakiem.
+Pozostaje $a=-1$, a jego klasa jest wolnym generatorem,
+bo baza Laurenta jest liniowo niezależna nad $A$.
+Wobec tego
+\[
+ H^1(X,\mathcal O_X(-2))
+ = A[T_0^{-1}T_1^{-1}]\cong A,
+\]
+gdzie $A[T_0^{-1}T_1^{-1}]$ oznacza wolny $A$-moduł
+z generatorem $[T_0^{-1}T_1^{-1}]$, a nie pierścień.
+W stopniach $q\ge2$ kompleks standardowego
+pokrycia ma zerowe wyrazy.
+Otrzymujemy
+\[
+ f_*\mathcal O_X(-2)=0,\qquad
+ R^1f_*\mathcal O_X(-2)\cong\mathcal O_Y,\qquad
+ R^qf_*\mathcal O_X(-2)=0\quad(q\ge2).
+\]
+\textbf{Krok 3. Sklejanie izomorfizmu.}
+Izomorfizm w stopniu pierwszym jest jawny:
+nad $D(a)\subseteq Y$ wysyła $u\in A_a$
+na klasę $uT_0^{-1}T_1^{-1}$ w kohomologii
+$\PP^1_{A_a}$.
+Wynika to z rachunku lokalizacji w dowodzie
+\ref{ga:lem:localization-scheme-cohomology}.
+Dla inkluzji otwartych podstawowych ograniczenie
+jest zwykłym homomorfizmem lokalizacji
+współczynnika $u$, więc izomorfizmy sklejają się.
+Dla porównania, w przypadku $\mathcal O_X$
+mamy $f_*\mathcal O_X\cong\mathcal O_Y$
+i $R^qf_*\mathcal O_X=0$ dla $q>0$.
+Istotnie w stopniu zero jedynym jednomianem
+stopnia zero o nieujemnych wykładnikach
+jest $1$, a w stopniu pierwszym nie istnieją
+ujemne wykładniki o sumie zero.
+\end{przyklad}
+
+\begin{przyklad}[Kohomologia nad pierścieniem z elementem nilpotentnym]
+\label{ga:ex:relative-p1-nilpotent-base}
+Niech $A=k[\varepsilon]/(\varepsilon^2)$, gdzie $k$ jest ciałem,
+$X=\PP^1_A$, $U_i=D_+(T_i)$ dla $i=0,1$ oraz $t=T_1/T_0$.
+Obliczymy kohomologię $\mathcal O_X(-3)$. W trywializacjach
+z lematu~\ref{ga:lem:projective-twist-charts} generator nad $U_1$
+jest równy $t^{-3}$ razy generator nad $U_0$. Ponieważ pokrycie
+jest afiniczne wraz z przecięciem, z twierdzenia~\ref{ga:thm:finite-acyclic-cech}
+otrzymujemy kompleks
+\[
+ A[t]\oplus A[t^{-1}]\longrightarrow A[t,t^{-1}],
+ \qquad (a,b)\longmapsto t^{-3}b-a.
+\]
+Warunek $a=t^{-3}b$ wymusza $a=b=0$, ponieważ wykładniki
+pierwszego wielomianu są nieujemne, a drugiego nie większe niż $-3$.
+Obraz różniczki jest sumą $A[t]+t^{-3}A[t^{-1}]$.
+Wolna baza jednomianów Laurenta nad $A$ pokazuje, że pozostają
+wyłącznie wykładniki $-2,-1$, także gdy współczynniki są nilpotentne.
+Każdą klasę w kojądrze można zapisać jednoznacznie jako
+\[
+ (u_0+u_1\varepsilon)t^{-2}+(v_0+v_1\varepsilon)t^{-1},
+ \qquad u_0,u_1,v_0,v_1\in k.
+\]
+Zatem $H^0(X,\mathcal O_X(-3))=0$ oraz
+$H^1(X,\mathcal O_X(-3))\cong A^2$, co daje wymiar cztery nad $k$.
+Wyższe stopnie znikają, ponieważ kompleks ma tylko dwa wyrazy.
+Po zmianie bazy $A\to k$, $\varepsilon\mapsto0$, współczynniki
+$u_0+u_1\varepsilon,v_0+v_1\varepsilon$ przechodzą odpowiednio
+na $u_0,v_0$, więc zostają dwie klasy
+$t^{-2},t^{-1}$, czyli $H^1(\PP^1_k,\mathcal O(-3))\cong k^2$.
+Jest to przykład zgodności ze zmianą bazy, która nie jest płaska:
+iloczyn tensorowy z $k$ przekształca zanurzenie $(\varepsilon)\subset A$
+w zerowe odwzorowanie $k\to k$: istotnie
+$(\varepsilon)\otimes_A k\cong(\varepsilon)/(\varepsilon)^2=(\varepsilon)$
+jako $k$-przestrzeń, a klasa generatora $\varepsilon$ w
+$A\otimes_A k\cong A/(\varepsilon)$ jest zerowa.
+Niezerowa dziedzina tego odwzorowania wyklucza iniektywność.
+\end{przyklad}
+
+\begin{przyklad}[Kohomologia prostej z podwojonym początkiem]
+\label{ga:ex:doubled-origin-cohomology}
+Niech $k$ będzie ciałem, $Y$ schematem otrzymanym przez sklejenie
+dwóch kopii $\Spec k[t]$ wzdłuż $D(t)$ przez identyczność.
+Dwa otwarte podschematy afiniczne i ich przecięcie są quasi-zwarte.
+Stąd $Y$ jest quasi-zwarty. Przeciwobrazy czterech afinicznych
+otwartych iloczynu $Y\times_k Y$ po przekątnej to odpowiednio
+obie kopie $\Spec k[t]$ i dwukrotnie $D(t)$. Są quasi-zwarte,
+więc przekątna jest quasi-zwarta, a morfizm do $\Spec k$
+jest quasi-rozdzielony. Nie jest rozdzielony
+nad $k$: na iloczynie pierwszej kopii z drugą przekątna ma obraz
+$V(x-y)\cap D(x)$ w $\Spec k[x,y]$. Jego domknięcie to $V(x-y)$,
+ponieważ $D(x)$ na tej prostej jest gęsty (pierścień $k[x]$ jest
+dziedziną). Punkt $(x,y)$ należy do domknięcia, ale nie do obrazu.
+Przekątna nie ma więc domkniętego obrazu.
+
+Wszystkie otwarte pokrycia i ich przecięcie są afiniczne,
+więc z twierdzeń~\ref{ga:thm:affine-cohomology-vanishing}
+i~\ref{ga:thm:finite-acyclic-cech} kompleks Čecha oblicza kohomologię.
+Dla snopa strukturalnego kompleks Čecha jest równy
+\[
+ k[t]\oplus k[t]\longrightarrow k[t,t^{-1}],\qquad (a,b)\longmapsto b-a.
+\]
+Jądro składa się z par $(a,a)$: oba wielomiany mają równe
+współczynniki, gdyż $k[t]\to k[t,t^{-1}]$ jest iniektywne.
+Obraz jest dokładnie $k[t]$ (każdy wielomian $b$ uzyskujemy z $(0,b)$).
+Wobec tego
+\[
+ H^0(Y,\mathcal O_Y)\cong k[t],\qquad
+ H^1(Y,\mathcal O_Y)\cong\bigoplus_{j\geq1} k\,[t^{-j}],\qquad
+ H^q(Y,\mathcal O_Y)=0\quad(q\geq2).
+\]
+Klasy ujemnych potęg tworzą bazę kojądra, ponieważ każdy wielomian
+Laurenta ma jednoznaczny rozkład na część o wykładnikach nieujemnych
+i część o wykładnikach ujemnych. Po rozszerzeniu ciała $k\subseteq L$
+pokrycie przechodzi na dwie kopie $\Spec L[t]$ sklejone wzdłuż $D(t)$.
+Powtarzając rachunek z $L$ zamiast $k$, otrzymujemy w stopniu jeden
+$\bigoplus_{j\geq1} L\,[t^{-j}]$. Naturalne odwzorowanie zmiany
+bazy przenosi każdą klasę $[t^{-j}]\otimes\lambda$ na
+$\lambda[t^{-j}]$, czyli jest izomorfizmem. W stopniu zero przechodzi
+na identyfikację $k[t]\otimes_k L\cong L[t]$; w wyższych stopniach
+porównuje moduły zerowe. Zatem brak rozdzieloności nie przeszkadza
+w płaskiej zmianie bazy. Jednocześnie $H^1$ ma nieskończony
+wymiar: quasi-koherencja wyższych obrazów prostych nie oznacza jeszcze
+ich koherencji: nad $\Spec k$
+snop $R^1 f_*\mathcal O_Y$ odpowiada temu nieskończenie
+wymiarowemu modułowi, gdzie $f:Y\to\Spec k$.
+\end{przyklad}
+
+\section{Kohomologiczna zmiana bazy}
+\label{ga:sec:cohomological-base-change}
+
+\begin{lemat}[Porównanie kohomologii po płaskim rozszerzeniu skalarów]
+\label{ga:lem:flat-cohomology-base-change}
+Niech $A\to B$ będzie homomorfizmem pierścieni
+przemiennych z jedynką, dla którego $B$ jest
+płaskim $A$-modułem,
+$f:X\to\Spec A$ morfizmem quasi-zwartym
+i quasi-rozdzielonym oraz $\mathcal F$ snopem
+quasi-koherentnym na $X$.
+Niech $X_B=X\times_{\Spec A}\Spec B$,
+$p:X_B\to X$ będzie rzutowaniem i
+$\mathcal F_B=p^*\mathcal F$.
+Dla każdego $q\ge0$ istnieje kanoniczny izomorfizm
+\[
+ B\otimes_A H^q(X,\mathcal F)
+ \xrightarrow{\sim}H^q(X_B,\mathcal F_B).
+\]
+\end{lemat}
+\begin{proof}
+\textbf{Krok 1. Konstrukcja homomorfizmu.}
+Morfizm $\Spec B\to\Spec A$ jest płaski na mocy
+\atlasref{ALG-12::ga:lem:affine-flat}{ALG-12}, ponieważ
+$B$ jest płaskim $A$-modułem. Morfizm $p$ jest płaski,
+ponieważ jest zmianą bazy tego morfizmu,
+na mocy
+\atlasref{ALG-12::ga:thm:flat-stability}{ALG-12}.
+Zatem $p^*$ jest dokładny
+(\atlasref{ALG-13::ga:cor:flat-pullback}{ALG-13}).
+Dla rezolucji iniektywnej
+$\mathcal F\to\mathcal I^\bullet$
+ciąg $p^*\mathcal F\to p^*\mathcal I^\bullet$
+jest dokładny.
+Wybieramy rezolucję iniektywną
+$\mathcal F_B\to\mathcal J^\bullet$
+oraz przedłużenie identyczności $\mathcal F_B$
+do morfizmu kompleksów
+$p^*\mathcal I^\bullet\to\mathcal J^\bullet$.
+Istnienie i jednoznaczność z dokładnością
+do homotopii wynikają z
+\atlasref{CAT-23::cat:cor:injective-comparison}{twierdzenia porównawczego (CAT-23)}.
+Cofnięcie sekcji i następnie przedłużenie
+dają morfizm kompleksów
+$\Gamma(X,\mathcal I^\bullet)\to
+\Gamma(X_B,\mathcal J^\bullet)$, liniowy nad $A$.
+Rozszerzamy skalary przez $B$:
+\[
+ B\otimes_A\Gamma(X,\mathcal I^\bullet)
+ \longrightarrow\Gamma(X_B,\mathcal J^\bullet).
+\]
+W stopniu $r$ wysyłamy $b\otimes s$ na
+$b$ razy obraz cofnięcia $s$ w $\mathcal J^r$.
+Wzór zachowuje relacje zbilansowania,
+bo działanie $a\in A$ na cofniętej sekcji
+odbywa się przez obraz $a$ w $B$.
+
+Dla dowolnego kompleksu $C^\bullet$ modułów nad $A$
+płaskość $B$ daje kanoniczny izomorfizm
+\[
+ B\otimes_A H^q(C^\bullet)
+ \cong H^q(B\otimes_A C^\bullet).
+\]
+Istotnie, pisząc $Z^q=\ker d^q$ oraz
+$L^q=\operatorname{im}d^{q-1}$, otrzymujemy
+krótkie ciągi
+$0\to Z^q\to C^q\to L^{q+1}\to0$ oraz
+$0\to L^q\to Z^q\to H^q(C^\bullet)\to0$.
+Po zastosowaniu $B\otimes_A-$ pozostają dokładne,
+a zanurzenia $L^{q+1}\to C^{q+1}$ i $Z^q\to C^q$
+pozostają monomorfizmami. Ponadto surjekcja
+$C^{q-1}\to L^q$ pozostaje surjekcją, więc obraz
+nowej różniczki jest dokładnie obrazem
+$B\otimes_A L^q$ w $B\otimes_A C^q$.
+Zatem cykle i brzegi nowego
+kompleksu to obrazy $B\otimes_A Z^q$ i
+$B\otimes_A L^q$, a ich iloraz to
+$B\otimes_A H^q(C^\bullet)$.
+W szczególności otrzymujemy homomorfizm z tezy,
+oznaczony $\beta^q$.
+
+Dwa przedłużenia do $\mathcal J^\bullet$
+są homotopijne, więc dają tę samą strzałkę
+kohomologii po zastosowaniu funktora sekcji i $B\otimes_A-$.
+Zmiana rezolucji daje ten sam homomorfizm
+po kanonicznych identyfikacjach:
+morfizmy porównawcze przedłużające identyczność
+tworzą przemienne z dokładnością do homotopii
+diagramy, ponieważ oba złożenia przedłużają
+ten sam morfizm snopów.
+Analogicznie dla morfizmu $\mathcal F\to\mathcal G$
+oba złożenia przedłużają jego cofnięcie.
+To zapewnia naturalność.
+
+\textbf{Krok 2. Przypadek pokrycia z afinicznymi przecięciami.}
+Załóżmy, że $X$ ma skończone pokrycie
+afiniczne $\mathcal U=(U_i)$, którego wszystkie
+skończone przecięcia $U_I$ są afiniczne.
+Dla $U_I=\Spec C_I$ mamy
+$U_{I,B}=\Spec(C_I\otimes_A B)$,
+na mocy
+\atlasref{ALG-12::ga:thm:general-fibre-product}{ALG-12}.
+Przeciwobrazy $U_{i,B}$ pokrywają $X_B$,
+a ich przecięcia są dokładnie $U_{I,B}$.
+Dla $M_I=\Gamma(U_I,\mathcal F)$
+quasi-koherencja oraz rachunek afinicznego
+obrazu odwrotnego z
+\atlasref{ALG-13::ga:thm:qc-pullback}{ALG-13}
+dają izomorfizmy
+\[
+ \Gamma(U_{I,B},\mathcal F_B)
+ \cong(C_I\otimes_A B)\otimes_{C_I}M_I
+ \cong B\otimes_A M_I.
+\]
+Ostatni izomorfizm wysyła
+$(c\otimes b)\otimes m$ na $b\otimes cm$,
+a odwrotność wysyła $b\otimes m$ na
+$(1\otimes b)\otimes m$.
+Zbilansowanie i wzajemna odwrotność tych wzorów
+sprawdzono w dowodzie
+\atlasref{ALG-13::ga:thm:qc-flat-base-change}{płaskiej zmiany bazy w stopniu zero (ALG-13)}.
+Izomorfizmy na otwartych są zgodne
+z ograniczeniami: tensor $b\otimes s$
+odpowiada sekcji $b\,p^*s$, której ograniczenie
+jest $b$ razy cofnięcie ograniczenia $s$.
+Ponieważ pokrycie jest skończone,
+funktor $B\otimes_A-$ komutuje z jego skończonymi iloczynami
+(są one skończonymi sumami prostymi).
+Otrzymujemy izomorfizm kompleksów
+\[
+ B\otimes_A C^\bullet(\mathcal U,\mathcal F)
+ \xrightarrow{\sim}
+ C^\bullet(\mathcal U_B,\mathcal F_B).
+\]
+Oba pokrycia są acykliczne z twierdzenia
+\ref{ga:thm:affine-cohomology-vanishing}.
+Twierdzenie~\ref{ga:thm:finite-acyclic-cech}
+i rachunek kohomologii po płaskim rozszerzeniu skalarów
+z kroku 1 dają izomorfizm z tezy.
+
+Sprawdzimy, że otrzymany izomorfizm jest $\beta^q$,
+a nie tylko pewnym izomorfizmem modułów.
+Morfizm $p^*\mathcal I^\bullet\to\mathcal J^\bullet$
+z kroku 1 daje na każdej parze odpowiadających
+otwartych homomorfizm sekcji
+\[
+ B\otimes_A\mathcal I^v(U_I)
+ \longrightarrow\mathcal J^v(U_{I,B}),
+ \qquad b\otimes s\longmapsto b\,\widehat s,
+\]
+gdzie $\widehat s$ jest obrazem cofnięcia $s$.
+Homomorfizmy te komutują z różniczkami
+rezolucji i z naprzemiennymi ograniczeniami.
+Wyznaczają morfizm kompleksów totalnych
+z lematu~\ref{ga:lem:cech-double-total}
+(po stronie źródłowej po zastosowaniu $B\otimes_A-$).
+Komutuje on z augmentacją z sekcji globalnych,
+bo ograniczenie cofnięcia sekcji globalnej
+jest cofnięciem jej ograniczenia.
+Komutuje również z zanurzeniem kompleksu Čecha
+snopa $\mathcal F$, ponieważ morfizm rezolucji
+przedłuża identyczność $\mathcal F_B$.
+Przechodząc do kohomologii i odwracając
+izomorfizmy augmentacji z
+\ref{ga:thm:finite-acyclic-cech}, dostajemy
+dokładnie strzałkę $\beta^q$.
+W tym sprawdzeniu nie zakładamy
+quasi-koherencji snopów iniektywnych.
+
+\textbf{Krok 3. Przypadek ogólny.}
+Wybieramy skończone pokrycie afiniczne
+$U_1,\ldots,U_r$ schematu $X$.
+Przecięcia dwóch elementów pokrycia
+są quasi-zwarte dzięki quasi-rozdzieloności,
+jak sprawdzono w dowodzie
+\ref{ga:lem:localization-scheme-cohomology}.
+Jeżeli $X$ jest pusty, również $X_B$ jest pusty,
+a kohomologia obu schematów jest zerowa we wszystkich
+stopniach. Dla $r=1$ teza wynika z kroku 2.
+Indukujemy po $r$ w klasie schematów mających
+skończone pokrycie afiniczne o quasi-zwartych
+przecięciach każdych dwóch elementów. Piszemy
+$V=U_1\cup\cdots\cup U_{r-1}$ i $W=U_r$.
+Przecięcia elementów pokrycia $V$ są nadal
+quasi-zwarte, a $V\cap W$ jest skończoną sumą
+quasi-zwartych otwartych $U_i\cap W$, więc
+jest quasi-zwarte.
+Dla $V$ stosujemy hipotezę indukcyjną,
+a dla $W$ i $V\cap W$ krok 2 (jeśli przecięcie jest
+puste, oba rozważane moduły kohomologii są zerowe):
+przecięcie jest quasi-zwartym otwartym
+w afinicznym $W$, więc ma skończone pokrycie
+podstawowymi otwartymi w $W$,
+których wszystkie przecięcia są afiniczne.
+
+Porównujemy długi ciąg Mayera--Vietorisa
+dla $X=V\cup W$ po zastosowaniu $B\otimes_A-$
+z długim ciągiem dla $X_B=V_B\cup W_B$.
+Pierwszy ciąg pozostaje dokładny z płaskości.
+Morfizmy $\beta^q$ tworzą przemienny diagram
+obu ciągów. Aby sprawdzić to także dla morfizmów
+łączących, używamy rezolucji $\mathcal I^\bullet$
+na $X$, $\mathcal J^\bullet$ na $X_B$
+i ich ograniczeń do rozważanych otwartych.
+Wszystkie te ograniczenia są rezolucjami
+wiotkimi, więc obliczają kohomologię.
+Morfizm z kroku 1 daje morfizm dwóch krótkich
+ciągów kompleksów użytych w dowodzie
+\ref{ga:thm:scheme-mayer-vietoris},
+po stronie źródłowej po zastosowaniu $B\otimes_A-$.
+Naturalność morfizmu łączącego kohomologii
+kompleksów daje przemienność.
+Porównanie ograniczonych rezolucji
+z rezolucjami iniektywnymi na otwartych
+nie zmienia strzałek kohomologii, gdyż
+porównawcze złożenia przedłużają ten sam
+morfizm snopów.
+
+Dla $q\ge1$ otaczamy środkową strzałkę
+$\beta^q$ czterema strzałkami dla
+$V,W,V\cap W$ w pięciowyrazowym fragmencie
+ciągu Mayera--Vietorisa.
+Są one izomorfizmami z kroku 2 i indukcji.
+Argument pięciu homomorfizmów rozpisany w
+dowodzie~\ref{ga:lem:localization-scheme-cohomology}
+daje, że $\beta^q$ jest izomorfizmem.
+Dla $q=0$ porównujemy jądra różnic ograniczeń,
+identyfikowane przez izomorfizmy dla $V,W,V\cap W$.
+To kończy indukcję.
+\end{proof}
+
+\begin{twierdzenie}[Płaska zmiana bazy dla wyższych obrazów prostych]
+\label{ga:thm:higher-flat-base-change}
+Niech $f:X\to Y$ będzie quasi-zwartym i quasi-rozdzielonym
+morfizmem schematów, $g:Y'\to Y$ płaskim morfizmem
+schematów, a $\mathcal F$ quasi-koherentnym snopem
+$\mathcal O_X$-modułów.
+W kwadracie kartezjańskim
+\[
+\begin{tikzpicture}[baseline=(current bounding box.center),>=Stealth]
+\node (x1) at (0,1.5) {$X'=X\times_Y Y'$};
+\node (x) at (4,1.5) {$X$};
+\node (y1) at (0,0) {$Y'$};
+\node (y) at (4,0) {$Y$};
+\draw[->] (x1)--node[above]{$g'$}(x);
+\draw[->] (x1)--node[left]{$f'$}(y1);
+\draw[->] (x)--node[right]{$f$}(y);
+\draw[->] (y1)--node[below]{$g$}(y);
+\end{tikzpicture}
+\]
+kanoniczny morfizm porównawczy
+\[
+ g^*R^qf_*\mathcal F
+ \longrightarrow R^qf'_*g'^*\mathcal F
+\]
+jest izomorfizmem dla każdego $q\ge0$.
+\end{twierdzenie}
+\begin{proof}
+\textbf{Krok 1. Konstrukcja na poziomie snopów.}
+Dla dowolnego snopa modułów $\mathcal M$
+na $X$ istnieje morfizm
+$g^*f_*\mathcal M\to f'_*g'^*\mathcal M$
+z konstrukcji sprzężeniowej w dowodzie
+\atlasref{ALG-13::ga:thm:qc-flat-base-change}{ALG-13}.
+Sama konstrukcja, przez kojednostkę
+$f^*f_*\mathcal M\to\mathcal M$ i sprzężenie
+$f'^*\dashv f'_*$, nie wymaga quasi-koherencji
+ani płaskości. Na lokalnych sekcjach wysyła
+cofniętą sekcję na jej cofnięcie do $X'$,
+z odpowiednim działaniem współczynników.
+Stosujemy ją stopniowo do rezolucji iniektywnej
+$\mathcal F\to\mathcal I^\bullet$.
+Morfizm $g'$ jest płaski jako zmiana bazy $g$
+(\atlasref{ALG-12::ga:thm:flat-stability}{ALG-12}).
+Dokładność obrazu odwrotnego przy morfizmie płaskim
+(\atlasref{ALG-13::ga:cor:flat-pullback}{ALG-13})
+daje dokładność $g'^*\mathcal F\to g'^*\mathcal I^\bullet$.
+Przedłużamy identyczność $g'^*\mathcal F$
+do morfizmu tej rezolucji w rezolucję
+iniektywną $\mathcal J^\bullet$ na $X'$.
+Otrzymujemy morfizm kompleksów
+\[
+ g^*f_*\mathcal I^\bullet
+ \longrightarrow f'_*g'^*\mathcal I^\bullet
+ \longrightarrow f'_*\mathcal J^\bullet.
+\]
+Ponieważ $g^*$ jest dokładny, zachowuje
+jądra, obrazy i ich ilorazy.
+Kohomologia kompleksu po lewej jest więc
+$g^*R^qf_*\mathcal F$, a po prawej
+$R^qf'_*g'^*\mathcal F$.
+Dwa przedłużenia do $\mathcal J^\bullet$
+są homotopijne; addytywność $f'_*$ i naturalność
+pierwszego morfizmu dają tę samą strzałkę
+kohomologii. Porównanie różnych wyborów
+rezolucji oraz naturalność przebiegają
+jak w kroku 1 dowodu
+\ref{ga:lem:flat-cohomology-base-change}.
+Zatem skonstruowaliśmy kanoniczny morfizm.
+
+\textbf{Krok 2. Sprawdzenie lokalne.}
+Dla $y'\in Y'$ wybieramy otwarte afiniczne
+$V=\Spec A$ zawierające $g(y')$ oraz
+$V'=\Spec B$ z $y'\in V'\subseteq g^{-1}(V)$.
+Morfizm $V'\to V$ jest płaski, więc $B$ jest
+płaskim $A$-modułem z
+\atlasref{ALG-12::ga:lem:affine-flat}{ALG-12}.
+Niech $Z=f^{-1}(V)$ i $Z'=f'^{-1}(V')$.
+Własność uniwersalna produktu włóknistego
+identyfikuje $Z'$ z $Z\times_V V'$.
+Morfizm $Z\to V$ jest quasi-zwarty i quasi-rozdzielony,
+a własności te zachowują się przy zmianie bazy.
+Sprawdzimy to dla dowolnej zmiany bazy $Y'\to Y$,
+w szczególności otrzymując odpowiednie własności $f'$.
+Dla quasi-zwartości można użyć skończonego
+pokrycia przeciwobrazu afinicznego otwartego
+i afinicznych iloczynów włóknistych;
+dla quasi-rozdzieloności stosujemy to do
+diagonalnej, która zmienia się przez produkt
+włóknisty. Dokładniej dla dowolnego otwartego
+afinicznego w nowej bazie pokrywamy go
+otwartymi podstawowymi zawartymi w przeciwobrazach
+afinicznych otwartych starej bazy i wybieramy
+skończone podpokrycie. Na każdym z nich
+iloczyny włókniste elementów skończonego
+pokrycia źródła są afiniczne.
+Wynika stąd quasi-zwartość nowego morfizmu.
+Dla diagonalnej stosujemy ten sam argument,
+ponieważ diagram diagonalnych jest kartezjański.
+
+Z twierdzenia~\ref{ga:thm:higher-direct-image-qc}
+oba wyższe obrazy proste są quasi-koherentne.
+Obraz odwrotny snopa quasi-koherentnego
+również jest quasi-koherentny na mocy
+\atlasref{ALG-13::ga:thm:qc-pullback}{ALG-13}.
+Na $V'$ strona lewa odpowiada modułowi
+$B\otimes_A H^q(Z,\mathcal F|_Z)$,
+a strona prawa modułowi
+$H^q(Z',g'^*\mathcal F|_{Z'})$.
+Skonstruowana strzałka odpowiada $\beta^q$
+z lematu~\ref{ga:lem:flat-cohomology-base-change}.
+Sprawdźmy to bez założenia quasi-koherencji
+wyrazów rezolucji. Niech $\mathcal C^\bullet=
+(f_*\mathcal I^\bullet)|_V$. Istnieje naturalny
+morfizm kompleksów
+\[
+ B\otimes_A\mathcal C^\bullet(V)\longrightarrow
+ ((g|_{V'})^*\mathcal C^\bullet)(V'),
+\]
+dany przez cofnięcie sekcji i mnożenie przez $B$.
+Nie zakładamy, że jest to izomorfizm.
+Złożenie z morfizmem kompleksów z kroku 1
+jest dokładnie homomorfizmem cofającym sekcje
+rezolucji z $Z$ do $Z'$ i rozszerzającym skalary.
+Po przejściu do kohomologii i następnie do sekcji
+snopa kohomologii lewego kompleksu na $V'$
+powyższy morfizm wysyła $b\otimes[c]$ na
+$b$ razy cofnięcie klasy cyklu $[c]$.
+Ponieważ $g^*$ jest dokładny, snop kohomologii
+jest $(g^*R^qf_*\mathcal F)|_{V'}$;
+ponieważ $R^qf_*\mathcal F$ jest quasi-koherentny,
+na sekcjach ten ostatni wzór daje właśnie
+kanoniczny izomorfizm z modułem
+$B\otimes_A H^q(Z,\mathcal F|_Z)$.
+Analogicznie po stronie prawej naturalny morfizm
+kohomologii kompleksu sekcji do sekcji snopa
+kohomologii jest izomorfizmem na $V'$,
+co wynika z dowodu twierdzenia
+\ref{ga:thm:higher-direct-image-qc} (dla $a=1$).
+Zgodność tych naturalnych morfizmów z morfizmem
+kompleksów wynika z wysyłania cyklu na jego klasę
+w snopie kohomologii. Ograniczone rezolucje na
+$Z,Z'$ są wiotkie i obliczają kohomologię;
+porównanie ich z iniektywnymi nie zmienia strzałki
+kohomologii. Stąd otrzymujemy dokładnie $\beta^q$.
+Lemat daje, że homomorfizm modułów jest izomorfizmem.
+Równoważność kategorii snopów quasi-koherentnych
+i modułów na $V'$ daje izomorfizm snopów na $V'$.
+Takie otwarte $V'$ pokrywają $Y'$, więc morfizm
+jest izomorfizmem na całym $Y'$.
+\end{proof}
+
+\begin{przyklad}[Niepłaska zmiana bazy w dodatnim stopniu kohomologii]
+\label{ga:ex:nonflat-higher-base-change}
+Niech $k$ będzie ciałem, $A=k[t]$,
+$S=k[t,x,y]$, $Y=\Spec A$ oraz
+\[
+ X=D(t)\cup D(x)\cup D(y)\subseteq\Spec S.
+\]
+Morfizm $f:X\to Y$ jest ograniczeniem
+morfizmu strukturalnego $\Spec S\to\Spec A$.
+Weźmy zmianę bazy $Y'=\Spec k\to Y$
+zadaną przez $t\mapsto0$.
+Pokażemy, że
+$H^1(X,\mathcal O_X)=0$, natomiast
+$H^1(X_{k},\mathcal O_{X_k})\ne0$.
+Wobec tego wyższe obrazy proste
+nie muszą komutować z niepłaską zmianą bazy.
+
+\textbf{Krok 1. Sprawdzenie hipotez.}
+Przeciwobraz $D(a)\subseteq Y$ jest sumą
+trzech otwartych podstawowych
+$D(at),D(ax),D(ay)$ w $\Spec S$.
+Jest quasi-zwarty. Dowolny afiniczny otwarty w $Y$
+ma skończone pokrycie takimi podstawowymi otwartymi,
+więc jego przeciwobraz jest quasi-zwarty.
+Morfizm jest rozdzielony jako złożenie
+otwartego zanurzenia z morfizmem afinicznym,
+oba są rozdzielone.
+Morfizm jest również płaski:
+$S$ jest wolnym $A$-modułem z bazą $x^iy^j$
+dla $i,j\ge0$, zatem płaskim.
+Lokalizacje pierścienia $S$ pozostają płaskie
+nad $A$ przez złożenie dokładnych funktorów
+$S\otimes_A-$ i lokalizacji.
+Płaskość można więc sprawdzić na trzech
+otwartych pokrycia.
+Zmiana bazy $A\to k=A/(t)$ nie jest płaska:
+iniektywny homomorfizm $A\xrightarrow{\cdot t}A$
+po zastosowaniu $k\otimes_A-$ staje się zerowym
+homomorfizmem $k\to k$ i nie jest iniektywny.
+
+\textbf{Krok 2. Kompleks na $X$.}
+Pokrycie trzema podstawowymi otwartymi
+oraz wszystkie jego przecięcia są afiniczne.
+Snop strukturalny jest quasi-koherentny, więc z
+\ref{ga:thm:affine-cohomology-vanishing} wszystkie
+te otwarte są dla niego acykliczne. Z twierdzenia
+\ref{ga:thm:finite-acyclic-cech}
+kohomologię $\mathcal O_X$ oblicza kompleks
+\[
+ S_t\oplus S_x\oplus S_y
+ \xrightarrow{\delta^0}
+ S_{tx}\oplus S_{ty}\oplus S_{xy}
+ \xrightarrow{\delta^1} S_{txy},
+\]
+gdzie
+\[
+ \delta^0(a,b,c)=(b-a,c-a,c-b),\qquad
+ \delta^1(u,v,w)=w-v+u.
+\]
+Wszystkie lokalizacje są podpierścieniami
+pierścienia Laurenta $k[t^{\pm1},x^{\pm1},y^{\pm1}]$.
+W każdej z nich bazę nad $k$ stanowią
+jednomiany, których wykładniki przy
+nieodwróconych zmiennych są nieujemne.
+Niezależność wynika z pomnożenia skończonej
+kombinacji różnych jednomianów równej zeru przez
+potęgi zmiennych, aż wszystkie wykładniki będą
+nieujemne. Przesunięcie wektorów wykładników
+zachowuje ich różność, więc z bazy wielomianów
+wynika zerowanie wszystkich współczynników.
+Różniczki nie zmieniają wykładników.
+
+Rozkładamy kompleks na sumę prostą kompleksów
+odpowiadających wektorom wykładników
+$\mathbf a=(a_t,a_x,a_y)\in\Z^3$.
+Jeżeli $N(\mathbf a)$ jest zbiorem zmiennych
+o ujemnych wykładnikach, to odpowiedni
+jednomian występuje dokładnie na przecięciach,
+w których odwrócono wszystkie zmienne z $N(\mathbf a)$.
+W każdym stopniu kołańcuch ma skończony
+nośnik wśród jednomianów, więc kohomologia
+jest sumą prostą kohomologii tych kompleksów.
+Gdy $N(\mathbf a)=\varnothing$, mamy zwykły
+kompleks pełnego sympleksu trzech wierzchołków,
+który ma kohomologię tylko w stopniu zero
+na mocy kontrakcji z dowodu
+\ref{ga:lem:injective-cech-exact}.
+Gdy $N(\mathbf a)$ jest niepustym właściwym podzbiorem,
+wybieramy zmienną spoza $N(\mathbf a)$
+i kontrakcję przez wstawienie jej indeksu.
+Rachunek z dowodu
+\ref{ga:thm:projective-twist-cohomology}
+(krok 4, bez warunku sumy wykładników)
+daje $\delta h+h\delta=\id$ w każdym stopniu,
+więc kohomologia znika.
+Gdy wszystkie trzy wykładniki są ujemne,
+jednomian występuje tylko w ostatnim wyrazie,
+w stopniu dwa.
+Zatem
+\[
+\begin{aligned}
+ H^0(X,\mathcal O_X)&\cong S,\\
+ H^1(X,\mathcal O_X)&=0,\\
+ H^2(X,\mathcal O_X)&\cong
+ \bigoplus_{a,b,c\ge1} k[t^{-a}x^{-b}y^{-c}].
+\end{aligned}
+\]
+Każdy składnik sumy prostej oznacza jednowymiarową
+przestrzeń rozpiętą przez wskazaną klasę jednomianu,
+a nie pierścień wielomianów.
+Wyższe stopnie są zerowe, bo kompleks ma
+tylko trzy wyrazy.
+
+\textbf{Krok 3. Obliczenie włókna.}
+Po zmianie bazy $t=0$ otwarty $D(t)$
+staje się pusty: w pierścieniu $k[x,y]$
+obraz $t$ jest zerem.
+Pozostałe dwa otwarte zmieniają się na
+$D(x),D(y)$ w $\Spec k[x,y]$.
+Wobec tego $X_k$ jest przebitą płaszczyzną
+afiniczną. Z przykładu
+\ref{ga:ex:punctured-plane-full-cohomology}
+(po zamianie nazw zmiennych) mamy
+\[
+ H^1(X_k,\mathcal O_{X_k})
+ \cong\bigoplus_{b,c\ge1}k[x^{-b}y^{-c}]\ne0.
+\]
+Na przykład klasa $1/(xy)$ jest niezerowa,
+gdyż jednomian o obu ujemnych wykładnikach
+nie należy do sumy $k[x,y]_x+k[x,y]_y$.
+
+\textbf{Krok 4. Porównanie wyższych obrazów prostych.}
+Z twierdzenia~\ref{ga:thm:higher-direct-image-qc}
+nad afinicznym $Y$ mamy
+$R^1f_*\mathcal O_X=\widetilde{H^1(X,\mathcal O_X)}=0$.
+Jego cofnięcie do $\Spec k$ jest zerowe.
+Po drugiej stronie, dla morfizmu strukturalnego
+$f':X_k\to\Spec k$, twierdzenie to daje
+\[
+ R^1f'_*\mathcal O_{X_k}
+ \cong\widetilde{H^1(X_k,\mathcal O_{X_k})}\ne0.
+\]
+Żaden morfizm porównawczy od zerowego snopa
+do tego niezerowego snopa nie może być izomorfizmem.
+W szczególności płaskość $f$ nie zastępuje
+płaskości $g$ w twierdzeniu
+\ref{ga:thm:higher-flat-base-change}.
+Ten kontrprzykład dotyczy morfizmu
+quasi-zwartego i rozdzielonego, lecz niewłaściwego.
+Istotnie zamknięty podzbiór $X\cap V(x,y)$ w $X$
+ma obraz $D(t)$ w $Y$, który nie jest domknięty:
+zawiera punkt generyczny $(0)$, lecz nie zawiera
+punktu $(t)$. Morfizm $f$ nie jest więc domknięty,
+a tym bardziej nie jest właściwy.
+
+Można również zobaczyć mechanizm algebraiczny
+w kompleksie z kroku 2: mnożenie przez $t$
+na każdym jego wyrazie jest iniektywne,
+bo wszystkie wyrazy są sumami lokalizacji dziedziny.
+Po ilorazie przez $t$ pierwsza składowa
+$S_t$ oraz wszystkie składowe zawierające
+odwrócenie $t$ stają się zerowe.
+Dla pozostałych składowych mamy
+$S_x/tS_x\cong k[x,y]_x$, $S_y/tS_y\cong k[x,y]_y$
+oraz $S_{xy}/tS_{xy}\cong k[x,y]_{xy}$, ponieważ
+lokalizacja komutuje z ilorazem przez ideał $(t)$.
+Te identyfikacje zachowują ograniczenia. Pozostaje
+dokładnie kompleks pokrycia $X_k$.
+Krótki ciąg kompleksów
+$0\to C^\bullet\xrightarrow{\cdot t}C^\bullet
+\to C^\bullet/tC^\bullet\to0$
+daje fragment
+\[
+ 0\to H^1(C^\bullet/tC^\bullet)
+ \to H^2(C^\bullet)\xrightarrow{\cdot t}H^2(C^\bullet),
+\]
+ponieważ $H^1(C^\bullet)=0$.
+Jądro ostatniej strzałki jest rozpięte
+przez klasy $[t^{-1}x^{-b}y^{-c}]$ dla $b,c\ge1$:
+mnożenie przez $t$ anihiluje te klasy,
+a wszystkie pozostałe przesuwa iniektywnie
+na różne klasy bazy.
+Morfizm łączący w tym krótkim ciągu kompleksów
+możemy obliczyć na każdej klasie bazy włókna.
+Dla $b,c\ge1$ kołańcuch $x^{-b}y^{-c}$ na
+$D(x)\cap D(y)$ podnosimy do elementu
+$(0,0,x^{-b}y^{-c})$ wyrazu $C^1$.
+Jego różniczka w $C^2=S_{txy}$ jest równa
+$x^{-b}y^{-c}$, czyli $t\cdot t^{-1}x^{-b}y^{-c}$.
+Ponieważ mnożenie przez $t$ jest iniektywne,
+jedyny przeciwobraz przez nie to
+$t^{-1}x^{-b}y^{-c}$. Przy konwencji morfizmu
+łączącego polegającej na podniesieniu cyklu i
+zastosowaniu różniczki otrzymujemy zatem
+\[
+ [x^{-b}y^{-c}]\longmapsto[t^{-1}x^{-b}y^{-c}].
+\]
+Jest to bijekcja baz przestrzeni $H^1(C^\bullet/tC^\bullet)$
+i jądra mnożenia przez $t$ w $H^2(C^\bullet)$.
+To wyjaśnia pojawienie się nowej kohomologii
+w stopniu pierwszym po niepłaskiej zmianie bazy.
+\end{przyklad}
+
+\begin{przyklad}[Niepłaska zmiana bazy może nie zachowywać sekcji]
+\label{ga:ex:relative-coh-base-change-failure}
+Niech $k$ będzie ciałem, $A=k[s]$, $X=\PP^1_A$, a $p:X\to\Spec A$
+będzie morfizmem strukturalnym. Oznaczmy $U_i=D_+(T_i)$
+dla $i=0,1$ oraz $t=T_1/T_0$. Skleimy dwa trywialne snopy rzędu dwa na $U_0,U_1$
+za pomocą macierzy przejścia od bazy na $U_1$ do bazy na $U_0$:
+\[
+ T=\begin{pmatrix}t^{-2}&st^{-1}\\0&1\end{pmatrix}.
+\]
+Macierz jest odwracalna nad $A[t,t^{-1}]$, gdyż jej wyznacznikiem
+jest jednostka $t^{-2}$. Jej odwrotność ma postać
+$\left(\begin{smallmatrix}t^2&-st\\0&1\end{smallmatrix}\right)$:
+iloczyn w obu kolejnościach ma przekątną $(1,1)$, a nad przekątną
+odpowiednio $-st^{-1}+st^{-1}=0$ i $st-st=0$.
+Na pokryciu dwuelementowym wystarczy ten izomorfizm i jego odwrotność,
+aby skleić snop lokalnie wolny $\mathcal E$ rzędu dwa.
+
+Sekcja globalna ma współrzędne $(a_0,b_0)$ nad $A[t]$ oraz
+$(a_1,b_1)$ nad $A[t^{-1}]$, spełniające
+\[
+ b_0=b_1,\qquad a_0=t^{-2}a_1+st^{-1}b_1.
+\]
+Pierwsza równość wymusza $b_0=b_1=b\in A$, ponieważ jedynym wspólnym
+wykładnikiem jest zero. Druga równość, po porównaniu współczynnika
+przy $t^{-1}$, daje $sb=0$. Ponieważ $A=k[s]$ jest dziedziną,
+$b=0$. Teraz $a_0=t^{-2}a_1$ wymusza $a_0=a_1=0$ przez rozłączność
+zakresów wykładników. Zatem $H^0(X,\mathcal E)=0$.
+
+Ten sam rachunek po lokalizacji $A$ w dowolnym niezerowym elemencie
+pozostaje ważny, gdyż $s$ nadal jest niezerowym elementem dziedziny.
+W szczególności $p_*\mathcal E=0$, bo sekcje są zerowe na bazie
+podstawowych otwartych $D(a)\subseteq\Spec A$
+(dla pustego otwartego również).
+
+Homomorfizm $A\to k$, $s\mapsto0$, nie jest płaski: mnożenie
+przez $s$ jest iniektywne na $A$, natomiast po utworzeniu iloczynu
+tensorowego z $k$ staje się zerowym homomorfizmem $k\to k$.
+Na włóknie nad $s=0$ macierz $T$ staje się diagonalna. Otrzymujemy
+$\mathcal E_0\cong\mathcal O(-2)\oplus\mathcal O$, a rachunek
+z twierdzenia \ref{ga:thm:projective-twist-cohomology} daje
+$H^0(\PP^1_k,\mathcal E_0)\cong k$. Konkretnie sekcja o współrzędnych
+$(0,1)$ na obu otwartych afinicznych jest niezerowa i globalna.
+Naturalne odwzorowanie zmiany bazy dla $p_*$ ma zatem postać
+$0\to k$ i nie jest izomorfizmem. Morfizm $p$ jest rzutowy z definicji
+przestrzeni rzutowej i płaski, ponieważ na obu standardowych otwartych
+pierścienie $A[t]$ i $A[t^{-1}]$ są wolnymi $A$-modułami.
+Sam fakt, że $\mathcal E$ jest wiązką wektorową, a $p$ morfizmem
+rzutowym i płaskim, nie wystarcza do
+zgodności zerowej kohomologii z dowolną zmianą bazy.
+\end{przyklad}
+
+\section{Dualność Serre'a}
+\label{ga:sec:serre-duality}
+
+Jawne parowanie na prostej rzutowej oraz dualność
+dla krzywych omówiono w
+\atlasref{ALG-04::tw:serre-p1-explicit}{ALG-04}.
+Uogólnimy najpierw rachunek na snopy skręcone
+na przestrzeni rzutowej dowolnego wymiaru.
+Na końcu sformułujemy ogólną dualność,
+z zaznaczeniem zakresu twierdzeń cytowanych.
+
+\begin{definicja}[Snop kanoniczny]
+\label{ga:def:canonical-sheaf}
+Niech $X$ będzie gładkim schematem nad ciałem $k$,
+o stałym wymiarze względnym $n$.
+Snopem kanonicznym nazywamy
+\[
+ \omega_X=\bigwedge\nolimits^n_{\mathcal O_X}
+                \Omega^1_{X/k},
+\]
+gdzie $\Omega^1_{X/k}$ jest snopem różniczek
+Kählera, otrzymanym przez sklejanie snopów
+modułów $\Omega^1_{A/k}$ na otwartych $\Spec A$.
+Dla $n=0$ przyjmujemy $\omega_X=\mathcal O_X$.
+\end{definicja}
+
+\textbf{Uzasadnienie konstrukcji i odwracalności.}
+Własność uniwersalną różniczek i ich prezentację
+dla ilorazów pierścieni wielomianowych omówiono w
+\atlasref{ALG-04::sec:differentials}{ALG-04}.
+Dla dowolnego $A$ i $h\in A$ derywacja $d$
+przedłuża się do lokalizacji wzorem
+\[
+ d(a/h^m)=h^{-m}\,\mathrm da
+             -ma h^{-m-1}\,\mathrm dh.
+\]
+Istotnie reguła Leibniza wymusza
+$\mathrm d(h^{-1})=-h^{-2}\mathrm dh$.
+Wzór jest dobrze określony również dla dzielników
+zera: równość ułamków oznacza
+$h^N(h^\ell a-h^m b)=0$ dla pewnego $N$,
+a po zróżniczkowaniu tej równości i przejściu
+do lokalizacji składnik zawierający
+$h^\ell a-h^m b$ znika. Po podzieleniu
+przez jednostkę $h^N$ pozostaje równość
+różniczek obu ułamków. Reguła Leibniza
+i addytywność wynikają z tego wzoru.
+Każda derywacja $A_h$ w $A_h$-moduł
+jest zatem jednoznacznie wyznaczona przez
+ograniczenie do $A$, a każda derywacja $A$
+w taki moduł ma wskazane przedłużenie.
+Własność uniwersalna daje
+$\Omega^1_{A_h/k}\cong(\Omega^1_{A/k})_h$.
+Identyfikacje są zgodne z dalszymi lokalizacjami
+przez jednoznaczność przedłużeń. Na przecięciach
+afinicznych otwartych można je sprawdzić lokalnie
+na wspólnych otwartych afinicznych, korzystając
+z tego samego lokalnego opisu uniwersalnej derywacji.
+Daje to snop różniczek.
+
+Na standardowo gładkim otwartym z
+\atlasref{ALG-12::ga:def:smooth-standard}{ALG-12}
+mamy prezentację
+$A=(k[z_1,\ldots,z_N]/(F_1,\ldots,F_r))_h$
+o względnym wymiarze $N-r=n$.
+Na mocy \atlasref{ALG-04::st:kahler}{ALG-04}
+i powyższego rachunku lokalizacji moduł różniczek
+ma prezentację
+\[
+ A^r\xrightarrow{J^{\mathsf T}}A^N
+   \longrightarrow\Omega^1_{A/k}\to0,
+ \qquad J_{ij}=\partial F_i/\partial z_j.
+\]
+Po permutacji zmiennych pierwszy blok $r$ kolumn
+$J$ ma odwracalny wyznacznik. Piszemy
+$J^{\mathsf T}=\binom{C}{D}$,
+gdzie $C$ jest odwracalną macierzą $r\times r$.
+Homomorfizm $A^r\oplus A^{N-r}\to A^{N-r}$
+dany wzorem $(u,v)\mapsto v-DC^{-1}u$
+jest surjektywny (bierzemy $u=0$),
+a jego jądro składa się dokładnie z par
+$(Cw,Dw)$, gdyż $w=C^{-1}u$.
+Wobec tego kojądro $J^{\mathsf T}$ jest wolne
+rzędu $N-r=n$. Dla $r=0$ prezentacja od razu
+daje wolny moduł rzędu $N$.
+Takie otwarte pokrywają $X$, więc snop różniczek
+jest lokalnie wolny rzędu $n$, a jego najwyższa
+potęga zewnętrzna jest lokalnie wolna rzędu jeden.
+Tym samym $\omega_X$ jest odwracalny.
+
+\begin{stwierdzenie}[Snop kanoniczny przestrzeni rzutowej]
+\label{ga:st:projective-canonical-sheaf}
+Dla $X=\PP^n_k$ nad dowolnym ciałem $k$
+i $n\ge0$ całkowitego mamy izomorfizm
+\[
+ \omega_X\cong\mathcal O_X(-n-1).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla $n=0$ oba snopy są wolne rzędu jeden
+na $\Spec k$. Niech więc $n\ge1$.
+Na standardowym otwartym $U_i=D_+(T_i)$
+współrzędne $u_j=T_j/T_i$ dla $j\ne i$
+są algebraicznie niezależne i generują
+pierścień $k[u_j:j\ne i]$.
+Moduł różniczek tego pierścienia jest wolny
+z bazą $\mathrm du_j$: każda derywacja jest
+wyznaczona przez wartości na generatorach,
+a dowolny wybór tych wartości przedłuża się
+na wielomiany przez formalne różniczkowanie
+i regułę Leibniza. To sprawdza własność
+uniwersalną modułu różniczek.
+Na lokalizacjach stosujemy dodatkowo wzór
+$\mathrm d(a^{-1})=-a^{-2}\mathrm da$,
+wynikający z różniczkowania $aa^{-1}=1$.
+W szczególności na $U_i$ snop kanoniczny ma
+generator
+\[
+ \eta_i=(-1)^i\,
+ \mathrm du_0\wedge\cdots\wedge
+ \widehat{\mathrm du_i}\wedge\cdots\wedge\mathrm du_n.
+\]
+Indeksy w iloczynie zewnętrznym są w kolejności rosnącej.
+
+Obliczymy przejścia przy pomocy pierścienia
+$S=k[T_0,\ldots,T_n]$.
+W module $\bigwedge^n_S\Omega^1_{S/k}$ połóżmy
+\[
+ \Theta=\sum_{a=0}^n(-1)^a T_a\,
+ \mathrm dT_0\wedge\cdots\wedge
+ \widehat{\mathrm dT_a}\wedge\cdots\wedge\mathrm dT_n.
+\]
+Na lokalizacji $S_{T_i}$ możemy używać
+zmiennych $T_i,T_i^{-1},u_j$ ($j\ne i$).
+Podstawienie $T_j=T_i u_j$ i jego odwrotność
+$u_j=T_j/T_i$ dają izomorfizm
+$S_{T_i}\cong k[T_i^{\pm1},u_j:j\ne i]$.
+W tym pierścieniu
+\[
+ \Theta=T_i^{n+1}\eta_i.
+\]
+Aby uzasadnić tę równość, niech
+$E$ będzie derywacją $S_{T_i}$ zadaną przez
+$E(T_j)=T_j$ dla wszystkich $j$.
+Reguła ilorazu daje $E(u_j)=0$.
+Dla formy $\alpha_0\wedge\cdots\wedge\alpha_n$
+operacja wstawienia $E$ jest naprzemienną sumą
+$\sum_a(-1)^a\alpha_a(E)\,
+ \alpha_0\wedge\cdots\widehat{\alpha_a}\cdots\wedge\alpha_n$;
+jest dobrze określona przez wieloliniowość
+i naprzemienność.
+Wstawienie $E$ do $\mathrm dT_0\wedge\cdots\wedge\mathrm dT_n$
+daje dokładnie $\Theta$.
+Ponieważ $\mathrm dT_j=u_j\mathrm dT_i+T_i\mathrm du_j$
+dla $j\ne i$, w iloczynie zewnętrznym każdy
+składnik wybierający $\mathrm dT_i$ dwukrotnie znika.
+Pozostaje
+\[
+ \mathrm dT_0\wedge\cdots\wedge\mathrm dT_n
+ =(-1)^iT_i^n\,\mathrm dT_i\wedge
+ \bigwedge_{j\ne i}\mathrm du_j.
+\]
+Po wstawieniu $E$ jedyny niezerowy składnik
+pochodzi od $\mathrm dT_i(E)=T_i$.
+Dostajemy właśnie $T_i^{n+1}\eta_i$.
+Na lokalizacji $S_{T_iT_j}$ obie formuły
+dla $\Theta$ są zgodne, zatem
+\[
+ \eta_j=(T_i/T_j)^{n+1}\eta_i.
+\]
+Równość jest także równością różniczek na
+$U_i\cap U_j$: pierścień sekcji strukturalnych na tym
+przecięciu to
+$k[u_\ell:\ell\ne i]_{u_j}$, a dołączenie
+odwracalnej zmiennej $T_i$ daje $S_{T_iT_j}$.
+Moduł różniczek pierścienia sekcji na przecięciu, wolny
+z bazą $\mathrm du_\ell$, zanurza się po
+tym dołączeniu w moduł różniczek
+$S_{T_iT_j}$, gdzie te elementy wraz z
+$\mathrm dT_i$ tworzą bazę.
+W szczególności równość form najwyższego
+stopnia można sprawdzić w większym pierścieniu.
+
+Generatory $\mathcal O(-n-1)$ z lematu
+\ref{ga:lem:projective-twist-charts}
+mają te same przejścia:
+$T_j^{-n-1}=(T_i/T_j)^{n+1}T_i^{-n-1}$.
+Lokalne izomorfizmy $T_i^{-n-1}\mapsto\eta_i$
+komutują więc z przejściami i sklejają się
+do izomorfizmu snopów.
+\end{proof}
+
+\begin{definicja}[Funkcjonał śladu w rachunku jednorodnym]
+\label{ga:def:projective-coefficient-trace}
+Niech $R$ będzie pierścieniem przemiennym z jedynką,
+$X=\PP^n_R$, $n\ge1$.
+W ustalonych uporządkowanych współrzędnych
+$T_0,\ldots,T_n$, za pomocą kanonicznego porównania
+z twierdzenia~\ref{ga:thm:finite-acyclic-cech}, definiujemy
+\[
+ \operatorname{tr}_{T}:
+ H^n(X,\mathcal O(-n-1))\to R
+\]
+jako współczynnik przy
+$T_0^{-1}\cdots T_n^{-1}$ w reprezentancie
+Čecha na przecięciu wszystkich standardowych otwartych.
+\end{definicja}
+Jest to dobrze określony izomorfizm:
+z twierdzenia~\ref{ga:thm:projective-twist-cohomology}
+jedyny wektor wykładników ujemnych
+o sumie $-n-1$ to $(-1,\ldots,-1)$.
+Każdy brzeg jest sumą sekcji z przecięć,
+na których przynajmniej jedna zmienna
+nie jest odwrócona, a więc nie ma współczynnika
+przy tym jednomianie. Wskazana klasa generuje
+cały moduł i ma obraz $1$.
+Jest to jawna normalizacja w wybranych współrzędnych;
+nie dowodzimy tu jej zgodności z normalizacją
+śladu w ogólnej teorii dualności.
+
+\begin{twierdzenie}[Jawne parowanie dualności dla snopów skręconych]
+\label{ga:thm:projective-twist-duality}
+Niech $X=\PP^n_R$ dla $n\ge1$, gdzie $R$
+jest pierścieniem przemiennym z jedynką,
+a $m\in\Z$. Istnieje doskonałe parowanie
+$R$-liniowe
+\[
+ H^0(X,\mathcal O(m))\times
+ H^n(X,\mathcal O(-m-n-1))\longrightarrow R,
+ \qquad (s,c)\longmapsto\operatorname{tr}_T(sc).
+\]
+Doskonałość oznacza, że indukowane homomorfizmy
+każdego modułu do modułu homomorfizmów
+z drugiego do $R$ są izomorfizmami.
+W szczególności
+\[
+ H^q(X,\mathcal O(m))
+ \cong\operatorname{Hom}_R
+ \bigl(H^{n-q}(X,\mathcal O(-m-n-1)),R\bigr)
+ \qquad(0\le q\le n).
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $m<0$, oba moduły w pierwszym
+parowaniu są zerowe: $S_m=0$, a $n+1$
+dodatnich liczb nie może mieć sumy
+$m+n+1<n+1$.
+Parowanie jest wtedy doskonałe.
+Jeżeli $R=0$, wszystkie moduły są zerowe i teza
+zachodzi. Dla $R\ne0$ w krokach 1 i 2 rozpatrujemy przypadek $m\ge0$;
+krok 3 dotyczy wszystkich $m\in\Z$.
+
+\textbf{Krok 1. Dobre określenie.}
+Globalna sekcja $s$ jest jednorodnym
+wielomianem stopnia $m$.
+Mnożenie przez $s$ jest morfizmem
+$\mathcal O(-m-n-1)\to\mathcal O(-n-1)$:
+na każdym standardowym otwartym jest mnożeniem
+przez funkcję regularną w odpowiednich
+trywializacjach, a opisy komutują
+z ograniczeniami.
+W kompleksie Čecha mnożenie stopniowe
+komutuje z różniczką, ponieważ ograniczenie
+$s$ do przecięcia jest niezależne od wybranej trywializacji.
+W szczególności jeżeli $c$ zmienimy
+o brzeg $\delta b$, to $sc$ zmienia się
+o brzeg $\delta(sb)$.
+Funkcjonał $\operatorname{tr}_T$ jest
+dobrze określony na kohomologii, więc
+wynik nie zależy od reprezentanta $c$.
+Addytywność i $R$-liniowość w obu
+argumentach wynikają z mnożenia sekcji.
+
+\textbf{Krok 2. Bazy i macierz parowania.}
+Z twierdzenia~\ref{ga:thm:projective-twist-cohomology}
+bazę pierwszego modułu tworzą
+$T^{\mathbf a}=T_0^{a_0}\cdots T_n^{a_n}$,
+gdzie $a_i\ge0$ i $\sum_i a_i=m$.
+Bazę drugiego modułu tworzą klasy
+$[T^{-\mathbf b}]$ z $b_i\ge1$
+i $\sum_i b_i=m+n+1$.
+Iloczyn jest klasą $[T^{\mathbf a-\mathbf b}]$.
+Współczynnik wyróżnionego jednomianu
+$T_0^{-1}\cdots T_n^{-1}$ jest równy
+$1$, jeśli $b_i=a_i+1$ dla wszystkich $i$,
+i $0$ w przeciwnym przypadku.
+Zatem
+\[
+ \operatorname{tr}_T(T^{\mathbf a}[T^{-\mathbf b}])
+ =
+ \begin{cases}
+  1,&\mathbf b=\mathbf a+(1,\ldots,1),\\
+  0,&\text{w przeciwnym przypadku}.
+ \end{cases}
+\]
+Przyporządkowanie $\mathbf a\mapsto
+\mathbf a+(1,\ldots,1)$ jest bijekcją
+zbiorów indeksujących bazy, ponieważ
+jego odwrotność odejmuje jedynkę
+od każdej współrzędnej.
+Zbiory są skończone.
+Po uporządkowaniu drugiej bazy według
+tej bijekcji macierz parowania jest
+macierzą jednostkową.
+Każdy homomorfizm z wolnego modułu
+o skończonej bazie do $R$ jest wyznaczony
+przez dowolne wartości na bazie.
+Dlatego macierz jednostkowa daje
+oba żądane izomorfizmy, również nad
+pierścieniem z dzielnikami zera.
+
+\textbf{Krok 3. Pozostałe stopnie.}
+Dla dowolnego $m\in\Z$ i $q=n$ stosujemy udowodnione
+już pierwsze parowanie, zastępując $m$ przez $-m-n-1$.
+Otrzymujemy dualność po zamianie obu
+argumentów, gdyż $-(-m-n-1)-n-1=m$.
+Dla $0<q<n$ oba moduły są zerowe
+na mocy rachunku snopów skręconych.
+To dowodzi wszystkich izomorfizmów z tezy.
+\end{proof}
+
+\begin{wniosek}[Skończone sumy snopów skręconych]
+\label{ga:cor:split-bundle-duality}
+Niech $X=\PP^n_k$ dla $n\ge1$ i dowolnego ciała $k$,
+$r\ge0$ będzie liczbą całkowitą, $m_1,\ldots,m_r\in\Z$,
+a $\mathcal E=\bigoplus_{j=1}^r\mathcal O_X(m_j)$.
+Wówczas dla $0\le q\le n$ mamy izomorfizmy
+\[
+ H^q(X,\mathcal E)^\vee
+ \cong H^{n-q}(X,\mathcal E^\vee\otimes\omega_X),
+\]
+gdzie dla przestrzeni wektorowej $V$ oznaczamy
+$V^\vee=\operatorname{Hom}_k(V,k)$,
+a dla snopa $\mathcal E^\vee=
+\mathcal Hom_{\mathcal O_X}(\mathcal E,\mathcal O_X)$.
+\end{wniosek}
+\begin{proof}
+Z rachunku lokalnie wolnych snopów w
+\atlasref{ALG-13::ga:st:locally-free-operations}{ALG-13}
+oraz przejść dla skręceń mamy
+$\mathcal E^\vee\cong
+\bigoplus_{j=1}^r\mathcal O_X(-m_j)$.
+Po zastosowaniu funktora $-\otimes_{\mathcal O_X}\omega_X$ ze
+stwierdzenia~\ref{ga:st:projective-canonical-sheaf}
+otrzymujemy sumę snopów
+$\mathcal O_X(-m_j-n-1)$.
+Kohomologia zachowuje skończone sumy:
+można użyć kompleksu standardowego pokrycia,
+którego wyrazy i różniczki rozkładają się
+na odpowiednie skończone sumy.
+Jądra, obrazy i ich ilorazy rozkładają się
+współrzędna po współrzędnej.
+Dla każdej pary składników stosujemy
+twierdzenie~\ref{ga:thm:projective-twist-duality}.
+Skończona suma izomorfizmów daje izomorfizm;
+przestrzeń dualna do skończonej sumy prostej
+jest kanonicznie izomorficzna z sumą prostą
+przestrzeni dualnych. W stopniach
+$0,n$ parowanie jest sumą parowań
+składowych, zgodnie z ewaluacją
+$\mathcal E^\vee\otimes\mathcal E\to\mathcal O_X$.
+\end{proof}
+
+\begin{przyklad}[Parowanie na płaszczyźnie rzutowej i jego naturalność]
+\label{ga:ex:p2-serre-pairing}
+Niech $k$ będzie dowolnym ciałem i $X=\PP^2_k$.
+W przykładzie~\ref{ga:ex:p2-twist-cohomology}
+wyznaczyliśmy trzy generatory
+$H^2(X,\mathcal O(-4))$:
+\[
+ c_0=[T_0^{-2}T_1^{-1}T_2^{-1}],\quad
+ c_1=[T_0^{-1}T_1^{-2}T_2^{-1}],\quad
+ c_2=[T_0^{-1}T_1^{-1}T_2^{-2}].
+\]
+Mamy $\omega_X\cong\mathcal O(-3)$,
+więc skręcenie komplementarne do $-4$ wynosi $1$.
+
+\textbf{Krok 1. Macierz parowania.}
+Bazą $H^0(X,\mathcal O(1))$ są
+$T_0,T_1,T_2$.
+Dla $i=j$ iloczyn $T_i c_j$ jest klasą
+$[T_0^{-1}T_1^{-1}T_2^{-1}]$, której
+ślad jest równy $1$.
+Dla $i\ne j$ wykładnik przy $T_i$
+w iloczynie jest zerowy, a przy $T_j$ równy $-2$.
+Jednomian można zatem zapisać już na
+przecięciu dwóch otwartych pomijającym $U_i$.
+W kompleksie Čecha ma on obraz równy sobie
+z dokładnością do znaku $(-1)^i$.
+Po pomnożeniu przedstawiciela przez ten znak
+otrzymujemy jego klasę jako brzeg.
+W szczególności ślad jest zerowy.
+Macierz $(\operatorname{tr}_T(T_i c_j))_{i,j=0}^2$
+ma zatem postać
+\[
+ \begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}.
+\]
+Jej wyznacznik to $1$, również w charakterystyce dwa,
+co potwierdza doskonałość parowania.
+Dla $c=a_0c_0+a_1c_1+a_2c_2$
+parowania z $T_i$ dają dokładnie $a_i$.
+
+\textbf{Krok 2. Porównanie morfizmów.}
+Niech $\mu:\mathcal O(-4)\to\mathcal O(-3)$
+będzie mnożeniem przez $T_0$.
+Morfizm $H^2(\mu)$ wysyła $c_0$ na generator
+$d=[T_0^{-1}T_1^{-1}T_2^{-1}]$,
+a $c_1,c_2$ na zero, jak obliczono
+w przykładzie~\ref{ga:ex:p2-twist-cohomology}.
+Morfizm komplementarny otrzymujemy przez
+dualizację snopów i zastosowanie funktora
+$-\otimes_{\mathcal O_X}\omega_X$: jest to mnożenie przez $T_0$
+z $\mathcal O(0)$ do $\mathcal O(1)$.
+Istotnie, w lokalnych trywializacjach dualizacja
+morfizmu mnożenia przez funkcję daje mnożenie
+przez tę samą funkcję: dla funkcjonału $\lambda$
+na module rzędu jeden mamy $(\lambda\circ\mu)(v)
+=\lambda(\mu(v))$. Po uwzględnieniu skręceń
+otrzymujemy właśnie morfizm z $\mathcal O(0)$ do
+$\mathcal O(1)$. Na sekcjach globalnych wysyła
+$1$ na $T_0$.
+Dla $c=a_0c_0+a_1c_1+a_2c_2$
+oraz $\lambda\in k$ mamy
+\[
+ \operatorname{tr}_T(\lambda H^2(\mu)(c))
+ =\lambda a_0
+ =\operatorname{tr}_T((\lambda T_0)c).
+\]
+Macierz pierwszego homomorfizmu w podanych
+bazach to $(1,0,0)$, a drugiego to jej
+transpozycja. Widzimy wprost, jak
+dualność odwraca kierunek morfizmu.
+\end{przyklad}
+
+\begin{lemat}[Parowania a homomorfizmy łączące]
+\label{ga:lem:serre-duality-connecting}
+Niech $P=\PP^n_k$, gdzie $k$ jest ciałem, $n\ge1$,
+$(U_i)_{i=0}^n$ jest standardowym uporządkowanym pokryciem,
+a ślad $H^n(P,\omega_P)\to k$ otrzymujemy z izomorfizmu
+snopa kanonicznego ze stwierdzenia~\ref{ga:st:projective-canonical-sheaf}
+i funkcjonału z definicji~\ref{ga:def:projective-coefficient-trace}.
+Niech $0\to\mathcal K\xrightarrow{i}\mathcal L\xrightarrow{p}
+\mathcal E\to0$ będzie krótkim ciągiem dokładnym snopów lokalnie
+wolnych skończonego rzędu na $P$. Dla takiego snopa $\mathcal G$
+oznaczmy $D\mathcal G=\mathcal G^\vee\otimes\omega_P$, gdzie
+$\mathcal G^\vee=\mathcal Hom_{\mathcal O_P}(\mathcal G,\mathcal O_P)$
+jest snopem dualnym.
+Ciąg $0\to D\mathcal E\xrightarrow{D p}D\mathcal L
+\xrightarrow{D i}D\mathcal K\to0$ jest dokładny. Parowania
+\[
+ B^q_{\mathcal G}:H^q(P,\mathcal G)\times
+ H^{n-q}(P,D\mathcal G)\to k
+\]
+dane przez iloczyn kohomologiczny, ewaluację i ślad są naturalne.
+Dla homomorfizmów łączących $\partial:H^q(P,\mathcal E)\to
+H^{q+1}(P,\mathcal K)$ i $\partial':H^{n-q-1}(P,D\mathcal K)
+\to H^{n-q}(P,D\mathcal E)$ zachodzi, gdy $0\leq q<n$,
+\[
+ B^{q+1}_{\mathcal K}(\partial a,b)
+   =(-1)^{q+1}B^q_{\mathcal E}(a,\partial'b).
+\]
+\end{lemat}
+\begin{proof}
+\textbf{Krok 1. Dokładność ciągu dualnego.}
+Lokalnie $\mathcal E$ jest wolny, a każdą sekcję lokalnej bazy
+można podnieść przez epimorfizm $p$ po zmniejszeniu otoczenia.
+Baza jest skończona, więc jedno wspólne otoczenie wystarcza.
+Podniesienia wyznaczają lokalny prawy odwrotny homomorfizm do $p$.
+Krótki ciąg jest lokalnie rozszczepiony. Zastosowanie funktora
+$D$ daje na takim otoczeniu rozszczepiony krótki ciąg w przeciwnym
+kierunku. Dokładność można sprawdzać na źdźbłach, więc otrzymujemy
+wskazany globalny ciąg dokładny.
+
+\textbf{Krok 2. Iloczyn na kompleksach.}
+Niech $C^a(\mathcal G)$ oznacza kompleks Čecha pokrycia
+$(U_i)$; wszystkie jego przecięcia są afiniczne. Dla
+$c\in C^a(\mathcal G)$ i $d\in C^b(D\mathcal G)$ definiujemy
+$(c\smile d)_{i_0\ldots i_{a+b}}$ jako wartość ewaluacji
+pary $c_{i_0\ldots i_a},d_{i_a\ldots i_{a+b}}$ po ograniczeniu
+obu sekcji do wspólnego przecięcia. Wynik należy do
+$C^{a+b}(\omega_P)$ (dla $a+b>n$ jest zerowy).
+Różniczka spełnia regułę
+\[
+ \delta(c\smile d)=(\delta c)\smile d+(-1)^a c\smile(\delta d).
+\]
+Aby sprawdzić znaki, rozpatrujemy uporządkowany ciąg
+$i_0,\ldots,i_{a+b+1}$. W pierwszej sumie po prawej usunięcia
+indeksów $i_0,\ldots,i_a$ dają pierwsze $a+1$ składników
+różniczki lewej strony. W drugiej sumie usunięcia indeksów
+$i_{a+1},\ldots,i_{a+b+1}$ dają pozostałe składniki z ich
+znakami $(-1)^j$. Dwa dodatkowe składniki, odpowiadające
+usunięciu $i_{a+1}$ w pierwszej sumie i $i_a$ w drugiej,
+mają ten sam iloczyn po ograniczeniu oraz znaki
+$(-1)^{a+1}$ i $(-1)^a$, zatem znoszą się. Reguła pokazuje,
+że iloczyn kocykli jest kocyklem, a zamiana jednego z kocykli
+na różniący się o brzeg nie zmienia klasy iloczynu.
+Dlatego ślad klasy w stopniu $n$ określa parowanie na kohomologii.
+Dla morfizmu $u:\mathcal G\to\mathcal G'$ ewaluacja spełnia
+$(D u)(\lambda)(s)=\lambda(u(s))$, zatem
+$B_{\mathcal G'}^q(H^q(u)a,b)=B_{\mathcal G}^q(a,H^{n-q}(D u)b)$.
+
+\textbf{Krok 3. Zgodność z homomorfizmami łączącymi.}
+Niech $a$ i $b$ będą reprezentowane przez kocykle odpowiednio
+w $C^q(\mathcal E)$ i $C^{n-q-1}(D\mathcal K)$.
+Na każdym przecięciu afinicznym dokładność sekcji globalnych
+snopów quasi-koherentnych (\atlasref{ALG-13::ga:thm:qc-exact}{ALG-13})
+pozwala podnieść je do kołańcuchów $\widetilde a$ i
+$\widetilde b$ w kompleksach $\mathcal L$ i $D\mathcal L$.
+Zatem $\delta\widetilde a$ pochodzi od kocyklu w kompleksie
+$\mathcal K$, a $\delta\widetilde b$ od kocyklu w kompleksie
+$D\mathcal E$. Reprezentują one odpowiednio $\partial a$ i
+$\partial'b$ przy konwencji homomorfizmu łączącego przez
+różniczkowanie podniesienia. Reguła z kroku 2 zastosowana
+do $\widetilde a\smile\widetilde b$ daje brzeg, którego
+klasa w $H^n(P,\omega_P)$ jest zerowa. Ewaluacja pierwszego
+składnika zależy tylko od ograniczenia $\widetilde b$ do
+$\mathcal K$, czyli od $b$, a drugiego tylko od obrazu
+$\widetilde a$ w $\mathcal E$, czyli od $a$. Po zastosowaniu
+śladu otrzymujemy
+$B^{q+1}_{\mathcal K}(\partial a,b)+(-1)^q
+ B^q_{\mathcal E}(a,\partial'b)=0$. Stąd teza.
+\end{proof}
+
+\begin{twierdzenie}[Dualność Serre'a dla snopów lokalnie wolnych na przestrzeni rzutowej]
+\label{ga:thm:serre-duality-projective-space}
+Niech $k$ będzie ciałem, $P=\PP_k^n$, $n\geq0$ liczbą całkowitą,
+i niech $\mathcal E$ będzie snopem
+lokalnie wolnym skończonego rzędu na $P$. Dla każdego $0\leq q\leq n$
+parowanie $B^q_{\mathcal E}$ z poprzedniego lematu (dla $n\geq1$,
+a dla $n=0$ zwykła ewaluacja) jest doskonałe,
+a więc daje naturalny izomorfizm
+\[
+ H^q(P,\mathcal E)\cong H^{n-q}(P,\mathcal E^\vee\otimes\omega_P)^\vee.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla $n=0$ mamy $P=\Spec k$, $\omega_P=\mathcal O_P$ i wybieramy
+ślad będący identycznością $k\to k$. Parowanie $B^0_{\mathcal E}$
+oznacza wtedy zwykłą ewaluację skończenie wymiarowej przestrzeni
+wektorowej $\Gamma(P,\mathcal E)$ i jej przestrzeni dualnej;
+jest doskonałe, co sprawdzamy w bazie i bazie dualnej.
+Załóżmy $n\geq1$.
+
+\textbf{Krok 1. Dwie naturalne rodziny funktorów.}
+Dla każdego snopa lokalnie wolnego $\mathcal G$ oznaczmy
+$A^q(\mathcal G)=H^q(P,\mathcal G)$ i
+$B^q(\mathcal G)=H^{n-q}(P,D\mathcal G)^\vee$.
+Przyjmujemy obie rodziny za zerowe poza przedziałem $[0,n]$,
+co jest zgodne z rachunkiem kohomologii pokrycia afinicznego.
+Przestrzenie są skończenie wymiarowe na mocy twierdzenia
+\ref{ga:thm:serre-projective}.
+Parowanie wyznacza homomorfizm $\Phi^q_{\mathcal G}:A^q(\mathcal G)
+\to B^q(\mathcal G)$. Dla ciągu dokładnego z poprzedniego lematu
+obie rodziny dają długie ciągi dokładne w tym samym kierunku:
+dla $B$ najpierw bierzemy ciąg dla snopów dualnych, a następnie
+jego przestrzenie dualne. Dualizacja ciągu przestrzeni wektorowych
+jest dokładna, ponieważ każdą krótką sekwencję można rozszczepić
+przez wybór bazy. Mnożymy homomorfizm łączący w ciągu $B$
+wychodzący z $B^q(\mathcal E)$ przez $(-1)^{q+1}$.
+Nie zmienia to jego jądra ani obrazu. Dzięki poprzedniemu lematowi
+porównanie przez $\Phi$ komutuje z każdą strzałką ciągu.
+Dla $\mathcal L$ będącego skończoną sumą snopów $\mathcal O_P(d)$
+wszystkie $\Phi^q_{\mathcal L}$ są izomorfizmami: skończona suma
+komutuje z kohomologią kompleksów, a ewaluacja jest sumą ewaluacji
+odpowiadających sobie czynników. Stosujemy twierdzenie
+\ref{ga:thm:projective-twist-duality} do każdego składnika.
+
+\textbf{Krok 2. Surjekcje z sum skręceń.}
+Dla dowolnego $\mathcal E$ twierdzenie
+\ref{ga:thm:serre-generation} daje epimorfizm
+$\mathcal L=\bigoplus_j\mathcal O_P(-m_j)\to\mathcal E$.
+Jego jądro $\mathcal K$ jest lokalnie wolne skończonego rzędu:
+na otwartym afinicznym, gdzie $\mathcal L$ i $\mathcal E$ są wolne,
+epimorfizm odpowiada surjektywnej macierzy nad pierścieniem $R$.
+W każdym punkcie macierz po przejściu do ciała reszt ma pełny
+rząd równy liczbie wierszy (surjekcja pozostaje surjekcją po
+iloczynie tensorowym z ciałem reszt). Pewien minor tego rozmiaru
+jest więc odwracalny na mniejszym podstawowym otwartym.
+Po permutacji kolumn macierz ma postać $(M\ N)$, gdzie $M$ jest
+odwracalna. Jądro składa się dokładnie z wektorów
+$(-M^{-1}Nv,v)$, gdzie $v$ jest dowolny w wolnym module
+pozostałych współrzędnych. Jest więc wolne skończonego rzędu.
+Gdy liczba wierszy jest zerowa, jądro jest całą dziedziną.
+Takie otwarte pokrywają $P$.
+
+\textbf{Krok 3. Indukcja zstępująca i surjektywność.}
+Udowodnimy, że w każdym stopniu $q$ odwzorowania $\Phi^q$
+są izomorfizmami dla wszystkich snopów lokalnie wolnych
+skończonego rzędu. W stopniu $n+1$ obie strony są zerowe.
+Załóżmy, że w stopniu $q+1$ teza została już udowodniona
+dla wszystkich takich snopów. Ustalmy $\mathcal E$ i krótki
+ciąg $0\to\mathcal K\to\mathcal L\to\mathcal E\to0$ z kroku 2.
+Niech $b\in B^q(\mathcal E)$. Jego obraz $b_1$ przez homomorfizm
+łączący należy do $B^{q+1}(\mathcal K)$ i ma zerowy obraz
+w $B^{q+1}(\mathcal L)$. Z założenia indukcyjnego istnieje
+$a_1\in A^{q+1}(\mathcal K)$ z $\Phi(a_1)=b_1$.
+Obraz $a_1$ w $A^{q+1}(\mathcal L)$ jest zerowy, ponieważ
+jego obraz przez iniektywne $\Phi^{q+1}_{\mathcal L}$ jest
+zerowy. Z dokładności $a_1=\partial a$ dla pewnego
+$a\in A^q(\mathcal E)$. Przemienność daje, że $b-\Phi(a)$
+należy do jądra homomorfizmu łączącego w ciągu $B$.
+Jest więc obrazem pewnego $c\in B^q(\mathcal L)$.
+Ponieważ $\Phi^q_{\mathcal L}$ jest izomorfizmem, wybieramy
+$\widetilde c\in A^q(\mathcal L)$ o obrazie $c$.
+Jeżeli $a_0$ oznacza obraz $\widetilde c$ w $A^q(\mathcal E)$,
+to $\Phi(a+a_0)=b$. Dowiedliśmy surjektywności w stopniu $q$
+dla \emph{wszystkich} rozpatrywanych snopów, bez zakładania
+iniektywności w tym stopniu.
+
+\textbf{Krok 4. Iniektywność w tym samym stopniu.}
+Niech $a\in A^q(\mathcal E)$ i $\Phi(a)=0$. Z przemienności
+$\Phi^{q+1}_{\mathcal K}(\partial a)=0$, więc $\partial a=0$
+na mocy założenia indukcyjnego. Istnieje $c\in A^q(\mathcal L)$
+o obrazie $a$. Element $\Phi(c)$ ma zerowy obraz
+w $B^q(\mathcal E)$; z dokładności pochodzi z pewnego
+$b_0\in B^q(\mathcal K)$. Surjektywność udowodniona w kroku 3
+stosuje się także do $\mathcal K$, zatem $b_0=\Phi(k_0)$
+dla $k_0\in A^q(\mathcal K)$. Odejmujemy od $c$ obraz $k_0$.
+Otrzymujemy element o zerowym obrazie przez $\Phi^q_{\mathcal L}$,
+a ten homomorfizm jest iniektywny. Zatem $c$ jest obrazem
+$k_0$, skąd $a=0$. Indukcja jest zakończona: schodząc od $n$
+do zera otrzymujemy wszystkie izomorfizmy. Ich naturalność
+wynika z ewaluacji w poprzednim lemacie.
+\end{proof}
+
+\begin{twierdzenie}[Ogólna dualność Serre'a --- wynik cytowany]
+\label{ga:thm:serre-duality-cited}
+Niech $X$ będzie właściwym i gładkim schematem
+nad ciałem $k$ o stałym wymiarze względnym $n$.
+Istnieje kanoniczny funkcjonał śladu
+$\operatorname{tr}:H^n(X,\omega_X)\to k$.
+Dla każdego lokalnie wolnego snopa
+$\mathcal E$ skończonego rzędu i $0\le q\le n$
+parowanie
+\[
+ \begin{split}
+ H^q(X,\mathcal E)\times
+ H^{n-q}(X,\mathcal E^\vee\otimes\omega_X)
+ &\longrightarrow k
+ \end{split}
+\]
+otrzymane przez iloczyn kohomologiczny,
+ewaluację $\mathcal E\otimes\mathcal E^\vee\to
+\mathcal O_X$ i ślad jest doskonałe.
+Dla dowolnego snopa koherentnego $\mathcal F$
+i $0\le q\le n$ zachodzi naturalny izomorfizm
+\[
+ H^q(X,\mathcal F)^\vee
+ \cong\operatorname{Ext}^{n-q}_{X}
+                  (\mathcal F,\omega_X),
+\]
+gdzie $\operatorname{Ext}_X^j(\mathcal F,-)$ oznacza
+$j$-ty prawy funktor pochodny globalnego funktora
+$\operatorname{Hom}_X(\mathcal F,-)$,
+a nie snopy lokalnych grup rozszerzeń.
+\end{twierdzenie}
+
+\begin{uwaga}[Zakres dowodu i źródło twierdzenia]
+Ogólne twierdzenie cytujemy z \emph{The Stacks Project},
+rozdział Duality for Schemes, sekcja 48.27
+(\url{https://stacks.math.columbia.edu/tag/0FVU}):
+lemat 48.27.1, punkty (5) i (7), oraz uwagi
+48.27.2--48.27.3 i lemat 48.27.4.
+W punkcie (5) podstawiamy kompleks $\mathcal F[0]$
+i indeks $-q$. Punkt (7) daje identyfikację
+$\omega_X^\bullet\cong\omega_X[n]$, a zatem
+$\operatorname{Ext}^{-q}_X(\mathcal F,\omega_X^\bullet)
+\cong\operatorname{Ext}^{n-q}_X(\mathcal F,\omega_X)$.
+Uwaga 48.27.2 identyfikuje ślad i gwarantuje
+skończony wymiar dla snopów koherentnych,
+a lemat 48.27.4 daje parowanie dla snopów lokalnie
+wolnych. Zamiana kolejności argumentów iloczynu
+kohomologicznego może wnieść znak $(-1)^{q(n-q)}$,
+który nie zmienia doskonałości parowania.
+Wynika ono z identyfikacji kompleksu dualizującego
+gładkiego schematu o wymiarze $n$ z
+$\omega_X[n]$ i z dualności dla morfizmu właściwego.
+Twierdzenia o istnieniu kompleksu dualizującego
+i pełną konstrukcję iloczynu kohomologicznego
+w tym uogólnieniu pozostawiamy teorii dualności.
+Nie zastępujemy tych dowodów samym rachunkiem
+współrzędnych na przestrzeni rzutowej.
+Udowodnione w tym rozdziale twierdzenie
+\ref{ga:thm:projective-twist-duality}
+i wniosek~\ref{ga:cor:split-bundle-duality}
+dają samodzielny rachunek dla snopów skręconych
+oraz ich skończonych sum; twierdzenie~\ref{ga:thm:serre-duality-projective-space}
+rozszerza go na wszystkie snopy lokalnie wolne skończonego rzędu
+na przestrzeni rzutowej nad ciałem.
+
+W ogólnym przypadku $\mathcal F$ koherentnego
+nie należy zastępować $\operatorname{Ext}_X^{n-q}
+(\mathcal F,\omega_X)$ przez
+$H^{n-q}(X,\mathcal F^\vee\otimes\omega_X)$.
+Dla lokalnie wolnego $\mathcal E$ skończonego rzędu
+to uproszczenie jest prawidłowe: funktor
+$\mathcal Hom(\mathcal E,-)$ jest izomorficzny
+z dokładnym funktorem $\mathcal E^\vee\otimes-$
+na mocy rachunku lokalnie wolnych snopów w
+\atlasref{ALG-13::ga:st:locally-free-operations}{ALG-13}.
+Funktor ten zachowuje snopy iniektywne, ponieważ
+jest prawym sprzężonym dokładnego funktora
+$\mathcal E\otimes-$.
+Istotnie morfizm z podobiektu do
+$\mathcal Hom(\mathcal E,\mathcal I)$
+odpowiada przez sprzężenie morfizmowi z jego
+tensora przez $\mathcal E$ do $\mathcal I$.
+Dokładność tensora zachowuje monomorfizm,
+więc iniektywność $\mathcal I$ pozwala
+przedłużyć morfizm. Sprzężenie przenosi
+przedłużenie z powrotem.
+Stąd zastosowanie $\mathcal Hom(\mathcal E,-)$
+do rezolucji iniektywnej $\omega_X$ daje
+rezolucję iniektywną $\mathcal E^\vee\otimes\omega_X$.
+Biorąc sekcje globalne dostajemy tożsamość
+$\operatorname{Ext}_X^j(\mathcal E,\omega_X)
+\cong H^j(X,\mathcal E^\vee\otimes\omega_X)$.
+\end{uwaga}
+
+\begin{przyklad}[Dlaczego potrzebna jest globalna grupa Ext]
+\label{ga:ex:serre-skyscraper-ext}
+Niech $k$ będzie ciałem, $X=\PP^1_k$ oraz
+$P=V_+(T_0)\cong\Spec k$ punktem $k$-wymiernym. Niech
+$\mathcal F=i_*\mathcal O_P$ dla $i:P\hookrightarrow X$.
+\textbf{Krok 1. Sekcje i snop dualny.}
+Z definicji obrazu prostego i $P\cong\Spec k$ mamy
+$H^0(X,\mathcal F)=\Gamma(P,\mathcal O_P)=k$.
+Natomiast $\mathcal F^\vee=0$:
+na otwartym $U_1=D_+(T_1)$ ze współrzędną
+$u=T_0/T_1$, snop $\mathcal F$ odpowiada
+modułowi $k[u]/(u)$, a $\mathcal O_X$
+modułowi $k[u]$.
+Homomorfizm do $k[u]$ musiałby wysłać
+klasę $1$ na element anihilowany przez $u$,
+czyli zero, ponieważ $k[u]$ jest dziedziną.
+Na podstawowym otwartym $D(h)\subseteq U_1$
+morfizmy snopów odpowiadają homomorfizmom modułów
+na mocy \atlasref{ALG-13::ga:thm:affine-qcoh-equivalence}{ALG-13}.
+Modułem źródłowym jest $(k[u]/(u))_h$, generowany
+przez klasę $1$ (także gdy jest zerowy).
+Dla $h\ne0$ pierścień $k[u]_h$ jest dziedziną,
+a obraz $u$ jest niezerowy, więc anihilator $u$
+w tym pierścieniu jest zerowy. Każdy homomorfizm
+jest zatem zerowy; dla $h=0$ obydwa moduły są zerowe.
+To sprawdza znikanie na bazie otwartych.
+Na $U_0$ snop $\mathcal F$ jest zerowy.
+Stąd snop $\mathcal Hom(\mathcal F,\mathcal O_X)$
+jest zerowy na pokryciu, więc jest zerowy.
+Wobec tego $H^1(X,\mathcal F^\vee\otimes\omega_X)=0$,
+chociaż $H^0(X,\mathcal F)^\vee\cong k$.
+
+\textbf{Krok 2. Dokładny ciąg snopów.}
+Obliczmy poprawną grupę rozszerzeń.
+Mnożenie przez $T_0$ daje ciąg dokładny
+\[
+ 0\to\mathcal O_X(-1)\xrightarrow{\cdot T_0}
+ \mathcal O_X\to\mathcal F\to0.
+\]
+Na $U_1$ jest to ciąg modułów
+$0\to k[u]\xrightarrow{\cdot u}k[u]\to k[u]/(u)\to0$.
+Na $U_1$ mnożenie przez $u$ jest iniektywne,
+bo $k[u]$ jest dziedziną, a jądrem ilorazu jest $(u)$.
+Na $U_0$ mnożenie w odpowiednich trywializacjach
+jest identycznością i ostatni moduł jest zerowy.
+Zatem dokładność zachodzi na wszystkich źdźbłach.
+
+\textbf{Krok 3. Obliczenie globalnego Ext.}
+Dla kolejnych pierwszych argumentów stosujemy
+$\operatorname{Hom}_X(-,\omega_X)$ oraz grupy Ext
+obliczane za pomocą rezolucji drugiego argumentu, gdzie
+$\omega_X\cong\mathcal O_X(-2)$.
+Długi ciąg można otrzymać bezpośrednio
+z rezolucji iniektywnej $\omega_X\to I^\bullet$:
+dla każdego wyrazu iniektywność daje dokładny ciąg
+$\operatorname{Hom}_X(\mathcal F,I^j)\to
+\operatorname{Hom}_X(\mathcal O_X,I^j)\to
+\operatorname{Hom}_X(\mathcal O_X(-1),I^j)$
+z zerami na obu końcach. Następnie stosujemy
+długi ciąg kohomologii kompleksów.
+Z powyższej identyfikacji globalnego Ext
+dla snopów lokalnie wolnych dostajemy fragment
+\[
+ H^0(X,\mathcal O(-1))\to
+ \operatorname{Ext}^1_X(\mathcal F,\omega_X)
+ \to H^1(X,\mathcal O(-2))
+ \to H^1(X,\mathcal O(-1)).
+\]
+Z twierdzenia~\ref{ga:thm:projective-twist-cohomology}
+dla $n=1$ wynika $H^0(X,\mathcal O(-1))=0$
+i $H^1(X,\mathcal O(-1))=0$: brak odpowiednio
+nieujemnych wykładników o sumie $-1$ i dwóch
+ujemnych wykładników o tej sumie.
+Natomiast $H^1(X,\mathcal O(-2))$ ma bazę
+złożoną z jednej klasy $[T_0^{-1}T_1^{-1}]$.
+Zatem pierwszy i ostatni moduł są zerowe,
+a przedostatni jest izomorficzny z $k$.
+Dokładność daje
+$\operatorname{Ext}^1_X(\mathcal F,\omega_X)\cong k$.
+Wynik zgadza się z wymiarem
+$H^0(X,\mathcal F)^\vee$, zgodnie z ogólną
+dualnością. Przykład wyjaśnia konieczność
+rozróżniania globalnego Ext od kohomologii
+snopa dualnego w przypadku snopów
+niebędących lokalnie wolnymi.
+\end{przyklad}
+
+\begin{przyklad}[Globalny Ext dla punktu na płaszczyźnie rzutowej]
+\label{ga:ex:serre-p2-koszul-ext}
+Niech $k$ będzie ciałem, $P=\PP_k^2$, $p=[1:0:0]$ i $i:\Spec k\to P$
+będzie zanurzeniem zamkniętym tego punktu. Snop
+$\mathcal F=i_*\mathcal O_{\Spec k}$ jest koherentny:
+na $U_0\cong\Spec k[x,y]$ odpowiada modułowi $k[x,y]/(x,y)$,
+a poza punktem jest zerowy. Jego sekcje nad otwartym zawierającym
+$p$ to $k$, a nad otwartym niezawierającym $p$ to $0$.
+Na standardowym pokryciu $U_0,U_1,U_2$ tylko $U_0$ zawiera $p$,
+więc kompleks Čecha ma $k$ w stopniu zero i zera dalej.
+Stąd $H^0(P,\mathcal F)=k$, $H^q(P,\mathcal F)=0$ dla $q>0$.
+Oznaczmy $R=k[x,y]_{(x,y)}$. Snop $\mathcal F$ jest skończenie prezentowany; na $U_0$ ma
+prezentację $R_0^2\to R_0\to R_0/(x,y)\to0$ dla $R_0=k[x,y]$.
+Snop homomorfizmów jest tu jądrem morfizmu z $\omega_P$
+do $\omega_P^2$ indukowanego przez mnożenia przez $x,y$.
+Przejście do źdźbła zachowuje jądro, więc jego źdźbło
+w $p$ to $\operatorname{Hom}_R(R/(x,y),R)$ po trywializacji.
+Pierścień $R$ jest dziedziną,
+$\mathcal F_p=R/(x,y)$, a $(\omega_P)_p\cong R$.
+Każdy homomorfizm $R/(x,y)\to R$ wysyła $1$ na element $v$
+z $xv=0$. Ponieważ $x\ne0$ i $R$ jest dziedziną, $v=0$.
+Poza $p$ snop $\mathcal F$ jest zerowy. Zatem
+$\mathcal Hom(\mathcal F,\omega_P)=0$ i jego kohomologia
+w stopniu dwa jest zerowa. Gdyby w twierdzeniu dla $\mathcal F$
+użyć zwykłego snopa homomorfizmów zamiast globalnego Ext,
+otrzymalibyśmy błędnie $H^0(P,\mathcal F)^\vee=0$.
+Z właściwego twierdzenia wynika natomiast
+$\operatorname{Ext}^2(\mathcal F,\omega_P)\cong k$,
+a grupy Ext w stopniach zero i jeden są zerowe.
+
+Sprawdźmy ten wynik niezależnie od ogólnej dualności. Niech
+$\mathcal K$ oznacza obraz homomorfizmu $(T_1,T_2)$ poniżej.
+Mamy kompleks Koszula
+\[
+ 0\to\mathcal O_P(-2)
+ \xrightarrow{\binom{-T_2}{T_1}}\mathcal O_P(-1)^2
+ \xrightarrow{(T_1,T_2)}\mathcal O_P\to\mathcal F\to0.
+\]
+Na $U_0$ strzałki odpowiadają macierzom $(-y,x)^{\mathsf T}$
+i $(x,y)$ nad $R_0=k[x,y]$. Jeżeli $xa+yb=0$, to
+$x$ dzieli $yb$, a ponieważ $(x)$ jest ideałem pierwszym
+niezawierającym $y$, mamy $b=xc$. Po skróceniu przez niezerowy
+$x$ dostajemy $a=-yc$. Pierwsza strzałka jest iniektywna
+(dziedzina $R_0$), a kojądro drugiej to $R_0/(x,y)$.
+Na $U_1$ lub $U_2$ jedna z dwóch funkcji w drugiej strzałce
+jest jednostką po trywializacji: równanie $ua+vb=0$ ma wtedy
+wszystkie rozwiązania postaci $(-vc,uc)$, a pierwsza strzałka
+jest iniektywna i druga surjektywna. Kompleks jest więc dokładny
+na pokryciu, a tym samym dokładny jako kompleks snopów.
+
+Dla $m=1,2$ z lokalnej wolności oraz dokładnego funktora
+$\mathcal Hom(\mathcal O_P(-m),-)$ zachowującego obiekty
+iniektywne (jak wyżej) mamy
+\[
+ \operatorname{Ext}^j(\mathcal O_P(-m),\omega_P)
+ \cong H^j(P,\mathcal O_P(m-3))=0
+ \quad(j\geq0).
+\]
+Ostatnia równość wynika z twierdzenia
+\ref{ga:thm:projective-twist-cohomology} dla skręceń
+$-2,-1$ na $\PP^2_k$. Tak samo Ext dla sumy dwóch kopii
+$\mathcal O_P(-1)$ jest zerowy, bo Hom zamienia skończoną sumę
+w skończony iloczyn, który jest dokładny.
+Długie ciągi Ext w pierwszej zmiennej otrzymujemy, stosując
+$\operatorname{Hom}(-,\mathcal I^r)$ do krótkiego ciągu
+w każdym stopniu rezolucji iniektywnej $\omega_P$:
+z iniektywności $\mathcal I^r$ otrzymujemy krótki ciąg dokładny
+kompleksów w przeciwnym kierunku. Z ciągu dla
+$0\to\mathcal O_P(-2)\to\mathcal O_P(-1)^2\to\mathcal K\to0$
+wynika zatem $\operatorname{Ext}^j(\mathcal K,\omega_P)=0$
+dla wszystkich $j\geq0$. Z kolei ciąg dla
+$0\to\mathcal K\to\mathcal O_P\to\mathcal F\to0$
+daje izomorfizmy
+\[
+ \operatorname{Ext}^j(\mathcal F,\omega_P)
+ \cong \operatorname{Ext}^j(\mathcal O_P,\omega_P)
+ = H^j(P,\mathcal O_P(-3)).
+\]
+Prawa strona jest równa $k$ w stopniu $2$ i zerowa w każdym
+innym stopniu. Otrzymaliśmy dokładnie wynik przewidziany przez
+dualność, bez jej użycia w tym obliczeniu. Różnica nie jest
+kwestią notacji, lecz uwzględnienia pochodnych funktora Hom dla
+snopa, który nie jest lokalnie wolny.
+\end{przyklad}
+

@@ -1,0 +1,7 @@
+# AL-24 — formalny odbiór po korekcie odsyłacza (07.12.2026)
+
+- Źródło AL-24: 172b74611e1607b8735286eabf841f19b17b2b60. CI AL/TS 47837064715 PASS na 57ee33900f9b64f6a45e9b82d20c27c14fd68754; notacja i terminologia w tym CI PASS. Artefakt 16067182844: 306 stron AL. Porównano źródła AL z 16066062125: wyłącznie AL-24 zmienione, dokładnie AT-04::def:nakrycie → TOP-04::def:nakrycie. Porównanie rastrowe wszystkich 306 stron w rozdzielczości 72 dpi, bez różnic. Nie powtarzano 8 przykładów ani dowodów. Zachowano wcześniejszy odbiór listingu i kontroli wizualnej.
+- Pięć zarejestrowanych zależności AL-24 zgodnych z aktualnymi blobami na migawce 36882d447087cb79881bb441d229bfc69b5b0e2e.
+- AA-07 → TOP-04::thm:van-kampen poprawiono w bfb2e84da0b356c6546161a59e995ec1a7f8747f, wraz z manifestem. Dwa zgłoszenia kontekstowe zaktualizowano w 36882d447087cb79881bb441d229bfc69b5b0e2e; CI notacji 47838227176 PASS.
+- Resolver: workflow 47837847345 na 7c389cf073881b5a13afd6b11b2b48085c1ccf4d obejmuje oba poprawione źródła. Artefakt reference-provenance-audit 16069015773: 715 dokumentów, 17836 etykiet, 0 nierozwiązanych i 0 niejednoznacznych wystąpień; 1549 kwalifikowanych odsyłaczy czytelniczych, 0 błędnych. Odbiór dotyczy indeksu i odsyłaczy, nie pełnej suity aplikacji (w chwili odbioru w toku).
+- E3 i DG-01: formalny odbiór AL-24 na aktualnym blobie, cała AL 27/27 w obu rejestrach. Globalny audyt spójności osobny.

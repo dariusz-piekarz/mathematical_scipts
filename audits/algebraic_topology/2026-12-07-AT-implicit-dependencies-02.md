@@ -1,0 +1,13 @@
+# AT-03–05 — kontrola krytycznych zależności dowodowych
+
+Stan: 3a811bbbc75057814c256e1bffcc1585d0b4b1f9. Odczyt wybranych dowodów krytycznych i wszystkich kwalifikowanych odsyłaczy AT-03–05; nie ponawiano E3/DG-01.
+
+## Łańcuchy dowodowe
+- AT-03: izomorfizmy i dokładność opierają się na AT-02. Długi ciąg kohomologii jest skonstruowany bezpośrednio (722–804), nie przez nieuprawnione zastosowanie Hom do dowolnego ciągu. Redukcja modulo m (1511–1550) używa lokalnego długiego ciągu homologii, przejście do Q (1717–1775) korzysta z wolności grup, lemat pięciu (1910–1974) ma samodzielny dowód diagramowy.
+- AT-04: konstrukcja nakrycia uniwersalnego (794–874) korzysta z wcześniejszego podnoszenia homotopii; van Kampen (942–1045 i dalsza część dowodu) wykorzystuje zwartość/udowodnioną lokalnie liczbę Lebesgue'a, drogi pomocnicze oraz wcześniej wprowadzone grupy. Dołączanie komórek (1692–1765) opiera się na wcześniejszym van Kampenie i obliczeniu pi_1 sfery, a nie na późniejszej homologii komórkowej. Brak wskazania lematu o sklejaniu pozostaje w kolejce z poprzedniego raportu.
+- AT-05: homotopia singularna opiera się na homotopii łańcuchowej AT-03; małe łańcuchy korzystają z lokalnego podziału barycentrycznego i liczby Lebesgue'a z AT-04. Wycinanie (754–793) używa małych łańcuchów i lematu pięciu AT-03. Iloraz pary komórkowej (1063–1147) korzysta z wcześniejszej homologii względnej, małych łańcuchów i konstrukcji retrakcji AT-04. Porównanie homologii (1211–1287) używa ilorazu pary i generatora sympleksu, a homologia komórkowa (1380–1463) wcześniejszej warstwy komórek oraz długich ciągów par. Nie stwierdzono cyklu w tych łańcuchach.
+
+## Krawędzie między skryptami
+Sprawdzono tekst odwrotnych odsyłaczy w AA-07, AA-16, KAT-01, KAT-03, KAT-04, DG-06, DG-07, DG-08, DG-20 oraz brak bezpośredniego odsyłacza AT w KAT-07. Krawędzie DG-06/AT-03, DG-07/AT-04, DG-08/AT-05 są oznaczone jako porównania przed lokalnymi twierdzeniami. KAT-03 i KAT-04 zawierają lokalne rachunki funktorialności i naturalności; AT nie wymaga tych przykładów do dowodów. AA-07 odsyła do zastosowania postaci normalnej, AA-16 do powiązania tematycznego. KAT-01 odkłada konstrukcję grupoidu podstawowego do zastosowań. DG-20 rzeczywiście wykorzystuje długi ciąg pary i kryterium Whiteheada; odwrotny odsyłacz AT-05 do h-kobordyzmu jest wyłącznie powiązaniem tematycznym. Te dwukierunkowe odsyłacze nie stanowią same w sobie cykli dowodowych.
+
+Nie potwierdzono jeszcze wszystkich niejawnych zależności wszystkich dowodów AT-03–05 ani pełnego grafu między skryptami. Brak zmian TeX; kolejka poprawek z pierwszego raportu zachowana. Dalsze etapy: AT-06–10 oraz końcowa kontrola grafu i przypadków pominiętych.

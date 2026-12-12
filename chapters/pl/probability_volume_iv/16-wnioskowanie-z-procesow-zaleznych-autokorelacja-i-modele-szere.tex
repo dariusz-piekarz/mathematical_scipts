@@ -59,16 +59,16 @@ $n^2\Var(\overline X_n)=\sum_{s=1}^n\sum_{t=1}^n
 \Cov(X_s,X_t)$. Dla $s=t$ występuje $n$ składników
 $\gamma(0)$; dla każdego $h\in\{1,\ldots,n-1\}$
 istnieje $n-h$ par o $t-s=h$ i tyle samo o $s-t=h$.
-Daje to pierwszy wzór. Mnożąc go przez $1/n$,
+Daje to pierwszy wzór. Mnożąc go przez $n$,
 otrzymujemy
 $n\Var(\overline X_n)=\sum_{|h|<n}
 (1-|h|/n)\gamma(h)$. Bezwzględna sumowalność
-pozwala zastosować zbieżność zdominowaną dla szeregów.
+pozwala zastosować zbieżność zmajoryzowaną dla szeregów.
 Nieujemność granicy wynika z nieujemności wariancji.
 \end{proof}
 
 \begin{przyklad}[Jak korelacja zmienia efektywną liczebność?]
-Jeśli $\gamma(h)=\gamma(0)\phi^{|h|}$ dla $|\phi|<1$,
+Niech $(X_t)$ będzie słabo stacjonarny, a $\gamma(0)>0$. Jeśli $\gamma(h)=\gamma(0)\phi^{|h|}$ dla $|\phi|<1$,
 to $\tau^2=\gamma(0)(1+\phi)/(1-\phi)$.
 Dla $\phi=0{,}8$ błąd standardowy średniej w dużej próbie
 jest w przybliżeniu trzykrotnie większy niż przy błędnym
@@ -77,6 +77,59 @@ liczebności efektywnej $n_{\mathrm{eff}}\approx n/9$.
 Jest to \emph{porównanie wariancji}, nie dosłowne
 stwierdzenie, że usunięto obserwacje. Przy ujemnej
 autokorelacji liczebność efektywna może przekroczyć $n$.
+
+Zakładamy $\gamma(0)>0$, aby można było porównywać
+wariancje. Z warunku $|\phi|<1$ wynika
+\[
+ \sum_{h\in\mathbb Z}|\gamma(h)|
+ =\gamma(0)\left(1+2\sum_{h=1}^\infty|\phi|^h\right)
+ =\gamma(0)\frac{1+|\phi|}{1-|\phi|}<\infty.
+\]
+Spełnione są zatem hipotezy
+Twierdzenia~\ref{thm:mean-time-variance}.
+Korzystając ze wzoru na szereg geometryczny, otrzymujemy
+\[
+ \tau^2=\gamma(0)\left(1+2\sum_{h=1}^\infty\phi^h\right)
+ =\gamma(0)\left(1+\frac{2\phi}{1-\phi}\right)
+ =\gamma(0)\frac{1+\phi}{1-\phi}.
+\]
+Dla niezależnych obserwacji o tej samej wariancji
+wariancja średniej wynosi $\gamma(0)/n$.
+Iloraz rzeczywistej wariancji i tej wartości to
+\[
+ R_n=\frac{n\Var(\overline X_n)}{\gamma(0)}
+ =1+2\sum_{h=1}^{n-1}(1-h/n)\phi^h
+ \longrightarrow\frac{1+\phi}{1-\phi}.
+\]
+Stąd iloraz błędów standardowych to $\sqrt{R_n}$.
+Jeśli definiujemy liczebność efektywną przez
+$\gamma(0)/n_{\mathrm{eff}}=\Var(\overline X_n)$,
+to $n_{\mathrm{eff}}=n/R_n$.
+Dla $\phi=0{,}8$ graniczny iloraz wariancji
+wynosi $1{,}8/0{,}2=9$, więc mnożnik błędu
+standardowego wynosi $3$, a $n_{\mathrm{eff}}\approx n/9$.
+Dla $\phi=-0{,}5$ graniczny iloraz wynosi
+$0{,}5/1{,}5=1/3$, a zatem $n_{\mathrm{eff}}\approx3n$.
+Nie zmienia się faktyczna liczba obserwacji, lecz
+wariancja estymatora średniej.
+
+Dla skończonego $n$ można też obliczyć dokładny iloraz.
+Ze skończonej sumy geometrycznej i jej pochodnej mamy
+\[
+ \sum_{h=1}^{n-1}\phi^h=\frac{\phi-\phi^n}{1-\phi},
+ \qquad
+ \sum_{h=1}^{n-1}h\phi^h
+ =\frac{\phi-n\phi^n+(n-1)\phi^{n+1}}{(1-\phi)^2}.
+\]
+Po podstawieniu do $R_n$ i sprowadzeniu do wspólnego
+mianownika dostajemy
+\[
+ R_n=\frac{1+\phi}{1-\phi}
+      -\frac{2\phi(1-\phi^n)}{n(1-\phi)^2}.
+\]
+Dla $n=1$ wzór daje $R_1=1$, zgodnie z wariancją
+jednej obserwacji; dla ustalonego $|\phi|<1$
+drugi składnik dąży do zera.
 \end{przyklad}
 
 \section{Model AR(1): konstrukcja, estymacja i prognoza}
@@ -484,14 +537,14 @@ $0$ to stan prawidłowy, $1$ to stan alarmowy. Załóżmy,
 przejścia
 $P=\begin{pmatrix}1-a&a\\ b&1-b\end{pmatrix}$,
 gdzie $0<a,b<1$. Prawdopodobieństwo alarmu w stanie
-stacjonarnym wynosi $\pi_1=a/(a+b)$, lecz kolejne
-alarmy nie są niezależne, chyba że $a+b=1$.
+stacjonarnym wynosi $\pi_1=a/(a+b)$, lecz przy rozkładzie stacjonarnym kolejne
+stany nie są niezależne, chyba że $a+b=1$.
 Warunkowa wiarygodność obserwowanej ścieżki
-$s_1,\ldots,s_n$ jest proporcjonalna do
+$s_1,\ldots,s_n$ jest równa
 $(1-a)^{N_{00}}a^{N_{01}}b^{N_{10}}(1-b)^{N_{11}}$,
 gdzie $N_{ij}=\#\{t\in\{1,\ldots,n-1\}:s_t=i,s_{t+1}=j\}$.
-W konsekwencji, jeśli odpowiednie mianowniki są dodatnie,
-warunkowe MLE wynoszą
+W konsekwencji, jeśli wszystkie cztery liczby przejść są dodatnie,
+warunkowe MLE w otwartej przestrzeni parametrów wynoszą
 $\widehat a=N_{01}/(N_{00}+N_{01})$ i
 $\widehat b=N_{10}/(N_{10}+N_{11})$.
 Wyprowadzenie wynika z rozdzielenia log-wiarygodności
@@ -500,6 +553,72 @@ liczbę przejść danego typu, trzeba uwzględnić brzeg
 przestrzeni parametrów. Próba zignorowania kolejności
 i dopasowania modelu niezależnych wskaźników Bernoulliego
 prowadziłaby do innego modelu niepewności.
+
+Aby wyznaczyć rozkład stacjonarny, rozwiązujemy
+układ $\pi P=\pi$, $\pi_0+\pi_1=1$. Pierwsze
+równanie skalarne daje $\pi_0 a=\pi_1 b$,
+czyli $(1-\pi_1)a=\pi_1 b$.
+Stąd $\pi_1=a/(a+b)$ i $\pi_0=b/(a+b)$.
+Obie liczby są dodatnie i sumują się do jedności;
+drugie równanie stacjonarności wynika z pierwszego.
+Przy stacjonarnym rozkładzie początkowym
+$\Prob(S_t=1,S_{t+1}=1)=\pi_1(1-b)$.
+Niezależność sąsiednich stanów wymagałaby
+$\pi_1(1-b)=\pi_1^2$, czyli $1-b=a/(a+b)$.
+Po pomnożeniu przez $a+b$ otrzymujemy
+$b(1-a-b)=0$, co przy $b>0$ oznacza $a+b=1$.
+Odwrotnie przy $a+b=1$ oba wiersze $P$ są równe
+$(1-a,a)$, więc warunkowe rozkłady kolejnych stanów
+nie zależą od przeszłości. Przy stacjonarnym początku
+cały ciąg jest wówczas niezależny.
+
+Warunkując względem $S_1=s_1$, własność Markowa
+daje dokładnie iloczyn prawdopodobieństw przejść
+$\prod_{t=1}^{n-1}P_{s_t,s_{t+1}}$.
+Po zgrupowaniu czynników otrzymujemy podaną
+wiarygodność. Dla $a,b\in(0,1)$ logarytm wynosi
+\[
+ \ell(a,b)=N_{00}\log(1-a)+N_{01}\log a+
+           N_{10}\log b+N_{11}\log(1-b).
+\]
+Przy obu dodatnich liczbach przejść z każdego stanu
+równania pierwszych pochodnych mają postać
+\[
+ \frac{\partial\ell}{\partial a}
+ =-\frac{N_{00}}{1-a}+\frac{N_{01}}a=0,\qquad
+ \frac{\partial\ell}{\partial b}
+ =\frac{N_{10}}b-\frac{N_{11}}{1-b}=0.
+\]
+Po pomnożeniu odpowiednio przez $a(1-a)$
+i $b(1-b)$ otrzymujemy
+$N_{01}-(N_{00}+N_{01})a=0$ oraz
+$N_{10}-(N_{10}+N_{11})b=0$.
+Drugie pochodne to
+$-N_{00}/(1-a)^2-N_{01}/a^2$ oraz
+$-N_{10}/b^2-N_{11}/(1-b)^2$.
+Są ściśle ujemne, więc punkty krytyczne
+są jedynymi maksimami w odpowiednich współrzędnych.
+Jeżeli jeden z dwóch liczników danego wiersza
+jest zerowy, a drugi dodatni, log-wiarygodność
+jest ściśle monotoniczna w tym parametrze;
+supremum jest na brzegu ($0$ lub $1$), ale
+w otwartym przedziale $(0,1)$ nie ma maksimum.
+W domkniętym modelu z parametrami w $[0,1]$
+odpowiednie maksimum brzegowe istnieje.
+Jeśli oba liczniki wiersza są zerowe, wiarygodność
+nie zależy od tego parametru.
+Dokładna wiarygodność przy założeniu stacjonarności
+zawierałaby dodatkowo czynnik $\pi_{s_1}$,
+więc powyższy rachunek dotyczy modelu warunkowego.
+
+Dla ścieżki $(0,0,1,1,0,1,0)$ otrzymujemy
+$N_{00}=1$, $N_{01}=2$, $N_{10}=2$, $N_{11}=1$.
+Oba parametry mają maksimum wewnętrzne
+$\widehat a=\widehat b=2/3$.
+Oszacowane stacjonarne prawdopodobieństwo alarmu
+wynosi $1/2$, podczas gdy empiryczna częstość
+alarmów na tej ścieżce wynosi $3/7$.
+To dwie różne wielkości; nie należy ich utożsamiać.
 \end{przyklad}
 
 \begin{stwierdzenie}[Korelacja w dwustanowym łańcuchu]
@@ -550,6 +669,24 @@ Stąd $\Cov(A,B)=\lambda>0$.
 Model niezależnych \emph{nachodzących na siebie} okien
 zliczeń byłby błędny, chociaż bazowy proces ma
 niezależne przyrosty na rozłącznych przedziałach.
+
+Oznaczmy kolejno niezależne przyrosty jednostkowe
+przez $U,V,D$. Każdy ma rozkład $\Pois(\lambda)$,
+średnią i wariancję równą $\lambda$.
+Ponieważ $A=U+V$, $B=V+D$, dwuliniowość kowariancji daje
+\[
+ \Cov(A,B)=\Cov(U,V)+\Cov(U,D)+\Var(V)+\Cov(V,D)
+ =0+0+\lambda+0=\lambda.
+\]
+Wariancje $A$ i $B$ są równe $2\lambda$,
+więc korelacja wynosi $\lambda/(2\lambda)=1/2$.
+Wszystkie drugie momenty istnieją, a niezależność
+implikowałaby zerową kowariancję, co przeczy
+obliczonej wartości.
+Można to sprawdzić także bez kowariancji:
+$\Prob(A=B=0)=\Prob(U=V=D=0)=e^{-3\lambda}$,
+podczas gdy $\Prob(A=0)\Prob(B=0)=e^{-4\lambda}$.
+Ponieważ $\lambda>0$, wartości te są różne.
 \end{zadanie}
 
 \begin{zadanie}[Dobór błędu standardowego]
@@ -566,6 +703,29 @@ asymptotyczne są odpowiednie. W analizie danych należy
 oszacować parametr, wariancję długookresową i ocenić
 niepewność tych oszacowań; nie wolno stosować
 tego mnożnika bez sprawdzenia struktury zależności.
+
+Przy modelowej autokorelacji i $\gamma(0)>0$
+z poprzedniego przykładu mamy
+$R_n=n\Var(\overline X_n)/\gamma(0)$.
+Dla $n=200$ i $\phi=0{,}6$ dokładny wzór daje
+\[
+ R_{200}=4-\frac{2\cdot0{,}6(1-0{,}6^{200})}
+                    {200\cdot0{,}4^2}
+ =4-0{,}0375(1-0{,}6^{200}).
+\]
+Zatem $R_{200}\approx3{,}9625$,
+a mnożnik błędu standardowego $\sqrt{R_{200}}
+\approx1{,}991$. Gdy $s^2$ służy jako oszacowanie
+marginalnej wariancji $\gamma(0)$, otrzymujemy
+modelowy błąd standardowy
+$s\sqrt{R_{200}/200}\approx1{,}991s/\sqrt{200}$.
+Jest to oszacowanie przez podstawienie parametrów,
+nie dokładny znany błąd standardowy danych.
+Efektywna liczebność wynosi w modelu około
+$200/3{,}9625\approx50{,}5$, a w przybliżeniu
+asymptotycznym $200/4=50$. Sam rachunek wariancji
+nie zapewnia normalności ani pokrycia przedziału
+ufności; do tego potrzebne są dodatkowe założenia.
 \end{zadanie}
 
 

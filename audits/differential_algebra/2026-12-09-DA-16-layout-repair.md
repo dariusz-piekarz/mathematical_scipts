@@ -1,0 +1,5 @@
+# DA-16 — korekta składu po pierwszym CI
+
+2026-12-09. CI #48369709927 na 19750d8f0dc3f4b65fe9a656be028243c8d2d36b: walidacja żądania, manifest i kompilacja do PDF przeszły, końcowa bramka logu FAIL (Overfull \\hbox 67.81314 pt, DA-16 wiersz 349). Globalna notacja #48369709825 PASS. Artefakt 16315643235 powstał, nie odebrano PDF.
+
+Jedna zamiana w da:thm:ppv-fundamental: zapis dwóch odwzorowań odpowiedniości w aligned zamiast w jednym wierszu. Stary blob 17a9846f575ecebe63305a603bf4255c6034ad7f, nowy 4a40491faebc47186b8ad69a620aad921b41f0df. Odwrócenie dokładnej zamiany daje identyczny stary tekst; brak zmian hipotez, etykiet, dowodów, przykładów i równań matematycznych. Nie ponawiano matematyki. Manifest: SHA-256 b68786e783a28fe90f0a8665c88875b241e0de741586deacf83152a09590f3dc, 45259 bajtów. Wpisy M/E i inwentarza aktualizują kandydata, zachowują odbiory merytoryczne na mocy porównania typograficznego; formalne E3/DG-01 i CI/PDF otwarte. Wymagany nowy CI na dokładnym wejściu. Nie zmieniano workflow ani globalnych bramek.

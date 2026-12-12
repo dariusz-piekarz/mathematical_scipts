@@ -1,19 +1,23 @@
 \chapter{Algebra homologiczna: moduły, kompleksy i (ko)homologie}
 \label{ch:algebra-homologiczna}
 
+\providecommand{\atlasref}[2]{#2}
+
+
 W poprzednim rozdziale zdefiniowaliśmy moduły, ilorazy,
 iloczyny tensorowe i funktory $\operatorname{Tor}$ oraz $\operatorname{Ext}$.
 Teraz badamy ciągi odwzorowań między modułami. Najważniejsza idea
-jest prosta: mamy dwa rodzaje elementów, które spełniają
-równanie $\partial x=0$. Jedne pochodzą już z poprzedniego
-etapu, czyli są postaci $x=\partial y$; pozostałe tworzą
-\emph{homologię}. W kohomologii strzałki biegną w
-przeciwną stronę. Te konstrukcje będą później wspólnym
+jest prosta: dla lewych modułów $A,B,C$ nad wspólnym pierścieniem z jedynką oraz homomorfizmów modułów $A\xrightarrow{d}B\xrightarrow{e}C$ z $e\circ d=0$, wśród elementów $x\in B$ spełniających równanie $e(x)=0$ wyróżniamy te, które pochodzą z poprzedniego etapu, czyli są postaci $x=d(y)$ dla pewnego $y\in A$.
+W tym wstępnym opisie cyklami nazywamy elementy $\ker e$, a brzegami elementy $\operatorname{im}d$. \emph{Homologię} tworzy moduł ilorazowy $\ker e/\operatorname{im}d$, a nie po prostu zbiór cykli niebędących brzegami.
+W kohomologii, którą zdefiniujemy w Sekcji~\ref{sec:kohomologia-algebraiczna}, różniczki podwyższają stopień zamiast go obniżać. Te konstrukcje będą później wspólnym
 językiem dla różnych sposobów badania przestrzeni,
 ale w tym rozdziale pracujemy wyłącznie algebraicznie.
 
 \section{Moduły, homomorfizmy i ilorazy: przypomnienie}
 \label{sec:moduly}
+
+\noindent\emph{Powiązania tematyczne w Bibliotece matematycznej:} \atlasref{AA-16::aa:def:modules-sub-hom}{AA-16: podmoduły i homomorfizmy}.
+
 Definicje modułu, podmodułu, modułu wolnego, ilorazu i homomorfizmu
 wraz z dowodem pierwszego twierdzenia o izomorfizmie podaliśmy już
 w Rozdziale~\ref{ch:algebra-abstrakcyjna-v5}. W tej części przechodzimy
@@ -25,16 +29,29 @@ Na użytek rachunków nad $\Z$ przypomnijmy tylko torsję.
 Niech $A$ będzie grupą abelową. Element $a\in A$ jest
 \emph{torsyjny}, jeżeli $ka=0$ dla pewnego $k\in\Z\setminus\{0\}$.
 Podgrupa torsyjna $\operatorname{Tors}(A)$ składa się ze
-wszystkich takich elementów. Dla $m\ge2$ oznaczamy
+wszystkich takich elementów. Dla liczby całkowitej $m\ge2$ oznaczamy
 $A[m]=\{a\in A:ma=0\}$.
-Przykładowo $\operatorname{Tors}(\Z\oplus\Z/6)=0\oplus\Z/6$,
-ale $A[2]$ w tym przypadku ma tylko dwa elementy.
+Przykładowo dla $A=\Z\oplus\Z/6\Z$ mamy
+$\operatorname{Tors}(A)=0\oplus\Z/6\Z$:
+jeżeli $k(n,[a])=(0,[0])$ dla pewnego $k\ne0$, to $kn=0$
+w $\Z$, zatem $n=0$. Odwrotnie, każdy element $(0,[a])$
+jest zabijany przez $6$. Warunek $2(0,[a])=(0,[0])$
+jest równoważny podzielności $2a$ przez $6$, czyli
+podzielności $a$ przez $3$. Stąd
+$A[2]=\{(0,[0]),(0,[3])\}$.
+Sprawdźmy, że elementy torsyjne rzeczywiście tworzą podgrupę:
+jeśli $ma=0$ i $nb=0$ dla pewnych niezerowych
+$m,n\in\Z$, to $mn(a-b)=0$. Ponadto $0$ jest torsyjny.
+Analogicznie $A[m]$ jest podgrupą, bo mnożenie przez $m$
+jest homomorfizmem grup abelowych, a $A[m]$ jest jego jądrem.
 \end{definicja}
 
 \begin{twierdzenie}[Przypomnienie twierdzenia o izomorfizmie]
 \label{thm:modul-izomorfizm}
-Dla $R$-liniowego $f:M\to N$ mamy naturalny izomorfizm
-$M/\ker f\cong\operatorname{im}f$, $[m]\mapsto f(m)$.
+Niech $R$ będzie pierścieniem z jedynką, $M,N$ lewymi
+$R$-modułami, a $f:M\to N$ homomorfizmem $R$-modułów.
+Wtedy $M/\ker f\cong\operatorname{im}f$ przez naturalny
+izomorfizm $[m]\mapsto f(m)$.
 \end{twierdzenie}
 \begin{proof}
 Jest to Twierdzenie~\ref{thm:izo-grupy-v5} zastosowane do
@@ -46,7 +63,10 @@ w Rozdziale~\ref{ch:algebra-abstrakcyjna-v5}.
 \section{Ciągi modułów i dokładność}
 \label{sec:dokladnosc-modulow}
 
-Mając kolejne homomorfizmy
+\noindent\emph{Powiązania tematyczne w Bibliotece matematycznej:} \atlasref{AA-16::aa:def:modules-exact}{AA-16: ciągi dokładne}; \atlasref{AA-16::aa:tw:modules-splitting}{AA-16: rozkład krótkiego ciągu dokładnego}.
+
+
+Niech $R$ będzie pierścieniem z jedynką, a $(M_i)_{i\in\Z}$ rodziną lewych $R$-modułów. Mając kolejne homomorfizmy $R$-modułów
 \[
  \cdots\longrightarrow M_{i-1}
  \xrightarrow{f_{i-1}}M_i
@@ -61,7 +81,10 @@ pojedynczego modułu.
 
 \begin{definicja}[Dokładność ciągu]
 \label{def:ciag-dokladny}
-Ciąg jest \emph{dokładny w $M_i$}, jeśli
+Niech $(M_i)_{i\in\Z}$ będzie rodziną lewych modułów nad
+ustalonym pierścieniem $R$ z jedynką, a
+$f_i:M_i\to M_{i+1}$ homomorfizmami $R$-modułów dla $i\in\Z$.
+Dla $i\in\Z$ ciąg jest \emph{dokładny w $M_i$}, jeśli
 \[
  \operatorname{im}f_{i-1}=\ker f_i.
 \]
@@ -76,7 +99,7 @@ może rozciągać się w obie strony
 bez wyznaczonego początku.
 \end{definicja}
 
-Ponieważ jedyne odwzorowanie $0\to M$ ma obraz $0$,
+Niech $R$ będzie pierścieniem z jedynką, $A,B,C,M$ lewymi $R$-modułami, a $i:A\to B$, $p:B\to C$ homomorfizmami. Przez $0$ oznaczamy moduł zerowy. Ponieważ jedyny homomorfizm $0\to M$ ma obraz $\{0_M\}$,
 warunek dokładności $0\to A\xrightarrow{i}B$
 w $A$ mówi $\ker i=0$, czyli $i$ jest iniekcją.
 Analogicznie dokładność
@@ -85,7 +108,8 @@ $\operatorname{im}p=C$, czyli $p$ jest surjekcją.
 
 \begin{definicja}[Krótki ciąg dokładny]
 \label{def:krotki-ciag}
-Ciąg
+Niech $R$ będzie pierścieniem z jedynką,
+$A,B,C$ lewymi $R$-modułami, a $i:A\to B$ i $p:B\to C$ homomorfizmami $R$-modułów. Ciąg
 \begin{equation}\label{eq:krotki-ciag}
  0\longrightarrow A\xrightarrow{i}B
    \xrightarrow{p}C\longrightarrow0
@@ -101,7 +125,7 @@ zastosowane do $p$. Mówimy też,
 
 \begin{przyklad}[Reszty z dzielenia]
 \label{prz:ses-mod-m}
-Dla $m\geq2$ mamy krótki ciąg dokładny
+Dla liczby całkowitej $m\geq2$ mamy krótki ciąg dokładny $\Z$-modułów
 \[
  0\longrightarrow\Z\xrightarrow{\ \times m\ }\Z
    \xrightarrow{\ \pi\ }\Z/m\Z\longrightarrow0,
@@ -110,7 +134,7 @@ Dla $m\geq2$ mamy krótki ciąg dokładny
 Pierwsze odwzorowanie jest iniektywne: $mk=0$
 w $\Z$ pociąga $k=0$. Odwzorowanie $\pi$ jest
 surjektywne, bo każda klasa ma reprezentanta.
-Jej jądro to dokładnie wielokrotności $m$,
+Jego jądro to dokładnie wielokrotności $m$,
 czyli obraz pierwszego odwzorowania.
 \end{przyklad}
 
@@ -121,15 +145,19 @@ z \emph{liniowym} wyborem przedstawicieli.
 
 \begin{twierdzenie}[Kiedy krótki ciąg się rozszczepia?]
 \label{thm:ses-rozszczepienie}
-Dla~\eqref{eq:krotki-ciag} równoważne są:
+Niech $R$ będzie pierścieniem z jedynką i niech
+$0\to A\xrightarrow{i}B\xrightarrow{p}C\to0$
+będzie krótkim ciągiem dokładnym lewych $R$-modułów.
+Równoważne są następujące warunki:
 \begin{enumerate}[leftmargin=*]
-\item istnieje homomorfizm $s:C\to B$
-      z $p s=\id_C$ (przekrój $p$);
-\item istnieje homomorfizm $r:B\to A$
-      z $r i=\id_A$ (retrakcja $i$);
-\item istnieje izomorfizm $B\cong A\oplus C$
-      zgodny z odwzorowaniami $i(a)=(a,0)$
-      i $p(a,c)=c$.
+\item istnieje homomorfizm $R$-modułów $s:C\to B$
+      z $ps=\id_C$ (przekrój $p$);
+\item istnieje homomorfizm $R$-modułów $r:B\to A$
+      z $ri=\id_A$ (retrakcja $i$);
+\item istnieje izomorfizm $R$-modułów
+      $\Phi:A\oplus C\to B$ taki, że
+      $\Phi(a,0)=i(a)$ dla każdego $a\in A$ i
+      $p(\Phi(a,c))=c$ dla wszystkich $a\in A$, $c\in C$.
 \end{enumerate}
 Wtedy ciąg nazywamy \emph{rozszczepionym}.
 \end{twierdzenie}
@@ -143,10 +171,12 @@ Pierwszy składnik leży w $\ker p=\operatorname{im}i$.
 Ponieważ $i$ jest iniekcją, istnieje dokładnie
 jeden $a\in A$ taki, że $i(a)=b-s(p(b))$.
 Odwzorowanie
-$\Phi:A\oplus C\to B$, $\Phi(a,c)=i(a)+s(c)$
-jest więc surjektywne. Jeżeli $\Phi(a,c)=0$,
+$\Phi:A\oplus C\to B$, $\Phi(a,c)=i(a)+s(c)$ jest $R$-liniowe (jako suma homomorfizmów) i jest więc surjektywne. Jeżeli $\Phi(a,c)=0$,
 to po zastosowaniu $p$ otrzymujemy $c=0$,
 a wtedy $i(a)=0$, czyli $a=0$.
+Ponadto $\Phi(a,0)=i(a)$ oraz
+$p(\Phi(a,c))=p(i(a)+s(c))=c$,
+więc izomorfizm jest zgodny z danym ciągiem.
 To dowodzi (1)$\Rightarrow$(3).
 
 Z izomorfizmu $\Phi:A\oplus C\to B$ w (3) i rzutu
@@ -161,19 +191,18 @@ $b+i(a)$, nowa wartość wyniesie
  b+i(a)-i(r(b+i(a)))
  =b+i(a)-i(r(b)+a)=b-i(r(b)),
 \]
-ponieważ $r(i(a))=a$ i $r$ jest liniowa.
+ponieważ $r(i(a))=a$ i $r$ jest liniowy.
 Tak otrzymane odwzorowanie $s$ nie zależy od
 wybranego $b$ i jest liniowe: dla $c,c'$
 możemy jako podniesienie $c+c'$ wziąć sumę
-podniesień $c,c'$, a dla $tc$ podniesienie $tb$.
+podniesień $c,c'$, a dla $tc$, gdzie $t\in R$, podniesienie $tb$.
 Ponadto $p(s(c))=p(b)=c$.
 Otrzymaliśmy (2)$\Rightarrow$(1).
 \end{proof}
 
 \begin{uwaga}[Dwa kontrastujące przypadki]
-Jeśli $R=\mathbb K$ jest ciałem, każdy krótki
-ciąg przestrzeni liniowych rozszczepia się:
-wybierzmy bazę $C$, podnieśmy jej wektory
+Jeśli $R=\mathbb K$ jest ciałem, każdy krótki dokładny ciąg przestrzeni liniowych nad $\mathbb K$ rozszczepia się:
+dla krótkiego ciągu~\eqref{eq:krotki-ciag} wybierzmy bazę $C$, podnieśmy jej wektory
 do $B$ przez surjekcję $p$ i rozszerzmy
 liniowo do odwzorowania $s$. Nie zależy nam na
 kanoniczności tego wyboru.
@@ -190,6 +219,9 @@ liniowy wybór reprezentantów.
 \section{Kompleksy łańcuchowe i homologia algebraiczna}
 \label{sec:kompleks-homologia}
 
+\noindent\emph{Powiązania tematyczne w Bibliotece matematycznej:} \atlasref{KAT-03::def:funktor}{KAT-03: pojęcie funktora}.
+
+
 W dokładnym ciągu każdy element zabity przez
 następne odwzorowanie pochodzi z poprzedniego miejsca.
 Do zdefiniowania homologii wystarczy najpierw
@@ -199,8 +231,10 @@ Homologia mierzy brak równości.
 
 \begin{definicja}[Kompleks łańcuchowy]
 \label{def:kompleks-lancuchowy}
+Niech $R$ będzie pierścieniem z jedynką.
 \emph{Kompleks łańcuchowy} $C_\bullet$ nad $R$
-to moduły $C_n$, $n\in\Z$, i homomorfizmy
+to lewe $R$-moduły $C_n$, $n\in\Z$, i homomorfizmy
+$R$-modułów
 $\partial_n:C_n\to C_{n-1}$ takie, że
 \begin{equation}\label{eq:d-kwadrat-zero}
  \partial_{n-1}\circ \partial_n=0\qquad\text{dla każdego }n.
@@ -220,7 +254,9 @@ elementy o zerowym brzegu są brzegami.
 
 \begin{definicja}[Cykle, brzegi i grupy homologii]
 \label{def:homologia-algebraiczna}
-W stopniu $n$ określamy podmoduły
+Niech $(C_\bullet,\partial)$ będzie kompleksem
+łańcuchowym nad pierścieniem $R$ z jedynką.
+Dla każdego stopnia $n\in\Z$ określamy podmoduły
 \[
  Z_n(C):=\ker(\partial_n:C_n\to C_{n-1}),\qquad
  B_n(C):=\operatorname{im}(\partial_{n+1}:C_{n+1}\to C_n).
@@ -233,10 +269,10 @@ więc można zdefiniować \emph{homologię stopnia $n$}
  H_n(C):=Z_n(C)/B_n(C)
  =\frac{\ker \partial_n}{\operatorname{im}\partial_{n+1}}.
 \end{equation}
-Klasę cyklu $z$ oznaczamy $[z]$.
+Klasę cyklu $z\in Z_n(C)$ oznaczamy $[z]=z+B_n(C)\in H_n(C)$.
 \end{definicja}
 
-Dwa cykle $z,z'$ opisują tę samą klasę dokładnie
+W kompleksie $C_\bullet$ i stopniu $n\in\Z$ dwa cykle $z,z'\in Z_n(C)$ opisują tę samą klasę dokładnie
 wtedy, gdy $z-z'=\partial_{n+1}w$ dla pewnego
 $w\in C_{n+1}$. To jest algebraiczne
 znaczenie słowa \emph{homologiczne}.
@@ -267,12 +303,12 @@ Nie znaczy to, że same moduły $C_n$ są zerowe.
       postawimy różniczkę zerową, każdy element
       jest cyklem, a jedynym brzegiem jest $0$.
       Otrzymujemy $H_1\cong H_0\cong\Z$.
-\item Dla
-      $0\to R\xrightarrow{\ \id\ }R\to0$
-      odwzorowanie w stopniu $1$ ma zerowe jądro,
+\item Dla niezerowego pierścienia $R$ weźmy
+      $0\to R\xrightarrow{\ \id\ }R\to0$ jako kompleks lewych $R$-modułów z niezerowymi członami w stopniach $1$ i $0$.
+      Odwzorowanie w stopniu $1$ ma zerowe jądro,
       a w stopniu $0$ jego obraz jest całym $R$.
       Wszystkie homologie są zerowe, choć
-      dwa moduły kompleksu są niezerowe.
+      oba moduły kompleksu są niezerowe.
 \item Torsja może powstać nawet z modułów
       wolnych. Weźmy
       \[
@@ -280,9 +316,9 @@ Nie znaczy to, że same moduły $C_n$ są zerowe.
        \xrightarrow{\ \partial_2\ }\Z^2
        \xrightarrow{\ \partial_1\ }\Z
        \longrightarrow0,\qquad
-       \partial_2(t)=(0,2t),\quad \partial_1(x,y)=x.
+       \partial_2(t)=(0,2t),\quad \partial_1(x,y)=x,\qquad t,x,y\in\Z.
       \]
-      Mamy $\partial_1\partial_2=0$.
+      Człony $\Z,\Z^2,\Z$ występują odpowiednio w stopniach $2,1,0$. Mamy $\partial_1\partial_2=0$.
       Cykle w stopniu $1$ to $(0,y)$,
       a brzegi to $(0,2t)$, więc
       $H_1\cong\Z/2\Z$. Odwzorowanie $\partial_1$ jest
@@ -293,8 +329,12 @@ Nie znaczy to, że same moduły $C_n$ są zerowe.
 
 \begin{definicja}[Odwzorowanie łańcuchowe]
 \label{def:mapa-lancuchowa}
-Odwzorowanie $f:C_\bullet\to D_\bullet$ to rodzina
-homomorfizmów $f_n:C_n\to D_n$ zgodnych
+Niech $C_\bullet,D_\bullet$ będą kompleksami
+łańcuchowymi lewych modułów nad ustalonym
+pierścieniem $R$ z jedynką.
+Odwzorowanie łańcuchowe $f:C_\bullet\to D_\bullet$
+to rodzina homomorfizmów $R$-modułów
+$f_n:C_n\to D_n$, $n\in\Z$, zgodnych
 z różniczkami:
 \begin{equation}\label{eq:mapa-lancuchowa}
  \partial^D_n f_n=f_{n-1}\partial^C_n.
@@ -306,11 +346,17 @@ co zrobić to w odwrotnej kolejności.
 
 \begin{stwierdzenie}[Odwzorowanie indukowane na homologii]
 \label{prop:homologia-funktor}
-Odwzorowanie łańcuchowe $f$ wyznacza homomorfizmy
+Niech $R$ będzie pierścieniem z jedynką,
+$C_\bullet,D_\bullet$ kompleksami lewych $R$-modułów,
+a $f:C_\bullet\to D_\bullet$ odwzorowaniem łańcuchowym.
+Wtedy $f$ wyznacza homomorfizmy $R$-modułów
 $H_n(f):H_n(C)\to H_n(D)$,
-$H_n(f)[z]=[f_n(z)]$. Zachodzą
-$H_n(\id_C)=\id_{H_n(C)}$ oraz
-$H_n(gf)=H_n(g)H_n(f)$.
+$H_n(f)[z]=[f_n(z)]$ dla każdego $n\in\Z$ i $z\in Z_n(C)$. Zachodzi
+$H_n(\id_C)=\id_{H_n(C)}$.
+Jeżeli ponadto $E_\bullet$ jest kompleksem
+$R$-modułów, a $g:D_\bullet\to E_\bullet$
+odwzorowaniem łańcuchowym, to
+$H_n(g\circ f)=H_n(g)\circ H_n(f)$, gdzie złożenia odwzorowań łańcuchowych są stopniowe.
 \end{stwierdzenie}
 \begin{proof}
 Jeżeli $\partial^C_n z=0$, to z~\eqref{eq:mapa-lancuchowa}
@@ -331,8 +377,7 @@ do dowolnej klasy $[z]$.
 \section{Skąd bierze się długi ciąg dokładny homologii?}
 \label{sec:dlugi-ciag-homologii}
 
-Niech $A_\bullet,B_\bullet,C_\bullet$ będą
-kompleksami, a $i:A_\bullet\to B_\bullet$,
+Niech $R$ będzie pierścieniem z jedynką, $A_\bullet,B_\bullet,C_\bullet$ kompleksami łańcuchowymi lewych $R$-modułów, a $i:A_\bullet\to B_\bullet$,
 $p:B_\bullet\to C_\bullet$ odwzorowaniami łańcuchowymi.
 Mówimy, że
 \[
@@ -342,7 +387,7 @@ Mówimy, że
  \longrightarrow0
 \]
 jest \emph{krótkim ciągiem dokładnym kompleksów},
-jeśli dla \emph{każdego} $n$ ciąg modułów
+jeśli dla \emph{każdego} $n\in\Z$ ciąg modułów
 \begin{equation}\label{eq:ses-kompleks}
  0\longrightarrow A_n\xrightarrow{i_n}B_n
  \xrightarrow{p_n}C_n\longrightarrow0
@@ -351,7 +396,7 @@ jest dokładny. Stopniowa dokładność nie
 mówi jeszcze, że ciąg powstałych homologii
 jest krótki i dokładny: cykl podniesiony
 z $C_n$ może przestać być cyklem w $B_n$.
-Jego brzeg mierzy właśnie tę przeszkodę.
+Jego brzeg mierzy właśnie tę przeszkodę. Dla $n\in\Z$ podniesienie $b\in B_n$ cyklu $c\in Z_n(C)$ spełnia $\partial_Bb\in\ker p_{n-1}=\operatorname{im}i_{n-1}$, a jedyny $a\in A_{n-1}$ z $i_{n-1}(a)=\partial_Bb$ jest cyklem, gdyż $i_{n-2}(\partial_Aa)=\partial_B^2b=0$ i $i_{n-2}$ jest iniekcją. Odwzorowanie łączące $\delta_n:H_n(C)\to H_{n-1}(A)$ przypisuje klasie $[c]$ klasę $[a]$; jego dobre określenie wykażemy poniżej.
 
 \begin{figure}[!htbp]
 \centering
@@ -369,7 +414,7 @@ Jego brzeg mierzy właśnie tę przeszkodę.
  \node[draw=manifoldgold!85!black,rounded corners,
   fill=manifoldgold!10,minimum width=2.4cm,
   minimum height=.9cm] (a) at (5.25,0) {$a\in Z_{n-1}(A)$};
- \draw[->,thick,manifoldblue] (c) --
+ \draw[->,dashed,thick,manifoldblue] (c) --
   node[midway,above,font=\footnotesize] {wybór $b$} (b);
  \draw[->,thick,manifoldred] (b) --
   node[midway,above,font=\footnotesize] {$\partial_B$} (db);
@@ -384,15 +429,21 @@ Jego brzeg mierzy właśnie tę przeszkodę.
 \end{tikzpicture}
 \caption{Odwzorowanie łączące: podnosimy cykl $c$, bierzemy brzeg
 podniesienia $b$, po czym odczytujemy go w $A_{n-1}$.
+Strzałka przerywana oznacza wybór podniesienia, nie kanoniczne odwzorowanie.
 Odwrócenie $i_{n-1}$ dotyczy tylko jego obrazu
 $\ker p_{n-1}$; całego odwzorowania $i_{n-1}$ nie odwracamy.}
 \label{fig:homologia-delta}
 \end{figure}
 
+\noindent\emph{Porównanie w Bibliotece matematycznej:} \atlasref{DG-06::thm:les-homologia}{DG-06: długi ciąg dokładny homologii}.
+
 \begin{twierdzenie}[Długi ciąg dokładny]
 \label{thm:les-homologia}
-Z krótkiego ciągu dokładnego kompleksów
-otrzymujemy naturalny długi ciąg dokładny
+Niech $R$ będzie pierścieniem z jedynką, a
+$0\to A_\bullet\xrightarrow{i}B_\bullet
+\xrightarrow{p}C_\bullet\to0$
+krótkim ciągiem dokładnym kompleksów lewych
+$R$-modułów. Otrzymujemy naturalny długi ciąg dokładny
 \begin{equation}\label{eq:les-homologia}
  \cdots\longrightarrow H_n(A)
  \xrightarrow{i_*}H_n(B)
@@ -402,12 +453,12 @@ otrzymujemy naturalny długi ciąg dokładny
  \longrightarrow\cdots.
 \end{equation}
 Odwzorowanie \emph{łączące} $\delta_n$ ma następujący
-konkretny wzór. Dla cyklu $c\in C_n$ wybieramy
+konkretny wzór. Dla $n\in\Z$ i cyklu $c\in Z_n(C)$ wybieramy
 podniesienie $b\in B_n$ z $p_n(b)=c$.
 Wtedy $\partial_B b=i_{n-1}(a)$ dla dokładnie
 jednego $a\in A_{n-1}$, a
 \begin{equation}\label{eq:delta-wzor}
- \delta_n[c]=[a]\in H_{n-1}(A).
+ \delta_n:H_n(C)\to H_{n-1}(A),\qquad \delta_n[c]=[a].
 \end{equation}
 Jeżeli kompleksy są zerowe w ujemnych stopniach,
 końcowy fragment ma postać
@@ -505,17 +556,15 @@ dokładności.
 
 \begin{uwaga}[Naturalność odwzorowania łączącego]
 \label{uwaga:les-naturalnosc}
-Jeżeli mamy odwzorowanie między dwoma krótkimi
-ciągami kompleksów, zgodne z $i,p$ i
-różniczkami, to odwzorowania na homologiach
+Interpretację kategorialną podano w \atlasref{KAT-04::cat:ex:connecting-natural}{KAT-04: naturalność odwzorowania łączącego}.
+Niech $0\to A_\bullet\xrightarrow{i}B_\bullet\xrightarrow{p}C_\bullet\to0$ oraz $0\to A'_\bullet\xrightarrow{i'}B'_\bullet\xrightarrow{p'}C'_\bullet\to0$ będą krótkimi ciągami dokładnymi kompleksów lewych modułów nad tym samym pierścieniem $R$ z jedynką. Jeżeli mamy odwzorowanie między tymi ciągami, zgodne z $i,p,i',p'$ i różniczkami, to odwzorowania na homologiach
 komutują także z $\delta$.
 Dokładniej, są to odwzorowania łańcuchowe
 $f_A:A\to A'$, $f_B:B\to B'$, $f_C:C\to C'$ spełniające
 $f_Bi=i'f_A$ oraz $p'f_B=f_Cp$.
 Istotnie, podniesienie $b$ cyklu $c$ przechodzi
 w podniesienie obrazu $c$, jego brzeg przechodzi
-w obraz $\partial_Bb$, a wstrzyknięcie $i$
-pozwala odczytać obraz tego samego $a$.
+w obraz $\partial_Bb$, a ponieważ $f_{B,n-1}i_{n-1}=i'_{n-1}f_{A,n-1}$, iniekcja $i'_{n-1}$ pozwala odczytać cykl $f_{A,n-1}(a)$.
 Równość na reprezentantach ma postać
 $\delta'_n(H_n(f_C)[c])
 =H_{n-1}(f_A)(\delta_n[c])$.
@@ -523,7 +572,8 @@ $\delta'_n(H_n(f_C)[c])
 
 \begin{przyklad}[Niezerowe odwzorowanie łączące]
 \label{prz:delta-izomorfizm}
-Niech $A_\bullet$ ma jedyny niezerowy moduł
+Niech $R\ne0$ będzie pierścieniem z jedynką.
+Niech $A_\bullet,B_\bullet,C_\bullet$ będą kompleksami lewych $R$-modułów. Niech $A_\bullet$ ma jedyny niezerowy moduł
 $A_0=R$, a $C_\bullet$ jedyny niezerowy
 moduł $C_1=R$. Niech $B_\bullet$ ma
 $B_1=B_0=R$ i różniczkę
@@ -545,19 +595,27 @@ rozszczepienia kompleksów.
 \section{Kohomologia algebraiczna i jej długi ciąg}
 \label{sec:kohomologia-algebraiczna}
 
+Do definiowania abstrakcyjnych kompleksów kołańcuchowych
+wystarcza dowolny pierścień z jedynką i moduły lewostronne.
+Dla pierścienia $R$ z jedynką, kompleksu łańcuchowego $C_\bullet$ lewych $R$-modułów, $n\in\Z$ i lewego $R$-modułu $G$ przez $\operatorname{Hom}_R(C_n,G)$ rozumiemy grupę homomorfizmów $R$-modułów $C_n\to G$ z dodawaniem punktowym. Przy konstrukcji \emph{kompleksu dualnego} z tych grup będziemy natomiast zakładać,
+że $R$ jest \emph{przemienny}: wtedy zbiór homomorfizmów
+jest naturalnie $R$-modułem przez
+$(r\varphi)(c)=r\varphi(c)$ dla $r\in R$, $\varphi\in\operatorname{Hom}_R(C_n,G)$, $c\in C_n$; przemienność $R$ zapewnia $R$-liniowość $r\varphi$. Dla pierścienia nieprzemiennego
+$\operatorname{Hom}_R(C_n,G)$ jest zawsze grupą abelową,
+ale bez dodatkowych struktur nie musi być lewym $R$-modułem.
+
 W homologii różniczka obniża stopień.
 Kohomologia powstaje z równie prostej
 konstrukcji, w której różniczka stopień
-\emph{podwyższa}. Gdy elementy kompleksu
-łańcuchowego są wektorami, elementy
-kompleksu dualnego są funkcjonałami:
+\emph{podwyższa}. Gdy $R$ jest ciałem, $C_\bullet$ kompleksem przestrzeni liniowych nad $R$ i $G=R$, elementy kompleksu dualnego są funkcjonałami liniowymi:
 zamiast brać brzeg wektora, oceniamy
 funkcjonał na brzegu.
 
 \begin{definicja}[Kompleks kołańcuchowy i kohomologia]
 \label{def:kohomologia-algebraiczna}
-\emph{Kompleks kołańcuchowy} $K^\bullet$ to
-moduły $K^n$ i homomorfizmy
+Niech $R$ będzie pierścieniem z jedynką.
+\emph{Kompleks kołańcuchowy} $K^\bullet$ nad $R$ to
+lewe $R$-moduły $K^n$, $n\in\Z$, i homomorfizmy $R$-modułów
 $d^n:K^n\to K^{n+1}$ z
 $d^{n+1}d^n=0$ dla $n\in\Z$. Jego \emph{kohomologią stopnia $n$}
 jest
@@ -565,26 +623,29 @@ jest
  H^n(K):=\frac{\ker(d^n:K^n\to K^{n+1})}
  {\operatorname{im}(d^{n-1}:K^{n-1}\to K^n)}.
 \end{equation}
-Elementy jądra nazywamy \emph{kocyklami},
+Dla każdego $n\in\Z$ elementy jądra nazywamy \emph{kocyklami},
 a elementy obrazu \emph{kobrzegami}.
-Odwzorowanie kołańcuchowe $F:K^\bullet\to L^\bullet$
-składa się z $F^n:K^n\to L^n$ spełniających
+Jeśli $L^\bullet$ jest drugim kompleksem
+kołańcuchowym lewych $R$-modułów, to
+\emph{odwzorowanie kołańcuchowe}
+$F:K^\bullet\to L^\bullet$ składa się
+z homomorfizmów $R$-modułów
+$F^n:K^n\to L^n$, $n\in\Z$, spełniających
 $d_L^nF^n=F^{n+1}d_K^n$.
 \end{definicja}
 
-Tak jak w dowodzie
+Niech $F:K^\bullet\to L^\bullet$ będzie odwzorowaniem kołańcuchowym między kompleksami nad tym samym pierścieniem. Tak jak w dowodzie
 Stwierdzenia~\ref{prop:homologia-funktor},
 odwzorowanie kołańcuchowe przenosi kocykle w
 kocykle i kobrzegi w kobrzegi:
-$d_LFz=Fdz=0$ oraz
-$F(d_Ku)=d_L(Fu)$. Wobec tego definiuje
-$H^n(F)[z]=[F^nz]$. Równość
+dla $n\in\Z$, $z\in\ker d_K^n$ i $u\in K^{n-1}$ mamy $d_L^n F^n z=F^{n+1}d_K^n z=0$ oraz $F^n(d_K^{n-1}u)=d_L^{n-1}(F^{n-1}u)$. Wobec tego definiuje
+$H^n(F):H^n(K)\to H^n(L)$, $H^n(F)[z]=[F^nz]$ dla $z\in\ker d_K^n$, $n\in\Z$. Równość
 $H^n(K)=0$ mówi dokładnie, że
 $K^{n-1}\to K^n\to K^{n+1}$
 jest dokładny w $K^n$.
 
 \begin{przyklad}[Kohomologia dwuwyrazowego kompleksu]
-Dla $K^0=K^1=\Z$, $d^0=\times2$
+Dla kompleksu kołańcuchowego $\Z$-modułów z $K^0=K^1=\Z$, $d^0:K^0\to K^1$, $d^0(k)=2k$
 i wszystkich innych modułów równych $0$
 otrzymujemy $H^0(K)=0$ oraz
 $H^1(K)=\Z/2\Z$. W stopniu $1$ nie ma
@@ -595,18 +656,19 @@ kobrzegami są liczby parzyste.
 
 \begin{stwierdzenie}[Kompleks dualny]
 \label{prop:kompleks-dualny}
-Dla kompleksu łańcuchowego $C_\bullet$
-i $R$-modułu $G$ połóżmy
+Niech $R$ będzie przemiennym pierścieniem z jedynką,
+$C_\bullet,D_\bullet$ kompleksami łańcuchowymi
+$R$-modułów, a $G$ modułem nad $R$. Połóżmy
 \[
  C^n(C;G):=\operatorname{Hom}_R(C_n,G),
- \qquad d^n\varphi:=\varphi\circ \partial_{n+1}.
+ \qquad d^n:C^n(C;G)\to C^{n+1}(C;G),\quad d^n\varphi:=\varphi\circ \partial_{n+1}.
 \]
-Wtedy $C^\bullet(C;G)$ jest kompleksem
+Wzory dotyczą $n\in\Z$ i $\varphi\in C^n(C;G)$. Wtedy $C^\bullet(C;G)$ jest kompleksem
 kołańcuchowym. Odwzorowanie łańcuchowe
 $f:C_\bullet\to D_\bullet$ daje odwzorowanie
 kołańcuchowe w odwrotną stronę,
 $f^*:C^\bullet(D;G)\to C^\bullet(C;G)$,
-$f^*(\varphi)=\varphi\circ f_n$.
+$f^*(\varphi)=\varphi\circ f_n$ dla $n\in\Z$, $\varphi\in\operatorname{Hom}_R(D_n,G)$.
 \end{stwierdzenie}
 \begin{proof}
 Dla $\varphi:C_n\to G$ mamy
@@ -631,7 +693,7 @@ Słowo \emph{dualny} wymaga tu ostrożności:
 zastosowanie $\operatorname{Hom}_R(-,G)$
 do krótkiego ciągu dokładnego modułów
 nie musi dać krótkiego ciągu dokładnego.
-Na przykład przy $G=\Z$ w ciągu
+Na przykład nad $R=\Z$, przy $G=\Z$, w ciągu
 $0\to2\Z\hookrightarrow\Z\to\Z/2\Z\to0$
 funkcjonał $2\Z\to\Z$, $2k\mapsto k$,
 nie przedłuża się do homomorfizmu
@@ -644,13 +706,15 @@ Twierdzenia~\ref{thm:les-homologia}.
 
 \begin{twierdzenie}[Długi ciąg kohomologii]
 \label{thm:les-kohomologia}
+Niech $R$ będzie pierścieniem z jedynką.
 Jeżeli w każdym stopniu dokładny jest
-krótki ciąg \emph{kompleksów kołańcuchowych}
+krótki ciąg kompleksów kołańcuchowych (strzałki $i,p$ są odwzorowaniami kołańcuchowymi)
+lewych $R$-modułów
 \[
  0\longrightarrow A^\bullet\xrightarrow{i}B^\bullet
  \xrightarrow{p}C^\bullet\longrightarrow0,
 \]
-to istnieje długi ciąg dokładny
+to dla $n\in\Z$ istnieje naturalny długi ciąg dokładny
 \begin{equation}\label{eq:les-kohomologia}
  \cdots\longrightarrow H^n(A)
  \xrightarrow{i_*}H^n(B)
@@ -658,6 +722,7 @@ to istnieje długi ciąg dokładny
  \xrightarrow{\delta^n}H^{n+1}(A)
  \xrightarrow{i_*}H^{n+1}(B)\longrightarrow\cdots.
 \end{equation}
+Strzałki $i_*$ i $p_*$ oznaczają homomorfizmy indukowane przez odwzorowania kołańcuchowe, a $\delta^n:H^n(C)\to H^{n+1}(A)$ wysyła $[c]$ na $[a]$, gdzie $c\in\ker d_C^n$, $b\in B^n$ spełnia $p^n(b)=c$, a $a\in A^{n+1}$ jest jedynym elementem z $i^{n+1}(a)=d_B^n(b)$. Naturalność dotyczy przemiennych diagramów krótkich ciągów dokładnych kompleksów kołańcuchowych.
 \end{twierdzenie}
 \begin{proof}
 Dla kocyklu $c\in C^n$ wybierzmy podniesienie
@@ -669,10 +734,9 @@ z $i(a)=d_Bb$.
 Ponieważ $i(d_Aa)=d_B^2b=0$,
 otrzymujemy kocykl $a$.
 Definiujemy $\delta^n[c]=[a]$.
-Jeśli podniesienie $b$ zastąpimy $b+i(u)$,
+Jeśli podniesienie $b$ zastąpimy $b+i(u)$ dla $u\in A^n$,
 to $a$ zmienia się na $a+d_Au$.
-Jeśli $c$ zastąpimy $c+d_Cv$, to po
-wyborze podniesienia $w$ dla $v$ możemy
+Jeśli $c$ zastąpimy $c+d_Cv$ dla $v\in C^{n-1}$, to po wyborze podniesienia $w\in B^{n-1}$ dla $v$ możemy
 zastąpić $b$ przez $b+d_Bw$,
 co w ogóle nie zmienia $d_Bb$.
 Oba wybory prowadzą zatem do tej
@@ -728,8 +792,8 @@ Stąd $\delta'^n H^n(f_C)=H^{n+1}(f_A)\delta^n$.
 Niech $C_\bullet$ będzie kompleksem
 przestrzeni liniowych nad ciałem
 $\mathbb K$, a
-$C^n=\operatorname{Hom}_{\mathbb K}(C_n,\mathbb K)$.
-Wtedy naturalne przypisanie
+$C^n=\operatorname{Hom}_{\mathbb K}(C_n,\mathbb K)$ dla $n\in\Z$, z różniczką $d^n\varphi=\varphi\circ\partial_{n+1}$.
+Wtedy dla każdego $n\in\Z$ naturalne przypisanie
 \begin{equation}\label{eq:field-duality}
  H^n(C^\bullet)
  \longrightarrow\operatorname{Hom}_{\mathbb K}
@@ -737,10 +801,11 @@ Wtedy naturalne przypisanie
  \qquad [\varphi]\longmapsto
      ([z]\longmapsto\varphi(z))
 \end{equation}
-jest izomorfizmem. Zakładamy, że
-przestrzenie pozwalają na wybór
-dopełnień podprzestrzeni
-(w szczególności wystarcza skończony wymiar).
+jest izomorfizmem przestrzeni liniowych nad $\mathbb K$. Wzór dotyczy $\varphi\in\ker d^n$, $z\in Z_n(C)$. Zakładamy możliwość wyboru
+dopełnień $Z_n(C)\subseteq C_n$ i
+$B_{n-1}(C)\subseteq C_{n-1}$ dla każdego $n$
+(w szczególności wystarcza skończony wymiar
+wszystkich przestrzeni $C_n$).
 \end{twierdzenie}
 \begin{proof}
 Jeżeli $\varphi\in C^n$ jest kocyklem,
@@ -760,7 +825,7 @@ mamy $(f^*\varphi)(z)=\varphi(fz)$. Zatem obie drogi, przez
 $H^n(f^*)$ lub przez prekompozycję z $H_n(f)$, dają ten sam funkcjonał.
 
 Aby pokazać surjektywność, weźmy
-$\ell:H_n=Z_n/B_n\to\mathbb K$.
+funkcjonał liniowy $\ell:H_n=Z_n/B_n\to\mathbb K$.
 Złożenie $Z_n\to H_n\xrightarrow{\ell}\mathbb K$
 jest liniowe i znika na $B_n$.
 Wybieramy dopełnienie $Z_n$ w $C_n$
@@ -791,10 +856,9 @@ w~\eqref{eq:field-duality} jest więc zerowe.
 \begin{uwaga}[Dlaczego ważne są współczynniki?]
 Nad $\Z$ odpowiednik~\eqref{eq:field-duality}
 może być fałszywy. Dla kompleksu
-$C_1=C_0=\Z$ z $\partial_1=\times2$ mamy
+$C_1=C_0=\Z$ z $\partial_1=\times2$ i zerowymi pozostałymi członami mamy
 $H_0(C)=\Z/2$ i $H_1(C)=0$,
-podczas gdy dla dualnego kompleksu
-$H^1(C^\bullet)=\Z/2$.
+podczas gdy dla dualnego kompleksu $C^\bullet=\operatorname{Hom}_{\Z}(C_\bullet,\Z)$ mamy $H^1(C^\bullet)=\Z/2$.
 Grupa $\operatorname{Hom}_{\Z}
 (H_1(C),\Z)$ jest zerowa.
 Ta dodatkowa klasa kohomologii
@@ -816,16 +880,19 @@ się kasują.
 
 \begin{definicja}[Homotopia łańcuchowa]
 \label{def:homotopia-lancuchowa}
-Dwa odwzorowania łańcuchowe $f,g:C_\bullet\to D_\bullet$
+Niech $R$ będzie pierścieniem z jedynką,
+a $C_\bullet,D_\bullet$ kompleksami lewych
+$R$-modułów. Dwa odwzorowania łańcuchowe
+$f,g:C_\bullet\to D_\bullet$
 są \emph{łańcuchowo homotopijne}, jeśli istnieją
-homomorfizmy $R$-modułów $h_n:C_n\to D_{n+1}$ takie, że
+homomorfizmy $R$-modułów $h_n:C_n\to D_{n+1}$ dla $n\in\Z$ takie, że
 \begin{equation}\label{eq:chain-homotopy}
  f_n-g_n=\partial^D_{n+1}h_n+h_{n-1}\partial^C_n
  \qquad\text{dla każdego }n.
 \end{equation}
 Kompleks $C_\bullet$ jest \emph{ściągalny},
 jeśli $\id_C$ jest łańcuchowo homotopijna
-z odwzorowaniem zerowym.
+z odwzorowaniem zerowym $C_\bullet\to C_\bullet$. Zapis $f\simeq g$ dla odwzorowań łańcuchowych oznacza tę właśnie homotopię.
 \end{definicja}
 
 Wzór~\eqref{eq:chain-homotopy} przypomina
@@ -837,6 +904,10 @@ znika, a pierwszy jest brzegiem.
 
 \begin{twierdzenie}[Homotopia nie zmienia homologii]
 \label{thm:homotopia-homologia}
+Niech $R$ będzie pierścieniem z jedynką,
+$C_\bullet,D_\bullet$ kompleksami lewych $R$-modułów,
+a $f,g:C_\bullet\to D_\bullet$
+odwzorowaniami łańcuchowymi.
 Jeśli $f$ i $g$ są łańcuchowo homotopijne,
 to $H_n(f)=H_n(g)$ dla każdego $n$.
 W szczególności kompleks ściągalny jest
@@ -870,8 +941,7 @@ odwrotne do siebie.
 \end{proof}
 
 \begin{przyklad}[Najprostsze ściągnięcie]
-Dla kompleksu
-$0\to R\xrightarrow{\id}R\to0$
+Niech $R$ będzie pierścieniem z jedynką. Dla kompleksu lewych $R$-modułów $0\to R\xrightarrow{\id}R\to0$
 z modułami w stopniach $1$ i $0$
 połóżmy $h_0:R=C_0\to C_1=R$
 równe identyczności, a pozostałe
@@ -884,13 +954,10 @@ daje $\id_C=\partial h+h\partial$.
 
 \begin{twierdzenie}[Algebraiczne skasowanie pary generatorów]
 \label{thm:kasowanie-pary}
-Niech $C_\bullet$ będzie kompleksem
-wolnych $R$-modułów z ustalonymi
-bazami, a $n\geq1$. Załóżmy, że
-przy generatorze $f\in C_{n-1}$
-we współrzędnych $\partial_n(e)$ dla pewnego
-generatora $e\in C_n$ stoi skalar
-odwracalny $u\in R$.
+Niech $R$ będzie pierścieniem z jedynką,
+a $C_\bullet$ kompleksem wolnych \emph{lewych}
+$R$-modułów z ustalonymi bazami.
+Niech $n\geq1$ będzie liczbą całkowitą. Załóżmy, że przy wektorze bazowym $f$ modułu $C_{n-1}$ we współrzędnych $\partial_n(e)$ dla pewnego wektora bazowego $e$ modułu $C_n$ stoi skalar odwracalny $u\in R$.
 Wtedy przez zmiany baz można rozłożyć
 $C_\bullet$ na sumę prostą
 podkompleksu i dwuwyrazowego kompleksu
@@ -899,7 +966,7 @@ podkompleksu i dwuwyrazowego kompleksu
  \xrightarrow{\ \partial_n\ }R\,\partial_n(e)
  \longrightarrow0,
 \]
-w którym $\partial_n$ jest izomorfizmem.
+skoncentrowanego w stopniach $n,n-1$, w którym $\partial_n:Re\to R\,\partial_n(e)$ jest izomorfizmem.
 Usunięcie tej pary nie zmienia homologii.
 \end{twierdzenie}
 \begin{proof}
@@ -918,21 +985,26 @@ Rzeczywiście, $f=u^{-1}(f'-v)$
 pozwala przejść w obie strony
 między rozkładami.
 
-Dla $x\in M$ zapiszmy
+Dla bazowego $x\in M$ zapiszmy
 $\partial_n(x)=a(x)f+w(x)$,
 gdzie $a(x)\in R$ i $w(x)\in N$.
-Zmieńmy też bazę w stopniu $n$,
-zastępując każdy bazowy $x\in M$
-wektorem $x':=x-u^{-1}a(x)e$.
-Wtedy
+Zmieńmy bazę w stopniu $n$,
+zastępując taki $x$ wektorem
+$x':=x-a(x)u^{-1}e$. Skalary stoją
+\emph{z lewej}, ponieważ pracujemy z lewymi
+$R$-modułami. Wtedy, bez zakładania
+przemienności $R$, otrzymujemy
 \[
  \partial_n(x')
- =a(x)f+w(x)-u^{-1}a(x)(uf+v)
- =w(x)-u^{-1}a(x)v\in N.
+ =a(x)f+w(x)-a(x)u^{-1}(uf+v)
+ =w(x)-a(x)u^{-1}v\in N.
 \]
 Nowe wektory $x'$ razem z $e$
 tworzą bazę $C_n$: możemy odzyskać
-$x=x'+u^{-1}a(x)e$.
+$x=x'+a(x)u^{-1}e$.
+Przestawienie czynników w tym miejscu byłoby błędem
+nad pierścieniem nieprzemiennym: odtwarzamy dokładnie
+składnik odjęty w definicji $x'$.
 Oznaczmy ich rozpiętość przez $M'$.
 Mamy zatem $\partial_n(Re)=Rf'$
 i $\partial_n(M')\subseteq N$.
@@ -940,8 +1012,7 @@ i $\partial_n(M')\subseteq N$.
 Równość $\partial_{n-1}(f')=\partial_{n-1}\partial_n(e)=0$
 mówi, że z $Rf'$ nie wychodzi
 różniczka. Z kolei dla $y\in C_{n+1}$
-zapiszmy $\partial_{n+1}(y)=t e+x'$,
-$x'\in M'$. Po zastosowaniu $\partial_n$
+zapiszmy $\partial_{n+1}(y)=t e+x'$ dla $t\in R$ i $x'\in M'$. Po zastosowaniu $\partial_n$
 dostajemy
 $0=\partial_n\partial_{n+1}(y)=t f'+\partial_n(x')$.
 Pierwszy składnik należy do $Rf'$,
@@ -956,18 +1027,42 @@ w całym kompleksie.
 
 Na tym dwuwyrazowym składniku
 homotopia $h_{n-1}(f')=e$,
-zerowa w innych stopniach,
+przedłużona $R$-liniowo i zerowa
+w innych stopniach,
 spełnia $\id=\partial h+h\partial$.
 Jest on ściągalny. Przedłużmy tę homotopię przez zero na
-pozostałym podkompleksie $D$. Dla rzutu $p:C\to D$ i włączenia
-$j:D\to C$ otrzymujemy $pj=\id_D$ oraz
-$\id_C-jp=\partial h+h\partial$. Rzut i włączenie
+pozostałym podkompleksie $D$. Dla rzutu łańcuchowego $p:C_\bullet\to D_\bullet$ i zanurzenia łańcuchowego $j:D_\bullet\to C_\bullet$ otrzymujemy $pj=\id_D$ oraz
+$\id_C-jp=\partial h+h\partial$. Rzut i zanurzenie
 wyznaczają odwrotne izomorfizmy
 na homologiach na mocy
 Twierdzenia~\ref{thm:homotopia-homologia}.
 \end{proof}
 
-Nad $\Z$ jednostkami są tylko $1$ i $-1$.
+\begin{uwaga}[Dlaczego kolejność współczynników ma znaczenie?]
+\label{uwaga:nieprzemienny-pivot-top}
+Dla pierścienia nieprzemiennego $R$ z jedynką, $a\in R$ i odwracalnego $u\in R$ na ogół $a u^{-1}\ne u^{-1}a$. Na przykład w
+$R=M_2(\Z/2\Z)$ wybierzmy
+\[
+ u=\begin{pmatrix}1&1\\0&1\end{pmatrix},
+ \qquad
+ a=\begin{pmatrix}0&0\\1&0\end{pmatrix}.
+\]
+Mamy $u^2=I$, a bezpośrednie mnożenie daje
+\[
+ au^{-1}=\begin{pmatrix}0&0\\1&1\end{pmatrix},
+ \qquad
+ u^{-1}a=\begin{pmatrix}1&0\\1&0\end{pmatrix}.
+\]
+Przy lewostronnym module
+$\partial(e)=u f+v$ i $\partial(x)=a f+w$
+to $x-a u^{-1}e$ usuwa współczynnik przy $f$:
+$a-a u^{-1}u=0$. Wyrażenie $x-u^{-1}a e$
+nie ma tej własności, ponieważ
+$u^{-1}a u\ne a$. Zmiana kolejności w
+dowodzie nie byłaby więc jedynie zmianą zapisu.
+\end{uwaga}
+
+W pierścieniu $\Z$ elementami odwracalnymi są tylko $1$ i $-1$.
 Współczynnik $2$ w różniczce
 $\Z\xrightarrow{\times2}\Z$ nie pozwala
 wykonać takiego skasowania: pozostała
@@ -981,8 +1076,7 @@ Jeżeli $C_\bullet$ jest kompleksem
 przestrzeni liniowych nad ciałem
 $\mathbb K$ i $H_n(C)=0$ dla wszystkich
 $n$, to $C_\bullet$ jest ściągalny.
-Wystarczy, aby każda podprzestrzeń
-$Z_n(C)\subseteq C_n$ miała dopełnienie;
+Zakładamy możliwość wyboru dopełnienia każdej podprzestrzeni $Z_n(C)\subseteq C_n$;
 warunek ten zachodzi zawsze przy
 skończonych wymiarach.
 \end{stwierdzenie}
@@ -1044,16 +1138,130 @@ Twierdzenia~\ref{thm:homotopia-homologia}
 działa nad każdym pierścieniem.
 \end{przyklad}
 
+\begin{twierdzenie}[Algebraiczna formuła Künnetha nad ciałem]
+\label{thm:at-kunneth-complex-field}
+Niech $\mathbb K$ będzie ciałem, a $C_\bullet,D_\bullet$
+kompleksami łańcuchowymi przestrzeni liniowych nad
+$\mathbb K$, indeksowanymi przez liczby całkowite.
+Iloczyn tensorowy kompleksów ma człony
+\[
+ (C\otimes_{\mathbb K}D)_n=
+ \bigoplus_{\substack{p,q\in\Z\\p+q=n}}C_p\otimes_{\mathbb K}D_q
+\]
+i różniczkę
+$\partial(c\otimes d)=\partial_Cc\otimes d+
+(-1)^p c\otimes\partial_Dd$ dla $c\in C_p$, $d\in D_q$.
+Dla każdej liczby całkowitej $n$ naturalne odwzorowanie
+\[
+ \bigoplus_{p+q=n}H_p(C)\otimes_{\mathbb K}H_q(D)
+ \longrightarrow H_n(C\otimes_{\mathbb K}D),\qquad
+ [z]\otimes[w]\longmapsto[z\otimes w]
+\]
+jest izomorfizmem przestrzeni liniowych nad $\mathbb K$;
+w tym wzorze $p,q\in\Z$, a $z\in\ker\partial_{C,p}$,
+$w\in\ker\partial_{D,q}$. Nie zakładamy skończonych wymiarów
+ani ograniczoności kompleksów.
+\end{twierdzenie}
+\begin{proof}
+Różniczka jest dobrze określona przez dwuliniowość
+na każdym składniku sumy prostej i zachowuje skończoność
+nośnika. W jej kwadracie wyrazy mieszane mają współczynniki
+$(-1)^{p-1}$ i $(-1)^p$, a pozostałe wyrazy znikają
+na mocy $\partial_C^2=\partial_D^2=0$.
+Tensor dwóch cykli $z\in C_p$, $w\in D_q$ jest cyklem.
+Jeśli $z=\partial_C u$ dla $u\in C_{p+1}$,
+to $z\otimes w=\partial(u\otimes w)$;
+jeśli $w=\partial_D v$ dla $v\in D_{q+1}$,
+to $z\otimes w=(-1)^p\partial(z\otimes v)$.
+Dlatego podany wzór wyznacza dwuliniową mapę na klasach,
+a więc odwzorowanie liniowe z sumy prostej. Komutuje ono
+z odwzorowaniami indukowanymi przez pary odwzorowań
+łańcuchowych stopnia zero, co daje naturalność.
+
+Dla kompleksu $C$ oznaczmy $Z_p=\ker\partial_{C,p}$,
+$B_p=\operatorname{im}\partial_{C,p+1}$.
+Wybierzmy dopełnienia $L_p,T_p$ tak, że
+$Z_p=B_p\oplus L_p$ oraz $C_p=Z_p\oplus T_p$.
+Istnieją one przez wybór baz przestrzeni liniowych.
+Wtedy $L=(L_p)_{p\in\Z}$ jest podkompleksem o zerowej
+różniczce, a $L_p\to H_p(C)$, $z\mapsto[z]$,
+jest izomorfizmem. Podkompleks $S$ o członach
+$S_p=B_p\oplus T_p$ jest acykliczny: ograniczenie
+$\partial_{C,p}|_{T_p}$ jest izomorfizmem na $B_{p-1}$,
+gdyż $T_p\cap Z_p=0$ oraz $\partial_C(C_p)=B_{p-1}$.
+Zatem $C=L\oplus S$, a Stwierdzenie~\ref{prop:acykliczny-sciagalny}
+daje kontrakcję $h=(h_p:S_p\to S_{p+1})_{p\in\Z}$
+z $\partial_S h+h\partial_S=\id_S$.
+Dla $D$ w identyczny sposób otrzymujemy rozkład
+$D=L'\oplus S'$ i kontrakcję $h'$ kompleksu $S'$.
+
+Dla dowolnego $\Z$-stopniowanego kompleksu łańcuchowego
+$E$ przestrzeni liniowych nad $\mathbb K$ tensor
+$S\otimes_{\mathbb K} E$ jest ściągalny.
+Dla $s\in S_p$, $e\in E_q$ definiujemy operator
+$H:S\otimes_{\mathbb K} E\to S\otimes_{\mathbb K} E$
+stopnia $1$ przez $H(s\otimes e)=h(s)\otimes e$.
+Wtedy
+\[
+\begin{aligned}
+ (\partial H+H\partial)(s\otimes e)
+ &= (\partial_S h+h\partial_S)s\otimes e\\
+ &\quad+\bigl((-1)^{p+1}+(-1)^p\bigr)
+                 h(s)\otimes\partial_E e\\
+ &=s\otimes e.
+\end{aligned}
+\]
+Dla $E\otimes S'$ stosujemy operator
+$G:E\otimes_{\mathbb K} S'\to E\otimes_{\mathbb K} S'$
+stopnia $1$, dany przez $G(e\otimes s')=(-1)^p e\otimes h'(s')$
+na $e\in E_p$, $s'\in S'_q$. Wtedy
+\[
+\begin{aligned}
+ (\partial G+G\partial)(e\otimes s')
+ &=\bigl((-1)^p+(-1)^{p-1}\bigr)
+                  \partial_E e\otimes h'(s')\\
+ &\quad+ e\otimes(\partial_{S'}h'+h'\partial_{S'})s'\\
+ &=e\otimes s'.
+\end{aligned}
+\]
+Oba operatory są dobrze określone na sumach prostych,
+ponieważ zachowują skończoność nośnika.
+Z rozkładu $C\otimes D$ na cztery podkompleksy
+$L\otimes L'$, $L\otimes S'$, $S\otimes L'$
+oraz $S\otimes S'$ tylko pierwszy może więc mieć
+niezerową homologię. Ma on zerową różniczkę.
+Pod identyfikacjami $H_p(C)\cong L_p$,
+$H_q(D)\cong L'_q$ podane w tezie odwzorowanie
+jest identycznością na $\bigoplus_{p+q=n}L_p\otimes L'_q$,
+co dowodzi bijektywności.
+\end{proof}
+
+Dla $\Z$-stopniowanych kompleksów kołańcuchowych
+$A^\bullet,B^\bullet$ przestrzeni liniowych nad ciałem
+$\mathbb K$, z koróżniczkami odpowiednio $d_A,d_B$,
+stosujemy powyższe twierdzenie do kompleksów
+$C_n=A^{-n}$, $D_n=B^{-n}$ z różniczkami
+$\partial_{C,n}=d_A^{-n}$ i $\partial_{D,n}=d_B^{-n}$.
+Ponieważ $(-1)^{-p}=(-1)^p$, tensorowa koróżniczka
+na $a\in A^p$, $b\in B^q$ ma postać
+$d(a\otimes b)=d_Aa\otimes b+(-1)^p a\otimes d_Bb$,
+a dla każdej liczby całkowitej $n$ otrzymujemy izomorfizm
+\[
+ \bigoplus_{p+q=n}H^p(A^\bullet)\otimes_{\mathbb K}H^q(B^\bullet)
+ \cong H^n(A^\bullet\otimes_{\mathbb K}B^\bullet),
+ \qquad [a]\otimes[b]\longmapsto[a\otimes b].
+\]
+Tutaj $p,q\in\Z$, $a\in\ker d_A^p$, $b\in\ker d_B^q$,
+a iloczyn tensorowy kompleksów kołańcuchowych także
+ma w każdym stopniu sumę prostą składników.
+
 \section{Ilorazy, ciągi względne i filtracje}
 \label{sec:iloraz-filtracja}
 
-Podkompleks $A_\bullet\subseteq C_\bullet$
-oznacza podmoduły $A_n\subseteq C_n$
-we wszystkich stopniach, takie że
-$\partial_C(A_n)\subseteq A_{n-1}$.
-Definiujemy \emph{kompleks ilorazowy}
+Niech $C_\bullet$ będzie kompleksem łańcuchowym lewych modułów nad pierścieniem $R$ z jedynką. Podkompleks $A_\bullet\subseteq C_\bullet$ oznacza rodzinę podmodułów $A_n\subseteq C_n$ dla $n\in\Z$, taką że
+$\partial_C(A_n)\subseteq A_{n-1}$ dla każdego $n\in\Z$. Różniczką podkompleksu jest ograniczenie różniczki $C_\bullet$. Definiujemy \emph{kompleks ilorazowy}
 $(C/A)_n=C_n/A_n$ i
-$\partial_{C/A}[c]=[\partial_Cc]$.
+$\partial_{C/A,n}:C_n/A_n\to C_{n-1}/A_{n-1}$, $\partial_{C/A,n}(c+A_n)=\partial_n c+A_{n-1}$ dla $c\in C_n$. Klasę w odpowiednim ilorazie modułów oznaczamy tu $[c]$.
 Jeśli $[c]=[c+a]$ dla $a\in A_n$,
 to $[\partial_Cc]=[\partial_Cc+\partial_Ca]$;
 różniczka ilorazowa jest dobrze
@@ -1061,8 +1269,10 @@ określona i jej kwadrat wynosi zero.
 
 \begin{stwierdzenie}[Długi ciąg ilorazu]
 \label{prop:ses-iloraz}
-Dla podkompleksu $A_\bullet\subseteq C_\bullet$
-ciąg
+Niech $R$ będzie pierścieniem z jedynką,
+a $A_\bullet\subseteq C_\bullet$ podkompleksem
+kompleksu lewych $R$-modułów.
+Wtedy ciąg
 \[
  0\longrightarrow A_\bullet
  \longrightarrow C_\bullet
@@ -1075,7 +1285,7 @@ długi ciąg
  \cdots\to H_n(A)\to H_n(C)\to H_n(C/A)
  \xrightarrow{\delta_n}H_{n-1}(A)\to\cdots.
 \end{equation}
-Jeśli $\xi\in H_n(C/A)$, to możemy
+Dla $n\in\Z$, jeśli $\xi\in H_n(C/A)$, to możemy
 reprezentować ją elementem $c\in C_n$
 z $\partial_Cc\in A_{n-1}$, a wtedy
 $\delta_n\xi=[\partial_Cc]$. Tutaj $c$ najpierw wyznacza cykl
@@ -1083,7 +1293,7 @@ $c+A_n$ w kompleksie ilorazowym, a dopiero jego klasa modulo
 brzegi jest elementem $\xi$; są to dwa różne przejścia do ilorazu.
 \end{stwierdzenie}
 \begin{proof}
-W każdym stopniu włączenie $A_n\to C_n$
+W każdym stopniu zanurzenie $A_n\to C_n$
 jest iniekcją, projekcja $C_n\to C_n/A_n$
 jest surjekcją, a jej jądrem jest $A_n$.
 Oba odwzorowania komutują z różniczkami
@@ -1098,7 +1308,7 @@ przy podniesieniu $c$ daje dokładnie
 klasę $[\partial_Cc]$.
 \end{proof}
 
-Symbol $H_n(C,A):=H_n(C/A)$ będziemy
+Dla podkompleksu $A_\bullet\subseteq C_\bullet$ i $n\in\Z$ symbol $H_n(C,A):=H_n(C/A)$ będziemy
 nazywać \emph{względną homologią
 algebraiczną} kompleksu $C$ względem
 podkompleksu $A$. Jest to definicja
@@ -1110,8 +1320,7 @@ osobno sprawdzić, że odpowiednie
 \begin{stwierdzenie}[Względna kohomologia nad ciałem]
 \label{prop:wzgledna-kohomologia}
 Jeśli $A_\bullet\subseteq C_\bullet$
-jest podkompleksem przestrzeni liniowych
-nad ciałem $\mathbb K$, to wzięcie
+jest podkompleksem kompleksu łańcuchowego $C_\bullet$ przestrzeni liniowych nad ciałem $\mathbb K$ (zakładamy możliwość wyboru dopełnień $A_n$ w $C_n$), to wzięcie
 funkcjonałów daje krótki ciąg dokładny
 kompleksów kołańcuchowych
 \[
@@ -1121,7 +1330,7 @@ kompleksów kołańcuchowych
  \to\operatorname{Hom}_{\mathbb K}(A,\mathbb K)
  \to0.
 \]
-Jeśli $H^n(C,A;\mathbb K)$ oznacza
+Zapis $\operatorname{Hom}_{\mathbb K}(D,\mathbb K)$ oznacza tu kompleks kołańcuchowy z członami $\operatorname{Hom}_{\mathbb K}(D_n,\mathbb K)$ i różniczkami ze Stwierdzenia~\ref{prop:kompleks-dualny}, dla kompleksów $D=C/A,C,A$. Dla $n\in\Z$, jeśli $H^n(C,A;\mathbb K)$ oznacza
 kohomologię pierwszego z nich, to mamy
 długi ciąg
 \[
@@ -1158,8 +1367,9 @@ Twierdzenie~\ref{thm:les-kohomologia}.
 
 \begin{stwierdzenie}[Trzy zagnieżdżone kompleksy]
 \label{prop:les-potrojny}
-Jeśli $A_\bullet\subseteq B_\bullet
-\subseteq C_\bullet$, to istnieje
+Niech $R$ będzie pierścieniem z jedynką,
+a $C_\bullet$ kompleksem łańcuchowym lewych $R$-modułów oraz $A_\bullet\subseteq B_\bullet\subseteq C_\bullet$ zagnieżdżonymi podkompleksami.
+Wtedy istnieje
 krótki ciąg dokładny kompleksów
 \[
  0\longrightarrow B_\bullet/A_\bullet
@@ -1175,7 +1385,7 @@ i wynikający z niego długi ciąg
 \end{stwierdzenie}
 \begin{proof}
 W stopniu $n$ pierwsze odwzorowanie
-$[b]_A\mapsto[b]_A$ jest iniektywne:
+$b+A_n\mapsto b+A_n$ dla $b\in B_n$ jest iniektywne (klasę modulo $A_n$ oznaczamy $[b]_A$):
 jeśli $[b]_A=0$ w $C_n/A_n$, to
 $b\in A_n$, więc była już zerowa w
 $B_n/A_n$. Ostatnie odwzorowanie
@@ -1183,7 +1393,7 @@ $[c]_A\mapsto[c]_B$ jest dobrze
 określone, bo $A_n\subseteq B_n$,
 i surjektywne, bo każda klasa modulo
 $B_n$ ma reprezentanta $c\in C_n$.
-Jej jądro składa się z klas
+Jądro ostatniego odwzorowania składa się z klas
 $[c]_A$ z $c\in B_n$, czyli jest
 obrazem pierwszego odwzorowania.
 Różniczki zachowują wszystkie trzy
@@ -1194,14 +1404,16 @@ Twierdzenie~\ref{thm:les-homologia}.
 
 \begin{definicja}[Filtracja kompleksu]
 \label{def:filtracja-kompleksu}
-Przez \emph{skończoną filtrację rosnącą} rozumiemy tutaj ciąg
-podkompleksów
+Niech $C_\bullet$ będzie kompleksem łańcuchowym
+nad pierścieniem $R$ z jedynką i niech $N\geq0$ będzie
+liczbą całkowitą. Przez \emph{skończoną filtrację rosnącą}
+rozumiemy tutaj ciąg podkompleksów
 \[
  0=F_{-1}C_\bullet\subseteq
  F_0C_\bullet\subseteq\cdots\subseteq
  F_NC_\bullet=C_\bullet.
 \]
-Iloraz $F_pC/F_{p-1}C$ opisuje
+Dla $p\in\{0,\ldots,N\}$ iloraz $F_pC/F_{p-1}C$ opisuje
 algebraicznie \emph{nową warstwę}
 w kroku $p$. W każdym kroku mamy
 krótki ciąg dokładny
@@ -1212,9 +1424,12 @@ i odpowiadający mu długi ciąg homologii.
 
 \begin{wniosek}[Zmiana skoncentrowana w jednym stopniu]
 \label{wn:filtracja-jeden-stopien}
-Niech $A\subseteq B$ będzie podkompleksem
-w nieujemnych stopniach i niech
-$H_j(B/A)=0$ dla $j\ne q$, $q\geq1$.
+Niech $R$ będzie pierścieniem z jedynką,
+a $A_\bullet\subseteq B_\bullet$ podkompleksem
+kompleksu lewych $R$-modułów w stopniach
+nieujemnych. Załóżmy, że
+$H_j(B/A)=0$ dla wszystkich $j\in\Z$ różnych od $q$, gdzie $q\geq1$
+jest liczbą całkowitą.
 Wówczas $H_j(A)\to H_j(B)$ jest
 izomorfizmem dla $j\notin\{q,q-1\}$,
 a pozostałe zmiany opisuje ciąg
@@ -1243,14 +1458,22 @@ co daje dokładnie~\eqref{eq:jedna-warstwa}.
 \end{proof}
 
 \begin{uwaga}[Co mówi odwzorowanie łączące?]
-W~\eqref{eq:jedna-warstwa} element
-nowej warstwy może zwiększyć
-$H_q(B)$, jeśli ma zerowy obraz
-przez $\delta_q$. Może też sprawić,
-że wcześniejsza klasa w
-$H_{q-1}(A)$ stanie się brzegiem:
-tak dzieje się, jeśli leży w
-$\operatorname{im}\delta_q$.
+Przy założeniach Wniosku~\ref{wn:filtracja-jeden-stopien} dokładność~\eqref{eq:jedna-warstwa} daje izomorfizmy
+\[
+ \frac{H_q(B)}{\operatorname{im}(H_q(A)\to H_q(B))}
+ \cong\ker\delta_q,\qquad
+ H_{q-1}(B)\cong
+ \frac{H_{q-1}(A)}{\operatorname{im}\delta_q}.
+\]
+Pierwszy wynika z twierdzenia o izomorfizmie dla
+$H_q(B)\to H_q(B/A)$, którego obrazem jest $\ker\delta_q$.
+Drugi wynika z surjektywności $H_{q-1}(A)\to H_{q-1}(B)$
+i opisu jej jądra. Zatem niezerowa klasa nowej warstwy
+w $\ker\delta_q$ podnosi się do klasy w $H_q(B)$
+niepochodzącej z $H_q(A)$; podniesienie nie musi być
+jednoznaczne. Wcześniejsza klasa w $H_{q-1}(A)$
+staje się zerowa w $H_{q-1}(B)$ dokładnie wtedy,
+gdy należy do $\operatorname{im}\delta_q$.
 Ten jeden fragment ciągu odróżnia
 \emph{powstanie klasy} od
 \emph{zabicia klasy}, bez odwoływania
@@ -1270,19 +1493,19 @@ Nie wymaga jeszcze żadnej konstrukcji
 
 \begin{twierdzenie}[Algebraiczny Mayer--Vietoris]
 \label{thm:mv-algebraiczny}
-Niech $A_\bullet$ i $B_\bullet$ będą
-podkompleksami $C_\bullet$. Wtedy
-$A\cap B$ i $A+B$ też są podkompleksami,
+Niech $R$ będzie pierścieniem z jedynką,
+a $A_\bullet,B_\bullet$ podkompleksami
+kompleksu lewych $R$-modułów $C_\bullet$. Wtedy
+$A\cap B$ i $A+B$ (ze stopniowymi przecięciami i sumami odpowiednio $A_n\cap B_n$, $A_n+B_n$ dla $n\in\Z$) też są podkompleksami,
 a ciąg
 \begin{equation}\label{eq:mv-ses}
  0\longrightarrow A\cap B
  \xrightarrow{\ j\ }A\oplus B
  \xrightarrow{\ q\ }A+B
  \longrightarrow0,
- \quad j(x)=(x,-x),\quad q(a,b)=a+b
+ \quad j_n(x)=(x,-x),\quad q_n(a,b)=a+b
 \end{equation}
-jest krótkim ciągiem dokładnym kompleksów.
-W szczególności mamy długi ciąg dokładny
+jest krótkim ciągiem dokładnym kompleksów; wzory dotyczą $x\in A_n\cap B_n$, $a\in A_n$, $b\in B_n$ i $n\in\Z$. W szczególności mamy długi ciąg dokładny
 \begin{equation}\label{eq:mv-les}
  \cdots\to H_n(A\cap B)\to H_n(A)\oplus H_n(B)
  \to H_n(A+B)\xrightarrow{\delta}
@@ -1334,14 +1557,11 @@ podany wzór i objaśnia znak.
 
 \begin{przyklad}[Niezerowy brzeg z przecięcia]
 \label{prz:mv-niezerowa-delta}
-Nad ciałem $\mathbb K$ weźmy kompleks
-z $C_1=\mathbb K u\oplus\mathbb K v$,
+Nad ciałem $\mathbb K$ weźmy kompleks przestrzeni liniowych z ustalonymi bazami $(u,v)$ w stopniu $1$ i $(x,y)$ w stopniu $0$, czyli z $C_1=\mathbb K u\oplus\mathbb K v$,
 $C_0=\mathbb K x\oplus\mathbb K y$,
 $\partial(u)=x-y$ i $\partial(v)=y-x$,
 zerowy w pozostałych stopniach.
-Niech $A_1=\mathbb K u$, $B_1=\mathbb K v$,
-ale $A_0=B_0=C_0$. Są to podkompleksy,
-$A+B=C$, zaś $A\cap B$ jest
+Niech $A_\bullet,B_\bullet$ będą podkompleksami z $A_1=\mathbb K u$, $B_1=\mathbb K v$, $A_0=B_0=C_0$ i zerowymi pozostałymi członami, z różniczkami ograniczonymi z $C_\bullet$. Są to podkompleksy, ponieważ $A_0=B_0=C_0$ i pozostałe odpowiednie człony są zerowe. Mamy $A+B=C$, zaś $A\cap B$ jest
 skoncentrowany w stopniu $0$
 i ma tam moduł $\mathbb K x\oplus\mathbb K y$.
 Element $u+v$ jest cyklem w $C_1$.
@@ -1349,7 +1569,7 @@ Jego podniesienie do $A_1\oplus B_1$ to $(u,v)$,
 którego brzeg wynosi
 $(x-y,y-x)=j(x-y)$. Stąd
 \[
- \delta[u+v]=[x-y]
+ \delta_1[u+v]=[x-y]
  \in H_0(A\cap B)=\mathbb K x\oplus\mathbb K y,
 \]
 klasa niezerowa. Widzimy, jak brzeg
@@ -1364,7 +1584,7 @@ cykl w ich sumie.
 Wybór pierścienia $R$ wpływa na
 wynik homologiczny. Kompleks
 wolnych grup abelowych
-można sprowadzić modulo $m$,
+można sprowadzić modulo liczbę całkowitą $m\geq2$,
 lecz homologia po tej operacji
 nie polega zawsze wyłącznie
 na redukcji dawnej homologii:
@@ -1373,10 +1593,7 @@ dochodzi torsja z poprzedniego stopnia.
 \begin{twierdzenie}[Redukcja współczynników modulo $m$]
 \label{thm:mod-m-homologia}
 Niech $C_\bullet$ będzie kompleksem
-wolnych grup abelowych, a $m\geq2$.
-Różniczki wyznaczają kompleks
-$(C/mC)_n=C_n/mC_n$. Dla każdego
-$n$ istnieje krótki ciąg dokładny
+wolnych grup abelowych, a $m\geq2$ liczbą całkowitą. Różniczki wyznaczają kompleks $\Z/m\Z$-modułów $(C/mC)_n=C_n/mC_n$ z różniczkami $[c]\mapsto[\partial_n c]$ dla $c\in C_n$, $n\in\Z$, gdzie $[c]=c+mC_n$ i $[k]\in\Z/m\Z$ działa przez $[k][c]=[kc]$. Wzory nie zależą od reprezentantów, ponieważ $\partial_n(mc')=m\partial_n(c')$ i $mC_n$ jest podmodułem. Dla każdego $n\in\Z$ istnieje krótki ciąg dokładny
 \begin{equation}\label{eq:mod-m-homologia}
  0\longrightarrow H_n(C)/mH_n(C)
  \longrightarrow H_n(C/mC)
@@ -1431,58 +1648,121 @@ $\partial c=ma$ dla pewnego $a\in C_{n-1}$.
 Element $a$ jest jednoznaczny, bo mnożenie przez $m$ jest iniektywne.
 Ponadto $m\partial a=0$ wymusza $\partial a=0$,
 a $m[a]=[\partial c]=0$. Zatem strzałka wysyła $[\bar c]$ na $[a]$.
+Jeżeli zastąpimy $c$ przez $c+mt$, to $a$ zmieni się
+na $a+\partial t$, a więc jego klasa homologii się nie zmieni.
+Jeśli zastąpimy cykl $\bar c$ cyklem
+$\bar c+\partial\bar w$, możemy wybrać podniesienie
+$c+\partial w$ i otrzymujemy ten sam $a$.
+Wzór zależy więc tylko od klasy $[\bar c]$.
 Jest naturalna względem odwzorowań łańcuchowych, gdyż
 $\partial f(c)=mf(a)$; pierwsza strzałka wysyła klasę cyklu
 $[z]$ modulo $mH_n(C)$ na klasę $z$ modulo $m$.
 \end{proof}
 
 \begin{przyklad}[Nowa homologia po redukcji]
-Dla $C_1=C_0=\Z$ i $\partial_1=\times2$
-otrzymaliśmy $H_1(C)=0$ oraz
-$H_0(C)=\Z/2$. Po redukcji modulo
+Dla kompleksu z $C_1=C_0=\Z$, $\partial_1=\times2$ i zerowymi pozostałymi członami otrzymaliśmy $H_1(C)=0$ oraz
+$H_0(C)=\Z/2\Z$. Po redukcji modulo
 $2$ różniczka $\times2$ staje się
 zerowa, a więc
-$H_1(C/2C)\cong H_0(C/2C)\cong\Z/2$.
+$H_1(C/2C)\cong H_0(C/2C)\cong\Z/2\Z$.
 Nowa klasa stopnia $1$ pochodzi
 w~\eqref{eq:mod-m-homologia} z
-$H_0(C)[2]=\Z/2$, choć wcześniejsze
+$H_0(C)[2]=\Z/2\Z$, choć wcześniejsze
 $H_1(C)$ było zerowe.
 \end{przyklad}
 
+\begin{przyklad}[Dwie różne klasy po zmianie współczynników]
+\label{prz:redukcja-mod2-trzy-stopnie}
+Przeanalizujmy dokładniej kompleks z
+Przykładu~\ref{prz:homologia-rachunki}:
+$C_2=\Z$, $C_1=\Z^2$, $C_0=\Z$,
+z różniczkami
+$\partial_2(t)=(0,2t)$ i $\partial_1(x,y)=x$.
+Nad $\Z$ mamy $H_2(C)=H_0(C)=0$
+oraz $H_1(C)\cong\Z/2\Z$, reprezentowaną
+przez klasę $(0,1)$. Istotnie,
+$\ker\partial_1=0\oplus\Z$,
+a $\operatorname{im}\partial_2=0\oplus2\Z$.
+
+Po przejściu do $\Z/2\Z$ odwzorowanie
+$\partial_2$ znika, ale $\partial_1$
+nadal jest rzutem na pierwszą współrzędną.
+W rezultacie
+$H_2(C/2C)\cong\Z/2\Z$,
+$H_1(C/2C)\cong\Z/2\Z$ i
+$H_0(C/2C)=0$. Wzór na odwzorowanie
+łączące~\eqref{eq:delta-wzor} wyjaśnia
+klasę w stopniu $2$: cykl
+$\bar1=1+2\Z\in(C/2C)_2$ podnosimy do $1\in C_2$,
+którego brzeg to $(0,2)=2(0,1)$.
+Zatem
+$\delta_2[\bar1]=[(0,1)]\in H_1(C)[2]$.
+Obie grupy mają po dwa elementy, a obraz generatora
+$[\bar1]$ jest niezerowy, więc $\delta_2$ jest izomorfizmem.
+Klasa w stopniu $1$ pochodzi natomiast
+z $H_1(C)/2H_1(C)$.
+Jedna torsyjna grupa całkowita ma więc
+dwa różne przejawy w homologii modulo $2$:
+w swoim stopniu i w stopniu o jeden wyższym.
+\end{przyklad}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \node (a) at (0,1.2) {$\Z$};
+  \node (b) at (4,1.2) {$\Z^2$};
+  \node (c) at (8,1.2) {$\Z$};
+  \node (aa) at (0,-.9) {$\Z/2\Z$};
+  \node (bb) at (4,-.9) {$(\Z/2\Z)^2$};
+  \node (cc) at (8,-.9) {$\Z/2\Z$};
+  \draw[->] (a)--node[above] {$t\mapsto(0,2t)$}(b);
+  \draw[->] (b)--node[above] {$(x,y)\mapsto x$}(c);
+  \draw[->] (aa)--node[above] {$0$}(bb);
+  \draw[->] (bb)--node[above] {$(x,y)\mapsto x$}(cc);
+  \draw[->,dashed,manifoldblue] (a)--node[left] {\scriptsize mod $2$}(aa);
+  \draw[->,dashed,manifoldblue] (b)--node[left] {\scriptsize mod $2$}(bb);
+  \draw[->,dashed,manifoldblue] (c)--node[right] {\scriptsize mod $2$}(cc);
+  \node[anchor=east] at (-.9,1.2) {$C_\bullet$};
+  \node[anchor=east] at (-.9,-.9) {$C_\bullet/2C_\bullet$};
+\end{tikzpicture}
+\caption{Zmiana współczynników: mnożenie przez $2$
+w różniczce górnego wiersza znika w dolnym,
+ale rzut na pierwszą współrzędną nie znika.
+To powoduje pojawienie się nowej klasy homologii stopnia $2$.}
+\label{fig:redukcja-mod2-top}
+\end{figure}
+
 \begin{uwaga}[Iloczyn tensorowy modułów i rozszerzenie skalarów]
 \label{uwaga:tensor-modulow}
-W konstrukcji algebry tensorowej tensorowaliśmy przestrzenie
-nad ciałem. Potrzebny teraz $M\otimes_R N$ dla modułów nad
-pierścieniem przemiennym $R$ powstaje podobnie: bierzemy wolny
+W Rozdziale~\ref{ch:algebra-abstrakcyjna-v5}
+skonstruowaliśmy iloczyn tensorowy modułów nad przemiennym
+pierścieniem z jedynką. Przypomnijmy tę konstrukcję:
+dla przemiennego pierścienia $R$ z jedynką i $R$-modułów $M,N$ bierzemy wolny
 $R$-moduł na symbolach $[x,y]$, $x\in M$, $y\in N$, i dzielimy
 przez podmoduł generowany przez relacje addytywności w obu argumentach
 oraz
 \[
  [rx,y]-r[x,y],\qquad [x,ry]-r[x,y].
 \]
-Klasę $[x,y]$ oznaczamy $x\otimes y$. Każde odwzorowanie
+Klasę symbolu $[x,y]$ w ilorazie oznaczamy $x\otimes y$; relacje zapisano dla wszystkich $r\in R$, $x\in M$ i $y\in N$. Każde odwzorowanie
 $R$-dwuliniowe z $M\times N$ do modułu $P$ przedłuża się liniowo
 na moduł wolny i zeruje te relacje, więc przechodzi jednoznacznie
 na homomorfizm $M\otimes_R N\to P$. To dowodzi własności uniwersalnej;
 daje też jednoznaczność konstrukcji przez homomorfizmy w obie strony,
 ustalone na tensorach prostych.
 
-Jeśli $S$ jest pierścieniem przemiennym z ustalonym homomorfizmem
-$R\to S$ zachowującym jedynkę (czyli przemienną $R$-algebrą),
-na $M\otimes_R S$ mamy
-działanie $s(x\otimes a)=x\otimes sa$; zachowuje ono relacje,
-więc określa $S$-moduł. Dla modułu wolnego
-$M=\bigoplus_i Re_i$ dostajemy
+Jeśli $S$ jest pierścieniem przemiennym z ustalonym homomorfizmem $\iota:R\to S$ zachowującym jedynkę (czyli przemienną $R$-algebrą),
+traktujemy $S$ jako $R$-moduł przez $ra=\iota(r)a$ dla $r\in R$, $a\in S$. Na $M\otimes_R S$ mamy działanie $s(x\otimes a)=x\otimes sa$ dla $x\in M$, $a,s\in S$; zachowuje ono relacje,
+więc określa $S$-moduł. Dla modułu wolnego $M=\bigoplus_{i\in I} Re_i$ o bazie $(e_i)_{i\in I}$ indeksowanej zbiorem $I$ dostajemy
 $M\otimes_R S\cong\bigoplus_i Se_i$:
-$ (\sum_i r_i e_i)\otimes a\mapsto\sum_i(r_i a)e_i$,
+$ (\sum_i r_i e_i)\otimes a\mapsto\sum_i(\iota(r_i)a)e_i$,
 a odwrotność wysyła $\sum_i a_i e_i$ na $\sum_i e_i\otimes a_i$.
 Wszystkie te sumy są skończone.
-Ta sama reguła, zastosowana do rzutów i włączeń, pokazuje,
-że tensorowanie zachowuje sumy proste. Homomorfizm $f$ indukuje
-$f\otimes\id$ przez $x\otimes a\mapsto f(x)\otimes a$;
+Ta sama reguła, zastosowana do rzutów i zanurzeń, pokazuje,
+że funktor $-\otimes_R S$ zachowuje sumy proste. Homomorfizm $R$-modułów $f:M\to N$ indukuje $S$-liniowy homomorfizm $f\otimes\id_S:M\otimes_R S\to N\otimes_R S$ przez $x\otimes a\mapsto f(x)\otimes a$;
 izomorfizm pozostaje izomorfizmem, z odwrotnością
-$f^{-1}\otimes\id$. Nie wnioskujemy stąd, że tensorowanie
-zachowuje dowolne iniekcje.
+$f^{-1}\otimes\id$. Nie wnioskujemy stąd, że funktor
+$-\otimes_R S$ zachowuje dowolne iniekcje.
 \end{uwaga}
 
 \begin{definicja}[Homologia ze współczynnikami w $\Q$, $\R$ lub $\C$]
@@ -1494,31 +1774,26 @@ Dla $\mathbb F\in\{\Q,\R,\C\}$ tworzymy
 \[
  C_n(C;\mathbb F):=C_n\otimes_{\Z}\mathbb F,
  \qquad
- \partial_{\mathbb F}(c\otimes a)
-       :=(\partial c)\otimes a.
+ \partial_{\mathbb F,n}(c\otimes a):=(\partial_n c)\otimes a,\qquad c\in C_n,\ a\in\mathbb F,\ n\in\Z.
 \]
-Jeśli $C_n$ ma bazę sympleksów, nowy kompleks
-ma tę samą bazę, lecz można przy nich stawiać
+Jeśli $C_n$ ma bazę indeksowaną sympleksami (zob. Definicja~\ref{def:sympleks-standardowy}), nowy kompleks ma bazę $e\otimes 1$ dla elementów $e$ tej bazy, lecz można przy nich stawiać
 współczynniki z $\mathbb F$ zamiast liczb całkowitych.
-Jego homologię oznaczamy $H_n(C;\mathbb F)$;
-dla kompleksu przypisanego przestrzeni $X$
-piszemy $H_n(X;\mathbb F)$.
+Jego homologię oznaczamy $H_n(C;\mathbb F)$. Jeżeli dla przestrzeni topologicznej $X$ wybrano określoną teorię homologii i jej kompleks łańcuchowy $C_\bullet(X;\Z)$, piszemy $H_n(X;\mathbb F)$ dla homologii tego kompleksu ze współczynnikami w $\mathbb F$.
 Piszemy też $H_n(C;\Z)=H_n(C)$ dla pierwotnego kompleksu.
 Różniczka jest dobrze określona przez własność uniwersalną,
-a $\partial_{\mathbb F}^2=0$ sprawdzamy na tensorach prostych.
+a $\partial_{\mathbb F,n-1}\partial_{\mathbb F,n}=0$ sprawdzamy na tensorach prostych.
 \end{definicja}
 
-\begin{twierdzenie}[Co zmienia przejście do charakterystyki zero]
+\begin{twierdzenie}[Co zmienia przejście do charakterystyki zerowej]
 \label{thm:homologia-char-zero}
-Dla każdego kompleksu wolnych grup abelowych
-i $\mathbb F=\Q,\R$ lub $\C$ istnieje naturalny
+Niech $C_\bullet$ będzie kompleksem wolnych grup abelowych. Dla każdego $n\in\Z$ i $\mathbb F\in\{\Q,\R,\C\}$ istnieje naturalny
 izomorfizm
 \begin{equation}\label{eq:homologia-char-zero}
  H_n(C;\mathbb F)
  \cong H_n(C;\Z)\otimes_{\Z}\mathbb F.
 \end{equation}
 Jeśli $H_n(C;\Z)\cong\Z^{b_n}\oplus T_n$,
-gdzie $T_n$ jest skończoną grupą torsyjną, to
+gdzie $b_n$ jest nieujemną liczbą całkowitą, a $T_n$ skończoną abelową grupą torsyjną, to
 $H_n(C;\mathbb F)\cong\mathbb F^{b_n}$.
 W szczególności w tych trzech ciałach
 pozostaje ta sama liczba $b_n$ niezależnych
@@ -1529,10 +1804,9 @@ Najpierw rozważmy $\mathbb F=\Q$.
 Element $C_n\otimes_{\Z}\Q$ jest skończoną
 sumą prostych tensorów; sprowadzając
 mianowniki do wspólnego, zapisujemy go jako
-$c/d$ z $c\in C_n$ i niezerowym
-$d\in\Z$. Ponieważ każda grupa $C_j$
+$c/d:=c\otimes(1/d)$ z $c\in C_n$ i niezerowym $d\in\Z$. Ponieważ każda grupa $C_j$
 jest wolna, odwzorowania
-$C_j\to C_j\otimes_{\Z}\Q$ są iniektywne.
+$C_j\to C_j\otimes_{\Z}\Q$, $x\mapsto x\otimes1$, są iniektywne dla $j\in\Z$ (na wolnej bazie są to współrzędne włączenia $\Z\subseteq\Q$).
 Jeśli $c/d$ jest cyklem, to
 $\partial c/d=0$, a więc $\partial c=0$.
 Każda klasa racjonalna pochodzi zatem
@@ -1551,7 +1825,7 @@ po sprowadzeniu skończenie wielu ułamków do wspólnego mianownika.
 Sprawdźmy, czy nie utożsamia zbyt wielu klas.
 Załóżmy, że cykl $c/d$ jest brzegiem
 w kompleksie racjonalnym. Istnieją
-$b\in C_{n+1}$ i $e\ne0$ takie, że
+$b\in C_{n+1}$ i $e\in\Z\setminus\{0\}$ takie, że
 $c/d=\partial b/e$. Po pomnożeniu przez
 $de$ i użyciu iniektywności
 $C_n\to C_n\otimes\Q$ otrzymujemy
@@ -1564,7 +1838,7 @@ również iniektywne i wzór został
 udowodniony dla $\Q$.
 
 Teraz $\mathbb F=\R$ albo $\C$.
-Są to przestrzenie liniowe nad $\Q$, a
+Są to rozszerzenia ciała $\Q$ przez naturalne włączenia, a
 rozszerzenie skalarów daje izomorfizm
 kompleksów
 \[
@@ -1576,9 +1850,9 @@ Jawnie, $(c\otimes q)\otimes a\mapsto c\otimes qa$,
 a odwrotnie $c\otimes a\mapsto(c\otimes1)\otimes a$.
 Relacje tensorowe pokazują, że oba wzory są dobrze określone
 i wzajemnie odwrotne; komutują też z różniczkami.
-Wyjaśnijmy, dlaczego tensorowanie kompleksu
-przestrzeni liniowych nad ciałem zachowuje
-homologię. Oznaczmy na chwilę
+Wyjaśnijmy, dlaczego przejście od kompleksu
+przestrzeni liniowych nad ciałem do jego iloczynu tensorowego
+z rozszerzeniem ciała zachowuje homologię. Oznaczmy na chwilę
 $D_\bullet=C_\bullet\otimes_{\Z}\Q$,
 $Z_n^\Q=\ker(\partial:D_n\to D_{n-1})$
 oraz $B_n^\Q=\operatorname{im}(\partial:D_{n+1}\to D_n)$.
@@ -1590,8 +1864,8 @@ izomorfizmem: surjektywność wynika z definicji
 $B_{n-1}^\Q$, a jądro to
 $L_n\cap Z_n^\Q=0$. Ponadto
 $V_n\cong Z_n^\Q/B_n^\Q=H_n(D)$.
-Po tensorowaniu nad $\Q$ rozkłady nadal
-są sumami prostymi, a ograniczenie
+Po zastosowaniu funktora $-\otimes_{\Q}\mathbb F$
+rozkłady nadal są sumami prostymi, a ograniczenie
 $\partial\otimes1:L_n\otimes\mathbb F
 \to B_{n-1}^\Q\otimes\mathbb F$ pozostaje
 izomorfizmem. Nowa homologia to więc
@@ -1606,7 +1880,7 @@ Równość $f(z)\otimes a=(f\otimes\id)(z\otimes a)$ dowodzi
 naturalności względem odwzorowań łańcuchowych.
 
 Wreszcie $\Z\otimes_{\Z}\mathbb F\cong\mathbb F$.
-Jeśli $mx=0$ w $T_n$, to
+Dla $x\in T_n$ wybierzmy $m\in\Z\setminus\{0\}$ z $mx=0$; dla $a\in\mathbb F$ mamy wtedy
 $m(x\otimes a)=0$; ponieważ $m\ne0$
 ma odwrotność w $\mathbb F$,
 $x\otimes a=0$. Zatem $T_n\otimes\mathbb F=0$,
@@ -1614,10 +1888,10 @@ a $b_n$ generatorów części wolnej daje
 $\mathbb F^{b_n}$.
 \end{proof}
 
-Warto porównać to z Twierdzeniem~\ref{thm:mod-m-homologia}.
+Dla kompleksu wolnych grup abelowych $C_\bullet$ warto porównać to z Twierdzeniem~\ref{thm:mod-m-homologia}.
 W ciele $\Q$, $\R$ lub $\C$ każda niezerowa
 liczba całkowita staje się odwracalna.
-Przy współczynnikach modulo $p$ liczba $p$
+Przy współczynnikach w $\Z/p\Z$ dla liczby pierwszej $p$ liczba $p$
 staje się natomiast \emph{zerem}; torsja
 może wtedy dać nowe klasy także w innym stopniu.
 Przejście do $\R$ lub $\C$ po obliczeniu
@@ -1637,8 +1911,8 @@ liniowych nad ciałem $\mathbb K$
 i niech tylko skończenie wiele $C_n$
 będzie niezerowych. Wtedy
 \begin{equation}\label{eq:euler-homologia}
- \sum_n(-1)^n\dim_{\mathbb K}C_n
- =\sum_n(-1)^n\dim_{\mathbb K}H_n(C).
+ \sum_{n\in\Z}(-1)^n\dim_{\mathbb K}C_n
+ =\sum_{n\in\Z}(-1)^n\dim_{\mathbb K}H_n(C).
 \end{equation}
 Lewą stronę nazywamy \emph{charakterystyką
 Eulera kompleksu}.
@@ -1674,7 +1948,7 @@ Pozostaje~\eqref{eq:euler-homologia}.
 \end{proof}
 
 \begin{przyklad}[Wykrywanie brakującego wymiaru]
-Niech nad $\mathbb K$ mamy tylko
+Niech $\mathbb K$ będzie ciałem, a $C_\bullet$ kompleksem przestrzeni liniowych nad $\mathbb K$, którego jedynymi niezerowymi członami są
 $C_2\cong\mathbb K^2$, $C_1\cong\mathbb K^5$
 i $C_0\cong\mathbb K^4$.
 Niezależnie od szczegółów różniczek
@@ -1703,8 +1977,9 @@ i różnych modeli tej samej homologii.
 
 \begin{lemat}[Lemat pięciu]
 \label{lem:pieciu}
+Niech $R$ będzie pierścieniem z jedynką.
 Załóżmy, że mamy przemienny diagram
-homomorfizmów $R$-modułów o dokładnych
+homomorfizmów lewych $R$-modułów o dokładnych
 wierszach
 \[
 \begin{array}{ccccccccc}
@@ -1716,15 +1991,17 @@ B_1&\longrightarrow&B_2&\longrightarrow&B_3&
  \longrightarrow&B_4&\longrightarrow&B_5 .
 \end{array}
 \]
-Jeśli $f_1,f_2,f_4,f_5$ są izomorfizmami,
+Jeżeli $f_1$ jest surjekcją, $f_2$ i $f_4$ są
+izomorfizmami, a $f_5$ jest iniekcją,
 to $f_3$ także jest izomorfizmem.
+W szczególności wystarczy, aby wszystkie cztery
+odwzorowania skrajne były izomorfizmami.
 \end{lemat}
 \begin{proof}
 Oznaczmy kolejne poziome odwzorowania w górnym
 wierszu przez $u_1,u_2,u_3,u_4$,
 a w dolnym przez $v_1,v_2,v_3,v_4$.
-Przemienność oznacza
-$f_{j+1}u_j=v_jf_j$.
+Przemienność oznacza $f_{j+1}u_j=v_jf_j$ dla $j=1,2,3,4$, gdzie $u_j:A_j\to A_{j+1}$, $v_j:B_j\to B_{j+1}$ i $f_j:A_j\to B_j$ (ostatnia rodzina dla $j=1,\ldots,5$).
 
 \emph{Iniektywność.} Niech $x\in A_3$
 spełnia $f_3x=0$.

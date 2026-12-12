@@ -1,0 +1,149 @@
+name: Scoped CI structural change router 1/3
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'books/pl/algebraic_geometry*.tex'
+      - 'chapters/pl/algebraic_geometry/**'
+      - 'books/pl/algebraic_topology.tex'
+      - 'chapters/pl/algebraic_topology/**'
+      - 'books/pl/distribution_theory.tex'
+      - 'chapters/pl/distribution_theory/**'
+      - 'books/pl/functional_analysis.tex'
+      - 'chapters/pl/functional_analysis/**'
+      - 'books/pl/harmonic_analysis.tex'
+      - 'chapters/pl/harmonic_analysis/**'
+      - 'books/pl/measure_theory.tex'
+      - 'chapters/pl/measure_theory/**'
+      - 'books/pl/partial_differential_equations.tex'
+      - 'chapters/pl/partial_differential_equations/**'
+      - 'books/pl/geometric_measure_theory.tex'
+      - 'chapters/pl/geometric_measure_theory/**'
+      - 'catalog/books.json'
+      - 'tools/classify_ci_structure.py'
+      - 'tools/validate_ci_request.py'
+      - '.github/workflows/ci-structure-router.yml'
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    outputs:
+      alg: ${{ steps.structure.outputs.alg }}
+      at: ${{ steps.structure.outputs.at }}
+      dt: ${{ steps.structure.outputs.dt }}
+      fa: ${{ steps.structure.outputs.fa }}
+      me: ${{ steps.structure.outputs.me }}
+      pde: ${{ steps.structure.outputs.pde }}
+      gmt: ${{ steps.structure.outputs.gmt }}
+      ha: ${{ steps.structure.outputs.ha }}
+      aa: ${{ steps.structure.outputs.aa }}
+      tg: ${{ steps.structure.outputs.tg }}
+      tr: ${{ steps.structure.outputs.tr }}
+      lie: ${{ steps.structure.outputs.lie }}
+      da: ${{ steps.structure.outputs.da }}
+      am1: ${{ steps.structure.outputs.am1 }}
+      am2: ${{ steps.structure.outputs.am2 }}
+      al: ${{ steps.structure.outputs.al }}
+      ts: ${{ steps.structure.outputs.ts }}
+      to: ${{ steps.structure.outputs.to }}
+      lst: ${{ steps.structure.outputs.lst }}
+      mt: ${{ steps.structure.outputs.mt }}
+      mmt: ${{ steps.structure.outputs.mmt }}
+      ncl: ${{ steps.structure.outputs.ncl }}
+      rtpc: ${{ steps.structure.outputs.rtpc }}
+      frac: ${{ steps.structure.outputs.frac }}
+      fsg: ${{ steps.structure.outputs.fsg }}
+      op: ${{ steps.structure.outputs.op }}
+      cat: ${{ steps.structure.outputs.cat }}
+      rp1: ${{ steps.structure.outputs.rp1 }}
+      rp2: ${{ steps.structure.outputs.rp2 }}
+      rp3: ${{ steps.structure.outputs.rp3 }}
+      rp4: ${{ steps.structure.outputs.rp4 }}
+      gw: ${{ steps.structure.outputs.gw }}
+      dg: ${{ steps.structure.outputs.dg }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: structure
+        name: Distinguish structural changes from ordinary append or edits
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 tools/classify_ci_structure.py --before "$BEFORE" --head "$GITHUB_SHA" --output "$GITHUB_OUTPUT"
+  alg-canonical:
+    needs: classify
+    if: needs.classify.outputs.alg == 'true'
+    uses: ./.github/workflows/algebraic-geometry-final-acceptance.yml
+  alg-legacy:
+    needs: classify
+    if: needs.classify.outputs.alg == 'true'
+    uses: ./.github/workflows/algebraic-geometry-global-audit.yml
+  at:
+    needs: classify
+    if: needs.classify.outputs.at == 'true'
+    uses: ./.github/workflows/algebraic-topology-global-audit.yml
+  analysis-books:
+    needs: classify
+    if: needs.classify.outputs.dt == 'true' || needs.classify.outputs.fa == 'true' || needs.classify.outputs.ha == 'true'
+    uses: ./.github/workflows/functional-analysis-book.yml
+  measure:
+    needs: classify
+    if: needs.classify.outputs.me == 'true'
+    uses: ./.github/workflows/measure-theory-global.yml
+  pde:
+    needs: classify
+    if: needs.classify.outputs.pde == 'true'
+    uses: ./.github/workflows/partial-differential-equations-global.yml
+  harmonic:
+    needs: classify
+    if: needs.classify.outputs.ha == 'true'
+    uses: ./.github/workflows/harmonic-analysis-book.yml
+  gmt-01:
+    needs: classify
+    if: needs.classify.outputs.gmt == 'true'
+    permissions:
+      contents: read
+      statuses: write
+    uses: ./.github/workflows/measure-theory-ch24.yml
+  gmt-02:
+    needs: classify
+    if: needs.classify.outputs.gmt == 'true'
+    permissions:
+      contents: read
+      statuses: write
+    uses: ./.github/workflows/measure-theory-ch25.yml
+  gmt-03:
+    needs: classify
+    if: needs.classify.outputs.gmt == 'true'
+    permissions:
+      contents: read
+      statuses: write
+    uses: ./.github/workflows/measure-theory-ch26.yml
+  gmt-04:
+    needs: classify
+    if: needs.classify.outputs.gmt == 'true'
+    permissions:
+      contents: read
+      statuses: write
+    uses: ./.github/workflows/measure-theory-ch27.yml
+  gmt-05:
+    needs: classify
+    if: needs.classify.outputs.gmt == 'true'
+    permissions:
+      contents: read
+      statuses: write
+    uses: ./.github/workflows/measure-theory-ch28.yml
+  gmt-06:
+    needs: classify
+    if: needs.classify.outputs.gmt == 'true'
+    permissions:
+      contents: read
+      statuses: write
+    uses: ./.github/workflows/measure-theory-ch29.yml
+  gmt-07:
+    needs: classify
+    if: needs.classify.outputs.gmt == 'true'
+    permissions:
+      contents: read
+      statuses: write
+    uses: ./.github/workflows/measure-theory-ch30.yml

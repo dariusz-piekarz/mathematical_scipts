@@ -1,0 +1,1723 @@
+% Szkic roboczy — poza aktywnym skryptem AL.
+\chapter{Macierze dodatnie i rachunek blokowy}
+\label{ch:lin-positive-block}
+
+W rozdziałach o formach kwadratowych i rozkładach macierzy
+eliminowaliśmy pojedynczą zmienną za pomocą uzupełniania kwadratu
+lub operacji na wierszach. Teraz będziemy eliminować całe grupy
+zmiennych. Pozwala to powiązać odwracalność, rząd i dodatnią
+określoność macierzy z własnościami mniejszych macierzy.
+
+\section{Dopełnienie Schura względem odwracalnego bloku}
+\label{sec:lin-positive-block-schur}
+
+Niech \(K\) będzie dowolnym ciałem, a \(p,q\) nieujemnymi liczbami
+całkowitymi. Rozważamy macierz
+\[
+ M=\begin{pmatrix}A&B\\ C&D\end{pmatrix},
+ \qquad
+ A\in\operatorname{Mat}_{p\times p}(K),\quad
+ B\in\operatorname{Mat}_{p\times q}(K),\quad
+ C\in\operatorname{Mat}_{q\times p}(K),\quad
+ D\in\operatorname{Mat}_{q\times q}(K).
+\]
+Bloki odpowiadają rozkładowi \(K^{p+q}=K^p\oplus K^q\).
+Przez \(I_m\) oznaczamy macierz jednostkową rozmiaru \(m\)
+(Definicja~\ref{def:lin4-jednostkowa}), a przez
+\(\operatorname{rk}T=\dim_K\operatorname{im}T\) rząd macierzy
+\(T\), zgodnie z Definicją~\ref{def:lin4-rzad-macierzy}.
+Symbole \(\ker T\) i \(\operatorname{im}T\) oznaczają
+odpowiednio jądro i obraz odwzorowania liniowego \(x\mapsto Tx\).
+Mnożenie macierzy zgodnie z Definicją~\ref{def:lin4-iloczyn-macierzy}
+daje działanie
+\[
+ M\binom{x}{y}=\binom{Ax+By}{Cx+Dy}
+ \qquad(x\in K^p,\ y\in K^q).
+\]
+W szczególności mnożenie macierzy o zgodnych rozmiarach
+bloków można przeprowadzać przez mnożenie i dodawanie bloków:
+dla każdego ustalonego bloku wyniku suma po indeksie pośrednim
+rozdziela się na sumy po indeksach poszczególnych bloków.
+
+\begin{definicja}[Dopełnienie Schura]
+\label{def:lin-positive-block-schur}
+Jeżeli \(A\) jest odwracalna, to dopełnieniem Schura bloku \(A\)
+w macierzy \(M\) nazywamy macierz
+\[
+ S_A=D-CA^{-1}B\in\operatorname{Mat}_{q\times q}(K).
+\]
+Jeżeli natomiast \(D\) jest odwracalna, to dopełnieniem Schura
+bloku \(D\) nazywamy
+\[
+ S_D=A-BD^{-1}C\in\operatorname{Mat}_{p\times p}(K).
+\]
+\end{definicja}
+
+Przy \(p=1\) pierwsza definicja daje dopełnienie użyte w dowodzie
+Twierdzenia~\ref{thm:lin15-lu}. Nie zakładamy jednak, że którykolwiek
+blok ma rozmiar \(1\), ani że bloki są ze sobą powiązane
+jakimikolwiek dodatkowymi warunkami.
+Macierz kwadratową rozmiaru \(1\times1\) utożsamiamy w rachunkach
+z jej jedynym współczynnikiem; dodawanie, mnożenie i odwracanie
+takich macierzy odpowiada działaniom na tych współczynnikach.
+Dla kwadratowego bloku rozmiaru zero stosujemy konwencję,
+że jedyna macierz \(0\times0\) jest macierzą jednostkową
+na przestrzeni zerowej. Przez \(\det T\) oznaczamy wyznacznik
+macierzy kwadratowej \(T\) z Definicji~\ref{def:lin6-wyznacznik};
+w szczególności \(\det I_0=1_K\).
+
+\begin{twierdzenie}[Eliminacja blokowa]
+\label{thm:lin-positive-block-factor}
+Jeżeli \(A\) jest odwracalna, to
+\[
+ M=
+ \begin{pmatrix}I_p&0\\ CA^{-1}&I_q\end{pmatrix}
+ \begin{pmatrix}A&0\\0&S_A\end{pmatrix}
+ \begin{pmatrix}I_p&A^{-1}B\\0&I_q\end{pmatrix}.
+\]
+W szczególności
+\[
+ \operatorname{rk}M=p+\operatorname{rk}S_A,\qquad
+ \det M=\det A\det S_A.
+\]
+Macierz \(M\) jest odwracalna wtedy i tylko wtedy, gdy \(S_A\)
+jest odwracalna. W tym przypadku
+\[
+ M^{-1}=
+ \begin{pmatrix}
+ A^{-1}+A^{-1}BS_A^{-1}CA^{-1}&-A^{-1}BS_A^{-1}\\
+ -S_A^{-1}CA^{-1}&S_A^{-1}
+ \end{pmatrix}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Iloczyn dwóch prawych czynników wynosi
+\(\begin{pmatrix}A&B\\0&S_A\end{pmatrix}\).
+Po pomnożeniu z lewej przez pierwszy czynnik otrzymujemy
+\(\begin{pmatrix}A&B\\C&CA^{-1}B+S_A\end{pmatrix}=M\).
+Oznaczmy pierwszy czynnik przez \(L\), drugi przez \(E\),
+a trzeci przez \(U\).
+Bezpośrednie mnożenie z obu stron daje
+\[
+ L^{-1}=\begin{pmatrix}I_p&0\\-CA^{-1}&I_q\end{pmatrix},
+ \qquad
+ U^{-1}=\begin{pmatrix}I_p&-A^{-1}B\\0&I_q\end{pmatrix}.
+\]
+W obu rachunkach bloki poza przekątną znoszą się, a na przekątnej
+pozostają macierze jednostkowe. Zatem \(M=LEU\) ma ten sam rząd
+co \(E\): \(U\) odwzorowuje dziedzinę na całą dziedzinę, a \(L\)
+jest izomorfizmem na obrazie \(E\). Ponieważ
+\[
+ \operatorname{im}E=\{(Ax,S_Ay):x\in K^p,\ y\in K^q\}
+                   =K^p\oplus\operatorname{im}S_A,
+\]
+rząd wynosi \(p+\operatorname{rk}S_A\).
+
+Macierze \(L,U\) są odpowiednio dolno- i górnotrójkątne,
+z jedynkami na przekątnej. Z Twierdzenia~\ref{thm:lin6-trojkatna}
+ich wyznaczniki są równe \(1_K\).
+W rozwinięciu wyznacznika \(E\) według permutacji
+(Definicja~\ref{def:lin6-wyznacznik}) każdy składnik,
+w którym indeks wiersza z pierwszego bloku jest przypisany
+kolumnie z drugiego bloku lub odwrotnie, zawiera czynnik zerowy.
+Pozostałe permutacje zachowują oba bloki. Ich znaki są iloczynami
+znaków dwóch ograniczeń, ponieważ nie ma inwersji między blokami.
+Suma pozostałych składników jest więc iloczynem rozwinięć
+\(\det A\) i \(\det S_A\). Z multiplikatywności wyznacznika
+(Twierdzenie~\ref{thm:lin6-multiplikatywnosc}) wynika
+\(\det M=\det E=\det A\det S_A\).
+
+Ponieważ \(L,U\) są odwracalne, \(M\) jest odwracalna wtedy
+i tylko wtedy, gdy \(E\) jest odwracalna. Przy odwracalnym \(A\)
+jest to równoważne odwracalności \(S_A\): jądro \(E\) jest
+równe \(\{0\}\oplus\ker S_A\), a obie macierze są kwadratowe, więc zerowość jądra
+jest równoważna odwracalności na mocy
+Twierdzenia~\ref{thm:lin4-odwracalnosc-kryteria}.
+W takim przypadku
+\[
+ E^{-1}=\begin{pmatrix}A^{-1}&0\\0&S_A^{-1}\end{pmatrix},
+ \qquad M^{-1}=U^{-1}E^{-1}L^{-1}.
+\]
+Mnożymy dwa prawe czynniki:
+\[
+ E^{-1}L^{-1}=
+ \begin{pmatrix}A^{-1}&0\\-S_A^{-1}CA^{-1}&S_A^{-1}\end{pmatrix}.
+\]
+Pomnożenie z lewej przez \(U^{-1}\) daje dokładnie cztery bloki
+odwrotności zapisane w tezie.
+Jeżeli \(p=0\), to \(S_A=D=M\), a jeżeli \(q=0\), to \(M=A\)
+i \(S_A\) jest macierzą pustą. W obu przypadkach rachunki
+redukują się do odpowiednich równości dla jednego bloku.
+\end{proof}
+
+\begin{przyklad}[Odwracanie macierzy niesymetrycznej]
+\label{prz:lin-positive-block-inverse}
+Nad \(\mathbb R\) rozważmy macierz
+\[
+ M=\begin{pmatrix}2&0&2\\0&1&1\\1&0&3\end{pmatrix}
+ =\begin{pmatrix}A&B\\C&D\end{pmatrix},\qquad
+ A=\begin{pmatrix}2&0\\0&1\end{pmatrix},\quad
+ B=\binom{2}{1},\quad C=\begin{pmatrix}1&0\end{pmatrix},
+ \quad D=(3).
+\]
+Macierz \(\begin{pmatrix}1/2&0\\0&1\end{pmatrix}\)
+jest odwrotnością \(A\), ponieważ jej iloczyny z \(A\)
+w obu kolejnościach mają przekątną \((1,1)\) i zera poza nią.
+Obliczamy
+\[
+ A^{-1}B=\binom{1}{1},\qquad
+ CA^{-1}=\begin{pmatrix}1/2&0\end{pmatrix},\qquad
+ S_A=3-\begin{pmatrix}1&0\end{pmatrix}\binom{1}{1}=2.
+\]
+W szczególności \(S_A\) jest odwracalny i \(S_A^{-1}=1/2\).
+Ponieważ \(A\) jest diagonalna,
+\(\det A=2\cdot1=2\).
+Twierdzenie~\ref{thm:lin-positive-block-factor} daje
+\(\det M=2\cdot2=4\) i \(\operatorname{rk}M=2+1=3\).
+Aby obliczyć odwrotność, wyznaczamy najpierw bloki:
+\[
+\begin{aligned}
+ A^{-1}BS_A^{-1}CA^{-1}
+ &=\binom{1}{1}\tfrac12\begin{pmatrix}1/2&0\end{pmatrix}
+   =\begin{pmatrix}1/4&0\\1/4&0\end{pmatrix},\\
+ -A^{-1}BS_A^{-1}&=-\tfrac12\binom{1}{1},\\
+ -S_A^{-1}CA^{-1}&=\begin{pmatrix}-1/4&0\end{pmatrix}.
+\end{aligned}
+\]
+Po dodaniu pierwszego z nich do \(A^{-1}\) i zestawieniu
+pozostałych bloków dostajemy
+\[
+ M^{-1}=\begin{pmatrix}
+ 3/4&0&-1/2\\1/4&1&-1/2\\-1/4&0&1/2
+ \end{pmatrix}.
+\]
+Sprawdzamy wynik bezpośrednio:
+\[
+ MM^{-1}=
+ \begin{pmatrix}
+  3/2-1/2&0&-1+1\\
+  1/4-1/4&1&-1/2+1/2\\
+  3/4-3/4&0&-1/2+3/2
+ \end{pmatrix}=I_3.
+\]
+Ponieważ \(M\) jest odwracalna, ta równość potwierdza
+obliczony wzór na odwrotność.
+\end{przyklad}
+
+\section{Dodatnia określoność macierzy blokowych}
+\label{sec:lin-positive-block-definite}
+
+Od tej chwili \(K=\mathbb R\) lub \(\mathbb C\).
+Dla macierzy \(T=(t_{ij})\) symbol \(T^*\) oznacza transpozycję
+nad \(\mathbb R\) (Definicja~\ref{def:lin4-transpozycja})
+i transpozycję ze sprzężeniem zespolonym nad \(\mathbb C\),
+czyli \((T^*)_{ji}=\overline{t_{ij}}\), przy czym nad
+\(\mathbb R\) sprzężenie jest identycznością. Jest to macierz
+operatora sprzężonego w standardowych bazach ortonormalnych;
+rachunek tych operatorów podano w
+Stwierdzeniu~\ref{prop:lin13-adjoint-kalkul}.
+Macierz kwadratową \(H\) spełniającą \(H=H^*\) nazywamy
+hermitowską (w przypadku rzeczywistym: symetryczną).
+Jeżeli ma rozmiar \(n\times n\), to liczba \(x^*Hx\) jest
+rzeczywista dla każdego \(x\in K^n\), ponieważ
+\(\overline{x^*Hx}=x^*H^*x=x^*Hx\).
+Macierz taką nazywamy dodatnio półokreśloną,
+gdy \(x^*Hx\ge0\) dla każdego \(x\in K^n\), i dodatnio określoną,
+gdy \(x^*Hx>0\) dla każdego niezerowego \(x\in K^n\).
+Piszemy odpowiednio \(H\ge0\) i \(H>0\).
+Kryterium spektralne obu własności zawiera
+Wniosek~\ref{cor:lin14-definiteness}.
+
+\begin{twierdzenie}[Kryterium Schura dla dodatniej określoności]
+\label{thm:lin-positive-block-definite}
+Niech
+\[
+ H=\begin{pmatrix}A&B\\B^*&D\end{pmatrix},
+ \qquad A=A^*,\quad D=D^*,\quad A>0,
+\]
+z blokami o rozmiarach jak w poprzedniej sekcji. Wówczas
+\(S_A=D-B^*A^{-1}B\) jest hermitowska oraz
+\[
+ H\ge0\ \Longleftrightarrow\ S_A\ge0,\qquad
+ H>0\ \Longleftrightarrow\ S_A>0.
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli \(Ax=0\), to \(x^*Ax=0\), a z \(A>0\) wynika \(x=0\).
+Macierz \(A\) jest kwadratowa i ma zerowe jądro, więc jest
+odwracalna na mocy Twierdzenia~\ref{thm:lin4-odwracalnosc-kryteria}.
+Ze Stwierdzenia~\ref{prop:lin13-adjoint-kalkul} i równości
+\(AA^{-1}=A^{-1}A=I_p\) wynika
+\((A^{-1})^*A^*=A^*(A^{-1})^*=I_p\).
+Stąd \((A^{-1})^*=(A^*)^{-1}=A^{-1}\), ponieważ \(A^*=A\).
+Stąd \((B^*A^{-1}B)^*=B^*A^{-1}B\), co daje hermitowskość \(S_A\).
+Dla \(x\in K^p\), \(y\in K^q\) mamy
+\[
+\begin{aligned}
+ (x+A^{-1}By)^*A(x+A^{-1}By)
+ &=(x^*+y^*B^*A^{-1})(Ax+By)\\
+ &=x^*Ax+x^*By+y^*B^*x+y^*B^*A^{-1}By.
+\end{aligned}
+\]
+Użyliśmy tutaj hermitowskości \(A^{-1}\) i równości
+\(AA^{-1}=A^{-1}A=I_p\).
+Po przeniesieniu ostatniego składnika otrzymujemy tożsamość
+\[
+ \begin{pmatrix}x\\y\end{pmatrix}^{*}H
+ \begin{pmatrix}x\\y\end{pmatrix}
+ =(x+A^{-1}By)^*A(x+A^{-1}By)+y^*S_Ay.
+\]
+Jeżeli \(S_A\ge0\), oba składniki są nieujemne, więc \(H\ge0\).
+Jeżeli \(H\ge0\), dla dowolnego \(y\) podstawiamy
+\(x=-A^{-1}By\); wówczas otrzymujemy \(y^*S_Ay\ge0\).
+To dowodzi pierwszej równoważności.
+
+Jeżeli \(S_A>0\) i \((x,y)\ne(0,0)\), to dla \(y\ne0\)
+drugi składnik jest dodatni, a pierwszy nieujemny.
+Dla \(y=0\) mamy \(x\ne0\), więc pierwszy składnik jest
+dodatni. Zatem \(H>0\). Jeżeli \(H>0\), to dla każdego
+niezerowego \(y\) wektor \((-A^{-1}By,y)\) jest niezerowy.
+Podstawiając go do tożsamości, otrzymujemy \(y^*S_Ay>0\).
+Zatem \(S_A>0\). Warunki pozostają poprawne dla bloków
+rozmiaru zero, ponieważ dodatnia określoność na przestrzeni
+zerowej jest spełniona w sposób pusty.
+\end{proof}
+
+Jeżeli zamiast \(A>0\) przyjmiemy \(D>0\), zamiana kolejności
+składników \(K^p\oplus K^q\) przekształca macierz na
+\(\begin{pmatrix}D&B^*\\ B&A\end{pmatrix}\).
+Przekształcenie to zachowuje dodatnią określoność i półokreśloność:
+wartość formy na \((y,x)\) jest dokładnie wartością pierwotnej
+formy na \((x,y)\), a zamiana jest bijekcją zachowującą wektor
+zerowy. Z Twierdzenia~\ref{thm:lin-positive-block-definite}
+wynikają wówczas odpowiednie kryteria dla \(S_D=A-BD^{-1}B^*\).
+
+
+\begin{przyklad}[Granica dodatniej określoności nad \(\mathbb C\)]
+\label{prz:lin-positive-block-threshold}
+Niech \(i\) oznacza jednostkę urojoną.
+Dla rzeczywistego parametru \(d\) rozważmy macierz hermitowską
+\[
+ H_d=\begin{pmatrix}2&0&2\\0&1&i\\2&-i&d\end{pmatrix},
+ \qquad A=\begin{pmatrix}2&0\\0&1\end{pmatrix},\quad
+ B=\binom{2}{i},\quad D=(d).
+\]
+Dla \(x=(x_1,x_2)^{\mathsf T}\ne0\) zachodzi
+\(x^*Ax=2|x_1|^2+|x_2|^2>0\), więc \(A>0\).
+Mamy
+\[
+ A^{-1}B=\binom{1}{i},\qquad
+ B^*A^{-1}B=\begin{pmatrix}2&-i\end{pmatrix}\binom{1}{i}
+ =2+(-i)i=3.
+\]
+Zatem \(S_A=d-3\).
+Na mocy Twierdzenia~\ref{thm:lin-positive-block-definite}
+\(H_d\ge0\) wtedy i tylko wtedy, gdy \(d\ge3\),
+natomiast \(H_d>0\) wtedy i tylko wtedy, gdy \(d>3\).
+Tożsamość z dowodu tego twierdzenia przyjmuje postać
+\[
+ \binom{x}{y}^*H_d\binom{x}{y}
+ =2|x_1+y|^2+|x_2+iy|^2+(d-3)|y|^2.
+\]
+Jeżeli \(d=3\), niezerowy wektor
+\((x_1,x_2,y)=(-1,-i,1)\) zeruje formę, więc macierz
+jest dodatnio półokreślona, ale nie dodatnio określona.
+Jeżeli \(d<3\), ten sam wektor daje wartość \(d-3<0\),
+więc macierz nie jest nawet dodatnio półokreślona.
+\end{przyklad}
+
+\section{Uogólnione dopełnienie Schura}
+\label{sec:lin-positive-block-singular}
+
+Dodatnio półokreślona macierz \(A\) może mieć niezerowe
+jądro, więc poprzednie kryterium nie stosuje się bezpośrednio.
+Zastąpienie odwrotności przez pseudoodwrotność wymaga
+dodatkowego warunku dotyczącego obrazu bloku pozadiagonalnego.
+
+\begin{definicja}[Uogólnione dopełnienie Schura]
+\label{def:lin-positive-block-generalized-schur}
+Dla macierzy hermitowskiej
+\(H=\begin{pmatrix}A&B\\B^*&D\end{pmatrix}\)
+z blokami o rozmiarach \(p\) i \(q\) jak wyżej
+niech \(A^+\) oznacza pseudoodwrotność Moore'a--Penrose'a
+z Definicji~\ref{def:lin15-pseudoinverse}.
+Definiujemy uogólnione dopełnienie Schura względem \(A\) przez
+\[
+ S=D-B^*A^+B.
+\]
+\end{definicja}
+
+Jeżeli \(A\) jest odwracalna, to \(A^{-1}\) spełnia wszystkie
+cztery równania charakteryzujące pseudoodwrotność
+w Twierdzeniu~\ref{thm:lin15-pseudoinverse}, więc \(A^+=A^{-1}\)
+i \(S=S_A\).
+
+\begin{twierdzenie}[Kryterium Schura z blokiem osobliwym]
+\label{thm:lin-positive-block-generalized-schur}
+Niech \(K=\mathbb R\) lub \(\mathbb C\), niech \(p,q\) będą
+nieujemnymi liczbami całkowitymi, a
+\[
+ H=\begin{pmatrix}A&B\\B^*&D\end{pmatrix},\qquad
+ A=A^*\in\operatorname{Mat}_{p\times p}(K),\quad
+ D=D^*\in\operatorname{Mat}_{q\times q}(K),\quad
+ B\in\operatorname{Mat}_{p\times q}(K).
+\]
+Następujące warunki są równoważne:
+\[
+ H\ge0
+ \quad\Longleftrightarrow\quad
+ \left\{
+ \begin{aligned}
+ &A\ge0,\\
+ &\operatorname{im}B\subseteq\operatorname{im}A,\\
+ &D-B^*A^+B\ge0.
+ \end{aligned}
+ \right.
+\]
+Jeżeli \(A\ge0\) i \(\operatorname{im}B\subseteq\operatorname{im}A\),
+to bez dodatkowych założeń o określoności
+\(S=D-B^*A^+B\), dla macierzy
+\(U=\begin{pmatrix}I_p&A^+B\\0&I_q\end{pmatrix}\) zachodzi
+\[
+ H=U^*\begin{pmatrix}A&0\\0&S\end{pmatrix}U,
+ \qquad
+ \operatorname{rk}H=\operatorname{rk}A+\operatorname{rk}S.
+\]
+\end{twierdzenie}
+\begin{proof}
+Załóżmy najpierw, że \(H\ge0\).
+Podstawienie wektora \((x,0)\), gdzie \(x\in K^p\),
+daje \(x^*Ax\ge0\), czyli \(A\ge0\).
+Dla \(u\in\ker A\), \(y\in K^q\) i \(t\in\mathbb R\)
+mamy \(Au=0\). Przez \(\operatorname{Re}\) i
+\(\operatorname{Im}\) oznaczamy część rzeczywistą i urojoną liczby.
+Po wymnożeniu bloków, z \(u^*Au=0\) oraz
+\(y^*B^*u=\overline{u^*By}\), otrzymujemy
+\[
+ 0\le \binom{tu}{y}^*H\binom{tu}{y}
+ =2t\operatorname{Re}(u^*By)+y^*Dy.
+\]
+Ponieważ nierówność zachodzi dla każdego rzeczywistego \(t\),
+współczynnik przy \(t\) musi być zerowy: w przeciwnym razie
+wybór \(t\) o przeciwnym znaku i dostatecznie dużym module
+daje wartość ujemną.
+Dla \(K=\mathbb C\) niech \(i^2=-1\).
+Wektor \(iu\) należy do \(\ker A\) z liniowości \(A\).
+Z tego samego rachunku dla \(iu\) wynika
+\(0=\operatorname{Re}((iu)^*By)
+=\operatorname{Re}(-i\,u^*By)=\operatorname{Im}(u^*By)\).
+W przypadku rzeczywistym pierwszy rachunek wystarcza.
+Otrzymujemy zatem \(u^*By=0\) dla wszystkich
+\(u\in\ker A\) i \(y\in K^q\).
+Z Twierdzenia~\ref{thm:lin13-kernel-image}
+dla skończenie wymiarowego operatora samosprzężonego
+wynika \((\ker A)^\perp=\operatorname{im}A\).
+Każdy \(By\) należy do \((\ker A)^\perp\),
+a więc \(\operatorname{im}B\subseteq\operatorname{im}A\).
+
+Przyjmijmy teraz tylko \(A\ge0\) i otrzymany warunek obrazu.
+Ponieważ \(A=A^*\) i przestrzeń \(K^p\) ma skończony
+wymiar, stosujemy rzeczywiste twierdzenie spektralne
+(Twierdzenie~\ref{thm:lin14-real-spectral}) lub zespolone
+(Wniosek~\ref{cor:lin14-hermitian-unitary}).
+Z Wniosku~\ref{cor:lin14-definiteness} oraz \(A\ge0\)
+wartości własne są nieujemne.
+Oznaczmy przez \(\operatorname{diag}(\lambda_1,\ldots,\lambda_p)\)
+macierz diagonalną o podanych współczynnikach.
+Istnieje zatem macierz unitarna (lub ortogonalna nad
+\(\mathbb R\)) \(V\) taka, że
+\(A=V\operatorname{diag}(\lambda_1,\ldots,\lambda_p)V^*\)
+z \(\lambda_i\ge0\).
+Po uporządkowaniu wartości \(\lambda_i\) nierosnąco
+jest to rozkład według wartości osobliwych (SVD)
+z Twierdzenia~\ref{thm:lin15-svd}, z obiema macierzami
+ortonormalnych baz równymi \(V\), ponieważ wszystkie
+\(\lambda_i\) są nieujemne.
+Definicja~\ref{def:lin15-pseudoinverse} daje
+\[
+ A^+=V\operatorname{diag}(\mu_1,\ldots,\mu_p)V^*,\qquad
+ \mu_i=\begin{cases}1/\lambda_i,&\lambda_i>0,\\
+                     0,&\lambda_i=0.\end{cases}
+\]
+W szczególności \(A^+\) jest hermitowska i dodatnio
+półokreślona. Z Twierdzenia~\ref{thm:lin15-pseudoinverse}
+macierz \(AA^+\) jest rzutem ortogonalnym na
+\(\operatorname{im}A\), zatem \(AA^+B=B\).
+Biorąc sprzężenie tej równości, otrzymujemy \(B^*A^+A=B^*\).
+Ponadto \(A^+AA^+=A^+\) na mocy tego samego twierdzenia.
+
+Macierz \(S=D-B^*A^+B\) jest hermitowska, ponieważ \(D\)
+i \(A^+\) są hermitowskie.
+Mnożąc bloki, dostajemy
+\[
+\begin{aligned}
+ U^*\begin{pmatrix}A&0\\0&S\end{pmatrix}U
+ &=\begin{pmatrix}I_p&0\\B^*A^+&I_q\end{pmatrix}
+   \begin{pmatrix}A&AA^+B\\0&S\end{pmatrix}\\
+ &=\begin{pmatrix}A&B\\ B^*&B^*A^+AA^+B+S\end{pmatrix}
+ =H.
+\end{aligned}
+\]
+Macierz \(U\) ma odwrotność
+\(\begin{pmatrix}I_p&-A^+B\\0&I_q\end{pmatrix}\),
+co wynika z pomnożenia obu macierzy w obu kolejnościach.
+Jej sprzężenie \(U^*\) jest również odwracalne.
+Mnożenie przez odwracalne macierze nie zmienia rzędu,
+tak jak w dowodzie Twierdzenia~\ref{thm:lin-positive-block-factor}.
+Obraz macierzy blokowo diagonalnej jest sumą prostą
+\(\operatorname{im}A\oplus\operatorname{im}S\), co daje wzór na rząd.
+
+Dla \(x\in K^p,\ y\in K^q\) powyższa faktoryzacja oznacza
+\[
+ \binom{x}{y}^*H\binom{x}{y}
+ =(x+A^+By)^*A(x+A^+By)+y^*Sy.
+\]
+Jeżeli \(H\ge0\), podstawienie \(x=-A^+By\) dowodzi \(S\ge0\).
+Odwrotnie, jeśli zachodzą trzy warunki z tezy, to oba składniki
+po prawej są nieujemne, więc \(H\ge0\).
+Dla \(p=0\) warunek obrazu jest automatyczny i \(S=D=H\);
+dla \(q=0\) warunek dotyczący \(S\) jest pusty i \(H=A\).
+\end{proof}
+
+W szczególności jeżeli \(H\ge0\) i \(A=0\), to z warunku
+obrazu wynika \(B=0\), a jedynym pozostałym warunkiem
+jest \(D\ge0\). Nie można zatem w kryterium dla bloku
+osobliwego pominąć warunku zawierania obrazów.
+
+\begin{przyklad}[Znaczenie warunku zawierania obrazów]
+\label{prz:lin-positive-block-singular-range}
+Nad \(\mathbb R\) przyjmijmy
+\[
+ A=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ B=\binom{2}{0},\qquad D=(4).
+\]
+Macierz \(A\) jest dodatnio półokreślona, ponieważ
+\(x^{\mathsf T}Ax=x_1^2\ge0\) dla \(x=(x_1,x_2)^{\mathsf T}\).
+Ponieważ \(A\) jest diagonalna o elementach \(1,0\),
+Definicja~\ref{def:lin15-pseudoinverse} daje \(A^+=A\).
+Obraz \(A\) to \(\{(t,0)^{\mathsf T}:t\in\mathbb R\}\),
+a obraz \(B\) jest tą samą prostą, więc warunek obrazu
+jest spełniony. Obliczamy
+\[
+ B^{\mathsf T}A^+B=\begin{pmatrix}2&0\end{pmatrix}\binom{2}{0}
+ =4,\qquad S=4-4=0.
+\]
+Z Twierdzenia~\ref{thm:lin-positive-block-generalized-schur}
+wynika, że
+\[
+ H=\begin{pmatrix}1&0&2\\0&0&0\\2&0&4\end{pmatrix}\ge0,
+ \qquad \operatorname{rk}H=1+0=1.
+\]
+Sprawdzamy także bezpośrednio, że dla \(x_1,x_2,y\in\mathbb R\)
+forma \(H\) wynosi \(x_1^2+4x_1y+4y^2=(x_1+2y)^2\).
+Jej minimum zerowe dla ustalonego \(y\) osiąga się
+dokładnie przy \(x_1=-2y\), bez ograniczeń na \(x_2\).
+
+Zastąpmy teraz \(B\) macierzą \(\widetilde B=(2,1)^{\mathsf T}\),
+pozostawiając \(A,D\) bez zmian. Wciąż mamy
+\[
+ \widetilde B^{\mathsf T}A^+\widetilde B
+ =\begin{pmatrix}2&1\end{pmatrix}\binom{2}{0}=4,
+\]
+więc uogólnione dopełnienie nadal wynosi zero.
+Jednak \((2,1)^{\mathsf T}\notin\operatorname{im}A\),
+a zatem warunek zawierania obrazów nie zachodzi.
+Istotnie, dla
+\(\widetilde H=\begin{pmatrix}A&\widetilde B\\
+\widetilde B^{\mathsf T}&D\end{pmatrix}\)
+i \(w=(0,-3,1)^{\mathsf T}\) otrzymujemy
+\[
+ w^{\mathsf T}\widetilde H w
+ =0^2+4\cdot0\cdot1+2(-3)\cdot1+4\cdot1^2=-2<0.
+\]
+Sama dodatnia półokreśloność \(A\) i uogólnionego
+dopełnienia nie wystarcza zatem do dodatniości całej macierzy.
+\end{przyklad}
+
+\section{Faktoryzacja za pomocą kontrakcji}
+\label{sec:lin-positive-block-contraction}
+
+Dla \(K^m\) używamy normy euklidesowej
+\(\|x\|=(x^*x)^{1/2}\).
+Macierz \(T\in\operatorname{Mat}_{p\times q}(K)\) nazywamy
+kontrakcją, gdy \(\|Ty\|\le\|y\|\) dla każdego \(y\in K^q\).
+Definicja obejmuje również macierze prostokątne oraz przestrzeń
+zerową. Dla zespolonych operatorów na jednej przestrzeni
+Hilberta odpowiada ona pojęciu z
+\atlasref{OP-16::def:op16-contraction}{OP-16: kontrakcje i operatory defektu}.
+
+\begin{twierdzenie}[Dodatniość blokowa i kontrakcje]
+\label{thm:lin-positive-block-contraction}
+Przyjmijmy rozmiary i ciało jak w
+Twierdzeniu~\ref{thm:lin-positive-block-generalized-schur}.
+Niech \(A\ge0\) oraz \(D\ge0\) i niech
+\(H=\begin{pmatrix}A&B\\B^*&D\end{pmatrix}\).
+Przez \(A^{1/2},D^{1/2}\) oznaczamy jedyne dodatnie pierwiastki
+z Definicji~\ref{def:lin15-positive-square-root}
+i Stwierdzenia~\ref{prop:lin15-positive-root}.
+Wówczas
+\[
+ H\ge0
+ \quad\Longleftrightarrow\quad
+ B=A^{1/2}TD^{1/2}
+ \quad\text{dla pewnej kontrakcji }T\colon K^q\to K^p.
+\]
+Przez \(P_W\) oznaczamy rzut ortogonalny na podprzestrzeń
+\(W\) przestrzeni euklidesowej lub unitarnej
+(Definicja~\ref{def:lin13-rzut}).
+Niech \(P_A=P_{\operatorname{im}A}\) i
+\(P_D=P_{\operatorname{im}D}\).
+Jeżeli warunki zachodzą, istnieje dokładnie jedna taka
+kontrakcja dodatkowo spełniająca
+\[
+ T=P_ATP_D.
+\]
+Jest ona dana wzorem
+\[
+ T_0=(A^{1/2})^+B(D^{1/2})^+.
+\]
+\end{twierdzenie}
+\begin{proof}
+Załóżmy najpierw \(H\ge0\).
+Twierdzenie~\ref{thm:lin-positive-block-generalized-schur}
+daje \(\operatorname{im}B\subseteq\operatorname{im}A\)
+oraz \(D-B^*A^+B\ge0\).
+Po zamianie kolejności bloków otrzymujemy
+\(\operatorname{im}B^*\subseteq\operatorname{im}D\).
+Istotnie, macierz po zamianie ma tę samą wartość formy
+na odpowiednio zamienionych wektorach, jest więc dodatnio
+półokreślona i można zastosować to samo twierdzenie
+z \(D\) w roli pierwszego bloku.
+Z własności rzutów wynika \(P_AB=B\) oraz \(P_DB^*=B^*\).
+Po sprzężeniu drugiej równości dostajemy \(BP_D=B\).
+
+Niech \(\lambda_1,\ldots,\lambda_p\) będą nieujemnymi
+wartościami własnymi \(A\) w ortonormalnej bazie własnej,
+istniejącej na mocy twierdzenia spektralnego zastosowanego
+w dowodzie poprzedniego twierdzenia.
+Z Definicji~\ref{def:lin15-positive-square-root}
+w tej bazie wartości własne \(A^{1/2}\) wynoszą
+\(\sqrt{\lambda_i}\).
+Dlatego \(\operatorname{im}A^{1/2}=\operatorname{im}A\),
+a pseudoodwrotność \((A^{1/2})^+\) ma wartości własne
+\(1/\sqrt{\lambda_i}\) dla \(\lambda_i>0\) i \(0\) w pozostałych
+przypadkach. W tej samej bazie otrzymujemy
+\[
+ ((A^{1/2})^+)^*(A^{1/2})^+=A^+,\qquad
+ A^{1/2}(A^{1/2})^+=(A^{1/2})^+A^{1/2}=P_A.
+\]
+Stosując ten rachunek do \(D\), otrzymujemy
+\[
+ \operatorname{im}D^{1/2}=\operatorname{im}D,\qquad
+ D^{1/2}(D^{1/2})^+=(D^{1/2})^+D^{1/2}=P_D,\qquad
+ (D^{1/2})^+D(D^{1/2})^+=P_D.
+\]
+Wszystkie powyższe macierze pseudoodwrotne są hermitowskie.
+
+Dla \(T_0\) z tezy mamy wobec tego
+\[
+ A^{1/2}T_0D^{1/2}=P_ABP_D=B.
+\]
+Aby wykazać, że \(T_0\) jest kontrakcją, niech \(y\in K^q\)
+i \(z=(D^{1/2})^+y\). Wtedy
+\[
+ \|T_0y\|^2
+ =\|(A^{1/2})^+Bz\|^2=z^*B^*A^+Bz
+ \le z^*Dz=y^*P_Dy\le y^*y=\|y\|^2.
+\]
+Pierwsza nierówność wynika z \(D-B^*A^+B\ge0\).
+Ostatnia wynika z ortogonalności rozkładu
+\(y=P_Dy+(I_q-P_D)y\): kwadrat normy \(y\) jest sumą
+kwadratów norm obu składników, a \(y^*P_Dy=\|P_Dy\|^2\).
+Zatem \(T_0\) jest kontrakcją.
+
+Z diagonalizacji wynika
+\(P_A(A^{1/2})^+=(A^{1/2})^+\) i
+\((D^{1/2})^+P_D=(D^{1/2})^+\);
+więc \(P_AT_0P_D=T_0\).
+Jeżeli \(B=A^{1/2}TD^{1/2}\) dla macierzy
+spełniającej \(T=P_ATP_D\), to mnożenie z lewej przez
+\((A^{1/2})^+\) i z prawej przez \((D^{1/2})^+\)
+daje \(T_0=P_ATP_D=T\).
+To dowodzi jednoznaczności przy dodatkowym warunku.
+
+Odwrotnie, załóżmy, że \(T\) jest kontrakcją i
+\(B=A^{1/2}TD^{1/2}\).
+Dla \(x\in K^p,\ y\in K^q\) oznaczmy
+\(u=A^{1/2}x,\ v=D^{1/2}y\). Mamy
+\[
+\begin{aligned}
+ \binom{x}{y}^*H\binom{x}{y}
+ &=\|u\|^2+2\operatorname{Re}(u^*Tv)+\|v\|^2\\
+ &=\|u+Tv\|^2+\|v\|^2-\|Tv\|^2\ge0.
+\end{aligned}
+\]
+Pierwszy składnik jest nieujemny, a różnica dwóch pozostałych
+jest nieujemna z definicji kontrakcji.
+Stąd \(H\ge0\).
+Rachunki obejmują \(p=0\) lub \(q=0\), ponieważ wówczas
+\(B\) i \(T_0\) są jedynymi macierzami odpowiednich rozmiarów,
+a warunek dodatniości sprowadza się do drugiego bloku.
+\end{proof}
+
+Gdy oba bloki diagonalne są dodatnio określone, są
+odwracalne, więc ich obrazy są całymi odpowiednimi
+przestrzeniami, a rzuty \(P_A,P_D\) są macierzami jednostkowymi.
+Jeśli dodatkowo \(H\ge0\), kontrakcja w rozkładzie
+istnieje i jest jednoznaczna, ponieważ każda kontrakcja
+spełnia wtedy warunek \(T=P_ATP_D\). Wynosi ona
+\((A^{1/2})^{-1}B(D^{1/2})^{-1}\).
+Przy blokach osobliwych twierdzenie gwarantuje
+jednoznaczność w klasie kontrakcji spełniających dodatkowy
+warunek na rzuty. Bez niego jednoznaczność nie musi zachodzić,
+jak pokazuje poniższy przykład.
+
+
+\begin{przyklad}[Kontrakcja kanoniczna i niejednoznaczność rozszerzenia]
+\label{prz:lin-positive-block-contraction}
+Rozważmy rzeczywiste macierze
+\[
+ A=\begin{pmatrix}4&0\\0&0\end{pmatrix},\quad
+ D=\begin{pmatrix}9&0\\0&1\end{pmatrix},\quad
+ B=\begin{pmatrix}3&1\\0&0\end{pmatrix}.
+\]
+Dla każdego \(x=(x_1,x_2)^{\mathsf T}\in\mathbb R^2\)
+mamy \(x^{\mathsf T}Ax=4x_1^2\ge0\) i
+\(x^{\mathsf T}Dx=9x_1^2+x_2^2\ge0\).
+Z diagonalnej postaci obu macierzy oraz
+Definicji~\ref{def:lin15-positive-square-root} otrzymujemy
+\[
+ A^{1/2}=\begin{pmatrix}2&0\\0&0\end{pmatrix},\quad
+ D^{1/2}=\begin{pmatrix}3&0\\0&1\end{pmatrix}.
+\]
+Ich pseudoodwrotności z Definicji~\ref{def:lin15-pseudoinverse}
+są odpowiednio równe
+\[
+ (A^{1/2})^+=\begin{pmatrix}1/2&0\\0&0\end{pmatrix},
+ \qquad
+ (D^{1/2})^+=\begin{pmatrix}1/3&0\\0&1\end{pmatrix}.
+\]
+Mnożenie daje kontrakcję z tezy
+Twierdzenia~\ref{thm:lin-positive-block-contraction}:
+\[
+ T_0=(A^{1/2})^+B(D^{1/2})^+
+ =\begin{pmatrix}3/2&1/2\\0&0\end{pmatrix}
+  \begin{pmatrix}1/3&0\\0&1\end{pmatrix}
+ =\begin{pmatrix}1/2&1/2\\0&0\end{pmatrix}.
+\]
+Dla \(y=(y_1,y_2)^{\mathsf T}\) zachodzi
+\[
+ \|T_0y\|^2=\tfrac14(y_1+y_2)^2
+ \le\tfrac12(y_1^2+y_2^2)\le\|y\|^2.
+\]
+Pierwsza nierówność wynika z \((y_1-y_2)^2\ge0\).
+Ponadto \(A^{1/2}T_0D^{1/2}=B\), ponieważ
+\[
+ \begin{pmatrix}2&0\\0&0\end{pmatrix}
+ \begin{pmatrix}1/2&1/2\\0&0\end{pmatrix}
+ \begin{pmatrix}3&0\\0&1\end{pmatrix}
+ =\begin{pmatrix}3&1\\0&0\end{pmatrix}.
+\]
+Twierdzenie~\ref{thm:lin-positive-block-contraction} daje
+więc dodatnią półokreśloność macierzy
+\(H=\begin{pmatrix}A&B\\ B^{\mathsf T}&D\end{pmatrix}\).
+Ponieważ \(P_A=\begin{pmatrix}1&0\\0&0\end{pmatrix}\)
+oraz \(P_D=I_2\), mamy \(P_AT_0P_D=T_0\).
+
+Istnieje jednak inna kontrakcja dająca tę samą faktoryzację:
+\[
+ T_1=\begin{pmatrix}1/2&1/2\\1/2&-1/2\end{pmatrix}.
+\]
+Dla dowolnego \(y\) mamy
+\[
+ \|T_1y\|^2
+ =\tfrac14((y_1+y_2)^2+(y_1-y_2)^2)
+ =\tfrac12\|y\|^2\le\|y\|^2.
+\]
+Mnożenie przez \(A^{1/2}\) z lewej zeruje drugi wiersz
+\(T_1\) i podwaja pierwszy. Mnożenie przez \(D^{1/2}\)
+z prawej mnoży pierwszą kolumnę przez \(3\) i pozostawia
+drugą bez zmian, więc \(A^{1/2}T_1D^{1/2}=B\).
+Z drugiej strony \(P_AT_1P_D=T_0\ne T_1\).
+Wynika stąd, że dodatkowy warunek na rzuty w twierdzeniu
+jest istotny dla jednoznaczności kontrakcji.
+\end{przyklad}
+
+\section{Porządek Löwnera i odwracanie macierzy}
+\label{sec:lin-positive-block-order}
+
+W tej sekcji \(K=\mathbb R\) lub \(\mathbb C\).
+Dla macierzy hermitowskich (symetrycznych w przypadku rzeczywistym)
+ustalonego rozmiaru stosujemy skończenie wymiarową wersję
+porządku operatorowego, zdefiniowanego w
+\atlasref{OP-02::def:op02-order}{OP-02: porządek operatorowy}.
+
+\begin{definicja}[Porządek Löwnera]
+\label{def:lin-positive-block-order}
+Dla macierzy \(A=A^*\) i \(B=B^*\) rozmiaru \(n\times n\)
+piszemy \(A\le B\), gdy \(B-A\ge0\), czyli
+\(x^*Ax\le x^*Bx\) dla każdego \(x\in K^n\).
+Piszemy \(A<B\), gdy \(B-A>0\), czyli nierówność
+form kwadratowych jest ostra dla każdego niezerowego \(x\).
+Pierwszą z tych zależności nazywamy porządkiem Löwnera.
+\end{definicja}
+
+Nierówności dotyczą form kwadratowych, a nie współczynników
+macierzy. Porządek jest częściowy: \(A\le A\), bo forma
+macierzy zerowej jest zerowa. Jeżeli \(A\le B\) i \(B\le C\),
+to dla każdego \(x\) mamy \(x^*Ax\le x^*Bx\le x^*Cx\),
+czyli \(A\le C\). Jeżeli natomiast \(A\le B\) i \(B\le A\),
+to \(x^*(B-A)x=0\) dla każdego \(x\). Macierz hermitowska
+\(B-A\) ma ortonormalną bazę własną na mocy rzeczywistego
+twierdzenia spektralnego (Twierdzenie~\ref{thm:lin14-real-spectral})
+lub jego wersji hermitowskiej (Wniosek~\ref{cor:lin14-hermitian-unitary}).
+Podstawienie każdego wektora tej bazy dowodzi, że wszystkie
+wartości własne \(B-A\) są zerowe, więc \(A=B\).
+Dla \(n=0\) istnieje tylko jedna macierz, więc również
+otrzymujemy porządek częściowy. Zgodnie z przyjętą definicją
+nierówności ostrej \(0<0\) zachodzi dla macierzy pustych
+w sposób pusty; dla \(n>0\) zależność \(A<B\) wyklucza \(A=B\).
+Nie utożsamiamy więc \(A<B\) z warunkiem \(A\le B\) i \(A\ne B\).
+
+\begin{stwierdzenie}[Zachowanie porządku przy przekształceniach]
+\label{prop:lin-positive-block-congruence}
+Jeżeli \(A\le B\) dla macierzy hermitowskich rozmiaru \(n\),
+to dla każdej macierzy \(R\in\operatorname{Mat}_{n\times m}(K)\)
+zachodzi \(R^*AR\le R^*BR\).
+Jeżeli ponadto \(A<B\) oraz \(\ker R=\{0\}\), to
+\(R^*AR<R^*BR\).
+Gdy \(m=n\) i \(R\) jest odwracalna, obie implikacje
+są równoważnościami.
+\end{stwierdzenie}
+\begin{proof}
+Macierze \(R^*AR\) i \(R^*BR\) są hermitowskie,
+ponieważ \((R^*AR)^*=R^*A^*R=R^*AR\) oraz
+\((R^*BR)^*=R^*B^*R=R^*BR\).
+Ich różnica wynosi \(R^*(B-A)R\).
+Dla każdego \(x\in K^m\) mamy
+\[
+ x^*R^*(B-A)Rx=(Rx)^*(B-A)(Rx)\ge0,
+\]
+co dowodzi pierwszej implikacji. Przy \(A<B\) i \(x\ne0\)
+warunek \(\ker R=\{0\}\) daje \(Rx\ne0\); z dodatniej określoności
+\(B-A\) wynika wtedy ostra nierówność.
+Jeśli \(m=n\) i \(R\) jest odwracalna, to również
+\(R^{-1}\) jest odwracalna i ma zerowe jądro.
+Stosujemy udowodnioną implikację (ostrą lub nieostrą)
+do macierzy \(R^*AR,R^*BR\) i do \(R^{-1}\).
+Ponieważ \((R^{-1})^*R^*=(RR^{-1})^*=I_n\), mamy
+\[
+ (R^{-1})^*(R^*AR)R^{-1}=A,\qquad
+ (R^{-1})^*(R^*BR)R^{-1}=B.
+\]
+Otrzymujemy zatem pierwotną nierówność.
+Dla \(m=0\) wszystkie warunki na wektory niezerowe są puste.
+\end{proof}
+
+\begin{twierdzenie}[Odwracanie porządku przez odwrotność]
+\label{thm:lin-positive-block-inverse-order}
+Niech \(A,B\in\operatorname{Mat}_{n\times n}(K)\)
+będą hermitowskie i dodatnio określone.
+Wówczas
+\[
+ A\le B\quad\Longleftrightarrow\quad B^{-1}\le A^{-1},
+ \qquad
+ A<B\quad\Longleftrightarrow\quad B^{-1}<A^{-1}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Z rzeczywistego twierdzenia spektralnego
+(Twierdzenie~\ref{thm:lin14-real-spectral}) lub zespolonego
+(Wniosek~\ref{cor:lin14-hermitian-unitary}) obie macierze
+mają ortonormalne bazy własne, gdyż są hermitowskie
+i działają na skończenie wymiarowej przestrzeni \(K^n\).
+Z Wniosku~\ref{cor:lin14-definiteness} wszystkie ich wartości
+własne są dodatnie. Macierze diagonalne reprezentujące
+\(A,B\) w tych bazach mają więc odwrotności diagonalne.
+Stąd \(A,B\) są odwracalne,
+a ich odwrotności, które mają w tych samych bazach własnych
+odwrotności dodatnich wartości własnych, są hermitowskie
+i dodatnio określone.
+Niech \(A^{1/2}\) będzie dodatnim pierwiastkiem
+z Definicji~\ref{def:lin15-positive-square-root}.
+Jest on odwracalny, gdyż w bazie własnej \(A\) jego wartości
+własne to dodatnie pierwiastki wartości własnych \(A\).
+Definiujemy \(A^{-1/2}:=(A^{1/2})^{-1}\).
+Macierz \(A^{-1/2}\) jest hermitowska oraz
+\(A^{-1/2}AA^{-1/2}=I_n\).
+
+Załóżmy \(A\le B\) i połóżmy \(C=A^{-1/2}BA^{-1/2}\).
+Ze Stwierdzenia~\ref{prop:lin-positive-block-congruence},
+stosowanego do odwracalnego \(R=A^{-1/2}\), wynika \(I_n\le C\).
+Z tego samego stwierdzenia otrzymujemy \(I_n<C\), jeśli \(A<B\).
+Macierz \(C\) jest hermitowska, bo
+\(C^*=A^{-1/2}B^*A^{-1/2}=C\).
+Z \(C\ge I_n\) wynika \(x^*Cx\ge\|x\|^2>0\) dla
+\(x\ne0\), czyli \(C>0\).
+Jeżeli \(n>0\), w ortonormalnej bazie własnej \(C\) jej wartości
+własne \(\lambda_i\) spełniają \(\lambda_i\ge1\),
+a w przypadku \(C>I_n\) spełniają \(\lambda_i>1\):
+dla jednostkowego wektora własnego \(e_i\) mamy
+\(e_i^*Ce_i=\lambda_i\) i \(e_i^*I_ne_i=1\).
+W tej samej bazie macierz \(C^{-1}\) jest diagonalna
+z wartościami \(\lambda_i^{-1}\le1\) (odpowiednio \(<1\)).
+Wniosek~\ref{cor:lin14-definiteness}, zastosowany
+do \(I_n-C^{-1}\), daje \(C^{-1}\le I_n\)
+(odpowiednio \(C^{-1}<I_n\)).
+
+Po oznaczeniu \(R_0=A^{1/2}B^{-1}A^{1/2}\) otrzymujemy
+\[
+ CR_0=A^{-1/2}BB^{-1}A^{1/2}=I_n,\qquad
+ R_0C=A^{1/2}B^{-1}BA^{-1/2}=I_n.
+\]
+W obu rachunkach użyliśmy
+\(A^{-1/2}A^{1/2}=A^{1/2}A^{-1/2}=I_n\).
+Zatem \(C^{-1}=R_0\) i ponowne zastosowanie
+Stwierdzenia~\ref{prop:lin-positive-block-congruence}
+z macierzą \(A^{-1/2}\) daje
+\[
+ B^{-1}=A^{-1/2}C^{-1}A^{-1/2}
+ \le A^{-1/2}I_nA^{-1/2}=A^{-1}.
+\]
+Jeżeli wyjściowa nierówność była ostra, otrzymujemy
+\(B^{-1}<A^{-1}\). Dla \(n=0\) wszystkie wymienione
+nierówności zachodzą w sposób pusty i odwrotności istnieją
+na przestrzeni zerowej.
+Odwrotne implikacje wynikają z udowodnionych implikacji
+zastosowanych do dodatnio określonych macierzy
+\(B^{-1},A^{-1}\), ponieważ
+\((A^{-1})^{-1}=A\) i \((B^{-1})^{-1}=B\).
+Nie zakładaliśmy, że \(A\) i \(B\) przemieniają się.
+\end{proof}
+
+\begin{wniosek}[Ograniczenia odwrotności]
+\label{cor:lin-positive-block-inverse-bounds}
+Niech \(A=A^*\) będzie macierzą rozmiaru \(n\times n\)
+oraz niech \(\alpha,\beta\in\mathbb R\) spełniają
+\(0<\alpha\le\beta\) i \(\alpha I_n\le A\le\beta I_n\).
+Wówczas \(A\) jest odwracalna i
+\[
+ \beta^{-1}I_n\le A^{-1}\le\alpha^{-1}I_n.
+\]
+Ponadto dla każdego \(x\in K^n\) zachodzi
+\(\|A^{-1}x\|\le\alpha^{-1}\|x\|\).
+\end{wniosek}
+\begin{proof}
+Dla \(x\ne0\) mamy \(x^*Ax\ge\alpha\|x\|^2>0\),
+więc \(A>0\). Obie macierze \(\alpha I_n,\beta I_n\)
+również są dodatnio określone. Stosujemy
+Twierdzenie~\ref{thm:lin-positive-block-inverse-order}
+do obu nierówności i otrzymujemy żądane ograniczenia,
+ponieważ \((\alpha I_n)^{-1}=\alpha^{-1}I_n\)
+oraz \((\beta I_n)^{-1}=\beta^{-1}I_n\).
+W ortonormalnej bazie własnej \(A\), istniejącej
+z twierdzenia spektralnego jak w poprzednim dowodzie,
+wartości własne \(\lambda_i\) należą do \([\alpha,\beta]\), co wynika
+z podstawienia jednostkowych wektorów własnych do
+wyjściowych nierówności form kwadratowych.
+Dla współrzędnych \(c_i\) wektora \(x\) w tej bazie mamy
+\[
+ \|A^{-1}x\|^2=\sum_{i=1}^n\lambda_i^{-2}|c_i|^2
+ \le\alpha^{-2}\sum_{i=1}^n|c_i|^2
+ =\alpha^{-2}\|x\|^2.
+\]
+Obie strony są nieujemne, więc można wyciągnąć pierwiastki.
+Dla \(n=0\) nierówność norm jest równością zer.
+\end{proof}
+
+\begin{przyklad}[Odwracanie porządku bez przemienności]
+\label{prz:lin-positive-block-inverse-order}
+Rozważmy rzeczywiste macierze symetryczne
+\[
+ A=\begin{pmatrix}1&0\\0&2\end{pmatrix},\qquad
+ B=\begin{pmatrix}2&1\\1&3\end{pmatrix}.
+\]
+Dla \(x=(x_1,x_2)^{\mathsf T}\ne0\) mamy
+\(x^{\mathsf T}Ax=x_1^2+2x_2^2>0\). Ponadto
+\[
+ B-A=\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad
+ x^{\mathsf T}(B-A)x=(x_1+x_2)^2\ge0.
+\]
+Zatem \(0<A\le B\), a z \(x^{\mathsf T}Bx\ge x^{\mathsf T}Ax>0\)
+dla \(x\ne0\) wynika \(B>0\).
+Macierze nie przemieniają się, ponieważ
+\[
+ AB=\begin{pmatrix}2&1\\2&6\end{pmatrix},
+ \qquad BA=\begin{pmatrix}2&2\\1&6\end{pmatrix}.
+\]
+Mimo to Twierdzenie~\ref{thm:lin-positive-block-inverse-order}
+daje \(B^{-1}\le A^{-1}\).
+Sprawdzimy tę nierówność bezpośrednio. Mamy
+\[
+ A^{-1}=\begin{pmatrix}1&0\\0&1/2\end{pmatrix},
+ \qquad B^{-1}=\frac15\begin{pmatrix}3&-1\\-1&2\end{pmatrix}.
+\]
+Pierwszy wzór wynika z diagonalnej postaci \(A\).
+Drugi sprawdzamy mnożąc
+\(B\begin{pmatrix}3&-1\\-1&2\end{pmatrix}
+=\begin{pmatrix}5&0\\0&5\end{pmatrix}\);
+ponieważ \(B>0\), macierz \(B\) jest odwracalna.
+Wobec tego
+\[
+ A^{-1}-B^{-1}
+ =\frac1{10}\begin{pmatrix}4&2\\2&1\end{pmatrix},
+ \qquad
+ x^{\mathsf T}(A^{-1}-B^{-1})x=\frac{(2x_1+x_2)^2}{10}\ge0.
+\]
+Różnica jest niezerowa, ale nie jest dodatnio określona,
+gdyż jej forma znika na wektorze \((1,-2)^{\mathsf T}\).
+Podobnie forma \(B-A\) znika na \((1,-1)^{\mathsf T}\).
+Przykład rozróżnia zatem nierówność \(A\le B\) przy \(A\ne B\)
+od nierówności \(A<B\).
+\end{przyklad}
+
+\section{Charakterystyka minimum i monotoniczność dopełnienia}
+\label{sec:lin-positive-block-minimum}
+
+Dopełnienie Schura można interpretować przez minimalizację
+formy kwadratowej po pierwszej grupie zmiennych.
+Interpretacja obejmuje także przypadek osobliwy
+i nie wymaga jednoznaczności minimizatora.
+
+\begin{twierdzenie}[Minimum formy blokowej]
+\label{thm:lin-positive-block-minimum}
+Niech
+\[
+ H=\begin{pmatrix}A&B\\B^*&D\end{pmatrix}\ge0,
+\]
+gdzie bloki mają rozmiary jak w
+Twierdzeniu~\ref{thm:lin-positive-block-generalized-schur}.
+Niech \(S=D-B^*A^+B\) będzie uogólnionym
+dopełnieniem Schura z Definicji~\ref{def:lin-positive-block-generalized-schur}.
+Dla każdego ustalonego \(y\in K^q\) zachodzi
+\[
+ y^*Sy=\min_{x\in K^p}\binom{x}{y}^*H\binom{x}{y}.
+\]
+Zbiór wszystkich minimizatorów jest równy
+\[
+ \{-A^+By+z:z\in\ker A\}.
+\]
+W szczególności minimizator jest jednoznaczny dokładnie
+wtedy, gdy \(A\) jest odwracalna.
+\end{twierdzenie}
+\begin{proof}
+Z dodatniej półokreśloności \(H\) i
+Twierdzenia~\ref{thm:lin-positive-block-generalized-schur}
+wynikają \(A\ge0\) i \(\operatorname{im}B\subseteq\operatorname{im}A\).
+Na mocy tożsamości udowodnionej w tym twierdzeniu
+\[
+ \binom{x}{y}^*H\binom{x}{y}
+ =y^*Sy+(x+A^+By)^*A(x+A^+By).
+\]
+Drugi składnik jest nieujemny i znika dla \(x=-A^+By\).
+Zatem minimum istnieje i jest równe \(y^*Sy\).
+Niech \(e_1,\ldots,e_p\) będzie ortonormalną bazą własną
+macierzy hermitowskiej \(A\), istniejącą z twierdzenia
+spektralnego. Oznaczmy odpowiadające jej wartości własne
+przez \(\lambda_i\); z \(A\ge0\) i
+Wniosku~\ref{cor:lin14-definiteness} mamy \(\lambda_i\ge0\).
+Dla dowolnego \(v\in K^p\) zapiszmy
+\(v=\sum_{i=1}^p c_i e_i\), gdzie \(c_i\in K\).
+Wtedy z ortonormalności bazy
+\(v^*Av=\sum_{i=1}^p\lambda_i|c_i|^2\).
+Suma jest zerowa wtedy i tylko wtedy, gdy \(c_i=0\)
+dla każdego \(i\) o \(\lambda_i>0\).
+Ten sam warunek jest równoważny \(Av=0\), ponieważ
+\(Av=\sum_{i=1}^p\lambda_i c_i e_i\), a z liniowej
+niezależności bazy suma ta znika dokładnie wtedy,
+gdy wszystkie współczynniki \(\lambda_i c_i\) są zerowe.
+Podstawiając \(v=x+A^+By\), otrzymujemy
+dokładnie zbiór minimizatorów z tezy.
+Jest to zbiór jednoelementowy wtedy i tylko wtedy,
+gdy \(\ker A=\{0\}\), czyli gdy kwadratowa macierz
+\(A\) jest odwracalna. Dla \(p=0\) jedyny dopuszczalny
+wektor \(x\) jest zerowy, a dla \(q=0\) rozważamy
+jedyną wartość \(y=0\); wzory pozostają prawdziwe.
+\end{proof}
+
+\begin{wniosek}[Monotoniczność uogólnionego dopełnienia Schura]
+\label{cor:lin-positive-block-schur-monotone}
+Niech
+\[
+ H_i=\begin{pmatrix}A_i&B_i\\B_i^*&D_i\end{pmatrix},
+ \qquad i=1,2,
+\]
+będą macierzami hermitowskimi, których odpowiadające
+sobie bloki mają te same rozmiary: \(A_i\) ma rozmiar
+\(p\times p\), a \(D_i\) rozmiar \(q\times q\). Jeżeli \(0\le H_1\le H_2\), to
+\[
+ D_1-B_1^*A_1^+B_1\le D_2-B_2^*A_2^+B_2.
+\]
+\end{wniosek}
+\begin{proof}
+Z przechodniości porządku \(H_2\ge0\).
+Dla ustalonego \(y\in K^q\) oznaczmy
+\(S_i=D_i-B_i^*A_i^+B_i\) dla \(i=1,2\).
+Twierdzenie~\ref{thm:lin-positive-block-minimum}
+stosuje się do obu dodatnio półokreślonych macierzy.
+W szczególności \(x_2=-A_2^+B_2y\) jest minimizatorem
+formy związanej z \(H_2\) przy ustalonym \(y\).
+Z definicji minimum i z nierówności \(H_1\le H_2\)
+otrzymujemy
+\[
+ y^*S_1y
+ \le\binom{x_2}{y}^*H_1\binom{x_2}{y}
+ \le\binom{x_2}{y}^*H_2\binom{x_2}{y}
+ =y^*S_2y.
+\]
+Nierówność obowiązuje dla każdego \(y\); obie macierze
+\(S_i\) są hermitowskie na mocy
+Twierdzenia~\ref{thm:lin-positive-block-generalized-schur}.
+Otrzymujemy zatem \(S_1\le S_2\) w porządku Löwnera.
+\end{proof}
+
+
+\begin{przyklad}[Porównanie minimów form blokowych]
+\label{prz:lin-positive-block-minimum}
+Niech
+\[
+ H_1=\begin{pmatrix}1&1\\1&2\end{pmatrix},
+ \qquad H_2=\begin{pmatrix}2&1\\1&3\end{pmatrix}
+\]
+będą macierzami nad \(\mathbb R\). Każdy blok ma rozmiar
+\(1\times1\) i w rachunkach utożsamiamy go z jego
+jedynym współczynnikiem.
+Dla \(x,y\in\mathbb R\) mamy
+\[
+ \begin{aligned}
+ (x,y)H_1\binom{x}{y}
+ &=x^2+2xy+2y^2=(x+y)^2+y^2,\\
+ (x,y)H_2\binom{x}{y}
+ &=2x^2+2xy+3y^2=2(x+y/2)^2+\tfrac52 y^2.
+ \end{aligned}
+\]
+Obie formy są nieujemne i każda znika tylko dla
+\(x=y=0\), więc \(H_1,H_2>0\).
+Ponadto \(H_2-H_1=I_2>0\), ponieważ forma macierzy
+jednostkowej jest kwadratem normy. Zatem \(0\le H_1\le H_2\).
+Dopełnienia Schura względem pierwszych bloków wynoszą
+\[
+ S_1=2-1\cdot1^{-1}\cdot1=1,\qquad
+ S_2=3-1\cdot2^{-1}\cdot1=\tfrac52.
+\]
+Pseudoodwrotności tych bloków są ich zwykłymi odwrotnościami,
+ponieważ oba bloki są odwracalne.
+Zgodnie z Twierdzeniem~\ref{thm:lin-positive-block-minimum}
+dla ustalonego \(y\) minima form wynoszą odpowiednio
+\(y^2\) i \(\tfrac52 y^2\).
+Z zapisanych wyżej kwadratów odczytujemy także
+jedyne minimizatory \(x_1=-y\) oraz \(x_2=-y/2\).
+W szczególności nie muszą się one pokrywać, gdy \(y\ne0\).
+
+Aby sprawdzić argument porównujący minima, podstawiamy
+minimizator drugiej formy także do pierwszej:
+\[
+ y^2\le
+ (-y/2+y)^2+y^2=\tfrac54 y^2
+ \le\tfrac52 y^2.
+\]
+Ostatnia wielkość jest wartością drugiej formy w jej
+minimizatorze. Otrzymujemy \(S_1\le S_2\), zgodnie z
+Wnioskiem~\ref{cor:lin-positive-block-schur-monotone}.
+Dla \(y=0\) oba minima są zerowe, mimo że \(S_2>S_1\).
+W przypadku osobliwego pierwszego bloku zbiór minimizatorów
+może nie być jednoelementowy, jak w
+Przykładzie~\ref{prz:lin-positive-block-singular-range}.
+\end{przyklad}
+
+\section{Iloczyn Hadamarda i twierdzenie Schura}
+\label{sec:lin-positive-block-hadamard}
+
+Zwykły iloczyn dwóch dodatnio półokreślonych macierzy
+nie musi być hermitowski. Inny rodzaj mnożenia,
+wykonywany osobno na każdej pozycji macierzy,
+zachowuje dodatnią półokreśloność.
+
+\begin{definicja}[Iloczyn Hadamarda]
+\label{def:lin-positive-block-hadamard}
+Niech \(F\) będzie dowolnym ciałem, niech \(m,n\) będą
+nieujemnymi liczbami całkowitymi, a
+\(A=(a_{ij})\) i \(B=(b_{ij})\) macierzami
+z \(\operatorname{Mat}_{m\times n}(F)\).
+Iloczynem Hadamarda (iloczynem Schura) nazywamy macierz
+\(A\circ B\in\operatorname{Mat}_{m\times n}(F)\), określoną przez
+\[
+ (A\circ B)_{ij}=a_{ij}b_{ij}
+ \qquad(1\le i\le m,\ 1\le j\le n).
+\]
+\end{definicja}
+
+Iloczyn ten jest dwuliniowy, przemienny i łączny.
+Istotnie, dla macierzy \(A,B,C\) o jednakowych rozmiarach
+oraz skalarów \(\alpha,\beta\in F\) mamy
+\[
+\begin{aligned}
+ ((\alpha A+\beta B)\circ C)_{ij}
+ &= (\alpha a_{ij}+\beta b_{ij})c_{ij}
+ = \alpha a_{ij}c_{ij}+\beta b_{ij}c_{ij},\\
+ (A\circ B)_{ij}&=a_{ij}b_{ij}=b_{ij}a_{ij},\\
+ ((A\circ B)\circ C)_{ij}
+ &=(a_{ij}b_{ij})c_{ij}=a_{ij}(b_{ij}c_{ij})
+ =(A\circ(B\circ C))_{ij}.
+\end{aligned}
+\]
+Pierwsza równość daje liniowość w pierwszej zmiennej,
+a liniowość w drugiej wynika z przemienności.
+Równości zachodzą dla wszystkich indeksów, więc wyznaczają
+odpowiednie równości macierzy. Elementem neutralnym
+dla tego iloczynu jest macierz \(J_{m,n}\), której każdy
+współczynnik jest równy \(1_F\), ponieważ
+\((A\circ J_{m,n})_{ij}=a_{ij}\).
+Nie jest nim na ogół macierz jednostkowa dla zwykłego
+mnożenia macierzy.
+
+W dalszej części tej sekcji \(K=\mathbb R\) lub \(\mathbb C\).
+Dla wektora kolumnowego \(u=(u_1,\ldots,u_n)^{\mathsf T}\in K^n\)
+stosujemy skrót
+\(\operatorname{diag}(u)=\operatorname{diag}(u_1,\ldots,u_n)\).
+
+\begin{twierdzenie}[Schura o iloczynie macierzy]
+\label{thm:lin-positive-block-schur-product}
+Niech \(A,B\in\operatorname{Mat}_{n\times n}(K)\)
+będą hermitowskie i dodatnio półokreślone.
+Wtedy
+\[
+ A\circ B\ge0.
+\]
+Jeżeli ponadto \(A>0\) i wszystkie elementy diagonalne
+\(b_{ii}\) są dodatnie, to \(A\circ B>0\).
+\end{twierdzenie}
+\begin{proof}
+Niech \(R=B^{1/2}\) będzie dodatnim pierwiastkiem z
+Definicji~\ref{def:lin15-positive-square-root}.
+Jest on hermitowski i \(RR^*=R^2=B\).
+Oznaczmy kolumny \(R\) przez \(u_1,\ldots,u_n\).
+Z reguły mnożenia macierzy otrzymujemy
+\[
+ B=\sum_{k=1}^n u_k u_k^*,
+ \qquad
+ b_{ij}=\sum_{k=1}^n (u_k)_i\overline{(u_k)_j}.
+\]
+Dla każdego \(k\) połóżmy \(E_k=\operatorname{diag}(u_k)\).
+Ponieważ \(E_k,E_k^*\) są diagonalne, otrzymujemy
+\[
+ (E_kAE_k^*)_{ij}=(u_k)_i a_{ij}\overline{(u_k)_j}.
+\]
+Stąd dla wszystkich indeksów \(i,j\)
+\[
+ \left(\sum_{k=1}^n E_kAE_k^*\right)_{ij}
+ =a_{ij}\sum_{k=1}^n (u_k)_i\overline{(u_k)_j}
+ =a_{ij}b_{ij}=(A\circ B)_{ij}.
+\]
+Zatem \(A\circ B=\sum_{k=1}^n E_kAE_k^*\).
+Każdy składnik sumy jest hermitowski i dodatnio
+półokreślony: ze
+Stwierdzenia~\ref{prop:lin-positive-block-congruence}
+zastosowanego do \(0\le A\) i macierzy \(E_k^*\)
+wynika \(0\le E_kAE_k^*\).
+Dla każdego \(x\in K^n\) mamy więc
+\[
+ x^*(A\circ B)x
+ =\sum_{k=1}^n (E_k^*x)^*A(E_k^*x)\ge0.
+\]
+Hermitowskość sumy wynika z hermitowskości składników,
+co wraz z ostatnią nierównością dowodzi \(A\circ B\ge0\).
+
+Przy dodatkowych założeniach \(A>0\) oraz \(b_{ii}>0\)
+dla każdego \(i\), wybierzmy dowolny \(x\ne0\).
+Istnieje indeks \(i\), dla którego \(x_i\ne0\).
+Ponieważ
+\[
+ b_{ii}=\sum_{k=1}^n |(u_k)_i|^2>0,
+\]
+istnieje \(k\) takie, że \((u_k)_i\ne0\).
+Wtedy \(i\)-ta współrzędna \(E_k^*x\) jest równa
+\(\overline{(u_k)_i}x_i\ne0\).
+Z dodatniej określoności \(A\) wynika
+\((E_k^*x)^*A(E_k^*x)>0\).
+Pozostałe składniki sumy są nieujemne, zatem
+\(x^*(A\circ B)x>0\).
+Dla \(n=0\) suma jest pusta, a dodatnia określoność
+na przestrzeni zerowej jest spełniona w sposób pusty.
+\end{proof}
+
+\begin{wniosek}[Monotoniczność mnożenia przez macierz dodatnią]
+\label{cor:lin-positive-block-hadamard-order}
+Niech \(A,B,C\) będą macierzami hermitowskimi
+tego samego rozmiaru. Jeżeli \(A\le B\) oraz \(C\ge0\),
+to \(A\circ C\le B\circ C\).
+Jeżeli ponadto \(A<B\) i \(c_{ii}>0\) dla każdego \(i\),
+to \(A\circ C<B\circ C\).
+\end{wniosek}
+\begin{proof}
+Macierze \(A\circ C,B\circ C\) są hermitowskie:
+dla dowolnej pary macierzy hermitowskich
+\[
+ (A\circ C)_{ji}=a_{ji}c_{ji}
+ =\overline{a_{ij}}\ \overline{c_{ij}}
+ =\overline{(A\circ C)_{ij}},
+\]
+a dla \(B\circ C\) ten sam rachunek z \(b_{ij}\)
+zamiast \(a_{ij}\) daje wymaganą równość.
+Z dwuliniowości iloczynu Hadamarda mamy
+\(B\circ C-A\circ C=(B-A)\circ C\).
+Z założeń \(B-A\ge0\) i \(C\ge0\), więc
+Twierdzenie~\ref{thm:lin-positive-block-schur-product}
+daje nieujemność tej różnicy.
+Jeżeli \(B-A>0\) i przekątna \(C\) jest dodatnia,
+to druga część tego samego twierdzenia daje
+\((B-A)\circ C>0\), co kończy dowód.
+\end{proof}
+
+\begin{wniosek}[Ograniczenia za pomocą przekątnej]
+\label{cor:lin-positive-block-hadamard-bounds}
+Niech \(A=A^*\), \(C\ge0\) będą macierzami rozmiaru \(n\),
+a liczby rzeczywiste \(\alpha\le\beta\) niech spełniają
+\(\alpha I_n\le A\le\beta I_n\).
+Wtedy
+\[
+ \alpha\operatorname{diag}(c_{11},\ldots,c_{nn})
+ \le A\circ C
+ \le\beta\operatorname{diag}(c_{11},\ldots,c_{nn}),
+\]
+gdzie \(\operatorname{diag}(c_{11},\ldots,c_{nn})\)
+oznacza macierz diagonalną o podanych elementach.
+\end{wniosek}
+\begin{proof}
+Stosujemy Wniosek~\ref{cor:lin-positive-block-hadamard-order}
+do każdej z nierówności
+\(\alpha I_n\le A\) oraz \(A\le\beta I_n\);
+hipoteza \(C\ge0\) jest spełniona.
+Dostajemy
+\((\alpha I_n)\circ C\le A\circ C\le(\beta I_n)\circ C\).
+Macierz \(I_n\circ C\) ma współczynniki zerowe poza
+przekątną i współczynniki \(c_{ii}\) na przekątnej,
+stąd po użyciu liniowości względem skalarów
+otrzymujemy podane ograniczenia.
+\end{proof}
+
+Niech \(X\) będzie dowolnym zbiorem. Jądro dodatnie na \(X\)
+to funkcja \(k:X\times X\to\mathbb C\), której macierz
+\((k(x_i,x_j))_{i,j=1}^n\) jest hermitowska i dodatnio
+półokreślona dla każdego skończonego układu
+\(x_1,\ldots,x_n\in X\), zgodnie z
+\atlasref{OP-25::def:op25-positive-kernel}{OP-25: jądro dodatnie}.
+Twierdzenie o iloczynie Schura stosuje się zatem do macierzy
+uzyskiwanych z dwóch jąder dodatnich na tym samym zbiorze
+i dla tego samego skończonego układu punktów.
+Ogólniejszy wynik o iloczynie punktowym jąder podano w
+\atlasref{OP-25::thm:op25-kernel-operations}{OP-25: operacje na jądrach dodatnich}.
+Dowód w OP wykorzystuje interpretację jako macierz Grama
+wektorów w iloczynie tensorowym. Powyżej otrzymaliśmy
+wersję skończenie wymiarową bez potrzeby wprowadzania
+iloczynu skalarnego na iloczynie tensorowym.
+
+
+\begin{przyklad}[Iloczyn Schura z macierzą osobliwą]
+\label{prz:lin-positive-block-hadamard}
+Nad \(\mathbb R\) rozważmy
+\[
+ A=\begin{pmatrix}2&1\\1&3\end{pmatrix},
+ \qquad C=\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+Dla \(x=(x_1,x_2)^{\mathsf T}\) zachodzą równości
+\[
+ x^{\mathsf T}Ax=x_1^2+(x_1+x_2)^2+2x_2^2,\qquad
+ x^{\mathsf T}Cx=(x_1-x_2)^2.
+\]
+Pierwsza forma jest dodatnia dla \(x\ne0\), a druga
+jest nieujemna. Macierz \(C\) jest osobliwa, ponieważ
+\(C(1,1)^{\mathsf T}=0\).
+Jej oba elementy diagonalne wynoszą \(1>0\).
+Z Twierdzenia~\ref{thm:lin-positive-block-schur-product}
+wynika \(A\circ C>0\). Obliczamy
+\[
+ A\circ C=\begin{pmatrix}2&-1\\-1&3\end{pmatrix}.
+\]
+Rzeczywiście, jej forma kwadratowa wynosi
+\(x_1^2+(x_1-x_2)^2+2x_2^2>0\) dla \(x\ne0\).
+Natomiast zwykły iloczyn
+\[
+ AC=\begin{pmatrix}1&-1\\-2&2\end{pmatrix}
+\]
+nie jest symetryczny, a więc nie jest dodatnio
+półokreślony w przyjętym znaczeniu.
+
+Sprawdźmy również ograniczenia z
+Wniosku~\ref{cor:lin-positive-block-hadamard-bounds}.
+Mamy
+\[
+ A-I_2=\begin{pmatrix}1&1\\1&2\end{pmatrix},\qquad
+ 4I_2-A=\begin{pmatrix}2&-1\\-1&1\end{pmatrix}.
+\]
+Formy tych macierzy to odpowiednio
+\((x_1+x_2)^2+x_2^2\) oraz \((x_1-x_2)^2+x_1^2\).
+Obie są nieujemne, więc \(I_2\le A\le4I_2\).
+Ponieważ \(C\ge0\) i jego przekątna składa się z jedynek,
+wniosek daje \(I_2\le A\circ C\le4I_2\).
+Można to potwierdzić, zapisując formy różnic
+\((A\circ C)-I_2\) i \(4I_2-(A\circ C)\) jako
+\((x_1-x_2)^2+x_2^2\) oraz \((x_1+x_2)^2+x_1^2\).
+\end{przyklad}
+
+\section{Aktualizacje macierzy niskiego rzędu}
+\label{sec:lin-positive-block-low-rank}
+
+W tej sekcji \(K\) jest dowolnym ciałem.
+Niech \(n,r\) będą nieujemnymi liczbami całkowitymi.
+Jeżeli \(U\in\operatorname{Mat}_{n\times r}(K)\) i
+\(V\in\operatorname{Mat}_{r\times n}(K)\), to
+\(\operatorname{im}(UV)\subseteq\operatorname{im}U\),
+ponieważ dla każdego \(x\in K^n\) wektor \(UVx=U(Vx)\)
+należy do obrazu \(U\). Obraz \(U\) ma wymiar co najwyżej \(r\),
+gdyż jest rozpięty przez \(r\) kolumn.
+Stąd \(\operatorname{rk}(UV)\le r\).
+Przez aktualizację niskiego rzędu rozumiemy tutaj zastąpienie
+macierzy \(A\) macierzą \(A+UV\), gdy \(r\) jest małe
+w porównaniu z \(n\). Nie wymagamy jednak w twierdzeniach
+nierówności \(r<n\) ani pełnego rzędu \(U,V\).
+Chcemy sprowadzić badanie takiej aktualizacji do obliczeń
+z macierzą rozmiaru \(r\).
+
+\begin{twierdzenie}[Tożsamość wyznacznikowa Sylvestera]
+\label{thm:lin-positive-block-sylvester-det}
+Dla \(X\in\operatorname{Mat}_{n\times r}(K)\) oraz
+\(Y\in\operatorname{Mat}_{r\times n}(K)\) zachodzi
+\[
+ \det(I_n+XY)=\det(I_r+YX).
+\]
+\end{twierdzenie}
+\begin{proof}
+Rozważmy macierz
+\[
+ M=\begin{pmatrix}I_n&X\\-Y&I_r\end{pmatrix}.
+\]
+Blok \(I_n\) jest odwracalny, a jego dopełnienie Schura
+jest równe \(I_r-(-Y)I_n^{-1}X=I_r+YX\).
+Twierdzenie~\ref{thm:lin-positive-block-factor} daje
+\[
+ \det M=\det I_n\,\det(I_r+YX)=\det(I_r+YX).
+\]
+Zamiana kolejności składników \(K^n\oplus K^r\) jest
+izomorfizmem na \(K^r\oplus K^n\). Jeżeli \(P\) jest
+macierzą tej zamiany we współrzędnych standardowych,
+to
+\[
+ PMP^{-1}=\begin{pmatrix}I_r&-Y\\X&I_n\end{pmatrix}.
+\]
+Równość wynika z zastosowania obu macierzy do wektora
+\((v,u)\in K^r\oplus K^n\): najpierw zamieniamy
+składniki, następnie otrzymujemy \((u+Xv,-Yu+v)\),
+a po ponownej zamianie \((v-Yu,u+Xv)\).
+Z multiplikatywności wyznacznika
+(Twierdzenie~\ref{thm:lin6-multiplikatywnosc})
+mamy \(\det(PMP^{-1})=\det M\), ponieważ
+\(\det P\det P^{-1}=\det I_{n+r}=1_K\).
+Stosujemy Twierdzenie~\ref{thm:lin-positive-block-factor}
+do \(PMP^{-1}\), tym razem względem bloku \(I_r\).
+Jego dopełnienie Schura wynosi \(I_n-XI_r^{-1}(-Y)=I_n+XY\).
+Otrzymujemy
+\[
+ \det M=\det(PMP^{-1})=\det(I_n+XY),
+\]
+co w połączeniu z poprzednim wzorem dowodzi tezy.
+Jeżeli \(n=0\) lub \(r=0\), iloczyn po stronie
+niezerowego rozmiaru jest macierzą zerową, więc
+obie strony są równe \(1_K\).
+\end{proof}
+
+\begin{wniosek}[Lemat o wyznaczniku po aktualizacji]
+\label{cor:lin-positive-block-det-update}
+Niech \(A\in\operatorname{Mat}_{n\times n}(K)\) będzie
+odwracalna, \(U\in\operatorname{Mat}_{n\times r}(K)\) oraz
+\(V\in\operatorname{Mat}_{r\times n}(K)\).
+Wówczas
+\[
+ \det(A+UV)=\det A\,\det(I_r+VA^{-1}U).
+\]
+W szczególności \(A+UV\) jest odwracalna dokładnie wtedy,
+gdy \(I_r+VA^{-1}U\) jest odwracalna.
+\end{wniosek}
+\begin{proof}
+Z równości \(A+UV=A(I_n+A^{-1}UV)\) i
+multiplikatywności wyznacznika wynika
+\[
+ \det(A+UV)=\det A\,\det(I_n+A^{-1}UV).
+\]
+Macierze \(X=A^{-1}U\) i \(Y=V\) mają rozmiary
+\(n\times r\) oraz \(r\times n\).
+Twierdzenie~\ref{thm:lin-positive-block-sylvester-det}
+daje
+\(\det(I_n+A^{-1}UV)=\det(I_r+VA^{-1}U)\).
+Stąd otrzymujemy wzór.
+Ponieważ \(\det A\ne0_K\), wyznacznik \(A+UV\)
+jest niezerowy wtedy i tylko wtedy, gdy niezerowy jest
+wyznacznik \(I_r+VA^{-1}U\).
+Twierdzenie~\ref{thm:lin6-odwracalnosc}, zastosowane
+do obu macierzy kwadratowych, daje ostatnią równoważność.
+\end{proof}
+
+\begin{twierdzenie}[Wzór Woodbury'ego]
+\label{thm:lin-positive-block-woodbury}
+Niech \(A\in\operatorname{Mat}_{n\times n}(K)\) będzie
+odwracalna, \(U\in\operatorname{Mat}_{n\times r}(K)\) i
+\(V\in\operatorname{Mat}_{r\times n}(K)\).
+Jeżeli macierz
+\[
+ W=I_r+VA^{-1}U
+\]
+jest odwracalna, to
+\[
+ (A+UV)^{-1}
+ =A^{-1}-A^{-1}UW^{-1}VA^{-1}.
+\]
+Niezależnie od odwracalności \(W\), jeżeli
+\(C\in\operatorname{Mat}_{r\times r}(K)\) jest odwracalna,
+to \(A+UCV\) jest odwracalna dokładnie wtedy,
+gdy \(C^{-1}+VA^{-1}U\) jest odwracalna.
+W tym przypadku
+\[
+ (A+UCV)^{-1}
+ =A^{-1}-A^{-1}U(C^{-1}+VA^{-1}U)^{-1}VA^{-1},
+\]
+a dla wyznacznika (niezależnie od odwracalności aktualizacji)
+zachodzi
+\[
+ \det(A+UCV)=\det A\,\det C\,
+              \det(C^{-1}+VA^{-1}U).
+\]
+\end{twierdzenie}
+\begin{proof}
+Z Wniosku~\ref{cor:lin-positive-block-det-update}
+odwracalność \(W\) zapewnia odwracalność \(A+UV\).
+Oznaczmy \(G=VA^{-1}U\), więc \(W=I_r+G\).
+Macierz
+\[
+ R=A^{-1}-A^{-1}UW^{-1}VA^{-1}
+\]
+ma rozmiar \(n\times n\).
+Mnożąc ją z lewej przez \(A+UV\), dostajemy
+\[
+\begin{aligned}
+ (A+UV)R
+ &=I_n+UVA^{-1}-UW^{-1}VA^{-1}
+        -UGW^{-1}VA^{-1}\\
+ &=I_n+U\bigl(I_r-(I_r+G)W^{-1}\bigr)VA^{-1}\\
+ &=I_n.
+\end{aligned}
+\]
+W ostatnim przejściu wykorzystujemy \(I_r+G=W\)
+oraz \(WW^{-1}=I_r\).
+Ponieważ \(A+UV\) jest odwracalna, pomnożenie
+ostatniej równości przez jej odwrotność z lewej
+daje \(R=(A+UV)^{-1}\).
+
+Dla aktualizacji \(UCV\) stosujemy pierwszą część
+twierdzenia i Wniosek~\ref{cor:lin-positive-block-det-update}
+z macierzami \(U\) oraz \(CV\), zamiast \(U,V\).
+Odpowiednia macierz rozmiaru \(r\) wynosi
+\[
+ W_C=I_r+CVA^{-1}U
+     =C(C^{-1}+VA^{-1}U).
+\]
+Ponieważ \(C\) jest odwracalna, \(W_C\) jest odwracalna
+dokładnie wtedy, gdy \(C^{-1}+VA^{-1}U\) jest odwracalna:
+mnożenie przez odwracalny czynnik nie zmienia odwracalności.
+Przy spełnieniu tego warunku
+\[
+ W_C^{-1}=(C^{-1}+VA^{-1}U)^{-1}C^{-1},
+ \qquad
+ W_C^{-1}C=(C^{-1}+VA^{-1}U)^{-1}.
+\]
+Podstawienie do pierwszego wzoru daje
+\[
+ (A+UCV)^{-1}
+ =A^{-1}-A^{-1}UW_C^{-1}CVA^{-1}
+ =A^{-1}-A^{-1}U(C^{-1}+VA^{-1}U)^{-1}VA^{-1}.
+\]
+Wzór na wyznacznik wynika z
+Wniosku~\ref{cor:lin-positive-block-det-update}
+dla czynników \(U,CV\), który daje
+\(\det(A+UCV)=\det A\det W_C\), oraz
+z multiplikatywności wyznacznika
+(Twierdzenie~\ref{thm:lin6-multiplikatywnosc}), która daje
+\(\det W_C=\det C\det(C^{-1}+VA^{-1}U)\);
+te dwa rachunki nie wymagają odwracalności \(W_C\).
+
+Jeżeli \(C\) jest osobliwa, postać zawierająca \(C^{-1}\)
+nie ma sensu. Nadal można jednak zastosować pierwszą
+część twierdzenia do \(U,CV\), o ile
+\(I_r+CVA^{-1}U\) jest odwracalna.
+Dla \(r=0\) aktualizacja jest zerowa i wzory
+redukują się do odwrotności oraz wyznacznika \(A\).
+Dla \(n=0\) macierz aktualizowana jest pusta,
+a \(I_r+VA^{-1}U=I_r\); w przypadku odwracalnego \(C\)
+iloczyn \(\det C\det C^{-1}\) jest równy \(1_K\).
+\end{proof}
+
+\begin{wniosek}[Wzór Shermana--Morrisona]
+\label{cor:lin-positive-block-sherman-morrison}
+Niech \(A\in\operatorname{Mat}_{n\times n}(K)\) będzie
+odwracalna, \(u\in K^n\) będzie wektorem kolumnowym,
+a \(v\in\operatorname{Mat}_{1\times n}(K)\)
+wektorem wierszowym.
+Utożsamiamy macierz rozmiaru \(1\times1\) z jej jedynym
+współczynnikiem i definiujemy \(s=1_K+vA^{-1}u\in K\).
+Wtedy
+\[
+ \det(A+uv)=s\det A.
+\]
+Macierz \(A+uv\) jest odwracalna dokładnie wtedy, gdy \(s\ne0_K\),
+i w takim przypadku
+\[
+ (A+uv)^{-1}=A^{-1}-\frac{A^{-1}uvA^{-1}}{s}.
+\]
+Dla \(s=0_K\) zachodzi
+\(\ker(A+uv)=\operatorname{span}\{A^{-1}u\}\),
+gdzie \(\operatorname{span}\) oznacza podprzestrzeń rozpiętą
+przez dany zbiór (Definicja~\ref{def:lin-span}).
+\end{wniosek}
+\begin{proof}
+Dla \(r=1\), \(U=u\), \(V=v\) macierz \(W\)
+z Twierdzenia~\ref{thm:lin-positive-block-woodbury}
+ma jedyny współczynnik \(s\).
+Wniosek~\ref{cor:lin-positive-block-det-update}
+daje wzór na wyznacznik i kryterium odwracalności.
+Przy \(s\ne0_K\) wzór Woodbury'ego daje
+żądany wzór, ponieważ \(W^{-1}\) ma współczynnik \(s^{-1}\).
+
+Przyjmijmy teraz \(s=0_K\). Wtedy \(vA^{-1}u=-1_K\),
+zatem \(u\ne0\) i \(A^{-1}u\ne0\).
+Mamy
+\[
+ (A+uv)A^{-1}u=u+u(vA^{-1}u)=0.
+\]
+Wobec liniowości każdy skalar razy \(A^{-1}u\)
+należy do jądra.
+Odwrotnie, jeśli \((A+uv)x=0\), to
+\(Ax=-u(vx)\). Mnożymy tę równość z lewej
+przez \(A^{-1}\) i otrzymujemy
+\(x=-(vx)A^{-1}u\), czyli \(x\) należy do
+\(\operatorname{span}\{A^{-1}u\}\).
+To daje równość podprzestrzeni.
+W przypadku \(n=0\) mamy \(s=1_K\), więc przypadek
+\(s=0_K\) nie występuje.
+\end{proof}
+
+\begin{przyklad}[Aktualizacja rzędu dwa]
+\label{prz:lin-positive-block-woodbury}
+Nad \(\mathbb R\) rozważmy macierze
+\[
+ A=\begin{pmatrix}2&0&0\\0&3&0\\0&0&4\end{pmatrix},
+ \quad U=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix},
+ \quad V=U^{\mathsf T}.
+\]
+Macierz \(A\) jest odwracalna z odwrotnością
+\(A^{-1}=\operatorname{diag}(1/2,1/3,1/4)\).
+Iloczyn \(UV=UU^{\mathsf T}\) wynosi
+\(\begin{pmatrix}1&0&1\\0&1&1\\1&1&2\end{pmatrix}\).
+Jego pierwsze dwie kolumny są liniowo niezależne,
+ponieważ ich pierwsze dwie współrzędne tworzą
+kolumny macierzy \(I_2\). Trzecia kolumna jest ich sumą,
+więc przestrzeń kolumnowa ma wymiar \(2\) i
+\(\operatorname{rk}(UV)=2\).
+Aktualizowana macierz to
+\[
+ M=A+UV=\begin{pmatrix}3&0&1\\0&4&1\\1&1&6\end{pmatrix}.
+\]
+Zamiast odwracać \(M\), obliczamy macierz rozmiaru \(2\):
+\[
+ A^{-1}U=\begin{pmatrix}1/2&0\\0&1/3\\1/4&1/4\end{pmatrix},
+ \qquad
+ W=I_2+VA^{-1}U
+   =\begin{pmatrix}7/4&1/4\\1/4&19/12\end{pmatrix}.
+\]
+Zatem
+\[
+ \det W=\frac{7\cdot19}{48}-\frac1{16}
+       =\frac{130}{48}=\frac{65}{24}\ne0.
+\]
+Wniosek~\ref{cor:lin-positive-block-det-update}
+daje \(\det M=\det A\det W=24\cdot65/24=65\),
+więc \(M\) jest odwracalna.
+Korzystając ze wzoru na odwrotność przez macierz dołączoną
+(Twierdzenie~\ref{thm:lin6-dolaczona}), dla \(W\) o rozmiarze
+\(2\times2\) i niezerowym wyznaczniku otrzymujemy
+\[
+ W^{-1}=\frac1{65}\begin{pmatrix}38&-6\\-6&42\end{pmatrix}.
+\]
+Sprawdzamy ten rachunek:
+\[
+ W\begin{pmatrix}38&-6\\-6&42\end{pmatrix}
+ =\begin{pmatrix}
+ 266/4-6/4&-42/4+42/4\\
+ 38/4-114/12&-6/4+798/12
+ \end{pmatrix}=65I_2.
+\]
+Ponieważ \(VA^{-1}=(A^{-1}U)^{\mathsf T}\), mamy kolejno
+\[
+ A^{-1}UW^{-1}=\frac1{65}
+   \begin{pmatrix}19&-3\\-2&14\\8&9\end{pmatrix},
+\]
+\[
+ A^{-1}UW^{-1}VA^{-1}
+ =\frac1{65}\begin{pmatrix}
+ 19/2&-1&4\\-1&14/3&3\\4&3&17/4
+ \end{pmatrix}.
+\]
+Stosując Twierdzenie~\ref{thm:lin-positive-block-woodbury}
+i odejmując ostatnią macierz od \(A^{-1}\), dostajemy
+\[
+ M^{-1}=\frac1{65}\begin{pmatrix}
+ 23&1&-4\\1&17&-3\\-4&-3&12
+ \end{pmatrix}.
+\]
+Sprawdzenie polega na pomnożeniu \(M\) przez licznik:
+\[
+ \begin{pmatrix}3&0&1\\0&4&1\\1&1&6\end{pmatrix}
+ \begin{pmatrix}23&1&-4\\1&17&-3\\-4&-3&12\end{pmatrix}
+ =\begin{pmatrix}65&0&0\\0&65&0\\0&0&65\end{pmatrix}.
+\]
+Po podzieleniu przez \(65\) otrzymujemy \(I_3\),
+co potwierdza wynik.
+\end{przyklad}
+
+\begin{przyklad}[Odwracalna i osobliwa aktualizacja rzędu jeden]
+\label{prz:lin-positive-block-sherman-morrison}
+Niech \(A=I_2\), \(u=(1,1)^{\mathsf T}\) oraz
+\(v=(t,0)\), gdzie \(t\in\mathbb R\).
+Mamy
+\[
+ A+uv=\begin{pmatrix}1+t&0\\t&1\end{pmatrix},\qquad
+ s=1+vA^{-1}u=1+t.
+\]
+Macierz \(A\) jest odwracalna, a pozostałe czynniki
+mają rozmiary wymagane we Wniosku
+\ref{cor:lin-positive-block-sherman-morrison}.
+Stąd \(\det(A+uv)=1+t\), a aktualizacja jest
+odwracalna dokładnie wtedy, gdy \(t\ne-1\).
+W tym przypadku
+\[
+ (A+uv)^{-1}
+ =I_2-\frac1{1+t}\begin{pmatrix}t&0\\t&0\end{pmatrix}
+ =\begin{pmatrix}
+ 1/(1+t)&0\\-t/(1+t)&1
+ \end{pmatrix}.
+\]
+Mnożenie z lewej przez \(A+uv\) daje jedynki
+na przekątnej oraz dolny lewy element
+\(t/(1+t)-t/(1+t)=0\), więc iloczyn jest równy \(I_2\).
+
+Dla \(t=-1\) mamy
+\(A+uv=\begin{pmatrix}0&0\\-1&1\end{pmatrix}\).
+Wektor \(x=(x_1,x_2)^{\mathsf T}\) należy do jądra tej
+macierzy wtedy i tylko wtedy, gdy \(-x_1+x_2=0\),
+czyli \(x=x_1(1,1)^{\mathsf T}\).
+Jądro jest więc rozpięte przez \(A^{-1}u=u\),
+zgodnie z ostatnią częścią tego samego wniosku.
+Dla \(t=0\) aktualizacja jest zerowa i wzór
+na odwrotność daje \(I_2\), jak powinien.
+\end{przyklad}
+
+% Następna partia: pierwsza stabilizacja całego szkicu, partiami.
+

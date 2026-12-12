@@ -1,0 +1,14 @@
+# ALG-17 — drugi odczyt stabilizacyjny, sekcje 5–8
+
+Data: 2026-12-05. Odczytano szkic drafts/pl/algebraic_geometry/17-geometria-lokalna-regularnosc-normalnosc-cohen-macaulay-gorenstein.tex, blob 99497485480622f6a5ba2af3eb9146d916bb6eb6. Bez zmian źródła.
+
+## Kontrola
+- Sekcja 5 (4 dowody, 1 przykład): sprawdzono równoważność trzech charakterystyk regularności, osobne przypadki e=0 i e=1, oszacowanie po podzieleniu przez relację jednorodną, jądro homomorfizmu stopniowanego po redukcji przez x i zgodność form początkowych przy kolejnych ilorazach. Charakterystyka DVR wynika z dziedzinowości, rozdzieloności filtracji i główności ideału maksymalnego. Przykład x^2,y nie myli regularności ciągu z regularnością pierścienia ilorazowego.
+- Sekcja 6 (6 dowodów, 1 przykład): ponownie sprawdzono maksymalność anihilatora, oba przypadki przecięcia Av z L, zakończenie filtracji przez noetherowskość, opis dzielników zera i lokalizację Ass w obu kierunkach. Skończoność generatorów ideału pierwszego wystarcza do jednoczesnego usunięcia mianowników. Nośnik i minimalne punkty, przypadek M=0 oraz rachunek anihilatora x po lokalizacji są poprawne.
+- Sekcja 7 (4 dowody, 1 przykład): w dowodzie spadku wymiaru minimalny ideał nad anihilatorem należy do Ass i nie zawiera x. Nakayama gwarantuje niezerowość ilorazu. W charakterystyce głębokości sprawdzono początek długiego ciągu Ext, zerowe działanie m na poziomie kompleksu i niezależność pierwszego niezerowego stopnia od wyboru elementu regularnego. Indukcja jest po wymiarze, a równość długości nieprzedłużalnych ciągów jest jej wnioskiem. Przykład z dziedziną k[y]_(y) i pierścieniem o zanurzonym ideale jest poprawny.
+- Sekcja 8 (8 dowodów, 1 przykład): przy redukcji regularnej L∩xE=xL wynika z injektywności x, a minimalność q nad p+(x) zapewnia nośnik ilorazu L/xL w punkcie maksymalnym. Indukcja głębokość–Ass, równowymiarowość i regularność układów parametrów nie są cykliczne. W nierówności lokalizacyjnej wszystkie ilorazy pozostają niezerowe z Nakayamy po lokalizacji w p, ponieważ p należy do nośnika; sklejanie maksymalnych łańcuchów w dowodzie lokalizacji CM nie wymaga założenia katenarności. Sprawdzono przypadek d=0 oraz rachunek węzła w dowolnej charakterystyce.
+
+Zweryfikowano cztery cele atlasref: ALG-04::tw:dvr, AA-23::aa:tw:krull-quotient-primes, CAT-24::cat:thm:ext-balanced, CAT-24::cat:thm:derived-les. Kontrola statyczna całego szkicu: 121 unikalnych etykiet, 117 lokalnych wystąpień ref, zbilansowane środowiska. Nie wykryto koniecznych poprawek matematycznych ani redakcyjnych, ani cykliczności w analizowanych dowodach.
+
+## Status
+22 dowody i 4 bloki przykładowe: PASS. Narastająco drugi odczyt: 8/17 sekcji, 41/70 dowodów, 8/16 przykładów. Stabilizacja merytoryczna całego rozdziału 1/2 do ukończenia odczytu; ścisła stabilizacja bez zmian 0/2. Bez kompilacji, integracji i formalnego nadania E3/DG-01. Następna partia: sekcje 9–12.

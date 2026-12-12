@@ -1,0 +1,5 @@
+# OP10 — stabilizacja 01, 29.11.2026
+
+Migawka 43dba5927b3f95f42bf0b4213abdf3aa9c453ba3, wejściowy blob 5de62beeedc1c9228ca3e8bb4eaf0c2af84a5c45. Doprecyzowano konstrukcję funkcjonału oddzielającego przez Hahna--Banacha, inkluzje widma, oszacowanie na brzegu widma, obliczenia normalności, uzasadnienie właściwości i domkniętości ideału oraz podmultiplikatywności normy ilorazowej i normy jednostki. Uściślono dowód kryterium Weyla (w tym przypadek zerowego dopełnienia i dolne oszacowanie na podprzestrzeni), obliczenia przesunięcia, kowymiaru i samosprzężoności operatora mnożenia. Sprawdzono 11 unikatowych etykiet, 13 wystąpień odsyłaczy i bilans środowisk; cele w OP04/05/09/10 potwierdzone. Kandydat nieaktywny, 0 czystych stabilizacji; kompilacja, CI, PDF i pełny cross-check archiwalny niewykonane.
+
+OP09: CI książki 46269608068 success dla 043f9958c8270657121abacd20b431f1a9cee695, terminologia 46269608140 success; artefakt PDF 15313855993 istnieje, 612131 bajtów archiwum. Nie pobrano ani nie obejrzano PDF. CI Atlasu 46269608077 cancelled, późniejsze uruchomienia również anulowane lub oczekujące w momencie kontroli. Nie zaliczono czystej stabilizacji OP09.

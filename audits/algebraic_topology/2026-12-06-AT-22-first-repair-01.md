@@ -1,0 +1,12 @@
+# AT-22 — pierwszy audyt naprawczy, część 1 (2026-12-06)
+
+Zakres: początek rozdziału (sekcje 1–2 oraz sekcja 3 do końca twierdzenia thm:compact-Rn-v11). Źródło: chapters/pl/algebraic_topology/22-kohomologia-z-nosnikami-zwartymi-i-homologia-borel-moore-a.tex; blob przed 15c58b0b4ce9cdfdd7e2da705fd062bba5d07766, po 9c3bfd13d0108acdaf54889a197599e0cfb20e5b. Odczyt AGENTS.md, DG-01, standardów terminologicznych/CI, globalnego planu i rejestrów: AT-22 E0 / DG pending. Brak odrębnego planu lokalnego AT w wykazie planów; następny zakres wskazany w AT-21-technical-acceptance.md. 
+
+- Motywacja: odesłanie do AT-11 (thm:poincare-dualnosc-16), usunięcie przedwczesnego użycia niezdefiniowanych symboli H_c i H^BM; odróżnienie całkowania gładkich form od ogólnych kołańcuchów.
+- Definicja i stwierdzenie def:compact-support-cohom-v11 / prop:compact-proper-v11: skierowanie układu, zgodność homomorfizmów względnych i własność uniwersalna. Rozróżnienie pojęć nośnika; porównanie komórkowe nadal wymaga twierdzenia.
+- Przykład stopnia 0: jawny warunek kokocyklu, względność, brak kobrzegów, spójność łukowa, nośniki skończone na N.
+- Kompleks form i lem:compact-R-v11: definicja C_c^infty, stopnie ujemne, zachowanie nośnika przez różniczkę, uzasadnienie surjektywności i pierwotnej. Przykład parametryczny: nośniki, podstawienia i wartości poza nośnikiem. Listing przeczytany, bez uruchomienia.
+- prz:compact-proper-degree-22: właściwość obu odwzorowań, indukowane cofnięcie na kompleksie, obliczenie dla x^3 bez założenia niezerowej pochodnej, kontrprzykład z ciągiem dążącym do 0.
+- thm:compact-Rn-v11: dziedziny operatorów, zwartość i gładkość wyników, znaki I i s, rachunek homotopii, przejście na kohomologię, znak orientacji i całkowanie w stopniu najwyższym. Nie zmieniono treści twierdzenia.
+
+Zależności sprawdzone w zakresie etykiet: AT-08 40218103c524744bd32c689e0683157b5c946efe, AT-09 9e698f0e829b11a97293b3936d0edff6d6e166d7, AT-11 739627de81c28127018f6d79883524c405fc19b5. Szczegółowa zgodność hipotez odsyłaczy i źródeł zewnętrznych do ponownego odczytu. Wszystkie historyczne etykiety zachowane; kontrola zagnieżdżenia środowisk PASS, dalsza część od twierdzenia thm:compact-deRham-v11 identyczna. Brak nowych przykładów, zmian listingu lub rysunków. Nie uruchomiono CI ani kompilacji, nie nadano E3/DG-01. Pierwszy audyt naprawczy pozostaje otwarty; następnie twierdzenie de Rhama z nośnikami zwartymi i sekcja 4. Stabilizacja dopiero po zakończeniu audytu naprawczego.

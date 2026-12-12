@@ -1,0 +1,29 @@
+# DA-11 — druga stabilizacja teorii i sceptyczny odbiór przykładów
+
+2026-12-08. Szkic 600e0f718351243dc29565b7248215cd5553e8e4; DA-02 70b4f9096006590df3196ad5151792cabf5f5bb6; DA-10 229900dd337ee902eab58ceb6a691c7e476d272a. Bloby zgodne z pierwszą stabilizacją. Nie zmieniano TeX.
+
+## Druga stabilizacja teorii
+1. Skończony charakter: w definicji pierwiastka wykładnik jest dodatni; świadectwo f^n w [S] jest skończone niezależnie od liczności S. Pusty zbiór generatorów dopuszczalny. Dla dowolnego niepustego łańcucha, nie tylko ciągu, skończona rodzina elementów sumy należy do jednego składnika. PASS.
+2. Zerowe iloczyny: argument nie zakłada dziedziny; mnożenie a²Db=0 przez Db daje kwadrat równy zero. Zredukowanie konieczne (w pierścieniu Q[t]/(t²) niezerowa klasa t ma kwadrat zero). Indukcja wykorzystuje wyłącznie lemat dla pary o już zerowym iloczynie. PASS.
+3. Iloczyny generatorów: w R/J istnieje derywacja, gdyż J jest różniczkowy; iloraz jest zredukowany, bo J radykalny. Zerowanie iloczynów pochodnych implikuje zerowanie iloczynu całych zwykłych ideałów generowanych przez pochodne, nie tylko zbiorów generatorów. Dla S lub T pustego obie strony są (0). W przypadku J=R obie strony równe R. PASS.
+4. Nasycenie: nie jest używana odwracalność h ani pierwszość J. Dla h=0 nasycenie daje R, a {J,0}=J; dla h=1 nasycenie to J, a {J,1}=R. Dla n=0 teza bezpośrednia, dla n>=1 zredukowanie i lemat 2 dają fD^j h=0. Ponieważ f^k leży w ideale pochodnych h modulo J, f^(k+1)=0. PASS.
+5. RR: przy maksymalnym kontrprzykładzie I z Zorna wszystkie większe radykalne ideały mają skończoną bazę, również R. Przecięcie dwóch z nich ma skończoną bazę iloczynową bez założenia ACC. Stąd I pierwszy. H poza I wynika z dowodu twierdzenia DA-10 o nasyceniu, łącznie z pustym A. Każdy g w G należy do {I,H}; skończony podzbiór I wystarcza dzięki lematowi 1, także gdy świadectwo nie korzysta z H. Zbiór F jest skończony i zawarty w I. Nie potrzebujemy równości J:H^infty=I, jedynie inkluzji I w J:H^infty. Równość {J,H}={I,H} i lemat 4 wystarczają do sprzeczności. ACC i skończona baza: oba kierunki niezależne od rozkładu. PASS.
+6. Rozkład pierwszy: rodzina kontrprzykładów ograniczona do właściwych radykalnych ideałów, ACC zapewnia maksymalny element. Oba nadideały w rozszczepieniu są właściwe, gdyż oba ściśle większe od I, a przecięcie to I. Skończony rozkład połączonych rodzin jest niepusty. PASS.
+7. Jednoznaczność: antyłańcuch uzyskany skończoną eliminacją nie traci wszystkich składników. Argument iloczynowy obejmuje wszystkie zwykłe ideały pierwsze nad I, również niedyferencjalne. Minimalność każdego składnika wynika z nieporównywalności; nieredundantność dla jednego elementu wynika z właściwości, dla wielu z pierwszości i argumentu iloczynowego. PASS.
+8. Wniosek: właściwy J ma właściwy pierwiastek, a DA-02 zapewnia jego różniczkowość. Minimalne ideały nad J i jego pierwiastkiem są identyczne. Każdy składnik ma zbiór charakterystyczny z DA-10. Nie zakłada się różniczkowego domknięcia ani algorytmiczności. PASS.
+
+## Sceptyczny odbiór przykładów
+1. Trzy generowania: Q ma jedyną derywację zerową; D zachowuje stopień całkowity jednomianów w jetach i nie wytwarza wyrazów stopnia 0/1 z generatorów stopnia 2. Żadna skończona kombinacja z wielomianowymi współczynnikami nie może wytworzyć y0. Iloraz przez [y0] jest Q. PASS.
+2. Równanie iloczynowe: przecięcie dwóch ideałów pierwszych jest radykalne; oba ideały są różniczkowe, zatem rozszczepienie stosuje się bez dalszych hipotez. Dla f w nasyceniu przez y pierwszość [z] daje f w [z], w drugą stronę wystarczy jeden czynnik y. Niezależnie sprawdzono również symetryczne nasycenie przez z i nasycenie przez y+z, które nie usuwa żadnego składnika. PASS.
+3. Łańcuch zwykłych ideałów: algebraiczna niezależność wszystkich jetów zapewnia ścisłość na każdym skończonym etapie. Ilorazy są dziedzinami i różniczkowość zawodzi dla ostatniego generatora. Nie przeczy to RR. PASS.
+4. Dwie gałęzie: oznaczając f=y(y-1), bezpośrednia tożsamość (2y-1)Df-4y'f=y' potwierdza wniosek nawet w [f], nie tylko w {f}. Iloraz przez (f,y',...) jest Q×Q, nie dziedziną; ideał jest radykalny, a nie pierwszy. Różne wartości 0 i 1 wykluczają porównywalność obu składników. PASS.
+5. Ideał zerowy: brak niezerowych elementów oznacza pusty zbiór charakterystyczny i H=1. Nasycenie przez jednostkę nie zmienia ideału. Rozróżniono jednoelementowy rozkład (0) od pustego przecięcia R. PASS.
+
+## Niezależne testy wykonane w kontenerze Python/SymPy
+- D^j(y0²) dla j=0..6: równość z sumą binomial(j,k)y_k y_(j-k) i jednorodność 7/7 PASS; podstawienie y0=0 zachowuje y1.
+- W skończonym modelu Q[y0,y1,y2,z0,z1,z2] baza Gröbnera ideału wszystkich dziewięciu y_i z_j: 36/36 uporządkowanych par zmiennych spełnia kryterium przynależności (różne rodziny); wszystkie pojedyncze zmienne pozostają poza ideałem. Eliminacja zmiennej u z dodatkowym 1-u*h: dla h=y0 wynik (z0,z1,z2), dla h=z0 wynik (y0,y1,y2), dla h=y0+z0 wynik wyjściowego ideału dziewięciu iloczynów. Równości ideałów sprawdzono przez redukcję baz w obie strony.
+- D(y_j) modulo (y0,...,y_j) dla j=0..5 daje y_(j+1), 6/6 PASS.
+- Jawna tożsamość (2y0-1)Df-4y1*f-y1=0 sprawdzona przez expand; pochodne rzędów 2..5 znikają po podstawieniu wyższych jetów równych zero. f(0)=f(1)=0 i separant niezerowy w obu punktach.
+- Eliminacja u z (1-u) daje zerowy ideał; reszty czterech testowych wielomianów modulo pustą bazą są nimi samymi. Testy skończonych jetów uzupełniają, nie zastępują dowodów.
+
+Struktura: 5 sekcji, 8 dowodów, 5 przykładów, 15 etykiet, 18 odsyłaczy do 12 celów; wszystkie cele jednoznaczne, stos środowisk poprawnie domknięty. Druga stabilizacja 8/8 PASS, teoria 2/2; sceptyczny odbiór przykładów 5/5 PASS, przykłady 1+1 zakończone. Bez resetu. Następnie niezależny sceptyczny odbiór teorii 8/8. Integracja, formalne E3/DG-01 i odbiór techniczny pozostają otwarte.

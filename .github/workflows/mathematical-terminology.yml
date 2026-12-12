@@ -1,0 +1,46 @@
+name: Polish mathematical terminology
+
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'chapters/pl/**'
+      - 'books/pl/**'
+      - 'sources/pl/**'
+      - 'docs/pl/**'
+      - 'tools/normalize_polish_terminology.py'
+      - 'tools/check_terminology.py'
+      - 'tools/check_lebesgue_notation.py'
+      - 'shared/pl/**'
+      - 'latex/pl/**'
+      - '.github/workflows/mathematical-terminology.yml'
+  workflow_dispatch:
+
+jobs:
+  changed-latex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out sources with history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Enforce canonical presnop spelling in all active sources
+        run: python tools/normalize_polish_terminology.py --check
+      - name: Enforce terminology in changed mathematical sources
+        env:
+          BASE_SHA: ${{ github.event.before }}
+        run: |
+          python tools/check_terminology.py --changed-from "$BASE_SHA"
+
+      - name: Audit companion matrix terminology globally
+        run: python tools/check_terminology.py --companion-only
+
+      - name: Test Lebesgue notation scanner
+        run: python tools/check_lebesgue_notation.py --self-test
+      - name: Audit Lebesgue notation across active manuscripts
+        run: python tools/check_lebesgue_notation.py

@@ -1,0 +1,78 @@
+name: Nonclassical logic validation
+
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - '.github/workflows/nonclassical-logic-book.yml'
+      - '.github/ci-requests/nonclassical-logic-book.json'
+      - 'application/config/preambles/NCL.tex'
+      - 'tools/tests/test_nonclassical_logic.py'
+      - 'latex/pl/**'
+      - 'shared/pl/**'
+      - 'application/config/preambles/**'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'catalog/iteration_6_chapter_renames.json'
+  workflow_dispatch:
+  workflow_call:
+
+jobs:
+  validate-ncl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow nonclassical-logic-book --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - name: Validate NCL sources and finite quantum model
+        run: python -m unittest tools.tests.test_nonclassical_logic -v
+      - name: Prepare logic and set theory references
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: logic_and_set_theory.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Prepare model theory references
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: model_theory.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Prepare general topology references
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: general_topology.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Prepare measure theory references
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: measure_theory.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile nonclassical logic PDF
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: nonclassical_logic.tex
+          working_directory: books/pl
+          args: -pdf -g -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Validate final NCL PDF and log
+        working-directory: books/pl
+        run: |
+          test -s nonclassical_logic.pdf
+          test -s nonclassical_logic.log
+          if grep -Ei 'Undefined control sequence|undefined references|multiply defined labels|Overfull \\hbox|Missing character|destination with the same identifier|Token not allowed in a PDF string' nonclassical_logic.log; then
+            exit 1
+          fi
+      - name: Archive NCL PDF and log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nonclassical-logic-pdf
+          path: |
+            books/pl/nonclassical_logic.pdf
+            books/pl/nonclassical_logic.log
+          if-no-files-found: warn

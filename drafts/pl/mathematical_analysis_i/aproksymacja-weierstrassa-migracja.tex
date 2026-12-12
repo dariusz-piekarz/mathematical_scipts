@@ -1,0 +1,250 @@
+% Projekt migracji części AM2-12 do AM1-18, bez integracji.
+% Źródło: AM2-12, blob e2c393eca3541c8ffcfe522b6210ec6bcfa23289,
+% wiersze 96–247. Zachowano etykiety migrowanych jednostek.
+% Ogólne definicje aproksymacji na K w R^d i modułu ciągłości
+% pozostają w AM2-12. W AM1 stosujemy wersję skalarną z nowymi
+% etykietami; jawna zmiana celu odsyłaczy do modułu ciągłości.
+% Przed migracją sprawdzić wszystkie odsyłacze ma2:* z obu książek,
+% import etykiet PDF, kwalifikację w aplikacji, rejestry i kolejność CI.
+% Nie usuwać źródła AM2 przed sprawdzeniem docelowej integracji.
+
+\section{Aproksymacja jednostajna wielomianami}
+Z granicą jednostajną wielomianów spotkaliśmy się przy szeregach
+potęgowych. Powstaje pytanie odwrotne: czy każdą funkcję ciągłą
+na przedziale domkniętym i ograniczonym można tak przybliżać?
+Nie wymagamy tu ani różniczkowalności funkcji, ani postaci
+wielomianów jako sum częściowych jednego szeregu potęgowego.
+
+Dla $a<b$ przez $C([a,b])$ oznaczamy zbiór ciągłych
+funkcji rzeczywistych na $[a,b]$. Dla $f\in C([a,b])$
+piszemy $\|f\|_\infty=\sup_{x\in[a,b]}|f(x)|$; liczba
+ta jest skończona z twierdzenia \ref{ma1:cor:interval-extrema}, ponieważ $f$ jest ciągła na przedziale domkniętym i ograniczonym.
+Zbieżność względem tej wielkości dla różnic funkcji to
+zbieżność jednostajna z twierdzenia \ref{ma1:thm:uniform-supremum}.
+Niech $\mathcal P_n$ oznacza zbiór ograniczeń do $[a,b]$
+wielomianów rzeczywistych stopnia co najwyżej $n$,
+łącznie z wielomianem zerowym, gdzie $n\ge0$ jest całkowite.
+Określamy błąd najlepszej aproksymacji
+\[
+ E_n(f)=\inf_{p\in\mathcal P_n}\|f-p\|_\infty.
+\]
+Infimum jest skończone, gdyż zbiór błędów jest nieujemny,
+a dla $p=0$ błąd wynosi $\|f\|_\infty$.
+Z inkluzji $\mathcal P_n\subseteq\mathcal P_{n+1}$ wynika
+$0\le E_{n+1}(f)\le E_n(f)$.
+
+\begin{definicja}[Moduł ciągłości na przedziale]
+\label{ma1:def:interval-approx-modulus}
+Dla $f\in C([a,b])$ i $\delta\ge0$ określamy
+\[
+ \omega_f(\delta)=
+ \sup\{|f(x)-f(y)|:x,y\in[a,b],\ |x-y|\le\delta\}.
+\]
+\end{definicja}
+
+\begin{stwierdzenie}
+\label{ma1:prop:interval-approx-modulus}
+Moduł ciągłości jest niemalejący, $\omega_f(0)=0$,
+$0\le\omega_f(\delta)\le2\|f\|_\infty$ oraz
+$\omega_f(\delta)\to0$ przy $\delta\to0^+$.
+Dla $x,y\in[a,b]$ i $\delta>0$ mamy
+\[
+ |f(x)-f(y)|\le
+ \left(1+\frac{|x-y|}{\delta}\right)\omega_f(\delta).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Zbiór par z definicji jest niepusty (zawiera $(a,a)$).
+Zwiększenie $\delta$ powiększa ten zbiór, a dla $\delta=0$
+dopuszczalne są tylko pary równych punktów. Nierówność
+trójkąta daje górne ograniczenie $2\|f\|_\infty$.
+Z wniosku \ref{ma1:cor:interval-uniform} funkcja $f$
+jest jednostajnie ciągła. Dla dowolnego $\varepsilon>0$
+istnieje $\eta>0$ takie, że $|x-y|<\eta$ daje
+$|f(x)-f(y)|<\varepsilon/2$.
+Dla $0\le\delta<\eta$ wynika stąd
+$\omega_f(\delta)\le\varepsilon/2<\varepsilon$.
+
+Jeżeli $x\ne y$, niech $N$ będzie najmniejszą liczbą
+naturalną nie mniejszą niż $|x-y|/\delta$.
+Punkty $x_j=x+j(y-x)/N$ dla $0\le j\le N$ należą do
+$[a,b]$ i odległość kolejnych wynosi $|x-y|/N\le\delta$.
+Z nierówności trójkąta
+\[
+ |f(y)-f(x)|\le\sum_{j=1}^N |f(x_j)-f(x_{j-1})|
+ \le N\omega_f(\delta)
+ \le (1+|x-y|/\delta)\omega_f(\delta).
+\]
+Dla $x=y$ lewa strona jest zerowa.
+\end{proof}
+
+\subsection{Wielomiany Bernsteina}
+
+\begin{definicja}
+\label{ma2:def:approx-bernstein}
+Dla $f\in C([0,1])$, całkowitych $n\ge1$ i $0\le k\le n$ oraz $x\in[0,1]$
+określamy
+\[
+ b_{n,k}(x)=\binom nk x^k(1-x)^{n-k},\qquad
+ B_nf(x)=\sum_{k=0}^n f(k/n)b_{n,k}(x).
+\]
+Każdy składnik $f(k/n)b_{n,k}$ jest wielomianem stopnia co najwyżej $n$, zatem także ich skończona suma. $B_nf$ nazywamy wielomianem Bernsteina funkcji $f$.
+\end{definicja}
+
+Dla ustalonego $x\in[0,1]$ liczby $b_{n,k}(x)$
+są nieujemne i sumują się do $1$ ze wzoru
+dwumianowego dla $x+(1-x)$. Przyjmujemy
+standardową konwencję $x^0=1$, również dla $x=0$.
+Wartość $B_nf(x)$ jest więc średnią ważoną
+wartości funkcji w węzłach $k/n$, a nie
+na ogół wartością interpolującą w tych węzłach.
+W punktach $0$ oraz $1$ odpowiednio jedynie
+składnik $k=0$ i $k=n$ ma wagę $1$,
+zatem $B_nf(0)=f(0)$ i $B_nf(1)=f(1)$.
+
+\begin{lemat}[Momenty wag Bernsteina]
+\label{ma2:lem:approx-bernstein-moments}
+Dla $x\in[0,1]$ i $n\ge1$ mamy
+\[
+ \sum_{k=0}^n b_{n,k}(x)=1,\qquad
+ \sum_{k=0}^n \frac{k}{n}b_{n,k}(x)=x,
+\]
+\[
+ \sum_{k=0}^n
+ \left(\frac{k}{n}-x\right)^2 b_{n,k}(x)
+ =\frac{x(1-x)}{n}.
+\]
+\end{lemat}
+\begin{proof}
+Pierwsza tożsamość jest wzorem dwumianowym
+dla $x+(1-x)$. Dla $k\ge1$ z definicji współczynnika dwumianowego
+mamy $k\binom nk=n\binom{n-1}{k-1}$. Składnik dla
+$k=0$ jest zerowy, a po zmianie indeksu $j=k-1$
+otrzymujemy
+\[
+ \sum_{k=0}^n k b_{n,k}(x)
+ =nx\sum_{j=0}^{n-1}\binom{n-1}{j}x^j(1-x)^{n-1-j}
+ =nx.
+\]
+Ostatnia suma jest równa $1$ ze wzoru dwumianowego.
+Dla $n\ge2$ i $k\ge2$ stosujemy dwukrotnie tę samą
+tożsamość dla współczynników, uzyskując
+$k(k-1)\binom nk=n(n-1)\binom{n-2}{k-2}$.
+Składniki dla $k=0,1$ są zerowe, więc po zmianie
+indeksu $j=k-2$ mamy
+\[
+ \sum_{k=0}^n k(k-1)b_{n,k}(x)
+ =n(n-1)x^2\sum_{j=0}^{n-2}\binom{n-2}{j}x^j(1-x)^{n-2-j}
+ =n(n-1)x^2.
+\]
+Dla $n=1$ obie strony tej ostatniej równości
+są zerowe. Korzystając z $k^2=k(k-1)+k$,
+otrzymujemy
+\[
+ \sum_k (k/n)^2 b_{n,k}(x)
+ =\frac{n-1}{n}x^2+\frac{x}{n}.
+\]
+Po podzieleniu pierwszego momentu przez $n$ mamy
+$\sum_k (k/n)b_{n,k}(x)=x$. Rozwijając kwadrat,
+otrzymujemy
+\[
+ \sum_{k=0}^n(k/n-x)^2 b_{n,k}(x)
+ =\frac{n-1}{n}x^2+\frac{x}{n}-2x^2+x^2
+ =\frac{x(1-x)}n.
+\]
+\end{proof}
+
+\begin{twierdzenie}[Aproksymacja wielomianami Bernsteina]
+\label{ma2:thm:approx-bernstein}
+Dla $f\in C([0,1])$, $n\ge1$ i $\delta>0$
+zachodzi
+\[
+ \|B_nf-f\|_\infty\le
+ \left(1+\frac{1}{2\delta\sqrt n}\right)
+ \omega_f(\delta).
+\]
+W szczególności
+$\|B_nf-f\|_\infty\le\frac32\omega_f(n^{-1/2})$
+i $B_nf$ zbiega jednostajnie do $f$.
+\end{twierdzenie}
+\begin{proof}
+Na mocy \ref{ma2:lem:approx-bernstein-moments}
+oraz nieujemności wag
+\[
+ |B_nf(x)-f(x)|\le
+ \sum_{k=0}^n b_{n,k}(x)|f(k/n)-f(x)|.
+\]
+Stosując \ref{ma1:prop:interval-approx-modulus},
+otrzymujemy ograniczenie przez
+\[
+ \omega_f(\delta)\left(1+
+ \frac1\delta\sum_{k=0}^n b_{n,k}(x)|k/n-x|\right).
+\]
+Oznaczmy $w_k=b_{n,k}(x)$, $d_k=|k/n-x|$ i
+$D=\sum_{k=0}^n w_k d_k$. Ponieważ $\sum_k w_k=1$,
+z nieujemności $\sum_k w_k(d_k-D)^2$ po rozwinięciu
+kwadratu otrzymujemy $\sum_k w_kd_k^2-D^2\ge0$.
+Z lematu o momentach zatem
+\[
+ \sum_k b_{n,k}(x)|k/n-x|
+ \le\sqrt{\frac{x(1-x)}n}\le\frac1{2\sqrt n}.
+\]
+Ostatnie oszacowanie wynika z
+$x(1-x)=1/4-(x-1/2)^2$.
+Biorąc supremum po $x\in[0,1]$, otrzymujemy pierwszą
+nierówność. Podstawiamy $\delta=n^{-1/2}$
+i stosujemy granicę modułu ciągłości z
+\ref{ma1:prop:interval-approx-modulus}.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Weierstrassa o aproksymacji]
+\label{ma2:thm:approx-weierstrass}
+Niech $a<b$. Dla każdej $f\in C([a,b])$
+i każdego $\varepsilon>0$ istnieje wielomian $p$
+taki, że $\|f-p\|_\infty<\varepsilon$.
+Równoważnie $\lim_{n\to\infty}E_n(f)=0$. Dla przedziału jednopunktowego istnieje wielomian stały dokładnie odtwarzający $f$.
+\end{twierdzenie}
+\begin{proof}
+Funkcja $g(t)=f(a+(b-a)t)$ jest ciągła na $[0,1]$.
+Z \ref{ma2:thm:approx-bernstein} wynika jednostajna
+zbieżność $B_ng$ do $g$. Po podstawieniu
+\[
+ p_n(x)=(B_ng)\bigl((x-a)/(b-a)\bigr)
+\]
+otrzymujemy wielomiany stopnia co najwyżej $n$
+oraz $\|p_n-f\|_\infty=\|B_ng-g\|_\infty$,
+gdyż podstawienie afiniczne jest bijekcją
+między przedziałami. Stąd $E_n(f)$ jest
+ograniczony przez ciąg błędów dążący do zera.
+Jeżeli $E_n(f)\to0$, dla danego $\varepsilon>0$ wybieramy $n$ z $E_n(f)<\varepsilon/2$. Z definicji infimum istnieje $p\in\mathcal P_n$ o błędzie mniejszym niż $E_n(f)+\varepsilon/2<\varepsilon$. Odwrotnie, jeżeli istnieje wielomian o błędzie mniejszym niż $\varepsilon$, to dla wszystkich $n$ nie mniejszych niż jego stopień zachodzi $E_n(f)<\varepsilon$. Wielomian zerowy należy do każdej $\mathcal P_n$. Na przedziale $[a,a]$ wielomian stały $p(x)=f(a)$ daje błąd zero.
+\end{proof}
+
+\begin{przyklad}[Aproksymacja funkcji kwadratowej]
+\label{ma2:ex:approx-bernstein-square}
+Dla $f(x)=x^2$ na $[0,1]$ tożsamości momentów
+z \ref{ma2:lem:approx-bernstein-moments} dają
+\[
+ B_nf(x)=x^2+\frac{x(1-x)}n,\qquad
+ \|B_nf-f\|_\infty=\frac1{4n}.
+\]
+Istotnie, $x(1-x)=1/4-(x-1/2)^2$ jest nieujemne na $[0,1]$ i osiąga maksimum $1/4$ dla $x=1/2$.
+Dla $n\ge2$ funkcja $f$ sama należy do $\mathcal P_n$,
+więc $E_n(f)=0$. Konstrukcja Bernsteina
+nie musi zatem dawać wielomianu najlepszej
+aproksymacji; jej zaletą jest jawny wzór
+i gwarancja zbieżności dla każdej funkcji ciągłej.
+\end{przyklad}
+
+\begin{przyklad}[Funkcje lipschitzowskie]
+\label{ma2:ex:approx-bernstein-lipschitz}
+Jeżeli $|f(x)-f(y)|\le L|x-y|$ na $[0,1]$,
+to bezpośrednio w pierwszym oszacowaniu dowodu
+\ref{ma2:thm:approx-bernstein} dostajemy
+\[
+ |B_nf(x)-f(x)|\le
+ L\sum_k b_{n,k}(x)|k/n-x|
+ \le\frac{L}{2\sqrt n}.
+\]
+Przykładem jest $f(x)=|x-1/2|$ z $L=1$, ponieważ odwrotna nierówność trójkąta daje $||x-1/2|-|y-1/2||\le|x-y|$. Dla tej funkcji błąd jest nie większy niż $1/(2\sqrt n)$. Wykres tej funkcji ma w $x=1/2$ załamanie: dla $h\ne0$ i $|h|\le1/2$ zachodzi $(f(1/2+h)-f(1/2))/h=|h|/h$, czyli wartość $1$ dla $h>0$ i $-1$ dla $h<0$. W rozdziale \ref{ma1:ch:derivative} zobaczymy, że oznacza to brak pochodnej w tym punkcie. W obecnym dowodzie nie korzystamy z pojęcia pochodnej.
+\end{przyklad}
+

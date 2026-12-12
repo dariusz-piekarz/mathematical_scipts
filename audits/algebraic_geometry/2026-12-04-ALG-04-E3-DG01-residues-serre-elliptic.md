@@ -1,0 +1,9 @@
+# ALG-04 — pierwszy audyt DG-01/E3: residua, Serre, bieguny
+
+2026-12-04. Odczyt źródła `chapters/pl/algebraic_geometry/04-algebra-przemienna-snopy-i-krzywe-algebraiczne.tex`, blob `3e6dd322e5c088649894806ddf385853e5f5f64c`, trzy sekcje od wiersza 3434 do sekcji zaczynającej się od wiersza 3857 (granica wyznaczona nagłówkiem `sec:ramification-examples`).
+
+- `sec:residua-p1`: dowód `tw:sum-res-p1` poprawny: rozkład na ułamki proste nad algebraicznie domkniętym ciałem, wielomian i bieguny wyższych rzędów nie dają residuum w nieskończoności; biegun prosty daje znak minus. Dwa przykłady poprawne: -1, 3, -2 oraz 1, -1; rozwinięcie - (2+s)/(s(1-s)) poprawne. Nie utożsamiać tego dowodu z ogólnym twierdzeniem dla krzywych.
+- `sec:serre-p1`: dowód `tw:serre-p1-explicit` poprawny przy wskazanych trywializacjach: iloraz Laurentowski, obie części kobrzegu dają zerowe residuum; dla n>=-1 obie przestrzenie zerowe, dla n<=-2 macierz antydiagonalna o wyznaczniku +/-1. Przykład n=-4 poprawny, wyznacznik -1 i współrzędne w odwrotnej kolejności. Uwaga o O(-2) zgodna z ds=-t^{-2}dt. Jawny rachunek nie zastępuje ogólnej dualności Serre'a.
+- `sec:elliptic-poles`: dwa dowody poprawne, Riemann–Roch przy g=1 i ujemnym stopniu K-mO, luka rzędu 1, ścisły wzrost dla m>=2. Przykład `prz:weierstrass-LmO`: parametr u, ord(v)=3, ord(x)=-2, ord(y)=-3; gładkość i geometryczna nierozkładalność, liczność bazy i argument przez pierścień afiniczny poprawne. Różne rzędy wykluczają skracanie w kombinacji liniowej. Rysunek luki zgodny matematycznie na poziomie źródła; bez odbioru renderu.
+
+Zakres: 4 dowody i 4 istniejące przykłady sprawdzone merytorycznie. Bez zmian TeX i bez dodawania przykładów. Według licznika przekazanego przez użytkownika pozostaje 17 dowodów i 16 przykładów. Nie nadawano formalnego DG-01/E3 ani stabilizacji; CI i PDF niezweryfikowane. Następna sekcja: `sec:ramification-examples`.

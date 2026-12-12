@@ -1,0 +1,669 @@
+% DA-10 — aktywny rozdział.
+% Zależność: DA-02. Jedna derywacja, charakterystyka 0.
+\chapter{Zbiory charakterystyczne, pseudodzielenie i redukcja różniczkowa}
+\label{da:ch:characteristic-sets}
+
+W DA-02 skonstruowaliśmy pierścień wielomianów różniczkowych
+(Definicja~\ref{da:def:differential-polynomial}) i wykazaliśmy
+własności jego derywacji. Teraz rozwijamy metody eliminacji.
+Pracujemy nad ciałem różniczkowym
+$(K,D)$ charakterystyki zero, z jedną derywacją i skończoną liczbą
+$m\in\mathbb N$, $m\ge1$, różniczkowych zmiennych formalnych.
+Przypadek wielu komutujących derywacji wymaga dalszych argumentów.
+Piszemy $R=K\{y_1,\ldots,y_m\}$ oraz $y_{i,j}=D^j y_i$,
+gdzie $i\in\{1,\ldots,m\}$ i $j\in\mathbb N_0=\{0,1,\ldots\}$.
+Równoważnie piszemy $y_i^{(j)}=y_{i,j}$; prim oznacza działanie $D$.
+Dla danego wielomianu $f\in R$ i skończonego zbioru wielomianów
+z $R\setminus K$ spełniającego warunki autoredukcji określone poniżej
+skonstruujemy skończoną redukcję odpowiedniej wielokrotności $f$
+modulo ideał różniczkowy generowany przez ten zbiór.
+Konstrukcja jest algorytmem przy efektywnych działaniach w $K$,
+rozstrzygalnym teście równości i obliczalnej derywacji
+(Twierdzenie~\ref{da:thm:differential-reduction}).
+
+\section{Porządek zmiennych, ranga i separant}
+
+\begin{definicja}[Uporządkowanie różniczkowe]
+\label{da:def:differential-ranking}
+Uporządkowaniem różniczkowym zmiennych nazywamy ścisły porządek
+liniowy $\prec$ na zbiorze $\{y_{i,j}:1\le i\le m,\ j\in\mathbb N_0\}$,
+spełniający dla wszystkich $u,v$ z tego zbioru
+\[
+ u\prec Du,\qquad
+ u\prec v\ \Longrightarrow\ Du\prec Dv.
+\]
+W tym rozdziale ustalamy uporządkowanie zgodne z rzędem pochodnej:
+dla $i,k\in\{1,\ldots,m\}$ oraz $j,l\in\mathbb N_0$
+mamy $y_{i,j}\prec y_{k,l}$ wtedy i tylko wtedy, gdy $j<l$
+lub $j=l$ i $i<k$. Jest to porządek liniowy o skończonych
+zbiorach poprzedników; obie własności wynikają bezpośrednio
+z porównania par $(j,i)$ i $(j+1,i)$.
+\end{definicja}
+
+\begin{definicja}[Zmienna wiodąca i ranga]
+\label{da:def:leader-rank-initial}
+Dla $A\in R\setminus K$ oznaczamy przez $u_A$ największą
+względem $\prec$ zmienną rzeczywiście występującą w $A$.
+Niech $d_A=\deg_{u_A}A\ge1$; zapisujemy
+\[
+ A=I_A u_A^{d_A}+\sum_{j=0}^{d_A-1}a_j u_A^j,
+ \qquad I_A\ne0,
+\]
+gdzie $I_A,a_j\in K[v:v\prec u_A]$ dla $0\le j<d_A$
+(zmienna $v$ przebiega
+zbiór formalnych pochodnych określony wyżej).
+Nazywamy $u_A$ zmienną wiodącą, $I_A$ współczynnikiem wiodącym,
+a $S_A=\partial A/\partial u_A\in R$ separantem,
+gdzie pochodna częściowa jest formalną pochodną wielomianu
+względem zmiennej $u_A$, przy ustalonych pozostałych zmiennych.
+Rangą $A$ jest para $(u_A,d_A)$ uporządkowana leksykograficznie
+(z pierwszeństwem zmiennej wiodącej).
+Niezerowym elementom ciała współczynników $K$ przypisujemy
+rangę mniejszą od wszystkich rang wielomianów z $R\setminus K$.
+Nie muszą one należeć do ciała stałych derywacji.
+Nie przypisujemy rangi zeru.
+\end{definicja}
+
+\begin{lemat}[Zmienna wiodąca po różniczkowaniu]
+\label{da:lem:multivariate-separant}
+Jeżeli $A\in R\setminus K$ oraz $k\in\mathbb N$, $k\ge1$, to istnieje wielomian $B_k\in R$ taki, że
+\[
+ D^k A=S_A D^k u_A+B_k,
+\]
+gdzie wszystkie zmienne występujące w $B_k$ są mniejsze niż
+$D^k u_A$. W szczególności $D^k A$ ma zmienną wiodącą
+$D^k u_A$ i stopień pierwszy względem niej.
+\end{lemat}
+\begin{proof}
+Ze wzoru na derywację z dowodu
+Twierdzenia~\ref{da:thm:differential-polynomial-universal}
+otrzymujemy dla $k=1$ składnik $S_A Du_A$ oraz sumę składników
+pochodzących z derywacji współczynników i ze zmiennych $v\prec u_A$.
+W tej sumie każda zmienna jest mniejsza niż $Du_A$,
+ponieważ $v\prec u_A\prec Du_A$ oraz $Dv\prec Du_A$.
+Separant nie znika: jego współczynnik przy $u_A^{d_A-1}$
+wynosi $d_A I_A$, niezerowy w charakterystyce zero.
+Jeżeli wzór zachodzi dla pewnego $k\ge1$, to
+\[
+ D^{k+1}A=S_A D^{k+1}u_A+(DS_A)D^k u_A+DB_k.
+\]
+Zmienne w $DS_A$ nie przekraczają $Du_A$, a zmienne
+w $DB_k$ są mniejsze niż $D^{k+1}u_A$, ponieważ
+różniczkowanie zachowuje porządek. Zatem dwa ostatnie
+składniki tworzą żądany $B_{k+1}$.
+\end{proof}
+
+\begin{przyklad}[Dwie zmienne]
+\label{da:ex:ranking-two-variables}
+Niech $K=\mathbb Q$ z zerową derywacją, $m=2$, $y_1=y$, $y_2=z$
+i $R=\mathbb Q\{y,z\}$; piszemy $y'=Dy$, $z'=Dz$. Dla
+$A=y(z')^2-y'z\in R$ mamy $u_A=z'$, $d_A=2$, $I_A=y$ i
+$S_A=2yz'$, ponieważ $y'\prec z'$.
+Różniczkując, dostajemy
+\[
+ DA=2yz'z''+y'(z')^2-y''z-y'z'.
+\]
+Mimo występowania $y''$ zmienną wiodącą jest $z''$,
+a współczynnik przy niej to dokładnie $S_A$.
+Ponowne różniczkowanie daje
+\[
+ D^2A=2yz'z'''+2y(z'')^2+4y'z'z''
+ +y''(z')^2-y'''z-2y''z'-y'z''.
+\]
+Największą zmienną jest $z'''$, nadal ze współczynnikiem $2yz'$.
+\end{przyklad}
+
+\section{Pseudodzielenie algebraiczne}
+
+\begin{twierdzenie}[Pseudodzielenie nad dziedziną]
+\label{da:thm:pseudodivision}
+Niech $B$ będzie dziedziną całkowitości, $t$ zmienną formalną
+nad $B$, a $f,g\in B[t]$, $g\ne0$. Niech $d=\deg g$ oraz
+$a=\operatorname{lc}(g)\in B$ będzie współczynnikiem przy $t^d$.
+Istnieją $Q,r\in B[t]$ oraz $N\in\mathbb N_0$ takie, że
+\[
+ a^N f=Qg+r,\qquad r=0\ \text{lub}\ \deg r<d.
+\]
+Jeżeli $f\ne0$, można przyjąć $N\le
+\max(0,\deg f-d+1)$.
+\end{twierdzenie}
+\begin{proof}
+Rozpoczynamy od $N=0$, $Q=0$, $r=f$. Jeżeli $r=0$
+lub $\deg r<d$, kończymy. W przeciwnym razie oznaczmy
+$h=\deg r$, $b=\operatorname{lc}(r)$ i zastąpmy
+\[
+ r\ \text{przez}\ ar-bt^{h-d}g,\qquad
+ Q\ \text{przez}\ aQ+bt^{h-d},\qquad N\ \text{przez}\ N+1.
+\]
+Nowa równość wynika z pomnożenia poprzedniej przez $a$.
+Składniki stopnia $h$ skracają się, a wszystkie pozostałe
+mają mniejszy stopień. Dopóki algorytm nie zakończy się
+zerową resztą, stopień reszty ściśle maleje.
+Liczba kroków jest więc ograniczona podaną liczbą.
+Argument obejmuje też $d=0$: wtedy ostatnia reszta jest zerem.
+Dla $f=0$ wystarczy $N=0$, $Q=r=0$.
+\end{proof}
+
+\begin{przyklad}[Nieodwracalny współczynnik wiodący]
+\label{da:ex:pseudodivision}
+W pierścieniu $\mathbb Q\{y\}$ (z zerową derywacją na $\mathbb Q$)
+utożsamiamy $\mathbb Q[y,y']$ z $B[t]$, gdzie $B=\mathbb Q[y]$
+i zmienna formalna $t$ odpowiada $y'$. Niech $g=yt-1$ oraz $f=t^2+y$ będą elementami $B[t]$.
+Pierwszy krok daje $yf-tg=t+y^2$.
+Drugi krok daje $y(t+y^2)-g=1+y^3$.
+Stąd
+\[
+ y^2f=(yt+1)g+1+y^3.
+\]
+Bez mnożenia przez $y$ zwykłe dzielenie nie może dać reszty
+niezależnej od $t$: współczynnik przy $t^2$ w wielokrotności
+$g$ musi być podzielny przez $y$, natomiast w $f$ jest równy $1$.
+\end{przyklad}
+
+\section{Redukcja i zbiory autoredukowane}
+
+\begin{definicja}[Redukcja względem wielomianu]
+\label{da:def:differential-reduced}
+Niech $A\in R\setminus K$. Wielomian $f\in R$ jest
+częściowo zredukowany względem $A$, jeśli nie zawiera
+żadnej ze zmiennych $D^k u_A$ dla dodatnich liczb całkowitych $k$.
+Jest zredukowany względem $A$, jeśli dodatkowo
+$f=0$ lub $\deg_{u_A}f<d_A$ (dla niezerowego wielomianu
+niezależnego od $u_A$ przyjmujemy stopień zero).
+Zbiór $\mathcal A\subseteq R\setminus K$ nazywamy
+autoredukowanym, gdy każdy jego element jest zredukowany
+względem każdego innego elementu. Zbiór pusty jest autoredukowany.
+\end{definicja}
+
+\begin{lemat}[Skończoność zbioru autoredukowanego]
+\label{da:lem:autoreduced-finite}
+Każdy zbiór autoredukowany $\mathcal A\subseteq R\setminus K$
+ma co najwyżej $m$ elementów,
+o różnych zmiennych wiodących.
+\end{lemat}
+\begin{proof}
+Jeżeli dwa różne elementy mają tę samą zmienną wiodącą,
+to ich stopnie względem niej musiałyby być jednocześnie
+ściśle mniejsze od siebie nawzajem.
+Jeśli zmienne wiodące mają postać $y_{i,j}$ oraz $y_{i,l}$
+dla pewnego $i\in\{1,\ldots,m\}$ i $j,l\in\mathbb N_0$, $j<l$, to drugi wielomian zawiera
+właściwą pochodną zmiennej wiodącej pierwszego, co jest
+sprzeczne nawet z częściową redukcją. Zatem każda z $m$
+rodzin zmiennych może dostarczyć co najwyżej jednej
+zmiennej wiodącej.
+\end{proof}
+
+\begin{twierdzenie}[Różniczkowy algorytm redukcji]
+\label{da:thm:differential-reduction}
+Niech $\mathcal A=\{A_1,\ldots,A_s\}$ będzie zbiorem
+autoredukowanym, gdzie $s\in\mathbb N_0$, i niech $f\in R$. Oznaczmy
+\[
+ H_{\mathcal A}=\prod_{i=1}^{s}I_{A_i}S_{A_i}
+\]
+(z pustym iloczynem równym $1$). Istnieją $N\in\mathbb N_0$,
+wielomian $r\in R$ zredukowany względem wszystkich elementów
+$\mathcal A$ oraz $M,L\in R$, każdy postaci
+$\prod_{i=1}^{s}I_{A_i}^{\alpha_i}S_{A_i}^{\beta_i}$
+dla pewnych $\alpha_i,\beta_i\in\mathbb N_0$ ($1\le i\le s$),
+przy czym wykładniki dla $M$ i $L$ mogą być różne, takie że
+\[
+ Mf-r\in[\mathcal A],\qquad
+ LM=H_{\mathcal A}^N,\qquad
+ H_{\mathcal A}^{N}f-Lr\in[\mathcal A],
+\]
+gdzie $[\mathcal A]$ oznacza ideał różniczkowy generowany
+przez $\mathcal A$ w sensie Definicji~\ref{da:def:differential-ideal}.
+Nie twierdzimy, że $Lr$ jest zredukowany.
+Przy efektywnych działaniach i rozstrzygalnym teście równości
+w $K$ oraz obliczalnej derywacji konstrukcja jest algorytmem:
+test zera wielomianu i wyznaczenie stopnia wymagają tylko
+skończenie wielu testów jego współczynników.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy dane z twierdzenia. Zaczynamy od $g=f$, $M=1$
+w pierścieniu $R$ i niezmiennika
+$Mf-g\in[\mathcal A]$.
+W pierwszej fazie, dopóki $g$ zawiera właściwą pochodną
+którejś zmiennej wiodącej, wybieramy największą taką
+zmienną $v=D^k u_{A_i}$, gdzie $1\le i\le s$
+oraz $k$ jest dodatnią liczbą całkowitą.
+Jest ona zmienną wiodącą $D^k A_i$, a współczynnikiem
+wiodącym jest $S_{A_i}$, zgodnie z
+Lematem~\ref{da:lem:multivariate-separant}.
+Traktując $R$ jako $B[v]$, gdzie $B$ jest pierścieniem
+wielomianów nad $K$ we wszystkich formalnych pochodnych
+innych niż $v$, stosujemy Twierdzenie~\ref{da:thm:pseudodivision}
+względem $v$. Dostajemy $S_{A_i}^{e}g=Q D^kA_i+g_1$,
+gdzie $e\in\mathbb N_0$, $Q,g_1\in R$ i $g_1$
+nie zależy od $v$, gdyż dzielnik ma stopień jeden.
+Zastępujemy $g$ przez $g_1$, $M$ przez $S_{A_i}^e M$.
+Niezmiennik pozostaje prawdziwy:
+\[
+ S_{A_i}^eMf-g_1
+ =S_{A_i}^e(Mf-g)+Q D^kA_i\in[\mathcal A].
+\]
+Wielomian $D^kA_i$ poza zmienną $v$ zależy tylko od
+zmiennych mniejszych od $v$; dotyczy to również separantu.
+W każdym kroku pseudodzielenia wybranie współczynnika
+względem $v$ nie wprowadza żadnej nowej zmiennej, a
+mnożenie przez współczynnik wiodący i dzielnik wprowadza
+co najwyżej zmienne mniejsze od $v$ (oraz samą $v$).
+Zatem nie pojawia się żadna nowa zabroniona zmienna
+większa od $v$. Największa zabroniona zmienna
+ściśle maleje. Porządek ma skończone zbiory poprzedników,
+więc faza kończy się wielomianem częściowo zredukowanym.
+
+W drugiej fazie kolejno rozpatrujemy zmienne wiodące
+$u_{A_i}$ w porządku malejącym. Dzielimy aktualny $g$
+przez $A_i$ względem $u_{A_i}$ metodą pseudodzielenia.
+Otrzymujemy $I_{A_i}^{e}g=QA_i+g_1$ dla
+$e\in\mathbb N_0$, $Q,g_1\in R$, gdzie $g_1=0$ lub
+$\deg_{u_{A_i}}g_1<d_{A_i}$.
+Zastąpienie $g$ resztą $g_1$, a $M$ przez $I_{A_i}^eM$,
+zachowuje niezmiennik, ponieważ $A_i\in[\mathcal A]$.
+Wielomian $A_i$ i jego współczynnik wiodący nie zawierają
+właściwych pochodnych żadnej zmiennej wiodącej: własnej
+z definicji, pozostałych z autoredukcji. Zatem żaden krok
+nie psuje częściowej redukcji. Ponadto żaden z tych
+wielomianów nie zawiera zmiennej większej od $u_{A_i}$.
+W każdym pojedynczym kroku pseudodzielenia współczynniki
+aktualnego wielomianu są mnożone jedynie przez wielomiany
+niezależne od większych zmiennych, po czym odejmowane
+są analogiczne składniki. Stopnie względem większych
+zmiennych nie rosną. Nie psujemy więc warunków redukcji
+uzyskanych dla wcześniejszych, większych zmiennych.
+Po $s$ pseudodzieleniach otrzymujemy w pełni zredukowany $r$.
+
+Mamy $Mf-r\in[\mathcal A]$. Wybieramy $N$ nie mniejsze
+od wszystkich wykładników w zapisie $M$ jako iloczynu
+czynników i nieujemnych potęg. Wtedy istnieje iloczyn
+pozostałych potęg $L$ taki, że $LM=H_{\mathcal A}^N$.
+Mnożąc otrzymaną relację przez $L$, dostajemy
+$H_{\mathcal A}^N f-Lr\in[\mathcal A]$, jak żądano.
+Dla zbioru pustego przyjmujemy $r=f$, $M=L=1$, $N=0$.
+\end{proof}
+
+\begin{przyklad}[Redukcja pochodnej wyższego rzędu]
+\label{da:ex:differential-reduction}
+W $R=\mathbb Q\{y\}$, z zerową derywacją na $\mathbb Q$,
+dla $A=(y')^2-y\in R$ mamy $I_A=1$,
+$S_A=2y'$ i $DA=2y'y''-y'$. Jeśli $f=y''+y\in R$, to
+\[
+ (2y')f-DA=y'+2yy'=r.
+\]
+Wielomian $r$ nie zawiera $y'',y''',\ldots$ i ma stopień
+jeden względem $y'$, więc jest zredukowany.
+Niech $E/\mathbb Q$ będzie rozszerzeniem różniczkowym,
+a dla $a\in E$ niech $g(a)$ oznacza ewaluację $g\in R$,
+czyli podstawienie $D^j y\mapsto D^j a$ zgodnie z
+Twierdzeniem~\ref{da:thm:differential-polynomial-universal}.
+Jeśli $A(a)=0$ i $Da\ne0$, to $(DA)(a)=D(A(a))=0$,
+więc z powyższej tożsamości wynika
+$f(a)=r(a)/(2Da)=(1+2a)/2$.
+Przy $a=0$ równanie $A(a)=0$ nadal zachodzi, lecz nie wolno
+dzielić przez separant.
+\end{przyklad}
+
+\begin{przyklad}[Obie fazy redukcji z nieodwracalnymi mnożnikami]
+\label{da:ex:two-phase-reduction}
+W $\mathbb Q\{y\}$, z zerową derywacją na $\mathbb Q$,
+niech $t=y'$, $v=y''$ będą formalnymi pochodnymi, a
+$A=yt^2-1$ oraz $f=v+t^2$ elementami tego pierścienia. Mamy $I_A=y$,
+$S_A=2yt$ i $DA=t^3+2ytv$.
+Pierwsza faza eliminuje $v$:
+\[
+ g=(2yt)f-DA=(2y-1)t^3.
+\]
+Wielomian $g$ jest częściowo zredukowany, ale jego stopień
+w $t$ wynosi trzy, podczas gdy $d_A=2$.
+W drugiej fazie pseudodzielenie względem $t$ daje
+\[
+ r=yg-(2y-1)tA=(2y-1)t.
+\]
+Zatem
+\[
+ 2y^2tf-r=yDA+(2y-1)tA\in[\{A\}].
+\]
+Reszta ma stopień jeden względem $t$ i nie zawiera
+jego właściwych pochodnych. Mnożnik to $M=I_AS_A=2y^2t$, a w notacji twierdzenia
+dla $\mathcal A=\{A\}$ można przyjąć $N=1$ i $L=1$,
+ponieważ $M=H_{\mathcal A}$.
+Jeżeli $E/\mathbb Q$ jest rozszerzeniem różniczkowym i
+$a\in E$ spełnia $A(a)=0$ (ewaluacja jak w poprzednim przykładzie),
+to $a(Da)^2=1$ wymusza $a\ne0$ i $Da\ne0$.
+Ponieważ $(DA)(a)=D(A(a))=0$, po podstawieniu w ostatniej
+tożsamości otrzymujemy
+$f(a)=(2a-1)/(2a^2)$.
+\end{przyklad}
+
+\section{Zbiory charakterystyczne}
+
+\begin{definicja}[Porównanie rang zbiorów autoredukowanych]
+\label{da:def:autoreduced-rank}
+Niech $\mathcal A,\mathcal B\subseteq R\setminus K$ będą zbiorami
+autoredukowanymi. Każdy zapisujemy w kolejności rosnących rang,
+np. $\mathcal A=\{A_1,\ldots,A_s\}$ w kolejności
+$(A_1,\ldots,A_s)$, gdzie $s\in\mathbb N_0$;
+analogicznie zapisujemy $\mathcal B=\{B_1,\ldots,B_t\}$
+w kolejności $(B_1,\ldots,B_t)$, $t\in\mathbb N_0$.
+Porównujemy ciągi rang elementów, nie same wielomiany.
+Zbiór $\mathcal B$ ma mniejszą rangę
+niż $\mathcal A$, jeśli przy pierwszej różnicy rang jego
+element ma mniejszą rangę lub jeśli ciąg rang $\mathcal A$
+jest właściwym odcinkiem początkowym ciągu rang $\mathcal B$.
+Dłuższy ciąg przy jednakowym początku ma zatem mniejszą rangę;
+dotyczy to także pustego ciągu. Identycznym ciągom rang
+przypisujemy tę samą rangę.
+\end{definicja}
+
+\begin{lemat}[Istnienie minimalnej rangi]
+\label{da:lem:minimal-autoreduced-rank}
+W każdej niepustej rodzinie zbiorów autoredukowanych
+zawartych w $R\setminus K$ istnieje zbiór o minimalnej randze.
+\end{lemat}
+\begin{proof}
+Rangi pojedynczych wielomianów niestałych tworzą zbiór
+dobrze uporządkowany: wybieramy najmniejszą zmienną,
+a następnie najmniejszy dodatni stopień. Wśród ciągów
+rang reprezentujących rodzinę wybieramy najmniejszą
+możliwą pierwszą rangę, jeżeli istnieje ciąg niepusty,
+i ograniczamy rodzinę do ciągów o tym początku.
+Jeżeli możliwe jest dalsze przedłużenie, wybieramy
+najmniejszą możliwą kolejną rangę. Jeżeli nie, wybrany
+początek jest pełnym ciągiem pewnego członka rodziny.
+Procedura kończy się najpóźniej po $m$ wyborach,
+na mocy Lematu~\ref{da:lem:autoreduced-finite}.
+Uzyskany ciąg jest minimalny: każdy inny ciąg ma
+większą rangę przy pierwszej różnicy albo jest jego
+właściwym odcinkiem początkowym. Jeżeli rodzina zawiera
+wyłącznie zbiór pusty, teza jest oczywista.
+\end{proof}
+
+\begin{definicja}[Zbiór charakterystyczny]
+\label{da:def:characteristic-set}
+Niech $\mathfrak a$ będzie właściwym ideałem pierścienia $R$.
+Zbiorem charakterystycznym $\mathfrak a$ nazywamy
+zbiór autoredukowany $\mathcal A\subseteq\mathfrak a\setminus\{0\}$
+o minimalnej randze wśród takich zbiorów.
+Zbiór charakterystyczny ideału zerowego jest pusty.
+Definicja nie wymaga jeszcze różniczkowości ideału.
+\end{definicja}
+
+\begin{twierdzenie}[Kryterium zbioru charakterystycznego]
+\label{da:thm:characteristic-reduced-criterion}
+Każdy właściwy ideał $\mathfrak a$ pierścienia $R$
+ma zbiór charakterystyczny.
+Zbiór autoredukowany $\mathcal A\subseteq\mathfrak a$
+jest charakterystyczny wtedy i tylko wtedy, gdy żaden
+niezerowy element $\mathfrak a$ nie jest zredukowany
+względem wszystkich elementów $\mathcal A$.
+\end{twierdzenie}
+\begin{proof}
+Właściwy ideał nie zawiera niezerowego elementu $K$,
+ponieważ taki element jest odwracalny w $R$.
+Istnienie wynika z Lematu~\ref{da:lem:minimal-autoreduced-rank},
+stosowanego do rodziny zawierającej co najmniej zbiór pusty.
+
+Niech $\mathcal A=\{A_1,\ldots,A_s\}$, $s\in\mathbb N_0$, $s\le m$,
+będzie zbiorem autoredukowanym w $\mathfrak a$.
+Elementy zapisujemy według rosnących rang.
+Załóżmy, że $\mathcal A$ ma rangę minimalną i że
+$0\ne f\in\mathfrak a$ jest zredukowany względem $\mathcal A$.
+Nie może mieć rangi równej randze żadnego $A_i$, gdyż
+miałby tę samą zmienną wiodącą i ten sam stopień,
+wbrew redukcji. Bierzemy początkowy odcinek
+$A_1,\ldots,A_j$ o rangach mniejszych niż ranga $f$,
+gdzie $j\in\{0,\ldots,s\}$ (dla $j=0$ odcinek jest pusty).
+Każdy z tych elementów jest zredukowany względem $f$:
+albo jego zmienna wiodąca jest mniejsza niż $u_f$,
+albo jest równa $u_f$, a stopień jest mniejszy.
+Właściwe pochodne $u_f$ są większe niż $u_f$, więc także
+nie występują. Ponieważ $f$ jest zredukowany względem
+całego $\mathcal A$, ciąg $(A_1,\ldots,A_j,f)$ jest
+autoredukowany. Ma mniejszą rangę od $\mathcal A$,
+również gdy $j=s$, gdyż wtedy jest jej przedłużeniem.
+Sprzeczność.
+
+Odwrotnie, załóżmy brak niezerowego zredukowanego elementu
+$\mathfrak a$. Gdyby istniał zbiór autoredukowany
+$\mathcal B\subseteq\mathfrak a\setminus\{0\}$ o mniejszej randze
+od $\mathcal A$, zapisujemy go jako $\{B_1,\ldots,B_t\}$
+według rosnących rang i wybieramy jego pierwszy element $B_i$ o randze
+mniejszej od rangi $A_i$ albo pierwszy element
+wykraczający poza koniec ciągu $\mathcal A$.
+Jest on zredukowany względem poprzednich elementów
+$\mathcal A$, ponieważ ich rangi są równe rangom
+poprzednich elementów $\mathcal B$, a warunki redukcji
+zależą wyłącznie od zmiennej wiodącej i stopnia.
+Jeżeli $i\le s$, to względem $A_i,\ldots,A_s$ jest
+zredukowany, ponieważ ma mniejszą rangę od każdego z nich.
+Jeżeli $i=s+1$, nie ma już elementów $\mathcal A$ do rozpatrzenia.
+Otrzymujemy niezerowy zredukowany element ideału,
+wbrew założeniu.
+\end{proof}
+
+\begin{wniosek}[Współczynniki wiodące i separanty]
+\label{da:cor:characteristic-initial-separant}
+Jeśli $\mathcal A$ jest zbiorem charakterystycznym
+właściwego ideału $\mathfrak a$ pierścienia $R$, to dla każdego
+$A\in\mathcal A$ mamy $I_A,S_A\notin\mathfrak a$.
+\end{wniosek}
+\begin{proof}
+Oba wielomiany są niezerowe. Względem $A$ są zredukowane,
+ponieważ mają stopnie odpowiednio zero i $d_A-1$ w $u_A$
+oraz nie zawierają jego właściwych pochodnych.
+Względem pozostałych elementów warunki redukcji
+dziedziczą po $A$: wybranie współczynnika lub formalne
+różniczkowanie względem jednej zmiennej nie wprowadza
+nowych zmiennych ani nie zwiększa żadnego stopnia.
+Teza wynika z Twierdzenia~\ref{da:thm:characteristic-reduced-criterion}.
+\end{proof}
+
+\section{Nasycenie i ideały pierwsze}
+
+\begin{definicja}[Nasycenie]
+\label{da:def:differential-saturation}
+Dla ideału $J\subseteq R$ i $H\in R\setminus\{0\}$
+przyjmujemy szczególny przypadek nasycenia z
+Twierdzenia~\ref{AA-aa:tw:localization-saturation},
+dla zbioru multiplikatywnego $\{H^n:n\in\mathbb N_0\}$:
+\[
+ J:H^\infty=\{f\in R:\exists N\in\mathbb N_0,\ H^N f\in J\}.
+\]
+\end{definicja}
+\begin{stwierdzenie}[Różniczkowość nasycenia]
+\label{da:st:saturation-differential}
+Jeśli $J\subseteq R$ jest ideałem różniczkowym i $H\in R\setminus\{0\}$,
+to $J:H^\infty$
+jest ideałem różniczkowym.
+\end{stwierdzenie}
+\begin{proof}
+Jest to ideał na mocy cytowanego twierdzenia AA-12.
+Niech $f\in J:H^\infty$ i wybierzmy $N\in\mathbb N_0$
+takie, że $H^Nf\in J$. Jeśli $N\ge1$, to
+\[
+ D(H^Nf)=NH^{N-1}(DH)f+H^NDf\in J.
+\]
+Po pomnożeniu przez $H$ pierwszy składnik należy do $J$,
+więc $H^{N+1}Df\in J$. Dla $N=0$ mamy bezpośrednio $Df\in J$.
+W obu przypadkach $Df\in J:H^\infty$.
+\end{proof}
+
+\begin{twierdzenie}[Przedstawienie pierwszego ideału różniczkowego]
+\label{da:thm:prime-characteristic-saturation}
+Niech $\mathfrak p$ będzie pierwszym ideałem różniczkowym
+w $R$ i $\mathcal A$ jego zbiorem charakterystycznym.
+Niech $H_{\mathcal A}$ będzie iloczynem współczynników
+wiodących i separantów z twierdzenia o redukcji różniczkowej.
+Wtedy
+\[
+ \mathfrak p=[\mathcal A]:H_{\mathcal A}^\infty.
+\]
+\end{twierdzenie}
+\begin{proof}
+Na mocy Wniosku~\ref{da:cor:characteristic-initial-separant}
+każdy czynnik $H_{\mathcal A}$ nie należy do $\mathfrak p$.
+Pierwszość daje $H_{\mathcal A}\notin\mathfrak p$.
+Ponieważ $[\mathcal A]\subseteq\mathfrak p$,
+dla $f\in R$ i $N\in\mathbb N_0$ z
+$H_{\mathcal A}^Nf\in[\mathcal A]$ wynika
+$f\in\mathfrak p$.
+
+Dla odwrotnego zawierania weźmy $f\in\mathfrak p$.
+Z redukcji różniczkowej otrzymujemy
+$Mf-r\in[\mathcal A]$, z $r$ zredukowanym względem
+$\mathcal A$. Ponieważ $Mf\in\mathfrak p$ i
+$[\mathcal A]\subseteq\mathfrak p$, mamy $r\in\mathfrak p$.
+Kryterium zbioru charakterystycznego daje $r=0$.
+Wybierając $N$ tak, by $M$ dzieliło $H_{\mathcal A}^N$,
+otrzymujemy $H_{\mathcal A}^N f\in[\mathcal A]$.
+Jeżeli $\mathfrak p=(0)$, to $\mathcal A=\varnothing$,
+$H_{\mathcal A}=1$ i równość również zachodzi.
+\end{proof}
+
+\begin{wniosek}[Test przynależności do ideału pierwszego]
+\label{da:cor:prime-remainder-test}
+Jeżeli dany jest zbiór charakterystyczny $\mathcal A$
+pierwszego ideału różniczkowego $\mathfrak p$ w $R$, to
+dla każdego $f\in R$ i każdej reszty $r\in R$
+uzyskanej w algorytmie redukcji różniczkowej względem
+$\mathcal A$ zachodzi: $f\in\mathfrak p$ wtedy i tylko wtedy,
+gdy $r=0$.
+\end{wniosek}
+\begin{proof}
+Kierunek wprost wynika z poprzedniego dowodu.
+Jeżeli $r=0$, to dla mnożnika $M$ z algorytmu redukcji
+mamy $Mf\in[\mathcal A]$ i po uzupełnieniu
+czynników mamy $H_{\mathcal A}^N f\in[\mathcal A]$.
+Poprzednie twierdzenie daje $f\in\mathfrak p$.
+Nie zakładamy jednoznaczności niezerowej reszty ani
+algorytmicznego znajdowania zbioru charakterystycznego
+dla dowolnie zadanego ideału.
+\end{proof}
+
+\begin{przyklad}[Zbiór charakterystyczny ideału w dwóch zmiennych]
+\label{da:ex:prime-characteristic-set}
+Niech $K=\mathbb Q$ z zerową derywacją, $m=2$, $y_1=y$,
+$y_2=z$ i $R=\mathbb Q\{y,z\}$. Niech
+$A_1=z-y^2$, $A_2=y'-y$ będą elementami $R$ i niech
+$\mathfrak p=[\{A_1,A_2\}]\subseteq R$.
+Zmienne wiodące to kolejno $z$ i $y'$, oba stopnia jeden.
+Żaden wielomian nie zawiera właściwej pochodnej zmiennej
+wiodącej drugiego; $A_2$ nie zawiera $z$, a $A_1$ nie
+zawiera $y'$. Zatem $\mathcal A=\{A_1,A_2\}$ jest
+autoredukowany.
+
+W ilorazie $R/\mathfrak p$ oznaczamy klasy zmiennych przez
+te same symbole co zmienne formalne. Mamy $y^{(j)}=y$ dla
+$j\ge1$ przez różniczkowanie $A_2$. Z $A_1$ wynika
+$z=y^2$, a indukcja z reguły iloczynu daje
+$z^{(j)}=2^j y^2$ dla $j\ge0$. Niech $t$ będzie zmienną
+formalną nad $\mathbb Q$. Na $\mathbb Q[t]$ przyjmujemy
+derywację $Dt=t$ (czyli $t\,d/dt$).
+Podstawienie $y=t$, $z=t^2$ daje surjektywny homomorfizm
+różniczkowy $\varphi:R\to\mathbb Q[t]$ na mocy
+Twierdzenia~\ref{da:thm:differential-polynomial-universal}.
+Zeruje on $A_1,A_2$, a więc cały $\mathfrak p$.
+Homomorfizm $\varphi$ indukuje $\overline\varphi:R/\mathfrak p\to\mathbb Q[t]$.
+Homomorfizm $\psi:\mathbb Q[t]\to R/\mathfrak p$ wysyłający
+$t$ na klasę $y$ jest różniczkowy, gdyż w ilorazie $Dy=y$.
+Złożenia $\psi$ i $\overline\varphi$ są identycznościami na
+$t$ oraz na wszystkich klasach $y^{(j)},z^{(j)}$,
+zgodnie z wyliczonymi wyżej relacjami. Zatem iloraz
+jest izomorficzny z $\mathbb Q[t]$, dziedziną całkowitości,
+więc $\mathfrak p$ jest pierwszy.
+Zredukowane wielomiany to dokładnie $\mathbb Q[y]$;
+żaden niezerowy taki wielomian nie należy do $\mathfrak p$,
+bo jego obraz w $\mathbb Q[t]$ jest niezerowy.
+Kryterium~\ref{da:thm:characteristic-reduced-criterion}
+daje charakterystyczność $\mathcal A$.
+Mamy $H_{\mathcal A}=1$.
+
+Wracamy do pierścienia $R$, gdzie symbole zmiennych oznaczają
+zmienne formalne, a nie klasy w ilorazie.
+Dla $f=z''-4z\in R$ obliczamy
+\[
+ D^2A_1=z''-2(y')^2-2yy'',
+ \qquad DA_2=y''-y'.
+\]
+Po odjęciu $D^2 A_1$ i $2yDA_2$ zostaje
+$2(y')^2+2yy'-4z$. Odejmując
+$2(y'+2y)A_2$, otrzymujemy $4y^2-4z=-4A_1$.
+Reszta jest zerowa. Równość
+\[
+ f=D^2A_1+2yDA_2+2(y'+2y)A_2-4A_1
+\]
+jest bezpośrednim świadectwem przynależności $f$ do $\mathfrak p$.
+\end{przyklad}
+
+\begin{przyklad}[Nasycenie może usunąć rozwiązania osobliwe]
+\label{da:ex:singular-saturation}
+W $R=\mathbb Q\{y\}$, z zerową derywacją na $\mathbb Q$,
+niech $A=y(y'-1)$.
+Współczynnik wiodący i separant są równe $y$,
+więc $H_{\{A\}}=y^2$. Niech $\mathfrak p=[\{y'-1\}]$.
+Niech $t$ będzie zmienną formalną nad $\mathbb Q$.
+Iloraz $R/\mathfrak p$ jest izomorficzny z $\mathbb Q[t]$
+wyposażonym w derywację $D=d/dt$, czyli $Dt=1$:
+podstawienie $y=t$, $y'=1$, $y^{(j)}=0$ dla $j\ge2$
+i odwrotne podstawienie $t\mapsto y+\mathfrak p$
+są wzajemnie odwrotne na generatorach.
+Stąd $\mathfrak p$ jest pierwszy, a $y\notin\mathfrak p$.
+Ponieważ $A\in\mathfrak p$, dostajemy
+$[\{A\}]:y^\infty\subseteq\mathfrak p$.
+Z drugiej strony $y(y'-1)=A\in[\{A\}]$, zatem
+$y'-1\in[\{A\}]:y^\infty$. Różniczkowość nasycenia
+daje przeciwne zawieranie, a więc
+\[
+ [\{A\}]:y^\infty=[\{A\}]:(y^2)^\infty=\mathfrak p.
+\]
+Równość nasyceń wynika z możliwości zastąpienia dowolnego
+wykładnika przez większy parzysty.
+Element $a=0$ w dowolnym rozszerzeniu różniczkowym $E/\mathbb Q$
+spełnia $A(a)=0$, ale nie spełnia $Da-1=0$.
+Dlatego nasycenie nie zachowuje wszystkich rozwiązań
+bez warunku niezerowości $H_{\{A\}}(a)=a^2$.
+\end{przyklad}
+
+\begin{przyklad}[Autoredukcja nie zapewnia pierwszości nasycenia]
+\label{da:ex:saturation-not-prime}
+W $R=\mathbb Q\{y\}$, z zerową derywacją na $\mathbb Q$,
+weźmy $A=y^2-1\in R$. Zbiór jednoelementowy $\{A\}$
+jest autoredukowany, a $H=H_{\{A\}}=2y$.
+W ilorazie przez $J=[\{A\}]$ klasa $y$ jest odwracalna,
+gdyż $y^2=1$; z $DA=2yy'$ wynika tam $y'=0$,
+a różniczkowanie daje $D^j y=0$ dla wszystkich $j\ge1$.
+Dla zmiennej formalnej $t$ nad $\mathbb Q$ wyposażmy
+$\mathbb Q[t]/(t^2-1)$ w zerową derywację.
+Podstawienie $y\mapsto t+(t^2-1)$ wyznacza homomorfizm
+różniczkowy z $R$ do tego ilorazu, zerujący $J$.
+Indukuje on homomorfizm z $R/J$.
+Homomorfizm w przeciwnym kierunku wysyła klasę $t$
+na klasę $y$, jest dobrze określony przez $y^2=1$
+i różniczkowy przez $Dy=0$ w $R/J$.
+Z opisanych relacji wynika, że złożenia
+są identycznościami na wszystkich generatorach.
+Stąd
+\[
+ R/J\simeq\mathbb Q[t]/(t^2-1).
+\]
+Klasa $H$ jest odwracalna, więc $J:H^\infty=J$.
+Iloczyn klas $y-1$ i $y+1$ jest zerem, lecz żadna
+z nich nie jest zerem: odpowiadają wielomianom stopnia
+jeden, które nie należą do $(t^2-1)$. Zatem nasycenie
+nie jest ideałem pierwszym.
+\end{przyklad}
+
+\section{Granice metody}
+Istnienie zbiorów charakterystycznych nie oznacza,
+że każdy ideał różniczkowy jest generowany różniczkowo
+przez skończony zbiór ani że nasycenie dowolnego zbioru
+autoredukowanego jest pierwsze. Przedstawienie z
+Twierdzenia~\ref{da:thm:prime-characteristic-saturation}
+wykorzystuje pierwszość ideału i minimalność rangi.
+Warunki skończoności dla radykalnych ideałów różniczkowych
+oraz ich rozkład wymagają osobnego rozwoju.
+Klasyczne źródła metody: J.~F.~Ritt,
+\emph{Differential Algebra}, American Mathematical Society, 1950;
+E.~R.~Kolchin, \emph{Differential Algebra and Algebraic Groups},
+Academic Press, 1973.
