@@ -174,6 +174,11 @@ class RoutingTests(unittest.TestCase):
             self.assertIn(f"'chapters/pl/{book}/**'", manifests)
             self.assertIn(f"'catalog/{book}_manifest.json'", manifests)
         self.assertIn("for book in AA TG TR LIE DA", manifests)
+        algebra_validation = (WORKFLOWS / "aa-tg-validation.yml").read_text(encoding="utf-8")
+        self.assertIn("for book in AA TG TR LIE DA AL", algebra_validation)
+        self.assertEqual(algebra_validation.count("for book in linear_algebra abstract_algebra"), 3)
+        self.assertIn("books/pl/linear_algebra.pdf", algebra_validation)
+        self.assertIn("books/pl/linear_algebra.log", algebra_validation)
 
     def test_main_books_scope_and_dependencies(self):
         owners = {

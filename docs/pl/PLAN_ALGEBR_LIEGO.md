@@ -1078,3 +1078,7 @@ Aktywny przydział LIE-owner. Migawka 9cb3ebd09e3757e290f4b21521e6da5ceecb6519; 
 
 ### LIE-18–27 — izolowana próba resolvera PASS (12.12.2026)
 LIE-owner. Baza 44e78b4dcdf376709d08987bef846d4f4df9b2d9; commit testowy 78b2943196effe11bcbd4989381c5291557a0a0a; CI 48946660683 PASS, job 150543979820, artefakt 16604728365. 735→745 dokumentów, 287/287 etykiet, 951/951 odsyłaczy, zero missing/ambiguous/kolizji/zmian rozstrzygnięć istniejących referencji i odsyłaczy przychodzących; 1005 pozostałych TeX przeskanowanych. Raport audits/lie_algebras/2026-12-12-LIE-18-27-isolated-resolver-preflight.md. Propozycja techniczna AA/AL/TR i aa-tg-validation o AL, bez zmian wspólnych plików. Wynik wyłącznie na przypiętej bazie, rewalidacja różnic względem aktualnego HEAD przed aktywacją. Następnie uzgodnienie wspólnej konfiguracji i przygotowanie atomowej aktywacji z rejestrami, manifestem i odbiorem CI/PDF. Bez ponawiania odebranych audytów i bez formalnych awansów.
+
+
+### LIE-18–27 — kandydat aktywacji (12.12.2026)
+Kandydat na osobnej gałęzi, nie ITER6. Baza 79ea93d79ac4ffe6577a1f44cc522be4dc73f31d; 10 zgodnych blobów, zachowane szkice i odbiory. Katalog, manifest, preambuła, konfiguracja AA/AL, test kontraktu i cztery rejestry przygotowane bez formalnego PASS. Raport audits/lie_algebras/2026-12-12-LIE-18-27-activation-candidate.md. Następnie uzgodnienie centralne, aktualny resolver i walidatory, odbiór CI/PDF, sprawdzenie importerów oraz bezstratne wycofanie szkiców po odbiorze.
