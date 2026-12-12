@@ -1167,4 +1167,4 @@ Raport audits/lie_algebras/2026-12-12-LIE-central-handoff.md. Resolver scalonego
 
 
 ### LIE — uzgodnienie rejestrów AT/LIE z kolejną migawką ITER6
-Raport audits/lie_algebras/2026-12-12-LIE-current-base-reconciliation-05.md. 4/4 rejestry scalone semantycznie, 5 pozostałych ścieżek przejętych. Zmiany zależności LIE: 0. Centralna integracja i resolver końcowej migawki pozostają otwarte.
+Raport audits/lie_algebras/2026-12-12-LIE-current-base-reconciliation-05.md. 4/4 rejestry scalone semantycznie, 6 pozostałych ścieżek przejętych. Zmiany zależności LIE: 0. Centralna integracja i resolver końcowej migawki pozostają otwarte.
