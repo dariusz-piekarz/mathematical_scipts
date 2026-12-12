@@ -1172,3 +1172,8 @@ Czysty drugi odczyt sekcji 1–2 (10/22 dowodów, 2/5 sekcji, definicje i tekst 
 ### 12.12.2026 — AZ1-21, stabilizacja 2, partia 2
 
 Czysty drugi odczyt sekcji 3–4: 9/9 dowodów, definicje, konstrukcje i tekst ciągły, R3/S3 PASS lokalny, zero korekt. Łącznie 19/22 dowodów i 4/5 sekcji drugiej stabilizacji. Niezmieniony blob eb364e00378b724a096b8c7fa1d8222c8c03536a; bezpośrednie zależności zgodne. Raport audits/complex_analysis_i/2026-12-12-AZ1-21-stabilization-2-part-2.md. Produkcyjny resolver, pełna kontrola archiwów, formalne rejestry i CI/PDF pozostają otwarte. Następnie druga stabilizacja sekcji 5 (3 jednostki dowodowe), potem sceptyczny odbiór. Bez formalnego awansu.
+
+
+### 12.12.2026 — AZ1-21, stabilizacja 2, partia 3
+
+Czysty drugi odczyt sekcji 5 (3/3 jednostki dowodowe, tekst ciągły; R3/S3 PASS lokalny), bez korekt. Druga stabilizacja lokalna zakończona: 22/22 dowodów, 5/5 sekcji, niezmieniony blob eb364e00378b724a096b8c7fa1d8222c8c03536a. Raport audits/complex_analysis_i/2026-12-12-AZ1-21-stabilization-2-part-3.md. Produkcyjny resolver, pełna kontrola archiwów, formalne rejestry i CI/PDF otwarte. Następnie sceptyczny odbiór 2+1, począwszy od sekcji 1–2, z próbami kontrprzykładów i kontrolą ukrytych hipotez. Bez formalnego awansu.
