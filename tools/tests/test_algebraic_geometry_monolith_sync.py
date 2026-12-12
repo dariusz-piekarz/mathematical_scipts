@@ -50,8 +50,13 @@ class ALGGlobalIntegration(unittest.TestCase):
             all_text,
         )
         self.assertEqual(len(labels), len(set(labels)))
-        self.assertEqual(len(labels), 412)
-        self.assertIn("ga:def:prime-spectrum", labels)
+        self.assertEqual(len(labels), 397)
+        # Spectrum is now owned by AP-01; its former ALG definition must
+        # not reappear in the monolith or the active ALG chapters.
+        self.assertNotIn("ga:def:prime-spectrum", labels)
+        ap01 = ROOT / "chapters/pl/commutative_algebra/01-idealy-pierwiastniki-i-spektrum.tex"
+        self.assertEqual(ap01.read_text(encoding="utf-8").count(r"\label{ga:def:prime-spectrum}"), 1)
+        self.assertIn(r"\atlasref{AP-01::ga:def:prime-spectrum}", all_text)
         self.assertFalse(set(references) - set(labels))
 
     def test_volume_ii_has_separate_entrypoint_and_stable_labels(self):
