@@ -10,8 +10,15 @@ Mapowanie dotyczy `lem:lin-niezaleznosc-kryteria` z LA-01. Blob TeX to
 `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`, a blob Lean to
 `5cf0e137ef6a08e4c853866d2f70d9068dbe648f`.
 Manifest obejmuje 18 mapowań, w tym 5 z wpisanym `approved` i 13 ze statusem
-`needs_review`. Stan partii to `testing` do właściwego CI. Następna planowana
-partia obejmuje `prop:lin-skonczony-charakter`.
+`needs_review`. Test manifestu przeszedł 19/19. Obie deklaracje skompilowały
+się lokalnie i wykazały `propext`, `Classical.choice` i `Quot.sound`.
+Na `91f705515f134a1240ac4200a3cde08780984ec4` przeszedł
+[audyt Lean/Mathlib #49029272227](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49029272227).
+[Pełny CI Atlasu #49029272191](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49029272191)
+zgłosił niepowodzenie testów czytnika i regresji Linux/Windows.
+Pełny odbiór aplikacji pozostaje otwarty w zakresie integracji Atlasu.
+Przydział tej partii zwolniono po kontroli technicznej Lean. Mapowanie czeka na
+niezależną ocenę semantyczną. Następna partia obejmuje `prop:lin-skonczony-charakter`.
 
 ## Lean L1.3 — reguły rozpiętości, 12.12.2026
 
