@@ -1082,3 +1082,8 @@ CI 48952795094 success na 440ae7343bb0b84a809dfb50b51265f72ec08acd: 24/24 zestaw
 ### 12.12.2026 — AZ1-20, korekta notacji Lebesgue'a
 
 Skan notacyjny 24 aktywnych rozdziałów AZ I; 11 wystąpień dt/dv w całkach Lebesgue'a AZ1-20 poprawiono na dλ₁, dwie korekty kontekstu. Oba źródła f6d5020713482d22259fcfd315407d11f3017ddf → f5684106a455b6923256794dcad82f508d7867aa, porównanie odwracalnej zmiany potwierdza identyczność pozostałej treści i odsyłaczy, 2+1 zachowane. Raport audits/complex_analysis_i/2026-12-12-AZ1-20-lebesgue-notation-repair.md. CI/PDF poprzedniego bloba historyczny; odświeżenie wymagane. Wstrzymano przegląd AZ1-21 do rozliczenia tej korekty. Bez zmian centralnych.
+
+
+### 12.12.2026 — globalna terminologia: zwartość ciągowa
+
+Decyzja użytkownika: globalnie „zwartość ciągowa” i „ciągowo zwarty”. Skan 24 rozdziałów AZ I i porównanie kopii szkiców: jedno unikatowe wystąpienie w nagłówku twierdzenia AZ1-20 (dwa identyczne pliki). Commit 5245c2d13b7f87a6899780826af63271a6f8b7d2: oba bloby f5684106a455b6923256794dcad82f508d7867aa → e78995fe186fc04dab41974f991d21060100fecf. Odwrócenie jedynej zamiany odtwarza poprzednie źródło; treść twierdzenia, dowód, etykiety i odsyłacze bez zmian. Bez ponawiania stabilizacji 2+1 i wcześniejszych audytów matematycznych; bez awansów formalnych. Bramka `sequential-compactness-terminology.yml`: success na ITER6 (48955440818) i AZ I (48955503356). Odbiór odświeżonego PDF i centralne uzgodnienie dowodów technicznych otwarte. Kolejka prac merytorycznych bez zmian.
