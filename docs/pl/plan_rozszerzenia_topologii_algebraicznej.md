@@ -968,3 +968,7 @@ CI 48887370904: 204/219 regresji, 7/7 audytora, kompilacja pominięta. 12 korekt
 ## AT — AT-13 odbiór techniczny lokalny (11.12.2026)
 
 CI 48888956162 na 81c18b2 PASS: 219/219 regresji, 7/7 audytora, 0 błędów strukturalnych, trzy kompilacje. Artefakt 16575981159, 729 stron; lokalna kontrola wizualna 39/39 stron AT-13 (315–353), trzy poprawione miejsca AT-07/11/12 i odsyłacze AT-10. Blob AT-13 baa937f791cd4c54ee310d1b652bb2758e280c6f zgodny z CI. [Raport](../../audits/algebraic_topology/2026-12-11-AT-13-DK01-technical-acceptance.md). Niezależne bramki terminologiczna i aplikacyjna FAIL; skrócony workflow 07–08 FAIL. Formalne rejestry, archiwa i pełny resolver otwarte do uzgodnienia kampanii. Zamknięto lokalny odbiór techniczny AT-13; zwolniono przydział AT-13. Aktywny przydział: właściciel AT, AT-14 DK-01, sekcje 1–2. Globalny lokalny DK-01 14/37.
+
+## AT — AT-14 DK-01, sekcje 1–2 (12.12.2026)
+
+Aktywny przydział: właściciel AT, AT-14. Blob ff5486e8d6c6a632d59cb88de4d77d23498ba450 -> 8e7c52600158b371259d252a02d3b6dace42f997; 38 grup doprecyzowań R3/S3, pięć korekt końcowych, lokalna rewalidacja 3 dowodów i przykładu. Zachowano wszystkie 17 etykiet i sekwencję odsyłaczy i środowisk; sekcje 3–8 bez zmian znakowo. Pokrycie 714/2845 wierszy, 2/8 sekcji; globalnie 14/37. [Raport](../../audits/algebraic_topology/2026-12-12-AT-14-DK01-sections-01-02.md). Historyczne E3/DG-01 zachowane. Otwarte: pozostałe sekcje, aktualne CI/PDF, pełny resolver, archiwa i formalne rejestry. Następnie sekcja 3 — niezmiennik k3 dla S².
