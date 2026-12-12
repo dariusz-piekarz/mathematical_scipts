@@ -24,7 +24,7 @@ EVIDENCE_ONLY = {'catalog/math_standards_reviews.json','catalog/audit_registry.j
 # job does not import them. A change still requires the reference contract.
 REFERENCE_GATE_ONLY = {'tools/check_math_standards.py','tools/scoped_merge_gate.py',
                        'tools/ci_input_fingerprint.py','tools/ci_scope_router.py',
-                       'tools/test_scoped_merge_evidence.py',
+                       'tools/test_scoped_merge_evidence.py','catalog/reference_migration_approvals.json',
                        '.github/workflows/math-standards.yml',
                        '.github/workflows/scoped-merge-evidence-pilot.yml'}
 RTPC_WORKFLOW = '.github/workflows/rtpc-fsg-validation.yml'
@@ -214,6 +214,19 @@ def require_index_coverage(chapters,indexed):
         raise ValueError('Catalog chapters missing from indices: '+str(sorted(missing)))
 
 
+def migration_inputs(base_root,candidate_root):
+    # Only the already accepted base may authorize semantic migrations.
+    # An approval added in the PR itself cannot waive its own findings.
+    registry=base_root/'catalog/reference_migration_approvals.json'
+    if not registry.is_file():
+        return [], []
+    data=json.loads(registry.read_text(encoding='utf-8'))
+    if data['schema_version'] != 1 or not isinstance(data['approvals'],list):
+        raise ValueError('Invalid migration approval registry')
+    aliases=json.loads((candidate_root/'application/config/ALIASY_PO_SCALENIACH.json').read_text(encoding='utf-8'))
+    return data['approvals'], aliases['qualified_label_aliases']
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--base-root',type=Path,required=True)
@@ -262,7 +275,8 @@ def main():
         report['unindexed_supplements']=sorted(bs|cs)
         if report['full']:
             ids |= b.docs.keys()|c.docs.keys()
-        refs=gate(b,c,ids)
+        approvals,aliases=migration_inputs(a.base_root,a.candidate_root)
+        refs=gate(b,c,ids,approvals=approvals,aliases=aliases)
         report['references']=refs
         if report['unindexed_supplements']:
             report['limitations_supplements']='Declared supplements require separate compilation/asset evidence; not canonical index documents.'
