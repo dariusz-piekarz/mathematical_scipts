@@ -9,8 +9,14 @@ Na bazie `c6a1df938` dodano dwa mapowania i trzy deklaracje w
 `e4197daedfebb2a796d2a700b2635ae136d482eb`. Test manifestu przeszedł 19/19.
 Kompilacja w Lean 4.26.0 z przypiętym Mathlib przeszła. Aksjomaty to
 `propext` dla przecięcia oraz `propext` i `Quot.sound` dla obu wersji sumy.
-Stan `testing` do właściwego CI. Następny krok to sprawdzenie kompilacji
-i aksjomatów na opublikowanym SHA. Oba mapowania mają status `needs_review`.
+Na `d24f0ae0b8dbe0db06939ae6c211b8230d1c6259` przeszły
+[audyt Lean/Mathlib #49001556072](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49001556072)
+i [bramka notacji #49001556076](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49001556076).
+[Pełny CI aplikacji #49001556352](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49001556352)
+zakończył się niepowodzeniem w testach czytnika i regresjach Linux/Windows.
+Pełny odbiór aplikacji pozostaje otwarty w zakresie integracji Atlasu.
+Przydział tej partii zwolniono po kontroli technicznej Lean. Oba mapowania
+mają status `needs_review` i czekają na niezależne porównanie z LaTeX.
 
 ## Lean L1.3 — LA-01, 12.12.2026
 
