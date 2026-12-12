@@ -101,8 +101,10 @@ class PoissonDirichletAcceptance(unittest.TestCase):
                   for d in docs for label in d.labels]
         qualified = [ref for ref in doc.references if ref.command == "atlasref"]
         local = [ref for ref in doc.references if ref.command != "atlasref"]
-        self.assertEqual(len(qualified), 28)
-        self.assertEqual(len({ref.target for ref in qualified}), 23)
+        self.assertEqual(len(qualified), 29)
+        self.assertEqual(len({ref.target for ref in qualified}), 24)
+        self.assertIn("AZ1-19::az1:thm:harmonic-mean-value",
+                      {ref.target for ref in qualified})
         self.assertEqual(len(local), 16)
         for ref in qualified:
             with self.subTest(target=ref.target):
