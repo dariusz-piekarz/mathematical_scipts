@@ -106,3 +106,10 @@ W każdym audycie sprawdzamy konsekwentnie te terminy w treści, twierdzeniach, 
 ## Regularyzacja
 
 - Zgodnie z decyzją użytkownika z 12.12.2026 stosujemy nazwę **regularyzacja** (regularyzować, regularyzowany) dla matematycznej operacji regularization, zamiast formy „regularizacja” i jej odmian. Dotyczy m.in. splotów, aproksymacji i obwiedni półciągłych. Nie zmieniamy odrębnego pojęcia regularności ani poprawnego terminu „wygładzanie”, gdy opisuje konkretną operację. Zachowujemy stabilne etykiety, ścieżki i historyczne raporty.
+
+## Gradacja i najwyższe wagi
+
+- Zgodnie z decyzją użytkownika z 12.12.2026 w całej Bibliotece stosujemy „algebra z gradacją”, „algebra Liego z gradacją”, „moduł z gradacją”, „pierścień z gradacją”, „przestrzeń wektorowa z gradacją” i odpowiednie formy fleksyjne zamiast określeń „gradowany”, „gradowana”, „gradowane” i ich odmian. W pozostałych kontekstach stosujemy np. „zgodny z gradacją” lub „zachowujący gradację”, odpowiednio do znaczenia.
+- W teorii reprezentacji stosujemy „najwyższa waga”, „najwyższe wagi”, „wektor najwyższej wagi”, „moduł o najwyższej wadze”, „reprezentacja o najwyższej wadze” i odpowiednie formy fleksyjne. Nie stosujemy szyku „waga najwyższa” ani konstrukcji „moduł/reprezentacja najwyższej wagi”.
+- Termin „prezentacja Serre’a” pozostaje dopuszczalny; nie zastępujemy go „reprezentacją Serre’a”.
+- Zmiany wykonujemy kontekstowo w treści i tytułach, bez zmiany matematyki, stabilnych etykiet, odsyłaczy i nazw plików. Historycznych raportów nie przepisujemy.
