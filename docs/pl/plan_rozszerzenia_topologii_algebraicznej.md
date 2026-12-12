@@ -1308,3 +1308,7 @@ Wstępny odczyt bez edycji: chapters/pl/algebraic_topology/21-zwartosc-i-sklejan
 ### AT-21 — aktywny przydział poza kandydatem centralnym (12.12.2026)
 
 Właściciel AT, kontynuacja 7ef1dbf, gałąź [repair/at-21-dk01-2026-12-12](https://github.com/dariusz-piekarz/mathematical_scipts/tree/repair/at-21-dk01-2026-12-12), baza ee74e29ecd765fe13f30aac0ebd6ce3710822213. Sekcje 1–2 lokalnie R3/S3 PASS na blobie 678ddf3795bf602cf4f0bb42c876133218800a8e, 352/1479 wierszy, 2/6 sekcji, 2/8 dowodów, 1/2 przykładów. Plan i cztery rejestry na gałęzi naprawczej, commit dcaefa392c1ce99f9057411454b71880389d87ab. Na ITER6 źródło i statusy AT-21 bez zmian do uzgodnionego scalenia; nie prowadzić drugiego równoległego audytu AT-21. Następnie sekcja 3 na tej samej gałęzi. Centralny odbiór AT-18–20 pozostaje oddzielny.
+
+### AT-22 — aktywny przydział DK-01 (13.12.2026)
+
+Właściciel AT, kontynuacja przydziału 7ef1dbf wyłącznie AT-22, gałąź repair/at-22-dk01-2026-12-13, baza 0a449885fc2e6e17c3fce51f5d38742aab9031b2. Blob wejściowy 14986c49843663792c43813c09a119144b354e4e; historyczne E3/DG-01 na tym blobie. AT-21 przekazany centralnie w #31, bez zmian jego kandydata. Następnie sekcje 1–2: lokalne porównanie indeksów i dowód przez Lefschetza; po poprawce jeden lokalny odczyt, bez ponawiania 2+1.
