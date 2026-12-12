@@ -1,0 +1,67 @@
+# Isolated AP-07 PDF-only follow-up; never merge this wrapper.
+name: AP-07 final AA/AP PDF
+on:
+  push:
+    branches:
+      - ap-07-technical-pdf-final-2026-12-12
+    paths:
+      - '.github/ci-requests/aa-tg-validation.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  aa-ap-pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d7f7bdc786e81a3929d72917b6eecc0b04d4a82
+      - name: Require pinned candidate
+        run: git rev-parse HEAD | tee validated-revision.txt; test "$(git rev-parse HEAD)" = "4d7f7bdc786e81a3929d72917b6eecc0b04d4a82"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy numpy
+      - name: Verify changed manifests and focused regressions
+        run: |
+          set -eu
+          for book in AP AA; do python tools/generate_measure_manifests.py --book "$book" --check; done
+          python -m unittest discover -s tools/tests -p 'test_abstract_algebra_ch40*.py'
+      - name: Install TeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-polish texlive-science
+      - name: Compile changed books and stabilize references
+        working-directory: books/pl
+        run: |
+          set -eu
+          previous=""
+          stable=0
+          for pass in 1 2 3 4 5 6 7 8; do
+            for book in abstract_algebra commutative_algebra; do
+              pdflatex -interaction=nonstopmode -halt-on-error -file-line-error "$book.tex"
+            done
+            current=$(sha256sum abstract_algebra.aux abstract_algebra.toc commutative_algebra.aux commutative_algebra.toc)
+            if [ "$current" = "$previous" ]; then stable=1; break; fi
+            previous="$current"
+          done
+          test "$stable" = 1
+          for book in abstract_algebra commutative_algebra; do
+            test -s "$book.pdf"
+            if grep -Ei 'undefined (references|citations)|Reference .* undefined|multiply defined|Rerun to get cross-references right|No file .*\.aux|No file .*\.AUX|Overfull \\[hv]box|Missing character|destination with the same identifier' "$book.log"; then exit 1; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ap07-final-aa-ap-pdf
+          path: |
+            validated-revision.txt
+            books/pl/abstract_algebra.pdf
+            books/pl/abstract_algebra.log
+            books/pl/abstract_algebra.aux
+            books/pl/abstract_algebra.toc
+            books/pl/commutative_algebra.pdf
+            books/pl/commutative_algebra.log
+            books/pl/commutative_algebra.aux
+            books/pl/commutative_algebra.toc
