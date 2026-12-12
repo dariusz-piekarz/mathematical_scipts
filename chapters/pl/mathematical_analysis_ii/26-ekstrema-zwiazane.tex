@@ -212,15 +212,16 @@ iloczynu skalarnego w $\R^n$.
 \end{proof}
 
 \paragraph{Wizualizacja interaktywna.}
-Rozważmy $f(x,y)=x+y$ na elipsie
-$g(x,y)=x^2/4+y^2-1=0$. Punkt
-$p_\alpha=(2\cos\alpha,\sin\alpha)$ przesuwa się
-po elipsie wraz z poziomicą funkcji celu.
-Gradienty $\nabla f=(1,1)$ oraz
-$\nabla g(p_\alpha)=(\cos\alpha,2\sin\alpha)$
-są równoległe dokładnie wtedy, gdy
-$2\sin\alpha-\cos\alpha=0$.
-Otrzymujemy maksimum $\sqrt5$ i minimum $-\sqrt5$.
+Rozważmy funkcję $f:\R^2\to\R$, $f(x,y)=x+y$, na elipsie
+$M=g^{-1}(\{0\})$, gdzie $g:\R^2\to\R$, $g(x,y)=x^2/4+y^2-1$.
+Dla $\alpha\in\R$ punkt $p_\alpha=(2\cos\alpha,\sin\alpha)\in M$ przesuwa się
+po elipsie wraz z poziomicą $\{(x,y)\in\R^2:f(x,y)=f(p_\alpha)\}$.
+Gradienty $\nabla f(p_\alpha)=(1,1)$ oraz
+$\nabla g(p_\alpha)=(\cos\alpha,2\sin\alpha)$ są wektorami w $\R^2$
+i są równoległe dokładnie wtedy, gdy $2\sin\alpha-\cos\alpha=0$.
+Ponieważ $f(p_\alpha)=2\cos\alpha+\sin\alpha$, jego największa
+wartość na $M$ wynosi $\sqrt5$, a najmniejsza $-\sqrt5$.
+Parametr $\alpha$ podajemy w radianach; suwak w listingu podaje kąt w stopniach.
 \begin{lstlisting}[language=Python]
 import numpy as np
 import plotly.graph_objects as go
@@ -258,45 +259,54 @@ fig.write_html("am2_26_lagrange.html", include_plotlyjs=True)
 
 \begin{przyklad}[Konieczność regularności]
 \label{ma2:ex:singular-constraint}
-Dla $f(x,y)=x$ oraz $G(x,y)=x^2+y^2$ zbiór
-dopuszczalny jest singletonem $\{(0,0)\}$.
-Początek jest jednocześnie minimum i maksimum
-globalnym na tym zbiorze. Jednak $DG(0,0)=0$,
-a $Df(0,0)(h,k)=h$, więc nie istnieje mnożnik
-spełniający $Df(0,0)=\lambda DG(0,0)$.
+Niech $f,G:\R^2\to\R$, $f(x,y)=x$ oraz $G(x,y)=x^2+y^2$.
+Zbiór dopuszczalny $M=G^{-1}(\{0\})=\{(0,0)\}$ ma tylko jeden punkt.
+Punkt $p=(0,0)$ jest jednocześnie minimum i maksimum
+globalnym na $M$. Jednak $DG(p)=0$ w $\mathcal L(\R^2,\R)$,
+a $Df(p)(h,k)=h$ dla $(h,k)\in\R^2$, więc nie istnieje mnożnik
+$\lambda\in\mathcal L(\R,\R)$ spełniający $Df(p)=\lambda\circ DG(p)$.
 Nie wolno zatem bez sprawdzenia regularności
-ograniczać poszukiwania ekstremów do równań
-mnożników.
+ograniczać poszukiwania ekstremów do równań mnożników.
 \end{przyklad}
 
 \section{Warunki drugiego rzędu}
 
 \begin{twierdzenie}[Warunek konieczny i warunek dostateczny]
 \label{ma2:thm:constrained-second}
-Niech $f,G$ będą klasy $C^2$, $p\in M$, więzy
-regularne w $p$, $K=\ker DG(p)$. Załóżmy, że
-$Df(p)=\lambda DG(p)$ dla pewnego
-$\lambda\in\mathcal L(Y,\R)$ i połóżmy
+Niech $f:U\to\R$ i $G:U\to Y$ będą klasy $C^2$, $p\in M$,
+więzy regularne w $p$, a $K=\ker DG(p)\subseteq E$. Załóżmy, że
+$Df(p)=\lambda\circ DG(p)$ dla pewnego $\lambda\in\mathcal L(Y,\R)$.
+Określmy formę kwadratową $Q:E\to\R$:
 \[
- Q(h)=D^2f(p)[h,h]-\lambda(D^2G(p)[h,h]).
+ Q(h)=D^2f(p)[h,h]-\lambda(D^2G(p)[h,h])\qquad(h\in E).
 \]
-Jeżeli $p$ jest minimum lokalnym związanym, to $Q(h)\ge0$
+Jeżeli $p$ jest minimum lokalnym względem $M$, to $Q(h)\ge0$
 dla wszystkich $h\in K$. Jeżeli istnieje $c>0$ takie,
 że $Q(h)\ge c\|h\|^2$ dla wszystkich $h\in K$, to
-$p$ jest ścisłym minimum lokalnym związanym.
+$p$ jest ścisłym minimum lokalnym względem $M$.
 Dokładniej, istnieją $r,\kappa>0$ takie, że
 \[
  f(x)\ge f(p)+\kappa\|x-p\|^2
- \quad(x\in M\cap B(p,r)).
+ \quad(x\in M\cap B(p,r)),
 \]
-Dla maksimum odpowiednio odwracamy nierówności.
+gdzie $B(p,r)$ oznacza otwartą kulę w $E$.
+Dla maksimum lokalnego warunkiem koniecznym jest $Q(h)\le0$
+dla wszystkich $h\in K$, a warunek $Q(h)\le-c\|h\|^2$ dla
+wszystkich $h\in K$ i pewnego $c>0$ zapewnia ścisłe maksimum
+lokalne oraz $f(x)\le f(p)-\kappa\|x-p\|^2$ na $M\cap B(p,r)$
+dla pewnych $r,\kappa>0$.
 \end{twierdzenie}
 \begin{proof}
-Niech $\sigma$ będzie parametryzacją klasy $C^2$
-ze stwierdzenia \ref{ma2:prop:equality-chart}.
-Na jej dziedzinie $F=f\circ\sigma$ jest równa
-$\mathcal{L}_\lambda\circ\sigma$, gdyż $G\circ\sigma=0$.
-Ponadto $D\mathcal{L}_\lambda(p)=0$.
+Niech $\sigma:A\to M$, traktowana jako odwzorowanie do $E$,
+będzie parametryzacją klasy $C^2$ ze stwierdzenia
+\ref{ma2:prop:equality-chart}, gdzie $A\subseteq K$ jest otwartym
+otoczeniem zera. Funkcja $F=f\circ\sigma:A\to\R$ jest równa
+$\mathcal{L}_\lambda\circ\sigma$, gdyż $G\circ\sigma=0$,
+gdzie $\mathcal L_\lambda:U\to\R$ jest funkcją Lagrange'a.
+Ponadto $D\mathcal{L}_\lambda(p)=0$ w $\mathcal L(E,\R)$.
+Drugie pochodne $D^2F(0):K\times K\to\R$,
+$D^2\sigma(0):K\times K\to E$ oraz $D^2G(p):E\times E\to Y$
+są ciągłymi symetrycznymi odwzorowaniami dwuliniowymi.
 Z reguły drugiej pochodnej złożenia
 (stwierdzenie \ref{ma2:prop:second-chain}) otrzymujemy
 dla $h,k\in K$
@@ -310,58 +320,63 @@ dla $h,k\in K$
  D^2f(p)[h,k]-\lambda(D^2G(p)[h,k]).
  \end{aligned}
 \]
-Jeżeli $p$ jest minimum związanym, to $0$ jest
-minimum swobodnym $F$ na otwartym zbiorze w $K$.
+Jeżeli $p$ jest minimum lokalnym względem $M$, to $0$ jest
+minimum lokalnym funkcji $F$ na otwartym zbiorze $A\subseteq K$.
 Twierdzenie \ref{ma2:thm:extremum-necessary}
-daje $D^2F(0)[h,h]\ge0$.
+daje $D^2F(0)[h,h]\ge0$ dla wszystkich $h\in K$.
 
 Przy założeniu jednostajnej dodatniej określoności
-mamy $DF(0)=0$ i $D^2F(0)[h,h]\ge c\|h\|^2$.
-Twierdzenie \ref{ma2:thm:extremum-sufficient}
-daje dla dostatecznie małych $h\in K$
+mamy $DF(0)=0$ i $D^2F(0)[h,h]\ge c\|h\|^2$ dla każdego $h\in K$.
+Jeżeli $K\ne\{0\}$, twierdzenie \ref{ma2:thm:extremum-sufficient}
+daje dla dostatecznie małych $h\in A$
 \[
  F(h)\ge F(0)+\frac c4\|h\|^2.
 \]
+Niech $\varphi:A\to L$ będzie odwzorowaniem z konstrukcji $\sigma$.
 Ponieważ $\varphi(0)=0$ i $D\varphi(0)=0$,
 z definicji różniczkowalności
-$\|\varphi(h)\|/\|h\|\to0$ przy $h\to0$, $h\ne0$.
-Zmniejszamy otoczenie tak, aby
+$\|\varphi(h)\|/\|h\|\to0$ przy $h\to0$, $h\in A\setminus\{0\}$.
+Zmniejszamy otoczenie zera w $A$ tak, aby
 $\|\varphi(h)\|\le\|h\|$. Wtedy
 $\|\sigma(h)-p\|\le2\|h\|$, skąd
 $f(\sigma(h))\ge f(p)+(c/16)\|\sigma(h)-p\|^2$.
-Odwrotność $\sigma$ jest ciągła, więc istnieje
-$r>0$, dla którego każdy punkt $M\cap B(p,r)$
-ma postać $\sigma(h)$ z tego zmniejszonego
+Niech $W\subseteq U$ będzie otwartym otoczeniem $p$ takim, że
+$\sigma(A)=M\cap W$. Odwrotność $\sigma^{-1}:M\cap W\to A$
+jest ciągła, więc istnieje $r>0$ z $B(p,r)\subseteq W$, dla którego
+każdy punkt $M\cap B(p,r)$ ma postać $\sigma(h)$ z tego zmniejszonego
 otoczenia. Przyjmujemy $\kappa=c/16$.
-Gdy $K=\{0\}$, punkt $p$ jest izolowany w $M$
-na mocy lokalnego opisu i nierówność zachodzi
-bezpośrednio. Dla maksimum stosujemy wynik
-do $-f$ i mnożnika $-\lambda$.
+Gdy $K=\{0\}$, lokalny opis daje $M\cap W=\{p\}$,
+więc dla $B(p,r)\subseteq W$ nierówność zachodzi dla dowolnego $\kappa>0$.
+Dla maksimum stosujemy wynik do $-f$ i mnożnika $-\lambda$;
+odpowiadająca im forma kwadratowa to $-Q$.
 \end{proof}
 
 Jeśli $K$ ma skończony dodatni wymiar, wystarczy dodatnia
 określoność formy $Q$ na $K\setminus\{0\}$, ponieważ
 jednostajna dodatnia określoność wynika ze zwartości sfery
-w $K$ (stwierdzenie \ref{ma2:prop:finite-positive-coercive}).
+$\{h\in K:\|h\|=1\}$ (stwierdzenie \ref{ma2:prop:finite-positive-coercive}).
 Dla $K=\{0\}$ każdy dodatni $c$ spełnia oszacowanie.
 W przestrzeniach Banacha nie wolno w ogólności
 zastąpić oszacowania z jedną stałą $c>0$ samą
-nierównością $Q(h)>0$ dla $h\ne0$.
-Istotnie, niech $H=\ell^2(\N;\R)$ i niech
+nierównością $Q(h)>0$ dla $h\in K\setminus\{0\}$.
+Istotnie, niech $H=\ell^2(\{1,2,\ldots\};\R)$ i niech
 $f_0:H\to\R$ będzie funkcją z przykładu
 \ref{ma2:ex:positive-not-coercive}. Na rzeczywistej
 przestrzeni Banacha $E=H\times\R$ (z normą
 $\|(x,t)\|=(\|x\|_2^2+t^2)^{1/2}$) określamy
-$f(x,t)=f_0(x)$ oraz $G(x,t)=t$. W punkcie $p=(0,0)$
-mamy $DG(p)(h,s)=s$, więc więzy są regularne,
-$K=H\times\{0\}$, a mnożnik $\lambda=0$ spełnia
+$f:E\to\R$, $f(x,t)=f_0(x)$, oraz $G:E\to\R$, $G(x,t)=t$
+dla $x\in H$ i $t\in\R$. W punkcie $p=(0,0)\in M=H\times\{0\}$
+mamy $DG(p)(h,s)=s$ dla $(h,s)\in E$, więc więzy są regularne,
+$K=H\times\{0\}$, a mnożnik $\lambda=0\in\mathcal L(\R,\R)$ spełnia
 warunek stacjonarności, ponieważ $Df_0(0)=0$.
-Na $K$ zachodzi
+Dla formy $Q:E\to\R$ z twierdzenia, na $K$ zachodzi
 \[
  Q(h,0)=D^2f_0(0)[h,h]=\sum_{n\ge1}\frac{h_n^2}{n}>0
- \qquad(h\ne0).
+ \qquad(h\in H\setminus\{0\}).
 \]
-Jednak punkty dopuszczalne $(e_n/n,0)$ dążą do $p$,
+Niech $e_n\in H$ będzie ciągiem z jedynką na $n$-tej pozycji
+i zerami na pozostałych, dla $n\ge1$.
+Jednak punkty dopuszczalne $(e_n/n,0)$ dążą do $p$ przy $n\to\infty$,
 a $f(e_n/n,0)=-1/(2n^3)<f(p)$, zgodnie z obliczeniem
 w przywołanym przykładzie. Punkt $p$ nie jest zatem
 minimum lokalnym nawet przy regularnym, niepustym
@@ -369,21 +384,23 @@ układzie więzów równościowych.
 
 \begin{przyklad}[Ekstrema funkcji liniowej na okręgu]
 \label{ma2:ex:lagrange-circle}
-Niech $f(x,y)=x+y$ i $G(x,y)=x^2+y^2-1$.
-Na $M$ gradient $\nabla G=2(x,y)$ jest niezerowy.
-Równania mnożników przyjmują postać
+Niech $f,G:\R^2\to\R$, $f(x,y)=x+y$ i $G(x,y)=x^2+y^2-1$.
+Na $M=G^{-1}(\{0\})$ gradient $\nabla G(x,y)=2(x,y)\in\R^2$ jest niezerowy.
+Równania mnożników dla $(x,y)\in M$ i $\lambda\in\R$
+(reprezentującego funkcjonał $t\mapsto\lambda t$ na $\R$)
+przyjmują postać
 \[
  1=2\lambda x,\qquad 1=2\lambda y,\qquad
  x^2+y^2=1.
 \]
 Pierwsze równanie wyklucza $\lambda=0$; odejmując
 pierwsze dwa równania dostajemy $x=y$.
-Stąd $p_\pm=\pm(1,1)/\sqrt2$ i
+Stąd $p_\pm=\pm(1,1)/\sqrt2\in M$ i
 $\lambda_\pm=\pm1/\sqrt2$.
-Ponieważ $DG(p_\pm)(u,v)=\pm\sqrt2(u+v)$,
-jądro $DG(p_\pm)$ jest prostą $\{(u,v):u+v=0\}$.
+Ponieważ $DG(p_\pm)(u,v)=\pm\sqrt2(u+v)$ dla $(u,v)\in\R^2$,
+jądro $DG(p_\pm)$ jest prostą $\{(u,v)\in\R^2:u+v=0\}$.
 Mamy $D^2f(p_\pm)=0$ oraz $D^2G(p_\pm)[h,h]=2\|h\|_2^2$.
-Dla każdego $h\in\R^2$
+Formy kwadratowe $Q_\pm:\R^2\to\R$ z twierdzenia spełniają dla każdego $h\in\R^2$
 \[
  Q_\pm(h)=-2\lambda_\pm\|h\|_2^2.
 \]
@@ -391,7 +408,7 @@ Twierdzenie \ref{ma2:thm:constrained-second}
 daje ścisłe maksimum lokalne w $p_+$ i ścisłe
 minimum lokalne w $p_-$. Są one również globalne:
 nierówność Cauchy'ego--Schwarza daje
-$|x+y|\le\sqrt2$ na $M$, a wartości w $p_\pm$
+$|x+y|\le\sqrt2$ dla wszystkich $(x,y)\in M$, a wartości w $p_\pm$
 wynoszą odpowiednio $\pm\sqrt2$. Równość w przypadku
 dodatniej (ujemnej) wartości wymaga, aby $(x,y)$
 był dodatnią (ujemną) wielokrotnością $(1,1)$,
@@ -400,15 +417,19 @@ więc oba ekstrema globalne są jedyne.
 
 \begin{przyklad}[Hesjan funkcji celu nie wystarcza]
 \label{ma2:ex:constraint-curvature}
-Dla $f(x,y)=y$ i $G(x,y)=y-x^2$ w punkcie $p=(0,0)$
-mamy $Df(p)(u,v)=v=DG(p)(u,v)$, zatem $\lambda=1$.
-Ponieważ $D^2f(p)=0$, sam Hesjan funkcji celu
-nie wykrywa minimum na paraboli. Natomiast
-$K=\{(u,0):u\in\R\}$ i
-$D^2G(p)[(u,0),(u,0)]=-2u^2$, skąd $Q(u,0)=2u^2$.
-Warunek dostateczny jest spełniony. Bezpośrednio
-na zbiorze dopuszczalnym $f(x,x^2)=x^2$, co daje
-ścisłe minimum globalne w początku.
+Niech $f,G:\R^2\to\R$, $f(x,y)=y$ i $G(x,y)=y-x^2$.
+Zbiór dopuszczalny to $M=\{(x,x^2):x\in\R\}$, a $p=(0,0)\in M$.
+Dla $(u,v)\in\R^2$ mamy $Df(p)(u,v)=v=DG(p)(u,v)$,
+zatem mnożnik $\lambda=1$ reprezentuje funkcjonał identycznościowy na $\R$.
+Pochodna $DG(p)$ jest surjektywna, więc więzy są regularne.
+Ponieważ macierz Hesjana funkcji celu jest zerowa ($D^2f(p)=0$),
+sam Hesjan nie wykrywa minimum na paraboli. Natomiast
+$K=\ker DG(p)=\{(u,0):u\in\R\}$ i
+$D^2G(p)[(u,0),(u,0)]=-2u^2$, skąd dla formy $Q:\R^2\to\R$
+z twierdzenia mamy $Q(u,0)=2u^2$ dla każdego $u\in\R$.
+Warunek dostateczny jest spełniony z $c=2$ dla normy euklidesowej.
+Bezpośrednio na zbiorze dopuszczalnym $f(x,x^2)=x^2$ dla $x\in\R$,
+co daje ścisłe minimum globalne w początku.
 \end{przyklad}
 
 \section{Więzy nierównościowe i kwalifikacja więzów}
