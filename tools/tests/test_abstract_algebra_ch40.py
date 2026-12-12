@@ -27,32 +27,51 @@ def source_text():
     raise FileNotFoundError(candidates)
 
 
+AP07 = Path(__file__).resolve().parents[2] / "chapters/pl/commutative_algebra/07-calkowitosc-i-rozszerzenia-idealow-pierwszych.tex"
+
+def split_active():
+    return not os.getenv("AA40_SOURCE") and AP07.is_file()
+
+def integral_source():
+    return AP07.read_text(encoding="utf8") if split_active() else source_text()
+
+
 class SourceIntegrity(unittest.TestCase):
     def test_all_labels_unique(self):
-        text=source_text();labels=re.findall(r'\\label\{([^}]+)\}',text)
+        text=source_text(); labels=re.findall(r'\\label\{([^}]+)\}',text)
         self.assertEqual(len(labels),len(set(labels)))
-        self.assertGreaterEqual(len(labels),23)
+        if split_active():
+            ap=re.findall(r'\\label\{([^}]+)\}',integral_source())
+            self.assertEqual(len(ap),len(set(ap)))
+            self.assertEqual(len(labels),5)
+            self.assertEqual(len(ap),19)
+            self.assertFalse(set(ap)&set(labels))
+            self.assertEqual(len(set(ap)|set(labels)),23+1)
+        else:
+            self.assertGreaterEqual(len(labels),23)
     def test_internal_refs_resolve(self):
-        text=source_text(); labels=set(re.findall(r'\\label\{([^}]+)\}',text))
         external={'aa:tw:krull-localization-primes','aa:tw:krull-pid',
                   'aa:lem:noether-monic','aa:tw:noether-normalization',
                   'aa:wn:noether-dimension','aa:ch:noether-normalization'}
-        refs=set(re.findall(r'\\ref\{([^}]+)\}',text))
-        self.assertFalse(refs-labels-external,refs-labels-external)
+        for text in [source_text(),integral_source()] if split_active() else [source_text()]:
+            labels=set(re.findall(r'\\label\{([^}]+)\}',text))
+            refs=set(re.findall(r'\\ref\{([^}]+)\}',text))
+            self.assertFalse(refs-labels-external,refs-labels-external)
     def test_environment_balances(self):
-        text=source_text()
-        begins=re.findall(r'\\begin\{([^}]+)\}',text)
-        ends=re.findall(r'\\end\{([^}]+)\}',text)
-        self.assertEqual(sorted(begins),sorted(ends))
-        self.assertEqual(len(re.findall(r'\\begin\{proof\}',text)),11)
+        texts=[(source_text(),3),(integral_source(),9)] if split_active() else [(source_text(),11)]
+        for text,count in texts:
+            begins=re.findall(r'\\begin\{([^}]+)\}',text)
+            ends=re.findall(r'\\end\{([^}]+)\}',text)
+            self.assertEqual(sorted(begins),sorted(ends))
+            self.assertEqual(len(re.findall(r'\\begin\{proof\}',text)),count)
     def test_finite_fiber_hypotheses_and_proof(self):
-        text=source_text()
+        text=integral_source()
         for term in ['aa:tw:integral-finite-fibers',r'\kappa(\mathfrak p)',
-                     r'\mathfrak p B',r'\dim_{\kappa(\mathfrak p)}C\le m',
-                     'Chińskie twierdzenie o resztach']:
+                     r'\mathfrak p B',r'\dim_{\kappa(\mathfrak p)}C\le m']:
             self.assertIn(term,text)
+        self.assertIn('chińskie twierdzenie o resztach',text.lower())
     def test_gaussian_ramification(self):
-        text=source_text()
+        text=integral_source()
         for term in ['aa:prz:integral-gaussian-two',r'(2)B=\mathfrak q^2',
                      r'\varepsilon^2=0',r'\mathbb F_2[T]/((T+1)^2)']:
             self.assertIn(term,text)
@@ -61,8 +80,10 @@ class SourceIntegrity(unittest.TestCase):
         first=text.index(r'\label{aa:cor:integral-dimension}')
         second=text.index(r'\label{aa:tw:polynomial-krull-dimension}')
         self.assertLess(first,second)
-        self.assertIn(r'\label{aa:tw:integral-lying-over}',text)
-
+        self.assertIn(r'\label{aa:tw:integral-lying-over}',integral_source())
+        if split_active():
+            self.assertIn(r'\atlasref{AP-07::aa:tw:integral-lying-over}',text)
+            self.assertNotIn('AA-24::',integral_source())
 
 class GaussianIntegerCalculations(unittest.TestCase):
     pass
