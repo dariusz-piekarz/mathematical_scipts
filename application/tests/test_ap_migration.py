@@ -21,7 +21,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
         book = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))
         cls.ap = next(b for b in book["books"] if b["id"] == "commutative_algebra")
         source_dirs = ("commutative_algebra", "abstract_algebra", "algebraic_geometry")
-        wanted = {r["old_document"] for r in cls.proposal["qualified_label_aliases_add"]} | {"AA-13"}
+        wanted = {r["old_document"] for r in cls.proposal["qualified_label_aliases_add"]} | {"AA-13", "ALG-04", "ALG-18"}
         cls.owners = []
         for directory in source_dirs:
             for path in sorted((ROOT / "chapters/pl" / directory).glob("*.tex")):
@@ -32,7 +32,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 cls.owners.extend(Owner(doc.id, label.name) for label in doc.labels)
 
     def test_ap_identity_and_template(self):
-        self.assertEqual(len(self.ap["chapters"]), 5)
+        self.assertEqual(len(self.ap["chapters"]), 6)
         self.assertEqual(PROJECT_TEMPLATE_KEYS["AP"], "AP")
         self.assertTrue((ROOT / "application/config/preambles/AP.tex").is_file())
         for number, name in enumerate(self.ap["chapters"], 1):
@@ -78,6 +78,18 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 self.assertEqual((result.status, result.owner), ("alias_resolved", target))
                 self.assertEqual(resolve("DA-11", row["original_label"], self.owners, aliases=self.aliases).status, "missing")
 
+
+
+    def test_ap06_historical_labels(self):
+        rows = [{'old_document': 'ALG-04', 'old_label': 'tw:lokalizacja-plaska', 'target_document': 'AP-06', 'target_label': 'tw:lokalizacja-plaska'}, {'old_document': 'ALG-18', 'old_label': 'ga:thm:family-pid-flat', 'target_document': 'AP-06', 'target_label': 'ga:thm:family-pid-flat'}, {'old_document': 'ALG-18', 'old_label': 'ga:lem:family-flat-complex', 'target_document': 'AP-06', 'target_label': 'ga:lem:family-flat-complex'}, {'old_document': 'ALG-18', 'old_label': 'ga:thm:family-dual-flat', 'target_document': 'AP-06', 'target_label': 'ga:thm:family-dual-flat'}, {'old_document': 'ALG-18', 'old_label': 'ga:thm:family-higher-flat', 'target_document': 'AP-06', 'target_label': 'ga:thm:family-higher-flat'}]
+        for row in rows:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("DA-01", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
 
 if __name__ == "__main__":
     unittest.main()

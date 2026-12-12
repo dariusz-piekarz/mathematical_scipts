@@ -360,7 +360,7 @@ class GraphCoverageTest(unittest.TestCase):
             ("ALG-02", "LA-11", "cor:lin11-wielomiany"),
             ("AA-17", "LA-22", "thm:lin19-frobenius"),
             ("AA-18", "LA-10", "thm:lin10-baza"),
-            ("AA-18", "ALG-04", "tw:lokalizacja-plaska"),
+            ("AA-18", "AP-06", "tw:lokalizacja-plaska"),
             ("LA-29", "ALG-02", "def:projective-space"),
         )
         def current_target(source, target, label):
