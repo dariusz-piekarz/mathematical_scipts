@@ -171,6 +171,37 @@ for p,source_id in [("application/tests/test_algebraic_geometry_graph.py","ALG-1
     s=read(p)
     write(p,once(s,'("'+source_id+'", "ALG-04", "tw:lokalizacja-plaska")','("'+source_id+'", "AP-06", "tw:lokalizacja-plaska")'))
 
+# Dependencies of transferred proofs follow their new owner, with exact multiplicities.
+p="application/tests/test_algebraic_geometry_graph.py"
+s=read(p)
+moved_dependencies=[
+ ("AA-18","aa:tw:tensor-right-exact",2),
+ ("KAT-24","cat:thm:derived-les",3),
+ ("KAT-24","cat:thm:tor-balanced",3),
+ ("KAT-24","cat:cor:tor-flat",3),
+]
+for target,key,n in moved_dependencies:
+    assert read(ap).count(r"\atlasref{"+target+"::"+key+"}")==n
+    assert (r"\atlasref{"+target+"::"+key+"}") not in read(alg18)
+    s=once(s,'("ALG-18", "'+target+'", "'+key+'"),','("AP-06", "'+target+'", "'+key+'"),')
+edges=[
+ ("ALG-04","AP-06","tw:lokalizacja-plaska",1),
+ ("ALG-12","AP-06","ap:thm:flat-local-ring-map",1),
+ ("ALG-18","AP-06","ga:thm:family-pid-flat",4),
+ ("ALG-18","AP-06","ga:lem:family-flat-complex",4),
+ ("ALG-18","AP-06","ga:thm:family-dual-flat",3),
+ ("ALG-18","AP-06","ga:thm:family-higher-flat",3),
+ ("ALG-23","AP-06","ga:thm:family-dual-flat",1),
+]
+for source_id,target,key,n in edges:
+    owner={"ALG-04":alg04,"ALG-12":alg12,"ALG-18":alg18,"ALG-23":"chapters/pl/algebraic_geometry/23-schematy-hilberta-i-quot.tex"}[source_id]
+    assert read(owner).count(r"\atlasref{"+target+"::"+key+"}")==n, (owner,key,n)
+anchor='        needed = {canonical_owner(source) for source, _, _ in expected}'
+s=once(s,'        )\n'+anchor,''.join('            '+repr((src,tgt,key))+',\n' for src,tgt,key,n in edges)+'        )\n'+anchor)
+anchor='                        expected_counts = {\n'
+s=once(s,anchor,anchor+''.join('                            '+repr((src,tgt,key))+': '+str(n)+',\n' for src,tgt,key,n in [("AP-06",tgt,key,n) for tgt,key,n in moved_dependencies]+edges if n!=1))
+write(p,s)
+
 # All moved owners unique within active catalog; no bare refs to moved labels remain.
 active=[p for b in json.loads(read("catalog/books.json"))["books"] for p in b["chapters"]]
 for row in rows:
