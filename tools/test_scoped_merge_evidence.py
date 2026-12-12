@@ -150,7 +150,7 @@ class RoutingTests(unittest.TestCase):
 class ActualScopeTests(unittest.TestCase):
     def cat(self):
         names=('lie_algebras','functional_analysis','linear_algebra','category_theory',
-               'abstract_algebra','representation_theory','galois_theory','differential_algebra')
+               'abstract_algebra','commutative_algebra','representation_theory','galois_theory','differential_algebra')
         books={n:{'id':n,'language':'pl','entrypoint':f'books/pl/{n}.tex',
                   'chapters':[f'chapters/pl/{n}/01.tex']} for n in names}
         return {'schema_version':1,'books':list(books.values())},books
@@ -166,7 +166,14 @@ class ActualScopeTests(unittest.TestCase):
         r=route(c,c,{'.github/workflows/aa-tg-validation.yml'})
         self.assertIn('lie_algebras',r['books'])
         self.assertIn('linear_algebra',r['books'])
+        self.assertIn('commutative_algebra',r['books'])
         self.assertFalse(r['rtpc_required'])
+    def test_ap_preamble_routes_ap_only(self):
+        c=self.cat()
+        r=route(c,c,{'application/config/preambles/AP.tex'})
+        self.assertEqual(r['books'],['commutative_algebra'])
+        self.assertFalse(r['rtpc_required'])
+        self.assertFalse(r['full'])
     def test_rtpc_preamble_is_not_exempt(self):
         c=self.cat()
         self.assertTrue(route(c,c,{'application/config/preambles/FA.tex'})['rtpc_required'])
