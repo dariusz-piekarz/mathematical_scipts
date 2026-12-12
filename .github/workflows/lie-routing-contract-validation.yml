@@ -1,0 +1,26 @@
+name: LIE isolated routing contract acceptance
+on:
+  push:
+    branches:
+      - lie-current-base-integration-2026-12-12
+    paths:
+      - '.github/workflows/lie-routing-contract-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  routing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Confirm exact inputs
+        run: |
+          test "$(git rev-parse HEAD^)" = "f04432d1dbda03affd0e4f75748319017580691c"
+          git rev-parse HEAD
+      - name: Run complete routing contract
+        run: python tools/test_ci_routing.py -v
