@@ -1,5 +1,12 @@
 # Lean Formalization — plan wdrożenia do Atlasu matematycznego
 
+## Minimalność rozpiętości w pilotażu L1.3
+
+Przydział tej partii obejmuje `application/lean/src/LA01_SpanMinimality.lean`
+i mapowanie `thm:lin-span-minimalny` z LA-01, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`. Wyniki i punkt wznowienia
+są w [dzienniku Atlasu](ATLAS_DEVELOPMENT_PROGRESS.md).
+
 ## Skończone rodziny właściwych podprzestrzeni w pilotażu L1.3
 
 Przydział tej partii obejmuje `application/lean/src/LA01_FiniteSubspaceUnion.lean`

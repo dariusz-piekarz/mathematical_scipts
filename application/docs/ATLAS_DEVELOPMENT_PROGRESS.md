@@ -1,5 +1,16 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — minimalność rozpiętości, 12.12.2026
+
+Na bazie `929442bf4` dodano deklaracje `la01_span_isLeast` oraz
+`la01_span_eq_intersection` w `application/lean/src/LA01_SpanMinimality.lean`.
+Mapowanie dotyczy `thm:lin-span-minimalny` z LA-01. Blob TeX to
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`, a blob Lean to
+`ac4d707ae60d3dc37ecef7a0119d6b5fafc04944`.
+Manifest obejmuje 16 mapowań, w tym 5 z wpisanym `approved` i 11 ze statusem
+`needs_review`. Stan partii to `testing` do właściwego CI. Następna planowana
+partia obejmuje `prop:lin-span-reguly`.
+
 ## Lean L1.3 — skończona rodzina właściwych podprzestrzeni, 12.12.2026
 
 Na bazie `718ec586d` dodano deklarację `la01_finite_proper_subspace_union_ne_univ`
