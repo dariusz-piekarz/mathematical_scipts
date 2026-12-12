@@ -779,10 +779,21 @@ def search(con: sqlite3.Connection, query: str, limit: int = 20) -> list[dict[st
 
 def show_label(con: sqlite3.Connection, label: str, max_chars: int = 1300, *,
                document_id: str | None = None) -> dict[str, Any] | None:
-    if document_id is None:
-        row = con.execute("SELECT l.name,l.document_id,l.line,l.offset,l.entity_id,d.title,d.content FROM labels l JOIN documents d ON d.id=l.document_id WHERE l.name=?",(label,)).fetchone()
-    else:
-        row = con.execute("SELECT l.name,l.document_id,l.line,l.offset,l.entity_id,d.title,d.content FROM label_occurrences l JOIN documents d ON d.id=l.document_id WHERE l.name=? AND l.document_id=?",(label,document_id)).fetchone()
+    # A globally shared label has no single owner without a source scope.
+    # The legacy labels table stores only the first owner; never use it
+    # to choose a mathematical result for an unqualified lookup.
+    query = ("SELECT l.name,l.document_id,l.line,l.offset,l.entity_id,d.title,d.content "
+             "FROM label_occurrences l JOIN documents d ON d.id=l.document_id WHERE l.name=?")
+    params = (label,)
+    if document_id is not None:
+        query += " AND l.document_id=?"
+        params = (label, document_id)
+    rows = con.execute(query + " ORDER BY l.document_id,l.line,l.offset", params).fetchall()
+    if len(rows) > 1:
+        return {"name": label, "ambiguous": True,
+                "candidates": [{k: row[k] for k in ("document_id", "line", "entity_id", "title")}
+                               for row in rows]}
+    row = rows[0] if rows else None
     if not row:
         return None
     result = {k: row[k] for k in ("name","document_id","line","offset","entity_id","title")}
@@ -863,6 +874,7 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--query",required=True);p.add_argument("--limit",type=int,default=15)
         if cmd=="show":
             p.add_argument("--label",required=True);p.add_argument("--max-chars",type=int,default=1300)
+            p.add_argument("--document",help="Wskaż rozdział właściciela etykiety (np. TOP-03)")
         if cmd=="graph":
             p.add_argument("--source",default=None);p.add_argument("--format",choices=["json","tsv"],default="json")
         if cmd=="plan":
@@ -878,7 +890,7 @@ def main(argv: list[str] | None = None) -> int:
     with closing(connect(a.db)) as con:
         if a.action=="stats": value = get_stats(con)
         elif a.action=="search": value = search(con,a.query,a.limit)
-        elif a.action=="show": value = show_label(con,a.label,a.max_chars)
+        elif a.action=="show": value = show_label(con,a.label,a.max_chars,document_id=a.document)
         elif a.action=="graph":
             edges=graph_edges(con,a.source)
             if a.format=="tsv":
@@ -896,6 +908,7 @@ def main(argv: list[str] | None = None) -> int:
         if a.action=="audit" and not value["passed"]: return 2
         if a.action=="plan" and (value["unknown_modules"] or value["missing_global"]): return 2
         if a.action=="show" and value is None: return 1
+        if a.action=="show" and value.get("ambiguous"): return 2
         return 0
 
 if __name__=="__main__":
