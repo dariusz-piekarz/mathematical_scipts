@@ -12,30 +12,39 @@ REPO_SOURCE=Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/
 SOURCE=Path(os.environ.get('AA40_SOURCE',str(REPO_SOURCE if REPO_SOURCE.exists() else '/mnt/data/AA-40-audyt-II-zrodlo.tex')))
 
 def tex(): return SOURCE.read_text(encoding='utf8')
+AP07 = REPO_SOURCE.parents[1] / 'commutative_algebra/07-calkowitosc-i-rozszerzenia-idealow-pierwszych.tex'
+def split_active(): return not os.getenv('AA40_SOURCE') and AP07.is_file()
+def integral_tex(): return AP07.read_text(encoding='utf8') if split_active() else tex()
 
 class StructuralIndependence(unittest.TestCase):
     def test_substantive_conditions(self):
         src=tex()
+        integral=integral_tex()
         for token in [r'\label{aa:lem:integrality-determinant}',r'\label{aa:tw:integral-going-up}',
                      r'\label{aa:tw:integral-lying-over}',r'\label{aa:tw:integral-incomparability}',
-                     r'\label{aa:tw:integral-finite-fibers}',r'\label{aa:tw:polynomial-krull-dimension}',
-                     r'\label{aa:cor:finite-type-dimension}',r'\label{aa:prz:integral-gaussian-two}']:
+                     r'\label{aa:tw:integral-finite-fibers}',r'\label{aa:prz:integral-gaussian-two}']:
+            self.assertIn(token,integral)
+            if split_active(): self.assertNotIn(token,src)
+        for token in [r'\label{aa:tw:polynomial-krull-dimension}',r'\label{aa:cor:finite-type-dimension}']:
             self.assertIn(token,src)
+            if split_active(): self.assertNotIn(token,integral)
     def test_balanced_environments_as_stack(self):
-        tags=re.findall(r'\\(begin|end)\{([^}]+)\}',tex())
-        stack=[]
-        for action,tag in tags:
-            if action=='begin': stack.append(tag)
-            else:
-                self.assertTrue(stack)
-                self.assertEqual(stack.pop(),tag)
-        self.assertFalse(stack)
+        for t in [tex(),integral_tex()] if split_active() else [tex()]:
+            tags=re.findall(r'\\(begin|end)\{([^}]+)\}',t)
+            stack=[]
+            for action,tag in tags:
+                if action=='begin': stack.append(tag)
+                else:
+                    self.assertTrue(stack)
+                    self.assertEqual(stack.pop(),tag)
+            self.assertFalse(stack)
     def test_internal_crossrefs(self):
-        t=tex(); labels=set(re.findall(r'\\label\{([^}]+)\}',t))
-        links=set(re.findall(r'\\ref\{([^}]+)\}',t)); extern={
-        'aa:tw:krull-localization-primes','aa:tw:krull-pid','aa:lem:noether-monic',
-        'aa:tw:noether-normalization','aa:wn:noether-dimension','aa:ch:noether-normalization'}
-        self.assertFalse(links-labels-extern)
+        extern={'aa:tw:krull-localization-primes','aa:tw:krull-pid','aa:lem:noether-monic',
+                'aa:tw:noether-normalization','aa:wn:noether-dimension','aa:ch:noether-normalization'}
+        for t in [tex(),integral_tex()] if split_active() else [tex()]:
+            labels=set(re.findall(r'\\label\{([^}]+)\}',t))
+            links=set(re.findall(r'\\ref\{([^}]+)\}',t))
+            self.assertFalse(links-labels-extern)
     def test_integer_dimension_proof_has_no_preview_refs(self):
         t=tex(); a=t.index(r'\label{aa:tw:polynomial-krull-dimension}'); b=t.index(r'\label{aa:cor:finite-type-dimension}')
         part=t[a:b]
@@ -43,10 +52,10 @@ class StructuralIndependence(unittest.TestCase):
         self.assertIn(r'\ref{aa:lem:noether-monic}',part)
         self.assertIn(r'\ref{aa:tw:krull-pid}',part)
     def test_fiber_dimension_bound(self):
-        t=tex(); a=t.index(r'\label{aa:tw:integral-finite-fibers}'); b=t.index(r'\label{aa:uw:integral-fibers-finite-module}')
+        t=integral_tex(); a=t.index(r'\label{aa:tw:integral-finite-fibers}'); b=t.index(r'\label{aa:uw:integral-fibers-finite-module}')
         part=t[a:b]
         self.assertIn(r'\kappa(\mathfrak p)',part)
-        self.assertIn('Chińskie twierdzenie o resztach',part)
+        self.assertIn('chińskie twierdzenie o resztach',part.lower())
         self.assertIn(r'r\le\dim_{\kappa(\mathfrak p)}C\le m',part)
 
 class GaussianFiniteFibers(unittest.TestCase):
