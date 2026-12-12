@@ -1,5 +1,17 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — kontrola własna pakietu semantycznego, 12.12.2026
+
+Sprawdzono 11 tez LA-01 na kandydacie `92f1505553a077872b5a8e4d450320d6a2750441`
+i przeniesiono wcześniejszy odczyt czterech tez LST-02 po potwierdzeniu zgodności
+ich źródeł i wpisów. Porównanie wejść z `b8df44773` potwierdziło zgodność
+manifestu, źródeł TeX, plików Lean i narzędzi audytu. Nadal obowiązuje
+[CI Lean/Mathlib #49033771151](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49033771151)
+dla kandydata. Odczyt i uwagi do definicji są w
+[planie Lean](LEAN_FORMALIZATION_PLAN.md#kontrola-własna-mapowań-la-01).
+Formalny odbiór aplikacji i niezależna recenzja 15 mapowań pozostają otwarte.
+Następny krok to niezależna decyzja dla poszczególnych etykiet na tym kandydacie.
+
 ## Lean L1.3 — usuwanie zbędnych generatorów, 12.12.2026
 
 Na bazie `054444fd3` dodano deklarację `la01_exists_basis_subfamily` w

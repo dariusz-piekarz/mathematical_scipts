@@ -1,5 +1,18 @@
 # Lokalny onboarding Lean w WSL 2
 
+## L1.3 — sprawdzenie wejść do recenzji semantycznej
+
+Z katalogu głównego repozytorium wykonano w PowerShellu:
+
+```powershell
+git diff --exit-code 92f150555 b8df44773 -- application/lean application/scripts/lean_ci_audit.py application/tests/test_lean_ci_audit.py chapters/pl/linear_algebra/01-przestrzenie-wektorowe.tex chapters/pl/logic_and_set_theory/02-kwantyfikatory-i-podstawowe-metody-dowodzenia.tex
+git diff --exit-code 22beaa554 92f150555 -- application/lean/src/LST02_Quantifiers.lean chapters/pl/logic_and_set_theory/02-kwantyfikatory-i-podstawowe-metody-dowodzenia.tex
+```
+
+W obu porównaniach kod wyjścia to 0. Zawartość czterech wpisów LST-02
+porównano ponadto jako JSON po odczytaniu obu manifestów przez `git show`.
+Kompilację rozliczono istniejącym audytem [#49033771151](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49033771151).
+
 ## LA-01 — usuwanie zbędnych generatorów
 
 Test manifestu wykonano w WSL Ubuntu 24.04 z wynikiem 19/19.

@@ -45,6 +45,39 @@ dla każdej etykiety wraz z ewentualnymi rozbieżnościami. Pięć istniejących
 wpisów LST-01 ma w manifeście `approved` i własne notatki oraz skrót
 recenzowanego źródła. Powyższy wykaz służy do rozpoczęcia recenzji 15 pozostałych.
 
+### Kontrola własna mapowań LA-01
+
+Zakres to 11 powiązań LA-01 z kandydata `92f1505553a077872b5a8e4d450320d6a2750441`.
+Porównano tezy i istotne definicje źródłowe z typami deklaracji Lean.
+Oceny R3 i S3 poniżej dotyczą wyłącznie tego porównania mapowań.
+Formalne statusy rozdziału obowiązują zgodnie z rejestrem Biblioteki.
+
+| Etykieta | R3 | S3 | Uzasadnienie i warunki do sprawdzenia przez recenzenta |
+|---|---|---|---|
+| `lem:lin-aksjomaty-konsekwencje` | Zgodne | Zgodne | `Field K`, `AddCommGroup V` i `Module K V` opisują kontekst. Lean zachowuje oba zera, obie równości łańcucha z minusem i implikację od `a • v = 0` do alternatywy. |
+| `thm:lin-kryterium-podprzestrzeni` | Zgodne | Zgodne | Istnienie `Submodule K V` o zbiorze elementów równym `W` odpowiada działaniom odziedziczonym z `V`. Dwie równoważności ze wspólnym warunkiem (iii) pokrywają wszystkie trzy kryteria. W (ii) jawnie występuje niepustość. |
+| `thm:lin-przeciecie` | Zgodne | Zgodne | Zbiór elementów spełnia `∀ i, x ∈ W i`. Dla pustego typu indeksów warunek jest prawdziwy dla każdego `x : V`. |
+| `thm:lin-unia-skierowana` | Zgodne | Zgodne | `Nonempty I` występuje w obu deklaracjach. Dwa zawierania w `W k` odpowiadają zawieraniu sumy zbiorów. Porównywalność dowolnej pary daje wariant łańcucha. |
+| `thm:lin-unia` | Zgodne | Zgodne | `∪` działa na zbiorach elementów dwóch podprzestrzeni. Warunek po prawej to alternatywa obu zawierań, również przy równości podprzestrzeni. |
+| `thm:lin-skonczona-unia-nieskonczone-cialo` | Zgodne | Zgodne | `Fin (n + 1)` odpowiada `m ≥ 1`. Zapis wymaga `Infinite K` i `U i ≠ ⊤` dla każdego indeksu. Wniosek porównuje sumę zbiorów z `Set.univ`. |
+| `thm:lin-span-minimalny` | Zgodne | Zgodne | `IsLeast` zachowuje przynależność do rodziny podprzestrzeni zawierających `S` oraz minimalność. Przecięcie jest indeksowane dokładnie tą rodziną, z dopuszczeniem `S = ∅`. |
+| `prop:lin-span-reguly` | Zgodne | Zgodne | Zawieranie `A ⊆ B` jest hipotezą monotoniczności. Ponowna rozpiętość bierze zbiór elementów pierwszej. Suma algebraiczna ma jawny warunek `a + b = x` ze składnikami z obu rozpiętości. |
+| `lem:lin-niezaleznosc-kryteria` | Zgodne | Zgodne | `Finsupp I K` zapisuje całą rodzinę współczynników o skończonym nośniku. Kwantyfikator jednoznaczności biegnie po wektorach z rozpiętości. Obraz `Set.univ \ {j}` usuwa indeks `j`, zachowując ewentualny drugi indeks tej samej wartości. |
+| `prop:lin-skonczony-charakter` | Zgodne | Zgodne | Obie deklaracje ograniczają rodzinę po indeksach z `Finset I`, z uwzględnieniem pustego zbioru. Pierwsza daje równość zbiorów, druga równoważność niezależności. |
+| `lem:lin-usuwanie-generatorow` | Zgodne | Zgodne | Iniekcja do `Fin n` wybiera skończony zbiór indeksów. Niezależność i rozpiętość równa `⊤` odpowiadają definicji bazy. `n = 0` jest dopuszczalne. Dowód Lean poświadcza istnienie podrodziny. |
+
+Mosty definicyjne do niezależnego sprawdzenia obejmują identyfikację
+podprzestrzeni LaTeX z `Submodule`, opis `Submodule.span` przez skończone
+kombinacje oraz kryterium `LinearIndependent` dla współczynników
+`Finsupp`. W odczycie własnym nie znaleziono rozbieżności tez.
+
+W LST-02 wykorzystano [istniejący odczyt czterech mapowań](LEAN_L13_LST02_CURRENT_SOURCE_CHECK_2026-12-12.md).
+Porównanie z jego bazą `22beaa554e59b11eb61e4c6317b8e9a690c498ba`
+potwierdziło identyczny TeX, kod Lean i cztery wpisy manifestu.
+[Sprawa #11](https://github.com/dariusz-piekarz/mathematical_scipts/issues/11)
+zawiera wcześniejsze odczyty pomocnicze. Niezależna decyzja pozostaje
+otwarta dla wszystkich 15 mapowań ze stanem `needs_review`.
+
 ## Skończony charakter rozpinania i niezależności w pilotażu L1.3
 
 Przydział tej partii obejmuje `application/lean/src/LA01_FiniteCharacter.lean`

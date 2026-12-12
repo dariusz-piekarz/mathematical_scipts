@@ -1,5 +1,13 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## L1.3 — przygotowanie recenzji semantycznej
+
+Uzupełniono plan Lean i dziennik o porównanie 11 mapowań LA-01 oraz dowód
+zgodności wejść czterech wcześniej odczytanych mapowań LST-02. Wykaz wiąże
+uwagi z dokładnym kandydatem i pozwala recenzentowi ocenić każdą etykietę
+osobno. Porównanie sprawdzono na blobach źródeł i plikach manifestu.
+Mapowania nadal wymagają niezależnej decyzji.
+
 ## LA-01 — usuwanie zbędnych generatorów
 
 Sformalizowano wniosek `lem:lin-usuwanie-generatorow`. Iniekcja z indeksów
