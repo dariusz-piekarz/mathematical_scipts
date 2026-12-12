@@ -364,14 +364,19 @@ def project_files(con:sqlite3.Connection, modules:list[str], entities:list[str],
                         "start_line": 1, "end_line": len(content.splitlines()) or 1})
     output_labels={}
     for m,p in parts.items():
-        # Capture labels only in the included TeX spans. Other labels in same document are external.
+        # Include every occurrence, not merely the legacy first global owner.
         for a,b in p['spans']:
-            for label in con.execute('SELECT name,offset FROM labels WHERE document_id=? AND offset>=? AND offset<?',(m,a,b)):
-                output_labels[label['name']]=m
+            for label in con.execute('SELECT name,offset FROM label_occurrences WHERE document_id=? AND offset>=? AND offset<?',(m,a,b)):
+                name=label['name']
+                if name in output_labels:
+                    raise GenerationError(f'Kolizja etykiety {name} w wybranych fragmentach: {output_labels[name]}, {m}.')
+                output_labels[name]=m
     references=[]
     external:dict[str,set[str]]=defaultdict(set)
     globally_missing=[]
-    prefixed_rewrites={}
+    # A raw TeX label may refer to a different owner in each source module.
+    # Never use a global raw-label -> rewritten-label dictionary.
+    rewrites:dict[str,dict[str,str]]=defaultdict(dict)
     for m,p in parts.items():
         for a,b in p['spans']:
             for row in con.execute('SELECT target_label,target_document,status,offset,line,command FROM references_tex WHERE source_document=? AND offset>=? AND offset<?',(m,a,b)):
@@ -379,31 +384,32 @@ def project_files(con:sqlite3.Connection, modules:list[str], entities:list[str],
                 if row['command'] == 'atlasref':
                     references.append({'source':m,'target_label':label,'target_module':target,'status':'reading' if target else row['status']})
                     continue
-                # DA imports AA with xr-hyper's AA- prefix. The index resolves
-                # the literal through a curated alias; generated aux files contain
-                # the original label, not the source book's import prefix.
+                actual=label
                 if m.startswith('DA-') and label.startswith('AA-') and target and target.startswith('AA-'):
                     actual=label[3:]
-                    if output_labels.get(actual)==target:
-                        status='internal'
-                        prefixed_rewrites[label]=actual
-                    else:
-                        status='external';external[target].add(actual)
-                        prefixed_rewrites[label]=f'ext-{target}-'+actual
-                elif label in output_labels:
-                    status='internal'
-                elif target is not None:
-                    status='external';external[target].add(label)
-                else:
+                if target is None:
                     status='missing';globally_missing.append({'module':m,'label':label,'line':row['line']})
+                elif output_labels.get(actual)==target:
+                    status='internal'
+                    rewritten=actual
+                else:
+                    status='external';external[target].add(actual)
+                    rewritten=f'ext-{target}-'+actual
+                if target is not None:
+                    if label in rewrites[m] and rewrites[m][label]!=rewritten:
+                        raise GenerationError(f'Niejednoznaczny odsyłacz {label} w {m}.')
+                    rewrites[m][label]=rewritten
                 references.append({'source':m,'target_label':label,'target_module':target,'status':status})
     if globally_missing:
         raise GenerationError('Nierozwiązane etykiety: '+', '.join(x['label'] for x in globally_missing[:10]))
     if len(external)>MAX_EXTERNAL_MODULES: raise GenerationError('Zbyt wiele referencji zewnętrznych.')
-    labels_to_rewrite={lab:(f'ext-{module}-'+lab) for module,labs in external.items() for lab in labs}
-    labels_to_rewrite.update(prefixed_rewrites)
-    # External labels are prefixed in xr-hyper, avoiding same-module collisions in fragment mode.
-    def rewrite_tex_refs(content:str)->str:
+    # An external prefix must not shadow a literal label in the selected material.
+    for module,labs in external.items():
+        for lab in labs:
+            if f'ext-{module}-'+lab in output_labels:
+                raise GenerationError(f'Kolizja prefiksu importu dla {module}: {lab}.')
+    def rewrite_tex_refs(module:str,content:str)->str:
+        labels_to_rewrite=rewrites[module]
         def sub(m:re.Match)->str:
             parts=m.group(2).split(',')
             normalized=[x.strip() for x in parts]
@@ -428,7 +434,7 @@ def project_files(con:sqlite3.Connection, modules:list[str], entities:list[str],
                       f"\\addcontentsline{{toc}}{{chapter}}{{{title_part}}}\n"
                       f"% Źródło: {m}, wiersze {item['start_line']}–{item['end_line']}; {item['id']}\n\n"
                       +excerpt)
-            files[path]=rewrite_tex_refs(body).encode("utf-8")
+            files[path]=rewrite_tex_refs(m,body).encode("utf-8")
             ordered_outputs.append({**{k:item[k] for k in ("kind","module","id","start_line","end_line")},
                                     "output_file":path})
     else:
@@ -439,7 +445,7 @@ def project_files(con:sqlite3.Connection, modules:list[str], entities:list[str],
                 body=(f'\\chapter*{{{tex_text(p["row"]["title"])}}}\n'
                       f'\\addcontentsline{{toc}}{{chapter}}{{{tex_text(p["row"]["title"])}}}\n'
                       f'% Fragmenty obiektów: {", ".join(p["fragments"])}\n\n'+p['content'])
-            files[f'rozdzialy/{m}.tex']=rewrite_tex_refs(body).encode('utf-8')
+            files[f'rozdzialy/{m}.tex']=rewrite_tex_refs(m,body).encode('utf-8')
     # Source preambles saved as templates from the original manuscripts.
     template_root=Path(__file__).resolve().parents[1]/'config'/'preambles'
     templates={}

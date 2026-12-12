@@ -220,7 +220,7 @@ def outline(module_id: str, kind: str | None = None):
         doc = require_document(con,module_id)
         rows = con.execute("SELECT id,document_id,parent_id,kind,subtype,title,start_offset,end_offset,start_line,end_line,excerpt,starred FROM entities WHERE document_id=? ORDER BY start_offset,end_offset DESC", (module_id,)).fetchall()
         label_index: dict[str,list[str]] = defaultdict(list)
-        for r in con.execute("SELECT name,entity_id FROM labels WHERE document_id=?",(module_id,)):
+        for r in con.execute("SELECT name,entity_id FROM label_occurrences WHERE document_id=? ORDER BY offset",(module_id,)):
             if r["entity_id"]: label_index[r["entity_id"]].append(r["name"])
         children = Counter(r["parent_id"] for r in rows if r["parent_id"])
         visible = [r for r in rows if not kind or r["kind"] == kind]
@@ -245,7 +245,7 @@ def entity_detail(entity_id: str, full: bool = False):
         doc = con.execute("SELECT content FROM documents WHERE id=?",(row["document_id"],)).fetchone()
         content = doc["content"][row["start_offset"]:row["end_offset"]]
         limit = None if full else 26000
-        labels = [r[0] for r in con.execute("SELECT name FROM labels WHERE entity_id=? ORDER BY offset",(entity_id,))]
+        labels = [r[0] for r in con.execute("SELECT name FROM label_occurrences WHERE entity_id=? ORDER BY offset",(entity_id,))]
         return {"entity":entity_payload(row),"module_title":row["document_title"],"domain":row["domain"],
                 "labels":labels,"latex":content[:limit] if limit else content,
                 "truncated":bool(limit and len(content)>limit), "full_length":len(content)}
