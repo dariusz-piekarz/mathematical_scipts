@@ -51,3 +51,7 @@ usuwania ich lub automatycznego zatwierdzania nierozstrzygniętych trafień.
   workflow blokujący PR od globalnej kolejki, sprawdzić ochronę gałęzi oraz
   zachowanie dowodów po scaleniach. Dopiero po tym zmienić wymagane statusy
   i §2.1 AGENTS.md. Pilotaż nie jest jeszcze zgodą na merge LIE ani PASS CI.
+
+## Przejście do routingu PR
+
+Bramka `math-standards.yml` na PR porównuje dokładny pierwszy rodzic i syntetyczne drzewo scalenia, wyznacza skrypty z katalogu i rzeczywistych zmian, rozszerza zakres o jawne zależności oraz wykrywa nowe regresje w całej bibliotece. Nie uruchamia indeksowania dla samych raportów i znanych rejestrów audytowych. Globalna kontrola pozostaje rygorystyczna na ITER6 i przy ręcznym uruchomieniu. Nieznana lub wspólna zmiana wymusza pełny zakres. RTPC/FSG ma oddzielną decyzję zakresu: dopisek wyłącznie w katalogu LIE nie uruchamia siedmiu kompilacji, natomiast zmiana współdzielonych wejść nadal je uruchamia. To nie zastępuje niezależnych dowodów kompilacji, PDF i E3/DG-01. Brak uprawnień do administracyjnego odczytu ochrony gałęzi (403); nie modyfikowano ustawień GitHub.

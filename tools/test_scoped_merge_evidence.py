@@ -3,6 +3,7 @@ from collections import Counter
 from check_math_standards import context_scan, apply_approval, export_context_approvals
 from scoped_merge_gate import Snapshot, gate
 from ci_input_fingerprint import fingerprint
+from ci_scope_router import route, terminology
 
 def snap(refs=(),labels=(),changes=()):
     docs={d:('pl/'+d+'.tex', 'new' if d in changes else 'old')
@@ -105,6 +106,44 @@ class FingerprintTests(unittest.TestCase):
             fingerprint(self.tree,['missing.tex'],[],['tools/check.py'],'python3.13')
     def test_added_file_in_scope_invalidates(self):
         self.assertNotEqual(self.fp(self.tree),self.fp({**self.tree,'chapters/lie/new.tex':('100644','blob','new')}))
+
+class RoutingTests(unittest.TestCase):
+    def cat(self,extra=False):
+        books={'lie_algebras':{'id':'lie_algebras','language':'pl','entrypoint':'books/pl/lie.tex','chapters':['chapters/pl/lie/a.tex']},
+               'functional_analysis':{'id':'functional_analysis','language':'pl','entrypoint':'books/pl/fa.tex','chapters':['chapters/pl/fa/a.tex']}}
+        if extra:
+            books['lie_algebras']['chapters'].append('chapters/pl/lie/b.tex')
+        return {'schema_version':1,'books':list(books.values())},books
+    def test_unrelated_catalog_change_does_not_run_rtpc(self):
+        r=route(self.cat(),self.cat(True),{'catalog/books.json'})
+        self.assertEqual(r['books'],['lie_algebras'])
+        self.assertFalse(r['rtpc_required'])
+    def test_rtpc_source_runs_rtpc(self):
+        self.assertTrue(route(self.cat(),self.cat(),{'chapters/pl/fa/a.tex'})['rtpc_required'])
+    def test_shared_or_unknown_is_full(self):
+        for p in ('application/config/ALIASY_PO_SCALENIACH.json','latex/pl/shared.sty','chapters/pl/unknown.tex'):
+            r=route(self.cat(),self.cat(),{p})
+            self.assertTrue(r['full'])
+            self.assertTrue(r['rtpc_required'])
+    def test_report_only_does_not_reindex(self):
+        self.assertFalse(route(self.cat(),self.cat(),{'audits/lie/report.md','catalog/audit_registry.json'})['reference_required'])
+    def test_old_unrelated_terminology_is_not_blocking(self):
+        f={'id':'a','context_id':'ctx','status':'REVIEW','path':'AT.tex'}
+        r=terminology([f],[f],{'LIE.tex'})
+        self.assertTrue(r['passed'])
+        self.assertEqual(len(r['unrelated_existing']),1)
+    def test_new_unrelated_terminology_blocks(self):
+        f={'id':'a','context_id':'ctx','status':'REVIEW','path':'AT.tex'}
+        self.assertFalse(terminology([], [f],{'LIE.tex'})['passed'])
+    def test_old_local_terminology_blocks(self):
+        f={'id':'a','context_id':'ctx','status':'REVIEW','path':'LIE.tex'}
+        self.assertFalse(terminology([f],[f],{'LIE.tex'})['passed'])
+    def test_approval_regression_blocks(self):
+        f={'id':'a','context_id':'ctx','status':'PASS','path':'AT.tex'}
+        self.assertFalse(terminology([f],[{**f,'status':'REVIEW'}],{'LIE.tex'})['passed'])
+    def test_shared_change_does_not_exempt_old_findings(self):
+        f={'id':'a','context_id':'ctx','status':'REVIEW','path':'AT.tex'}
+        self.assertFalse(terminology([f],[f],set(),True)['passed'])
 
 if __name__=='__main__':
     unittest.main()
