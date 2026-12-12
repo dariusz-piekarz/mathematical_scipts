@@ -460,9 +460,11 @@ ograniczonej do $A$.
 
 \begin{twierdzenie}[Liniowość i oszacowanie]
 \label{ma2:thm:lebesgue-linearity}
-Dla całkowalnych funkcji rzeczywistych $f,g$
-na $A$ i $\alpha,\beta\in\R$ funkcja
-$\alpha f+\beta g$ jest całkowalna i
+Dla całkowalnych funkcji rzeczywistych $f,g:A\to\R$
+i $\alpha,\beta\in\R$ funkcja $\alpha f+\beta g:A\to\R$,
+określona punktowo wzorem
+$(\alpha f+\beta g)(x)=\alpha f(x)+\beta g(x)$ dla $x\in A$,
+jest całkowalna i
 \[
  \int_A(\alpha f+\beta g)\,\mathrm d\lambda_n
  =\alpha\int_A f\,\mathrm d\lambda_n+
@@ -473,21 +475,25 @@ Ponadto
  \left|\int_A f\,\mathrm d\lambda_n\right|
  \le\int_A|f|\,\mathrm d\lambda_n.
 \]
-Jeżeli $f\le g$ prawie wszędzie, to
+Jeżeli $f(x)\le g(x)$ dla $\lambda_n$-prawie wszystkich
+$x\in A$, to
 $\int_A f\,\mathrm d\lambda_n\le\int_A g\,\mathrm d\lambda_n$.
 \end{twierdzenie}
 Liniowość i oszacowanie są specjalizacją
 \atlasref{ME-08::thm:integral-linear-real}{twierdzenia o liniowości}.
 Monotoniczność wynika z liniowości i nieujemności
-całki $g-f$, po zmianie wartości na zbiorze zerowym,
-która nie wpływa na całkę
+całki funkcji $g-f:A\to\R$. Funkcja ta jest całkowalna
+i nieujemna poza mierzalnym zbiorem zerowym; zastąpienie
+jej wartości przez zero na tym zbiorze nie wpływa na całkę
 (\atlasref{ME-07::thm:ae-integral-invariance}{niezmienniczość prawie wszędzie}).
 
 \begin{twierdzenie}[O zbieżności monotonicznej]
 \label{ma2:thm:lebesgue-monotone}
-Niech $f_j:A\to[0,\infty]$ będą mierzalne
-i $f_j(x)\le f_{j+1}(x)$ dla każdego $x\in A$.
-Jeżeli $f(x)=\sup_j f_j(x)$, to $f$ jest
+Niech $(f_j)_{j\ge1}$ będzie ciągiem mierzalnych funkcji
+$f_j:A\to[0,\infty]$, takim że $f_j(x)\le f_{j+1}(x)$
+dla każdej liczby całkowitej $j\ge1$ i każdego $x\in A$.
+Funkcja $f:A\to[0,\infty]$ określona wzorem
+$f(x)=\sup_{j\ge1} f_j(x)$ dla $x\in A$ jest
 mierzalna i
 \[
  \int_A f(x)\,\mathrm d\lambda_n(x)
@@ -499,8 +505,11 @@ Dowód: \atlasref{ME-08::thm:mct}{twierdzenie Beppa Leviego}.
 
 \begin{twierdzenie}[Lemat Fatou]
 \label{ma2:thm:lebesgue-fatou}
-Dla dowolnego ciągu mierzalnych funkcji
-$f_j:A\to[0,\infty]$ zachodzi
+Niech $(f_j)_{j\ge1}$ będzie dowolnym ciągiem mierzalnych
+funkcji $f_j:A\to[0,\infty]$. Funkcja
+$h:A\to[0,\infty]$, określona przez
+$h(x)=\liminf_{j\to\infty}f_j(x)$ dla $x\in A$,
+jest mierzalna i zachodzi następująca nierówność w $[0,\infty]$:
 \[
  \int_A\liminf_{j\to\infty} f_j(x)\,\mathrm d\lambda_n(x)
  \le\liminf_{j\to\infty}\int_A f_j(x)\,\mathrm d\lambda_n(x).
@@ -510,12 +519,16 @@ Dowód: \atlasref{ME-08::thm:fatou}{lemat Fatou w teorii miary i całki}.
 
 \begin{twierdzenie}[O zbieżności zmajoryzowanej]
 \label{ma2:thm:lebesgue-dominated}
-Niech $f_j,f:A\to\R$ będą mierzalne,
-$f_j\to f$ prawie wszędzie i niech
-$g:A\to[0,\infty]$ będzie mierzalna
-oraz całkowalna. Jeżeli $|f_j|\le g$
-prawie wszędzie dla każdego $j$, to $f_j$
-i $f$ są całkowalne oraz
+Niech $(f_j)_{j\ge1}$ będzie ciągiem mierzalnych funkcji
+$f_j:A\to\R$ i niech $f:A\to\R$ będzie mierzalna.
+Załóżmy, że $f_j(x)\to f(x)$ przy $j\to\infty$
+dla $\lambda_n$-prawie wszystkich $x\in A$.
+Niech $g:A\to[0,\infty]$ będzie mierzalna i niech
+$\int_A g\,\mathrm d\lambda_n<\infty$.
+Jeżeli dla każdej liczby całkowitej $j\ge1$
+nierówność $|f_j(x)|\le g(x)$ zachodzi dla
+$\lambda_n$-prawie wszystkich $x\in A$, to wszystkie $f_j$
+oraz $f$ są całkowalne oraz
 \[
  \begin{aligned}
  \lim_{j\to\infty}\int_A f_j(x)\,\mathrm d\lambda_n(x)
@@ -525,38 +538,62 @@ i $f$ są całkowalne oraz
  \end{aligned}
 \]
 \end{twierdzenie}
-Zbiór wyjątkowy można wybrać wspólny dla
-całego ciągu, biorąc przeliczalną sumę
-zbiorów zerowych. Dowody podano w
+Istnieje jeden zbiór $N\in\mathcal L_n$, $N\subseteq A$,
+$\lambda_n(N)=0$, poza którym zachodzą jednocześnie
+zbieżność punktowa i wszystkie nierówności
+$|f_j(x)|\le g(x)$: wystarczy wziąć przeliczalną
+sumę zbiorów wyjątkowych. Do $N$ można dołączyć
+zbiór $\{x\in A:g(x)=+\infty\}$ miary zero, aby
+poza $N$ majoranta była skończona.
+Przez $L^1(A,\lambda_n)$ rozumiemy przestrzeń klas
+rzeczywistych funkcji całkowalnych na $A$, utożsamianych
+przy równości $\lambda_n$-prawie wszędzie, z normą
+$\|[u]\|_{L^1}=\int_A|u|\,\mathrm d\lambda_n$,
+gdzie $u:A\to\R$ jest dowolnym reprezentantem klasy $[u]$.
+Norma jest niezależna od reprezentanta dzięki
+niezmienniczości całki przy zmianie na zbiorze zerowym.
+Druga granica oznacza zbieżność $[f_j]$ do $[f]$ w tej normie.
+Dowody podano w
 \atlasref{ME-08::thm:dct}{twierdzeniu Lebesgue'a}
 oraz \atlasref{ME-08::cor:dct-l1}{jego wniosku o zbieżności w $L^1$}.
 
 \begin{wniosek}[Całkowanie na zmieniających się zbiorach]
 \label{ma2:cor:lebesgue-moving-sets}
-Niech $A_j,A\subseteq\R^n$ będą mierzalne.
+Niech $(A_j)_{j\ge1}$ będzie ciągiem zbiorów z $\mathcal L_n$,
+niech $A\in\mathcal L_n$, a $\chi_{A_j},\chi_A:\R^n\to\{0,1\}$
+będą ich funkcjami charakterystycznymi.
 Jeżeli $f:\R^n\to\R$ jest całkowalna i
-$\chi_{A_j}\to\chi_A$ prawie wszędzie, to
+$\chi_{A_j}(x)\to\chi_A(x)$ przy $j\to\infty$
+dla $\lambda_n$-prawie wszystkich $x\in\R^n$, to
 \[
  \lim_{j\to\infty}\int_{A_j} f(x)\,\mathrm d\lambda_n(x)
  =\int_A f(x)\,\mathrm d\lambda_n(x).
 \]
 Jeżeli natomiast $f:\R^n\to[0,\infty]$
 jest mierzalna, a $A_j\uparrow A$
-(tzn. $A_j\subseteq A_{j+1}$ oraz
-$A=\bigcup_j A_j$), to ta sama równość
-zachodzi również przy nieskończonej całce.
+(tzn. $A_j\subseteq A_{j+1}$ dla każdego $j\ge1$
+oraz $A=\bigcup_{j\ge1} A_j$), to ta sama równość
+zachodzi w $[0,\infty]$, również przy nieskończonej całce.
 \end{wniosek}
 \begin{proof}
-Przedłużenia ograniczeń $f|_{A_j}$ przez
-zero są równe $f\chi_{A_j}$ (przyjmujemy
-wartość zero poza $A_j$, także dla
-$f(x)=+\infty$).
-W pierwszym przypadku zbiegają prawie
-wszędzie do $f\chi_A$ i są zmajoryzowane
-przez $|f|$, więc stosujemy twierdzenie
+Dla każdego $j\ge1$ ograniczenie $f|_{A_j}$ jest
+mierzalne na $A_j$ względem sigma-ciała śladowego.
+Jego przedłużenie przez zero na $\R^n$ jest równe
+$f\chi_{A_j}$ (przyjmujemy $0\cdot\infty=0$).
+Analogicznie przedłużenie $f|_A$ jest równe $f\chi_A$.
+W pierwszym przypadku wszystkie te funkcje są rzeczywiste
+i mierzalne na $\R^n$, w drugim zaś przyjmują
+wartości w $[0,\infty]$ i są mierzalne.
+W pierwszym przypadku $f\chi_{A_j}\to f\chi_A$
+$\lambda_n$-prawie wszędzie, a
+$|f(x)\chi_{A_j}(x)|\le |f(x)|$ dla każdego
+$x\in\R^n$ i każdego $j\ge1$. Funkcja
+$|f|:\R^n\to[0,\infty)$ jest całkowalna,
+więc stosujemy twierdzenie
 \ref{ma2:thm:lebesgue-dominated}.
-W drugim przypadku przedłużenia są
-nieujemne i rosną punktowo do $f\chi_A$;
+W drugim przypadku dzięki inkluzjom $A_j\subseteq A_{j+1}$
+i równości $A=\bigcup_{j\ge1}A_j$ przedłużenia są
+nieujemne i rosną punktowo na $\R^n$ do $f\chi_A$;
 stosujemy twierdzenie
 \ref{ma2:thm:lebesgue-monotone}.
 W obu przypadkach identyfikujemy całki
@@ -574,20 +611,24 @@ $\lambda_n(B)<\delta$ zachodzi
 $\int_B |f(x)|\,\mathrm d\lambda_n(x)<\varepsilon$.
 \end{wniosek}
 \begin{proof}
-Funkcje $|f|\chi_{\{|f|>m\}}$ zbiegają
-punktowo do zera i są zmajoryzowane
-przez $|f|$. Z twierdzenia
+Dla każdego $m\in\mathbb N$, $m\ge1$, zbiór
+$E_m=\{x\in A:|f(x)|>m\}$ jest mierzalnym podzbiorem $A$.
+Funkcje $|f|\chi_{E_m}:A\to[0,\infty)$, gdzie funkcje
+charakterystyczne określono na $A$, zbiegają przy $m\to\infty$
+punktowo do zera i są zmajoryzowane przez całkowalną
+funkcję $|f|$. Z twierdzenia
 \ref{ma2:thm:lebesgue-dominated} wybieramy
-liczbę całkowitą $m\ge1$ taką, że
-całka na $\{|f|>m\}$ jest mniejsza
-od $\varepsilon/2$. Przyjmujemy
+dla ustalonego $\varepsilon>0$ liczbę całkowitą $m\ge1$
+taką, że $\int_{E_m}|f|\,\mathrm d\lambda_n<\varepsilon/2$.
+Przyjmujemy
 $\delta=\varepsilon/(2m)$.
-Rozkładając $B$ na części, gdzie
-$|f|\le m$ i $|f|>m$, dostajemy
+Dla dowolnego mierzalnego $B\subseteq A$ spełniającego
+$\lambda_n(B)<\delta$ rozkładamy $B$ na rozłączne
+mierzalne części $B\setminus E_m$ oraz $B\cap E_m$ i otrzymujemy
 \[
  \int_B|f(x)|\,\mathrm d\lambda_n(x)
  \le m\lambda_n(B)
- +\int_{\{|f|>m\}}|f(x)|\,\mathrm d\lambda_n(x)
+ +\int_{E_m}|f(x)|\,\mathrm d\lambda_n(x)
  <\varepsilon.
 \]
 \end{proof}
