@@ -1259,3 +1259,8 @@ Lokalna kontrola odsyłacza PDE-07::ex:pde7-regular PASS; stabilizacja II sekcji
 ### 12.12.2026 — AZ1-22, druga stabilizacja, partia 3 i domknięcie
 
 Czysty drugi odczyt sekcji 5 (505 wierszy, 3/3 dowody, definicja i pozostałe jednostki teoretyczne, R3/S3 PASS lokalny), zero korekt. Stabilizacja I i II 13/13, 5/5 sekcji. Blob 8fd491133c4462f3b0939d95c2fedd8037502c88 bez zmian, 8/8 bezpośrednich blobów zgodnych, 15/15 różnych kwalifikowanych celów i 5/5 lokalnych wystąpień sekcji 5 istnieje. Raport audits/complex_analysis_i/2026-12-12-AZ1-22-stabilization-2-03.md. Formalne rejestry, archiwa, resolver, CI/PDF i aktywacja otwarte. Następnie sceptyczny odbiór 2+1 sekcji 1–2 (6 dowodów i wszystkie jednostki teoretyczne), potem sekcji 3–4 i 5. Przydział bez zmian.
+
+
+### 12.12.2026 — AZ1-22, sceptyczny odbiór, partia 1/3
+
+Czysty sceptyczny odczyt wstępu i sekcji 1–2 (710 wierszy, 6/13 dowodów, 2/5 sekcji, definicje i tekst ciągły). R3/S3 PASS lokalny, próby obalenia dla pustej i niespójnej dziedziny, miary zerowej, atomów, wartości nieskończonych, przekątnej i normalizacji laplasjanu bez nowych defektów. Blob 8fd491133c4462f3b0939d95c2fedd8037502c88 bez zmian, 9/9 bezpośrednich blobów zgodnych, 20/20 różnych kwalifikowanych celów i 8/8 lokalnych wystąpień istnieje. Raport audits/complex_analysis_i/2026-12-12-AZ1-22-skeptical-01.md. Stabilizacje I i II zachowane 13/13. Formalne rejestry, archiwa, resolver, CI/PDF i aktywacja otwarte. Następnie sceptyczny odbiór sekcji 3–4 (4 dowody), potem sekcji 5. Przydział bez zmian.
