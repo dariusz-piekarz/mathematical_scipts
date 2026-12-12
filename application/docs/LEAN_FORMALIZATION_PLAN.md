@@ -9,6 +9,15 @@
 **Stan:** zatwierdzony plan; wdrożenie iteracyjne.  
 **Zasada:** Lean to niezależna warstwa formalizacji, a nie zastępstwo audytu matematycznego i językowego. Kanoniczne źródła `.tex` są tylko do odczytu.
 
+**Decyzja użytkownika 12.12.2026:** można rozwijać następne mapowania jako
+`draft`/`needs_review` pomimo braku dostępnego niezależnego recenzenta
+wcześniejszych pakietów. Każde mapowanie nadal wymaga dokładnego źródła,
+kontroli semantycznej w dostępnym zakresie, rzeczywistej kompilacji Lean
+tam, gdzie plan jej wymaga, testów i jawnego raportu ograniczeń. Własny
+przegląd, testy i CI nie są niezależną aprobatą; nie wpisywać `approved`,
+`verified` ani `certificate=true` bez właściwych odrębnych dowodów.
+Nie zmieniać kanonicznych źródeł `.tex` w ramach samego pilotażu.
+
 ## Cel końcowy
 W czytniku aplikacji użytkownik wybiera twierdzenie/lemat/dowód albo zaznacza dowolny zakres pełnych wierszy źródłowego LaTeX-a. Może otworzyć panel **Lean 4** z:
 - dokładnym źródłem LaTeX, etykietą i lokalizacją,

@@ -71,3 +71,11 @@ Obecny rejestr zawiera **9 powiązań** (5 LST-01, 4 LST-02, 0 LA-01), podczas g
 Poprzedni kandydat `163c8f6415d9d390fc1a737f6954b2865eff6c6e` uzyskał historyczne [3/3 w workflow #45208224201](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/45208224201) dla **7** deklaracji LST-02, bez dosłownego kontrprzykładu na ℕ. Nowy kandydat `44cc2031d9e62ad0158dbea5cc59462e7bc6124a` uzyskał **osobne** 3/3 z ośmioma deklaracjami w LST-02. Obie walidacje techniczne nie zastępują niezależnego odbioru semantycznego.
 
 L1.4.1 ma osobną niezakończoną bramkę niezależnej recenzji w [issue #10](https://github.com/dariusz-piekarz/mathematical_scipts/issues/10). Dopóki nie zostaną spełnione bramki wcześniejszych partii, nie rozpoczynać LA-01 ani L1.4.2. `certificate=false`.
+
+**Dopisek proceduralny 12.12.2026:** powyższy zakaz przechodzenia do
+następnych szkiców został zmieniony jawną decyzją użytkownika zapisaną w
+[planie Atlasu](ATLAS_DEVELOPMENT_ROADMAP.md). Wolno przygotowywać LA-01
+i dalsze pakiety jako `draft`/`needs_review` po ich wymaganej kontroli
+technicznej. Brak niezależnej decyzji dla czterech mapowań LST-02 nadal
+blokuje ich `approved`, formalne `stable` i certyfikat; nie przenosi się
+historycznego 3/3 na zmienione wejścia.

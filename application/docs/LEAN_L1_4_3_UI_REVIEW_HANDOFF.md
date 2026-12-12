@@ -49,3 +49,11 @@ Na osobnym lokalnym checkout dokładnego SHA, bez zmiany gałęzi zdalnej:
 ## Decyzja recenzenta (nie wypełniona)
 
 Wymagane uwierzytelnione zatwierdzenie niezależnej osoby z podaniem pełnego SHA, zakresu, odtworzonych testów, nierozwiązanych uwag oraz decyzji approve/request changes. [PR #7](https://github.com/dariusz-piekarz/mathematical_scipts/pull/7) jest szkicem i nie ma recenzji. Nie wystarcza niesygnowany dokument, zielony workflow ani autorski przegląd. Nie oznaczać stable i nie rozpoczynać L1.5 przed bramką lub jawną decyzją użytkownika zmieniającą plan.
+
+**Dopisek proceduralny 12.12.2026:** użytkownik podjął wskazaną wyżej
+decyzję o zmianie kolejności; jej zakres opisuje
+[plan Atlasu](ATLAS_DEVELOPMENT_ROADMAP.md). Dalszy rozwój L1.5 jest
+dopuszczony jako praca nad szkicami i testami, bez retroaktywnego odbioru
+L1.4.3. Status tego pakietu pozostaje `stabilizing` do właściwych dowodów;
+`certificate=false`, a uprawnienie do wykonania modelu nie wynika z tej
+decyzji.

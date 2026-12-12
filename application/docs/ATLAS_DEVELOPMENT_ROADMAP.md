@@ -6,6 +6,21 @@
 **Dziennik postępów:** [ATLAS_DEVELOPMENT_PROGRESS.md](ATLAS_DEVELOPMENT_PROGRESS.md).  
 **Inne źródła prawdy:** `application/ROADMAP_I_DZIENNIK.md`, `application/docs/LEAN_FORMALIZATION_PLAN.md`, `README.md`, aktualny HEAD i GitHub Actions.
 
+**Decyzja użytkownika 12.12.2026 — rozwój bez dostępnego niezależnego recenzenta.**
+Brak osoby do niezależnego odbioru nie wstrzymuje przygotowywania kolejnych
+pakietów Lean i aplikacji jako `draft`/`needs_review` ani ich adekwatnych testów.
+Wolno przejść do następnego pakietu po ukończeniu wymaganej dla poprzedniego
+pakietu kontroli technicznej, nawet gdy formalny niezależny odbiór pozostaje
+otwarty. Każdy ukończony punkt ma osobny commit i push; wykryte później błędy
+wracają do naprawy. Nie oznacza to niezależnego zatwierdzenia, `approved`,
+`stable`, `verified` ani certyfikatu semantycznego: wymagane dowody i aktualne
+SHA pozostają rozdzielone, a `certificate=false`. Nie uruchamiać modelu,
+nie udostępniać wykonania niezaufanego kodu ani nie zmieniać
+`execution_allowed=false` bez odrębnego odbioru granic bezpieczeństwa.
+Otwarte istotne defekty, brak właściwego CI i cudze aktywne przydziały nadal
+blokują przejście lub zapis dotkniętego zakresu. Ta decyzja zmienia wyłącznie
+kolejność prac nad szkicami; historyczne odbiory i braki pozostają jawne.
+
 ## Cel
 
 Przekształcić Atlas z przeglądarki matematycznych źródeł LaTeX, grafów i generatora ZIP w zintegrowane lokalne środowisko eksploracji, weryfikacji, przygotowywania publikacji i audytu matematyki. Zachować kanoniczność źródeł `chapters/pl/` i prawdziwe pochodzenie obiektów.
@@ -31,7 +46,7 @@ Przekształcić Atlas z przeglądarki matematycznych źródeł LaTeX, grafów i 
 
 ## Sekwencyjna kolejka — siedem etapów
 
-Wewnątrz każdego etapu fragmenty wykonuje się po kolei. Po jednym czystym właściwym CI i adekwatnym przeglądzie można przejść do kolejnego podetapu; dla granic bezpieczeństwa osobna niezależna recenzja nadal warunkuje formalne `stable` i nie wolno jej symulować. Nie przechodź do kolejnego głównego etapu przy otwartych istotnych defektach ani niespełnionych wymaganiach odbioru.
+Wewnątrz każdego etapu fragmenty wykonuje się po kolei. Po jednym czystym właściwym CI i adekwatnym przeglądzie można przejść do kolejnego podetapu; dla granic bezpieczeństwa osobna niezależna recenzja nadal warunkuje formalne `stable` i nie wolno jej symulować. Nie przechodź do kolejnego głównego etapu przy otwartych istotnych defektach ani niespełnionych wymaganiach odbioru technicznego. Sam brak niezależnego recenzenta od 12.12.2026 nie zatrzymuje dalszych szkiców, lecz pozostawia formalny odbiór otwarty.
 
 ### 1. Lean 4 — stabilizacja i rozwój formalizacji
 
