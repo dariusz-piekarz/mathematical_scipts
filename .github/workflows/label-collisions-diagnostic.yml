@@ -1,0 +1,62 @@
+name: Label collisions diagnostic and CLI ownership regression
+on:
+  push:
+    branches:
+      - audit-label-collisions-cli-2026-12-12
+    paths:
+      - '.github/workflows/label-collisions-diagnostic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify pinned baseline and isolated inputs
+        run: |
+          test "$(git rev-parse HEAD^)" = "eaf6e8e3ee66090f5579cf391bbc3fbe5da6aeb7"
+          diff -u <(printf '%s\n' '.github/workflows/label-collisions-diagnostic.yml' 'application/backend/latex_parser.py' 'application/tests/test_latex_parser.py') <(git diff --name-only HEAD^ HEAD | LC_ALL=C sort)
+      - name: Parser and ownership tests
+        working-directory: application
+        run: |
+          python -m pip install -r requirements.txt
+          python -m unittest discover -s tests -p test_latex_parser.py
+          python -m unittest discover -s tests -p test_label_registry.py
+          python -m unittest discover -s tests -p test_audit_reference_provenance.py
+      - name: Index and classify all current collisions
+        working-directory: application
+        if: always()
+        run: |
+          mkdir -p /tmp/label-audit
+          set +e
+          python backend/latex_parser.py index --source ../chapters/pl --recursive --db /tmp/label-audit/library.db --aliases config/ALIASY_PO_SCALENIACH.json --report /tmp/label-audit/index.json
+          result=$?
+          set -e
+          test "$result" = 0 || test "$result" = 2
+          python scripts/audit_reference_provenance.py --db /tmp/label-audit/library.db --out /tmp/label-audit/provenance
+          python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path('/tmp/label-audit/provenance.json')
+          d=json.loads(p.read_text())
+          print(json.dumps(d['counts'], ensure_ascii=False, indent=2))
+          print('High priority:')
+          for row in d['collision_priority_queue']:
+              if row['risk_class'] in ('ambiguous_reference','referenced_same_script_collision','unreferenced_same_script_collision'):
+                  print(json.dumps(row,ensure_ascii=False))
+          PY
+          # Keep the existing strict parser verdict; diagnostics do not waive collisions.
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: label-collision-diagnostics
+          path: |
+            /tmp/label-audit/index.json
+            /tmp/label-audit/provenance.json
+            /tmp/label-audit/provenance.md

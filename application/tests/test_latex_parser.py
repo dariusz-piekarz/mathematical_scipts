@@ -732,6 +732,29 @@ class DatabaseTests(unittest.TestCase):
         self.assertEqual(report["duplicate_labels"],1)
         self.assertEqual(report["duplicate_labels_detail"][0]["label"],"ch:alg")
 
+    def test_shared_label_lookup_requires_owner(self):
+        (self.folder / "TOP-00--top.tex").write_text(
+            "\\chapter{Topologia}\\label{ch:alg}", encoding="utf8")
+        build_database(self.folder, self.path)
+        with closing(connect(self.path)) as c:
+            shared = show_label(c, "ch:alg")
+            self.assertTrue(shared["ambiguous"])
+            self.assertEqual([x["document_id"] for x in shared["candidates"]],
+                             ["ALG-00", "TOP-00"])
+            self.assertNotIn("latex", shared)
+            self.assertEqual(show_label(c, "ch:alg", document_id="TOP-00")["document_id"],
+                             "TOP-00")
+            self.assertEqual(show_label(c, "ch:alg", document_id="ALG-00")["document_id"],
+                             "ALG-00")
+            self.assertIsNone(show_label(c, "ch:alg", document_id="DG-99"))
+        args = ["show", "--db", str(self.path), "--label", "ch:alg"]
+        with redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(main(args), 2)
+            self.assertIn('"ambiguous": true', out.getvalue())
+        with redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(main(args + ["--document", "TOP-00"]), 0)
+            self.assertIn('"document_id": "TOP-00"', out.getvalue())
+
     def test_failed_rebuild_closes_connection_and_preserves_index(self):
         build_database(self.folder, self.path)
         before = self.path.read_bytes()
