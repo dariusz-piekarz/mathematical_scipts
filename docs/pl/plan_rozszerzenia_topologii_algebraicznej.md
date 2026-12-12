@@ -1046,3 +1046,7 @@ Właściciel AT, chapters/pl/algebraic_topology/16-zawieszenie-twierdzenie-freud
 ## AT — AT-16 DK-01, sekcja 2, partia 1 (12.12.2026)
 
 Właściciel AT. Blob fcfecc965aaca87f279e044c2fe9464738dd2772 -> a5eb302e1fc3f48c1e3bf0628013a06cb43b51b2. Lokalnie odebrano definicję spójności przestrzeni i par, lemat stożkowy z dowodem oraz sformułowanie twierdzenia Blakersa–Masseya. Pokrycie 296/1890 wierszy, 1/7 całych sekcji, 2/10 dowodów, 0/5 przykładów. Etykiety, odsyłacze i pozostałe jednostki zachowane. Globalny lokalny DK-01 16/37. Historyczne E3/DG-01 zachowane. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-section-02-part-01.md). Resolver, CI/PDF, archiwa i rejestry otwarte. Następnie wstęp i krok 1 dowodu Blakersa–Masseya — lokalna modyfikacja odwzorowania i wielościenne przeciwobrazy.
+
+## AT — AT-16 DK-01, sekcja 2, partia 2 (12.12.2026)
+
+Właściciel AT. Blob a5eb302e1fc3f48c1e3bf0628013a06cb43b51b2 -> 3f89ada0e77ed18d834fe45ebdedddc69616537e. Lokalnie odebrano wstęp i krok 1 dowodu Blakersa–Masseya: konstrukcję kostkową, lokalizację, interpolację afiniczną, homotopię i oszacowanie wymiaru przeciwobrazów. Pokrycie 457/1962 wierszy, 1/7 całych sekcji, 2/10 pełnych dowodów, 0/5 przykładów, krok 1/5 Blakersa–Masseya. Etykiety i pozostałe jednostki zachowane. Globalny lokalny DK-01 16/37. Historyczne E3/DG-01 zachowane. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-section-02-part-02.md). Resolver, CI/PDF, archiwa i rejestry otwarte. Następnie krok 2 — dwie warstwy komórek, pionowe nasycenie i dowód surjektywności.
