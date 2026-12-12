@@ -1098,3 +1098,11 @@ Właściciel AT. Blob 9148406e4a9ae439ce0d9be7bf99e382f4a64e6c -> 36c80e8f69493d
 ## AT — AT-16 DK-01, odbiór techniczny: regresja (12.12.2026)
 
 Właściciel AT. Źródło 36c80e8f69493da51726347898e37675402c253b bez zmian. Resolver 48971501739 PASS; indeks i struktura PASS. Bramka globalna 131/298, brak zgłoszeń AT-16. Zlecenie pełnej kompilacji 103c609be098f87c37f71648c31eb6cb58b27db7, przebieg 48971813609 zatrzymany na 6 asercjach tekstowych (5 metod), 219 testów, LaTeX nie uruchomiono. Uzgodniono testy AT-15/16 z doprecyzowanym źródłem, zachowano wszystkie testy i obliczenia. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-technical-preflight.md). Następnie nowy przebieg CI, PDF, formalne rejestry i archiwa. Lokalny DK-01 17/37.
+
+## AT — AT-16 DK-01: odbiór pełnego CI i PDF (12.12.2026)
+
+Właściciel AT. Blob 36c80e8f69493da51726347898e37675402c253b; pełne CI 48972125516 PASS (219/219 regresji, 7/7 audytora, potrójna kompilacja), PDF 752 strony, artefakt 16615382647; oględziny 26/26 stron AT-16 (fizyczne 401–426), 2 schematy. Resolver 48971501739 PASS. Izolowana para 15–16 FAIL z powodu dwóch odsyłaczy AT-10 do thm:xviii-ml, pełny tom PASS; globalna notacja i pełna aplikacja FAIL, bez awansu ich statusów. Uzgodniono cztery rejestry wyłącznie dla AT-16, zachowując historyczne E3/DG-01. Globalny lokalny DK-01 17/37; globalna spójność i archiwa kampanii otwarte. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-technical-acceptance.md). Zwolniono przydział AT-16.
+
+## AT — AT-17 DK-01: inwentaryzacja i początek diagnostyki (12.12.2026)
+
+Właściciel AT; chapters/pl/algebraic_topology/17-widma-i-uogolnione-teorie-kohomologii.tex, blob d473cdd6899b867b9b1708bb5544e8769bea19e6; 360 wierszy, 7 sekcji, 11 dowodów, 5 przykładów. Pierwszy odczyt sekcji 1: jawne typy i kwantyfikatory funktorów, stożek i odwzorowania w ciągu, rodziny punktowanych kompleksów, stopnie sfer i pusty bukiet. Bez zmian źródła i bez zaliczenia jednostek. Następnie naprawy R3/S3 sekcji 1 oraz jeden lokalny odczyt zmienionych jednostek.
