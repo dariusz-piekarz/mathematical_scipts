@@ -1279,3 +1279,8 @@ Czysty sceptyczny odczyt sekcji 5 (505 wierszy, 3 dowody, definicja i pozostałe
 ### 12.12.2026 — AZ1-22, kontrola przedintegracyjna
 
 Odbiór 2+1 zachowany, źródło 8fd491133c4462f3b0939d95c2fedd8037502c88 bez zmian. Skan 25/25 aktywnych AZ I i 5/5 plików TeX archiw/archiv, zero kolizji etykiet i odsyłaczy przychodzących w tym zakresie. ITER6 d998e5dd4e2895075792f4a6a51b683a08e02b60: 9/9 zewnętrznych blobów zgodnych, 3/3 lokalnych. Książka, katalog i cztery lokalne listy 25/25, zero nieaktualnych blobów. Przygotowano test .py.in i wpis pending_az1_22_activation z czterema proponowanymi wpisami rejestrowymi, bez aktywacji. Raport audits/complex_analysis_i/2026-12-12-AZ1-22-integration-preparation-01.md. Brak osobnego manifestu AZ1, centralne rejestry, pełna historia archiwalna, importerzy, resolver i CI/PDF otwarte. Następnie atomowa aktywacja AZ1-22 (pozycja 26), następnie CI/PDF. Przydział bez zmian.
+
+
+### 12.12.2026 — AZ1-22, atomowa aktywacja
+
+AZ1-22 aktywowany na gałęzi kandydata, pozycja drukowana 26, blob 8fd491133c4462f3b0939d95c2fedd8037502c88 identyczny ze szkicem, 2+1 zachowany. Książka, katalog, cztery lokalne listy i kandydat 26/26; wcześniejsze 25 wpisów bez zmiany statusów. Test zakresowy aktywny, workflow 26 zestawów, kontrola AUX 26, trzy przebiegi i dotychczasowe bramki zachowane. Raport audits/complex_analysis_i/2026-12-12-AZ1-22-activation-01.md. CI/PDF oczekuje, centralne rejestry, manifest, archiwa historyczne, importerzy, produkcyjny resolver i formalne E3/DG-01 otwarte. Następnie odbiór rzeczywistego CI i kontrola PDF. Przydział bez zmian.
