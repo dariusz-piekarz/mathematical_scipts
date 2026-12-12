@@ -1140,3 +1140,7 @@ LIE-owner, migawka 611fdcb1a147d96119df4680b10a4fc3899671e0. Raport audits/lie_a
 
 ### LIE — uzgodnienie blobów zależności, partia 2 (12.12.2026)
 LIE-owner; migawka f761dfe4db596af4dfdce6dd3b70666e3f3687d7. Raport audits/lie_algebras/2026-12-12-LIE-dependency-blob-reconciliation-02.md. Odtworzono 17 dodatkowych par i 130 wpisów historycznych; uzgodniono 17/17, łącznie 36/36 par i 646 wystąpień na kandydacie. Odzyskano jeden niepełny identyfikator TOP-03 w LIE-19 M/E (pełny SHA 4fe69a4bc445672fa8591f1b0e91f0e5fe16f7b1 potwierdzony w Git i dwóch raportach 09 XII); cel kohomologii niezmieniony poza jawnym indeksem. Szkic LIE-24 porównany z aktywnym rozdziałem, pozostałe różnice słowne. Bez ponawiania odebranych audytów, zmian TeX, rejestrów i statusów. Następnie aktualizacja bieżących wskazań w istniejących rejestrach z zachowaniem historii, ponowne uzgodnienie z bieżącym ITER6, CI/PDF, resolver i centralne blokady. Globalny PASS otwarty.
+
+
+### LIE — synchronizacja rejestrów zależności (12.12.2026)
+LIE-owner; wejście ad2bbb741917f020b15f3db79d22656ec6acca67; raport audits/lie_algebras/2026-12-12-LIE-registry-reconciliation.md. 646/646 wystąpień, 36/36 par; M 27/27 i E 27/27 aktualnych map zależności, po 188 wpisów; przejścia 125/133. Inwentaryzacja 27/27 i kanoniczne linki 27/27 zgodne, CI/PDF lokalnie 23 pass/4 stale. Historyczne dowody i statusy zachowane; bez nowych odczytów, bez TeX. Produkcyjny selektor/CI/resolver nie uruchomione. Następnie uzgodnienie z najnowszym ITER6.
