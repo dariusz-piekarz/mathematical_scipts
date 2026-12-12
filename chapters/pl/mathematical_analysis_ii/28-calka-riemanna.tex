@@ -502,7 +502,7 @@ znaczniku. Dla $N=2$ suma środkowa wynosi $2/3$.
 \fill[black] (axis cs:0.75,0.75,0.8333333333333334) circle[radius=1.4pt];
 \end{axis}
 \end{tikzpicture}
-\caption{Suma Riemanna ze znacznikami środkowymi (czarne punkty) oraz wykres funkcji $f(x,y)=(1+x+y)/3$ dla podziału $2\times2$.}
+\caption{Suma Riemanna dla funkcji $f:[0,1]^2\to\R$, $f(x,y)=(1+x+y)/3$, i podziału $P_2$ na cztery komórki. Czarne punkty w $\R^3$ to punkty $(\xi_{ij},f(\xi_{ij}))$ wykresu nad znacznikami środkowymi $\xi_{ij}$, $i,j\in\{1,2\}$. Wysokości brył są wartościami funkcji w tych znacznikach.}
 \label{ma2:fig:riemann-boxes}
 \end{figure}
 \FloatBarrier
@@ -563,47 +563,56 @@ fig.show()
 
 \begin{twierdzenie}
 \label{ma2:thm:riemann-box-continuous}
-Każda funkcja ciągła $f:Q\to\R$ jest
-całkowalna w sensie Riemanna.
+Niech $Q$ będzie domkniętym prostokątem o dodatnich
+długościach boków, jak w sekcji o podziałach prostokąta.
+Każda funkcja ciągła $f:Q\to\R$ jest całkowalna w sensie Riemanna.
 \end{twierdzenie}
 \begin{proof}
 Zwartość $Q$ daje ograniczoność i jednostajną
-ciągłość $f$. Dla $\varepsilon>0$ wybieramy
+ciągłość $f$. Dla każdego $\varepsilon>0$ wybieramy
 $\rho>0$ tak, by
-$|f(x)-f(y)|<\varepsilon/(2|Q|)$ dla
-$x,y\in Q$ o $\|x-y\|<\rho$.
-Podział z $\sqrt n\,\delta(P)<\rho$ spełnia
-$M_\alpha-m_\alpha\le\varepsilon/(2|Q|)$
-dla każdej komórki: wystarczy zastosować
-oszacowanie różnic do punktów, w których
-ciągła funkcja osiąga maksimum i minimum
-na zwartej komórce. Po przemnożeniu przez
-objętości i zsumowaniu dostajemy
+$|f(x)-f(y)|<\varepsilon/(2|Q|)$ dla wszystkich
+$x,y\in Q$ o $\|x-y\|<\rho$, gdzie $\|\cdot\|$ jest normą
+euklidesową w $\R^n$.
+Wybieramy $P\in\mathcal P(Q)$ z $\sqrt n\,\delta(P)<\rho$.
+Dla każdej komórki $Q_\alpha$ tego podziału otrzymujemy
+$M_\alpha-m_\alpha\le\varepsilon/(2|Q|)$:
+wystarczy zastosować oszacowanie różnic do punktów
+maksimum i minimum funkcji $f|_{Q_\alpha}$, istniejących
+dzięki ciągłości i zwartości komórki. Po przemnożeniu przez
+objętości komórek i zsumowaniu po wszystkich $\alpha$ dostajemy
 $U(f,P)-L(f,P)\le\varepsilon/2<\varepsilon$.
 Stwierdzenie \ref{ma2:prop:darboux-box} kończy dowód.
 \end{proof}
 
 \begin{twierdzenie}
 \label{ma2:thm:riemann-box-algebra}
-Funkcje całkowalne w sensie Riemanna na $Q$
-tworzą algebrę nad $\R$, zawierającą funkcje
-stałe i domkniętą na operację $f\mapsto |f|$.
-Całka $I_Q$ jest liniowa i monotoniczna, a
+Niech $\mathcal R(Q)$ oznacza zbiór wszystkich funkcji
+$f:Q\to\R$ całkowalnych w sensie Riemanna na $Q$.
+Zbiór ten jest algebrą nad $\R$ z działaniami punktowymi,
+zawiera funkcje stałe i jest domknięty na operację $f\mapsto |f|$.
+Funkcjonał $I_Q:\mathcal R(Q)\to\R$ jest liniowy i monotoniczny
+w porządku punktowym: jeśli $f,g\in\mathcal R(Q)$ i
+$f(x)\le g(x)$ dla każdego $x\in Q$, to $I_Q(f)\le I_Q(g)$.
+Dla każdej ograniczonej funkcji $h:Q\to\R$ oznaczamy
+$\|h\|_\infty=\sup_{x\in Q}|h(x)|$. Dla każdego $f\in\mathcal R(Q)$ mamy
 \[
  |I_Q(f)|\le I_Q(|f|)\le |Q|\,\|f\|_\infty.
 \]
 \end{twierdzenie}
 \begin{proof}
-Dla komórki $C$ oznaczmy oscylację funkcji
-$h$ przez $\operatorname{osc}_C h=\sup_C h-\inf_C h$.
+Dla ograniczonej funkcji $h:Q\to\R$ i dowolnego niepustego
+zbioru $C\subseteq Q$ (w szczególności komórki podziału)
+definiujemy jej oscylację na $C$ przez
+$\operatorname{osc}_C h=\sup_{x\in C}h(x)-\inf_{x\in C}h(x)$.
 Jest ona równa $\sup_{x,y\in C}|h(x)-h(y)|$:
-jedna nierówność jest natychmiastowa z definicji
-kresów, a druga wynika z wyboru wartości dowolnie
+jedna nierówność wynika z ograniczenia każdej wartości
+przez oba kresy, a druga z wyboru wartości dowolnie
 bliskich obu kresom.
-Dla ograniczonych $f,g$ z nierówności trójkąta
-oraz rozkładu
+Dla ograniczonych funkcji $f,g:Q\to\R$, liczb $\alpha,\beta\in\R$
+oraz $x,y\in C$ z nierówności trójkąta i rozkładu
 $f(x)g(x)-f(y)g(y)=f(x)(g(x)-g(y))
-+g(y)(f(x)-f(y))$ otrzymujemy
++g(y)(f(x)-f(y))$ otrzymujemy, biorąc supremum po $x,y\in C$,
 \[
  \begin{aligned}
  \operatorname{osc}_C(\alpha f+\beta g)
@@ -615,55 +624,62 @@ $f(x)g(x)-f(y)g(y)=f(x)(g(x)-g(y))
  \operatorname{osc}_C|f|&\le\operatorname{osc}_Cf.
  \end{aligned}
 \]
-Niech $f,g$ będą całkowalne, a $\alpha,\beta\in\R$.
+Niech $f,g\in\mathcal R(Q)$, a $\alpha,\beta\in\R$.
 Ustalmy $\varepsilon>0$ i
-$K=1+|\alpha|+|\beta|+\|f\|_\infty+\|g\|_\infty$.
-Wybieramy dla każdej z funkcji podział o różnicy
-sum mniejszej od $\varepsilon/(2K)$, a następnie
-wspólne rozdrobnienie $P$. Dla każdej funkcji
+$K=1+|\alpha|+|\beta|+\|f\|_\infty+\|g\|_\infty>0$.
+Wybieramy dla każdej z funkcji podział prostokąta $Q$
+o różnicy sum mniejszej od $\varepsilon/(2K)$, a następnie
+wspólne rozdrobnienie $P\in\mathcal P(Q)$. Dla każdej funkcji
 różnica sum pozostaje mniejsza od tej liczby.
 Mnożąc powyższe nierówności przez objętości
 komórek i sumując, dostajemy różnice sum
 dla $\alpha f+\beta g$, $fg$ i $|f|$ mniejsze
 od $\varepsilon$. Kryterium Darboux daje
 całkowalność wszystkich wymienionych funkcji.
-Funkcja stała $c$ ma dla każdego podziału
-równe sumy dolne i górne, obie równe $c|Q|$.
+Dla $c\in\R$ funkcja stała $Q\ni x\mapsto c$ ma dla
+każdego podziału równe sumy dolne i górne, obie równe $c|Q|$.
 Liniowość wynika z dokładnej liniowości
-sum Riemanna dla wspólnych znaczników
-i twierdzenia \ref{ma2:thm:riemann-darboux-box}.
-Jeśli $f\le g$, nierówność zachodzi dla
-wszystkich sum o tych samych znacznikach,
-więc zachodzi także dla granic.
-Stosując monotoniczność do
-$-|f|\le f\le |f|\le\|f\|_\infty$ i używając
-liniowości, uzyskujemy żądane oszacowanie.
+sum Riemanna $S(f,P,\xi)$ dla wspólnego podziału $P$
+i wspólnej rodziny znaczników $\xi=(\xi_\alpha)_\alpha$,
+oraz z twierdzenia \ref{ma2:thm:riemann-darboux-box}.
+Jeśli $f(x)\le g(x)$ dla wszystkich $x\in Q$, nierówność
+$S(f,P,\xi)\le S(g,P,\xi)$ zachodzi dla każdego podziału
+i każdej takiej rodziny znaczników, więc zachodzi także dla granic.
+Stosując monotoniczność do punktowych nierówności
+$-|f|\le f\le |f|\le\|f\|_\infty$ (ostatnia prawa strona
+oznacza funkcję stałą) i używając liniowości, uzyskujemy
+żądane oszacowanie.
 \end{proof}
 
 \begin{przyklad}[Bilans wkładów dodatnich i ujemnych]
 \label{ma2:ex:riemann-signed-volume}
-Dla funkcji $f(x,y)=x$ z początku rozdziału
-weźmy podział na $2N$ równych przedziałów
-na osi $x$ oraz $N$ na osi $y$,
+Dla funkcji $f:Q\to\R$, $f(x,y)=x$ na $Q=[-1,1]\times[0,1]$
+z początku rozdziału, dla każdego $N\in\N_+$ weźmy podział
+na $2N$ równych przedziałów na osi $x$ oraz $N$ na osi $y$,
 ze znacznikami w środkach komórek.
 Wkłady dla $x$ i $-x$ mają jednakowe
 pola podstaw i przeciwne wartości funkcji,
 więc suma Riemanna jest równa zero.
-Ciągłość i twierdzenie
-\ref{ma2:thm:riemann-darboux-box}
-dają $I_Q(f)=0$.
-Dla $|f|$ na każdej połowie prostokąta
-podstawy suma środkowa wynosi
+Ciągłość $f$ zapewnia całkowalność, a twierdzenie
+\ref{ma2:thm:riemann-darboux-box} przy $N\to\infty$
+daje $I_Q(f)=0$.
+Dla $|f|$ na każdej z połówek $[-1,0]\times[0,1]$ i
+$[0,1]\times[0,1]$ (o wspólnej krawędzi $\{0\}\times[0,1]$,
+na której $f=0$) 
+suma środkowa wynosi
 \[
  \frac{1}{N}\sum_{i=1}^N\frac{i-1/2}{N}
  =\frac12,
 \]
 ponieważ sumowanie po $N$ komórkach
-w kierunku $y$ daje czynnik $1$.
-Zatem $I_Q(|f|)=1$.
-Ogólnie dla funkcji całkowalnej $f$
-jej części $f^+=(|f|+f)/2$ i
-$f^-=(|f|-f)/2$ są całkowalne na mocy
+w kierunku $y$ daje czynnik $1$ (indeks $i=1,\ldots,N$
+numeruje komórki w kierunku rosnącej wartości $|x|$).
+Suma środkowa na całym $Q$ wynosi zatem $1$ dla każdego $N$.
+Ciągłość $|f|$ i granica przy $N\to\infty$ dają $I_Q(|f|)=1$.
+Ogólnie dla dowolnej funkcji $f:Q\to\R$ całkowalnej
+w sensie Riemanna jej części nieujemne
+$f^+,f^-:Q\to[0,\infty)$, określone przez
+$f^+=(|f|+f)/2$ i $f^-=(|f|-f)/2$, są całkowalne na mocy
 \ref{ma2:thm:riemann-box-algebra},
 a liniowość daje
 \[
@@ -674,10 +690,10 @@ a liniowość daje
 
 \begin{przyklad}[Iloczyn dwóch funkcji współrzędnościowych]
 \label{ma2:ex:riemann-box-xy}
-Na $Q=[0,1]^2$ funkcja $f(x,y)=xy$ jest ciągła.
-Dzielimy każdą oś na $N$ równych odcinków.
-Na komórce o indeksach $i,j$ funkcja jest
-niemalejąca w obu współrzędnych, więc
+Na $Q=[0,1]^2$ funkcja $f:Q\to\R$, $f(x,y)=xy$, jest ciągła.
+Dla $N\in\N_+$ niech $P_N$ oznacza podział każdej osi na $N$
+równych odcinków. Na komórce o indeksach $i,j\in\{1,\ldots,N\}$
+funkcja jest niemalejąca w obu współrzędnych, więc
 \[
  L(f,P_N)=\frac{1}{N^4}
  \sum_{i,j=1}^N(i-1)(j-1)=\frac{(N-1)^2}{4N^2},
@@ -686,7 +702,7 @@ niemalejąca w obu współrzędnych, więc
 \]
 Druga tożsamość wynika analogicznie z sumy
 $\sum_{i,j}ij=(N(N+1)/2)^2$.
-Różnica wynosi $1/N$, a obie sumy dążą
+Różnica wynosi $1/N$, a obie sumy dążą przy $N\to\infty$
 do $1/4$. Zatem $I_Q(f)=1/4$.
 Nie użyliśmy tu twierdzenia Fubiniego:
 rozkład sumy skończonej jest czysto algebraiczny.
@@ -696,91 +712,106 @@ rozkład sumy skończonej jest czysto algebraiczny.
 
 \begin{twierdzenie}[Addytywność względem podziału]
 \label{ma2:thm:riemann-box-additivity}
-Niech $P$ będzie podziałem prostokąta $Q$, a $f:Q\to\R$
-funkcją ograniczoną. Funkcja $f$ jest całkowalna na $Q$
-wtedy i tylko wtedy, gdy jej ograniczenia do wszystkich
-komórek $Q_\alpha$ są całkowalne. Wtedy
+Niech $P\in\mathcal P(Q)$ będzie podziałem prostokąta $Q$,
+a $f:Q\to\R$ funkcją ograniczoną. Funkcja $f$ jest całkowalna
+w sensie Riemanna na $Q$ wtedy i tylko wtedy, gdy dla
+każdego indeksu $\alpha$ komórki podziału $P$ funkcja
+$f|_{Q_\alpha}:Q_\alpha\to\R$ jest całkowalna w sensie Riemanna
+na $Q_\alpha$. Wtedy
 \[
  I_Q(f)=\sum_\alpha I_{Q_\alpha}(f|_{Q_\alpha}).
 \]
 \end{twierdzenie}
 \begin{proof}
 Ustalmy dowolne $\varepsilon>0$. Jeżeli $f$ jest
-całkowalna na $Q$, wybieramy podział
+całkowalna na $Q$, wybieramy podział $T\in\mathcal P(Q)$
 o różnicy sum mniejszej od $\varepsilon$ i rozdrabniamy
-go wspólnie z $P$. Różnica sum na każdej komórce
-dla indukowanego podziału jest nieujemna i nie przekracza
-różnicy globalnej, będącej sumą tych różnic.
+go wspólnie z $P$, uzyskując podział $R\in\mathcal P(Q)$.
+Na każdej komórce $Q_\alpha$ podziału $P$ rozpatrujemy
+podział indukowany przez węzły $R$ leżące w jej przedziałach
+współrzędnościowych. Różnica sum dla $f|_{Q_\alpha}$ na tym
+podziale jest nieujemna i nie przekracza różnicy globalnej
+$U(f,R)-L(f,R)<\varepsilon$, będącej sumą tych różnic.
 Kryterium Darboux daje całkowalność każdego ograniczenia.
 
-Odwrotnie, niech $K$ będzie liczbą komórek $P$.
-W każdej wybieramy podział o różnicy sum mniejszej
-od $\varepsilon/K$. Do węzłów $P$ dodajemy wszystkie
-węzły tych podziałów w odpowiednich współrzędnych.
-Otrzymujemy globalny podział $R$, indukujący
+Odwrotnie, załóżmy całkowalność każdego ograniczenia i
+niech $K\in\N_+$ będzie liczbą komórek $P$.
+W każdej $Q_\alpha$ wybieramy podział o różnicy sum
+dla $f|_{Q_\alpha}$ mniejszej od $\varepsilon/K$.
+Do węzłów $P$ dodajemy wszystkie węzły tych podziałów
+w odpowiednich współrzędnych.
+Otrzymujemy globalny podział $R\in\mathcal P(Q)$, indukujący
 rozdrobnienie wybranego podziału na każdej komórce.
 Różnica sum dla $R$ jest mniejsza od $\varepsilon$,
 więc $f$ jest całkowalna.
-Zarówno $I_Q(f)$, jak i suma całek po komórkach
-należą do przedziału $[L(f,R),U(f,R)]$.
-Ich różnica bezwzględna nie przekracza $\varepsilon$;
-dowolność $\varepsilon$ daje równość.
+Zarówno $I_Q(f)\in\R$, jak i suma skalarnych całek
+$I_{Q_\alpha}(f|_{Q_\alpha})$ po wszystkich komórkach $P$
+należą do przedziału $[L(f,R),U(f,R)]$: w drugim przypadku
+wynika to z sumowania dolnych i górnych ograniczeń na
+podziałach indukowanych. Ich różnica bezwzględna nie
+przekracza $\varepsilon$; dowolność $\varepsilon$ daje równość.
 \end{proof}
 
-W szczególności ograniczenie funkcji całkowalnej
-do niedegenerowanego domkniętego podprostokąta
-jest całkowalne: wystarczy dodać jego końce
-współrzędnościowe do podziału $Q$. Prostokątom
-zdegenerowanym przypisujemy całkę zero dla każdej
-ograniczonej funkcji.
+W szczególności jeśli $f:Q\to\R$ jest całkowalna i
+$Q'=\prod_{j=1}^n[c_j,d_j]\subseteq Q$ jest domkniętym
+podprostokątem o $c_j<d_j$ dla wszystkich $j$, to $f|_{Q'}$
+jest całkowalna: wystarczy dodać jego końce współrzędnościowe
+do podziału $Q$ tak, aby $Q'$ było jedną z komórek.
+Jeżeli $c_j\le d_j$ dla wszystkich $j$ i co najmniej dla jednego
+$j$ zachodzi $c_j=d_j$, prostokąt $Q'$ jest zdegenerowany.
+Przyjmujemy wówczas dla każdej ograniczonej funkcji
+$h:Q'\to\R$ umowę $I_{Q'}(h)=0$.
 
 \begin{twierdzenie}
 \label{ma2:thm:riemann-box-uniform}
-Przestrzeń $\mathcal R(Q)$ rzeczywistych funkcji
-całkowalnych w sensie Riemanna jest domkniętą
-podprzestrzenią przestrzeni Banacha funkcji
-ograniczonych z normą supremum.
-Funkcjonał $I_Q$ jest ciągły i ma normę $|Q|$.
+Niech $B(Q,\R)=\{h:Q\to\R:\ h\text{ jest ograniczona}\}$
+będzie rzeczywistą przestrzenią liniową z działaniami punktowymi
+i normą supremum $\|h\|_\infty=\sup_{x\in Q}|h(x)|$.
+Jest to przestrzeń Banacha, a podprzestrzeń $\mathcal R(Q)\subseteq B(Q,\R)$
+funkcji całkowalnych w sensie Riemanna jest domknięta.
+Funkcjonał liniowy $I_Q:\mathcal R(Q)\to\R$ jest ciągły
+i ma normę operatorową $\|I_Q\|=|Q|$.
 \end{twierdzenie}
 \begin{proof}
-Przestrzeń wszystkich funkcji ograniczonych
-$B(Q,\R)$ z normą supremum jest zupełna:
-jeżeli $(h_m)$ jest w niej ciągiem Cauchy'ego,
-to dla każdego $x\in Q$ ciąg $(h_m(x))$ jest
-ciągiem Cauchy'ego w $\R$. Określamy
-$h(x)=\lim_m h_m(x)$. Dla $\varepsilon>0$
-istnieje $m_0$, dla którego
+Przestrzeń $B(Q,\R)$ z normą supremum jest zupełna:
+jeżeli $(h_m)_{m\in\N_+}$ jest w niej ciągiem Cauchy'ego,
+to dla każdego $x\in Q$ ciąg $(h_m(x))_{m\in\N_+}$ jest
+ciągiem Cauchy'ego w $\R$. Określamy $h:Q\to\R$ przez
+$h(x)=\lim_{m\to\infty}h_m(x)$. Dla każdego $\varepsilon>0$
+istnieje $m_0\in\N_+$, dla którego
 $|h_m(x)-h_k(x)|\le\varepsilon$ dla wszystkich
-$m,k\ge m_0$ oraz $x\in Q$. Przechodząc
+$m,k\in\N_+$ z $m,k\ge m_0$ oraz $x\in Q$. Przechodząc
 z $k$ do nieskończoności, otrzymujemy
-$|h_m(x)-h(x)|\le\varepsilon$ dla wszystkich $x$.
-W szczególności $h$ jest ograniczona, bo
-$|h(x)|\le\|h_{m_0}\|_\infty+\varepsilon$,
-oraz $h_m\to h$ jednostajnie.
+$|h_m(x)-h(x)|\le\varepsilon$ dla wszystkich $m\ge m_0$ i $x\in Q$.
+W szczególności $h\in B(Q,\R)$, bo przy $\varepsilon=1$
+mamy $|h(x)|\le\|h_{m_0}\|_\infty+1$ dla każdego $x\in Q$.
+Dowolność $\varepsilon$ daje $\|h_m-h\|_\infty\to0$.
 
-Jeżeli $f_m\in\mathcal R(Q)$ oraz
-$\|f_m-f\|_\infty\to0$ w $B(Q,\R)$,
-to dla każdej komórki $C$
+Niech $(f_m)_{m\in\N_+}$ będzie ciągiem w $\mathcal R(Q)$
+i niech $f\in B(Q,\R)$ spełnia $\|f_m-f\|_\infty\to0$.
+Dla dowolnego podziału $P\in\mathcal P(Q)$ i każdej jego komórki $C$
+mamy dla każdego $m\in\N_+$
 \[
  \operatorname{osc}_C f
  \le\operatorname{osc}_C f_m+2\|f-f_m\|_\infty.
 \]
-Wystarczy rozłożyć $f(x)-f(y)$ na $f_m(x)-f_m(y)$
-oraz dwie różnice między $f$ i $f_m$, zastosować
-nierówność trójkąta i wziąć supremum po $x,y\in C$.
-Dla $\varepsilon>0$ wybieramy $m$ z
+Dla $x,y\in C$ rozkładamy $f(x)-f(y)$ na $f_m(x)-f_m(y)$
+oraz dwie różnice między $f$ i $f_m$, stosujemy
+nierówność trójkąta i bierzemy supremum po $x,y\in C$.
+Dla $\varepsilon>0$ wybieramy $m\in\N_+$ z
 $2|Q|\|f-f_m\|_\infty<\varepsilon/2$, a następnie
-podział o różnicy sum dla $f_m$ mniejszej
+podział $P\in\mathcal P(Q)$ o różnicy sum dla $f_m$ mniejszej
 od $\varepsilon/2$. Sumując oszacowania oscylacji
 pomnożone przez objętości komórek, otrzymujemy
 kryterium Darboux dla $f$. Liniowość i oszacowanie
 $|I_Q(f)|\le |Q|\|f\|_\infty$ wynikają z twierdzenia
-\ref{ma2:thm:riemann-box-algebra}. Równość normy
-otrzymujemy na funkcji stałej $1$, gdyż
-$\|1\|_\infty=1$ oraz $I_Q(1)=|Q|$.
+\ref{ma2:thm:riemann-box-algebra}. Norma operatorowa wynosi
+$\|I_Q\|=\sup\{|I_Q(h)|:h\in\mathcal R(Q),\ \|h\|_\infty\le1\}$.
+Oszacowanie daje $\|I_Q\|\le|Q|$, a nierówność przeciwną
+otrzymujemy dla funkcji stałej $\mathbf 1_Q:Q\to\R$ o wartości $1$,
+gdyż $\|\mathbf 1_Q\|_\infty=1$ oraz $I_Q(\mathbf 1_Q)=|Q|$.
 Z udowodnionej domkniętości i zupełności
-$B(Q,\R)$ wynika, że $\mathcal R(Q)$
-jest przestrzenią Banacha.
+$B(Q,\R)$ wynika, że $\mathcal R(Q)$ jest przestrzenią Banacha.
 Ponadto
 \[
  |I_Q(f_m)-I_Q(f)|\le|Q|\,\|f_m-f\|_\infty\to0.
