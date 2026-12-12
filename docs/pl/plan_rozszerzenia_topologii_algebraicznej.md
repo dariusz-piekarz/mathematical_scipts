@@ -1312,3 +1312,7 @@ Właściciel AT, kontynuacja 7ef1dbf, gałąź [repair/at-21-dk01-2026-12-12](ht
 ### AT-22 — aktywny przydział DK-01 (13.12.2026)
 
 Właściciel AT, kontynuacja przydziału 7ef1dbf wyłącznie AT-22, gałąź repair/at-22-dk01-2026-12-13, baza 0a449885fc2e6e17c3fce51f5d38742aab9031b2. Blob wejściowy 14986c49843663792c43813c09a119144b354e4e; historyczne E3/DG-01 na tym blobie. AT-21 przekazany centralnie w #31, bez zmian jego kandydata. Następnie sekcje 1–2: lokalne porównanie indeksów i dowód przez Lefschetza; po poprawce jeden lokalny odczyt, bez ponawiania 2+1.
+
+### AT-22 — DK-01 sekcje 1–2 (13.12.2026)
+
+Właściciel AT, przydział 7ef1dbf. Blob 14986c49843663792c43813c09a119144b354e4e -> b14be4a734a2635f610bc893d7390506c99da87b, commit 4adcc9432a61374a7b07454e691818b87075fb9f. 24 grupy korekt i 6 końcowych doprecyzowań. R3/S3 lokalnie PASS dla wprowadzenia, lematu porównania indeksów i wniosku Poincarégo–Hopfa przez Lefschetza z dowodami. Cztery zależności sprawdzone źródłowo; sekcje 3–5 znakowo niezmienione, 15 etykiet i środowiska zachowane. Pokrycie 273/956 wierszy, 2/5 sekcji, 2/6 dowodów, 0/9 przykładów. [Raport](../../audits/algebraic_topology/2026-12-13-AT-22-DK01-sections-01-02.md). Historyczne E3/DG-01 zachowane. CI/PDF, resolver, archiwa i walidatory wykonawcze otwarte. Globalny lokalny DK-01 AT 22/37; bez zmian kandydata #31. Następnie AT-22 sekcja 3 — pole skierowane na zewnątrz i Poincaré–Hopf z brzegiem.
