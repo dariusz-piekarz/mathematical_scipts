@@ -218,3 +218,8 @@ AP — [uzgodnienie czterech rejestrów po korekcie AP-05](../../audits/commutat
 
 
 AP — [formalny odbiór lokalny AP-01–06, partia 15](../../audits/commutative_algebra/2026-12-12-AP-01-06-formal-local-acceptance-15.md): E3/DG-01 6/6 na zgodnych wejściach, 22 przykłady (AP-06 0/0), R/CI/PDF 6/6, 244 ścieżki porównane z edfdf605 bez zmian; CI 49019107091 PASS, 59/59 testów, 28/28 migracji, 33/33 wystąpień, 0 blokad. Poprawka przypinania bazy RTPC/FSG 65f7c1b8403f9fd3348e89e79fc6f9e95ef7a779; jej wykonawczy odbiór i scalenie #25 nadal otwarte. Nie ponawiano odbiorów matematycznych.
+
+AP — AP-01–06 scalone PR #25, commit 34dd8362e34f5409139372cb65a659d872aee24f, zadanie #24 zamknięte. 6/6 blobów AP po scaleniu zgodne z odbiorem formalnym; RTPC/FSG 49019776629 PASS. Nie otwierać ponownie odbiorów AP-01–06.
+
+### AP-07 — przydział roboczy po integracji AP-01–06
+AP-owner: wyłącznie nieaktywny szkic `drafts/pl/commutative_algebra/07-calkowitosc-i-rozszerzenia-idealow-pierwszych.tex`, zakres istniejącej migracji z AA-24 według projektu v2; bez edycji aktywnych AA/ALG/AP-01–06 i bez nowych przykładów. Aktualny AA-24 blob 49e3e0dcebe71906fce364886758af8818248e56 względem dbdd0982e9f48fe6bb11ab5f34a2d2bb7baf9320 różni się wyłącznie odsyłaczem w w.310 do AP-02::aa:tw:prime-local-correspondence (cel potwierdzony w blobie 8e3db6109456cea2e30f50360be24672cff09d8e). Zachować 18 etykiet AP-07, 8 bloków proof i 7 historycznych przykładów; 5 etykiet AA-24 pozostaje dla AP-09. Najpierw wydzielenie szkicu, następnie porównanie ALG-01/03/04/15 i mapowanie etykiet oraz zależności; brak upoważnienia do zmiany źródeł właścicieli i brak nowego formalnego odbioru.
