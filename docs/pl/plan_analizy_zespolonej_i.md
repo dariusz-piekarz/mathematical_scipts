@@ -1482,3 +1482,8 @@ CI 49038164734 success na 3be7ec738e2478e07cdb15a56c275569baa41f5c, 28/28 zestaw
 
 ### 13.12.2026 — AZ I, świeży kandydat centralny
 Przypięta baza ITER6 b47b42a8b0c355ce1f4ae0807078955d5bfbac81, lokalny zakres 4464cf9cc1fad2c7545b73e0989e438f362168c0. 28/28 aktywnych rozdziałów i bloby bez zmian; 534 ścieżki zakresu, 3 identyczne w bazie, 0 kolizji. Katalog i cztery rejestry rozszerzone wyłącznie o AZ I bez awansowania formalnych statusów. Minimalne mapowania AZ1 w aktualnym parserze/generatorze/testach; 21 proponowanych aliasów migracji AM2-12→AZ1-03 z dowodem historycznym, do produkcyjnej kontroli. Wyzwalacz PR dedykowanego CI. Gałąź az1-central-candidate-2026-12-13, raport audits/complex_analysis_i/2026-12-13-AZ1-central-candidate-01.md. Nie scalano starej gałęzi i nie zmieniono ITER6. Następnie centralny PR, odbiór rzeczywistych bramek i uzgodnienie formalnych rejestrów bez ponawiania matematyki.
+
+
+### 13.12.2026 — AZ I, centralny odbiór techniczny, partia 2
+
+PR #30: dedykowany CI 49039583884 PASS, 364/364 stron PDF zgodnych z poprzednim odbiorem, resolver produkcyjny PASS; sześć REVIEW, pięć akceptacji kontekstowych, jedno dopisanie obszaru całkowania AZ1-24. R/CI/PDF 27/28 niezmienionych źródeł z dowodami w kanonicznym rejestrze, AZ1-24 stale do odświeżenia technicznego, bloby uzgodnione. Raport audits/complex_analysis_i/2026-12-13-AZ1-central-candidate-02.md. Następnie odebrać aktualne bramki i PDF AZ1-24; formalizacja M/E/DK-01 na istniejących raportach, importerzy, manifest, historia archiwalna i scalenie. Bez ponawiania matematyki.
