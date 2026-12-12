@@ -1380,3 +1380,7 @@ Dopisano pojemność wewnętrzną zbiorów borelowskich, monotoniczność, zbior
 ### 12.12.2026 — AZ1-24, audyt naprawczy sekcji 3
 
 6/6 dowodów, 7/7 jednostek numerowanych i tekst ciągły odczytane. 22 lokalnych grup poprawek R3/S3/DG: przedłużenia i ograniczenia miar, konteksty, wariacja, pełne przejście średnich pod całkę, kontrola przy nośniku, równość μ-prawie wszędzie. Blob d3832d52a6b42979166c6660764064dfc6648b8d, 1644 wierszy, 30 atlasref (19 celów), 23 lokalnych ref, statyka PASS. Sekcje 1–2 bajtowo bez zmian. Raport audits/complex_analysis_i/2026-12-12-AZ1-24-section-03-repair.md. Stabilizacja i formalne odbiory otwarte, bez aktywacji, CI/PDF i zmian ITER6. Następnie sekcja 4 — zbiory polarne i pojemność zero.
+
+### 12.12.2026 — AZ1-24, nieaktywny szkic sekcji 4
+
+Dopisano lokalną polarność, zbiory singularne potencjałów, sumowanie miar, lokalne świadki potencjałowe, przeliczalne sumy polarne, konstrukcję potencjału dla zwartego zbioru pojemności zero przez obcięte energie i równoważność dla zbiorów zwartych oraz przeliczalnych sum zwartych. Wyjątek Frostmana polarny. 1 definicja, 2 lematy, 4 twierdzenia, 6 dowodów. Blob 794adbcb45538d87f9ffee5db3f21dca01996fb8, 2113 wierszy, 37 atlasref (23 celów), 37 lokalnych ref, statyka PASS. Sekcje 1–3 treściowo niezmienione. Raport audits/complex_analysis_i/2026-12-12-AZ1-24-section-04-draft.md. Bez przykładów, aktywacji, CI/PDF i zmian ITER6. Następnie audyt naprawczy sekcji 4, później średnica transfinitywna.
