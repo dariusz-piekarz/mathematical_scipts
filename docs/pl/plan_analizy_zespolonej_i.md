@@ -1376,3 +1376,7 @@ Tytuł: „Zespolony jednowymiarowy operator ∂̄”, w zakładce PDF „Zespol
 ### 12.12.2026 — AZ1-24, nieaktywny szkic sekcji 3
 
 Dopisano pojemność wewnętrzną zbiorów borelowskich, monotoniczność, zbiory pojemności zero i miary skończonej energii, charakterystykę wariacyjną równowagi, zasadę maksimum potencjału względem nośnika i twierdzenie Frostmana w znaku P z AZ1-22. 1 definicja, 2 lematy, 4 twierdzenia, 6 dowodów. Blob 3b8cca4292cfad5c5e8c8c87bce63212bb70eebf, 1526 wierszy, 25 atlasref (17 celów), 21 lokalnych ref, statyka PASS. Sekcje 1–2 treściowo bez zmian. Raport audits/complex_analysis_i/2026-12-12-AZ1-24-section-03-draft.md. Bez przykładów, aktywacji, CI/PDF i zmian ITER6. Następnie audyt naprawczy sekcji 3, potem zbiory polarne.
+
+### 12.12.2026 — AZ1-24, audyt naprawczy sekcji 3
+
+6/6 dowodów, 7/7 jednostek numerowanych i tekst ciągły odczytane. 22 lokalnych grup poprawek R3/S3/DG: przedłużenia i ograniczenia miar, konteksty, wariacja, pełne przejście średnich pod całkę, kontrola przy nośniku, równość μ-prawie wszędzie. Blob d3832d52a6b42979166c6660764064dfc6648b8d, 1644 wierszy, 30 atlasref (19 celów), 23 lokalnych ref, statyka PASS. Sekcje 1–2 bajtowo bez zmian. Raport audits/complex_analysis_i/2026-12-12-AZ1-24-section-03-repair.md. Stabilizacja i formalne odbiory otwarte, bez aktywacji, CI/PDF i zmian ITER6. Następnie sekcja 4 — zbiory polarne i pojemność zero.
