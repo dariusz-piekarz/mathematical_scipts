@@ -47,3 +47,19 @@ go do projektu ani nie przypisano mu wyniku kompilacji.
 Zweryfikowano też, że defekt raportowania `draft` z issue #12 został już
 naprawiony w przodku bieżącego HEAD i ma historyczny techniczny odbiór;
 nie wprowadzono duplikującej poprawki.
+
+## Decyzja o kolejności rozwoju Lean, 12.12.2026
+
+Problem: użytkownik nie ma osoby mogącej wykonać wymagany niezależny odbiór;
+dotychczasowe zakazy przejścia do kolejnych partii zatrzymywały także
+rozwój szkiców. Na jego jawną decyzję zmieniono plan Atlasu i plan Lean:
+po wymaganych kontrolach technicznych można kontynuować nowe partie jako
+`draft`/`needs_review`, z osobnym commitem i pushem za ukończony punkt.
+Dopiski w pakietach odbiorowych LST-02 i L1.4.3 wyjaśniają pierwszeństwo
+nowej reguły bez przepisywania historycznych dowodów. Formalne statusy,
+certyfikacja i uprawnienia do uruchamiania modelu pozostają nieprzyznane;
+otwarte defekty, brak CI i cudze aktywne przydziały nadal wymagają
+rozliczenia. Nie zmieniono kodu, manifestu, źródeł `.lean` ani `.tex`.
+Sprawdzenie tej partii: porównanie aktualnych blobów przed zapisem oraz
+`git diff --check`; nie uruchamiano kompilacji, ponieważ nie zmieniono jej
+wejść.
