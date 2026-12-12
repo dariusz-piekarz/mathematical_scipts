@@ -1147,3 +1147,8 @@ Odczyt sekcji 3–4 (9 dowodów, 2 definicje i tekst ciągły); 21 grup korekt. 
 ### 12.12.2026 — AZ1-21, audyt naprawczy 3/3
 
 Domknięto odczyt naprawczy sekcji 5: trzy jednostki z dowodami i tekst ciągły, 19 grup korekt. Zastąpiono powtórzony rachunek laplasjanu złożenia dowodem przez jawne zastosowanie AZ1-19::az1:prop:harmonic-holomorphic-composition, z zachowaniem etykiety lokalnej. Łącznie 5/5 sekcji, 22/22 środowisk proof, 56 grup korekt. Sekcje 1–4 i wszystkie etykiety zachowane. Raport audits/complex_analysis_i/2026-12-12-AZ1-21-R3-S3-part-3.md. Bez formalnego awansu, CI/PDF i aktywacji. Następnie pierwsza czysta stabilizacja po poprawkach, z kontrolą R3/S3, zależności i archiwów; druga i sceptyczny odbiór odrębnie.
+
+
+### 12.12.2026 — AZ1-21, stabilizacja 1, partia 1
+
+Odczyt sekcji 1–2, 10/22 dowodów. 10 korekt S3/uzasadnień; 8 dowodów bez lokalnych zmian, 2 i zmieniony kontekst do rewalidacji. Nie zaliczono całej partii jako czystej stabilizacji. Raport audits/complex_analysis_i/2026-12-12-AZ1-21-stabilization-1-part-1.md. Sekcje 3–5 bez zmian, etykiety zachowane. Następnie lokalny czysty odczyt zmienionych jednostek i styków, następnie sekcje 3–4. Bez formalnego awansu.
