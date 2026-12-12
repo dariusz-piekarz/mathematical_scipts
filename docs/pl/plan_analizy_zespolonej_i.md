@@ -1384,3 +1384,7 @@ Dopisano pojemność wewnętrzną zbiorów borelowskich, monotoniczność, zbior
 ### 12.12.2026 — AZ1-24, nieaktywny szkic sekcji 4
 
 Dopisano lokalną polarność, zbiory singularne potencjałów, sumowanie miar, lokalne świadki potencjałowe, przeliczalne sumy polarne, konstrukcję potencjału dla zwartego zbioru pojemności zero przez obcięte energie i równoważność dla zbiorów zwartych oraz przeliczalnych sum zwartych. Wyjątek Frostmana polarny. 1 definicja, 2 lematy, 4 twierdzenia, 6 dowodów. Blob 794adbcb45538d87f9ffee5db3f21dca01996fb8, 2113 wierszy, 37 atlasref (23 celów), 37 lokalnych ref, statyka PASS. Sekcje 1–3 treściowo niezmienione. Raport audits/complex_analysis_i/2026-12-12-AZ1-24-section-04-draft.md. Bez przykładów, aktywacji, CI/PDF i zmian ITER6. Następnie audyt naprawczy sekcji 4, później średnica transfinitywna.
+
+### 12.12.2026 — AZ1-24, audyt naprawczy sekcji 4
+
+6/6 dowodów, 7/7 jednostek numerowanych i tekst ciągły odczytane. 27 lokalnych grup poprawek R3/S3/DG: ograniczenie funkcji subharmonicznej, przedłużenia i sumowanie miar, zależność lokalnego świadka od R, istnienie minimizera energii obciętej, wariacja z Diracem, konstrukcja miary i indeksy. Blob f7dc3556d4602bc556e653d9bd75de629fa72213, 2207 wierszy, 39 atlasref (23 celów), 41 lokalnych ref, statyka PASS. Sekcje 1–3 bajtowo bez zmian. Raport audits/complex_analysis_i/2026-12-12-AZ1-24-section-04-repair.md. Stabilizacja i formalne odbiory otwarte, bez aktywacji, CI/PDF i zmian ITER6. Następnie sekcja 5 — średnica transfinitywna i konfiguracje Fekete'a.
