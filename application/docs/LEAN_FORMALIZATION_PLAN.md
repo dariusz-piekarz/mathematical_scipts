@@ -7,6 +7,44 @@ i mapowanie `lem:lin-usuwanie-generatorow` z LA-01, blob TeX
 `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`. Wyniki i punkt wznowienia
 są w [dzienniku Atlasu](ATLAS_DEVELOPMENT_PROGRESS.md).
 
+### Zakres niezależnej recenzji L1.3
+
+Kandydat do recenzji to `92f1505553a077872b5a8e4d450320d6a2750441`.
+Manifest ma blob `3789af44b3fcc2e4c411f07f97c03f5ce0b63c27`.
+Kanoniczne pliki LaTeX dwóch rozdziałów z otwartymi mapowaniami:
+
+- LST-02 — `chapters/pl/logic_and_set_theory/02-kwantyfikatory-i-podstawowe-metody-dowodzenia.tex`,
+  blob `6a55f9ca1931744afceba197a0225dd74bc3fdf0`.
+- LA-01 — `chapters/pl/linear_algebra/01-przestrzenie-wektorowe.tex`,
+  blob `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`.
+
+Wszystkie poniższe pozycje mają stan `needs_review`. Pełne wykazy deklaracji
+dla każdego wiersza zawiera manifest. Pliki Lean znajdują się w `application/lean/src/`.
+
+| Rozdział | Etykieta i wiersz LaTeX | Plik Lean | Punkt kontroli |
+|---|---|---|---|
+| LST-02 | `thm:negation-quantifiers` (295) | `LST02_Quantifiers.lean` | Kierunki obu równoważności i logika klasyczna. |
+| LST-02 | `thm:same-quantifier-order` (382) | `LST02_Quantifiers.lean` | Zamiana kolejności kwantyfikatorów tego samego rodzaju. |
+| LST-02 | `thm:swap-mixed` (413) | `LST02_Quantifiers.lean` | Kierunek implikacji, osobne kontrprzykłady i puste dziedziny. |
+| LST-02 | `thm:unique-expansion-xli` (510) | `LST02_Quantifiers.lean` | Istnienie świadka i zakres warunku jednoznaczności. |
+| LA-01 | `lem:lin-aksjomaty-konsekwencje` (89) | `LA01_ScalarConsequences.lean` | Wnioski o zerze i minusie oraz implikacja z warunku zerowania. |
+| LA-01 | `thm:lin-kryterium-podprzestrzeni` (124) | `LA01_SubspaceCriterion.lean` | Trzy równoważne warunki, w tym obecność wektora zerowego. |
+| LA-01 | `thm:lin-przeciecie` (372) | `LA01_SubspaceFamilies.lean` | Przecięcie pustej rodziny daje całą przestrzeń. |
+| LA-01 | `thm:lin-unia-skierowana` (393) | `LA01_SubspaceFamilies.lean` | Niepusta rodzina, skierowanie i wariant łańcucha. |
+| LA-01 | `thm:lin-unia` (443) | `LA01_TwoSubspaces.lean` | Zawieranie w jednym z dwóch kierunków. |
+| LA-01 | `thm:lin-skonczona-unia-nieskonczone-cialo` (459) | `LA01_FiniteSubspaceUnion.lean` | Nieskończone ciało, właściwe podprzestrzenie i dodatnia liczba indeksów. |
+| LA-01 | `thm:lin-span-minimalny` (580) | `LA01_SpanMinimality.lean` | Oba wnioski o minimalności i przecięciu. |
+| LA-01 | `prop:lin-span-reguly` (611) | `LA01_SpanRules.lean` | Monotoniczność, ponowna rozpiętość i suma algebraiczna rozpiętości. |
+| LA-01 | `lem:lin-niezaleznosc-kryteria` (680) | `LA01_LinearIndependenceCriteria.lean` | Jednoznaczność skończenie wspartych współczynników i usunięcie indeksu przy powtórzeniach. |
+| LA-01 | `prop:lin-skonczony-charakter` (723) | `LA01_FiniteCharacter.lean` | Oba wnioski oraz dopuszczenie pustej podrodziny. |
+| LA-01 | `lem:lin-usuwanie-generatorow` (911) | `LA01_ExtractBasis.lean` | Iniekcja indeksów, niezależność i rozpinanie przez podrodzinę. |
+
+Przy odbiorze każdego mapowania porównać hipotezy, kwantyfikatory,
+definicje i konkluzje na wskazanym kandydacie. Wynik należy zapisać osobno
+dla każdej etykiety wraz z ewentualnymi rozbieżnościami. Pięć istniejących
+wpisów LST-01 ma w manifeście `approved` i własne notatki oraz skrót
+recenzowanego źródła. Powyższy wykaz służy do rozpoczęcia recenzji 15 pozostałych.
+
 ## Skończony charakter rozpinania i niezależności w pilotażu L1.3
 
 Przydział tej partii obejmuje `application/lean/src/LA01_FiniteCharacter.lean`

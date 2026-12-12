@@ -2,7 +2,8 @@
 
 ## LA-01 — usuwanie zbędnych generatorów
 
-Sprawdzenie wykonuje się w WSL Ubuntu 24.04 z Lean 4.26.0 i Mathlib
+Test manifestu wykonano w WSL Ubuntu 24.04 z wynikiem 19/19.
+Polecenie odtwarzające kompilację korzysta z Lean 4.26.0 i Mathlib
 `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`.
 
 ```sh
@@ -11,6 +12,10 @@ python3 -m unittest tests.test_lean_ci_audit -q
 cd /home/dariusz/atlas-lean-pilot
 ~/.elan/bin/lake env lean /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application/lean/src/LA01_ExtractBasis.lean
 ```
+
+Lokalną próbę kompilacji zakończono po otrzymaniu wyniku z GitHub Actions.
+Kompilacja i kontrola aksjomatów przeszły na przypiętym commicie.
+[Przebieg #49033771151](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49033771151)
 
 ## LA-01 — skończony charakter rozpinania i niezależności
 

@@ -8,9 +8,18 @@ Na bazie `054444fd3` dodano deklarację `la01_exists_basis_subfamily` w
 `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`, a blob Lean to
 `cb93e60ad884e76250567e11db66317f8558916c`.
 Manifest obejmuje 20 mapowań, w tym 5 z wpisanym `approved` i 15 ze statusem
-`needs_review`. Stan partii to `testing` do właściwego CI. Kolejny krok
-to przygotowanie pakietu źródeł i deklaracji do niezależnego audytu
-semantycznego pilotażu.
+`needs_review`. Test manifestu w WSL przeszedł 19/19. Lokalną próbę
+kompilacji przerwano po otrzymaniu wyników na opublikowanym SHA.
+Na `92f1505553a077872b5a8e4d450320d6a2750441` przeszedł
+[audyt Lean/Mathlib #49033771151](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49033771151).
+Kompilacja obejmuje deklaracje wszystkich 20 mapowań. Raport nowej deklaracji
+zawiera `propext`, `Classical.choice` i `Quot.sound`.
+[Pełny CI Atlasu #49033771203](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49033771203)
+zgłosił niepowodzenie testów czytnika i regresji Linux/Windows.
+Pełny odbiór aplikacji pozostaje otwarty w zakresie integracji Atlasu.
+Przydział tej partii zwolniono po kontroli technicznej Lean.
+Kolejny krok to niezależna ocena 15 mapowań na przypiętym kandydacie.
+[Wykaz do recenzji](LEAN_FORMALIZATION_PLAN.md#zakres-niezależnej-recenzji-l13)
 
 ## Lean L1.3 — skończony charakter rozpinania i niezależności, 12.12.2026
 
