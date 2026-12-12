@@ -1137,3 +1137,8 @@ Domknięto sekcję 5: usuwanie izolowanej osobliwości przy ograniczeniu z góry
 ### 12.12.2026 — AZ1-21, audyt naprawczy 1/3
 
 Odczyt sekcji 1–2: 10/22 dowodów, 2/5 sekcji, 14 grup jednostek R3/S3 z tekstem ciągłym. 16 grup korekt, bez zmiany tez i etykiet. Raport audits/complex_analysis_i/2026-12-12-AZ1-21-R3-S3-part-1.md. Sekcje 3–5 zachowane bez zmian; zidentyfikowano powtórzony wzór na laplasjan złożenia w sekcji 5 (właściciel AZ1-19), do rozliczenia w audycie tej sekcji. Bez czystej stabilizacji, aktywacji i formalnych awansów. Następnie audyt naprawczy sekcji 3–4 (9 dowodów); sekcja 5 osobno.
+
+
+### 12.12.2026 — AZ1-21, audyt naprawczy 2/3
+
+Odczyt sekcji 3–4 (9 dowodów, 2 definicje i tekst ciągły); 21 grup korekt. Łącznie 19/22 dowodów i 4/5 sekcji odczytanych naprawczo. Raport audits/complex_analysis_i/2026-12-12-AZ1-21-R3-S3-part-2.md. Etykiety zachowane; sekcje 1–2 i 5 bez zmian. Brak formalnego awansu i czystej stabilizacji. Następnie sekcja 5 (3 dowody, w tym powtórzenie wyniku AZ1-19), a następnie rewalidacja/stabilizacja.
