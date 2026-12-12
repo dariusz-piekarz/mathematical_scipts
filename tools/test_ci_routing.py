@@ -28,10 +28,17 @@ HISTORICAL_NAMES = ["paired-at-dg-cohomology-homology-audit","paired-at-dg-duali
 NAMES = ALG_NAMES + AT_NAMES + DT_NAMES + FA_NAMES + ME_NAMES + PDE_NAMES + GMT_NAMES + HA_NAMES + ALGEBRA_NAMES + MAIN_NAMES + ADDITIONAL_NAMES + HISTORICAL_NAMES
 
 
-def paths_for(source):
-    block = re.search(r"^  push:\n    branches:\n      - biblioteka-matematyczna-iteracja-6\n    paths:\n((?:      - '[^'\n]+'\n)+)", source, re.M)
+def paths_for(source, name=None):
+    # Only the explicitly known AT staging ref is allowed in addition to ITER6.
+    branches = "      - biblioteka-matematyczna-iteracja-6\n"
+    if name == "algebraic-topology-global-audit":
+        branches += "      - at-34-integration-staging\n"
+    block = re.search(
+        r"^  push:\n    branches:\n" + re.escape(branches)
+        + r"    paths:\n((?:      - '[^'\n]+'\n)+)", source, re.M
+    )
     if not block:
-        raise ValueError("Unexpected trigger structure; review contract")
+        raise ValueError(f"Unexpected trigger structure for {name}; review contract")
     return re.findall(r"^      - '([^']+)'$", block[1], re.M)
 
 
@@ -48,10 +55,19 @@ class RoutingTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.sources = {name: (WORKFLOWS / f"{name}.yml").read_text(encoding="utf-8") for name in NAMES}
-        cls.paths = {name: paths_for(source) for name, source in cls.sources.items()}
+        cls.paths = {name: paths_for(source, name) for name, source in cls.sources.items()}
 
     def routes(self, path):
         return {name for name, patterns in self.paths.items() if any(matches(p, path) for p in patterns)}
+
+    def test_explicit_at_staging_ref_contract(self):
+        name = "algebraic-topology-global-audit"
+        source = self.sources[name]
+        self.assertIn(".github/ci-requests/algebraic-topology-global-audit.json", paths_for(source, name))
+        with self.assertRaises(ValueError):
+            paths_for(source, "aa-tg-validation")
+        with self.assertRaises(ValueError):
+            paths_for(source.replace("at-34-integration-staging", "unexpected-ref"), name)
 
     def test_unique_marker(self):
         for name in NAMES:
@@ -174,6 +190,15 @@ class RoutingTests(unittest.TestCase):
             self.assertIn(f"'chapters/pl/{book}/**'", manifests)
             self.assertIn(f"'catalog/{book}_manifest.json'", manifests)
         self.assertIn("for book in AA TG TR LIE DA", manifests)
+        algebra_validation = (WORKFLOWS / "aa-tg-validation.yml").read_text(encoding="utf-8")
+        self.assertIn("for book in AA TG TR LIE DA AL", algebra_validation)
+        self.assertEqual(algebra_validation.count("for book in category_theory linear_algebra abstract_algebra"), 3)
+        self.assertIn("books/pl/category_theory.pdf", algebra_validation)
+        self.assertIn("books/pl/category_theory.log", algebra_validation)
+        self.assertIn("kpsewhich stmaryrd.sty", algebra_validation)
+        self.assertIn("kpsewhich mathrsfs.sty", algebra_validation)
+        self.assertIn("books/pl/linear_algebra.pdf", algebra_validation)
+        self.assertIn("books/pl/linear_algebra.log", algebra_validation)
 
     def test_main_books_scope_and_dependencies(self):
         owners = {
