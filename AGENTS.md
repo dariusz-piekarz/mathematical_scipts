@@ -105,6 +105,8 @@ Napraw wykryte problemy, ponów odpowiednie kontrole E3/DG-01 i stabilizację is
 
 ## 8. Terminologia
 
+- Globalnie **zwartość ciągowa**, **ciągowo zwarty** (z odpowiednią fleksją), nie „zwartość sekwencyjna” ani „sekwencyjnie zwarty”. Bramka CI obejmuje wszystkie polskojęzyczne źródła TeX; zachowuj stabilne identyfikatory.
+
 Stosuj szczegółowy standard terminologiczny i reguły CI, również w tytułach, podpisach, planach i audytach. Nie wykonuj ślepych zamian naruszających fleksję lub znaczenie.
 
 - A∪B: „suma zbiorów” lub „suma mnogościowa”, nie „unia”; odróżniaj od sumy algebraicznej U+W.

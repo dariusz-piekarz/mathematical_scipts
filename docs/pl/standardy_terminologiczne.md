@@ -69,6 +69,12 @@ Zasady przyjęte 21 listopada 2026 r. Obowiązują przy opracowywaniu **wszystki
 - Zasada globalna, obowiązująca we wszystkich polskojęzycznych skryptach, planach, podpisach i audytach. Zachowujemy stabilne etykiety LaTeX i angielskie identyfikatory.
 
 
+## Zwartość ciągowa
+
+- Globalnie w całej Bibliotece: *sequential compactness* to **zwartość ciągowa**, a *sequentially compact* to **ciągowo zwarty** (z odpowiednią fleksją). Nie stosujemy „zwartość sekwencyjna”, „sekwencyjnie zwarty” ani ich odmian.
+- Reguła obowiązuje we wszystkich polskojęzycznych skryptach, szkicach, nagłówkach, podpisach, planach i audytach. Zachowujemy stabilne etykiety LaTeX oraz odróżnienie zwartości od zwartości ciągowej w ogólnych przestrzeniach topologicznych.
+- Bramka CI `sequential-compactness-terminology.yml`: `python tools/check_sequential_compactness.py --self-test` oraz `python tools/check_sequential_compactness.py` (pełny skan źródeł TeX).
+
 ## Notacja miary Lebesgue'a
 
 - Zupełną miarę Lebesgue'a na $\mathbb R^n$ oznaczamy przez $\lambda_n$ (w szczególności $\lambda_1$ na prostej); indeks odpowiada przyjętemu symbolowi wymiaru, np. $\lambda_d$.
