@@ -28,3 +28,15 @@ semantyczny, 2+1 na niezmiennym commicie ani certyfikat aplikacji. Następny
 krok: CI dla opublikowanego SHA i niezależna recenzja zgodności czterech
 deklaracji z aktualnym źródłem, gdy będzie dostępna. Do tego czasu
 `certificate=false`; statusów `approved`/`stable` nie przyznano.
+
+## Kontrola CI po publikacji
+
+Na dokładnym commicie `6977f9b8794f5fd52215e2a619f617d7344da337`
+[Lean 4 — kernel and axiom audit #48979798251](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/48979798251)
+zakończył się `completed/success`. Zadanie `lean-pilot` potwierdziło checkout,
+przypięte wersje, kompilację wszystkich zarejestrowanych plików i audyt
+aksjomatów. To zamyka techniczną kontrolę tego szkicu na wskazanym SHA;
+nie jest niezależną recenzją zgodności z LaTeX. Osobny pełny CI aplikacji
+[#48979798246](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/48979798246)
+zakończył się `failure` w testach czytnika oraz regresjach Linux/Windows;
+nie przypisano mu PASS ani nie wykorzystano go jako dowodu Lean.

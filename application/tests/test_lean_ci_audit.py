@@ -129,25 +129,31 @@ class LeanAuditTests(unittest.TestCase):
 
 
 class LeanSourcePinTests(unittest.TestCase):
-    def test_la01_scalar_consequences_draft_matches_source_label(self):
+    def test_la01_drafts_match_source_labels(self):
         root = Path(__file__).resolve().parents[1] / "lean"
         repo = root.resolve().parents[1]
         registry = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
         candidates = [item for item in registry["items"]
                       if item["source_module"] == "LA-01"]
-        self.assertEqual(len(candidates), 1)
-        item = candidates[0]
+        self.assertEqual(
+            {item["id"]: item["source_label"] for item in candidates},
+            {
+                "la01-scalar-consequences": "lem:lin-aksjomaty-konsekwencje",
+                "la01-subspace-criterion": "thm:lin-kryterium-podprzestrzeni",
+            },
+        )
         canonical = "chapters/pl/linear_algebra/01-przestrzenie-wektorowe.tex"
         source = (repo / canonical).read_text(encoding="utf-8")
-        self.assertEqual(item["source_label"], "lem:lin-aksjomaty-konsekwencje")
-        self.assertEqual(source.count(r"\label{" + item["source_label"] + "}"), 1)
-        self.assertEqual(item["source_document_path"], canonical)
-        self.assertEqual(item["statement_status"], "needs_review")
-        self.assertNotIn("source_document_sha256", item)
         registered = registered_files(root / "manifest.json", root)
-        parsed = expected_theorems(root / item["lean_file"],
-                                   registered[item["lean_file"]])
-        self.assertEqual(set(parsed), set(item["lean_theorems"]))
+        for item in candidates:
+            with self.subTest(id=item["id"]):
+                self.assertEqual(source.count(r"\label{" + item["source_label"] + "}"), 1)
+                self.assertEqual(item["source_document_path"], canonical)
+                self.assertEqual(item["statement_status"], "needs_review")
+                self.assertNotIn("source_document_sha256", item)
+                parsed = expected_theorems(root / item["lean_file"],
+                                           registered[item["lean_file"]])
+                self.assertEqual(set(parsed), set(item["lean_theorems"]))
 
     def test_current_repo_approved_manifest_matches_canonical_tex(self):
         root = Path(__file__).resolve().parents[1] / "lean"

@@ -1156,3 +1156,7 @@ LIE-owner; kandydat 2efadd808a34847218d0088c5189a29456ae12dc; raport audits/lie_
 
 ### LIE — końcowe uzgodnienie rejestrów technicznych (12.12.2026)
 LIE-owner; raport audits/lie_algebras/2026-12-12-LIE-final-technical-registry.md. 27/27 CI/PDF PASS w rejestrze kanonicznym na aktualnych blobach kandydata, E3/DG-01 27/27 zachowane, aktualne dowody techniczne w M/E i inwentaryzacji; 188/188 E i 188/188 M map zależności zgodnych z Git. Historyczne bloby i dowody zachowane, ograniczenie selektora E3 wymaga uzgodnienia centralnego. Bez zmian TeX, ITER6 i cudzych wpisów. Następnie uzgodnienie z bieżącym ITER6 i centralne blokady przed integracją.
+
+
+### LIE — uzgodnienie bieżącego ITER6 po odbiorze końcowym (12.12.2026)
+LIE-owner; raport audits/lie_algebras/2026-12-12-LIE-current-base-reconciliation-04.md. 15 rozłącznych ścieżek ITER6 zachowane, 0 zmian w 48 ścieżkach aktualnych zależności M/E. CI/PDF LIE zachowane w zakresie odebranych wejść. Zmiana AM2-31 wymaga ponownego globalnego resolvera, nie kompilacji LIE. Integracja ITER6 i centralna bramka notacyjna otwarte.

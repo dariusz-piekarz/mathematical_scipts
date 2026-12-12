@@ -1,5 +1,19 @@
 # Lean Formalization — plan wdrożenia do Atlasu matematycznego
 
+## Punkt wznowienia L1.3 — LA-01, 12.12.2026
+
+Szkic konsekwencji aksjomatów na `6977f9b8794f5fd52215e2a619f617d7344da337`
+ma właściwy [CI Lean PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/48979798251).
+Szkic kryterium podprzestrzeni jest opisany w
+[raporcie lokalnym](LEAN_L13_LA01_SUBSPACE_DRAFT_2026-12-12.md): źródło LA-01
+blob `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`, lokalna kompilacja
+Lean i test manifestu PASS; [CI Lean/Mathlib #48996456225](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/48996456225)
+na `7a9304c665a017489c7af210a60254e26f099842` również PASS.
+Pełny CI aplikacji #48996456228 ma osobny FAIL. Oba mapowania pozostają
+`needs_review`, bez certyfikatu. Następny krok: niezależna recenzja
+semantyczna dokładnych tez i aktualnego źródła; defekty aplikacji rozliczyć
+w jej właściwym zakresie.
+
 **Aktualizacja zasad rozwoju 29.11.2026:** [kanoniczny plan Atlasu](ATLAS_DEVELOPMENT_ROADMAP.md) zastępuje wymóg 2+1 i obowiązkowych osobnych iteracji A/B dla kodu aplikacji. Jeden adekwatny CI i przegląd; dla bezpieczeństwa dodatkowa kontrola sceptyczna i negatywne testy. Dawne wpisy dziennika pozostają historyczne. Nie zmienia się audytu matematycznego, wymogów rzeczywistego Lean w odpowiednim zakresie, formalnego niezależnego odbioru ani blokad wykonania/certyfikacji.
 
 
