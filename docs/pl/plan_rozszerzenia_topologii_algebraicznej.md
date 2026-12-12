@@ -1106,3 +1106,7 @@ Właściciel AT. Blob 36c80e8f69493da51726347898e37675402c253b; pełne CI 489721
 ## AT — AT-17 DK-01: inwentaryzacja i początek diagnostyki (12.12.2026)
 
 Właściciel AT; chapters/pl/algebraic_topology/17-widma-i-uogolnione-teorie-kohomologii.tex, blob d473cdd6899b867b9b1708bb5544e8769bea19e6; 360 wierszy, 7 sekcji, 11 dowodów, 5 przykładów. Pierwszy odczyt sekcji 1: jawne typy i kwantyfikatory funktorów, stożek i odwzorowania w ciągu, rodziny punktowanych kompleksów, stopnie sfer i pusty bukiet. Bez zmian źródła i bez zaliczenia jednostek. Następnie naprawy R3/S3 sekcji 1 oraz jeden lokalny odczyt zmienionych jednostek.
+
+## AT — AT-17 DK-01, sekcja 1 (12.12.2026)
+
+Właściciel AT. Blob d473cdd6899b867b9b1708bb5544e8769bea19e6 -> 1942b3fae1c84b8f6faf3da7f4005433abadf545. Lokalnie odebrano kontekst i konstrukcję stożka, definicję zredukowanej uogólnionej teorii kohomologii, przejście do par CW i teorii niezredukowanej oraz twierdzenie o sferach i bukietach z dowodem. Pokrycie 145/460 wierszy przed sekcją 2, 1/7 sekcji, 1/11 dowodów, 0/5 przykładów. 28 etykiet zachowanych, trzy nowe odsyłacze zweryfikowane źródłowo, sekcje 2–7 niezmienione. Historyczne E3/DG-01 zachowane, rejestry z częściowym zakresem; aktualne CI/PDF, resolver i archiwa otwarte. Globalny lokalny DK-01 17/37. [Raport](../../audits/algebraic_topology/2026-12-12-AT-17-DK01-section-01.md). Rozpoczęto diagnostykę sekcji 2; następnie wstęp, zewnętrzny formalizm stabilnej kategorii i lemat o zwartości widma sferycznego.
