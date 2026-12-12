@@ -184,11 +184,24 @@ class ALG04Regressions(unittest.TestCase):
                             for i in range(2)))
         self.assertTrue(any(mul_b(basis[i]) != rhs(C, i)
                             for i in range(2)))
-        # The original mistake was (bI-C)e=0 with the same c_{ij}
-        # convention; this source assertion prevents its reintroduction.
+        # The canonical proof migrated to AP-07 and uses rows, not
+        # columns, to encode b*m_i. Preserve the orientation regression.
+        A = CT
+        self.assertTrue(all(mul_b(basis[i]) == rhs(A, i)
+                            for i in range(2)))
+        self.assertTrue(any(mul_b(basis[i]) != rhs(tuple(zip(*A)), i)
+                            for i in range(2)))
+        self.assertEqual(A[0][0]*A[1][1]-A[0][1]*A[1][0], -2)
         src = SRC.read_text(encoding="utf-8")
-        self.assertIn(r"(bI-C^{\mathsf T})e=0", src)
-        self.assertIn(r"\det(TI-C^{\mathsf T})=\det(TI-C)", src)
+        self.assertNotIn(r"\label{tw:integrality-module}", src)
+        self.assertIn(r"\atlasref{AP-07::aa:lem:integrality-determinant}", src)
+        ap07 = SRC.parents[1] / "commutative_algebra" / "07-calkowitosc-i-rozszerzenia-idealow-pierwszych.tex"
+        lemma = ap07.read_text(encoding="utf-8").split(
+            r"\label{aa:lem:integrality-determinant}", 1)[1].split(r"\end{proof}", 1)[0]
+        self.assertIn(r"bm_i=\sum_{j=1}^r a_{ij}m_j", lemma)
+        self.assertIn(r"C=(a_{ij})", lemma)
+        self.assertIn(r"(bI_r-C)\mathbf m=0", lemma)
+        self.assertIn(r"\det(TI_r-C)\in A[T]", lemma)
 
 
 
