@@ -1152,3 +1152,8 @@ Domknięto odczyt naprawczy sekcji 5: trzy jednostki z dowodami i tekst ciągły
 ### 12.12.2026 — AZ1-21, stabilizacja 1, partia 1
 
 Odczyt sekcji 1–2, 10/22 dowodów. 10 korekt S3/uzasadnień; 8 dowodów bez lokalnych zmian, 2 i zmieniony kontekst do rewalidacji. Nie zaliczono całej partii jako czystej stabilizacji. Raport audits/complex_analysis_i/2026-12-12-AZ1-21-stabilization-1-part-1.md. Sekcje 3–5 bez zmian, etykiety zachowane. Następnie lokalny czysty odczyt zmienionych jednostek i styków, następnie sekcje 3–4. Bez formalnego awansu.
+
+
+### 12.12.2026 — AZ1-21, stabilizacja 1, partia 2
+
+Lokalna rewalidacja 10 korekt z partii 1 zakończona; sekcje 1–2 niezmienione. Odczyt sekcji 3–4: 9 dowodów, 19 grup korekt, 3 dowody bez zmian lokalnych i 6 do rewalidacji wraz ze stykami definicji. Łącznie 19/22 dowodów odczytanych, 13/22 bez otwartych lokalnych poprawek. Raport audits/complex_analysis_i/2026-12-12-AZ1-21-stabilization-1-part-2.md. Następnie odczyt zmienionych jednostek sekcji 3–4 i pierwsza stabilizacja sekcji 5 (3 dowody). Bez formalnego awansu.
