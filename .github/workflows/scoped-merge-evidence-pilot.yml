@@ -20,6 +20,18 @@ jobs:
       - name: Export candidate context registry without modifying existing reviews
         run: |
           python tools/check_math_standards.py --root . --report math-standards.json --export-context-registry math-context-registry.json
+      - name: Record auditable legacy-to-context mapping
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          old = json.loads(Path("catalog/math_standards_reviews.json").read_text())
+          new = json.loads(Path("math-context-registry.json").read_text())
+          for k,v in sorted(new.items()):
+              if k not in old:
+                  print("MIGRATE", k, v["legacy_id"])
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -27,3 +39,40 @@ jobs:
           path: |
             math-standards.json
             math-context-registry.json
+  pinned-lie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build exact base and candidate indices (not global merge acceptance)
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=70914b8e474cbd01426a432754308f95d02699b0
+          CAND=23055a567916519529df5c93f0a03f9c29685ad2
+          git fetch --no-tags origin "$BASE" "$CAND"
+          git worktree add --detach "$RUNNER_TEMP/lie-base" "$BASE"
+          git worktree add --detach "$RUNNER_TEMP/lie-candidate" "$CAND"
+          test "$(git -C "$RUNNER_TEMP/lie-base" rev-parse HEAD)" = "$BASE"
+          test "$(git -C "$RUNNER_TEMP/lie-candidate" rev-parse HEAD)" = "$CAND"
+          for part in base candidate; do
+            root="$RUNNER_TEMP/lie-$part"
+            rc=0
+            python "$root/application/backend/latex_parser.py" index --source "$root/chapters/pl" --recursive --db "$RUNNER_TEMP/$part.db" --aliases "$root/application/config/ALIASY_PO_SCALENIACH.json" --report "$part-index.json" > "$part-index.log" || rc=$?
+            test "$rc" = 0 -o "$rc" = 2
+            test -s "$part-index.json"
+          done
+      - name: Evaluate scoped references and global regression delta on LIE
+        run: |
+          python tools/scoped_merge_gate.py --base-db "$RUNNER_TEMP/base.db" --candidate-db "$RUNNER_TEMP/candidate.db" --root "$RUNNER_TEMP/lie-candidate" --book lie_algebras --report lie-scope.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scoped-lie-pinned-evidence
+          path: |
+            *-index.json
+            lie-scope.json

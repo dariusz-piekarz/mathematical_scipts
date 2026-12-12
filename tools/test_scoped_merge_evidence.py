@@ -2,6 +2,7 @@ import unittest
 from collections import Counter
 from check_math_standards import context_scan, apply_approval, export_context_approvals
 from scoped_merge_gate import Snapshot, gate
+from ci_input_fingerprint import fingerprint
 
 def snap(refs=(),labels=(),changes=()):
     docs={d:('pl/'+d+'.tex', 'new' if d in changes else 'old')
@@ -83,6 +84,27 @@ class ContextEvidenceTests(unittest.TestCase):
     def test_no_fabricated_migration(self):
         f=self.finding(self.source)
         self.assertEqual(export_context_approvals([f],{}),{})
+
+class FingerprintTests(unittest.TestCase):
+    def setUp(self):
+        self.tree={'chapters/lie/a.tex':('100644','blob','a'),
+                   'chapters/at/b.tex':('100644','blob','b'),
+                   'tools/check.py':('100644','blob','c')}
+    def fp(self,tree,env='python3.13'):
+        return fingerprint(tree,[],['chapters/lie'],['tools/check.py'],env)['fingerprint']
+    def test_unrelated_tree_change_keeps_evidence(self):
+        self.assertEqual(self.fp(self.tree),self.fp({**self.tree,'chapters/at/b.tex':('100644','blob','new')}))
+    def test_source_change_invalidates(self):
+        self.assertNotEqual(self.fp(self.tree),self.fp({**self.tree,'chapters/lie/a.tex':('100644','blob','new')}))
+    def test_validator_change_invalidates(self):
+        self.assertNotEqual(self.fp(self.tree),self.fp({**self.tree,'tools/check.py':('100644','blob','new')}))
+    def test_environment_change_invalidates(self):
+        self.assertNotEqual(self.fp(self.tree),self.fp(self.tree,'python3.14'))
+    def test_missing_dependency_fails_closed(self):
+        with self.assertRaises(ValueError):
+            fingerprint(self.tree,['missing.tex'],[],['tools/check.py'],'python3.13')
+    def test_added_file_in_scope_invalidates(self):
+        self.assertNotEqual(self.fp(self.tree),self.fp({**self.tree,'chapters/lie/new.tex':('100644','blob','new')}))
 
 if __name__=='__main__':
     unittest.main()

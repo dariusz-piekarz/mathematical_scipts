@@ -28,7 +28,7 @@ o zależności lub brak artefaktu to stan otwarty, nie PASS.
 ## Trwałość decyzji leksykalnych
 
 Stare ID zawiera hash całego pliku. Zachowujemy je, a przy zatwierdzonej
-mig­racji zapisujemy równolegle wersjonowane ID kontekstu: ścieżka, reguła,
+migracji zapisujemy równolegle wersjonowane ID kontekstu: ścieżka, reguła,
 token, nagłówek, dokładny akapit i sąsiednie akapity oraz pozycja w akapicie.
 Nie przenosimy decyzji dla niejednoznacznych identycznych kontekstów.
 Zmiana kontekstu wymaga ponownego odczytu tylko danego zgłoszenia; ERROR
@@ -44,7 +44,8 @@ usuwania ich lub automatycznego zatwierdzania nierozstrzygniętych trafień.
 - tools/check_math_standards.py obsługuje trwałe ID i eksport propozycji
   migracji (--export-context-registry); zwykła globalna kontrola pozostaje
   rygorystyczna. Nie nadpisuje rejestru.
-- tools/test_scoped_merge_evidence.py: testy pozytywne i negatywne.
+- tools/ci_input_fingerprint.py: tożsamość jawnie zadeklarowanych wejść Git, wersji narzędzi i środowiska; zmiana niezwiązanej ścieżki nie zmienia wyniku. Nie dowodzi kompletności wejść ani PASS przebiegu.
+- tools/test_scoped_merge_evidence.py: testy pozytywne i negatywne. Pilot odtwarza też dwa rzeczywiste indeksy LIE na przypiętej bazie i kandydacie.
 - Kolejne wdrożenie: zweryfikować pełne indeksy na przypiętym LIE, rozliczyć
   zależności niejawne i kompilacyjne, zatwierdzić migrowany rejestr, rozdzielić
   workflow blokujący PR od globalnej kolejki, sprawdzić ochronę gałęzi oraz
