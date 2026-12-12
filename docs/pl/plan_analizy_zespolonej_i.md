@@ -1368,3 +1368,7 @@ Dopisano energię wzajemną, reprezentację logarytmicznego jądra przez jądra 
 ### 12.12.2026 — AZ1-12, korekta tytułu na polecenie użytkownika
 
 Tytuł: „Zespolony jednowymiarowy operator ∂̄”, w zakładce PDF „Zespolony jednowymiarowy operator d z kreską”. Aktywne źródło 0314ce1b83e8da637d03b5a1a3e156e997270e6b → d4158fe476e07f3252fc37b62875fd9324c8b03c, poza jednym wierszem tytułu treść bajtowo identyczna. Zachowano etykiety, ścieżkę, ID i pozycję 11, historyczne odbiory matematyczne, zaktualizowano plan i lokalne proponowane bloby rejestrów. Raport audits/complex_analysis_i/2026-12-12-AZ1-12-title-terminology.md. Odbiór techniczny nowego PDF oczekuje; bez ponawiania matematyki, bez zmian historycznego szkicu, centralnych rejestrów i ITER6. AZ1-24 pozostaje na etapie audytu naprawczego sekcji 2.
+
+### 12.12.2026 — AZ1-24, audyt naprawczy sekcji 2
+
+5/5 dowodów, 7/7 jednostek numerowanych, dowód niezależności energii różnicy i tekst ciągły odczytane; 21 lokalnych grup poprawek. Blob 08293f99155a61821a91f37661707d3e850aef8a, 995 wierszy, 17 atlasref (12 celów), 12 lokalnych ref, statyka PASS. Sekcja 1 bajtowo bez zmian. Raport audits/complex_analysis_i/2026-12-12-AZ1-24-section-02-repair.md. Stabilizacja i formalne odbiory otwarte, bez aktywacji i zmian ITER6. CI zmiany tytułu AZ1-12 49021232707 success, PDF jeszcze do odbioru. Następnie sekcja 3 — zbiory o pojemności zero, wariacja energii i Frostman.
