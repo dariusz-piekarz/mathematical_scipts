@@ -2,7 +2,7 @@
 
 ## LA-01 — skończony charakter rozpinania i niezależności
 
-Sprawdzenie wykonuje się w WSL Ubuntu 24.04 z Lean 4.26.0 i Mathlib
+Poniższe polecenia wykonano w WSL Ubuntu 24.04 z Lean 4.26.0 i Mathlib
 `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`.
 
 ```sh
@@ -11,6 +11,10 @@ python3 -m unittest tests.test_lean_ci_audit -q
 cd /home/dariusz/atlas-lean-pilot
 ~/.elan/bin/lake env lean /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application/lean/src/LA01_FiniteCharacter.lean
 ```
+
+Wyniki to 19/19 testów i kod wyjścia 0 dla kompilacji Lean. Dla obu deklaracji raport
+zawiera `propext`, `Classical.choice` i `Quot.sound`.
+Przypięty audyt również przeszedł. [Przebieg #49031707127](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49031707127)
 
 ## LA-01 — kryteria niezależności liniowej
 

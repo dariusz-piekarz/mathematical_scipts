@@ -9,8 +9,15 @@ i `la01_linearIndependent_iff_finite_subfamilies` w
 `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`, a blob Lean to
 `7e7a8afefb97d81b8131db5159201f3fac1647cf`.
 Manifest obejmuje 19 mapowań, w tym 5 z wpisanym `approved` i 14 ze statusem
-`needs_review`. Stan partii to `testing` do właściwego CI. Następna planowana
-partia obejmuje `lem:lin-usuwanie-generatorow`.
+`needs_review`. Test manifestu przeszedł 19/19. Obie deklaracje skompilowały
+się lokalnie i wykazały `propext`, `Classical.choice` i `Quot.sound`.
+Na `78429be50635d2cf6dd5be33035834c60d50fc26` przeszedł
+[audyt Lean/Mathlib #49031707127](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49031707127).
+[Pełny CI Atlasu #49031707067](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49031707067)
+zgłosił niepowodzenie testów czytnika i regresji Linux/Windows.
+Pełny odbiór aplikacji pozostaje otwarty w zakresie integracji Atlasu.
+Przydział tej partii zwolniono po kontroli technicznej Lean. Mapowanie czeka na
+niezależną ocenę semantyczną. Następna partia obejmuje `lem:lin-usuwanie-generatorow`.
 
 ## Lean L1.3 — kryteria niezależności liniowej, 12.12.2026
 
