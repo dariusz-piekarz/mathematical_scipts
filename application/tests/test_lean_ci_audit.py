@@ -143,6 +143,7 @@ class LeanSourcePinTests(unittest.TestCase):
                 "la01-subspace-intersection": "thm:lin-przeciecie",
                 "la01-subspace-directed-union": "thm:lin-unia-skierowana",
                 "la01-two-subspaces-union": "thm:lin-unia",
+                "la01-finite-proper-subspace-union": "thm:lin-skonczona-unia-nieskonczone-cialo",
             },
         )
         canonical = "chapters/pl/linear_algebra/01-przestrzenie-wektorowe.tex"

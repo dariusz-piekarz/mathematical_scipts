@@ -1,5 +1,20 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## LA-01 — skończona rodzina właściwych podprzestrzeni
+
+Dodano formalizację istniejącego twierdzenia
+`thm:lin-skonczona-unia-nieskonczone-cialo`. Indeks `Fin (n + 1)`
+realizuje warunek dodatniej liczby podprzestrzeni. `Infinite K` oznacza
+nieskończoność ciała, a `U i ≠ ⊤` właściwość każdej podprzestrzeni.
+Twierdzenie z Mathlib dostarcza wektor poza całą rodziną. Z równości sumy
+zbiorów z `Set.univ` wynikałaby przynależność tego wektora do co najmniej
+jednej podprzestrzeni. Dowód wykorzystuje istniejącą formalizację Mathlib,
+a zgodność sformułowania z LaTeX pozostaje przedmiotem recenzji.
+
+Nowy wpis manifestu ma status `needs_review`. Istniejący test obejmuje
+etykietę źródłową i kompletność wykazu deklaracji. Polecenia sprawdzenia
+są w `manual.md`.
+
 ## LA-01 — kryterium dla dwóch podprzestrzeni
 
 Dodano formalizację istniejącego twierdzenia `thm:lin-unia`. Istnienie
