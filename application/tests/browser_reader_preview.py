@@ -56,15 +56,17 @@ with sync_playwright() as pw:
         host.frame_locator('iframe').locator('#plot[data-ready=true]').wait_for(timeout=60000)
         host.locator('button').click()
     print('AM2-28 indexed reader: both static and interactive figures OK', flush=True)
-    page.evaluate("() => openModule('AM2-29')")
+    # AM2-29 has a second figure near the end of its full source.
+    # Request the full indexed route directly, as for DA-03/04 above,
+    # instead of racing the asynchronous visibility of the preview button.
+    page.evaluate("() => openModule('AM2-29', true)")
     am29 = page.locator('#simplified')
     am29.locator('h2').filter(has_text="Całka Lebesgue").wait_for(timeout=60000)
-    # A figure near the end of this chapter may be outside the default preview.
-    show_full = page.locator('#showFull')
-    if show_full.is_visible():
-        show_full.click()
-        show_full.wait_for(state='hidden', timeout=60000)
-    am29.locator('.atlas-tikz-preview').first.wait_for(timeout=60000)
+    page.wait_for_function("""() => {
+        const reader = document.querySelector('#simplified');
+        return reader.querySelectorAll('.atlas-tikz-preview').length === 2
+            && reader.querySelectorAll('.atlas-plot-host').length === 2;
+    }""", timeout=60000)
     assert am29.locator('.atlas-tikz-preview').count() == 2, 'AM2-29 static figures'
     page.wait_for_function("""() => {
         const images = [...document.querySelectorAll('#simplified .atlas-tikz-preview img')];
