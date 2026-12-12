@@ -1,5 +1,19 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## LA-01 — kryteria niezależności liniowej
+
+Sformalizowano dwa kryteria z `lem:lin-niezaleznosc-kryteria`. Pierwszy dowód
+łączy iniektywność odwzorowania kombinacji liniowej z istnieniem i
+jednoznacznością współczynników typu `Finsupp I K` dla każdego wektora
+w rozpiętości. Drugi stosuje twierdzenie Mathlib do obrazu zbioru indeksów
+po usunięciu jednego indeksu. Zachowuje to sens także dla rodzin z
+powtórzeniami, gdzie usunięcie indeksu różni się od usunięcia wartości.
+Obie deklaracje dopuszczają pustą rodzinę.
+
+Manifest wiąże jedną etykietę LaTeX z dwiema deklaracjami w stanie
+`needs_review`. Istniejący test sprawdza etykietę oraz wykaz deklaracji.
+Polecenia kompilacji i testu zapisano w `manual.md`.
+
 ## LA-01 — reguły rozpiętości
 
 Dodano formalizację istniejącego stwierdzenia `prop:lin-span-reguly`.

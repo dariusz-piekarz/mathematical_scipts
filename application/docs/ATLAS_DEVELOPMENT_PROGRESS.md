@@ -1,5 +1,18 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — kryteria niezależności liniowej, 12.12.2026
+
+Na bazie `d8c2daa7c` dodano deklaracje
+`la01_linearIndependent_iff_unique_coefficients` i
+`la01_linearIndependent_iff_notMem_span_others` w
+`application/lean/src/LA01_LinearIndependenceCriteria.lean`.
+Mapowanie dotyczy `lem:lin-niezaleznosc-kryteria` z LA-01. Blob TeX to
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`, a blob Lean to
+`5cf0e137ef6a08e4c853866d2f70d9068dbe648f`.
+Manifest obejmuje 18 mapowań, w tym 5 z wpisanym `approved` i 13 ze statusem
+`needs_review`. Stan partii to `testing` do właściwego CI. Następna planowana
+partia obejmuje `prop:lin-skonczony-charakter`.
+
 ## Lean L1.3 — reguły rozpiętości, 12.12.2026
 
 Na bazie `cc2282a72` dodano deklaracje `la01_span_mono`,

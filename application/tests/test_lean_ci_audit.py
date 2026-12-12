@@ -146,6 +146,7 @@ class LeanSourcePinTests(unittest.TestCase):
                 "la01-finite-proper-subspace-union": "thm:lin-skonczona-unia-nieskonczone-cialo",
                 "la01-span-minimality": "thm:lin-span-minimalny",
                 "la01-span-rules": "prop:lin-span-reguly",
+                "la01-linear-independence-criteria": "lem:lin-niezaleznosc-kryteria",
             },
         )
         canonical = "chapters/pl/linear_algebra/01-przestrzenie-wektorowe.tex"
