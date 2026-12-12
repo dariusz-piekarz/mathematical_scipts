@@ -3,7 +3,9 @@ from collections import Counter
 from check_math_standards import context_scan, apply_approval, export_context_approvals
 from scoped_merge_gate import Snapshot, gate
 from ci_input_fingerprint import fingerprint
-from ci_scope_router import route, terminology
+from ci_scope_router import route, terminology, catalog_scope, require_index_coverage
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 def snap(refs=(),labels=(),changes=()):
     docs={d:('pl/'+d+'.tex', 'new' if d in changes else 'old')
@@ -144,6 +146,53 @@ class RoutingTests(unittest.TestCase):
     def test_shared_change_does_not_exempt_old_findings(self):
         f={'id':'a','context_id':'ctx','status':'REVIEW','path':'AT.tex'}
         self.assertFalse(terminology([f],[f],set(),True)['passed'])
+
+class ActualScopeTests(unittest.TestCase):
+    def cat(self):
+        names=('lie_algebras','functional_analysis','linear_algebra','category_theory',
+               'abstract_algebra','representation_theory','galois_theory','differential_algebra')
+        books={n:{'id':n,'language':'pl','entrypoint':f'books/pl/{n}.tex',
+                  'chapters':[f'chapters/pl/{n}/01.tex']} for n in names}
+        return {'schema_version':1,'books':list(books.values())},books
+    def test_lie_manifest_draft_and_preamble_are_not_rtpc(self):
+        c=self.cat()
+        paths={'catalog/lie_algebras_manifest.json','drafts/pl/lie_algebras/24.tex',
+               'application/config/preambles/LIE.tex','tools/test_ci_routing.py'}
+        r=route(c,c,paths)
+        self.assertEqual(r['books'],['lie_algebras'])
+        self.assertFalse(r['rtpc_required'])
+    def test_algebra_workflow_routes_actual_books(self):
+        c=self.cat()
+        r=route(c,c,{'.github/workflows/aa-tg-validation.yml'})
+        self.assertIn('lie_algebras',r['books'])
+        self.assertIn('linear_algebra',r['books'])
+        self.assertFalse(r['rtpc_required'])
+    def test_rtpc_preamble_is_not_exempt(self):
+        c=self.cat()
+        self.assertTrue(route(c,c,{'application/config/preambles/FA.tex'})['rtpc_required'])
+    def test_catalog_reorder_is_shared(self):
+        c=self.cat()
+        books=dict(reversed(list(c[1].items())))
+        d={'schema_version':1,'books':list(books.values())},books
+        self.assertTrue(route(c,d,{'catalog/books.json'})['full'])
+    def test_supplements_are_not_required_index_documents(self):
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            ch='chapters/pl/me/01.tex'
+            sup='chapters/pl/me/supplements/index.tex'
+            for path in (ch,sup):
+                p=root/path
+                p.parent.mkdir(parents=True,exist_ok=True)
+                p.write_text('fixture')
+            books={'me':{'chapters':[ch],'supplements':[sup]}}
+            chapters,supplements=catalog_scope(books,{'me'},root)
+            require_index_coverage(chapters,{ch})
+            self.assertEqual(supplements,{sup})
+            with self.assertRaises(ValueError):
+                require_index_coverage(chapters,set())
+            (root/sup).unlink()
+            with self.assertRaises(ValueError):
+                catalog_scope(books,{'me'},root)
 
 if __name__=='__main__':
     unittest.main()

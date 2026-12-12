@@ -52,7 +52,14 @@ jobs:
           set -euo pipefail
           dbargs=()
           if python -c 'import json,sys; sys.exit(not json.load(open("scope-route.json"))["reference_required"])'; then
+            same=$(python -c 'import json; print(str(json.load(open("scope-route.json"))["index_inputs"]["identical"]).lower())')
             for part in base candidate; do
+              if [ "$part" = candidate ] && [ "$same" = true ]; then
+                cp "$RUNNER_TEMP/base.db" "$RUNNER_TEMP/candidate.db"
+                cp base-index.json candidate-index.json
+                echo 'Reused base index: all resolver input blobs and implementation are identical.'
+                continue
+              fi
               root=.
               if [ "$part" = base ]; then root="$RUNNER_TEMP/scope-base"; fi
               rc=0
