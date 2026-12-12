@@ -980,3 +980,7 @@ Właściciel AT. Blob 8e7c52600158b371259d252a02d3b6dace42f997 -> d9a0b25f419448
 ## AT — AT-14 DK-01, sekcja 4 (12.12.2026)
 
 Właściciel AT. Blob d9a0b25f419448016beef620e4f802af13216b51 -> d9f995f06e036b18bd951d43ec525dda7fa15243; 30 grup doprecyzowań i osiem korekt końcowych. Lokalny odbiór dwóch definicji, dwóch twierdzeń z dowodami, dwóch przykładów, uwagi i rysunku. Zachowano 17 etykiet i wszystkie odsyłacze; sekcje 1–3 i 5–8 bez zmian. Pokrycie 1409/3010 wierszy, 4/8 sekcji, 6 dowodów i 4 przykłady, globalnie 14/37. [Raport](../../audits/algebraic_topology/2026-12-12-AT-14-DK01-section-04.md). Historyczne E3/DG-01 zachowane; aktualne CI/PDF, pełny resolver, archiwa i rejestry otwarte. Następnie sekcja 5 — podnoszenie przez wieżę Postnikowa i wyższe przeszkody.
+
+## AT — AT-14 DK-01, sekcja 5 (12.12.2026)
+
+Właściciel AT. Blob d9f995f06e036b18bd951d43ec525dda7fa15243 -> c433c8a1c150dc4d3ee7d0800e788b5b1959969c; 19 grup doprecyzowań i pięć korekt końcowych; lokalna rewalidacja twierdzenia, dowodu, trzech przykładów i uwagi o torsorze. Sekcje 1–4 i 6–8 bez zmian znakowo, etykiety i odsyłacze zachowane. Pokrycie 1734/3088 wierszy, 5/8 sekcji, 7 dowodów i 7 przykładów, globalnie 14/37. [Raport](../../audits/algebraic_topology/2026-12-12-AT-14-DK01-section-05.md). Historyczne E3/DG-01 zachowane. Aktualne CI/PDF, pełny resolver, archiwa i rejestry otwarte. Następnie sekcja 6 — konstrukcja operacji Steenroda, partiami według jednostek dowodowych.
