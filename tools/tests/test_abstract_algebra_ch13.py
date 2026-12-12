@@ -9,7 +9,9 @@ AA_SRC = ROOT / "chapters/pl/abstract_algebra/13-pierscienie-noetherowskie-i-twi
 AP_SRC = ROOT / "chapters/pl/commutative_algebra/03-noetherowskosc-i-twierdzenie-hilberta.tex"
 AA_TXT = AA_SRC.read_text(encoding="utf-8")
 AP_TXT = AP_SRC.read_text(encoding="utf-8")
-TXT = AP_TXT + "\n" + AA_TXT
+AP05_SRC = ROOT / "chapters/pl/commutative_algebra/05-moduly-skonczenie-prezentowane-i-idealy-fittinga.tex"
+AP05_TXT = AP05_SRC.read_text(encoding="utf-8")
+TXT = AP_TXT + "\n" + AP05_TXT + "\n" + AA_TXT
 
 
 class AA13Checks(unittest.TestCase):
@@ -18,22 +20,23 @@ class AA13Checks(unittest.TestCase):
         # Historical aa:def:noether-full is now aa:def:noetherian-ring-intro.
         expected = (
             ("aa:ch:noether-hilbert", "aa:def:noetherian-ring-intro", "aa:lem:noether-max-ideal-family", "aa:tw:noether-quotients", "aa:tw:noether-localizations", "aa:prz:noether-local-ring", "aa:def:noether-fg-module", "aa:lem:noether-submodules-free", "aa:tw:noether-submodules-fg", "aa:prz:noether-need", "aa:tw:hilbert-basis", "aa:wn:hilbert-finite-vars", "aa:prz:hilbert-not-pid", "aa:tw:noether-module-finite-algebra", "aa:prz:noether-cusp-algebra", "aa:prz:noether-leading-coefficients-example"),
-            ("aa:tw:noether-finite-presentation", "aa:prz:noether-finite-presentation-z6", "aa:def:primary-ideal", "aa:lem:primary-radical-prime", "aa:prz:primary-decomposition-explicit"),
+            ("aa:tw:noether-finite-presentation", "aa:prz:noether-finite-presentation-z6"),
+            ("aa:def:primary-ideal", "aa:lem:primary-radical-prime", "aa:prz:primary-decomposition-explicit"),
         )
         self.assertEqual(sum(map(len, expected)), 21)
         self.assertEqual(len(labels), len(set(labels)))
-        for source, historical in zip((AP_TXT, AA_TXT), expected):
+        for source, historical in zip((AP_TXT, AP05_TXT, AA_TXT), expected):
             self.assertTrue(set(historical) <= set(re.findall(r"\\label\{([^}]+)\}", source)))
 
     def test_02_existing_references(self):
-        for source, directory in ((AP_TXT, "commutative_algebra"), (AA_TXT, "abstract_algebra")):
+        for source, directory in ((AP_TXT, "commutative_algebra"), (AP05_TXT, "commutative_algebra"), (AA_TXT, "abstract_algebra")):
             sources = (ROOT / "chapters/pl" / directory).glob("*.tex")
             labels = set().union(*(set(re.findall(r"\\label\{([^}]+)\}", p.read_text(encoding="utf-8"))) for p in sources))
             missing = set(re.findall(r"\\ref\{([^}]+)\}", source)) - labels
             self.assertEqual(missing, set())
 
     def test_03_balanced_proofs_and_environments(self):
-        for source, count in ((AP_TXT, 12), (AA_TXT, 2)):
+        for source, count in ((AP_TXT, 12), (AP05_TXT, 8), (AA_TXT, 1)):
             for env in ("definicja", "twierdzenie", "lemat", "wniosek", "proof", "przyklad"):
                 self.assertEqual(source.count(r"\begin{" + env + "}"), source.count(r"\end{" + env + "}"))
             self.assertEqual(source.count(r"\begin{proof}"), count)
@@ -44,7 +47,7 @@ class AA13Checks(unittest.TestCase):
 
     def test_05_zero_module_and_finite_presentation(self):
         self.assertIn("Gdy $r=0$, suma jest pusta i $M=0$.", AP_TXT)
-        self.assertIn(r"\operatorname{im} A=\ker\varphi", AA_TXT)
+        self.assertIn(r"\operatorname{im} A=\ker\varphi", AP05_TXT)
 
     def test_06_ideal_nonprincipal_cotangent_dimension(self):
         for p in (2, 3, 5, 7):
