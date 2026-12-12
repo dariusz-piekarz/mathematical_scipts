@@ -32,8 +32,11 @@ jobs:
         run: python3 tools/validate_ci_request.py --workflow differential-algebra-validation --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Record revision
         run: git rev-parse HEAD | tee validated-revision.txt
-      - name: Validate DA manifest only
-        run: python3 tools/generate_measure_manifests.py --book DA --check
+      - name: Validate DA and AP manifests
+        run: |
+          for book in DA AP; do
+            python3 tools/generate_measure_manifests.py --book "$book" --check || exit 1
+          done
       - name: Install TeX
         run: |
           sudo apt-get update -qq
@@ -45,14 +48,15 @@ jobs:
           previous=""
           stable=0
           for pass in 1 2 3 4 5 6 7 8; do
-            for book in category_theory abstract_algebra galois_theory differential_algebra representation_theory; do
+            for book in category_theory abstract_algebra commutative_algebra galois_theory differential_algebra representation_theory; do
               pdflatex -interaction=nonstopmode -halt-on-error -file-line-error "$book.tex"
             done
-            current=$(for book in category_theory abstract_algebra galois_theory differential_algebra representation_theory; do sha256sum "$book.aux" "$book.toc"; done)
+            current=$(for book in category_theory abstract_algebra commutative_algebra galois_theory differential_algebra representation_theory; do sha256sum "$book.aux" "$book.toc"; done)
             if [ "$current" = "$previous" ]; then stable=1; break; fi
             previous="$current"
           done
           test "$stable" = 1
+          test -s commutative_algebra.pdf
           test -s differential_algebra.pdf
           if grep -Ei 'undefined (references|citations)|Reference .* undefined|multiply defined|Rerun to get cross-references right|No file .*\.aux|No file .*\.AUX|Overfull \\[hv]box|Missing character|destination with the same identifier' differential_algebra.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
@@ -61,6 +65,10 @@ jobs:
           name: da-independent-validation
           path: |
             validated-revision.txt
+            books/pl/commutative_algebra.pdf
+            books/pl/commutative_algebra.log
+            books/pl/commutative_algebra.aux
+            books/pl/commutative_algebra.toc
             books/pl/differential_algebra.pdf
             books/pl/differential_algebra.log
             books/pl/differential_algebra.aux
