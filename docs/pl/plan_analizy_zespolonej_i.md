@@ -1340,3 +1340,7 @@ CI 49011247955 success na 6616cd18580fe02705e08e960f0d9dc166900643, 27/27 zestaw
 ### 12.12.2026 — AZ1-24, rozpoczęcie przeglądu materiałowego
 
 Przydział właściciela AZ I: nowy nieaktywny szkic AZ1-24, plan lokalny i raporty. Na wejściu bffd76cc86edfcd004e9357966b51196d0b2683f brak pliku AZ1-24. Odczyt drzewa i pięciu źródeł: AZ1-21–23, PDE-14/19; wstępnie oddzielono istniejącą teorię potencjału, bariery i pojemność Sobolewa/Newtona od nowego zakresu logarytmicznego. Raport audits/complex_analysis_i/2026-12-12-AZ1-24-material-review-01.md. Przegląd pozostałych kandydatów i archiwów otwarty, tworzenie źródła 0%, bez aktywacji i zmian ITER6. Następnie domknięcie rozpoznania właścicieli i sekcja 1 — energia logarytmiczna, stała Robina, pojemność oraz istnienie miary równowagi.
+
+### 12.12.2026 — AZ1-12,21–23, zmiana konwencji Greena i notacji
+
+Decyzja użytkownika: AZ I — ujemna funkcja Greena, ΔG=2πδ_w, biegun −∞; RRC zachowuje normalizację −ΔG=δ_w, jawny związek G_AZ=−2πG_RRC. Funkcja charakterystyczna χ_A, przeciwdziedzina subharmonicznej R∪{−∞}. Zmieniono cztery aktywne źródła, wzory Poissona–Greena, gęstość miary harmonicznej, reprezentację −Δu=f i kontrakty odsyłaczy. Raport audits/complex_analysis_i/2026-12-12-AZ1-negative-green-convention-repair.md. Zachowano etykiety i historyczne odbiory; tylko zmienione jednostki oraz rzeczywiste zależności oczekują celowanej rewalidacji, następnie CI/PDF. AZ1-24 pozostaje rozpoczęty materiałowo, bez źródła TeX. Bez zmian RRC i ITER6.

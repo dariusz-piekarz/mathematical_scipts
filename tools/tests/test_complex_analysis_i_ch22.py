@@ -143,7 +143,7 @@ class PotentialTheoryAcceptance(unittest.TestCase):
                   for d in docs for label in d.labels]
         qualified = [ref for ref in doc.references if ref.command == "atlasref"]
         local = [ref for ref in doc.references if ref.command != "atlasref"]
-        self.assertEqual(len(qualified), 60)
+        self.assertEqual(len(qualified), 62)
         self.assertEqual(len({ref.target for ref in qualified}), 38)
         self.assertEqual({ref.target for ref in qualified}, set(EXPECTED_QUALIFIED))
         self.assertEqual(len(local), 29)

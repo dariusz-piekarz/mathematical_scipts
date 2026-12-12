@@ -80,6 +80,7 @@ EXPECTED = [
     "az1:thm:regular-domain-green-representation"
 ]
 EXPECTED_QUALIFIED = [
+    "AZ1-21::az1:thm:subharmonic-log-modulus",
     "AZ1-19::az1:def:harmonic-function",
     "AZ1-21::az1:def:subharmonic",
     "AZ1-19::az1:cor:harmonic-dirichlet-uniqueness",
@@ -143,8 +144,8 @@ class GeneralDirichletAcceptance(unittest.TestCase):
                   for d in docs for label in d.labels]
         qualified = [ref for ref in doc.references if ref.command == "atlasref"]
         local = [ref for ref in doc.references if ref.command != "atlasref"]
-        self.assertEqual(len(qualified), 48)
-        self.assertEqual(len({ref.target for ref in qualified}), 32)
+        self.assertEqual(len(qualified), 50)
+        self.assertEqual(len({ref.target for ref in qualified}), 33)
         self.assertEqual({ref.target for ref in qualified}, set(EXPECTED_QUALIFIED))
         self.assertEqual(len(local), 43)
         for ref in qualified:
