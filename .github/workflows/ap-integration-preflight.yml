@@ -1,0 +1,82 @@
+# Temporary read-only candidate validation; do not merge this wrapper.
+name: AP-01-06 integration preflight
+on:
+  push:
+    branches:
+      - ap-06-inactive-draft-2026-12-12
+    paths:
+      - '.github/workflows/ap-integration-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b2dfbad66330ecf8f1ee8504db296d132a8e4237
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 7dcebd7d39024c665fb29268722d9b5003ab48f6
+          path: draft
+          persist-credentials: false
+      - name: Verify preserved sources and five unique moved labels
+        working-directory: candidate
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          root=pathlib.Path('.')
+          books=json.loads((root/'catalog/books.json').read_text())['books']
+          ap=next(b for b in books if b['id']=='commutative_algebra')
+          assert len(ap['chapters'])==6
+          for p,n in zip(ap['chapters'][4:],(4,3)):
+              old=(pathlib.Path('../draft')/p.replace('chapters/','drafts/',1)).read_bytes().splitlines(keepends=True)
+              new=(root/p).read_bytes().splitlines(keepends=True)
+              assert old[n:]==new[n:],p
+          proposal=json.loads((pathlib.Path('../draft')/'audits/commutative_algebra/2026-12-12-AP-06-preintegration-proposal-09.json').read_text())
+          texts={p:(root/p).read_text(encoding='utf-8-sig') for b in books for p in b['chapters']}
+          for row in proposal['qualified_label_aliases_add']:
+              k=row['old_label']
+              assert [p for p,s in texts.items() if '\\label{'+k+'}' in s]==[ap['chapters'][5]],k
+              assert not [p for p,s in texts.items() if p!=ap['chapters'][5] and '\\ref{'+k+'}' in s],k
+          for p,sha in [('AA-13-before-AP-05-ca00bd4.tex','ca00bd4408ffab1bc6a388b72d408a49b68c25e4'),('ALG-04-before-AP-06-be9292f.tex','be9292f020830905dbe1733eb1735faa3c497120'),('ALG-12-before-AP-06-4c9b9f1.tex','4c9b9f130002c6e953c67ecc10573cfe143dc91c'),('ALG-18-before-AP-06-974c9e0.tex','974c9e0b9f9134f498789319f0b907cd36e4335d')]:
+              assert subprocess.check_output(['git','hash-object','sources/pl/commutative_algebra_migration_archive/'+p],text=True).strip()==sha
+          print('AP_INTEGRATION_SOURCE_PASS')
+          PY
+      - name: Regenerate all affected manifests
+        working-directory: candidate
+        run: |
+          set -eu
+          for book in AA AP ALG ALG-II ALG-III; do
+            python3 tools/generate_measure_manifests.py --book "$book"
+            python3 tools/generate_measure_manifests.py --book "$book" --check
+          done
+          python3 - <<'PY'
+          import pathlib,json
+          for id in ('abstract_algebra','commutative_algebra','algebraic_geometry','algebraic_geometry_volume_ii','algebraic_geometry_volume_iii'):
+              p=pathlib.Path('catalog')/(id+'_manifest.json')
+              print('AP_MANIFEST '+json.dumps({'path':str(p),'data':json.loads(p.read_text())},ensure_ascii=False,separators=(',',':')))
+          PY
+      - name: Regression of migrated results and graph
+        working-directory: candidate
+        run: |
+          set -eu
+          python3 -m unittest discover -s application/tests -p test_ap_migration.py -v
+          python3 -m unittest discover -s tools/tests -p test_abstract_algebra_ch13.py -v
+          python3 -m unittest discover -s tools/tests -p test_algebraic_geometry_ch04.py -v
+          cd application
+          python3 -m unittest tests.test_algebraic_geometry_graph -v
+          python3 -m unittest tests.test_graph_coverage.GraphCoverageTest.test_canonical_qualified_algebra_reading_edges -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AP-01-06-regenerated-manifests
+          path: |
+            candidate/catalog/abstract_algebra_manifest.json
+            candidate/catalog/commutative_algebra_manifest.json
+            candidate/catalog/algebraic_geometry_manifest.json
+            candidate/catalog/algebraic_geometry_volume_ii_manifest.json
+            candidate/catalog/algebraic_geometry_volume_iii_manifest.json
