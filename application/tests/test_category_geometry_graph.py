@@ -6,6 +6,7 @@ from contextlib import closing
 import tempfile
 import unittest
 
+from tests.canonical_migration_fixture import ALIASES, expected_owner, expected_label, reading_literal, reference_status
 from backend.graph_coverage import graph_coverage
 from backend.latex_parser import build_database, module_id
 
@@ -29,7 +30,7 @@ class CategoryGeometryGraphTest(unittest.TestCase):
             ("KAT-09", "ALG-04", "tw:loc-up"),
             ("KAT-09", "AA-12", "aa:tw:localization-universal"),
         )
-        needed = {doc for source, target, _ in expected for doc in (source, target)}
+        needed = {source for source, _, _ in expected} | {expected_owner(source, target, label) for source, target, label in expected}
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
         for book in catalog["books"]:
@@ -48,25 +49,28 @@ class CategoryGeometryGraphTest(unittest.TestCase):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(source_path.read_bytes())
             db = Path(tmp) / "index.db"
-            build_database(root, db, recursive=True)
+            build_database(root, db, recursive=True, alias_file=ALIASES)
             with closing(sqlite3.connect(db)) as con, con:
                 edges = {(e["source"], e["target"]): e for e in graph_coverage(con)["edges"]}
-                for source, target, label in expected:
+                for source, original_target, label in expected:
+                    literal = reading_literal(source, original_target, label)
+                    target = expected_owner(source, original_target, label)
                     with self.subTest(source=source, target=target, label=label):
                         rows = con.execute(
                             "SELECT status,target_document,target_entity "
                             "FROM references_tex WHERE source_document=? "
                             "AND command='atlasref' AND target_label=?",
-                            (source, target + "::" + label),
+                            (source, literal),
                         ).fetchall()
                         self.assertEqual(len(rows), 1)
                         status, owner, entity = rows[0]
-                        self.assertEqual(status, "external_resolved")
+                        self.assertEqual(status, reference_status(literal, target))
                         self.assertEqual(owner, target)
                         self.assertIsNotNone(entity)
                         self.assertEqual(con.execute(
                             "SELECT entity_id FROM label_occurrences "
-                            "WHERE document_id=? AND name=?", (target, label)
+                            "WHERE document_id=? AND name=?", (target, expected_label(literal))
                         ).fetchall(), [(entity,)])
                         self.assertGreaterEqual(edges[(source, target)]["reading"], 1)
-                self.assertGreaterEqual(edges[("KAT-09", "ALG-04")]["reading"], 2)
+                self.assertGreaterEqual(edges[("KAT-09", "ALG-04")]["reading"], 1)
+                self.assertGreaterEqual(edges[("KAT-09", "AP-02")]["reading"], 2)

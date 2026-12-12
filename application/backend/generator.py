@@ -27,7 +27,7 @@ PROJECT_TEMPLATE_KEYS = {
     'ALG': 'ALG', 'AT': 'ALG', 'TOP': 'TOP', 'GW': 'GW',
     'KAT': 'KAT', 'MOD': 'MOD', 'CAL': 'CAL', 'NCL': 'NCL', 'MMT': 'MMT',
     'P1': 'P1', 'P2': 'P2', 'P3': 'P3', 'P4': 'P4',
-    'AA': 'AA', 'DG': 'DG', 'FA': 'FA', 'OP': 'OP', 'DT': 'DT', 'HA': 'HA', 'ME': 'ME',
+    'AP': 'AP', 'AA': 'AA', 'DG': 'DG', 'FA': 'FA', 'OP': 'OP', 'DT': 'DT', 'HA': 'HA', 'ME': 'ME',
     'PDE': 'PDE', 'LA': 'LA', 'LST': 'LST', 'GT': 'GT',
     'RTPC': 'RTPC', 'FSG': 'FSG', 'RU': 'RU', 'GMT': 'GMT',
     'DA': 'DA', 'LIE': 'LIE', 'TR': 'TR', 'TG': 'TG', 'TS': 'TS',
@@ -402,8 +402,10 @@ def project_files(con:sqlite3.Connection, modules:list[str], entities:list[str],
                     references.append({'source':m,'target_label':label,'target_module':target,'status':'reading' if target else row['status']})
                     continue
                 actual=label
-                if m.startswith('DA-') and label.startswith('AA-') and target and target.startswith('AA-'):
-                    actual=label[3:]
+                if m.startswith('DA-') and target:
+                    # Respect the explicit AA/AP import prefixes and the resolved owner.
+                    if (label.startswith('AA-') and target.startswith(('AA-', 'AP-'))) or (label.startswith('AP-') and target.startswith('AP-')):
+                        actual=label[3:]
                 if target is None:
                     status='missing';globally_missing.append({'module':m,'label':label,'line':row['line']})
                 elif (target,actual) in output_labels:

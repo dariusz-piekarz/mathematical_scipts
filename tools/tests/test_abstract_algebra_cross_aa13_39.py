@@ -250,12 +250,12 @@ class NoetherianKrullCrossAudit(unittest.TestCase):
 
     def test_source_hypotheses_labels_and_global_references(self):
         folder = ROOT / "chapters/pl/abstract_algebra"
-        paths = sorted(p for book in ("abstract_algebra", "galois_theory", "representation_theory", "lie_algebras", "differential_algebra")
+        paths = sorted(p for book in ("abstract_algebra", "commutative_algebra", "galois_theory", "representation_theory", "lie_algebras", "differential_algebra")
                        for p in (folder.parent / book).glob("[0-9][0-9]-*.tex"))
         import json
         root = Path(__file__).resolve().parents[2]
         catalog = json.loads((root / "catalog/books.json").read_text(encoding="utf-8"))
-        ids = {"abstract_algebra": 26, "galois_theory": 16,
+        ids = {"abstract_algebra": 26, "commutative_algebra": 4, "galois_theory": 16,
                "representation_theory": 5, "lie_algebras": 17, "differential_algebra": 8}
         for book_id, count in ids.items():
             expected = next(book["chapters"] for book in catalog["books"]
@@ -268,29 +268,35 @@ class NoetherianKrullCrossAudit(unittest.TestCase):
                   for m in re.findall(r"\\label\{([^{}]+)\}", s)]
         self.assertEqual(len(labels), len(set(labels)))
         focus = (
+            "03-noetherowskosc-i-twierdzenie-hilberta.tex",
             "13-pierscienie-noetherowskie-i-twierdzenie-hilberta.tex",
             "23-wymiar-krulla-i-lancuchy-idealow-pierwszych.tex",
         )
         self.assertEqual(
             sum(len(re.findall(r"\\label\{", sources[f]))
-                for f in focus), 41)
+                for f in focus), 45)
         refs = [m for f in focus for m in re.findall(
             r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", sources[f])]
-        self.assertEqual(len(refs), 22)
-        self.assertIn("aa:tw:prime-local-correspondence", refs)
-        for target in ("aa:def:localization", "aa:lem:local-ideal-membership", "aa:tw:ring-isomorphism"):
+        self.assertEqual(len(refs), 21)
+        local = sources["02-lokalizacja-pierscieni-i-modulow.tex"]
+        self.assertIn(r"\atlasref{AP-02::aa:tw:prime-local-correspondence}", sources[focus[2]])
+        self.assertIn(r"\atlasref{AP-02::aa:def:localization}", sources[focus[2]])
+        for target in ("aa:def:localization", "aa:lem:local-ideal-membership"):
             self.assertIn(target, refs)
-        self.assertIn(r"\label{aa:tw:prime-local-correspondence}", sources["12-pierwiastniki-idealow-i-lokalizacja-pierscieni.tex"])
+        self.assertIn(r"\atlasref{AA-09::aa:tw:ring-isomorphism}", local)
+        self.assertIn("aa:tw:ring-isomorphism", labels)
+        self.assertIn(r"\label{aa:tw:prime-local-correspondence}", local)
+        self.assertIn(r"\label{aa:def:localization}", local)
         self.assertFalse(set(refs)-set(labels))
         self.assertIn("aa:tw:gauss-irreducibility", refs)
         self.assertIn(r"\label{aa:tw:gauss-irreducibility}",
                       sources["11-pierscienie-wielomianow-i-kryteria-nierozkladalnosci.tex"])
-        self.assertIn(r"\ref{aa:tw:gauss-irreducibility}", sources[focus[1]])
-        for lab in ("aa:def:noether-full", "aa:tw:hilbert-basis",
+        self.assertIn(r"\ref{aa:tw:gauss-irreducibility}", sources[focus[2]])
+        for lab in ("aa:def:noetherian-ring-intro", "aa:tw:hilbert-basis",
                     "aa:tw:noether-localizations",
                     "aa:def:krull-dimension",
                     "aa:cor:krull-nilradical",
-                    "aa:tw:krull-localization-primes",
+                    "aa:tw:prime-local-correspondence",
                     "aa:tw:krull-product-dimension"):
             self.assertIn(lab, labels)
 

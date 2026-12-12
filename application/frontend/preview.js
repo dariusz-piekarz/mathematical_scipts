@@ -354,11 +354,11 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'AT-06':'at_06_degree.html',
   'AT-05':'at_05_homology.html',
   'AT-04':Object.freeze(['at_04_homotopy.html','at_04_covering.html']),
-  'ALG-22':'alg_22_grassmann.html',
-  'ALG-17':'alg_17_jordan.html',
-  'ALG-15':Object.freeze(['alg_15_qr.html','alg_15_svd.html']),
-  'ALG-14':'alg_14_eigenvectors.html',
-  'ALG-13':Object.freeze(['alg_13_projection.html','alg_13_gram_schmidt.html']),
+  'LA-25':'alg_22_grassmann.html',
+  'LA-20':'alg_17_jordan.html',
+  'LA-15':Object.freeze(['alg_15_qr.html','alg_15_svd.html']),
+  'LA-14':'alg_14_eigenvectors.html',
+  'LA-13':Object.freeze(['alg_13_projection.html','alg_13_gram_schmidt.html']),
   'AM2-20':Object.freeze(['am2_17_saddle.html','am2_20_hessian.html']),
   'AM2-21':'am2_18_inverse.html',
   'AM2-22':Object.freeze(['am2_19_implicit.html','am2_22_local_implicit.html']),
@@ -464,7 +464,7 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   'rp2_14_compensation.html':'Kompensacja procesu Poissona'
 });
 function atlasPlotModuleId(moduleId){
-  return typeof moduleId==='string'?moduleId.replace(/^LA-/, 'ALG-').replace(/^TOP-/, 'AT-'):'';
+  return typeof moduleId==='string'?moduleId.replace(/^TOP-/, 'AT-'):'';
 }
 function appendAtlasChapterPlots(container,source,moduleId){
   const owner=atlasPlotModuleId(moduleId);

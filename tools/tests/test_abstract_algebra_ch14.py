@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "chapters/pl/abstract_algebra/14-pierscienie-artinowskie-lokalne-i-lemat-nakayamy.tex"
+SRC = ROOT / "chapters/pl/commutative_algebra/04-pierscienie-artinowskie-lokalne-i-lemat-nakayamy.tex"
 TXT = SRC.read_text(encoding="utf-8")
 
 
@@ -35,7 +35,8 @@ class AA14Regression(unittest.TestCase):
         self.assertEqual(len(labels), len(set(labels)))
 
     def test_02_references_local(self):
-        labels = set(re.findall(r"\\label\{([^}]+)\}", TXT))
+        sources = (ROOT / "chapters/pl/commutative_algebra").glob("*.tex")
+        labels = set().union(*(set(re.findall(r"\\label\{([^}]+)\}", p.read_text(encoding="utf-8"))) for p in sources))
         self.assertEqual(set(re.findall(r"\\ref\{([^}]+)\}", TXT)) - labels, set())
 
     def test_03_proofs_balanced(self):

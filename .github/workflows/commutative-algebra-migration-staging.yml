@@ -1,0 +1,21 @@
+# Temporary AP migration candidate wrapper; exclude from production integration.
+name: AP migration candidate acceptance
+on:
+  push:
+    branches:
+      - ap-01-04-migration-candidate-2026-12-12
+    paths:
+      - '.github/ci-requests/aa-tg-validation.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  algebra:
+    uses: ./.github/workflows/aa-tg-validation.yml
+  # Independent DA job passed on 007f2b2c; no DA compilation inputs changed.
+  # ALG global acceptance passed on 60dcc28; no ALG inputs changed.
+  atlas:
+    uses: ./.github/workflows/mathematical-library-app.yml
+    with:
+      candidate_sha: ${{ github.sha }}
+      validation_pass: ap-migration-staging

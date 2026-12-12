@@ -17,6 +17,7 @@ GROUPS = {
     "gmt": ("geometric_measure_theory",),
     "ha": ("harmonic_analysis",),
     "aa": ("abstract_algebra",),
+    "ap": ("commutative_algebra",),
     "tg": ("galois_theory",),
     "tr": ("representation_theory",),
     "lie": ("lie_algebras",),

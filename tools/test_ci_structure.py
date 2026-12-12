@@ -140,16 +140,21 @@ class StructureTests(unittest.TestCase):
         self.assertEqual({group for group, reasons in result.items() if reasons}, {"gmt", "ha"})
 
     def test_append_algebra_books(self):
-        for group in ("aa", "tg", "tr", "lie", "da"):
+        for group in ("aa", "ap", "tg", "tr", "lie", "da"):
             self.append(group)
         self.assertEqual(self.run_case(), {group: [] for group in GROUPS})
 
     def test_algebra_preamble_changes(self):
-        for group in ("aa", "tg", "tr", "lie", "da"):
+        for group in ("aa", "ap", "tg", "tr", "lie", "da"):
             path = f"books/pl/{GROUPS[group][0]}.tex"
             self.next_drivers[path] = self.drivers[path].replace("report", "book")
         self.assertEqual({group for group, reasons in self.run_case().items() if reasons},
-                         {"aa", "tg", "tr", "lie", "da"})
+                         {"aa", "ap", "tg", "tr", "lie", "da"})
+
+    def test_new_ap_book_requires_structural_acceptance(self):
+        self.old["books"] = [b for b in self.old["books"] if b["id"] != "commutative_algebra"]
+        self.assertTrue(self.run_case()["ap"])
+        self.assertFalse(any(reasons for group, reasons in self.run_case().items() if group != "ap"))
 
     def test_append_main_books(self):
         for group in ("am1", "am2", "al", "ts", "to", "lst", "mt", "mmt", "ncl"):

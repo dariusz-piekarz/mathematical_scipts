@@ -5,7 +5,7 @@ import sqlite3
 from contextlib import closing
 import tempfile
 import unittest
-from tests.canonical_migration_fixture import ALIASES, canonical_owner, reference_status, reading_literal
+from tests.canonical_migration_fixture import ALIASES, canonical_owner, reference_status, reading_literal, expected_owner, expected_label
 
 from backend.graph_coverage import graph_coverage
 from backend.latex_parser import build_database, module_id
@@ -243,7 +243,7 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("TOP-29", "ALG-09", "tw:ga9-hard-lefschetz"),
             ("TOP-29", "ALG-10", "tw:ga10-index"),
         )
-        needed = {canonical_owner(doc) for source, target, _ in expected for doc in (source, target)}
+        needed = {canonical_owner(source) for source, _, _ in expected} | {expected_owner(source, target, label) for source, target, label in expected}
         needed.update("ALG-%02d" % n for n in range(25))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
@@ -267,7 +267,7 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             with closing(sqlite3.connect(db)) as con, con:
                 edges = {(e["source"], e["target"]): e for e in graph_coverage(con)["edges"]}
                 for original_source, original_target, label in expected:
-                    source, target = canonical_owner(original_source), canonical_owner(original_target)
+                    source, target = canonical_owner(original_source), expected_owner(original_source, original_target, label)
                     literal = reading_literal(original_source, original_target, label)
                     with self.subTest(source=source, target=target, label=label):
                         rows = con.execute(
@@ -277,6 +277,7 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                             (source, literal),
                         ).fetchall()
                         expected_counts = {
+                            ("ALG-01", "AA-13", "aa:tw:hilbert-basis"): 3,
                             ("ALG-24", "ALG-20", "ga:def:alg-group-action"): 2,
                             ("ALG-22", "ALG-18", "ga:def:family-higher-deformation"): 2,
                             ("ALG-22", "KAT-09", "cat:ex:kahler-rep"): 2,
@@ -339,7 +340,7 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                         self.assertIsNotNone(entity)
                         self.assertEqual(con.execute(
                             "SELECT entity_id FROM label_occurrences "
-                            "WHERE document_id=? AND name=?", (target, label)
+                            "WHERE document_id=? AND name=?", (target, expected_label(literal))
                         ).fetchall(), [(entity,)])
                         self.assertGreaterEqual(edges[(source, target)]["reading"], 1)
                 for source, target in (("TOP-29", "ALG-05"),

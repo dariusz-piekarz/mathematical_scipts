@@ -1,0 +1,72 @@
+"""Regression tests for the curated AP-01–04 migration."""
+from pathlib import Path
+import json
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from backend.generator import MODULE_ID, PROJECT_TEMPLATE_KEYS
+from backend.label_registry import Owner, resolve
+from backend.latex_parser import parse_document, read_curated_aliases
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class CommutativeAlgebraMigrationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        config = ROOT / "application/config/ALIASY_PO_SCALENIACH.json"
+        cls.aliases = read_curated_aliases(config)
+        cls.proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-12-AP-01-04-alias-proposal-11.json").read_text(encoding="utf-8"))
+        book = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))
+        cls.ap = next(b for b in book["books"] if b["id"] == "commutative_algebra")
+        source_dirs = ("commutative_algebra", "abstract_algebra", "algebraic_geometry")
+        wanted = {r["old_document"] for r in cls.proposal["qualified_label_aliases_add"]}
+        cls.owners = []
+        for directory in source_dirs:
+            for path in sorted((ROOT / "chapters/pl" / directory).glob("*.tex")):
+                prefix = {"commutative_algebra": "AP", "abstract_algebra": "AA", "algebraic_geometry": "ALG"}[directory]
+                if prefix != "AP" and prefix + "-" + path.name[:2] not in wanted:
+                    continue
+                doc = parse_document(path.read_text(encoding="utf-8-sig"), str(path))
+                cls.owners.extend(Owner(doc.id, label.name) for label in doc.labels)
+
+    def test_ap_identity_and_template(self):
+        self.assertEqual(len(self.ap["chapters"]), 4)
+        self.assertEqual(PROJECT_TEMPLATE_KEYS["AP"], "AP")
+        self.assertTrue((ROOT / "application/config/preambles/AP.tex").is_file())
+        for number, name in enumerate(self.ap["chapters"], 1):
+            with self.subTest(path=name):
+                doc = parse_document((ROOT / name).read_text(encoding="utf-8-sig"), name)
+                self.assertEqual(doc.id, f"AP-{number:02d}")
+                self.assertEqual(doc.domain, "algebra przemienna")
+                self.assertIsNotNone(MODULE_ID.fullmatch(doc.id))
+
+    def test_all_historical_occurrences_have_exactly_one_target(self):
+        rows = self.proposal["qualified_label_aliases_add"]
+        self.assertEqual(len(rows), 93)
+        self.assertEqual(len({(r["target_document"], r["target_label"]) for r in rows}), 82)
+        for row in rows:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("DA-01", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+
+    def test_da_old_and_new_source_aliases(self):
+        rows = [r["after"] for r in self.proposal["label_aliases_replace"]]
+        rows.extend(self.proposal["label_aliases_add"])
+        self.assertEqual(len(rows), 10)
+        for row in rows:
+            with self.subTest(source=row["source_document"], label=row["original_label"]):
+                target = Owner(row["target_document"], row["target_label"])
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve(row["source_document"], row["original_label"], self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+                self.assertEqual(resolve("DA-11", row["original_label"], self.owners, aliases=self.aliases).status, "missing")
+
+
+if __name__ == "__main__":
+    unittest.main()

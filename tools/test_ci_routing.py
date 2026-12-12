@@ -156,7 +156,7 @@ class RoutingTests(unittest.TestCase):
         self.assertIn("distribution-theory-ch21-audit", self.routes("chapters/pl/geometric_measure_theory/03-example.tex"))
 
     def test_algebra_scope_and_preserved_dependencies(self):
-        for book in ("abstract_algebra", "galois_theory", "representation_theory",
+        for book in ("abstract_algebra", "commutative_algebra", "galois_theory", "representation_theory",
                      "lie_algebras", "differential_algebra"):
             for path in (f"chapters/pl/{book}/01-example.tex", f"books/pl/{book}.tex",
                          f"catalog/{book}_manifest.json"):
@@ -169,11 +169,23 @@ class RoutingTests(unittest.TestCase):
         self.assertTrue({"aa-tg-validation", "abstract-algebra-chapter"}.issubset(
             self.routes("tools/tests/test_abstract_algebra_ch01.py")))
         manifests = (WORKFLOWS / "algebra-books-manifests.yml").read_text(encoding="utf-8")
-        for book in ("abstract_algebra", "galois_theory", "representation_theory",
+        for book in ("abstract_algebra", "commutative_algebra", "galois_theory", "representation_theory",
                      "lie_algebras", "differential_algebra"):
             self.assertIn(f"'chapters/pl/{book}/**'", manifests)
             self.assertIn(f"'catalog/{book}_manifest.json'", manifests)
-        self.assertIn("for book in AA TG TR LIE DA", manifests)
+        self.assertIn("for book in AA AP TG TR LIE DA", manifests)
+        for name in ("aa-tg-validation", "differential-algebra-validation"):
+            source = self.sources[name]
+            self.assertIn("commutative_algebra", source)
+            self.assertIn("books/pl/commutative_algebra.pdf", source)
+            self.assertIn("books/pl/commutative_algebra.aux", source)
+            self.assertIn("books/pl/commutative_algebra.toc", source)
+            loops = re.findall(r"for book in ([^;\n]+); do", source)
+            self.assertGreaterEqual(sum("commutative_algebra" in loop.split() for loop in loops), 2)
+        router = (WORKFLOWS / "ci-structure-router-books.yml").read_text(encoding="utf-8")
+        for job in ("algebra-regressions", "algebra-books", "differential-algebra"):
+            block = re.search(r"^  " + job + r":\n((?:    [^\n]*\n)+)", router, re.M)[1]
+            self.assertIn("needs.classify.outputs.ap == 'true'", block)
 
     def test_main_books_scope_and_dependencies(self):
         owners = {
