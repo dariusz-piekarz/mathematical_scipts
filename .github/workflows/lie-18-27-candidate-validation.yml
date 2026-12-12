@@ -18,9 +18,8 @@ jobs:
           fetch-depth: 2
       - name: Verify exact candidate inputs
         run: |
-          test "$(git rev-parse HEAD^)" = "cb454269c3120150f6ff709a5f6d8a775ec56f45"
-          git diff --name-only HEAD^ HEAD
-          test "$(git diff --name-only HEAD^ HEAD | wc -l)" -eq 7
+          test "$(git rev-parse HEAD^)" = "d5262a7d8e3b36d564bf331b4cbdd0f69bcda89b"
+          diff -u <(printf '%b\n' '.github/workflows/lie-18-27-candidate-validation.yml\napplication/config/preambles/LIE.tex\naudits/lie_algebras/2026-12-12-LIE-18-27-candidate-ci-repair-02.md\nbooks/pl/lie_algebras.tex\ndocs/pl/PLAN_ALGEBR_LIEGO.md') <(git diff --name-only HEAD^ HEAD | LC_ALL=C sort)
       - name: Record revision
         run: git rev-parse HEAD | tee validated-revision.txt
       - name: Validate manifests
@@ -88,7 +87,7 @@ jobs:
           python-version: '3.12'
       - name: Exact candidate and structural validation
         run: |
-          test "$(git rev-parse HEAD^)" = "cb454269c3120150f6ff709a5f6d8a775ec56f45"
+          test "$(git rev-parse HEAD^)" = "d5262a7d8e3b36d564bf331b4cbdd0f69bcda89b"
           python tools/test_audit_registry_view.py
           python tools/audit_registry_view.py --ref HEAD --book lie_algebras
           python tools/sync_code_listings.py --check
