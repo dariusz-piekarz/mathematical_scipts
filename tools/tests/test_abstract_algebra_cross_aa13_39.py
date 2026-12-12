@@ -255,7 +255,7 @@ class NoetherianKrullCrossAudit(unittest.TestCase):
         import json
         root = Path(__file__).resolve().parents[2]
         catalog = json.loads((root / "catalog/books.json").read_text(encoding="utf-8"))
-        ids = {"abstract_algebra": 26, "commutative_algebra": 4, "galois_theory": 16,
+        ids = {"abstract_algebra": 26, "commutative_algebra": 6, "galois_theory": 16,
                "representation_theory": 5, "lie_algebras": 17, "differential_algebra": 8}
         for book_id, count in ids.items():
             expected = next(book["chapters"] for book in catalog["books"]
@@ -272,9 +272,17 @@ class NoetherianKrullCrossAudit(unittest.TestCase):
             "13-pierscienie-noetherowskie-i-twierdzenie-hilberta.tex",
             "23-wymiar-krulla-i-lancuchy-idealow-pierwszych.tex",
         )
+        migrated = ("aa:tw:noether-finite-presentation",
+                    "aa:prz:noether-finite-presentation-z6")
+        ap05 = sources["05-moduly-skonczenie-prezentowane-i-idealy-fittinga.tex"]
+        for label in migrated:
+            with self.subTest(migrated_label=label):
+                self.assertIn(r"\label{" + label + "}", ap05)
+                self.assertNotIn(r"\label{" + label + "}", sources[focus[1]])
+                self.assertEqual(labels.count(label), 1)
         self.assertEqual(
             sum(len(re.findall(r"\\label\{", sources[f]))
-                for f in focus), 45)
+                for f in focus) + len(migrated), 45)
         refs = [m for f in focus for m in re.findall(
             r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", sources[f])]
         self.assertEqual(len(refs), 21)
