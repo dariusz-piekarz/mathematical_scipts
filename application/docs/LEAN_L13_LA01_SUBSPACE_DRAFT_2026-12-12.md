@@ -27,6 +27,13 @@ Komunikat o brakującym logu dotyczył oczekiwanego testu negatywnego.
 
 Manifest zawiera jedno nowe mapowanie i dwie deklaracje ze statusem
 `needs_review`, bez `source_document_sha256`. `certificate=false`.
-Następny krok: opublikować commit i sprawdzić właściwy CI Lean/Mathlib
-na tym SHA; następnie przygotować pakiet do niezależnego porównania
-stwierdzeń z aktualnym źródłem. Lokalna kompilacja nie jest wynikiem CI.
+Opublikowano commit `7a9304c665a017489c7af210a60254e26f099842`.
+[Lean 4 — kernel and axiom audit #48996456225](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/48996456225)
+zakończył się `completed/success` na tym SHA. Zadanie `lean-pilot` potwierdziło
+dokładny checkout, przypięty Mathlib, kompilację wszystkich zarejestrowanych
+plików, kontrolę aksjomatów i pozostałe wymagane kroki. Równoległy
+[pełny CI aplikacji #48996456228](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/48996456228)
+zakończył się `failure` w testach czytnika i regresjach Linux/Windows;
+to osobna, otwarta bramka aplikacji, bez przypisywania jej wyniku Lean.
+Następny krok: niezależne porównanie obu deklaracji z aktualnym źródłem
+oraz rozliczenie defektów pełnego CI aplikacji przez właściwy zakres.

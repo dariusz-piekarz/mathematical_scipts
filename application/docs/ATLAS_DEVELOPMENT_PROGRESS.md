@@ -9,9 +9,13 @@ ma osobny FAIL czytnika i regresji. Przygotowano następną małą partię:
 `thm:lin-kryterium-podprzestrzeni`, dwa twierdzenia Lean reprezentujące trzy
 warunki z kanonicznego TeX (blob `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`).
 Lokalnie Lean 4.26.0/Mathlib: kompilacja PASS, oba `#print axioms` tylko
-`propext`; test manifestu 19/19 PASS. Stan nowej partii: `testing` do CI
-na opublikowanym SHA; niezależna recenzja semantyczna nadal otwarta,
-`needs_review`, `certificate=false`. Następny krok: CI i recenzja zakresu.
+`propext`; test manifestu 19/19 PASS. Opublikowany SHA
+`7a9304c665a017489c7af210a60254e26f099842` ma
+[CI Lean/Mathlib #48996456225 PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/48996456225).
+Pełny [CI aplikacji #48996456228](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/48996456228)
+ma osobny FAIL czytnika i regresji Linux/Windows. Niezależna recenzja
+semantyczna nadal otwarta: `needs_review`, `certificate=false`.
+Następny krok: odbiór semantyczny LA-01 i osobne rozliczenie defektów aplikacji.
 
 **Plan:** [ATLAS_DEVELOPMENT_ROADMAP.md](ATLAS_DEVELOPMENT_ROADMAP.md).  
 **Inicjalizacja:** 22.11.2026, przed rozpoczęciem zaplanowanego pierwszego uruchomienia 23.11.2026 o 00:00 Europe/Warsaw.  
