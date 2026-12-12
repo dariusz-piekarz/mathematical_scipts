@@ -362,15 +362,32 @@ def project_files(con:sqlite3.Connection, modules:list[str], entities:list[str],
                         "kind": "module", "module": module, "id": module,
                         "start": 0, "end": len(content),
                         "start_line": 1, "end_line": len(content.splitlines()) or 1})
-    output_labels={}
+    owners:dict[str,set[str]]=defaultdict(set)
     for m,p in parts.items():
-        # Include every occurrence, not merely the legacy first global owner.
         for a,b in p['spans']:
             for label in con.execute('SELECT name,offset FROM label_occurrences WHERE document_id=? AND offset>=? AND offset<?',(m,a,b)):
                 name=label['name']
-                if name in output_labels:
-                    raise GenerationError(f'Kolizja etykiety {name} w wybranych fragmentach: {output_labels[name]}, {m}.')
-                output_labels[name]=m
+                if m in owners[name]:
+                    raise GenerationError(f'Powtórne wystąpienie etykiety {name} w {m}; wybierz rozłączne fragmenty.')
+                owners[name].add(m)
+    # Reserve literal names before allocating deterministic project-local names.
+    # No canonical source, entity ID or auxiliary source is renamed.
+    used=set(owners)
+    output_labels={}
+    renamed:dict[str,dict[str,str]]=defaultdict(dict)
+    for name, modules_for_name in sorted(owners.items()):
+        for m in sorted(modules_for_name):
+            new=name
+            if len(modules_for_name)>1:
+                stem=f'atlas-local-{m}-{name}'
+                new=stem
+                suffix=1
+                while new in used:
+                    new=f'{stem}-{suffix}'
+                    suffix+=1
+                used.add(new)
+                renamed[m][name]=new
+            output_labels[(m,name)]=new
     references=[]
     external:dict[str,set[str]]=defaultdict(set)
     globally_missing=[]
@@ -389,9 +406,9 @@ def project_files(con:sqlite3.Connection, modules:list[str], entities:list[str],
                     actual=label[3:]
                 if target is None:
                     status='missing';globally_missing.append({'module':m,'label':label,'line':row['line']})
-                elif output_labels.get(actual)==target:
+                elif (target,actual) in output_labels:
                     status='internal'
-                    rewritten=actual
+                    rewritten=output_labels[(target,actual)]
                 else:
                     status='external';external[target].add(actual)
                     rewritten=f'ext-{target}-'+actual
@@ -406,15 +423,30 @@ def project_files(con:sqlite3.Connection, modules:list[str], entities:list[str],
     # An external prefix must not shadow a literal label in the selected material.
     for module,labs in external.items():
         for lab in labs:
-            if f'ext-{module}-'+lab in output_labels:
+            if f'ext-{module}-'+lab in used:
                 raise GenerationError(f'Kolizja prefiksu importu dla {module}: {lab}.')
     def rewrite_tex_refs(module:str,content:str)->str:
-        labels_to_rewrite=rewrites[module]
-        def sub(m:re.Match)->str:
-            parts=m.group(2).split(',')
-            normalized=[x.strip() for x in parts]
-            return '\\'+m.group(1)+'{'+','.join(labels_to_rewrite.get(x,x) for x in normalized)+'}'
-        return REF_RE.sub(sub,content)
+        from .latex_parser import masked_source, is_escaped
+        # Work only on live commands, preserving comments and verbatim text.
+        masked=masked_source(content)
+        edits=[]
+        for match in LABEL_RE.finditer(masked):
+            if is_escaped(masked,match.start()):
+                continue
+            name=match.group(1).strip()
+            new=renamed[module].get(name)
+            if new is not None:
+                edits.append((match.start(1),match.end(1),new))
+        for match in REF_RE.finditer(masked):
+            if is_escaped(masked,match.start()):
+                continue
+            names=[x.strip() for x in match.group(2).split(',')]
+            new=[rewrites[module].get(x,x) for x in names]
+            if new!=names:
+                edits.append((match.start(2),match.end(2),','.join(new)))
+        for start,end,value in sorted(edits,reverse=True):
+            content=content[:start]+value+content[end:]
+        return content
     files:dict[str,bytes]={}
     ordered=list(parts)
     ordered_outputs=[]
@@ -517,6 +549,7 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
               'references_internal':sum(x['status']=='internal' for x in references),
               'references_external':sum(x['status']=='external' for x in references),
               'references_reading':sum(x['status']=='reading' for x in references),
+              'renamed_output_labels':{m:dict(sorted(v.items())) for m,v in sorted(renamed.items()) if v},
               'external_targets':{m:sorted(v) for m,v in sorted(external.items())},
               'source_sha256':{m:p['row']['sha256'] for m,p in parts.items()},
               'closure_depth':closure_depth,
