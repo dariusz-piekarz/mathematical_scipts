@@ -1264,3 +1264,8 @@ Czysty drugi odczyt sekcji 5 (505 wierszy, 3/3 dowody, definicja i pozostałe je
 ### 12.12.2026 — AZ1-22, sceptyczny odbiór, partia 1/3
 
 Czysty sceptyczny odczyt wstępu i sekcji 1–2 (710 wierszy, 6/13 dowodów, 2/5 sekcji, definicje i tekst ciągły). R3/S3 PASS lokalny, próby obalenia dla pustej i niespójnej dziedziny, miary zerowej, atomów, wartości nieskończonych, przekątnej i normalizacji laplasjanu bez nowych defektów. Blob 8fd491133c4462f3b0939d95c2fedd8037502c88 bez zmian, 9/9 bezpośrednich blobów zgodnych, 20/20 różnych kwalifikowanych celów i 8/8 lokalnych wystąpień istnieje. Raport audits/complex_analysis_i/2026-12-12-AZ1-22-skeptical-01.md. Stabilizacje I i II zachowane 13/13. Formalne rejestry, archiwa, resolver, CI/PDF i aktywacja otwarte. Następnie sceptyczny odbiór sekcji 3–4 (4 dowody), potem sekcji 5. Przydział bez zmian.
+
+
+### 12.12.2026 — AZ1-22, sceptyczny odbiór, partia 2/3
+
+Czysty sceptyczny odczyt sekcji 3–4 (769 wierszy, 4 dowody, pozostałe jednostki teoretyczne). R3/S3 PASS lokalny, próby obalenia dla atomów wewnątrz i na brzegu, nieskończonego potencjału, jednoznaczności rozkładu i Greena, małego promienia oraz osobliwości całek bez nowych defektów. Łącznie 10/13 dowodów, 4/5 sekcji sceptycznego odbioru. Blob 8fd491133c4462f3b0939d95c2fedd8037502c88 bez zmian, 8/8 bezpośrednich blobów zgodnych, 18/18 różnych kwalifikowanych celów i 16/16 lokalnych wystąpień istnieje. Raport audits/complex_analysis_i/2026-12-12-AZ1-22-skeptical-02.md. Stabilizacje I i II zachowane 13/13. Formalne rejestry, archiwa, resolver, CI/PDF i aktywacja otwarte. Następnie sceptyczny odbiór sekcji 5 (3 dowody i pozostałe jednostki), domknięcie odbioru matematycznego 2+1. Przydział bez zmian.
