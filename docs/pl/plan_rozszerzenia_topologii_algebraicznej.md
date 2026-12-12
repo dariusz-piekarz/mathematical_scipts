@@ -1090,3 +1090,7 @@ Właściciel AT. Blob 5e1fd1a65d753f1c6abe494b185835925adbd8e9 -> f55d097cea3f2a
 ## AT — AT-16 DK-01, sekcja 5 (12.12.2026)
 
 Właściciel AT. Blob f55d097cea3f2a94890e02dd541a900b07000cf5 -> 9148406e4a9ae439ce0d9be7bf99e382f4a64e6c. Lokalnie odebrano definicję klas stabilnych, strukturę grupy i składanie, stwierdzenie o stabilizacji z dowodem (adjunkcja, kryterium komórkowe, korekta radialna, HEP) i uwagę. Pokrycie 2477/2698 wierszy, 5/7 sekcji, 9/10 dowodów, 3/5 przykładów. Etykiety i pozostałe jednostki zachowane. Globalny lokalny DK-01 16/37. Historyczne E3/DG-01 zachowane. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-section-05.md). Resolver, CI/PDF, archiwa i rejestry otwarte. Następnie sekcja 6 — widma, widmo sferyczne, widmo Eilenberga–Mac Lane'a i reprezentacja kohomologii.
+
+## AT — AT-16 DK-01, sekcje 6–7 (12.12.2026)
+
+Właściciel AT. Blob 9148406e4a9ae439ce0d9be7bf99e382f4a64e6c -> 36c80e8f69493da51726347898e37675402c253b. Lokalnie odebrano widma, widmo sferyczne, HA, reprezentację kohomologii z dowodem, uwagę spektralną i końcowy argument Sq^2. Pokrycie 2792/2792 wierszy, 7/7 sekcji, 10/10 dowodów, 5/5 przykładów, 2/2 rysunki źródłowo. Lokalny DK-01 AT-16 domknięty; globalny lokalny DK-01 17/37. Historyczne E3/DG-01 zachowane. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-sections-06-07.md). Resolver, CI/PDF, archiwa i rejestry otwarte. Następnie zbiorczy odbiór techniczny AT-16 — uzgodnienie rejestrów i zależności, resolver produkcyjny, CI/PDF i kontrola wizualna.
