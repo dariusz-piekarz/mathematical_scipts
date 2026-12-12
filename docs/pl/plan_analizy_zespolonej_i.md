@@ -1487,3 +1487,8 @@ Przypięta baza ITER6 b47b42a8b0c355ce1f4ae0807078955d5bfbac81, lokalny zakres 4
 ### 13.12.2026 — AZ I, centralny odbiór techniczny, partia 2
 
 PR #30: dedykowany CI 49039583884 PASS, 364/364 stron PDF zgodnych z poprzednim odbiorem, resolver produkcyjny PASS; sześć REVIEW, pięć akceptacji kontekstowych, jedno dopisanie obszaru całkowania AZ1-24. R/CI/PDF 27/28 niezmienionych źródeł z dowodami w kanonicznym rejestrze, AZ1-24 stale do odświeżenia technicznego, bloby uzgodnione. Raport audits/complex_analysis_i/2026-12-13-AZ1-central-candidate-02.md. Następnie odebrać aktualne bramki i PDF AZ1-24; formalizacja M/E/DK-01 na istniejących raportach, importerzy, manifest, historia archiwalna i scalenie. Bez ponawiania matematyki.
+
+
+### 13.12.2026 — AZ I, centralny odbiór partia 3
+
+PR #30, kandydat e70c153: bramka terminologii i resolvera 49040237083 PASS, dedykowany CI 49040237108 PASS, PDF 364 strony, 363 identyczne i str. 359 odebrana wizualnie. R/CI/PDF 28/28, formalne M/E/DK-01 AZ1-23/24 na istniejących dowodach, bez ponawiania matematyki. Raport audits/complex_analysis_i/2026-12-13-AZ1-central-candidate-03.md. Następnie uzgodnienie formalnych rejestrów pozostałych 26 rozdziałów na istniejących raportach, manifest/importerzy/archiwa oraz odbiór końcowych bramek i scalenie.
