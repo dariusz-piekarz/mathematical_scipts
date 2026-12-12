@@ -1160,3 +1160,7 @@ LIE-owner; raport audits/lie_algebras/2026-12-12-LIE-final-technical-registry.md
 
 ### LIE — uzgodnienie bieżącego ITER6 po odbiorze końcowym (12.12.2026)
 LIE-owner; raport audits/lie_algebras/2026-12-12-LIE-current-base-reconciliation-04.md. 15 rozłącznych ścieżek ITER6 zachowane, 0 zmian w 48 ścieżkach aktualnych zależności M/E. CI/PDF LIE zachowane w zakresie odebranych wejść. Zmiana AM2-31 wymaga ponownego globalnego resolvera, nie kompilacji LIE. Integracja ITER6 i centralna bramka notacyjna otwarte.
+
+
+### LIE — przekazanie do centralnego odbioru integracyjnego
+Raport audits/lie_algebras/2026-12-12-LIE-central-handoff.md. Resolver scalonego kandydata 48999277435 PASS 25062/25062; gradacja i zwartość ciągowa PASS. Lokalne zadania LIE domknięte; PR #21 draft, centralne bramki i końcowy resolver na uzgodnionej migawce ITER6 otwarte. Bez ponawiania audytów ani kompilacji identycznych wejść.
