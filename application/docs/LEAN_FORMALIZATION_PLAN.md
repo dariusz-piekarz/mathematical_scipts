@@ -1,5 +1,12 @@
 # Lean Formalization — plan wdrożenia do Atlasu matematycznego
 
+## Kryterium dla dwóch podprzestrzeni w pilotażu L1.3
+
+Przydział tej partii obejmuje `application/lean/src/LA01_TwoSubspaces.lean`
+i mapowanie `thm:lin-unia` z LA-01, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`. Wyniki i punkt wznowienia
+zapisano w [dzienniku Atlasu](ATLAS_DEVELOPMENT_PROGRESS.md).
+
 ## Rodziny podprzestrzeni w pilotażu L1.3
 
 Przydział tej partii obejmuje wyłącznie `application/lean/src/LA01_SubspaceFamilies.lean`

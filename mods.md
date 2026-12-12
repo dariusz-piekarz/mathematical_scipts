@@ -1,5 +1,18 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## LA-01 — kryterium dla dwóch podprzestrzeni
+
+Dodano formalizację istniejącego twierdzenia `thm:lin-unia`. Istnienie
+podmodułu o zadanym zbiorze elementów reprezentuje warunek, że suma
+zbiorów dwóch podprzestrzeni jest podprzestrzenią. Lean weryfikuje
+równoważność z zawieraniem w jednym z dwóch kierunków. Dowód wykorzystuje
+wektory z obu różnic zbiorów oraz domknięcie na odejmowanie, zgodnie
+z dowodem LaTeX. Klasyczny wybór świadków jest jawny w dowodzie.
+
+Nowy wpis manifestu ma status `needs_review`. Istniejący test obejmuje
+etykietę źródłową i kompletność wykazu deklaracji. Polecenia kompilacji
+i audytu manifestu są w `manual.md`.
+
 ## LA-01 — rodziny podprzestrzeni
 
 Rozszerzono pilotaż o przecięcia oraz sumy zbiorów rodzin podprzestrzeni

@@ -1,5 +1,17 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — kryterium dla dwóch podprzestrzeni, 12.12.2026
+
+Na bazie `09ef349f6` dodano mapowanie `thm:lin-unia` i deklarację
+`la01_two_subspaces_union_iff` w `application/lean/src/LA01_TwoSubspaces.lean`.
+Kanonem jest rozdział LA-01, blob `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`.
+Manifest obejmuje 14 mapowań, w tym 5 z wpisanym `approved` i 9 ze statusem
+`needs_review`. Cel pilotażu to 20–30 mapowań.
+Test manifestu przeszedł 19/19. Blob poprawionego pliku Lean to
+`5d013f72a2d261793e684c295ccdab5e387dd01a`. Stan `testing` do właściwego CI.
+Po nim następna planowana partia to
+`thm:lin-skonczona-unia-nieskonczone-cialo` z tego samego rozdziału LA-01.
+
 ## Lean L1.3 — rodziny podprzestrzeni LA-01, 12.12.2026
 
 Na bazie `c6a1df938` dodano dwa mapowania i trzy deklaracje w

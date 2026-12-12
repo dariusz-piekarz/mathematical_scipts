@@ -142,6 +142,7 @@ class LeanSourcePinTests(unittest.TestCase):
                 "la01-subspace-criterion": "thm:lin-kryterium-podprzestrzeni",
                 "la01-subspace-intersection": "thm:lin-przeciecie",
                 "la01-subspace-directed-union": "thm:lin-unia-skierowana",
+                "la01-two-subspaces-union": "thm:lin-unia",
             },
         )
         canonical = "chapters/pl/linear_algebra/01-przestrzenie-wektorowe.tex"
