@@ -1,0 +1,30 @@
+name: LIE 18-27 isolated integration preflight
+on:
+  push:
+    branches:
+      - lie-18-27-integration-preflight-2026-12-12
+    paths:
+      - '.github/workflows/lie-18-27-integration-preflight.yml'
+      - 'audits/lie_algebras/preflight_lie_18_27.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Baseline and hypothetical activation with production resolver
+        run: python audits/lie_algebras/preflight_lie_18_27.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lie-18-27-preflight
+          path: lie-preflight.json
+          if-no-files-found: error
