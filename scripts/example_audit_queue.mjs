@@ -51,6 +51,30 @@ function revalidatedMapMatches(c,blobs,current,revalidated){
     Object.entries(map).every(([p,h])=>typeof blobs[p]==="string"&&blobs[p]===h));
 }
 
+function partitionedEvidence(c, evidence, blobs, current, verified, revalidated, sameDeps){
+  const partitions=c.example_review_partitions, n=c.examples_total;
+  if(!Array.isArray(partitions)||!Number.isInteger(n)||n<1||c.status!=="E3"||
+    c.stage!=="accepted"||!c.formal_acceptance_report)return false;
+  const seen=new Set(),used=new Set();
+  for(const p of partitions){
+    if(!Array.isArray(p?.units)||!p.units.length||!Number.isInteger(p.stabilization_index)||
+      !Number.isInteger(p.skeptical_index)||p.stabilization_index<0||p.skeptical_index<=p.stabilization_index||
+      used.has(p.stabilization_index)||used.has(p.skeptical_index))return false;
+    const a=evidence[p.stabilization_index],b=evidence[p.skeptical_index];
+    if(!a||!b||a.phase!=="stabilization"||b.phase!=="skeptical_confirmation"||
+      !a.review_id||!b.review_id||a.review_id===b.review_id||!a.report||!b.report||a.report===b.report)return false;
+    for(const e of [a,b]){
+      if(e.clean!==true||e.blob!==c.reviewed_blob||!e.dependency_blobs||
+        typeof e.dependency_blobs!=="object"||Array.isArray(e.dependency_blobs)||
+        (verified&&!dependenciesMatch(c,e.dependency_blobs,blobs,current,revalidated)))return false;
+    }
+    if(!sameDeps(a.dependency_blobs,b.dependency_blobs))return false;
+    for(const u of p.units){if(!Number.isInteger(u)||u<1||u>n||seen.has(u))return false;seen.add(u)}
+    used.add(p.stabilization_index);used.add(p.skeptical_index);
+  }
+  return seen.size===n&&used.size===evidence.length;
+}
+
 export function planQueue(catalog,registry,config,blobs=null) {
   const validStatuses=new Set(["E0","E1","E2","E3"]);
   const bookMap=new Map(catalog.books.map(b=>[b.id,b]));
@@ -103,10 +127,13 @@ export function planQueue(catalog,registry,config,blobs=null) {
          (verified&&!dependenciesMatch(c,e.dependency_blobs,blobs,current,revalidated))) break;
       baseline=e.dependency_blobs; ids.add(e.review_id); reports.add(e.report); clean++;
     }
+    const partitioned=c.example_review_partitions!=null;
+    const partitionValid=partitioned&&!stale&&partitionedEvidence(c,evidence,blobs,current,verified,revalidated,sameDeps);
+    if(partitionValid)clean=2;
     row.clean_audits=clean;
-    const evidenceStale=evidence.length>0&&(clean!==Math.min(evidence.length,required)||
+    const evidenceStale=partitioned?!partitionValid:evidence.length>0&&(clean!==Math.min(evidence.length,required)||
       (direct&&(evidence.length!==1||!c.review_scope||["none","partial"].includes(c.review_scope))));
-    row.audit_route=direct?"direct_e3":stabilizationCount===2?"stabilization_2plus1":"stabilization_1plus1";
+    row.audit_route=partitioned?"partitioned_1plus1":direct?"direct_e3":stabilizationCount===2?"stabilization_2plus1":"stabilization_1plus1";
     if(c.status==="E3"&&!stale&&!evidenceStale&&currentDependenciesValid&&c.reviewed_blob) {
       closed.push({...row,verified}); continue;
     }

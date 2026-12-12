@@ -25,3 +25,16 @@ test('rejects drift in additional dependencies',()=>{const x=entry();x.revalidat
 test('rejects stale historical dependency with no clean audit evidence',()=>{const x=entry();delete x.clean_audit_evidence;x.dependency_revalidations=[];stale(x)});
 test('keeps ordinary historical E3 on matching source and dependencies',()=>{const x=entry();delete x.candidate_blob;delete x.consolidation_revalidation;delete x.revalidated_dependency_blobs;closed(x,{[path]:a,[dep]:c})});
 test('does not promote E2 via consolidation evidence',()=>{const x=entry();x.status='E2';assert.equal(run(x).counts.closed,0)});
+
+const partitioned=()=>{
+ const x=entry(),[s,k]=x.clean_audit_evidence;
+ x.examples_total=3;
+ x.clean_audit_evidence=[s,{...s,review_id:'2',report:'2.md'},{...k,review_id:'2',report:'2.md'},{...k,review_id:'3',report:'3.md'}];
+ x.example_review_partitions=[{units:[1,3],stabilization_index:0,skeptical_index:2},{units:[2],stabilization_index:1,skeptical_index:3}];
+ return x;
+};
+test('partitioned 1+1 preserves complete unit coverage across shared reports',()=>closed(partitioned()));
+test('partitioned coverage rejects missing unit',()=>{const x=partitioned();x.example_review_partitions[0].units=[1];stale(x)});
+test('partitioned coverage rejects duplicate unit',()=>{const x=partitioned();x.example_review_partitions[1].units=[3];stale(x)});
+test('partitioned coverage rejects same review within a unit pair',()=>{const x=partitioned();x.example_review_partitions[0].skeptical_index=1;stale(x)});
+test('partitioned coverage rejects stale dependency in any unit',()=>{const x=partitioned();x.clean_audit_evidence[3].dependency_blobs={[dep]:e};stale(x)});
