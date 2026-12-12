@@ -13,7 +13,7 @@ from fastapi import HTTPException
 from backend.generator import closure
 from backend.label_registry import Owner, resolve
 from backend.latex_parser import build_database, parse_document, module_id
-from tests.canonical_migration_fixture import ALIASES, canonical_owner, reference_status, assert_reference_targets, reading_literal
+from tests.canonical_migration_fixture import ALIASES, canonical_owner, reference_status, assert_reference_targets, reading_literal, expected_owner
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -99,13 +99,13 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
                        "aa:def:krull-dimension": "AA-39",
                        "aa:tw:transcendence-degree": "AA-37"},
         }
-        target_ids = {canonical_owner(m) for labels in expected_labels.values() for m in labels.values()}
+        target_ids = {expected_owner(s, m, lab) for s, labels in expected_labels.items() for lab, m in labels.items()}
         alg_ids = set(expected_labels)
         books = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))["books"]
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp) / "pl"
             for book in books:
-                if book["id"] not in {"algebraic_geometry", "abstract_algebra", "galois_theory"}:
+                if book["id"] not in {"algebraic_geometry", "abstract_algebra", "galois_theory", "commutative_algebra"}:
                     continue
                 wanted = alg_ids if book["id"] == "algebraic_geometry" else target_ids
                 for path in book["chapters"]:
@@ -126,7 +126,7 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
                     " LEFT JOIN entities t ON r.target_entity=t.id"
                     " WHERE r.command='atlasref' AND r.source_document LIKE 'ALG-%'"
                 ).fetchall()
-                expected = {(s, reading_literal(s, dst, lab), canonical_owner(dst)) for s, labels in expected_labels.items()
+                expected = {(s, reading_literal(s, dst, lab), expected_owner(s, dst, lab)) for s, labels in expected_labels.items()
                             for lab, dst in labels.items()}
                 found = {(r["source_document"], r["target_label"], r["target_document"])
                          for r in rows}
@@ -145,15 +145,15 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
                         nodes = {n["id"]: n["module"] for n in graph["nodes"]}
                         edge = ("ALG-01", "TG-02") if left == "geometria algebraiczna" else ("TG-02", "ALG-01")
                         self.assertIn(edge, {(nodes[e["source"]], nodes[e["target"]]) for e in graph["edges"]})
-                for left, right in [("geometria algebraiczna", "algebra abstrakcyjna"),
-                                    ("algebra abstrakcyjna", "geometria algebraiczna")]:
-                    for granularity in ("module", "section", "entity"):
-                        graph = bipartite_graph(con, left, right, granularity, 1, 250)
-                        nodes = {n["id"]: n["module"] for n in graph["nodes"]}
-                        actual = {(nodes[e["source"]], nodes[e["target"]]) for e in graph["edges"]}
-                        if left == "algebra abstrakcyjna":
-                            actual = {(b, a) for a, b in actual}
-                        self.assertTrue({(s,t) for s,t in pairs if not t.startswith("TG-")} <= actual)
+                for prefix, domain in (("AA-", "algebra abstrakcyjna"), ("AP-", "algebra przemienna")):
+                    for left, right in (("geometria algebraiczna", domain), (domain, "geometria algebraiczna")):
+                        for granularity in ("module", "section", "entity"):
+                            graph = bipartite_graph(con, left, right, granularity, 1, 250)
+                            nodes = {n["id"]: n["module"] for n in graph["nodes"]}
+                            actual = {(nodes[e["source"]], nodes[e["target"]]) for e in graph["edges"]}
+                            if left == domain:
+                                actual = {(b, a) for a, b in actual}
+                            self.assertTrue({(s,t) for s,t in pairs if t.startswith(prefix)} <= actual)
 
 
     def test_qualified_reference_never_guesses_duplicate_owner(self):

@@ -5,7 +5,7 @@ import sqlite3
 import tempfile
 import unittest
 
-from tests.canonical_migration_fixture import ALIASES, canonical_owner, reference_status, reading_literal
+from tests.canonical_migration_fixture import ALIASES, canonical_owner, reference_status, reading_literal, expected_owner
 from backend.graph_coverage import graph_coverage, reading_reference_issues
 from backend.latex_parser import build_database, module_id
 
@@ -363,11 +363,11 @@ class GraphCoverageTest(unittest.TestCase):
             ("AA-18", "ALG-04", "tw:lokalizacja-plaska"),
             ("LA-29", "ALG-02", "def:projective-space"),
         )
-        def current_target(target, label):
+        def current_target(source, target, label):
             # LA-22 here is the present Frobenius chapter, not historical TS-01.
-            return target if label == 'thm:lin19-frobenius' else canonical_owner(target)
+            return target if label == 'thm:lin19-frobenius' else expected_owner(source, target, label)
 
-        needed = {canonical_owner(source) for source, _, _ in expected} | {current_target(target, label) for _, target, label in expected}
+        needed = {canonical_owner(source) for source, _, _ in expected} | {current_target(source, target, label) for source, target, label in expected}
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "pl"
@@ -389,7 +389,7 @@ class GraphCoverageTest(unittest.TestCase):
             with closing(sqlite3.connect(db)) as con, con:
                 edges = {(e["source"], e["target"]): e for e in graph_coverage(con)["edges"]}
                 for original_source, original_target, label in expected:
-                    source, target = canonical_owner(original_source), current_target(original_target, label)
+                    source, target = canonical_owner(original_source), current_target(original_source, original_target, label)
                     with self.subTest(source=source, target=target, label=label):
                         rows = con.execute(
                             "SELECT status,target_document,target_entity "
@@ -397,7 +397,8 @@ class GraphCoverageTest(unittest.TestCase):
                             "AND command='atlasref' AND target_label=?",
                             (source, reading_literal(original_source, original_target, label)),
                         ).fetchall()
-                        self.assertEqual(len(rows), 1)
+                        self.assertEqual(len(rows), 2 if (source, target, label) == ('ALG-04', 'AP-02', 'aa:tw:localization-universal') else 1)
+                        self.assertTrue(all(row == rows[0] for row in rows))
                         status, owner, entity = rows[0]
                         self.assertEqual(status, reference_status(reading_literal(original_source, original_target, label), target))
                         self.assertEqual(owner, target)
