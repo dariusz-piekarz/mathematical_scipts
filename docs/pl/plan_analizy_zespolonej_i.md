@@ -1062,3 +1062,7 @@ Odczyt 1271/1271 wierszy, 15/15 dowodów i 27 grup jednostek. R3 bez defektów, 
 ### 12.12.2026 — AZ1-20, punktowe domknięcie pierwszej stabilizacji
 
 Blob f6d5020713482d22259fcfd315407d11f3017ddf bez zmian. Cztery poprawione dowody i kontekst półpłaszczyzny wraz ze stykami Q/granica czyste R3/S3; 11 pozostałych środowisk proof identycznych z wcześniejszym odczytem, bez ich ponawiania. Pierwsza stabilizacja 15/15, pełne pokrycie obu raportów. 10/10 bezpośrednich blobów zgodnych, 7/7 zewnętrznych zgodnych z ITER6 79ea93d79ac4ffe6577a1f44cc522be4dc73f31d, 23/23 celów kwalifikowanych, 28 wystąpień, 16/16 lokalnych, 24 etykiety. Raport audits/complex_analysis_i/2026-12-12-AZ1-20-targeted-stabilization-01.md. Bez zmian TeX, aktywacji, formalnych awansów, CLI, produkcyjnego resolvera, pełnych archiwów i CI/PDF. Następnie druga odrębna stabilizacja wszystkich pięciu sekcji, 15 dowodów i tekst ciągły. Przydział bez zmian.
+
+### 12.12.2026 — AZ1-20, druga stabilizacja
+
+Pełny odrębny czysty odczyt 1283/1283 wierszy, 15/15 dowodów, 27/27 grup jednostek R3/S3, brak nowych defektów; źródło f6d5020713482d22259fcfd315407d11f3017ddf bez zmian. Pierwsza i druga stabilizacja 100%. 10/10 bezpośrednich blobów zgodnych, 23/23 różnych celów kwalifikowanych, 28 wystąpień, 16/16 lokalnych i 24 etykiety. Raport audits/complex_analysis_i/2026-12-12-AZ1-20-stabilization-02.md. Bez formalnych awansów, aktywacji, wykonawczego resolvera, CLI, archiwów i CI/PDF. Następnie sceptyczny odbiór 2+1 całego rozdziału. Przydział bez zmian.
