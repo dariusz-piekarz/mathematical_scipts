@@ -50,7 +50,28 @@ class ALGGlobalIntegration(unittest.TestCase):
             all_text,
         )
         self.assertEqual(len(labels), len(set(labels)))
-        self.assertEqual(len(labels), 397)
+        # Eight AP-07 labels and one AP-06 label were moved out of ALG I.
+        # Keep the historical count reconciliation and require every target.
+        self.assertEqual(len(labels), 397 - 8 - 1)
+        ap_dir = ROOT / "chapters/pl/commutative_algebra"
+        ap06 = next(ap_dir.glob("06-*.tex")).read_text(encoding="utf-8")
+        ap07 = next(ap_dir.glob("07-*.tex")).read_text(encoding="utf-8")
+        moved = {
+            "lem:integral-finite": "aa:tw:integral-finite-type-finite-module",
+            "lem:determinant-integral": "aa:tw:integral-finite-type-finite-module",
+            "lem:field-integral": "lem:field-integral",
+            "tw:integrality-module": "aa:lem:integrality-determinant",
+            "lem:integral-field": "lem:field-integral",
+            "tw:lying-over": "aa:tw:integral-lying-over",
+            "tw:incomparability": "aa:tw:integral-incomparability",
+            "tw:going-up": "aa:tw:integral-going-up",
+        }
+        for previous, target in moved.items():
+            with self.subTest(migrated=previous):
+                self.assertNotIn(previous, labels)
+                self.assertEqual(ap07.count(r"\label{" + target + "}"), 1)
+        self.assertNotIn("tw:lokalizacja-plaska", labels)
+        self.assertEqual(ap06.count(r"\label{tw:lokalizacja-plaska}"), 1)
         # Spectrum is now owned by AP-01; its former ALG definition must
         # not reappear in the monolith or the active ALG chapters.
         self.assertNotIn("ga:def:prime-spectrum", labels)
