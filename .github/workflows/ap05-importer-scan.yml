@@ -1,0 +1,57 @@
+# Temporary read-only scan, AP-05 draft branch only. Exclude from production merge.
+name: AP-05 pinned importer scan
+on:
+  push:
+    branches:
+      - ap-05-inactive-draft-2026-12-12
+    paths:
+      - '.github/workflows/ap05-importer-scan.yml'
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d998e5dd4e2895075792f4a6a51b683a08e02b60
+          path: iter6
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e385eb49148013ee58d797021e7ddf6482a86f36
+          path: candidate
+          persist-credentials: false
+      - name: Scan tracked files on pinned revisions
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          keys = ('aa:tw:noether-finite-presentation','aa:prz:noether-finite-presentation-z6')
+          for directory, expected in [('iter6','d998e5dd4e2895075792f4a6a51b683a08e02b60'),('candidate','e385eb49148013ee58d797021e7ddf6482a86f36')]:
+              root = pathlib.Path(directory)
+              def git(*args):
+                  return subprocess.run(['git','-C',directory,*args],capture_output=True,check=True)
+              sha = git('rev-parse','HEAD').stdout.decode().strip()
+              assert sha == expected, (sha,expected)
+              paths = git('ls-files','-z').stdout.decode().strip('\x00').split('\x00')
+              active = {p for b in json.loads((root/'catalog/books.json').read_text())['books'] for p in b['chapters']}
+              chapter = {p for p in paths if p.startswith('chapters/pl/') and p.endswith('.tex')}
+              missing = active-set(paths)
+              assert not missing, missing
+              matches = subprocess.run(['git','-C',directory,'grep','-n','-I','-F','-e',keys[0],'-e',keys[1],'--'],capture_output=True)
+              assert matches.returncode in (0,1), matches.stderr.decode()
+              rows = []
+              for line in matches.stdout.decode('utf-8',errors='strict').splitlines():
+                  p, number, value = line.split(':',2)
+                  group = ('active_chapter' if p in active else 'other_chapter' if p in chapter else
+                           'book' if p.startswith('books/') else 'archive' if p.startswith('sources/') else
+                           'draft' if p.startswith('drafts/') else 'test' if '/test' in p or p.startswith('tests/') else
+                           'registry' if p.startswith('catalog/') or p.startswith('application/config/') else
+                           'historical_or_other')
+                  rows.append(dict(path=p,line=int(number),group=group,labels=[k for k in keys if k in value],excerpt=value[:400]))
+              print('AP05_SUMMARY '+json.dumps(dict(snapshot=sha,tracked=len(paths),active_chapters=len(active),chapter_files=len(chapter),noncatalog_chapters=sorted(chapter-active),groups={g:sum(x['group']==g for x in rows) for g in sorted({x['group'] for x in rows})}),ensure_ascii=False))
+              for row in rows:
+                  print('AP05_MATCH '+json.dumps(row,ensure_ascii=False))
+          PY
