@@ -1,0 +1,47 @@
+name: AM2 isolated interaction acceptance
+on:
+  push:
+    branches:
+      - am2-interactive-acceptance-20261213
+    paths:
+      - application/tests/browser_am2_interactive_acceptance.py
+      - .github/workflows/am2-interactive-acceptance-staging.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  am2-interactions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: application
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require pinned checkout
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install reader and browser
+        run: |
+          python -m pip install -r requirements.txt playwright
+          python -m playwright install --with-deps chromium
+          python scripts/install_math_renderer.py
+          python -m py_compile tests/browser_am2_interactive_acceptance.py
+      - name: Build reader index
+        run: |
+          mkdir -p data
+          set +e
+          python backend/latex_parser.py index --source ../chapters/pl --recursive --db data/biblioteka.db --aliases config/ALIASY_PO_SCALENIACH.json --report data/am2_interaction_index.json
+          result=$?
+          set -e
+          test "$result" = 0 || test "$result" = 2
+      - name: Execute only AM2 physical controls and WebGL checks
+        run: python tests/browser_am2_interactive_acceptance.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: am2-interactive-acceptance
+          path: application/data/am2-interactive-acceptance.json
+          if-no-files-found: warn
