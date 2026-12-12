@@ -1,5 +1,17 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — usuwanie zbędnych generatorów, 12.12.2026
+
+Na bazie `054444fd3` dodano deklarację `la01_exists_basis_subfamily` w
+`application/lean/src/LA01_ExtractBasis.lean`. Mapowanie dotyczy
+`lem:lin-usuwanie-generatorow` z LA-01. Blob TeX to
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`, a blob Lean to
+`cb93e60ad884e76250567e11db66317f8558916c`.
+Manifest obejmuje 20 mapowań, w tym 5 z wpisanym `approved` i 15 ze statusem
+`needs_review`. Stan partii to `testing` do właściwego CI. Kolejny krok
+to przygotowanie pakietu źródeł i deklaracji do niezależnego audytu
+semantycznego pilotażu.
+
 ## Lean L1.3 — skończony charakter rozpinania i niezależności, 12.12.2026
 
 Na bazie `73f85488f` dodano deklaracje `la01_span_eq_union_finite_subfamilies`

@@ -1,5 +1,19 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## LA-01 — usuwanie zbędnych generatorów
+
+Sformalizowano wniosek `lem:lin-usuwanie-generatorow`. Iniekcja z indeksów
+podrodziny do `Fin n` zachowuje wybór różnych indeksów wejściowych i
+gwarantuje skończoność podrodziny. Niezależność liniowa oraz rozpiętość
+równa `⊤` wyrażają warunki bycia bazą. Dowód używa ogólnego wyniku
+`exists_linearIndependent'` z Mathlib i przenosi rozpinanie przez
+równość rozpiętości. Wykazuje istnienie podrodziny, a algorytm
+usuwania opisany w LaTeX pozostaje poza zakresem deklaracji Lean.
+Brak założenia `n > 0` dopuszcza pustą rodzinę rozpinającą przestrzeń zerową.
+
+Nowe mapowanie ma status `needs_review`. Istniejący test sprawdza etykietę
+i wykaz deklaracji. Polecenia kompilacji i testu zapisano w `manual.md`.
+
 ## LA-01 — skończony charakter rozpinania i niezależności
 
 Sformalizowano oba wnioski z `prop:lin-skonczony-charakter`. Dowód równości
