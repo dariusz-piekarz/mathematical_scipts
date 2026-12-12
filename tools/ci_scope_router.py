@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import json
+import re
 from pathlib import Path
 import subprocess
 from ci_input_fingerprint import read_tree, fingerprint
@@ -19,6 +20,14 @@ EVIDENCE_ONLY = {'catalog/math_standards_reviews.json','catalog/audit_registry.j
                  'catalog/global_detail_audit.json','catalog/example_detail_audit.json',
                  'catalog/global_library_inventory.json','catalog/example_detail_queue.json',
                  'application/data/AUDYT_ROZDZIALOW.csv','AGENTS.md','tools/test_ci_routing.py'}
+# These files implement or test reference/lexical routing; the RTPC compile
+# job does not import them. A change still requires the reference contract.
+REFERENCE_GATE_ONLY = {'tools/check_math_standards.py','tools/scoped_merge_gate.py',
+                       'tools/ci_input_fingerprint.py','tools/ci_scope_router.py',
+                       'tools/test_scoped_merge_evidence.py',
+                       '.github/workflows/math-standards.yml',
+                       '.github/workflows/scoped-merge-evidence-pilot.yml'}
+RTPC_WORKFLOW = '.github/workflows/rtpc-fsg-validation.yml'
 ALGEBRA_BOOKS = {'abstract_algebra','galois_theory','differential_algebra','representation_theory',
                  'lie_algebras','category_theory','linear_algebra'}
 # Exact existing per-book reader preambles; unknown names are not silently exempted.
@@ -46,7 +55,7 @@ def catalog(root):
 def book_paths(b):
     return {b['entrypoint'],*b['chapters'],*b.get('supplements',[])}
 
-def route(before,after,changed):
+def route(before,after,changed,*,rtpc_validation_unchanged=False):
     bdata,bbooks=before
     cdata,cbooks=after
     paths={}
@@ -68,32 +77,40 @@ def route(before,after,changed):
         paths['.github/workflows/aa-tg-validation.yml']=algebra
     selected=set()
     full=False
+    rtpc_full=False
     for p in changed:
         if p=='catalog/books.json':
             if {k:v for k,v in bdata.items() if k!='books'} != {k:v for k,v in cdata.items() if k!='books'}:
-                full=True
+                full=rtpc_full=True
             # Non-Polish entries and ordering can affect the shared catalogue.
             if [x for x in bdata['books'] if x.get('language')!='pl'] != [x for x in cdata['books'] if x.get('language')!='pl']:
-                full=True
+                full=rtpc_full=True
             selected |= {k for k in bbooks.keys()|cbooks.keys() if bbooks.get(k)!=cbooks.get(k)}
             # Reordering existing book entries is a shared catalogue change.
             common=bbooks.keys()&cbooks.keys()
             if [k for k in bbooks if k in common] != [k for k in cbooks if k in common]:
-                full=True
+                full=rtpc_full=True
         elif p in paths:
             selected |= paths[p]
         elif p.startswith('drafts/pl/') and len(p.split('/'))>3 and p.split('/')[2] in all_books:
             selected.add(p.split('/')[2])
+        elif p in REFERENCE_GATE_ONLY:
+            full=True
+        elif p==RTPC_WORKFLOW and rtpc_validation_unchanged:
+            # The independently tested routing wrapper changed, not the
+            # compilation job or its workflow-level execution inputs.
+            continue
         elif p in EVIDENCE_ONLY or p.startswith(('audits/','docs/','application/docs/')) or p in {'README.md','CHANGELOG.md','manual.md'}:
             continue
         else:
             # Aliases, macros, workflows, tests, parser and unregistered sources
             # are not safely scoped by path alone.
-            full=True
+            full=rtpc_full=True
+    rtpc_required=rtpc_full or bool(selected&RTPC_BOOKS)
     if full:
-        selected |= bbooks.keys()|cbooks.keys()
+        selected |= all_books
     return {'full':full,'books':sorted(selected),'reference_required':bool(selected or full),
-            'rtpc_required':full or bool(selected&RTPC_BOOKS),'changed_paths':sorted(changed)}
+            'rtpc_required':rtpc_required,'changed_paths':sorted(changed)}
 
 def git(root,*args):
     return subprocess.check_output(['git','-C',str(root),*args])
@@ -129,6 +146,39 @@ def terminology(before,after,paths,full=False):
             unrelated.append(f)
     return {'passed':not blocked,'blocking':blocked,'unrelated_existing':unrelated,
             'global_pending':len(blocked)+len(unrelated),'candidate_findings':len(after)}
+
+
+
+def rtpc_execution_body(source):
+    """Normalize only the known scope wrapper, preserving all execution inputs.
+
+    This is deliberately not a generic YAML parser. Any unexpected structure
+    returns None and therefore forces validation. Scope job is separately tested.
+    """
+    prefix,sep,jobs=source.partition('\njobs:\n')
+    if not sep or jobs.count('\n  validation:\n')>1:
+        return None
+    if jobs.startswith('  validation:\n'):
+        validation=jobs
+    elif jobs.startswith('  scope:\n') and '\n  validation:\n' in jobs:
+        wrapper,sep,tail=jobs.partition('\n  validation:\n')
+        if any(not line.startswith('    ') for line in wrapper.splitlines()[1:] if line.strip()):
+            return None
+        validation='  validation:\n'+tail
+        expected="  validation:\n    needs: scope\n    if: needs.scope.outputs.required == 'true'\n"
+        if not validation.startswith(expected):
+            return None
+        validation='  validation:\n'+validation[len(expected):]
+    else:
+        return None
+    if any(re.match(r'^\S|^  \S',line) for line in validation.splitlines()[1:] if line.strip()):
+        return None
+    return prefix+'\njobs:\n'+validation
+
+def same_rtpc_execution(base_root,candidate_root):
+    old=rtpc_execution_body((base_root/RTPC_WORKFLOW).read_text(encoding='utf-8'))
+    new=rtpc_execution_body((candidate_root/RTPC_WORKFLOW).read_text(encoding='utf-8'))
+    return old is not None and old==new
 
 
 def index_identity(root, revision):
@@ -180,7 +230,7 @@ def main():
             raise ValueError('Checkout identity mismatch')
     changed=set(git(a.candidate_root,'diff','--name-only','--no-renames','-z',a.base_sha,a.candidate_sha).decode().split('\0'))-{''}
     before,after=catalog(a.base_root),catalog(a.candidate_root)
-    report=route(before,after,changed)
+    report=route(before,after,changed,rtpc_validation_unchanged=same_rtpc_execution(a.base_root,a.candidate_root) if RTPC_WORKFLOW in changed else False)
     report.update(base_sha=a.base_sha,candidate_sha=a.candidate_sha)
     if report['reference_required']:
         first=index_identity(a.base_root,a.base_sha)

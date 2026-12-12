@@ -3,7 +3,7 @@ from collections import Counter
 from check_math_standards import context_scan, apply_approval, export_context_approvals
 from scoped_merge_gate import Snapshot, gate
 from ci_input_fingerprint import fingerprint
-from ci_scope_router import route, terminology, catalog_scope, require_index_coverage
+from ci_scope_router import route, terminology, catalog_scope, require_index_coverage, rtpc_execution_body
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -193,6 +193,34 @@ class ActualScopeTests(unittest.TestCase):
             (root/sup).unlink()
             with self.assertRaises(ValueError):
                 catalog_scope(books,{'me'},root)
+
+class IndependentCompileScopeTests(unittest.TestCase):
+    def cat(self):
+        names=('lie_algebras','functional_analysis')
+        books={n:{'id':n,'language':'pl','entrypoint':f'books/pl/{n}.tex',
+                  'chapters':[f'chapters/pl/{n}/01.tex']} for n in names}
+        return {'schema_version':1,'books':list(books.values())},books
+    def test_reference_infrastructure_does_not_repeat_unrelated_compile(self):
+        c=self.cat()
+        r=route(c,c,{'tools/ci_scope_router.py','tools/check_math_standards.py'})
+        self.assertTrue(r['full'])
+        self.assertFalse(r['rtpc_required'])
+    def test_shared_compile_input_still_runs(self):
+        c=self.cat()
+        r=route(c,c,{'tools/ci_scope_router.py','shared/pl/macros.tex'})
+        self.assertTrue(r['rtpc_required'])
+    def test_exact_scope_wrapper_can_be_removed(self):
+        base="name: test\njobs:\n  validation:\n    runs-on: ubuntu-latest\n    steps:\n      - run: make pdf\n"
+        scoped=base.replace("jobs:\n  validation:\n",
+                            "jobs:\n  scope:\n    runs-on: ubuntu-latest\n  validation:\n    needs: scope\n    if: needs.scope.outputs.required == 'true'\n")
+        self.assertEqual(rtpc_execution_body(base),rtpc_execution_body(scoped))
+        self.assertNotEqual(rtpc_execution_body(base),rtpc_execution_body(scoped.replace('make pdf','make changed')))
+        self.assertIsNone(rtpc_execution_body(scoped.replace('needs: scope','needs: other')))
+    def test_workflow_routing_only_change(self):
+        c=self.cat()
+        p='.github/workflows/rtpc-fsg-validation.yml'
+        self.assertFalse(route(c,c,{p},rtpc_validation_unchanged=True)['rtpc_required'])
+        self.assertTrue(route(c,c,{p},rtpc_validation_unchanged=False)['rtpc_required'])
 
 if __name__=='__main__':
     unittest.main()
