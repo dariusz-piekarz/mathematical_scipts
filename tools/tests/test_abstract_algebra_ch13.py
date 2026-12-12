@@ -5,34 +5,46 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "chapters/pl/abstract_algebra/13-pierscienie-noetherowskie-i-twierdzenie-hilberta.tex"
-TXT = SRC.read_text(encoding="utf-8")
+AA_SRC = ROOT / "chapters/pl/abstract_algebra/13-pierscienie-noetherowskie-i-twierdzenie-hilberta.tex"
+AP_SRC = ROOT / "chapters/pl/commutative_algebra/03-noetherowskosc-i-twierdzenie-hilberta.tex"
+AA_TXT = AA_SRC.read_text(encoding="utf-8")
+AP_TXT = AP_SRC.read_text(encoding="utf-8")
+TXT = AP_TXT + "\n" + AA_TXT
 
 
 class AA13Checks(unittest.TestCase):
     def test_01_21_unique_labels(self):
         labels = re.findall(r"\\label\{([^}]+)\}", TXT)
-        self.assertEqual(len(labels), 21)
-        self.assertEqual(len(set(labels)), 21)
+        # Historical aa:def:noether-full is now aa:def:noetherian-ring-intro.
+        expected = (
+            ("aa:ch:noether-hilbert", "aa:def:noetherian-ring-intro", "aa:lem:noether-max-ideal-family", "aa:tw:noether-quotients", "aa:tw:noether-localizations", "aa:prz:noether-local-ring", "aa:def:noether-fg-module", "aa:lem:noether-submodules-free", "aa:tw:noether-submodules-fg", "aa:prz:noether-need", "aa:tw:hilbert-basis", "aa:wn:hilbert-finite-vars", "aa:prz:hilbert-not-pid", "aa:tw:noether-module-finite-algebra", "aa:prz:noether-cusp-algebra", "aa:prz:noether-leading-coefficients-example"),
+            ("aa:tw:noether-finite-presentation", "aa:prz:noether-finite-presentation-z6", "aa:def:primary-ideal", "aa:lem:primary-radical-prime", "aa:prz:primary-decomposition-explicit"),
+        )
+        self.assertEqual(sum(map(len, expected)), 21)
+        self.assertEqual(len(labels), len(set(labels)))
+        for source, historical in zip((AP_TXT, AA_TXT), expected):
+            self.assertTrue(set(historical) <= set(re.findall(r"\\label\{([^}]+)\}", source)))
 
     def test_02_existing_references(self):
-        sources = (ROOT / "chapters/pl/abstract_algebra").glob("*.tex")
-        labels = set().union(*(set(re.findall(r"\\label\{([^}]+)\}", p.read_text(encoding="utf-8"))) for p in sources))
-        missing = set(re.findall(r"\\ref\{([^}]+)\}", TXT)) - labels
-        self.assertEqual(missing, set())
+        for source, directory in ((AP_TXT, "commutative_algebra"), (AA_TXT, "abstract_algebra")):
+            sources = (ROOT / "chapters/pl" / directory).glob("*.tex")
+            labels = set().union(*(set(re.findall(r"\\label\{([^}]+)\}", p.read_text(encoding="utf-8"))) for p in sources))
+            missing = set(re.findall(r"\\ref\{([^}]+)\}", source)) - labels
+            self.assertEqual(missing, set())
 
     def test_03_balanced_proofs_and_environments(self):
-        for env in ("definicja", "twierdzenie", "lemat", "wniosek", "proof", "przyklad"):
-            self.assertEqual(TXT.count(r"\begin{" + env + "}"), TXT.count(r"\end{" + env + "}"))
-        self.assertEqual(TXT.count(r"\begin{proof}"), 10)
+        for source, count in ((AP_TXT, 12), (AA_TXT, 2)):
+            for env in ("definicja", "twierdzenie", "lemat", "wniosek", "proof", "przyklad"):
+                self.assertEqual(source.count(r"\begin{" + env + "}"), source.count(r"\end{" + env + "}"))
+            self.assertEqual(source.count(r"\begin{proof}"), count)
 
     def test_04_terminology(self):
         self.assertNotIn("Pierwiastek ideału", TXT)
-        self.assertIn("Pierwiastnik ideału pierwotnego", TXT)
+        self.assertIn("Pierwiastnik ideału pierwotnego", AA_TXT)
 
     def test_05_zero_module_and_finite_presentation(self):
-        self.assertIn("Gdy $r=0$, suma jest pusta i $M=0$.", TXT)
-        self.assertIn(r"\operatorname{im} A=\ker\varphi", TXT)
+        self.assertIn("Gdy $r=0$, suma jest pusta i $M=0$.", AP_TXT)
+        self.assertIn(r"\operatorname{im} A=\ker\varphi", AA_TXT)
 
     def test_06_ideal_nonprincipal_cotangent_dimension(self):
         for p in (2, 3, 5, 7):
@@ -90,8 +102,8 @@ class AA13Checks(unittest.TestCase):
         self.assertEqual({n % 6 for n in range(-10, 11)}, set(range(6)))
 
     def test_15_math_refs_to_AA12(self):
-        self.assertIn(r"aa:lem:local-ideal-membership", TXT)
-        self.assertIn(r"aa:tw:radical-ideal", TXT)
+        self.assertIn(r"\ref{aa:lem:local-ideal-membership}", AP_TXT)
+        self.assertIn(r"\atlasref{AP-01::aa:tw:radical-ideal}", AA_TXT)
 
     def test_16_no_unjustified_two_proofs_promise(self):
         self.assertNotIn("Twierdzenie Hilberta o bazie można udowodnić na dwa sposoby.", TXT)
