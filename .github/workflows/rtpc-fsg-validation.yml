@@ -55,7 +55,9 @@ jobs:
           fetch-depth: 0
       - id: route
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
+          EVENT_BASE: ${{ github.event.pull_request.base.sha }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
         shell: bash
         run: |
           set -euo pipefail
@@ -63,7 +65,13 @@ jobs:
             echo "required=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          test "$(git rev-parse HEAD^1)" = "$BASE"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n 1 HEAD | awk '{print NF}')" = 3
+          BASE=$(git rev-parse HEAD^1)
+          test "$(git rev-parse HEAD^2)" = "$PR_HEAD"
+          git merge-base --is-ancestor "$EVENT_BASE" "$BASE"
+          git merge-base --is-ancestor "$BASE" "refs/remotes/origin/$BASE_REF"
+          printf 'EVENT_BASE=%s\nPINNED_BASE=%s\nPR_HEAD=%s\n' "$EVENT_BASE" "$BASE" "$PR_HEAD"
           git worktree add --detach "$RUNNER_TEMP/rtpc-scope-base" "$BASE"
           python3 tools/ci_scope_router.py --base-root "$RUNNER_TEMP/rtpc-scope-base" --candidate-root . --base-sha "$BASE" --candidate-sha "$GITHUB_SHA" --route-only --report rtpc-scope.json
           python3 -c 'import json; print("required="+str(json.load(open("rtpc-scope.json"))["rtpc_required"]).lower())' >> "$GITHUB_OUTPUT"
