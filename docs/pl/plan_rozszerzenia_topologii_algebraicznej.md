@@ -972,3 +972,7 @@ CI 48888956162 na 81c18b2 PASS: 219/219 regresji, 7/7 audytora, 0 błędów stru
 ## AT — AT-14 DK-01, sekcje 1–2 (12.12.2026)
 
 Aktywny przydział: właściciel AT, AT-14. Blob ff5486e8d6c6a632d59cb88de4d77d23498ba450 -> 8e7c52600158b371259d252a02d3b6dace42f997; 38 grup doprecyzowań R3/S3, pięć korekt końcowych, lokalna rewalidacja 3 dowodów i przykładu. Zachowano wszystkie 17 etykiet i sekwencję odsyłaczy i środowisk; sekcje 3–8 bez zmian znakowo. Pokrycie 714/2845 wierszy, 2/8 sekcji; globalnie 14/37. [Raport](../../audits/algebraic_topology/2026-12-12-AT-14-DK01-sections-01-02.md). Historyczne E3/DG-01 zachowane. Otwarte: pozostałe sekcje, aktualne CI/PDF, pełny resolver, archiwa i formalne rejestry. Następnie sekcja 3 — niezmiennik k3 dla S².
+
+## AT — AT-14 DK-01, sekcja 3 (12.12.2026)
+
+Właściciel AT. Blob 8e7c52600158b371259d252a02d3b6dace42f997 -> d9a0b25f419448016beef620e4f802af13216b51; 14 grup doprecyzowań i cztery korekty końcowe; lokalny odbiór twierdzenia, dowodu, uwagi i przykładu. Zachowano 17 etykiet, sekcje 1–2 i 4–8 bez zmian. Pokrycie 926/2914 wierszy, 3/8 sekcji, globalnie 14/37. [Raport](../../audits/algebraic_topology/2026-12-12-AT-14-DK01-section-03.md). Historyczne E3/DG-01 zachowane; aktualne CI/PDF, pełny resolver, archiwa i rejestry otwarte. Następnie sekcja 4 — iloczyny Whiteheada i komórka górna iloczynu sfer.
