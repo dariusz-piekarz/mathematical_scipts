@@ -1144,3 +1144,7 @@ LIE-owner; migawka f761dfe4db596af4dfdce6dd3b70666e3f3687d7. Raport audits/lie_a
 
 ### LIE — synchronizacja rejestrów zależności (12.12.2026)
 LIE-owner; wejście ad2bbb741917f020b15f3db79d22656ec6acca67; raport audits/lie_algebras/2026-12-12-LIE-registry-reconciliation.md. 646/646 wystąpień, 36/36 par; M 27/27 i E 27/27 aktualnych map zależności, po 188 wpisów; przejścia 125/133. Inwentaryzacja 27/27 i kanoniczne linki 27/27 zgodne, CI/PDF lokalnie 23 pass/4 stale. Historyczne dowody i statusy zachowane; bez nowych odczytów, bez TeX. Produkcyjny selektor/CI/resolver nie uruchomione. Następnie uzgodnienie z najnowszym ITER6.
+
+
+### LIE — ponowne uzgodnienie z ITER6 po synchronizacji rejestrów (12.12.2026)
+LIE-owner; kandydat a0d39fd3650fe6f07df9ff1932c498ace4fb7e3e, ITER6 d998e5dd4e2895075792f4a6a51b683a08e02b60; raport audits/lie_algebras/2026-12-12-LIE-current-base-reconciliation-03.md. 23/51 zmienionych ścieżek, 4 wspólne rejestry. Zachowano 34/34 innych książek w każdym, 27/27 LIE; 188 wpisów aktualnych map M, 48 ścieżek, 0 zmian zależności. Bez zmian źródeł LIE, statusów i ITER6. Następnie dedykowany odbiór CI/PDF i resolver, rozliczenie centralnych blokad; globalny PASS i integracja otwarte.
