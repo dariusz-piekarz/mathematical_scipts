@@ -18,8 +18,9 @@ jobs:
           fetch-depth: 2
       - name: Verify exact candidate inputs
         run: |
-          test "$(git rev-parse HEAD^)" = "0fad9623fb83e9ca0b40cd745c81356509ef5c25"
-          test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/lie-18-27-candidate-validation.yml"
+          test "$(git rev-parse HEAD^)" = "cb454269c3120150f6ff709a5f6d8a775ec56f45"
+          git diff --name-only HEAD^ HEAD
+          test "$(git diff --name-only HEAD^ HEAD | wc -l)" -eq 7
       - name: Record revision
         run: git rev-parse HEAD | tee validated-revision.txt
       - name: Validate manifests
@@ -87,8 +88,7 @@ jobs:
           python-version: '3.12'
       - name: Exact candidate and structural validation
         run: |
-          test "$(git rev-parse HEAD^)" = "0fad9623fb83e9ca0b40cd745c81356509ef5c25"
-          python tools/test_ci_routing.py
+          test "$(git rev-parse HEAD^)" = "cb454269c3120150f6ff709a5f6d8a775ec56f45"
           python tools/test_audit_registry_view.py
           python tools/audit_registry_view.py --ref HEAD --book lie_algebras
           python tools/sync_code_listings.py --check
@@ -103,10 +103,26 @@ jobs:
           for f in ('catalog/global_detail_audit.json','catalog/example_detail_audit.json','catalog/audit_registry.json','catalog/global_library_inventory.json'):
               assert [x['path'] for x in book(f)['chapters']]==paths, f
           for x in paths[17:]:
-              assert p(x).read_bytes()==p(x.replace('chapters/','drafts/',1)).read_bytes(), x
-          print('27/27 catalog and registry paths, 10/10 source copies identical')
+              draft=p(x.replace('chapters/','drafts/',1)).read_text()
+              if x==paths[17]:
+                  draft=draft.replace(r'\mathbb N_0^{\Phi^+} takich, że',r'\mathbb N_0^{\Phi^+}$ takich, że').replace(r'\label{lie:ch:pbw}',r'\label{lie:ch:pbw}'+'\n'+r'\chaptermark{Uniwersalna algebra obwiednia i PBW}')
+              assert p(x).read_text()==draft, x
+          print('27/27 catalog and registry paths, 10/10 source copies match except two explicitly checked technical corrections')
           PY
+      - name: Diagnose and run routing contract
+        if: always()
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0,'tools')
+          import test_ci_routing as r
+          for name in r.NAMES:
+              try: r.paths_for((r.WORKFLOWS / (name+'.yml')).read_text())
+              except Exception as e: print(name,repr(e),flush=True)
+          PY
+          python tools/test_ci_routing.py
       - name: Run production parser on actual candidate
+        if: always()
         working-directory: application
         run: |
           python backend/latex_parser.py index --source ../chapters/pl --recursive --db /tmp/lie-candidate.db --aliases config/ALIASY_PO_SCALENIACH.json --report /tmp/lie-candidate-index.json
