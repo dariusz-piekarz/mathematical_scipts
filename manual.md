@@ -80,6 +80,30 @@ ponowieniem sprawdź dostępną pamięć i aktualność plików skopiowanych z r
 Sama instalacja Lean, pobranie cache i prosty dowód testowy nie nadają statusu
 `verified` ani certyfikatu zgodności z polskim źródłem LaTeX.
 
+## LA-01: lokalna kompilacja szkicu (wykonano 12.12.2026)
+
+W WSL Ubuntu 24.04 wykonano poniższe polecenia. Kopia środowiska Lean znajduje
+się w `/home/dariusz/atlas-lean-pilot`; ścieżkę źródła repozytorium trzeba
+dostosować, jeżeli repo przeniesiono.
+
+```sh
+cp /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application/lean/src/LA01_ScalarConsequences.lean /home/dariusz/atlas-lean-pilot/LA01_ScalarConsequences.lean
+cd /home/dariusz/atlas-lean-pilot
+~/.elan/bin/lake env lean LA01_ScalarConsequences.lean
+```
+
+Kompilacja zakończyła się kodem 0; Lean 4.26.0, Mathlib commit
+`2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`. Osobno wykonano z katalogu
+`application` repozytorium:
+
+```sh
+python3 -m unittest tests.test_lean_ci_audit -q
+```
+
+Wynik: 19 testów, OK. Przed powtórzeniem kompilacji skopiuj aktualny plik
+Lean i sprawdź wersję oraz commit Mathlib. Wykonanie tych poleceń nie
+potwierdza jeszcze niezależnej zgodności semantycznej z LaTeX.
+
 ## Ograniczenia
 
 Przy uruchamianiu zwykłego użytkownika WSL zgłaszał ostrzeżenie o nieudanym

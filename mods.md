@@ -63,3 +63,27 @@ rozliczenia. Nie zmieniono kodu, manifestu, źródeł `.lean` ani `.tex`.
 Sprawdzenie tej partii: porównanie aktualnych blobów przed zapisem oraz
 `git diff --check`; nie uruchamiano kompilacji, ponieważ nie zmieniono jej
 wejść.
+
+## Szkic LA-01: konsekwencje aksjomatów, 12.12.2026
+
+Problem: pilotaż L1.3 miał zero mapowań LA-01, mimo że pierwsza partia
+formalizacji może już być rozwijana jako szkic. Wybrano istniejący lemat
+`lem:lin-aksjomaty-konsekwencje` z niezmienionego AL-01 (blob
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`). Dodano cztery osobne
+deklaracje Lean, bo lemat zawiera cztery merytoryczne klauzule; w manifeście
+pozostaje jedno mapowanie źródłowej etykiety. Założenia `Field K`,
+`AddCommGroup V`, `Module K V` obejmują dowolną charakterystykę i nie
+wprowadzają skończonego wymiaru. Dowód ostatniej klauzuli używa mnożenia
+przez skalar odwrotny przy `a ≠ 0`.
+
+Zmieniono tylko nowy plik Lean, manifest, celowany test rejestru oraz
+dokumentację. Rozdział LaTeX i przydział jego właściciela pozostają
+nienaruszone. Stan `needs_review` zachowuje brak niezależnego odbioru;
+nie przyznano certyfikatu ani uprawnień wykonawczych. Kompromis: lokalny
+wynik kompilacji potwierdza deklaracje Lean, lecz nie zastępuje 2+1 na
+opublikowanym SHA ani recenzji semantycznej.
+
+Sprawdzenie: `lake env lean LA01_ScalarConsequences.lean` w WSL/Lean 4.26.0
+z przypiętym Mathlib zakończyło się kodem 0; `#print axioms` zapisano w
+`application/docs/LEAN_L13_LA01_SCALAR_DRAFT_2026-12-12.md`.
+`python3 -m unittest tests.test_lean_ci_audit -q`: 19 testów, OK.
