@@ -1,5 +1,14 @@
 # Lean Formalization — plan wdrożenia do Atlasu matematycznego
 
+## Rodziny podprzestrzeni w pilotażu L1.3
+
+Przydział tej partii obejmuje wyłącznie `application/lean/src/LA01_SubspaceFamilies.lean`
+i dwa mapowania LA-01. Kanoniczny blob TeX to
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`. Etap i wyniki są w
+[dzienniku Atlasu](ATLAS_DEVELOPMENT_PROGRESS.md).
+Szkice ręczne mogą służyć do późniejszego porównania z kandydatami generatora
+w ramach [L1.5](LEAN_LOCAL_AUTOFORMALIZATION_PLAN.md).
+
 ## Punkt wznowienia L1.3 — LA-01, 12.12.2026
 
 Szkic konsekwencji aksjomatów na `6977f9b8794f5fd52215e2a619f617d7344da337`

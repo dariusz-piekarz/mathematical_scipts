@@ -140,6 +140,8 @@ class LeanSourcePinTests(unittest.TestCase):
             {
                 "la01-scalar-consequences": "lem:lin-aksjomaty-konsekwencje",
                 "la01-subspace-criterion": "thm:lin-kryterium-podprzestrzeni",
+                "la01-subspace-intersection": "thm:lin-przeciecie",
+                "la01-subspace-directed-union": "thm:lin-unia-skierowana",
             },
         )
         canonical = "chapters/pl/linear_algebra/01-przestrzenie-wektorowe.tex"
@@ -151,9 +153,15 @@ class LeanSourcePinTests(unittest.TestCase):
                 self.assertEqual(item["source_document_path"], canonical)
                 self.assertEqual(item["statement_status"], "needs_review")
                 self.assertNotIn("source_document_sha256", item)
-                parsed = expected_theorems(root / item["lean_file"],
-                                           registered[item["lean_file"]])
-                self.assertEqual(set(parsed), set(item["lean_theorems"]))
+        for lean_file in {item["lean_file"] for item in candidates}:
+            names = {
+                name
+                for item in candidates if item["lean_file"] == lean_file
+                for name in item.get("lean_theorems", [item["lean_theorem"]])
+            }
+            with self.subTest(lean_file=lean_file):
+                parsed = expected_theorems(root / lean_file, registered[lean_file])
+                self.assertEqual(set(parsed), names)
 
     def test_current_repo_approved_manifest_matches_canonical_tex(self):
         root = Path(__file__).resolve().parents[1] / "lean"
