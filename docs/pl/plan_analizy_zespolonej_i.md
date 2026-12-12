@@ -1181,3 +1181,7 @@ Czysty drugi odczyt sekcji 5 (3/3 jednostki dowodowe, tekst ciągły; R3/S3 PASS
 ### 12.12.2026 — AZ1-21, sceptyczny odbiór, partia 1
 
 Czysty sceptyczny odczyt sekcji 1–2: 10/22 dowodów, 2/5 sekcji, R3/S3 PASS lokalny, zero korekt. Niezmieniony blob eb364e00378b724a096b8c7fa1d8222c8c03536a. Zweryfikowane bezpośrednie zależności i lokalny graf dowodowy (także użycia niejawne), bez cyklu w badanym zakresie. Raport audits/complex_analysis_i/2026-12-12-AZ1-21-skeptical-part-1.md. Formalne rejestry, pełne archiwa, produkcyjny resolver i CI/PDF pozostają otwarte. Następnie sekcje 3–4 (9 dowodów), potem sekcja 5. Bez formalnego awansu.
+
+### 12.12.2026 — AZ1-21, sceptyczny odbiór, partia 2
+
+Czysty sceptyczny odczyt sekcji 3–4: 9/9 dowodów w partii, R3/S3 PASS lokalny, zero korekt. Łącznie 19/22 dowodów i 4/5 sekcji. Niezmieniony blob eb364e00378b724a096b8c7fa1d8222c8c03536a. Siedem zgodnych blobów zależności, brak lokalnego cyklu w badanym grafie; szczególnie monotoniczność regularyzacji klasy bez zakładania istnienia reprezentanta. Raport audits/complex_analysis_i/2026-12-12-AZ1-21-skeptical-part-2.md. Formalne rejestry, pełne archiwa, produkcyjny resolver i CI/PDF otwarte. Następnie sekcja 5 (3 dowody). Bez formalnego awansu.
