@@ -1,5 +1,17 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — reguły rozpiętości, 12.12.2026
+
+Na bazie `cc2282a72` dodano deklaracje `la01_span_mono`,
+`la01_span_idempotent` i `la01_span_union_eq_sum` w
+`application/lean/src/LA01_SpanRules.lean`. Mapowanie dotyczy
+`prop:lin-span-reguly` z LA-01. Blob TeX to
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`, a blob Lean to
+`a3122cf53b04995a2141c69a437b94d1ce442a04`.
+Manifest obejmuje 17 mapowań, w tym 5 z wpisanym `approved` i 12 ze statusem
+`needs_review`. Stan partii to `testing` do właściwego CI. Następna planowana
+partia obejmuje `lem:lin-niezaleznosc-kryteria`.
+
 ## Lean L1.3 — minimalność rozpiętości, 12.12.2026
 
 Na bazie `929442bf4` dodano deklaracje `la01_span_isLeast` oraz

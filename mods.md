@@ -1,5 +1,18 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## LA-01 — reguły rozpiętości
+
+Dodano formalizację istniejącego stwierdzenia `prop:lin-span-reguly`.
+Pierwsze dwie deklaracje korzystają z `Submodule.span_mono` i
+`Submodule.span_eq`. Trzecia porównuje zbiór wektorów w rozpiętości
+`A ∪ B` ze zbiorem wszystkich sum po jednym wektorze z każdej rozpiętości.
+`Submodule.span_union` i `Submodule.mem_sup` zapewniają dokładnie tę równość.
+Dowody obejmują puste i przecinające się zbiory generatorów.
+
+Manifest wiąże jedną etykietę LaTeX z trzema deklaracjami w stanie
+`needs_review`. Istniejący test sprawdza etykietę oraz wykaz deklaracji.
+Polecenia kompilacji i testu zapisano w `manual.md`.
+
 ## LA-01 — minimalność rozpiętości
 
 Dodano formalizację istniejącego twierdzenia `thm:lin-span-minimalny`.
