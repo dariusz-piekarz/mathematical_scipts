@@ -138,6 +138,8 @@ def target_occurrence(literal):
 def expected_owner(source, historical_target, label):
     literal = reading_literal(source, historical_target, label)
     doc, name = literal.split("::", 1)
+    if doc.startswith("AP-"):
+        return doc
     return AP_TARGETS.get((doc, name), (canonical_owner(historical_target), name))[0]
 
 
