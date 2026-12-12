@@ -3,7 +3,7 @@ from collections import Counter
 from check_math_standards import context_scan, apply_approval, export_context_approvals
 from scoped_merge_gate import Snapshot, gate
 from ci_input_fingerprint import fingerprint
-from ci_scope_router import route, terminology, catalog_scope, require_index_coverage, rtpc_execution_body
+from ci_scope_router import route, terminology, catalog_scope, require_index_coverage, rtpc_execution_body, migration_inputs
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -53,6 +53,68 @@ class ScopedGateTests(unittest.TestCase):
     def test_local_duplicate_occurrence(self):
         s=snap(labels=[('LIE-01','x'),('LIE-01','x')])
         self.assertFalse(gate(s,s,{'LIE-01'})['passed'])
+
+class ApprovedMigrationTests(unittest.TestCase):
+    def setUp(self):
+        self.raw='AT-01::x'
+        self.old=('DA-01','atlasref',self.raw,'external_resolved','AT-01')
+        self.new=('DA-01','atlasref',self.raw,'alias_resolved','TR-01')
+        self.b=snap([self.old], [('AT-01','x')])
+        self.c=snap([self.new], [('TR-01','y')])
+        self.b.blobs={'AT-01':'before'}
+        self.c.blobs={'TR-01':'after'}
+        self.b.resolved_labels=Counter([(*self.old,'x')])
+        self.c.resolved_labels=Counter([(*self.new,'y')])
+        self.alias=dict(old_document='AT-01',old_label='x',target_document='TR-01',target_label='y')
+        self.approval={**self.alias,'old_blob':'before','target_blob':'after',
+                       'importers':{'DA-01':1},'evidence':'reviewed'}
+    def check(self, approvals=None, aliases=None):
+        return gate(self.b,self.c,{'AT-01'},
+                    approvals=[self.approval] if approvals is None else approvals,
+                    aliases=[self.alias] if aliases is None else aliases)
+    def test_exact_migration_passes(self):
+        report=self.check()
+        self.assertTrue(report['passed'])
+        self.assertEqual(len(report['approved_migrations']),1)
+    def test_alias_without_approval_blocks(self):
+        self.assertFalse(self.check(approvals=[])['passed'])
+    def test_approval_without_alias_blocks(self):
+        self.assertFalse(self.check(aliases=[])['passed'])
+    def test_wrong_alias_label_blocks(self):
+        self.assertFalse(self.check(aliases=[{**self.alias,'target_label':'other'}])['passed'])
+    def test_wrong_physical_target_blocks(self):
+        self.c.resolved_labels=Counter([(*self.new,'other')])
+        self.assertFalse(self.check()['passed'])
+    def test_changed_old_blob_blocks(self):
+        self.b.blobs['AT-01']='changed'
+        self.assertFalse(self.check()['passed'])
+    def test_changed_new_blob_blocks(self):
+        self.c.blobs['TR-01']='changed'
+        self.assertFalse(self.check()['passed'])
+    def test_new_occurrence_blocks(self):
+        self.c.refs[self.new]=2
+        self.c.resolved_labels[(*self.new,'y')]=2
+        self.assertFalse(self.check()['passed'])
+    def test_unreviewed_importer_blocks(self):
+        self.approval['importers']={}
+        self.assertFalse(self.check()['passed'])
+    def test_duplicate_approval_blocks(self):
+        self.assertFalse(self.check(approvals=[self.approval,self.approval])['passed'])
+    def test_old_label_still_present_blocks(self):
+        self.c.labels[('AT-01','x')]=1
+        self.assertFalse(self.check()['passed'])
+    def test_duplicate_target_blocks(self):
+        self.c.labels[('TR-01','y')]=2
+        self.assertFalse(self.check()['passed'])
+    def test_unrelated_new_missing_still_blocks(self):
+        self.c.refs[ref('AT-02','missing',status='missing')]=1
+        self.assertFalse(self.check()['passed'])
+    def test_candidate_cannot_authorize_own_migration(self):
+        with TemporaryDirectory() as b, TemporaryDirectory() as c:
+            root=Path(c)
+            (root/'catalog').mkdir()
+            (root/'catalog/reference_migration_approvals.json').write_text('{}')
+            self.assertEqual(migration_inputs(Path(b),root),([],[]))
 
 class ContextEvidenceTests(unittest.TestCase):
     source='Header\n\nFirst.\n\nSecond.\n\nNaturalne włączenie zbioru.\n\nNext.\n\nLast.\n'
