@@ -1,5 +1,20 @@
 # Lokalny onboarding Lean w WSL 2
 
+## Atlas — odtworzenie kontroli katalogu Lean
+
+Poniższe polecenie wykonano w CI na `92f150555` z katalogu
+`application`, po zbudowaniu kanonicznego indeksu `data/biblioteka.db`
+i zainstalowaniu `requirements.txt`.
+
+```sh
+python scripts/benchmark_lean_chapter_report.py --samples 6 --output data/lean_chapter_report_benchmark.json
+```
+
+Wynik na indeksie 751 rozdziałów: 20 wpisów, 5 `ready`, 15 `draft`,
+0 `stale`. Lokalne wywołanie katalogu w systemowym Pythonie WSL
+zatrzymał brak FastAPI. Dane odczytano z rzeczywistej próby CI.
+[Log pomiaru](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49033771203/job/150823739439)
+
 ## L1.3 — sprawdzenie wejść do recenzji semantycznej
 
 Z katalogu głównego repozytorium wykonano w PowerShellu:

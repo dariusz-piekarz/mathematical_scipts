@@ -1,5 +1,12 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Atlas — rozliczenie CI na kandydacie L1.3
+
+Dopisano wynik pomiaru katalogu Lean z kanonicznego indeksu oraz porównanie
+identyfikatorów błędów Linux, Windows i czytnika z wcześniejszym przebiegiem.
+Porównanie wskazuje zakresy AT i AM2 do rozliczenia przez właścicieli oraz
+przypisuje dowód pozytywnej kontroli katalogu do dokładnego kandydata.
+
 ## L1.3 — przygotowanie recenzji semantycznej
 
 Uzupełniono plan Lean i dziennik o porównanie 11 mapowań LA-01 oraz dowód

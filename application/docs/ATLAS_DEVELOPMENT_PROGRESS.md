@@ -1,5 +1,40 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3/L1.4 — odczyt regresji Atlasu i raportów katalogu, 12.12.2026
+
+Na kandydacie `92f1505553a077872b5a8e4d450320d6a2750441`
+[zadanie Linux #150823739439](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49033771203/job/150823739439)
+zbudowało indeks 751 rozdziałów i zakończyło pomiar raportów Lean. Pełna
+ścieżka i ścieżka rozdziałowa zwróciły identyczne raporty, także w próbach
+z liczeniem operacji. Dane dotyczą indeksu tego przebiegu.
+
+| Rozdział | Wpisy | Ready | Draft | Stale | Sprawdzenia właścicieli, pełne → zakresowe | Sprawdzenia plików kanonicznych, pełne → zakresowe |
+|---|---:|---:|---:|---:|---:|---:|
+| LA-01 | 11 | 0 | 11 | 0 | 42 → 33 | 31 → 22 |
+| LST-01 | 5 | 5 | 0 | 0 | 30 → 15 | 25 → 10 |
+| LST-02 | 4 | 0 | 4 | 0 | 28 → 12 | 24 → 8 |
+
+Dla wariantu rozdziałowego wszystkie liczniki sprawdzeń spoza rozdziału
+były zerowe. Bloby katalogu, raportu i skryptu pomiaru to odpowiednio
+`429bc0bfe398d0b33448bbcb44c4e03cff7f0b0b`,
+`7b568c190ddd312718828d78b6a06ed956efd1bf` i
+`d14356e63817df3880b5674b51d35e10a55ab322`. Porównanie z gałęzią
+na `587ffa236` potwierdziło te same pliki i manifest. Katalogowe
+`ready` opisuje stan wpisu. Recenzja 15 mapowań nadal jest otwarta.
+
+Porównano identyfikatory niepowodzeń na Linuksie i Windows między
+[przebiegiem #49031707067](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49031707067)
+na `78429be50` i [#49033771203](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49033771203).
+Na obu platformach 30 wcześniejszych niepowodzeń się powtórzyło, a dwa nowe
+dotyczyły wzorców twierdzenia Lefschetza w `test_topology_chapters_19_20`.
+Zmiany AT-20 weszły między tymi kandydatami. Ich dalsze rozliczenie jest już
+w [planie AT](../../docs/pl/plan_rozszerzenia_topologii_algebraicznej.md).
+Test czytnika na obu kandydatach zatrzymał się na `AM2-29 static figures`,
+czyli oczekiwanych dwóch podglądach TikZ. Między kandydatami bez zmian były
+test czytnika, źródło AM2-29 oraz kod aplikacji odpowiedzialny za podgląd.
+Na badanych przebiegach żaden identyfikator niepowodzenia nie wskazywał
+testu Lean. Pełny odbiór Atlasu pozostaje otwarty w zakresie integracji.
+
 ## Lean L1.3 — kontrola własna pakietu semantycznego, 12.12.2026
 
 Sprawdzono 11 tez LA-01 na kandydacie `92f1505553a077872b5a8e4d450320d6a2750441`
