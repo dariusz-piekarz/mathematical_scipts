@@ -1249,3 +1249,8 @@ Lokalna rewalidacja sekcji 4 zakończona bez zmian (3/3 PASS). Sekcja 5 odczytan
 ### 12.12.2026 — AZ1-22, domknięcie stabilizacji I i stabilizacja II, partia 1
 
 Sekcja 5 czysty odczyt lokalny 3/3; stabilizacja I 13/13 PASS. Drugi odczyt sekcji 1–2: 6/13, bezwarunkowy PASS 5/13, jeden dowód wymaga lokalnej kontroli technicznej precyzji odsyłacza Diraca (PDE-07::ex:pde7-regular zamiast eq:pde7-regular; ta sama jednostka źródłowa, treść matematyczna zachowana, stabilizacja I zachowana). Jedna zamiana, pozostałe źródło bez zmian. Blob 8fd491133c4462f3b0939d95c2fedd8037502c88, 1984 wierszy, 13 dowodów, 21 etykiet, 29/29 lokalnych i 60 kwalifikowanych wystąpień (38 różnych celów). 38/38 różnych celów potwierdzono w rzeczywistych źródłach. Raport audits/complex_analysis_i/2026-12-12-AZ1-22-stabilization-2-01.md. Następnie lokalna kontrola odsyłacza i stabilizacja II sekcji 3–4. Formalne rejestry, archiwa, resolver, CI/PDF otwarte. Przydział bez zmian.
+
+
+### 12.12.2026 — AZ1-22, druga stabilizacja, partia 2
+
+Lokalna kontrola odsyłacza PDE-07::ex:pde7-regular PASS; stabilizacja II sekcji 1–2 6/6. Czysty drugi odczyt sekcji 3–4 (769 wierszy, 4 dowody i pozostałe jednostki teoretyczne, R3/S3 PASS lokalny), zero korekt. Stabilizacja I 13/13, II 10/13, 4/5 sekcji. Blob 8fd491133c4462f3b0939d95c2fedd8037502c88 bez zmian, 8/8 bezpośrednich blobów zgodnych, 18/18 różnych kwalifikowanych celów i 16/16 lokalnych wystąpień w sekcjach 3–4 istnieje. Raport audits/complex_analysis_i/2026-12-12-AZ1-22-stabilization-2-02.md. Formalne rejestry, archiwa, resolver, CI/PDF otwarte. Następnie druga stabilizacja sekcji 5 (3 dowody), potem sceptyczny odbiór. Przydział bez zmian.
