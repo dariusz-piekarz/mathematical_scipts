@@ -1,7 +1,14 @@
 name: Mathematical notation and terminology gate
 on:
   push:
-    branches: [biblioteka-matematyczna-iteracja-6]
+    branches: [biblioteka-matematyczna-iteracja-6, ci-scoped-merge-evidence-2026-12-12]
+    paths:
+      - 'chapters/pl/**'
+      - 'books/pl/**'
+      - 'catalog/math_standards_reviews.json'
+      - 'tools/check_math_standards.py'
+      - 'tools/ci_scope_router.py'
+      - '.github/workflows/math-standards.yml'
   pull_request:
     branches: [biblioteka-matematyczna-iteracja-6]
   workflow_dispatch:
@@ -12,15 +19,63 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: Test and enforce contextual standards
+      - name: Test contextual and scope contracts
         run: |
           python tools/check_math_standards.py --self-test
-          python tools/check_math_standards.py --root . --report math-standards.json
+          python tools/test_scoped_merge_evidence.py -v
+      - name: Global library diagnostics (strict on main/manual, separate from PR)
+        if: github.event_name != 'pull_request'
+        run: python tools/check_math_standards.py --root . --report math-standards.json
+      - name: Route actual PR merge tree
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^1)" = "$BASE"
+          test "$(git rev-parse HEAD^2)" = "$PR_HEAD"
+          git worktree add --detach "$RUNNER_TEMP/scope-base" "$BASE"
+          python tools/ci_scope_router.py --base-root "$RUNNER_TEMP/scope-base" --candidate-root . --base-sha "$BASE" --candidate-sha "$GITHUB_SHA" --route-only --report scope-route.json
+      - name: Scoped reference indices and terminology regression gate
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          dbargs=()
+          if python -c 'import json,sys; sys.exit(not json.load(open("scope-route.json"))["reference_required"])'; then
+            same=$(python -c 'import json; print(str(json.load(open("scope-route.json"))["index_inputs"]["identical"]).lower())')
+            for part in base candidate; do
+              if [ "$part" = candidate ] && [ "$same" = true ]; then
+                cp "$RUNNER_TEMP/base.db" "$RUNNER_TEMP/candidate.db"
+                cp base-index.json candidate-index.json
+                echo 'Reused base index: all resolver input blobs and implementation are identical.'
+                continue
+              fi
+              root=.
+              if [ "$part" = base ]; then root="$RUNNER_TEMP/scope-base"; fi
+              rc=0
+              python "$root/application/backend/latex_parser.py" index --source "$root/chapters/pl" --recursive --db "$RUNNER_TEMP/$part.db" --aliases "$root/application/config/ALIASY_PO_SCALENIACH.json" --report "$part-index.json" > "$part-index.log" || rc=$?
+              test "$rc" = 0 -o "$rc" = 2
+              test -s "$part-index.json"
+            done
+            dbargs=(--base-db "$RUNNER_TEMP/base.db" --candidate-db "$RUNNER_TEMP/candidate.db")
+          fi
+          python tools/ci_scope_router.py --base-root "$RUNNER_TEMP/scope-base" --candidate-root . --base-sha "$BASE" --candidate-sha "$GITHUB_SHA" "${dbargs[@]}" --report scoped-pr.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: math-standards
-          path: math-standards.json
+          path: |
+            math-standards.json
+            scope-route.json
+            scoped-pr.json
+            *-index.json

@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import re
+from collections import Counter
 from pathlib import Path
 
 TERM = re.compile(r'\b(?:włącze\w*|włącza\w*|włączy\w*|włoże\w*|wkłada\w*|włoży\w*)\b', re.I)
@@ -25,7 +26,59 @@ def scan(source, path):
             digest = hashlib.sha256(source.encode()).hexdigest()
             key = hashlib.sha256(f'{path}:{digest}:{m.start()}:{rule}'.encode()).hexdigest()
             yield dict(id=key, path=path, line=line, rule=rule, token=m.group(),
-                       context=cleaned[max(0,m.start()-100):m.end()+100], status='REVIEW')
+                       context=cleaned[max(0,m.start()-100):m.end()+100], offset=m.start(), status='REVIEW')
+
+
+# Context evidence is for lexical decisions only, never E3/DG-01 or mathematical
+# proof validity. Preserve exact TeX, including labels, macros and whitespace.
+# Identical contexts in one source do not receive reusable identities.
+def context_scan(source, path):
+    findings = list(scan(source, path))
+    boundaries = [0] + [m.end() for m in re.finditer(r'\n[ \t]*\n', source)]
+    if boundaries[-1] != len(source):
+        boundaries.append(len(source))
+    from bisect import bisect_right
+    paragraphs = [source[a:b] for a, b in zip(boundaries, boundaries[1:])]
+    headings = list(re.finditer(r'(?m)^[ \t]*\\(?:chapter|section|subsection|subsubsection)\*?\s*\{[^\n]*', source))
+    # Bind also to the structural heading and immediately adjacent paragraphs.
+    for f in findings:
+        i = bisect_right(boundaries, f['offset']) - 1
+        heading = next((h.group() for h in reversed(headings) if h.start() <= f['offset']), '')
+        context = [path, f['rule'], f['token'], heading, f['offset']-boundaries[i],
+                   paragraphs[i-1] if i else '', paragraphs[i],
+                   paragraphs[i+1] if i+1 < len(paragraphs) else '']
+        f['context_id'] = 'context-v1:' + hashlib.sha256(
+            json.dumps(context, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+    counts = Counter(f['context_id'] for f in findings)
+    for f in findings:
+        if counts[f['context_id']] != 1:
+            f['context_id'] = None
+    return findings
+
+def apply_approval(item, approvals):
+    records = [approvals.get(item['id'], {})]
+    if item.get('context_id'):
+        records.append(approvals.get(item['context_id'], {}))
+    if any(r.get('decision') == 'ERROR' for r in records):
+        item['status'] = 'ERROR'
+    elif any(r.get('decision') == 'PASS' and isinstance(r.get('reason'), str)
+             and r['reason'].strip() for r in records):
+        item['status'] = 'PASS'
+    return item
+
+def export_context_approvals(findings, approvals):
+    # Migration is a proposed output, not a mutation or a fresh review.
+    # Only exact historical IDs on this actual snapshot are eligible.
+    migrated = dict(approvals)
+    for f in findings:
+        key = f.get('context_id')
+        old = approvals.get(f['id'], {})
+        if (key and key not in migrated and f['status'] == 'PASS'
+                and old.get('decision') == 'PASS'
+                and isinstance(old.get('reason'), str) and old['reason'].strip()):
+            migrated[key] = {**old, 'legacy_id': f['id'], 'evidence_path': f['path']}
+    return migrated
+
 
 def self_test():
     assert not list(scan(r'\int_0^1 f(x)\,\mathrm dx', 'x'))
@@ -48,6 +101,7 @@ def main():
     p.add_argument('--root', type=Path, default=Path('.'))
     p.add_argument('--report', type=Path, default=Path('math-standards.json'))
     p.add_argument('--self-test', action='store_true')
+    p.add_argument('--export-context-registry', type=Path, help='Write a proposed migrated registry; never overwrite the live registry')
     a = p.parse_args()
     if a.self_test:
         self_test()
@@ -57,13 +111,15 @@ def main():
     findings = []
     for folder in ('chapters/pl', 'books/pl'):
         for file in sorted((a.root / folder).rglob('*.tex')):
-            findings.extend(scan(file.read_text(encoding='utf-8'), file.relative_to(a.root).as_posix()))
+            findings.extend(context_scan(file.read_text(encoding='utf-8'), file.relative_to(a.root).as_posix()))
     for item in findings:
-        approval = approvals.get(item['id'], {})
-        if approval.get('decision') == 'PASS' and isinstance(approval.get('reason'), str) and approval['reason'].strip():
-            item['status'] = 'PASS'
-        elif approval.get('decision') == 'ERROR':
-            item['status'] = 'ERROR'
+        apply_approval(item, approvals)
+    if a.export_context_registry:
+        if a.export_context_registry.resolve() == registry.resolve():
+            p.error('migration output must not overwrite live registry')
+        migrated = export_context_approvals(findings, approvals)
+        a.export_context_registry.write_text(json.dumps(migrated, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+        print(f'Context migration proposed: {len(migrated)-len(approvals)} new entries')
     a.report.write_text(json.dumps(findings, ensure_ascii=False, indent=2), encoding='utf-8')
     pending = [f for f in findings if f['status'] != 'PASS']
     for f in pending:

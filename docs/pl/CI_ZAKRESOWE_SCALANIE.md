@@ -1,0 +1,61 @@
+# Zakresowe bramki integracji i trwałe dowody — projekt 12.12.2026
+
+Decyzja użytkownika: skrypt wraz z rzeczywistymi zależnościami jest jednostką
+odbioru. Istniejące, niezwiązane defekty nie blokują scalenia; nowe regresje,
+błędy zakresu, nieznane istotne zależności i faktyczne konflikty Git blokują.
+Nie wolno oznaczać niezaliczonych kontroli jako PASS.
+
+## Trzy niezależne wyniki
+
+1. Odbiór skryptu: źródła, zależności matematyczne, kompilacyjne, jawne odsyłacze,
+   lokalna terminologia, E3/DG-01 i PDF. Dowód przypięty do rzeczywistych wejść
+   (bloby, konfiguracja, wersja narzędzia), nie do zmieniającego się HEAD.
+2. Bramka regresji: porównanie przypiętej bazy i kandydata, również odsyłacze
+   przychodzące z innych książek. Nowy brak, dwuznaczność, zmiana właściciela
+   odsyłacza lub kolizja w jednej przestrzeni nazw blokuje. Identyczny klucz
+   etykiety w różnych książkach nie jest sam przez się defektem, jeśli resolver
+   potwierdza jednoznaczne cele. Istniejące problemy poza zakresem są raportowane.
+3. Globalny stan biblioteki: kompletna diagnostyka i kolejka właścicieli.
+   Wynik globalny nie zastępuje bramki regresji i nie może blokować niezależnej
+   książki tylko z powodu historycznego błędu. Zmiany wspólnego parsera, makr,
+   schematu lub nieznanego wpływu nadal wymagają rozszerzonego odbioru.
+
+Nie stosować prostego wyjątku po nazwie skryptu. Zakres musi obejmować wszystkie
+zmienione źródła i istotne zależności. Różnice bazy po odbiorze wymagają
+porównania wejść i ponownej kontroli tylko dotkniętego zakresu. Brak danych
+o zależności lub brak artefaktu to stan otwarty, nie PASS.
+
+## Trwałość decyzji leksykalnych
+
+Stare ID zawiera hash całego pliku. Zachowujemy je, a przy zatwierdzonej
+migracji zapisujemy równolegle wersjonowane ID kontekstu: ścieżka, reguła,
+token, nagłówek, dokładny akapit i sąsiednie akapity oraz pozycja w akapicie.
+Nie przenosimy decyzji dla niejednoznacznych identycznych kontekstów.
+Zmiana kontekstu wymaga ponownego odczytu tylko danego zgłoszenia; ERROR
+ma pierwszeństwo. To dowód oceny leksykalnej, nie dowód matematyczny.
+Migracja jest generowana z rzeczywistych zgodnych historycznych ID, bez
+usuwania ich lub automatycznego zatwierdzania nierozstrzygniętych trafień.
+
+## Pilotaż (bez zmiany ochrony produkcji)
+
+- tools/scoped_merge_gate.py porównuje dwa indeksy SQLite; jawne odsyłacze,
+  ich tranzytywne zależności oraz wszystkie zmienione dokumenty. Osobno
+  wykrywa nowe regresje globalne i zmianę właściciela odsyłacza.
+- tools/check_math_standards.py obsługuje trwałe ID i eksport propozycji
+  migracji (--export-context-registry); zwykła globalna kontrola pozostaje
+  rygorystyczna. Nie nadpisuje rejestru.
+- tools/ci_input_fingerprint.py: tożsamość jawnie zadeklarowanych wejść Git, wersji narzędzi i środowiska; zmiana niezwiązanej ścieżki nie zmienia wyniku. Nie dowodzi kompletności wejść ani PASS przebiegu.
+- tools/test_scoped_merge_evidence.py: testy pozytywne i negatywne. Pilot odtwarza też dwa rzeczywiste indeksy LIE na przypiętej bazie i kandydacie.
+- Kolejne wdrożenie: zweryfikować pełne indeksy na przypiętym LIE, rozliczyć
+  zależności niejawne i kompilacyjne, zatwierdzić migrowany rejestr, rozdzielić
+  workflow blokujący PR od globalnej kolejki, sprawdzić ochronę gałęzi oraz
+  zachowanie dowodów po scaleniach. Dopiero po tym zmienić wymagane statusy
+  i §2.1 AGENTS.md. Pilotaż nie jest jeszcze zgodą na merge LIE ani PASS CI.
+
+## Przejście do routingu PR
+
+Bramka `math-standards.yml` na PR porównuje dokładny pierwszy rodzic i syntetyczne drzewo scalenia, wyznacza skrypty z katalogu i rzeczywistych zmian, rozszerza zakres o jawne zależności oraz wykrywa nowe regresje w całej bibliotece. Nie uruchamia indeksowania dla samych raportów i znanych rejestrów audytowych. Globalna kontrola pozostaje rygorystyczna na ITER6 i przy ręcznym uruchomieniu. Nieznana lub wspólna zmiana wymusza pełny zakres. RTPC/FSG ma oddzielną decyzję zakresu: dopisek wyłącznie w katalogu LIE nie uruchamia siedmiu kompilacji, natomiast zmiana współdzielonych wejść nadal je uruchamia. To nie zastępuje niezależnych dowodów kompilacji, PDF i E3/DG-01. Brak uprawnień do administracyjnego odczytu ochrony gałęzi (403); nie modyfikowano ustawień GitHub.
+
+Odbiór 49009224422 ujawnił, że parser celowo wyklucza suplementy z indeksu. Router rozlicza ich istnienie osobno, nie nadaje im fikcyjnych identyfikatorów ani PASS indeksowania. Weryfikuje pełną zgodność rozdziałów z indeksem osobno w bazie i kandydacie. Dodano jawne mapowanie manifestów, preambuł i szkiców oraz zakres algebraicznego workflow. Gdy wszystkie rzeczywiste wejścia parsera są identyczne, wspólny indeks jest wykorzystywany dwukrotnie zamiast ponownego budowania. Nie oznacza to automatycznego PASS kompilacji.
+
+Zakres pełnej kontroli referencji nie jest równoznaczny z zakresem kompilacji RTPC/FSG. Zmiana narzędzi referencji wymaga ich odbioru, ale nie ponawia siedmiu niezwiązanych PDF. Dla workflow RTPC rozpoznajemy wyłącznie dokładny wrapper routingu, a wszelkie inne zmiany treści zadania validation lub wejść kompilacji wymuszają jego wykonanie. Nieznana struktura działa zachowawczo.
