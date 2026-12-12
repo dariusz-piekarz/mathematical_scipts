@@ -32,7 +32,7 @@ Poniższa tabela rozdziela kolejność czytania i tworzenia od stabilnego identy
 | 8 | AZ1-10 | Podstawowe twierdzenia | Liouville, maksimum/minimum modułu, odwzorowanie otwarte, ZTA jako odsyłacz do 03, twierdzenie o odwrotności bez C¹ lub odsyłacz do 09; 08–09. Borel–Carathéodory tylko w 26. |
 | 9 | AZ1-11 | Granice funkcji holomorficznych | Weierstrass, Hurwitz, zbieżność pochodnych, całki z parametrem zespolonym; AM1-33, AM2-32,08–10. Hurwitz dowodzić lokalnie (bez Rouchégo) lub odłożyć pełny dowód do 17. |
 | 10 | AZ1-07 | Indeks i globalne twierdzenie Cauchy'ego | Indeks i jego własności, homotopie, cykle, jednospójność, globalne twierdzenie i globalny wzór Cauchy'ego, pierwotne, logarytm i pierwiastki funkcji niezerujących się; AT,05–06,08–11. Nie używać 13–17 w dowodach. |
-| 11 | AZ1-12 | Operator d-bar w jednej zmiennej | Cauchy–Pompeiu, transformata Cauchy'ego, rozwiązanie fundamentalne, holomorficzność dystrybucyjna, lemat Dolbeaulta, Looman–Menchoff; DT, AM2-40,08–11 |
+| 11 | AZ1-12 | Zespolony jednowymiarowy operator d z kreską | Cauchy–Pompeiu, transformata Cauchy'ego, rozwiązanie fundamentalne, holomorficzność dystrybucyjna, lemat Dolbeaulta, Looman–Menchoff; DT, AM2-40,08–11 |
 | 12 | AZ1-13 | Szeregi Laurenta | Pierścienie zbieżności, wzory na współczynniki, jednoznaczność; AM2-11,08 |
 | 13 | AZ1-14 | Osobliwości izolowane | Twierdzenie o osobliwościach usuwalnych, bieguny, osobliwości istotne, Casorati–Weierstrass; 13 |
 | 14 | AZ1-15 | Funkcje meromorficzne | Rzędy, nieskończoność, funkcje wymierne; 01,13–14 |
@@ -1364,3 +1364,7 @@ Właściciel AZ I, drafts/pl/complex_analysis_i/24-pojemnosc-logarytmiczna.tex, 
 ### 12.12.2026 — AZ1-24, nieaktywny szkic sekcji 2
 
 Dopisano energię wzajemną, reprezentację logarytmicznego jądra przez jądra Gaussa, dodatnią określoność Gaussa, skończoność energii wzajemnej, niezależność energii różnicy od przedstawienia, ścisłą dodatniość dla różnicy o równej masie i jednoznaczność miary równowagi. 2 definicje, 2 lematy, 3 twierdzenia, 5 dowodów plus argument w tekście ciągłym. Sekcja 1 treściowo bez zmian. Blob 89410e25fe926526d075f31414fc7acd4e07216a, 898 wierszy; 15 atlasref (11 celów), 11 lokalnych ref, statyczna składnia i etykiety PASS. Raport audits/complex_analysis_i/2026-12-12-AZ1-24-section-02-draft.md. Bez nowych przykładów, aktywacji, CI/PDF i zmian ITER6. Następnie audyt naprawczy sekcji 2, potem Frostman i zbiory pojemności zero.
+
+### 12.12.2026 — AZ1-12, korekta tytułu na polecenie użytkownika
+
+Tytuł: „Zespolony jednowymiarowy operator ∂̄”, w zakładce PDF „Zespolony jednowymiarowy operator d z kreską”. Aktywne źródło 0314ce1b83e8da637d03b5a1a3e156e997270e6b → d4158fe476e07f3252fc37b62875fd9324c8b03c, poza jednym wierszem tytułu treść bajtowo identyczna. Zachowano etykiety, ścieżkę, ID i pozycję 11, historyczne odbiory matematyczne, zaktualizowano plan i lokalne proponowane bloby rejestrów. Raport audits/complex_analysis_i/2026-12-12-AZ1-12-title-terminology.md. Odbiór techniczny nowego PDF oczekuje; bez ponawiania matematyki, bez zmian historycznego szkicu, centralnych rejestrów i ITER6. AZ1-24 pozostaje na etapie audytu naprawczego sekcji 2.
