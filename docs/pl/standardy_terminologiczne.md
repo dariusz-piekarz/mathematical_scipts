@@ -69,6 +69,11 @@ Zasady przyjęte 21 listopada 2026 r. Obowiązują przy opracowywaniu **wszystki
 - Zasada globalna, obowiązująca we wszystkich polskojęzycznych skryptach, planach, podpisach i audytach. Zachowujemy stabilne etykiety LaTeX i angielskie identyfikatory.
 
 
+## Zwartość ciągowa (AZ)
+
+- W polskojęzycznych tomach Analizy zespolonej termin *sequential compactness* oddajemy jako **zwartość ciągowa**, a *sequentially compact* jako **ciągowo zwarty** (z odpowiednią fleksją). Nie stosujemy określeń „zwartość sekwencyjna” ani „sekwencyjnie zwarty”.
+- Zasada dotyczy definicji, twierdzeń, dowodów, nagłówków i bieżących audytów AZ. Zachowujemy stabilne etykiety LaTeX oraz rozróżnienie zwartości i zwartości ciągowej w ogólnych przestrzeniach topologicznych.
+
 ## Notacja miary Lebesgue'a
 
 - Zupełną miarę Lebesgue'a na $\mathbb R^n$ oznaczamy przez $\lambda_n$ (w szczególności $\lambda_1$ na prostej); indeks odpowiada przyjętemu symbolowi wymiaru, np. $\lambda_d$.
