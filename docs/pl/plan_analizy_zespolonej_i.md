@@ -1042,3 +1042,7 @@ Pozycja drukowana 24. Odczyt Błockiego §22.7–12 (s. 67–70), rozliczono Poi
 ### 12.12.2026 — AZ1-20, tworzenie 1/2
 
 Sekcje 1–2 zapisane w nieaktywnym szkicu, blob f5e6e7cd9c5b667374be1734a0a3194084f8a414, 571 wierszy tekstu, 7 dowodów, 12 etykiet. Jądra P/S, reprezentacja na kole z PDE-03, dane L∞, istotna granica brzegowa, Dirichlet, Schwarz, Fourier z HA-03. R3/S3 od tworzenia, bez formalnych awansów i nowych przykładów. Raport audits/complex_analysis_i/2026-12-12-AZ1-20-writing-01.md. Bez aktywacji i CI/PDF. Następnie sekcje 3–5, półpłaszczyzna, granice, zwartość i Harnack.
+
+### 12.12.2026 — AZ1-20, tworzenie 2/2
+
+Dopisano sekcje 3–5; pełny nieaktywny szkic 047c04cd1a459a972696651d723e1c4bdf4b6492, 1155 wierszy, 5/5 sekcji, 15 dowodów, 24 etykiet. Półpłaszczyzna i Cayley, granice i jednoznaczność ograniczonych rozwiązań, lokalna zbieżność wszystkich pochodnych, zwartość przez Arzeli–Ascolego, ostra nierówność i alternatywa Harnacka. Raport audits/complex_analysis_i/2026-12-12-AZ1-20-writing-02.md. Bez formalnego odbioru, aktywacji i CI. Następnie audyt naprawczy R3/S3 sekcji 1–2, w tym dokładne cele i hipotezy zależności, potem sekcje 3–5.
