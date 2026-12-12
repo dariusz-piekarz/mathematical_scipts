@@ -1,5 +1,23 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — rodziny podprzestrzeni LA-01, 12.12.2026
+
+Na bazie `c6a1df938` dodano dwa mapowania i trzy deklaracje w
+`application/lean/src/LA01_SubspaceFamilies.lean`. Etykiety źródłowe to
+`thm:lin-przeciecie` i `thm:lin-unia-skierowana`. Blob rozdziału LA-01 to
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`, blob pliku Lean
+`e4197daedfebb2a796d2a700b2635ae136d482eb`. Test manifestu przeszedł 19/19.
+Kompilacja w Lean 4.26.0 z przypiętym Mathlib przeszła. Aksjomaty to
+`propext` dla przecięcia oraz `propext` i `Quot.sound` dla obu wersji sumy.
+Na `d24f0ae0b8dbe0db06939ae6c211b8230d1c6259` przeszły
+[audyt Lean/Mathlib #49001556072](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49001556072)
+i [bramka notacji #49001556076](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49001556076).
+[Pełny CI aplikacji #49001556352](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49001556352)
+zakończył się niepowodzeniem w testach czytnika i regresjach Linux/Windows.
+Pełny odbiór aplikacji pozostaje otwarty w zakresie integracji Atlasu.
+Przydział tej partii zwolniono po kontroli technicznej Lean. Oba mapowania
+mają status `needs_review` i czekają na niezależne porównanie z LaTeX.
+
 ## Lean L1.3 — LA-01, 12.12.2026
 
 Poprzedni szkic `lem:lin-aksjomaty-konsekwencje` ma [właściwy CI Lean PASS](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/48979798251)

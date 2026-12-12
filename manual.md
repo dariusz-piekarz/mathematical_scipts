@@ -1,5 +1,21 @@
 # Lokalny onboarding Lean w WSL 2
 
+## LA-01 — rodziny podprzestrzeni
+
+Test manifestu wykonano w WSL Ubuntu 24.04 z katalogu
+`/mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application`.
+Polecenie `python3 -m unittest tests.test_lean_ci_audit -q` dało 19/19.
+Kompilację wykonano w istniejącej kopii środowiska Lean 4.26.0
+z Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`.
+
+```sh
+cd /home/dariusz/atlas-lean-pilot
+~/.elan/bin/lake env lean /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application/lean/src/LA01_SubspaceFamilies.lean
+```
+
+Wynik kompilacji to kod 0. Kontrola aksjomatów wykazała `propext` dla
+przecięcia oraz `propext` i `Quot.sound` dla obu wersji sumy.
+
 ## LA-01: kryterium podprzestrzeni (wykonano 12.12.2026)
 
 W istniejącej kopii WSL Ubuntu 24.04 wykonano:

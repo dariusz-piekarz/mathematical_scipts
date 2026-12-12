@@ -1,5 +1,21 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## LA-01 — rodziny podprzestrzeni
+
+Rozszerzono pilotaż o przecięcia oraz sumy zbiorów rodzin podprzestrzeni
+skierowanych w górę, wraz z przypadkiem rodziny liniowo uporządkowanej.
+Dowody konstruują podmoduł o jawnie podanym zbiorze elementów. Kwantyfikator
+ogólny w przecięciu obejmuje pusty zbiór indeksów. Dla sumy `Nonempty I`
+daje podprzestrzeń zawierającą zero, a skierowanie daje wspólną podprzestrzeń
+dla dodawanych wektorów. Dowód przypadku liniowo uporządkowanego wybiera
+większą z dwóch podprzestrzeni i stosuje wynik dla rodziny skierowanej.
+
+Manifest wiąże dwa sformułowania LaTeX z trzema deklaracjami w jednym pliku.
+Test sprawdza etykiety, statusy i kompletność wykazu deklaracji per plik.
+Oba wpisy są szkicami z otwartą recenzją semantyczną. Test manifestu
+przeszedł 19/19. Kompilacja w przypiętym Lean i Mathlib potwierdziła
+wszystkie trzy dowody oraz raporty aksjomatów.
+
 ## LA-01: kryterium podprzestrzeni, 12.12.2026
 
 Problem: uzgodniony pilot L1.3 miał formalizację konsekwencji aksjomatów,
