@@ -1046,3 +1046,7 @@ Sekcje 1–2 zapisane w nieaktywnym szkicu, blob f5e6e7cd9c5b667374be1734a0a3194
 ### 12.12.2026 — AZ1-20, tworzenie 2/2
 
 Dopisano sekcje 3–5; pełny nieaktywny szkic 047c04cd1a459a972696651d723e1c4bdf4b6492, 1155 wierszy, 5/5 sekcji, 15 dowodów, 24 etykiet. Półpłaszczyzna i Cayley, granice i jednoznaczność ograniczonych rozwiązań, lokalna zbieżność wszystkich pochodnych, zwartość przez Arzeli–Ascolego, ostra nierówność i alternatywa Harnacka. Raport audits/complex_analysis_i/2026-12-12-AZ1-20-writing-02.md. Bez formalnego odbioru, aktywacji i CI. Następnie audyt naprawczy R3/S3 sekcji 1–2, w tym dokładne cele i hipotezy zależności, potem sekcje 3–5.
+
+### 12.12.2026 — AZ1-20, audyt naprawczy 1/2
+
+Odczyt 571/1155 wierszy wejściowych, 7/15 dowodów i 15 grup jednostek sekcji 1–2. R3: bez defektu; S3: cztery grupy defektów, poprawione, dodatkowe uzupełnienia DG-01 i odsyłaczy. Blob 61d465765141399cb504ed97c4b382c461e60301, 1213 wierszy, sekcje 3–5 niezmienione. Trzy główne zewnętrzne bloby zgodne z ITER6 62e2d0581cab20f4ca545097aa5dedf1de6124e9. Raport audits/complex_analysis_i/2026-12-12-AZ1-20-repair-01.md. Bez stabilizacji i formalnych awansów. Następnie audyt naprawczy 2/2, sekcje 3–5, 8 dowodów i wszystkie jednostki.
