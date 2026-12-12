@@ -9,8 +9,15 @@ Na bazie `cc2282a72` dodano deklaracje `la01_span_mono`,
 `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`, a blob Lean to
 `a3122cf53b04995a2141c69a437b94d1ce442a04`.
 Manifest obejmuje 17 mapowań, w tym 5 z wpisanym `approved` i 12 ze statusem
-`needs_review`. Stan partii to `testing` do właściwego CI. Następna planowana
-partia obejmuje `lem:lin-niezaleznosc-kryteria`.
+`needs_review`. Test manifestu w WSL przeszedł 19/19. Na
+`1a1e09bcc19a107618e05d4981ce4ba2b887b38d` przeszedł
+[audyt Lean/Mathlib #49012266890](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49012266890).
+Wszystkie trzy deklaracje wykazały `propext`, `Classical.choice` i `Quot.sound`.
+[Pełny CI Atlasu #49012266959](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49012266959)
+zgłosił niepowodzenie testów czytnika i regresji Linux/Windows.
+Pełny odbiór aplikacji pozostaje otwarty w zakresie integracji Atlasu.
+Przydział tej partii zwolniono po kontroli technicznej Lean. Mapowanie czeka na
+niezależną ocenę semantyczną. Następna partia obejmuje `lem:lin-niezaleznosc-kryteria`.
 
 ## Lean L1.3 — minimalność rozpiętości, 12.12.2026
 
