@@ -27,7 +27,7 @@ R3/S3 osobno; PASS oznacza ocenę w tym odczycie, nie status formalny. Defekt na
 | ap:def:fitting-ideals | PASS | PASS | definicja po dowodzie niezależności, i>=0, R ustalony |
 | 529–541 własności w tekście | PASS | defekt | S: jawnie ustalona prezentacja, łańcuch, M=0, s=0, s=r (także r=0) |
 
-18 zakresów; R3: 4 defekty, S3: 13 defektów (wspólne liczone osobno). Wszystkie zgłoszenia objęte zmianami A–S. Nie wykryto fałszywej tezy w rdzeniu; uzupełniono także uzasadnienia konieczne dla prawdziwości dowodu w zadanym ogólnym kontekście.
+18 zakresów; R3: 4 defekty, S3: 12 defektów (wspólne liczone osobno). Wszystkie zgłoszenia objęte zmianami A–S. Nie wykryto fałszywej tezy w rdzeniu; uzupełniono także uzasadnienia konieczne dla prawdziwości dowodu w zadanym ogólnym kontekście.
 
 ## Zależności i ochrona historii
 
