@@ -18,7 +18,7 @@ theorem la01_two_subspaces_union_iff (U W : Submodule K V) :
     have hWU : ¬ W ≤ U := fun hle => h (Or.inr hle)
     change ¬ (∀ ⦃x : V⦄, x ∈ U → x ∈ W) at hUW
     change ¬ (∀ ⦃x : V⦄, x ∈ W → x ∈ U) at hWU
-    simp only [not_forall, Classical.not_imp] at hUW hWU
+    simp only [not_forall] at hUW hWU
     obtain ⟨u, huU, huW⟩ := hUW
     obtain ⟨w, hwW, hwU⟩ := hWU
     have huS : u ∈ S := by

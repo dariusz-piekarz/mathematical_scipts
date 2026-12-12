@@ -12,6 +12,8 @@ z dowodem LaTeX. Klasyczny wybór świadków jest jawny w dowodzie.
 Nowy wpis manifestu ma status `needs_review`. Istniejący test obejmuje
 etykietę źródłową i kompletność wykazu deklaracji. Polecenia kompilacji
 i audytu manifestu są w `manual.md`.
+Kompilator wykazał, że `not_forall` wystarcza do wybrania obu świadków,
+więc usunięto zbędny argument z listy dla `simp`.
 
 ## LA-01 — rodziny podprzestrzeni
 
