@@ -1360,3 +1360,7 @@ Właściciel AZ I, drafts/pl/complex_analysis_i/24-pojemnosc-logarytmiczna.tex, 
 ### 12.12.2026 — AZ1-24, audyt naprawczy sekcji 1
 
 3/3 dowody, 5/5 jednostek numerowanych oraz tekst ciągły odczytane. 10 lokalnych grup poprawek R3/S3/języka: kolejność χ, jawne typy, przeliczalna addytywność Diraca i przedłużenia miary, kwantyfikatory, metryka, zapis wykładniczy. Blob 6d2e4f9770c87852ef46f9b063514958d04f5f0d, 8/8 celów kwalifikowanych, 1/1 lokalny ref, 5/5 zgodnych zależności. Raport audits/complex_analysis_i/2026-12-12-AZ1-24-section-01-repair.md. Audyt naprawczy sekcji 1 zakończony, czyste odczyty jeszcze niezaliczone. Bez aktywacji i zmian ITER6. Następnie sekcja 2 — energia wzajemna, dodatnia określoność energii różnicy miar o równej masie, jednoznaczność równowagi; potem Frostman.
+
+### 12.12.2026 — AZ1-24, nieaktywny szkic sekcji 2
+
+Dopisano energię wzajemną, reprezentację logarytmicznego jądra przez jądra Gaussa, dodatnią określoność Gaussa, skończoność energii wzajemnej, niezależność energii różnicy od przedstawienia, ścisłą dodatniość dla różnicy o równej masie i jednoznaczność miary równowagi. 2 definicje, 2 lematy, 3 twierdzenia, 5 dowodów plus argument w tekście ciągłym. Sekcja 1 treściowo bez zmian. Blob 89410e25fe926526d075f31414fc7acd4e07216a, 898 wierszy; 15 atlasref (11 celów), 11 lokalnych ref, statyczna składnia i etykiety PASS. Raport audits/complex_analysis_i/2026-12-12-AZ1-24-section-02-draft.md. Bez nowych przykładów, aktywacji, CI/PDF i zmian ITER6. Następnie audyt naprawczy sekcji 2, potem Frostman i zbiory pojemności zero.
