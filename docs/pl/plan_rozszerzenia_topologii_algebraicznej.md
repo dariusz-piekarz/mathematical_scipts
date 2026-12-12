@@ -1034,3 +1034,7 @@ Właściciel AT. Blob 172808a61894ed40f2c89042a1784f8c6f1753b6 -> e63641e9b803a6
 ## AT — AT-15 DK-01, domknięcie lokalne (12.12.2026)
 
 Właściciel AT pozostaje przy AT-15 do odbioru technicznego. Blob e63641e9b803a6eb77ecb39d80acbbeb8ee7d1b3 -> d2bca73c5cf9b4baad4a88e0bb2e97e7edffb312. Sekcja 7 i pięć końcowych doprecyzowań sekcji 6 odebrane lokalnie; uzgodniono pięć wcześniejszych raportów. Pokrycie 1576/1576 wierszy, 7/7 sekcji, 8/8 dowodów, 7/7 przykładów, 12/12 etykiet. Globalny lokalny DK-01 16/37. [Raport](../../audits/algebraic_topology/2026-12-12-AT-15-DK01-local-close.md). Historyczne E3/DG-01 zachowane. Aktualne CI/PDF, pełny resolver, rejestry i archiwa otwarte. Następnie odbiór techniczny AT-15.
+
+## AT — AT-15 odbiór techniczny zakończony (12.12.2026)
+
+Blob d2bca73c5cf9b4baad4a88e0bb2e97e7edffb312; resolver 48962981652 PASS, CI 48963029483 SUCCESS: audyt 0 błędów/1 ostrzeżenie, 7/7 testów audytora, 219/219 regresji, potrójna kompilacja PASS. PDF 741 stron, artefakt 16611009666; obejrzano 15/15 stron AT-15 (fizyczne 386–400). Dwa zgłoszenia terminologiczne rozstrzygnięte indywidualnie, ponowna bramka 48963187444 nie zgłasza AT-15 (globalnie 131/298 otwartych). [Raport](../../audits/algebraic_topology/2026-12-12-AT-15-DK01-technical-acceptance.md). Historyczne odbiory zachowane; globalne rejestry i archiwa pozostają otwarte. Lokalny DK-01 16/37. Zwolniono przydział AT-15. Właściciel AT przechodzi do AT-16 — zawieszenie, twierdzenie Freudenthala i homotopia stabilna. Następnie inwentaryzacja i audyt R3/S3 pierwszej sekcji AT-16.
