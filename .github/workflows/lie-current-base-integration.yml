@@ -1,0 +1,59 @@
+name: LIE current-base integration acceptance
+on:
+  push:
+    branches:
+      - lie-current-base-integration-2026-12-12
+    paths:
+      - '.github/workflows/lie-current-base-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    uses: ./.github/workflows/aa-tg-validation.yml
+  structural:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Confirm exact integration inputs
+        run: |
+          test "$(git rev-parse HEAD^)" = "6d891cc33b9b084a0e8e5c98ed67a3b900057b39"
+          git rev-parse HEAD
+      - name: Check catalog and registry LIE paths and source blobs
+        run: |
+          python - <<'PY'
+          import json, pathlib, subprocess
+          def data(f):
+              return json.loads(pathlib.Path(f).read_text())
+          def book(f):
+              return next(x for x in data(f)['books'] if x['id']=='lie_algebras')
+          paths=book('catalog/books.json')['chapters']
+          assert len(paths)==27
+          for f in ('catalog/global_detail_audit.json','catalog/example_detail_audit.json','catalog/audit_registry.json','catalog/global_library_inventory.json'):
+              assert [x['path'] for x in book(f)['chapters']]==paths, f
+          for p in paths:
+              blob=subprocess.check_output(['git','rev-parse','HEAD:'+p]).decode().strip()
+              assert next(x for x in book('catalog/global_library_inventory.json')['chapters'] if x['path']==p)['blob']==blob,p
+          print('27/27 active source paths and inventory blobs')
+          PY
+      - name: Check manifest and local terminology
+        run: |
+          python tools/generate_measure_manifests.py --book LIE --check
+          python tools/check_grading_terminology.py --self-test
+          python tools/check_grading_terminology.py --paths chapters/pl/lie_algebras/*.tex
+      - name: Verify routing contract
+        run: python tools/test_ci_routing.py
+      - name: Strict production parser
+        if: always()
+        working-directory: application
+        run: python backend/latex_parser.py index --source ../chapters/pl --recursive --db /tmp/lie-current.db --aliases config/ALIASY_PO_SCALENIACH.json --report /tmp/lie-current-index.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lie-current-index
+          path: /tmp/lie-current-index.json

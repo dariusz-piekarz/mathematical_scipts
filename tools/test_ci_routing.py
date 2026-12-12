@@ -176,7 +176,11 @@ class RoutingTests(unittest.TestCase):
         self.assertIn("for book in AA TG TR LIE DA", manifests)
         algebra_validation = (WORKFLOWS / "aa-tg-validation.yml").read_text(encoding="utf-8")
         self.assertIn("for book in AA TG TR LIE DA AL", algebra_validation)
-        self.assertEqual(algebra_validation.count("for book in linear_algebra abstract_algebra"), 3)
+        self.assertEqual(algebra_validation.count("for book in category_theory linear_algebra abstract_algebra"), 3)
+        self.assertIn("books/pl/category_theory.pdf", algebra_validation)
+        self.assertIn("books/pl/category_theory.log", algebra_validation)
+        self.assertIn("kpsewhich stmaryrd.sty", algebra_validation)
+        self.assertIn("kpsewhich mathrsfs.sty", algebra_validation)
         self.assertIn("books/pl/linear_algebra.pdf", algebra_validation)
         self.assertIn("books/pl/linear_algebra.log", algebra_validation)
 

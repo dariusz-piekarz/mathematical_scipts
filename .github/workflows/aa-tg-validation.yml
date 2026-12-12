@@ -50,7 +50,9 @@ jobs:
       - name: Install TeX
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-polish
+          sudo apt-get install -y --no-install-recommends lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-polish texlive-science
+          kpsewhich stmaryrd.sty
+          kpsewhich mathrsfs.sty
       - name: Compile until auxiliary files stabilize
         working-directory: books/pl
         run: |
@@ -58,15 +60,15 @@ jobs:
           previous=""
           stable=0
           for pass in 1 2 3 4 5 6 7 8; do
-            for book in linear_algebra abstract_algebra galois_theory differential_algebra representation_theory lie_algebras; do
+            for book in category_theory linear_algebra abstract_algebra galois_theory differential_algebra representation_theory lie_algebras; do
               pdflatex -interaction=nonstopmode -halt-on-error -file-line-error "$book.tex"
             done
-            current=$(for book in linear_algebra abstract_algebra galois_theory differential_algebra representation_theory lie_algebras; do sha256sum "$book.aux" "$book.toc"; done)
+            current=$(for book in category_theory linear_algebra abstract_algebra galois_theory differential_algebra representation_theory lie_algebras; do sha256sum "$book.aux" "$book.toc"; done)
             if [ "$current" = "$previous" ]; then stable=1; break; fi
             previous="$current"
           done
           test "$stable" = 1
-          for book in linear_algebra abstract_algebra galois_theory differential_algebra representation_theory lie_algebras; do
+          for book in category_theory linear_algebra abstract_algebra galois_theory differential_algebra representation_theory lie_algebras; do
             test -s "$book.pdf"
             if grep -Ei 'undefined (references|citations)|Reference .* undefined|multiply defined|Rerun to get cross-references right|No file .*\.aux|No file .*\.AUX|Overfull \\[hv]box|Missing character|destination with the same identifier' "$book.log"; then exit 1; fi
           done
@@ -76,6 +78,8 @@ jobs:
           name: algebra-books-validation
           path: |
             validated-revision.txt
+            books/pl/category_theory.pdf
+            books/pl/category_theory.log
             books/pl/linear_algebra.pdf
             books/pl/linear_algebra.log
             books/pl/abstract_algebra.pdf
