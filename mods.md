@@ -1,5 +1,35 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## LA-01 — skończona rodzina właściwych podprzestrzeni
+
+Dodano formalizację istniejącego twierdzenia
+`thm:lin-skonczona-unia-nieskonczone-cialo`. Indeks `Fin (n + 1)`
+realizuje warunek dodatniej liczby podprzestrzeni. `Infinite K` oznacza
+nieskończoność ciała, a `U i ≠ ⊤` właściwość każdej podprzestrzeni.
+Twierdzenie z Mathlib dostarcza wektor poza całą rodziną. Z równości sumy
+zbiorów z `Set.univ` wynikałaby przynależność tego wektora do co najmniej
+jednej podprzestrzeni. Dowód wykorzystuje istniejącą formalizację Mathlib,
+a zgodność sformułowania z LaTeX pozostaje przedmiotem recenzji.
+
+Nowy wpis manifestu ma status `needs_review`. Istniejący test obejmuje
+etykietę źródłową i kompletność wykazu deklaracji. Polecenia sprawdzenia
+są w `manual.md`.
+
+## LA-01 — kryterium dla dwóch podprzestrzeni
+
+Dodano formalizację istniejącego twierdzenia `thm:lin-unia`. Istnienie
+podmodułu o zadanym zbiorze elementów reprezentuje warunek, że suma
+zbiorów dwóch podprzestrzeni jest podprzestrzenią. Lean weryfikuje
+równoważność z zawieraniem w jednym z dwóch kierunków. Dowód wykorzystuje
+wektory z obu różnic zbiorów oraz domknięcie na odejmowanie, zgodnie
+z dowodem LaTeX. Klasyczny wybór świadków jest jawny w dowodzie.
+
+Nowy wpis manifestu ma status `needs_review`. Istniejący test obejmuje
+etykietę źródłową i kompletność wykazu deklaracji. Polecenia kompilacji
+i audytu manifestu są w `manual.md`.
+Kompilator wykazał, że `not_forall` wystarcza do wybrania obu świadków,
+więc usunięto zbędny argument z listy dla `simp`.
+
 ## LA-01 — rodziny podprzestrzeni
 
 Rozszerzono pilotaż o przecięcia oraz sumy zbiorów rodzin podprzestrzeni

@@ -4,6 +4,77 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
+function acceptedRevalidation(c,current,verified) {
+  const present=v=>typeof v==="string"&&v.trim().length>0;
+  const sha=v=>typeof v==="string"&&/^[0-9a-f]{40}$/.test(v);
+  if(!verified||c.status!=="E3"||c.stage!=="accepted"||!sha(current)||!sha(c.reviewed_blob)||
+    !present(c.formal_acceptance_report)||!present(c.technical_report)||!present(c.ci)||!present(c.pdf))return false;
+  if(current===c.reviewed_blob)return true;
+  const v=c.consolidation_revalidation;
+  if(!v||c.candidate_blob!==current||v.source_blob!==current||v.material_status!=="accepted"||
+    v.technical_status!=="candidate_global_ci_pdf_resolver_pass"||!present(v.scope)||
+    !present(v.evidence)||v.technical_evidence!==c.technical_report||!sha(v.previous_blob))return false;
+  if(v.previous_blob===c.reviewed_blob)return true;
+  // A multi-step source transition must explicitly link the historical blob to
+  // the immediate predecessor, with accepted material evidence at every edge.
+  const transitions=Array.isArray(c.source_revalidations)?c.source_revalidations:[];
+  let at=c.reviewed_blob;const seen=new Set();
+  while(at!==v.previous_blob){
+    if(seen.has(at))return false;seen.add(at);
+    const edges=transitions.filter(e=>e&&e.previous_blob===at&&sha(e.current_blob)&&
+      e.material_status==="accepted"&&present(e.report));
+    if(edges.length!==1)return false;
+    at=edges[0].current_blob;
+  }
+  return true;
+}
+
+function dependenciesMatch(c,dependencies,blobs,current,revalidated) {
+  if(!dependencies||typeof dependencies!=="object"||Array.isArray(dependencies))return false;
+  const map=c.revalidated_dependency_blobs;
+  const present=v=>typeof v==="string"&&v.trim().length>0;
+  const canUse=revalidated&&map&&typeof map==="object"&&!Array.isArray(map)&&present(c.dependency_revalidation_report);
+  return Object.entries(dependencies).every(([p,h])=>{
+    if(typeof blobs[p]!=="string")return false;
+    if(blobs[p]===h)return true;
+    return !!(canUse&&map[p]===blobs[p]&&Array.isArray(c.dependency_revalidations)&&
+      c.dependency_revalidations.some(e=>e&&e.path===p&&e.previous_blob===h&&
+        e.current_blob===blobs[p]&&e.dependent_blob===current&&present(e.report)&&present(e.method)));
+  });
+}
+
+function revalidatedMapMatches(c,blobs,current,revalidated){
+  const map=c.revalidated_dependency_blobs;
+  if(map==null)return true;
+  return !!(revalidated&&typeof map==="object"&&!Array.isArray(map)&&
+    typeof c.dependency_revalidation_report==="string"&&c.dependency_revalidation_report.trim()&&
+    Object.entries(map).every(([p,h])=>typeof blobs[p]==="string"&&blobs[p]===h));
+}
+
+function partitionedEvidence(c, evidence, blobs, current, verified, revalidated, sameDeps){
+  const partitions=c.example_review_partitions, n=c.examples_total;
+  if(!Array.isArray(partitions)||!Number.isInteger(n)||n<1||c.status!=="E3"||
+    c.stage!=="accepted"||!c.formal_acceptance_report)return false;
+  const seen=new Set(),used=new Set();
+  for(const p of partitions){
+    if(!Array.isArray(p?.units)||!p.units.length||!Number.isInteger(p.stabilization_index)||
+      !Number.isInteger(p.skeptical_index)||p.stabilization_index<0||p.skeptical_index<=p.stabilization_index||
+      used.has(p.stabilization_index)||used.has(p.skeptical_index))return false;
+    const a=evidence[p.stabilization_index],b=evidence[p.skeptical_index];
+    if(!a||!b||a.phase!=="stabilization"||b.phase!=="skeptical_confirmation"||
+      !a.review_id||!b.review_id||a.review_id===b.review_id||!a.report||!b.report||a.report===b.report)return false;
+    for(const e of [a,b]){
+      if(e.clean!==true||e.blob!==c.reviewed_blob||!e.dependency_blobs||
+        typeof e.dependency_blobs!=="object"||Array.isArray(e.dependency_blobs)||
+        (verified&&!dependenciesMatch(c,e.dependency_blobs,blobs,current,revalidated)))return false;
+    }
+    if(!sameDeps(a.dependency_blobs,b.dependency_blobs))return false;
+    for(const u of p.units){if(!Number.isInteger(u)||u<1||u>n||seen.has(u))return false;seen.add(u)}
+    used.add(p.stabilization_index);used.add(p.skeptical_index);
+  }
+  return seen.size===n&&used.size===evidence.length;
+}
+
 export function planQueue(catalog,registry,config,blobs=null) {
   const validStatuses=new Set(["E0","E1","E2","E3"]);
   const bookMap=new Map(catalog.books.map(b=>[b.id,b]));
@@ -34,7 +105,12 @@ export function planQueue(catalog,registry,config,blobs=null) {
     const c=registered.get(path)||{status:"E0",review_scope:"none"};
     const row={book:paths.get(path),path,status:c.status,source_blob:c.reviewed_blob||null};
     const current=verified?blobs[path]:c.reviewed_blob;
-    const stale=verified&&c.reviewed_blob&&current!==c.reviewed_blob;
+    const revalidated=acceptedRevalidation(c,current,verified);
+    const stale=verified&&c.reviewed_blob&&current!==c.reviewed_blob&&!revalidated;
+    const currentDependenciesValid=!verified||c.status!=="E3"||(
+      (!c.dependency_blobs||dependenciesMatch(c,c.dependency_blobs,blobs,current,revalidated))&&
+      revalidatedMapMatches(c,blobs,current,revalidated));
+    if(revalidated&&current!==c.reviewed_blob){row.historical_source_blob=c.reviewed_blob;row.source_blob=current;}
     const evidence=c.clean_audit_evidence||[];
     const direct=evidence[0]?.phase==="direct_e3_review";
     // Preserve existing 2+1 evidence; new example reviews use 1+1.
@@ -48,24 +124,27 @@ export function planQueue(catalog,registry,config,blobs=null) {
          e.phase!==(direct?"direct_e3_review":clean<stabilizationCount?"stabilization":"skeptical_confirmation")||
          !e.dependency_blobs||typeof e.dependency_blobs!=="object"||Array.isArray(e.dependency_blobs)||
          (baseline&&!sameDeps(baseline,e.dependency_blobs))||
-         (verified&&Object.entries(e.dependency_blobs).some(([p,h])=>blobs[p]!==h))) break;
+         (verified&&!dependenciesMatch(c,e.dependency_blobs,blobs,current,revalidated))) break;
       baseline=e.dependency_blobs; ids.add(e.review_id); reports.add(e.report); clean++;
     }
+    const partitioned=c.example_review_partitions!=null;
+    const partitionValid=partitioned&&!stale&&partitionedEvidence(c,evidence,blobs,current,verified,revalidated,sameDeps);
+    if(partitionValid)clean=2;
     row.clean_audits=clean;
-    const evidenceStale=evidence.length>0&&(clean!==Math.min(evidence.length,required)||
+    const evidenceStale=partitioned?!partitionValid:evidence.length>0&&(clean!==Math.min(evidence.length,required)||
       (direct&&(evidence.length!==1||!c.review_scope||["none","partial"].includes(c.review_scope))));
-    row.audit_route=direct?"direct_e3":stabilizationCount===2?"stabilization_2plus1":"stabilization_1plus1";
-    if(c.status==="E3"&&!stale&&!evidenceStale&&c.reviewed_blob) {
+    row.audit_route=partitioned?"partitioned_1plus1":direct?"direct_e3":stabilizationCount===2?"stabilization_2plus1":"stabilization_1plus1";
+    if(c.status==="E3"&&!stale&&!evidenceStale&&currentDependenciesValid&&c.reviewed_blob) {
       closed.push({...row,verified}); continue;
     }
     let action;
-    if(stale||evidenceStale||c.status==="E3") action="revalidate_changed_scope";
+    if(stale||evidenceStale||!currentDependenciesValid||c.status==="E3") action="revalidate_changed_scope";
     else if(clean===required) action="technical_acceptance";
     else if(c.review_scope==="none"||c.review_scope==="partial"||!c.reviewed_blob) action="initial_review";
     else if(!direct&&clean===stabilizationCount) action="skeptical_confirmation";
     else action="clean_audit_"+(clean+1);
     const blocker=c.queue_blocker;
-    if(blocker&&typeof blocker.reason==="string"&&blocker.reason.trim()&&blocker.blob===current&&!stale&&!evidenceStale) {
+    if(blocker&&typeof blocker.reason==="string"&&blocker.reason.trim()&&blocker.blob===current&&!stale&&!evidenceStale&&currentDependenciesValid) {
       blocked.push({...row,action,reason:blocker.reason}); continue;
     }
     (action==="technical_acceptance"?technical:material).push({...row,action});
@@ -89,7 +168,11 @@ if (process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta
   const cat=read('catalog/books.json'), reg=read('catalog/example_detail_audit.json'), cfg=read('catalog/example_detail_queue.json');
   const blobs={};
   const hash=p=>{try {const data=fs.readFileSync(path.join(root,p));return crypto.createHash('sha1').update('blob '+data.length+'\0').update(data).digest('hex');}catch(e){if(e.code==='ENOENT')return null;throw e;}};
-  for(const book of reg.books) for(const c of book.chapters){if(c.reviewed_blob)blobs[c.path]=hash(c.path);for(const e of c.clean_audit_evidence||[])for(const p of Object.keys(e.dependency_blobs||{}))blobs[p]=hash(p);}
+  for(const book of reg.books) for(const c of book.chapters){
+    if(c.reviewed_blob)blobs[c.path]=hash(c.path);
+    for(const deps of [c.dependency_blobs,c.revalidated_dependency_blobs,...(c.clean_audit_evidence||[]).map(e=>e.dependency_blobs)])
+      for(const p of Object.keys(deps||{}))blobs[p]=hash(p);
+  }
   const queue=planQueue(cat,reg,cfg,blobs);
   process.stdout.write(JSON.stringify(queue,null,2)+'\n');
 }

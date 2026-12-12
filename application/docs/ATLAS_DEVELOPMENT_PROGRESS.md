@@ -1,5 +1,38 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — skończona rodzina właściwych podprzestrzeni, 12.12.2026
+
+Na bazie `718ec586d` dodano deklarację `la01_finite_proper_subspace_union_ne_univ`
+w `application/lean/src/LA01_FiniteSubspaceUnion.lean`.
+Mapowanie dotyczy `thm:lin-skonczona-unia-nieskonczone-cialo` z LA-01, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`. Blob Lean to
+`8d98adbbef2c169d2449657b1076ce19765d8919`.
+Manifest obejmuje 15 mapowań, w tym 5 z wpisanym `approved` i 10 ze statusem
+`needs_review`. Test manifestu przeszedł 19/19.
+Stan partii to `testing` do właściwego CI. Następna planowana
+partia obejmuje `thm:lin-span-minimalny`.
+
+## Lean L1.3 — kryterium dla dwóch podprzestrzeni, 12.12.2026
+
+Na bazie `09ef349f6` dodano mapowanie `thm:lin-unia` i deklarację
+`la01_two_subspaces_union_iff` w `application/lean/src/LA01_TwoSubspaces.lean`.
+Kanonem jest rozdział LA-01, blob `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`.
+Manifest obejmuje 14 mapowań, w tym 5 z wpisanym `approved` i 9 ze statusem
+`needs_review`. Cel pilotażu to 20–30 mapowań.
+Test manifestu przeszedł 19/19. Blob końcowego pliku Lean to
+`403428b2998175d6e0f114984061552efa319459`. Lokalna kompilacja zakończyła
+się kodem 0, a raport zawiera `propext`, `Classical.choice` i `Quot.sound`.
+Na `eccae791f4f8fa3a4ce524c3741e6c63990862ac` przeszły
+[audyt Lean #49004182476](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49004182476)
+i [bramka notacji #49004182473](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49004182473).
+[Pełny CI Atlasu #49004182515](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49004182515)
+zgłosił niepowodzenie testów czytnika i regresji Linux/Windows. Pełny odbiór
+aplikacji pozostaje otwarty w zakresie integracji Atlasu.
+Przydział tej partii zwolniono po sprawdzeniu technicznym Lean. Mapowanie
+czeka na niezależną recenzję semantyczną ze statusem `needs_review`.
+Następna planowana partia to
+`thm:lin-skonczona-unia-nieskonczone-cialo` z tego samego rozdziału LA-01.
+
 ## Lean L1.3 — rodziny podprzestrzeni LA-01, 12.12.2026
 
 Na bazie `c6a1df938` dodano dwa mapowania i trzy deklaracje w
