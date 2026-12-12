@@ -1038,3 +1038,7 @@ CI 48888825467 success na 353a90873857f00c686499696b841583cec90157: 23/23 zestaw
 ### 12.12.2026 — AZ1-20, przegląd materiałowy
 
 Pozycja drukowana 24. Odczyt Błockiego §22.7–12 (s. 67–70), rozliczono Poissona, Dirichleta, granice harmoniczne, zwartość i Harnacka; półpłaszczyzna i Schwarz zgodnie z naszym planem. PDE-03/14 i HA-03/20 — 4/4 blobów identycznych z ITER6 3641ab97364fec00ed209ee076305398f9821d70; HA-03/20 E3/DG-01 na migawce, PDE-03/14 formalnie otwarte. Właściciele zachowani. Raport audits/complex_analysis_i/2026-12-12-AZ1-20-material-review-01.md zawiera pięć sekcji i hipotezy. Przydział czatu AZ I do nowego nieaktywnego szkicu drafts/pl/complex_analysis_i/20-problem-dirichleta-na-dysku-i-polplaszczyznie.tex, planu i lokalnych raportów; inne tomy tylko odczyt. Nie tworzono jeszcze TeX, nie zmieniano aktywnego katalogu ani rejestrów. Pełne archiwa, centralne uzgodnienia i technika otwarte. Następnie tworzenie sekcji 1–2, jądro Poissona na dysku, całka, zachowanie brzegowe, Dirichlet i wzór Schwarza, z R3/S3 od początku.
+
+### 12.12.2026 — AZ1-20, tworzenie 1/2
+
+Sekcje 1–2 zapisane w nieaktywnym szkicu, blob f5e6e7cd9c5b667374be1734a0a3194084f8a414, 571 wierszy tekstu, 7 dowodów, 12 etykiet. Jądra P/S, reprezentacja na kole z PDE-03, dane L∞, istotna granica brzegowa, Dirichlet, Schwarz, Fourier z HA-03. R3/S3 od tworzenia, bez formalnych awansów i nowych przykładów. Raport audits/complex_analysis_i/2026-12-12-AZ1-20-writing-01.md. Bez aktywacji i CI/PDF. Następnie sekcje 3–5, półpłaszczyzna, granice, zwartość i Harnack.
