@@ -1,0 +1,55 @@
+# Temporary read-only scan on AP-06 draft branch; exclude from production integration.
+name: AP-06 pinned importer scan
+on:
+  push:
+    branches:
+      - ap-06-inactive-draft-2026-12-12
+    paths:
+      - '.github/workflows/ap06-importer-scan.yml'
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cbc098e60405dd88b1c5cb19740672f973e67a3a
+          path: iter6
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e385eb49148013ee58d797021e7ddf6482a86f36
+          path: candidate
+          persist-credentials: false
+      - name: Scan tracked text on pinned snapshots
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          moved = ('tw:lokalizacja-plaska','ga:thm:family-pid-flat','ga:lem:family-flat-complex','ga:thm:family-dual-flat','ga:thm:family-higher-flat')
+          retained = ('ga:lem:affine-flat','ga:lem:cotangent-lift-flat','aa:def:flat-module','aa:tw:projective-flat')
+          for directory, expected in [('iter6','cbc098e60405dd88b1c5cb19740672f973e67a3a'),('candidate','e385eb49148013ee58d797021e7ddf6482a86f36')]:
+              root = pathlib.Path(directory)
+              def git(*args):
+                  return subprocess.run(['git','-C',directory,*args],capture_output=True,check=True)
+              sha = git('rev-parse','HEAD').stdout.decode().strip()
+              assert sha == expected
+              paths = git('ls-files','-z').stdout.decode().strip('\x00').split('\x00')
+              active = {p for b in json.loads((root/'catalog/books.json').read_text())['books'] for p in b['chapters']}
+              assert not active-set(paths)
+              args = ['git','-C',directory,'grep','-n','-I','-F']
+              for key in moved+retained:
+                  args.extend(['-e',key])
+              result = subprocess.run(args+['--'],capture_output=True)
+              assert result.returncode in (0,1),result.stderr.decode()
+              rows=[]
+              for line in result.stdout.decode('utf-8',errors='strict').splitlines():
+                  p,n,v=line.split(':',2)
+                  group='active' if p in active else 'archive' if p.startswith('sources/') else 'draft' if p.startswith('drafts/') else 'test' if '/test' in p or p.startswith('tests/') else 'registry' if p.startswith(('catalog/','application/config/')) else 'other'
+                  rows.append(dict(path=p,line=int(n),group=group,moved=[k for k in moved if k in v],retained=[k for k in retained if k in v],excerpt=v[:400]))
+              print('AP06_SUMMARY '+json.dumps(dict(snapshot=sha,tracked=len(paths),active=len(active),groups={g:sum(x['group']==g and bool(x['moved']) for x in rows) for g in sorted({x['group'] for x in rows})}),ensure_ascii=False))
+              for row in rows:
+                  print('AP06_MATCH '+json.dumps(row,ensure_ascii=False))
+          PY
