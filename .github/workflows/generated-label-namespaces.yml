@@ -1,0 +1,44 @@
+name: Generated label namespaces and project regression
+on:
+  push:
+    branches:
+      - generated-label-namespaces-2026-12-12
+    paths:
+      - '.github/workflows/generated-label-namespaces.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: test "$(git rev-parse HEAD^)" = "22beaa554e59b11eb61e4c6317b8e9a690c498ba"
+      - name: Install dependencies
+        working-directory: application
+        run: python -m pip install -r requirements.txt httpx
+      - name: Scoped generator tests
+        working-directory: application
+        run: |
+          python -m unittest discover -s tests -p test_scoped_label_consumers.py -v
+          python -m unittest discover -s tests -p test_latex_parser.py
+          python -m unittest discover -s tests -p test_label_registry.py
+      - name: Build current canonical index
+        working-directory: application
+        run: |
+          set +e
+          python backend/latex_parser.py index --source ../chapters/pl --recursive --db data/biblioteka.db --aliases config/ALIASY_PO_SCALENIACH.json --report /tmp/index.json
+          result=$?
+          set -e
+          test "$result" = 0 || test "$result" = 2
+          python -c "import json; d=json.load(open('/tmp/index.json')); assert d['missing_references']==d['ambiguous_references']==0"
+      - name: Generator and ordered fragment tests
+        working-directory: application
+        run: |
+          python -m unittest discover -s tests -p test_generator.py
+          python -m unittest discover -s tests -p test_custom_fragments.py
