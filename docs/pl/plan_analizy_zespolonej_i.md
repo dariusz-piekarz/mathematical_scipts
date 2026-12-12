@@ -1066,3 +1066,7 @@ Blob f6d5020713482d22259fcfd315407d11f3017ddf bez zmian. Cztery poprawione dowod
 ### 12.12.2026 — AZ1-20, druga stabilizacja
 
 Pełny odrębny czysty odczyt 1283/1283 wierszy, 15/15 dowodów, 27/27 grup jednostek R3/S3, brak nowych defektów; źródło f6d5020713482d22259fcfd315407d11f3017ddf bez zmian. Pierwsza i druga stabilizacja 100%. 10/10 bezpośrednich blobów zgodnych, 23/23 różnych celów kwalifikowanych, 28 wystąpień, 16/16 lokalnych i 24 etykiety. Raport audits/complex_analysis_i/2026-12-12-AZ1-20-stabilization-02.md. Bez formalnych awansów, aktywacji, wykonawczego resolvera, CLI, archiwów i CI/PDF. Następnie sceptyczny odbiór 2+1 całego rozdziału. Przydział bez zmian.
+
+### 12.12.2026 — AZ1-20, sceptyczny odbiór 2+1
+
+Odrębny sceptyczny odczyt 15/15 dowodów i 27/27 grup R3/S3 na blobie f6d5020713482d22259fcfd315407d11f3017ddf, bez nowych defektów i zmian TeX. Próby obalenia przez przypadki graniczne oraz usunięcie istotnych hipotez; brak wykrytych cykli w sprawdzonych bezpośrednich i kluczowych przechodnich zależnościach. 10/10 bezpośrednich blobów zgodnych, 23/23 celów, 28 wystąpień, 16/16 lokalnych, 24 etykiety. Merytoryczne 2+1 domknięte; formalne statusy, pełne archiwa, produkcyjny resolver, CLI i CI/PDF otwarte. Raport audits/complex_analysis_i/2026-12-12-AZ1-20-sceptical-acceptance.md. Następnie kontrola przedintegracyjna i przygotowanie atomowej aktywacji AZ1-20 jako 24. rozdziału drukowanego; bez ponawiania dowodów. Przydział bez zmian.
