@@ -134,8 +134,13 @@ class CrossVolumeReadingReferencesTest(unittest.TestCase):
                 for row in rows:
                     if (row["source_document"], row["target_label"], row["target_document"]) in expected:
                         self.assertIn(row["status"], {"resolved", "external_resolved", "alias_resolved"})
-                        self.assertEqual(row["source_kind"], "section")
+                        self.assertIsNotNone(row["source_kind"])
                         self.assertIsNotNone(row["target_kind"])
+                # Preserve the section-level reading edge while also checking
+                # the added citations inside proofs after migration.
+                section_edges = {(row["source_document"], row["target_label"], row["target_document"])
+                                 for row in rows if row["source_kind"] == "section"}
+                self.assertTrue(expected <= section_edges, expected - section_edges)
                 pairs = {(s, dst) for s, _, dst in expected}
                 assert_reference_targets(self, con, expected)
                 for level in ("module", "section", "entity"):

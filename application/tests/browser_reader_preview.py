@@ -896,6 +896,11 @@ with sync_playwright() as pw:
 
     # ALG 17: Jordan shear, powers and eigenspace dimension.
     source = (ROOT.parent / 'chapters/pl/linear_algebra/20-postac-jordana.tex').read_text(encoding='utf-8')
+    # The historical figure filename is not a chapter ID. Reject the old
+    # chapter and geometry namespace before checking the actual LA owner.
+    for wrong_owner in ('LA-17', 'ALG-17', 'ALG-20'):
+        page.evaluate("([latex, owner]) => renderSimplified(latex, owner)", [source, wrong_owner])
+        assert box.locator('[data-plot-id="alg_17_jordan.html"]').count() == 0
     page.evaluate("latex => renderSimplified(latex, 'LA-20')", source)
     host = box.locator('[data-plot-id="alg_17_jordan.html"]')
     assert host.count()==1
@@ -919,6 +924,9 @@ with sync_playwright() as pw:
 
     # ALG 22: orthonormal frames and antipodal normals.
     source = (ROOT.parent / 'chapters/pl/linear_algebra/25-grassmanniany.tex').read_text(encoding='utf-8')
+    for wrong_owner in ('LA-22', 'ALG-22', 'ALG-25'):
+        page.evaluate("([latex, owner]) => renderSimplified(latex, owner)", [source, wrong_owner])
+        assert box.locator('[data-plot-id="alg_22_grassmann.html"]').count() == 0
     page.evaluate("latex => renderSimplified(latex, 'LA-25')", source)
     host = box.locator('[data-plot-id="alg_22_grassmann.html"]')
     assert host.count()==1
