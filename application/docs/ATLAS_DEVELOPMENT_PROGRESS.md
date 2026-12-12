@@ -8,9 +8,16 @@ Mapowanie dotyczy `thm:lin-skonczona-unia-nieskonczone-cialo` z LA-01, blob TeX
 `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`. Blob Lean to
 `8d98adbbef2c169d2449657b1076ce19765d8919`.
 Manifest obejmuje 15 mapowań, w tym 5 z wpisanym `approved` i 10 ze statusem
-`needs_review`. Test manifestu przeszedł 19/19.
-Stan partii to `testing` do właściwego CI. Następna planowana
-partia obejmuje `thm:lin-span-minimalny`.
+`needs_review`. Test manifestu przeszedł 19/19. Lokalna kompilacja zwróciła
+kod 0 i raport `propext`, `Classical.choice`, `Quot.sound`.
+Na `97847486d5d4238455e42e23171ecb6dd228f896` przeszły
+[audyt Lean/Mathlib #49006991253](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49006991253)
+i [bramka notacji #49006991238](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49006991238).
+[Pełny CI Atlasu #49006991323](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49006991323)
+zgłosił niepowodzenie testów czytnika i regresji Linux/Windows.
+Pełny odbiór aplikacji pozostaje otwarty w zakresie integracji Atlasu.
+Przydział tej partii zwolniono po kontroli technicznej Lean. Mapowanie czeka na
+niezależną ocenę semantyczną. Następna partia obejmuje `thm:lin-span-minimalny`.
 
 ## Lean L1.3 — kryterium dla dwóch podprzestrzeni, 12.12.2026
 
