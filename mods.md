@@ -1,5 +1,19 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## LA-01 — skończony charakter rozpinania i niezależności
+
+Sformalizowano oba wnioski z `prop:lin-skonczony-charakter`. Dowód równości
+zbiorów wybiera nośnik współczynników kombinacji liniowej jako skończony
+zbiór indeksów. W przeciwnym kierunku stosuje monotoniczność rozpiętości
+do zawierania obrazów rodzin. Druga deklaracja stosuje twierdzenie
+Mathlib o ograniczeniach do skończonych zbiorów indeksów. Oba sformułowania
+obejmują pusty zbiór indeksów i zachowują rozróżnienie między indeksem
+a wartością wektora.
+
+Manifest wiąże jedną etykietę LaTeX z dwiema deklaracjami w stanie
+`needs_review`. Istniejący test sprawdza etykietę i wykaz deklaracji.
+Polecenia kompilacji i testu zapisano w `manual.md`.
+
 ## LA-01 — kryteria niezależności liniowej
 
 Sformalizowano dwa kryteria z `lem:lin-niezaleznosc-kryteria`. Pierwszy dowód

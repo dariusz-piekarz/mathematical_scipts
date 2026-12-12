@@ -1,5 +1,17 @@
 # Lokalny onboarding Lean w WSL 2
 
+## LA-01 — skończony charakter rozpinania i niezależności
+
+Sprawdzenie wykonuje się w WSL Ubuntu 24.04 z Lean 4.26.0 i Mathlib
+`2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`.
+
+```sh
+cd /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application
+python3 -m unittest tests.test_lean_ci_audit -q
+cd /home/dariusz/atlas-lean-pilot
+~/.elan/bin/lake env lean /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application/lean/src/LA01_FiniteCharacter.lean
+```
+
 ## LA-01 — kryteria niezależności liniowej
 
 Poniższe polecenia wykonano w WSL Ubuntu 24.04 z Lean 4.26.0 i Mathlib

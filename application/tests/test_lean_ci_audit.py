@@ -147,6 +147,7 @@ class LeanSourcePinTests(unittest.TestCase):
                 "la01-span-minimality": "thm:lin-span-minimalny",
                 "la01-span-rules": "prop:lin-span-reguly",
                 "la01-linear-independence-criteria": "lem:lin-niezaleznosc-kryteria",
+                "la01-finite-character": "prop:lin-skonczony-charakter",
             },
         )
         canonical = "chapters/pl/linear_algebra/01-przestrzenie-wektorowe.tex"

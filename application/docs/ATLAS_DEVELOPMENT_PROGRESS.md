@@ -1,5 +1,17 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — skończony charakter rozpinania i niezależności, 12.12.2026
+
+Na bazie `73f85488f` dodano deklaracje `la01_span_eq_union_finite_subfamilies`
+i `la01_linearIndependent_iff_finite_subfamilies` w
+`application/lean/src/LA01_FiniteCharacter.lean`. Mapowanie dotyczy
+`prop:lin-skonczony-charakter` z LA-01. Blob TeX to
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`, a blob Lean to
+`7e7a8afefb97d81b8131db5159201f3fac1647cf`.
+Manifest obejmuje 19 mapowań, w tym 5 z wpisanym `approved` i 14 ze statusem
+`needs_review`. Stan partii to `testing` do właściwego CI. Następna planowana
+partia obejmuje `lem:lin-usuwanie-generatorow`.
+
 ## Lean L1.3 — kryteria niezależności liniowej, 12.12.2026
 
 Na bazie `d8c2daa7c` dodano deklaracje
