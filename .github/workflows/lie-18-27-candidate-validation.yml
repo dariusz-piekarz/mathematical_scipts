@@ -18,8 +18,8 @@ jobs:
           fetch-depth: 2
       - name: Verify exact candidate inputs
         run: |
-          test "$(git rev-parse HEAD^)" = "3c0352ee9c92ebbe0b74f87cefe5a115781edc39"
-          diff -u <(printf '%b\n' '.github/workflows/lie-18-27-candidate-validation.yml\naudits/lie_algebras/2026-12-12-LIE-18-27-candidate-ci-repair-03.md\ncatalog/example_detail_audit.json\ncatalog/global_detail_audit.json\ncatalog/global_library_inventory.json\ncatalog/lie_algebras_manifest.json\nchapters/pl/lie_algebras/25-algebry-kaca-moodyego.tex\nchapters/pl/lie_algebras/27-kategoria-o-i-rezolucje-bgg.tex\ndocs/pl/PLAN_ALGEBR_LIEGO.md') <(git diff --name-only HEAD^ HEAD | LC_ALL=C sort)
+          test "$(git rev-parse HEAD^)" = "f30e7320b21866adb75fbcf51d929d7b916a2721"
+          diff -u <(printf '%b\n' '.github/workflows/lie-18-27-candidate-validation.yml\naudits/lie_algebras/2026-12-12-LIE-18-27-candidate-ci-repair-04.md\ndocs/pl/PLAN_ALGEBR_LIEGO.md') <(git diff --name-only HEAD^ HEAD | LC_ALL=C sort)
       - name: Record revision
         run: git rev-parse HEAD | tee validated-revision.txt
       - name: Validate manifests
@@ -37,7 +37,9 @@ jobs:
       - name: Install TeX
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-polish
+          sudo apt-get install -y --no-install-recommends lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-polish texlive-science
+          kpsewhich stmaryrd.sty
+          kpsewhich mathrsfs.sty
       - name: Compile until auxiliary files stabilize
         working-directory: books/pl
         run: |
@@ -91,7 +93,7 @@ jobs:
           python-version: '3.12'
       - name: Exact candidate and structural validation
         run: |
-          test "$(git rev-parse HEAD^)" = "3c0352ee9c92ebbe0b74f87cefe5a115781edc39"
+          test "$(git rev-parse HEAD^)" = "f30e7320b21866adb75fbcf51d929d7b916a2721"
           python tools/test_audit_registry_view.py
           python tools/audit_registry_view.py --ref HEAD --book lie_algebras
           python tools/sync_code_listings.py --check
