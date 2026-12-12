@@ -1,0 +1,63 @@
+# Temporary isolated migration test; exclude from production integration.
+name: AP-06 staged core check
+on:
+  push:
+    branches:
+      - ap-06-inactive-draft-2026-12-12
+    paths:
+      - '.github/workflows/ap06-staged-core-check.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e385eb49148013ee58d797021e7ddf6482a86f36
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 7b9854fb3f7e14319d510cfdedc32add66a7248f
+          path: draft
+          persist-credentials: false
+      - name: Apply previously checked AP-05 patch and stage AP-06
+        working-directory: candidate
+        run: |
+          set -eu
+          git apply --check ../draft/audits/commutative_algebra/2026-12-12-AP-05-staged-core-10.patch
+          git apply ../draft/audits/commutative_algebra/2026-12-12-AP-05-staged-core-10.patch
+          git add -A
+          git -c user.name='Isolated AP check' -c user.email='ap-check@example.invalid' commit -m 'Local AP-05 staging'
+          python3 ../draft/audits/commutative_algebra/2026-12-12-AP-06-stage-core-10.py ../draft
+          git add -N .
+          git diff --binary > ../AP-06-core.patch
+          git diff --stat
+          git diff --check
+          git add -A
+          git -c user.name='Isolated AP check' -c user.email='ap-check@example.invalid' commit -m 'Local AP-06 staging'
+      - name: Generate and check affected manifests
+        working-directory: candidate
+        run: |
+          set -eu
+          for book in AA ALG AP; do
+            python3 tools/generate_measure_manifests.py --book "$book"
+            python3 tools/generate_measure_manifests.py --book "$book" --check
+          done
+      - name: Targeted migration and graph regression
+        working-directory: candidate
+        run: |
+          set -eu
+          python3 -m unittest discover -s application/tests -p test_ap_migration.py -v
+          python3 -m unittest discover -s tools/tests -p test_abstract_algebra_ch13.py -v
+          python3 -m unittest discover -s tools/tests -p test_algebraic_geometry_ch04.py -v
+          python3 -m unittest discover -s application/tests -p test_algebraic_geometry_graph.py -v
+          python3 -m unittest discover -s application/tests -p test_graph_coverage.py -k canonical_qualified_algebra -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AP-06-isolated-core-patch
+          path: AP-06-core.patch
+          if-no-files-found: warn
