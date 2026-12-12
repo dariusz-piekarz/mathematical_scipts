@@ -362,16 +362,38 @@ def project_files(con:sqlite3.Connection, modules:list[str], entities:list[str],
                         "kind": "module", "module": module, "id": module,
                         "start": 0, "end": len(content),
                         "start_line": 1, "end_line": len(content.splitlines()) or 1})
-    output_labels={}
+    owners:dict[str,set[str]]=defaultdict(set)
     for m,p in parts.items():
-        # Capture labels only in the included TeX spans. Other labels in same document are external.
         for a,b in p['spans']:
-            for label in con.execute('SELECT name,offset FROM labels WHERE document_id=? AND offset>=? AND offset<?',(m,a,b)):
-                output_labels[label['name']]=m
+            for label in con.execute('SELECT name,offset FROM label_occurrences WHERE document_id=? AND offset>=? AND offset<?',(m,a,b)):
+                name=label['name']
+                if m in owners[name]:
+                    raise GenerationError(f'Powtórne wystąpienie etykiety {name} w {m}; wybierz rozłączne fragmenty.')
+                owners[name].add(m)
+    # Reserve literal names before allocating deterministic project-local names.
+    # No canonical source, entity ID or auxiliary source is renamed.
+    used=set(owners)
+    output_labels={}
+    renamed:dict[str,dict[str,str]]=defaultdict(dict)
+    for name, modules_for_name in sorted(owners.items()):
+        for m in sorted(modules_for_name):
+            new=name
+            if len(modules_for_name)>1:
+                stem=f'atlas-local-{m}-{name}'
+                new=stem
+                suffix=1
+                while new in used:
+                    new=f'{stem}-{suffix}'
+                    suffix+=1
+                used.add(new)
+                renamed[m][name]=new
+            output_labels[(m,name)]=new
     references=[]
     external:dict[str,set[str]]=defaultdict(set)
     globally_missing=[]
-    prefixed_rewrites={}
+    # A raw TeX label may refer to a different owner in each source module.
+    # Never use a global raw-label -> rewritten-label dictionary.
+    rewrites:dict[str,dict[str,str]]=defaultdict(dict)
     for m,p in parts.items():
         for a,b in p['spans']:
             for row in con.execute('SELECT target_label,target_document,status,offset,line,command FROM references_tex WHERE source_document=? AND offset>=? AND offset<?',(m,a,b)):
@@ -379,36 +401,52 @@ def project_files(con:sqlite3.Connection, modules:list[str], entities:list[str],
                 if row['command'] == 'atlasref':
                     references.append({'source':m,'target_label':label,'target_module':target,'status':'reading' if target else row['status']})
                     continue
-                # DA imports AA with xr-hyper's AA- prefix. The index resolves
-                # the literal through a curated alias; generated aux files contain
-                # the original label, not the source book's import prefix.
+                actual=label
                 if m.startswith('DA-') and label.startswith('AA-') and target and target.startswith('AA-'):
                     actual=label[3:]
-                    if output_labels.get(actual)==target:
-                        status='internal'
-                        prefixed_rewrites[label]=actual
-                    else:
-                        status='external';external[target].add(actual)
-                        prefixed_rewrites[label]=f'ext-{target}-'+actual
-                elif label in output_labels:
-                    status='internal'
-                elif target is not None:
-                    status='external';external[target].add(label)
-                else:
+                if target is None:
                     status='missing';globally_missing.append({'module':m,'label':label,'line':row['line']})
+                elif (target,actual) in output_labels:
+                    status='internal'
+                    rewritten=output_labels[(target,actual)]
+                else:
+                    status='external';external[target].add(actual)
+                    rewritten=f'ext-{target}-'+actual
+                if target is not None:
+                    if label in rewrites[m] and rewrites[m][label]!=rewritten:
+                        raise GenerationError(f'Niejednoznaczny odsyłacz {label} w {m}.')
+                    rewrites[m][label]=rewritten
                 references.append({'source':m,'target_label':label,'target_module':target,'status':status})
     if globally_missing:
         raise GenerationError('Nierozwiązane etykiety: '+', '.join(x['label'] for x in globally_missing[:10]))
     if len(external)>MAX_EXTERNAL_MODULES: raise GenerationError('Zbyt wiele referencji zewnętrznych.')
-    labels_to_rewrite={lab:(f'ext-{module}-'+lab) for module,labs in external.items() for lab in labs}
-    labels_to_rewrite.update(prefixed_rewrites)
-    # External labels are prefixed in xr-hyper, avoiding same-module collisions in fragment mode.
-    def rewrite_tex_refs(content:str)->str:
-        def sub(m:re.Match)->str:
-            parts=m.group(2).split(',')
-            normalized=[x.strip() for x in parts]
-            return '\\'+m.group(1)+'{'+','.join(labels_to_rewrite.get(x,x) for x in normalized)+'}'
-        return REF_RE.sub(sub,content)
+    # An external prefix must not shadow a literal label in the selected material.
+    for module,labs in external.items():
+        for lab in labs:
+            if f'ext-{module}-'+lab in used:
+                raise GenerationError(f'Kolizja prefiksu importu dla {module}: {lab}.')
+    def rewrite_tex_refs(module:str,content:str)->str:
+        from .latex_parser import masked_source, is_escaped
+        # Work only on live commands, preserving comments and verbatim text.
+        masked=masked_source(content)
+        edits=[]
+        for match in LABEL_RE.finditer(masked):
+            if is_escaped(masked,match.start()):
+                continue
+            name=match.group(1).strip()
+            new=renamed[module].get(name)
+            if new is not None:
+                edits.append((match.start(1),match.end(1),new))
+        for match in REF_RE.finditer(masked):
+            if is_escaped(masked,match.start()):
+                continue
+            names=[x.strip() for x in match.group(2).split(',')]
+            new=[rewrites[module].get(x,x) for x in names]
+            if new!=names:
+                edits.append((match.start(2),match.end(2),','.join(new)))
+        for start,end,value in sorted(edits,reverse=True):
+            content=content[:start]+value+content[end:]
+        return content
     files:dict[str,bytes]={}
     ordered=list(parts)
     ordered_outputs=[]
@@ -428,7 +466,7 @@ def project_files(con:sqlite3.Connection, modules:list[str], entities:list[str],
                       f"\\addcontentsline{{toc}}{{chapter}}{{{title_part}}}\n"
                       f"% Źródło: {m}, wiersze {item['start_line']}–{item['end_line']}; {item['id']}\n\n"
                       +excerpt)
-            files[path]=rewrite_tex_refs(body).encode("utf-8")
+            files[path]=rewrite_tex_refs(m,body).encode("utf-8")
             ordered_outputs.append({**{k:item[k] for k in ("kind","module","id","start_line","end_line")},
                                     "output_file":path})
     else:
@@ -439,7 +477,7 @@ def project_files(con:sqlite3.Connection, modules:list[str], entities:list[str],
                 body=(f'\\chapter*{{{tex_text(p["row"]["title"])}}}\n'
                       f'\\addcontentsline{{toc}}{{chapter}}{{{tex_text(p["row"]["title"])}}}\n'
                       f'% Fragmenty obiektów: {", ".join(p["fragments"])}\n\n'+p['content'])
-            files[f'rozdzialy/{m}.tex']=rewrite_tex_refs(body).encode('utf-8')
+            files[f'rozdzialy/{m}.tex']=rewrite_tex_refs(m,body).encode('utf-8')
     # Source preambles saved as templates from the original manuscripts.
     template_root=Path(__file__).resolve().parents[1]/'config'/'preambles'
     templates={}
@@ -511,6 +549,7 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
               'references_internal':sum(x['status']=='internal' for x in references),
               'references_external':sum(x['status']=='external' for x in references),
               'references_reading':sum(x['status']=='reading' for x in references),
+              'renamed_output_labels':{m:dict(sorted(v.items())) for m,v in sorted(renamed.items()) if v},
               'external_targets':{m:sorted(v) for m,v in sorted(external.items())},
               'source_sha256':{m:p['row']['sha256'] for m,p in parts.items()},
               'closure_depth':closure_depth,

@@ -71,9 +71,36 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(len(r['whole_modules']),1)
 
     def test_selection_closure(self):
-        files,report=project_files(self.con,['ALG-09'],[],'Próba',closure_depth=1)
+        # A first-hop closure can expose additional references from the newly
+        # included chapters; its total external count need not decrease.
+        # Check the precise boundary of the selected modules instead.
+        initial = 'ALG-09'
+        original_targets = {row[0] for row in self.con.execute(
+            "SELECT DISTINCT target_document FROM references_tex "
+            "WHERE source_document=? AND target_document IS NOT NULL AND command!='atlasref'",
+            (initial,))}
+        expected_modules = {initial} | original_targets
+        files,report=project_files(self.con,[initial],[],'Próba',closure_depth=1)
         self.assertIn('ALG-05',report['modules'])
-        self.assertLess(report['references_external'],5)
+        self.assertEqual(set(report['modules']),expected_modules)
+        expected_external = {}
+        expected_count = 0
+        for module in expected_modules:
+            for row in self.con.execute(
+                "SELECT target_document,target_label FROM references_tex "
+                "WHERE source_document=? AND target_document IS NOT NULL AND command!='atlasref'",
+                (module,)):
+                target, label = row
+                if target not in expected_modules:
+                    expected_external.setdefault(target,set()).add(label)
+                    expected_count += 1
+        self.assertEqual(report['external_targets'],
+                         {m:sorted(labels) for m,labels in expected_external.items()})
+        self.assertEqual(report['references_external'],expected_count)
+        for target in expected_external:
+            self.assertIn(f'aux/{target}.tex',files)
+        for target in expected_modules:
+            self.assertNotIn(f'aux/{target}.tex',files)
 
     def test_unknown_module_or_entity_rejected(self):
         with self.assertRaises(GenerationError):project_files(self.con,['../main'],[],'Bad')

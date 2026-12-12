@@ -1026,3 +1026,63 @@ Właściciel AT. Blob 212cf4b9778ae6413af176bc5eac660d6cda7e4c -> f982f30acd9c61
 ## AT — AT-15 DK-01, sekcja 5 (12.12.2026)
 
 Właściciel AT. Blob f982f30acd9c6181fb97cb2978d485568d8f25fb -> 172808a61894ed40f2c89042a1784f8c6f1753b6; siedem grup doprecyzowań i sześć korekt końcowych. Lokalnie odebrane lemat o iloczynach na zawieszeniu, twierdzenie o zawieszeniu CP² i uwaga o stabilności. Jawna homotopia, izomorfizmy algebr, względny iloczyn zewnętrzny oraz stopień zero doprecyzowane. Pokrycie 1164/1469 wierszy, 5/7 sekcji, 6/8 dowodów, 6/7 przykładów; 12 etykiet i odsyłacze zachowane. Sekcje 1–4 i 6–7 bez zmian znakowo. Globalny lokalny DK-01 15/37. [Raport](../../audits/algebraic_topology/2026-12-12-AT-15-DK01-section-05.md). Historyczne odbiory zachowane; aktualne CI/PDF, pełny resolver, rejestry i archiwa otwarte. Następnie sekcja 6 — wiązki wektorowe, przestrzeń Thoma i wzór charakterystyczny.
+
+## AT — AT-15 DK-01, sekcja 6 (12.12.2026)
+
+Właściciel AT. Blob 172808a61894ed40f2c89042a1784f8c6f1753b6 -> e63641e9b803a6eb77ecb39d80acbbeb8ee7d1b3; doprecyzowano twierdzenie i oba kroki dowodu klasy Thoma, wniosek Whitneya z dowodem, przykład tautologiczny i uwagę o zgodności definicji. Pokrycie 1555/1565 wierszy, 6/7 sekcji, 8/8 dowodów, 7/7 przykładów; etykiety, odsyłacze oraz sekcje 1–5 i 7 zachowane. Globalny lokalny DK-01 15/37. [Raport](../../audits/algebraic_topology/2026-12-12-AT-15-DK01-section-06.md). Historyczne odbiory zachowane; aktualne CI/PDF, pełny resolver, rejestry i archiwa otwarte. Następnie sekcja 7 i lokalne domknięcie AT-15.
+
+## AT — AT-15 DK-01, domknięcie lokalne (12.12.2026)
+
+Właściciel AT pozostaje przy AT-15 do odbioru technicznego. Blob e63641e9b803a6eb77ecb39d80acbbeb8ee7d1b3 -> d2bca73c5cf9b4baad4a88e0bb2e97e7edffb312. Sekcja 7 i pięć końcowych doprecyzowań sekcji 6 odebrane lokalnie; uzgodniono pięć wcześniejszych raportów. Pokrycie 1576/1576 wierszy, 7/7 sekcji, 8/8 dowodów, 7/7 przykładów, 12/12 etykiet. Globalny lokalny DK-01 16/37. [Raport](../../audits/algebraic_topology/2026-12-12-AT-15-DK01-local-close.md). Historyczne E3/DG-01 zachowane. Aktualne CI/PDF, pełny resolver, rejestry i archiwa otwarte. Następnie odbiór techniczny AT-15.
+
+## AT — AT-15 odbiór techniczny zakończony (12.12.2026)
+
+Blob d2bca73c5cf9b4baad4a88e0bb2e97e7edffb312; resolver 48962981652 PASS, CI 48963029483 SUCCESS: audyt 0 błędów/1 ostrzeżenie, 7/7 testów audytora, 219/219 regresji, potrójna kompilacja PASS. PDF 741 stron, artefakt 16611009666; obejrzano 15/15 stron AT-15 (fizyczne 386–400). Dwa zgłoszenia terminologiczne rozstrzygnięte indywidualnie, ponowna bramka 48963187444 nie zgłasza AT-15 (globalnie 131/298 otwartych). [Raport](../../audits/algebraic_topology/2026-12-12-AT-15-DK01-technical-acceptance.md). Historyczne odbiory zachowane; globalne rejestry i archiwa pozostają otwarte. Lokalny DK-01 16/37. Zwolniono przydział AT-15. Właściciel AT przechodzi do AT-16 — zawieszenie, twierdzenie Freudenthala i homotopia stabilna. Następnie inwentaryzacja i audyt R3/S3 pierwszej sekcji AT-16.
+
+## AT — AT-16 DK-01, inwentaryzacja i sekcja 1 (12.12.2026)
+
+Właściciel AT, chapters/pl/algebraic_topology/16-zawieszenie-twierdzenie-freudenthala-i-homotopia-stabilna.tex. Inwentaryzacja 7 sekcji, 10 dowodów, 5 przykładów, 12 etykiet i 21 celów odsyłaczy. Blob d49c5eaebe647487cccafeac2e1d8c40863e930e -> fcfecc965aaca87f279e044c2fe9464738dd2772. Lokalnie odebrano motywację, zawieszenie i stożek, argument ilorazowy dla dowolnej pary CW, definicję zawieszenia odwzorowania i naturalność. Pokrycie 187/1841 wierszy, 1/7 sekcji, 1/10 dowodów, 0/5 przykładów. Zachowano etykiety, odsyłacze, środowiska oraz sekcje 2–7. Historyczne odbiory zachowane. Globalny lokalny DK-01 16/37. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-section-01.md). Aktualne CI/PDF, resolver, rejestry i archiwa otwarte. Następnie sekcja 2, pierwsza partia — spójność, względne grupy homotopii i lemat stożkowy.
+
+## AT — AT-16 DK-01, sekcja 2, partia 1 (12.12.2026)
+
+Właściciel AT. Blob fcfecc965aaca87f279e044c2fe9464738dd2772 -> a5eb302e1fc3f48c1e3bf0628013a06cb43b51b2. Lokalnie odebrano definicję spójności przestrzeni i par, lemat stożkowy z dowodem oraz sformułowanie twierdzenia Blakersa–Masseya. Pokrycie 296/1890 wierszy, 1/7 całych sekcji, 2/10 dowodów, 0/5 przykładów. Etykiety, odsyłacze i pozostałe jednostki zachowane. Globalny lokalny DK-01 16/37. Historyczne E3/DG-01 zachowane. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-section-02-part-01.md). Resolver, CI/PDF, archiwa i rejestry otwarte. Następnie wstęp i krok 1 dowodu Blakersa–Masseya — lokalna modyfikacja odwzorowania i wielościenne przeciwobrazy.
+
+## AT — AT-16 DK-01, sekcja 2, partia 2 (12.12.2026)
+
+Właściciel AT. Blob a5eb302e1fc3f48c1e3bf0628013a06cb43b51b2 -> 3f89ada0e77ed18d834fe45ebdedddc69616537e. Lokalnie odebrano wstęp i krok 1 dowodu Blakersa–Masseya: konstrukcję kostkową, lokalizację, interpolację afiniczną, homotopię i oszacowanie wymiaru przeciwobrazów. Pokrycie 457/1962 wierszy, 1/7 całych sekcji, 2/10 pełnych dowodów, 0/5 przykładów, krok 1/5 Blakersa–Masseya. Etykiety i pozostałe jednostki zachowane. Globalny lokalny DK-01 16/37. Historyczne E3/DG-01 zachowane. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-section-02-part-02.md). Resolver, CI/PDF, archiwa i rejestry otwarte. Następnie krok 2 — dwie warstwy komórek, pionowe nasycenie i dowód surjektywności.
+
+## AT — AT-16 DK-01, sekcja 2, partia 3 (12.12.2026)
+
+Właściciel AT. Blob 3f89ada0e77ed18d834fe45ebdedddc69616537e -> 777f4c903d4e4b9cc062c30bc5184488119543d1. Lokalnie odebrano krok 2 dowodu Blakersa–Masseya: dwie warstwy komórek, pionowe nasycenie, rozdzielenie rzutów, homotopie, retrakcje i porównanie par oraz surjektywność i iniektywność w odpowiednich zakresach stopni co najmniej 2. Pokrycie 668/2029 wierszy, 1/7 całych sekcji, 2/10 pełnych dowodów, 0/5 przykładów, kroki 2/5 Blakersa–Masseya. Etykiety i pozostałe jednostki zachowane. Globalny lokalny DK-01 16/37. Historyczne E3/DG-01 zachowane. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-section-02-part-03.md). Resolver, CI/PDF, archiwa i rejestry otwarte. Następnie krok 3 — przejście od pojedynczej komórki do wielu komórek.
+
+## AT — AT-16 DK-01, sekcja 2, partia 4 (12.12.2026)
+
+Właściciel AT. Blob 777f4c903d4e4b9cc062c30bc5184488119543d1 -> 11e9033387d31fb4a177fac2ecf608b9f6ccca26. Lokalnie odebrano krok 3 dowodu Blakersa–Masseya: skończona i dowolna liczba komórek po stronie B, podkompleks po usunięciu komórki, zastosowanie kroku 2, składanie homomorfizmów, oddzielna redukcja przez zwartość dla surjektywności i iniektywności. Pokrycie 772/2094 wierszy, 1/7 całych sekcji, 2/10 pełnych dowodów, 0/5 przykładów, kroki 3/5 Blakersa–Masseya. Etykiety i pozostałe jednostki zachowane. Globalny lokalny DK-01 16/37. Historyczne E3/DG-01 zachowane. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-section-02-part-04.md). Resolver, CI/PDF, archiwa i rejestry otwarte. Następnie krok 4 — dowolne komórki po stronie A, stopień 1, ciąg dokładny trójki i indukcja szkieletowa.
+
+## AT — AT-16 DK-01, sekcja 2, partia 5 (12.12.2026)
+
+Właściciel AT. Blob 11e9033387d31fb4a177fac2ecf608b9f6ccca26 -> ea20287b29f8d606d369b00fa36f2261328a8f18. Lokalnie odebrano krok 4 dowodu Blakersa–Masseya: względne szkielety, stopień 1, model włókna homotopijnego, ewaluacja par, ciąg dokładny trójki, diagramowy dowód iniekcji i surjekcji oraz przejście przez zwartość. Pokrycie 1052/2187 wierszy, 1/7 całych sekcji, 2/10 pełnych dowodów, 0/5 przykładów, kroki 4/5 Blakersa–Masseya. Etykiety i pozostałe jednostki zachowane. Globalny lokalny DK-01 16/37. Historyczne E3/DG-01 zachowane. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-section-02-part-05.md). Resolver, CI/PDF, archiwa i rejestry otwarte. Następnie krok 5 — redukcja hipotez spójności do komórek, względna konstrukcja CW i przeniesienie wyniku przez równoważności homotopijne.
+
+## AT — AT-16 DK-01, sekcja 2, partia 6 (12.12.2026)
+
+Właściciel AT. Blob ea20287b29f8d606d369b00fa36f2261328a8f18 -> 29777c1be5edb203dac7d859f3826884a938a78e. Lokalnie odebrano krok 5 dowodu Blakersa–Masseya: względna konstrukcja CW, kontrola grup homotopii, przejście do sumy, względny cylinder, Whitehead i sklejenie równoważności triad. Dowód Blakersa–Masseya 5/5 kroków domknięty. Pokrycie 1270/2305 wierszy, 1/7 całych sekcji, 3/10 pełnych dowodów, 0/5 przykładów. Etykiety i pozostałe jednostki zachowane. Globalny lokalny DK-01 16/37. Historyczne E3/DG-01 zachowane. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-section-02-part-06.md). Resolver, CI/PDF, archiwa i rejestry otwarte. Następnie uwaga o zakresie dowodu oraz twierdzenie Freudenthala z dowodem.
+
+## AT — AT-16 DK-01, sekcja 2, partia 7 (12.12.2026)
+
+Właściciel AT. Blob 29777c1be5edb203dac7d859f3826884a938a78e -> 53173869d305cb154145aa122dc1f60841fdcdae. Lokalnie odebrano uwagę o zakresie dowodu i twierdzenie Freudenthala z dowodem: modele stożków, ekscyzja, zgodność z E przez homotopię kostkową, jednospójność, stopień 1 i abelianizacja. Pokrycie 1463/2373 wierszy, 1/7 całych sekcji, 4/10 pełnych dowodów, 0/5 przykładów. Globalny lokalny DK-01 16/37. Historyczne E3/DG-01 zachowane. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-section-02-part-07.md). Resolver, CI/PDF, archiwa i rejestry otwarte. Następnie schemat zawieszenia i dwa przykłady: ostry brzeg zakresu oraz abelianizacja grupy podstawowej; domknięcie sekcji 2.
+
+## AT — AT-16 DK-01, sekcja 2, partia 8 (12.12.2026)
+
+Właściciel AT. Blob 53173869d305cb154145aa122dc1f60841fdcdae -> 30fa1dc09bfd8d7655fec9a10023fe191d9a0088. Lokalnie odebrano schemat iterowanego zawieszenia, ostry brzeg zakresu Freudenthala i przykład abelianizacji grupy podstawowej butelki Kleina z porównaniem torusa. Pokrycie 1591/2408 wierszy przed sekcją 3, 2/7 sekcji, 4/10 dowodów, 2/5 przykładów. Etykiety i pozostałe jednostki zachowane. Globalny lokalny DK-01 16/37. Historyczne E3/DG-01 zachowane. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-section-02-part-08.md). Resolver, CI/PDF, archiwa i rejestry otwarte. Następnie sekcja 3 — stabilne grupy homotopii sfer, układ prosty, zakres stabilny i przykład.
+
+## AT — AT-16 DK-01, sekcja 3 (12.12.2026)
+
+Właściciel AT. Blob 30fa1dc09bfd8d7655fec9a10023fe191d9a0088 -> 4600cbccc9656a2d273134e5c344b72fbc2c4238. Lokalnie odebrano definicję stabilnej grupy homotopii, twierdzenie o stabilizacji z dowodem oraz wniosek o stopniu zero z dowodem. Doprecyzowano granicę prostą, Hurewicza, izomorfizm zawieszenia, próg i naturalność stopnia. Pokrycie 1747/2482 wierszy, 3/7 sekcji, 6/10 dowodów, 2/5 przykładów. Etykiety i pozostałe jednostki zachowane. Globalny lokalny DK-01 16/37. Historyczne E3/DG-01 zachowane. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-section-03.md). Resolver, CI/PDF, archiwa i rejestry otwarte. Następnie sekcja 4 — lemat o rozkładzie zawieszenia produktu, twierdzenie o pierwszym stabilnym elemencie Hopfa oraz przykład, partiami.
+
+## AT — AT-16 DK-01, sekcja 4, partia 1 (12.12.2026)
+
+Właściciel AT. Blob 4600cbccc9656a2d273134e5c344b72fbc2c4238 -> 5e1fd1a65d753f1c6abe494b185835925adbd8e9. Lokalnie odebrano lemat o rozkładzie zawieszenia iloczynu wraz z dowodem: konstrukcja c_2, r, F, dokładność, Whitehead, naturalność i punktowa homotopia zerowa odwzorowania dołączającego. Pokrycie 1956/2542 wierszy, 3/7 całych sekcji, 7/10 dowodów, 2/5 przykładów. Etykiety i pozostałe jednostki zachowane. Globalny lokalny DK-01 16/37. Historyczne E3/DG-01 zachowane. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-section-04-part-01.md). Resolver, CI/PDF, archiwa i rejestry otwarte. Następnie twierdzenie o pierwszym stabilnym pniu, dowód przez kwadrat Whiteheada i kwadraty Steenroda, przykład, schemat i uwaga.
+
+## AT — AT-16 DK-01, sekcja 4, partia 2 (12.12.2026)
+
+Właściciel AT. Blob 5e1fd1a65d753f1c6abe494b185835925adbd8e9 -> f55d097cea3f2a94890e02dd541a900b07000cf5. Lokalnie odebrano twierdzenie o pierwszym stabilnym elemencie Hopfa, dowód, przykład stabilizacji, rysunek i uwagę; domknięto sekcję 4. Pokrycie 2206/2630 wierszy, 4/7 sekcji, 8/10 dowodów, 3/5 przykładów. Etykiety i pozostałe jednostki zachowane. Globalny lokalny DK-01 16/37. Historyczne E3/DG-01 zachowane. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-section-04-part-02.md). Resolver, CI/PDF, archiwa i rejestry otwarte. Następnie sekcja 5 — stabilne odwzorowania między skończonymi kompleksami, składanie klas i stabilizacja przez adjunkcję.
