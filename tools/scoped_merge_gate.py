@@ -8,7 +8,8 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 from contextlib import closing
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+import hashlib
 import json
 from pathlib import Path
 import sqlite3
@@ -20,6 +21,8 @@ class Snapshot:
     docs: dict  # document -> (canonical path, content hash)
     refs: Counter  # (source, command, label, status, target document) -> count
     labels: Counter  # (document, label) -> count
+    blobs: dict = field(default_factory=dict)  # Git SHA1 of indexed source bytes
+    resolved_labels: Counter = field(default_factory=Counter)  # (source, command, raw label, status, target document, physical label)
 
 def load_db(path):
     if not path.is_file():
@@ -30,9 +33,16 @@ def load_db(path):
         docs = {d:(p,h) for d,p,h in db.execute('SELECT id,path,sha256 FROM documents')}
         refs = Counter(db.execute('SELECT source_document,command,target_label,status,target_document FROM references_tex'))
         labels = Counter(db.execute('SELECT document_id,name FROM label_occurrences'))
+        blobs = {}
+        for doc, content in db.execute('SELECT id,content FROM documents'):
+            raw = content.encode('utf-8')
+            blobs[doc] = hashlib.sha1(b'blob '+str(len(raw)).encode('ascii')+b'\0'+raw).hexdigest()
+        resolved_labels = Counter(db.execute('''SELECT r.source_document,r.command,r.target_label,r.status,
+            r.target_document,l.name FROM references_tex r JOIN label_occurrences l
+            ON r.target_document=l.document_id AND r.target_entity=l.entity_id'''))
     if not docs:
         raise ValueError('Empty index')
-    return Snapshot(docs, refs, labels)
+    return Snapshot(docs, refs, labels, blobs, resolved_labels)
 
 def defects(s):
     out = Counter()
@@ -53,7 +63,49 @@ def affected_docs(key):
         return {key[1],key[5]} - {''}
     return {doc for doc,_ in key[3]}
 
-def gate(base, candidate, requested):
+def approved_retarget(base, candidate, key, before, after, approvals, aliases):
+    """Recognize only centrally approved, blob-bound, qualified migrations.
+
+    A candidate alias alone is never approval. Each review covers a specific
+    old and new physical label and the exact importer occurrence counts.
+    """
+    src, cmd, raw = key
+    if cmd != 'atlasref' or len(before) != 1 or len(after) != 1:
+        return None
+    old_doc, old_n = next(iter(before.items()))
+    new_doc, new_n = next(iter(after.items()))
+    if old_n != new_n or raw.count('::') != 1:
+        return None
+    qualified_doc, old_label = raw.split('::', 1)
+    if qualified_doc != old_doc or not old_label:
+        return None
+    matches = [a for a in approvals if (a['old_document'], a['old_label']) == (old_doc, old_label)]
+    if len(matches) != 1:
+        return None
+    a = matches[0]
+    new_label = a['target_label']
+    if (a['target_document'] != new_doc or a['importers'].get(src) != old_n
+            or base.blobs.get(old_doc) != a['old_blob']
+            or candidate.blobs.get(new_doc) != a['target_blob']
+            or base.labels[(old_doc,old_label)] != 1
+            or candidate.labels[(old_doc,old_label)] != 0
+            or candidate.labels[(new_doc,new_label)] != 1):
+        return None
+    declared = [x for x in aliases if (x['old_document'],x['old_label']) == (old_doc,old_label)]
+    if len(declared) != 1 or (declared[0]['target_document'],declared[0]['target_label']) != (new_doc,new_label):
+        return None
+    # The actual indexed entity must own the physical target, not merely
+    # belong to a document with a matching name. Candidate refs must be aliases.
+    old_physical = sum(base.resolved_labels[(src,cmd,raw,status,old_doc,old_label)] for status in OK)
+    new_physical = candidate.resolved_labels[(src,cmd,raw,'alias_resolved',new_doc,new_label)]
+    if old_physical != old_n or new_physical != new_n:
+        return None
+    return {'finding':('retargeted',*key),'before':dict(before),'after':dict(after),
+            'old_label':old_label,'target_label':new_label,'evidence':a['evidence'],
+            'old_blob':a['old_blob'],'target_blob':a['target_blob']}
+
+
+def gate(base, candidate, requested, *, approvals=(), aliases=()):
     if not requested:
         raise ValueError('No explicitly requested documents')
     unknown = set(requested) - (base.docs.keys() | candidate.docs.keys())
@@ -91,15 +143,21 @@ def gate(base, candidate, requested):
         for (src,cmd,label,status,dst),n in s.refs.items():
             if status in OK and dst:
                 dest[(src,cmd,label)][dst] += n
-    for key in old.keys() & new.keys():
+    approved_migrations = []
+    for key in sorted(old.keys() & new.keys()):
         # A previously unique target that disappears, or an introduced second
         # destination for the same key, requires explicit review.
         if set(old[key]) != set(new[key]):
-            blocking.append({'finding':('retargeted',*key),
-                             'before':dict(old[key]),'after':dict(new[key])})
+            accepted = approved_retarget(base,candidate,key,old[key],new[key],approvals,aliases)
+            if accepted is None:
+                blocking.append({'finding':('retargeted',*key),
+                                 'before':dict(old[key]),'after':dict(new[key])})
+            else:
+                approved_migrations.append(accepted)
     return {'passed':not blocking,'requested':sorted(requested),
             'changed_documents':sorted(changed),'reference_scope':sorted(scope),
             'blocking':blocking,'unrelated_existing':unrelated,
+            'approved_migrations':approved_migrations,
             'limitations':['Only explicit indexed references and same-script label namespaces.',
                            'Compilation, implicit dependencies, target-content validity and PDF require separate evidence.']}
 

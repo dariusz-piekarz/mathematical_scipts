@@ -5,12 +5,20 @@
 
 \section{Dlaczego rachunek punktów krytycznych wykrywa topologię?}
 W teorii singularnej grupy łańcuchów są zwykle nieskończenie generowane,
-ponieważ generatory stanowią wszystkie sympleksy singularne. Dla zwartej
-gładkiej rozmaitości można skonstruować znacznie mniejszy kompleks:
-jego generatorami będą punkty krytyczne jednej funkcji, a różniczkę
-wyznaczymy, licząc odpowiednio zorientowane trajektorie gradientowe.
-Zaskakujący jest fakt, że jego homologia nie zależy od wybranej
-funkcji ani metryki: odzyskujemy zwykłą homologię singularną.
+ponieważ generatory stanowią wszystkie sympleksy singularne. Niech
+$M$ będzie zwartą gładką rozmaitością bez brzegu. Skonstruujemy
+znacznie mniejszy kompleks grup abelowych: jego generatorami będą
+punkty krytyczne funkcji Morse'a $f:M\to\R$ (funkcji gładkiej,
+której wszystkie punkty krytyczne są niezdegenerowane; ścisłą
+definicję podajemy w następnej sekcji). Rozważamy gładką metrykę
+riemannowską $g$ taką, że $(f,g)$ spełnia warunek Morse'a--Smale'a,
+czyli warunek transwersalności rozmaitości stabilnych i niestabilnych
+przepływu pola $-\operatorname{grad}_g f$, zdefiniowany w sekcji
+o przepływie gradientowym. Różniczkę wyznaczymy, licząc odpowiednio
+zorientowane trajektorie tego przepływu. Homologia tak otrzymanego
+kompleksu nie zależy, z dokładnością do izomorfizmu, od wyboru takiej
+pary: odzyskujemy zwykłą homologię singularną $M$ o współczynnikach
+całkowitych.
 Przedstawimy dwa obrazy tej samej konstrukcji: geometryczny (trajektorie)
 i komórkowy (doczepianie uchwytów).
 Pełny geometryczny rachunek uchwytów znajduje się w
@@ -23,17 +31,38 @@ Sarda: wprowadza ono osobny, głęboki argument analityczny.
 
 \section{Funkcja Morse'a, indeks i lokalny model}
 \begin{definicja}[Punkt niezdegenerowany i indeks Morse'a]
-Niech $M$ będzie gładką rozmaitością bez brzegu o wymiarze $n$,
-a $f\in C^\infty(M,\R)$. Punkt $p\in M$ nazywamy \emph{krytycznym}, jeśli $\dd f_p=0$.
-W dowolnym układzie współrzędnych wokół $p$ określmy w takim
-punkcie formę $\operatorname{Hess}_p f$ przez macierz drugich
-pochodnych funkcji zapisanej we współrzędnych.
-Jest ona niezależna od wyboru współrzędnych jako
-forma dwuliniowa na $T_pM$, gdyż
-składniki zależne od pochodnych pierwszego rzędu znikają dla $\dd f_p=0$.
-Punkt krytyczny jest \emph{niezdegenerowany}, gdy hesjan nie ma jądra.
-\emph{Indeksem} $\lambda(p)$ nazywamy wymiar maksymalnej podprzestrzeni,
-na której $\operatorname{Hess}_pf$ jest ujemnie określony.
+Niech $M$ będzie gładką rozmaitością bez brzegu o wymiarze
+$n\geq0$, a $f\in C^\infty(M,\R)$. Punkt $p\in M$ nazywamy
+\emph{krytycznym}, jeśli różniczka $\dd f_p:T_pM\to\R$
+jest odwzorowaniem zerowym.
+Dla punktu krytycznego $p$ wybierzmy mapę
+$\varphi:U\to V\subset\R^n$, gdzie $U$ jest otwartym otoczeniem
+$p$ w $M$, $V$ jest otwarty i $\varphi(p)=0$. Niech
+$F=f\circ\varphi^{-1}:V\to\R$.
+\emph{Hesjanem} $\operatorname{Hess}_p f:T_pM\times T_pM\to\R$
+nazywamy symetryczną formę dwuliniową określoną przez
+\[
+ \operatorname{Hess}_p f(v,w)=
+ \sum_{i,j=1}^n\partial_i\partial_j F(0)
+ (\dd\varphi_p v)_i(\dd\varphi_p w)_j,\qquad v,w\in T_pM.
+\]
+Przy zmianie mapy reguła łańcuchowa dla drugiej różniczki daje
+składnik z drugą różniczką $F$ zastosowaną do obrazów wektorów
+przez pierwszą różniczkę zmiany współrzędnych oraz składnik
+z pierwszą różniczką $F$ zastosowaną do drugiej różniczki tej zmiany.
+Drugi składnik znika, ponieważ $\dd F_0=0$; pierwszy przekształca
+obie współrzędne wektorów stycznych dokładnie według reguły
+zmiany mapy. Forma jest więc niezależna od wyboru mapy.
+Punkt krytyczny $p$ jest \emph{niezdegenerowany}, gdy
+\[
+ \{v\in T_pM:\ \forall w\in T_pM\
+                    \operatorname{Hess}_p f(v,w)=0\}=\{0\}.
+\]
+\emph{Indeksem Morse'a} $\lambda(p)$ w punkcie niezdegenerowanym
+nazywamy największy wymiar podprzestrzeni liniowej $L\subset T_pM$,
+dla której $\operatorname{Hess}_p f(v,v)<0$ dla każdego
+$v\in L\setminus\{0\}$. Podprzestrzeń zerowa jest dopuszczalna,
+więc maksimum istnieje i należy do $\{0,\ldots,n\}$.
 Funkcja jest \emph{funkcją Morse'a}, jeżeli wszystkie jej punkty
 krytyczne są niezdegenerowane.
 Zbiór punktów krytycznych oznaczamy przez
@@ -46,35 +75,59 @@ $\operatorname{Crit}(f):=\{p\in M:\dd f_p=0\}$.
 \label{thm:morse-lemma-v10}
 Niech $M$ będzie gładką rozmaitością bez brzegu o wymiarze $n\ge0$,
 $f\in C^\infty(M,\R)$, a $p\in M$ jej niezdegenerowanym punktem
-krytycznym o indeksie $\lambda\in\{0,\ldots,n\}$. Wtedy istnieją
-gładkie współrzędne $(x_1,\ldots,x_n)$, w których
-$p$ ma współrzędne $0$ oraz
+krytycznym o indeksie $\lambda=\lambda(p)\in\{0,\ldots,n\}$.
+Wtedy istnieje gładka mapa $\psi:U\to V$, gdzie $U$ jest
+otwartym otoczeniem $p$ w $M$, a $V$ otwartym otoczeniem
+$0$ w $\R^n$, taka że $\psi(p)=0$ i dla każdego
+$x=(x_1,\ldots,x_n)\in V$ zachodzi
 \[
- f(x)=f(p)-\sum_{i=1}^{\lambda}x_i^2+
+ (f\circ\psi^{-1})(x)=f(p)-\sum_{i=1}^{\lambda}x_i^2+
                 \sum_{i=\lambda+1}^{n}x_i^2.
 \]
 W szczególności niezdegenerowane punkty krytyczne są izolowane.
 \end{twierdzenie}
 \begin{proof}
-Dla $n=0$ punkt $p$ jest otwarty w $M$,
-a wzór z pustymi sumami jest natychmiastowy.
+Dla $n=0$ zbiór $\{p\}$ jest otwarty w $M$ i mapa
+$\{p\}\to\R^0=\{0\}$ daje żądany wzór z pustymi sumami.
 Niech dalej $n\ge1$.
-Przyjmijmy lokalne współrzędne z $p=0$. Ponieważ
-$\mathrm df_0=0$, dwukrotne zastosowanie wzoru Newtona--Leibniza daje
+Wybierzmy mapę $\varphi:U_0\to V_0\subset\R^n$ z
+$\varphi(p)=0$ i zmniejszmy $V_0$ do otwartej kuli o środku $0$,
+a $U_0$ do jej przeciwobrazu. Na czas dowodu oznaczmy
+funkcję $f\circ\varphi^{-1}:V_0\to\R$ przez $F$.
+Dla $x\in V_0$ cały odcinek $tx$, $t\in[0,1]$,
+należy do $V_0$. Ponieważ $\mathrm dF_0=0$, dwukrotne
+zastosowanie wzoru Newtona--Leibniza do funkcji $t\mapsto F(tx)$ daje
 \[
-f(x)-f(0)=\int_{t\in[0,1]}(1-t)\,\D^2f(tx)[x,x] \,\dd t
-=x^\top A(x)x,
-\quad A(x)=\int_{t\in[0,1]}(1-t)\,\operatorname{Hess}f(tx)\,\dd t.
+ F(x)-F(0)=\int_{t\in[0,1]}(1-t)\,\D^2F(tx)[x,x]\,\dd t
+          =x^\top A(x)x,
 \]
-Macierz $A(x)$ jest symetryczna i gładka oraz
-$A(0)=\tfrac12\operatorname{Hess}_0f$ jest odwracalna.
+gdzie
+\[
+ A(x)=\int_{t\in[0,1]}(1-t)
+             (\partial_i\partial_jF(tx))_{i,j=1}^n\,\dd t
+             \in\R^{n\times n}.
+\]
+Macierz $A(x)$ jest symetryczna i gładka (różniczkujemy
+pod całką po zwartym przedziale, lokalnie w $V_0$).
+Macierz $A(0)=\tfrac12(\partial_i\partial_j F(0))_{i,j=1}^n$
+jest odwracalna i ma $\lambda$ ujemnych wartości własnych,
+liczonych z krotnościami, na mocy definicji indeksu
+i prawa bezwładności form symetrycznych.
 Po jednej stałej liniowej zmianie współrzędnych
-możemy założyć $A(0)=J=\operatorname{diag}(-I_\lambda,I_{n-\lambda})$.
-Załóżmy najpierw $0<\lambda<n$ i rozpiszmy
-$A(x)$ względem $\R^\lambda\oplus\R^{n-\lambda}$:
+możemy założyć $A(0)=J=\operatorname{diag}(-I_\lambda,I_{n-\lambda})$,
+gdzie $I_k$ jest macierzą jednostkową rozmiaru $k$; po zmianie
+współrzędnych ponownie ograniczamy dziedzinę do kuli wokół $0$,
+a symbolami $\varphi,F,A$ oznaczamy odtąd odpowiednią nową mapę,
+funkcję w jej współrzędnych i macierz wyznaczoną powyższą całką.
+Załóżmy najpierw $0<\lambda<n$. Zapiszmy
+$x=(x_-,x_+)\in\R^\lambda\oplus\R^{n-\lambda}$ i rozpiszmy
+$A(x)$ względem tego rozkładu:
 \[
  A(x)=\begin{pmatrix}P(x)&Q(x)\\ Q(x)^{\mathsf T}&C(x)\end{pmatrix}.
 \]
+Bloki $P(x)$ i $C(x)$ są symetryczne rozmiarów
+odpowiednio $\lambda$ i $n-\lambda$, a
+$Q(x)\in\R^{\lambda\times(n-\lambda)}$.
 W punkcie zerowym mamy $P(0)=-I_\lambda$,
 $Q(0)=0$ oraz $C(0)=I_{n-\lambda}$.
 Po zmniejszeniu otoczenia $P(x)$ pozostaje ujemnie
@@ -91,41 +144,57 @@ Rozpisanie iloczynu daje tożsamość
 Wyrazy mieszane mają bowiem sumę $2x_-^{\mathsf T}Qx_+$,
 a kwadratowe wyrazy $Q^{\mathsf T}P^{-1}Q$ redukują się
 z odpowiednim składnikiem $S$.
+Dla macierzy symetrycznej dodatnio określonej jej dodatni
+pierwiastek kwadratowy oznacza jedyną symetryczną macierz
+dodatnio określoną, której kwadrat jest równy danej macierzy
+(istnienie i jednoznaczność wynikają z twierdzenia spektralnego).
 Zdefiniujmy zatem
 \[
  y_-=(-P(x))^{1/2}(x_-+P(x)^{-1}Q(x)x_+),\qquad
  y_+=S(x)^{1/2}x_+.
 \]
-Dodatni pierwiastek kwadratowy macierzy dodatnio określonej
-zależy gładko od jej współczynników. Wystarcza nam
-otoczenie $I$: dla symetrycznej macierzy $E$
-o normie operatorowej mniejszej od $1$ stosujemy
+Potrzebujemy gładkiej zależności pierwiastka w otoczeniu macierzy
+jednostkowej $I$. Dla symetrycznej macierzy $E$ tego samego
+rozmiaru, o normie operatorowej mniejszej od $1$, stosujemy
 szereg dwumianowy
 $\sqrt{I+E}=\sum_{j=0}^\infty\binom{1/2}{j}E^j$.
-Na każdej kuli $\|E\|\le r<1$ pochodna rzędu $s$
-składnika $E^j$ ma normę ograniczoną przez
+Dla każdego całkowitego $s\geq0$ i $0<r<1$, na kuli
+$\|E\|\leq r$ norma operatorowa $s$-liniowej różniczki
+odwzorowania $E\mapsto E^j$ jest ograniczona przez
 $j(j-1)\cdots(j-s+1)r^{j-s}$ dla $j\ge s$
-(a dla $j<s$ znika). Odpowiednie szeregi
-majorant są zbieżne, więc suma jest gładka.
+(a dla $j<s$ różniczka znika); dla $s=0$ stosujemy normę
+samej macierzy $E^j$. Oszacowanie wynika z reguły iloczynu:
+różniczkujemy $s$ różnych czynników spośród $j$, w ustalonej
+kolejności, pozostawiając $j-s$ czynników $E$.
+Po przemnożeniu przez $|\binom{1/2}{j}|$ szereg majorant
+jest zbieżny dla każdego ustalonego $s$ i $r<1$
+(z kryterium ilorazowego), więc suma jest gładka.
 Twierdzenie spektralne redukuje jej kwadrat
 i dodatnią określoność do skalarnej funkcji
 $\sqrt{1+t}$ dla $|t|<1$. Ponieważ $P(0)=-I$, $Q(0)=0$,
-$S(0)=I$, różniczka odwzorowania
-$x\mapsto(y_-(x),y_+(x))$ w zerze jest identycznością;
+$S(0)=I$, różniczka gładkiego odwzorowania
+$Y:x\mapsto(y_-(x),y_+(x))$ z dostatecznie małego otoczenia
+$0$ w $\R^n$ do $\R^n$ w zerze jest identycznością;
 pochodne macierzy są mnożone przez współrzędne $x$,
 więc nie wnoszą dodatkowych składników. Z twierdzenia
 o funkcji odwrotnej mamy lokalny dyfeomorfizm i postać
-$f=f(0)-|y_-|^2+|y_+|^2$.
+$F(x)=F(0)-|y_-(x)|^2+|y_+(x)|^2$.
 Przy $\lambda=0$ cały $A(x)$ jest dodatnio określony,
-więc bierzemy $y=A(x)^{1/2}x$; dla $\lambda=n$
-używamy $y=(-A(x))^{1/2}x$. W tych przypadkach
-nie wprowadzamy bloków o zerowym wymiarze.
-Ta postać pokazuje też, że $p$ jest izolowanym punktem krytycznym.
+więc bierzemy $Y(x)=A(x)^{1/2}x$; dla $\lambda=n$
+używamy $Y(x)=(-A(x))^{1/2}x$. W obu przypadkach
+macierz pod pierwiastkiem jest równa $I$ w zerze,
+zatem $Y$ jest gładkie w jego otoczeniu i $\dd Y_0=I$;
+twierdzenie o funkcji odwrotnej znów daje lokalny dyfeomorfizm.
+Ograniczając dziedzinę do takiego otoczenia, składamy
+$\psi=Y\circ\varphi$ i uzyskujemy żądaną postać funkcji.
+Jej różniczka we współrzędnych $y$ znika jedynie dla $y=0$,
+więc $p$ jest izolowanym punktem krytycznym.
 \end{proof}
 
 \begin{wniosek}[Skończoność punktów krytycznych]
-Jeżeli $M$ jest zwartą rozmaitością bez brzegu, a $f:M\to\R$ jest
-funkcją Morse'a, to zbiór $\operatorname{Crit}(f)$ jest skończony.
+Jeżeli $M$ jest zwartą gładką rozmaitością bez brzegu, a
+$f:M\to\R$ jest funkcją Morse'a, to zbiór
+$\operatorname{Crit}(f)$ jest skończony.
 \end{wniosek}
 \begin{proof}
 Zbiór krytyczny jest domknięty, gdyż jest miejscem zerowym ciągłej
@@ -135,186 +204,342 @@ twierdzenia jest dyskretny. Zwarta przestrzeń dyskretna jest skończona.
 
 \section{Przepływ gradientowy, rozmaitości stabilne i transwersalność}
 \begin{definicja}[Para Morse'a--Smale'a]
-Niech $M$ będzie zwartą gładką rozmaitością bez brzegu,
-$f:M\to\R$ funkcją Morse'a, a $g$ metryką riemannowską.
-Pole $X=-\operatorname{grad}_g f$ ma zupełny przepływ
-$\Phi:\R\times M\to M$: lokalne twierdzenie
-o przedłużaniu rozwiązań i zwartość $M$ wykluczają
-skończony koniec maksymalnego przedziału istnienia
-zarówno naprzód, jak i wstecz w czasie. Dla $p\in\operatorname{Crit}(f)$ definiujemy
+Niech $M$ będzie zwartą gładką rozmaitością bez brzegu
+o wymiarze $n\geq0$, $f:M\to\R$ funkcją Morse'a, a $g$ gładką
+metryką riemannowską na $M$. Gradient $\operatorname{grad}_g f$
+jest gładkim polem wektorowym określonym przez warunek
+\[
+ g_x(\operatorname{grad}_g f(x),v)=\dd f_x(v),
+ \qquad x\in M,\quad v\in T_xM.
+\]
+Istnienie i jednoznaczność wektora gradientu w każdym punkcie
+wynikają z dodatniej określoności $g_x$; jego gładkość wynika
+z gładkości odwrotności macierzy metryki w mapach.
+Pole $X=-\operatorname{grad}_g f$ ma zupełny gładki przepływ
+$\Phi:\R\times M\to M$, przy czym $\Phi_t(x):=\Phi(t,x)$
+spełnia $\Phi_0(x)=x$ oraz
+$\frac{\dd}{\dd t}\Phi_t(x)=X_{\Phi_t(x)}$.
+Z jednoznaczności rozwiązań wynika
+$\Phi_{t+s}=\Phi_t\circ\Phi_s$ dla $t,s\in\R$.
+Zwartość $M$ pozwala wybrać skończone pokrycie otoczeniami
+z dodatnimi lokalnymi czasami istnienia rozwiązań, których
+minimum jest dodatnie. Stąd rozwiązanie można przedłużać
+zarówno naprzód, jak i wstecz w czasie bez skończonego końca
+maksymalnego przedziału istnienia.
+Dla $p\in\operatorname{Crit}(f)$ definiujemy
 \begin{align*}
  W^u(p)&=\{x\in M:\lim_{t\to-\infty}\Phi_t(x)=p\},\\
  W^s(p)&=\{x\in M:\lim_{t\to+\infty}\Phi_t(x)=p\}.
 \end{align*}
+Zbiory te nazywamy odpowiednio rozmaitością niestabilną
+i stabilną punktu $p$. Korzystamy z ich struktur gładkich
+jako różnowartościowo zanurzonych rozmaitości, danych przez
+twierdzenie o rozmaitościach stabilnych i niestabilnych
+\atlasref{DG-18::thm:stable-morse-17}{(DG-18: rozmaitości stabilne i niestabilne)};
+jego stosowalność uzasadniamy w następnym lemacie.
 Para $(f,g)$ jest \emph{parą Morse'a--Smale'a}, jeżeli
 $W^u(p)$ przecina $W^s(q)$ transwersalnie dla wszystkich
-$p,q\in\operatorname{Crit}(f)$. Transwersalność rozumiemy w każdym
-punkcie przecięcia, jako równość $T_xW^u(p)+T_xW^s(q)=T_xM$.
+$p,q\in\operatorname{Crit}(f)$. Oznacza to, że dla każdego
+$x\in W^u(p)\cap W^s(q)$ obrazy przestrzeni stycznych przez
+różniczki odpowiednich zanurzeń spełniają
+$T_xW^u(p)+T_xW^s(q)=T_xM$; przy pustym przecięciu warunek
+jest spełniony.
 \end{definicja}
 
 \begin{lemat}[Monotoniczność energii i wymiary]
 \label{lem:morse-energy-v10}
 Niech $M$ będzie zwartą gładką rozmaitością bez brzegu
 o wymiarze $n\ge0$, $f:M\to\R$ funkcją Morse'a,
-$g$ metryką riemannowską, a $\Phi$ przepływem
-pola $-\operatorname{grad}_g f$. Wtedy dla każdej
-trajektorii $t\mapsto\Phi_t(x)$ zachodzi
-$\frac{\dd}{\dd t}f(\Phi_t(x))=-\|\operatorname{grad}_g f(\Phi_t(x))\|_g^2$.
+$g$ gładką metryką riemannowską, a $\Phi$ przepływem
+pola $X=-\operatorname{grad}_g f$. Wtedy dla każdego
+$x\in M$ i $t\in\R$ zachodzi
+\[
+ \frac{\dd}{\dd t}f(\Phi_t(x))
+ =-\|\operatorname{grad}_g f(\Phi_t(x))\|_g^2,
+\]
+gdzie $\|v\|_g^2=g_y(v,v)$ dla $y\in M$ i $v\in T_yM$.
 Dla każdego $p\in\operatorname{Crit}(f)$ rozmaitości
-$W^u(p)$ i $W^s(p)$ są zanurzone w $M$
+$W^u(p)$ i $W^s(p)$ są różnowartościowo zanurzone w $M$
 i dyfeomorficzne odpowiednio z $\R^{\lambda(p)}$ oraz
 $\R^{n-\lambda(p)}$. Jeśli $p,q\in\operatorname{Crit}(f)$
-i istnieje nietrywialna trajektoria od $p$ do $q$,
+i istnieje niestała trajektoria $\gamma:\R\to M$ pola $X$
+z granicami $p$ dla $t\to-\infty$ i $q$ dla $t\to+\infty$,
 to $f(p)>f(q)$.
 \end{lemat}
 \begin{proof}
-Pierwsza równość jest regułą łańcuchową i definicją gradientu.
-Jeżeli całka z $\|\operatorname{grad}f\|^2$ na dowolnym odcinku
-nietrywialnej trajektorii byłaby zerowa, gradient byłby na nim zerowy
-i trajektoria byłaby stała, sprzeczność. Stąd ścisła nierówność.
-W lokalnych współrzędnych
-$X^i=-\sum_jg^{ij}\partial_j f$. Przy różniczkowaniu
-w $p$ składniki z pochodnymi $g^{ij}$ znikają,
-gdyż $\dd f_p=0$. Stąd
-$\D X_p=-g_p^{-1}\operatorname{Hess}_p f$.
+Dla ustalonego $x\in M$ i $y=\Phi_t(x)$ reguła łańcuchowa
+daje
+\[
+ \frac{\dd}{\dd t}f(\Phi_t(x))
+ =\dd f_y(X_y)=-g_y(\operatorname{grad}_g f(y),
+                         \operatorname{grad}_g f(y)).
+\]
+Jeżeli trajektoria jest niestała, nie zawiera punktu krytycznego:
+rozwiązanie przechodzące przez taki punkt jest stałe na mocy
+jednoznaczności rozwiązań równania przepływu.
+Zatem dla $a,b\in\R$ z $a<b$ mamy
+\[
+ f(\gamma(a))-f(\gamma(b))
+ =\int_{t\in[a,b]}\|\operatorname{grad}_g f(\gamma(t))\|_g^2
+       \,\dd t>0.
+\]
+Przechodząc do granic na obu końcach trajektorii i korzystając
+z ciągłości $f$, otrzymujemy
+$f(p)\geq f(\gamma(a))>f(\gamma(b))\geq f(q)$.
+
+Ustalmy $p\in\operatorname{Crit}(f)$. Ponieważ $X_p=0$,
+linearyzacja $\D X_p:T_pM\to T_pM$, otrzymana przez
+różniczkowanie współrzędnych pola w $p$, jest niezależna
+od wyboru mapy: składnik pochodzący z drugiej różniczki
+zmiany mapy mnoży wartość $X_p=0$.
+W mapie o współrzędnych $(x_1,\ldots,x_n)$ oznaczmy przez
+$g^{ij}$ elementy macierzy odwrotnej do macierzy metryki
+w bazie współrzędnych. Składowe pola są równe
+$X^i=-\sum_{j=1}^n g^{ij}\partial_j f$, gdzie $f$ w tym
+wzorze oznacza funkcję w tej mapie.
+Przy różniczkowaniu w $p$ składniki z pochodnymi $g^{ij}$
+znikają, gdyż $\dd f_p=0$. Stąd
+\[
+ g_p(\D X_p v,w)=-\operatorname{Hess}_p f(v,w),
+ \qquad v,w\in T_pM.
+\]
 Jest to operator samosprzężony względem $g_p$;
-prawo bezwładności formy kwadratowej daje
+niezdegenerowanie hesjanu wyklucza zerową wartość własną.
+Prawo bezwładności formy kwadratowej daje
 $\lambda(p)$ dodatnich i $n-\lambda(p)$ ujemnych
-wartości własnych. Punkt $p$ jest hiperboliczny.
+wartości własnych, liczonych z krotnościami. Punkt $p$ jest
+hiperboliczny, czyli linearyzacja nie ma wartości własnej
+o zerowej części rzeczywistej.
 Stosujemy twierdzenie o rozmaitościach stabilnej
 i niestabilnej w wersji globalnej
 \atlasref{DG-18::thm:stable-morse-17}{(DG-18: rozmaitości stabilne i niestabilne)}.
+Jego założenia są spełnione: pole jest gładkie i zupełne,
+a $p$ jest hiperbolicznym punktem równowagi.
 Daje ono zarówno gładkie różnowartościowe zanurzenia
 i wskazane wymiary, jak i dyfeomorfizmy z odpowiednimi
 przestrzeniami euklidesowymi. Nie wnioskujemy ostatniej
 własności z samego wymiaru ani z kontraktywności.
+Dla $n=0$ obie rozmaitości są jednopunktowe, zgodnie
+z konwencją $\R^0=\{0\}$.
 \end{proof}
 
-Dla $p\ne q$ oznaczamy przez
+Ustalmy nadal zwartą gładką rozmaitość $M$ bez brzegu
+oraz parę Morse'a--Smale'a $(f,g)$ na $M$.
+Dla różnych $p,q\in\operatorname{Crit}(f)$ oznaczamy przez
 $\widetilde{\mathcal M}(p,q)=W^u(p)\cap W^s(q)$
-przestrzeń \emph{sparametryzowanych} trajektorii. Translacja czasu
-$\tau\cdot x=\Phi_\tau(x)$ wyznacza wolne działanie $\R$.
-Iloraz $\mathcal M(p,q)=\widetilde{\mathcal M}(p,q)/\R$
-nazywamy przestrzenią \emph{trajektorii niesparametryzowanych}.
+przestrzeń \emph{sparametryzowanych} trajektorii: punktowi
+$x$ odpowiada rozwiązanie $\gamma_x:\R\to M$,
+$\gamma_x(t)=\Phi_t(x)$, z granicami $p,q$ odpowiednio
+dla $t\to-\infty$ i $t\to+\infty$. Każde takie rozwiązanie
+jest określone jednoznacznie przez wartość w chwili $0$.
 Przecięcie wyposażamy w strukturę iloczynu włóknistego
-zanurzeń $W^u(p)\to M$ i $W^s(q)\to M$, a nie
-automatycznie w topologię podprzestrzeni $M$.
-W przypadku transwersalnym iloczyn włóknisty
-jest gładką rozmaitością; różnowartościowość obu
-zanurzeń pozwala zapisywać jego punkty jako punkty
-wspólne w $M$.
+zanurzeń $i_u:W^u(p)\to M$ i $i_s:W^s(q)\to M$, czyli
+zbioru par $(u,v)$ z $i_u(u)=i_s(v)$, a nie automatycznie
+w topologię podprzestrzeni $M$.
+Transwersalność gwarantuje, że iloczyn włóknisty
+jest gładką rozmaitością (jeśli niepusty);
+różnowartościowość obu zanurzeń pozwala zapisywać jego
+punkty jako punkty wspólne w $M$.
+Przepływ zachowuje oba zbiory: przesunięcie argumentu
+o ustaloną liczbę nie zmienia granic trajektorii.
+Jego ograniczenia są gładkie w ich strukturach zanurzonych,
+gdyż lokalne rozmaitości stabilna i niestabilna
+są niezmiennicze lokalnie, a ich obrazy przez dyfeomorfizmy
+przepływu pokrywają rozmaitości globalne. W tych mapach
+transportowanych przepływem jego lokalna reguła działania
+jest gładka również względem czasu. Na iloczynie włóknistym
+otrzymujemy więc gładkie działanie
+$\R\times\widetilde{\mathcal M}(p,q)\to
+\widetilde{\mathcal M}(p,q)$, $(\tau,x)\mapsto\Phi_\tau(x)$.
+Jest ono wolne: dla $p\ne q$ trajektoria nie jest stała,
+więc ścisła monotoniczność z Lematu~\ref{lem:morse-energy-v10}
+wyklucza $\Phi_\tau(x)=x$ dla $\tau\ne0$.
+Zbiór orbit z topologią ilorazową
+$\mathcal M(p,q)=\widetilde{\mathcal M}(p,q)/\R$
+nazywamy przestrzenią \emph{trajektorii niesparametryzowanych}.
+Dwie trajektorie są w tej samej klasie wtedy i tylko wtedy,
+gdy jedna powstaje z drugiej przez translację czasu.
 
 \begin{stwierdzenie}[Wymiar przestrzeni trajektorii]
 \label{prop:morse-dimension-v10}
 Niech $(f,g)$ będzie parą Morse'a--Smale'a na zwartej
-gładkiej rozmaitości $M$ bez brzegu.
+gładkiej rozmaitości $M$ bez brzegu o wymiarze $n$.
 Dla różnych $p,q\in\operatorname{Crit}(f)$ przestrzeń
 niesparametryzowanych trajektorii
 $\mathcal M(p,q)=(W^u(p)\cap W^s(q))/\R$
 jest gładką rozmaitością wymiaru
 $\lambda(p)-\lambda(q)-1$, o ile jest niepusta.
+Jeżeli $f(p)\leq f(q)$ lub $\lambda(p)\leq\lambda(q)$,
+to jest pusta.
 \end{stwierdzenie}
 \begin{proof}
+Jeśli przecięcie jest puste, jego iloraz także jest pusty.
+Załóżmy zatem, że $N:=\widetilde{\mathcal M}(p,q)$ jest
+niepuste, i oznaczmy przez $i:N\to M$ wspólne zanurzenie
+otrzymane z iloczynu włóknistego.
 Transwersalność daje
-$\dim(W^u(p)\cap W^s(q))=\lambda(p)+(n-\lambda(q))-n
+$\dim N=\lambda(p)+(n-\lambda(q))-n
 =\lambda(p)-\lambda(q)$.
-W każdym punkcie przecięcia pole $X$ jest niezerowe i styczne do
-przecięcia, więc jego przepływ daje lokalny model
-$(t,y)\mapsto\Phi_t(y)$ dla działania translacji.
+W każdym punkcie $x\in N$ pole $X$ jest niezerowe
+i styczne do obu rozmaitości, a zatem jest obrazem
+niezerowego wektora stycznego do $N$ przez $\dd i_x$.
 W szczególności niepuste przecięcie ma wymiar
 co najmniej jeden, więc $\lambda(p)>\lambda(q)$.
-Wybierzmy wartość regularną $c$ pomiędzy $f(q)$
-i $f(p)$, co jest możliwe dzięki skończoności
-wartości krytycznych. Niech
-$L=\widetilde{\mathcal M}(p,q)\cap f^{-1}(c)$.
-Ścisły spadek $f$ i granice na końcach czasu
-dają dokładnie jedno przecięcie z $L$ na każdej
-trajektorii. Ponieważ $\dd f(X)<0$ na przecięciu,
-$L$ jest gładką podrozmaitością kowymiaru jeden.
-Dla $x$ w przecięciu oznaczmy przez $T(x)$ jedyny
-czas, w którym $\Phi_{T(x)}(x)\in L$.
-Twierdzenie o funkcji uwikłanej zastosowane do
-$f(\Phi_t(x))-c=0$ daje gładkość $T$,
-gdyż pochodna po $t$ nie znika.
+Ponadto z Lematu~\ref{lem:morse-energy-v10} mamy $f(p)>f(q)$.
+
+Wybierzmy wartość regularną $c\in(f(q),f(p))$ funkcji $f$,
+co jest możliwe dzięki skończoności wartości krytycznych.
+Niech $h=f\circ i:N\to\R$ i $L=h^{-1}(\{c\})$.
+Ścisły spadek $h$ wzdłuż każdej orbity i granice
+na końcach czasu dają dokładnie jedno przecięcie z $L$
+na każdej trajektorii, na mocy twierdzenia o wartości pośredniej.
+Ponieważ $\dd h$ na wektorze generatora działania jest
+równa $\dd f(X)<0$, liczba $c$ jest wartością regularną
+również dla $h$. Stąd $L$ jest gładką podrozmaitością
+$N$ kowymiaru jeden.
+Dla $x\in N$ oznaczmy przez $T(x)\in\R$ jedyny
+czas, w którym $\Phi_{T(x)}(x)\in L$ (tu i dalej $\Phi$
+oznacza ograniczone działanie na $N$).
+Funkcja $(t,x)\mapsto h(\Phi_t(x))-c$ z $\R\times N$
+do $\R$ jest gładka, a jej pochodna po $t$ nie znika
+na zbiorze zerowym. Twierdzenie o funkcji uwikłanej
+daje lokalne gładkie rozwiązania względem $t$;
+jednoznaczność czasu sprawia, że sklejają się one do
+gładkiego odwzorowania $T:N\to\R$.
 Odwzorowanie
 \[
- L\times\R\longrightarrow\widetilde{\mathcal M}(p,q),
+ L\times\R\longrightarrow N,
  \qquad (z,t)\longmapsto\Phi_t(z)
 \]
 ma gładką odwrotność
-$x\mapsto(\Phi_{T(x)}(x),-T(x))$.
-Działanie czasu staje się translacją w drugim
-czynniku. Iloraz z topologią ilorazową jest więc
-Hausdorffa i dyfeomorficzny z $L$, a jego wymiar
-wynosi $\lambda(p)-\lambda(q)-1$. Sama wolność
-działania nie wystarczyłaby do takiego wniosku.
+$x\mapsto(\Phi_{T(x)}(x),-T(x))$: pierwszy składnik
+należy do $L$, a z prawa działania wynika, że po
+przesunięciu o $-T(x)$ otrzymujemy $x$.
+W drugą stronę jedyny czas trafienia do $L$ dla punktu
+$\Phi_t(z)$ to $-t$. Działanie czasu staje się translacją
+w drugim czynniku. Rzut $L\times\R\to L$ jest otwartą
+surjekcją, więc iloraz z topologią ilorazową jest
+homeomorficzny z $L$. Przenosząc strukturę gładką $L$
+na iloraz, otrzymujemy gładką rozmaitość Hausdorffa
+spełniającą drugi aksjomat przeliczalności; odwzorowanie
+ilorazowe odpowiada gładkiej submersji $L\times\R\to L$.
+Struktura nie zależy od wybranej wartości $c$:
+dla drugiego poziomu odwzorowanie między przekrojami
+jest przesunięciem o jego gładki czas trafienia, a odwrotność
+otrzymujemy przez czas trafienia do pierwszego poziomu.
+Wymiar ilorazu wynosi $\lambda(p)-\lambda(q)-1$.
+Sama wolność działania nie wystarczyłaby do takiego wniosku.
 \end{proof}
 
 \section{Zliczanie trajektorii i kompleks Morse'a}
-Wybierzmy orientację każdej niestabilnej rozmaitości $W^u(p)$.
-W wymiarze zero oznacza to wybór znaku generatora
-lokalnej grupy homologii $H_0(\{p\};\Z)=\Z$.
-Równoważnie we wszystkich wymiarach orientujemy
-rzeczywistą prostą wyznacznikową $\bigwedge^{\lambda(p)}T_pW^u(p)$
-(z konwencją $\bigwedge^0 V=\R$).
-Wiązka normalna
-$\nu_q=TM|_{W^s(q)}/TW^s(q)$ ma w $q$ włókno
-kanonicznie izomorficzne z $T_qW^u(q)$.
+W całej sekcji ustalmy zwartą gładką rozmaitość $M$ bez brzegu
+o wymiarze $n$, parę Morse'a--Smale'a $(f,g)$ na $M$
+oraz pole $X=-\operatorname{grad}_g f$ z przepływem $\Phi$.
+Dla każdego $p\in\operatorname{Crit}(f)$ wybierzmy orientację
+rozmaitości niestabilnej $W^u(p)$, możliwą dzięki jej
+dyfeomorfizmowi z $\R^{\lambda(p)}$.
+Rozumiemy przez to ciągły wybór orientacji rzeczywistych prostych
+wyznacznikowych $\bigwedge^{\lambda(p)}T_xW^u(p)$ dla
+$x\in W^u(p)$, z konwencją $\bigwedge^0 V=\R$.
+W wymiarze zero wybieramy zatem znak generatora
+$H_0(\{p\};\Z)\cong\Z$. Wybór orientacji prostej w $p$
+jednoznacznie wyznacza orientację całej spójnej
+i orientowalnej rozmaitości $W^u(p)$.
+
+Dla $q\in\operatorname{Crit}(f)$ oznaczmy przez
+$i_s:W^s(q)\to M$ zanurzenie rozmaitości stabilnej.
+Jej wiązka normalna
+$\nu_q=i_s^*TM/\dd i_s(TW^s(q))$ jest rzeczywistą wiązką
+wektorową rzędu $\lambda(q)$ nad $W^s(q)$; we włóknie w $x$
+jest ilorazem $T_xM/T_xW^s(q)$, gdzie przestrzeń styczną
+utożsamiamy z jej obrazem przez różniczkę zanurzenia.
+W punkcie $q$ przestrzenie styczne do rozmaitości stabilnej
+i niestabilnej są odpowiednio ujemną i dodatnią przestrzenią
+spektralną $\D X_q$ na mocy twierdzenia DG-18 użytego
+w poprzedniej sekcji. Ich suma prosta jest równa $T_qM$,
+więc rzut $T_qW^u(q)\to(\nu_q)_q$ jest izomorfizmem.
+Przenosimy przez niego wybraną orientację.
 Ponieważ $W^s(q)$ jest dyfeomorficzna z przestrzenią
-euklidesową, ta orientacja przedłuża się jednoznacznie
-na całą wiązkę normalną. Przepływ zachowuje
-tak wybraną orientację: indukowane izomorfizmy
-normalnych włókien tworzą ciągłą rodzinę zaczynającą
-się od identyczności. Dla $x\in W^u(p)\cap W^s(q)$
-transwersalność daje dokładny ciąg
+euklidesową, jest ściągalna, a wiązka $\nu_q$ jest
+trywialna. Orientacja jej włókna w $q$ przedłuża się
+na orientację całej wiązki; spójność bazy zapewnia
+jednoznaczność tego przedłużenia.
+Przepływ zachowuje orientację rozmaitości niestabilnej
+i tak wybraną orientację wiązki normalnej: izomorfizmy
+wyznaczone przez $\dd\Phi_t$ na odpowiednich włóknach
+tworzą ciągłą rodzinę zaczynającą się od identyczności.
+Dla różnych $p,q\in\operatorname{Crit}(f)$ oraz
+$x\in W^u(p)\cap W^s(q)$ transwersalność daje dokładny ciąg
 \[
  0\longrightarrow T_x(W^u(p)\cap W^s(q))
  \longrightarrow T_xW^u(p)
  \longrightarrow (\nu_q)_x\longrightarrow0.
 \]
-Orientujemy jądro tak, aby w kolejności
-jądro, potem normalna otrzymać orientację $T_xW^u(p)$.
-Następnie orientujemy przestrzeń trajektorii,
-stawiając najpierw dodatni kierunek $X$ przepływu,
-a potem przestrzeń styczną przekroju regularnego.
-Dla różnicy indeksów $1$ jądro jest prostą
-$\R X_x$. Znak $\varepsilon(\gamma)$ jest równy
+Pierwsza strzałka jest inkluzją przecięcia przestrzeni
+stycznych (w strukturze iloczynu włóknistego), a druga
+jest ograniczeniem rzutu $T_xM\to T_xM/T_xW^s(q)$.
+Jego surjektywność wynika z transwersalności.
+Orientujemy jądro tak, aby w kolejności jądro, potem normalna
+otrzymać orientację $T_xW^u(p)$, stosując izomorfizm
+prostych wyznacznikowych z tego ciągu (także w wymiarze zero).
+Następnie orientujemy przestrzeń trajektorii
+$\mathcal M(p,q)$, używając przekroju poziomicowego $L$
+z dowodu Stwierdzenia~\ref{prop:morse-dimension-v10}:
+orientacja jądra ma odpowiadać najpierw dodatniemu
+kierunkowi $X$ przepływu, a potem orientacji $T_xL$.
+Dla $\lambda(p)-\lambda(q)=1$ jądro jest prostą
+$\R X_x$. Dla klasy trajektorii $\gamma\in\mathcal M(p,q)$
+definiujemy $\varepsilon(\gamma)\in\{-1,+1\}$ jako
 $+1$, gdy orientacja tej prostej zgadza się
-z $X_x$, i $-1$ w przeciwnym przypadku.
-Równoważnie jest to znak izomorfizmu
-$T_x(W^u(p)\cap f^{-1}(c))\to(\nu_q)_x$,
-przy orientacji przekroju ustalonej regułą
-,,przepływ, potem przekrój''. Znak jest niezależny
-od punktu na trajektorii i od wybranego poziomu,
-gdyż przepływ zachowuje wszystkie użyte orientacje. To ujęcie nie wymaga
-orientowalności całej rozmaitości $M$. Przy zmianie orientacji
-$W^u(p)$ zmieniają się znaki trajektorii wychodzących z $p$;
-przy zmianie orientacji $W^u(q)$ zmieniają się znaki trajektorii
-dochodzących do $q$. Obie zmiany odpowiadają zmianie znaków
-odpowiednich generatorów kompleksu Morse'a.
+z $X_x$ w punkcie $x$ trajektorii, i $-1$ w przeciwnym przypadku.
+Równoważnie, dla wartości regularnej $c$ pomiędzy
+$f(q)$ i $f(p)$ oraz punktu $x$ trajektorii na poziomie $c$,
+jest to znak izomorfizmu
+$T_x(W^u(p)\cap f^{-1}(c))\to(\nu_q)_x$
+danego przez ten sam rzut.
+Jego jądro jest przecięciem $\R X_x$ z jądrem $\dd f_x$,
+czyli przestrzenią zerową, a oba wymiary są równe $\lambda(q)$.
+Orientację przekroju ustalamy regułą
+,,przepływ, potem przekrój'' względem orientacji $W^u(p)$.
+Zgodność obu definicji znaku wynika z kolejności
+czynników w izomorfizmie prostych wyznacznikowych.
+Znak jest niezależny od punktu na trajektorii i wybranego
+poziomu, gdyż przepływ zachowuje wszystkie użyte orientacje.
+To ujęcie nie wymaga orientowalności całej rozmaitości $M$.
+Zmiana orientacji $W^u(p)$ zmienia znaki trajektorii
+wychodzących z $p$; zmiana orientacji $W^u(q)$ zmienia znaki
+trajektorii dochodzących do $q$. Obie zmiany odpowiadają
+zmianie znaków odpowiednich generatorów kompleksu Morse'a.
 
 \begin{twierdzenie}[Kompaktyfikacja trajektorii — twierdzenie geometryczne]
 \label{thm:morse-compact-v10}
 Niech $M$ będzie zwartą gładką rozmaitością
 bez brzegu, a $(f,g)$ parą Morse'a--Smale'a.
 Ustalmy orientacje wszystkich $W^u(p)$.
-Dla dowolnych $p,q,r\in\operatorname{Crit}(f)$
-spełniających warunki indeksowe poniżej zachodzi
-(z orientacjami przestrzeni trajektorii jak wyżej):
+Dla $n=\dim M$ i z orientacjami przestrzeni trajektorii
+ustalonymi powyżej zachodzą następujące stwierdzenia:
 \begin{enumerate}[label=(\roman*)]
-\item jeśli $\lambda(p)-\lambda(q)=1$, zbiór $\mathcal M(p,q)$
+\item dla każdych $p,q\in\operatorname{Crit}(f)$ takich, że
+      $\lambda(p)-\lambda(q)=1$, zbiór $\mathcal M(p,q)$
       jest skończony;
-\item jeśli $\lambda(p)-\lambda(r)=2$, przestrzeń
+\item dla każdych $p,r\in\operatorname{Crit}(f)$ takich, że
+      $\lambda(p)-\lambda(r)=2$, przestrzeń
       $\mathcal M(p,r)$ dopuszcza zwartą kompaktyfikację
       $\overline{\mathcal M}(p,r)$ o strukturze zorientowanej
-      jednowymiarowej rozmaitości z brzegiem, przy czym
+      jednowymiarowej rozmaitości z brzegiem (dopuszczamy
+      rozmaitość pustą), zawierającej $\mathcal M(p,r)$
+      jako swoje wnętrze, przy czym
       \[
        \partial\overline{\mathcal M}(p,r)=
-       \coprod_{\lambda(q)=\lambda(p)-1}
+       \coprod_{\substack{q\in\operatorname{Crit}(f)\\
+                          \lambda(q)=\lambda(p)-1}}
        \mathcal M(p,q)\times\mathcal M(q,r),
       \]
-      a znak punktu brzegowego odpowiada iloczynowi znaków
-      dwóch sklejanych trajektorii, pomnożonemu przez
+      gdzie $\coprod$ oznacza sumę rozłączną, a znak punktu
+      brzegowego odpowiadającego parze $(\gamma_-,\gamma_+)$
+      (orientacja brzegu: najpierw wektor skierowany na zewnątrz)
+      jest równy $\varepsilon(\gamma_-)\varepsilon(\gamma_+)$
+      pomnożonemu przez
       jeden wspólny czynnik $\sigma_{k,n}\in\{-1,+1\}$,
       gdzie $k=\lambda(p)$ i $n=\dim M$.
       Czynnik ten nie zależy od pośredniego punktu
@@ -327,6 +552,10 @@ Pełny argument geometryczny znajduje się w
 \atlasref{DG-18::lem:fin-morse-17}{DG-18: skończoność trajektorii}
 oraz w dowodzie
 \atlasref{DG-18::thm:brzeg-morse-17}{DG-18: sklejanie i znaki brzegu}.
+Ich założenia są spełnione: $M$ jest zwarta, gładka
+ i bez brzegu, $(f,g)$ jest parą Morse'a--Smale'a,
+ a orientacje niestabilnych rozmaitości i przekrojów
+ są przyjęte w tej samej kolejności co w DG-18.
 Korzystamy z części tych dowodów dotyczących
 zwartości, struktury końców i orientacji, a nie
 z końcowej tożsamości $\partial^2=0$. W szczególności model kołnierza
@@ -337,19 +566,28 @@ Do wniosku algebraicznego wystarcza wspólny znak $\sigma_{k,n}$;
 dokładny znak w przyjętej konwencji porównujemy później
 w \atlasref{TOP-21::prop:morse-d2-analytic-v11}{stwierdzeniu o orientacji brzegu} (jest to zapowiedź
 porównawcza, nie przesłanka niniejszego dowodu).
-Wyjaśnijmy dokładnie zakres użytego wyniku. Z równania energii
+Wyjaśnijmy dokładnie zakres użytego wyniku. Dla każdych
+$a,b\in\operatorname{Crit}(f)$ i niestałego rozwiązania
+$\gamma:\R\to M$ pola $X$ z granicami $a,b$ odpowiednio dla
+$t\to-\infty$ i $t\to+\infty$, z Lematu~\ref{lem:morse-energy-v10}
+po scałkowaniu na $[-T,T]$ dla $T>0$ i przejściu do granicy
+$T\to+\infty$ otrzymujemy równanie energii
 \[
-\int_{t\in\R}\|\operatorname{grad}f(\gamma(t))\|_g^2\,\dd t
-=f(p)-f(q)
+ \int_{t\in\R}\|\operatorname{grad}_g f(\gamma(t))\|_g^2\,\dd t
+ =f(a)-f(b).
 \]
-wynika ograniczenie energii trajektorii.
+Całka istnieje jako granica całek z nieujemnej funkcji
+i jest skończona dzięki granicom $f\circ\gamma$.
 Przy zwartości $M$ ciąg trajektorii można, po dobraniu translacji
 czasu i wybraniu podciągów, badać przez zwartość rozwiązań ODE
 na przedziałach ograniczonych. Utrata zwartości może polegać na tym,
 że trajektoria spędza coraz dłuższy czas w otoczeniu pośredniego
-punktu krytycznego $q$. Powstaje wówczas trajektoria
-\emph{łamana} $p\to q\to r$. Ścisły spadek $f$ i transwersalność ograniczają
-liczbę łamań. Każdy niepusty zbiór trajektorii
+punktu krytycznego $q$. Wynik DG-18 o zwartości z dopuszczeniem przełamań
+zapewnia granicę w postaci trajektorii \emph{łamanej}:
+skończonego łańcucha niestałych trajektorii z końcem
+każdego odcinka równym początkowi następnego,
+po osobnych przesunięciach czasu na odcinkach.
+Ścisły spadek $f$ i transwersalność ograniczają liczbę łamań. Każdy niepusty zbiór trajektorii
 nietrywialnych $\mathcal M(a,b)$ jest rozmaitością
 wymiaru $\lambda(a)-\lambda(b)-1\ge0$,
 więc każdy odcinek trajektorii łamanej obniża indeks
@@ -358,6 +596,9 @@ równej $1$ nie może być dwóch takich odcinków;
 przy różnicy $2$ jedyne możliwe łamanie ma
 dokładnie jeden punkt pośredni $q$ i różnice
 indeksów równe $1$ oraz $1$.
+W przypadku (i) zwartość niełamanej przestrzeni z DG-18
+ i jej zerowy wymiar ze Stwierdzenia~\ref{prop:morse-dimension-v10}
+ dają skończoność (również gdy jest pusta).
 Aby stwierdzić, że każdemu takiemu złamaniu odpowiada
 \emph{jeden koniec gładkiej jednowymiarowej rozmaitości}
 $\mathcal M(p,r)$, potrzebne jest twierdzenie o sklejaniu
@@ -385,10 +626,25 @@ Dla $k\in\Z$ niech $CM_k(f,g)$ będzie wolną grupą
 abelową z bazą
 $\{p\in\operatorname{Crit}(f):\lambda(p)=k\}$
 (grupą zerową dla indeksów niewystępujących).
-Określamy homomorfizm $\partial_k:CM_k(f,g)\to CM_{k-1}(f,g)$,
-$\partial_kp=\sum_{\lambda(q)=k-1}n(p,q)q$, gdzie
-$n(p,q)=\sum_{\gamma\in\mathcal M(p,q)}\varepsilon(\gamma)\in\Z$.
-Skończoność sum wynika z Twierdzenia~\ref{thm:morse-compact-v10}.
+Dla $p,q\in\operatorname{Crit}(f)$ o
+$\lambda(p)-\lambda(q)=1$ definiujemy liczbę całkowitą
+$n(p,q)=\sum_{\gamma\in\mathcal M(p,q)}\varepsilon(\gamma)$,
+przy czym suma pusta jest zerem.
+Dla każdego $k\in\Z$ określamy jedyny homomorfizm
+$\partial_k:CM_k(f,g)\to CM_{k-1}(f,g)$
+o wartościach na elementach bazy $\lambda(p)=k$
+danych wzorem
+\[
+ \partial_k(p)=
+ \sum_{\substack{q\in\operatorname{Crit}(f)\\\lambda(q)=k-1}}
+ n(p,q)q.
+\]
+Skończoność sumy wewnętrznej wynika z
+Twierdzenia~\ref{thm:morse-compact-v10}(i), a zewnętrznej
+ze skończoności $\operatorname{Crit}(f)$.
+Istnienie i jednoznaczność homomorfizmu wynikają z
+własności wolnej grupy abelowej; relację kompleksu
+$\partial_{k-1}\partial_k=0$ udowodnimy poniżej.
 \end{definicja}
 
 \begin{twierdzenie}[Różniczka Morse'a spełnia $\partial^2=0$]
@@ -399,9 +655,13 @@ orientacji $W^u(p)$ zachodzi
 $\partial_{k-1}\partial_k=0$ dla wszystkich $k\in\Z$.
 \end{twierdzenie}
 \begin{proof}
-Współczynnik przy krytycznym punkcie $r$ o indeksie $k-2$
-w $\partial_{k-1}\partial_kp$ wynosi
-$\sum_{\lambda(q)=k-1}n(p,q)n(q,r)$.
+Ustalmy $k\in\Z$ oraz elementy bazy
+$p,r\in\operatorname{Crit}(f)$ o indeksach odpowiednio $k$
+i $k-2$ (gdy którejś bazy brak, złożenie jest zerowe).
+Z liniowości współczynnik przy $r$ w
+$\partial_{k-1}\partial_k(p)$ wynosi
+$\sum_{\substack{q\in\operatorname{Crit}(f)\\\lambda(q)=k-1}}
+ n(p,q)n(q,r)$.
 Rozwijając oba czynniki jako sumy znaków,
 otrzymujemy sumę po wszystkich parach trajektorii
 z pośrednim punktem $q$. Zgodnie z
@@ -421,9 +681,20 @@ stopniach. Po redukcji modulo $2$ argument oznacza,
 że liczba końców jest parzysta.
 \end{proof}
 
-Definiujemy $HM_k(f,g)=\ker\partial_k/\operatorname{im}\partial_{k+1}$.
-Istotą teorii jest wykazanie, że grupy te nie są nowymi
-niezmiennikami zależnymi od pary $(f,g)$.
+Dla każdego $k\in\Z$ definiujemy grupę homologii Morse'a
+\[
+ HM_k(f,g)=\ker\partial_k/\operatorname{im}\partial_{k+1},
+\]
+gdzie oba podzbiory są podgrupami $CM_k(f,g)$,
+a $\operatorname{im}\partial_{k+1}\subseteq\ker\partial_k$
+na mocy Twierdzenia~\ref{thm:morse-d2-v10}.
+Zależność oznaczenia od wybranych orientacji pomijamy:
+zmiana orientacji w wybranych punktach mnoży odpowiadające
+generatory przez $-1$ i daje izomorfizm kompleksów,
+gdyż każdy współczynnik $n(p,q)$ zmienia się o iloczyn
+znaków zmian w $p$ i $q$.
+Istotą teorii jest wykazanie, że grupy te, z dokładnością
+do izomorfizmu, nie zależą również od pary $(f,g)$.
 
 \section{Od uchwytów do homologii singularnej}
 \begin{twierdzenie}[Zmiana podpoziomu w punkcie krytycznym]

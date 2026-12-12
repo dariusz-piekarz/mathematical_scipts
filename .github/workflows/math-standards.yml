@@ -34,22 +34,30 @@ jobs:
       - name: Route actual PR merge tree
         if: github.event_name == 'pull_request'
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
+          EVENT_BASE: ${{ github.event.pull_request.base.sha }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^1)" = "$BASE"
+          # GitHub can regenerate its merge ref after the event base advances.
+          # Validate the immutable merge SHA and both parent relationships.
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n 1 HEAD | awk '{print NF}')" = 3
+          BASE=$(git rev-parse HEAD^1)
           test "$(git rev-parse HEAD^2)" = "$PR_HEAD"
+          git merge-base --is-ancestor "$EVENT_BASE" "$BASE"
+          git merge-base --is-ancestor "$BASE" "refs/remotes/origin/$BASE_REF"
+          printf 'EVENT_BASE=%s\nPINNED_BASE=%s\nPR_HEAD=%s\n' "$EVENT_BASE" "$BASE" "$PR_HEAD"
+          printf 'BASE=%s\n' "$BASE" >> "$GITHUB_ENV"
           git worktree add --detach "$RUNNER_TEMP/scope-base" "$BASE"
           python tools/ci_scope_router.py --base-root "$RUNNER_TEMP/scope-base" --candidate-root . --base-sha "$BASE" --candidate-sha "$GITHUB_SHA" --route-only --report scope-route.json
       - name: Scoped reference indices and terminology regression gate
         if: github.event_name == 'pull_request'
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
         shell: bash
         run: |
           set -euo pipefail
+          test "$(git rev-parse HEAD^1)" = "$BASE"
           dbargs=()
           if python -c 'import json,sys; sys.exit(not json.load(open("scope-route.json"))["reference_required"])'; then
             same=$(python -c 'import json; print(str(json.load(open("scope-route.json"))["index_inputs"]["identical"]).lower())')
