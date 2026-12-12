@@ -154,7 +154,7 @@ class TopologyChaptersFifteenSixteenAudit(unittest.TestCase):
         src = self.text["16"]
         self.assertIn(r"\label{prz:freudenthal-klein-abel-v8}", src)
         self.assertIn(r"\pi_1(K)_{\mathrm{ab}}", src)
-        self.assertIn(r"\pi_2(\Sigma K)", src)
+        self.assertIn(r"\pi_2(\Sigma K,*)", src)
         # In abelianization a + b - a = -b -> 2b=0.
         for k in (-3, -1, 0, 1, 3):
             a, b = k, 1
@@ -164,7 +164,7 @@ class TopologyChaptersFifteenSixteenAudit(unittest.TestCase):
         src = self.text["16"]
         self.assertIn(r"\label{prz:eta-stabilizacja-v8}", src)
         self.assertIn(r"\label{fig:eta-stabilizacja-v8}", src)
-        self.assertIn(r"\pi_1^{\mathrm s}=\Z/2", src)
+        self.assertIn(r"\pi_1^{\mathrm s}\cong\Z/2\Z", src)
         # For q=n+1 on S^n, r=n-1; Freudenthal gives
         # iso exactly when n+1 < 2n-1, i.e. n>2.
         for n in range(2, 18):
@@ -263,12 +263,12 @@ class TopologyChaptersFifteenSixteenAudit(unittest.TestCase):
         for expected in (
             r"$r=j-1$",
             r"$j\ge\max(1,2-k,k+2)$",
-            r"$k+j<2(j-1)+1=2j-1$",
+            r"$k+j\le2j-2<2j-1=2(j-1)+1$",
             r"$n\ge k+2$",
             r"$d+j\le2j<2j+1$",
             r"$j\ge\max(1,d)$",
             r"$\dim W<N$",
-            r"$u_j$ jest zatem $(2j+1)$-spójne.",
+            r"$u_j$ jest $(2j+1)$-spójne",
         ):
             self.assertIn(expected, ch)
         # Suspension pi_(n+k)(S^n)->pi_(n+k+1)(S^(n+1))
@@ -288,7 +288,8 @@ class TopologyChaptersFifteenSixteenAudit(unittest.TestCase):
     def test_stable_groups_and_Eilenberg_MacLane_structure_maps(self):
         ch = self.text["16"]
         for expected in (
-            r"\varinjlim_{j\ge\max(1,2-k)}",
+            r"j_0=\max(1,2-k)",
+            r"\varinjlim_{j\ge j_0}G_j",
             r"$\pi_k(HA)=A$",
             "odwzorowania sprzężone są słabymi równoważnościami",
             "Argument\nEckmanna--Hiltona daje ich zgodność\ni przemienność.",
@@ -313,10 +314,11 @@ class TopologyChaptersFifteenSixteenAudit(unittest.TestCase):
         for expected in (
             r"$K(A,n)\to\Omega K(A,n+1)$",
             "indukuje identyczność $A$",
-            "więc jest to słaba równoważność.",
+            "daje więc słabą równoważność.",
             r"$\Omega K(A,1)$",
             r"$\pi_n(K(A,n))\cong A$",
-            "traktujemy jako przestrzeń dyskretną",
+            r"dyskretną przestrzeń $K(A,0)=A$",
+            "z punktem bazowym $0$.",
             "indukuje zatem bijekcję\nskładowych łukowych.",
             r"w każdej składowej $\Omega K(A,1)$",
             "są zerowe: w składowej pętli stałej",

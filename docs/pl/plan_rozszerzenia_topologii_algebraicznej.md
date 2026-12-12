@@ -1094,3 +1094,7 @@ Właściciel AT. Blob f55d097cea3f2a94890e02dd541a900b07000cf5 -> 9148406e4a9ae4
 ## AT — AT-16 DK-01, sekcje 6–7 (12.12.2026)
 
 Właściciel AT. Blob 9148406e4a9ae439ce0d9be7bf99e382f4a64e6c -> 36c80e8f69493da51726347898e37675402c253b. Lokalnie odebrano widma, widmo sferyczne, HA, reprezentację kohomologii z dowodem, uwagę spektralną i końcowy argument Sq^2. Pokrycie 2792/2792 wierszy, 7/7 sekcji, 10/10 dowodów, 5/5 przykładów, 2/2 rysunki źródłowo. Lokalny DK-01 AT-16 domknięty; globalny lokalny DK-01 17/37. Historyczne E3/DG-01 zachowane. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-sections-06-07.md). Resolver, CI/PDF, archiwa i rejestry otwarte. Następnie zbiorczy odbiór techniczny AT-16 — uzgodnienie rejestrów i zależności, resolver produkcyjny, CI/PDF i kontrola wizualna.
+
+## AT — AT-16 DK-01, odbiór techniczny: regresja (12.12.2026)
+
+Właściciel AT. Źródło 36c80e8f69493da51726347898e37675402c253b bez zmian. Resolver 48971501739 PASS; indeks i struktura PASS. Bramka globalna 131/298, brak zgłoszeń AT-16. Zlecenie pełnej kompilacji 103c609be098f87c37f71648c31eb6cb58b27db7, przebieg 48971813609 zatrzymany na 6 asercjach tekstowych (5 metod), 219 testów, LaTeX nie uruchomiono. Uzgodniono testy AT-15/16 z doprecyzowanym źródłem, zachowano wszystkie testy i obliczenia. [Raport](../../audits/algebraic_topology/2026-12-12-AT-16-DK01-technical-preflight.md). Następnie nowy przebieg CI, PDF, formalne rejestry i archiwa. Lokalny DK-01 17/37.
