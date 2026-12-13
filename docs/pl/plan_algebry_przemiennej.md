@@ -296,3 +296,6 @@ AP-09 — [sceptyczny odbiór +1](../../audits/commutative_algebra/2026-12-13-AP
 
 
 AP-09 — [wstępny pakiet migracyjny](../../audits/commutative_algebra/2026-12-13-AP-09-owner-handoff-05.md): 29 proponowanych aliasów, 2 przepięcia historyczne, 0 kolizji, odczyt 11/59 źródeł AA/ALG/AP. Pełny skan przerwany limitem narzędzia; pozostałe 48 w mniejszych partiach. Następnie domknięcie importerów i brakującego pokrycia DK-01, ograniczone przekazanie AA/ALG, atomowy kandydat. Bez ponawiania 2+1 i rachunków. Żadnych aktywnych zmian ani formalnych statusów.
+
+
+AP-09 — [pełny skan AA/ALG/AP, partia 06](../../audits/commutative_algebra/2026-12-13-AP-09-importers-06.md): 59/59 źródeł na ITER6 6b3fb40, 14 zachowywanych wystąpień w 6 rozdziałach (10 kwalifikowanych, 4 lokalne), nowe ALG-05 i ALG-21. Projekt aliasów nadal zgodny, bez zmian TeX. DK-01: uzupełniono 6 historycznych zakresów 376–540 bez ponawiania rachunków. Następnie brakujące pokrycie DK-01, importerzy pozostałych skryptów/provenance i uzgodnienie ograniczonego przydziału AA/ALG przed atomowym kandydatem. CI/PDF/resolver otwarte.
