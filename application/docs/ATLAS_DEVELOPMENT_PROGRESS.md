@@ -1,5 +1,35 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — pakiet recenzji 25 mapowań, 13.12.2026
+
+Kandydat `bd070d4beb631c456789071687e8ea7ea9b23e23` zawiera 25 mapowań.
+Porównanie z `6f6a13c7b601b2116c5ae0bab19f79d981fe1451` potwierdziło
+zgodność 23 wcześniejszych wpisów, ich deklaracji, kanonicznych źródeł
+TeX, przypiętych wersji Lean i Mathlib oraz workflow audytu.
+Pięć wpisów zachowuje `approved`, 20 ma `needs_review`
+(4 w LST-02 i 16 w LA-01). Do [poprzednich 18 pozycji](#lean-l13--pakiet-recenzji-23-mapowań-13122026)
+dochodzą dwa twierdzenia LA-01 z `LA01_ExtendBasis.lean`, blob
+`10860f5a6da8f8f4586caa462592afdc3f74679f`.
+
+| Etykieta i wiersz | Deklaracja Lean | Zakres recenzji |
+|---|---|---|
+| `thm:lin-uzupelnianie-skonczone`, 1011 | `la01_extend_independent_from_generators` | Zachowanie całej rodziny niezależnej, dobór dodatkowych pozycji wyłącznie z generatorów oraz otrzymanie bazy. |
+| `thm:lin-steinitz`, 933 | `la01_steinitz_exchange` | Ograniczenie `r ≤ m` i różne pozycje wymiany, wartości funkcji po wymianie oraz rozpinanie przez rodzinę wynikową. |
+
+Źródło LA-01 ma blob `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`,
+a manifest `94ee78f3c53ffb6ec3e37b3449b8979571a85a64`. Produkcyjny
+parser Atlasu zweryfikował wszystkie 25 powiązań i skróty TeX pięciu
+zatwierdzonych wpisów. Kontrola manifestu przeszła 19/19. Oba nowe
+dowody skompilowano lokalnie. Zaraportowane aksjomaty to
+`propext`, `Classical.choice` i `Quot.sound`.
+[Zdalny audyt Lean #49101172785](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49101172785)
+przeszedł na kandydacie. Obie nowe deklaracje mają w logu ten sam zestaw
+aksjomatów co lokalnie. Audyt zaliczył kompilację całego rejestru,
+kontrolę aksjomatów i rzeczywistą introspekcję Lean.
+[Testy aplikacji na Linuksie #151039513146](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49101172775/job/151039513146)
+wykonały 1535 testów (14 pominięć). Lista 24 niepowodzeń ma te same
+identyfikatory co lista z [przebiegu uzupełniania bazy #151032350956](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49098911610/job/151032350956).
+
 ## Lean L1.3 — wymiana Steinitza, 13.12.2026
 
 Na bazie `01d80440b` dodano `la01_steinitz_exchange` do
