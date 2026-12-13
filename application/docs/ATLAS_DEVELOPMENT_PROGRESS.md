@@ -1,5 +1,24 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — współrzędne w bazie Hamela, 13.12.2026
+
+Na bazie `2aee26442` dodano `LA01_HamelCoordinates.lean` (blob
+`9547e73acaf7fdb5a8d43ff3db212a8ac41482a1`) i wpis manifestu (blob
+`29d75a29610915063932d0d0f89d02898e8545b7`) dla
+`thm:lin-wspolrzedne-hamela` z LA-01 (wiersz 1529, blob
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`). R3 i S3 w odczycie własnym
+zgodne. `Finsupp I K` obejmuje dokładnie funkcje o skończonym nośniku.
+Suma po nośniku wyznacza wektor, a izomorfizm daje istnienie i
+jednoznaczność rodziny współczynników. Dla pustego `I` dowód obejmuje
+zerowość zarówno przestrzeni współczynników, jak i `V`. Stan `needs_review`.
+Kontrola manifestu przeszła 19/19. Produkcyjny parser dopasował dokładnie
+po jednym obiekcie do wszystkich 23 etykiet w trzech rozdziałach;
+skróty LaTeX pięciu zatwierdzonych wpisów LST-01 są zgodne.
+Lean 4.26.0 i Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`
+skompilowały deklarację w WSL. Wydruk aksjomatów obejmuje
+`propext`, `Classical.choice` i `Quot.sound`. Następny krok obejmuje
+uzgodnienie pakietu 18 otwartych mapowań po potwierdzeniu zdalnego audytu.
+
 ## Lean L1.3 — jednoznaczność współrzędnych, 13.12.2026
 
 Na bazie `cff5d4812` dodano `LA01_FiniteBasisCoordinates.lean` (blob
@@ -19,6 +38,8 @@ skompilowały deklarację w WSL. Wydruk aksjomatów obejmuje
 `propext`, `Classical.choice` i `Quot.sound`. Następny punkt to
 `thm:lin-wspolrzedne-hamela`, czyli współrzędne o skończonym nośniku
 dla dowolnego zbioru indeksów.
+[Zdalny audyt #49089090120](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49089090120)
+przeszedł na `2aee26442`.
 
 ## Lean L1.3 — jednakowa liczba elementów baz skończonych, 13.12.2026
 
@@ -39,8 +60,9 @@ Po dołączeniu niezależnego commitu RTPC opublikowano `cff5d4812`
 ze zgodnymi wejściami formalizacji.
 Lean 4.26.0 i Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`
 skompilowały deklarację w WSL. Wydruk aksjomatów zawiera wyłącznie
-`propext`, `Classical.choice`, `Quot.sound`. Odbiory [zdalnego CI #49088645527](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49088645527)
-i niezależnej recenzji są otwarte. Następny punkt to
+`propext`, `Classical.choice`, `Quot.sound`. [Zdalny audyt #49088645527](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49088645527)
+przeszedł na `cff5d4812` i wypisał te same aksjomaty dla tej deklaracji.
+Niezależna recenzja pozostaje otwarta. Kolejny punkt to
 `thm:lin-wspolrzedne`, istnienie i jednoznaczność współczynników
 oraz liniowy izomorfizm współrzędnych.
 

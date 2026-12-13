@@ -1,5 +1,14 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Lean — współrzędne w bazie Hamela
+
+Powiązano twierdzenie `thm:lin-wspolrzedne-hamela` z deklaracją
+`la01_hamel_basis_coordinates`. Izomorfizm `Module.Basis.repr`
+ma wartości w rodzinach o skończonym nośniku. Teza określa jawnie
+sumę po nośniku, istnienie i jednoznaczność współczynników oraz oba
+wnioski dla pustego zbioru indeksów. Rozszerzono oczekiwane pary
+identyfikator–etykieta w teście manifestu. Wpis ma stan `needs_review`.
+
 ## Lean — jednoznaczność współrzędnych w skończonej bazie
 
 Powiązano twierdzenie `thm:lin-wspolrzedne` z deklaracją

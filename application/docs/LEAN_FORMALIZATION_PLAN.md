@@ -1,5 +1,16 @@
 # Lean Formalization — plan wdrożenia do Atlasu matematycznego
 
+## Współrzędne w bazie Hamela w pilotażu L1.3
+
+Przydział tej partii obejmuje formalizację istniejącego twierdzenia
+`thm:lin-wspolrzedne-hamela` z LA-01 (wiersz 1529, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`) w `LA01_HamelCoordinates.lean`
+i jeden wpis manifestu. Stan `needs_review`. Recenzja powinna porównać
+`Finsupp I K` z `K^{(I)}`, definicję sumy po nośniku i reprezentację
+dwóch przestrzeni zerowych przez `Subsingleton` przy `IsEmpty I`.
+Dowód korzysta z izomorfizmu `Module.Basis.repr` dla dowolnego typu
+indeksów.
+
 ## Jednoznaczność współrzędnych w pilotażu L1.3
 
 Przydział tej partii obejmuje formalizację istniejącego twierdzenia
