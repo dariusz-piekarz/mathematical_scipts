@@ -1,0 +1,67 @@
+name: AP-10 pinned importer scan (diagnostic only)
+on:
+  push:
+    branches:
+      - ap-10-importer-scan-2026-12-13
+    paths:
+      - .github/workflows/ap10-importer-scan.yml
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 01a4a8c39d5b0f225b0589403dbe5b88b1a52801
+          persist-credentials: false
+      - name: Scan all tracked TeX and migration consumers
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, subprocess, collections
+          revision = subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+          assert revision == "01a4a8c39d5b0f225b0589403dbe5b88b1a52801"
+          proposal = json.loads(pathlib.Path("audits/commutative_algebra/2026-12-13-AP-10-alias-and-source-proposal-07.json").read_text())
+          keys = [x["old_label"] for x in proposal["add"]]
+          paths = subprocess.check_output(["git","ls-files","-z"],text=True).split("\0")
+          counts = collections.Counter()
+          hits = []
+          errors = []
+          for name in paths:
+              if not name:
+                  continue
+              p = pathlib.Path(name)
+              category = next((x for x in ("chapters/pl/","shared/pl/","books/pl/","latex/pl/","sources/pl/") if name.startswith(x) and p.suffix == ".tex"), None)
+              if category is None and (name.startswith(("application/config/","application/backend/","application/frontend/","application/tests/","tools/tests/","catalog/")) and p.suffix in (".json",".py",".ts",".tsx",".js",".tex",".csv",".md")):
+                  category = "configuration-and-tests"
+              if category is None:
+                  continue
+              try:
+                  content = p.read_text(encoding="utf-8-sig")
+              except (OSError, UnicodeError) as e:
+                  errors.append({"path":name,"error":str(e)})
+                  continue
+              counts[category] += 1
+              for n, line in enumerate(content.splitlines(),1):
+                  matched = [k for k in keys if k in line]
+                  if matched:
+                      hits.append({"path":name,"line":n,"keys":matched,"text":line.strip()[:500]})
+          result = {"revision":revision,"counts":dict(counts),"keys":keys,"hits":hits,"errors":errors}
+          pathlib.Path("ap10-importers.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("COUNTS",json.dumps(dict(counts)))
+          print("MATCHING PATHS",json.dumps(dict(collections.Counter(x["path"] for x in hits)),ensure_ascii=False))
+          for x in hits:
+              if x["path"].startswith(("chapters/pl/","shared/pl/","books/pl/","latex/pl/")):
+                  print(json.dumps(x,ensure_ascii=False))
+          assert not errors, errors
+          assert counts["chapters/pl/"] == 758
+          assert counts["shared/pl/"] == 26
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ap10-pinned-importer-scan
+          path: ap10-importers.json
+          retention-days: 7
