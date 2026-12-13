@@ -1308,3 +1308,7 @@ Wstępny odczyt bez edycji: chapters/pl/algebraic_topology/21-zwartosc-i-sklejan
 ### AT-21 — aktywny przydział poza kandydatem centralnym (12.12.2026)
 
 Właściciel AT, kontynuacja 7ef1dbf, gałąź [repair/at-21-dk01-2026-12-12](https://github.com/dariusz-piekarz/mathematical_scipts/tree/repair/at-21-dk01-2026-12-12), baza ee74e29ecd765fe13f30aac0ebd6ce3710822213. Sekcje 1–2 lokalnie R3/S3 PASS na blobie 678ddf3795bf602cf4f0bb42c876133218800a8e, 352/1479 wierszy, 2/6 sekcji, 2/8 dowodów, 1/2 przykładów. Plan i cztery rejestry na gałęzi naprawczej, commit dcaefa392c1ce99f9057411454b71880389d87ab. Na ITER6 źródło i statusy AT-21 bez zmian do uzgodnionego scalenia; nie prowadzić drugiego równoległego audytu AT-21. Następnie sekcja 3 na tej samej gałęzi. Centralny odbiór AT-18–20 pozostaje oddzielny.
+
+### AT-24 — aktywny przydział DK-01 (13.12.2026)
+
+Właściciel AT, kontynuacja 7ef1dbf wyłącznie AT-24, gałąź repair/at-24-dk01-2026-12-13, baza 3a74c5d06ac361aaf89bd8293293a12444ea29a5. Źródło chapters/pl/algebraic_topology/24-kohomologia-snopow-z-nosnikami-i-podstawy-dualnosci-verdiera.tex, blob b74964d9431599d1ecb099008f9256be9dcebc09. Historyczne E3/DG-01 na tym blobie; 1899 wierszy, 12 sekcji, 11 dowodów, 11 przykładów. PR #35 (AT-23) pozostaje oddzielnym kandydatem centralnym. Pierwsza partia: sekcje 1–2, presnopy, snopy, włókna, dokładność i systemy lokalne. Jednorazowa rewalidacja R3/S3 bez ponawiania odebranej matematyki. Zależność AT-23 na bazie ITER6; po integracji PR #35 rozliczyć rzeczywisty wpływ zmiany źródła, nie nadawać automatycznego PASS.
