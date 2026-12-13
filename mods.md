@@ -1,5 +1,15 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Lean — próba izolacji z przygotowanym magazynem Qwen
+
+Sprawdzono rzeczywiste pliki wag w odrębnych przestrzeniach montowania
+i sieci WSL. Przejściowa jednostka systemd potwierdziła te same odmowy,
+sprawdzenia ścieżki i skrótów co wariant `unshare`, a dodatkowo limity
+cgroup i zebranie jednostki. Pozwala to odróżnić wynik dostępu do plików
+od gotowości nadzorcy inferencji. Każdy odczyt przez `/mnt/c` trwał około
+139 s, więc dalsza próba czasu ma sprawdzić kopię w systemie plików Linuksa.
+Przebieg i polecenia są w [manual.md](manual.md#lokalna-próba-montowania-i-sieci-na-rzeczywistych-wagach).
+
 ## Lean — magazyn Qwen z publicznym manifestem dystrybucji
 
 Do lokalnego magazynu skopiowano sprawdzony wcześniej GGUF i trzy pliki

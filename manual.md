@@ -95,6 +95,39 @@ Z `require_read_only=True` ten sam katalog został odrzucony jako
 `store_mount_writable`. Prawidłowa próba uruchomienia będzie wymagała
 montowania tylko do odczytu przez zaufaną usługę.
 
+### Lokalna próba montowania i sieci na rzeczywistych wagach
+
+13.12.2026 w Ubuntu 24.04 pod WSL wykonano dwa odczyty magazynu przy
+UID 1000 i z `NoNewPrivs`. Pierwszy użył `unshare` z util-linux 2.39.3
+i `setpriv`. Drugi użył przejściowej usługi systemd 255.4-1ubuntu8
+z `PrivateNetwork=yes`, `BindReadOnlyPaths` i `KillMode=control-group`.
+W usłudze odczytano limity cgroup `memory.max=536870912` i `pids.max=24`.
+Pierwsze wywołanie `systemd-run` trafiło na niedostępną magistralę.
+Próba zakończyła się po ponowieniu z kontrolą gotowości menedżera.
+[Właściwości wykonania usługi systemd](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html)
+
+Skrypty pomiarowe i sterowniki zapisano w `$env:TEMP\atlas-lean-pilot-weights`.
+Poniższe polecenia PowerShell odtwarzają próbę systemd z tego katalogu.
+Linuxowy użytkownik `dariusz` wykonuje sam odczyt. Wywołanie z `--user root`
+przygotowuje przejściową jednostkę systemową.
+
+```powershell
+$cache = Join-Path ([System.IO.Path]::GetTempPath()) 'atlas-lean-pilot-weights'
+$driver = Get-Content -LiteralPath (Join-Path $cache 'qwen-transient-unit-driver.py') -Raw
+$encoded = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($driver))
+$program = "exec(__import__('base64').b64decode('$encoded'))"
+wsl.exe -d Ubuntu-24.04 --user root --exec /usr/bin/python3 -B -c $program
+```
+
+Do próby bez menedżera usługi używa się `qwen-kernel-isolation-driver.py`
+w tym samym poleceniu. Obie próby odczytały cztery pliki i potwierdziły
+skrót manifestu. Jądro zwróciło `EROFS` przy otwarciu manifestu do zapisu.
+Jedynym interfejsem był `lo`. Połączenie lokalne działało wewnątrz przestrzeni,
+a próba połączenia z gniazdem hosta zwróciła `ECONNREFUSED`. Po zakończeniu
+systemd zebrał jednostkę. Pomiary 138,33 s i 139,87 s obejmują jeden odczyt
+całego magazynu przez `/mnt/c` z kontrolami izolacji. Próby zakończyły się
+przed uruchomieniem Ollama i bez inferencji.
+
 ## LA-01 — wybór bazy Hamela ze zbioru rozpinającego
 
 W WSL Ubuntu 24.04 z katalogu `application` uruchomiono:

@@ -1,5 +1,31 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.5.8 — próba izolacji z magazynem Qwen, 13.12.2026
+
+Na bazie `556cd219d8a97e28bf730e6036f72adc7e1e23f3` sprawdzono w WSL
+rzeczywisty magazyn Qwen z wcześniej przypiętym manifestem. Walidator
+`lean_local_store.py` ma blob `325e0eb5210b041744b0712e436e695be45d0d33`.
+Próba `unshare` i przejściowa usługa systemd zweryfikowały w prywatnym
+montowaniu tylko do odczytu cztery pliki i 1117334310 bajtów. W obu
+przypadkach jądro zwróciło `EROFS` przy próbie otwarcia manifestu do
+zapisu. Odrębna przestrzeń sieci miała tylko `lo`, własna komunikacja
+loopback działała, a połączenie z rzeczywistym gniazdem hosta zwróciło
+`ECONNREFUSED`. Wyniki dotyczą tych procesów testowych.
+
+Usługa pod UID 1000 osiągnęła `NoNewPrivs`, brak capabilities i limity
+`memory.max=536870912`, `pids.max=24`. Menedżer zakończył proces ze statusem
+0 i zebrał jednostkę. Pierwsze wywołanie nie miało dostępu do magistrali
+systemd podczas startu WSL. Ponowienie po sprawdzeniu gotowości menedżera
+zakończyło się pomyślnie. Polecenia powtórzenia zapisano w [manual.md](../../manual.md).
+
+Kontrola magazynu i izolacji zajęła odpowiednio 138,33 s i 139,87 s.
+Profil pilota przeznacza 180 s na całą próbę, a ścieżka kontrolera
+sprawdza pełny magazyn przed startem i w obu migawkach wokół HTTP.
+Punkt wznowienia to kopia tego samego magazynu w systemie plików Linuksa
+i pomiar trzech odczytów pod wspólnym limitem 180 s. Odrębny odbiór
+izolacji dla właściwej inferencji pozostaje otwarty. `model_called=false`,
+`execution_allowed=false`.
+
 ## Lean L1.5.8 — gotowe żądania do próby modelu, 13.12.2026
 
 Po weryfikacji magazynu (`b848e0f1e`) przygotowano pięć żądań
