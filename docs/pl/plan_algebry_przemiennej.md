@@ -347,3 +347,6 @@ AP-10 — [partia 03: audyt naprawczy i Lasker–Noether](../../audits/commutati
 
 
 AP-10 — [partia 04, zależności i pierwsza stabilizacja](../../audits/commutative_algebra/2026-12-13-AP-10-dependency-review-04.md): aaa5c0c, blob 95f1620, 697 wierszy. Naprawiono zakres CRT, przypadek modułu zerowego, lokalizację anihilatora i wymiar nośnika. 21/21 celów fizycznych. Pierwszy odczyt nowej teorii 3/3 jednostek, 2/2 dowodów PASS; drugi i sceptyczny otwarte. Następnie pojedyncza rewalidacja 15 odziedziczonych jednostek po naprawach i druga stabilizacja nowych dowodów. Nie nadano pełnego DK-01 ani formalnych E3/DG-01, bez aktywacji. AP-09 nadal niescalony.
+
+
+AP-10 — [partia 05, rewalidacja i druga stabilizacja](../../audits/commutative_algebra/2026-12-13-AP-10-local-revalidation-05.md): 003b3c5, blob 4134c78, 712 wierszy, 19 etykiet, 12 dowodów, 2 przykłady. Odziedziczone R3/S3 15/15 na każdej osi po jednym lokalnym odczycie; nowa teoria 3/3 jednostki R3/S3, oba nowe dowody 2/2 w pierwszej i drugiej stabilizacji, treść nowej sekcji identyczna z poprzednim blobem. Zależności 7/7 blobów zgodne, 21 celów bez zmiany. Następnie sceptyczny odbiór wyłącznie nowych dowodów, formalne lokalne domknięcie DK-01 i mapa migracji/importerów. Bez ponawiania historycznych audytów, aktywacja i CI/PDF otwarte. AP-09 niescalony.
