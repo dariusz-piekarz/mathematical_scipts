@@ -1,5 +1,16 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Lean — magazyn Qwen z publicznym manifestem dystrybucji
+
+Do lokalnego magazynu skopiowano sprawdzony wcześniej GGUF i trzy pliki
+metadanych. Publiczny manifest Hugging Face wskazuje dokładny skrót tego
+GGUF. Tag z biblioteki Ollama wskazywał inny plik, więc użyto lokalnej nazwy
+artefaktu z jawnym tagiem i osobno przypięto bajty manifestu. Pozwala to
+użyć istniejącego kodu Atlasu do sprawdzenia pełnego zestawu oraz odmowy
+przy brakującym szablonie i niezgodnym manifeście. To przygotowanie danych
+poza repozytorium. Kryteria izolacji i próbę uruchomienia opisuje
+[instrukcja lokalna](manual.md#sprawdzenie-przygotowanego-magazynu-qwen).
+
 ## Lean — przygotowanie gotowych wag do lokalnej próby
 
 Wybrano oficjalny, mały model Qwen do kontroli połączenia oraz

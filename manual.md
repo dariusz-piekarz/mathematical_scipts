@@ -46,6 +46,55 @@ Ollama 0.40.18 ma wcześniejszą próbę CI ograniczoną do odczytu wersji w
 pustym magazynie. Konfigurację zaufanej usługi i warunki uruchomienia
 opisuje [kontrakt runtime](application/docs/LEAN_LOCAL_RUNTIME_CONTRACT.md).
 
+### Sprawdzenie przygotowanego magazynu Qwen
+
+13.12.2026 w PowerShell i Pythonie 3.14.8 przygotowano magazyn tymczasowy
+`$env:TEMP\atlas-lean-pilot-weights\qwen-ollama-pilot-store`. Z rejestru
+Hugging Face pobrano bajty manifestu `Q4_K_M`, konfiguracji, licencji
+i szablonu. Użyto `curl.exe` 8.13.0 i zapisano manifest w strukturze
+`models/manifests/registry.ollama.ai/library/atlas-qwen-coder/1.5b-q4-k-m`.
+Pod `models/blobs/sha256-<skrót>` zapisano trzy pliki metadanych i kopię
+zlokalizowanego wcześniej GGUF. `profile.json` wskazuje lokalną nazwę
+`atlas-qwen-coder:1.5b-q4-k-m` i deklaruje 8192 MiB RAM, 4 wątki CPU,
+180 s, pełne żądanie do 4096 bajtów i odpowiedź do 512 tokenów.
+[Publiczny manifest](https://huggingface.co/v2/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/manifests/Q4_K_M)
+
+Właściwy manifest można ponownie odczytać z katalogu repozytorium poleceniem
+`curl.exe -fsS --max-time 25 --max-filesize 65536 https://huggingface.co/v2/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/manifests/Q4_K_M`.
+Odpowiedź publicznego rejestru nie zawierała nagłówka `Docker-Content-Digest`.
+Punktem odniesienia dla kolejnego odczytu są poniższe skróty sprawdzonych
+lokalnych plików. Metadane można pobrać z tego samego rejestru, zamieniając
+końcówkę adresu `manifests/Q4_K_M` na `blobs/sha256:<skrót>`.
+
+| Plik | Bajty | SHA-256 |
+|---|---:|---|
+| Manifest | 713 | `7d0404c7ddfeae3cde74941fc23f7c50a135011061c4cee6f9b59f8f2669d5ad` |
+| Konfiguracja | 626 | `ad3749361c7a9211cba64caec574b266074083c9ba287b0f08e23aeda93d3c70` |
+| Licencja | 11343 | `832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e` |
+| Szablon | 1573 | `e94a8ecb9327ded799604a2e478659bc759230fe316c50d686358f932f52776c` |
+| Profil lokalny | | `b65248f7a919933e0c8487a9b059a76ae24af60a828aae5a70dbb53cc142be5a` |
+
+W katalogu `application` wykonano testy poleceniem
+`python -B -m unittest tests.test_lean_local_runtime tests.test_lean_local_artifact tests.test_lean_local_manifest tests.test_lean_local_blobs tests.test_lean_local_store -q`.
+Python Windows 3.14.8 wykazał 43 zaliczone testy i 20 pominięć platformowych.
+Na przygotowanym magazynie `lean_local_blobs.verify_manifest_blobs`
+potwierdził cztery pliki i 1117334310 bajtów. Błędny skrót manifestu i brak
+szablonu zostały odrzucone. Materiał z twierdzeniami nie brał udziału w tej
+próbie.
+
+W Ubuntu 24.04 pod WSL z Pythonem 3.12.3 powtórzono kontrolę przez
+`lean_local_store.verify_store`. Uruchomiono tymczasowy skrypt zapisany pod
+`$env:TEMP\atlas-lean-pilot-weights\verify-qwen-pilot-store.py`:
+
+```powershell
+wsl.exe -d Ubuntu-24.04 --exec /usr/bin/python3 -B /mnt/c/Users/DXD/AppData/Local/Temp/atlas-lean-pilot-weights/verify-qwen-pilot-store.py
+```
+
+Wynik `store_snapshot_verified` obejmuje przypisaną ścieżkę i cztery pliki.
+Z `require_read_only=True` ten sam katalog został odrzucony jako
+`store_mount_writable`. Prawidłowa próba uruchomienia będzie wymagała
+montowania tylko do odczytu przez zaufaną usługę.
+
 ## LA-01 — wybór bazy Hamela ze zbioru rozpinającego
 
 W WSL Ubuntu 24.04 z katalogu `application` uruchomiono:

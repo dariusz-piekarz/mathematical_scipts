@@ -1,5 +1,42 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.5.8 — przygotowanie magazynu Qwen, 13.12.2026
+
+Na bazie `5fcc88e4557fb361185df0705685b3daf1dc5711` zestawiono lokalny
+magazyn `qwen-ollama-pilot-store` poza repozytorium. Publiczny manifest
+Hugging Face wskazuje wcześniej zweryfikowany plik GGUF (1117320768 bajtów).
+Tag rejestru Ollama `qwen2.5-coder:1.5b-instruct-q4_K_M` wskazuje wagę
+986048576 bajtów o innym SHA-256. Lokalny profil ma nazwę
+`atlas-qwen-coder:1.5b-q4-k-m` i jawnie przypięty manifest.
+Adresy, sumy SHA-256 oraz polecenia sprawdzenia są w [manual.md](../../manual.md).
+
+Windows, Python 3.14.8, rzeczywiste pliki: `lean_local_artifact` potwierdził
+SHA-256 wag, następnie `lean_local_blobs` potwierdził cały komplet czterech
+plików (1117334310 bajtów). Błędny pin manifestu i brak szablonu zakończyły
+się odmową przed odczytem wag. Celowane testy mają 43 zaliczenia i 20
+pominięć platformowych. Sprawdzone bloby `lean_local_runtime.py`,
+`lean_local_manifest.py`, `lean_local_blobs.py` i `lean_local_store.py` to
+odpowiednio `07799cd460c8d889fc8207040bcc12ceb9c066d5`,
+`6e1beedebd6e77686e22a2bf2ff7e99532ded211`,
+`ca49f0631c7614a27a292ceae59f979abad5a6a9` i
+`325e0eb5210b041744b0712e436e695be45d0d33`.
+
+Ubuntu 24.04 pod WSL, Python 3.12.3: po przygotowaniu nowego katalogu
+z dziedziczonymi uprawnieniami `lean_local_store.verify_store`
+potwierdził cztery pliki i powiązanie katalogu z zadeklarowaną ścieżką.
+Próba z wymaganiem montowania tylko do odczytu zwróciła oczekiwaną odmowę
+`store_mount_writable`. Dodatni odczyt dotyczy migawki zawartości.
+
+Poprzedni fast CI kontrolera na `f8d5479f` potwierdził sześć rzeczywistych
+prób startu syntetycznego ELF i nadzoru HTTP. Odrębny smoke potwierdził
+wersję Ollama z pustym magazynem. Pełne CI tego kandydata jest czerwone.
+Stan L1.5.8 pozostaje otwarty w zakresie odbioru granicy zaufania i
+rzeczywistej inferencji. Kolejny krok przygotowawczy to ułożenie bezstanowych
+żądań API dla testu tekstowego i czterech tez bez połączenia z modelem.
+[Fast CI #48820067824](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/48820067824)
+[Odczyt wersji #48820067927](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/48820067927)
+[Pełne CI #48820067787](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/48820067787)
+
 ## Lean L1.5.8 — przygotowane wagi do lokalnej próby, 13.12.2026
 
 Po pomiarze raportów L1.4 (`b9731c13e50bf98c65ce0002a4c0871af1e4cd70`)
