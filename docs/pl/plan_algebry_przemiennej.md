@@ -310,3 +310,24 @@ Polecenie użytkownika przygotowania atomowej migracji AP-09. AP-owner otrzymuje
 
 
 AP-09 — [partia 09, migracja źródłowa i uzgodnienie wejść](../../audits/commutative_algebra/2026-12-13-AP-09-migration-candidate-09.md). AP-09 blob a847a44ab9910c24b241e67ec9a9db5634cd5c11, 29/29 etykiet, 15/15 lokalnych ref, 15 dowodów, 9 przykładów, R3/S3 36/36 i 7/7 2+1 bez zmian. AA-23/24 nawigacyjne, ALG-04/17 wydzielone wyłącznie w granicach przydziału, zachowano dowód ga:cor:local-krull-height. Archiwa 4/4, aliasy 31/31, monolit 11/11, master/katalog AP 9/9, manifesty 4/4 (5 rekordów, kanoniczny --check otwarty), cztery rejestry uzgodnione po pięć wpisów. Porównanie z ITER6: 40 zmian AM2 w rejestrze kanonicznym oraz po jednym rekordzie RTPC w trzech pozostałych rejestrach, brak kolizji z 5 wpisami AP-09 w każdym. Zachować zmiany równoległe. Sześć plików regresji zaktualizowano, nie wykonano jeszcze regresji. Zbędny duplikat szkicu usunięto z kandydata po potwierdzeniu identyczności; oryginalna gałąź szkicu zachowana. Następnie jeden odbiór techniczny i centralny resolver/provenance; brak E3/DG-01 formalnego i CI/PDF. Nie powtarzać odebranej matematyki. Nie scalać przed bramkami.
+
+
+### AP — obowiązkowa kontrola materiału ALG (decyzja użytkownika 13.12.2026)
+
+ALG nie miała formalnego odbioru R3/S3. Przy każdym rozdziale AP korzystającym z ALG sprawdzać jednostkowe dowody obu osi DK-01 na rzeczywistym źródle AP, także dla materiału już przeniesionego. Historyczna stabilizacja ALG nie jest dowodem R3/S3. Uzupełniać tylko brakujące pokrycie; dla wcześniej odebranych jednostek po naprawie kompletności jeden lokalny odczyt zgodnie z AGENTS.md §5.1, bez powtarzania odebranej matematyki. AP-09: raport DK01-07 obejmuje 36/36 jednostek na aktualnym blobie a847a44, w tym materiał ALG; brak potrzeby ponawiania tej kontroli. Nie przypisywać tej oceny całym rozdziałom ALG.
+
+### AP-09 — partia 10, odbiór techniczny i pakiet do niezależnego provenance
+
+Na kandydacie 53a8631, bazie d6a657f039eb2be95ba72c081b07b4aa2859af4e, merge kontrolny a8d74544990fa914f0dabc5babe798ec54880f69: staging 49110993628, geometry i ap-migration PASS (w tym manifesty AP/AA/ALG/ALG-II), algebra 3729/3730 PASS, jeden FAIL AA-X27 (stary test liczył 19 przeniesionych etykiet w nawigacyjnym AA-23). Naprawa testu na gałęzi PR 84dbcce64c5780009a6107614a5993f04543f410: zachowano zakres 45 etykiet, 19 lokalnych ref i dwa przekwalifikowane ref; brak zmian TeX. Ponowienie wykonawcze i PDF otwarte (artefakt algebra-books-validation 199 B, kompilacja nieosiągnięta). PR: 49110948564, 49110948657 i 49110948577 PASS, 49110948637 FAIL. Z artefaktu 16674164774 odczytano scoped-pr.json i oba indeksy: 753 -> 754 dokumentów, 25433 -> 25452 odsyłaczy, brakujące 0 -> 0, niejednoznaczne 0 -> 0, duplikaty globalne 358 -> 358; blokery terminologiczne 0. Wyłącznie 9 grup zmiany właściciela (10 wystąpień); zero nowych braków. Poniższe 7 rekordów do niezależnego zatwierdzenia na bazie PR; nie są zatwierdzeniami. Wszystkie stare etykiety fizycznie dokładnie raz w bazie, wszystkie cele dokładnie raz w AP-09, target_blob a847a44ab9910c24b241e67ec9a9db5634cd5c11.
+
+| Stary dokument i etykieta | Stary blob | Cel AP-09 | Importerzy |
+|---|---|---|---|
+| AA-23::aa:def:krull-dimension | d3e5481c2d059a98050ce6865a054faabd25100a | aa:def:krull-dimension | ALG-04:1, ALG-17:1 |
+| AA-23::aa:cor:krull-height-local | d3e5481c2d059a98050ce6865a054faabd25100a | aa:cor:krull-height-local | ALG-17:1 |
+| AA-23::aa:tw:krull-quotient-primes | d3e5481c2d059a98050ce6865a054faabd25100a | aa:tw:krull-quotient-primes | ALG-17:1 |
+| AA-24::aa:prz:integral-cusp-normalization | d9f26b95f60a0a8e125294b6eb556af98bb65d2d | aa:prz:integral-cusp-normalization | ALG-03:1, ALG-05:1 |
+| ALG-04::wn:dim-integral | 2accb34ffbb834f8f90eef03e2d175fbd770ed77 | aa:cor:integral-dimension | ALG-16:1 |
+| ALG-04::tw:dim-trdeg | 2accb34ffbb834f8f90eef03e2d175fbd770ed77 | tw:dim-trdeg | ALG-21:1 |
+| ALG-17::ga:def:local-embedding-dimension | 9e568749c68127c0e39826ea2139b253609eec09 | ga:def:local-embedding-dimension | ALG-21:2 |
+
+Następnie: centralny niezależny odbiór tych siedmiu rekordów na aktualnej bazie, odbiór poprawionej regresji i PDF, formalizacja E3/DG-01 oraz scalenie #34 po wszystkich wymaganych bramkach. Nie zmieniano rejestru zatwierdzeń, nie awansowano statusów, nie ponawiano matematyki. ITER6 bez zmian ze strony AP.
