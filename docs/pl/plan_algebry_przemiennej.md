@@ -299,3 +299,6 @@ AP-09 — [wstępny pakiet migracyjny](../../audits/commutative_algebra/2026-12-
 
 
 AP-09 — [pełny skan AA/ALG/AP, partia 06](../../audits/commutative_algebra/2026-12-13-AP-09-importers-06.md): 59/59 źródeł na ITER6 6b3fb40, 14 zachowywanych wystąpień w 6 rozdziałach (10 kwalifikowanych, 4 lokalne), nowe ALG-05 i ALG-21. Projekt aliasów nadal zgodny, bez zmian TeX. DK-01: uzupełniono 6 historycznych zakresów 376–540 bez ponawiania rachunków. Następnie brakujące pokrycie DK-01, importerzy pozostałych skryptów/provenance i uzgodnienie ograniczonego przydziału AA/ALG przed atomowym kandydatem. CI/PDF/resolver otwarte.
+
+
+AP-09 — [domknięcie DK-01, partia 07](../../audits/commutative_algebra/2026-12-13-AP-09-DK01-07.md): R3 36/36, S3 36/36 zakresów 1–969 na a847a44ab9910c24b241e67ec9a9db5634cd5c11; dwie lokalne korekty historyczne i pojedynczy odczyt PASS, siedem zakresów 2+1 znakowo bez zmian. Alias proposal aktualny, 59/59 wejść zgodnych z ITER6 c4fb695. Globalny resolver/provenance do rozliczenia na atomowym kandydacie (757 plików TeX, nie deklarować pełnego skanu). Wniosek o ograniczone przekazanie AA-23/24, ALG-04/17 według raportu; po potwierdzeniu kontynuacji uzgodnienie trzech planów i atomowa migracja. Bez ponawiania matematyki, bez aktywacji i formalnych statusów przed odbiorem technicznym.
