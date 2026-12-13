@@ -1,5 +1,36 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — uzupełnienie pakietu recenzji do 26 mapowań, 13.12.2026
+
+Kandydat `af6f548b68bafcca4621c3b9f2281ddb4f87392e` zawiera 26 mapowań.
+Porównanie z `bd070d4beb631c456789071687e8ea7ea9b23e23` potwierdziło
+zgodność wszystkich 25 wcześniejszych wpisów, ich deklaracji, trzech
+źródeł TeX, przypiętych wersji Lean i Mathlib oraz workflow audytu Lean.
+Pięć wpisów ma wcześniejsze `approved`, 21 ma `needs_review`
+(4 w LST-02 i 17 w LA-01).
+
+Do [pakietu 25 mapowań](#lean-l13--pakiet-recenzji-25-mapowań-13122026)
+dochodzi `thm:lin-wymiar-podprzestrzeni` (wiersz 1134 LA-01).
+Deklaracja `la01_subspace_dimension` jest w pliku
+`LA01_SubspaceDimension.lean` (blob `1c576eaac204c25e77049aaa76830e452ef5e578`).
+Manifest ma blob `2634af3ec6d4aac4ff7428f2eff91d9e3539b861`,
+a źródło LA-01 `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`.
+Recenzja obejmuje trzy wnioski o podprzestrzeni, w tym oba kierunki
+równoważności przy równości wymiarów i przypadek przestrzeni zerowej.
+Wersja lokalna przeszła kompilację i 19/19 testów manifestu.
+Parser Atlasu dopasował wszystkie 26 etykiet i sprawdził pięć
+skrótów zatwierdzonych źródeł.
+[Zdalny audyt Lean #49114939505](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49114939505)
+przeszedł na kandydacie. Zaliczył kompilację całego rejestru, kontrolę
+aksjomatów i rzeczywistą introspekcję Lean. Dla twierdzenia o podprzestrzeni
+wypisał `propext`, `Classical.choice` i `Quot.sound`.
+[Testy aplikacji na Linuksie #151083026168](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49114939507/job/151083026168)
+wykonały 1535 testów (14 pominięć). Lista 24 niepowodzeń pokrywa się
+z listą kandydata z 25 mapowaniami.
+[Testy aplikacji na Windows #151083026202](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49114939507/job/151083026202)
+wykonały 1535 testów (138 pominięć) i odtworzyły te same 24 niepowodzenia
+na tej platformie.
+
 ## Lean L1.3 — wymiar podprzestrzeni, 13.12.2026
 
 Na bazie `bccdf52de` przygotowano `LA01_SubspaceDimension.lean` (blob
