@@ -21,8 +21,13 @@ Porządek leksykograficzny jest obliczalny na wektorach wykładników
 (\atlasref{AP-11::ap:lem:lex-order}{porządek leksykograficzny}).
 W pierścieniu bez zmiennych istnieje tylko jednomian $1$,
 z jedynym ścisłym porządkiem liniowym na tym zbiorze.
-Kontrakcją ideału $\mathfrak c$ pierścienia $k[X,Z]$ do
-podpierścienia $k[X]$ nazywamy ideał $\mathfrak c\cap k[X]$.
+Jeśli $X,Z$ są rozłącznymi skończonymi zbiorami zmiennych,
+których suma jest algebraicznie niezależna nad ciałem $k$,
+piszemy $k[X,Z]=k[X\cup Z]$. Dla ideału $\mathfrak c$
+pierścienia $k[X,Z]$ jego kontrakcją do podpierścienia
+$k[X]$ nazywamy $\mathfrak c\cap k[X]$.
+Jest to ideał $k[X]$, ponieważ zawiera zero oraz jest
+zamknięty na różnice i mnożenie przez elementy $k[X]$.
 
 \begin{stwierdzenie}[Algebraiczna kontrakcja przez bazę Gröbnera]
 \label{ap:st:groebner-contraction}
@@ -90,6 +95,12 @@ $N=\max(n,m)$ mamy $h^N(f-g)\in I$; dla $a\in P$
 z $h^nf\in I$ wynika $h^n af\in I$. Element $0$ należy
 do nasycenia. Obejmuje to także $h=0$.
 
+Dla $h\ne0$ w dziedzinie całkowitości $P$ oznaczenie
+$P[h^{-1}]$ oznacza lokalizację $P$ względem zbioru
+$\{h^j:j\in\mathbb N_0\}$, a $h^{-1}$ jest w niej
+odwrotnością obrazu $h/1$
+(\atlasref{AP-02::aa:def:localization}{definicja lokalizacji}).
+
 \begin{lemat}[Nasycenie przez eliminację zmiennej pomocniczej]
 \label{ap:lem:saturation-elimination}
 Niech $k$ będzie ciałem, $X$ skończonym zbiorem
@@ -154,7 +165,7 @@ Od tej sekcji do końca rozdziału ustalamy ciało $K$,
 liczbę całkowitą $n\ge1$, algebraicznie niezależne zmienne
 formalne $x_1,\ldots,x_n$ nad $K$ oraz pierścień
 $A=K[x_1,\ldots,x_n]$. Niech $m\in\mathbb N_0$.
-Przez $A^0$ rozumiemy moduł zerowy. Korzystamy z
+Korzystamy z
 \atlasref{AA-16::aa:def:modules-presentation}{AA-16: prezentacje modułów}
 oraz \atlasref{AP-05::ap:def:finite-presentation}{AP-05: skończone prezentacje}.
 Dla dowolnego $r\in\mathbb N_0$ symbol $A^r$ oznacza
@@ -200,13 +211,16 @@ Gröbnera $I$ względem $\prec$. Przyjmujemy $M=A$ w definicji
 modułu syzygii, zatem $\varphi_g:A^s\to A$.
 Dopuszczamy $s=0$ dla $I=(0)$.
 Niech $e_1,\ldots,e_s$ oznaczają standardową bazę $A^s$.
-Dla $1\le i<j\le s$ niech $L_{ij}$ będzie najmniejszą wspólną
-wielokrotnością $\operatorname{LM}(g_i)$ i $\operatorname{LM}(g_j)$.
 Używamy oznaczeń $\operatorname{LM}$ (jednomian wiodący)
 i $\operatorname{LC}$ (współczynnik wiodący) z
 \atlasref{AP-11::ap:def:leading-data}{AP-11}.
-Najmniejsza wspólna wielokrotność oraz S-wielomian $S(g_i,g_j)$
-są określone w \atlasref{AP-11::ap:def:s-polynomial}{AP-11: S-wielomian}.
+Najmniejsza wspólna wielokrotność jednomianów oraz operacja
+tworzenia S-wielomianu są określone w
+\atlasref{AP-11::ap:def:s-polynomial}{AP-11: S-wielomian}.
+Dla $1\le i<j\le s$ niech $L_{ij}$ będzie najmniejszą wspólną
+wielokrotnością $\operatorname{LM}(g_i)$ i $\operatorname{LM}(g_j)$,
+a $S(g_i,g_j)$ ich S-wielomianem, tj. S-wielomianem
+wielomianów $g_i$ i $g_j$.
 Dla wyrazu $c u e_k\in A^s$, gdzie $c\in K\setminus\{0\}$,
 $u$ jest jednomianem i $1\le k\le s$, przez ważony
 jednomian rozumiemy $u\operatorname{LM}(g_k)$.
@@ -327,13 +341,23 @@ efektywnym ciałem i porządek $\prec$ jest obliczalny,
 można wyznaczyć skończony układ generatorów syzygii z
 samej listy $f$. W algorytmie Buchbergera
 (\atlasref{AP-11::ap:thm:buchberger-algorithm}{AP-11})
-przechowujemy obok każdego wielomianu $p$ wektor
-$b_p\in A^m$ taki, że $\varphi_f(b_p)=p$.
-Początkowo dla niezerowego $f_i$ wybieramy $b_{f_i}=e_i$;
-przy każdym tworzeniu S-wielomianu i odejmowaniu wielokrotności
-elementu aktualnej listy wykonujemy te same operacje na
-odpowiadających wektorach. Liniowość $\varphi_f$ zachowuje
-wymaganą równość. Wektory przy końcowych $g_j$ są kolumnami
+przechowujemy obok każdej pozycji aktualnej listy wielomianów
+$p_1,\ldots,p_\ell$ wektor $b_j\in A^m$ taki, że
+$\varphi_f(b_j)=p_j$ dla $1\le j\le\ell$.
+Początkowo przy pozycji pochodzącej od niezerowego $f_i$
+zapisujemy $e_i\in A^m$; nawet jednakowe wielomiany mogą
+mieć osobne pozycje i osobne wektory.
+Jeżeli badany S-wielomian ma postać $S(p_i,p_j)=u p_i-v p_j$
+dla $u,v\in A$, to dzielenie daje
+$S(p_i,p_j)=\sum_{k=1}^{\ell}d_k p_k+r$ z $d_k,r\in A$.
+Gdy $r\ne0$ i dopisujemy go do listy, przypisujemy mu wektor
+\[
+ b_{\ell+1}=u b_i-v b_j-\sum_{k=1}^{\ell}d_k b_k\in A^m.
+\]
+Liniowość $\varphi_f$ i równość z dzielenia dają
+$\varphi_f(b_{\ell+1})=r$. Niezmiennik dotyczy całej
+reszty z dzielenia, również gdy procedura przenosi pojedyncze
+wyrazy do reszty. Wektory przy końcowych $g_j$ są kolumnami
 macierzy $U$ (rozmiar $m\times s$).
 Dzielenie każdego $f_i\in I$ przez $g$ ma resztę zerową;
 wektory ilorazów w $A^s$ tworzą kolumny macierzy $V$
