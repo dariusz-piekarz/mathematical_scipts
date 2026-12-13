@@ -152,3 +152,19 @@ Przypięte źródła ITER6: `0ac7efa4bb1e424d02980cfeed1a0a2a78870aca`, katalog 
 | Razem | 106/106 | 0 |
 
 Bez korekt źródeł, bez dodatkowych audytów matematycznych i bez awansu formalnych statusów. Skumulowane pokrycie przesiewania: 518/782 (66,24%), pozostają 264 pozycje katalogowe. Jest to nadal suma kontroli przypiętych wersji, nie atomowy odbiór bieżącego HEAD. Następnie HA, AF/FA, OP, pozostałe działy oraz szkice i przyrosty; końcowa kontrola zmian i centralna integracja pozostają otwarte.
+
+## Partia 9 — HA, AF, OP i LA
+
+Przypięte źródła ITER6: `a475207d1e87d5cc0a6a2a8457722360a33de2ea`, katalog `global_library_inventory.json` blob `97b6f464c2f395bba125198f6468ebd8e706451b` (782 pozycje). Odczytano AGENTS.md i standardy na gałęzi naprawczej. Pełne źródła UTF-8 z tablic chapters przesiano w siedmiu partiach (13+12, 16, 14+14, 14+14), wzorzec snop/źdźb/kieł/kopieł/kokieł/stalk/costalk/germ/sheaf, pomijając stabilne argumenty etykiet i odsyłaczy. Ścieżki i rzeczywiste bloby odtwarzalne z przypiętego commitu.
+
+| Dział | Odczytane źródła | Trafienia (wiersze) | Konieczne korekty |
+|---|---:|---:|---:|
+| harmonic_analysis (HA) | 25/25 | 0 | 0 |
+| functional_analysis (AF) | 16/16 | 0 | 0 |
+| operator_theory (OP) | 28/28 | 5 | 0 |
+| linear_algebra (LA) | 28/28 | 4 | 0 |
+| Razem | 97/97 | 9 | 0 |
+
+Kontekst trafień potwierdzony: OP-12 blob 5fb054c6df04bd6b96fd71a87e04b7dbb9c8a2f7 w. 102,104,124 — kiełki funkcji holomorficznych w otoczeniu widma; OP-24 blob f00f43cac58153bb659eef778ccb0b0735707f70 w. 1066,1069 — algebra kiełków funkcji w otoczeniu zbioru zwartego, zgodność na wspólnym otoczeniu; LA-28 blob ed91c5e9aff52d813fb42c18e7bd196aa1750c2d w. 373,581,592,1033 — snopy i kohomologia snopa przekrojów holomorficznych w kontekście transformaty Penrose'a. Wszystkie poprawne, bez zmian.
+
+Skumulowane pokrycie przesiewania: 615/782 (78,64%), pozostaje 167 pozycji katalogowych: graph_and_knot_theory 42, control_theory 7, measure_theory 23, geometric_measure_theory 7, probability_volume_i–iv 16+15+17+33, fractional_calculus 5, function_space_geometry 2. Następnie te działy, szkice, przyrosty i uzgodnienie zmian źródeł. Nadal nie jest to atomowy odbiór HEAD. Bez ponawiania matematyki, bez zmian formalnych statusów. Centralna integracja dotychczasowych korekt i standardu pozostaje otwarta.
