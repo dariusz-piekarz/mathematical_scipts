@@ -1,5 +1,15 @@
 # Lokalny onboarding Lean w WSL 2
 
+## Atlas — regresje homologii Morse’a
+
+Z katalogu `application` w WSL Ubuntu 24.04 z Pythonem 3.12.3 wykonano:
+
+```sh
+python3 -m unittest tests.test_at_dg_pairwise_18_18 -q
+```
+
+Wynik 10/10.
+
 ## Atlas — kontrola odsyłaczy TOP-18 do DG
 
 Z katalogu `application` w WSL Ubuntu 24.04 z Pythonem 3.12.3 wykonano:

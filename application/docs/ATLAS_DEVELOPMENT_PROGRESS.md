@@ -1,5 +1,18 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Atlas — regresje notacji homologii Morse’a, 13.12.2026
+
+Na bazie `ce580a147` uzgodniono dwie asercje
+`test_at_dg_pairwise_18_18.py` z AT-19, blob
+`16c7daa329e9b9d2b30f7e5c58a882565fbf319a`. W przykładzie
+płaszczyzny rzutowej sprawdzamy `HM_1(f,g)=\Z/2\Z`. W przykładzie
+okręgu sprawdzamy oba obrazy generatorów względem `\partial_1`, wraz ze
+znakami. Dotychczasowe kontrole rachunków nadal obowiązują.
+Zgłoszenie jest w [planie AT](../../docs/pl/plan_rozszerzenia_topologii_algebraicznej.md).
+Test `tests.test_at_dg_pairwise_18_18` przeszedł lokalnie 10/10.
+Stan `testing` do CI. Następny zakres to asercje względnego Hurewicza
+i singularnego trójkąta w `test_at_dg_pairwise_06_09.py`.
+
 ## Atlas — odsyłacze TOP-18 do DG-15 i DG-16, 13.12.2026
 
 Na blobie AT-18 `035e1078b7bd795dbb4dbaa97c7795a6d2f7cf0d` sprawdzono
@@ -12,7 +25,9 @@ metryki produktowej, osadzenia i retrakcji. Uzgodniono oczekiwane liczby
 w `test_topology_geometry_graph.py`. Test nadal wymaga dokładnego
 rozwiązania każdego odsyłacza do właściwego obiektu.
 Test `tests.test_topology_geometry_graph` przeszedł lokalnie 1/1.
-Stan `testing` do CI. Następny zakres to asercje tekstowe
+Zmianę opublikowano na `ce580a147`. Stan `testing` do
+[CI #49086732255](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49086732255).
+Następny zakres to asercje tekstowe
 homologii Morse’a z `test_at_dg_pairwise_18_18.py`.
 
 ## Atlas — regresje grafu po migracjach AP-07 i AP-08, 13.12.2026

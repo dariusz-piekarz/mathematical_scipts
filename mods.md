@@ -1,5 +1,12 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Atlas — regresje notacji homologii Morse’a
+
+Uaktualniono asercje tekstowe dla torsji pierwszej grupy homologii
+płaszczyzny rzutowej i różniczki okręgu. Oczekiwany iloraz i znaki
+pozostały jawne. Test różniczki sprawdza obrazy obu generatorów oraz
+nadal wykonuje dotychczasowe kontrole macierzy.
+
 ## Atlas — odsyłacze TOP-18 do DG-15 i DG-16
 
 Licznik oczekiwał po jednym i dwóch użyciach odsyłaczy do twierdzeń DG-15/16.

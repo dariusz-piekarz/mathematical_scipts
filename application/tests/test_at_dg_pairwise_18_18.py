@@ -77,7 +77,7 @@ class MorsePairAudit(unittest.TestCase):
         self.assertEqual(abs(2), 2)  # |H1| = 2
         self.assertNotEqual(2, 0)  # H2=0, since kernel of multiplication by 2 vanishes
         self.assertEqual(2 % 2, 0)  # Over F2: all differentials zero
-        self.assertRegex(self.at, r"HM_1=[^\n]*\\cong\\Z/2\\Z")
+        self.assertIn(r"$HM_1(f,g)=\Z/2\Z$", self.at)
         self.assertIn(r"\label{fig:morse-rp2-torsja}", self.at)
 
     def test_nonorientable_rp2_reeb_graph_is_interval(self):
@@ -107,7 +107,8 @@ class MorsePairAudit(unittest.TestCase):
                          matrix[0][1]*matrix[1][0], 0)
         self.assertEqual([sum(row) for row in matrix], [0, 0])
         self.assertEqual([sum(row[j] for row in matrix) for j in range(2)], [0, 0])
-        self.assertIn(r"\partial p_1=q_1-q_2", self.at)
+        self.assertIn(r"$\partial_1 p_1=q_1-q_2$", self.at)
+        self.assertIn(r"$\partial_1 p_2=q_2-q_1$", self.at)
         self.assertIn(r"\label{prz:morse-okrag-znaki-22}", self.dg)
 
     def test_strong_morse_inequalities_qranks(self):
