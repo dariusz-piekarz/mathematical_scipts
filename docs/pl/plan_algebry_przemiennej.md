@@ -391,3 +391,7 @@ AP-11 — [sceptyczny odbiór +1, partia 05](../../audits/commutative_algebra/20
 AP-11 — [kandydat aktywacyjny, partia 06](../../audits/commutative_algebra/2026-12-13-AP-11-activation-06.md): baza e66b259, odebrany blob ea461bc46df2ee3918db1955a1c3111c77b18405, bez zmian matematyki. AP 11/11 master i katalog, manifest dopisany według kontraktu, cztery rejestry bez awansu formalnego, test liczby rozdziałów 11. Następnie rzeczywisty CI/PDF, resolver, formalizacja i scalenie po wymaganych bramkach. Bez ponawiania 2+1.
 
 AP-11 — [formalny odbiór lokalny, partia 07](../../audits/commutative_algebra/2026-12-13-AP-11-formal-local-acceptance-07.md): 13/13 R3/S3, 8/8 dowodów 2+1, CI 49144244976 PASS (3730/3730 i 9/9), PDF 99 stron, wizualnie 93–99 PASS, resolver 49143818417 PASS; formalne E3/DG-01/R/CI/PDF AP-11. Bez ponawiania matematyki, globalne S otwarte. Scalenie po wymaganych aktualnych bramkach PR #39; następnie AP-12.
+
+### AP-12 — nieaktywny szkic, przydział AP-owner
+
+Wyłącznie `drafts/pl/commutative_algebra/12-eliminacja-nasycenie-i-syzygie.tex` na `ap-12-inactive-draft-2026-12-13`, baza 82ab757063140911a445c9f2aa823bd2c9193356. [Partia 01](../../audits/commutative_algebra/2026-12-13-AP-12-inventory-draft-01.md); 5 sekcji, 5 dowodów (2 z DA-19, 3 nowe), bez nowych przykładów. Bez zmian aktywnych źródeł i PR #39; R3/S3, stabilizacja nowej teorii i uzgodnienie DA otwarte.
