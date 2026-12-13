@@ -8,6 +8,11 @@ przyciskiem czytnika, gdy przycisk jest dostępny. Zachowano wymóg dwóch
 podglądów, załadowania obrazów i istniejące kontrole wykresów. Sprawdzenie
 w rzeczywistej przeglądarce wykonuje zadanie `reader-ui`.
 
+Na `7d4469eab` ten wariant przeszedł. Późniejszy commit `bc53488a3`
+otwiera pełne źródło bezpośrednio, dzięki czemu oczekiwanie na rysunki
+i wykresy działa bez sprawdzania dostępności przycisku. Ten wariant
+również przeszedł `reader-ui`.
+
 ## Atlas — rozliczenie CI na kandydacie L1.3
 
 Dopisano wynik pomiaru katalogu Lean z kanonicznego indeksu oraz porównanie

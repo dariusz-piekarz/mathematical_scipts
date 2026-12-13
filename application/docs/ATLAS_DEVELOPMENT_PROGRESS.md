@@ -13,9 +13,27 @@ To wyjaśnia asercję `AM2-29 static figures` w
 Test rozwija rzeczywisty przycisk pełnego tekstu, gdy jest widoczny, i czeka,
 aż zniknie po zakończeniu pobierania. Nadal sprawdza dokładnie dwa podglądy,
 załadowanie obu obrazów i dotychczasowe wykresy interaktywne. Blob
-testu: `5ed0ca418b9b6ae511f2f4e60e71f73bc6c3d46a`. Stan `testing`
-do rzeczywistego przebiegu czytnika. Odrębny odbiór 82 figur TikZ przez AM2
+testu: `5ed0ca418b9b6ae511f2f4e60e71f73bc6c3d46a`. Odrębny odbiór 82 figur TikZ przez AM2
 jest [zapisany w planie skryptu](../../docs/pl/plan_analizy_matematycznej_ii.md).
+
+13.12.2026: `reader-ui` przeszedł na `7d4469eab69dd9cfb54d5e4e2ce1f57700c3edef`.
+Zmiana równoległa `bc53488a311fae1bdab42b4238c0e5e5c8b38d99` otwiera pełny
+rozdział bezpośrednio i czeka na dokładnie dwa podglądy oraz dwa wykresy.
+Na tej wersji `reader-ui` także przeszedł. W obu logach występuje
+`AM2-29 indexed reader: Lebesgue prisms OK`.
+[Pierwszy przebieg czytnika](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49037366425/job/150835407623)
+· [Przebieg aktualnej wersji](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49037714406/job/150838195280)
+
+Blob aktualnego testu to `55af5a27b8b250090123a354e38f34a7922c2450`.
+Na `2a8a9ad6b` jest zgodny z `bc53488a3`, podobnie jak renderer, kod
+otwarcia rozdziału, API i źródło AM2-29. Pełne workflow obu kandydatów
+pozostają niezaliczone. Linux i Windows zgłosiły na każdym kandydacie
+te same 29 niepowodzeń na 1534 testy. Zestaw obejmuje 27 asercji AT/DG
+i 2 asercje grafu odsyłaczy algebry
+(`test_real_alg_aa_section_and_object_graph`,
+`test_canonical_qualified_algebra_reading_edges`). Odbiór czytnika AM2-29
+zakończony. Uzgodnienie pozostałych regresji pełnego Atlasu pozostaje
+w zakresie centralnego odbioru z właścicielami AT/DG i algebry.
 
 ## Lean L1.3/L1.4 — odczyt regresji Atlasu i raportów katalogu, 12.12.2026
 

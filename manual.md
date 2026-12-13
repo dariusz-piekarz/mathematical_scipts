@@ -10,8 +10,10 @@ uruchom:
 python -m scripts.check_reader_ui --figures
 ```
 
-Wariant z figurami wymaga również pdfLaTeX i Poppler. Polecenie jest ścieżką
-odtworzenia używaną przez GitHub Actions. Wynik zmienionego testu jest w dzienniku.
+Wariant z figurami wymaga również pdfLaTeX i Poppler. Polecenie wykonano
+w GitHub Actions na `7d4469eab` i `bc53488a3`. Oba zadania `reader-ui`
+przeszły i wypisały `AM2-29 indexed reader: Lebesgue prisms OK`.
+[Wynik aktualnej wersji](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49037714406/job/150838195280)
 
 ## Atlas — odtworzenie kontroli katalogu Lean
 
