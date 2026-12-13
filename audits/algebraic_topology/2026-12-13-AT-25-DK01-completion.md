@@ -20,3 +20,5 @@ Pokrycie po zapisanym odczycie: 2510/2510 wierszy, 13/13 sekcji, 10/10 środowis
 - CI, PDF, wykonawcze walidatory, pełny resolver, archiwa i integracja otwarte. Historyczne E3/DG-01 zachowane. Nie nadano nowych formalnych statusów.
 
 Punkt wznowienia: uzgodnić rejestry, bazę i PR #40/#38, ujednolicić testy regresji, przekazać przypięty kandydat do odbioru centralnego; nie powtarzać matematyki.
+
+Uzupełnienie: po nieudanej próbie dużego zapisu zbiorczego utworzono oddzielnie cztery bloby i atomowo uzgodniono rejestry w commicie `8181ba673df5e8c1d9781c9515f1e046df33eaca`. Lokalny DK-01 zapisany, historyczne E3/DG-01 zachowane. CI/PDF i pozostałe bramki niezaliczone formalnie. Następnie uzgodnienie kandydata z aktualną bazą i PR #38/#40, aktualizacja regresji bez osłabienia asercji i przekazanie do odbioru centralnego; bez ponawiania matematyki.
