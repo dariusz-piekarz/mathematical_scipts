@@ -1,5 +1,33 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.5.8 — gotowe żądania do próby modelu, 13.12.2026
+
+Po weryfikacji magazynu (`b848e0f1e`) przygotowano pięć żądań
+`/v1/responses` przez `lean_local_inference_protocol.prepare_body`
+(blob `483a85dc9863ccdb7bf9b21b0d8c6da1cfd2e736`). Pierwsze oczekuje
+odpowiedzi tekstowej `ATLAS_READY`, cztery kolejne proszą o wyrażenie
+Lean typu `Prop` odpowiadające kolejno twierdzeniom z przygotowanego pakietu
+LST. Porównano obecne bloby LST-01 i LST-02 oraz SHA-256 fragmentów z pakietem.
+Każde żądanie zawiera jeden fragment lub tekst testowy. Profil określa
+limit 4096 bajtów i 512 tokenów odpowiedzi. Wynik serializacji wyłącza
+narzędzia, strumieniowanie, historię odpowiedzi i równoległe narzędzia.
+
+W `$env:TEMP\atlas-lean-pilot-weights\qwen-pilot-responses-requests`
+zapisano pięć plików (205, 659, 884, 857 i 810 bajtów). `request-index.json`
+wiąże je z profilem, etykietami i skrótami wejść. Indeks ma 2562 bajty i
+SHA-256 `a24344d6ed185ec47befd82fdfa2ec468e43eb51bc91b829939215c2e641aa27`.
+Odmowy przy zmienionym skrócie profilu, zmienionym skrócie wejścia oraz
+przekroczeniu limitu całego JSON potwierdzono na faktycznym kodeku.
+W katalogu `application` `python -B -m unittest tests.test_lean_local_inference_protocol -q`
+w Pythonie Windows 3.14.8 zaliczył 7/7 testów. Status to `prepared_only`,
+`model_called=false`, `execution_allowed=false`.
+
+Otwarty punkt odbioru to zaufana usługa uruchamiająca z magazynem tylko do
+odczytu i kontrolą ruchu wychodzącego. Po jej odrębnym odbiorze właściwa
+próba zaczyna się od `00-text.json`, następnie obejmuje cztery tezy i pomiar
+zasobów. Odpowiedzi wymagają sprawdzenia w Lean/Mathlib i odrębnej recenzji
+zgodności z LaTeX.
+
 ## Lean L1.5.8 — przygotowanie magazynu Qwen, 13.12.2026
 
 Na bazie `5fcc88e4557fb361185df0705685b3daf1dc5711` zestawiono lokalny
