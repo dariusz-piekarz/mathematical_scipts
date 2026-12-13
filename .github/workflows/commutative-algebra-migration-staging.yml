@@ -1,0 +1,76 @@
+# Isolated AP-13 technical acceptance; never merge this wrapper.
+name: AP-13 and ALG technical acceptance
+on:
+  push:
+    branches:
+      - ap-13-technical-acceptance-2026-12-13
+    paths:
+      - '.github/ci-requests/aa-tg-validation.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  algebra:
+    uses: ./.github/workflows/aa-tg-validation.yml
+  ap-alg-migration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e7dfb9dac05033be180bc6d9059f24e8bc63f55d
+      - name: Require pinned candidate
+        run: test "$(git rev-parse HEAD)" = "e7dfb9dac05033be180bc6d9059f24e8bc63f55d"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r application/requirements.txt httpx
+      - run: python -m unittest discover -s application/tests -p 'test_ap_migration.py' -v
+      - name: Verify exact ALG reading graph
+        working-directory: application
+        run: python -m unittest tests.test_algebraic_geometry_graph -v
+      - name: Validate affected manifests
+        run: |
+          for book in AP ALG-II ALG-III; do
+            python3 tools/generate_measure_manifests.py --book "$book" --check || exit 1
+          done
+  compile-alg:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        book: [algebraic_geometry_volume_ii, algebraic_geometry_volume_iii]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e7dfb9dac05033be180bc6d9059f24e8bc63f55d
+      - name: Require pinned candidate
+        run: test "$(git rev-parse HEAD)" = "e7dfb9dac05033be180bc6d9059f24e8bc63f55d"
+      - name: Compile canonical affected volume
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: ${{ matrix.book }}.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Verify PDF and final log
+        env:
+          BOOK: ${{ matrix.book }}
+        run: |
+          python3 - <<'PY'
+          import os,re
+          from pathlib import Path
+          p=Path("books/pl")/os.environ["BOOK"]
+          pdf=p.with_suffix(".pdf")
+          assert pdf.is_file() and pdf.stat().st_size>10000, pdf
+          s=p.with_suffix(".log").read_text(encoding="utf-8",errors="replace")
+          for pat in (r'LaTeX Warning: Reference .* undefined',r'LaTeX Warning: Citation .* undefined',r'There were undefined references',r'Rerun to get cross-references right',r'Label\(s\) may have changed',r'(?m)^! '):
+              assert not re.search(pat,s),(p,pat)
+          print("e7dfb9dac05033be180bc6d9059f24e8bc63f55d",p,pdf.stat().st_size,"PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ap13-alg-${{ matrix.book }}
+          path: |
+            books/pl/${{ matrix.book }}.pdf
+            books/pl/${{ matrix.book }}.log
+          if-no-files-found: warn
