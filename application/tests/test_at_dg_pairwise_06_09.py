@@ -86,8 +86,9 @@ class HurewiczComparisonAudit(unittest.TestCase):
     def test_singular_triangle_gives_correct_hurewicz_h1_signs(self):
         s = theorem_block(self.source["AT06"], "thm:hurewicz-h1")
         self.assertIn("t_1/2+t_2", s)
-        self.assertIn(r"\partial T_{\alpha,\beta}", s)
-        self.assertIn(r"\beta-(\alpha*\beta)+\alpha", s)
+        self.assertRegex(
+            s, r"\\partial_2 T_\{\\alpha,\\beta\}\s*=\\beta-\(\\alpha\*\\beta\)\+\\alpha"
+        )
         self.assertIn("naturalność", s)
         # Affine interpolation at the three vertices gives 0, 1/2, 1.
         vertices = ((1,0,0), (0,1,0), (0,0,1))
@@ -96,13 +97,20 @@ class HurewiczComparisonAudit(unittest.TestCase):
     def test_relative_hurewicz_does_not_apply_five_lemma_to_pi2(self):
         s = theorem_block(self.source["AT06"], "thm:hurewicz-wzgledny")
         self.assertIn(r"\pi_1(X,x_0)=0", s)
-        self.assertIn(r"\pi_2(Z,A)\cong", s)
-        self.assertIn(r"\pi_2(X,A)\cong", s)
-        self.assertIn(r"\operatorname{im}", s)
-        self.assertIn("pi_2" if False else "stopniu $2$", s)
+        self.assertIn(r"$i\geq3$ stosujemy lemat pięciu", s)
+        _, _, degree_two = s.partition(r"W stopniu $2$")
+        degree_two = degree_two.partition(r"W stopniu $1$")[0]
+        self.assertIn(r"\pi_1(A,x_0)=0", degree_two)
+        for space in ("Z", "X"):
+            self.assertRegex(
+                degree_two,
+                rf"\\pi_2\({space},A,x_0\)\\cong\s+"
+                rf"\\pi_2\({space},x_0\)/\\operatorname\{{im\}}"
+                rf"\\bigl\(\\pi_2\(A,x_0\)\\to\\pi_2\({space},x_0\)\\bigr\)",
+            )
+        self.assertNotIn("lemat pięciu", degree_two)
         self.assertIn("wyróżnioną", s)
         self.assertIn("grup", s)
-        self.assertIn("lemat pięciu", s)
 
     def test_preserve_two_distinct_klein_and_syzygy_examples(self):
         at, dg = labels(self.source["AT06"]), labels(self.source["DG09"])

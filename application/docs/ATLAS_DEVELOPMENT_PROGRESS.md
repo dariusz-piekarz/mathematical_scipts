@@ -1,5 +1,16 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Atlas — regresje względnego Hurewicza i brzegu trójkąta, 13.12.2026
+
+Na bazie `e7e9c8594` uzgodniono asercje z AT-06 (blob
+`39c91f05c6c841b0e85e7709ea35c574ad8b629c`). Test brzegu wiąże
+`\partial_2` z pełną równością i jej znakami. Test względnego
+twierdzenia sprawdza hipotezę o `\pi_1(A,x_0)`, oba pełne ilorazy
+w stopniu 2 i rozróżnienie względem użycia lematu pięciu w stopniach
+co najmniej 3. Testy rozdziałów AT-06/DG-09 (blob DG-09
+`d040695ee872d6c7cae097950004cfa3ca1bff59`) przeszły lokalnie 8/8.
+Odbiór aplikacyjny w CI pozostaje otwarty.
+
 ## Atlas — regresje notacji homologii Morse’a, 13.12.2026
 
 Na bazie `ce580a147` uzgodniono dwie asercje

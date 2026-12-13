@@ -1,5 +1,15 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Atlas — regresje względnego Hurewicza i brzegu trójkąta
+
+Wzorce AT-06 używały brzegu bez stopnia i względnych grup homotopii bez
+punktu bazowego. Asercja brzegu sprawdza całą równość z `\partial_2`.
+Wzorce stopnia 2 sprawdzają oba ilorazy grup w bazie `x_0` i hipotezę
+o grupie `\pi_1(A,x_0)` w tym samym fragmencie dowodu. Test umieszcza
+lemat pięciu w odpowiednim fragmencie porównania homotopii w wyższych
+stopniach. Asercje tekstowe są czułe na zmiany zapisu dowodu. Sprawdzono
+osiem testów pary AT-06/DG-09.
+
 ## Atlas — regresje notacji homologii Morse’a
 
 Uaktualniono asercje tekstowe dla torsji pierwszej grupy homologii
