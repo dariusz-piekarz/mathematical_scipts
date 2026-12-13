@@ -1,0 +1,17 @@
+# RTPC-18 — sekcja 5: twierdzenie o funkcji odwrotnej (13.12.2026)
+
+Kontynuacja przydziału partii 5, wyłącznie sekcja 5. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DG-01, DK-01, E3, CI, standard terminologiczny, plan globalny, inwentaryzacja i trzy rejestry odczytane. Lokalny plan RTPC nadal nieodnaleziony; punkt wznowienia w raporcie.
+
+Wejście RTPC-18 28d3d7db774bb26661d5ef3174fb06192043d73f; wyjście 67a82fa7a1cf64df91e90a63499627450868a9a2, commity 4720e5104e7742e484dd24cc794c90196735e939 i e2c355d7cce16b7f6cc033ae7c2c3af736865395. AM2-21 38c7b24dd3b7413e9695e5b2d7e5f8d6095b93e4 — zgodność z M verified, E3 oraz CI/PDF/S PASS w rejestrach. RTPC-17 72208e8feab3dc4efc91b63307376c4ea37b93b6 — źródłowo potwierdzony cel ma2:thm:mean-value-inequality i reguły rachunku.
+
+## Pochodzenie, odczyt naprawczy i zakres
+
+- thm:inverse15 ← ma2:def:local-diffeomorphism, ma2:thm:inverse-function, ma2:prop:inverse-local-estimates: pełny dowód RTPC zachowany jako właściciel, rozpisany w czterech krokach i rozszerzony o ilościowe wyniki AM2. Jawna definicja dyfeomorfizmu i lokalnego dyfeomorfizmu, typy A i jego odwrotności, przypadek E=F={0}, dobór q i r bez dzielenia przez zero; dla każdego r spełniającego hipotezy działa argument na całej kuli. S:U→E, DS, wypukłość kuli, nierówność o wartości średniej, oba kierunki nierówności trójkąta; różnowartościowość na kuli domkniętej. T_y, niepustość/zupełność kuli, pełny argument kontrakcji z typami i indeksami; punkt stały we wnętrzu dla y∈V_r. Otwartość obrazu z lokalnych kul, bez założenia wyniku dowodzonego. Oszacowanie Lipschitza odwrotności, odwracalność Df(x) z szeregu Neumanna, norma odwrotności, reszta rho i kontrola o(||k||), ciągłość Dg z lokalnego wyniku o odwracaniu. Odsyłacz do AM2-21 jest porównaniem tematycznym po dowodzie, nie jego przesłanką. R3/S3: uzupełnienia w pierwszym odczycie, czysta stabilizacja otwarta.
+- cor:inverse-ck15 ← ma2:thm:inverse-function: jawne m, U,V, faktoryzacja Dg przez GL(E), typy i ograniczoność obu liniowych odwzorowań składania, indukcja C^j → C^(j+1) i przypadek C^∞. Wykorzystano gładkość odwracania z sekcji 4. R3/S3: uzupełnienia, czysta stabilizacja otwarta.
+- ex:inverse-hilbert15 ← ma2:ex:inverse-hilbert: przejęto pełniejszy rachunek z AM2 z zachowaniem etykiety RTPC i przypadku v=0. Rozwinięcie przyrostu, oszacowanie reszty, D²f i wyższe pochodne, normowa kontrola I-Df(x), r=1/(4||v||), q=1/2, iniektywność na kuli domkniętej, obraz zawierający kulę o promieniu r/2, gładkość i stała Lipschitza ≤2. Kontrprzykład globalnej różnowartościowości zachowany. R3/S3: uzupełnienia, dalszy odbiór 1+1 otwarty. Nie dodano nowych przykładów.
+
+Zachowano wszystkie 28 etykiet w tej samej kolejności, 18 proof i poprawne środowiska; sekcje 1–4 oraz 6–7 identyczne tekstowo z wejściem. AM2 bez zmian; jego wcześniejszych audytów nie ponawiano. Nie wprowadzano dodatkowych twierdzeń o pochodnych odwrotności i przykładów z AM2-21 poza uzgodnionym zakresem. Sprawdzono lokalne deklaracje odsyłaczy i źródłowo cel oszacowań AM2; produkcyjny resolver, CLI, CI/PDF niewykonane. Statusy formalne RTPC nieawansowane.
+
+Pierwszy odczyt sekcji 5: 2/2 oznaczonych jednostek teorii, 1/1 przykład i wprowadzenie definicji. Łącznie 21/27 oznaczonych jednostek RTPC-18 po pierwszym przeglądzie. Nie jest to pełne 2+1/1+1.
+
+Następnie sekcja 6: twierdzenie o funkcji uwikłanej, regularność wyższa, przykład operatorowy; przejęcie odpowiedniego materiału AM2-22, bez powtarzania odebranej matematyki.
