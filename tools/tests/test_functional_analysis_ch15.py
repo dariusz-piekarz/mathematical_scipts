@@ -54,12 +54,13 @@ class Chapter15RegressionTests(unittest.TestCase):
         for fragment in (
             "D^2f(x+\\alpha sh+\\beta tk)[k,h]",
             "\\frac{\\gamma^{(m)}(0)}{m!}",
-            "d(x_p,x_n)\\le q^n d(x_1,x_0)/(1-q)",
+            "d(a_p,a_n)\\le\\sum_{j=n}^{p-1}d(a_{j+1},a_j)",
+            "\\le\\frac{q^n}{1-q}d(a_1,a_0)",
             "(A^{-1}Df(g(y)))^{-1}A^{-1}",
             "U_0\\times V_0\\subseteq\\mathcal U",
             "R^{n-m}/(n-m)!",
             "e^{(m+1)\\|A\\|}",
-            "P_{m+1}(A)[H,\\cdot]",
+            "P_{m+1}(A)[U,\\cdot]",
         ):
             self.assertIn(fragment, source)
 
