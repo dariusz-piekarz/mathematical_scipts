@@ -1,5 +1,24 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — istnienie bazy Hamela, 13.12.2026
+
+Na bazie `35e42f5b9` przygotowano `LA01_HamelBasisExistence.lean` (blob
+`2c8c7b83c71cc561e5716eb0da2cd0947fc7f06f`) i wpis manifestu (blob
+`afb9e60a292a6585f746d481e13e8d731c3e3902`) dla
+`thm:lin-istnienie-bazy-zorn` z LA-01 (wiersz 1403, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`). R3 w odczycie własnym
+zgodne. Rozszerzenie zachowuje cały zbiór niezależny, a zastosowanie
+do zbioru pustego daje istnienie bazy także w przestrzeni zerowej.
+W Mathlib dowód klasyczny korzysta z lematu Zorna. S3 w odczycie
+własnym zgodne. `S : Set V` jest niezależny nad `K`, a baza ma typ
+`Module.Basis I K V`. Jej wektory tworzą `Set.range basis`.
+Stan `needs_review`.
+Sprawdzono odsyłacz do `LST-26::thm:choice-zorn` w skrypcie
+(blob źródła `a67f45006dcf0a40cdb5d8b7b6f7b7d2947fa4d2`).
+Test manifestu przeszedł 19/19, a parser Atlasu dopasował wszystkie
+29 etykiet. Stan `testing` do rzeczywistej kompilacji Lean w CI.
+Kolejny fragment obejmuje `thm:lin-baza-z-generatorow-zorn`.
+
 ## Lean L1.3 — pakiet recenzji 28 mapowań, 13.12.2026
 
 Kandydat `2eda97a9271134aa728450a30fe94cbfdff15404` zawiera 28 mapowań.

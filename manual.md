@@ -1,5 +1,20 @@
 # Lokalny onboarding Lean w WSL 2
 
+## LA-01 — istnienie bazy Hamela
+
+W WSL Ubuntu 24.04 z katalogu `application` uruchomiono:
+
+```sh
+python3 -m unittest tests.test_lean_ci_audit -q
+```
+
+Wynik testów 19/19.
+
+Kompilację i kontrolę aksjomatów wykonuje workflow
+`.github/workflows/lean-formalization.yml` na przypiętej wersji
+Lean 4.26.0 i Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`.
+Stan odbioru opublikowanego kandydata jest w dzienniku Atlasu.
+
 ## LA-01 — kryteria bycia bazą
 
 Z katalogu `application` w WSL Ubuntu 24.04 wykonano:

@@ -1,5 +1,15 @@
 # Lean Formalization — plan wdrożenia do Atlasu matematycznego
 
+## Istnienie bazy Hamela i rozszerzanie zbioru niezależnego
+
+Przydział tej partii obejmuje formalizację istniejącego twierdzenia
+`thm:lin-istnienie-bazy-zorn` z LA-01 (wiersz 1403, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`) w `LA01_HamelBasisExistence.lean`
+i jeden wpis manifestu. Stan `needs_review`. Recenzja obejmuje
+założenie niezależności dowolnego zbioru `S`, zawieranie
+`S ⊆ Set.range basis` i istnienie bazy otrzymane dla pustego `S`.
+Dowód korzysta z klasycznego rozszerzenia bazy w Mathlib.
+
 ## Kryteria bycia bazą w pilotażu L1.3
 
 Przydział tej partii obejmuje formalizację istniejącego wniosku

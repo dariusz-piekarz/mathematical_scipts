@@ -1,5 +1,15 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Lean — istnienie bazy Hamela
+
+Powiązano `thm:lin-istnienie-bazy-zorn` z deklaracją
+`la01_hamel_basis_exists_and_extends`. `Basis.extend` daje bazę
+indeksowaną przez rozszerzony zbiór niezależny. Równość obrazu bazy
+z tym zbiorem pozwala przenieść zawieranie początkowych wektorów.
+Wybór początkowego zbioru pustego daje wniosek o istnieniu bazy.
+Test manifestu obejmuje etykietę i deklarację, a wpis ma stan
+`needs_review`.
+
 ## Lean — kryteria bycia bazą
 
 Powiązano `cor:lin-baza-kryteria` z deklaracją `la01_finite_basis_criteria`.
