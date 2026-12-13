@@ -1,5 +1,25 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — jednoznaczność współrzędnych, 13.12.2026
+
+Na bazie `cff5d4812` dodano `LA01_FiniteBasisCoordinates.lean` (blob
+`ca25623286f88c5ec49427ad3709a50ce5846ce8`) i wpis manifestu (blob
+`50b32b9611509cbcb8b74c386bafbb218e97f433`) dla
+`thm:lin-wspolrzedne` z LA-01 (wiersz 1224, blob
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`). R3 i S3 w odczycie własnym
+zgodne. `Module.Basis (Fin n) K V` dostarcza bazę o określonej liczności
+w tej samej przestrzeni. Dla dowolnego `v : V` suma wektorów z wyliczonymi
+współczynnikami daje `v`, a każda rodzina współczynników o tej samej
+sumie jest równa wyliczonej rodzinie. `LinearEquiv` obejmuje bijekcję
+i zachowanie obu działań. Uwzględniono także `Fin 0`. Stan `needs_review`.
+Kontrola manifestu przeszła 19/19. Produkcyjny parser Atlasu przypisał
+etykietę do jednego twierdzenia w LA-01.
+Lean 4.26.0 i Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`
+skompilowały deklarację w WSL. Wydruk aksjomatów obejmuje
+`propext`, `Classical.choice` i `Quot.sound`. Następny punkt to
+`thm:lin-wspolrzedne-hamela`, czyli współrzędne o skończonym nośniku
+dla dowolnego zbioru indeksów.
+
 ## Lean L1.3 — jednakowa liczba elementów baz skończonych, 13.12.2026
 
 Na bazie `10c82776f` dodano `LA01_FiniteBases.lean` (blob
@@ -15,9 +35,11 @@ struktur baz i skończonych rodzin z definicją w LA-01.
 Istniejąca kontrola manifestu `tests.test_lean_ci_audit` przeszła 19/19
 po dopisaniu pary identyfikator–etykieta do oczekiwanego zestawu.
 Parser Atlasu dopasował dokładnie jeden `wniosek` pod wskazaną etykietą.
+Po dołączeniu niezależnego commitu RTPC opublikowano `cff5d4812`
+ze zgodnymi wejściami formalizacji.
 Lean 4.26.0 i Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`
 skompilowały deklarację w WSL. Wydruk aksjomatów zawiera wyłącznie
-`propext`, `Classical.choice`, `Quot.sound`. Odbiory zdalnego CI
+`propext`, `Classical.choice`, `Quot.sound`. Odbiory [zdalnego CI #49088645527](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49088645527)
 i niezależnej recenzji są otwarte. Następny punkt to
 `thm:lin-wspolrzedne`, istnienie i jednoznaczność współczynników
 oraz liniowy izomorfizm współrzędnych.

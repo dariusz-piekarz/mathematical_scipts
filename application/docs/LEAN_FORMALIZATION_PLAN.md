@@ -1,5 +1,16 @@
 # Lean Formalization — plan wdrożenia do Atlasu matematycznego
 
+## Jednoznaczność współrzędnych w pilotażu L1.3
+
+Przydział tej partii obejmuje formalizację istniejącego twierdzenia
+`thm:lin-wspolrzedne` z LA-01 (wiersz 1224, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`) w `LA01_FiniteBasisCoordinates.lean`
+i jeden wpis manifestu. Stan `needs_review`. Recenzja powinna porównać
+`Fin n → K` z `K^n`, w tym dla `n = 0`, i wszystkie trzy wnioski:
+istnienie współczynników, ich jednoznaczność oraz liniowość i bijektywność
+odwzorowania współrzędnych. Niezależną hipotezę o wymiarze zastępuje
+istnienie podanej bazy indeksowanej przez `Fin n`, które już wyznacza wymiar.
+
 ## Jednakowa liczba elementów baz skończonych w pilotażu L1.3
 
 Przydział tej partii obejmuje formalizację istniejącego wniosku

@@ -1,5 +1,16 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Lean — jednoznaczność współrzędnych w skończonej bazie
+
+Powiązano twierdzenie `thm:lin-wspolrzedne` z deklaracją
+`la01_finite_basis_coordinates`. Dowód używa `Module.Basis.equivFun`
+jako izomorfizmu liniowego. Reguła odwrotna oblicza sumę wektorów
+bazowych ze współczynnikami. Zastosowanie izomorfizmu do równości
+tego wektora z wektorem wejściowym daje jednoznaczność także
+w wymiarze zero. Wpis manifestu ma stan
+`needs_review`. Istniejąca kontrola manifestu wymaga dokładnej etykiety
+i deklaracji.
+
 ## Lean — jednakowa liczba elementów baz skończonych
 
 Powiązano istniejący wniosek LA-01 `cor:lin-bazy-rowna-liczba` z deklaracją

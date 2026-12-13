@@ -150,6 +150,7 @@ class LeanSourcePinTests(unittest.TestCase):
                 "la01-finite-character": "prop:lin-skonczony-charakter",
                 "la01-extract-basis": "lem:lin-usuwanie-generatorow",
                 "la01-finite-bases-same-length": "cor:lin-bazy-rowna-liczba",
+                "la01-finite-basis-coordinates": "thm:lin-wspolrzedne",
             },
         )
         canonical = "chapters/pl/linear_algebra/01-przestrzenie-wektorowe.tex"
