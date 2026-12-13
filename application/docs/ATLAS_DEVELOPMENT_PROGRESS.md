@@ -1,5 +1,34 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — pakiet recenzji 28 mapowań, 13.12.2026
+
+Pakiet zawiera 28 mapowań.
+Porównania wejść na kolejnych kandydatach potwierdziły zgodność
+wcześniejszych wpisów, deklaracji Lean, trzech źródeł TeX, przypiętych
+wersji narzędzi i workflow audytu Lean. Pięć wpisów ma wcześniejsze
+`approved`, 23 ma `needs_review` (4 w LST-02 i 19 w LA-01).
+Do [pakietu 26 mapowań](#lean-l13--uzupełnienie-pakietu-recenzji-do-26-mapowań-13122026)
+dochodzą dwa wyniki z LA-01.
+
+| Etykieta i wiersz | Plik Lean i blob Git | Zakres recenzji |
+|---|---|---|
+| `thm:lin-skonczona-wymiarowosc`, 1078 | `LA01_FiniteDimensional.lean`, `ce532d25adae49bb345d46fca5307a1ca0f0df91` | Trzy równoważne warunki, wspólne ograniczenie liczności rodziny niezależnej oraz rodzina pusta. |
+| `cor:lin-baza-kryteria`, 1045 | `LA01_FiniteBasisCriteria.lean`, `2241971de827010d00685fb7f138f88f0daa290e` | Dwa ograniczenia liczności oraz dwa wystarczające warunki bycia bazą przy liczności równej wymiarowi, także dla wymiaru zero. |
+
+Źródło LA-01 ma blob `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`,
+a manifest `e23a65be3c24011263b8dd553ff5721cc953d139`. Produkcyjny parser
+potwierdził 28 powiązań oraz skróty pięciu zatwierdzonych źródeł.
+Testy manifestu przeszły 19/19.
+[Audyt #49119185595](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49119185595)
+zaliczył kompilację i aksjomaty twierdzenia o skończonej wymiarowości.
+[Audyt #49120534071](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49120534071)
+na `e158e86f9` wykrył brak jawnego przeniesienia równości `span = ⊤`
+na wymiary w dowodzie drugiego kryterium bazy. Poprawiona deklaracja
+używa tej równości przez `congrArg` i `finrank_top`.
+[Testy aplikacji w Linuksie #151100661938](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49120534085/job/151100661938)
+wykonały 1535 testów (14 pominięć) i odtworzyły te same 24 niepowodzenia
+co kandydat z 27 mapowaniami.
+
 ## Lean L1.3 — kryteria bycia bazą, 13.12.2026
 
 Na bazie `0a6d52260` przygotowano `LA01_FiniteBasisCriteria.lean` (blob
@@ -15,8 +44,10 @@ Wybrano lematy obejmujące wymiar zero. S3 w odczycie własnym zgodne.
 określa indeksy rodziny rozpinającej, a `Fin n` określa indeksy
 rodziny poddanej kryterium bazy. Stan `needs_review`.
 Kontrola manifestu przeszła 19/19, a parser Atlasu dopasował wszystkie
-28 etykiet. Uruchomiono rzeczywistą kompilację lokalną i przygotowano
-kandydat do zdalnego audytu. Stan `testing` do rzeczywistej kompilacji.
+28 etykiet. Lokalna kompilacja przekroczyła limit 540 s. Na podstawie
+logu pierwszego zdalnego audytu poprawiono przejście od wymiaru
+rozpiętości generatorów do wymiaru całej przestrzeni. Stan `testing`
+do zdalnej kompilacji poprawionego dowodu.
 
 ## Lean L1.3 — kryteria skończonej wymiarowości, 13.12.2026
 

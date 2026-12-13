@@ -32,6 +32,10 @@ target = "/mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/applicatio
 os.execve("/usr/bin/timeout", ["timeout", "540", "/home/dariusz/.elan/bin/lean", target], environment)
 ```
 
+Lokalna kompilacja przekroczyła limit 540 s. Pierwszy zdalny audyt
+wykrył brak jawnego przejścia od wymiaru rozpiętości do wymiaru
+przestrzeni. Stan odbioru poprawionej wersji jest w dzienniku Atlasu.
+
 ## LA-01 — kryteria skończonej wymiarowości
 
 Wykonano w WSL Ubuntu 24.04 z Pythonem 3.12.3, Lean 4.26.0 i Mathlib
