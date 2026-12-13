@@ -1,5 +1,28 @@
 # Lean Formalization — plan wdrożenia do Atlasu matematycznego
 
+## Kryteria bycia bazą w pilotażu L1.3
+
+Przydział tej partii obejmuje formalizację istniejącego wniosku
+`cor:lin-baza-kryteria` z LA-01 (wiersz 1045, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`) w `LA01_FiniteBasisCriteria.lean`
+i jeden wpis manifestu. Stan `needs_review`. Recenzja obejmuje
+górne ograniczenie liczności rodziny niezależnej, dolne ograniczenie
+liczności skończonej rodziny rozpinającej oraz osobno oba warunki
+rozpoznania bazy o liczności równej wymiarowi. Sprawdzić również
+przypadek `finrank K V = 0`.
+
+## Kryteria skończonej wymiarowości w pilotażu L1.3
+
+Przydział tej partii obejmuje formalizację istniejącego twierdzenia
+`thm:lin-skonczona-wymiarowosc` z LA-01 (wiersz 1078, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`) w `LA01_FiniteDimensional.lean`
+i jeden wpis manifestu. Stan `needs_review`. Recenzja obejmuje
+równoważność istnienia skończonej bazy, istnienia skończonej rodziny
+rozpinającej i istnienia wspólnego ograniczenia liczności każdej
+rodziny liniowo niezależnej. W Lean ostatni warunek wyraża iniekcja
+indeksów do `Fin n` dla jednego `n`, a przypadek przestrzeni zerowej
+dopuszcza `n = 0`. Sprawdzić również przeniesienie indeksów przez `ULift`.
+
 ## Wymiar podprzestrzeni w pilotażu L1.3
 
 Przydział tej partii obejmuje formalizację istniejącego twierdzenia

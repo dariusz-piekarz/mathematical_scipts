@@ -1,5 +1,27 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Lean — kryteria bycia bazą
+
+Powiązano `cor:lin-baza-kryteria` z deklaracją `la01_finite_basis_criteria`.
+Dowód używa ograniczenia liczności rodzin niezależnych i oszacowania
+wymiaru rozpiętości skończonej rodziny. Dla rodziny o liczności `finrank K V`
+odrębne lematy Mathlib dają rozpinanie z niezależności i niezależność
+z rozpinania. Forma lematu dla rozpinania z niezależności obejmuje
+`Fin 0`. Kontrola manifestu obejmuje nazwę deklaracji i etykietę.
+Wpis pozostaje `needs_review`.
+
+## Lean — kryteria skończonej wymiarowości
+
+Powiązano `thm:lin-skonczona-wymiarowosc` z deklaracją
+`la01_finite_dimensional_characterizations`. `List.TFAE` wyraża
+równoważność trzech warunków z rozdziału. Mathlib dostarcza wybór
+bazy spośród generatorów oraz ograniczenie liczności rodzin
+liniowo niezależnych w przestrzeni o skończonej bazie. W przeciwnym
+kierunku ograniczenie zastosowano do dowolnej bazy po przeniesieniu
+jej indeksów przez `ULift`. Otrzymane skończone typy indeksów zapisano jako
+`Fin n`, z uwzględnieniem `Fin 0`. Test manifestu obejmuje nową etykietę
+i deklarację. Wpis pozostaje `needs_review`.
+
 ## Lean — wymiar podprzestrzeni
 
 Powiązano `thm:lin-wymiar-podprzestrzeni` z deklaracją
