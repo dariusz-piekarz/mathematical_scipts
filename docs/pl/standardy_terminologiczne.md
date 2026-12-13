@@ -118,7 +118,7 @@ W każdym audycie sprawdzamy konsekwentnie te terminy w treści, twierdzeniach, 
 ## Snopy: źdźbła, kiełki i koźdźbła
 
 - Zgodnie z decyzją użytkownika z 13.12.2026 w całej Bibliotece `stalk` oznacza **źdźbło** snopa lub presnopa (np. $\mathcal F_x$), a `germ` — **kiełek** sekcji lub funkcji (element odpowiedniego źdźbła), również kiełek odwzorowania lub zbioru analitycznego w zwykłym sensie lokalnym.
-- `costalk` oznacza **koźdźbło** (np. $i_x^!K$ w formalizmie pochodnym). Nie używamy jako nazw tych obiektów „kopiełek”, „kokiełek” ani „kiełek” w znaczeniu całego źdźbła.
+- `costalk` oznacza **koźdźbło** (np. $i_x^!K$ w formalizmie pochodnym). Nie używamy jako nazw tych obiektów „kopiełek”, „kokiełek”, „łodyga” ani „kiełek” w znaczeniu całego źdźbła.
 - Zachowujemy „włókno” dla włókien odwzorowań, wiązek, funktorów, systemów lokalnych w interpretacji włóknowej, włókien Milnora, włókien geometrycznych schematów i włókien snopów modułów nad ciałem reszt (np. $\mathcal F(x)=\mathcal F_x\otimes_{\mathcal O_{X,x}}\kappa(x)$). Zachowujemy również włókna i kowłókna homotopijne oraz iloczyny włókniste.
 - Stosujemy odpowiednie formy fleksyjne: źdźbła, źdźbeł, na źdźbłach; kiełki, kiełków; koźdźbła, koźdźbeł, na koźdźbłach. Historyczny synonim „włókno snopa” dla stalk może pojawić się wyłącznie jako jawne objaśnienie terminologii literatury, nie jako konkurencyjna nazwa robocza.
 - Reguła obowiązuje we wszystkich skryptach, także w szkicach i nowym materiale, niezależnie od działu. Poprawki kontekstowe zachowują stabilne etykiety, ścieżki, odsyłacze i znaczenie wyników; nie przepisujemy historycznych raportów ani nie ponawiamy odebranej matematyki tylko z powodu poprawki językowej. Zmiany uzgadniamy z właścicielami zakresów.
