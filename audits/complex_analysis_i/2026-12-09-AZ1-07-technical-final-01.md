@@ -1,0 +1,7 @@
+# AZ1-07 — końcowy lokalny odbiór techniczny
+
+Commit kompilacji 55c33cdf058e9d0d9e7be43bd6ead95a07a2c46b, aktywne źródło i szkic blob 8f27286a97c00a801786e8764a7afac3527b77bf. CI 48331410006 completed success, zadania az1-ch01 148400631094 oraz shared-listings 148400630235 success. Wszystkie 10 kroków testów rozdziałów PASS, w tym parser/resolver AZ1-07 po poprawie TOP-04, trzy przebiegi pdflatex PASS. Artefakt 16300200471 az1-ten-chapters-pdf-and-logs.
+
+PDF 92 strony fizyczne (poprzedni 73, artefakt 16288892327). Porównano piksele renderów MuPDF wszystkich 73 wspólnych stron: 72 identyczne, różnica wyłącznie strona fizyczna 3 (spis treści). Obejrzano rendery strony 3 i wszystkich stron 74–92 w trzech montażach, bez widocznych problemów układu, obcięcia lub uszkodzonych znaków w skontrolowanej rozdzielczości. AUX az1:ch:global-cauchy = rozdział 10, strona drukowana 71, fizyczna 74. SHA AUX/TOC przebiegów 2 i 3 identyczne. Log bez undefined references/control sequence, multiply defined, overfull/underfull i ostrzeżeń LaTeX/pakietów. 216 wewnętrznych odsyłaczy do nazwanych celów: wszystkie nazwy istnieją w PDF (346 nazwanych celów). 
+
+Lokalny odbiór matematyczny 2+1 i R3/S3 50/50 pozostaje ważny po udokumentowanych korektach technicznych. Lokalny odbiór CI/PDF PASS. Formalne centralne E3/DG-01, pełny resolver, skan archiwów i integracja ITER6 pozostają otwarte. Nie zmieniano źródeł, testów ani workflow. 

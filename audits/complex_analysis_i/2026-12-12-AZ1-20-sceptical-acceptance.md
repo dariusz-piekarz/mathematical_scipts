@@ -1,0 +1,39 @@
+# AZ1-20 — sceptyczny odbiór 2+1
+
+12.12.2026. Wejście 0bc31313edd9e0b7fd1e460ccc1b8f81062e393a, źródło drafts/pl/complex_analysis_i/20-problem-dirichleta-na-dysku-i-polplaszczyznie.tex, blob f6d5020713482d22259fcfd315407d11f3017ddf, 1283 wiersze. Dwa wcześniejsze czyste odczyty udokumentowano w stabilization-01, targeted-stabilization-01 i stabilization-02. Niniejszy odczyt koncentruje się na próbach obalenia, przypadkach wyjątkowych, hipotezach i zależnościach. Przykłady testowe poniżej są wyłącznie dowodami audytu, nie nowym materiałem skryptu.
+
+| Zakres | R3 | S3 | Próba podważenia / rozstrzygnięcie |
+|---|---|---|---|
+| 1–58 | PASS | PASS | Miara m jest probabilistyczna, nie długością łuku; odróżnienie czynnika 2π jawne. Parametryzacja półotwarta nie dubluje punktu 1, dopełnienie zachowane. |
+| 59–76 | PASS | PASS | Możliwy biegun ζ=z wykluczony przez |z|<1=|ζ|; z=0 dopuszczalne. |
+| 78–144 | PASS | PASS | Ekstrema przy ζ=±z/|z| potwierdzają oba kierunki nierówności, z=0 daje 1. Normalizacja nie używa późniejszej reprezentacji AZ1-20, lecz niezależnego wyniku PDE-03. |
+| 146–158 | PASS | PASS | Zmiana znaku kąta nie zmienia cosinusa, r=0 nie wymaga wyboru argumentu. |
+| 160–208 | PASS | PASS | R>0; test funkcji stałej i z=a daje właściwą normalizację. Bez ciągłego przedłużenia do brzegu wzór z wartościami punktowymi nie jest przytaczany. |
+| 210–216 | PASS | PASS | Domknięte koło rzeczywiście zawarte w U, więc ograniczenie ma ciągłe dane. |
+| 221–256 | PASS | PASS | Zmiana na zbiorze zerowym, nawet nieograniczone wartości reprezentanta tamże, nie zmienia normy ani całki. Dla funkcji ciągłych każdy otwarty łuk ma dodatnią miarę, więc maksimum = ess sup. |
+| 257–288 | PASS | PASS | Całkowalność iloczynu nie zależy od punktowych wartości klasy; |S| może rosnąć przy brzegu, ale dla każdego ustalonego z jest ograniczone. |
+| 290–370 | PASS | PASS | Przyrost h dowolny zespolony; oszacowanie reszty jest jednostajne po ζ, q<1 ustalone lokalnie. Dane rzeczywiste są istotne dla Re Sg=Pg; nie zakłada się zespolonej liniowości. |
+| 372–430 | PASS | PASS | Dane skokowe nie spełniają warunku istotnej granicy w punkcie skoku; brak twierdzenia o dowolnych danych L∞ na każdym punkcie. Podejście styczne nie psuje oszacowania na dopełnieniu A, mianownik ≥δ/2. B=0 rozliczony. |
+| 432–435 | PASS | PASS | Zmiana wartości w samym η nie wpływa na granicę; zgodne z definicją klas. |
+| 437–499 | PASS | PASS | Ograniczony obszar i ciągłość na domknięciu gwarantują jednoznaczność; oszacowanie izometryczne obejmuje brzeg, gdzie osiąga się maksimum. |
+| 501–561 | PASS | PASS | Dodanie czysto urojonej stałej usuwa dopiero warunek Im F(0)=c. Zerowa część rzeczywista i spójność dysku wymuszają stałość różnicy; brak wymogu przedłużenia Im F. |
+| 563–565 | PASS | PASS | Odróżniono ciągłość części rzeczywistej od ciągłości całego F. |
+| 567–631 | PASS | PASS | Tryby stały i ±k zgodne z normalizacją; r=0 bez 0^0; majoranta tylko dla q<1, nie na domkniętym dysku. Zmiana reprezentanta nie zmienia współczynników ani splotu z ograniczonym P_r. |
+| 636–650 | PASS | PASS | Funkcja stała 1 na R należy do L∞, nie do L¹; nie wymaga się L¹ na całej prostej. |
+| 652–682 | PASS | PASS | y>0 wyklucza osobliwość; bezpośrednio całka y/[π((x-t)^2+y²)] wynosi 1 przez arctan. Zatem również stałe dane i dowolne reprezentanty są dopuszczalne. |
+| 684–792 | PASS | PASS | C(i)=0, C(0)=-1 i t(π)=0 kontrolują znak i orientację; dla z=i gęstość zgadza się z Q(i,t). Punkt 1 nie należy do obrazu R, lecz jest zerowy. Dodatnia gęstość gwarantuje równoważność zbiorów zerowych; zastosowanie ME-13 d=1 do dyfeomorfizmu C¹. |
+| 794–851 | PASS | PASS | Ograniczenie |x-a|<δ/2 oraz y→0 wystarcza także dla podejść stycznych; nie zakłada się granicy w nieskończoności ani całkowalności g na R. |
+| 853–915 | PASS | PASS | Bez ograniczoności u(x+iy)=y oraz u=0 mają te same zerowe dane, więc hipoteza konieczna. W dysku pojedynczy wyjątek ζ=1 dopuszczalny w DCT; majoranta niezależna od ρ przy ρ≥ρ₀>|ξ|. |
+| 920–939 | PASS | PASS | Puste zbiory zwarte pominięte bez zmiany definicji, wielowskaźnik zerowy oznacza identyczność. |
+| 941–1007 | PASS | PASS | Nie różniczkuje się granicy bez uzasadnienia: najpierw ciągłość i średnie na kołach, potem harmoniczność, następnie oszacowania pochodnych różnic. U=C i U puste rozliczone, dodatni margines 2s dla zwartych K. |
+| 1009–1113 | PASS | PASS | Rodzina nie musi być domknięta (np. stałe 1/n), dlatego względna zwartość. Brak spójności U nie przeszkadza; gradient lokalny, nie wymaga odcinków między dalekimi punktami K. Puste K_j, U=C i M=0 obsłużone. Wybór j-tego indeksu z I_j zapewnia ściśle rosnący podciąg i zgodne granice. |
+| 1118–1152 | PASS | PASS | Nieujemność konieczna (ujemna stała obala dolną nierówność dla r>0); r=0, u(a)=0 i brak wartości brzegowych przy R uwzględnione. Stałe dla n=2 prawidłowe. |
+| 1154–1180 | PASS | PASS | Funkcje P(w,±ζ) osiągają obie stałe dla z≠0; nie potrzebują ciągłości na domkniętym dysku, która nie jest hipotezą. Dla r=0 stałe 1. |
+| 1182–1202 | PASS | PASS | Na niespójnym U funkcja 0 na jednej i 1 na drugiej składowej obala nierówność; obszar jest spójny i K niepusty. C niezależna od u. |
+| 1204–1283 | PASS | PASS | Nie zakłada się u_n≥0; stosuje się Harnacka do nieujemnych różnic. Na niespójnym U alternatywa zawodzi (0 na jednej składowej, n na drugiej); hipoteza obszaru prawidłowa. W przypadku nieograniczonym dolne oszacowanie minimum daje jednostajną rozbieżność, w ograniczonym jednostajne Cauchy'ego; rozłączność wynika z U niepustego. |
+
+## Kontrola błędnych kół
+Wszystkie 16 lokalnych wystąpień ref wskazują wcześniejsze jednostki lub sekcję; sprawdzono również niejawne odwołania do poprzedniego twierdzenia. Rdzeń zależności: PDE-03 → własności i reprezentacja P → regularność oraz granice brzegowe → Dirichlet → Schwarz; Cayley (AZ1-04, ME-13) + regularność dysku → półpłaszczyzna; jej jednoznaczność używa wcześniejszej reprezentacji i ME-08. AZ1-19 (średnie i regularność) oraz PDE-14 (pochodne) → lokalne granice → względna zwartość i alternatywa Harnacka, zaś PDE-03/14 → nierówności Harnacka. W PDE-03 dowód Poissona wyprowadza jądro z funkcji Greena, normalizację z reprezentacji stałej 1, jednoznaczność z zasady maksimum PDE-01. Kryterium średnich w PDE-03 ma niezależny dowód przez splot z radialnym jądrem wygładzającym i odwrotność własności średnich; opcjonalny drugi dowód przez Poissona nie jest potrzebny. W AZ1-19 lokalna regularność używa PDE-03 i wcześniejszej analizy zespolonej, wzmianka AZ1-20 (wiersz 610) jest zapowiedzią, nie przesłanką. PDE-14 wyprowadza Harnacka z PDE-03, oszacowanie gradientu z reprezentacji Poissona i gładkości z PDE-07; w PDE-01/07 nie ma odsyłaczy zwrotnych do AZ1-20. HA-03 używa własnego szeregu geometrycznego, HA-20 normalizacji gamma/Tonelli, ME-13 zmiany zmiennych i lematu o zbiorach zerowych, AM2-19 Ascoliego, nie wyników AZ1-20. Brak wykrytego cyklu dowodowego w sprawdzonym zakresie (10 bezpośrednich rozdziałów oraz wymienione kluczowe ścieżki przechodnie, nie pełny produkcyjny graf).
+
+## Wniosek i technika
+15/15 dowodów, 27/27 grup R3 i S3, bez nowych defektów. Ostre stałe Harnacka sprawdzono jako argumentację tekstową, bez nowego przykładu w źródle. Lokalny merytoryczny odbiór 2+1 zakończony, materiał gotowy do kontroli przedintegracyjnej. 10/10 bezpośrednich blobów zgodnych z poprzednimi odczytami, 23/23 różnych celów kwalifikowanych, 28 wystąpień, 16/16 lokalnych, 24 unikatowe etykiety, zbilansowane środowiska. Nie nadawano formalnych statusów DK-01/DG-01/E3 przed odbiorem technicznym. Bez zmian źródła, pełnej kontroli archiwów, produkcyjnego resolvera, CLI i CI/PDF. Następnie kontrola przedintegracyjna AZ1-20: właściciele, archiwa, zależności i odsyłacze przychodzące, manifest, katalog, cztery rejestry, importy i konfiguracja CI przed atomową aktywacją. Nie ponawiać odebranych dowodów.

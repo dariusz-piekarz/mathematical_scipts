@@ -1,0 +1,8 @@
+# AZ1-06 — docelowe domknięcie drugiej stabilizacji
+
+Wejście 8a80214b5fd144292b372567e5f85c514052ac89, źródło 68c16ad379255f512c872928efc2983a196a2b26. Zgodnie z poprzednim raportem odczyt docelowy wyłącznie grup 9 i 11; zachowane 17 czystych odczytów. Porównanie dziewięciu bloków wypowiedź–dowód z poprzednim blobem ae0fc1831170ada80c91fb9891b025c1ba9f5ff1: różnią się tylko az1:thm:cauchy-goursat-triangle i az1:thm:cauchy-goursat-exception.
+
+- Grupa 9: dla dowolnego niepustego skończonego J zbioru indeksów istnieje max J. Z T_{n+1}⊆T_n wynika T_max J⊆T_j dla każdego j∈J, a odwrotna inkluzja przecięcia wynika z max J∈J. T_max J jest niepusty, domknięty w zwartym T, więc FIP daje niepuste przecięcie całej rodziny. Nie założono niepustości przecięcia w przesłance. Dalsza jedyność z diam→0 jest poprawna. Teza, dobór ciągu i rachunki graniczne niezmienione. R3/S3 PASS.
+- Grupa 11: zapis det_R(v,w)=Im(conj(v)w) dla wszystkich v,w∈C jest dokładnie wyznacznikiem rzeczywistym uporządkowanej pary (Re v,Im v),(Re w,Im w), więc jest R-dwuliniowy i antysymetryczny. Definicja występuje przed wszystkimi przypadkami, które jej używają. Zmiana argumentów w kolejnych przypadkach nie zmienia definicji. W przypadku poza T symbol nie jest potrzebny. R3/S3 PASS.
+
+Brak nowych defektów, TeX niezmieniony. Domknięta druga stabilizacja 19/19, bez powtórzenia drugiej stabilizacji 17 grup i bez ponawiania historycznych audytów. Dwie poprawki były wyłącznie kwantyfikatorowo-notacyjne, z zachowaniem pierwszego odbioru matematycznego. Następny odrębny etap: sceptyczny odbiór.

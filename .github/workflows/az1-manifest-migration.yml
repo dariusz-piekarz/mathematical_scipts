@@ -1,0 +1,105 @@
+name: AZ I - lightweight manifest and migration evidence
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - '.github/workflows/az1-manifest-migration.yml'
+      - 'tools/generate_measure_manifests.py'
+      - 'catalog/complex_analysis_i_manifest.json'
+      - 'catalog/books.json'
+      - 'chapters/pl/complex_analysis_i/**'
+      - 'books/pl/complex_analysis_i.tex'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'docs/pl/complex_analysis_materials/zespolone-funkcje-elementarne.tex'
+  pull_request:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - '.github/workflows/az1-manifest-migration.yml'
+      - 'tools/generate_measure_manifests.py'
+      - 'catalog/complex_analysis_i_manifest.json'
+      - 'catalog/books.json'
+      - 'chapters/pl/complex_analysis_i/**'
+      - 'books/pl/complex_analysis_i.tex'
+      - 'application/config/ALIASY_PO_SCALENIACH.json'
+      - 'docs/pl/complex_analysis_materials/zespolone-funkcje-elementarne.tex'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  manifest-migration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Validate manifest against committed bytes
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 tools/generate_measure_manifests.py --book AZ1 --check
+      - name: Check archive alias contract and enumerate importers
+        run: |
+          python3 - <<'PY'
+          import json, re, subprocess
+          from pathlib import Path
+          from collections import Counter
+          books = json.loads(Path("catalog/books.json").read_text())["books"]
+          active = {p for b in books for p in [b["entrypoint"], *b["chapters"], *b.get("supplements", [])]}
+          az = next(b for b in books if b["id"] == "complex_analysis_i")
+          old = Path("docs/pl/complex_analysis_materials/zespolone-funkcje-elementarne.tex")
+          target = next(p for p in az["chapters"] if "/03-" in p)
+          am = next(b for b in books if b["id"] == "mathematical_analysis_ii")
+          current = next(p for p in am["chapters"] if "/12-" in p)
+          def labels(p):
+              return set(re.findall(r"\\label\s*\{([^}]+)\}", Path(p).read_text()))
+          old_labels, new_labels, current_labels = labels(old), labels(target), labels(current)
+          config = json.loads(Path("application/config/ALIASY_PO_SCALENIACH.json").read_text())
+          aliases = config["qualified_label_aliases"]
+          migrated = [a for a in aliases if a["old_document"] == "AM2-12" and a["target_document"] == "AZ1-03"]
+          keys = Counter((a["old_document"], a["old_label"]) for a in aliases)
+          assert len(migrated) == 21 and {a["old_label"] for a in migrated} == old_labels
+          for a in migrated:
+              assert a["old_label"] == a["target_label"] in new_labels
+              assert a["old_label"] not in current_labels
+              assert keys[(a["old_document"], a["old_label"])] == 1
+          paths = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
+          refs = []
+          raw = []
+          tex_count = 0
+          reference = re.compile(r"\\(atlasref|ref|eqref|autoref|pageref|cref|Cref)\*?\s*\{([^}]+)\}")
+          for p in paths:
+              if not p:
+                  continue
+              path = Path(p)
+              if path.suffix not in {".tex", ".py", ".json", ".yml", ".yaml", ".csv", ".ts", ".tsx", ".js", ".mjs", ".md"}:
+                  continue
+              s = path.read_text(encoding="utf-8", errors="replace")
+              kind = "active" if p in active else "other"
+              if path.suffix == ".tex":
+                  tex_count += 1
+                  for m in reference.finditer(s):
+                      for key in m.group(2).split(","):
+                          key = key.strip()
+                          if key.rsplit("::", 1)[-1] in old_labels:
+                              refs.append({"path": p, "line": s.count("\n", 0, m.start()) + 1,
+                                           "kind": kind, "macro": m.group(1), "key": key})
+              for i, line in enumerate(s.splitlines(), 1):
+                  if any("AM2-12::" + l in line or "AM2-37::" + l in line for l in old_labels) or "12-zespolone-funkcje-elementarne.tex" in line or "37-zespolone-funkcje-elementarne.tex" in line:
+                      raw.append({"path": p, "line": i, "kind": kind, "text": line[:500]})
+          result = {"sha": subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip(),
+                    "aliases": len(migrated), "tracked_tex_files": tex_count,
+                    "references": refs, "legacy_occurrences": raw}
+          Path("az1-migration-evidence.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+          print("21/21 archive labels have unique migrated aliases and existing targets.")
+          print("TeX files scanned:", tex_count, "matching reference occurrences:", len(refs))
+          for x in refs:
+              print(f'{x["kind"]} {x["path"]}:{x["line"]} {x["macro"]} {x["key"]}')
+          print("Other legacy string occurrences:", len(raw))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: az1-migration-evidence
+          path: az1-migration-evidence.json
+          if-no-files-found: error
