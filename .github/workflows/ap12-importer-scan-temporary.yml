@@ -1,0 +1,27 @@
+name: AP-12 isolated importer inventory (temporary)
+on:
+  push:
+    branches: [ap-12-importer-scan-2026-12-13]
+    paths: ['.github/workflows/ap12-importer-scan-temporary.yml']
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1b81ac3aaca1f66125806c85e7895360c0061e27
+          persist-credentials: false
+      - name: Scan pinned tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          git ls-files | wc -l
+          echo '=== LABEL HITS (ALL TRACKED TEXT) ==='
+          git grep -n -I -F -e 'da:lem:rg-algebraic-saturation-elimination' -e 'da:st:rg-groebner-contraction' -e 'ap:lem:saturation-elimination' -e 'ap:st:groebner-contraction' HEAD -- || test "$?" -eq 1
+          echo '=== DA-19 PATH IMPORTERS (NONHISTORICAL CODE AND BUILD CONFIG) ==='
+          git grep -l -I -F -e '19-eliminacja-rozniczkowa-i-algorytm-rosenfelda-groebnera.tex' HEAD -- .github application tests scripts tools books chapters catalog README.md || test "$?" -eq 1
+          echo '=== SCAN COMPLETE ==='
