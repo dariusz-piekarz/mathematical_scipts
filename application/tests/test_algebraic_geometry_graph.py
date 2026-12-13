@@ -80,7 +80,8 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("ALG-17", "AA-12", "aa:def:ideal-radical"),
             ("ALG-17", "AA-39", "aa:cor:krull-height-local"),
             ("ALG-17", "ALG-04", "tw:dvr"),
-            ("ALG-17", "AA-39", "aa:tw:krull-quotient-primes"),
+            # The quotient-primes proof dependency moved into AP-09 before AP-13.
+            ("ALG-17", "AP-09", "ga:def:local-embedding-dimension"),
             ("ALG-17", "CAT-24", "cat:thm:ext-balanced"),
             ("ALG-17", "CAT-24", "cat:thm:derived-les"),
             ("ALG-17", "ALG-16", "ga:lem:proj-zero-regular-generation"),
@@ -377,6 +378,23 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                                        ("TOP-29", "ALG-09"),
                                        ("TOP-29", "ALG-10")):
                     self.assertGreaterEqual(edges[(source, target)]["reading"], 1)
+                # Preserve the migrated proof dependency, not an obsolete ALG-17 edge.
+                quotient = con.execute(
+                    "SELECT entity_id FROM label_occurrences "
+                    "WHERE document_id='AP-09' AND name='aa:tw:krull-quotient-primes'"
+                ).fetchall()
+                self.assertEqual(len(quotient), 1)
+                self.assertIsNotNone(quotient[0][0])
+                local_uses = con.execute(
+                    "SELECT target_document,target_entity FROM references_tex "
+                    "WHERE source_document='AP-09' AND command='ref' "
+                    "AND target_label='aa:tw:krull-quotient-primes'"
+                ).fetchall()
+                self.assertEqual(local_uses, [("AP-09", quotient[0][0])] * 2)
+                self.assertEqual(con.execute(
+                    "SELECT target_label FROM references_tex WHERE source_document='ALG-17' "
+                    "AND command='atlasref' AND target_label LIKE '%::aa:tw:krull-quotient-primes'"
+                ).fetchall(), [])
                 legacy = con.execute(
                     "SELECT source_document,target_label FROM references_tex "
                     "WHERE command='atlasref' AND source_document LIKE 'ALG-%' "
