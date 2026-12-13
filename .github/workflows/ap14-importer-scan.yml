@@ -1,0 +1,55 @@
+name: AP-14 exact importer scan
+on:
+  push:
+    branches: [ap-14-importer-scan-2026-12-13]
+    paths: ['.github/workflows/ap14-importer-scan.yml']
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan pinned source trees
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ap14-scan"
+          cd "$GITHUB_WORKSPACE"
+          cat > "$RUNNER_TEMP/ap14-scan/labels.txt" <<'LABELS'
+          ga:def:local-associated-graded
+          ga:thm:local-graded-surjection
+          ga:lem:local-graded-localization
+          ga:ex:local-node-and-dual-numbers
+          ga:def:local-rees
+          ga:lem:local-rees-finite
+          ga:thm:local-artin-rees
+          ga:cor:local-adic-submodule
+          ga:ex:local-artin-rees-shift
+          ga:thm:local-krull-intersection
+          ga:cor:local-finite-order
+          ga:cor:local-graded-domain
+          ga:ex:local-krull-jacobson
+          ga:def:family-extended-rees
+          ga:thm:family-extended-rees-fibers
+          ga:lem:family-extended-rees-localization
+          LABELS
+          for pair in "candidate:04c7029bd83218f50d26d76363d2dcf23ebedafd" "base:cd66d35c1221a85f5dbed46e0d93b0f7400d2383"; do
+            name="${pair%%:*}"
+            rev="${pair#*:}"
+            git cat-file -e "$rev^{commit}"
+            git ls-tree -r --name-only "$rev" > "$RUNNER_TEMP/ap14-scan/$name-files.txt"
+            git rev-parse "$rev" > "$RUNNER_TEMP/ap14-scan/$name-sha.txt"
+            set +e
+            git grep -n -F -f "$RUNNER_TEMP/ap14-scan/labels.txt" "$rev" -- . ':!archive/**' ':!audits/**' ':!drafts/**' ':!ap14-migration-preview/**' > "$RUNNER_TEMP/ap14-scan/$name-hits.txt"
+            rc=$?
+            set -e
+            if [ "$rc" -gt 1 ]; then exit "$rc"; fi
+            printf '%s: %s files, %s hits\n' "$name" "$(wc -l < "$RUNNER_TEMP/ap14-scan/$name-files.txt")" "$(wc -l < "$RUNNER_TEMP/ap14-scan/$name-hits.txt")"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ap14-exact-importers
+          path: ${{ runner.temp }}/ap14-scan
