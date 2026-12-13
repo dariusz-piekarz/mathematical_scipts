@@ -1,5 +1,51 @@
 # Lokalny onboarding Lean w WSL 2
 
+## Lokalne wagi do próby LeanFlow i Lemex
+
+13.12.2026 w PowerShell z katalogu repozytorium wykonano odczyt publicznych
+nagłówków obu plików przez `curl.exe` 8.13.0 i sprawdzono obecność programu
+poleceniem `Get-Command ollama -ErrorAction SilentlyContinue`. Ollama nie
+została odnaleziona w `PATH` Windows. Polecenia nie wysyłają treści Biblioteki.
+Pobrano plik Qwen. Pierwsze wywołanie osiągnęło limit 240 s po odebraniu
+1027321092 bajtów. Wznowienie przez `--continue-at -` dokończyło transfer.
+`Get-Item` potwierdził 1117320768 bajtów, a `Get-FileHash -Algorithm SHA256`
+potwierdził oczekiwany skrót. Plik jest w `$env:TEMP\atlas-lean-pilot-weights`.
+Wersje, rozmiary i skróty obu plików zawiera
+[przegląd gotowych wag](application/docs/LATEX_TO_LEAN_EXISTING_TOOLS_REVIEW_2026-11-26.md#aktualizacja-13122026--wagi-do-lokalnego-pilotażu).
+
+Poniższy zapis pozwala powtórzyć odczyt metadanych i przygotować lekki plik
+Qwen poza repozytorium. Katalog lokalny to `atlas-lean-pilot-weights`
+w systemowym katalogu tymczasowym. Pobieranie wymaga dostępu HTTPS do
+Hugging Face i około 1,12 GB miejsca. Tymczasowa nazwa pliku jest zmieniana
+po potwierdzeniu rozmiaru i skrótu.
+
+```powershell
+$cache = Join-Path ([System.IO.Path]::GetTempPath()) 'atlas-lean-pilot-weights'
+$name = 'qwen2.5-coder-1.5b-instruct-q4_k_m.gguf'
+$url = "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/2ab9f8f42af02fc212effaef7c4850c885e965f4/$name"
+curl.exe -fsSI --max-time 20 $url | Select-String '^(HTTP/|x-repo-commit:|x-linked-etag:|x-linked-size:)'
+if ($LASTEXITCODE -ne 0) { throw 'Błąd odczytu metadanych' }
+New-Item -ItemType Directory -Path $cache -Force -ErrorAction Stop | Out-Null
+$target = Join-Path $cache $name
+$partial = "$target.partial"
+if (Test-Path -LiteralPath $target) { throw 'Plik docelowy już istnieje' }
+$resume = @()
+if (Test-Path -LiteralPath $partial) {
+    $resume = @('--continue-at', '-')
+}
+curl.exe --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 240 --max-filesize 1117320768 @resume --output $partial $url
+if ($LASTEXITCODE -ne 0) { throw 'Błąd pobierania GGUF' }
+$expected = 'cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046'
+if ((Get-Item -LiteralPath $partial).Length -ne 1117320768 -or
+    (Get-FileHash -LiteralPath $partial -Algorithm SHA256).Hash -ne $expected) {
+    throw 'Niezgodny rozmiar lub SHA-256' }
+Move-Item -LiteralPath $partial -Destination $target -ErrorAction Stop
+```
+
+Ollama 0.40.18 ma wcześniejszą próbę CI ograniczoną do odczytu wersji w
+pustym magazynie. Konfigurację zaufanej usługi i warunki uruchomienia
+opisuje [kontrakt runtime](application/docs/LEAN_LOCAL_RUNTIME_CONTRACT.md).
+
 ## LA-01 — wybór bazy Hamela ze zbioru rozpinającego
 
 W WSL Ubuntu 24.04 z katalogu `application` uruchomiono:

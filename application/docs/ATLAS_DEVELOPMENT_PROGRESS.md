@@ -1,5 +1,20 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.5.8 — przygotowane wagi do lokalnej próby, 13.12.2026
+
+Po pomiarze raportów L1.4 (`b9731c13e50bf98c65ce0002a4c0871af1e4cd70`)
+wybrano oficjalny Qwen2.5-Coder-1.5B-Instruct do sprawdzenia połączenia
+LeanFlow + Lemex + Ollama oraz Goedel-Formalizer-V2-8B do późniejszego
+porównania jakości tłumaczenia tez. Oba warianty Q4_K_M mają przypięte
+rewizje, rozmiary i skróty w [przeglądzie wag](LATEX_TO_LEAN_EXISTING_TOOLS_REVIEW_2026-11-26.md).
+Plik Qwen pobrano do katalogu tymczasowego. Po wznowieniu transferu
+wynik lokalny to 1117320768 bajtów i SHA-256
+`cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046`.
+Goedel pozostaje na etapie zweryfikowanych metadanych. Próba inferencji
+pozostaje otwarta, podobnie jak niezależny odbiór zaufanej usługi z
+[kontraktu runtime](LEAN_LOCAL_RUNTIME_CONTRACT.md). Najbliższy krok
+przygotowawczy to odtworzenie roboczego pakietu czterech tez LST.
+
 ## Lean L1.4 — raporty rozdziałowe dla 30 mapowań, 13.12.2026
 
 [Zadanie Linux #151181105764](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49145792671/job/151181105764)

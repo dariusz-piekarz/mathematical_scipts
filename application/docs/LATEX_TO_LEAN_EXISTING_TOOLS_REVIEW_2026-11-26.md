@@ -1,5 +1,38 @@
 # Gotowe narzędzia LaTeX → Lean — przegląd z 26 listopada 2026
 
+## Aktualizacja 13.12.2026 — wagi do lokalnego pilotażu
+
+Do pierwszej próby połączenia LeanFlow + Lemex + Ollama wybrano
+oficjalny GGUF Qwen2.5-Coder-1.5B-Instruct. Mały plik zostawia zapas
+pamięci na środowisku z wcześniej odczytanymi 6144 MiB VRAM. Do osobnej
+próby tłumaczenia stwierdzeń wybrano Goedel-Formalizer-V2-8B, udostępniony
+do tego konkretnego zadania. Plik 8B w tabeli jest konwersją społeczności.
+Rzeczywiste zużycie VRAM zależy również od długości kontekstu i alokacji
+środowiska wykonawczego. Przed porównaniem jakości ustal, czy Goedel
+wymaga częściowego przeniesienia obliczeń do RAM/CPU.
+[Karta Qwena](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF)
+[Karta Goedel](https://huggingface.co/Goedel-LM/Goedel-Formalizer-V2-8B)
+[Konwersja Goedel](https://huggingface.co/mradermacher/Goedel-Formalizer-V2-8B-GGUF)
+
+| Wariant Q4_K_M | Rewizja dystrybucji | Rozmiar w bajtach | SHA-256 publikacji | Licencja według kart |
+|---|---|---:|---|---|
+| `qwen2.5-coder-1.5b-instruct-q4_k_m.gguf` | `2ab9f8f42af02fc212effaef7c4850c885e965f4` | 1117320768 | `cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046` | Apache-2.0 |
+| `Goedel-Formalizer-V2-8B.Q4_K_M.gguf` | `7e1007687ab9d8da2bf1fbf1fca03649f5e6f2cc` | 5027784256 | `14f0cf69c3c3b8906136f6d98420262e70a66be671f6295e312adab5649564fe` | Apache-2.0 |
+
+Nagłówki publicznych plików pod przypiętymi rewizjami potwierdziły rozmiary
+i skróty. Lokalny plik Qwen ma podany rozmiar i SHA-256. Dla Goedel
+sprawdzono publiczne metadane. Ollama dokumentuje import GGUF oraz
+bezstanowe `/v1/responses`.
+Zgodność modelu i szablonu z narzędziami Lemex wymaga rzeczywistej próby.
+Po odbiorze nadzorcy uruchomić najpierw jedno bezstanowe żądanie z tekstem
+testowym, a następnie sprawdzić cztery przygotowane zadania LST na
+przypiętym Lean 4.26 i Mathlib. Zapisać osobno czas, szczyt RAM/VRAM,
+kompilację i wynik zgodności tezy z LaTeX. Goedel wymaga osobnego
+porównania na tej samej próbie. Wykonanie bieżących sprawdzeń i polecenia
+przygotowawcze zapisano w [instrukcji lokalnej](../../manual.md).
+[Import GGUF w Ollama](https://docs.ollama.com/import)
+[Responses API w Ollama](https://docs.ollama.com/api/openai-compatibility#responses-api)
+
 ## Aktualizacja 27.11.2026 — warunek braku opłat
 
 Użytkownik uzależnił integrację od braku opłat za inferencję. Licencje

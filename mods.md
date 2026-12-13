@@ -1,5 +1,16 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Lean — przygotowanie gotowych wag do lokalnej próby
+
+Wybrano oficjalny, mały model Qwen do kontroli połączenia oraz
+wyspecjalizowany Goedel do oceny tłumaczenia tez. Różne rozmiary wag
+pozwalają skrócić próbę połączenia i dopiero osobno zmierzyć, czy wersja
+8B mieści się w budżecie pamięci. Dla obu plików zapisano przypięte rewizje,
+rozmiary, sumy SHA-256 i udokumentowane licencje. Konwersja Goedel ma osobne
+pochodzenie od wag wydawcy. Wyniki porównania jakości i zużycia zasobów
+pozostają otwarte do czasu wykonania próby. Przebieg lokalny i instrukcję
+powtórzenia podaje [manual.md](manual.md#lokalne-wagi-do-próby-leanflow-i-lemex).
+
 ## Lean — wybór bazy Hamela ze zbioru rozpinającego
 
 Powiązano `thm:lin-baza-z-generatorow-zorn` z deklaracją
