@@ -21,3 +21,7 @@ CI na przypiętym head: 49083015826, 49083015873, 49083015852, 49083015790, 4908
 **Stan zapisu:** próba atomowego zapisu obu wielomegabajtowych rejestrów i punktu wznowienia zakończyła się błędem transportu HTTP/2. Head pozostał niezmieniony. Ten raport zachowuje dowody, lecz sam nie zastępuje wpisów w rejestrach. Formalny stan zastany 7/28; po skutecznym zapisie trzech rozliczonych rozdziałów 10/28. Nie ponawiać ich matematyki.
 
 Otwarte: zapis E3/DG-01/DK-01 AZ1-19/20/27, uzgodnienie istniejących audytów AZ1-01–18, pełna historia archiwalna/importerzy, polityka manifestu (generator obecnie nie obsługuje AZ1), wymagane automatyczne bramki i końcowy merge.
+
+## Uzupełnienie zapisu
+
+Błąd transportu obejścia: utworzono osobno oba pełne bloby rejestrów (M/DG/DK: 6a8b36aec64c68c011b5fb90bef3f285702273f0; E: 40ccdd11ec1a765d822280a70ae33300267b17dd), po czym włączono je razem z punktem wznowienia w jednym commicie. Stan formalny wynikający z nowych wpisów: 10/28, AZ1-19–28. Pozostałe 18 rozdziałów bez zmiany. Oczekuje odbiór automatycznych bramek nowego head.
