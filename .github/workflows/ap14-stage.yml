@@ -1,0 +1,38 @@
+name: AP-14 atomic stacked migration
+on:
+  push:
+    branches: [ap-14-staging-worker-2026-12-13]
+    paths: ['.github/workflows/ap14-stage.yml']
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Prepare and publish isolated candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp ap14-stage.py "$RUNNER_TEMP/ap14-stage.py"
+          git fetch origin ap-14-stacked-migration-2026-12-13
+          test "$(git rev-parse FETCH_HEAD)" = "fee81a36ec8ea981ca58868ff488cb5e0b27dcb5"
+          git checkout --detach "fee81a36ec8ea981ca58868ff488cb5e0b27dcb5"
+          python "$RUNNER_TEMP/ap14-stage.py"
+          git add --all
+          git diff --cached --check
+          git diff --cached --stat
+          test "$(git diff --cached --name-only | wc -l)" = 20
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "AP-14: atomic stacked migration candidate pending AP-13 integration"
+          git push origin HEAD:refs/heads/ap-14-stacked-migration-2026-12-13
+          mkdir -p "$RUNNER_TEMP/ap14-stage-evidence"
+          git rev-parse HEAD > "$RUNNER_TEMP/ap14-stage-evidence/commit.txt"
+          git diff-tree --no-commit-id --name-status -r HEAD > "$RUNNER_TEMP/ap14-stage-evidence/changes.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ap14-stacked-candidate
+          path: ${{ runner.temp }}/ap14-stage-evidence
