@@ -452,3 +452,6 @@ AP-14 — [partia 12: importerzy, aliasy i projekt metadanych](../../audits/comm
 
 
 AP-14 — [partia 13: kontekst migracyjny i skan](../../audits/commutative_algebra/2026-12-13-AP-14-migration-context-13.md): kontekst ALG-17/18 PASS bez zmian preview, 28 kwalifikowanych wystąpień sprawdzonych. Izolowany skan 16 etykiet na 04c7029 i cd66d35 uruchomiony przez commit feee0f3 na ap-14-importer-scan-2026-12-13; wynik jeszcze otwarty. PR #46 mergeable=true, merged=false, dwa CI FAIL (49166796653,49166796674). Następnie odbiór artefaktu skanu i rzeczywistych importerów, ograniczone przekazanie, uzgodnienie bazy. Bez ponawiania matematyki.
+
+
+AP-14 — [partia 14: globalni importerzy i testy](../../audits/commutative_algebra/2026-12-13-AP-14-global-importers-14.md): skan 49170628029 PASS, artefakt 16699549074 zweryfikowany; 38 trafień w obu przypiętych drzewach, 29 w donorach, 7 archiwalnych, 2 w teście grafu. Brak dodatkowych aktywnych importerów w sprawdzonych drzewach. Trzy nieaktywne projekty testów gotowe, niewykonane. PR #46 nadal niescalony. Następnie ograniczone przekazanie, uzgodnienie bazy z AP-13 i atomowy kandydat; nie ponawiać matematyki.
