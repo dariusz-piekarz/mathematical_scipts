@@ -1,5 +1,23 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — kryteria bycia bazą, 13.12.2026
+
+Na bazie `0a6d52260` przygotowano `LA01_FiniteBasisCriteria.lean` (blob
+`49578a1ef28ff4648f7a777e7bd1072906197d3b`) i wpis manifestu (blob
+`e23a65be3c24011263b8dd553ff5721cc953d139`)
+dla `cor:lin-baza-kryteria` z LA-01 (wiersz 1045, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`). R3 w odczycie własnym
+zgodne. Założenie skończonego wymiaru `n` pozwala sformułować
+oba ograniczenia liczności. Przy `n` wektorach każdy z warunków
+liniowej niezależności lub rozpinania wystarcza do otrzymania bazy.
+Wybrano lematy obejmujące wymiar zero. S3 w odczycie własnym zgodne.
+`I ↪ Fin n` ogranicza liczność dowolnej rodziny niezależnej, `Fin m`
+określa indeksy rodziny rozpinającej, a `Fin n` określa indeksy
+rodziny poddanej kryterium bazy. Stan `needs_review`.
+Kontrola manifestu przeszła 19/19, a parser Atlasu dopasował wszystkie
+28 etykiet. Uruchomiono rzeczywistą kompilację lokalną i przygotowano
+kandydat do zdalnego audytu. Stan `testing` do rzeczywistej kompilacji.
+
 ## Lean L1.3 — kryteria skończonej wymiarowości, 13.12.2026
 
 Na bazie `84d75ad07` przygotowano `LA01_FiniteDimensional.lean` (blob
@@ -17,9 +35,13 @@ wyraża ograniczenie liczności dowolnego typu indeksów `I`.
 typów `I`.
 Stan `needs_review`.
 Kontrola manifestu przeszła 19/19, a parser Atlasu dopasował wszystkie
-27 etykiet. Próba `lake env lean` w WSL przekroczyła limit 540 s.
-Ponowiono próbę bezpośrednio w Lean i opublikowano kandydat do zdalnego
-audytu Lean/Mathlib. Stan `testing` do rzeczywistej kompilacji.
+27 etykiet. Próby WSL przez `lake env lean` i bezpośrednio w Lean
+przekroczyły limit 540 s. [Zdalny audyt #49119185595](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49119185595)
+na `0a6d52260` zaliczył kompilację całego rejestru, kontrolę aksjomatów
+i rzeczywistą introspekcję Lean. Dla tej deklaracji wypisał
+`propext`, `Classical.choice` i `Quot.sound`.
+[Testy aplikacji w Linuksie](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49119182792/job/151096405721)
+odtworzyły te same 24 niepowodzenia co kandydat z 26 mapowaniami.
 Kolejny fragment obejmuje `cor:lin-baza-kryteria` z LA-01.
 
 ## Lean L1.3 — uzupełnienie pakietu recenzji do 26 mapowań, 13.12.2026

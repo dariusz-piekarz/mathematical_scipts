@@ -1,5 +1,15 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Lean — kryteria bycia bazą
+
+Powiązano `cor:lin-baza-kryteria` z deklaracją `la01_finite_basis_criteria`.
+Dowód używa ograniczenia liczności rodzin niezależnych i oszacowania
+wymiaru rozpiętości skończonej rodziny. Dla rodziny o liczności `finrank K V`
+odrębne lematy Mathlib dają rozpinanie z niezależności i niezależność
+z rozpinania. Forma lematu dla rozpinania z niezależności obejmuje
+`Fin 0`. Kontrola manifestu obejmuje nazwę deklaracji i etykietę.
+Wpis pozostaje `needs_review`.
+
 ## Lean — kryteria skończonej wymiarowości
 
 Powiązano `thm:lin-skonczona-wymiarowosc` z deklaracją

@@ -1,5 +1,37 @@
 # Lokalny onboarding Lean w WSL 2
 
+## LA-01 — kryteria bycia bazą
+
+Z katalogu `application` w WSL Ubuntu 24.04 wykonano:
+
+```sh
+python3 -m unittest tests.test_lean_ci_audit -q
+```
+
+Wynik testów 19/19.
+
+Bezpośrednią kompilację uruchomiono przez `python3 -` w katalogu
+`/home/dariusz/atlas-lean-pilot`, używając poniższego skryptu.
+Wymaga przygotowanych plików `.olean` w katalogach zależności Lake.
+
+```python
+import os
+from pathlib import Path
+import subprocess
+
+project = Path.cwd()
+assert (project / "lean-toolchain").read_text().strip() == "leanprover/lean4:v4.26.0"
+revision = subprocess.check_output(
+    ["git", "-C", str(project / ".lake/packages/mathlib"), "rev-parse", "HEAD"], text=True
+).strip()
+assert revision == "2df2f0150c275ad53cb3c90f7c98ec15a56a1a67"
+libraries = sorted(project.glob(".lake/packages/*/.lake/build/lib/lean"))
+assert project / ".lake/packages/mathlib/.lake/build/lib/lean" in libraries
+environment = os.environ | {"LEAN_PATH": os.pathsep.join(map(str, libraries))}
+target = "/mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application/lean/src/LA01_FiniteBasisCriteria.lean"
+os.execve("/usr/bin/timeout", ["timeout", "540", "/home/dariusz/.elan/bin/lean", target], environment)
+```
+
 ## LA-01 — kryteria skończonej wymiarowości
 
 Wykonano w WSL Ubuntu 24.04 z Pythonem 3.12.3, Lean 4.26.0 i Mathlib
@@ -13,9 +45,10 @@ timeout 540 ~/.elan/bin/lake env lean /mnt/c/Users/DXD/Desktop/projekty/Latex/ma
 ```
 
 Testy przeszły 19/19. Polecenie `lake env lean` przekroczyło limit 540 s.
-Uruchomiono ponownie kompilator Lean bezpośrednio, z `LEAN_PATH` wskazującym
-katalogi `.lake/packages/*/.lake/build/lib/lean` po sprawdzeniu wersji
-Lean i rewizji Mathlib. Wynik kompilacji jest w dzienniku Atlasu.
+Bezpośrednia próba użyła powyższego skryptu z plikiem
+`LA01_FiniteDimensional.lean` jako `target` i również przekroczyła 540 s.
+Rzeczywistą kompilację i kontrolę aksjomatów zakończył pomyślnie
+[zdalny audyt #49119185595](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49119185595).
 
 ## LA-01 — wymiar podprzestrzeni
 
