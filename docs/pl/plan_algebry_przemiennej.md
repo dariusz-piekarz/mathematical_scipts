@@ -287,3 +287,6 @@ AP-09 — [lokalna rewalidacja i pierwszy odczyt, partia 03](../../audits/commut
 
 
 AP-09 — [domknięcie pierwszej stabilizacji](../../audits/commutative_algebra/2026-12-13-AP-09-stabilization-01-completion.md): 7/7 zakresów, ostatni odczyt bez zmian TeX (61a1e13); lokalna rewalidacja dwóch korekt AA-24 PASS, 11/11 zależności zgodnych z ITER6 05c014c. Następnie odrębny drugi odczyt wyłącznie nowej/adaptowanej teorii.
+
+
+AP-09 — [druga stabilizacja](../../audits/commutative_algebra/2026-12-13-AP-09-stabilization-02.md): 7/7 zakresów, 2/2 czyste odczyty nowej/adaptowanej teorii na 61a1e13, bez zmian TeX. Następnie odrębny sceptyczny odbiór +1 tych siedmiu zakresów i pakiet migracyjny (importerzy, właściciele, aliasy, archiwa, manifest), bez powtarzania odebranych dowodów i przykładów. Formalne bramki oraz CI/PDF/resolver otwarte.
