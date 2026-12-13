@@ -1,5 +1,22 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — wybór bazy Hamela ze zbioru rozpinającego, 13.12.2026
+
+Na bazie `b8ed154dc` przygotowano `LA01_HamelBasisFromSpanningSet.lean`
+(blob `6137659b164563b6cdf3a55563df6f2e53d7be61`) i wpis manifestu
+(blob `4c7f33c32b304634746d184332ddc6a4de531a3d`)
+dla `thm:lin-baza-z-generatorow-zorn` z LA-01 (wiersz 1445, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`). R3 w odczycie własnym
+zgodne. `S` rozpina `V`, niezależny `S₀` zawiera się w `S`,
+a wybrana baza zawiera `S₀` i składa się z wektorów `S`.
+Dowód klasyczny stosuje tę konstrukcję także do `S₀ = ∅`.
+S3 w odczycie własnym zgodne. Oba zbiory mają typ `Set V`, a wektory bazy
+tworzą obraz `Set.range basis`. Zawierania dotyczą tego samego `V`.
+Stan `needs_review`.
+Kontrola manifestu przeszła 19/19, a parser Atlasu dopasował wszystkie
+30 etykiet. Kandydat czeka na kompilację i kontrolę aksjomatów w Lean CI.
+Po wynikach CI przygotować punkt wznowienia pakietu L1.3.
+
 ## Lean L1.3 — istnienie bazy Hamela, 13.12.2026
 
 Na bazie `35e42f5b9` przygotowano `LA01_HamelBasisExistence.lean` (blob
@@ -16,7 +33,10 @@ Stan `needs_review`.
 Sprawdzono odsyłacz do `LST-26::thm:choice-zorn` w skrypcie
 (blob źródła `a67f45006dcf0a40cdb5d8b7b6f7b7d2947fa4d2`).
 Test manifestu przeszedł 19/19, a parser Atlasu dopasował wszystkie
-29 etykiet. Stan `testing` do rzeczywistej kompilacji Lean w CI.
+29 etykiet. [Zdalny audyt #49125076295](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49125076295)
+na `e5a03376e` zaliczył kompilację całego rejestru, kontrolę aksjomatów
+i rzeczywistą introspekcję Lean. Dla tej deklaracji wypisał
+`propext`, `Classical.choice` i `Quot.sound`.
 Kolejny fragment obejmuje `thm:lin-baza-z-generatorow-zorn`.
 
 ## Lean L1.3 — pakiet recenzji 28 mapowań, 13.12.2026

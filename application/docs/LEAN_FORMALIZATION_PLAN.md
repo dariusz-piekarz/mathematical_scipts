@@ -1,5 +1,14 @@
 # Lean Formalization — plan wdrożenia do Atlasu matematycznego
 
+## Wybór bazy Hamela ze zbioru rozpinającego
+
+Przydział tej partii obejmuje formalizację istniejącego twierdzenia
+`thm:lin-baza-z-generatorow-zorn` z LA-01 (wiersz 1445, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`) w `LA01_HamelBasisFromSpanningSet.lean`
+i jeden wpis manifestu. Stan `needs_review`. Recenzja obejmuje
+założenia rozpinania przez `S` oraz niezależności `S₀ ⊆ S`, oba
+zawierania `S₀ ⊆ Set.range basis ⊆ S` i wybór bazy dla pustego `S₀`.
+
 ## Istnienie bazy Hamela i rozszerzanie zbioru niezależnego
 
 Przydział tej partii obejmuje formalizację istniejącego twierdzenia

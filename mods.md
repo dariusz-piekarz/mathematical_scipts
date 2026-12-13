@@ -1,5 +1,14 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Lean — wybór bazy Hamela ze zbioru rozpinającego
+
+Powiązano `thm:lin-baza-z-generatorow-zorn` z deklaracją
+`la01_hamel_basis_from_spanning_set`. `Basis.extendLe` wybiera bazę
+z zadanego zbioru rozpinającego. Dokładne twierdzenia o obrazie
+tej bazy dają oba zawierania. Wybór początkowego zbioru pustego
+daje bazę wewnątrz samego zbioru rozpinającego. Test manifestu
+obejmuje etykietę i deklarację, a wpis ma stan `needs_review`.
+
 ## Lean — istnienie bazy Hamela
 
 Powiązano `thm:lin-istnienie-bazy-zorn` z deklaracją

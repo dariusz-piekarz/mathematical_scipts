@@ -158,6 +158,7 @@ class LeanSourcePinTests(unittest.TestCase):
                 "la01-finite-dimensional-characterizations": "thm:lin-skonczona-wymiarowosc",
                 "la01-finite-basis-criteria": "cor:lin-baza-kryteria",
                 "la01-hamel-basis-exists-and-extends": "thm:lin-istnienie-bazy-zorn",
+                "la01-hamel-basis-from-spanning-set": "thm:lin-baza-z-generatorow-zorn",
             },
         )
         canonical = "chapters/pl/linear_algebra/01-przestrzenie-wektorowe.tex"
