@@ -139,3 +139,16 @@ Przypięte źródła ITER6: `05c82e19fe65d9fb4eb2b77ae368f0d631ec9b2e`, katalog 
 | Razem | 81/81 | 0 |
 
 Bez korekt źródeł i bez zmian formalnych statusów matematycznych. Skumulowane pokrycie przesiewania: 412/782 (52,69%), 370 pozycji katalogowych pozostaje. Nadal jest to suma odczytów z przypiętych wersji, nie atomowy odbiór najnowszego HEAD; kontrola zmian, szkiców i niekatalogowanych przyrostów pozostaje otwarta. Bez ponawiania matematyki. Następnie AM1, AM2, RTPC, HA, FA, OP i pozostałe nieprzesiane działy; na końcu różnice względem przypiętych wersji oraz szkice. Centralna integracja i bramki techniczne dotychczasowych korekt pozostają otwarte.
+
+## Partia 8 — AM1, AM2 i RTPC
+
+Przypięte źródła ITER6: `0ac7efa4bb1e424d02980cfeed1a0a2a78870aca`, katalog `global_library_inventory.json` blob `97b6f464c2f395bba125198f6468ebd8e706451b` (782 pozycje, 37 działów). Odczytano AGENTS.md i standard terminologiczny z gałęzi naprawczej. Pełne źródła UTF-8 z tablic chapters poniższych działów przesiano w ośmiu partiach (13+12+12, 14+13+13, 15+14), bez korzystania z indeksu wyszukiwania. Wzorzec snop/źdźb/kieł/kopieł/kokieł/stalk/costalk/germ/sheaf, z pominięciem stabilnych argumentów etykiet i odsyłaczy. Ścieżki i rzeczywiste bloby odtwarzalne z przypiętego commitu.
+
+| Dział katalogowy | Odczytane źródła | Trafienia wymagające analizy |
+|---|---:|---:|
+| mathematical_analysis_i (AM1) | 37/37 | 0 |
+| mathematical_analysis_ii (AM2) | 40/40 | 0 |
+| extended_differentiation_integration (RTPC) | 29/29 | 0 |
+| Razem | 106/106 | 0 |
+
+Bez korekt źródeł, bez dodatkowych audytów matematycznych i bez awansu formalnych statusów. Skumulowane pokrycie przesiewania: 518/782 (66,24%), pozostają 264 pozycje katalogowe. Jest to nadal suma kontroli przypiętych wersji, nie atomowy odbiór bieżącego HEAD. Następnie HA, AF/FA, OP, pozostałe działy oraz szkice i przyrosty; końcowa kontrola zmian i centralna integracja pozostają otwarte.
