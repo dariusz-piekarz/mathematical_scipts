@@ -18,6 +18,17 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
         if not canonical.is_dir():
             self.skipTest("canonical repository chapters not available")
         expected = (
+            ("ALG-16", "AP-13", "ga:def:proj-veronese"),
+            ("ALG-16", "AP-13", "ga:lem:proj-veronese-generation"),
+            ("ALG-16", "AP-13", "ga:def:proj-saturated-ideal"),
+            ("ALG-16", "AP-13", "ga:def:proj-hilbert-function"),
+            ("ALG-16", "AP-13", "ga:thm:proj-hilbert-series"),
+            ("ALG-16", "AP-13", "ga:thm:proj-hilbert-polynomial"),
+            ("ALG-16", "AP-13", "ga:cor:proj-hilbert-additivity"),
+            ("ALG-16", "AP-13", "ga:ex:proj-hilbert-hypersurface"),
+            ("ALG-16", "AP-13", "ga:lem:proj-graded-prime-filtration"),
+            ("ALG-16", "AP-13", "ga:lem:proj-graded-noether-normalization"),
+            ("AP-13", "ALG-16", "ga:ex:proj-veronese-conic"),
             ("ALG-00", "AA-09", "aa:ch:pierscienie"),
             ("ALG-00", "AA-11", "aa:ch:wielomiany"),
             ("ALG-01", "AA-12", "aa:tw:radical-intersection-primes"),
@@ -284,6 +295,10 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                             (source, literal),
                         ).fetchall()
                         expected_counts = {
+                            ("ALG-16", "AP-13", "ga:lem:proj-veronese-generation"): 2,
+                            ("ALG-16", "AP-13", "ga:ex:proj-hilbert-hypersurface"): 2,
+                            ("ALG-16", "AP-13", "ga:lem:proj-graded-prime-filtration"): 3,
+                            ("ALG-16", "AP-13", "ga:lem:proj-graded-noether-normalization"): 2,
                             ('AP-06', 'AA-18', 'aa:tw:tensor-right-exact'): 2,
                             ('AP-06', 'KAT-24', 'cat:thm:derived-les'): 3,
                             ('AP-06', 'KAT-24', 'cat:thm:tor-balanced'): 3,

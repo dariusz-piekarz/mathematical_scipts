@@ -105,6 +105,16 @@ CURRENT_READING_LITERALS = {
 
 # Explicit label-level AP migration; a chapter-level map is not valid for AA-12/13.
 AP_TARGETS = {
+    ("ALG-16", "ga:def:proj-veronese"): ("AP-13", "ga:def:proj-veronese"),
+    ("ALG-16", "ga:lem:proj-veronese-generation"): ("AP-13", "ga:lem:proj-veronese-generation"),
+    ("ALG-16", "ga:def:proj-saturated-ideal"): ("AP-13", "ga:def:proj-saturated-ideal"),
+    ("ALG-16", "ga:def:proj-hilbert-function"): ("AP-13", "ga:def:proj-hilbert-function"),
+    ("ALG-16", "ga:thm:proj-hilbert-series"): ("AP-13", "ga:thm:proj-hilbert-series"),
+    ("ALG-16", "ga:thm:proj-hilbert-polynomial"): ("AP-13", "ga:thm:proj-hilbert-polynomial"),
+    ("ALG-16", "ga:cor:proj-hilbert-additivity"): ("AP-13", "ga:cor:proj-hilbert-additivity"),
+    ("ALG-16", "ga:ex:proj-hilbert-hypersurface"): ("AP-13", "ga:ex:proj-hilbert-hypersurface"),
+    ("ALG-16", "ga:lem:proj-graded-prime-filtration"): ("AP-13", "ga:lem:proj-graded-prime-filtration"),
+    ("ALG-16", "ga:lem:proj-graded-noether-normalization"): ("AP-13", "ga:lem:proj-graded-noether-normalization"),
     ("AA-12", "aa:tw:radical-intersection-primes"): ("AP-01", "aa:tw:radical-intersection-primes"),
     ("AA-12", "aa:def:ideal-radical"): ("AP-01", "aa:def:ideal-radical"),
     ("AA-12", "aa:def:localization"): ("AP-02", "aa:def:localization"),
@@ -122,6 +132,10 @@ AP_TARGETS = {
 
 # Actual rewritten source literals, independent from aliases under test.
 AP_REWRITTEN = {
+    ("ALG-17", "ALG-16", "ga:thm:proj-hilbert-polynomial"): "AP-13",
+    ("ALG-18", "ALG-16", "ga:thm:proj-hilbert-polynomial"): "AP-13",
+    ("ALG-19", "ALG-16", "ga:lem:proj-graded-prime-filtration"): "AP-13",
+    ("ALG-24", "ALG-16", "ga:lem:proj-veronese-generation"): "AP-13",
     ("ALG-01", "AA-12", "aa:tw:radical-intersection-primes"): "AP-01",
     ("ALG-01", "AA-13", "aa:tw:hilbert-basis"): "AP-03",
     ("ALG-04", "AA-12", "aa:tw:localization-universal"): "AP-02",

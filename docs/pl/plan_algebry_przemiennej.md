@@ -437,3 +437,6 @@ AP-13 — [preview i pakiet przekazania 04](../../audits/commutative_algebra/202
 
 
 AP-13 — [atomowa aktywacja 05](../../audits/commutative_algebra/2026-12-13-AP-13-activation-05.md): baza f27ce5a4ed37ae476fc358e102a64974418aaa4c, AP-13 6f94b4be566c2eaeb61267d2771c7e36b4518936, ALG-16 80260d8e18d356e6af76ad1a9ee2968e150d240b. Użytkownik odpowiedział „k” bezpośrednio na prośbę o zatwierdzenie pakietu 04; ograniczony przydział AP-owner obejmuje dokładnie 10 jednostek ALG-16, niezbędny kontekst i cztery odsyłacze ALG-17/18/19/24, archiwum, aliasy, metadane i technikę. Pozostałe przydziały zachowane. Praca na osobnym kandydacie, bez zmian ITER6 do scalenia. 63 etykiety, 28 dowodów, 13 przykładów ALG zachowane, 10 aliasów, 3 manifesty, cztery rejestry, master/katalog 13/13, test regresji. Technika i globalni importerzy otwarte. Bez ponawiania matematyki.
+
+
+AP-13 — [bramka referencji i technika 06](../../audits/commutative_algebra/2026-12-13-AP-13-reference-gate-and-technical-preparation-06.md): 49162653546 resolver PASS, 37 książek, 6 zmienionych dokumentów, 0 blokerów; cała bramka FAIL na jednym REVIEW RTPC-20 poza przydziałem. Pięć innych workflow PASS. Uzgodniono oczekiwania testu grafu z migracją AP-13; testy/PDF i formalizacja otwarte. Właściciel RTPC/koordynator rozlicza integral-domain, nie zmieniać cudzego źródła. Bez ponawiania matematyki.
