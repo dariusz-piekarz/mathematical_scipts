@@ -1312,3 +1312,11 @@ Właściciel AT, kontynuacja 7ef1dbf, gałąź [repair/at-21-dk01-2026-12-12](ht
 ### AT-23 — aktywny przydział DK-01 (13.12.2026)
 
 Właściciel AT, kontynuacja 7ef1dbf wyłącznie AT-23, gałąź repair/at-23-dk01-2026-12-13, baza 2a8a9ad6b7217631b3b170b13121428ba4c35fc2. Źródło chapters/pl/algebraic_topology/23-kohomologia-z-nosnikami-zwartymi-i-homologia-borel-moore-a.tex, blob b0386cb852ddd00675a53da312ac24b32cedaf8a; historyczne E3/DG-01 na tym blobie. PR #33 (AT-22) pozostaje oddzielnym kandydatem centralnym. Nie modyfikować go. Pierwsza partia: sekcje 1–2, względna kohomologia singularna, granica prosta, właściwość odwzorowań i stopień zero. Następnie sekcja 3 w partiach. Jeden lokalny odczyt napraw R3/S3, bez powtarzania odebranych audytów.
+
+### AT-23 — DK-01 sekcje 1–2 (13.12.2026)
+
+Właściciel AT, przydział 7ef1dbf. Blob b0386cb852ddd00675a53da312ac24b32cedaf8a -> 4ffd6c7c717ea7a74984c8eb9fe3af5bde468ed6, commit 7d313d20d3dc4e90a3818a373a39a7d6de648aa9. 18 grup korekt i 4 doprecyzowania, R3/S3 PASS, 148/1668 wierszy, 2/8 sekcji, 1/6 dowodów, 1/10 przykładów. [Raport](../../audits/algebraic_topology/2026-12-13-AT-23-DK01-sections-01-02.md).
+
+### AT-23 — DK-01 sekcja 3, partia 1 (13.12.2026)
+
+Właściciel AT, przydział 7ef1dbf. Blob 4ffd6c7c717ea7a74984c8eb9fe3af5bde468ed6 -> 43e4d911aab83dde79cc80a54487036bf42b35ac, commit 161fb27dbdf8bcd0f7f60f07a91e4ecc63697a2e. 12 grup napraw, R3/S3 PASS dla definicji kompleksu de Rhama z nośnikami zwartymi, lematu o całkowaniu na prostej, przykładu pierwotnej i opisu listingu. Pokrycie skumulowane 331/1738 wierszy, 2/8 pełnych sekcji i pierwsza partia sekcji 3, 2/6 dowodów, 2/10 przykładów, 1/2 listingów źródłowo. Wszystkie 14 etykiet i oba listingi zachowane; 5/5 dotychczasowych zależności sprawdzonych (AT-24 tematyczna). [Raport](../../audits/algebraic_topology/2026-12-13-AT-23-DK01-section-03-part-01.md). Historyczne E3/DG-01 zachowane. CI/PDF, archiwa, resolver, wykonawcze walidatory otwarte. PR #33 bez zmian. Następnie AT-23 sekcja 3, partia 2 — właściwość odwzorowania i stopień na prostej oraz początek lokalnego rachunku na R^n.
