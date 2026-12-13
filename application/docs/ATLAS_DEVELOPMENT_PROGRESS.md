@@ -1,5 +1,39 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — pakiet recenzji 23 mapowań, 13.12.2026
+
+Kandydat `6f6a13c7b601b2116c5ae0bab19f79d981fe1451` zawiera 23 mapowania.
+Pięć zachowuje wcześniejszy status `approved` (LST-01). Pozostałe 18
+ma status `needs_review`, w tym 4 w LST-02 i 14 w LA-01. Porównanie
+z `92f1505553a077872b5a8e4d450320d6a2750441` wykazało zgodność wszystkich
+20 poprzednich wpisów, ich plików Lean, trzech źródeł TeX, przypiętych
+wersji i workflow audytu Lean.
+[Wcześniejszy wykaz](LEAN_FORMALIZATION_PLAN.md#zakres-niezależnej-recenzji-l13)
+pozostaje aktualny w zakresie 15 otwartych pozycji. Dochodzą trzy tezy LA-01.
+
+| Etykieta i wiersz | Plik Lean i blob Git | Zakres recenzji |
+|---|---|---|
+| `cor:lin-bazy-rowna-liczba`, 996 | `LA01_FiniteBases.lean`, `017fe324eb48466d9b6758ce549f5f44d83f342e` | Równość liczności dwóch skończonych baz, także dla bazy pustej. |
+| `thm:lin-wspolrzedne`, 1224 | `LA01_FiniteBasisCoordinates.lean`, `ca25623286f88c5ec49427ad3709a50ce5846ce8` | Istnienie i jednoznaczność współczynników oraz izomorfizm do `Fin n → K`. |
+| `thm:lin-wspolrzedne-hamela`, 1529 | `LA01_HamelCoordinates.lean`, `9547e73acaf7fdb5a8d43ff3db212a8ac41482a1` | Suma po skończonym nośniku, izomorfizm i zerowość przy pustym zbiorze indeksów. |
+
+Źródło LA-01 ma blob `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`,
+a manifest `29d75a29610915063932d0d0f89d02898e8545b7`. Dla wszystkich
+23 etykiet parser Atlasu potwierdził przypisanie do obiektu. Testy manifestu
+przeszły 19/19. Wyniki recenzji należy przypisać do etykiet i tych wejść.
+[Audyt Lean #49089969240](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49089969240)
+przeszedł na kandydacie. Zaliczył kompilację całego rejestru, kontrolę
+aksjomatów i rzeczywistą introspekcję Lean. Dla twierdzenia o bazach Hamela
+wypisał `propext`, `Classical.choice` i `Quot.sound`.
+[CI Atlasu #49089969207](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49089969207)
+na tym samym kandydacie nadal ma 24 niepowodzenia testów aplikacji
+na każdej z dwóch platform. Logi nie wskazują niepowodzenia testów Lean.
+
+Dla toru L1.5 sprawdzono teraz dostępność lokalnego runtime. Ollama
+nie jest dostępna w `PATH` Windows ani WSL Ubuntu 24.04. W WSL nie ma
+domyślnego katalogu `~/.ollama/models/manifests`. Pilotaż inferencji
+wymaga zainstalowanego lokalnego runtime i ustalenia przypiętych wag.
+
 ## Lean L1.3 — współrzędne w bazie Hamela, 13.12.2026
 
 Na bazie `2aee26442` dodano `LA01_HamelCoordinates.lean` (blob
