@@ -14,7 +14,22 @@ import sympy as sp
 X,T=sp.symbols('X T')
 
 
+AP09 = Path(__file__).resolve().parents[2] / "chapters/pl/commutative_algebra/09-wymiar-krulla-wysokosc-idealow-i-wymiar-lokalny.tex"
+
+def migrated_active():
+    return not os.getenv("AA40_SOURCE") and AP09.is_file()
+
+def migrated_dimension_source():
+    text = AP09.read_text(encoding="utf-8")
+    a = text.index(r"\section{Wymiar rozszerzeń całkowitych}")
+    b = text.index(r"\subsection{Drugi dowód wzoru wymiarowego dla dziedzin}", a)
+    c = text.index(r"\begin{przyklad}[Krzywa o osobliwości ostrzowej]", b)
+    d = text.index(r"\section{Wysokość ideału i wymiar lokalny}", c)
+    return text[a:b] + text[c:d]
+
 def source_text():
+    if migrated_active():
+        return migrated_dimension_source()
     explicit=os.getenv('AA40_SOURCE')
     candidates=[explicit] if explicit else [
         str(Path(__file__).with_name('AA-40-audyt-I-zrodlo.tex')),
@@ -43,10 +58,10 @@ class SourceIntegrity(unittest.TestCase):
         if split_active():
             ap=re.findall(r'\\label\{([^}]+)\}',integral_source())
             self.assertEqual(len(ap),len(set(ap)))
-            self.assertEqual(len(labels),5)
+            self.assertEqual(len(labels),6 if migrated_active() else 5)
             self.assertEqual(len(ap),19)
             self.assertFalse(set(ap)&set(labels))
-            self.assertEqual(len(set(ap)|set(labels)),23+1)
+            self.assertEqual(len(set(ap)|set(labels)),25 if migrated_active() else 24)
         else:
             self.assertGreaterEqual(len(labels),23)
     def test_internal_refs_resolve(self):
