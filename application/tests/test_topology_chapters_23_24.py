@@ -221,7 +221,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
         self.assertIn(
             r"\label{fig:node-normalization-exact-sequence}", src
         )
-        self.assertIn(r"\xrightarrow{\ a\mapsto(a,a)\ }k^2", src)
+        self.assertIn(r"$\eta_p(a)=(a,a)$ i $\Delta_p(a_+,a_-)=a_+-a_-$.", src)
         for prime in (2, 3, 5, 7):
             with self.subTest(characteristic=prime):
                 diag = {(a, a) for a in range(prime)}
@@ -238,7 +238,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
 
     def test_nodal_curve_ordinary_and_intersection_cohomology(self):
         src = self.sources["25"]
-        self.assertIn(r"H^1(C;k)=k", src)
+        self.assertIn(r"$H^i(C;k)\cong k$ dla $i=0,1,2$", src)
         self.assertIn(r"IH^1(C;k)=0", src)
         self.assertIn(r"\nu_*k_{\mathbb P^1}[1]", src)
         # Global constants on connected P1 map via equal values
@@ -246,7 +246,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
         for a in range(-8, 9):
             self.assertEqual(a-a, 0)
         self.assertIn(
-            r"Z długiego ciągu kohomologii otrzymujemy fragment", src
+            r"\xrightarrow{\delta} H^1(C;k)\to0.", src
         )
 
     def test_nodal_normalization_is_small_but_surface_blowup_not(self):
@@ -277,13 +277,19 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
     def test_at24_audit_i_hypotheses_semismall_proof_and_diagram(self):
         src = self.sources["25"]
         for fragment in (
-            "na przestrzeniach niezwartych",
-            r"$\mathbb D_XIC_X(k)\simeq IC_X(k)$",
-            "dla $k=\\Q$",
-            r"$\operatorname{codim}_\C X_r\ge2r$ dla każdego $r\ge1$",
-            r"$2\dim_\C f^{-1}(x)\le\dim_\C Y-\dim_\C S$",
-            r"$\operatorname{codim}_\C\{0\}=2=2\dim_\C f^{-1}(0)$",
-            r"$H^0(i_0^*P)\cong H^2(\mathbb P^1;\Q)\cong\Q$",
+            "dla niezwartych przestrzeni",
+            "używamy tutaj łańcuchów skończonych, a nie lokalnie",
+            r"\mathbb D_X IC_X(k)\simeq IC_X(k)",
+            r"przyjmujemy $k=\Q$",
+            r"$\operatorname{codim}_\C X_r\ge2r$ dla każdego",
+            r"całkowitego $r\ge1$, a \emph{małe}",
+            r"$2\dim_\C f^{-1}(x)\le d-\dim_\C S$",
+            "z niepustą czystowymiarową dziedziną wymiaru $d$",
+            r"$X_1=\{0\}$",
+            r"$\operatorname{codim}_\C X_1=2$",
+            r"$f^{-1}(0)\cong\mathbb P^1$",
+            r"Krotność wyznaczamy stosując $H^0(i_a^*(-))$:",
+            r"lewa strona daje $H^2(\mathbb P^1;\Q)\cong\Q$",
             "Zatem $m=1$",
             r"\fill[manifoldred] (-3.18,0)",
             r"\fill[manifoldred] (-2.92,0)",
@@ -302,11 +308,15 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
         for fragment in (
             "Niech $X$ będzie $n$-wymiarową warstwową",
             r"a $\bar p$ klasyczną perwersyjnością na $X$.",
-            r"$k$ ciałem, a $i_x:\{x\}\hookrightarrow X$",
-            "wymiaru zespolonego $d$, $k$ ciałem, a $L$",
-            "Niech $X$ będzie zespoloną odmianą algebraiczną,",
-            r"$k$ ciałem, a $j:U=X_{\mathrm{reg}}\hookrightarrow X$",
-            r"$\nu:\widetilde X\to X$ normalizacją.",
+            r"Dla każdego $x\in X$ niech $i_x:\{x\}\hookrightarrow X$",
+            r"czystego wymiaru zespolonego $d\in\Z$, $d\ge0$",
+            r"$k$ ciałem, a $L$ lokalnym systemem skończeniewymiarowych",
+            "Niech $X$ będzie zespoloną odmianą algebraiczną",
+            r"skończonego typu, $k$ ciałem, $U\subseteq X$ otwartym",
+            r"$k$ ciałem. Niech $U=X_{\mathrm{reg}}$",
+            r"oraz $j:U\hookrightarrow X$ jej zanurzeniem.",
+            r"\nu:\widetilde X\to X,",
+            r"Odwzorowanie $\nu$ jest ograniczeniem normalizacji",
             r"zachodzi $\operatorname{codim}_\C X_r>2r$ dla każdego",
             r"Niech $f:\widetilde{\C^2}\to\C^2$ będzie rozdmuchaniem",
         ):
