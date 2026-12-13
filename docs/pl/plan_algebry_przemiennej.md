@@ -446,3 +446,6 @@ AP-13 — przekazanie do centralnego odbioru (13.12.2026), kandydat `0f9ed9d642e
 
 
 AP-14 — [nieaktywny pakiet migracyjny 11](../../audits/commutative_algebra/2026-12-13-AP-14-migration-preview-11.md). Merytoryka zamknięta (16/16 historycznych jednostek, 10 dowodów, 3 przykłady, 2+1 nowej teorii), blob 8cd0d8359d7af5abfa8d8a4205bf11b3764311ad. Preview ALG-17/18 943ae946/f785df6: 16 etykiet przenoszonych, 153 pozostające, 80/80 zachowanych dowodów, 25/25 przykładów po normalizacji odsyłaczy. 16 projektowanych aliasów; skan 14/25 ALG, reszta i AP otwarte. PR #46 nadal niescalony i mergeable=false; ITER6 939140b bez AP-13. Nie aktywować AP-14 na niezgodnej bazie, nie ingerować w PR #46. Następnie dokończyć mapę importerów i aliasów, potwierdzić kontekst preview i ograniczony przydział migracyjny oraz uzgodnić bazę. Bez ponawiania matematyki.
+
+
+AP-14 — [partia 12: importerzy, aliasy i projekt metadanych](../../audits/commutative_algebra/2026-12-13-AP-14-migration-metadata-12.md): ALG 25/25, AP 13/13; brak trafień poza donorami, 16/16 aliasów bez kolizji na przypiętych konfiguracjach. Projekt mastera, katalogu, dwóch manifestów, czterech rejestrów, archiwów i testów zapisany, bez aktywacji. PR #46 merged=false, mergeable=false. Następnie kontrola kontekstu preview, globalni importerzy i uzgodnienie bazy. Bez ponawiania matematyki.
