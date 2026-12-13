@@ -449,3 +449,6 @@ AP-14 — [nieaktywny pakiet migracyjny 11](../../audits/commutative_algebra/202
 
 
 AP-14 — [partia 12: importerzy, aliasy i projekt metadanych](../../audits/commutative_algebra/2026-12-13-AP-14-migration-metadata-12.md): ALG 25/25, AP 13/13; brak trafień poza donorami, 16/16 aliasów bez kolizji na przypiętych konfiguracjach. Projekt mastera, katalogu, dwóch manifestów, czterech rejestrów, archiwów i testów zapisany, bez aktywacji. PR #46 merged=false, mergeable=false. Następnie kontrola kontekstu preview, globalni importerzy i uzgodnienie bazy. Bez ponawiania matematyki.
+
+
+AP-14 — [partia 13: kontekst migracyjny i skan](../../audits/commutative_algebra/2026-12-13-AP-14-migration-context-13.md): kontekst ALG-17/18 PASS bez zmian preview, 28 kwalifikowanych wystąpień sprawdzonych. Izolowany skan 16 etykiet na 04c7029 i cd66d35 uruchomiony przez commit feee0f3 na ap-14-importer-scan-2026-12-13; wynik jeszcze otwarty. PR #46 mergeable=true, merged=false, dwa CI FAIL (49166796653,49166796674). Następnie odbiór artefaktu skanu i rzeczywistych importerów, ograniczone przekazanie, uzgodnienie bazy. Bez ponawiania matematyki.
