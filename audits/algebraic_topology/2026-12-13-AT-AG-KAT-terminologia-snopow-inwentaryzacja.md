@@ -52,3 +52,33 @@ Z polecenia kontynuacji wykonano korekty na istniejącej gałęzi naprawczej AT-
 Łącznie 70 zmienionych wierszy. Odczyt końcowych różnic na czterech aktualnych blobach: liczby wierszy, wyrażenia matematyczne w delimitowanych trybach, polecenia label/ref/eqref/atlasref oraz begin/end zachowane (porównanie statyczne JS, nie produkcyjny resolver). Poprawiono również uzgodnienie rodzaju gramatycznego; podpis normalizacji na źdźbłach i tytuł dotyczący kohomologii włókna Milnora nie utożsamiają różnych obiektów. AT-26 wiersz 649 dotyczy systemu lokalnego, więc pozostawiono „włókno”. Pozostałe kiełki w AT-26 (730, 1291) oraz AT-28 (81, 929) odnoszą się do funkcji lub sekcji. Nie zmieniano formuł, hipotez, przykładów rachunkowych ani historycznych odsyłaczy. AT-24 w 2027 doprecyzowano element źdźbła, nie jego całość. Historyczne dowody odbiorów nie są nadpisywane; lokalna kontrola językowa nie nadaje nowego E3/DG-01. AT-24 zależność AT-28 zmieniła się językowo; uwzględnić przy uzgodnieniu rejestrów i odczycie wpływu.
 
 Katalog new_chapters.json oraz lista drafts global_detail_audit.json nie wskazały ścieżek AT; brak pełnego drzewa repozytorium uniemożliwia wykluczenie niezarejestrowanych szkiców. Przesiewanie 37/37 katalogowych AT zakończone, korekty czterech wskazanych źródeł zapisane. Pozostaje rozliczenie aktualnych rejestrów, zgodności wejść ITER6, ewentualnych szkiców i CI/PDF. Nie uruchomiono pełnego CI ani nie scalono. Następny zakres kontroli odczytowej: AG, następnie KAT. AT-24 sekcja 10 nadal wstrzymana.
+
+## Partia 4 — AG/ALG, wszystkie trzy tomy
+
+Źródło odczytu: ITER6 przypięte do 60000be6ae98496ea10800bc2aa133a7f847986a. Kontrola kandydatów w 25/25 aktywnych pozycjach katalogowych (AG = ALG w odsyłaczach), z oceną kontekstu. Odczyt AGENTS.md i standardów z gałęzi naprawczej, bez zmian względem partii 3. W terminologii geometrii algebraicznej zachować również odrębne **włókno snopa modułów nad ciałem reszt**, tj. M(x)=M_x/m_x M_x, różne od źdźbła M_x; nie zamieniać nazw włókien wiązek, morfizmów ani produktów włóknistych.
+
+| Rozdziały | Wynik |
+|---|---|
+| AG-00–03 | Brak kandydatów do korekty; AG-03: włókna rozdmuchania. |
+| AG-04 | Poprawne rozróżnienie źdźbła i kiełka; włókna rodzin zachowane. |
+| AG-05–10 | Włókna geometryczne, wiązki, kiełki funkcji i zbiorów analitycznych; bez zamian. |
+| AG-11–15 | Źdźbła snopów i kiełki sekcji używane zgodnie z kontekstem. |
+| AG-16 | Włókno snopa nad ciałem reszt zdefiniowane jawnie w wierszach 1987–1988; poprawne, zachowane. |
+| AG-17–20 | Włókna rodzin, morfizmów, wiązek; źdźbła w AG-18 poprawne. |
+| AG-21 | Wiersz 4994: element pierścienia lokalnego to kiełek funkcji, nie źdźbło. |
+| AG-22 | Włókna deformacji; bez zamian. |
+| AG-23 | Dziewięć wierszy: nazwy źdźbeł modułów i sprawdzanie własności na źdźbłach. |
+| AG-24 | Włókna ilorazów i wiązek; bez zamian. |
+
+Zarejestrowane szkice z global_detail_audit.json na przypiętej ITER6: drafts/pl/algebraic_geometry/22-teoria-deformacji-i-kompleks-kotangensowy.tex (7cf7644591267d4d1a3522cee2bb40dedd7487f8), drafts/pl/algebraic_geometry/24-geometryczna-teoria-niezmiennikow.tex (615c7407e5321976c1b82251fc647e16899b9c45) — 2/2 odczytane, bez koniecznych korekt terminologii snopów. Nie wykluczono szkiców poza rejestrami.
+
+Korekty zapisano na gałęzi naprawczej AT-24 po sprawdzeniu identyczności blobów obu źródeł z bieżącą ITER6. Wyszukanie otwartych PR dla ALG zwróciło PR #36 AP-10; jego lista zmienionych plików obejmuje AG-04/17 i manifesty, nie obejmuje AG-21/23. Tych zakresów AP nie modyfikowano. Brak kompletnego potwierdzenia lokalnych przydziałów — przed integracją wymagana koordynacja z właścicielem AG.
+
+| Rozdział | Blob przed | Blob po | Zmienione wiersze | Commit |
+|---|---|---|---|---|
+| AG-21 | a662663f7a7bdba2b60d75cf179a439001e70709 | b436194b51bdedff016faf22c5dd432d2bcf4c14 | 4994 | c55af9f060b44f420f6327baddd65a005495eec2 |
+| AG-23 | 14095365c42fff688a6d30ab7e2b29fb483f44cb | c809617bf37db38bf32730e57d42e7d8e51aa0ac | 143, 230, 281, 396, 812, 941, 988, 1011, 1024 | 9fbe025d24731b00fb55331268d48f842469e52c |
+
+Lokalna kontrola końcowa 2/2: porównanie aktualnych blobów z przypiętą ITER6 potwierdza identyczną liczbę wierszy, zachowanie wyrażeń matematycznych w delimitowanych trybach, label/ref/eqref/atlasref oraz begin/end. Łącznie 10 zmienionych wierszy, brak pozostałych błędnych wystąpień kiełka w AG-23; bez ponawiania matematyki i nadawania E3/DG-01/DK-01. Nie uruchomiono produkcyjnego resolvera/CI/PDF. Manifesty, rejestry i integracja pozostają otwarte. AG-04/17 wymagają jedynie kontroli terminologii rzeczywistej różnicy po integracji AP-10, nie ponawiania całego audytu.
+
+Pokrycie katalogowe AT+AG: 62/112 (55,36%), AG 25/25 i 2/2 zarejestrowane szkice; łącznie 6 źródeł skorygowanych (80 wierszy). Następnie KAT-00–49 i szkice, przed powrotem do AT-24 sekcji 10.
