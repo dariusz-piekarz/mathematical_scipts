@@ -290,3 +290,6 @@ AP-09 — [domknięcie pierwszej stabilizacji](../../audits/commutative_algebra/
 
 
 AP-09 — [druga stabilizacja](../../audits/commutative_algebra/2026-12-13-AP-09-stabilization-02.md): 7/7 zakresów, 2/2 czyste odczyty nowej/adaptowanej teorii na 61a1e13, bez zmian TeX. Następnie odrębny sceptyczny odbiór +1 tych siedmiu zakresów i pakiet migracyjny (importerzy, właściciele, aliasy, archiwa, manifest), bez powtarzania odebranych dowodów i przykładów. Formalne bramki oraz CI/PDF/resolver otwarte.
+
+
+AP-09 — [sceptyczny odbiór +1](../../audits/commutative_algebra/2026-12-13-AP-09-skeptical-04.md): 7/7 PASS, 2+1 nowej/adaptowanej teorii na 61a1e13, bez zmian TeX. 11/11 zależności i 4/4 źródła macierzyste zgodne z ITER6 ca49300. Następnie pakiet migracyjny i importerzy; bez dalszych odczytów matematycznych tych zakresów. Formalne bramki i CI/PDF/resolver otwarte.
