@@ -11,7 +11,21 @@ x=sp.Symbol('x')
 REPO_SOURCE=Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/24-calokowitosc-i-twierdzenia-o-idealach-pierwszych.tex'
 SOURCE=Path(os.environ.get('AA40_SOURCE',str(REPO_SOURCE if REPO_SOURCE.exists() else '/mnt/data/AA-40-audyt-II-zrodlo.tex')))
 
-def tex(): return SOURCE.read_text(encoding='utf8')
+AP09 = Path(__file__).resolve().parents[2] / "chapters/pl/commutative_algebra/09-wymiar-krulla-wysokosc-idealow-i-wymiar-lokalny.tex"
+
+def migrated_active():
+    return not os.getenv("AA40_SOURCE") and AP09.is_file()
+
+def migrated_dimension_source():
+    text = AP09.read_text(encoding="utf-8")
+    a = text.index(r"\section{Wymiar rozszerzeń całkowitych}")
+    b = text.index(r"\subsection{Drugi dowód wzoru wymiarowego dla dziedzin}", a)
+    c = text.index(r"\begin{przyklad}[Krzywa o osobliwości ostrzowej]", b)
+    d = text.index(r"\section{Wysokość ideału i wymiar lokalny}", c)
+    return text[a:b] + text[c:d]
+
+def tex():
+    return migrated_dimension_source() if migrated_active() else SOURCE.read_text(encoding='utf8')
 AP07 = REPO_SOURCE.parents[1] / 'commutative_algebra/07-calkowitosc-i-rozszerzenia-idealow-pierwszych.tex'
 def split_active(): return not os.getenv('AA40_SOURCE') and AP07.is_file()
 def integral_tex(): return AP07.read_text(encoding='utf8') if split_active() else tex()
