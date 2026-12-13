@@ -32,7 +32,10 @@ theorem la01_finite_basis_criteria :
   · intro m generators hspan
     have hcard := finrank_range_le_card (R := K) generators
     change finrank K (Submodule.span K (Set.range generators)) ≤ Fintype.card (Fin m) at hcard
-    simpa [n, hspan] using hcard
+    have hdimension : finrank K (Submodule.span K (Set.range generators)) = n :=
+      (congrArg (fun W : Submodule K V => finrank K W) hspan).trans (finrank_top K V)
+    rw [hdimension, Fintype.card_fin] at hcard
+    exact hcard
   · intro family hfamily
     have hcard : Fintype.card (Fin n) = finrank K V := by simp [n]
     rcases hfamily with hindependent | hspan

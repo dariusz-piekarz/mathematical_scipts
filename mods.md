@@ -10,6 +10,12 @@ z rozpinania. Forma lematu dla rozpinania z niezależności obejmuje
 `Fin 0`. Kontrola manifestu obejmuje nazwę deklaracji i etykietę.
 Wpis pozostaje `needs_review`.
 
+Po pierwszym zdalnym audycie zmieniono dowód dolnego ograniczenia
+liczności. `congrArg` przenosi równość podprzestrzeni na równość
+wymiarów. `finrank_top` identyfikuje wymiar maksymalnej podprzestrzeni
+z wymiarem `V`, dzięki czemu oszacowanie daje liczbę generatorów
+co najmniej równą temu wymiarowi.
+
 ## Lean — kryteria skończonej wymiarowości
 
 Powiązano `thm:lin-skonczona-wymiarowosc` z deklaracją
