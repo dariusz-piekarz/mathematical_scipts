@@ -284,3 +284,6 @@ AP-09 — [porównanie historyczne i audyt naprawczy, partia 02](../../audits/co
 
 
 AP-09 — [lokalna rewalidacja i pierwszy odczyt, partia 03](../../audits/commutative_algebra/2026-12-13-AP-09-local-revalidation-03.md): historyczne raporty AA-23/24 oraz identyczność wskazanych jednostek ALG-04/17 z odebranymi blobami potwierdzone. 11/11 zależności zgodnych z ITER6 01d8044; 23/23 różnych celów atlasref zachowanych. Pierwszy odczyt nowej/adaptowanej teorii 6/7 zakresów czysty; w drugim dowodzie wykryto potrzebę jawnego przypadku d=0 i uniwersalnego zakresu oszacowania, naprawiono; dwa uzupełnienia S3 w historycznym dowodzie wielomianowym. Łącznie 6 lokalnych zmian. Następnie jednorazowy odczyt dwóch uzupełnień historycznych, czysty pierwszy odczyt poprawionego drugiego dowodu, potem druga stabilizacja nowej/adaptowanej teorii. Nie ponawiać odebranych rachunków, nie nadawać formalnych statusów przed odbiorem technicznym. Szkic nieaktywny, CI/PDF/resolver i pełny skan importerów otwarte.
+
+
+AP-09 — [domknięcie pierwszej stabilizacji](../../audits/commutative_algebra/2026-12-13-AP-09-stabilization-01-completion.md): 7/7 zakresów, ostatni odczyt bez zmian TeX (61a1e13); lokalna rewalidacja dwóch korekt AA-24 PASS, 11/11 zależności zgodnych z ITER6 05c014c. Następnie odrębny drugi odczyt wyłącznie nowej/adaptowanej teorii.
