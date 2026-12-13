@@ -38,6 +38,20 @@ class CacheTests(unittest.TestCase):
         for name in c.OUTPUTS:
             (self.books / name).unlink()
 
+    def test_unrelated_cloud_packages_do_not_invalidate_toolchain(self):
+        first = b"texlive-base\t1\ntexlive-latex-extra\t2\nazure-agent\t3\n"
+        second = b"texlive-base\t1\ntexlive-latex-extra\t2\naws-agent\t4\n"
+        self.assertEqual(c.tex_packages(first), c.tex_packages(second))
+
+    def test_tex_package_update_invalidates_toolchain(self):
+        first = b"texlive-base\t1\ntexlive-latex-extra\t2\n"
+        second = b"texlive-base\t1\ntexlive-latex-extra\t3\n"
+        self.assertNotEqual(c.tex_packages(first), c.tex_packages(second))
+
+    def test_missing_tex_inventory_is_not_accepted(self):
+        with self.assertRaises(ValueError):
+            c.tex_packages(b"aws-agent\t4\n")
+
     def test_exact_restore(self):
         c.restore(self.root, self.cache, self.fingerprint)
         self.assertEqual(c.checked_outputs(self.books), c.checked_outputs(self.cache))

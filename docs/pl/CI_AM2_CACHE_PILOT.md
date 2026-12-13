@@ -26,3 +26,21 @@ and miss on actual AUX/source changes. Unit tests cover integrity and
 dependency invalidation but do not prove runner cache behavior. Keep the
 central integration gate unchanged. Future targeted AUX-export fingerprint
 requires separate proof that all imported references are covered.
+
+## Follow-up: cold/warm runs 49141947065 / 49145100248
+
+Both full seven-PDF gates passed. The second exact request was a cache miss
+despite identical Git compilation inputs. Keys: 5065431197b9... and
+13d5e91d74cc.... Both runner images report ubuntu-26.04, release 20261129.15,
+and the same 82 installed-package setup/version lines, but different cloud
+mirrors (Azure/AWS). Version 1 did not expose per-component digests, so the
+exact differing component is not established.
+
+Version 2 uses the TeX/font package inventory, hashes of pdflatex/kpsewhich
+and their dynamic libraries, native TeX configuration, relevant environment,
+complete external AUX, Git inputs and existing recorded-input/output checks.
+Unrelated cloud agent packages no longer alter the key. Full system inventory
+and every key component are logged as digests for comparison, without raw
+environment values. The key schema changes; old caches cannot be used.
+A fresh full PR validation and trusted cold/warm validation are required.
+No cache hit or performance improvement is claimed yet.

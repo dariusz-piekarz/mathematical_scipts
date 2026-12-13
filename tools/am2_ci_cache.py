@@ -38,28 +38,70 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def tex_packages(inventory):
+    """Keep package versions relevant to TeX and fonts, not cloud agents."""
+    prefixes = ("texlive", "tex-common", "tex-gyre", "lmodern", "fonts-",
+                "xfonts-", "libkpathsea", "libptexenc", "libsynctex",
+                "libtex", "libfont", "libfreetype", "libharfbuzz",
+                "poppler", "libpoppler", "ghostscript", "libgs", "dvisvgm")
+    rows = [line for line in inventory.decode("utf-8").splitlines()
+            if line.split("\t", 1)[0].startswith(prefixes)]
+    if not any(line.startswith("texlive-base\t") for line in rows):
+        raise ValueError("Native TeX package inventory incomplete")
+    return "\n".join(sorted(rows)).encode()
+
+
+def binary_inputs(name):
+    executable = shutil.which(name)
+    if not executable:
+        raise ValueError(f"Missing native tool: {name}")
+    paths = {str(Path(executable).resolve())}
+    listing = subprocess.check_output(["ldd", executable], text=True)
+    for line in listing.splitlines():
+        if "not found" in line:
+            raise ValueError(f"Unresolved shared library: {line}")
+        match = re.search(r"(?:=>\s+|^\s*)(/\S+)\s+\(", line)
+        if match:
+            paths.add(str(Path(match.group(1)).resolve()))
+    if len(paths) < 2:
+        raise ValueError(f"No native library evidence: {name}")
+    return {path: digest(Path(path)) for path in sorted(paths)}
+
+
 def key(root):
-    # The complete external AUX is deliberate: no assumption that a label is
-    # unused or that only its printed number matters. The recorder subsequently
-    # checks every actual input, including inputs outside these declared trees.
+    # The complete external AUX is deliberate. Actual recorded inputs are
+    # independently verified on every reuse, including files outside these trees.
     tracked = subprocess.check_output(
         ["git", "-C", str(root), "ls-files", "--stage", "-z", "--", *GIT_INPUTS]
     )
     if not tracked or not (root / EXTERNAL).stat().st_size:
         raise ValueError("Missing source inputs or RTPC AUX")
-    packages = subprocess.check_output(["dpkg-query", "-W"])
+    inventory = subprocess.check_output(["dpkg-query", "-W", "-f", "\x24{Package}\t\x24{Version}\n"])
+    packages = tex_packages(inventory)
     engine = subprocess.check_output(["pdflatex", "--version"])
     env = {k: v for k, v in os.environ.items()
-           if k.startswith("TEX") or k in ("ImageOS", "ImageVersion", "RUNNER_OS", "RUNNER_ARCH")}
+           if k.startswith("TEX") or k in ("ImageOS", "ImageVersion", "RUNNER_OS",
+                                            "RUNNER_ARCH", "LANG", "LC_ALL",
+                                            "LC_CTYPE", "TZ", "SOURCE_DATE_EPOCH",
+                                            "LD_LIBRARY_PATH")}
+    config_paths = subprocess.check_output(["kpsewhich", "-all", "texmf.cnf"], text=True).splitlines()
+    if not config_paths:
+        raise ValueError("Missing native TeX configuration")
     payload = {
-        "schema": 1,
+        "schema": 2,
         "tracked": hashlib.sha256(tracked).hexdigest(),
         "external_aux": digest(root / EXTERNAL),
         "packages": hashlib.sha256(packages).hexdigest(),
         "engine": hashlib.sha256(engine).hexdigest(),
+        "binary_inputs": {name: binary_inputs(name) for name in ("pdflatex", "kpsewhich")},
+        "texmf_config": {p: digest(Path(p)) for p in config_paths},
         "env": env,
         "memory": ["10000000", "5000000"],
     }
+    diagnostics = {k: hashlib.sha256(json.dumps(v, sort_keys=True).encode()).hexdigest()
+                   for k, v in payload.items()}
+    diagnostics["full_package_inventory"] = hashlib.sha256(inventory).hexdigest()
+    print("AM2 key components: " + json.dumps(diagnostics, sort_keys=True), file=sys.stderr)
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
 
