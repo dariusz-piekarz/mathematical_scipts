@@ -9,6 +9,15 @@ import sympy as sp
 FILE=Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/22-lemat-normalizacyjny-noether.tex'
 if not FILE.exists(): FILE=Path(__file__).with_name('AA-38-audyt-II-zrodlo.tex')
 SOURCE=FILE.read_text(encoding='utf-8')
+AP08 = Path(__file__).resolve().parents[2] / 'chapters/pl/commutative_algebra/08-normalizacja-noether-lemat-zariskiego-i-nullstellensatz.tex'
+if AP08.is_file():
+    # The original AA-22 units now live in AP-08; exclude the separately
+    # migrated ALG variant and Nullstellensatz from the historical counts.
+    _ap08 = AP08.read_text(encoding='utf-8')
+    _start = _ap08.index(r'\subsection{Wersja z liniową zmianą zmiennych nad ciałem nieskończonym}')
+    _end = _ap08.index(r'\section{Stopień transcendencji i przykłady}', _start)
+    _zariski = _ap08.index(r'\section{Lemat Zariskiego}', _end)
+    SOURCE = _ap08[:_start] + _ap08[_end:_zariski]
 HISTORIC_LABELS={'aa:ch:noether-normalization','aa:lem:noether-monic','aa:tw:noether-normalization','aa:wn:noether-dimension','aa:prz:noether-parabola','aa:prz:noether-nonfinite','aa:prz:noether-nilpotents','aa:prz:noether-zero-divisors'}
 HISTORIC_PROOF_COUNT=3
 U,V,W=sp.symbols('U V W')

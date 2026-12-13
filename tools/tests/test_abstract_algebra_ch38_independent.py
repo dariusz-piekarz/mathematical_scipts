@@ -13,6 +13,15 @@ import sympy as sp
 SRC = Path(__file__).resolve().parents[2] / 'chapters/pl/abstract_algebra/22-lemat-normalizacyjny-noether.tex'
 if not SRC.exists(): SRC=Path(__file__).with_name('AA-38-audyt-II-zrodlo.tex')
 TEXT=SRC.read_text(encoding='utf-8')
+AP08 = Path(__file__).resolve().parents[2] / 'chapters/pl/commutative_algebra/08-normalizacja-noether-lemat-zariskiego-i-nullstellensatz.tex'
+if AP08.is_file():
+    # The original AA-22 units now live in AP-08; exclude the separately
+    # migrated ALG variant and Nullstellensatz from the historical counts.
+    _ap08 = AP08.read_text(encoding='utf-8')
+    _start = _ap08.index(r'\subsection{Wersja z liniową zmianą zmiennych nad ciałem nieskończonym}')
+    _end = _ap08.index(r'\section{Stopień transcendencji i przykłady}', _start)
+    _zariski = _ap08.index(r'\section{Lemat Zariskiego}', _end)
+    TEXT = _ap08[:_start] + _ap08[_end:_zariski]
 u,v,t=sp.symbols('u v t')
 
 class ProofAudit(unittest.TestCase):
@@ -23,7 +32,11 @@ class ProofAudit(unittest.TestCase):
     def test_resolved_local_or_external(self):
         labels=set(re.findall(r'\\label\{([^}]+)\}',TEXT))
         refs=set(re.findall(r'\\ref\{([^}]+)\}',TEXT))
-        self.assertEqual(refs-labels,{'aa:tw:transcendence-degree'})
+        if AP08.is_file():
+            self.assertFalse(refs-labels)
+            self.assertIn(r'\atlasref{AA-21::aa:tw:transcendence-degree}',TEXT)
+        else:
+            self.assertEqual(refs-labels,{'aa:tw:transcendence-degree'})
     def test_three_proofs(self):
         self.assertEqual(TEXT.count(r'\begin{proof}'),3)
         self.assertEqual(TEXT.count(r'\end{proof}'),3)

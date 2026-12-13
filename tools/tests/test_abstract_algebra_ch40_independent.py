@@ -49,7 +49,10 @@ class StructuralIndependence(unittest.TestCase):
         t=tex(); a=t.index(r'\label{aa:tw:polynomial-krull-dimension}'); b=t.index(r'\label{aa:cor:finite-type-dimension}')
         part=t[a:b]
         self.assertIn(r'\ref{aa:cor:integral-dimension}',part)
-        self.assertIn(r'\ref{aa:lem:noether-monic}',part)
+        if split_active() and (AP07.parent / "08-normalizacja-noether-lemat-zariskiego-i-nullstellensatz.tex").is_file():
+            self.assertIn(r'\atlasref{AP-08::aa:lem:noether-monic}',part)
+        else:
+            self.assertIn(r'\ref{aa:lem:noether-monic}',part)
         self.assertIn(r'\ref{aa:tw:krull-pid}',part)
     def test_fiber_dimension_bound(self):
         t=integral_tex(); a=t.index(r'\label{aa:tw:integral-finite-fibers}'); b=t.index(r'\label{aa:uw:integral-fibers-finite-module}')
