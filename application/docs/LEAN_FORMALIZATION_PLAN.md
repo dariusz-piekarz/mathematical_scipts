@@ -1,5 +1,18 @@
 # Lean Formalization — plan wdrożenia do Atlasu matematycznego
 
+## Jednakowa liczba elementów baz skończonych w pilotażu L1.3
+
+Przydział tej partii obejmuje formalizację istniejącego wniosku
+`cor:lin-bazy-rowna-liczba` z LA-01 (wiersz 996, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`) w `LA01_FiniteBases.lean`
+i jeden wpis manifestu. Teza ma stan `needs_review`. Porównanie tez
+obejmuje typ `Module.Basis (Fin n) K V`, odpowiadający skończonej
+niezależnej rodzinie rozpinającej `V`, i przypadek `Fin 0`.
+Dowód Lean korzysta z twierdzenia Mathlib o liczności skończonej bazy.
+Twierdzenie o wymianie Steinitza (`thm:lin-steinitz`) pozostaje osobną
+formalizacją. Wymaga również konstrukcji rozmieszczenia wektorów nowej
+rodziny w pozycjach wyjściowej rodziny rozpinającej.
+
 ## Usuwanie zbędnych generatorów w pilotażu L1.3
 
 Przydział tej partii obejmuje `application/lean/src/LA01_ExtractBasis.lean`

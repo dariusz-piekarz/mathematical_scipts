@@ -1,5 +1,27 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — jednakowa liczba elementów baz skończonych, 13.12.2026
+
+Na bazie `10c82776f` dodano `LA01_FiniteBases.lean` (blob
+`017fe324eb48466d9b6758ce549f5f44d83f342e`), jedno mapowanie manifestu
+(`a7ca64e2ea76efbc8bdcdb399d4bf952d8fc0fb8`), do istniejącego wniosku
+`cor:lin-bazy-rowna-liczba` (LA-01, wiersz 996, blob
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`). R3 i S3 w odczycie własnym
+zgodne: obie bazy są w tej samej przestrzeni nad tym samym ciałem,
+indeksy `Fin n` i `Fin m` obejmują zero, konkluzja to `n = m`.
+Mathlib dostarcza obie równości z tym samym wymiarem.
+Status `needs_review`. Punktem niezależnego przeglądu jest zgodność
+struktur baz i skończonych rodzin z definicją w LA-01.
+Istniejąca kontrola manifestu `tests.test_lean_ci_audit` przeszła 19/19
+po dopisaniu pary identyfikator–etykieta do oczekiwanego zestawu.
+Parser Atlasu dopasował dokładnie jeden `wniosek` pod wskazaną etykietą.
+Lean 4.26.0 i Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`
+skompilowały deklarację w WSL. Wydruk aksjomatów zawiera wyłącznie
+`propext`, `Classical.choice`, `Quot.sound`. Odbiory zdalnego CI
+i niezależnej recenzji są otwarte. Następny punkt to
+`thm:lin-wspolrzedne`, istnienie i jednoznaczność współczynników
+oraz liniowy izomorfizm współrzędnych.
+
 ## Atlas — regresje względnego Hurewicza i brzegu trójkąta, 13.12.2026
 
 Na bazie `e7e9c8594` uzgodniono asercje z AT-06 (blob
@@ -9,7 +31,13 @@ twierdzenia sprawdza hipotezę o `\pi_1(A,x_0)`, oba pełne ilorazy
 w stopniu 2 i rozróżnienie względem użycia lematu pięciu w stopniach
 co najmniej 3. Testy rozdziałów AT-06/DG-09 (blob DG-09
 `d040695ee872d6c7cae097950004cfa3ca1bff59`) przeszły lokalnie 8/8.
-Odbiór aplikacyjny w CI pozostaje otwarty.
+W [teście aplikacji na Linuksie #150997239010](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49087311012/job/150997239010)
+nie powtórzyło się sześć niepowodzeń ujętych w trzech partiach TOP-18,
+Morse’a i Hurewicza. Pozostały 24 niepowodzenia w innych asercjach
+(1535 testów, 14 pominięć). [Audyt pary #49087311065](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49087311065/job/150995710364)
+potwierdził 8/8 regresji i wykrył przepełnienie wiersza w TeX (16,3753 pt,
+wiersz 1854 w logu trzeciej kompilacji). Jest to otwarty defekt PDF
+do sprawdzenia przez właściciela treści AT/DG.
 
 ## Atlas — regresje notacji homologii Morse’a, 13.12.2026
 

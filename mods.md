@@ -1,5 +1,16 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Lean — jednakowa liczba elementów baz skończonych
+
+Powiązano istniejący wniosek LA-01 `cor:lin-bazy-rowna-liczba` z deklaracją
+`la01_finite_bases_same_length`. Dwie bazy tej samej przestrzeni są
+indeksowane przez `Fin n` i `Fin m`. Wynik Mathlib utożsamia obie
+liczności z wymiarem `Module.finrank K V`. Dowód ma tę samą konkluzję co
+wniosek w skrypcie i korzysta z twierdzenia o wymiarze dostępnego
+w Mathlib. Wpis manifestu ma stan `needs_review`. Rozszerzono oczekiwany
+zestaw par identyfikator–etykieta w istniejącym teście, który sprawdza
+również unikalność etykiety, ścieżkę źródła i deklarację Lean.
+
 ## Atlas — regresje względnego Hurewicza i brzegu trójkąta
 
 Wzorce AT-06 używały brzegu bez stopnia i względnych grup homotopii bez

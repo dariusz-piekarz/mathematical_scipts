@@ -1,5 +1,21 @@
 # Lokalny onboarding Lean w WSL 2
 
+## LA-01 — jednakowa liczba elementów baz skończonych
+
+Wykonano w WSL Ubuntu 24.04 z Pythonem 3.12.3, Lean 4.26.0 i Mathlib
+`2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`.
+
+```sh
+cd /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application
+python3 -m unittest tests.test_lean_ci_audit -q
+cd /home/dariusz/atlas-lean-pilot
+timeout 480 ~/.elan/bin/lake env lean /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application/lean/src/LA01_FiniteBases.lean
+```
+
+Testy przeszły 19/19. Kompilacja zakończyła się z kodem 0 i wypisała
+`propext`, `Classical.choice` i `Quot.sound`. Pierwsza próba z limitem
+240 sekund zakończyła się bez wyniku kompilacji.
+
 ## Atlas — regresje względnego Hurewicza i brzegu trójkąta
 
 Z katalogu `application` w WSL Ubuntu 24.04 z Pythonem 3.12.3 wykonano:
