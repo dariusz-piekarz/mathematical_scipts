@@ -26,3 +26,7 @@ Nie klasyfikowano powyższych zgłoszeń jako wyczerpującej listy ani nie rozst
 ## Następny krok
 
 RTPC-01: odzyskać historyczne dowody M/E i zależności (w tym odsyłacz it:lem:perron-order, miara Lebesgue’a, Tonelli); ustalić przydział ograniczony do tego rozdziału w lokalnym punkcie wznowienia i wykonać celowany pełny odczyt R3/S3 z jednostkowym rejestrem, następnie wymagane naprawy. Jeżeli nie uda się odzyskać dowodu wcześniejszego odbioru E3/DG-01, nie stosować automatycznie wyjątku §5.1. Nie otwierać AM1 ani nie zmieniać innych skryptów bez rzeczywistego defektu. Pięć wcześniejszych in_progress i dziewięć rozbieżności inwentaryzacji rozliczyć na podstawie rzeczywistych raportów i blobów, bez fikcyjnego awansu.
+
+## Przydział 13.12.2026 — RTPC-01
+
+Właściciel: RTPC-DK01-01-2026-12-13. Zakres wyłącznie RTPC-01, blob wejściowy 85d5be6f93299a949cf7638591e333d567778f3d; naprawa kompletności i odbiór. Odczyt rejestrów: pending DG-01, E0, M/E linked; brak szczegółowego dowodu odbioru na tym blobie. Nie przejmować RTPC-13/22/23/27/28 ani zmieniać zależnych skryptów. Historyczne IT-00/01 z 25.11 dotyczą innych wyników (Riemann/Darboux), nie dowodzą odbioru RTPC-01. Następnie naprawa zakresu RTPC-01 i odrębna stabilizacja, chyba że odzyskano ważny wcześniejszy dowód.
