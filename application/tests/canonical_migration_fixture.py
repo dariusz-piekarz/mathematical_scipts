@@ -105,6 +105,17 @@ CURRENT_READING_LITERALS = {
 
 # Explicit label-level AP migration; a chapter-level map is not valid for AA-12/13.
 AP_TARGETS = {
+    # AP-08/09 migrations; verify explicit historical aliases in the graph.
+    ("AA-24", "aa:prz:integral-cusp-normalization"): ("AP-09", "aa:prz:integral-cusp-normalization"),
+    ("AA-40", "aa:prz:integral-cusp-normalization"): ("AP-09", "aa:prz:integral-cusp-normalization"),
+    ("ALG-04", "wn:dim-integral"): ("AP-09", "aa:cor:integral-dimension"),
+    ("ALG-01", "tw:zariski-lemma"): ("AP-08", "tw:zariski-lemma"),
+    ("ALG-01", "tw:weak-NS"): ("AP-08", "tw:weak-NS"),
+    ("AA-23", "aa:def:krull-dimension"): ("AP-09", "aa:def:krull-dimension"),
+    ("AA-39", "aa:def:krull-dimension"): ("AP-09", "aa:def:krull-dimension"),
+    ("AA-23", "aa:cor:krull-height-local"): ("AP-09", "aa:cor:krull-height-local"),
+    ("AA-23", "aa:tw:krull-quotient-primes"): ("AP-09", "aa:tw:krull-quotient-primes"),
+    ("ALG-17", "ga:def:local-embedding-dimension"): ("AP-09", "ga:def:local-embedding-dimension"),
     ("ALG-16", "ga:def:proj-veronese"): ("AP-13", "ga:def:proj-veronese"),
     ("ALG-16", "ga:lem:proj-veronese-generation"): ("AP-13", "ga:lem:proj-veronese-generation"),
     ("ALG-16", "ga:def:proj-saturated-ideal"): ("AP-13", "ga:def:proj-saturated-ideal"),
