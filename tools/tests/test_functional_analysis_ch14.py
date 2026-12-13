@@ -45,10 +45,21 @@ class Chapter14Audit(unittest.TestCase):
             for item in re.findall(r"\\label\{([^}]+)\}", text)
         ]
         self.assertEqual(len(labels), len(set(labels)))
-        self.assertEqual(len(re.findall(r"\\label\{([^}]+)\}", self.source)), 40)
+        # Four accepted AM2 units retain both their source and RTPC labels.
+        self.assertEqual(len(re.findall(r"\\label\{([^}]+)\}", self.source)), 44)
+        for source_label, historical_label in (
+            ("ma2:def:frechet", "def:frechet14"),
+            ("ma2:thm:frechet-gateaux", "thm:frechet-implies-gateaux14"),
+            ("ma2:prop:frechet-uniform", "prop:uniform-directions14"),
+            ("ma2:ex:frechet-counterexample", "ex:continuous-gateaux-not-frechet14"),
+        ):
+            self.assertIn(
+                "\\label{" + source_label + "}\n\\label{" + historical_label + "}",
+                self.source,
+            )
         refs = re.findall(r"\\(?:ref|eqref|pageref)\{([^}]+)\}", self.source)
         refs += re.findall(r"\\hyperref\[([^\]]+)\]", self.source)
-        self.assertEqual(len(refs), 7)
+        self.assertEqual(len(refs), 8)
         self.assertEqual(set(refs) - set(labels), set())
 
     def test_polish_terminology(self):
