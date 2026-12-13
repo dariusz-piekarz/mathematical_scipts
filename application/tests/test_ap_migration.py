@@ -24,19 +24,19 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
         cls.ap10_proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-13-AP-10-alias-and-source-proposal-07.json").read_text(encoding="utf-8"))
         book = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))
         cls.ap = next(b for b in book["books"] if b["id"] == "commutative_algebra")
-        source_dirs = ("commutative_algebra", "abstract_algebra", "algebraic_geometry")
-        wanted = {r["old_document"] for r in cls.proposal["qualified_label_aliases_add"]} | {"AA-13", "AA-22", "AA-23", "AA-24", "ALG-01", "ALG-04", "ALG-17", "ALG-18"}
+        source_dirs = ("commutative_algebra", "abstract_algebra", "algebraic_geometry", "differential_algebra")
+        wanted = {r["old_document"] for r in cls.proposal["qualified_label_aliases_add"]} | {"AA-13", "AA-22", "AA-23", "AA-24", "ALG-01", "ALG-04", "ALG-17", "ALG-18", "DA-19"}
         cls.owners = []
         for directory in source_dirs:
             for path in sorted((ROOT / "chapters/pl" / directory).glob("*.tex")):
-                prefix = {"commutative_algebra": "AP", "abstract_algebra": "AA", "algebraic_geometry": "ALG"}[directory]
+                prefix = {"commutative_algebra": "AP", "abstract_algebra": "AA", "algebraic_geometry": "ALG", "differential_algebra": "DA"}[directory]
                 if prefix != "AP" and prefix + "-" + path.name[:2] not in wanted:
                     continue
                 doc = parse_document(path.read_text(encoding="utf-8-sig"), str(path))
                 cls.owners.extend(Owner(doc.id, label.name) for label in doc.labels)
 
     def test_ap_identity_and_template(self):
-        self.assertEqual(len(self.ap["chapters"]), 11)
+        self.assertEqual(len(self.ap["chapters"]), 12)
         self.assertEqual(PROJECT_TEMPLATE_KEYS["AP"], "AP")
         self.assertTrue((ROOT / "application/config/preambles/AP.tex").is_file())
         for number, name in enumerate(self.ap["chapters"], 1):
@@ -162,6 +162,24 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 result = resolve("DA-01", old.occurrence_id, self.owners, aliases=self.aliases)
                 self.assertEqual((result.status, result.owner), ("alias_resolved", target))
         self.assertEqual(self.owners.count(Owner("ALG-17", "ga:sec:local-associated-primes")), 1)
+
+    def test_ap12_migrated_da_owners_and_aliases(self):
+        proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-13-AP-12-alias-proposal-04.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(proposal["qualified_label_aliases_add"]), 2)
+        self.assertEqual(len(proposal["label_aliases_add"]), 2)
+        for row in proposal["qualified_label_aliases_add"]:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("DA-01", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+        for row in proposal["label_aliases_add"]:
+            target = Owner(row["target_document"], row["target_label"])
+            result = resolve(row["source_document"], row["original_label"], self.owners, aliases=self.aliases)
+            self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+
 
 if __name__ == "__main__":
     unittest.main()
