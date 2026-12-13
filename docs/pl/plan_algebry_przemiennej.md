@@ -428,3 +428,6 @@ Wyłącznie `drafts/pl/commutative_algebra/13-algebry-z-gradacja-szereg-i-wielom
 
 
 AP-13 — [rewalidacja DK-01, partia 02](../../audits/commutative_algebra/2026-12-13-AP-13-DK01-revalidation-02.md): 5/10 przejętych jednostek czyste R3/S3, R3 7/10, S3 5/10; pięć napraw i kontekst do jednorazowego odczytu, nowy blob 5c3d7c4f2eefcdfbfd3a2d4653b5a0c0fa328f0b. AP-03/ALG-16 zgodne z ITER6, AP-12 zależny od PR #44 (6/6 CI PASS, scalenie niepotwierdzone). 10 etykiet donorów, 6 dowodów, 1 historyczny przykład zachowane. Następnie odczyt napraw, mapa migracyjna, uzgodnienie właściciela ALG i rzeczywistego stanu PR #44. Bez zmian aktywnych źródeł, statusów i ponawiania historycznych audytów.
+
+
+AP-13 — [domknięcie lokalnego DK-01 i mapa migracyjna 03](../../audits/commutative_algebra/2026-12-13-AP-13-DK01-and-migration-map-03.md): R3/S3 10/10 obu osi, dodatkowo kontekst gradacji, blob 6f94b4be566c2eaeb61267d2771c7e36b4518936, 6/6 fizycznych odsyłaczy na przypiętej bazie d756204. PR #44 scalony, AP-12 zgodny z kandydatem. Mapa ALG-16 10 etykiet przenoszonych, 63 zachowane; 5 pozostających lokalnych odsyłaczy, 2 kwalifikowane ALG-17/18, 1 lokalny przeniesiony. Następnie nieaktywny preview ALG-16, rozliczenie importerów i aliasów, uzgodnienie właściciela oraz atomowa aktywacja. Nie ponawiać odebranej matematyki. Technika AP-13 pozostaje otwarta.
