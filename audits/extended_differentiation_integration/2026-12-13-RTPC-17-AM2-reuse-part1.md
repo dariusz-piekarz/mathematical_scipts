@@ -1,0 +1,7 @@
+# RTPC-17 — przejęcie materiału AM2, partia 1 (13.12.2026)
+
+Przydział: RTPC-17-AM2-reuse-part1-2026-12-13. Wyłącznie cztery istniejące jednostki RTPC-17: def:frechet14, thm:frechet-implies-gateaux14, prop:uniform-directions14, ex:continuous-gateaux-not-frechet14, wraz z bezpośrednim kontekstem. RTPC-01 pozostaje przy dotychczasowym właścicielu; nie przejmujemy pozostałych rozdziałów. Podstawa: 678603a52e5072fbae0e96d4f487dfc168fc2710 (AM2-S formalnie zamknięte).
+
+Źródło AM2-15: chapters/pl/mathematical_analysis_ii/15-pochodna-frecheta-i-rozniczka-zupelna.tex, blob 50ec063f8b7734a15a1aba5a0fb1a6d9ce8e82ac, M verified, E3, S pass. Cel RTPC-17: chapters/pl/extended_differentiation_integration/17-pochodne-gateaux-i-frecheta-w-przestrzeniach-banacha-i-hilberta.tex, blob 362f9e14b0db11604f1ef2d3dc4850141d5eb89b, DG-01 pending, E0.
+
+Mapowanie: ma2:def:frechet ↔ def:frechet14; ma2:thm:frechet-gateaux ↔ thm:frechet-implies-gateaux14; ma2:prop:frechet-uniform ↔ prop:uniform-directions14; ma2:ex:frechet-counterexample ↔ ex:continuous-gateaux-not-frechet14. Odczyt wszystkich 29 rozdziałów RTPC: żadnej deklaracji czterech źródłowych etykiet. Dotychczasowe etykiety celu pozostawić, źródłowe zachować; sprawdzić kontekst normowanych przestrzeni rzeczywistych, przypadek zerowy, lokalność reszty, notację D_F i zależności lokalne. Nie kopiować odsyłaczy zwrotnych do RTPC z AM2 ani nie przenosić rysunku i listingu z AM2 w tej partii. Brak nowego odbioru całego rozdziału. Następny krok: przygotowanie i kontrola dokładnego przejęcia bloków.
