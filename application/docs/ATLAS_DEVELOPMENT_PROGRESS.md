@@ -2,7 +2,7 @@
 
 ## Lean L1.3 — pakiet recenzji 28 mapowań, 13.12.2026
 
-Pakiet zawiera 28 mapowań.
+Kandydat `2eda97a9271134aa728450a30fe94cbfdff15404` zawiera 28 mapowań.
 Porównania wejść na kolejnych kandydatach potwierdziły zgodność
 wcześniejszych wpisów, deklaracji Lean, trzech źródeł TeX, przypiętych
 wersji narzędzi i workflow audytu Lean. Pięć wpisów ma wcześniejsze
@@ -25,9 +25,17 @@ zaliczył kompilację i aksjomaty twierdzenia o skończonej wymiarowości.
 na `e158e86f9` wykrył brak jawnego przeniesienia równości `span = ⊤`
 na wymiary w dowodzie drugiego kryterium bazy. Poprawiona deklaracja
 używa tej równości przez `congrArg` i `finrank_top`.
-[Testy aplikacji w Linuksie #151100661938](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49120534085/job/151100661938)
+[Audyt #49121774334](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49121774334)
+na `2eda97a92` zaliczył kompilację całego rejestru, kontrolę
+aksjomatów i rzeczywistą introspekcję Lean. Dla poprawionej deklaracji
+wypisał `propext`, `Classical.choice` i `Quot.sound`. Test manifestu
+po korekcie przeszedł 19/19.
+[Testy aplikacji w Linuksie #151104593778](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49121774454/job/151104593778)
 wykonały 1535 testów (14 pominięć) i odtworzyły te same 24 niepowodzenia
 co kandydat z 27 mapowaniami.
+[Testy aplikacji w Windows #151104593902](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49121774454/job/151104593902)
+wykonały 1535 testów (138 pominięć) i odtworzyły listę 24 niepowodzeń
+z pierwszego kandydata z 28 mapowaniami.
 
 ## Lean L1.3 — kryteria bycia bazą, 13.12.2026
 
