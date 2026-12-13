@@ -21,6 +21,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
         cls.ap07_proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-12-AP-07-alias-proposal-07.json").read_text(encoding="utf-8"))
         cls.ap08_proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-13-AP-08-alias-proposal-06.json").read_text(encoding="utf-8"))
         cls.ap09_proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-13-AP-09-alias-proposal-05.json").read_text(encoding="utf-8"))
+        cls.ap10_proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-13-AP-10-alias-and-source-proposal-07.json").read_text(encoding="utf-8"))
         book = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))
         cls.ap = next(b for b in book["books"] if b["id"] == "commutative_algebra")
         source_dirs = ("commutative_algebra", "abstract_algebra", "algebraic_geometry")
@@ -35,7 +36,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 cls.owners.extend(Owner(doc.id, label.name) for label in doc.labels)
 
     def test_ap_identity_and_template(self):
-        self.assertEqual(len(self.ap["chapters"]), 9)
+        self.assertEqual(len(self.ap["chapters"]), 10)
         self.assertEqual(PROJECT_TEMPLATE_KEYS["AP"], "AP")
         self.assertTrue((ROOT / "application/config/preambles/AP.tex").is_file())
         for number, name in enumerate(self.ap["chapters"], 1):
@@ -147,6 +148,20 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 result = resolve("DA-01", old.occurrence_id, self.owners, aliases=self.aliases)
                 self.assertEqual((result.status, result.owner), ("alias_resolved", target))
         self.assertEqual(self.owners.count(Owner("ALG-17", "ga:cor:local-krull-height")), 1)
+
+    def test_ap10_migrated_owners_and_historical_aliases(self):
+        rows = self.ap10_proposal["add"]
+        self.assertEqual(len(rows), 15)
+        self.assertEqual(len({(r["target_document"], r["target_label"]) for r in rows}), 15)
+        for row in rows:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("DA-01", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+        self.assertEqual(self.owners.count(Owner("ALG-17", "ga:sec:local-associated-primes")), 1)
 
 if __name__ == "__main__":
     unittest.main()

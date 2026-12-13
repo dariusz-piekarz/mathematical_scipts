@@ -11,7 +11,9 @@ AA_TXT = AA_SRC.read_text(encoding="utf-8")
 AP_TXT = AP_SRC.read_text(encoding="utf-8")
 AP05_SRC = ROOT / "chapters/pl/commutative_algebra/05-moduly-skonczenie-prezentowane-i-idealy-fittinga.tex"
 AP05_TXT = AP05_SRC.read_text(encoding="utf-8")
-TXT = AP_TXT + "\n" + AP05_TXT + "\n" + AA_TXT
+AP10_SRC = ROOT / "chapters/pl/commutative_algebra/10-rozklad-pierwotny-idealy-stowarzyszone-i-nosnik.tex"
+AP10_TXT = AP10_SRC.read_text(encoding="utf-8")
+TXT = AP_TXT + "\n" + AP05_TXT + "\n" + AP10_TXT + "\n" + AA_TXT
 
 
 class AA13Checks(unittest.TestCase):
@@ -25,25 +27,29 @@ class AA13Checks(unittest.TestCase):
         )
         self.assertEqual(sum(map(len, expected)), 21)
         self.assertEqual(len(labels), len(set(labels)))
-        for source, historical in zip((AP_TXT, AP05_TXT, AA_TXT), expected):
+        for source, historical in zip((AP_TXT, AP05_TXT, AP10_TXT), expected):
             self.assertTrue(set(historical) <= set(re.findall(r"\\label\{([^}]+)\}", source)))
 
+        for label in expected[2]:
+            self.assertNotIn(r"\label{" + label + "}", AA_TXT)
+            self.assertIn(r"\atlasref{AP-10::" + label + "}", AA_TXT)
+
     def test_02_existing_references(self):
-        for source, directory in ((AP_TXT, "commutative_algebra"), (AP05_TXT, "commutative_algebra"), (AA_TXT, "abstract_algebra")):
+        for source, directory in ((AP_TXT, "commutative_algebra"), (AP05_TXT, "commutative_algebra"), (AP10_TXT, "commutative_algebra"), (AA_TXT, "abstract_algebra")):
             sources = (ROOT / "chapters/pl" / directory).glob("*.tex")
             labels = set().union(*(set(re.findall(r"\\label\{([^}]+)\}", p.read_text(encoding="utf-8"))) for p in sources))
             missing = set(re.findall(r"\\ref\{([^}]+)\}", source)) - labels
             self.assertEqual(missing, set())
 
     def test_03_balanced_proofs_and_environments(self):
-        for source, count in ((AP_TXT, 12), (AP05_TXT, 8), (AA_TXT, 1)):
+        for source, count in ((AP_TXT, 12), (AP05_TXT, 8), (AP10_TXT, 12), (AA_TXT, 0)):
             for env in ("definicja", "twierdzenie", "lemat", "wniosek", "proof", "przyklad"):
                 self.assertEqual(source.count(r"\begin{" + env + "}"), source.count(r"\end{" + env + "}"))
             self.assertEqual(source.count(r"\begin{proof}"), count)
 
     def test_04_terminology(self):
         self.assertNotIn("Pierwiastek ideału", TXT)
-        self.assertIn("Pierwiastnik ideału pierwotnego", AA_TXT)
+        self.assertIn("Pierwiastnik ideału pierwotnego", AP10_TXT)
 
     def test_05_zero_module_and_finite_presentation(self):
         self.assertIn("Gdy $r=0$, suma jest pusta i $M=0$.", AP_TXT)
@@ -106,7 +112,7 @@ class AA13Checks(unittest.TestCase):
 
     def test_15_math_refs_to_AA12(self):
         self.assertIn(r"\ref{aa:lem:local-ideal-membership}", AP_TXT)
-        self.assertIn(r"\atlasref{AP-01::aa:tw:radical-ideal}", AA_TXT)
+        self.assertIn(r"\atlasref{AP-01::aa:tw:radical-ideal}", AP10_TXT)
 
     def test_16_no_unjustified_two_proofs_promise(self):
         self.assertNotIn("Twierdzenie Hilberta o bazie można udowodnić na dwa sposoby.", TXT)
