@@ -1,5 +1,31 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.4 — raporty rozdziałowe dla 30 mapowań, 13.12.2026
+
+[Zadanie Linux #151181105764](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49145792671/job/151181105764)
+na `15cd564f78f78a888f1ce6cbe182249745c48e18` wykonało z katalogu `application`
+polecenie `python scripts/benchmark_lean_chapter_report.py --samples 6 --output data/lean_chapter_report_benchmark.json`
+w Pythonie 3.13.18. Pomiar użył indeksu 783 rozdziałów i manifestu o blobie
+`4c7f33c32b304634746d184332ddc6a4de531a3d`. Pełna ścieżka i ścieżka
+rozdziałowa zwróciły identyczne raporty dla wszystkich trzech rozdziałów.
+
+| Rozdział | Ready | Draft | Stale | Sprawdzenia plików kanonicznych, pełne → zakresowe | Mediana ciepłych odczytów, pełne → zakresowe |
+|---|---:|---:|---:|---:|---:|
+| LA-01 | 0 | 21 | 0 | 51 → 42 | 1,248 s → 1,187 s |
+| LST-01 | 5 | 0 | 0 | 35 → 10 | 0,548 s → 0,134 s |
+| LST-02 | 0 | 4 | 0 | 34 → 8 | 0,503 s → 0,067 s |
+
+Ścieżka rozdziałowa wykonała zero dodatkowych sprawdzeń właścicieli i plików
+kanonicznych spoza danego rozdziału. Czasy dotyczą jednego hosta CI i samego
+generowania raportów. Kompilację Lean/Mathlib rozlicza odrębny audyt L1.3.
+Pełny przebieg aplikacji nadal wykazuje 36 niepowodzeń na każdej platformie,
+zgodnych z przebiegiem bazowym wskazanym w pakiecie L1.3.
+
+Potwierdzono poprawność i zakres odczytu raportów dla pełnego pilotażu.
+Punkt wznowienia L1.5.8 to przygotowanie lokalnej próby gotowego modelu
+według [planu autoformalizacji](LEAN_LOCAL_AUTOFORMALIZATION_PLAN.md).
+Odrębna recenzja 25 mapowań pozostaje w kolejce L1.3.
+
 ## Lean L1.3 — pakiet recenzji 30 mapowań, 13.12.2026
 
 Kandydat `15cd564f78f78a888f1ce6cbe182249745c48e18` zawiera 30 mapowań.
