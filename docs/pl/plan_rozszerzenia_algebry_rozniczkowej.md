@@ -413,3 +413,6 @@ DA — [globalna kontrola, partia 35](../../audits/differential_algebra/2026-12-
 
 
 DA-19 — ograniczone przekazanie do AP-12 zatwierdzone przez użytkownika, commit 89116ebfd633643741cfaaf61d1c723bf58e6c30. Wyłącznie dwie jednostki algebraiczne, zachowane oryginalne etykiety, wszystkie pozostałe dowody i historyczne odbiory DA. [Kandydat migracji](../../audits/commutative_algebra/2026-12-13-AP-12-activation-06.md). AP-owner odpowiada za wskazany zakres do zamknięcia migracji. Nowy blob DA-19 5220e89c1d712145d47eae97395538014e380798; aktualny CI/PDF i resolver otwarte, pozostałe przydziały DA bez zmian. Nie ponawiać odebranej matematyki.
+
+
+DA — [odbiór migracji AP-12, partia 07](../../audits/commutative_algebra/2026-12-13-AP-12-formal-local-acceptance-07.md): CI 49153094196 PASS, PDF 195 stron; wizualnie DA-02/10/19, spis treści i okładka odebrane; resolver 49152069514 PASS. Formalne rozliczenie aktualnych blobów DA-02/10/19, historia odbiorów zachowana, brak powtórzenia matematyki. Scalenie PR #44 po aktualnych bramkach, pozostałe przydziały bez zmian.

@@ -417,3 +417,6 @@ Użytkownik potwierdził kontynuację „k” bezpośrednio po wskazaniu blokera
 
 
 AP-12 — [atomowy kandydat 06](../../audits/commutative_algebra/2026-12-13-AP-12-activation-06.md): przypięta baza 9baa4b481b96961ab1105c671f9e42730b4945e6; AP-12 69bd7e6e8c49d3ebfa6166620f2310fed44ac02f, DA-19 5220e89c1d712145d47eae97395538014e380798. Oryginalny blob DA zachowany w archiwum. Zgoda użytkownika zapisana w 89116ebfd633643741cfaaf61d1c723bf58e6c30. Dwa wyniki przeniesione, 20/20 pozostających dowodów DA i 5/5 AP zachowane, dwa manifesty, master/katalog 12/12, dwa aliasy kwalifikowane i dwa lokalne, cztery rejestry i test regresji. Bez ponawiania matematyki. Techniczne CI/PDF/resolver/provenance i formalizacja otwarte; nie scalać przed bramkami.
+
+
+AP-12 — [formalny odbiór lokalny 07](../../audits/commutative_algebra/2026-12-13-AP-12-formal-local-acceptance-07.md): 12/12 R3/S3, 3/3 nowych dowodów 2+1 i dwa historyczne zachowane; CI 49153094196 PASS (3730/3730 i 10/10), PDF AP 104 strony, DA 195 stron, wizualnie AP 1–4, 94–104; DA 1–6, 16–21, 83–90, 166–195 PASS; resolver 49152069514 PASS, 785 dokumentów, 0 blokerów. E3/DG-01/R/CI/PDF AP-12 i techniczne rozliczenie DA-02/10/19 w czterech rejestrach. Bez ponawiania matematyki. Scalenie po aktualnych wymaganych bramkach PR #44; globalne S otwarte. Następnie AP-13.
