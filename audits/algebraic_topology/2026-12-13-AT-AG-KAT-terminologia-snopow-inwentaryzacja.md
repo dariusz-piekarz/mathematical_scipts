@@ -101,3 +101,26 @@ KAT-29: „wybieramy kiełek $G_x$ przechodzący na $h_x$” zmieniono na „wyb
 W new_chapters.json (f7b395151d9f8878158e463461859d48b354d8a9) i global_detail_audit.json (b848f2daeb8a07303329206f94b5fe5c420dd52e) brak pozycji szkiców KAT/CAT. Nie wykluczono niezarejestrowanych plików. AG-04/17 na przypiętej ITER6 nadal mają bloby f651403adf7059bb40803f0e6dae53b39d872faf i afa5955de3ffc871b0740060cc713cf8ed5d3ac1, zgodne z partią 4. Po rzeczywistym scaleniu AP-10 sprawdzić wyłącznie ich różnicę.
 
 Łączne pokrycie przesiewania: AT 37/37, AG 25/25, KAT 50/50 = 112/112 (100%), dodatkowo AG 2/2 zarejestrowane szkice. Siedem poprawionych źródeł, 81 zmienionych wierszy, lokalne porównania różnic 7/7. Bez ponawiania matematyki. Nie nadawano statusów formalnych E3/DG-01/DK-01; CI/PDF, rejestry, uzgodnienie przydziałów i centralna integracja pozostają otwarte. Wspólny standard terminologiczny nadal wymaga formalnego dopisania uzgodnionego rozróżnienia (źdźbło, kiełek, koźdźbło; zachowanie włókien geometrycznych i nad ciałem reszt), bez ingerowania w historyczne raporty. Następnie uzgodnić ten zakres i przejść do AT-24 sekcji 10 bez powtarzania odebranego materiału.
+
+## Partia 6 — rozszerzenie na całą Bibliotekę
+
+Dyspozycja użytkownika: objąć również AP, AA, LIE, teorię reprezentacji oraz wszelkie inne skrypty zawierające snopy. Standard globalny docs/pl/standardy_terminologiczne.md rozszerzono o sekcję „Snopy: źdźbła, kiełki i koźdźbła”, commit e97de62709666c34c73a6973a92b65358117e93a, blob 4966d5e7a4f5c1c4df353cb0d8943a78c172129a (na gałęzi naprawczej, bez scalenia). Poprzedni blob identyczny z bieżącą ITER6. Reguła obejmuje również kiełki funkcji i zbiorów, włókna snopów modułów nad ciałem reszt oraz systemów lokalnych w interpretacji włóknowej.
+
+Przypięta ITER6: 158a49424cf655bcea4b7c11fe489878d39323b2. Katalog global_library_inventory.json obejmuje 782 pozycje w 37 działach/tomach. Wyszukiwanie GitHub na domyślnej gałęzi zwróciło 0 wyników dla wszystkich zapytań (snop, snopów, kiełek, kopiełek, kokiełek, costalk, stalk, źdźbło), wobec znanych wystąpień z wcześniejszych partii nie uznano tego za wiarygodny skan ITER6. Zamiast tego odczytano pełne źródła poniższych działów z przypiętego commitu i przesiano wystąpienia snop/źdźb/kieł/kopieł/kokieł/stalk/costalk/germ (pomijając stabilne identyfikatory odsyłaczy).
+
+| Dział | Pozycje | Wynik |
+|---|---:|---|
+| AP (commutative_algebra) | 9/9 | Brak kandydatów; AP-10 nie występował w tym katalogu. |
+| AA (abstract_algebra) | 26/26 | Brak kandydatów. |
+| LIE | 27/27 | Brak kandydatów. |
+| Teoria reprezentacji | 5/5 | Brak kandydatów. |
+| DG | 20/20 | DG-01/02: poprawne kiełki gładkich funkcji, derywacje i reprezentanty. |
+| AZ I | 28/28 | Brak kandydatów. |
+| DA | 19/19 | DA-17 w. 852, 854, 1421: snop ilorazowy/usnopowienie i snop form; bez błędnych nazw. |
+| TG | 26/26 | Brak kandydatów. |
+| DT | 26/26 | DT-04 w. 489–491: poprawne określenie snopa dystrybucji. |
+| PDE | 33/33 | Brak kandydatów. |
+
+Łącznie 219/219 dodatkowych pozycji odczytanych; brak koniecznych zmian w treści tych rozdziałów. Razem z wcześniejszymi partiami 331/782 pozycji katalogowych (42,33%), na różnych jawnie przypiętych wersjach ITER6/gałęzi naprawczej; nie jest to jeden atomowy skan bieżącego HEAD. Katalog szkiców global_detail_audit.json na 158a4942 zawiera pięć pozycji: dwa wcześniej sprawdzone AG, dwa HA, jeden LA; nie odczytano jeszcze trzech ostatnich. Brak pełnego drzewa repozytorium i dostępu wykonawczego do lokalnego grep oznacza konieczność dalszego przesiewania partiami. Nie nadawano globalnego PASS.
+
+Następny zakres: pozostałe 451 pozycji katalogowych (w pierwszej kolejności logika, teoria modeli, teoria Galois, AM1/AM2, RTPC, HA/FA/OP), pozostałe zarejestrowane szkice oraz nowe AP-10 i inne przyrosty względem przypiętego katalogu. W razie wystąpień rozróżnić snopy, ich źdźbła, kiełki i koźdźbła oraz zachować rzeczywiste włókna; poprawki kontekstowe z kontrolą blobów i uzgodnieniem właścicieli. Bez ponawiania matematyki. Centralna integracja standardu, dotychczasowych siedmiu korekt i rejestrów pozostaje otwarta.
