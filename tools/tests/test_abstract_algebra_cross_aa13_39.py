@@ -289,9 +289,18 @@ class NoetherianKrullCrossAudit(unittest.TestCase):
                 self.assertIn(r"\label{" + label + "}", ap05)
                 self.assertNotIn(r"\label{" + label + "}", sources[focus[1]])
                 self.assertEqual(labels.count(label), 1)
+        primary_migrated = ("aa:def:primary-ideal",
+                            "aa:lem:primary-radical-prime",
+                            "aa:prz:primary-decomposition-explicit")
+        ap10 = sources["10-rozklad-pierwotny-idealy-stowarzyszone-i-nosnik.tex"]
+        for label in primary_migrated:
+            with self.subTest(migrated_label=label):
+                self.assertIn(r"\label{" + label + "}", ap10)
+                self.assertNotIn(r"\label{" + label + "}", sources[focus[1]])
+                self.assertEqual(labels.count(label), 1)
         self.assertEqual(
             sum(len(re.findall(r"\\label\{", s))
-                for s in focused_sources) + len(migrated), 45)
+                for s in focused_sources) + len(migrated) + len(primary_migrated), 45)
         refs = [m for s in focused_sources for m in re.findall(
             r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", s)]
         # Two previous local references (AA-09 and AA-11) are qualified now.
