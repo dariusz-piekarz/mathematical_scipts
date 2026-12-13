@@ -17,20 +17,27 @@ LOCAL_CHAPTER = HERE.parent / 'AA-39-audyt-II-zrodlo.tex'
 SOURCE = Path(os.environ.get('AA39_SOURCE', str(REPO_CHAPTER if REPO_CHAPTER and REPO_CHAPTER.exists() else LOCAL_CHAPTER)))
 
 
+AP09 = HERE.parents[2] / "chapters/pl/commutative_algebra/09-wymiar-krulla-wysokosc-idealow-i-wymiar-lokalny.tex"
+
+def migrated_active():
+    return not os.getenv("AA39_SOURCE") and AP09.is_file()
+
 def source():
-    return SOURCE.read_text(encoding='utf-8')
+    if migrated_active():
+        return AP09.read_text(encoding="utf-8").split(r"\section{Wymiar rozszerzeń całkowitych}", 1)[0]
+    return SOURCE.read_text(encoding="utf-8")
 
 
 class IndependentStructure(unittest.TestCase):
     def test_chapter_exists(self):
-        self.assertTrue(SOURCE.is_file())
+        self.assertTrue((AP09 if migrated_active() else SOURCE).is_file())
     def test_old_ref_not_present(self):
         self.assertNotIn(r'\ref{aa:tw:polynomial-krull-dimension}', source())
     def test_all_refs_resolved_or_prior(self):
         s=source()
         refs=set(re.findall(r'\\(?:ref|eqref)\{([^}]+)\}',s))
         labels=set(re.findall(r'\\label\{([^}]+)\}',s))
-        self.assertEqual(refs-labels, {'aa:ch:pierscienie','aa:tw:gauss-irreducibility'})
+        self.assertEqual(refs-labels, set() if migrated_active() else {'aa:ch:pierscienie','aa:tw:gauss-irreducibility'})
     def test_unique_19_labels_and_migrated_owner(self):
         labs=re.findall(r'\\label\{([^}]+)\}',source())
         self.assertEqual(len(labs),19)
