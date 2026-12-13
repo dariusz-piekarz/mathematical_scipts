@@ -28,7 +28,7 @@ class Chapter14Audit(unittest.TestCase):
 
     def test_environment_balancing(self):
         counts = {
-            "proof": 18, "twierdzenie": 9, "stwierdzenie": 8,
+            "proof": 24, "twierdzenie": 11, "stwierdzenie": 9,
             "lemat": 1, "definicja": 8, "przyklad": 11, "uwaga": 4,
             "tikzpicture": 1,
         }
@@ -46,7 +46,7 @@ class Chapter14Audit(unittest.TestCase):
         ]
         self.assertEqual(len(labels), len(set(labels)))
         # Accepted AM2 units retain both their source and RTPC labels.
-        self.assertEqual(len(re.findall(r"\\label\{([^}]+)\}", self.source)), 49)
+        self.assertEqual(len(re.findall(r"\\label\{([^}]+)\}", self.source)), 57)
         for source_label, historical_label in (
             ("ma2:def:frechet", "def:frechet14"),
             ("ma2:thm:frechet-gateaux", "thm:frechet-implies-gateaux14"),
@@ -57,6 +57,8 @@ class Chapter14Audit(unittest.TestCase):
             ("ma2:def:c1", "def:c1-14"),
             ("ma2:lem:ftc-banach", "lem:ftc-banach14"),
             ("ma2:thm:integral-increment", "thm:mean-value14"),
+            ("ma2:thm:continuous-gateaux", "thm:continuous-gateaux14"),
+            ("ma2:cor:pointwise-gateaux", "rtpc:thm:gateaux-point-continuity"),
         ):
             self.assertIn(
                 "\\label{" + source_label + "}\n\\label{" + historical_label + "}",
@@ -64,7 +66,7 @@ class Chapter14Audit(unittest.TestCase):
             )
         refs = re.findall(r"\\(?:ref|eqref|pageref)\{([^}]+)\}", self.source)
         refs += re.findall(r"\\hyperref\[([^\]]+)\]", self.source)
-        self.assertEqual(len(refs), 8)
+        self.assertEqual(len(refs), 16)
         self.assertEqual(set(refs) - set(labels), set())
 
     def test_polish_terminology(self):
