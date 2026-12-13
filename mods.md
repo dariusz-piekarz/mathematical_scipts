@@ -1,5 +1,98 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Lean — wymiar podprzestrzeni
+
+Powiązano `thm:lin-wymiar-podprzestrzeni` z deklaracją
+`la01_subspace_dimension`. Instancja Mathlib dla podprzestrzeni
+daje jej skończoną wymiarowość. Dwa lematy wymiarowe dają
+nierówność i warunek `W = ⊤` przy równości, a `finrank_top` daje
+implikację odwrotną. Wymiar w Lean jest liczbą naturalną i obejmuje
+zero. Dopisano etykietę oraz deklarację do kontroli manifestu.
+Wpis pozostaje `needs_review`.
+
+## Lean — wymiana Steinitza
+
+Dodano deklarację `la01_steinitz_exchange` i powiązano ją ze stabilną
+etykietą `thm:lin-steinitz`. Dowód korzysta z uzupełniania bazy z tego
+samego pliku. Z ograniczenia liczności wybranej bazy wynika, że można
+przypisać wektorom niezależnym różne pozycje generatorów spoza tej bazy.
+Funkcja wynikowa wymienia wektory dokładnie na tych pozycjach. Jej obraz
+zawiera wybraną bazę, więc rozpina całą przestrzeń.
+Obie deklaracje pozostają `needs_review`.
+
+## Lean — uzupełnianie rodziny niezależnej do bazy
+
+Powiązano `thm:lin-uzupelnianie-skonczone` z deklaracją
+`la01_extend_independent_from_generators`. `Sum (Fin r) (Fin m)`
+oznacza pozycje w dwóch rodzinach, a zbiór wybranych pozycji zawiera
+obraz pierwszej rodziny. Lemat Mathlib rozszerza niezależność na wybrany
+zbiór indeksów. Rozpiętość tego zbioru obejmuje wszystkie generatory,
+więc stanowi całą przestrzeń. Test manifestu sprawdza kanoniczną
+etykietę i deklarację. Wpis pozostaje `needs_review`.
+
+## Lean — współrzędne w bazie Hamela
+
+Powiązano twierdzenie `thm:lin-wspolrzedne-hamela` z deklaracją
+`la01_hamel_basis_coordinates`. Izomorfizm `Module.Basis.repr`
+ma wartości w rodzinach o skończonym nośniku. Teza określa jawnie
+sumę po nośniku, istnienie i jednoznaczność współczynników oraz oba
+wnioski dla pustego zbioru indeksów. Rozszerzono oczekiwane pary
+identyfikator–etykieta w teście manifestu. Wpis ma stan `needs_review`.
+
+## Lean — jednoznaczność współrzędnych w skończonej bazie
+
+Powiązano twierdzenie `thm:lin-wspolrzedne` z deklaracją
+`la01_finite_basis_coordinates`. Dowód używa `Module.Basis.equivFun`
+jako izomorfizmu liniowego. Reguła odwrotna oblicza sumę wektorów
+bazowych ze współczynnikami. Zastosowanie izomorfizmu do równości
+tego wektora z wektorem wejściowym daje jednoznaczność także
+w wymiarze zero. Wpis manifestu ma stan
+`needs_review`. Istniejąca kontrola manifestu wymaga dokładnej etykiety
+i deklaracji.
+
+## Lean — jednakowa liczba elementów baz skończonych
+
+Powiązano istniejący wniosek LA-01 `cor:lin-bazy-rowna-liczba` z deklaracją
+`la01_finite_bases_same_length`. Dwie bazy tej samej przestrzeni są
+indeksowane przez `Fin n` i `Fin m`. Wynik Mathlib utożsamia obie
+liczności z wymiarem `Module.finrank K V`. Dowód ma tę samą konkluzję co
+wniosek w skrypcie i korzysta z twierdzenia o wymiarze dostępnego
+w Mathlib. Wpis manifestu ma stan `needs_review`. Rozszerzono oczekiwany
+zestaw par identyfikator–etykieta w istniejącym teście, który sprawdza
+również unikalność etykiety, ścieżkę źródła i deklarację Lean.
+
+## Atlas — regresje względnego Hurewicza i brzegu trójkąta
+
+Wzorce AT-06 używały brzegu bez stopnia i względnych grup homotopii bez
+punktu bazowego. Asercja brzegu sprawdza całą równość z `\partial_2`.
+Wzorce stopnia 2 sprawdzają oba ilorazy grup w bazie `x_0` i hipotezę
+o grupie `\pi_1(A,x_0)` w tym samym fragmencie dowodu. Test umieszcza
+lemat pięciu w odpowiednim fragmencie porównania homotopii w wyższych
+stopniach. Asercje tekstowe są czułe na zmiany zapisu dowodu. Sprawdzono
+osiem testów pary AT-06/DG-09.
+
+## Atlas — regresje notacji homologii Morse’a
+
+Uaktualniono asercje tekstowe dla torsji pierwszej grupy homologii
+płaszczyzny rzutowej i różniczki okręgu. Oczekiwany iloraz i znaki
+pozostały jawne. Test różniczki sprawdza obrazy obu generatorów oraz
+nadal wykonuje dotychczasowe kontrole macierzy.
+
+## Atlas — odsyłacze TOP-18 do DG-15 i DG-16
+
+Licznik oczekiwał po jednym i dwóch użyciach odsyłaczy do twierdzeń DG-15/16.
+Aktualny AT-18 ma po sześć zastosowań lub powiązań tematycznych.
+Zmieniono dwie oczekiwane liczby po odczycie wszystkich kontekstów.
+Test zachowuje wymaganie dokładnej liczby, właściwego celu i obiektu.
+
+## Atlas — regresje grafu po migracji AP-07 i AP-08
+
+Dwa testy grafu miały oczekiwania sprzed migracji całkowitości i
+normalizacji Noether. Wspólna konfiguracja testów wskazuje teraz jawne
+cele AP-07 i AP-08 użyte przez ALG-04. Test liczby odsyłaczy zachowuje
+dwa wymagane wystąpienia linku do AP-07 i jedno do AP-08. Weryfikacja
+obejmuje status rozstrzygnięcia i jednoznaczną własność etykiety.
+
 ## Atlas — test pełnego podglądu rysunków AM2-29
 
 Drugi rysunek znajduje się za limitem 32 000 znaków domyślnego podglądu.
@@ -7,6 +100,11 @@ Test oczekiwał obu figur w skróconym tekście. Teraz otwiera pełny tekst
 przyciskiem czytnika, gdy przycisk jest dostępny. Zachowano wymóg dwóch
 podglądów, załadowania obrazów i istniejące kontrole wykresów. Sprawdzenie
 w rzeczywistej przeglądarce wykonuje zadanie `reader-ui`.
+
+Na `7d4469eab` ten wariant przeszedł. Późniejszy commit `bc53488a3`
+otwiera pełne źródło bezpośrednio, dzięki czemu oczekiwanie na rysunki
+i wykresy działa bez sprawdzania dostępności przycisku. Ten wariant
+również przeszedł `reader-ui`.
 
 ## Atlas — rozliczenie CI na kandydacie L1.3
 

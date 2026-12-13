@@ -1,5 +1,73 @@
 # Lean Formalization — plan wdrożenia do Atlasu matematycznego
 
+## Wymiar podprzestrzeni w pilotażu L1.3
+
+Przydział tej partii obejmuje formalizację istniejącego twierdzenia
+`thm:lin-wymiar-podprzestrzeni` z LA-01 (wiersz 1134, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`) w `LA01_SubspaceDimension.lean`
+i jeden wpis manifestu. Stan `needs_review`. Recenzja obejmuje
+skończoną wymiarowość `W`, nierówność wymiarów i równoważność
+równości wymiarów z `W = ⊤`. Należy porównać `Submodule K V`
+oraz `finrank` z definicjami w skrypcie i uwzględnić przestrzeń zerową.
+
+## Wymiana Steinitza w pilotażu L1.3
+
+Przydział tej partii obejmuje formalizację istniejącego twierdzenia
+`thm:lin-steinitz` z LA-01 (wiersz 933, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`) w `LA01_ExtendBasis.lean`
+i jeden wpis manifestu. Stan `needs_review`. Recenzja obejmuje
+ograniczenie `r ≤ m` i iniekcję `Fin r ↪ Fin m`, która przypisuje
+każdemu indeksowi rodziny niezależnej odrębną pozycję w rodzinie rozpinającej.
+Sprawdzić regułę wartości po wymianie na wybranych pozycjach
+i na ich dopełnieniu, rozpinanie przez rodzinę wynikową i przypadek
+pustej rodziny.
+
+## Uzupełnianie rodziny niezależnej do bazy w pilotażu L1.3
+
+Przydział tej partii obejmuje formalizację istniejącego twierdzenia
+`thm:lin-uzupelnianie-skonczone` z LA-01 (wiersz 1011, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`) w `LA01_ExtendBasis.lean`
+i jeden wpis manifestu. Stan `needs_review`. Recenzja powinna porównać
+wybór indeksów z dołączeniem pewnych wektorów z rodziny rozpinającej.
+Suma rozłączna typów indeksów pozwala odróżnić pozycje obu rodzin,
+również gdy ich wartości się pokrywają. Warunek `LinearIndepOn`
+i równość rozpiętości z `⊤` określają bazę wybranej podrodziny.
+
+## Współrzędne w bazie Hamela w pilotażu L1.3
+
+Przydział tej partii obejmuje formalizację istniejącego twierdzenia
+`thm:lin-wspolrzedne-hamela` z LA-01 (wiersz 1529, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`) w `LA01_HamelCoordinates.lean`
+i jeden wpis manifestu. Stan `needs_review`. Recenzja powinna porównać
+`Finsupp I K` z `K^{(I)}`, definicję sumy po nośniku i reprezentację
+dwóch przestrzeni zerowych przez `Subsingleton` przy `IsEmpty I`.
+Dowód korzysta z izomorfizmu `Module.Basis.repr` dla dowolnego typu
+indeksów.
+
+## Jednoznaczność współrzędnych w pilotażu L1.3
+
+Przydział tej partii obejmuje formalizację istniejącego twierdzenia
+`thm:lin-wspolrzedne` z LA-01 (wiersz 1224, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`) w `LA01_FiniteBasisCoordinates.lean`
+i jeden wpis manifestu. Stan `needs_review`. Recenzja powinna porównać
+`Fin n → K` z `K^n`, w tym dla `n = 0`, i wszystkie trzy wnioski:
+istnienie współczynników, ich jednoznaczność oraz liniowość i bijektywność
+odwzorowania współrzędnych. Niezależną hipotezę o wymiarze zastępuje
+istnienie podanej bazy indeksowanej przez `Fin n`, które już wyznacza wymiar.
+
+## Jednakowa liczba elementów baz skończonych w pilotażu L1.3
+
+Przydział tej partii obejmuje formalizację istniejącego wniosku
+`cor:lin-bazy-rowna-liczba` z LA-01 (wiersz 996, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`) w `LA01_FiniteBases.lean`
+i jeden wpis manifestu. Teza ma stan `needs_review`. Porównanie tez
+obejmuje typ `Module.Basis (Fin n) K V`, odpowiadający skończonej
+niezależnej rodzinie rozpinającej `V`, i przypadek `Fin 0`.
+Dowód Lean korzysta z twierdzenia Mathlib o liczności skończonej bazy.
+Twierdzenie o wymianie Steinitza (`thm:lin-steinitz`) pozostaje osobną
+formalizacją. Wymaga również konstrukcji rozmieszczenia wektorów nowej
+rodziny w pozycjach wyjściowej rodziny rozpinającej.
+
 ## Usuwanie zbędnych generatorów w pilotażu L1.3
 
 Przydział tej partii obejmuje `application/lean/src/LA01_ExtractBasis.lean`

@@ -363,6 +363,11 @@ class GraphCoverageTest(unittest.TestCase):
             ("AA-18", "AP-06", "tw:lokalizacja-plaska"),
             ("LA-29", "ALG-02", "def:projective-space"),
         )
+        repeated_links = {
+            ("ALG-04", "AP-02", "aa:tw:localization-universal"),
+            ("ALG-04", "AP-07", "aa:ch:integral-extensions"),
+        }
+
         def current_target(source, target, label):
             # LA-22 here is the present Frobenius chapter, not historical TS-01.
             return target if label == 'thm:lin19-frobenius' else expected_owner(source, target, label)
@@ -397,7 +402,7 @@ class GraphCoverageTest(unittest.TestCase):
                             "AND command='atlasref' AND target_label=?",
                             (source, reading_literal(original_source, original_target, label)),
                         ).fetchall()
-                        self.assertEqual(len(rows), 2 if (source, target, label) == ('ALG-04', 'AP-02', 'aa:tw:localization-universal') else 1)
+                        self.assertEqual(len(rows), 2 if (source, target, label) in repeated_links else 1)
                         self.assertTrue(all(row == rows[0] for row in rows))
                         status, owner, entity = rows[0]
                         self.assertEqual(status, reference_status(reading_literal(original_source, original_target, label), target))

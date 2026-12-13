@@ -1,5 +1,291 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — uzupełnienie pakietu recenzji do 26 mapowań, 13.12.2026
+
+Kandydat `af6f548b68bafcca4621c3b9f2281ddb4f87392e` zawiera 26 mapowań.
+Porównanie z `bd070d4beb631c456789071687e8ea7ea9b23e23` potwierdziło
+zgodność wszystkich 25 wcześniejszych wpisów, ich deklaracji, trzech
+źródeł TeX, przypiętych wersji Lean i Mathlib oraz workflow audytu Lean.
+Pięć wpisów ma wcześniejsze `approved`, 21 ma `needs_review`
+(4 w LST-02 i 17 w LA-01).
+
+Do [pakietu 25 mapowań](#lean-l13--pakiet-recenzji-25-mapowań-13122026)
+dochodzi `thm:lin-wymiar-podprzestrzeni` (wiersz 1134 LA-01).
+Deklaracja `la01_subspace_dimension` jest w pliku
+`LA01_SubspaceDimension.lean` (blob `1c576eaac204c25e77049aaa76830e452ef5e578`).
+Manifest ma blob `2634af3ec6d4aac4ff7428f2eff91d9e3539b861`,
+a źródło LA-01 `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`.
+Recenzja obejmuje trzy wnioski o podprzestrzeni, w tym oba kierunki
+równoważności przy równości wymiarów i przypadek przestrzeni zerowej.
+Wersja lokalna przeszła kompilację i 19/19 testów manifestu.
+Parser Atlasu dopasował wszystkie 26 etykiet i sprawdził pięć
+skrótów zatwierdzonych źródeł.
+[Zdalny audyt Lean #49114939505](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49114939505)
+przeszedł na kandydacie. Zaliczył kompilację całego rejestru, kontrolę
+aksjomatów i rzeczywistą introspekcję Lean. Dla twierdzenia o podprzestrzeni
+wypisał `propext`, `Classical.choice` i `Quot.sound`.
+[Testy aplikacji na Linuksie #151083026168](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49114939507/job/151083026168)
+wykonały 1535 testów (14 pominięć). Lista 24 niepowodzeń pokrywa się
+z listą kandydata z 25 mapowaniami.
+[Testy aplikacji na Windows #151083026202](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49114939507/job/151083026202)
+wykonały 1535 testów (138 pominięć) i odtworzyły te same 24 niepowodzenia
+na tej platformie.
+
+## Lean L1.3 — wymiar podprzestrzeni, 13.12.2026
+
+Na bazie `bccdf52de` przygotowano `LA01_SubspaceDimension.lean` (blob
+`1c576eaac204c25e77049aaa76830e452ef5e578`) i wpis manifestu (blob
+`2634af3ec6d4aac4ff7428f2eff91d9e3539b861`)
+dla `thm:lin-wymiar-podprzestrzeni` z LA-01 (wiersz 1134, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`). R3 w odczycie własnym
+zgodne. `V` ma skończony wymiar, a twierdzenie obejmuje skończoność
+wymiaru `W`, nierówność oraz oba kierunki warunku równości wymiarów.
+Twierdzenie stosuje się także do `W = ⊥` i przestrzeni zerowej. S3 w odczycie własnym
+zgodne. Podprzestrzeń ma typ `Submodule K V`, z działaniami odziedziczonymi
+z `V`. `finrank K W` i `finrank K V` oznaczają wymiary nad tym samym
+ciałem `K`, a `W = ⊤` wyraża równość z całą przestrzenią.
+Stan `needs_review`.
+Lean 4.26.0 z Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`
+skompilował deklarację w WSL. Wydruk aksjomatów obejmuje
+`propext`, `Classical.choice` i `Quot.sound`. Test manifestu przeszedł
+19/19. Parser dopasował wszystkie 26 etykiet w trzech rozdziałach.
+Stan `testing` do zdalnego audytu. Po audycie dołączyć sprawdzone
+wejścia do pakietu niezależnej recenzji.
+
+## Lean L1.3 — pakiet recenzji 25 mapowań, 13.12.2026
+
+Kandydat `bd070d4beb631c456789071687e8ea7ea9b23e23` zawiera 25 mapowań.
+Porównanie z `6f6a13c7b601b2116c5ae0bab19f79d981fe1451` potwierdziło
+zgodność 23 wcześniejszych wpisów, ich deklaracji, kanonicznych źródeł
+TeX, przypiętych wersji Lean i Mathlib oraz workflow audytu.
+Pięć wpisów zachowuje `approved`, 20 ma `needs_review`
+(4 w LST-02 i 16 w LA-01). Do [poprzednich 18 pozycji](#lean-l13--pakiet-recenzji-23-mapowań-13122026)
+dochodzą dwa twierdzenia LA-01 z `LA01_ExtendBasis.lean`, blob
+`10860f5a6da8f8f4586caa462592afdc3f74679f`.
+
+| Etykieta i wiersz | Deklaracja Lean | Zakres recenzji |
+|---|---|---|
+| `thm:lin-uzupelnianie-skonczone`, 1011 | `la01_extend_independent_from_generators` | Zachowanie całej rodziny niezależnej, dobór dodatkowych pozycji wyłącznie z generatorów oraz otrzymanie bazy. |
+| `thm:lin-steinitz`, 933 | `la01_steinitz_exchange` | Ograniczenie `r ≤ m` i różne pozycje wymiany, wartości funkcji po wymianie oraz rozpinanie przez rodzinę wynikową. |
+
+Źródło LA-01 ma blob `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`,
+a manifest `94ee78f3c53ffb6ec3e37b3449b8979571a85a64`. Produkcyjny
+parser Atlasu zweryfikował wszystkie 25 powiązań i skróty TeX pięciu
+zatwierdzonych wpisów. Kontrola manifestu przeszła 19/19. Oba nowe
+dowody skompilowano lokalnie. Zaraportowane aksjomaty to
+`propext`, `Classical.choice` i `Quot.sound`.
+[Zdalny audyt Lean #49101172785](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49101172785)
+przeszedł na kandydacie. Obie nowe deklaracje mają w logu ten sam zestaw
+aksjomatów co lokalnie. Audyt zaliczył kompilację całego rejestru,
+kontrolę aksjomatów i rzeczywistą introspekcję Lean.
+[Testy aplikacji na Linuksie #151039513146](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49101172775/job/151039513146)
+wykonały 1535 testów (14 pominięć). Lista 24 niepowodzeń ma te same
+identyfikatory co lista z [przebiegu uzupełniania bazy #151032350956](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49098911610/job/151032350956).
+
+## Lean L1.3 — wymiana Steinitza, 13.12.2026
+
+Na bazie `01d80440b` dodano `la01_steinitz_exchange` do
+`LA01_ExtendBasis.lean` (blob `10860f5a6da8f8f4586caa462592afdc3f74679f`)
+i przypisano `thm:lin-steinitz` z LA-01 (manifest
+`94ee78f3c53ffb6ec3e37b3449b8979571a85a64`)
+(wiersz 933, blob TeX `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`).
+R3 w odczycie własnym zgodne. Rodzina generatorów może mieć powtórzenia,
+podana rodzina wektorów jest liniowo niezależna. Formalizacja obejmuje
+`r ≤ m`, zachowanie rozpinania i przypadki pustych rodzin.
+S3 w odczycie własnym zgodne. Obie rodziny przyjmują indeksy skończone
+i mają wartości w tym samym `V`. Iniekcja `Fin r ↪ Fin m` wskazuje
+pozycje wymiany, na których funkcja wynikowa przyjmuje zadane wektory.
+Na pozostałych pozycjach zachowuje wartości rodziny rozpinającej.
+Stan `needs_review`.
+Lean 4.26.0 z Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`
+skompilował oba twierdzenia w WSL. W obu wydruk aksjomatów obejmuje
+`propext`, `Classical.choice` i `Quot.sound`. Test manifestu przeszedł
+19/19. Parser dopasował wszystkie 25 etykiet w trzech rozdziałach.
+Stan `testing` do zdalnego audytu. Po audycie zaktualizować kandydat
+do niezależnego odbioru o dwa bieżące mapowania.
+
+## Lean L1.3 — uzupełnianie rodziny niezależnej do bazy, 13.12.2026
+
+Na bazie `1a01e0fda` przygotowano `LA01_ExtendBasis.lean` (blob
+`0a7f6d1267960f15401e1e4081de4c893007023f`) i wpis manifestu (blob
+`659ef714facc61de42de6e5b0414035af851c0cf`) dla
+`thm:lin-uzupelnianie-skonczone` z LA-01 (wiersz 1011, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`). R3 i S3 w odczycie własnym
+zgodne. Obie rodziny są w tej samej przestrzeni wektorowej nad `K`.
+Rozłączny typ indeksów zachowuje wszystkie pozycje niezależnej rodziny
+i umożliwia dobór pozostałych pozycji z drugiej rodziny. Teza stwierdza
+liniową niezależność wybranych wektorów i rozpinanie przez nie `V`.
+Rozmiary `m = 0` i `r = 0` są dopuszczalne. Stan `needs_review`.
+Lean 4.26.0 z Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`
+skompilował deklarację w WSL. Wydruk aksjomatów obejmuje
+`propext`, `Classical.choice` i `Quot.sound`. Test manifestu przeszedł
+19/19. Produkcyjny parser dopasował wszystkie 24 wpisy i potwierdził
+skróty źródeł pięciu zatwierdzonych deklaracji.
+[Zdalny audyt #49098911587](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49098911587)
+przeszedł na `01d80440b`. Następny punkt to `thm:lin-steinitz`, z wyborem dokładnych
+pozycji wymiany w wyjściowej rodzinie rozpinającej.
+
+## Lean L1.3 — pakiet recenzji 23 mapowań, 13.12.2026
+
+Kandydat `6f6a13c7b601b2116c5ae0bab19f79d981fe1451` zawiera 23 mapowania.
+Pięć zachowuje wcześniejszy status `approved` (LST-01). Pozostałe 18
+ma status `needs_review`, w tym 4 w LST-02 i 14 w LA-01. Porównanie
+z `92f1505553a077872b5a8e4d450320d6a2750441` wykazało zgodność wszystkich
+20 poprzednich wpisów, ich plików Lean, trzech źródeł TeX, przypiętych
+wersji i workflow audytu Lean.
+[Wcześniejszy wykaz](LEAN_FORMALIZATION_PLAN.md#zakres-niezależnej-recenzji-l13)
+pozostaje aktualny w zakresie 15 otwartych pozycji. Dochodzą trzy tezy LA-01.
+
+| Etykieta i wiersz | Plik Lean i blob Git | Zakres recenzji |
+|---|---|---|
+| `cor:lin-bazy-rowna-liczba`, 996 | `LA01_FiniteBases.lean`, `017fe324eb48466d9b6758ce549f5f44d83f342e` | Równość liczności dwóch skończonych baz, także dla bazy pustej. |
+| `thm:lin-wspolrzedne`, 1224 | `LA01_FiniteBasisCoordinates.lean`, `ca25623286f88c5ec49427ad3709a50ce5846ce8` | Istnienie i jednoznaczność współczynników oraz izomorfizm do `Fin n → K`. |
+| `thm:lin-wspolrzedne-hamela`, 1529 | `LA01_HamelCoordinates.lean`, `9547e73acaf7fdb5a8d43ff3db212a8ac41482a1` | Suma po skończonym nośniku, izomorfizm i zerowość przy pustym zbiorze indeksów. |
+
+Źródło LA-01 ma blob `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`,
+a manifest `29d75a29610915063932d0d0f89d02898e8545b7`. Dla wszystkich
+23 etykiet parser Atlasu potwierdził przypisanie do obiektu. Testy manifestu
+przeszły 19/19. Wyniki recenzji należy przypisać do etykiet i tych wejść.
+[Audyt Lean #49089969240](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49089969240)
+przeszedł na kandydacie. Zaliczył kompilację całego rejestru, kontrolę
+aksjomatów i rzeczywistą introspekcję Lean. Dla twierdzenia o bazach Hamela
+wypisał `propext`, `Classical.choice` i `Quot.sound`.
+[CI Atlasu #49089969207](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49089969207)
+na tym samym kandydacie nadal ma 24 niepowodzenia testów aplikacji
+na każdej z dwóch platform. Logi nie wskazują niepowodzenia testów Lean.
+
+Dla toru L1.5 sprawdzono teraz dostępność lokalnego runtime. Ollama
+nie jest dostępna w `PATH` Windows ani WSL Ubuntu 24.04. W WSL nie ma
+domyślnego katalogu `~/.ollama/models/manifests`. Pilotaż inferencji
+wymaga zainstalowanego lokalnego runtime i ustalenia przypiętych wag.
+
+## Lean L1.3 — współrzędne w bazie Hamela, 13.12.2026
+
+Na bazie `2aee26442` dodano `LA01_HamelCoordinates.lean` (blob
+`9547e73acaf7fdb5a8d43ff3db212a8ac41482a1`) i wpis manifestu (blob
+`29d75a29610915063932d0d0f89d02898e8545b7`) dla
+`thm:lin-wspolrzedne-hamela` z LA-01 (wiersz 1529, blob
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`). R3 i S3 w odczycie własnym
+zgodne. `Finsupp I K` obejmuje dokładnie funkcje o skończonym nośniku.
+Suma po nośniku wyznacza wektor, a izomorfizm daje istnienie i
+jednoznaczność rodziny współczynników. Dla pustego `I` dowód obejmuje
+zerowość zarówno przestrzeni współczynników, jak i `V`. Stan `needs_review`.
+Kontrola manifestu przeszła 19/19. Produkcyjny parser dopasował dokładnie
+po jednym obiekcie do wszystkich 23 etykiet w trzech rozdziałach;
+skróty LaTeX pięciu zatwierdzonych wpisów LST-01 są zgodne.
+Lean 4.26.0 i Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`
+skompilowały deklarację w WSL. Wydruk aksjomatów obejmuje
+`propext`, `Classical.choice` i `Quot.sound`. Następny krok obejmuje
+uzgodnienie pakietu 18 otwartych mapowań po potwierdzeniu zdalnego audytu.
+
+## Lean L1.3 — jednoznaczność współrzędnych, 13.12.2026
+
+Na bazie `cff5d4812` dodano `LA01_FiniteBasisCoordinates.lean` (blob
+`ca25623286f88c5ec49427ad3709a50ce5846ce8`) i wpis manifestu (blob
+`50b32b9611509cbcb8b74c386bafbb218e97f433`) dla
+`thm:lin-wspolrzedne` z LA-01 (wiersz 1224, blob
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`). R3 i S3 w odczycie własnym
+zgodne. `Module.Basis (Fin n) K V` dostarcza bazę o określonej liczności
+w tej samej przestrzeni. Dla dowolnego `v : V` suma wektorów z wyliczonymi
+współczynnikami daje `v`, a każda rodzina współczynników o tej samej
+sumie jest równa wyliczonej rodzinie. `LinearEquiv` obejmuje bijekcję
+i zachowanie obu działań. Uwzględniono także `Fin 0`. Stan `needs_review`.
+Kontrola manifestu przeszła 19/19. Produkcyjny parser Atlasu przypisał
+etykietę do jednego twierdzenia w LA-01.
+Lean 4.26.0 i Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`
+skompilowały deklarację w WSL. Wydruk aksjomatów obejmuje
+`propext`, `Classical.choice` i `Quot.sound`. Następny punkt to
+`thm:lin-wspolrzedne-hamela`, czyli współrzędne o skończonym nośniku
+dla dowolnego zbioru indeksów.
+[Zdalny audyt #49089090120](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49089090120)
+przeszedł na `2aee26442`.
+
+## Lean L1.3 — jednakowa liczba elementów baz skończonych, 13.12.2026
+
+Na bazie `10c82776f` dodano `LA01_FiniteBases.lean` (blob
+`017fe324eb48466d9b6758ce549f5f44d83f342e`), jedno mapowanie manifestu
+(`a7ca64e2ea76efbc8bdcdb399d4bf952d8fc0fb8`), do istniejącego wniosku
+`cor:lin-bazy-rowna-liczba` (LA-01, wiersz 996, blob
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`). R3 i S3 w odczycie własnym
+zgodne: obie bazy są w tej samej przestrzeni nad tym samym ciałem,
+indeksy `Fin n` i `Fin m` obejmują zero, konkluzja to `n = m`.
+Mathlib dostarcza obie równości z tym samym wymiarem.
+Status `needs_review`. Punktem niezależnego przeglądu jest zgodność
+struktur baz i skończonych rodzin z definicją w LA-01.
+Istniejąca kontrola manifestu `tests.test_lean_ci_audit` przeszła 19/19
+po dopisaniu pary identyfikator–etykieta do oczekiwanego zestawu.
+Parser Atlasu dopasował dokładnie jeden `wniosek` pod wskazaną etykietą.
+Po dołączeniu niezależnego commitu RTPC opublikowano `cff5d4812`
+ze zgodnymi wejściami formalizacji.
+Lean 4.26.0 i Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`
+skompilowały deklarację w WSL. Wydruk aksjomatów zawiera wyłącznie
+`propext`, `Classical.choice`, `Quot.sound`. [Zdalny audyt #49088645527](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49088645527)
+przeszedł na `cff5d4812` i wypisał te same aksjomaty dla tej deklaracji.
+Niezależna recenzja pozostaje otwarta. Kolejny punkt to
+`thm:lin-wspolrzedne`, istnienie i jednoznaczność współczynników
+oraz liniowy izomorfizm współrzędnych.
+
+## Atlas — regresje względnego Hurewicza i brzegu trójkąta, 13.12.2026
+
+Na bazie `e7e9c8594` uzgodniono asercje z AT-06 (blob
+`39c91f05c6c841b0e85e7709ea35c574ad8b629c`). Test brzegu wiąże
+`\partial_2` z pełną równością i jej znakami. Test względnego
+twierdzenia sprawdza hipotezę o `\pi_1(A,x_0)`, oba pełne ilorazy
+w stopniu 2 i rozróżnienie względem użycia lematu pięciu w stopniach
+co najmniej 3. Testy rozdziałów AT-06/DG-09 (blob DG-09
+`d040695ee872d6c7cae097950004cfa3ca1bff59`) przeszły lokalnie 8/8.
+W [teście aplikacji na Linuksie #150997239010](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49087311012/job/150997239010)
+nie powtórzyło się sześć niepowodzeń ujętych w trzech partiach TOP-18,
+Morse’a i Hurewicza. Pozostały 24 niepowodzenia w innych asercjach
+(1535 testów, 14 pominięć). [Audyt pary #49087311065](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49087311065/job/150995710364)
+potwierdził 8/8 regresji i wykrył przepełnienie wiersza w TeX (16,3753 pt,
+wiersz 1854 w logu trzeciej kompilacji). Jest to otwarty defekt PDF
+do sprawdzenia przez właściciela treści AT/DG.
+
+## Atlas — regresje notacji homologii Morse’a, 13.12.2026
+
+Na bazie `ce580a147` uzgodniono dwie asercje
+`test_at_dg_pairwise_18_18.py` z AT-19, blob
+`16c7daa329e9b9d2b30f7e5c58a882565fbf319a`. W przykładzie
+płaszczyzny rzutowej sprawdzamy `HM_1(f,g)=\Z/2\Z`. W przykładzie
+okręgu sprawdzamy oba obrazy generatorów względem `\partial_1`, wraz ze
+znakami. Dotychczasowe kontrole rachunków nadal obowiązują.
+Zgłoszenie jest w [planie AT](../../docs/pl/plan_rozszerzenia_topologii_algebraicznej.md).
+Test `tests.test_at_dg_pairwise_18_18` przeszedł lokalnie 10/10.
+Stan `testing` do CI. Następny zakres to asercje względnego Hurewicza
+i singularnego trójkąta w `test_at_dg_pairwise_06_09.py`.
+
+## Atlas — odsyłacze TOP-18 do DG-15 i DG-16, 13.12.2026
+
+Na blobie AT-18 `035e1078b7bd795dbb4dbaa97c7795a6d2f7cf0d` sprawdzono
+6 wystąpień odsyłacza do twierdzenia o transwersalnym przeciwobrazie
+(wiersze 55, 176, 1009, 1736, 2862, 3541). Są to powiązanie tematyczne
+oraz zastosowania do włókna, walca, zer przekroju i konstrukcji kobordyzmu.
+Sprawdzono też 6 odsyłaczy do twierdzenia o otoczeniu tubularnym
+(32, 234, 344, 872, 2602, 3426), w kontekstach motywacji, ściągnięcia,
+metryki produktowej, osadzenia i retrakcji. Uzgodniono oczekiwane liczby
+w `test_topology_geometry_graph.py`. Test nadal wymaga dokładnego
+rozwiązania każdego odsyłacza do właściwego obiektu.
+Test `tests.test_topology_geometry_graph` przeszedł lokalnie 1/1.
+Zmianę opublikowano na `ce580a147`. Stan `testing` do
+[CI #49086732255](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49086732255).
+Następny zakres to asercje tekstowe
+homologii Morse’a z `test_at_dg_pairwise_18_18.py`.
+
+## Atlas — regresje grafu po migracjach AP-07 i AP-08, 13.12.2026
+
+Na bazie `836087085` dostosowano oczekiwane cele dwóch odsyłaczy ALG-04
+w testach grafu. Kanoniczny ALG-04 ma blob `2accb34ffbb834f8f90eef03e2d175fbd770ed77`.
+`aa:ch:integral-extensions` ma właściciela AP-07 i dwa jawne wystąpienia
+w ALG-04. `aa:tw:noether-normalization` ma właściciela AP-08 i jedno wystąpienie.
+Testy nadal sprawdzają rzeczywiste rozwiązanie i jednoznacznego właściciela
+etykiety. Czerwone asercje są w [logu Atlasu](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49037714406/job/150838195149).
+Test `tests.test_graph_coverage` przeszedł lokalnie 9/9. Zmianę opublikowano
+na `5651695cb`. Stan `testing` do weryfikacji przekrojowej w
+[CI #49086456251](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49086456251).
+Kolejny zakres to odsyłacze TOP-18
+do DG-15 i DG-16, po potwierdzeniu aktualnych wystąpień i przydziałów.
+
 ## Atlas — test pełnego podglądu rysunków AM2-29, 12.12.2026
 
 Rozpoznanie z `21c8b8799` obejmuje wyłącznie warunek otwarcia czytnika
@@ -13,9 +299,27 @@ To wyjaśnia asercję `AM2-29 static figures` w
 Test rozwija rzeczywisty przycisk pełnego tekstu, gdy jest widoczny, i czeka,
 aż zniknie po zakończeniu pobierania. Nadal sprawdza dokładnie dwa podglądy,
 załadowanie obu obrazów i dotychczasowe wykresy interaktywne. Blob
-testu: `5ed0ca418b9b6ae511f2f4e60e71f73bc6c3d46a`. Stan `testing`
-do rzeczywistego przebiegu czytnika. Odrębny odbiór 82 figur TikZ przez AM2
+testu: `5ed0ca418b9b6ae511f2f4e60e71f73bc6c3d46a`. Odrębny odbiór 82 figur TikZ przez AM2
 jest [zapisany w planie skryptu](../../docs/pl/plan_analizy_matematycznej_ii.md).
+
+13.12.2026: `reader-ui` przeszedł na `7d4469eab69dd9cfb54d5e4e2ce1f57700c3edef`.
+Zmiana równoległa `bc53488a311fae1bdab42b4238c0e5e5c8b38d99` otwiera pełny
+rozdział bezpośrednio i czeka na dokładnie dwa podglądy oraz dwa wykresy.
+Na tej wersji `reader-ui` także przeszedł. W obu logach występuje
+`AM2-29 indexed reader: Lebesgue prisms OK`.
+[Pierwszy przebieg czytnika](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49037366425/job/150835407623)
+· [Przebieg aktualnej wersji](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49037714406/job/150838195280)
+
+Blob aktualnego testu to `55af5a27b8b250090123a354e38f34a7922c2450`.
+Na `2a8a9ad6b` jest zgodny z `bc53488a3`, podobnie jak renderer, kod
+otwarcia rozdziału, API i źródło AM2-29. Pełne workflow obu kandydatów
+pozostają niezaliczone. Linux i Windows zgłosiły na każdym kandydacie
+te same 29 niepowodzeń na 1534 testy. Zestaw obejmuje 27 asercji AT/DG
+i 2 asercje grafu odsyłaczy algebry
+(`test_real_alg_aa_section_and_object_graph`,
+`test_canonical_qualified_algebra_reading_edges`). Odbiór czytnika AM2-29
+zakończony. Uzgodnienie pozostałych regresji pełnego Atlasu pozostaje
+w zakresie centralnego odbioru z właścicielami AT/DG i algebry.
 
 ## Lean L1.3/L1.4 — odczyt regresji Atlasu i raportów katalogu, 12.12.2026
 

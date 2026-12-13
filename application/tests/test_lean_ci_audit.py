@@ -149,6 +149,12 @@ class LeanSourcePinTests(unittest.TestCase):
                 "la01-linear-independence-criteria": "lem:lin-niezaleznosc-kryteria",
                 "la01-finite-character": "prop:lin-skonczony-charakter",
                 "la01-extract-basis": "lem:lin-usuwanie-generatorow",
+                "la01-finite-bases-same-length": "cor:lin-bazy-rowna-liczba",
+                "la01-finite-basis-coordinates": "thm:lin-wspolrzedne",
+                "la01-hamel-basis-coordinates": "thm:lin-wspolrzedne-hamela",
+                "la01-extend-basis-from-generators": "thm:lin-uzupelnianie-skonczone",
+                "la01-steinitz-exchange": "thm:lin-steinitz",
+                "la01-subspace-dimension": "thm:lin-wymiar-podprzestrzeni",
             },
         )
         canonical = "chapters/pl/linear_algebra/01-przestrzenie-wektorowe.tex"

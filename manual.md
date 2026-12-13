@@ -1,5 +1,139 @@
 # Lokalny onboarding Lean w WSL 2
 
+## LA-01 — wymiar podprzestrzeni
+
+Wykonano w WSL Ubuntu 24.04 z Pythonem 3.12.3, Lean 4.26.0 i Mathlib
+`2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`.
+
+```sh
+cd /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application
+python3 -m unittest tests.test_lean_ci_audit -q
+cd /home/dariusz/atlas-lean-pilot
+timeout 540 ~/.elan/bin/lake env lean /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application/lean/src/LA01_SubspaceDimension.lean
+```
+
+Wynik testów 19/19. Lean zakończył kompilację z kodem 0 i wypisał
+`propext`, `Classical.choice` i `Quot.sound`.
+
+## LA-01 — wymiana Steinitza
+
+Wykonano w WSL Ubuntu 24.04 z Pythonem 3.12.3, Lean 4.26.0 i Mathlib
+`2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`.
+
+```sh
+cd /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application
+python3 -m unittest tests.test_lean_ci_audit -q
+cd /home/dariusz/atlas-lean-pilot
+timeout 540 ~/.elan/bin/lake env lean /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application/lean/src/LA01_ExtendBasis.lean
+```
+
+Wynik testów 19/19. Po poprawieniu zapisu równoważności i dowodu dla
+pozycji spoza zakresu wymiany kompilacja zakończyła się z kodem 0.
+Dla obu twierdzeń Lean wypisał `propext`, `Classical.choice` i `Quot.sound`.
+
+## LA-01 — uzupełnianie rodziny niezależnej do bazy
+
+Wykonano w WSL Ubuntu 24.04 z Pythonem 3.12.3, Lean 4.26.0 i Mathlib
+`2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`.
+
+```sh
+cd /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application
+python3 -m unittest tests.test_lean_ci_audit -q
+cd /home/dariusz/atlas-lean-pilot
+timeout 480 ~/.elan/bin/lake env lean /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application/lean/src/LA01_ExtendBasis.lean
+```
+
+Wynik testów 19/19. Lean zakończył kompilację z kodem 0 i wypisał
+`propext`, `Classical.choice` i `Quot.sound`.
+
+## LA-01 — współrzędne w bazie Hamela
+
+Wykonano w WSL Ubuntu 24.04 z Pythonem 3.12.3, Lean 4.26.0 i Mathlib
+`2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`.
+
+```sh
+cd /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application
+python3 -m unittest tests.test_lean_ci_audit -q
+cd /home/dariusz/atlas-lean-pilot
+timeout 480 ~/.elan/bin/lake env lean /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application/lean/src/LA01_HamelCoordinates.lean
+```
+
+Wynik testów 19/19. Kompilacja zakończyła się z kodem 0. Lean wypisał
+`propext`, `Classical.choice` i `Quot.sound`.
+
+## LA-01 — jednoznaczność współrzędnych w skończonej bazie
+
+Wykonano w WSL Ubuntu 24.04 z Pythonem 3.12.3, Lean 4.26.0 i Mathlib
+`2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`.
+
+```sh
+cd /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application
+python3 -m unittest tests.test_lean_ci_audit -q
+cd /home/dariusz/atlas-lean-pilot
+timeout 480 ~/.elan/bin/lake env lean /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application/lean/src/LA01_FiniteBasisCoordinates.lean
+```
+
+Wynik testów 19/19. Lean wypisał `propext`, `Classical.choice`
+i `Quot.sound`.
+
+## LA-01 — jednakowa liczba elementów baz skończonych
+
+Wykonano w WSL Ubuntu 24.04 z Pythonem 3.12.3, Lean 4.26.0 i Mathlib
+`2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`.
+
+```sh
+cd /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application
+python3 -m unittest tests.test_lean_ci_audit -q
+cd /home/dariusz/atlas-lean-pilot
+timeout 480 ~/.elan/bin/lake env lean /mnt/c/Users/DXD/Desktop/projekty/Latex/mathematical_scipts/application/lean/src/LA01_FiniteBases.lean
+```
+
+Testy przeszły 19/19. Kompilacja zakończyła się z kodem 0 i wypisała
+`propext`, `Classical.choice` i `Quot.sound`. Pierwsza próba z limitem
+240 sekund zakończyła się bez wyniku kompilacji.
+
+## Atlas — regresje względnego Hurewicza i brzegu trójkąta
+
+Z katalogu `application` w WSL Ubuntu 24.04 z Pythonem 3.12.3 wykonano:
+
+`python3 -m unittest tests.test_at_dg_pairwise_06_09 -q`
+
+Wynik 8/8. Powłoka uruchomiła testy mimo komunikatu WSL o sesji użytkownika
+systemd.
+
+## Atlas — regresje homologii Morse’a
+
+Z katalogu `application` w WSL Ubuntu 24.04 z Pythonem 3.12.3 wykonano:
+
+```sh
+python3 -m unittest tests.test_at_dg_pairwise_18_18 -q
+```
+
+Wynik 10/10.
+
+## Atlas — kontrola odsyłaczy TOP-18 do DG
+
+Z katalogu `application` w WSL Ubuntu 24.04 z Pythonem 3.12.3 wykonano:
+
+```sh
+python3 -m unittest tests.test_topology_geometry_graph -q
+```
+
+Test przeszedł 1/1. Buduje tymczasowy indeks wybranych rozdziałów z katalogu
+i sprawdza każdą kwalifikowaną referencję oraz właściciela etykiety.
+
+## Atlas — regresje grafu po migracji AP
+
+Z katalogu `application` w WSL Ubuntu 24.04 z Pythonem 3.12.3 wykonano:
+
+```sh
+python3 -m unittest tests.test_graph_coverage -q
+```
+
+Testy grafu przeszły 9/9. Korzystają z kanonicznego katalogu, źródeł i aliasów oraz
+tymczasowej bazy SQLite. Test przekrojowy z API uruchamia pełne CI Atlasu
+po instalacji `requirements.txt` i `httpx`.
+
 ## Atlas — powtórzenie testu przeglądarkowego AM2-29
 
 Z katalogu `application`, po zainstalowaniu zależności z `requirements.txt`,
@@ -10,8 +144,10 @@ uruchom:
 python -m scripts.check_reader_ui --figures
 ```
 
-Wariant z figurami wymaga również pdfLaTeX i Poppler. Polecenie jest ścieżką
-odtworzenia używaną przez GitHub Actions. Wynik zmienionego testu jest w dzienniku.
+Wariant z figurami wymaga również pdfLaTeX i Poppler. Polecenie wykonano
+w GitHub Actions na `7d4469eab` i `bc53488a3`. Oba zadania `reader-ui`
+przeszły i wypisały `AM2-29 indexed reader: Lebesgue prisms OK`.
+[Wynik aktualnej wersji](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49037714406/job/150838195280)
 
 ## Atlas — odtworzenie kontroli katalogu Lean
 

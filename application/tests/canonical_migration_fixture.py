@@ -97,8 +97,6 @@ CURRENT_READING_LITERALS = {
     ("ALG-17", "AA-39", "aa:tw:krull-localization-primes"): "AA-23",
     ("ALG-17", "AA-39", "aa:def:krull-dimension"): "AA-23",
     ("ALG-03", "AA-40", "aa:prz:integral-cusp-normalization"): "AA-24",
-    ("ALG-04", "AA-40", "aa:ch:integral-extensions"): "AA-24",
-    ("ALG-04", "AA-38", "aa:tw:noether-normalization"): "AA-22",
     ("ALG-04", "AA-39", "aa:def:krull-dimension"): "AA-23",
     ("ALG-04", "AA-37", "aa:tw:transcendence-degree"): "AA-21",
     ("RTPC-28", "ME-25", "thm:lebesgue-diff-25"): "GMT-02",
@@ -127,6 +125,8 @@ AP_REWRITTEN = {
     ("ALG-01", "AA-12", "aa:tw:radical-intersection-primes"): "AP-01",
     ("ALG-01", "AA-13", "aa:tw:hilbert-basis"): "AP-03",
     ("ALG-04", "AA-12", "aa:tw:localization-universal"): "AP-02",
+    ("ALG-04", "AA-40", "aa:ch:integral-extensions"): "AP-07",
+    ("ALG-04", "AA-38", "aa:tw:noether-normalization"): "AP-08",
 }
 
 

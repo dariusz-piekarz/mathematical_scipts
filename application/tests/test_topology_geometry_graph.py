@@ -91,7 +91,8 @@ class TopologyGeometryGraphTest(unittest.TestCase):
                         counts = {
                             ("TOP-19", "DG-18", "thm:homologia-morse-17"): 2,
                             ("TOP-18", "DG-19", "def:kobordyzm-18"): 2,
-                            ("TOP-18", "DG-16", "thm:otoczenie-tubularne"): 2,
+                            ("TOP-18", "DG-15", "thm:transwersalny-przeciwobraz"): 6,
+                            ("TOP-18", "DG-16", "thm:otoczenie-tubularne"): 6,
                         }
                         self.assertEqual(len(rows), counts.get((source, target, label), 1))
                         for status, owner, entity in rows:
