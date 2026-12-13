@@ -68,6 +68,20 @@ def binary_inputs(name):
     return {path: digest(Path(path)) for path in sorted(paths)}
 
 
+def format_identity(root):
+    path = subprocess.check_output(
+        ["kpsewhich", "-progname=pdflatex", "-engine=pdftex", "-format=fmt", "pdflatex.fmt"],
+        text=True, cwd=root / BOOKDIR,
+    ).strip()
+    if not path:
+        raise ValueError("Missing selected pdflatex format")
+    selected = Path(path)
+    if not selected.is_absolute():
+        selected = root / BOOKDIR / selected
+    selected = selected.resolve()
+    return {str(selected): digest(selected)}
+
+
 def key(root):
     # The complete external AUX is deliberate. Actual recorded inputs are
     # independently verified on every reuse, including files outside these trees.
@@ -88,7 +102,9 @@ def key(root):
     if not config_paths:
         raise ValueError("Missing native TeX configuration")
     payload = {
-        "schema": 2,
+        "schema": 3,
+        "native_format": format_identity(root),
+        "format_epoch": 1767225600,
         "tracked": hashlib.sha256(tracked).hexdigest(),
         "external_aux": digest(root / EXTERNAL),
         "packages": hashlib.sha256(packages).hexdigest(),

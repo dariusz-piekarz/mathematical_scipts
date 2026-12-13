@@ -44,3 +44,27 @@ and every key component are logged as digests for comparison, without raw
 environment values. The key schema changes; old caches cannot be used.
 A fresh full PR validation and trusted cold/warm validation are required.
 No cache hit or performance improvement is claimed yet.
+
+## Follow-up V3: verified exact hit rejected on generated native format
+
+Warm run 49150462642 restored exact V2 key 709c2dd2fe82... but correctly
+rejected abs:/var/lib/texmf/web2c/pdftex/pdflatex.fmt (changed hash).
+All V2 key components were identical to cold run 49149115599; final
+seven-PDF gate passed after fallback (AM2 5m56s). No saved format is copied
+or ignored, and all recorder hashes remain mandatory.
+
+V3 rebuilds only the native pdflatex format after package installation,
+using a fixed format-generation epoch (2026-01-01 UTC),
+SOURCE_DATE_EPOCH and FORCE_SOURCE_DATE=1. These variables are scoped to
+fmtutil-sys, not the actual document compilation. Two regenerations and
+exact SHA-256 comparison are required before cache identity is computed;
+a differing result disables cache and retains full AM2 compilation.
+The actual selected format hash is also included in the key. Its recorded
+hash is still independently checked at restore. No mathematics changes.
+
+Background: Debian's reproducible live-build hook explicitly identifies
+timestamps in generated .fmt files and uses FORCE_SOURCE_DATE before
+fmtutil. See https://sources.debian.org/src/live-build/1%3A20250505%2Bdeb13u1/examples/hooks/reproducible/2006-reproducible-texlive-binaries-fmt-files.hook.chroot
+and https://manpages.debian.org/trixie/texlive-latex-base/pdflatex.1.en.html .
+No changes to hyphenation or TeX input files are made. Full PR CI and
+cross-run native format hash / warm reuse evidence are still required.
