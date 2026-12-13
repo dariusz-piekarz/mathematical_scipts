@@ -1,5 +1,16 @@
 # Lean Formalization — plan wdrożenia do Atlasu matematycznego
 
+## Uzupełnianie rodziny niezależnej do bazy w pilotażu L1.3
+
+Przydział tej partii obejmuje formalizację istniejącego twierdzenia
+`thm:lin-uzupelnianie-skonczone` z LA-01 (wiersz 1011, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`) w `LA01_ExtendBasis.lean`
+i jeden wpis manifestu. Stan `needs_review`. Recenzja powinna porównać
+wybór indeksów z dołączeniem pewnych wektorów z rodziny rozpinającej.
+Suma rozłączna typów indeksów pozwala odróżnić pozycje obu rodzin,
+również gdy ich wartości się pokrywają. Warunek `LinearIndepOn`
+i równość rozpiętości z `⊤` określają bazę wybranej podrodziny.
+
 ## Współrzędne w bazie Hamela w pilotażu L1.3
 
 Przydział tej partii obejmuje formalizację istniejącego twierdzenia

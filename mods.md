@@ -1,5 +1,15 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Lean — uzupełnianie rodziny niezależnej do bazy
+
+Powiązano `thm:lin-uzupelnianie-skonczone` z deklaracją
+`la01_extend_independent_from_generators`. `Sum (Fin r) (Fin m)`
+oznacza pozycje w dwóch rodzinach, a zbiór wybranych pozycji zawiera
+obraz pierwszej rodziny. Lemat Mathlib rozszerza niezależność na wybrany
+zbiór indeksów. Rozpiętość tego zbioru obejmuje wszystkie generatory,
+więc stanowi całą przestrzeń. Test manifestu sprawdza kanoniczną
+etykietę i deklarację. Wpis pozostaje `needs_review`.
+
 ## Lean — współrzędne w bazie Hamela
 
 Powiązano twierdzenie `thm:lin-wspolrzedne-hamela` z deklaracją

@@ -152,6 +152,7 @@ class LeanSourcePinTests(unittest.TestCase):
                 "la01-finite-bases-same-length": "cor:lin-bazy-rowna-liczba",
                 "la01-finite-basis-coordinates": "thm:lin-wspolrzedne",
                 "la01-hamel-basis-coordinates": "thm:lin-wspolrzedne-hamela",
+                "la01-extend-basis-from-generators": "thm:lin-uzupelnianie-skonczone",
             },
         )
         canonical = "chapters/pl/linear_algebra/01-przestrzenie-wektorowe.tex"

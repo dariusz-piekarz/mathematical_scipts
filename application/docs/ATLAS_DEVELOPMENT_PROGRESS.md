@@ -1,5 +1,25 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — uzupełnianie rodziny niezależnej do bazy, 13.12.2026
+
+Na bazie `1a01e0fda` przygotowano `LA01_ExtendBasis.lean` (blob
+`0a7f6d1267960f15401e1e4081de4c893007023f`) i wpis manifestu (blob
+`659ef714facc61de42de6e5b0414035af851c0cf`) dla
+`thm:lin-uzupelnianie-skonczone` z LA-01 (wiersz 1011, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`). R3 i S3 w odczycie własnym
+zgodne. Obie rodziny są w tej samej przestrzeni wektorowej nad `K`.
+Rozłączny typ indeksów zachowuje wszystkie pozycje niezależnej rodziny
+i umożliwia dobór pozostałych pozycji z drugiej rodziny. Teza stwierdza
+liniową niezależność wybranych wektorów i rozpinanie przez nie `V`.
+Rozmiary `m = 0` i `r = 0` są dopuszczalne. Stan `needs_review`.
+Lean 4.26.0 z Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`
+skompilował deklarację w WSL. Wydruk aksjomatów obejmuje
+`propext`, `Classical.choice` i `Quot.sound`. Test manifestu przeszedł
+19/19. Produkcyjny parser dopasował wszystkie 24 wpisy i potwierdził
+skróty źródeł pięciu zatwierdzonych deklaracji. Stan `testing` do zdalnego
+audytu. Następny punkt to `thm:lin-steinitz`, z wyborem dokładnych
+pozycji wymiany w wyjściowej rodzinie rozpinającej.
+
 ## Lean L1.3 — pakiet recenzji 23 mapowań, 13.12.2026
 
 Kandydat `6f6a13c7b601b2116c5ae0bab19f79d981fe1451` zawiera 23 mapowania.
