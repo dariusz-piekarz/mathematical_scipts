@@ -9,3 +9,6 @@ Kontrola statyczna: na przypiętej bazie odczyt 29/29 rozdziałów w trzech pacz
 Rozbudowa: propozycje z preflight pozostają do odrębnej decyzji; brak rozszerzenia programu w tym commicie.
 
 Następnie: odbiór delty i drugiej partii; porównanie pozostałych oszacowań AM2-16 i ciągłej pochodnej Gâteaux.
+
+## Odczyt po zapisie
+Na blobie a7c1b7208fb889630ce955c5c68b418c3d6163cb wykryto rozbieżność S3: sformułowanie reguły dwuliniowej używa p, zachowany dowód używał x. Ujednolicono p w całym dowodzie, jawnie wskazano punkt pochodnej pary. Poprawiono interpunkcję przy pochodnych jednostronnych. Nie zmieniano rachunku ani etykiet. Odbiór lokalny poprawionego fragmentu oraz CI/PDF na nowych wejściach pozostają otwarte. Poprzednie przebiegi nie dowodzą odbioru nowego bloba.
