@@ -20,13 +20,20 @@ SOURCE = Path(os.environ.get("AA39_SOURCE", str(REPO_SOURCE if REPO_SOURCE and R
 HISTORICAL = CURRENT.parent / "AA-39--wymiar-krulla-i-lancuchy-idealow-pierwszych.tex"
 
 
+AP09 = CURRENT.parents[2] / "chapters/pl/commutative_algebra/09-wymiar-krulla-wysokosc-idealow-i-wymiar-lokalny.tex"
+
+def migrated_active():
+    return not os.getenv("AA39_SOURCE") and AP09.is_file()
+
 def latex_source():
+    if migrated_active():
+        return AP09.read_text(encoding="utf-8").split(r"\section{Wymiar rozszerzeń całkowitych}", 1)[0]
     return SOURCE.read_text(encoding="utf-8")
 
 
 class SourceChecks(unittest.TestCase):
     def test_source_exists(self):
-        self.assertTrue(SOURCE.is_file())
+        self.assertTrue((AP09 if migrated_active() else SOURCE).is_file())
     def test_chapter_still_labelled(self):
         self.assertIn(r"\label{aa:ch:krull-dimension}", latex_source())
     def test_unique_labels(self):
@@ -63,7 +70,7 @@ class SourceChecks(unittest.TestCase):
     def test_reference_targets_local_or_known(self):
         s=latex_source();labels=set(re.findall(r"\\label\{([^}]+)\}",s))
         refs=set(re.findall(r"\\ref\{([^}]+)\}",s))
-        self.assertEqual(refs-labels,{"aa:ch:pierscienie","aa:tw:gauss-irreducibility"})
+        self.assertEqual(refs-labels, set() if migrated_active() else {"aa:ch:pierscienie","aa:tw:gauss-irreducibility"})
         ap = (CURRENT.parents[2] / "chapters/pl/commutative_algebra/02-lokalizacja-pierscieni-i-modulow.tex").read_text(encoding="utf-8")
         for label in ("aa:def:localization", "aa:tw:prime-local-correspondence"):
             self.assertIn(r"\atlasref{AP-02::" + label + "}", s)
