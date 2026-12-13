@@ -1,4 +1,4 @@
-"""Regression tests for the curated AP-01–07 migration."""
+"""Regression tests for the curated AP-01–08 migration."""
 from pathlib import Path
 import json
 import sys
@@ -19,10 +19,11 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
         cls.aliases = read_curated_aliases(config)
         cls.proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-12-AP-01-04-alias-proposal-11.json").read_text(encoding="utf-8"))
         cls.ap07_proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-12-AP-07-alias-proposal-07.json").read_text(encoding="utf-8"))
+        cls.ap08_proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-13-AP-08-alias-proposal-06.json").read_text(encoding="utf-8"))
         book = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))
         cls.ap = next(b for b in book["books"] if b["id"] == "commutative_algebra")
         source_dirs = ("commutative_algebra", "abstract_algebra", "algebraic_geometry")
-        wanted = {r["old_document"] for r in cls.proposal["qualified_label_aliases_add"]} | {"AA-13", "AA-24", "ALG-01", "ALG-04", "ALG-18"}
+        wanted = {r["old_document"] for r in cls.proposal["qualified_label_aliases_add"]} | {"AA-13", "AA-22", "AA-24", "ALG-01", "ALG-04", "ALG-18"}
         cls.owners = []
         for directory in source_dirs:
             for path in sorted((ROOT / "chapters/pl" / directory).glob("*.tex")):
@@ -33,7 +34,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 cls.owners.extend(Owner(doc.id, label.name) for label in doc.labels)
 
     def test_ap_identity_and_template(self):
-        self.assertEqual(len(self.ap["chapters"]), 7)
+        self.assertEqual(len(self.ap["chapters"]), 8)
         self.assertEqual(PROJECT_TEMPLATE_KEYS["AP"], "AP")
         self.assertTrue((ROOT / "application/config/preambles/AP.tex").is_file())
         for number, name in enumerate(self.ap["chapters"], 1):
@@ -114,6 +115,21 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
         target = Owner("AA-24", "aa:prz:integral-cusp-normalization")
         result = resolve("ALG-03", "AA-40::aa:prz:integral-cusp-normalization", self.owners, aliases=self.aliases)
         self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+
+    def test_ap08_migrated_owners_and_historical_aliases(self):
+        rows = self.ap08_proposal["add"]
+        replacements = self.ap08_proposal["replace"]
+        self.assertEqual(len(rows), 18)
+        self.assertEqual(len(replacements), 1)
+        self.assertEqual(len({(r["target_document"], r["target_label"]) for r in rows}), 18)
+        for row in rows + [r["after"] for r in replacements]:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("DA-01", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
 
 if __name__ == "__main__":
     unittest.main()
