@@ -37,3 +37,18 @@ Odczyt źródeł z przypiętej gałęzi naprawczej na 0313727f2cae28daffd0bfba6e
 Wynik przesiewania pozycji katalogowych: 37/37 AT odczytanych łącznie z partią 1 (AT-07 odczytany ponownie kontekstowo); 4 rozdziały z kandydatami na konieczne korekty (AT-24–26, AT-28). Dodatkowa obserwacja poza bieżącym zakresem stalk/germ/costalk: historyczna nazwa „fibracja” w AT-07, AT-12 i innych rozdziałach, podczas gdy standard preferuje rozwłóknienie; nie wykonywano automatycznych zamian. Nie sprawdzono jeszcze szkiców poza katalogiem ani wszystkich rozbieżności względem ruchomego ITER6. Nie edytowano źródeł w tej partii: plan lokalny i bieżące przydziały AT-25/26/28 wymagają potwierdzenia przed zapisem. Nie nadawano PASS ani nie zmieniano historycznych odbiorów.
 
 Następny krok: uzgodnić przydziały i wykonać kontekstowe poprawki czterech AT wraz z porównaniem blobów, kontrolą niezmienności etykiet/formuł i lokalnym odbiorem; rozliczyć szkice. Dopiero potem AG (25 rozdziałów) i KAT (50), na końcu sekcja 10 AT-24.
+
+## Partia 3 — korekty AT i lokalna kontrola różnic
+
+Z polecenia kontynuacji wykonano korekty na istniejącej gałęzi naprawczej AT-24, nie na ITER6. Odczyt AGENTS.md i standardów zgodny z poprzednią partią. Sprawdzono gałęzie zawierające „at-” i otwarte PR AT: #33 (AT-22), #35 (AT-23); nie ujawniono równoległego PR dla AT-25, 26, 28. Ich bloby źródłowe przed edycją zgodne z ITER6. Nie przejmowano prac matematycznych tych rozdziałów. Pełny lokalny plan przydziałów nie został odnaleziony; kontrola gałęzi/PR nie wyklucza niezapisanej pracy innej sesji.
+
+| Rozdział | Blob przed | Blob po | Liczba zmienionych wierszy | Ostatni commit źródła |
+|---|---|---|---:|---|
+| AT-24 | bb625bfefe072f6e70389fa1bc2329bc794a1ee3 | 07273f584cd2d9d0a43f32fa11290bb1b9bba334 | 1 | b6950906ce3c6c66fc91700e2bb71e7a14d63814 |
+| AT-25 | 89e5c6ac5430f3c77c58a288a0a9201ca155f6ab | a37426eda4b975747171dcb4ef5792070a367e00 | 23 | 63e03ae1f552939056d78c6cdeff2782c0d59529 |
+| AT-26 | 6ccb8de7d7f04eb548a681f8b74a71efe6417dbd | 6c7b799493a4c7fb6d99525820969fb62997bffa | 10 | 466b274037534f95534495623bc92736774a4cc6 |
+| AT-28 | 7f75cea7c624e2a44bee44a7596dfff718d6254c | d331bf4a3857ae3859910aaa8422dad02a792ae4 | 36 | 73c78f3cb8df990a533f696884608c4a754a095f |
+
+Łącznie 70 zmienionych wierszy. Odczyt końcowych różnic na czterech aktualnych blobach: liczby wierszy, wyrażenia matematyczne w delimitowanych trybach, polecenia label/ref/eqref/atlasref oraz begin/end zachowane (porównanie statyczne JS, nie produkcyjny resolver). Poprawiono również uzgodnienie rodzaju gramatycznego; podpis normalizacji na źdźbłach i tytuł dotyczący kohomologii włókna Milnora nie utożsamiają różnych obiektów. AT-26 wiersz 649 dotyczy systemu lokalnego, więc pozostawiono „włókno”. Pozostałe kiełki w AT-26 (730, 1291) oraz AT-28 (81, 929) odnoszą się do funkcji lub sekcji. Nie zmieniano formuł, hipotez, przykładów rachunkowych ani historycznych odsyłaczy. AT-24 w 2027 doprecyzowano element źdźbła, nie jego całość. Historyczne dowody odbiorów nie są nadpisywane; lokalna kontrola językowa nie nadaje nowego E3/DG-01. AT-24 zależność AT-28 zmieniła się językowo; uwzględnić przy uzgodnieniu rejestrów i odczycie wpływu.
+
+Katalog new_chapters.json oraz lista drafts global_detail_audit.json nie wskazały ścieżek AT; brak pełnego drzewa repozytorium uniemożliwia wykluczenie niezarejestrowanych szkiców. Przesiewanie 37/37 katalogowych AT zakończone, korekty czterech wskazanych źródeł zapisane. Pozostaje rozliczenie aktualnych rejestrów, zgodności wejść ITER6, ewentualnych szkiców i CI/PDF. Nie uruchomiono pełnego CI ani nie scalono. Następny zakres kontroli odczytowej: AG, następnie KAT. AT-24 sekcja 10 nadal wstrzymana.
