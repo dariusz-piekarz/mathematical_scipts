@@ -1,5 +1,17 @@
 # Lean Formalization — plan wdrożenia do Atlasu matematycznego
 
+## Wymiana Steinitza w pilotażu L1.3
+
+Przydział tej partii obejmuje formalizację istniejącego twierdzenia
+`thm:lin-steinitz` z LA-01 (wiersz 933, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`) w `LA01_ExtendBasis.lean`
+i jeden wpis manifestu. Stan `needs_review`. Recenzja obejmuje
+ograniczenie `r ≤ m` i iniekcję `Fin r ↪ Fin m`, która przypisuje
+każdemu indeksowi rodziny niezależnej odrębną pozycję w rodzinie rozpinającej.
+Sprawdzić regułę wartości po wymianie na wybranych pozycjach
+i na ich dopełnieniu, rozpinanie przez rodzinę wynikową i przypadek
+pustej rodziny.
+
 ## Uzupełnianie rodziny niezależnej do bazy w pilotażu L1.3
 
 Przydział tej partii obejmuje formalizację istniejącego twierdzenia

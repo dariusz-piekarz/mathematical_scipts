@@ -1,5 +1,15 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Lean — wymiana Steinitza
+
+Dodano deklarację `la01_steinitz_exchange` i powiązano ją ze stabilną
+etykietą `thm:lin-steinitz`. Dowód korzysta z uzupełniania bazy z tego
+samego pliku. Z ograniczenia liczności wybranej bazy wynika, że można
+przypisać wektorom niezależnym różne pozycje generatorów spoza tej bazy.
+Funkcja wynikowa wymienia wektory dokładnie na tych pozycjach. Jej obraz
+zawiera wybraną bazę, więc rozpina całą przestrzeń.
+Obie deklaracje pozostają `needs_review`.
+
 ## Lean — uzupełnianie rodziny niezależnej do bazy
 
 Powiązano `thm:lin-uzupelnianie-skonczone` z deklaracją

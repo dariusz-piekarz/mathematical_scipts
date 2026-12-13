@@ -1,5 +1,27 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — wymiana Steinitza, 13.12.2026
+
+Na bazie `01d80440b` dodano `la01_steinitz_exchange` do
+`LA01_ExtendBasis.lean` (blob `10860f5a6da8f8f4586caa462592afdc3f74679f`)
+i przypisano `thm:lin-steinitz` z LA-01 (manifest
+`94ee78f3c53ffb6ec3e37b3449b8979571a85a64`)
+(wiersz 933, blob TeX `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`).
+R3 w odczycie własnym zgodne. Rodzina generatorów może mieć powtórzenia,
+podana rodzina wektorów jest liniowo niezależna. Formalizacja obejmuje
+`r ≤ m`, zachowanie rozpinania i przypadki pustych rodzin.
+S3 w odczycie własnym zgodne. Obie rodziny przyjmują indeksy skończone
+i mają wartości w tym samym `V`. Iniekcja `Fin r ↪ Fin m` wskazuje
+pozycje wymiany, na których funkcja wynikowa przyjmuje zadane wektory.
+Na pozostałych pozycjach zachowuje wartości rodziny rozpinającej.
+Stan `needs_review`.
+Lean 4.26.0 z Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`
+skompilował oba twierdzenia w WSL. W obu wydruk aksjomatów obejmuje
+`propext`, `Classical.choice` i `Quot.sound`. Test manifestu przeszedł
+19/19. Parser dopasował wszystkie 25 etykiet w trzech rozdziałach.
+Stan `testing` do zdalnego audytu. Po audycie zaktualizować kandydat
+do niezależnego odbioru o dwa bieżące mapowania.
+
 ## Lean L1.3 — uzupełnianie rodziny niezależnej do bazy, 13.12.2026
 
 Na bazie `1a01e0fda` przygotowano `LA01_ExtendBasis.lean` (blob
@@ -16,8 +38,9 @@ Lean 4.26.0 z Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`
 skompilował deklarację w WSL. Wydruk aksjomatów obejmuje
 `propext`, `Classical.choice` i `Quot.sound`. Test manifestu przeszedł
 19/19. Produkcyjny parser dopasował wszystkie 24 wpisy i potwierdził
-skróty źródeł pięciu zatwierdzonych deklaracji. Stan `testing` do zdalnego
-audytu. Następny punkt to `thm:lin-steinitz`, z wyborem dokładnych
+skróty źródeł pięciu zatwierdzonych deklaracji.
+[Zdalny audyt #49098911587](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49098911587)
+przeszedł na `01d80440b`. Następny punkt to `thm:lin-steinitz`, z wyborem dokładnych
 pozycji wymiany w wyjściowej rodzinie rozpinającej.
 
 ## Lean L1.3 — pakiet recenzji 23 mapowań, 13.12.2026
