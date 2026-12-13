@@ -420,3 +420,8 @@ AP-12 — [atomowy kandydat 06](../../audits/commutative_algebra/2026-12-13-AP-1
 
 
 AP-12 — [formalny odbiór lokalny 07](../../audits/commutative_algebra/2026-12-13-AP-12-formal-local-acceptance-07.md): 12/12 R3/S3, 3/3 nowych dowodów 2+1 i dwa historyczne zachowane; CI 49153094196 PASS (3730/3730 i 10/10), PDF AP 104 strony, DA 195 stron, wizualnie AP 1–4, 94–104; DA 1–6, 16–21, 83–90, 166–195 PASS; resolver 49152069514 PASS, 785 dokumentów, 0 blokerów. E3/DG-01/R/CI/PDF AP-12 i techniczne rozliczenie DA-02/10/19 w czterech rejestrach. Bez ponawiania matematyki. Scalenie po aktualnych wymaganych bramkach PR #44; globalne S otwarte. Następnie AP-13.
+
+
+### AP-13 — nieaktywny szkic, przydział AP-owner
+
+Wyłącznie `drafts/pl/commutative_algebra/13-algebry-z-gradacja-szereg-i-wielomian-hilberta.tex` na `ap-13-inactive-draft-2026-12-13`, baza 96e19f558363df92b292423226b8d571dfcf9ec7, źródło ALG-16 9a550408185710ac8361c158683d2cd7cbcfe3c4. [Partia 01](../../audits/commutative_algebra/2026-12-13-AP-13-draft-and-DK01-preparation-01.md): 10/10 etykiet donorów, 6 dowodów, 1 historyczny przykład, blob 6e7096bf24dc48aec5d70413d32ae169a3bbefae. Doprecyzowano kontekst, notację, hipotezy i filtrację. R3/S3 po naprawach do jednorazowej lokalnej rewalidacji; nowy kontekst i zależności do odbioru. Bez zmian aktywnych źródeł, PR #44, rejestrów i formalnych statusów. Następnie odczyt zmienionych jednostek oraz rozliczenie zależności i importerów, przed migracją uzgodnienie właściciela ALG i scalenie AP-12.
