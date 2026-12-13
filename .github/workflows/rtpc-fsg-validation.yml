@@ -93,14 +93,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow rtpc-fsg-validation --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - name: Classify validated request for optional AM2 reuse
         id: request
         if: github.event_name == 'push'
         env:
           CI_BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          python3 tools/validate_ci_request.py --workflow rtpc-fsg-validation --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing | tee "$RUNNER_TEMP/rtpc-request.json"
-          python3 -c 'import json,re,sys; d=json.load(open(sys.argv[1])); print("am2_cache_allowed="+str(d.get("mode")=="explicit_request" and bool(re.fullmatch(r"RTPC-[0-9]{2}",d.get("scope","")))).lower())' "$RUNNER_TEMP/rtpc-request.json" >> "$GITHUB_OUTPUT"
+          if [ "$(git diff --no-renames --name-only "$CI_BEFORE" "$GITHUB_SHA" --)" = '.github/ci-requests/rtpc-fsg-validation.json' ]; then
+            python3 -c 'import json,re; d=json.load(open(".github/ci-requests/rtpc-fsg-validation.json")); print("am2_cache_allowed="+str(bool(re.fullmatch(r"RTPC-[0-9]{2}",d["scope"]))).lower())' >> "$GITHUB_OUTPUT"
+          else
+            echo "am2_cache_allowed=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
