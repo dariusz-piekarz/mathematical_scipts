@@ -1312,3 +1312,10 @@ Właściciel AT, kontynuacja 7ef1dbf, gałąź [repair/at-21-dk01-2026-12-12](ht
 ### AT-24 — aktywny przydział DK-01 (13.12.2026)
 
 Właściciel AT, kontynuacja 7ef1dbf wyłącznie AT-24, gałąź repair/at-24-dk01-2026-12-13, baza 3a74c5d06ac361aaf89bd8293293a12444ea29a5. Źródło chapters/pl/algebraic_topology/24-kohomologia-snopow-z-nosnikami-i-podstawy-dualnosci-verdiera.tex, blob b74964d9431599d1ecb099008f9256be9dcebc09. Historyczne E3/DG-01 na tym blobie; 1899 wierszy, 12 sekcji, 11 dowodów, 11 przykładów. PR #35 (AT-23) pozostaje oddzielnym kandydatem centralnym. Pierwsza partia: sekcje 1–2, presnopy, snopy, włókna, dokładność i systemy lokalne. Jednorazowa rewalidacja R3/S3 bez ponawiania odebranej matematyki. Zależność AT-23 na bazie ITER6; po integracji PR #35 rozliczyć rzeczywisty wpływ zmiany źródła, nie nadawać automatycznego PASS.
+
+
+### AT-24 — DK-01, sekcje 1–2 (13.12.2026)
+
+- R3/S3: PASS lokalnie dla ośmiu grup jednostek sekcji 1–2; 21 grup napraw i cztery doprecyzowania końcowe. Pokrycie 285/1948 wierszy, 2/12 sekcji, 1/11 dowodów, 2/11 przykładów. Zachowano wszystkie 22 etykiety, kolejność środowisk i niezmienione sekcje 3–12.
+- Źródło: commit `83460c950c5e91df2d5b8507e9b5054b5f28954c`, blob `aa4fe4da6486fcf8c7da2ea07ea4941c1c2f242d`. Raport: `audits/algebraic_topology/2026-12-13-AT-24-DK01-sections-01-02.md`. Cztery rejestry uzgodniono; historyczne E3/DG-01 zachowano, aktualna techniczna walidacja oczekuje. CI/PDF/resolver i archiwa otwarte. Zależność AT-23 sprawdzić pod kątem rzeczywistej zmiany po integracji PR #35; nie powtarzać odebranej matematyki.
+- Następnie: sekcja 3 — nośnik sekcji, zamkniętość nośnika, przedłużenie przez zero, włókna i przykłady. Kontynuować na gałęzi `repair/at-24-dk01-2026-12-13`.
