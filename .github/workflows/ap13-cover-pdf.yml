@@ -1,0 +1,34 @@
+# Temporary pinned cover correction check. Never merge.
+name: AP-13 cover correction PDF
+on:
+  push:
+    branches:
+      - ap-13-cover-pdf-2026-12-13
+    paths:
+      - '.github/workflows/ap13-cover-pdf.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile-ap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0f9ed9d642e2b24a0b64025f73bff4415049e895
+      - run: git rev-parse HEAD | tee validated-revision.txt && test "$(cat validated-revision.txt)" = "0f9ed9d642e2b24a0b64025f73bff4415049e895"
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: commutative_algebra.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - run: |
+          test -s books/pl/commutative_algebra.pdf
+          if grep -Ei 'undefined (references|citations)|Reference .* undefined|multiply defined|Rerun to get cross-references right|Label\(s\) may have changed|No file .*\.aux|No file .*\.AUX|Overfull \\[hv]box|Missing character|destination with the same identifier' books/pl/commutative_algebra.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ap13-cover-corrected-pdf
+          path: |
+            validated-revision.txt
+            books/pl/commutative_algebra.pdf
+            books/pl/commutative_algebra.log
