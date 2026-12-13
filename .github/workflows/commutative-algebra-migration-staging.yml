@@ -1,0 +1,83 @@
+# Isolated AP-09 technical acceptance; never merge this wrapper.
+name: AP-09 technical acceptance
+on:
+  push:
+    branches:
+      - ap-09-technical-acceptance-2026-12-13
+    paths:
+      - '.github/ci-requests/aa-tg-validation.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  algebra:
+    uses: ./.github/workflows/aa-tg-validation.yml
+  ap-migration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 53a863114e9eebf9cc12a6a2d50c97f288fdcc3b
+      - name: Require pinned candidate
+        run: test "$(git rev-parse HEAD)" = "53a863114e9eebf9cc12a6a2d50c97f288fdcc3b"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r application/requirements.txt httpx
+      - run: python -m unittest discover -s application/tests -p 'test_ap_migration.py' -v
+      - name: Validate affected manifests
+        run: |
+          for book in AP AA ALG ALG-II; do
+            python3 tools/generate_measure_manifests.py --book "$book" --check || exit 1
+          done
+  geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 53a863114e9eebf9cc12a6a2d50c97f288fdcc3b
+      - name: Require pinned candidate
+        run: git rev-parse HEAD | tee validated-revision.txt; test "$(git rev-parse HEAD)" = "53a863114e9eebf9cc12a6a2d50c97f288fdcc3b"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy numpy
+      - run: python -m unittest discover -s tools/tests -p 'test_algebraic_geometry_*.py' -v
+      - name: Install TeX
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-polish texlive-science
+      - name: Prepare synchronized monolith driver
+        run: cp 'sources/pl/geometria_algebraiczna(1).tex' books/pl/algebraic_geometry_monolith_audit.tex
+      - name: Compile both geometry volumes and synchronized monolith
+        working-directory: books/pl
+        run: |
+          set -eu
+          previous=""
+          stable=0
+          for pass in 1 2 3 4 5 6 7 8; do
+            for book in algebraic_geometry algebraic_geometry_volume_ii algebraic_geometry_monolith_audit; do
+              pdflatex -interaction=nonstopmode -halt-on-error -file-line-error "$book.tex"
+            done
+            current=$(sha256sum algebraic_geometry.aux algebraic_geometry.toc algebraic_geometry_volume_ii.aux algebraic_geometry_volume_ii.toc algebraic_geometry_monolith_audit.aux algebraic_geometry_monolith_audit.toc)
+            if [ "$current" = "$previous" ]; then stable=1; break; fi
+            previous="$current"
+          done
+          test "$stable" = 1
+          for book in algebraic_geometry algebraic_geometry_volume_ii algebraic_geometry_monolith_audit; do
+            test -s "$book.pdf"
+            if grep -Ei 'undefined (references|citations)|Reference .* undefined|multiply defined|Rerun to get cross-references right|Missing character|destination with the same identifier' "$book.log"; then exit 1; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ap09-geometry-evidence
+          path: |
+            validated-revision.txt
+            books/pl/algebraic_geometry.pdf
+            books/pl/algebraic_geometry.log
+            books/pl/algebraic_geometry_volume_ii.pdf
+            books/pl/algebraic_geometry_volume_ii.log
+            books/pl/algebraic_geometry_monolith_audit.pdf
+            books/pl/algebraic_geometry_monolith_audit.log
