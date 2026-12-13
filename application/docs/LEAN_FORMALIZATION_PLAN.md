@@ -1,5 +1,15 @@
 # Lean Formalization — plan wdrożenia do Atlasu matematycznego
 
+## Wymiar podprzestrzeni w pilotażu L1.3
+
+Przydział tej partii obejmuje formalizację istniejącego twierdzenia
+`thm:lin-wymiar-podprzestrzeni` z LA-01 (wiersz 1134, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`) w `LA01_SubspaceDimension.lean`
+i jeden wpis manifestu. Stan `needs_review`. Recenzja obejmuje
+skończoną wymiarowość `W`, nierówność wymiarów i równoważność
+równości wymiarów z `W = ⊤`. Należy porównać `Submodule K V`
+oraz `finrank` z definicjami w skrypcie i uwzględnić przestrzeń zerową.
+
 ## Wymiana Steinitza w pilotażu L1.3
 
 Przydział tej partii obejmuje formalizację istniejącego twierdzenia

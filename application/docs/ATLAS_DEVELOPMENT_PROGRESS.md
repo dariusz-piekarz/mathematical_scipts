@@ -1,5 +1,26 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — wymiar podprzestrzeni, 13.12.2026
+
+Na bazie `bccdf52de` przygotowano `LA01_SubspaceDimension.lean` (blob
+`1c576eaac204c25e77049aaa76830e452ef5e578`) i wpis manifestu (blob
+`2634af3ec6d4aac4ff7428f2eff91d9e3539b861`)
+dla `thm:lin-wymiar-podprzestrzeni` z LA-01 (wiersz 1134, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`). R3 w odczycie własnym
+zgodne. `V` ma skończony wymiar, a twierdzenie obejmuje skończoność
+wymiaru `W`, nierówność oraz oba kierunki warunku równości wymiarów.
+Twierdzenie stosuje się także do `W = ⊥` i przestrzeni zerowej. S3 w odczycie własnym
+zgodne. Podprzestrzeń ma typ `Submodule K V`, z działaniami odziedziczonymi
+z `V`. `finrank K W` i `finrank K V` oznaczają wymiary nad tym samym
+ciałem `K`, a `W = ⊤` wyraża równość z całą przestrzenią.
+Stan `needs_review`.
+Lean 4.26.0 z Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`
+skompilował deklarację w WSL. Wydruk aksjomatów obejmuje
+`propext`, `Classical.choice` i `Quot.sound`. Test manifestu przeszedł
+19/19. Parser dopasował wszystkie 26 etykiet w trzech rozdziałach.
+Stan `testing` do zdalnego audytu. Po audycie dołączyć sprawdzone
+wejścia do pakietu niezależnej recenzji.
+
 ## Lean L1.3 — pakiet recenzji 25 mapowań, 13.12.2026
 
 Kandydat `bd070d4beb631c456789071687e8ea7ea9b23e23` zawiera 25 mapowań.

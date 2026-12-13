@@ -1,5 +1,15 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Lean — wymiar podprzestrzeni
+
+Powiązano `thm:lin-wymiar-podprzestrzeni` z deklaracją
+`la01_subspace_dimension`. Instancja Mathlib dla podprzestrzeni
+daje jej skończoną wymiarowość. Dwa lematy wymiarowe dają
+nierówność i warunek `W = ⊤` przy równości, a `finrank_top` daje
+implikację odwrotną. Wymiar w Lean jest liczbą naturalną i obejmuje
+zero. Dopisano etykietę oraz deklarację do kontroli manifestu.
+Wpis pozostaje `needs_review`.
+
 ## Lean — wymiana Steinitza
 
 Dodano deklarację `la01_steinitz_exchange` i powiązano ją ze stabilną
