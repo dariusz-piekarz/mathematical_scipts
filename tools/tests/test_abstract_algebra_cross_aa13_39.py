@@ -270,8 +270,17 @@ class NoetherianKrullCrossAudit(unittest.TestCase):
         focus = (
             "03-noetherowskosc-i-twierdzenie-hilberta.tex",
             "13-pierscienie-noetherowskie-i-twierdzenie-hilberta.tex",
-            "23-wymiar-krulla-i-lancuchy-idealow-pierwszych.tex",
+            "09-wymiar-krulla-wysokosc-idealow-i-wymiar-lokalny.tex",
         )
+        # The former AA-23 is now navigation; preserve the original scope
+        # of this cross-audit by selecting only its migrated AP-09 section.
+        aa23 = sources["23-wymiar-krulla-i-lancuchy-idealow-pierwszych.tex"]
+        self.assertIn(r"\atlasref{AP-09::aa:ch:krull-dimension}", aa23)
+        self.assertNotIn(r"\label{aa:ch:krull-dimension}", aa23)
+        self.assertIn(r"\section{Wymiar rozszerzeń całkowitych}", sources[focus[2]])
+        krull = sources[focus[2]].split(r"\section{Wymiar rozszerzeń całkowitych}", 1)[0]
+        self.assertEqual(len(re.findall(r"\\label\{", krull)), 19)
+        focused_sources = [sources[focus[0]], sources[focus[1]], krull]
         migrated = ("aa:tw:noether-finite-presentation",
                     "aa:prz:noether-finite-presentation-z6")
         ap05 = sources["05-moduly-skonczenie-prezentowane-i-idealy-fittinga.tex"]
@@ -281,11 +290,14 @@ class NoetherianKrullCrossAudit(unittest.TestCase):
                 self.assertNotIn(r"\label{" + label + "}", sources[focus[1]])
                 self.assertEqual(labels.count(label), 1)
         self.assertEqual(
-            sum(len(re.findall(r"\\label\{", sources[f]))
-                for f in focus) + len(migrated), 45)
-        refs = [m for f in focus for m in re.findall(
-            r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", sources[f])]
-        self.assertEqual(len(refs), 21)
+            sum(len(re.findall(r"\\label\{", s))
+                for s in focused_sources) + len(migrated), 45)
+        refs = [m for s in focused_sources for m in re.findall(
+            r"\\(?:ref|eqref|pageref|autoref)\{([^{}]+)\}", s)]
+        # Two previous local references (AA-09 and AA-11) are qualified now.
+        self.assertEqual(len(refs), 19)
+        self.assertIn(r"\atlasref{AA-09::aa:ch:pierscienie}", krull)
+        self.assertIn("aa:ch:pierscienie", labels)
         local = sources["02-lokalizacja-pierscieni-i-modulow.tex"]
         self.assertIn(r"\atlasref{AP-02::aa:tw:prime-local-correspondence}", sources[focus[2]])
         self.assertIn(r"\atlasref{AP-02::aa:def:localization}", sources[focus[2]])
@@ -296,10 +308,9 @@ class NoetherianKrullCrossAudit(unittest.TestCase):
         self.assertIn(r"\label{aa:tw:prime-local-correspondence}", local)
         self.assertIn(r"\label{aa:def:localization}", local)
         self.assertFalse(set(refs)-set(labels))
-        self.assertIn("aa:tw:gauss-irreducibility", refs)
         self.assertIn(r"\label{aa:tw:gauss-irreducibility}",
                       sources["11-pierscienie-wielomianow-i-kryteria-nierozkladalnosci.tex"])
-        self.assertIn(r"\ref{aa:tw:gauss-irreducibility}", sources[focus[2]])
+        self.assertIn(r"\atlasref{AA-11::aa:tw:gauss-irreducibility}", krull)
         for lab in ("aa:def:noetherian-ring-intro", "aa:tw:hilbert-basis",
                     "aa:tw:noether-localizations",
                     "aa:def:krull-dimension",
