@@ -1,5 +1,20 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Atlas — odsyłacze TOP-18 do DG-15 i DG-16, 13.12.2026
+
+Na blobie AT-18 `035e1078b7bd795dbb4dbaa97c7795a6d2f7cf0d` sprawdzono
+6 wystąpień odsyłacza do twierdzenia o transwersalnym przeciwobrazie
+(wiersze 55, 176, 1009, 1736, 2862, 3541). Są to powiązanie tematyczne
+oraz zastosowania do włókna, walca, zer przekroju i konstrukcji kobordyzmu.
+Sprawdzono też 6 odsyłaczy do twierdzenia o otoczeniu tubularnym
+(32, 234, 344, 872, 2602, 3426), w kontekstach motywacji, ściągnięcia,
+metryki produktowej, osadzenia i retrakcji. Uzgodniono oczekiwane liczby
+w `test_topology_geometry_graph.py`. Test nadal wymaga dokładnego
+rozwiązania każdego odsyłacza do właściwego obiektu.
+Test `tests.test_topology_geometry_graph` przeszedł lokalnie 1/1.
+Stan `testing` do CI. Następny zakres to asercje tekstowe
+homologii Morse’a z `test_at_dg_pairwise_18_18.py`.
+
 ## Atlas — regresje grafu po migracjach AP-07 i AP-08, 13.12.2026
 
 Na bazie `836087085` dostosowano oczekiwane cele dwóch odsyłaczy ALG-04
@@ -8,7 +23,10 @@ w testach grafu. Kanoniczny ALG-04 ma blob `2accb34ffbb834f8f90eef03e2d175fbd770
 w ALG-04. `aa:tw:noether-normalization` ma właściciela AP-08 i jedno wystąpienie.
 Testy nadal sprawdzają rzeczywiste rozwiązanie i jednoznacznego właściciela
 etykiety. Czerwone asercje są w [logu Atlasu](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49037714406/job/150838195149).
-Stan `testing` do weryfikacji regresji. Kolejny zakres to odsyłacze TOP-18
+Test `tests.test_graph_coverage` przeszedł lokalnie 9/9. Zmianę opublikowano
+na `5651695cb`. Stan `testing` do weryfikacji przekrojowej w
+[CI #49086456251](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49086456251).
+Kolejny zakres to odsyłacze TOP-18
 do DG-15 i DG-16, po potwierdzeniu aktualnych wystąpień i przydziałów.
 
 ## Atlas — test pełnego podglądu rysunków AM2-29, 12.12.2026

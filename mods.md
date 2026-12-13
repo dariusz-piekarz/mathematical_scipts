@@ -1,5 +1,12 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Atlas — odsyłacze TOP-18 do DG-15 i DG-16
+
+Licznik oczekiwał po jednym i dwóch użyciach odsyłaczy do twierdzeń DG-15/16.
+Aktualny AT-18 ma po sześć zastosowań lub powiązań tematycznych.
+Zmieniono dwie oczekiwane liczby po odczycie wszystkich kontekstów.
+Test zachowuje wymaganie dokładnej liczby, właściwego celu i obiektu.
+
 ## Atlas — regresje grafu po migracji AP-07 i AP-08
 
 Dwa testy grafu miały oczekiwania sprzed migracji całkowitości i

@@ -1,14 +1,25 @@
 # Lokalny onboarding Lean w WSL 2
 
+## Atlas — kontrola odsyłaczy TOP-18 do DG
+
+Z katalogu `application` w WSL Ubuntu 24.04 z Pythonem 3.12.3 wykonano:
+
+```sh
+python3 -m unittest tests.test_topology_geometry_graph -q
+```
+
+Test przeszedł 1/1. Buduje tymczasowy indeks wybranych rozdziałów z katalogu
+i sprawdza każdą kwalifikowaną referencję oraz właściciela etykiety.
+
 ## Atlas — regresje grafu po migracji AP
 
-Z katalogu `application` w środowisku Python 3.12 uruchom:
+Z katalogu `application` w WSL Ubuntu 24.04 z Pythonem 3.12.3 wykonano:
 
 ```sh
 python3 -m unittest tests.test_graph_coverage -q
 ```
 
-Test grafu korzysta z kanonicznego katalogu, źródeł i aliasów oraz
+Testy grafu przeszły 9/9. Korzystają z kanonicznego katalogu, źródeł i aliasów oraz
 tymczasowej bazy SQLite. Test przekrojowy z API uruchamia pełne CI Atlasu
 po instalacji `requirements.txt` i `httpx`.
 
