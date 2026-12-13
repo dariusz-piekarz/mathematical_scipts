@@ -124,3 +124,18 @@ Przypięta ITER6: 158a49424cf655bcea4b7c11fe489878d39323b2. Katalog global_libra
 Łącznie 219/219 dodatkowych pozycji odczytanych; brak koniecznych zmian w treści tych rozdziałów. Razem z wcześniejszymi partiami 331/782 pozycji katalogowych (42,33%), na różnych jawnie przypiętych wersjach ITER6/gałęzi naprawczej; nie jest to jeden atomowy skan bieżącego HEAD. Katalog szkiców global_detail_audit.json na 158a4942 zawiera pięć pozycji: dwa wcześniej sprawdzone AG, dwa HA, jeden LA; nie odczytano jeszcze trzech ostatnich. Brak pełnego drzewa repozytorium i dostępu wykonawczego do lokalnego grep oznacza konieczność dalszego przesiewania partiami. Nie nadawano globalnego PASS.
 
 Następny zakres: pozostałe 451 pozycji katalogowych (w pierwszej kolejności logika, teoria modeli, teoria Galois, AM1/AM2, RTPC, HA/FA/OP), pozostałe zarejestrowane szkice oraz nowe AP-10 i inne przyrosty względem przypiętego katalogu. W razie wystąpień rozróżnić snopy, ich źdźbła, kiełki i koźdźbła oraz zachować rzeczywiste włókna; poprawki kontekstowe z kontrolą blobów i uzgodnieniem właścicieli. Bez ponawiania matematyki. Centralna integracja standardu, dotychczasowych siedmiu korekt i rejestrów pozostaje otwarta.
+
+## Partia 7 — teoria Galois i działy logiczne
+
+Przypięte źródła ITER6: `05c82e19fe65d9fb4eb2b77ae368f0d631ec9b2e`, katalog `global_library_inventory.json` blob `97b6f464c2f395bba125198f6468ebd8e706451b`. Katalog nadal zawiera 782 pozycje w 37 działach. Odczytano pełne pliki UTF-8 wskazane przez tablice chapters poniższych działów (dokładne ścieżki i rzeczywiste bloby odtwarzalne z przypiętego commitu), przesiano każdy wiersz pod kątem snop/źdźb/kieł/kopieł/kokieł/stalk/costalk/germ/sheaf, bez stabilnych argumentów etykiet i odsyłaczy. Nie korzystano z indeksu wyszukiwarki GitHub. Większe wywołania przekroczyły limit narzędzia; ponowione mniejsze partie zakończyły się pełnym odczytem wszystkich wskazanych pozycji.
+
+| Dział katalogowy | Odczytane źródła | Trafienia wymagające analizy |
+|---|---:|---:|
+| galois_theory | 16/16 | 0 |
+| model_theory | 16/16 | 0 |
+| logic_and_set_theory | 23/23 | 0 |
+| metamathematics | 16/16 | 0 |
+| nonclassical_logic | 10/10 | 0 |
+| Razem | 81/81 | 0 |
+
+Bez korekt źródeł i bez zmian formalnych statusów matematycznych. Skumulowane pokrycie przesiewania: 412/782 (52,69%), 370 pozycji katalogowych pozostaje. Nadal jest to suma odczytów z przypiętych wersji, nie atomowy odbiór najnowszego HEAD; kontrola zmian, szkiców i niekatalogowanych przyrostów pozostaje otwarta. Bez ponawiania matematyki. Następnie AM1, AM2, RTPC, HA, FA, OP i pozostałe nieprzesiane działy; na końcu różnice względem przypiętych wersji oraz szkice. Centralna integracja i bramki techniczne dotychczasowych korekt pozostają otwarte.
