@@ -155,6 +155,7 @@ class LeanSourcePinTests(unittest.TestCase):
                 "la01-extend-basis-from-generators": "thm:lin-uzupelnianie-skonczone",
                 "la01-steinitz-exchange": "thm:lin-steinitz",
                 "la01-subspace-dimension": "thm:lin-wymiar-podprzestrzeni",
+                "la01-finite-dimensional-characterizations": "thm:lin-skonczona-wymiarowosc",
             },
         )
         canonical = "chapters/pl/linear_algebra/01-przestrzenie-wektorowe.tex"

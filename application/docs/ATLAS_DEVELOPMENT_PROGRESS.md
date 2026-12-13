@@ -1,5 +1,27 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — kryteria skończonej wymiarowości, 13.12.2026
+
+Na bazie `84d75ad07` przygotowano `LA01_FiniteDimensional.lean` (blob
+`ce532d25adae49bb345d46fca5307a1ca0f0df91`) i wpis manifestu (blob
+`54c92ecc1619b875a38fd4bd329acfddb28e5f86`) dla
+`thm:lin-skonczona-wymiarowosc` z LA-01 (wiersz 1078, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`). R3 w odczycie własnym
+zgodne. Trzy warunki obejmują skończoną bazę, skończoną rodzinę
+rozpinającą i jedno ograniczenie liczności wszystkich rodzin
+liniowo niezależnych. Uwzględniono przestrzeń zerową i puste rodziny.
+S3 w odczycie własnym zgodne. Wszystkie rodziny mają wartości w tym
+samym `V` nad `K`. `Fin n` określa skończony typ indeksów, a `I ↪ Fin n`
+wyraża ograniczenie liczności dowolnego typu indeksów `I`.
+`ULift` przenosi indeksy istniejącej bazy do uniwersum kwantyfikowanych
+typów `I`.
+Stan `needs_review`.
+Kontrola manifestu przeszła 19/19, a parser Atlasu dopasował wszystkie
+27 etykiet. Próba `lake env lean` w WSL przekroczyła limit 540 s.
+Ponowiono próbę bezpośrednio w Lean i opublikowano kandydat do zdalnego
+audytu Lean/Mathlib. Stan `testing` do rzeczywistej kompilacji.
+Kolejny fragment obejmuje `cor:lin-baza-kryteria` z LA-01.
+
 ## Lean L1.3 — uzupełnienie pakietu recenzji do 26 mapowań, 13.12.2026
 
 Kandydat `af6f548b68bafcca4621c3b9f2281ddb4f87392e` zawiera 26 mapowań.
