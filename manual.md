@@ -1,5 +1,17 @@
 # Lokalny onboarding Lean w WSL 2
 
+## Atlas — regresje grafu po migracji AP
+
+Z katalogu `application` w środowisku Python 3.12 uruchom:
+
+```sh
+python3 -m unittest tests.test_graph_coverage -q
+```
+
+Test grafu korzysta z kanonicznego katalogu, źródeł i aliasów oraz
+tymczasowej bazy SQLite. Test przekrojowy z API uruchamia pełne CI Atlasu
+po instalacji `requirements.txt` i `httpx`.
+
 ## Atlas — powtórzenie testu przeglądarkowego AM2-29
 
 Z katalogu `application`, po zainstalowaniu zależności z `requirements.txt`,

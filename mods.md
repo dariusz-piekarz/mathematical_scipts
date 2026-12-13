@@ -1,5 +1,13 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Atlas — regresje grafu po migracji AP-07 i AP-08
+
+Dwa testy grafu miały oczekiwania sprzed migracji całkowitości i
+normalizacji Noether. Wspólna konfiguracja testów wskazuje teraz jawne
+cele AP-07 i AP-08 użyte przez ALG-04. Test liczby odsyłaczy zachowuje
+dwa wymagane wystąpienia linku do AP-07 i jedno do AP-08. Weryfikacja
+obejmuje status rozstrzygnięcia i jednoznaczną własność etykiety.
+
 ## Atlas — test pełnego podglądu rysunków AM2-29
 
 Drugi rysunek znajduje się za limitem 32 000 znaków domyślnego podglądu.
