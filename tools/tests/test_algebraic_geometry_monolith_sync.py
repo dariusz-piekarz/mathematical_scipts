@@ -52,7 +52,7 @@ class ALGGlobalIntegration(unittest.TestCase):
         self.assertEqual(len(labels), len(set(labels)))
         # Eight AP-07 labels and one AP-06 label were moved out of ALG I.
         # Keep the historical count reconciliation and require every target.
-        self.assertEqual(len(labels), 397 - 8 - 1 - 9 - 2)
+        self.assertEqual(len(labels), 397 - 8 - 1 - 9 - 2 - 1)
         ap_dir = ROOT / "chapters/pl/commutative_algebra"
         ap06 = next(ap_dir.glob("06-*.tex")).read_text(encoding="utf-8")
         ap07 = next(ap_dir.glob("07-*.tex")).read_text(encoding="utf-8")
@@ -84,6 +84,9 @@ class ALGGlobalIntegration(unittest.TestCase):
             with self.subTest(migrated_to_AP09=previous):
                 self.assertNotIn(previous, labels)
                 self.assertEqual(ap09.count(r"\label{" + target + "}"), 1)
+        ap10 = next(ap_dir.glob("10-*.tex")).read_text(encoding="utf-8")
+        self.assertNotIn("tw:primary-kx", labels)
+        self.assertEqual(ap10.count(r"\label{tw:primary-kx}"), 1)
         self.assertNotIn("tw:lokalizacja-plaska", labels)
         self.assertEqual(ap06.count(r"\label{tw:lokalizacja-plaska}"), 1)
         # Spectrum is now owned by AP-01; its former ALG definition must
@@ -111,6 +114,13 @@ class ALGGlobalIntegration(unittest.TestCase):
         self.assertEqual(len(labels), len(set(labels)))
         self.assertFalse(set(labels) & prior)
         self.assertFalse(set(re.findall(r"\\(?:ref|eqref|pageref)\{([^}]+)\}", source)) - set(labels))
+        ap10 = next((ROOT / "chapters/pl/commutative_algebra").glob("10-*.tex")).read_text(encoding="utf-8")
+        proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-13-AP-10-alias-and-source-proposal-07.json").read_text(encoding="utf-8"))
+        for row in proposal["add"]:
+            if row["old_document"] == "ALG-17":
+                self.assertNotIn(row["old_label"], labels)
+                self.assertEqual(ap10.count(r"\label{" + row["target_label"] + "}"), 1)
+        self.assertIn("ga:sec:local-associated-primes", labels)
         self.assertIn("ga:ch:schemes", labels)
         for label in ("ringed-space", "locally-ringed-space", "locally-ringed-space-morphism"):
             self.assertIn("ga:def:" + label, prior)
