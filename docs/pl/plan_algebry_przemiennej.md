@@ -395,3 +395,5 @@ AP-11 — [formalny odbiór lokalny, partia 07](../../audits/commutative_algebra
 ### AP-12 — nieaktywny szkic, przydział AP-owner
 
 Wyłącznie `drafts/pl/commutative_algebra/12-eliminacja-nasycenie-i-syzygie.tex` na `ap-12-inactive-draft-2026-12-13`, baza 82ab757063140911a445c9f2aa823bd2c9193356. [Partia 01](../../audits/commutative_algebra/2026-12-13-AP-12-inventory-draft-01.md); 5 sekcji, 5 dowodów (2 z DA-19, 3 nowe), bez nowych przykładów. Bez zmian aktywnych źródeł i PR #39; R3/S3, stabilizacja nowej teorii i uzgodnienie DA otwarte.
+
+AP-11 scalony PR #39, b5f2fb171d16241caa4465846a0262ea7f98467c, 6/6 aktualnych CI PASS. AP-12 — [audyt naprawczy 02](../../audits/commutative_algebra/2026-12-13-AP-12-repair-02.md), blob 0b6525d869c8f34941300fc3818a33e9ffdb6e6a, 12 jednostek do czystego potwierdzenia R3/S3, 5 dowodów (2 zachowane DA-19, 3 nowe). Następnie pierwsza stabilizacja nowego materiału, kontrola kontekstu przejętych jednostek; bez powtarzania odebranych dowodów DA. Uzgodnienie właściciela DA oraz technika otwarte.

@@ -8,7 +8,21 @@
 Wykorzystujemy porządki jednomianowe i bazy Gröbnera z AP-11
 (\atlasref{AP-11::ap:def:groebner-basis}{definicja bazy Gröbnera}).
 Chcemy obliczać przecięcia ideałów z pierścieniami wielomianów
-w mniejszym zbiorze zmiennych.
+w mniejszym zbiorze zmiennych. Przez $(G)_P$ oznaczamy
+ideał generowany przez podzbiór $G$ pierścienia przemiennego $P$
+z jedynką. Jeżeli $X$ jest skończonym zbiorem zmiennych formalnych,
+$k[X]$ oznacza pierścień wielomianów nad ciałem $k$,
+w szczególności $k[\varnothing]=k$.
+Ciało efektywne oznacza tu ciało o skończonych reprezentacjach
+elementów, z efektywnymi działaniami dodawania, odejmowania,
+mnożenia, dzielenia przez element niezerowy i testem równości z zerem
+(\atlasref{AP-11::ap:thm:buchberger-algorithm}{algorytm Buchbergera}).
+Porządek leksykograficzny jest obliczalny na wektorach wykładników
+(\atlasref{AP-11::ap:lem:lex-order}{porządek leksykograficzny}).
+W pierścieniu bez zmiennych istnieje tylko jednomian $1$,
+z jedynym ścisłym porządkiem liniowym na tym zbiorze.
+Kontrakcją ideału $\mathfrak c$ pierścienia $k[X,Z]$ do
+podpierścienia $k[X]$ nazywamy ideał $\mathfrak c\cap k[X]$.
 
 \begin{stwierdzenie}[Algebraiczna kontrakcja przez bazę Gröbnera]
 \label{ap:st:groebner-contraction}
@@ -64,9 +78,17 @@ Argument obejmuje puste $X$ lub $Z$.
 \section{Nasycenie ideałów}
 Nasycenie ideału przez zbiór multiplikatywny omówiono w
 \atlasref{AP-02::aa:tw:localization-saturation}{AP-02}.
-Dla ideału $I$ pierścienia przemiennego $P$ z jedynką i $h\in P$
-piszemy $I:h^\infty=\{f\in P:\ \exists n\in\mathbb N_0,\ h^nf\in I\}$,
-gdzie $\mathbb N_0=\{0,1,\ldots\}$.
+Ustalmy $\mathbb N_0=\{0,1,\ldots\}$. Dla ideału $I$
+pierścienia przemiennego $P$ z jedynką i $h\in P$ nasycenie
+przez potęgi $h$ oznaczamy
+\[
+ I:h^\infty=\{f\in P:\ \exists n\in\mathbb N_0,\ h^nf\in I\},
+ \qquad h^0=1_P.
+\]
+Jest to ideał: jeżeli $h^nf,h^mg\in I$, to dla
+$N=\max(n,m)$ mamy $h^N(f-g)\in I$; dla $a\in P$
+z $h^nf\in I$ wynika $h^n af\in I$. Element $0$ należy
+do nasycenia. Obejmuje to także $h=0$.
 
 \begin{lemat}[Nasycenie przez eliminację zmiennej pomocniczej]
 \label{ap:lem:saturation-elimination}
@@ -118,23 +140,35 @@ Dla $n=0$ bezpośrednio $f\in(G)_P\subseteq\mathfrak c$.
 Ponieważ $f\in P$, otrzymujemy drugą inkluzję.
 \end{proof}
 
-Jeżeli $k$ jest efektywnym ciałem, obliczamy bazę Gröbnera
-ideału $\mathfrak c$ dla porządku eliminującego $t$.
-Stwierdzenie~\ref{ap:st:groebner-contraction} identyfikuje
-elementy tej bazy niezawierające $t$ jako bazę nasycenia.
+Przy założeniach lematu~\ref{ap:lem:saturation-elimination},
+jeżeli $k$ jest efektywnym ciałem, wybieramy porządek
+leksykograficzny w $P[t]$ z $t$ jako pierwszą zmienną.
+Jest obliczalny, a $\mathfrak c$ jest skończenie generowany,
+więc algorytm Buchbergera oblicza bazę $B$ ideału $\mathfrak c$.
+Stwierdzenie~\ref{ap:st:groebner-contraction}, zastosowane
+do $Z=\{t\}$, daje bazę $B\cap P$ nasycenia $(G)_P:h^\infty$
+względem porządku ograniczonego do jednomianów w $P$.
 
 \section{Moduły syzygii}
-Niech $K$ będzie ciałem, $n\ge1$ liczbą całkowitą,
-$A=K[x_1,\ldots,x_n]$ oraz $m\in\mathbb N_0$.
+Od tej sekcji do końca rozdziału ustalamy ciało $K$,
+liczbę całkowitą $n\ge1$, algebraicznie niezależne zmienne
+formalne $x_1,\ldots,x_n$ nad $K$ oraz pierścień
+$A=K[x_1,\ldots,x_n]$. Niech $m\in\mathbb N_0$.
 Przez $A^0$ rozumiemy moduł zerowy. Korzystamy z
 \atlasref{AA-16::aa:def:modules-presentation}{AA-16: prezentacje modułów}
-oraz skończonych prezentacji z AP-05.
+oraz \atlasref{AP-05::ap:def:finite-presentation}{AP-05: skończone prezentacje}.
+Dla dowolnego $r\in\mathbb N_0$ symbol $A^r$ oznacza
+wolny $A$-moduł krotek długości $r$ ze standardowymi
+wektorami bazowymi, a $A^0=0$.
 
 \begin{definicja}[Moduł syzygii rodziny wektorów]
 \label{ap:def:syzygy-module}
 Niech $M$ będzie $A$-modułem i $f=(f_1,\ldots,f_m)\in M^m$.
-Niech $\varphi_f:A^m\to M$ będzie homomorfizmem
+Określamy odwzorowanie $\varphi_f:A^m\to M$ wzorem
 $(a_1,\ldots,a_m)\mapsto\sum_{i=1}^m a_if_i$.
+Jest ono homomorfizmem $A$-modułów: rozdzielność
+dodawania i zgodność działania skalarów pozwalają
+przenieść dodawanie krotek i mnożenie przez skalar pod sumę.
 Modułem syzygii tej uporządkowanej rodziny nazywamy
 $\operatorname{Syz}(f)=\ker\varphi_f\subseteq A^m$.
 Syzygią jest element tego modułu. Dla $m=0$ suma jest pusta,
@@ -143,51 +177,73 @@ a moduł syzygii jest zerowy.
 
 \begin{stwierdzenie}[Skończoność modułu syzygii]
 \label{ap:st:syzygy-finite}
-Dla każdej skończonej rodziny $f$ elementów dowolnego
-$A$-modułu $M$ moduł $\operatorname{Syz}(f)$ jest
+Dla każdego $A$-modułu $M$, $m\in\mathbb N_0$ oraz
+$f\in M^m$ moduł $\operatorname{Syz}(f)$ jest
 skończenie generowany.
 \end{stwierdzenie}
 \begin{proof}
-Pierścień $A$ jest noetherowski na mocy twierdzenia Hilberta
-o bazie (AP-03). Skończenie generowany moduł $A^m$ jest
-noetherowski, a więc jego podmoduł $\ker\varphi_f$ jest
-skończenie generowany.
+Ciało $K$ jest noetherowskie, gdyż ma tylko dwa ideały.
+Z \atlasref{AP-03::aa:wn:hilbert-finite-vars}{twierdzenia Hilberta
+o bazie dla skończenie wielu zmiennych} wynika noetherowskość $A$.
+Moduł $A^m$ jest generowany przez $m$ standardowych wektorów.
+Z \atlasref{AP-03::aa:tw:noether-submodules-fg}{twierdzenia o podmodułach}
+wynika, że jego podmoduł $\ker\varphi_f$ jest skończenie generowany.
+Dla $m=0$ jest to moduł zerowy.
 \end{proof}
 
 \section{Syzygie bazy Gröbnera}
-Ustalamy porządek jednomianowy $\prec$ na jednomianach $A$.
-Niech $g=(g_1,\ldots,g_s)$ będzie uporządkowaną bazą Gröbnera
-ideału $I\subseteq A$, bez elementów zerowych.
+W tej sekcji ustalamy porządek jednomianowy $\prec$ na
+jednomianach $A$, ideał $I\subseteq A$ oraz $s\in\mathbb N_0$.
+Niech $g=(g_1,\ldots,g_s)\in A^s$ będzie uporządkowaną listą
+elementów niezerowych, której zbiór elementów jest bazą
+Gröbnera $I$ względem $\prec$. Przyjmujemy $M=A$ w definicji
+modułu syzygii, zatem $\varphi_g:A^s\to A$.
 Dopuszczamy $s=0$ dla $I=(0)$.
 Niech $e_1,\ldots,e_s$ oznaczają standardową bazę $A^s$.
 Dla $1\le i<j\le s$ niech $L_{ij}$ będzie najmniejszą wspólną
 wielokrotnością $\operatorname{LM}(g_i)$ i $\operatorname{LM}(g_j)$.
-Używamy oznaczeń LM i LC z AP-11.
+Używamy oznaczeń $\operatorname{LM}$ (jednomian wiodący)
+i $\operatorname{LC}$ (współczynnik wiodący) z
+\atlasref{AP-11::ap:def:leading-data}{AP-11}.
+Najmniejsza wspólna wielokrotność oraz S-wielomian $S(g_i,g_j)$
+są określone w \atlasref{AP-11::ap:def:s-polynomial}{AP-11: S-wielomian}.
+Dla wyrazu $c u e_k\in A^s$, gdzie $c\in K\setminus\{0\}$,
+$u$ jest jednomianem i $1\le k\le s$, przez ważony
+jednomian rozumiemy $u\operatorname{LM}(g_k)$.
+Wszystkie porównania ważonych jednomianów dotyczą $\prec$.
 
 \begin{twierdzenie}[Generowanie syzygii bazy Gröbnera]
 \label{ap:thm:groebner-syzygies}
-Dla każdej pary $i<j$ wybierzmy przedstawienie
+Dla każdej pary $1\le i<j\le s$ istnieje przedstawienie
 \[
  S(g_i,g_j)=\sum_{k=1}^s q_{ijk}g_k,\qquad
  q_{ijk}\in A,
 \]
 w którym dla każdego $k$ z $q_{ijk}\ne0$ zachodzi
 $\operatorname{LM}(q_{ijk})\operatorname{LM}(g_k)\prec L_{ij}$.
-Takie przedstawienia istnieją. Wektory
+Dla dowolnego wyboru takich przedstawień wektory
 \[
- v_{ij}=\frac{L_{ij}}{\operatorname{LC}(g_i)\operatorname{LM}(g_i)}e_i
- -\frac{L_{ij}}{\operatorname{LC}(g_j)\operatorname{LM}(g_j)}e_j
+ v_{ij}=\frac{L_{ij}/\operatorname{LM}(g_i)}{\operatorname{LC}(g_i)}e_i
+ -\frac{L_{ij}/\operatorname{LM}(g_j)}{\operatorname{LC}(g_j)}e_j
  -\sum_{k=1}^s q_{ijk}e_k
 \]
-generują $\operatorname{Syz}(g)$.
+należą do $A^s$ i generują $\operatorname{Syz}(g)$.
 \end{twierdzenie}
 \begin{proof}
 Wyrazy wiodące w $S(g_i,g_j)$ znoszą się, toteż
 jeżeli ten wielomian nie jest zerem, jego jednomian
 wiodący jest mniejszy od $L_{ij}$.
-Dzieląc go przez bazę Gröbnera (AP-11), otrzymujemy resztę
-zerową; każdy krok redukcji ma jednomian wiodący mniejszy
-od $L_{ij}$ i daje przedstawienie o wymaganym ograniczeniu.
+Ponieważ $S(g_i,g_j)\in I$, dzielenie przez listę $g$
+(\atlasref{AP-11::ap:thm:multivariate-division}{twierdzenie o dzieleniu})
+ma resztę zerową
+(\atlasref{AP-11::ap:thm:groebner-normal-form}{kryterium przynależności}).
+Każdy krok redukcji usuwa aktualny wyraz wiodący o jednomianie
+$m\prec L_{ij}$ za pomocą wielokrotności $g_k$ przez wyraz
+o jednomianie $m/\operatorname{LM}(g_k)$.
+Wszystkie kolejne jednomiany wiodące są ściśle mniejsze.
+Zatem każdy jednomian $u$ występujący w uzyskanym ilorazie
+$q_{ijk}$ spełnia $u\operatorname{LM}(g_k)\prec L_{ij}$,
+co daje wymagane ograniczenie także po zsumowaniu wyrazów.
 Dla zerowego S-wielomianu wybieramy wszystkie $q_{ijk}=0$.
 Z definicji każdy $v_{ij}$ należy do $\ker\varphi_g$.
 
@@ -197,7 +253,8 @@ Połóżmy
  T=\max_\prec\{\operatorname{LM}(a_k)\operatorname{LM}(g_k):
                       1\le k\le s,\ a_k\ne0\}.
 \]
-Niech $J$ będzie zbiorem indeksów realizujących to maksimum.
+Niech $J=\{k\in\{1,\ldots,s\}:a_k\ne0,\
+\operatorname{LM}(a_k)\operatorname{LM}(g_k)=T\}$.
 Dla $k\in J$ oznaczmy $c_k=\operatorname{LC}(a_k)\operatorname{LC}(g_k)$.
 Współczynnik przy $T$ w $\sum_k a_kg_k=0$ jest równy
 $\sum_{k\in J}c_k=0$. Zatem $J$ ma co najmniej dwa elementy.
@@ -209,31 +266,41 @@ jednomian $L_{ij}$ dzieli $T$. Wektor
 ma w każdej współrzędnej $j\in J\setminus\{i\}$ dokładnie
 ten sam wyraz o ważonym jednomianie $T$ co $a$.
 We współrzędnej $i$ współczynnik tego wyrazu jest
-$-\sum_{j\ne i}c_j/\operatorname{LC}(g_i)
+$-\sum_{j\in J\setminus\{i\}}c_j/\operatorname{LC}(g_i)
 =c_i/\operatorname{LC}(g_i)$.
+Poza $J$ wektor $w$ nie ma wyrazów o ważonym jednomianie $T$.
 Wszystkie składniki pochodzące z $q_{ijk}$ mają ważone
 jednomiany mniejsze od $T$, dzięki zgodności porządku z mnożeniem.
 Wobec tego $a-w$ jest zerem lub syzygią o ściśle mniejszym
 maksimum. Powtarzanie kończy się, gdyż porządek jest dobry.
 Otrzymujemy zapis $a$ jako skończonej kombinacji wektorów $v_{ij}$.
-Gdy $s=0$, moduł jest zerowy i twierdzenie także zachodzi.
+Gdy $s=0$, moduł jest zerowy. Gdy $s=1$, niezerowa
+syzygia nie istnieje: w dziedzinie $A$ równość $a_1g_1=0$
+przy $g_1\ne0$ daje $a_1=0$. W obu przypadkach pusty
+zbiór wektorów $v_{ij}$ generuje moduł zerowy.
 \end{proof}
 
 \section{Syzygie dowolnego skończonego układu generatorów}
 \begin{twierdzenie}[Przeniesienie generatorów syzygii]
 \label{ap:thm:syzygy-transfer}
-Niech $f=(f_1,\ldots,f_m)$ generuje ideał $I\subseteq A$,
-a $g=(g_1,\ldots,g_s)$ będzie jego bazą Gröbnera.
-Niech $U:A^s\to A^m$ i $V:A^m\to A^s$ będą
-homomorfizmami takimi, że $\varphi_f U=\varphi_g$
-oraz $\varphi_g V=\varphi_f$.
-Takie homomorfizmy istnieją. Jeśli zbiór $H\subseteq A^s$
-generuje $\operatorname{Syz}(g)$, to zbiór
+Niech $m,s\in\mathbb N_0$, $I\subseteq A$ będzie ideałem,
+$f=(f_1,\ldots,f_m)\in A^m$ będzie listą generatorów $I$,
+a $g=(g_1,\ldots,g_s)\in A^s$ listą niezerowych elementów,
+których zbiór jest bazą Gröbnera $I$ względem ustalonego
+porządku jednomianowego $\prec$. Przyjmujemy $M=A$ w definicji
+$\varphi_f:A^m\to A$ i $\varphi_g:A^s\to A$.
+Istnieją homomorfizmy $A$-modułów $U:A^s\to A^m$ oraz
+$V:A^m\to A^s$ takie, że $\varphi_f\circ U=\varphi_g$
+oraz $\varphi_g\circ V=\varphi_f$. Dla dowolnych takich $U,V$
+i dowolnego zbioru $H\subseteq\operatorname{Syz}(g)$
+generującego $\operatorname{Syz}(g)$ zbiór
 \[
  \{Uh:h\in H\}\ \cup\
  \{(\operatorname{id}_{A^m}-UV)e_i:1\le i\le m\},
 \]
-gdzie $e_i$ są standardowymi wektorami $A^m$,
+gdzie $e_i\in A^m$ są standardowymi wektorami,
+$UV=U\circ V$, a $\operatorname{id}_{A^m}:A^m\to A^m$
+jest odwzorowaniem identycznościowym,
 generuje $\operatorname{Syz}(f)$.
 \end{twierdzenie}
 \begin{proof}
@@ -248,14 +315,33 @@ Wtedy $\varphi_g Va=\varphi_f a=0$, więc $Va$ jest
 kombinacją elementów $H$. Równość
 $a=U(Va)+(\operatorname{id}-UV)a$ daje żądane
 przedstawienie po rozpisaniu $a$ w standardowej bazie.
+Argument działa również dla pustych list: jeśli $s=0$,
+to $I=(0)$, $U,V$ są odwzorowaniami zerowymi i
+$\operatorname{Syz}(f)=A^m$; druga rodzina jest wtedy
+standardową bazą. Jeśli $m=0$, to $\operatorname{Syz}(f)=0$
+i wszystkie otrzymane wektory należą do modułu zerowego.
 \end{proof}
 
-Nad efektywnym ciałem i dla obliczalnego porządku jednomianowego
-algorytm Buchbergera z AP-11 można wykonywać, przechowując
-współczynniki każdego nowego wielomianu względem generatorów $f$.
-Daje to macierz $U$. Dzielenie każdego $f_i$ przez otrzymaną
-bazę $g$ z resztą zerową daje macierz $V$.
-Przedstawienia S-wielomianów uzyskujemy analogicznie przez
-dzielenie, a twierdzenia \ref{ap:thm:groebner-syzygies}
-i \ref{ap:thm:syzygy-transfer} dostarczają skończonego zbioru
-generatorów modułu syzygii.
+Przy założeniach ostatniego twierdzenia, gdy $K$ jest
+efektywnym ciałem i porządek $\prec$ jest obliczalny,
+można wyznaczyć skończony układ generatorów syzygii z
+samej listy $f$. W algorytmie Buchbergera
+(\atlasref{AP-11::ap:thm:buchberger-algorithm}{AP-11})
+przechowujemy obok każdego wielomianu $p$ wektor
+$b_p\in A^m$ taki, że $\varphi_f(b_p)=p$.
+Początkowo dla niezerowego $f_i$ wybieramy $b_{f_i}=e_i$;
+przy każdym tworzeniu S-wielomianu i odejmowaniu wielokrotności
+elementu aktualnej listy wykonujemy te same operacje na
+odpowiadających wektorach. Liniowość $\varphi_f$ zachowuje
+wymaganą równość. Wektory przy końcowych $g_j$ są kolumnami
+macierzy $U$ (rozmiar $m\times s$).
+Dzielenie każdego $f_i\in I$ przez $g$ ma resztę zerową;
+wektory ilorazów w $A^s$ tworzą kolumny macierzy $V$
+(rozmiar $s\times m$). Gdy $g$ jest pusta, wszystkie $f_i=0$
+i wybieramy macierze odwzorowań zerowych.
+Przez dzielenie S-wielomianów otrzymujemy także współczynniki
+$q_{ijk}$ i skończony zbiór $H$ wektorów $v_{ij}$.
+Twierdzenia \ref{ap:thm:groebner-syzygies}
+i \ref{ap:thm:syzygy-transfer} dają żądany skończony zbiór
+generatorów $\operatorname{Syz}(f)$; wszystkie kroki są
+obliczalne na podstawie przyjętych założeń.
