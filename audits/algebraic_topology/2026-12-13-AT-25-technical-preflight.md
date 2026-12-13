@@ -1,0 +1,9 @@
+# AT-25 — przygotowanie kandydata integracyjnego, 13.12.2026
+
+Baza przypięta: d8131e053912b3294c9bfb999e1e74ef0811cc80. Gałąź właściciela: 9c1eae494484d9c255fd7441a3729f52cfea6e92. Źródło AT-25: 467e2b6d050c3d1eb1ce73702e177f67fc17f0b7; bez zmian matematyki po lokalnym DK-01. Historyczne E3/DG-01 zachowane. Właściciel przekazuje zakres do centralnego odbioru, zwalniając przydział merytoryczny.
+
+- Baza AT-25 nadal 89e5c6ac5430f3c77c58a288a0a9201ca155f6ab; cztery wpisy AT-25 w rejestrach nie zmieniły się od wspólnego przodka 62be2d2fb8cd0e6ee9b745f6e2f68ca6a40c44e9. Przeniesiono tylko wpisy AT-25, nie całe stare katalogi.
+- PR #38 (160906003b0872c7396b86916e730b6740ab9a29) pozostaje otwarty. AT-25 zachowuje poprawki terminologiczne; prosty skan starych nazw bez trafień. PR #40 (04b46c7f6e2b3396834574d21f5a8d20083a12b4) pozostaje otwarty. Nie przejmowano AT-24 ani pozostałych skryptów. Centralne uzgodnienie wspólnych plików i obu PR nadal wymagane.
+- Regresja application/tests/test_topology_chapters_23_24.py: 15 zastąpień dosłownych wzorców dotyczących AT-25, z zachowaniem i doprecyzowaniem kontrolowanych równości, typów i hipotez. 25/25 nowych fragmentów odnalezionych statycznie w końcowym źródle. Blob testu e5144d4878d6245c5d0a5a5f97b5c295c3a46839. Nie zmieniano asercji AT-24, rachunków numerycznych ani workflow. Testy wykonawcze nieuruchomione. PR #40 ma osobne 7 rozbieżności asercji.
+- Raport DK-01: 13/13 sekcji, 2510/2510 wierszy, 10/10 środowisk proof (w tym statusy), 9/9 przykładów. 26 etykiet zachowanych. CI/PDF, pełny resolver, archiwa i bramka integracji pozostają otwarte. Właściwy workflow ma historyczną nazwę algebraic-topology-audit-ch23-24.yml, zakres AT-24/25; pełny kontekst i powiązane wejścia ocenia koordynator.
+- Przekazanie do odbioru centralnego; nie scalać przed bramkami, nie ponawiać odebranej matematyki. Dalsza praca AT-26 na oddzielnym zakresie.
