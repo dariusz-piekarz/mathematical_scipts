@@ -197,5 +197,23 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
         self.assertEqual(sum(o.document_id == "ALG-16" for o in self.owners), 63)
 
 
+    def test_ap14_migrated_alg_owners_and_aliases(self):
+        proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-13-AP-14-migration-map-11.json").read_text(encoding="utf-8"))
+        rows = proposal["qualified_label_aliases"]
+        self.assertEqual(len(rows), 16)
+        self.assertEqual(len({(r["target_document"], r["target_label"]) for r in rows}), 16)
+        for row in rows:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("ALG-19", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+        self.assertEqual(sum(o.document_id == "ALG-17" for o in self.owners), 94)
+        self.assertEqual(sum(o.document_id == "ALG-18" for o in self.owners), 59)
+        self.assertEqual(sum(o.document_id == "AP-14" for o in self.owners), 18)
+
+
 if __name__ == "__main__":
     unittest.main()
