@@ -490,3 +490,7 @@ Polecenie użytkownika przygotowania atomowej migracji AP-09. AP-owner otrzymuje
 
 ### Ograniczone przekazanie migracji AP-10 (13.12.2026)
 AP-owner po scaleniu AP-09 (25c7ab626ca52b0cb7961f4fa6c50eb9cdaf9da6) realizuje wyłącznie uzgodniony zakres rozkładu pierwotnego, ideałów stowarzyszonych i nośnika według [mapy migracji](../../audits/commutative_algebra/2026-12-13-AP-10-skeptical-and-migration-map-06.md) i [pakietu](../../audits/commutative_algebra/2026-12-13-AP-10-migration-preparation-09.md). Zachować pozostałe jednostki, etykiety, historyczne dowody i przydziały. Osobna gałąź ap-10-atomic-migration-2026-12-13; bez nowych audytów matematycznych i formalnego awansu przed odbiorem technicznym.
+
+
+### Ograniczone przekazanie AP-13 (13.12.2026)
+Użytkownik odpowiedział „k” bezpośrednio na prośbę o zatwierdzenie pakietu 04; ograniczony przydział AP-owner obejmuje dokładnie 10 jednostek ALG-16, niezbędny kontekst i cztery odsyłacze ALG-17/18/19/24, archiwum, aliasy, metadane i technikę. Pozostałe przydziały zachowane. Praca na osobnym kandydacie, bez zmian ITER6 do scalenia. [Pakiet 04](../../audits/commutative_algebra/2026-12-13-AP-13-migration-preview-and-handoff-04.md) i [kandydat 05](../../audits/commutative_algebra/2026-12-13-AP-13-activation-05.md). Baza f27ce5a4ed37ae476fc358e102a64974418aaa4c; zachować 63/63 etykiet, 28/28 dowodów, 13/13 przykładów ALG-16, historyczne odbiory i pozostałe przydziały. CI/PDF/resolver i formalizacja otwarte.
