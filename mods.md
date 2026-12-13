@@ -1,5 +1,20 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Atlas — nawigacja w pełnym rozdziale i pasek twierdzenia
+
+Czytnik pobiera pełny rozdział. Etykieta i źródłowy numer wiersza
+kierują do miejsca w tekście, a zaznaczenia źródła mają współrzędne
+całego dokumentu. Pasek jest przypięty do tezy, więc jeden zestaw
+działań obsługuje twierdzenie i jego dowód. Oddzielne odznaki rozróżniają
+stan kompilacji Lean i ludzką recenzję zgodności tezy.
+
+Zakładki i prywatne notatki używają pamięci przeglądarki. Usterki są
+w osobnej lokalnej bazie SQLite z etykietą, rozdziałem, opisem i stanem
+zamknięcia. Kolejka od najstarszej usterki jest dostępna także poza
+przeglądarką, co umożliwia rozpoczęcie następnej sesji od zgłoszeń.
+Test przeglądarkowy obejmuje pełny rozdział, pasek, notatkę, zakładkę
+i zapis zgłoszenia. [Polecenia i dane lokalne](manual.md#atlas--pełny-czytnik-i-kolejka-usterek)
+
 ## Lean — próba izolacji z przygotowanym magazynem Qwen
 
 Sprawdzono rzeczywiste pliki wag w odrębnych przestrzeniach montowania

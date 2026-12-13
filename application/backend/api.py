@@ -12,7 +12,7 @@ from contextlib import asynccontextmanager
 import asyncio
 import hashlib
 import json
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from pathlib import Path
 from typing import Annotated, Any, Literal
 import os
@@ -250,6 +250,60 @@ def entity_detail(entity_id: str, full: bool = False):
                 "labels":labels,"latex":content[:limit] if limit else content,
                 "truncated":bool(limit and len(content)>limit), "full_length":len(content)}
 
+
+
+class ReaderIssue(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    entity_id: str = Field(min_length=1, max_length=300)
+    description: str = Field(min_length=1, max_length=4000)
+
+
+@contextmanager
+def reader_issue_connection():
+    default = Path(__file__).resolve().parents[1] / "data" / "reader_issues.db"
+    path = Path(os.environ.get("MATLIB_READER_ISSUES_DB", str(default)))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(path)) as con, con:
+        con.row_factory = sqlite3.Row
+        con.execute("""CREATE TABLE IF NOT EXISTS reader_issues (
+            id INTEGER PRIMARY KEY, entity_id TEXT NOT NULL, module_id TEXT NOT NULL,
+            label TEXT, title TEXT NOT NULL, description TEXT NOT NULL,
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            resolved_at TEXT DEFAULT NULL)""")
+        yield con
+
+
+@app.get("/api/reader/issues")
+def reader_issues():
+    with reader_issue_connection() as con:
+        items = con.execute("SELECT * FROM reader_issues WHERE resolved_at IS NULL ORDER BY id").fetchall()
+        return {"items": [dict(item) for item in items]}
+
+
+@app.post("/api/reader/issues", status_code=201)
+def submit_reader_issue(request: ReaderIssue):
+    with db_connection() as con:
+        entity = entity_row(con, request.entity_id)
+        labels = con.execute("""SELECT name FROM label_occurrences WHERE entity_id=?
+            AND document_id=? ORDER BY offset""",
+            (entity["id"], entity["document_id"])).fetchall()
+        label = labels[0][0] if labels else None
+    with reader_issue_connection() as con:
+        row = con.execute("""INSERT INTO reader_issues
+            (entity_id, module_id, label, title, description) VALUES (?, ?, ?, ?, ?)
+            RETURNING *""", (entity["id"], entity["document_id"], label,
+                              entity["title"] or entity["subtype"], request.description)).fetchone()
+        return dict(row)
+
+
+@app.post("/api/reader/issues/{issue_id}/resolve")
+def resolve_reader_issue(issue_id: int):
+    with reader_issue_connection() as con:
+        row = con.execute("""UPDATE reader_issues SET resolved_at=COALESCE(resolved_at, CURRENT_TIMESTAMP)
+            WHERE id=? RETURNING id""", (issue_id,)).fetchone()
+        if row is None:
+            raise HTTPException(404, "Nie znaleziono zgłoszenia.")
+        return {"id": row["id"], "resolved": True}
 
 
 @app.get("/api/lean/status")

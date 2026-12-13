@@ -76,10 +76,16 @@ function buildProsePreview(container, source, moduleId) {
   }
   function parse(text, root, inline=false) {
     let i=0, paragraph=null;
+    let line=1, lineBreak=text.indexOf('\n');
+    const mark=(element,offset)=>{
+      if(inline)return;
+      while(lineBreak>=0 && lineBreak<offset){line++;lineBreak=text.indexOf('\n',lineBreak+1);}
+      element.dataset.sourceLine=line;
+    };
     const parents=[root];
     const parent=()=>parents[parents.length-1];
     const flush=()=>{paragraph=null;};
-    const target=()=>inline?root:(paragraph||(paragraph=document.createElement('p'),parent().append(paragraph),paragraph));
+    const target=()=>inline?root:(paragraph||(paragraph=document.createElement('p'),mark(paragraph,i),parent().append(paragraph),paragraph));
     const append=value=>target().append(typeof value==='string'?document.createTextNode(value):value);
     function whitespace(){
       while(i<text.length){
@@ -155,7 +161,7 @@ function buildProsePreview(container, source, moduleId) {
       if(['chapter','section','subsection','subsubsection','paragraph'].includes(command)) {
         whitespace();if(text[i]==='[')group('[',']');const title=group()||'';
         if(inline){parse(title,root,true);continue;}
-        flush();const heading=document.createElement(command==='chapter'?'h2':command==='section'?'h3':'h4');parse(title,heading,true);parent().append(heading);continue;
+        flush();const heading=document.createElement(command==='chapter'?'h2':command==='section'?'h3':'h4');mark(heading,commandStart);parse(title,heading,true);parent().append(heading);continue;
       }
       if(command==='begin'||command==='end') {
         const env=group()||'';whitespace();const title=text[i]==='['?group('[',']'):null;
@@ -228,6 +234,7 @@ function buildProsePreview(container, source, moduleId) {
           parent().append(details);continue;
         }
         const block=document.createElement('div');block.className='preview-block';
+        mark(block,commandStart);
         const semantic=environments.get(env.replace(/\*$/,''));
         if(semantic){
           block.dataset.environmentKind=semantic.kind;

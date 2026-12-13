@@ -14,6 +14,7 @@ import re
 import sqlite3
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 
@@ -40,11 +41,13 @@ def wait_for_server(proc: subprocess.Popen, timeout: float = 30.0) -> dict:
 
 
 def main() -> None:
+    issue_workspace = tempfile.TemporaryDirectory()
     proc = subprocess.Popen(
         [sys.executable, "-m", "uvicorn", "backend.api:app", "--host", "127.0.0.1",
          "--port", str(PORT), "--log-level", "warning"],
         cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
-        env={**os.environ, "MATLIB_LEAN_RUN": "0"},
+        env={**os.environ, "MATLIB_LEAN_RUN": "0",
+             "MATLIB_READER_ISSUES_DB": str(Path(issue_workspace.name) / "issues.db")},
     )
     try:
         stats = wait_for_server(proc)
@@ -232,7 +235,21 @@ def main() -> None:
                     "(entity) => state.currentEntity===entity && !!state.currentData",
                     arg=entity_id, timeout=15000,
                 )
-                page.locator("#openLeanCurrent").click()
+                assert page.evaluate("state.currentData.latex") == source
+                page.evaluate("() => { if (!state.simplified) toggleReaderMode(); }")
+                actions = page.locator(f'[data-reader-theorem="{entity_id}"]')
+                actions.get_by_role("button", name="Dodaj zakładkę").click()
+                assert actions.get_by_role("button", name="Usuń zakładkę").is_visible()
+                page.once("dialog", lambda dialog: dialog.accept("Sprawdzić hipotezy"))
+                actions.get_by_role("button", name="Notatka", exact=True).click()
+                assert actions.get_by_role("button", name="Edytuj notatkę").is_visible()
+                page.once("dialog", lambda dialog: dialog.accept("Próba kolejki usterek"))
+                actions.get_by_role("button", name="Zgłoś usterkę").click()
+                page.get_by_text("Zapisano usterkę w kolejce priorytetowej.").wait_for()
+                issue = page.request.get(URL + "/api/reader/issues").json()["items"][0]
+                assert issue["entity_id"] == entity_id and issue["label"] == "thm:de-morgan-logic"
+                assert issue["description"] == "Próba kolejki usterek"
+                actions.get_by_role("button", name="Zobacz w Leanie").click()
                 page.wait_for_function(
                     "() => state.leanFragment?.formalization_id==='lst01-de-morgan'",
                     timeout=15000,
@@ -398,18 +415,31 @@ def main() -> None:
                 assert blocked.json()["proof_status"] == "blocked"
                 assert blocked.json()["certificate"] is False
 
-                # Actual DOM text selection exercises the shared coordinate
-                # adapter, including the entity-relative -> module-absolute map.
+                # Selection inside a full chapter retains absolute source coordinates.
                 page.evaluate("() => activateTab('reader')")
-                page.evaluate("""() => {
+                page.evaluate("""([begin, finish]) => {
+                    if (state.simplified) toggleReaderMode();
                     const sourceNode = document.getElementById('latexSource');
                     const selected = document.createRange();
-                    selected.selectNodeContents(sourceNode);
+                    const walker = document.createTreeWalker(sourceNode, NodeFilter.SHOW_TEXT);
+                    let startSet = false, offset = 0;
+                    for (let text = walker.nextNode(); text; text = walker.nextNode()) {
+                        if (!startSet && begin < offset + text.length) {
+                            selected.setStart(text, begin - offset);
+                            startSet = true;
+                        }
+                        if (finish <= offset + text.length) {
+                            selected.setEnd(text, finish - offset);
+                            break;
+                        }
+                        offset += text.length;
+                    }
                     const selection = window.getSelection();
                     selection.removeAllRanges();
                     selection.addRange(selected);
                     openLeanSelection();
-                }""")
+                }""", [len(source[:begin].encode("utf-16-le")) // 2,
+                        len(source[:finish].encode("utf-16-le")) // 2])
                 page.wait_for_function(
                     "() => state.leanFragment?.formalization_id==='lst01-de-morgan' && state.leanFragment?.source_linkage==='contains_theorem'",
                     timeout=15000,
@@ -818,6 +848,7 @@ def main() -> None:
         except subprocess.TimeoutExpired:
             proc.kill()
             proc.communicate(timeout=5)
+        issue_workspace.cleanup()
 
 
 if __name__ == "__main__":

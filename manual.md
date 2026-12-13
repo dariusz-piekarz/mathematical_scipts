@@ -1,5 +1,37 @@
 # Lokalny onboarding Lean w WSL 2
 
+## Atlas — pełny czytnik i kolejka usterek
+
+Z katalogu `application` uruchom Atlas poleceniem
+`python -m uvicorn backend.api:app --host 127.0.0.1 --port 8765`.
+Ścieżkę indeksu można wskazać przez `MATLIB_DB`. Załadowany rozdział
+można otworzyć od razu przy etykiecie przez `/?module=LST-01&label=thm%3Ade-morgan-logic`.
+Zakładki i notatki są zapisywane lokalnie w profilu przeglądarki.
+
+Przy wznowieniu prac nad czytnikiem w pierwszej kolejności odczytaj
+otwarte zgłoszenia z zakładki **Usterki** lub z `GET /api/reader/issues`.
+Gdy serwer nie działa, polecenie z katalogu `application` odczyta domyślną
+kolejkę bez uruchamiania aplikacji:
+
+```powershell
+@'
+from pathlib import Path
+import sqlite3
+
+path = Path("data/reader_issues.db").resolve()
+with sqlite3.connect(path.as_uri() + "?mode=ro", uri=True) as db:
+    for row in db.execute("""SELECT id, module_id, label, entity_id, description
+                             FROM reader_issues WHERE resolved_at IS NULL ORDER BY id"""):
+        print(row)
+'@ | python -
+```
+
+Plik powstaje przy pierwszym użyciu zakładki lub zgłoszeniu. Zmienna
+`MATLIB_READER_ISSUES_DB` pozwala wskazać inną lokalną bazę. Wtedy w
+poleceniu podaj tę samą ścieżkę. Do sprawdzenia ścieżki przeglądarkowej
+po zbudowaniu kanonicznego indeksu służy `python tests/browser_ci_e2e.py`.
+Skrypt korzysta z Playwrighta i Chromium oraz tymczasowego pliku zgłoszeń.
+
 ## Lokalne wagi do próby LeanFlow i Lemex
 
 13.12.2026 w PowerShell z katalogu repozytorium wykonano odczyt publicznych

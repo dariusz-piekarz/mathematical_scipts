@@ -176,33 +176,210 @@ function renderTree(){
     tree.append(group);
   }
 }
-async function openModule(id,full=false){
+async function openModule(id,targetLine=null){
   const epoch=++state.renderEpoch;
   try{
-    // Inline plots in long manuscripts require the canonical full source.
-    const loadFull=full||id==='P1-06'||id==='AM1-19';
-    const data=await api(`/api/modules/${encodeURIComponent(id)}${loadFull?'?full=true':''}`);
+    const data=await api(`/api/modules/${encodeURIComponent(id)}?full=true`);
     if(epoch!==state.renderEpoch)return;
-    // Opening a different chapter starts at its beginning. Expanding the
-    // current preview to its full text should not deliberately reset scroll.
-    const resetScroll=!full||state.currentModule!==id||state.currentEntity!==null;
-    state.currentModule=id;state.currentEntity=null;state.currentData=data;
+    state.currentModule=id;state.currentEntity=null;state.currentData={...data,targetLine};
     refreshTreeSelection(data.module.domain);renderReader();activateTab("reader",{fromReaderNavigation:true});
-    if(resetScroll)$("view-reader").scrollTop=0;
+    $("view-reader").scrollTop=0;
+    if(Number.isSafeInteger(targetLine))scrollReaderLine(targetLine);
     if(explorerMedia.matches)setExplorerVisible(false);
   }catch(e){if(epoch===state.renderEpoch)toast(e.message);}
 }
-async function openEntity(id,full=false){
+async function openEntity(id){
   const epoch=++state.renderEpoch;
   try{
-    const data=await api(`/api/entities/${encodeURIComponent(id)}${full?'?full=true':''}`);
+    const target=await api(`/api/entities/${encodeURIComponent(id)}`);
     if(epoch!==state.renderEpoch)return;
-    const resetScroll=!full||state.currentModule!==data.entity.document_id||state.currentEntity!==id;
-    state.currentModule=data.entity.document_id;state.currentEntity=id;state.currentData=data;
-    refreshTreeSelection(data.domain);renderReader();activateTab("reader",{fromReaderNavigation:true});
-    if(resetScroll)$("view-reader").scrollTop=0;
+    const moduleId=target.entity.document_id;
+    const chapter=state.currentModule===moduleId?state.currentData:
+      await api(`/api/modules/${encodeURIComponent(moduleId)}?full=true`);
+    if(epoch!==state.renderEpoch)return;
+    state.currentModule=moduleId;state.currentEntity=id;
+    state.currentData={...chapter,entity:target.entity,targetLine:target.entity.start_line};
+    refreshTreeSelection(chapter.module.domain);renderReader();activateTab("reader",{fromReaderNavigation:true});
+    scrollReaderLine(target.entity.start_line);
     if(explorerMedia.matches)setExplorerVisible(false);
   }catch(e){if(epoch===state.renderEpoch)toast(e.message);}
+}
+function scrollReaderLine(line){
+  if(state.simplified){
+    const anchors=[...$("simplified").querySelectorAll('[data-source-line]')];
+    const exact=anchors.find(el=>Number(el.dataset.sourceLine)===line && el.matches('h2,h3,h4,.preview-block'));
+    const preceding=anchors.findLast(el=>Number(el.dataset.sourceLine)<=line);
+    (exact||preceding||anchors[0])?.scrollIntoView({block:"start"});
+    return;
+  }
+  const source=$("latexSource"),walker=document.createTreeWalker(source,NodeFilter.SHOW_TEXT);
+  let current=1;
+  for(let text=walker.nextNode();text;text=walker.nextNode()){
+    let offset=0;
+    while(current<line){
+      const newline=text.data.indexOf("\n",offset);
+      if(newline<0)break;
+      current++;offset=newline+1;
+    }
+    if(current===line && offset<text.length){
+      const range=document.createRange();range.setStart(text,offset);range.setEnd(text,offset+1);
+      $("view-reader").scrollTop+=range.getBoundingClientRect().top-$("view-reader").getBoundingClientRect().top-90;
+      return;
+    }
+  }
+}
+const readerMarksKey="atlas-reader-marks-v1";
+let explorerView="library", shortcutEpoch=0;
+function readMarks(){
+  try{
+    const records=JSON.parse(localStorage.getItem(readerMarksKey)||"[]");
+    return new Map(records.filter(item=>item&&typeof item.key==="string").map(item=>[item.key,item]));
+  }catch{return new Map();}
+}
+function saveMark(target,patch){
+  const marks=readMarks();
+  const record={...target,...marks.get(target.key),...patch};
+  if(record.bookmarked||record.note)marks.set(target.key,record);else marks.delete(target.key);
+  try{localStorage.setItem(readerMarksKey,JSON.stringify([...marks.values()]));}
+  catch{toast("Nie udało się zapisać danych czytnika w tej przeglądarce.");return;}
+  refreshReaderMarks();
+  if(explorerView==="bookmarks")renderReaderShortcuts();
+}
+function readerTarget(entity=null){
+  const module_id=state.currentModule;
+  const label=entity?.labels?.[0]||null;
+  return {module_id,label,entity_id:entity?.id||null,
+    key:JSON.stringify([module_id,label||entity?.id||null]),
+    title:displayTitle(entity?.title||entity?.subtype||state.currentData.module.title)};
+}
+function readerLink(target){
+  const query=new URLSearchParams({module:target.module_id});
+  if(target.label)query.set("label",target.label);
+  else if(target.entity_id)query.set("entity",target.entity_id);
+  return "/?"+query;
+}
+function followReaderTarget(target){
+  if(target.label)return openLabel(target.label,target.module_id);
+  if(target.entity_id)return openEntity(target.entity_id);
+  return openModule(target.module_id);
+}
+function refreshReaderMarks(){
+  const marks=readMarks();
+  for(const button of document.querySelectorAll("[data-reader-bookmark]")){
+    const saved=Boolean(marks.get(button.dataset.readerBookmark)?.bookmarked);
+    button.textContent=saved?"Usuń zakładkę":"Dodaj zakładkę";
+    button.setAttribute("aria-pressed",String(saved));
+  }
+  for(const button of document.querySelectorAll("[data-reader-note]")){
+    button.textContent=marks.get(button.dataset.readerNote)?.note?"Edytuj notatkę":"Notatka";
+  }
+}
+function toggleBookmark(target){
+  saveMark(target,{bookmarked:!readMarks().get(target.key)?.bookmarked});
+}
+async function renderReaderShortcuts(){
+  const epoch=++shortcutEpoch, view=explorerView, list=$("readerShortcuts");
+  document.querySelectorAll("[data-explorer-view]").forEach(button=>{
+    button.setAttribute("aria-pressed",String(button.dataset.explorerView===view));
+  });
+  for(const item of [$("tree"),$("explorerHint"),document.querySelector(".sidebar-actions")]){
+    item.classList.toggle("hidden",view!=="library");
+  }
+  list.classList.toggle("hidden",view==="library");
+  if(view==="library")return;
+  try{
+    const entries=view==="issues"?(await api("/api/reader/issues")).items:
+      [...readMarks().values()].filter(record=>record.bookmarked||record.note);
+    if(epoch!==shortcutEpoch)return;
+    list.replaceChildren();
+    if(!entries.length)list.append(node("p",{},view==="issues"?"Brak otwartych usterek.":"Brak zakładek i notatek."));
+    for(const entry of entries){
+      const card=node("div",{className:"reader-shortcut"});
+      const link=node("a",{href:readerLink(entry)},`${entry.module_id} · ${entry.title}`);
+      link.addEventListener("click",event=>{
+        if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+        event.preventDefault();followReaderTarget(entry);
+      });
+      card.append(link);
+      if(view==="issues"){
+        card.append(node("p",{},entry.description));
+        const done=node("button",{type:"button"},"Oznacz jako naprawioną");
+        done.addEventListener("click",async()=>{
+          if(!confirm("Czy usterka została naprawiona i sprawdzona?"))return;
+          try{await api(`/api/reader/issues/${entry.id}/resolve`,{method:"POST"});renderReaderShortcuts();}
+          catch(error){toast(error.message);}
+        });
+        card.append(done);
+      }else{
+        if(entry.note)card.append(node("p",{},entry.note));
+        if(entry.bookmarked){
+          const remove=node("button",{type:"button"},"Usuń zakładkę");
+          remove.addEventListener("click",()=>toggleBookmark(entry));card.append(remove);
+        }
+      }
+      list.append(card);
+    }
+  }catch(error){if(epoch===shortcutEpoch)list.replaceChildren(node("p",{},error.message));}
+}
+function updateReaderLeanBadge(entityId,item){
+  const bar=[...document.querySelectorAll("[data-reader-theorem]")].find(el=>el.dataset.readerTheorem===entityId);
+  if(!bar)return;
+  if(item.proof_status)bar.dataset.proofObserved="true";
+  const checked=item.formalization_status!=="stale";
+  const proof=checked?item.proof_status:null;
+  if(item.proof_status||!bar.dataset.proofObserved){
+    bar.querySelector(".reader-lean-badge").textContent=proof==="compiled"?"Lean: skompilowano":
+      item.formalization_status==="stale"?"Lean: nieaktualne":
+      proof&&proof!=="not_run"?"Lean: "+(proof==="failed"?"błąd kompilacji":"brak potwierdzenia"):
+      item.formalization_id?"Lean: zarejestrowano":"Lean: brak wyniku";
+  }
+  bar.querySelector(".reader-review-badge").textContent=checked&&item.statement_status==="approved"?
+    "Recenzja tezy: zatwierdzona":"Recenzja tezy: brak zatwierdzenia";
+}
+function attachReaderActions(box,moduleId){
+  if(moduleId!==state.currentModule)return;
+  const latex=state.currentData.latex;
+  api(`/api/modules/${encodeURIComponent(moduleId)}/outline?kind=theorem`).then(outline=>{
+    if(state.currentModule!==moduleId||state.currentData.latex!==latex)return;
+    const statements=new Map([...box.querySelectorAll('.preview-block[data-environment-kind="result"]')]
+      .map(el=>[Number(el.dataset.sourceLine),el]));
+    for(const theorem of outline.entities){
+      const statement=statements.get(theorem.start_line);
+      if(!statement||statement.querySelector(":scope > .reader-object-actions"))continue;
+      const target=readerTarget(theorem);
+      const bar=node("div",{className:"reader-object-actions","data-reader-theorem":theorem.id});
+      const action=(name,handler)=>{
+        const button=node("button",{type:"button",className:"secondary-btn"},name);
+        button.addEventListener("click",handler);bar.append(button);return button;
+      };
+      action("Zobacz w Leanie",()=>loadLeanFragment({entity_id:theorem.id}));
+      action("Dodaj zakładkę",()=>toggleBookmark(target)).dataset.readerBookmark=target.key;
+      bar.append(node("span",{className:"reader-lean-badge"},"Lean: brak wyniku"),
+        node("span",{className:"reader-review-badge"},"Recenzja tezy: brak danych"));
+      action("Notatka",()=>{
+        const value=prompt("Notatka przy twierdzeniu",readMarks().get(target.key)?.note||"");
+        if(value!==null)saveMark(target,{note:value.trim()});
+      }).dataset.readerNote=target.key;
+      const report=action("Zgłoś usterkę",async()=>{
+        const description=prompt("Opisz usterkę, która ma trafić do kolejki priorytetowej.")?.trim();
+        if(!description)return;
+        report.disabled=true;
+        try{
+          await api("/api/reader/issues",{method:"POST",body:JSON.stringify({entity_id:theorem.id,description})});
+          toast("Zapisano usterkę w kolejce priorytetowej.");
+          if(explorerView==="issues")renderReaderShortcuts();
+        }catch(error){toast(error.message);}finally{report.disabled=false;}
+      });
+      statement.insertBefore(bar,statement.children[1]||null);
+    }
+    refreshReaderMarks();
+    return api("/api/lean/chapter-report?"+new URLSearchParams({module_id:moduleId})).then(report=>{
+      if(state.currentModule!==moduleId||state.currentData.latex!==latex)return;
+      for(const row of report.items){
+        if(row.source_entity_id)updateReaderLeanBadge(row.source_entity_id,row);
+      }
+    });
+  }).catch(()=>{});
 }
 // Bound completed descriptions independently of in-flight requests so an
 // eviction cannot duplicate a pending lookup or orphan its consumers.
@@ -332,16 +509,16 @@ function renderReader(){
   $("readerEmpty").classList.add("hidden");$("readerContent").classList.remove("hidden");
   const entity=Boolean(data.entity);const mod=state.modules.find(m=>m.id===state.currentModule);
   $("docBreadcrumb").textContent=(mod?.domain||data.domain||"")+" / "+(mod?.display_id||state.currentModule)+(entity?" / "+data.entity.kind:"");
-  $("docTitle").textContent=displayTitle(entity?(data.entity.title||data.module_title||data.entity.kind):data.module.title);
-  $("docMeta").textContent=entity?`Wiersze ${data.entity.start_line}–${data.entity.end_line} · ${displayTitle(data.module_title)}`:"Pełny moduł · "+data.module.path;
+  $("docTitle").textContent=displayTitle(data.module.title);
+  $("docMeta").textContent=entity?`Cel w rozdziale · wiersze ${data.entity.start_line}–${data.entity.end_line}`:"Pełny moduł · "+data.module.path;
   $("readSize").textContent=(data.full_length||0).toLocaleString("pl-PL")+" znaków";
-  $("showFull").classList.toggle("hidden",!data.truncated);
-  const firstLine=entity?data.entity.start_line:1;
-  $("rangeStart").value=firstLine;
+  $("rangeStart").value=entity?data.entity.start_line:1;
   // A terminal newline ends the last source line; it is not an extra line.
   const lineCount=sourceLineCount(data.latex);
-  $("rangeEnd").value=firstLine+Math.max(0,lineCount-1);
+  $("rangeEnd").value=entity?data.entity.end_line:lineCount;
   updateCurrentSelectionButton();
+  $("bookmarkChapter").dataset.readerBookmark=readerTarget().key;
+  refreshReaderMarks();
   showRefs($("latexSource"),data.latex);
   updateReaderMode();
 }
@@ -350,7 +527,7 @@ function renderReader(){
 function updateReaderMode(){
   const data=state.currentData;if(!data)return;
   closeTip();
-  $("readerKind").textContent=state.simplified?(data.entity?"Podgląd fragmentu":"Podgląd rozdziału"):"Źródło LaTeX";
+  $("readerKind").textContent=state.simplified?"Podgląd rozdziału":"Źródło LaTeX";
   if(state.simplified) renderSimplified(data.latex);
   else $("mathPreviewStatus")?.classList.add("hidden");
   $("latexSource").classList.toggle("hidden",state.simplified);
@@ -383,6 +560,7 @@ function updateReaderFrameStatus(){
 function toggleReaderMode(){
   if(!state.currentData)return;
   state.simplified=!state.simplified;updateReaderMode();
+  if(Number.isSafeInteger(state.currentData.targetLine))scrollReaderLine(state.currentData.targetLine);
 }
 // Render standard math without executing document preambles or HTML.
 const displayEnvironments = ["equation","equation*","align","align*","alignat","alignat*","gather","gather*","CD"];
@@ -467,6 +645,7 @@ function renderSimplified(latex,moduleId=state.currentModule){
   }else{
     message=renderMathPreview(box,latex,moduleId);
     lastMathPreview={box,latex,moduleId,renderer,profiles,message};
+    attachReaderActions(box,moduleId);
   }
   if(status){status.textContent=message;status.classList.toggle("hidden",!message);}
 }
@@ -502,7 +681,7 @@ function selectedReaderWholeLines(){
   prefix.setEnd(range.startContainer,range.startOffset);
   const start=prefix.toString().length,end=start+range.toString().length;
   if(end<=start||end>data.latex.length)return null;
-  const first=data.entity?data.entity.start_line:1;
+  const first=1;
   const countNewlines=text=>(text.match(/\n/g)||[]).length;
   const startLine=first+countNewlines(data.latex.slice(0,start));
   const endLine=first+countNewlines(data.latex.slice(0,end-1));
@@ -603,7 +782,7 @@ async function openLabel(label,sourceDocument=null,anchor=null){
     if(epoch!==state.renderEpoch)return;
     if(result.ambiguous){await previewLabel(label,anchor||state.tooltipAnchor||$('docTitle'),sourceDocument);return;}
     closeTip();
-    if(result.entity_id)await openEntity(result.entity_id);else await openModule(result.document_id);
+    if(result.entity_id)await openEntity(result.entity_id);else await openModule(result.document_id,result.line);
   }catch(e){if(epoch===state.renderEpoch)toast(e.message);}
 }
 function openPreviewedReference(){
@@ -1303,6 +1482,8 @@ async function loadLeanFragment(query){
     const result=await api("/api/lean/fragment?"+new URLSearchParams(query));
     if(epoch!==state.leanEpoch)return;
     state.leanFragment=result;state.leanRunner=null;resetLeanTranscription(result);
+    state.leanReaderEntity=query.entity_id||null;
+    if(state.leanReaderEntity)updateReaderLeanBadge(state.leanReaderEntity,result);
     renderLeanFragment(result);
     if(result.formalization_id)loadLeanDependencies(result,epoch);
     try{
@@ -1491,13 +1672,12 @@ async function inspectLeanConstants(){
   }
 }
 function openLeanCurrent(){
-  if(!state.currentData){toast("Najpierw wybierz obiekt w Czytniku.");return;}
-  if(state.currentEntity){loadLeanFragment({entity_id:state.currentEntity});return;}
-  const a=Number($("rangeStart").value),b=Number($("rangeEnd").value);
-  if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||b<a||b-a>300){
-    toast("Dla całego rozdziału wybierz najwyżej 301 wierszy lub otwórz twierdzenie z Explorera.");return;
+  if(!state.currentModule)return;
+  const start_line=Number($("rangeStart").value),end_line=Number($("rangeEnd").value);
+  if(!Number.isSafeInteger(start_line)||!Number.isSafeInteger(end_line)||start_line<1||end_line<start_line||end_line-start_line>300){
+    toast("Wybierz zakres od 1 do 301 pełnych wierszy.");return;
   }
-  loadLeanFragment({module_id:state.currentModule,start_line:a,end_line:b});
+  loadLeanFragment({module_id:state.currentModule,start_line,end_line});
 }
 function openLeanSelection(){
   const lines=selectedReaderWholeLines();
@@ -1528,6 +1708,7 @@ async function runLeanFormalization(){
     item.last_run_at=r.last_run_at||null;
     item.last_run_detail=r.detail||"";
     item.last_run_log=r.log||"";
+    if(state.leanReaderEntity)updateReaderLeanBadge(state.leanReaderEntity,item);
     renderLeanFragment(item);
     $("leanLog").textContent=(r.detail||"")+"\n"+(r.log||"")+
       (r.run_record_warning?"\n"+r.run_record_warning:"");
@@ -1599,6 +1780,9 @@ async function init(){
     $("graphLeft").value=(a||domains[0]).name;$("graphRight").value=(b||domains.at(-1)).name;
     // A new page starts with every Explorer branch collapsed.
     renderTree();renderSelection();await showSavedProjects();
+    const target=new URLSearchParams(location.search);
+    if(target.get("module"))await followReaderTarget({module_id:target.get("module"),
+      label:target.get("label"),entity_id:target.get("entity")});
   }catch(e){$("dbStatus").textContent="Brak indeksu";toast(e.message);}
 }
 function listeners(){
@@ -1606,6 +1790,14 @@ function listeners(){
   $("granularity").addEventListener("change",e=>{state.granularity=e.target.value;renderTree();});
   $("addCurrent").addEventListener("click",addCurrent);
   $("openLeanCurrent").addEventListener("click",openLeanCurrent);
+  $("bookmarkChapter").addEventListener("click",()=>{if(state.currentModule)toggleBookmark(readerTarget());});
+  document.querySelectorAll("[data-explorer-view]").forEach(button=>button.addEventListener("click",()=>{
+    explorerView=button.dataset.explorerView;renderReaderShortcuts();
+  }));
+  window.addEventListener("storage",event=>{
+    if(event.key!==readerMarksKey)return;
+    refreshReaderMarks();if(explorerView==="bookmarks")renderReaderShortcuts();
+  });
   $("openLeanSelection").addEventListener("click",openLeanSelection);
   $("leanRun").addEventListener("click",runLeanFormalization);
   $("leanTranscriptionConsent").addEventListener("change",updateLeanTranscriptionConsent);
@@ -1624,7 +1816,6 @@ function listeners(){
   $("openFirst").addEventListener("click",()=>{if(state.modules.length)openModule(state.modules[0].id);});
   $("openGraphQuick").addEventListener("click",()=>activateTab("graph"));
   $("togglePreview").addEventListener("click",toggleReaderMode);
-  $("showFull").addEventListener("click",()=>{if(state.currentEntity)openEntity(state.currentEntity,true);else if(state.currentModule)openModule(state.currentModule,true);});
   $("closeTip").addEventListener("click",closeTip);
   $("tipOpen").addEventListener("click",openPreviewedReference);
   $("referenceTip").addEventListener("mouseenter",()=>{referenceTipHovered=true;});

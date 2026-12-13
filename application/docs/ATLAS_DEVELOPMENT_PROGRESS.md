@@ -1,5 +1,24 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Atlas — pełny czytnik, zakładki i usterki
+
+Na polecenie użytkownika odłożono lokalną inferencję Lean. Czytnik otwiera
+pełny rozdział i przewija do celu wybranego z Explorera, wyszukiwarki lub
+odsyłacza. Pasek przy twierdzeniu daje dostęp do Lean, zakładki, notatki,
+zgłoszenia oraz stanów kompilacji Lean i ludzkiej recenzji tezy.
+
+Explorer ma widoki Biblioteka, Zakładki i Usterki. Przy wznowieniu prac
+nad Atlasem najpierw sprawdź otwarte zgłoszenia i potraktuj je priorytetowo.
+Instrukcja odczytu kolejki z przeglądarki, API lub lokalnej bazy SQLite
+jest w [manual.md](../../manual.md#atlas--pełny-czytnik-i-kolejka-usterek).
+
+Lokalny test w Edge/Chromium z Pythonem 3.14.8 i Playwrightem potwierdził
+pełne 52864 znaków LST-01, przewinięcie do praw de Morgana, otwarcie Lean,
+zakładkę i notatkę po odświeżeniu oraz zapis i zamknięcie usterki w osobnej
+testowej bazie. Kontrola składni obu plików JavaScript przeszła, bez błędów
+JavaScript w tym scenariuszu. Kanoniczny test przeglądarkowy uwzględnia teraz
+pełny rozdział i bezwzględne pozycje zaznaczenia.
+
 ## Lean L1.5.8 — zgodność procesu roboczego Ollama z nadzorcą, 13.12.2026
 
 W wydaniu Ollama `v0.40.18` ładowanie GGUF kieruje do
