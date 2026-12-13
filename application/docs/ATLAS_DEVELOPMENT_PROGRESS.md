@@ -12,8 +12,33 @@ wynik lokalny to 1117320768 bajtów i SHA-256
 `cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046`.
 Goedel pozostaje na etapie zweryfikowanych metadanych. Próba inferencji
 pozostaje otwarta, podobnie jak niezależny odbiór zaufanej usługi z
-[kontraktu runtime](LEAN_LOCAL_RUNTIME_CONTRACT.md). Najbliższy krok
-przygotowawczy to odtworzenie roboczego pakietu czterech tez LST.
+[kontraktu runtime](LEAN_LOCAL_RUNTIME_CONTRACT.md).
+
+[CI Atlasu #49151193022](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49151193022)
+na `9baa4b481b96961ab1105c671f9e42730b4945e6` powtórzyło dokładnie
+te same 36 niepowodzeń testów na Linuksie i Windows co przebieg bazowy.
+Test czytnika przekroczył limit 15 s przy próbie odczytu tytułu wykresu
+`at_05_homology.html` w uproszczonym widoku. Przyczyna tego przekroczenia
+pozostaje do ustalenia.
+
+Odtworzono pakiet dokładnych fragmentów czterech twierdzeń na
+`9baa4b481b96961ab1105c671f9e42730b4945e6`. Istniejący parser utworzył
+tymczasowy indeks LST-01 i LST-02. Odczyt porównał zawartość obu rozdziałów
+z indeksem, zweryfikował bloby i użył `lean_transcription.prepare`
+w Pythonie 3.14.8 z FastAPI 0.168.0.
+
+| Rozdział | Blob Git | Etykieta i zakres wierszy |
+|---|---|---|
+| LST-01 | `9a8da2e9e28037c860e549f004823728b9144568` | `thm:de-morgan-logic`, 467–473 |
+| LST-02 | `6a55f9ca1931744afceba197a0225dd74bc3fdf0` | `thm:negation-quantifiers`, 294–307 |
+| LST-02 | `6a55f9ca1931744afceba197a0225dd74bc3fdf0` | `thm:same-quantifier-order`, 381–395 |
+| LST-02 | `6a55f9ca1931744afceba197a0225dd74bc3fdf0` | `thm:swap-mixed`, 412–422 |
+
+Ponowny odczyt pliku `atlas-free-formalizer-pilot-20261213-scoped.json`
+w `$env:TEMP\atlas-lean-pilot-weights` potwierdził cztery wpisy, 7147 bajtów
+i SHA-256 `1b9571710c86e53b309f534abd12fdd1119c7f848510f9f8dd5d3b7a8897ace1`.
+Pakiet ma status `prepared_only`, `model_called=false`. Po odbiorze nadzorcy
+następna próba to lokalne żądanie tekstowe i sprawdzenie tych czterech tez.
 
 ## Lean L1.4 — raporty rozdziałowe dla 30 mapowań, 13.12.2026
 
