@@ -1,0 +1,48 @@
+name: AZ1-30 standalone draft PDF preview
+on:
+  push:
+    branches: [az1-30-pdf-preview-2026-12-13]
+    paths:
+      - '.github/workflows/az1-30-pdf-preview.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended texlive-lang-polish texlive-science lmodern poppler-utils
+      - name: Compile only draft AZ1-30
+        run: |
+          set -euo pipefail
+          mkdir -p preview
+          python3 - <<'PY'
+          from pathlib import Path
+          preamble = Path("books/pl/complex_analysis_i.tex").read_text().split(r"\begin{document}", 1)[0]
+          draft = Path("drafts/pl/complex_analysis_i/30-odwzorowania-wlasciwe-i-wielospojnosc.tex").read_text()
+          Path("preview/AZ1-30-szkic.tex").write_text(preamble + r"""
+          \begin{document}
+          \setcounter{chapter}{29}
+          \fancyhead[R]{\small AZ1-30 -- szkic}
+          """ + draft + r"""
+          \end{document}
+          """)
+          PY
+          cd preview
+          for pass in 1 2; do
+            pdflatex -halt-on-error -file-line-error -interaction=nonstopmode AZ1-30-szkic.tex > "pass-$pass.txt"
+          done
+          if grep -Ei 'undefined references|reference .* undefined|multiply defined|undefined control sequence' AZ1-30-szkic.log; then exit 1; fi
+          pdfinfo AZ1-30-szkic.pdf
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AZ1-30-szkic-PDF
+          path: |
+            preview/AZ1-30-szkic.pdf
+            preview/AZ1-30-szkic.log
+            preview/pass-*.txt
+          if-no-files-found: error
