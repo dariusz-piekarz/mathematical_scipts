@@ -128,6 +128,15 @@ systemd zebrał jednostkę. Pomiary 138,33 s i 139,87 s obejmują jeden odczyt
 całego magazynu przez `/mnt/c` z kontrolami izolacji. Próby zakończyły się
 przed uruchomieniem Ollama i bez inferencji.
 
+Przygotowano również próbę kopii na dysku Linuksa. Sterownik
+`qwen-native-combined-driver.py` z tego samego katalogu kopiuje sześć
+plików z kontrolą SHA-256 jako użytkownik `dariusz` do
+`/home/dariusz/.cache/atlas-lean-pilot/qwen-ollama-pilot-store`. W przejściowej
+jednostce sprawdza następnie trzy odczyty pod wspólnym limitem 180 s.
+Polecenie powyżej można powtórzyć, podmieniając nazwę sterownika.
+Skrypt uruchomiono, ale limit czasu startu maszyny WSL zatrzymał go
+przed wykonaniem kopiowania. Pomiar tej kopii pozostaje otwarty.
+
 ## LA-01 — wybór bazy Hamela ze zbioru rozpinającego
 
 W WSL Ubuntu 24.04 z katalogu `application` uruchomiono:

@@ -1,5 +1,39 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.5.8 — zgodność procesu roboczego Ollama z nadzorcą, 13.12.2026
+
+W wydaniu Ollama `v0.40.18` ładowanie GGUF kieruje do
+`NewLlamaServerRunner`, który uruchamia osobny proces wykonawczy.
+`lean_local_launcher.run_prepared` przyjmuje dziś tylko proces główny.
+`lean_local_inference_observer` oczekuje pełnego, przypiętego zestawu PID
+przed komunikacją i po niej. Wykrycie dodatkowego PID po wymianie HTTP
+powoduje `worker_inventory_mismatch` i wycofanie odpowiedzi. Samo
+uruchomienie lokalnego endpointu nie rozwiązuje tej niezgodności.
+[Wybór procesu wykonawczego w Ollama](https://github.com/ollama/ollama/blob/v0.40.18/llm/server.go#L959-L962)
+[Uruchomienie procesu wykonawczego w Ollama](https://github.com/ollama/ollama/blob/v0.40.18/llm/llama_server.go#L2959-L2980)
+
+Dowód techniczny na `f8d5479f` obejmuje odrzucenie pól sterujących procesem
+w opisie startu, odrzucenie tekstu po zmianie składu grupy oraz dodatnią
+obserwację wcześniej przypiętego procesu roboczego. Porównano końcowe
+bloby launchera `7974ac01a5279a098e0b521a13ae9825ad208039`, obserwatora
+`d452a5019f20b8f242f391568c7ec4f24ec9cffa` i ich testów odpowiednio
+`f0e03b0497e37b7a78f220c700c968091b0b97b9` i
+`ead549294b472d6515d0591e54c08118992a0788`.
+[Log testów Linux #150106185256](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/48820067824/job/150106185256)
+
+Techniczny punkt do rozwiązania przed inferencją to uzgodnienie startu
+zaufanego procesu roboczego przed właściwym żądaniem i sprawdzenie jego
+binarki, bibliotek, grupy i tożsamości przed i po wymianie HTTP.
+Pierwszy test takiej sekwencji może użyć syntetycznego procesu bez modelu.
+Odbiór granicy zaufania oraz rzeczywista próba inferencji pozostają otwarte.
+
+Pomiar trzech odczytów z kopii w systemie plików Linuksa pozostaje
+otwarty. Zapisano lokalne skrypty kopiowania z kontrolą SHA-256 i pomiaru
+pod wspólnym limitem 180 s. Osobne wywołanie kopiowania i ponowienie
+kopiowania z pomiarem w jednym uruchomieniu zakończyły się przed startem
+Pythona błędem `Wsl/Service/CreateInstance/CreateVm/ERROR_TIMEOUT`.
+Wyniki około 139 s dotyczą odczytów przez `/mnt/c` opisanych poniżej.
+
 ## Lean L1.5.8 — próba izolacji z magazynem Qwen, 13.12.2026
 
 Na bazie `556cd219d8a97e28bf730e6036f72adc7e1e23f3` sprawdzono w WSL
