@@ -1,5 +1,189 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — istnienie bazy Hamela, 13.12.2026
+
+Na bazie `35e42f5b9` przygotowano `LA01_HamelBasisExistence.lean` (blob
+`2c8c7b83c71cc561e5716eb0da2cd0947fc7f06f`) i wpis manifestu (blob
+`afb9e60a292a6585f746d481e13e8d731c3e3902`) dla
+`thm:lin-istnienie-bazy-zorn` z LA-01 (wiersz 1403, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`). R3 w odczycie własnym
+zgodne. Rozszerzenie zachowuje cały zbiór niezależny, a zastosowanie
+do zbioru pustego daje istnienie bazy także w przestrzeni zerowej.
+W Mathlib dowód klasyczny korzysta z lematu Zorna. S3 w odczycie
+własnym zgodne. `S : Set V` jest niezależny nad `K`, a baza ma typ
+`Module.Basis I K V`. Jej wektory tworzą `Set.range basis`.
+Stan `needs_review`.
+Sprawdzono odsyłacz do `LST-26::thm:choice-zorn` w skrypcie
+(blob źródła `a67f45006dcf0a40cdb5d8b7b6f7b7d2947fa4d2`).
+Test manifestu przeszedł 19/19, a parser Atlasu dopasował wszystkie
+29 etykiet. Stan `testing` do rzeczywistej kompilacji Lean w CI.
+Kolejny fragment obejmuje `thm:lin-baza-z-generatorow-zorn`.
+
+## Lean L1.3 — pakiet recenzji 28 mapowań, 13.12.2026
+
+Kandydat `2eda97a9271134aa728450a30fe94cbfdff15404` zawiera 28 mapowań.
+Porównania wejść na kolejnych kandydatach potwierdziły zgodność
+wcześniejszych wpisów, deklaracji Lean, trzech źródeł TeX, przypiętych
+wersji narzędzi i workflow audytu Lean. Pięć wpisów ma wcześniejsze
+`approved`, 23 ma `needs_review` (4 w LST-02 i 19 w LA-01).
+Do [pakietu 26 mapowań](#lean-l13--uzupełnienie-pakietu-recenzji-do-26-mapowań-13122026)
+dochodzą dwa wyniki z LA-01.
+
+| Etykieta i wiersz | Plik Lean i blob Git | Zakres recenzji |
+|---|---|---|
+| `thm:lin-skonczona-wymiarowosc`, 1078 | `LA01_FiniteDimensional.lean`, `ce532d25adae49bb345d46fca5307a1ca0f0df91` | Trzy równoważne warunki, wspólne ograniczenie liczności rodziny niezależnej oraz rodzina pusta. |
+| `cor:lin-baza-kryteria`, 1045 | `LA01_FiniteBasisCriteria.lean`, `2241971de827010d00685fb7f138f88f0daa290e` | Dwa ograniczenia liczności oraz dwa wystarczające warunki bycia bazą przy liczności równej wymiarowi, także dla wymiaru zero. |
+
+Źródło LA-01 ma blob `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`,
+a manifest `e23a65be3c24011263b8dd553ff5721cc953d139`. Produkcyjny parser
+potwierdził 28 powiązań oraz skróty pięciu zatwierdzonych źródeł.
+Testy manifestu przeszły 19/19.
+[Audyt #49119185595](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49119185595)
+zaliczył kompilację i aksjomaty twierdzenia o skończonej wymiarowości.
+[Audyt #49120534071](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49120534071)
+na `e158e86f9` wykrył brak jawnego przeniesienia równości `span = ⊤`
+na wymiary w dowodzie drugiego kryterium bazy. Poprawiona deklaracja
+używa tej równości przez `congrArg` i `finrank_top`.
+[Audyt #49121774334](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49121774334)
+na `2eda97a92` zaliczył kompilację całego rejestru, kontrolę
+aksjomatów i rzeczywistą introspekcję Lean. Dla poprawionej deklaracji
+wypisał `propext`, `Classical.choice` i `Quot.sound`. Test manifestu
+po korekcie przeszedł 19/19.
+[Testy aplikacji w Linuksie #151104593778](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49121774454/job/151104593778)
+wykonały 1535 testów (14 pominięć) i odtworzyły te same 24 niepowodzenia
+co kandydat z 27 mapowaniami.
+[Testy aplikacji w Windows #151104593902](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49121774454/job/151104593902)
+wykonały 1535 testów (138 pominięć) i odtworzyły listę 24 niepowodzeń
+z pierwszego kandydata z 28 mapowaniami.
+
+## Lean L1.3 — kryteria bycia bazą, 13.12.2026
+
+Na bazie `0a6d52260` przygotowano `LA01_FiniteBasisCriteria.lean` (blob
+`49578a1ef28ff4648f7a777e7bd1072906197d3b`) i wpis manifestu (blob
+`e23a65be3c24011263b8dd553ff5721cc953d139`)
+dla `cor:lin-baza-kryteria` z LA-01 (wiersz 1045, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`). R3 w odczycie własnym
+zgodne. Założenie skończonego wymiaru `n` pozwala sformułować
+oba ograniczenia liczności. Przy `n` wektorach każdy z warunków
+liniowej niezależności lub rozpinania wystarcza do otrzymania bazy.
+Wybrano lematy obejmujące wymiar zero. S3 w odczycie własnym zgodne.
+`I ↪ Fin n` ogranicza liczność dowolnej rodziny niezależnej, `Fin m`
+określa indeksy rodziny rozpinającej, a `Fin n` określa indeksy
+rodziny poddanej kryterium bazy. Stan `needs_review`.
+Kontrola manifestu przeszła 19/19, a parser Atlasu dopasował wszystkie
+28 etykiet. Lokalna kompilacja przekroczyła limit 540 s. Na podstawie
+logu pierwszego zdalnego audytu poprawiono przejście od wymiaru
+rozpiętości generatorów do wymiaru całej przestrzeni. Stan `testing`
+do zdalnej kompilacji poprawionego dowodu.
+
+## Lean L1.3 — kryteria skończonej wymiarowości, 13.12.2026
+
+Na bazie `84d75ad07` przygotowano `LA01_FiniteDimensional.lean` (blob
+`ce532d25adae49bb345d46fca5307a1ca0f0df91`) i wpis manifestu (blob
+`54c92ecc1619b875a38fd4bd329acfddb28e5f86`) dla
+`thm:lin-skonczona-wymiarowosc` z LA-01 (wiersz 1078, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`). R3 w odczycie własnym
+zgodne. Trzy warunki obejmują skończoną bazę, skończoną rodzinę
+rozpinającą i jedno ograniczenie liczności wszystkich rodzin
+liniowo niezależnych. Uwzględniono przestrzeń zerową i puste rodziny.
+S3 w odczycie własnym zgodne. Wszystkie rodziny mają wartości w tym
+samym `V` nad `K`. `Fin n` określa skończony typ indeksów, a `I ↪ Fin n`
+wyraża ograniczenie liczności dowolnego typu indeksów `I`.
+`ULift` przenosi indeksy istniejącej bazy do uniwersum kwantyfikowanych
+typów `I`.
+Stan `needs_review`.
+Kontrola manifestu przeszła 19/19, a parser Atlasu dopasował wszystkie
+27 etykiet. Próby WSL przez `lake env lean` i bezpośrednio w Lean
+przekroczyły limit 540 s. [Zdalny audyt #49119185595](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49119185595)
+na `0a6d52260` zaliczył kompilację całego rejestru, kontrolę aksjomatów
+i rzeczywistą introspekcję Lean. Dla tej deklaracji wypisał
+`propext`, `Classical.choice` i `Quot.sound`.
+[Testy aplikacji w Linuksie](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49119182792/job/151096405721)
+odtworzyły te same 24 niepowodzenia co kandydat z 26 mapowaniami.
+Kolejny fragment obejmuje `cor:lin-baza-kryteria` z LA-01.
+
+## Lean L1.3 — uzupełnienie pakietu recenzji do 26 mapowań, 13.12.2026
+
+Kandydat `af6f548b68bafcca4621c3b9f2281ddb4f87392e` zawiera 26 mapowań.
+Porównanie z `bd070d4beb631c456789071687e8ea7ea9b23e23` potwierdziło
+zgodność wszystkich 25 wcześniejszych wpisów, ich deklaracji, trzech
+źródeł TeX, przypiętych wersji Lean i Mathlib oraz workflow audytu Lean.
+Pięć wpisów ma wcześniejsze `approved`, 21 ma `needs_review`
+(4 w LST-02 i 17 w LA-01).
+
+Do [pakietu 25 mapowań](#lean-l13--pakiet-recenzji-25-mapowań-13122026)
+dochodzi `thm:lin-wymiar-podprzestrzeni` (wiersz 1134 LA-01).
+Deklaracja `la01_subspace_dimension` jest w pliku
+`LA01_SubspaceDimension.lean` (blob `1c576eaac204c25e77049aaa76830e452ef5e578`).
+Manifest ma blob `2634af3ec6d4aac4ff7428f2eff91d9e3539b861`,
+a źródło LA-01 `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`.
+Recenzja obejmuje trzy wnioski o podprzestrzeni, w tym oba kierunki
+równoważności przy równości wymiarów i przypadek przestrzeni zerowej.
+Wersja lokalna przeszła kompilację i 19/19 testów manifestu.
+Parser Atlasu dopasował wszystkie 26 etykiet i sprawdził pięć
+skrótów zatwierdzonych źródeł.
+[Zdalny audyt Lean #49114939505](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49114939505)
+przeszedł na kandydacie. Zaliczył kompilację całego rejestru, kontrolę
+aksjomatów i rzeczywistą introspekcję Lean. Dla twierdzenia o podprzestrzeni
+wypisał `propext`, `Classical.choice` i `Quot.sound`.
+[Testy aplikacji na Linuksie #151083026168](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49114939507/job/151083026168)
+wykonały 1535 testów (14 pominięć). Lista 24 niepowodzeń pokrywa się
+z listą kandydata z 25 mapowaniami.
+[Testy aplikacji na Windows #151083026202](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49114939507/job/151083026202)
+wykonały 1535 testów (138 pominięć) i odtworzyły te same 24 niepowodzenia
+na tej platformie.
+
+## Lean L1.3 — wymiar podprzestrzeni, 13.12.2026
+
+Na bazie `bccdf52de` przygotowano `LA01_SubspaceDimension.lean` (blob
+`1c576eaac204c25e77049aaa76830e452ef5e578`) i wpis manifestu (blob
+`2634af3ec6d4aac4ff7428f2eff91d9e3539b861`)
+dla `thm:lin-wymiar-podprzestrzeni` z LA-01 (wiersz 1134, blob TeX
+`c23cdc57f12d5737669fab1ef4cbd558e4bd9424`). R3 w odczycie własnym
+zgodne. `V` ma skończony wymiar, a twierdzenie obejmuje skończoność
+wymiaru `W`, nierówność oraz oba kierunki warunku równości wymiarów.
+Twierdzenie stosuje się także do `W = ⊥` i przestrzeni zerowej. S3 w odczycie własnym
+zgodne. Podprzestrzeń ma typ `Submodule K V`, z działaniami odziedziczonymi
+z `V`. `finrank K W` i `finrank K V` oznaczają wymiary nad tym samym
+ciałem `K`, a `W = ⊤` wyraża równość z całą przestrzenią.
+Stan `needs_review`.
+Lean 4.26.0 z Mathlib `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`
+skompilował deklarację w WSL. Wydruk aksjomatów obejmuje
+`propext`, `Classical.choice` i `Quot.sound`. Test manifestu przeszedł
+19/19. Parser dopasował wszystkie 26 etykiet w trzech rozdziałach.
+Stan `testing` do zdalnego audytu. Po audycie dołączyć sprawdzone
+wejścia do pakietu niezależnej recenzji.
+
+## Lean L1.3 — pakiet recenzji 25 mapowań, 13.12.2026
+
+Kandydat `bd070d4beb631c456789071687e8ea7ea9b23e23` zawiera 25 mapowań.
+Porównanie z `6f6a13c7b601b2116c5ae0bab19f79d981fe1451` potwierdziło
+zgodność 23 wcześniejszych wpisów, ich deklaracji, kanonicznych źródeł
+TeX, przypiętych wersji Lean i Mathlib oraz workflow audytu.
+Pięć wpisów zachowuje `approved`, 20 ma `needs_review`
+(4 w LST-02 i 16 w LA-01). Do [poprzednich 18 pozycji](#lean-l13--pakiet-recenzji-23-mapowań-13122026)
+dochodzą dwa twierdzenia LA-01 z `LA01_ExtendBasis.lean`, blob
+`10860f5a6da8f8f4586caa462592afdc3f74679f`.
+
+| Etykieta i wiersz | Deklaracja Lean | Zakres recenzji |
+|---|---|---|
+| `thm:lin-uzupelnianie-skonczone`, 1011 | `la01_extend_independent_from_generators` | Zachowanie całej rodziny niezależnej, dobór dodatkowych pozycji wyłącznie z generatorów oraz otrzymanie bazy. |
+| `thm:lin-steinitz`, 933 | `la01_steinitz_exchange` | Ograniczenie `r ≤ m` i różne pozycje wymiany, wartości funkcji po wymianie oraz rozpinanie przez rodzinę wynikową. |
+
+Źródło LA-01 ma blob `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`,
+a manifest `94ee78f3c53ffb6ec3e37b3449b8979571a85a64`. Produkcyjny
+parser Atlasu zweryfikował wszystkie 25 powiązań i skróty TeX pięciu
+zatwierdzonych wpisów. Kontrola manifestu przeszła 19/19. Oba nowe
+dowody skompilowano lokalnie. Zaraportowane aksjomaty to
+`propext`, `Classical.choice` i `Quot.sound`.
+[Zdalny audyt Lean #49101172785](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49101172785)
+przeszedł na kandydacie. Obie nowe deklaracje mają w logu ten sam zestaw
+aksjomatów co lokalnie. Audyt zaliczył kompilację całego rejestru,
+kontrolę aksjomatów i rzeczywistą introspekcję Lean.
+[Testy aplikacji na Linuksie #151039513146](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49101172775/job/151039513146)
+wykonały 1535 testów (14 pominięć). Lista 24 niepowodzeń ma te same
+identyfikatory co lista z [przebiegu uzupełniania bazy #151032350956](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49098911610/job/151032350956).
+
 ## Lean L1.3 — wymiana Steinitza, 13.12.2026
 
 Na bazie `01d80440b` dodano `la01_steinitz_exchange` do

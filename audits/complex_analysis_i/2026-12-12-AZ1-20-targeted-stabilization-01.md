@@ -1,0 +1,18 @@
+# AZ1-20 — punktowe domknięcie pierwszej stabilizacji
+
+12.12.2026. Wejście c31c6fc2823c91918c81afdd71b80b510d285e1b, źródło drafts/pl/complex_analysis_i/20-problem-dirichleta-na-dysku-i-polplaszczyznie.tex, blob f6d5020713482d22259fcfd315407d11f3017ddf bez zmian, 1283 wiersze. Odrębny odczyt czterech poprawionych dowodów, zmienionego kontekstu i rzeczywistych styków z definicją Q oraz granicą brzegową. Nie jest to druga pełna stabilizacja. Poprzedni raport 2026-12-12-AZ1-20-stabilization-01.md pozostaje dowodem odczytu pozostałych jednostek.
+
+| Zakres aktualnego źródła | R3 | S3 | Kontrola |
+|---|---|---|---|
+| 567–631, rozwinięcie Fouriera | PASS | PASS | Izomorfizm R/(2πZ) → T przenosi znormalizowane miary i klasy a.e.; f należy do L¹, reprezentanci nie wpływają na splot ani współczynniki. Znak w splocie i eksponentach zgodny z HA-03, ogony geometryczne jednostajne dla q<1, r=0 osobno. |
+| 636–650, kontekst półpłaszczyzny | PASS | PASS | x,y rzeczywiste, y>0, domknięcie w C, λ₁ i utożsamienie a.e.; norma jest osiąganym istotnym ograniczeniem przez przeliczalną sumę wyjątków. Brak wymogu L¹ na całej R. |
+| 652–682, styk z definicją Q | PASS | PASS | Q dodatnie, przesunięcie parzystego jądra HA-20 z d=1, masa 1; iloczyn z dowolnym reprezentantem jest całkowalny, operator niezależny od reprezentanta. |
+| 684–792, Cayley | PASS | PASS | t=-cot(θ/2) jest rosnącą bijekcją C¹ o dodatniej pochodnej (1+t²)/2; odwrotność C¹. ME-13 stosuje się do funkcji kątowej całkowalnej na (0,2π); gęstość dθ/(2π)=dt/[π(1+t²)]. Lokalne zachowanie zbiorów zerowych w obu kierunkach daje mierzalność i jednoznaczność h; punkt 1 zerowy. Rachunek P(C(z),C(t))=y(1+t²)/|t-z|² daje Q po zmianie miary. |
+| 794–851, styk z granicą półpłaszczyznową | PASS | PASS | Warunek a.e. niezależny od reprezentanta; dodatniość, masa 1, |g-L|≤||g||∞+|L| a.e. i ogon 4y/(πδ) zapewniają granicę przy dowolnym podejściu, także przy M=0. |
+| 941–1007, lokalne granice | PASS | PASS | Ciągłość granicy i własność średniej na wszystkich kołach wewnętrznych; K niepusty zwarty, odległość przed użyciem, K₂s zwarty w U również gdy U=C. Oszacowanie pochodnych PDE-14 z d=2, promieniami 2s i s daje (2m₀/s)^m₀; rząd zero i U puste rozliczone. |
+| 1009–1113, względna zwartość | PASS | PASS | Tytuł nie przypisuje granicy do A; K_s i K₂s, oszacowanie normy gradientu 2M/s, odcinek w K_s, M=0, punktowa zwartość wartości w R i Ascoli. Indeks j całkowity dodatni, wyczerpanie także dla U=C i pustych K_j. Z I_{j+1}⊆I_j wynika ścisły wzrost n_j oraz zgodność ogonów i granic; poprzednie twierdzenie zapewnia harmoniczność i pochodne. |
+
+Brak nowych defektów i koniecznych zmian. Cztery dowody czyste; porównanie bajtowe 15 środowisk proof z blobem 96c1c73161ce2a5ceb757f38deafb3057966bebe potwierdza 11 identycznych (1–6,9,10,13–15) i cztery zmienione (7,8,11,12). Ich wcześniejsze odczyty zachowano, nie ponawiano jedenastu dowodów. Pierwsza stabilizacja całego zakresu 15/15 po złożeniu obu raportów.
+
+## Zależności i technika
+10/10 bezpośrednich blobów identycznych z raportem pierwszego odczytu, w tym ME-13 29a2ddd208d01b7a28d6fb8083b9cc0426d092c4; 23/23 różnych celów kwalifikowanych, 28 wystąpień, brak jawnych odsyłaczy zwrotnych AZ1-20 w tych dziesięciu plikach. Ponadto 7/7 zewnętrznych blobów (PDE-03/14, HA-03/20, ME-08/13, AM2-19) zgodnych z ITER6 79ea93d79ac4ffe6577a1f44cc522be4dc73f31d. Statyka 24 unikatowe etykiety, 16/16 lokalnych wystąpień z celem, zbilansowane środowiska. Nie wykonano CLI, produkcyjnego resolvera, pełnego skanu archiwów ani CI/PDF. Nie zmieniano źródła, aktywnego katalogu ani formalnych rejestrów. Następnie drugi odrębny pełny odczyt wszystkich pięciu sekcji (15 dowodów i tekst ciągły).

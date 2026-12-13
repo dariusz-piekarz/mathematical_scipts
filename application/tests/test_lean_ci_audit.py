@@ -154,6 +154,10 @@ class LeanSourcePinTests(unittest.TestCase):
                 "la01-hamel-basis-coordinates": "thm:lin-wspolrzedne-hamela",
                 "la01-extend-basis-from-generators": "thm:lin-uzupelnianie-skonczone",
                 "la01-steinitz-exchange": "thm:lin-steinitz",
+                "la01-subspace-dimension": "thm:lin-wymiar-podprzestrzeni",
+                "la01-finite-dimensional-characterizations": "thm:lin-skonczona-wymiarowosc",
+                "la01-finite-basis-criteria": "cor:lin-baza-kryteria",
+                "la01-hamel-basis-exists-and-extends": "thm:lin-istnienie-bazy-zorn",
             },
         )
         canonical = "chapters/pl/linear_algebra/01-przestrzenie-wektorowe.tex"

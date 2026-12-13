@@ -1,0 +1,22 @@
+# AZ1-27 — druga stabilizacja, partia 2/3
+
+11.12.2026. Wejście b84b19deeba31f27baffc8d204f887f054f4312f, źródło 36f80c73dc9607692892084528bd825f78ac022e. Sekcja 4, w. 587–935 (349 wierszy), dwa dowody. Odczyt standardów, planu, inwentarza i lokalnego kandydata na aktualnym wejściu. Niezależny odczyt, nie przeniesienie statusu z pierwszej rundy.
+
+| Jednostka | R3 | S3/DG-01 |
+|---|---|---|
+| 590–622 kontekst | PASS: U obszar w C, sfera z punktem dodatkowym, H(U)=M(U) plus stała nieskończoność zgodnie z AZ1-15; topologia podprzestrzeni, bez struktury wektorowej | PASS: typy i konwencja połowy cięciwy |
+| 624–656 definicja | PASS: zbieżność określona także dla nieciągłych odwzorowań; interpretacja topologiczna wyłącznie w C(U,sfera); normalność wymaga granicy w H(U) | PASS: wszystkie kwantyfikatory, pusty K, dopuszczona stała nieskończoność |
+| 658–692 ciągłość granicy | PASS: na domkniętym kole wspólny indeks N, ciągłość f_N w a, delta<r, trzy błędy <epsilon/3; bez założenia ciągłości f | PASS: argument nie używa kołowo Weierstrassa |
+| 694–743 wybór współrzędnej | PASS: I holomorficzna w mapach i izometryczna, T(f(a)) skończona, c>0 z ciągłości odległości od nieskończoności; wspólne ograniczenie R=2/c z nierówności d>=c/2; porównanie metryk z AZ1-01 | PASS: wybór jednego T dla całego ogona i wszystkich z w K, jawne progi |
+| 744–773 granica holomorficzna | PASS: T identyczność oznacza omijanie nieskończoności, T=I oznacza omijanie 0; reprezentacje w dopuszczalnych mapach, dziedzina w V_0; Weierstrass na D(a,r), bo zbieżność jednostajna na K obejmuje wszystkie zwarte podzbiory koła; granica ciągła, lokalnie holomorficzna do sfery, alternatywa z definicji M(U) | PASS: zgodność dziedzin map, brak działań arytmetycznych na nieskończoności |
+| 775–821 normalność i względna zwartość | PASS: D_s jest specjalizacją GT-18 z d<=1; wyczerpanie GT-14; dowód sekcji 1 obejmuje dowolną metrykę, nie wymaga zupełności otoczenia ani struktury liniowej; domknięcie w H(U) | PASS: argument o przybliżaniu 1/n, pusty przypadek |
+| 823–846 normalność ⇒ równociągłość | PASS: negacja warunku w jednym a, z_n→a, zwarty K zawiera ogon, dwa błędy kontrolowane jednostajnie, środkowy przez ciągłość granicy | PASS: rosnący podciąg i sprzeczność |
+| 848–864 równociągłość na K | PASS: skończone pokrycie kulami połowy promienia; delta dodatnia; oba punkty w promieniu r_ai; suma dwóch błędów <epsilon | PASS: wspólne delta niezależne od funkcji |
+| 866–904 zastosowanie Ascoliego | PASS: K niepusty zwarty metryczny, R³ przestrzeń Banacha, rodzina w C(K,R³) jednakowo jednostajnie ciągła (czynnik 2), wartości względnie zwarte w domkniętej zwartej sferze; zwarte domknięcie daje podciąg przez wcześniej udokumentowaną zwartość ciągową; granica punktowa pozostaje w S², S^{-1} ciągła, współczynnik 1/2 w supremum | PASS: nie stosujemy wersji liniowej bezpośrednio do nieliniowego celu, nie potrzeba nowego dowodu Ascoliego |
+| 906–935 przekątna | PASS: zagnieżdżone indeksy i rosnąca przekątna jak w Montelu, pusty K_m, zgodność granic na wspólnych zbiorach; każdy zwarty zawiera się w pewnym K_m, twierdzenie o granicy zapewnia H(U) | PASS: brak ukrytego założenia ciągłości sklejonej granicy |
+
+Bez nowych defektów R3/S3, bez zmian źródła. Potwierdzono 14/14 różnych celów kwalifikowanych (15 wystąpień) w sześciu rozdziałach, z odczytem deklaracji: AZ1-01 99a844b81bb8d224104e155350ca3988dcb67e85 (cztery), AZ1-15 3069de24d94968db4b7f016c192c1badbea7f516 (cztery), AZ1-11 d65646d3192f9a5a5396e7f7d8767c84af357ffe (jedna), GT-18 763d3fc7d3cd54aebbed88657e7de20f9310ee48 (trzy), GT-14 fc84b40531bbf07ba5348f90323e168edf2abae1 (jedna), AM2-19 bce44feeb5fff3640a7fc6fd72257a80d284d540 (jedna). Nie powtarzano sekcji 1–3. Globalny właściciel pełnej równoważności zwartości i zwartości ciągowej pozostaje do uzgodnienia z GT.
+
+Całość 1615 wierszy, 25 unikatowych etykiet, 27/27 celów lokalnych, 46 kwalifikowanych wystąpień (28 celów); zbalansowane środowiska. Druga stabilizacja 2/3 partii, 8/14 dowodów, 935/1615 wierszy. Pełne rundy 1/2. Bez aktywacji, wykonawczego resolvera, CI/PDF, nowych przykładów, formalnych awansów, pełnego skanu archiwów i zmian ITER6.
+
+Następnie druga stabilizacja sekcji 5–6, sześć dowodów, domknięcie rundy 2/2.

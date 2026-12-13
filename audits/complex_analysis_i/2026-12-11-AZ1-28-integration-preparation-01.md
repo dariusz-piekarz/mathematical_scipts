@@ -1,0 +1,16 @@
+# AZ1-28 — kontrola przedintegracyjna
+
+11.12.2026. Wejście 04ef257887503b9d96987b4f7f31614605e2c31b, źródło 1516b28da26c519094a64e96ef1130849c5ddafc, 1008 wierszy, 5 sekcji, 10 dowodów, lokalny odbiór 2+1 zakończony. Nie ponawiano odebranych dowodów.
+
+## Właściciele i archiwa
+Przeskanowano treści 21 aktywnych rozdziałów AZ I pod kątem AZ1-28, nazw twierdzeń Riemanna o odwzorowaniu, Blocha i Landaua oraz prefiksów etykiet riemann/bloch/landau. Trafienia: AZ1-07 w. 2030 zapowiedź późniejszego dowodu; AZ1-15/25/27 etykieta riemann-sphere-charts dotyczy sfery, nie nowej teorii. Nie znaleziono kolizji ani pełnego wcześniejszego dowodu w tym zakresie. Odczytano dodatkowo docs/pl/complex_analysis_materials/zespolone-funkcje-elementarne.tex i ALG-09; brak trafień tych terminów/etykiet. Skan nazw pozostałych źródeł nie wskazał samodzielnego rozdziału Riemanna/Blocha/Landaua. Nie deklaruje się pełnego semantycznego skanu archiwów ani globalnych importerów (ograniczenie konektora, brak checkoutu). Właściciele wcześniejszych narzędzi AZ1-01/07/08/10/11/17/25/26/27 i AM1-30 pozostają bez zmian. AZ1-28 właściciel lokalny twierdzenia Riemanna, odwrotnej implikacji jednospójności, Blocha, Landaua i ich promieni/stałych. Nie zmieniano AZ1-07, aby nie tworzyć cyklu ani nie naruszać odbioru.
+
+## Zależności
+10/10 blobów bezpośrednich na gałęzi AZ I zgodnych z odbiorem sceptycznym. Aktualny ITER6 7830833dc6efd6689cb7c19372e00f47a489762e; AM1-30 różni się 7e8832a7597bcdcaaddbc15163292db7c4708b11 → 18657333469cfc952e6b459c653db0bad836dc40. Odczytano na obu blobach tezę i dowód ma1:thm:newton-leibniz. Aktualne jawne typy f,G:[a,b]→R i całkowalność Riemanna nie zmieniają stosowalności w AZ1-28: obie składowe h∘gamma mają ciągłe pochodne na [0,1]. Bez zmian źródła, bez resetu stabilizacji.
+
+## E3 i przygotowanie aktywacji
+0 formalnych przykładów i 0 odrębnych grup przykładowych; identyczność w oszacowaniu i przypadek C są fragmentami dowodów. Formalne E3/DG-01/DK-01 otwarte. 19 etykiet, 11 lokalnych i 22 kwalifikowane wystąpienia (16 celów) — dowody statyczne na identycznym blobie.
+Książka, katalog, kandydat i cztery lokalne listy rejestrów mają zgodne 21 rozdziałów i kolejność. Cztery rzeczywiste rejestry centralne na gałęzi AZ I nie mają wpisu complex_analysis_i. Przy aktywacji dopisać do lokalnych list pozycję 22 z M linked, E unknown/E0, detail in_progress i unverified_at_snapshot; zachować formalne statusy. Generator tools/generate_measure_manifests.py nie obsługuje AZ I; manifest nie istnieje, centralna polityka pozostaje otwarta. 
+Przygotowano docs/pl/complex_analysis_materials/az1-integration/test_complex_analysis_i_ch28.py.in: 21 poprzedników, pozycja 22, AZ1-28, 19 etykiet, 11 lokalnych i 22 kwalifikowanych wystąpień (16 celów), AM1-30 jako jedyna zewnętrzna zależność bezpośrednia. Test nieuruchomiony. Wpis pending_az1_28_activation bez zmiany aktywnego katalogu. Workflow ma 21 testów, sprawdzić wszystkie pod kątem długości/prefiksów przed aktywacją, następnie dopisać filtr i krok AZ1-28, kontrolę AUX az1:ch:riemann-mapping = 22 oraz nazwę artefaktu. Bez zmian TeX, książki, aktywnych list, workflow, ITER6; bez produkcyjnego resolvera i CI/PDF.
+
+Następnie kontrola 21 testów, atomowa aktywacja na gałęzi kandydata i CI/PDF.

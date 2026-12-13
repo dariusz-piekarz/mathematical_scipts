@@ -28,7 +28,7 @@ class Chapter14Audit(unittest.TestCase):
 
     def test_environment_balancing(self):
         counts = {
-            "proof": 18, "twierdzenie": 9, "stwierdzenie": 8,
+            "proof": 24, "twierdzenie": 11, "stwierdzenie": 9,
             "lemat": 1, "definicja": 8, "przyklad": 11, "uwaga": 4,
             "tikzpicture": 1,
         }
@@ -45,13 +45,20 @@ class Chapter14Audit(unittest.TestCase):
             for item in re.findall(r"\\label\{([^}]+)\}", text)
         ]
         self.assertEqual(len(labels), len(set(labels)))
-        # Four accepted AM2 units retain both their source and RTPC labels.
-        self.assertEqual(len(re.findall(r"\\label\{([^}]+)\}", self.source)), 44)
+        # Accepted AM2 units retain both their source and RTPC labels.
+        self.assertEqual(len(re.findall(r"\\label\{([^}]+)\}", self.source)), 57)
         for source_label, historical_label in (
             ("ma2:def:frechet", "def:frechet14"),
             ("ma2:thm:frechet-gateaux", "thm:frechet-implies-gateaux14"),
             ("ma2:prop:frechet-uniform", "prop:uniform-directions14"),
             ("ma2:ex:frechet-counterexample", "ex:continuous-gateaux-not-frechet14"),
+            ("ma2:thm:frechet-chain", "thm:chain14"),
+            ("ma2:thm:frechet-bilinear", "thm:bilinear14"),
+            ("ma2:def:c1", "def:c1-14"),
+            ("ma2:lem:ftc-banach", "lem:ftc-banach14"),
+            ("ma2:thm:integral-increment", "thm:mean-value14"),
+            ("ma2:thm:continuous-gateaux", "thm:continuous-gateaux14"),
+            ("ma2:cor:pointwise-gateaux", "rtpc:thm:gateaux-point-continuity"),
         ):
             self.assertIn(
                 "\\label{" + source_label + "}\n\\label{" + historical_label + "}",
@@ -59,7 +66,7 @@ class Chapter14Audit(unittest.TestCase):
             )
         refs = re.findall(r"\\(?:ref|eqref|pageref)\{([^}]+)\}", self.source)
         refs += re.findall(r"\\hyperref\[([^\]]+)\]", self.source)
-        self.assertEqual(len(refs), 8)
+        self.assertEqual(len(refs), 16)
         self.assertEqual(set(refs) - set(labels), set())
 
     def test_polish_terminology(self):
@@ -151,7 +158,7 @@ class Chapter14Audit(unittest.TestCase):
 
     def test_bilinear_chain_rule_hypothesis_complete(self):
         self.assertIn(
-            r"Niech $E,E_1,E_2,G$ będą rzeczywistymi przestrzeniami Banacha",
+            "Niech $E,E_1,E_2,G$ będą rzeczywistymi przestrzeniami\nunormowanymi",
             self.source,
         )
         self.assertIn(r"\label{thm:bilinear14}", self.source)

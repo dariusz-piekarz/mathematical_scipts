@@ -1,5 +1,53 @@
 # Zmiany lokalne — onboarding Lean, 12.12.2026
 
+## Lean — istnienie bazy Hamela
+
+Powiązano `thm:lin-istnienie-bazy-zorn` z deklaracją
+`la01_hamel_basis_exists_and_extends`. `Basis.extend` daje bazę
+indeksowaną przez rozszerzony zbiór niezależny. Równość obrazu bazy
+z tym zbiorem pozwala przenieść zawieranie początkowych wektorów.
+Wybór początkowego zbioru pustego daje wniosek o istnieniu bazy.
+Test manifestu obejmuje etykietę i deklarację, a wpis ma stan
+`needs_review`.
+
+## Lean — kryteria bycia bazą
+
+Powiązano `cor:lin-baza-kryteria` z deklaracją `la01_finite_basis_criteria`.
+Dowód używa ograniczenia liczności rodzin niezależnych i oszacowania
+wymiaru rozpiętości skończonej rodziny. Dla rodziny o liczności `finrank K V`
+odrębne lematy Mathlib dają rozpinanie z niezależności i niezależność
+z rozpinania. Forma lematu dla rozpinania z niezależności obejmuje
+`Fin 0`. Kontrola manifestu obejmuje nazwę deklaracji i etykietę.
+Wpis pozostaje `needs_review`.
+
+Po pierwszym zdalnym audycie zmieniono dowód dolnego ograniczenia
+liczności. `congrArg` przenosi równość podprzestrzeni na równość
+wymiarów. `finrank_top` identyfikuje wymiar maksymalnej podprzestrzeni
+z wymiarem `V`, dzięki czemu oszacowanie daje liczbę generatorów
+co najmniej równą temu wymiarowi.
+
+## Lean — kryteria skończonej wymiarowości
+
+Powiązano `thm:lin-skonczona-wymiarowosc` z deklaracją
+`la01_finite_dimensional_characterizations`. `List.TFAE` wyraża
+równoważność trzech warunków z rozdziału. Mathlib dostarcza wybór
+bazy spośród generatorów oraz ograniczenie liczności rodzin
+liniowo niezależnych w przestrzeni o skończonej bazie. W przeciwnym
+kierunku ograniczenie zastosowano do dowolnej bazy po przeniesieniu
+jej indeksów przez `ULift`. Otrzymane skończone typy indeksów zapisano jako
+`Fin n`, z uwzględnieniem `Fin 0`. Test manifestu obejmuje nową etykietę
+i deklarację. Wpis pozostaje `needs_review`.
+
+## Lean — wymiar podprzestrzeni
+
+Powiązano `thm:lin-wymiar-podprzestrzeni` z deklaracją
+`la01_subspace_dimension`. Instancja Mathlib dla podprzestrzeni
+daje jej skończoną wymiarowość. Dwa lematy wymiarowe dają
+nierówność i warunek `W = ⊤` przy równości, a `finrank_top` daje
+implikację odwrotną. Wymiar w Lean jest liczbą naturalną i obejmuje
+zero. Dopisano etykietę oraz deklarację do kontroli manifestu.
+Wpis pozostaje `needs_review`.
+
 ## Lean — wymiana Steinitza
 
 Dodano deklarację `la01_steinitz_exchange` i powiązano ją ze stabilną

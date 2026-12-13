@@ -29,6 +29,7 @@ class PortablePreambleSyncTests(unittest.TestCase):
         pairs = {
             "AM1": "mathematical_analysis_i",
             "AM2": "mathematical_analysis_ii",
+            "AZ1": "complex_analysis_i",
             "RU": "fractional_calculus",
             "RTPC": "extended_differentiation_integration",
             "FSG": "function_space_geometry",

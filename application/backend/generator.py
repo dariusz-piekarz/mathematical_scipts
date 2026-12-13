@@ -24,6 +24,7 @@ MODULE_ID = re.compile(r'^[A-Za-z][A-Za-z0-9]*-[0-9]{2}[AB]?$')
 PROJECT_TEMPLATE_KEYS = {
     'AM1': 'AM1',
     'AM2': 'AM2',
+    'AZ1': 'AZ1',
     'ALG': 'ALG', 'AT': 'ALG', 'TOP': 'TOP', 'GW': 'GW',
     'KAT': 'KAT', 'MOD': 'MOD', 'CAL': 'CAL', 'NCL': 'NCL', 'MMT': 'MMT',
     'P1': 'P1', 'P2': 'P2', 'P3': 'P3', 'P4': 'P4',
