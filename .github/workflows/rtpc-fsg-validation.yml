@@ -146,8 +146,30 @@ jobs:
           args: -g -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Install native LaTeX for AM2
         run: sudo apt-get update && sudo apt-get install -y texlive-latex-extra texlive-fonts-recommended texlive-lang-polish texlive-science lmodern
+      - name: Generate and verify reproducible native pdflatex format
+        id: am2_format
+        working-directory: books/pl
+        run: |
+          set -euo pipefail
+          # Freeze only the format-generation clock, not the document date.
+          sudo env SOURCE_DATE_EPOCH=1767225600 FORCE_SOURCE_DATE=1 TZ=UTC fmtutil-sys --byfmt pdflatex
+          format=$(kpsewhich -progname=pdflatex -engine=pdftex -format=fmt pdflatex.fmt)
+          test -s "$format"
+          first=$(sha256sum "$format" | cut -d' ' -f1)
+          sudo env SOURCE_DATE_EPOCH=1767225600 FORCE_SOURCE_DATE=1 TZ=UTC fmtutil-sys --byfmt pdflatex
+          second_format=$(kpsewhich -progname=pdflatex -engine=pdftex -format=fmt pdflatex.fmt)
+          test -s "$second_format"
+          second=$(sha256sum "$second_format" | cut -d' ' -f1)
+          printf 'Native pdflatex format: %s %s\nRepeated format: %s %s\n' "$format" "$first" "$second_format" "$second"
+          if [ "$format" = "$second_format" ] && [ "$first" = "$second" ]; then
+            echo "stable=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "stable=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Nonreproducible pdflatex format; full AM2 compilation required"
+          fi
       - name: Compute exact AM2 cache identity
         id: am2_key
+        if: steps.am2_format.outputs.stable == 'true'
         run: |
           if key=$(python3 tools/am2_ci_cache.py key); then
             echo "key=$key" >> "$GITHUB_OUTPUT"
@@ -161,7 +183,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/am2-cache
-          key: am2-native-v2-${{ steps.am2_key.outputs.key }}
+          key: am2-native-v3-${{ steps.am2_key.outputs.key }}
       - name: Verify AM2 cached outputs and recorded inputs
         id: am2_restore
         if: steps.am2_cache.outcome == 'success' && steps.am2_cache.outputs.cache-hit == 'true'
@@ -231,7 +253,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/am2-cache
-          key: am2-native-v2-${{ steps.am2_key.outputs.key }}
+          key: am2-native-v3-${{ steps.am2_key.outputs.key }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

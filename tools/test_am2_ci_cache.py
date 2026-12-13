@@ -52,6 +52,21 @@ class CacheTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.tex_packages(b"aws-agent\t4\n")
 
+    def test_selected_native_format_is_hashed(self):
+        fmt = self.root / "pdflatex.fmt"
+        fmt.write_bytes(b"first format")
+        with patch.object(c.subprocess, "check_output", return_value=str(fmt) + "\n") as query:
+            first = c.format_identity(self.root)
+            self.assertEqual(first, {str(fmt): c.digest(fmt)})
+            self.assertEqual(query.call_args.kwargs["cwd"], self.books)
+            fmt.write_bytes(b"changed format")
+            self.assertNotEqual(first, c.format_identity(self.root))
+
+    def test_missing_native_format_is_not_accepted(self):
+        with patch.object(c.subprocess, "check_output", return_value="\n"):
+            with self.assertRaises(ValueError):
+                c.format_identity(self.root)
+
     def test_exact_restore(self):
         c.restore(self.root, self.cache, self.fingerprint)
         self.assertEqual(c.checked_outputs(self.books), c.checked_outputs(self.cache))
