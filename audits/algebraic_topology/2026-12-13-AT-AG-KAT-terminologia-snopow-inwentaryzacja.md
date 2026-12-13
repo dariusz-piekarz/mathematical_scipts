@@ -82,3 +82,22 @@ Korekty zapisano na gałęzi naprawczej AT-24 po sprawdzeniu identyczności blob
 Lokalna kontrola końcowa 2/2: porównanie aktualnych blobów z przypiętą ITER6 potwierdza identyczną liczbę wierszy, zachowanie wyrażeń matematycznych w delimitowanych trybach, label/ref/eqref/atlasref oraz begin/end. Łącznie 10 zmienionych wierszy, brak pozostałych błędnych wystąpień kiełka w AG-23; bez ponawiania matematyki i nadawania E3/DG-01/DK-01. Nie uruchomiono produkcyjnego resolvera/CI/PDF. Manifesty, rejestry i integracja pozostają otwarte. AG-04/17 wymagają jedynie kontroli terminologii rzeczywistej różnicy po integracji AP-10, nie ponawiania całego audytu.
 
 Pokrycie katalogowe AT+AG: 62/112 (55,36%), AG 25/25 i 2/2 zarejestrowane szkice; łącznie 6 źródeł skorygowanych (80 wierszy). Następnie KAT-00–49 i szkice, przed powrotem do AT-24 sekcji 10.
+
+## Partia 5 — KAT/CAT i podsumowanie kontroli katalogowej
+
+Źródło odczytu: ITER6 przypięte do de07ce8c8cb8dd60ae512a30f3a554d270b13b26. Odczyt AGENTS.md (763afaeca98643e8f8aed77158cfb218cd010b2c), standardu terminologicznego i instrukcji pilotażu. Przesiano 50/50 plików katalogu category_theory, w pięciu partiach po 10 rozdziałów. Oceniono kontekst terminów snopowych; włókna funktorów, odwzorowań, torsorów, iloczyny włókniste i włókna/kowłókna homotopijne zachowano. Długie wyniki dotyczące włókien były miejscami obcięte w wyświetleniu; odczyt źródeł i wyszukiwanie wykonano dla całych plików, dodatkowo osobno wypisano kandydatów źdźbło/kiełek/stalk/germ/costalk w KAT-30–39. Nie jest to audyt wszystkich terminów kategorialnych.
+
+| Zakres | Wynik |
+|---|---|
+| KAT-00–28 | Brak koniecznych korekt nazw snopowych; włókna odwzorowań i iloczyny włókniste. |
+| KAT-29 | Rozróżnienie źdźbła i kiełka poprawne poza niejednoznacznym sformułowaniem w wierszu 347. |
+| KAT-30 | Funktor źdźbła i kiełki jako klasy reprezentantów poprawne. |
+| KAT-31–46 | Brak kandydatów do zamian nazw snopowych. Włókna funktorów i (ko)włókna homotopijne zachowane. |
+| KAT-47–48 | Źdźbła snopów przestrzeni oraz funktor źdźbła poprawne. |
+| KAT-49 | Brak kandydatów. |
+
+KAT-29: „wybieramy kiełek $G_x$ przechodzący na $h_x$” zmieniono na „wybieramy kiełek należący do źdźbła $G_x$ i przechodzący na $h_x$”. Blob przed 3d8de4c42ba711ae30bfb99d222ecbb0c37b849d, po 93f65d46aba0695f016c4d66e849018a2b28d6b4; commit c133f3dbb88039d91d041ec7c23093098bad8c39. Potwierdzono identyczność źródła przed zmianą z bieżącą ITER6, brak otwartych PR znalezionych przez osobne zapytania KAT i CAT, odczyt nowego bloba i niezmienność delimitowanych formuł, label/ref/eqref/atlasref oraz begin/end. Zmieniono jeden wiersz. Wyszukanie gałęzi w łącznym wywołaniu nie powiodło się; nie potwierdzono pełnego planu przydziałów. Zmiana pozostaje na gałęzi naprawczej, bez scalenia.
+
+W new_chapters.json (f7b395151d9f8878158e463461859d48b354d8a9) i global_detail_audit.json (b848f2daeb8a07303329206f94b5fe5c420dd52e) brak pozycji szkiców KAT/CAT. Nie wykluczono niezarejestrowanych plików. AG-04/17 na przypiętej ITER6 nadal mają bloby f651403adf7059bb40803f0e6dae53b39d872faf i afa5955de3ffc871b0740060cc713cf8ed5d3ac1, zgodne z partią 4. Po rzeczywistym scaleniu AP-10 sprawdzić wyłącznie ich różnicę.
+
+Łączne pokrycie przesiewania: AT 37/37, AG 25/25, KAT 50/50 = 112/112 (100%), dodatkowo AG 2/2 zarejestrowane szkice. Siedem poprawionych źródeł, 81 zmienionych wierszy, lokalne porównania różnic 7/7. Bez ponawiania matematyki. Nie nadawano statusów formalnych E3/DG-01/DK-01; CI/PDF, rejestry, uzgodnienie przydziałów i centralna integracja pozostają otwarte. Wspólny standard terminologiczny nadal wymaga formalnego dopisania uzgodnionego rozróżnienia (źdźbło, kiełek, koźdźbło; zachowanie włókien geometrycznych i nad ciałem reszt), bez ingerowania w historyczne raporty. Następnie uzgodnić ten zakres i przejść do AT-24 sekcji 10 bez powtarzania odebranego materiału.
