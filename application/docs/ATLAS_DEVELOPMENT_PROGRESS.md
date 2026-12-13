@@ -1,5 +1,42 @@
 # Atlas matematyczny — postępy sekwencyjnego planu
 
+## Lean L1.3 — pakiet recenzji 30 mapowań, 13.12.2026
+
+Kandydat `15cd564f78f78a888f1ce6cbe182249745c48e18` zawiera 30 mapowań.
+Porównanie z `2eda97a9271134aa728450a30fe94cbfdff15404` potwierdziło
+zgodność wszystkich 28 wcześniejszych wpisów, ich deklaracji, źródeł TeX,
+przypiętych wersji narzędzi i workflow audytu Lean. Pięć wpisów ma
+wcześniejsze `approved`, 25 ma `needs_review` (4 w LST-02 i 21 w LA-01).
+Do [pakietu 28 mapowań](#lean-l13--pakiet-recenzji-28-mapowań-13122026)
+dochodzą dwa twierdzenia z LA-01.
+
+| Etykieta i wiersz | Plik Lean i blob Git | Zakres recenzji |
+|---|---|---|
+| `thm:lin-istnienie-bazy-zorn`, 1403 | `LA01_HamelBasisExistence.lean`, `2c8c7b83c71cc561e5716eb0da2cd0947fc7f06f` | Rozszerzenie dowolnego zbioru niezależnego do bazy i istnienie bazy otrzymane dla zbioru pustego. |
+| `thm:lin-baza-z-generatorow-zorn`, 1445 | `LA01_HamelBasisFromSpanningSet.lean`, `6137659b164563b6cdf3a55563df6f2e53d7be61` | Wybór bazy ze zbioru rozpinającego, zachowanie zadanego zbioru niezależnego i wybór bazy dla zbioru początkowego pustego. |
+
+Źródło LA-01 ma blob `c23cdc57f12d5737669fab1ef4cbd558e4bd9424`,
+odsyłacz do Zorna w LST-26 sprawdzono na `a67f45006dcf0a40cdb5d8b7b6f7b7d2947fa4d2`,
+a manifest ma blob `4c7f33c32b304634746d184332ddc6a4de531a3d`.
+Parser Atlasu dopasował 30 etykiet i sprawdził pięć zatwierdzonych
+skrótów źródeł. Testy manifestu przeszły 19/19.
+Kompilacja i audyt aksjomatów na `e5a03376e` objęły twierdzenie
+o istnieniu bazy. [Audyt #49125076295](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49125076295)
+Przebieg na `15cd564f7` zaliczył kompilację całego rejestru, kontrolę
+aksjomatów i rzeczywistą introspekcję Lean. Dla obu nowych deklaracji
+wypisał `propext`, `Classical.choice` i `Quot.sound`.
+[Audyt #49145792855](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49145792855)
+
+Na każdej z dwóch platform wykonano 1537 testów aplikacji (14 pominięć
+w Linuksie i 138 w Windows). Listy po 36 niepowodzeń pokrywają się
+z listami przebiegu bazowego po integracji AP-10. Test czytnika przeszedł.
+[CI Atlasu #49145792671](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49145792671)
+[Przebieg bazowy #49141094750](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49141094750)
+
+Osiągnięto górną granicę planowanej liczby mapowań L1.3. Punkt wznowienia
+odbioru semantycznego to odrębna recenzja 25 etykiet na kandydacie
+`15cd564f7` według wykazów z poszczególnych partii.
+
 ## Lean L1.3 — wybór bazy Hamela ze zbioru rozpinającego, 13.12.2026
 
 Na bazie `b8ed154dc` przygotowano `LA01_HamelBasisFromSpanningSet.lean`
