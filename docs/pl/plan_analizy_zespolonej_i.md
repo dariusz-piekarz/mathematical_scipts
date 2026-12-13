@@ -1492,3 +1492,7 @@ PR #30: dedykowany CI 49039583884 PASS, 364/364 stron PDF zgodnych z poprzednim 
 ### 13.12.2026 — AZ I, centralny odbiór partia 3
 
 PR #30, kandydat e70c153: bramka terminologii i resolvera 49040237083 PASS, dedykowany CI 49040237108 PASS, PDF 364 strony, 363 identyczne i str. 359 odebrana wizualnie. R/CI/PDF 28/28, formalne M/E/DK-01 AZ1-23/24 na istniejących dowodach, bez ponawiania matematyki. Raport audits/complex_analysis_i/2026-12-13-AZ1-central-candidate-03.md. Następnie uzgodnienie formalnych rejestrów pozostałych 26 rozdziałów na istniejących raportach, manifest/importerzy/archiwa oraz odbiór końcowych bramek i scalenie.
+
+
+### 13.12.2026 — AZ1-29, wznowienie po scaleniu AZ1-01–28
+PR #30 scalony w ITER6 (7070df0). Nowy przydział: czat AZ I, gałąź az1-29-boundary-2026-12-13, wyłącznie drafts/pl/complex_analysis_i/29-zachowanie-na-brzegu.tex, plan lokalny i raporty AZ1-29. Baza 095985347f49f4db370f3d9a70ef20cdd2456e95. Odczyt materiałowy AZ1-06/08/09/20/25–28; rozpoczęto szkic sekcji 1: sklejanie wzdłuż odcinka, zasada odbicia Schwarza i odbicie względem prostych afinicznych (3 dowody). Raport audits/complex_analysis_i/2026-12-13-AZ1-29-material-review-01.md. Kwerenda semantyczna i topologiczna przed dalszymi sekcjami otwarta. Bez ponawiania odbiorów AZ1-01–28, bez aktywacji. Następnie: obszary Jordana i twierdzenie Carathéodory'ego o przedłużeniu; później końce pierwsze, zbieżność jąder, Schwarz–Christoffel. Nowe jednostki wymagają odczytu naprawczego i 2+1; statusy techniczne otwarte.
