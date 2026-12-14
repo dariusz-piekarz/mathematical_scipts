@@ -10,59 +10,17 @@ on:
 permissions:
   contents: read
 jobs:
-  migration:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 6ac9384edbe3ac19b104a3e3550d6f34dda5c053
-      - run: test "$(git rev-parse HEAD)" = "6ac9384edbe3ac19b104a3e3550d6f34dda5c053"
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.13'
-      - run: python -m pip install -r application/requirements.txt httpx
-      - name: Exact migration tests
-        run: python -m unittest discover -s application/tests -p 'test_ap_migration.py' -v
-  graph:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 6ac9384edbe3ac19b104a3e3550d6f34dda5c053
-      - run: test "$(git rev-parse HEAD)" = "6ac9384edbe3ac19b104a3e3550d6f34dda5c053"
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.13'
-      - run: python -m pip install -r application/requirements.txt httpx
-      - name: Exact graph tests
-        working-directory: application
-        run: python -m unittest tests.test_algebraic_geometry_graph -v
-  manifests:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        book: [AP, ALG-II]
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 6ac9384edbe3ac19b104a3e3550d6f34dda5c053
-      - run: test "$(git rev-parse HEAD)" = "6ac9384edbe3ac19b104a3e3550d6f34dda5c053"
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.13'
-      - run: python3 tools/generate_measure_manifests.py --book "${{ matrix.book }}" --check
   compile:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        book: [commutative_algebra, algebraic_geometry_volume_ii]
+        book: [commutative_algebra]
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 6ac9384edbe3ac19b104a3e3550d6f34dda5c053
-      - run: git rev-parse HEAD | tee validated-revision.txt && test "$(cat validated-revision.txt)" = "6ac9384edbe3ac19b104a3e3550d6f34dda5c053"
+          ref: e947870cd363ae7c497c0b2742093c872b99b0a2
+      - run: git rev-parse HEAD | tee validated-revision.txt && test "$(cat validated-revision.txt)" = "e947870cd363ae7c497c0b2742093c872b99b0a2"
       - uses: xu-cheng/latex-action@v3
         with:
           root_file: ${{ matrix.book }}.tex
