@@ -2253,3 +2253,22 @@ Kwerenda właścicieli i archiwów: izolowana gałąź az1-31-owner-scan-2026-12
 Master books/pl/complex_analysis_i.tex (5f5a12bb05a90127e7019bb44c968e87e567952a), katalog catalog/books.json (f71006c74698bf05e6f57a0a12d33a26d838d8a0) i manifest catalog/complex_analysis_i_manifest.json (0e0dd49188eacf875d29ef760efe84fadf61a7e4): identyczna kolejność 30/30 ścieżek. Wszystkie 30 rzeczywistych aktywnych blobów są zgodne z inwentaryzacją 36720e22c72ce95e61c030c46e291e1bed088a77, reviewed_blob M 446ce2ac31d7c6661afd40fd48ec5e4d33dab1e2, reviewed_blob E fdd6d99d5fa48054e41e7e81c7a7cd157fb47d73 i reviewed_blob R/CI/PDF w 07c644490c4be6660b158787ec0693aa2202a2e8: 30/30 w każdym z sześciu pól. AZ1-31 nie jest jeszcze aktywny ani wpisany w czterech rejestrach. Przy aktywacji zachować wszystkie dotychczasowe wpisy i historię, dodać nowy rekord bez formalnego awansu przed odbiorem technicznym. Odczytano istniejący workflow complex-analysis-i-ch01.yml: zakres 01–30, trzy przebiegi TeX do stabilności AUX/TOC, kontrola numeru 30; rozszerzyć o test AZ1-31 i numer 31, bez usuwania testów. Nie uruchomiono kompilacji, nie zmieniono formalnych statusów ani produkcyjnych źródeł.
 
 AZ1-31 — Następnie: atomowa aktywacja na odrębnym kandydacie PR (źródło, master, katalog, manifest, cztery rejestry, test i dotychczasowy workflow), na aktualnej bazie ITER6; jawne przypomnienie gwiaździstości z AM2-39 jako korekta redakcyjna bez zmiany dowodów, lokalne potwierdzenie różnicy. Potem odbiór techniczny CI/PDF/resolvera i formalizacja, bez ponawiania matematyki.
+
+### 14.12.2026 — AZ1-31, atomowa aktywacja na kandydacie PR
+
+Baza 90a62b373eb693eba8e85556c195829ebda334fb; aktywny blob ba1b0318e75e6a1e41767e746ef898c4a1d654d5; zachowany odbiór 2+1 (18/18 jednostek, 15/15 dowodów), jedyna zmiana redakcyjna AM2-39. Raport: audits/complex_analysis_i/2026-12-14-AZ1-31-activation-01.md. Master/katalog/manifest 31/31, cztery rejestry dopisane bez formalnego awansu, test i workflow rozszerzone. Odbiór wykonawczy pozostaje otwarty. Kandydat az1-31-atomic-activation-2026-12-14.
+
+AZ1-31 — Następnie: odbiór techniczny CI/PDF/resolvera kandydata i formalizacja. Bez ponawiania matematyki.
+
+### 14.12.2026 — AZ1-31, odbiór CI i korekta składu
+
+PR #59, kandydat 41224f9b7efd148ccacb47034a296aa88daf4597: 6/6 workflow PASS, PDF 452 strony; log wykazał jedno przekroczenie marginesu (10,46988 pt, w. 1011–1024). Przeniesiono identyczną równość całkową do osobnego wzoru, bez zmian matematyki. Blob ba1b0318e75e6a1e41767e746ef898c4a1d654d5 → 7e18f1072411a0dc6f388256608df14bf45da2a6; manifest i rejestry uzgodnione. Raport: audits/complex_analysis_i/2026-12-14-AZ1-31-technical-repair-02.md. Formalne E3/DG-01 pozostają otwarte do odbioru poprawionego PDF i CI.
+
+AZ1-31 — Następnie: odbiór poprawionego CI/PDF i formalizacja. Bez ponawiania matematyki.
+
+
+### 14.12.2026 — AZ1-31, formalny odbiór zakresowy
+
+Kandydat aa51fc284cc5c0aa471f46ce16ee8113e13cb153, blob 7e18f1072411a0dc6f388256608df14bf45da2a6: 49297243185 PASS (AZ1-01–31, shared-listings, stabilne AUX/TOC); manifest 49297242993 PASS; 49297243057 PASS: 60 testów, 1 książka, 0 blokad terminologicznych; kontrola zakresowego drzewa PR. 452 strony, artefakt 16756610900; porównanie z 16755970465: 445/452 renderów identycznych przy skali 0,65, 7 zmienionych stron 446–452, wizualnie sprawdzono rozdział 31 (436–452), w powiększeniu poprawioną stronę 446. Log bez Overfull/Underfull, brak nieokreślonych lub wielokrotnych odsyłaczy. E3 (pusty uzasadniony zakres przykładów) i DG-01 formalnie odebrane w rejestrach, zachowano 2+1 i R3/S3. Raport: audits/complex_analysis_i/2026-12-14-AZ1-31-final-scope.md. Integracja PR #59 otwarta do potwierdzenia aktualnej bramki, bez powtarzania odebranego materiału.
+
+AZ1-31 — Następnie: centralne scalenie PR #59, bez ponawiania matematyki.
