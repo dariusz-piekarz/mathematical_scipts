@@ -2326,3 +2326,30 @@ Wspólny kontekst obszaru doprecyzowano na początku (AZ1-01). Zweryfikowano cel
 Audyt naprawczy 14/14 jednostek, 10/10 dowodów, 5/5 sekcji (100%). Pierwsza i druga stabilizacja oraz sceptyczny odbiór 0/14; nowy materiał wymaga 2+1. Formalne DK-01/E3/DG-01 pozostają otwarte. Nie zmieniano AZ1-31, aktywnego katalogu ani rejestrów formalnych.
 
 AZ1-32 — Następnie: pierwsza stabilizacja sekcji 1–2 (8 jednostek, 5 dowodów), potem sekcji 3–5 (6 jednostek, 5 dowodów).
+
+### 14.12.2026 — AZ1-32, pierwsza stabilizacja sekcji 1–5
+
+Przydział bez zmian. Odrębny od audytu naprawczego odczyt całości źródła (14 jednostek, 10 dowodów, tekst ciągły), początkowo blob 8d77351c03e367c50518428ba8d24087884fbbe3. Dwa lokalne defekty S3: w twierdzeniu o monodromii niedostatecznie bezpośrednie określenie jednospójności, w komentarzu do definicji przedłużenia przez brzeg niejawna przestrzeń porównywanych kiełków. Naprawiono oba i zgodność gramatyczną w dowodzie monodromii. Commit b2e6584ac320b7ba59b9c8294a1d08aed80967f4, nowy blob 83c9c48bf2b3eafc7c756cdfae04bb284e3734e1. Porównanie całych sekcji potwierdza tekstową identyczność wstępu i sekcji 1, 2, 5; w sekcjach 3–4 zmieniono jedynie wskazane dwa zakresy. Po zapisie odrębny czysty odczyt zmienionego twierdzenia z dowodem i definicji z komentarzem, bez ponownego odczytu niezmienionych jednostek. Pierwszą stabilizację tych dwóch jednostek zaliczono na nowym blobie, nie na odczycie z poprawkami.
+
+| Jednostka (az1:) | R3 | S3 | Dowód / sprawdzony warunek |
+|---|---|---|---|
+| def:analytic-element | PASS | PASS | typ pary, promień skończony dodatni, zawieranie w G |
+| def:holomorphic-germ | PASS | PASS | ustalony środek, równoważność przez minimum promieni, niezależność ograniczenia |
+| prop:germ-taylor | PASS | PASS | trzy implikacje, pochodna rzędu 0, wspólne koło i identyczność |
+| prop:analytic-element-overlap | PASS | PASS | wypukłe niepuste przecięcie, sklejenie, jednoznaczność |
+| def:continuation-along-path | PASS | PASS | typy kiełków, względne otoczenia także na końcach |
+| thm:path-continuation-uniqueness | PASS | PASS | wspólne koło, lokalna stałość zgodności, spójność odcinka |
+| thm:finite-continuation | PASS | PASS | skończone podpokrycie, ścisły krok, zgodność w węzłach, przypadek m=1 |
+| prop:continuation-operations | PASS | PASS | odwrócenie parametru, sklejanie w połowie, odwrotne ograniczenie |
+| lem:continuation-path-stability | PASS | PASS | maksimum na podprzedziale, dodatnie minimum marginesów, wspólne końce |
+| thm:homotopy-continuation | PASS | PASS | ustalone końce, jednostajna ciągłość H, istnienie dla wszystkich parametrów |
+| thm:monodromy | PASS | PASS | po lokalnej korekcie: spójność drogowa i trywialna grupa w a, grupoid, niezależność drogi, lokalna reprezentacja F, jednoznaczność |
+| def:boundary-continuation | PASS | PASS | po lokalnej korekcie: niepuste otwarte przecięcie i wspólna przestrzeń O_{C,b}, rozróżnienie osobliwości izolowanej |
+| thm:singularity-on-convergence-circle | PASS | PASS | ścisła wypukłość koła, zgodność wszystkich rozszerzeń, zwartość i sprzeczność z promieniem Taylora |
+| thm:hadamard-gap | PASS | PASS | skalowanie do R=1, p dobrane do q, obraz koła przez wielomian, normalna zbieżność, rozłączne bloki, maksimum współczynników dwumianowych i oszacowanie Cauchy'ego |
+
+Sprawdzono ponownie 7 blobów bezpośrednich zależności: AZ1-01 99a844b81bb8d224104e155350ca3988dcb67e85, AZ1-08 364977f823fb630b0b4527625b960e003c1d8ba8, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-14 83e42709cd35b5bf7ae58f3d12383da12ad61dbe, ALG-04 5cdf0480e2d47e7ce0b15d62f3a41a6bdc76e8e5, TOP-04 2f9c415001ae94d1a5b61d542f3aa7733f178f40, AM2-11 f56c1a4531d06da2d374a634544f40f5dc2fb273; wszystkie zgodne z audytem naprawczym. 14/14 różnych celów odczytano, w tym opis grupoidu po def:droga-petla i jednospójności w TOP-04. Statyka nowego źródła: 20/20 unikatowych etykiet, 11/11 lokalnych ref z celem, zgodny stos środowisk; bez zmiany odsyłaczy kwalifikowanych. AGENTS i wskazane dokumenty pobrano, kluczowe fragmenty standardów, plan lokalny i stan wpisów rejestrów sprawdzone, bloby standardów i rejestrów niezmienione. Bez wykonawczego resolvera, CI/PDF i pełnego skanu właścicieli; rejestry formalne niezmienione. Brak nowych jednostek i przykładów.
+
+Pierwsza stabilizacja 14/14 jednostek, 10/10 dowodów, 5/5 sekcji (100%), w tym R3 i S3 po 14/14; druga stabilizacja i sceptyczny odbiór 0/14. Formalne DK-01/E3/DG-01 nadal otwarte.
+
+AZ1-32 — Następnie: druga stabilizacja sekcji 1–2 (8 jednostek, 5 dowodów), potem sekcji 3–5 (6 jednostek, 5 dowodów), na aktualnym blobie.
