@@ -182,7 +182,7 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
         self.assertEqual(h0_disc - restriction_rank, 0)
         self.assertEqual(h0_punctured - restriction_rank, 0)
         self.assertEqual(h1_punctured, 1)
-        self.assertIn(r"i^!k_X\simeq k_{\{0\}}[-2]", chapter)
+        self.assertIn(r"i^!k_X\simeq k_Z[-2]", chapter)
         self.assertIn(r"(R^1j_*k_U)_0\cong k", chapter)
 
     def test_elliptic_blowup_betti_hodge_and_euler(self):
@@ -225,12 +225,12 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
             r"$X'=X\times_Y Y'$",
             r"$H^{n-q}(M;\operatorname{or}_M)$",
             r"$A\in D^b_c(X;k)$",
-            r"$R\psi_fA=i^*R\widetilde j_*\widetilde j^*A$",
-            r"i w którym $f$ ma izolowany punkt krytyczny.",
+            r"R\psi_f A=i^*R\widetilde j_*\widetilde j^*A\in D^+(X_0;k).",
+            r"Zakładamy, że $f$ ma w $x$ izolowany punkt krytyczny i $f(x)=0$.",
             "obiekt dualny w sensie Verdiera",
         ):
             with self.subTest(fragment=fragment):
-                self.assertIn(fragment, chapter)
+                self.assertIn(fragment, " ".join(chapter.split()))
         self.assertNotRegex(chapter, r"\brezolwent\w*")
         self.assertNotIn("naturalną mapą", chapter)
         self.assertNotIn("nie muszą zachowywać krótkich ciągów dokładnych bez", chapter)
@@ -256,7 +256,7 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
         ordinary = {0: 1, 1: 0}
         for q in (0, 1):
             self.assertEqual(compact_support[q], ordinary[1-q])
-        self.assertIn(r"i^!k_X\simeq k_{\{0\}}[-2]", self.texts["28"])
+        self.assertIn(r"i^!k_X\simeq k_Z[-2]", self.texts["28"])
 
 
     def test_at28_self_contained_lefschetz_hodge_and_canonical_hypotheses(self):
