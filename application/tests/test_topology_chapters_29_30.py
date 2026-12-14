@@ -327,12 +327,12 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
         src = self.texts["31"]
         for item in (
             r"$p\in M$ \emph{przestrzeń styczna}",
-            r"formy różniczkowe stopnia $k$",
+            r"\emph{Forma różniczkowa stopnia $k$}",
             r"$e^i(e_j)=\delta_{ij}$",
             r"$\bigwedge^0V^*=\R$",
             r"$T_pA+T_pB=T_pM$",
             r"$f^{-1}(y)=\varnothing$",
-            r"$\nu(S,M)=TM|_S/TS$",
+            r"$\nu(S,M)=TM|_S/TS\to S$",
             r"$\Phi(0_p)=p$",
             "zbiór wartości krytycznych",
             "dopełniające się wymiary",
@@ -363,8 +363,8 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
         from math import pi
         src = self.texts["31"]
         for token in (
-            r"$\Phi^{-1}\circ\Phi=\id$",
-            r"$\Phi\circ\Phi^{-1}=\id$",
+            r"$\Phi^{-1}\circ\Phi=\id_{S\times(-\varepsilon,\varepsilon)^2}$",
+            r"$\Phi\circ\Phi^{-1}=\id_{U_\varepsilon}$",
             r"$\sqrt{((1+a)x)^2+((1+a)y)^2}",
             r"$\rho-1\in(-\varepsilon,\varepsilon)$",
             r"$T_{p_\pm}A+T_{p_\pm}B_\varepsilon=\R^2$",

@@ -5,7 +5,8 @@
 
 \section{Dlaczego teoria snopów jest potrzebna?}
 W rozdziale~\ref{ch:compact-bm-v11} spotkaliśmy dwie postacie dualności
-Poincarégo dla niezwartych rozmaitości: jedną z kohomologią o nośnikach
+Poincarégo dla gładkich zorientowanych rozmaitości bez brzegu,
+w tym niezwartych: jedną z kohomologią o nośnikach
 zwartych, drugą z homologią Borela--Moore'a. Ich elementarne dowody
 wykorzystywały lokalnie skończone triangulacje. Tymczasem w geometrii
 algebraicznej często pracujemy na przestrzeniach osobliwych, a zamiast
@@ -14,19 +15,22 @@ Potrzebujemy konstrukcji, która jednocześnie pamięta (i) współczynniki
 lokalne, (ii) warunki na nośniki oraz (iii) sposób, w jaki lokalne
 dane sklejają się w globalne.
 
-Snop jest właśnie uporządkowanym systemem takich danych. Kohomologia
-snopów mierzy przeszkody w ich globalnym sklejaniu, zaś dualność Verdiera
+Snop jest właśnie uporządkowanym systemem takich danych. Wyższe grupy
+kohomologii snopów opisują brak dokładności funktora sekcji globalnych
+(w szczególności przeszkody w globalnym podnoszeniu sekcji), zaś dualność Verdiera
 jest snopowym uogólnieniem dualności Poincarégo. Rozpoczniemy od
 konstrukcji elementarnych, a twierdzenia wymagające kategorii pochodnych
 wyraźnie oddzielimy od wyników, których dowody przedstawimy tutaj.
 
 W całym rozdziale $k$ jest ustalonym ciałem, chyba że jawnie podamy inny
-pierścień współczynników. Przestrzenie są Hausdorffa i lokalnie zwarte,
+pierścień współczynników. Domyślnie przestrzenie topologiczne są Hausdorffa i lokalnie zwarte,
 a w twierdzeniach porównawczych i o nośnikach dodatkowo parazwarte.
+Gdy sformułowanie jawnie dopuszcza dowolną przestrzeń topologiczną,
+nie narzucamy jej tych dodatkowych warunków.
 Kohomologia jest indeksowana \emph{kohomologicznie}: różniczka podnosi
 stopień o jeden. Zapis $\mathcal F$ oznacza snop $k$-przestrzeni wektorowych.
 
-\section{Presnopy, snopy i włókna snopu}
+\section{Presnopy, snopy i źdźbła snopu}
 \begin{definicja}[Presnop i warunek snopowy]
 \label{def:sheaf-v12}
 Niech $k$ będzie ciałem, a $X$ przestrzenią topologiczną. Presnopem
@@ -35,28 +39,38 @@ każdemu otwartemu $U\subseteq X$ przestrzeni wektorowej $\mathcal F(U)$
 nad $k$ i każdemu zawieraniu otwartych zbiorów $V\subseteq U$
 liniowego odwzorowania ograniczenia
 $\rho^U_V:\mathcal F(U)\to\mathcal F(V)$, przy czym
-$\rho^U_U=\id$ i $\rho^V_W\rho^U_V=\rho^U_W$ dla otwartych
+$\rho^U_U=\id_{\mathcal F(U)}$ i
+$\rho^V_W\circ\rho^U_V=\rho^U_W$ dla otwartych
 $W\subseteq V\subseteq U$. Zapis $s|_V$ oznacza $\rho^U_V(s)$
-dla $s\in\mathcal F(U)$. Presnop jest \emph{snopem}, jeśli dla każdego otwartego $U$ oraz
-pokrycia $U=\bigcup_iU_i$ zachodzą:
+dla $s\in\mathcal F(U)$. Presnop jest \emph{snopem}, jeśli dla każdego
+otwartego $U\subseteq X$, każdego zbioru indeksów $I$ (także pustego)
+i każdej rodziny otwartych $U_i\subseteq U$, $i\in I$, z
+$U=\bigcup_{i\in I}U_i$ zachodzą:
 \begin{enumerate}[label=(\roman*)]
 \item jeśli $s,t\in\mathcal F(U)$ mają równe ograniczenia do każdego $U_i$,
   to $s=t$ (jednoznaczność);
-\item jeśli $s_i\in\mathcal F(U_i)$ i
-  $s_i|_{U_i\cap U_j}=s_j|_{U_i\cap U_j}$ dla wszystkich $i,j$,
-  istnieje $s\in\mathcal F(U)$ o $s|_{U_i}=s_i$ (istnienie sklejenia).
+\item dla każdej rodziny $(s_i)_{i\in I}$, $s_i\in\mathcal F(U_i)$,
+  takiej że $s_i|_{U_i\cap U_j}=s_j|_{U_i\cap U_j}$ dla wszystkich
+  $i,j\in I$, istnieje $s\in\mathcal F(U)$ o $s|_{U_i}=s_i$ dla każdego
+  $i\in I$ (istnienie sklejenia).
 \end{enumerate}
 Puste pokrycie zbioru pustego wymusza $\mathcal F(\varnothing)=0$:
 każde dwie sekcje mają te same ograniczenia do wszystkich elementów
 pustego pokrycia, więc są równe.
 Elementy $\mathcal F(U)$ nazywamy sekcjami nad $U$.
-Morfizmem snopów $u:\mathcal F\to\mathcal G$ nazywamy rodzinę liniowych
-odwzorowań $u_U:\mathcal F(U)\to\mathcal G(U)$ zgodnych z ograniczeniami.
+Dla dwóch snopów $k$-przestrzeni wektorowych $\mathcal F,\mathcal G$
+na tym samym $X$ morfizmem snopów $u:\mathcal F\to\mathcal G$
+nazywamy rodzinę liniowych odwzorowań
+$u_U:\mathcal F(U)\to\mathcal G(U)$ dla wszystkich otwartych $U\subseteq X$,
+taką że $u_V(s|_V)=u_U(s)|_V$ dla każdego otwartego $V\subseteq U$
+i $s\in\mathcal F(U)$.
 \end{definicja}
 
 \begin{przyklad}[Snopy funkcji, form i rozwiązań lokalnych]
-Na gładkiej rozmaitości $M$ przyporządkowania
-$U\mapsto C^\infty(U)$ oraz $U\mapsto\Omega^q(U)$ są snopami
+Niech $M$ będzie gładką rozmaitością bez brzegu, a $q\ge0$ liczbą
+całkowitą. Dla otwartych $U\subseteq M$ przyporządkowania
+$U\mapsto C^\infty(U)$ (funkcje gładkie $U\to\R$)
+oraz $U\mapsto\Omega^q(U)$ z naturalnymi ograniczeniami są snopami
 rzeczywistych przestrzeni wektorowych (tutaj $k=\R$);
 $\Omega^q(U)$ oznacza przestrzeń gładkich form różniczkowych stopnia $q$.
 Jeżeli funkcje $f_i$ na elementach pokrycia otwartego $(U_i)$ zbioru $U$
@@ -71,17 +85,19 @@ Podobnie $U\mapsto\mathcal O(U)$ jest snopem zespolonych
 przestrzeni wektorowych dla funkcji holomorficznych na
 zespolonej rozmaitości (tutaj $k=\C$): sklejenie funkcji jest
 holomorficzne, gdyż lokalnie zgadza się z funkcjami holomorficznymi.
-Dla ustalonego \emph{liniowego} operatora różniczkowego $P$
-zgodnego z ograniczeniami przestrzenie
-$\{f\in C^\infty(U):Pf=0\}$ również tworzą snop
+Dla rodziny \emph{liniowych} operatorów różniczkowych
+$P_U:C^\infty(U)\to C^\infty(U)$, określonych dla wszystkich otwartych
+$U\subseteq M$ i zgodnych z ograniczeniami (piszemy krótko $P$),
+przestrzenie $\{f\in C^\infty(U):P_Uf=0\}$ z ograniczeniami również tworzą snop
 rzeczywistych przestrzeni wektorowych. Istotnie, sklejenie $f$
 lokalnych rozwiązań jest gładkie, a na każdym $U_i$ mamy
 $(Pf)|_{U_i}=P(f|_{U_i})=Pf_i=0$. Stąd $Pf=0$ na $U$.
 Liniowość operatora zapewnia domknięcie przestrzeni rozwiązań na
 kombinacje liniowe. Liniowość jest tu istotna: dla operatora nieliniowego zbiór rozwiązań
 może tworzyć snop zbiorów, ale nie musi być przestrzenią wektorową.
-Natomiast przyporządkowanie $U\mapsto H^q(U;k)$, gdzie
-$H^q$ oznacza kohomologię singularną, już dla $q=1$
+Natomiast presnop $U\mapsto H^q(U;k)$ z ograniczeniami indukowanymi
+przez włączenia otwartych podzbiorów, gdzie $H^q$ oznacza kohomologię
+singularną o stałych współczynnikach w ciele $k$, już dla $q=1$
 nie musi być snopem: globalna klasa kohomologii może znikać
 na wszystkich zbiorach drobnego pokrycia, nie będąc zerowa globalnie.
 Wybierzmy dwa różne punkty $p_1,p_2\in S^1$.
@@ -93,10 +109,12 @@ Niezerowa klasa z $H^1(S^1;k)$ i klasa zerowa mają zatem identyczne
 ograniczenia do obu łuków, co przeczy warunkowi jednoznaczności snopu.
 \end{przyklad}
 
-\begin{definicja}[Włókno snopu w punkcie]
-Niech $X$ będzie przestrzenią topologiczną,
-$\mathcal F$ snopem na $X$, a $x\in X$. Jego \emph{włóknem} (stalkiem)
-nazywamy granicę prostą
+\begin{definicja}[Źdźbło snopu w punkcie]
+Niech $X$ będzie przestrzenią topologiczną, $k$ ciałem,
+$\mathcal F$ snopem $k$-przestrzeni wektorowych na $X$, a $x\in X$.
+Źdźbłem snopu (ang.\ \emph{stalk}; w literaturze także włóknem snopu)
+$\mathcal F$ w punkcie $x$ nazywamy granicę prostą
+w kategorii $k$-przestrzeni wektorowych
 $\mathcal F_x=\varinjlim_{x\in U}\mathcal F(U)$, gdzie przejścia
 są ograniczeniami, a $U$ przebiegają otwarte otoczenia $x$.
 Otoczenia są uporządkowane przez odwrotną inkluzję;
@@ -109,13 +127,16 @@ Kombinacje liniowe klas obliczamy po ograniczeniu ich
 reprezentantów do wspólnego otoczenia. Wynik nie zależy od
 reprezentantów, gdyż można ponownie ograniczyć sekcje
 do przecięcia otoczeń, na których zachodzą odpowiednie równości.
-Klasę pary $(U,s)$ nazywamy kiełkiem sekcji $s$ w $x$ i oznaczamy $s_x$.
-Morfizm $u:\mathcal F\to\mathcal G$ indukuje $u_x:\mathcal F_x\to
-\mathcal G_x$ przez $u_x(s_x)=(u_U(s))_x$; zgodność z ograniczeniami
-zapewnia niezależność od reprezentanta.
+Klasę pary $(U,s)$ nazywamy kiełkiem (ang.\ \emph{germ})
+sekcji $s$ w $x$ i oznaczamy $s_x$. Kiełek jest elementem
+źdźbła, a nie całym źdźbłem.
+Dla snopu $\mathcal G$ $k$-przestrzeni wektorowych na $X$ morfizm
+$u:\mathcal F\to\mathcal G$ indukuje liniowe odwzorowanie
+$u_x:\mathcal F_x\to\mathcal G_x$ przez $u_x(s_x)=(u_U(s))_x$;
+zgodność z ograniczeniami zapewnia niezależność od reprezentanta.
 \end{definicja}
 
-\begin{lemat}[Dokładność sprawdza się na włóknach]
+\begin{lemat}[Dokładność sprawdza się na źdźbłach]
 \label{lem:stalk-exact-v12}
 Niech $X$ będzie przestrzenią topologiczną,
 a $k$ ciałem. Ciąg morfizmów snopów
@@ -129,16 +150,21 @@ jest dokładny dla każdego $x\in X$.
 \begin{proof}
 Dla dowolnego otwartego $W\subseteq X$ jądro snopowe ma sekcje
 $b\in\mathcal B(W)$ takie, że $v_W(b)=0$. Obraz \emph{snopowy}
-morfizmu $u$ ma nad $W$ sekcje $b$, dla których każdy $x\in W$
-ma otwarte otoczenie $W_x\subseteq W$ i sekcję
+morfizmu $u$ ma nad $W$ sekcje $b\in\mathcal B(W)$, dla których
+każdy $x\in W$ ma otwarte otoczenie $W_x\subseteq W$ i sekcję
 $a^{(x)}\in\mathcal A(W_x)$ z $u_{W_x}(a^{(x)})=b|_{W_x}$. Te lokalnie podnoszalne sekcje tworzą
 podsnop: zgodna rodzina takich sekcji skleja się w $\mathcal B$,
 a lokalne podniesienia pozostają podniesieniami sklejenia.
 Nie wymagamy jednego podniesienia nad całym $W$.
 
-Dla dowolnego $x\in X$ kiełek $b_x$ należy do $\ker v_x$ wtedy
-i tylko wtedy, gdy $v_W(b)$ znika po ograniczeniu do pewnego
-otoczenia $x$. Zatem $(\ker v)_x=\ker v_x$.
+Dla dowolnego $x\in X$ i reprezentanta $b\in\mathcal B(W)$
+na otwartym otoczeniu $W$ punktu $x$, kiełek $b_x$ należy do
+$\ker v_x$ wtedy i tylko wtedy, gdy $v_W(b)$ znika po ograniczeniu
+do pewnego otwartego otoczenia $x$ zawartego w $W$. Zatem $b_x$
+ma reprezentanta w jądrze snopowym dokładnie wtedy, gdy należy do
+$\ker v_x$, co daje $(\ker v)_x=\ker v_x$ jako podprzestrzenie $\mathcal B_x$.
+Włączenie źdźbła podsnopu jest iniektywne, bo równość kiełków
+w $\mathcal B_x$ oznacza równość ich ograniczeń także w podsnopie.
 Podobnie jeśli $b_x=u_x(a_x)$, wybieramy reprezentantów obu kiełków
 na wspólnym otoczeniu i zmniejszamy je tak, aby
 $u(a)=b$ na tym otoczeniu. Otrzymujemy
@@ -146,8 +172,8 @@ $(\operatorname{im}u)_x=\operatorname{im}u_x$; odwrotna inkluzja
 wynika wprost z lokalnej podnoszalności sekcji obrazu.
 
 Jeżeli $\operatorname{im}u=\ker v$, powyższe identyfikacje dają
-dokładność na każdym włóknie. Odwrotnie, załóżmy dokładność wszystkich
-ciągów włókien. Dla $a\in\mathcal A(W)$ wszystkie kiełki $v_W(u_W(a))$
+dokładność na każdym źdźble. Odwrotnie, załóżmy dokładność wszystkich
+ciągów źdźbeł. Dla $a\in\mathcal A(W)$ wszystkie kiełki $v_W(u_W(a))$
 są zerowe, więc sekcja ta jest zerowa przez jednoznaczność sklejania.
 Każdy lokalny obraz należy zatem do jądra. Jeśli zaś
 $b\in\mathcal B(W)$ spełnia $v_W(b)=0$, to $b_x\in\ker v_x=
@@ -159,20 +185,30 @@ lokalne przeciwobrazy mogą nie sklejać się globalnie.
 \end{proof}
 
 \begin{przyklad}[Snop stały a system lokalny]
-Snop stały $k_X$ przyporządkowuje otwartemu $U$
-\emph{lokalnie stałe} funkcje $U\to k$; funkcje te sklejają się
+Niech $X$ będzie przestrzenią topologiczną, a $k$ ciałem.
+Snop stały $k_X$ przyporządkowuje otwartemu $U\subseteq X$
+przestrzeń $k_X(U)$ wszystkich \emph{lokalnie stałych} funkcji
+$U\to k$, z działaniami punktowymi i zwykłymi ograniczeniami
+(lokalnie stała oznacza stała w pewnym otwartym otoczeniu każdego
+punktu dziedziny); funkcje te sklejają się
 punktowo, a lokalna stałość zachowuje się przy sklejaniu.
 Nie należy go mylić ze stałym presnopem $U\mapsto k$:
-na sumie dwóch niepustych rozłącznych zbiorów otwartych możemy
+jeśli $X$ zawiera dwa niepuste rozłączne zbiory otwarte,
+na ich sumie możemy
 niezależnie wybrać dwie wartości funkcji lokalnie stałej.
 Stały presnop z identycznościowymi ograniczeniami nie pozwala
 skleić rodziny o różnych wartościach.
 
-System lokalny z Definicji~\ref{def:system-lokalny-16} o włóknie $k^r$
-i liniowych transportach można opisać snopem lokalnie stałym,
-czyli snopem lokalnie izomorficznym ze snopem stałym $(k^r)_X$,
-jeśli $X$ jest spójna, lokalnie łukowo spójna i półlokalnie jednospójna.
-Wtedy $X$ jest łukowo spójna. Ustalmy punkt $x_0$ i identyfikację
+Niech $r\ge0$ będzie liczbą całkowitą, a $X$ niepustą przestrzenią
+spójną, lokalnie łukowo spójną i półlokalnie jednospójną.
+System lokalny z Definicji~\ref{def:system-lokalny-16}, którego włókna
+są $k$-przestrzeniami wektorowymi wymiaru $r$, a transporty
+izomorfizmami $k$-liniowymi, można opisać snopem lokalnie stałym,
+czyli snopem lokalnie izomorficznym ze snopem stałym $(k^r)_X$
+(lokalnie stałe funkcje o wartościach w $k^r$).
+Wtedy $X$ jest łukowo spójna, bo jej składowe łukowe są otwarte,
+a ich rozkład przy więcej niż jednej składowej przeczyłby spójności.
+Ustalmy punkt $x_0\in X$ i identyfikację
 włókna nad $x_0$ z $k^r$. Transporty wzdłuż pętli dają reprezentację
 $\rho:\pi_1(X,x_0)\to\operatorname{GL}_r(k)$, gdzie
 $\operatorname{GL}_r(k)$ jest grupą odwracalnych macierzy
@@ -182,14 +218,18 @@ biegnącej najpierw po $\alpha$, następnie po $\beta$
 Wtedy $T_{\beta*\alpha}=T_\beta T_\alpha$,
 więc reprezentacja jest homomorfizmem przy tej konwencji.
 
-Odwrotnie, mając taką reprezentację, wybierzmy dla każdego $x$
-drogę $p_x$ z $x_0$ do $x$, przy czym $p_{x_0}$ jest stała.
+Odwrotnie, mając homomorfizm $\rho$ jak wyżej, wybierzmy dla każdego
+$x\in X$ ciągłą drogę $p_x:[0,1]\to X$ z $x_0$ do $x$,
+przy czym $p_{x_0}$ jest stała.
 Włókno nad każdym punktem identyfikujemy z $k^r$.
 Przez $\bar p$ oznaczamy drogę odwrotną do $p$.
-Dla drogi $\gamma:x\to y$ definiujemy
-$T_\gamma=\rho([\bar p_y*\gamma*p_x])$.
+Dla ciągłej drogi $\gamma:[0,1]\to X$ od $x$ do $y$ definiujemy
+$T_\gamma:k^r\to k^r$ przez
+$T_\gamma=\rho([\bar p_y*\gamma*p_x])$, gdzie nawias kwadratowy oznacza
+klasę homotopii pętli o punkcie bazowym $x_0$.
 Transport nie zależy od homotopii $\gamma$ z ustalonymi końcami.
-Dla drogi stałej jest identycznością. Dla $\eta:y\to z$
+Dla drogi stałej jest identycznością. Dla $z\in X$ i ciągłej drogi
+$\eta:[0,1]\to X$ od $y$ do $z$
 mamy
 \[
 T_\eta T_\gamma
@@ -212,15 +252,25 @@ monodromia skonstruowanego systemu jest wyjściową $\rho$.
 
 Jak w konstrukcji nakrycia uniwersalnego
 (Twierdzenie~\ref{thm:uniwersalne-nakrycie}), każdy punkt ma łukowo
-spójne otwarte otoczenie $W$, w którym wszystkie pętle są zerowe
-w $\pi_1(X)$. Na takim $W$ transport między danymi punktami nie
-zależy od wybranej drogi w $W$. Sekcje nad otwartym $U$ definiujemy
-jako rodziny elementów włókien, które lokalnie na takich otoczeniach
-są wyznaczone przez transport jednego elementu. Rodziny sklejają się
-punktowo, a warunek transportu jest lokalny, więc tworzą snop.
-Na $W$ identyfikacja wszystkich włókien przez transport daje snop
-lokalnie stałych funkcji o wartościach w $k^r$.
-Włókno tego snopu w punkcie $x$ identyfikuje się z przestrzenią
+spójne otwarte otoczenie $W$, w którym każda pętla jest homotopijna
+w $X$ do drogi stałej z ustalonym punktem bazowym (własność
+półlokalnej jednospójności i lokalnej spójności łukowej).
+Na takim $W$ transport między danymi punktami nie
+zależy od wybranej drogi w $W$. Sekcje nad otwartym $U\subseteq X$ definiujemy jako rodziny
+$(s_x)_{x\in U}$, gdzie $s_x$ należy do włókna nad $x$, takie że dla
+każdego $x\in U$ istnieje otwarte otoczenie $W\subseteq U$ jak wyżej
+i $s_y=T_\gamma(s_x)$ dla każdego $y\in W$ i każdej drogi $\gamma$
+z $x$ do $y$ w $W$. Działania wektorowe są punktowe, ograniczenia
+usuwają współrzędne spoza mniejszego otwartego zbioru. Liniowość
+transportów zapewnia domknięcie na działania (dla dwóch sekcji
+wybieramy wspólne mniejsze otoczenie). Rodziny sklejają się punktowo,
+a warunek transportu jest lokalny, więc tworzą snop.
+Na takim $W$ wybieramy punkt $w\in W$ i utożsamiamy włókna
+z włóknem nad $w$ przez transport w $W$. Dla każdego otwartego
+$V\subseteq W$ warunek na sekcję jest wtedy równoważny lokalnej
+stałości odpowiadającej funkcji $V\to k^r$; utożsamienia komutują
+z ograniczeniami i dają izomorfizm snopów nad $W$.
+Źdźbło tego snopu w punkcie $x$ identyfikuje się z przestrzenią
 przypisaną do $x$ przez ewaluację kiełka: każdy element
 przedłuża się lokalnie przez transport, a dwa przedłużenia
 o tej samej wartości zgadzają się w mniejszym otoczeniu
@@ -229,7 +279,9 @@ drogi obliczamy, dzieląc jej dziedzinę $[0,1]$ na skończenie
 wiele podprzedziałów o obrazach w takich otoczeniach
 (lemat o liczbie Lebesgue'a dla otwartego pokrycia $[0,1]$).
 Na każdym z nich jest to transport wyjściowego systemu,
-a złożenie daje transport całej drogi. Odzyskujemy tym
+a złożenie daje transport całej drogi. Dla $r=0$ wszystkie włókna
+są zerowe, a grupa $\operatorname{GL}_0(k)$ jest trywialna;
+te same konstrukcje dają snop zerowy. Odzyskujemy tym
 samym wyjściowe transporty i monodromię, bez założenia
 globalnej trywialności.
 \end{przyklad}
@@ -237,52 +289,76 @@ globalnej trywialności.
 \section{Nośnik sekcji i przedłużenie przez zero}
 \begin{definicja}[Sekcja o nośniku zwartym]
 \label{def:gamma-c-v12}
-Niech $X$ będzie lokalnie zwarta i Hausdorffa, a $\mathcal F$
-niech będzie snopem na $X$. Dla otwartego $W\subseteq X$
+Niech $k$ będzie ciałem, $X$ przestrzenią topologiczną,
+a $\mathcal F$ snopem $k$-przestrzeni wektorowych na $X$.
+Dla otwartego $W\subseteq X$
 i $s\in\mathcal F(W)$ określamy nośnik względem $W$:
 $\operatorname{supp}_W(s)=\{x\in W:s_x\ne0\}$.
 Dla $W=X$ piszemy $\operatorname{supp}(s)=\operatorname{supp}_X(s)$.
 Zbiór ten jest domknięty w $W$ na mocy definicji kiełka;
 nie musi być domknięty w $X$, jeśli $W\ne X$.
-Przestrzeń sekcji o nośniku zwartym oznaczamy
+Przestrzeń sekcji globalnych o nośniku zwartym oznaczamy
 \[\Gamma_c(X,\mathcal F)
   :=\{s\in\mathcal F(X):\operatorname{supp}(s)\text{ jest zwarty}\}.\]
 Dla domkniętego $Z\subseteq X$ analogicznie oznaczamy
 $\Gamma_Z(X,\mathcal F)=
 \{s\in\mathcal F(X):\operatorname{supp}(s)\subseteq Z\}$.
-Oba zbiory są podprzestrzeniami liniowymi: nośnik kombinacji
-liniowej jest domkniętym podzbiorem sumy nośników składników,
-a skończona suma zbiorów zwartych jest zwarta.
-Sekcja zerowa ma pusty nośnik.
+Oba zbiory są podprzestrzeniami liniowymi $\mathcal F(X)$.
+Istotnie, dla $s,t\in\mathcal F(X)$ i $a,b\in k$ mamy
+$\operatorname{supp}(as+bt)\subseteq
+\operatorname{supp}(s)\cup\operatorname{supp}(t)$, gdyż poza sumą
+nośników oba kiełki są zerowe, a działania na kiełkach są liniowe.
+Jeżeli nośniki składników są zwarte, ich suma jest zwarta,
+a nośnik kombinacji jest jej domkniętym podzbiorem, więc jest zwarty.
+Jeżeli oba nośniki zawierają się w $Z$, to samo zachodzi dla nośnika
+kombinacji. Sekcja zerowa ma pusty nośnik, który jest zwarty i
+zawiera się w każdym $Z$.
 \end{definicja}
 
 \begin{uwaga}[Skąd domkniętość nośnika?]
-Zbiór punktów $x$ o $s_x=0$ jest otwarty: zerowy kiełek oznacza,
-że na pewnym otoczeniu $x$ sekcja $s$ jest zerowa. Jego dopełnienie
-jest więc domknięte. Dla snopu funkcji jest to zwykłe domknięcie
-zbioru, na którym funkcja jest różna od zera.
+Przy oznaczeniach z poprzedniej definicji zbiór punktów $x\in W$
+o $s_x=0$ jest otwarty w $W$: zerowy kiełek oznacza,
+że istnieje otwarte otoczenie $O\subseteq W$ punktu $x$, na którym
+$s|_O=0$. Wówczas $s_y=0$ dla każdego $y\in O$. Dopełnienie zbioru punktów
+o zerowym kiełku jest więc domknięte w $W$. Dla snopu funkcji o wartościach w $k$
+ze zwykłymi ograniczeniami i działaniami punktowymi nośnik funkcji
+$s$ jest domknięciem w $W$ zbioru $\{y\in W:s(y)\ne0\}$:
+kiełek jest zerowy dokładnie wtedy, gdy istnieje otoczenie
+rozłączne z tym zbiorem.
 \end{uwaga}
 
 \begin{definicja}[Przedłużenie przez zero]
 \label{def:jbang-v12}
-Niech $j:U\hookrightarrow X$ będzie zanurzeniem \emph{otwartym}
-i $\mathcal F$ snopem na $U$. W szczególności $U$ jest
-otwartym podzbiorem $X$, utożsamionym z obrazem zanurzenia.
-Przez $j_!\mathcal F$ oznaczamy snop,
+Niech $k$ będzie ciałem, $X$ przestrzenią topologiczną,
+$U\subseteq X$ otwartym podzbiorem, $j:U\hookrightarrow X$
+kanonicznym zanurzeniem otwartym, a $\mathcal F$ snopem
+$k$-przestrzeni wektorowych na $U$.
+Przez $j_!\mathcal F$ oznaczamy przedłużenie przez zero,
+snop $k$-przestrzeni wektorowych na $X$,
 który ma na otwartym $V\subseteq X$ następujące sekcje:
 \[(j_!\mathcal F)(V)=\{s\in\mathcal F(V\cap U):
 \operatorname{supp}_{V\cap U}(s)\text{ jest domknięty w }V\}.\]
-Warunek nośnika oznacza, że w otoczeniu każdego punktu
-$V\setminus U$ sekcja jest zerowa na części tego otoczenia
-zawartej w $U$. Nie wymaga to istnienia uprzednio zadanego
+Działania liniowe są odziedziczone z $\mathcal F(V\cap U)$,
+a ograniczenie do otwartego $W\subseteq V$ jest ograniczeniem sekcji
+do $W\cap U$. Warunek nośnika jest równoważny temu, że dla każdego
+$x\in V\setminus U$ istnieje otwarte otoczenie $O\subseteq V$
+punktu $x$ takie, że $s|_{O\cap U}=0$.
+Istotnie, domkniętość nośnika daje takie otoczenie w jego dopełnieniu;
+sekcja jest tam zerowa, bo wszystkie jej kiełki są zerowe.
+Odwrotnie, dopełnienie nośnika jest otwarte w $V\cap U$, a więc w $V$;
+wraz z otoczeniami $O$ pokrywa całe dopełnienie nośnika w $V$.
+Konstrukcja nie wymaga istnienia uprzednio zadanego
 snopu na całym $X$, do którego mielibyśmy przedłużać.
-Na włóknach:
+Dla każdego $x\in X$ na źdźbłach zachodzi naturalny izomorfizm
+$k$-przestrzeni wektorowych:
 \[
 (j_!\mathcal F)_x\cong
 \begin{cases}\mathcal F_x,&x\in U,\\0,&x\notin U.\end{cases}
 \]
-Natomiast obraz bezpośredni $j_*\mathcal F$ definiuje wzór
-$(j_*\mathcal F)(V)=\mathcal F(V\cap U)$ dla otwartych $V\subseteq X$.
+Natomiast obraz bezpośredni $j_*\mathcal F$ jest snopem
+$k$-przestrzeni wektorowych na $X$ określonym wzorem
+$(j_*\mathcal F)(V)=\mathcal F(V\cap U)$ dla otwartych $V\subseteq X$,
+z ograniczeniami odziedziczonymi z $\mathcal F$.
 \end{definicja}
 
 Sprawdźmy, że wzór na $j_!\mathcal F$ istotnie określa snop.
@@ -293,31 +369,43 @@ Jeśli nośnik sekcji jest domknięty w $V$, ten zbiór jest domknięty
 w $W$. Nośnik kombinacji liniowej dwóch sekcji jest domknięty
 w $V\cap U$ i zawarty w sumie ich nośników, domkniętej w $V$ i
 zawartej w $U$; jest zatem domknięty w $V$.
-Dla pokrycia $(V_i)$ zbioru $V$ zgodne sekcje sklejają się w
-$\mathcal F(V\cap U)$. Nośnik sklejenia przecina każdy $V_i$
+Dla dowolnego otwartego pokrycia $(V_i)_{i\in I}$ zbioru $V$
+oraz zgodnych sekcji $s_i\in(j_!\mathcal F)(V_i)$ ich ograniczenia
+traktowane jako sekcje $\mathcal F(V_i\cap U)$ sklejają się
+do $s\in\mathcal F(V\cap U)$. Nośnik sklejenia przecina każdy $V_i$
 w nośniku danej sekcji lokalnej, czyli w zbiorze domkniętym
 w $V_i$. Ponieważ $(V_i)$ jest pokryciem otwartym, nośnik jest
 domknięty w $V$. Jednoznaczność wynika z jednoznaczności
-w $\mathcal F$.
+w $\mathcal F$. Dla $V=\varnothing$ otrzymujemy przestrzeń zerową,
+a więc warunek snopowy zachodzi także dla pustego pokrycia.
 
 Jeśli $x\in U$, otoczenia zawarte w $U$ wystarczają do obliczenia
-włókna, a na nich warunek domkniętości nośnika jest automatyczny.
+źdźbła, a na nich warunek domkniętości nośnika jest automatyczny.
+Na takich otoczeniach przestrzenie sekcji i ograniczenia obu snopów
+są identyczne; identyczność indukuje wskazany izomorfizm źdźbeł.
 Jeśli $x\notin U$, nośnik każdej sekcji nad otoczeniem $V$ punktu $x$
 jest domknięty w $V$ i nie zawiera $x$. Na jego otwartym dopełnieniu
-w $V$ sekcja ma wszystkie kiełki zerowe, więc jest zerowa.
+w $V$, po przecięciu z $U$, sekcja ma wszystkie kiełki zerowe,
+więc jej ograniczenie jest zerowe.
 Stąd $(j_!\mathcal F)_x=0$. Wzór na $j_*\mathcal F$ daje snop,
 bo pokrycie $(V_i)$ zbioru $V$ indukuje pokrycie $(V_i\cap U)$
 zbioru $V\cap U$ i stosujemy warunek snopowy dla $\mathcal F$.
 
 \begin{przyklad}[Dlaczego $j_!$ różni się od $j_*$?]
-Niech $X=\R$, $U=(0,1)$ i $\mathcal F=k_U$. Dla $x=0$ mamy
-$(j_!k_U)_0=0$, ale $(j_*k_U)_0\cong k$, gdyż dla małego
-$\varepsilon>0$ funkcje lokalnie stałe na $(0,\varepsilon)$
-mają jedną swobodną wartość, a ograniczenia między takimi
+Niech $k$ będzie ciałem, $X=\R$ z topologią standardową,
+$U=(0,1)$, $j:U\hookrightarrow X$ kanonicznym zanurzeniem,
+a $\mathcal F=k_U$ snopem stałym z poprzedniej sekcji. Dla $x=0$ mamy
+$(j_!k_U)_0=0$, ale $(j_*k_U)_0\cong k$, gdyż dla
+$0<\varepsilon<1$ otoczenia $(-\varepsilon,\varepsilon)$
+tworzą rodzinę współkońcową do obliczenia źdźbła, a funkcje
+lokalnie stałe na $(0,\varepsilon)$
+mają jedną swobodną wartość (przedział jest spójny); ograniczenia między takimi
 przedziałami zachowują tę wartość. Granica prosta jest więc
-izomorficzna z $k$. Identyczny rachunek przy $x=1$ wykorzystuje
-przedziały $(1-\varepsilon,1)$. W punktach $U$ oba snopy mają
-włókno $k$, a w punktach $\R\setminus[0,1]$ oba włókna są zerowe,
+izomorficzna z $k$. Przy $x=1$ otoczenia $(1-\varepsilon,1+\varepsilon)$
+przecinają $U$ w spójnych przedziałach $(1-\varepsilon,1)$;
+ograniczenia znów zachowują jedyną swobodną wartość, więc
+$(j_*k_U)_1\cong k$ i $(j_!k_U)_1=0$. W punktach $U$ oba snopy mają
+źdźbło $k$, a w punktach $\R\setminus[0,1]$ oba źdźbła są zerowe,
 ponieważ istnieje otoczenie rozłączne z $U$. Istotne jest więc, czy
 informację dopuszczamy \emph{aż do brzegu}, czy znikającą przy nim.
 \end{przyklad}
@@ -340,52 +428,101 @@ ale usuwa ich kiełki na brzegu otwartego podzbioru.
 
 \begin{stwierdzenie}[Sekcje na otwartym podzbiorze]
 \label{prop:jbang-sections-v12}
-Niech $X$ będzie lokalnie zwartą przestrzenią Hausdorffa,
-$j:U\hookrightarrow X$ zanurzeniem otwartym,
+Niech $k$ będzie ciałem, $X$ lokalnie zwartą przestrzenią Hausdorffa,
+$U\subseteq X$ otwartym podzbiorem, $j:U\hookrightarrow X$
+kanonicznym zanurzeniem otwartym,
 a $\mathcal F$ snopem $k$-przestrzeni wektorowych na $U$.
 Wówczas zachodzi naturalna identyfikacja
 $\Gamma_c(X,j_!\mathcal F)\cong\Gamma_c(U,\mathcal F)$.
 \end{stwierdzenie}
 \begin{proof}
-Sekcja $j_!\mathcal F$ jest na $X\setminus U$ lokalnie zerowa,
-a więc odpowiada sekcji $\mathcal F$ na $U$ z zerowym przedłużeniem.
-Jeśli jej nośnik jest zwarty w $X$, to leży w $U$ i jest
-zwarty również w $U$; topologia podprzestrzeni na tym nośniku
-jest taka sama w obu przypadkach.
+Niech $t\in\Gamma_c(X,j_!\mathcal F)$. Z definicji
+$j_!\mathcal F$ sekcja $t$ odpowiada sekcji $s\in\mathcal F(U)$,
+której nośnik jest domknięty w $X$. Izomorfizmy źdźbeł nad $U$
+oraz zerowe źdźbła poza $U$ dają równość zbiorów
+$\operatorname{supp}_X(t)=\operatorname{supp}_U(s)\subseteq U$.
+Jeżeli ten zbiór jest zwarty w $X$, to jest zwarty również w $U$,
+gdyż jego topologia podprzestrzeni jest w obu przypadkach taka sama.
+Otrzymujemy zatem liniowe odwzorowanie $t\mapsto s$ do
+$\Gamma_c(U,\mathcal F)$.
 W drugą stronę niech $s\in\Gamma_c(U,\mathcal F)$ i
 $K=\operatorname{supp}_U(s)$. Z ciągłości zanurzenia $K$ jest
 zwarty w $X$, a ponieważ $X$ jest Hausdorffa, $K$ jest domknięty
 w $X$. Wobec definicji $j_!\mathcal F$ sekcja $s$ wyznacza sekcję
 nad $X$ o tym samym nośniku $K$, zatem należy do
-$\Gamma_c(X,j_!\mathcal F)$. Obie konstrukcje zachowują liniowe
-kombinacje i są odwrotne: na $U$ nie zmieniają sekcji, a poza $U$
-kiełki przedłużenia są zerowe. Morfizmy snopów komutują z ograniczeniami
-i nie powiększają nośników, więc konstrukcje są naturalne.
+$\Gamma_c(X,j_!\mathcal F)$. Obie konstrukcje zachowują kombinacje liniowe i są wzajemnie odwrotne,
+ponieważ opisują tę samą sekcję nad $U$ w definicyjnym podzbiorze
+$(j_!\mathcal F)(X)\subseteq\mathcal F(U)$.
+Dla morfizmu $u:\mathcal F\to\mathcal G$ snopów
+$k$-przestrzeni wektorowych na $U$ i $s\in\mathcal F(U)$ mamy
+$\operatorname{supp}_U(u_U(s))\subseteq\operatorname{supp}_U(s)$,
+ponieważ $u_x$ jest liniowe na każdym źdźble.
+To samo rozumowanie obowiązuje nad dowolnym otwartym $V\cap U$.
+Wzór $(j_!u)_V(s)=u_{V\cap U}(s)$ dla otwartego $V\subseteq X$
+i $s\in(j_!\mathcal F)(V)$ definiuje więc morfizm
+$j_!\mathcal F\to j_!\mathcal G$: nowy nośnik jest domknięty w
+$V\cap U$ i zawarty w starym nośniku domkniętym w $V$, zatem
+jest domknięty w $V$. Zgodność z ograniczeniami wynika ze
+zgodności morfizmu $u$ z ograniczeniami. Obie identyfikacje komutują z tymi
+odwzorowaniami, co daje naturalność względem $\mathcal F$.
+Przy $U=\varnothing$ obie przestrzenie są zerowe; przy $U=X$
+identyfikacja jest identycznością.
 \end{proof}
 
 \section{Kohomologia snopów i kohomologia z nośnikami}
 \begin{definicja}[Funktory pochodne sekcji]
 \label{def:sheaf-cohom-v12}
-Oznaczmy przez $\Gamma(X,\mathcal F)=\mathcal F(X)$ funktor
-sekcji globalnych. Funktory $\Gamma$, $\Gamma_c$ oraz $\Gamma_Z$
-są addytywne i lewostronnie dokładne. Istotnie, dla krótkiego
-ciągu dokładnego snopów sekcja środkowego snopu, której obraz
-jest zerowy, ma lokalne podniesienia do pierwszego snopu.
-Są one jednoznaczne, gdyż pierwsza strzałka jest monomorfizmem,
-więc sklejają się do sekcji globalnej. Na włóknach monomorfizm
-nie zmienia zbioru punktów o niezerowym kiełku; podniesienie
-zachowuje zatem także warunek na nośnik.
+Niech $k$ będzie ciałem, $X$ przestrzenią topologiczną,
+a $Z\subseteq X$ ustalonym podzbiorem domkniętym.
+Oznaczmy przez $\Gamma(X,\mathcal F)=\mathcal F(X)$ przestrzeń
+sekcji globalnych snopu $\mathcal F$ przestrzeni wektorowych nad $k$.
+Funktory $\Gamma(X,-)$, $\Gamma_c(X,-)$ oraz $\Gamma_Z(X,-)$
+mają dziedzinę w kategorii snopów $k$-przestrzeni wektorowych na $X$,
+a przeciwdziedzinę w kategorii przestrzeni wektorowych nad $k$.
+Dla morfizmu $u:\mathcal F\to\mathcal G$ snopów na $X$ funktor
+przyporządkowuje $u_X$ lub jego ograniczenie do odpowiedniej
+podprzestrzeni sekcji z nośnikiem. Dla $s\in\mathcal F(X)$ i
+$x\in X$ mamy $(u_X(s))_x=u_x(s_x)$, więc nośnik obrazu
+zawiera się w nośniku $s$.
+Z liniowości $u_X$ oraz punktowych działań na morfizmach wynika
+addytywność tych funktorów.
+Są one również lewostronnie dokładne. Istotnie, niech
+$0\to\mathcal A\xrightarrow{u}\mathcal B\xrightarrow{v}\mathcal C\to0$
+będzie krótkim ciągiem dokładnym snopów $k$-przestrzeni wektorowych
+na $X$. Jeśli $s\in\mathcal B(X)$ spełnia $v_X(s)=0$, to z opisu
+obrazu snopowego w dowodzie Lematu~\ref{lem:stalk-exact-v12}
+wynikają lokalne podniesienia $s$ do $\mathcal A$.
+Są one jednoznaczne na przecięciach swoich dziedzin, gdyż $u$
+jest monomorfizmem, więc sklejają się do $t\in\mathcal A(X)$
+z $u_X(t)=s$. Odwrotnie, $v_Xu_X=0$, a $u_X$ jest iniektywne.
+Na źdźbłach $u_x$ jest iniektywne, więc $t_x=0$ dokładnie wtedy,
+gdy $s_x=0$. Stąd $\operatorname{supp}_X(t)=\operatorname{supp}_X(s)$;
+podniesienie zachowuje zarówno zwartość nośnika, jak i warunek
+zawierania nośnika w $Z$.
 
-Dla snopu $\mathcal F$ na $X$ wybieramy rezolucję iniektywną
+Dla snopu $\mathcal F$ $k$-przestrzeni wektorowych na $X$
+wybieramy rezolucję iniektywną
 $0\to\mathcal F\to\mathcal I^0\to\mathcal I^1\to\cdots$
 w kategorii snopów $k$-przestrzeni wektorowych, czyli dokładny
-ciąg z iniektywnymi snopami $\mathcal I^q$ dla $q\ge0$.
-Iniektywność oznacza możliwość przedłużenia morfizmu do
-$\mathcal I^q$ wzdłuż dowolnego monomorfizmu.
-Dla lewostronnie dokładnego funktora $T$ oznaczamy jego prawe
-funktory pochodne przez $R^qT$; są to kohomologie kompleksu
-$T(\mathcal I^\bullet)$. Totalny prawy funktor pochodny $RT$
-ma wartość reprezentowaną przez ten kompleks. Definiujemy
+ciąg z iniektywnymi snopami $\mathcal I^q$ dla całkowitych $q\ge0$.
+Iniektywność snopu $\mathcal I^q$ oznacza, że dla każdego
+monomorfizmu $m:\mathcal A\to\mathcal B$ i każdego morfizmu
+$f:\mathcal A\to\mathcal I^q$ w tej kategorii istnieje morfizm
+$g:\mathcal B\to\mathcal I^q$ taki, że $g\circ m=f$.
+Istnienie takich rezolucji uzasadniamy w poniższej uwadze.
+Przez $\mathcal I^\bullet$ rozumiemy kompleks bez członu $\mathcal F$,
+z wyrazami $\mathcal I^q$ dla całkowitych $q\ge0$ i zerami w
+stopniach ujemnych. Dla dowolnego z trzech powyższych funktorów $T$
+jego prawe funktory pochodne $R^qT$ mają wartości
+$R^qT(\mathcal F)=H^q(T(\mathcal I^\bullet))$ dla $q\ge0$;
+kohomologia kompleksu jest ilorazem jądra różniczki w danym
+stopniu przez obraz poprzedniej różniczki.
+Zapis $RT(\mathcal F)$ oznacza wartość totalnego prawego
+funktora pochodnego na snopie $\mathcal F$ (traktowanym jako
+kompleks w stopniu zero), reprezentowaną przez kompleks
+$T(\mathcal I^\bullet)$ z dokładnością do quasi-izomorfizmu,
+czyli odwzorowania kompleksów indukującego izomorfizmy kohomologii
+we wszystkich stopniach. Definiujemy dla całkowitych $q\ge0$
 \[
 H^q(X,\mathcal F)=H^q\bigl(\Gamma(X,\mathcal I^\bullet)\bigr),
 \quad H_c^q(X,\mathcal F)
@@ -398,39 +535,74 @@ zwartymi oraz kohomologia lokalna z nośnikiem w $Z$.
 Ich niezależność od wyboru rezolucji wynika z twierdzenia
 porównawczego dla rezolucji iniektywnych
 (\atlasref{KAT-24::cat:thm:derived-well-defined}{KAT-24: dobrze określone funktory pochodne}).
+Korzystamy z abelowości kategorii snopów przestrzeni wektorowych:
+jądra i obrazy snopowe opisano przy Lemacie~\ref{lem:stalk-exact-v12},
+a kojądro morfizmu $u:\mathcal A\to\mathcal B$ otrzymujemy przez
+przejście od presnopu $W\mapsto\mathcal B(W)/u_W(\mathcal A(W))$
+do jego snopu stowarzyszonego (snopu wyposażonego w uniwersalny
+morfizm z tego presnopu do snopu).
+Istnienie dostatecznej liczby obiektów iniektywnych wykażemy poniżej.
 Morfizmy porównawcze w obu kierunkach są odwrotne z dokładnością
 do homotopii kołańcuchowej; addytywne funktory sekcji zachowują
-równania homotopii. W stopniu zerowym odzyskujemy odpowiedni
-funktor sekcji, a w ujemnych stopniach wszystkie grupy są zerowe.
+równania homotopii. W stopniu zerowym lewostronna dokładność $T$
+daje $T(\mathcal F)\cong\ker(T(\mathcal I^0)\to T(\mathcal I^1))$,
+więc odzyskujemy odpowiedni funktor sekcji. W ujemnych stopniach
+definiujemy wszystkie grupy jako zerowe.
 \end{definicja}
 
 \begin{uwaga}[Co zakładamy z algebry homologicznej?]
 Istnienie dostatecznej liczby snopów iniektywnych można w naszym
 przypadku uzasadnić bez dodatkowych założeń o $X$.
-Dla punktu $x$ i przestrzeni wektorowej $E$ niech $i_{x*}E$
-oznacza snop, którego sekcje nad $U$ są równe $E$, gdy $x\in U$,
-i zeru w przeciwnym razie. Ograniczenia są identycznościami
-albo odwzorowaniami do zera. Morfizm do tego snopu odpowiada
-odwzorowaniu liniowemu z włókna w $x$ do $E$: na otoczeniu $x$
-stosuje się odwzorowanie do kiełka, a na pozostałych zbiorach zero.
-Ponieważ branie włókna jest dokładne (Lemat~\ref{lem:stalk-exact-v12}),
-a każda przestrzeń wektorowa nad ciałem jest iniektywna,
-snop $i_{x*}E$ jest iniektywny. Iloczyn snopów iniektywnych jest
-iniektywny, gdyż morfizm do iloczynu przedłużamy w każdym składniku.
+Dla punktu $x\in X$ i przestrzeni wektorowej $E$ nad $k$
+niech $i_{x*}E$ oznacza snop $k$-przestrzeni wektorowych na $X$,
+którego sekcje nad otwartym $W\subseteq X$ są równe $E$, gdy
+$x\in W$, i przestrzeni zerowej w przeciwnym razie.
+Ograniczenia są identycznościami, jeśli oba zbiory zawierają $x$,
+albo jedynymi odwzorowaniami do zera w pozostałych przypadkach.
+Warunek snopowy zachodzi: jeśli pokrycie zawiera $x$ w kilku
+swoich elementach, zgodność na ich przecięciach wymusza tę samą
+wartość w $E$; jeśli $x$ nie należy do pokrywanego zbioru,
+wszystkie sekcje są zerowe.
+Dla snopu $\mathcal A$ morfizm $\phi:\mathcal A\to i_{x*}E$
+odpowiada odwzorowaniu liniowemu $\lambda:\mathcal A_x\to E$:
+na otoczeniu $W$ punktu $x$ mamy $\phi_W(s)=\lambda(s_x)$,
+a poza takimi otoczeniami $\phi_W$ jest zerowe.
+Odwrotnie, zgodność morfizmu z ograniczeniami otoczeń $x$
+zapewnia, że $\lambda(s_x)=\phi_W(s)$ nie zależy od reprezentanta
+kiełka, i daje odwzorowanie odwrotne do powyższej konstrukcji.
+Ponieważ branie źdźbła jest dokładne (Lemat~\ref{lem:stalk-exact-v12}),
+a każde odwzorowanie liniowe z podprzestrzeni do $E$ można
+przedłużyć na całą przestrzeń (uzupełniając bazę podprzestrzeni
+do bazy), snop $i_{x*}E$ jest iniektywny:
+dla monomorfizmu $\mathcal A\to\mathcal B$ przedłużamy odpowiadające
+morfizmowi odwzorowanie $\mathcal A_x\to E$ do $\mathcal B_x\to E$.
+Iloczyn snopów iniektywnych jest iniektywny, gdyż sekcje iloczynu
+są iloczynami przestrzeni sekcji (warunki sklejania sprawdza się
+składnikowo), a morfizm do iloczynu przedłużamy w każdym składniku.
 Morfizm $\mathcal F\to\prod_{x\in X}i_{x*}\mathcal F_x$
-wysyłający sekcję na rodzinę jej kiełków jest monomorfizmem
-przez jednoznaczność sklejania. Iterując konstrukcję dla kolejnych
-kojąder, otrzymujemy rezolucję iniektywną.
-Ogólny formalizm funktorów pochodnych pozostaje w CAT-24;
+ma nad otwartym $W$ postać $s\mapsto(s_x)_{x\in W}$,
+z zerowymi składnikami dla $x\notin W$. Jest zgodny z
+ograniczeniami i iniektywny nad każdym otwartym $W$ przez
+jednoznaczność sklejania; zatem jest monomorfizmem.
+Iterując konstrukcję dla kolejnych kojąder, otrzymujemy rezolucję
+iniektywną: jeśli $K^0=\mathcal F$, a $K^q\to\mathcal I^q$
+jest skonstruowanym monomorfizmem, definiujemy $K^{q+1}$ jako
+jego kojądro i różniczkę jako złożenie
+$\mathcal I^q\to K^{q+1}\to\mathcal I^{q+1}$.
+Jądro kolejnej różniczki jest obrazem poprzedniej z dokładności
+ciągu $0\to K^{q+1}\to\mathcal I^{q+1}\to K^{q+2}\to0$.
+Ogólny formalizm funktorów pochodnych pozostaje w KAT-24;
 nie powtarzamy jego dowodów.
 \end{uwaga}
 
 \begin{lemat}[Ciąg Mayera--Vietorisa ze zwartymi nośnikami]
 \label{lem:sheaf-mv-v12}
-Niech $X$ będzie lokalnie zwartą przestrzenią Hausdorffa,
+Niech $k$ będzie ciałem, $X$ lokalnie zwartą przestrzenią Hausdorffa,
 $X=U\cup V$ pokryciem otwartym, a $\mathcal F$ snopem
-$k$-przestrzeni wektorowych na $X$. Zachodzi naturalny
-długi ciąg dokładny
+$k$-przestrzeni wektorowych na $X$. Zachodzi naturalny względem
+$\mathcal F$ długi ciąg dokładny $k$-przestrzeni wektorowych
+(dla całkowitych $q\ge0$, rozpoczynający się od zera przed
+$H_c^0(U\cap V,\mathcal F)$)
 \[
 \cdots\longrightarrow H_c^q(U\cap V,\mathcal F)
 \longrightarrow H_c^q(U,\mathcal F)\oplus H_c^q(V,\mathcal F)
@@ -443,7 +615,7 @@ wskazanego otwartego podzbioru.
 \begin{proof}
 Niech $a:U\cap V\hookrightarrow X$, $j:U\hookrightarrow X$
 i $l:V\hookrightarrow X$ oznaczają zanurzenia otwarte.
-Sprawdzenie na włóknach (Lemat~\ref{lem:stalk-exact-v12}) daje krótki
+Sprawdzenie na źdźbłach (Lemat~\ref{lem:stalk-exact-v12}) daje krótki
 ciąg dokładny snopów
 \[
 0\longrightarrow a_!(\mathcal F|_{U\cap V})
@@ -451,8 +623,21 @@ ciąg dokładny snopów
  j_!(\mathcal F|_U)\oplus l_!(\mathcal F|_V)
 \xrightarrow{\,(s,t)\mapsto s+t\,}\mathcal F\longrightarrow0.
 \]
-Strzałki są określone przez przedłużanie sekcji przez zero
-i ich dodawanie. Dla $x\in U\cap V$ otrzymujemy ciąg
+Aby określić strzałki, niech $W\subseteq X$ będzie otwarty.
+Sekcja pierwszego snopu nad $W$ jest sekcją nad $W\cap U\cap V$
+o nośniku domkniętym w $W$. Oznaczmy ten nośnik przez $K$. Zbiory $W\cap U\cap V$ oraz
+$(W\cap U)\setminus K$ pokrywają $W\cap U$, a zbiory
+$W\cap U\cap V$ oraz $(W\cap V)\setminus K$ pokrywają $W\cap V$.
+Na pierwszym elemencie każdego pokrycia bierzemy daną sekcję,
+na drugim sekcję zerową:
+na przecięciu z dopełnieniem nośnika sekcja jest zerowa.
+Przedłużenia mają ten sam nośnik domknięty w $W$, więc należą
+do odpowiednich składników środkowego snopu; drugi składnik
+bierzemy ze znakiem minus. Dla sekcji każdego z tych składników
+sklejamy w ten sam sposób z zerem na dopełnieniu jej nośnika
+w $W$, otrzymując sekcję $\mathcal F(W)$, i dodajemy wyniki.
+Sklejanie jest jednoznaczne, liniowe i zgodne z ograniczeniami,
+więc określa morfizmy snopów. Dla $x\in U\cap V$ otrzymujemy ciąg
 $0\to\mathcal F_x\to\mathcal F_x\oplus\mathcal F_x\to
 \mathcal F_x\to0$. Pierwsza strzałka jest różnowartościowa,
 druga jest surjektywna, a jej jądro składa się dokładnie
@@ -465,12 +650,19 @@ stosujemy do lewostronnie dokładnego $\Gamma_c(X,-)$.
 
 Do identyfikacji jego członów potrzebujemy zgodności
 \[
-R\Gamma_c(X,j_!\mathcal G)\simeq R\Gamma_c(U,\mathcal G).
+R\Gamma_c(X,j_!\mathcal G)\simeq R\Gamma_c(U,\mathcal G)
 \]
+dla dowolnego snopu $\mathcal G$ $k$-przestrzeni wektorowych na $U$,
+gdzie $\simeq$ oznacza izomorfizm wartości funktorów pochodnych,
+reprezentowanych przez kompleksy izomorficzne z dokładnością
+do quasi-izomorfizmu.
 Wyjaśnijmy precyzyjnie jej podstawę. Snop na przestrzeni lokalnie
-zwartej Hausdorffa nazywamy miękkim względem zbiorów zwartych
-(ang.\ \emph{c-soft}), jeśli każda sekcja jego ograniczenia do
-dowolnego zwartego podzbioru przedłuża się do sekcji globalnej.
+zwartej Hausdorffa $Y$ nazywamy miękkim względem zbiorów zwartych
+(ang.\ \emph{c-soft}), jeśli dla każdego zwartego $K\subseteq Y$
+odwzorowanie ograniczenia z przestrzeni sekcji globalnych snopu
+do przestrzeni sekcji jego ograniczenia do podprzestrzeni $K$
+jest surjektywne. Ograniczenie do niekoniecznie otwartego $K$
+oznacza snop odwrotnego obrazu względem inkluzji $K\hookrightarrow Y$.
 Korzystamy jawnie z twierdzeń teorii snopów: snopy iniektywne
 są miękkie względem zbiorów zwartych, takie snopy są acykliczne
 względem $\Gamma_c$ (ich wyższe prawe funktory pochodne znikają),
@@ -482,8 +674,11 @@ propozycję 5.17.
 Nie zakładamy, że $j_!$ zachowuje iniektywność.
 
 Wybieramy rezolucję iniektywną $\mathcal G\to\mathcal J^\bullet$
-na $U$. Funktor $j_!$ jest dokładny, gdyż na włóknach jest
-identycznością wewnątrz $U$ i funktorem zerowym poza $U$.
+na $U$. Funktor $j_!$ jest addytywny (na morfizmach działa
+jak w dowodzie Stwierdzenia~\ref{prop:jbang-sections-v12}) i dokładny,
+gdyż na źdźbłach morfizm indukuje to samo odwzorowanie wewnątrz $U$
+i jedyne odwzorowanie przestrzeni zerowych poza $U$;
+stosujemy Lemat~\ref{lem:stalk-exact-v12}.
 Zatem $j_!\mathcal J^\bullet$ jest rezolucją $j_!\mathcal G$
 o składnikach acyklicznych względem $\Gamma_c(X,-)$.
 Twierdzenie o rezolucjach acyklicznych
@@ -492,7 +687,16 @@ pozwala użyć jej do obliczenia kohomologii.
 Stwierdzenie~\ref{prop:jbang-sections-v12} daje w każdym stopniu
 naturalny izomorfizm
 $\Gamma_c(X,j_!\mathcal J^q)\cong\Gamma_c(U,\mathcal J^q)$,
-zgodny z różniczkami. To dowodzi żądanej zgodności pochodnej.
+zgodny z różniczkami. Aby otrzymać identyfikację kompleksów
+z dokładnością do quasi-izomorfizmu, wybieramy morfizm rezolucji
+$j_!\mathcal J^\bullet\to\mathcal I^\bullet$ przedłużający
+identyczność snopu $j_!\mathcal G$, gdzie $\mathcal I^\bullet$
+jest rezolucją iniektywną tego snopu na $X$. Taki morfizm
+konstruuje się stopień po stopniu dzięki iniektywności składników
+kompleksu docelowego i dokładności rezolucji źródłowej.
+Po zastosowaniu $\Gamma_c(X,-)$ jest to quasi-izomorfizm
+na mocy twierdzenia o rezolucjach acyklicznych. Wraz z powyższym
+izomorfizmem kompleksów daje żądaną zgodność pochodną.
 Zbiory $U,V,U\cap V$ są otwartymi podzbiorami przestrzeni
 lokalnie zwartej Hausdorffa, więc również mają te własności.
 Stosując ten sam argument do $a$ i $l$, identyfikujemy wszystkie
@@ -500,13 +704,16 @@ człony długiego ciągu z grupami w tezie.
 \end{proof}
 
 \begin{przyklad}[Obliczenie $H_c^*(\R;k)$]
-Niech $U=(-\infty,1)$, $V=(0,\infty)$, więc $U\cap V=(0,1)$
+Niech $k$ będzie ciałem, $\R$ prostą z topologią standardową,
+$U=(-\infty,1)$, $V=(0,\infty)$, więc $U\cap V=(0,1)$
 i $\R=U\cup V$. Każdy z tych trzech zbiorów jest homeomorficzny
 z $\R$, dlatego w tym przykładzie ciąg Mayera--Vietorisa
 sam nie oblicza nieznanej grupy. Zamiast kołowego rozumowania
 używamy Definicji~\ref{def:compact-support-cohom-v11} dla
-kohomologii singularnej. Przedziały $K_n=[-n,n]$, $n\ge1$,
-tworzą rodzinę współkońcową wśród zwartych podzbiorów $\R$.
+kohomologii singularnej ze współczynnikami w $k$ (traktowanym
+jako grupa addytywna). Przedziały $K_n=[-n,n]$, $n\ge1$ całkowite,
+tworzą rodzinę współkońcową wśród zwartych podzbiorów $\R$,
+gdyż każdy zwarty podzbiór prostej jest ograniczony.
 Dopełnienie $K_n$ ma dwie ściągalne składowe, a $\R$ jest
 ściągalna. Długi ciąg pary $(\R,\R\setminus K_n)$ redukuje się
 w stopniach $0,1$ do ciągu
@@ -515,12 +722,19 @@ w stopniach $0,1$ do ciągu
 \xrightarrow{a\mapsto(a,a)}k^2
 \to H^1(\R,\R\setminus K_n;k)\to0.
 \]
-Pozostałe grupy dodatnich stopni znikają.
-Strzałka diagonalna jest różnowartościowa, a jej kojądro
-identyfikujemy z $k$ przez $(a,b)\mapsto b-a$.
-Ograniczenia do dopełnień większych przedziałów zachowują
-wartości na lewej i prawej składowej, więc wszystkie przejścia
-w stopniu $1$ odpowiadają identyczności na $k$.
+W stopniach $q\ge2$ grupy względne znikają, ponieważ
+$H^{q-1}(\R\setminus K_n;k)=H^q(\R;k)=0$.
+Strzałka diagonalna $k\to k^2$ jest różnowartościowa, więc
+$H^0(\R,\R\setminus K_n;k)=0$. Jej kojądro identyfikujemy z $k$
+przez odwzorowanie $k^2\to k$, $(a,b)\mapsto b-a$, które jest surjektywne
+i którego jądro jest obrazem strzałki diagonalnej.
+Dla całkowitych $m\ge n$ inkluzja par
+$(\R,\R\setminus K_m)\to(\R,\R\setminus K_n)$ indukuje
+przejście w układzie skierowanym z indeksu $n$ do $m$.
+Ograniczenie do dopełnienia większego przedziału zachowuje
+wartości na lewej i prawej składowej. Z naturalności długiego
+ciągu pary wynika, że przejścia na kojądrach w stopniu $1$
+odpowiadają identyczności na $k$.
 Granica prosta daje $H_c^1(\R;k)\cong k$ i zanik w innych
 stopniach. Aby przenieść wynik na snop stały $k_\R$, korzystamy
 z jawnie przyjętego twierdzenia porównawczego o kohomologii
@@ -539,8 +753,12 @@ nerwach pokryć z \emph{kohomologią \v{C}echa snopu}, której
 współczynniki stanowią sekcje snopu na przecięciach otwartych.
 
 \begin{definicja}[Kołańcuchy \v{C}echa ze współczynnikami w snopie]
-Niech $\mathcal U=(U_i)_{i\in I}$ będzie uporządkowanym pokryciem
-otwartym $X$, a $\mathcal F$ snopem abelowym. Definiujemy
+Niech $X$ będzie przestrzenią topologiczną, $I$ zbiorem
+liniowo uporządkowanym, $\mathcal U=(U_i)_{i\in I}$ pokryciem
+otwartym $X$, a $\mathcal F$ snopem grup abelowych na $X$.
+Dla całkowitego $q\ge0$ definiujemy grupę kołańcuchów i homomorfizm
+$\delta:\check C^q(\mathcal U,\mathcal F)\to
+\check C^{q+1}(\mathcal U,\mathcal F)$:
 \[
 \check C^q(\mathcal U,\mathcal F)
 =\prod_{i_0<\cdots<i_q}\mathcal F(U_{i_0}\cap\cdots\cap U_{i_q}),
@@ -550,41 +768,61 @@ otwartym $X$, a $\mathcal F$ snopem abelowym. Definiujemy
 c_{i_0\cdots\widehat{i_j}\cdots i_{q+1}}
 \big|_{U_{i_0}\cap\cdots\cap U_{i_{q+1}}}.
 \]
-Symbol $\widehat{i_j}$ oznacza pominięcie indeksu $i_j$.
-Dla pustego przecięcia przestrzeń sekcji jest zerowa.
-Mamy $\delta^2=0$: dla ustalonej pary pomijanych indeksów
-$i_a,i_b$, $a<b$, te same ograniczenia występują dwukrotnie
-ze znakami $(-1)^{a+b-1}$ i $(-1)^{a+b}$, więc się znoszą.
-Kohomologię tego kompleksu oznaczamy
-$\check H^q(\mathcal U,\mathcal F)$.
+Tutaj $c\in\check C^q(\mathcal U,\mathcal F)$, a symbol
+$\widehat{i_j}$ oznacza pominięcie indeksu $i_j$. Iloczyn
+jest iloczynem grup abelowych; dla snopu przestrzeni wektorowych nad ciałem $k$
+jest iloczynem takich przestrzeni, a $\delta$ jest liniowa.
+Sekcje nad zbiorem pustym tworzą grupę zerową, podobnie iloczyn
+po pustym zbiorze indeksów. W stopniach ujemnych przyjmujemy
+zerowe grupy kołańcuchów.
+Mamy $\delta^2=0$: w składowej o indeksach $i_0<\cdots<i_{q+2}$
+dla ustalonych pomijanych pozycji $a<b$ te same ograniczenia
+występują dwukrotnie, ze znakami $(-1)^{a+b-1}$ i $(-1)^{a+b}$.
+Wynika to z przechodniości ograniczeń oraz zmiany pozycji $b$
+na $b-1$ po wcześniejszym pominięciu pozycji $a$.
+Składniki znoszą się parami. Kohomologię tego kompleksu oznaczamy
+$\check H^q(\mathcal U,\mathcal F)=
+\ker(\delta:\check C^q\to\check C^{q+1})/
+\operatorname{im}(\delta:\check C^{q-1}\to\check C^q)$,
+gdzie wszystkie grupy kołańcuchów dotyczą ustalonego pokrycia i snopu.
 \end{definicja}
 
-\begin{stwierdzenie}[Pierwsza przeszkoda sklejania]
+\begin{stwierdzenie}[Stopień zerowy i sklejanie]
 Niech $X$ będzie przestrzenią topologiczną,
 $\mathcal F$ snopem abelowym na $X$,
-a $\mathcal U=(U_i)_{i\in I}$ uporządkowanym pokryciem otwartym $X$.
-Wówczas istnieje naturalny izomorfizm
+a $\mathcal U=(U_i)_{i\in I}$ pokryciem otwartym $X$
+indeksowanym zbiorem liniowo uporządkowanym.
+Wówczas istnieje naturalny względem $\mathcal F$ izomorfizm grup
 $\check H^0(\mathcal U,\mathcal F)\cong\mathcal F(X)$.
 \end{stwierdzenie}
 \begin{proof}
-Zero-kocykl to rodzina sekcji $(s_i)$ spełniająca
-$s_j|_{U_i\cap U_j}=s_i|_{U_i\cap U_j}$.
+Kocykl stopnia zerowego to rodzina $(s_i)_{i\in I}$,
+$s_i\in\mathcal F(U_i)$, spełniająca
+$s_j|_{U_i\cap U_j}=s_i|_{U_i\cap U_j}$ dla wszystkich $i<j$.
+Równości te są równoważne zgodności dla każdej pary indeksów.
 Warunek snopowy daje dokładnie jedną sekcję na całym $X$.
-W standardowym kompleksie \v{C}echa nie ma kołańcuchów stopnia $-1$,
-zatem w stopniu zerowym nie bierzemy ilorazu przez żadne kobrzegi.
+Odwrotnie, każda sekcja globalna wyznacza taki kocykl przez
+ograniczenie. Ograniczenie i sklejanie są homomorfizmami
+wzajemnie odwrotnymi, również dla pustego pokrycia pustej
+przestrzeni. Ponieważ $\check C^{-1}=0$, kohomologia stopnia
+zerowego jest dokładnie grupą kocykli. Morfizmy snopów komutują
+z ograniczeniami i z jednoznacznym sklejaniem, co daje naturalność.
 \end{proof}
 
 \begin{twierdzenie}[Kiedy \v{C}ech oblicza kohomologię snopów?]
 \label{thm:leray-sheaf-v12}
-Niech $X$ będzie przestrzenią topologiczną,
+Niech $k$ będzie ciałem, $X$ przestrzenią topologiczną,
 $\mathcal F$ snopem $k$-przestrzeni wektorowych na $X$,
-a $\mathcal U=(U_i)_{i\in I}$ uporządkowanym pokryciem otwartym $X$.
-Jeżeli dla każdego niepustego skończonego przecięcia
-$U_{i_0}\cap\cdots\cap U_{i_q}$ oraz każdego $r>0$ mamy
-$H^r(U_{i_0}\cap\cdots\cap U_{i_q},\mathcal F)=0$,
-to naturalne odwzorowanie
+a $\mathcal U=(U_i)_{i\in I}$ pokryciem otwartym $X$ indeksowanym
+zbiorem liniowo uporządkowanym.
+Jeżeli dla każdego całkowitego $q\ge0$, każdej rodziny indeksów
+$i_0<\cdots<i_q$ o niepustym przecięciu
+$W=U_{i_0}\cap\cdots\cap U_{i_q}$ oraz każdego całkowitego $r>0$ mamy
+$H^r(W,\mathcal F|_W)=0$,
+to naturalne względem snopu odwzorowanie porównawcze
 $\check H^m(\mathcal U,\mathcal F)\to H^m(X,\mathcal F)$
-jest izomorfizmem dla każdego $m\ge0$.
+jest izomorfizmem $k$-przestrzeni wektorowych dla każdego
+całkowitego $m\ge0$.
 \end{twierdzenie}
 \begin{proof}[Podwójny kompleks i dwie filtracje]
 Niech $\mathcal F\to\mathcal I^\bullet$ będzie rezolucją
@@ -592,18 +830,29 @@ iniektywną. Dla uporządkowanego pokrycia $\mathcal U$
 oznaczamy $U_{i_0\cdots i_p}:=U_{i_0}\cap\cdots\cap U_{i_p}$
 i wprowadzamy dwukompleks
 $C^{p,q}=\prod_{i_0<\cdots<i_p}
-\Gamma(U_{i_0\cdots i_p},\mathcal I^q)$ dla $p,q\ge0$,
-z różniczką całkowitą
-$D=\delta+(-1)^p d_{\mathcal I}$ na $C^{p,q}$.
-Obie filtracje są w pierwszej ćwiartce, zatem w każdym
-stopniu całkowitym występuje skończenie wiele par $(p,q)$;
-standardowe twierdzenie o zbieżności ma tu zastosowanie.
+\Gamma(U_{i_0\cdots i_p},\mathcal I^q)$ dla całkowitych
+$p,q\ge0$, z ograniczeniem snopu do wskazanego przecięcia.
+Pozioma różniczka $\delta:C^{p,q}\to C^{p+1,q}$ jest różniczką
+\v{C}echa, a pionowa $d_{\mathcal I}:C^{p,q}\to C^{p,q+1}$
+jest indukowana przez różniczki rezolucji. Obie komutują przez
+zgodność morfizmów snopów z ograniczeniami. Kompleks totalny
+ma w stopniu $n\ge0$ przestrzeń
+$\operatorname{Tot}^n C=\bigoplus_{p+q=n}C^{p,q}$
+i różniczkę $D=\delta+(-1)^p d_{\mathcal I}$ na $C^{p,q}$.
+Stosujemy dwie filtracje malejące kompleksu totalnego według
+pierwszego i drugiego stopnia: w stopniu $n$ bierzemy odpowiednio
+sumę składników o $p\ge a$ lub $q\ge a$ dla całkowitego indeksu filtracji $a$. Są to podkompleksy, a w każdym stopniu filtracje są
+skończone, wyczerpujące i oddzielające, ponieważ $p,q\ge0$
+i $p+q=n$. Stąd oba ciągi spektralne pierwszej ćwiartki
+zbiegają do kohomologii kompleksu totalnego.
 
 Najpierw liczymy kohomologię w kierunku $p$. Snop
 iniektywny jest acykliczny dla kompleksu \v{C}echa dowolnego
 pokrycia otwartego. Korzystamy z tego jawnego lematu
 (The Stacks Project, \emph{Cohomology of Sheaves},
-sekcja 20.11, lemat 20.11.1).
+sekcja 20.11, lemat 20.11.1, tag 01EP, zastosowany do
+przestrzeni z pierścieniem strukturalnym równym stałemu snopowi
+ciała $k$).
 Nie wynika on z samego warunku snopowego, który daje
 jedynie identyfikację w stopniu zerowym.
 Wobec tego kohomologia pozioma jest skupiona w kolumnie $p=0$
@@ -613,23 +862,42 @@ $\Gamma(X,\mathcal I^\bullet)$, czyli $H^*(X,\mathcal F)$.
 
 W drugim kierunku zauważmy, że ograniczenie snopu iniektywnego
 do otwartego podzbioru $W$ jest iniektywne.
-Dla zanurzenia $j:W\hookrightarrow X$ morfizm $j_!\mathcal G\to\mathcal I$
-odpowiada morfizmowi $\mathcal G\to\mathcal I|_W$: w drugą stronę
-obrazy sekcji sklejamy z zerem na dopełnieniu ich nośnika.
-Ponieważ $j_!$ zachowuje monomorfizmy, możliwość przedłużania
-morfizmów do $\mathcal I$ daje taką możliwość do $\mathcal I|_W$.
-Ograniczenie jest też dokładne na włóknach. Zatem ograniczenie
+Niech $j:W\hookrightarrow X$ będzie zanurzeniem otwartym,
+$\mathcal G$ snopem na $W$, a $\mathcal I$ snopem na $X$,
+obu nad $k$. Morfizm $j_!\mathcal G\to\mathcal I$ ograniczamy
+do $W$, gdzie $(j_!\mathcal G)|_W=\mathcal G$.
+Odwrotnie, dla morfizmu $\mathcal G\to\mathcal I|_W$ i sekcji
+$s\in(j_!\mathcal G)(O)$ nad otwartym $O\subseteq X$
+oznaczamy przez $K$ jej nośnik domknięty w $O$. Obraz $s$
+nad $O\cap W$ sklejamy z zerem nad $O\setminus K$,
+bo na przecięciu tych dwóch otwartych zbiorów obraz jest zerowy.
+Zbiory pokrywają $O$, a jednoznaczność sklejenia daje morfizm
+$j_!\mathcal G\to\mathcal I$ zgodny z ograniczeniami.
+Konstrukcje są wzajemnie odwrotne: morfizm wyjściowy musi
+przyporządkować sekcji ten sam obraz nad $O\cap W$ i zero
+nad $O\setminus K$. Ponieważ $j_!$ zachowuje monomorfizmy
+(według opisu źdźbeł w sekcji 3),
+dla monomorfizmu snopów na $W$ i morfizmu do $\mathcal I|_W$
+przechodzimy do morfizmu do $\mathcal I$, przedłużamy wzdłuż
+monomorfizmu po zastosowaniu $j_!$ i ograniczamy do $W$.
+Iniektywność $\mathcal I$ daje zatem iniektywność
+$\mathcal I|_W$. Ograniczenie jest też dokładne na źdźbłach.
+Zatem ograniczenie
 rezolucji $\mathcal I^\bullet$ do każdego przecięcia jest
 rezolucją iniektywną, a więc
 $H^q(\Gamma(U_{i_0\cdots i_p},\mathcal I^\bullet))
-=H^q(U_{i_0\cdots i_p},\mathcal F)$.
+\cong H^q(U_{i_0\cdots i_p},\mathcal F|_{U_{i_0\cdots i_p}})$.
 Iloczyny przestrzeni wektorowych są dokładne: jądra obliczamy
 współrzędnie, a dla rodziny elementów obrazów wybieramy
-przeciwobraz w każdym składniku. Dlatego $E_1^{p,q}=\prod_{i_0<\cdots<i_p}
-H^q(U_{i_0\cdots i_p},\mathcal F)$.
-Z hipotezy wynika zanik dla $q>0$.
-Wiersz $q=0$ jest dokładnie kompleksem
-$\check C^\bullet(\mathcal U,\mathcal F)$.
+przeciwobraz w każdym składniku. Dlatego w ciągu spektralnym
+zaczynającym od kohomologii pionowej mamy
+$E_1^{p,q}\cong\prod_{i_0<\cdots<i_p}
+H^q(U_{i_0\cdots i_p},\mathcal F|_{U_{i_0\cdots i_p}})$.
+Z hipotezy wynika zanik dla $q>0$, także dla pustych przecięć,
+gdyż na pustej przestrzeni wszystkie snopy i ich kohomologie
+są zerowe. Na wierszu $q=0$ różniczka na stronie $E_1$
+jest różniczką kompleksu $\check C^\bullet(\mathcal U,\mathcal F)$,
+przez naturalną identyfikację kohomologii stopnia zero z sekcjami.
 Dlatego drugi ciąg spektralny degeneruje po obliczeniu
 kohomologii tego wiersza. Obie filtracje obliczają
 kohomologię tego samego totalnego kompleksu;
@@ -640,65 +908,120 @@ $\Gamma(X,\mathcal I^q)\to C^{0,q}$ oraz morfizm
 $\mathcal F\to\mathcal I^0$ w wierszu $q=0$.
 Różniczki pozioma i pionowa komutują, więc mieszane składniki
 $D^2$ mają przeciwne znaki i $D^2=0$.
-Obie koaugmentacje są morfizmami kompleksów, a obliczenia
-filtracji dowodzą, że indukują izomorfizmy kohomologii.
+Obie koaugmentacje są morfizmami kompleksów: dla pierwszej
+różniczka pozioma znika na rodzinie ograniczeń sekcji globalnej,
+a dla drugiej różniczka pionowa znika na obrazie $\mathcal F$
+w $\mathcal I^0$. Obliczenia filtracji dowodzą, że indukują
+izomorfizmy kohomologii (w każdym stopniu pozostaje tylko jeden
+niezerowy składnik odpowiedniej filtracji).
 Odwzorowanie porównawcze w tezie otrzymujemy, stosując
 najpierw izomorfizm indukowany przez koaugmentację
 kompleksu \v{C}echa do kompleksu totalnego, a następnie
 odwrotność izomorfizmu indukowanego przez ograniczenie
 kompleksu sekcji globalnych do kompleksu totalnego.
+Wybór innej rezolucji nie zmienia tego odwzorowania: morfizm
+porównawczy rezolucji przedłużający identyczność $\mathcal F$
+komutuje z obiema koaugmentacjami i indukuje kanoniczne
+izomorfizmy po stronie kohomologii snopu. Tak samo morfizm
+dwóch snopów podnosimy do morfizmu rezolucji; zgodność z
+koaugmentacjami daje naturalność odwzorowania porównawczego.
 Użyty lemat o acykliczności kompleksu \v{C}echa snopu
 iniektywnego pozostaje jawnie przyjętym wynikiem.
 \end{proof}
 
 \begin{przyklad}[Okrąg i jego lokalny system]
-Niech $L$ będzie systemem lokalnym o włóknie $V=k^r$
-na $S^1$, o monodromii $A\in\operatorname{GL}(V)$.
-Wybierzmy dwa otwarte łuki pokrywające okrąg, których
-przecięcie składa się z dwóch otwartych łuków.
-System lokalny jest stały na każdym z tych czterech łuków.
+Niech $k$ będzie ciałem, $r\ge0$ liczbą całkowitą,
+$V=k^r$, a $L$ snopem lokalnie stałym $k$-przestrzeni wektorowych
+na okręgu $S^1$. Ustalmy punkt bazowy $x_0\in S^1$,
+izomorfizm $L_{x_0}\cong V$ i generator grupy podstawowej
+$\pi_1(S^1,x_0)$. Monodromię wzdłuż tego generatora oznaczamy
+przez $A\in\operatorname{GL}(V)$ (grupę automorfizmów liniowych $V$).
+Wybierzmy dwa różne punkty $p_1,p_2\in S^1\setminus\{x_0\}$ i otwarte łuki
+$U_1=S^1\setminus\{p_1\}$, $U_2=S^1\setminus\{p_2\}$,
+w tej kolejności. Pokrywają okrąg, a ich przecięcie jest sumą
+rozłączną dwóch otwartych łuków. Każdy z czterech łuków jest
+ściągalny, więc transport systemu lokalnego na nim nie zależy
+od drogi o ustalonych końcach; stąd ograniczenie $L$ jest
+snopem stałym o źdźble $V$.
 Korzystamy z porównania kohomologii snopowej stałego snopu
 z singularną na łukach; ich ściągalność daje zanik
-wyższej kohomologii, również na sumie rozłącznej dwóch łuków.
+wyższej kohomologii, również na sumie rozłącznej dwóch łuków
+(kohomologia jest iloczynem kohomologii składowych, co wynika
+z rozkładu kompleksu sekcji na dwa niezależne kompleksy).
 Pokrycie spełnia hipotezy Twierdzenia~\ref{thm:leray-sheaf-v12}.
-Wybieramy trywializacje na obu łukach tak, by na jednej składowej
-przecięcia przejście było identycznością, a na drugiej monodromią
-$A$ (wybieramy odpowiedni kierunek obiegu okręgu).
-Różniczka kompleksu \v{C}echa ma wtedy postać
-$\delta(v,w)=(w-v,Aw-v)$ z $V^2$ do $V^2$.
-Warunek $\delta(v,w)=0$ daje $w=v$ i $(A-I)v=0$,
-gdzie $I$ jest identycznością na $V$.
-Dla kojądra odejmujemy pierwszą współrzędną od drugiej:
-$(w-v,Aw-v)\mapsto (A-I)w$. Każdy element pierwszej
-współrzędnej można zrealizować niezależnie, wybierając $v$.
-Stąd kojądro jest izomorficzne z $V/(A-I)V$.
+Wybieramy trywializacje na obu łukach tak, aby współrzędne
+sekcji z $U_2$ wyrażone w trywializacji $U_1$ na pierwszej
+składowej przecięcia, zawierającej $x_0$, pozostawały bez zmian
+(dla obu trywializacji używamy ustalonej identyfikacji źdźbła
+w $x_0$). Na drugiej składowej
+przejście jest transportem wzdłuż pętli utworzonej przez drogi
+w dwóch łukach. Zamieniając w razie potrzeby role $U_1,U_2$,
+uzyskujemy kierunek pętli odpowiadający ustalonemu generatorowi,
+czyli monodromii $A$.
+W tych współrzędnych $\check C^0=V\oplus V$,
+$\check C^1=V\oplus V$ (po jednym składniku na każdą składową
+przecięcia), a różniczka kompleksu \v{C}echa ma postać
+$\delta:V^2\to V^2$, $\delta(v,w)=(w-v,Aw-v)$.
+Niech $I=\id_V$ będzie identycznością na $V$.
+Warunek $\delta(v,w)=0$ jest równoważny $w=v$ i $(A-I)v=0$;
+jądro $\delta$ identyfikujemy z $\ker(A-I)$ przez $(v,v)\mapsto v$.
+Dla kojądra stosujemy automorfizm liniowy $V^2\to V^2$,
+$(x,y)\mapsto(x,y-x)$, z odwrotnością $(x,z)\mapsto(x,x+z)$.
+Obraz różniczki przechodzi w zbiór par $(w-v,(A-I)w)$,
+$v,w\in V$. Jest to dokładnie $V\oplus(A-I)V$:
+dla dowolnej pary $(x,z)$ z tego zbioru wybieramy $w$
+z $(A-I)w=z$ i kładziemy $v=w-x$. Iloraz przez tę podprzestrzeń
+jest izomorficzny z $V/(A-I)V$.
 W stopniach $q\ge2$ kompleks jest zerowy, ponieważ pokrycie
 ma dwa elementy. Dlatego
-$H^0(S^1;L)=\ker(A-I)$ oraz
-$H^1(S^1;L)=\operatorname{coker}(A-I)$.
+$H^0(S^1,L)\cong\ker(A-I)$ oraz
+$H^1(S^1,L)\cong\operatorname{coker}(A-I)$
+dla kohomologii snopu $L$, a $H^q(S^1,L)=0$ dla całkowitych
+$q\ge2$. Wyniki obejmują również $r=0$, kiedy wszystkie przestrzenie
+są zerowe.
 Na przykład dla $V=\R$ i $A=-1$ odwzorowanie $A-I$
 jest mnożeniem przez $-2$, a więc jest izomorfizmem
 i obie grupy są zerowe. Przy $A=1$ jest odwzorowaniem zerowym,
 zatem zarówno jądro, jak i kojądro wynoszą $\R$.
 W charakterystyce $2$ przypadek $A=-I$ pokrywa się z $A=I$,
 więc nie można przenosić pierwszego wniosku na dowolne ciało.
-To pokazuje, dlaczego znajomość samych włókien $L_x$
+To pokazuje, dlaczego znajomość samych źdźbeł $L_x$
 nie wystarcza: trzeba również znać ich transport.
 \end{przyklad}
 
 \section{Rezolucja de Rhama i związki z poprzednim rozdziałem}
 \begin{twierdzenie}[Twierdzenie de Rhama ze zwartymi nośnikami — dowód snopowy]
 \label{thm:de-rham-sheaf-v12}
-Niech $M$ będzie gładką rozmaitością bez brzegu,
-spełniającą drugi aksjomat przeliczalności. Wówczas naturalne całkowanie form wyznacza
-$H^q(\Omega_c^\bullet(M),\dd)\cong H_c^q(M;\R)$,
-gdzie prawa strona jest singularną kohomologią z nośnikami
-zwartymi z Definicji~\ref{def:compact-support-cohom-v11}.
+Niech $M$ będzie gładką rozmaitością wymiaru $n\in\mathbb Z_{\geq 0}$ bez brzegu,
+Hausdorffa i spełniającą drugi aksjomat przeliczalności.
+Pracujemy nad ciałem $\R$. Dla każdej liczby całkowitej $q\geq 0$ całkowanie
+rzeczywistych gładkich form po gładkich sympleksach singularnych
+wyznacza izomorfizm przestrzeni wektorowych
+\[
+ H^q(\Omega_c^\bullet(M),\dd)\longrightarrow H_c^q(M;\R).
+\]
+Kompleks $(\Omega_c^\bullet(M),\dd)$ jest kompleksem form
+o nośnikach zwartych z poprzedniego rozdziału, a prawa strona
+jest singularną kohomologią z nośnikami zwartymi z
+Definicji~\ref{def:compact-support-cohom-v11}.
+Jest to odwzorowanie z Twierdzenia~\ref{thm:compact-deRham-v11}.
+Nie zakładamy orientowalności $M$.
 \end{twierdzenie}
 \begin{proof}
-Rozpatrzmy ciąg snopów
-$0\to\R_M\to\Omega_M^0\xrightarrow{\dd}\Omega_M^1
-\xrightarrow{\dd}\cdots$. Jest on dokładny na włóknach:
+Przez $\R_M$ rozumiemy snop funkcji lokalnie stałych
+o wartościach w $\R$. Dla $q\geq 0$ niech $\Omega_M^q$
+będzie snopem rzeczywistych gładkich $q$-form na otwartych
+podzbiorach $M$, z ograniczeniami form; dla $q>n$ jest to
+snop zerowy. Różniczka zewnętrzna
+$\dd:\Omega_M^q\to\Omega_M^{q+1}$ jest morfizmem snopów
+$\R$-liniowym, ponieważ komutuje z ograniczeniami.
+Rozpatrzmy kompleks snopów przestrzeni wektorowych nad $\R$
+\[
+ 0\longrightarrow\R_M\longrightarrow\Omega_M^0
+ \xrightarrow{\dd}\Omega_M^1\xrightarrow{\dd}\cdots,
+\]
+w którym pierwsza strzałka jest włączeniem funkcji lokalnie
+stałych do gładkich, a $\dd^2=0$. Jest on dokładny na źdźbłach:
 jeśli kiełek formy $\omega$ stopnia $q>0$ jest zamknięty,
 to po zmniejszeniu otoczenia $\dd\omega=0$ na całej dziedzinie
 mapy, której obraz możemy wybrać jako kulę o środku w zerze.
@@ -715,27 +1038,50 @@ dokładność całej rezolucji.
 Rozmaitość $M$ jest lokalnie zwarta, Hausdorffa i parazwarta
 (na mocy drugiego aksjomatu przeliczalności). Pokażemy,
 że $\Omega_M^q$ jest miękki względem zbiorów zwartych.
-Niech $K\subset M$ będzie zwarty. Sekcja ograniczenia snopu
-do $K$ lokalnie pochodzi od gładkich form określonych na
-otoczeniach punktów $K$. Wybieramy skończenie wiele takich
-otoczeń $W_i$ z formami $\omega_i$, a następnie gładki
-podział jedności podporządkowany pokryciu złożonemu z $W_i$
-i $M\setminus K$. Grupując funkcje podziału jedności według
-elementów pokrycia, otrzymujemy funkcje $\chi_i$ z nośnikami
-w $W_i$ oraz funkcję z nośnikiem w $M\setminus K$.
-Formy $\chi_i\omega_i$ przedłużamy przez zero poza $W_i$;
-gładkość wynika z domkniętości nośnika $\chi_i$ w $M$ i jego
-zawierania się w $W_i$. Suma tych form ma na $K$ zadane
-kiełki: w każdym punkcie $K$ wszystkie użyte lokalne formy
-reprezentują tę samą sekcję, a suma współczynników wynosi jeden
-w otoczeniu punktu (składnik z $M\setminus K$ tam znika).
-Otrzymujemy przedłużenie globalne.
+Niech $K\subseteq M$ będzie zwarty, $i:K\hookrightarrow M$
+włączeniem, a $s\in\Gamma(K,i^{-1}\Omega_M^q)$ dowolną sekcją
+snopu ograniczonego do $K$. Dla $K=\varnothing$ wystarcza
+forma zerowa. W pozostałym przypadku sekcja $s$ lokalnie
+pochodzi od gładkich form określonych na otoczeniach punktów
+$K$. Ze zwartości wybieramy skończenie wiele takich otwartych
+otoczeń $W_1,\ldots,W_m$ pokrywających $K$ oraz formy
+$\omega_j\in\Omega_M^q(W_j)$ reprezentujące $s$ na $W_j\cap K$.
+Wybieramy następnie gładki
+podział jedności podporządkowany pokryciu złożonemu z $W_1,\ldots,W_m$
+i $M\setminus K$. Grupując lokalnie skończoną rodzinę funkcji podziału
+jedności według elementów pokrycia, otrzymujemy funkcje
+$\chi_j\in C^\infty(M;\R)$ ($1\leq j\leq m$) z nośnikami
+zawartymi w $W_j$ oraz funkcję $\chi_0$ z nośnikiem
+w $M\setminus K$. Lokalna skończoność zapewnia gładkość sum
+i domkniętość sumy mnogościowej nośników w każdej grupie.
+Mamy $\sum_{j=0}^m\chi_j=1$.
+Formy $\chi_j\omega_j$ przedłużamy przez zero poza $W_j$;
+gładkość wynika z domkniętości nośnika $\chi_j$ w $M$ i jego
+zawierania się w $W_j$. Oznaczmy przedłużenia przez $\eta_j$
+i połóżmy $\eta=\sum_{j=1}^m\eta_j\in\Omega_M^q(M)$.
+Dla $x\in K$ kiełek $\chi_0$ w $x$ jest zerowy. Jeśli
+$x\notin W_j$, to kiełek $\eta_j$ w $x$ jest zerowy, a jeśli
+$x\in W_j$, to $(\eta_j)_x=(\chi_j)_x s_x$, gdzie
+$s_x\in(\Omega_M^q)_x$ przez kanoniczną identyfikację źdźbeł
+snopu odwrotnego obrazu. Zatem $\eta_x=s_x$ dla każdego
+$x\in K$, ponieważ suma kiełków współczynników wynosi jeden.
+Sekcje snopu są wyznaczone przez kiełki, więc $\eta$
+przedłuża $s$.
 
-Z przyjętego wcześniej twierdzenia o acykliczności snopów
+Z przyjętego w sekcji 4 twierdzenia o acykliczności snopów
 miękkich względem zbiorów zwartych oraz twierdzenia o
-rezolucjach acyklicznych wynika, że kompleks
-$\Gamma_c(M,\Omega_M^\bullet)=\Omega_c^\bullet(M)$
-oblicza $R\Gamma_c(M,\R_M)$.
+rezolucjach acyklicznych (wskazanego tam przy
+Definicji~\ref{def:sheaf-cohom-v12}) wynika, że
+\[
+ H^q(\Gamma_c(M,\Omega_M^\bullet))
+   =H^q(\Omega_c^\bullet(M),\dd)
+   \cong H_c^q(M,\R_M),
+\]
+gdzie $H_c^q(M,\R_M)$ oznacza kohomologię snopu
+w sensie funktorów pochodnych z sekcji 4.
+Równość kompleksów wynika ze zgodności nośnika sekcji
+snopu form z nośnikiem formy. Nie utożsamiamy jeszcze
+tej kohomologii snopowej z singularną.
 
 Pozostaje wykazać, że porównanie z kohomologią singularną
 jest zgodne z całkowaniem form, a nie tylko daje abstrakcyjne
@@ -743,11 +1089,16 @@ izomorfizmy grup. W tym celu użyjemy drugiej rezolucji
 snopu stałego.
 
 \emph{1. Snopy kołańcuchów.}
-Dla otwartego $U\subseteq M$ oznaczmy przez
+Dla otwartego $U\subseteq M$ i całkowitego $q\geq 0$ oznaczmy przez
 $C_{\mathrm{sing}}^q(U;\R)$ przestrzeń zwykłych kołańcuchów
 singularnych, a przez $C_{\mathrm{sm}}^q(U;\R)$ przestrzeń
-kołańcuchów na gładkich sympleksach singularnych, z różniczkami
-$\delta$ zadanymi przez operator brzegu.
+kołańcuchów na gładkich sympleksach singularnych, czyli
+$\R$-liniowych funkcjonałów na rzeczywistych przestrzeniach
+łańcuchów generowanych przez odpowiednie $q$-sympleksy.
+Dla $q<0$ oba kompleksy są zerowe. Różniczka
+$\delta:C^q\to C^{q+1}$ w każdym z nich jest określona
+przez $(\delta c)(\sigma)=c(\partial\sigma)$ dla
+odpowiedniego $(q+1)$-sympleksu $\sigma$.
 Oznaczmy przez $\mathcal S^q$ i $\mathcal S_{\mathrm{sm}}^q$
 snopy stowarzyszone z odpowiednimi presnopami; ich różniczki
 są indukowane przez $\delta$, ponieważ ograniczenia kołańcuchów
@@ -809,13 +1160,14 @@ ograniczenie zwykłych kołańcuchów do gładkich indukuje
 izomorfizm kohomologii na gładkiej rozmaitości
 (por.\ dowód Twierdzenia~\ref{thm:compact-deRham-v11},
 krok 2, i cytowane tam Twierdzenie~\ref{thm:de-rham}).
-Kiełki snopu stowarzyszonego są granicami prostymi
+Źdźbła snopu stowarzyszonego są granicami prostymi
 kołańcuchów po otoczeniach punktu; dokładność filtrowanych
 granic prostych pozwala obliczyć ich kohomologię jako
-granicę prostą kohomologii. W stopniu zero koaugmentacja
-daje identyczność $\R$ na tych kulach, w stopniach dodatnich
-obie kohomologie są zerowe. Dokładność na włóknach daje
-dokładność rezolucji.
+granicę prostą kohomologii. Kule w mapach tworzą współkońcową bazę otoczeń punktu dla tej granicy;
+w stopniu zero koaugmentacja daje identyczność $\R$
+na tych kulach, a odwzorowania ograniczenia stałych klas
+są identycznościami. W stopniach dodatnich obie kohomologie
+są zerowe. Dokładność na źdźbłach daje dokładność rezolucji.
 
 Ograniczenie zwykłych kołańcuchów do gładkich daje morfizm
 $\mathcal S^\bullet\to\mathcal S_{\mathrm{sm}}^\bullet$,
@@ -856,9 +1208,13 @@ oraz
 Morfizm między tymi ciągami jest zadany przez
 przejście od kołańcuchów do sekcji ich kiełków
 w każdej z trzech pozycji.
-Górny ciąg jest dokładny z definicji kołańcuchów względnych
-i przez przedłużenie wartości kołańcuchów przez zero na
-pozostałych sympleksach. Dolny jest dokładny, ponieważ
+Tutaj $C_{\mathrm{sm}}^q(M,U;\R)$ jest jądrem ograniczenia
+$C_{\mathrm{sm}}^q(M;\R)\to C_{\mathrm{sm}}^q(U;\R)$;
+jądra tworzą podkompleks, gdyż ograniczenia komutują z $\delta$.
+Górny ciąg jest dokładny z tej definicji oraz dzięki przedłużeniu
+wartości kołańcuchów przez zero na pozostałych sympleksach
+(co daje surjektywność w każdym stopniu, nie musi być
+morfizmem kompleksów). Dolny jest dokładny, ponieważ
 jądro ograniczenia to sekcje o nośniku w $K$, a ostatnia
 strzałka jest surjektywna dzięki wiotkości.
 Przemienność wynika z naturalności przejścia od kołańcucha
@@ -869,9 +1225,10 @@ również indukuje izomorfizmy. W stopniu zero stosujemy
 ten sam argument, dopełniając ciągi zerami w stopniach
 ujemnych.
 
-Dla $K\subseteq K'$ porównania te komutują z włączeniami
+Dla zwartych $K\subseteq K'\subseteq M$ porównania te komutują z włączeniami
 kompleksów względnych oraz kompleksów sekcji z nośnikiem
-w $K$ i $K'$. Granica prosta dolnych kompleksów jest
+w $K$ i $K'$. Rodzina zbiorów zwartych jest skierowana przez sumy skończone.
+Granica prosta dolnych kompleksów jest
 $\Gamma_c(M,\mathcal S_{\mathrm{sm}}^\bullet)$: każda sekcja
 o nośniku zwartym należy do jednego z nich, a wszystkie
 odwzorowania przejścia są włączeniami. Na górze granica
@@ -897,17 +1254,28 @@ stałego, bo całka formy stopnia zero po punkcie jest jej
 wartością w tym punkcie. Obie rezolucje są acykliczne
 względem $\Gamma_c$, dlatego morfizm indukuje izomorfizm
 kohomologii kompleksów sekcji o nośnikach zwartych,
-reprezentujący identyczność na $R\Gamma_c(M,\R_M)$.
+zgodny z kanonicznymi izomorfizmami obu kohomologii
+z kohomologią snopową $H_c^q(M,\R_M)$, ponieważ morfizm
+rezolucji przedłuża identyczność snopu $\R_M$.
 
-Jeśli forma $\omega$ ma nośnik zawarty w $K$, jej całkowanie
-daje gładki kołańcuch względny: na każdym sympleksie
+Jeśli $\omega\in\Omega_c^q(M)$ ma nośnik zawarty
+w zbiorze zwartym $K\subseteq M$, przypisujemy gładkiemu
+$q$-sympleksowi singularnemu $\sigma:\Delta^q\to M$
+liczbę $\int_{\Delta^q}\sigma^*\omega$ i przedłużamy
+przypisanie $\R$-liniowo na łańcuchy.
+Otrzymujemy gładki kołańcuch względny: na każdym sympleksie
 o obrazie zawartym w $M\setminus K$ forma znika.
 Sekcja kiełków tego kołańcucha jest dokładnie obrazem
 $\omega$ w $\Gamma_K(M,\mathcal S_{\mathrm{sm}}^\bullet)$.
 Stąd odwzorowanie z całkowania form komutuje z porównaniem
-pierwszych niezerowych kompleksów w kroku 2. Dla formy dokładnej
-z formą pierwotną o nośniku zwartym wybieramy jeden
-zwarty zbiór zawierający oba nośniki. Po przejściu
+pierwszych niezerowych kompleksów w kroku 2. Jeśli $\omega$ jest zamknięta, twierdzenie Stokesa daje
+kołańcuch względny zamknięty. Dla $q\geq 1$, gdy
+$\omega=\dd\alpha$ z $\alpha\in\Omega_c^{q-1}(M)$,
+wybieramy jeden zwarty zbiór zawierający oba nośniki;
+w odpowiadającym mu kompleksie względnym kołańcuch
+całkowania $\omega$ jest różniczką kołańcucha całkowania
+$\alpha$. Dla $q=0$ nie ma niezerowych form dokładnych,
+ponieważ kompleks w stopniu $-1$ jest zerowy. Po przejściu
 do granic prostych otrzymujemy, że odwrotność
 izomorfizmu z kroku 2 złożona z izomorfizmem indukowanym
 przez morfizm rezolucji jest właśnie odwzorowaniem
@@ -921,169 +1289,300 @@ z odwzorowaniem z Twierdzenia~\ref{thm:compact-deRham-v11}.
 
 \section{Kategorie pochodne: tylko niezbędny aparat}
 \begin{definicja}[Kompleks i przesunięcie]
-Kompleks kohomologiczny $(A^\bullet,d)$ składa się z obiektów
-$A^q$ i różniczek $d^q:A^q\to A^{q+1}$, dla których
-$d^{q+1}d^q=0$. Dla $n\in\Z$ ustalamy
+Niech $X$ będzie przestrzenią topologiczną zgodną z założeniami
+rozdziału, a $k$ ustalonym ciałem. Pracujemy w kategorii abelowej
+$\mathcal A$ przestrzeni wektorowych nad $k$ albo snopów
+przestrzeni wektorowych nad $k$ na $X$.
+Kompleks kohomologiczny $(A^\bullet,d_A)$ składa się z obiektów
+$A^q\in\mathcal A$ i różniczek $d_A^q:A^q\to A^{q+1}$
+dla $q\in\Z$, spełniających $d_A^{q+1}d_A^q=0$.
+Jego kohomologia w stopniu $q$ jest obiektem
+$H^q(A^\bullet)=\ker d_A^q/\operatorname{im}d_A^{q-1}$
+w kategorii $\mathcal A$; w przypadku snopów jest to iloraz snopowy.
+Dla $n\in\Z$ ustalamy
 $A[n]^q=A^{q+n}$ oraz $d_{A[n]}^q=(-1)^n d_A^{q+n}$.
 Zatem $d_{A[n]}^{q+1}d_{A[n]}^q=(-1)^{2n}d_A^{q+n+1}d_A^{q+n}=0$
-i $H^q(A[n])\cong H^{q+n}(A)$.
-Morfizm kompleksów jest \emph{quasi-izomorfizmem}, gdy
-indukuje izomorfizmy we wszystkich stopniach kohomologii
-(dla kompleksów snopów: izomorfizmy snopów kohomologii).
+i $H^q(A[n])\cong H^{q+n}(A)$, ponieważ znak nie zmienia
+jąder ani obrazów różniczek.
+Morfizmem kompleksów $f:A^\bullet\to B^\bullet$ jest rodzina
+morfizmów $f^q:A^q\to B^q$ spełniających
+$d_B^q f^q=f^{q+1}d_A^q$ dla każdego $q\in\Z$.
+Nazywamy go \emph{quasi-izomorfizmem}, gdy wszystkie morfizmy
+$H^q(f):H^q(A^\bullet)\to H^q(B^\bullet)$ są izomorfizmami.
+W przypadku snopów sprawdzamy izomorfizmy snopów kohomologii,
+a nie kohomologii kompleksów sekcji globalnych.
+
 Kategoria pochodna $D(X)=D(X;k)$ jest otrzymywana z kategorii
 kompleksów snopów $k$-przestrzeni wektorowych przez formalne
-odwrócenie wszystkich quasi-izomorfizmów.
+odwrócenie wszystkich quasi-izomorfizmów (równoważnie lokalizujemy
+kategorię homotopijną tych kompleksów).
 Przez $D^b(X;k)$ oznaczamy pełną podkategorię obiektów
-o snopach kohomologii znikających poza skończonym przedziałem
-stopni. Konstrukcję kategorii i totalnych funktorów pochodnych
+o snopach kohomologii znikających poza pewnym skończonym przedziałem
+stopni całkowitych; jest ona równoważna kategorii pochodnej
+kompleksów ograniczonych. Przez $D^+(X;k)$ rozumiemy analogiczną
+pełną podkategorię z kohomologią znikającą we wszystkich dostatecznie
+małych stopniach. Ograniczoność samego kompleksu oznacza natomiast
+zerowanie się jego składników poza odpowiednim zakresem stopni.
+Konstrukcję kategorii i totalnych funktorów pochodnych
 omówiono w \atlasref{KAT-25::cat:def:derived-category}{KAT-25: kategorie pochodne}
 oraz \atlasref{KAT-25::cat:thm:total-derived-functor}{KAT-25: totalne funktory pochodne}.
 \end{definicja}
 
 \begin{przyklad}[Odczytywanie przesunięcia]
-Jeżeli $V$ jest przestrzenią wektorową traktowaną jako kompleks
-skoncentrowany w stopniu $0$, to $V[n]^q=V$ dla $q=-n$
-i $V[n]^q=0$ w pozostałych stopniach. Wszystkie różniczki są
+Niech $V$ będzie przestrzenią wektorową nad $k$, traktowaną jako
+kompleks skoncentrowany w stopniu $0$, a $n\in\Z$.
+Wtedy $V[n]^q=V$ dla $q=-n$ i $V[n]^q=0$ w pozostałych
+stopniach całkowitych $q$. Wszystkie różniczki są
 zerowe, więc $H^{-n}(V[n])=V$ i pozostałe kohomologie znikają.
-Gdy $V=0$, znikają wszystkie. Dla $n>0$ snop $\R_M[n]$
-jest kompleksem przesuniętym w lewo, dla $n<0$ w prawo,
+Gdy $V=0$, znikają wszystkie. Dla gładkiej rozmaitości $M$
+jak w sekcji 6 i ciała $\R$ tak samo odczytujemy przesunięcie
+snopu stałego $\R_M$ umieszczonego w stopniu zerowym:
+dla $n>0$ kompleks $\R_M[n]$
+jest przesunięty w lewo, dla $n<0$ w prawo,
 a dla $n=0$ pozostaje snopem w stopniu zerowym.
 \end{przyklad}
 
 \begin{definicja}[Pochodne funktory Hom]
-Dla kompleksów przestrzeni wektorowych $A^\bullet,B^\bullet$
-kompleks homomorfizmów ma w stopniu $r$ składniki
-$\prod_p\operatorname{Hom}_k(A^p,B^{p+r})$ i różniczkę
-$\partial u=d_Bu-(-1)^ru d_A$ dla jednorodnego $u$ stopnia $r$.
-Wynika stąd $\partial^2=0$: wyrazy mieszane mają przeciwne
-znaki, a pozostałe zawierają $d_A^2$ lub $d_B^2$.
-Pochodny kompleks oznaczamy $R\!\operatorname{Hom}_k(A^\bullet,B^\bullet)$.
-W kategorii przestrzeni wektorowych nad ciałem zwykły kompleks
-homomorfizmów już go oblicza: każdy kompleks acykliczny
-jest ściągalny w sensie homotopii kompleksów. Istotnie,
-w każdym stopniu $p$ wybieramy dopełnienie $L^p$ do
-$Z^p=\ker d^p$. W kompleksie acyklicznym ograniczenie
-$d^p:L^p\to Z^{p+1}$ jest izomorfizmem. Odwrotność tego
-izomorfizmu na $Z^{p+1}$, rozszerzona przez zero na $L^{p+1}$,
-określa homotopię $h^{p+1}$; na rozkładzie
-$Z^p\oplus L^p$ zachodzi $dh+hd=\id$.
+Dla kompleksów przestrzeni wektorowych nad $k$, $A^\bullet,B^\bullet$,
+oznaczamy przez $\operatorname{Hom}_k^\bullet(A^\bullet,B^\bullet)$
+kompleks homomorfizmów, którego składnikiem w stopniu $r\in\Z$ jest
+\[
+ \operatorname{Hom}_k^r(A^\bullet,B^\bullet)=
+ \prod_{p\in\Z}\operatorname{Hom}_k(A^p,B^{p+r}).
+\]
+Dla rodziny $u=(u^p)_{p\in\Z}$ tego stopnia różniczka
+$\partial:\operatorname{Hom}_k^r\to\operatorname{Hom}_k^{r+1}$
+ma postać
+\[
+ (\partial u)^p=d_B^{p+r}u^p-(-1)^r u^{p+1}d_A^p,
+ \qquad\text{czyli}\qquad
+ \partial u=d_Bu-(-1)^ru d_A.
+\]
+Równość $\partial^2=0$ wynika z rozwinięcia
+\[
+ \partial^2u=d_B^2u-\big((-1)^r+(-1)^{r+1}\big)d_Bu d_A
+                  +(-1)^{2r+1}u d_A^2=0.
+\]
+Pochodny kompleks homomorfizmów, rozpatrywany w kategorii
+pochodnej przestrzeni wektorowych nad $k$, oznaczamy
+$R\!\operatorname{Hom}_k(A^\bullet,B^\bullet)$.
+W tej kategorii zwykły kompleks homomorfizmów już go oblicza:
+każdy kompleks acykliczny (o zerowej kohomologii we wszystkich
+stopniach) jest ściągalny w sensie homotopii kompleksów. Istotnie,
+w każdym stopniu $p\in\Z$ wybieramy dopełnienie $L^p$ do
+$Z^p=\ker d_A^p$ w $A^p$. W kompleksie acyklicznym
+$\operatorname{im}d_A^p=Z^{p+1}$, więc ograniczenie
+$d_A^p:L^p\to Z^{p+1}$ jest izomorfizmem: jest surjektywne,
+bo $d_A^p$ znika na $Z^p$, i różnowartościowe, bo $L^p\cap Z^p=0$.
+Odwrotność tego izomorfizmu na $Z^{p+1}$, rozszerzona przez zero
+na $L^{p+1}$, określa odwzorowanie $h^{p+1}:A^{p+1}\to A^p$.
+Dla $z\in Z^p$, $l\in L^p$ mamy
+$d_A^{p-1}h^p(z+l)=z$ oraz $h^{p+1}d_A^p(z+l)=l$,
+a zatem $dh+hd=\id$.
 Stożek quasi-izomorfizmu jest acykliczny, zatem taki morfizm
-jest równoważnością homotopijną. Kompleks homomorfizmów
-zachowuje równoważności homotopijne w obu zmiennych,
-więc nie trzeba w tym przypadku zastępować kompleksów
-rezolucjami.
+jest równoważnością homotopijną (por. konstrukcję stożka
+i kategorię homotopijną w przywołanym wyżej rozdziale KAT-25).
+Kompleks homomorfizmów zachowuje równoważności homotopijne
+w obu zmiennych: składanie z homotopią $h$ daje homotopię
+stopnia $-1$ przez $u\mapsto hu$ w drugiej zmiennej
+oraz $u\mapsto(-1)^r uh$ dla $u$ stopnia $r$ w pierwszej.
+Podstawienie do wzoru na $\partial$ daje odpowiednio
+$(dh+hd)u$ oraz $u(dh+hd)$ jako sumę $\partial H+H\partial$.
+Nie trzeba więc w tym przypadku zastępować kompleksów rezolucjami.
 
-Dla snopów wewnętrzny snop homomorfizmów
-$\mathcal Hom_X(\mathcal F,\mathcal G)$ ma nad otwartym $U$
-morfizmy $\mathcal F|_U\to\mathcal G|_U$ z ograniczeniami
-morfizmów. Zgodne morfizmy lokalne sklejają się, ponieważ
-obrazy każdej sekcji sklejają się jednoznacznie w $\mathcal G$.
+Dla snopów $\mathcal F,\mathcal G$ przestrzeni wektorowych nad $k$
+na $X$ wewnętrzny snop homomorfizmów
+$\mathcal Hom_X(\mathcal F,\mathcal G)$ ma nad otwartym
+$U\subseteq X$ przestrzeń $k$-liniowych morfizmów snopów
+$\mathcal F|_U\to\mathcal G|_U$, z ograniczeniami morfizmów.
+Zgodne morfizmy lokalne sklejają się, ponieważ obrazy każdej
+sekcji sklejają się jednoznacznie w $\mathcal G$, a liniowość
+i zgodność z ograniczeniami można sprawdzić lokalnie.
 Tworzymy kompleks wewnętrznych homomorfizmów według
-tej samej reguły stopni i znaków.
-Dla ograniczonego kompleksu $\mathcal F^\bullet$ i kompleksu
-$\mathcal G^\bullet$ ograniczonego z dołu zastępujemy ten
-drugi rezolucją kompleksową snopów iniektywnych i otrzymujemy
-$R\mathcal Hom_X(\mathcal F^\bullet,\mathcal G^\bullet)$.
-Przez $R\!\operatorname{Hom}_X$ oznaczamy pochodny kompleks
-globalnych morfizmów, a nie snop. Stosujemy przyjętą tożsamość
-$R\!\operatorname{Hom}_X=R\Gamma(X,R\mathcal Hom_X)$
-w rozważanym ograniczonym zakresie (zob. M.~Kashiwara,
-P.~Schapira, \emph{Sheaves on Manifolds}, rozdział II,
-oraz \emph{The Stacks Project}, sekcja 20.44, tag 0B6A).
-Dla snopów w stopniu zerowym dodatnie kohomologie
-pochodnego kompleksu globalnych morfizmów są grupami Ext
-z \atlasref{KAT-24::cat:sec:derived-functors}{KAT-24: funktory pochodne}.
+tej samej reguły stopni i znaków, używając iloczynów snopów.
+
+Dla ograniczonego kompleksu snopów $\mathcal F^\bullet$
+i kompleksu snopów $\mathcal G^\bullet$ ograniczonego z dołu
+wybieramy quasi-izomorfizm $\mathcal G^\bullet\to\mathcal I^\bullet$,
+gdzie $\mathcal I^\bullet$ jest ograniczonym z dołu kompleksem
+snopów iniektywnych. Istnienie takiej rezolucji kompleksowej
+wynika z dostatecznej liczby snopów iniektywnych (sekcja 4)
+i twierdzenia o rezolucjach kompleksów z KAT-25.
+Pochodny wewnętrzny kompleks homomorfizmów
+$R\mathcal Hom_X(\mathcal F^\bullet,\mathcal G^\bullet)$
+jest reprezentowany przez kompleks
+$\mathcal Hom_X^\bullet(\mathcal F^\bullet,\mathcal I^\bullet)$.
+Przez $R\!\operatorname{Hom}_X(\mathcal F^\bullet,\mathcal G^\bullet)$
+oznaczamy pochodny kompleks globalnych morfizmów w kategorii
+pochodnej przestrzeni wektorowych nad $k$, a nie snop.
+W rozważanym zakresie reprezentuje go kompleks
+$\operatorname{Hom}_X^\bullet(\mathcal F^\bullet,\mathcal I^\bullet)$,
+zbudowany z globalnych morfizmów snopów według tej samej reguły
+stopni i znaków.
+Stosujemy przyjętą tożsamość w tym samym zakresie
+\[
+ R\!\operatorname{Hom}_X(\mathcal F^\bullet,\mathcal G^\bullet)
+ \simeq R\Gamma(X,R\mathcal Hom_X(\mathcal F^\bullet,\mathcal G^\bullet))
+\]
+(zob. M.~Kashiwara, P.~Schapira, \emph{Sheaves on Manifolds},
+rozdział II, oraz \emph{The Stacks Project}, sekcja 20.44,
+tag 0B6A). Dla snopów $\mathcal F,\mathcal G$ traktowanych
+jako kompleksy w stopniu zerowym zachodzi
+$H^q(R\!\operatorname{Hom}_X(\mathcal F,\mathcal G))
+\cong\operatorname{Ext}_X^q(\mathcal F,\mathcal G)$ dla $q\geq0$,
+gdzie $\operatorname{Ext}_X^q$ jest $q$-tym prawym funktorem pochodnym globalnego
+$\operatorname{Hom}_X(\mathcal F,-)$ w kategorii snopów
+$k$-przestrzeni wektorowych; wynika to z obliczenia obydwu stron
+przez rezolucję iniektywną $\mathcal G$.
+W stopniach ujemnych kohomologia znika.
+Por. \atlasref{KAT-24::cat:sec:derived-functors}{KAT-24: funktory pochodne}.
 \end{definicja}
 
 \section{Snop dualizujący i twierdzenie Verdiera}
 \begin{definicja}[Snop dualizujący i dualność Verdiera]
 \label{def:verdier-v12}
-Niech $a:X\to\{*\}$ będzie odwzorowaniem do punktu.
-W formalizmie sześciu operacji dla lokalnie zwartych przestrzeni
-Hausdorffa o skończonym wymiarze kohomologicznym, w zakresie
-w którym istnieją rozważane funktory, $Ra_!=R\Gamma_c(X,-)$.
-Przez $a^!$ oznaczamy jego prawy adjunkt.
-Przyjmujemy twierdzenie o istnieniu tej adjunkcji w wersji
-pochodnych kompleksów homomorfizmów, nie tylko o bijekcji
-zbiorów morfizmów. W dalszym ciągu stosujemy formalizm
+Niech $k$ będzie ciałem, $X$ lokalnie zwartą przestrzenią
+Hausdorffa, $a:X\to\{*\}$ odwzorowaniem do punktu.
+Zakładamy skończony wymiar kohomologiczny funktorów sekcji
+zwykłych i o nośnikach zwartych nad $k$ (istnienie wspólnego
+skończonego ograniczenia na stopnie ich niezerowych prawych
+funktorów pochodnych dla wszystkich snopów $k$-przestrzeni
+wektorowych na $X$).
+Piszemy $D^+(k)$ i $D^b(k)$ dla odpowiednich kategorii
+pochodnych przestrzeni wektorowych nad $k$,
+utożsamionych z kategoriami pochodnymi snopów na punkcie.
+W przyjętym formalizmie sześciu operacji mamy funktory
+\[
+ Ra_!=R\Gamma_c(X,-):D^+(X;k)\longrightarrow D^+(k),
+ \qquad
+ a^!:D^+(k)\longrightarrow D^+(X;k).
+\]
+Przez $a^!$ oznaczamy prawy adjunkt $Ra_!$.
+Zakładamy istnienie tej adjunkcji w rozważanych kategoriach
+oraz jej wersji dla pochodnych kompleksów homomorfizmów:
+dla $\mathcal F^\bullet\in D^b(X;k)$ i $G^\bullet\in D^+(k)$
+mamy naturalny w obu argumentach izomorfizm w $D^+(k)$
+\[
+ R\!\operatorname{Hom}_X(\mathcal F^\bullet,a^!G^\bullet)
+ \simeq R\!\operatorname{Hom}_k(Ra_!\mathcal F^\bullet,G^\bullet).
+\]
+Tu skończony wymiar kohomologiczny $\Gamma_c(X,-)$ zapewnia,
+że $Ra_!\mathcal F^\bullet\in D^b(k)$.
+Nie utożsamiamy tej formuły z samą bijekcją zbiorów morfizmów
+w kategoriach pochodnych, którą otrzymuje się w stopniu zerowym.
+W dalszym ciągu stosujemy formalizm
 na rozmaitościach i lokalnie skończenie wymiarowych
-przestrzeniach stratyfikowanych spełniających jego hipotezy,
-z odpowiednimi ograniczeniami na kompleksy (zob. Kashiwara--Schapira,
+przestrzeniach stratyfikowanych spełniających jego hipotezy
+(zob. Kashiwara--Schapira,
 \emph{Sheaves on Manifolds}, rozdział III, oraz J.~Holstein,
 \emph{Sheaves in Topology} (2025), twierdzenie 7.4 i wniosek 7.22).
 Kompleks
-$\omega_X^\bullet:=a^!k$ nazywamy \emph{kompleksem dualizującym}.
-Dla kompleksu $\mathcal F^\bullet$ definiujemy
+$\omega_X^\bullet:=a^!k\in D^+(X;k)$, gdzie $k$ po prawej
+oznacza kompleks skoncentrowany w stopniu zerowym,
+nazywamy \emph{kompleksem dualizującym}.
+Dualnością Verdiera nazywamy kontrawariantny funktor
 \[
-\mathbb D_X\mathcal F^\bullet
-:=R\mathcal Hom(\mathcal F^\bullet,\omega_X^\bullet).
+ \mathbb D_X:D^b(X;k)^{\mathrm{op}}\longrightarrow D^+(X;k),
+ \qquad
+ \mathbb D_X\mathcal F^\bullet
+ :=R\mathcal Hom_X(\mathcal F^\bullet,\omega_X^\bullet).
 \]
+Symbol $\mathrm{op}$ oznacza kategorię przeciwną,
+a morfizm $u:\mathcal F^\bullet\to\mathcal G^\bullet$
+indukuje $\mathbb D_Xu:\mathbb D_X\mathcal G^\bullet
+\to\mathbb D_X\mathcal F^\bullet$ przez składanie w pierwszej
+zmiennej pochodnego wewnętrznego Hom.
+Nie zakładamy tutaj, że funktor ten jest równoważnością
+na całej kategorii $D^b(X;k)$.
+
 Jeśli $X$ ma ustaloną lokalnie skończoną stratyfikację,
 czyli rozkład na lokalnie domknięte rozmaitości (warstwy)
 z warunkiem, że domknięcie każdej warstwy jest sumą warstw,
-snop nazywamy konstruktybilnym względem tej stratyfikacji,
+snop $k$-przestrzeni wektorowych na $X$ nazywamy
+konstruktybilnym względem tej stratyfikacji,
 gdy jego ograniczenie do każdej warstwy jest lokalnie stałe
-o skończeniewymiarowych włóknach.
-Przez $D^b_c(X;k)$ oznaczamy pełną podkategorię $D^b(X;k)$
-obiektów o snopach kohomologii konstruktybilnych względem
-takiej dopuszczalnej stratyfikacji. Indeks $c$ oznacza tutaj
+o skończeniewymiarowych źdźbłach.
+Przez $D^b_c(X;k)$ oznaczamy tutaj pełną podkategorię $D^b(X;k)$
+obiektów o wszystkich snopach kohomologii konstruktybilnych względem
+ustalonej dopuszczalnej stratyfikacji. Indeks $c$ oznacza tutaj
 konstruktybilność, nie zwartość nośnika.
-Kohomologię kompleksu snopów $\mathcal F^\bullet$
-definiujemy jako hiperkohomologię
-$H^q(X,\mathcal F^\bullet)=H^q(R\Gamma(X,\mathcal F^\bullet))$
-oraz $H_c^q(X,\mathcal F^\bullet)=H^q(R\Gamma_c(X,\mathcal F^\bullet))$.
+Dla $\mathcal F^\bullet\in D^+(X;k)$ i $q\in\Z$
+hiperkohomologię definiujemy jako
+\[
+ H^q(X,\mathcal F^\bullet)=H^q(R\Gamma(X,\mathcal F^\bullet)),
+ \qquad
+ H_c^q(X,\mathcal F^\bullet)=H^q(R\Gamma_c(X,\mathcal F^\bullet)).
+\]
+Są to przestrzenie wektorowe nad $k$.
+Dla każdej przestrzeni wektorowej $V$ nad $k$ zapis
+$V^\vee=\operatorname{Hom}_k(V,k)$ oznacza jej algebraiczną
+przestrzeń dualną.
 \end{definicja}
 
 \begin{twierdzenie}[Globalna dualność Verdiera — wersja nad ciałem]
 \label{thm:verdier-global-v12}
 Niech $k$ będzie ciałem, a $X$ lokalnie zwartą przestrzenią
-Hausdorffa, lokalnie ściągalną,
-parazwartą przestrzenią o skończonym wymiarze kohomologicznym,
-na której istnieje standardowy formalizm $Ra_!\dashv a^!$
-w wersji kompleksów homomorfizmów z
-Definicji~\ref{def:verdier-v12}.
-Dla $\mathcal F^\bullet\in D^b(X;k)$, w zakresie tego
-formalizmu (w szczególności dla kompleksów konstruktybilnych
-na odpowiednio stratyfikowanych przestrzeniach), zachodzi
-naturalny quasi-izomorfizm
+Hausdorffa, lokalnie ściągalną i parazwartą,
+spełniającą hipotezy Definicji~\ref{def:verdier-v12},
+w tym skończony wymiar kohomologiczny i istnienie adjunkcji
+w wersji pochodnych kompleksów homomorfizmów.
+Dla każdego $\mathcal F^\bullet\in D^b(X;k)$ zachodzi
+naturalny izomorfizm w $D^+(k)$
 \[
-R\Gamma\bigl(X,\mathbb D_X\mathcal F^\bullet\bigr)
-\simeq R\!\operatorname{Hom}_k
-\bigl(R\Gamma_c(X,\mathcal F^\bullet),k\bigr).
+ R\Gamma\bigl(X,\mathbb D_X\mathcal F^\bullet\bigr)
+ \simeq R\!\operatorname{Hom}_k
+ \bigl(R\Gamma_c(X,\mathcal F^\bullet),k\bigr).
 \]
 W szczególności dla każdego $q\in\Z$
 \[
-H^{-q}(X,\mathbb D_X\mathcal F^\bullet)
-\cong H_c^q(X,\mathcal F^\bullet)^\vee,
-\qquad V^\vee=\operatorname{Hom}_k(V,k).
+ H^{-q}(X,\mathbb D_X\mathcal F^\bullet)
+ \cong H_c^q(X,\mathcal F^\bullet)^\vee.
 \]
-Nie trzeba tu zakładać skończonego wymiaru grup kohomologii.
+Izomorfizmy są kontrawariantnie naturalne względem
+$\mathcal F^\bullet$. Nie trzeba tu zakładać skończonego
+wymiaru grup kohomologii.
 Porównawczo, \atlasref{TOP-28::thm:xvi-verdier}{twierdzenie o formalizmie Verdiera} omawia formalizm dla
 ograniczonych kompleksów konstruktybilnych na analityfikacjach odmian
 zespolonych. Nie używamy go jako dowodu istnienia formalizmu dla
 szerszej klasy przestrzeni topologicznych rozpatrywanej tutaj.
-Skończony wymiar ma znaczenie przy odzyskiwaniu przestrzeni
-z jej podwójnej przestrzeni dualnej.
+Skończony wymiar przestrzeni wektorowej $V$ gwarantuje,
+że kanoniczne odwzorowanie $V\to(V^\vee)^\vee$,
+$v\mapsto(\lambda\mapsto\lambda(v))$, jest izomorfizmem;
+nie zakładamy tego dla dowolnych grup kohomologii.
 \end{twierdzenie}
 \begin{proof}[Wskazanie dokładnego miejsca użycia adjunkcji]
-Z definicji kompleksu dualizującego i z adjunkcji
-$Ra_!\dashv a^!$ wynika
-$R\!\operatorname{Hom}_X(\mathcal F^\bullet,a^!k)
-\simeq R\!\operatorname{Hom}_k(Ra_!\mathcal F^\bullet,k)$.
-Lewą stronę identyfikujemy z
-$R\Gamma(X,R\mathcal Hom(\mathcal F^\bullet,a^!k))$,
-a $Ra_!\mathcal F^\bullet$ z
-$R\Gamma_c(X,\mathcal F^\bullet)$.
-Po podstawieniu dostajemy zapisaną równoważność.
-Dla kompleksu $C^\bullet$ przestrzeni wektorowych nad $k$
-funktor $\operatorname{Hom}_k(-,k)$ jest dokładny:
-funkcjonał na podprzestrzeni przedłużamy liniowo, wybierając
-jej dopełnienie. Zatem pochodny kompleks homomorfizmów
+Z definicji kompleksu dualizującego i z przyjętej wersji adjunkcji
+$Ra_!\dashv a^!$, zastosowanej do $\mathcal F^\bullet$ i $k$,
+wynika w $D^+(k)$
+\[
+ R\!\operatorname{Hom}_X(\mathcal F^\bullet,a^!k)
+ \simeq R\!\operatorname{Hom}_k(Ra_!\mathcal F^\bullet,k).
+\]
+Lewa strona identyfikuje się naturalnie z
+$R\Gamma(X,R\mathcal Hom_X(\mathcal F^\bullet,a^!k))$
+na mocy tożsamości przyjętej w sekcji 7: pierwszy argument
+jest ograniczony, a drugi ograniczony z dołu w kategorii
+pochodnej. Podstawiając $\omega_X^\bullet=a^!k$,
+definicję $\mathbb D_X$ i $Ra_!=R\Gamma_c(X,-)$,
+otrzymujemy żądany naturalny izomorfizm kompleksów w kategorii
+pochodnej.
+
+Niech $C^\bullet$ będzie kompleksem przestrzeni wektorowych nad $k$
+reprezentującym $R\Gamma_c(X,\mathcal F^\bullet)$, z różniczkami
+$d^j:C^j\to C^{j+1}$ dla $j\in\Z$.
+Jak wykazano w sekcji 7, pochodny kompleks homomorfizmów
 do $k$ obliczamy zwykłym kompleksem homomorfizmów.
-Kocykl w stopniu $-q$ jest funkcjonałem na $C^q$ znikającym
+Dokładność $\operatorname{Hom}_k(-,k)$ wynika z możliwości
+przedłużenia funkcjonału z podprzestrzeni przez wybór dopełnienia.
+W stopniu $-q$ składnikiem kompleksu homomorfizmów jest
+$\operatorname{Hom}_k(C^q,k)$, a różniczka wysyła
+$\lambda$ na $(-1)^{q+1}\lambda d^{q-1}$.
+Kocykl w stopniu $-q$ jest więc funkcjonałem na $C^q$ znikającym
 na $\operatorname{im}d^{q-1}$, a kobrzegi są dokładnie
-funkcjonałami znikającymi na $\ker d^q$. Istotnie, każdy taki
-funkcjonał rozkłada się przez $\operatorname{im}d^q$ i można go
+funkcjonałami znikającymi na $\ker d^q$. Istotnie, każdy kobrzeg
+jest złożeniem (z odpowiednim znakiem) funkcjonału na $C^{q+1}$
+z $d^q$. Odwrotnie, każdy funkcjonał znikający na $\ker d^q$
+rozkłada się przez $\operatorname{im}d^q$ i można go
 przedłużyć do $C^{q+1}$; znak różniczki nie zmienia obrazu.
 Ograniczenie do $\ker d^q$ indukuje funkcjonał na ilorazie
 $\ker d^q/\operatorname{im}d^{q-1}=H^q(C^\bullet)$.
@@ -1096,7 +1595,10 @@ dokładnie przestrzeń opisanych kobrzegów.
 Indukowany izomorfizm jest naturalny, gdyż powstaje
 przez ograniczenie i przejście do ilorazu, niezależnie
 od pomocniczych wyborów przedłużeń.
-Stosujemy go do $C^\bullet=R\Gamma_c(X,\mathcal F^\bullet)$.
+Morfizmy kompleksów komutują z różniczkami, więc ich transpozycje
+komutują z tym ograniczeniem i przejściem do ilorazu.
+Izomorfizm daje tezę w każdym stopniu $q\in\Z$,
+również gdy odpowiednia kohomologia jest zerowa.
 Dowód istnienia $a^!$ i konstrukcji adjunkcji jest
 osobnym, nietrywialnym twierdzeniem teorii pochodnych
 snopów, którego tutaj nie wyprowadzamy.
@@ -1105,73 +1607,143 @@ snopów, którego tutaj nie wyprowadzamy.
 \begin{twierdzenie}[Postać dualizująca na rozmaitości]
 \label{thm:verdier-manifold-v12}
 Niech $k$ będzie ciałem, $n\ge0$ liczbą całkowitą,
-a $M$ topologiczną $n$-rozmaitością bez brzegu,
+a $M$ topologiczną $n$-rozmaitością Hausdorffa bez brzegu,
 spełniającą drugi aksjomat przeliczalności.
-Przez $\operatorname{or}_{M,k}$ oznaczamy lokalny system orientacji
-z Definicji~\ref{def:system-lokalny-16} po zmianie współczynników
-na $k$, traktowany jako snop lokalnie stały.
-Zachodzi kanoniczna identyfikacja
+Przez $\operatorname{or}_{M,k}$ oznaczamy snop lokalnie stały
+orientacji nad $k$: jego źdźbło w $x\in M$ jest
+$H_n(M,M\setminus\{x\};k)$, a lokalne trywializacje
+wyznaczają generatory lokalnej homologii w kulach współrzędnych.
+Jest to topologiczna wersja systemu orientacji z
+Definicji~\ref{def:system-lokalny-16}, z odpowiednią zmianą
+współczynników z $\Z$ na $k$. Zgodność tych trywializacji
+wyjaśniamy w dowodzie.
+Zakładamy formalizm z Definicji~\ref{def:verdier-v12}
+dla $M$ i jej otwartych podzbiorów oraz zgodność adjunkcji
+ze składaniem odwzorowań i otwartymi zanurzeniami.
+Zachodzi kanoniczny izomorfizm w $D^+(M;k)$
 $\omega_M^\bullet\simeq\operatorname{or}_{M,k}[n]$.
-Po wyborze orientacji nad $k$ otrzymujemy
-$\omega_M^\bullet\simeq k_M[n]$.
-Dla $\mathcal F=k_M$ globalna dualność Verdiera daje
-kohomologiczną postać dualności Poincarégo:
-$H^{n-q}(M,\operatorname{or}_{M,k})\cong H_c^q(M;k)^\vee$.
+Jeżeli istnieje i wybierzemy orientację nad $k$, czyli
+globalną sekcję snopu orientacji będącą bazą w każdym źdźble,
+otrzymujemy $\omega_M^\bullet\simeq k_M[n]$.
+Dla $\mathcal F=k_M$ (w stopniu zerowym) globalna dualność Verdiera daje
+dla każdego $q\in\Z$ kohomologiczną postać dualności Poincarégo:
+\[
+ H^{n-q}(M,\operatorname{or}_{M,k})
+ \cong H_c^q(M;k_M)^\vee,
+\]
+gdzie obie kohomologie są snopowe.
 \end{twierdzenie}
 \begin{proof}[Wyprowadzenie z lokalnego modelu]
 Rozmaitość $M$ jest lokalnie zwarta, Hausdorffa, lokalnie
-ściągalna i parazwarta; jej wymiar kohomologiczny nad $k$
-jest skończony. Stosujemy przyjęte twierdzenie o lokalizacji
-kompleksu dualizującego: dla otwartego zanurzenia
-$j:B\hookrightarrow M$ mamy $j^*\omega_M^\bullet\simeq\omega_B^\bullet$,
-gdzie $j^*$ jest zwykłym ograniczeniem.
-Wynika ono w formalizmie sześciu operacji z
-$j^!=j^*$ dla otwartego zanurzenia i zgodności składania
-nadzwyczajnych obrazów odwrotnych.
+ściągalna i parazwarta, podobnie każdy jej otwarty podzbiór.
+Skończony wymiar kohomologiczny obu funktorów sekcji
+i istnienie adjunkcji są objęte założeniem formalizmu.
+Dla otwartego zanurzenia $j:B\hookrightarrow M$ oznaczmy przez
+$a_M:M\to\{*\}$ i $a_B:B\to\{*\}$ odwzorowania do punktu.
+Korzystamy z $j^!=j^*$, gdzie
+$j^*:D^+(M;k)\to D^+(B;k)$ jest dokładnym ograniczeniem
+(stosowanym stopniami do kompleksów). Z $a_B=a_M\circ j$
+i zgodności składania prawych adjunktów otrzymujemy
+\[
+ j^*\omega_M^\bullet\simeq j^!a_M^!k
+ \simeq a_B^!k=\omega_B^\bullet.
+\]
+Identyfikacja jest zgodna z kolejnymi ograniczeniami.
+Dla $M=\varnothing$ wszystkie snopy i grupy kohomologii
+są zerowe, więc teza zachodzi; dalej rozważamy niepuste kule.
 
-Dla kuli współrzędnych $B$ Twierdzenie~\ref{thm:verdier-global-v12}
+Niech $B$ będzie przeciwobrazem otwartej kuli euklidesowej
+w pewnej mapie rozmaitości (dla $n=0$ pojedynczym punktem).
+Dla każdego $r\in\Z$ Twierdzenie~\ref{thm:verdier-global-v12}
 zastosowane do $k_B$ daje
 \[
-H^r(B,\omega_B^\bullet)\cong H_c^{-r}(B;k)^\vee.
+H^r(B,\omega_B^\bullet)\cong H_c^{-r}(B;k_B)^\vee.
 \]
-Rzeczywiście wewnętrzny snop homomorfizmów z $k_B$
-jest funktorem identycznościowym, także po przejściu
-do kompleksów. Ponieważ $B$ jest homeomorficzna z $\R^n$, obliczamy
+Rzeczywiście, dla snopu $\mathcal G$ $k$-przestrzeni wektorowych
+na $B$ morfizm z $k_B|_U$ do $\mathcal G|_U$
+na otwartym $U\subseteq B$ jest określony przez obraz
+stałej sekcji $1$, dowolny element $\mathcal G(U)$:
+na otoczeniach, na których funkcja jest stała, mnożymy
+ten obraz przez jej wartość i sklejamy. Identyfikacja
+jest zgodna z ograniczeniami, więc $\mathcal Hom_B(k_B,-)$
+jest naturalnie izomorficzny z funktorem identycznościowym.
+Jest dokładny, a zatem jego pochodna również jest identycznością.
+Ponieważ $B$ jest homeomorficzna z $\R^n$, obliczamy
 kohomologię singularną o nośnikach zwartych za pomocą
 Definicji~\ref{def:compact-support-cohom-v11}.
-Dla $n\ge1$ domknięte kule $K_j$ promienia $j\ge1$ w $\R^n$
-tworzą rodzinę współkońcową. Dopełnienie każdej kuli
+Dla $n\ge1$ i $j\in\N$, $j\ge1$, domknięte kule
+$K_j=\{x\in\R^n:\|x\|\le j\}$ tworzą rodzinę współkońcową,
+bo każdy zwarty podzbiór przestrzeni euklidesowej jest ograniczony.
+Dopełnienie każdej kuli
 deformacyjnie zwija się na sferę promienia $j+1$,
 homeomorficzną z $S^{n-1}$: dla $\|x\|>j$ i $t\in[0,1]$
 stosujemy odwzorowanie
 $x\mapsto ((1-t)+t(j+1)/\|x\|)x$.
 Promień pozostaje większy od $j$, a punkty sfery promienia
-$j+1$ pozostają nieruchome. Ponadto $\R^n$ jest ściągalna. Długi ciąg pary
-daje w stopniach $q\ge1$ grupy
+$j+1$ pozostają nieruchome. Ponadto $\R^n$ jest ściągalna.
+Długi ciąg pary
+dla każdego $q\ge1$ identyfikuje
+$H^q(\R^n,\R^n\setminus K_j;k)$ z
 $\widetilde H^{q-1}(S^{n-1};k)$, gdzie tylda oznacza
-kohomologię zredukowaną, a w stopniu zero grupę zerową.
+kohomologię zredukowaną: dla $q=1$ bierzemy kojądro
+odwzorowania stałych klas $H^0(\R^n;k)\to
+H^0(\R^n\setminus K_j;k)$, a dla $q>1$ sąsiednie
+dodatnie kohomologie $\R^n$ znikają.
+W stopniu zero jądro tego odwzorowania jest zerowe,
+ponieważ dopełnienie jest niepuste; stopnie ujemne też znikają.
 Z rachunku kohomologii sfer (Rozdział~\ref{ch:kohomologia-singularna})
 otrzymujemy $k$ dokładnie w stopniu $q=n$.
-Ograniczenia między dopełnieniami kul są równoważnościami
-homotopijnymi, bo oba odwzorowania radialne na sferę jednostkową
-komutują z inkluzją. Naturalność ciągu pary daje izomorfizmy
-w systemie skierowanym. Po przejściu do granicy i zastosowaniu
-przyjętego porównania snopowego otrzymujemy więc $k$
-w stopniu $r=-n$ i zero w pozostałych. Dla $n=0$ kula jest
+Dla $\ell\ge j$ inkluzja
+$\R^n\setminus K_\ell\hookrightarrow\R^n\setminus K_j$
+jest równoważnością homotopijną, bo oba odwzorowania
+radialne na sferę jednostkową są równoważnościami
+homotopijnymi i komutują z inkluzją.
+Naturalność ciągu pary daje izomorfizmy
+$H^q(\R^n,\R^n\setminus K_j;k)\to
+H^q(\R^n,\R^n\setminus K_\ell;k)$
+w systemie skierowanym.
+Po przejściu do granicy i zastosowaniu przyjętego porównania
+snopowego dla lokalnie ściągalnych parazwartych przestrzeni
+Hausdorffa otrzymujemy $H_c^q(B;k_B)\cong k$ dla $q=n$
+i zero w pozostałych stopniach.
+Stąd $H^r(B,\omega_B^\bullet)\cong k$ dla $r=-n$
+i zero w pozostałych stopniach. Dla $n=0$ kula jest
 punktem, a funktor sekcji jest dokładny i każdy nośnik zwarty.
 Argument działa nad dowolnym ciałem; nie opieramy go na
 twierdzeniu de Rhama dla współczynników rzeczywistych.
 
-Kiełek snopu kohomologii $\mathcal H^r(\omega_M^\bullet)$
-obliczamy jako granicę prostą grup $H^r(B,\omega_B^\bullet)$
-po kulach wokół punktu. Uzasadnienie: po wybraniu rezolucji
-iniektywnej kompleksu ograniczenie do otwartego zbioru
-jest rezolucją iniektywną; granica prosta sekcji po otoczeniach
-daje włókno, a filtrowane granice proste przestrzeni wektorowych
+Dla $x\in M$ źdźbło snopu kohomologii
+$\mathcal H^r(\omega_M^\bullet)_x$ obliczamy jako granicę
+prostą grup $H^r(B,\omega_B^\bullet)$ po kulach zawierających
+$x$, uporządkowanych przez odwrotną inkluzję.
+Są one bazą otoczeń $x$. Wybieramy ograniczony z dołu
+kompleks snopów iniektywnych $\mathcal I^\bullet$
+reprezentujący $\omega_M^\bullet$.
+Ograniczenie do otwartego zbioru zachowuje iniektywność,
+bo jest prawym adjunktem dokładnego $j_!$ z sekcji 4.
+Zatem $\Gamma(B,\mathcal I^\bullet|_B)$ oblicza
+$H^r(B,\omega_B^\bullet)$. Granica prosta kompleksów sekcji
+po otoczeniach jest kompleksem źdźbeł $\mathcal I_x^\bullet$,
+a filtrowane granice proste przestrzeni wektorowych
 są dokładne, więc komutują z kohomologią.
-W stopniu $-n$ ograniczenia w tych granicach odpowiadają,
-przez naturalność dualności, transpozycjom przedłużeń
-kohomologii o nośnikach zwartych między kulami.
+
+Dla inkluzji kul $i:U\hookrightarrow B$ ograniczenie
+$H^r(B,\omega_B^\bullet)\to H^r(U,\omega_U^\bullet)$
+odpowiada transpozycji przedłużenia
+$H_c^{-r}(U;k_U)\to H_c^{-r}(B;k_B)$.
+Istotnie, przez adjunkcję $i_!\dashv i^*$ morfizm
+$i_!k_U\to k_B$ odpowiada identyczności $k_U=i^*k_B$.
+Zastosowanie globalnej dualności do tego morfizmu
+na $B$ daje transpozycję morfizmu pochodnych sekcji
+o nośnikach zwartych; z sekcji 4 mamy
+$R\Gamma_c(B,i_!k_U)\simeq R\Gamma_c(U,k_U)$.
+Po stronie pochodnych homomorfizmów ta sama adjunkcja
+identyfikuje $R\!\operatorname{Hom}_B(i_!k_U,\omega_B^\bullet)$
+z $R\!\operatorname{Hom}_U(k_U,i^*\omega_B^\bullet)$:
+$i_!$ jest dokładny, a $i^*$ zachowuje iniektywność.
+Morfizm indukowany przez $i_!k_U\to k_B$ jest więc
+ograniczeniem. Używamy tu zgodności adjunkcji ze składaniem,
+a nie tylko naturalności względem kompleksów na jednej przestrzeni.
 Dla zagnieżdżonych kul w jednej mapie, z orientacjami
 wyznaczonymi przez tę samą mapę, przedłużenie zachowuje
 generator topologicznej kohomologii o nośnikach zwartych:
@@ -1185,33 +1757,85 @@ odwzorowanie hiperkohomologii do sekcji tego snopu
 (wysyłające lokalny kocykl na jego klasę).
 Na każdej mniejszej kuli w tej samej mapie jej ograniczenie
 jest generatorem, więc w każdym punkcie tej kuli otrzymujemy
-bazę jednowymiarowego włókna. Mnożenie tej sekcji przez
+bazę jednowymiarowego źdźbła. Mnożenie tej sekcji przez
 lokalnie stałe skalary określa izomorfizm ze snopem stałym
-na kuli, gdyż daje izomorfizm na wszystkich włóknach.
-Zmiana mapy działa na generator przez lokalny
-stopień, czyli przez znak orientacji: naturalność wycięcia
-i parowania kohomologii względnej z homologią względną
-identyfikuje te przejścia z przejściami lokalnych generatorów
-homologii w Definicji~\ref{def:system-lokalny-16}.
+na kuli, gdyż daje izomorfizm na wszystkich źdźbłach.
+Aby zidentyfikować snop kanonicznie, dla $x\in B$ wybieramy
+mniejszą kulę współrzędnych $U\subseteq B$ o środku $x$
+i zwarty domknięty dysk $K\subset U$ o tym samym środku
+(w wymiarze zero $K=U=\{x\}$).
+Inkluzja par
+$(U,U\setminus K)\hookrightarrow (U,U\setminus\{x\})$
+(ponieważ $x\in K$) indukuje
+\[
+ H_n(U,U\setminus K;k)\longrightarrow
+ H_n(U,U\setminus\{x\};k).
+\]
+Jest to izomorfizm: dla $n\ge1$ oba dopełnienia mają
+ten sam typ homotopijny sfery, a inkluzja jest równoważnością
+homotopijną przez odwzorowania radialne; stosujemy długi ciąg
+homologii pary. Dla $n=0$ jest identycznością.
+Parowanie względne nad ciałem identyfikuje
+$H_n(U,U\setminus K;k)$ z
+$H^n(U,U\setminus K;k)^\vee$: zwykły izomorfizm
+kohomologii z przestrzenią funkcjonałów na homologii
+wynika z dokładności $\operatorname{Hom}_k(-,k)$,
+a obie przestrzenie mają wymiar jeden.
+Morfizm z tej kohomologii względnej do $H_c^n(U;k)$
+jest izomorfizmem na mocy rachunku po współkońcowych dyskach.
+Wycięcie identyfikuje $H_n(U,U\setminus\{x\};k)$
+z $H_n(M,M\setminus\{x\};k)$. Otrzymujemy zatem kanoniczną
+identyfikację źdźbła snopu kohomologii w stopniu $-n$
+z lokalną homologią. Wybór mniejszego dysku daje tę samą
+identyfikację, gdyż wszystkie morfizmy par i parowania
+są naturalne. Dla dwóch wyborów otoczenia i dysku bierzemy
+w ich wspólnym wnętrzu jeszcze mniejszy dysk wokół $x$;
+wycięcie dla tego samego zwartego nośnika i naturalność
+przedłużeń oraz parowań dają zgodne identyfikacje.
+Dwie mapy porównujemy po ograniczeniu
+do wspólnego mniejszego otoczenia; lokalne generatory
+homologii przechodzą jeden na drugi przez znak lokalnego
+stopnia zmiany mapy (stopień wynosi $+1$ albo $-1$,
+bo zmiana mapy jest homeomorfizmem i indukuje automorfizm
+lokalnej homologii całkowitej $\Z$).
 Na funkcjonale dualnym działa odwrotny znak, równy temu
-samemu znakowi. Tak powstaje dokładnie lokalny system orientacji
-z Definicji~\ref{def:system-lokalny-16}. W charakterystyce $2$
-oba znaki pokrywają się.
+samemu znakowi. Otrzymane przejścia są lokalnie stałe:
+na małej wspólnej kuli oba generatory są sekcjami
+jednowymiarowego snopu lokalnie stałego, więc ich iloraz
+jest lokalnie stały. Tak powstaje topologiczny system
+orientacji zgodny z Definicją~\ref{def:system-lokalny-16}
+w przypadku gładkim; w charakterystyce $2$ oba znaki
+pokrywają się.
 
 W konsekwencji $\mathcal H^r(\omega_M^\bullet)=0$ dla $r\ne-n$
 oraz $\mathcal H^{-n}(\omega_M^\bullet)\cong\operatorname{or}_{M,k}$.
-Kompleks o jednej niezerowej kohomologii jest kanonicznie
-izomorficzny w kategorii pochodnej z tym snopem przesuniętym
-do właściwego stopnia: obcinamy go powyżej $-n$, zastępując
-wyraz w stopniu $-n$ jądrem różniczki, a następnie rzutujemy
-to jądro na iloraz przez obraz poprzedniej różniczki.
-Oba morfizmy są quasi-izomorfizmami. Nie zakładamy
+Kompleks o kohomologii skoncentrowanej w stopniu $-n$
+jest kanonicznie izomorficzny w kategorii pochodnej z tym
+snopem przesuniętym do właściwego stopnia. Dla reprezentanta
+$\mathcal I^\bullet$ z różniczkami $d^p:\mathcal I^p\to\mathcal I^{p+1}$
+tworzymy kompleks obcięty, równy
+$\mathcal I^p$ dla $p<-n$, $\ker d^{-n}$ dla $p=-n$
+i zerowy dla $p>-n$. Włączenie do $\mathcal I^\bullet$
+jest quasi-izomorfizmem, bo zachowuje kohomologię
+w stopniach do $-n$, a powyżej niej kohomologia znika.
+Rzutowanie $\ker d^{-n}$ na $\mathcal H^{-n}(\mathcal I^\bullet)$
+oraz morfizmy zerowe w innych stopniach dają morfizm
+do $\mathcal H^{-n}(\mathcal I^\bullet)[n]$:
+obraz poprzedniej różniczki znika w ilorazie.
+Jest to drugi quasi-izomorfizm, gdyż pozostałe kohomologie
+obu kompleksów są zerowe. Nie zakładamy
 możliwości sklejania arbitralnie wybranych lokalnych
 quasi-izomorfizmów.
 
-Po wyborze orientacji system jest izomorficzny z $k_M$.
-Dla $k_M$ podstawienie do Twierdzenia~\ref{thm:verdier-global-v12}
-i reguła przesunięcia dają zapisaną kohomologiczną dualność.
+Jeśli wybrano orientację nad $k$, mnożenie jej sekcji
+przez lokalnie stałe skalary daje izomorfizm
+$k_M\to\operatorname{or}_{M,k}$, ponieważ jest izomorfizmem
+na każdym źdźble.
+Dla $k_M$ mamy $\mathbb D_M k_M\simeq\omega_M^\bullet$
+jak dla $k_B$ wyżej. Z Twierdzenia~\ref{thm:verdier-global-v12}
+oraz $H^{-q}(M,\operatorname{or}_{M,k}[n])
+=H^{n-q}(M,\operatorname{or}_{M,k})$ wynika zapisana
+kohomologiczna dualność, bez wyboru orientacji.
 Nie wyprowadzamy z niej przez nieuzasadnione podwójne
 dualizowanie izomorfizmu z homologią w przypadku
 nieskończeniewymiarowych grup. Homologiczne postacie dualności
@@ -1220,38 +1844,51 @@ Twierdzeniu~\ref{thm:noncompact-PD-v11}.
 \end{proof}
 
 \begin{przyklad}[Prosta rzeczywista]
-Dla $X=\R$ i $\mathcal F=k_\R$, wybierając orientację
-rosnących współrzędnych, otrzymujemy
+Niech $k$ będzie ciałem, $X=\R$, a $\mathcal F=k_\R$
+snopem stałym umieszczonym w stopniu zerowym.
+Przyjmujemy formalizm z sekcji 8. Na prostej wybieramy
+orientację rosnących współrzędnych. Z Twierdzenia~\ref{thm:verdier-manifold-v12}
+otrzymujemy
 $\mathbb D_\R(k_\R)\simeq k_\R[1]$.
-Zatem $H^{-q}(\R,\mathbb D_\R k_\R)\cong H^{1-q}(\R,k_\R)$.
+Zatem dla każdego $q\in\Z$ mamy $H^{-q}(\R,\mathbb D_\R k_\R)\cong H^{1-q}(\R,k_\R)$.
 Przez porównanie ze singularną kohomologią ściągalnej prostej
 jest to $k$ dla $q=1$ i zero dla pozostałych $q$.
-Rachunek $H_c^*(\R;k)$ z sekcji 4 daje dokładnie te same
+Rachunek $H_c^*(\R;k)$ z sekcji 4, przez porównanie
+z kohomologią snopową, daje dokładnie te same
 stopnie po zastosowaniu funktora $\operatorname{Hom}_k(-,k)$:
 dla $q=1$ przestrzeń $k^\vee\cong k$, dla innych $q$ zero.
 \end{przyklad}
 
-\begin{przyklad}[Kiełek a kopiełek snopu stałego na prostej]
+\begin{przyklad}[Źdźbło a koźdźbło snopu stałego na prostej]
 \label{prz:verdier-real-line-costalk-23}
-Niech $i:\{0\}\hookrightarrow\R$ będzie zanurzeniem punktu,
-a $k_\R$ snopem funkcji lokalnie stałych o wartościach w ciele
-$k$. Zwykły kiełek $i^*k_\R$ to $k$ umieszczone w stopniu
-$0$, gdzie $i^*$ oznacza zwykły obraz odwrotny snopu.
-Kopiełkiem kompleksu $\mathcal F^\bullet$ w punkcie $x$
-nazywamy $i_x^!\mathcal F^\bullet$ dla zanurzenia punktu
-$i_x:\{x\}\hookrightarrow X$.
-Korzystamy z przyjętej identyfikacji kopiełka z pochodnymi
+Niech $k$ będzie ciałem, $X$ lokalnie zwartą przestrzenią
+Hausdorffa w zakresie przyjętego formalizmu, a $x\in X$.
+Dla zanurzenia punktu $i_x:\{x\}\hookrightarrow X$
+zakładamy istnienie nadzwyczajnego obrazu odwrotnego
+$i_x^!:D^+(X;k)\to D^+(k)$ oraz zgodność ze składaniem.
+Koźdźbłem (ang.\ \emph{costalk}) kompleksu
+$\mathcal F^\bullet\in D^+(X;k)$ w punkcie $x$ nazywamy
+$i_x^!\mathcal F^\bullet$. Zwykły obraz odwrotny
+$i_x^*:D^+(X;k)\to D^+(k)$ jest dokładny na snopach
+i dla kompleksu daje kompleks źdźbeł w punkcie $x$.
+Korzystamy z przyjętej identyfikacji koźdźbła z pochodnymi
 sekcjami o nośniku w punkcie, obliczanymi w otoczeniu tego
 punktu (Kashiwara--Schapira, \emph{Sheaves on Manifolds},
 rozdział III; J.~Holstein, \emph{Sheaves in Topology} (2025),
-lemat 7.28). Dla snopu stałego na prostej porównanie
+lemat 7.28).
+Specjalizujemy do $X=\R$, $x=0$, $i=i_0$ i snopu
+$k_\R$ umieszczonego w stopniu zerowym. Jego źdźbło
+$i^*k_\R$ jest równe $k$ w stopniu zerowym, bo funkcja
+lokalnie stała w otoczeniu zera jest tam stała.
+Dla snopu stałego na prostej porównanie
 kohomologii lokalnej z singularną kohomologią pary daje
 \[
  H^j(i^!k_\R)\cong H^j(I,I\setminus\{0\};k),
- \qquad I=(-1,1).
+ \qquad I=(-1,1),\quad j\in\Z.
 \]
 Ponieważ $I$ jest ściągalny, a $I\setminus\{0\}$ ma
-dwie składowe spójności, początek ciągu względnego ma postać
+dwie składowe spójności, uporządkowane od lewej do prawej,
+początek ciągu względnego ma postać
 \[
  0\longrightarrow H^0(I,I\setminus\{0\};k)
  \longrightarrow k\xrightarrow{a\mapsto(a,a)} k^2
@@ -1274,14 +1911,16 @@ kompleks dualizujący na prostej jest równy $k_\R[1]$.
 W szczególności $i^!\omega_\R^\bullet\simeq
 (i^!k_\R)[1]\simeq k$, zgodnie z identyfikacją
 $i^!a_\R^!k\simeq(a_\R\circ i)^!k=k$.
-Nie utożsamiamy kopiełka $i^!k_\R$ z włóknem
+Nie utożsamiamy koźdźbła $i^!k_\R$ z źdźbłem
 kompleksu dualizującego.
 \end{przyklad}
 
 \begin{przyklad}[Węzeł krzywej zespolonej]
 \label{ex:node-duality-v12}
-Niech $X=\{(z,w)\in\C^2:zw=0\}\cap B_\varepsilon$,
-gdzie $B_\varepsilon$ jest małą otwartą kulą wokół $0$.
+Niech $k$ będzie ciałem, $\varepsilon>0$ liczbą rzeczywistą,
+$B_\varepsilon=\{u\in\C^2:\lVert u\rVert<\varepsilon\}$
+otwartą kulą w normie euklidesowej oraz
+$X=\{(z,w)\in\C^2:zw=0\}\cap B_\varepsilon$ z topologią podprzestrzeni.
 Przestrzeń $X$ jest otwartym stożkiem na dwóch rozłącznych
 okręgach (geometryczny link, czyli przecięcie z małą sferą,
 jest splotem Hopfa). Kontrakcja do zera ma wzór
@@ -1293,22 +1932,29 @@ $(1-t)+tr/\lVert u\rVert$. Promień pozostaje dodatni
 i mniejszy niż $\varepsilon$, a równanie $zw=0$ zachowuje
 się przy mnożeniu skalarnym. Przecięcie ze sferą jest
 sumą rozłączną dwóch okręgów, po jednym na każdej osi.
-Dla $q=0$ odwzorowanie $H^0(X;k)\to H^0(X\setminus\{0\};k)$
+W stopniu zero odwzorowanie $H^0(X;k)\to H^0(X\setminus\{0\};k)$
 jest diagonalą $k\to k^2$; jego jądro znika, a kojądro
 jest $k$. Dla $q\ge2$ grupy $H^{q-1}(X;k)$ oraz $H^q(X;k)$
-w długim ciągu pary znikają na mocy ściągalności $X$. Stąd ciąg kohomologii pary daje
+w długim ciągu pary znikają na mocy ściągalności $X$. Stąd dla $q\ge1$ ciąg kohomologii pary daje
+$H^q(X,X\setminus\{0\};k)\cong
+\widetilde H^{q-1}(S^1\sqcup S^1;k)$.
+W stopniu $1$ jest to kojądro diagonali, w stopniu $2$
+suma prosta dwóch kopii $k$ z kohomologii okręgów,
+a wyżej zero. Łącznie, dla każdego $q\in\Z$,
 \[
-H^q(X,X\setminus\{0\};k)\cong
-\widetilde H^{q-1}(S^1\sqcup S^1;k)
-=\begin{cases}
+H^q(X,X\setminus\{0\};k)\cong\begin{cases}
 k,&q=1,\\k^2,&q=2,\\0,&q\notin\{1,2\}.
 \end{cases}
 \]
 Przy czym $\widetilde H^0$ oznacza kohomologię zredukowaną,
 tutaj iloraz $k^2$ przez diagonalną kopię $k$;
 dla $q\le0$ grupy względne są zerowe.
-W punkcie gładkim zespolonej krzywej podobny rachunek
-dla dysku i dysku bez środka daje tylko $k$ w stopniu $2$.
+W punkcie gładkim zespolonej krzywej bierzemy otwarty dysk
+w mapie: jest ściągalny, a dysk bez środka zwija się
+na jeden okrąg. Odwzorowanie w stopniu zero jest identycznością
+na $k$, zaś jedyna dodatnia kohomologia przebitego dysku
+jest równa $k$ w stopniu $1$. Długi ciąg pary daje zatem
+jedyną niezerową względną kohomologię $k$ w stopniu $2$.
 
 Niech $i:\{0\}\hookrightarrow X$ i $a:X\to\{*\}$.
 Przestrzeń $X$ ma lokalny model dwóch przecinających się
@@ -1319,10 +1965,15 @@ punkt oraz dwa przebite dyski; jest dwuwymiarowym
 lokalnie skończonym modelem poliedralnym, zatem ma skończony
 wymiar kohomologiczny i mieści się w przyjętym formalizmie.
 Snop stały jest konstruktybilny względem tej stratyfikacji.
-Kopiełek $i^!k_X$ obliczamy przez lokalną kohomologię pary:
+Koźdźbło $i^!k_X$ (snop stały w stopniu zerowym) obliczamy przez lokalną kohomologię pary:
 przestrzeń i przebite otoczenie są lokalnie ściągalne,
-a zmniejszanie promienia zachowuje powyższy rachunek
-przez radialne odwzorowania. Gdyby $\omega_X^\bullet\simeq k_X[2]$,
+a zmniejszanie promienia zachowuje powyższy rachunek:
+inkluzje pełnych otoczeń są równoważnościami homotopijnymi
+przez ściągalność, a inkluzje przebitych otoczeń przez
+odwzorowania radialne na tę samą parę okręgów o mniejszym
+promieniu. Naturalność długiego ciągu pary daje izomorfizmy
+w kohomologii względnej. Przyjmujemy zgodność nadzwyczajnych
+obrazów odwrotnych ze składaniem dla $i$ i $a$. Gdyby $\omega_X^\bullet\simeq k_X[2]$,
 to $i^!\omega_X^\bullet$ miałby kohomologię $k$ w stopniu $-1$
 i $k^2$ w stopniu $0$. Tymczasem z reguły składania
 $i^!\omega_X^\bullet=i^!a^!k\simeq(a\circ i)^!k\simeq k$,
@@ -1333,29 +1984,62 @@ algebraicznej kompleksów dualizujących i snopów perwersyjnych.
 \end{przyklad}
 
 \section{Sześć operacji i właściwe odwzorowania}
-Niech $f:X\to Y$ będzie ciągłym odwzorowaniem przestrzeni
-lokalnie zwartych Hausdorffa w zakresie przyjętego formalizmu.
-Na poziomie pochodnym porządkujemy sześć operacji:
-$f^{-1}$ (odwrotny obraz snopu), $Rf_*$ (obraz bezpośredni),
-$Rf_!$ (obraz z nośnikami właściwymi), $f^!$
-(nadzwyczajny obraz odwrotny), $\otimes^L$ i $R\mathcal Hom$.
-Obraz odwrotny $f^{-1}\mathcal G$, oznaczany również
-$f^*\mathcal G$ dla snopów nad ustalonym ciałem, jest
-usnopowieniem presnopu, którego sekcje nad $U\subset X$
-są granicą prostą $\mathcal G(V)$ po otwartych $V\subset Y$
-z $f(U)\subset V$. Usnopowienie oznacza utworzenie snopu rodzin kiełków,
+Ustalmy ciało $k$ oraz ciągłe odwzorowanie $f:X\to Y$
+lokalnie zwartych przestrzeni Hausdorffa.
+Przez $\operatorname{Sh}(Z;k)$ oznaczamy kategorię snopów
+$k$-przestrzeni wektorowych na przestrzeni $Z$.
+Zakładamy istnienie względnego formalizmu sześciu operacji
+dla $f$, zgodność ze składaniem oraz, gdy potrzebujemy
+zachowania ograniczoności, skończony wymiar kohomologiczny
+obrazów bezpośrednich.
+Na poziomie pochodnym rozważamy:
+\[
+\begin{gathered}
+ f^{-1}:D^+(Y;k)\to D^+(X;k),\\
+ Rf_*,Rf_!:D^+(X;k)\to D^+(Y;k),\\
+ f^!:D^+(Y;k)\to D^+(X;k),\\
+ \otimes^L:D^b(Z;k)\times D^b(Z;k)\to D^b(Z;k),\\
+ R\mathcal Hom_Z:D^b(Z;k)^{\mathrm{op}}\times D^+(Z;k)
+ \to D^+(Z;k),\qquad Z=X,Y.
+\end{gathered}
+\]
+Obrazy $Rf_*$ i $Rf_!$ są prawymi funktorami pochodnymi
+zwykłych obrazów snopów, a $f^!$ jest przyjętym prawym
+adjunktem $Rf_!$ w zakresie formalizmu. Nie dowodzimy
+tutaj ogólnego istnienia tego adjunktu.
+Dla $\mathcal G\in\operatorname{Sh}(Y;k)$ obraz odwrotny
+$f^{-1}\mathcal G$, oznaczany również $f^*\mathcal G$,
+jest usnopowieniem presnopu $P$ na $X$, którego sekcje
+nad otwartym $U\subseteq X$ są
+\[
+ P(U)=\varinjlim_{\substack{V\subseteq Y\ \mathrm{otwarty}\\
+ f(U)\subseteq V}}\mathcal G(V).
+\]
+Zbiory $V$ porządkujemy przez odwrotną inkluzję,
+a strzałki są ograniczeniami. Dla $U'\subseteq U$
+każdy dopuszczalny $V$ dla $U$ jest dopuszczalny dla $U'$,
+co daje ograniczenie $P(U)\to P(U')$. Usnopowienie oznacza utworzenie snopu rodzin kiełków,
 które w otoczeniu każdego punktu pochodzą od jednej
 sekcji presnopu; nie dopuszczamy dowolnych rodzin kiełków.
-Usnopowienie nie zmienia włókien. W rozważanym presnopie
-włókno w $x$ jest granicą prostą po parach otwartych
+Usnopowienie nie zmienia źdźbeł: każda lokalna sekcja
+usnopowienia jest w otoczeniu danego punktu reprezentowana
+przez sekcję presnopu, co daje surjektywność na źdźbłach.
+Jeśli dwa reprezentanty wyznaczają ten sam kiełek
+usnopowienia, ich kiełki w tym punkcie są równe już
+w granicy prostej presnopu, co daje iniektywność. W rozważanym presnopie
+źdźbło w $x$ jest granicą prostą po parach otwartych
 otoczeń $x\in U$ oraz $f(x)\in V$ z $f(U)\subset V$.
 Każde otwarte otoczenie $V$ punktu $f(x)$ można wykorzystać,
 biorąc $U=f^{-1}(V)$, a dwa takie wybory można porównać
 po przejściu do przecięcia obu otoczeń w $Y$ i ich
-przeciwobrazów. Zatem na włóknach
+przeciwobrazów. Zatem na źdźbłach
 $(f^{-1}\mathcal G)_x\cong\mathcal G_{f(x)}$ naturalnie.
-Obraz bezpośredni ma sekcje $(f_*\mathcal F)(V)=
-\mathcal F(f^{-1}(V))$. Natomiast $(f_!\mathcal F)(V)$
+Dla $\mathcal F\in\operatorname{Sh}(X;k)$ i otwartego
+$V\subseteq Y$ obraz bezpośredni ma sekcje
+$(f_*\mathcal F)(V)=\mathcal F(f^{-1}(V))$; ograniczenia
+dziedziczymy z $\mathcal F$. Przeciwobrazy zbiorów
+otwartego pokrycia pokrywają przeciwobraz, więc aksjomaty
+snopu są spełnione. Natomiast $(f_!\mathcal F)(V)$
 składa się z tych sekcji $s$, dla których ograniczenie
 $f:\operatorname{supp}_{f^{-1}(V)}(s)\to V$ jest właściwe,
 to znaczy przeciwobraz każdego zwartego podzbioru $V$
@@ -1375,7 +2059,13 @@ podzbiory mniejszego otwartego zbioru. Warunek jest też
 zachowany przez kombinacje liniowe: nośnik kombinacji jest
 domknięty i zawarty w sumie nośników składników.
 W ten sposób $f_!\mathcal F$ jest snopem przestrzeni
-wektorowych. Oba funktory są lewostronnie dokładne:
+wektorowych. Dla morfizmu snopów $u:\mathcal F\to\mathcal G$
+na $X$ obraz sekcji ma nośnik domknięty zawarty w nośniku
+sekcji wyjściowej; ograniczenie właściwego odwzorowania
+do domkniętego podzbioru jego dziedziny jest właściwe.
+Zatem $f_!u$ jest dobrze określony, a $f_*u$ wynika
+z działania $u$ na sekcjach przeciwobrazu.
+Oba funktory są lewostronnie dokładne:
 dla krótkiego ciągu dokładnego sekcja w jądrze ma
 jednoznaczne, sklejające się lokalne podniesienia,
 a monomorfizm zachowuje nośnik sekcji, więc również jego
@@ -1394,24 +2084,37 @@ poznaliśmy w
 Dla snopów $\mathcal F,\mathcal G$ iloczyn tensorowy
 jest usnopowieniem presnopu
 $U\mapsto\mathcal F(U)\otimes_k\mathcal G(U)$.
-Jego włókno w $x$ jest
+Jego źdźbło w $x$ jest
 $\mathcal F_x\otimes_k\mathcal G_x$: granice proste
 komutują z iloczynami tensorowymi, a wspólne otoczenia
 są współkońcowe w rodzinie par otoczeń.
-Dokładność obrazu odwrotnego wynika z jego wzoru na włóknach,
+Dokładność obrazu odwrotnego wynika z jego wzoru na źdźbłach,
 a dokładność funktora iloczynu tensorowego w każdej zmiennej
 z dokładności tego funktora dla przestrzeni wektorowych nad
-ciałem i kryterium dokładności na włóknach.
-Dla ograniczonych kompleksów używamy kompleksu totalnego
-iloczynu tensorowego z różniczką
-$d(u\otimes v)=du\otimes v+(-1)^p u\otimes dv$ dla $u$ stopnia $p$.
+ciałem i kryterium dokładności na źdźbłach.
+Dla ograniczonych kompleksów $\mathcal A^\bullet,\mathcal B^\bullet$
+na $Z$ używamy kompleksu totalnego iloczynu tensorowego
+o składnikach $\bigoplus_{p+q=m}\mathcal A^p\otimes_k\mathcal B^q$
+w stopniu $m\in\Z$. Różniczka jest określona na lokalnych
+tensorach jednorodnych $u\otimes v$, $u$ stopnia $p$ i $v$
+stopnia $q$, przez
+$d(u\otimes v)=du\otimes v+(-1)^p u\otimes dv$.
+Dwa mieszane składniki $d^2$ mają znaki $(-1)^{p+1}$
+i $(-1)^p$, więc się znoszą, a pozostałe znikają, bo
+obie różniczki składowe mają kwadrat zero.
 W tym zakresie wszystkie składniki są płaskie (iloczyn
 tensorowy z każdym z nich jest funktorem dokładnym).
-Jeśli jeden z ograniczonych kompleksów jest acykliczny,
-to filtracja kompleksu totalnego według stopni drugiego
-kompleksu ma acykliczne składniki stowarzyszone:
-są to przesunięcia iloczynów pierwszego kompleksu
-z pojedynczymi płaskimi składnikami drugiego.
+Jeśli $\mathcal A^\bullet$ jest acykliczny,
+filtrujemy kompleks totalny malejąco według stopni
+$\mathcal B^\bullet$: w $F^j$ zostawiamy składniki z $q\ge j$.
+Różniczka zachowuje filtrację, a w ilorazie
+$F^j/F^{j+1}$ pozostaje różniczka pierwszego kompleksu,
+więc jego kohomologia jest kohomologią
+$\mathcal A^\bullet\otimes_k\mathcal B^j$ z przesunięciem
+stopni o $j$. Z dokładności tensorowania z $\mathcal B^j$
+wynika acykliczność. Gdy acykliczny jest drugi kompleks,
+filtrujemy według stopni pierwszego; znak różniczki
+drugiego nie zmienia jej jąder ani obrazów.
 Filtracja jest skończona, więc z długich ciągów kohomologii
 kolejnych ilorazów wynika acykliczność kompleksu totalnego.
 Stosując ten argument do stożka quasi-izomorfizmu, widzimy,
@@ -1427,19 +2130,22 @@ Jeśli $f:X\to Y$ jest właściwym ciągłym odwzorowaniem
 między przestrzeniami spełniającymi hipotezy
 Twierdzenia~\ref{thm:verdier-global-v12}, dla którego
 istnieje formalizm względny sześciu operacji, to
-$Rf_!\cong Rf_*$. Dla ograniczonego kompleksu
-$\mathcal F^\bullet$ w zakresie tego formalizmu
+$Rf_!\cong Rf_*$ na $D^+(X;k)$.
+Zakładamy ponadto zgodność formalizmu ze składaniem,
+względną dualność w postaci podanej w dowodzie
+i zachowanie ograniczoności przez $Rf_*$ i $Rf_!$
+dla rozważanych kompleksów ograniczonych.
+Dla $\mathcal F^\bullet\in D^b(X;k)$ w tym zakresie
 (w szczególności odpowiedniego kompleksu konstruktybilnego)
-zachodzi ponadto naturalna
-równoważność
+zachodzi naturalny izomorfizm w $D^+(Y;k)$
 \[
 Rf_*\,\mathbb D_X\mathcal F^\bullet
 \simeq\mathbb D_Y\,Rf_*\mathcal F^\bullet.
 \]
 \end{stwierdzenie}
 \begin{proof}[Argument z formalizmu sześciu operacji]
-Niech $V\subseteq Y$ będzie otwarty i
-$s\in\mathcal F(f^{-1}(V))$. Dla zwartego $K\subseteq V$
+Niech $\mathcal F\in\operatorname{Sh}(X;k)$,
+$V\subseteq Y$ będzie otwarty i $s\in\mathcal F(f^{-1}(V))$. Dla zwartego $K\subseteq V$
 zbiór $f^{-1}(K)$ jest zwarty z właściwości $f$.
 Przecięcie z nośnikiem $s$ jest domknięte w $f^{-1}(K)$,
 więc jest zwarte. Zatem każda sekcja spełnia warunek
@@ -1447,7 +2153,9 @@ definiujący $f_!$, a identyfikacje są zgodne z ograniczeniami.
 Mamy naturalnie $f_!=f_*$, zatem zastosowanie obu funktorów
 do tej samej rezolucji daje $Rf_!\cong Rf_*$.
 
-Przyjmujemy względną dualność w postaci
+Dla rozważanych $\mathcal F^\bullet\in D^b(X;k)$
+oraz $\mathcal G^\bullet\in D^+(Y;k)$ przyjmujemy
+względną dualność w postaci
 \[
 Rf_*R\mathcal Hom_X(\mathcal F^\bullet,f^!\mathcal G^\bullet)
 \simeq R\mathcal Hom_Y(Rf_!\mathcal F^\bullet,\mathcal G^\bullet)
@@ -1470,13 +2178,18 @@ właściwości i nie jest tu twierdzone.
 \end{proof}
 
 \begin{uwaga}[Co wchodzi do geometrii algebraicznej?]
-Dla przestrzeni analitycznej $X^{\mathrm{an}}$ mamy snop
-stały $k_X$ i jego kohomologię topologiczną. Mamy też
-snop funkcji holomorficznych $\mathcal O_X$ oraz dla
-schematów snopy koherentne w topologii Zariskiego.
+Dla zespolonego schematu $X$ skończonego typu
+rozważamy jego analityzację $X^{\mathrm{an}}$.
+Na przestrzeni analitycznej mamy snop stały
+$k_{X^{\mathrm{an}}}$ dla ciała $k$ oraz snop funkcji
+holomorficznych $\mathcal O_{X^{\mathrm{an}}}$;
+na schemacie $X$ mamy snop strukturalny $\mathcal O_X$
+i snopy koherentne w topologii Zariskiego.
 Nie należy bez hipotez identyfikować
-$H^*(X^{\mathrm{an}},k)$, $H^*(X,\mathcal O_X)$
-i kohomologii etalnej. Należą do różnych teorii
+$H^*(X^{\mathrm{an}},k_{X^{\mathrm{an}}})$,
+$H^*(X^{\mathrm{an}},\mathcal O_{X^{\mathrm{an}}})$,
+$H^*(X,\mathcal O_X)$ ani kohomologii etalnej.
+Należą do różnych teorii
 współczynników i, w tym ostatnim przypadku,
 topologii Grothendiecka. Dualność Verdiera prowadzi
 od lokalnych systemów do kompleksów konstruktybilnych,
@@ -1490,14 +2203,24 @@ Tych zaawansowanych wyników nie uznajemy jeszcze za udowodnione.
 Niech $X$ będzie lokalnie zwartą przestrzenią Hausdorffa,
 $Z\subseteq X$ zbiorem domkniętym, $U=X\setminus Z$,
 a $j:U\hookrightarrow X$, $i:Z\hookrightarrow X$
-kanonicznymi zanurzeniami. Dla snopu $\mathcal F$
-$k$-przestrzeni wektorowych na $X$ istnieje naturalny
-ciąg dokładny
+kanonicznymi zanurzeniami. Niech $k$ będzie ciałem, a
+$\mathcal F$ snopem $k$-przestrzeni wektorowych na $X$.
+Piszemy $\mathcal F|_U=j^{-1}\mathcal F$ oraz
+$\mathcal F|_Z=i^{-1}\mathcal F$ (w szczególności ograniczenie
+do $Z$ oznacza obraz odwrotny snopu).
+Istnieje naturalny względem $\mathcal F$ długi ciąg dokładny
+$k$-przestrzeni wektorowych, dla całkowitych $q\geq0$,
+rozpoczynający się od
+$0\to H_c^0(U,\mathcal F|_U)\to H_c^0(X,\mathcal F)
+\to H_c^0(Z,\mathcal F|_Z)$:
 \[
 \cdots\to H_c^q(U,\mathcal F|_U)\to H_c^q(X,\mathcal F)
 \to H_c^q(Z,\mathcal F|_Z)
-\to H_c^{q+1}(U,\mathcal F|_U)\to\cdots.
+\xrightarrow{\delta^q} H_c^{q+1}(U,\mathcal F|_U)\to\cdots.
 \]
+Pierwsze dwa odwzorowania w każdym stopniu są indukowane
+odpowiednio przez przedłużenie przez zero z $U$ i ograniczenie
+do $Z$; $\delta^q$ jest homomorfizmem łączącym.
 \end{twierdzenie}
 \begin{proof}
 Rozpatrzmy ciąg snopów na $X$:
@@ -1510,17 +2233,25 @@ Pierwsza strzałka przedłuża sekcję przez zero: na części
 otwartego zbioru zawartej w $U$ używamy danej sekcji,
 a na otwartym dopełnieniu jej domkniętego nośnika używamy
 sekcji zerowej. Na przecięciu obie sekcje są zgodne.
-Druga strzałka jest naturalnym ograniczeniem do $Z$,
-czyli do snopu $i^{-1}\mathcal F$.
-Dla $x\in U$ włókno $i_*(\mathcal F|_Z)$ jest zerowe,
+Dokładniej, dla otwartego $W\subseteq X$ sekcję
+$s\in (j_!(\mathcal F|_U))(W)$ utożsamiamy z sekcją
+nad $W\cap U$ o nośniku domkniętym w $W$. Jej przedłużenie
+należy do $\mathcal F(W)$; jednoznaczność sklejania zapewnia
+liniowość i zgodność z ograniczeniami.
+Druga strzałka $\mathcal F\to i_*i^{-1}\mathcal F$ jest
+jednostką adjunkcji $i^{-1}\dashv i_*$. Nad $W$ wysyła
+sekcję do jej obrazu w $(i^{-1}\mathcal F)(W\cap Z)$.
+Dla $x\in U$ źdźbło $i_*(\mathcal F|_Z)$ jest zerowe,
 ponieważ $U$ jest otwartym otoczeniem rozłącznym z $Z$.
 Dla $x\in Z$ otoczenia postaci $V\cap Z$ z $V$ otwartym
-w $X$ są współkońcowe wśród otoczeń w $Z$, więc włókno
-$i_*(\mathcal F|_Z)$ jest równe $\mathcal F_x$.
+w $X$ tworzą bazę otoczeń w $Z$, więc
+$(i_*i^{-1}\mathcal F)_x\cong(i^{-1}\mathcal F)_x
+\cong\mathcal F_x$ kanonicznie. Ostatni izomorfizm
+jest wzorem na źdźbło obrazu odwrotnego z sekcji 9.
 
 Sprawdźmy dokładność, nie ograniczając się do sekcji globalnych.
-Dla $x\in U$ na włóknach otrzymujemy
-$0\to\mathcal F_x\xrightarrow{\id}\mathcal F_x\to0$.
+Dla $x\in U$ na źdźbłach otrzymujemy
+$0\to\mathcal F_x\xrightarrow{\id}\mathcal F_x\to0\to0$.
 Dla $x\in Z$ otrzymujemy
 $0\to0\to\mathcal F_x\xrightarrow{\id}\mathcal F_x\to0$,
 ponieważ ograniczenie snopu do $Z$ nie zmienia
@@ -1536,21 +2267,21 @@ Lematu~\ref{lem:sheaf-mv-v12}, a nie przez samą
 dokładność $j_!$.
 Dla snopu $\mathcal G$ na $Z$ zachodzi
 $\Gamma(X,i_*\mathcal G)=\Gamma(Z,\mathcal G)$ z definicji
-obrazu bezpośredniego. Włókna $i_*\mathcal G$ poza $Z$
-są zerowe, a na $Z$ są włóknami $\mathcal G$.
+obrazu bezpośredniego. Źdźbła $i_*\mathcal G$ poza $Z$
+są zerowe, a na $Z$ są źdźbłami $\mathcal G$.
 Nośnik odpowiadającej sekcji jest więc tym samym podzbiorem
 $Z$; zwartość w $Z$ i w $X$ jest równoważna dzięki topologii
 podprzestrzeni. Otrzymujemy naturalną identyfikację
 $\Gamma_c(X,i_*\mathcal G)=\Gamma_c(Z,\mathcal G)$.
 
-Funktor $i_*$ jest dokładny na mocy wzoru na włóknach.
+Funktor $i_*$ jest dokładny na mocy wzoru na źdźbłach.
 Zachowuje też snopy iniektywne: adjunkcja zwykłego
 obrazu odwrotnego i bezpośredniego,
 $\operatorname{Hom}_X(\mathcal A,i_*\mathcal J)
 \cong\operatorname{Hom}_Z(i^{-1}\mathcal A,\mathcal J)$,
 przenosi problem przedłużenia morfizmu wzdłuż monomorfizmu
 na $Z$, gdzie $i^{-1}$ zachowuje monomorfizmy
-na mocy dokładności na włóknach. Dla iniektywnego $\mathcal J$
+na mocy dokładności na źdźbłach. Dla iniektywnego $\mathcal J$
 przedłużenie istnieje. Stosując $i_*$ do rezolucji
 iniektywnej na $Z$, otrzymujemy zatem rezolucję iniektywną
 na $X$, a identyfikacja kompleksów sekcji zwartych
@@ -1563,7 +2294,8 @@ gdy odpowiednie grupy są zerowe.
 \end{proof}
 
 \begin{przyklad}[Usunięcie punktu z prostej]
-Dla $X=\R$, $Z=\{0\}$ i $U=\R\setminus\{0\}$ stosujemy
+Niech $k$ będzie ciałem. Dla $X=\R$ z topologią standardową,
+$Z=\{0\}$ i $U=\R\setminus\{0\}$ stosujemy
 Twierdzenie~\ref{thm:localization-v12} do snopu stałego $k_\R$.
 Punkt jest zwarty, więc funktor sekcji o nośnikach
 zwartych na $Z$ jest funktorem wszystkich sekcji.
@@ -1580,16 +2312,26 @@ Z obliczenia w sekcji 4 mamy zatem $H_c^1(U,k_U)=k^2$
 oraz $H_c^1(\R,k_\R)=k$, a pozostałe stopnie dla $U$ i $\R$
 są zerowe.
 
-Wybieramy na obu półprostych generatory zgodne z rosnącą
-współrzędną na $\R$. Przedłużenie przez zero z każdej
-półprostej do $\R$ zachowuje generator: reprezentujemy
-go w kohomologii względnej względem dopełnienia zwartego
-przedziału zawartego w tej półprostej, a wycięcie daje
-izomorfizm z grupą względną w $\R$ dla tego samego przedziału.
-Kojądro diagonali w obu rachunkach identyfikujemy przez
-różnicę wartości na prawej i lewej składowej.
-Przyjęte porównanie snopowe z singularnym jest zgodne
-z tymi przedłużeniami. Wobec tego obraz z $k^2$ do $k$
+Oznaczmy półproste przez $U_-=(-\infty,0)$ i
+$U_+=(0,\infty)$. Wybieramy na nich oraz na $\R$ generatory
+pierwszej kohomologii o nośnikach zwartych odpowiadające
+rosnącej współrzędnej. Dla każdej półprostej $I=U_-$ lub
+$I=U_+$ wybieramy zwarty przedział $K=[a,b]\subset I$,
+$a<b$. W modelu singularnym z sekcji 4 klasa generatora
+pochodzi z $H^1(I,I\setminus K;k)$. W długim ciągu pary
+identyfikujemy tę grupę z ilorazem $k^2/\Delta(k)$,
+gdzie $\Delta(k)=\{(t,t):t\in k\}$, współrzędne odpowiadają
+lewej i prawej składowej $I\setminus K$, a generator
+odpowiada klasie $(0,1)$.
+Wycięcie daje izomorfizm
+$H^1(\R,\R\setminus K;k)\to H^1(I,I\setminus K;k)$
+zachowujący te klasy: ograniczenie na obu składowych
+zachowuje stałe wartości. Odwrotność tego izomorfizmu,
+a następnie przejście do granicy po zwartych nośnikach,
+daje przedłużenie przez zero w modelu singularnym.
+Przyjęte w sekcji 4 porównanie snopowe z singularnym jest
+zgodne z tymi przedłużeniami. Każdy z dwóch generatorów
+przechodzi zatem na generator $H_c^1(\R,k_\R)$. Wobec tego obraz z $k^2$ do $k$
 w tych bazach ma wzór $(a,b)\mapsto a+b$.
 Zmieniamy znak generatora lewej półprostej, aby otrzymać
 wzór $(a,b)\mapsto b-a$. Z dokładności wynika, że obraz
@@ -1616,7 +2358,11 @@ wykonać rachunek, którego nie opisuje zwykła homologia
 singularna. Niech $\mathbb P^1=\mathbb P^1(\C)$ będzie przestrzenią
 jednowymiarowych podprzestrzeni $\C^2$, gdzie
 $[x:y]$ oznacza prostą rozpiętą przez $(x,y)\ne(0,0)$.
-Będziemy pracować w topologii analitycznej i nad $k=\C$.
+Nadajemy $\mathbb P^1$ standardową strukturę rozmaitości
+zespolonej i pracujemy w jej topologii analitycznej, nad
+ciałem $k=\C$. Dla otwartego $V\subseteq\C$ oznaczamy
+przez $\mathcal O(V)$ przestrzeń wektorową funkcji
+holomorficznych $V\to\C$.
 Algebraiczny odpowiednik rachunku dla snopów skręceń
 na schematach rzutowych znajduje się w
 \atlasref{ALG-14::ga:thm:projective-twist-cohomology}{ALG-14: kohomologia skręceń};
@@ -1624,25 +2370,34 @@ tutaj obliczamy kohomologię snopów holomorficznych.
 Oznaczmy $U_0=\{[x:y]:x\ne0\}$,
 $U_\infty=\{[x:y]:y\ne0\}$.
 Oznaczmy $z=y/x$ na $U_0$, $w=x/y$ na $U_\infty$.
-Na przecięciu $w=1/z$.
+Odwzorowania współrzędnych $z:U_0\to\C$ oraz
+$w:U_\infty\to\C$ są biholomorfizmami. Na przecięciu,
+które w obu współrzędnych odpowiada $\C^*=\C\setminus\{0\}$,
+mamy $w=1/z$.
 
 \begin{definicja}[Snop $\mathcal O(m)$]
-Dla $m\in\Z$ wiązkę liniową $\mathcal O(m)$
-trywializujemy na $U_0$ i $U_\infty$ przez
-lokalne ramy $e_0$ i $e_\infty$ z regułą przejścia
+Dla $m\in\Z$ definiujemy holomorficzną wiązkę liniową
+$L_m\to\mathbb P^1$ przez sklejenie wiązek trywialnych
+$U_0\times\C$ i $U_\infty\times\C$. Ich lokalne ramy
+$e_0$ i $e_\infty$ mają spełniać regułę przejścia
 $e_\infty=z^m e_0$ na $U_0\cap U_\infty$.
 Funkcja przejścia $z^m$ jest holomorficzna i nigdzie
 nie znika na $\C^*$, a jej odwrotność wynosi $z^{-m}$,
 więc sklejenie dwóch trywialnych wiązek liniowych według
 tej reguły jest dobrze określone.
 Snop $\mathcal O(m)$ oznacza snop \emph{holomorficznych}
-przekrojów tej wiązki; warunek sklejania wynika
-z lokalnego sklejania funkcji holomorficznych w ramach.
+przekrojów $L_m$: otwartemu $V\subseteq\mathbb P^1$
+przypisuje przestrzeń $\C$-wektorową przekrojów
+holomorficznych nad $V$, z naturalnymi odwzorowaniami
+ograniczenia. Warunek snopowy wynika z lokalnego
+sklejania funkcji holomorficznych w ramach.
 \end{definicja}
 
 \begin{twierdzenie}[Kohomologia skręceń na prostej rzutowej]
 \label{thm:p1-twist-v12}
 Dla każdego $m\in\Z$ zachodzą izomorfizmy
+$\C$-przestrzeni wektorowych (kohomologia snopów
+w topologii analitycznej)
 \[
 H^0(\mathbb P^1,\mathcal O(m))\cong
 \begin{cases}\C^{m+1},&m\ge0,\\0,&m<0,\end{cases}
@@ -1650,7 +2405,8 @@ H^0(\mathbb P^1,\mathcal O(m))\cong
 H^1(\mathbb P^1,\mathcal O(m))\cong
 \begin{cases}\C^{-m-1},&m\le-2,\\0,&m\ge-1.\end{cases}
 \]
-Ponadto $H^q(\mathbb P^1,\mathcal O(m))=0$ dla $q\ge2$.
+Ponadto $H^q(\mathbb P^1,\mathcal O(m))=0$
+dla wszystkich całkowitych $q\ge2$.
 \end{twierdzenie}
 \begin{proof}
 Zaczniemy od kompleksu \v{C}echa dla pokrycia
@@ -1671,7 +2427,10 @@ $f_0-z^m f_\infty(1/z)$. Zatem kompleks ma dwa niezerowe wyrazy:
 \qquad
 \delta(f_0,f_\infty)=f_0(z)-z^m f_\infty(1/z).
 \]
-Jego jądro opisuje globalne przekroje. Rozwijamy obie
+Tu $\delta$ jest $\C$-liniowa, a jej dziedziną
+i przeciwdziedziną są wskazane przestrzenie funkcji;
+wyrażenie $z^m f_\infty(1/z)$ jest holomorficzne na $\C^*$.
+Jądro $\delta$ opisuje globalne przekroje przez sklejanie. Rozwijamy obie
 funkcje całkowite w szeregi Taylora:
 $f_0(z)=\sum_{j\ge0}a_jz^j$ i
 $f_\infty(w)=\sum_{\ell\ge0}b_\ell w^\ell$.
@@ -1717,8 +2476,10 @@ i rozpinają kojądro. Ich liczba wynosi $-m-1$.
 To daje $H^1$ kompleksu \v{C}echa, a wszystkie
 jego stopnie $q\ge2$ znikają, bo pokrycie ma dwa elementy.
 
-Aby utożsamić je z \emph{pochodną} kohomologią snopu,
-stosujemy Twierdzenie~\ref{thm:leray-sheaf-v12}:
+Aby utożsamić kohomologię tego kompleksu
+z kohomologią snopu (prawymi funktorami pochodnymi
+sekcji globalnych), stosujemy
+Twierdzenie~\ref{thm:leray-sheaf-v12}:
 $U_0\cong\C$, $U_\infty\cong\C$ i
 $U_0\cap U_\infty\cong\C^*$ są obszarami płaszczyzny
 zespolonej, a więc przestrzeniami Steina. Na każdym z nich
@@ -1740,7 +2501,8 @@ Nie wyprowadzamy tych twierdzeń z definicji snopu. Pokrycie jest zatem acyklicz
 
 \begin{uwaga}[Dwa różne rodzaje kohomologii]
 Przestrzeń $\mathbb P^1$ jest homeomorficzna z $S^2$
-(jednopunktowe uzwarcenie $\C$ z mapą w nieskończoności).
+(jednopunktowe uzwarcenie $\C$, z punktem $[0:1]$
+odpowiadającym nieskończoności).
 Z rachunku kohomologii sfer w
 Rozdziale~\ref{ch:kohomologia-singularna} wynika, że
 singularna kohomologia ze stałymi współczynnikami
@@ -1754,30 +2516,35 @@ zbiór topologiczny, ale \emph{inne współczynniki snopowe}.
 
 \begin{przyklad}[Parowanie Serre'a na $\mathbb P^1$ obliczone przez residuum]
 \label{prz:p1-serre-residue}
-Niech $m\le-2$, a $N=-m-2\ge0$.
+Niech $m\in\Z$, $m\le-2$, a $N=-m-2\ge0$.
 Wiązka holomorficznych form stopnia jeden na $\mathbb P^1$
 (wiązka kanoniczna) ma w mapach ramy $\dd z$ oraz $-\dd w$.
 Ponieważ $w=1/z$, mamy $-\dd w=z^{-2}\dd z$,
 czyli regułę przejścia dla $\mathcal O(-2)$.
-Mnożenie ram wiązek $\mathcal O(m)$ i $\mathcal O(N)$
+Mnożenie ram wiązek $L_m$ i $L_N$
 daje regułę przejścia $z^{m+N}=z^{-2}$.
-Parowanie ma zatem właściwe współczynniki dla dualności Serre'a:
-iloczyn przekrojów jest lokalnie formą holomorficzną.
+Otrzymujemy izomorfizm wiązek $L_m\otimes L_N\cong
+L_{-2}$, a $L_{-2}$ utożsamiamy z wiązką kanoniczną.
+Iloczyn przekrojów obu wiązek jest więc lokalnie
+holomorficzną formą stopnia jeden.
 Algebraiczną wersję dualności dla skręceń omówiono w
 \atlasref{ALG-14::ga:thm:projective-twist-duality}{ALG-14: dualność skręceń}.
 W dowodzie Twierdzenia~\ref{thm:p1-twist-v12}
 otrzymaliśmy bazę
-\[
- H^1(\mathbb P^1,\mathcal O(m))
- =\operatorname{span}_{\C}
-   \{[z^{m+1}],[z^{m+2}],\ldots,[z^{-1}]\},
-\]
+$\bigl([z^{m+1}],[z^{m+2}],\ldots,[z^{-1}]\bigr)$
+przestrzeni $H^1(\mathbb P^1,\mathcal O(m))$, gdzie
+nawiasy kwadratowe oznaczają klasy w
+$\mathcal O(\C^*)/\operatorname{im}\delta$,
 podczas gdy
 $H^0(\mathbb P^1,\mathcal O(N))$
-jest przestrzenią wielomianów stopnia co najwyżej $N$.
-Dla klasy $[h]\in H^1(\mathbb P^1,\mathcal O(m))$
-i wielomianu $p(z)=\sum_{\ell=0}^N b_\ell z^\ell$
-zdefiniujmy
+utożsamiamy przez współczynnik w ramie $e_0$
+z przestrzenią wielomianów stopnia co najwyżej $N$.
+Definiujemy parowanie
+$H^1(\mathbb P^1,\mathcal O(m))\times
+H^0(\mathbb P^1,\mathcal O(N))\to\C$:
+dla klasy $[h]$ reprezentowanej przez $h\in\mathcal O(\C^*)$
+i wielomianu $p(z)=\sum_{\ell=0}^N b_\ell z^\ell$,
+$b_\ell\in\C$, przyjmujemy
 \[
  \langle[h],p\rangle
   =\operatorname{Res}_{z=0}
@@ -1815,7 +2582,8 @@ odpowiednią klasę z bazy pierwszego argumentu.
 Parowanie jest $\C$-dwuliniowe i niedegenerujące w obu
 argumentach, a przestrzenie mają ten sam skończony wymiar
 $N+1$. Odwzorowanie wysyłające $[h]$ na funkcjonał
-$p\mapsto\langle[h],p\rangle$ daje więc izomorfizm
+$p\mapsto\langle[h],p\rangle$ daje więc izomorfizm $\C$-liniowy (po prawej stronie
+występuje przestrzeń wszystkich $\C$-liniowych funkcjonałów)
 \[
  H^1(\mathbb P^1,\mathcal O(m))
  \cong H^0(\mathbb P^1,\mathcal O(-m-2))^\vee.
@@ -1826,12 +2594,13 @@ a macierz parowania wynosi
 $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.
 Dla $m=-1$ obie strony są zerowe;
 dla $m\ge0$ także znikają, bo
-$H^1(\mathcal O(m))=0$
-oraz $H^0(\mathcal O(-m-2))=0$.
+$H^1(\mathbb P^1,\mathcal O(m))=0$
+oraz $H^0(\mathbb P^1,\mathcal O(-m-2))=0$.
 Zatem wzór pozostaje prawdziwy dla każdego $m\in\Z$.
 
-W stopniu pierwszym dla $\mathcal O(-2)$ klasa $[z^{-1}]$
-w ramie $\dd z$ jest bazą. Residuum określa na tej
+W przestrzeni $H^1(\mathbb P^1,\mathcal O(-2))$
+klasa $[z^{-1}]$, zapisana we współczynnikach ramy
+$\dd z$, jest bazą. Residuum określa na tej
 jednowymiarowej przestrzeni funkcjonał o wartości jeden
 na tej klasie. Powyższe parowanie jest mnożeniem
 z globalnym przekrojem $\mathcal O(-m-2)$ i zastosowaniem
@@ -1874,12 +2643,14 @@ na przeciwnej przekątnej.}
 \section{Podsumowanie, ograniczenia i dalszy kierunek}
 W tym rozdziale sformułowaliśmy warunek snopowy
 i bez aparatu pochodnego wykazaliśmy kryterium dokładności
-na włóknach oraz obliczenie $\check H^0$ metodą \v{C}echa.
+na źdźbłach oraz obliczenie $\check H^0$ metodą \v{C}echa.
 Opisaliśmy też przedłużenie przez zero i jego elementarne przykłady. Dla kohomologii z nośnikami
 wyprowadziliśmy ciąg Mayera--Vietorisa z dokładnego
-ciągu snopów. Rezolucja de Rhama tłumaczy,
-dlaczego lokalny lemat Poincarégo daje globalne
-kohomologie z nośnikami zwartymi.
+ciągu snopów. Na gładkiej rozmaitości, przy założeniach sekcji 6,
+lokalny lemat Poincarégo zapewnia dokładność rezolucji
+de Rhama, a acykliczność jej składników względem sekcji
+o nośnikach zwartych pozwala obliczyć kohomologię
+snopową z nośnikami zwartymi.
 
 Dualność Verdiera jest tu sformułowana precyzyjnie
 \emph{względem} istnienia funktora $a^!$
