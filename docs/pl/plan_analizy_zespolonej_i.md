@@ -1999,3 +1999,17 @@ Raport: audits/complex_analysis_i/2026-12-14-AZ1-29-30-measure-notation.md. Kore
 ### 14.12.2026 — AZ1-29/30, formalizacja zakresowa kandydata
 
 Raport: audits/complex_analysis_i/2026-12-14-AZ1-29-30-final-scope.md. Na podstawie istniejących dowodów E3/DG-01 obu rozdziałów oraz R/CI/PDF zapisane na aktualnych blobach w kandydacie PR #51. Nie ponawiano żadnej matematyki ani zaliczonych kontroli. Wspólna bramka RTPC/FSG odrębny FAIL, przekazana właścicielowi. AZ1-30 — Następnie: centralna integracja po rozliczeniu blokady; nie ponawiać odebranych etapów.
+
+### 14.12.2026 — AZ1-30, centralne domknięcie i aktualizacja planu; AZ1-31, rozpoznanie zakresu
+
+PR #51 scalony w `598867fcb7c6134a52865e0b84218b092c8916c0`. Poprawki infrastrukturalne PR #55 i #56 scalone odpowiednio w 3561198fe70c1406248b8d6a4245d4e1022a4c05 i 52695f4329963abf528e4a7576eb257205e123f2. Centralne uzgodnienie: komentarz PR #51 7696409726; historyczny FAIL RTPC/FSG pozostaje niezależny, nie został przepisany na PASS. Nie ponawiano odbiorów AZ I.
+
+Na przypiętej bazie 667383888e0c859baaec93d8340c0dd07b1ecc8a: katalog, master i manifest 30/30. Porównanie rzeczywistych blobów 30 aktywnych źródeł z inwentaryzacją, M, E, R, CI i PDF: 30/30 zgodnych we wszystkich sześciu rejestrach/polach. M verified, E3, R/CI/PDF pass dla 30/30; J/O pozostają unknown, nie nadano statusów. Plan 50 rozdziałów, aktywnych 30 (60%), pozostało 20. Nie przeprowadzano globalnego audytu końcowego, który przypada po zakończeniu uzgodnionego zakresu.
+
+**AZ1-31 — funkcje jednolistne.** Następna pozycja zatwierdzonego planu. Brak pliku 31 w aktywnym katalogu i w katalogu szkiców oraz raportu AZ1-31 w odczytanym katalogu audytów. Przydział AZ I wyłącznie do rozpoznania materiału AZ1-31; przed utworzeniem źródła sprawdzić właściciela, aktualny HEAD i archiwa. Nie otwierać ponownie AZ1-01–30.
+
+Wstępny odczyt zależności: AZ1-25 (8e0d4ffef53e6a087cfc66c2c046a9a17f108344), AZ1-26 (39f3eac7553a2c262bbd8e58e89503203e320c42), AZ1-27 (36f80c73dc9607692892084528bd825f78ac022e), AZ1-28 (cc4de72fad9ec9defb980e93293668c87c721271), AZ1-30 (4cd515ed574a6b4398244d5c9714148058ee8d03). Zachować właścicieli konforemności, lematu Schwarza/Schwarza–Picka, rodzin normalnych, twierdzeń Blocha i Landaua oraz twierdzenia Koebego o obszarach kołowych. Ostatnie nie jest twierdzeniem Koebego o ćwiartce. Lemat AZ1-30 o znormalizowanej zwartości wykorzystuje rachunek pola; przed pisaniem porównać zakres z klasycznym twierdzeniem o polu dla funkcji jednolistnych na zewnętrzu dysku. Wstępny skan etykiet nie zastępuje pełnej kwerendy właścicieli.
+
+Plan roboczy AZ1-31 zgodny z zatwierdzonym zakresem: (1) klasy znormalizowane S i zewnętrzna klasa jednolistna, twierdzenie o polu; (2) oszacowanie drugiego współczynnika, twierdzenie Koebego o ćwiartce, przypadki równości; (3) wzrost i dystorsja, (4) obrót z jednoznaczną normalizacją logarytmu pochodnej; (5) funkcje gwiaździste i wypukłe, analityczne charakterystyki. Rozstrzygnąć szczegółowe zależności i przypadki równości przed szkicem. Bez pełnego twierdzenia de Branges, teorii Loewnera i innych niezatwierdzonych rozszerzeń. Nie tworzono pustego rozdziału, nie nadano statusów nowemu materiałowi.
+
+AZ1-31 — Następnie: domknięcie przeglądu materiałowego i właścicieli wyników (w szczególności rachunku pola AZ1-30 i wzoru Greena AM2), następnie szkic sekcji 1. Bez ponawiania AZ1-30.
