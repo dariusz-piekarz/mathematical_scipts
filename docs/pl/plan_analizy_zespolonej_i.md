@@ -2484,3 +2484,10 @@ AZ1-33 — Następnie: pierwsza stabilizacja sekcji 3 (cztery jednostki i trzy d
 Raport audits/complex_analysis_i/2026-12-14-AZ1-33-stabilization-1-section-03.md, commit 793b69fb20bad30c2efbaf803bc68f6ec11b5f0b. Aktualny blob 8d514a070e4a61465d24e600a228d005ce9a0bf4, sekcja 3 identyczna z odpowiednim fragmentem blobu 0915002fb22156df4162cf691fcd7ab78685c12e po naprawach. Odrębny pierwszy czysty odczyt: 4/4 jednostki, 3/3 dowody, tekst ciągły, R3/S3 PASS, bez nowych defektów i zmian źródła. Cztery bloby zależności zgodne, 6 wystąpień kwalifikowanych, 6 celów. Statyka całego szkicu: 25/25 etykiet, 45/45 lokalnych ref/eqref, zgodne środowiska. Audyt naprawczy 18/18 jednostek i 14/14 dowodów; stabilizacja I 8/18 jednostek, 6/14 dowodów, 3/5 sekcji. Stabilizacja II i sceptyczna 0%. Formalny DK-01, pełna kwerenda, produkcyjny resolver, CI/PDF i formalne odbiory otwarte. Bez aktywacji i zmian ITER6 lub PR #61. Przydział bez zmian.
 
 AZ1-33 — Następnie: pierwsza stabilizacja sekcji 4 (pięć jednostek i cztery dowody), potem sekcja 5. Bez ponawiania sekcji 1–3 w pierwszym odczycie.
+
+
+### 14.12.2026 — AZ1-33, pierwsza stabilizacja sekcji 4
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-stabilization-1-section-04.md, commit 0153cd9261d6df0ae756e3ba7fcb4b2ba4c3e6b8. Aktualny blob 8d514a070e4a61465d24e600a228d005ce9a0bf4, sekcja 4 identyczna z odpowiednim fragmentem blobu 36a7a257414d41400b0e6c66eeecf8b3cc9c1ad9 po naprawach. Odrębny pierwszy czysty odczyt: 5/5 jednostek, 4/4 dowody, tekst ciągły, R3/S3 PASS, bez nowych defektów i zmian źródła. Cztery bloby zależności zgodne, 11 wystąpień kwalifikowanych, 9 celów. Statyka całego szkicu: 25/25 etykiet, 45/45 lokalnych ref/eqref, zgodne środowiska. Audyt naprawczy 18/18 jednostek i 14/14 dowodów; stabilizacja I 13/18 jednostek, 10/14 dowodów, 4/5 sekcji. Stabilizacja II i sceptyczna 0%. Formalny DK-01, pełna kwerenda, produkcyjny resolver, CI/PDF i formalne odbiory otwarte. Bez aktywacji i zmian ITER6 lub PR #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: pierwsza stabilizacja sekcji 5 (pięć jednostek i cztery dowody). Bez ponawiania sekcji 1–4 w pierwszym odczycie.
