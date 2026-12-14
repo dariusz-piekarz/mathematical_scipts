@@ -105,11 +105,11 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
         lemma = src.split(r"\label{lem:field-fixed-v11}", 1)[1].split(r"\end{proof}", 1)[0]
         compact = " ".join(lemma.split())
         required = (
-            r"$\varphi:W\to\R^n$ we wnętrzu $M$, z $\varphi(p)=0$",
+            r"$\varphi:W\to\varphi(W)\subset\R^n$, gdzie $W\subset\operatorname{int}M$ jest otwartym otoczeniem $p$, obraz jest otwarty i $\varphi(p)=0$.",
             r"$U=\varphi^{-1}(B(0,\varepsilon))$",
             r"domknięcie kuli jest zawarte w $\varphi(W)$",
             r"$p$ jest jedynym zerem $X$ w $\overline U$",
-            r"$f_t(\overline U)\subset W$",
+            r"$O$ zbioru $\overline U$ zawarte w $W$ i liczba $t_0>0$, takie że dla każdego $t\in[-t_0,t_0]$ jest określone gładkie odwzorowanie $f_t:O\to W$",
             r"$V(y)=\mathrm d\varphi_{\varphi^{-1}(y)}",
             r"\deg(\id-F_t,\varphi(U),0) =\deg(G_t,\varphi(U),0) =\deg(V,\varphi(U),0)",
             r"$G_t(y)=t^{-1}(y-F_t(y))$",
@@ -148,12 +148,12 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
             r"$(y,u)\mapsto(y,|u|)$",
             r"h_\epsilon(u)=\eta(u)\sqrt{u^2+\epsilon^2} +(1-\eta(u))|u|",
             r"$0\leq h_\epsilon(u)-|u|\leq\epsilon$",
-            r"$r\simeq r_\epsilon$",
-            r"Kołnierz wybieramy tak mały, aby nie zawierał żadnego z punktów stałych $F$",
+            r"Wyznacza więc homotopię $[0,1]\times DM\to M$ od $r$ do $r_\epsilon$.",
+            r"kołnierza do $d>0$ tak, by jego domknięty środkowy pas nie zawierał żadnego z punktów stałych $F$",
             r"$\widetilde F=j\circ f_t\circ r_\epsilon$",
-            r"gładkie odwzorowanie $DM\to DM$, homotopijne z $F$ i równe mu w otoczeniach punktów stałych",
+            r"gładkie odwzorowanie $DM\to DM$, homotopijne z $F$ przez złożenie poprzedniej homotopii z $j\circ f_t$ i równe mu w ustalonych otwartych otoczeniach punktów stałych",
             r"$\widetilde F\to F$",
-            r"$x\mapsto\operatorname{dist}(x,F(x))$ ma dodatnie minimum",
+            r"Na zwartym dopełnieniu wybranych otwartych otoczeń punktów stałych funkcja $x\mapsto d_{DM}(x,F(x))$ ma dodatnie minimum",
             r"mniejsza niż połowa tego minimum; nierówność trójkąta wyklucza nowe punkty stałe",
             r"$\det(I-\D_pf_t)\ne0$",
             r"$r_*j_*=\id_{H_k(M;\Q)}$",
@@ -224,12 +224,12 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
         """For sigma<tau, dual incidence implements the signed coboundary."""
         src = " ".join(self.src["23"].split())
         for fragment in (
-            r"Jeżeli $\tau$ jest kościaną $\sigma$ wymiaru $k+1$",
-            r"$[D(\sigma):D(\tau)]=(-1)^{k+1}[\tau:\sigma]$",
-            r"współczynniki zorientowanych ścian w brzegu odpowiedniej komórki",
+            r"Dla $0\le k<n$ i kościany $\tau$ wymiaru $k+1$",
+            r"[D(\sigma):D(\tau)]=(-1)^{k+1}[\tau:\sigma].",
+            r"$[D(\sigma):D(\tau)]$ na oznaczenie współczynnika $D(\tau)$ w komórkowym brzegu $D(\sigma)$",
             r"$\partial\mathcal D_k=(-1)^{k+1}\mathcal D_{k+1}\delta$",
             r"$n-k$, różniczkę $d_k=(-1)^{k+1}\delta$",
-            r"$\eta_{\sigma\tau}^2=1$",
+            r"(-1)^{k+1}[\tau:\sigma]\eta_{\sigma\tau}^{\,2} (o_\tau\otimes a_\sigma) =(-1)^{k+1}[\tau:\sigma](o_\tau\otimes a_\sigma).",
         ):
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, src)
@@ -252,14 +252,14 @@ class TopologyChaptersTwentyOneTwentyTwoAudit(unittest.TestCase):
             r"Niech $X,Y$ będą lokalnie zwartymi przestrzeniami Hausdorffa,",
             r"$G$ grupą abelową, a $k\ge0$ liczbą całkowitą.",
             r"$G$ grupą abelową, a $k\in\Z$.",
-            r"Dla gładkiej rozmaitości $M$ bez brzegu, spełniającej drugi aksjomat przeliczalności",
+            r"Dla każdej gładkiej rozmaitości Hausdorffa $M$ bez brzegu, spełniającej drugi aksjomat przeliczalności",
             r"homologia Borela--Moore'a",
             r"odwzorowanie właściwe",
-            r"Odwzorowanie łączące w długim ciągu kohomologii jest ograniczeniem",
+            r"Odwzorowanie łączące $H^k(A^*(M))\to H^k(A^*(U))$ w długim ciągu kohomologii (po identyfikacji kohomologii przesuniętego kompleksu) jest ograniczeniem",
             r"którego różniczka to $(0,a|_U)$",
-            r"W diagramie długich ciągów kohomologii powyższych krótkich ciągów",
-            r"Lemat pięciu daje izomorfizm także w tym składniku",
-            r"przejście ogranicza drugi składnik do $M\setminus L$",
+            r"Dla każdego z dwóch porównań rozważamy diagram dokładnych ciągów z kroku 1",
+            r"Lemat pięciu daje izomorfizm także w środkowym składniku",
+            r"przejście $B_K^*(A)\to B_L^*(A)$ ogranicza drugi składnik do $M\setminus L$, nie zmieniając pierwszego",
         ):
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, src)

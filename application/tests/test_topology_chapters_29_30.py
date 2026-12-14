@@ -203,7 +203,7 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
     def test_morse_linearization_uses_covariant_derivative(self):
         src = self.texts["30"]
         self.assertIn(r"\nabla_s\xi", src)
-        self.assertIn("trywializacji równoległej", src)
+        self.assertIn("równoległej ortonormalnej trywializacji", src)
         self.assertIn(r"\label{lem:xviii-uniform-right-inverse}", src)
         self.assertIn("nie przedstawiamy jako udowodnionego", src)
 
@@ -294,12 +294,12 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
     def test_at29_obstruction_and_adem_hypotheses_are_localized(self):
         src = self.texts["30"]
         for fragment in (
-            r"$\underline{\pi_q(F)}$ oznacza lokalny system",
+            r"$\mathcal L=\underline{\pi_q(F)}$ oznacza system lokalny grup abelowych o grupie $\mathcal L_b=\pi_q(F_b)$",
             r"$s_q:B^{(q)}\to E$",
-            r"Niech $a,b$ będą liczbami całkowitymi,",
-            r"w ciele $\F_2$, dla wszystkich przestrzeni",
+            r"Niech $a,b$ będą dodatnimi liczbami całkowitymi spełniającymi $0<a<2b$.",
+            r"Dla każdej przestrzeni topologicznej $X$ i każdej liczby całkowitej $n\ge0$ w kohomologii singularnej ze współczynnikami w ciele $\F_2$",
         ):
-            self.assertIn(fragment, src)
+            self.assertIn(fragment, " ".join(src.split()))
         # Adem relation (Sq^2)^2=(Sq^3)(Sq^1) on t^m:
         # Sq^i(t^m) = comb(m,i)*t^(m+i), mod 2.
         from math import comb
@@ -311,15 +311,15 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
     def test_at29_morse_nonlinear_chart_and_right_inverse_are_explicit(self):
         src = self.texts["30"]
         for fragment in (
-            r"$\exp_{\gamma_R}(\xi)$",
-            r"$D_RQ_R=\id_{\mathcal Y_\delta}$",
+            r"$u_\xi(s)=\exp_{\gamma_R(s)}(\xi(s))$",
+            r"D_RQ_R=\id_{\mathcal Y_\delta},",
             r"$Q_RD_R=\id$",
-            r"\mathcal F_R(\xi)=e_R+D_R\xi+N_R(\xi),",
-            "Przenosząc resztę równania równolegle",
+            r"\mathcal F_R(\xi)=e_R+D_R\xi+N_R(\xi).",
+            r"\mathcal F_R(\xi)(s)=P_{R,\xi}(s) \bigl(\dot u_\xi(s)+\nabla_g f(u_\xi(s))\bigr)",
             "jednowymiarowe oszacowanie Sobolewa",
         ):
             with self.subTest(fragment=fragment):
-                self.assertIn(fragment, src)
+                self.assertIn(fragment, " ".join(src.split()))
         self.assertNotIn(r"\mathcal F(\gamma_R+\xi)", src)
 
 
@@ -327,12 +327,12 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
         src = self.texts["31"]
         for item in (
             r"$p\in M$ \emph{przestrzeń styczna}",
-            r"formy różniczkowe stopnia $k$",
+            r"\emph{Forma różniczkowa stopnia $k$}",
             r"$e^i(e_j)=\delta_{ij}$",
             r"$\bigwedge^0V^*=\R$",
             r"$T_pA+T_pB=T_pM$",
             r"$f^{-1}(y)=\varnothing$",
-            r"$\nu(S,M)=TM|_S/TS$",
+            r"$\nu(S,M)=TM|_S/TS\to S$",
             r"$\Phi(0_p)=p$",
             "zbiór wartości krytycznych",
             "dopełniające się wymiary",
@@ -363,8 +363,8 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
         from math import pi
         src = self.texts["31"]
         for token in (
-            r"$\Phi^{-1}\circ\Phi=\id$",
-            r"$\Phi\circ\Phi^{-1}=\id$",
+            r"$\Phi^{-1}\circ\Phi=\id_{S\times(-\varepsilon,\varepsilon)^2}$",
+            r"$\Phi\circ\Phi^{-1}=\id_{U_\varepsilon}$",
             r"$\sqrt{((1+a)x)^2+((1+a)y)^2}",
             r"$\rho-1\in(-\varepsilon,\varepsilon)$",
             r"$T_{p_\pm}A+T_{p_\pm}B_\varepsilon=\R^2$",

@@ -152,8 +152,8 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
         """A global terminology replacement must not corrupt 'konsekwencje'."""
         self.assertIn("konsekwencje elementarnych rachunków",
                       self.texts["28"])
-        self.assertIn("konsekwencje dołączania komórek",
-                      self.texts["29"])
+        self.assertIn("komórek wyprowadziliśmy konsekwencje kohomologiczne i homotopijne",
+                      " ".join(self.texts["29"].split()))
         for chapter in ("28", "29"):
             self.assertNotIn("konciągi", self.texts[chapter])
             self.assertNotRegex(self.texts[chapter].lower(),
@@ -182,7 +182,7 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
         self.assertEqual(h0_disc - restriction_rank, 0)
         self.assertEqual(h0_punctured - restriction_rank, 0)
         self.assertEqual(h1_punctured, 1)
-        self.assertIn(r"i^!k_X\simeq k_{\{0\}}[-2]", chapter)
+        self.assertIn(r"i^!k_X\simeq k_Z[-2]", chapter)
         self.assertIn(r"(R^1j_*k_U)_0\cong k", chapter)
 
     def test_elliptic_blowup_betti_hodge_and_euler(self):
@@ -225,12 +225,12 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
             r"$X'=X\times_Y Y'$",
             r"$H^{n-q}(M;\operatorname{or}_M)$",
             r"$A\in D^b_c(X;k)$",
-            r"$R\psi_fA=i^*R\widetilde j_*\widetilde j^*A$",
-            r"i w którym $f$ ma izolowany punkt krytyczny.",
+            r"R\psi_f A=i^*R\widetilde j_*\widetilde j^*A\in D^+(X_0;k).",
+            r"Zakładamy, że $f$ ma w $x$ izolowany punkt krytyczny i $f(x)=0$.",
             "obiekt dualny w sensie Verdiera",
         ):
             with self.subTest(fragment=fragment):
-                self.assertIn(fragment, chapter)
+                self.assertIn(fragment, " ".join(chapter.split()))
         self.assertNotRegex(chapter, r"\brezolwent\w*")
         self.assertNotIn("naturalną mapą", chapter)
         self.assertNotIn("nie muszą zachowywać krótkich ciągów dokładnych bez", chapter)
@@ -256,30 +256,71 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
         ordinary = {0: 1, 1: 0}
         for q in (0, 1):
             self.assertEqual(compact_support[q], ordinary[1-q])
-        self.assertIn(r"i^!k_X\simeq k_{\{0\}}[-2]", self.texts["28"])
+        self.assertIn(r"i^!k_X\simeq k_Z[-2]", self.texts["28"])
 
 
     def test_at28_self_contained_lefschetz_hodge_and_canonical_hypotheses(self):
         source = self.texts["29"]
         for snippet in (
             r"w którym składniki różnych stopni są ortogonalne",
-            r"$[\Lambda,L]|_{V^k}=(n-k)\id$ dla każdego $k$",
-            r"$V^j=0$ poza przedziałem",
+            r"$[\Lambda,L]|_{V^k}=(n-k)\id_{V^k}$ dla każdego $k\in\Z$",
+            r"$V^j=0$ dla $j\notin\{0,\ldots,2n\}$",
             r"Jeżeli wzór zachodzi dla $r$",
-            r"Niech $X$ będzie zwartą zespoloną rozmaitością",
-            r"$P^k(X;\C)=\ker\bigl(L^{n-k+1}",
+            r"Niech $X$ będzie niepustą zwartą zespoloną rozmaitością Kählerowską bez brzegu",
+            r"P^k(X;\C)=\ker\bigl(L^{n-k+1}:H^k(X;\C) \to H^{2n-k+2}(X;\C)\bigr).",
             r"$b_{2j+1}(X)=\dim_\Q H^{2j+1}(X;\Q)$",
             r"$h^{p,q}(S)=\dim_\C H^{p,q}(S)$",
-            r"Twierdzenia~\ref{thm:xvii-blowup}",
-            r"$\pi$ ma stopień $1$",
+            r"Twierdzenie~\ref{thm:xvii-blowup} dla zwartej, spójnej zespolonej powierzchni $S$",
+            r"$\pi$ ma stopień $+1$: dowolny punkt $X\setminus Z$ jest wartością regularną z jednym przeciwobrazem",
             r"Dla każdego $k\in\Z$ istnieje addytywny izomorfizm",
-            "dla morfizmów",
-            "rzutowych jest twierdzeniem o perwersyjnych",
+            r"niech $f:X\to Y$ będzie rzutowym morfizmem zespolonych odmian algebraicznych skończonego typu z niepustym, gładkim, czystowymiarowym źródłem $X$ wymiaru zespolonego $n\in\Z_{\ge0}$",
+            r"Niech $f:X\to Y$ będzie rzutowym morfizmem zespolonych odmian algebraicznych skończonego typu, przy czym $X$ jest niepusta, gładka i czystowymiarowa wymiaru zespolonego $n\in\Z_{\ge0}$",
+            r"Po zastosowaniu funktora kohomologii perwersyjnej \({}^p\!H^{-\ell}\) otrzymujemy izomorfizmy snopów perwersyjnych na $Y$:",
         ):
             with self.subTest(snippet=snippet):
-                self.assertIn(snippet, source)
+                self.assertIn(snippet, " ".join(source.split()))
         self.assertNotIn("Obracając go działaniem", source)
         self.assertNotIn("dla właściwych map algebraicznych", source)
+
+
+    def test_shared_module_completeness_regressions(self):
+        # Structural regression checks only; mathematical validation is separate.
+        weak = " ".join(self.shared["slabe_twierdzenie_lefschetza.tex"].split())
+        for snippet in (
+            "przecinającą $X$ transwersalnie",
+            "niepustym przekrojem schematowym",
+            r"$i_*\colon\pi_j(Y^{\mathrm{an}},y_0)\to\pi_j(X^{\mathrm{an}},i(y_0))$",
+            r"para $(X^{\mathrm{an}},Y^{\mathrm{an}})$",
+            "zbioru z punktem wyróżnionym",
+        ):
+            self.assertIn(snippet, weak)
+        self.assertLess(weak.index("składowej drogowej:"), weak.index("Ustalmy $y_0"))
+        normal = " ".join(self.shared["rozdmuchanie_punktu_normalna.tex"].split())
+        for snippet in (
+            r"$N_{E/\widetilde S}=(T\widetilde S)|_E/TE$",
+            r"$\mathcal I_E/\mathcal I_E^2$",
+            r"$\partial/\partial x=v\,\partial/\partial y$",
+            r"$[y]=v[x]$",
+            r"$\langle c_1(N_{E/\widetilde S}),[E]\rangle",
+        ):
+            self.assertIn(snippet, normal)
+        cohom = " ".join(self.shared["rozdmuchanie_punktu_kohomologia.tex"].split())
+        for snippet in (
+            "otwarte pokrycia uzyskane przez pogrubienie",
+            r"$H^2(\widetilde S,\widetilde S\setminus E;\mathbb Z)$",
+            r"$(0,-\eta)$",
+            r"$\deg\pi=+1$",
+            r"$\langle e\smile e,[\widetilde S]\rangle",
+            r"$Q_{\widetilde S}\cong Q_S\oplus(-1)$",
+        ):
+            self.assertIn(snippet, cohom)
+
+    def test_at29_no_literal_newline_artifacts_in_prose(self):
+        source = self.texts["29"]
+        self.assertNotIn(r"na\nprzecięciach", source)
+        self.assertNotIn(r"której\niloczyn", source)
+        self.assertIn("na przecięciach potrójnych", " ".join(source.split()))
+        self.assertIn("której iloczyn kapowy", " ".join(source.split()))
 
     def test_at28_sl2_lefschetz_chain_commutators(self):
         # In an orthonormal primitive chain of length s+1 (s=n-m),

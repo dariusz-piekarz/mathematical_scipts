@@ -7,6 +7,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from audit_chapter_dependencies import audit
+from audit_algebraic_topology_global import mapping_word_errors, REVIEWED_CHART_CONTEXTS
 
 
 class DependencyAuditTests(unittest.TestCase):
@@ -76,6 +77,20 @@ class DependencyAuditTests(unittest.TestCase):
             r"\input{../../chapters/pl/example/01-test.tex}"
         )
         self.assertEqual(audit(self.root)["errors"], [])
+
+    def test_reviewed_coordinate_chart_contexts_are_allowed(self):
+        for path, context in REVIEWED_CHART_CONTEXTS:
+            chapter = Path(path).name.split("-", 1)[0]
+            self.assertEqual(mapping_word_errors(context, chapter, path), [])
+            self.assertTrue(mapping_word_errors(context, chapter, "other.tex"))
+
+    def test_mapping_gate_rejects_changed_context_and_new_use(self):
+        path, context = next(iter(REVIEWED_CHART_CONTEXTS))
+        chapter = Path(path).name.split("-", 1)[0]
+        self.assertTrue(mapping_word_errors(context + "\nMapa liniowa jest izomorfizmem.", chapter, path))
+        lines = context.splitlines()
+        lines[0] += " Zmieniony kontekst."
+        self.assertTrue(mapping_word_errors("\n".join(lines), chapter, path))
 
 
 if __name__ == "__main__":

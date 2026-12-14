@@ -1344,3 +1344,21 @@ Korekta wyłącznie składu: blob a0095aa5ce5ce56863aac24c025226c2d1acc977 -> 3a
 ### AT-32 — końcowy odbiór techniczny (14.12.2026)
 
 CI 49342322890 PASS 219/219, 7/7 testów audytora; PDF 16785112042, 800 stron, trzykrotna kompilacja, wizualnie AT-32 19/19 i zmienione strony AT-20/35 PASS. Blob 3abd14bb2ab8009f2f3222a08aff4a64c9e99c44, osiem zależności zgodnych. Zachowane historyczne E3/DG-01, bieżąca delta DK-01 i odbiór techniczny rozliczone w czterech rejestrach. [Raport](../../audits/algebraic_topology/2026-12-14-AT-32-central-final-technical-acceptance.md). PR #62 scalony e88e8bd, RTPC-27 i regresje FA-15B rozliczone. Następnie końcowe bramki PR #60 i integracja, bez ponawiania matematyki i kompilacji.
+
+
+### AT-21–31 — wspólny kandydat centralny (14.12.2026)
+
+Przypięta baza 275eaaecb74029eb29ab2de89a6d327de76ec774; od preflightu wyłącznie raport RTPC. Kandydat źródłowy f923a986e5d0e52703e448eb71f03e159e9ebd74: dokładne 11 blobów AT-21–31, 104 raporty właścicieli, raport centralny i celowana poprawka regresji AT-31. Nie przeniesiono cudzych źródeł z gałęzi AT-24. Raport AT-27 2026-12-13-AT-27-DK01-final-handoff.md potwierdza 8/8 sekcji, 11/11 dowodów, 5/5 przykładów i zwolnienie przydziału. Cztery rejestry: przeniesiono lokalne dowody DK-01 dla 8 zakresów i zapisano przekazanie AT-26–28 na podstawie raportów właścicieli; historyczne E3/DG-01 i historyczne dowody techniczne zachowane, aktualny CI/PDF nieodebrany. Inwentaryzacja: skorygowano source_blob AT-21 i AT-29 względem niespójnych wpisów na gałęziach (na podstawie rzeczywistych blobów). AT-24: historyczne clean_audit_evidence zachowane z ITER6, rozbieżność w zapisanym blobie zależności AT-28 do rozliczenia bez nadpisywania historii. AT-29: 3 wspólne dowody i ich właściciel ALG (#50/#52) pozostają otwarte; nie nadano pełnego DK-01. Nie nadano nowych statusów formalnych ani PASS CI/PDF. Następnie uzgodnienie zależności na całym kandydacie, celowana aktualizacja wspólnych regresji i jeden wspólny wykonawczy odbiór AT; nie ponawiać odebranej matematyki. ITER6 bez zmian; gałąź preflight niegotowa do scalenia.
+
+
+### AT-29 / ALG-10 — ograniczone przejęcie napraw centralnych (14.12.2026)
+Na jawne polecenie użytkownika koordynator przejmuje wyłącznie deltę hipotez AT-29 (§10–11) i trzy moduły wspólne z #50/#52; bez przejmowania innych przydziałów. Naprawy na at-21-31-central-preflight-2026-12-14, baza 3dff71680f977835843ca4d2ababe9ab85781bdc. Historyczne E3/DG-01 pozostają zachowane; jednorazowa rewalidacja delty, aktualizacja dowodów i odbiór techniczny AT oraz zależnych ALG przed integracją. ITER6 bez zmian.
+
+### AT-29 / ALG-06/10 — lokalny odbiór napraw centralnych (14.12.2026)
+
+Cztery naprawy właścicieli przejęte na polecenie użytkownika i zapisane na 1804224c0ac0c461e80bd384f1b44b872db78e74; AT-29 e7d6704e4b82c1d0877b759c786c50f7a0c9f2c0, trzy moduły wspólne 3/3 R3/S3 PASS w naprawionym zakresie. [Raport](../../audits/algebraic_topology/2026-12-14-AT-29-ALG-shared-module-central-revalidation.md). Historyczne E3/DG-01 zachowane, nie ponawiano audytów; nie nadano pełnego DK-01 ALG-06/10. Przydział merytoryczny zwolniony. Następnie jeden wspólny wykonawczy CI AT i ALG-I, resolver, kontrola PDF, formalizacja i integracja. ITER6 bez zmian.
+
+
+### AT-21–31 — techniczne domknięcie kandydata i bramka PR (14.12.2026)
+
+[Raport](../../audits/algebraic_topology/2026-12-14-AT-21-31-central-final-technical-reconciliation.md). Kandydat a74c61b4d50545bc5ffe83df03673ee28b2feb79, CI AT 49400451999 PASS, resolver PASS, PDF 883 strony, wizualnie AT-21–31 229/229 stron w montażu. ALG-I 49392780524 job 152021181468 PASS na niezmienionych wejściach, 12/12 stron oględzin. Cztery rejestry uzgodniono w zakresie AT-21–31, zachowując historyczne dowody i aktualne bloby; bez ponawiania matematyki. PR #64: 3/4 bramki PASS, ostatnia 49403295046 FAIL na 29 kontekstach inkluzji, referencje PASS; rozliczono wszystkie 29 indywidualnie i zapisano trwałe decyzje leksykalne. Ponowny wynik wymaganej bramki i integracja otwarte. Tymczasowy wrapper i marker przywrócono do stanu produkcyjnego w końcowym drzewie, bez zmian ochrony ani źródeł. Następnie odbiór wymaganych bramek PR #64 i scalenie po sprawdzeniu wejść; końcowa spójność wszystkich 37 rozdziałów odrębnie.
