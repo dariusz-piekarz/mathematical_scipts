@@ -1,0 +1,61 @@
+name: AT-32 isolated PDF diagnostic (not global acceptance)
+on:
+  push:
+    branches:
+      - at-32-ci-validation-2026-12-14
+    paths:
+      - '.github/workflows/at-32-isolated-pdf-diagnostic.yml'
+permissions:
+  contents: read
+jobs:
+  pdf-only-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require exact candidate-derived source tree
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD:chapters/pl/algebraic_topology/32-wymierna-teoria-homotopii.tex)" = a0095aa5ce5ce56863aac24c025226c2d1acc977
+      - name: Install TeX and PDF inspection utilities
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-pictures texlive-lang-polish texlive-fonts-recommended lmodern \
+            poppler-utils
+      - name: Triple-compile the ACTUAL full book with TOP-00
+        working-directory: books/pl
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error -file-line-error algebraic_topology.tex \
+            > algebraic_topology_global_pass1.log
+          pdflatex -interaction=nonstopmode -halt-on-error -file-line-error algebraic_topology.tex \
+            > algebraic_topology_global_pass2.log
+          pdflatex -interaction=nonstopmode -halt-on-error -file-line-error algebraic_topology.tex \
+            > algebraic_topology_global_pass3.log
+          test -s algebraic_topology.pdf
+          if grep -Eq 'There were undefined references|LaTeX Warning: Reference .* undefined|undefined citations' algebraic_topology_global_pass3.log; then
+            echo "Global book: undefined reference"; exit 1
+          fi
+          if grep -E 'Overfull \\hbox' algebraic_topology_global_pass3.log; then
+            echo "Global book: overfull horizontal box"; exit 1
+          fi
+          if grep -Eq 'LaTeX Warning: Label\(s\) may have changed|Rerun to get cross-references right' algebraic_topology_global_pass3.log; then
+            echo "Global book: labels still unstable after pass 3"; exit 1
+          fi
+          pdfinfo algebraic_topology.pdf | grep -E '^(Pages|Page size|File size):'
+          pdftotext -layout algebraic_topology.pdf algebraic_topology_global_text.txt
+          grep -q 'Wprowadzenie i zakres' algebraic_topology_global_text.txt
+          grep -q 'Minimalne przypomnienie geometrii' algebraic_topology_global_text.txt
+      - name: Upload diagnostic PDF and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: at-32-isolated-pdf-diagnostic
+          path: |
+            books/pl/algebraic_topology.pdf
+            books/pl/algebraic_topology_global_text.txt
+            books/pl/algebraic_topology_global_pass1.log
+            books/pl/algebraic_topology_global_pass2.log
+            books/pl/algebraic_topology_global_pass3.log
+          if-no-files-found: warn
