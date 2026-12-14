@@ -1,5 +1,5 @@
 # Isolated AP-16 technical acceptance; never merge this wrapper.
-name: AP-16 targeted technical acceptance
+name: AP-16 isolated PDF retry
 on:
   push:
     branches:
@@ -10,50 +10,17 @@ on:
 permissions:
   contents: read
 jobs:
-  manifests:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: f402d0df8d57ae341edc7476ea5c0ad962defdf3
-      - run: test "$(git rev-parse HEAD)" = "f402d0df8d57ae341edc7476ea5c0ad962defdf3"
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.13'
-      - run: |
-          for book in AP ALG-II; do
-            python3 tools/generate_measure_manifests.py --book "$book" --check || exit 1
-          done
-  migration-and-graph:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: f402d0df8d57ae341edc7476ea5c0ad962defdf3
-      - run: test "$(git rev-parse HEAD)" = "f402d0df8d57ae341edc7476ea5c0ad962defdf3"
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.13'
-      - run: python -m pip install -r application/requirements.txt httpx
-      - name: Exact migration tests
-        run: python -m unittest discover -s application/tests -p 'test_ap_migration.py' -v
-      - name: Exact graph tests
-        if: always()
-        working-directory: application
-        run: |
-          test "$(git rev-parse HEAD)" = "f402d0df8d57ae341edc7476ea5c0ad962defdf3"
-          python -m unittest tests.test_algebraic_geometry_graph -v
   compile:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        book: [commutative_algebra, algebraic_geometry_volume_ii]
+        book: [commutative_algebra]
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f402d0df8d57ae341edc7476ea5c0ad962defdf3
-      - run: git rev-parse HEAD | tee validated-revision.txt && test "$(cat validated-revision.txt)" = "f402d0df8d57ae341edc7476ea5c0ad962defdf3"
+          ref: 880e4dcf61927a1919ab9c5cb1567287653109f4
+      - run: git rev-parse HEAD | tee validated-revision.txt && test "$(cat validated-revision.txt)" = "880e4dcf61927a1919ab9c5cb1567287653109f4"
       - uses: xu-cheng/latex-action@v3
         with:
           root_file: ${{ matrix.book }}.tex
