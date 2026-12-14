@@ -2697,3 +2697,18 @@ Tekst ciągły: PASS, lokalna odwrotność i brak założenia globalnej różnow
 Uwaga użytkownika: po zakończeniu bieżących audytów rozważyć, czy kanonicznym właścicielem ogólnej teorii holomorficznych równań różniczkowych zwyczajnych (AZ1-33) powinien być skrypt RRZ. Na razie nie zmieniać zakresu, ścieżek, właściciela, etykiet ani odsyłaczy. Nie jest to decyzja o migracji. Zachować udokumentowane odbiory przy ewentualnej późniejszej migracji.
 
 AZ1-34 — Następnie: pierwsza stabilizacja sekcji 3 (cztery jednostki, trzy dowody i tekst ciągły), potem sekcje 4–5. Bez ponawiania audytu naprawczego i pierwszej stabilizacji sekcji 1–2.
+
+### 14.12.2026 — AZ1-34, pierwsza stabilizacja sekcji 3
+
+Przydział bez zmian. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DK-01 8efe8e6c92bec3ce23a40b6ed805ed5e6589402e. Aktualny blob cf49f5dc85e2c57794fe3daa2fdaabafcd416c0b, w. 239–544. Odrębny pierwszy odczyt stabilizacyjny po naprawach; bez zmian źródła.
+
+| Etykieta | R3 | S3 | Pierwsza stabilizacja |
+|---|---|---|---|
+| az1:def:schwarzian-wronskian | PASS | PASS | Dwa holomorficzne rozwiązania tego samego równania; kolejność kolumn, typ i znak wyznacznika zgodne. |
+| az1:prop:schwarzian-solution-ratio | PASS | PASS | W'=0 na spójnym U; w kierunku W=0⇒zależność wystarcza lokalna jednoznaczność i zasada identyczności, bez jednospójności. Na każdej składowej V: F'=-W/y₂², P_F=-2y₂'/y₂, S_F=-2y₂''/y₂=2q. W zerze y₂ oba y₁ i y₂' niezerowe, zatem biegun prosty; odwrotność y₂/y₁ daje holomorficzną reprezentację w mapie sfery i ciągłość. V niepusty wyklucza identyczną nieskończoność. |
+| az1:thm:schwarzian-representation | PASS | PASS | Globalny logarytm f' wymaga jednospójności, lokalnie wystarcza dysk. L'=P_f, y₂²=1/f', y₂''=−S_f y₂/2; dla y₁=f y₂ pozostaje (f''−f'P_f)y₂=0; W=−1 daje niezależność. |
+| az1:thm:schwarzian-uniqueness | PASS | PASS | Obie implikacje. Lokalna odwrotność na V, h=g∘(f|_V)⁻¹ na obszarze B=f(V), h'≠0; S_h=0 z surjektywności i reguły składania. Tożsamość po przemnożeniu mianownika przeniesiona na całe U zasadą identyczności. Niezerowy wyznacznik wyklucza wspólne zero licznika i mianownika. Jednoznaczność M na podstawie trzech różnych argumentów i obrazów. |
+
+Tekst ciągły: PASS, równoważność równania skalarnego i układu Y'=AY w obu kierunkach, współrzędna holomorficzność, dane początkowe, rozróżnienie istnienia globalnego na obszarze topologicznie jednospójnym i lokalnego na dowolnym obszarze. Trzy dowody czyste. Zgodne bloby AZ1-02 8d1392addfd1cf0d1d09bc99e1d18166f2df25e0, AZ1-04 059e3ade09bfe6f1c89a98e166491d271a61fd65, AZ1-07 0d5943891f4f73a96bde6b81d0f84c0c32684ed4, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-15 3069de24d94968db4b7f016c192c1badbea7f516, AZ1-33 6ae05d109a1cc8a1c19b9f329b676438d25e307e. Potwierdzono 12 różnych kwalifikowanych celów sekcji 3 bez ponawiania historycznych dowodów. Statyka całego szkicu: 19/19 unikatowych etykiet, 18/18 lokalnych odsyłaczy, stos środowisk zgodny. Pierwsza stabilizacja 8/12 jednostek, 6/10 dowodów, 3/5 sekcji. Bez CLI pilotażu, formalnych statusów ani CI/PDF. Kwestia migracji RRZ odłożona; bez zmian ITER6.
+
+AZ1-34 — Następnie: pierwsza stabilizacja sekcji 4–5 — oszacowanie w zerze, Kraus, nierówność porównawcza i Nehari wraz z optymalnością (cztery jednostki, cztery dowody i tekst ciągły). Bez ponawiania audytu naprawczego i pierwszej stabilizacji sekcji 1–3.
