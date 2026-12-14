@@ -395,6 +395,25 @@ class RoutingTests(unittest.TestCase):
         for name, source in self.sources.items():
             with self.subTest(name=name):
                 self.assertIn("  workflow_dispatch:", source)
+                if name == "rtpc-fsg-validation":
+                    # The scope job is a read-only PR classifier, not a
+                    # compilation job. Non-PR events must route to validation.
+                    scope, sep, validation = source.partition("\n  validation:\n")
+                    self.assertTrue(sep)
+                    self.assertEqual(scope.count("      - uses: actions/checkout@v4\n"), 1)
+                    self.assertIn("fetch-depth: 0", scope)
+                    self.assertIn('if [ "$GITHUB_EVENT_NAME" != pull_request ]; then\n            echo "required=true" >> "$GITHUB_OUTPUT"\n            exit 0\n          fi', scope)
+                    self.assertIn('test "$(git rev-parse HEAD)" = "$GITHUB_SHA"', scope)
+                    self.assertIn('test "$(git rev-parse HEAD^2)" = "$PR_HEAD"', scope)
+                    self.assertIn('git merge-base --is-ancestor "$EVENT_BASE" "$BASE"', scope)
+                    self.assertIn('git merge-base --is-ancestor "$BASE" "refs/remotes/origin/$BASE_REF"', scope)
+                    self.assertIn('--base-sha "$BASE" --candidate-sha "$GITHUB_SHA" --route-only', scope)
+                    self.assertIn("required: ${{ steps.route.outputs.required }}", scope)
+                    self.assertNotIn("continue-on-error:", scope)
+                    self.assertNotIn("latex-action@", scope)
+                    self.assertIn("    needs: scope", validation)
+                    self.assertIn("    if: needs.scope.outputs.required == 'true'", validation)
+                    source = validation
                 checkouts = source.count("      - uses: actions/checkout@v4\n")
                 self.assertGreater(checkouts, 0)
                 self.assertEqual(source.count(f"run: python3 tools/validate_ci_request.py --workflow {name} "), checkouts)
