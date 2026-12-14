@@ -2031,3 +2031,9 @@ AZ1-31 — Następnie: szkic sekcji 3 — transformacja przez automorfizm dysku,
 Raport audits/complex_analysis_i/2026-12-14-AZ1-31-section3.md. Cztery jednostki i cztery dowody: transformacja Koebego, oszacowanie pochodnej logarytmicznej pochodnej, twierdzenia o dystorsji i wzroście z pełnymi przypadkami równości. Dolna granica wzrostu przez odcinek w obrazie i jego przeciwobraz, nie przez błędne odwrócenie nierówności trójkąta dla całek. Sekcje 1–2 bez zmian (poprzedni blob bcdf48d41057b36d2a6b902f5747504b11b4420f); narastająco 11 jednostek, 9 dowodów, 3/5 sekcji. Przydział bez zmian, formalne audyty i aktywacja otwarte.
 
 AZ1-31 — Następnie: szkic sekcji 4 — twierdzenie o obrocie, normalizacja holomorficznego logarytmu pochodnej, ostrość lub zakres oszacowania. Bez powielania dystorsji.
+
+### 14.12.2026 — AZ1-31, szkic sekcji 4
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-31-section4.md. Trzy jednostki i trzy dowody: znormalizowany logarytm pochodnej, elementarne twierdzenie o obrocie, zakres ostrości. Ograniczenie 2 log((1+r)/(1-r)) ścisłe dla dodatniego r; współczynnik 2 optymalny jednolicie, przez asymptotykę M(r)/r -> 4. Nie wyznaczono dokładnej funkcji ekstremalnej przy ustalonym r; jawnie rozróżniono oba rodzaje ostrości. Sekcje 1–3 bez zmian (poprzedni blob b1d9ce07fb358e101606f368371950c123fb0929); narastająco 14 jednostek, 12 dowodów, 4/5 sekcji. Przydział bez zmian, formalne audyty i aktywacja otwarte.
+
+AZ1-31 — Następnie: szkic sekcji 5 — funkcje gwiaździste i wypukłe, analityczne charakterystyki z dowodami obu implikacji oraz związek Alexandra. Następnie audyt naprawczy całego szkicu.
