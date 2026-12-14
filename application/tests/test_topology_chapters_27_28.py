@@ -152,8 +152,8 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
         """A global terminology replacement must not corrupt 'konsekwencje'."""
         self.assertIn("konsekwencje elementarnych rachunków",
                       self.texts["28"])
-        self.assertIn("konsekwencje dołączania komórek",
-                      self.texts["29"])
+        self.assertIn("komórek wyprowadziliśmy konsekwencje kohomologiczne i homotopijne",
+                      " ".join(self.texts["29"].split()))
         for chapter in ("28", "29"):
             self.assertNotIn("konciągi", self.texts[chapter])
             self.assertNotRegex(self.texts[chapter].lower(),
@@ -263,21 +263,21 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
         source = self.texts["29"]
         for snippet in (
             r"w którym składniki różnych stopni są ortogonalne",
-            r"$[\Lambda,L]|_{V^k}=(n-k)\id$ dla każdego $k$",
-            r"$V^j=0$ poza przedziałem",
+            r"$[\Lambda,L]|_{V^k}=(n-k)\id_{V^k}$ dla każdego $k\in\Z$",
+            r"$V^j=0$ dla $j\notin\{0,\ldots,2n\}$",
             r"Jeżeli wzór zachodzi dla $r$",
-            r"Niech $X$ będzie zwartą zespoloną rozmaitością",
-            r"$P^k(X;\C)=\ker\bigl(L^{n-k+1}",
+            r"Niech $X$ będzie niepustą zwartą zespoloną rozmaitością Kählerowską bez brzegu",
+            r"P^k(X;\C)=\ker\bigl(L^{n-k+1}:H^k(X;\C) \to H^{2n-k+2}(X;\C)\bigr).",
             r"$b_{2j+1}(X)=\dim_\Q H^{2j+1}(X;\Q)$",
             r"$h^{p,q}(S)=\dim_\C H^{p,q}(S)$",
-            r"Twierdzenia~\ref{thm:xvii-blowup}",
-            r"$\pi$ ma stopień $1$",
+            r"Twierdzenie~\ref{thm:xvii-blowup} dla zwartej, spójnej zespolonej powierzchni $S$",
+            r"$\pi$ ma stopień $+1$: dowolny punkt $X\setminus Z$ jest wartością regularną z jednym przeciwobrazem",
             r"Dla każdego $k\in\Z$ istnieje addytywny izomorfizm",
-            "dla morfizmów",
-            "rzutowych jest twierdzeniem o perwersyjnych",
+            r"niech $f:X\to Y$ będzie rzutowym morfizmem zespolonych odmian algebraicznych z gładkim czystowymiarowym źródłem $X$ wymiaru zespolonego $n$",
+            r"Po zastosowaniu funktora kohomologii perwersyjnej \({}^p\!H^{-\ell}\) otrzymujemy izomorfizmy snopów perwersyjnych na $Y$:",
         ):
             with self.subTest(snippet=snippet):
-                self.assertIn(snippet, source)
+                self.assertIn(snippet, " ".join(source.split()))
         self.assertNotIn("Obracając go działaniem", source)
         self.assertNotIn("dla właściwych map algebraicznych", source)
 
