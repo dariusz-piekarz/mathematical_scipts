@@ -2265,3 +2265,10 @@ AZ1-31 — Następnie: odbiór techniczny CI/PDF/resolvera kandydata i formaliza
 PR #59, kandydat 41224f9b7efd148ccacb47034a296aa88daf4597: 6/6 workflow PASS, PDF 452 strony; log wykazał jedno przekroczenie marginesu (10,46988 pt, w. 1011–1024). Przeniesiono identyczną równość całkową do osobnego wzoru, bez zmian matematyki. Blob ba1b0318e75e6a1e41767e746ef898c4a1d654d5 → 7e18f1072411a0dc6f388256608df14bf45da2a6; manifest i rejestry uzgodnione. Raport: audits/complex_analysis_i/2026-12-14-AZ1-31-technical-repair-02.md. Formalne E3/DG-01 pozostają otwarte do odbioru poprawionego PDF i CI.
 
 AZ1-31 — Następnie: odbiór poprawionego CI/PDF i formalizacja. Bez ponawiania matematyki.
+
+
+### 14.12.2026 — AZ1-31, formalny odbiór zakresowy
+
+Kandydat aa51fc284cc5c0aa471f46ce16ee8113e13cb153, blob 7e18f1072411a0dc6f388256608df14bf45da2a6: 49297243185 PASS (AZ1-01–31, shared-listings, stabilne AUX/TOC); manifest 49297242993 PASS; 49297243057 PASS: 60 testów, 1 książka, 0 blokad terminologicznych; kontrola zakresowego drzewa PR. 452 strony, artefakt 16756610900; porównanie z 16755970465: 445/452 renderów identycznych przy skali 0,65, 7 zmienionych stron 446–452, wizualnie sprawdzono rozdział 31 (436–452), w powiększeniu poprawioną stronę 446. Log bez Overfull/Underfull, brak nieokreślonych lub wielokrotnych odsyłaczy. E3 (pusty uzasadniony zakres przykładów) i DG-01 formalnie odebrane w rejestrach, zachowano 2+1 i R3/S3. Raport: audits/complex_analysis_i/2026-12-14-AZ1-31-final-scope.md. Integracja PR #59 otwarta do potwierdzenia aktualnej bramki, bez powtarzania odebranego materiału.
+
+AZ1-31 — Następnie: centralne scalenie PR #59, bez ponawiania matematyki.
