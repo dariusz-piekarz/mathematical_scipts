@@ -222,12 +222,12 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
         for fragment in (
             r"$\pi(z,w)=zw$",
             r"$zw=s^m$",
-            "submersją na pewnym otoczeniu włókna",
-            "wzór na pojedynczą transwekcję",
+            "$\pi$ jest submersją w otoczeniu każdego punktu $C_0\setminus\{x\}$",
+            "Jeżeli $\delta\ne0$, po rozszerzeniu skalarów z $\Z$ do $\Q$ wzór daje transwekcję na $H_1(C_t;\Q)$",
             r"\langle\gamma,\delta\rangle\,\delta",
         ):
             with self.subTest(fragment=fragment):
-                self.assertIn(fragment, src)
+                self.assertIn(fragment, " ".join(src.split()))
         self.assertNotIn("posiada\njedną zwyczajną osobliwość węzłową.", src)
         for m in range(1, 12):
             # T(a) = a and T(b) = b+a on genus-one homology.
@@ -239,17 +239,17 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
     def test_at25_hodge_opposed_filtrations_and_mhs_dependency(self):
         src = self.src["26"]
         for fragment in (
-            r"$G_p=\overline{F^{m-p}V_{\C}}$",
+            r"$G_p=\overline{F^{m-p}V_\C}\subseteq V_\C$",
             r"$w=v-u\in F^p$",
             r"F^pV_{\C}=F^{p+1}V_{\C}",
-            r"$V_{\C}=\bigoplus_p(F^pV_{\C}\cap G_p)$",
-            r"F^p(\operatorname{Gr}_m^WV)_{\C}",
+            r"$V_\C=\bigoplus_{r\in\Z}(F^rV_\C\cap G_r)$",
+            r"F^p(\operatorname{Gr}_m^WV)_\C",
             "długiego ciągu",
             r"\emph{mieszanych struktur Hodge'a}",
             r"\mathcal H^q(Rf_*K)",
         ):
             with self.subTest(fragment=fragment):
-                self.assertIn(fragment, src)
+                self.assertIn(fragment, " ".join(src.split()))
         self.assertNotRegex(src, r"\brezolwent\w*")
         # Pure weight-one example: F^1=< (1,i) >, conjugate F^1=< (1,-i) >
         v = (1, 1j)
@@ -264,25 +264,25 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
         for fragment in (
             r"Niech $\mathcal A$ będzie kategorią abelową,",
             "Niech $V_{\\Q}$ będzie skończeniewymiarową",
-            r"$b_j(M)=\dim_{\Q}H^j(M;\Q)$",
+            r"$b_j(M)=\dim_\Q H^j(M;\Q)$ dla $j\in\Z$, $j\ge0$",
             r"E_1^{p,q}=H^q(X,\Omega_X^p)",
-            r"Niech $x\in C$ oznacza węzeł.",
+            r"której jedynym punktem osobliwym jest zwyczajny węzeł $x\in C$",
             r"$F=p^{-1}(b)$",
             r"$C_t=\pi^{-1}(t)$",
-            r"$X_0=f^{-1}(0)$, a $P\in\operatorname{Perv}(X;\Q)$.",
+            r"dla każdego snopu perwersyjnego $P\in\operatorname{Perv}(X;\Q)$",
         ):
             with self.subTest(fragment=fragment):
-                self.assertIn(fragment, source)
-        self.assertIn("poza węzłem\n$\\pi$ jest submersją", source)
+                self.assertIn(fragment, " ".join(source.split()))
+        self.assertIn(r"$\pi$ jest submersją w otoczeniu każdego punktu $C_0\setminus\{x\}$", " ".join(source.split()))
 
 
     def test_at26_complete_geometric_monodromy_hypotheses(self):
         src = self.src["27"]
         for fragment in (
             r"$p\in\overline S\setminus S$",
-            r"$\Delta^*\subset S^{\mathrm{an}}$",
-            r"R^kf_*\Q_{\mathcal X}",
-            r"$W_\bullet(N,k)$",
+            r"$\Delta^*=\Delta\setminus\{p\} \subset S^{\mathrm{an}}$",
+            r"$\mathbb V_k=R^k f^{\mathrm{an}}_*\Q_{\mathcal X^{\mathrm{an}}}$",
+            r"$W_\bullet=W_\bullet(N,k)$",
             r"$NW_j\subseteq W_{j-2}$",
             r"N^r:\operatorname{Gr}_{k+r}^{W}V_\Q",
             r"F^\bullet(z+1)=T F^\bullet(z)",
@@ -290,7 +290,7 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
             r"\mathbb V_{\C}\cong R^kf_*\C_{\mathcal X}",
         ):
             with self.subTest(fragment=fragment):
-                self.assertIn(fragment, src)
+                self.assertIn(fragment, " ".join(src.split()))
         self.assertNotIn(r"$W(N)[-k]$", src)
         self.assertNotIn("algebraicznej rodziny\nnad przebitym dyskiem", src)
 
@@ -298,16 +298,16 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
         src = self.src["27"]
         for fragment in (
             r"$\omega\in\Gamma(U,\mathcal H)$ holomorficznym",
-            r"$Q(v,w)=(-1)^mQ(w,v)$",
-            r"$\mathcal H=H^k_{\mathrm{dR}}(\mathcal X/S)$",
-            r"$\gamma_t$ jest lokalnie poziomą rodziną",
+            r"$Q_x(v,w)=(-1)^mQ_x(w,v)$",
+            r"$\mathcal H=H^k_{\mathrm{dR}}(\mathcal X/S) =\mathcal H^k(Rf_*\Omega^\bullet_{\mathcal X/S})$",
+            r"$(\gamma_t)_{t\in U}$, gdzie $\gamma_t\in H_k(X_t;\Z)$, będzie poziomą rodziną klas homologii",
             r"$\omega_\lambda=\dd x/y$",
-            r"$\lambda\in\C\setminus\{0,1\}$",
+            r"$S=\mathbb P^1(\C)\setminus\{0,1,\infty\}$, utożsamione z $\C\setminus\{0,1\}$ przez współrzędną afiniczną $\lambda$",
             r"$F=p^{-1}(b)$" if False else r"$N\in\operatorname{End}(V_\Q)$",
-            r"$k\ge0$",
+            r"$k\in\Z_{\ge0}$",
         ):
             with self.subTest(fragment=fragment):
-                self.assertIn(fragment, src)
+                self.assertIn(fragment, " ".join(src.split()))
 
     def test_at26_relative_hodge_lattice_weight_indices(self):
         # In the Legendre model N(e2)=2e0, centered at weight one,
@@ -327,14 +327,14 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
         src = self.src["27"]
         for fragment in (
             r"$V_\Q=\mathbb V_{\Z,t_0}\otimes_{\Z}\Q$",
-            r"$H_1(E_\lambda;\C)$ ma wymiar dwa",
-            "liniowo niezależne, zatem tworzą jej bazę",
+            r"$E_\lambda$ ma rodzaj jeden i $H_1(E_\lambda;\Z)\cong\Z^2$",
+            "liniowo niezależne, zatem tworzą jego bazę",
             r"$I_n=(2n-1)I_{n-1}/(2n)$",
             r"$I_0=\pi/2$",
             "Niech $S$ będzie gładką zespoloną krzywą algebraiczną,",
         ):
             with self.subTest(fragment=fragment):
-                self.assertIn(fragment, src)
+                self.assertIn(fragment, " ".join(src.split()))
         for n in range(1, 61):
             I_n = pi / 2 * comb(2*n, n) / 4**n
             I_prev = pi / 2 * comb(2*(n-1), n-1) / 4**(n-1)
