@@ -105,6 +105,22 @@ CURRENT_READING_LITERALS = {
 
 # Explicit label-level AP migration; a chapter-level map is not valid for AA-12/13.
 AP_TARGETS = {
+    ("ALG-17", "ga:def:local-associated-graded"): ("AP-14", "ga:def:local-associated-graded"),
+    ("ALG-17", "ga:thm:local-graded-surjection"): ("AP-14", "ga:thm:local-graded-surjection"),
+    ("ALG-17", "ga:lem:local-graded-localization"): ("AP-14", "ga:lem:local-graded-localization"),
+    ("ALG-17", "ga:ex:local-node-and-dual-numbers"): ("AP-14", "ga:ex:local-node-and-dual-numbers"),
+    ("ALG-17", "ga:def:local-rees"): ("AP-14", "ga:def:local-rees"),
+    ("ALG-17", "ga:lem:local-rees-finite"): ("AP-14", "ga:lem:local-rees-finite"),
+    ("ALG-17", "ga:thm:local-artin-rees"): ("AP-14", "ga:thm:local-artin-rees"),
+    ("ALG-17", "ga:cor:local-adic-submodule"): ("AP-14", "ga:cor:local-adic-submodule"),
+    ("ALG-17", "ga:ex:local-artin-rees-shift"): ("AP-14", "ga:ex:local-artin-rees-shift"),
+    ("ALG-17", "ga:thm:local-krull-intersection"): ("AP-14", "ga:thm:local-krull-intersection"),
+    ("ALG-17", "ga:cor:local-finite-order"): ("AP-14", "ga:cor:local-finite-order"),
+    ("ALG-17", "ga:cor:local-graded-domain"): ("AP-14", "ga:cor:local-graded-domain"),
+    ("ALG-17", "ga:ex:local-krull-jacobson"): ("AP-14", "ga:ex:local-krull-jacobson"),
+    ("ALG-18", "ga:def:family-extended-rees"): ("AP-14", "ga:def:family-extended-rees"),
+    ("ALG-18", "ga:thm:family-extended-rees-fibers"): ("AP-14", "ga:thm:family-extended-rees-fibers"),
+    ("ALG-18", "ga:lem:family-extended-rees-localization"): ("AP-14", "ga:lem:family-extended-rees-localization"),
     # AP-08/09 migrations; verify explicit historical aliases in the graph.
     ("AA-24", "aa:prz:integral-cusp-normalization"): ("AP-09", "aa:prz:integral-cusp-normalization"),
     ("AA-40", "aa:prz:integral-cusp-normalization"): ("AP-09", "aa:prz:integral-cusp-normalization"),
@@ -143,6 +159,8 @@ AP_TARGETS = {
 
 # Actual rewritten source literals, independent from aliases under test.
 AP_REWRITTEN = {
+    ("ALG-18", "ALG-17", "ga:def:local-rees"): "AP-14",
+    ("ALG-18", "ALG-17", "ga:def:local-associated-graded"): "AP-14",
     ("ALG-17", "ALG-16", "ga:thm:proj-hilbert-polynomial"): "AP-13",
     ("ALG-18", "ALG-16", "ga:thm:proj-hilbert-polynomial"): "AP-13",
     ("ALG-19", "ALG-16", "ga:lem:proj-graded-prime-filtration"): "AP-13",
