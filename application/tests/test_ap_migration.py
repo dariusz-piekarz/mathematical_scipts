@@ -36,7 +36,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 cls.owners.extend(Owner(doc.id, label.name) for label in doc.labels)
 
     def test_ap_identity_and_template(self):
-        self.assertEqual(len(self.ap["chapters"]), 16)
+        self.assertEqual(len(self.ap["chapters"]), 17)
         self.assertEqual(PROJECT_TEMPLATE_KEYS["AP"], "AP")
         self.assertTrue((ROOT / "application/config/preambles/AP.tex").is_file())
         for number, name in enumerate(self.ap["chapters"], 1):
@@ -229,7 +229,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 self.assertEqual((result.status, result.owner), ("alias_resolved", target))
         for document, label in (("ALG-15", "ga:lem:normal-affine-local"), ("ALG-17", "ga:cor:local-regular-dvr"), ("ALG-04", "wn:krzywa-dvr")):
             self.assertEqual(self.owners.count(Owner(document, label)), 1)
-        for document, count in (("ALG-04", 84), ("ALG-15", 66), ("ALG-17", 85), ("AP-15", 12)):
+        for document, count in (("ALG-04", 84), ("ALG-15", 64), ("ALG-17", 85), ("AP-15", 12)):
             self.assertEqual(sum(o.document_id == document for o in self.owners), count)
         archive = ROOT / "archive/pl/algebraic_geometry/pre-ap-15"
         for filename, expected in (
@@ -277,6 +277,26 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
         aa16 = (ROOT / "chapters/pl/abstract_algebra/16-moduly-homomorfizmy-ciagi-dokladne-i-moduly-rzutowe.tex").read_text(encoding="utf-8-sig")
         self.assertIn(r"\atlasref{ALG-17::ga:sec:local-hilbert-samuel}", aa16)
 
+
+
+    def test_ap17_migrated_alg_owners_aliases_and_archive(self):
+        import hashlib
+        proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-14-AP-17-alias-proposal-07.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(proposal["qualified_label_aliases"]), 2)
+        for row in proposal["qualified_label_aliases"]:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            self.assertNotIn(old, self.owners)
+            self.assertEqual(self.owners.count(target), 1)
+            result = resolve("ALG-21", old.occurrence_id, self.owners, aliases=self.aliases)
+            self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+        self.assertEqual(self.owners.count(Owner("ALG-15", "ga:sec:normal-intersection-height-one")), 1)
+        self.assertEqual(sum(o.document_id == "ALG-15" for o in self.owners), 64)
+        self.assertEqual(sum(o.document_id == "AP-17" for o in self.owners), 5)
+        data = (ROOT / "archive/pl/algebraic_geometry/pre-ap-17/15-dywizory-weila-i-cartiera-grupy-picarda.tex").read_bytes()
+        header = ("blob " + str(len(data))).encode("ascii") + bytes([0])
+        self.assertEqual(hashlib.sha1(header + data).hexdigest(), "0ce1623aa33a7bb63e9488e29d46da0f2e236118")
+        self.assertEqual((ROOT / "chapters/pl/commutative_algebra/17-normalne-dziedziny-lokalizacje-wysokosci-jeden-i-moduly-ulamkowe.tex").read_bytes(), (ROOT / "drafts/pl/commutative_algebra/17-normalne-dziedziny-lokalizacje-wysokosci-jeden-i-moduly-ulamkowe.tex").read_bytes())
 
 if __name__ == "__main__":
     unittest.main()

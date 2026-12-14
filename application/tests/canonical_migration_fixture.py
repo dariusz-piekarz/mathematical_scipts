@@ -105,6 +105,8 @@ CURRENT_READING_LITERALS = {
 
 # Explicit label-level AP migration; a chapter-level map is not valid for AA-12/13.
 AP_TARGETS = {
+    ("ALG-15", "ga:thm:normal-intersection-height-one"): ("AP-17", "ga:thm:normal-intersection-height-one"),
+    ("ALG-15", "ga:lem:fractional-module-double-dual"): ("AP-17", "ga:lem:fractional-module-double-dual"),
     ("ALG-17", "ga:ex:local-affine-regular"): ("AP-16", "ga:ex:local-affine-regular"),
     ("ALG-17", "ga:def:local-hilbert-samuel"): ("AP-16", "ga:def:local-hilbert-samuel"),
     ("ALG-17", "ga:thm:local-hilbert-samuel-polynomial"): ("AP-16", "ga:thm:local-hilbert-samuel-polynomial"),
