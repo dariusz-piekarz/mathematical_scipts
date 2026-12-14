@@ -105,6 +105,15 @@ CURRENT_READING_LITERALS = {
 
 # Explicit label-level AP migration; a chapter-level map is not valid for AA-12/13.
 AP_TARGETS = {
+    ("ALG-17", "ga:ex:local-affine-regular"): ("AP-16", "ga:ex:local-affine-regular"),
+    ("ALG-17", "ga:def:local-hilbert-samuel"): ("AP-16", "ga:def:local-hilbert-samuel"),
+    ("ALG-17", "ga:thm:local-hilbert-samuel-polynomial"): ("AP-16", "ga:thm:local-hilbert-samuel-polynomial"),
+    ("ALG-17", "ga:lem:local-hilbert-samuel-quotient"): ("AP-16", "ga:lem:local-hilbert-samuel-quotient"),
+    ("ALG-17", "ga:lem:local-chain-hilbert-bound"): ("AP-16", "ga:lem:local-chain-hilbert-bound"),
+    ("ALG-17", "ga:lem:local-system-parameters"): ("AP-16", "ga:lem:local-system-parameters"),
+    ("ALG-17", "ga:lem:local-primary-generator-bound"): ("AP-16", "ga:lem:local-primary-generator-bound"),
+    ("ALG-17", "ga:thm:local-hilbert-samuel-dimension"): ("AP-16", "ga:thm:local-hilbert-samuel-dimension"),
+    ("ALG-17", "ga:cor:local-krull-height"): ("AP-16", "ga:cor:local-krull-height"),
     ("ALG-04", "lem:param-local"): ("AP-15", "lem:param-local"),
     ("ALG-04", "tw:dvr"): ("AP-15", "tw:dvr"),
     ("ALG-15", "ga:thm:normal-local-dvr"): ("AP-15", "ga:thm:normal-local-dvr"),
