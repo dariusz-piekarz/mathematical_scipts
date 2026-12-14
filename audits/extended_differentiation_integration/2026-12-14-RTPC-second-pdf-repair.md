@@ -1,0 +1,9 @@
+# RTPC — drugi odbiór typografii (14.12.2026)
+
+Przebieg 49292022465 / 151661954006 na 90a62b373eb693eba8e85556c195829ebda334fb: wszystkie kroki kompilacji, regresje AF/TM, notacja PASS. Final seven PDFs FAIL na Overfull 86.49936 pt, wiersz 1031 RTPC-27, potwierdzony przez kontekst końcowej kompilacji Refresh RTPC. Trzy wcześniejsze ostrzeżenia RTPC-21/22 (110.854, 2.46552, 24.33257 pt) nie wystąpiły w końcowych logach. RTPC-18 16.40031 pt wystąpił w pierwszym przebiegu, nie w końcowym. Końcowa bramka zatrzymała się na RTPC; nie przypisujemy automatycznie PASS całej siódemce. Artefakt 16754536849 zapisany. Cache AM2 nie został zapisany z powodu FAIL globalnej bramki, choć kompilacja AM2 przeszła; wymaga odrębnego rozwiązania infrastrukturalnego, nie obchodzimy ochrony.
+
+RTPC-27: 48aaa75b9e2eec4108f62263861818a1e6e89ed7 -> 1dcb32907a650372862ae18566dff30427587c40, commit 18cd97f0af2cec003323e75a6b1d6b0d7801a904. W twierdzeniu rtpc:thm:general-semivariation przeniesiono opis zbioru podziałów i współczynników poza długi wzór supremum; zachowano jego wartość, wszystkie kwantyfikatory i dowód, 60/60 etykiet. Ponowny odczyt potwierdza jedynie ten fragment różnicy względem poprzedniego kandydata. Analogiczna korekta w osobnej gałęzi dalszego audytu rtpc-27-dk01-continuation-2026-12-14, commit 32da9baf17caeee3c70a0d913868b983d24e23f5, blob 5c847bdff9076696d6fe087eb0119fe8c1e161c8; przygotowana partia 2 nadal nieprzeniesiona.
+
+Zlecenie a6d872d4989de2110f65a5df4bb36b5b630508cd, reviewed_sha=18cd97f0, scope RTPC-27; nowy run 49295615033 w toku. Bez nowych formalnych statusów E3/DG-01. Nie uruchamiać ponownie tego samego przebiegu. Odbiór po końcowym wyniku i artefakcie; PR #54 i #58 nadal otwarte, AP pozostaje zakresem centralnym.
+
+**RTPC — Następnie:** odbiór 49295615033; następnie przeniesienie partii 2 i kontynuacja RTPC-27 sekcja 7 partia 3 bez ponawiania odebranej matematyki.
