@@ -1,0 +1,106 @@
+# Read-only evidence wrapper; never merge.
+name: AP-21 importer and archive scan
+on:
+  push:
+    branches:
+      - ap-21-importer-scan-2026-12-14
+    paths:
+      - '.github/workflows/ap21-importer-scan.yml'
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - scope: stacked
+            revision: 5b570f3d7c93dfa7d20f24221e1a64b633629487
+          - scope: iter6
+            revision: 80ad69ab2f75d31361f58f509aacad72c8b5ee74
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.revision }}
+          lfs: false
+      - run: test "$(git rev-parse HEAD)" = "${{ matrix.revision }}"
+      - name: Scan tracked files
+        run: |
+          cat > /tmp/ap21-labels <<'EOF'
+          ga:def:local-cm-type
+          ga:lem:local-ext-change-regular
+          ga:cor:local-type-reduction
+          ga:def:local-socle
+          ga:def:local-gorenstein
+          ga:cor:local-gorenstein-socle
+          ga:thm:local-ci-gorenstein
+          ga:lem:local-artinian-k-dual
+          ga:ex:local-artinian-types
+          ga:lem:local-finite-length-ext
+          ga:thm:local-canonical-existence
+          ga:lem:local-canonical-artin-type
+          ga:thm:local-canonical-gorenstein
+          ga:ex:local-canonical-ci
+          ga:def:local-injective-dimension
+          ga:lem:local-injective-test
+          ga:lem:local-minimal-free-resolution
+          ga:thm:local-regular-injective-dimension
+          ga:thm:local-canonical-injective-dimension
+          ga:lem:local-artin-finite-injective
+          ga:thm:local-gorenstein-injective
+          ga:ex:local-gorenstein-not-ci
+          ga:ex:local-hilbert-samuel-examples
+          ga:sec:local-cm-type
+          ga:sec:local-artinian-gorenstein
+          ga:sec:local-canonical-modules
+          ga:sec:local-gorenstein-injective
+          ga:sec:local-strict-hierarchy
+          EOF
+          mkdir -p /tmp/ap21-scan
+          git rev-parse HEAD > /tmp/ap21-scan/revision.txt
+          git ls-files > /tmp/ap21-scan/tracked-files.txt
+          git grep -n -I -F -f /tmp/ap21-labels -- . > /tmp/ap21-scan/all-hits.txt || test "$?" -eq 1
+          python3 - <<'PY'
+          import json, pathlib, collections, re
+          root = pathlib.Path('/tmp/ap21-scan')
+          labels = pathlib.Path('/tmp/ap21-labels').read_text().splitlines()
+          cat = json.loads(pathlib.Path('catalog/books.json').read_text())
+          active = {p for b in cat['books'] for p in b['chapters']}
+          def scope(p):
+              if p in active: return 'active'
+              if p.startswith('archive/'): return 'archive'
+              if p.startswith('drafts/'): return 'draft'
+              if p.startswith('sources/'): return 'source'
+              if p.endswith('.tex'): return 'other-tex'
+              return 'metadata'
+          hits = collections.defaultdict(list)
+          for line in (root/'all-hits.txt').read_text(errors='replace').splitlines():
+              m = re.match(r'^(.+?):(\d+):(.*)$',line)
+              if not m: continue
+              p,n,t = m.groups()
+              for label in labels:
+                  if label in t:
+                      hits[label].append(dict(path=p,line=int(n),scope=scope(p),text=t,definition=bool(re.search(r'\\label\{'+re.escape(label)+r'\}',t))))
+          counts = {}
+          for label in labels:
+              rows=hits[label]
+              counts[label] = dict(collections.Counter(r['scope'] for r in rows))
+              owners=[r['path'] for r in rows if r['scope']=='active' and r['definition']]
+              print(label, counts[label], 'owners',owners)
+          paths = sorted({r['path'] for rows in hits.values() for r in rows if r['scope']=='active'})
+          for p in paths:
+              print('ACTIVE',p)
+              for label,rows in hits.items():
+                  for r in rows:
+                      if r['path']==p:
+                          print(f"  {r['line']}: {label} {r['text'][:250]}")
+          print('tracked files',len((root/'tracked-files.txt').read_text().splitlines()),'active chapter paths',len(active))
+          (root/'hits.json').write_text(json.dumps(hits,ensure_ascii=False,indent=2))
+          (root/'counts.json').write_text(json.dumps(counts,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ap21-importer-scan-${{ matrix.scope }}
+          path: /tmp/ap21-scan/
