@@ -2680,3 +2680,20 @@ Tekst ciągły R3/S3 PASS po sprecyzowaniu kontekstu reprezentacji i wykazaniu, 
 Audyt naprawczy domknięty: 12/12 jednostek, 10/10 dowodów, 5/5 sekcji wraz z tekstem ciągłym. Brak odrębnych przykładów; rachunki optymalności należą do dowodów. To nie stabilizacja ani formalny DK-01/E3/DG-01. Pierwsza i druga stabilizacja oraz sceptyczny odbiór, pełna kwerenda archiwów, resolver i CI/PDF otwarte. Bez wykonawczego CLI pilotażu i bez zmian ITER6.
 
 AZ1-34 — Następnie: pierwsza stabilizacja sekcji 1–2 (cztery jednostki, trzy dowody i tekst ciągły), potem sekcje 3–5. Bez ponawiania audytu naprawczego i historycznych dowodów zależności.
+
+### 14.12.2026 — AZ1-34, pierwsza stabilizacja sekcji 1–2
+
+Przydział bez zmian. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DK-01 8efe8e6c92bec3ce23a40b6ed805ed5e6589402e. Aktualny blob cf49f5dc85e2c57794fe3daa2fdaabafcd416c0b, w. 1–238. Pierwszy odrębny odczyt po naprawach; bez zmian źródła.
+
+| Etykieta | R3 | S3 | Pierwsza stabilizacja |
+|---|---|---|---|
+| az1:def:schwarzian | PASS | PASS | Dobre określenie P_f, P_f' i S_f, wszystkie pochodne holomorficzne, zakres U i niezerowość f'. |
+| az1:thm:schwarzian-chain | PASS | PASS | Złożenie holomorficzne z niezerową pochodną; sprawdzono dwa wzory na h', h'', różniczkowanie P_h, kwadrat P_h i dokładne zniesienie wyrazu mieszanego. |
+| az1:thm:schwarzian-zero | PASS | PASS | Obie implikacje; rozbieżność rzędów m−1 i 2m dla m≥1; p=0 i p bez zer, stałość na spójnym U, ζ poza U, K≠0, wyznacznik K. Nie potrzeba jednospójności. |
+| az1:cor:schwarzian-mobius | PASS | PASS | f niestała, V=f(U) obszar, brak bieguna na V, holomorficzność i niezerowa pochodna ograniczenia M, poprawne dziedziny w regule składania. |
+
+Tekst ciągły: PASS, lokalna odwrotność i brak założenia globalnej różnowartościowości, rozwinięta formuła S_f z poprawnym współczynnikiem 3/2. Trzy dowody czyste. Zgodne bloby AZ1-02 8d1392addfd1cf0d1d09bc99e1d18166f2df25e0, AZ1-04 059e3ade09bfe6f1c89a98e166491d271a61fd65, AZ1-08 364977f823fb630b0b4527625b960e003c1d8ba8, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-10 fc45bb597160c6dbfff3f1b79ed2557c43bc3c7c. Odczytano tezy 9 różnych kwalifikowanych celów sekcji 1–2; bez powtarzania ich dowodów. Statyka całego szkicu: 19/19 unikatowych etykiet, 18/18 lokalnych odsyłaczy, stos środowisk zgodny. Pierwsza stabilizacja 4/12 jednostek, 3/10 dowodów, 2/5 sekcji. Bez CLI pilotażu i bez formalnych statusów ani CI/PDF.
+
+Uwaga użytkownika: po zakończeniu bieżących audytów rozważyć, czy kanonicznym właścicielem ogólnej teorii holomorficznych równań różniczkowych zwyczajnych (AZ1-33) powinien być skrypt RRZ. Na razie nie zmieniać zakresu, ścieżek, właściciela, etykiet ani odsyłaczy. Nie jest to decyzja o migracji. Zachować udokumentowane odbiory przy ewentualnej późniejszej migracji.
+
+AZ1-34 — Następnie: pierwsza stabilizacja sekcji 3 (cztery jednostki, trzy dowody i tekst ciągły), potem sekcje 4–5. Bez ponawiania audytu naprawczego i pierwszej stabilizacji sekcji 1–2.
