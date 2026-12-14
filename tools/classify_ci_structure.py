@@ -24,6 +24,8 @@ GROUPS = {
     "da": ("differential_algebra",),
     "am1": ("mathematical_analysis_i",),
     "am2": ("mathematical_analysis_ii",),
+    # AZ I has a dedicated push/PR workflow covering source and catalog edits.
+    "az1": ("complex_analysis_i",),
     "al": ("linear_algebra",),
     "ts": ("control_theory",),
     "to": ("general_topology",),

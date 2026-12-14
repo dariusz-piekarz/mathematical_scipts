@@ -367,6 +367,22 @@ class RoutingTests(unittest.TestCase):
                 self.assertEqual(len(callers), 1)
                 self.assertIn("      statuses: write", callers[0], target)
         for group, ids in GROUPS.items():
+            if group == "az1":
+                # AZ I retains its dedicated full validation on ordinary and
+                # structural changes; a reusable router call would duplicate it.
+                self.assertEqual(ids, ("complex_analysis_i",))
+                source = (WORKFLOWS / "complex-analysis-i-ch01.yml").read_text(encoding="utf-8")
+                for event in ("push", "pull_request"):
+                    block = re.search(r"^  " + event + r":\n((?:    [^\n]*\n)+)", source, re.M)
+                    self.assertIsNotNone(block, event)
+                    self.assertIn("biblioteka-matematyczna-iteracja-6", block[1])
+                    for path in ("books/pl/complex_analysis_i.tex", "chapters/pl/complex_analysis_i/**",
+                                 "catalog/books.json", "application/config/preambles/AZ1.tex"):
+                        self.assertIn(f"      - '{path}'", block[1], (event, path))
+                self.assertIn("pdflatex -halt-on-error", source)
+                self.assertIn("complex_analysis_i.tex", source)
+                self.assertNotIn("./.github/workflows/complex-analysis-i-ch01.yml", router)
+                continue
             self.assertIn(f"{group}: "+ "${{ steps.structure.outputs." + group + " }}", router)
             self.assertIn(f"needs.classify.outputs.{group} == 'true'", router)
             self.assertIn(f"'chapters/pl/{ids[0]}/**'", router)
@@ -379,6 +395,25 @@ class RoutingTests(unittest.TestCase):
         for name, source in self.sources.items():
             with self.subTest(name=name):
                 self.assertIn("  workflow_dispatch:", source)
+                if name == "rtpc-fsg-validation":
+                    # The scope job is a read-only PR classifier, not a
+                    # compilation job. Non-PR events must route to validation.
+                    scope, sep, validation = source.partition("\n  validation:\n")
+                    self.assertTrue(sep)
+                    self.assertEqual(scope.count("      - uses: actions/checkout@v4\n"), 1)
+                    self.assertIn("fetch-depth: 0", scope)
+                    self.assertIn('if [ "$GITHUB_EVENT_NAME" != pull_request ]; then\n            echo "required=true" >> "$GITHUB_OUTPUT"\n            exit 0\n          fi', scope)
+                    self.assertIn('test "$(git rev-parse HEAD)" = "$GITHUB_SHA"', scope)
+                    self.assertIn('test "$(git rev-parse HEAD^2)" = "$PR_HEAD"', scope)
+                    self.assertIn('git merge-base --is-ancestor "$EVENT_BASE" "$BASE"', scope)
+                    self.assertIn('git merge-base --is-ancestor "$BASE" "refs/remotes/origin/$BASE_REF"', scope)
+                    self.assertIn('--base-sha "$BASE" --candidate-sha "$GITHUB_SHA" --route-only', scope)
+                    self.assertIn("required: ${{ steps.route.outputs.required }}", scope)
+                    self.assertNotIn("continue-on-error:", scope)
+                    self.assertNotIn("latex-action@", scope)
+                    self.assertIn("    needs: scope", validation)
+                    self.assertIn("    if: needs.scope.outputs.required == 'true'", validation)
+                    source = validation
                 checkouts = source.count("      - uses: actions/checkout@v4\n")
                 self.assertGreater(checkouts, 0)
                 self.assertEqual(source.count(f"run: python3 tools/validate_ci_request.py --workflow {name} "), checkouts)
