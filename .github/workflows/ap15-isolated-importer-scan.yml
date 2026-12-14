@@ -1,0 +1,26 @@
+name: AP-15 isolated importer inventory
+on:
+  push:
+    branches: [ap-15-importer-scan-2026-12-14]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dde35924555e930fc3ba0524a59c580b05d668d2
+          persist-credentials: false
+      - name: Scan tracked files on pinned ITER6
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "dde35924555e930fc3ba0524a59c580b05d668d2"
+          git rev-parse HEAD
+          git ls-files | wc -l
+          pattern='lem:param-local|tw:dvr|ga:thm:normal-local-dvr|ga:lem:normal-affine-local|ga:cor:local-regular-dvr'
+          git grep -n -I -E "$pattern" -- '*.tex' || test "$?" = 1
+          echo '--- other tracked paths containing target labels ---'
+          git grep -l -I -E "$pattern" -- . ':!*.tex' || test "$?" = 1
+          echo 'SCAN COMPLETE'
