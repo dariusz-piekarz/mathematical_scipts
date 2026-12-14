@@ -2297,3 +2297,32 @@ AZ1-32 — Następnie: granice naturalne, związek z promieniem zbieżności ora
 Przydział bez zmian, baza robocza 968d61fd523511aa84960d232669d705ac99602a, źródło 9de7569601334a2bb1748fad3a221b45ad3bf53e → f1547a64ff92b310ea882dc4323821cf3149d9db. AGENTS, wskazane standardy, plan globalny, inwentaryzacja i trzy rejestry odczytane, bloby niezmienione. Dopisano definicję przedłużenia przez punkt brzegu koła, punktu osobliwego i granicy naturalnej; twierdzenie o istnieniu punktu osobliwego na skończonym dodatnim okręgu zbieżności (sklejenie przedłużeń przez wszystkie punkty, zgodność na przecięciach kół, zwartość i sprzeczność z promieniem Taylora); twierdzenie Hadamarda o lukach z pełnym dowodem przez podstawienie w^p(1+w)/2, rozłączne bloki wykładników i oszacowania Cauchy'ego. Rozliczono AM2-11 (blob f56c1a4531d06da2d374a634544f40f5dc2fb273) i AZ1-09 (blob a4d65eb2a4b36b2d7c34be313b291b8da818c559); bez ponawiania twierdzeń o szeregach potęgowych. 3 nowe jednostki, 2 dowody; łącznie 14 jednostek formalnych, 10 dowodów, 5 sekcji. Statyka: 20/20 unikatowych etykiet, 11/11 lokalnych ref z celem, 18 kwalifikowanych odsyłaczy (11 różnych), poprawny stos środowisk. Pełny szkic zatwierdzonego zakresu, bez przykładów. R3/S3, audyt naprawczy, stabilizacja 2+1, pełna kwerenda właścicieli i technika nadal otwarte. Nie aktywowano rozdziału ani nie zmieniono formalnych rejestrów.
 
 AZ1-32 — Następnie: audyt naprawczy R3/S3 sekcji 1–2 (8 jednostek, 5 dowodów), potem sekcji 3–5; bez dodawania opcjonalnego materiału.
+
+### 14.12.2026 — AZ1-32, audyt naprawczy R3/S3 sekcji 1–5
+
+Przydział bez zmian. Źródło drafts/pl/complex_analysis_i/32-przedluzanie-analityczne.tex, blob przed f1547a64ff92b310ea882dc4323821cf3149d9db, po 8d77351c03e367c50518428ba8d24087884fbbe3, commit źródła acc111e8c7b257c46b7447923d645edfb95bcad0. Odczyt wszystkich pięciu sekcji, 14 jednostek formalnych, 10 dowodów i tekst ciągły. 17 lokalnych zastąpień, bez nowych jednostek i przykładów.
+
+R3/S3 osobno (ocena naprawcza, nie czysty odczyt po zmianie; N = naprawiono, do potwierdzenia w stabilizacji, PASS = bez wykrytego defektu danego kryterium):
+
+| Jednostka (az1:) | R3 | S3 | Uzasadnienie / naprawa |
+|---|---|---|---|
+| def:analytic-element | PASS | N | jawny skończony dodatni promień |
+| def:holomorphic-germ | N | N | określenie zbioru klas o ustalonym środku i G, jawna zwrotność i symetria relacji, przechodniość przez minimum |
+| prop:germ-taylor | PASS | N | konwencja rzędu 0, bezpośredni właściwy wynik o istnieniu pochodnych; zasada identyczności dla wspólnego koła |
+| prop:analytic-element-overlap | PASS | PASS | niepuste wypukłe przecięcie, identyczność, sklejenie, jednoznaczność |
+| def:continuation-along-path | PASS | N | definicja drogi i odsyłacz przed użyciem; lokalna reprezentacja na kole ze środkiem w punkcie drogi |
+| thm:path-continuation-uniqueness | PASS | PASS | zbiór zgodności otwarto-domknięty, wspólne koło i spójność przedziału |
+| thm:finite-continuation | PASS | PASS | skończone podpokrycie, ścisły krok siatki, zgodność w węzłach i końcach |
+| prop:continuation-operations | PASS | N | typ G i drogi złożonej w tekście ciągłym, typy końcowych kiełków, zgodność dwóch reprezentantów w węźle |
+| lem:continuation-path-stability | PASS | N | typ końcowego kiełka; dodatni margines z maksimum na zwartym podprzedziale |
+| thm:homotopy-continuation | PASS | N | jawny zakres supremum; ciągłość jednostajna i lokalna stałość |
+| thm:monodromy | PASS | PASS | homotopia względem końców, istnienie wszystkich przedłużeń, lokalna zgodność F z reprezentantem, jednoznaczność |
+| def:boundary-continuation | PASS | N | jawny cel odsyłacza do osobliwości izolowanej; niepuste przecięcie i jednoznaczność kiełka |
+| thm:singularity-on-convergence-circle | PASS | PASS | przecięcie kół z wnętrzem koła przez odcinek, sklejenie i zwartość, sprzeczność z promieniem Taylora |
+| thm:hadamard-gap | PASS | N | jawny wybór promienia i przedłużenia; odsyłacz i hipotezy wzoru Cauchy'ego; rozłączne zbiory całkowitych wykładników, oszacowanie współczynnika przez maksimum dwumianowe |
+
+Wspólny kontekst obszaru doprecyzowano na początku (AZ1-01). Zweryfikowano cele na pobranych blobach: AZ1-01 99a844b81bb8d224104e155350ca3988dcb67e85, AZ1-08 364977f823fb630b0b4527625b960e003c1d8ba8, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-14 83e42709cd35b5bf7ae58f3d12383da12ad61dbe, ALG-04 5cdf0480e2d47e7ce0b15d62f3a41a6bdc76e8e5, TOP-04 2f9c415001ae94d1a5b61d542f3aa7733f178f40 (plik algebraic_topology/04), AM2-11 f56c1a4531d06da2d374a634544f40f5dc2fb273. 14 różnych kwalifikowanych celów istnieje w odczytanych źródłach; nie uruchomiono produkcyjnego resolvera. Statyka na nowym tekście przed zapisem: 20/20 etykiet unikatowych i identycznych ze starymi, 11/11 lokalnych ref z celem, 22 wystąpienia atlasref, poprawny stos środowisk, 14 jednostek i 10 dowodów. Po zapisie ponownie odczytano blob. AGENTS odczytany na gałęzi roboczej, wskazane dokumenty standardów sprawdzone w kluczowych fragmentach, plan globalny/lokalny i inwentaryzacja w zakresie AZ I, trzy rejestry audytowe sprawdzone pod kątem wpisu szkicu (brak). Wykorzystano poprzednią kwerendę archiwalną; pełna kwerenda semantyczna właścicieli nadal otwarta. Bez uruchomienia repozytoryjnych testów, CI/PDF i bez formalizacji.
+
+Audyt naprawczy 14/14 jednostek, 10/10 dowodów, 5/5 sekcji (100%). Pierwsza i druga stabilizacja oraz sceptyczny odbiór 0/14; nowy materiał wymaga 2+1. Formalne DK-01/E3/DG-01 pozostają otwarte. Nie zmieniano AZ1-31, aktywnego katalogu ani rejestrów formalnych.
+
+AZ1-32 — Następnie: pierwsza stabilizacja sekcji 1–2 (8 jednostek, 5 dowodów), potem sekcji 3–5 (6 jednostek, 5 dowodów).
