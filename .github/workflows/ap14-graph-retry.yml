@@ -1,0 +1,26 @@
+# Isolated graph retry; never merge this wrapper.
+name: AP-14 exact reading graph retry
+on:
+  push:
+    branches:
+      - ap-14-graph-retry-2026-12-14
+    paths:
+      - '.github/workflows/ap14-graph-retry.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-graph:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1b9d285dc31303f1901ca54a82db8d1a06f85a82
+      - run: test "$(git rev-parse HEAD)" = "1b9d285dc31303f1901ca54a82db8d1a06f85a82"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r application/requirements.txt httpx
+      - name: Exact graph tests
+        working-directory: application
+        run: python -m unittest tests.test_algebraic_geometry_graph -v
