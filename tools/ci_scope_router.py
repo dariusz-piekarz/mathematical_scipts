@@ -39,7 +39,7 @@ PREAMBLES = {'AA':'abstract_algebra','AP':'commutative_algebra','TR':'representa
              'GMT':'geometric_measure_theory','MOD':'model_theory','PDE':'partial_differential_equations',
              'P1':'probability_volume_i','P2':'probability_volume_ii','P3':'probability_volume_iii','P4':'probability_volume_iv',
              'AM1':'mathematical_analysis_i','AM2':'mathematical_analysis_ii','RTPC':'extended_differentiation_integration',
-             'RU':'fractional_calculus','FSG':'function_space_geometry'}
+             'RU':'fractional_calculus','FSG':'function_space_geometry','AZ1':'complex_analysis_i'}
 
 def catalog(root):
     data=json.loads((root/'catalog/books.json').read_text(encoding='utf-8'))
@@ -75,6 +75,14 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False):
     algebra=all_books & ALGEBRA_BOOKS
     if algebra:
         paths['.github/workflows/aa-tg-validation.yml']=algebra
+    # AZ I owns its standalone validation workflow; RTPC does not execute
+    # these chapter-specific regression tests or this workflow.
+    az1='complex_analysis_i'
+    if az1 in all_books:
+        paths['.github/workflows/complex-analysis-i-ch01.yml']={az1}
+        for path in changed:
+            if re.fullmatch(r'tools/tests/test_complex_analysis_i_ch[0-9]{2}\.py', path):
+                paths[path]={az1}
     selected=set()
     full=False
     rtpc_full=False
