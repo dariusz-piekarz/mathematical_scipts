@@ -1,0 +1,29 @@
+# Candidate-only routing; not a production protection change.
+# Trigger exclusively by the canonical one-file CI request, after input reconciliation.
+name: AT-21–31 central candidate acceptance
+on:
+  push:
+    branches:
+      - at-21-31-central-preflight-2026-12-14
+    paths:
+      - '.github/ci-requests/algebraic-topology-global-audit.json'
+permissions:
+  contents: read
+jobs:
+  global:
+    uses: ./.github/workflows/algebraic-topology-global-audit.yml
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install application dependencies
+        run: python3 -m pip install -r application/requirements.txt
+      - name: Build full canonical index and check AT reference owners
+        run: python3 application/scripts/audit_topology_resolver.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: at-canonical-resolver-report
+          path: audits/generated/TOP_RESOLVER.json
+          if-no-files-found: warn
