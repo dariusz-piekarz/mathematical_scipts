@@ -2776,3 +2776,28 @@ Tekst ciągły PASS; poprawne rozróżnienie konieczności i wystarczalności, b
 Druga stabilizacja zakończona: 12/12 jednostek, 10/10 dowodów, 5/5 sekcji wraz z tekstem ciągłym. Bez nowych defektów i zmian źródła; formalne DK-01/E3/DG-01 oraz pełna kwerenda, resolver i CI/PDF nadal otwarte. Bez zmian ITER6.
 
 AZ1-34 — Następnie: odrębny sceptyczny odbiór całego rozdziału (12 jednostek, 10 dowodów, 5 sekcji), bez ponawiania audytu naprawczego i obu stabilizacji.
+
+### 14.12.2026 — AZ1-34, sceptyczny odbiór całego rozdziału
+
+Odrębny odczyt po dwóch czystych stabilizacjach, zapisanych ostatnio w 5cbd62b5355d45242c8abf21b596eca84d160dc5. Przydział bez zmian. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DK-01 8efe8e6c92bec3ce23a40b6ed805ed5e6589402e. Źródło cf49f5dc85e2c57794fe3daa2fdaabafcd416c0b, w. 1–1037.
+
+| Etykieta | R3 | S3 | Sceptyczny odbiór |
+|---|---|---|---|
+| az1:def:schwarzian | PASS | PASS | Próba osłabienia f'≠0 ujawnia możliwe bieguny P_f, ale hipoteza jawnie wyklucza ten przypadek; nie wymaga się globalnej różnowartościowości. |
+| az1:thm:schwarzian-chain | PASS | PASS | Sprawdzono sytuację, gdy g(U) jest właściwym podzbiorem V: nie jest używana surjektywność; wszystkie składniki są określone na U i pochodna złożenia nie znika. |
+| az1:thm:schwarzian-zero | PASS | PASS | Dla U niejednospójnego dowód nie korzysta z całkowania wzdłuż drogi ani wyboru gałęzi logarytmu. Zera p są wykluczone przez porównanie rzędów, a przypadek p≡0 daje nieosobliwą funkcję afiniczną. W drugim przypadku ζ∉U i wyznacznik K≠0. |
+| az1:cor:schwarzian-mobius | PASS | PASS | Biegun w nieskończoności nie przeszkadza, bo f ma wartości skończone; dla bieguna skończonego warunek wykluczenia go z f(U) jest jawny. |
+| az1:def:schwarzian-wronskian | PASS | PASS | Obejmuje pary zależne i rozwiązanie zerowe; wspólny współczynnik q oraz orientacja kolumn jawne. |
+| az1:prop:schwarzian-solution-ratio | PASS | PASS | W=0 nie jest mylone z zerem jednego rozwiązania w punkcie; zerowe dane obu rzędów i lokalna jednoznaczność prowadzą do globalnej zależności na spójnym U. Dla W≠0 brak wspólnych zer, każde zero mianownika jest proste, meromorficzność także w mapie nieskończoności. Schwarzian zdefiniowany wyłącznie na składowych obszaru wartości skończonych. |
+| az1:thm:schwarzian-representation | PASS | PASS | Na niejednospójnym U globalny pierwiastek 1/f' może nie istnieć (test myślowy f(z)=z² na pierścieniu); teza globalna ograniczona do jednospójnego U. Wrońskian −1 wyklucza zależność oraz niezerowość y₂ gwarantuje iloraz na całym U. |
+| az1:thm:schwarzian-uniqueness | PASS | PASS | Nie zakłada się globalnej odwrotności f. Lokalna równość ułamka zostaje przeniesiona po przemnożeniu mianownika, a jego potencjalne zero globalne przeczyłoby odwracalności macierzy. Jednoznaczność z trzech różnych punktów otwartego obrazu. |
+| az1:lem:schwarzian-origin-bound | PASS | PASS | Nie stosuje się twierdzenia o polu do f bezpośrednio, lecz do G∈Σ; właściwy współczynnik b₁, poprawna normalizacja. |
+| az1:thm:schwarzian-kraus | PASS | PASS | Dowolny punkt a i dowolna jednolistna f (niekoniecznie znormalizowana) są objęte konstrukcją F_a; a=0 nie jest wyjątkiem. Ostra stała 6, bez nieuzasadnionej tezy o wszystkich ekstremalach. |
+| az1:lem:schwarzian-comparison | PASS | PASS | Ścisłość nie zachodzi dla u=0 i dokładnie ten przypadek wyłączono. Końce przedziału ściśle wewnątrz (−1,1) gwarantują dodatniość v i skończoność wszystkich całek. Sprzężenie w wyrazie mieszanym poprawne także dla u zespolonej. |
+| az1:thm:schwarzian-nehari | PASS | PASS | Sprawdzono graniczną stałą 2: sprzeczność pochodzi z ostrości lematu, nie z ostrej hipotezy o q. Dwa różne punkty dają r∈(0,1), niezerowe rozwiązanie i skończony odcinek. Dla zespolonego q wzięto Re przed oszacowaniem. Kontrprzykład dla każdego C>2 ma niezerową pochodną; logarytm jest globalny na prawej półpłaszczyźnie, t∈(0,1), a równość wartości nie wynika z wyboru nieciągłej gałęzi. |
+
+Wszystkie 10 dowodów przejrzane sceptycznie, bez nowych defektów; tekst ciągły pięciu sekcji PASS. Testy brzegowe powyżej nie są nowymi przykładami w źródle. Sprawdzono zgodność 10 blobów zależności z poprzednimi zapisami (AZ1-02/04/07/08/09/10/15/25/31/33); wszystkie 25 różnych kwalifikowanych celów istnieje i odpowiada stosowanym tezom; bez ponawiania historycznych dowodów. Statyka odczytowa: 19/19 unikatowych etykiet, 18/18 wystąpień ref/eqref ma cel lokalny; stos środowisk zgodny. Brak odrębnych przykładów; rachunki optymalności są częściami dowodów.
+
+Odbiór matematyczny 2+1 zakończony na aktualnym blobie: 12/12 jednostek, 10/10 dowodów, 5/5 sekcji. Pokrycie merytoryczne R3 i S3 pełne; formalne DK-01/E3/DG-01 i odbiór produkcyjny nie nadane. Nie uruchomiono wykonawczego CLI, testów migracyjnych ani CI/PDF. ITER6 bez zmian; decyzja o ewentualnej migracji AZ1-33 do RRZ pozostaje odłożona.
+
+AZ1-34 — Następnie: pełna kwerenda aktywnych źródeł, szkiców i archiwów na przypiętej bazie, rozliczenie właścicieli wyników, kontrola zgodności wejść przed aktywacją. Bez ponawiania matematyki.
