@@ -232,11 +232,11 @@ class TopologyNineteenTwentyAudit(unittest.TestCase):
             r"$\mathcal M(p,q)=(W^u(p)\cap W^s(q))/\R$",
             r"niesparametryzowanych trajektorii",
             r"$p,q,r\in\operatorname{Crit}(f)$",
-            r"którego wartości zbiegają do danej trajektorii łamanej",
+            r"którego punkty na wszystkich wybranych poziomach zbiegają do punktów pewnej trajektorii łamanej",
             r"normalizację czasu i długości szyjki",
         ):
             with self.subTest(fragment=fragment):
-                self.assertIn(fragment, source)
+                self.assertIn(fragment, " ".join(source.split()))
         # A chart is "mapa"; an algebraic mapping is "odwzorowanie".
         # Exempt only the verified chart contexts in this chapter.
         chart_contexts = (
