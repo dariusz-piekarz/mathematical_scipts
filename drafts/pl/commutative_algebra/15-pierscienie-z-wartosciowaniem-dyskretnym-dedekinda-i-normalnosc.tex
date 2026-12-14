@@ -1,0 +1,454 @@
+\chapter{Pierścienie z wartościowaniem dyskretnym, pierścienie Dedekinda i normalność}
+\label{ap:ch:dvr-dedekind-normality}
+\providecommand{\atlasref}[2]{#2}
+
+% Nieaktywny szkic AP-15. Zachowane etykiety donorów są zamierzone;
+% nie włączać do aktywnego mastera przed atomowym przekazaniem.
+W całym rozdziale pierścienie są przemienne i mają jedynkę;
+dziedzina całkowitości jest niezerowa. Korzystamy z lokalizacji
+(\atlasref{AP-02::aa:def:localization}{AP-02}), całkowitości
+(\atlasref{AP-07::aa:def:integral-element}{AP-07}), wymiaru Krulla
+(\atlasref{AP-09::aa:def:krull-dimension}{AP-09}) oraz lematu Nakayamy
+(\atlasref{AP-04::aa:tw:nakayama-minimal-generators}{AP-04}).
+
+\section{Normalność dziedzin i lokalizacja}
+Przypomnijmy z sekcji o domknięciu całkowitym w AP-07:
+dziedzina całkowitości $A$ jest normalna, jeśli każdy element
+jej ciała ułamków $K=\operatorname{Frac}(A)$ całkowity nad $A$
+należy do $A$. Nie jest to definicja normalności dowolnego schematu.
+
+\begin{lemat}[Lokalność całkowitego domknięcia]
+\label{ap:lem:normal-localization}
+Niech $A$ będzie dziedziną o ciele ułamków $K$.
+Następujące warunki są równoważne:
+\begin{enumerate}[label=(\roman*)]
+\item $A$ jest całkowicie domknięta w $K$;
+\item każda lokalizacja $A_{\mathfrak p}$ w ideale
+pierwszym jest całkowicie domknięta w $K$;
+\item każda lokalizacja $A_{\mathfrak m}$ w ideale
+maksymalnym jest całkowicie domknięta w $K$.
+\end{enumerate}
+
+\end{lemat}
+\begin{proof}
+\textbf{Krok 1. Lokalizacja pierścienia normalnego.}
+Załóżmy (i) i niech $S\subset A\setminus\{0\}$ będzie
+zbiorem multiplikatywnym. Jeżeli $z\in K$ jest całkowity
+nad $S^{-1}A$, to spełnia równanie
+\[
+ z^n+c_1z^{n-1}+\cdots+c_n=0,\qquad
+ c_i\in S^{-1}A.
+\]
+Zapisujemy $c_i=b_i/s_i$ dla $b_i\in A$ oraz $s_i\in S$.
+Wybieramy $s=\prod_{i=1}^{n}s_i\in S$.
+Wówczas $sc_i=b_i\prod_{j\ne i}s_j\in A$ dla każdego $i$.
+Po pomnożeniu równania przez $s^n$ otrzymujemy
+\[
+ (sz)^n+(sc_1)(sz)^{n-1}
+       +\cdots+(s^nc_n)=0.
+\]
+Wszystkie współczynniki $s^ic_i$ należą do $A$,
+bo $s^ic_i=s^{i-1}(sc_i)$. Element $sz$ jest
+całkowity nad $A$, a więc należy do $A$.
+Zatem $z=(sz)/s\in S^{-1}A$.
+Stosując to do $S=A\setminus\mathfrak p$,
+otrzymujemy (ii). Implikacja (ii)$\Rightarrow$(iii)
+jest natychmiastowa, ponieważ ideały maksymalne
+są pierwsze.
+
+\textbf{Krok 2. Od lokalizacji do pierścienia.}
+Załóżmy (iii). Pokażemy najpierw, że wewnątrz $K$
+zachodzi równość
+\[
+ A=\bigcap_{\mathfrak m\in\operatorname{MaxSpec} A}
+ A_{\mathfrak m}.
+\]
+Zawieranie od lewej do prawej wynika z definicji
+lokalizacji. Jeśli $z$ należy do prawej strony,
+rozważmy ideał $I_z=\{a\in A:az\in A\}$.
+Gdyby $z\notin A$, to $1\notin I_z$, więc
+$I_z$ byłby zawarty w pewnym ideale maksymalnym
+$\mathfrak m$. Jednak $z\in A_{\mathfrak m}$,
+zatem $z=b/s$ dla $b\in A$, $s\notin\mathfrak m$.
+Wtedy $sz=b\in A$, czyli $s\in I_z\subseteq\mathfrak m$,
+co jest sprzecznością.
+
+Jeżeli teraz $z\in K$ jest całkowity nad $A$,
+to to samo równanie moniczne pokazuje jego całkowitość
+nad każdym $A_{\mathfrak m}$. Z założenia (iii)
+mamy $z\in A_{\mathfrak m}$ dla wszystkich $\mathfrak m$.
+Wykazana równość daje $z\in A$, czyli (i).
+
+\end{proof}
+
+\section{Wartościowanie dyskretne i parametr lokalny}
+\begin{definicja}[Wartościowanie dyskretne]
+\label{ap:def:discrete-valuation}
+Niech $K$ będzie ciałem. Znormalizowanym wartościowaniem dyskretnym
+nazywamy surjektywne odwzorowanie $v:K^\times\to\Z$, gdzie
+$K^\times=K\setminus\{0\}$, takie, że dla każdych $x,y\in K^\times$
+zachodzi $v(xy)=v(x)+v(y)$, a gdy $x+y\ne0$, także
+$v(x+y)\ge\min\{v(x),v(y)\}$. Rozszerzamy $v$ na $K$,
+kładąc $v(0)=+\infty$ i porządkując $\Z\cup\{+\infty\}$ przez
+$n<+\infty$ dla wszystkich $n\in\Z$.
+Pierścieniem z wartościowaniem dyskretnym (DVR) nazywamy
+dziedzinę $A$ o ciele ułamków $K$, dla której istnieje takie
+wartościowanie $v$ spełniające
+$A=\{x\in K:v(x)\ge0\}$.
+\end{definicja}
+
+\begin{lemat}[Pierścień zdefiniowany przez wartościowanie]
+\label{ap:lem:valuation-ring-basic}
+Niech $v$ będzie znormalizowanym wartościowaniem dyskretnym ciała
+$K$ i niech $A=\{x\in K:v(x)\ge0\}$. Wtedy $A$ jest podpierścieniem
+$K$ o ciele ułamków $K$, jest lokalny, jego ideał maksymalny to
+$\mathfrak m=\{x\in A:v(x)>0\}$ i dla dowolnego $t\in K^\times$
+o $v(t)=1$ mamy $\mathfrak m=(t)$. Każdy niezerowy ideał $A$
+ma postać $(t^n)$ dla pewnego $n\in\Z_{\ge0}$.
+\end{lemat}
+\begin{proof}
+Z $v(1)=v(1)+v(1)$ wynika $v(1)=0$, a z $(-1)^2=1$
+otrzymujemy $v(-1)=0$. Zatem $v(-x)=v(x)$.
+Aksjomaty dają domknięcie $A$ na dodawanie (także gdy suma jest
+zerem), element przeciwny i mnożenie; ponadto $0,1\in A$.
+Dziedzina $A$ jest podpierścieniem ciała $K$.
+Dla $x\ne0$ mamy $v(x^{-1})=-v(x)$, więc albo $x\in A$,
+albo $x^{-1}\in A$; w drugim przypadku $x=1/x^{-1}\in\operatorname{Frac}(A)$.
+Wynika stąd $\operatorname{Frac}(A)=K$.
+Niezerowy $x\in A$ jest jednostką wtedy i tylko wtedy, gdy $v(x)=0$:
+istotnie $x^{-1}$ należy do $A$ dokładnie gdy $v(x)\le0$.
+Zbiór $\mathfrak m$ zawiera zero i jest ideałem na mocy
+nierówności dla sum i addytywności dla iloczynów.
+Nie zawiera $1$; każdy element $A\setminus\mathfrak m$ jest jednostką.
+Każdy właściwy ideał jest więc zawarty w $\mathfrak m$, co daje
+lokalność i jednoznaczność ideału maksymalnego.
+Surjektywność daje $t$ o $v(t)=1$. Dla każdego niezerowego $x\in A$
+o $n=v(x)$ element $u=t^{-n}x$ ma wartość zero, więc jest jednostką
+$A$. Stąd $x=t^nu$. Dla niezerowego ideału $I$ wybierzmy
+element $a$ o najmniejszej wartości $n$ wśród wartości elementów
+$I\setminus\{0\}$; minimum istnieje w $\Z_{\ge0}$.
+Z rozkładu $a=t^nu$ mamy $t^n\in I$, a każdy niezerowy $b\in I$
+spełnia $v(t^{-n}b)\ge0$, więc $b\in(t^n)$. Także $0\in(t^n)$.
+Otrzymujemy $I=(t^n)$; w szczególności $\mathfrak m=(t)\ne(0)$.
+\end{proof}
+
+Przez parametr w niniejszej sekcji rozumiemy generator niezerowego
+ideału maksymalnego lokalnej dziedziny. Ogólną definicję regularności
+i wymiaru zanurzeniowego zawiera
+\atlasref{AP-09::ga:def:local-embedding-dimension}{AP-09}.
+W szczególności, w noetherowskiej lokalnej dziedzinie $(A,\mathfrak m)$
+wymiaru Krulla jeden regularność oznacza
+$\dim_{A/\mathfrak m}(\mathfrak m/\mathfrak m^2)=1$.
+
+\begin{lemat}[Jednowymiarowy pierścień regularny ma parametr]
+\label{lem:param-local}
+Jeśli $(A,\mathfrak m)$ jest noetherowską lokalną
+dziedziną i $\dim_{A/\mathfrak m}
+(\mathfrak m/\mathfrak m^2)=1$, to istnieje
+element $t\in\mathfrak m$ taki, że $\mathfrak m=(t)$.
+\end{lemat}
+\begin{proof}
+Ponieważ $A$ jest noetherowski, ideał $\mathfrak m$
+jest skończenie generowany jako $A$-moduł.
+Wniosek~\atlasref{AP-04::aa:tw:nakayama-minimal-generators}{AP-04} zastosowany do
+$M=\mathfrak m$ mówi, że minimalna liczba jego
+generatorów wynosi
+$\dim_{A/\mathfrak m}(\mathfrak m/\mathfrak m^2)=1$.
+Wybrany generator oznaczamy $t$.
+\end{proof}
+
+\begin{twierdzenie}[Od parametru do wartościowania]
+\label{tw:dvr}
+Niech $(A,\mathfrak m)$ będzie noetherowską lokalną
+dziedziną, $\mathfrak m=(t)\ne(0)$.
+Wówczas każdy niezerowy element $a\in A$ ma
+jednoznaczną postać $a=t^n u$, gdzie $n\in\Z_{\ge0}$
+i $u\in A^\times$. Każdy niezerowy ideał $A$
+ma postać $(t^n)$ dla dokładnie jednego $n\in\Z_{\ge0}$.
+Pierścień $A$ jest pierścieniem z wartościowaniem dyskretnym,
+a funkcję $\operatorname{ord}_A(a)=n$
+rozszerzamy na $\Frac(A)^\times$ przez
+$\operatorname{ord}_A(a/b)=\operatorname{ord}_A(a)-
+\operatorname{ord}_A(b)$.
+\end{twierdzenie}
+\begin{proof}
+Najpierw pokażemy, że $\bigcap_{n\ge0}(t^n)=0$.
+Załóżmy przeciwnie, że $a\ne0$ należy do wszystkich
+$(t^n)$. Dla każdego $n$ istnieje $a_n\in A$ z
+$a=t^na_n$. Ponieważ $A$ jest dziedziną i $t\ne0$,
+$a_n\ne0$ i $a_n=t a_{n+1}$. Mamy więc rosnący
+łańcuch ideałów $(a_n)\subseteq(a_{n+1})$.
+Noetherowskość wymusza, że od pewnego miejsca
+$(a_n)=(a_{n+1})$. Istnieje wtedy $r\in A$
+takie, że $a_{n+1}=r a_n=r t a_{n+1}$.
+Przez skrócenie niezerowego $a_{n+1}$ otrzymujemy
+$1=rt$, sprzecznie z $t\in\mathfrak m$.
+
+Każdy niezerowy $a$ należy do $(t^0)=A$, ale nie
+do wszystkich $(t^n)$; istnieje największe $n$
+takie, że $a\in(t^n)$. Zatem $a=t^n u$,
+przy czym $u\notin(t)=\mathfrak m$, bo w przeciwnym
+razie $a\in(t^{n+1})$. Element spoza jedynego
+ideału maksymalnego jest jednostką, więc $u$ jest
+odwracalny. Jeśli $t^nu=t^mv$ i $n<m$, otrzymalibyśmy
+$u=t^{m-n}v\in\mathfrak m$, sprzeczność;
+analogicznie dla $m<n$. To daje jednoznaczność $n$, a dla ustalonego $n$
+również jednoznaczność $u$, ponieważ $t^n\ne0$
+i $A$ jest dziedziną.
+
+Niech $I\ne0$ będzie ideałem. Zbiór wartościowań
+niezerowych elementów $I$ jest niepustym podzbiorem
+$\Z_{\ge0}$, ma więc minimum $n$. Wybieramy
+$a=t^nu\in I$ z $u$ odwracalnym; stąd $t^n\in I$.
+Z drugiej strony każdy niezerowy $b\in I$ ma rząd
+co najmniej $n$, więc należy do $(t^n)$; zero również
+należy do $(t^n)$. Zatem $I=(t^n)$.
+Dla niezerowych $a=t^r u$ i $b=t^s v$ mamy
+$ab=t^{r+s}uv$, gdzie $uv$ jest jednostką, zatem
+$\operatorname{ord}_A(ab)=r+s$. Jeśli $r\le s$ oraz
+$a+b\ne0$, to $a+b=t^r(u+t^{s-r}v)$, skąd
+$\operatorname{ord}_A(a+b)\ge r$.
+Rząd ułamka nie zależy od reprezentanta: z $ab'=a'b$
+i addytywności rzędów iloczynów wynika
+$\operatorname{ord}_A(a)-\operatorname{ord}_A(b)
+=\operatorname{ord}_A(a')-\operatorname{ord}_A(b')$.
+Obie własności wartościowania przenoszą się na ciało
+ułamków po sprowadzeniu do wspólnego mianownika;
+przyjmujemy dodatkowo $\operatorname{ord}_A(0)=+\infty$.
+Mamy $\operatorname{ord}_A(t)=1$, zatem dla każdego $k\in\Z$
+element $t^k\in\Frac(A)^\times$ ma wartość $k$; wartościowanie
+jest surjektywne. Dla $a,b\ne0$ zapiszmy $a=t^r u$, $b=t^s v$.
+Jeżeli $\operatorname{ord}_A(a/b)=r-s\ge0$, to
+$a/b=t^{r-s}uv^{-1}\in A$. Odwrotnie, każdy niezerowy
+element $A$ ma nieujemną wartość. Wraz z zerem daje to
+$A=\{z\in\Frac(A):\operatorname{ord}_A(z)\ge0\}$.
+Jednoznaczność wykładnika dla ideału wynika stąd, że przy $n<m$
+równość $(t^n)=(t^m)$ wymusiłaby $t^n=t^m w$ dla $w\in A$,
+czyli $1=t^{m-n}w\in\mathfrak m$, co jest niemożliwe.
+\end{proof}
+
+\section{Charakterystyka normalnych dziedzin lokalnych wymiaru jeden}
+\begin{twierdzenie}[Normalny lokalny pierścień wymiaru jeden]
+\label{ga:thm:normal-local-dvr}
+Niech $(R,\mathfrak m)$ będzie noetherowską lokalną
+dziedziną wymiaru Krulla jeden, całkowicie domkniętą
+w $K=\Frac(R)$. Wtedy $R$ jest pierścieniem
+z wartościowaniem dyskretnym.
+\end{twierdzenie}
+\begin{proof}
+\textbf{Krok 1. Znalezienie elementu wymiernego.}
+Wybierzmy $0\ne a\in\mathfrak m$.
+Jedynymi ideałami pierwszymi $R$ są $(0)$ i
+$\mathfrak m$: istnienie innego niezerowego ideału
+pierwszego dawałoby łańcuch długości co najmniej dwa.
+Zatem $\sqrt{(a)}=\mathfrak m$.
+Ponieważ $\mathfrak m$ jest skończenie generowany,
+istnieje $n\ge1$ takie, że $\mathfrak m^n\subseteq(a)$.
+Rzeczywiście, dla generatorów $r_1,\ldots,r_d$
+ideału $\mathfrak m$ wybieramy dodatnie liczby całkowite
+$N_i$ z $r_i^{N_i}\in(a)$. Każdy iloczyn
+$\sum_i(N_i-1)+1$ generatorów zawiera co najmniej
+$N_i$ kopii pewnego $r_i$, więc należy do $(a)$.
+
+Wybieramy najmniejsze takie $n$. Istnieje
+$b\in\mathfrak m^{n-1}\setminus(a)$
+(z konwencją $\mathfrak m^0=R$).
+Wobec tego $z=b/a$ nie należy do $R$, ale
+$z\mathfrak m\subseteq R$, gdyż
+$b\mathfrak m\subseteq(a)$.
+
+\textbf{Krok 2. Wykluczenie zawierania
+$z\mathfrak m\subseteq\mathfrak m$.}
+Przypuśćmy, że takie zawieranie zachodzi.
+Wybierzmy skończony układ generatorów
+$r_1,\ldots,r_d$ ideału $\mathfrak m$, z których
+co najmniej jeden jest niezerowy.
+Dla każdego $i$ zapiszmy
+\[
+ zr_i=\sum_{j=1}^d c_{ij}r_j,\qquad c_{ij}\in R.
+\]
+Dla macierzy $C=(c_{ij})$ i kolumny $r=(r_i)$
+otrzymujemy $(zI_d-C)r=0$ w $K^d$.
+Kolumna $r$ nie jest zerowa, więc macierz
+$zI_d-C$ nie jest odwracalna nad ciałem $K$.
+Stąd $\det(zI_d-C)=0$.
+Wielomian $\det(TI_d-C)\in R[T]$ jest moniczny
+stopnia $d$, a więc $z$ jest całkowity nad $R$.
+Normalność $R$ wymusza $z\in R$, sprzecznie
+z konstrukcją w kroku 1.
+
+\textbf{Krok 3. Główny ideał maksymalny.}
+Z kroku 1 wiemy, że $z\mathfrak m$ jest ideałem $R$,
+a z kroku 2, że nie jest zawarty w $\mathfrak m$.
+Zawiera więc jednostkę i jest równy $R$.
+Istnieje $t\in\mathfrak m$ takie, że $zt=1$.
+Dla każdego $c\in\mathfrak m$ mamy $zc\in R$,
+czyli $c=t(zc)\in(t)$. Odwrotne zawieranie
+$(t)\subseteq\mathfrak m$ wynika z $t\in\mathfrak m$.
+Otrzymujemy $\mathfrak m=(t)\ne(0)$.
+Z twierdzenia~\ref{tw:dvr}
+wynika, że $R$ jest DVR.
+\end{proof}
+
+\begin{wniosek}[Własności algebraiczne DVR]
+\label{ap:cor:dvr-normal}
+Każdy pierścień z wartościowaniem dyskretnym $A$ jest noetherowską
+normalną lokalną dziedziną wymiaru Krulla jeden.
+\end{wniosek}
+\begin{proof}
+Na mocy lematu~\ref{ap:lem:valuation-ring-basic} wszystkie ideały
+są główne (ideał zerowy jest generowany przez zero), więc $A$
+jest noetherowski. Jedynymi ideałami pierwszymi są $(0)$
+oraz $\mathfrak m=(t)$: dla $n\ge2$ mamy $t\notin(t^n)$,
+$t^{n-1}\notin(t^n)$, ale $t\cdot t^{n-1}\in(t^n)$.
+Niezerowy ideał maksymalny daje łańcuch długości jeden,
+więc wymiar wynosi jeden.
+Niech $z\in K=\operatorname{Frac}(A)$ będzie całkowity nad $A$.
+Jeżeli $z=0$, należy do $A$. Jeżeli $v(z)<0$, to z równania monicznego
+$z^d+a_1z^{d-1}+\cdots+a_d=0$ z $d\ge1$ i $a_i\in A$
+po podzieleniu przez $z^d$ dostajemy
+$1=-\sum_{i=1}^{d}a_i z^{-i}$.
+Każdy składnik sumy jest zerem albo ma wartość
+$v(a_i)-i v(z)>0$, należy więc do ideału maksymalnego.
+Suma także należy do tego ideału, w sprzeczności z $1\notin\mathfrak m$.
+Zatem $v(z)\ge0$, czyli $z\in A$. To dowodzi normalności.
+\end{proof}
+
+\section{Pierścienie Dedekinda}
+\begin{definicja}[Pierścień Dedekinda]
+\label{ap:def:dedekind-domain}
+Pierścieniem Dedekinda nazywamy noetherowską normalną dziedzinę
+całkowitości wymiaru Krulla dokładnie jeden. W tej konwencji
+ciała nie są pierścieniami Dedekinda.
+\end{definicja}
+
+\begin{twierdzenie}[Charakterystyka lokalna pierścienia Dedekinda]
+\label{ap:thm:dedekind-local}
+Niech $A$ będzie noetherowską dziedziną całkowitości, która nie jest
+ciałem. Wtedy $A$ jest pierścieniem Dedekinda wtedy i tylko wtedy,
+gdy dla każdego ideału maksymalnego $\mathfrak m\subset A$
+lokalizacja $A_{\mathfrak m}$ jest pierścieniem z wartościowaniem
+dyskretnym.
+\end{twierdzenie}
+\begin{proof}
+Załóżmy, że $A$ jest pierścieniem Dedekinda.
+Każdy ideał maksymalny $\mathfrak m$ jest niezerowy (gdyby $(0)$
+był maksymalny, dziedzina $A$ byłaby ciałem). Ideały pierwsze
+$A_{\mathfrak m}$ odpowiadają ideałom pierwszym $A$ zawartym
+w $\mathfrak m$ na mocy
+\atlasref{AP-02::aa:tw:prime-local-correspondence}{AP-02}.
+Ponieważ wymiar $A$ wynosi jeden, są to tylko $(0)$ i $\mathfrak m$,
+a więc lokalizacja ma wymiar jeden. Jest noetherowska i lokalna;
+normalność wynika z lematu~\ref{ap:lem:normal-localization}.
+Twierdzenie~\ref{ga:thm:normal-local-dvr} daje tezę.
+Odwrotnie, załóżmy, że wszystkie te lokalizacje są DVR.
+Z wniosku~\ref{ap:cor:dvr-normal} są normalne i mają wymiar jeden.
+Lemat~\ref{ap:lem:normal-localization} daje normalność $A$.
+Jeśli $\mathfrak p$ jest niezerowym ideałem pierwszym $A$,
+wybierzmy ideał maksymalny $\mathfrak m$ zawierający $\mathfrak p$.
+W $A_{\mathfrak m}$ łańcuch $(0)\subsetneq\mathfrak p A_{\mathfrak m}
+\subseteq\mathfrak m A_{\mathfrak m}$ nie może mieć długości dwa,
+więc $\mathfrak p=\mathfrak m$ przez odpowiedniość ideałów pierwszych.
+Istnieje niezerowy ideał maksymalny, bo $A$ nie jest ciałem.
+Stąd $\dim A=1$ i $A$ jest pierścieniem Dedekinda.
+\end{proof}
+
+\begin{lemat}[Ideały wyznaczone przez lokalizacje maksymalne]
+\label{ap:lem:ideals-local-equality}
+Niech $A$ będzie pierścieniem przemiennym z jedynką i niech
+$I,J$ będą ideałami $A$. Jeśli $IA_{\mathfrak m}\subseteq
+JA_{\mathfrak m}$ dla każdego ideału maksymalnego
+$\mathfrak m$ pierścienia $A$, to $I\subseteq J$.
+W szczególności równość wszystkich tych lokalizacji daje $I=J$.
+\end{lemat}
+\begin{proof}
+Gdyby istniał $x\in I\setminus J$, ideał
+$(J:x)=\{a\in A:ax\in J\}$ byłby właściwy, bo $1\notin(J:x)$.
+Wybierzmy ideał maksymalny $\mathfrak m$ zawierający $(J:x)$.
+Z założenia $x/1\in JA_{\mathfrak m}$, więc istnieje
+$s\in A\setminus\mathfrak m$ takie, że $sx\in J$:
+istotnie $x/1=j/u$ dla $j\in J$, $u\notin\mathfrak m$,
+a równość w lokalizacji daje $w(ux-j)=0$ dla pewnego
+$w\notin\mathfrak m$; bierzemy $s=wu$.
+Jednak $s\in(J:x)\subseteq\mathfrak m$, sprzeczność.
+Wniosek o równości otrzymujemy, stosując wynik w obu kierunkach.
+\end{proof}
+
+\begin{twierdzenie}[Rozkład niezerowych ideałów w pierścieniu Dedekinda]
+\label{ap:thm:dedekind-factorization}
+Niech $A$ będzie pierścieniem Dedekinda. Każdy niezerowy ideał
+$I\subseteq A$ ma jednoznaczny rozkład
+\[
+ I=\prod_{\mathfrak m\in\operatorname{MaxSpec} A}
+       \mathfrak m^{n_{\mathfrak m}},
+\]
+gdzie $\operatorname{MaxSpec} A$ oznacza zbiór ideałów maksymalnych,
+$n_{\mathfrak m}\in\Z_{\ge0}$ i tylko skończenie wiele wykładników
+jest dodatnich. Iloczyn obejmuje wyłącznie te dodatnie wykładniki;
+iloczyn pusty oznacza $A$.
+\end{twierdzenie}
+\begin{proof}
+\textbf{Krok 1. Skończoność zbioru ideałów maksymalnych nad $I$.}
+Pokażemy, że każdy niezerowy ideał zawiera iloczyn skończenie wielu
+niezerowych ideałów pierwszych (dopuszczamy iloczyn pusty dla $A$).
+Gdyby tak nie było, noetherowskość pozwalałaby wybrać
+maksymalny względem zawierania niezerowy ideał $L$, który
+nie zawiera takiego iloczynu. Jest on właściwy i nie jest pierwszy,
+gdyż niezerowy ideał pierwszy sam jest takim iloczynem.
+Istnieją $a,b\in A\setminus L$ takie, że $ab\in L$.
+Oba ideały $L+(a)$ i $L+(b)$ ściśle zawierają $L$,
+więc każdy zawiera odpowiedni skończony iloczyn niezerowych
+ideałów pierwszych, oznaczmy je $P$ i $Q$.
+Wtedy
+\[
+ PQ\subseteq (L+(a))(L+(b))\subseteq L,
+\]
+bo iloczyny składników z $L$ należą do $L$, a $ab\in L$.
+Iloczyn $PQ$ jest znów skończonym iloczynem niezerowych
+ideałów pierwszych, co przeczy wyborowi $L$.
+W szczególności $I$ zawiera $\mathfrak p_1\cdots\mathfrak p_r$.
+Ponieważ $\dim A=1$, wszystkie $\mathfrak p_i$ są maksymalne.
+Każdy ideał maksymalny zawierający $I$ jest pierwszy, więc
+zawiera pewne $\mathfrak p_i$ i jest mu równy. Zbiór takich
+ideałów maksymalnych jest skończony.
+
+\textbf{Krok 2. Wyznaczenie lokalnych wykładników.}
+Dla każdego ideału maksymalnego $\mathfrak m$ pierścień
+$A_{\mathfrak m}$ jest DVR na mocy twierdzenia~\ref{ap:thm:dedekind-local}.
+Ideał $IA_{\mathfrak m}$ jest niezerowy, ponieważ lokalizacja
+dziedziny w zbiorze niezawierającym zera jest injektywna.
+Z twierdzenia~\ref{tw:dvr} istnieje dokładnie jeden wykładnik
+$n_{\mathfrak m}\ge0$ taki, że
+$IA_{\mathfrak m}=(\mathfrak m A_{\mathfrak m})^{n_{\mathfrak m}}$.
+Jeśli $I$ nie jest zawarty w $\mathfrak m$, pewien jego element
+staje się jednostką, więc wykładnik jest zerowy. Jeśli
+$I\subseteq\mathfrak m$, lokalizowany ideał jest właściwy
+i wykładnik dodatni. Z kroku 1 wynika skończoność nośnika wykładników.
+
+\textbf{Krok 3. Złożenie rozkładu.}
+Niech $J$ będzie skończonym iloczynem potęg o wykładnikach z kroku 2.
+Jeżeli $\mathfrak n\ne\mathfrak m$ są ideałami maksymalnymi,
+istnieje element $\mathfrak n\setminus\mathfrak m$, który
+staje się jednostką w $A_{\mathfrak m}$. Stąd
+$\mathfrak n A_{\mathfrak m}=A_{\mathfrak m}$.
+Lokalizacja zachowuje iloczyny ideałów: elementy rozszerzonego
+iloczynu i iloczynu rozszerzonych ideałów są skończonymi sumami
+ułamków z licznikami w iloczynie, po sprowadzeniu do wspólnego
+mianownika. Zatem dla każdego $\mathfrak m$
+\[
+ JA_{\mathfrak m}=(\mathfrak m A_{\mathfrak m})^{n_{\mathfrak m}}
+ =IA_{\mathfrak m}.
+\]
+Lemat~\ref{ap:lem:ideals-local-equality} daje $I=J$.
+
+\textbf{Krok 4. Jednoznaczność.}
+W dowolnym takim rozkładzie lokalizacja w $\mathfrak m$ usuwa
+wszystkie czynniki odpowiadające innym ideałom maksymalnym.
+Wykładnik przy $\mathfrak m$ musi więc być równy jedynemu
+wykładnikowi z kroku 2. Dotyczy to każdego $\mathfrak m$,
+co dowodzi jednoznaczności.
+\end{proof}
+
+% Dalsze ewentualne rozszerzenie: ideały ułamkowe i odwracalność.
+% Nie dodano nowych przykładów; pakiet Serre'a pozostaje poza AP-15
+% do odbioru rozdziału głębokości/regularności.
