@@ -645,7 +645,7 @@ function renderSimplified(latex,moduleId=state.currentModule){
   }else{
     message=renderMathPreview(box,latex,moduleId);
     lastMathPreview={box,latex,moduleId,renderer,profiles,message};
-    attachReaderActions(box,moduleId);
+    if(state.currentData?.latex===latex)attachReaderActions(box,moduleId);
   }
   if(status){status.textContent=message;status.classList.toggle("hidden",!message);}
 }

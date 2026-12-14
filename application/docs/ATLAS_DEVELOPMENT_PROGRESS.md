@@ -19,6 +19,15 @@ testowej bazie. Kontrola składni obu plików JavaScript przeszła, bez błędó
 JavaScript w tym scenariuszu. Kanoniczny test przeglądarkowy uwzględnia teraz
 pełny rozdział i bezwzględne pozycje zaznaczenia.
 
+14.12.2026 dopasowano regresje czytnika do pełnego widoku. Test odniesienia
+do przykładu w RTPC-25 weryfikuje teraz tytuł wybranego obiektu i pełną treść
+rozdziału. Test sekcji DG-14 sprawdza widoczność docelowego nagłówka,
+a testy wyścigów przechwytują żądanie `?full=true`. Odczyt obu tras
+w lokalnym Chromium zakończył się bez błędów JavaScript. W CI pierwszego
+commitu test referencji oczekiwał starego tytułu fragmentu, a lista 36
+niepowodzeń testów linuksowych była identyczna z przebiegiem bazowym.
+[Przebieg aplikacji #49163742764](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49163742764)
+
 ## Lean L1.5.8 — zgodność procesu roboczego Ollama z nadzorcą, 13.12.2026
 
 W wydaniu Ollama `v0.40.18` ładowanie GGUF kieruje do

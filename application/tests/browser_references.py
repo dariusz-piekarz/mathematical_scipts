@@ -77,7 +77,8 @@ with sync_playwright() as pw:
     page.locator('#tipBody').filter(has_text='Całka Dunforda').wait_for()
     link.click()
     page.wait_for_function("state.currentModule==='RTPC-25' && !!state.currentEntity")
-    assert 'Całka Dunforda' in page.locator('#docTitle').inner_text()
+    assert 'Całka Dunforda' in page.evaluate('state.currentData.entity.title')
+    assert page.evaluate("async () => state.currentData.latex === (await api('/api/modules/RTPC-25?full=true')).latex")
     page.evaluate("() => closeTip()")
     # Explicit captions remain visible even for a missing target.
     page.evaluate(r"() => renderSimplified('Zobacz \\hyperref[RTPC-25::atlas-missing-fixture]{opis celu}.', 'RTPC-25')")

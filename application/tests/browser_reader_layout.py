@@ -351,8 +351,8 @@ with sync_playwright() as pw:
     }""")
     assert tree_reuse_cases == 5
 
-    # A new target must start at its beginning, even if the previous
-    # chapter had been scrolled far down. Test both chapter and entity routes.
+    # A chapter starts at the top. An entity scrolls within the full chapter.
+    page.evaluate("() => { if (!state.simplified) toggleReaderMode(); }")
     page.evaluate("() => openModule('AM1-14', true)")
     reader = page.locator('#view-reader')
     reader.evaluate('el => {el.scrollTop=el.scrollHeight}')
@@ -361,19 +361,26 @@ with sync_playwright() as pw:
     assert page.evaluate("state.currentModule === 'DG-14'")
     assert reader.evaluate('el => el.scrollTop === 0')
     outline = page.evaluate("() => api('/api/modules/DG-14/outline')")
-    entity = next(item['id'] for item in outline['entities'] if item['kind'] == 'section')
+    target = next(item for item in outline['entities'] if item['kind'] == 'section')
+    entity = target['id']
     reader.evaluate('el => {el.scrollTop=el.scrollHeight}')
     assert reader.evaluate('el => el.scrollTop > 0')
     page.evaluate('id => openEntity(id)', entity)
     assert page.evaluate('id => state.currentEntity === id', entity)
-    assert reader.evaluate('el => el.scrollTop === 0')
+    assert page.evaluate("async () => state.currentData.latex === (await api('/api/modules/DG-14?full=true')).latex")
+    heading = page.locator(f'#simplified h3[data-source-line="{target["start_line"]}"]')
+    assert heading.evaluate("""el => {
+        const target = el.getBoundingClientRect();
+        const viewport = document.getElementById('view-reader').getBoundingClientRect();
+        return target.top >= viewport.top && target.top < viewport.bottom;
+    }""")
 
     # A rejected superseded API request must not display an error for the
     # currently open chapter. Test both routes and both completion orders.
     races = page.evaluate("""async () => {
         const originalApi = api;
         const requests = [];
-        const moduleData = await api('/api/modules/DG-14');
+        const moduleData = await api('/api/modules/DG-14?full=true');
         const outline = await api('/api/modules/DG-14/outline');
         const entityId = outline.entities.find(item => item.kind === 'section').id;
         const entityData = await api('/api/entities/' + encodeURIComponent(entityId));
@@ -382,7 +389,7 @@ with sync_playwright() as pw:
         const isCurrent = kind => state.currentModule === 'DG-14' &&
             state.currentEntity === (kind === 'module' ? null : entityId);
         const intercept = (url, options) => {
-            if (url === '/api/modules/DG-14' ||
+            if (url === '/api/modules/DG-14?full=true' ||
                 url === '/api/entities/' + encodeURIComponent(entityId)) {
                 return new Promise((resolve, reject) => requests.push({resolve, reject}));
             }
@@ -421,7 +428,7 @@ with sync_playwright() as pw:
     # explicitly selected tab, including a return to the existing reader.
     tab_races = page.evaluate("""async () => {
         const originalApi=api;
-        const moduleData=await api('/api/modules/DG-14');
+        const moduleData=await api('/api/modules/DG-14?full=true');
         const outline=await api('/api/modules/DG-14/outline');
         const id=outline.entities.find(item=>item.kind==='section').id;
         const entityData=await api('/api/entities/'+encodeURIComponent(id));
@@ -436,7 +443,7 @@ with sync_playwright() as pw:
         await openModule('AM1-14');
         try {
             api=(url,options)=>{
-                if(url==='/api/modules/DG-14'||
+                if(url==='/api/modules/DG-14?full=true'||
                    url==='/api/entities/'+encodeURIComponent(id)||
                    url.startsWith('/api/labels/atlas-tab-race'))
                     return new Promise((resolve,reject)=>pending={resolve,reject});
