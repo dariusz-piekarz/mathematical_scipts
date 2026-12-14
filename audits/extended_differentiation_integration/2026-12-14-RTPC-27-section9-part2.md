@@ -1,0 +1,15 @@
+# RTPC-27 — DK-01 sekcja 9 partia 2 (14.12.2026)
+
+Przydział RTPC-DK01-27-2026-12-14; poprzedni raport 27495cc30ccd11347d0b85b6611b3528c74bd68a. Podstawa ITER6 27495cc30ccd11347d0b85b6611b3528c74bd68a, wejściowy blob 6be8406d2a5fa1261f123a628ce744cd164aa29a, commit źródła 448da5f66c792baea2b22b158816afd98d8e5480, wynik efadfd29b73c0f8debbc635085440f33cdf5e19f. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, aktualne standardy, plan globalny, rejestry i lokalny punkt wznowienia odczytane. Zakres: wyłącznie trzy kolejne jednostki sekcji 9.
+
+| Jednostka | R3 | S3 | Rozliczenie |
+|---|---|---|---|
+| rtpc:rem:one-sided-weak-fubini | PASS naprawczy | PASS naprawczy | Jawnie zachowane założenia produktowe, warianty N_S oraz N_T i odpowiednie funkcje całek; w przypadku Dunforda całka iterowana Gelfanda w X''. Każdy kierunek dowiedziony bez hipotezy o drugim kierunku, przez wskazanie odpowiednich części wcześniejszych dowodów. |
+| cor:birkhoff-fubini-separable15b | PASS naprawczy | PASS naprawczy | Typy przekrojów, ciało, uzupełnienie miary, zera i funkcje całek określone na całych dziedzinach. Weryfikacja przesłanek hierarchii całek i Fubiniego dla Pettisa na produkcie i przekrojach. Ośrodkowość umożliwia przejście od Pettisa do Birkhoffa bez założenia silnej mierzalności; zgodność wartości, również w wersji jednostronnej. Zastrzeżenie o przekrojach dotyczy ogólnego przypadku bez dodatkowych warunków; istniejący kontrprzykład przywołany bez ponawiania obliczeń. |
+| prop:weak-fubini-separable15b | PASS naprawczy | PASS naprawczy | Jawny przedstawiciel majoranty g, zbiór zerowy M, typy i kwantyfikatory. Skalarna całkowalność na produkcie, mierzalność normy przez przeliczalny zbiór gęsty w kuli. ME-12 daje zbiory wyjątkowe dla skalaryzacji, g i przekrojów M; N_S,N_T jako przeliczalne sumy, niezależne od wszystkich testowanych funkcjonałów. Uzasadniono oba kierunki przez przybliżanie dowolnego y i całkowalną majorantę. Dla Dunforda Y=X', izometryczne J_X, a dla Pettisa refleksywność i reprezentowalność na każdym zbiorze mierzalnym; jawne odsyłacze do odpowiednich twierdzeń Fubiniego. |
+
+Zależności: RTPC-24 46d373f8d6d110f224173456cf8a666173ca177d, RTPC-25 88cbd3ebd86ad248036ba46e53c5c93a6ec53868, RTPC-26 e1ffa1d80de8b2ad35a55ed10821a7b672377bc7, ME-12 f19810777ce1c0780a1ccb53636b76199a9ffa0f oraz lokalne wyniki RTPC-27. 11/11 różnych jawnych celów odsyłaczy rozpoznano źródłowo; zachowano 60/60 etykiet w kolejności, stos środowisk zbilansowany; źródło poza partią bajtowo identyczne. 2 dowody w partii oraz uzasadnienie uwagi. Bez nowych jednostek lub przykładów. Bez wykonawczego resolvera, ponownej kompilacji/PDF i formalizacji E3/DG-01.
+
+Audyt naprawczy 56/60 jednostek (47/49 teorii), 37/39 dowodów, 9/11 przykładów. Sekcja 9: 6/10 jednostek, 5/7 dowodów. Stabilizacja 2+1 teorii i 1+1 przykładów pozostaje otwarta.
+
+**RTPC-27 — Następnie:** sekcja 9 partia 3 — przeliczalne kryterium całkowalności przekrojów Gelfanda i wniosek dla Dunforda, dwie jednostki i dwa dowody. Bez ponawiania wcześniejszych partii.

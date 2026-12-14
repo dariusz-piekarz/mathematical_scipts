@@ -1340,3 +1340,7 @@ Właściciel AT kończy zakres przydziału 7ef1dbf i zwalnia przydział merytory
 ### AT-32 — centralna korekta składu (14.12.2026)
 
 Korekta wyłącznie składu: blob a0095aa5ce5ce56863aac24c025226c2d1acc977 -> 3abd14bb2ab8009f2f3222a08aff4a64c9e99c44; usunięto komentarz i wymuszenie podziału strony przed zmianą generatorów w przykładzie Hopfa. Wszystkie pozostałe znaki, etykiety, odsyłacze, środowiska i matematyka identyczne; historyczne dowody zachowane. CI/PDF aktualnego bloba otwarte. [Raport](../../audits/algebraic_topology/2026-12-14-AT-32-central-layout-repair.md). Przebiegi 49315338953 (indeks PASS), 49315301427 (203/219, odziedziczone defekty AT-18/19) i 49316197905 (PDF, overfull AT-20) dotyczą poprzedniego bloba. Bez zmian zakresów AT-18/19/20/35, bez awansu E3/DG-01, bez scalenia. Następnie nowa kompilacja diagnostyczna AT i kontrola składu, rozliczenie defektów przez właścicieli.
+
+### AT-32 — końcowy odbiór techniczny (14.12.2026)
+
+CI 49342322890 PASS 219/219, 7/7 testów audytora; PDF 16785112042, 800 stron, trzykrotna kompilacja, wizualnie AT-32 19/19 i zmienione strony AT-20/35 PASS. Blob 3abd14bb2ab8009f2f3222a08aff4a64c9e99c44, osiem zależności zgodnych. Zachowane historyczne E3/DG-01, bieżąca delta DK-01 i odbiór techniczny rozliczone w czterech rejestrach. [Raport](../../audits/algebraic_topology/2026-12-14-AT-32-central-final-technical-acceptance.md). PR #62 scalony e88e8bd, RTPC-27 i regresje FA-15B rozliczone. Następnie końcowe bramki PR #60 i integracja, bez ponawiania matematyki i kompilacji.

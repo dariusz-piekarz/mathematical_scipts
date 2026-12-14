@@ -1,0 +1,18 @@
+# RTPC-27 — pierwsza stabilizacja sekcji 7, partia 5 (14.12.2026)
+
+Przydział RTPC-DK01-27-2026-12-14, raport zakresu 456a2416bb14882b3ceaf31b67552544abd76bdf, poprzedni punkt wznowienia b6da7d406a557c8064a488d8dc57d7fcfa2d31f4 (blob raportu a285aed109bb107cf23a106e57fb87455c1241d7). Podstawa ITER6 b6da7d406a557c8064a488d8dc57d7fcfa2d31f4. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c; identyfikatory standardów i planu globalnego zgodne z poprzednim odczytem. Raport naprawczy 0b455723983f22efc65c07d7d41ec4688fe35683. Źródło 848c0f1d67394550d70a8de917c21c8ff1010b3e, wiersze 3332–3492 znakowo identyczne z bezpośrednio pobranym blobem naprawy 71f217d580d32add18aab484a8321fd2d72cb877.
+
+| Jednostka | R3 | S3 | Stabilizacja 1 |
+|---|---|---|---|
+| prop:birkhoff-seminorm15b | PASS | PASS | PASS |
+| Uwaga po stwierdzeniu (jądro półnormy, przypadek ośrodkowy) | PASS | PASS | PASS |
+
+Odczyt: liniowość przestrzeni funkcji i istnienie całek po zbiorach mierzalnych wynikają z RTPC-23. Hierarchia całek zapewnia słabą mierzalność i całkowalność skalarną; twierdzenie RTPC-24 daje ograniczony operator Q_f, którego norma jest równa q(f). Nieujemność, jednorodność także dla zera i ciała zespolonego, nierówność trójkąta i skończoność półnormy są uzasadnione. Warunek q(f)=0 jest równoważny zerowaniu każdej skalaryzacji prawie wszędzie (zbiory wyjątkowe zależne od funkcjonału). Jądro jest podprzestrzenią; dwie nierówności trójkąta dają niezależność normy od reprezentanta, a warunek zerowania normy daje klasę zerową. Skalaryzacja całki Birkhoffa przez zgodność z Pettisem i wniosek o funkcjonałach normujących dają oszacowanie normy całki po E przez q(f). Liniowość i oszacowanie dla f-g zapewniają dobre określenie T_E na ilorazie, ograniczoność również dla ilorazu zerowego i zbioru pustego. Typy przestrzeni, operatorów, klas L1 oraz klas ilorazowych rozróżnione. Nie zakłada się zupełności ilorazu.
+
+Uwaga: inkluzja funkcji równych zeru prawie wszędzie w jądro jest poprawna, a wcześniej rozliczony przykład t↦e_t dostarcza przeciwnej inkluzji, która nie zachodzi w ogólności (norma punktowa 1 i wszystkie skalaryzacje zerowe p.w.). Nie ponawiano rachunków tego przykładu. Dla X ośrodkowej niezerowej sfera jest ośrodkowa, ciąg gęsty i funkcjonały normujące dają przeliczalną rodzinę normującą przez wskazane oszacowanie; jednorodność rozszerza wynik na całą przestrzeń, X=0 rozliczone oddzielnie. Przeliczalna suma mierzalnych zbiorów wyjątkowych ma miarę zero, więc w tym przypadku jądro jest dokładnie klasą funkcji zerowych p.w. Bez nowych defektów, bez zmian źródła.
+
+7/7 różnych celów odsyłaczy rozpoznano źródłowo: RTPC-23 39db9c77e4311609e37f6a24a9940400621965af (thm:birkhoff-basic15b), RTPC-24 46d373f8d6d110f224173456cf8a666173ca177d (thm:dunford-closedgraph15b), FA-06 4979dd42f42c84bc97491a79baff40933fc080a5 (cor:norming) i cztery lokalne (thm:pettis-semivariation15b, thm:birkhoff-hierarchy15b, thm:birkhoff-vector-measure15b, ex:birkhoff-not-strong15b). Stos środowisk zbilansowany; jeden dowód, jedna etykieta, jedna uwaga. Nie uruchomiono resolvera wykonawczego ani CI/PDF; formalne E3/DG-01 otwarte. Rejestry i inwentaryzacja mają identyczne bloby jak w poprzednim punkcie wznowienia; nie ponawiano pełnego audytu rejestrów.
+
+Sekcja 7: 10/15 jednostek, 5/8 dowodów. Pierwsza stabilizacja: 34/49 teorii, 26/39 dowodów, 8/11 przykładów, 42/60 wszystkich jednostek. Sekcje 1–6 ukończone w pierwszym odczycie.
+
+**RTPC-27 — Następnie:** pierwsza stabilizacja sekcji 7, partia 6 — aproksymacja funkcjami prostymi w półnormie skalarnej, zbieżność operatorów całkowania, zwartość operatorów i istniejąca uwaga. Bez ponawiania historycznych rachunków.
