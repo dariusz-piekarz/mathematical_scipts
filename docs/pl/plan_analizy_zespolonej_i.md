@@ -2037,3 +2037,9 @@ AZ1-31 — Następnie: szkic sekcji 4 — twierdzenie o obrocie, normalizacja ho
 Raport audits/complex_analysis_i/2026-12-14-AZ1-31-section4.md. Trzy jednostki i trzy dowody: znormalizowany logarytm pochodnej, elementarne twierdzenie o obrocie, zakres ostrości. Ograniczenie 2 log((1+r)/(1-r)) ścisłe dla dodatniego r; współczynnik 2 optymalny jednolicie, przez asymptotykę M(r)/r -> 4. Nie wyznaczono dokładnej funkcji ekstremalnej przy ustalonym r; jawnie rozróżniono oba rodzaje ostrości. Sekcje 1–3 bez zmian (poprzedni blob b1d9ce07fb358e101606f368371950c123fb0929); narastająco 14 jednostek, 12 dowodów, 4/5 sekcji. Przydział bez zmian, formalne audyty i aktywacja otwarte.
 
 AZ1-31 — Następnie: szkic sekcji 5 — funkcje gwiaździste i wypukłe, analityczne charakterystyki z dowodami obu implikacji oraz związek Alexandra. Następnie audyt naprawczy całego szkicu.
+
+### 14.12.2026 — AZ1-31, szkic sekcji 5 i domknięcie pełnego szkicu
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-31-section5.md. Cztery jednostki i trzy dowody: definicje klas gwiaździstej i wypukłej, oba kryteria analityczne (wystarczalność nie zakłada jednolistności), twierdzenie Alexandra z bijekcją i wzorem odwrotnym. Sekcje 1–4 bez zmian (poprzedni blob 729d03f836160ddb95bfee2058053590b02c2abc); narastająco 18 jednostek, 15 dowodów, 5/5 sekcji. Szkic całego zatwierdzonego zakresu zakończony. Przydział bez zmian, formalne audyty i aktywacja otwarte.
+
+AZ1-31 — Następnie: audyt naprawczy sekcji 1 — klasy znormalizowane, twierdzenie o polu i przejście odwrotnościowe, oddzielnie R3/S3 dla każdej jednostki oraz kontrola dowodów. Następnie sekcje 2–5. Bez ponawiania AZ1-30.
