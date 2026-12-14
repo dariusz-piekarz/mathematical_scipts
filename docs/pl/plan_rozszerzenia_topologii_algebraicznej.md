@@ -1357,3 +1357,8 @@ Na jawne polecenie użytkownika koordynator przejmuje wyłącznie deltę hipotez
 ### AT-29 / ALG-06/10 — lokalny odbiór napraw centralnych (14.12.2026)
 
 Cztery naprawy właścicieli przejęte na polecenie użytkownika i zapisane na 1804224c0ac0c461e80bd384f1b44b872db78e74; AT-29 e7d6704e4b82c1d0877b759c786c50f7a0c9f2c0, trzy moduły wspólne 3/3 R3/S3 PASS w naprawionym zakresie. [Raport](../../audits/algebraic_topology/2026-12-14-AT-29-ALG-shared-module-central-revalidation.md). Historyczne E3/DG-01 zachowane, nie ponawiano audytów; nie nadano pełnego DK-01 ALG-06/10. Przydział merytoryczny zwolniony. Następnie jeden wspólny wykonawczy CI AT i ALG-I, resolver, kontrola PDF, formalizacja i integracja. ITER6 bez zmian.
+
+
+### AT-21–31 — techniczne domknięcie kandydata i bramka PR (14.12.2026)
+
+[Raport](../../audits/algebraic_topology/2026-12-14-AT-21-31-central-final-technical-reconciliation.md). Kandydat a74c61b4d50545bc5ffe83df03673ee28b2feb79, CI AT 49400451999 PASS, resolver PASS, PDF 883 strony, wizualnie AT-21–31 229/229 stron w montażu. ALG-I 49392780524 job 152021181468 PASS na niezmienionych wejściach, 12/12 stron oględzin. Cztery rejestry uzgodniono w zakresie AT-21–31, zachowując historyczne dowody i aktualne bloby; bez ponawiania matematyki. PR #64: 3/4 bramki PASS, ostatnia 49403295046 FAIL na 29 kontekstach inkluzji, referencje PASS; rozliczono wszystkie 29 indywidualnie i zapisano trwałe decyzje leksykalne. Ponowny wynik wymaganej bramki i integracja otwarte. Tymczasowy wrapper i marker przywrócono do stanu produkcyjnego w końcowym drzewie, bez zmian ochrony ani źródeł. Następnie odbiór wymaganych bramek PR #64 i scalenie po sprawdzeniu wejść; końcowa spójność wszystkich 37 rozdziałów odrębnie.
