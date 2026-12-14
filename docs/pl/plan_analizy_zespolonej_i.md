@@ -1980,3 +1980,14 @@ AZ1-30 — Następnie: wykonawczy skan właścicieli i archiwów (tylko wyszukan
 - Uzgodniono manifest, inwentaryzację, E/M i test. Formalne E3/DG-01, PDF i wykonawczy resolver pozostają otwarte. Odbiór kolejnego rzeczywistego CI; nie przypisywać PASS na podstawie tego zapisu.
 
 AZ1-30 — Następnie: odbiór poprawionego resolvera i CI/PDF; formalizacja i integracja. Bez ponawiania matematyki.
+
+### 14.12.2026 — AZ1-30, odbiór lokalnego CI/PDF i przekazanie do centralnego odbioru
+
+Przypięty kandydat PR #51: `7b52d77bfa103c6b1cce521dcb77034a74f711a7`, aktywne źródło `78bdb001ceee734f17e0a80470ec676bc2afe1f6`. Zachowano udokumentowaną rewalidację technicznych korekt i wcześniejsze 52/52 R3/S3, 43/43 dowodów, 5/5 sekcji 2+1; bez ponawiania matematyki. Porównanie bazy f6e6aa6..dde35924555e930fc3ba0524a59c580b05d668d2: tylko dwa nowe raporty RTPC-24, bez zmian wejść AZ I.
+
+- [CI AZ I 49251479294](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49251479294) PASS: wszystkie 30 zakresowych zestawów, w tym parser/resolver AZ1-30, shared-listings, trzy przebiegi TeX, identyczne skróty AUX/TOC przebiegów 2 i 3. [Manifest/migracja 49251479451](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49251479451) PASS; trzy bramki terminologiczne PASS.
+- PDF z artefaktu 16734146443: 434 strony; AZ1-30 drukowane s. 390–428 (fizyczne 396–434). Odczyt wszystkich 39 nowych stron w renderowanych miniaturach, kontrola układu, brak widocznych przepełnień/ucięć; końcowy log bez Overfull, Missing character, undefined references i multiply-defined labels. Odbiór wizualny dotyczy układu nowego rozdziału, nie ponownej recenzji matematycznej całego tomu.
+- [RTPC/FSG 49251479276](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/49251479276) FAIL, job 151522657480, ostatnia bramka siedmiu PDF: Overfull hbox 110.854 pt (w. 621), 2.46552 pt (w. 515), 24.33257 pt (w. 592–598). Nie przypisano defektu AZ I; identyfikacja konkretnego źródła i porównanie z bazą należą do centralnego odbioru/odpowiedniego właściciela. Nie osłabiano bramek. GitHub obecnie wskazuje mergeable, PR nadal draft.
+- Lokalny odbiór CI/PDF udokumentowany; nie nadano formalnych statusów przed produkcyjnym resolverem i rozliczeniem wspólnych bramek. Centralny odbiór ma wykorzystać istniejące dowody na zgodnych wejściach. Nie uruchamiać ponownie kompilacji AZ I wyłącznie z powodu tego dopisku do planu.
+
+AZ1-30 — Następnie: centralny odbiór produkcyjnego resolvera, rozliczenie zakresu niezaliczonej bramki RTPC/FSG, formalizacja E3/DG-01 i scalenie PR #51. Bez ponawiania matematyki ani zaliczonej kompilacji/PDF.
