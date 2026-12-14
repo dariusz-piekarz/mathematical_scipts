@@ -2019,3 +2019,9 @@ AZ1-31 — Następnie: domknięcie przeglądu materiałowego i właścicieli wyn
 Raport audits/complex_analysis_i/2026-12-14-AZ1-31-scope-section1.md. Przydział AZ I obejmuje szkic drafts/pl/complex_analysis_i/31-funkcje-jednolistne.tex; baza 129842a53d515aa9e300ace8cc61074546188f06. Zapisano 4 jednostki i 2 dowody: klasy S i Sigma, twierdzenie o polu z miarą zbioru pomijanego, przejście odwrotnościowe. Wykorzystano wzór pola AZ1-30 bez powielania rachunków. Kwerenda nazw aktywnych i archiwalnych oraz celowany odczyt zależności wykonane, pełna kwerenda semantyczna przed aktywacją otwarta. Bez formalnego odbioru R3/S3/E3/DG-01, bez CI/PDF, bez aktywacji. Brak odrębnych przykładów; propozycje w raporcie.
 
 AZ1-31 — Następnie: szkic sekcji 2, oszacowanie drugiego współczynnika przez transformację pierwiastkową, twierdzenie Koebego o ćwiartce i przypadki równości. Następnie audyt naprawczy uzgodnionego materiału.
+
+### 14.12.2026 — AZ1-31, szkic sekcji 2
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-31-section2.md. Trzy jednostki i trzy dowody: transformacja pierwiastkowa, ostre oszacowanie drugiego współczynnika z charakterystyką równości, twierdzenie Koebego o ćwiartce z ostrością i przypadkami równości. Sekcja 1 bez zmian (poprzedni blob f92a30f31909f2b1fe2d3e377409b231fddba11f); narastająco 7 jednostek, 5 dowodów, 2/5 sekcji. Przydział bez zmian. Bez formalnego odbioru ani aktywacji.
+
+AZ1-31 — Następnie: szkic sekcji 3 — transformacja przez automorfizm dysku, oszacowanie pochodnej logarytmicznej, twierdzenia o dystorsji i wzroście oraz przypadki równości. Bez powielania oszacowania drugiego współczynnika.
