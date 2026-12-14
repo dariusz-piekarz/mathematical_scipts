@@ -490,3 +490,7 @@ Polecenie użytkownika przygotowania atomowej migracji AP-09. AP-owner otrzymuje
 
 ### Ograniczone przekazanie migracji AP-10 (13.12.2026)
 AP-owner po scaleniu AP-09 (25c7ab626ca52b0cb7961f4fa6c50eb9cdaf9da6) realizuje wyłącznie uzgodniony zakres rozkładu pierwotnego, ideałów stowarzyszonych i nośnika według [mapy migracji](../../audits/commutative_algebra/2026-12-13-AP-10-skeptical-and-migration-map-06.md) i [pakietu](../../audits/commutative_algebra/2026-12-13-AP-10-migration-preparation-09.md). Zachować pozostałe jednostki, etykiety, historyczne dowody i przydziały. Osobna gałąź ap-10-atomic-migration-2026-12-13; bez nowych audytów matematycznych i formalnego awansu przed odbiorem technicznym.
+
+
+### AT-29 / ALG-10 — ograniczone przejęcie napraw centralnych (14.12.2026)
+Na jawne polecenie użytkownika koordynator przejmuje wyłącznie deltę hipotez AT-29 (§10–11) i trzy moduły wspólne z #50/#52; bez przejmowania innych przydziałów. Naprawy na at-21-31-central-preflight-2026-12-14, baza 3dff71680f977835843ca4d2ababe9ab85781bdc. Historyczne E3/DG-01 pozostają zachowane; jednorazowa rewalidacja delty, aktualizacja dowodów i odbiór techniczny AT oraz zależnych ALG przed integracją. ITER6 bez zmian.
