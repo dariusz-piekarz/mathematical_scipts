@@ -367,6 +367,22 @@ class RoutingTests(unittest.TestCase):
                 self.assertEqual(len(callers), 1)
                 self.assertIn("      statuses: write", callers[0], target)
         for group, ids in GROUPS.items():
+            if group == "az1":
+                # AZ I retains its dedicated full validation on ordinary and
+                # structural changes; a reusable router call would duplicate it.
+                self.assertEqual(ids, ("complex_analysis_i",))
+                source = (WORKFLOWS / "complex-analysis-i-ch01.yml").read_text(encoding="utf-8")
+                for event in ("push", "pull_request"):
+                    block = re.search(r"^  " + event + r":\n((?:    [^\n]*\n)+)", source, re.M)
+                    self.assertIsNotNone(block, event)
+                    self.assertIn("biblioteka-matematyczna-iteracja-6", block[1])
+                    for path in ("books/pl/complex_analysis_i.tex", "chapters/pl/complex_analysis_i/**",
+                                 "catalog/books.json", "application/config/preambles/AZ1.tex"):
+                        self.assertIn(f"      - '{path}'", block[1], (event, path))
+                self.assertIn("pdflatex -halt-on-error", source)
+                self.assertIn("complex_analysis_i.tex", source)
+                self.assertNotIn("./.github/workflows/complex-analysis-i-ch01.yml", router)
+                continue
             self.assertIn(f"{group}: "+ "${{ steps.structure.outputs." + group + " }}", router)
             self.assertIn(f"needs.classify.outputs.{group} == 'true'", router)
             self.assertIn(f"'chapters/pl/{ids[0]}/**'", router)

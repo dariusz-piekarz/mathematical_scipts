@@ -50,6 +50,14 @@ class StructureTests(unittest.TestCase):
         self.append("at")
         self.assertEqual(self.run_case(), {group: [] for group in GROUPS})
 
+    def test_az1_structural_routing(self):
+        self.assertEqual(GROUPS["az1"], ("complex_analysis_i",))
+        self.append("az1")
+        self.assertEqual(self.run_case(), {group: [] for group in GROUPS})
+        path = "books/pl/complex_analysis_i.tex"
+        self.next_drivers[path] = self.next_drivers[path].replace("report", "book")
+        self.assertEqual({group for group, reasons in self.run_case().items() if reasons}, {"az1"})
+
     def test_append_existing_source(self):
         self.append()
         self.added.clear()
