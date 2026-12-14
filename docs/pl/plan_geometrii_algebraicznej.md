@@ -494,3 +494,7 @@ AP-owner po scaleniu AP-09 (25c7ab626ca52b0cb7961f4fa6c50eb9cdaf9da6) realizuje 
 
 ### AT-29 / ALG-10 — ograniczone przejęcie napraw centralnych (14.12.2026)
 Na jawne polecenie użytkownika koordynator przejmuje wyłącznie deltę hipotez AT-29 (§10–11) i trzy moduły wspólne z #50/#52; bez przejmowania innych przydziałów. Naprawy na at-21-31-central-preflight-2026-12-14, baza 3dff71680f977835843ca4d2ababe9ab85781bdc. Historyczne E3/DG-01 pozostają zachowane; jednorazowa rewalidacja delty, aktualizacja dowodów i odbiór techniczny AT oraz zależnych ALG przed integracją. ITER6 bez zmian.
+
+### AT-29 / ALG-06/10 — lokalny odbiór napraw centralnych (14.12.2026)
+
+Cztery naprawy właścicieli przejęte na polecenie użytkownika i zapisane na 1804224c0ac0c461e80bd384f1b44b872db78e74; AT-29 e7d6704e4b82c1d0877b759c786c50f7a0c9f2c0, trzy moduły wspólne 3/3 R3/S3 PASS w naprawionym zakresie. [Raport](../../audits/algebraic_topology/2026-12-14-AT-29-ALG-shared-module-central-revalidation.md). Historyczne E3/DG-01 zachowane, nie ponawiano audytów; nie nadano pełnego DK-01 ALG-06/10. Przydział merytoryczny zwolniony. Następnie jeden wspólny wykonawczy CI AT i ALG-I, resolver, kontrola PDF, formalizacja i integracja. ITER6 bez zmian.
