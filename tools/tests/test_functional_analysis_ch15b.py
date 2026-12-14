@@ -15,7 +15,7 @@ def read_vector_integrals():
 class TestChapter15B(unittest.TestCase):
     def test_latex_relations(self):
         source = read_vector_integrals()
-        for relation in (r"u_n\to f", r"s_n\to f", r"f(s)\ne0"):
+        for relation in (r"u_n(s)\to f(s)", r"\|u_n(s)-f(s)\|\to0", r"s_n\to f", r"f(s)\ne0"):
             self.assertIn(relation, source)
         self.assertNotIn("u_n\t" + "o f", source)
         self.assertNotIn("s_n\t" + "o f", source)
@@ -25,7 +25,11 @@ class TestChapter15B(unittest.TestCase):
         for n in range(1, 20):
             tail = sum((Fraction(1, 2**k) for k in range(n, 40)), Fraction(0))
             self.assertLess(tail, Fraction(1, 2**(n-1)))
-        self.assertIn("Z lematu Borela--Cantellego", read_vector_integrals())
+        source = read_module("RTPC-22")
+        self.assertIn("Z pierwszego lematu Borela--Cantellego", source)
+        self.assertIn(r"\mu(E_n)<2^{-n}", source)
+        self.assertIn(r"\sum_{n\ge1}\mu(E_n)\le\sum_{n\ge1}2^{-n}<\infty", source)
+        self.assertIn(r"\limsup_n E_n", source)
 
 
     def test_fubini_rectangular_vector_integral(self):
@@ -100,7 +104,18 @@ class TestChapter15B(unittest.TestCase):
     def test_variation_lemma_and_fubini_cross_sections_present(self):
         source = read_vector_integrals()
         self.assertIn(r"\label{prop:variation-measure15b}", source)
-        self.assertIn("przekroje\n$N$ mają miarę zero", source)
+        fubini = read_module("RTPC-22")
+        start = fubini.index(r"\label{thm:bochner-fubini15b}")
+        end = fubini.index(r"\end{proof}", start)
+        proof = fubini[start:end]
+        for fragment in (
+            "produktowo mierzalnym zbiorem $N$ miary zero",
+            r"$N_s=\{t\in T:(s,t)\in N\}$",
+            r"$N^t=\{s\in S:(s,t)\in N\}$",
+            r"mają miarę zero odpowiednio dla $\mu$-prawie każdego $s$ i $\nu$-prawie każdego $t$",
+            "przy zupełnych miarach czynników",
+        ):
+            self.assertIn(fragment, proof)
         self.assertIn(r"\int_S\sum_{n=1}^\infty", source)
 
 
