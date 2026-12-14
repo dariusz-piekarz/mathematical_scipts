@@ -1,0 +1,26 @@
+name: AP-16 importer scan (temporary)
+on:
+  push:
+    branches: [ap-16-importer-scan-2026-12-14]
+    paths: [.github/workflows/ap16-importer-scan.yml]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3cc7f2d5df04e26ea39c7f5e7f32678168aa9c7b
+          persist-credentials: false
+      - name: Scan tracked files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "3cc7f2d5df04e26ea39c7f5e7f32678168aa9c7b"
+          git rev-parse HEAD
+          git ls-files | wc -l
+          pattern='ga:ex:local-affine-regular|ga:def:local-hilbert-samuel|ga:thm:local-hilbert-samuel-polynomial|ga:lem:local-hilbert-samuel-quotient|ga:lem:local-chain-hilbert-bound|ga:lem:local-system-parameters|ga:lem:local-primary-generator-bound|ga:thm:local-hilbert-samuel-dimension|ga:cor:local-krull-height|ga:sec:local-hilbert-samuel'
+          git grep -n -I -E "$pattern" -- '*.tex' || test "$?" -eq 1
+          git grep -l -I -E "$pattern" -- ':!*.tex' || test "$?" -eq 1
+          echo SCAN COMPLETE
