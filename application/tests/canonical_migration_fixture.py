@@ -105,6 +105,9 @@ CURRENT_READING_LITERALS = {
 
 # Explicit label-level AP migration; a chapter-level map is not valid for AA-12/13.
 AP_TARGETS = {
+    ("ALG-04", "lem:param-local"): ("AP-15", "lem:param-local"),
+    ("ALG-04", "tw:dvr"): ("AP-15", "tw:dvr"),
+    ("ALG-15", "ga:thm:normal-local-dvr"): ("AP-15", "ga:thm:normal-local-dvr"),
     ("ALG-17", "ga:def:local-associated-graded"): ("AP-14", "ga:def:local-associated-graded"),
     ("ALG-17", "ga:thm:local-graded-surjection"): ("AP-14", "ga:thm:local-graded-surjection"),
     ("ALG-17", "ga:lem:local-graded-localization"): ("AP-14", "ga:lem:local-graded-localization"),
@@ -159,6 +162,9 @@ AP_TARGETS = {
 
 # Actual rewritten source literals, independent from aliases under test.
 AP_REWRITTEN = {
+    ("ALG-15", "ALG-04", "tw:dvr"): "AP-15",
+    ("ALG-17", "ALG-04", "tw:dvr"): "AP-15",
+    ("ALG-17", "ALG-15", "ga:thm:normal-local-dvr"): "AP-15",
     ("ALG-18", "ALG-17", "ga:def:local-rees"): "AP-14",
     ("ALG-18", "ALG-17", "ga:def:local-associated-graded"): "AP-14",
     ("ALG-17", "ALG-16", "ga:thm:proj-hilbert-polynomial"): "AP-13",
