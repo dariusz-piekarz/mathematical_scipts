@@ -25,7 +25,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
         book = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))
         cls.ap = next(b for b in book["books"] if b["id"] == "commutative_algebra")
         source_dirs = ("commutative_algebra", "abstract_algebra", "algebraic_geometry", "differential_algebra")
-        wanted = {r["old_document"] for r in cls.proposal["qualified_label_aliases_add"]} | {"AA-13", "AA-22", "AA-23", "AA-24", "ALG-01", "ALG-04", "ALG-17", "ALG-18", "DA-19"}
+        wanted = {r["old_document"] for r in cls.proposal["qualified_label_aliases_add"]} | {"AA-13", "AA-22", "AA-23", "AA-24", "ALG-01", "ALG-04", "ALG-15", "ALG-16", "ALG-17", "ALG-18", "ALG-19", "ALG-24", "DA-19"}
         cls.owners = []
         for directory in source_dirs:
             for path in sorted((ROOT / "chapters/pl" / directory).glob("*.tex")):
@@ -36,7 +36,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 cls.owners.extend(Owner(doc.id, label.name) for label in doc.labels)
 
     def test_ap_identity_and_template(self):
-        self.assertEqual(len(self.ap["chapters"]), 12)
+        self.assertEqual(len(self.ap["chapters"]), 15)
         self.assertEqual(PROJECT_TEMPLATE_KEYS["AP"], "AP")
         self.assertTrue((ROOT / "application/config/preambles/AP.tex").is_file())
         for number, name in enumerate(self.ap["chapters"], 1):
@@ -179,6 +179,67 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
             target = Owner(row["target_document"], row["target_label"])
             result = resolve(row["source_document"], row["original_label"], self.owners, aliases=self.aliases)
             self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+
+
+    def test_ap13_migrated_alg_owners_and_aliases(self):
+        proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-13-AP-13-alias-proposal-04.json").read_text(encoding="utf-8"))
+        rows = proposal["qualified_label_aliases"]
+        self.assertEqual(len(rows), 10)
+        self.assertEqual(len({(r["target_document"], r["target_label"]) for r in rows}), 10)
+        for row in rows:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("ALG-19", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+        self.assertEqual(sum(o.document_id == "ALG-16" for o in self.owners), 63)
+
+
+    def test_ap14_migrated_alg_owners_and_aliases(self):
+        proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-13-AP-14-migration-map-11.json").read_text(encoding="utf-8"))
+        rows = proposal["qualified_label_aliases"]
+        self.assertEqual(len(rows), 16)
+        self.assertEqual(len({(r["target_document"], r["target_label"]) for r in rows}), 16)
+        for row in rows:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("ALG-19", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+        self.assertEqual(sum(o.document_id == "ALG-17" for o in self.owners), 94)
+        self.assertEqual(sum(o.document_id == "ALG-18" for o in self.owners), 59)
+        self.assertEqual(sum(o.document_id == "AP-14" for o in self.owners), 18)
+
+    def test_ap15_migrated_alg_owners_aliases_and_archives(self):
+        import hashlib
+        proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-14-AP-15-alias-proposal-12.json").read_text(encoding="utf-8"))
+        rows = proposal["qualified_label_aliases"]
+        self.assertEqual(len(rows), 3)
+        for row in rows:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("ALG-19", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+        for document, label in (("ALG-15", "ga:lem:normal-affine-local"), ("ALG-17", "ga:cor:local-regular-dvr"), ("ALG-04", "wn:krzywa-dvr")):
+            self.assertEqual(self.owners.count(Owner(document, label)), 1)
+        for document, count in (("ALG-04", 84), ("ALG-15", 66), ("ALG-17", 94), ("AP-15", 12)):
+            self.assertEqual(sum(o.document_id == document for o in self.owners), count)
+        archive = ROOT / "archive/pl/algebraic_geometry/pre-ap-15"
+        for filename, expected in (
+            ("04-algebra-przemienna-snopy-i-krzywe-algebraiczne.tex", "5cdf0480e2d47e7ce0b15d62f3a41a6bdc76e8e5"),
+            ("15-dywizory-weila-i-cartiera-grupy-picarda.tex", "5a42d552294d3f1057a226698d576a5c1132b152"),
+            ("17-geometria-lokalna-regularnosc-normalnosc-cohen-macaulay-gorenstein.tex", "943ae94640f06a1a8903878f6c681a828af94297"),
+        ):
+            data = (archive / filename).read_bytes()
+            header = ("blob " + str(len(data))).encode("ascii") + bytes([0])
+            self.assertEqual(hashlib.sha1(header + data).hexdigest(), expected)
 
 
 if __name__ == "__main__":
