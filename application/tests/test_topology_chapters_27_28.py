@@ -273,13 +273,47 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
             r"Twierdzenie~\ref{thm:xvii-blowup} dla zwartej, spójnej zespolonej powierzchni $S$",
             r"$\pi$ ma stopień $+1$: dowolny punkt $X\setminus Z$ jest wartością regularną z jednym przeciwobrazem",
             r"Dla każdego $k\in\Z$ istnieje addytywny izomorfizm",
-            r"niech $f:X\to Y$ będzie rzutowym morfizmem zespolonych odmian algebraicznych z gładkim czystowymiarowym źródłem $X$ wymiaru zespolonego $n$",
+            r"niech $f:X\to Y$ będzie rzutowym morfizmem zespolonych odmian algebraicznych skończonego typu z niepustym, gładkim, czystowymiarowym źródłem $X$ wymiaru zespolonego $n\in\Z_{\ge0}$",
+            r"Niech $f:X\to Y$ będzie rzutowym morfizmem zespolonych odmian algebraicznych skończonego typu, przy czym $X$ jest niepusta, gładka i czystowymiarowa wymiaru zespolonego $n\in\Z_{\ge0}$",
             r"Po zastosowaniu funktora kohomologii perwersyjnej \({}^p\!H^{-\ell}\) otrzymujemy izomorfizmy snopów perwersyjnych na $Y$:",
         ):
             with self.subTest(snippet=snippet):
                 self.assertIn(snippet, " ".join(source.split()))
         self.assertNotIn("Obracając go działaniem", source)
         self.assertNotIn("dla właściwych map algebraicznych", source)
+
+
+    def test_shared_module_completeness_regressions(self):
+        # Structural regression checks only; mathematical validation is separate.
+        weak = " ".join(self.shared["slabe_twierdzenie_lefschetza.tex"].split())
+        for snippet in (
+            "przecinającą $X$ transwersalnie",
+            "niepustym przekrojem schematowym",
+            r"$i_*\colon\pi_j(Y^{\mathrm{an}},y_0)\to\pi_j(X^{\mathrm{an}},i(y_0))$",
+            r"para $(X^{\mathrm{an}},Y^{\mathrm{an}})$",
+            "zbioru z punktem wyróżnionym",
+        ):
+            self.assertIn(snippet, weak)
+        self.assertLess(weak.index("składowej drogowej:"), weak.index("Ustalmy $y_0"))
+        normal = " ".join(self.shared["rozdmuchanie_punktu_normalna.tex"].split())
+        for snippet in (
+            r"$N_{E/\widetilde S}=(T\widetilde S)|_E/TE$",
+            r"$\mathcal I_E/\mathcal I_E^2$",
+            r"$\partial/\partial x=v\,\partial/\partial y$",
+            r"$[y]=v[x]$",
+            r"$\langle c_1(N_{E/\widetilde S}),[E]\rangle",
+        ):
+            self.assertIn(snippet, normal)
+        cohom = " ".join(self.shared["rozdmuchanie_punktu_kohomologia.tex"].split())
+        for snippet in (
+            "otwarte pokrycia uzyskane przez pogrubienie",
+            r"$H^2(\widetilde S,\widetilde S\setminus E;\mathbb Z)$",
+            r"$(0,-\eta)$",
+            r"$\deg\pi=+1$",
+            r"$\langle e\smile e,[\widetilde S]\rangle",
+            r"$Q_{\widetilde S}\cong Q_S\oplus(-1)$",
+        ):
+            self.assertIn(snippet, cohom)
 
     def test_at28_sl2_lefschetz_chain_commutators(self):
         # In an orthonormal primitive chain of length s+1 (s=n-m),
