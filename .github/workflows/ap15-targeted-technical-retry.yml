@@ -1,0 +1,49 @@
+# Isolated AP-15 retry; never merge this wrapper.
+name: AP-15 AP-only technical retry
+on:
+  push:
+    branches:
+      - ap-15-technical-retry-2026-12-14
+    paths:
+      - '.github/workflows/ap15-targeted-technical-retry.yml'
+permissions:
+  contents: read
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a0a87aec844302d1fb2c4d6138992b31db4cc1b8
+      - run: test "$(git rev-parse HEAD)" = "a0a87aec844302d1fb2c4d6138992b31db4cc1b8"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python3 tools/generate_measure_manifests.py --book AP --check
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a0a87aec844302d1fb2c4d6138992b31db4cc1b8
+      - run: git rev-parse HEAD | tee validated-revision.txt && test "$(cat validated-revision.txt)" = "a0a87aec844302d1fb2c4d6138992b31db4cc1b8"
+      - uses: xu-cheng/latex-action@v3
+        with:
+          root_file: commutative_algebra.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Verify PDF and final log
+        run: |
+          test -s books/pl/commutative_algebra.pdf
+          test -s books/pl/commutative_algebra.log
+          if grep -Ei 'undefined (references|citations)|Reference .* undefined|multiply defined|Rerun to get cross-references right|Label\(s\) may have changed|Missing character|destination with the same identifier|Undefined control sequence|Overfull \\[hv]box' books/pl/commutative_algebra.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ap15-retry-commutative-algebra
+          path: |
+            validated-revision.txt
+            books/pl/commutative_algebra.pdf
+            books/pl/commutative_algebra.log
+            books/pl/commutative_algebra.aux
+            books/pl/commutative_algebra.toc
