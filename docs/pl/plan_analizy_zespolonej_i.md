@@ -2801,3 +2801,17 @@ Wszystkie 10 dowodów przejrzane sceptycznie, bez nowych defektów; tekst ciąg�
 Odbiór matematyczny 2+1 zakończony na aktualnym blobie: 12/12 jednostek, 10/10 dowodów, 5/5 sekcji. Pokrycie merytoryczne R3 i S3 pełne; formalne DK-01/E3/DG-01 i odbiór produkcyjny nie nadane. Nie uruchomiono wykonawczego CLI, testów migracyjnych ani CI/PDF. ITER6 bez zmian; decyzja o ewentualnej migracji AZ1-33 do RRZ pozostaje odłożona.
 
 AZ1-34 — Następnie: pełna kwerenda aktywnych źródeł, szkiców i archiwów na przypiętej bazie, rozliczenie właścicieli wyników, kontrola zgodności wejść przed aktywacją. Bez ponawiania matematyki.
+
+### 14.12.2026 — AZ1-34, preintegracja: zgodność wejść i uruchomienie kwerendy
+
+Przydział bez zmian. Szkic cf49f5dc85e2c57794fe3daa2fdaabafcd416c0b, odbiór sceptyczny a01ac333e90328d1cf43fdf7b84f97e7f182f293. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c. Przypięty ITER6 eda081524b3c2e5f2345677a2951de081ccf5ef7. Porównanie gałęzi szkicu: 24 ahead, 53 behind, diverged w chwili przypięcia; nie przenosić starych pełnych rejestrów na bieżącą bazę.
+
+Na ITER6 potwierdzono przez bezpośredni odczyt 10/10 blobów zależności zgodnych z odbiorem: AZ1-02 8d1392addfd1cf0d1d09bc99e1d18166f2df25e0, AZ1-04 059e3ade09bfe6f1c89a98e166491d271a61fd65, AZ1-07 0d5943891f4f73a96bde6b81d0f84c0c32684ed4, AZ1-08 364977f823fb630b0b4527625b960e003c1d8ba8, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-10 fc45bb597160c6dbfff3f1b79ed2557c43bc3c7c, AZ1-15 3069de24d94968db4b7f016c192c1badbea7f516, AZ1-25 8e0d4ffef53e6a087cfc66c2c046a9a17f108344, AZ1-31 7e18f1072411a0dc6f388256608df14bf45da2a6, AZ1-33 6ae05d109a1cc8a1c19b9f329b676438d25e307e. AZ1-33 aktywny w produkcyjnym masterze i rejestrze z PASS R/CI/PDF. Zachować 2+1 bez powtórzeń.
+
+Master, books.json, complex_analysis_i_manifest.json, audit_registry.json, global_detail_audit.json, example_detail_audit.json, global_library_inventory.json: po 33 ścieżki AZ I w identycznej kolejności; AZ1-34 nieaktywny. 33/33 reviewed_blob E i 33/33 reviewed_blob DG zgodnych z inventory. Jest to kontrola zgodności zapisów, nie ponowny pomiar wszystkich blobów lub walidacja SHA256 manifestu. Bez zmian rejestrów produkcyjnych.
+
+Właściciele użytych wyników: AZ1-04 (Möbius i automorfizmy dysku), AZ1-25 (biholomorfizmy), AZ1-31 (klasa S i Σ, twierdzenie o polu, transformacja i funkcja Koebego), AZ1-33 (lokalne i globalne zagadnienia początkowe), AZ1-07/09/15 (logarytm, identyczność i meromorficzność), AZ1-02/08/10 (rachunek pochodnych, regularność i otwartość). Pełna kwerenda konkurencyjnych właścicieli pochodnej Schwarza, kryteriów Krausa/Nehariego i ilorazu rozwiązań pozostaje do rozliczenia.
+
+Na izolowanej gałęzi az1-34-owner-scan-2026-12-14 utworzono workflow .github/workflows/az1-34-owner-scan.yml (commit 71711f86b064c292194678186f28efff15a0071e) z checkoutem dokładnego eda081524b3c2e5f2345677a2951de081ccf5ef7, skanem UTF-8 wszystkich śledzonych .tex/.md/.txt/.bib w chapters/archive/drafts/sources/books, polskich i angielskich wariantów. Run 49406270190 zarejestrowany, queued przy odczycie; brak wyniku, NIE PASS. Wymaga odbioru logów i semantycznego rozliczenia trafień. Skan leksykalny sam nie dowodzi braku wszystkich duplikatów semantycznych. Bez zmian ITER6, źródła ani aktywacji; formalne E3/DG-01 i CI/PDF otwarte.
+
+AZ1-34 — Następnie: odbiór kwerendy 49406270190 i rozliczenie trafień, porównanie ewentualnych zmian wejść, następnie atomowa aktywacja na aktualnej uzgodnionej bazie (master, katalog, manifest, cztery rejestry, testy i workflow). Bez ponawiania matematyki.
