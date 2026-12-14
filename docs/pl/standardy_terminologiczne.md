@@ -116,5 +116,5 @@ W każdym audycie sprawdzamy konsekwentnie te terminy w treści, twierdzeniach, 
 
 ## Topologia słaba z gwiazdką
 
-- Zgodnie z decyzją użytkownika z 14.12.2026 angielskie *weak-star* (*weak-\***) oddajemy jako **„słaby z gwiazdką”** albo **„*-słaby”**, z odpowiednią odmianą, np. „topologia słaba z gwiazdką”, „w topologii *-słabej”, „zbieżność słaba z gwiazdką”, „ciągłość *-słaba”, „mierzalność *-słaba” oraz „*-słabo mierzalna”. Nie stosujemy form „słaby gwiazdkowy”, „słabo gwiazdkowo” ani ich odmian.
+- Zgodnie z decyzją użytkownika z 14.12.2026 angielskie *weak-star* (`weak-*`) oddajemy jako **„słaby z gwiazdką”** albo **„*-słaby”**, z odpowiednią odmianą, np. „topologia słaba z gwiazdką”, „w topologii *-słabej”, „zbieżność słaba z gwiazdką”, „ciągłość *-słaba”, „mierzalność *-słaba” oraz „*-słabo mierzalna”. Nie stosujemy form „słaby gwiazdkowy”, „słabo gwiazdkowo” ani ich odmian.
 - Reguła obowiązuje globalnie, również w tytułach, podpisach i kolejnych audytach. Zachowujemy rozróżnienie między topologią słabą i słabą z gwiazdką, stabilne etykiety, odsyłacze oraz historyczne raporty. W LaTeX zapis wariantu symbolicznego: `$*$-słaba`.
