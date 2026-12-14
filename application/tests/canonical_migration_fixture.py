@@ -105,6 +105,19 @@ CURRENT_READING_LITERALS = {
 
 # Explicit label-level AP migration; a chapter-level map is not valid for AA-12/13.
 AP_TARGETS = {
+    ("ALG-17", "ga:def:local-complete-intersection"): ("AP-20", "ga:def:local-complete-intersection"),
+    ("ALG-17", "ga:thm:local-ci-cm"): ("AP-20", "ga:thm:local-ci-cm"),
+    ("ALG-17", "ga:cor:local-hypersurface-cm"): ("AP-20", "ga:cor:local-hypersurface-cm"),
+    ("ALG-17", "ga:ex:local-ci-fat-point"): ("AP-20", "ga:ex:local-ci-fat-point"),
+    ("ALG-17", "ga:def:local-serre-conditions"): ("AP-20", "ga:def:local-serre-conditions"),
+    ("ALG-17", "ga:lem:local-serre-s1-ass"): ("AP-20", "ga:lem:local-serre-s1-ass"),
+    ("ALG-17", "ga:thm:local-serre-reduced"): ("AP-20", "ga:thm:local-serre-reduced"),
+    ("ALG-17", "ga:lem:local-serre-s2-intersection"): ("AP-20", "ga:lem:local-serre-s2-intersection"),
+    ("ALG-17", "ga:lem:local-normal-depth-two"): ("AP-20", "ga:lem:local-normal-depth-two"),
+    ("ALG-17", "ga:thm:local-serre-normality"): ("AP-20", "ga:thm:local-serre-normality"),
+    ("ALG-17", "ga:ex:local-serre-s2-not-r1"): ("AP-20", "ga:ex:local-serre-s2-not-r1"),
+    ("ALG-17", "ga:ex:local-serre-r1-not-s2"): ("AP-20", "ga:ex:local-serre-r1-not-s2"),
+    ("ALG-17", "ga:lem:local-ci-quadratic-bound"): ("AP-20", "ga:lem:local-ci-quadratic-bound"),
     ("ALG-17", "ga:sec:local-depth"): ("AP-19", "ap:sec:local-depth"),
     ("ALG-17", "ga:lem:local-depth-dimension-drop"): ("AP-19", "ga:lem:local-depth-dimension-drop"),
     ("ALG-17", "ga:def:local-depth"): ("AP-19", "ga:def:local-depth"),
