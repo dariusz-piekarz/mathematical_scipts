@@ -2043,3 +2043,16 @@ AZ1-31 — Następnie: szkic sekcji 5 — funkcje gwiaździste i wypukłe, anali
 Raport audits/complex_analysis_i/2026-12-14-AZ1-31-section5.md. Cztery jednostki i trzy dowody: definicje klas gwiaździstej i wypukłej, oba kryteria analityczne (wystarczalność nie zakłada jednolistności), twierdzenie Alexandra z bijekcją i wzorem odwrotnym. Sekcje 1–4 bez zmian (poprzedni blob 729d03f836160ddb95bfee2058053590b02c2abc); narastająco 18 jednostek, 15 dowodów, 5/5 sekcji. Szkic całego zatwierdzonego zakresu zakończony. Przydział bez zmian, formalne audyty i aktywacja otwarte.
 
 AZ1-31 — Następnie: audyt naprawczy sekcji 1 — klasy znormalizowane, twierdzenie o polu i przejście odwrotnościowe, oddzielnie R3/S3 dla każdej jednostki oraz kontrola dowodów. Następnie sekcje 2–5. Bez ponawiania AZ1-30.
+
+
+### 14.12.2026 — AZ1-31, audyt naprawczy sekcji 1
+
+Przydział AZ I zachowany. Odczyt sekcji 1 wraz z tekstem ciągłym: cztery jednostki, dwa dowody. Źródło drafts/pl/complex_analysis_i/31-funkcje-jednolistne.tex, blob przed 6c2c1aa1942317c2b9cd6bd9dbb08a0997b89920, po 183826e787832e55e37b70b2af187bfa87eb4bf8, commit b8846492312d6d61ef414f0a96c7544f101991a3.
+- az1:def:univalent-class — R3 bez defektu; S3 doprecyzowano całkowitość indeksów i typ współczynników; w tekście ciągłym jawne sprawdzenie hipotezy twierdzenia Taylora na kołach o promieniu r<1.
+- az1:def:exterior-univalent-class — R3 bez defektu, jednoznaczność przedłużenia z ciągłości; S3 doprecyzowano globalny zakres E, typ przedłużenia, indeksy i wzór współczynników. Rozwinięcie na E wynika z podstawienia w szereg Taylora.
+- az1:thm:univalent-area — R3 bez defektu: poprawna normalizacja w nieskończoności, zastosowanie AZ1-30 dla stałej rodziny, identyfikacja dopełnienia, miara zero krzywej (pokrycia, także L=0), malejące zbiory zwarte i ciągłość miary z góry przy skończonej mierze pierwszego zbioru, monotoniczna granica sum nieujemnych, przypadek równości. S3 doprecyzowano typ F, obszar U, typ promienia i indeksów.
+- az1:prop:reciprocal-univalent — R3/S3 bez defektu: niezerowość f poza zerem i q na dysku, holomorficzność oraz iniektywność g, przedłużenie ilorazu przez 0, współczynniki b0=-a2, b1=a2^2-a3 z iloczynu szeregów.
+
+Pięć bezpośrednich kontraktów AZ1-01/09/13/25/30 odczytano na blobach zgodnych z raportem scope-section1; pięć celów istnieje. Nie ponawiano rachunku Greena AZ1-30. Statyka całego szkicu: 24/24 unikatowych etykiet, 20/20 lokalnych ref/eqref ma cel, poprawny stos środowisk, sekcje 2–5 identyczne tekstowo. Brak nowych jednostek i przykładów. Audyt naprawczy 4/18 jednostek (22,22%), 2/15 dowodów (13,33%), 1/5 sekcji (20%). Odczyt z poprawkami nie jest czystą stabilizacją; S3 zmienionych jednostek do potwierdzenia, formalne DK-01/E3/DG-01 otwarte. Rejestry formalne niezmienione; bez uruchomienia CI/PDF, wykonawczego resolvera i pełnej kwerendy archiwalnej. Odczytano AGENTS, kluczowe fragmenty standardów, plan globalny/lokalny, inwentaryzację i raport zakresowy; nie wykonano pełnego odczytu rejestrów globalnych ani pełnego skanu właścicieli.
+
+AZ1-31 — Następnie: audyt naprawczy sekcji 2 — transformacja pierwiastkowa, ostre oszacowanie drugiego współczynnika, twierdzenie Koebego o ćwiartce i przypadki równości (3 jednostki i 3 dowody). Bez ponawiania AZ1-30.
