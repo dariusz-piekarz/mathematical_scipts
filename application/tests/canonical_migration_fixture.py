@@ -105,6 +105,23 @@ CURRENT_READING_LITERALS = {
 
 # Explicit label-level AP migration; a chapter-level map is not valid for AA-12/13.
 AP_TARGETS = {
+    ("ALG-17", "ga:thm:local-regular-graded"): ("AP-18", "ga:thm:local-regular-graded"),
+    ("ALG-17", "ga:lem:local-graded-regular-quotient"): ("AP-18", "ga:lem:local-graded-regular-quotient"),
+    ("ALG-17", "ga:def:local-regular-sequence"): ("AP-18", "ga:def:local-regular-sequence"),
+    ("ALG-17", "ga:thm:local-regular-parameters"): ("AP-18", "ga:thm:local-regular-parameters"),
+    ("ALG-17", "ga:cor:local-regular-dvr"): ("AP-18", "ga:cor:local-regular-dvr"),
+    ("ALG-17", "ga:ex:local-parameters-not-minimal-generators"): ("AP-18", "ga:ex:local-parameters-not-minimal-generators"),
+    ("ALG-17", "ga:def:local-koszul"): ("AP-18", "ga:def:local-koszul"),
+    ("ALG-17", "ga:st:local-koszul-basic"): ("AP-18", "ga:st:local-koszul-basic"),
+    ("ALG-17", "ga:lem:local-koszul-extension"): ("AP-18", "ga:lem:local-koszul-extension"),
+    ("ALG-17", "ga:thm:local-koszul-regular"): ("AP-18", "ga:thm:local-koszul-regular"),
+    ("ALG-17", "ga:cor:local-regular-permutation"): ("AP-18", "ga:cor:local-regular-permutation"),
+    ("ALG-17", "ga:thm:local-koszul-self-dual"): ("AP-18", "ga:thm:local-koszul-self-dual"),
+    ("ALG-17", "ga:ex:local-koszul-two-elements"): ("AP-18", "ga:ex:local-koszul-two-elements"),
+    ("ALG-18", "ga:lem:family-filtered-injectivity"): ("AP-18", "ga:lem:family-filtered-injectivity"),
+    ("ALG-18", "ga:lem:family-regular-ideal-colon"): ("AP-18", "ga:lem:family-regular-ideal-colon"),
+    ("ALG-18", "ga:thm:family-regular-ideal-graded"): ("AP-18", "ga:thm:family-regular-ideal-graded"),
+    ("ALG-18", "ga:cor:family-regular-ideal-symmetric"): ("AP-18", "ga:cor:family-regular-ideal-symmetric"),
     ("ALG-15", "ga:thm:normal-intersection-height-one"): ("AP-17", "ga:thm:normal-intersection-height-one"),
     ("ALG-15", "ga:lem:fractional-module-double-dual"): ("AP-17", "ga:lem:fractional-module-double-dual"),
     ("ALG-17", "ga:ex:local-affine-regular"): ("AP-16", "ga:ex:local-affine-regular"),

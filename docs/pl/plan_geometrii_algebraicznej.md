@@ -504,3 +504,7 @@ Ograniczone przekazanie AP-16: polecenie użytkownika „k” bezpośrednio po w
 [Zakres i odbiór](../../audits/commutative_algebra/2026-12-14-AP-16-stacked-activation-09.md).
 
 AP-17: ograniczone przekazanie po potwierdzeniu kontynuacji „k” wyłącznie na osobnym kandydacie ap-17-stacked-migration-2026-12-14; dwa bloki ALG-15, 12 odsyłaczy, nawigacja, archiwum, aliasy, metadane i testy. ALG-21 pozostaje bez zmian. Nie ingerować w ITER6 ani centralny PR #54. [Pakiet i odbiór](../../audits/commutative_algebra/2026-12-14-AP-17-stacked-activation-08.md). AP-17: odbiór techniczny CI/PDF, graf, produkcyjny resolver/provenance, formalizacja i integracja centralna otwarte; zależność AP-16 i PR #54.
+
+
+### Ograniczony kandydat AP-18 (14.12.2026)
+Polecenie k po partii 07 oznacza ograniczone przekazanie 13 jednostek ALG-17 i 4 ALG-18, nawigacji, odsyłaczy i metadanych wyłącznie na osobnym kandydacie AP-18; bez przejmowania innych jednostek, zmian ALG-20/22, ITER6 i PR #54. DK-01 R3/S3 17/17; 13 historycznych dowodów i 2 przykłady, jednorazowa rewalidacja poprawek, zachowane wcześniejsze odbiory. Zachowane etykiety sekcji ALG-17/18, pozostałe 60 dowodów i 22 przykłady; 17 aliasów. AP-18: lokalne CI/PDF AP i ALG-II, testy migracyjne i dokładny graf, produkcyjny resolver/provenance, formalizacja i integracja centralna otwarte; zależność AP-17, AP-16 i PR #54. [Raport](../../audits/commutative_algebra/2026-12-14-AP-18-stacked-activation-08.md).

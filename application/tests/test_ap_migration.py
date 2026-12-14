@@ -36,7 +36,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 cls.owners.extend(Owner(doc.id, label.name) for label in doc.labels)
 
     def test_ap_identity_and_template(self):
-        self.assertEqual(len(self.ap["chapters"]), 17)
+        self.assertEqual(len(self.ap["chapters"]), 18)
         self.assertEqual(PROJECT_TEMPLATE_KEYS["AP"], "AP")
         self.assertTrue((ROOT / "application/config/preambles/AP.tex").is_file())
         for number, name in enumerate(self.ap["chapters"], 1):
@@ -210,8 +210,8 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 self.assertEqual(self.owners.count(target), 1)
                 result = resolve("ALG-19", old.occurrence_id, self.owners, aliases=self.aliases)
                 self.assertEqual((result.status, result.owner), ("alias_resolved", target))
-        self.assertEqual(sum(o.document_id == "ALG-17" for o in self.owners), 85)
-        self.assertEqual(sum(o.document_id == "ALG-18" for o in self.owners), 59)
+        self.assertEqual(sum(o.document_id == "ALG-17" for o in self.owners), 72)
+        self.assertEqual(sum(o.document_id == "ALG-18" for o in self.owners), 55)
         self.assertEqual(sum(o.document_id == "AP-14" for o in self.owners), 18)
 
     def test_ap15_migrated_alg_owners_aliases_and_archives(self):
@@ -227,9 +227,9 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 self.assertEqual(self.owners.count(target), 1)
                 result = resolve("ALG-19", old.occurrence_id, self.owners, aliases=self.aliases)
                 self.assertEqual((result.status, result.owner), ("alias_resolved", target))
-        for document, label in (("ALG-15", "ga:lem:normal-affine-local"), ("ALG-17", "ga:cor:local-regular-dvr"), ("ALG-04", "wn:krzywa-dvr")):
+        for document, label in (("ALG-15", "ga:lem:normal-affine-local"), ("AP-18", "ga:cor:local-regular-dvr"), ("ALG-04", "wn:krzywa-dvr")):
             self.assertEqual(self.owners.count(Owner(document, label)), 1)
-        for document, count in (("ALG-04", 84), ("ALG-15", 64), ("ALG-17", 85), ("AP-15", 12)):
+        for document, count in (("ALG-04", 84), ("ALG-15", 64), ("ALG-17", 72), ("AP-15", 12)):
             self.assertEqual(sum(o.document_id == document for o in self.owners), count)
         archive = ROOT / "archive/pl/algebraic_geometry/pre-ap-15"
         for filename, expected in (
@@ -261,7 +261,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 self.assertEqual((result.status, result.owner), ("alias_resolved", target))
         section = Owner("ALG-17", "ga:sec:local-hilbert-samuel")
         self.assertEqual(self.owners.count(section), 1)
-        self.assertEqual(sum(o.document_id == "ALG-17" for o in self.owners), 85)
+        self.assertEqual(sum(o.document_id == "ALG-17" for o in self.owners), 72)
         self.assertEqual(sum(o.document_id == "AP-16" for o in self.owners), 12)
         donor_name = "17-geometria-lokalna-regularnosc-normalnosc-cohen-macaulay-gorenstein.tex"
         archive = ROOT / "archive/pl/algebraic_geometry/pre-ap-16" / donor_name
@@ -297,6 +297,33 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
         header = ("blob " + str(len(data))).encode("ascii") + bytes([0])
         self.assertEqual(hashlib.sha1(header + data).hexdigest(), "0ce1623aa33a7bb63e9488e29d46da0f2e236118")
         self.assertEqual((ROOT / "chapters/pl/commutative_algebra/17-normalne-dziedziny-lokalizacje-wysokosci-jeden-i-moduly-ulamkowe.tex").read_bytes(), (ROOT / "drafts/pl/commutative_algebra/17-normalne-dziedziny-lokalizacje-wysokosci-jeden-i-moduly-ulamkowe.tex").read_bytes())
+
+    def test_ap18_migrated_alg_owners_aliases_and_archives(self):
+        import hashlib
+        proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-14-AP-18-alias-proposal-08.json").read_text(encoding="utf-8"))
+        rows = proposal["qualified_label_aliases"]
+        self.assertEqual(len(rows), 17)
+        self.assertEqual(len({(r["old_document"], r["old_label"]) for r in rows}), 17)
+        for row in rows:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("ALG-22", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+        for document, count in (("ALG-17", 72), ("ALG-18", 55), ("AP-18", 21)):
+            self.assertEqual(sum(o.document_id == document for o in self.owners), count)
+        for document, label in (("ALG-17", "ga:sec:local-regular-characterization"), ("ALG-17", "ga:sec:local-koszul"), ("ALG-18", "ga:sec:family-regular-immersion")):
+            self.assertEqual(self.owners.count(Owner(document, label)), 1)
+        for filename, expected in (
+            ("17-geometria-lokalna-regularnosc-normalnosc-cohen-macaulay-gorenstein.tex", "5fcd2d5a9e12bd4c097b42ed1f5f1e3559408ec6"),
+            ("18-rodziny-plaskie-degeneracje-deformacje.tex", "f785df6dc9a009a467b2663c41d32151d4564cca"),
+        ):
+            data = (ROOT / "archive/pl/algebraic_geometry/pre-ap-18" / filename).read_bytes()
+            header = ("blob " + str(len(data))).encode("ascii") + bytes([0])
+            self.assertEqual(hashlib.sha1(header + data).hexdigest(), expected)
+        self.assertEqual((ROOT / "chapters/pl/commutative_algebra/18-regularne-pierscienie-lokalne-i-kompleks-koszula.tex").read_bytes(), (ROOT / "drafts/pl/commutative_algebra/18-regularne-pierscienie-lokalne-i-kompleks-koszula.tex").read_bytes())
 
 if __name__ == "__main__":
     unittest.main()
