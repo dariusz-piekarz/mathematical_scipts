@@ -36,7 +36,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 cls.owners.extend(Owner(doc.id, label.name) for label in doc.labels)
 
     def test_ap_identity_and_template(self):
-        self.assertEqual(len(self.ap["chapters"]), 18)
+        self.assertEqual(len(self.ap["chapters"]), 19)
         self.assertEqual(PROJECT_TEMPLATE_KEYS["AP"], "AP")
         self.assertTrue((ROOT / "application/config/preambles/AP.tex").is_file())
         for number, name in enumerate(self.ap["chapters"], 1):
@@ -210,7 +210,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 self.assertEqual(self.owners.count(target), 1)
                 result = resolve("ALG-19", old.occurrence_id, self.owners, aliases=self.aliases)
                 self.assertEqual((result.status, result.owner), ("alias_resolved", target))
-        self.assertEqual(sum(o.document_id == "ALG-17" for o in self.owners), 72)
+        self.assertEqual(sum(o.document_id == "ALG-17" for o in self.owners), 53)
         self.assertEqual(sum(o.document_id == "ALG-18" for o in self.owners), 55)
         self.assertEqual(sum(o.document_id == "AP-14" for o in self.owners), 18)
 
@@ -229,7 +229,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 self.assertEqual((result.status, result.owner), ("alias_resolved", target))
         for document, label in (("ALG-15", "ga:lem:normal-affine-local"), ("AP-18", "ga:cor:local-regular-dvr"), ("ALG-04", "wn:krzywa-dvr")):
             self.assertEqual(self.owners.count(Owner(document, label)), 1)
-        for document, count in (("ALG-04", 84), ("ALG-15", 64), ("ALG-17", 72), ("AP-15", 12)):
+        for document, count in (("ALG-04", 84), ("ALG-15", 64), ("ALG-17", 53), ("AP-15", 12)):
             self.assertEqual(sum(o.document_id == document for o in self.owners), count)
         archive = ROOT / "archive/pl/algebraic_geometry/pre-ap-15"
         for filename, expected in (
@@ -261,7 +261,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 self.assertEqual((result.status, result.owner), ("alias_resolved", target))
         section = Owner("ALG-17", "ga:sec:local-hilbert-samuel")
         self.assertEqual(self.owners.count(section), 1)
-        self.assertEqual(sum(o.document_id == "ALG-17" for o in self.owners), 72)
+        self.assertEqual(sum(o.document_id == "ALG-17" for o in self.owners), 53)
         self.assertEqual(sum(o.document_id == "AP-16" for o in self.owners), 12)
         donor_name = "17-geometria-lokalna-regularnosc-normalnosc-cohen-macaulay-gorenstein.tex"
         archive = ROOT / "archive/pl/algebraic_geometry/pre-ap-16" / donor_name
@@ -312,7 +312,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 self.assertEqual(self.owners.count(target), 1)
                 result = resolve("ALG-22", old.occurrence_id, self.owners, aliases=self.aliases)
                 self.assertEqual((result.status, result.owner), ("alias_resolved", target))
-        for document, count in (("ALG-17", 72), ("ALG-18", 55), ("AP-18", 21)):
+        for document, count in (("ALG-17", 53), ("ALG-18", 55), ("AP-18", 21)):
             self.assertEqual(sum(o.document_id == document for o in self.owners), count)
         for document, label in (("ALG-17", "ga:sec:local-regular-characterization"), ("ALG-17", "ga:sec:local-koszul"), ("ALG-18", "ga:sec:family-regular-immersion")):
             self.assertEqual(self.owners.count(Owner(document, label)), 1)
@@ -324,6 +324,36 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
             header = ("blob " + str(len(data))).encode("ascii") + bytes([0])
             self.assertEqual(hashlib.sha1(header + data).hexdigest(), expected)
         self.assertEqual((ROOT / "chapters/pl/commutative_algebra/18-regularne-pierscienie-lokalne-i-kompleks-koszula.tex").read_bytes(), (ROOT / "drafts/pl/commutative_algebra/18-regularne-pierscienie-lokalne-i-kompleks-koszula.tex").read_bytes())
+
+
+    def test_ap19_migrated_alg_owners_aliases_and_archives(self):
+        import hashlib
+        proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-14-AP-19-alias-proposal-07.json").read_text(encoding="utf-8"))
+        rows = proposal["qualified_label_aliases"]
+        self.assertEqual(len(rows), 19)
+        self.assertEqual(len({(r["old_document"], r["old_label"]) for r in rows}), 19)
+        for row in rows:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("ALG-19", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+        for document, count in (("ALG-17", 53), ("ALG-19", 111), ("AP-19", 20)):
+            self.assertEqual(sum(o.document_id == document for o in self.owners), count)
+        for filename, expected in (
+            ("17-geometria-lokalna-regularnosc-normalnosc-cohen-macaulay-gorenstein.tex", "462b306790847eb478015f8678dfbfd74e2b6bed"),
+            ("19-odmiany-abelowe-jakobiany-izogenie-polaryzacje.tex", "a52b7a4d7f901b0483b58102425e273a61051390"),
+        ):
+            data = (ROOT / "archive/pl/algebraic_geometry/pre-ap-19" / filename).read_bytes()
+            header = ("blob " + str(len(data))).encode("ascii") + bytes([0])
+            self.assertEqual(hashlib.sha1(header + data).hexdigest(), expected)
+        self.assertEqual((ROOT / "chapters/pl/commutative_algebra/19-glebokosc-i-moduly-cohena-macaulaya.tex").read_bytes(),
+                         (ROOT / "drafts/pl/commutative_algebra/19-glebokosc-i-moduly-cohena-macaulaya.tex").read_bytes())
+        donor = (ROOT / "chapters/pl/algebraic_geometry/17-geometria-lokalna-regularnosc-normalnosc-cohen-macaulay-gorenstein.tex").read_text(encoding="utf-8")
+        self.assertIn(r"\begin{definicja}[Schemat Cohena--Macaulaya]", donor)
+        self.assertIn(r"\atlasref{AP-19::ga:def:local-cohen-macaulay}{AP-19}", donor)
 
 if __name__ == "__main__":
     unittest.main()

@@ -105,6 +105,25 @@ CURRENT_READING_LITERALS = {
 
 # Explicit label-level AP migration; a chapter-level map is not valid for AA-12/13.
 AP_TARGETS = {
+    ("ALG-17", "ga:sec:local-depth"): ("AP-19", "ap:sec:local-depth"),
+    ("ALG-17", "ga:lem:local-depth-dimension-drop"): ("AP-19", "ga:lem:local-depth-dimension-drop"),
+    ("ALG-17", "ga:def:local-depth"): ("AP-19", "ga:def:local-depth"),
+    ("ALG-17", "ga:lem:local-depth-zero"): ("AP-19", "ga:lem:local-depth-zero"),
+    ("ALG-17", "ga:lem:local-ext-residue-action"): ("AP-19", "ga:lem:local-ext-residue-action"),
+    ("ALG-17", "ga:thm:local-depth-ext"): ("AP-19", "ga:thm:local-depth-ext"),
+    ("ALG-17", "ga:ex:local-depth-embedded"): ("AP-19", "ga:ex:local-depth-embedded"),
+    ("ALG-17", "ga:sec:local-cohen-macaulay"): ("AP-19", "ap:sec:local-cohen-macaulay"),
+    ("ALG-17", "ga:lem:local-ass-regular-reduction"): ("AP-19", "ga:lem:local-ass-regular-reduction"),
+    ("ALG-17", "ga:thm:local-depth-associated-bound"): ("AP-19", "ga:thm:local-depth-associated-bound"),
+    ("ALG-17", "ga:def:local-cohen-macaulay"): ("AP-19", "ga:def:local-cohen-macaulay"),
+    ("ALG-17", "ga:cor:local-regular-cm"): ("AP-19", "ga:cor:local-regular-cm"),
+    ("ALG-17", "ga:cor:local-cm-ass-equidimensional"): ("AP-19", "ga:cor:local-cm-ass-equidimensional"),
+    ("ALG-17", "ga:def:local-module-parameters"): ("AP-19", "ga:def:local-module-parameters"),
+    ("ALG-17", "ga:lem:local-module-parameters"): ("AP-19", "ga:lem:local-module-parameters"),
+    ("ALG-17", "ga:thm:local-cm-parameters"): ("AP-19", "ga:thm:local-cm-parameters"),
+    ("ALG-17", "ga:thm:local-depth-localization-bound"): ("AP-19", "ga:thm:local-depth-localization-bound"),
+    ("ALG-17", "ga:cor:local-cm-localization"): ("AP-19", "ga:cor:local-cm-localization"),
+    ("ALG-17", "ga:ex:local-cm-node"): ("AP-19", "ga:ex:local-cm-node"),
     ("ALG-17", "ga:thm:local-regular-graded"): ("AP-18", "ga:thm:local-regular-graded"),
     ("ALG-17", "ga:lem:local-graded-regular-quotient"): ("AP-18", "ga:lem:local-graded-regular-quotient"),
     ("ALG-17", "ga:def:local-regular-sequence"): ("AP-18", "ga:def:local-regular-sequence"),
@@ -190,6 +209,7 @@ AP_TARGETS = {
 
 # Actual rewritten source literals, independent from aliases under test.
 AP_REWRITTEN = {
+    ("ALG-19", "ALG-17", "ga:cor:local-regular-cm"): "AP-19",
     ("ALG-15", "ALG-04", "tw:dvr"): "AP-15",
     ("ALG-17", "ALG-04", "tw:dvr"): "AP-15",
     ("ALG-17", "ALG-15", "ga:thm:normal-local-dvr"): "AP-15",
