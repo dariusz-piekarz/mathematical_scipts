@@ -2729,3 +2729,18 @@ Tekst ciągły: PASS, rozróżnienie konieczności Krausa i wystarczalności Neh
 Pierwsza stabilizacja zakończona: 12/12 jednostek, 10/10 dowodów, 5/5 sekcji wraz z tekstem ciągłym; bez zmian źródła w całym przebiegu. Druga stabilizacja i sceptyczny odbiór pozostają otwarte. Bez formalnego DK-01/E3/DG-01, CLI pilotażu, pełnej kwerendy, resolvera i CI/PDF. Kwestia RRZ odłożona; bez zmian ITER6.
 
 AZ1-34 — Następnie: druga stabilizacja sekcji 1–2 (cztery jednostki, trzy dowody i tekst ciągły), potem sekcje 3–5. Bez ponawiania audytu naprawczego i pierwszej stabilizacji.
+
+### 14.12.2026 — AZ1-34, druga stabilizacja sekcji 1–2
+
+Przydział bez zmian. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DK-01 8efe8e6c92bec3ce23a40b6ed805ed5e6589402e. Aktualny blob cf49f5dc85e2c57794fe3daa2fdaabafcd416c0b, w. 1–238. Odrębny drugi odczyt stabilizacyjny, bez zmian źródła.
+
+| Etykieta | R3 | S3 | Druga stabilizacja |
+|---|---|---|---|
+| az1:def:schwarzian | PASS | PASS | Kontrola kolejności konstrukcji: regularność f', f'', f''', niezerowość mianownika, holomorficzność P_f przed jego różniczkowaniem. Rachunek P_f'=f'''/f'−P_f² i współczynnik 3/2 zgodne; f nie musi być globalnie różnowartościowa. |
+| az1:thm:schwarzian-chain | PASS | PASS | Niezależnie skontrolowano rachunek przez rozpisanie P_h'−P_h²/2: wyraz (P_f∘g)(g''−g'P_g) jest zerowy, a pozostałe wyrazy dokładnie dają S_f∘g razy (g')² oraz S_g. Złożenie i wszystkie dzielenia określone na całym U; g nie musi być surjekcją na V. |
+| az1:thm:schwarzian-zero | PASS | PASS | Dla c=0 postać afiniczna i P_f=0; dla c≠0 bez bieguna na U bezpośrednio P_f'=P_f²/2. Odwrotnie przy zerze p rzędu m≥1 pierwszy wyraz p' ma rząd m−1, nie 2m (także m=1); to wymusza p≡0 albo brak zer. W drugim przypadku (1/p+z/2)'=0, ζ poza U, ((z−ζ)²f')'=0, f'=K/(z−ζ)² i f+K/(z−ζ) stałe. Sprawdzono znaki oraz AD−BC=K≠0 (w oznaczeniach tezy ad−bc). Nie wykorzystano globalnego logarytmu ani jednospójności. |
+| az1:cor:schwarzian-mobius | PASS | PASS | Obraz V jest niepustym obszarem, choć f nie musi być różnowartościowa. Brak bieguna M w V obejmuje również przypadek bieguna w nieskończoności; wszystkie wartości skończone, M'≠0, S_M=0 na V. Poprawna kolejność kompozycji w regule składania. |
+
+Tekst ciągły PASS; poprawne rozróżnienie lokalnej biholomorficzności i globalnej różnowartościowości, cel rozdziału i notacja. Trzy dowody czyste. Ponownie potwierdzono zgodność blobów AZ1-02 8d1392addfd1cf0d1d09bc99e1d18166f2df25e0, AZ1-04 059e3ade09bfe6f1c89a98e166491d271a61fd65, AZ1-08 364977f823fb630b0b4527625b960e003c1d8ba8, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-10 fc45bb597160c6dbfff3f1b79ed2557c43bc3c7c i 9 różnych kwalifikowanych celów sekcji 1–2. Bez powtarzania dowodów zależności. Statyka całego szkicu: 19/19 unikatowych etykiet, 18/18 lokalnych odsyłaczy, stos środowisk zgodny. Druga stabilizacja 4/12 jednostek, 3/10 dowodów, 2/5 sekcji. Bez CLI pilotażu, formalnych statusów ani CI/PDF. Kwestia RRZ odłożona; bez zmian ITER6.
+
+AZ1-34 — Następnie: druga stabilizacja sekcji 3 (cztery jednostki, trzy dowody i tekst ciągły), potem sekcje 4–5. Bez ponawiania audytu naprawczego, pierwszej stabilizacji i drugiej stabilizacji sekcji 1–2.
