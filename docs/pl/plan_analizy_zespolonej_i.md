@@ -2353,3 +2353,30 @@ Sprawdzono ponownie 7 blobów bezpośrednich zależności: AZ1-01 99a844b81bb8d2
 Pierwsza stabilizacja 14/14 jednostek, 10/10 dowodów, 5/5 sekcji (100%), w tym R3 i S3 po 14/14; druga stabilizacja i sceptyczny odbiór 0/14. Formalne DK-01/E3/DG-01 nadal otwarte.
 
 AZ1-32 — Następnie: druga stabilizacja sekcji 1–2 (8 jednostek, 5 dowodów), potem sekcji 3–5 (6 jednostek, 5 dowodów), na aktualnym blobie.
+
+### 14.12.2026 — AZ1-32, druga stabilizacja sekcji 1–5
+
+Przydział bez zmian. Odrębny drugi czysty odczyt całości źródła drafts/pl/complex_analysis_i/32-przedluzanie-analityczne.tex, blob 83c9c48bf2b3eafc7c756cdfae04bb284e3734e1, commit źródła b2e6584ac320b7ba59b9c8294a1d08aed80967f4, zgodny z pierwszą stabilizacją zapisaną w a45a86f16ded072dff4664e0ef8c8e8ff70c0437. Bez korekt źródła i nowych jednostek. Zakres: wiersze 1–140, 141–395, 396–589, 590–722 i 723–koniec, również tekst ciągły i komentarze po definicjach.
+
+| Jednostka (az1:) | R3 | S3 | Kontrola w drugim odczycie |
+|---|---|---|---|
+| def:analytic-element | PASS | PASS | parametry a,r,G i zbiór funkcji; koło niepuste, środek wyznaczony jednoznacznie |
+| def:holomorphic-germ | PASS | PASS | koła o wspólnym środku, relacja przechodnia przez minimum świadków, ograniczenia niezależne od wyboru promienia |
+| prop:germ-taylor | PASS | PASS | rząd 0, pochodne ograniczeń, identyczność na wspólnym obszarze; implikacja odwrotna przez promień minimum |
+| prop:analytic-element-overlap | PASS | PASS | dowolne środki, lecz niepuste wypukłe przecięcie; punkt skupienia i zgodność ograniczeń F |
+| def:continuation-along-path | PASS | PASS | rodzina w odpowiednich włóknach, lokalny wspólny reprezentant, względne otoczenia końców |
+| thm:path-continuation-uniqueness | PASS | PASS | wybór W i L, zgodność w dowolnym punkcie L implikuje zgodność na W, otwartość obu części przedziału |
+| thm:finite-continuation | PASS | PASS | skończone podpokrycie, ścisły krok 1/m, wybór i dla każdego j, zgodność w węzłach; dla m=1 warunek sąsiedztwa pusty, otoczenia końcowe jednostronne |
+| prop:continuation-operations | PASS | PASS | odwrócenie i oba przeskalowania, zgodność w połowie, typy końcowe i ciągłość lokalnych reprezentacji |
+| lem:continuation-path-stability | PASS | PASS | dodatnia odległość zwartego śladu podprzedziału od brzegu U_j, minimum po skończonej rodzinie, warunki (2)–(3) zachowane |
+| thm:homotopy-continuation | PASS | PASS | jednostajna ciągłość na zwartym kwadracie, ścisłe oszacowanie supremum przez eta/2, wszystkie kiełki końcowe w tym samym włóknie |
+| thm:monodromy | PASS | PASS | jawna jednospójność, zgodność kierunku składania w grupoidzie, każda droga pośrednia objęta hipotezą; lokalna funkcja F i jednoznaczność na spójnym G |
+| def:boundary-continuation | PASS | PASS | R skończone dodatnie, przecięcie niepuste, wspólne O_{C,b}; osobliwość brzegowa nie utożsamiona z izolowaną |
+| thm:singularity-on-convergence-circle | PASS | PASS | wybór t przez niepusty przedział (L>0), ścisła wypukłość dla b≠d, przypadek b=d, sklejenie, zwartość i zgodność współczynników |
+| thm:hadamard-gap | PASS | PASS | również dopuszczalne zerowe a_k; skalowanie |b|=R, dobór p, otoczenie koła w przeciwobrazie, jednostajna zbieżność i całkowanie na okręgu, rozłączne bloki, maksimum dwumianowe, granica górna sprzeczna z u^{-p}<1 |
+
+Bloby bezpośrednich zależności zgodne 7/7: AZ1-01 99a844b81bb8d224104e155350ca3988dcb67e85, AZ1-08 364977f823fb630b0b4527625b960e003c1d8ba8, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-14 83e42709cd35b5bf7ae58f3d12383da12ad61dbe, ALG-04 5cdf0480e2d47e7ce0b15d62f3a41a6bdc76e8e5, TOP-04 2f9c415001ae94d1a5b61d542f3aa7733f178f40, AM2-11 f56c1a4531d06da2d374a634544f40f5dc2fb273. 14/14 różnych etykiet zewnętrznych znaleziono w źródłach; wykorzystano wcześniejszy odczyt kontraktów na identycznych blobach, w tym ponownie sprawdzono opis grupoidu TOP-04. Statyka: 20/20 unikatowych etykiet, 11/11 lokalnych ref z celem, 22 wystąpienia atlasref, poprawny stos środowisk. Odczyt AGENTS i kluczowych fragmentów wskazanych standardów, planu lokalnego, kontrola zgodności blobów planu globalnego, inwentaryzacji i trzech rejestrów; brak wpisu aktywnego AZ1-32, bez zmian formalnych statusów. Bez checkoutu wykonawczego: kontrole statyczne z pobranego źródła, nie wykonano walidatorów repozytoryjnych, CI/PDF ani produkcyjnego resolvera. Pełna kwerenda właścicieli nadal otwarta.
+
+Druga stabilizacja: sekcje 1–2 8/8 jednostek, 5/5 dowodów; sekcje 3–5 6/6 jednostek, 5/5 dowodów. Łącznie obie stabilizacje po 14/14 jednostek, 10/10 dowodów i 5/5 sekcji (100%), R3 i S3 po 14/14 w drugim odczycie. Sceptyczny odbiór 0/14, DK-01/E3/DG-01 formalnie otwarte. Nie ponawiano rachunków historycznych rozdziałów.
+
+AZ1-32 — Następnie: odrębny sceptyczny odbiór wszystkich pięciu sekcji (14 jednostek, 10 dowodów), ze szczególną kontrolą hipotez monodromii, sklejania przedłużeń i dowodu Hadamarda.
