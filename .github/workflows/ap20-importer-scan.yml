@@ -1,0 +1,95 @@
+# Read-only evidence wrapper; never merge.
+name: AP-20 importer and archive scan
+on:
+  push:
+    branches:
+      - ap-20-importer-scan-2026-12-14
+    paths:
+      - '.github/workflows/ap20-importer-scan.yml'
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - scope: stacked
+            revision: be18cd4f16d9324e6ebe2ada97800ea48e27a254
+          - scope: iter6
+            revision: 13b394f76b3edee4a2288ec1eed3ab76831d247f
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.revision }}
+          lfs: false
+      - run: test "$(git rev-parse HEAD)" = "${{ matrix.revision }}"
+      - name: Scan tracked files
+        run: |
+          cat > /tmp/ap20-labels <<'EOF'
+          ga:def:local-complete-intersection
+          ga:thm:local-ci-cm
+          ga:cor:local-hypersurface-cm
+          ga:ex:local-ci-fat-point
+          ga:def:local-serre-conditions
+          ga:lem:local-serre-s1-ass
+          ga:thm:local-serre-reduced
+          ga:lem:local-serre-s2-intersection
+          ga:lem:local-normal-depth-two
+          ga:thm:local-serre-normality
+          ga:ex:local-serre-s2-not-r1
+          ga:ex:local-serre-r1-not-s2
+          ga:lem:local-ci-quadratic-bound
+          ga:sec:local-complete-intersections
+          ga:sec:local-serre-normality
+          ga:cor:local-cm-normal-serre
+          ga:ex:normal-cusp-comparison
+          EOF
+          mkdir -p /tmp/ap20-scan
+          git rev-parse HEAD > /tmp/ap20-scan/revision.txt
+          git ls-files > /tmp/ap20-scan/tracked-files.txt
+          git grep -n -I -F -f /tmp/ap20-labels -- . > /tmp/ap20-scan/all-hits.txt || test "$?" -eq 1
+          python3 - <<'PY'
+          import json, pathlib, collections, re
+          root = pathlib.Path('/tmp/ap20-scan')
+          labels = pathlib.Path('/tmp/ap20-labels').read_text().splitlines()
+          cat = json.loads(pathlib.Path('catalog/books.json').read_text())
+          active = {p for b in cat['books'] for p in b['chapters']}
+          def scope(p):
+              if p in active: return 'active'
+              if p.startswith('archive/'): return 'archive'
+              if p.startswith('drafts/'): return 'draft'
+              if p.startswith('sources/'): return 'source'
+              if p.endswith('.tex'): return 'other-tex'
+              return 'metadata'
+          hits = collections.defaultdict(list)
+          for line in (root/'all-hits.txt').read_text(errors='replace').splitlines():
+              m = re.match(r'^(.+?):(\d+):(.*)$',line)
+              if not m: continue
+              p,n,t = m.groups()
+              for label in labels:
+                  if label in t:
+                      hits[label].append(dict(path=p,line=int(n),scope=scope(p),text=t,definition=bool(re.search(r'\\label\{'+re.escape(label)+r'\}',t))))
+          counts = {}
+          for label in labels:
+              rows=hits[label]
+              counts[label] = dict(collections.Counter(r['scope'] for r in rows))
+              owners=[r['path'] for r in rows if r['scope']=='active' and r['definition']]
+              print(label, counts[label], 'owners',owners)
+          paths = sorted({r['path'] for rows in hits.values() for r in rows if r['scope']=='active'})
+          for p in paths:
+              print('ACTIVE',p)
+              for label,rows in hits.items():
+                  for r in rows:
+                      if r['path']==p:
+                          print(f"  {r['line']}: {label} {r['text'][:250]}")
+          print('tracked files',len((root/'tracked-files.txt').read_text().splitlines()),'active chapter paths',len(active))
+          (root/'hits.json').write_text(json.dumps(hits,ensure_ascii=False,indent=2))
+          (root/'counts.json').write_text(json.dumps(counts,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ap20-importer-scan-${{ matrix.scope }}
+          path: /tmp/ap20-scan/
