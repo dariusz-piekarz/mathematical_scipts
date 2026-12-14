@@ -1,0 +1,38 @@
+name: AZ1-30 owner and archive scan (isolated)
+on:
+  push:
+    branches: [az1-30-owner-scan-2026-12-14]
+    paths: ['.github/workflows/az1-30-owner-scan.yml']
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f6e6aa6cbcafe8c3ce62f5ee4571540c11dd3caa
+          persist-credentials: false
+      - name: Scan tracked sources and archives
+        run: |
+          python3 - <<'PY'
+          import subprocess, re, unicodedata, pathlib, collections
+          paths = subprocess.check_output(['git','ls-files','-z']).decode().split('\0')
+          roots = ('chapters/','archive/','drafts/','sources/','books/')
+          files = [p for p in paths if p.startswith(roots) and p.lower().endswith(('.tex','.md','.txt','.bib'))]
+          pattern = re.compile(r'ahlfors|koebe|invariance.{0,8}of.{0,8}domain|niezmienniczosc.{0,15}obszar|niezmienniczosci.{0,15}obszar|otwartosc.{0,35}iniekcj|twierdzenie.{0,20}brouwer|blaschke|dwuspojn|wielospojn|circle.domain|horizontal.slit|proper.map.degree', re.I)
+          counts = collections.Counter()
+          hits = collections.Counter()
+          for p in files:
+              counts[p.split('/')[0]] += 1
+              raw=pathlib.Path(p).read_text(encoding='utf-8',errors='replace')
+              for i,line in enumerate(raw.splitlines(),1):
+                  norm=''.join(c for c in unicodedata.normalize('NFKD',line.lower().replace('ł','l')) if not unicodedata.combining(c))
+                  if pattern.search(norm):
+                      hits[p] += 1
+                      print(f'HIT {p}:{i}: {line[:400]}')
+          print('SCANNED',dict(counts),'TOTAL',len(files),'MATCHED_FILES',len(hits))
+          for p,n in hits.items(): print('SUMMARY',p,n)
+          assert files and counts['chapters'] and counts['archive']
+          PY
