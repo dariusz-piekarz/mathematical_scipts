@@ -2025,3 +2025,9 @@ AZ1-31 — Następnie: szkic sekcji 2, oszacowanie drugiego współczynnika prze
 Raport audits/complex_analysis_i/2026-12-14-AZ1-31-section2.md. Trzy jednostki i trzy dowody: transformacja pierwiastkowa, ostre oszacowanie drugiego współczynnika z charakterystyką równości, twierdzenie Koebego o ćwiartce z ostrością i przypadkami równości. Sekcja 1 bez zmian (poprzedni blob f92a30f31909f2b1fe2d3e377409b231fddba11f); narastająco 7 jednostek, 5 dowodów, 2/5 sekcji. Przydział bez zmian. Bez formalnego odbioru ani aktywacji.
 
 AZ1-31 — Następnie: szkic sekcji 3 — transformacja przez automorfizm dysku, oszacowanie pochodnej logarytmicznej, twierdzenia o dystorsji i wzroście oraz przypadki równości. Bez powielania oszacowania drugiego współczynnika.
+
+### 14.12.2026 — AZ1-31, szkic sekcji 3
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-31-section3.md. Cztery jednostki i cztery dowody: transformacja Koebego, oszacowanie pochodnej logarytmicznej pochodnej, twierdzenia o dystorsji i wzroście z pełnymi przypadkami równości. Dolna granica wzrostu przez odcinek w obrazie i jego przeciwobraz, nie przez błędne odwrócenie nierówności trójkąta dla całek. Sekcje 1–2 bez zmian (poprzedni blob bcdf48d41057b36d2a6b902f5747504b11b4420f); narastająco 11 jednostek, 9 dowodów, 3/5 sekcji. Przydział bez zmian, formalne audyty i aktywacja otwarte.
+
+AZ1-31 — Następnie: szkic sekcji 4 — twierdzenie o obrocie, normalizacja holomorficznego logarytmu pochodnej, ostrość lub zakres oszacowania. Bez powielania dystorsji.
