@@ -2013,3 +2013,9 @@ Wstępny odczyt zależności: AZ1-25 (8e0d4ffef53e6a087cfc66c2c046a9a17f108344),
 Plan roboczy AZ1-31 zgodny z zatwierdzonym zakresem: (1) klasy znormalizowane S i zewnętrzna klasa jednolistna, twierdzenie o polu; (2) oszacowanie drugiego współczynnika, twierdzenie Koebego o ćwiartce, przypadki równości; (3) wzrost i dystorsja, (4) obrót z jednoznaczną normalizacją logarytmu pochodnej; (5) funkcje gwiaździste i wypukłe, analityczne charakterystyki. Rozstrzygnąć szczegółowe zależności i przypadki równości przed szkicem. Bez pełnego twierdzenia de Branges, teorii Loewnera i innych niezatwierdzonych rozszerzeń. Nie tworzono pustego rozdziału, nie nadano statusów nowemu materiałowi.
 
 AZ1-31 — Następnie: domknięcie przeglądu materiałowego i właścicieli wyników (w szczególności rachunku pola AZ1-30 i wzoru Greena AM2), następnie szkic sekcji 1. Bez ponawiania AZ1-30.
+
+### 14.12.2026 — AZ1-31, przegląd materiałowy i szkic sekcji 1
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-31-scope-section1.md. Przydział AZ I obejmuje szkic drafts/pl/complex_analysis_i/31-funkcje-jednolistne.tex; baza 129842a53d515aa9e300ace8cc61074546188f06. Zapisano 4 jednostki i 2 dowody: klasy S i Sigma, twierdzenie o polu z miarą zbioru pomijanego, przejście odwrotnościowe. Wykorzystano wzór pola AZ1-30 bez powielania rachunków. Kwerenda nazw aktywnych i archiwalnych oraz celowany odczyt zależności wykonane, pełna kwerenda semantyczna przed aktywacją otwarta. Bez formalnego odbioru R3/S3/E3/DG-01, bez CI/PDF, bez aktywacji. Brak odrębnych przykładów; propozycje w raporcie.
+
+AZ1-31 — Następnie: szkic sekcji 2, oszacowanie drugiego współczynnika przez transformację pierwiastkową, twierdzenie Koebego o ćwiartce i przypadki równości. Następnie audyt naprawczy uzgodnionego materiału.
