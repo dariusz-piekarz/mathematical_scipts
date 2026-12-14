@@ -23,6 +23,34 @@ BAD_TERM = re.compile(r"\btensorowan\w*|\bsekwencj\w*|\bseskwilin\w*|\bdual\b", 
 MAP_WORD = re.compile(r"(?<!\w)(?:mapa|mapy|mapę|mapą|mapie)(?!\w)", re.I | re.U)
 MAPPING_CHAPTERS = {"02", "12", "13", "14", "25", "28"}
 
+# Verified coordinate-chart usages, pinned to five-line context, not line number.
+# Any changed context or additional occurrence remains subject to the gate.
+REVIEWED_CHART_CONTEXTS = {
+    ("chapters/pl/algebraic_topology/25-homologia-przeciec-snopy-perwersyjne-i-twierdzenie-o-rozkladzi.tex", "$H^j(i_x^*L[d])=0$ dla $j\\in\\Z$, $j\\ne-d$.\n\nWybieramy otwarte otoczenie punktu $x$ w mapie zespolonej,\nhomeomorficzne z otwartą kulą $B^{2d}$ w $\\R^{2d}$,\nz $x$ odpowiadającym $0$, na którym $L$ jest snopem"),
+    ("chapters/pl/algebraic_topology/25-homologia-przeciec-snopy-perwersyjne-i-twierdzenie-o-rozkladzi.tex", "$y=xt$, więc ta część jest izomorficzna z $\\C^2$\no współrzędnych $(x,t)$. Przy $v\\ne0$ piszemy\n$s=u/v$ i dostajemy $x=ys$, z mapą $(y,s)$.\nTe dwa otwarte podzbiory pokrywają rozdmuchanie,\nwięc jego dziedzina jest gładka czystego wymiaru"),
+    ("chapters/pl/algebraic_topology/28-szesc-operacji-snopowych-dualnosc-verdiera-i-cykle-specjalizac.tex", "Na mocy wniosku o lokalnej postaci submersji\n(\\atlasref{DG-01::wn:submersja-lokalnie}{DG-01: postać lokalna submersji})\nw otoczeniu każdego $x\\in M$ wybieramy mapy współrzędnych\nna $M$ i $N$, w których $f$ jest projekcją\n$p:V\\times W\\to V$. Po zmniejszeniu dziedzin map możemy"),
+    ("chapters/pl/algebraic_topology/28-szesc-operacji-snopowych-dualnosc-verdiera-i-cykle-specjalizac.tex", "zespoloną rozmaitością dodatniego wymiaru.\nZakładamy, że $f$ ma w $x$ izolowany punkt krytyczny\ni $f(x)=0$. W lokalnej mapie zespolonej ze środkiem w $x$\nwybieramy dostatecznie małą kulę otwartą $B_\\varepsilon(x)$,\na następnie $\\eta(\\varepsilon)>0$ tak, aby dla"),
+    ("chapters/pl/algebraic_topology/28-szesc-operacji-snopowych-dualnosc-verdiera-i-cykle-specjalizac.tex", "\\end{stwierdzenie}\n\\begin{proof}[Status]\nPracujemy w lokalnej mapie zespolonej wokół $x$,\nw której $f$ jest kiełkiem funkcji o izolowanym punkcie\nkrytycznym z wartością $0$. Najpierw wybieramy mały"),
+    ("chapters/pl/algebraic_topology/28-szesc-operacji-snopowych-dualnosc-verdiera-i-cykle-specjalizac.tex", "w której $f$ jest kiełkiem funkcji o izolowanym punkcie\nkrytycznym z wartością $0$. Najpierw wybieramy mały\npromień $\\varepsilon>0$ z kulą domkniętą w dziedzinie mapy,\npotem $\\eta(\\varepsilon)>0$ zgodnie z twierdzeniem Milnora:\nniezerowe włókna są gładkie, przecinają sferę transwersalnie,"),
+}
+
+
+def mapping_word_errors(source: str, chapter: str, path: str) -> list[str]:
+    if chapter not in MAPPING_CHAPTERS:
+        return []
+    lines = source.splitlines()
+    errors = []
+    for match in MAP_WORD.finditer(source):
+        idx = at(source, match.start()) - 1
+        line = lines[idx]
+        if any(x in line for x in (r"\label{", r"\ref{", r"\eqref{")):
+            continue
+        context = "\n".join(lines[max(0, idx-2):idx+3])
+        if (path, context) in REVIEWED_CHART_CONTEXTS and len(MAP_WORD.findall(line)) == 1:
+            continue
+        errors.append(f"Mapa used for an algebraic mapping {path}:{idx+1}: {line.strip()}")
+    return errors
+
 
 def mask_comments(raw: str) -> str:
     lines = []
@@ -126,11 +154,7 @@ def scan(root: Path = ROOT) -> dict:
             lambda m: re.sub(r"[^\n]", " ", m.group(0)), src)
         for m in BAD_TERM.finditer(prose):
             warnings.append(f"Terminology {m.group(0)} {rel}:{at(src,m.start())}")
-        if chapter in MAPPING_CHAPTERS:
-            for m in MAP_WORD.finditer(src):
-                line = src.splitlines()[at(src,m.start())-1]
-                if not any(x in line for x in (r"\label{",r"\ref{",r"\eqref{")):
-                    errors.append(f"Mapa used for an algebraic mapping {rel}:{at(src,m.start())}: {line.strip()}")
+        errors.extend(mapping_word_errors(src, chapter, rel))
         events = sorted(
             [(m.start(),1,m.group(1)) for m in BEGIN.finditer(src)] +
             [(m.start(),-1,m.group(1)) for m in END.finditer(src)])
