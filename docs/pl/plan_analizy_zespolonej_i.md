@@ -2523,3 +2523,9 @@ AZ1-33 — Następnie: druga stabilizacja sekcji 5, z osobnym rozliczeniem dwóc
 Raport audits/complex_analysis_i/2026-12-14-AZ1-33-stabilization-2-section-05.md, commit 55cebfbc3f87162efe352dc15bd2cc6321a9ba8e. Aktualny blob 7b86f853e9d3e47082502f424063390d88ebaff8 identyczny z końcowym blobem pierwszej stabilizacji. Odrębny czysty odczyt 5/5 jednostek, 4/4 dowodów i tekstu ciągłego, R3/S3 PASS, bez defektów i zmian źródła. Zgodne trzy bloby zależności, cztery kwalifikowane cele sprawdzone. Dla twierdzenia rezonansowego jest to pierwszy pełny czysty odczyt po istotnej naprawie f1212fb; wcześniejsza lokalna rewalidacja nie jest drugim pełnym odczytem. Stabilizacja I 18/18 jednostek i 14/14 dowodów, II 17/18 i 13/14, 4/5 sekcji całkowicie odebrane. Sceptyczna 0%. Formalny DK-01, pełna kwerenda, resolver, CI/PDF i formalne odbiory otwarte. Bez aktywacji i zmian ITER6 lub PR #61. Przydział bez zmian.
 
 AZ1-33 — Następnie: drugi pełny czysty odczyt tylko twierdzenia az1:thm:frobenius-resonant po f1212fb, potem sceptyczny odbiór. Bez ponawiania pozostałych jednostek.
+
+### 14.12.2026 — AZ1-33, domknięcie drugiej stabilizacji
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-stabilization-2-resonance.md, commit ea02d64adef46e2ef88bf1b19adaf44400c3ff82. Blob 7b86f853e9d3e47082502f424063390d88ebaff8 zgodny z pierwszym pełnym odczytem po f1212fb; odrębny drugi pełny czysty odczyt twierdzenia rezonansowego (1 jednostka i 1 dowód), R3/S3 PASS, bez defektów i zmian źródła. Trzy bloby zależności zgodne, zależności lokalne niezmienione. Audyt naprawczy i obie stabilizacje 18/18 jednostek, 14/14 dowodów, 5/5 sekcji. Sceptyczny 0%. Formalny DK-01, E3/DG-01, pełna kwerenda, resolver, CI/PDF i aktywacja otwarte. Bez zmian ITER6 i PR #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: sceptyczny odbiór sekcji 1–2 (cztery jednostki i trzy dowody), potem sekcje 3–5. Bez ponawiania stabilizacji.
