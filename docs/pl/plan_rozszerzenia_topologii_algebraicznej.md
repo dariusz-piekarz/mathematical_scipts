@@ -1308,3 +1308,7 @@ Wstępny odczyt bez edycji: chapters/pl/algebraic_topology/21-zwartosc-i-sklejan
 ### AT-21 — aktywny przydział poza kandydatem centralnym (12.12.2026)
 
 Właściciel AT, kontynuacja 7ef1dbf, gałąź [repair/at-21-dk01-2026-12-12](https://github.com/dariusz-piekarz/mathematical_scipts/tree/repair/at-21-dk01-2026-12-12), baza ee74e29ecd765fe13f30aac0ebd6ce3710822213. Sekcje 1–2 lokalnie R3/S3 PASS na blobie 678ddf3795bf602cf4f0bb42c876133218800a8e, 352/1479 wierszy, 2/6 sekcji, 2/8 dowodów, 1/2 przykładów. Plan i cztery rejestry na gałęzi naprawczej, commit dcaefa392c1ce99f9057411454b71880389d87ab. Na ITER6 źródło i statusy AT-21 bez zmian do uzgodnionego scalenia; nie prowadzić drugiego równoległego audytu AT-21. Następnie sekcja 3 na tej samej gałęzi. Centralny odbiór AT-18–20 pozostaje oddzielny.
+
+### AT-20 — centralna korekta składu (14.12.2026)
+
+Korekta wyłącznie składu 07811ccb0552af09a0a839111aca77074c4247d0 -> 57ddac135928e6d5a15bb97a74668e36a8a31938: trzy ślady w przykładzie torusa rozłożone w aligned; wszystkie matematyczne tokeny, 7 etykiet, 6 dowodów, 5 przykładów i odsyłacze zachowane. Historyczny lokalny odbiór DK-01 z 12.12 zachowany, bez ponawiania matematyki. CI/PDF aktualnego źródła otwarte. [Raport](../../audits/algebraic_topology/2026-12-14-AT-20-central-layout-repair.md). Defekt wykazany w 49318147613, overfull 16.3753pt w wierszach 1850–1854. Odbiór techniczny przekazany koordynatorowi 12.12, bez przejmowania matematyki. Następnie jeden zbiorczy CI/PDF po uzgodnieniu regresji AT-18/19 i pozostałych blokad.
