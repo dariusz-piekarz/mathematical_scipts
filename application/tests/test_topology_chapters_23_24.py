@@ -121,12 +121,12 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
             r"takie snopy są acykliczne",
             r"\Gamma_c(X,j_!\mathcal J^q)\cong\Gamma_c(U,\mathcal J^q)$",
             r"R\Gamma_c(X,j_!{-})\simeq",
-            r"Funktor $i_*$ jest dokładny na mocy wzoru na włóknach.",
+            r"Funktor $i_*$ jest dokładny na mocy wzoru na źdźbłach.",
             r"Zachowuje też snopy iniektywne:",
             r"na $Z$, gdzie $i^{-1}$ zachowuje monomorfizmy",
         ):
             with self.subTest(fragment=fragment):
-                self.assertIn(fragment, src)
+                self.assertIn(fragment, " ".join(src.split()))
         self.assertNotIn("przez dokładność $j_!$", src)
 
     def test_at23_standalone_hypotheses_and_polish_chart_mapping_rule(self):
@@ -134,21 +134,21 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
         for fragment in (
             r"Niech $k$ będzie ciałem, a $X$ przestrzenią topologiczną.",
             r"$\check H^0(\mathcal U,\mathcal F)\cong\mathcal F(X)$",
-            r"a $\mathcal U=(U_i)_{i\in I}$ uporządkowanym pokryciem otwartym",
+            r"a $\mathcal U=(U_i)_{i\in I}$ pokryciem otwartym $X$ indeksowanym zbiorem liniowo uporządkowanym",
             r"liniowego odwzorowania ograniczenia",
-            r"Dla ustalonego \emph{liniowego} operatora różniczkowego $P$",
+            r"Dla rodziny \emph{liniowych} operatorów różniczkowych $P_U:C^\infty(U)\to C^\infty(U)$, określonych dla wszystkich otwartych $U\subseteq M$ i zgodnych z ograniczeniami",
             r"rzeczywistych przestrzeni wektorowych (tutaj $k=\R$)",
             r"(tutaj $k=\C$)",
-            r"Niech $a:X\to\{*\}$ będzie odwzorowaniem do punktu.",
+            r"Niech $k$ będzie ciałem, $X$ lokalnie zwartą przestrzenią Hausdorffa, $a:X\to\{*\}$ odwzorowaniem do punktu.",
             r"naturalne odwzorowanie",
-            r"Zmiana mapy działa na generator przez lokalny",
-            r"stopień, czyli przez znak orientacji:",
-            r"a $M$ topologiczną $n$-rozmaitością bez brzegu,",
+            r"lokalne generatory homologii przechodzą jeden na drugi przez znak lokalnego",
+            r"stopnia zmiany mapy (stopień wynosi $+1$ albo $-1$",
+            r"a $M$ topologiczną $n$-rozmaitością Hausdorffa bez brzegu,",
             r"spełniającą drugi aksjomat przeliczalności.",
             r"\section{Rezolucja de Rhama",
         ):
             with self.subTest(fragment=fragment):
-                self.assertIn(fragment, src)
+                self.assertIn(fragment, " ".join(src.split()))
         self.assertNotIn("Właściwość mapy", src)
         self.assertNotIn("rezolwent", src)
         self.assertNotRegex(
@@ -277,13 +277,13 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
     def test_at24_audit_i_hypotheses_semismall_proof_and_diagram(self):
         src = self.sources["25"]
         for fragment in (
-            "na przestrzeniach niezwartych",
-            r"$\mathbb D_XIC_X(k)\simeq IC_X(k)$",
-            "dla $k=\\Q$",
-            r"$\operatorname{codim}_\C X_r\ge2r$ dla każdego $r\ge1$",
-            r"$2\dim_\C f^{-1}(x)\le\dim_\C Y-\dim_\C S$",
-            r"$\operatorname{codim}_\C\{0\}=2=2\dim_\C f^{-1}(0)$",
-            r"$H^0(i_0^*P)\cong H^2(\mathbb P^1;\Q)\cong\Q$",
+            "Również dla niezwartych przestrzeni, w szczególności dla otwartego stożka $cL$ nad linkiem $L$, używamy tutaj łańcuchów skończonych",
+            r"\mathbb D_X IC_X(k)\simeq IC_X(k)",
+            "przyjmujemy $k=\\Q$ i topologię klasyczną",
+            r"$\operatorname{codim}_\C X_r\ge2r$ dla każdego całkowitego $r\ge1$",
+            r"$2\dim_\C f^{-1}(x)\le d-\dim_\C S$",
+            r"dla całkowitych $r\ge1$ mają postać $X_1=\{0\}$ oraz $X_r=\varnothing$ dla $r\ge2$. Ponieważ $\operatorname{codim}_\C X_1=2$",
+            r"Krotność wyznaczamy stosując $H^0(i_a^*(-))$: lewa strona daje $H^2(\mathbb P^1;\Q)\cong\Q$, pierwszy składnik po prawej daje zero, a drugi przestrzeń $\Q^m$.",
             "Zatem $m=1$",
             r"\fill[manifoldred] (-3.18,0)",
             r"\fill[manifoldred] (-2.92,0)",
@@ -291,7 +291,7 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
             r"{$p_-$}",
         ):
             with self.subTest(fragment=fragment):
-                self.assertIn(fragment, src)
+                self.assertIn(fragment, " ".join(src.split()))
         self.assertNotIn("nielokalnie skończonej", src)
         self.assertNotIn("k^\\vee", src)
         self.assertNotIn("pochodny obraz\nwłaściwy", src)
@@ -302,16 +302,16 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
         for fragment in (
             "Niech $X$ będzie $n$-wymiarową warstwową",
             r"a $\bar p$ klasyczną perwersyjnością na $X$.",
-            r"$k$ ciałem, a $i_x:\{x\}\hookrightarrow X$",
-            "wymiaru zespolonego $d$, $k$ ciałem, a $L$",
-            "Niech $X$ będzie zespoloną odmianą algebraiczną,",
-            r"$k$ ciałem, a $j:U=X_{\mathrm{reg}}\hookrightarrow X$",
-            r"$\nu:\widetilde X\to X$ normalizacją.",
+            r"Dla każdego $x\in X$ niech $i_x:\{x\}\hookrightarrow X$ będzie zanurzeniem punktu.",
+            "czystego wymiaru zespolonego $d\in\Z$, $d\ge0$ (lub jej otwartym podzbiorem w lokalnym rachunku analitycznym), $k$ ciałem, a $L$ lokalnym systemem skończeniewymiarowych",
+            "Niech $k$ będzie ciałem, a $X$ zespoloną odmianą algebraiczną skończonego typu z topologią klasyczną",
+            r"a $k$ ciałem. Niech $U=X_{\mathrm{reg}}$ będzie gładką częścią $X$, otwartą i gęstą w $X$, oraz $j:U\hookrightarrow X$ jej zanurzeniem.",
+            r"Odwzorowanie $\nu$ jest ograniczeniem normalizacji algebraicznej:",
             r"zachodzi $\operatorname{codim}_\C X_r>2r$ dla każdego",
             r"Niech $f:\widetilde{\C^2}\to\C^2$ będzie rozdmuchaniem",
         ):
             with self.subTest(fragment=fragment):
-                self.assertIn(fragment, src)
+                self.assertIn(fragment, " ".join(src.split()))
         self.assertNotIn("Dla $X$ powyżej i dowolnego ciała $k$", src)
         self.assertNotIn("Definicji powyżej. Wówczas", src)
 
