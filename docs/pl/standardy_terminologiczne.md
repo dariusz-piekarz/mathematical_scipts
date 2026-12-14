@@ -113,3 +113,8 @@ W każdym audycie sprawdzamy konsekwentnie te terminy w treści, twierdzeniach, 
 - W teorii reprezentacji stosujemy „najwyższa waga”, „najwyższe wagi”, „wektor najwyższej wagi”, „moduł o najwyższej wadze”, „reprezentacja o najwyższej wadze” i odpowiednie formy fleksyjne. Nie stosujemy szyku „waga najwyższa” ani konstrukcji „moduł/reprezentacja najwyższej wagi”.
 - Termin „prezentacja Serre’a” pozostaje dopuszczalny; nie zastępujemy go „reprezentacją Serre’a”.
 - Zmiany wykonujemy kontekstowo w treści i tytułach, bez zmiany matematyki, stabilnych etykiet, odsyłaczy i nazw plików. Historycznych raportów nie przepisujemy.
+
+## Topologia słaba z gwiazdką
+
+- Zgodnie z decyzją użytkownika z 14.12.2026 angielskie *weak-star* (*weak-\***) oddajemy jako **„słaby z gwiazdką”** albo **„*-słaby”**, z odpowiednią odmianą, np. „topologia słaba z gwiazdką”, „w topologii *-słabej”, „zbieżność słaba z gwiazdką”, „ciągłość *-słaba”, „mierzalność *-słaba” oraz „*-słabo mierzalna”. Nie stosujemy form „słaby gwiazdkowy”, „słabo gwiazdkowo” ani ich odmian.
+- Reguła obowiązuje globalnie, również w tytułach, podpisach i kolejnych audytach. Zachowujemy rozróżnienie między topologią słabą i słabą z gwiazdką, stabilne etykiety, odsyłacze oraz historyczne raporty. W LaTeX zapis wariantu symbolicznego: `$*$-słaba`.
