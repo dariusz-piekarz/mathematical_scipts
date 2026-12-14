@@ -572,3 +572,422 @@ wynika $(Y^{-1}w)'=0$. Na spójnym kole funkcja
 $Y^{-1}w$ jest stała i w $a$ równa zero,
 zatem $w=0$.
 \end{proof}
+
+\section{Przedłużanie rozwiązań i monodromia}
+\label{az1:sec:ode-continuation}
+
+\begin{lemat}[Rozwiązanie układu liniowego na kole]
+\label{az1:lem:linear-ode-disk}
+Niech $G,A,f$ będą jak w definicji
+\ref{az1:def:holomorphic-linear-system}.
+Jeżeli $a\in G$, $r>0$ i
+$\overline{D(a,r)}\subseteq G$, to dla każdego
+$v\in\C^n$ istnieje dokładnie jedno rozwiązanie
+na $D(a,r)$ układu $y'=Ay+f$ z $y(a)=v$.
+Można je przedłużyć w sposób ciągły na domknięte koło.
+\end{lemat}
+\begin{proof}
+Na domkniętym kole $K=\overline{D(a,r)}$ określmy
+\[
+ M=\max_{z\in K}\|A(z)\|_\infty,\qquad
+ B=\max_{z\in K}\|A(z)v+f(z)\|_\infty.
+\]
+Maksima są skończone z ciągłości i zwartości.
+Dla $z\in K$ i całkowitych $k\ge0$ kładziemy
+\[
+ y_0(z)=v,\qquad
+ y_{k+1}(z)=v+\int_{[a,z]}
+ (A(\zeta)y_k(\zeta)+f(\zeta))\,\mathrm d\zeta.
+\]
+Każde $y_k$ jest ciągłe na $K$ i holomorficzne
+wewnątrz: w kroku indukcyjnym parametr odcinka
+należy do $[0,1]$, funkcja podcałkowa jest ciągła
+na $K\times[0,1]$ i holomorficzna w $z$ wewnątrz
+koła. Stosujemy
+\atlasref{AZ1-11::az1:thm:holomorphic-parameter-integral}{twierdzenie o całce z parametrem}
+współrzędnie.
+
+Wykażemy, że dla każdego $k\ge0$ i $z\in K$ zachodzi
+\[
+ \|y_{k+1}(z)-y_k(z)\|_\infty
+ \le \frac{B M^k |z-a|^{k+1}}{(k+1)!},
+ \qquad M^0=1.
+\]
+Dla $k=0$ wynika to z długości odcinka i definicji $B$.
+Jeżeli nierówność zachodzi dla $k$, odejmujemy
+równości definiujące $y_{k+2}$ i $y_{k+1}$.
+Po parametryzacji odcinka przez $a+t(z-a)$ otrzymujemy
+\[
+\begin{split}
+ \|y_{k+2}(z)-y_{k+1}(z)\|_\infty
+ &\le |z-a| M\int_0^1
+    \frac{BM^k t^{k+1}|z-a|^{k+1}}{(k+1)!}\,\mathrm dt\\
+ &=\frac{BM^{k+1}|z-a|^{k+2}}{(k+2)!}.
+\end{split}
+\]
+To kończy indukcję. Szereg oszacowań
+$\sum_{k\ge0}BM^kr^{k+1}/(k+1)!$ jest zbieżny,
+również gdy $M=0$. Stąd ciąg $(y_k)$ jest jednostajnie
+Cauchy'ego na $K$ i z zupełności $\C^n$ zbiega
+jednostajnie do ciągłej funkcji $y:K\to\C^n$.
+Twierdzenie Weierstrassa z AZ1-11 daje holomorficzność
+$y$ na $D(a,r)$.
+Błąd po zastąpieniu $y_k$ przez $y$ w całce nie
+przekracza $rM\max_{\zeta\in K}\|y_k(\zeta)-y(\zeta)\|_\infty$.
+Przechodząc do granicy, dostajemy
+$y(z)=v+\int_{[a,z]}(A(\zeta)y(\zeta)+f(\zeta))\,\mathrm d\zeta$.
+Różniczkując tę całkę po odcinku wewnątrz koła,
+jak w dowodzie twierdzenia \ref{az1:thm:holomorphic-ivp},
+otrzymujemy $y'=Ay+f$ i $y(a)=v$.
+Lokalna jednoznaczność z tego twierdzenia oraz zasada
+identyczności na spójnym kole dowodzą jednoznaczności
+na całym $D(a,r)$.
+\end{proof}
+
+Pojęcie kiełka funkcji holomorficznej i przedłużenia
+wzdłuż drogi z
+\atlasref{AZ1-32::az1:def:continuation-along-path}{AZ I}
+stosujemy współrzędnie do funkcji o wartościach w $\C^n$.
+Kiełek rozwiązania w $a\in G$ jest kiełkiem takiej
+funkcji, której przedstawiciel spełnia układ na
+pewnym otwartym otoczeniu $a$.
+Jego wartość w $a$ nie zależy od wyboru przedstawiciela.
+Lokalne istnienie i jednoznaczność oznaczają, że
+dla dowolnego $v\in\C^n$ istnieje dokładnie jeden
+kiełek rozwiązania w $a$ o wartości $v$.
+
+\begin{twierdzenie}[Przedłużanie rozwiązań układu liniowego]
+\label{az1:thm:linear-ode-continuation}
+Niech $G,A,f$ będą jak w definicji
+\ref{az1:def:holomorphic-linear-system}, $a\in G$,
+a $h$ niech będzie kiełkiem rozwiązania w $a$.
+Wzdłuż każdej drogi ciągłej $\gamma:[0,1]\to G$
+o początku $\gamma(0)=a$ istnieje dokładnie jedno
+przedłużenie analityczne $h$ i wszystkie jego kiełki
+są kiełkami rozwiązań.
+Kiełek końcowy zależy tylko od klasy homotopii drogi
+względem końców.
+\end{twierdzenie}
+\begin{proof}
+Ślad $K_\gamma=\gamma([0,1])$ jest zwartym podzbiorem $G$.
+Istnieje $r>0$ takie, że
+$\overline{D(c,r)}\subseteq G$ dla wszystkich
+$c\in K_\gamma$. Jeżeli $G=\C$, wybieramy dowolne
+$r>0$. W przeciwnym razie odległość zwartego zbioru
+$K_\gamma$ od domkniętego, rozłącznego z nim zbioru
+$\C\setminus G$ jest dodatnia; wystarczy wybrać $r$
+mniejsze od tej odległości.
+Jednostajna ciągłość $\gamma$ daje podział
+$0=t_0<t_1<\cdots<t_N=1$ taki, że
+\[
+ \gamma([t_j,t_{j+1}])\subseteq D(\gamma(t_j),r/2)
+ \qquad(0\le j<N).
+\]
+Dla $j=0$ lemat \ref{az1:lem:linear-ode-disk}
+daje rozwiązanie $u_0$ na $D(\gamma(t_0),r)$
+z wartością $h(a)$ w $a$; jego kiełek w $a$
+jest równy $h$ dzięki lokalnej jednoznaczności.
+Jeżeli $u_j$ zostało określone, w następnym
+kole $D(\gamma(t_{j+1}),r)$ wybieramy
+rozwiązanie $u_{j+1}$ z wartością
+$u_j(\gamma(t_{j+1}))$ w punkcie $\gamma(t_{j+1})$.
+Lemat zapewnia istnienie dla każdej takiej wartości,
+bez ograniczenia zależnego od jej normy.
+Punkt $\gamma(t_{j+1})$ należy do obu kół
+i lokalna jednoznaczność daje zgodność kiełków
+obu rozwiązań w tym punkcie. Na pewnym kole o środku
+$\gamma(t_{j+1})$, zawartym w przecięciu ich dziedzin,
+obie funkcje są więc równe.
+Rodzina kiełków $[u_j]_{\gamma(t)}$ dla
+$t\in[t_j,t_{j+1}]$ jest wobec tego dobrze określona
+także w punktach podziału. Wewnątrz każdego przedziału
+lokalny reprezentant jest ograniczeniem $u_j$
+do odpowiedniego koła o środku $\gamma(t)$.
+W punkcie podziału wybieramy wspólne koło opisane
+wyżej; z ciągłości $\gamma$ ślad pobliskich parametrów
+pozostaje w tym kole. W ten sposób spełniony jest
+lokalny warunek definicji przedłużenia.
+Jednoznaczność wynika z twierdzenia
+\atlasref{AZ1-32::az1:thm:path-continuation-uniqueness}{o jednoznaczności przedłużenia}
+zastosowanego do współrzędnych.
+Ponieważ przedłużenie istnieje wzdłuż każdej drogi,
+wszystkie drogi pośrednie dowolnej homotopii względem
+końców spełniają hipotezę twierdzenia
+\atlasref{AZ1-32::az1:thm:homotopy-continuation}{o niezmienniczości homotopijnej}.
+Zastosowanie go współrzędnie daje ostatni wniosek.
+\end{proof}
+
+\begin{wniosek}[Globalne rozwiązania na obszarze jednospójnym]
+\label{az1:cor:linear-ode-simply-connected}
+Jeżeli w twierdzeniu \ref{az1:thm:linear-ode-continuation}
+obszar $G$ jest jednospójny, to dla każdego $a\in G$
+i $v\in\C^n$ istnieje dokładnie jedno holomorficzne
+rozwiązanie na całym $G$ z $y(a)=v$.
+Dla układu jednorodnego istnieje dokładnie jedna
+macierz fundamentalna na $G$ z $Y(a)=I_n$.
+\end{wniosek}
+\begin{proof}
+Lokalny kiełek rozwiązania istnieje z twierdzenia
+\ref{az1:thm:holomorphic-ivp}. Można go przedłużać
+wzdłuż każdej drogi w $G$ na mocy twierdzenia
+\ref{az1:thm:linear-ode-continuation}. Stosujemy
+współrzędnie
+\atlasref{AZ1-32::az1:thm:monodromy}{twierdzenie o monodromii}
+i otrzymujemy funkcję holomorficzną na $G$
+o zadanym kiełku w $a$. Różnica $y'-Ay-f$
+jest holomorficzna i znika w otoczeniu $a$;
+zasada identyczności na $G$ daje równanie wszędzie.
+Lokalna jednoznaczność oraz ta sama zasada dowodzą
+jednoznaczności rozwiązania globalnego.
+
+Dla $f=0$ rozwiązujemy układ dla każdej wartości
+początkowej $e_j$, $1\le j\le n$, i zestawiamy
+rozwiązania w macierz $Y$. Zachodzi $Y'=AY$,
+$Y(a)=I_n$. Gdyby dla pewnego $c\in G$ macierz
+$Y(c)$ była osobliwa, istniałby niezerowy
+wektor $v\in\C^n$ z $Y(c)v=0$.
+Funkcja $Yv$ jest rozwiązaniem układu jednorodnego
+o wartości zero w $c$. Z jednoznaczności globalnej
+dla punktu początkowego $c$ wynika $Yv=0$ na $G$,
+a po podstawieniu $a$ dostajemy $v=0$, sprzeczność.
+Macierz $Y$ jest zatem fundamentalna na całym $G$.
+Jednoznaczność wynika z jednoznaczności kolumn.
+\end{proof}
+
+\begin{definicja}[Transport i monodromia układu jednorodnego]
+\label{az1:def:linear-ode-monodromy}
+Niech $A:G\to M_n(\C)$ będzie holomorficzna.
+Dla drogi $\gamma$ od $a$ do $b$ w $G$ definiujemy
+$P_\gamma:\C^n\to\C^n$: wektorowi $v$ przypisujemy
+wartość w $b$ kiełka końcowego przedłużenia
+rozwiązania $y'=Ay$ o wartości $v$ w $a$.
+Dla pętli w $a$ odwzorowania $P_\gamma$
+nazywamy operatorami monodromii.
+W grupie podstawowej $\pi_1(G,a)$ przyjmujemy,
+że iloczyn $[\alpha][\beta]=[\alpha*\beta]$
+oznacza przejście najpierw $\alpha$, następnie $\beta$.
+\end{definicja}
+
+\begin{stwierdzenie}[Własności transportu]
+\label{az1:prop:linear-ode-monodromy}
+W oznaczeniach definicji
+\ref{az1:def:linear-ode-monodromy} każdy $P_\gamma$
+jest odwracalnym odwzorowaniem $\C$-liniowym.
+Dla dróg $\alpha$ od $a$ do $b$ i $\beta$
+od $b$ do $c$ zachodzi
+\[
+ P_{\alpha*\beta}=P_\beta P_\alpha,\qquad
+ P_{\bar\alpha}=P_\alpha^{-1}.
+\]
+Transport jest niezmienniczy względem homotopii
+o ustalonych końcach. W szczególności
+$\rho:\pi_1(G,a)\to\mathrm{GL}_n(\C)$,
+$\rho([\gamma])=P_{\bar\gamma}$,
+po utożsamieniu odwzorowań z ich macierzami
+w bazie standardowej, jest homomorfizmem grup.
+\end{stwierdzenie}
+\begin{proof}
+Suma dwóch rozwiązań i iloczyn rozwiązania przez
+stałą zespoloną są rozwiązaniami jednorodnymi.
+Rodziny kiełków otrzymane przez te operacje
+spełniają warunek lokalnego reprezentanta wzdłuż
+drogi. Ich kiełki początkowe są odpowiednimi
+kombinacjami liniowymi. Z jednoznaczności
+przedłużenia wynika więc $\C$-liniowość $P_\gamma$.
+Reguły odwracania i składania z
+\atlasref{AZ1-32::az1:prop:continuation-operations}{AZ I}
+stosujemy współrzędnie. Transport po drodze stałej
+jest identycznością, a reguła odwracania daje
+$P_{\bar\alpha}P_\alpha=I_n$ i
+$P_\alpha P_{\bar\alpha}=I_n$.
+Niezmienniczość homotopijna jest wnioskiem
+twierdzenia \ref{az1:thm:linear-ode-continuation}.
+Zatem $\rho$ jest dobrze określone, a ponieważ
+odwrócenie drogi $\alpha*\beta$ daje
+$\bar\beta*\bar\alpha$, mamy
+\[
+ \rho([\alpha][\beta])
+ =P_{\bar\alpha}P_{\bar\beta}
+ =\rho([\alpha])\rho([\beta]).
+\]
+To dowodzi własności homomorfizmu.
+\end{proof}
+
+\section{Punkty osobliwe i metoda Frobeniusa}
+\label{az1:sec:ode-frobenius}
+
+\begin{definicja}[Punkt zwyczajny i regularny punkt osobliwy]
+\label{az1:def:ode-regular-singular}
+Niech $R>0$ i niech $P,Q:D(0,R)\setminus\{0\}\to\C$
+będą funkcjami holomorficznymi. Rozważamy równanie
+\[
+ y''(z)+P(z)y'(z)+Q(z)y(z)=0.
+\]
+Punkt $0$ jest zwyczajny, jeżeli obie funkcje
+$P,Q$ przedłużają się holomorficznie na $D(0,R)$.
+Jeżeli nie jest zwyczajny, nazywamy go regularnym
+punktem osobliwym, gdy funkcje $p(z)=zP(z)$ oraz
+$q(z)=z^2Q(z)$ mają holomorficzne przedłużenia
+na $D(0,R)$. W przeciwnym razie nazywamy go
+nieregularnym punktem osobliwym.
+Dla innego punktu $a$ stosujemy tę definicję po
+podstawieniu $z-a$ w miejsce $z$.
+\end{definicja}
+
+W regularnym punkcie osobliwym równanie zapisujemy jako
+\begin{equation}
+ \label{az1:eq:ode-frobenius}
+ z^2 y''+zp(z)y'+q(z)y=0.
+\end{equation}
+Poniższe wyniki stosują się również, gdy $0$ jest
+punktem zwyczajnym i $p=zP$, $q=z^2Q$.
+Niech
+$p(z)=\sum_{k\ge0}p_kz^k$ i
+$q(z)=\sum_{k\ge0}q_kz^k$ będą rozwinięciami
+Taylora tych holomorficznych funkcji w $0$.
+Dla $0<r\le R$ oznaczamy
+\[
+ S_r=\{z\in\C:0<|z|<r,\ -\pi<\arg z<\pi\},
+\]
+gdzie $\arg z$ oznacza argument w $(-\pi,\pi)$
+dla $z$ nienależących do niedodatniej półosi rzeczywistej.
+Na $S_r$ wybieramy logarytm
+$\operatorname{Log}z=\log|z|+i\arg z$.
+Dla $\rho\in\C$ piszemy
+$z^\rho=\exp(\rho\operatorname{Log}z)$ na tej dziedzinie.
+Wówczas $(z^\rho)'=\rho z^{\rho-1}$.
+Wielomian
+\[
+ I(\rho)=\rho(\rho-1)+p_0\rho+q_0
+\]
+nazywamy wielomianem indykcyjnym, a równanie
+$I(\rho)=0$ równaniem indykcyjnym.
+
+\begin{twierdzenie}[Rozwiązanie w postaci szeregu Frobeniusa]
+\label{az1:thm:frobenius-series}
+Niech $p,q:D(0,R)\to\C$ będą holomorficzne,
+$R>0$, i niech $\rho\in\C$ będzie pierwiastkiem
+wielomianu indykcyjnego takim, że
+$I(\rho+k)\ne0$ dla każdej liczby całkowitej $k\ge1$.
+Istnieje dokładnie jedna funkcja holomorficzna
+$\phi:D(0,R)\to\C$ o $\phi(0)=1$ taka, że
+$y(z)=z^\rho\phi(z)$ jest rozwiązaniem
+\eqref{az1:eq:ode-frobenius} na $S_R$.
+Współczynniki $\phi(z)=\sum_{k\ge0}a_kz^k$
+są określone przez
+\[
+ a_0=1,\qquad
+ a_k=-\frac{\sum_{j=1}^k
+     ((\rho+k-j)p_j+q_j)a_{k-j}}{I(\rho+k)}
+ \quad(k\ge1).
+\]
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $y=z^\rho\phi$ z holomorficzną $\phi$,
+to po podstawieniu pochodnych i podzieleniu
+przez $z^\rho$ dostajemy
+\[
+ z^2\phi''+z(2\rho+p(z))\phi'
+   +(\rho(\rho-1)+\rho p(z)+q(z))\phi=0.
+\]
+Lewa strona jest holomorficzna na $D(0,R)$.
+Równanie na $S_R$ jest więc równoważne równaniu
+na całym kole na mocy zasady identyczności.
+Porównanie współczynników potęg $z^k$ daje
+dla $k=0$ równość $I(\rho)a_0=0$, a dla $k\ge1$
+\[
+ I(\rho+k)a_k+
+   \sum_{j=1}^k((\rho+k-j)p_j+q_j)a_{k-j}=0.
+\]
+Istotnie, wyrazy z $j=0$ oraz pochodne $\phi$
+dają łącznie
+$((\rho+k)(\rho+k-1)+p_0(\rho+k)+q_0)a_k$,
+a pozostałe wyrazy są dokładnie powyższą sumą.
+Warunek na $I(\rho+k)$ pozwala wyznaczać współczynniki
+kolejno, począwszy od $a_0=1$.
+
+Pozostaje dowód zbieżności. Ustalmy dowolne
+$0<r<s<R$. Nierówności Cauchy'ego dla $p$ i $q$
+dają stałą $M>0$ taką, że
+$|p_j|,|q_j|\le M s^{-j}$ dla każdego $j\ge0$.
+Ponieważ $I(\rho+k)$ jest wielomianem stopnia dwa
+w $k$ o współczynniku wiodącym jeden, istnieje
+$c>0$ takie, że
+$|I(\rho+k)|\ge c k^2$ dla wszystkich $k\ge1$.
+Wystarczy dla dużych $k$ przyjąć dolne ograniczenie
+$k^2/2$, a dla skończenie wielu pozostałych $k$
+wybrać minimum dodatnich ilorazów
+$|I(\rho+k)|/k^2$ oraz $1/2$.
+Kładziemy $b_k=|a_k|r^k$ i $\theta=r/s\in(0,1)$.
+Z rekurencji i $|\rho+k-j|\le|\rho|+k$
+wynika
+\[
+ b_k\le
+ \frac{M(|\rho|+k+1)}{c k^2}
+ \sum_{j=1}^k \theta^j b_{k-j}.
+\]
+Zatem
+\[
+ b_k\le \frac{M(|\rho|+k+1)}{c k^2}
+        \frac{\theta}{1-\theta}
+        \max_{0\le l<k}b_l .
+\]
+Współczynnik przed maksimum dąży do zera.
+Wybieramy $N\ge1$ tak, by dla $k\ge N$
+był nie większy od jedynki, i niech
+$B=\max_{0\le l<N} b_l$. Indukcja daje $b_k\le B$
+dla każdego $k\ge0$. Dla każdego $0<r'<r$
+mamy więc
+$\sum_{k\ge0}|a_k|(r')^k\le B/(1-r'/r)$.
+Ponieważ $r<s<R$ były dowolne, szereg określa
+funkcję holomorficzną na $D(0,R)$.
+Na każdym mniejszym kole można różniczkować go
+wyraz po wyrazie, także dwa razy, oraz mnożyć
+przez szeregi $p,q$. Rekurencja gwarantuje
+zerowanie wszystkich współczynników równania dla
+$\phi$. Otrzymujemy zatem rzeczywiste rozwiązanie.
+Jednoznaczność wynika z jednoznaczności współczynników
+oraz rozwinięcia Taylora.
+\end{proof}
+
+\begin{wniosek}[Dwa rozwiązania w przypadku nierezonansowym]
+\label{az1:cor:frobenius-nonresonant}
+Jeżeli pierwiastki $\rho_1,\rho_2$ wielomianu
+indykcyjnego spełniają $\rho_1-\rho_2\notin\mathbb Z$,
+to istnieją funkcje holomorficzne
+$\phi_1,\phi_2:D(0,R)\to\C$ o $\phi_1(0)=\phi_2(0)=1$
+takie, że $y_i=z^{\rho_i}\phi_i$ dla $i=1,2$
+tworzą bazę przestrzeni rozwiązań równania
+\eqref{az1:eq:ode-frobenius} na $S_R$ nad $\C$.
+\end{wniosek}
+\begin{proof}
+Dla obu pierwiastków spełniony jest warunek
+twierdzenia \ref{az1:thm:frobenius-series},
+ponieważ $\rho_i+k$ nie jest żadnym pierwiastkiem
+dla $k\ge1$. Dla $z\in S_R$ definiujemy wyznacznik
+\[
+ W(z)=y_1(z)y_2'(z)-y_1'(z)y_2(z).
+\]
+Po podstawieniu otrzymujemy
+\[
+ W(z)=z^{\rho_1+\rho_2-1}
+ \bigl((\rho_2-\rho_1)\phi_1(z)\phi_2(z)
+       +z(\phi_1(z)\phi_2'(z)-\phi_1'(z)\phi_2(z))\bigr).
+\]
+Wyrażenie w nawiasie jest holomorficzne na kole
+i jego wartość w $0$ wynosi $\rho_2-\rho_1\ne0$.
+Wybieramy dodatni rzeczywisty punkt $c<R$
+dostatecznie bliski zeru, aby $W(c)\ne0$.
+Wektory $(y_i(c),y_i'(c))$ są liniowo niezależne.
+Na $S_R$ równanie drugiego rzędu jest równoważne
+układowi jednorodnemu dla wektora $(y,y')$,
+z macierzą
+\[
+ \begin{pmatrix}0&1\\-q(z)/z^2&-p(z)/z\end{pmatrix}.
+\]
+Dla dowolnego rozwiązania jego wartości $(y(c),y'(c))$
+są dokładnie jedną kombinacją liniową obu wektorów.
+Lokalna jednoznaczność układu i zasada identyczności
+na spójnym $S_R$ pokazują, że ta sama kombinacja
+daje rozwiązanie na całej dziedzinie.
+\end{proof}
