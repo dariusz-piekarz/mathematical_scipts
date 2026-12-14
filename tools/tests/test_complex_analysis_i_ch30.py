@@ -115,7 +115,7 @@ LABELS = [
 QUALIFIED = [
   "AZ1-09::az1:def:zero-multiplicity",
   "AZ1-01::az1:def:domain",
-  "AT-23::prop:compact-proper-v11",
+  "TOP-23::prop:compact-proper-v11",
   "AZ1-10::az1:thm:open-mapping",
   "AZ1-09::az1:cor:isolated-zeros",
   "AZ1-09::az1:cor:zero-multiplicity-characterization",
@@ -170,7 +170,7 @@ QUALIFIED = [
   "AZ1-04::az1:thm:mobius-three-points",
   "AZ1-23::az1:thm:regular-domain-dirichlet",
   "AM2-40::ma2:cor:green-identities",
-  "AT-11::thm:alexander-v4"
+  "TOP-11::thm:alexander-v4"
 ]
 
 def parse(path):

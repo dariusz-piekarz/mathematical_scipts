@@ -1969,3 +1969,14 @@ AZ1-30 — Następnie: wykonawczy skan właścicieli i archiwów (tylko wyszukan
 ### 14.12.2026 — AZ1-30, kandydat atomowej aktywacji
 
 [Raport](../../audits/complex_analysis_i/2026-12-14-AZ1-30-activation-01.md): skan 49248960538 PASS, 1048 plików, 9 plików z trafieniami. DG-01 cytuje twierdzenie Brouwera bez dowodu; miejscowy dowód zachowany w AZ1-30. Baza f6e6aa6cbcafe8c3ce62f5ee4571540c11dd3caa, źródło 75d5c75e9732796bea47525bd29c06d49f647a30 identyczne z odebranym szkicem. Master/katalog/manifest 30/30, cztery rejestry uzupełnione bez formalnego awansu, test AZ1-30 i bramka istniejącego workflow rozszerzone. Formalny odbiór techniczny i scalenie otwarte. AZ1-30 — Następnie: odbiór CI/PDF/resolvera, formalizacja i integracja. Bez ponawiania matematyki.
+
+### 14.12.2026 — AZ1-30, naprawa techniczna
+
+# AZ1-30 — naprawa techniczna po pierwszym CI
+
+- PR #51; kandydat a71a7446a1d159823845260ebf574d5c8e84c5b2. Manifest/migracja 49249721939 PASS, shared-listings PASS, wcześniejsze testy rozdziałów 01–29 przeszły. 49249721969 FAIL w teście AZ1-30 przed instalacją TeX; 49249721887 FAIL (6 blokad terminologicznych). Brak nowego PDF. RTPC/FSG odrębna bramka.
+- Przyczyna dwóch braków resolvera: parser nadaje algebraic_topology kod TOP, nie AT. Zmieniono kwalifikowane identyfikatory na TOP-23::prop:compact-proper-v11 i TOP-11::thm:alexander-v4, zachowano cele, wyświetlany skrót, hipotezy i treść. Test regresji oczekuje właściwych identyfikatorów; żadnego aliasu ani osłabienia bramki.
+- Sześć całek bez jawnego zakresu: pięć po S^1 (cztery w nierówności i jedna w współczynniku Fouriera), jedna po G∩C względem miary Lebesgue'a. To jawne zapisy zakresów użytych już w dowodach. Odczyt zmienionych wierszy i ich kontekstu: bez zmiany matematyki, etykiet, liczby odsyłaczy i dowodów. Zachowano R3/S3 oraz wcześniejsze 2+1; bez ponownego audytu. Nowy blob 78bdb001ceee734f17e0a80470ec676bc2afe1f6, stary 75d5c75e9732796bea47525bd29c06d49f647a30. SHA256 6ec9b1cdb31bb7de04536893d29ce13b691f1a5108636add225fbd5c247d88bf, 164206 bajtów.
+- Uzgodniono manifest, inwentaryzację, E/M i test. Formalne E3/DG-01, PDF i wykonawczy resolver pozostają otwarte. Odbiór kolejnego rzeczywistego CI; nie przypisywać PASS na podstawie tego zapisu.
+
+AZ1-30 — Następnie: odbiór poprawionego resolvera i CI/PDF; formalizacja i integracja. Bez ponawiania matematyki.
