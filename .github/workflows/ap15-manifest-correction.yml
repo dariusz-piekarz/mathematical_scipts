@@ -1,0 +1,25 @@
+# Temporary, isolated manifest-only correction; never merge.
+name: AP-15 affected manifests
+on:
+  push:
+    branches:
+      - ap-15-technical-acceptance-2026-12-14
+    paths:
+      - '.github/workflows/ap15-manifest-correction.yml'
+permissions:
+  contents: read
+jobs:
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b560e26f484944140d1136c81ae989fa8ed9c878
+      - run: test "$(git rev-parse HEAD)" = "b560e26f484944140d1136c81ae989fa8ed9c878"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          for book in AP ALG ALG-II; do
+            python3 tools/generate_measure_manifests.py --book "$book" --check || exit 1
+          done
