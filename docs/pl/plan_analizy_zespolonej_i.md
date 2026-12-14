@@ -2529,3 +2529,9 @@ AZ1-33 — Następnie: drugi pełny czysty odczyt tylko twierdzenia az1:thm:frob
 Raport audits/complex_analysis_i/2026-12-14-AZ1-33-stabilization-2-resonance.md, commit ea02d64adef46e2ef88bf1b19adaf44400c3ff82. Blob 7b86f853e9d3e47082502f424063390d88ebaff8 zgodny z pierwszym pełnym odczytem po f1212fb; odrębny drugi pełny czysty odczyt twierdzenia rezonansowego (1 jednostka i 1 dowód), R3/S3 PASS, bez defektów i zmian źródła. Trzy bloby zależności zgodne, zależności lokalne niezmienione. Audyt naprawczy i obie stabilizacje 18/18 jednostek, 14/14 dowodów, 5/5 sekcji. Sceptyczny 0%. Formalny DK-01, E3/DG-01, pełna kwerenda, resolver, CI/PDF i aktywacja otwarte. Bez zmian ITER6 i PR #61. Przydział bez zmian.
 
 AZ1-33 — Następnie: sceptyczny odbiór sekcji 1–2 (cztery jednostki i trzy dowody), potem sekcje 3–5. Bez ponawiania stabilizacji.
+
+### 14.12.2026 — AZ1-33, sceptyczny odbiór sekcji 1–2
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-skeptical-sections-01-02.md, commit fb3ddcb057cd7e2cdfc7744c58ae889c326ffdee. Blob 7b86f853e9d3e47082502f424063390d88ebaff8. Odrębny sceptyczny odczyt 4/4 jednostek, 3/3 dowodów, tekstu ciągłego, R3/S3 PASS, bez defektów i zmian źródła. Kontrola ukrytych założeń (lokalność, wykres w Omega, przypadki zerowych stałych, domknięte produkty i przekroje, jednostajny promień, jednoznaczność), trzy zgodne bloby zależności i pięć celów odsyłaczy. Obie stabilizacje 18/18, 14/14; sceptyczny 4/18 jednostek, 3/14 dowodów, 2/5 sekcji. Formalny DK-01, pełna kwerenda, resolver, CI/PDF i aktywacja otwarte. Bez zmian ITER6 i PR #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: sceptyczny odbiór sekcji 3 (cztery jednostki i trzy dowody), potem sekcje 4–5. Bez ponawiania sekcji 1–2 ani stabilizacji.
