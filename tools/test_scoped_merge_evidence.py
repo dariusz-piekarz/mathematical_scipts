@@ -278,6 +278,34 @@ class ActualScopeTests(unittest.TestCase):
         r=route(c,c,{'application/config/preambles/AP.tex'})
         self.assertEqual(r['books'],['commutative_algebra'])
         self.assertFalse(r['full'])
+    def test_az1_activation_routes_its_own_workflow_and_tests(self):
+        old=self.cat()
+        names=old[1].copy()
+        name='complex_analysis_i'
+        names[name]={'id':name,'language':'pl','entrypoint':f'books/pl/{name}.tex',
+                     'chapters':[f'chapters/pl/{name}/29.tex']}
+        old={'schema_version':1,'books':list(names.values())},names
+        updated={**names, name:{**names[name],
+                 'chapters':names[name]['chapters']+[f'chapters/pl/{name}/30.tex']}}
+        new={'schema_version':1,'books':list(updated.values())},updated
+        paths={'catalog/books.json','catalog/complex_analysis_i_manifest.json',
+               'catalog/audit_registry.json','catalog/global_library_inventory.json',
+               'catalog/global_detail_audit.json','catalog/example_detail_audit.json',
+               'books/pl/complex_analysis_i.tex','chapters/pl/complex_analysis_i/29.tex',
+               'chapters/pl/complex_analysis_i/30.tex','application/config/preambles/AZ1.tex',
+               '.github/workflows/complex-analysis-i-ch01.yml',
+               'tools/tests/test_complex_analysis_i_ch30.py','audits/complex_analysis_i/report.md',
+               'docs/pl/plan_analizy_zespolonej_i.md'}
+        r=route(old,new,paths)
+        self.assertEqual(r['books'],[name])
+        self.assertFalse(r['full'])
+        self.assertTrue(r['reference_required'])
+        self.assertFalse(r['rtpc_required'])
+        for p in ('tools/tests/test_functional_analysis_ch15b.py','latex/pl/shared.tex',
+                  'tools/tests/test_complex_analysis_i_shared.py','chapters/pl/functional_analysis/01.tex'):
+            self.assertTrue(route(old,new,paths|{p})['rtpc_required'],p)
+        self.assertTrue(route(self.cat(),self.cat(),{'tools/tests/test_complex_analysis_i_ch30.py'})['rtpc_required'])
+
     def test_rtpc_preamble_is_not_exempt(self):
         c=self.cat()
         self.assertTrue(route(c,c,{'application/config/preambles/FA.tex'})['rtpc_required'])
