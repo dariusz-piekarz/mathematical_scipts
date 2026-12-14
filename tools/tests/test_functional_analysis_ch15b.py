@@ -458,12 +458,12 @@ class TestChapter15B(unittest.TestCase):
     def test_audit18_common_exception_and_norm_measurability(self):
         source = read_vector_integrals()
         for fragment in (
-            "\\|h(s,t)\\|=\\sup_k|h(s,t)(y_k)|",
+            "\\|h(s,t)\\|=\\sup_{k\\ge1}|h(s,t)(y_k)|",
             "\\|y_{k_j}-y/\\|y\\|\\|<1/j",
             "h(s,t)(x')=x'(f(s,t))",
             "$4\\varepsilon/3$",
             "przedstawiciela klasy",
-            "mierzalnym zbiorze miary zero. Twierdzenie Tonellego",
+            "względem $\\Sigma\\otimes\\mathcal T$, Tonelli dla\nmierzalnego zbioru zerowego obejmującego różnice\ni zupełność miar czynników pozwalają przenieść\nwynik na przekroje pierwotnej funkcji.",
         ):
             self.assertIn(fragment, source)
 
@@ -760,7 +760,7 @@ class TestChapter15B(unittest.TestCase):
         for fragment in (
             "S\\setminus(N_S\\cup N_y)",
             "\\mu(N_S)=\\nu(N_T)=0",
-            "D_C(F_B)(x')=\\int_C x'(F_B(s))",
+            "D_C(F_B)(x')\n &=\\int_C x'(F_B(s))\\,\\mathrm d\\mu(s)\\\\\n &=\\int_C U_B(s)(x')\\,\\mathrm d\\mu(s)\\\\\n &=D_{C\\times B}(f)(x').",
             "\\{s:\\|v_i(s)-v_j(s)\\|\\le 1/k\\}",
             "w_n\\chi_{\\{\\|w_n\\|\\le 2\\|w\\|\\}}",
             "0=\\int_A v\\,\\mathrm d\\mu\\ge\\mu(A)/n",
