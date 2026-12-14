@@ -315,6 +315,13 @@ class AlgebraicTopologyTwentySevenTwentyEightAudit(unittest.TestCase):
         ):
             self.assertIn(snippet, cohom)
 
+    def test_at29_no_literal_newline_artifacts_in_prose(self):
+        source = self.texts["29"]
+        self.assertNotIn(r"na\nprzecięciach", source)
+        self.assertNotIn(r"której\niloczyn", source)
+        self.assertIn("na przecięciach potrójnych", " ".join(source.split()))
+        self.assertIn("której iloczyn kapowy", " ".join(source.split()))
+
     def test_at28_sl2_lefschetz_chain_commutators(self):
         # In an orthonormal primitive chain of length s+1 (s=n-m),
         # L(e_r) = sqrt((r+1)(s-r)) e_(r+1), Lambda=L*.
