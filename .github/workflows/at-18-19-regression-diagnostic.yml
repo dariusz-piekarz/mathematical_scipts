@@ -1,0 +1,24 @@
+name: AT-18/19 targeted regression diagnostic
+on:
+  push:
+    branches:
+      - at-central-regression-18-19-validation-2026-12-14
+    paths:
+      - '.github/workflows/at-18-19-regression-diagnostic.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify unchanged chapter inputs and test blob
+        run: |
+          test "$(git rev-parse HEAD:chapters/pl/algebraic_topology/18-konstrukcja-pontriagina-thoma-i-podstawy-teorii-kobordyzmow.tex)" = 035e1078b7bd795dbb4dbaa97c7795a6d2f7cf0d
+          test "$(git rev-parse HEAD:chapters/pl/algebraic_topology/19-homologia-morse-a-od-punktow-krytycznych-do-homologii-singular.tex)" = 16c7daa329e9b9d2b30f7e5c58a882565fbf319a
+          test "$(git rev-parse HEAD:application/tests/test_topology_chapters_17_18.py)" = 56fbbcccd1eab7f362b0e62fb3672dbbfaaa5658
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run existing targeted test suite without skips
+        run: python -m unittest discover -s application/tests -p test_topology_chapters_17_18.py -v
