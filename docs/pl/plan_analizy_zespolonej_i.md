@@ -1991,3 +1991,7 @@ Przypięty kandydat PR #51: `7b52d77bfa103c6b1cce521dcb77034a74f711a7`, aktywne 
 - Lokalny odbiór CI/PDF udokumentowany; nie nadano formalnych statusów przed produkcyjnym resolverem i rozliczeniem wspólnych bramek. Centralny odbiór ma wykorzystać istniejące dowody na zgodnych wejściach. Nie uruchamiać ponownie kompilacji AZ I wyłącznie z powodu tego dopisku do planu.
 
 AZ1-30 — Następnie: centralny odbiór produkcyjnego resolvera, rozliczenie zakresu niezaliczonej bramki RTPC/FSG, formalizacja E3/DG-01 i scalenie PR #51. Bez ponawiania matematyki ani zaliczonej kompilacji/PDF.
+
+### 14.12.2026 — AZ1-29/30, spójność notacji miar
+
+Raport: audits/complex_analysis_i/2026-12-14-AZ1-29-30-measure-notation.md. Korekta dwóch źródeł, jeden odczyt zmienionych fragmentów, wcześniejsze odbiory matematyczne zachowane. Aktualny CI/PDF/resolver otwarte. AZ1-29/30 — Następnie: odbiór zmienionych wejść i integracja PR #51; bez ponawiania matematyki.
