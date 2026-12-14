@@ -18,6 +18,16 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
         if not canonical.is_dir():
             self.skipTest("canonical repository chapters not available")
         expected = (
+            ("AP-14", "AP-13", "ap:ch:graded-algebras-hilbert"),
+            ("AP-14", "AP-09", "ga:st:local-maximal-generators"),
+            ("AP-14", "AP-06", "tw:lokalizacja-plaska"),
+            ("AP-14", "AP-03", "aa:tw:hilbert-basis"),
+            ("AP-14", "AP-09", "ga:def:local-embedding-dimension"),
+            ("AP-14", "AP-03", "aa:tw:noether-submodules-fg"),
+            ("AP-14", "AP-04", "aa:def:jacobson-radical"),
+            ("AP-14", "AP-04", "aa:tw:nakayama-jacobson-general"),
+            ("AP-14", "AP-06", "ga:thm:family-pid-flat"),
+            ("AP-14", "AP-03", "aa:tw:noether-quotients"),
             ("ALG-17", "AP-14", "ga:def:local-associated-graded"),
             ("ALG-17", "AP-14", "ga:thm:local-graded-surjection"),
             ("ALG-17", "AP-14", "ga:lem:local-graded-localization"),
@@ -87,12 +97,7 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("ALG-17", "ALG-03", "def:local-ring-point"),
             ("ALG-17", "AA-39", "aa:def:krull-dimension"),
             ("ALG-17", "AA-14", "aa:tw:nakayama-minimal-generators"),
-            ("ALG-17", "AP-06", "tw:lokalizacja-plaska"),
             ("ALG-17", "AA-39", "aa:tw:krull-localization-primes"),
-            ("ALG-17", "ALG-16", "ga:sec:proj-hilbert-polynomial"),
-            ("ALG-17", "AA-13", "aa:tw:hilbert-basis"),
-            ("ALG-17", "AA-13", "aa:tw:noether-submodules-fg"),
-            ("ALG-17", "AA-14", "aa:tw:nakayama-jacobson-general"),
             ("ALG-17", "ALG-16", "ga:thm:proj-hilbert-polynomial"),
             ("ALG-17", "AA-12", "aa:tw:radical-intersection-primes"),
             ("ALG-17", "AA-12", "aa:def:ideal-radical"),
@@ -312,6 +317,10 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                             (source, literal),
                         ).fetchall()
                         expected_counts = {
+                            ("AP-14", "AP-13", "ap:ch:graded-algebras-hilbert"): 2,
+                            ("AP-14", "AP-06", "tw:lokalizacja-plaska"): 2,
+                            ("AP-14", "AP-03", "aa:tw:hilbert-basis"): 3,
+                            ("AP-14", "AP-03", "aa:tw:noether-submodules-fg"): 2,
                             ("ALG-17", "AP-14", "ga:thm:local-graded-surjection"): 3,
                             ("ALG-17", "AP-14", "ga:lem:local-graded-localization"): 2,
                             ("ALG-17", "AP-14", "ga:ex:local-node-and-dual-numbers"): 3,
@@ -328,7 +337,7 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                             ('AP-06', 'KAT-24', 'cat:thm:derived-les'): 3,
                             ('AP-06', 'KAT-24', 'cat:thm:tor-balanced'): 3,
                             ('AP-06', 'KAT-24', 'cat:cor:tor-flat'): 3,
-                            ('ALG-18', 'AP-06', 'ga:thm:family-pid-flat'): 4,
+                            ('ALG-18', 'AP-06', 'ga:thm:family-pid-flat'): 3,
                             ('ALG-18', 'AP-06', 'ga:lem:family-flat-complex'): 4,
                             ('ALG-18', 'AP-06', 'ga:thm:family-dual-flat'): 3,
                             ('ALG-18', 'AP-06', 'ga:thm:family-higher-flat'): 3,
@@ -402,6 +411,20 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                                        ("TOP-29", "ALG-09"),
                                        ("TOP-29", "ALG-10")):
                     self.assertGreaterEqual(edges[(source, target)]["reading"], 1)
+                # AP-14: the archived algebraic blocks no longer emit these ALG-17 links.
+                for source, historical_target, label in (
+                    ("ALG-17", "AP-06", "tw:lokalizacja-plaska"),
+                    ("ALG-17", "ALG-16", "ga:sec:proj-hilbert-polynomial"),
+                    ("ALG-17", "AA-13", "aa:tw:hilbert-basis"),
+                    ("ALG-17", "AA-13", "aa:tw:noether-submodules-fg"),
+                    ("ALG-17", "AA-14", "aa:tw:nakayama-jacobson-general"),
+                ):
+                    literal = reading_literal(source, historical_target, label)
+                    self.assertEqual(con.execute(
+                        "SELECT target_label FROM references_tex WHERE source_document=? "
+                        "AND command='atlasref' AND target_label=?",
+                        (source, literal),
+                    ).fetchall(), [])
                 # Preserve the migrated proof dependency, not an obsolete ALG-17 edge.
                 quotient = con.execute(
                     "SELECT entity_id FROM label_occurrences "
