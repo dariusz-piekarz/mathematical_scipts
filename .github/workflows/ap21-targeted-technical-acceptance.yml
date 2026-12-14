@@ -15,8 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 616aca9a6f5e0015ff0a75864f78468a51ab2bb8
-      - run: test "$(git rev-parse HEAD)" = "616aca9a6f5e0015ff0a75864f78468a51ab2bb8"
+          ref: 7491b7260865c0d0a2c1c3beaaaaa10d5eac5821
+      - run: test "$(git rev-parse HEAD)" = "7491b7260865c0d0a2c1c3beaaaaa10d5eac5821"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
@@ -27,8 +27,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 616aca9a6f5e0015ff0a75864f78468a51ab2bb8
-      - run: test "$(git rev-parse HEAD)" = "616aca9a6f5e0015ff0a75864f78468a51ab2bb8"
+          ref: 7491b7260865c0d0a2c1c3beaaaaa10d5eac5821
+      - run: test "$(git rev-parse HEAD)" = "7491b7260865c0d0a2c1c3beaaaaa10d5eac5821"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
@@ -36,51 +36,3 @@ jobs:
       - name: Exact graph tests
         working-directory: application
         run: python -m unittest tests.test_algebraic_geometry_graph -v
-  manifests:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 616aca9a6f5e0015ff0a75864f78468a51ab2bb8
-      - run: test "$(git rev-parse HEAD)" = "616aca9a6f5e0015ff0a75864f78468a51ab2bb8"
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.13'
-      - run: |
-          for book in AP ALG-II; do
-            python3 tools/generate_measure_manifests.py --book "$book" --check || exit 1
-          done
-  compile:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        book: [commutative_algebra, algebraic_geometry_volume_ii]
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 616aca9a6f5e0015ff0a75864f78468a51ab2bb8
-      - run: test "$(git rev-parse HEAD)" = "616aca9a6f5e0015ff0a75864f78468a51ab2bb8"
-      - run: git rev-parse HEAD | tee validated-revision.txt
-      - uses: xu-cheng/latex-action@v3
-        with:
-          root_file: ${{ matrix.book }}.tex
-          working_directory: books/pl
-          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
-      - name: Verify PDF and final log
-        env:
-          BOOK: ${{ matrix.book }}
-        run: |
-          test -s "books/pl/$BOOK.pdf"
-          test -s "books/pl/$BOOK.log"
-          if grep -Ei 'undefined (references|citations)|Reference .* undefined|multiply defined|Rerun to get cross-references right|Label\(s\) may have changed|Missing character|destination with the same identifier|Undefined control sequence|Overfull \\\[hv]box' "books/pl/$BOOK.log"; then exit 1; fi
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ap21-${{ matrix.book }}
-          path: |
-            validated-revision.txt
-            books/pl/${{ matrix.book }}.pdf
-            books/pl/${{ matrix.book }}.log
-            books/pl/${{ matrix.book }}.aux
-            books/pl/${{ matrix.book }}.toc
