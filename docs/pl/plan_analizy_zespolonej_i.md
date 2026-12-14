@@ -2759,3 +2759,20 @@ Przydział bez zmian. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DK-01 8ef
 Tekst ciągły PASS: równoważność układu 2×2 i równania skalarnego, dowolne dane początkowe, odróżnienie istnienia globalnego na jednospójnym obszarze od lokalnego na dowolnym obszarze. Trzy dowody czyste, bez nowych defektów. Zgodne bloby AZ1-02 8d1392addfd1cf0d1d09bc99e1d18166f2df25e0, AZ1-04 059e3ade09bfe6f1c89a98e166491d271a61fd65, AZ1-07 0d5943891f4f73a96bde6b81d0f84c0c32684ed4, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-15 3069de24d94968db4b7f016c192c1badbea7f516, AZ1-33 6ae05d109a1cc8a1c19b9f329b676438d25e307e. Potwierdzono 12 różnych kwalifikowanych celów sekcji 3. Bez powtarzania dowodów zależności. Statyka całego szkicu: 19/19 unikatowych etykiet, 18/18 lokalnych odsyłaczy, stos środowisk zgodny. Druga stabilizacja 8/12 jednostek, 6/10 dowodów, 3/5 sekcji. Bez CLI pilotażu, formalnych statusów ani CI/PDF. Kwestia RRZ odłożona; bez zmian ITER6.
 
 AZ1-34 — Następnie: druga stabilizacja sekcji 4–5 — oszacowanie w zerze, Kraus, nierówność porównawcza i Nehari wraz z optymalnością (cztery jednostki, cztery dowody i tekst ciągły). Bez ponawiania audytu naprawczego, pierwszej stabilizacji i drugiej stabilizacji sekcji 1–3.
+
+### 14.12.2026 — AZ1-34, druga stabilizacja sekcji 4–5 i domknięcie drugiej stabilizacji
+
+Przydział bez zmian. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DK-01 8efe8e6c92bec3ce23a40b6ed805ed5e6589402e. Blob cf49f5dc85e2c57794fe3daa2fdaabafcd416c0b, w. 545–1037. Odrębny drugi odczyt stabilizacyjny, bez zmiany źródła.
+
+| Etykieta | R3 | S3 | Druga stabilizacja |
+|---|---|---|---|
+| az1:lem:schwarzian-origin-bound | PASS | PASS | Właściwe dziedziny zewnętrzna i dysk, brak zera f(1/w) z normalizacji i injektywności; teza AZ1-31 dostarcza dokładnie b₁=a₂²−a₃. Nieujemność sumy ogranicza moduł b₁. Współczynniki pochodnych 2 i 6 dają S_f(0)=6(a₃−a₂²). |
+| az1:thm:schwarzian-kraus | PASS | PASS | Dla dowolnego a∈D mianownik i c_a niezerowe; normalizacja także dla f spoza S; T_a i ψ_a są Möbiusami bez biegunów w rozpatrywanych dziedzinach. Czynnik |ψ_a'(0)|² jest (1−|a|²)². Koebe daje −6 w zerze, co wystarcza do optymalności. |
+| az1:lem:schwarzian-comparison | PASS | PASS | v dodatnia na całym [a,b] ⊂ (−1,1); dzielenie u/v zachowuje C¹ i zerowe końce. Tożsamość z pochodną vv'|h|² ma poprawny znak; zerowa całka nieujemnej ciągłej funkcji wymusza h'=0, stąd h=0. Uwzględniono u=0 i jednostronne pochodne. |
+| az1:thm:schwarzian-nehari | PASS | PASS | r>0 i r<1, ψ(0)=a, ψ(r)=b; normowana nierówność przenosi się dokładnie dzięki tożsamości automorfizmu. Reprezentacja na dysku daje Y niezerowe, z zerami na końcach. Ograniczenie u niezerowe z identyczności; całkowanie przez części i część rzeczywista dla zespolonego q prowadzą do sprzeczności ze ścisłym lematem, także dla hipotezy ≤2. W optymalności C>2 pozwala wybrać ε>0; L'=2/(1−z²), S_L=2/(1−z²)², S_exp(iε·)=ε²/2. Oszacowanie przez |1−z²|≥1−|z|², brak zer pochodnej i dwa różne argumenty o tej samej wartości potwierdzone. |
+
+Tekst ciągły PASS; poprawne rozróżnienie konieczności i wystarczalności, bez twierdzenia o równoważności. Cztery dowody czyste. Zgodne bloby AZ1-04 059e3ade09bfe6f1c89a98e166491d271a61fd65, AZ1-07 0d5943891f4f73a96bde6b81d0f84c0c32684ed4, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-25 8e0d4ffef53e6a087cfc66c2c046a9a17f108344, AZ1-31 7e18f1072411a0dc6f388256608df14bf45da2a6; odczytano tezy wszystkich 11 różnych kwalifikowanych celów sekcji 4–5 bez ponawiania dowodów. Statyka odczytowa: 19/19 unikatowych etykiet, wszystkie 16 wystąpień ref mają lokalny cel, stos środowisk zgodny. Bez wykonawczego CLI pilotażu i CI/PDF.
+
+Druga stabilizacja zakończona: 12/12 jednostek, 10/10 dowodów, 5/5 sekcji wraz z tekstem ciągłym. Bez nowych defektów i zmian źródła; formalne DK-01/E3/DG-01 oraz pełna kwerenda, resolver i CI/PDF nadal otwarte. Bez zmian ITER6.
+
+AZ1-34 — Następnie: odrębny sceptyczny odbiór całego rozdziału (12 jednostek, 10 dowodów, 5 sekcji), bez ponawiania audytu naprawczego i obu stabilizacji.
