@@ -458,7 +458,8 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
     def test_morse_rationalization_is_explicit_and_nonredundant(self):
         chapter = self.text["19"]
         self.assertIn(r"Niech $C_k=CM_k(f,g)\otimes_{\Z}\Q$ dla $k\in\Z$", chapter)
-        self.assertIn(r"$d_k=\partial_k\otimes\operatorname{id}_{\Q}$", chapter)
+        self.assertIn(r"$d_k=\partial_k\otimes\operatorname{id}_{\Q}:" "\n"
+                      r"C_k\to C_{k-1}$", chapter)
         self.assertIn("Dowodzi to dokładności, a w szczególności płaskości\n"
                       r"$\Q$ jako $\Z$-modułu.", chapter)
         self.assertIn(r"HM_k(f,g)\otimes_{\Z}\Q", chapter)
