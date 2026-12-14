@@ -1,0 +1,52 @@
+name: AP-16 temporary preview regression
+on:
+  push:
+    branches: [ap-16-importer-scan-2026-12-14]
+    paths: [.github/workflows/ap16-preview-regression.yml]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d020a84315cf4c8aaee2566ecc74a38b6b424748
+          persist-credentials: false
+      - name: Materialize temporary preview only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "d020a84315cf4c8aaee2566ecc74a38b6b424748"
+          python - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          preview = Path("audits/commutative_algebra/ap16-migration-preview")
+          donor = Path("chapters/pl/algebraic_geometry/17-geometria-lokalna-regularnosc-normalnosc-cohen-macaulay-gorenstein.tex")
+          archive = Path("archive/pl/algebraic_geometry/pre-ap-16") / donor.name
+          archive.parent.mkdir(parents=True, exist_ok=True)
+          shutil.copyfile(donor, archive)
+          shutil.copyfile(preview / "ALG-17.tex.txt", donor)
+          shutil.copyfile(preview / "AP-09.tex.txt", "chapters/pl/commutative_algebra/09-wymiar-krulla-wysokosc-idealow-i-wymiar-lokalny.tex")
+          draft = Path("drafts/pl/commutative_algebra/16-wielomian-hilberta-samuela-i-twierdzenie-o-wysokosci.tex")
+          target = Path("chapters/pl/commutative_algebra") / draft.name
+          shutil.copyfile(draft, target)
+          shutil.copyfile(preview / "test_ap_migration.py.txt", "application/tests/test_ap_migration.py")
+          p = Path("catalog/books.json")
+          catalog = json.loads(p.read_text())
+          ap = next(b for b in catalog["books"] if b["id"] == "commutative_algebra")
+          assert len(ap["chapters"]) == 15
+          ap["chapters"].append(str(target))
+          p.write_text(json.dumps(catalog, ensure_ascii=False))
+          p = Path("application/config/ALIASY_PO_SCALENIACH.json")
+          config = json.loads(p.read_text())
+          proposal = json.loads(Path("audits/commutative_algebra/2026-12-14-AP-16-alias-proposal-07.json").read_text())
+          rows = proposal["qualified_label_aliases"]
+          keys = {(r["old_document"], r["old_label"]) for r in config["qualified_label_aliases"]}
+          assert all((r["old_document"], r["old_label"]) not in keys for r in rows)
+          config["qualified_label_aliases"].extend(rows)
+          p.write_text(json.dumps(config, ensure_ascii=False))
+          print("PREVIEW ONLY: temporary worktree; no repository activation")
+          PY
+      - name: Targeted migration regression
+        run: python -m unittest discover -s application/tests -p test_ap_migration.py -v
