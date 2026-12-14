@@ -1,0 +1,38 @@
+name: AZ1-32 owner and archive scan (isolated)
+on:
+  push:
+    branches: [az1-32-owner-scan-2026-12-14]
+    paths: ['.github/workflows/az1-32-owner-scan.yml']
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 49928f42a57c044a6ac70e66bbf503c0a92154c9
+          persist-credentials: false
+      - name: Scan tracked sources and archives
+        run: |
+          python3 - <<'PY'
+          import subprocess, re, unicodedata, pathlib, collections
+          paths = subprocess.check_output(['git','ls-files','-z']).decode().split('\0')
+          roots = ('chapters/','archive/','drafts/','sources/','books/')
+          files = [p for p in paths if p.startswith(roots) and p.lower().endswith(('.tex','.md','.txt','.bib'))]
+          pattern = re.compile(r'przedluz.{0,30}analit|analityczn.{0,25}przedluz|analytic.{0,20}continuation|element.{0,15}analitycz|analytic.element|kielk|germ|z dzbl|zdzbl|stalk|monodrom|natural.{0,10}(granic|boundar)|granic.{0,10}natural|hadamard.{0,45}(luk|gap|lacun)|(?:luk|gap|lacun).{0,45}hadamard|szereg.{0,20}(luk|lacun)|lacunary|punkt.{0,20}osobliw.{0,40}(okreg|brzeg|zbiezn)|singular.{0,30}(circle|boundary)|continuation.{0,20}(path|homotop)|przedluz.{0,30}(drog|homotop)', re.I)
+          counts = collections.Counter()
+          hits = collections.Counter()
+          for p in files:
+              counts[p.split('/')[0]] += 1
+              raw=pathlib.Path(p).read_text(encoding='utf-8',errors='strict')
+              for i,line in enumerate(raw.splitlines(),1):
+                  norm=''.join(c for c in unicodedata.normalize('NFKD',line.lower().replace('ł','l')) if not unicodedata.combining(c))
+                  if pattern.search(norm):
+                      hits[p] += 1
+                      print(f'HIT {p}:{i}: {line[:400]}')
+          print('SCANNED',dict(counts),'TOTAL',len(files),'MATCHED_FILES',len(hits))
+          for p,n in hits.items(): print('SUMMARY',p,n)
+          assert files and counts['chapters'] and counts['archive']
+          PY
