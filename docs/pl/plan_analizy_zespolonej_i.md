@@ -2272,3 +2272,327 @@ AZ1-31 — Następnie: odbiór poprawionego CI/PDF i formalizacja. Bez ponawiani
 Kandydat aa51fc284cc5c0aa471f46ce16ee8113e13cb153, blob 7e18f1072411a0dc6f388256608df14bf45da2a6: 49297243185 PASS (AZ1-01–31, shared-listings, stabilne AUX/TOC); manifest 49297242993 PASS; 49297243057 PASS: 60 testów, 1 książka, 0 blokad terminologicznych; kontrola zakresowego drzewa PR. 452 strony, artefakt 16756610900; porównanie z 16755970465: 445/452 renderów identycznych przy skali 0,65, 7 zmienionych stron 446–452, wizualnie sprawdzono rozdział 31 (436–452), w powiększeniu poprawioną stronę 446. Log bez Overfull/Underfull, brak nieokreślonych lub wielokrotnych odsyłaczy. E3 (pusty uzasadniony zakres przykładów) i DG-01 formalnie odebrane w rejestrach, zachowano 2+1 i R3/S3. Raport: audits/complex_analysis_i/2026-12-14-AZ1-31-final-scope.md. Integracja PR #59 otwarta do potwierdzenia aktualnej bramki, bez powtarzania odebranego materiału.
 
 AZ1-31 — Następnie: centralne scalenie PR #59, bez ponawiania matematyki.
+
+
+### 14.12.2026 — AZ1-32, rozpoczęcie szkicu
+
+AZ1-31 scalony w PR #59 (be131f1bcd092e4feb7d826d4e2f21391459f8b5); E3/DG-01/CI/PDF zachowane. Przydział: czat AZ I, wyłącznie drafts/pl/complex_analysis_i/32-przedluzanie-analityczne.tex i plan lokalny; gałąź az1-32-draft-2026-12-14. Zakres zatwierdzony w tabeli: elementy analityczne, monodromia, granice naturalne, twierdzenie Hadamarda o lukach. Powierzchnie Riemanna i ogólna teoria nakryć pozostają odpowiednio w AZ II i AT/DG, ogólna konstrukcja źdźbła w ALG-04/CAT-29. Nie dodano nowych przykładów.
+
+Przypięta kwerenda be131f1: pełne drzewo 9153 wpisy bez truncation, brak istniejącej gałęzi AZ1-32, szkicu i aktywnego rozdziału. Odczytano AGENTS i wskazane standardy, plan globalny, inwentaryzację i trzy rejestry audytowe. Skan leksykalny 11/11 plików TeX w archive/pl oraz archiwum funkcji elementarnych: brak właściwych wyników AZ1-32, znaleziono ogólną konstrukcję kiełków ALG-04. Odczytano aktywne AZ1-07/09/13/27/29, AT-04, DG-07, AM2-11, CAT-29 i ALG-04. Nie ukończono pełnego skanu semantycznego wszystkich aktywnych źródeł; wymagany przed aktywacją. ALG-04 def:stalk istnieje na blobie 5cdf0480e2d47e7ce0b15d62f3a41a6bdc76e8e5; DG-01 w toku na starszym blobie, CAT-29 pending. Nie przypisano im formalnego PASS. AZ1-09 blob a4d65eb2a4b36b2d7c34be313b291b8da818c559, zgodny z rejestrem DG-01; potwierdzono etykiety taylor-disk, identity-by-derivatives i identity-principle wraz z hipotezami. Zmiana bazy be131f1 → c382ea24fbf55f410f3ee66d1b6b30cf6d81f48d dotyczy wyłącznie RTPC-27 i jego raportu, bez wpływu na zakres.
+
+Zapisano szkic sekcji 1 (element, kiełek, współczynniki Taylora, zgodność na przecięciu) i początek sekcji 2 (definicja przedłużenia i jednoznaczność wzdłuż ustalonej drogi): 6 jednostek, 3 dowody, 9 unikatowych etykiet; poprawny stos środowisk w statyce. Blob a75541d3e5978a870fd7503a09ddefb454e5a7ac. To nowy szkic, nie audyt ani stabilizacja. R3/S3 i 2+1 otwarte, bez CI/PDF, bez aktywacji i zmian formalnych rejestrów. Zależność od ALG-04 wymaga rozliczenia przed odbiorem; nie ponawiano ogólnego dowodu źdźbła.
+
+AZ1-32 — Następnie: skończony opis przedłużenia, odwracanie i składanie dróg, potem niezmienniczość homotopijna i twierdzenie o monodromii. Dalej granice naturalne i twierdzenie Hadamarda o lukach.
+
+
+### 14.12.2026 — AZ1-32, szkic sekcji 2–3
+
+Przydział bez zmian, baza robocza 347efcc7c8700d9a99ea3e84cba20b3594c48da2, źródło a75541d3e5978a870fd7503a09ddefb454e5a7ac → 9de7569601334a2bb1748fad3a221b45ad3bf53e. AGENTS, standardy, plan globalny, inwentaryzacja i trzy rejestry odczytane, bloby niezmienione. Dopisano skończony opis przedłużenia (podział z pokrycia zwartego przedziału i sklejenie lokalnych reprezentantów), odwracanie i składanie, trwałość względem jednostajnie małej zmiany drogi przy ustalonych końcach, niezmienniczość homotopijną oraz twierdzenie o monodromii z konstrukcją funkcji na całym obszarze. 5 nowych jednostek i 5 dowodów, łącznie 11 jednostek i 8 dowodów. Zachowano wszystkie wcześniejsze etykiety, bez zmian matematyki sekcji 1. Rozliczono istniejącą definicję drogi i grupoid podstawowy TOP-04::def:droga-petla oraz TOP-04::thm:grupa-podstawowa (blob 2f9c415001ae94d1a5b61d542f3aa7733f178f40), nie powielano dowodów AT; AZ1-07 blob 0d5943891f4f73a96bde6b81d0f84c0c32684ed4 potwierdza konwencję jednospójności. Statyka: 15/15 unikatowych etykiet, 10/10 lokalnych ref z celem, 10 kwalifikowanych odsyłaczy (6 różnych), poprawny stos środowisk. Nowy szkic, nie audyt ani stabilizacja; R3/S3, pełna kwerenda właścicieli, CI/PDF i rejestry formalne otwarte. Nie dodano przykładów.
+
+AZ1-32 — Następnie: granice naturalne, związek z promieniem zbieżności oraz pełny dowód twierdzenia Hadamarda o lukach.
+
+
+### 14.12.2026 — AZ1-32, ukończenie szkicu sekcji 4–5
+
+Przydział bez zmian, baza robocza 968d61fd523511aa84960d232669d705ac99602a, źródło 9de7569601334a2bb1748fad3a221b45ad3bf53e → f1547a64ff92b310ea882dc4323821cf3149d9db. AGENTS, wskazane standardy, plan globalny, inwentaryzacja i trzy rejestry odczytane, bloby niezmienione. Dopisano definicję przedłużenia przez punkt brzegu koła, punktu osobliwego i granicy naturalnej; twierdzenie o istnieniu punktu osobliwego na skończonym dodatnim okręgu zbieżności (sklejenie przedłużeń przez wszystkie punkty, zgodność na przecięciach kół, zwartość i sprzeczność z promieniem Taylora); twierdzenie Hadamarda o lukach z pełnym dowodem przez podstawienie w^p(1+w)/2, rozłączne bloki wykładników i oszacowania Cauchy'ego. Rozliczono AM2-11 (blob f56c1a4531d06da2d374a634544f40f5dc2fb273) i AZ1-09 (blob a4d65eb2a4b36b2d7c34be313b291b8da818c559); bez ponawiania twierdzeń o szeregach potęgowych. 3 nowe jednostki, 2 dowody; łącznie 14 jednostek formalnych, 10 dowodów, 5 sekcji. Statyka: 20/20 unikatowych etykiet, 11/11 lokalnych ref z celem, 18 kwalifikowanych odsyłaczy (11 różnych), poprawny stos środowisk. Pełny szkic zatwierdzonego zakresu, bez przykładów. R3/S3, audyt naprawczy, stabilizacja 2+1, pełna kwerenda właścicieli i technika nadal otwarte. Nie aktywowano rozdziału ani nie zmieniono formalnych rejestrów.
+
+AZ1-32 — Następnie: audyt naprawczy R3/S3 sekcji 1–2 (8 jednostek, 5 dowodów), potem sekcji 3–5; bez dodawania opcjonalnego materiału.
+
+### 14.12.2026 — AZ1-32, audyt naprawczy R3/S3 sekcji 1–5
+
+Przydział bez zmian. Źródło drafts/pl/complex_analysis_i/32-przedluzanie-analityczne.tex, blob przed f1547a64ff92b310ea882dc4323821cf3149d9db, po 8d77351c03e367c50518428ba8d24087884fbbe3, commit źródła acc111e8c7b257c46b7447923d645edfb95bcad0. Odczyt wszystkich pięciu sekcji, 14 jednostek formalnych, 10 dowodów i tekst ciągły. 17 lokalnych zastąpień, bez nowych jednostek i przykładów.
+
+R3/S3 osobno (ocena naprawcza, nie czysty odczyt po zmianie; N = naprawiono, do potwierdzenia w stabilizacji, PASS = bez wykrytego defektu danego kryterium):
+
+| Jednostka (az1:) | R3 | S3 | Uzasadnienie / naprawa |
+|---|---|---|---|
+| def:analytic-element | PASS | N | jawny skończony dodatni promień |
+| def:holomorphic-germ | N | N | określenie zbioru klas o ustalonym środku i G, jawna zwrotność i symetria relacji, przechodniość przez minimum |
+| prop:germ-taylor | PASS | N | konwencja rzędu 0, bezpośredni właściwy wynik o istnieniu pochodnych; zasada identyczności dla wspólnego koła |
+| prop:analytic-element-overlap | PASS | PASS | niepuste wypukłe przecięcie, identyczność, sklejenie, jednoznaczność |
+| def:continuation-along-path | PASS | N | definicja drogi i odsyłacz przed użyciem; lokalna reprezentacja na kole ze środkiem w punkcie drogi |
+| thm:path-continuation-uniqueness | PASS | PASS | zbiór zgodności otwarto-domknięty, wspólne koło i spójność przedziału |
+| thm:finite-continuation | PASS | PASS | skończone podpokrycie, ścisły krok siatki, zgodność w węzłach i końcach |
+| prop:continuation-operations | PASS | N | typ G i drogi złożonej w tekście ciągłym, typy końcowych kiełków, zgodność dwóch reprezentantów w węźle |
+| lem:continuation-path-stability | PASS | N | typ końcowego kiełka; dodatni margines z maksimum na zwartym podprzedziale |
+| thm:homotopy-continuation | PASS | N | jawny zakres supremum; ciągłość jednostajna i lokalna stałość |
+| thm:monodromy | PASS | PASS | homotopia względem końców, istnienie wszystkich przedłużeń, lokalna zgodność F z reprezentantem, jednoznaczność |
+| def:boundary-continuation | PASS | N | jawny cel odsyłacza do osobliwości izolowanej; niepuste przecięcie i jednoznaczność kiełka |
+| thm:singularity-on-convergence-circle | PASS | PASS | przecięcie kół z wnętrzem koła przez odcinek, sklejenie i zwartość, sprzeczność z promieniem Taylora |
+| thm:hadamard-gap | PASS | N | jawny wybór promienia i przedłużenia; odsyłacz i hipotezy wzoru Cauchy'ego; rozłączne zbiory całkowitych wykładników, oszacowanie współczynnika przez maksimum dwumianowe |
+
+Wspólny kontekst obszaru doprecyzowano na początku (AZ1-01). Zweryfikowano cele na pobranych blobach: AZ1-01 99a844b81bb8d224104e155350ca3988dcb67e85, AZ1-08 364977f823fb630b0b4527625b960e003c1d8ba8, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-14 83e42709cd35b5bf7ae58f3d12383da12ad61dbe, ALG-04 5cdf0480e2d47e7ce0b15d62f3a41a6bdc76e8e5, TOP-04 2f9c415001ae94d1a5b61d542f3aa7733f178f40 (plik algebraic_topology/04), AM2-11 f56c1a4531d06da2d374a634544f40f5dc2fb273. 14 różnych kwalifikowanych celów istnieje w odczytanych źródłach; nie uruchomiono produkcyjnego resolvera. Statyka na nowym tekście przed zapisem: 20/20 etykiet unikatowych i identycznych ze starymi, 11/11 lokalnych ref z celem, 22 wystąpienia atlasref, poprawny stos środowisk, 14 jednostek i 10 dowodów. Po zapisie ponownie odczytano blob. AGENTS odczytany na gałęzi roboczej, wskazane dokumenty standardów sprawdzone w kluczowych fragmentach, plan globalny/lokalny i inwentaryzacja w zakresie AZ I, trzy rejestry audytowe sprawdzone pod kątem wpisu szkicu (brak). Wykorzystano poprzednią kwerendę archiwalną; pełna kwerenda semantyczna właścicieli nadal otwarta. Bez uruchomienia repozytoryjnych testów, CI/PDF i bez formalizacji.
+
+Audyt naprawczy 14/14 jednostek, 10/10 dowodów, 5/5 sekcji (100%). Pierwsza i druga stabilizacja oraz sceptyczny odbiór 0/14; nowy materiał wymaga 2+1. Formalne DK-01/E3/DG-01 pozostają otwarte. Nie zmieniano AZ1-31, aktywnego katalogu ani rejestrów formalnych.
+
+AZ1-32 — Następnie: pierwsza stabilizacja sekcji 1–2 (8 jednostek, 5 dowodów), potem sekcji 3–5 (6 jednostek, 5 dowodów).
+
+### 14.12.2026 — AZ1-32, pierwsza stabilizacja sekcji 1–5
+
+Przydział bez zmian. Odrębny od audytu naprawczego odczyt całości źródła (14 jednostek, 10 dowodów, tekst ciągły), początkowo blob 8d77351c03e367c50518428ba8d24087884fbbe3. Dwa lokalne defekty S3: w twierdzeniu o monodromii niedostatecznie bezpośrednie określenie jednospójności, w komentarzu do definicji przedłużenia przez brzeg niejawna przestrzeń porównywanych kiełków. Naprawiono oba i zgodność gramatyczną w dowodzie monodromii. Commit b2e6584ac320b7ba59b9c8294a1d08aed80967f4, nowy blob 83c9c48bf2b3eafc7c756cdfae04bb284e3734e1. Porównanie całych sekcji potwierdza tekstową identyczność wstępu i sekcji 1, 2, 5; w sekcjach 3–4 zmieniono jedynie wskazane dwa zakresy. Po zapisie odrębny czysty odczyt zmienionego twierdzenia z dowodem i definicji z komentarzem, bez ponownego odczytu niezmienionych jednostek. Pierwszą stabilizację tych dwóch jednostek zaliczono na nowym blobie, nie na odczycie z poprawkami.
+
+| Jednostka (az1:) | R3 | S3 | Dowód / sprawdzony warunek |
+|---|---|---|---|
+| def:analytic-element | PASS | PASS | typ pary, promień skończony dodatni, zawieranie w G |
+| def:holomorphic-germ | PASS | PASS | ustalony środek, równoważność przez minimum promieni, niezależność ograniczenia |
+| prop:germ-taylor | PASS | PASS | trzy implikacje, pochodna rzędu 0, wspólne koło i identyczność |
+| prop:analytic-element-overlap | PASS | PASS | wypukłe niepuste przecięcie, sklejenie, jednoznaczność |
+| def:continuation-along-path | PASS | PASS | typy kiełków, względne otoczenia także na końcach |
+| thm:path-continuation-uniqueness | PASS | PASS | wspólne koło, lokalna stałość zgodności, spójność odcinka |
+| thm:finite-continuation | PASS | PASS | skończone podpokrycie, ścisły krok, zgodność w węzłach, przypadek m=1 |
+| prop:continuation-operations | PASS | PASS | odwrócenie parametru, sklejanie w połowie, odwrotne ograniczenie |
+| lem:continuation-path-stability | PASS | PASS | maksimum na podprzedziale, dodatnie minimum marginesów, wspólne końce |
+| thm:homotopy-continuation | PASS | PASS | ustalone końce, jednostajna ciągłość H, istnienie dla wszystkich parametrów |
+| thm:monodromy | PASS | PASS | po lokalnej korekcie: spójność drogowa i trywialna grupa w a, grupoid, niezależność drogi, lokalna reprezentacja F, jednoznaczność |
+| def:boundary-continuation | PASS | PASS | po lokalnej korekcie: niepuste otwarte przecięcie i wspólna przestrzeń O_{C,b}, rozróżnienie osobliwości izolowanej |
+| thm:singularity-on-convergence-circle | PASS | PASS | ścisła wypukłość koła, zgodność wszystkich rozszerzeń, zwartość i sprzeczność z promieniem Taylora |
+| thm:hadamard-gap | PASS | PASS | skalowanie do R=1, p dobrane do q, obraz koła przez wielomian, normalna zbieżność, rozłączne bloki, maksimum współczynników dwumianowych i oszacowanie Cauchy'ego |
+
+Sprawdzono ponownie 7 blobów bezpośrednich zależności: AZ1-01 99a844b81bb8d224104e155350ca3988dcb67e85, AZ1-08 364977f823fb630b0b4527625b960e003c1d8ba8, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-14 83e42709cd35b5bf7ae58f3d12383da12ad61dbe, ALG-04 5cdf0480e2d47e7ce0b15d62f3a41a6bdc76e8e5, TOP-04 2f9c415001ae94d1a5b61d542f3aa7733f178f40, AM2-11 f56c1a4531d06da2d374a634544f40f5dc2fb273; wszystkie zgodne z audytem naprawczym. 14/14 różnych celów odczytano, w tym opis grupoidu po def:droga-petla i jednospójności w TOP-04. Statyka nowego źródła: 20/20 unikatowych etykiet, 11/11 lokalnych ref z celem, zgodny stos środowisk; bez zmiany odsyłaczy kwalifikowanych. AGENTS i wskazane dokumenty pobrano, kluczowe fragmenty standardów, plan lokalny i stan wpisów rejestrów sprawdzone, bloby standardów i rejestrów niezmienione. Bez wykonawczego resolvera, CI/PDF i pełnego skanu właścicieli; rejestry formalne niezmienione. Brak nowych jednostek i przykładów.
+
+Pierwsza stabilizacja 14/14 jednostek, 10/10 dowodów, 5/5 sekcji (100%), w tym R3 i S3 po 14/14; druga stabilizacja i sceptyczny odbiór 0/14. Formalne DK-01/E3/DG-01 nadal otwarte.
+
+AZ1-32 — Następnie: druga stabilizacja sekcji 1–2 (8 jednostek, 5 dowodów), potem sekcji 3–5 (6 jednostek, 5 dowodów), na aktualnym blobie.
+
+### 14.12.2026 — AZ1-32, druga stabilizacja sekcji 1–5
+
+Przydział bez zmian. Odrębny drugi czysty odczyt całości źródła drafts/pl/complex_analysis_i/32-przedluzanie-analityczne.tex, blob 83c9c48bf2b3eafc7c756cdfae04bb284e3734e1, commit źródła b2e6584ac320b7ba59b9c8294a1d08aed80967f4, zgodny z pierwszą stabilizacją zapisaną w a45a86f16ded072dff4664e0ef8c8e8ff70c0437. Bez korekt źródła i nowych jednostek. Zakres: wiersze 1–140, 141–395, 396–589, 590–722 i 723–koniec, również tekst ciągły i komentarze po definicjach.
+
+| Jednostka (az1:) | R3 | S3 | Kontrola w drugim odczycie |
+|---|---|---|---|
+| def:analytic-element | PASS | PASS | parametry a,r,G i zbiór funkcji; koło niepuste, środek wyznaczony jednoznacznie |
+| def:holomorphic-germ | PASS | PASS | koła o wspólnym środku, relacja przechodnia przez minimum świadków, ograniczenia niezależne od wyboru promienia |
+| prop:germ-taylor | PASS | PASS | rząd 0, pochodne ograniczeń, identyczność na wspólnym obszarze; implikacja odwrotna przez promień minimum |
+| prop:analytic-element-overlap | PASS | PASS | dowolne środki, lecz niepuste wypukłe przecięcie; punkt skupienia i zgodność ograniczeń F |
+| def:continuation-along-path | PASS | PASS | rodzina w odpowiednich włóknach, lokalny wspólny reprezentant, względne otoczenia końców |
+| thm:path-continuation-uniqueness | PASS | PASS | wybór W i L, zgodność w dowolnym punkcie L implikuje zgodność na W, otwartość obu części przedziału |
+| thm:finite-continuation | PASS | PASS | skończone podpokrycie, ścisły krok 1/m, wybór i dla każdego j, zgodność w węzłach; dla m=1 warunek sąsiedztwa pusty, otoczenia końcowe jednostronne |
+| prop:continuation-operations | PASS | PASS | odwrócenie i oba przeskalowania, zgodność w połowie, typy końcowe i ciągłość lokalnych reprezentacji |
+| lem:continuation-path-stability | PASS | PASS | dodatnia odległość zwartego śladu podprzedziału od brzegu U_j, minimum po skończonej rodzinie, warunki (2)–(3) zachowane |
+| thm:homotopy-continuation | PASS | PASS | jednostajna ciągłość na zwartym kwadracie, ścisłe oszacowanie supremum przez eta/2, wszystkie kiełki końcowe w tym samym włóknie |
+| thm:monodromy | PASS | PASS | jawna jednospójność, zgodność kierunku składania w grupoidzie, każda droga pośrednia objęta hipotezą; lokalna funkcja F i jednoznaczność na spójnym G |
+| def:boundary-continuation | PASS | PASS | R skończone dodatnie, przecięcie niepuste, wspólne O_{C,b}; osobliwość brzegowa nie utożsamiona z izolowaną |
+| thm:singularity-on-convergence-circle | PASS | PASS | wybór t przez niepusty przedział (L>0), ścisła wypukłość dla b≠d, przypadek b=d, sklejenie, zwartość i zgodność współczynników |
+| thm:hadamard-gap | PASS | PASS | również dopuszczalne zerowe a_k; skalowanie |b|=R, dobór p, otoczenie koła w przeciwobrazie, jednostajna zbieżność i całkowanie na okręgu, rozłączne bloki, maksimum dwumianowe, granica górna sprzeczna z u^{-p}<1 |
+
+Bloby bezpośrednich zależności zgodne 7/7: AZ1-01 99a844b81bb8d224104e155350ca3988dcb67e85, AZ1-08 364977f823fb630b0b4527625b960e003c1d8ba8, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-14 83e42709cd35b5bf7ae58f3d12383da12ad61dbe, ALG-04 5cdf0480e2d47e7ce0b15d62f3a41a6bdc76e8e5, TOP-04 2f9c415001ae94d1a5b61d542f3aa7733f178f40, AM2-11 f56c1a4531d06da2d374a634544f40f5dc2fb273. 14/14 różnych etykiet zewnętrznych znaleziono w źródłach; wykorzystano wcześniejszy odczyt kontraktów na identycznych blobach, w tym ponownie sprawdzono opis grupoidu TOP-04. Statyka: 20/20 unikatowych etykiet, 11/11 lokalnych ref z celem, 22 wystąpienia atlasref, poprawny stos środowisk. Odczyt AGENTS i kluczowych fragmentów wskazanych standardów, planu lokalnego, kontrola zgodności blobów planu globalnego, inwentaryzacji i trzech rejestrów; brak wpisu aktywnego AZ1-32, bez zmian formalnych statusów. Bez checkoutu wykonawczego: kontrole statyczne z pobranego źródła, nie wykonano walidatorów repozytoryjnych, CI/PDF ani produkcyjnego resolvera. Pełna kwerenda właścicieli nadal otwarta.
+
+Druga stabilizacja: sekcje 1–2 8/8 jednostek, 5/5 dowodów; sekcje 3–5 6/6 jednostek, 5/5 dowodów. Łącznie obie stabilizacje po 14/14 jednostek, 10/10 dowodów i 5/5 sekcji (100%), R3 i S3 po 14/14 w drugim odczycie. Sceptyczny odbiór 0/14, DK-01/E3/DG-01 formalnie otwarte. Nie ponawiano rachunków historycznych rozdziałów.
+
+AZ1-32 — Następnie: odrębny sceptyczny odbiór wszystkich pięciu sekcji (14 jednostek, 10 dowodów), ze szczególną kontrolą hipotez monodromii, sklejania przedłużeń i dowodu Hadamarda.
+
+### 14.12.2026 — AZ1-32, odrębny sceptyczny odbiór 2+1
+
+Przydział bez zmian. Pełny odrębny odczyt 5 sekcji wraz z tekstem ciągłym na blobie 83c9c48bf2b3eafc7c756cdfae04bb284e3734e1 (commit źródła b2e6584ac320b7ba59b9c8294a1d08aed80967f4), zgodnym z dwoma czystymi stabilizacjami; raporty a45a86f16ded072dff4664e0ef8c8e8ff70c0437 i c73f275bcc7f62776f660652373a6604df253a97. Próby obalenia tez, weryfikacja hipotez, przypadków granicznych i kontraktów odsyłaczy, bez nowych defektów. Poniższe próby są notatkami audytowymi, nie nowymi przykładami rozdziału.
+
+| Jednostka (az1:) | R3 | S3 | Próba sceptyczna i rozstrzygnięcie |
+|---|---|---|---|
+| def:analytic-element | PASS | PASS | G może być niespójny lub pusty: w pustym brak elementów, dla pozostałych przynależność wymaga całego koła; r=0 i r=∞ wyłączone jawnie |
+| def:holomorphic-germ | PASS | PASS | różne promienie i dowolne otwarte U: wspólny mniejszy promień istnieje, przechodniość i niezależność reprezentacji nie wymagają spójności G |
+| prop:germ-taylor | PASS | PASS | sama równość wartości nie wystarcza, lecz rzędy wszystkie włącznie z 0 i wspólne koło zapewniają identyczność; brak użycia zasady na całym niespójnym G |
+| prop:analytic-element-overlap | PASS | PASS | koła styczne bez przecięcia wykluczone; częściowo nakładające się oraz zagnieżdżone mają spójne przecięcie; zgodność kiełka, nie tylko wartości, zapewnia sklejenie |
+| def:continuation-along-path | PASS | PASS | droga stała lub samoprzecinająca się: typ h_t zależy od punktu, ale rodzina jest indeksowana czasem; nie wymaga równości przy różnych czasach powrotu do punktu; względne otoczenia końców |
+| thm:path-continuation-uniqueness | PASS | PASS | zbiór zgodności może a priori mieć luki; lokalny argument na W wyklucza granicę zgodności nawet przy zatrzymaniach drogi; nie zakłada iniektywności gamma |
+| thm:finite-continuation | PASS | PASS | przejście od dowolnych otwartych otoczeń do skończonego podziału, oba końce każdego odcinka w jednym I; m=1, powtarzające się koła i samoprzecięcia nie wymuszają globalnego sklejenia niesąsiednich elementów |
+| prop:continuation-operations | PASS | PASS | w węźle nie wystarcza równość wartości, ale równość kiełków daje W; zgodność obu wzorów w 1/2, właściwe końce i odwrotny kierunek przeskalowania |
+| lem:continuation-path-stability | PASS | PASS | punkt śladu nie może osiągnąć brzegu żadnego przypisanego koła, bo maksimum osiągane na zwartym podprzedziale i ślad zawarty w otwartym kole; margines dodatni, stałe końce niezbędne dla porównania kiełków |
+| thm:homotopy-continuation | PASS | PASS | lokalna otwartość zbioru przedłużalnych dróg nie oznacza jego domkniętości; hipoteza dla wszystkich s jest rzeczywiście obecna. Kontrola: kiełek logarytmu w 1, pętla wokół 0 i droga stała są homotopijne w C, lecz przedłużenia wzdłuż samych tych dwóch dróg mają różne kiełki końcowe; nie narusza to twierdzenia, bo nie wszystkie drogi homotopii dopuszczają przedłużenie |
+| thm:monodromy | PASS | PASS | bez jednospójności możliwa monodromia logarytmu na C bez 0; bez istnienia wzdłuż wszystkich dróg nawet jednospójność nie wystarcza (kiełek 1/z w 1 na C). Obie hipotezy są jawne; konwencja składania TOP-04 najpierw alfa potem beta, skasowanie odwrotności poprawne; lokalne odcinki zapewniają równość F z reprezentantem, nie tylko zgodność wartości w środku |
+| def:boundary-continuation | PASS | PASS | przecięcie z pierwotnym kołem zawsze niepuste nawet dla dowolnie małego dodatniego epsilon; porównanie w O_{C,b}; brak założenia o przedłużeniu na całe przekłute otoczenie |
+| thm:singularity-on-convergence-circle | PASS | PASS | potencjalna kolizja rozszerzeń poza pierwotnym kołem: dla różnych środków na okręgu punkt odcinka między nimi leży w obu nakładających się kołach i ściśle wewnątrz pierwotnego; zasada identyczności na wypukłym przecięciu. Domknięte koło zawarte w otwartym V daje większy promień przez zwartość; przypadki identycznych i rozłącznych kół nie tworzą konfliktu |
+| thm:hadamard-gap | PASS | PASS | q dowolnie bliskie 1: całkowite p istnieje i ścisła nierówność odcina kolizje bloków również na końcach. Zerowe a_k dopuszczalne; brak kasowania współczynników między blokami, nie użyto dodatniości c_k. Wielomian odwzorowuje domknięte koło do V, jedyny punkt obrazu na okręgu to 1; przeciwobraz otwarty daje r>1. Jednostajna zbieżność na rho<1 uzasadnia całkowanie, oszacowanie na u>1 dotyczy już H, nie pierwotnego szeregu. Czynniki wielomianowe po wyciągnięciu pierwiastka dążą do 1 i limsup daje sprzeczność |
+
+Ponownie porównano 7/7 blobów bezpośrednich zależności: AZ1-01 99a844b81bb8d224104e155350ca3988dcb67e85, AZ1-08 364977f823fb630b0b4527625b960e003c1d8ba8, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-14 83e42709cd35b5bf7ae58f3d12383da12ad61dbe, ALG-04 5cdf0480e2d47e7ce0b15d62f3a41a6bdc76e8e5, TOP-04 2f9c415001ae94d1a5b61d542f3aa7733f178f40, AM2-11 f56c1a4531d06da2d374a634544f40f5dc2fb273. 14/14 różnych celów znaleziono, kontrakty zachowane na identycznych blobach, ponownie sprawdzono kierunek konkatenacji i grupoid TOP-04. Statyka 20/20 unikatowych etykiet, 11/11 lokalnych ref, 22 wystąpienia atlasref, poprawny stos środowisk. AGENTS pobrano i odczytano odpowiednie zasady, standardy oraz trzy rejestry i inwentaryzację pobrano, porównano bloby i stan wpisu szkicu; bez zmian formalnych rejestrów.
+
+Sceptyczny odbiór 14/14 jednostek, 10/10 dowodów, 5/5 sekcji; R3 i S3 14/14 PASS. Matematyczna ścieżka 2+1 zamknięta na wskazanym blobie. Nie zmieniano źródła ani nie dodawano przykładów. Pełna kwerenda semantyczna właścicieli, kontrola przedintegracyjna, aktywacja, walidatory wykonawcze, CI/PDF, produkcyjny resolver i formalizacja DK-01/E3/DG-01 pozostają otwarte. Nie nadawano formalnego PASS. Przydział pozostaje aktywny dla odbioru przedintegracyjnego; nie ponawiać odebranej matematyki.
+
+AZ1-32 — Następnie: kontrola przedintegracyjna właścicieli, archiwów i zależności, następnie atomowa aktywacja na kandydacie, manifest, cztery rejestry i testy. Bez ponawiania matematyki.
+
+### 14.12.2026 — AZ1-32, kontrola przedintegracyjna i atomowa aktywacja
+
+Raporty audits/complex_analysis_i/2026-12-14-AZ1-32-preintegration.md oraz audits/complex_analysis_i/2026-12-14-AZ1-32-activation-01.md. Kwerenda 49313934919 PASS, 1050 plików, 106 z trafieniami, brak wcześniejszego właściciela właściwych wyników w sprawdzonych trafieniach. 31/31 istniejących ścieżek i blobów zgodnych w katalogu, masterze, manifeście i czterech rejestrach. Baza 1aa44d911db474b64e1b8fd468dd7c17eb37a6a3; aktywny blob abfa9578f951373863ff1da15a8992cc4c457990; tylko korekta komentarza, odbiór 2+1 zachowany. Master/katalog/manifest 32/32, rejestry dopisane, test i workflow rozszerzone. Odbiór wykonawczy, CI/PDF/resolver, formalizacja i integracja otwarte. ALG-04/TOP-04: formalne statusy zależności nie awansowane, kontrakty sprawdzone na aktualnych blobach. Kandydat az1-32-atomic-activation-2026-12-14; gałąź szkicu zachowana. Bez ponawiania matematyki.
+
+AZ1-32 — Następnie: odbiór techniczny kandydata PR i formalizacja. Bez ponawiania matematyki.
+
+### 14.12.2026 — AZ1-32, przekazanie do centralnego odbioru produkcyjnego
+
+Merytorycznie zakończony, oczekuje na centralny odbiór produkcyjny. Kandydat źródłowy 65d7417f5379c5359fe2fe7433cf764eb7a85258, baza CI 64f4dbbbfeaedb33942a664c0c668785f912c11e, drzewo merge 772a017a6a090f49f7131756d03dffd049c9acb3; blob AZ1-32 abfa9578f951373863ff1da15a8992cc4c457990 i siedem blobów bezpośrednich zależności zgodne z odbiorem 2+1. CI AZ1-01–32 49315703131 PASS (job 151745034337), AUX/TOC stabilne, manifest/migracje 49315703161 PASS. PDF 461 stron, artefakt 16768305736, kontrola wizualna 9/9 stron AZ1-32 (PDF 453–461) bez wykrytych usterek, ostatni log bez overfull/underfull i ostrzeżeń o nierozwiązanych odsyłaczach. Produkcyjny resolver 49315703117, artefakt 16769020509: references.passed=true, blocking=[], 28106 odsyłaczy, brak brakujących/niejednoznacznych. Dowody i ograniczenia: https://github.com/dariusz-piekarz/mathematical_scipts/pull/61#issuecomment-7703450468. Nie nadawano PASS całym ALG-04/TOP-04; kontrakty użyte w AZ1-32 zgodne z wcześniejszym odbiorem.
+
+Jedna otwarta bramka centralna: 49315703117, terminologia integral-domain, dwa zgłoszenia RTPC-27 w.4772–4773 (jawna dziedzina S×T), RTPC-27 w domknięciu zakresu odsyłaczy; nie są to zmiany AZ1-32. Aktualny blob RTPC-27 na ITER6 848c0f1d67394550d70a8de917c21c8ff1010b3e nadal zawiera oba zgłoszenia; od bazy CI doszły wyłącznie dwa raporty RTPC-27, bez zmiany wejść merytorycznych AZ I. Właściciel naprawy RTPC/koordynator centralny; bez edycji cudzego aktywnego zakresu. GitHub ostatnio mergeable=false; rzeczywisty stan integracji ponownie sprawdzić po naprawie, bez wymuszania scalenia. E3/DG-01 formalnie otwarte; zachować zaliczone dowody, nie nadawać PASS bramce łącznej. Przydział merytoryczny AZ1-32 zwolniony, odbiór przekazany centralnie według AGENTS §2.1. Zapis wyłącznie planu, bez zmian źródeł, testów i manifestu.
+
+AZ1-32 — Następnie: centralny odbiór naprawionej bramki terminologicznej, uzgodnienie rejestrów i scalenie PR #61. Nie ponawiać matematyki, CI/PDF ani resolvera, jeśli ich rzeczywiste wejścia pozostają zgodne; obowiązkowe bramki GitHub zachować.
+
+### 14.12.2026 — AZ1-32, formalizacja końcowa
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-32-final-scope.md. Kandydat b3ad7e002cc40b521275369c5fe3ed90fcab39df; 6/6 przebiegów success, CI/PDF/resolver rozliczone w zakresie AZ I, naprawiona bramka 49366342763 PASS. E3 i DG-01 formalnie odebrane na blobie abfa9578f951373863ff1da15a8992cc4c457990, R/CI/PDF PASS; bez zmian matematyki, bez awansowania ALG-04/TOP-04. Integracja PR #61 podlega aktualnym wymaganym bramkom GitHub. Następnie atomowa aktywacja AZ1-33 po potwierdzonym scaleniu.
+
+### 14.12.2026 — AZ1-33, przygotowanie szkicu
+
+Przydział: czat AZ I, gałąź az1-33-draft-2026-12-14, wyłącznie drafts/pl/complex_analysis_i/33-holomorficzne-rownania-rozniczkowe.tex i plan lokalny. Baza przypięta ed64dedea83775479f32cc5af5d9158e4a741a23 (kandydat AZ1-32); gałąź szkicu zależna od zakończenia PR #61, nie scalać jej ani aktywować przed uzgodnieniem z ITER6. Zakres zgodny z tabelą: lokalne holomorficzne zagadnienie początkowe, zależność holomorficzna od danych, układy liniowe, metoda Frobeniusa, osobliwości i monodromia. Bez nowych przykładów. RZUD jest planowanym właścicielem ogólnych podstaw ODE rzeczywistych, DA-05 właścicielem algebraicznej definicji macierzy fundamentalnej i wzoru Abela (blob e640b1cef04d507838f25f5bc575cd2e753b734a), AZ1-32 właścicielem ogólnego twierdzenia o monodromii (abfa9578f951373863ff1da15a8992cc4c457990). AZ1-11 (d65646d3192f9a5a5396e7f7d8767c84af357ffe) zawiera twierdzenie Weierstrassa i całki holomorficzne z parametrem. AZ1-09 (a4d65eb2a4b36b2d7c34be313b291b8da818c559) posiada zasadę identyczności. Odczytano AGENTS i wskazane standardy, plan globalny, katalog, inwentaryzację i trzy rejestry audytowe. Brak gałęzi AZ1-33 i obu oczekiwanych ścieżek przed utworzeniem przydziału. Wyszukiwanie kodu na gałęzi domyślnej nie zwróciło trafień; nie jest to dowód kompletnej kwerendy archiwów ani braku duplikatów. Pełny skan na przypiętej bazie pozostaje wymagany przed aktywacją. Nie nadawano statusów audytowych.
+
+AZ1-33 — Następnie: szkic lokalnego zagadnienia początkowego i dowodu metodą iteracji Picarda.
+
+Sekcja 1 zapisana w 31653ba128175566a56b4a2c381f07842ee56f63, blob 4a0b2d2a4ba9a7a1b36e0ac25083b6bd58554409. Definicja holomorficznego zagadnienia początkowego i twierdzenie o lokalnym istnieniu oraz jednoznaczności z dowodem przez iteracje Picarda: kontrola Lipschitza na zwartym polidysku, zachowanie przestrzeni funkcji, zbieżność geometryczna, holomorficzność granicy, równanie przez różniczkowanie całki z parametrem, jednoznaczność lokalna. Statyka: 4 etykiety, 4 unikatowe, stos środowisk zgodny. Nie dodano przykładów. To szkic, nie audyt R3/S3, stabilizacja ani odbiór techniczny. Pełna kwerenda archiwów i właścicieli, resolver, CI/PDF otwarte. Bez aktywacji i zmian PR #61 lub ITER6.
+
+AZ1-33 — Następnie: holomorficzna zależność od wartości początkowej i parametrów, następnie układy liniowe.
+
+### 14.12.2026 — AZ1-33, szkic sekcji 2–3
+
+Przydział bez zmian. Źródło 4a0b2d2a4ba9a7a1b36e0ac25083b6bd58554409 → b02cace97492d9d47ceb5a4a9f6dddf99931ba90, commit a32610a7da561db91f5df7fee76f0bfb24851feb. Dopisano pomocniczy lemat o ciągłej funkcji osobno holomorficznej (iterowany wzór Cauchy'ego; właściciel ogólnej teorii wielu zmiennych do rozliczenia przed aktywacją), wspólną lokalną holomorficzną zależność od punktu początkowego, wartości i parametrów przez jednolitą iterację Picarda, definicję układu liniowego i analityczną realizację macierzy fundamentalnej, lokalne istnienie z normalizacją, zmianę macierzy fundamentalnej i zastosowanie wzoru Abela bez dublowania algebraicznego dowodu DA-05, lokalny wzór uzmienniania stałych. 6 nowych jednostek i 5 dowodów, łącznie 8 jednostek i 6 dowodów. Zachowano sekcję 1 bez zmian. Statyka: 12/12 etykiet, 11/11 lokalnych ref z celem, 9 wystąpień atlasref do 6 różnych celów, stos środowisk zgodny. Cele zewnętrzne pochodzą z poprzednio pobranych źródeł AZ1-08/09/11 i DA-05; produkcyjny resolver nieuruchomiony. Odczyt AGENTS, wskazanych standardów, planów i rejestrów: bloby bez zmian względem rozpoczęcia. Nie dodano przykładów. Nie nadawano R3/S3, nie wykonywano stabilizacji ani CI/PDF. Kwerenda pełna i aktywacja otwarte. Gałąź szkicu nadal oddzielna od PR #61.
+
+AZ1-33 — Następnie: przedłużanie rozwiązań układów liniowych wzdłuż dróg i monodromia na obszarze regularnym, potem metoda Frobeniusa przy regularnym punkcie osobliwym.
+
+### 14.12.2026 — AZ1-33, ukończenie szkicu sekcji 4–5
+
+Przydział bez zmian. Źródło b02cace97492d9d47ceb5a4a9f6dddf99931ba90 → b3868307f8440fbbca6898934ca37507b9e28dfd, commity feaadd36ac43b3eefadea44cd30b2653e3d6e227, 98c630e0a6b2490df84fead63e47ca7490a8b18d oraz 2929aafb4613d234d4e2a9c1d89075b3e854333e. Dopisano rozwiązanie układu liniowego na kole przez iterację z oszacowaniem silniowym, przedłużanie wzdłuż dowolnej drogi i niezmienniczość homotopijną, globalną jednoznaczność na obszarze jednospójnym, transport i monodromię z jawną konwencją składania, klasyfikację punktów osobliwych, szereg Frobeniusa z dowodem zbieżności, przypadki nierezonansowy i rezonansowy (redukcja rzędu, składnik logarytmiczny), lokalną macierz monodromii. Ogólne wyniki AZ1-32 wykorzystano bez ponawiania dowodów. Sekcje 1–3 niezmienione: potwierdzono identyczny prefiks. 10 nowych jednostek formalnych i 8 dowodów, łącznie 18 jednostek formalnych, 14 dowodów, 5 sekcji. Statyka: 25/25 etykiet, 34/34 lokalnych ref/eqref z celem, 15 wystąpień atlasref do 11 różnych celów; stos środowisk zgodny. Cele AZ1-32 odczytano na blobie abfa9578f951373863ff1da15a8992cc4c457990. Nie dodano przykładów. Szkic zakresu zakończony, nie audyt R3/S3 ani formalny odbiór. Pełny skan właścicieli i archiwów, CI/PDF, resolver i formalne rejestry otwarte. Brak zmian ITER6 i PR #61.
+
+AZ1-33 — Następnie: audyt naprawczy R3/S3 sekcji 1–2 (lokalne zagadnienie początkowe, holomorficzna zależność od danych), potem sekcje 3–5. Bez rozszerzania zakresu ani dodawania przykładów.
+
+### 14.12.2026 — AZ1-33, audyt naprawczy sekcji 1–2
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-repair-sections-01-02.md, commit e6494013becabfb007a45e132bb5397172d7cd5f. Blob b3868307f8440fbbca6898934ca37507b9e28dfd → de556bb7d6051ac065a1f419f5b2a9f25c2328e9, commit napraw 022e032618f521b76bbc1628f07e33615af6e8d3. Cztery jednostki i trzy dowody odebrane w odczycie naprawczym R3/S3 wraz z tekstem ciągłym. Doprecyzowano holomorficzność wielowymiarową, typy i kwantyfikatory, operator Picarda i jego dobre określenie, przekroje w lemacie i zależności od parametrów; 7/7 atlasref do 5 celów w 3 źródłach sprawdzono na poziomie kontraktów. Sekcje 3–5 niezmienione. Statyka całego szkicu: 25/25 etykiet, 34/34 ref/eqref, zgodne środowiska. Odczyt naprawczy 4/18 jednostek, 3/14 dowodów, 2/5 sekcji. Stabilizacje 2+1 nieuruchomione. DK-01 całego rozdziału, pełna kwerenda, resolver, CI/PDF i formalne odbiory otwarte. Bez aktywacji i zmian ITER6 lub PR #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: audyt naprawczy R3/S3 sekcji 3 — definicja układu, lokalna macierz fundamentalna, zmiana macierzy i wzór Abela, uzmiennianie stałych (cztery jednostki, trzy dowody), potem sekcje 4–5.
+
+
+### 14.12.2026 — AZ1-33, audyt naprawczy sekcji 3
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-repair-section-03.md, commit e86a826954695db2953eab17537b98b312ee919b. Blob de556bb7d6051ac065a1f419f5b2a9f25c2328e9 → 0915002fb22156df4162cf691fcd7ab78685c12e, naprawy bd05f36a97862df1e903b0d8e6ba42a911c210d5 i fa70ce513f2506ed82dab2fae33024be64ba16b6. Cztery jednostki i trzy dowody odebrane w odczycie naprawczym R3/S3 wraz z tekstem ciągłym. Doprecyzowano typy, warunki lokalne, zastosowanie wzoru Abela nad K=M(V), L=K, oraz różniczkowanie całki uzmienniania stałych. 6/6 kwalifikowanych odsyłaczy sekcji 3 do 6 celów w 4 źródłach sprawdzono na poziomie kontraktów, w tym dwa odsyłacze do AZ1-15. Sekcje 1–2 i 4–5 identyczne względem wejścia. Statyka: 25/25 etykiet, 35/35 lokalnych ref/eqref, zgodne środowiska. Odczyt naprawczy 8/18 jednostek, 6/14 dowodów, 3/5 sekcji. Stabilizacje 2+1 nieuruchomione. DK-01 całego rozdziału, pełna kwerenda, produkcyjny resolver, CI/PDF i formalne odbiory otwarte. Bez aktywacji i zmian ITER6 lub PR #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: audyt naprawczy R3/S3 sekcji 4 — rozwiązania na kole, przedłużanie wzdłuż dróg, jednoznaczność na obszarze jednospójnym, transport i monodromia. Bez ponawiania sekcji 1–3.
+
+
+### 14.12.2026 — AZ1-33, audyt naprawczy sekcji 4
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-repair-section-04.md, commit 561e98c6440d8e1ce8fb25c9872c84e9195ebc2f. Blob 0915002fb22156df4162cf691fcd7ab78685c12e → 36a7a257414d41400b0e6c66eeecf8b3cc9c1ad9, naprawy 0f68aaf3ef26430d7520243ee6a9e79b0659907c i 20427e2ca6a7e16ac6e79c94c4eb6eb24b8caa4e. Pięć jednostek i cztery dowody odebrane w odczycie naprawczym R3/S3 wraz z tekstem ciągłym. Doprecyzowano typy, iterację Picarda na domkniętym kole, reprezentantów kiełków na końcach przedziałów, jednospójność i parametryzację składania dróg. Konwencja rho([gamma])=P_bar gamma zgodna z TOP-04. 11 wystąpień kwalifikowanych, 9 różnych celów w 4 źródłach sprawdzono na poziomie kontraktów. Sekcje 1–3 i 5 identyczne względem wejścia. Statyka: 25/25 etykiet, 40/40 lokalnych ref/eqref, zgodne środowiska. Odczyt naprawczy 13/18 jednostek, 10/14 dowodów, 4/5 sekcji. Stabilizacje 2+1 nieuruchomione. DK-01 całego rozdziału, pełna kwerenda, produkcyjny resolver, CI/PDF i formalne odbiory otwarte. Bez aktywacji i zmian ITER6 lub PR #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: audyt naprawczy R3/S3 sekcji 5 — punkty osobliwe, metoda Frobeniusa, przypadki nierezonansowy i rezonansowy, lokalna monodromia (pięć jednostek i cztery dowody). Bez ponawiania sekcji 1–4.
+
+
+### 14.12.2026 — AZ1-33, audyt naprawczy sekcji 5
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-repair-section-05.md, commit a5c43cc9460a52f6d1dde32dc1fd2564e8241d6c. Blob 36a7a257414d41400b0e6c66eeecf8b3cc9c1ad9 → 8d514a070e4a61465d24e600a228d005ce9a0bf4, naprawy d1dff5aa19d20c19fba81ed21194d27b8aed49ec. Pięć jednostek i cztery dowody odebrane w odczycie naprawczym R3/S3 wraz z tekstem ciągłym. Doprecyzowano klasyfikację punktów, dziedziny i typy, zbieżność Frobeniusa, bazę rozwiązań i kiełków, konstrukcję gałęzi logarytmu oraz macierz monodromii. 4/4 kwalifikowanych wystąpień do 4 celów w 3 źródłach sprawdzono na poziomie kontraktów. Sekcje 1–4 identyczne względem wejścia. Statyka: 25/25 etykiet, 45/45 lokalnych ref/eqref, zgodne środowiska. Odczyt naprawczy całego rozdziału 18/18 jednostek, 14/14 dowodów, 5/5 sekcji. Stabilizacje 2+1 nieuruchomione. Formalny DK-01, pełna kwerenda, produkcyjny resolver, CI/PDF i formalne odbiory otwarte. Bez aktywacji i zmian ITER6 lub PR #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: pierwsza stabilizacja sekcji 1–2 (cztery jednostki i trzy dowody), potem sekcje 3–5. Bez ponawiania audytu naprawczego.
+
+
+### 14.12.2026 — AZ1-33, pierwsza stabilizacja sekcji 1–2
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-stabilization-1-sections-01-02.md, commit ff29656a2329dbdf8f9920d7a6e4f08e8c3b6656. Aktualny blob 8d514a070e4a61465d24e600a228d005ce9a0bf4, prefiks sekcji 1–2 identyczny z blobem de556bb7d6051ac065a1f419f5b2a9f25c2328e9 po naprawach. Odrębny pierwszy czysty odczyt: 4/4 jednostki, 3/3 dowody, tekst ciągły, R3/S3 PASS, bez nowych defektów i zmian źródła. Trzy bloby zależności zgodne, 7 wystąpień kwalifikowanych, 5 celów. Statyka całego szkicu: 25/25 etykiet, 45/45 lokalnych ref/eqref, zgodne środowiska. Audyt naprawczy 18/18 jednostek i 14/14 dowodów; stabilizacja I 4/18 jednostek, 3/14 dowodów, 2/5 sekcji. Stabilizacja II i sceptyczna 0%. Formalny DK-01, pełna kwerenda, produkcyjny resolver, CI/PDF i formalne odbiory otwarte. Bez aktywacji i zmian ITER6 lub PR #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: pierwsza stabilizacja sekcji 3 (cztery jednostki i trzy dowody), potem sekcje 4–5. Bez ponawiania sekcji 1–2 w pierwszym odczycie.
+
+
+### 14.12.2026 — AZ1-33, pierwsza stabilizacja sekcji 3
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-stabilization-1-section-03.md, commit 793b69fb20bad30c2efbaf803bc68f6ec11b5f0b. Aktualny blob 8d514a070e4a61465d24e600a228d005ce9a0bf4, sekcja 3 identyczna z odpowiednim fragmentem blobu 0915002fb22156df4162cf691fcd7ab78685c12e po naprawach. Odrębny pierwszy czysty odczyt: 4/4 jednostki, 3/3 dowody, tekst ciągły, R3/S3 PASS, bez nowych defektów i zmian źródła. Cztery bloby zależności zgodne, 6 wystąpień kwalifikowanych, 6 celów. Statyka całego szkicu: 25/25 etykiet, 45/45 lokalnych ref/eqref, zgodne środowiska. Audyt naprawczy 18/18 jednostek i 14/14 dowodów; stabilizacja I 8/18 jednostek, 6/14 dowodów, 3/5 sekcji. Stabilizacja II i sceptyczna 0%. Formalny DK-01, pełna kwerenda, produkcyjny resolver, CI/PDF i formalne odbiory otwarte. Bez aktywacji i zmian ITER6 lub PR #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: pierwsza stabilizacja sekcji 4 (pięć jednostek i cztery dowody), potem sekcja 5. Bez ponawiania sekcji 1–3 w pierwszym odczycie.
+
+
+### 14.12.2026 — AZ1-33, pierwsza stabilizacja sekcji 4
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-stabilization-1-section-04.md, commit 0153cd9261d6df0ae756e3ba7fcb4b2ba4c3e6b8. Aktualny blob 8d514a070e4a61465d24e600a228d005ce9a0bf4, sekcja 4 identyczna z odpowiednim fragmentem blobu 36a7a257414d41400b0e6c66eeecf8b3cc9c1ad9 po naprawach. Odrębny pierwszy czysty odczyt: 5/5 jednostek, 4/4 dowody, tekst ciągły, R3/S3 PASS, bez nowych defektów i zmian źródła. Cztery bloby zależności zgodne, 11 wystąpień kwalifikowanych, 9 celów. Statyka całego szkicu: 25/25 etykiet, 45/45 lokalnych ref/eqref, zgodne środowiska. Audyt naprawczy 18/18 jednostek i 14/14 dowodów; stabilizacja I 13/18 jednostek, 10/14 dowodów, 4/5 sekcji. Stabilizacja II i sceptyczna 0%. Formalny DK-01, pełna kwerenda, produkcyjny resolver, CI/PDF i formalne odbiory otwarte. Bez aktywacji i zmian ITER6 lub PR #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: pierwsza stabilizacja sekcji 5 (pięć jednostek i cztery dowody). Bez ponawiania sekcji 1–4 w pierwszym odczycie.
+
+
+### 14.12.2026 — AZ1-33, pierwsza stabilizacja sekcji 5
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-stabilization-1-section-05.md, commit 50bbb92da02482689c77bd5fda65dd5d4856db06. Blob 8d514a070e4a61465d24e600a228d005ce9a0bf4 → 7b86f853e9d3e47082502f424063390d88ebaff8, commit napraw f1212fb25009d9cf8cb4629e803c23c7010f2d3e. Odrębny pierwszy czysty odczyt: 5/5 jednostek, 4/4 dowody i tekst ciągły. Dwie lokalne poprawki (holomorficzne zamiast rzeczywistego rozwiązania; uzasadnienie możliwego C=0 dla m>=1) z rewalidacją PASS. Sekcje 1–4 identyczne; odczyty I zachowują ważność. Trzy bloby zależności zgodne, 4 wystąpienia kwalifikowane i 4 cele. Statyka całego szkicu: 25/25 etykiet, 45/45 lokalnych ref/eqref, zgodne środowiska. Audyt naprawczy i stabilizacja I 18/18 jednostek, 14/14 dowodów, 5/5 sekcji. Stabilizacja II i sceptyczna 0%. Formalny DK-01, pełna kwerenda, produkcyjny resolver, CI/PDF i formalne odbiory otwarte. Bez aktywacji i zmian ITER6 lub PR #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: druga stabilizacja sekcji 1–2 (cztery jednostki i trzy dowody), potem sekcje 3–5. Bez ponawiania zakończonego audytu naprawczego i pierwszej stabilizacji.
+
+
+### 14.12.2026 — AZ1-33, druga stabilizacja sekcji 1–2
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-stabilization-2-sections-01-02.md, commit 8fb79649a3797407d57b2d0a7737e8bc37e0f97f. Aktualny blob 7b86f853e9d3e47082502f424063390d88ebaff8, prefiks sekcji 1–2 identyczny z pierwszym czystym odczytem na blobie 8d514a070e4a61465d24e600a228d005ce9a0bf4. Odrębny drugi czysty odczyt: 4/4 jednostki, 3/3 dowody, tekst ciągły, R3/S3 PASS, bez nowych defektów i zmian źródła. Trzy bloby zależności zgodne, 7 wystąpień kwalifikowanych, 5 celów. Statyka całego szkicu: 25/25 etykiet, 45/45 lokalnych ref/eqref, zgodne środowiska. Audyt naprawczy i pierwsza stabilizacja odnotowane dla 18/18 jednostek i 14/14 dowodów; stabilizacja II 4/18 jednostek, 3/14 dowodów, 2/5 sekcji. Przy sekcji 5 rozliczyć dwa pełne czyste odczyty twierdzenia rezonansowego po istotnej poprawce f1212fb zgodnie z §5.1 AGENTS, bez ponawiania niezmienionych jednostek. Sceptyczna 0%. Formalny DK-01, pełna kwerenda, produkcyjny resolver, CI/PDF i formalne odbiory otwarte. Bez aktywacji i zmian ITER6 lub PR #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: druga stabilizacja sekcji 3 (cztery jednostki i trzy dowody), potem sekcje 4–5. Bez ponawiania sekcji 1–2.
+
+### 14.12.2026 — AZ1-33, druga stabilizacja sekcji 3
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-stabilization-2-section-03.md, commit da8a33e22d01e5b6ea562025f60c4ab4baff1b56. Aktualny blob 7b86f853e9d3e47082502f424063390d88ebaff8; tekst sekcji 3 identyczny z pierwszym czystym odczytem na blobie 8d514a070e4a61465d24e600a228d005ce9a0bf4. Drugi czysty odczyt 4/4 jednostek, 3/3 dowodów i tekstu ciągłego, R3/S3 PASS, bez defektów i zmian źródła. Cztery bloby zależności zgodne, sześć kwalifikowanych celów sprawdzonych na poziomie kontraktów. Statyka: 25/25 etykiet, 45/45 lokalnych ref/eqref, zgodne środowiska. Stabilizacja II 8/18 jednostek, 6/14 dowodów, 3/5 sekcji; sceptyczna 0%. Zachować odrębne rozliczenie twierdzenia rezonansowego po f1212fb w sekcji 5. Formalny DK-01, pełna kwerenda, resolver, CI/PDF i formalne odbiory otwarte. Bez aktywacji i zmian ITER6 lub PR #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: druga stabilizacja sekcji 4 (pięć jednostek i cztery dowody), potem sekcja 5. Bez ponawiania sekcji 1–3.
+
+### 14.12.2026 — AZ1-33, druga stabilizacja sekcji 4
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-stabilization-2-section-04.md, commit ccff5694e70fae7d438f49cc56ff78320f0c2a5b. Aktualny blob 7b86f853e9d3e47082502f424063390d88ebaff8; tekst sekcji 4 identyczny z pierwszym czystym odczytem na blobie 8d514a070e4a61465d24e600a228d005ce9a0bf4. Drugi czysty odczyt 5/5 jednostek, 4/4 dowodów i tekstu ciągłego, R3/S3 PASS, bez defektów i zmian źródła. Cztery bloby zależności zgodne, 9 kwalifikowanych celów (11 wystąpień) sprawdzonych na poziomie kontraktów. Statyka zachowuje ważność na identycznym blobie. Stabilizacja II 13/18 jednostek, 10/14 dowodów, 4/5 sekcji; sceptyczna 0%. Formalny DK-01, pełna kwerenda, resolver, CI/PDF i formalne odbiory otwarte. Bez aktywacji i zmian ITER6 lub PR #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: druga stabilizacja sekcji 5, z osobnym rozliczeniem dwóch czystych odczytów twierdzenia rezonansowego po f1212fb. Bez ponawiania sekcji 1–4.
+
+### 14.12.2026 — AZ1-33, druga stabilizacja sekcji 5 — odczyt główny
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-stabilization-2-section-05.md, commit 55cebfbc3f87162efe352dc15bd2cc6321a9ba8e. Aktualny blob 7b86f853e9d3e47082502f424063390d88ebaff8 identyczny z końcowym blobem pierwszej stabilizacji. Odrębny czysty odczyt 5/5 jednostek, 4/4 dowodów i tekstu ciągłego, R3/S3 PASS, bez defektów i zmian źródła. Zgodne trzy bloby zależności, cztery kwalifikowane cele sprawdzone. Dla twierdzenia rezonansowego jest to pierwszy pełny czysty odczyt po istotnej naprawie f1212fb; wcześniejsza lokalna rewalidacja nie jest drugim pełnym odczytem. Stabilizacja I 18/18 jednostek i 14/14 dowodów, II 17/18 i 13/14, 4/5 sekcji całkowicie odebrane. Sceptyczna 0%. Formalny DK-01, pełna kwerenda, resolver, CI/PDF i formalne odbiory otwarte. Bez aktywacji i zmian ITER6 lub PR #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: drugi pełny czysty odczyt tylko twierdzenia az1:thm:frobenius-resonant po f1212fb, potem sceptyczny odbiór. Bez ponawiania pozostałych jednostek.
+
+### 14.12.2026 — AZ1-33, domknięcie drugiej stabilizacji
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-stabilization-2-resonance.md, commit ea02d64adef46e2ef88bf1b19adaf44400c3ff82. Blob 7b86f853e9d3e47082502f424063390d88ebaff8 zgodny z pierwszym pełnym odczytem po f1212fb; odrębny drugi pełny czysty odczyt twierdzenia rezonansowego (1 jednostka i 1 dowód), R3/S3 PASS, bez defektów i zmian źródła. Trzy bloby zależności zgodne, zależności lokalne niezmienione. Audyt naprawczy i obie stabilizacje 18/18 jednostek, 14/14 dowodów, 5/5 sekcji. Sceptyczny 0%. Formalny DK-01, E3/DG-01, pełna kwerenda, resolver, CI/PDF i aktywacja otwarte. Bez zmian ITER6 i PR #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: sceptyczny odbiór sekcji 1–2 (cztery jednostki i trzy dowody), potem sekcje 3–5. Bez ponawiania stabilizacji.
+
+### 14.12.2026 — AZ1-33, sceptyczny odbiór sekcji 1–2
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-skeptical-sections-01-02.md, commit fb3ddcb057cd7e2cdfc7744c58ae889c326ffdee. Blob 7b86f853e9d3e47082502f424063390d88ebaff8. Odrębny sceptyczny odczyt 4/4 jednostek, 3/3 dowodów, tekstu ciągłego, R3/S3 PASS, bez defektów i zmian źródła. Kontrola ukrytych założeń (lokalność, wykres w Omega, przypadki zerowych stałych, domknięte produkty i przekroje, jednostajny promień, jednoznaczność), trzy zgodne bloby zależności i pięć celów odsyłaczy. Obie stabilizacje 18/18, 14/14; sceptyczny 4/18 jednostek, 3/14 dowodów, 2/5 sekcji. Formalny DK-01, pełna kwerenda, resolver, CI/PDF i aktywacja otwarte. Bez zmian ITER6 i PR #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: sceptyczny odbiór sekcji 3 (cztery jednostki i trzy dowody), potem sekcje 4–5. Bez ponawiania sekcji 1–2 ani stabilizacji.
+
+### 14.12.2026 — AZ1-33, sceptyczny odbiór sekcji 3
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-skeptical-section-03.md, commit b0e2796a4df004a8cd3c4c7d7b3d0afe432d168a. Blob 7b86f853e9d3e47082502f424063390d88ebaff8. Odrębny sceptyczny odczyt 4/4 jednostek, 3/3 dowodów, tekstu ciągłego, R3/S3 PASS, bez defektów i zmian źródła. Sprawdzono wspólny promień macierzy fundamentalnej, spójność V, dokładny kontrakt algebraicznego wzoru Abela nad L=K=M(V), kolejność nieprzemiennych czynników i uzmiennianie stałych bez normalizacji Y. Cztery zgodne bloby zależności, sześć celów kwalifikowanych. Obie stabilizacje 18/18, 14/14; sceptyczny 8/18 jednostek, 6/14 dowodów, 3/5 sekcji. Formalny DK-01, pełna kwerenda, resolver, CI/PDF i aktywacja otwarte. Bez zmian ITER6 i PR #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: sceptyczny odbiór sekcji 4 (pięć jednostek i cztery dowody), potem sekcja 5. Bez ponawiania sekcji 1–3 ani stabilizacji.
+
+### 14.12.2026 — AZ1-33, sceptyczny odbiór sekcji 4
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-skeptical-section-04.md, commit bb0ec4002cf2658415b0c95108e49e5d0e7bbd5c. Blob 7b86f853e9d3e47082502f424063390d88ebaff8. Odrębny sceptyczny odczyt 5/5 jednostek, 4/4 dowodów, tekstu ciągłego, R3/S3 PASS, bez defektów i zmian źródła. Sprawdzono brak warunku małości promienia i danych, przypadki M=0 i B=0, dowolne drogi ciągłe i warunki reprezentanta w węzłach oraz na końcach, globalną odwracalność macierzy fundamentalnej na obszarze jednospójnym, kolejność składania transportów i homomorfizm dla odwrotnych dróg. Cztery zgodne bloby zależności, dziewięć celów kwalifikowanych (11 wystąpień). Obie stabilizacje 18/18, 14/14; sceptyczny 13/18 jednostek, 10/14 dowodów, 4/5 sekcji. Formalny DK-01, pełna kwerenda, resolver, CI/PDF i aktywacja otwarte. Bez zmian ITER6 i PR #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: sceptyczny odbiór sekcji 5 (pięć jednostek i cztery dowody), bez ponawiania sekcji 1–4 ani stabilizacji.
+
+### 14.12.2026 — AZ1-33, sceptyczny odbiór sekcji 5 i domknięcie 2+1
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-skeptical-section-05.md, commit 340f1dcef11296cb0d993bdd7d8fff4877a7c836. Blob 7b86f853e9d3e47082502f424063390d88ebaff8. Odrębny sceptyczny odczyt 5/5 jednostek, 4/4 dowodów, tekstu ciągłego, R3/S3 PASS, bez defektów i zmian źródła. Sprawdzono rozłączność klas punktów, rekurencję i pełny promień zbieżności, brak dodatkowych założeń w przypadku nierezonansowym, przypadki m=0 i m>=1 z C=0, lokalne gałęzie logarytmu i znaki monodromii. Trzy zgodne bloby zależności, cztery cele kwalifikowane. Audyt naprawczy, obie stabilizacje i sceptyczny odbiór po 18/18 jednostek, 14/14 dowodów, 5/5 sekcji: 2+1 domknięte. Formalny DK-01, pełna kwerenda, resolver, CI/PDF, E3/DG-01 i aktywacja otwarte. Bez zmian ITER6 i PR #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: zbiorcze rozliczenie DK-01/R3/S3, pokrycia E3/DG-01 na podstawie istniejących raportów, kwerenda właścicieli i archiwów oraz kontrola przedintegracyjna względem aktualnego ITER6 i PR #61. Bez ponawiania ścieżki 2+1.
+
+### 14.12.2026 — AZ1-33, rozliczenie pokrycia i preintegracja, partia 1
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-preintegration-01.md, commit 51267c961bce5f14f0b4933bbd6c5271656fc0dc. Blob 7b86f853e9d3e47082502f424063390d88ebaff8. DK-01 merytorycznie PASS 18/18 jednostek, 14/14 dowodów i tekst ciągły z istniejących raportów; pokrycie DG-01 kompletne, brak osobnych przykładów E3. Formalne rejestry i E3/DG-01 otwarte do odbioru technicznego. ITER6 f1e72158e6fb76f0703b583811fc64e4b1a6abf9, 7/8 zależności zgodnych; AZ1-32 zgodny wyłącznie na kandydacie PR #61 ed64dedea83775479f32cc5af5d9158e4a741a23 (otwarty). Statyka 25 etykiet, 45/45 lokalnych odsyłaczy, 28 atlasref do 18 celów. Pełna kwerenda nazw i izolowany workflow treściowy na gałęzi az1-33-owner-scan-2026-12-14, commit 668012e229f3e64f859c8f4436048919302658cc, brak przebiegu w API przy pierwszym odczycie; nie PASS. Bez zmian źródła, ITER6 i #61. Przydział bez zmian.
+
+AZ1-33 — Następnie: odbiór kwerendy właścicieli/archiwów, rozliczenie trafień, stan #61, manifesty i cztery rejestry przed atomową aktywacją. Bez ponawiania matematyki.
+
+
+### 14.12.2026 — AZ1-33, odbiór kwerendy i kontrola rejestrów, partia 2
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-preintegration-02.md, commit 41df879929f717bba1a658def88c57147c9f6a3e. Kwerenda 49354908127 PASS: 1050 plików, 779 trafień w 143 plikach; rozliczono grupy i istotne trafienia, w tym AT-27 jako zastosowanie metody Frobeniusa, DA-05 jako właściciel algebraicznego wzoru Abela i macierzy fundamentalnej. Brak wykazanego wcześniejszego właściciela ogólnych wyników AZ1-33 w zbadanym zakresie. ITER6 275eaae: 31/31, kandydat #61 ed64ded: 32/32, zgodna kolejność ścieżek master/katalog/manifest/4 rejestry i zgodne reviewed_blob E/DG z inventory. #61 otwarty, 5/6 CI PASS, 49318347046 FAIL, dwa blokery; rzeczywista zależność AZ1-32 jeszcze nie w ITER6. Nie aktywowano AZ1-33, nie awansowano formalnych statusów. Blob szkicu niezmieniony; zachowano 18/18 R3/S3, 14/14 dowodów 2+1. Przydział bez zmian.
+
+AZ1-33 — Następnie: centralne uzgodnienie PR #61 i odbiór bramki zakresowej; po uzgodnieniu wejść atomowa aktywacja na świeżym kandydacie. Bez ponawiania matematyki.
+
+
+### 14.12.2026 — AZ1-33, rozliczenie blokady PR #61 i uzgodnienie bazy
+
+Artefakt 16769670942 (scoped-pr.json) potwierdził: resolver PASS, blocking=[], oba defekty integral-domain w RTPC-27 w.4772–4773. Na ITER6 38f1c3d44fa81fc095e040220e9d1b0ea8d6ba73 poprawione już obie dziedziny całkowania S×T, blob 9e3e3c4ddb940d4f6d9f3fd16984dd8030a05e77. Uzgodniono PR #61 na aktualnej bazie, bez force: kandydat b3ad7e002cc40b521275369c5fe3ed90fcab39df, drzewo ef855ab92cd30d56e27fd11dabeaf00fcdc594c2, zachowano wszystkie zmiany ITER6; cztery rejestry zawierają wyłącznie dodatkowy rekord AZ1-32 względem bazy, 9 pozostałych ścieżek nie kolidowało. Diff 13 ścieżek, PR mergeable=true. Komentarz https://github.com/dariusz-piekarz/mathematical_scipts/pull/61#issuecomment-7710392901. Na kandydacie potwierdzono 8/8 rzeczywistych blobów bezpośrednich zależności AZ1-33 zgodnych z raportem preintegration-01 (TOP-04 jest fizycznie w algebraic_topology/04-homotopia-nakrycia-i-komorkowe-modele-przestrzeni.tex). Szkic 7b86f853e9d3e47082502f424063390d88ebaff8 bez zmian. Nowe przebiegi: 49366342753 AZ I - lightweight manifest and migration evidence: success; 49366342757 Sequential compactness terminology: success; 49366342763 Mathematical notation and terminology gate: in_progress; 49366342947 RTPC and FSG - integrated validation: success; 49366343547 Complex analysis I - thirty-two-chapter validation (AZ1-01–32): success; 49366342823 Grading and highest-weight terminology: success. Nie nadano nowych statusów ani nie scalono PR przed kompletem bramek. Bez ponawiania matematyki, kwerendy i wcześniejszego odbioru.
+
+AZ1-33 — Następnie: odbiór bramki 49366342763 i pozostałych wymaganych kontroli PR #61, formalizacja i integracja AZ1-32, atomowa aktywacja AZ1-33. Zachować 18/18 R3/S3 i 14/14 2+1.
+
+### 14.12.2026 — AZ1-33, atomowa aktywacja
+
+PR #61 scalony w 2f26c47ae11c5c321ca65607d473c43b206d9784. Wszystkie bramki PASS. Raport audits/complex_analysis_i/2026-12-14-AZ1-33-activation-01.md; 33/33 master/katalog/manifest/cztery rejestry, 8/8 zgodnych blobów zależności, aktywny blob 6ae05d109a1cc8a1c19b9f329b676438d25e307e, zmiana tylko komentarza szkicu. 19 raportów zachowanych. Przydział AZ1-33 pozostaje aktywny dla odbioru technicznego; nie ponawiać matematyki. Formalne E3/DG-01 oraz CI/PDF/resolver otwarte.
+
+AZ1-33 — Następnie: odbiór testów migracyjnych, resolvera zakresowego, CI/PDF i formalizacja, bez ponawiania matematyki.
+
+### 14.12.2026 — AZ1-33, formalny odbiór zakresowy
+
+Kandydat 6f615c7b21a69cb2f2405e4235353e1977c42bff, baza 6bd7520e19e2de26df2698073993af030cae1767, aktywny blob 6ae05d109a1cc8a1c19b9f329b676438d25e307e. Raport aktywacji i preintegration-01/02 zachowują 18/18 R3/S3, 14/14 dowodów 2+1, 5/5 sekcji i tekst ciągły, 8/8 zgodnych blobów zależności; brak samodzielnych przykładów. Bez ponawiania matematyki. AGENTS.md 763afaeca98643e8f8aed77158cfb218cd010b2c.
+
+- 49374610320 PASS (AZ1-01–33, stabilne AUX/TOC, shared-listings); manifest 49374610112 PASS.
+- 49374610124 PASS: Scoped PR, books=1, full=False, terminology blockers=0; kontrola indeksów i regresji odsyłaczy PASS. Log job 151956361368, artefakt 16800757946.
+- 476 stron, artefakt 16798969972; wizualny odbiór 15/15 stron AZ1-33 (PDF 462–476, druk 455–469), bez zauważonych usterek; log bez overfull i niezdefiniowanych odsyłaczy.
+- Wszystkie 6/6 workflow PR success. Push 49374592583 (BASE=0, globalny skan 1065 plików) wykazał jeden istniejący defekt AT-35, sources/pl/algebraic_topology_candidate/35-ekwiwariantna-topologia-algebraiczna.tex:2305, poza zmianami PR; odpowiednia zakresowa bramka PR PASS. Bez modyfikacji AT.
+
+Formalny E3 (pusty zakres samodzielnych przykładów) i DG-01 oraz R/CI/PDF PASS na powyższym blobie. Integracja PR #63 pozostaje uwarunkowana aktualnymi wymaganymi bramkami GitHub. Nie nadawano statusów innym rozdziałom. Zapis wyłącznie dowodów, bez zmian wejść kompilacji/resolvera.
+
+Raport audits/complex_analysis_i/2026-12-14-AZ1-33-final-scope.md. Następnie: odbiór aktualnych wymaganych bramek i scalenie PR #63; bez ponawiania matematyki, kompilacji i wizualnego PDF przy zgodnych wejściach.
