@@ -2259,3 +2259,9 @@ AZ1-31 — Następnie: atomowa aktywacja na odrębnym kandydacie PR (źródło, 
 Baza 90a62b373eb693eba8e85556c195829ebda334fb; aktywny blob ba1b0318e75e6a1e41767e746ef898c4a1d654d5; zachowany odbiór 2+1 (18/18 jednostek, 15/15 dowodów), jedyna zmiana redakcyjna AM2-39. Raport: audits/complex_analysis_i/2026-12-14-AZ1-31-activation-01.md. Master/katalog/manifest 31/31, cztery rejestry dopisane bez formalnego awansu, test i workflow rozszerzone. Odbiór wykonawczy pozostaje otwarty. Kandydat az1-31-atomic-activation-2026-12-14.
 
 AZ1-31 — Następnie: odbiór techniczny CI/PDF/resolvera kandydata i formalizacja. Bez ponawiania matematyki.
+
+### 14.12.2026 — AZ1-31, odbiór CI i korekta składu
+
+PR #59, kandydat 41224f9b7efd148ccacb47034a296aa88daf4597: 6/6 workflow PASS, PDF 452 strony; log wykazał jedno przekroczenie marginesu (10,46988 pt, w. 1011–1024). Przeniesiono identyczną równość całkową do osobnego wzoru, bez zmian matematyki. Blob ba1b0318e75e6a1e41767e746ef898c4a1d654d5 → 7e18f1072411a0dc6f388256608df14bf45da2a6; manifest i rejestry uzgodnione. Raport: audits/complex_analysis_i/2026-12-14-AZ1-31-technical-repair-02.md. Formalne E3/DG-01 pozostają otwarte do odbioru poprawionego PDF i CI.
+
+AZ1-31 — Następnie: odbiór poprawionego CI/PDF i formalizacja. Bez ponawiania matematyki.
