@@ -1995,3 +1995,7 @@ AZ1-30 — Następnie: centralny odbiór produkcyjnego resolvera, rozliczenie za
 ### 14.12.2026 — AZ1-29/30, spójność notacji miar
 
 Raport: audits/complex_analysis_i/2026-12-14-AZ1-29-30-measure-notation.md. Korekta dwóch źródeł, jeden odczyt zmienionych fragmentów, wcześniejsze odbiory matematyczne zachowane. Aktualny CI/PDF/resolver otwarte. AZ1-29/30 — Następnie: odbiór zmienionych wejść i integracja PR #51; bez ponawiania matematyki.
+
+### 14.12.2026 — AZ1-29/30, formalizacja zakresowa kandydata
+
+Raport: audits/complex_analysis_i/2026-12-14-AZ1-29-30-final-scope.md. Na podstawie istniejących dowodów E3/DG-01 obu rozdziałów oraz R/CI/PDF zapisane na aktualnych blobach w kandydacie PR #51. Nie ponawiano żadnej matematyki ani zaliczonych kontroli. Wspólna bramka RTPC/FSG odrębny FAIL, przekazana właścicielowi. AZ1-30 — Następnie: centralna integracja po rozliczeniu blokady; nie ponawiać odebranych etapów.
