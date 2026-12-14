@@ -150,7 +150,6 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
         source = self.text["18"]
         for forbidden in (
             r"odwzorowań[ęą]",
-            r"\bmapami\b",
             r"otrzymana odwzorowanie",
             r"przybliżona odwzorowanie",
             r"odwzorowanie pozostaje zatem niezmieniona",
@@ -158,7 +157,10 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
         ):
             with self.subTest(pattern=forbidden):
                 self.assertNotRegex(source, forbidden)
-        self.assertIn("ciągłym (a nawet gładkim) odwzorowaniem", source)
+        self.assertIn("otrzymujemy punktowane odwzorowanie do $S^k$.", source)
+        self.assertIn("Możemy wybrać reprezentanta gładkiego.", source)
+        self.assertIn("Interpolacja funkcji", source)
+        self.assertIn("daje homotopię punktowaną do zwykłego", source)
         self.assertIn("przestrzenią docelową jest", source)
         self.assertIn("homotopijne z odwzorowaniem stałym", source)
 
@@ -199,11 +201,20 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
         for token in (
             r"$Q_+\to S^k$",
             r"punktowaną sferą $(S^{n+k},\infty)$",
-            "Przez zmianę parametru czasu zapewniamy",
-            "produktowość na kołnierzach końców.",
+            "Przez złożenie w zmiennej czasu",
+            "niezależną od czasu na kołnierzach końców.",
+            r"g_0,g_1:S^{n+k}\to S^k",
+            r"P=S^{n+k}\times T",
+            r"\widetilde H(x,[t])",
+            r"do $\{q\}$: w kierunkach sfery źródłowej",
+            "względną perturbację DG-15",
+            "i ma zachowane produktowe kołnierze",
             r"$\{\infty\}\times[0,1]$",
-            "produktowo poza oba końce.",
-            "przeciwobrazów końcowych z przedziałami.",
+            "Uzupełniamy osadzenie o produktowe kołnierze",
+            "poza przedziałem i wybieramy metrykę",
+            "Przy końcach jest dokładnie iloczynem",
+            r"$M_i=g_i^{-1}(q)$ z odpowiednim kołnierzem.",
+            "czasu, więc uramowanie jest produktowe i zgadza się",
             r"\label{thm:pt-framed-v9}",
         ):
             with self.subTest(token=token):
@@ -251,27 +262,40 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
     def test_pt_euler_zeros_dimensions_and_exact_references(self):
         source = self.text["18"]
         for fragment in (
-            r"Niech $m\ge1$ i $1\le k\le m$.",
-            r"Dla $k>m$ zbiór $Z(s)$ jest pusty",
-            r"$e(\xi)=0$ w $H^k(Q;\Z)$",
+            r"Niech $m,k$ będą liczbami całkowitymi, $m\ge1$ i" "\n"
+            r"$1\le k\le m$.",
+            r"Niech $m\ge0$, $k\ge1$ będą liczbami całkowitymi,",
+            r"Dla $k>m$ zbiór zer jest pusty, a $e(\xi)=0$;",
+            r"ten sam wzór oznacza równość zer w $H^k(Q;\Z)$.",
+            r"H^k(Q;\Z)\cong H_{m-k}(Q;\Z)=0",
             r"$n\ge0$, $k\ge1$",
         ):
             with self.subTest(fragment=fragment):
                 self.assertIn(fragment, source)
-        # The stereographic coordinate chart is correctly called "mapa".
-        chart = (
-            "W przestrzeni $S^{n+k}$ używamy mapy\n"
-            r"$S^{n+k}\setminus\{\infty\}\cong\R^{n+k}$;"
-        )
-        self.assertEqual(source.count(chart), 1)
-        target_chart = (
+        # Exact reviewed coordinate-chart contexts, including collar charts.
+        charts = (
+            r"mapy stereograficznej $S^{n+k}\setminus\{\infty\}\cong\R^{n+k}$.",
             r"Wybierzmy mapę $\psi$ wokół $q$ o wartościach" "\n"
-            r"w $\R^k$, z $\psi(q)=0$"
+            r"w $\R^k$, z $\psi(q)=0$",
+            r"odwzorowaniem punktowanym. W mapie wokół $\infty$," "\n"
+            r"wysyłającej $\infty$ na zero, wybieramy domknięte kule" "\n"
+            r"promieni $0<a<b$, zawarte w dziedzinie mapy.",
+            r"W mapach nad $M_1$ zmieniamy znak współrzędnej" "\n"
+            "kołnierza po jednej stronie, otrzymując mapy\n"
+            "o współrzędnej normalnej w otwartym przedziale.\n"
+            "Wraz z mapami poza sklejeniem nadają one ilorazowi",
+            "z map kołnierzy oraz map obu wnętrz.",
+            "z lokalnych map i gładkiego podziału jedności:",
+            "W walcu stosujemy mapy rozmaitości z brzegiem.",
         )
-        self.assertEqual(source.count(target_chart), 1)
+        remainder = source
+        for chart in charts:
+            with self.subTest(chart=chart):
+                self.assertEqual(remainder.count(chart), 1)
+                remainder = remainder.replace(chart, "", 1)
         self.assertNotRegex(
-            source.replace(chart, "", 1).replace(target_chart, "", 1),
-            r"\bmapa\b|\bmapy\b|\bmapę\b|\bmapą\b",
+            remainder,
+            r"\b(?:mapa|mapy|mapę|mapą|mapie|map|mapami|mapach)\b",
         )
         for chapter in ("18", "19"):
             src = self.text[chapter]
@@ -306,10 +330,14 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
     def test_morse_compactification_quantifiers_and_handle_extremes(self):
         chapter = self.text["19"]
         for fragment in (
-            r"$p,q,r\in\operatorname{Crit}(f)$",
+            r"dla każdych $p,r\in\operatorname{Crit}(f)$ takich, że",
+            r"$\lambda(p)-\lambda(r)=2$",
+            r"\coprod_{\substack{q\in\operatorname{Crit}(f)\\",
+            r"\lambda(q)=\lambda(p)-1}}",
+            r"\mathcal M(p,q)\times\mathcal M(q,r)",
             r"$\lambda(a)-\lambda(b)-1\ge0$",
             "dokładnie jeden punkt pośredni",
-            r"$D^0=\{*\}$ i $S^{-1}=\varnothing$",
+            r"$D^0=\{0\}$, $S^{-1}=\varnothing$",
             r"Dla $k=0$ dołącza się więc nową składową",
             r"o wymiarze $n\ge0$",
         ):
@@ -329,7 +357,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
         chapter = self.text["19"]
         for fragment in (
             r"o wymiarze $n\ge0$",
-            r"$\lambda\in\{0,\ldots,n\}$",
+            r"$\lambda=\lambda(p)\in\{0,\ldots,n\}$",
             r"$\Phi$ przepływem",
             r"Dla każdego $p\in\operatorname{Crit}(f)$",
             r"Jeśli $p,q\in\operatorname{Crit}(f)$",
@@ -401,7 +429,7 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
         # A chart (coordinate map) is "mapa"; a general mapping is
         # "odwzorowanie". Do not prohibit correctly used "mapa".
         for chart_phrase in (
-            "w mapie wokół $p_i$",
+            "W mapie $x_i\\ne0$ o współrzędnych $y_j=x_j/x_i$ ($j\\ne i$)",
             "W mapie $x_2",
             "w tej mapie",
             "W mapie $x_1",
@@ -419,7 +447,8 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
         chapter = self.text["19"]
         self.assertIn(r"\partial_2=2", chapter)
         self.assertIn(r"\partial_1=0", chapter)
-        self.assertRegex(chapter, r"HM_1=[^\n]*\\cong\\Z/2\\Z")
+        self.assertIn(r"$HM_1(f,g)=\Z/2\Z$ (jądro zerowej różniczki", chapter)
+        self.assertIn(r"$\partial_1$ modulo obraz $\partial_2$)", chapter)
         # 0 -> Z --2--> Z --0--> Z -> 0 gives H2=0, H1=Z/2, H0=Z.
         kernel_d2 = [n for n in range(-50, 51) if 2*n == 0]
         self.assertEqual(kernel_d2, [0])
@@ -428,8 +457,11 @@ class TopologySeventeenEighteenAudit(unittest.TestCase):
 
     def test_morse_rationalization_is_explicit_and_nonredundant(self):
         chapter = self.text["19"]
-        self.assertIn(r"CM_*(f,g)\otimes_{\Z}\Q", chapter)
-        self.assertIn(r"\Q$ jest płaskim $\Z$-modułem", chapter)
+        self.assertIn(r"Niech $C_k=CM_k(f,g)\otimes_{\Z}\Q$ dla $k\in\Z$", chapter)
+        self.assertIn(r"$d_k=\partial_k\otimes\operatorname{id}_{\Q}:" "\n"
+                      r"C_k\to C_{k-1}$", chapter)
+        self.assertIn("Dowodzi to dokładności, a w szczególności płaskości\n"
+                      r"$\Q$ jako $\Z$-modułu.", chapter)
         self.assertIn(r"HM_k(f,g)\otimes_{\Z}\Q", chapter)
         self.assertNotIn("Tensorujmy", chapter)
 
