@@ -134,7 +134,8 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
         self.assertIn(r"\subsetneq W_0=W_1", s)
         self.assertIn(r"\subsetneq W_2=V_\Q", s)
         self.assertIn("izomorfizmem", s)
-        self.assertIn("zerowymi", s)
+        self.assertIn(r"Gdyby $W_0=0$, warunek $NW_2\subseteq W_0$", s)
+        self.assertIn(r"$NW_1\subseteq W_{-1}$ również dawałby $N=0$", s)
         # Matrix for N(e2)=2e0, N(e0)=0, so N²=0, ker=im=Qe0.
         N = ((0, 2), (0, 0))
         N2 = tuple(tuple(sum(N[i][k]*N[k][j] for k in range(2))
@@ -223,7 +224,7 @@ class TopologyTwentyFiveTwentySixAudit(unittest.TestCase):
             r"$\pi(z,w)=zw$",
             r"$zw=s^m$",
             "$\pi$ jest submersją w otoczeniu każdego punktu $C_0\setminus\{x\}$",
-            "Jeżeli $\delta\ne0$, po rozszerzeniu skalarów z $\Z$ do $\Q$ wzór daje transwekcję na $H_1(C_t;\Q)$",
+            r"Jeżeli $\delta\ne0$, po rozszerzeniu skalarów z $\Z$ do $\Q$ wzór daje transwekcję na $H_1(C_t;\Q)$",
             r"\langle\gamma,\delta\rangle\,\delta",
         ):
             with self.subTest(fragment=fragment):

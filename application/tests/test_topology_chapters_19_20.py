@@ -240,10 +240,23 @@ class TopologyNineteenTwentyAudit(unittest.TestCase):
         # A chart is "mapa"; an algebraic mapping is "odwzorowanie".
         # Exempt only the verified chart contexts in this chapter.
         chart_contexts = (
-            "w mapach wokół punktu",
-            "lokalną mapę\nprzestrzeni krzywych",
-            "bez wskazania takiej mapy",
-            "w\nwybranych mapach równanie",
+            "pochodnych wszystkich rzędów w lokalnych mapach",
+            "graniczne leżą w dziedzinach tych map. ponadto wartości $f$ na kolejnych",
+            "wybrać skończenie wiele podprzedziałów i map współrzędnych",
+            "że metryka jest euklidesowa w mapie morse'a.",
+            "jeśli $k=n-\\lambda(q)>0$, wybieramy mapę lokalną",
+            "odjęcia od pola w mapie jego części liniowej w zerze.",
+            "$b=\\{z\\in\\r^n:\\|z\\|\\le\\rho\\}$ leżała w obrazie mapy.",
+            "wybieramy gładką mapę przy $q$ o współrzędnych",
+            "się transwersalnie w $q$; różniczkę mapy w $q$",
+            "przepływu w mapie na przedziale $[0,t]$ z danymi",
+            "wybieramy mapy na sferach wokół $\\theta_0,\\omega_0$,",
+            "mapy iloczynowej. oznaczmy przez $f_t:k\\to",
+            "w tych mapach. z reguły łańcuchowej i zbieżności",
+            "przy sferze $s^0$ lokalna mapa ma wartości w $\\r^0$;",
+            "normalizację czasu i długości szyjki oraz lokalną mapę",
+            "rozmaitości do wektorów bez wskazania takiej mapy;",
+            "załóżmy, że w wybranych mapach szukamy rozwiązania",
         )
         checked = source.lower()
         for context in chart_contexts:

@@ -315,7 +315,7 @@ class AlgebraicTopologyTwentyNineThirtyAudit(unittest.TestCase):
             r"D_RQ_R=\id_{\mathcal Y_\delta},",
             r"$Q_RD_R=\id$",
             r"\mathcal F_R(\xi)=e_R+D_R\xi+N_R(\xi).",
-            "\mathcal F_R(\xi)(s)=P_{R,\xi}(s) \bigl(\dot u_\xi(s)+\nabla_g f(u_\xi(s))\bigr)",
+            r"\mathcal F_R(\xi)(s)=P_{R,\xi}(s) \bigl(\dot u_\xi(s)+\nabla_g f(u_\xi(s))\bigr)",
             "jednowymiarowe oszacowanie Sobolewa",
         ):
             with self.subTest(fragment=fragment):

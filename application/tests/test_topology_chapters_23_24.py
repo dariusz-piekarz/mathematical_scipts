@@ -221,7 +221,9 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
         self.assertIn(
             r"\label{fig:node-normalization-exact-sequence}", src
         )
-        self.assertIn(r"\xrightarrow{\ a\mapsto(a,a)\ }k^2", src)
+        self.assertIn(r"\xrightarrow{\eta_p}k^2", src)
+        self.assertIn(r"$\eta_p(a)=(a,a)$", src)
+        self.assertIn(r"$\Delta_p(a_+,a_-)=a_+-a_-$", src)
         for prime in (2, 3, 5, 7):
             with self.subTest(characteristic=prime):
                 diag = {(a, a) for a in range(prime)}
@@ -238,15 +240,17 @@ class TopologyChaptersTwentyThreeTwentyFourAudit(unittest.TestCase):
 
     def test_nodal_curve_ordinary_and_intersection_cohomology(self):
         src = self.sources["25"]
-        self.assertIn(r"H^1(C;k)=k", src)
-        self.assertIn(r"IH^1(C;k)=0", src)
+        self.assertIn(r"H^i(C;k)\cong k$ dla $i=0,1,2$", src)
+        self.assertIn(r"\xrightarrow{\delta} H^1(C;k)\to0", src)
+        self.assertIn(r"IH^0(C;k)\cong IH^2(C;k)\cong k", src)
+        self.assertIn(r"IH^i(C;k)=0$ w pozostałych stopniach", src)
         self.assertIn(r"\nu_*k_{\mathbb P^1}[1]", src)
         # Global constants on connected P1 map via equal values
         # at both preimages: a-a=0, giving H^1(C;k) = coker(0:k->k).
         for a in range(-8, 9):
             self.assertEqual(a-a, 0)
         self.assertIn(
-            r"Z długiego ciągu kohomologii otrzymujemy fragment", src
+            r"W długim ciągu kohomologii snopów", src
         )
 
     def test_nodal_normalization_is_small_but_surface_blowup_not(self):
