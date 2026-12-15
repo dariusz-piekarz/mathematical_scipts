@@ -2939,3 +2939,9 @@ Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-07.md`, commit
 Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-08.md`, commit 88facf04a4262c16a6ad66037df6de2875d22518. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 4/4 jednostek, 4/4 dowodów. Zależności 8/8 zgodne z ITER6 df0e86f34f1e504ad0dfd72ee629de09b96464af, 12 kwalifikowanych celów sprawdzone. Pierwsza stabilizacja 25/25, druga narastająco 16/25 jednostek, 14/22 dowodów, 3/5 pełnych sekcji; sekcja 4 częściowo 4/7. Statyka zachowana na identycznym blobie, bez ponawiania. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
 
 **AZ1-35 — Następnie:** druga stabilizacja sekcji 4, partia 2 — sumowanie po siatce, twierdzenie Mergelyana i kryterium równości algebr (trzy jednostki, trzy dowody). Bez ponawiania partii 1 ani sekcji 1–3 drugiej rundy.
+
+### 15.12.2026 — AZ1-35, druga stabilizacja sekcji 4, partia 2
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-09.md`, commit eb6a7f0086adce4e4b6cc163340e6892bac58295. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 3/3 jednostek, 3/3 dowodów; sekcja 4 domknięta w drugiej rundzie 7/7. Pierwsza stabilizacja 25/25, druga narastająco 19/25 jednostek, 17/22 dowodów, 4/5 sekcji. Przyrost ITER6 df0e86f34f1e504ad0dfd72ee629de09b96464af -> 01aa32c3cf0cfbbd5c0a9a1644b8e2ae1e02feee dotyczy tylko raportu RTPC; zależności i statyka zachowane. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
+
+**AZ1-35 — Następnie:** druga stabilizacja sekcji 5 — łuki Jordana, klasyczny Walsh, lemat interpolacyjny, aproksymacja wielomianowa z interpolacją i Walsh wymierny (sześć jednostek, pięć dowodów). Bez ponawiania sekcji 1–4 drugiej rundy.
