@@ -21,6 +21,11 @@ on:
       - '.github/workflows/ci-at-dg-shared-pdf.yml'
       - 'tools/ci_at_dg_shared_pdf.py'
       - 'tools/test_ci_at_dg_shared_pdf.py'
+      - 'application/tests/test_at_dg_pairwise_03_06_09_10.py'
+      - 'application/tests/test_at_dg_pairwise_21_17.py'
+      - 'application/tests/test_at_dg_pairwise_17_19.py'
+      - 'application/tests/test_at_dg_pairwise_11_17.py'
+      - 'application/config/KANDYDACI_SCALEN_AT_DG_ETAP_02.json'
       - '.github/workflows/ci-pdf-scope.yml'
       - 'tools/audit_ci_scope_inventory.py'
       - 'catalog/ci_noncompile_inputs.json'
@@ -46,6 +51,11 @@ on:
       - '.github/workflows/ci-at-dg-shared-pdf.yml'
       - 'tools/ci_at_dg_shared_pdf.py'
       - 'tools/test_ci_at_dg_shared_pdf.py'
+      - 'application/tests/test_at_dg_pairwise_03_06_09_10.py'
+      - 'application/tests/test_at_dg_pairwise_21_17.py'
+      - 'application/tests/test_at_dg_pairwise_17_19.py'
+      - 'application/tests/test_at_dg_pairwise_11_17.py'
+      - 'application/config/KANDYDACI_SCALEN_AT_DG_ETAP_02.json'
       - '.github/workflows/ci-pdf-scope.yml'
       - 'tools/audit_ci_scope_inventory.py'
       - 'catalog/ci_noncompile_inputs.json'
@@ -69,6 +79,39 @@ jobs:
       - run: python tools/test_ci_me_gmt_shared_pdf.py -v
       - run: python tools/test_ci_at_dg_shared_pdf.py -v
       - run: python tools/check_math_standards.py --self-test
+  at-dg-updated-regressions:
+    # Only the four explicitly changed source-preservation tests, no TeX.
+    # On a production push the existing paired workflow remains responsible.
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/ci-global-scope-contract-2026-12-15')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Run only changed comparative regressions
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            test "$(git rev-parse HEAD^2)" = "$PR_HEAD"
+            BASE=$(git rev-parse HEAD^1)
+          else
+            BASE="$CI_BEFORE"
+            git merge-base --is-ancestor "$BASE" "$GITHUB_SHA"
+          fi
+          for n in 03_06_09_10 21_17 17_19 11_17; do
+            p="application/tests/test_at_dg_pairwise_$n.py"
+            extra="$p"
+            if [ "$n" = 03_06_09_10 ]; then extra=application/config/KANDYDACI_SCALEN_AT_DG_ETAP_02.json; fi
+            if ! git diff --quiet "$BASE" "$GITHUB_SHA" -- "$p" "$extra"; then
+              python3 -m unittest discover -s application/tests -p "test_at_dg_pairwise_$n.py" -v
+            else
+              echo "$n: NOT_REQUIRED"
+            fi
+          done
   historical-routing:
     # Read-only historical reproduction on the infrastructure branch.
     # No resolver indices, LaTeX or AP acceptance.

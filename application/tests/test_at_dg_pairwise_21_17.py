@@ -41,14 +41,18 @@ class PoincareHopfRelativeEulerAudit(unittest.TestCase):
             # X(x)=-x: antipodal map degree sign det(-I_n).
             self.assertEqual((-1)**n, 1 if n % 2 == 0 else -1)
         self.assertIn(r"\label{thm:PH-stopien-brzegowy-21}", self.at)
-        self.assertIn(r"\partial V]=[\partial U]", self.at)
+        # The revised proof identifies the ambient homology group and
+        # includes both inclusion-induced maps and the orientation sign.
+        compact = re.sub(r"\s+", "", self.at)
+        self.assertIn(r"[\partial V]=(\iota_0)_*[\partial U]-\sum_{j=1}^N(\iota_j)_*[\partial B_j]".replace(" ", ""), compact)
+        self.assertIn(r"0=\deg(u|_{\partial U})[S^{n-1}]-\sum_{j=1}^N\deg(u|_{\partial B_j})[S^{n-1}]", compact)
         self.assertIn(r"\operatorname{ind}_{p_j}(X)", self.at)
 
     def test_constant_vector_field_has_boundary_degree_zero(self):
         vals = [complex(1, 0) for _ in range(64)]
         self.assertEqual(winding(vals), 0)
         self.assertIn(r"X_0(x)=e_1", self.at)
-        self.assertIn(r"\deg(X_0/\|X_0\|)=0", self.at)
+        self.assertIn(r"\deg\left(\left.\frac{X_0}{\|X_0\|}\right|_{S^{n-1}}\right)=0", self.at)
         self.assertIn(r"\label{prz:PH-stopien-dysk-trzy-pola-21}", self.at)
 
     def test_outward_disc_field_has_degree_one(self):
@@ -56,7 +60,7 @@ class PoincareHopfRelativeEulerAudit(unittest.TestCase):
         vecs = [complex(cos(t), sin(t)) for t in angles]
         self.assertEqual(winding(vecs), 1)
         self.assertIn(r"X_+(x)=x", self.at)
-        self.assertIn(r"\deg(X_+/\|X_+\|)=1", self.at)
+        self.assertIn(r"\deg\left(\left.\frac{X_+}{\|X_+\|}\right|_{S^{n-1}}\right)=1", self.at)
 
     def test_annulus_inner_boundary_has_opposite_induced_orientation(self):
         n = 128
