@@ -56,7 +56,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  scope:
+    uses: ./.github/workflows/ci-pdf-scope.yml
+    with:
+      workflow: graph-and-knot-global-audit
   structural-audit:
+    needs: scope
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -129,6 +134,8 @@ jobs:
           path: audit_output/graph_knot_global_audit.json
 
   full-book-pdf:
+    needs: scope
+    if: needs.scope.outputs.required == 'true' || needs.scope.outputs.reader_required == 'true'
     # Pin the TeX job to a runner with stable Ubuntu package repositories.
     # ubuntu-latest may move to an image with unavailable texlive apt candidates.
     runs-on: ubuntu-24.04
@@ -147,6 +154,7 @@ jobs:
             texlive-latex-base texlive-latex-recommended texlive-latex-extra \
             texlive-lang-polish texlive-pictures lmodern poppler-utils python3-pil
       - name: Compile the complete book (42 source files) three times
+        if: needs.scope.outputs.required == 'true'
         run: |
           mkdir -p audit_output
           cd books/pl
@@ -176,6 +184,7 @@ jobs:
             exit 1
           fi
       - name: Render every graph and knot figure through the Atlas standalone renderer
+        if: needs.scope.outputs.reader_required == 'true'
         run: |
           /usr/bin/python3 application/scripts/test_audit_figure_png.py
           /usr/bin/python3 application/scripts/audit_graph_figure_previews.py --report audit_output/graph_and_knot_reader_figures.json

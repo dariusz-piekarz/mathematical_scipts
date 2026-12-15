@@ -20,7 +20,12 @@ on:
 permissions:
   contents: read
 jobs:
+  scope:
+    uses: ./.github/workflows/ci-pdf-scope.yml
+    with:
+      workflow: algebraic-geometry-final-acceptance
   resolver:
+    needs: scope
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -74,11 +79,13 @@ jobs:
             application/data/alg_final_resolver.json
           if-no-files-found: warn
   compile:
+    needs: scope
+    if: needs.scope.outputs.required == 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        book: [algebraic_geometry, algebraic_geometry_volume_ii, algebraic_geometry_volume_iii]
+        book: ${{ fromJSON(needs.scope.outputs.books) }}
     steps:
       - uses: actions/checkout@v4
       - name: Validate explicit CI request and exact checkout

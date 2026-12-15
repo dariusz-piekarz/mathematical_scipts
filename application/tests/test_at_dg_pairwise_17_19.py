@@ -43,7 +43,8 @@ class BordismHandlesAudit(unittest.TestCase):
         reflected_angles = [(-t) % 360 for t in range(0, 360, 30)]
         self.assertEqual(reflected_angles[:4], [0, 330, 300, 270])
         self.assertIn(r"r(z)=\overline z", self.at)
-        self.assertIn(r"\partial V_-=(S^1\times[0,1])", self.at)
+        self.assertIn(r"$I=[0,1]$", self.at)
+        self.assertIn(r"\partial V_-=(S^1\times I)/((z,1)\sim(\overline z,0))=K", self.at)
         self.assertIn(r"\deg h=-1", self.dg)
         self.assertIn(r"\label{fig:skrecony-uchwyt-klein-24}", self.dg)
 
@@ -62,7 +63,7 @@ class BordismHandlesAudit(unittest.TestCase):
         # Mapping tori of circle homeomorphisms have chi = 0;
         # torus: one 0-cell, two 1-cells, one 2-cell.
         self.assertEqual(1 - 2 + 1, 0)
-        self.assertIn(r"\chi(T^2)=\chi(K)=0", self.at)
+        self.assertIn(r"\chi(T^2)=\chi(K)=1-2+1=0", self.at)
         self.assertIn(r"[T^2]=[K]=0", self.at)
 
     def test_handle_chirurgy_boundary_dimensions(self):

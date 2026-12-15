@@ -64,7 +64,12 @@ on:
   workflow_call:
 
 jobs:
+  scope:
+    uses: ./.github/workflows/ci-pdf-scope.yml
+    with:
+      workflow: linear-algebra-chapter
   compile-and-validate:
+    needs: scope
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -222,10 +227,12 @@ jobs:
       - name: Verify mathematical TeX sources are not mutated by tests
         run: git diff --exit-code -- chapters/pl/linear_algebra chapters/pl/control_theory books/pl/linear_algebra.tex books/pl/control_theory.tex
       - name: Install TeX
+        if: needs.scope.outputs.required == 'true'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-lang-polish
       - name: Compile AL then TS until auxiliary files stabilize
+        if: needs.scope.outputs.required == 'true'
         working-directory: books/pl
         run: |
           set -eu
@@ -241,6 +248,7 @@ jobs:
           done
           test "$stable" = 1
       - name: Verify compilation artifact and unresolved references
+        if: needs.scope.outputs.required == 'true'
         shell: bash
         run: |
           test -s books/pl/linear_algebra.pdf
@@ -254,6 +262,7 @@ jobs:
             exit 1
           fi
       - name: Verify control theory compilation
+        if: needs.scope.outputs.required == 'true'
         run: |
           test -s books/pl/control_theory.pdf
           test -s books/pl/control_theory.log
@@ -263,6 +272,7 @@ jobs:
           python tools/generate_measure_manifests.py --book AL --check
           python tools/generate_measure_manifests.py --book TS --check
       - name: Export latest audited chapter as a standalone PDF
+        if: needs.scope.outputs.required == 'true'
         shell: bash
         run: |
           python -m pip install --quiet pypdf==5.9.0
@@ -272,23 +282,26 @@ jobs:
             --latest
           test -s books/pl/linear_algebra_aktualny_rozdzial.pdf
       - name: Upload standalone current chapter PDF
+        if: needs.scope.outputs.required == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: linear-algebra-current-chapter
           path: books/pl/linear_algebra_aktualny_rozdzial.pdf
           if-no-files-found: error
       - name: Export latest control theory chapter
+        if: needs.scope.outputs.required == 'true'
         run: |
           python tools/export_linear_algebra_chapter_pdf.py --input books/pl/control_theory.pdf --output books/pl/control_theory_aktualny_rozdzial.pdf --latest
           test -s books/pl/control_theory_aktualny_rozdzial.pdf
       - name: Upload standalone control theory chapter
+        if: needs.scope.outputs.required == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: control-theory-current-chapter
           path: books/pl/control_theory_aktualny_rozdzial.pdf
           if-no-files-found: error
       - name: Export revised chapter 14 PDF
-        if: contains(github.event.head_commit.message, 'LA-14')
+        if: needs.scope.outputs.required == 'true' && contains(github.event.head_commit.message, 'LA-14')
         shell: bash
         run: |
           python tools/export_linear_algebra_chapter_pdf.py \
@@ -297,7 +310,7 @@ jobs:
             --chapter 14
           test -s books/pl/linear_algebra_rozdzial_14.pdf
       - name: Upload revised chapter 14 PDF
-        if: contains(github.event.head_commit.message, 'LA-14')
+        if: needs.scope.outputs.required == 'true' && contains(github.event.head_commit.message, 'LA-14')
         uses: actions/upload-artifact@v4
         with:
           name: linear-algebra-chapter-14

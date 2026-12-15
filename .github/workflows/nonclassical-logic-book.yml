@@ -18,7 +18,12 @@ on:
   workflow_call:
 
 jobs:
+  scope:
+    uses: ./.github/workflows/ci-pdf-scope.yml
+    with:
+      workflow: nonclassical-logic-book
   validate-ncl:
+    needs: scope
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,36 +35,42 @@ jobs:
       - name: Validate NCL sources and finite quantum model
         run: python -m unittest tools.tests.test_nonclassical_logic -v
       - name: Prepare logic and set theory references
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: logic_and_set_theory.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Prepare model theory references
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: model_theory.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Prepare general topology references
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: general_topology.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Prepare measure theory references
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: measure_theory.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Compile nonclassical logic PDF
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: nonclassical_logic.tex
           working_directory: books/pl
           args: -pdf -g -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Validate final NCL PDF and log
+        if: needs.scope.outputs.required == 'true'
         working-directory: books/pl
         run: |
           test -s nonclassical_logic.pdf
@@ -68,7 +79,7 @@ jobs:
             exit 1
           fi
       - name: Archive NCL PDF and log
-        if: always()
+        if: always() && needs.scope.outputs.required == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: nonclassical-logic-pdf

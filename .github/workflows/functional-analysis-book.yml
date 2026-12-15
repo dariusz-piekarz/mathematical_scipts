@@ -42,7 +42,12 @@ permissions:
   contents: read
 
 jobs:
+  scope:
+    uses: ./.github/workflows/ci-pdf-scope.yml
+    with:
+      workflow: functional-analysis-book
   full-book:
+    needs: scope
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -80,35 +85,35 @@ jobs:
       - name: Audit staged DT/HA migration
         run: python3 tools/audit_distribution_harmonic_split.py > dt-ha-preflight.json
       - name: Compile actual master with title and table of contents
-        if: always()
+        if: always() && needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: functional_analysis.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Compile distribution theory with AF reference context
-        if: always()
+        if: always() && needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: distribution_theory.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Recompile AF after DT reference generation
-        if: always()
+        if: always() && needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: functional_analysis.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Compile independent harmonic analysis book
-        if: always()
+        if: always() && needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: harmonic_analysis.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Verify PDF and final diagnostics
-        if: always()
+        if: always() && needs.scope.outputs.required == 'true'
         run: |
           set -e
           if ! command -v pdftotext >/dev/null; then

@@ -56,7 +56,12 @@ on:
   workflow_call:
 
 jobs:
+  scope:
+    uses: ./.github/workflows/ci-pdf-scope.yml
+    with:
+      workflow: logic-and-set-theory-chapter
   validate-chapters:
+    needs: scope
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -357,60 +362,70 @@ jobs:
       - name: Verify complete metamathematics integration and portable preamble
         run: python -m unittest tools.tests.test_metamathematics_integration -v
       - name: Compile logic and set theory PDF (first pass)
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: logic_and_set_theory.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Compile model theory PDF
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: model_theory.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Compile metamathematics PDF
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: metamathematics.tex
           working_directory: books/pl
           args: -pdf -g -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Recompile logic and set theory with model theory references
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: logic_and_set_theory.tex
           working_directory: books/pl
           args: -pdf -g -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Recompile model theory with cross-book references
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: model_theory.tex
           working_directory: books/pl
           args: -pdf -g -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Recompile metamathematics with cross-book references
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: metamathematics.tex
           working_directory: books/pl
           args: -pdf -g -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Compile general_topology AUX for nonclassical logic
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: general_topology.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Compile measure_theory AUX for nonclassical logic
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: measure_theory.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Compile nonclassical logic with external references
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: nonclassical_logic.tex
           working_directory: books/pl
           args: -pdf -g -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Check all four compiled PDFs and logs
+        if: needs.scope.outputs.required == 'true'
         shell: bash
         run: |
           test -s books/pl/logic_and_set_theory.pdf
@@ -435,7 +450,7 @@ jobs:
               print("Documented forward references (not yet imported):", sorted(refs))
           PY
       - name: Archive logic and set theory PDF and log
-        if: always()
+        if: always() && needs.scope.outputs.required == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: logic-and-model-theory-pdfs

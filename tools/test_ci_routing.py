@@ -1,6 +1,7 @@
 """Static routing contract for scoped CI, not a GitHub Actions emulator."""
 from pathlib import Path
 import re
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -192,7 +193,11 @@ class RoutingTests(unittest.TestCase):
         self.assertIn("for book in AA AP TG TR LIE DA", manifests)
         algebra_validation = (WORKFLOWS / "aa-tg-validation.yml").read_text(encoding="utf-8")
         self.assertIn("for book in AA AP TG TR LIE DA AL", algebra_validation)
-        self.assertEqual(algebra_validation.count("for book in category_theory linear_algebra abstract_algebra"), 3)
+        from ci_pdf_scope import execution_body, AUX_EXECUTION_BOOKS
+        self.assertEqual(algebra_validation.count("for book in $SCOPE_BOOKS; do"),3)
+        normalized=execution_body(algebra_validation,"aa-tg-validation")
+        self.assertIsNotNone(normalized)
+        self.assertEqual(normalized.count("for book in category_theory linear_algebra abstract_algebra"),3)
         self.assertIn("books/pl/category_theory.pdf", algebra_validation)
         self.assertIn("books/pl/category_theory.log", algebra_validation)
         self.assertIn("kpsewhich stmaryrd.sty", algebra_validation)
@@ -206,8 +211,12 @@ class RoutingTests(unittest.TestCase):
             self.assertIn("books/pl/commutative_algebra.pdf", source)
             self.assertIn("books/pl/commutative_algebra.aux", source)
             self.assertIn("books/pl/commutative_algebra.toc", source)
-            loops = re.findall(r"for book in ([^;\n]+); do", source)
+            self.assertIn("commutative_algebra",AUX_EXECUTION_BOOKS[name])
+            normalized=execution_body(source,name)
+            self.assertIsNotNone(normalized)
+            loops = re.findall(r"for book in ([^;\n]+); do", normalized)
             self.assertGreaterEqual(sum("commutative_algebra" in loop.split() for loop in loops), 2)
+            self.assertEqual(source.count("for book in $SCOPE_BOOKS; do"),3 if name=="aa-tg-validation" else 2)
         router = (WORKFLOWS / "ci-structure-router-books.yml").read_text(encoding="utf-8")
         for job in ("algebra-regressions", "algebra-books", "differential-algebra"):
             block = re.search(r"^  " + job + r":\n((?:    [^\n]*\n)+)", router, re.M)[1]
@@ -285,7 +294,12 @@ class RoutingTests(unittest.TestCase):
         self.assertIn("candidate_sha:", full)
         self.assertIn("validation_pass:", full)
         self.assertIn("if: github.event_name == 'push' && !inputs.candidate_sha", full)
-        self.assertEqual(full.count("    needs: request-identity"), 3)
+        consumers = re.findall(r"^  ([a-z-]+):\n    needs: request-identity\n    if: needs\.request-identity\.outputs\.mode == '([a-z]+)'$", full, re.M)
+        self.assertCountEqual(consumers, [
+            ("windows-tests", "full"), ("reader-ui", "full"),
+            ("index-and-test", "full"), ("scoped-source-regressions", "scoped"),
+        ])
+        self.assertEqual(full.count("    needs: request-identity"), 4)
         self.assertIn("--workflow mathematical-library-app", full)
         retained_steps = [
             "Require exact pinned checkout identity", "Install dependencies",
@@ -396,13 +410,19 @@ class RoutingTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertIn("  workflow_dispatch:", source)
                 if name == "rtpc-fsg-validation":
-                    # The scope job is a read-only PR classifier, not a
-                    # compilation job. Non-PR events must route to validation.
+                    # The scope job is a read-only PR/push classifier, not a
+                    # compilation job. Only explicit dispatch/marker bypasses scope.
                     scope, sep, validation = source.partition("\n  validation:\n")
                     self.assertTrue(sep)
                     self.assertEqual(scope.count("      - uses: actions/checkout@v4\n"), 1)
                     self.assertIn("fetch-depth: 0", scope)
-                    self.assertIn('if [ "$GITHUB_EVENT_NAME" != pull_request ]; then\n            echo "required=true" >> "$GITHUB_OUTPUT"\n            exit 0\n          fi', scope)
+                    self.assertIn('if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then', scope)
+                    self.assertIn('elif [ "$GITHUB_EVENT_NAME" = pull_request ]; then', scope)
+                    self.assertIn('elif [ "$GITHUB_EVENT_NAME" = push ]; then', scope)
+                    self.assertIn('BASE="$CI_BEFORE"', scope)
+                    self.assertIn('git merge-base --is-ancestor "$BASE" "$GITHUB_SHA"', scope)
+                    self.assertIn("= '.github/ci-requests/rtpc-fsg-validation.json' ]; then", scope)
+                    self.assertNotIn('if [ "$GITHUB_EVENT_NAME" != pull_request ]; then', scope)
                     self.assertIn('test "$(git rev-parse HEAD)" = "$GITHUB_SHA"', scope)
                     self.assertIn('test "$(git rev-parse HEAD^2)" = "$PR_HEAD"', scope)
                     self.assertIn('git merge-base --is-ancestor "$EVENT_BASE" "$BASE"', scope)
@@ -419,6 +439,83 @@ class RoutingTests(unittest.TestCase):
                 self.assertEqual(source.count(f"run: python3 tools/validate_ci_request.py --workflow {name} "), checkouts)
                 self.assertEqual(source.count("      - name: Validate explicit CI request and exact checkout\n"), checkouts)
 
+
+
+class ListingPreviewRoutingTests(unittest.TestCase):
+    def test_exact_inputs_and_manual(self):
+        from ci_listing_preview import required, INPUTS, check_closure
+        check_closure(ROOT)
+        for path in INPUTS:
+            self.assertTrue(required({path}, "push"), path)
+        for path in ("books/pl/complex_analysis_i.tex", "application/config/preambles/AP.tex",
+                     "tools/sync_code_listings.py", "chapters/pl/commutative_algebra/22-test.tex"):
+            self.assertFalse(required({path}, "push"), path)
+        self.assertTrue(required(set(), "workflow_dispatch"))
+        with self.assertRaises(ValueError):
+            required(set(), "pull_request")
+        source = (WORKFLOWS / "global-code-listings.yml").read_text(encoding="utf-8")
+        self.assertIn("run: python3 tools/sync_code_listings.py --check", source)
+        self.assertEqual(source.count("if: steps.preview.outputs.required == 'true'"), 3)
+        self.assertIn("fetch-depth: 0", source)
+
+    def test_unreviewed_preview_input_blocks(self):
+        from ci_listing_preview import check_closure, FIXTURE, STYLE
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            for path in (FIXTURE, STYLE):
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_text((ROOT / path).read_text(encoding="utf-8"), encoding="utf-8")
+            check_closure(root)
+            with (root / STYLE).open("a", encoding="utf-8") as f:
+                f.write(r"\input{unreviewed.tex}")
+            with self.assertRaises(ValueError):
+                check_closure(root)
+
+
+
+class AtlasStandaloneScopeTests(unittest.TestCase):
+    def test_exact_pure_modules_only(self):
+        from ci_atlas_scope import select, MODULES
+        all_paths = set(MODULES)
+        self.assertEqual(len(all_paths), 7)
+        for path, module in MODULES.items():
+            self.assertEqual(select({path}, "push"), {"mode": "scoped", "modules": [module]})
+        self.assertEqual(select(all_paths, "push")["modules"], sorted(MODULES.values()))
+        for extra in ("application/backend/latex_parser.py", "application/config/ALIASY_PO_SCALENIACH.json",
+                      "application/tests/test_ap_migration.py", "catalog/books.json", "docs/pl/example.md"):
+            self.assertEqual(select(all_paths | {extra}, "push")["mode"], "full")
+        self.assertEqual(select(set(), "push")["mode"], "full")
+        self.assertEqual(select(all_paths, "push", pinned=True)["mode"], "full")
+        self.assertEqual(select(all_paths, "push", explicit=True)["mode"], "full")
+        self.assertEqual(select(all_paths, "workflow_dispatch")["mode"], "full")
+        self.assertEqual(select(all_paths, "workflow_call")["mode"], "full")
+
+    def test_unreviewed_module_relationship_falls_back(self):
+        from ci_atlas_scope import reviewed_independence, MODULES
+        path, module = next(iter(MODULES.items()))
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            p = root / path
+            p.parent.mkdir(parents=True)
+            p.write_text("import unittest", encoding="utf-8")
+            self.assertTrue(reviewed_independence(root, [module]))
+            p.write_text("import numpy", encoding="utf-8")
+            self.assertFalse(reviewed_independence(root, [module]))
+            p.write_text("import unittest", encoding="utf-8")
+            (p.parent / "test_other.py").write_text("import " + module, encoding="utf-8")
+            self.assertFalse(reviewed_independence(root, [module]))
+
+    def test_full_atlas_jobs_and_pinned_identity_preserved(self):
+        wf = (WORKFLOWS / "mathematical-library-app.yml").read_text(encoding="utf-8")
+        self.assertEqual(wf.count("if: needs.request-identity.outputs.mode == 'full'"), 3)
+        self.assertIn("if: needs.request-identity.outputs.mode == 'scoped'", wf)
+        self.assertIn("matrix:\n        os: [ubuntu-latest, windows-latest]", wf)
+        self.assertIn("PINNED_SHA: ${{ inputs.candidate_sha }}", wf)
+        self.assertIn('if [ -n "$PINNED_SHA" ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then', wf)
+        self.assertIn("printf 'mode=full\\nmodules=[]\\n'", wf)
+        self.assertIn("ATLAS_VALIDATION_PASS: ${{ inputs.validation_pass || 'standalone' }}", wf)
+        self.assertIn("Run full native Windows suite and classify every skip", wf)
+        self.assertIn("Test real browser Explorer, reader and graph", wf)
 
 if __name__ == "__main__":
     unittest.main()

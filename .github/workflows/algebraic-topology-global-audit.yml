@@ -23,7 +23,12 @@ on:
   workflow_call:
 
 jobs:
+  scope:
+    uses: ./.github/workflows/ci-pdf-scope.yml
+    with:
+      workflow: algebraic-topology-global-audit
   validate-complete-book:
+    needs: scope
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -52,6 +57,7 @@ jobs:
           python3 -m unittest discover -s application/tests \
             -p 'test_topology*.py' -v
       - name: Install TeX and PDF inspection utilities
+        if: needs.scope.outputs.required == 'true'
         run: |
           sudo apt-get update -qq
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
@@ -59,6 +65,7 @@ jobs:
             texlive-pictures texlive-lang-polish texlive-fonts-recommended lmodern \
             poppler-utils
       - name: Triple-compile the ACTUAL full book with TOP-00
+        if: needs.scope.outputs.required == 'true'
         working-directory: books/pl
         run: |
           pdflatex -interaction=nonstopmode -halt-on-error -file-line-error algebraic_topology.tex \

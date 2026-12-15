@@ -1,0 +1,866 @@
+name: ME GMT shared full PDFs - grouped technical audit
+# Explicit opt-in; legacy status contexts and triggers remain unchanged.
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - '.github/ci-requests/ci-me-gmt-shared-pdf.json'
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 'ALL or comma-separated GMT01,...,GMT07'
+        default: 'ALL'
+        type: string
+permissions:
+  contents: read
+jobs:
+  request:
+    runs-on: ubuntu-latest
+    outputs:
+      chapters: ${{ steps.scope.outputs.chapters }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: scope
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+          REQUEST_SCOPE: ${{ inputs.scope }}
+        run: python3 tools/ci_me_gmt_shared_pdf.py request --output "$GITHUB_OUTPUT"
+  producer:
+    needs: request
+    runs-on: ubuntu-latest
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require exact candidate
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Install LaTeX packages including lmodern and Polish babel
+        timeout-minutes: 12
+        run: |
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o DPkg::Lock::Timeout=60 update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o DPkg::Lock::Timeout=60 install -y --no-install-recommends \
+            latexmk lmodern texlive-latex-base texlive-latex-recommended \
+            texlive-latex-extra texlive-fonts-recommended texlive-lang-polish poppler-utils
+      - name: Compile ME then GMT with cross-references
+        run: |
+          cd books/pl
+          latexmk -recorder -pdf -interaction=nonstopmode -halt-on-error -file-line-error measure_theory.tex
+          latexmk -recorder -pdf -interaction=nonstopmode -halt-on-error -file-line-error geometric_measure_theory.tex
+      - name: Verify book log and output PDF
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          pdf = Path('books/pl/measure_theory.pdf')
+          log = Path('books/pl/measure_theory.log')
+          assert pdf.is_file() and pdf.stat().st_size > 10000, 'Missing or empty book PDF'
+          content = log.read_text(encoding='utf-8', errors='replace') + '\n' + Path('books/pl/geometric_measure_theory.log').read_text(encoding='utf-8', errors='replace')
+          assert Path('books/pl/geometric_measure_theory.pdf').stat().st_size > 10000
+          for phrase in ('There were undefined references', 'There were undefined citations', 'Rerun to get cross-references right'):
+              assert phrase not in content, f'Unresolved full-book cross-reference: {phrase}'
+          print('Full book PDF:', pdf.stat().st_size, 'bytes, no unresolved references')
+          PY
+      - name: Pack exact shared full-book outputs
+        run: python3 tools/ci_me_gmt_shared_pdf.py pack --directory "$RUNNER_TEMP/me-gmt-bundle"
+      - uses: actions/upload-artifact@v4
+        id: upload
+        with:
+          name: me-gmt-shared-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/me-gmt-bundle/
+          if-no-files-found: error
+  consumers:
+    needs: [request, producer]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        chapter: ${{ fromJSON(needs.request.outputs.chapters) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Require exact candidate
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Selected chapter syntax and source regressions
+        env:
+          CHAPTER: ${{ matrix.chapter }}
+        run: |
+          python -m py_compile "tools/tests/test_measure_theory_ch$CHAPTER.py"
+          python -m unittest discover -s tools/tests -p "test_measure_theory_ch$CHAPTER.py" -v
+      - name: Run historical migration regressions
+        if: matrix.chapter == 30
+        run: python -m unittest discover -s tools/tests -p 'test_measure_theory_migrated_ch30.py' -v
+      - name: Audit cross-file labels, references and ME/GMT structure
+        run: python -m unittest discover -s tools/tests -p 'test_measure_theory_book_integrity.py' -v
+      - name: Install LaTeX packages including lmodern and Polish babel
+        timeout-minutes: 12
+        run: |
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o DPkg::Lock::Timeout=60 update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o DPkg::Lock::Timeout=60 install -y --no-install-recommends \
+            latexmk lmodern texlive-latex-base texlive-latex-recommended \
+            texlive-latex-extra texlive-fonts-recommended texlive-lang-polish poppler-utils
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.producer.outputs.artifact_id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/me-gmt-bundle
+      - name: Verify and restore exact full-book outputs
+        run: python3 tools/ci_me_gmt_shared_pdf.py restore --directory "$RUNNER_TEMP/me-gmt-bundle"
+      - name: Verify book log and output PDF
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          pdf = Path('books/pl/measure_theory.pdf')
+          log = Path('books/pl/measure_theory.log')
+          assert pdf.is_file() and pdf.stat().st_size > 10000, 'Missing or empty book PDF'
+          content = log.read_text(encoding='utf-8', errors='replace') + '\n' + Path('books/pl/geometric_measure_theory.log').read_text(encoding='utf-8', errors='replace')
+          assert Path('books/pl/geometric_measure_theory.pdf').stat().st_size > 10000
+          for phrase in ('There were undefined references', 'There were undefined citations', 'Rerun to get cross-references right'):
+              assert phrase not in content, f'Unresolved full-book cross-reference: {phrase}'
+          print('Full book PDF:', pdf.stat().st_size, 'bytes, no unresolved references')
+          PY
+      - name: Generate isolated GMT chapter 01 with verified external cross-references
+        if: matrix.chapter == 24
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          root = Path('books/pl')
+          source_path = Path('chapters/pl/geometric_measure_theory/01-twierdzenia-pokryciowe-vitaliego-i-besicovitcha.tex')
+          chapter = source_path.read_text(encoding='utf-8')
+          own = set(re.findall(r'\\label\{([^}]+)\}', chapter))
+          referenced = set(re.findall(r'\\(?:ref|eqref|pageref|autoref|nameref)\{([^}]+)\}', chapter))
+          needed = referenced - own
+          assert own, 'Missing local labels'  # A self-contained chapter may have no external references.
+
+          # The full book is compiled first; import only GMT chapter 01's
+          # external references from the full book.
+          aux = (root / 'geometric_measure_theory.aux').read_text(encoding='utf-8')
+          selected = []
+          found = set()
+          for line in aux.splitlines():
+              match = re.match(r'\\newlabel\{([^}]+)\}', line)
+              if match and match.group(1) in needed:
+                  label = match.group(1)
+                  assert label not in found, f'Duplicate label: {label}'
+                  selected.append(line)
+                  found.add(label)
+          me_aux = (root / 'measure_theory.aux').read_text(encoding='utf-8')
+          me_selected = [line for line in me_aux.splitlines() if (m := re.match(r'\\newlabel\{([^}]+)\}', line)) and m.group(1) in needed - found]
+          assert needed == found | {re.match(r'\\newlabel\{([^}]+)\}', line).group(1) for line in me_selected}
+          (root / 'gmt01_me_external.aux').write_text('\n'.join(me_selected) + '\n', encoding='utf-8')
+          (root / 'geometric_measure_theory_ch01_external.aux').write_text(
+              r'\relax' + '\n' + '\n'.join(selected) + '\n', encoding='utf-8'
+          )
+
+          master = (root / 'geometric_measure_theory.tex').read_text(encoding='utf-8')
+          marker = r'\begin{document}'
+          assert marker in master
+          header = master.split(marker, 1)[0].split(r'\externaldocument[me-]', 1)[0]
+          external = '' + \
+              r'\externaldocument{geometric_measure_theory_ch01_external}[geometric_measure_theory.pdf]' + '\n' + r'\externaldocument{gmt01_me_external}[measure_theory.pdf]'
+          chapter_input = r'\input{../../chapters/pl/geometric_measure_theory/01-twierdzenia-pokryciowe-vitaliego-i-besicovitcha.tex}'
+          (root / 'geometric_measure_theory_ch01.tex').write_text(
+              header + external + '\n' + marker + '\n' + r'\mainmatter' + '\n' +
+              r'\setcounter{chapter}{0}' + '\n' + chapter_input + '\n' +
+              r'\end{document}' + '\n', encoding='utf-8'
+          )
+          print(f'Imported {len(selected)} external GMT chapter 01 labels; retained {len(own)} local labels')
+          PY
+      - name: Compile isolated GMT chapter 01 PDF and verify cross-references
+        if: matrix.chapter == 24
+        run: |
+          cd books/pl
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error geometric_measure_theory_ch01.tex
+          test -s geometric_measure_theory_ch01.pdf
+          python - <<'PY'
+          from pathlib import Path
+          log = Path('geometric_measure_theory_ch01.log').read_text(encoding='utf-8', errors='replace')
+          forbidden = (
+              'There were undefined references',
+              'There were undefined citations',
+              'multiply defined',
+              'Rerun to get cross-references right',
+          )
+          for phrase in forbidden:
+              assert phrase not in log, f'Isolated chapter cross-references: {phrase}'
+          print('Isolated chapter cross-references resolved')
+          PY
+      - name: Verify PDF page counts and render page previews
+        if: matrix.chapter == 24
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess
+
+          def pages(path):
+              data = subprocess.check_output(['pdfinfo', str(path)], text=True)
+              line = next(line for line in data.splitlines() if line.startswith('Pages:'))
+              return int(line.split(':', 1)[1].strip())
+
+          book = Path('books/pl/measure_theory.pdf')
+          chapter = Path('books/pl/geometric_measure_theory_ch01.pdf')
+          book_pages, chapter_pages = pages(book), pages(chapter)
+          assert book_pages >= 100, f'Unexpectedly short full book: {book_pages} pages'
+          assert 4 <= chapter_pages <= 25, f'Unexpected chapter PDF size: {chapter_pages} pages'
+          print(f'Valid PDF page counts: book={book_pages}, chapter={chapter_pages}')
+          PY
+          mkdir -p books/pl/gmt_ch01_previews
+          count=$(pdfinfo books/pl/geometric_measure_theory_ch01.pdf | awk '/^Pages:/ {print $2}')
+          for n in $(seq 1 "$count"); do
+            pdftoppm -f "$n" -l "$n" -singlefile -r 100 -png               books/pl/geometric_measure_theory_ch01.pdf "books/pl/gmt_ch01_previews/chapter_p${n}"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.chapter == 24
+        with:
+          name: geometric-measure-theory-ch01-pdf-and-logs
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            books/pl/measure_theory.pdf
+            books/pl/measure_theory.log
+            books/pl/geometric_measure_theory.pdf
+            books/pl/geometric_measure_theory.log
+            books/pl/geometric_measure_theory_ch01.pdf
+            books/pl/geometric_measure_theory_ch01.log
+            books/pl/gmt_ch01_previews/*.png
+      - name: Generate isolated GMT chapter 02 with verified external cross-references
+        if: matrix.chapter == 25
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          root = Path('books/pl')
+          source_path = Path('chapters/pl/geometric_measure_theory/02-rozniczkowanie-calek-i-miar.tex')
+          chapter = source_path.read_text(encoding='utf-8')
+          own = set(re.findall(r'\\label\{([^}]+)\}', chapter))
+          referenced = set(re.findall(r'\\(?:ref|eqref|pageref|autoref|nameref)\{([^}]+)\}', chapter))
+          needed = referenced - own
+          assert own, 'Missing local labels'  # A self-contained chapter may have no external references.
+
+          # The full book is compiled first; import only GMT chapter 02's
+          # external references from the full book.
+          aux = (root / 'geometric_measure_theory.aux').read_text(encoding='utf-8')
+          selected = []
+          found = set()
+          for line in aux.splitlines():
+              match = re.match(r'\\newlabel\{([^}]+)\}', line)
+              if match and match.group(1) in needed:
+                  label = match.group(1)
+                  assert label not in found, f'Duplicate label: {label}'
+                  selected.append(line)
+                  found.add(label)
+          me_aux = (root / 'measure_theory.aux').read_text(encoding='utf-8')
+          me_selected = [line for line in me_aux.splitlines() if (m := re.match(r'\\newlabel\{([^}]+)\}', line)) and m.group(1) in needed - found]
+          assert needed == found | {re.match(r'\\newlabel\{([^}]+)\}', line).group(1) for line in me_selected}
+          (root / 'gmt02_me_external.aux').write_text('\n'.join(me_selected) + '\n', encoding='utf-8')
+          (root / 'geometric_measure_theory_ch02_external.aux').write_text(
+              r'\relax' + '\n' + '\n'.join(selected) + '\n', encoding='utf-8'
+          )
+
+          master = (root / 'geometric_measure_theory.tex').read_text(encoding='utf-8')
+          marker = r'\begin{document}'
+          assert marker in master
+          header = master.split(marker, 1)[0].split(r'\externaldocument[me-]', 1)[0]
+          external = '' + \
+              r'\externaldocument{geometric_measure_theory_ch02_external}[geometric_measure_theory.pdf]' + '\n' + r'\externaldocument{gmt02_me_external}[measure_theory.pdf]'
+          chapter_input = r'\input{../../chapters/pl/geometric_measure_theory/02-rozniczkowanie-calek-i-miar.tex}'
+          (root / 'geometric_measure_theory_ch02.tex').write_text(
+              header + external + '\n' + marker + '\n' + r'\mainmatter' + '\n' +
+              r'\setcounter{chapter}{1}' + '\n' + chapter_input + '\n' +
+              r'\end{document}' + '\n', encoding='utf-8'
+          )
+          print(f'Imported {len(selected)} external GMT chapter 02 labels; retained {len(own)} local labels')
+          PY
+      - name: Compile isolated GMT chapter 02 PDF and verify cross-references
+        if: matrix.chapter == 25
+        run: |
+          cd books/pl
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error geometric_measure_theory_ch02.tex
+          test -s geometric_measure_theory_ch02.pdf
+          python - <<'PY'
+          from pathlib import Path
+          log = Path('geometric_measure_theory_ch02.log').read_text(encoding='utf-8', errors='replace')
+          forbidden = (
+              'There were undefined references',
+              'There were undefined citations',
+              'multiply defined',
+              'Rerun to get cross-references right',
+          )
+          for phrase in forbidden:
+              assert phrase not in log, f'Isolated chapter cross-references: {phrase}'
+          print('Isolated chapter cross-references resolved')
+          PY
+      - name: Verify PDF page counts and render page previews
+        if: matrix.chapter == 25
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess
+
+          def pages(path):
+              data = subprocess.check_output(['pdfinfo', str(path)], text=True)
+              line = next(line for line in data.splitlines() if line.startswith('Pages:'))
+              return int(line.split(':', 1)[1].strip())
+
+          book = Path('books/pl/measure_theory.pdf')
+          chapter = Path('books/pl/geometric_measure_theory_ch02.pdf')
+          book_pages, chapter_pages = pages(book), pages(chapter)
+          assert book_pages >= 100, f'Unexpectedly short full book: {book_pages} pages'
+          assert 4 <= chapter_pages <= 25, f'Unexpected chapter PDF size: {chapter_pages} pages'
+          print(f'Valid PDF page counts: book={book_pages}, chapter={chapter_pages}')
+          PY
+          mkdir -p books/pl/gmt_ch02_previews
+          count=$(pdfinfo books/pl/geometric_measure_theory_ch02.pdf | awk '/^Pages:/ {print $2}')
+          for n in $(seq 1 "$count"); do
+            pdftoppm -f "$n" -l "$n" -singlefile -r 100 -png               books/pl/geometric_measure_theory_ch02.pdf "books/pl/gmt_ch02_previews/chapter_p${n}"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.chapter == 25
+        with:
+          name: geometric-measure-theory-ch02-pdf-and-logs
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            books/pl/measure_theory.pdf
+            books/pl/measure_theory.log
+            books/pl/geometric_measure_theory.pdf
+            books/pl/geometric_measure_theory.log
+            books/pl/geometric_measure_theory_ch02.pdf
+            books/pl/geometric_measure_theory_ch02.log
+            books/pl/gmt_ch02_previews/*.png
+      - name: Generate isolated GMT chapter 03 with verified external cross-references
+        if: matrix.chapter == 26
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          root = Path('books/pl')
+          source_path = Path('chapters/pl/geometric_measure_theory/03-miara-hausdorffa-i-wymiar-hausdorffa.tex')
+          chapter = source_path.read_text(encoding='utf-8')
+          own = set(re.findall(r'\\label\{([^}]+)\}', chapter))
+          referenced = set(re.findall(r'\\(?:ref|eqref|pageref|autoref|nameref)\{([^}]+)\}', chapter))
+          needed = referenced - own
+          assert own, 'Missing local labels'  # A self-contained chapter may have no external references.
+
+          # The full book is compiled first; import only GMT chapter 03's
+          # external references from the full book.
+          aux = (root / 'geometric_measure_theory.aux').read_text(encoding='utf-8')
+          selected = []
+          found = set()
+          for line in aux.splitlines():
+              match = re.match(r'\\newlabel\{([^}]+)\}', line)
+              if match and match.group(1) in needed:
+                  label = match.group(1)
+                  assert label not in found, f'Duplicate label: {label}'
+                  selected.append(line)
+                  found.add(label)
+          me_aux = (root / 'measure_theory.aux').read_text(encoding='utf-8')
+          me_selected = [line for line in me_aux.splitlines() if (m := re.match(r'\\newlabel\{([^}]+)\}', line)) and m.group(1) in needed - found]
+          assert needed == found | {re.match(r'\\newlabel\{([^}]+)\}', line).group(1) for line in me_selected}
+          (root / 'gmt03_me_external.aux').write_text('\n'.join(me_selected) + '\n', encoding='utf-8')
+          (root / 'geometric_measure_theory_ch03_external.aux').write_text(
+              r'\relax' + '\n' + '\n'.join(selected) + '\n', encoding='utf-8'
+          )
+
+          master = (root / 'geometric_measure_theory.tex').read_text(encoding='utf-8')
+          marker = r'\begin{document}'
+          assert marker in master
+          header = master.split(marker, 1)[0].split(r'\externaldocument[me-]', 1)[0]
+          external = '' + \
+              r'\externaldocument{geometric_measure_theory_ch03_external}[geometric_measure_theory.pdf]' + '\n' + r'\externaldocument{gmt03_me_external}[measure_theory.pdf]'
+          chapter_input = r'\input{../../chapters/pl/geometric_measure_theory/03-miara-hausdorffa-i-wymiar-hausdorffa.tex}'
+          (root / 'geometric_measure_theory_ch03.tex').write_text(
+              header + external + '\n' + marker + '\n' + r'\mainmatter' + '\n' +
+              r'\setcounter{chapter}{2}' + '\n' + chapter_input + '\n' +
+              r'\end{document}' + '\n', encoding='utf-8'
+          )
+          print(f'Imported {len(selected)} external GMT chapter 03 labels; retained {len(own)} local labels')
+          PY
+      - name: Compile isolated GMT chapter 03 PDF and verify cross-references
+        if: matrix.chapter == 26
+        run: |
+          cd books/pl
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error geometric_measure_theory_ch03.tex
+          test -s geometric_measure_theory_ch03.pdf
+          python - <<'PY'
+          from pathlib import Path
+          log = Path('geometric_measure_theory_ch03.log').read_text(encoding='utf-8', errors='replace')
+          forbidden = (
+              'There were undefined references',
+              'There were undefined citations',
+              'multiply defined',
+              'Rerun to get cross-references right',
+          )
+          for phrase in forbidden:
+              assert phrase not in log, f'Isolated chapter cross-references: {phrase}'
+          print('Isolated chapter cross-references resolved')
+          PY
+      - name: Verify PDF page counts and render page previews
+        if: matrix.chapter == 26
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess
+
+          def pages(path):
+              data = subprocess.check_output(['pdfinfo', str(path)], text=True)
+              line = next(line for line in data.splitlines() if line.startswith('Pages:'))
+              return int(line.split(':', 1)[1].strip())
+
+          book = Path('books/pl/measure_theory.pdf')
+          chapter = Path('books/pl/geometric_measure_theory_ch03.pdf')
+          book_pages, chapter_pages = pages(book), pages(chapter)
+          assert book_pages >= 100, f'Unexpectedly short full book: {book_pages} pages'
+          assert 4 <= chapter_pages <= 25, f'Unexpected chapter PDF size: {chapter_pages} pages'
+          print(f'Valid PDF page counts: book={book_pages}, chapter={chapter_pages}')
+          PY
+          mkdir -p books/pl/gmt_ch03_previews
+          count=$(pdfinfo books/pl/geometric_measure_theory_ch03.pdf | awk '/^Pages:/ {print $2}')
+          for n in $(seq 1 "$count"); do
+            pdftoppm -f "$n" -l "$n" -singlefile -r 100 -png               books/pl/geometric_measure_theory_ch03.pdf "books/pl/gmt_ch03_previews/chapter_p${n}"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.chapter == 26
+        with:
+          name: geometric-measure-theory-ch03-pdf-and-logs
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            books/pl/measure_theory.pdf
+            books/pl/measure_theory.log
+            books/pl/geometric_measure_theory.pdf
+            books/pl/geometric_measure_theory.log
+            books/pl/geometric_measure_theory_ch03.pdf
+            books/pl/geometric_measure_theory_ch03.log
+            books/pl/gmt_ch03_previews/*.png
+      - name: Generate isolated GMT chapter 04 with verified external cross-references
+        if: matrix.chapter == 27
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          root = Path('books/pl')
+          source_path = Path('chapters/pl/geometric_measure_theory/04-miary-na-rozmaitosciach-ujecie-miarowo-teoretyczne.tex')
+          chapter = source_path.read_text(encoding='utf-8')
+          own = set(re.findall(r'\\label\{([^}]+)\}', chapter))
+          referenced = set(re.findall(r'\\(?:ref|eqref|pageref|autoref|nameref)\{([^}]+)\}', chapter))
+          needed = referenced - own
+          assert own, 'Missing local labels'  # A self-contained chapter may have no external references.
+
+          # The full book is compiled first; import only GMT chapter 04's
+          # external references from the full book.
+          aux = (root / 'geometric_measure_theory.aux').read_text(encoding='utf-8')
+          selected = []
+          found = set()
+          for line in aux.splitlines():
+              match = re.match(r'\\newlabel\{([^}]+)\}', line)
+              if match and match.group(1) in needed:
+                  label = match.group(1)
+                  assert label not in found, f'Duplicate label: {label}'
+                  selected.append(line)
+                  found.add(label)
+          me_aux = (root / 'measure_theory.aux').read_text(encoding='utf-8')
+          me_selected = [line for line in me_aux.splitlines() if (m := re.match(r'\\newlabel\{([^}]+)\}', line)) and m.group(1) in needed - found]
+          assert needed == found | {re.match(r'\\newlabel\{([^}]+)\}', line).group(1) for line in me_selected}
+          (root / 'gmt04_me_external.aux').write_text('\n'.join(me_selected) + '\n', encoding='utf-8')
+          (root / 'geometric_measure_theory_ch04_external.aux').write_text(
+              r'\relax' + '\n' + '\n'.join(selected) + '\n', encoding='utf-8'
+          )
+
+          master = (root / 'geometric_measure_theory.tex').read_text(encoding='utf-8')
+          marker = r'\begin{document}'
+          assert marker in master
+          header = master.split(marker, 1)[0].split(r'\externaldocument[me-]', 1)[0]
+          external = '' + \
+              r'\externaldocument{geometric_measure_theory_ch04_external}[geometric_measure_theory.pdf]' + '\n' + r'\externaldocument{gmt04_me_external}[measure_theory.pdf]'
+          chapter_input = r'\input{../../chapters/pl/geometric_measure_theory/04-miary-na-rozmaitosciach-ujecie-miarowo-teoretyczne.tex}'
+          (root / 'geometric_measure_theory_ch04.tex').write_text(
+              header + external + '\n' + marker + '\n' + r'\mainmatter' + '\n' +
+              r'\setcounter{chapter}{3}' + '\n' + chapter_input + '\n' +
+              r'\end{document}' + '\n', encoding='utf-8'
+          )
+          print(f'Imported {len(selected)} external GMT chapter 04 labels; retained {len(own)} local labels')
+          PY
+      - name: Compile isolated GMT chapter 04 PDF and verify cross-references
+        if: matrix.chapter == 27
+        run: |
+          cd books/pl
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error geometric_measure_theory_ch04.tex
+          test -s geometric_measure_theory_ch04.pdf
+          python - <<'PY'
+          from pathlib import Path
+          log = Path('geometric_measure_theory_ch04.log').read_text(encoding='utf-8', errors='replace')
+          forbidden = (
+              'There were undefined references',
+              'There were undefined citations',
+              'multiply defined',
+              'Rerun to get cross-references right',
+          )
+          for phrase in forbidden:
+              assert phrase not in log, f'Isolated chapter cross-references: {phrase}'
+          print('Isolated chapter cross-references resolved')
+          PY
+      - name: Verify PDF page counts and render page previews
+        if: matrix.chapter == 27
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess
+
+          def pages(path):
+              data = subprocess.check_output(['pdfinfo', str(path)], text=True)
+              line = next(line for line in data.splitlines() if line.startswith('Pages:'))
+              return int(line.split(':', 1)[1].strip())
+
+          book = Path('books/pl/measure_theory.pdf')
+          chapter = Path('books/pl/geometric_measure_theory_ch04.pdf')
+          book_pages, chapter_pages = pages(book), pages(chapter)
+          assert book_pages >= 100, f'Unexpectedly short full book: {book_pages} pages'
+          assert 4 <= chapter_pages <= 25, f'Unexpected chapter PDF size: {chapter_pages} pages'
+          print(f'Valid PDF page counts: book={book_pages}, chapter={chapter_pages}')
+          PY
+          mkdir -p books/pl/gmt_ch04_previews
+          count=$(pdfinfo books/pl/geometric_measure_theory_ch04.pdf | awk '/^Pages:/ {print $2}')
+          for n in $(seq 1 "$count"); do
+            pdftoppm -f "$n" -l "$n" -singlefile -r 100 -png               books/pl/geometric_measure_theory_ch04.pdf "books/pl/gmt_ch04_previews/chapter_p${n}"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.chapter == 27
+        with:
+          name: geometric-measure-theory-ch04-pdf-and-logs
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            books/pl/measure_theory.pdf
+            books/pl/measure_theory.log
+            books/pl/geometric_measure_theory.pdf
+            books/pl/geometric_measure_theory.log
+            books/pl/geometric_measure_theory_ch04.pdf
+            books/pl/geometric_measure_theory_ch04.log
+            books/pl/gmt_ch04_previews/*.png
+      - name: Generate isolated GMT chapter 05 with verified external cross-references
+        if: matrix.chapter == 28
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          root = Path('books/pl')
+          source_path = Path('chapters/pl/geometric_measure_theory/05-wzor-na-pole-powierzchni-krotnosci-i-koobszar.tex')
+          chapter = source_path.read_text(encoding='utf-8')
+          own = set(re.findall(r'\\label\{([^}]+)\}', chapter))
+          referenced = set(re.findall(r'\\(?:ref|eqref|pageref|autoref|nameref)\{([^}]+)\}', chapter))
+          needed = referenced - own
+          assert own, 'Missing local labels'  # A self-contained chapter may have no external references.
+
+          # The full book is compiled first; import only GMT chapter 05's
+          # external references from the full book.
+          aux = (root / 'geometric_measure_theory.aux').read_text(encoding='utf-8')
+          selected = []
+          found = set()
+          for line in aux.splitlines():
+              match = re.match(r'\\newlabel\{([^}]+)\}', line)
+              if match and match.group(1) in needed:
+                  label = match.group(1)
+                  assert label not in found, f'Duplicate label: {label}'
+                  selected.append(line)
+                  found.add(label)
+          me_aux = (root / 'measure_theory.aux').read_text(encoding='utf-8')
+          me_selected = [line for line in me_aux.splitlines() if (m := re.match(r'\\newlabel\{([^}]+)\}', line)) and m.group(1) in needed - found]
+          assert needed == found | {re.match(r'\\newlabel\{([^}]+)\}', line).group(1) for line in me_selected}
+          (root / 'gmt05_me_external.aux').write_text('\n'.join(me_selected) + '\n', encoding='utf-8')
+          (root / 'geometric_measure_theory_ch05_external.aux').write_text(
+              r'\relax' + '\n' + '\n'.join(selected) + '\n', encoding='utf-8'
+          )
+
+          master = (root / 'geometric_measure_theory.tex').read_text(encoding='utf-8')
+          marker = r'\begin{document}'
+          assert marker in master
+          header = master.split(marker, 1)[0].split(r'\externaldocument[me-]', 1)[0]
+          external = '' + \
+              r'\externaldocument{geometric_measure_theory_ch05_external}[geometric_measure_theory.pdf]' + '\n' + r'\externaldocument{gmt05_me_external}[measure_theory.pdf]'
+          chapter_input = r'\input{../../chapters/pl/geometric_measure_theory/05-wzor-na-pole-powierzchni-krotnosci-i-koobszar.tex}'
+          (root / 'geometric_measure_theory_ch05.tex').write_text(
+              header + external + '\n' + marker + '\n' + r'\mainmatter' + '\n' +
+              r'\setcounter{chapter}{4}' + '\n' + chapter_input + '\n' +
+              r'\end{document}' + '\n', encoding='utf-8'
+          )
+          print(f'Imported {len(selected)} external GMT chapter 05 labels; retained {len(own)} local labels')
+          PY
+      - name: Compile isolated GMT chapter 05 PDF and verify cross-references
+        if: matrix.chapter == 28
+        run: |
+          cd books/pl
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error geometric_measure_theory_ch05.tex
+          test -s geometric_measure_theory_ch05.pdf
+          python - <<'PY'
+          from pathlib import Path
+          log = Path('geometric_measure_theory_ch05.log').read_text(encoding='utf-8', errors='replace')
+          forbidden = (
+              'There were undefined references',
+              'There were undefined citations',
+              'multiply defined',
+              'Rerun to get cross-references right',
+          )
+          for phrase in forbidden:
+              assert phrase not in log, f'Isolated chapter cross-references: {phrase}'
+          print('Isolated chapter cross-references resolved')
+          PY
+      - name: Verify PDF page counts and render page previews
+        if: matrix.chapter == 28
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess
+
+          def pages(path):
+              data = subprocess.check_output(['pdfinfo', str(path)], text=True)
+              line = next(line for line in data.splitlines() if line.startswith('Pages:'))
+              return int(line.split(':', 1)[1].strip())
+
+          book = Path('books/pl/measure_theory.pdf')
+          chapter = Path('books/pl/geometric_measure_theory_ch05.pdf')
+          book_pages, chapter_pages = pages(book), pages(chapter)
+          assert book_pages >= 100, f'Unexpectedly short full book: {book_pages} pages'
+          assert 10 <= chapter_pages <= 70, f'Unexpected chapter PDF size: {chapter_pages} pages'
+          print(f'Valid PDF page counts: book={book_pages}, chapter={chapter_pages}')
+          PY
+          mkdir -p books/pl/gmt_ch05_previews
+          count=$(pdfinfo books/pl/geometric_measure_theory_ch05.pdf | awk '/^Pages:/ {print $2}')
+          for n in $(seq 1 "$count"); do
+            pdftoppm -f "$n" -l "$n" -singlefile -r 100 -png               books/pl/geometric_measure_theory_ch05.pdf "books/pl/gmt_ch05_previews/chapter_p${n}"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.chapter == 28
+        with:
+          name: geometric-measure-theory-ch05-pdf-and-logs
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            books/pl/measure_theory.pdf
+            books/pl/measure_theory.log
+            books/pl/geometric_measure_theory.pdf
+            books/pl/geometric_measure_theory.log
+            books/pl/geometric_measure_theory_ch05.pdf
+            books/pl/geometric_measure_theory_ch05.log
+            books/pl/gmt_ch05_previews/*.png
+      - name: Generate isolated GMT chapter 06 with verified external cross-references
+        if: matrix.chapter == 29
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          root = Path('books/pl')
+          source_path = Path('chapters/pl/geometric_measure_theory/06-zbiory-prostowalne-funkcje-bv-i-zbiory-o-skonczonym-obwodzie.tex')
+          chapter = source_path.read_text(encoding='utf-8')
+          own = set(re.findall(r'\\label\{([^}]+)\}', chapter))
+          referenced = set(re.findall(r'\\(?:ref|eqref|pageref|autoref|nameref)\{([^}]+)\}', chapter))
+          needed = referenced - own
+          assert own, 'Missing local labels'  # A self-contained chapter may have no external references.
+
+          # The full book is compiled first; import only GMT chapter 06's
+          # external references from the full book.
+          aux = (root / 'geometric_measure_theory.aux').read_text(encoding='utf-8')
+          selected = []
+          found = set()
+          for line in aux.splitlines():
+              match = re.match(r'\\newlabel\{([^}]+)\}', line)
+              if match and match.group(1) in needed:
+                  label = match.group(1)
+                  assert label not in found, f'Duplicate label: {label}'
+                  selected.append(line)
+                  found.add(label)
+          me_aux = (root / 'measure_theory.aux').read_text(encoding='utf-8')
+          me_selected = [line for line in me_aux.splitlines() if (m := re.match(r'\\newlabel\{([^}]+)\}', line)) and m.group(1) in needed - found]
+          assert needed == found | {re.match(r'\\newlabel\{([^}]+)\}', line).group(1) for line in me_selected}
+          (root / 'gmt06_me_external.aux').write_text('\n'.join(me_selected) + '\n', encoding='utf-8')
+          (root / 'geometric_measure_theory_ch06_external.aux').write_text(
+              r'\relax' + '\n' + '\n'.join(selected) + '\n', encoding='utf-8'
+          )
+
+          master = (root / 'geometric_measure_theory.tex').read_text(encoding='utf-8')
+          marker = r'\begin{document}'
+          assert marker in master
+          header = master.split(marker, 1)[0].split(r'\externaldocument[me-]', 1)[0]
+          external = '' + \
+              r'\externaldocument{geometric_measure_theory_ch06_external}[geometric_measure_theory.pdf]' + '\n' + r'\externaldocument{gmt06_me_external}[measure_theory.pdf]'
+          chapter_input = r'\input{../../chapters/pl/geometric_measure_theory/06-zbiory-prostowalne-funkcje-bv-i-zbiory-o-skonczonym-obwodzie.tex}'
+          (root / 'geometric_measure_theory_ch06.tex').write_text(
+              header + external + '\n' + marker + '\n' + r'\mainmatter' + '\n' +
+              r'\setcounter{chapter}{5}' + '\n' + chapter_input + '\n' +
+              r'\end{document}' + '\n', encoding='utf-8'
+          )
+          print(f'Imported {len(selected)} external GMT chapter 06 labels; retained {len(own)} local labels')
+          PY
+      - name: Compile isolated GMT chapter 06 PDF and verify cross-references
+        if: matrix.chapter == 29
+        run: |
+          cd books/pl
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error geometric_measure_theory_ch06.tex
+          test -s geometric_measure_theory_ch06.pdf
+          python - <<'PY'
+          from pathlib import Path
+          log = Path('geometric_measure_theory_ch06.log').read_text(encoding='utf-8', errors='replace')
+          forbidden = (
+              'There were undefined references',
+              'There were undefined citations',
+              'multiply defined',
+              'Rerun to get cross-references right',
+          )
+          for phrase in forbidden:
+              assert phrase not in log, f'Isolated chapter cross-references: {phrase}'
+          print('Isolated chapter cross-references resolved')
+          PY
+      - name: Verify PDF page counts and render page previews
+        if: matrix.chapter == 29
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess
+
+          def pages(path):
+              data = subprocess.check_output(['pdfinfo', str(path)], text=True)
+              line = next(line for line in data.splitlines() if line.startswith('Pages:'))
+              return int(line.split(':', 1)[1].strip())
+
+          book = Path('books/pl/measure_theory.pdf')
+          chapter = Path('books/pl/geometric_measure_theory_ch06.pdf')
+          book_pages, chapter_pages = pages(book), pages(chapter)
+          assert book_pages >= 100, f'Unexpectedly short full book: {book_pages} pages'
+          assert 20 <= chapter_pages <= 120, f'Unexpected chapter PDF size: {chapter_pages} pages'
+          print(f'Valid PDF page counts: book={book_pages}, chapter={chapter_pages}')
+          PY
+          mkdir -p books/pl/gmt_ch06_previews
+          count=$(pdfinfo books/pl/geometric_measure_theory_ch06.pdf | awk '/^Pages:/ {print $2}')
+          for n in $(seq 1 "$count"); do
+            pdftoppm -f "$n" -l "$n" -singlefile -r 100 -png               books/pl/geometric_measure_theory_ch06.pdf "books/pl/gmt_ch06_previews/chapter_p${n}"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.chapter == 29
+        with:
+          name: geometric-measure-theory-ch06-pdf-and-logs
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            books/pl/measure_theory.pdf
+            books/pl/measure_theory.log
+            books/pl/geometric_measure_theory.pdf
+            books/pl/geometric_measure_theory.log
+            books/pl/geometric_measure_theory_ch06.pdf
+            books/pl/geometric_measure_theory_ch06.log
+            books/pl/gmt_ch06_previews/*.png
+      - name: Generate isolated GMT chapter 07 with verified external cross-references
+        if: matrix.chapter == 30
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          root = Path('books/pl')
+          source_path = Path('chapters/pl/geometric_measure_theory/07-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex')
+          chapter = source_path.read_text(encoding='utf-8')
+          own = set(re.findall(r'\\label\{([^}]+)\}', chapter))
+          referenced = set(re.findall(r'\\(?:ref|eqref|pageref|autoref|nameref)\{([^}]+)\}', chapter))
+          needed = referenced - own
+          assert own, 'Missing local labels'  # A self-contained chapter may have no external references.
+
+          # The full book is compiled first; import only GMT chapter 07's
+          # external references from the full book.
+          aux = (root / 'geometric_measure_theory.aux').read_text(encoding='utf-8')
+          selected = []
+          found = set()
+          for line in aux.splitlines():
+              match = re.match(r'\\newlabel\{([^}]+)\}', line)
+              if match and match.group(1) in needed:
+                  label = match.group(1)
+                  assert label not in found, f'Duplicate label: {label}'
+                  selected.append(line)
+                  found.add(label)
+          me_aux = (root / 'measure_theory.aux').read_text(encoding='utf-8')
+          me_selected = [line for line in me_aux.splitlines() if (m := re.match(r'\\newlabel\{([^}]+)\}', line)) and m.group(1) in needed - found]
+          assert needed == found | {re.match(r'\\newlabel\{([^}]+)\}', line).group(1) for line in me_selected}
+          (root / 'gmt07_me_external.aux').write_text('\n'.join(me_selected) + '\n', encoding='utf-8')
+          (root / 'geometric_measure_theory_ch07_external.aux').write_text(
+              r'\relax' + '\n' + '\n'.join(selected) + '\n', encoding='utf-8'
+          )
+
+          master = (root / 'geometric_measure_theory.tex').read_text(encoding='utf-8')
+          marker = r'\begin{document}'
+          assert marker in master
+          header = master.split(marker, 1)[0].split(r'\externaldocument[me-]', 1)[0]
+          external = '' + \
+              r'\externaldocument{geometric_measure_theory_ch07_external}[geometric_measure_theory.pdf]' + '\n' + r'\externaldocument{gmt07_me_external}[measure_theory.pdf]'
+          chapter_input = r'\input{../../chapters/pl/geometric_measure_theory/07-dzety-od-geometrii-rozniczkowej-do-teorii-miary.tex}'
+          (root / 'geometric_measure_theory_ch07.tex').write_text(
+              header + external + '\n' + marker + '\n' + r'\mainmatter' + '\n' +
+              r'\setcounter{chapter}{6}' + '\n' + chapter_input + '\n' +
+              r'\end{document}' + '\n', encoding='utf-8'
+          )
+          print(f'Imported {len(selected)} external GMT chapter 07 labels; retained {len(own)} local labels')
+          PY
+      - name: Compile isolated GMT chapter 07 PDF and verify cross-references
+        if: matrix.chapter == 30
+        run: |
+          cd books/pl
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error geometric_measure_theory_ch07.tex
+          test -s geometric_measure_theory_ch07.pdf
+          python - <<'PY'
+          from pathlib import Path
+          log = Path('geometric_measure_theory_ch07.log').read_text(encoding='utf-8', errors='replace')
+          forbidden = (
+              'There were undefined references',
+              'There were undefined citations',
+              'multiply defined',
+              'Rerun to get cross-references right',
+          )
+          for phrase in forbidden:
+              assert phrase not in log, f'Isolated chapter cross-references: {phrase}'
+          print('Isolated chapter cross-references resolved')
+          PY
+      - name: Verify PDF page counts and render page previews
+        if: matrix.chapter == 30
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess
+
+          def pages(path):
+              data = subprocess.check_output(['pdfinfo', str(path)], text=True)
+              line = next(line for line in data.splitlines() if line.startswith('Pages:'))
+              return int(line.split(':', 1)[1].strip())
+
+          book = Path('books/pl/measure_theory.pdf')
+          chapter = Path('books/pl/geometric_measure_theory_ch07.pdf')
+          book_pages, chapter_pages = pages(book), pages(chapter)
+          assert book_pages >= 100, f'Unexpectedly short full book: {book_pages} pages'
+          assert 4 <= chapter_pages <= 120, f'Unexpected chapter PDF size: {chapter_pages} pages'
+          print(f'Valid PDF page counts: book={book_pages}, chapter={chapter_pages}')
+          PY
+          mkdir -p books/pl/gmt_ch07_previews
+          count=$(pdfinfo books/pl/geometric_measure_theory_ch07.pdf | awk '/^Pages:/ {print $2}')
+          for n in $(seq 1 "$count"); do
+            pdftoppm -f "$n" -l "$n" -singlefile -r 100 -png               books/pl/geometric_measure_theory_ch07.pdf "books/pl/gmt_ch07_previews/chapter_p${n}"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.chapter == 30
+        with:
+          name: geometric-measure-theory-ch07-pdf-and-logs
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            books/pl/measure_theory.pdf
+            books/pl/measure_theory.log
+            books/pl/geometric_measure_theory.pdf
+            books/pl/geometric_measure_theory.log
+            books/pl/geometric_measure_theory_ch07.pdf
+            books/pl/geometric_measure_theory_ch07.log
+            books/pl/gmt_ch07_previews/*.png

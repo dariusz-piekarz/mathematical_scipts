@@ -104,13 +104,14 @@ class ATDG11_17Audit(unittest.TestCase):
 
     def test_chain_contraction_sign_proof_is_explicit(self):
         for term in (
-            r"K(a\otimes b)=h(a)\otimes b",
-            r"\partial K+K\partial",
-            r"(\id-P)\otimes\id+P\otimes(\id-P)",
-            r"H(\sigma)=Kz",
+            r"L(a\otimes b)=h(a)\otimes b+(-1)^{|a|}P(a)\otimes h(b)",
+            r"\partial L+L\partial",
+            r"(\id-P)\otimes\id+P\otimes(\id-P)=\id-P\otimes P",
+            r"\partial Lz=z",
+            r"H(\sigma)=Lz",
         ):
             self.assertIn(term, self.at)
-        self.assertEqual(self.at.count(r"H(\sigma)=Kz"), 1)
+        self.assertEqual(self.at.count(r"H(\sigma)=Lz"), 1)
 
     def test_projective_bundle_skeleton_proof_has_all_hypotheses(self):
         for term in (
