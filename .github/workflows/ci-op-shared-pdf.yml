@@ -1,12 +1,41 @@
 name: OP shared PDF - same-run pilot
-# Opt-in only. Existing production workflows retain their original checks.
+# Exact grouped request; ordinary source pushes still use the original routes.
 on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - '.github/ci-requests/ci-op-shared-pdf.json'
   workflow_dispatch:
+    inputs:
+      scope:
+        description: 'ALL or a comma-separated selection (AF29,AF30,AF31,AF32,AF33)'
+        default: 'ALL'
+        type: string
   workflow_call:
+    inputs:
+      scope:
+        default: 'ALL'
+        type: string
 permissions:
   contents: read
 jobs:
+  request:
+    runs-on: ubuntu-latest
+    outputs:
+      chapters: ${{ steps.scope.outputs.chapters }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate exact grouped request and selected AF audits
+        id: scope
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+          REQUEST_SCOPE: ${{ inputs.scope }}
+        run: python3 tools/ci_op_shared_pdf.py request --output "$GITHUB_OUTPUT"
   producer:
+    needs: request
     runs-on: ubuntu-latest
     outputs:
       artifact_id: ${{ steps.upload.outputs.artifact-id }}
@@ -32,12 +61,12 @@ jobs:
           path: ${{ runner.temp }}/op-bundle/
           if-no-files-found: error
   independent-audits:
-    needs: producer
+    needs: [request, producer]
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        chapter: [29, 30, 31, 32, 33]
+        chapter: ${{ fromJSON(needs.request.outputs.chapters) }}
     steps:
       - uses: actions/checkout@v4
       - name: Historical regression
