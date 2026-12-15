@@ -430,7 +430,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 self.assertEqual(self.owners.count(target), 1)
                 result = resolve("ALG-22", old.occurrence_id, self.owners, aliases=self.aliases)
                 self.assertEqual((result.status, result.owner), ("alias_resolved", target))
-        for document, count in (("ALG-04", 83), ("ALG-12", 33), ("AP-22", 26)):
+        for document, count in (("ALG-04", 83), ("ALG-12", 33), ("AP-22", 35)):
             self.assertEqual(sum(o.document_id == document for o in self.owners), count)
         for label in ("ga:def:smooth-standard", "ga:thm:smooth-flat-geometric",
                       "ga:st:smooth-base-change", "ga:st:smooth-composition",

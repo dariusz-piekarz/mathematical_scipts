@@ -541,6 +541,16 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("AP-22", "AA-18", "aa:tw:tensor-universal"),
             ("AP-22", "ALG-12", "ga:thm:smooth-flat-geometric"),
             ("AP-22", "AA-18", "aa:tw:tensor-right-exact"),
+            ("AP-22", "AA-16", "aa:tw:modules-splitting"),
+            ("AP-22", "AA-16", "aa:def:modules-projective"),
+            ("AP-22", "AA-16", "aa:tw:modules-projective-summand"),
+            ("AP-22", "AP-02", "aa:def:localization"),
+            ("AP-22", "AP-02", "tw:loc-exact"),
+            ("AP-22", "AP-01", "ga:def:prime-spectrum"),
+            ("AP-22", "AP-02", "aa:tw:localization-at-prime"),
+            ("AP-22", "AL-05", "thm:lin5-gauss"),
+            ("AP-22", "AP-04", "aa:wn:nakayama-submodule"),
+            ("AP-22", "AP-01", "aa:lem:prime-avoid-S"),
         )
         needed = {canonical_owner(source) for source, _, _ in expected} | {expected_owner(source, target, label) for source, target, label in expected}
         needed.update("ALG-%02d" % n for n in range(25))
@@ -577,6 +587,12 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                         ).fetchall()
                         expected_counts = {
                             ("ALG-04", "AP-22", "st:kahler"): 3,
+                            ("AP-22", "AA-18", "aa:tw:tensor-universal"): 3,
+                            ("AP-22", "ALG-12", "ga:thm:smooth-flat-geometric"): 2,
+                            ("AP-22", "AA-16", "aa:tw:modules-splitting"): 2,
+                            ("AP-22", "AA-16", "aa:tw:modules-projective-summand"): 2,
+                            ("AP-22", "AP-02", "aa:def:localization"): 2,
+                            ("AP-22", "AP-01", "aa:lem:prime-avoid-S"): 2,
                             ("AP-17", "AP-15", "ap:lem:normal-localization"): 4,
                             ("AP-17", "AP-02", "aa:tw:localization-at-prime"): 2,
                             ("AP-17", "AP-03", "aa:tw:noether-localizations"): 2,
