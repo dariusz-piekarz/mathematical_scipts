@@ -3040,3 +3040,10 @@ Właściciel AZ I kontynuuje ten sam przydział na gałęzi `az1-38-material-rev
 Kontrola szkicu daje 16 różnych etykiet z etykietą rozdziału, 9 dowodów, 9 odsyłaczy atlasref sprawdzonych w źródłach. Dwa przebiegi pdfLaTeX w trybie draftmode w izolowanej otoczce z zastępczym atlasref, bez nierozwiązanych lokalnych odsyłaczy. Nie jest to produkcyjny CI/PDF ani resolver. R3 i S3 otwarte dla wszystkich jednostek, podobnie stabilizacje i formalny odbiór. Bez aktywacji i zmian rejestrów.
 
 **AZ1-38 — Następnie:** sekcja 3, wykładnik zbieżności niezerowych zer z krotnościami, jego wyrażenie przez n_f i ograniczenie przez rząd. Następnie oszacowania iloczynu kanonicznego. Bez ponawiania AZ1-01–37.
+
+### 15.12.2026 — AZ1-38, szkic sekcji 3
+
+Właściciel AZ I kontynuuje przydział na `az1-38-material-review-2026-12-15`, `drafts/pl/complex_analysis_i/38-funkcje-calkowite.tex`. Baza b3b04f018874dd83715e5bc58ba0224d8a960abf, blob 7f8ee7de220f6a7630228690539c42f00700e7c3 → a5b6398cec301b85072df52b8cf3473e8e44ada1. Siedem nowych jednostek i pięć dowodów. Wykładnik zbieżności, wzór przez log(1+n_f), ograniczenie przez rząd, dobór minimalnego parametru z rozróżnieniem zbieżności dla całkowitego wykładnika, globalne oszacowanie czynnika i dokładny rząd iloczynu minimalnego. Uwzględniono listy puste i skończone. AZ1-36 1e646c4b27adfb1de2d23f45969f8b704c361a0d, cele az1:def:weierstrass-primary-factor, az1:thm:canonical-product-convergence i az1:lem:weierstrass-primary-estimate. Zakres kwerendy archiwalnej jak w raporcie rozpoznania.
+Cały szkic ma 23 unikalne etykiety wraz z rozdziałem, 14 dowodów i 12 odsyłaczy atlasref z potwierdzonymi celami. Dwa lokalne przebiegi pdfLaTeX w trybie draftmode z zastępczym atlasref, bez brakujących lokalnych odsyłaczy i przepełnień. R3 i S3 pozostają otwarte dla każdej jednostki. Bez aktywacji, stabilizacji, formalnych odbiorów, produkcyjnego CI/PDF i resolvera.
+
+**AZ1-38 — Następnie:** sekcja 4 — dolne oszacowanie modułu iloczynu kanonicznego na dobranych okręgach, następnie faktoryzacja Hadamarda z ograniczeniem stopnia wielomianu w wykładniku. Uwzględnić zero w środku, listę pustą i skończoną. Bez ponawiania AZ1-01–37.
