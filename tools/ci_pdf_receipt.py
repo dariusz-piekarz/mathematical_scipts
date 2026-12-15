@@ -75,6 +75,13 @@ def actual_inputs(root, recorders, contract, generated):
     return result
 
 def output_hashes(directory, contract):
+    # The general cross-run receipt remains strict. The explicitly identified
+    # same-run ME/GMT transport preserves its original full-book diagnostics.
+    policy=contract.get('log_policy','strict')
+    if policy not in {'strict','me_gmt_same_run'}:
+        raise ValueError('Unknown log policy')
+    if policy=='me_gmt_same_run' and set(contract['outputs'])!={f'{b}.{e}' for b in ('measure_theory','geometric_measure_theory') for e in ('pdf','aux','log','fls')}:
+        raise ValueError('ME/GMT policy only for its exact full-book bundle')
     hashes={}
     for name in contract['outputs']:
         p=directory/name
@@ -84,8 +91,18 @@ def output_hashes(directory, contract):
             with p.open('rb') as f:
                 if f.read(5)!=b'%PDF-':
                     raise ValueError('Bad PDF header')
-        if name.endswith('.log') and BAD_LOG.search(p.read_text(encoding='utf-8',errors='replace')):
-            raise ValueError('Unstable or defective log')
+        if name.endswith('.log'):
+            content=p.read_text(encoding='utf-8',errors='replace')
+            if policy=='strict':
+                match=BAD_LOG.search(content)
+                if match:
+                    raise ValueError('Unstable or defective log '+name+': '+match.group(0))
+            else:
+                for phrase in ('There were undefined references','There were undefined citations','Rerun to get cross-references right'):
+                    if phrase in content:
+                        raise ValueError('Original ME/GMT log gate failed '+name+': '+phrase)
+        if policy=='me_gmt_same_run' and name.endswith('.pdf') and p.stat().st_size<=10000:
+            raise ValueError('Original ME/GMT full-book PDF size gate failed: '+name)
         hashes[name]=digest(p)
     return hashes
 

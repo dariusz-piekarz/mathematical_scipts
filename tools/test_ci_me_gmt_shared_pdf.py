@@ -17,7 +17,7 @@ class GMTTests(unittest.TestCase):
             target=root/'target'; target.mkdir()
             ident={'kind':'me_gmt','candidate_sha':'a'*40,'run_id':'1','attempt':'1'}
             for n in OUTPUTS:
-                (source/n).write_bytes(b'%PDF-fixture' if n.endswith('.pdf') else b'fixture')
+                (source/n).write_bytes(b'%PDF-fixture'+b'x'*10000 if n.endswith('.pdf') else b'fixture')
             bundle=root/'bundle'
             pack(source,bundle,ident,CONTRACT)
             self.assertEqual(restore(bundle,target,ident)['decision'],'VERIFIED_SAME_RUN_HANDOFF')
@@ -26,6 +26,23 @@ class GMTTests(unittest.TestCase):
             (bundle/'measure_theory.aux').write_text('tampered')
             with self.assertRaises(ValueError): restore(bundle,target,ident)
             self.assertFalse(list(target.iterdir()))
+    def test_policy_preserves_original_gate_without_cross_run_exemption(self):
+        from ci_pdf_receipt import output_hashes
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            for n in OUTPUTS:
+                (root/n).write_bytes(b'%PDF-fixture'+b'x'*10000 if n.endswith('.pdf') else b'fixture')
+            log=root/'measure_theory.log'
+            log.write_text('destination with the same identifier (name{page.i})')
+            self.assertEqual(len(output_hashes(root,CONTRACT)),8)
+            with self.assertRaises(ValueError):
+                output_hashes(root,{'outputs':OUTPUTS})
+            for phrase in ('There were undefined references','There were undefined citations','Rerun to get cross-references right'):
+                log.write_text(phrase)
+                with self.assertRaises(ValueError):
+                    output_hashes(root,CONTRACT)
+            with self.assertRaises(ValueError):
+                output_hashes(root,{'outputs':['sample.log'],'log_policy':'me_gmt_same_run'})
     def test_original_recipes_preserved(self):
         root=Path(__file__).resolve().parents[1]
         s=(root/WORKFLOW).read_text()

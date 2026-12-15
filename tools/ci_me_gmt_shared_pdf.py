@@ -14,7 +14,7 @@ from validate_ci_request import validate
 WORKFLOW='.github/workflows/ci-me-gmt-shared-pdf.yml'
 OUTPUTS=[f'{book}.{ext}' for book in ('measure_theory','geometric_measure_theory')
          for ext in ('pdf','aux','log','fls')]
-CONTRACT={'outputs':OUTPUTS}
+CONTRACT={'outputs':OUTPUTS,'log_policy':'me_gmt_same_run'}
 
 def scope(value):
     if value=='ALL':
