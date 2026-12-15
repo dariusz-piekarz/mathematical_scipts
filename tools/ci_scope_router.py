@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Route PR technical checks by actual changes, never by the PR title.
-Unknown/shared inputs conservatively require the full scope. Audit-only paths
-do not establish audit acceptance; the existing audit contracts still apply.
+Known shared inputs require their declared scope. Unknown inputs block routing
+until their ownership/impact is established; they never schedule every book.
+Audit-only paths do not establish audit acceptance.
 """
 from __future__ import annotations
 import argparse
@@ -28,6 +29,22 @@ REFERENCE_GATE_ONLY = {'tools/check_math_standards.py','tools/scoped_merge_gate.
                        '.github/workflows/math-standards.yml',
                        '.github/workflows/scoped-merge-evidence-pilot.yml'}
 RTPC_WORKFLOW = '.github/workflows/rtpc-fsg-validation.yml'
+# Exact executable inputs of the integrated RTPC validation job. Do not infer
+# ownership from a test's name alone; keep this list tied to that job.
+RTPC_TEST_INPUTS = {
+    'tools/am2_ci_cache.py', 'tools/test_am2_ci_cache.py',
+    'tools/tests/test_rtpc_integral_notation.py',
+    'tools/tests/test_measure_theory_book_integrity.py',
+    'tools/tests/test_measure_theory_global.py',
+    'tools/tests/test_measure_theory_ch30.py',
+    'tools/tests/test_measure_theory_it_migrated_ch32_daniell_stone.py',
+    'application/tests/test_latex_parser.py',
+    *{f'tools/tests/test_functional_analysis_ch{n}.py'
+      for n in ('14','15','15a','15b','16')},
+}
+# Explicit shared TeX roots retain conservative validation. Other unregistered
+# paths must be resolved, not treated as shared simply because they are unknown.
+SHARED_TEX_ROOTS = ('latex/pl/', 'shared/pl/')
 ALGEBRA_BOOKS = {'abstract_algebra','commutative_algebra','galois_theory','differential_algebra','representation_theory',
                  'lie_algebras','category_theory','linear_algebra'}
 # Exact existing per-book reader preambles; unknown names are not silently exempted.
@@ -86,6 +103,8 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False):
     selected=set()
     full=False
     rtpc_full=False
+    unresolved=set()
+    reasons={}
     for p in changed:
         if p=='catalog/books.json':
             if {k:v for k,v in bdata.items() if k!='books'} != {k:v for k,v in cdata.items() if k!='books'}:
@@ -104,21 +123,34 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False):
             selected.add(p.split('/')[2])
         elif p in REFERENCE_GATE_ONLY:
             full=True
-        elif p==RTPC_WORKFLOW and rtpc_validation_unchanged:
-            # The independently tested routing wrapper changed, not the
-            # compilation job or its workflow-level execution inputs.
-            continue
+        elif p==RTPC_WORKFLOW:
+            if not rtpc_validation_unchanged:
+                selected |= all_books & RTPC_BOOKS
+                rtpc_full=True
+            reasons[p]='rtpc_workflow'
+        elif p in RTPC_TEST_INPUTS:
+            selected |= all_books & RTPC_BOOKS
+            rtpc_full=True
+            reasons[p]='rtpc_executable_input'
+        elif p.startswith(SHARED_TEX_ROOTS):
+            full=rtpc_full=True
+            reasons[p]='declared_shared_tex_root'
         elif p in EVIDENCE_ONLY or p.startswith(('audits/','docs/','application/docs/')) or p in {'README.md','CHANGELOG.md','manual.md'}:
             continue
         else:
-            # Aliases, macros, workflows, tests, parser and unregistered sources
-            # are not safely scoped by path alone.
-            full=rtpc_full=True
+            # Unknown is a separate blocking state, not evidence that every
+            # book depends on this path. Never silently accept or auto-expand.
+            unresolved.add(p)
+            reasons[p]='unresolved_ownership_or_impact'
+    compile_books=all_books if rtpc_full and full else selected
     rtpc_required=rtpc_full or bool(selected&RTPC_BOOKS)
     if full:
         selected |= all_books
-    return {'full':full,'books':sorted(selected),'reference_required':bool(selected or full),
-            'rtpc_required':rtpc_required,'changed_paths':sorted(changed)}
+    return {'full':full,'books':sorted(selected),'compile_books':sorted(compile_books),
+            'reference_required':bool(selected or full),
+            'rtpc_required':rtpc_required,'changed_paths':sorted(changed),
+            'scope_resolved':not unresolved,'unclassified_paths':sorted(unresolved),
+            'classification_reasons':reasons}
 
 def git(root,*args):
     return subprocess.check_output(['git','-C',str(root),*args])
@@ -253,6 +285,12 @@ def main():
     before,after=catalog(a.base_root),catalog(a.candidate_root)
     report=route(before,after,changed,rtpc_validation_unchanged=same_rtpc_execution(a.base_root,a.candidate_root) if RTPC_WORKFLOW in changed else False)
     report.update(base_sha=a.base_sha,candidate_sha=a.candidate_sha)
+    if not report['scope_resolved']:
+        report['passed']=False
+        a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        print('Scoped CI BLOCKED: unresolved input ownership/impact: '
+              + ', '.join(report['unclassified_paths']))
+        return 2
     if report['reference_required']:
         first=index_identity(a.base_root,a.base_sha)
         second=index_identity(a.candidate_root,a.candidate_sha)

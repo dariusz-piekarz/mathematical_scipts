@@ -227,11 +227,31 @@ class RoutingTests(unittest.TestCase):
         self.assertFalse(r['rtpc_required'])
     def test_rtpc_source_runs_rtpc(self):
         self.assertTrue(route(self.cat(),self.cat(),{'chapters/pl/fa/a.tex'})['rtpc_required'])
-    def test_shared_or_unknown_is_full(self):
-        for p in ('application/config/ALIASY_PO_SCALENIACH.json','latex/pl/shared.sty','chapters/pl/unknown.tex'):
+    def test_declared_shared_tex_is_full(self):
+        r=route(self.cat(),self.cat(),{'latex/pl/shared.sty'})
+        self.assertTrue(r['scope_resolved'])
+        self.assertTrue(r['full'])
+        self.assertTrue(r['rtpc_required'])
+    def test_unknown_blocks_without_scheduling_every_book(self):
+        for p in ('application/config/ALIASY_PO_SCALENIACH.json',
+                  'chapters/pl/unknown.tex','tools/tests/test_unknown.py',
+                  'archive/pl/unknown.tex'):
             r=route(self.cat(),self.cat(),{p})
-            self.assertTrue(r['full'])
-            self.assertTrue(r['rtpc_required'])
+            self.assertFalse(r['scope_resolved'])
+            self.assertEqual(r['unclassified_paths'],[p])
+            self.assertEqual(r['compile_books'],[])
+            self.assertFalse(r['full'])
+            self.assertFalse(r['rtpc_required'])
+    def test_unknown_does_not_expand_a_known_book(self):
+        p='tools/tests/test_unknown.py'
+        r=route(self.cat(),self.cat(),{'chapters/pl/lie/a.tex',p})
+        self.assertFalse(r['scope_resolved'])
+        self.assertEqual(r['compile_books'],['lie_algebras'])
+        self.assertFalse(r['rtpc_required'])
+    def test_unknown_cannot_erase_real_rtpc_dependency(self):
+        r=route(self.cat(),self.cat(),{'chapters/pl/fa/a.tex','unknown'})
+        self.assertFalse(r['scope_resolved'])
+        self.assertTrue(r['rtpc_required'])
     def test_report_only_does_not_reindex(self):
         self.assertFalse(route(self.cat(),self.cat(),{'audits/lie/report.md','catalog/audit_registry.json'})['reference_required'])
     def test_old_unrelated_terminology_is_not_blocking(self):
@@ -302,9 +322,15 @@ class ActualScopeTests(unittest.TestCase):
         self.assertTrue(r['reference_required'])
         self.assertFalse(r['rtpc_required'])
         for p in ('tools/tests/test_functional_analysis_ch15b.py','latex/pl/shared.tex',
-                  'tools/tests/test_complex_analysis_i_shared.py','chapters/pl/functional_analysis/01.tex'):
-            self.assertTrue(route(old,new,paths|{p})['rtpc_required'],p)
-        self.assertTrue(route(self.cat(),self.cat(),{'tools/tests/test_complex_analysis_i_ch30.py'})['rtpc_required'])
+                  'chapters/pl/functional_analysis/01.tex'):
+            r=route(old,new,paths|{p})
+            self.assertTrue(r['scope_resolved'],p)
+            self.assertTrue(r['rtpc_required'],p)
+        for c,p in ((old,'tools/tests/test_complex_analysis_i_shared.py'),
+                    (self.cat(),'tools/tests/test_complex_analysis_i_ch30.py')):
+            r=route(c,c,{p})
+            self.assertFalse(r['scope_resolved'])
+            self.assertFalse(r['rtpc_required'])
 
     def test_rtpc_preamble_is_not_exempt(self):
         c=self.cat()
@@ -343,6 +369,7 @@ class IndependentCompileScopeTests(unittest.TestCase):
         c=self.cat()
         r=route(c,c,{'tools/ci_scope_router.py','tools/check_math_standards.py'})
         self.assertTrue(r['full'])
+        self.assertEqual(r['compile_books'],[])
         self.assertFalse(r['rtpc_required'])
     def test_shared_compile_input_still_runs(self):
         c=self.cat()
