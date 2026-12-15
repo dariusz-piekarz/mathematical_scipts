@@ -44,6 +44,28 @@ REFERENCE_GATE_ONLY = {'tools/check_math_standards.py','tools/scoped_merge_gate.
                        'tools/generate_measure_manifests.py',
                        'tools/audit_chapter_dependencies.py',
                        'tools/tests/test_audit_chapter_dependencies.py'}
+# These are explicitly exercised by ci-scope-contract, not inputs of the
+# canonical label parser, terminology validator or reference resolver.
+# A simultaneous source or resolver change still selects its usual gate.
+PDF_CONTRACT_ONLY = {
+    "tools/audit_ci_scope_inventory.py",
+    "tools/ci_pdf_scope.py",
+    "tools/test_ci_pdf_scope.py",
+    "tools/ci_pdf_receipt.py",
+    "tools/test_ci_pdf_receipt.py",
+    "tools/ci_op_shared_pdf.py",
+    "tools/test_ci_op_shared_pdf.py",
+    ".github/workflows/ci-op-shared-pdf.yml",
+    "tools/ci_me_gmt_shared_pdf.py",
+    "tools/test_ci_me_gmt_shared_pdf.py",
+    ".github/workflows/ci-me-gmt-shared-pdf.yml",
+    "tools/ci_at_dg_shared_pdf.py",
+    "tools/test_ci_at_dg_shared_pdf.py",
+    ".github/workflows/ci-at-dg-shared-pdf.yml",
+    ".github/workflows/ci-pdf-scope.yml",
+    ".github/workflows/ci-scope-contract.yml"
+}
+REFERENCE_GATE_ONLY -= PDF_CONTRACT_ONLY
 RTPC_WORKFLOW = '.github/workflows/rtpc-fsg-validation.yml'
 ALIAS_FILE = 'application/config/ALIASY_PO_SCALENIACH.json'
 # Exact executable inputs of the integrated RTPC validation job. Do not infer
@@ -71,6 +93,9 @@ MIGRATION_TEST_INPUTS = {
     'application/tests/canonical_migration_fixture.py': {
         'test_ap_migration','test_algebraic_geometry_graph'},
 }
+# Exact reports read by the AP regression are executable test inputs,
+# not inert audit metadata.
+MIGRATION_TEST_INPUTS.update({p: {'test_ap_migration'} for p in ["audits/commutative_algebra/2026-12-12-AP-01-04-alias-proposal-11.json","audits/commutative_algebra/2026-12-12-AP-07-alias-proposal-07.json","audits/commutative_algebra/2026-12-13-AP-08-alias-proposal-06.json","audits/commutative_algebra/2026-12-13-AP-09-alias-proposal-05.json","audits/commutative_algebra/2026-12-13-AP-10-alias-and-source-proposal-07.json"]})
 MIGRATION_REFERENCE_BOOKS = {'commutative_algebra','abstract_algebra',
                              'differential_algebra','galois_theory'}
 ALGEBRA_BOOKS = {'abstract_algebra','commutative_algebra','galois_theory','differential_algebra','representation_theory',
@@ -283,6 +308,8 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
             selected.add(p.split('/')[2])
         elif p==ALIAS_FILE and alias_delta is not None:
             reasons[p]='qualified_alias_reference_delta'
+        elif p in PDF_CONTRACT_ONLY:
+            reasons[p]='independent_pdf_contract_input'
         elif p in REFERENCE_GATE_ONLY:
             full=True
         elif p==RTPC_WORKFLOW:

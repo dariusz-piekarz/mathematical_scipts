@@ -439,6 +439,26 @@ class IndependentCompileScopeTests(unittest.TestCase):
         self.assertTrue(r['full'])
         self.assertEqual(r['compile_books'],[])
         self.assertFalse(r['rtpc_required'])
+    def test_pdf_contract_changes_do_not_rebuild_index(self):
+        from ci_scope_router import PDF_CONTRACT_ONLY
+        c=self.cat()
+        for p in PDF_CONTRACT_ONLY:
+            r=route(c,c,{p})
+            self.assertTrue(r['scope_resolved'],p)
+            self.assertFalse(r['reference_required'],p)
+            self.assertFalse(r['rtpc_required'],p)
+            self.assertEqual(r['compile_books'],[],p)
+        r=route(c,c,{'tools/ci_op_shared_pdf.py','chapters/pl/lie_algebras/01.tex'})
+        self.assertTrue(r['reference_required'])
+        self.assertEqual(r['compile_books'],['lie_algebras'])
+    def test_ap_proposal_is_executable_test_input(self):
+        c=self.cat()
+        p='audits/commutative_algebra/2026-12-12-AP-01-04-alias-proposal-11.json'
+        r=route(c,c,{p})
+        self.assertTrue(r['scope_resolved'])
+        self.assertEqual(r['independent_tests'],['test_ap_migration'])
+        self.assertFalse(r['rtpc_required'])
+        self.assertFalse(r['compile_books'])
     def test_reference_full_does_not_expand_known_compile_scope(self):
         c=self.cat()
         r=route(c,c,{'tools/ci_scope_router.py','tools/test_am2_ci_cache.py'})
