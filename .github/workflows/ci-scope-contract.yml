@@ -12,6 +12,9 @@ on:
       - 'tools/test_ci_pdf_scope.py'
       - 'tools/ci_pdf_receipt.py'
       - 'tools/test_ci_pdf_receipt.py'
+      - 'tools/ci_op_shared_pdf.py'
+      - 'tools/test_ci_op_shared_pdf.py'
+      - '.github/workflows/ci-op-shared-pdf.yml'
       - '.github/workflows/ci-pdf-scope.yml'
       - 'tools/audit_ci_scope_inventory.py'
       - 'catalog/ci_noncompile_inputs.json'
@@ -28,6 +31,9 @@ on:
       - 'tools/test_ci_pdf_scope.py'
       - 'tools/ci_pdf_receipt.py'
       - 'tools/test_ci_pdf_receipt.py'
+      - 'tools/ci_op_shared_pdf.py'
+      - 'tools/test_ci_op_shared_pdf.py'
+      - '.github/workflows/ci-op-shared-pdf.yml'
       - '.github/workflows/ci-pdf-scope.yml'
       - 'tools/audit_ci_scope_inventory.py'
       - 'catalog/ci_noncompile_inputs.json'
@@ -47,6 +53,7 @@ jobs:
       - run: python tools/test_ci_routing.py -v
       - run: python tools/test_ci_pdf_scope.py -v
       - run: python tools/test_ci_pdf_receipt.py -v
+      - run: python tools/test_ci_op_shared_pdf.py -v
       - run: python tools/check_math_standards.py --self-test
   historical-routing:
     # Read-only historical reproduction on the infrastructure branch.
@@ -87,3 +94,38 @@ jobs:
             route-*.json
             inventory-*.json
             pdf-*.json
+  op-transport-fixture:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/ci-global-scope-contract-2026-12-15'
+    runs-on: ubuntu-latest
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create synthetic transport fixture (not PDF evidence)
+        run: |
+          mkdir -p "$RUNNER_TEMP/fixture"
+          printf '%%PDF-fixture-not-a-real-document\n' > "$RUNNER_TEMP/fixture/operator_theory.pdf"
+          for ext in aux log fls; do
+            printf 'transport fixture only\n' > "$RUNNER_TEMP/fixture/operator_theory.$ext"
+          done
+          python3 tools/ci_op_shared_pdf.py pack --kind transport_fixture --source "$RUNNER_TEMP/fixture" --directory "$RUNNER_TEMP/op-bundle"
+      - uses: actions/upload-artifact@v4
+        id: upload
+        with:
+          name: op-transport-fixture-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/op-bundle/
+          if-no-files-found: error
+  op-transport-consumers:
+    needs: op-transport-fixture
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        consumer: [29, 30, 31, 32, 33]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.op-transport-fixture.outputs.artifact_id }}
+          path: ${{ runner.temp }}/op-bundle
+      - run: python3 tools/ci_op_shared_pdf.py verify --kind transport_fixture --directory "$RUNNER_TEMP/op-bundle"

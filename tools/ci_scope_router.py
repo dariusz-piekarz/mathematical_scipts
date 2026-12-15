@@ -34,6 +34,8 @@ REFERENCE_GATE_ONLY = {'tools/check_math_standards.py','tools/scoped_merge_gate.
                        'catalog/ci_noncompile_inputs.json',
                        'tools/ci_pdf_scope.py','tools/test_ci_pdf_scope.py',
                        'tools/ci_pdf_receipt.py','tools/test_ci_pdf_receipt.py',
+                       'tools/ci_op_shared_pdf.py','tools/test_ci_op_shared_pdf.py',
+                       '.github/workflows/ci-op-shared-pdf.yml',
                        '.github/workflows/ci-pdf-scope.yml',
                        'tools/generate_measure_manifests.py',
                        'tools/audit_chapter_dependencies.py',
