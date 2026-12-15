@@ -548,7 +548,7 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("AP-22", "AP-02", "tw:loc-exact"),
             ("AP-22", "AP-01", "ga:def:prime-spectrum"),
             ("AP-22", "AP-02", "aa:tw:localization-at-prime"),
-            ("AP-22", "AL-05", "thm:lin5-gauss"),
+            ("AP-22", "LA-05", "thm:lin5-gauss"),
             ("AP-22", "AP-04", "aa:wn:nakayama-submodule"),
             ("AP-22", "AP-01", "aa:lem:prime-avoid-S"),
         )
