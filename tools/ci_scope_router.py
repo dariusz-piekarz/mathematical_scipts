@@ -38,6 +38,8 @@ REFERENCE_GATE_ONLY = {'tools/check_math_standards.py','tools/scoped_merge_gate.
                        '.github/workflows/ci-op-shared-pdf.yml',
                        'tools/ci_me_gmt_shared_pdf.py','tools/test_ci_me_gmt_shared_pdf.py',
                        '.github/workflows/ci-me-gmt-shared-pdf.yml',
+                       'tools/ci_at_dg_shared_pdf.py','tools/test_ci_at_dg_shared_pdf.py',
+                       '.github/workflows/ci-at-dg-shared-pdf.yml',
                        '.github/workflows/ci-pdf-scope.yml',
                        'tools/generate_measure_manifests.py',
                        'tools/audit_chapter_dependencies.py',
