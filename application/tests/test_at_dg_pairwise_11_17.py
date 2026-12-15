@@ -175,3 +175,5 @@ class ATDG11_17Audit(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+# Isolated scope pilot: comment-only trigger, no assertion changes.
