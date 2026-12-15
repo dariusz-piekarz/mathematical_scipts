@@ -1,0 +1,96 @@
+name: AP-13–22 central acceptance
+on:
+  push:
+    branches: [ap22-technical-preflight-2026-12-15]
+    paths: ['.github/workflows/ap-central-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  resolver:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 281d7c22ef4576c35e08161e577def3f24010727
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Confirm central candidate and changed manifests
+        run: |
+          test "$(git rev-parse HEAD)" = "281d7c22ef4576c35e08161e577def3f24010727"
+          for book in AP ALG ALG-II ALG-III; do
+            python3 tools/generate_measure_manifests.py --book "$book" --check || exit 1
+          done
+      - run: python -m pip install -r application/requirements.txt
+      - name: Verify migrations and exact graph on central inputs
+        working-directory: application
+        run: python -m unittest tests.test_ap_migration tests.test_algebraic_geometry_graph -v
+      - name: Build central canonical index and check AP and ALG references
+        working-directory: application
+        run: |
+          mkdir -p data
+          rc=0
+          python backend/latex_parser.py index --source ../chapters/pl --recursive --db data/ap-central.db --aliases config/ALIASY_PO_SCALENIACH.json --report data/ap-central-index.json || rc=$?
+          test "$rc" = 0 -o "$rc" = 2
+          python - <<'PY'
+          import json, sqlite3
+          from pathlib import Path
+          with sqlite3.connect("data/ap-central.db") as con:
+              rows = con.execute("SELECT source_document,target_label,status,target_document,target_entity FROM references_tex WHERE command='atlasref' AND (source_document LIKE 'AP-%' OR target_document LIKE 'AP-%' OR source_document LIKE 'ALG-%' OR target_document LIKE 'ALG-%' OR target_label LIKE 'ALG-%::%' OR target_label LIKE 'AP-%::%')").fetchall()
+              bad = [r for r in rows if r[2] not in ('external_resolved','alias_resolved','local_resolved') or not r[3] or r[4] is None]
+              migrated = [r for r in rows if r[1] in ('ALG-04::st:kahler','ALG-12::ga:st:jacobian-lifting')]
+              report = dict(commit='281d7c22ef4576c35e08161e577def3f24010727',occurrences=len(rows),unresolved=bad,migrated=migrated)
+              Path('data/ap-central-resolver.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+              print(json.dumps(report,ensure_ascii=False))
+              assert {r[0] for r in migrated} == {'ALG-14','ALG-18','ALG-22','KAT-09'}, migrated
+              assert all(r[2]=='alias_resolved' and r[3]=='AP-22' and r[4] is not None for r in migrated), migrated
+              assert not bad, bad
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ap-central-resolver
+          path: |
+            application/data/ap-central-index.json
+            application/data/ap-central-resolver.json
+  compile:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        book: [commutative_algebra, algebraic_geometry, algebraic_geometry_volume_ii, algebraic_geometry_volume_iii]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 281d7c22ef4576c35e08161e577def3f24010727
+      - name: Verify exact candidate
+        run: test "$(git rev-parse HEAD)" = "281d7c22ef4576c35e08161e577def3f24010727"
+      - name: Compile affected volume
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: ${{ matrix.book }}.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Verify PDF and final log
+        env:
+          BOOK: ${{ matrix.book }}
+        run: |
+          python3 - <<'PY'
+          import os,re
+          from pathlib import Path
+          p=Path("books/pl")/os.environ["BOOK"]
+          pdf=p.with_suffix(".pdf")
+          assert pdf.is_file() and pdf.stat().st_size>10000,pdf
+          s=p.with_suffix(".log").read_text(encoding="utf-8",errors="replace")
+          for pat in (r'LaTeX Warning: Reference .* undefined',r'LaTeX Warning: Citation .* undefined',r'There were undefined references',r'Rerun to get cross-references right',r'Label\(s\) may have changed',r'(?m)^! '):
+              assert not re.search(pat,s),(p,pat)
+          print("281d7c22ef4576c35e08161e577def3f24010727",p,pdf.stat().st_size,"PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ap-central-${{ matrix.book }}
+          path: |
+            books/pl/${{ matrix.book }}.pdf
+            books/pl/${{ matrix.book }}.log
+          if-no-files-found: warn
