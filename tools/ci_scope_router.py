@@ -319,6 +319,7 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
               p in {'tools/tests/test_measure_theory_ch15_li_gate.py',
                     'tools/tests/test_measure_theory_migrated_ch30.py'} or
               re.fullmatch(r'tools/tests/test_measure_theory_ch(?:24|25|26|27|28|29)\.py',p) or
+              p=='tools/sync_code_listings.py' or
               p=='catalog/differential_algebra_renumbering_preflight.json' or
               p=='catalog/algebraic_topology_renumbering_preflight.json' or
               p=='tools/audit_algebraic_topology_global.py' or
