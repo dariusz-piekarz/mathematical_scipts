@@ -3003,3 +3003,9 @@ Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-final-scope.md`. 49536936634
 Raport `audits/complex_analysis_i/2026-12-15-AZ1-global-consistency-35.md`. Baza odczytu c8fc0338e983abaedd02c1d6d8f97403383feea2, rodzic zapisu 32d395008a6f2a5e2f2f69bb3c133d98477e5ff0; PR #69 scalony be4349a70bda811f44ae778169ae8fedf06ebefa. S 35/35 zakresowo: 363 wcześniejsze przypisania rozliczone (329 zgodnych, 34 tylko master), 15 nowych przypisań AZ1-35; 14/14 rzeczywistych rozdziałów zależnych, 23/23 kwalifikowane cele, 27 atlasref, 32 lokalne odsyłacze, 26 etykiet. Zachowano E3/DG-01 i CI/PDF, nie ponawiano matematyki ani kompilacji. Ograniczenie pełnego skanu historii i grafu niejawnego pozostaje. Zakres 35/50, końcowy S po całym uzgodnionym materiale.
 
 **AZ1-36 — Następnie:** rozpoznanie materiałowe iloczynów holomorficznych, iloczynów kanonicznych, twierdzenia Weierstrassa na płaszczyźnie i obszarach oraz zadanego dzielnika zer; rozliczenie właścicieli i zależności, w szczególności AM2-05/35. Bez ponawiania AZ1-01–35.
+
+### 15.12.2026 — AZ1-36, atomowy kandydat aktywacji
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-36-activation-01.md`. Baza 6dae83f44bc1094fd057d9fd7d6200a408b5babf, aktywny blob 9253fbc644912e763c347bbb3d1564b2c34a774a; zachowano 2+1 i R3/S3 16/16, 12/12 dowodów, pięć sekcji. Celowana kwerenda archiwalna rozliczona z ograniczeniem pełnej historii. Master, katalog, manifest, cztery rejestry, regresje. Formalne E3/DG-01 i CI/PDF/resolver otwarte.
+
+**AZ1-36 — Następnie:** centralny odbiór zakresowy CI/PDF i resolvera, formalizacja E3/DG-01 po dowodach technicznych. Bez ponawiania matematyki.
