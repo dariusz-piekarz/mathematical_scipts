@@ -518,7 +518,17 @@ def literal_tex_inputs(root, book, books, mask, partial_chapters=None):
                 uncertainty.append(f'{path}:{m.group(1)}:{raw}')
                 continue
             todo.append(p.relative_to(root).as_posix())
-        if DYNAMIC_READ.search(body):
+        for m in DYNAMIC_READ.finditer(body):
+            # A literal existence probe for a known book's AUX has a
+            # declared producer, not an unknown filesystem dependency.
+            # Both branches are still scanned by TEX_COMMAND above.
+            if m.group(0)==r'\IfFileExists':
+                arg=TEX_ARG.match(body,m.end())
+                if arg and re.fullmatch(r'[A-Za-z0-9_]+\.aux',arg[1]):
+                    name=drivers.get(Path(arg[1]).stem)
+                    if name is not None:
+                        add_book(name)
+                        continue
             uncertainty.append(f'{path}:dynamic_file_read')
     return {'paths':sorted(dependencies),'uncertainty':sorted(set(uncertainty)),
             'aux_producers':sorted(seen_books-{book})}

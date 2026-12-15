@@ -149,6 +149,25 @@ class PdfScopeTests(unittest.TestCase):
         self.assertIn('fetch-depth: 0',shared)
         self.assertIn('tools/ci_pdf_scope.py --workflow',shared)
         self.assertNotIn('continue-on-error:',shared)
+    def test_literal_aux_probe_is_declared_producer_not_dynamic_escape(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            (root/'books/pl').mkdir(parents=True)
+            a=root/'books/pl/a.tex'
+            b=root/'books/pl/b.tex'
+            b.write_text('source b')
+            books={n:{'entrypoint':f'books/pl/{n}.tex','chapters':[]} for n in ('a','b')}
+            a.write_text(r'\IfFileExists{b.aux}{\externaldocument{b}}{}')
+            r=literal_tex_inputs(root,'a',books,lambda s:s)
+            self.assertEqual(r['aux_producers'],['b'])
+            self.assertFalse(r['uncertainty'])
+            for text in (r'\IfFileExists{\name.aux}{}{}',
+                         r'\IfFileExists{unknown.aux}{}{}',
+                         r'\IfFileExists{../b.aux}{}{}',
+                         r'\InputIfFileExists{b.aux}{}{}',
+                         r'\IfFileExists{b.aux}{\input{\name}}{}'):
+                a.write_text(text)
+                self.assertTrue(literal_tex_inputs(root,'a',books,lambda s:s)['uncertainty'],text)
     def test_exact_pde_wrapper_does_not_excuse_execution_edit(self):
         w='partial-differential-equations-global'
         old='name: test\njobs:\n  full-book:\n    runs-on: ubuntu-latest\n'
