@@ -13,6 +13,7 @@ from pathlib import Path
 import subprocess
 from ci_input_fingerprint import read_tree, fingerprint
 from check_math_standards import context_scan, apply_approval
+from ci_pdf_scope import PDF_WORKFLOW_BOOKS, PDF_AUX_INPUTS, wrapper_only
 
 RTPC_BOOKS = {'mathematical_analysis_i','mathematical_analysis_ii',
               'functional_analysis','measure_theory','extended_differentiation_integration',
@@ -30,7 +31,9 @@ REFERENCE_GATE_ONLY = {'tools/check_math_standards.py','tools/scoped_merge_gate.
                        '.github/workflows/scoped-merge-evidence-pilot.yml',
                        '.github/workflows/ci-scope-contract.yml',
                        'tools/audit_ci_scope_inventory.py',
-                       'catalog/ci_noncompile_inputs.json'}
+                       'catalog/ci_noncompile_inputs.json',
+                       'tools/ci_pdf_scope.py','tools/test_ci_pdf_scope.py',
+                       '.github/workflows/ci-pdf-scope.yml'}
 RTPC_WORKFLOW = '.github/workflows/rtpc-fsg-validation.yml'
 ALIAS_FILE = 'application/config/ALIASY_PO_SCALENIACH.json'
 # Exact executable inputs of the integrated RTPC validation job. Do not infer
@@ -203,7 +206,7 @@ def reviewed_noncompile_inputs(base_root,candidate_root,base_sha,candidate_sha,c
 
 
 def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=None,
-          reviewed_noncompile=None):
+          reviewed_noncompile=None,pdf_wrapper_only=()):
     bdata,bbooks=before
     cdata,cbooks=after
     paths={}
@@ -220,6 +223,13 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
     alg={b for b in all_books if b.startswith('algebraic_geometry')}
     if alg:
         paths['application/config/preambles/ALG.tex']=alg
+    for workflow,names in PDF_WORKFLOW_BOOKS.items():
+        owners=all_books & set(names)
+        if owners:
+            paths['.github/workflows/'+workflow+'.yml']=owners
+    for p,names in PDF_AUX_INPUTS.items():
+        if all_books & names:
+            paths[p]=all_books & names
     algebra=all_books & ALGEBRA_BOOKS
     if algebra:
         paths['.github/workflows/aa-tg-validation.yml']=algebra
@@ -252,6 +262,8 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
             common=bbooks.keys()&cbooks.keys()
             if [k for k in bbooks if k in common] != [k for k in cbooks if k in common]:
                 full=rtpc_full=compile_full=True
+        elif p in pdf_wrapper_only:
+            reasons[p]='pdf_routing_wrapper_only'
         elif p in paths:
             selected |= paths[p]
         elif p.startswith('drafts/pl/') and len(p.split('/'))>3 and p.split('/')[2] in all_books:
@@ -448,8 +460,15 @@ def main():
             pass  # Unknown schema or missing input blocks routing.
     noncompile=reviewed_noncompile_inputs(a.base_root,a.candidate_root,a.base_sha,a.candidate_sha,
                 changed,a.historical_registry or a.base_root/NONCOMPILE_REGISTRY)
+    pdf_wrappers=set()
+    for workflow in PDF_WORKFLOW_BOOKS:
+        path='.github/workflows/'+workflow+'.yml'
+        if path in changed and (a.base_root/path).is_file() and (a.candidate_root/path).is_file():
+            if wrapper_only((a.base_root/path).read_text(encoding='utf-8'),
+                            (a.candidate_root/path).read_text(encoding='utf-8'),workflow):
+                pdf_wrappers.add(path)
     report=route(before,after,changed,rtpc_validation_unchanged=same_rtpc_execution(a.base_root,a.candidate_root) if RTPC_WORKFLOW in changed else False,
-                 alias_delta=alias_delta,reviewed_noncompile=noncompile)
+                 alias_delta=alias_delta,reviewed_noncompile=noncompile,pdf_wrapper_only=pdf_wrappers)
     report['reviewed_noncompile_paths']=sorted(noncompile)
     report['historical_registry_only']=bool(a.historical_registry)
     report.update(base_sha=a.base_sha,candidate_sha=a.candidate_sha)

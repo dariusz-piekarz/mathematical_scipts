@@ -8,6 +8,9 @@ on:
       - 'tools/ci_scope_router.py'
       - 'tools/test_scoped_merge_evidence.py'
       - 'tools/test_ci_routing.py'
+      - 'tools/ci_pdf_scope.py'
+      - 'tools/test_ci_pdf_scope.py'
+      - '.github/workflows/ci-pdf-scope.yml'
       - 'tools/audit_ci_scope_inventory.py'
       - 'catalog/ci_noncompile_inputs.json'
       - '.github/workflows/rtpc-fsg-validation.yml'
@@ -19,6 +22,9 @@ on:
       - 'tools/ci_scope_router.py'
       - 'tools/test_scoped_merge_evidence.py'
       - 'tools/test_ci_routing.py'
+      - 'tools/ci_pdf_scope.py'
+      - 'tools/test_ci_pdf_scope.py'
+      - '.github/workflows/ci-pdf-scope.yml'
       - 'tools/audit_ci_scope_inventory.py'
       - 'catalog/ci_noncompile_inputs.json'
       - '.github/workflows/rtpc-fsg-validation.yml'
@@ -35,6 +41,7 @@ jobs:
           python-version: '3.13'
       - run: python tools/test_scoped_merge_evidence.py -v
       - run: python tools/test_ci_routing.py -v
+      - run: python tools/test_ci_pdf_scope.py -v
       - run: python tools/check_math_standards.py --self-test
   historical-routing:
     # Read-only historical reproduction on the infrastructure branch.
@@ -62,6 +69,10 @@ jobs:
             test "$rc" = 0
             python -c 'import json,sys; r=json.load(open(sys.argv[1])); print({k:r[k] for k in ("scope_resolved","unclassified_paths","compile_books","rtpc_required","independent_tests","reviewed_noncompile_paths")}); assert r["scope_resolved"] and not r["rtpc_required"]; assert set(r["compile_books"]) == {"commutative_algebra","algebraic_geometry","algebraic_geometry_volume_ii","algebraic_geometry_volume_iii"}; assert set(r["independent_tests"]) == {"test_ap_migration","test_algebraic_geometry_graph"}' "route-$cand.json"
             python tools/audit_ci_scope_inventory.py --base "$base" --candidate "$cand" --report "inventory-$cand.json"
+            for workflow in complex-analysis-i-ch01 algebraic-geometry-final-acceptance measure-theory-global partial-differential-equations-global; do
+              python tools/ci_pdf_scope.py --workflow "$workflow" --base-root "$RUNNER_TEMP/base-$base" --candidate-root "$RUNNER_TEMP/cand-$cand" --route-report "route-$cand.json" --report "pdf-$workflow-$cand.json"
+              python -c 'import json,sys; r=json.load(open(sys.argv[1])); expected=["algebraic_geometry","algebraic_geometry_volume_ii","algebraic_geometry_volume_iii"] if r["workflow"]=="algebraic-geometry-final-acceptance" else []; assert r["books"]==expected,r["books"]' "pdf-$workflow-$cand.json"
+            done
           done
       - uses: actions/upload-artifact@v4
         if: always()
@@ -70,3 +81,4 @@ jobs:
           path: |
             route-*.json
             inventory-*.json
+            pdf-*.json

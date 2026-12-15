@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""Shared, read-only PDF routing. Scope is not proof of a successful build."""
+from __future__ import annotations
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+PDF_WORKFLOW_BOOKS = {
+    'complex-analysis-i-ch01': ('complex_analysis_i',),
+    'algebraic-geometry-final-acceptance': (
+        'algebraic_geometry','algebraic_geometry_volume_ii','algebraic_geometry_volume_iii'),
+    'measure-theory-global': ('measure_theory',),
+    'partial-differential-equations-global': ('partial_differential_equations',),
+}
+# Actual PDF-job inputs outside the canonical TeX/corpus sources. Regression
+# and resolver inputs are handled independently; they do not justify PDF.
+PDF_AUX_INPUTS = {
+    'tools/measure_theory_pdf_preflight.py': {'measure_theory'},
+}
+# Exact scope wrappers. A change to the original execution body or trigger
+# is never excused as a wrapper-only migration.
+SCOPE_JOB = '''  scope:
+    uses: ./.github/workflows/ci-pdf-scope.yml
+    with:
+      workflow: WORKFLOW
+'''
+NEEDS = '    needs: scope\n'
+JOB_IF = "    if: needs.scope.outputs.required == 'true'\n"
+STEP_IF = "        if: needs.scope.outputs.required == 'true'\n"
+ARTIFACT_IF = "        if: always() && needs.scope.outputs.required == 'true'\n"
+MATRIX = '      matrix:\n        book: ${{ fromJSON(needs.scope.outputs.books) }}\n'
+
+def scope_block(workflow):
+    if workflow not in PDF_WORKFLOW_BOOKS:
+        raise ValueError('Unregistered PDF workflow: '+workflow)
+    return SCOPE_JOB.replace('WORKFLOW',workflow)
+
+def execution_body(source, workflow):
+    """Undo only the exact, tested wrapper shape, not arbitrary job edits."""
+    prefix,sep,body=source.partition('\njobs:\n')
+    if not sep:
+        return None
+    if not body.startswith('  scope:\n'):
+        return source if '\n  scope:\n' not in body else None
+    block=scope_block(workflow)
+    if not body.startswith(block):
+        return None
+    body=body[len(block):]
+    def once(old,new):
+        nonlocal body
+        if body.count(old)!=1:
+            raise ValueError('Unexpected workflow wrapper')
+        body=body.replace(old,new,1)
+    try:
+        if workflow=='complex-analysis-i-ch01':
+            once('  az1-ch01:\n'+NEEDS,'  az1-ch01:\n')
+            for name in ('Install TeX','Compile current AZ I volume to stable auxiliary files'):
+                once('      - name: '+name+'\n'+STEP_IF,'      - name: '+name+'\n')
+            once('      - name: Upload current PDF and evidence\n'+ARTIFACT_IF,
+                 '      - name: Upload current PDF and evidence\n        if: always()\n')
+        elif workflow=='algebraic-geometry-final-acceptance':
+            once('  resolver:\n'+NEEDS,'  resolver:\n')
+            once('  compile:\n'+NEEDS+JOB_IF,'  compile:\n')
+            once(MATRIX,'      matrix:\n        book: ['+', '.join(PDF_WORKFLOW_BOOKS[workflow])+']\n')
+        elif workflow=='measure-theory-global':
+            once('  regressions:\n'+NEEDS,'  regressions:\n')
+            once('  pdf:\n'+NEEDS+JOB_IF,'  pdf:\n')
+        elif workflow=='partial-differential-equations-global':
+            once('  full-book:\n'+NEEDS+JOB_IF,'  full-book:\n')
+        else:
+            return None
+    except ValueError:
+        return None
+    return prefix+sep+body
+
+def wrapper_only(before,after,workflow):
+    a,b=execution_body(before,workflow),execution_body(after,workflow)
+    return a is not None and b is not None and a==b
+
+# Literal source closure supplements the canonical catalog. It deliberately
+# does not equate every mathematical atlasref with a TeX build dependency.
+TEX_COMMAND = re.compile(r'\\(input|include|externaldocument)\b')
+TEX_ARG = re.compile(r'\s*(?:\[[^\]\r\n]*\]\s*)?\{([^{}]+)\}')
+DYNAMIC_READ = re.compile(r'\\(?:openin|read|scantokens|directlua|write18|InputIfFileExists|IfFileExists)\b')
+
+def literal_tex_inputs(root, book, books, mask):
+    """Static direct/imported TeX sources, including external AUX producers.
+
+    The repository compiles from books/pl. Unknown dynamic input is surfaced;
+    no claim is made that static scanning replaces recorder evidence.
+    """
+    root=root.resolve()
+    todo=[]
+    dependencies=set()
+    uncertainty=[]
+    seen_books=set()
+    drivers={Path(b['entrypoint']).stem: name for name,b in books.items()}
+    def add_book(name):
+        if name in seen_books:
+            return
+        seen_books.add(name)
+        b=books[name]
+        todo.extend([b['entrypoint'],*b['chapters'],*b.get('supplements',[])])
+    add_book(book)
+    while todo:
+        path=todo.pop()
+        if path in dependencies:
+            continue
+        dependencies.add(path)
+        source=root/path
+        if not source.is_file() or source.is_symlink():
+            uncertainty.append(f'{path}:missing_or_symlink')
+            continue
+        if source.suffix!='.tex':
+            continue
+        body=mask(source.read_text(encoding='utf-8-sig'))
+        for m in TEX_COMMAND.finditer(body):
+            arg=TEX_ARG.match(body,m.end())
+            if not arg:
+                uncertainty.append(f'{path}:{m.group(1)}:nonliteral')
+                continue
+            raw=arg[1].strip()
+            if any(c in raw for c in ('\\','#','{','}')):
+                uncertainty.append(f'{path}:{m.group(1)}:dynamic')
+                continue
+            if m.group(1)=='externaldocument':
+                name=drivers.get(Path(raw).stem)
+                if name is None:
+                    uncertainty.append(f'{path}:externaldocument:{raw}')
+                else:
+                    add_book(name)
+                continue
+            p=(root/'books/pl'/raw).resolve()
+            if not p.suffix:
+                p=p.with_suffix('.tex')
+            if not p.is_relative_to(root) or not p.is_file():
+                uncertainty.append(f'{path}:{m.group(1)}:{raw}')
+                continue
+            todo.append(p.relative_to(root).as_posix())
+        if DYNAMIC_READ.search(body):
+            uncertainty.append(f'{path}:dynamic_file_read')
+    return {'paths':sorted(dependencies),'uncertainty':sorted(set(uncertainty)),
+            'aux_producers':sorted(seen_books-{book})}
+
+def decision(report,workflow,imports=None):
+    if workflow not in PDF_WORKFLOW_BOOKS:
+        raise ValueError('Unregistered PDF workflow')
+    if not report.get('scope_resolved'):
+        raise ValueError('Unresolved central scope: '+', '.join(report.get('unclassified_paths',[])))
+    changed=set(report['changed_paths'])
+    selected=set(report['compile_books'])
+    imports=imports or {}
+    reasons={}
+    for book in PDF_WORKFLOW_BOOKS[workflow]:
+        if book in selected:
+            reasons[book]=['central_compile_scope']
+            continue
+        evidence=imports.get(book)
+        if evidence is None:
+            raise ValueError('Missing source closure for '+book)
+        hit=changed & set(evidence['paths'])
+        if hit:
+            reasons[book]=sorted(hit)
+            continue
+        # Unknown TeX inputs cannot justify skipping an affected source.
+        # Reviewed noncompile archive inputs are not active TeX sources.
+        tex_changes={p for p in changed if p.endswith(('.tex','.sty','.cls','.bib'))}
+        tex_changes-=set(report.get('reviewed_noncompile_paths',[]))
+        if tex_changes and evidence['uncertainty']:
+            raise ValueError('Unresolved TeX input closure for '+book+': '+str(evidence['uncertainty'][:8]))
+    books=[b for b in PDF_WORKFLOW_BOOKS[workflow] if b in reasons]
+    return {'workflow':workflow,'required':bool(books),'books':books,'reasons':reasons,
+            'source_closure':imports,
+            'limitations':['Static source closure; dynamic and toolchain dependencies require separate evidence.',
+                           'Routing only; no PDF or audit status is awarded.']}
+
+def collect_imports(base_root,candidate_root,workflow):
+    from ci_scope_router import catalog
+    # Parser is stdlib-only; its version is itself an input to central routing.
+    sys.path.insert(0,str(candidate_root/'application'))
+    from backend.latex_parser import masked_source
+    merged={}
+    for root in (base_root,candidate_root):
+        _,books=catalog(root)
+        for book in PDF_WORKFLOW_BOOKS[workflow]:
+            if book not in books:
+                raise ValueError('Missing catalog book: '+book)
+            x=literal_tex_inputs(root,book,books,masked_source)
+            old=merged.get(book,{'paths':[],'uncertainty':[],'aux_producers':[]})
+            merged[book]={k:sorted(set(old[k])|set(x[k])) for k in old}
+    return merged
+
+def git(root,*args):
+    return subprocess.check_output(['git','-C',str(root),*args],text=True).strip()
+
+def event_base(root,workflow,event,head,before,event_base,base_ref,pr_head):
+    from validate_ci_request import validate
+    if git(root,'rev-parse','HEAD')!=head:
+        raise ValueError('Checkout is not event SHA')
+    if event=='workflow_dispatch':
+        return None
+    if event=='push':
+        if not re.fullmatch(r'[0-9a-f]{40}',before) or before=='0'*40:
+            raise ValueError('Missing push base SHA')
+        git(root,'merge-base','--is-ancestor',before,head)
+        if validate(root,workflow,before,head)['mode']=='explicit_request':
+            return None
+        return before
+    if event=='pull_request':
+        parents=git(root,'rev-list','--parents','-n','1',head).split()
+        if len(parents)!=3 or parents[2]!=pr_head:
+            raise ValueError('Unexpected PR merge tree')
+        base=parents[1]
+        git(root,'merge-base','--is-ancestor',event_base,base)
+        git(root,'merge-base','--is-ancestor',base,'refs/remotes/origin/'+base_ref)
+        return base
+    raise ValueError('Unsupported event '+event)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--workflow',choices=PDF_WORKFLOW_BOOKS,required=True)
+    p.add_argument('--report',type=Path,required=True)
+    p.add_argument('--route-report',type=Path,required=True)
+    p.add_argument('--output',type=Path)
+    p.add_argument('--base-root',type=Path)
+    p.add_argument('--candidate-root',type=Path,default=Path('.'))
+    a=p.parse_args()
+    root=a.candidate_root.resolve()
+    try:
+        if a.base_root:
+            # Offline replay consumes an already recorded historical route.
+            if a.output:
+                raise ValueError('Historical replay cannot emit production outputs')
+            report=json.loads(a.route_report.read_text())
+            if git(a.base_root,'rev-parse','HEAD')!=report['base_sha'] or git(root,'rev-parse','HEAD')!=report['candidate_sha']:
+                raise ValueError('Historical route SHA mismatch')
+            result=decision(report,a.workflow,collect_imports(a.base_root,root,a.workflow))
+        else:
+            head=os.environ['GITHUB_SHA']
+            base=event_base(root,a.workflow,os.environ['GITHUB_EVENT_NAME'],head,
+                            os.environ.get('CI_BEFORE',''),os.environ.get('EVENT_BASE',''),
+                            os.environ.get('BASE_REF',''),os.environ.get('PR_HEAD',''))
+            if base is None:
+                result={'workflow':a.workflow,'required':True,'books':list(PDF_WORKFLOW_BOOKS[a.workflow]),
+                        'reasons':{'explicit':'validated manual or marker request'}}
+            else:
+                with tempfile.TemporaryDirectory() as tmp:
+                    old=Path(tmp)/'base'
+                    git(root,'worktree','add','--detach',str(old),base)
+                    try:
+                        subprocess.run([sys.executable,str(Path(__file__).with_name('ci_scope_router.py')),
+                            '--base-root',str(old),'--candidate-root',str(root),'--base-sha',base,
+                            '--candidate-sha',head,'--route-only','--report',str(a.route_report.resolve())],check=True)
+                        report=json.loads(a.route_report.read_text())
+                        result=decision(report,a.workflow,collect_imports(old,root,a.workflow))
+                    finally:
+                        git(root,'worktree','remove','--force',str(old))
+        a.report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+        print(json.dumps({k:v for k,v in result.items() if k!='source_closure'},ensure_ascii=False))
+        if a.output:
+            with a.output.open('a') as f:
+                f.write('required='+str(result['required']).lower()+'\n')
+                f.write('books='+json.dumps(result['books'],separators=(',',':'))+'\n')
+    except (ValueError,OSError,subprocess.CalledProcessError) as e:
+        a.report.write_text(json.dumps({'workflow':a.workflow,'scope_resolved':False,'error':str(e)},indent=2)+'\n')
+        raise
+if __name__=='__main__':
+    main()

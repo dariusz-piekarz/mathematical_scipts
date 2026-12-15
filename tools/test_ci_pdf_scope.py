@@ -1,0 +1,61 @@
+import tempfile
+from pathlib import Path
+import unittest
+from ci_pdf_scope import decision,literal_tex_inputs,PDF_WORKFLOW_BOOKS,scope_block,wrapper_only
+
+class PdfScopeTests(unittest.TestCase):
+    def report(self,books=(),changed=(),resolved=True):
+        return {'compile_books':list(books),'changed_paths':list(changed),'scope_resolved':resolved,
+                'unclassified_paths':[] if resolved else ['unknown']}
+    def evidence(self,workflow,paths=(),unknown=()):
+        return {b:{'paths':list(paths),'uncertainty':list(unknown),'aux_producers':[]}
+                for b in PDF_WORKFLOW_BOOKS[workflow]}
+    def test_only_affected_alg_volume(self):
+        w='algebraic-geometry-final-acceptance'
+        r=decision(self.report(['algebraic_geometry_volume_ii']),w,self.evidence(w))
+        self.assertEqual(r['books'],['algebraic_geometry_volume_ii'])
+    def test_unrelated_alias_does_not_compile_any_pilot(self):
+        for w in PDF_WORKFLOW_BOOKS:
+            r=decision(self.report(changed=['application/config/ALIASY_PO_SCALENIACH.json']),
+                       w,self.evidence(w))
+            self.assertFalse(r['required'],w)
+    def test_missing_or_unresolved_scope_blocks(self):
+        w='measure-theory-global'
+        for report,imports in ((self.report(resolved=False),self.evidence(w)),(self.report(),{})):
+            with self.assertRaises(ValueError):
+                decision(report,w,imports)
+    def test_actual_import_overrides_disjoint_catalog(self):
+        w='measure-theory-global'
+        p='chapters/pl/other/a.tex'
+        r=decision(self.report(['other'],[p]),w,self.evidence(w,[p]))
+        self.assertTrue(r['required'])
+    def test_dynamic_input_blocks_narrowing_but_not_known_rebuild(self):
+        w='measure-theory-global'
+        p='chapters/pl/other/a.tex'
+        imports=self.evidence(w,unknown=['dynamic'])
+        with self.assertRaises(ValueError):
+            decision(self.report(['other'],[p]),w,imports)
+        self.assertTrue(decision(self.report(['measure_theory'],[p]),w,imports)['required'])
+    def test_literal_input_and_aux_producer_closure(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            sources={'books/pl/a.tex':r'\input{../../chapters/pl/a/x.tex}'+'\n'+r'\externaldocument[ext-]{b}',
+                     'chapters/pl/a/x.tex':r'\input{../../shared/pl/m.tex}',
+                     'shared/pl/m.tex':'text','books/pl/b.tex':'text','chapters/pl/b/y.tex':'text'}
+            for p,s in sources.items():
+                f=root/p; f.parent.mkdir(parents=True,exist_ok=True); f.write_text(s)
+            books={n:{'entrypoint':f'books/pl/{n}.tex','chapters':[f'chapters/pl/{n}/{c}.tex']}
+                   for n,c in [('a','x'),('b','y')]}
+            r=literal_tex_inputs(root,'a',books,lambda s:s)
+            self.assertEqual(set(r['paths']),set(sources))
+            self.assertEqual(r['aux_producers'],['b'])
+            self.assertEqual(r['uncertainty'],[])
+    def test_exact_pde_wrapper_does_not_excuse_execution_edit(self):
+        w='partial-differential-equations-global'
+        old='name: test\njobs:\n  full-book:\n    runs-on: ubuntu-latest\n'
+        new=old.replace('jobs:\n  full-book:\n','jobs:\n'+scope_block(w)+'  full-book:\n    needs: scope\n    if: needs.scope.outputs.required == \'true\'\n')
+        self.assertTrue(wrapper_only(old,new,w))
+        self.assertFalse(wrapper_only(old,new.replace('ubuntu-latest','ubuntu-24.04'),w))
+        self.assertFalse(wrapper_only(old,new.replace('workflow: '+w,'workflow: measure-theory-global'),w))
+if __name__=='__main__':
+    unittest.main()
