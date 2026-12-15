@@ -197,7 +197,8 @@ class TestChapter15B(unittest.TestCase):
             "nazywamy całkowalną w sensie Dunforda",
             "jednoznacznie wyznaczony",
             "Całka Pettisa jest liniowa",
-            "miara wektorowa $m$ rozszerza się na uzupełnienie",
+            r"Miara ta rozszerza się na $\bar\Sigma$ przez",
+            r"$\bar m(A)=m(B)$",
             "$|\\bar m|(S)=|m|(S)<\\infty$",
         ):
             self.assertIn(fragment, source)
@@ -833,9 +834,13 @@ class TestChapter15B(unittest.TestCase):
 
     def test_audit41_parameter_sobolev_contracts(self):
         source = read_vector_integrals()
+        # Protect the optional theorem heading containing a literal closing bracket.
+        self.assertIn(r"\begin{przyklad}[{Brak RNP w przestrzeni $L^1([0,1],\lambda_1;\K)$}]", read_module("RTPC-28"))
         for fragment in (
             "$R_\\tau\\le g$ prawie wszędzie",
-            "$|D_A(z_\\tau)(x')|\\le\\int_A R_\\tau\\,\\mathrm d\\mu$",
+            r"|D_A(z_\tau)(x')|",
+            r"\le\int_A |x'(z_\tau(s))|\,\mathrm d\mu(s)",
+            r"\le\int_A R_\tau(s)\,\mathrm d\mu(s).",
             "$\\|u_k-y/\\|y\\|\\|<\\varepsilon$",
             "$|\\ell_k(y)|\\ge(1-\\varepsilon)\\|y\\|$",
             "rodziny normującej w dowodzie Twierdzenia~\\ref{thm:pettis-meas15b}",
