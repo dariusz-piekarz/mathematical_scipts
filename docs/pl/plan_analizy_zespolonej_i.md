@@ -2921,3 +2921,9 @@ Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-04.md`, commit
 Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-05.md`, commit e744cb9e972663155e6e8b8a1e8030e06e2f21d5. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 6/6 jednostek, 5/5 dowodów. Zależności 7/7 zgodne z ITER6 c2a2ff185cc7f8cf5b71021d0cbdc730ca3c1732; 7 odrębnych kwalifikowanych celów (8 wystąpień), routing TOP-11 do odbioru wykonawczego. Pierwsza stabilizacja całego rozdziału 25/25 jednostek, 22/22 dowodów, 5/5 sekcji. Statyka całego źródła 26/26 etykiet, 32/32 lokalnych odsyłaczy, zgodny stos środowisk. Właściciele lematów lokalnych bez zmian; ograniczenie kwerendy archiwalnej pozostaje. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
 
 **AZ1-35 — Następnie:** druga stabilizacja sekcji 1–2 — algebry aproksymacyjne, inkluzje, jądra Cauchy'ego, Runge z zadanymi biegunami i wniosek wielomianowy (pięć jednostek, cztery dowody). Bez ponawiania audytu naprawczego.
+
+### 15.12.2026 — AZ1-35, druga stabilizacja sekcji 1–2
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-06.md`, commit 624fef6f83e0afd2d05dc1fd233c8e079b24ddfa. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 5/5 jednostek, 4/4 dowodów. Zależności AZ1-07, AZ1-11, AM2-12 zgodne 3/3 z ITER6 d542ad588f2890c8f7b24255ec7806ca317ec489; cztery kwalifikowane cele sprawdzone. Pierwsza stabilizacja 25/25, druga narastająco 5/25 jednostek, 4/22 dowodów, 2/5 sekcji. Statyka całego źródła 26/26 etykiet, 32/32 lokalnych odsyłaczy, zgodny stos środowisk. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
+
+**AZ1-35 — Następnie:** druga stabilizacja sekcji 3 — kryterium biegunów, pary Rungego, oddzielenie składowej i wyczerpanie (siedem jednostek, sześć dowodów). Bez ponawiania sekcji 1–2 drugiej rundy.
