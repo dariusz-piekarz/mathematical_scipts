@@ -1,6 +1,6 @@
 # RTPC-28 — audyt naprawczy sekcji 2, partia 3 (15.12.2026)
 
-Przydział RTPC-DK01-28-2026-12-15; kontynuacja raportu 2026-12-15-RTPC-28-section2-part2.md, bez ponawiania poprzednich partii. Blob wejściowy 911c05a087dcaa435b22f3f494dffdaabd7200.
+Przydział RTPC-DK01-28-2026-12-15; kontynuacja raportu 2026-12-15-RTPC-28-section2-part2.md, bez ponawiania poprzednich partii. Blob wejściowy 911c05a087dcaa435b22f3f494dffddcaabd7200.
 Blob końcowy bd89cec8400a85623949cb79daa2e08f2cb493ef, commit a8d09b99fca5804b5af1ffdd9bf68e7dca670779.
 
 ## thm:rnp-lipschitz15b — sformułowanie i dowód podstawowy
