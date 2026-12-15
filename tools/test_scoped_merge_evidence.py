@@ -5,7 +5,7 @@ from collections import Counter
 from check_math_standards import context_scan, apply_approval, export_context_approvals
 from scoped_merge_gate import Snapshot, gate
 from ci_input_fingerprint import fingerprint
-from ci_scope_router import route, terminology, catalog_scope, require_index_coverage, rtpc_execution_body, migration_inputs, qualified_alias_delta, alias_reference_scope
+from ci_scope_router import route, terminology, catalog_scope, require_index_coverage, rtpc_execution_body, migration_inputs, qualified_alias_delta, alias_reference_scope, reviewed_noncompile_rows, classify_reviewed_noncompile
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -259,6 +259,27 @@ class RoutingTests(unittest.TestCase):
         self.assertIsNone(qualified_alias_delta(old,{**new,'label_aliases':[{}]}))
         self.assertIsNone(qualified_alias_delta(old,{**new,'qualified_label_aliases':
                           new['qualified_label_aliases']*2}))
+    def test_noncompile_registry_is_blob_and_consumer_bound(self):
+        path='archive/pl/example/old.tex'
+        sha='a'*40
+        row={'path':path,'blob':sha,'kind':'test','tests':['test_ap_migration'],
+             'allowed_consumers':['application/tests/test_ap_migration.py']}
+        rows=reviewed_noncompile_rows({'schema_version':1,'entries':[row]})
+        tree={path:('100644','blob',sha)}
+        scope=classify_reviewed_noncompile(rows,{path},{},tree,lambda p:row['allowed_consumers'])
+        self.assertEqual(scope,{path:row})
+        r=route(self.cat(),self.cat(),{path},reviewed_noncompile=scope)
+        self.assertTrue(r['scope_resolved'])
+        self.assertFalse(r['rtpc_required'])
+        self.assertEqual(r['compile_books'],[])
+        self.assertEqual(r['independent_tests'],['test_ap_migration'])
+        for bad in ({path:('100644','blob','b'*40)},{path:('120000','blob',sha)}):
+            self.assertEqual(classify_reviewed_noncompile(rows,{path},{},bad,lambda p:[]),{})
+        self.assertEqual(classify_reviewed_noncompile(rows,{path},{},tree,
+                         lambda p:['books/pl/functional_analysis.tex']),{})
+        self.assertFalse(route(self.cat(),self.cat(),{path})['scope_resolved'])
+        with self.assertRaises(ValueError):
+            reviewed_noncompile_rows({'schema_version':1,'entries':[row,row]})
     def test_migration_fixture_is_independent_test_input(self):
         c=self.cat()
         p='application/tests/canonical_migration_fixture.py'

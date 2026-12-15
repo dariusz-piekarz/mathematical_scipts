@@ -29,7 +29,8 @@ REFERENCE_GATE_ONLY = {'tools/check_math_standards.py','tools/scoped_merge_gate.
                        '.github/workflows/math-standards.yml',
                        '.github/workflows/scoped-merge-evidence-pilot.yml',
                        '.github/workflows/ci-scope-contract.yml',
-                       'tools/audit_ci_scope_inventory.py'}
+                       'tools/audit_ci_scope_inventory.py',
+                       'catalog/ci_noncompile_inputs.json'}
 RTPC_WORKFLOW = '.github/workflows/rtpc-fsg-validation.yml'
 ALIAS_FILE = 'application/config/ALIASY_PO_SCALENIACH.json'
 # Exact executable inputs of the integrated RTPC validation job. Do not infer
@@ -135,7 +136,74 @@ def alias_reference_scope(base,candidate,delta):
     return ids & all_docs
 
 
-def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=None):
+NONCOMPILE_REGISTRY = 'catalog/ci_noncompile_inputs.json'
+
+
+def reviewed_noncompile_rows(registry):
+    if not isinstance(registry,dict) or registry.get('schema_version')!=1:
+        raise ValueError('Unknown noncompile registry schema')
+    if not isinstance(registry.get('entries'),list):
+        raise ValueError('Missing noncompile registry entries')
+    rows={}
+    allowed_tests=set().union(*MIGRATION_TEST_INPUTS.values())
+    for row in registry['entries']:
+        if (not isinstance(row,dict) or set(row)!={'path','blob','kind','tests','allowed_consumers'}
+                or not isinstance(row['path'],str) or not row['path']
+                or Path(row['path']).is_absolute() or '..' in Path(row['path']).parts
+                or not isinstance(row['blob'],str) or not re.fullmatch(r'[0-9a-f]{40}',row['blob'])
+                or row['kind'] not in ('evidence','test')
+                or not isinstance(row['tests'],list)
+                or not set(row['tests']) <= allowed_tests
+                or (row['kind']=='test') != bool(row['tests'])
+                or not isinstance(row['allowed_consumers'],list)
+                or not all(isinstance(p,str) and p for p in row['allowed_consumers'])
+                or row['path'] in rows):
+            raise ValueError('Invalid reviewed noncompile entry')
+        rows[row['path']]=row
+    return rows
+
+
+def classify_reviewed_noncompile(rows,changed,before_entries,after_entries,consumers):
+    """Exact, centrally reviewed blobs only; any new consumer invalidates."""
+    result={}
+    for path in changed & rows.keys():
+        row=rows[path]
+        entries=[tree[path] for tree in (before_entries,after_entries) if path in tree]
+        if (not entries or any(mode!='100644' or kind!='blob' or oid!=row['blob']
+                               for mode,kind,oid in entries)):
+            continue
+        if not set(consumers(path)) <= set(row['allowed_consumers']):
+            continue
+        result[path]=row
+    return result
+
+
+def reviewed_noncompile_inputs(base_root,candidate_root,base_sha,candidate_sha,changed,registry_path):
+    if not registry_path.is_file():
+        return {}
+    rows=reviewed_noncompile_rows(json.loads(registry_path.read_text(encoding='utf-8')))
+    if not changed & rows.keys():
+        return {}
+    _,b=read_tree(base_root,base_sha)
+    _,c=read_tree(candidate_root,candidate_sha)
+    def consumers(path):
+        result=set()
+        parent=str(Path(path).parent)
+        for root,sha in ((base_root,base_sha),(candidate_root,candidate_sha)):
+            cmd=['git','-C',str(root),'grep','-I','-l','-F','-e',parent,'-e',path,
+                 sha,'--','books','chapters','latex','shared','application','tools','.github','catalog']
+            p=subprocess.run(cmd,capture_output=True,text=True)
+            if p.returncode not in (0,1):
+                raise RuntimeError(p.stderr)
+            result.update(line.split(':',1)[1] for line in p.stdout.splitlines())
+        # Registry declarations and the read-only inventory tool are not
+        # executable consumers of the registered artifacts.
+        return result-{NONCOMPILE_REGISTRY,'tools/audit_ci_scope_inventory.py'}
+    return classify_reviewed_noncompile(rows,changed,b,c,consumers)
+
+
+def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=None,
+          reviewed_noncompile=None):
     bdata,bbooks=before
     cdata,cbooks=after
     paths={}
@@ -170,6 +238,7 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
     unresolved=set()
     independent_tests=set()
     reference_test_books=set()
+    reviewed_noncompile=reviewed_noncompile or {}
     reasons={}
     for p in changed:
         if p=='catalog/books.json':
@@ -196,6 +265,12 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
                 selected |= all_books & RTPC_BOOKS
                 rtpc_full=True
             reasons[p]='rtpc_workflow'
+        elif p in reviewed_noncompile:
+            independent_tests |= set(reviewed_noncompile[p]['tests'])
+            if reviewed_noncompile[p]['tests']:
+                reference_test_books |= all_books & MIGRATION_REFERENCE_BOOKS
+                reference_test_books |= alg
+            reasons[p]='reviewed_noncompile_'+reviewed_noncompile[p]['kind']
         elif p in MIGRATION_TEST_INPUTS:
             independent_tests |= MIGRATION_TEST_INPUTS[p]
             reference_test_books |= all_books & MIGRATION_REFERENCE_BOOKS
@@ -353,7 +428,11 @@ def main():
     p.add_argument('--route-only',action='store_true')
     p.add_argument('--base-db',type=Path)
     p.add_argument('--candidate-db',type=Path)
+    p.add_argument('--historical-registry',type=Path,
+                   help='Explicit registry for historical route-only reproduction; not acceptance')
     a=p.parse_args()
+    if a.historical_registry and not a.route_only:
+        p.error('Historical registry is route-only')
     for root,sha in ((a.base_root,a.base_sha),(a.candidate_root,a.candidate_sha)):
         if git(root,'rev-parse','HEAD').decode().strip()!=sha:
             raise ValueError('Checkout identity mismatch')
@@ -367,8 +446,12 @@ def main():
                 json.loads((a.candidate_root/ALIAS_FILE).read_text(encoding='utf-8-sig')))
         except (OSError,ValueError):
             pass  # Unknown schema or missing input blocks routing.
+    noncompile=reviewed_noncompile_inputs(a.base_root,a.candidate_root,a.base_sha,a.candidate_sha,
+                changed,a.historical_registry or a.base_root/NONCOMPILE_REGISTRY)
     report=route(before,after,changed,rtpc_validation_unchanged=same_rtpc_execution(a.base_root,a.candidate_root) if RTPC_WORKFLOW in changed else False,
-                 alias_delta=alias_delta)
+                 alias_delta=alias_delta,reviewed_noncompile=noncompile)
+    report['reviewed_noncompile_paths']=sorted(noncompile)
+    report['historical_registry_only']=bool(a.historical_registry)
     report.update(base_sha=a.base_sha,candidate_sha=a.candidate_sha)
     if not report['scope_resolved']:
         report['passed']=False
