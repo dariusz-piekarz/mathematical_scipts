@@ -396,13 +396,19 @@ class RoutingTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertIn("  workflow_dispatch:", source)
                 if name == "rtpc-fsg-validation":
-                    # The scope job is a read-only PR classifier, not a
-                    # compilation job. Non-PR events must route to validation.
+                    # The scope job is a read-only PR/push classifier, not a
+                    # compilation job. Only explicit dispatch/marker bypasses scope.
                     scope, sep, validation = source.partition("\n  validation:\n")
                     self.assertTrue(sep)
                     self.assertEqual(scope.count("      - uses: actions/checkout@v4\n"), 1)
                     self.assertIn("fetch-depth: 0", scope)
-                    self.assertIn('if [ "$GITHUB_EVENT_NAME" != pull_request ]; then\n            echo "required=true" >> "$GITHUB_OUTPUT"\n            exit 0\n          fi', scope)
+                    self.assertIn('if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then', scope)
+                    self.assertIn('elif [ "$GITHUB_EVENT_NAME" = pull_request ]; then', scope)
+                    self.assertIn('elif [ "$GITHUB_EVENT_NAME" = push ]; then', scope)
+                    self.assertIn('BASE="$CI_BEFORE"', scope)
+                    self.assertIn('git merge-base --is-ancestor "$BASE" "$GITHUB_SHA"', scope)
+                    self.assertIn("= '.github/ci-requests/rtpc-fsg-validation.json' ]; then", scope)
+                    self.assertNotIn('if [ "$GITHUB_EVENT_NAME" != pull_request ]; then', scope)
                     self.assertIn('test "$(git rev-parse HEAD)" = "$GITHUB_SHA"', scope)
                     self.assertIn('test "$(git rev-parse HEAD^2)" = "$PR_HEAD"', scope)
                     self.assertIn('git merge-base --is-ancestor "$EVENT_BASE" "$BASE"', scope)
