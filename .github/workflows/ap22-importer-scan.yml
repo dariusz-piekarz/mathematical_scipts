@@ -1,0 +1,58 @@
+name: AP-22 importer scan only
+on:
+  push:
+    branches: [ap22-importer-scan-2026-12-15]
+    paths: ['.github/workflows/ap22-importer-scan.yml']
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - role: stacked
+            ref: 4716aacca70449408d4632d97f7c71055522620e
+          - role: iter6
+            ref: biblioteka-matematyczna-iteracja-6
+    name: scan (${{ matrix.role }})
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+      - name: Scan tracked sources and metadata without compilation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/ap22-scan
+          git rev-parse HEAD | tee /tmp/ap22-scan/revision.txt
+          git ls-files > /tmp/ap22-scan/tracked-files.txt
+          printf '%s\n' 'st:kahler' 'ga:st:jacobian-lifting' > /tmp/ap22-labels
+          git grep -n -I -F -f /tmp/ap22-labels -- . > /tmp/ap22-scan/all-hits.txt || test "$?" -eq 1
+          python3 - <<'PY'
+          import json, pathlib, collections
+          root = pathlib.Path('/tmp/ap22-scan')
+          books = json.loads(pathlib.Path('catalog/books.json').read_text(encoding='utf-8-sig'))
+          active = {p for b in books['books'] for p in b['chapters']}
+          missing = sorted(p for p in active if not pathlib.Path(p).is_file())
+          assert not missing, missing
+          active_hits = []
+          other = collections.Counter()
+          for line in (root/'all-hits.txt').read_text(encoding='utf-8', errors='replace').splitlines():
+              path = line.split(':', 1)[0]
+              if path in active:
+                  active_hits.append(line)
+              else:
+                  other[path.split('/')[0]] += 1
+          (root/'active-hits.txt').write_text('\n'.join(active_hits)+'\n', encoding='utf-8')
+          print('ACTIVE_CATALOG_FILES', len(active))
+          print('ACTIVE_HITS', len(active_hits))
+          for line in active_hits:
+              print(line)
+          print('NONCATALOG_HITS_BY_ROOT', json.dumps(dict(sorted(other.items()))))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ap22-importer-scan-${{ matrix.role }}
+          path: /tmp/ap22-scan/
