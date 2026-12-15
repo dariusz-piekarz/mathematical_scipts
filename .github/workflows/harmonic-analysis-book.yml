@@ -21,7 +21,12 @@ concurrency:
   group: ha-book-pdf
   cancel-in-progress: false
 jobs:
+  scope:
+    uses: ./.github/workflows/ci-pdf-scope.yml
+    with:
+      workflow: harmonic-analysis-book
   book:
+    needs: scope
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -34,24 +39,28 @@ jobs:
       - name: Validate active catalog and reference invariants
         run: python3 tools/audit_distribution_harmonic_split.py
       - name: Compile AF reference context
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: functional_analysis.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Compile DT reference context
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: distribution_theory.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Compile active HA
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: harmonic_analysis.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Verify PDF, dynamic TOC and final log
+        if: needs.scope.outputs.required == 'true'
         run: |
           python3 - <<'PY'
           import json, re
@@ -69,7 +78,7 @@ jobs:
           print('HA PDF, TOC and final log PASS')
           PY
       - name: Archive PDF and diagnostics
-        if: always()
+        if: always() && needs.scope.outputs.required == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: harmonic-analysis-book

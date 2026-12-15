@@ -13,7 +13,7 @@ from pathlib import Path
 import subprocess
 from ci_input_fingerprint import read_tree, fingerprint
 from check_math_standards import context_scan, apply_approval
-from ci_pdf_scope import PDF_WORKFLOW_BOOKS, PDF_AUX_INPUTS, AUX_EXECUTION_BOOKS, wrapper_only
+from ci_pdf_scope import PDF_WORKFLOW_BOOKS, PDF_AUX_INPUTS, AUX_EXECUTION_BOOKS, AM2_READER_INPUTS, wrapper_only
 
 RTPC_BOOKS = {'mathematical_analysis_i','mathematical_analysis_ii',
               'functional_analysis','measure_theory','extended_differentiation_integration',
@@ -286,7 +286,37 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
                 reference_test_books |= all_books & MIGRATION_REFERENCE_BOOKS
                 reference_test_books |= alg
             reasons[p]='reviewed_noncompile_'+reviewed_noncompile[p]['kind']
-        elif (p=='catalog/differential_algebra_renumbering_preflight.json' or
+        elif p in {'catalog/distribution_harmonic_split_plan.json',
+                   'catalog/operator_theory_migration.json',
+                   'catalog/operator_theory_af30_preflight.json',
+                   'catalog/operator_theory_af31_preflight.json',
+                   'catalog/operator_theory_af32_af33_preflight.json'}:
+            selected |= all_books & ({'functional_analysis','distribution_theory','harmonic_analysis'}
+                if p=='catalog/distribution_harmonic_split_plan.json' else {'functional_analysis'})
+            reasons[p]='pdf_toc_validation_input'
+        elif (p in AM2_READER_INPUTS or
+              p.startswith(('tests/mathematical/mathematical_analysis_i/',
+                            'tests/mathematical/mathematical_analysis_ii/')) or
+              p in {'tools/tests/test_operator_theory_ch28.py',
+                    'tools/audit_distribution_harmonic_split.py',
+                    'tools/prepare_distribution_harmonic_split.py',
+                    'tools/prepare_functional_analysis_context.py',
+                    'tools/tests/distribution_migration_sources.py',
+                    'tools/tests/test_distribution_theory_foundations.py',
+                    'tools/tests/test_distribution_theory_restructure.py',
+                    'catalog/distribution_theory_structure_plan.json',
+                    'catalog/distribution_harmonic_split_plan.json',
+                    'catalog/distribution_theory_migration.json',
+                    'catalog/operator_theory_migration.json',
+                    'catalog/operator_theory_af30_preflight.json',
+                    'catalog/operator_theory_af31_preflight.json',
+                    'catalog/operator_theory_af32_af33_preflight.json',
+                    'application/tests/test_operator_theory_migration.py',
+                    'application/tests/test_operator_theory_af30_migration.py',
+                    'application/tests/test_operator_theory_af31_migration.py',
+                    'application/tests/test_operator_theory_af32_af33_migration.py'} or
+              re.fullmatch(r'tools/tests/test_functional_analysis_(?:ch29|ch30|ch31|ch32|ch33)\.py',p) or
+              p=='catalog/differential_algebra_renumbering_preflight.json' or
               p=='catalog/algebraic_topology_renumbering_preflight.json' or
               p=='tools/audit_algebraic_topology_global.py' or
               p=='application/scripts/audit_cross_volume_geometry_topology.py' or

@@ -16,7 +16,12 @@ on:
   workflow_dispatch:
   workflow_call:
 jobs:
+  scope:
+    uses: ./.github/workflows/ci-pdf-scope.yml
+    with:
+      workflow: operator-theory-book
   compile:
+    needs: scope
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,17 +33,21 @@ jobs:
       - name: OP28 inventory and exact arithmetic regressions
         run: python3 tools/tests/test_operator_theory_ch28.py
       - name: Install TeX
+        if: needs.scope.outputs.required == 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-fonts-recommended texlive-lang-polish lmodern
       - name: Compile OP
+        if: needs.scope.outputs.required == 'true'
         working-directory: books/pl
         run: latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error operator_theory.tex
       - name: Check final log
+        if: needs.scope.outputs.required == 'true'
         working-directory: books/pl
         run: |
           if grep -Ei 'Undefined control sequence|undefined references|multiply defined labels|Overfull \\hbox|Missing character' operator_theory.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
+        if: needs.scope.outputs.required == 'true'
         with:
           name: operator-theory-pdf
           path: |

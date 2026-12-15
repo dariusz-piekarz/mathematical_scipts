@@ -52,6 +52,19 @@ class PdfScopeTests(unittest.TestCase):
         evidence[dg]['partial_preamble_identical']=False
         self.assertEqual(decision(self.report([dg],[master]),w,evidence)['books'],[dg])
         self.assertEqual(decision(self.report(['algebraic_topology'],[]),w,evidence)['books'],['algebraic_topology'])
+    def test_am2_renderer_is_not_pdf_input(self):
+        w='mathematical_analysis_ii'
+        r=decision(self.report(changed=['application/backend/figure_preview.py']),w,self.evidence(w))
+        self.assertFalse(r['required'])
+        self.assertTrue(r['reader_required'])
+        r=decision(self.report(['mathematical_analysis_ii']),w,self.evidence(w))
+        self.assertTrue(r['required'])
+        self.assertTrue(r['reader_required'])
+    def test_am2_rtpc_dependency_requires_pdf(self):
+        w='mathematical_analysis_ii'
+        p='chapters/pl/extended_differentiation_integration/example.tex'
+        r=decision(self.report(['extended_differentiation_integration'],[p]),w,self.evidence(w,[p]))
+        self.assertTrue(r['required'])
     def test_missing_or_unresolved_scope_blocks(self):
         w='measure-theory-global'
         for report,imports in ((self.report(resolved=False),self.evidence(w)),(self.report(),{})):

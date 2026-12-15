@@ -33,6 +33,41 @@ PAIR_DG_PARTIAL = {'paired-at-dg-cohomology-homology-audit': True,
                    'paired-at-dg-pontryagin-thom-cobordism-audit': False}
 PDF_WORKFLOW_BOOKS.update({w: ('algebraic_topology','differential_geometry_and_topology')
                            for w in PAIR_DG_PARTIAL})
+# Analytical workflows retain their audited build order (including the
+# bootstrap of cyclic external AUX). Only the PDF block is conditional;
+# source regression and migration steps are retained.
+PDF_WORKFLOW_BOOKS.update({
+    'mathematical_analysis_i': ('mathematical_analysis_i',),
+    'mathematical_analysis_ii': ('mathematical_analysis_ii',),
+    'functional-analysis-book': ('functional_analysis','distribution_theory','harmonic_analysis',),
+    'operator-theory-book': ('operator_theory',),
+    'harmonic-analysis-book': ('harmonic_analysis',),
+    'functional-analysis-ch29': ('operator_theory',),
+    'functional-analysis-ch30': ('operator_theory',),
+    'functional-analysis-ch31': ('operator_theory',),
+    'functional-analysis-ch32': ('operator_theory',),
+    'functional-analysis-ch33': ('operator_theory',),
+})
+ANALYSIS_WRAPPERS = {
+    'mathematical_analysis_i': {"job":"validate","steps":["Install LaTeX","Bootstrap RTPC auxiliary reference context","Generate RTPC external labels","Restore runner ownership of generated TeX files","Compile book"],"unnamed":"normal","always":["Preserve final compilation diagnostics"]},
+    'mathematical_analysis_ii': {"job":"validate","steps":["Bootstrap RTPC auxiliary reference context","Generate RTPC external labels","Compile book"],"reader":True,"unnamed":"always_both"},
+    'functional-analysis-book': {"job":"full-book","steps":[],"always":["Compile actual master with title and table of contents","Compile distribution theory with AF reference context","Recompile AF after DT reference generation","Compile independent harmonic analysis book","Verify PDF and final diagnostics"],"keepArtifact":True},
+    'operator-theory-book': {"job":"compile","steps":["Install TeX","Compile OP","Check final log"],"unnamed":"normal"},
+    'harmonic-analysis-book': {"job":"book","steps":["Compile AF reference context","Compile DT reference context","Compile active HA","Verify PDF, dynamic TOC and final log"],"always":["Archive PDF and diagnostics"]},
+    'functional-analysis-ch29': {"job":"audit-ch29","steps":["Compile actual OP master","Verify OP diagnostics"],"unnamed":"normal"},
+    'functional-analysis-ch30': {"job":"audit-ch30","steps":["Compile actual OP master","Verify OP diagnostics"],"unnamed":"normal"},
+    'functional-analysis-ch31': {"job":"audit-ch31","steps":["Compile actual OP master","Check OP diagnostics"],"unnamed":"normal"},
+    'functional-analysis-ch32': {"job":"audit-ch32","steps":["Compile actual OP master","Check OP diagnostics"],"unnamed":"normal"},
+    'functional-analysis-ch33': {"job":"audit-ch33","steps":["Compile actual OP master","Check OP diagnostics"],"unnamed":"normal"},
+}
+AM2_READER_INPUTS = {
+    'application/backend/figure_preview.py',
+    'application/scripts/audit_graph_figure_previews.py',
+    'application/scripts/test_audit_figure_png.py',
+}
+READER_IF = "        if: needs.scope.outputs.reader_required == 'true'\n"
+PDF_OR_READER_IF = "        if: needs.scope.outputs.required == 'true' || needs.scope.outputs.reader_required == 'true'\n"
+PDF_OR_READER_ARTIFACT_IF = "        if: always() && (needs.scope.outputs.required == 'true' || needs.scope.outputs.reader_required == 'true')\n"
 # Execution order is the existing fixed-point order. The selected targets
 # and their actual candidate AUX producers are distinct in the report.
 AUX_EXECUTION_BOOKS = {
@@ -122,6 +157,25 @@ def execution_body(source, workflow):
                 once('      - name: '+name+'\n'+STEP_IF,'      - name: '+name+'\n')
             once('      - uses: actions/upload-artifact@v4\n'+ARTIFACT_IF,
                  '      - uses: actions/upload-artifact@v4\n        if: always()\n')
+        elif workflow in ANALYSIS_WRAPPERS:
+            spec=ANALYSIS_WRAPPERS[workflow]
+            job=spec['job']
+            once('  '+job+':\n'+NEEDS,'  '+job+':\n')
+            for name in spec.get('steps',[]):
+                once('      - name: '+name+'\n'+STEP_IF,'      - name: '+name+'\n')
+            for name in spec.get('always',[]):
+                once('      - name: '+name+'\n'+ARTIFACT_IF,
+                     '      - name: '+name+'\n        if: always()\n')
+            if spec.get('reader'):
+                once('      - name: Install LaTeX\n'+PDF_OR_READER_IF,'      - name: Install LaTeX\n')
+                once('      - name: Compile every AM2 TikZ figure with the Atlas reader renderer\n'+READER_IF,
+                     '      - name: Compile every AM2 TikZ figure with the Atlas reader renderer\n')
+            if spec.get('unnamed')=='normal':
+                once('      - uses: actions/upload-artifact@v4\n'+STEP_IF,
+                     '      - uses: actions/upload-artifact@v4\n')
+            elif spec.get('unnamed')=='always_both':
+                once('      - uses: actions/upload-artifact@v4\n'+PDF_OR_READER_ARTIFACT_IF,
+                     '      - uses: actions/upload-artifact@v4\n        if: always()\n')
         elif workflow in PAIR_DG_PARTIAL:
             once('  compile-reviewed-pair-with-prerequisite-chapters:\n'+NEEDS,
                  '  compile-reviewed-pair-with-prerequisite-chapters:\n')
@@ -273,6 +327,8 @@ def decision(report,workflow,imports=None):
         books=targets
     return {'workflow':workflow,'required':bool(books),'books':books,'targets':targets,
             'aux_only':sorted(set(books)-set(targets)),'reasons':reasons,
+            'reader_required':workflow=='mathematical_analysis_ii' and
+                (bool(books) or bool(changed & AM2_READER_INPUTS)),
             'source_closure':imports,
             'limitations':['Static source closure; dynamic and toolchain dependencies require separate evidence.',
                            'Routing only; no PDF or audit status is awarded.']}
@@ -364,7 +420,8 @@ def main():
                             os.environ.get('BASE_REF',''),os.environ.get('PR_HEAD',''))
             if base is None:
                 result={'workflow':a.workflow,'required':True,'books':list(AUX_EXECUTION_BOOKS.get(a.workflow,PDF_WORKFLOW_BOOKS[a.workflow])),
-                        'reasons':{'explicit':'validated manual or marker request'}}
+                        'reasons':{'explicit':'validated manual or marker request'},
+                        'reader_required':a.workflow=='mathematical_analysis_ii'}
             else:
                 with tempfile.TemporaryDirectory() as tmp:
                     old=Path(tmp)/'base'
@@ -383,6 +440,7 @@ def main():
             with a.output.open('a') as f:
                 f.write('required='+str(result['required']).lower()+'\n')
                 f.write('books='+json.dumps(result['books'],separators=(',',':'))+'\n')
+                f.write('reader_required='+str(result.get('reader_required',False)).lower()+'\n')
     except (ValueError,OSError,subprocess.CalledProcessError) as e:
         a.report.write_text(json.dumps({'workflow':a.workflow,'scope_resolved':False,'error':str(e)},indent=2)+'\n')
         raise
