@@ -1489,3 +1489,13 @@ Na odrębnej gałęzi `repair/at-24-fine-sheaves-2026-12-15` od 749d6d17d908ab58
 Status: 213/214 na aktywnym ITER6, ostatni kandydat ma przygotowane uzupełnienie na gałęzi roboczej. Wymagany odbiór tylko nowych jednostek (R3/S3, stabilizacje i lokalne E3/DG-01 dla nowej treści według AGENTS), potem wspólny odbiór techniczny zmienionego AT. Nie uruchomiono CI/PDF ani resolvera, nie otwarto kolejnego PR przed odbiorem; nie przeniesiono historycznego PASS na nowy blob. Globalne S nadal otwarte.
 
 **AT-24 — Następnie:** audyt R3/S3 i pierwsza stabilizacja trzech nowych jednostek, z kontrolą zakresu twierdzenia o c-soft oraz przykładu podziału jedności. Bez ponawiania historycznej matematyki ani 213 kandydatów.
+
+### AT-24 — odbiór lokalny snopów drobnych (15.12.2026)
+
+AT-24: trzy nowe jednostki w sekcji 6 (122 wiersze 993–1114), teoria 2+1, przykład 1+1, R3/S3 3/3, merytoryczne DG-01 3/3 i E3 1/1 PASS. Stary zakres 213 fragmentów niezmieniony. Aktualne CI/PDF/resolver i formalizacja otwarte. Źródło końcowe `7171b9d645c377281f9122f04503babb9cdfc111`, commit `d385ee5fc2eff4b508301bdee9bc89d5da77b220`. 11/11 zapisanych zależności zgodnych na ITER6 i gałęzi naprawczej. Raport: `audits/algebraic_topology/2026-12-15-AT-24-fine-sheaves-material-acceptance.md`. Lokalnie rozliczono 214/214 kandydatów; aktywne ITER6 pozostaje 213/214 do scalenia. W czterech rejestrach na gałęzi naprawczej odnotowano oczekujący odbiór, bez nadawania formalnego E3/DG-01 dla nowego bloba. Właściciel AT-24 przekazuje zakres do centralnego odbioru i zwalnia przydział merytoryczny. Globalne S, archiwa i przeglądarka odrębnie.
+
+**AT-24 — Następnie:** centralne uzgodnienie i odbiór techniczny zmienionego zakresu, potem formalizacja i integracja. Bez ponawiania matematyki.
+
+### AT-10/24 — wspólny kandydat centralny (15.12.2026)
+
+Po wdrożeniu zakresowego CI (PR #68) połączono wyłącznie dwa bloby źródłowe: AT-10 z PR #67 oraz AT-24 ze snopami drobnymi. Jeden wspólny odbiór techniczny AT; bez powtarzania odebranej matematyki. Raport: `audits/algebraic_topology/2026-12-15-AT-10-24-central-handoff.md`. Statusy formalne nowych blobów oczekują, a globalne S pozostaje otwarte.
