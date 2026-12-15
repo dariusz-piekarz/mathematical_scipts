@@ -308,6 +308,9 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
             selected.add(p.split('/')[2])
         elif p==ALIAS_FILE and alias_delta is not None:
             reasons[p]='qualified_alias_reference_delta'
+        elif p in {'tools/ci_listing_preview.py', '.github/workflows/global-code-listings.yml',
+                   'tools/tests/fixtures/code_listings_preview.tex'}:
+            reasons[p]='independent_listing_preview_input'
         elif p in PDF_CONTRACT_ONLY:
             reasons[p]='independent_pdf_contract_input'
         elif p in REFERENCE_GATE_ONLY:

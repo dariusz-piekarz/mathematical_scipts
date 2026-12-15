@@ -451,6 +451,15 @@ class IndependentCompileScopeTests(unittest.TestCase):
         r=route(c,c,{'tools/ci_op_shared_pdf.py','chapters/pl/lie_algebras/01.tex'})
         self.assertTrue(r['reference_required'])
         self.assertEqual(r['compile_books'],['lie_algebras'])
+    def test_listing_preview_inputs_are_not_book_inputs(self):
+        c=self.cat()
+        for p in ('tools/ci_listing_preview.py', '.github/workflows/global-code-listings.yml',
+                  'tools/tests/fixtures/code_listings_preview.tex'):
+            r=route(c,c,{p})
+            self.assertTrue(r['scope_resolved'],p)
+            self.assertFalse(r['reference_required'],p)
+            self.assertFalse(r['rtpc_required'],p)
+            self.assertEqual(r['compile_books'],[],p)
     def test_ap_proposal_is_executable_test_input(self):
         c=self.cat()
         p='audits/commutative_algebra/2026-12-12-AP-01-04-alias-proposal-11.json'

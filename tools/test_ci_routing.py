@@ -1,6 +1,7 @@
 """Static routing contract for scoped CI, not a GitHub Actions emulator."""
 from pathlib import Path
 import re
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -432,6 +433,38 @@ class RoutingTests(unittest.TestCase):
                 self.assertGreater(checkouts, 0)
                 self.assertEqual(source.count(f"run: python3 tools/validate_ci_request.py --workflow {name} "), checkouts)
                 self.assertEqual(source.count("      - name: Validate explicit CI request and exact checkout\n"), checkouts)
+
+
+
+class ListingPreviewRoutingTests(unittest.TestCase):
+    def test_exact_inputs_and_manual(self):
+        from ci_listing_preview import required, INPUTS, check_closure
+        check_closure(ROOT)
+        for path in INPUTS:
+            self.assertTrue(required({path}, "push"), path)
+        for path in ("books/pl/complex_analysis_i.tex", "application/config/preambles/AP.tex",
+                     "tools/sync_code_listings.py", "chapters/pl/commutative_algebra/22-test.tex"):
+            self.assertFalse(required({path}, "push"), path)
+        self.assertTrue(required(set(), "workflow_dispatch"))
+        with self.assertRaises(ValueError):
+            required(set(), "pull_request")
+        source = (WORKFLOWS / "global-code-listings.yml").read_text(encoding="utf-8")
+        self.assertIn("run: python3 tools/sync_code_listings.py --check", source)
+        self.assertEqual(source.count("if: steps.preview.outputs.required == 'true'"), 3)
+        self.assertIn("fetch-depth: 0", source)
+
+    def test_unreviewed_preview_input_blocks(self):
+        from ci_listing_preview import check_closure, FIXTURE, STYLE
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            for path in (FIXTURE, STYLE):
+                (root / path).parent.mkdir(parents=True, exist_ok=True)
+                (root / path).write_text((ROOT / path).read_text(encoding="utf-8"), encoding="utf-8")
+            check_closure(root)
+            with (root / STYLE).open("a", encoding="utf-8") as f:
+                f.write(r"\input{unreviewed.tex}")
+            with self.assertRaises(ValueError):
+                check_closure(root)
 
 
 if __name__ == "__main__":
