@@ -18,7 +18,12 @@ on:
 permissions:
   contents: read
 jobs:
+  scope:
+    uses: ./.github/workflows/ci-pdf-scope.yml
+    with:
+      workflow: algebraic-topology-staging-check
   structure:
+    needs: scope
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -85,6 +90,8 @@ jobs:
           path: topology-global-staging.json
           if-no-files-found: warn
   pdf:
+    needs: scope
+    if: needs.scope.outputs.required == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:

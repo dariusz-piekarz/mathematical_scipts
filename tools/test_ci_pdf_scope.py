@@ -89,6 +89,20 @@ class PdfScopeTests(unittest.TestCase):
         self.assertTrue(decision(self.report([dt],[early]),w,evidence)['required'])
         w='distribution-theory-ch25-draft'
         self.assertTrue(decision(self.report([dt],[late]),w,self.evidence(w))['required'])
+    def test_probability_uses_real_aux_dependency(self):
+        w='probability-xr-hyper'
+        ev=self.evidence(w)
+        p='chapters/pl/probability_volume_i/a.tex'
+        for b in ev:
+            ev[b]['paths']=[p]
+        self.assertEqual(decision(self.report(['probability_volume_i'],[p]),w,ev)['books'],
+                         list(PDF_WORKFLOW_BOOKS[w]))
+        self.assertFalse(decision(self.report(['commutative_algebra']),w,ev)['required'])
+    def test_graph_reader_change_does_not_require_book(self):
+        w='graph-and-knot-global-audit'
+        r=decision(self.report(changed=['application/backend/figure_preview.py']),w,self.evidence(w))
+        self.assertFalse(r['required'])
+        self.assertTrue(r['reader_required'])
     def test_missing_or_unresolved_scope_blocks(self):
         w='measure-theory-global'
         for report,imports in ((self.report(resolved=False),self.evidence(w)),(self.report(),{})):

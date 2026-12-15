@@ -89,6 +89,197 @@ def projection_count(workflow,book):
         return DT_WORKFLOWS[workflow]
     return None
 
+# Final group: keep existing integrated output contracts where the job
+# checks all generated books. The application acceptance workflow is not a
+# canonical-book PDF job and remains an independent global consumer.
+FINAL_WRAPPERS = {
+    "algebraic-topology-staging-check": {
+        "owners": [
+            "algebraic_topology"
+        ],
+        "jobs": [
+            [
+                "structure",
+                "plain"
+            ],
+            [
+                "pdf",
+                "pdf"
+            ]
+        ]
+    },
+    "graph-and-knot-algorithms": {
+        "owners": [
+            "graph_and_knot_theory"
+        ],
+        "jobs": [
+            [
+                "finite-models",
+                "plain"
+            ],
+            [
+                "chapter-pdf",
+                "pdf"
+            ]
+        ]
+    },
+    "graph-and-knot-global-audit": {
+        "owners": [
+            "graph_and_knot_theory"
+        ],
+        "jobs": [
+            [
+                "structural-audit",
+                "plain"
+            ],
+            [
+                "full-book-pdf",
+                "reader"
+            ]
+        ],
+        "steps": [
+            "Compile the complete book (42 source files) three times"
+        ],
+        "readerStep": "Render every graph and knot figure through the Atlas standalone renderer"
+    },
+    "general-topology-chapter": {
+        "owners": [
+            "general_topology"
+        ],
+        "jobs": [
+            [
+                "validate",
+                "plain"
+            ]
+        ],
+        "steps": [
+            "Build complete book PDF",
+            "Build standalone Chapter 01 PDF",
+            "Build standalone Chapter 02 PDF",
+            "Build standalone Chapter 03 PDF",
+            "Build standalone Chapter 04 PDF",
+            "Build standalone Chapter 05 PDF",
+            "Build standalone Chapter 06 PDF",
+            "Build standalone Chapter 07 PDF",
+            "Build standalone Chapter 08 PDF",
+            "Build standalone Chapter 09 PDF",
+            "Build standalone Chapter 10 PDF",
+            "Build standalone Chapter 11 PDF",
+            "Build standalone Chapter 12 PDF",
+            "Build standalone Chapter 13 PDF",
+            "Build standalone Chapter 14 PDF",
+            "Build standalone Chapter 15 PDF",
+            "Build standalone Chapter 16 PDF",
+            "Build standalone Chapter 17 PDF",
+            "Build standalone Chapter 18 PDF",
+            "Build standalone Chapter 19 PDF",
+            "Build standalone Chapter 20 PDF",
+            "Build standalone Chapter 21 PDF",
+            "Build standalone Chapter 22 PDF",
+            "Build standalone Chapter 23 PDF",
+            "Build standalone Chapter 24 PDF",
+            "Build standalone Chapter 25 PDF",
+            "Build standalone Chapter 26 PDF",
+            "Check PDF and LaTeX log"
+        ],
+        "always": [
+            "Upload compiled chapter PDF"
+        ]
+    },
+    "linear-algebra-chapter": {
+        "owners": [
+            "linear_algebra",
+            "control_theory"
+        ],
+        "jobs": [
+            [
+                "compile-and-validate",
+                "plain"
+            ]
+        ],
+        "steps": [
+            "Install TeX",
+            "Compile AL then TS until auxiliary files stabilize",
+            "Verify compilation artifact and unresolved references",
+            "Verify control theory compilation",
+            "Export latest audited chapter as a standalone PDF",
+            "Upload standalone current chapter PDF",
+            "Export latest control theory chapter",
+            "Upload standalone control theory chapter"
+        ],
+        "conditional": [
+            "Export revised chapter 14 PDF",
+            "Upload revised chapter 14 PDF"
+        ]
+    },
+    "logic-and-set-theory-chapter": {
+        "owners": [
+            "logic_and_set_theory",
+            "model_theory",
+            "metamathematics",
+            "nonclassical_logic"
+        ],
+        "jobs": [
+            [
+                "validate-chapters",
+                "plain"
+            ]
+        ],
+        "steps": [
+            "Compile logic and set theory PDF (first pass)",
+            "Compile model theory PDF",
+            "Compile metamathematics PDF",
+            "Recompile logic and set theory with model theory references",
+            "Recompile model theory with cross-book references",
+            "Recompile metamathematics with cross-book references",
+            "Compile general_topology AUX for nonclassical logic",
+            "Compile measure_theory AUX for nonclassical logic",
+            "Compile nonclassical logic with external references",
+            "Check all four compiled PDFs and logs"
+        ],
+        "always": [
+            "Archive logic and set theory PDF and log"
+        ]
+    },
+    "nonclassical-logic-book": {
+        "owners": [
+            "nonclassical_logic"
+        ],
+        "jobs": [
+            [
+                "validate-ncl",
+                "plain"
+            ]
+        ],
+        "steps": [
+            "Prepare logic and set theory references",
+            "Prepare model theory references",
+            "Prepare general topology references",
+            "Prepare measure theory references",
+            "Compile nonclassical logic PDF",
+            "Validate final NCL PDF and log"
+        ],
+        "always": [
+            "Archive NCL PDF and log"
+        ]
+    },
+    "probability-xr-hyper": {
+        "owners": [
+            "probability_volume_i",
+            "probability_volume_ii",
+            "probability_volume_iii",
+            "probability_volume_iv"
+        ],
+        "jobs": [
+            [
+                "latex-xr-hyper",
+                "pdf"
+            ]
+        ]
+    }
+}
+PDF_WORKFLOW_BOOKS.update({w: tuple(spec['owners']) for w,spec in FINAL_WRAPPERS.items()})
+GLOBAL_APP_WORKFLOW = '.github/workflows/mathematical-library-app.yml'
 # Execution order is the existing fixed-point order. The selected targets
 # and their actual candidate AUX producers are distinct in the report.
 AUX_EXECUTION_BOOKS = {
@@ -99,6 +290,9 @@ AUX_EXECUTION_BOOKS = {
 # and resolver inputs are handled independently; they do not justify PDF.
 PDF_AUX_INPUTS = {
     'tools/measure_theory_pdf_preflight.py': {'measure_theory'},
+    'application/scripts/verify_probability_aux.py': {'probability_volume_i','probability_volume_ii','probability_volume_iii','probability_volume_iv'},
+    'tools/export_linear_algebra_chapter_pdf.py': {'linear_algebra','control_theory'},
+    'tools/tests/test_graph_and_knot_global.py': {'graph_and_knot_theory'},
 }
 # Exact scope wrappers. A change to the original execution body or trigger
 # is never excused as a wrapper-only migration.
@@ -199,6 +393,23 @@ def execution_body(source, workflow):
             for name in artifacts:
                 once('      - name: '+name+'\n'+ARTIFACT_IF,
                      '      - name: '+name+'\n        if: always()\n')
+        elif workflow in FINAL_WRAPPERS:
+            spec=FINAL_WRAPPERS[workflow]
+            for job,kind in spec['jobs']:
+                guard={'plain':'','pdf':JOB_IF,'reader':"    if: needs.scope.outputs.required == 'true' || needs.scope.outputs.reader_required == 'true'\n"}[kind]
+                once('  '+job+':\n'+NEEDS+guard,'  '+job+':\n')
+            for name in spec.get('steps',[]):
+                once('      - name: '+name+'\n'+STEP_IF,'      - name: '+name+'\n')
+            for name in spec.get('always',[]):
+                once('      - name: '+name+'\n'+ARTIFACT_IF,
+                     '      - name: '+name+'\n        if: always()\n')
+            for name in spec.get('conditional',[]):
+                old="        if: contains(github.event.head_commit.message, 'LA-14')\n"
+                new="        if: needs.scope.outputs.required == 'true' && contains(github.event.head_commit.message, 'LA-14')\n"
+                once('      - name: '+name+'\n'+new,'      - name: '+name+'\n'+old)
+            if 'readerStep' in spec:
+                name=spec['readerStep']
+                once('      - name: '+name+'\n'+READER_IF,'      - name: '+name+'\n')
         elif workflow in ANALYSIS_WRAPPERS:
             spec=ANALYSIS_WRAPPERS[workflow]
             job=spec['job']
@@ -369,7 +580,7 @@ def decision(report,workflow,imports=None):
         books=targets
     return {'workflow':workflow,'required':bool(books),'books':books,'targets':targets,
             'aux_only':sorted(set(books)-set(targets)),'reasons':reasons,
-            'reader_required':workflow=='mathematical_analysis_ii' and
+            'reader_required':workflow in {'mathematical_analysis_ii','graph-and-knot-global-audit'} and
                 (bool(books) or bool(changed & AM2_READER_INPUTS)),
             'source_closure':imports,
             'limitations':['Static source closure; dynamic and toolchain dependencies require separate evidence.',
@@ -464,7 +675,7 @@ def main():
             if base is None:
                 result={'workflow':a.workflow,'required':True,'books':list(AUX_EXECUTION_BOOKS.get(a.workflow,PDF_WORKFLOW_BOOKS[a.workflow])),
                         'reasons':{'explicit':'validated manual or marker request'},
-                        'reader_required':a.workflow=='mathematical_analysis_ii'}
+                        'reader_required':a.workflow in {'mathematical_analysis_ii','graph-and-knot-global-audit'}}
             else:
                 with tempfile.TemporaryDirectory() as tmp:
                     old=Path(tmp)/'base'

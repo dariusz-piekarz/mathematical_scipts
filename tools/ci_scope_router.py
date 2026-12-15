@@ -230,6 +230,9 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
         owners=all_books & set(AUX_EXECUTION_BOOKS.get(workflow,names))
         if owners:
             paths['.github/workflows/'+workflow+'.yml']=owners
+    if 'general_topology' in all_books:
+        for i in range(1,27):
+            paths[f'books/pl/general_topology_ch{i:02d}.tex']={'general_topology'}
     for p,names in PDF_AUX_INPUTS.items():
         if all_books & names:
             paths[p]=all_books & names
@@ -319,6 +322,12 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
               p in {'tools/tests/test_measure_theory_ch15_li_gate.py',
                     'tools/tests/test_measure_theory_migrated_ch30.py'} or
               re.fullmatch(r'tools/tests/test_measure_theory_ch(?:24|25|26|27|28|29)\.py',p) or
+              p in {'tools/tests/test_nonclassical_logic.py','tools/tests/logic_model_sources.py',
+                    'tools/tests/test_metamathematics_integration.py','tools/tests/test_logic_model_split.py',
+                    'catalog/logic_model_migration.json'} or
+              re.fullmatch(r'tools/tests/test_(?:graph_and_knot|general_topology|logic_and_set_theory)_[^/]+\.py',p) or
+              re.fullmatch(r'tools/test_linear_algebra_[^/]+\.py',p) or
+              re.fullmatch(r'tools/validate_general_topology_ch[0-9]{2}\.sh',p) or
               p=='tools/sync_code_listings.py' or
               p=='catalog/differential_algebra_renumbering_preflight.json' or
               p=='catalog/algebraic_topology_renumbering_preflight.json' or
