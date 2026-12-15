@@ -2951,3 +2951,9 @@ Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-09.md`, commit
 Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-10.md`, commit 2f1ce38a9acc5cc65ba76d2f5de57dfd818fe21b. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 6/6 jednostek, 5/5 dowodów. Zależności 7/7 zgodne z ITER6 d182ac8359d42f6c78bd22a4f7b326e9580c87fe; sprawdzono 7 odrębnych kwalifikowanych celów (8 wystąpień). TOP-11: rzeczywisty blob AT-11 i kontrakt potwierdzone; routing wykonawczy otwarty. Obie stabilizacje domknięte 25/25 jednostek, 22/22 dowodów, 5/5 sekcji każda, na identycznym blobie. Statyka zachowana; bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych. Ograniczenie pełnej kwerendy archiwalnej właścicieli pozostaje.
 
 **AZ1-35 — Następnie:** sceptyczny odbiór sekcji 1–2 (pięć jednostek, cztery dowody), następnie pozostałe sekcje. Bez ponawiania stabilizacji.
+
+### 15.12.2026 — AZ1-35, sceptyczny odbiór sekcji 1–2
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-skeptical-01.md`, commit 76fda3b5943c13911224dc362816b361aae142ac. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 5/5 jednostek, 4/4 dowodów; odrębny sceptyczny odczyt, przypadki niespójne, puste wnętrze, dowolne zbiory biegunów oraz nieskończoność rozliczone. Zależności 3/3 zgodne z ITER6 9763bbe549788a5f58a3041f2d8faa75c16ff2fb, cztery kwalifikowane cele potwierdzone. Obie stabilizacje 25/25, sceptyczny odbiór narastająco 5/25 jednostek, 4/22 dowodów, 2/5 sekcji. Statyka zachowana na identycznym blobie. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
+
+**AZ1-35 — Następnie:** sceptyczny odbiór sekcji 3 — kryterium wyboru biegunów, pary Rungego, oddzielenie składowej i wyczerpanie (siedem jednostek, sześć dowodów). Bez ponawiania sekcji 1–2 sceptycznego odbioru.
