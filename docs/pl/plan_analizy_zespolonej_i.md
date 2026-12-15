@@ -2842,3 +2842,170 @@ AZ1-34 — Następnie: atomowa aktywacja na aktualnej zgodnej bazie, bez ponawia
 - Aktualna baza 4c0bf7fded39851216cf1d00fa3b89a4d3290fde: cztery zmienione ścieżki RTPC-28 i jego dokumentacji względem faktycznie testowanej bazy; bez zmian AZ I. Nie przenoszono statusów CI na nowe wejścia RTPC. Integracja zależy od aktualnych bramek GitHub.
 
 AZ1-34 — Następnie: odbiór aktualnych bramek i scalenie PR #65, bez ponawiania matematyki ani zgodnych kompilacji.
+
+
+### 15.12.2026 — AZ1-35, rozpoznanie materiałowe i pierwsza partia szkicu
+
+PR #66 scalony w a34b073ff20825c93e309ea2de53838489eec427, S 34/34 aktywnych rozdziałów. Przypięty ITER6 37f1e9535b2f415146aef99f661ae42edf4ef7d1. Przydział właściciela AZ I wyłącznie do drafts/pl/complex_analysis_i/35-aproksymacja-holomorficzna.tex na az1-35-draft-2026-12-15. Kwerenda 49494843581, job 152370145547 success: 1056 plików, 60 trafień w 14 plikach, rozliczone w audits/complex_analysis_i/2026-12-15-AZ1-35-material-review-01.md. Brak wykazanego konkurencyjnego właściciela Rungego/Mergelyana/Walsha; skan leksykalny nie dowodzi braku wszystkich duplikatów semantycznych. Zachować AM2-12, istniejący cykl separujący i globalny wzór Cauchy'ego AZ1-07, twierdzenie o granicy AZ1-11. Szkic 12755a20ef54515653fed681b07726a02bcf93ee: sekcje 1–2, 5 jednostek formalnych, 4 dowody, bez nowych przykładów. R3/S3 i stabilizacja otwarte. Bez aktywacji, E3/DG-01, kompilacji, zmian produkcyjnych rejestrów i ITER6.
+
+AZ1-35 — Następnie: audyt naprawczy sekcji 1–2 (pięć jednostek i cztery dowody), potem konieczność warunku spójności dopełnienia, pary Rungego i wyczerpania; następnie pełny dowód Mergelyana i Walsh. Nie ponawiać odebranej matematyki AZ1-01–34.
+
+
+### 15.12.2026 — AZ1-35, naprawy sekcji 1–2 i szkic sekcji 3
+
+Odczyt naprawczy pięciu jednostek i czterech dowodów: R3/S3, uściślenia definicji, kwantyfikacji, sum Riemanna i dopuszczalnych biegunów. Blob 12755a20ef54515653fed681b07726a02bcf93ee -> 80c3f70e393a2ec1467dea2d78f3c23c9c7b97f3. Dopisano konieczność warunku wyboru biegunów, definicję pary Rungego, wypełnienie zwarte, obie implikacje kryterium pary i pomocniczy lemat oddzielenia składowej. Sześć nowych jednostek i pięć dowodów. Aktualny blob a7aff8de93d605988a30842cfacb55939d828a10; łącznie 11 jednostek, 9 dowodów, 12 unikalnych etykiet, brak lokalnych brakujących celów w skanie statycznym. Raport audits/complex_analysis_i/2026-12-15-AZ1-35-repair-01.md. Właściciela ogólnego lematu o oddzieleniu składowej rozliczyć w TO przed formalizacją. ITER6 1f1f74fe841ddca7cf0ac89988fe8632a6895f0f, przyrost niezwiązany z AZ I. Bez aktywacji, kompilacji, E3/DG-01 i zmian produkcyjnych.
+
+AZ1-35 — Następnie: audyt naprawczy R3/S3 nowej sekcji 3 (sześć jednostek, pięć dowodów), rozliczenie lematu topologicznego i wyczerpania; następnie przygotowanie pełnego dowodu Mergelyana. Sekcje 1–2 oczekują czystych odczytów stabilizacyjnych; nie powtarzać audytu naprawczego.
+
+
+### 15.12.2026 — AZ1-35, naprawy sekcji 3, wyczerpanie i początek Mergelyana
+
+Odczyt naprawczy sześciu jednostek i pięciu dowodów sekcji 3: doprecyzowano kwantyfikację, konstrukcję wypełnienia, dowód oddzielenia składowych, odsyłacz do maksimum modułu na brzegu i globalnego Cauchy'ego. Sprawdzono TO-05/07/08/16/23/25; nie ujawniono równoważnego lematu w wynikach odczytu, pozostaje lokalna wersja płaska, pełna kwerenda semantyczna i uzgodnienie właściciela otwarte. Dodano twierdzenie o wyczerpaniu Rungego oraz lemat regularyzacji danych A(K) z dowodami. Blob a7aff8de93d605988a30842cfacb55939d828a10 -> 57c8ee3e899fc5d5fa6f8bb636863568b327a87e, commit 372eddc89799628b0d12d90879bcf02d00661f55. Łącznie 13 jednostek, 11 dowodów, 14 unikalnych etykiet, 11 odsyłaczy lokalnych bez brakujących celów statycznie. Raport audits/complex_analysis_i/2026-12-15-AZ1-35-repair-02.md. ITER6 c9de898063f8daa27d8cabb78952b86f541eaf31, przyrost niezwiązany z AZ I. Bez aktywacji, kompilacji, E3/DG-01 i zmian produkcyjnych.
+
+AZ1-35 — Następnie: audyt naprawczy wyczerpania i regularyzacji (dwie jednostki, dwa dowody); rozkład transformaty Cauchy'ego i lokalne jądra zastępcze w dowodzie Mergelyana. Sekcje 1–3 po naprawach oczekują czystych odczytów stabilizacyjnych; nie powtarzać audytów naprawczych.
+
+
+### 15.12.2026 — AZ1-35, naprawy wyczerpania i regularyzacji oraz lokalne jądra Mergelyana
+
+Odczyt naprawczy dwóch jednostek i dwóch dowodów: wyczerpanie, kwantyfikacja i odległość; regularyzacja, jawna zależność od jądra i dowolnego przedłużenia, istniejąca definicja DT-07, odsyłacze Cauchy–Goursat i Morera. Dopisano trzy lematy z dowodami: rozkład transformaty na kwadraty, ograniczone jądro przez holomorficzny pierwiastek poza zwartym zbiorem spójnym oraz dopasowanie dwóch współczynników z lokalnym błędem O(M delta) i dalekim O(M delta (delta/r)^3). Zamiast planowanej metody Riemanna i Koebego użyto prostszej konstrukcji wykorzystującej kryterium pierwiastka AZ1-07. Blob 57c8ee3e899fc5d5fa6f8bb636863568b327a87e -> d7d47784df819409c79a4a89a3bd12ea311bde59, commit e0d3b695262cd4b2a15cc6be279cd59a5b21f20f. Łącznie 16 jednostek, 14 dowodów, 17 unikalnych etykiet, 14 lokalnych odsyłaczy bez braków statycznie. Raport audits/complex_analysis_i/2026-12-15-AZ1-35-repair-03.md. ITER6 11ed5933a0c96a173c4ce2bdfa9c2803e909cc64, przyrost niezwiązany z AZ I. Bez aktywacji, E3/DG-01, kompilacji i zmian produkcyjnych.
+
+AZ1-35 — Następnie: audyt naprawczy trzech nowych lematów Mergelyana (trzy jednostki i trzy dowody), globalne sumowanie po siatce i domknięcie dowodu twierdzenia Mergelyana. Potem Walsh i stabilizacje całego nowego materiału, bez powtarzania dotychczasowych audytów naprawczych.
+
+
+### 15.12.2026 — AZ1-35, naprawy lokalnych lematów i domknięcie szkicu Mergelyana
+
+Odczyt naprawczy trzech jednostek i trzech dowodów: rozkład transformaty, jądro pierwiastkowe, dopasowanie współczynników. Uściślono typy, indeksy, dziedziny, hipotezy Cauchy'ego–Pompeiu, całkowitość indeksu i sklejanie pierwiastków, konstrukcję pierwszego przecięcia okręgu oraz przedłużenia w zmiennej odwrotnej. Blob d7d47784df819409c79a4a89a3bd12ea311bde59 -> a8e38c648e1a2a8b1b75d7eb2cd5afa74669c1c0. Dodano trzy jednostki i trzy dowody: jednostajne sumowanie po siatce z oszacowaniem 4012, pełny szkic Mergelyana i równoważność P(K)=A(K), P(K)=R(K), spójności dopełnienia. Aktualny blob a2ac879b0c6deffbd17bcb178b19fd3acb7de5df, commit 74969ccd2a04c6b2a037f70c705f5d5975c3d953; 19 jednostek, 17 dowodów, 20 unikalnych etykiet, 24 odsyłacze lokalne bez braków statycznie. Raport audits/complex_analysis_i/2026-12-15-AZ1-35-repair-04.md. ITER6 e80a32dc3eaf1cb78f4cb785724464f14fa01027, bez zmian źródeł AZ I. Bez aktywacji, E3/DG-01, kompilacji i zmian produkcyjnych.
+
+AZ1-35 — Następnie: audyt naprawczy sumowania po siatce, twierdzenia Mergelyana i kryterium równości algebr (trzy jednostki i trzy dowody); następnie Walsh: ustalenie dokładnego zakresu twierdzeń i aproksymacja z interpolacją. Stabilizacje całości po ukończeniu materiału, bez powtarzania dotychczasowych audytów naprawczych.
+
+
+### 15.12.2026 — AZ1-35, naprawy domknięcia Mergelyana i szkic Walsha
+
+Odczyt naprawczy trzech jednostek i trzech dowodów: globalne sumowanie, pełny Mergelyan, kryterium równości algebr. R3 bez wykrytych błędów; uściślono S3 i uzasadnienie granicy. Dopisano pięć jednostek i cztery dowody: łuk Jordana, jego dopełnienie i wnętrze przez dualność Aleksandra, klasyczne twierdzenia Walsha o łuku i domknięciu obszaru Jordana, lemat interpolacyjny Walsha–Deutscha oraz aproksymację wielomianową z interpolacją wartości i pochodnych we wnętrzu. Blob a2ac879b0c6deffbd17bcb178b19fd3acb7de5df -> a53895aee12d8afc5e4a9d1f04703f94937633fe, commit cc7b5f560c6bedae547484e757de241256206451. Łącznie 24 jednostki, 21 dowodów, 25 unikalnych etykiet, 31 lokalnych odsyłaczy bez braków statycznie. Raport audits/complex_analysis_i/2026-12-15-AZ1-35-repair-05.md. ITER6 808ab0be5312408e10b4b7218ca8f3398bbc2cee, przyrost wyłącznie RTPC. Bez aktywacji, E3/DG-01, kompilacji i zmian produkcyjnych.
+
+AZ1-35 — Następnie: audyt naprawczy sekcji 5 (pięć jednostek i cztery dowody), rozliczenie właścicieli definicji łuku i lematu interpolacyjnego oraz wariant wymierny Walsha na krzywej Jordana; potem stabilizacje całego rozdziału. Nie powtarzać dotychczasowych audytów naprawczych.
+
+
+### 15.12.2026 — AZ1-35, naprawy Walsha i domknięcie zakresu szkicu
+
+Odczyt naprawczy pięciu jednostek i czterech dowodów sekcji 5: R3 bez wykrytych błędów; uściślono S3, wykorzystano ogólną definicję łuku GT-08::rem:topog-spojnosc-luk. Kwerenda 16/16 aktywnych FA i 26/26 GT nie ujawniła odpowiednika lematu interpolacyjnego ani lematu o oddzieleniu składowych pod sprawdzonymi nazwami; nie jest to dowód braku duplikacji semantycznej lub w archiwum. Właściciele obu pomocniczych lematów do ostatecznego rozliczenia przed formalizacją. Dodano twierdzenie i dowód wymiernego Walsha na krzywej Jordana z dowolnym ustalonym biegunem we wnętrzu i dopuszczalną nieskończonością; Riemann, Carathéodory, Stone–Weierstrass, odjęcie części głównej i Mergelyan. Blob a53895aee12d8afc5e4a9d1f04703f94937633fe -> 3e0830ec2f24d8febdab74c996ed7a5ae282b076, commity 1be18a06e8bbf8bfb8ca81ee418ea8eddfce645c i 1ce6aa99c88648e89ea37a3b68e18c12962a6945. Łącznie 25 jednostek, 22 dowody, 26 unikalnych etykiet, 32 lokalne odsyłacze bez braków statycznie. Raport audits/complex_analysis_i/2026-12-15-AZ1-35-repair-06.md. ITER6 807dc81348789436f21cb169ade2238162dffca7 bez zmian AZ I. Bez aktywacji, E3/DG-01, kompilacji i zmian produkcyjnych.
+
+AZ1-35 — Następnie: audyt naprawczy wymiernego Walsha (jedna jednostka, jeden dowód), rozliczenie dwóch właścicieli pomocniczych lematów, następnie pierwsza stabilizacja sekcji 1–2. Dalsze stabilizacje 2+1 całego nowego materiału, bez powtarzania dotychczasowych audytów naprawczych.
+
+### 15.12.2026 — AZ1-35, odbiór naprawczy wymiernego Walsha i stabilizacja 1 sekcji 1–2
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-01.md`, commit d57719c5546295c7d28c1d97d92f83e394ffd189. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. Wymierny Walsh: 1 jednostka i 1 dowód, R3/S3 PASS w odczycie naprawczym. Pierwsza stabilizacja sekcji 1–2: 5/5 jednostek i 4/4 dowodów, R3/S3 PASS, bez poprawek. Zależności AZ1-07/11/28/29 i AM2-12 zgodne 5/5 z przypiętym ITER6 c39b99fc6ac735c1dd28981322df9f196b27c0f5. Oba lematy pomocnicze zachowane lokalnie w AZ1-35 jako jedyne dotąd wykazane wersje; docelowi właściciele ogólnych wyników: GT-08 (oddzielenie składowych), FA (Walsh–Deutsch). Bez migracji lub zmian cudzych skryptów; ograniczenie kwerendy semantycznej zapisane w raporcie. Statyka 25 jednostek, 22 dowody, 26/26 unikatowych etykiet, 32/32 lokalnych odsyłaczy, poprawny stos środowisk. Bez aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
+
+**AZ1-35 — Następnie:** pierwsza stabilizacja sekcji 3 (kryterium biegunów, pary Rungego, oddzielenie składowej i wyczerpanie); potem sekcje 4–5. Bez ponawiania sekcji 1–2 w pierwszej rundzie.
+
+### 15.12.2026 — AZ1-35, pierwsza stabilizacja sekcji 3
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-02.md`, commit d15669bb5be8609820c10ada3746c60843f02623. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 7/7 jednostek, 6/6 dowodów, bez poprawek. Kontrakty AZ1-07/10 sprawdzone, bloby 2/2 zgodne z ITER6 db327a5acb109f923085b049bc2bcc12bb598b18, 3/3 kwalifikowanych celów sekcji odczytane. Pierwsza stabilizacja narastająco 12/25 jednostek, 10/22 dowodów, 3/5 sekcji. Statyka całego źródła 26/26 etykiet, 32/32 lokalnych odsyłaczy, zgodny stos środowisk. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
+
+**AZ1-35 — Następnie:** pierwsza stabilizacja sekcji 4, partia 1 — regularyzacja danych, rozkład transformaty Cauchy'ego, jądro zastępcze i dopasowanie współczynników (cztery jednostki, cztery dowody). Potem sumowanie, Mergelyan i kryterium równości algebr. Bez ponawiania sekcji 1–3.
+
+### 15.12.2026 — AZ1-35, pierwsza stabilizacja sekcji 4, partia 1
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-03.md`, commit ad470c542575a41f5e2c56a87ef06d3791e12e03. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 4/4 jednostek, 4/4 dowodów: regularyzacja, rozkład transformaty, jądro zastępcze, dopasowanie współczynników. Zależności 8/8 zgodne z ITER6 4707b8bb90f4b446c5d825f1181b21aa262812bf, 12 celów zewnętrznych sprawdzonych. Pierwsza stabilizacja narastająco 16/25 jednostek, 14/22 dowodów; sekcja 4: 4/7. Statyka całego źródła 26/26 etykiet, 32/32 lokalnych odsyłaczy, zgodny stos środowisk. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
+
+**AZ1-35 — Następnie:** pierwsza stabilizacja sekcji 4, partia 2 — sumowanie po siatce, twierdzenie Mergelyana i kryterium równości algebr (trzy jednostki, trzy dowody). Bez ponawiania partii 1.
+
+### 15.12.2026 — AZ1-35, pierwsza stabilizacja sekcji 4, partia 2
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-04.md`, commit 825ddae81fef46548c4008b0f267589156c87f4b. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 3/3 jednostek i 3/3 dowodów: sumowanie po siatce, twierdzenie Mergelyana, kryterium równości algebr. Sekcja 4 domknięta w pierwszej rundzie 7/7. Pierwsza stabilizacja narastająco 19/25 jednostek, 17/22 dowodów, 4/5 sekcji. Przyrost ITER6 4707b8bb90f4b446c5d825f1181b21aa262812bf -> 7d69852dceafc990acd9758d59c05f00b53f8f3d dotyczy wyłącznie raportu RTPC, bez zmian wejść zależności. Statyka całego źródła 26/26 etykiet, 32/32 lokalnych odsyłaczy, zgodny stos środowisk. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
+
+**AZ1-35 — Następnie:** pierwsza stabilizacja sekcji 5 — łuki Jordana, klasyczny Walsh, lemat interpolacyjny, aproksymacja wielomianowa z interpolacją oraz Walsh wymierny (sześć jednostek, pięć dowodów). Bez ponawiania sekcji 1–4.
+
+### 15.12.2026 — AZ1-35, pierwsza stabilizacja sekcji 5 i domknięcie rundy 1
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-05.md`, commit e744cb9e972663155e6e8b8a1e8030e06e2f21d5. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 6/6 jednostek, 5/5 dowodów. Zależności 7/7 zgodne z ITER6 c2a2ff185cc7f8cf5b71021d0cbdc730ca3c1732; 7 odrębnych kwalifikowanych celów (8 wystąpień), routing TOP-11 do odbioru wykonawczego. Pierwsza stabilizacja całego rozdziału 25/25 jednostek, 22/22 dowodów, 5/5 sekcji. Statyka całego źródła 26/26 etykiet, 32/32 lokalnych odsyłaczy, zgodny stos środowisk. Właściciele lematów lokalnych bez zmian; ograniczenie kwerendy archiwalnej pozostaje. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
+
+**AZ1-35 — Następnie:** druga stabilizacja sekcji 1–2 — algebry aproksymacyjne, inkluzje, jądra Cauchy'ego, Runge z zadanymi biegunami i wniosek wielomianowy (pięć jednostek, cztery dowody). Bez ponawiania audytu naprawczego.
+
+### 15.12.2026 — AZ1-35, druga stabilizacja sekcji 1–2
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-06.md`, commit 624fef6f83e0afd2d05dc1fd233c8e079b24ddfa. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 5/5 jednostek, 4/4 dowodów. Zależności AZ1-07, AZ1-11, AM2-12 zgodne 3/3 z ITER6 d542ad588f2890c8f7b24255ec7806ca317ec489; cztery kwalifikowane cele sprawdzone. Pierwsza stabilizacja 25/25, druga narastająco 5/25 jednostek, 4/22 dowodów, 2/5 sekcji. Statyka całego źródła 26/26 etykiet, 32/32 lokalnych odsyłaczy, zgodny stos środowisk. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
+
+**AZ1-35 — Następnie:** druga stabilizacja sekcji 3 — kryterium biegunów, pary Rungego, oddzielenie składowej i wyczerpanie (siedem jednostek, sześć dowodów). Bez ponawiania sekcji 1–2 drugiej rundy.
+
+### 15.12.2026 — AZ1-35, druga stabilizacja sekcji 3
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-07.md`, commit 50c377e92a7ea9770d360e0ea0a237307dcb753f. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 7/7 jednostek, 6/6 dowodów. Zależności AZ1-07 i AZ1-10 zgodne 2/2 z ITER6 966aa170eb310658e8430a840ead460fd3da80b6; trzy kwalifikowane cele sprawdzone. Pierwsza stabilizacja 25/25, druga narastająco 12/25 jednostek, 10/22 dowodów, 3/5 sekcji. Statyka całego źródła 26/26 etykiet, 32/32 lokalnych odsyłaczy, zgodny stos środowisk. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
+
+**AZ1-35 — Następnie:** druga stabilizacja sekcji 4, partia 1 — regularyzacja danych, rozkład transformaty Cauchy'ego, jądro zastępcze, dopasowanie współczynników (cztery jednostki, cztery dowody). Bez ponawiania sekcji 1–3 drugiej rundy.
+
+### 15.12.2026 — AZ1-35, druga stabilizacja sekcji 4, partia 1
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-08.md`, commit 88facf04a4262c16a6ad66037df6de2875d22518. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 4/4 jednostek, 4/4 dowodów. Zależności 8/8 zgodne z ITER6 df0e86f34f1e504ad0dfd72ee629de09b96464af, 12 kwalifikowanych celów sprawdzone. Pierwsza stabilizacja 25/25, druga narastająco 16/25 jednostek, 14/22 dowodów, 3/5 pełnych sekcji; sekcja 4 częściowo 4/7. Statyka zachowana na identycznym blobie, bez ponawiania. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
+
+**AZ1-35 — Następnie:** druga stabilizacja sekcji 4, partia 2 — sumowanie po siatce, twierdzenie Mergelyana i kryterium równości algebr (trzy jednostki, trzy dowody). Bez ponawiania partii 1 ani sekcji 1–3 drugiej rundy.
+
+### 15.12.2026 — AZ1-35, druga stabilizacja sekcji 4, partia 2
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-09.md`, commit eb6a7f0086adce4e4b6cc163340e6892bac58295. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 3/3 jednostek, 3/3 dowodów; sekcja 4 domknięta w drugiej rundzie 7/7. Pierwsza stabilizacja 25/25, druga narastająco 19/25 jednostek, 17/22 dowodów, 4/5 sekcji. Przyrost ITER6 df0e86f34f1e504ad0dfd72ee629de09b96464af -> 01aa32c3cf0cfbbd5c0a9a1644b8e2ae1e02feee dotyczy tylko raportu RTPC; zależności i statyka zachowane. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
+
+**AZ1-35 — Następnie:** druga stabilizacja sekcji 5 — łuki Jordana, klasyczny Walsh, lemat interpolacyjny, aproksymacja wielomianowa z interpolacją i Walsh wymierny (sześć jednostek, pięć dowodów). Bez ponawiania sekcji 1–4 drugiej rundy.
+
+### 15.12.2026 — AZ1-35, druga stabilizacja sekcji 5 i domknięcie rundy 2
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-10.md`, commit 2f1ce38a9acc5cc65ba76d2f5de57dfd818fe21b. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 6/6 jednostek, 5/5 dowodów. Zależności 7/7 zgodne z ITER6 d182ac8359d42f6c78bd22a4f7b326e9580c87fe; sprawdzono 7 odrębnych kwalifikowanych celów (8 wystąpień). TOP-11: rzeczywisty blob AT-11 i kontrakt potwierdzone; routing wykonawczy otwarty. Obie stabilizacje domknięte 25/25 jednostek, 22/22 dowodów, 5/5 sekcji każda, na identycznym blobie. Statyka zachowana; bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych. Ograniczenie pełnej kwerendy archiwalnej właścicieli pozostaje.
+
+**AZ1-35 — Następnie:** sceptyczny odbiór sekcji 1–2 (pięć jednostek, cztery dowody), następnie pozostałe sekcje. Bez ponawiania stabilizacji.
+
+### 15.12.2026 — AZ1-35, sceptyczny odbiór sekcji 1–2
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-skeptical-01.md`, commit 76fda3b5943c13911224dc362816b361aae142ac. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 5/5 jednostek, 4/4 dowodów; odrębny sceptyczny odczyt, przypadki niespójne, puste wnętrze, dowolne zbiory biegunów oraz nieskończoność rozliczone. Zależności 3/3 zgodne z ITER6 9763bbe549788a5f58a3041f2d8faa75c16ff2fb, cztery kwalifikowane cele potwierdzone. Obie stabilizacje 25/25, sceptyczny odbiór narastająco 5/25 jednostek, 4/22 dowodów, 2/5 sekcji. Statyka zachowana na identycznym blobie. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
+
+**AZ1-35 — Następnie:** sceptyczny odbiór sekcji 3 — kryterium wyboru biegunów, pary Rungego, oddzielenie składowej i wyczerpanie (siedem jednostek, sześć dowodów). Bez ponawiania sekcji 1–2 sceptycznego odbioru.
+
+### 15.12.2026 — AZ1-35, sceptyczny odbiór sekcji 3
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-skeptical-02.md`, commit 540bfe8cefc9612f96a15b15d79e14a1ac9a6268. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 7/7 jednostek, 6/6 dowodów; sprawdzono składowe nieizolowane, nieskończone rodziny składowych, nieregularne brzegi, konstrukcję cyklu i zagnieżdżenie we wnętrzach. Zależności 2/2 zgodne z ITER6 f9e25e0e39ad8a361679e06356477abcc34b5a1d, trzy kwalifikowane cele potwierdzone. Obie stabilizacje 25/25, sceptyczny odbiór narastająco 12/25 jednostek, 10/22 dowodów, 3/5 sekcji. Statyka zachowana na identycznym blobie. Ograniczenie pełnej kwerendy archiwalnej właściciela lematu lokalnego pozostaje. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
+
+**AZ1-35 — Następnie:** sceptyczny odbiór sekcji 4, partia 1 — regularyzacja danych, rozkład transformaty Cauchy'ego, jądro zastępcze, dopasowanie współczynników (cztery jednostki, cztery dowody). Bez ponawiania sekcji 1–3 sceptycznego odbioru.
+
+### 15.12.2026 — AZ1-35, sceptyczny odbiór sekcji 4, partia 1
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-skeptical-03.md`, commit b146b5068a07cfb55a9fe9c7e75022f18d70dfcc. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 4/4 jednostek, 4/4 dowodów; sprawdzono dowolne przedłużenie o zwartym nośniku, regularyzację, półotwartą siatkę, konstrukcję pierwiastka bez jednospójności, dopasowanie współczynników i niezależność stałej 21663. Zależności 8/8 zgodne z ITER6 11eeb06c00313b430d2c76e6f7717369c1fc9040, 12 kwalifikowanych celów potwierdzonych. Obie stabilizacje 25/25, sceptyczny odbiór narastająco 16/25 jednostek, 14/22 dowodów, 3/5 pełnych sekcji; sekcja 4 częściowo 4/7. Statyka zachowana na identycznym blobie. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
+
+**AZ1-35 — Następnie:** sceptyczny odbiór sekcji 4, partia 2 — sumowanie po siatce, twierdzenie Mergelyana i kryterium równości algebr (trzy jednostki, trzy dowody). Bez ponawiania partii 1 ani sekcji 1–3 sceptycznego odbioru.
+
+### 15.12.2026 — AZ1-35, sceptyczny odbiór sekcji 4, partia 2
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-skeptical-04.md`, commit 2f699c183a767fb64c1bcf58eb3ccc2232595efe. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 3/3 jednostek, 3/3 dowodów; sprawdzono jednostajność sumowania, stałą 4012, kolejność wyboru parametrów, brak błędnego koła i trzy implikacje kryterium równości algebr. Zależności lokalne zgodne; przyrost ITER6 3a1fd2064b9d449e79ba4deac2094b5e2cd8d664 wyłącznie dwa raporty RTPC, wcześniejsze świadectwa zachowane. Obie stabilizacje 25/25, sceptyczny odbiór narastająco 19/25 jednostek, 17/22 dowodów, 4/5 sekcji; sekcja 4 domknięta 7/7 jednostek i 7/7 dowodów. Statyka zachowana na identycznym blobie. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
+
+**AZ1-35 — Następnie:** sceptyczny odbiór sekcji 5 — łuki Jordana, klasyczny Walsh, lemat interpolacyjny, aproksymacja wielomianowa z interpolacją i Walsh wymierny (sześć jednostek, pięć dowodów). Bez ponawiania sekcji 1–4 sceptycznego odbioru.
+
+### 15.12.2026 — AZ1-35, sceptyczny odbiór sekcji 5 i domknięcie 2+1
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-skeptical-05.md`, commit 8aeb8cd8461c66fc5ca63e92c16c5e315b6a39ef. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 6/6 jednostek, 5/5 dowodów. Zależności 7/7 zgodne z ITER6 74a4a6d573b4b74548f1291c1defa57305cc06d0, siedem odrębnych kwalifikowanych celów (8 wystąpień). Obie stabilizacje i sceptyczny odbiór domknięte: po 25/25 jednostek, 22/22 dowodów, 5/5 sekcji, na identycznym blobie. Statyka zachowana. TOP-11: kontrakt i rzeczywisty blob AT-11 potwierdzone, routing wykonawczy otwarty. Ograniczenie pełnej kwerendy archiwalnej właścicieli dwóch lematów lokalnych pozostaje. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
+
+**AZ1-35 — Następnie:** domknięcie kwerendy właścicieli dwóch lematów lokalnych (oddzielenie składowej i Walsh–Deutsch), formalizacja E3/DG-01 oraz przygotowanie atomowej aktywacji i przekazania do centralnego odbioru zakresowego. Bez ponawiania matematyki na niezmienionym blobie.
+
+### 15.12.2026 — AZ1-35, przygotowanie odbioru formalnego
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-preintegration-01.md`, commit 747878848d25954ad93c747ef9d42abfaffe34a1. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. ITER6 0b0672dfeb6f3b6414bb9756eec2943dabb6e938. Rozszerzona kwerenda: wcześniejsze 16/16 AF i 26/26 GT, AM2-12, dwa szkice aproksymacyjne, 10/10 historycznych nieaktywnych blobów AF, aktualne drzewo archive/drafts; bez potwierdzonego odpowiednika lematów lokalnych. Decyzja robocza: oba pozostają w AZ1-35, bez migracji i duplikacji; pełny skan wszystkich wersji historii nieukończony, szerszy skan ograniczony limitem wywołań. Odbiór 2+1 i R3/S3 25/25, 22/22 dowodów, 5/5 sekcji zachowany; merytoryczny pusty zakres samodzielnych przykładów 0/0 uzasadniony. Formalne E3/DG-01 otwarte do CI/PDF. Przygotowano zakres aktywacji (master, katalog, manifest, cztery rejestry i regresje). TOP-11 kontrakt potwierdzony, routing otwarty. Bez zmian źródła, ITER6, CI i resolvera.
+
+**AZ1-35 — Następnie:** atomowa aktywacja na uzgodnionej bazie, uzupełnienie manifestu i testów, przekazanie do centralnego odbioru zakresowego (kwerenda, resolver, CI/PDF); formalne E3/DG-01 po dowodach technicznych. Bez ponawiania matematyki.
+
+### 15.12.2026 — AZ1-35, atomowa aktywacja
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-activation-01.md`. Baza ITER6 a716289d101a4622d70effef8fc3f57c7cf1c3a4; szkic 3e0830ec2f24d8febdab74c996ed7a5ae282b076, aktywny blob 77600e9a5edabf27eb4a0bfd8ee4fd0dfa71ad0c. Zmiana dwóch komentarzy statusowych, treść matematyczna identyczna. Master, katalog, manifest, cztery rejestry oraz regresje AZ1-35 przygotowane na 35 rozdziałów. Zachowane 2+1, R3/S3 25/25, 22/22 dowodów; formalne E3/DG-01 otwarte. Zakres kwerendy zgodnie z preintegration-01. Przekazanie do centralnego odbioru, bez ponawiania matematyki.
+
+**AZ1-35 — Następnie:** odbiór bramek zakresowych (kwerenda, resolver TOP-11, CI/PDF), formalizacja E3/DG-01 i scalenie po wymaganych bramkach. Bez ponawiania matematyki.
+
+### 15.12.2026 — AZ1-35, formalny odbiór zakresowy
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-final-scope.md`. 49536936634 PASS, AZ1-01–35, shared-listings, trzy kompilacje, stabilne AUX/TOC; manifest/migracje 49536936672 PASS. 49536936616 PASS; Scoped PR: books=1, full=False, terminology blockers=0; 27 wystąpień atlasref (23 cele, w tym TOP-11), 32 lokalne odsyłacze, 26 etykiet; regresja resolvera zakresowego PASS. 502 strony; artefakt 16876129972; SHA256 7c90cda351a6e4ef4ca08f0715d5519809b0b5488b7bf4c0868afbd99f5afd5f. Oględziny 15/15 nowych stron w montażu (PDF 488–502, druk 481–495); brak widocznych dużych usterek składu, log bez overfull i niezdefiniowanych odsyłaczy. Formalne E3 (0/0) i DG-01 przyjęte dla bloba 77600e9a5edabf27eb4a0bfd8ee4fd0dfa71ad0c; zachowane 2+1 i R3/S3. Rejestry uzgodnione z bazą 5243c25be2b55b49fd9e123013a3604ee6432946, ograniczenie pełnej historii kwerendy właścicielskiej zapisane. Globalne S i scalenie po wymaganych bramkach odrębnie. Bez ponawiania matematyki.
+
+### 15.12.2026 — AZ I, przyrostowa spójność S (35/35)
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-global-consistency-35.md`. Baza odczytu c8fc0338e983abaedd02c1d6d8f97403383feea2, rodzic zapisu 32d395008a6f2a5e2f2f69bb3c133d98477e5ff0; PR #69 scalony be4349a70bda811f44ae778169ae8fedf06ebefa. S 35/35 zakresowo: 363 wcześniejsze przypisania rozliczone (329 zgodnych, 34 tylko master), 15 nowych przypisań AZ1-35; 14/14 rzeczywistych rozdziałów zależnych, 23/23 kwalifikowane cele, 27 atlasref, 32 lokalne odsyłacze, 26 etykiet. Zachowano E3/DG-01 i CI/PDF, nie ponawiano matematyki ani kompilacji. Ograniczenie pełnego skanu historii i grafu niejawnego pozostaje. Zakres 35/50, końcowy S po całym uzgodnionym materiale.
+
+**AZ1-36 — Następnie:** rozpoznanie materiałowe iloczynów holomorficznych, iloczynów kanonicznych, twierdzenia Weierstrassa na płaszczyźnie i obszarach oraz zadanego dzielnika zer; rozliczenie właścicieli i zależności, w szczególności AM2-05/35. Bez ponawiania AZ1-01–35.
+
+### 15.12.2026 — AZ1-36, atomowy kandydat aktywacji
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-36-activation-01.md`. Baza 6dae83f44bc1094fd057d9fd7d6200a408b5babf, aktywny blob 9253fbc644912e763c347bbb3d1564b2c34a774a; zachowano 2+1 i R3/S3 16/16, 12/12 dowodów, pięć sekcji. Celowana kwerenda archiwalna rozliczona z ograniczeniem pełnej historii. Master, katalog, manifest, cztery rejestry, regresje. Formalne E3/DG-01 i CI/PDF/resolver otwarte.
+
+**AZ1-36 — Następnie:** centralny odbiór zakresowy CI/PDF i resolvera, formalizacja E3/DG-01 po dowodach technicznych. Bez ponawiania matematyki.
