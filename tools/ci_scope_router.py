@@ -28,7 +28,8 @@ REFERENCE_GATE_ONLY = {'tools/check_math_standards.py','tools/scoped_merge_gate.
                        'tools/test_scoped_merge_evidence.py','catalog/reference_migration_approvals.json',
                        '.github/workflows/math-standards.yml',
                        '.github/workflows/scoped-merge-evidence-pilot.yml',
-                       '.github/workflows/ci-scope-contract.yml'}
+                       '.github/workflows/ci-scope-contract.yml',
+                       'tools/audit_ci_scope_inventory.py'}
 RTPC_WORKFLOW = '.github/workflows/rtpc-fsg-validation.yml'
 ALIAS_FILE = 'application/config/ALIASY_PO_SCALENIACH.json'
 # Exact executable inputs of the integrated RTPC validation job. Do not infer
@@ -47,6 +48,17 @@ RTPC_TEST_INPUTS = {
 # Explicit shared TeX roots retain conservative validation. Other unregistered
 # paths must be resolved, not treated as shared simply because they are unknown.
 SHARED_TEX_ROOTS = ('latex/pl/', 'shared/pl/')
+# These are test/fixture dependencies, not TeX inputs. Each executable test
+# is independently run by the PR gate when its input changes. Do not infer
+# ownership from arbitrary test filenames.
+MIGRATION_TEST_INPUTS = {
+    'application/tests/test_ap_migration.py': {'test_ap_migration'},
+    'application/tests/test_algebraic_geometry_graph.py': {'test_algebraic_geometry_graph'},
+    'application/tests/canonical_migration_fixture.py': {
+        'test_ap_migration','test_algebraic_geometry_graph'},
+}
+MIGRATION_REFERENCE_BOOKS = {'commutative_algebra','abstract_algebra',
+                             'differential_algebra','galois_theory'}
 ALGEBRA_BOOKS = {'abstract_algebra','commutative_algebra','galois_theory','differential_algebra','representation_theory',
                  'lie_algebras','category_theory','linear_algebra'}
 # Exact existing per-book reader preambles; unknown names are not silently exempted.
@@ -156,6 +168,8 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
     rtpc_full=False
     compile_full=False
     unresolved=set()
+    independent_tests=set()
+    reference_test_books=set()
     reasons={}
     for p in changed:
         if p=='catalog/books.json':
@@ -182,6 +196,11 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
                 selected |= all_books & RTPC_BOOKS
                 rtpc_full=True
             reasons[p]='rtpc_workflow'
+        elif p in MIGRATION_TEST_INPUTS:
+            independent_tests |= MIGRATION_TEST_INPUTS[p]
+            reference_test_books |= all_books & MIGRATION_REFERENCE_BOOKS
+            reference_test_books |= alg
+            reasons[p]='registered_migration_test_input'
         elif p in RTPC_TEST_INPUTS:
             selected |= all_books & RTPC_BOOKS
             rtpc_full=True
@@ -198,9 +217,11 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
             reasons[p]='unresolved_ownership_or_impact'
     compile_books=all_books if compile_full else set(selected)
     rtpc_required=rtpc_full or bool(selected&RTPC_BOOKS)
+    selected |= reference_test_books
     if full:
         selected |= all_books
     return {'full':full,'books':sorted(selected),'compile_books':sorted(compile_books),
+            'independent_tests':sorted(independent_tests),
             'reference_required':bool(selected or full or (ALIAS_FILE in changed and alias_delta)),
             'alias_delta':alias_delta if ALIAS_FILE in changed else None,
             'rtpc_required':rtpc_required,'changed_paths':sorted(changed),

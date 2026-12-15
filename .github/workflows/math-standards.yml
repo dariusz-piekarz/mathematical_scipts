@@ -60,6 +60,24 @@ jobs:
           if git diff --name-only "$BASE" "$GITHUB_SHA" -- application/config/ALIASY_PO_SCALENIACH.json | grep -q .; then
             PYTHONPATH=application/tests python -m unittest -v test_latex_parser.ParserTests.test_measure_theory_cutover_stable_document_identity
           fi
+      - name: Run independently selected migration regressions
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          route=json.loads(Path("scope-route.json").read_text())
+          allowed={"test_ap_migration", "test_algebraic_geometry_graph"}
+          selected=route["independent_tests"]
+          if not set(selected) <= allowed:
+              raise SystemExit("Unregistered migration regression")
+          if selected:
+              subprocess.run([sys.executable, "-m", "unittest", "-v",
+                              *["tests."+name for name in selected]],
+                             cwd="application", check=True)
+          PY
       - name: Scoped reference indices and terminology regression gate
         if: github.event_name == 'pull_request'
         shell: bash

@@ -259,6 +259,22 @@ class RoutingTests(unittest.TestCase):
         self.assertIsNone(qualified_alias_delta(old,{**new,'label_aliases':[{}]}))
         self.assertIsNone(qualified_alias_delta(old,{**new,'qualified_label_aliases':
                           new['qualified_label_aliases']*2}))
+    def test_migration_fixture_is_independent_test_input(self):
+        c=self.cat()
+        p='application/tests/canonical_migration_fixture.py'
+        r=route(c,c,{p})
+        self.assertTrue(r['scope_resolved'])
+        self.assertFalse(r['rtpc_required'])
+        self.assertEqual(r['compile_books'],[])
+        self.assertEqual(r['independent_tests'],
+                         ['test_algebraic_geometry_graph','test_ap_migration'])
+        for p,name in [('application/tests/test_ap_migration.py','test_ap_migration'),
+                       ('application/tests/test_algebraic_geometry_graph.py','test_algebraic_geometry_graph')]:
+            r=route(c,c,{p})
+            self.assertTrue(r['scope_resolved'])
+            self.assertEqual(r['independent_tests'],[name])
+            self.assertFalse(r['rtpc_required'])
+        self.assertFalse(route(c,c,{'application/tests/test_ap_unknown.py'})['scope_resolved'])
     def test_unknown_does_not_expand_a_known_book(self):
         p='tools/tests/test_unknown.py'
         r=route(self.cat(),self.cat(),{'chapters/pl/lie/a.tex',p})
