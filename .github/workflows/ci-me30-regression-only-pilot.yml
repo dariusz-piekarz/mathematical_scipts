@@ -1,0 +1,17 @@
+name: ME30 migration regression only (pilot)
+on:
+  push:
+    branches:
+      - ci-me30-regression-only-2026-12-15
+    paths:
+      - '.github/workflows/ci-me30-regression-only-pilot.yml'
+      - 'tools/tests/test_measure_theory_migrated_ch30.py'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - run: python3 -m unittest discover -s tools/tests -p test_measure_theory_migrated_ch30.py -v
