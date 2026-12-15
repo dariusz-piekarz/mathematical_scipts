@@ -26,18 +26,18 @@ def context(root, kind, sha, run_id, attempt):
     return {'schema':1,'kind':kind,'candidate_sha':sha,'run_id':run_id,
             'attempt':attempt,'recipe_sha256':recipe}
 
-def pack(source, directory, identity):
+def pack(source, directory, identity, contract=CONTRACT):
     # Source is the output directory of the one successful producer job.
-    hashes=output_hashes(source,CONTRACT)
+    hashes=output_hashes(source,contract)
     directory.mkdir(parents=True,exist_ok=False)
-    for n in OUTPUTS:
+    for n in contract['outputs']:
         shutil.copyfile(source/n,directory/n)
     manifest={**identity,'outputs':hashes}
     (directory/'manifest.json').write_text(json.dumps(manifest,sort_keys=True)+'\n',encoding='utf-8')
     return manifest
 
-def verify(directory, identity):
-    if directory.is_symlink() or set(p.name for p in directory.iterdir())!=set(OUTPUTS+['manifest.json']):
+def verify(directory, identity, contract=CONTRACT):
+    if directory.is_symlink() or set(p.name for p in directory.iterdir())!=set(contract['outputs']+['manifest.json']):
         raise ValueError('Unexpected bundle members')
     m=directory/'manifest.json'
     if m.is_symlink() or not m.is_file():
@@ -45,7 +45,7 @@ def verify(directory, identity):
     manifest=json.loads(m.read_text(encoding='utf-8'))
     if {k:v for k,v in manifest.items() if k!='outputs'}!=identity:
         raise ValueError('Foreign candidate/run/attempt/recipe')
-    if output_hashes(directory,CONTRACT)!=manifest['outputs']:
+    if output_hashes(directory,contract)!=manifest['outputs']:
         raise ValueError('Changed bundle output')
     return {'decision':'VERIFIED_SAME_RUN_HANDOFF','candidate_sha':identity['candidate_sha'],
             'kind':identity['kind'],'audit_status_awarded':False}
