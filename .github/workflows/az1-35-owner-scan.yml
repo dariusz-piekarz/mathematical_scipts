@@ -1,0 +1,37 @@
+name: AZ1-35 owner and archive scan (isolated)
+on:
+  push:
+    branches: [az1-35-owner-scan-2026-12-15]
+    paths: ['.github/workflows/az1-35-owner-scan.yml']
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 37f1e9535b2f415146aef99f661ae42edf4ef7d1
+          persist-credentials: false
+      - name: Scan tracked sources and archives
+        run: |
+          python3 - <<'PY'
+          import subprocess, re, unicodedata, pathlib, collections
+          paths = subprocess.check_output(['git','ls-files','-z']).decode().split('\0')
+          roots = ('chapters/','archive/','drafts/','sources/','books/','docs/pl/complex_analysis_materials/')
+          files = [p for p in paths if p.startswith(roots) and p.lower().endswith(('.tex','.md','.txt','.bib'))]
+          pattern = re.compile(r'\brunge\w*|\bmergel[ey]an\w*|\bwalsh\w*|aproksym\w*.{0,55}(holomorf|wymiern|wielomian)|(?:holomorf|wymiern|wielomian).{0,55}aproksym|rational.{0,30}approxim|polynomial.{0,30}approxim|holomorphic.{0,30}approxim|przesuwanie biegun|pole shifting|pole pushing|runge pair|cauchy transform', re.I)
+          counts, hits = collections.Counter(), collections.Counter()
+          for p in files:
+              counts[next(r for r in roots if p.startswith(r))] += 1
+              raw=pathlib.Path(p).read_text(encoding='utf-8',errors='strict')
+              for i,line in enumerate(raw.splitlines(),1):
+                  norm=''.join(c for c in unicodedata.normalize('NFKD',line.lower().replace('ł','l')) if not unicodedata.combining(c))
+                  if pattern.search(norm):
+                      hits[p] += 1
+                      print(f'HIT {p}:{i}: {line[:400]}')
+          print('SCANNED',dict(counts),'TOTAL',len(files),'MATCHED_FILES',len(hits),'MATCHED_LINES',sum(hits.values()))
+          for p,n in hits.items(): print('SUMMARY',p,n)
+          assert len(files)==1056 and all(counts[r] for r in roots)
+          PY
