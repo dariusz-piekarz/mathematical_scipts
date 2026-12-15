@@ -192,7 +192,11 @@ class RoutingTests(unittest.TestCase):
         self.assertIn("for book in AA AP TG TR LIE DA", manifests)
         algebra_validation = (WORKFLOWS / "aa-tg-validation.yml").read_text(encoding="utf-8")
         self.assertIn("for book in AA AP TG TR LIE DA AL", algebra_validation)
-        self.assertEqual(algebra_validation.count("for book in category_theory linear_algebra abstract_algebra"), 3)
+        from ci_pdf_scope import execution_body, AUX_EXECUTION_BOOKS
+        self.assertEqual(algebra_validation.count("for book in $SCOPE_BOOKS; do"),3)
+        normalized=execution_body(algebra_validation,"aa-tg-validation")
+        self.assertIsNotNone(normalized)
+        self.assertEqual(normalized.count("for book in category_theory linear_algebra abstract_algebra"),3)
         self.assertIn("books/pl/category_theory.pdf", algebra_validation)
         self.assertIn("books/pl/category_theory.log", algebra_validation)
         self.assertIn("kpsewhich stmaryrd.sty", algebra_validation)
@@ -206,8 +210,12 @@ class RoutingTests(unittest.TestCase):
             self.assertIn("books/pl/commutative_algebra.pdf", source)
             self.assertIn("books/pl/commutative_algebra.aux", source)
             self.assertIn("books/pl/commutative_algebra.toc", source)
-            loops = re.findall(r"for book in ([^;\n]+); do", source)
+            self.assertIn("commutative_algebra",AUX_EXECUTION_BOOKS[name])
+            normalized=execution_body(source,name)
+            self.assertIsNotNone(normalized)
+            loops = re.findall(r"for book in ([^;\n]+); do", normalized)
             self.assertGreaterEqual(sum("commutative_algebra" in loop.split() for loop in loops), 2)
+            self.assertEqual(source.count("for book in $SCOPE_BOOKS; do"),3 if name=="aa-tg-validation" else 2)
         router = (WORKFLOWS / "ci-structure-router-books.yml").read_text(encoding="utf-8")
         for job in ("algebra-regressions", "algebra-books", "differential-algebra"):
             block = re.search(r"^  " + job + r":\n((?:    [^\n]*\n)+)", router, re.M)[1]

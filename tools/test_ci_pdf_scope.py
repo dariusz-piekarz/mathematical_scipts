@@ -1,7 +1,7 @@
 import tempfile
 from pathlib import Path
 import unittest
-from ci_pdf_scope import decision,literal_tex_inputs,PDF_WORKFLOW_BOOKS,AUX_EXECUTION_BOOKS,scope_block,wrapper_only
+from ci_pdf_scope import decision,literal_tex_inputs,PDF_WORKFLOW_BOOKS,AUX_EXECUTION_BOOKS,PAIR_DG_PARTIAL,scope_block,wrapper_only
 
 class PdfScopeTests(unittest.TestCase):
     def report(self,books=(),changed=(),resolved=True):
@@ -38,6 +38,20 @@ class PdfScopeTests(unittest.TestCase):
         r=decision(self.report(['differential_algebra']),w,evidence)
         self.assertEqual(r['targets'],['differential_algebra'])
         self.assertEqual(r['books'],['commutative_algebra','differential_algebra'])
+    def test_dg_partial_does_not_follow_unrelated_late_chapter(self):
+        w='paired-at-dg-cohomology-homology-audit'
+        dg='differential_geometry_and_topology'
+        early='chapters/pl/differential_geometry_and_topology/06-test.tex'
+        late='chapters/pl/differential_geometry_and_topology/18-test.tex'
+        master='books/pl/differential_geometry_and_topology.tex'
+        evidence=self.evidence(w)
+        evidence[dg].update(paths=[early,master],partial_preamble_identical=True,partial_inputs_identical=True)
+        for p in (late,master):
+            self.assertFalse(decision(self.report([dg],[p]),w,evidence)['required'],p)
+        self.assertEqual(decision(self.report([dg],[early]),w,evidence)['books'],[dg])
+        evidence[dg]['partial_preamble_identical']=False
+        self.assertEqual(decision(self.report([dg],[master]),w,evidence)['books'],[dg])
+        self.assertEqual(decision(self.report(['algebraic_topology'],[]),w,evidence)['books'],['algebraic_topology'])
     def test_missing_or_unresolved_scope_blocks(self):
         w='measure-theory-global'
         for report,imports in ((self.report(resolved=False),self.evidence(w)),(self.report(),{})):
@@ -78,6 +92,7 @@ class PdfScopeTests(unittest.TestCase):
             normalized=execution_body(source,w)
             self.assertIsNotNone(normalized,w)
             self.assertNotIn('needs.scope.outputs.required',normalized,w)
+            self.assertNotIn('needs.scope.outputs.books',normalized,w)
             self.assertTrue(wrapper_only(normalized,source,w),w)
         shared=(root/'.github/workflows/ci-pdf-scope.yml').read_text(encoding='utf-8')
         self.assertIn('fetch-depth: 0',shared)

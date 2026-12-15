@@ -291,6 +291,8 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
               p=='tools/audit_algebraic_topology_global.py' or
               p=='application/scripts/audit_cross_volume_geometry_topology.py' or
               p=='application/tests/test_cross_volume_geometry_topology.py' or
+              re.fullmatch(r'application/tests/test_at_dg_pairwise_(?:03_06_09_10|04_07_05_08|06_09|11_17|18_18|17_19|21_17)\.py',p) or
+              re.fullmatch(r'application/config/KANDYDACI_SCALEN_AT_DG_ETAP_0[2-8]\.json',p) or
               re.fullmatch(r'application/tests/test_topology[^/]*\.py',p) or
               re.fullmatch(r'tools/tests/test_abstract_algebra[^/]*\.(?:py|js)',p) or
               re.fullmatch(r'tools/tests/test_category_theory_ch[^/]*\.py',p)):

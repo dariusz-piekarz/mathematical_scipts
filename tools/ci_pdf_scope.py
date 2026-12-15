@@ -22,6 +22,17 @@ PDF_WORKFLOW_BOOKS = {
     'global-geometry-topology-audit': ('algebraic_geometry',),
     'category-theory-ch00': ('category_theory',),
 }
+# Each comparative workflow compiles the full AT master, and either the
+# explicit DG-01..10 projection or the current full DG master.
+PAIR_DG_PARTIAL = {'paired-at-dg-cohomology-homology-audit': True,
+                   'paired-at-dg-duality-characteristic-audit': False,
+                   'paired-at-dg-euler-index-boundary-audit': False,
+                   'paired-at-dg-higher-homotopy-hurewicz-audit': True,
+                   'paired-at-dg-homotopy-homology-audit': True,
+                   'paired-at-dg-morse-homology-audit': False,
+                   'paired-at-dg-pontryagin-thom-cobordism-audit': False}
+PDF_WORKFLOW_BOOKS.update({w: ('algebraic_topology','differential_geometry_and_topology')
+                           for w in PAIR_DG_PARTIAL})
 # Execution order is the existing fixed-point order. The selected targets
 # and their actual candidate AUX producers are distinct in the report.
 AUX_EXECUTION_BOOKS = {
@@ -45,6 +56,10 @@ JOB_IF = "    if: needs.scope.outputs.required == 'true'\n"
 STEP_IF = "        if: needs.scope.outputs.required == 'true'\n"
 ARTIFACT_IF = "        if: always() && needs.scope.outputs.required == 'true'\n"
 MATRIX = '      matrix:\n        book: ${{ fromJSON(needs.scope.outputs.books) }}\n'
+
+PAIR_AT_IF = "        if: contains(fromJSON(needs.scope.outputs.books), 'algebraic_topology')\n"
+PAIR_AT_ARTIFACT_IF = "        if: always() && contains(fromJSON(needs.scope.outputs.books), 'algebraic_topology')\n"
+PAIR_DG_IF = "    if: contains(fromJSON(needs.scope.outputs.books), 'differential_geometry_and_topology')\n"
 
 def scope_block(workflow):
     if workflow not in PDF_WORKFLOW_BOOKS:
@@ -107,6 +122,17 @@ def execution_body(source, workflow):
                 once('      - name: '+name+'\n'+STEP_IF,'      - name: '+name+'\n')
             once('      - uses: actions/upload-artifact@v4\n'+ARTIFACT_IF,
                  '      - uses: actions/upload-artifact@v4\n        if: always()\n')
+        elif workflow in PAIR_DG_PARTIAL:
+            once('  compile-reviewed-pair-with-prerequisite-chapters:\n'+NEEDS,
+                 '  compile-reviewed-pair-with-prerequisite-chapters:\n')
+            for name in ('Install LaTeX and PDF inspection utilities',
+                         'Copy canonical AT master with current chapter order',
+                         'Triple-compile LaTeX and require stable, resolved references'):
+                once('      - name: '+name+'\n'+PAIR_AT_IF,'      - name: '+name+'\n')
+            once('      - name: Upload PDF and compilation logs\n'+PAIR_AT_ARTIFACT_IF,
+                 '      - name: Upload PDF and compilation logs\n        if: always()\n')
+            dg='compile-DG-01-10-prerequisites' if PAIR_DG_PARTIAL[workflow] else 'compile-DG-01-20-source-book'
+            once('  '+dg+':\n'+NEEDS+PAIR_DG_IF,'  '+dg+':\n')
         else:
             return None
     except ValueError:
@@ -123,7 +149,7 @@ TEX_COMMAND = re.compile(r'\\(input|include|externaldocument)\b')
 TEX_ARG = re.compile(r'\s*(?:\[[^\]\r\n]*\]\s*)?\{([^{}]+)\}')
 DYNAMIC_READ = re.compile(r'\\(?:openin|read|scantokens|directlua|write18|InputIfFileExists|IfFileExists)\b')
 
-def literal_tex_inputs(root, book, books, mask):
+def literal_tex_inputs(root, book, books, mask, partial_chapters=None):
     """Static direct/imported TeX sources, including external AUX producers.
 
     The repository compiles from books/pl. Unknown dynamic input is surfaced;
@@ -140,7 +166,10 @@ def literal_tex_inputs(root, book, books, mask):
             return
         seen_books.add(name)
         b=books[name]
-        todo.extend([b['entrypoint'],*b['chapters'],*b.get('supplements',[])])
+        if name==book and partial_chapters is not None:
+            todo.extend([b['entrypoint'],*partial_chapters])
+        else:
+            todo.extend([b['entrypoint'],*b['chapters'],*b.get('supplements',[])])
     add_book(book)
     while todo:
         path=todo.pop()
@@ -154,6 +183,11 @@ def literal_tex_inputs(root, book, books, mask):
         if source.suffix!='.tex':
             continue
         body=mask(source.read_text(encoding='utf-8-sig'))
+        if partial_chapters is not None and path==books[book]['entrypoint']:
+            pieces=re.split(r'(?m)^\\begin\{document\}',body,maxsplit=1)
+            if len(pieces)!=2:
+                uncertainty.append(f'{path}:missing_document_boundary')
+            body=pieces[0]
         for m in TEX_COMMAND.finditer(body):
             arg=TEX_ARG.match(body,m.end())
             if not arg:
@@ -192,13 +226,26 @@ def decision(report,workflow,imports=None):
     imports=imports or {}
     reasons={}
     for book in PDF_WORKFLOW_BOOKS[workflow]:
-        if book in selected:
+        partial=PAIR_DG_PARTIAL.get(workflow,False) and book=='differential_geometry_and_topology'
+        if book in selected and not partial:
             reasons[book]=['central_compile_scope']
             continue
         evidence=imports.get(book)
         if evidence is None:
             raise ValueError('Missing source closure for '+book)
         hit=changed & set(evidence['paths'])
+        if partial:
+            # The generated DG01..10 driver reads only the original preamble
+            # and the ten literal sources. A change to the master after its
+            # document boundary does not by itself invalidate this PDF.
+            if evidence.get('partial_preamble_identical') is True:
+                hit.discard('books/pl/differential_geometry_and_topology.tex')
+            own='.github/workflows/'+workflow+'.yml'
+            if own in changed and report.get('classification_reasons',{}).get(own)!='pdf_routing_wrapper_only':
+                hit.add(own)
+            hit.update(p for p in changed if p.startswith(('latex/pl/','shared/pl/')))
+            if book in selected and 'catalog/books.json' in changed and not evidence.get('partial_inputs_identical',False):
+                hit.add('catalog/books.json')
         if hit:
             reasons[book]=sorted(hit)
             continue
@@ -236,16 +283,33 @@ def collect_imports(base_root,candidate_root,workflow):
     sys.path.insert(0,str(candidate_root/'application'))
     from backend.latex_parser import masked_source
     merged={}
+    projections=[]
     for root in (base_root,candidate_root):
         _,books=catalog(root)
         for book in PDF_WORKFLOW_BOOKS[workflow]:
             if book not in books:
                 raise ValueError('Missing catalog book: '+book)
-            x=literal_tex_inputs(root,book,books,masked_source)
+            partial=None
+            if PAIR_DG_PARTIAL.get(workflow,False) and book=='differential_geometry_and_topology':
+                source=(root/'.github/workflows'/f'{workflow}.yml').read_text(encoding='utf-8')
+                partial=re.findall(r'(?m)^\s*\\input\{\.\./\.\./(chapters/pl/differential_geometry_and_topology/[^{}]+\.tex)\}',source)
+                if len(partial)!=10 or len(set(partial))!=10 or [Path(p).name[:2] for p in partial]!=[f'{i:02}' for i in range(1,11)]:
+                    raise ValueError('Unexpected DG01..10 projection in '+workflow)
+                driver=(root/books[book]['entrypoint']).read_text(encoding='utf-8-sig')
+                pieces=re.split(r'(?m)^\\begin\{document\}',driver,maxsplit=1)
+                if len(pieces)!=2:
+                    raise ValueError('Missing DG preamble boundary')
+                projections.append((partial,pieces[0]))
+            x=literal_tex_inputs(root,book,books,masked_source,partial_chapters=partial)
             old=merged.get(book,{'paths':[],'uncertainty':[],'aux_producers':[]})
             merged[book]={k:sorted(set(old.get(k,[]))|set(x[k])) for k in x}
             if root==candidate_root:
                 merged[book]['candidate_aux_producers']=x['aux_producers']
+    if projections:
+        if len(projections)!=2:
+            raise ValueError('Missing pinned DG projection')
+        merged['differential_geometry_and_topology']['partial_inputs_identical']=projections[0][0]==projections[1][0]
+        merged['differential_geometry_and_topology']['partial_preamble_identical']=projections[0][1]==projections[1][1]
     return merged
 
 def git(root,*args):
