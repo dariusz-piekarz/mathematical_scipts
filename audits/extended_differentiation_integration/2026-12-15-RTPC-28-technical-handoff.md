@@ -1,0 +1,31 @@
+# RTPC-28 — rozliczenie merytoryczne E3/DG-01 i przekazanie techniczne (15.12.2026)
+
+Podstawa odczytów: 1b0df1eb81cda050603b72e50f15fbb4e971bc47, blob b3118b954d674197140c7889836bdbc89700bc57. Aktualna poprawka wyłącznie techniczna bcce7ab204cdafe28892dc04f3d1541f8e164b55 (rodzic 375448c00defe30881c2eb680863b846e836cf32), nowy blob 3d30a3f4e98962fb85c78245c078327b4952cc22. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DG-01 9dd68d40cbea4105bd1e4686c3b3a039d30d6d82, standardy szczegółowości, przykładów, terminologii i CI odczytane. Formalne E3 i DG-01 wymagają aktualnego CI i oględzin PDF (AGENTS §6).
+
+## Świadectwa merytoryczne
+
+19 raportów naprawczych, 17 raportów pierwszego czystego odczytu (stabilizacja2), 17 raportów drugiego czystego odczytu (stabilizacja3), trzy raporty sceptyczne. Rozliczenie według jednostek opisanych w tych raportach, nie na podstawie samego istnienia plików. R3 i S3 36/36 jednostek osobno, 31 jednostek teoretycznych 2+1, 27/27 dowodów, 5/5 formalnych przykładów 1+1. Pierwszej rundy z korektami nie liczono do dwóch czystych odczytów. Wykorzystano istniejące dowody, bez ponawiania matematyki i rachunków.
+
+- [Domknięcie R3/S3](2026-12-15-RTPC-28-section5-part4.md).
+- [Pierwsza czysta stabilizacja](2026-12-15-RTPC-28-stabilization2-section5-part4.md), [druga](2026-12-15-RTPC-28-stabilization3-section5-part4.md).
+- [Sceptyczny odbiór sekcji 1–2](2026-12-15-RTPC-28-skeptical-sections1-2.md), [3–4](2026-12-15-RTPC-28-skeptical-sections3-4.md), [5](2026-12-15-RTPC-28-skeptical-section5.md).
+
+E3: ex:rnp-counterexample15b (C i miara wektorowa), ex:lipschitz-no-derivative15b (C i ilorazy różnicowe), rtpc:ex:L1-no-RNP (krzywa i miara wektorowa w L¹), rtpc:ex:BV-gradient-polar (rozkład polarny i zastosowania), ex:weak-primitive-no-common-null15b (e_t, trzy całki słabe). Uwzględniono także przywołany w rem:lcs-pettis15b kontrprzykład c_0 z RTPC-25, rozliczony w dwóch czystych odczytach i sceptycznym odbiorze sekcji 5; nie liczono go jako nowego formalnego przykładu. Pozostałe obliczenia i konstrukcje w dowodach/uwagach objęte udokumentowanym odbiorem DG-01. Merytoryczne pokrycie E3 i DG-01 domknięte, formalny status pozostaje otwarty.
+
+## Kontrola zakresowa i naprawa techniczna
+
+Statycznie: 43 etykiety, brak duplikatów lokalnych, 103 wystąpienia odsyłaczy, 55 różnych celów (22 lokalne i 33 zewnętrzne, w tym 7 kwalifikowanych GMT), poprawne parowanie środowisk i klamer. 29/29 zgodnych wejść katalogu i dokumentu książki w tej samej kolejności, RTPC-28 na pozycji 28, dokument książki 0acf646a9051826925d54eade9d6fead35e1a3ac. 12/12 bezpośrednio kontrolowanych właścicieli niezmienionych na kandydacie: RTPC-03 8e17a40b15e2d5a461a8f089388c51553dfbc8e2, RTPC-17 cf2ca95e6d4e7575c1790cf2e3ad6514a60ad5b1, RTPC-21 0c7bc3f997284e84aafd2e0b6f2cfaecdb3454c3, RTPC-22 0fd7a8e40ecd2149f495e405b1580a33b9b29aff, RTPC-23 39db9c77e4311609e37f6a24a9940400621965af, RTPC-24 46d373f8d6d110f224173456cf8a666173ca177d, RTPC-25 88cbd3ebd86ad248036ba46e53c5c93a6ec53868, RTPC-26 e1ffa1d80de8b2ad35a55ed10821a7b672377bc7, RTPC-27 9e3e3c4ddb940d4f6d9f3fd16984dd8030a05e77, GMT-02 3cc5e673bc5ea8f56ccdfecd205765d024695342, GMT-05 bf445bdd77cf1d3951cd06b8b33250650338dfb0, GMT-06 6f599e2d588b8eb4f5ae35d629d424528a034d63.
+
+Historyczny indeks 49518833650 (job 152452589718) PASS na d542ad588f2890c8f7b24255ec7806ca317ec489: 791 dokumentów, 19571 etykiet, unresolved_occurrences=0, ambiguous_colliding_reference_occurrences=0, same_script_collision_names=0, documented_pending_occurrences=0; import DG niepełny, nie jest to odbiór aplikacji. Starszy udany PDF RTPC-27 (49406115582 na eda081524b3c2e5f2345677a2951de081ccf5ef7) ma niezgodny blob RTPC-28 0bb519cb42b795e0092fa095b99553f646bcef2e, więc nie przeniesiono jego wyniku.
+
+Odczyt wcześniejszych nieudanych przebiegów AM1 49518833615 i AM2 49518833621 ujawnił fatalny błąd składni w RTPC-28:1705, Extra }, or forgotten $, wskutek nieosłoniętego nawiasu ] w opcjonalnym tytule przykładu L¹. Osłonięto cały tytuł dodatkową parą klamer. Porównanie całego starego i nowego pliku po odwróceniu wyłącznie tej zamiany dało identyczność znakową, zatem zachowano dowody, przykład, etykiety, odsyłacze i stabilizację. Przebiegi wskazywały ponadto Overfull w pierwszym przebiegu RTPC-18:395–402; nie zmieniano tego rozdziału przed końcowym potwierdzeniem rzeczywistej usterki.
+
+Historyczny test AF15B 49518833691/job 152452590837: 39/41, dwa błędy dosłownych asercji po naprawach źródła, dotyczące rozszerzenia miary i oszacowania normowego ilorazu. W tym samym atomowym commicie zaktualizowano asercje do aktualnej treści: reprezentacja przez m(B), oba człony oszacowania całki skalarnej i reszty R_tau(s), oraz zabezpieczenie tytułu. Nie usunięto żadnej z dwóch kontroli merytorycznych. Nowy blob testu a852e944945ae07f0ef32fc03e12400312bd6961. Potwierdzenie wykonawcze 49553537118/job 152573915509 success. 
+
+## Aktualny stan wykonawczy
+
+Automatyczne przebiegi na bcce7ab204cdafe28892dc04f3d1541f8e164b55, bez ręcznego uruchamiania dodatkowej kompilacji: 49553537118 AF15B success; 49553537116 regresje migracji teorii całki success. 49553537146 RTPC/FSG: scope success, validation in_progress, walidacja checkoutu, regresje AF, notacja całek RTPC i regresje TM success, Compile RTPC, Refresh RTPC i końcowy Check final seven PDFs pending. Produkcyjny indeks 49553537131 in_progress; nie uznano go za PASS przed wynikiem. Workflow jest wspólny dla siedmiu PDF, automatycznie wyzwolony zmianą testu; nie istnieje potwierdzony izolowany workflow RTPC-28. Nie uruchomiono drugiego przebiegu ani nie zmieniono routingu poza przydziałem.
+
+Stan: **merytorycznie zakończony — oczekuje na centralny odbiór produkcyjny**. E3/DG-01 formalnie otwarte; E0, DG-01 in_progress, CI/PDF unknown w rejestrach kanonicznych (odczytane przed poprawką), bez fikcyjnego awansu. Konkretny bloker centralny: potwierdzenie końcowego CI/PDF 49553537146 i indeksu 49553537131 na zgodnych wejściach, odbiór stron RTPC-28 i uzgodnienie czterech wpisów. Nie powtarzać matematyki, stabilizacji, odrębnych audytów E3/DG-01 ani zaliczonych kontroli.
+
+**RTPC-28 — Następnie:** odebrać istniejące przebiegi, rozliczyć ewentualne rzeczywiste defekty techniczne, obejrzeć aktualny PDF rozdziału i formalizować E3/DG-01 na zgodnych dowodach. Bez dodatkowych kompilacji na niezmienionych wejściach.
