@@ -2903,3 +2903,9 @@ Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-01.md`, commit
 Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-02.md`, commit d15669bb5be8609820c10ada3746c60843f02623. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 7/7 jednostek, 6/6 dowodów, bez poprawek. Kontrakty AZ1-07/10 sprawdzone, bloby 2/2 zgodne z ITER6 db327a5acb109f923085b049bc2bcc12bb598b18, 3/3 kwalifikowanych celów sekcji odczytane. Pierwsza stabilizacja narastająco 12/25 jednostek, 10/22 dowodów, 3/5 sekcji. Statyka całego źródła 26/26 etykiet, 32/32 lokalnych odsyłaczy, zgodny stos środowisk. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
 
 **AZ1-35 — Następnie:** pierwsza stabilizacja sekcji 4, partia 1 — regularyzacja danych, rozkład transformaty Cauchy'ego, jądro zastępcze i dopasowanie współczynników (cztery jednostki, cztery dowody). Potem sumowanie, Mergelyan i kryterium równości algebr. Bez ponawiania sekcji 1–3.
+
+### 15.12.2026 — AZ1-35, pierwsza stabilizacja sekcji 4, partia 1
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-03.md`, commit ad470c542575a41f5e2c56a87ef06d3791e12e03. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 4/4 jednostek, 4/4 dowodów: regularyzacja, rozkład transformaty, jądro zastępcze, dopasowanie współczynników. Zależności 8/8 zgodne z ITER6 4707b8bb90f4b446c5d825f1181b21aa262812bf, 12 celów zewnętrznych sprawdzonych. Pierwsza stabilizacja narastająco 16/25 jednostek, 14/22 dowodów; sekcja 4: 4/7. Statyka całego źródła 26/26 etykiet, 32/32 lokalnych odsyłaczy, zgodny stos środowisk. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
+
+**AZ1-35 — Następnie:** pierwsza stabilizacja sekcji 4, partia 2 — sumowanie po siatce, twierdzenie Mergelyana i kryterium równości algebr (trzy jednostki, trzy dowody). Bez ponawiania partii 1.
