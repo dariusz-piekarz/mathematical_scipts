@@ -1,0 +1,56 @@
+name: Atlas scoped native execution pilot (no full application or PDF)
+on:
+  push:
+    branches:
+      - ci-atlas-scoped-pilot-2026-12-15
+    paths:
+      - 'application/tests/test_at_dg_pairwise_11_17.py'
+permissions:
+  contents: read
+jobs:
+  request-identity:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.scope.outputs.mode }}
+      modules: ${{ steps.scope.outputs.modules }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - id: scope
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: |
+          python tools/ci_atlas_scope.py route --event push --before "$CI_BEFORE" --head "$GITHUB_SHA" --output "$GITHUB_OUTPUT"
+          grep -Fx 'mode=scoped' "$GITHUB_OUTPUT"
+          grep -Fx 'modules=["tests.test_at_dg_pairwise_11_17"]' "$GITHUB_OUTPUT"
+  scoped-source-regressions:
+    needs: request-identity
+    if: needs.request-identity.outputs.mode == 'scoped'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Execute the actual scoped source-regression runner
+        shell: bash
+        env:
+          MODULES: ${{ needs.request-identity.outputs.modules }}
+          PYTHONIOENCODING: utf-8
+        run: python tools/ci_atlas_scope.py run --head "$GITHUB_SHA" --modules "$MODULES" --output atlas-scoped.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atlas-scoped-source-regressions-${{ matrix.os }}
+          path: atlas-scoped.json
+          if-no-files-found: error
