@@ -2945,3 +2945,9 @@ Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-08.md`, commit
 Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-09.md`, commit eb6a7f0086adce4e4b6cc163340e6892bac58295. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 3/3 jednostek, 3/3 dowodów; sekcja 4 domknięta w drugiej rundzie 7/7. Pierwsza stabilizacja 25/25, druga narastająco 19/25 jednostek, 17/22 dowodów, 4/5 sekcji. Przyrost ITER6 df0e86f34f1e504ad0dfd72ee629de09b96464af -> 01aa32c3cf0cfbbd5c0a9a1644b8e2ae1e02feee dotyczy tylko raportu RTPC; zależności i statyka zachowane. Bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych.
 
 **AZ1-35 — Następnie:** druga stabilizacja sekcji 5 — łuki Jordana, klasyczny Walsh, lemat interpolacyjny, aproksymacja wielomianowa z interpolacją i Walsh wymierny (sześć jednostek, pięć dowodów). Bez ponawiania sekcji 1–4 drugiej rundy.
+
+### 15.12.2026 — AZ1-35, druga stabilizacja sekcji 5 i domknięcie rundy 2
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-35-stabilization-10.md`, commit 2f1ce38a9acc5cc65ba76d2f5de57dfd818fe21b. Blob szkicu 3e0830ec2f24d8febdab74c996ed7a5ae282b076 bez zmian. R3/S3 PASS 6/6 jednostek, 5/5 dowodów. Zależności 7/7 zgodne z ITER6 d182ac8359d42f6c78bd22a4f7b326e9580c87fe; sprawdzono 7 odrębnych kwalifikowanych celów (8 wystąpień). TOP-11: rzeczywisty blob AT-11 i kontrakt potwierdzone; routing wykonawczy otwarty. Obie stabilizacje domknięte 25/25 jednostek, 22/22 dowodów, 5/5 sekcji każda, na identycznym blobie. Statyka zachowana; bez zmian źródła, aktywacji, wykonawczego resolvera, CI/PDF, E3/DG-01 i zmian produkcyjnych. Ograniczenie pełnej kwerendy archiwalnej właścicieli pozostaje.
+
+**AZ1-35 — Następnie:** sceptyczny odbiór sekcji 1–2 (pięć jednostek, cztery dowody), następnie pozostałe sekcje. Bez ponawiania stabilizacji.
