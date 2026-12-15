@@ -45,7 +45,7 @@ class PoincareHopfRelativeEulerAudit(unittest.TestCase):
         # includes both inclusion-induced maps and the orientation sign.
         compact = re.sub(r"\s+", "", self.at)
         self.assertIn(r"[\partial V]=(\iota_0)_*[\partial U]-\sum_{j=1}^N(\iota_j)_*[\partial B_j]".replace(" ", ""), compact)
-        self.assertIn(r"0=\deg(u|_{\partial U})[S^{n-1}]-\sum_{j=1}^N\deg(u|_{\partial B_j})[S^{n-1}]", compact)
+        self.assertIn(r"0=\deg(u|_{\partial U})[S^{n-1}]-\sum_{j=1}^N\deg(u|_{\partial B_j})[S^{n-1}]".replace(" ", ""), compact)
         self.assertIn(r"\operatorname{ind}_{p_j}(X)", self.at)
 
     def test_constant_vector_field_has_boundary_degree_zero(self):
