@@ -175,5 +175,45 @@ class PdfScopeTests(unittest.TestCase):
         self.assertTrue(wrapper_only(old,new,w))
         self.assertFalse(wrapper_only(old,new.replace('ubuntu-latest','ubuntu-24.04'),w))
         self.assertFalse(wrapper_only(old,new.replace('workflow: '+w,'workflow: measure-theory-global'),w))
+
+class AlgLegacyScopeTests(unittest.TestCase):
+    def test_independent_legacy_and_canonical_inputs(self):
+        from ci_alg_legacy_scope import decide, CANONICAL, LEGACY, MONOLITH, RECIPE_INPUTS
+        shared = 'shared/pl/rozdmuchanie_punktu_normalna.tex'
+        chapter = 'chapters/pl/algebraic_geometry/06-test.tex'
+        ev = {CANONICAL: {'paths': [chapter, shared], 'uncertainty': []},
+              LEGACY: {'paths': [MONOLITH, shared], 'uncertainty': []}}
+        self.assertEqual(decide({chapter}, ev, ev), {CANONICAL: True, LEGACY: False})
+        self.assertEqual(decide({MONOLITH}, ev, ev), {CANONICAL: False, LEGACY: True})
+        self.assertEqual(decide({shared}, ev, ev), {CANONICAL: True, LEGACY: True})
+        self.assertEqual(decide({'tools/tests/test_algebraic_geometry_ch06.py'}, ev, ev),
+                         {CANONICAL: False, LEGACY: False})
+        self.assertEqual(decide(set(), {}, {}, explicit=True), {CANONICAL: True, LEGACY: True})
+        for path in RECIPE_INPUTS:
+            self.assertEqual(decide({path}, ev, ev), {CANONICAL: True, LEGACY: True})
+        newer = {**ev, LEGACY: {'paths': [MONOLITH, shared, 'new.tex'], 'uncertainty': []}}
+        self.assertTrue(decide(set(), ev, newer)[LEGACY])
+        newer[LEGACY]['uncertainty'] = ['unreviewed']
+        with self.assertRaises(ValueError):
+            decide(set(), ev, newer)
+
+    def test_actual_legacy_closure_and_workflow_guards(self):
+        from ci_alg_legacy_scope import closures, CANONICAL, LEGACY, MONOLITH
+        import sys
+        root = Path(__file__).resolve().parents[1]
+        sys.path.insert(0, str(root / 'application'))
+        from backend.latex_parser import masked_source
+        ev = closures(root, masked_source)
+        self.assertIn(MONOLITH, ev[LEGACY]['paths'])
+        self.assertNotIn(MONOLITH, ev[CANONICAL]['paths'])
+        self.assertEqual(ev[LEGACY]['uncertainty'], [])
+        self.assertEqual(ev[CANONICAL]['uncertainty'], [])
+        for name in ('rozdmuchanie_punktu_normalna', 'rozdmuchanie_punktu_kohomologia', 'slabe_twierdzenie_lefschetza'):
+            self.assertIn('shared/pl/' + name + '.tex', ev[LEGACY]['paths'])
+        wf = (root / '.github/workflows/algebraic-geometry-global-audit.yml').read_text(encoding='utf-8')
+        self.assertIn("run: python3 -m unittest discover -s tools/tests -p 'test_algebraic_geometry_*.py' -v", wf)
+        self.assertIn("if: steps.pdf_scope.outputs.canonical == 'true'", wf)
+        self.assertIn("if: steps.pdf_scope.outputs.legacy == 'true'", wf)
+
 if __name__=='__main__':
     unittest.main()

@@ -311,6 +311,8 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
         elif p in {'tools/ci_listing_preview.py', '.github/workflows/global-code-listings.yml',
                    'tools/tests/fixtures/code_listings_preview.tex'}:
             reasons[p]='independent_listing_preview_input'
+        elif p in {'tools/ci_alg_legacy_scope.py', '.github/workflows/algebraic-geometry-global-audit.yml'}:
+            reasons[p]='independent_alg_legacy_pdf_contract'
         elif p in PDF_CONTRACT_ONLY:
             reasons[p]='independent_pdf_contract_input'
         elif p in REFERENCE_GATE_ONLY:
