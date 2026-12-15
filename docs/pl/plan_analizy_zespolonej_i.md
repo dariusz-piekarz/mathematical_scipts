@@ -3033,3 +3033,10 @@ Raport `audits/complex_analysis_i/2026-12-15-AZ1-global-consistency-37.md`. PR #
 Przydział właściciela AZ I: `drafts/pl/complex_analysis_i/38-funkcje-calkowite.tex`, lokalny plan i raporty na `az1-38-material-review-2026-12-15`. Baza 0256964bf466e8b37a37d0587e60423d4d2783da. Raport `audits/complex_analysis_i/2026-12-15-AZ1-38-material-review-01.md`. Rozliczono 9 aktywnych źródeł, 11/11 plików archive/pl w celowanej kwerendzie; pełna historia otwarta. Cztery sekcje, pierwsza częściowo: Poisson–Jensen, Jensen i zero w środku (3 jednostki, 3 dowody), bez zer brzegowych. Bez aktywacji i zmian ITER6.
 
 **AZ1-38 — Następnie:** dokończenie sekcji 1 (zera na okręgu i funkcja zliczająca), następnie sekcja 2 — rząd i typ. Bez ponawiania AZ1-01–37.
+
+### 15.12.2026 — AZ1-38, szkic sekcji 1–2
+
+Właściciel AZ I kontynuuje ten sam przydział na gałęzi `az1-38-material-review-2026-12-15`, plik `drafts/pl/complex_analysis_i/38-funkcje-calkowite.tex`. Po pierwszej partii 3ae5a130c5f02194e2d54f9b308859a3a09f4740 zmiana bloba 3041441d37210034efc960aff8c0e4aaa34739f5 → 7f8ee7de220f6a7630228690539c42f00700e7c3. Sekcja 1 obejmuje także bezwzględną zbieżność całek niewłaściwych, oba wzory dla zer brzegowych oraz n_f i N_f (bez zera w środku, prawy koniec włączony). Sekcja 2 obejmuje maksimum modułu, ograniczenie liczby zer, rząd, typ, progi oszacowań i dwa przykłady. Zależności AZ1-09/10/19/20 zgodne z raportem rozpoznania, dodatkowo AZ1-10, az1:cor:maximum-modulus-boundary i az1:thm:liouville.
+Kontrola szkicu daje 16 różnych etykiet z etykietą rozdziału, 9 dowodów, 9 odsyłaczy atlasref sprawdzonych w źródłach. Dwa przebiegi pdfLaTeX w trybie draftmode w izolowanej otoczce z zastępczym atlasref, bez nierozwiązanych lokalnych odsyłaczy. Nie jest to produkcyjny CI/PDF ani resolver. R3 i S3 otwarte dla wszystkich jednostek, podobnie stabilizacje i formalny odbiór. Bez aktywacji i zmian rejestrów.
+
+**AZ1-38 — Następnie:** sekcja 3, wykładnik zbieżności niezerowych zer z krotnościami, jego wyrażenie przez n_f i ograniczenie przez rząd. Następnie oszacowania iloczynu kanonicznego. Bez ponawiania AZ1-01–37.
