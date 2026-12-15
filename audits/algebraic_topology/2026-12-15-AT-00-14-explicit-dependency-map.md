@@ -10,7 +10,7 @@ Wszystkie 15 aktualnych blobów źródłowych zgodne z reviewed_blob CI i PDF (s
 
 Zliczono różne argumenty ref, eqref, autoref, atlasref w każdym rozdziale osobno (prosty odczyt literalnych poleceń, nie parser TeX): AT-00–14 kolejno 0, 4, 14, 39, 31, 44, 52, 25, 31, 78, 31, 65, 31, 33, 24. Suma 502 par rozdział–argument. Wszystkie argumenty bez prefiksu mają etykietę w AT-00–14 z jednym wyjątkiem, rozliczonym w AT-30: thm:xviii-ml, blob 276b912e0a1b2f2693592d518af9a097fb3b5dc3. Nie jest to brakująca etykieta.
 
-Sprawdzono literalną obecność każdej z 61 różnych kwalifikowanych etykiet (37 rozdziałów docelowych). Wynik 61/61, brak nieodnalezionych etykiet. Poniżej skróty blobów i liczby różnych etykiet w danym celu:
+Sprawdzono literalną obecność każdej z 62 różnych kwalifikowanych etykiet (37 rozdziałów docelowych). Wynik 62/62, brak nieodnalezionych etykiet. Poniżej skróty blobów i liczby różnych etykiet w danym celu:
 
 | Cel | Blob (prefiks) | Etykiety |
 |---|---|---:|
