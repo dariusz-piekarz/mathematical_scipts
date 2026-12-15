@@ -3054,3 +3054,9 @@ Właściciel AZ I kontynuuje na `az1-38-material-review-2026-12-15`, `drafts/pl/
 Cztery sekcje, 25 jednostek, 17 dowodów, 26 różnych etykiet z rozdziałem, 16 odsyłaczy atlasref z potwierdzonymi celami. Dwa lokalne przebiegi pdfLaTeX w trybie draftmode z zastępczym atlasref bez brakujących lokalnych odsyłaczy i przepełnień. R3 i S3 otwarte dla wszystkich jednostek. Bez aktywacji, stabilizacji, formalnych odbiorów, produkcyjnego CI/PDF i resolvera.
 
 **AZ1-38 — Następnie:** audyt naprawczy sekcji 1, partia 1 — wprowadzenie, wzór Poissona–Jensena bez zer brzegowych oraz oba wnioski Jensena. Oddzielne R3 i S3, kontrola oznaczeń w zakresie użycia, hipotez i zależności. Bez ponawiania AZ1-01–37.
+
+### 15.12.2026 — AZ1-38, audyt naprawczy sekcji 1–2
+
+Przydział właściciela AZ I kontynuowany na `az1-38-material-review-2026-12-15`, `drafts/pl/complex_analysis_i/38-funkcje-calkowite.tex`. Punkt wznowienia 025846b4f10b0326267fca8bfc64e1e8764ace58; blob 81bd06194935deffe3beb6b10a846880b271ebfe → 01c9b0437fe9541e7bb01d9e100eeb407578c266. Raport `audits/complex_analysis_i/2026-12-15-AZ1-38-repair-01.md`. Na wznowieniu szkic czterech sekcji już istniał. Audyt naprawczy 15/15 jednostek (w tym 2 przykłady), 9/9 dowodów, 2/4 sekcji; oddzielne R3/S3, doprecyzowano typy, zakresy i konwencje całek; brak zmian wyników. Statyka zachowała 26 etykiet, 16 atlasref, 39 lokalnych ref bez braków, 17 dowodów. AZ1-09/10/19/20 zgodne z ITER6 fd67dd7863b0116d3d07f9f0b93264095e82b933. Sekcje 3–4 niezmienione, 10 jednostek i 8 dowodów otwarte. Brak czystych stabilizacji, formalnego E3/DG-01, technicznego odbioru i aktywacji; bez ponawiania AZ1-01–37.
+
+**AZ1-38 — Następnie:** audyt naprawczy sekcji 3 (7 jednostek, 5 dowodów) — wykładnik zbieżności i wzrost iloczynu kanonicznego; następnie sekcja 4. Bez ponawiania sekcji 1–2 audytu naprawczego.
