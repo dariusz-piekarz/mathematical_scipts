@@ -1,0 +1,142 @@
+name: RTPC-18 - isolated PDF reception
+on:
+  push:
+    branches:
+      - ci/rtpc-18-isolated-reception-2026-12-15
+    paths:
+      - .github/workflows/rtpc-18-isolated-reception.yml
+permissions:
+  contents: read
+jobs:
+  reception:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify pinned production input
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 45a3d265551fcae6d1843aa4e3de07ec82d55ec9
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/rtpc-18-isolated-reception.yml'
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/18-pochodne-wyzszych-rzedow-i-lokalne-twierdzenia-analizy-nieliniowej.tex)" = 37b9ebbc44dd238251197da39f16e716646c870a
+          mkdir -p audit_output/rtpc18
+          git rev-parse HEAD HEAD^ > audit_output/rtpc18/commits.txt
+          git ls-tree -r HEAD^ > audit_output/rtpc18/production-tree.txt
+          printf 'run=%s\nattempt=%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > audit_output/rtpc18/run.txt
+      - name: Bootstrap actual AUX producers
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            functional_analysis.tex
+            measure_theory.tex
+            mathematical_analysis_i.tex
+          working_directory: books/pl
+          args: -pdf -recorder -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile RTPC for the reciprocal AUX cycle
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: extended_differentiation_integration.tex
+          working_directory: books/pl
+          args: -g -pdf -recorder -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Preserve first RTPC auxiliary state
+        run: |
+          cp books/pl/extended_differentiation_integration.aux audit_output/rtpc18/rtpc-before-refresh.aux
+          cp books/pl/extended_differentiation_integration.fls audit_output/rtpc18/rtpc-before-refresh.fls
+      - name: Refresh the two reciprocal AUX producers
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            mathematical_analysis_i.tex
+            functional_analysis.tex
+          working_directory: books/pl
+          args: -g -pdf -recorder -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Refresh RTPC with the final AUX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: extended_differentiation_integration.tex
+          working_directory: books/pl
+          args: -g -pdf -recorder -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Check final RTPC and AUX producers
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd books/pl
+          for book in mathematical_analysis_i functional_analysis measure_theory extended_differentiation_integration; do
+            for ext in pdf log aux fls; do test -s "$book.$ext"; done
+            if grep -E 'Undefined control sequence|There were undefined references|There were multiply-defined labels|LaTeX Warning: (Reference|Citation).*undefined|Overfull \\hbox|Missing character|destination with the same identifier|Missing (AF|RTPC) reference|Label\(s\) may have changed|Rerun to get cross-references right|Rerun to get outlines right' "$book.log"; then
+              echo "::error::Final log failed for $book"
+              exit 1
+            fi
+          done
+          # AM1/FA consumed the first RTPC AUX. Its exported labels must
+          # agree with the final version, otherwise the cycle is not closed.
+          grep -E '^\\newlabel' ../../audit_output/rtpc18/rtpc-before-refresh.aux > ../../audit_output/rtpc18/labels-before.txt
+          grep -E '^\\newlabel' extended_differentiation_integration.aux > ../../audit_output/rtpc18/labels-final.txt
+          cmp ../../audit_output/rtpc18/labels-before.txt ../../audit_output/rtpc18/labels-final.txt
+          sha256sum extended_differentiation_integration.{pdf,log,aux,fls} mathematical_analysis_i.{aux,log,fls} functional_analysis.{aux,log,fls} measure_theory.{aux,log,fls} > ../../audit_output/rtpc18/SHA256SUMS
+      - name: Publish actual RTPC reception evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtpc-18-isolated-pdf-evidence
+          path: |
+            books/pl/extended_differentiation_integration.pdf
+            books/pl/extended_differentiation_integration.log
+            books/pl/extended_differentiation_integration.aux
+            books/pl/extended_differentiation_integration.fls
+            books/pl/mathematical_analysis_i.aux
+            books/pl/mathematical_analysis_i.log
+            books/pl/mathematical_analysis_i.fls
+            books/pl/functional_analysis.aux
+            books/pl/functional_analysis.log
+            books/pl/functional_analysis.fls
+            books/pl/measure_theory.aux
+            books/pl/measure_theory.log
+            books/pl/measure_theory.fls
+            audit_output/rtpc18/
+          if-no-files-found: error
+
+  resolver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 45a3d265551fcae6d1843aa4e3de07ec82d55ec9
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Scope and production resolver on exact candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=fd67dd7863b0116d3d07f9f0b93264095e82b933
+          test "$(git rev-parse HEAD)" = "45a3d265551fcae6d1843aa4e3de07ec82d55ec9"
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/18-pochodne-wyzszych-rzedow-i-lokalne-twierdzenia-analizy-nieliniowej.tex)" = 37b9ebbc44dd238251197da39f16e716646c870a
+          git worktree add --detach "$RUNNER_TEMP/scope-base" "$BASE"
+          python tools/check_math_standards.py --self-test
+          python tools/test_scoped_merge_evidence.py -v
+          python tools/tests/test_rtpc_integral_notation.py
+          python tools/ci_scope_router.py --base-root "$RUNNER_TEMP/scope-base" --candidate-root . --base-sha "$BASE" --candidate-sha "45a3d265551fcae6d1843aa4e3de07ec82d55ec9" --route-only --report scope-route.json
+          cat scope-route.json
+          for part in base candidate; do
+            root=.
+            if [ "$part" = base ]; then root="$RUNNER_TEMP/scope-base"; fi
+            rc=0
+            python "$root/application/backend/latex_parser.py" index --source "$root/chapters/pl" --recursive --db "$RUNNER_TEMP/$part.db" --aliases "$root/application/config/ALIASY_PO_SCALENIACH.json" --report "$part-index.json" > "$part-index.log" || rc=$?
+            test "$rc" = 0 -o "$rc" = 2
+            test -s "$part-index.json"
+          done
+          python tools/ci_scope_router.py --base-root "$RUNNER_TEMP/scope-base" --candidate-root . --base-sha "$BASE" --candidate-sha "45a3d265551fcae6d1843aa4e3de07ec82d55ec9" --base-db "$RUNNER_TEMP/base.db" --candidate-db "$RUNNER_TEMP/candidate.db" --report scoped-pr.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtpc-18-isolated-resolver-evidence
+          path: |
+            scope-route.json
+            scoped-pr.json
+            *-index.json
+            *-index.log
