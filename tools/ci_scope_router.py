@@ -27,7 +27,8 @@ REFERENCE_GATE_ONLY = {'tools/check_math_standards.py','tools/scoped_merge_gate.
                        'tools/ci_input_fingerprint.py','tools/ci_scope_router.py',
                        'tools/test_scoped_merge_evidence.py','catalog/reference_migration_approvals.json',
                        '.github/workflows/math-standards.yml',
-                       '.github/workflows/scoped-merge-evidence-pilot.yml'}
+                       '.github/workflows/scoped-merge-evidence-pilot.yml',
+                       '.github/workflows/ci-scope-contract.yml'}
 RTPC_WORKFLOW = '.github/workflows/rtpc-fsg-validation.yml'
 # Exact executable inputs of the integrated RTPC validation job. Do not infer
 # ownership from a test's name alone; keep this list tied to that job.
@@ -103,20 +104,21 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False):
     selected=set()
     full=False
     rtpc_full=False
+    compile_full=False
     unresolved=set()
     reasons={}
     for p in changed:
         if p=='catalog/books.json':
             if {k:v for k,v in bdata.items() if k!='books'} != {k:v for k,v in cdata.items() if k!='books'}:
-                full=rtpc_full=True
+                full=rtpc_full=compile_full=True
             # Non-Polish entries and ordering can affect the shared catalogue.
             if [x for x in bdata['books'] if x.get('language')!='pl'] != [x for x in cdata['books'] if x.get('language')!='pl']:
-                full=rtpc_full=True
+                full=rtpc_full=compile_full=True
             selected |= {k for k in bbooks.keys()|cbooks.keys() if bbooks.get(k)!=cbooks.get(k)}
             # Reordering existing book entries is a shared catalogue change.
             common=bbooks.keys()&cbooks.keys()
             if [k for k in bbooks if k in common] != [k for k in cbooks if k in common]:
-                full=rtpc_full=True
+                full=rtpc_full=compile_full=True
         elif p in paths:
             selected |= paths[p]
         elif p.startswith('drafts/pl/') and len(p.split('/'))>3 and p.split('/')[2] in all_books:
@@ -133,7 +135,7 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False):
             rtpc_full=True
             reasons[p]='rtpc_executable_input'
         elif p.startswith(SHARED_TEX_ROOTS):
-            full=rtpc_full=True
+            full=rtpc_full=compile_full=True
             reasons[p]='declared_shared_tex_root'
         elif p in EVIDENCE_ONLY or p.startswith(('audits/','docs/','application/docs/')) or p in {'README.md','CHANGELOG.md','manual.md'}:
             continue
@@ -142,7 +144,7 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False):
             # book depends on this path. Never silently accept or auto-expand.
             unresolved.add(p)
             reasons[p]='unresolved_ownership_or_impact'
-    compile_books=all_books if rtpc_full and full else selected
+    compile_books=all_books if compile_full else set(selected)
     rtpc_required=rtpc_full or bool(selected&RTPC_BOOKS)
     if full:
         selected |= all_books

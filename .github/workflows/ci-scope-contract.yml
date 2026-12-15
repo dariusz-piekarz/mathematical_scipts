@@ -1,0 +1,29 @@
+name: CI scope contract (no PDF)
+on:
+  push:
+    branches:
+      - ci-global-scope-contract-2026-12-15
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'tools/ci_scope_router.py'
+      - 'tools/test_scoped_merge_evidence.py'
+      - '.github/workflows/ci-scope-contract.yml'
+  pull_request:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - 'tools/ci_scope_router.py'
+      - 'tools/test_scoped_merge_evidence.py'
+      - '.github/workflows/ci-scope-contract.yml'
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python tools/test_scoped_merge_evidence.py -v
+      - run: python tools/check_math_standards.py --self-test

@@ -371,6 +371,13 @@ class IndependentCompileScopeTests(unittest.TestCase):
         self.assertTrue(r['full'])
         self.assertEqual(r['compile_books'],[])
         self.assertFalse(r['rtpc_required'])
+    def test_reference_full_does_not_expand_known_compile_scope(self):
+        c=self.cat()
+        r=route(c,c,{'tools/ci_scope_router.py','tools/test_am2_ci_cache.py'})
+        self.assertTrue(r['scope_resolved'])
+        self.assertTrue(r['full'])
+        self.assertEqual(r['compile_books'],['functional_analysis'])
+        self.assertTrue(r['rtpc_required'])
     def test_shared_compile_input_still_runs(self):
         c=self.cat()
         r=route(c,c,{'tools/ci_scope_router.py','shared/pl/macros.tex'})
