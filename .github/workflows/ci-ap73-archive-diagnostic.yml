@@ -1,0 +1,42 @@
+name: AP73 archive consumer diagnostic (no TeX)
+on:
+  push:
+    branches: [ci-ap73-archive-consumers-diagnostic-2026-12-15]
+    paths: ['.github/workflows/ci-ap73-archive-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compare exact approved blobs and actual consumers on pinned trees
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin e95ecf20009b9f5f200dee03ef678507d6a82d36 4ed6a43e7f2efe297d767a3fe03b1653af1784a9
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import PurePosixPath
+          b='e95ecf20009b9f5f200dee03ef678507d6a82d36'
+          c='4ed6a43e7f2efe297d767a3fe03b1653af1784a9'
+          def git(*args):
+              return subprocess.check_output(['git',*args],text=True)
+          rows=json.loads(git('show',b+':catalog/ci_noncompile_inputs.json'))['entries']
+          output=[]
+          for row in rows:
+              p=row['path']
+              consumers=set()
+              entries={}
+              for ref in (b,c):
+                  entries[ref]=git('ls-tree',ref,'--',p).strip()
+                  cmd=['git','grep','-I','-l','-F','-e',str(PurePosixPath(p).parent),'-e',p,ref,'--','books','chapters','latex','shared','application','tools','.github','catalog']
+                  result=subprocess.run(cmd,capture_output=True,text=True)
+                  assert result.returncode in (0,1),result.stderr
+                  consumers.update(s.split(':',1)[1] for s in result.stdout.splitlines())
+              consumers-={'catalog/ci_noncompile_inputs.json','tools/audit_ci_scope_inventory.py'}
+              output.append(dict(path=p,entries=entries,expected_blob=row['blob'],consumers=sorted(consumers),unexpected=sorted(consumers-set(row['allowed_consumers']))))
+          print(json.dumps(output,indent=2,ensure_ascii=False))
+          PY
