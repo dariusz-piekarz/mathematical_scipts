@@ -2596,3 +2596,249 @@ Kandydat 6f615c7b21a69cb2f2405e4235353e1977c42bff, baza 6bd7520e19e2de26df269807
 Formalny E3 (pusty zakres samodzielnych przykładów) i DG-01 oraz R/CI/PDF PASS na powyższym blobie. Integracja PR #63 pozostaje uwarunkowana aktualnymi wymaganymi bramkami GitHub. Nie nadawano statusów innym rozdziałom. Zapis wyłącznie dowodów, bez zmian wejść kompilacji/resolvera.
 
 Raport audits/complex_analysis_i/2026-12-14-AZ1-33-final-scope.md. Następnie: odbiór aktualnych wymaganych bramek i scalenie PR #63; bez ponawiania matematyki, kompilacji i wizualnego PDF przy zgodnych wejściach.
+
+### 14.12.2026 — AZ1-34, przegląd materiałowy i przydział
+
+PR #63 scalony w 1dad1fbb4b93474f6c502f55ef972f5dafcd6e09; końcowe bramki 6/6 PASS dla 14df0fd2495ca7f6b6e1b44ae13bf361e31c3121, AZ1-33 formalnie E3/DG-01. Przydział AZ1-33 zamknięty. Przydział: czat AZ I, gałąź az1-34-draft-2026-12-14, wyłącznie drafts/pl/complex_analysis_i/34-pochodna-schwarza.tex i plan lokalny; baza 1dad1fbb4b93474f6c502f55ef972f5dafcd6e09. Porównanie ITER6 wykazało cztery dodatkowe raporty RTPC, bez zmian wejść AZ I. Nie scalać szkicu przed odbiorem. Brak gałęzi AZ1-34 przed przydziałem; brak aktywnego rozdziału w katalogu. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DK-01 8efe8e6c92bec3ce23a40b6ed805ed5e6589402e.
+
+Zakres zatwierdzony: definicja pochodnej Schwarza i reguła składania, niezmienniczość względem postkompozycji Möbiusa i charakterystyka zerowej pochodnej, związek z równaniem liniowym drugiego rzędu, twierdzenie Krausa i kryterium Nehariego. AZ1-04 (059e3ade09bfe6f1c89a98e166491d271a61fd65), AZ1-26 (39f3eac7553a2c262bbd8e58e89503203e320c42), AZ1-31 (7e18f1072411a0dc6f388256608df14bf45da2a6), AZ1-33 (6ae05d109a1cc8a1c19b9f329b676438d25e307e) pozostają właścicielami odpowiednio przekształceń Möbiusa, automorfizmów dysku, twierdzenia o polu i transformacji Koebego, holomorficznych równań liniowych. Wstępny odczyt etykiet nie ujawnił w nich twierdzeń Krausa/Nehariego. Wyszukiwanie na gałęzi domyślnej nie zwróciło trafień; pełna kwerenda aktywnych źródeł, szkiców i archiwów na przypiętej bazie pozostaje otwarta. Bez nowych samodzielnych przykładów. DK-01 kontrolować od szkicu; formalne statusy otwarte.
+
+AZ1-34 — Następnie: szkic definicji, reguły składania i charakterystyki przekształceń Möbiusa; później związek z równaniem drugiego rzędu. Pełna kwerenda przed aktywacją.
+
+### 14.12.2026 — AZ1-34, szkic sekcji 1–3
+
+Przydział bez zmian. Sekcje 1–2: commit 58b9df7c19c11b3715fc5169b893849e5c30d212, blob 8fec18b6834a13717e160b00a4133cc556725f85. Sekcja 3: commit 247b6920ec2ed75c902bff97ac0b264fc0d958b3, blob 7ec1c3554c9d2509786d9f4f8d0af4b6f0c0cfd9. Zapisano definicję wrońskianu, dowód jego stałości i kryterium niezależności, iloraz rozwiązań (S=2q, bieguny proste), reprezentację globalną na obszarze jednospójnym i lokalną bez jednospójności, jednoznaczność z dokładnością do Möbiusa na dowolnym obszarze (lokalna odwrotność i zasada identyczności). Trzy nowe dowody. W sekcji 1 doprecyzowano odsyłacz do lokalnej odwrotności AZ1-09, nie zmieniając treści twierdzeń. Dodatkowe zależności: AZ1-07 0d5943891f4f73a96bde6b81d0f84c0c32684ed4, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-15 3069de24d94968db4b7f016c192c1badbea7f516; AZ1-33 6ae05d109a1cc8a1c19b9f329b676438d25e307e i AZ1-04 059e3ade09bfe6f1c89a98e166491d271a61fd65 zgodne. Statyka całego szkicu: 13/13 unikatowych etykiet, 7/7 lokalnych ref/eqref, 9 różnych zewnętrznych celów, stos środowisk zgodny. Brak osobnych przykładów. To szkic, nie odbiór R3/S3, 2+1 ani CI/PDF; pełna kwerenda i resolver otwarte.
+
+AZ1-34 — Następnie: sekcja 4, twierdzenie Krausa z twierdzenia o polu i automorfizmów dysku; potem sekcja 5, kryterium Nehariego z równania drugiego rzędu. Bez ponawiania historycznych dowodów AZ1-04/07/09/15/26/31/33.
+
+### 14.12.2026 — AZ1-34, szkic sekcji 4
+
+Przydział bez zmian. Commit 0d25570d4b4a61c19058dd80febee1b6eb27f387, blob efbffe097c1cfd8d6b19172660747526412100c4. Dopisano lemat o oszacowaniu w zerze (|a_3-a_2^2|≤1, S_f(0)=6(a_3-a_2^2)) i twierdzenie Krausa z optymalną stałą 6. Dwa nowe dowody: przejście do klasy zewnętrznej i twierdzenie o polu z AZ1-31, następnie normalizacja przez automorfizm dysku i regułę składania, optymalność na funkcji Koebego. Rachunek optymalności jest częścią dowodu. Bez powtarzania dowodów historycznych, bez zmian sekcji 1–3. Zgodne bloby AZ1-31 7e18f1072411a0dc6f388256608df14bf45da2a6, AZ1-04 059e3ade09bfe6f1c89a98e166491d271a61fd65, AZ1-26 39f3eac7553a2c262bbd8e58e89503203e320c42. Statyka szkicu: 16/16 unikatowych etykiet, 11/11 lokalnych ref/eqref, 16 różnych zewnętrznych celów; stos środowisk zgodny. 4/5 sekcji szkicu. Audyt R3/S3, 2+1, kwerenda archiwów, resolver i CI/PDF otwarte.
+
+AZ1-34 — Następnie: sekcja 5, kryterium Nehariego z równania drugiego rzędu i argumentu porównawczego na rzeczywistej średnicy dysku. Rozliczyć przypadek równości i optymalność stałej 2, bez powtarzania dowodów AZ1-31/33.
+
+### 14.12.2026 — AZ1-34, szkic sekcji 5 i domknięcie szkicu
+
+Przydział bez zmian. Commit e37a7b57f845265ae3028f5bb7865aafcbae4219, blob d7a04cb2a55e7206d9fe734c703643f395db8989. Dwa nowe dowody: ścisła nierówność porównawcza na zwartym podprzedziale (-1,1) dla niezerowej funkcji z zerowymi wartościami brzegowymi (transformacja przez v(x)=sqrt(1-x²)); kryterium Nehariego z nieostrą hipotezą ≤2, przez automorfizm dysku, iloraz rozwiązań i całkowanie przez części z zespolonym współczynnikiem. Optymalność: exp(iε log((1+z)/(1-z))), jawna para różnych punktów o tej samej wartości, S=2(1+ε²)/(1-z²)²; rachunek wewnątrz dowodu, nie odrębny przykład. Rozróżniono konieczny warunek Krausa i wystarczający Nehariego. Bez zmian wcześniejszych sekcji. Statyka całego szkicu: 5/5 sekcji, 12 jednostek formalnych (2 definicje, 6 twierdzeń, 2 lematy, 1 stwierdzenie, 1 wniosek), 10 dowodów, 19/19 unikatowych etykiet, 13/13 lokalnych ref/eqref, 16 różnych zewnętrznych celów; stos środowisk zgodny. 837 wierszy z końcowym pustym. Brak osobnych przykładów. R3/S3, 2+1, pełna kwerenda archiwów, resolver, CI/PDF i formalne statusy otwarte. Nie aktywowano rozdziału.
+
+AZ1-34 — Następnie: audyt naprawczy R3/S3 sekcji 1–2 (4 jednostki i 3 dowody), wraz z tekstem ciągłym, następnie sekcja 3. Bez ponawiania historycznych dowodów zależności.
+
+### 14.12.2026 — AZ1-34, audyt naprawczy sekcji 1–2
+
+Przydział bez zmian, AGENTS i DK-01 odczytane. Źródło d7a04cb2a55e7206d9fe734c703643f395db8989 → e9f6f20fa7739363a01e4adc4f52033b04363eab, commit 16f2dc83a7185902a9486104efd14f9320ec96af. Odczyt zakresu w. 1–192 przed naprawą, 1–238 po naprawie. Rozliczenie jednostek:
+
+| Etykieta | R3 | S3 | Dowód / naprawa |
+|---|---|---|---|
+| az1:def:schwarzian | PASS po doprecyzowaniu dobrego określenia | PASS po rozdzieleniu definicji P_f i S_f | Regularność wszystkich pochodnych, niezerowy mianownik i holomorficzność P_f przed użyciem P_f', jawne typy i zakres. |
+| az1:thm:schwarzian-chain | PASS | PASS | Hipotezy złożenia i niezerowość pochodnej wystarczają; trzy składniki pochodnej P_h oraz wyraz mieszany kwadratu rozliczone; dopisano dziedzinę h i zakres równości, odsyłacz do reguł rachunku. |
+| az1:thm:schwarzian-zero | PASS | PASS po doprecyzowaniu oznaczeń w dowodzie | Sprawdzono obie implikacje, przypadek p=0 i p bez zer. Rozpisano pierwszy niezerowy wyraz p' i p² (m=1 również), zastosowania stałości funkcji o zerowej pochodnej, typ i niezerowość K, wyznacznik K. |
+| az1:cor:schwarzian-mobius | PASS | PASS po jawnym określeniu M | Sfera, dziedzina i przeciwdziedzina M, biegun jako jedyny punkt o obrazie nieskończoność, niezerowość pochodnej i otwartość obrazu z właściwymi hipotezami. |
+
+Tekst ciągły: R3/S3 PASS po naprawie motywacji (przekształcenia Möbiusa są szczególnym przypadkiem lokalnej różnowartościowości, nie rozłączną klasą), lokalna odwrotność i formuła rozwinięta pochodnej Schwarza rozliczone. Trzy dowody przejrzane naprawczo; brak stwierdzonego fałszywego twierdzenia, uzupełniono uzasadnienia i notację. Zależności sprawdzone na przypiętej gałęzi: AZ1-02 8d1392addfd1cf0d1d09bc99e1d18166f2df25e0, AZ1-04 059e3ade09bfe6f1c89a98e166491d271a61fd65, AZ1-08 364977f823fb630b0b4527625b960e003c1d8ba8, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-10 fc45bb597160c6dbfff3f1b79ed2557c43bc3c7c. Odczytano tezy właścicieli, nie ponawiano ich dowodów. Statyka całego źródła: 19/19 unikatowych etykiet, 13/13 lokalnych odsyłaczy, 21 różnych zewnętrznych celów; stos środowisk zgodny. Sekcje 3–5 identyczne bajtowo w porównaniu tekstu. Odbiór naprawczy 4/12 jednostek, 3/10 dowodów, 2/5 sekcji; to nie pierwsza stabilizacja. Bez wykonawczego CLI pilotażu, bez formalnego DK-01/E3/DG-01, bez CI/PDF i pełnej kwerendy.
+
+AZ1-34 — Następnie: audyt naprawczy sekcji 3 (4 jednostki i 3 dowody), wrońskian, iloraz, reprezentacja i jednoznaczność; bez powtórzenia sekcji 1–2.
+
+### 14.12.2026 — AZ1-34, audyt naprawczy sekcji 3
+
+Przydział bez zmian. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DK-01 8efe8e6c92bec3ce23a40b6ed805ed5e6589402e. Źródło e9f6f20fa7739363a01e4adc4f52033b04363eab → dbf3b83fe468b8cb72dd1ee8c9957affb4ce3fdb → 79271062114addfa45c884c13a939b781af7d3f2, commity 1a13d1aea91d44a0234dd95320ce804e2ac686d3 i 3ba7bdd78ed281c4a27f0e98489edfe075ed1f4e. Zakres w. 239–483 przed naprawą, 239–544 po naprawie.
+
+| Etykieta | R3 | S3 | Dowód / naprawa |
+|---|---|---|---|
+| az1:def:schwarzian-wronskian | PASS | PASS | Jawne typy rozwiązań, kolejność kolumn, znak wyznacznika i kontekst równania. |
+| az1:prop:schwarzian-solution-ratio | PASS po naprawie | PASS po naprawie | Stałość W, obie implikacje niezależności, F'=-W/y₂² i S=2q, zera proste mianownika. Jawne ograniczenia do składowych, przedłużenie do sfery i dowód holomorficzności w mapie wokół nieskończoności, nieidentyczność z nieskończonością. |
+| az1:thm:schwarzian-representation | PASS | PASS po naprawie | Rozdzielono globalną hipotezę topologicznej jednospójności i lokalną tezę na dowolnym obszarze; bezpośrednio zastosowano AZ1-07 do f', sprawdzono y₂≠0, oba równania i W=-1. |
+| az1:thm:schwarzian-uniqueness | PASS po uzupełnieniu uzasadnień | PASS po naprawie | Jawny typ M, wybór dysku w otoczeniu lokalnej odwrotności i otwartość/spójność obrazu, niezerowość h', zasada identyczności na U, brak bieguna z niezerowego wyznacznika, trzy parami różne obrazy z bijektywności Möbiusa. Nie wymaga jednospójności U. |
+
+Tekst ciągły: R3/S3 PASS po doprecyzowaniu typów A i Y, zakresu danych początkowych i lokalnej jednoznaczności jako równości na wspólnym otoczeniu. Trzy dowody przejrzane naprawczo; nie wykryto fałszywego twierdzenia. Odczytano tezy właścicieli, nie ponawiano ich dowodów. Bloby AZ1-02 8d1392addfd1cf0d1d09bc99e1d18166f2df25e0, AZ1-04 059e3ade09bfe6f1c89a98e166491d271a61fd65, AZ1-07 0d5943891f4f73a96bde6b81d0f84c0c32684ed4, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-15 3069de24d94968db4b7f016c192c1badbea7f516, AZ1-33 6ae05d109a1cc8a1c19b9f329b676438d25e307e. 12 różnych kwalifikowanych celów sekcji 3 zweryfikowano w źródłach. Statyka całego szkicu: 19/19 unikatowych etykiet, 14/14 lokalnych odsyłaczy, 24 różne zewnętrzne cele; stos środowisk zgodny. Zmiany ograniczone do sekcji 3, pozostałe sekcje zachowane. Odbiór naprawczy 8/12 jednostek, 6/10 dowodów, 3/5 sekcji. Nie jest to pierwsza stabilizacja. Bez wykonawczego CLI pilotażu, bez formalnego DK-01/E3/DG-01, bez CI/PDF i pełnej kwerendy archiwów. Bez zmian ITER6.
+
+AZ1-34 — Następnie: audyt naprawczy sekcji 4 — oszacowanie pochodnej Schwarza w zerze, twierdzenie Krausa i optymalność stałej 6 (dwie jednostki i dwa dowody). Bez ponawiania sekcji 1–3.
+
+### 14.12.2026 — AZ1-34, audyt naprawczy sekcji 4
+
+Przydział bez zmian. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DK-01 8efe8e6c92bec3ce23a40b6ed805ed5e6589402e. Źródło 79271062114addfa45c884c13a939b781af7d3f2 → ba467084b2620042654271b5a7a198e7c415dada, commit ada2ba71b7875457e124eac64689ac95587bd48e. Zakres w. 545–692 przed naprawą, 545–731 po naprawie.
+
+| Etykieta | R3 | S3 | Dowód / naprawa |
+|---|---|---|---|
+| az1:lem:schwarzian-origin-bound | PASS po uzupełnieniu uzasadnień | PASS po naprawie | Niezerowość f' na dysku, rozwinięcie Taylora, niezerowość f(1/w), dziedzina G, definicja klasy zewnętrznej i typy współczynników, właściwe hipotezy twierdzenia o polu; b₁=a₂²−a₃, |b₁|≤1 i S_f(0)=6(a₃−a₂²). |
+| az1:thm:schwarzian-kraus | PASS po uzupełnieniu uzasadnień | PASS po naprawie | Niezerowość f' i poprawne określenie S_f, typy ψ_a i T_a, niezerowy mianownik i wyznaczniki, normalizacja dowolnej funkcji jednolistnej (bez zakładania f∈S), brak bieguna T_a w obrazie złożenia, hipotezy reguły składania, czynnik (1−|a|²)², optymalność dla funkcji Koebego w zerze; uzupełniono rozwinięcie szeregu geometrycznego. |
+
+Tekst ciągły R3/S3 PASS po sprecyzowaniu znaczenia jednolistności oraz odsyłaczu do kontrprzykładu dla warunku Krausa w istniejącym dowodzie optymalności Nehariego (wyłącznie kontrola zgodności tezy i dostępności celu; audyt sekcji 5 pozostaje otwarty). Nie wykryto fałszywego twierdzenia; dwie jednostki i dwa dowody przejrzane naprawczo. Zależności: AZ1-04 059e3ade09bfe6f1c89a98e166491d271a61fd65, AZ1-25 8e0d4ffef53e6a087cfc66c2c046a9a17f108344, AZ1-31 7e18f1072411a0dc6f388256608df14bf45da2a6, dziewięć różnych kwalifikowanych celów sekcji 4 zweryfikowano w źródłach. Bez ponawiania historycznych dowodów twierdzenia o polu i własności funkcji Koebego. Statyka całego szkicu: 19/19 unikatowych etykiet, 15/15 lokalnych odsyłaczy, 26 różnych zewnętrznych celów; stos środowisk zgodny. Sekcje 1–3 i 5 identyczne bajtowo. Odbiór naprawczy 10/12 jednostek, 8/10 dowodów, 4/5 sekcji. Nie jest to pierwsza stabilizacja. Bez wykonawczego CLI pilotażu, bez formalnego DK-01/E3/DG-01, bez CI/PDF i pełnej kwerendy archiwów. Bez zmian ITER6.
+
+AZ1-34 — Następnie: audyt naprawczy sekcji 5 — ścisła nierówność porównawcza, kryterium Nehariego z nieostrą hipotezą oraz optymalność stałej 2. Dwie jednostki i dwa dowody. Bez ponawiania sekcji 1–4.
+
+### 14.12.2026 — AZ1-34, audyt naprawczy sekcji 5 i domknięcie audytu naprawczego
+
+Przydział bez zmian. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DK-01 8efe8e6c92bec3ce23a40b6ed805ed5e6589402e. Źródło ba467084b2620042654271b5a7a198e7c415dada → cf49f5dc85e2c57794fe3daa2fdaabafcd416c0b, commit e103e050871e12d8dac01bb8c7e0cdd94b68dac3. Zakres w. 732–982 przed naprawą, 732–1037 po naprawie.
+
+| Etykieta | R3 | S3 | Dowód / naprawa |
+|---|---|---|---|
+| az1:lem:schwarzian-comparison | PASS po uzupełnieniu uzasadnień | PASS po naprawie | Jawna dziedzina dodatniej funkcji v na (-1,1), pochodne jednostronne, całki funkcji ciągłych, tożsamość z pochodną vv'|h|², zerowy wyraz brzegowy, ścisłość dla u≠0 dzięki stałości obu części h i zerowej wartości brzegowej. |
+| az1:thm:schwarzian-nehari | PASS po uzupełnieniu uzasadnień | PASS po naprawie | Jawny kwantyfikator i funkcja g w optymalności; niezerowość w przed dzieleniem przez r, typy automorfizmów, niezerowy wyznacznik i hipotezy reguły składania; jednospójność dysku, typy rozwiązań, rzeczywiste ograniczenie holomorficznego Y, nieidentyczność u z zerem, pełny rachunek całkowania przez części i wzięcie części rzeczywistej dla zespolonego q; sprzeczność ze ścisłą nierównością również przy hipotezie ≤2. Optymalność: jawne typy H, ℓ, L i f_ε, logarytm na wypukłej półpłaszczyźnie z normalizacją, niezerowość pochodnej, dokładne oszacowanie 2(1+ε²)≤C i dwa różne argumenty o tej samej wartości. |
+
+Tekst ciągły R3/S3 PASS po sprecyzowaniu kontekstu reprezentacji i wykazaniu, że oszacowanie Krausa nie wystarcza do jednolistności (istniejąca konstrukcja optymalności Nehariego). Dwa dowody przejrzane naprawczo; brak stwierdzonego fałszywego twierdzenia. Trzy kwalifikowane cele sekcji 5 potwierdzono w AZ1-04 (059e3ade09bfe6f1c89a98e166491d271a61fd65), AZ1-07 (0d5943891f4f73a96bde6b81d0f84c0c32684ed4), AZ1-09 (a4d65eb2a4b36b2d7c34be313b291b8da818c559); bez ponawiania historycznych dowodów. Kontrola statyczna całego szkicu: 19/19 unikatowych etykiet, 18/18 lokalnych odsyłaczy, 25 różnych zewnętrznych celów; stos środowisk zgodny. Sekcje 1–4 identyczne bajtowo.
+
+Audyt naprawczy domknięty: 12/12 jednostek, 10/10 dowodów, 5/5 sekcji wraz z tekstem ciągłym. Brak odrębnych przykładów; rachunki optymalności należą do dowodów. To nie stabilizacja ani formalny DK-01/E3/DG-01. Pierwsza i druga stabilizacja oraz sceptyczny odbiór, pełna kwerenda archiwów, resolver i CI/PDF otwarte. Bez wykonawczego CLI pilotażu i bez zmian ITER6.
+
+AZ1-34 — Następnie: pierwsza stabilizacja sekcji 1–2 (cztery jednostki, trzy dowody i tekst ciągły), potem sekcje 3–5. Bez ponawiania audytu naprawczego i historycznych dowodów zależności.
+
+### 14.12.2026 — AZ1-34, pierwsza stabilizacja sekcji 1–2
+
+Przydział bez zmian. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DK-01 8efe8e6c92bec3ce23a40b6ed805ed5e6589402e. Aktualny blob cf49f5dc85e2c57794fe3daa2fdaabafcd416c0b, w. 1–238. Pierwszy odrębny odczyt po naprawach; bez zmian źródła.
+
+| Etykieta | R3 | S3 | Pierwsza stabilizacja |
+|---|---|---|---|
+| az1:def:schwarzian | PASS | PASS | Dobre określenie P_f, P_f' i S_f, wszystkie pochodne holomorficzne, zakres U i niezerowość f'. |
+| az1:thm:schwarzian-chain | PASS | PASS | Złożenie holomorficzne z niezerową pochodną; sprawdzono dwa wzory na h', h'', różniczkowanie P_h, kwadrat P_h i dokładne zniesienie wyrazu mieszanego. |
+| az1:thm:schwarzian-zero | PASS | PASS | Obie implikacje; rozbieżność rzędów m−1 i 2m dla m≥1; p=0 i p bez zer, stałość na spójnym U, ζ poza U, K≠0, wyznacznik K. Nie potrzeba jednospójności. |
+| az1:cor:schwarzian-mobius | PASS | PASS | f niestała, V=f(U) obszar, brak bieguna na V, holomorficzność i niezerowa pochodna ograniczenia M, poprawne dziedziny w regule składania. |
+
+Tekst ciągły: PASS, lokalna odwrotność i brak założenia globalnej różnowartościowości, rozwinięta formuła S_f z poprawnym współczynnikiem 3/2. Trzy dowody czyste. Zgodne bloby AZ1-02 8d1392addfd1cf0d1d09bc99e1d18166f2df25e0, AZ1-04 059e3ade09bfe6f1c89a98e166491d271a61fd65, AZ1-08 364977f823fb630b0b4527625b960e003c1d8ba8, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-10 fc45bb597160c6dbfff3f1b79ed2557c43bc3c7c. Odczytano tezy 9 różnych kwalifikowanych celów sekcji 1–2; bez powtarzania ich dowodów. Statyka całego szkicu: 19/19 unikatowych etykiet, 18/18 lokalnych odsyłaczy, stos środowisk zgodny. Pierwsza stabilizacja 4/12 jednostek, 3/10 dowodów, 2/5 sekcji. Bez CLI pilotażu i bez formalnych statusów ani CI/PDF.
+
+Uwaga użytkownika: po zakończeniu bieżących audytów rozważyć, czy kanonicznym właścicielem ogólnej teorii holomorficznych równań różniczkowych zwyczajnych (AZ1-33) powinien być skrypt RRZ. Na razie nie zmieniać zakresu, ścieżek, właściciela, etykiet ani odsyłaczy. Nie jest to decyzja o migracji. Zachować udokumentowane odbiory przy ewentualnej późniejszej migracji.
+
+AZ1-34 — Następnie: pierwsza stabilizacja sekcji 3 (cztery jednostki, trzy dowody i tekst ciągły), potem sekcje 4–5. Bez ponawiania audytu naprawczego i pierwszej stabilizacji sekcji 1–2.
+
+### 14.12.2026 — AZ1-34, pierwsza stabilizacja sekcji 3
+
+Przydział bez zmian. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DK-01 8efe8e6c92bec3ce23a40b6ed805ed5e6589402e. Aktualny blob cf49f5dc85e2c57794fe3daa2fdaabafcd416c0b, w. 239–544. Odrębny pierwszy odczyt stabilizacyjny po naprawach; bez zmian źródła.
+
+| Etykieta | R3 | S3 | Pierwsza stabilizacja |
+|---|---|---|---|
+| az1:def:schwarzian-wronskian | PASS | PASS | Dwa holomorficzne rozwiązania tego samego równania; kolejność kolumn, typ i znak wyznacznika zgodne. |
+| az1:prop:schwarzian-solution-ratio | PASS | PASS | W'=0 na spójnym U; w kierunku W=0⇒zależność wystarcza lokalna jednoznaczność i zasada identyczności, bez jednospójności. Na każdej składowej V: F'=-W/y₂², P_F=-2y₂'/y₂, S_F=-2y₂''/y₂=2q. W zerze y₂ oba y₁ i y₂' niezerowe, zatem biegun prosty; odwrotność y₂/y₁ daje holomorficzną reprezentację w mapie sfery i ciągłość. V niepusty wyklucza identyczną nieskończoność. |
+| az1:thm:schwarzian-representation | PASS | PASS | Globalny logarytm f' wymaga jednospójności, lokalnie wystarcza dysk. L'=P_f, y₂²=1/f', y₂''=−S_f y₂/2; dla y₁=f y₂ pozostaje (f''−f'P_f)y₂=0; W=−1 daje niezależność. |
+| az1:thm:schwarzian-uniqueness | PASS | PASS | Obie implikacje. Lokalna odwrotność na V, h=g∘(f|_V)⁻¹ na obszarze B=f(V), h'≠0; S_h=0 z surjektywności i reguły składania. Tożsamość po przemnożeniu mianownika przeniesiona na całe U zasadą identyczności. Niezerowy wyznacznik wyklucza wspólne zero licznika i mianownika. Jednoznaczność M na podstawie trzech różnych argumentów i obrazów. |
+
+Tekst ciągły: PASS, równoważność równania skalarnego i układu Y'=AY w obu kierunkach, współrzędna holomorficzność, dane początkowe, rozróżnienie istnienia globalnego na obszarze topologicznie jednospójnym i lokalnego na dowolnym obszarze. Trzy dowody czyste. Zgodne bloby AZ1-02 8d1392addfd1cf0d1d09bc99e1d18166f2df25e0, AZ1-04 059e3ade09bfe6f1c89a98e166491d271a61fd65, AZ1-07 0d5943891f4f73a96bde6b81d0f84c0c32684ed4, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-15 3069de24d94968db4b7f016c192c1badbea7f516, AZ1-33 6ae05d109a1cc8a1c19b9f329b676438d25e307e. Potwierdzono 12 różnych kwalifikowanych celów sekcji 3 bez ponawiania historycznych dowodów. Statyka całego szkicu: 19/19 unikatowych etykiet, 18/18 lokalnych odsyłaczy, stos środowisk zgodny. Pierwsza stabilizacja 8/12 jednostek, 6/10 dowodów, 3/5 sekcji. Bez CLI pilotażu, formalnych statusów ani CI/PDF. Kwestia migracji RRZ odłożona; bez zmian ITER6.
+
+AZ1-34 — Następnie: pierwsza stabilizacja sekcji 4–5 — oszacowanie w zerze, Kraus, nierówność porównawcza i Nehari wraz z optymalnością (cztery jednostki, cztery dowody i tekst ciągły). Bez ponawiania audytu naprawczego i pierwszej stabilizacji sekcji 1–3.
+
+### 14.12.2026 — AZ1-34, pierwsza stabilizacja sekcji 4–5 i domknięcie pierwszej stabilizacji
+
+Przydział bez zmian. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DK-01 8efe8e6c92bec3ce23a40b6ed805ed5e6589402e. Aktualny blob cf49f5dc85e2c57794fe3daa2fdaabafcd416c0b, w. 545–1037. Odrębny pierwszy odczyt stabilizacyjny po naprawach; bez zmian źródła.
+
+| Etykieta | R3 | S3 | Pierwsza stabilizacja |
+|---|---|---|---|
+| az1:lem:schwarzian-origin-bound | PASS | PASS | Funkcja znormalizowana ma niezerową pochodną; 1/w należy do dysku bez zera, f(1/w)≠0; właściwa klasa zewnętrzna Σ, b₁=a₂²−a₃. Twierdzenie o polu ogranicza kwadrat modułu b₁ przez 1. Wzór S_f(0)=6(a₃−a₂²) wynika z f'(0)=1, f''(0)=2a₂ i f'''(0)=6a₃. |
+| az1:thm:schwarzian-kraus | PASS | PASS | Automorfizm z parametrem −a, niezerowe c_a, normalizacja dowolnego jednolistnego f, brak bieguna T_a w obrazie i niezerowe wyznaczniki. Reguła składania przenosi oszacowanie na dowolny punkt, z kwadratem czynnika 1−|a|². Koebe należy do S, a₂=2, a₃=3, S_k(0)=−6, więc stała ostra. |
+| az1:lem:schwarzian-comparison | PASS | PASS | v=√(1−x²)>0 na zwartym podprzedziale (-1,1); v''=−v/(1−x²)². Wstawienie u=vh i odjęcie pochodnej vv'|h|² daje tożsamość z nieujemną całką v²|h'|², wyrazy brzegowe znikają. Zerowa całka wymusza h'=0 i h=0. Ścisłość dla u≠0. |
+| az1:thm:schwarzian-nehari | PASS | PASS | Automorfizm ψ przenosi 0,r na a,b, r∈(0,1); niezmienniczość ważonego modułu S_F z tożsamości 1−|ψ(z)|²=(1−|z|²)|ψ'(z)|. Reprezentacja na jednospójnym dysku; Y=y₁−λy₂ niezerowe i zeruje się w 0,r; ograniczenie u nie jest identycznie zerowe przez zasadę identyczności. Całkowanie przez części z poprawnym znakiem i sprzężeniem, wzięcie części rzeczywistej dla zespolonego q daje sprzeczność ze ścisłym lematem nawet przy ≤2. Optymalność: dla C>2 wybór ε>0 z 2(1+ε²)≤C, logarytm na prawej półpłaszczyźnie, L'=2/(1−z²), S_L=2/(1−z²)², S_exp(iε·)=ε²/2; S_fε=2(1+ε²)/(1−z²)². Niezero pochodnej i równość wartości w 0 oraz t=(exp(2π/ε)−1)/(exp(2π/ε)+1)∈(0,1). |
+
+Tekst ciągły: PASS, rozróżnienie konieczności Krausa i wystarczalności Nehariego, normalizacja i kontrprzykład dla odwrócenia warunku Krausa. Cztery dowody czyste, bez nowych defektów. Zgodne bloby AZ1-04 059e3ade09bfe6f1c89a98e166491d271a61fd65, AZ1-07 0d5943891f4f73a96bde6b81d0f84c0c32684ed4, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-25 8e0d4ffef53e6a087cfc66c2c046a9a17f108344, AZ1-31 7e18f1072411a0dc6f388256608df14bf45da2a6. Potwierdzono 11 różnych kwalifikowanych celów sekcji 4–5; bez ponawiania historycznych dowodów. Statyka całego szkicu: 19/19 unikatowych etykiet, 18/18 lokalnych odsyłaczy, stos środowisk zgodny.
+
+Pierwsza stabilizacja zakończona: 12/12 jednostek, 10/10 dowodów, 5/5 sekcji wraz z tekstem ciągłym; bez zmian źródła w całym przebiegu. Druga stabilizacja i sceptyczny odbiór pozostają otwarte. Bez formalnego DK-01/E3/DG-01, CLI pilotażu, pełnej kwerendy, resolvera i CI/PDF. Kwestia RRZ odłożona; bez zmian ITER6.
+
+AZ1-34 — Następnie: druga stabilizacja sekcji 1–2 (cztery jednostki, trzy dowody i tekst ciągły), potem sekcje 3–5. Bez ponawiania audytu naprawczego i pierwszej stabilizacji.
+
+### 14.12.2026 — AZ1-34, druga stabilizacja sekcji 1–2
+
+Przydział bez zmian. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DK-01 8efe8e6c92bec3ce23a40b6ed805ed5e6589402e. Aktualny blob cf49f5dc85e2c57794fe3daa2fdaabafcd416c0b, w. 1–238. Odrębny drugi odczyt stabilizacyjny, bez zmian źródła.
+
+| Etykieta | R3 | S3 | Druga stabilizacja |
+|---|---|---|---|
+| az1:def:schwarzian | PASS | PASS | Kontrola kolejności konstrukcji: regularność f', f'', f''', niezerowość mianownika, holomorficzność P_f przed jego różniczkowaniem. Rachunek P_f'=f'''/f'−P_f² i współczynnik 3/2 zgodne; f nie musi być globalnie różnowartościowa. |
+| az1:thm:schwarzian-chain | PASS | PASS | Niezależnie skontrolowano rachunek przez rozpisanie P_h'−P_h²/2: wyraz (P_f∘g)(g''−g'P_g) jest zerowy, a pozostałe wyrazy dokładnie dają S_f∘g razy (g')² oraz S_g. Złożenie i wszystkie dzielenia określone na całym U; g nie musi być surjekcją na V. |
+| az1:thm:schwarzian-zero | PASS | PASS | Dla c=0 postać afiniczna i P_f=0; dla c≠0 bez bieguna na U bezpośrednio P_f'=P_f²/2. Odwrotnie przy zerze p rzędu m≥1 pierwszy wyraz p' ma rząd m−1, nie 2m (także m=1); to wymusza p≡0 albo brak zer. W drugim przypadku (1/p+z/2)'=0, ζ poza U, ((z−ζ)²f')'=0, f'=K/(z−ζ)² i f+K/(z−ζ) stałe. Sprawdzono znaki oraz AD−BC=K≠0 (w oznaczeniach tezy ad−bc). Nie wykorzystano globalnego logarytmu ani jednospójności. |
+| az1:cor:schwarzian-mobius | PASS | PASS | Obraz V jest niepustym obszarem, choć f nie musi być różnowartościowa. Brak bieguna M w V obejmuje również przypadek bieguna w nieskończoności; wszystkie wartości skończone, M'≠0, S_M=0 na V. Poprawna kolejność kompozycji w regule składania. |
+
+Tekst ciągły PASS; poprawne rozróżnienie lokalnej biholomorficzności i globalnej różnowartościowości, cel rozdziału i notacja. Trzy dowody czyste. Ponownie potwierdzono zgodność blobów AZ1-02 8d1392addfd1cf0d1d09bc99e1d18166f2df25e0, AZ1-04 059e3ade09bfe6f1c89a98e166491d271a61fd65, AZ1-08 364977f823fb630b0b4527625b960e003c1d8ba8, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-10 fc45bb597160c6dbfff3f1b79ed2557c43bc3c7c i 9 różnych kwalifikowanych celów sekcji 1–2. Bez powtarzania dowodów zależności. Statyka całego szkicu: 19/19 unikatowych etykiet, 18/18 lokalnych odsyłaczy, stos środowisk zgodny. Druga stabilizacja 4/12 jednostek, 3/10 dowodów, 2/5 sekcji. Bez CLI pilotażu, formalnych statusów ani CI/PDF. Kwestia RRZ odłożona; bez zmian ITER6.
+
+AZ1-34 — Następnie: druga stabilizacja sekcji 3 (cztery jednostki, trzy dowody i tekst ciągły), potem sekcje 4–5. Bez ponawiania audytu naprawczego, pierwszej stabilizacji i drugiej stabilizacji sekcji 1–2.
+
+### 14.12.2026 — AZ1-34, druga stabilizacja sekcji 3
+
+Przydział bez zmian. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DK-01 8efe8e6c92bec3ce23a40b6ed805ed5e6589402e. Aktualny blob cf49f5dc85e2c57794fe3daa2fdaabafcd416c0b, w. 239–544. Odrębny drugi odczyt stabilizacyjny, bez zmian źródła.
+
+| Etykieta | R3 | S3 | Druga stabilizacja |
+|---|---|---|---|
+| az1:def:schwarzian-wronskian | PASS | PASS | Funkcje skalarne na wspólnym U, macierz 2×2, ustalona kolejność kolumn, znak W=y₁y₂'−y₁'y₂. Definicja obejmuje również rozwiązania zerowe i zależne. |
+| az1:prop:schwarzian-solution-ratio | PASS | PASS | Po zróżniczkowaniu W dwa wyrazy mieszane znoszą się; W'=0 z tego samego współczynnika q. Osobliwość macierzy danych w jednym punkcie daje niezerowy wektor współczynników i rozwiązanie z zerowymi danymi; lokalna jednoznaczność i identyczność zapewniają zależność globalną bez hipotezy jednospójności. Dla W≠0 sprawdzono F'=-W/y₂² i P_F=-2y₂'/y₂, skąd kwadraty w S_F znoszą się i pozostaje 2q. W zerze y₂(a)=0 z W(a)≠0 wynikają jednocześnie y₁(a)≠0 i y₂'(a)≠0, więc brak skracania i biegun prosty. Na odpowiednim dysku odwrotność y₂/y₁ holomorficzna i zerowa w a; granica w sferze oraz mapa wokół nieskończoności spełniają definicję meromorficzności. |
+| az1:thm:schwarzian-representation | PASS | PASS | Jednospójność jest hipotezą wystarczającą dla globalnego logarytmu f', nie stwierdza się jej konieczności. Z exp L=f' wynika L'=P_f; exp(-L/2) niezerowe, y₂''/y₂=−P_f'/2+P_f²/4=−S_f/2. Po dwukrotnym różniczkowaniu y₁=f y₂ pozostaje f''y₂+2f'y₂'=0. W=−f'y₂²=−1, więc para niezależna. Lokalnie ograniczenie na dysk i zgodność S_f z ograniczeniem. |
+| az1:thm:schwarzian-uniqueness | PASS | PASS | Implikacja od Möbiusa wymaga braku bieguna w obrazie, zapewnionego przez skończone wartości g. Odwrotnie lokalny biholomorfizm wystarcza: h'=g'/f' w odpowiednich punktach, S_h=0 na B=f(V). Równość (Cf+D)g=Af+B₀ przeniesiona zasadą identyczności na spójne U bez globalnej odwrotności f. W razie zera mianownika macierz o niezerowym wyznaczniku miałaby niezerowy wektor w jądrze. Trzy różne punkty w otwartym B mają trzy różne wspólne obrazy; jednoznaczność M na całej sferze. |
+
+Tekst ciągły PASS: równoważność układu 2×2 i równania skalarnego, dowolne dane początkowe, odróżnienie istnienia globalnego na jednospójnym obszarze od lokalnego na dowolnym obszarze. Trzy dowody czyste, bez nowych defektów. Zgodne bloby AZ1-02 8d1392addfd1cf0d1d09bc99e1d18166f2df25e0, AZ1-04 059e3ade09bfe6f1c89a98e166491d271a61fd65, AZ1-07 0d5943891f4f73a96bde6b81d0f84c0c32684ed4, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-15 3069de24d94968db4b7f016c192c1badbea7f516, AZ1-33 6ae05d109a1cc8a1c19b9f329b676438d25e307e. Potwierdzono 12 różnych kwalifikowanych celów sekcji 3. Bez powtarzania dowodów zależności. Statyka całego szkicu: 19/19 unikatowych etykiet, 18/18 lokalnych odsyłaczy, stos środowisk zgodny. Druga stabilizacja 8/12 jednostek, 6/10 dowodów, 3/5 sekcji. Bez CLI pilotażu, formalnych statusów ani CI/PDF. Kwestia RRZ odłożona; bez zmian ITER6.
+
+AZ1-34 — Następnie: druga stabilizacja sekcji 4–5 — oszacowanie w zerze, Kraus, nierówność porównawcza i Nehari wraz z optymalnością (cztery jednostki, cztery dowody i tekst ciągły). Bez ponawiania audytu naprawczego, pierwszej stabilizacji i drugiej stabilizacji sekcji 1–3.
+
+### 14.12.2026 — AZ1-34, druga stabilizacja sekcji 4–5 i domknięcie drugiej stabilizacji
+
+Przydział bez zmian. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DK-01 8efe8e6c92bec3ce23a40b6ed805ed5e6589402e. Blob cf49f5dc85e2c57794fe3daa2fdaabafcd416c0b, w. 545–1037. Odrębny drugi odczyt stabilizacyjny, bez zmiany źródła.
+
+| Etykieta | R3 | S3 | Druga stabilizacja |
+|---|---|---|---|
+| az1:lem:schwarzian-origin-bound | PASS | PASS | Właściwe dziedziny zewnętrzna i dysk, brak zera f(1/w) z normalizacji i injektywności; teza AZ1-31 dostarcza dokładnie b₁=a₂²−a₃. Nieujemność sumy ogranicza moduł b₁. Współczynniki pochodnych 2 i 6 dają S_f(0)=6(a₃−a₂²). |
+| az1:thm:schwarzian-kraus | PASS | PASS | Dla dowolnego a∈D mianownik i c_a niezerowe; normalizacja także dla f spoza S; T_a i ψ_a są Möbiusami bez biegunów w rozpatrywanych dziedzinach. Czynnik |ψ_a'(0)|² jest (1−|a|²)². Koebe daje −6 w zerze, co wystarcza do optymalności. |
+| az1:lem:schwarzian-comparison | PASS | PASS | v dodatnia na całym [a,b] ⊂ (−1,1); dzielenie u/v zachowuje C¹ i zerowe końce. Tożsamość z pochodną vv'|h|² ma poprawny znak; zerowa całka nieujemnej ciągłej funkcji wymusza h'=0, stąd h=0. Uwzględniono u=0 i jednostronne pochodne. |
+| az1:thm:schwarzian-nehari | PASS | PASS | r>0 i r<1, ψ(0)=a, ψ(r)=b; normowana nierówność przenosi się dokładnie dzięki tożsamości automorfizmu. Reprezentacja na dysku daje Y niezerowe, z zerami na końcach. Ograniczenie u niezerowe z identyczności; całkowanie przez części i część rzeczywista dla zespolonego q prowadzą do sprzeczności ze ścisłym lematem, także dla hipotezy ≤2. W optymalności C>2 pozwala wybrać ε>0; L'=2/(1−z²), S_L=2/(1−z²)², S_exp(iε·)=ε²/2. Oszacowanie przez |1−z²|≥1−|z|², brak zer pochodnej i dwa różne argumenty o tej samej wartości potwierdzone. |
+
+Tekst ciągły PASS; poprawne rozróżnienie konieczności i wystarczalności, bez twierdzenia o równoważności. Cztery dowody czyste. Zgodne bloby AZ1-04 059e3ade09bfe6f1c89a98e166491d271a61fd65, AZ1-07 0d5943891f4f73a96bde6b81d0f84c0c32684ed4, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-25 8e0d4ffef53e6a087cfc66c2c046a9a17f108344, AZ1-31 7e18f1072411a0dc6f388256608df14bf45da2a6; odczytano tezy wszystkich 11 różnych kwalifikowanych celów sekcji 4–5 bez ponawiania dowodów. Statyka odczytowa: 19/19 unikatowych etykiet, wszystkie 16 wystąpień ref mają lokalny cel, stos środowisk zgodny. Bez wykonawczego CLI pilotażu i CI/PDF.
+
+Druga stabilizacja zakończona: 12/12 jednostek, 10/10 dowodów, 5/5 sekcji wraz z tekstem ciągłym. Bez nowych defektów i zmian źródła; formalne DK-01/E3/DG-01 oraz pełna kwerenda, resolver i CI/PDF nadal otwarte. Bez zmian ITER6.
+
+AZ1-34 — Następnie: odrębny sceptyczny odbiór całego rozdziału (12 jednostek, 10 dowodów, 5 sekcji), bez ponawiania audytu naprawczego i obu stabilizacji.
+
+### 14.12.2026 — AZ1-34, sceptyczny odbiór całego rozdziału
+
+Odrębny odczyt po dwóch czystych stabilizacjach, zapisanych ostatnio w 5cbd62b5355d45242c8abf21b596eca84d160dc5. Przydział bez zmian. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, DK-01 8efe8e6c92bec3ce23a40b6ed805ed5e6589402e. Źródło cf49f5dc85e2c57794fe3daa2fdaabafcd416c0b, w. 1–1037.
+
+| Etykieta | R3 | S3 | Sceptyczny odbiór |
+|---|---|---|---|
+| az1:def:schwarzian | PASS | PASS | Próba osłabienia f'≠0 ujawnia możliwe bieguny P_f, ale hipoteza jawnie wyklucza ten przypadek; nie wymaga się globalnej różnowartościowości. |
+| az1:thm:schwarzian-chain | PASS | PASS | Sprawdzono sytuację, gdy g(U) jest właściwym podzbiorem V: nie jest używana surjektywność; wszystkie składniki są określone na U i pochodna złożenia nie znika. |
+| az1:thm:schwarzian-zero | PASS | PASS | Dla U niejednospójnego dowód nie korzysta z całkowania wzdłuż drogi ani wyboru gałęzi logarytmu. Zera p są wykluczone przez porównanie rzędów, a przypadek p≡0 daje nieosobliwą funkcję afiniczną. W drugim przypadku ζ∉U i wyznacznik K≠0. |
+| az1:cor:schwarzian-mobius | PASS | PASS | Biegun w nieskończoności nie przeszkadza, bo f ma wartości skończone; dla bieguna skończonego warunek wykluczenia go z f(U) jest jawny. |
+| az1:def:schwarzian-wronskian | PASS | PASS | Obejmuje pary zależne i rozwiązanie zerowe; wspólny współczynnik q oraz orientacja kolumn jawne. |
+| az1:prop:schwarzian-solution-ratio | PASS | PASS | W=0 nie jest mylone z zerem jednego rozwiązania w punkcie; zerowe dane obu rzędów i lokalna jednoznaczność prowadzą do globalnej zależności na spójnym U. Dla W≠0 brak wspólnych zer, każde zero mianownika jest proste, meromorficzność także w mapie nieskończoności. Schwarzian zdefiniowany wyłącznie na składowych obszaru wartości skończonych. |
+| az1:thm:schwarzian-representation | PASS | PASS | Na niejednospójnym U globalny pierwiastek 1/f' może nie istnieć (test myślowy f(z)=z² na pierścieniu); teza globalna ograniczona do jednospójnego U. Wrońskian −1 wyklucza zależność oraz niezerowość y₂ gwarantuje iloraz na całym U. |
+| az1:thm:schwarzian-uniqueness | PASS | PASS | Nie zakłada się globalnej odwrotności f. Lokalna równość ułamka zostaje przeniesiona po przemnożeniu mianownika, a jego potencjalne zero globalne przeczyłoby odwracalności macierzy. Jednoznaczność z trzech różnych punktów otwartego obrazu. |
+| az1:lem:schwarzian-origin-bound | PASS | PASS | Nie stosuje się twierdzenia o polu do f bezpośrednio, lecz do G∈Σ; właściwy współczynnik b₁, poprawna normalizacja. |
+| az1:thm:schwarzian-kraus | PASS | PASS | Dowolny punkt a i dowolna jednolistna f (niekoniecznie znormalizowana) są objęte konstrukcją F_a; a=0 nie jest wyjątkiem. Ostra stała 6, bez nieuzasadnionej tezy o wszystkich ekstremalach. |
+| az1:lem:schwarzian-comparison | PASS | PASS | Ścisłość nie zachodzi dla u=0 i dokładnie ten przypadek wyłączono. Końce przedziału ściśle wewnątrz (−1,1) gwarantują dodatniość v i skończoność wszystkich całek. Sprzężenie w wyrazie mieszanym poprawne także dla u zespolonej. |
+| az1:thm:schwarzian-nehari | PASS | PASS | Sprawdzono graniczną stałą 2: sprzeczność pochodzi z ostrości lematu, nie z ostrej hipotezy o q. Dwa różne punkty dają r∈(0,1), niezerowe rozwiązanie i skończony odcinek. Dla zespolonego q wzięto Re przed oszacowaniem. Kontrprzykład dla każdego C>2 ma niezerową pochodną; logarytm jest globalny na prawej półpłaszczyźnie, t∈(0,1), a równość wartości nie wynika z wyboru nieciągłej gałęzi. |
+
+Wszystkie 10 dowodów przejrzane sceptycznie, bez nowych defektów; tekst ciągły pięciu sekcji PASS. Testy brzegowe powyżej nie są nowymi przykładami w źródle. Sprawdzono zgodność 10 blobów zależności z poprzednimi zapisami (AZ1-02/04/07/08/09/10/15/25/31/33); wszystkie 25 różnych kwalifikowanych celów istnieje i odpowiada stosowanym tezom; bez ponawiania historycznych dowodów. Statyka odczytowa: 19/19 unikatowych etykiet, 18/18 wystąpień ref/eqref ma cel lokalny; stos środowisk zgodny. Brak odrębnych przykładów; rachunki optymalności są częściami dowodów.
+
+Odbiór matematyczny 2+1 zakończony na aktualnym blobie: 12/12 jednostek, 10/10 dowodów, 5/5 sekcji. Pokrycie merytoryczne R3 i S3 pełne; formalne DK-01/E3/DG-01 i odbiór produkcyjny nie nadane. Nie uruchomiono wykonawczego CLI, testów migracyjnych ani CI/PDF. ITER6 bez zmian; decyzja o ewentualnej migracji AZ1-33 do RRZ pozostaje odłożona.
+
+AZ1-34 — Następnie: pełna kwerenda aktywnych źródeł, szkiców i archiwów na przypiętej bazie, rozliczenie właścicieli wyników, kontrola zgodności wejść przed aktywacją. Bez ponawiania matematyki.
+
+### 14.12.2026 — AZ1-34, preintegracja: zgodność wejść i uruchomienie kwerendy
+
+Przydział bez zmian. Szkic cf49f5dc85e2c57794fe3daa2fdaabafcd416c0b, odbiór sceptyczny a01ac333e90328d1cf43fdf7b84f97e7f182f293. AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c. Przypięty ITER6 eda081524b3c2e5f2345677a2951de081ccf5ef7. Porównanie gałęzi szkicu: 24 ahead, 53 behind, diverged w chwili przypięcia; nie przenosić starych pełnych rejestrów na bieżącą bazę.
+
+Na ITER6 potwierdzono przez bezpośredni odczyt 10/10 blobów zależności zgodnych z odbiorem: AZ1-02 8d1392addfd1cf0d1d09bc99e1d18166f2df25e0, AZ1-04 059e3ade09bfe6f1c89a98e166491d271a61fd65, AZ1-07 0d5943891f4f73a96bde6b81d0f84c0c32684ed4, AZ1-08 364977f823fb630b0b4527625b960e003c1d8ba8, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-10 fc45bb597160c6dbfff3f1b79ed2557c43bc3c7c, AZ1-15 3069de24d94968db4b7f016c192c1badbea7f516, AZ1-25 8e0d4ffef53e6a087cfc66c2c046a9a17f108344, AZ1-31 7e18f1072411a0dc6f388256608df14bf45da2a6, AZ1-33 6ae05d109a1cc8a1c19b9f329b676438d25e307e. AZ1-33 aktywny w produkcyjnym masterze i rejestrze z PASS R/CI/PDF. Zachować 2+1 bez powtórzeń.
+
+Master, books.json, complex_analysis_i_manifest.json, audit_registry.json, global_detail_audit.json, example_detail_audit.json, global_library_inventory.json: po 33 ścieżki AZ I w identycznej kolejności; AZ1-34 nieaktywny. 33/33 reviewed_blob E i 33/33 reviewed_blob DG zgodnych z inventory. Jest to kontrola zgodności zapisów, nie ponowny pomiar wszystkich blobów lub walidacja SHA256 manifestu. Bez zmian rejestrów produkcyjnych.
+
+Właściciele użytych wyników: AZ1-04 (Möbius i automorfizmy dysku), AZ1-25 (biholomorfizmy), AZ1-31 (klasa S i Σ, twierdzenie o polu, transformacja i funkcja Koebego), AZ1-33 (lokalne i globalne zagadnienia początkowe), AZ1-07/09/15 (logarytm, identyczność i meromorficzność), AZ1-02/08/10 (rachunek pochodnych, regularność i otwartość). Pełna kwerenda konkurencyjnych właścicieli pochodnej Schwarza, kryteriów Krausa/Nehariego i ilorazu rozwiązań pozostaje do rozliczenia.
+
+Na izolowanej gałęzi az1-34-owner-scan-2026-12-14 utworzono workflow .github/workflows/az1-34-owner-scan.yml (commit 71711f86b064c292194678186f28efff15a0071e) z checkoutem dokładnego eda081524b3c2e5f2345677a2951de081ccf5ef7, skanem UTF-8 wszystkich śledzonych .tex/.md/.txt/.bib w chapters/archive/drafts/sources/books, polskich i angielskich wariantów. Run 49406270190 zarejestrowany, queued przy odczycie; brak wyniku, NIE PASS. Wymaga odbioru logów i semantycznego rozliczenia trafień. Skan leksykalny sam nie dowodzi braku wszystkich duplikatów semantycznych. Bez zmian ITER6, źródła ani aktywacji; formalne E3/DG-01 i CI/PDF otwarte.
+
+AZ1-34 — Następnie: odbiór kwerendy 49406270190 i rozliczenie trafień, porównanie ewentualnych zmian wejść, następnie atomowa aktywacja na aktualnej uzgodnionej bazie (master, katalog, manifest, cztery rejestry, testy i workflow). Bez ponawiania matematyki.
+
+### 14.12.2026 — AZ1-34, odbiór kwerendy właścicieli i przygotowanie aktywacji
+
+Run 49406270190, job 152069189781, checkout eda081524b3c2e5f2345677a2951de081ccf5ef7, success. Log potwierdza 1052 pliki: 794 chapters, 79 drafts, 104 sources, 11 archive, 64 books; 9 trafień w 7 plikach. Rozliczenie wszystkich trafień: AZ1-31 w.590,660,973 — pochodna logarytmiczna f''/f', oszacowanie na dysku i jego zastosowania, nie pochodna Schwarza; odczytano tezę i jej kontekst w w.570–675, blob 7e18f1072411a0dc6f388256608df14bf45da2a6. GW-30 i odpowiadający source — struktura gładka ilorazu; AM2-17 — symetria drugiej pochodnej; OP-23 i kopia source — lemat Schwarza; PDE-21 — nierówność Cauchy'ego–Schwarza. Nie wykazano konkurencyjnego właściciela wyników AZ1-34 w trafieniach; skan leksykalny nie dowodzi braku wszystkich duplikatów semantycznych. Kwerenda wykonana, trafienia rozliczone.
+
+Przypięty kandydat bazowy ITER6 23528f87ff235d2a9046bc352635f23a3a9685d1, drzewo 6fa679e3402add7fa04e011742b139d12c70234e. Względem bazy skanu wyłącznie trzy nowe raporty AT/RTPC poza wejściami skanu; ważność 10/10 blobów zależności i 33/33 zgodnych wpisów zachowana. Szkic cf49f5dc85e2c57794fe3daa2fdaabafcd416c0b bez zmian. Wzorzec aktywacji potwierdzony: .github/workflows/complex-analysis-i-ch01.yml, tools/tests/test_complex_analysis_i_ch33.py; dodać ch34, kontrolę etykiety rozdziału 34 w AUX i zachować wszystkie dotychczasowe bramki. Zachować plan bazowy i dołączyć jedynie historię AZ1-34 od nagłówka przydziału, bez nadpisywania nowszego AZ1-33. Wpisy techniczne R/CI/PDF unknown, E0 technical_pending, DG in_progress, DK-01 merytorycznie pass. Próba budowy atomowego kandydata przerwana limitem liczby operacji konektora; odczyt gałęzi az1-34-activation-2026-12-14 zwrócił 404, brak potwierdzonego commitu aktywacji i PR. Mogły powstać niepodpięte bloby Git; nie są aktywacją. Rozdzielić tworzenie blobów na partie, potem jeden commit drzewa i gałąź PR. Bez zmian ITER6.
+
+AZ1-34 — Następnie: atomowa aktywacja na aktualnej zgodnej bazie, bez ponawiania kwerendy ani matematyki; przygotowanie blobów partiami, jeden commit, PR i odbiór techniczny.
+
+### 15.12.2026 — AZ1-34, kandydat atomowej aktywacji
+
+- Baza ITER6: 912fc4d6b1d6e179897f488dc4a93850bbdfb7cf. Zmiany od 23528f87ff235d2a9046bc352635f23a3a9685d1 dotyczą raportów oraz czterech rejestrów AT/RTPC, nie źródeł skanu ani zależności AZ1-34.
+- Szkic cf49f5dc85e2c57794fe3daa2fdaabafcd416c0b; aktywny blob 81c713df7cf3b49830b3eaa8d702e4c8489b2b82, zmiana wyłącznie komentarza.
+- Historia w docs/pl/plan_analizy_zespolonej_i.md: R3/S3 12/12, 10/10 dowodów 2+1, 5/5 sekcji i tekst ciągły. Brak odrębnych przykładów. Kwerenda 49406270190 success, 1052 pliki, 9 trafień rozliczonych w 7 plikach. Zachowano wcześniejszy odbiór bez powtórzeń.
+- Kandydat: master, katalog, manifest i cztery rejestry po 34 rozdziały; zachowane wpisy innych skryptów. Dodano regresje identyfikatora, manifestu, 19 etykiet, 38 kwalifikowanych wystąpień (25 celów), 18 lokalnych i kontrolę AUX.
+- CI/PDF/resolver i formalizacja E3/DG-01 otwarte; nie scalać przed bramkami. Nie rozstrzygano migracji AZ1-33 do RRZ.
+
+### 15.12.2026 — AZ1-34, formalny odbiór zakresowy
+
+- Kandydat 19b0825e84fb1e24cf95471b0464c65683684ca7; faktycznie odebrany merge tree 36034451e33af9f03b87e8f6d187111d643e6adc, baza f459cb8c405b5db89d7f489bc2100693c31192fd. Aktywny blob 81c713df7cf3b49830b3eaa8d702e4c8489b2b82. Zachowano R3/S3 12/12, 10/10 dowodów 2+1, 5/5 sekcji; bez ponawiania matematyki.
+- 49486823081 PASS, AZ1-01–34, shared-listings i stabilne AUX/TOC; manifest/migracje 49486823087 PASS.
+- 49486823118 PASS, Scoped PR: books=1, full=False, terminology blockers=0; indeksy i regresje odsyłaczy PASS.
+- 487 stron; artefakt 16854426116; SHA256 97655078a29d844899b868878ad52114708e9269db64b5b477f926752363a2d5. Oględziny 11/11 nowych stron (PDF 477–487, druk 470–480); brak zauważonych usterek układu, log bez overfull i niezdefiniowanych odsyłaczy.
+- Wszystkie 6/6 workflow PR success. E3 (pusty zakres samodzielnych przykładów) oraz DG-01 formalnie przyjęte dla powyższego bloba. S globalne pozostaje otwarte.
+- Aktualna baza 4c0bf7fded39851216cf1d00fa3b89a4d3290fde: cztery zmienione ścieżki RTPC-28 i jego dokumentacji względem faktycznie testowanej bazy; bez zmian AZ I. Nie przenoszono statusów CI na nowe wejścia RTPC. Integracja zależy od aktualnych bramek GitHub.
+
+AZ1-34 — Następnie: odbiór aktualnych bramek i scalenie PR #65, bez ponawiania matematyki ani zgodnych kompilacji.
