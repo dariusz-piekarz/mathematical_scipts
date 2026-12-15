@@ -1,0 +1,7 @@
+# AZ1-36 — odbiór techniczny i korekta składu (15.12.2026)
+
+Kandydat odebrany: 44fb152778cdbb52b6132f0dc3cb20c12cabdfab, blob 9253fbc644912e763c347bbb3d1564b2c34a774a. CI/PDF 49559084468 PASS; manifest 49559084746 PASS; bramka terminologiczna i zakresowy indeks odsyłaczy 49559084479 PASS. Artefakt 16889290228: 516 stron; AUX/TOC identyczne w przebiegach 2 i 3. AZ1-36: strony PDF 503–516 (numeracja drukowana 496–509), pięć sekcji. Obejrzano okładkę, pierwszą stronę spisu treści i wszystkie 14 stron rozdziału. Jeden Overfull hbox 35.90167pt (źródło ok. w.187, PDF 505); pozostałe strony rozdziału bez widocznych przekroczeń marginesów w przeglądzie. Brak ostrzeżeń o nierozwiązanych odsyłaczach w końcowym logu.
+
+Korekta: wyłącznie rozbicie jednego wzoru przez gathered na dwa wiersze. Te same wyrażenia, kwantyfikatory i interpunkcja; matematyka, 17 etykiet, odsyłacze oraz zakres dowodu bez zmian. Nowy blob 1e646c4b27adfb1de2d23f45969f8b704c361a0d, SHA256 2c4fc5a3a96b95a2a0b9d06c4432ac4d63862cba7f9a51f5ba066e959db6c6e1, 51546 B. Zaktualizowano manifest i wpisy identyfikujące bieżący blob w rejestrach; historyczne raporty pozostają bez zmian. Formalne E3/DG-01 nadal otwarte do odbioru poprawionego PDF i techniki. Ponowić wyłącznie wymagane bramki rzeczywistego zakresu AZ I; nie ponawiać matematyki 2+1 ani niezwiązanych kompilacji.
+
+ITER6 od bazy 8c71b85d ma przyrost dotyczący wyłącznie RTPC-29 (6ca6e8e4); przed merge sprawdzić aktualną bazę i routing. Produkcyjny resolver niepotwierdzony odrębnym świadectwem.
