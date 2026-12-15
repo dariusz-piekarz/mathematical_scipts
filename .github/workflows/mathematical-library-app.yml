@@ -69,7 +69,15 @@ jobs:
           CI_BEFORE: ${{ github.event.before }}
           PINNED_SHA: ${{ inputs.candidate_sha }}
           EXPECTED_SHA: ${{ inputs.candidate_sha || github.sha }}
-        run: python3 tools/ci_atlas_scope.py route --event "$GITHUB_EVENT_NAME" --before "$CI_BEFORE" --pinned "$PINNED_SHA" --head "$EXPECTED_SHA" --output "$GITHUB_OUTPUT"
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -n "$PINNED_SHA" ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            # A pinned historical candidate need not contain the new router.
+            printf 'mode=full\nmodules=[]\n' >> "$GITHUB_OUTPUT"
+          else
+            python3 tools/ci_atlas_scope.py route --event "$GITHUB_EVENT_NAME" --before "$CI_BEFORE" --head "$EXPECTED_SHA" --output "$GITHUB_OUTPUT"
+          fi
   scoped-source-regressions:
     needs: request-identity
     if: needs.request-identity.outputs.mode == 'scoped'

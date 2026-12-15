@@ -294,7 +294,12 @@ class RoutingTests(unittest.TestCase):
         self.assertIn("candidate_sha:", full)
         self.assertIn("validation_pass:", full)
         self.assertIn("if: github.event_name == 'push' && !inputs.candidate_sha", full)
-        self.assertEqual(full.count("    needs: request-identity"), 3)
+        consumers = re.findall(r"^  ([a-z-]+):\n    needs: request-identity\n    if: needs\.request-identity\.outputs\.mode == '([a-z]+)'$", full, re.M)
+        self.assertCountEqual(consumers, [
+            ("windows-tests", "full"), ("reader-ui", "full"),
+            ("index-and-test", "full"), ("scoped-source-regressions", "scoped"),
+        ])
+        self.assertEqual(full.count("    needs: request-identity"), 4)
         self.assertIn("--workflow mathematical-library-app", full)
         retained_steps = [
             "Require exact pinned checkout identity", "Install dependencies",
@@ -506,6 +511,8 @@ class AtlasStandaloneScopeTests(unittest.TestCase):
         self.assertIn("if: needs.request-identity.outputs.mode == 'scoped'", wf)
         self.assertIn("matrix:\n        os: [ubuntu-latest, windows-latest]", wf)
         self.assertIn("PINNED_SHA: ${{ inputs.candidate_sha }}", wf)
+        self.assertIn('if [ -n "$PINNED_SHA" ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then', wf)
+        self.assertIn("printf 'mode=full\\nmodules=[]\\n'", wf)
         self.assertIn("ATLAS_VALIDATION_PASS: ${{ inputs.validation_pass || 'standalone' }}", wf)
         self.assertIn("Run full native Windows suite and classify every skip", wf)
         self.assertIn("Test real browser Explorer, reader and graph", wf)
