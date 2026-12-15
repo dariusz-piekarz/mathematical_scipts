@@ -467,5 +467,48 @@ class ListingPreviewRoutingTests(unittest.TestCase):
                 check_closure(root)
 
 
+
+class AtlasStandaloneScopeTests(unittest.TestCase):
+    def test_exact_pure_modules_only(self):
+        from ci_atlas_scope import select, MODULES
+        all_paths = set(MODULES)
+        self.assertEqual(len(all_paths), 7)
+        for path, module in MODULES.items():
+            self.assertEqual(select({path}, "push"), {"mode": "scoped", "modules": [module]})
+        self.assertEqual(select(all_paths, "push")["modules"], sorted(MODULES.values()))
+        for extra in ("application/backend/latex_parser.py", "application/config/ALIASY_PO_SCALENIACH.json",
+                      "application/tests/test_ap_migration.py", "catalog/books.json", "docs/pl/example.md"):
+            self.assertEqual(select(all_paths | {extra}, "push")["mode"], "full")
+        self.assertEqual(select(set(), "push")["mode"], "full")
+        self.assertEqual(select(all_paths, "push", pinned=True)["mode"], "full")
+        self.assertEqual(select(all_paths, "push", explicit=True)["mode"], "full")
+        self.assertEqual(select(all_paths, "workflow_dispatch")["mode"], "full")
+        self.assertEqual(select(all_paths, "workflow_call")["mode"], "full")
+
+    def test_unreviewed_module_relationship_falls_back(self):
+        from ci_atlas_scope import reviewed_independence, MODULES
+        path, module = next(iter(MODULES.items()))
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            p = root / path
+            p.parent.mkdir(parents=True)
+            p.write_text("import unittest", encoding="utf-8")
+            self.assertTrue(reviewed_independence(root, [module]))
+            p.write_text("import numpy", encoding="utf-8")
+            self.assertFalse(reviewed_independence(root, [module]))
+            p.write_text("import unittest", encoding="utf-8")
+            (p.parent / "test_other.py").write_text("import " + module, encoding="utf-8")
+            self.assertFalse(reviewed_independence(root, [module]))
+
+    def test_full_atlas_jobs_and_pinned_identity_preserved(self):
+        wf = (WORKFLOWS / "mathematical-library-app.yml").read_text(encoding="utf-8")
+        self.assertEqual(wf.count("if: needs.request-identity.outputs.mode == 'full'"), 3)
+        self.assertIn("if: needs.request-identity.outputs.mode == 'scoped'", wf)
+        self.assertIn("matrix:\n        os: [ubuntu-latest, windows-latest]", wf)
+        self.assertIn("PINNED_SHA: ${{ inputs.candidate_sha }}", wf)
+        self.assertIn("ATLAS_VALIDATION_PASS: ${{ inputs.validation_pass || 'standalone' }}", wf)
+        self.assertIn("Run full native Windows suite and classify every skip", wf)
+        self.assertIn("Test real browser Explorer, reader and graph", wf)
+
 if __name__ == "__main__":
     unittest.main()

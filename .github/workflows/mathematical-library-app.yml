@@ -22,6 +22,7 @@ on:
       - "books/pl/logic_and_set_theory.tex"
       - "books/pl/measure_theory.tex"
       - ".github/workflows/mathematical-library-app.yml"
+      - "tools/ci_atlas_scope.py"
   workflow_dispatch:
   workflow_call:
     inputs:
@@ -45,10 +46,14 @@ concurrency:
 jobs:
   request-identity:
     runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.scope.outputs.mode }}
+      modules: ${{ steps.scope.outputs.modules }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.candidate_sha || github.sha }}
+          fetch-depth: 0
       - name: Require exact checkout for full application acceptance
         env:
           EXPECTED_SHA: ${{ inputs.candidate_sha || github.sha }}
@@ -58,8 +63,43 @@ jobs:
         env:
           CI_BEFORE: ${{ github.event.before }}
         run: python3 tools/validate_ci_request.py --workflow mathematical-library-app --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - name: Route standalone regression scope without changing pinned acceptance
+        id: scope
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+          PINNED_SHA: ${{ inputs.candidate_sha }}
+          EXPECTED_SHA: ${{ inputs.candidate_sha || github.sha }}
+        run: python3 tools/ci_atlas_scope.py route --event "$GITHUB_EVENT_NAME" --before "$CI_BEFORE" --pinned "$PINNED_SHA" --head "$EXPECTED_SHA" --output "$GITHUB_OUTPUT"
+  scoped-source-regressions:
+    needs: request-identity
+    if: needs.request-identity.outputs.mode == 'scoped'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Execute only the selected source regressions and report actual outcomes
+        shell: bash
+        env:
+          MODULES: ${{ needs.request-identity.outputs.modules }}
+          PYTHONIOENCODING: utf-8
+        run: python tools/ci_atlas_scope.py run --head "$GITHUB_SHA" --modules "$MODULES" --output atlas-scoped.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: atlas-scoped-source-regressions-${{ matrix.os }}
+          path: atlas-scoped.json
+          if-no-files-found: error
   windows-tests:
     needs: request-identity
+    if: needs.request-identity.outputs.mode == 'full'
     runs-on: windows-latest
     defaults:
       run:
@@ -104,6 +144,7 @@ jobs:
           if-no-files-found: error
   reader-ui:
     needs: request-identity
+    if: needs.request-identity.outputs.mode == 'full'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -156,6 +197,7 @@ jobs:
         run: python tests/browser_desktop_lifecycle.py
   index-and-test:
     needs: request-identity
+    if: needs.request-identity.outputs.mode == 'full'
     runs-on: ubuntu-latest
     defaults:
       run:

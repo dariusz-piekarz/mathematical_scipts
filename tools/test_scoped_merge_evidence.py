@@ -451,6 +451,14 @@ class IndependentCompileScopeTests(unittest.TestCase):
         r=route(c,c,{'tools/ci_op_shared_pdf.py','chapters/pl/lie_algebras/01.tex'})
         self.assertTrue(r['reference_required'])
         self.assertEqual(r['compile_books'],['lie_algebras'])
+    def test_atlas_scope_contract_is_not_book_input(self):
+        c=self.cat()
+        for p in ('tools/ci_atlas_scope.py', '.github/workflows/mathematical-library-app.yml'):
+            r=route(c,c,{p})
+            self.assertTrue(r['scope_resolved'],p)
+            self.assertFalse(r['reference_required'],p)
+            self.assertFalse(r['rtpc_required'],p)
+            self.assertEqual(r['compile_books'],[],p)
     def test_alg_legacy_contract_inputs_are_not_book_inputs(self):
         c=self.cat()
         for p in ('tools/ci_alg_legacy_scope.py', '.github/workflows/algebraic-geometry-global-audit.yml'):
