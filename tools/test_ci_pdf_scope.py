@@ -65,6 +65,19 @@ class PdfScopeTests(unittest.TestCase):
         p='chapters/pl/extended_differentiation_integration/example.tex'
         r=decision(self.report(['extended_differentiation_integration'],[p]),w,self.evidence(w,[p]))
         self.assertTrue(r['required'])
+    def test_gmt_keeps_complete_book_dependency(self):
+        w='measure-theory-ch24'
+        ev=self.evidence(w)
+        self.assertFalse(decision(self.report(['commutative_algebra']),w,ev)['required'])
+        self.assertTrue(decision(self.report(['measure_theory']),w,ev)['required'])
+        self.assertTrue(decision(self.report(['geometric_measure_theory']),w,ev)['required'])
+    def test_measure_skipped_pdf_not_published_as_success(self):
+        from ci_pdf_scope import ME_GMT_WORKFLOWS, ME_GMT_SKIP_STATUS
+        for w in ME_GMT_WORKFLOWS:
+            source=(Path(__file__).resolve().parents[1]/'.github/workflows'/f'{w}.yml').read_text()
+            self.assertIn(ME_GMT_SKIP_STATUS,source)
+            self.assertIn("os.environ['SCOPE_OUTCOME'] == 'success'",source)
+            self.assertIn("os.environ['PDF_REQUIRED'] == 'false'",source)
     def test_missing_or_unresolved_scope_blocks(self):
         w='measure-theory-global'
         for report,imports in ((self.report(resolved=False),self.evidence(w)),(self.report(),{})):

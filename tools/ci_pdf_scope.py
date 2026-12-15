@@ -68,6 +68,15 @@ AM2_READER_INPUTS = {
 READER_IF = "        if: needs.scope.outputs.reader_required == 'true'\n"
 PDF_OR_READER_IF = "        if: needs.scope.outputs.required == 'true' || needs.scope.outputs.reader_required == 'true'\n"
 PDF_OR_READER_ARTIFACT_IF = "        if: always() && (needs.scope.outputs.required == 'true' || needs.scope.outputs.reader_required == 'true')\n"
+# Existing ME/GMT isolated chapter jobs also validate their complete book(s).
+# Their full-master inputs must stay in the scope until evidence reuse is enabled.
+ME_GMT_WORKFLOWS = {'measure-theory-ch15-lii-gate', *{f'measure-theory-ch{i}' for i in range(24,31)}}
+PDF_WORKFLOW_BOOKS.update({w: ('measure_theory',) if w=='measure-theory-ch15-lii-gate'
+                           else ('measure_theory','geometric_measure_theory')
+                           for w in ME_GMT_WORKFLOWS})
+ME_GMT_STATUS_ENV = "          SCOPE_OUTCOME: ${{ needs.scope.result }}\n          PDF_REQUIRED: ${{ needs.scope.outputs.required }}\n"
+ME_GMT_SKIP_STATUS = "              if (context.endswith('-pdf') and outcome == 'skipped'\n                      and os.environ['SCOPE_OUTCOME'] == 'success'\n                      and os.environ['PDF_REQUIRED'] == 'false'):\n                  print(f'{context}: NOT_REQUIRED; no new PDF status published')\n                  continue\n"
+
 # Execution order is the existing fixed-point order. The selected targets
 # and their actual candidate AUX producers are distinct in the report.
 AUX_EXECUTION_BOOKS = {
@@ -157,6 +166,12 @@ def execution_body(source, workflow):
                 once('      - name: '+name+'\n'+STEP_IF,'      - name: '+name+'\n')
             once('      - uses: actions/upload-artifact@v4\n'+ARTIFACT_IF,
                  '      - uses: actions/upload-artifact@v4\n        if: always()\n')
+        elif workflow in ME_GMT_WORKFLOWS:
+            once('  tests:\n'+NEEDS,'  tests:\n')
+            once('  pdf:\n'+NEEDS+JOB_IF,'  pdf:\n')
+            once('    needs: [tests, pdf, scope]\n','    needs: [tests, pdf]\n')
+            once(ME_GMT_STATUS_ENV,'')
+            once(ME_GMT_SKIP_STATUS,'')
         elif workflow in ANALYSIS_WRAPPERS:
             spec=ANALYSIS_WRAPPERS[workflow]
             job=spec['job']
