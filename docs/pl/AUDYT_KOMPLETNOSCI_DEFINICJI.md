@@ -8,6 +8,14 @@ Decyzja użytkownika 08.12.2026 po wykryciu niejawnego rozszerzenia ciała w DA-
 
 **S3 (redakcyjno-semantyczny):** jednoznaczne typy, przynależność i relacje obiektów, struktury macierzyste, parametry, kwantyfikatory i ich kolejność, zakresy indeksów, dziedziny, przeciwdziedziny, reguły działania, notacja oraz zakres i zmiany kontekstu lokalnego. Każda zmienna musi być związana lub jawnie ustalona. Dopuszczalne jest dziedziczenie jawnego, jednoznacznego kontekstu; nie wolno odtwarzać go z późniejszego dowodu lub intuicji specjalisty.
 
+### Kompletność kontekstowa S3 (15.12.2026)
+
+- Oznaczenia zwyczajowe i jednoznaczne w danej dziedzinie nie wymagają osobnego definiowania. Oznaczenia charakterystyczne dla skryptu, np. dysku lub okręgu jednostkowego, wystarczy ustalić raz przed pierwszym użyciem, jeżeli zachowują jednoznaczne znaczenie.
+- Dane, struktury i symbole wspólne rozdziału lub sekcji można ustalić na początku odpowiedniego zakresu. Nie powtarzaj ich mechanicznie w każdej definicji, tezie i dowodzie.
+- Każdy nowy lokalny symbol, zmiana znaczenia lub zakresu, nieoczywista mapa, parametr i indeks wymagają jawnego wprowadzenia przed użyciem, z typem, zakresem i kwantyfikacją odpowiednimi do treści. Nie zakładaj np. że homomorfizm strukturalny jest inkluzją bez takiego założenia.
+- Przy odczycie S3 sprawdź definicje, tezy, dowody, przykłady i tekst ciągły względem rzeczywiście obowiązującego kontekstu. Raportuj konkretne luki, nie brak sztucznej samodzielności jednostki. E3 korzysta z tego samego pokrycia dla przykładów, bez osobnej rundy.
+- Czysto notacyjne i redakcyjne doprecyzowanie zachowujące treść matematyczną wymaga jednego lokalnego odczytu zmienionych fragmentów, bez nowych rund stabilizacji lub sceptycznego odbioru. Udokumentuj zakres, równoważność oraz stare i nowe bloby. Nie nadaje to brakującego E3/DG-01; istotne zmiany poza naprawą kompletności podlegają zwykłym regułom.
+
 Oba kryteria stosuje się do każdej definicji, lematu, twierdzenia, wniosku, przykładu, konstrukcji i sformułowania w tekście ciągłym, już przy tworzeniu materiału, w odczycie naprawczym, stabilizacjach i odbiorze sceptycznym. Dla każdej jednostki raportuj osobno R3 i S3 (PASS/defekt/otwarte); jeden defekt może naruszać oba kryteria. DK-01 jest PASS tylko przy pełnym udokumentowanym pokryciu obu. Defekt blokuje nowy DG-01 również wtedy, gdy późniejszy dowód pozwala domyślić się poprawnego sformułowania.
 
 Przykład: „Niech t będzie elementem przestępnym” bez wskazania rozszerzenia i ciała, nad którym t jest przestępny, narusza S3; jeżeli brak założenia zmienia sens lub prawdziwość wyniku, narusza także R3. Poprawne ramy mogą mieć postać: „Niech K ⊂ L będą ciałami, a t ∈ L będzie przestępny nad K”, z dodatkowymi hipotezami zależnymi od konkretnego wyniku.

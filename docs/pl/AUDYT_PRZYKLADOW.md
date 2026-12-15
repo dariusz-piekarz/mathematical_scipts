@@ -6,7 +6,7 @@ Decyzja: 29.11.2026. Aktualizacja 04.12.2026: bezpośredni pełny odbiór E3 prz
 
 Kontrola dotyczy tylko przykładów, kontrprzykładów i obliczeń pełniących ich funkcję (również w uwagach, tekście ciągłym, rysunkach i zastosowaniach). Nie zastępuje audytu dowodów, języka, terminologii ani pełnego audytu rozdziału. Wynik ogólnego audytu ani historyczny PASS nie przenosi się automatycznie na status E3.
 
-- Określ obiekt, dane, dziedzinę, cel oraz założenia.
+- Określ obiekt, dane, dziedzinę, cel oraz założenia. Kompletność oznaczeń oceniaj według [kontekstowego S3](AUDYT_KOMPLETNOSCI_DEFINICJI.md): korzystaj z wcześniej jednoznacznie ustalonej notacji skryptu, rozdziału i sekcji, bez zbędnych powtórzeń. Wykorzystaj udokumentowany odczyt S3 dla przykładów, bez dublowania kontroli; czysto notacyjne korekty rozlicz jednym lokalnym odczytem bez stabilizacji.
 - Sprawdź dobrze określoność, istnienie i jednoznaczność tam, gdzie mają znaczenie, oraz wszystkie nietrywialne warunki stosowanej definicji.
 - Rozpisz każdy istotny rachunek, konstrukcję i przejście. Wskaż stosowany wynik i sprawdź jego hipotezy; poprawne, wystarczająco precyzyjne odwołanie zastępuje ponowne dowodzenie.
 - W kontrprzykładach wskaż własność zachodzącą i niezachodzącą oraz udowodnij obie, jeśli są istotne.
