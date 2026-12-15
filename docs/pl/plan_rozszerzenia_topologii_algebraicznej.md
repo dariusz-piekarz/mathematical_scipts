@@ -1479,3 +1479,9 @@ AT-00 (2295d523): przeczytano całe historyczne i obecne wprowadzenie. Zmienione
 Narastająco 213/214 kandydatów rozliczonych, wszystkie 214 przesiane, jeden otwarty (AT-24:20161). Nie zmieniano źródeł, grafu ani rejestrów; bez CI/PDF, resolvera, E3/DG-01 i ponawiania 287 relacji. Zamknięto przegląd kandydatów, nie pełną semantyczną bramkę archiwów. Nie deklaruje się tożsamości dawnych dowodów ani pełnego pokrycia całej nieetykietowanej treści na podstawie heurystyki.
 
 **AT-24 — Następnie:** rozliczenie jedynego otwartego kandydata (snopy drobne i acykliczność względem Gamma_c), ustalenie kanonicznego właściciela i zakresu ewentualnego uzupełnienia, następnie pozostałe świadectwa grafu niejawnego. Bez ponawiania 213 rozliczonych kandydatów, AT-00 ani matematyki. Globalne S, PR #67 i ręczna przeglądarka otwarte.
+
+### AT-24 — odbiór lokalny snopów drobnych (15.12.2026)
+
+AT-24: trzy nowe jednostki w sekcji 6 (122 wiersze 993–1114), teoria 2+1, przykład 1+1, R3/S3 3/3, merytoryczne DG-01 3/3 i E3 1/1 PASS. Stary zakres 213 fragmentów niezmieniony. Aktualne CI/PDF/resolver i formalizacja otwarte. Źródło końcowe `7171b9d645c377281f9122f04503babb9cdfc111`, commit `d385ee5fc2eff4b508301bdee9bc89d5da77b220`. 11/11 zapisanych zależności zgodnych na ITER6 i gałęzi naprawczej. Raport: `audits/algebraic_topology/2026-12-15-AT-24-fine-sheaves-material-acceptance.md`. Lokalnie rozliczono 214/214 kandydatów; aktywne ITER6 pozostaje 213/214 do scalenia. W czterech rejestrach na gałęzi naprawczej odnotowano oczekujący odbiór, bez nadawania formalnego E3/DG-01 dla nowego bloba. Właściciel AT-24 przekazuje zakres do centralnego odbioru i zwalnia przydział merytoryczny. Globalne S, archiwa i przeglądarka odrębnie.
+
+**AT-24 — Następnie:** centralne uzgodnienie i odbiór techniczny zmienionego zakresu, potem formalizacja i integracja. Bez ponawiania matematyki.
