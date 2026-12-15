@@ -30,6 +30,7 @@ REFERENCE_GATE_ONLY = {'tools/check_math_standards.py','tools/scoped_merge_gate.
                        '.github/workflows/scoped-merge-evidence-pilot.yml',
                        '.github/workflows/ci-scope-contract.yml'}
 RTPC_WORKFLOW = '.github/workflows/rtpc-fsg-validation.yml'
+ALIAS_FILE = 'application/config/ALIASY_PO_SCALENIACH.json'
 # Exact executable inputs of the integrated RTPC validation job. Do not infer
 # ownership from a test's name alone; keep this list tied to that job.
 RTPC_TEST_INPUTS = {
@@ -73,7 +74,56 @@ def catalog(root):
 def book_paths(b):
     return {b['entrypoint'],*b['chapters'],*b.get('supplements',[])}
 
-def route(before,after,changed,*,rtpc_validation_unchanged=False):
+def qualified_alias_delta(before, after):
+    """Classify a validated change of qualified alias mappings, not arbitrary JSON."""
+    if not isinstance(before,dict) or not isinstance(after,dict):
+        return None
+    if {k:v for k,v in before.items() if k!='qualified_label_aliases'} != {
+            k:v for k,v in after.items() if k!='qualified_label_aliases'}:
+        return None
+    def parse(obj):
+        rows=obj.get('qualified_label_aliases')
+        if not isinstance(rows,list):
+            raise ValueError('Missing qualified alias list')
+        result={}
+        for row in rows:
+            if (not isinstance(row,dict) or set(row)!={'old_document','old_label',
+                    'target_document','target_label'} or
+                    not all(isinstance(v,str) and v for v in row.values())):
+                raise ValueError('Unknown qualified alias schema')
+            old=row['old_document']+'::'+row['old_label']
+            new=row['target_document']+'::'+row['target_label']
+            if (not all(re.fullmatch(r'[A-Z][A-Z0-9]*-[0-9]{2,}[A-Z]?::[^:]+.*', x)
+                        for x in (old,new)) or old==new or old in result):
+                raise ValueError('Invalid or duplicate qualified alias')
+            result[old]=[row['target_document'],row['target_label']]
+        return result
+    try:
+        old,new=parse(before),parse(after)
+    except ValueError:
+        return None
+    return [{'key':k,'before':old.get(k),'after':new.get(k)}
+            for k in sorted(old.keys()|new.keys()) if old.get(k)!=new.get(k)]
+
+
+def alias_reference_scope(base,candidate,delta):
+    """Include actual old/new alias endpoints and importers, not every book."""
+    ids=set()
+    keys={row['key'] for row in delta}
+    all_docs=base.docs.keys()|candidate.docs.keys()
+    for row in delta:
+        ids.add(row['key'].split('::',1)[0])
+        for endpoint in (row['before'],row['after']):
+            if endpoint:
+                ids.add(endpoint[0])
+        if row['after'] and candidate.labels[tuple(row['after'])]!=1:
+            raise ValueError('Missing or ambiguous changed alias target: '+row['key'])
+    for snap in (base,candidate):
+        ids.update(src for src,cmd,label,status,dst in snap.refs if label in keys)
+    return ids & all_docs
+
+
+def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=None):
     bdata,bbooks=before
     cdata,cbooks=after
     paths={}
@@ -123,6 +173,8 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False):
             selected |= paths[p]
         elif p.startswith('drafts/pl/') and len(p.split('/'))>3 and p.split('/')[2] in all_books:
             selected.add(p.split('/')[2])
+        elif p==ALIAS_FILE and alias_delta is not None:
+            reasons[p]='qualified_alias_reference_delta'
         elif p in REFERENCE_GATE_ONLY:
             full=True
         elif p==RTPC_WORKFLOW:
@@ -149,7 +201,8 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False):
     if full:
         selected |= all_books
     return {'full':full,'books':sorted(selected),'compile_books':sorted(compile_books),
-            'reference_required':bool(selected or full),
+            'reference_required':bool(selected or full or (ALIAS_FILE in changed and alias_delta)),
+            'alias_delta':alias_delta if ALIAS_FILE in changed else None,
             'rtpc_required':rtpc_required,'changed_paths':sorted(changed),
             'scope_resolved':not unresolved,'unclassified_paths':sorted(unresolved),
             'classification_reasons':reasons}
@@ -285,7 +338,16 @@ def main():
             raise ValueError('Checkout identity mismatch')
     changed=set(git(a.candidate_root,'diff','--name-only','--no-renames','-z',a.base_sha,a.candidate_sha).decode().split('\0'))-{''}
     before,after=catalog(a.base_root),catalog(a.candidate_root)
-    report=route(before,after,changed,rtpc_validation_unchanged=same_rtpc_execution(a.base_root,a.candidate_root) if RTPC_WORKFLOW in changed else False)
+    alias_delta=None
+    if ALIAS_FILE in changed:
+        try:
+            alias_delta=qualified_alias_delta(
+                json.loads((a.base_root/ALIAS_FILE).read_text(encoding='utf-8-sig')),
+                json.loads((a.candidate_root/ALIAS_FILE).read_text(encoding='utf-8-sig')))
+        except (OSError,ValueError):
+            pass  # Unknown schema or missing input blocks routing.
+    report=route(before,after,changed,rtpc_validation_unchanged=same_rtpc_execution(a.base_root,a.candidate_root) if RTPC_WORKFLOW in changed else False,
+                 alias_delta=alias_delta)
     report.update(base_sha=a.base_sha,candidate_sha=a.candidate_sha)
     if not report['scope_resolved']:
         report['passed']=False
@@ -323,6 +385,8 @@ def main():
         report['unindexed_supplements']=sorted(bs|cs)
         if report['full']:
             ids |= b.docs.keys()|c.docs.keys()
+        if report['alias_delta']:
+            ids |= alias_reference_scope(b,c,report['alias_delta'])
         approvals,aliases=migration_inputs(a.base_root,a.candidate_root)
         refs=gate(b,c,ids,approvals=approvals,aliases=aliases)
         report['references']=refs

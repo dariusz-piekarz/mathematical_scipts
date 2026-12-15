@@ -52,6 +52,14 @@ jobs:
           printf 'BASE=%s\n' "$BASE" >> "$GITHUB_ENV"
           git worktree add --detach "$RUNNER_TEMP/scope-base" "$BASE"
           python tools/ci_scope_router.py --base-root "$RUNNER_TEMP/scope-base" --candidate-root . --base-sha "$BASE" --candidate-sha "$GITHUB_SHA" --route-only --report scope-route.json
+      - name: Independent alias-consumer regression (no TeX compilation)
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --name-only "$BASE" "$GITHUB_SHA" -- application/config/ALIASY_PO_SCALENIACH.json | grep -q .; then
+            PYTHONPATH=application/tests python -m unittest -v test_latex_parser.ParserTests.test_measure_theory_cutover_stable_document_identity
+          fi
       - name: Scoped reference indices and terminology regression gate
         if: github.event_name == 'pull_request'
         shell: bash

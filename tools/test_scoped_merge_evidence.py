@@ -5,7 +5,7 @@ from collections import Counter
 from check_math_standards import context_scan, apply_approval, export_context_approvals
 from scoped_merge_gate import Snapshot, gate
 from ci_input_fingerprint import fingerprint
-from ci_scope_router import route, terminology, catalog_scope, require_index_coverage, rtpc_execution_body, migration_inputs
+from ci_scope_router import route, terminology, catalog_scope, require_index_coverage, rtpc_execution_body, migration_inputs, qualified_alias_delta, alias_reference_scope
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -242,12 +242,43 @@ class RoutingTests(unittest.TestCase):
             self.assertEqual(r['compile_books'],[])
             self.assertFalse(r['full'])
             self.assertFalse(r['rtpc_required'])
+    def test_qualified_alias_delta_is_reference_only(self):
+        old={'qualified_label_aliases':[],'label_aliases':[]}
+        new={**old,'qualified_label_aliases':[{'old_document':'LIE-01','old_label':'a',
+             'target_document':'LIE-02','target_label':'b'}]}
+        delta=qualified_alias_delta(old,new)
+        self.assertEqual(len(delta),1)
+        r=route(self.cat(),self.cat(),{'application/config/ALIASY_PO_SCALENIACH.json'},
+                alias_delta=delta)
+        self.assertTrue(r['scope_resolved'])
+        self.assertTrue(r['reference_required'])
+        self.assertFalse(r['rtpc_required'])
+        self.assertFalse(r['full'])
+        self.assertEqual(r['compile_books'],[])
+        self.assertEqual(qualified_alias_delta(new,new),[])
+        self.assertIsNone(qualified_alias_delta(old,{**new,'label_aliases':[{}]}))
+        self.assertIsNone(qualified_alias_delta(old,{**new,'qualified_label_aliases':
+                          new['qualified_label_aliases']*2}))
     def test_unknown_does_not_expand_a_known_book(self):
         p='tools/tests/test_unknown.py'
         r=route(self.cat(),self.cat(),{'chapters/pl/lie/a.tex',p})
         self.assertFalse(r['scope_resolved'])
         self.assertEqual(r['compile_books'],['lie_algebras'])
         self.assertFalse(r['rtpc_required'])
+    def test_alias_scope_includes_actual_importers_and_checks_target(self):
+        from scoped_merge_gate import Snapshot
+        from collections import Counter
+        docs={d:(d,'hash') for d in ('LIE-01','LIE-02','AP-01','FA-01')}
+        base=Snapshot(docs,Counter({('AP-01','atlasref','LIE-01::a','resolved','LIE-01'):1}),
+                      Counter({('LIE-01','a'):1}))
+        candidate=Snapshot(docs,Counter({('AP-01','atlasref','LIE-01::a','alias_resolved','LIE-02'):1}),
+                           Counter({('LIE-02','b'):1}))
+        delta=[{'key':'LIE-01::a','before':None,'after':['LIE-02','b']}]
+        self.assertEqual(alias_reference_scope(base,candidate,delta),
+                         {'LIE-01','LIE-02','AP-01'})
+        candidate.labels.clear()
+        with self.assertRaises(ValueError):
+            alias_reference_scope(base,candidate,delta)
     def test_unknown_cannot_erase_real_rtpc_dependency(self):
         r=route(self.cat(),self.cat(),{'chapters/pl/fa/a.tex','unknown'})
         self.assertFalse(r['scope_resolved'])
