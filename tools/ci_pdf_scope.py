@@ -87,7 +87,7 @@ def execution_body(source, workflow):
             job,step=('validate','Compile until auxiliary files stabilize') if workflow=='aa-tg-validation' else ('da','Compile DA and its auxiliary-file dependency closure')
             once('  '+job+':\n'+NEEDS,'  '+job+':\n')
             once('      - name: Install TeX\n'+STEP_IF,'      - name: Install TeX\n')
-            once('      - name: '+step+'\n'+STEP_IF+'        env:\n          SCOPE_BOOKS: ${{ join(fromJSON(needs.scope.outputs.books), ' ') }}\n','      - name: '+step+'\n')
+            once('      - name: '+step+'\n'+STEP_IF+"        env:\n          SCOPE_BOOKS: ${{ join(fromJSON(needs.scope.outputs.books), ' ') }}\n",'      - name: '+step+'\n')
             old='for book in '+' '.join(AUX_EXECUTION_BOOKS[workflow])+'; do'
             expected=3 if workflow=='aa-tg-validation' else 2
             if body.count('for book in $SCOPE_BOOKS; do')!=expected:
