@@ -34,7 +34,12 @@ permissions:
   contents: read
 
 jobs:
+  scope:
+    uses: ./.github/workflows/ci-pdf-scope.yml
+    with:
+      workflow: graph-and-knot-algorithms
   finite-models:
+    needs: scope
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -98,6 +103,8 @@ jobs:
         run: python3 tools/tests/test_graph_and_knot_dual_trees.py
 
   chapter-pdf:
+    needs: scope
+    if: needs.scope.outputs.required == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:

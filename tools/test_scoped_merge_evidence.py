@@ -5,7 +5,7 @@ from collections import Counter
 from check_math_standards import context_scan, apply_approval, export_context_approvals
 from scoped_merge_gate import Snapshot, gate
 from ci_input_fingerprint import fingerprint
-from ci_scope_router import route, terminology, catalog_scope, require_index_coverage, rtpc_execution_body, migration_inputs
+from ci_scope_router import route, terminology, catalog_scope, require_index_coverage, rtpc_execution_body, migration_inputs, qualified_alias_delta, alias_reference_scope, reviewed_noncompile_rows, classify_reviewed_noncompile
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -227,11 +227,99 @@ class RoutingTests(unittest.TestCase):
         self.assertFalse(r['rtpc_required'])
     def test_rtpc_source_runs_rtpc(self):
         self.assertTrue(route(self.cat(),self.cat(),{'chapters/pl/fa/a.tex'})['rtpc_required'])
-    def test_shared_or_unknown_is_full(self):
-        for p in ('application/config/ALIASY_PO_SCALENIACH.json','latex/pl/shared.sty','chapters/pl/unknown.tex'):
+    def test_declared_shared_tex_is_full(self):
+        r=route(self.cat(),self.cat(),{'latex/pl/shared.sty'})
+        self.assertTrue(r['scope_resolved'])
+        self.assertTrue(r['full'])
+        self.assertTrue(r['rtpc_required'])
+    def test_unknown_blocks_without_scheduling_every_book(self):
+        for p in ('application/config/ALIASY_PO_SCALENIACH.json',
+                  'chapters/pl/unknown.tex','tools/tests/test_unknown.py',
+                  'archive/pl/unknown.tex'):
             r=route(self.cat(),self.cat(),{p})
-            self.assertTrue(r['full'])
-            self.assertTrue(r['rtpc_required'])
+            self.assertFalse(r['scope_resolved'])
+            self.assertEqual(r['unclassified_paths'],[p])
+            self.assertEqual(r['compile_books'],[])
+            self.assertFalse(r['full'])
+            self.assertFalse(r['rtpc_required'])
+    def test_qualified_alias_delta_is_reference_only(self):
+        old={'qualified_label_aliases':[],'label_aliases':[]}
+        new={**old,'qualified_label_aliases':[{'old_document':'LIE-01','old_label':'a',
+             'target_document':'LIE-02','target_label':'b'}]}
+        delta=qualified_alias_delta(old,new)
+        self.assertEqual(len(delta),1)
+        r=route(self.cat(),self.cat(),{'application/config/ALIASY_PO_SCALENIACH.json'},
+                alias_delta=delta)
+        self.assertTrue(r['scope_resolved'])
+        self.assertTrue(r['reference_required'])
+        self.assertFalse(r['rtpc_required'])
+        self.assertFalse(r['full'])
+        self.assertEqual(r['compile_books'],[])
+        self.assertEqual(qualified_alias_delta(new,new),[])
+        self.assertIsNone(qualified_alias_delta(old,{**new,'label_aliases':[{}]}))
+        self.assertIsNone(qualified_alias_delta(old,{**new,'qualified_label_aliases':
+                          new['qualified_label_aliases']*2}))
+    def test_noncompile_registry_is_blob_and_consumer_bound(self):
+        path='archive/pl/example/old.tex'
+        sha='a'*40
+        row={'path':path,'blob':sha,'kind':'test','tests':['test_ap_migration'],
+             'allowed_consumers':['application/tests/test_ap_migration.py']}
+        rows=reviewed_noncompile_rows({'schema_version':1,'entries':[row]})
+        tree={path:('100644','blob',sha)}
+        scope=classify_reviewed_noncompile(rows,{path},{},tree,lambda p:row['allowed_consumers'])
+        self.assertEqual(scope,{path:row})
+        r=route(self.cat(),self.cat(),{path},reviewed_noncompile=scope)
+        self.assertTrue(r['scope_resolved'])
+        self.assertFalse(r['rtpc_required'])
+        self.assertEqual(r['compile_books'],[])
+        self.assertEqual(r['independent_tests'],['test_ap_migration'])
+        for bad in ({path:('100644','blob','b'*40)},{path:('120000','blob',sha)}):
+            self.assertEqual(classify_reviewed_noncompile(rows,{path},{},bad,lambda p:[]),{})
+        self.assertEqual(classify_reviewed_noncompile(rows,{path},{},tree,
+                         lambda p:['books/pl/functional_analysis.tex']),{})
+        self.assertFalse(route(self.cat(),self.cat(),{path})['scope_resolved'])
+        with self.assertRaises(ValueError):
+            reviewed_noncompile_rows({'schema_version':1,'entries':[row,row]})
+    def test_migration_fixture_is_independent_test_input(self):
+        c=self.cat()
+        p='application/tests/canonical_migration_fixture.py'
+        r=route(c,c,{p})
+        self.assertTrue(r['scope_resolved'])
+        self.assertFalse(r['rtpc_required'])
+        self.assertEqual(r['compile_books'],[])
+        self.assertEqual(r['independent_tests'],
+                         ['test_algebraic_geometry_graph','test_ap_migration'])
+        for p,name in [('application/tests/test_ap_migration.py','test_ap_migration'),
+                       ('application/tests/test_algebraic_geometry_graph.py','test_algebraic_geometry_graph')]:
+            r=route(c,c,{p})
+            self.assertTrue(r['scope_resolved'])
+            self.assertEqual(r['independent_tests'],[name])
+            self.assertFalse(r['rtpc_required'])
+        self.assertFalse(route(c,c,{'application/tests/test_ap_unknown.py'})['scope_resolved'])
+    def test_unknown_does_not_expand_a_known_book(self):
+        p='tools/tests/test_unknown.py'
+        r=route(self.cat(),self.cat(),{'chapters/pl/lie/a.tex',p})
+        self.assertFalse(r['scope_resolved'])
+        self.assertEqual(r['compile_books'],['lie_algebras'])
+        self.assertFalse(r['rtpc_required'])
+    def test_alias_scope_includes_actual_importers_and_checks_target(self):
+        from scoped_merge_gate import Snapshot
+        from collections import Counter
+        docs={d:(d,'hash') for d in ('LIE-01','LIE-02','AP-01','FA-01')}
+        base=Snapshot(docs,Counter({('AP-01','atlasref','LIE-01::a','resolved','LIE-01'):1}),
+                      Counter({('LIE-01','a'):1}))
+        candidate=Snapshot(docs,Counter({('AP-01','atlasref','LIE-01::a','alias_resolved','LIE-02'):1}),
+                           Counter({('LIE-02','b'):1}))
+        delta=[{'key':'LIE-01::a','before':None,'after':['LIE-02','b']}]
+        self.assertEqual(alias_reference_scope(base,candidate,delta),
+                         {'LIE-01','LIE-02','AP-01'})
+        candidate.labels.clear()
+        with self.assertRaises(ValueError):
+            alias_reference_scope(base,candidate,delta)
+    def test_unknown_cannot_erase_real_rtpc_dependency(self):
+        r=route(self.cat(),self.cat(),{'chapters/pl/fa/a.tex','unknown'})
+        self.assertFalse(r['scope_resolved'])
+        self.assertTrue(r['rtpc_required'])
     def test_report_only_does_not_reindex(self):
         self.assertFalse(route(self.cat(),self.cat(),{'audits/lie/report.md','catalog/audit_registry.json'})['reference_required'])
     def test_old_unrelated_terminology_is_not_blocking(self):
@@ -302,9 +390,15 @@ class ActualScopeTests(unittest.TestCase):
         self.assertTrue(r['reference_required'])
         self.assertFalse(r['rtpc_required'])
         for p in ('tools/tests/test_functional_analysis_ch15b.py','latex/pl/shared.tex',
-                  'tools/tests/test_complex_analysis_i_shared.py','chapters/pl/functional_analysis/01.tex'):
-            self.assertTrue(route(old,new,paths|{p})['rtpc_required'],p)
-        self.assertTrue(route(self.cat(),self.cat(),{'tools/tests/test_complex_analysis_i_ch30.py'})['rtpc_required'])
+                  'chapters/pl/functional_analysis/01.tex'):
+            r=route(old,new,paths|{p})
+            self.assertTrue(r['scope_resolved'],p)
+            self.assertTrue(r['rtpc_required'],p)
+        for c,p in ((old,'tools/tests/test_complex_analysis_i_shared.py'),
+                    (self.cat(),'tools/tests/test_complex_analysis_i_ch30.py')):
+            r=route(c,c,{p})
+            self.assertFalse(r['scope_resolved'])
+            self.assertFalse(r['rtpc_required'])
 
     def test_rtpc_preamble_is_not_exempt(self):
         c=self.cat()
@@ -343,7 +437,60 @@ class IndependentCompileScopeTests(unittest.TestCase):
         c=self.cat()
         r=route(c,c,{'tools/ci_scope_router.py','tools/check_math_standards.py'})
         self.assertTrue(r['full'])
+        self.assertEqual(r['compile_books'],[])
         self.assertFalse(r['rtpc_required'])
+    def test_pdf_contract_changes_do_not_rebuild_index(self):
+        from ci_scope_router import PDF_CONTRACT_ONLY
+        c=self.cat()
+        for p in PDF_CONTRACT_ONLY:
+            r=route(c,c,{p})
+            self.assertTrue(r['scope_resolved'],p)
+            self.assertFalse(r['reference_required'],p)
+            self.assertFalse(r['rtpc_required'],p)
+            self.assertEqual(r['compile_books'],[],p)
+        r=route(c,c,{'tools/ci_op_shared_pdf.py','chapters/pl/lie_algebras/01.tex'})
+        self.assertTrue(r['reference_required'])
+        self.assertEqual(r['compile_books'],['lie_algebras'])
+    def test_atlas_scope_contract_is_not_book_input(self):
+        c=self.cat()
+        for p in ('tools/ci_atlas_scope.py', '.github/workflows/mathematical-library-app.yml'):
+            r=route(c,c,{p})
+            self.assertTrue(r['scope_resolved'],p)
+            self.assertFalse(r['reference_required'],p)
+            self.assertFalse(r['rtpc_required'],p)
+            self.assertEqual(r['compile_books'],[],p)
+    def test_alg_legacy_contract_inputs_are_not_book_inputs(self):
+        c=self.cat()
+        for p in ('tools/ci_alg_legacy_scope.py', '.github/workflows/algebraic-geometry-global-audit.yml'):
+            r=route(c,c,{p})
+            self.assertTrue(r['scope_resolved'],p)
+            self.assertFalse(r['reference_required'],p)
+            self.assertFalse(r['rtpc_required'],p)
+            self.assertEqual(r['compile_books'],[],p)
+    def test_listing_preview_inputs_are_not_book_inputs(self):
+        c=self.cat()
+        for p in ('tools/ci_listing_preview.py', '.github/workflows/global-code-listings.yml',
+                  'tools/tests/fixtures/code_listings_preview.tex'):
+            r=route(c,c,{p})
+            self.assertTrue(r['scope_resolved'],p)
+            self.assertFalse(r['reference_required'],p)
+            self.assertFalse(r['rtpc_required'],p)
+            self.assertEqual(r['compile_books'],[],p)
+    def test_ap_proposal_is_executable_test_input(self):
+        c=self.cat()
+        p='audits/commutative_algebra/2026-12-12-AP-01-04-alias-proposal-11.json'
+        r=route(c,c,{p})
+        self.assertTrue(r['scope_resolved'])
+        self.assertEqual(r['independent_tests'],['test_ap_migration'])
+        self.assertFalse(r['rtpc_required'])
+        self.assertFalse(r['compile_books'])
+    def test_reference_full_does_not_expand_known_compile_scope(self):
+        c=self.cat()
+        r=route(c,c,{'tools/ci_scope_router.py','tools/test_am2_ci_cache.py'})
+        self.assertTrue(r['scope_resolved'])
+        self.assertTrue(r['full'])
+        self.assertEqual(r['compile_books'],['functional_analysis'])
+        self.assertTrue(r['rtpc_required'])
     def test_shared_compile_input_still_runs(self):
         c=self.cat()
         r=route(c,c,{'tools/ci_scope_router.py','shared/pl/macros.tex'})

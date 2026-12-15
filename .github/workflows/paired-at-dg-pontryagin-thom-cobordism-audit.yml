@@ -17,7 +17,12 @@ on:
   workflow_call:
 
 jobs:
+  scope:
+    uses: ./.github/workflows/ci-pdf-scope.yml
+    with:
+      workflow: paired-at-dg-pontryagin-thom-cobordism-audit
   compile-reviewed-pair-with-prerequisite-chapters:
+    needs: scope
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,15 +34,18 @@ jobs:
       - name: AT-DG comparative proof and source preservation regressions
         run: python3 -m unittest discover -s application/tests -p 'test_at_dg_pairwise_17_19.py' -v
       - name: Install LaTeX and PDF inspection utilities
+        if: contains(fromJSON(needs.scope.outputs.books), 'algebraic_topology')
         run: |
           sudo apt-get update -qq
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
             texlive-latex-base texlive-latex-recommended texlive-latex-extra \
             texlive-pictures texlive-lang-polish texlive-fonts-recommended lmodern poppler-utils
       - name: Copy canonical AT master with current chapter order
+        if: contains(fromJSON(needs.scope.outputs.books), 'algebraic_topology')
         working-directory: books/pl
         run: cp algebraic_topology.tex audit_at_17_dg19.tex
       - name: Triple-compile LaTeX and require stable, resolved references
+        if: contains(fromJSON(needs.scope.outputs.books), 'algebraic_topology')
         working-directory: books/pl
         run: |
           pdflatex -interaction=nonstopmode -halt-on-error -file-line-error audit_at_17_dg19.tex > audit_at_17_dg19_pass1.log
@@ -55,7 +63,7 @@ jobs:
           fi
           pdfinfo audit_at_17_dg19.pdf | grep -E '^Pages:'
       - name: Upload PDF and compilation logs
-        if: always()
+        if: always() && contains(fromJSON(needs.scope.outputs.books), 'algebraic_topology')
         uses: actions/upload-artifact@v4
         with:
           name: at17-dg19-PT-cobordism-full-book-pdf
@@ -68,6 +76,8 @@ jobs:
           if-no-files-found: warn
 
   compile-DG-01-20-source-book:
+    needs: scope
+    if: contains(fromJSON(needs.scope.outputs.books), 'differential_geometry_and_topology')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

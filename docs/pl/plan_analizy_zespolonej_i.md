@@ -3009,3 +3009,9 @@ Raport `audits/complex_analysis_i/2026-12-15-AZ1-global-consistency-35.md`. Baza
 Raport `audits/complex_analysis_i/2026-12-15-AZ1-36-activation-01.md`. Baza 6dae83f44bc1094fd057d9fd7d6200a408b5babf, aktywny blob 9253fbc644912e763c347bbb3d1564b2c34a774a; zachowano 2+1 i R3/S3 16/16, 12/12 dowodów, pięć sekcji. Celowana kwerenda archiwalna rozliczona z ograniczeniem pełnej historii. Master, katalog, manifest, cztery rejestry, regresje. Formalne E3/DG-01 i CI/PDF/resolver otwarte.
 
 **AZ1-36 — Następnie:** centralny odbiór zakresowy CI/PDF i resolvera, formalizacja E3/DG-01 po dowodach technicznych. Bez ponawiania matematyki.
+
+### 15.12.2026 — AZ I, przyrostowa spójność S (36/36)
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-global-consistency-36.md`. PR #71 scalony d8ef8bc85a500bf0c6843a4965800a97199a2f4a; S 36/36 zakresowo, 378 wcześniejszych przypisań (343 zgodne, 35 tylko master), 19 nowych (master, 9 jawnych i 9 niejawnych właścicieli). 17/17 celów, 34 atlasref, 28 odsyłaczy lokalnych, 17 etykiet. Zachowano E3/DG-01, CI/PDF 49561657401 i resolver 49561657479. Bez ponawiania matematyki i kompilacji. Pełny graf niejawny i historia pozostają otwarte. Zakres 36/50.
+
+**AZ1-37 — Następnie:** rozpoznanie materiałowe twierdzenia Mittag-Lefflera, zadanych części głównych na płaszczyźnie i obszarach, z rozliczeniem AZ1-13/15/35/36 oraz archiwów ALG dotyczących krzywych. Bez ponawiania AZ1-01–36.

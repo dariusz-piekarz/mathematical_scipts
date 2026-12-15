@@ -16,7 +16,12 @@ on:
   workflow_call:
 
 jobs:
+  scope:
+    uses: ./.github/workflows/ci-pdf-scope.yml
+    with:
+      workflow: global-geometry-topology-audit
   audit-unmerged-volumes:
+    needs: scope
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -50,6 +55,8 @@ jobs:
           if-no-files-found: error
 
   compile-AG-book-with-canonical-shared-proofs:
+    needs: scope
+    if: needs.scope.outputs.required == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

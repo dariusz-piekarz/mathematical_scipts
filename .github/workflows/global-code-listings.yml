@@ -9,6 +9,7 @@ on:
       - 'books/pl/*.tex'
       - 'application/config/preambles/*.tex'
       - 'tools/sync_code_listings.py'
+      - 'tools/ci_listing_preview.py'
       - 'tools/tests/fixtures/code_listings_preview.tex'
       - '.github/workflows/global-code-listings.yml'
   workflow_dispatch:
@@ -21,14 +22,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Route standalone preview from exact inputs
+        id: preview
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/ci_listing_preview.py --event "$GITHUB_EVENT_NAME" --before "$CI_BEFORE" --head "$GITHUB_SHA" --output "$GITHUB_OUTPUT"
       - name: Verify all book and Atlas preambles use the canonical style
         run: python3 tools/sync_code_listings.py --check
       - name: Compile Python, Julia and Lean 4 listings with pdflatex
+        if: steps.preview.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: tools/tests/fixtures/code_listings_preview.tex
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Inspect compilation diagnostics
+        if: steps.preview.outputs.required == 'true'
         run: |
           pdf=$(find . -name code_listings_preview.pdf -print -quit)
           log=$(find . -name code_listings_preview.log -print -quit)
@@ -37,6 +47,7 @@ jobs:
             exit 1
           fi
       - name: Upload code preview
+        if: steps.preview.outputs.required == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: global-code-listings-preview

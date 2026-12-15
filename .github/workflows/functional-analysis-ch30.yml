@@ -19,7 +19,12 @@ on:
 permissions:
   contents: read
 jobs:
+  scope:
+    uses: ./.github/workflows/ci-pdf-scope.yml
+    with:
+      workflow: functional-analysis-ch30
   audit-ch30:
+    needs: scope
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -34,16 +39,19 @@ jobs:
       - name: Verify active migration and consumers
         run: python3 application/tests/test_operator_theory_af30_migration.py
       - name: Compile actual OP master
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: operator_theory.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Verify OP diagnostics
+        if: needs.scope.outputs.required == 'true'
         run: |
           test -s books/pl/operator_theory.pdf
           if grep -Ei 'Undefined control sequence|undefined references|multiply defined labels|Overfull \\hbox|Missing character' books/pl/operator_theory.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
+        if: needs.scope.outputs.required == 'true'
         with:
           name: migrated-af30-op-pdf
           path: |

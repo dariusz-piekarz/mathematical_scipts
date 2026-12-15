@@ -75,9 +75,16 @@ class PairedProofAudit(unittest.TestCase):
             pos = s.index(r"\begin{twierdzenie}[Mayer--Vietoris dla form]")
             end = s.index(r"\end{proof}", pos)
             block = s[pos:end]
+            # AT-09 now specifies every cochain degree explicitly.
+            # DG-10 retains the degree-suppressed notation.
+            difference = (r"s_k(\alpha,\beta)=\beta|_{U\cap V}-\alpha|_{U\cap V}"
+                          if key == "AT09" else
+                          r"s(\alpha,\beta)=\beta|_{U\cap V}-\alpha|_{U\cap V}")
+            boundary = (r"\delta^{k-1}[\gamma]=[\eta]"
+                        if key == "AT09" else r"\delta[\gamma]=[\eta]")
             for term in (
-                r"s(\alpha,\beta)=",
-                r"\delta[\gamma]",
+                difference,
+                boundary,
                 r"\dd\alpha",
                 r"\dd\beta",
                 r"\rho_U",

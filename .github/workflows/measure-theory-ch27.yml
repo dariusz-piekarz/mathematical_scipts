@@ -28,7 +28,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  scope:
+    uses: ./.github/workflows/ci-pdf-scope.yml
+    with:
+      workflow: measure-theory-ch27
   tests:
+    needs: scope
     name: GMT chapter 04 source and mathematical regressions
     runs-on: ubuntu-latest
     steps:
@@ -49,6 +54,8 @@ jobs:
         run: python -m unittest discover -s tools/tests -p 'test_measure_theory_book_integrity.py' -v
 
   pdf:
+    needs: scope
+    if: needs.scope.outputs.required == 'true'
     name: GMT chapter 04 and complete ME/GMT PDFs
     runs-on: ubuntu-latest
     steps:
@@ -189,7 +196,7 @@ jobs:
   report-statuses:
     name: Publish tests and PDF results as readable commit statuses
     if: ${{ always() }}
-    needs: [tests, pdf]
+    needs: [tests, pdf, scope]
     runs-on: ubuntu-latest
     permissions:
       statuses: write
@@ -199,6 +206,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TESTS_OUTCOME: ${{ needs.tests.result }}
           PDF_OUTCOME: ${{ needs.pdf.result }}
+          SCOPE_OUTCOME: ${{ needs.scope.result }}
+          PDF_REQUIRED: ${{ needs.scope.outputs.required }}
         run: |
           python - <<'PY'
           import json
@@ -219,6 +228,11 @@ jobs:
           )
           failures = []
           for context, outcome in outcomes.items():
+              if (context.endswith('-pdf') and outcome == 'skipped'
+                      and os.environ['SCOPE_OUTCOME'] == 'success'
+                      and os.environ['PDF_REQUIRED'] == 'false'):
+                  print(f'{context}: NOT_REQUIRED; no new PDF status published')
+                  continue
               state = {'success': 'success', 'failure': 'failure'}.get(outcome, 'error')
               payload = {
                   'state': state,

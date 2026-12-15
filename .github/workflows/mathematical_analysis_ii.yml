@@ -40,7 +40,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  scope:
+    uses: ./.github/workflows/ci-pdf-scope.yml
+    with:
+      workflow: mathematical_analysis_ii
   validate:
+    needs: scope
     # The long-lived draft PR is already covered by scoped push checks.
     # Run full PR validation again when it becomes ready for review.
     if: ${{ !(github.event_name == 'pull_request' && github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'biblioteka-matematyczna-iteracja-6') }}
@@ -53,8 +58,10 @@ jobs:
           CI_BEFORE: ${{ github.event.before }}
         run: python3 tools/validate_ci_request.py --workflow mathematical_analysis_ii --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
       - name: Install LaTeX
+        if: needs.scope.outputs.required == 'true' || needs.scope.outputs.reader_required == 'true'
         run: sudo apt-get update && sudo apt-get install -y texlive-latex-extra texlive-fonts-recommended texlive-lang-polish texlive-science lmodern poppler-utils python3-pil
       - name: Bootstrap RTPC auxiliary reference context
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: |
@@ -64,12 +71,14 @@ jobs:
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Generate RTPC external labels
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: extended_differentiation_integration.tex
           working_directory: books/pl
           args: -g -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Compile book
+        if: needs.scope.outputs.required == 'true'
         working-directory: books/pl
         # PGFPlots 3D surfaces need additional TeX memory; retain full resolution.
         env:
@@ -85,11 +94,12 @@ jobs:
           done
           if grep -E 'There were undefined references|There were multiply-defined labels|LaTeX Warning: Reference .* undefined|destination with the same identifier|Label\(s\) may have changed|Rerun to get cross-references right|Rerun to get outlines right' mathematical_analysis_ii.log; then exit 1; fi
       - name: Compile every AM2 TikZ figure with the Atlas reader renderer
+        if: needs.scope.outputs.reader_required == 'true'
         run: |
           /usr/bin/python3 application/scripts/test_audit_figure_png.py
           /usr/bin/python3 application/scripts/audit_graph_figure_previews.py --book mathematical_analysis_ii --report audit_output/am2_reader_figures.json
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && (needs.scope.outputs.required == 'true' || needs.scope.outputs.reader_required == 'true')
         with:
           name: mathematical-analysis-ii
           path: |
