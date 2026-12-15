@@ -2842,3 +2842,10 @@ AZ1-34 — Następnie: atomowa aktywacja na aktualnej zgodnej bazie, bez ponawia
 - Aktualna baza 4c0bf7fded39851216cf1d00fa3b89a4d3290fde: cztery zmienione ścieżki RTPC-28 i jego dokumentacji względem faktycznie testowanej bazy; bez zmian AZ I. Nie przenoszono statusów CI na nowe wejścia RTPC. Integracja zależy od aktualnych bramek GitHub.
 
 AZ1-34 — Następnie: odbiór aktualnych bramek i scalenie PR #65, bez ponawiania matematyki ani zgodnych kompilacji.
+
+
+### 15.12.2026 — AZ1-35, rozpoznanie materiałowe i pierwsza partia szkicu
+
+PR #66 scalony w a34b073ff20825c93e309ea2de53838489eec427, S 34/34 aktywnych rozdziałów. Przypięty ITER6 37f1e9535b2f415146aef99f661ae42edf4ef7d1. Przydział właściciela AZ I wyłącznie do drafts/pl/complex_analysis_i/35-aproksymacja-holomorficzna.tex na az1-35-draft-2026-12-15. Kwerenda 49494843581, job 152370145547 success: 1056 plików, 60 trafień w 14 plikach, rozliczone w audits/complex_analysis_i/2026-12-15-AZ1-35-material-review-01.md. Brak wykazanego konkurencyjnego właściciela Rungego/Mergelyana/Walsha; skan leksykalny nie dowodzi braku wszystkich duplikatów semantycznych. Zachować AM2-12, istniejący cykl separujący i globalny wzór Cauchy'ego AZ1-07, twierdzenie o granicy AZ1-11. Szkic 12755a20ef54515653fed681b07726a02bcf93ee: sekcje 1–2, 5 jednostek formalnych, 4 dowody, bez nowych przykładów. R3/S3 i stabilizacja otwarte. Bez aktywacji, E3/DG-01, kompilacji, zmian produkcyjnych rejestrów i ITER6.
+
+AZ1-35 — Następnie: audyt naprawczy sekcji 1–2 (pięć jednostek i cztery dowody), potem konieczność warunku spójności dopełnienia, pary Rungego i wyczerpania; następnie pełny dowód Mergelyana i Walsh. Nie ponawiać odebranej matematyki AZ1-01–34.
