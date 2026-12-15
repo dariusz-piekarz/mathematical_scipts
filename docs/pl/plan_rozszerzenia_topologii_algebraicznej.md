@@ -1370,3 +1370,7 @@ Cztery naprawy właścicieli przejęte na polecenie użytkownika i zapisane na 1
 ### AT-32–36 — rozliczenie techniczne (15.12.2026)
 
 [Raport](../../audits/algebraic_topology/2026-12-15-AT-32-36-reconciliation.md). AT-32 formalnie uzgodniony po scaleniu PR #60: 8/8 zależności, istniejące E3/DG-01, DK-01 i CI/PDF zachowane. AT-33–36: wszystkie źródła zgodne z istniejącym CI 49400451999, zachowane lokalne odbiory; 26 zmienionych relacji zależności do celowanego rozliczenia, aktualny PDF do odbioru z istniejącego artefaktu 16812924156. Cztery rejestry uzgodnione zakresowo bez nadawania nieuzasadnionych PASS. Następnie AT-33–36 — rozliczenie tylko zmienionych celów i oględziny istniejącego PDF. Bez ponawiania matematyki, resolvera i kompilacji. Globalna spójność, archiwa, ręczna przeglądarka i PDF PR #67 odrębnie.
+
+### AT-33–36 — formalizacja końcowa zakresowa (15.12.2026)
+
+[Raport](../../audits/algebraic_topology/2026-12-15-AT-33-36-formal-acceptance.md). Rozliczono 26/26 zmienionych relacji (13 różnych źródeł); 40/40 zapisanych relacji AT-33–36, z AT-32 48/48. Oględziny 125/125 końcowych stron istniejącego PDF 16812924156 (759–883), w tym 106 stron AT-33–36. Cztery rejestry uzgodnione; lokalne odbiory E3/DG-01 i DK-01 oraz istniejące CI/resolver zachowane. Formalizacja zakresowa AT-00–36: 37/37; nie oznacza globalnego PASS. Bez ponawiania matematyki, E3, DG-01, resolvera ani kompilacji. Globalna spójność, pełny graf niejawny, archiwa, ręczna przeglądarka i aktualny PDF PR #67 odrębnie.
