@@ -25,7 +25,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
         book = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))
         cls.ap = next(b for b in book["books"] if b["id"] == "commutative_algebra")
         source_dirs = ("commutative_algebra", "abstract_algebra", "algebraic_geometry", "differential_algebra")
-        wanted = {r["old_document"] for r in cls.proposal["qualified_label_aliases_add"]} | {"AA-13", "AA-22", "AA-23", "AA-24", "ALG-01", "ALG-04", "ALG-15", "ALG-16", "ALG-17", "ALG-18", "ALG-19", "ALG-24", "DA-19"}
+        wanted = {r["old_document"] for r in cls.proposal["qualified_label_aliases_add"]} | {"AA-13", "AA-22", "AA-23", "AA-24", "ALG-01", "ALG-04", "ALG-12", "ALG-15", "ALG-16", "ALG-17", "ALG-18", "ALG-19", "ALG-24", "DA-19"}
         cls.owners = []
         for directory in source_dirs:
             for path in sorted((ROOT / "chapters/pl" / directory).glob("*.tex")):
@@ -36,7 +36,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 cls.owners.extend(Owner(doc.id, label.name) for label in doc.labels)
 
     def test_ap_identity_and_template(self):
-        self.assertEqual(len(self.ap["chapters"]), 21)
+        self.assertEqual(len(self.ap["chapters"]), 22)
         self.assertEqual(PROJECT_TEMPLATE_KEYS["AP"], "AP")
         self.assertTrue((ROOT / "application/config/preambles/AP.tex").is_file())
         for number, name in enumerate(self.ap["chapters"], 1):
@@ -229,7 +229,7 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
                 self.assertEqual((result.status, result.owner), ("alias_resolved", target))
         for document, label in (("ALG-15", "ga:lem:normal-affine-local"), ("AP-18", "ga:cor:local-regular-dvr"), ("ALG-04", "wn:krzywa-dvr")):
             self.assertEqual(self.owners.count(Owner(document, label)), 1)
-        for document, count in (("ALG-04", 84), ("ALG-15", 64), ("ALG-17", 17), ("AP-15", 12)):
+        for document, count in (("ALG-04", 83), ("ALG-15", 64), ("ALG-17", 17), ("AP-15", 12)):
             self.assertEqual(sum(o.document_id == document for o in self.owners), count)
         archive = ROOT / "archive/pl/algebraic_geometry/pre-ap-15"
         for filename, expected in (
@@ -415,6 +415,41 @@ class CommutativeAlgebraMigrationTests(unittest.TestCase):
         for label in proposal["remaining_local_references"]:
             self.assertIn(r"\atlasref{AP-21::" + label + "}", donor)
         self.assertIn("Dla lokalnie noetherowskiego schematu warunek Gorensteina", donor)
+
+    def test_ap22_migrated_alg_owners_aliases_and_archives(self):
+        import hashlib
+        proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-15-AP-22-alias-proposal-05.json").read_text(encoding="utf-8"))
+        rows = proposal["qualified_label_aliases"]
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(len({(r["old_document"], r["old_label"]) for r in rows}), 2)
+        for row in rows:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("ALG-22", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+        for document, count in (("ALG-04", 83), ("ALG-12", 33), ("AP-22", 26)):
+            self.assertEqual(sum(o.document_id == document for o in self.owners), count)
+        for label in ("ga:def:smooth-standard", "ga:thm:smooth-flat-geometric",
+                      "ga:st:smooth-base-change", "ga:st:smooth-composition",
+                      "ga:sec:infinitesimal-lifting"):
+            self.assertEqual(self.owners.count(Owner("ALG-12", label)), 1)
+        self.assertEqual(self.owners.count(Owner("ALG-04", "sec:differentials")), 1)
+        for filename, expected, old_label in (
+            ("04-algebra-przemienna-snopy-i-krzywe-algebraiczne.tex", "f3c5fd51239a553f7180222746a529942f505b7a", "st:kahler"),
+            ("12-morfizmy-schematow.tex", "062c3dbd9d5aa77598a51b8d9a123de907a1f272", "ga:st:jacobian-lifting"),
+        ):
+            data = (ROOT / "archive/pl/algebraic_geometry/pre-ap-22" / filename).read_bytes()
+            header = ("blob " + str(len(data))).encode("ascii") + bytes([0])
+            self.assertEqual(hashlib.sha1(header + data).hexdigest(), expected)
+            donor = (ROOT / "chapters/pl/algebraic_geometry" / filename).read_text(encoding="utf-8")
+            self.assertNotIn(r"\ref{" + old_label + "}", donor)
+            self.assertIn(r"\atlasref{AP-22::" + old_label + "}", donor)
+        filename = "22-rozniczki-kahlera-gladkosc-formalna-i-etale.tex"
+        self.assertEqual((ROOT / "chapters/pl/commutative_algebra" / filename).read_bytes(),
+                         (ROOT / "drafts/pl/commutative_algebra" / filename).read_bytes())
 
 if __name__ == "__main__":
     unittest.main()

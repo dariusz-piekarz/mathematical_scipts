@@ -105,6 +105,8 @@ CURRENT_READING_LITERALS = {
 
 # Explicit label-level AP migration; a chapter-level map is not valid for AA-12/13.
 AP_TARGETS = {
+    ("ALG-04", "st:kahler"): ("AP-22", "st:kahler"),
+    ("ALG-12", "ga:st:jacobian-lifting"): ("AP-22", "ga:st:jacobian-lifting"),
     ("ALG-17", "ga:def:local-cm-type"): ("AP-21", "ga:def:local-cm-type"),
     ("ALG-17", "ga:lem:local-ext-change-regular"): ("AP-21", "ga:lem:local-ext-change-regular"),
     ("ALG-17", "ga:cor:local-type-reduction"): ("AP-21", "ga:cor:local-type-reduction"),

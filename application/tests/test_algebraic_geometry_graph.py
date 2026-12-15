@@ -525,6 +525,22 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
             ("AP-21", "AP-16", "ga:def:local-hilbert-samuel"),
             ("AP-21", "AP-14", "ga:ex:local-node-and-dual-numbers"),
             ("AP-21", "AP-18", "ga:thm:local-regular-graded"),
+            ("ALG-14", "ALG-04", "st:kahler"),
+            ("KAT-09", "ALG-04", "st:kahler"),
+            ("ALG-04", "AP-22", "ap:def:relative-derivation"),
+            ("ALG-04", "AP-22", "ap:def:kahler-universal"),
+            ("ALG-04", "AP-22", "st:kahler"),
+            ("ALG-12", "AP-22", "ap:def:standard-smooth"),
+            ("ALG-12", "AP-22", "ap:st:standard-smooth-base-change"),
+            ("ALG-12", "AP-22", "ap:st:standard-smooth-composition"),
+            ("ALG-12", "AP-22", "ga:st:jacobian-lifting"),
+            ("ALG-12", "AP-22", "ap:cor:standard-formal-smooth"),
+            ("AP-22", "AA-16", "aa:tw:modules-free-universal"),
+            ("AP-22", "KAT-09", "cat:ex:kahler-rep"),
+            ("AP-22", "AP-02", "aa:tw:localization-universal"),
+            ("AP-22", "AA-18", "aa:tw:tensor-universal"),
+            ("AP-22", "ALG-12", "ga:thm:smooth-flat-geometric"),
+            ("AP-22", "AA-18", "aa:tw:tensor-right-exact"),
         )
         needed = {canonical_owner(source) for source, _, _ in expected} | {expected_owner(source, target, label) for source, target, label in expected}
         needed.update("ALG-%02d" % n for n in range(25))
@@ -560,6 +576,7 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                             (source, literal),
                         ).fetchall()
                         expected_counts = {
+                            ("ALG-04", "AP-22", "st:kahler"): 3,
                             ("AP-17", "AP-15", "ap:lem:normal-localization"): 4,
                             ("AP-17", "AP-02", "aa:tw:localization-at-prime"): 2,
                             ("AP-17", "AP-03", "aa:tw:noether-localizations"): 2,
@@ -739,6 +756,11 @@ class AlgebraicGeometryGraphTest(unittest.TestCase):
                         "AND command='atlasref' AND target_label=?",
                         (source, literal),
                     ).fetchall(), [])
+                # AP-22: the KAT construction is now cited by AP-22, not ALG-04.
+                self.assertEqual(con.execute(
+                    "SELECT target_label FROM references_tex WHERE source_document='ALG-04' "
+                    "AND command='atlasref' AND target_label='KAT-09::cat:ex:kahler-rep'"
+                ).fetchall(), [])
                 # AP-21: old ALG-17 occurrences removed by the migration.
                 for literal in (
                     "AP-19::ga:lem:local-ext-residue-action",
