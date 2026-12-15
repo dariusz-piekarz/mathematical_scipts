@@ -15,7 +15,7 @@ Przebieg 49521957261/job 152463513608 SUCCESS, artefakt 16870106141, validated-r
 | 21 |167–183|15|4|a2e859fd8491d0930bce16740064dd8f4d81270d|
 | 22 |184–193|14|2|9056bcfa587175f75a1a0d3e67db81a580462ee6|
 
-10/10 rzeczywistych blobów zgodnych z czterema rejestrami, 88 środowisk proof i 18 jawnych przykładów. AP-15 różni się od szkicu dokładnie w wierszu 311: \\Frac → \\operatorname{Frac}; bez zmiany matematyki. Zachować wcześniejsze pokrycie.
+10/10 rzeczywistych blobów zgodnych z czterema rejestrami, 98 środowisk proof i 18 jawnych przykładów. AP-15 różni się od szkicu dokładnie w wierszu 311: \\Frac → \\operatorname{Frac}; bez zmiany matematyki. Zachować wcześniejsze pokrycie.
 
 ## E3 AP-22
 
