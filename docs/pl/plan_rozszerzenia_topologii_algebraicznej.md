@@ -1499,3 +1499,13 @@ AT-24: trzy nowe jednostki w sekcji 6 (122 wiersze 993–1114), teoria 2+1, przy
 ### AT-10/24 — wspólny kandydat centralny (15.12.2026)
 
 Po wdrożeniu zakresowego CI (PR #68) połączono wyłącznie dwa bloby źródłowe: AT-10 z PR #67 oraz AT-24 ze snopami drobnymi. Jeden wspólny odbiór techniczny AT; bez powtarzania odebranej matematyki. Raport: `audits/algebraic_topology/2026-12-15-AT-10-24-central-handoff.md`. Statusy formalne nowych blobów oczekują, a globalne S pozostaje otwarte.
+
+### AT-00–36 — uzgodnienie globalne po PR #72, etap przyrostowy (15.12.2026)
+
+PR #72 scalony 8a97e53da72e8559f0092919c4953abf129b94db; raport `audits/algebraic_topology/2026-12-15-AT-10-24-central-integration.md` potwierdza również zamknięcie PR #67 jako merged. W czterech rejestrach i books.json 37/37 zgodnych ścieżek, 37/37 zgodnych aktywnych pinów rozdziałów między CI, PDF, E, M i inventory.source_blob (historyczne inventory.blob nie jest aktywnym pinem). CI/PDF 37/37 pass, E3 37/37, DG-01 verified 37/37; S 37/37 unknown. To porównanie rejestrów, nie pełne sprawdzenie bieżących blobów wszystkich źródeł i wszystkich zależności zewnętrznych. R: AT-13 stale, AT-24 in_progress, 35 unknown; ręczna przeglądarka odrębnie.
+
+Archiwa: ostatni z 214 kandydatów heurystycznego skanu monolitu (20161, AT-24) rozliczony przez włączone w PR #72 trzy jednostki o snopach drobnych. W tym dokładnie zakresie 214/214 rozliczonych na aktywnym ITER6; nie utożsamiać z pełnym semantycznym pokryciem monolitu ani zachowaniem każdego historycznego dowodu. Zachowano wcześniejsze mapy 528 etykiet monolitu, 1273 etykiet DG i 287 relacji rozdziałowych. Nakładki DG/AT i uzgodnienie właścicieli DG pozostają odrębnie otwarte.
+
+Graf `audits/algebraic_topology/2026-12-15-AT-critical-proof-dependency-extension-36.json`: commit 0fa17849965f183e9bc237f1efb703b680151d2a, 182 węzły, 174 krawędzie, 0 cykli, 0 brakujących końców. Dodano 8 relacji nowych jednostek AT-24, zachowano 166 wcześniejszych krawędzi. Odczyt aktualnych źródeł AT-32–36 potwierdził zgodność 5/5 z rejestrami, ale graf ma historyczne piny AT-32 (d3af05b8→3abd14bb), AT-33 (0f183baf→9bd15bcf), AT-35 (ddb03634→c94d9d81); AT-34/36 zgodne. Odczyt lokatorów potwierdził zachowanie głównych etykiet tych trzech rozdziałów, nie rewalidowano jeszcze wszystkich ich krawędzi. Nie nadano globalnego S; nie uruchomiono kompilacji, resolvera ani E3/DG-01.
+
+**AT-32/33/35 — Następnie:** rewalidacja wyłącznie krawędzi z historycznymi pinami, rozliczenie pozostałych niejawnych relacji i właścicieli archiwów przed globalnym S. Bez ponawiania 214 kandydatów, 287 relacji ani matematyki.
