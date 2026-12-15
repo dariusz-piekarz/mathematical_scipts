@@ -50,6 +50,20 @@ class PdfScopeTests(unittest.TestCase):
             self.assertEqual(set(r['paths']),set(sources))
             self.assertEqual(r['aux_producers'],['b'])
             self.assertEqual(r['uncertainty'],[])
+    def test_production_wrappers_use_shared_gate(self):
+        from ci_pdf_scope import execution_body
+        root=Path(__file__).resolve().parents[1]
+        for w in PDF_WORKFLOW_BOOKS:
+            source=(root/'.github/workflows'/f'{w}.yml').read_text(encoding='utf-8')
+            self.assertIn(scope_block(w),source,w)
+            normalized=execution_body(source,w)
+            self.assertIsNotNone(normalized,w)
+            self.assertNotIn('needs.scope.outputs.required',normalized,w)
+            self.assertTrue(wrapper_only(normalized,source,w),w)
+        shared=(root/'.github/workflows/ci-pdf-scope.yml').read_text(encoding='utf-8')
+        self.assertIn('fetch-depth: 0',shared)
+        self.assertIn('tools/ci_pdf_scope.py --workflow',shared)
+        self.assertNotIn('continue-on-error:',shared)
     def test_exact_pde_wrapper_does_not_excuse_execution_edit(self):
         w='partial-differential-equations-global'
         old='name: test\njobs:\n  full-book:\n    runs-on: ubuntu-latest\n'
