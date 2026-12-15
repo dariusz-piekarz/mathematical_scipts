@@ -3015,3 +3015,9 @@ Raport `audits/complex_analysis_i/2026-12-15-AZ1-36-activation-01.md`. Baza 6dae
 Raport `audits/complex_analysis_i/2026-12-15-AZ1-global-consistency-36.md`. PR #71 scalony d8ef8bc85a500bf0c6843a4965800a97199a2f4a; S 36/36 zakresowo, 378 wcześniejszych przypisań (343 zgodne, 35 tylko master), 19 nowych (master, 9 jawnych i 9 niejawnych właścicieli). 17/17 celów, 34 atlasref, 28 odsyłaczy lokalnych, 17 etykiet. Zachowano E3/DG-01, CI/PDF 49561657401 i resolver 49561657479. Bez ponawiania matematyki i kompilacji. Pełny graf niejawny i historia pozostają otwarte. Zakres 36/50.
 
 **AZ1-37 — Następnie:** rozpoznanie materiałowe twierdzenia Mittag-Lefflera, zadanych części głównych na płaszczyźnie i obszarach, z rozliczeniem AZ1-13/15/35/36 oraz archiwów ALG dotyczących krzywych. Bez ponawiania AZ1-01–36.
+
+### 15.12.2026 — AZ1-37, kandydat aktywacji
+
+Raport `audits/complex_analysis_i/2026-12-15-AZ1-37-activation-01.md`. Baza f89533ad77febcb5355b2c5b8b9e1eacf7048fa8, aktywny blob b355eedcf9b376340550511042050872235b4c1e; zachowane 2+1, 15/15 R3/S3, 12/12 dowodów, 5/5 sekcji. Globalna reprezentacja ilorazowa bez wspólnych zer należy do AZ1-37 (aktualizacja historycznej zapowiedzi w AZ1-15); AZ1-36 pozostaje właścicielem efektywnych dzielników. Kwerenda celowana 11/11 plików archive/pl; pełna historia otwarta. Bez ponawiania matematyki. Merytorycznie zakończony — oczekuje na centralny odbiór produkcyjny. Formalne E3/DG-01 oraz CI/PDF/resolver otwarte.
+
+**AZ1-37 — Następnie:** centralny odbiór zakresowy CI/PDF i resolvera, formalizacja E3/DG-01 po dowodach technicznych. Bez ponawiania matematyki.
