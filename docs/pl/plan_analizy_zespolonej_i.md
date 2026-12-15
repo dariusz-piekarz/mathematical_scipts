@@ -3027,3 +3027,9 @@ Raport `audits/complex_analysis_i/2026-12-15-AZ1-37-activation-01.md`. Baza f895
 Raport `audits/complex_analysis_i/2026-12-15-AZ1-global-consistency-37.md`. PR #76 scalony fc898274d7766421daaa67cb41d8c02167443de8; S 37/37 zakresowo, 397 wcześniejszych przypisań (361 zgodnych, 36 tylko master), 17 nowych (master, 9 jawnych i 7 dodatkowych kontraktów). 21/21 celów, 22 atlasref, 16 lokalnych odsyłaczy, 16 etykiet. Zachowano E3/DG-01, CI/PDF 49599308001 i resolver 49599307988. Bez ponawiania matematyki i kompilacji. Pełny graf niejawny i historia otwarte. Zakres 37/50.
 
 **AZ1-38 — Następnie:** rozpoznanie materiałowe funkcji całkowitych (Jensen, Poisson–Jensen, rząd, typ, wykładnik zbieżności zer, Hadamard), z rozliczeniem AZ1-19/20/21/36 i archiwów. Bez ponawiania AZ1-01–37.
+
+### 15.12.2026 — AZ1-38, rozpoznanie i pierwsza partia szkicu
+
+Przydział właściciela AZ I: `drafts/pl/complex_analysis_i/38-funkcje-calkowite.tex`, lokalny plan i raporty na `az1-38-material-review-2026-12-15`. Baza 0256964bf466e8b37a37d0587e60423d4d2783da. Raport `audits/complex_analysis_i/2026-12-15-AZ1-38-material-review-01.md`. Rozliczono 9 aktywnych źródeł, 11/11 plików archive/pl w celowanej kwerendzie; pełna historia otwarta. Cztery sekcje, pierwsza częściowo: Poisson–Jensen, Jensen i zero w środku (3 jednostki, 3 dowody), bez zer brzegowych. Bez aktywacji i zmian ITER6.
+
+**AZ1-38 — Następnie:** dokończenie sekcji 1 (zera na okręgu i funkcja zliczająca), następnie sekcja 2 — rząd i typ. Bez ponawiania AZ1-01–37.
