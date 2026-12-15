@@ -28,7 +28,12 @@ permissions:
   contents: read
 
 jobs:
+  scope:
+    uses: ./.github/workflows/ci-pdf-scope.yml
+    with:
+      workflow: distribution-theory-ch21-audit
   audit-dt21:
+    needs: scope
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -167,18 +172,21 @@ jobs:
           print(f"Chapter: {len(labels)} labels, {len(refs)} references; structural check PASS")
           PY
       - name: Compile AF reference context
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: functional_analysis.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Compile DT-21 with DT preamble
+        if: needs.scope.outputs.required == 'true'
         uses: xu-cheng/latex-action@v3
         with:
           root_file: dt21_audit.tex
           working_directory: books/pl
           args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
       - name: Validate PDF and final LaTeX log
+        if: needs.scope.outputs.required == 'true'
         run: |
           python3 - <<'PY'
           import re
@@ -201,7 +209,7 @@ jobs:
           print("PDF and final diagnostics PASS")
           PY
       - name: Archive DT-21 PDF and diagnostics
-        if: always()
+        if: always() && needs.scope.outputs.required == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: dt21-audit-pdf

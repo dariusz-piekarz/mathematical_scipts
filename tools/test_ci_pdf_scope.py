@@ -87,6 +87,8 @@ class PdfScopeTests(unittest.TestCase):
         evidence[dt].update(partial_preamble_identical=True,partial_inputs_identical=True)
         self.assertFalse(decision(self.report([dt],[late]),w,evidence)['required'])
         self.assertTrue(decision(self.report([dt],[early]),w,evidence)['required'])
+        w='distribution-theory-ch25-draft'
+        self.assertTrue(decision(self.report([dt],[late]),w,self.evidence(w))['required'])
     def test_missing_or_unresolved_scope_blocks(self):
         w='measure-theory-global'
         for report,imports in ((self.report(resolved=False),self.evidence(w)),(self.report(),{})):

@@ -80,7 +80,7 @@ ME_GMT_SKIP_STATUS = "              if (context.endswith('-pdf') and outcome == 
 # DT10..24 use an explicit prefix projection; DT25 also checks the
 # full master. Keep the existing source/label regression separate.
 DT_WORKFLOWS = {f'distribution-theory-ch{i:02d}-'+('audit' if i<=21 else 'draft'):i
-                for i in range(10,18)}
+                for i in range(10,26)}
 PDF_WORKFLOW_BOOKS.update({w: ('distribution_theory',) for w in DT_WORKFLOWS})
 def projection_count(workflow,book):
     if book=='differential_geometry_and_topology' and PAIR_DG_PARTIAL.get(workflow):
