@@ -1,0 +1,99 @@
+name: RTPC-29 - isolated PDF reception
+on:
+  push:
+    branches:
+      - ci/rtpc-29-pdf-reception-2026-12-15
+    paths:
+      - .github/workflows/rtpc-29-pdf-reception.yml
+permissions:
+  contents: read
+jobs:
+  reception:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify pinned production input
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 9a74d7ad25f1cd0d270a2237a807e3384a0e0bd9
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/rtpc-29-pdf-reception.yml'
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/29-wektorowe-calki-stieltjesa.tex)" = 24ac4c70026d351b9fbe660995fd8c0d598567cc
+          mkdir -p audit_output/rtpc29
+          git rev-parse HEAD HEAD^ > audit_output/rtpc29/commits.txt
+          git ls-tree -r HEAD^ > audit_output/rtpc29/production-tree.txt
+          printf 'run=%s\nattempt=%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > audit_output/rtpc29/run.txt
+      - name: Bootstrap actual AUX producers
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            functional_analysis.tex
+            measure_theory.tex
+            mathematical_analysis_i.tex
+          working_directory: books/pl
+          args: -pdf -recorder -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile RTPC for the reciprocal AUX cycle
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: extended_differentiation_integration.tex
+          working_directory: books/pl
+          args: -g -pdf -recorder -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Preserve first RTPC auxiliary state
+        run: |
+          cp books/pl/extended_differentiation_integration.aux audit_output/rtpc29/rtpc-before-refresh.aux
+          cp books/pl/extended_differentiation_integration.fls audit_output/rtpc29/rtpc-before-refresh.fls
+      - name: Refresh the two reciprocal AUX producers
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            mathematical_analysis_i.tex
+            functional_analysis.tex
+          working_directory: books/pl
+          args: -g -pdf -recorder -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Refresh RTPC with the final AUX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: extended_differentiation_integration.tex
+          working_directory: books/pl
+          args: -g -pdf -recorder -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Check final RTPC and AUX producers
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd books/pl
+          for book in mathematical_analysis_i functional_analysis measure_theory extended_differentiation_integration; do
+            for ext in pdf log aux fls; do test -s "$book.$ext"; done
+            if grep -E 'Undefined control sequence|There were undefined references|There were multiply-defined labels|LaTeX Warning: (Reference|Citation).*undefined|Overfull \\hbox|Missing character|destination with the same identifier|Missing (AF|RTPC) reference|Label\(s\) may have changed|Rerun to get cross-references right|Rerun to get outlines right' "$book.log"; then
+              echo "::error::Final log failed for $book"
+              exit 1
+            fi
+          done
+          # AM1/FA consumed the first RTPC AUX. Its exported labels must
+          # agree with the final version, otherwise the cycle is not closed.
+          grep -E '^\\newlabel' ../../audit_output/rtpc29/rtpc-before-refresh.aux > ../../audit_output/rtpc29/labels-before.txt
+          grep -E '^\\newlabel' extended_differentiation_integration.aux > ../../audit_output/rtpc29/labels-final.txt
+          cmp ../../audit_output/rtpc29/labels-before.txt ../../audit_output/rtpc29/labels-final.txt
+          sha256sum extended_differentiation_integration.{pdf,log,aux,fls} mathematical_analysis_i.{aux,log,fls} functional_analysis.{aux,log,fls} measure_theory.{aux,log,fls} > ../../audit_output/rtpc29/SHA256SUMS
+      - name: Publish actual RTPC reception evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtpc-29-isolated-pdf-evidence
+          path: |
+            books/pl/extended_differentiation_integration.pdf
+            books/pl/extended_differentiation_integration.log
+            books/pl/extended_differentiation_integration.aux
+            books/pl/extended_differentiation_integration.fls
+            books/pl/mathematical_analysis_i.aux
+            books/pl/mathematical_analysis_i.log
+            books/pl/mathematical_analysis_i.fls
+            books/pl/functional_analysis.aux
+            books/pl/functional_analysis.log
+            books/pl/functional_analysis.fls
+            books/pl/measure_theory.aux
+            books/pl/measure_theory.log
+            books/pl/measure_theory.fls
+            audit_output/rtpc29/
+          if-no-files-found: error
