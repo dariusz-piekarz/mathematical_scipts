@@ -1,7 +1,7 @@
 import tempfile
 from pathlib import Path
 import unittest
-from ci_pdf_scope import decision,literal_tex_inputs,PDF_WORKFLOW_BOOKS,scope_block,wrapper_only
+from ci_pdf_scope import decision,literal_tex_inputs,PDF_WORKFLOW_BOOKS,AUX_EXECUTION_BOOKS,scope_block,wrapper_only
 
 class PdfScopeTests(unittest.TestCase):
     def report(self,books=(),changed=(),resolved=True):
@@ -19,6 +19,25 @@ class PdfScopeTests(unittest.TestCase):
             r=decision(self.report(changed=['application/config/ALIASY_PO_SCALENIACH.json']),
                        w,self.evidence(w))
             self.assertFalse(r['required'],w)
+    def test_algebra_aux_only_is_not_a_validation_target(self):
+        w='aa-tg-validation'
+        evidence=self.evidence(w)
+        evidence['commutative_algebra']['candidate_aux_producers']=['category_theory']
+        r=decision(self.report(['commutative_algebra']),w,evidence)
+        self.assertEqual(r['targets'],['commutative_algebra'])
+        self.assertEqual(r['books'],['category_theory','commutative_algebra'])
+        self.assertEqual(r['aux_only'],['category_theory'])
+        evidence['commutative_algebra']['candidate_aux_producers']=['unknown']
+        with self.assertRaises(ValueError):
+            decision(self.report(['commutative_algebra']),w,evidence)
+    def test_da_requires_da_not_just_any_algebra_book(self):
+        w='differential-algebra-validation'
+        evidence=self.evidence(w)
+        self.assertFalse(decision(self.report(['lie_algebras']),w,evidence)['required'])
+        evidence['differential_algebra']['candidate_aux_producers']=['commutative_algebra']
+        r=decision(self.report(['differential_algebra']),w,evidence)
+        self.assertEqual(r['targets'],['differential_algebra'])
+        self.assertEqual(r['books'],['commutative_algebra','differential_algebra'])
     def test_missing_or_unresolved_scope_blocks(self):
         w='measure-theory-global'
         for report,imports in ((self.report(resolved=False),self.evidence(w)),(self.report(),{})):

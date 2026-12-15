@@ -13,7 +13,7 @@ from pathlib import Path
 import subprocess
 from ci_input_fingerprint import read_tree, fingerprint
 from check_math_standards import context_scan, apply_approval
-from ci_pdf_scope import PDF_WORKFLOW_BOOKS, PDF_AUX_INPUTS, wrapper_only
+from ci_pdf_scope import PDF_WORKFLOW_BOOKS, PDF_AUX_INPUTS, AUX_EXECUTION_BOOKS, wrapper_only
 
 RTPC_BOOKS = {'mathematical_analysis_i','mathematical_analysis_ii',
               'functional_analysis','measure_theory','extended_differentiation_integration',
@@ -33,7 +33,10 @@ REFERENCE_GATE_ONLY = {'tools/check_math_standards.py','tools/scoped_merge_gate.
                        'tools/audit_ci_scope_inventory.py',
                        'catalog/ci_noncompile_inputs.json',
                        'tools/ci_pdf_scope.py','tools/test_ci_pdf_scope.py',
-                       '.github/workflows/ci-pdf-scope.yml'}
+                       '.github/workflows/ci-pdf-scope.yml',
+                       'tools/generate_measure_manifests.py',
+                       'tools/audit_chapter_dependencies.py',
+                       'tools/tests/test_audit_chapter_dependencies.py'}
 RTPC_WORKFLOW = '.github/workflows/rtpc-fsg-validation.yml'
 ALIAS_FILE = 'application/config/ALIASY_PO_SCALENIACH.json'
 # Exact executable inputs of the integrated RTPC validation job. Do not infer
@@ -224,7 +227,7 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
     if alg:
         paths['application/config/preambles/ALG.tex']=alg
     for workflow,names in PDF_WORKFLOW_BOOKS.items():
-        owners=all_books & set(names)
+        owners=all_books & set(AUX_EXECUTION_BOOKS.get(workflow,names))
         if owners:
             paths['.github/workflows/'+workflow+'.yml']=owners
     for p,names in PDF_AUX_INPUTS.items():
@@ -283,6 +286,18 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
                 reference_test_books |= all_books & MIGRATION_REFERENCE_BOOKS
                 reference_test_books |= alg
             reasons[p]='reviewed_noncompile_'+reviewed_noncompile[p]['kind']
+        elif (p=='catalog/differential_algebra_renumbering_preflight.json' or
+              p=='catalog/algebraic_topology_renumbering_preflight.json' or
+              p=='tools/audit_algebraic_topology_global.py' or
+              p=='application/scripts/audit_cross_volume_geometry_topology.py' or
+              p=='application/tests/test_cross_volume_geometry_topology.py' or
+              re.fullmatch(r'application/tests/test_topology[^/]*\.py',p) or
+              re.fullmatch(r'tools/tests/test_abstract_algebra[^/]*\.(?:py|js)',p) or
+              re.fullmatch(r'tools/tests/test_category_theory_ch[^/]*\.py',p)):
+            # These inputs are executed by their original regression/structural
+            # jobs before TeX; changing them is not itself a PDF dependency.
+            full=True
+            reasons[p]='registered_source_regression_input'
         elif p in MIGRATION_TEST_INPUTS:
             independent_tests |= MIGRATION_TEST_INPUTS[p]
             reference_test_books |= all_books & MIGRATION_REFERENCE_BOOKS

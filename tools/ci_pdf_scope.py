@@ -16,6 +16,17 @@ PDF_WORKFLOW_BOOKS = {
         'algebraic_geometry','algebraic_geometry_volume_ii','algebraic_geometry_volume_iii'),
     'measure-theory-global': ('measure_theory',),
     'partial-differential-equations-global': ('partial_differential_equations',),
+    'aa-tg-validation': tuple('category_theory linear_algebra abstract_algebra commutative_algebra galois_theory differential_algebra representation_theory lie_algebras'.split()),
+    'differential-algebra-validation': ('differential_algebra',),
+    'algebraic-topology-global-audit': ('algebraic_topology',),
+    'global-geometry-topology-audit': ('algebraic_geometry',),
+    'category-theory-ch00': ('category_theory',),
+}
+# Execution order is the existing fixed-point order. The selected targets
+# and their actual candidate AUX producers are distinct in the report.
+AUX_EXECUTION_BOOKS = {
+    'aa-tg-validation': PDF_WORKFLOW_BOOKS['aa-tg-validation'],
+    'differential-algebra-validation': tuple('category_theory abstract_algebra commutative_algebra galois_theory differential_algebra representation_theory'.split()),
 }
 # Actual PDF-job inputs outside the canonical TeX/corpus sources. Regression
 # and resolver inputs are handled independently; they do not justify PDF.
@@ -72,6 +83,30 @@ def execution_body(source, workflow):
             once('  pdf:\n'+NEEDS+JOB_IF,'  pdf:\n')
         elif workflow=='partial-differential-equations-global':
             once('  full-book:\n'+NEEDS+JOB_IF,'  full-book:\n')
+        elif workflow in AUX_EXECUTION_BOOKS:
+            job,step=('validate','Compile until auxiliary files stabilize') if workflow=='aa-tg-validation' else ('da','Compile DA and its auxiliary-file dependency closure')
+            once('  '+job+':\n'+NEEDS,'  '+job+':\n')
+            once('      - name: Install TeX\n'+STEP_IF,'      - name: Install TeX\n')
+            once('      - name: '+step+'\n'+STEP_IF+'        env:\n          SCOPE_BOOKS: ${{ join(fromJSON(needs.scope.outputs.books), ' ') }}\n','      - name: '+step+'\n')
+            old='for book in '+' '.join(AUX_EXECUTION_BOOKS[workflow])+'; do'
+            expected=3 if workflow=='aa-tg-validation' else 2
+            if body.count('for book in $SCOPE_BOOKS; do')!=expected:
+                return None
+            body=body.replace('for book in $SCOPE_BOOKS; do',old)
+        elif workflow=='algebraic-topology-global-audit':
+            once('  validate-complete-book:\n'+NEEDS,'  validate-complete-book:\n')
+            for name in ('Install TeX and PDF inspection utilities','Triple-compile the ACTUAL full book with TOP-00'):
+                once('      - name: '+name+'\n'+STEP_IF,'      - name: '+name+'\n')
+        elif workflow=='global-geometry-topology-audit':
+            once('  audit-unmerged-volumes:\n'+NEEDS,'  audit-unmerged-volumes:\n')
+            once('  compile-AG-book-with-canonical-shared-proofs:\n'+NEEDS+JOB_IF,
+                 '  compile-AG-book-with-canonical-shared-proofs:\n')
+        elif workflow=='category-theory-ch00':
+            once('  validate:\n'+NEEDS,'  validate:\n')
+            for name in ('Compile full book','Verify references and PDF'):
+                once('      - name: '+name+'\n'+STEP_IF,'      - name: '+name+'\n')
+            once('      - uses: actions/upload-artifact@v4\n'+ARTIFACT_IF,
+                 '      - uses: actions/upload-artifact@v4\n        if: always()\n')
         else:
             return None
     except ValueError:
@@ -173,8 +208,24 @@ def decision(report,workflow,imports=None):
         tex_changes-=set(report.get('reviewed_noncompile_paths',[]))
         if tex_changes and evidence['uncertainty']:
             raise ValueError('Unresolved TeX input closure for '+book+': '+str(evidence['uncertainty'][:8]))
-    books=[b for b in PDF_WORKFLOW_BOOKS[workflow] if b in reasons]
-    return {'workflow':workflow,'required':bool(books),'books':books,'reasons':reasons,
+    targets=[b for b in PDF_WORKFLOW_BOOKS[workflow] if b in reasons]
+    required=set(targets)
+    if workflow in AUX_EXECUTION_BOOKS:
+        for book in targets:
+            evidence=imports.get(book)
+            if evidence is None:
+                raise ValueError('Missing AUX closure for '+book)
+            if evidence['uncertainty']:
+                raise ValueError('Unresolved AUX build closure for '+book+': '+str(evidence['uncertainty'][:8]))
+            required.update(evidence.get('candidate_aux_producers',evidence['aux_producers']))
+        allowed=AUX_EXECUTION_BOOKS[workflow]
+        if required-set(allowed):
+            raise ValueError('AUX producers outside reviewed execution group: '+str(sorted(required-set(allowed))))
+        books=[b for b in allowed if b in required]
+    else:
+        books=targets
+    return {'workflow':workflow,'required':bool(books),'books':books,'targets':targets,
+            'aux_only':sorted(set(books)-set(targets)),'reasons':reasons,
             'source_closure':imports,
             'limitations':['Static source closure; dynamic and toolchain dependencies require separate evidence.',
                            'Routing only; no PDF or audit status is awarded.']}
@@ -192,7 +243,9 @@ def collect_imports(base_root,candidate_root,workflow):
                 raise ValueError('Missing catalog book: '+book)
             x=literal_tex_inputs(root,book,books,masked_source)
             old=merged.get(book,{'paths':[],'uncertainty':[],'aux_producers':[]})
-            merged[book]={k:sorted(set(old[k])|set(x[k])) for k in old}
+            merged[book]={k:sorted(set(old.get(k,[]))|set(x[k])) for k in x}
+            if root==candidate_root:
+                merged[book]['candidate_aux_producers']=x['aux_producers']
     return merged
 
 def git(root,*args):
@@ -246,7 +299,7 @@ def main():
                             os.environ.get('CI_BEFORE',''),os.environ.get('EVENT_BASE',''),
                             os.environ.get('BASE_REF',''),os.environ.get('PR_HEAD',''))
             if base is None:
-                result={'workflow':a.workflow,'required':True,'books':list(PDF_WORKFLOW_BOOKS[a.workflow]),
+                result={'workflow':a.workflow,'required':True,'books':list(AUX_EXECUTION_BOOKS.get(a.workflow,PDF_WORKFLOW_BOOKS[a.workflow])),
                         'reasons':{'explicit':'validated manual or marker request'}}
             else:
                 with tempfile.TemporaryDirectory() as tmp:
