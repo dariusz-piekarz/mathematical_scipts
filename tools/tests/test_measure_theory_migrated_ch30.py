@@ -33,12 +33,12 @@ def rtpc_block(path, label):
 class Chapter30(unittest.TestCase):
     def test_mt30_001_measurable_representative_and_completeness(self):
         s = " ".join(canonical_source().split())
-        for step in ("mierzalnego przedstawiciela", "zbiór jego zbieżności jest mierzalny"):
+        for step in ("mierzalnego reprezentanta", "Zbiór punktów zbieżności w normie $X$ tego ciągu jest mierzalny"):
             self.assertIn(step, s)
         self.assertIn(r"\label{rtpc:thm:bochner-arbitrary-measure}", s)
         proof = rtpc_block('chapters/pl/extended_differentiation_integration/22-calki-bochnera-pettisa-dunforda-i-gelfanda-oraz-miary-wektorowe.tex', "rtpc:thm:bochner-arbitrary-measure")
         for step in ("będzie ciągiem Cauchy'ego", "szereg norm różnic jest skończony prawie wszędzie",
-                     "Stąd $f\in L^1$ i zbieżność całego ciągu"):
+                     r"czyli $f\in L^1(\mu;X)$", r"\|f_n-f\|_1\le\|f_n-f_{n_k}\|_1+\|f_{n_k}-f\|_1<\varepsilon"):
             self.assertIn(step, proof)
 
     def test_mt30_002_disjoint_approximation(self):
@@ -53,8 +53,10 @@ class Chapter30(unittest.TestCase):
         self.assertIn(r"\label{thm:ac-curve-representation15b}", s)
         proof = rtpc_block('chapters/pl/extended_differentiation_integration/28-rozniczkowanie-calek-wektorowych.tex', "thm:ac-curve-representation15b")
         self.assertIn(r"m_0(\{a\})=0", proof)
-        self.assertIn("Dla rozłącznych $A,B$ aproksymujące zbiory możemy rozłącznić", proof)
-        self.assertIn("Przejście do granicy daje skończoną addytywność.", proof)
+        self.assertIn("Zbiory przybliżające możemy rozłącznić", proof)
+        self.assertIn(r"\nu(A_n\cap B_n)\le\nu(A_n\triangle A)+\nu(B_n\triangle B)", proof)
+        self.assertIn(r"m(A\cup B)=m(A)+m(B)", proof)
+        self.assertIn(r"m(A)-\sum_{j=1}^N m(A_j)=m(R_N)", proof)
         self.assertIn("więc $m$ jest miarą wektorową.", proof)
 
     def test_mt30_003_change_of_measure(self):
@@ -114,7 +116,7 @@ class Chapter30(unittest.TestCase):
     def test_mt30_008_maximal_and_partition_proof_steps(self):
         s = " ".join(canonical_source().split())
         for step in (
-                     "porządek częściowy na klasach", "rzeczywiście rosnące zbiory",
+                     "antysymetryczna na klasach", "Jest to więc porządek częściowy", "rzeczywiście rosnące zbiory",
                      "zbieżności całej sieci", "atomem dla", "niezależną od wyboru ciągu"):
             self.assertIn(step,s)
         self.assertIn(r"2\delta+M\omega_\phi(m_n)",s)
@@ -160,7 +162,7 @@ class Chapter30(unittest.TestCase):
             self.assertEqual((2*b-2*a,3*b-3*a),(2*(b-a),3*(b-a)))
         s = " ".join(canonical_source().split())
         for step in ("części rzeczywistej i urojonej",
-                     "własności podsieci", "bez założenia separowalności", 
+                     "własności podsieci", "bez założenia ośrodkowości $H$", 
                      ):
             self.assertIn(step,s)
         self.assertIn(r"\label{rtpc:cor:bochner-arbitrary-variation}", s)
@@ -168,7 +170,7 @@ class Chapter30(unittest.TestCase):
         self.assertIn(r"|\nu_f|(A)=\int_A\|f(s)\|\,\mathrm d\mu(s)", proof)
         self.assertIn(r"\|f-s\|_1<\varepsilon", proof)
         self.assertIn(r"\int_A\|f(s)\|\,\mathrm d\mu(s)-2\varepsilon", proof)
-        self.assertIn(r"Dowolność $\varepsilon$ daje tezę", proof)
+        self.assertIn(r"dowolność $\varepsilon>0$ daje dolne oszacowanie", proof)
 
 
     def test_mt30_012_l1_difference_quotients(self):
@@ -176,12 +178,15 @@ class Chapter30(unittest.TestCase):
             self.assertEqual((h/2)*abs(2/h-1/h)+(h/2)*abs(0-1/h),1)
         s = " ".join(canonical_source().split())
         self.assertIn(r"\|q_{h/2}-q_h\|_{L^1}",s)
-        self.assertIn("co daje równość wariacji",s)
+        self.assertIn(r"co daje równość $|\nu|=\lambda_1$ na $\Sigma$",s)
 
     def test_mt30_013_absolute_continuity_without_finite_variation(self):
         s = " ".join(canonical_source().split())
-        self.assertIn(r"to $|m|\ll\mu$.",s)
-        self.assertIn(r"\|g\|_{L^\infty}\le\operatorname{Lip}(F)",s)
+        proof = rtpc_block('chapters/pl/extended_differentiation_integration/27-miary-i-porownanie-calek.tex', "rtpc:lem:vector-variation-ac")
+        self.assertIn(r"to $|m|\ll\mu$ w sensie", proof)
+        self.assertIn(r"$\mu(A)=0$ implikuje $|m|(A)=0$", proof)
+        self.assertIn(r"krzywą Lipschitza ze stałą $L\ge0$",s)
+        self.assertIn(r"\|g\|_{L^\infty}\le L",s)
         for a,b in ((Q(-2),Q(3)),(Q(1,7),Q(2,7)),(Q(-1),Q(0))):
             for slope in (Q(-3),Q(0),Q(5,3)):
                 self.assertEqual((b-a)*slope/(b-a),slope)
@@ -223,9 +228,9 @@ class Chapter30(unittest.TestCase):
         self.assertIn(r"\label{rtpc:ex:birkhoff-not-strong}", s)
         self.assertIn(r"\label{ex:birkhoff-not-strong15b}", s)
         proof = rtpc_block('chapters/pl/extended_differentiation_integration/27-miary-i-porownanie-calek.tex', "ex:birkhoff-not-strong15b")
-        self.assertIn("wektory $e_{t_j}$ są parami ortogonalne", proof)
-        self.assertIn(r"\sum_j\mu(A_j)^2\le\delta", proof)
-        self.assertIn(r"\delta<\varepsilon^2", proof)
+        self.assertIn("wektory $e_{t_j}$ są ortonormalne, bo komórki są parami rozłączne", proof)
+        self.assertIn(r"\sum_{j\in J}\mu(A_j)^2 \le\delta\sum_{j\in J}\mu(A_j)=\delta", proof)
+        self.assertIn(r"\delta=1/N<\varepsilon^2", proof)
         self.assertIn("mimo braku silnej mierzalności", proof)
 
 
