@@ -36,6 +36,9 @@ class SameRunTests(unittest.TestCase):
         s=(root/p.WORKFLOW).read_text()
         self.assertEqual(s.count('uses: xu-cheng/latex-action@v3'),1)
         self.assertIn('needs: producer',s)
+        self.assertIn('merge-multiple: true',s)
+        transport=(root/'.github/workflows/ci-scope-contract.yml').read_text()
+        self.assertIn('merge-multiple: true',transport)
         self.assertIn('artifact-ids: ${{ needs.producer.outputs.artifact_id }}'.replace('\\',''),s)
         self.assertIn('chapter: [29, 30, 31, 32, 33]',s)
         for n in range(29,34):
