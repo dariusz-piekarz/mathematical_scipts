@@ -3091,3 +3091,10 @@ Całe 43 rozdziały zgodnie z ograniczeniem użytkownika. Przygotowanie, jeden a
 **AZ1-01–39/47–50 — Następnie:** jeden wspólny CI/PDF i resolver zakresowy, formalizacja E3/DG-01 i końcowy globalny S. Bez ponawiania matematyki, bez AZ1-40–46.
 
 Uzgodnienie ostatniego HEAD: `c7438adaf8bd1d782f55c1541f177f47801273fe` → `2ea8bcb1bb7b4d8dfc97ab54aebe7d0d30b93ab7`, jedyny przyrost to raport RTPC global-S-AF-archive-implicit-06; brak zmian źródeł, katalogu, rejestrów i wejść AZ I. Zachowano wszystkie zmiany innych właścicieli.
+
+
+### 16.12.2026 — AZ I, wspólny odbiór techniczny 43 rozdziałów
+
+Raport `audits/complex_analysis_i/2026-12-16-AZ1-43-final-scope.md`. CI/PDF 49923552276 PASS, 576 stron, 49/49 nowych stron obejrzanych, stabilne AUX/TOC. Produkcyjny indeks i resolver w zakresie AZ I bez usterek; niezależna blokada terminologiczna archiwalnego DG pozostaje odrębna. Manifest AZ I, terminologia i kontrakt zakresu PASS. Formalizacja E3 i DG-01 43/43, R/CI/PDF 6/6 nowych rozdziałów. Zachowano wszystkie wcześniejsze odbiory. Bez zmian źródeł i ponawiania audytów lub kompilacji.
+
+**AZ I — Następnie:** końcowy globalny S 43/43, uwzględniający wcześniej otwarty graf niejawny i archiwa. AZ1-40–46 poza zakresem.
