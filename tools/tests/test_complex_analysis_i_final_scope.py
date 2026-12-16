@@ -1,0 +1,101 @@
+"""AZ I final scope: stable IDs, catalog/manifest, and exact reference owners."""
+from pathlib import Path
+import hashlib
+import json
+import re
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "application"))
+from backend.latex_parser import parse_document
+from backend.label_registry import Owner, resolve
+
+NEW = [
+  [
+    "chapters/pl/complex_analysis_i/39-rozklad-wartosci.tex",
+    "AZ1-39",
+    "az1:ch:value-distribution"
+  ],
+  [
+    "chapters/pl/complex_analysis_i/47-funkcje-gamma-i-beta.tex",
+    "AZ1-47",
+    "az1:ch:complex-gamma-beta"
+  ],
+  [
+    "chapters/pl/complex_analysis_i/48-funkcja-dzeta-riemanna.tex",
+    "AZ1-48",
+    "az1:ch:riemann-zeta"
+  ],
+  [
+    "chapters/pl/complex_analysis_i/49-funkcje-eliptyczne.tex",
+    "AZ1-49",
+    "az1:ch:elliptic-functions"
+  ],
+  [
+    "chapters/pl/complex_analysis_i/50-funkcje-specjalne-i-przedluzenia.tex",
+    "AZ1-50",
+    "az1:ch:complex-special-functions"
+  ]
+]
+EXTERNAL = [
+  "chapters/pl/mathematical_analysis_i/35-funkcje-specjalne.tex",
+  "chapters/pl/mathematical_analysis_i/09-szeregi-liczbowe.tex",
+  "chapters/pl/abstract_algebra/10-podzielnosc-dziedziny-euklidesowe-i-idealy-glowne.tex",
+  "chapters/pl/harmonic_analysis/06-wielowymiarowe-szeregi-fouriera-i-dystrybucje-okresowe.tex"
+]
+COUNTS = [[13,15,12],[12,17,4],[11,15,7],[14,17,11],[15,25,3]]
+
+def parse(path):
+    return parse_document((ROOT / path).read_text(encoding="utf-8"), path)
+
+class FinalScopeAcceptance(unittest.TestCase):
+    def setUp(self):
+        books = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))["books"]
+        self.book = next(b for b in books if b["id"] == "complex_analysis_i")
+        self.paths = self.book["chapters"]
+
+    def test_scope_and_manifest(self):
+        self.assertEqual(len(self.paths), 43)
+        self.assertEqual(self.paths[38:], [p for p, _, _ in NEW])
+        self.assertEqual({int(Path(p).name[:2]) for p in self.paths}, set(range(1, 40)) | set(range(47, 51)))
+        source = (ROOT / self.book["entrypoint"]).read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"\\input\{\.\./\.\./(chapters/pl/complex_analysis_i/[^}]+)\}", source), self.paths)
+        manifest = json.loads((ROOT / "catalog/complex_analysis_i_manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual([x["path"] for x in manifest["chapters"]], self.paths)
+        for entry in manifest["chapters"][38:]:
+            data = (ROOT / entry["path"]).read_bytes()
+            self.assertEqual(entry["size_bytes"], len(data))
+            self.assertEqual(entry["sha256"], hashlib.sha256(data).hexdigest())
+        for path, doc_id, _ in NEW:
+            self.assertEqual(parse(path).id, doc_id)
+            self.assertFalse((ROOT / path.replace("chapters/", "drafts/", 1)).exists())
+
+    def test_exact_resolver(self):
+        docs = [parse(p) for p in self.paths + EXTERNAL]
+        owners = [Owner(d.id, label.name, label.entity_id) for d in docs for label in d.labels]
+        for (path, doc_id, chapter_label), (labels, qualified, local) in zip(NEW, COUNTS):
+            with self.subTest(doc=doc_id):
+                doc = next(d for d in docs if d.id == doc_id)
+                names = {label.name for label in doc.labels}
+                self.assertIn(chapter_label, names)
+                self.assertEqual(len(doc.labels), labels)
+                self.assertEqual(len(names), labels)
+                q = [r for r in doc.references if r.command == "atlasref"]
+                l = [r for r in doc.references if r.command != "atlasref"]
+                self.assertEqual(len(q), qualified)
+                self.assertEqual(len(l), local)
+                for ref in q:
+                    result = resolve(doc.id, ref.target, owners)
+                    self.assertEqual(result.status, "external_resolved", ref.target)
+                    self.assertEqual(result.owner.occurrence_id, ref.target)
+                for ref in l:
+                    result = resolve(doc.id, ref.target, owners)
+                    self.assertIsNotNone(result.owner, ref.target)
+                    self.assertEqual(result.owner.document_id, doc.id)
+                for other in docs:
+                    if other.id.startswith("AZ1-") and other.id != doc.id:
+                        self.assertFalse(names & {label.name for label in other.labels}, other.id)
+
+if __name__ == "__main__":
+    unittest.main()
