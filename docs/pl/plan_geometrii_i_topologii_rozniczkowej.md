@@ -179,3 +179,7 @@ Zakres zatwierdzony poleceniem rozpoczęcia. Utworzono [pakiet DG/TD](../../sour
 ### Etap 5 — DG03/04, 16.12.2026
 
 [Pakiet rozliczenia](../../sources/pl/dg_td_split_2026_12_16/dg03_04/README.md): 105 jednostek (47 liniowych z ręcznym przypisaniem LA, 14 geometrycznych DG03, 44 odpowiedniki DG04 w LA25–27), 38 wycinków, 14 rysunków. LA25 zachowuje Grassmanniany i podstawy, DG02 zastosowania; LA26/27 zachowują algebrę Clifforda, Pin/Spin i spinory liniowe, docelowy DG16 struktury i pola spinorowe; R28/GT28–30 kontynuacja. LA28 twistory liniowe, DG4 wiązka twistorowa. Osiem aktualnych blobów LA08–11/25–28 różni się od reviewed_blob; zapisano porównanie 199 jednostek na przypiętych historycznych źródłach, bez nadania PASS. Następnie DG15/16 i DG18–20: rozdzielenie TD od DG i AT/GT, rozliczenie Sarda, transwersalności, Morse’a, kobordyzmów oraz chirurgii.
+
+### Etap 6 — DG15/16/18–20, 16.12.2026
+
+[Pakiet rozliczenia](../../sources/pl/dg_td_split_2026_12_16/td15_20/README.md): 138 jednostek, 36 zakresów sekcji, 30 rysunków, 55 jawnych odsyłaczy do jednostek w przeczytanym korpusie. Potwierdzono zgodność 11 surowych źródeł DG15/16/18–20 oraz R21–26; przygotowano mapę złożenia 15 kandydatów TD. TD zachowuje dowody geometryczne Morse’a i rachunku uchwytów wykorzystywane przez AT19/21; GT14/18 pozostają właścicielami grafów Reeba i teorii węzłów. R21–26 zachowane w całości bez automatycznego uznania audytów. Brak aktywacji i nowych PASS. Następnie R29/R29a: osobne GLR i GK, klasyczne geometrie oraz program Kleina.
