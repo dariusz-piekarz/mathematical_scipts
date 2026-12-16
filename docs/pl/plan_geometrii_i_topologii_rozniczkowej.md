@@ -183,3 +183,7 @@ Zakres zatwierdzony poleceniem rozpoczęcia. Utworzono [pakiet DG/TD](../../sour
 ### Etap 6 — DG15/16/18–20, 16.12.2026
 
 [Pakiet rozliczenia](../../sources/pl/dg_td_split_2026_12_16/td15_20/README.md): 138 jednostek, 36 zakresów sekcji, 30 rysunków, 55 jawnych odsyłaczy do jednostek w przeczytanym korpusie. Potwierdzono zgodność 11 surowych źródeł DG15/16/18–20 oraz R21–26; przygotowano mapę złożenia 15 kandydatów TD. TD zachowuje dowody geometryczne Morse’a i rachunku uchwytów wykorzystywane przez AT19/21; GT14/18 pozostają właścicielami grafów Reeba i teorii węzłów. R21–26 zachowane w całości bez automatycznego uznania audytów. Brak aktywacji i nowych PASS. Następnie R29/R29a: osobne GLR i GK, klasyczne geometrie oraz program Kleina.
+
+### Etap 7 — R29/R29a, 16.12.2026
+
+[Pakiet rozliczenia](../../sources/pl/dg_td_split_2026_12_16/r29_29a/README.md): 49 jednostek, 79 etykiet, 14 sekcji i 8 rysunków. Zabezpieczono oba pełne źródła; GLR otrzymuje gładką teorię grup i działań (LIE zachowuje teorię algebraiczną), GK 27 rozdziałów zgodnie z programem klasycznych geometrii i syntezą Kleina. R29a pokrywa części GK12/13/14/18/26/27, nie cały tom; DG08/11 otrzymuje metryki jednorodne i struktury (G,X), ORB ogólną teorię orbifoldów. Rozliczono 10 jawnych celów z R30b oraz pochodzenie aktualnych rejestrów (nie nadano PASS). Bez aktywacji i zmian katalogowych. Następnie R27/R28/R30 — DG, DG4 i rozliczenie AT/ALG/RRC.
