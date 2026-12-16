@@ -8,11 +8,11 @@ Decyzja użytkownika 08.12.2026 po wykryciu niejawnego rozszerzenia ciała w DA-
 
 **S3 (redakcyjno-semantyczny):** jednoznaczne typy, przynależność i relacje obiektów, struktury macierzyste, parametry, kwantyfikatory i ich kolejność, zakresy indeksów, dziedziny, przeciwdziedziny, reguły działania, notacja oraz zakres i zmiany kontekstu lokalnego. Każda zmienna musi być związana lub jawnie ustalona. Dopuszczalne jest dziedziczenie jawnego, jednoznacznego kontekstu; nie wolno odtwarzać go z późniejszego dowodu lub intuicji specjalisty.
 
-Oba kryteria stosuje się do każdej definicji, lematu, twierdzenia, wniosku, przykładu, konstrukcji i sformułowania w tekście ciągłym, już przy tworzeniu materiału, w odczycie naprawczym, stabilizacjach i odbiorze sceptycznym. Dla każdej jednostki raportuj osobno R3 i S3 (PASS/defekt/otwarte); jeden defekt może naruszać oba kryteria. DK-01 jest PASS tylko przy pełnym udokumentowanym pokryciu obu. Defekt blokuje nowy DG-01 również wtedy, gdy późniejszy dowód pozwala domyślić się poprawnego sformułowania.
+Oba kryteria stosuje się do każdej definicji, lematu, twierdzenia, wniosku, przykładu, konstrukcji i sformułowania w tekście ciągłym, już przy tworzeniu materiału, w odczycie naprawczym, wspólnym E3/DG-01 oraz jednym odrębnym wspólnym S3/R3. Dla każdej jednostki raportuj osobno R3 i S3 (PASS/defekt/otwarte); jeden defekt może naruszać oba kryteria. DK-01 jest PASS tylko przy pełnym udokumentowanym pokryciu obu. Defekt blokuje nowy DG-01 również wtedy, gdy późniejszy dowód pozwala domyślić się poprawnego sformułowania.
 
 Przykład: „Niech t będzie elementem przestępnym” bez wskazania rozszerzenia i ciała, nad którym t jest przestępny, narusza S3; jeżeli brak założenia zmienia sens lub prawdziwość wyniku, narusza także R3. Poprawne ramy mogą mieć postać: „Niech K ⊂ L będą ciałami, a t ∈ L będzie przestępny nad K”, z dodatkowymi hipotezami zależnymi od konkretnego wyniku.
 
-R3/S3 są składnikami istniejącej DK-01, nie nowymi rundami 2+1/1+1 i nie konkurencyjnym rejestrem. Wykorzystuj istniejące raporty DK-01, jeśli rzeczywiście dowodzą obu kryteriów; w przeciwnym razie uzupełnij wyłącznie brakujące pokrycie. Nie przypisuj retrospektywnie fikcyjnych odczytów i nie anuluj automatycznie historycznych statusów. Poniższe kryteria szczegółowe służą ocenie obu osi.
+R3/S3 pozostają składnikami DK-01 i są przedmiotem jednego wspólnego odczytu po wspólnym E3/DG-01 zgodnie z decyzją globalną 16.12.2026; nie stanowią dwóch osobnych audytów ani konkurencyjnego rejestru. Wykorzystuj istniejące raporty DK-01, jeśli rzeczywiście dowodzą obu kryteriów; w przeciwnym razie uzupełnij wyłącznie brakujące pokrycie. Nie przypisuj retrospektywnie fikcyjnych odczytów i nie anuluj automatycznie historycznych statusów. Poniższe kryteria szczegółowe służą ocenie obu osi.
 
 ## Rewalidacja wcześniej odebranego materiału (decyzja 09.12.2026)
 
@@ -29,7 +29,7 @@ W naprawach R3/S3 jednostek z uzyskanym DG-01/E3 wystarcza jeden lokalny odczyt 
 
 ## Egzekwowanie i dowody
 
-Każdy właściciel raportuje identyfikator rozdziału, blob, listę wszystkich jednostek lub pełne zakresy tekstu, wynik każdej jednostki (PASS/defekt/otwarte), poprawki i wpływ na zależności. Nie wystarczy licznik środowisk. Formalny nowy DG-01 blokuje brak udokumentowanej kompletności DK-01. Jeżeli wykryto defekt R3/S3 w odebranym zakresie, zachować uzyskane odbiory i wykonać jedną lokalną rewalidację według powyższej reguły. Dla nowego materiału lub zmian wykraczających poza naprawę kompletności stosować ogólną stabilizację 2+1 / 1+1. Zmiany czysto techniczne bez wpływu na matematykę wymagają udokumentowanego potwierdzenia niezmienności. CI i PDF osobno na aktualnych wejściach. Zakaz nadawania PASS na podstawie skanera.
+Każdy właściciel raportuje identyfikator rozdziału, blob, listę wszystkich jednostek lub pełne zakresy tekstu, wynik każdej jednostki (PASS/defekt/otwarte), poprawki i wpływ na zależności. Nie wystarczy licznik środowisk. Formalny nowy DG-01 blokuje brak udokumentowanej kompletności DK-01. Jeżeli wykryto defekt R3/S3 w odebranym zakresie, zachować uzyskane odbiory i wykonać jedną lokalną rewalidację według powyższej reguły. Dla nowego materiału lub zmian wykraczających poza naprawę kompletności stosować skróconą procedurę globalną: jeden audyt naprawczy, jeden E3/DG-01, jeden S3/R3. Zmiany czysto techniczne bez wpływu na matematykę wymagają udokumentowanego potwierdzenia niezmienności. CI i PDF osobno na aktualnych wejściach. Zakaz nadawania PASS na podstawie skanera.
 
 ## Zakres i kolejka
 

@@ -39,8 +39,7 @@ diagnostyki i zależności. Hash jednostki jest SHA256 konkatenacji
 Dane odczytów: review_id, phase, clean, unit_sha256, source_blob,
 dependency_blobs, report i report_blob. Jedna sesja audytu może obejmować
 wiele jednostek pod tym samym review_id; każda faza musi być odrębna.
-Odczyt zmienionej teorii 2+1, przykładów 1+1; bezpośredni E3 tylko na
-udokumentowanym istniejącym materiale bez koniecznych poprawek.
+Od 16.12.2026 obowiązuje jeden audyt naprawczy, jeden wspólny E3/DG-01 i jeden wspólny S3/R3. Walidator pilotażu musi obsłużyć tę ścieżkę obok historycznych 2+1/1+1; nie twórz sztucznych wpisów dla starszej wersji narzędzia. Do czasu potwierdzenia technicznego nowej ścieżki stosuj udokumentowany ręczny odbiór według AGENTS.md; nie przypisuj pilotażowi PASS.
 Odbiór rachunkowy wykonać raz, potem wykorzystywać dowód na zgodnych
 wejściach. Nie przenosić liczników w miejsce rzeczywistego pokrycia.
 
@@ -114,7 +113,7 @@ nie może być scalony do ITER6.
 
 ### Właściciele — najbliższe naturalne wznowienie
 
-Nie przerywać stabilizacji ani odbioru technicznego w toku. Przy
+Nie przerywać odbioru technicznego w toku; w audytach uznać wykonane odczyty i kontynuować tylko brakujące pokrycie. Przy
 najbliższym rozpoczęciu partii odczytać AGENTS.md i ten dokument, przypiąć
 HEAD, odczytać plan i rejestry oraz zapisać punkt wznowienia. Właściciel
 potwierdza w swoim planie:
