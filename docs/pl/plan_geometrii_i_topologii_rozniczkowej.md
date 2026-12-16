@@ -167,3 +167,7 @@ Zakres zatwierdzony poleceniem rozpoczęcia. Utworzono [pakiet DG/TD](../../sour
 ### Etap 2 — DG05–06, 16.12.2026
 
 [Pakiet rozliczenia](../../sources/pl/dg_td_split_2026_12_16/dg05_06/README.md): 113 środowisk z mapą właścicieli, 17 zabezpieczonych wycinków i 3 rysunki, bez aktywacji. DG06: 40 trafień AT03 po etykiecie/tytule, z czego 39 z deltą; 13 kandydatów bez trafienia. Nie oznacza to 13 nowych twierdzeń. Następnie DG07–09, AT04–06 i GT07. Różnice wymagające formalnej migracji nie otrzymują automatycznego PASS.
+
+### Etap 3 — DG07–09, 16.12.2026
+
+[Pakiet rozliczenia](../../sources/pl/dg_td_split_2026_12_16/dg07_09/README.md): 128 jednostek, 100 trafień AT04–06 (3 identyczne w całości, 97 z różnicą), 28 kandydatów bez trafienia (zabezpieczone wycinki), 11 rysunków. Właściciele ogólnej teorii: AT04–06; grafy GT02/06/07. W szczególności osobno rozliczyć ogólny wzór grupy transformacji nakrycia, lokalną homologię brzegu i przykład dwóch komórek w DG09. Brak uprzedzającego PASS i aktywacji; następnie DG10/17 z rozliczeniem AT09/11/13/20/22 i AM2-38–40.
