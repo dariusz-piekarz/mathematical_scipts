@@ -3061,3 +3061,9 @@ Przydział właściciela AZ I kontynuowany na `az1-38-material-review-2026-12-15
 Decyzja użytkownika: 43 rozdziały (01–39, 47–50), zachowanie ID, AZ1-40–46 wyłączone. Trzy audyty zamiast poprzednich stabilizacji: naprawczy, E3/DG-01, S3/R3. Raport `audits/complex_analysis_i/2026-12-16-AZ1-38-repair-02.md`. Ukończono audyt naprawczy 25/25 jednostek i 17/17 dowodów, zachowując partię sekcji 1–2. Blob 9423b5f5cda4d1c2abaacbf827add98488cd5f55. Wykonawczy odbiór i formalne statusy otwarte.
 
 **AZ1-38 — Następnie:** jeden wspólny odczyt E3/DG-01, następnie jeden wspólny odczyt S3/R3. Po odbiorze aktywacja i przekazanie do centralnej integracji. Bez ponawiania AZ1-01–37.
+
+### 16.12.2026 — AZ1-38, zakończenie trzech uzgodnionych audytów
+
+Audyt naprawczy domknięty w repair-02, jeden wspólny E3/DG-01 (`audits/complex_analysis_i/2026-12-16-AZ1-38-e3-dg01.md`) i jeden wspólny S3/R3 (`audits/complex_analysis_i/2026-12-16-AZ1-38-r3-s3.md`). R3 PASS 25/25, S3 PASS 25/25, audyt E3 2/2 przykładów, DG-01 17/17 dowodów, wszystkie 4 sekcje. Blob e141a6cceb137c19880a591da120145df96f8cc5; bez dodatkowych stabilizacji. Lokalna statyka 26 etykiet, 16 atlasref, 39 odsyłaczy lokalnych (sprawdzony na blobie po audycie naprawczym, odtąd wyłącznie tekst i przeniesienie konwencji). Próba składu w izolowanej otoczce po audycie naprawczym poprawna. Formalne statusy otwarte do produkcyjnego odbioru.
+
+**AZ1-38 — Następnie:** aktywacja na aktualnym ITER6, CI/PDF i resolver zakresowe oraz formalizacja i scalenie po wymaganych bramkach. AZ1-39 pozostaje następny merytorycznie, potem AZ1-47–50. Bez AZ1-40–46 i bez ponawiania matematyki.
