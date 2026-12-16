@@ -171,3 +171,7 @@ Zakres zatwierdzony poleceniem rozpoczęcia. Utworzono [pakiet DG/TD](../../sour
 ### Etap 3 — DG07–09, 16.12.2026
 
 [Pakiet rozliczenia](../../sources/pl/dg_td_split_2026_12_16/dg07_09/README.md): 128 jednostek, 100 trafień AT04–06 (3 identyczne w całości, 97 z różnicą), 28 kandydatów bez trafienia (zabezpieczone wycinki), 11 rysunków. Właściciele ogólnej teorii: AT04–06; grafy GT02/06/07. W szczególności osobno rozliczyć ogólny wzór grupy transformacji nakrycia, lokalną homologię brzegu i przykład dwóch komórek w DG09. Brak uprzedzającego PASS i aktywacji; następnie DG10/17 z rozliczeniem AT09/11/13/20/22 i AM2-38–40.
+
+### Etap 4 — DG10/17, 16.12.2026
+
+[Pakiet rozliczenia](../../sources/pl/dg_td_split_2026_12_16/dg10_17/README.md): 88 jednostek, 75 trafień z różnicą (AT09/11), 13 kandydatów DG17 bez dokładnego trafienia (zachowane wycinki), 10 rysunków, 23 zakresy sekcji. Odczytano zgodność blobów istniejących odbiorów AT i AM2. Właściciele docelowi: DG04/05 abstrakcyjny rachunek, AM2-38–40 rachunek euklidesowy, AT09/11/13/18/20/22 teoria topologiczna, TD05 gładkie przecięcie i względna klasa Eulera, TD11/TD4-02 zastosowania chirurgiczne; R27/R28 geometria klas i Hodge. Brak aktywacji i nowych PASS. Następnie DG03–04 z LA08–11/25–28, rozdzielenie liniowych Grassmannianów i Clifforda od geometrii wiązek oraz spinorów.
