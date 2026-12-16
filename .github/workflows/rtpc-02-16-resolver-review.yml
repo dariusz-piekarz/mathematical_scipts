@@ -1,0 +1,68 @@
+name: RTPC-02–16 - resolver contextual review
+on:
+  push:
+    branches:
+      - ci/rtpc-02-16-resolver-review-2026-12-16
+    paths:
+      - .github/workflows/rtpc-02-16-resolver-review.yml
+permissions:
+  contents: read
+jobs:
+  resolver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bea79bdb4c22f4a7c16f506d7958066982b83a48
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Scope and production resolver on exact candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=554344e6235e786e83a1c7dfefee2b49d7ce8321
+          test "$(git rev-parse HEAD)" = "bea79bdb4c22f4a7c16f506d7958066982b83a48"
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/02-rozniczkowanie-a-teoria-miary.tex)" = 51595165475d39d5a2afc25369abdfaa18edacc3
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/03-bv-ac-acg.tex)" = 0290f3f5869c016a050375b8bacdf0b34ce5da17
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/04-calka-kurzweila-henstocka.tex)" = ef91be981648a81befd0deae32d5295afe212572
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/05-calka-mcshane-a-i-przestrzenie-bv-ac.tex)" = b843625cd4b5f5b735ed1d266350ee0e77725531
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/06-waska-calka-denjoya.tex)" = 4610a57dbf00d0a290d5bac41ec040ea56afb5dd
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/07-calka-perrona.tex)" = bc9003483fe4e10124ce7ce6d7caa9cd6e7de838
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/08-szeroka-calka-denjoya.tex)" = 00fde330c5a2d3576fb07e6c570538ad2c41f43d
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/09-calka-riemanna-stieltjesa.tex)" = 33943d9b27c9935d8aaee6d368a11a0390b95c5c
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/10-calka-lebesguea-stieltjesa.tex)" = 6343174887674c5f9660ba2de2bf6dab675b1309
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/11-calka-kurzweila-stieltjesa.tex)" = 65dbb642a3b402bea93c00fee79c92317cfff848
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/12-rachunek-calek-cechowanych.tex)" = 09fa84502ab33ba7ad97a7b6a9e21c7e4f0370bf
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/13-daniell-stone-i-porownanie-calek.tex)" = c697f1676efaf34b86444113a3f96c5235169286
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/14-wielowymiarowa-calka-kh.tex)" = ef4ee981561165de7dae62494f95b4fcf7647d2c
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/15-calka-mawhina.tex)" = 989273c04cbfaffad042f941b40d993f38094999
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/16-calki-pfeffera.tex)" = 65d19b12b9f0118b3fb3f86281426e427ab36801
+          test "$(git rev-parse HEAD:catalog/math_standards_reviews.json)" = 06dd2fb2053b533dfcf92acf9b39d39b1f66cf00
+          git worktree add --detach "$RUNNER_TEMP/scope-base" "$BASE"
+          python tools/check_math_standards.py --self-test
+          python tools/test_scoped_merge_evidence.py -v
+          python tools/tests/test_rtpc_integral_notation.py
+          python tools/tests/test_measure_theory_it_migrated_ch32_daniell_stone.py
+          python tools/ci_scope_router.py --base-root "$RUNNER_TEMP/scope-base" --candidate-root . --base-sha "$BASE" --candidate-sha "bea79bdb4c22f4a7c16f506d7958066982b83a48" --route-only --report scope-route.json
+          cat scope-route.json
+          for part in base candidate; do
+            root=.
+            if [ "$part" = base ]; then root="$RUNNER_TEMP/scope-base"; fi
+            rc=0
+            python "$root/application/backend/latex_parser.py" index --source "$root/chapters/pl" --recursive --db "$RUNNER_TEMP/$part.db" --aliases "$root/application/config/ALIASY_PO_SCALENIACH.json" --report "$part-index.json" > "$part-index.log" || rc=$?
+            test "$rc" = 0 -o "$rc" = 2
+            test -s "$part-index.json"
+          done
+          python tools/ci_scope_router.py --base-root "$RUNNER_TEMP/scope-base" --candidate-root . --base-sha "$BASE" --candidate-sha "bea79bdb4c22f4a7c16f506d7958066982b83a48" --base-db "$RUNNER_TEMP/base.db" --candidate-db "$RUNNER_TEMP/candidate.db" --report scoped-pr.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtpc-02-16-reviewed-resolver-evidence
+          path: |
+            scope-route.json
+            scoped-pr.json
+            *-index.json
+            *-index.log
