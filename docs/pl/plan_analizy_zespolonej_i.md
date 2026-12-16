@@ -3027,3 +3027,10 @@ Raport `audits/complex_analysis_i/2026-12-15-AZ1-37-activation-01.md`. Baza f895
 Raport `audits/complex_analysis_i/2026-12-15-AZ1-global-consistency-37.md`. PR #76 scalony fc898274d7766421daaa67cb41d8c02167443de8; S 37/37 zakresowo, 397 wcześniejszych przypisań (361 zgodnych, 36 tylko master), 17 nowych (master, 9 jawnych i 7 dodatkowych kontraktów). 21/21 celów, 22 atlasref, 16 lokalnych odsyłaczy, 16 etykiet. Zachowano E3/DG-01, CI/PDF 49599308001 i resolver 49599307988. Bez ponawiania matematyki i kompilacji. Pełny graf niejawny i historia otwarte. Zakres 37/50.
 
 **AZ1-38 — Następnie:** rozpoznanie materiałowe funkcji całkowitych (Jensen, Poisson–Jensen, rząd, typ, wykładnik zbieżności zer, Hadamard), z rozliczeniem AZ1-19/20/21/36 i archiwów. Bez ponawiania AZ1-01–37.
+
+
+### 16.12.2026 — AZ1-49, zamknięcie merytoryczne w skróconej procedurze
+
+Decyzja użytkownika: kontynuować tylko AZ1-38,39,47–50; 40–46 wyłączone z tej kampanii z powodu limitów. Przydział AZ I do `drafts/pl/complex_analysis_i/49-funkcje-eliptyczne.tex` zwolniony merytorycznie; gałąź az1-49-material-review-2026-12-16. Źródło po naprawie: 443fdd8cf908c691399a45de1f7b3a575e5a5d3b, commit 2a66d3389434b685206e8063147ba631fd0b3cd3. 4/4 sekcje, 13/13 jednostek, 11/11 dowodów; pojedynczy audyt naprawczy, jeden E3/DG-01 i jeden S3/R3 merytorycznie przyjęte. Raporty: `audits/complex_analysis_i/2026-12-16-AZ1-49-material-and-repair.md`, `audits/complex_analysis_i/2026-12-16-AZ1-49-e3-dg01.md`, `audits/complex_analysis_i/2026-12-16-AZ1-49-s3-r3.md`. 8/8 bezpośrednich zależności zgodnych z migawką b403f9a878a322ae306304c9f08bfca6ed770d44; 17/17 wystąpień i 11/11 lokalnych odsyłaczy z celami. Lokalny draftmode bez błędów; formalne E3/DG-01, aktywacja, CI/PDF, resolver i scalenie otwarte do centralnego odbioru. Pełny historyczny skan archiwów niepotwierdzony. Nie ponawiać odebranej matematyki.
+
+**AZ1-50 — Następnie:** funkcje specjalne i przedłużenia (hipergeometryczne, Bessela, Airy'ego, Lamberta i polilogarytmy); po nich wspólny odbiór techniczny zakresu 38,39,47–50.
