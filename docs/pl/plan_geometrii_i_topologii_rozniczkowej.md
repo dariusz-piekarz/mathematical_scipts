@@ -159,3 +159,7 @@ Nie zaczynać tomu od abstrakcyjnej teorii Liego: zachować szkolno-akademicką 
 6. Po migracji uzupełnić tylko zatwierdzone, realne braki, zgodnie z bieżącym uproszczonym trybem użytkownika: jeden audyt naprawczy, jeden odbiór E3/DG-01, jeden odczyt R3/S3; zachować historyczne dowody, nie nadawać PASS bez dowodów. Odbiory techniczne zakresowe i centralna integracja, bez kompilacji niezwiązanych skryptów. Przed aktywacją rozliczyć etykiety, manifesty i rejestry wymagane aktualnymi standardami; historyczne pliki zostają dostępne do potwierdzenia pokrycia.
 
 **Status:** plan zakresu, nie audyt pokrycia pojedynczych twierdzeń. Nie rozpoczęto rozbudowy matematycznej, nie zmieniono aktywnego katalogu, nie uruchomiono CI ani PDF. Liczby rozdziałów są robocze i mogą ulec zmianie według rzeczywistej objętości migracji. 
+
+## 9. Realizacja — etap 1 (16.12.2026)
+
+Zakres zatwierdzony poleceniem rozpoczęcia. Utworzono [pakiet DG/TD](../../sources/pl/dg_td_split_2026_12_16/README.md): 39 źródeł, 265 wykrytych sekcji, 20 kopii surowych rozdziałów i rysunek. 122 pliki źródłowe rozpoznano na przypiętej bazie, bez audytu matematycznego. Kolejka: DG05–06 → AA/AP/CAT/AT03; rozliczyć różnice oznaczonych jednostek oraz zachować niepowiązany materiał. Brak aktywacji; katalog i formalne statusy bez zmian.
