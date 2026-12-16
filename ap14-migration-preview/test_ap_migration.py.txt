@@ -1,0 +1,219 @@
+"""Regression tests for the curated AP-01–09 migration."""
+from pathlib import Path
+import json
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from backend.generator import MODULE_ID, PROJECT_TEMPLATE_KEYS
+from backend.label_registry import Owner, resolve
+from backend.latex_parser import parse_document, read_curated_aliases
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class CommutativeAlgebraMigrationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        config = ROOT / "application/config/ALIASY_PO_SCALENIACH.json"
+        cls.aliases = read_curated_aliases(config)
+        cls.proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-12-AP-01-04-alias-proposal-11.json").read_text(encoding="utf-8"))
+        cls.ap07_proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-12-AP-07-alias-proposal-07.json").read_text(encoding="utf-8"))
+        cls.ap08_proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-13-AP-08-alias-proposal-06.json").read_text(encoding="utf-8"))
+        cls.ap09_proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-13-AP-09-alias-proposal-05.json").read_text(encoding="utf-8"))
+        cls.ap10_proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-13-AP-10-alias-and-source-proposal-07.json").read_text(encoding="utf-8"))
+        book = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))
+        cls.ap = next(b for b in book["books"] if b["id"] == "commutative_algebra")
+        source_dirs = ("commutative_algebra", "abstract_algebra", "algebraic_geometry", "differential_algebra")
+        wanted = {r["old_document"] for r in cls.proposal["qualified_label_aliases_add"]} | {"AA-13", "AA-22", "AA-23", "AA-24", "ALG-01", "ALG-04", "ALG-16", "ALG-17", "ALG-18", "ALG-19", "ALG-24", "DA-19"}
+        cls.owners = []
+        for directory in source_dirs:
+            for path in sorted((ROOT / "chapters/pl" / directory).glob("*.tex")):
+                prefix = {"commutative_algebra": "AP", "abstract_algebra": "AA", "algebraic_geometry": "ALG", "differential_algebra": "DA"}[directory]
+                if prefix != "AP" and prefix + "-" + path.name[:2] not in wanted:
+                    continue
+                doc = parse_document(path.read_text(encoding="utf-8-sig"), str(path))
+                cls.owners.extend(Owner(doc.id, label.name) for label in doc.labels)
+
+    def test_ap_identity_and_template(self):
+        self.assertEqual(len(self.ap["chapters"]), 13)
+        self.assertEqual(PROJECT_TEMPLATE_KEYS["AP"], "AP")
+        self.assertTrue((ROOT / "application/config/preambles/AP.tex").is_file())
+        for number, name in enumerate(self.ap["chapters"], 1):
+            with self.subTest(path=name):
+                doc = parse_document((ROOT / name).read_text(encoding="utf-8-sig"), name)
+                self.assertEqual(doc.id, f"AP-{number:02d}")
+                self.assertEqual(doc.domain, "algebra przemienna")
+                self.assertIsNotNone(MODULE_ID.fullmatch(doc.id))
+
+    def test_all_historical_occurrences_have_exactly_one_target(self):
+        rows = self.proposal["qualified_label_aliases_add"]
+        self.assertEqual(len(rows), 93)
+        self.assertEqual(len({(r["target_document"], r["target_label"]) for r in rows}), 82)
+        for row in rows:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("DA-01", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+
+    def test_ap05_historical_labels(self):
+        for label in ("aa:tw:noether-finite-presentation",
+                      "aa:prz:noether-finite-presentation-z6"):
+            old = Owner("AA-13", label)
+            target = Owner("AP-05", label)
+            with self.subTest(label=label):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("DA-01", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+
+    def test_da_old_and_new_source_aliases(self):
+        rows = [r["after"] for r in self.proposal["label_aliases_replace"]]
+        rows.extend(self.proposal["label_aliases_add"])
+        self.assertEqual(len(rows), 10)
+        for row in rows:
+            with self.subTest(source=row["source_document"], label=row["original_label"]):
+                target = Owner(row["target_document"], row["target_label"])
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve(row["source_document"], row["original_label"], self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+                self.assertEqual(resolve("DA-11", row["original_label"], self.owners, aliases=self.aliases).status, "missing")
+
+
+
+    def test_ap06_historical_labels(self):
+        rows = [{'old_document': 'ALG-04', 'old_label': 'tw:lokalizacja-plaska', 'target_document': 'AP-06', 'target_label': 'tw:lokalizacja-plaska'}, {'old_document': 'ALG-18', 'old_label': 'ga:thm:family-pid-flat', 'target_document': 'AP-06', 'target_label': 'ga:thm:family-pid-flat'}, {'old_document': 'ALG-18', 'old_label': 'ga:lem:family-flat-complex', 'target_document': 'AP-06', 'target_label': 'ga:lem:family-flat-complex'}, {'old_document': 'ALG-18', 'old_label': 'ga:thm:family-dual-flat', 'target_document': 'AP-06', 'target_label': 'ga:thm:family-dual-flat'}, {'old_document': 'ALG-18', 'old_label': 'ga:thm:family-higher-flat', 'target_document': 'AP-06', 'target_label': 'ga:thm:family-higher-flat'}]
+        for row in rows:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("DA-01", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+
+
+    def test_ap07_historical_labels_and_retained_aa24(self):
+        rows = self.ap07_proposal["qualified_label_aliases_add"]
+        replacements = self.ap07_proposal["qualified_label_aliases_replace"]
+        self.assertEqual(len(rows), 26)
+        self.assertEqual(len(replacements), 3)
+        self.assertEqual(len({(r["target_document"], r["target_label"]) for r in rows}), 19)
+        for row in rows + [r["after"] for r in replacements]:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("DA-01", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+        for label in self.ap07_proposal["retain_in_AA24"]:
+            with self.subTest(retained_then_migrated=label):
+                self.assertNotIn(Owner("AA-24", label), self.owners)
+                self.assertNotIn(Owner("AP-07", label), self.owners)
+                self.assertEqual(self.owners.count(Owner("AP-09", label)), 1)
+        target = Owner("AP-09", "aa:prz:integral-cusp-normalization")
+        result = resolve("ALG-03", "AA-40::aa:prz:integral-cusp-normalization", self.owners, aliases=self.aliases)
+        self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+
+    def test_ap08_migrated_owners_and_historical_aliases(self):
+        rows = self.ap08_proposal["add"]
+        replacements = self.ap08_proposal["replace"]
+        self.assertEqual(len(rows), 18)
+        self.assertEqual(len(replacements), 1)
+        self.assertEqual(len({(r["target_document"], r["target_label"]) for r in rows}), 18)
+        for row in rows + [r["after"] for r in replacements]:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("DA-01", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+
+    def test_ap09_migrated_owners_and_historical_aliases(self):
+        rows = self.ap09_proposal["add"]
+        replacements = self.ap09_proposal["replace"]
+        self.assertEqual(len(rows), 29)
+        self.assertEqual(len(replacements), 2)
+        for row in rows + [r["after"] for r in replacements]:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("DA-01", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+        self.assertEqual(self.owners.count(Owner("ALG-17", "ga:cor:local-krull-height")), 1)
+
+    def test_ap10_migrated_owners_and_historical_aliases(self):
+        rows = self.ap10_proposal["add"]
+        self.assertEqual(len(rows), 15)
+        self.assertEqual(len({(r["target_document"], r["target_label"]) for r in rows}), 15)
+        for row in rows:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("DA-01", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+        self.assertEqual(self.owners.count(Owner("ALG-17", "ga:sec:local-associated-primes")), 1)
+
+    def test_ap12_migrated_da_owners_and_aliases(self):
+        proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-13-AP-12-alias-proposal-04.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(proposal["qualified_label_aliases_add"]), 2)
+        self.assertEqual(len(proposal["label_aliases_add"]), 2)
+        for row in proposal["qualified_label_aliases_add"]:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("DA-01", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+        for row in proposal["label_aliases_add"]:
+            target = Owner(row["target_document"], row["target_label"])
+            result = resolve(row["source_document"], row["original_label"], self.owners, aliases=self.aliases)
+            self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+
+
+    def test_ap13_migrated_alg_owners_and_aliases(self):
+        proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-13-AP-13-alias-proposal-04.json").read_text(encoding="utf-8"))
+        rows = proposal["qualified_label_aliases"]
+        self.assertEqual(len(rows), 10)
+        self.assertEqual(len({(r["target_document"], r["target_label"]) for r in rows}), 10)
+        for row in rows:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("ALG-19", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+        self.assertEqual(sum(o.document_id == "ALG-16" for o in self.owners), 63)
+
+
+    def test_ap14_migrated_alg_owners_and_aliases(self):
+        proposal = json.loads((ROOT / "audits/commutative_algebra/2026-12-13-AP-14-migration-map-11.json").read_text(encoding="utf-8"))
+        rows = proposal["qualified_label_aliases"]
+        self.assertEqual(len(rows), 16)
+        self.assertEqual(len({(r["target_document"], r["target_label"]) for r in rows}), 16)
+        for row in rows:
+            old = Owner(row["old_document"], row["old_label"])
+            target = Owner(row["target_document"], row["target_label"])
+            with self.subTest(old=old.occurrence_id):
+                self.assertNotIn(old, self.owners)
+                self.assertEqual(self.owners.count(target), 1)
+                result = resolve("ALG-19", old.occurrence_id, self.owners, aliases=self.aliases)
+                self.assertEqual((result.status, result.owner), ("alias_resolved", target))
+        self.assertEqual(sum(o.document_id == "ALG-17" for o in self.owners), 94)
+        self.assertEqual(sum(o.document_id == "ALG-18" for o in self.owners), 59)
+        self.assertEqual(sum(o.document_id == "AP-14" for o in self.owners), 18)
+
+
+if __name__ == "__main__":
+    unittest.main()
