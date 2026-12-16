@@ -163,3 +163,7 @@ Nie zaczynać tomu od abstrakcyjnej teorii Liego: zachować szkolno-akademicką 
 ## 9. Realizacja — etap 1 (16.12.2026)
 
 Zakres zatwierdzony poleceniem rozpoczęcia. Utworzono [pakiet DG/TD](../../sources/pl/dg_td_split_2026_12_16/README.md): 39 źródeł, 265 wykrytych sekcji, 20 kopii surowych rozdziałów i rysunek. 122 pliki źródłowe rozpoznano na przypiętej bazie, bez audytu matematycznego. Kolejka: DG05–06 → AA/AP/CAT/AT03; rozliczyć różnice oznaczonych jednostek oraz zachować niepowiązany materiał. Brak aktywacji; katalog i formalne statusy bez zmian.
+
+### Etap 2 — DG05–06, 16.12.2026
+
+[Pakiet rozliczenia](../../sources/pl/dg_td_split_2026_12_16/dg05_06/README.md): 113 środowisk z mapą właścicieli, 17 zabezpieczonych wycinków i 3 rysunki, bez aktywacji. DG06: 40 trafień AT03 po etykiecie/tytule, z czego 39 z deltą; 13 kandydatów bez trafienia. Nie oznacza to 13 nowych twierdzeń. Następnie DG07–09, AT04–06 i GT07. Różnice wymagające formalnej migracji nie otrzymują automatycznego PASS.
