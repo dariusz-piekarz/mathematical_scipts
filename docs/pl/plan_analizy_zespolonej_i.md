@@ -1,6 +1,8 @@
-# Analiza zespolona I — plan zatwierdzony 08.12.2026, zakres skorygowany 11.12.2026
+# Analiza zespolona I — plan zaktualizowany 16.12.2026
 
-Zakres aktualny po decyzji użytkownika z 11.12.2026: 50 rozdziałów klasycznej i zaawansowanej analizy jednej zmiennej. Historyczny plan 52 rozdziałów przenosi dwa jeszcze nienapisane tematy AZ1-51/52 do AZ II (powierzchnie Riemanna); AZ III obejmuje wiele zmiennych. Zob. plany AZ II i AZ III. Poniższe numery porządkują zależności przed pierwszą integracją; nie są renumeracją żadnego aktywnego skryptu. Id roboczy AZ1, katalog docelowy complex_analysis_i. Obowiązuje AGENTS.md.
+Decyzja użytkownika z 16.12.2026: ograniczenie zakresu z uwagi na limity pracy. Docelowo **43 rozdziały**: AZ1-01–39 oraz AZ1-47–50. Rozdziały AZ1-40–46 wyłączono z aktualnego zakresu (bez usuwania istniejącego materiału w innych skryptach). Stabilne identyfikatory AZ1-47–50 pozostają bez zmian, pozycje dydaktyczne 40–43. Nie planować ani nie rozpoczynać AZ1-40–46. AZ II obejmuje powierzchnie Riemanna, AZ III wiele zmiennych.
+
+**Uproszczony odbiór nowego materiału AZ I (decyzja użytkownika 16.12.2026):** przygotowanie treści, jeden audyt naprawczy, jeden wspólny audyt E3 i DG-01, jeden wspólny audyt S3 i R3 z osobnym wynikiem obu kryteriów. Bez rund 2+1, 1+1 i odrębnych sceptycznych odczytów. Wykorzystać ukończone partie, naprawić wykryte defekty oraz sprawdzić wyłącznie powstałą deltę. Nie ponawiać odebranych rozdziałów. Odbiory techniczne, rozliczenie zależności i formalne statusy zgodnie z rzeczywistymi dowodami. Skrócenie procedury nie zmienia kryteriów jakości.
 
 ## Aktualny układ pierwszych trzech rozdziałów (09.12.2026)
 
@@ -18,7 +20,7 @@ Zachowujemy stabilne etykiety, czytelne nazwy wyników oraz logiczne grupowanie 
 
 ## Kolejność docelowa — układ dydaktyczny (09.12.2026)
 
-Poniższa tabela rozdziela kolejność czytania i tworzenia od stabilnego identyfikatora AZ1-NN. Pozycja 1–50 to aktualna planowana kolejność w tomie, nie nowe ID. Pierwsze trzy pozycje i wszystkie identyfikatory pozostają bez zmian. Nie aktualizować nazw plików, resolvera ani odsyłaczy historycznych. Przy przyszłej aktywacji rozdziałów kolejność w książce i katalogu musi być zgodna z osobno odebranym kontraktem technicznym (numer wydrukowany nie jest ID).
+Poniższa tabela rozdziela kolejność czytania i tworzenia od stabilnego identyfikatora AZ1-NN. Pozycja 1–43 to aktualna planowana kolejność w tomie, nie nowe ID. Pierwsze trzy pozycje i wszystkie identyfikatory pozostają bez zmian. Nie aktualizować nazw plików, resolvera ani odsyłaczy historycznych. Przy przyszłej aktywacji rozdziałów kolejność w książce i katalogu musi być zgodna z osobno odebranym kontraktem technicznym (numer wydrukowany nie jest ID).
 
 | Pozycja | ID | Tytuł | Zakres i zależności |
 |---:|---|---|---|
@@ -61,17 +63,10 @@ Poniższa tabela rozdziela kolejność czytania i tworzenia od stabilnego identy
 | 37 | AZ1-37 | Twierdzenie Mittag-Lefflera | Zadane części główne na C i obszarach; 13,35 |
 | 38 | AZ1-38 | Funkcje całkowite | Jensen i Poisson–Jensen, rząd, typ, wykładnik zbieżności zer, Hadamard; 19–21,36 |
 | 39 | AZ1-39 | Rozkład wartości | Schottky, Picard mały i wielki, Montel z wartościami pomijanymi, Phragmén–Lindelöf; 14,27,38 |
-| 40 | AZ1-40 | Teoria Nevanlinny | Charakterystyka, pierwsze i drugie twierdzenie główne, lemat logarytmicznej pochodnej, relacja defektów; 15,38–39 |
-| 41 | AZ1-41 | Przestrzeń funkcji holomorficznych | O(Ω), topologia zbieżności na zwartych, Fréchet, operatory; TO-18, AF,11,27 |
-| 42 | AZ1-42 | Przestrzenie Hardy'ego | H^p na dysku, granice radialne i nietangencjalne, Fatou, Hardy–Littlewood, F. i M. Riesz, Privalov; ME,HA,20,41 |
-| 43 | AZ1-43 | Faktoryzacja Hardy'ego | Warunek Blaschkego, funkcje wewnętrzne i zewnętrzne, czynnik osobliwy, klasy Nevanlinny i Smirnowa; 38,42 |
-| 44 | AZ1-44 | Przestrzenie Bergmana i jądra | A^p, ewaluacja, jądra Bergmana/Szegő, wzory transformacji, rzuty; OP-25,42 |
-| 45 | AZ1-45 | Interpolacja holomorficzna | Schur, Nevanlinna–Pick, jednoznaczność, wielokrotności, Carathéodory–Fejér, wersja macierzowa; OP-21/25 (rozliczyć właściciela),26,42–44 |
-| 46 | AZ1-46 | Zaawansowana teoria H-infinity | Miary i zanurzenie Carlesona, interpolacja nieskończona, twierdzenie o koronie; 42–45 |
-| 47 | AZ1-47 | Zespolone funkcje Gamma i Beta | Przedłużenia, residua, iloczyn i wzory funkcyjne; AM1-35,36–38 |
-| 48 | AZ1-48 | Funkcja dzeta Riemanna | Przedłużenie, równanie funkcyjne, iloczyn Eulera; AM1-35,47; zastosowania arytmetyczne poza zakresem |
-| 49 | AZ1-49 | Funkcje eliptyczne | Kraty, Weierstrass, Jacobi, theta; AM1-35,16,36 |
-| 50 | AZ1-50 | Funkcje specjalne i przedłużenia | Hipergeometryczne, Bessela, Airy'ego, Lamberta, polilogarytmy; AM1-35,32–33 |
+| 40 | AZ1-47 | Zespolone funkcje Gamma i Beta | Przedłużenia, residua, iloczyn i wzory funkcyjne; AM1-35,36–38 |
+| 41 | AZ1-48 | Funkcja dzeta Riemanna | Przedłużenie, równanie funkcyjne, iloczyn Eulera; AM1-35,47; zastosowania arytmetyczne poza zakresem |
+| 42 | AZ1-49 | Funkcje eliptyczne | Kraty, Weierstrass, Jacobi, theta; AM1-35,16,36 |
+| 43 | AZ1-50 | Funkcje specjalne i przedłużenia | Hipergeometryczne, Bessela, Airy'ego, Lamberta, polilogarytmy; AM1-35,32–33 |
 
 ### Rozdzielenie wyników lokalnych i globalnych
 
@@ -86,7 +81,7 @@ AM1-05: konstrukcja C, sprzężenie, moduł, interpretacja geometryczna; AM1-19:
 Dynamika, quasikonforemność, Teichmüller, modularność, de Branges (pełny dowód), pojemność analityczna, Loewner i Arakelian poza aktualnym zakresem AZ I jako ewentualne osobne rozszerzenia; nie rozpoczynać bez decyzji. Przy trudnych twierdzeniach (np. korona, Mergelyan, drugie twierdzenie główne Nevanlinny) nie zastępować dowodu deklaracją PASS; jawnie rozliczyć wymagane lematy.
 
 ## Odbiór
-Nowa teoria 2+1, przykłady 1+1, rachunki od podstaw raz na zgodnych danych; E3 i DG-01 korzystają z pokrycia. Tanie kontrole podczas szkiców; zakresowe CI i PDF po odbiorze merytorycznym i integracji, globalny odbiór po uzgodnionym zakresie. Partie po cztery do planowania, ale zależności rozstrzygać przed szkicem. Formalna inwentaryzacja aktywnego katalogu dopiero przy integracji pierwszego rozdziału. Końcowe kontrole spójności, duplikacji, odsyłaczy, cykli dowodowych i aplikacji.
+Przygotowanie, jeden audyt naprawczy, jeden wspólny E3/DG-01 i jeden wspólny S3/R3 zgodnie z decyzją 16.12.2026; rachunki od podstaw raz na zgodnych danych. W AZ1-01–37 zachowujemy dotychczasowe odbiory. Tanie kontrole podczas szkiców; zakresowe CI i PDF po odbiorze merytorycznym i integracji, globalny odbiór po uzgodnionym zakresie. Partie po cztery do planowania, ale zależności rozstrzygać przed szkicem. Formalna inwentaryzacja aktywnego katalogu dopiero przy integracji pierwszego rozdziału. Końcowe kontrole spójności, duplikacji, odsyłaczy, cykli dowodowych i aplikacji.
 
 ## Punkt wznowienia
 AZ1-01: szkic w drafts/pl/complex_analysis_i/01-geometria-plaszczyzny-zespolonej.tex, audyty otwarte. Odczytano AM1-05 blob 8c2905ea778667102e05d6b495d4121963db1c7a, AM1-19 blob 86d78d009448c7fd734a7bd1c85c22112aa5c95a, TO-08, TO-17 blob c481c6a59f9df28daf3175ede8daa3b3d2289b25, DG-01 blob 8a02c2470918ae2e6b8ed3adda11e00c2428d0bf. Sprawdzono nazwy katalogów aktywnych i archiwalnych; nie ukończono pełnego przeszukania semantycznego archiwów ani resolvera. Następny krok: audyt naprawczy AZ1-01 z rozliczeniem właścicieli, hipotez, przykładów i odsyłaczy. Brak CI/PDF, brak integracji.
@@ -3027,3 +3022,54 @@ Raport `audits/complex_analysis_i/2026-12-15-AZ1-37-activation-01.md`. Baza f895
 Raport `audits/complex_analysis_i/2026-12-15-AZ1-global-consistency-37.md`. PR #76 scalony fc898274d7766421daaa67cb41d8c02167443de8; S 37/37 zakresowo, 397 wcześniejszych przypisań (361 zgodnych, 36 tylko master), 17 nowych (master, 9 jawnych i 7 dodatkowych kontraktów). 21/21 celów, 22 atlasref, 16 lokalnych odsyłaczy, 16 etykiet. Zachowano E3/DG-01, CI/PDF 49599308001 i resolver 49599307988. Bez ponawiania matematyki i kompilacji. Pełny graf niejawny i historia otwarte. Zakres 37/50.
 
 **AZ1-38 — Następnie:** rozpoznanie materiałowe funkcji całkowitych (Jensen, Poisson–Jensen, rząd, typ, wykładnik zbieżności zer, Hadamard), z rozliczeniem AZ1-19/20/21/36 i archiwów. Bez ponawiania AZ1-01–37.
+
+### 15.12.2026 — AZ1-38, rozpoznanie i pierwsza partia szkicu
+
+Przydział właściciela AZ I: `drafts/pl/complex_analysis_i/38-funkcje-calkowite.tex`, lokalny plan i raporty na `az1-38-material-review-2026-12-15`. Baza 0256964bf466e8b37a37d0587e60423d4d2783da. Raport `audits/complex_analysis_i/2026-12-15-AZ1-38-material-review-01.md`. Rozliczono 9 aktywnych źródeł, 11/11 plików archive/pl w celowanej kwerendzie; pełna historia otwarta. Cztery sekcje, pierwsza częściowo: Poisson–Jensen, Jensen i zero w środku (3 jednostki, 3 dowody), bez zer brzegowych. Bez aktywacji i zmian ITER6.
+
+**AZ1-38 — Następnie:** dokończenie sekcji 1 (zera na okręgu i funkcja zliczająca), następnie sekcja 2 — rząd i typ. Bez ponawiania AZ1-01–37.
+
+### 15.12.2026 — AZ1-38, szkic sekcji 1–2
+
+Właściciel AZ I kontynuuje ten sam przydział na gałęzi `az1-38-material-review-2026-12-15`, plik `drafts/pl/complex_analysis_i/38-funkcje-calkowite.tex`. Po pierwszej partii 3ae5a130c5f02194e2d54f9b308859a3a09f4740 zmiana bloba 3041441d37210034efc960aff8c0e4aaa34739f5 → 7f8ee7de220f6a7630228690539c42f00700e7c3. Sekcja 1 obejmuje także bezwzględną zbieżność całek niewłaściwych, oba wzory dla zer brzegowych oraz n_f i N_f (bez zera w środku, prawy koniec włączony). Sekcja 2 obejmuje maksimum modułu, ograniczenie liczby zer, rząd, typ, progi oszacowań i dwa przykłady. Zależności AZ1-09/10/19/20 zgodne z raportem rozpoznania, dodatkowo AZ1-10, az1:cor:maximum-modulus-boundary i az1:thm:liouville.
+Kontrola szkicu daje 16 różnych etykiet z etykietą rozdziału, 9 dowodów, 9 odsyłaczy atlasref sprawdzonych w źródłach. Dwa przebiegi pdfLaTeX w trybie draftmode w izolowanej otoczce z zastępczym atlasref, bez nierozwiązanych lokalnych odsyłaczy. Nie jest to produkcyjny CI/PDF ani resolver. R3 i S3 otwarte dla wszystkich jednostek, podobnie stabilizacje i formalny odbiór. Bez aktywacji i zmian rejestrów.
+
+**AZ1-38 — Następnie:** sekcja 3, wykładnik zbieżności niezerowych zer z krotnościami, jego wyrażenie przez n_f i ograniczenie przez rząd. Następnie oszacowania iloczynu kanonicznego. Bez ponawiania AZ1-01–37.
+
+### 15.12.2026 — AZ1-38, szkic sekcji 3
+
+Właściciel AZ I kontynuuje przydział na `az1-38-material-review-2026-12-15`, `drafts/pl/complex_analysis_i/38-funkcje-calkowite.tex`. Baza b3b04f018874dd83715e5bc58ba0224d8a960abf, blob 7f8ee7de220f6a7630228690539c42f00700e7c3 → a5b6398cec301b85072df52b8cf3473e8e44ada1. Siedem nowych jednostek i pięć dowodów. Wykładnik zbieżności, wzór przez log(1+n_f), ograniczenie przez rząd, dobór minimalnego parametru z rozróżnieniem zbieżności dla całkowitego wykładnika, globalne oszacowanie czynnika i dokładny rząd iloczynu minimalnego. Uwzględniono listy puste i skończone. AZ1-36 1e646c4b27adfb1de2d23f45969f8b704c361a0d, cele az1:def:weierstrass-primary-factor, az1:thm:canonical-product-convergence i az1:lem:weierstrass-primary-estimate. Zakres kwerendy archiwalnej jak w raporcie rozpoznania.
+Cały szkic ma 23 unikalne etykiety wraz z rozdziałem, 14 dowodów i 12 odsyłaczy atlasref z potwierdzonymi celami. Dwa lokalne przebiegi pdfLaTeX w trybie draftmode z zastępczym atlasref, bez brakujących lokalnych odsyłaczy i przepełnień. R3 i S3 pozostają otwarte dla każdej jednostki. Bez aktywacji, stabilizacji, formalnych odbiorów, produkcyjnego CI/PDF i resolvera.
+
+**AZ1-38 — Następnie:** sekcja 4 — dolne oszacowanie modułu iloczynu kanonicznego na dobranych okręgach, następnie faktoryzacja Hadamarda z ograniczeniem stopnia wielomianu w wykładniku. Uwzględnić zero w środku, listę pustą i skończoną. Bez ponawiania AZ1-01–37.
+
+### 15.12.2026 — AZ1-38, szkic sekcji 4 i zakończenie pisania rozdziału
+
+Właściciel AZ I kontynuuje na `az1-38-material-review-2026-12-15`, `drafts/pl/complex_analysis_i/38-funkcje-calkowite.tex`. Baza 67f7ba6c7f2c8af14f0aaf5b27e473a376b29907, blob a5b6398cec301b85072df52b8cf3473e8e44ada1 → 81bd06194935deffe3beb6b10a846880b271ebfe. Sekcja 4 zawiera dwa lematy i twierdzenie z dowodami. Wybór okręgu w [R,2R] wykorzystuje Poissona–Jensena z zerami brzegowymi, średnią sumy logarytmów odległości od modułów zer i normalizację H(0)=1. Oszacowanie współczynników z części rzeczywistej pozwala ograniczyć stopień w faktoryzacji Hadamarda także dla rzędu całkowitego. Rozliczono w tekście pusty i skończony iloczyn, zero w środku i rząd zerowy. Zależności AZ1-03 6a7235de1819226b60878f91af8cbda40b2aefe2, AZ1-09 a4d65eb2a4b36b2d7c34be313b291b8da818c559, AZ1-36 1e646c4b27adfb1de2d23f45969f8b704c361a0d. Zakres kwerendy archiwalnej jak w raporcie rozpoznania.
+Cztery sekcje, 25 jednostek, 17 dowodów, 26 różnych etykiet z rozdziałem, 16 odsyłaczy atlasref z potwierdzonymi celami. Dwa lokalne przebiegi pdfLaTeX w trybie draftmode z zastępczym atlasref bez brakujących lokalnych odsyłaczy i przepełnień. R3 i S3 otwarte dla wszystkich jednostek. Bez aktywacji, stabilizacji, formalnych odbiorów, produkcyjnego CI/PDF i resolvera.
+
+**AZ1-38 — Następnie:** audyt naprawczy sekcji 1, partia 1 — wprowadzenie, wzór Poissona–Jensena bez zer brzegowych oraz oba wnioski Jensena. Oddzielne R3 i S3, kontrola oznaczeń w zakresie użycia, hipotez i zależności. Bez ponawiania AZ1-01–37.
+
+### 15.12.2026 — AZ1-38, audyt naprawczy sekcji 1–2
+
+Przydział właściciela AZ I kontynuowany na `az1-38-material-review-2026-12-15`, `drafts/pl/complex_analysis_i/38-funkcje-calkowite.tex`. Punkt wznowienia 025846b4f10b0326267fca8bfc64e1e8764ace58; blob 81bd06194935deffe3beb6b10a846880b271ebfe → 01c9b0437fe9541e7bb01d9e100eeb407578c266. Raport `audits/complex_analysis_i/2026-12-15-AZ1-38-repair-01.md`. Na wznowieniu szkic czterech sekcji już istniał. Audyt naprawczy 15/15 jednostek (w tym 2 przykłady), 9/9 dowodów, 2/4 sekcji; oddzielne R3/S3, doprecyzowano typy, zakresy i konwencje całek; brak zmian wyników. Statyka zachowała 26 etykiet, 16 atlasref, 39 lokalnych ref bez braków, 17 dowodów. AZ1-09/10/19/20 zgodne z ITER6 fd67dd7863b0116d3d07f9f0b93264095e82b933. Sekcje 3–4 niezmienione, 10 jednostek i 8 dowodów otwarte. Brak czystych stabilizacji, formalnego E3/DG-01, technicznego odbioru i aktywacji; bez ponawiania AZ1-01–37.
+
+**AZ1-38 — Następnie:** audyt naprawczy sekcji 3 (7 jednostek, 5 dowodów) — wykładnik zbieżności i wzrost iloczynu kanonicznego; następnie sekcja 4. Bez ponawiania sekcji 1–2 audytu naprawczego.
+
+### 16.12.2026 — AZ I, ograniczenie zakresu i domknięcie audytu naprawczego AZ1-38
+
+Decyzja użytkownika: 43 rozdziały (01–39, 47–50), zachowanie ID, AZ1-40–46 wyłączone. Trzy audyty zamiast poprzednich stabilizacji: naprawczy, E3/DG-01, S3/R3. Raport `audits/complex_analysis_i/2026-12-16-AZ1-38-repair-02.md`. Ukończono audyt naprawczy 25/25 jednostek i 17/17 dowodów, zachowując partię sekcji 1–2. Blob 9423b5f5cda4d1c2abaacbf827add98488cd5f55. Wykonawczy odbiór i formalne statusy otwarte.
+
+**AZ1-38 — Następnie:** jeden wspólny odczyt E3/DG-01, następnie jeden wspólny odczyt S3/R3. Po odbiorze aktywacja i przekazanie do centralnej integracji. Bez ponawiania AZ1-01–37.
+
+### 16.12.2026 — AZ1-38, zakończenie trzech uzgodnionych audytów
+
+Audyt naprawczy domknięty w repair-02, jeden wspólny E3/DG-01 (`audits/complex_analysis_i/2026-12-16-AZ1-38-e3-dg01.md`) i jeden wspólny S3/R3 (`audits/complex_analysis_i/2026-12-16-AZ1-38-r3-s3.md`). R3 PASS 25/25, S3 PASS 25/25, audyt E3 2/2 przykładów, DG-01 17/17 dowodów, wszystkie 4 sekcje. Blob e141a6cceb137c19880a591da120145df96f8cc5; bez dodatkowych stabilizacji. Lokalna statyka 26 etykiet, 16 atlasref, 39 odsyłaczy lokalnych (sprawdzony na blobie po audycie naprawczym, odtąd wyłącznie tekst i przeniesienie konwencji). Próba składu w izolowanej otoczce po audycie naprawczym poprawna. Formalne statusy otwarte do produkcyjnego odbioru.
+
+**AZ1-38 — Następnie:** aktywacja na aktualnym ITER6, CI/PDF i resolver zakresowe oraz formalizacja i scalenie po wymaganych bramkach. AZ1-39 pozostaje następny merytorycznie, potem AZ1-47–50. Bez AZ1-40–46 i bez ponawiania matematyki.
+
+### 16.12.2026 — AZ1-38, kandydat aktywacji na ITER6
+
+Baza 288a1b24247837b33c366a8324b80e7e28562060, źródło odbioru e141a6cceb137c19880a591da120145df96f8cc5, aktywny blob 027731538aa77ff1f88fa6b10207f5f4f4e926a8. Zmieniono tylko komentarz statusowy. Raport `audits/complex_analysis_i/2026-12-16-AZ1-38-activation-01.md`. Master, katalog, manifest, cztery rejestry i regresja zakresowa z pozycją 38. Trzy audyty merytoryczne ukończone, brak formalnego awansu E3/DG-01 i bramek technicznych. Zakres tomu 43, AZ1-40–46 wyłączone. Przekazanie do centralnej integracji.
+
+**AZ1-38 — Następnie:** odbiór zakresowego CI/PDF, resolvera oraz formalizacja i scalenie po wymaganych bramkach. AZ1-39 — rozkład wartości — następny merytorycznie. Bez ponawiania matematyki.
