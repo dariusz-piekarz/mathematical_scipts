@@ -276,6 +276,8 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
     az1='complex_analysis_i'
     if az1 in all_books:
         paths['.github/workflows/complex-analysis-i-ch01.yml']={az1}
+        # Exact final-scope regression executed by the standalone AZ I job.
+        paths['tools/tests/test_complex_analysis_i_final_scope.py']={az1}
         for path in changed:
             if re.fullmatch(r'tools/tests/test_complex_analysis_i_ch[0-9]{2}\.py', path):
                 paths[path]={az1}

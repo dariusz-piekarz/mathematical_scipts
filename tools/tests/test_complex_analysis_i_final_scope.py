@@ -71,6 +71,16 @@ class FinalScopeAcceptance(unittest.TestCase):
             self.assertEqual(parse(path).id, doc_id)
             self.assertFalse((ROOT / path.replace("chapters/", "drafts/", 1)).exists())
 
+    def test_register_alignment(self):
+        for name in ("audit_registry", "global_detail_audit", "example_detail_audit",
+                     "global_library_inventory"):
+            with self.subTest(register=name):
+                register = json.loads((ROOT / "catalog" / (name + ".json")).read_text(encoding="utf-8"))
+                book = next(b for b in register["books"] if b["id"] == "complex_analysis_i")
+                self.assertEqual([entry["path"] for entry in book["chapters"]], self.paths)
+                if name == "global_library_inventory":
+                    self.assertEqual(book["chapter_count"], len(self.paths))
+
     def test_exact_resolver(self):
         docs = [parse(p) for p in self.paths + EXTERNAL]
         owners = [Owner(d.id, label.name, label.entity_id) for d in docs for label in d.labels]

@@ -382,20 +382,28 @@ class ActualScopeTests(unittest.TestCase):
                'books/pl/complex_analysis_i.tex','chapters/pl/complex_analysis_i/29.tex',
                'chapters/pl/complex_analysis_i/30.tex','application/config/preambles/AZ1.tex',
                '.github/workflows/complex-analysis-i-ch01.yml',
-               'tools/tests/test_complex_analysis_i_ch30.py','audits/complex_analysis_i/report.md',
+               'tools/tests/test_complex_analysis_i_ch30.py',
+               'tools/tests/test_complex_analysis_i_final_scope.py','audits/complex_analysis_i/report.md',
                'docs/pl/plan_analizy_zespolonej_i.md'}
         r=route(old,new,paths)
         self.assertEqual(r['books'],[name])
         self.assertFalse(r['full'])
         self.assertTrue(r['reference_required'])
         self.assertFalse(r['rtpc_required'])
+        final_test='tools/tests/test_complex_analysis_i_final_scope.py'
+        isolated=route(old,old,{final_test})
+        self.assertTrue(isolated['scope_resolved'])
+        self.assertEqual(isolated['compile_books'],[name])
+        self.assertFalse(isolated['full'])
+        self.assertFalse(isolated['rtpc_required'])
         for p in ('tools/tests/test_functional_analysis_ch15b.py','latex/pl/shared.tex',
                   'chapters/pl/functional_analysis/01.tex'):
             r=route(old,new,paths|{p})
             self.assertTrue(r['scope_resolved'],p)
             self.assertTrue(r['rtpc_required'],p)
         for c,p in ((old,'tools/tests/test_complex_analysis_i_shared.py'),
-                    (self.cat(),'tools/tests/test_complex_analysis_i_ch30.py')):
+                    (self.cat(),'tools/tests/test_complex_analysis_i_ch30.py'),
+                    (self.cat(),final_test)):
             r=route(c,c,{p})
             self.assertFalse(r['scope_resolved'])
             self.assertFalse(r['rtpc_required'])
