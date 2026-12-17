@@ -39,3 +39,7 @@ Uzupełniono szkic do 968 wierszy, 22 jednostek i 12 środowisk dowodowych. Nowe
 ## Etap 17 — TD4-16, audyt naprawczy (17.12.2026)
 
 [Raport](TD4-16-audyt-naprawczy.md): 20 jednostek i 15 dowodów, 1469 wierszy, 21 zachowanych etykiet. Doprecyzowano definicję i izotopijny reprezentant Luttingera, zgodność normalnych modeli, twierdzenie McCarthy’ego–Wolfsona, jądro torusów obrzeżnych oraz argumenty topologiczne i oba przykłady; bez nowych jednostek. 15/15 lokalnych ref, 14/14 różnych kwalifikowanych celów (TD4-15 roboczy). Wszystkie 16 poprzednich źródeł bez zmiany, dodano odsyłacze DG15 i TOP07. Nieaktywny szkic, bez CI/PDF, resolvera i formalnych statusów. Następnie jeden wspólny E3/DG-01.
+
+## Etap 18 — TD4-16, wspólny E3/DG-01 (17.12.2026)
+
+[Raport](TD4-16-E3-DG01.md): 20 jednostek, 15 dowodów, 2/2 przykłady i 12 bloków rachunków/konstrukcji w tekście ciągłym. 1567 wierszy, 21 zachowanych etykiet. E3 i DG-01 rozliczone osobno; bez ponawiania arytmetyki przykładów. Uzupełniono klasyfikację wiązek, gładkość pierwiastka polarnego, rzeczywistą klasę Thoma, zgodne J, oba pullbacki szyjki, znak generatora MW i centrowanie w Luttingerze. 16/16 lokalnych ref i 16/16 różnych kwalifikowanych celów (TD4-15 we wspólnej aktywacji). 18 poprzednich źródeł bez zmiany, nowa zależność AT13. Bez formalnych statusów ani CI/PDF i resolvera. Następnie jeden S3/R3 TD4-16.
