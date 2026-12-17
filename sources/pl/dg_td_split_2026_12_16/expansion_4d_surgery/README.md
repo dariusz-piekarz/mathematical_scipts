@@ -55,3 +55,7 @@ Uzupełniono szkic do 968 wierszy, 22 jednostek i 12 środowisk dowodowych. Nowe
 ## Etap 21 — terminologia TD4-15/16 i rozpoznanie TD4-17
 
 [Delta](TD4-15-16-delta-terminologiczna.md), [rozpoznanie](TD4-17-rozpoznanie.md). TD4-15/16: poprawiono pięć i trzy wystąpienia zgodnie z obowiązującym standardem „rozwłóknienie”, z jednorazową lokalną kontrolą i izolowanym latexmk PASS; 13 i 16 stron, sześć zmienionych stron obejrzanych, pozostałe 23 identyczne pikselowo. Bloby `e09e6f3267e4b3143cd05e653d547217deb6932d`, `21583003c5ade726c9691d1a839eb0f56e7788ce`; wcześniejsze dowody zachowane, produkcyjna aktywacja nadal otwarta. TD4-17: rozpoznano źródła TOP07/19/26/27/29, GT22/24/25/31/33/34, ALG05/06/08/10, DG18/19, R36 oraz TD4-15/16. Właściciel: kontynuacja DG/TD, wyłącznie TD4-17. Następnie przygotowanie rozdziału, zaczynając od lokalnego modelu i monodromii.
+
+## Etap 22 — TD4-17, przygotowanie części 1
+
+[Źródło](TD4-17-rozwloknienia-lefschetza-monodromia-i-powierzchnie-eliptyczne.tex), [punkt wznowienia](TD4-17-przygotowanie-01.md): 726 wierszy, 13 jednostek, 9 dowodów, trzy sekcje, jeden przykład torusa. Definicja dodatniego rozwłóknienia, Ehresmann, transport geometryczny, lokalny dysk i cykl zanikający, iloraz włókna, trywializacja dopełnienia modelu, dobrze określony skręt Dehna, jawne sklejenie monodromii i znak Picarda–Lefschetza. 14/14 lokalnych ref i 3/3 kwalifikowanych celów sprawdzone źródłowo; bez audytu, formalnego statusu, aktywacji i CI/PDF. Następnie faktoryzacje, drogi wyróżnione i model uchwytu z obramowaniem względnym −1.
