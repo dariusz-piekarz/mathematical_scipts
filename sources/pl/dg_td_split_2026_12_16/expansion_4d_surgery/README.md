@@ -35,3 +35,7 @@ Uzupełniono szkic do 968 wierszy, 22 jednostek i 12 środowisk dowodowych. Nowe
 ## Etap 16 — TD4-16, przygotowanie (17.12.2026)
 
 [Źródło](TD4-16-sumy-wzdluz-powierzchni-i-chirurgia-luttingera.tex) i [rozpoznanie](TD4-16-rozpoznanie.md): sześć sekcji, 1280 wierszy, 20 jednostek, 15 dowodów, dwa przykłady. Ogólny model sumy, π₁/H₁ i Mayer–Vietoris, χ/σ (również dla niezerowych przeciwnych samoprzecięć), torusy obrzeżne, suma symplektyczna Gompfa i zakres twierdzenia McCarthy'ego–Wolfsona, pełny lokalny model Luttingera z konwencją meridianu i rachunkiem T⁴. 11/11 lokalnych odsyłaczy i 9/9 różnych kwalifikowanych celów rozpoznanych źródłowo; cele TD4-15 tymczasowe do aktywacji. Właściciel: kontynuacja DG/TD, wyłączny zakres TD4-16. Bez aktywacji, audytów, CI/PDF/resolvera i formalnych statusów. Następnie jeden audyt naprawczy TD4-16.
+
+## Etap 17 — TD4-16, audyt naprawczy (17.12.2026)
+
+[Raport](TD4-16-audyt-naprawczy.md): 20 jednostek i 15 dowodów, 1469 wierszy, 21 zachowanych etykiet. Doprecyzowano definicję i izotopijny reprezentant Luttingera, zgodność normalnych modeli, twierdzenie McCarthy’ego–Wolfsona, jądro torusów obrzeżnych oraz argumenty topologiczne i oba przykłady; bez nowych jednostek. 15/15 lokalnych ref, 14/14 różnych kwalifikowanych celów (TD4-15 roboczy). Wszystkie 16 poprzednich źródeł bez zmiany, dodano odsyłacze DG15 i TOP07. Nieaktywny szkic, bez CI/PDF, resolvera i formalnych statusów. Następnie jeden wspólny E3/DG-01.
