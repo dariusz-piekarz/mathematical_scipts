@@ -27,3 +27,7 @@ Uzupełniono szkic do 968 wierszy, 22 jednostek i 12 środowisk dowodowych. Nowe
 ## Etap 14 — TD4-15, wspólny S3/R3 (17.12.2026)
 
 [Raport](TD4-15-S3-R3.md): 22/22 jednostki w S3 i R3 po korektach, 1141 wierszy, 12 dowodów, 23 zachowane etykiety, 18 lokalnych odsyłaczy i 9 atlasref. Uściślono obiekty i hipotezy chirurgii, formy przecięcia, struktur spinowych, mapę trywializacji modelu wielokrotnego oraz nieskręcony uchwyt okrągły. Delta LA27 kompatybilna z użytymi kontraktami (porównanie historycznego i aktualnego blobu); formalny status właściciela niezmieniony. Brak produkcyjnej aktywacji i zmian rejestrów; odbiór techniczny pozostaje otwarty. Następnie przygotowanie aktywacji, następnie TD4-16.
+
+## Etap 15 — TD4-15, izolowany odbiór techniczny (17.12.2026)
+
+[Raport](TD4-15-odbior-techniczny.md), [recepta](preview_td4_15.py), [metryka](TD4-15-preview-receipt.json): latexmk PASS (2 końcowe przebiegi), kontrola PDF 13/13 stron, lokalne odsyłacze 18/18 i kwalifikowane cele 9/9. Jedyna techniczna poprawka — skrócenie nagłówka bez zmiany matematyki. TD4 nie jest jeszcze aktywnym tomem; przygotowano kolejność i warunki jego atomowej aktywacji, bez formalnego awansu i bez produkcyjnego CI/resolvera. TD4-15 przekazany do wspólnej kolejki aktywacji; następnie przygotowanie TD4-16.
