@@ -42,9 +42,11 @@ EXTERNAL = [
   "chapters/pl/mathematical_analysis_i/35-funkcje-specjalne.tex",
   "chapters/pl/mathematical_analysis_i/09-szeregi-liczbowe.tex",
   "chapters/pl/abstract_algebra/10-podzielnosc-dziedziny-euklidesowe-i-idealy-glowne.tex",
-  "chapters/pl/harmonic_analysis/06-wielowymiarowe-szeregi-fouriera-i-dystrybucje-okresowe.tex"
+  "chapters/pl/harmonic_analysis/06-wielowymiarowe-szeregi-fouriera-i-dystrybucje-okresowe.tex",
+  "chapters/pl/mathematical_analysis_i/32-calki-niewlasciwe.tex",
+  "chapters/pl/mathematical_analysis_ii/11-szeregi-potegowe.tex"
 ]
-COUNTS = [[13,15,12],[12,17,4],[11,15,7],[14,17,11],[15,25,3]]
+COUNTS = [[13,15,12],[12,17,4],[16,26,20],[14,17,11],[15,25,3]]
 
 def parse(path):
     return parse_document((ROOT / path).read_text(encoding="utf-8"), path)

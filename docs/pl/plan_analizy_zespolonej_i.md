@@ -3138,3 +3138,10 @@ Raport `audits/complex_analysis_i/2026-12-17-AZ1-48-prime-number-theorem-e3-dg01
 Raport `audits/complex_analysis_i/2026-12-17-AZ1-48-prime-number-theorem-s3-r3.md`. Baza `c3195a7ab87a5b50f4bcc5dc7f049c55297892fa`, szkic `75adae993d4ceb5cedc6b0263139bdea4d5ebcb3` → `768f65a6887f463f7c942188e45096e1386a7007`. R3 5/5 PASS i S3 5/5 PASS oddzielnie, trzy sekcje z tekstem ciągłym. Doprecyzowano dziedziny, kwantyfikatory, kontrakt przedłużenia transformaty Laplace'a i parametryzacje konturów; jeden lokalny odczyt delty potwierdził równoważność matematyczną. 8/8 zależności zgodnych, 13/13 lokalnych i 11/11 kwalifikowanych odsyłaczy statycznie. Bez ponawiania E3/DG-01, poprzedniego materiału ani kwerendy. Aktywny AZ1-48 nadal `4243185a48ab1836fd493dd08ea35715b680f5a4`, formalne statusy po odbiorze technicznym.
 
 **AZ1-48 — Następnie:** uzgodnić aktywację rozszerzenia (cel rozdziału, końcowe ograniczenie, zachować galerię), zakresowy CI/PDF, resolver i formalizacja; następnie przygotowanie AZ1-40.
+
+
+### 17.12.2026 — AZ1-48: aktywacja rozszerzenia
+
+Raport `audits/complex_analysis_i/2026-12-17-AZ1-48-prime-number-theorem-activation.md`. Aktywny blob `4243185a48ab1836fd493dd08ea35715b680f5a4` → `b1c10b599d40db28751f808a30fd3e45c1c8b9e5`. Zachowano wszystkie wcześniejsze wyniki i dziewięć dowodów, dodano pięć odebranych jednostek i dowodów (łącznie 15 jednostek, 14 dowodów, 7 sekcji). Test regresji 3/3, manifest PASS, 16 etykiet/26 atlasref/20 lokalnych odsyłaczy; bez zmian galerii, mastera i innych rozdziałów. Zaktualizowano cztery rejestry, poprzednie świadectwa zachowane, odbiór techniczny aktualnego blobu pozostaje otwarty. Przydział merytoryczny rozszerzenia domknięty, zakres przekazany do odbioru technicznego; nie ponawiać matematyki.
+
+**AZ1-48 — Następnie:** odbiór aktualnego CI/PDF, resolvera i formalizacja delty. Potem przygotowanie AZ1-40.
