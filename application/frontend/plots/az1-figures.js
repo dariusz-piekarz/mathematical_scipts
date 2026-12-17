@@ -5,10 +5,10 @@ const p=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621
 function gamma(z){if(z[1]===0&&z[0]<=0&&Number.isInteger(z[0]))return c(NaN,NaN);if(z[0]<.5)return div(c(Math.PI),mul(sin(scale(z,Math.PI)),gamma(sub(c(1),z))));z=sub(z,c(1));let x=c(.9999999999998099);p.forEach((v,i)=>x=add(x,div(c(v),add(z,c(i+1)))));let t=add(z,c(7.5));return scale(mul(mul(pow(t,add(z,c(.5))),exp(scale(t,-1))),x),Math.sqrt(2*Math.PI));}
 function hurwitz(s,a=1){let N=32,v=c(0);for(let n=0;n<N;n++)v=add(v,exp(scale(s,-Math.log(n+a))));let t=N+a,q=exp(scale(s,-Math.log(t)));v=add(v,add(div(scale(q,t),sub(s,c(1))),scale(q,.5)));let r=s;[1/12,-1/720,1/30240,-1/1209600,1/47900160,-691/1307674368000].forEach((b,k)=>{if(k)r=mul(mul(r,add(s,c(2*k-1))),add(s,c(2*k)));v=add(v,scale(mul(r,q),b*t**(-2*k-1)));});return v;}
 function zeta(s){return hurwitz(s);}
-function psi(z,m){let v=c(0),f=1;for(let k=1;k<=m;k++)f*=k;while(z[0]<8){v=add(v,scale(pow(z,c(-m-1)),(-1)**(m+1)*f));z=add(z,c(1));}if(m)return add(v,scale(hurwitzComplex(m+1,z),(-1)**(m+1)*f));let w=div(c(1),z),w2=mul(w,w);return add(v,sub(sub(log(z),scale(w,.5)),mul(w2,add(c(1/12),mul(w2,add(c(-1/120),scale(w2,1/252)))))));}
+function psi(z,m){if(z[1]===0&&z[0]<=0&&Number.isInteger(z[0]))return c(NaN,NaN);let v=c(0),f=1;for(let k=1;k<=m;k++)f*=k;while(z[0]<8){v=add(v,scale(pow(z,c(-m-1)),(-1)**(m+1)*f));z=add(z,c(1));}if(m)return add(v,scale(hurwitzComplex(m+1,z),(-1)**(m+1)*f));let w=div(c(1),z),w2=mul(w,w);return add(v,sub(sub(log(z),scale(w,.5)),mul(w2,add(c(1/12),mul(w2,add(c(-1/120),scale(w2,1/252)))))));}
 function hurwitzComplex(s,z){let v=c(0);for(let n=0;n<32;n++)v=add(v,pow(add(z,c(n)),c(-s)));let t=add(z,c(32));return add(v,add(scale(pow(t,c(1-s)),1/(s-1)),add(scale(pow(t,c(-s)),.5),scale(pow(t,c(-s-1)),s/12))));}
 const entries=[
-["Γ(z)",z=>gamma(z)],["B(z,a)",(z,a)=>div(mul(gamma(z),gamma(c(a))),gamma(add(z,c(a))))],["ψ(z)",z=>psi(z,0)],["ψ⁽ᵐ⁾(z)",(z,a)=>psi(z,Math.max(1,Math.round(a)))],["ζ(z)",z=>zeta(z)],["ζ(z,a)",(z,a)=>hurwitz(z,a)],["η(z)",z=>mul(sub(c(1),pow(c(2),sub(c(1),z))),zeta(z))]
+["Γ(z)",z=>gamma(z)],["B(z,a)",(z,a)=>div(mul(gamma(z),gamma(c(a))),gamma(add(z,c(a))))],["ψ(z)",z=>psi(z,0)],["ψ⁽ᵐ⁾(z)",(z,a)=>psi(z,Math.max(1,Math.round(a)))],["ζ(z)",z=>zeta(z)],["ζ(z,a)",(z,a)=>hurwitz(z,a)],["η(z)",z=>abs(sub(z,c(1)))===0?c(Math.LN2):mul(sub(c(1),pow(c(2),sub(c(1),z))),zeta(z))]
 ];
 
 function theta(z,a,j){let v=c(0);for(let n=-24;n<=24;n++){let t=n+(j<=2?.5:0),w=scale(exp(mul(c(0,2*t),z)),Math.exp(-Math.PI*a*t*t));if(j===1||j===4)w=scale(w,(-1)**n);v=add(v,w);}return j===1?mul(c(0,-1),v):v;}
@@ -22,7 +22,7 @@ entries.push(...[1,2,3,4].map(j=>["θ"+j+"(z | ia)",(z,a)=>theta(z,a,j)]),["℘(
 
 function jacobi(z,a,j){let t=c(0),q=theta(t,a,3),b=theta(t,a,2),d=theta(t,a,4),w=div(z,mul(q,q)),den=theta(w,a,4);if(j===0)return mul(div(q,b),div(theta(w,a,1),den));if(j===1)return mul(div(d,b),div(theta(w,a,2),den));return mul(div(d,q),div(theta(w,a,3),den));}
 function hyper(z,a,gauss){if(gauss&&abs(z)>=1)return c(NaN,NaN);let t=c(1),v=t;for(let n=1;n<=200;n++){t=scale(mul(t,z),(a+n-1)*(gauss?n:1)/(n*(n+1)));v=add(v,t);if(abs(t)<1e-14*Math.max(1,abs(v)))break;}return v;}
-function xi(z){return scale(mul(mul(mul(z,sub(z,c(1))),pow(c(Math.PI),scale(z,-.5))),mul(gamma(scale(z,.5)),zeta(z))),.5);}
+function xi(z){if(z[0]<.5)z=sub(c(1),z);if(abs(sub(z,c(1)))===0)return c(.5);return scale(mul(mul(mul(z,sub(z,c(1))),pow(c(Math.PI),scale(z,-.5))),mul(gamma(scale(z,.5)),zeta(z))),.5);}
 entries.push(["1/Γ(z)",z=>z[1]===0&&z[0]<=0&&Number.isInteger(z[0])?c(0):div(c(1),gamma(z))],["ξ(z)",xi],["sn(z | ia)",(z,a)=>jacobi(z,a,0)],["cn(z | ia)",(z,a)=>jacobi(z,a,1)],["dn(z | ia)",(z,a)=>jacobi(z,a,2)],["₂F₁(a,1;2;z), |z|<1",(z,a)=>hyper(z,a,true)],["₁F₁(a;2;z)",(z,a)=>hyper(z,a,false)]);
 
 function rgb(w){let r=abs(w);if(!Number.isFinite(r))return [150,150,150,255];let h=(Math.atan2(w[1],w[0])/(2*Math.PI)+1)%1, l=r/(1+r), sat=1-Math.abs(2*l-1), k=n=>(n+h*12)%12, f=n=>255*(l-sat*Math.max(-1,Math.min(k(n)-3,9-k(n),1))/2);return [Math.round(f(0)),Math.round(f(8)),Math.round(f(4)),255];}
