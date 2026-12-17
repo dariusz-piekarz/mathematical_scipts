@@ -47,3 +47,7 @@ Uzupełniono szkic do 968 wierszy, 22 jednostek i 12 środowisk dowodowych. Nowe
 ## Etap 19 — TD4-16, wspólny S3/R3 (17.12.2026)
 
 [Raport](TD4-16-S3-R3.md): 20/20 S3 i 20/20 R3, sześć sekcji tekstu ciągłego, 1668 wierszy, 15 dowodów i 2 zachowane przykłady, 21 zachowanych etykiet, 18/18 lokalnych ref i 16/16 różnych kwalifikowanych celów. Uściślono hipotezy i dziedziny, punkty bazowe, formę względną, dane sumy, metryki i skalowanie, warunki MW i reprezentanty Luttingera. 19 zależności bez zmian; zgodność delty z poprzednim E3/DG-01, bez powtarzania ich odczytów. Brak aktywacji i zmian formalnych rejestrów; następnie izolowany podgląd techniczny TD4-16 i kolejka aktywacji TD4.
+
+## Etap 20 — TD4-16, izolowany odbiór techniczny (17.12.2026)
+
+[Raport](TD4-16-odbior-techniczny.md), [recepta](preview_td4_16.py), [metryka](TD4-16-preview-receipt.json): latexmk PASS (2 końcowe przebiegi), kontrola wizualna PDF 16/16 stron, 21/21 AUX, 18/18 lokalnych ref, 16/16 różnych kwalifikowanych celów (2 robocze TD4-15). 19 zależności zgodnych, źródło niezmienione (`db92bd7d0336471335c365e6b3b731da5fe60e69`); bez powtórnej matematyki i globalnego CI/resolvera. Wspólna aktywacja TD4-15/16 oraz formalizacja nadal otwarte, przydział merytoryczny TD4-16 zwolniony. Następnie TD4-17 (P0): rozpoznanie włóknień Lefschetza, monodromii i powierzchni eliptycznych.

@@ -267,3 +267,6 @@ Wskazówki źródłowe, nie odbiory twierdzeń: [Larson, surgery on tori](https:
 
 ### Etap 19 — TD4-16: wspólny merytoryczny odczyt S3/R3
 [Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/TD4-16-S3-R3.md): 20/20 S3 i 20/20 R3 oraz sześć sekcji tekstu ciągłego, 1668 wierszy, 15 dowodów, dwa przykłady, 21 etykiet, 18/18 lokalnych ref i 16/16 różnych kwalifikowanych celów. Jawne typy i hipotezy, punkty bazowe, forma względna, skala pól, dane MW i Luttingera. Zachowano wcześniejszy E3/DG-01 i 19 źródeł; bez aktywacji, formalizacji oraz CI/PDF/resolvera. Następnie zakresowy podgląd techniczny TD4-16 jak w TD4-15, później wspólna aktywacja TD4.
+
+### Etap 20 — TD4-16: izolowany odbiór techniczny i przekazanie
+[Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/TD4-16-odbior-techniczny.md): latexmk PASS po dwóch końcowych przebiegach, PDF 16/16 stron wizualnie sprawdzonych, 21/21 AUX, 18/18 lokalnych odsyłaczy i 16/16 różnych kwalifikowanych celów (2 tymczasowe TD4-15). Źródło `db92bd7d0336471335c365e6b3b731da5fe60e69` i 19 zależności bez zmian. Przydział merytoryczny zwolniony, TD4-15/16 w kolejce wspólnej aktywacji. Bez formalnego odbioru i globalnego CI/resolvera. Następnie TD4-17 (P0), rozpoznanie źródeł Lefschetza, monodromii i powierzchni eliptycznych.
