@@ -1,0 +1,105 @@
+name: RTPC - final isolated PDF reception
+on:
+  push:
+    branches:
+      - ci/rtpc-final-isolated-reception-2026-12-17
+    paths:
+      - .github/workflows/rtpc-final-isolated-reception.yml
+permissions:
+  contents: read
+jobs:
+  reception:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify pinned production input
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = a6a6b1231c4df47107a860e6e092c1a7a054b071
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/rtpc-final-isolated-reception.yml'
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/18-pochodne-wyzszych-rzedow-i-lokalne-twierdzenia-analizy-nieliniowej.tex)" = f5d619226eaf83139d5eae9de725d6500c5d79a3
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/21-calkowanie-funkcji-w-przestrzeniach-lokalnie-wypuklych.tex)" = cf64a482ceadb4563db927eb0dbaedfe10a66cd9
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/22-calki-bochnera-pettisa-dunforda-i-gelfanda-oraz-miary-wektorowe.tex)" = 5ce6320cc7a77d961ce59fbb95db85068c971e4a
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/24-dunford.tex)" = fdea30f2a18d0b41396a99baf4d2eb64b8e92fa2
+          test "$(git rev-parse HEAD:chapters/pl/extended_differentiation_integration/25-pettis.tex)" = 08414738f52a850b2edf4ca78fed99d9cd5b16d4
+          mkdir -p audit_output/rtpc-final
+          git rev-parse HEAD HEAD^ > audit_output/rtpc-final/commits.txt
+          git ls-tree -r HEAD^ > audit_output/rtpc-final/production-tree.txt
+          printf 'run=%s\nattempt=%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > audit_output/rtpc-final/run.txt
+      - name: Validate RTPC integral notation on the pinned input
+        run: python3 tools/tests/test_rtpc_integral_notation.py
+      - name: Bootstrap actual AUX producers
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            functional_analysis.tex
+            measure_theory.tex
+            mathematical_analysis_i.tex
+          working_directory: books/pl
+          args: -pdf -recorder -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Compile RTPC for the reciprocal AUX cycle
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: extended_differentiation_integration.tex
+          working_directory: books/pl
+          args: -g -pdf -recorder -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Preserve first RTPC auxiliary state
+        run: |
+          cp books/pl/extended_differentiation_integration.aux audit_output/rtpc-final/rtpc-before-refresh.aux
+          cp books/pl/extended_differentiation_integration.fls audit_output/rtpc-final/rtpc-before-refresh.fls
+      - name: Refresh the two reciprocal AUX producers
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            mathematical_analysis_i.tex
+            functional_analysis.tex
+          working_directory: books/pl
+          args: -g -pdf -recorder -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Refresh RTPC with the final AUX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: extended_differentiation_integration.tex
+          working_directory: books/pl
+          args: -g -pdf -recorder -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Check final RTPC and AUX producers
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd books/pl
+          for book in mathematical_analysis_i functional_analysis measure_theory extended_differentiation_integration; do
+            for ext in pdf log aux fls; do test -s "$book.$ext"; done
+            if grep -E 'Undefined control sequence|There were undefined references|There were multiply-defined labels|LaTeX Warning: (Reference|Citation).*undefined|Overfull \\hbox|Missing character|destination with the same identifier|Missing (AF|RTPC) reference|Label\(s\) may have changed|Rerun to get cross-references right|Rerun to get outlines right' "$book.log"; then
+              echo "::error::Final log failed for $book"
+              exit 1
+            fi
+          done
+          # AM1/FA consumed the first RTPC AUX. Its exported labels must
+          # agree with the final version, otherwise the cycle is not closed.
+          grep -E '^\\newlabel' ../../audit_output/rtpc-final/rtpc-before-refresh.aux > ../../audit_output/rtpc-final/labels-before.txt
+          grep -E '^\\newlabel' extended_differentiation_integration.aux > ../../audit_output/rtpc-final/labels-final.txt
+          cmp ../../audit_output/rtpc-final/labels-before.txt ../../audit_output/rtpc-final/labels-final.txt
+          sha256sum extended_differentiation_integration.{pdf,log,aux,fls} mathematical_analysis_i.{aux,log,fls} functional_analysis.{aux,log,fls} measure_theory.{aux,log,fls} > ../../audit_output/rtpc-final/SHA256SUMS
+      - name: Publish actual RTPC reception evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtpc-final-isolated-pdf-evidence
+          path: |
+            books/pl/extended_differentiation_integration.pdf
+            books/pl/extended_differentiation_integration.log
+            books/pl/extended_differentiation_integration.aux
+            books/pl/extended_differentiation_integration.fls
+            books/pl/mathematical_analysis_i.aux
+            books/pl/mathematical_analysis_i.log
+            books/pl/mathematical_analysis_i.fls
+            books/pl/functional_analysis.aux
+            books/pl/functional_analysis.log
+            books/pl/functional_analysis.fls
+            books/pl/measure_theory.aux
+            books/pl/measure_theory.log
+            books/pl/measure_theory.fls
+            audit_output/rtpc-final/
+          if-no-files-found: error
