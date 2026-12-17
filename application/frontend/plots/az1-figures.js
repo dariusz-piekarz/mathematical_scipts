@@ -11,8 +11,8 @@ const entries=[
 ["Γ(z)",z=>gamma(z)],["B(z,a)",(z,a)=>{if(Number.isInteger(a)&&a>0){let v=c(1);for(let k=0;k<a;k++)v=div(scale(v,k||1),add(z,c(k)));return v;}return div(mul(gamma(z),gamma(c(a))),gamma(add(z,c(a))));}],["ψ(z)",z=>psi(z,0)],["ψ⁽ᵐ⁾(z)",(z,a)=>psi(z,Math.max(1,Math.round(a)))],["ζ(z)",z=>zeta(z)],["ζ(z,a)",(z,a)=>hurwitz(z,a)],["η(z)",z=>abs(sub(z,c(1)))===0?c(Math.LN2):mul(sub(c(1),pow(c(2),sub(c(1),z))),zeta(z))]
 ];
 
-function theta(z,a,j){let v=c(0);for(let n=-24;n<=24;n++){let t=n+(j<=2?.5:0),w=scale(exp(mul(c(0,2*t),z)),Math.exp(-Math.PI*a*t*t));if(j===1||j===4)w=scale(w,(-1)**n);v=add(v,w);}return j===1?mul(c(0,-1),v):v;}
-function wp(z,a){z=c(z[0]-Math.round(z[0]),z[1]-a*Math.round(z[1]/a));let v=div(c(1),mul(z,z));for(let m=-8;m<=8;m++)for(let n=-8;n<=8;n++){if(!m&&!n)continue;let w=c(m,n*a),d=sub(z,w);v=add(v,sub(div(c(1),mul(d,d)),div(c(1),mul(w,w))));}return v;}
+function theta(z,a,j){let v=c(0);for(let n=-24;n<=24;n++){let t=n+(j<=2?.5:0),w=exp(add(mul(c(0,2*t),z),c(-Math.PI*a*t*t)));if(j===1||j===4)w=scale(w,(-1)**n);v=add(v,w);}return j===1?mul(c(0,-1),v):v;}
+function wp(z,a){z=c(z[0]-Math.round(z[0]),z[1]-a*Math.round(z[1]/a));const cs=w=>{let u=sin(scale(w,Math.PI));return div(c(Math.PI**2),mul(u,u));};let v=sub(cs(z),c(Math.PI**2/3));for(let n=1;n<=12;n++)for(let k of [-n,n])v=add(v,sub(cs(add(z,c(0,k*a))),cs(c(0,k*a))));return v;}
 function lambert(z,k){if(abs(z)===0)return k===0?c(0):c(NaN,NaN);let w=k===0&&abs(z)<.8?z:add(log(z),c(0,2*Math.PI*k));if(k!==0||abs(z)>=.8)w=sub(w,log(w));for(let i=0;i<60;i++){let e=exp(w),d=div(sub(mul(w,e),z),mul(e,add(w,c(1))));w=sub(w,d);if(abs(d)<1e-12*(1+abs(w)))return w;}return c(NaN,NaN);}
 function airy(z,b){let u=b?1/(3**(1/6)*gamma(c(2/3))[0]):1/(3**(2/3)*gamma(c(2/3))[0]),v=b?3**(1/6)/gamma(c(1/3))[0]:-1/(3**(1/3)*gamma(c(1/3))[0]);let coeff=[u,v,0],sum=c(u),p=c(1);for(let n=1;n<100;n++){if(n>=3)coeff[n]=coeff[n-3]/(n*(n-1));p=mul(p,z);sum=add(sum,scale(p,coeff[n]));}return sum;}
 function bessel(z,a){let t=c(1);for(let k=1;k<=a;k++)t=scale(mul(t,z),.5/k);let v=t;for(let n=1;n<80;n++){t=scale(mul(t,mul(z,z)),-1/(4*n*(n+a)));v=add(v,t);}return v;}
