@@ -8,7 +8,7 @@ function zeta(s){return hurwitz(s);}
 function psi(z,m){if(z[1]===0&&z[0]<=0&&Number.isInteger(z[0]))return c(NaN,NaN);let v=c(0),f=1;for(let k=1;k<=m;k++)f*=k;while(z[0]<8){v=add(v,scale(pow(z,c(-m-1)),(-1)**(m+1)*f));z=add(z,c(1));}if(m)return add(v,scale(hurwitzComplex(m+1,z),(-1)**(m+1)*f));let w=div(c(1),z),w2=mul(w,w);return add(v,sub(sub(log(z),scale(w,.5)),mul(w2,add(c(1/12),mul(w2,add(c(-1/120),scale(w2,1/252)))))));}
 function hurwitzComplex(s,z){let v=c(0);for(let n=0;n<32;n++)v=add(v,pow(add(z,c(n)),c(-s)));let t=add(z,c(32));return add(v,add(scale(pow(t,c(1-s)),1/(s-1)),add(scale(pow(t,c(-s)),.5),scale(pow(t,c(-s-1)),s/12))));}
 const entries=[
-["Γ(z)",z=>gamma(z)],["B(z,a)",(z,a)=>div(mul(gamma(z),gamma(c(a))),gamma(add(z,c(a))))],["ψ(z)",z=>psi(z,0)],["ψ⁽ᵐ⁾(z)",(z,a)=>psi(z,Math.max(1,Math.round(a)))],["ζ(z)",z=>zeta(z)],["ζ(z,a)",(z,a)=>hurwitz(z,a)],["η(z)",z=>abs(sub(z,c(1)))===0?c(Math.LN2):mul(sub(c(1),pow(c(2),sub(c(1),z))),zeta(z))]
+["Γ(z)",z=>gamma(z)],["B(z,a)",(z,a)=>{if(Number.isInteger(a)&&a>0){let v=c(1);for(let k=0;k<a;k++)v=div(scale(v,k||1),add(z,c(k)));return v;}return div(mul(gamma(z),gamma(c(a))),gamma(add(z,c(a))));}],["ψ(z)",z=>psi(z,0)],["ψ⁽ᵐ⁾(z)",(z,a)=>psi(z,Math.max(1,Math.round(a)))],["ζ(z)",z=>zeta(z)],["ζ(z,a)",(z,a)=>hurwitz(z,a)],["η(z)",z=>abs(sub(z,c(1)))===0?c(Math.LN2):mul(sub(c(1),pow(c(2),sub(c(1),z))),zeta(z))]
 ];
 
 function theta(z,a,j){let v=c(0);for(let n=-24;n<=24;n++){let t=n+(j<=2?.5:0),w=scale(exp(mul(c(0,2*t),z)),Math.exp(-Math.PI*a*t*t));if(j===1||j===4)w=scale(w,(-1)**n);v=add(v,w);}return j===1?mul(c(0,-1),v):v;}
