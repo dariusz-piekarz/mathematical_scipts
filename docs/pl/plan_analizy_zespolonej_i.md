@@ -3131,3 +3131,10 @@ Raport `audits/complex_analysis_i/2026-12-17-AZ1-48-prime-number-theorem-repair.
 Raport `audits/complex_analysis_i/2026-12-17-AZ1-48-prime-number-theorem-e3-dg01.md`. Baza `cdbf13374c6321bf202730af6a600a0521c0f1a1`, szkic `75adae993d4ceb5cedc6b0263139bdea4d5ebcb3` bez zmian. Merytoryczny odczyt DG-01 5/5 jednostek i 5/5 dowodów plus tekst ciągły, E3 0/0 przykładów z jawnym rozliczeniem braku samodzielnych przykładów i krytyczną kontrolą rachunków dowodowych. 8/8 zależności zgodnych blobowo, 20/20 odsyłaczy statycznie. Bez nowego defektu i bez zmian TeX, aktywacji, CI/PDF lub formalnych awansów. Zachowano odbiór poprzedniego zakresu AZ I.
 
 **AZ1-48 — Następnie:** jeden wspólny S3/R3 rozszerzenia (DK-01), oddzielna ocena obu kryteriów; potem odbiór techniczny i integracja.
+
+
+### 17.12.2026 — AZ1-48: wspólny S3/R3 rozszerzenia
+
+Raport `audits/complex_analysis_i/2026-12-17-AZ1-48-prime-number-theorem-s3-r3.md`. Baza `c3195a7ab87a5b50f4bcc5dc7f049c55297892fa`, szkic `75adae993d4ceb5cedc6b0263139bdea4d5ebcb3` → `768f65a6887f463f7c942188e45096e1386a7007`. R3 5/5 PASS i S3 5/5 PASS oddzielnie, trzy sekcje z tekstem ciągłym. Doprecyzowano dziedziny, kwantyfikatory, kontrakt przedłużenia transformaty Laplace'a i parametryzacje konturów; jeden lokalny odczyt delty potwierdził równoważność matematyczną. 8/8 zależności zgodnych, 13/13 lokalnych i 11/11 kwalifikowanych odsyłaczy statycznie. Bez ponawiania E3/DG-01, poprzedniego materiału ani kwerendy. Aktywny AZ1-48 nadal `4243185a48ab1836fd493dd08ea35715b680f5a4`, formalne statusy po odbiorze technicznym.
+
+**AZ1-48 — Następnie:** uzgodnić aktywację rozszerzenia (cel rozdziału, końcowe ograniczenie, zachować galerię), zakresowy CI/PDF, resolver i formalizacja; następnie przygotowanie AZ1-40.
