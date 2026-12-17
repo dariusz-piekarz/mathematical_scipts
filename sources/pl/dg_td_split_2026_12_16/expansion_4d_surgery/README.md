@@ -31,3 +31,7 @@ Uzupełniono szkic do 968 wierszy, 22 jednostek i 12 środowisk dowodowych. Nowe
 ## Etap 15 — TD4-15, izolowany odbiór techniczny (17.12.2026)
 
 [Raport](TD4-15-odbior-techniczny.md), [recepta](preview_td4_15.py), [metryka](TD4-15-preview-receipt.json): latexmk PASS (2 końcowe przebiegi), kontrola PDF 13/13 stron, lokalne odsyłacze 18/18 i kwalifikowane cele 9/9. Jedyna techniczna poprawka — skrócenie nagłówka bez zmiany matematyki. TD4 nie jest jeszcze aktywnym tomem; przygotowano kolejność i warunki jego atomowej aktywacji, bez formalnego awansu i bez produkcyjnego CI/resolvera. TD4-15 przekazany do wspólnej kolejki aktywacji; następnie przygotowanie TD4-16.
+
+## Etap 16 — TD4-16, przygotowanie (17.12.2026)
+
+[Źródło](TD4-16-sumy-wzdluz-powierzchni-i-chirurgia-luttingera.tex) i [rozpoznanie](TD4-16-rozpoznanie.md): sześć sekcji, 1280 wierszy, 20 jednostek, 15 dowodów, dwa przykłady. Ogólny model sumy, π₁/H₁ i Mayer–Vietoris, χ/σ (również dla niezerowych przeciwnych samoprzecięć), torusy obrzeżne, suma symplektyczna Gompfa i zakres twierdzenia McCarthy'ego–Wolfsona, pełny lokalny model Luttingera z konwencją meridianu i rachunkiem T⁴. 11/11 lokalnych odsyłaczy i 9/9 różnych kwalifikowanych celów rozpoznanych źródłowo; cele TD4-15 tymczasowe do aktywacji. Właściciel: kontynuacja DG/TD, wyłączny zakres TD4-16. Bez aktywacji, audytów, CI/PDF/resolvera i formalnych statusów. Następnie jeden audyt naprawczy TD4-16.
