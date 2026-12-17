@@ -313,6 +313,10 @@ function buildProsePreview(container, source, moduleId) {
 // Only explicitly registered repository figures can be opened.
 // TeX listings are inspected for a literal identifier, never evaluated.
 const ATLAS_AM2_PLOTS=Object.freeze({
+  'AZ1-47':['az1_47_domain.html'],
+  'AZ1-48':['az1_48_domain.html'],
+  'AZ1-49':['az1_49_domain.html'],
+  'AZ1-50':['az1_50_domain.html'],
   'AM1-19':'am1_19_complex_exp.html',
   'P1-06':["rp1_06_bernoulli.html","rp1_06_binomial.html","rp1_06_geometric.html","rp1_06_negative_binomial.html","rp1_06_hypergeometric.html","rp1_06_poisson.html","rp1_06_uniform.html","rp1_06_exponential.html","rp1_06_normal.html","rp1_06_gamma.html","rp1_06_chi_square.html","rp1_06_beta.html","rp1_06_student.html","rp1_06_cauchy.html","rp1_06_lognormal.html","rp1_06_fisher.html","rp1_06_weibull.html","rp1_06_laplace.html","rp1_06_pareto.html"],
   'P1-07':'rp1_07_convergence.html',
@@ -387,6 +391,10 @@ const ATLAS_AM2_PLOTS=Object.freeze({
 // These existing Atlas illustrations supplement the reader, rather than a
 // listing in the manuscript. Require both the chapter ID and its source label.
 const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
+  'AZ1-47':'az1:ch:complex-gamma-beta',
+  'AZ1-48':'az1:ch:riemann-zeta',
+  'AZ1-49':'az1:ch:elliptic-functions',
+  'AZ1-50':'az1:ch:complex-special-functions',
   'AT-22':'ch:poincare-hopf-v11',
   'AT-23':'ch:compact-bm-v11',
   'AT-25':'ch:ih-perverse-xiii',
@@ -406,6 +414,10 @@ const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
   'P1-14':'ch:martyngaly'
 });
 const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
+  'az1_47_domain.html':'Gamma, beta i poligamma',
+  'az1_48_domain.html':'Dzeta i funkcje pokrewne',
+  'az1_49_domain.html':'Theta i funkcje eliptyczne',
+  'az1_50_domain.html':'Funkcje specjalne',
   'am1_19_complex_exp.html':'Zespolona funkcja wykładnicza — obrót i skalowanie',
   'at_21_annulus_field.html':'Pole wektorowe na pierścieniu',
   'at_22_compact_support.html':'Nośnik zwarty',
@@ -476,7 +488,7 @@ function atlasPlotModuleId(moduleId){
 function appendAtlasChapterPlots(container,source,moduleId){
   const owner=atlasPlotModuleId(moduleId);
   if(!Object.hasOwn(ATLAS_CHAPTER_PLOT_ANCHORS,owner))return;
-  const heading=source.match(/^\s*\\chapter\{[^\r\n]*\}\s*\\label\{([^{}\r\n]+)\}/);
+  const heading=source.replace(/^\s*%[^\r\n]*(?:\r?\n|$)/gm,'').match(/^\s*\\chapter\{[^\r\n]*\}\s*\\label\{([^{}\r\n]+)\}/);
   if(!heading||heading[1]!==ATLAS_CHAPTER_PLOT_ANCHORS[owner])return;
   const registered=ATLAS_AM2_PLOTS[owner];
   const ids=Array.isArray(registered)?registered:[registered];
