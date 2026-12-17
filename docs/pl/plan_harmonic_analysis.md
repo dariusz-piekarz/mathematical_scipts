@@ -178,3 +178,8 @@ Kontrola istniejącej analizy na grupach lokalnie zwartych: Haar (ME), splot, re
 ## Uzgodnione ograniczenia
 
 Dawny DT32 w HA07; DT33–34 w HA08; DT58 w HA05 (Carleson–Hunt bez pełnego dowodu, M. Riesz w HA15). Transformacja Z (dawny DT40) odłożona. Bez samodzielnego kursu przetwarzania sygnałów i teorii reprezentacji. Miara Haara pozostaje w ME.
+
+
+## Kampania E3 i DK-01 (17.12.2026)
+
+Właściciel HA-E3-S3: HA-01–25, bez rozbudowy zakresu, wg skróconej procedury AGENTS.md. Baza `7a24f87565ec16d456097298363d7e4d5ce0350b`. [Raport rozpoznania i HA-01](../../audits/harmonic_analysis/HA-01-DK01-i-przeglad-E3-2026-12-17.md): historyczne E3 i DG-01 25/25; E3 23/25 zgodnych blobów na bazie, HA-11 i HA-18 uzgodnione matematycznie (formalny odbiór techniczny odrębnie). HA-01 — DK-01 merytorycznie PASS (R3 i S3), blob `f727e1290b566f163c396cf4de6e06e9d01a5518`, historyczne odbiory zachowane, odbiór aktualnych wejść i aktualizacja zależności oczekują. Następny zakres merytoryczny: HA-02 (S3/R3); nie ponawiać HA-01 bez delty ani pełnych audytów E3 zgodnych źródeł. Przed zmianą kolejnego rozdziału sprawdzić aktualny plan i blob. CI/PDF grupować zgodnie z centralną procedurą.
