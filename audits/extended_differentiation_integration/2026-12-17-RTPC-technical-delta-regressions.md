@@ -11,3 +11,14 @@ Badany commit `494548a6ca3043b260fee6ae4519912cc86b586a`. Kontynuacja dwóch rap
 
 ## Status
 Korekty lokalne: zmiana równoważna redakcyjnie oraz ściśle ograniczony kontrakt regresji; nie powtarzać DG-01 ani E3 dawnych jednostek. Pełny techniczny odbiór pozostaje otwarty do potwierdzenia regresji po korekcie i PDF na blobach obejmujących RTPC-18/21/22/24/25. Nie przypisujemy starego PDF nowemu wsadowi; nowy resolver nie jest konieczny dla samych identycznych odsyłaczy po korekcie, o ile wejścia się nie zmieniły. Nie nadawano formalnego PASS.
+
+
+## Odbiór po korekcie (commit produkcyjny `a6a6b1231c4df47107a860e6e092c1a7a054b071`)
+- [AF15B 50000874279](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/50000874279): success, 41/41.
+- [IT 50000874265](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/50000874265): success, 199/199.
+- AF14, AF15, AF15A, standardy zapisu i terminologia: success.
+- [Resolver 50000874177](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/50000874177): 29349/29349 rozpoznanych; 0 nierozpoznanych, 0 niejednoznacznych, 0 kolizji wewnątrz skryptu. Workflow nadal failure z powodu wskazanej powyżej terminologii w archiwalnym DG, nie z powodu odsyłaczy RTPC.
+- [AM1 50000874231](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/50000874231): błąd routingu właścicielskiego dla `tests/mathematical/integration_theory/chapter-am1-migrated/test_kh_adaptation.py`. Przekazanie do centralnego właściciela CI; nie jest to negatywny odbiór matematyczny AM1 ani RTPC. Nie edytowano globalnego routera w zakresie RTPC.
+- [Izolowany odbiór CI/PDF 50001084257](https://github.com/dariusz-piekarz/mathematical_scipts/actions/runs/50001084257): uruchomiony na dokładnie przypiętym commicie produkcyjnym; osobna gałąź wykonawcza zawiera wyłącznie workflow, nie materiał matematyczny. Potwierdzono przypięcie blobów RTPC-18/21/22/24/25 oraz test notacji całek. Kompilacja w toku; tylko rzeczywiści producenci AUX (AM1/FA/ME) i RTPC. Nie uruchamiać duplikatu; po ukończeniu odebrać faktyczny PDF oraz logi i rozliczyć wejścia względem ITER6.
+
+Formalizacja końcowa i globalne S nadal otwarte. Nie powtarzać odebranych audytów matematycznych.
