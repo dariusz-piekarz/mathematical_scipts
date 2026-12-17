@@ -3152,3 +3152,16 @@ Raport `audits/complex_analysis_i/2026-12-17-AZ1-48-prime-number-theorem-activat
 Raport `audits/complex_analysis_i/2026-12-17-AZ1-48-prime-number-theorem-technical-repair.md`. Przebieg 50070366279 PASS dla `b1c10b599d40db28751f808a30fd3e45c1c8b9e5`, PDF 582 strony i stabilne AUX/TOC; resolver 50070366201 z czystym indeksem, globalny FAIL wyłącznie przez archiwalną terminologię DG. Oględziny 8 stron wykazały overfull 20.0559 pt w końcowej nierówności i ostrzeżenia hyperref w tytule §41.5. Poprawiono tylko skład, blob `1f114e7d41a2110b93c340ff5b17e753be8f4d3f`; równoważność potwierdzona, matematyczne odbiory zachowane. Manifest i cztery rejestry uzgodnione; formalne E3/DG-01 i odbiór PDF nowego blobu otwarte. Nie powtarzać CI, jeżeli przebieg automatyczny już istnieje.
 
 **AZ1-48 — Następnie:** odebrać PDF delty składu i formalizować. Następny merytorycznie AZ1-40 (teoria Nevanlinny).
+
+
+### 17.12.2026 — AZ1-48: formalny odbiór rozszerzenia
+
+Raport `audits/complex_analysis_i/2026-12-17-AZ1-48-prime-number-theorem-final-scope.md`. Finalny CI 50176680992 PASS, manifest 50176680922 PASS, PDF 582 strony, 12/12 stron AZ1-48 i granica obejrzane, brak overfull i ostrzeżenia hyperref. Produkcyjny resolver 50176681022 czysty zakresowo (globalny FAIL przez archiwalną terminologię DG). 17/17 właścicieli zgodnych na bazie. E3/DG-01 formalnie przyjęte dla `1f114e7d41a2110b93c340ff5b17e753be8f4d3f`; R/CI/PDF PASS, końcowy S po pełnych 50. Bez ponawiania matematyki i CI. Przydział AZ1-48 domknięty.
+
+### 17.12.2026 — AZ1-40: przydział i pierwsza partia przygotowania
+
+Raport `audits/complex_analysis_i/2026-12-17-AZ1-40-preparation-01.md`. Właściciel AZ I: wyłącznie `drafts/pl/complex_analysis_i/40-teoria-nevanlinny.tex` (blob `a1abc71fd215ac88f2d19a5cc57839d10ee46ab9`), lokalny plan i raporty. §1: funkcje zliczające i bliskości, meromorficzny Jensen, charakterystyka T, jej ciągłość i monotoniczność, pierwsze twierdzenie główne. 5 jednostek formalnych, 3 dowody, 9/9 atlasref, 3/3 lokalnych odsyłaczy; kwerenda 27/27 plików archiwalnych; pełna historia otwarta. Bez aktywacji i formalnych awansów; audyty nowego rozdziału pozostają otwarte. Zakres nadal 43 aktywne z docelowych 50.
+
+**AZ1-40 — Następnie:** przygotowanie §2 — wzrost charakterystyki oraz lemat pochodnej logarytmicznej, potem drugie twierdzenie główne i defekty. Bez ponawiania AZ1-48.
+
+Uzgodnienie tuż przed zapisem: `aa587db376f62420081fadb117aa52e3b886fdcc` → `c77b1c429b1b64b81fd6d5a71cc6c7b658e8ff1e`, jeden commit wyłącznie w planie DG i nieaktywnym materiale TD4; bez zmian AZ I, rejestrów i rzeczywistych właścicieli zależności. Zachowano wszystkie zmiany; rodzic zapisu `c77b1c429b1b64b81fd6d5a71cc6c7b658e8ff1e`.
