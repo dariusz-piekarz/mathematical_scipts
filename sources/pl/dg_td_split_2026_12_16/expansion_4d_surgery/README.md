@@ -23,3 +23,7 @@ Uzupełniono szkic do 968 wierszy, 22 jednostek i 12 środowisk dowodowych. Nowe
 ## Etap 13 — TD4-15, wspólny E3/DG-01 (17.12.2026)
 
 [Raport](TD4-15-E3-DG01.md): 22 jednostki, 12 dowodów, 4 przykłady i rachunki w tekście; 1068 wierszy. Uzupełniono uzasadnienia meridianu, formy części z brzegiem, nakryć spinowych oraz wzory odwrotności, bez zmiany konkluzji. Dziewięć celów odsyłaczy rozpoznano w przypiętych źródłach. LA27: historyczny reviewed_blob różni się od aktualnego, odnotowano rozbieżność. Formalne E3/DG-01, S3/R3, CI/PDF i resolver otwarte. Następnie jeden wspólny S3/R3.
+
+## Etap 14 — TD4-15, wspólny S3/R3 (17.12.2026)
+
+[Raport](TD4-15-S3-R3.md): 22/22 jednostki w S3 i R3 po korektach, 1141 wierszy, 12 dowodów, 23 zachowane etykiety, 18 lokalnych odsyłaczy i 9 atlasref. Uściślono obiekty i hipotezy chirurgii, formy przecięcia, struktur spinowych, mapę trywializacji modelu wielokrotnego oraz nieskręcony uchwyt okrągły. Delta LA27 kompatybilna z użytymi kontraktami (porównanie historycznego i aktualnego blobu); formalny status właściciela niezmieniony. Brak produkcyjnej aktywacji i zmian rejestrów; odbiór techniczny pozostaje otwarty. Następnie przygotowanie aktywacji, następnie TD4-16.
