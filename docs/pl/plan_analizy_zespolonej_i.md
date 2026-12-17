@@ -3124,3 +3124,10 @@ Punkt wznowienia: `0cec6c3794c3f5a92c8a67ee519bdb9d3de48b87`. Właściciel AZ I:
 Raport `audits/complex_analysis_i/2026-12-17-AZ1-48-prime-number-theorem-repair.md`. Baza `d628902532e83f7e96bbe92c27c716dd3ea8cdd8`, szkic `0aabe5285f3acb10ae377c920b3e27bebcbafbe6` → `75adae993d4ceb5cedc6b0263139bdea4d5ebcb3`. 5/5 nowych jednostek i dowodów, trzy sekcje z tekstem ciągłym. Uszczegółowiono przede wszystkim lemat Newmana (całki, kontury, indeksy, residua, granice), typy, niezerowość na brzegu pasa i zastosowanie transformaty Laplace'a. Kwerenda 27/27 aktualnych archiwalnych plików TeX nie wykazała konkurencyjnego właściciela; 11/11 kwalifikowanych odsyłaczy i 9/9 lokalnych statycznie potwierdzone. Aktywny blob `4243185a48ab1836fd493dd08ea35715b680f5a4` zachowany, bez CI/PDF, aktywacji ani formalnych awansów. Przydział właściciela AZ I nadal wyłącznie do dopisku, planu i raportów.
 
 **AZ1-48 — Następnie:** jeden wspólny E3/DG-01 pięciu nowych dowodów i całego tekstu ciągłego, bez ponawiania poprzednio odebranego materiału.
+
+
+### 17.12.2026 — AZ1-48: wspólny E3/DG-01 rozszerzenia
+
+Raport `audits/complex_analysis_i/2026-12-17-AZ1-48-prime-number-theorem-e3-dg01.md`. Baza `cdbf13374c6321bf202730af6a600a0521c0f1a1`, szkic `75adae993d4ceb5cedc6b0263139bdea4d5ebcb3` bez zmian. Merytoryczny odczyt DG-01 5/5 jednostek i 5/5 dowodów plus tekst ciągły, E3 0/0 przykładów z jawnym rozliczeniem braku samodzielnych przykładów i krytyczną kontrolą rachunków dowodowych. 8/8 zależności zgodnych blobowo, 20/20 odsyłaczy statycznie. Bez nowego defektu i bez zmian TeX, aktywacji, CI/PDF lub formalnych awansów. Zachowano odbiór poprzedniego zakresu AZ I.
+
+**AZ1-48 — Następnie:** jeden wspólny S3/R3 rozszerzenia (DK-01), oddzielna ocena obu kryteriów; potem odbiór techniczny i integracja.
