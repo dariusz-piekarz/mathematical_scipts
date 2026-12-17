@@ -28,8 +28,8 @@ class Chapter14Audit(unittest.TestCase):
 
     def test_environment_balancing(self):
         counts = {
-            "proof": 24, "twierdzenie": 11, "stwierdzenie": 9,
-            "lemat": 1, "definicja": 8, "przyklad": 11, "uwaga": 4,
+            "proof": 28, "twierdzenie": 14, "stwierdzenie": 10,
+            "lemat": 1, "definicja": 10, "przyklad": 11, "uwaga": 5,
             "tikzpicture": 1,
         }
         for name, count in counts.items():
@@ -46,7 +46,7 @@ class Chapter14Audit(unittest.TestCase):
         ]
         self.assertEqual(len(labels), len(set(labels)))
         # Accepted AM2 units retain both their source and RTPC labels.
-        self.assertEqual(len(re.findall(r"\\label\{([^}]+)\}", self.source)), 57)
+        self.assertEqual(len(re.findall(r"\\label\{([^}]+)\}", self.source)), 65)
         for source_label, historical_label in (
             ("ma2:def:frechet", "def:frechet14"),
             ("ma2:thm:frechet-gateaux", "thm:frechet-implies-gateaux14"),
@@ -66,8 +66,24 @@ class Chapter14Audit(unittest.TestCase):
             )
         refs = re.findall(r"\\(?:ref|eqref|pageref)\{([^}]+)\}", self.source)
         refs += re.findall(r"\\hyperref\[([^\]]+)\]", self.source)
-        self.assertEqual(len(refs), 16)
+        self.assertEqual(len(refs), 29)
         self.assertEqual(set(refs) - set(labels), set())
+
+    def test_hadamard_section_contract(self):
+        section = self.source.split(r"\label{rtpc:sec:hadamard}", 1)[1]
+        section = section.split(r"\section{Reguły różniczkowania w przestrzeniach Banacha}", 1)[0]
+        self.assertEqual(set(re.findall(r"\\label\{([^}]+)\}", section)), {
+            "rtpc:def:hadamard-directional",
+            "rtpc:def:hadamard",
+            "rtpc:thm:hadamard-comparison",
+            "rtpc:thm:hadamard-compact",
+            "rtpc:prop:hadamard-lipschitz",
+            "rtpc:rem:hadamard-strict",
+            "rtpc:thm:hadamard-chain",
+        })
+        self.assertEqual(set(re.findall(r"\\atlasref\{([^}]+)\}", section)), {
+            "AM2-01::ma2:thm:finite", "GT-07::thm:topog-heine-borel",
+        })
 
     def test_polish_terminology(self):
         self.assertNotRegex(self.source, r"\bdualn\w*|\binjektywn\w*")
