@@ -1,0 +1,17 @@
+# Rozszerzenie DG4/TD4 i chirurgii — etap 11
+
+17.12.2026 • przypięta baza `f6711a72280e9ab74b51b9fcd1dccf4ee23241d8`.
+
+Użytkownik rozszerzył zakres wcześniejszego refaktoru. Główny [plan lokalny](../../../../docs/pl/plan_geometrii_i_topologii_rozniczkowej.md) zawiera nowe numery i priorytety; plan globalny ma odpowiadający wpis. [Mapa rozszerzeń](expansion.json) wiąże 22 proponowane rozdziały z istniejącymi źródłami i lukami. P0: 7 rozdziałów, P1: 12, P2: 3 (odroczone). Dotychczasowe robocze identyfikatory pozostają bez zmian. Nieaktywny kandydat [TD4-15](TD4-15-chirurgie-torusow.tex) jest pierwszą nową partią, a nie samym konspektem.
+
+## TD4-15: zakres wykonany
+
+- Trywializacja wiązki normalnej, orientacje brzegowe, prymitywne nachylenie, realizacja liniowa, przedłużenie dyfeomorfizmu zachowującego meridian (twierdzenie tylko dla sklejeń liniowych).
+- Wypchnięcie grupy podstawowej przez epimorfizm grupy brzegu na grupę wklejanej części; normalne domknięcie jednej relacji, abelianizacja; bez założenia injektywności grupy peryferyjnej.
+- Równość χ i σ; jawne wejście zewnętrzne: addytywność sygnatury Nowikowa (także GT33 272–283), dowód zerowej formy części z brzegiem; kontrola b2± tylko przy określonych hipotezach; brak wniosku o parzystości.
+- Przykłady T⁴ (ta sama krotność, różne H1) i torusa w S⁴ (całkowita sfera homologii dla |p|=1 bez wniosku o jednospójności).
+- 410 linii, 9 jednostek, 6 środowisk proof, 10 etykiet; pięć odsyłaczy lokalnych ma cele. Kontrola mechaniczna nawiasów i środowisk bez błędów; nie jest to audyt matematyczny ani pełny resolver/kompilacja.
+
+## Otwarte
+
+Spin i parzystość formy po sklejeniu, regularne włókna i specjalne obramowania, uchwyty okrągłe, Luttinger i wzory gauge wymagają dalszej pracy, z dokładnym rozliczeniem istniejących GT33, R36, DG4-14 i TD4-16/17. Dalszy etap: TD4-15 uzupełnić, następnie jeden audyt naprawczy, jeden E3/E4 i DG-01 oraz jeden S3/R3; kompilacja i resolver przy aktywacji. Priorytet źródłowy P0 poprzedza dalszą rozbudowę P1/P2. Katalog i rejestry audytów pozostają niezmienione.
