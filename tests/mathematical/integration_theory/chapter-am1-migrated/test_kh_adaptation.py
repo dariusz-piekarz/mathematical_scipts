@@ -73,12 +73,15 @@ class Chapter36(unittest.TestCase):
         for i,source in enumerate(sources):
             for ref in re.findall(r"\\(?:ref|eqref)\{([^}]+)\}",source):
                 if ref in owners:
-                    # These three links explicitly introduce later results;
-                    # keep their exact reviewed destinations rather than forbid
-                    # the newly established pedagogical ordering.
+                    # These links explicitly introduce later results in RTPC-08.
+                    # The definition in RTPC-09 is announced in the theorem
+                    # statement, alongside the previously reviewed RS lemmas.
                     if owners[ref]>i:
                         self.assertEqual(SOURCES[i].name[:2],"08")
-                        self.assertIn(ref,{"it:thm:alexiewicz-completion","it:thm:rs-tools","it:thm:rs-locality"})
+                        self.assertIn(ref,{"it:thm:alexiewicz-completion","it:thm:rs-tools","it:thm:rs-locality","it:def:rs-integral"})
+                        if ref == "it:def:rs-integral":
+                            self.assertIn(r"definicja \ref{it:def:rs-integral} w następnym rozdziale",source)
+                            self.assertEqual(SOURCES[owners[ref]].name[:2],"09")
 
     def test_weighted_regularity_budget(self):
         eps,eta,h=F(1,10),F(1,100),F(1,3)
