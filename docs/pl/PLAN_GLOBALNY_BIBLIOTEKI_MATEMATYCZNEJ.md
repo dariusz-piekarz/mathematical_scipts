@@ -257,10 +257,16 @@ Kierunki zatwierdzone przez użytkownika; poniższe szczegółowe programy i rob
 2. Holomorficzność, równania Cauchy'ego–Riemanna, całki po krzywych, twierdzenie i wzór Cauchy'ego, twierdzenie Morery, rozwinięcia Taylora i Laurenta, osobliwości.
 3. Residua, zasada argumentu, Rouché, całki rzeczywiste, funkcje meromorficzne, iloczyny Weierstrassa, Mittag–Leffler.
 4. Odwzorowania konforemne, automorfizmy dysku, Schwarz–Pick, rodziny normalne, Montel, twierdzenie Riemanna o odwzorowaniu, twierdzenia Picarda.
-5. Funkcje harmoniczne i subharmoniczne, problem Dirichleta, jądro Poissona, teoria potencjału i przestrzenie Hardy'ego/Bergmana w dysku; podstawy powierzchni Riemanna.
+5. Funkcje harmoniczne i subharmoniczne, problem Dirichleta, jądro Poissona, teoria potencjału; powierzchnie Riemanna należą do AZ II. Status 17.12.2026: uzgodniony zakres AZ I zakończony — 43 aktywne rozdziały, 576 stron, AZ1-40–46 wyłączone. Zob. [plan AZ I](plan_analizy_zespolonej_i.md).
 6. Zależności: AM I/II, TO, ME; algebraiczna konstrukcja liczb pozostaje AM I/AA; pełny formalizm snopowy GAZ/CAT.
 
-#### AZ II — Analiza zespolona wielu zmiennych
+#### AZ II — Powierzchnie Riemanna
+
+Decyzja użytkownika 11.12.2026 (odtworzona z historycznej gałęzi AZ I). [Plan AZ II](plan_analizy_zespolonej_ii.md), roboczo 14 rozdziałów podstawowych i 2 odłożone. Powierzchnie i odwzorowania, nakrycia i Riemann–Hurwitz; różniczki, dzielniki, wiązki, Hodge, Dolbeault i dualność; analityczne Riemann–Roch, algebraizacja, okresy i Abel–Jacobi; potencjał na powierzchniach otwartych i uniformizacja. Bez powielania ALG/AT/GAZ, bez aktywacji przed przygotowaniem.
+
+#### AZ III — Analiza zespolona wielu zmiennych
+
+[Plan AZ III](plan_analizy_zespolonej_iii.md) — przeniesiono wcześniejszy program wielowymiarowy bez rozszerzenia zakresu.
 1. Holomorficzność w C^n, szeregi wielowymiarowe, Hartogs, twierdzenia o osobnej holomorficzności, dziedziny zbieżności.
 2. Obszary holomorficzności, otoczki holomorficzne, funkcje plurisubharmoniczne, pseudowypukłość, forma Leviego, problem Leviego.
 3. Formy typu (p,q), operator d-bar, całkowe reprezentacje i rozwiązywanie d-bar, oszacowania L² i regularność przy odpowiednich hipotezach.
@@ -325,14 +331,14 @@ Decyzja użytkownika z 28.11.2026: jeden tom o klasycznych geometriach, prowadzo
 2. Przestrzenie analityczne zredukowane i niezredukowane, morfizmy, wymiar, składowe, regularność i osobliwości.
 3. Snopy analityczne, moduły koherentne, twierdzenia Oki o koherencji, lokalna teoria przecięć, krotności, normalizacja.
 4. Rozdmuchania, rozwiązywanie osobliwości, przykłady krzywych i powierzchni, porównanie lokalnych pierścieni z ALG.
-5. Zależności: AZ II, AA algebra przemienna, CAT snopy, ALG lokalne metody.
+5. Zależności: AZ III, AA algebra przemienna, CAT snopy, ALG lokalne metody; AZ II tylko właściwe wyniki jednowymiarowe.
 
 #### GAZ II — Geometria analityczna zespolona: teoria globalna (proponowany tom II)
 1. Przestrzenie Steina, holomorficzna wypukłość i oddzielanie, twierdzenia Cartana A/B, kohomologia snopów koherentnych.
 2. Wiązki holomorficzne, dywizory, grupy Picarda, twierdzenia Cousina, kohomologia Dolbeaulta, dualność Serre'a.
 3. Właściwe odwzorowania analityczne, twierdzenia Remmerta, obrazy proste, rodziny i deformacje; przestrzenie moduli w uzasadnionym zakresie.
 4. Rozmaitości zwarte zespolone i rozmaitości Kählera, Hodge, twierdzenia o zanurzeniu, Chow, GAGA i precyzyjne porównanie z geometrią algebraiczną.
-5. Zależności: GAZ I, AZ II, DG (metryki i formy), CAT (formalizm kohomologiczny), ALG. Nie utożsamiać AZ II z GAZ I/II.
+5. Zależności: GAZ I, AZ III, DG (metryki i formy), CAT (formalizm kohomologiczny), ALG; AZ II dla kontekstu krzywych. Nie utożsamiać AZ III z GAZ I/II.
 
 #### RZUD — Równania różniczkowe zwyczajne i układy dynamiczne (jeden skrypt)
 1. Równania pierwszego rzędu, metody elementarne, istnienie i jednoznaczność Peana i Picarda–Lindelöfa, ciągła zależność od danych, przedłużanie rozwiązań, eksplozja.
@@ -370,7 +376,7 @@ Zatwierdzony kierunek: osobne skrypty geometrii i topologii różniczkowej, z po
 - Operatory ograniczone w przestrzeniach Banacha i Hilberta, sprzężone, zwarte, Fredholma, ideały, ślad i klasy Schattena; aproksymacja i wartości osobliwe.
 - Operatory nieograniczone: dziedziny, domknięcie i domykalność, sprzężenie, rdzenie, operatory symetryczne, samosprzężone, rozszerzenia i indeksy defektu, operatory normalne; odróżniać symetrię od samosprzężoności.
 - Widmo, rezolwenta i typy widma, rachunek funkcyjny wielomianowy, holomorficzny, ciągły i borelowski, twierdzenia spektralne, miary spektralne, rozkład polarny, pierwiastek dodatni.
-- Algebry Banacha, C*-algebry, reprezentacja Gelfanda, konstrukcja GNS, algebry von Neumanna (po ustaleniu zakresu), teoria perturbacji, półgrupy C_0, Hille–Yosida, Stone, Lumer–Phillips; połączenia z RRC, mechaniką kwantową, RZUD i AZ II.
+- Algebry Banacha, C*-algebry, reprezentacja Gelfanda, konstrukcja GNS, algebry von Neumanna (po ustaleniu zakresu), teoria perturbacji, półgrupy C_0, Hille–Yosida, Stone, Lumer–Phillips; połączenia z RRC, mechaniką kwantową, RZUD i AZ III (wiele zmiennych).
 - Przed dopisaniem porównać AF26–33, LA14–28, RRC12/18, ME i DT; istniejących dowodów nie powielać. Rozdzielenie na osobny tom operatorowy rozważyć dopiero przy rozroście, obecnie rozwijać AF.
 
 **ALG — geometria algebraiczna (zatwierdzone pogłębienie):**
@@ -562,7 +568,7 @@ Użytkownik zatwierdził geometrię symplektyczną i kontaktową, grupy Liego i 
 | Prawdopodobieństwo/procesy/całki stochastyczne/statystyka | RP1/RP2/RP3/RP4 | RRC, GT, RTPC |
 | Operatory i widmo | AF | RRC, DT, FSG, DG4 |
 | Planimetria, stereometria, klasyczne twierdzenia, geometrie modelowe, rzutowe i program Kleina | GK | AM I/II, LA, DG, ALG, AZ, PA |
-| Analiza holomorficzna | AZ I (jedna zmienna), AZ II (wiele zmiennych) | GAZ, ALG, AF |
+| Analiza holomorficzna | AZ I (jedna zmienna), AZ II (powierzchnie Riemanna), AZ III (wiele zmiennych) | GAZ, ALG, AF |
 | Geometria przestrzeni analitycznych | GAZ I–II | AZ, ALG, AT |
 | ODE i układy dynamiczne | RZUD | DG, FSG, RRC, RP3 |
 | Geometria różniczkowa ogólna i czterowymiarowa | DG, DG4 | TD, TD4, RRC |
