@@ -257,7 +257,7 @@ Kierunki zatwierdzone przez użytkownika; poniższe szczegółowe programy i rob
 2. Holomorficzność, równania Cauchy'ego–Riemanna, całki po krzywych, twierdzenie i wzór Cauchy'ego, twierdzenie Morery, rozwinięcia Taylora i Laurenta, osobliwości.
 3. Residua, zasada argumentu, Rouché, całki rzeczywiste, funkcje meromorficzne, iloczyny Weierstrassa, Mittag–Leffler.
 4. Odwzorowania konforemne, automorfizmy dysku, Schwarz–Pick, rodziny normalne, Montel, twierdzenie Riemanna o odwzorowaniu, twierdzenia Picarda.
-5. Funkcje harmoniczne i subharmoniczne, problem Dirichleta, jądro Poissona, teoria potencjału; powierzchnie Riemanna należą do AZ II. Status 17.12.2026: uzgodniony zakres AZ I zakończony — 43 aktywne rozdziały, 576 stron, AZ1-40–46 wyłączone. Zob. [plan AZ I](plan_analizy_zespolonej_i.md).
+5. Funkcje harmoniczne i subharmoniczne, problem Dirichleta, jądro Poissona, teoria potencjału; powierzchnie Riemanna należą do AZ II. Status 17.12.2026: odebrano wcześniejszy zakres 43 rozdziałów i 576 stron. Użytkownik przywrócił docelowe 50 rozdziałów AZ1-01–50, w tym teorię Nevanlinny, przestrzenie funkcyjne, interpolację Nevanlinny–Picka i H-infinity; w AZ1-48 dodatkowo pełny dowód twierdzenia o liczbach pierwszych. Nowe rozdziały i dopisek oczekują odbioru; AZ II odłożona do domknięcia AZ I. Zob. [plan AZ I](plan_analizy_zespolonej_i.md).
 6. Zależności: AM I/II, TO, ME; algebraiczna konstrukcja liczb pozostaje AM I/AA; pełny formalizm snopowy GAZ/CAT.
 
 #### AZ II — Powierzchnie Riemanna

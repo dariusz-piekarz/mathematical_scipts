@@ -1,6 +1,6 @@
 # Analiza zespolona II — Powierzchnie Riemanna
 
-17.12.2026. **Roboczy plan do zatwierdzenia: 14 rozdziałów podstawowych (AZ2-01–14), 2 odłożone rozszerzenia (AZ2-15–16).** Osobny tom, zgodnie z decyzją użytkownika z 11.12.2026. AZ I zamknięta (43 aktywne rozdziały, 576 stron, S 43/43); AZ III — analiza wielu zmiennych. Brak aktywnego tomu AZ II na ITER6; nie tworzyć pustej książki, rozdziałów ani statusów formalnych tylko na podstawie planu. Nowe identyfikatory pozostają robocze do zatwierdzenia.
+17.12.2026. **Roboczy plan do zatwierdzenia: 14 rozdziałów podstawowych (AZ2-01–14), 2 odłożone rozszerzenia (AZ2-15–16).** Osobny tom, zgodnie z decyzją użytkownika z 11.12.2026. AZ I miała odebrany zakres 43 rozdziałów (576 stron, S 43/43); decyzją użytkownika z 17.12.2026 wraca do docelowych 50 rozdziałów. Rozpoczęcie AZ II odłożone do domknięcia rozszerzonego AZ I; AZ III — analiza wielu zmiennych. Brak aktywnego tomu AZ II na ITER6; nie tworzyć pustej książki, rozdziałów ani statusów formalnych tylko na podstawie planu. Nowe identyfikatory pozostają robocze do zatwierdzenia.
 
 ## Dziedziczenie i stan wejściowy
 
