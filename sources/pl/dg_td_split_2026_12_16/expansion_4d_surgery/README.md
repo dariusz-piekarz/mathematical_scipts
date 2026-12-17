@@ -43,3 +43,7 @@ Uzupełniono szkic do 968 wierszy, 22 jednostek i 12 środowisk dowodowych. Nowe
 ## Etap 18 — TD4-16, wspólny E3/DG-01 (17.12.2026)
 
 [Raport](TD4-16-E3-DG01.md): 20 jednostek, 15 dowodów, 2/2 przykłady i 12 bloków rachunków/konstrukcji w tekście ciągłym. 1567 wierszy, 21 zachowanych etykiet. E3 i DG-01 rozliczone osobno; bez ponawiania arytmetyki przykładów. Uzupełniono klasyfikację wiązek, gładkość pierwiastka polarnego, rzeczywistą klasę Thoma, zgodne J, oba pullbacki szyjki, znak generatora MW i centrowanie w Luttingerze. 16/16 lokalnych ref i 16/16 różnych kwalifikowanych celów (TD4-15 we wspólnej aktywacji). 18 poprzednich źródeł bez zmiany, nowa zależność AT13. Bez formalnych statusów ani CI/PDF i resolvera. Następnie jeden S3/R3 TD4-16.
+
+## Etap 19 — TD4-16, wspólny S3/R3 (17.12.2026)
+
+[Raport](TD4-16-S3-R3.md): 20/20 S3 i 20/20 R3, sześć sekcji tekstu ciągłego, 1668 wierszy, 15 dowodów i 2 zachowane przykłady, 21 zachowanych etykiet, 18/18 lokalnych ref i 16/16 różnych kwalifikowanych celów. Uściślono hipotezy i dziedziny, punkty bazowe, formę względną, dane sumy, metryki i skalowanie, warunki MW i reprezentanty Luttingera. 19 zależności bez zmian; zgodność delty z poprzednim E3/DG-01, bez powtarzania ich odczytów. Brak aktywacji i zmian formalnych rejestrów; następnie izolowany podgląd techniczny TD4-16 i kolejka aktywacji TD4.
