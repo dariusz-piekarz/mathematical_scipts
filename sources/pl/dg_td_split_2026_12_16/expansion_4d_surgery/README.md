@@ -12,6 +12,10 @@ Użytkownik rozszerzył zakres wcześniejszego refaktoru. Główny [plan lokalny
 - Przykłady T⁴ (ta sama krotność, różne H1) i torusa w S⁴ (całkowita sfera homologii dla |p|=1 bez wniosku o jednospójności).
 - 410 linii, 9 jednostek, 6 środowisk proof, 10 etykiet; pięć odsyłaczy lokalnych ma cele. Kontrola mechaniczna nawiasów i środowisk bez błędów; nie jest to audyt matematyczny ani pełny resolver/kompilacja.
 
-## Otwarte
+## Otwarte po etapie 11 (historyczne)
 
 Spin i parzystość formy po sklejeniu, regularne włókna i specjalne obramowania, uchwyty okrągłe, Luttinger i wzory gauge wymagają dalszej pracy, z dokładnym rozliczeniem istniejących GT33, R36, DG4-14 i TD4-16/17. Dalszy etap: TD4-15 uzupełnić, następnie jeden audyt naprawczy, jeden E3/E4 i DG-01 oraz jeden S3/R3; kompilacja i resolver przy aktywacji. Priorytet źródłowy P0 poprzedza dalszą rozbudowę P1/P2. Katalog i rejestry audytów pozostają niezmienione.
+
+## Etap 12 — TD4-15, 17.12.2026
+
+Uzupełniono szkic do 968 wierszy, 22 jednostek i 12 środowisk dowodowych. Nowe części: struktury spin i ich znak brzegowy, parzystość formy i kontrprzykład z 2-torsją, model włókna wielokrotnego, standardowe otoczenia cusp/fishtail (wyniki zewnętrzne), uchwyty okrągłe i ich ślad pięciowymiarowy. Zakończono jeden [odczyt naprawczy](TD4-15-audyt-naprawczy.md). Następnie jeden wspólny E3/DG-01, jeden S3/R3. Nie aktywowano źródła, nie uruchomiono CI/PDF ani resolvera, nie zmieniono formalnych rejestrów. Właściciel zakresu: kontynuacja DG/TD, wyłączny przydział TD4-15 do odbioru.
