@@ -3098,3 +3098,8 @@ Uzgodnienie ostatniego HEAD: `c7438adaf8bd1d782f55c1541f177f47801273fe` → `2ea
 Raport `audits/complex_analysis_i/2026-12-16-AZ1-43-final-scope.md`. CI/PDF 49923552276 PASS, 576 stron, 49/49 nowych stron obejrzanych, stabilne AUX/TOC. Produkcyjny indeks i resolver w zakresie AZ I bez usterek; niezależna blokada terminologiczna archiwalnego DG pozostaje odrębna. Manifest AZ I, terminologia i kontrakt zakresu PASS. Formalizacja E3 i DG-01 43/43, R/CI/PDF 6/6 nowych rozdziałów. Zachowano wszystkie wcześniejsze odbiory. Bez zmian źródeł i ponawiania audytów lub kompilacji.
 
 **AZ I — Następnie:** końcowy globalny S 43/43, uwzględniający wcześniej otwarty graf niejawny i archiwa. AZ1-40–46 poza zakresem.
+
+
+### 17.12.2026 — AZ I: końcowy S uzgodnionego tomu 43/43
+
+Raport `audits/complex_analysis_i/2026-12-17-AZ1-global-consistency-43.md`. 414 wcześniejszych przypisań rozliczone (375 identycznych, 37 master, 2 zgodne zmienione kontrakty RTPC-03/ALG-04). 939 unikatowych etykiet, 1115 odsyłaczy lokalnych, 1436 atlasref, graf wewnętrzny 270 krawędzi bez cykli w kolejności dydaktycznej. Nowe rozdziały: 98 przypisań celów, 47 jawnych właścicieli, 33 dodatkowych kontraktów. Kwerenda 27/27 aktualnych archiwów, 20/20 szkiców AZ I (bez brakujących etykiet), historia ścieżek ITER6. Pełny skan wszystkich gałęzi historycznych i wszystkich możliwych niejawnych użyć nie był wykonywany. E3/DG-01 i S 43/43 w uzgodnionym zakresie, CI/PDF 576 stron zachowane. AZ1-40–46 wyłączone; bez ponawiania audytów i kompilacji. **Uzgodniony zakres AZ I zakończony.**
