@@ -3145,3 +3145,10 @@ Raport `audits/complex_analysis_i/2026-12-17-AZ1-48-prime-number-theorem-s3-r3.m
 Raport `audits/complex_analysis_i/2026-12-17-AZ1-48-prime-number-theorem-activation.md`. Aktywny blob `4243185a48ab1836fd493dd08ea35715b680f5a4` → `b1c10b599d40db28751f808a30fd3e45c1c8b9e5`. Zachowano wszystkie wcześniejsze wyniki i dziewięć dowodów, dodano pięć odebranych jednostek i dowodów (łącznie 15 jednostek, 14 dowodów, 7 sekcji). Test regresji 3/3, manifest PASS, 16 etykiet/26 atlasref/20 lokalnych odsyłaczy; bez zmian galerii, mastera i innych rozdziałów. Zaktualizowano cztery rejestry, poprzednie świadectwa zachowane, odbiór techniczny aktualnego blobu pozostaje otwarty. Przydział merytoryczny rozszerzenia domknięty, zakres przekazany do odbioru technicznego; nie ponawiać matematyki.
 
 **AZ1-48 — Następnie:** odbiór aktualnego CI/PDF, resolvera i formalizacja delty. Potem przygotowanie AZ1-40.
+
+
+### 17.12.2026 — AZ1-48: odbiór techniczny i korekta składu
+
+Raport `audits/complex_analysis_i/2026-12-17-AZ1-48-prime-number-theorem-technical-repair.md`. Przebieg 50070366279 PASS dla `b1c10b599d40db28751f808a30fd3e45c1c8b9e5`, PDF 582 strony i stabilne AUX/TOC; resolver 50070366201 z czystym indeksem, globalny FAIL wyłącznie przez archiwalną terminologię DG. Oględziny 8 stron wykazały overfull 20.0559 pt w końcowej nierówności i ostrzeżenia hyperref w tytule §41.5. Poprawiono tylko skład, blob `1f114e7d41a2110b93c340ff5b17e753be8f4d3f`; równoważność potwierdzona, matematyczne odbiory zachowane. Manifest i cztery rejestry uzgodnione; formalne E3/DG-01 i odbiór PDF nowego blobu otwarte. Nie powtarzać CI, jeżeli przebieg automatyczny już istnieje.
+
+**AZ1-48 — Następnie:** odebrać PDF delty składu i formalizować. Następny merytorycznie AZ1-40 (teoria Nevanlinny).
