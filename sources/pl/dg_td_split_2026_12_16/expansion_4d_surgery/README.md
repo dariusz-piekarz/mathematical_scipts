@@ -19,3 +19,7 @@ Spin i parzystość formy po sklejeniu, regularne włókna i specjalne obramowan
 ## Etap 12 — TD4-15, 17.12.2026
 
 Uzupełniono szkic do 968 wierszy, 22 jednostek i 12 środowisk dowodowych. Nowe części: struktury spin i ich znak brzegowy, parzystość formy i kontrprzykład z 2-torsją, model włókna wielokrotnego, standardowe otoczenia cusp/fishtail (wyniki zewnętrzne), uchwyty okrągłe i ich ślad pięciowymiarowy. Zakończono jeden [odczyt naprawczy](TD4-15-audyt-naprawczy.md). Następnie jeden wspólny E3/DG-01, jeden S3/R3. Nie aktywowano źródła, nie uruchomiono CI/PDF ani resolvera, nie zmieniono formalnych rejestrów. Właściciel zakresu: kontynuacja DG/TD, wyłączny przydział TD4-15 do odbioru.
+
+## Etap 13 — TD4-15, wspólny E3/DG-01 (17.12.2026)
+
+[Raport](TD4-15-E3-DG01.md): 22 jednostki, 12 dowodów, 4 przykłady i rachunki w tekście; 1068 wierszy. Uzupełniono uzasadnienia meridianu, formy części z brzegiem, nakryć spinowych oraz wzory odwrotności, bez zmiany konkluzji. Dziewięć celów odsyłaczy rozpoznano w przypiętych źródłach. LA27: historyczny reviewed_blob różni się od aktualnego, odnotowano rozbieżność. Formalne E3/DG-01, S3/R3, CI/PDF i resolver otwarte. Następnie jeden wspólny S3/R3.
