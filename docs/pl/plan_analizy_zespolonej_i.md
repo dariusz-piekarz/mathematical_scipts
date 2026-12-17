@@ -3165,3 +3165,10 @@ Raport `audits/complex_analysis_i/2026-12-17-AZ1-40-preparation-01.md`. Właści
 **AZ1-40 — Następnie:** przygotowanie §2 — wzrost charakterystyki oraz lemat pochodnej logarytmicznej, potem drugie twierdzenie główne i defekty. Bez ponawiania AZ1-48.
 
 Uzgodnienie tuż przed zapisem: `aa587db376f62420081fadb117aa52e3b886fdcc` → `c77b1c429b1b64b81fd6d5a71cc6c7b658e8ff1e`, jeden commit wyłącznie w planie DG i nieaktywnym materiale TD4; bez zmian AZ I, rejestrów i rzeczywistych właścicieli zależności. Zachowano wszystkie zmiany; rodzic zapisu `c77b1c429b1b64b81fd6d5a71cc6c7b658e8ff1e`.
+
+
+### 18.12.2026 — AZ1-40: zakończenie przygotowania
+
+Raport `audits/complex_analysis_i/2026-12-18-AZ1-40-preparation-02.md`. Baza `8140791eca2757454b2d78671b56f6bc025d6c1e`; szkic `a1abc71fd215ac88f2d19a5cc57839d10ee46ab9` → `2b6d4accd969204a5479d7022109670d5f4a879d`. §2–4: wzrost charakterystyki, lemat pochodnej logarytmicznej, drugie twierdzenie główne z krotnościami zredukowanymi, relacja defektów. 9 nowych jednostek i 7 dowodów (łącznie 14 jednostek, 10 dowodów, cztery sekcje). 6/6 właścicieli zgodnych blobowo; 20/20 lokalnych i 17/17 kwalifikowanych odsyłaczy statycznie, 19 unikatowych etykiet; lokalny skaner standardów 0/0. Zachowano wcześniejszy materiał §1. Bez aktywacji, formalnego odbioru ani produkcyjnego CI/PDF; zakres aktywny nadal 43/50.
+
+**AZ1-40 — Następnie:** jeden audyt naprawczy wszystkich czterech sekcji, 14 jednostek formalnych, 10 dowodów i tekstu ciągłego. Następnie jeden E3/DG-01 oraz jeden S3/R3. Bez ponawiania AZ1-48.
