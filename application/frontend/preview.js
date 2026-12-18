@@ -418,10 +418,6 @@ const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
   'AA-07':'aa:ch:grupy-wolne',
   'AA-02':'aa:ch:lagrange-ilorazy',
   'AA-03':'aa:ch:dzialania',
-  'AZ1-47':'az1:ch:complex-gamma-beta',
-  'AZ1-48':'az1:ch:riemann-zeta',
-  'AZ1-49':'az1:ch:elliptic-functions',
-  'AZ1-50':'az1:ch:complex-special-functions',
   'AT-22':'ch:poincare-hopf-v11',
   'AT-23':'ch:compact-bm-v11',
   'AT-25':'ch:ih-perverse-xiii',
@@ -531,6 +527,10 @@ function atlasPlotModuleId(moduleId){
   return typeof moduleId==='string'?moduleId.replace(/^TOP-/, 'AT-'):'';
 }
 const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
+  "AZ1-47": {"az1_47_domain.html":"az1:thm:complex-beta-gamma"},
+  "AZ1-48": {"az1_48_domain.html":"az1:thm:zeta-meromorphic-continuation"},
+  "AZ1-49": {"az1_49_domain.html":"az1:thm:elliptic-jacobi"},
+  "AZ1-50": {"az1_50_domain.html":"az1:thm:complex-lambert-main"},
 "AG-02":{"ag_02_domkniecie.html":"tw:projective-closure","ag_03_bezout.html":"tw:bezout-general"},
 "AG-03":{"ag_01_stozek_styczny.html":"pr:ag3-tangent-cones","ag_02_normalizacja.html":"pr:node-normalization"},
 "AG-05":{"ag_01_rozdmuchanie.html":"tw:ga5-plane-charts","ag_02_wezel.html":"prz:ga5-node","ag_03_ostrze.html":"prz:ga5-cusp","ag_03_powierzchnia_osobliwa.html":"prz:ga5-cone"},
