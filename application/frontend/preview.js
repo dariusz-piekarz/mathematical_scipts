@@ -390,7 +390,7 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'AT-07':'at_07_hopf.html',
   'AT-06':'at_06_degree.html',
   'AT-05':'at_05_homology.html',
-  'AT-04':Object.freeze(['at_04_homotopy.html','at_04_covering.html','at_torus_retraction.html']),
+  'AT-04':Object.freeze(['at_04_homotopy.html','at_04_covering.html','at_torus_retraction.html','at_annulus_retraction.html','at_circle_cover_helix.html']),
   'LA-25':'alg_22_grassmann.html',
   'LA-20':'alg_17_jordan.html',
   'LA-15':Object.freeze(['alg_15_qr.html','alg_15_svd.html']),
@@ -475,6 +475,8 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   "az1_50_gauss.html":"Funkcja hipergeometryczna Gaussa",
   "az1_50_kummer.html":"Funkcja hipergeometryczna Kummera",
   'at_torus_retraction.html':'Retrakcja pełnego torusa na okrąg centralny',
+  'at_annulus_retraction.html':'Silna retrakcja deformacyjna pierścienia',
+  'at_circle_cover_helix.html':'Nakrycie uniwersalne okręgu — linia śrubowa',
   'ag_surface_degeneration.html':'Degeneracja powierzchni xy=t',
   'd4_e8.html':'Krata E₈ i forma przecięcia',
   'lie_sl2_weights.html':'Wagi reprezentacji sl₂',
@@ -578,7 +580,7 @@ function atlasPlotModuleId(moduleId){
   return typeof moduleId==='string'?moduleId.replace(/^TOP-/, 'AT-'):'';
 }
 const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
-  "AT-04": {"at_04_homotopy.html": "def:homotopia-topologiczna", "at_04_covering.html": "prz:exp-nakrycie", "at_torus_retraction.html": "def:retrakt-deformacyjny"},
+  "AT-04": {"at_04_homotopy.html": "def:homotopia-topologiczna", "at_04_covering.html": "prz:exp-nakrycie", "at_torus_retraction.html": "def:retrakt-deformacyjny", "at_annulus_retraction.html": "prz:retrakcja-pierscien", "at_circle_cover_helix.html": "fig:nakrycie-okragu"},
   "AG-01":{"ag_01_przeciecia.html":"st:V-ideal"},
   "AZ1-47": {"az1_47_gamma.html":"az1:thm:gamma-meromorphic-extension","az1_47_beta.html":"az1:thm:complex-beta-gamma","az1_47_reciprocal_gamma.html":"az1:thm:gamma-reciprocal-product","az1_47_digamma.html":"az1:thm:gamma-reciprocal-product","az1_47_polygamma.html":"az1:thm:gamma-reciprocal-product"},
   "AZ1-48": {"az1_48_zeta.html":"az1:thm:zeta-meromorphic-continuation","az1_48_hurwitz.html":"az1:thm:zeta-meromorphic-continuation","az1_48_eta.html":"az1:thm:zeta-meromorphic-continuation","az1_48_xi.html":"az1:thm:zeta-completed-continuation"},
@@ -735,7 +737,12 @@ function addAtlasPlotHost(parent,id,moduleId,origin){
     frame.setAttribute('sandbox','allow-scripts');
     frame.referrerPolicy='no-referrer';
     frame.className='atlas-plot-frame';
-    frame.src=standalone?'/assets/plots/'+encodeURIComponent(id):'/assets/plots/viewer.html?id='+encodeURIComponent(id);
+    const recoveredParts={'at_annulus_retraction.html':6,'at_circle_cover_helix.html':3}[id];
+    if(recoveredParts){
+      const target=frame;
+      target.srcdoc='<p>Wczytywanie ilustracji…</p>';
+      Promise.all(Array.from({length:recoveredParts},(_,i)=>fetch('/assets/plots/'+id.replace(/\.html$/,'.part'+i+'.txt')).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}))).then(parts=>{if(frame===target)target.srcdoc=parts.join('')}).catch(()=>{if(frame===target)target.srcdoc='<p>Nie udało się wczytać ilustracji.</p>'});
+    }else frame.src=standalone?'/assets/plots/'+encodeURIComponent(id):'/assets/plots/viewer.html?id='+encodeURIComponent(id);
     host.append(frame);button.textContent='Zamknij '+plotKind+(caption?' — '+caption:'');
     button.setAttribute('aria-expanded','true');
   });
