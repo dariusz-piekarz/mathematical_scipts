@@ -303,3 +303,6 @@ Wskazówki źródłowe, nie odbiory twierdzeń: [Larson, surgery on tori](https:
 
 ### Etap 31 — TD4-17: izolowany odbiór techniczny
 [Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/TD4-17-odbior-techniczny.md): latexmk PASS (3 przebiegi), kontrola układu 38/38 stron, 57/57 AUX, 129/129 lokalnych ref, 34/34 kwalifikowanych wystąpień (30 różnych celów), zgodność 24 przypiętych zależności. Bez zmian źródła, ponawiania matematyki, produkcyjnego CI/resolvera i formalnych statusów. TD4-15–17 we wspólnej kolejce aktywacji; następnie TD4-18 (P0), rozpoznanie.
+
+### Etap 32 — TD4-18: rozpoznanie i przygotowanie części 1
+[Rozpoznanie](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/TD4-18-rozpoznanie.md), [raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/TD4-18-przygotowanie-01.md): 456 wierszy, 12 jednostek, 7 dowodów, trzy sekcje i przykład. Brzeg części kontraktowalnej, przedłużenia mapy, grupa podstawowa i forma przecięcia, korek/plug, skręcenie Glucka, zachowanie grup i przykład zmiany parzystości. 13/13 etykiet, 12/12 lokalnych i 7/7 kwalifikowanych odsyłaczy źródłowo. Bez audytów, aktywacji i CI/PDF. Następnie konkretny korek, twierdzenie dekompozycyjne, plug i nieprzedłużalność mapy Glucka.
