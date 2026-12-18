@@ -3235,3 +3235,10 @@ Raport `audits/complex_analysis_i/2026-12-18-AZ1-41-e3-dg01.md`. Baza `5b297d6e1
 Raport `audits/complex_analysis_i/2026-12-18-AZ1-41-s3-r3.md`. Baza `ba9a7dc39500c713f21b22b9f022c47625c83af6`, rodzic zapisu `5ef6d99849d74c58e921a94d2eee746f17cff492`; szkic `91a705bcb28d0f6aef2a6be63179075554000df9` → `7baa9fbcff383f73787ff51b15bc1678aeba555a`. R3 10/10 PASS, S3 10/10 PASS osobno, 3/3 sekcje tekstu ciągłego i wprowadzenie. Doprecyzowano definicje topologii zwarto-otwartej, seminormy, normalności i względnej zwartości, kontekst wyczerpania, d_0 na C(U,C), typy parametrów i operatorów, hipotetyczną normę i jej kulę. Odczyt delty czysty; tezy i etykiety zachowane, wcześniejszy E3/DG-01 zachowany. 8/8 właścicieli aktualnych, 27/27 atlasref i 5/5 lokalnych odsyłaczy, skaner 0 kandydatów i self-test PASS. Bez aktywacji, CI/PDF i formalnych awansów; 44/50 aktywnych. Rozpoznano pakiet aktywacji z analogicznego AZ1-40, z aktualizacją pozycji 41 i 42–45 dla AZ1-47–50.
 
 **AZ1-41 — Następnie:** atomowa aktywacja na aktualnym ITER6, master, katalog, manifest, cztery rejestry, regresja zakresowa i workflow AZ I; potem techniczny odbiór i formalizacja. Bez ponawiania E3/DG-01, R3/S3 i AZ1-40.
+
+
+### 18.12.2026 — AZ1-41: aktywacja
+
+Raport `audits/complex_analysis_i/2026-12-18-AZ1-41-activation.md`. Baza `9548858addfbf07cefcdc43c62e06a954b3d9af4`; szkic `7baa9fbcff383f73787ff51b15bc1678aeba555a` → aktywny `f4b2203940cf7486402a69efa0132bf6f2820e1e`, identyczny poza komentarzem statusowym. 45/50 aktywnych; AZ1-47–50 pozycje PDF 42–45 bez zmiany ID. Master, katalog, manifest i cztery rejestry uzgodnione. Regresja zakresowa 3/3 PASS i check generatora manifestu PASS na izolowanym zestawie rzeczywistych źródeł, 8/8 właścicieli zgodnych. Produkcyjne CI/PDF, resolver i formalizacja otwarte; bez dodatkowej kompilacji. Zachowano otwarte oględziny AZ1-40.
+
+**AZ1-41 — Następnie:** odbiór automatycznego zakresowego CI/PDF i resolvera, formalizacja czterech rejestrów oraz wycofanie nieaktywnej kopii szkicu po odbiorze. Bez ponawiania matematyki.

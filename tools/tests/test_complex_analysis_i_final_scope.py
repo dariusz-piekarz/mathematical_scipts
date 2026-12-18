@@ -23,6 +23,11 @@ NEW = [
     "az1:ch:nevanlinna-theory"
   ],
   [
+    "chapters/pl/complex_analysis_i/41-przestrzen-funkcji-holomorficznych.tex",
+    "AZ1-41",
+    "az1:ch:holomorphic-function-space"
+  ],
+  [
     "chapters/pl/complex_analysis_i/47-funkcje-gamma-i-beta.tex",
     "AZ1-47",
     "az1:ch:complex-gamma-beta"
@@ -49,9 +54,11 @@ EXTERNAL = [
   "chapters/pl/abstract_algebra/10-podzielnosc-dziedziny-euklidesowe-i-idealy-glowne.tex",
   "chapters/pl/harmonic_analysis/06-wielowymiarowe-szeregi-fouriera-i-dystrybucje-okresowe.tex",
   "chapters/pl/mathematical_analysis_i/32-calki-niewlasciwe.tex",
-  "chapters/pl/mathematical_analysis_ii/11-szeregi-potegowe.tex"
+  "chapters/pl/mathematical_analysis_ii/11-szeregi-potegowe.tex",
+  "chapters/pl/general_topology/18-przestrzenie-odwzorowan-i-topologia-zwarto-otwarta.tex",
+  "chapters/pl/functional_analysis/05-przestrzenie-lokalnie-wypukle-i-seminormy.tex"
 ]
-COUNTS = [[13,15,12],[19,17,20],[12,17,4],[16,26,20],[14,17,11],[15,25,3]]
+COUNTS = [[13,15,12],[19,17,20],[14,27,5],[12,17,4],[16,26,20],[14,17,11],[15,25,3]]
 
 def parse(path):
     return parse_document((ROOT / path).read_text(encoding="utf-8"), path)
@@ -63,9 +70,9 @@ class FinalScopeAcceptance(unittest.TestCase):
         self.paths = self.book["chapters"]
 
     def test_scope_and_manifest(self):
-        self.assertEqual(len(self.paths), 44)
+        self.assertEqual(len(self.paths), 45)
         self.assertEqual(self.paths[38:], [p for p, _, _ in NEW])
-        self.assertEqual({int(Path(p).name[:2]) for p in self.paths}, set(range(1, 41)) | set(range(47, 51)))
+        self.assertEqual({int(Path(p).name[:2]) for p in self.paths}, set(range(1, 42)) | set(range(47, 51)))
         source = (ROOT / self.book["entrypoint"]).read_text(encoding="utf-8")
         self.assertEqual(re.findall(r"\\input\{\.\./\.\./(chapters/pl/complex_analysis_i/[^}]+)\}", source), self.paths)
         manifest = json.loads((ROOT / "catalog/complex_analysis_i_manifest.json").read_text(encoding="utf-8"))
@@ -77,7 +84,7 @@ class FinalScopeAcceptance(unittest.TestCase):
         for path, doc_id, _ in NEW:
             self.assertEqual(parse(path).id, doc_id)
             retained_draft = ROOT / path.replace("chapters/", "drafts/", 1)
-            if doc_id == "AZ1-40" and retained_draft.exists():
+            if doc_id in ("AZ1-40", "AZ1-41") and retained_draft.exists():
                 self.assertEqual(retained_draft.read_bytes().split(b"\n", 1)[1],
                                  (ROOT / path).read_bytes().split(b"\n", 1)[1])
             else:
@@ -92,7 +99,7 @@ class FinalScopeAcceptance(unittest.TestCase):
                 self.assertEqual([entry["path"] for entry in book["chapters"]], self.paths)
                 if name == "global_library_inventory":
                     self.assertEqual(book["chapter_count"], len(self.paths))
-                    self.assertEqual([entry["display_order"] for entry in book["chapters"]], list(range(1, 45)))
+                    self.assertEqual([entry["display_order"] for entry in book["chapters"]], list(range(1, 46)))
 
     def test_exact_resolver(self):
         docs = [parse(p) for p in self.paths + EXTERNAL]
