@@ -535,7 +535,7 @@ const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
 "AG-03":{"ag_01_stozek_styczny.html":"pr:ag3-tangent-cones","ag_02_normalizacja.html":"pr:node-normalization"},
 "AG-05":{"ag_01_rozdmuchanie.html":"tw:ga5-plane-charts","ag_02_wezel.html":"prz:ga5-node","ag_03_ostrze.html":"prz:ga5-cusp","ag_03_powierzchnia_osobliwa.html":"prz:ga5-cone"},
   "AA-02": {
-    "aa_02_cosets.html": "aa:prz:warstwy-s3"
+    "aa_02_cosets.html": "aa:prz:z12-subgroups"
   },
   "AA-03": {
     "aa_03_dihedral.html": "aa:prz:burnside-kwadrat"
