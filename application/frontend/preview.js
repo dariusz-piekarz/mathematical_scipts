@@ -381,7 +381,7 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'AT-07':'at_07_hopf.html',
   'AT-06':'at_06_degree.html',
   'AT-05':'at_05_homology.html',
-  'AT-04':Object.freeze(['at_04_homotopy.html','at_04_covering.html']),
+  'AT-04':Object.freeze(['at_04_homotopy.html','at_04_covering.html','at_torus_retraction.html']),
   'LA-25':'alg_22_grassmann.html',
   'LA-20':'alg_17_jordan.html',
   'LA-15':Object.freeze(['alg_15_qr.html','alg_15_svd.html']),
@@ -465,6 +465,7 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   "az1_50_polylog.html":"Polilogarytm",
   "az1_50_gauss.html":"Funkcja hipergeometryczna Gaussa",
   "az1_50_kummer.html":"Funkcja hipergeometryczna Kummera",
+  'at_torus_retraction.html':'Retrakcja pełnego torusa na okrąg centralny',
   'at_10_nerve.html':'Nerw pokrycia',
   'af_12_norms.html':'Kule jednostkowe ℓᵖ',
   'af_13_projection.html':'Rzut metryczny na kulę euklidesową',
@@ -556,6 +557,7 @@ function atlasPlotModuleId(moduleId){
   return typeof moduleId==='string'?moduleId.replace(/^TOP-/, 'AT-'):'';
 }
 const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
+  "AT-04": {"at_torus_retraction.html": "def:retrakt-deformacyjny"},
   "AG-01":{"ag_01_przeciecia.html":"st:V-ideal"},
   "AZ1-47": {"az1_47_gamma.html":"az1:thm:gamma-meromorphic-extension","az1_47_beta.html":"az1:thm:complex-beta-gamma","az1_47_reciprocal_gamma.html":"az1:thm:gamma-reciprocal-product","az1_47_digamma.html":"az1:thm:gamma-reciprocal-product","az1_47_polygamma.html":"az1:thm:gamma-reciprocal-product"},
   "AZ1-48": {"az1_48_zeta.html":"az1:thm:zeta-meromorphic-continuation","az1_48_hurwitz.html":"az1:thm:zeta-meromorphic-continuation","az1_48_eta.html":"az1:thm:zeta-meromorphic-continuation","az1_48_xi.html":"az1:thm:zeta-completed-continuation"},
@@ -686,7 +688,7 @@ function addAtlasPlotHost(parent,id,moduleId,origin){
   const is2D=['at_22_compact_support.html','at_22_borel_moore.html','at_21_annulus_field.html','at_19_fixed_index.html','at_11_intersection.html','at_08_cup.html','at_05_homology.html','at_04_covering.html','at_04_homotopy.html','alg_17_jordan.html','alg_15_qr.html','alg_15_svd.html','alg_14_eigenvectors.html','am2_26_lagrange.html','am2_40_divcurl.html','am2_29_oscillations.html','am2_29_cantor.html','am2_30_jacobian.html','am2_39_circulation.html','am2_40_green.html'].includes(id);
   const plotKind=origin==='atlas'||id.startsWith('rp2_')?'wykres':is2D?'wykres 2D':'wykres 3D';
   const caption=ATLAS_CHAPTER_PLOT_TITLES[id]||title;
-  const standalone=["at_10_nerve.html","aa_02_cosets.html","aa_03_dihedral.html","aa_25_cube.html","aa_25_diagonals.html","aa_26_quaternions.html","aa_26_cover.html","aa_26_binary.html","aa_06_semidirect.html","aa_07_cayley.html","aa_07_decomposition.html","af_12_norms.html","af_13_projection.html","af_26_convexity.html","af_26_smoothness.html","af_06_hahn_banach.html","af_07_polar.html","af_07_separation.html","af_09_krein_milman.html","ag_02_domkniecie.html","ag_03_bezout.html","ag_01_stozek_styczny.html","ag_02_normalizacja.html","ag_01_rozdmuchanie.html","ag_02_wezel.html","ag_03_ostrze.html","ag_03_powierzchnia_osobliwa.html","ag_01_przeciecia.html"].includes(id);
+  const standalone=["at_torus_retraction.html","at_10_nerve.html","aa_02_cosets.html","aa_03_dihedral.html","aa_25_cube.html","aa_25_diagonals.html","aa_26_quaternions.html","aa_26_cover.html","aa_26_binary.html","aa_06_semidirect.html","aa_07_cayley.html","aa_07_decomposition.html","af_12_norms.html","af_13_projection.html","af_26_convexity.html","af_26_smoothness.html","af_06_hahn_banach.html","af_07_polar.html","af_07_separation.html","af_09_krein_milman.html","ag_02_domkniecie.html","ag_03_bezout.html","ag_01_stozek_styczny.html","ag_02_normalizacja.html","ag_01_rozdmuchanie.html","ag_02_wezel.html","ag_03_ostrze.html","ag_03_powierzchnia_osobliwa.html","ag_01_przeciecia.html"].includes(id);
   const openLabel='Otwórz '+plotKind+(standalone?'':' (Plotly)')+(caption?' — '+caption:'');
   const host=document.createElement('div'),button=document.createElement('button');
   host.className='atlas-plot-host';host.dataset.plotId=id;host.dataset.plotOrigin=origin;button.className='ghost-btn';
