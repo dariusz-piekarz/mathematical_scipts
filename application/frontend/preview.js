@@ -317,6 +317,8 @@ const ATLAS_AM2_PLOTS=Object.freeze({
 "AG-02":["ag_02_domkniecie.html","ag_03_bezout.html"],
 "AG-03":["ag_01_stozek_styczny.html","ag_02_normalizacja.html"],
 "AG-05":["ag_01_rozdmuchanie.html","ag_02_wezel.html","ag_03_ostrze.html","ag_03_powierzchnia_osobliwa.html"],
+  'TG-23':['d4_e8.html'],
+  'LIE-05':['lie_sl2_weights.html'],
   'HA-06':['dt_dirac_comb.html'],
   'DT-05':['dt_heaviside.html'],
   'DT-10':['dt_modulation.html'],
@@ -470,6 +472,8 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   "az1_50_gauss.html":"Funkcja hipergeometryczna Gaussa",
   "az1_50_kummer.html":"Funkcja hipergeometryczna Kummera",
   'at_torus_retraction.html':'Retrakcja pełnego torusa na okrąg centralny',
+  'd4_e8.html':'Krata E₈ i forma przecięcia',
+  'lie_sl2_weights.html':'Wagi reprezentacji sl₂',
   'dt_dirac_comb.html':'Grzebień Diraca i jego transformata',
   'dt_heaviside.html':'Pochodna funkcji Heaviside’a',
   'dt_modulation.html':'Modulacja i przesunięcie widma',
@@ -614,6 +618,8 @@ const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
   "AF-13": {
     "af_13_projection.html": "thm:projection-convex13"
   },
+  "TG-23": {"d4_e8.html": "thm:tg-E8-unimodular"},
+  "LIE-05": {"lie_sl2_weights.html": "aa:tw:sl2-simple-modules"},
   "HA-06": {"dt_dirac_comb.html": "cor:dt-dirac-comb-fourier"},
   "DT-05": {"dt_heaviside.html": "ex:heaviside20"},
   "DT-10": {"dt_modulation.html": "prop:dt-tempered-fourier-shift-modulation"},
@@ -702,7 +708,7 @@ function addAtlasPlotHost(parent,id,moduleId,origin){
   const is2D=['at_22_compact_support.html','at_22_borel_moore.html','at_21_annulus_field.html','at_19_fixed_index.html','at_11_intersection.html','at_08_cup.html','at_05_homology.html','at_04_covering.html','at_04_homotopy.html','alg_17_jordan.html','alg_15_qr.html','alg_15_svd.html','alg_14_eigenvectors.html','am2_26_lagrange.html','am2_40_divcurl.html','am2_29_oscillations.html','am2_29_cantor.html','am2_30_jacobian.html','am2_39_circulation.html','am2_40_green.html'].includes(id);
   const plotKind=origin==='atlas'||id.startsWith('rp2_')?'wykres':is2D?'wykres 2D':'wykres 3D';
   const caption=ATLAS_CHAPTER_PLOT_TITLES[id]||title;
-  const standalone=["dt_dirac_comb.html","dt_heaviside.html","dt_modulation.html","dt_wavefront.html","at_10_hawaiian_earring.html","at_10_solenoid.html","at_torus_retraction.html","at_10_nerve.html","aa_02_cosets.html","aa_03_dihedral.html","aa_25_cube.html","aa_25_diagonals.html","aa_26_quaternions.html","aa_26_cover.html","aa_26_binary.html","aa_06_semidirect.html","aa_07_cayley.html","aa_07_decomposition.html","af_12_norms.html","af_13_projection.html","af_26_convexity.html","af_26_smoothness.html","af_06_hahn_banach.html","af_07_polar.html","af_07_separation.html","af_09_krein_milman.html","ag_02_domkniecie.html","ag_03_bezout.html","ag_01_stozek_styczny.html","ag_02_normalizacja.html","ag_01_rozdmuchanie.html","ag_02_wezel.html","ag_03_ostrze.html","ag_03_powierzchnia_osobliwa.html","ag_01_przeciecia.html"].includes(id);
+  const standalone=["d4_e8.html","lie_sl2_weights.html","dt_dirac_comb.html","dt_heaviside.html","dt_modulation.html","dt_wavefront.html","at_10_hawaiian_earring.html","at_10_solenoid.html","at_torus_retraction.html","at_10_nerve.html","aa_02_cosets.html","aa_03_dihedral.html","aa_25_cube.html","aa_25_diagonals.html","aa_26_quaternions.html","aa_26_cover.html","aa_26_binary.html","aa_06_semidirect.html","aa_07_cayley.html","aa_07_decomposition.html","af_12_norms.html","af_13_projection.html","af_26_convexity.html","af_26_smoothness.html","af_06_hahn_banach.html","af_07_polar.html","af_07_separation.html","af_09_krein_milman.html","ag_02_domkniecie.html","ag_03_bezout.html","ag_01_stozek_styczny.html","ag_02_normalizacja.html","ag_01_rozdmuchanie.html","ag_02_wezel.html","ag_03_ostrze.html","ag_03_powierzchnia_osobliwa.html","ag_01_przeciecia.html"].includes(id);
   const openLabel='Otwórz '+plotKind+(standalone?'':' (Plotly)')+(caption?' — '+caption:'');
   const host=document.createElement('div'),button=document.createElement('button');
   host.className='atlas-plot-host';host.dataset.plotId=id;host.dataset.plotOrigin=origin;button.className='ghost-btn';
