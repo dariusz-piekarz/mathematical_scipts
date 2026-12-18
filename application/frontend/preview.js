@@ -527,8 +527,75 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
 function atlasPlotModuleId(moduleId){
   return typeof moduleId==='string'?moduleId.replace(/^TOP-/, 'AT-'):'';
 }
+const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
+  "AA-02": {
+    "aa_02_cosets.html": "aa:prz:warstwy-s3"
+  },
+  "AA-03": {
+    "aa_03_dihedral.html": "aa:prz:burnside-kwadrat"
+  },
+  "AA-06": {
+    "aa_06_semidirect.html": "aa:def:semidirect"
+  },
+  "AA-07": {
+    "aa_07_cayley.html": "aa:def:free-word",
+    "aa_07_decomposition.html": "tw:cztery-kawalki"
+  },
+  "AA-25": {
+    "aa_25_cube.html": "aa:prz:pgl2-tetra-cube",
+    "aa_25_diagonals.html": "aa:prz:pgl2-tetra-cube"
+  },
+  "AA-26": {
+    "aa_26_quaternions.html": "aa:st:binary-quaternions",
+    "aa_26_cover.html": "aa:tw:binary-unitary",
+    "aa_26_binary.html": "aa:def:binary-exceptional"
+  },
+  "AF-06": {
+    "af_06_hahn_banach.html": "thm:hb-normed"
+  },
+  "AF-07": {
+    "af_07_polar.html": "ex:polar-balls",
+    "af_07_separation.html": "thm:strong-separation"
+  },
+  "AF-09": {
+    "af_09_krein_milman.html": "thm:krein-milman"
+  },
+  "AF-12": {
+    "af_12_norms.html": "def:sequence-spaces12"
+  },
+  "AF-13": {
+    "af_13_projection.html": "thm:projection-convex13"
+  },
+  "AF-26": {
+    "af_26_convexity.html": "ex:modulus-hilbert26"
+  }
+});
 function appendAtlasChapterPlots(container,source,moduleId){
   const owner=atlasPlotModuleId(moduleId);
+  if(Object.hasOwn(ATLAS_LOCAL_PLOT_ANCHORS,owner)){
+    const lines=source.replace(/\r\n/g,'\n').split('\n');
+    const blocks=[...container.querySelectorAll('.preview-block[data-source-line]')];
+    const present=new Set([...container.querySelectorAll('.atlas-plot-host')].map(el=>el.dataset.plotId));
+    const tails=new Map();
+    for(const [id,label] of Object.entries(ATLAS_LOCAL_PLOT_ANCHORS[owner])){
+      if(present.has(id))continue;
+      const token='\\label{'+label+'}';
+      const hits=lines.map((line,i)=>line.split('%')[0].includes(token)?i+1:0).filter(Boolean);
+      if(hits.length!==1)continue;
+      const line=hits[0];
+      let start=line;
+      while(start>0&&!/\\begin\{(?:definicja|twierdzenie|stwierdzenie|lemat|przyklad|wniosek|uwaga)\}/.test(lines[start-1]))start--;
+      if(!start)continue;
+      const candidates=blocks.filter(el=>Number(el.dataset.sourceLine)===start);
+      if(candidates.length!==1)continue;
+      const anchor=candidates[0], host=document.createElement('div');
+      addAtlasPlotHost(host,id,moduleId,'atlas');
+      if(!host.firstChild)continue;
+      (tails.get(anchor)||anchor).after(host);
+      tails.set(anchor,host);
+    }
+    return; // Never append unmatched local illustrations at chapter end.
+  }
   if(!Object.hasOwn(ATLAS_CHAPTER_PLOT_ANCHORS,owner))return;
   const heading=source.replace(/^\s*%[^\r\n]*(?:\r?\n|$)/gm,'').match(/^\s*(?:\\setcounter\{section\}\{\d+\}\s*)?\\(?:chapter|section)\{[^\r\n]*\}\s*\\label\{([^{}\r\n]+)\}/);
   if(!heading||heading[1]!==ATLAS_CHAPTER_PLOT_ANCHORS[owner])return;
