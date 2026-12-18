@@ -3207,3 +3207,10 @@ Raport `audits/complex_analysis_i/2026-12-18-AZ1-40-activation.md`. Szkic `dd1e3
 Raport `audits/complex_analysis_i/2026-12-18-AZ1-40-pdf-layout-repair.md`. Zakresowe CI 50247475207 PASS, manifest/migracje PASS, produkcyjny resolver 0 nierozwiązanych/0 niejednoznacznych/0 kolizji wewnątrz skryptu; workflow globalny FAIL przez niezwiązane archiwalne DG/TD. PDF 595 stron, jeden overfull hbox 114,78 pt w §2; dlatego PDF jeszcze otwarty. Aktywny blob `f9cfb45a748e312fc99c3c55d35b78397a701f82` → `7f0ebcda62968505b099e7c7400d096fb353bb57`; tylko rozdzielenie czterech wzorów dla łamania wiersza, jednorazowa kontrola równoważności, bez zmiany matematyki. Regresja 3/3 i manifest PASS na zestawie lokalnym. 44/50 aktywnych.
 
 **AZ1-40 — Następnie:** odebrać automatyczny CI/PDF po korekcie, obejrzeć nowy PDF i sformalizować cztery rejestry, następnie AZ1-41. Bez ponawiania matematyki.
+
+
+### 18.12.2026 — AZ1-41: przygotowanie materiału
+
+Raport `audits/complex_analysis_i/2026-12-18-AZ1-41-preparation.md`. Baza `6f084af491235220e46bd8b7eced77ab6d48eab2`; właściciel AZ I wyłącznie do `drafts/pl/complex_analysis_i/41-przestrzen-funkcji-holomorficznych.tex`, lokalnego planu i raportów. Szkic `dafb54ab0486359e53f398d73446e81423c44365`: 3 sekcje, 10 jednostek formalnych, 9 dowodów; seminormy i przestrzeń Frécheta, ciągłość mnożenia, różniczkowania, ewaluacji, składania i całkowania po drodze, ograniczoność i względna zwartość oraz brak zgodnej normy. 8/8 właścicieli rozliczonych (GT-18 i FA-05 bez formalnych statusów M/E, ich przywołane kontrakty sprawdzono w źródłach), 27/27 archiwalnych plików TeX w bieżącym zakresie kwerendy, 23/23 atlasref, 5/5 lokalnych odsyłaczy, skaner 0 kandydatów i self-test PASS. Bez aktywacji i awansów statusów, aktywnych nadal 44/50. AZ1-40: CI 50249928875 PASS (595 stron), manifest PASS, resolver bez usterek odsyłaczy (globalny FAIL archiwalnej DG/TD); wizualny odbiór PDF i formalizacja otwarte, zgodnie z poleceniem przejścia do AZ1-41 bez ponawiania kompilacji.
+
+**AZ1-41 — Następnie:** audyt naprawczy całego szkicu (10 jednostek, 9 dowodów, trzy sekcje), potem wspólny E3/DG-01 i S3/R3. Bez ponawiania matematyki AZ1-40.
