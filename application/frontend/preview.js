@@ -450,6 +450,7 @@ const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
   'P1-14':'ch:martyngaly'
 });
 const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
+ "kat_lokalizacja.html":"Lokalizacja kategorii",
   "kat_kan.html":"Lewe rozszerzenie Kana",
   "kat_15_monada.html":"Monada list",
   'ag_01_przeciecia.html':'Przecięcie sfery i płaszczyzny nad R',
@@ -586,6 +587,7 @@ function atlasPlotModuleId(moduleId){
   return typeof moduleId==='string'?moduleId.replace(/^TOP-/, 'AT-'):'';
 }
 const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
+ "KAT-25":{"kat_lokalizacja.html":"cat:def:categorical-localization"},
   "KAT-26": {"kat_kan.html":"cat:thm:pointwise-lan"},
   "KAT-15": {"kat_15_monada.html":"przyklad:list-monad"},
   "AT-04": {"at_04_homotopy.html": "def:homotopia-topologiczna", "at_04_covering.html": "prz:exp-nakrycie", "at_torus_retraction.html": "def:retrakt-deformacyjny", "at_annulus_retraction.html": "prz:retrakcja-pierscien", "at_circle_cover_helix.html": "fig:nakrycie-okragu"},
@@ -735,7 +737,7 @@ function addAtlasPlotHost(parent,id,moduleId,origin){
   const is2D=['at_22_compact_support.html','at_22_borel_moore.html','at_21_annulus_field.html','at_19_fixed_index.html','at_11_intersection.html','at_08_cup.html','at_05_homology.html','at_04_covering.html','at_04_homotopy.html','alg_17_jordan.html','alg_15_qr.html','alg_15_svd.html','alg_14_eigenvectors.html','am2_26_lagrange.html','am2_40_divcurl.html','am2_29_oscillations.html','am2_29_cantor.html','am2_30_jacobian.html','am2_39_circulation.html','am2_40_green.html'].includes(id);
   const plotKind=origin==='atlas'||id.startsWith('rp2_')?'wykres':is2D?'wykres 2D':'wykres 3D';
   const caption=ATLAS_CHAPTER_PLOT_TITLES[id]||title;
-  const standalone=["kat_kan.html","kat_15_monada.html","ha_radial_disk.html","dt_paley_wiener.html","dt_convolution.html","dt_regularization.html","dt_surface_jump.html","ag_surface_degeneration.html","d4_e8.html","lie_sl2_weights.html","dt_dirac_comb.html","dt_heaviside.html","dt_modulation.html","dt_wavefront.html","at_10_hawaiian_earring.html","at_10_solenoid.html","at_torus_retraction.html","at_10_nerve.html","aa_02_cosets.html","aa_03_dihedral.html","aa_25_cube.html","aa_25_diagonals.html","aa_26_quaternions.html","aa_26_cover.html","aa_26_binary.html","aa_06_semidirect.html","aa_07_cayley.html","aa_07_decomposition.html","af_12_norms.html","af_13_projection.html","af_26_convexity.html","af_26_smoothness.html","af_06_hahn_banach.html","af_07_polar.html","af_07_separation.html","af_09_krein_milman.html","ag_02_domkniecie.html","ag_03_bezout.html","ag_01_stozek_styczny.html","ag_02_normalizacja.html","ag_01_rozdmuchanie.html","ag_02_wezel.html","ag_03_ostrze.html","ag_03_powierzchnia_osobliwa.html","ag_01_przeciecia.html"].includes(id);
+  const standalone=["kat_lokalizacja.html","kat_kan.html","kat_15_monada.html","ha_radial_disk.html","dt_paley_wiener.html","dt_convolution.html","dt_regularization.html","dt_surface_jump.html","ag_surface_degeneration.html","d4_e8.html","lie_sl2_weights.html","dt_dirac_comb.html","dt_heaviside.html","dt_modulation.html","dt_wavefront.html","at_10_hawaiian_earring.html","at_10_solenoid.html","at_torus_retraction.html","at_10_nerve.html","aa_02_cosets.html","aa_03_dihedral.html","aa_25_cube.html","aa_25_diagonals.html","aa_26_quaternions.html","aa_26_cover.html","aa_26_binary.html","aa_06_semidirect.html","aa_07_cayley.html","aa_07_decomposition.html","af_12_norms.html","af_13_projection.html","af_26_convexity.html","af_26_smoothness.html","af_06_hahn_banach.html","af_07_polar.html","af_07_separation.html","af_09_krein_milman.html","ag_02_domkniecie.html","ag_03_bezout.html","ag_01_stozek_styczny.html","ag_02_normalizacja.html","ag_01_rozdmuchanie.html","ag_02_wezel.html","ag_03_ostrze.html","ag_03_powierzchnia_osobliwa.html","ag_01_przeciecia.html"].includes(id);
   const openLabel='Otwórz '+plotKind+(standalone?'':' (Plotly)')+(caption?' — '+caption:'');
   const host=document.createElement('div'),button=document.createElement('button');
   host.className='atlas-plot-host';host.dataset.plotId=id;host.dataset.plotOrigin=origin;button.className='ghost-btn';
