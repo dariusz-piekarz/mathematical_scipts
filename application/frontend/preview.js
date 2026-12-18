@@ -313,6 +313,8 @@ function buildProsePreview(container, source, moduleId) {
 // Only explicitly registered repository figures can be opened.
 // TeX listings are inspected for a literal identifier, never evaluated.
 const ATLAS_AM2_PLOTS=Object.freeze({
+  'AA-02':'aa_02_cosets.html',
+  'AA-03':'aa_03_dihedral.html',
   'AZ1-47':['az1_47_domain.html'],
   'AZ1-48':['az1_48_domain.html'],
   'AZ1-49':['az1_49_domain.html'],
@@ -391,6 +393,8 @@ const ATLAS_AM2_PLOTS=Object.freeze({
 // These existing Atlas illustrations supplement the reader, rather than a
 // listing in the manuscript. Require both the chapter ID and its source label.
 const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
+  'AA-02':'aa:ch:lagrange-ilorazy',
+  'AA-03':'aa:ch:dzialania',
   'AZ1-47':'az1:ch:complex-gamma-beta',
   'AZ1-48':'az1:ch:riemann-zeta',
   'AZ1-49':'az1:ch:elliptic-functions',
@@ -414,6 +418,8 @@ const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
   'P1-14':'ch:martyngaly'
 });
 const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
+  'aa_02_cosets.html':'Warstwy w grupie Z₁₂',
+  'aa_03_dihedral.html':'Działanie grupy dihedralnej',
   'az1_47_domain.html':'Gamma, beta i poligamma',
   'az1_48_domain.html':'Dzeta i funkcje pokrewne',
   'az1_49_domain.html':'Theta i funkcje eliptyczne',
@@ -539,7 +545,8 @@ function addAtlasPlotHost(parent,id,moduleId,origin){
   const is2D=['at_22_compact_support.html','at_22_borel_moore.html','at_21_annulus_field.html','at_19_fixed_index.html','at_11_intersection.html','at_08_cup.html','at_05_homology.html','at_04_covering.html','at_04_homotopy.html','alg_17_jordan.html','alg_15_qr.html','alg_15_svd.html','alg_14_eigenvectors.html','am2_26_lagrange.html','am2_40_divcurl.html','am2_29_oscillations.html','am2_29_cantor.html','am2_30_jacobian.html','am2_39_circulation.html','am2_40_green.html'].includes(id);
   const plotKind=origin==='atlas'||id.startsWith('rp2_')?'wykres':is2D?'wykres 2D':'wykres 3D';
   const caption=ATLAS_CHAPTER_PLOT_TITLES[id]||title;
-  const openLabel='Otwórz '+plotKind+' (Plotly)'+(caption?' — '+caption:'');
+  const standalone=['aa_02_cosets.html','aa_03_dihedral.html'].includes(id);
+  const openLabel='Otwórz '+plotKind+(standalone?'':' (Plotly)')+(caption?' — '+caption:'');
   const host=document.createElement('div'),button=document.createElement('button');
   host.className='atlas-plot-host';host.dataset.plotId=id;host.dataset.plotOrigin=origin;button.className='ghost-btn';
   button.type='button';button.textContent=openLabel;
@@ -555,7 +562,7 @@ function addAtlasPlotHost(parent,id,moduleId,origin){
     frame.setAttribute('sandbox','allow-scripts');
     frame.referrerPolicy='no-referrer';
     frame.className='atlas-plot-frame';
-    frame.src='/assets/plots/viewer.html?id='+encodeURIComponent(id);
+    frame.src=standalone?'/assets/plots/'+encodeURIComponent(id):'/assets/plots/viewer.html?id='+encodeURIComponent(id);
     host.append(frame);button.textContent='Zamknij '+plotKind+(caption?' — '+caption:'');
     button.setAttribute('aria-expanded','true');
   });
