@@ -313,6 +313,12 @@ function buildProsePreview(container, source, moduleId) {
 // Only explicitly registered repository figures can be opened.
 // TeX listings are inspected for a literal identifier, never evaluated.
 const ATLAS_AM2_PLOTS=Object.freeze({
+  'AF-12':["af_12_norms.html"],
+  'AF-13':["af_13_projection.html"],
+  'AF-26':["af_26_convexity.html","af_26_smoothness.html"],
+  'AF-06':["af_06_hahn_banach.html"],
+  'AF-07':["af_07_polar.html","af_07_separation.html"],
+  'AF-09':["af_09_krein_milman.html"],
   'AA-25':["aa_25_cube.html","aa_25_diagonals.html"],
   'AA-26':["aa_26_quaternions.html","aa_26_cover.html","aa_26_binary.html"],
   'AA-06':["aa_06_semidirect.html"],
@@ -397,6 +403,12 @@ const ATLAS_AM2_PLOTS=Object.freeze({
 // These existing Atlas illustrations supplement the reader, rather than a
 // listing in the manuscript. Require both the chapter ID and its source label.
 const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
+  'AF-12':'sec:klasyczne-banach12',
+  'AF-13':'sec:hilbert13',
+  'AF-26':'sec:geometria26',
+  'AF-06':'sec:hahn-banach',
+  'AF-07':'sec:separacja-bipolarne',
+  'AF-09':'sec:alaoglu-mackey',
   'AA-25':'aa:ch:finite-pgl2',
   'AA-26':'aa:ch:binary-polyhedral',
   'AA-06':'aa:ch:konstrukcje-grup',
@@ -426,6 +438,14 @@ const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
   'P1-14':'ch:martyngaly'
 });
 const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
+  'af_12_norms.html':'Hahn–Banach: rozszerzenia funkcjonału',
+  'af_13_projection.html':'Kula i zbiór polarny',
+  'af_26_convexity.html':'Oddzielanie zbiorów wypukłych',
+  'af_26_smoothness.html':'Punkty ekstremalne i otoczka wypukła',
+  'af_06_hahn_banach.html':'Kule jednostkowe ℓᵖ',
+  'af_07_polar.html':'Rzut metryczny',
+  'af_07_separation.html':'Moduł wypukłości',
+  'af_09_krein_milman.html':'Moduł gładkości',
   'aa_25_cube.html':'Iloczyn półprosty',
   'aa_25_diagonals.html':'Graf Cayleya grupy wolnej',
   'aa_26_quaternions.html':'Rozkład paradoksalny grupy wolnej',
@@ -510,7 +530,7 @@ function atlasPlotModuleId(moduleId){
 function appendAtlasChapterPlots(container,source,moduleId){
   const owner=atlasPlotModuleId(moduleId);
   if(!Object.hasOwn(ATLAS_CHAPTER_PLOT_ANCHORS,owner))return;
-  const heading=source.replace(/^\s*%[^\r\n]*(?:\r?\n|$)/gm,'').match(/^\s*\\chapter\{[^\r\n]*\}\s*\\label\{([^{}\r\n]+)\}/);
+  const heading=source.replace(/^\s*%[^\r\n]*(?:\r?\n|$)/gm,'').match(/^\s*(?:\\setcounter\{section\}\{\d+\}\s*)?\\(?:chapter|section)\{[^\r\n]*\}\s*\\label\{([^{}\r\n]+)\}/);
   if(!heading||heading[1]!==ATLAS_CHAPTER_PLOT_ANCHORS[owner])return;
   const registered=ATLAS_AM2_PLOTS[owner];
   const ids=Array.isArray(registered)?registered:[registered];
@@ -561,7 +581,7 @@ function addAtlasPlotHost(parent,id,moduleId,origin){
   const is2D=['at_22_compact_support.html','at_22_borel_moore.html','at_21_annulus_field.html','at_19_fixed_index.html','at_11_intersection.html','at_08_cup.html','at_05_homology.html','at_04_covering.html','at_04_homotopy.html','alg_17_jordan.html','alg_15_qr.html','alg_15_svd.html','alg_14_eigenvectors.html','am2_26_lagrange.html','am2_40_divcurl.html','am2_29_oscillations.html','am2_29_cantor.html','am2_30_jacobian.html','am2_39_circulation.html','am2_40_green.html'].includes(id);
   const plotKind=origin==='atlas'||id.startsWith('rp2_')?'wykres':is2D?'wykres 2D':'wykres 3D';
   const caption=ATLAS_CHAPTER_PLOT_TITLES[id]||title;
-  const standalone=["aa_02_cosets.html","aa_03_dihedral.html","aa_25_cube.html","aa_25_diagonals.html","aa_26_quaternions.html","aa_26_cover.html","aa_26_binary.html","aa_06_semidirect.html","aa_07_cayley.html","aa_07_decomposition.html"].includes(id);
+  const standalone=["aa_02_cosets.html","aa_03_dihedral.html","aa_25_cube.html","aa_25_diagonals.html","aa_26_quaternions.html","aa_26_cover.html","aa_26_binary.html","aa_06_semidirect.html","aa_07_cayley.html","aa_07_decomposition.html","af_12_norms.html","af_13_projection.html","af_26_convexity.html","af_26_smoothness.html","af_06_hahn_banach.html","af_07_polar.html","af_07_separation.html","af_09_krein_milman.html"].includes(id);
   const openLabel='Otwórz '+plotKind+(standalone?'':' (Plotly)')+(caption?' — '+caption:'');
   const host=document.createElement('div'),button=document.createElement('button');
   host.className='atlas-plot-host';host.dataset.plotId=id;host.dataset.plotOrigin=origin;button.className='ghost-btn';
