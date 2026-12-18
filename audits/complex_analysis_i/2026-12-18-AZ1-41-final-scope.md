@@ -26,4 +26,4 @@ Kandydat techniczny: `e957a1944853c28fe2f2af465396af1da13d8168`. Rodzic zapisu r
 - Wycofanie nieaktywnego szkicu `7baa9fbcff383f73787ff51b15bc1678aeba555a` po formalnym odbiorze; zachowany w historii. Regresja 3/3 PASS na izolowanym zestawie z usuniętą kopią. Aktywny blob i wejścia kompilacji niezmienione; bez ponownego CI/PDF.
 - AZ1-40: osobna otwarta formalizacja i wcześniejsze oględziny (nie były objęte tym odbiorem). Aktywny zakres nadal 45/50.
 
-**AZ1-42 — Następnie:** rozpoznanie materiałowe przestrzeni Hardy'ego (H^p na dysku, granice radialne i nietangencjalne, Fatou, Hardy–Littlewood, F. i M. Riesz, Privalov), rozliczenie właścicieli ME, HA, AZ1-20 i AZ1-41, źródeł i archiwów. Bez ponawiania AZ1-41.
+**AZ1-42 — Następnie:** rozpoznanie materiałowe przestrzeni Hardy'ego (H^p na dysku, granice radialne i niestyczne, Fatou, Hardy–Littlewood, F. i M. Riesz, Privalov), rozliczenie właścicieli ME, HA, AZ1-20 i AZ1-41, źródeł i archiwów. Bez ponawiania AZ1-41.
