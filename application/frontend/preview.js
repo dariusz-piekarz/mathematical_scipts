@@ -656,7 +656,7 @@ function appendAtlasChapterPlots(container,source,moduleId){
       if(hits.length!==1)continue;
       const line=hits[0];
       let start=line;
-      while(start>0&&!/\\begin\{(?:definicja|twierdzenie|stwierdzenie|lemat|przyklad|wniosek|uwaga)\}/.test(lines[start-1]))start--;
+      while(start>0&&!/\\begin\{(?:definicja|twierdzenie|stwierdzenie|lemat|przyklad|wniosek|uwaga|figure)\}/.test(lines[start-1]))start--;
       if(!start)continue;
       const candidates=blocks.filter(el=>Number(el.dataset.sourceLine)===start);
       if(candidates.length!==1)continue;
