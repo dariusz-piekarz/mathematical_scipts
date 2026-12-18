@@ -309,3 +309,6 @@ Wskazówki źródłowe, nie odbiory twierdzeń: [Larson, surgery on tori](https:
 
 ### Etap 33 — TD4-18: przygotowanie części 2 i domknięcie szkicu
 [Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/TD4-18-przygotowanie-02.md): 1001 wierszy, 25 jednostek, 15 dowodów, 3 przykłady, 7 sekcji. Typ Mazura, korek W1, dekompozycja h-kobordyzmu, TOP-przedłużanie, plug W1,2 i rachunek form, nieprzedłużalność mapy Glucka, izotopia kwadratu i sfera trywialna. Głębokie twierdzenia i geometria diagramów przytoczone ze wskazanych źródeł; 26 etykiet, 31/31 lokalnych i 11/11 kwalifikowanych odsyłaczy źródłowo. Bez audytów, aktywacji i CI/PDF; następnie jeden audyt naprawczy.
+
+### Etap 34 — TD4-18: jeden audyt naprawczy
+[Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/TD4-18-audyt-naprawczy.md): 25/25 jednostek, 15/15 dowodów, 3/3 przykłady, 7/7 sekcji. Uzupełniono mapy sklejenia, dualność i formę przecięcia, kołnierze, sferę pasa, hipotezy względne, dekompozycję, ciąg MV i model Glucka. 1089 wierszy, 26/26 etykiet, 33/33 lokalnych i 11/11 kwalifikowanych odsyłaczy źródłowo, wszystkie 23 zależności zgodne. 68750 rachunków kontrolnych formy pluga PASS. Bez nowych jednostek, formalizacji, aktywacji ani CI/PDF. Następnie jeden wspólny E3/DG-01.
