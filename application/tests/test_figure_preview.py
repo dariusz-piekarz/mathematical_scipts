@@ -64,6 +64,13 @@ class FigurePreviewTests(unittest.TestCase):
         for declaration in (r"\definecolor{tgBlue}", r"tgBlueVertex/.style", r"tgEdge/.style", r"\definecolor{ktInk}"):
             self.assertIn(declaration, header)
 
+    def test_ams_symbols_loaded_before_polish_babel(self):
+        for module in ('AA-02', 'AZ1-03', 'AG-01'):
+            with self.subTest(module=module):
+                header = renderer.preamble(module, SOURCE)
+                self.assertLess(header.index(r'\usepackage{amsmath,amssymb,mathtools}'),
+                                header.index(r'\usepackage[polish]{babel}'))
+
     def test_mathscr_package_in_standalone_preamble(self):
         source = r'\begin{tikzpicture}\node {$\mathscr B$};\end{tikzpicture}'
         self.assertIn(r'\usepackage{mathrsfs}', renderer.preamble('AM2-15', source))
