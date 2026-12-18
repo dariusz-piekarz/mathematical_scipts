@@ -559,7 +559,7 @@ function atlasPlotModuleId(moduleId){
   return typeof moduleId==='string'?moduleId.replace(/^TOP-/, 'AT-'):'';
 }
 const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
-  "AT-04": {"at_torus_retraction.html": "def:retrakt-deformacyjny"},
+  "AT-04": {"at_04_homotopy.html": "def:homotopia-topologiczna", "at_04_covering.html": "prz:exp-nakrycie", "at_torus_retraction.html": "def:retrakt-deformacyjny"},
   "AG-01":{"ag_01_przeciecia.html":"st:V-ideal"},
   "AZ1-47": {"az1_47_gamma.html":"az1:thm:gamma-meromorphic-extension","az1_47_beta.html":"az1:thm:complex-beta-gamma","az1_47_reciprocal_gamma.html":"az1:thm:gamma-reciprocal-product","az1_47_digamma.html":"az1:thm:gamma-reciprocal-product","az1_47_polygamma.html":"az1:thm:gamma-reciprocal-product"},
   "AZ1-48": {"az1_48_zeta.html":"az1:thm:zeta-meromorphic-continuation","az1_48_hurwitz.html":"az1:thm:zeta-meromorphic-continuation","az1_48_eta.html":"az1:thm:zeta-meromorphic-continuation","az1_48_xi.html":"az1:thm:zeta-completed-continuation"},
