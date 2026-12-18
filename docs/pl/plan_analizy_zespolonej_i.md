@@ -3179,3 +3179,10 @@ Raport `audits/complex_analysis_i/2026-12-18-AZ1-40-preparation-02.md`. Baza `81
 Raport `audits/complex_analysis_i/2026-12-18-AZ1-40-repair.md`. Baza `62112bc11d97bfc5de6d2f61b0eb25536116d812`, szkic `2b6d4accd969204a5479d7022109670d5f4a879d` → `8c8b80258ccfc2a0d10d3bd3ee8e7f0ad801ccff`. 4/4 sekcji, 14/14 jednostek i 10/10 dowodów, tekst ciągły; szczegółowe rozliczenie R3/S3 w ramach odczytu naprawczego. Doprecyzowano konwencje całek niewłaściwych, kontrakty wzorów Jensena i Picarda, oszacowania pochodnej logarytmicznej, wagi i punktowe rozliczenie rzędów pochodnej, znaczenie defektu zredukowanego oraz wybór promieni poza zbiorem wyjątkowym. 6/6 właścicieli aktualnych, 20/20 lokalnych i 17/17 kwalifikowanych odsyłaczy, 19 etykiet zachowanych, izolowany skaner 0/0. Wyłącznie szkic, raport i lokalny plan; bez CI/PDF, aktywacji i formalnych awansów, 43/50 rozdziałów aktywnych.
 
 **AZ1-40 — Następnie:** jeden wspólny E3/DG-01 wszystkich 14 jednostek, 10 dowodów i tekstu ciągłego, z osobnym rozliczeniem E3 i DG-01. Potem S3/R3. Bez ponawiania AZ1-48.
+
+
+### 18.12.2026 — AZ1-40: wspólny E3/DG-01
+
+Raport `audits/complex_analysis_i/2026-12-18-AZ1-40-e3-dg01.md`. Baza `48826024402e82ea8328a54747c97dad02bc808c`, szkic `8c8b80258ccfc2a0d10d3bd3ee8e7f0ad801ccff` → `dfd97921cfbb4af5ce280a54a1a9b17af023b461`. DG-01: merytoryczne rozliczenie 14/14 jednostek, 10/10 dowodów i czterech sekcji tekstu ciągłego. E3: 0/0 samodzielnych przykładów, jawne uzasadnienie struktury, kontrola rachunków i testy przypadków brzegowych; direct_e3_review udokumentowany. Dwie lokalne korekty: elementarne oszacowanie sumy bliskości z FMT i rozróżnienie sumy geometrycznej od sumy długości istniejących przedziałów lematu wzrostu. Obie sprawdzone lokalnie; tezy i etykiety zachowane. 6/6 właścicieli aktualnych, 37/37 odsyłaczy statycznie, skaner 0/0. Bez aktywacji, CI/PDF, resolvera i formalnych awansów, 43/50 aktywnych.
+
+**AZ1-40 — Następnie:** jeden wspólny S3/R3 (DK-01), oddzielna ocena obu kryteriów, potem aktywacja i odbiór techniczny. Bez ponawiania E3/DG-01 ani AZ1-48.
