@@ -3242,3 +3242,10 @@ Raport `audits/complex_analysis_i/2026-12-18-AZ1-41-s3-r3.md`. Baza `ba9a7dc3950
 Raport `audits/complex_analysis_i/2026-12-18-AZ1-41-activation.md`. Baza `9548858addfbf07cefcdc43c62e06a954b3d9af4`; szkic `7baa9fbcff383f73787ff51b15bc1678aeba555a` → aktywny `f4b2203940cf7486402a69efa0132bf6f2820e1e`, identyczny poza komentarzem statusowym. 45/50 aktywnych; AZ1-47–50 pozycje PDF 42–45 bez zmiany ID. Master, katalog, manifest i cztery rejestry uzgodnione. Regresja zakresowa 3/3 PASS i check generatora manifestu PASS na izolowanym zestawie rzeczywistych źródeł, 8/8 właścicieli zgodnych. Produkcyjne CI/PDF, resolver i formalizacja otwarte; bez dodatkowej kompilacji. Zachowano otwarte oględziny AZ1-40.
 
 **AZ1-41 — Następnie:** odbiór automatycznego zakresowego CI/PDF i resolvera, formalizacja czterech rejestrów oraz wycofanie nieaktywnej kopii szkicu po odbiorze. Bez ponawiania matematyki.
+
+
+### 18.12.2026 — AZ1-41: odebrany technicznie i formalnie
+
+Raport `audits/complex_analysis_i/2026-12-18-AZ1-41-final-scope.md`. Kandydat `e957a1944853c28fe2f2af465396af1da13d8168`, aktywny blob `f4b2203940cf7486402a69efa0132bf6f2820e1e`. CI 50343987780 PASS (90/90, 39 zestawów), manifest/migracje i routing PASS. Resolver 50343988103: 0 nierozwiązanych, 0 niejednoznacznych, 0 kolizji wewnątrz skryptu; globalny FAIL przez archiwalne DG/TD. PDF artefakt 17247916610, 602 strony, oględziny 7/7 stron AZ1-41 (drukowane 551–557); bez obcięć, overfull i nieokreślonych referencji, jedynie trzy wiersze podsumowania na ostatniej stronie. E3 i DG-01 formalnie odebrane, DK-01 10/10 dla każdego kryterium; cztery rejestry uzgodnione, nieaktywny szkic wycofany. Zachowano otwarte odbiory AZ1-40 i końcowy S; 45/50 aktywnych. Bez ponawiania kompilacji.
+
+**AZ1-42 — Następnie:** rozpoznanie materiałowe przestrzeni Hardy'ego, właścicieli ME, HA, AZ1-20/41, archiwów i zakresu; potem przygotowanie. Bez ponawiania AZ1-41.
