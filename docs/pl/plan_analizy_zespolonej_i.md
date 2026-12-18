@@ -3221,3 +3221,10 @@ Raport `audits/complex_analysis_i/2026-12-18-AZ1-41-preparation.md`. Baza `6f084
 Raport `audits/complex_analysis_i/2026-12-18-AZ1-41-repair.md`. Baza `b12650f30ba762ec001938a410635be1ddcbe895`, szkic `dafb54ab0486359e53f398d73446e81423c44365` → `71e01102e59c7c6d8687feee8da7ef4dd24fe2bc`. Przejrzano 10/10 jednostek, 9/9 dowodów, 3/3 sekcje tekstu ciągłego i wprowadzenie; rozliczenie R3/S3 w ramach naprawczego. Doprecyzowano typy, bazę seminorm, odrębną metrykę przestrzeni C(U,C), wyczerpanie, promień niezależny od funkcji i rzędu pochodnej, ewaluację, składanie, oba kierunki ograniczoności lokalnej oraz końcową sprzeczność dla hipotetycznej normy. Zachowano wszystkie tezy i etykiety, bez nowych przykładów. 8/8 właścicieli zgodnych, 23/23 atlasref i 5/5 lokalnych odsyłaczy statycznie, izolowany skaner bez kandydatów i self-test PASS. Bez aktywacji, CI/PDF, formalnych awansów oraz ponawiania AZ1-40.
 
 **AZ1-41 — Następnie:** jeden wspólny E3/DG-01 całego szkicu, potem wspólny S3/R3. Bez ponawiania audytu naprawczego.
+
+
+### 18.12.2026 — AZ1-41: wspólny E3/DG-01
+
+Raport `audits/complex_analysis_i/2026-12-18-AZ1-41-e3-dg01.md`. Baza `5b297d6e130e08cb0c298e4854655fec068e5e8e`, szkic `71e01102e59c7c6d8687feee8da7ef4dd24fe2bc` → `91a705bcb28d0f6aef2a6be63179075554000df9`. DG-01 merytorycznie 10/10 jednostek, 9/9 dowodów, uzasadnienie definicji i tekst ciągły 3/3 sekcji. E3: 0/0 wydzielonych przykładów, rachunki w argumentacji oraz kontrkonstrukcja dla braku normy sprawdzone (direct_e3_review). Doprecyzowano odsyłacze dotyczące rachunku i składania oraz liniowości zespolonej całki, rozpisano oszacowanie wielomianów w dowodzie nienormowalności; odczyt delty czysty. 8/8 właścicieli aktualnych, 25/25 atlasref i 5/5 lokalnych odsyłaczy, skaner 0 kandydatów i self-test PASS. Bez aktywacji, CI/PDF i formalnych awansów; 44/50 aktywnych.
+
+**AZ1-41 — Następnie:** wspólny S3/R3 (DK-01), potem aktywacja i odbiór techniczny. Bez ponawiania E3/DG-01 ani AZ1-40.
