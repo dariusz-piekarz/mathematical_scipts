@@ -114,9 +114,10 @@ def preamble(module: str, content: str, figure_id: str | None = None) -> str:
     )
     return '\n'.join([
         r'\documentclass[tikz,border=8pt]{standalone}',
+        r'\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}',
         r'\usepackage{lmodern}',
         r'\usepackage{amsmath,amssymb,mathtools}',
-        r'\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[polish]{babel}',
+        r'\usepackage[polish]{babel}',
         math_packages,
         r'\AtBeginDocument{\shorthandoff{"}}',
         r'\usetikzlibrary{' + ','.join(sorted(libraries)) + '}', packages,
