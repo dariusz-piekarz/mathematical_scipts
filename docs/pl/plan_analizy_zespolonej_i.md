@@ -3172,3 +3172,10 @@ Uzgodnienie tuż przed zapisem: `aa587db376f62420081fadb117aa52e3b886fdcc` → `
 Raport `audits/complex_analysis_i/2026-12-18-AZ1-40-preparation-02.md`. Baza `8140791eca2757454b2d78671b56f6bc025d6c1e`; szkic `a1abc71fd215ac88f2d19a5cc57839d10ee46ab9` → `2b6d4accd969204a5479d7022109670d5f4a879d`. §2–4: wzrost charakterystyki, lemat pochodnej logarytmicznej, drugie twierdzenie główne z krotnościami zredukowanymi, relacja defektów. 9 nowych jednostek i 7 dowodów (łącznie 14 jednostek, 10 dowodów, cztery sekcje). 6/6 właścicieli zgodnych blobowo; 20/20 lokalnych i 17/17 kwalifikowanych odsyłaczy statycznie, 19 unikatowych etykiet; lokalny skaner standardów 0/0. Zachowano wcześniejszy materiał §1. Bez aktywacji, formalnego odbioru ani produkcyjnego CI/PDF; zakres aktywny nadal 43/50.
 
 **AZ1-40 — Następnie:** jeden audyt naprawczy wszystkich czterech sekcji, 14 jednostek formalnych, 10 dowodów i tekstu ciągłego. Następnie jeden E3/DG-01 oraz jeden S3/R3. Bez ponawiania AZ1-48.
+
+
+### 18.12.2026 — AZ1-40: audyt naprawczy
+
+Raport `audits/complex_analysis_i/2026-12-18-AZ1-40-repair.md`. Baza `62112bc11d97bfc5de6d2f61b0eb25536116d812`, szkic `2b6d4accd969204a5479d7022109670d5f4a879d` → `8c8b80258ccfc2a0d10d3bd3ee8e7f0ad801ccff`. 4/4 sekcji, 14/14 jednostek i 10/10 dowodów, tekst ciągły; szczegółowe rozliczenie R3/S3 w ramach odczytu naprawczego. Doprecyzowano konwencje całek niewłaściwych, kontrakty wzorów Jensena i Picarda, oszacowania pochodnej logarytmicznej, wagi i punktowe rozliczenie rzędów pochodnej, znaczenie defektu zredukowanego oraz wybór promieni poza zbiorem wyjątkowym. 6/6 właścicieli aktualnych, 20/20 lokalnych i 17/17 kwalifikowanych odsyłaczy, 19 etykiet zachowanych, izolowany skaner 0/0. Wyłącznie szkic, raport i lokalny plan; bez CI/PDF, aktywacji i formalnych awansów, 43/50 rozdziałów aktywnych.
+
+**AZ1-40 — Następnie:** jeden wspólny E3/DG-01 wszystkich 14 jednostek, 10 dowodów i tekstu ciągłego, z osobnym rozliczeniem E3 i DG-01. Potem S3/R3. Bez ponawiania AZ1-48.
