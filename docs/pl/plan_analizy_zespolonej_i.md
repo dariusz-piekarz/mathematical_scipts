@@ -3201,3 +3201,9 @@ Uzgodnienie tuż przed zapisem: `9ef1109dbc56df0a272b6460d3a8c4ca2df01459` → `
 Raport `audits/complex_analysis_i/2026-12-18-AZ1-40-activation.md`. Szkic `dd1e3c527b54a10bcb571c424cbfdd2e430eb48a` → aktywny `f9cfb45a748e312fc99c3c55d35b78397a701f82`, identyczny poza komentarzem statusowym. 44/50 aktywnych; AZ1-47–50 pozycje PDF 41–44 bez zmiany ID. Master, katalog, manifest i cztery rejestry uzgodnione. Regresja zakresu 3/3 PASS i generator manifestu PASS na izolowanym zestawie rzeczywistych źródeł. Techniczne bramki produkcyjne i formalne odbiory otwarte, bez dodatkowej kompilacji.
 
 **AZ1-40 — Następnie:** odbiór automatycznego zakresowego CI/PDF i resolvera, formalizacja czterech rejestrów i usunięcie wyłączonej kopii szkicu po odbiorze. Bez ponawiania matematyki.
+
+### 18.12.2026 — AZ1-40: odebrany CI aktywacji, korekta składu
+
+Raport `audits/complex_analysis_i/2026-12-18-AZ1-40-pdf-layout-repair.md`. Zakresowe CI 50247475207 PASS, manifest/migracje PASS, produkcyjny resolver 0 nierozwiązanych/0 niejednoznacznych/0 kolizji wewnątrz skryptu; workflow globalny FAIL przez niezwiązane archiwalne DG/TD. PDF 595 stron, jeden overfull hbox 114,78 pt w §2; dlatego PDF jeszcze otwarty. Aktywny blob `f9cfb45a748e312fc99c3c55d35b78397a701f82` → `7f0ebcda62968505b099e7c7400d096fb353bb57`; tylko rozdzielenie czterech wzorów dla łamania wiersza, jednorazowa kontrola równoważności, bez zmiany matematyki. Regresja 3/3 i manifest PASS na zestawie lokalnym. 44/50 aktywnych.
+
+**AZ1-40 — Następnie:** odebrać automatyczny CI/PDF po korekcie, obejrzeć nowy PDF i sformalizować cztery rejestry, następnie AZ1-41. Bez ponawiania matematyki.
