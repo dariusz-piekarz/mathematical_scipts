@@ -567,7 +567,8 @@ const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
     "af_13_projection.html": "thm:projection-convex13"
   },
   "AF-26": {
-    "af_26_convexity.html": "ex:modulus-hilbert26"
+    "af_26_convexity.html": "ex:modulus-hilbert26",
+    "af_26_smoothness.html": "ex:smoothness-hilbert26"
   }
 });
 function appendAtlasChapterPlots(container,source,moduleId){
