@@ -3195,3 +3195,9 @@ Raport `audits/complex_analysis_i/2026-12-18-AZ1-40-s3-r3.md`. Baza `9ef1109dbc5
 **AZ1-40 — Następnie:** aktywacja, uzgodnienie katalogu, manifestu, mastera i czterech rejestrów, zakresowy odbiór techniczny i formalizacja. Bez ponawiania audytów merytorycznych ani AZ1-48.
 
 Uzgodnienie tuż przed zapisem: `9ef1109dbc56df0a272b6460d3a8c4ca2df01459` → `658b4cf69c9f76dd9d290ea683cc5dd7e474a8c6`, delta wyłącznie audits/harmonic_analysis/HA-06-DK01-partia-04-2026-12-18.md, catalog/example_detail_audit.json, catalog/global_detail_audit.json, chapters/pl/harmonic_analysis/06-wielowymiarowe-szeregi-fouriera-i-dystrybucje-okresowe.tex, docs/pl/plan_harmonic_analysis.md; bez zmian AZ I, szkicu, planu i rzeczywistych właścicieli. Rodzic zapisu `658b4cf69c9f76dd9d290ea683cc5dd7e474a8c6`.
+
+### 18.12.2026 — AZ1-40: aktywacja
+
+Raport `audits/complex_analysis_i/2026-12-18-AZ1-40-activation.md`. Szkic `dd1e3c527b54a10bcb571c424cbfdd2e430eb48a` → aktywny `f9cfb45a748e312fc99c3c55d35b78397a701f82`, identyczny poza komentarzem statusowym. 44/50 aktywnych; AZ1-47–50 pozycje PDF 41–44 bez zmiany ID. Master, katalog, manifest i cztery rejestry uzgodnione. Regresja zakresu 3/3 PASS i generator manifestu PASS na izolowanym zestawie rzeczywistych źródeł. Techniczne bramki produkcyjne i formalne odbiory otwarte, bez dodatkowej kompilacji.
+
+**AZ1-40 — Następnie:** odbiór automatycznego zakresowego CI/PDF i resolvera, formalizacja czterech rejestrów i usunięcie wyłączonej kopii szkicu po odbiorze. Bez ponawiania matematyki.
