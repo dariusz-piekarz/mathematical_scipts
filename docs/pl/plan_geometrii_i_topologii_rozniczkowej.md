@@ -316,3 +316,7 @@ Wskazówki źródłowe, nie odbiory twierdzeń: [Larson, surgery on tori](https:
 ### Etap 35 — TD4-18: jeden wspólny E3/DG-01
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/TD4-18-E3-DG01.md): odczyt całych 25 jednostek, 15 dowodów, 3 przykładów, 7 sekcji i tekstu ciągłego. Doprecyzowano kołnierze, kompleks uchwytowy, formuły MV, hipotezy przykładów i kontrakcję kwaternionową. 1215 wierszy, 26/26 etykiet, 33/33 lokalnych oraz 14/14 kwalifikowanych odsyłaczy źródłowo (13 różnych celów). Zgodność 23 dotychczasowych zależności, przypięto 2 nowe; wykorzystano wcześniejsze 68 750 rachunków bez ich ponawiania. Odbiór lokalny, bez formalizacji, aktywacji i CI/PDF. Następnie jeden wspólny S3/R3.
+
+### Etap 36 — TD4-18: jeden wspólny S3/R3
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/TD4-18-S3-R3.md): lokalny DK-01 zakończony, oddzielnie 25/25 R3 i 25/25 S3, 7/7 sekcji z tekstem ciągłym; 15 dowodów i 3 przykłady zachowane. Uzupełniono typy, kontekst sklejeń, orientacje, parametry i warunki dekompozycji. 1336 wierszy, 26/26 etykiet, 39/39 lokalnych oraz 18/18 kwalifikowanych odsyłaczy źródłowo; 25 zależności niezmienionych. Bez powtarzania E3/DG-01 i bez CI/PDF, formalizacji oraz aktywacji. Następnie izolowany odbiór techniczny i wspólna aktywacja.
