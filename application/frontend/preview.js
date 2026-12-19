@@ -313,6 +313,21 @@ function buildProsePreview(container, source, moduleId) {
 // Only explicitly registered repository figures can be opened.
 // TeX listings are inspected for a literal identifier, never evaluated.
 const ATLAS_AM2_PLOTS=Object.freeze({
+  "AM1-03":["am1_03_nested_intervals_archive.html"],
+  "AM1-08":["am1_08_tail_bounds_archive.html"],
+  "AM1-15":["am1_15_continuity_archive.html","am1_15_square_inverse_archive.html"],
+  "AM1-16":["am1_16_uniform_continuity_archive.html"],
+  "AM1-18":["am1_18_function_powers_archive.html"],
+  "AM1-21":["am1_21_secant_archive.html","am1_21_discontinuous_derivative_archive.html"],
+  "AM1-22":["am1_22_mean_value_archive.html"],
+  "AM1-23":["am1_23_higher_derivatives_archive.html"],
+  "AM1-24":["am1_24_taylor_exp_archive.html"],
+  "AM1-25":["am1_25_cubic_extrema_archive.html"],
+  "AM1-30":["am1_30_riemann_darboux_archive.html"],
+  "AM1-34":["am1_34_integral_applications_archive.html"],
+  "AM1-36":["am1_36_lebesgue_concentration_archive.html"],
+  "AM2-38":["am2_38_oriented_form_archive.html"],
+  "GMT-03":["gmt_03_cantor_iterations_archive.html"],
   'AM1-05':['am1_05_complex_product_archive.html'],
   'AM1-06':['am1_06_sequence_archive.html'],
   'AM1-10':['am1_10_rearrangements_archive.html'],
@@ -424,7 +439,7 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'AM2-35':Object.freeze(['am2_29_arclength.html','am2_29_oscillations.html','am2_29_cantor.html']),
   'AM2-36':'am2_36_curtain.html',
   'AM2-37':Object.freeze(['am2_33_spherical_cap.html','am2_33_torus.html','am2_37_surface_projection.html','am2_37_density.html']),
-  'AM2-39':Object.freeze(['am2_39_flux.html','am2_39_circulation.html']),
+  'AM2-39':Object.freeze(['am2_39_flux.html','am2_39_circulation.html','am2_39_two_paths_archive.html']),
   'AM2-40':Object.freeze(['am2_40_stokes.html','am2_40_gauss.html','am2_40_green.html','am2_40_divcurl.html'])
 });
 // These existing Atlas illustrations supplement the reader, rather than a
@@ -461,6 +476,24 @@ const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
   'P1-14':'ch:martyngaly'
 });
 const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
+  "am1_03_nested_intervals_archive.html":"Zstępujące przedziały domknięte",
+  "am1_08_tail_bounds_archive.html":"Kresy ogona ciągu",
+  "am1_15_continuity_archive.html":"Ciągłość funkcji kwadratowej w punkcie",
+  "am1_16_uniform_continuity_archive.html":"Ciągłość jednostajna: funkcje x i x²",
+  "am1_15_square_inverse_archive.html":"Funkcja kwadratowa i jej funkcja odwrotna",
+  "am1_18_function_powers_archive.html":"Zbieżność ciągu funkcji potęgowych",
+  "am1_21_secant_archive.html":"Od siecznej do stycznej",
+  "am1_22_mean_value_archive.html":"Twierdzenia o wartości średniej",
+  "am1_23_higher_derivatives_archive.html":"Funkcja i jej pierwsze dwie pochodne",
+  "am1_24_taylor_exp_archive.html":"Wielomiany Taylora funkcji wykładniczej",
+  "am1_25_cubic_extrema_archive.html":"Ekstrema funkcji x³ − ax",
+  "am1_21_discontinuous_derivative_archive.html":"Pochodna nieciągła w zerze",
+  "am1_30_riemann_darboux_archive.html":"Sumy Riemanna i Darboux dla funkcji kwadratowej",
+  "am1_34_integral_applications_archive.html":"Pole, długość łuku i objętość bryły obrotowej",
+  "am1_36_lebesgue_concentration_archive.html":"Funkcje proste i koncentracja całki",
+  "am2_38_oriented_form_archive.html":"Zorientowane pole równoległoboku",
+  "am2_39_two_paths_archive.html":"Całki po dwóch drogach o wspólnych końcach",
+  "gmt_03_cantor_iterations_archive.html":"Skończone etapy konstrukcji zbioru Cantora",
   'am1_05_complex_product_archive.html':'Mnożenie zespolone',
   'am1_06_sequence_archive.html':'Zbieżność ciągu 1/n do zera',
   'am1_10_rearrangements_archive.html':'Przestawienia szeregu',
@@ -620,6 +653,22 @@ function atlasPlotModuleId(moduleId){
   return typeof moduleId==='string'?moduleId.replace(/^TOP-/, 'AT-'):'';
 }
 const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
+  "AM1-03":{"am1_03_nested_intervals_archive.html":"ma1:thm:nested-intervals"},
+  "AM1-08":{"am1_08_tail_bounds_archive.html":"ma1:def:liminf-limsup"},
+  "AM1-15":{"am1_15_continuity_archive.html":"ma1:ex:continuous-polynomials","am1_15_square_inverse_archive.html":"ma1:ex:square-inverse-continuous"},
+  "AM1-16":{"am1_16_uniform_continuity_archive.html":"ma1:ex:square-not-uniform"},
+  "AM1-18":{"am1_18_function_powers_archive.html":"ma1:ex:function-powers"},
+  "AM1-21":{"am1_21_secant_archive.html":"ma1:ex:derivative-basic","am1_21_discontinuous_derivative_archive.html":"ma1:ex:discontinuous-derivative"},
+  "AM1-22":{"am1_22_mean_value_archive.html":"ma1:thm:lagrange"},
+  "AM1-23":{"am1_23_higher_derivatives_archive.html":"ma1:def:higher-derivatives"},
+  "AM1-24":{"am1_24_taylor_exp_archive.html":"ma1:ex:taylor-exp"},
+  "AM1-25":{"am1_25_cubic_extrema_archive.html":"ma1:thm:first-derivative-test"},
+  "AM1-30":{"am1_30_riemann_darboux_archive.html":"ma1:ex:riemann-square"},
+  "AM1-34":{"am1_34_integral_applications_archive.html":"ma1:thm:rotation-volume"},
+  "AM1-36":{"am1_36_lebesgue_concentration_archive.html":"ma1:ex:lebesgue-concentration"},
+  "AM2-38":{"am2_38_oriented_form_archive.html":"ma2:fig:form-oriented-area"},
+  "AM2-39":{"am2_39_two_paths_archive.html":"ma2:ex:line-two-paths"},
+  "GMT-03":{"gmt_03_cantor_iterations_archive.html":"thm:cantor-dimension-26"},
   'AM1-05':{'am1_05_complex_product_archive.html':'ma1:prop:complex-multiplication-matrix'},
   'AM1-06':{'am1_06_sequence_archive.html':'ma1:ex:inverse-sequence'},
   'AM1-10':{'am1_10_rearrangements_archive.html':'ma1:thm:riemann-rearrangement'},
@@ -793,7 +842,7 @@ function addAtlasPlotHost(parent,id,moduleId,origin){
   const is2D=['at_22_compact_support.html','at_22_borel_moore.html','at_21_annulus_field.html','at_19_fixed_index.html','at_11_intersection.html','at_08_cup.html','at_05_homology.html','at_04_covering.html','at_04_homotopy.html','alg_17_jordan.html','alg_15_qr.html','alg_15_svd.html','alg_14_eigenvectors.html','am2_26_lagrange.html','am2_40_divcurl.html','am2_29_oscillations.html','am2_29_cantor.html','am2_30_jacobian.html','am2_39_circulation.html','am2_40_green.html'].includes(id);
   const plotKind=origin==='atlas'||id.startsWith('rp2_')?'wykres':is2D?'wykres 2D':'wykres 3D';
   const caption=ATLAS_CHAPTER_PLOT_TITLES[id]||title;
-  const standalone=["am1_05_complex_product_archive.html","am1_06_sequence_archive.html","am1_10_rearrangements_archive.html","am1_26_jensen_archive.html","alg_18_saddle_section_archive.html","am1_37_quadrature_archive.html","am2_12_bernstein_archive.html","am2_12_runge_archive.html","al_09_quadratic_forms.html","al_17_gershgorin.html","rtpc_bochner.html","rtpc_lebesgue_stieltjes.html","rtpc_kh.html","it_riemann_stieltjes.html","kat_nerw.html","kat_yoneda.html","kat_inverse.html","kat_direct.html","kat_pullback.html","kat_pushout.html","kat_equalizer.html","kat_adjunction.html","kat_lokalizacja.html","kat_kan.html","kat_15_monada.html","ha_dirichlet.html","ha_gibbs.html","ha_fourier_fejer.html","ha_radial_disk.html","dt_paley_wiener.html","dt_convolution.html","dt_regularization.html","dt_surface_jump.html","ag_surface_degeneration.html","d4_e8.html","lie_sl2_weights.html","dt_dirac_comb.html","dt_heaviside.html","dt_modulation.html","dt_wavefront.html","at_10_hawaiian_earring.html","at_10_solenoid.html","at_torus_retraction.html","at_10_nerve.html","aa_02_cosets.html","aa_03_dihedral.html","aa_25_cube.html","aa_25_diagonals.html","aa_26_quaternions.html","aa_26_cover.html","aa_26_binary.html","aa_06_semidirect.html","aa_07_cayley.html","aa_07_decomposition.html","af_12_norms.html","af_13_projection.html","af_26_convexity.html","af_26_smoothness.html","af_06_hahn_banach.html","af_07_polar.html","af_07_separation.html","af_09_krein_milman.html","ag_02_domkniecie.html","ag_03_bezout.html","ag_01_stozek_styczny.html","ag_02_normalizacja.html","ag_01_rozdmuchanie.html","ag_02_wezel.html","ag_03_ostrze.html","ag_03_powierzchnia_osobliwa.html","ag_01_przeciecia.html"].includes(id);
+  const standalone=["am1_03_nested_intervals_archive.html","am1_08_tail_bounds_archive.html","am1_15_continuity_archive.html","am1_16_uniform_continuity_archive.html","am1_15_square_inverse_archive.html","am1_18_function_powers_archive.html","am1_21_secant_archive.html","am1_22_mean_value_archive.html","am1_23_higher_derivatives_archive.html","am1_24_taylor_exp_archive.html","am1_25_cubic_extrema_archive.html","am1_21_discontinuous_derivative_archive.html","am1_30_riemann_darboux_archive.html","am1_34_integral_applications_archive.html","am1_36_lebesgue_concentration_archive.html","am2_38_oriented_form_archive.html","am2_39_two_paths_archive.html","gmt_03_cantor_iterations_archive.html","am1_05_complex_product_archive.html","am1_06_sequence_archive.html","am1_10_rearrangements_archive.html","am1_26_jensen_archive.html","alg_18_saddle_section_archive.html","am1_37_quadrature_archive.html","am2_12_bernstein_archive.html","am2_12_runge_archive.html","al_09_quadratic_forms.html","al_17_gershgorin.html","rtpc_bochner.html","rtpc_lebesgue_stieltjes.html","rtpc_kh.html","it_riemann_stieltjes.html","kat_nerw.html","kat_yoneda.html","kat_inverse.html","kat_direct.html","kat_pullback.html","kat_pushout.html","kat_equalizer.html","kat_adjunction.html","kat_lokalizacja.html","kat_kan.html","kat_15_monada.html","ha_dirichlet.html","ha_gibbs.html","ha_fourier_fejer.html","ha_radial_disk.html","dt_paley_wiener.html","dt_convolution.html","dt_regularization.html","dt_surface_jump.html","ag_surface_degeneration.html","d4_e8.html","lie_sl2_weights.html","dt_dirac_comb.html","dt_heaviside.html","dt_modulation.html","dt_wavefront.html","at_10_hawaiian_earring.html","at_10_solenoid.html","at_torus_retraction.html","at_10_nerve.html","aa_02_cosets.html","aa_03_dihedral.html","aa_25_cube.html","aa_25_diagonals.html","aa_26_quaternions.html","aa_26_cover.html","aa_26_binary.html","aa_06_semidirect.html","aa_07_cayley.html","aa_07_decomposition.html","af_12_norms.html","af_13_projection.html","af_26_convexity.html","af_26_smoothness.html","af_06_hahn_banach.html","af_07_polar.html","af_07_separation.html","af_09_krein_milman.html","ag_02_domkniecie.html","ag_03_bezout.html","ag_01_stozek_styczny.html","ag_02_normalizacja.html","ag_01_rozdmuchanie.html","ag_02_wezel.html","ag_03_ostrze.html","ag_03_powierzchnia_osobliwa.html","ag_01_przeciecia.html"].includes(id);
   const openLabel='Otwórz '+plotKind+(standalone?'':' (Plotly)')+(caption?' — '+caption:'');
   const host=document.createElement('div'),button=document.createElement('button');
   host.className='atlas-plot-host';host.dataset.plotId=id;host.dataset.plotOrigin=origin;button.className='ghost-btn';
