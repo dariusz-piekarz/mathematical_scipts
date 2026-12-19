@@ -3277,3 +3277,10 @@ Raport `audits/complex_analysis_i/2026-12-18-AZ1-42-e3-dg01.md`. Baza `737b11b5e
 Raport `audits/complex_analysis_i/2026-12-19-AZ1-42-s3-r3.md`. Baza `f3cf57c9a6629bae91eb65a892d8029956b89fe2`, rodzic `79d0f01f211c2e14814acfa001ee58aa447412e6`; szkic `4fc558f63e8965e301966cae3117bbd934a64b4b` → `0b166276704f60dad6ad124b8725d1d48b2386cd`. R3 11/11 PASS i S3 11/11 PASS osobno, wprowadzenie i tekst ciągły 4/4 sekcji. Doprecyzowano kolejność definicji L^p, typy M_p, K, P_r, współczynników Fouriera, Γ_A i obu funkcji maksymalnych, metrykę potęgową, indeksy ekstrakcji, jednoznaczną klasę śladu, ciała skalarów, zbiory wyjątkowe i typ miary zespolonej. Odczyt delty czysty; tezy i etykiety zachowane, wcześniejsze E3/DG-01 zachowane. 16/16 właścicieli zgodnych, 45/45 atlasref do 39 celów, 13/13 odsyłaczy lokalnych, skaner 0 kandydatów i self-test PASS. Bez aktywacji, formalizacji i kompilacji; 45/50 aktywnych.
 
 **AZ1-42 — Następnie:** atomowa aktywacja na aktualnym ITER6, master, katalog, manifest, cztery rejestry, regresja zakresowa i workflow AZ I; potem techniczny odbiór i formalizacja. Bez powtarzania E3/DG-01, S3/R3 ani audytu naprawczego.
+
+
+### 19.12.2026 — AZ1-42: aktywacja
+
+Raport `audits/complex_analysis_i/2026-12-19-AZ1-42-activation.md`. Baza `c14734e15a62ba1566b7e2935171ba69675b46a7`; szkic `0b166276704f60dad6ad124b8725d1d48b2386cd` → rozdział aktywny `4211c95875af495a0bc03592668b238388a3c468` (zmieniono tylko komentarz statusowy). 46/50 aktywnych, AZ1-42 pozycja 42, AZ1-47–50 pozycje 43–46. Katalog, master, manifest, cztery rejestry i workflow uzgodnione. 16/16 właścicieli zgodnych, 45/45 kwalifikowanych i 13/13 lokalnych odsyłaczy; regresja 3/3 PASS, manifest 46/46 PASS. Zachowana terminologia granic niestycznych; brak starej terminologii w aktywnych źródłach. E0/in_progress, DK-01 PASS; CI/PDF/resolver i formalizacja otwarte. Szkic zachowany do formalizacji. Bez ponawiania matematyki ani dodatkowej kompilacji.
+
+**AZ1-42 — Następnie:** odbiór automatycznego zakresowego CI/PDF, resolvera i formalizacja; następnie wycofanie szkicu.
