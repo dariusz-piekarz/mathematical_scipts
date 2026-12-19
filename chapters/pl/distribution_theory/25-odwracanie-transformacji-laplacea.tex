@@ -1,0 +1,1652 @@
+% DT-25: aktywacja po audycie szczegółowym, kontrolnym i wizualnym.
+\section{Odwracanie transformacji Laplace'a i całka Bromwicha}
+\label{sec:dt-laplace-inversion}
+\providecommand{\atlasref}[2]{#2}
+
+Celem rozdziału jest odzyskiwanie funkcji z jej
+transformaty Laplace'a. Punktem wyjścia jest
+związek transformacji Laplace'a z transformacją Fouriera,
+a następnie interpretacja wzoru odwrotnego jako całki
+po pionowej prostej w płaszczyźnie zespolonej.
+Nie utożsamiamy zbieżności bezwzględnej tej całki
+ze zbieżnością symetrycznie obcinanych całek
+ani ze zbieżnością w normie przestrzeni $L^2$.
+Każdy z tych sposobów odwracania wymaga osobnych
+hipotez.
+
+\subsection{Redukcja do odwracania transformacji Fouriera}
+
+Przypomnijmy oznaczenia z
+\atlasref{DT-24::def:dt-laplace-two}{definicji transformaty dwustronnej}.
+Dla mierzalnej funkcji $f:\R\to\C$ określamy
+\[
+ \begin{gathered}
+ A(f)=\left\{a\in\R:\int_\R e^{-at}|f(t)|
+                       \,\mathrm d\lambda_1(t)<\infty\right\},\\
+ F(s)=\mathcal Lf(s)=\int_\R e^{-st}f(t)
+                       \,\mathrm d\lambda_1(t),
+ \quad \operatorname{Re}s\in A(f).
+ \end{gathered}
+\]
+Dla $a\in A(f)$ funkcja $g_a(t)=e^{-at}f(t)$
+należy do $L^1(\R;\C)$ i zachodzi
+\[
+ F(a+i\xi)=\sqrt{2\pi}\,\widehat{g_a}(\xi),
+ \qquad \xi\in\R,
+\]
+przy normalizacji
+$\widehat g(\xi)=(2\pi)^{-1/2}\int_\R
+e^{-it\xi}g(t)\,\mathrm d\lambda_1(t)$.
+Tożsamość wynika bezpośrednio z podstawienia
+$s=a+i\xi$ do definicji $F$.
+Transformację jednostronną traktujemy jako dwustronną
+transformatę przedłużenia funkcji zerem na
+$(-\infty,0]$. W szczególności wartość przedłużenia
+w punkcie $0$ nie wpływa na transformatę.
+
+\begin{definicja}[Symetrycznie obcięta całka Bromwicha]
+\label{def:dt-bromwich-truncation}
+Niech $a\in\R$, $R>0$ i niech $F$ będzie
+funkcją ciągłą na prostej $a+i\R$.
+W szczególności możemy przyjąć $F=\mathcal Lf$
+oraz $a\in A(f)$.
+Dla $t\in\R$ definiujemy
+\[
+ B_{a,R}F(t)=\frac{1}{2\pi i}
+             \int_{a-iR}^{a+iR}e^{st}F(s)\,\mathrm ds.
+\]
+Całka jest całką krzywoliniową po pionowym
+odcinku zorientowanym w górę.
+Jeżeli istnieje skończona granica przy $R\to\infty$,
+oznaczamy ją przez $B_aF(t)$ i nazywamy
+symetryczną całką Bromwicha.
+\end{definicja}
+
+\begin{uwaga}[Różne znaczenia całki po prostej]
+\label{rem:dt-bromwich-convergence}
+W zapisie $\int_{a-i\infty}^{a+i\infty}$
+trzeba określić sposób przejścia do granicy.
+Zbieżność bezwzględna odpowiada całkowalności
+modułu funkcji podcałkowej po parametryzacji
+prostej. Implikacja od zbieżności bezwzględnej
+do zbieżności symetrycznej wynika z twierdzenia
+o zbieżności zmajoryzowanej.
+Istnienie granicy symetrycznej nie oznacza jednak
+istnienia dwóch niezależnych granic całek po
+półprostych $a+i[0,\infty)$ i $a+i(-\infty,0]$.
+W dalszej części zobaczymy przykład, w którym
+obie całki jednostronne po parametryzacji
+są rozbieżne, chociaż granica symetryczna istnieje.
+\end{uwaga}
+
+Parametryzacja $s=a+i\xi$, $-R\le\xi\le R$,
+daje $\mathrm ds=i\,\mathrm d\xi$ oraz
+\[
+ B_{a,R}F(t)=\frac{e^{at}}{2\pi}
+          \int_{-R}^R e^{it\xi}F(a+i\xi)\,
+                                     \mathrm d\lambda_1(\xi).
+\]
+Dla $F=\mathcal Lf$, $a\in A(f)$,
+ciągłość funkcji podcałkowej względem $\xi$
+wynika z definicji transformaty:
+dla ciągu $\xi_n\to\xi$ stosujemy twierdzenie
+o zbieżności zmajoryzowanej do całek definiujących
+$F(a+i\xi_n)$, z majorantą $|g_a|$.
+Zatem każda całka po skończonym odcinku istnieje.
+
+\begin{center}
+\begin{minipage}{0.95\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.9]
+ \fill[blue!10] (-2,-2.1) rectangle (2.5,2.1);
+ \draw[blue!55!black,dashed,<->] (-2,-2.2)--(-2,2.2);
+ \draw[blue!55!black,dashed,<->] (2.5,-2.2)--(2.5,2.2);
+ \draw[->,gray] (-3.1,0)--(3.2,0) node[right] {$\operatorname{Re}s$};
+ \draw[->,gray] (0,-2.4)--(0,2.5) node[above] {$\operatorname{Im}s$};
+ \draw[orange!85!black,very thick,->] (1,-1.7)--(1,1.7);
+ \fill[orange!85!black] (1,-1.7) circle(1.7pt);
+ \node[right] at (1,1.7) {$a+iR$};
+ \node[right] at (1,-1.7) {$a-iR$};
+ \node[below right] at (1,0) {$a$};
+ \node[below] at (-2,-2.1) {$\alpha$};
+ \node[below] at (2.5,-2.1) {$\beta$};
+\end{tikzpicture}
+
+\small Pionowy odcinek całkowania wewnątrz pasa
+zbieżności (przedstawiono fragment pasa
+nieograniczonego w kierunku pionowym).
+Granica symetryczna odpowiada
+jednoczesnemu przesuwaniu obu końców do nieskończoności.
+\end{minipage}
+\end{center}
+
+\begin{twierdzenie}[Bezwzględnie zbieżny wzór Bromwicha]
+\label{thm:dt-bromwich-l1}
+Niech $a\in A(f)$ i niech
+$\xi\mapsto F(a+i\xi)$ należy do $L^1(\R;\C)$.
+Wówczas dla każdego $t\in\R$ istnieje bezwzględnie
+zbieżna całka
+\[
+ b(t)=\frac{e^{at}}{2\pi}\int_\R
+          e^{it\xi}F(a+i\xi)\,\mathrm d\lambda_1(\xi).
+\]
+Funkcja $b$ jest ciągła i równa $f$ prawie wszędzie.
+W każdym punkcie ciągłości $f$ zachodzi
+\[
+ f(t)=b(t)=\frac1{2\pi i}
+             \int_{a-i\infty}^{a+i\infty}e^{st}F(s)\,\mathrm ds.
+\]
+Ponadto
+\[
+ \sup_{t\in\R}e^{-at}|B_{a,R}F(t)-b(t)|
+ \le\frac1{2\pi}\int_{|\xi|>R}|F(a+i\xi)|
+                                      \,\mathrm d\lambda_1(\xi).
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech $g_a=e^{-a(\cdot)}f$.
+Mamy $g_a\in L^1$ oraz
+$\widehat{g_a}(\xi)=(2\pi)^{-1/2}F(a+i\xi)$,
+więc $\widehat{g_a}\in L^1$.
+Z
+\atlasref{DT-09::thm:dt-fourier-l1-inversion}{twierdzenia o odwracaniu transformacji Fouriera w przestrzeni $L^1$}
+otrzymujemy
+\[
+ g_a(t)=(2\pi)^{-1/2}\int_\R e^{it\xi}
+                    \widehat{g_a}(\xi)\,\mathrm d\lambda_1(\xi)
+\]
+dla prawie każdego $t$.
+Po podstawieniu wzoru na $\widehat{g_a}$
+w prawej stronie mamy
+\[
+ e^{-at}f(t)=\frac1{2\pi}\int_\R
+                    e^{it\xi}F(a+i\xi)\,\mathrm d\lambda_1(\xi)
+\]
+dla prawie każdego $t$.
+Mnożąc obie strony przez dodatnią liczbę $e^{at}$,
+otrzymujemy $f=b$ prawie wszędzie.
+Całka określająca $b(t)$ jest bezwzględnie zbieżna
+dla każdego $t$, ponieważ
+\[
+ \int_\R |e^{it\xi}F(a+i\xi)|\,\mathrm d\lambda_1(\xi)
+ =\int_\R|F(a+i\xi)|\,\mathrm d\lambda_1(\xi)<\infty.
+\]
+Jeżeli $t_n\to t$, to $e^{it_n\xi}\to e^{it\xi}$
+dla każdego $\xi$, a funkcje podcałkowe mają
+wspólną całkowalną majorantę $|F(a+i\xi)|$.
+Twierdzenie o zbieżności zmajoryzowanej dowodzi
+ciągłości funkcji $e^{-at}b(t)$, a więc także $b$.
+
+Niech teraz $f$ będzie ciągła w punkcie $t_0$.
+Zbiór punktów, w których $f=b$, ma pełną miarę,
+jest więc gęsty w $\R$. Możemy wybrać ciąg
+$t_n$ z tego zbioru, zbieżny do $t_0$.
+Z ciągłości $f$ w $t_0$ oraz ciągłości $b$
+wynika $f(t_0)=\lim_n f(t_n)=\lim_n b(t_n)=b(t_0)$.
+
+Wreszcie, odejmując całkę po $[-R,R]$ od całki
+po całej prostej, mamy
+\[
+ e^{-at}(b(t)-B_{a,R}F(t))
+ =\frac1{2\pi}\int_{|\xi|>R}e^{it\xi}
+                    F(a+i\xi)\,\mathrm d\lambda_1(\xi).
+\]
+Nierówność trójkąta daje oszacowanie niezależne
+od $t$. Jego prawa strona dąży do zera
+przez całkowalność $F(a+i\cdot)$.
+\end{proof}
+
+\begin{wniosek}[Niezależność od prostej całkowania]
+\label{cor:dt-bromwich-line-independence}
+Jeżeli $a,b\in A(f)$ oraz obie funkcje
+$F(a+i\cdot)$ i $F(b+i\cdot)$ należą do $L^1(\R;\C)$,
+to bezwzględnie zbieżne całki Bromwicha
+po prostych $a+i\R$ i $b+i\R$ są równe
+dla każdego $t\in\R$.
+\end{wniosek}
+\begin{proof}
+Z Twierdzenia~\ref{thm:dt-bromwich-l1}
+obie całki określają funkcje ciągłe, równe
+$f$ prawie wszędzie.
+Ich różnica jest funkcją ciągłą równą zero
+prawie wszędzie. Gdyby była niezerowa
+w pewnym punkcie, z ciągłości jej moduł
+byłby dodatni w pewnym otwartym przedziale,
+mającym dodatnią miarę Lebesgue'a.
+Stąd różnica jest identycznie zerowa.
+\end{proof}
+
+\begin{przyklad}[Odwracanie transformaty z biegunem podwójnym]
+\label{ex:dt-bromwich-double-pole}
+Niech $p>0$ i $f(t)=te^{-pt}\chi_{(0,\infty)}(t)$.
+Dla $a>-p$ funkcja $e^{-at}f(t)$ jest całkowalna,
+gdyż
+\[
+ \int_0^\infty te^{-(a+p)t}\,\mathrm d\lambda_1(t)
+ =\frac1{(a+p)^2}.
+\]
+Dla $a\le-p$ funkcja podcałkowa jest
+nie mniejsza niż $t$, więc całka jest nieskończona.
+Zatem $A(f)=(-p,\infty)$.
+Dla $\operatorname{Re}s>-p$ całkowanie przez części
+na $[0,M]$ daje
+\[
+ \int_0^M te^{-(s+p)t}\,\mathrm d\lambda_1(t)
+ =-\frac{Me^{-(s+p)M}}{s+p}
+       +\frac{1-e^{-(s+p)M}}{(s+p)^2}.
+\]
+Oba wyrazy zawierające $e^{-(s+p)M}$ zanikają
+przy $M\to\infty$: dla $q=\operatorname{Re}s+p>0$
+mamy $Me^{-qM}\le2/(q^2 M)$ dla $M>0$.
+Stąd $F(s)=(s+p)^{-2}$.
+Dla każdego $a>-p$ mamy
+\[
+ |F(a+i\xi)|=\frac1{(a+p)^2+\xi^2},
+ \qquad
+ \int_\R|F(a+i\xi)|\,\mathrm d\lambda_1(\xi)
+ =\frac{\pi}{a+p}.
+\]
+Istotnie, po podstawieniu $\xi=(a+p)u$
+dla $q=a+p>0$ otrzymujemy
+\[
+ \int_\R\frac{\mathrm d\lambda_1(\xi)}{q^2+\xi^2}
+ =\frac1q\lim_{M\to\infty}
+      [\arctan u]_{-M}^M=\frac{\pi}{q}.
+\]
+Funkcja $f$ jest ciągła również w zerze, ponieważ
+$t e^{-pt}\to0$ przy $t\downarrow0$.
+Wszystkie założenia Twierdzenia~\ref{thm:dt-bromwich-l1}
+są spełnione i otrzymujemy
+\[
+ \frac1{2\pi i}
+ \int_{a-i\infty}^{a+i\infty}\frac{e^{st}}{(s+p)^2}\,\mathrm ds
+ =\begin{cases}
+ te^{-pt},&t>0,\\
+ 0,&t\le0.
+ \end{cases}
+\]
+Równość obowiązuje dla każdej prostej $a>-p$.
+\end{przyklad}
+
+\begin{przyklad}[Hipoteza całkowalności transformaty nie jest automatyczna]
+\label{ex:dt-bromwich-not-l1}
+Niech $p>0$ i $f(t)=e^{-pt}\chi_{(0,\infty)}(t)$.
+Bezpośrednie całkowanie wykładnika daje
+$F(s)=1/(s+p)$ dla $\operatorname{Re}s>-p$,
+a zbiór $A(f)$ jest równy $(-p,\infty)$.
+Dla $a>-p$ oznaczmy $q=a+p>0$.
+Wtedy
+\[
+ |F(a+i\xi)|=\frac1{\sqrt{q^2+\xi^2}}.
+\]
+Jeżeli $\xi\ge q$, to $q^2+\xi^2\le2\xi^2$,
+a więc $|F(a+i\xi)|\ge1/(\sqrt2\,\xi)$.
+Całka z tego dolnego ograniczenia po $[q,\infty)$
+jest nieskończona. Dla dowolnego ustalonego $t$
+czynnik $|e^{(a+i\xi)t}|=e^{at}$ jest dodatnią
+stałą względem $\xi$. Całka Bromwicha nie jest
+więc bezwzględnie zbieżna dla żadnego $t$.
+Ten przykład wymaga innej wersji twierdzenia
+o odwracaniu; brak bezwzględnej zbieżności
+nie przesądza o istnieniu granicy symetrycznej.
+\end{przyklad}
+
+\subsection{Symetryczne odwracanie w punktach nieciągłości}
+
+\begin{lemat}[Całka Dirichleta]
+\label{lem:dt-bromwich-dirichlet}
+Zachodzi
+\[
+ \lim_{T\to\infty}\int_0^T\frac{\sin v}{v}\,
+                       \mathrm d\lambda_1(v)=\frac{\pi}{2}.
+\]
+\end{lemat}
+\begin{proof}
+W zerze funkcję podcałkową uzupełniamy wartością $1$.
+Dla $T>M>0$ całkowanie przez części daje
+\[
+ \int_M^T\frac{\sin v}{v}\,\mathrm d\lambda_1(v)
+ =\left[-\frac{\cos v}{v}\right]_M^T
+   -\int_M^T\frac{\cos v}{v^2}\,\mathrm d\lambda_1(v).
+\]
+Moduł prawej strony nie przekracza
+$1/M+1/T+(1/M-1/T)=2/M$.
+Z kryterium Cauchy'ego wynika istnienie granicy:
+dla dowolnego $\epsilon>0$ wybieramy $M_0>2/\epsilon$,
+a wtedy różnica całek obciętych w punktach
+$T_1,T_2\ge M_0$ ma moduł nie większy
+niż $2/M_0<\epsilon$.
+
+Aby ją obliczyć, dla $\varepsilon>0$ kładziemy
+\[
+ I(\varepsilon)=\int_0^\infty e^{-\varepsilon v}
+               \frac{\sin v}{v}\,\mathrm d\lambda_1(v).
+\]
+Całka jest bezwzględnie zbieżna: na $(0,1)$
+moduł ilorazu nie przekracza $1$, a na ogonie
+stosujemy majorantę $e^{-\varepsilon v}$.
+Ustalmy $\varepsilon>0$.
+Dla rzeczywistego przyrostu $h$ takiego, że
+$0<|h|<\varepsilon/2$, twierdzenie o wartości
+średniej zastosowane do wykładnika daje
+\[
+ \left|\frac{e^{-(\varepsilon+h)v}
+                -e^{-\varepsilon v}}h\frac{\sin v}v\right|
+ \le e^{-\varepsilon v/2},\qquad v>0.
+\]
+Prawa strona jest całkowalna, a iloraz
+różnicowy dąży punktowo do
+$-e^{-\varepsilon v}\sin v$.
+Twierdzenie o zbieżności zmajoryzowanej
+uzasadnia różniczkowanie pod całką.
+Zatem
+\[
+ I'(\varepsilon)=-\int_0^\infty e^{-\varepsilon v}
+                      \sin v\,\mathrm d\lambda_1(v)
+                 =-\frac1{1+\varepsilon^2}.
+\]
+Ostatni wzór wynika z całkowania funkcji
+$e^{(-\varepsilon+i)v}$ i wzięcia części urojonej.
+Ponadto $|I(\varepsilon)|\le1/\varepsilon$,
+więc $I(\varepsilon)\to0$ przy $\varepsilon\to\infty$.
+Całkując pochodną od $\varepsilon$ do nieskończoności,
+otrzymujemy $I(\varepsilon)=\pi/2-\arctan\varepsilon$.
+
+Pozostaje uzasadnić przejście $\varepsilon\downarrow0$.
+Dla $w(v)=e^{-\varepsilon v}/v$ na $[M,T]$
+mamy $w'\le0$. Całkowanie przez części daje
+\[
+ \left|\int_M^T w(v)\sin v\,\mathrm d\lambda_1(v)\right|
+ \le w(M)+w(T)+\int_M^T|w'(v)|\,\mathrm d\lambda_1(v)
+ =2w(M)\le2/M.
+\]
+To oszacowanie jest niezależne od $\varepsilon>0$.
+Na $[0,M]$ twierdzenie o zbieżności zmajoryzowanej
+pozwala przejść do granicy $\varepsilon\downarrow0$.
+Oba ogony, z tłumieniem i bez niego, mają moduł
+nie większy niż $2/M$. Wybierając najpierw duże
+$M$, a następnie małe $\varepsilon$, dostajemy
+żądaną wartość granicy $\pi/2$.
+\end{proof}
+
+\begin{twierdzenie}[Odwracanie przy lokalnym warunku Diniego]
+\label{thm:dt-bromwich-dini}
+Niech $a\in A(f)$, $t\in\R$ i $g=e^{-a(\cdot)}f$.
+Załóżmy, że istnieją skończone granice jednostronne
+$g(t+)$, $g(t-)$ oraz liczba $\delta>0$ taka, że
+\[
+ \int_0^\delta
+ \frac{|g(t+u)-g(t+)|+|g(t-u)-g(t-)|}{u}
+                                      \,\mathrm d\lambda_1(u)<\infty.
+\]
+Wówczas istnieje granica symetryczna i
+\[
+ B_aF(t)=e^{at}\frac{g(t+)+g(t-)}2
+                  =\frac{f(t+)+f(t-)}2.
+\]
+\end{twierdzenie}
+\begin{proof}
+Z tożsamości łączącej transformaty Fouriera i Laplace'a
+otrzymujemy dla $R>0$
+\[
+ e^{-at}B_{a,R}F(t)
+ =\frac1{2\pi}\int_{-R}^R\int_\R e^{i(t-v)\xi}
+             g(v)\,\mathrm d\lambda_1(v)\,\mathrm d\lambda_1(\xi).
+\]
+Całka z modułu funkcji podcałkowej wynosi
+$2R\|g\|_{L^1}<\infty$, więc twierdzenie Fubiniego
+pozwala zamienić kolejność całkowania.
+Dla $v\ne t$ całka wewnętrzna po $\xi$ wynosi
+\[
+ \int_{-R}^R e^{i(t-v)\xi}\,\mathrm d\lambda_1(\xi)
+ =\frac{e^{iR(t-v)}-e^{-iR(t-v)}}{i(t-v)}
+ =\frac{2\sin(R(t-v))}{t-v}.
+\]
+W punkcie $v=t$ całkujemy stałą $1$,
+więc wartość jest równa $2R$.
+Po podstawieniu $u=v-t$ jądro ma postać
+$\sin(Ru)/u$ i jest parzyste.
+W całce po ujemnej półprostej podstawiamy
+jeszcze $u\mapsto -u$. Dostajemy
+\[
+ e^{-at}B_{a,R}F(t)=\frac1\pi
+ \int_0^\infty [g(t+u)+g(t-u)]
+                 \frac{\sin(Ru)}u\,\mathrm d\lambda_1(u).
+\]
+Oznaczmy $L=g(t+)+g(t-)$.
+Rozkładamy całkę po prawej na trzy składniki:
+\[
+ \begin{aligned}
+ I_1(R)&=\int_0^\delta
+  \frac{g(t+u)+g(t-u)-L}{u}\sin(Ru)\,\mathrm d\lambda_1(u),\\
+ I_2(R)&=\int_\delta^\infty
+  \frac{g(t+u)+g(t-u)}{u}\sin(Ru)\,\mathrm d\lambda_1(u),\\
+ I_3(R)&=L\int_0^\delta\frac{\sin(Ru)}u\,\mathrm d\lambda_1(u).
+ \end{aligned}
+\]
+Funkcja występująca w $I_1$ przed sinusem
+jest całkowalna na $(0,\delta)$ dzięki
+warunkowi Diniego.
+W $I_2$ całkowalność wynika z oszacowania
+\[
+ \int_\delta^\infty \frac{|g(t+u)|+|g(t-u)|}{u}
+                   \,\mathrm d\lambda_1(u)
+ \le\delta^{-1}\|g\|_{L^1}.
+\]
+Po przedłużeniu obu funkcji zerem poza ich przedziały
+całkowania stosujemy twierdzenie Riemanna--Lebesgue'a:
+całki przeciw $\sin(Ru)=(e^{iRu}-e^{-iRu})/(2i)$
+dążą do zera, także dla funkcji zespolonych.
+Zatem $I_1(R),I_2(R)\to0$.
+W $I_3$ podstawiamy $v=Ru$ i stosujemy
+Lemat~\ref{lem:dt-bromwich-dirichlet}, otrzymując
+$I_3(R)\to L\pi/2$.
+Stąd $e^{-at}B_{a,R}F(t)\to L/2$.
+Ponieważ czynnik wykładniczy jest ciągły,
+$f(t\pm)=e^{at}g(t\pm)$, co kończy dowód.
+\end{proof}
+
+\begin{wniosek}[Jednostronny warunek H\"oldera]
+\label{cor:dt-bromwich-holder}
+Niech $a\in A(f)$, a w pewnym punkcie $t$
+niech istnieją skończone granice jednostronne $f(t\pm)$.
+Jeżeli istnieją $C\ge0$, $\gamma>0$, $\delta>0$
+takie, że dla $0<u<\delta$ zachodzi
+\[
+ |f(t+u)-f(t+)|+|f(t-u)-f(t-)|\le Cu^\gamma,
+\]
+to $B_aF(t)=(f(t+)+f(t-))/2$.
+\end{wniosek}
+\begin{proof}
+Niech $g(v)=e^{-av}f(v)$ i zmniejszmy $\delta$,
+jeżeli potrzeba, tak aby $\delta\le1$.
+Dla obu znaków mamy
+\[
+ \begin{aligned}
+ |g(t\pm u)-g(t\pm)|
+ &\le e^{-a(t\pm u)}|f(t\pm u)-f(t\pm)|\\
+ &\quad+|f(t\pm)|\,|e^{-a(t\pm u)}-e^{-at}|.
+ \end{aligned}
+\]
+Czynnik wykładniczy jest ograniczony na
+$[t-\delta,t+\delta]$, a jego pochodna
+ma na tym przedziale ograniczony moduł.
+Z twierdzenia o wartości średniej suma modułów
+po lewej jest więc ograniczona przez
+$C_1u^\gamma+C_2u$ dla pewnych $C_1,C_2\ge0$.
+Dzieląc przez $u$ i całkując, otrzymujemy
+skończoną wartość nie większą niż
+$C_1\delta^\gamma/\gamma+C_2\delta$.
+Stosujemy Twierdzenie~\ref{thm:dt-bromwich-dini}.
+\end{proof}
+
+\begin{przyklad}[Odwracanie funkcji z pojedynczym skokiem]
+\label{ex:dt-bromwich-single-jump}
+Wróćmy do Przykładu~\ref{ex:dt-bromwich-not-l1},
+w którym $f(t)=e^{-pt}\chi_{(0,\infty)}(t)$, $p>0$,
+i $F(s)=(s+p)^{-1}$ dla $\operatorname{Re}s>-p$.
+Poza zerem $f$ jest gładka na pewnym otoczeniu
+każdego punktu. W zerze $f(0-)=0$ i $f(0+)=1$.
+Dla $u>0$ z twierdzenia o wartości średniej
+otrzymujemy $|e^{-pu}-1|\le pu$,
+natomiast $f(-u)=0$.
+Warunek z Wniosku~\ref{cor:dt-bromwich-holder}
+jest spełniony z $\gamma=1$ w zerze oraz
+w każdym innym punkcie (lokalnie ograniczona
+pochodna daje odpowiednie oszacowanie).
+Wobec tego dla $a>-p$
+\[
+ \lim_{R\to\infty}\frac1{2\pi i}
+   \int_{a-iR}^{a+iR}\frac{e^{st}}{s+p}\,\mathrm ds
+ =\begin{cases}
+ 0,&t<0,\\
+ 1/2,&t=0,\\
+ e^{-pt},&t>0.
+ \end{cases}
+\]
+W szczególności wynik w zerze nie zależy od
+dowolnie przypisanej wartości $f(0)$.
+Możemy również obliczyć tę wartość bezpośrednio.
+Dla $q=a+p>0$ mamy
+\[
+ \begin{aligned}
+ B_{a,R}F(0)
+ &=\frac1{2\pi}\int_{-R}^R
+       \frac{q-i\xi}{q^2+\xi^2}\,\mathrm d\lambda_1(\xi)\\
+ &=\frac1{\pi}\int_0^R\frac{q}{q^2+\xi^2}\,
+                 \mathrm d\lambda_1(\xi)
+ =\frac1\pi\arctan(R/q).
+ \end{aligned}
+\]
+Część urojona znika przez nieparzystość,
+a część rzeczywista dąży do $1/2$.
+Zgodnie z wcześniejszym przykładem całka
+nie jest bezwzględnie zbieżna.
+Co więcej, przy $t=0$ nie istnieją oddzielne
+całki po dodatniej i ujemnej półosi parametru.
+Dla dodatniej półosi mamy
+\[
+ \operatorname{Im}\int_0^R\frac1{q+i\xi}\,
+                               \mathrm d\lambda_1(\xi)
+ =-\int_0^R\frac{\xi}{q^2+\xi^2}\,\mathrm d\lambda_1(\xi)
+ =-\frac12\log\frac{q^2+R^2}{q^2}.
+\]
+Wyrażenie dąży do $-\infty$.
+Na ujemnej półosi część urojona dąży do $+\infty$
+przez nieparzystość. To przykład sytuacji
+z Uwagi~\ref{rem:dt-bromwich-convergence}:
+istnieje granica symetryczna pomimo braku
+zbieżności obu osobno rozpatrywanych całek.
+\end{przyklad}
+
+
+\subsection{Twierdzenie Dirichleta--Jordana}
+
+\begin{lemat}[Oszacowanie całki oscylacyjnej dla funkcji monotonicznej]
+\label{lem:dt-bromwich-monotone}
+Niech $h:(0,d]\to[0,\infty)$ będzie niemalejąca,
+$h(0+)=0$ i $d>0$. Wówczas
+\[
+ \lim_{R\to\infty}\int_0^d h(u)\frac{\sin(Ru)}u\,
+                              \mathrm d\lambda_1(u)=0.
+\]
+\end{lemat}
+\begin{proof}
+Najpierw wykażemy jednostajne oszacowanie
+\[
+ \left|\int_x^y\frac{\sin v}{v}\,\mathrm d\lambda_1(v)\right|
+ \le3,\qquad 0<x<y.
+\]
+Jeżeli $x\ge1$, oszacowanie z dowodu
+Lematu~\ref{lem:dt-bromwich-dirichlet} daje $2/x\le2$.
+Jeżeli $y\le1$, stosujemy $|\sin v|\le v$,
+więc moduł całki nie przekracza $y-x\le1$.
+Jeżeli $x<1<y$, dzielimy całkę w punkcie $1$
+i dodajemy oba oszacowania.
+Przy podstawieniu $v=Ru$ otrzymujemy więc
+dla dowolnego $R>0$ i $0<z<\eta\le d$
+\[
+ |K_R(z)|\le3,\qquad
+ K_R(z)=\int_z^\eta\frac{\sin(Ru)}u\,\mathrm d\lambda_1(u).
+\]
+Na przedziale $[\varepsilon,\eta]$, $0<\varepsilon<\eta$,
+funkcja $K_R$ jest klasy $C^1$ i $K_R(\eta)=0$.
+Funkcja $h$ jest monotoniczna, a zatem ma ograniczone
+wahanie na tym przedziale.
+Całkowanie przez części dla całki Riemanna--Stieltjesa
+daje
+\[
+ \begin{aligned}
+ \int_\varepsilon^\eta h(u)\frac{\sin(Ru)}u\,
+                                 \mathrm d\lambda_1(u)
+ &=h(\varepsilon)K_R(\varepsilon)
+              +\int_\varepsilon^\eta K_R(u)\,\mathrm dh(u).
+ \end{aligned}
+\]
+Całkę po lewej stronie można traktować jako
+całkę Riemanna: funkcja $h$ jest ograniczona na
+$[\varepsilon,\eta]$ i ma co najwyżej przeliczalnie
+wiele punktów nieciągłości, a czynnik
+$\sin(Ru)/u$ jest tam ciągły. Kryterium Lebesgue'a
+całkowalności w sensie Riemanna i zgodność obu
+całek pozwalają zastosować wzór Stieltjesa.
+Całka Stieltjesa istnieje, ponieważ funkcja $K_R$
+jest ciągła, a funkcja $h$ jest niemalejąca.
+Z oszacowania normy całki Stieltjesa otrzymujemy
+\[
+ \left|\int_\varepsilon^\eta h(u)\frac{\sin(Ru)}u\,
+                                 \mathrm d\lambda_1(u)\right|
+ \le3h(\varepsilon)+3(h(\eta)-h(\varepsilon))
+ =3h(\eta).
+\]
+Dla ustalonego $R$ mamy $|\sin(Ru)/u|\le R$,
+więc całka po $(0,\eta)$ jest bezwzględnie
+zbieżna i możemy przejść do granicy
+$\varepsilon\downarrow0$ w powyższym oszacowaniu.
+
+Dla dowolnego $\epsilon>0$ wybieramy $\eta>0$
+takie, że $3h(\eta)<\epsilon$.
+Wówczas całka po $(0,\eta)$ ma moduł mniejszy
+od $\epsilon$ dla każdego $R>0$.
+Na $[\eta,d]$ funkcja $h(u)/u$ jest ograniczona
+i całkowalna. Po przedłużeniu zerem twierdzenie
+Riemanna--Lebesgue'a daje zanikanie całki
+po $[\eta,d]$ przy $R\to\infty$.
+Górna granica modułu całej całki nie przekracza
+zatem $\epsilon$. Dowolność $\epsilon$ kończy dowód.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Dirichleta--Jordana dla całki Bromwicha]
+\label{thm:dt-bromwich-jordan}
+Niech $a\in A(f)$ i $t\in\R$.
+Załóżmy, że $f$ ma ograniczone wahanie na pewnym
+przedziale $[t-d,t+d]$, $d>0$.
+Wówczas istnieją skończone granice jednostronne
+$f(t-)$, $f(t+)$ oraz
+\[
+ \lim_{R\to\infty} B_{a,R}F(t)
+ =\frac{f(t-)+f(t+)}2.
+\]
+\end{twierdzenie}
+\begin{proof}
+Pokażemy najpierw potrzebne własności funkcji
+o ograniczonym wahaniu. Dla rzeczywistej funkcji
+$k$ na $[0,d]$ oznaczmy przez $V(u)$ jej wahanie
+całkowite na $[0,u]$, z $V(0)=0$.
+Dla $0\le x<y\le d$ wykażemy addytywność
+wahania. Do dowolnego podziału $[0,y]$
+dołączamy punkt $x$. Nierówność trójkąta
+pokazuje, że suma przyrostów modułów nie maleje,
+a po dołączeniu $x$ rozdziela się na sumy
+dla $[0,x]$ i $[x,y]$. Po wzięciu supremum
+otrzymujemy $V(y)\le V(x)+\operatorname{Var}_{[x,y]}k$.
+Odwrotnie, dla dowolnego $\epsilon>0$
+wybieramy podziały obu przedziałów,
+których sumy są większe od odpowiednich
+wahań pomniejszonych o $\epsilon$.
+Łącząc je, dostajemy podział $[0,y]$,
+a stąd $V(y)\ge V(x)+\operatorname{Var}_{[x,y]}k-2\epsilon$.
+Przechodząc do granicy $\epsilon\downarrow0$,
+otrzymujemy $V(y)-V(x)=\operatorname{Var}_{[x,y]}k$.
+Stąd $V(y)-V(x)\ge|k(y)-k(x)|$.
+Funkcje $(V+k)/2$ oraz $(V-k)/2$ są niemalejące,
+ograniczone i ich różnica jest równa $k$.
+W szczególności istnieje skończona granica $k(0+)$,
+ponieważ każda ograniczona funkcja monotoniczna
+ma granicę jednostronną. To samo rozumowanie
+stosujemy do części rzeczywistej i urojonej
+funkcji zespolonej.
+
+Niech $g(v)=e^{-av}f(v)$.
+Iloczyn dwóch funkcji o ograniczonym wahaniu
+na przedziale zwartym ma ograniczone wahanie:
+dla dowolnych punktów $x,y$ przedziału
+\[
+ |b(y)c(y)-b(x)c(x)|
+ \le\|b\|_\infty|c(y)-c(x)|
+     +\|c\|_\infty|b(y)-b(x)|.
+\]
+Sumując po podziale i biorąc supremum,
+otrzymujemy skończone oszacowanie wahania
+iloczynu. W naszym przypadku funkcja wykładnicza
+jest klasy $C^1$ na przedziale zwartym, więc
+jej wahanie jest skończone. Zatem $g$ ma ograniczone
+wahanie w otoczeniu $t$, a jej granice jednostronne
+istnieją i wynoszą $g(t\pm)=e^{-at}f(t\pm)$.
+
+W dowodzie Twierdzenia~\ref{thm:dt-bromwich-dini}
+uzyskaliśmy tożsamość
+\[
+ e^{-at}B_{a,R}F(t)=\frac1\pi
+ \int_0^\infty [g(t+u)+g(t-u)]
+                \frac{\sin(Ru)}u\,\mathrm d\lambda_1(u).
+\]
+Rozdzielamy całkę w punkcie $d$.
+Na $[d,\infty)$ funkcja
+$[g(t+u)+g(t-u)]/u$ należy do $L^1$,
+ponieważ jej norma nie przekracza
+$d^{-1}\|g\|_{L^1}$. Ta część całki dąży do zera
+na mocy twierdzenia Riemanna--Lebesgue'a.
+
+Na $(0,d]$ odejmujemy stałą
+$L=g(t+)+g(t-)$.
+Funkcja $k(u)=g(t+u)+g(t-u)-L$
+ma ograniczone wahanie i granicę $0$ przy $u\downarrow0$.
+Dopiszmy $k(0)=0$; zmiana jednej wartości
+może zwiększyć wahanie co najwyżej o skończoną
+wartość. Każdą z części rzeczywistej i urojonej
+rozkładamy w sposób opisany na początku dowodu
+na różnicę dwóch ograniczonych funkcji niemalejących.
+Granice tych dwóch funkcji przy $u\downarrow0$
+są równe, gdyż granica ich różnicy wynosi $0$.
+Odejmując od obu tę wspólną granicę,
+otrzymujemy nieujemne funkcje niemalejące
+o granicy $0$ w zerze, bez zmiany ich różnicy.
+Lemat~\ref{lem:dt-bromwich-monotone}
+zastosowany do czterech takich funkcji daje
+\[
+ \lim_{R\to\infty}\int_0^d k(u)
+                  \frac{\sin(Ru)}u\,\mathrm d\lambda_1(u)=0.
+\]
+Pozostały składnik jest równy
+$L\int_0^{Rd}(\sin v)/v\,\mathrm d\lambda_1(v)$.
+Z Lematu~\ref{lem:dt-bromwich-dirichlet}
+jego granicą jest $L\pi/2$.
+Mnożąc przez $e^{at}/\pi$, otrzymujemy tezę.
+\end{proof}
+
+\begin{przyklad}[Odwracanie transformaty funkcji prostokątnej]
+\label{ex:dt-bromwich-rectangle}
+Niech $0<c<d$ i $f=\chi_{(c,d)}$.
+Dla każdego $a\in\R$ mamy
+$\int_\R e^{-at}|f(t)|\,\mathrm d\lambda_1(t)
+\le(d-c)e^{|a|d}<\infty$, więc $A(f)=\R$.
+Dla $s\ne0$ bezpośrednio całkujemy:
+\[
+ F(s)=\int_c^d e^{-su}\,\mathrm d\lambda_1(u)
+ =\frac{e^{-cs}-e^{-ds}}s.
+\]
+Dla $s=0$ całka wynosi $d-c$, co odpowiada
+granicy powyższego ilorazu w zerze.
+Na każdym przedziale funkcja $f$ ma wahanie
+nie większe niż $2$: wzdłuż rosnącego podziału
+jej wartości mogą zmienić się z $0$ na $1$
+i następnie z $1$ na $0$.
+Z Twierdzenia~\ref{thm:dt-bromwich-jordan}
+dla każdego $a\in\R$ mamy
+\[
+ B_aF(t)=
+ \begin{cases}
+ 1,&c<t<d,\\
+ 1/2,&t=c\text{ lub }t=d,\\
+ 0,&t<c\text{ lub }t>d.
+ \end{cases}
+\]
+Dla $a=0$ i $\xi\ne0$ otrzymujemy
+\[
+ |F(i\xi)|=\frac{2|\sin((d-c)\xi/2)|}{|\xi|}.
+\]
+Niech $m=(d-c)/2>0$. Dla każdego całkowitego
+$n\ge1$ i $\xi\in[(n\pi+\pi/6)/m,(n\pi+5\pi/6)/m]$
+mamy $|\sin(m\xi)|\ge1/2$.
+Całka z $|F(i\xi)|$ po tym przedziale
+jest co najmniej równa jego długości podzielonej
+przez prawy koniec, czyli
+$(2\pi/3)/(n\pi+5\pi/6)$.
+Suma tych dolnych oszacowań jest nieskończona
+przez porównanie z szeregiem harmonicznym.
+Zatem dla prostej $a=0$ zbieżność symetryczna
+nie jest zbieżnością bezwzględną.
+\end{przyklad}
+
+\begin{przyklad}[Ograniczone wahanie bez warunku Diniego]
+\label{ex:dt-bromwich-bv-not-dini}
+Niech $d=e^{-2}$ oraz
+\[
+ f(u)=
+ \begin{cases}
+ 1/\log(1/u),&0<u\le d,\\
+ 0,&u\le0\text{ lub }u>d.
+ \end{cases}
+\]
+Na $(0,d]$ funkcja jest niemalejąca,
+ponieważ jej pochodna wynosi
+$1/(u(\log(1/u))^2)>0$.
+Jej granica w zerze jest równa $0$,
+a wartość w $d$ wynosi $1/2$.
+Funkcja rośnie od $0$ do $1/2$, po czym
+ma skok do $0$, więc jej wahanie na $\R$
+jest równe $1$.
+Jest też ograniczona i ma zwarty nośnik,
+zatem dla każdego $a\in\R$
+\[
+ \int_\R e^{-au}|f(u)|\,\mathrm d\lambda_1(u)
+ \le \frac d2 e^{|a|d}<\infty.
+\]
+Stąd $A(f)=\R$.
+
+Dla $a=0$ oraz $t=0$ warunek Diniego
+nie jest spełniony. Dla $0<\epsilon<d$
+podstawiamy $v=\log(1/u)$:
+\[
+ \int_\epsilon^d\frac{f(u)}u\,\mathrm d\lambda_1(u)
+ =\int_2^{\log(1/\epsilon)}\frac{\mathrm d\lambda_1(v)}v
+ =\log\log(1/\epsilon)-\log 2.
+\]
+Granica przy $\epsilon\downarrow0$ wynosi $+\infty$.
+Całka w warunku Diniego jest zatem nieskończona
+na każdym prawostronnym otoczeniu zera.
+Mimo to z Twierdzenia~\ref{thm:dt-bromwich-jordan}
+mamy $B_a(\mathcal Lf)(0)=0$ dla każdego $a\in\R$,
+gdyż obie granice jednostronne funkcji $f$ są zerowe.
+Twierdzenie Dirichleta--Jordana obejmuje więc
+także funkcje, do których lokalne kryterium
+Diniego nie ma zastosowania.
+\end{przyklad}
+
+
+\subsection{Odwracanie w normie przestrzeni $L^2$}
+
+\begin{twierdzenie}[Odwracanie w przestrzeni z wagą wykładniczą]
+\label{thm:dt-bromwich-l2}
+Niech $a\in A(f)$ i niech
+$g=e^{-a(\cdot)}f\in L^2(\R;\C)$.
+Wówczas $F(a+i\cdot)\in L^2(\R;\C)$ oraz
+\[
+ \int_\R |F(a+i\xi)|^2\,\mathrm d\lambda_1(\xi)
+ =2\pi\int_\R e^{-2at}|f(t)|^2\,\mathrm d\lambda_1(t).
+\]
+Ponadto dla $R>0$ zachodzi dokładna tożsamość
+\[
+ \int_\R e^{-2at}|B_{a,R}F(t)-f(t)|^2
+                                    \,\mathrm d\lambda_1(t)
+ =\frac1{2\pi}\int_{|\xi|>R}|F(a+i\xi)|^2
+                                    \,\mathrm d\lambda_1(\xi).
+\]
+W szczególności całki obcięte zbiegają do $f$
+w normie $L^2(\R,e^{-2at}\,\mathrm d\lambda_1(t))$.
+\end{twierdzenie}
+\begin{proof}
+Z założeń $g\in L^1\cap L^2$.
+Z
+\atlasref{DT-11::prop:dt-fourier-l1-l2-compat}{twierdzenia o zgodności transformat w $L^1$ i $L^2$}
+wynika, że punktowo określona transformata
+$\widehat g$ jest reprezentantem transformaty
+$\mathcal F_2g$ zdefiniowanej w $L^2$.
+Z
+\atlasref{DT-11::thm:plancherel22}{twierdzenia Plancherela}
+mamy $\|\mathcal F_2g\|_{L^2}=\|g\|_{L^2}$.
+Ponieważ $F(a+i\xi)=\sqrt{2\pi}\,\widehat g(\xi)$,
+otrzymujemy pierwszą tożsamość.
+
+Niech $H_R=\chi_{[-R,R]}\widehat g$.
+Funkcja $H_R$ należy do $L^2$.
+Z nierówności Cauchy'ego--Schwarza wynika
+$\|H_R\|_{L^1}\le\sqrt{2R}\|H_R\|_{L^2}$,
+więc $H_R\in L^1\cap L^2$.
+Z twierdzenia o zgodności transformat w $L^1$
+i $L^2$, zastosowanego do $H_R$ i z uwzględnieniem
+odbicia argumentu przy odwracaniu, wynika,
+że $\mathcal F_2^{-1}H_R$ ma ciągłego reprezentanta
+określonego przez bezwzględnie zbieżną całkę.
+Dla tego reprezentanta
+\[
+ \mathcal F_2^{-1}H_R(t)
+ =\frac1{\sqrt{2\pi}}\int_{-R}^R
+                e^{it\xi}\widehat g(\xi)\,\mathrm d\lambda_1(\xi)
+ =e^{-at}B_{a,R}F(t).
+\]
+Korzystając z unitarności odwrotnej transformacji
+Fouriera i równości $\mathcal F_2^{-1}\mathcal F_2g=g$,
+otrzymujemy
+\[
+ \begin{aligned}
+ \|e^{-a(\cdot)}(B_{a,R}F-f)\|_{L^2}^2
+ &=\|\mathcal F_2^{-1}(H_R-\widehat g)\|_{L^2}^2\\
+ &=\|H_R-\widehat g\|_{L^2}^2\\
+ &=\int_{|\xi|>R}|\widehat g(\xi)|^2\,\mathrm d\lambda_1(\xi).
+ \end{aligned}
+\]
+Podstawienie $\widehat g=F(a+i\cdot)/\sqrt{2\pi}$
+daje drugą tożsamość.
+Jej prawa strona dąży do zera z całkowalności
+kwadratu modułu transformaty.
+\end{proof}
+
+\begin{uwaga}
+Zbieżność w normie z
+Twierdzenia~\ref{thm:dt-bromwich-l2}
+nie jest twierdzeniem o zbieżności punktowej
+całej rodziny obcięć dla każdego $t$.
+W szczególności nie rozstrzyga o wartości
+odzyskanej w ustalonym punkcie skoku.
+Dla jednostronnej transformaty stosujemy powyższe
+twierdzenie do przedłużenia funkcji zerem na
+ujemną półprostą; norma obejmuje wówczas
+również błąd odtworzenia na tej półprostej.
+\end{uwaga}
+
+\begin{wniosek}[Odtworzenie prawie wszędzie wzdłuż podciągu]
+\label{cor:dt-bromwich-l2-subsequence}
+Przy założeniach Twierdzenia~\ref{thm:dt-bromwich-l2}
+istnieje rosnący ciąg $R_n\to\infty$ taki, że
+$B_{a,R_n}F(t)\to f(t)$ dla prawie każdego $t\in\R$.
+\end{wniosek}
+\begin{proof}
+Z twierdzenia wybieramy kolejno $R_n>R_{n-1}+1$,
+przyjmując $R_0=0$, tak aby
+\[
+ \int_\R e^{-2at}|B_{a,R_n}F(t)-f(t)|^2
+                         \,\mathrm d\lambda_1(t)\le 2^{-n}.
+\]
+Z twierdzenia Tonellego otrzymujemy
+\[
+ \int_\R\sum_{n=1}^{\infty}
+ e^{-2at}|B_{a,R_n}F(t)-f(t)|^2
+                         \,\mathrm d\lambda_1(t)
+ \le\sum_{n=1}^{\infty}2^{-n}=1.
+\]
+Zatem szereg pod całką jest skończony
+dla prawie każdego $t$. Jego wyrazy dążą
+w tych punktach do zera. Ponieważ
+$e^{-2at}>0$ dla każdego $t$, otrzymujemy
+$B_{a,R_n}F(t)\to f(t)$ prawie wszędzie.
+\end{proof}
+
+\begin{przyklad}[Dokładny błąd odtworzenia w normie]
+\label{ex:dt-bromwich-l2-error}
+Niech $p>0$, $f(t)=e^{-pt}\chi_{(0,\infty)}(t)$
+i $a>-p$. Kładziemy $q=a+p>0$.
+Wówczas $F(a+i\xi)=1/(q+i\xi)$ oraz
+\[
+ \int_\R e^{-2at}|f(t)|^2\,\mathrm d\lambda_1(t)
+ =\int_0^\infty e^{-2qt}\,\mathrm d\lambda_1(t)
+ =\frac1{2q}.
+\]
+Funkcja tłumiona należy więc do $L^1\cap L^2$.
+Z Twierdzenia~\ref{thm:dt-bromwich-l2} mamy
+\[
+ \begin{aligned}
+ \|e^{-a(\cdot)}(B_{a,R}F-f)\|_{L^2}^2
+ &=\frac1\pi\int_R^\infty
+                    \frac{\mathrm d\lambda_1(\xi)}{q^2+\xi^2}\\
+ &=\frac1{\pi q}\left(\frac\pi2-\arctan\frac Rq\right).
+ \end{aligned}
+\]
+Dla $R>0$ różnica kątów w nawiasie wynosi
+$\arctan(q/R)$, ponieważ dla $x>0$
+$\arctan x+\arctan(1/x)=\pi/2$.
+Z nierówności $\arctan x\le x$ dla $x\ge0$
+otrzymujemy
+$\|e^{-a(\cdot)}(B_{a,R}F-f)\|_{L^2}
+\le(\pi R)^{-1/2}$.
+Ponadto $\arctan x/x\to1$ przy $x\downarrow0$,
+gdyż pochodna funkcji $\arctan$ w zerze
+wynosi $1$. Stąd
+\[
+ \lim_{R\to\infty}R
+ \|e^{-a(\cdot)}(B_{a,R}F-f)\|_{L^2}^2=\frac1\pi.
+\]
+Pomimo tej zbieżności w normie i dokładnego
+oszacowania błędu odtworzona wartość w zerze
+jest równa $1/2$, a nie dowolnie przypisanej
+wartości $f(0)$; zob. Przykład~\ref{ex:dt-bromwich-single-jump}.
+\end{przyklad}
+
+\subsection{Przesuwanie konturu całkowania}
+
+\begin{twierdzenie}[Przesunięcie prostej Bromwicha przez bieguny]
+\label{thm:dt-bromwich-contour-shift}
+Niech $a<b$ będą liczbami rzeczywistymi.
+Niech $F$ będzie meromorficzna w otoczeniu
+domkniętego pasa $a\le\operatorname{Re}s\le b$,
+bez biegunów na jego brzegach, z co najwyżej
+skończoną liczbą biegunów $z_1,\ldots,z_m$
+we wnętrzu pasa. Załóżmy, że istnieje ciąg
+$R_n\to\infty$ liczb dodatnich taki, że
+\[
+ \lim_{n\to\infty}\sup_{x\in[a,b]}
+              |F(x\pm iR_n)|=0
+\]
+dla obu znaków.
+Dla ustalonego $t\in\R$ definiujemy obcięte
+całki $B_{a,R}F(t)$ i $B_{b,R}F(t)$ tak jak
+w Definicji~\ref{def:dt-bromwich-truncation},
+również gdy $F$ jest tylko przedłużeniem meromorficznym.
+Wtedy
+\[
+ \lim_{n\to\infty}
+   \bigl(B_{b,R_n}F(t)-B_{a,R_n}F(t)\bigr)
+ =\sum_{j=1}^m\operatorname{Res}_{s=z_j}(e^{st}F(s)).
+\]
+Jeżeli jedna z dwóch całek ma skończoną granicę
+wzdłuż ciągu $R_n$, to druga również ją ma,
+a ich różnica jest równa powyższej sumie.
+Jeżeli założenie o zanikaniu zachodzi dla
+wszystkich $R\to\infty$, to tę samą tezę
+otrzymujemy dla granic symetrycznych bez
+ograniczenia do ciągu.
+\end{twierdzenie}
+\begin{proof}
+Dla dostatecznie dużego $n$ wszystkie bieguny
+we wnętrzu pasa spełniają
+$|\operatorname{Im}z_j|<R_n$.
+Rozważamy prostokąt o wierzchołkach
+$a-iR_n,b-iR_n,b+iR_n,a+iR_n$,
+zorientowany dodatnio, czyli przeciwnie do
+ruchu wskazówek zegara.
+Twierdzenie o residuach daje
+\[
+ \frac1{2\pi i}\int_{\partial Q_n}e^{st}F(s)\,\mathrm ds
+ =\sum_{j=1}^m\operatorname{Res}_{s=z_j}(e^{st}F(s)).
+\]
+Prawy pionowy bok jest zorientowany w górę,
+a lewy w dół, zatem suma ich wkładów wynosi
+$B_{b,R_n}F(t)-B_{a,R_n}F(t)$.
+Na górnym i dolnym boku mamy
+$|e^{st}|=e^{t\operatorname{Re}s}
+\le\max(e^{at},e^{bt})$.
+Każdy z tych boków ma długość $b-a$.
+Moduł sumy wkładów poziomych jest więc
+nie większy niż
+\[
+ \frac{b-a}{2\pi}\max(e^{at},e^{bt})
+ \left(\sup_{x\in[a,b]}|F(x+iR_n)|
+       +\sup_{x\in[a,b]}|F(x-iR_n)|\right).
+\]
+Wyrażenie to dąży do zera na mocy założenia.
+Oznaczmy sumę residuów przez $S(t)$,
+a znormalizowany wkład boków poziomych przez $H_n(t)$.
+Dla każdego dostatecznie dużego $n$ zachodzi
+\[
+ B_{b,R_n}F(t)=B_{a,R_n}F(t)+S(t)-H_n(t).
+\]
+Ponieważ $H_n(t)\to0$, różnica całek dąży do $S(t)$.
+Jeżeli $B_{a,R_n}F(t)\to L$, to z tej równości
+$B_{b,R_n}F(t)\to L+S(t)$.
+Odwrotnie, jeżeli $B_{b,R_n}F(t)\to L$,
+to po przekształceniu równości
+$B_{a,R_n}F(t)\to L-S(t)$. Jeżeli oszacowanie
+obowiązuje dla dowolnych $R\to\infty$, dowód
+stosujemy do wszystkich dostatecznie dużych $R$.
+\end{proof}
+
+\begin{center}
+\begin{minipage}{0.95\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+ \draw[->,gray] (-3,0)--(3.3,0) node[right] {$\operatorname{Re}s$};
+ \draw[->,gray] (0,-2.3)--(0,2.4) node[above] {$\operatorname{Im}s$};
+ \draw[orange!80!black,very thick,->] (-1.9,-1.7)--(2,-1.7);
+ \draw[blue!70!black,very thick,->] (2,-1.7)--(2,1.7);
+ \draw[orange!80!black,very thick,->] (2,1.7)--(-1.9,1.7);
+ \draw[blue!70!black,very thick,->] (-1.9,1.7)--(-1.9,-1.7);
+ \fill[red!70!black] (-0.9,0.65) circle(2.4pt)
+                      node[above left] {$z_1$};
+ \fill[red!70!black] (0.9,-0.65) circle(2.4pt)
+                      node[below right] {$z_2$};
+ \node[below left] at (-1.9,0) {$a$};
+ \node[below right] at (2,0) {$b$};
+ \node[above right] at (2,1.7) {$b+iR$};
+ \node[below right] at (2,-1.7) {$b-iR$};
+\end{tikzpicture}
+
+\small Dodatnio zorientowany prostokąt: prawy bok
+jest całkowany w górę, lewy w dół. Po przesunięciu
+prostej przez bieguny pojawia się suma residuów.
+\end{minipage}
+\end{center}
+
+\begin{wniosek}[Przesunięcie wewnątrz pasa zbieżności]
+\label{cor:dt-bromwich-strip-shift}
+Niech $[a,b]$ będzie zawarty we wnętrzu $A(f)$,
+$a<b$, oraz $F=\mathcal Lf$.
+Wówczas dla każdego $t\in\R$
+\[
+ \lim_{R\to\infty}\bigl(B_{b,R}F(t)-B_{a,R}F(t)\bigr)=0.
+\]
+Jeżeli jedna z granic symetrycznych istnieje,
+to druga istnieje i jest jej równa.
+\end{wniosek}
+\begin{proof}
+Holomorficzność $F$ w otwartym pasie
+zbieżności wynika z
+\atlasref{DT-24::thm:dt-laplace-holomorphic}{twierdzenia o holomorficzności transformaty Laplace'a}.
+W tym pasie nie ma biegunów.
+Z
+\atlasref{DT-24::prop:dt-laplace-uniform-decay}{twierdzenia o jednostajnym zanikaniu w domkniętym podpasie}
+mamy
+$\sup_{x\in[a,b]}|F(x\pm iR)|\to0$
+przy $R\to\infty$.
+Stosujemy Twierdzenie~\ref{thm:dt-bromwich-contour-shift}
+bez biegunów, z granicą po wszystkich $R$.
+\end{proof}
+
+\subsection{Domykanie konturu i obliczanie residuów}
+
+\begin{twierdzenie}[Domykanie konturu w półpłaszczyźnie]
+\label{thm:dt-bromwich-semicircle}
+Niech $F$ będzie meromorficzna w otoczeniu domkniętej
+lewej półpłaszczyzny $\operatorname{Re}s\le a$,
+bez biegunów na prostej $a+i\R$ i ze skończoną
+liczbą biegunów $z_1,\ldots,z_m$ na lewo od niej.
+Załóżmy, że dla pewnych $C>0$, $\eta>0$ i $M>0$
+zachodzi $|F(s)|\le C|s-a|^{-1-\eta}$
+dla $\operatorname{Re}s\le a$, $|s-a|\ge M$.
+Wówczas dla $t\ge0$ zachodzi
+\[
+ B_aF(t)=\sum_{j=1}^m
+                     \operatorname{Res}_{s=z_j}(e^{st}F(s)).
+\]
+Analogicznie, jeżeli powyższe założenia dotyczą
+prawej półpłaszczyzny $\operatorname{Re}s\ge a$,
+to dla $t\le0$ mamy
+\[
+ B_aF(t)=-\sum_{\operatorname{Re}z_j>a}
+                     \operatorname{Res}_{s=z_j}(e^{st}F(s)).
+\]
+W obu przypadkach całka po prostej jest
+bezwzględnie zbieżna.
+\end{twierdzenie}
+\begin{proof}
+Na prostej $s=a+i\xi$ dla $|\xi|\ge M$
+mamy $|F(a+i\xi)|\le C|\xi|^{-1-\eta}$.
+Całka z tej majoranty po ogonie jest skończona,
+gdyż $\eta>0$. Na ograniczonym odcinku
+funkcja $F$ jest ciągła, ponieważ nie ma tam
+biegunów. Zatem całka Bromwicha istnieje
+bezwzględnie.
+
+Wybieramy $R>M$ dostatecznie duże, aby wszystkie
+bieguny lewej półpłaszczyzny leżały w kole
+$|s-a|<R$. Do pionowego odcinka od $a-iR$
+do $a+iR$ dołączamy lewy półokrąg
+\[
+ s=a+Re^{i\theta},\qquad \pi/2\le\theta\le3\pi/2.
+\]
+Otrzymujemy kontur dodatnio zorientowany.
+Dla $t\ge0$ i punktów na półokręgu mamy
+$|e^{st}|=e^{t(a+R\cos\theta)}\le e^{at}$.
+Ponieważ długość łuku wynosi $\pi R$,
+moduł całki po łuku, wraz z czynnikiem
+$(2\pi i)^{-1}$, nie przekracza
+\[
+ \frac{\pi R}{2\pi} e^{at}CR^{-1-\eta}
+ =\frac C2 e^{at}R^{-\eta}.
+\]
+Wyrażenie to dąży do zera przy $R\to\infty$.
+Twierdzenie o residuach daje sumę całki
+po odcinku i całki po łuku równą sumie
+residuów wewnątrz konturu. Przejście do
+granicy dowodzi pierwszego wzoru.
+
+Dla prawej półpłaszczyzny dołączamy prawy
+półokrąg od $a+iR$ do $a-iR$, parametryzowany
+przez $\theta$ malejące od $\pi/2$ do $-\pi/2$.
+Kontur jest ujemnie zorientowany.
+Ponieważ $t\le0$ i $\cos\theta\ge0$,
+ponownie $|e^{st}|\le e^{at}$.
+Oszacowanie całki po łuku jest identyczne,
+a ujemna orientacja zmienia znak sumy residuów.
+\end{proof}
+
+\begin{uwaga}
+Warunek zanikania $O(|s-a|^{-1-\eta})$
+jest wygodnym warunkiem dostatecznym,
+nie warunkiem koniecznym. Jeżeli transformata
+zachowuje się jak $1/s$, powyższe oszacowanie
+daje tylko ograniczoność całki po łuku.
+W takim przypadku trzeba wykorzystać tłumienie
+czynnika $e^{st}$ lub inne twierdzenie
+o odwracaniu. Samo twierdzenie o residuach
+nie zapewnia zanikania całki po łuku.
+\end{uwaga}
+
+\begin{center}
+\begin{minipage}{0.96\linewidth}
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.85]
+ \draw[->,gray] (-3.4,0)--(2.5,0) node[right] {$\operatorname{Re}s$};
+ \draw[->,gray] (0,-2.8)--(0,2.8) node[above] {$\operatorname{Im}s$};
+ \draw[blue!70!black,very thick,->] (0.8,-2.2)--(0.8,2.2);
+ \draw[orange!80!black,very thick,->] (0.8,2.2)
+       arc[start angle=90,end angle=270,radius=2.2];
+ \fill[red!70!black] (-0.8,0.65) circle(2.3pt) node[left] {$z_1$};
+ \fill[red!70!black] (-0.3,-0.65) circle(2.3pt) node[left] {$z_2$};
+ \node[below right] at (0.8,0) {$a$};
+ \node[right] at (0.8,2.2) {$a+iR$};
+ \node[right] at (0.8,-2.2) {$a-iR$};
+\end{tikzpicture}
+
+\small Domknięcie konturu w lewo dla $t>0$.
+Przy spełnieniu hipotez twierdzenia wkład łuku
+dąży do zera, a całka Bromwicha jest sumą residuów.
+\end{minipage}
+\end{center}
+
+\begin{stwierdzenie}[Odwracanie funkcji wymiernej z różnicą stopni co najmniej dwa]
+\label{prop:dt-bromwich-rational}
+Niech $F=P/Q$, gdzie $P,Q$ są wielomianami zespolonymi,
+$P\ne0$, $Q\ne0$, bez wspólnych pierwiastków,
+i $\deg Q\ge\deg P+2$.
+Niech $z_1,\ldots,z_m$ będą różnymi pierwiastkami $Q$
+o krotnościach $k_1,\ldots,k_m$.
+Dla $a>\max_j\operatorname{Re}z_j$ mamy
+\[
+ B_aF(t)=
+ \begin{cases}
+ \displaystyle\sum_{j=1}^m e^{z_jt}
+     \sum_{\ell=1}^{k_j}
+       c_{j,\ell}\dfrac{t^{\ell-1}}{(\ell-1)!},&t>0,\\
+ 0,&t\le0,
+ \end{cases}
+\]
+gdzie liczby $c_{j,\ell}$ są współczynnikami
+rozkładu na ułamki proste
+\[
+ F(s)=\sum_{j=1}^m\sum_{\ell=1}^{k_j}
+                          \frac{c_{j,\ell}}{(s-z_j)^\ell}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Niech $n=\deg Q$ i $d=\deg P$.
+Zapiszmy $Q(s)=q_ns^n+\sum_{j=0}^{n-1}q_js^j$,
+gdzie $q_n\ne0$. Dla $|s|\ge1$
+nierówność trójkąta daje
+\[
+ |Q(s)|\ge |s|^n
+     \left(|q_n|-\sum_{j=0}^{n-1}|q_j||s|^{j-n}\right).
+\]
+Każda potęga $|s|^{j-n}$ w sumie dąży do zera.
+Wybieramy więc $M$ tak, aby dla $|s|\ge M$
+suma nie przekraczała $|q_n|/2$.
+Otrzymujemy $|Q(s)|\ge c|s|^n$,
+gdzie $c=|q_n|/2>0$.
+Podobnie $|P(s)|\le C_0|s|^d$ dla $|s|\ge1$.
+Zatem $|F(s)|\le (C_0/c)|s|^{-2}$ poza pewnym kołem.
+Jeżeli $|s-a|>2|a|$, to
+$|s|\ge|s-a|-|a|>|s-a|/2$,
+więc zachodzą hipotezy
+Twierdzenia~\ref{thm:dt-bromwich-semicircle}
+z $\eta=1$ w obu półpłaszczyznach.
+
+Rozkład na ułamki proste nie zawiera części
+wielomianowej, ponieważ $\deg P<\deg Q$.
+Dla $t>0$ domykamy kontur w lewo.
+W otoczeniu $z_j$ rozwijamy
+\[
+ e^{st}=e^{z_jt}\sum_{h=0}^\infty
+                      \frac{t^h(s-z_j)^h}{h!}.
+\]
+Po pomnożeniu przez $c_{j,\ell}(s-z_j)^{-\ell}$
+współczynnik przy potędze $(s-z_j)^{-1}$
+pochodzi dokładnie z wyrazu $h=\ell-1$.
+Pozostałe ułamki związane z innymi biegunami
+są holomorficzne w otoczeniu $z_j$
+i nie wnoszą wkładu do residuum.
+Otrzymujemy
+\[
+ \operatorname{Res}_{s=z_j}(e^{st}F(s))
+ = e^{z_jt}\sum_{\ell=1}^{k_j}
+           c_{j,\ell}\frac{t^{\ell-1}}{(\ell-1)!}.
+\]
+Dla $t\le0$ domykamy kontur w prawo,
+gdzie nie ma biegunów, więc wynik jest zerowy.
+W szczególności nie potrzeba osobnej umowy
+dotyczącej wartości w zerze.
+\end{proof}
+
+\begin{przyklad}[Biegun prosty i podwójny]
+\label{ex:dt-bromwich-rational-mixed}
+Rozważmy
+\[
+ F(s)=\frac{1}{(s+1)^2(s+3)},\qquad a>-1.
+\]
+Dla $t>0$ domykamy kontur w lewo.
+W biegunie prostym $s=-3$ mamy
+\[
+ \operatorname{Res}_{s=-3}(e^{st}F(s))
+ =\left.\frac{e^{st}}{(s+1)^2}\right|_{s=-3}
+ =\frac14e^{-3t}.
+\]
+W biegunie podwójnym $s=-1$ residuum
+jest współczynnikiem liniowym rozwinięcia
+funkcji $e^{st}/(s+3)$ w tym punkcie.
+Obliczamy jej pochodną:
+\[
+ \left(\frac{e^{st}}{s+3}\right)'
+ =\frac{te^{st}}{s+3}-\frac{e^{st}}{(s+3)^2}.
+\]
+Po podstawieniu $s=-1$ otrzymujemy
+$e^{-t}(t/2-1/4)$.
+Wynika stąd
+\[
+ B_aF(t)=\frac12te^{-t}-\frac14e^{-t}
+                      +\frac14e^{-3t},\qquad t>0.
+\]
+Dla $t\le0$ wynik wynosi zero.
+
+Sprawdźmy niezależnie wynik za pomocą transformacji
+jednostronnej. Dla $\operatorname{Re}s>-1$
+otrzymujemy
+\[
+ \begin{aligned}
+ \mathcal L_+(B_aF)(s)
+ &=\frac{1}{2(s+1)^2}-\frac{1}{4(s+1)}
+                              +\frac{1}{4(s+3)}\\
+ &=\frac{2(s+3)-(s+1)(s+3)+(s+1)^2}
+         {4(s+1)^2(s+3)}\\
+ &=\frac{1}{(s+1)^2(s+3)}.
+ \end{aligned}
+\]
+W ostatnim kroku licznik upraszcza się do $4$.
+Wszystkie całki są bezwzględnie zbieżne
+na wskazanej półpłaszczyźnie.
+\end{przyklad}
+
+\begin{przyklad}[Ta sama funkcja wymierna, różne proste odwracania]
+\label{ex:dt-bromwich-rational-strips}
+Niech $F(s)=1/((s+1)(s-2))$.
+Rozkład na ułamki proste ma postać
+\[
+ F(s)=\frac13\left(\frac1{s-2}-\frac1{s+1}\right).
+\]
+Obliczymy całki Bromwicha na prostych
+położonych w trzech różnych pasach.
+Funkcja $F$ spełnia oszacowanie rzędu
+$|s|^{-2}$ poza pewnym kołem,
+a residua $e^{st}F(s)$ wynoszą
+$e^{2t}/3$ w $2$ oraz $-e^{-t}/3$ w $-1$.
+
+Jeżeli $a>2$, to oba bieguny leżą na lewo
+od prostej. Dla $t>0$ dodajemy oba residua,
+natomiast dla $t<0$ nie ma biegunów
+po prawej stronie. Otrzymujemy
+\[
+ f_1(t)=\tfrac13(e^{2t}-e^{-t})\chi_{(0,\infty)}(t).
+\]
+Jeżeli $-1<a<2$, to dla $t>0$ domknięcie
+w lewo obejmuje wyłącznie biegun $-1$,
+a dla $t<0$ domknięcie w prawo obejmuje
+biegun $2$ z przeciwnym znakiem.
+Stąd
+\[
+ f_2(t)=
+ \begin{cases}
+ -e^{-t}/3,&t>0,\\
+ -1/3,&t=0,\\
+ -e^{2t}/3,&t<0.
+ \end{cases}
+\]
+Jeżeli $a<-1$, to dla $t>0$ nie ma biegunów
+po lewej stronie, a dla $t<0$ bierzemy
+sumę obu residuów z przeciwnym znakiem:
+\[
+ f_3(t)=\tfrac13(e^{-t}-e^{2t})\chi_{(-\infty,0)}(t).
+\]
+Dla $t=0$ możemy domknąć kontur w dowolną
+stronę. Z podanych residuów otrzymujemy
+odpowiednio $0,-1/3,0$; są to wartości
+zapewniające ciągłość wszystkich trzech funkcji.
+
+Wyznaczmy ich dokładne obszary zbieżności.
+Dla $f_1$ na dodatniej półprostej mamy
+$f_1(t)=e^{2t}(1-e^{-3t})/3$.
+Dla $t\ge(\log 2)/3$ czynnik $1-e^{-3t}$
+należy do $[1/2,1]$.
+Zatem na ogonie $f_1$ jest ograniczona
+od dołu przez $e^{2t}/6$, a od góry
+przez $e^{2t}/3$. Po pomnożeniu przez
+$e^{-at}$ widzimy, że $A(f_1)=(2,\infty)$.
+Dla $f_2$ całki po obu półprostych są
+skończone odpowiednio dla $a>-1$ i $a<2$,
+gdyż po odbiciu ujemnej półprostej
+otrzymujemy wykładniki $e^{-(a+1)t}$
+oraz $e^{-(2-a)t}$ dla $t>0$.
+Stąd $A(f_2)=(-1,2)$.
+Wreszcie dla $f_3$ podstawiamy $u=-t>0$:
+\[
+ |f_3(-u)|=\tfrac13e^u(1-e^{-3u}).
+\]
+Dla dużego $u$ czynnik w nawiasie
+należy do $[1/2,1]$.
+Waga ma postać $e^{au}$, a więc całka
+jest skończona dokładnie wtedy, gdy $a+1<0$.
+Otrzymujemy $A(f_3)=(-\infty,-1)$.
+
+W każdym z tych obszarów można obliczyć
+transformatę przez osobne całkowanie
+obu funkcji wykładniczych. Dla $\operatorname{Re}s>2$
+otrzymujemy
+\[
+ \mathcal Lf_1(s)=\frac13
+ \left(\frac1{s-2}-\frac1{s+1}\right)=F(s).
+\]
+Dla $-1<\operatorname{Re}s<2$ po podstawieniu
+$u=-t$ w całce po ujemnej półprostej mamy
+\[
+ \mathcal Lf_2(s)
+ =-\frac{1}{3(s+1)}-\frac{1}{3(2-s)}
+ =F(s).
+\]
+Dla $\operatorname{Re}s<-1$ to samo podstawienie
+daje
+\[
+ \begin{aligned}
+ \mathcal Lf_3(s)
+ &=\frac13\int_0^\infty
+      \left(e^{(s+1)u}-e^{(s-2)u}\right)
+                                   \,\mathrm d\lambda_1(u)\\
+ &=\frac13\left(-\frac1{s+1}+\frac1{s-2}\right)
+ =F(s).
+ \end{aligned}
+\]
+Wszystkie powyższe całki istnieją bezwzględnie
+na odpowiednich pasach, jak wykazano wcześniej.
+Nie ma sprzeczności z jednoznacznością
+transformaty Laplace'a: obszary zbieżności
+trzech funkcji są parami rozłączne.
+\end{przyklad}
+
+\subsection{Domykanie konturu przy wolniejszym zanikaniu transformaty}
+
+\begin{twierdzenie}[Oszacowanie Jordana dla całki Bromwicha]
+\label{thm:dt-bromwich-jordan-arc}
+Niech $F$ będzie meromorficzna w otoczeniu domkniętej
+lewej półpłaszczyzny $\operatorname{Re}s\le a$,
+bez biegunów na jej brzegu, z co najwyżej skończoną
+liczbą biegunów $z_j$ we wnętrzu.
+Załóżmy, że dla pewnych $C,M>0$
+\[
+ |F(s)|\le \frac C{|s-a|},
+ \qquad \operatorname{Re}s\le a,\quad |s-a|\ge M.
+\]
+Wówczas dla każdego $t>0$ istnieje granica symetryczna
+i zachodzi
+\[
+ B_aF(t)=\sum_{\operatorname{Re}z_j<a}
+                \operatorname{Res}_{s=z_j}(e^{st}F(s)).
+\]
+Jeżeli analogiczne hipotezy dotyczą prawej
+półpłaszczyzny, to dla $t<0$ zachodzi
+\[
+ B_aF(t)=-\sum_{\operatorname{Re}z_j>a}
+                \operatorname{Res}_{s=z_j}(e^{st}F(s)).
+\]
+Nie twierdzimy, że całka po prostej jest
+bezwzględnie zbieżna, ani że teza zachodzi dla $t=0$.
+\end{twierdzenie}
+\begin{proof}
+Dla $t>0$ wybieramy $R>M$ dostatecznie duże,
+aby wszystkie bieguny lewej półpłaszczyzny
+znajdowały się wewnątrz koła $|s-a|<R$.
+Do prostej obciętej do odcinka od $a-iR$ do $a+iR$
+dołączamy lewy półokrąg $\gamma_R$ opisany
+parametryzacją $s=a+Re^{i\theta}$,
+$\pi/2\le\theta\le3\pi/2$.
+Pochodna parametryzacji łuku wynosi
+$iRe^{i\theta}$, a jej moduł jest równy $R$.
+Z definicji całki krzywoliniowej i hipotezy
+o $F$ otrzymujemy
+\[
+ \left|\int_{\gamma_R}e^{st}F(s)\,\mathrm ds\right|
+ \le Ce^{at}\int_{\pi/2}^{3\pi/2}
+                             e^{tR\cos\theta}\,\mathrm d\lambda_1(\theta).
+\]
+Podstawienie $\theta=\pi/2+u$ oraz symetria
+sinusa względem $\pi/2$ dają
+\[
+ \int_{\pi/2}^{3\pi/2}e^{tR\cos\theta}\,\mathrm d\lambda_1(\theta)
+ =\int_0^\pi e^{-tR\sin u}\,\mathrm d\lambda_1(u)
+ =2\int_0^{\pi/2} e^{-tR\sin u}\,\mathrm d\lambda_1(u).
+\]
+Na przedziale $[0,\pi/2]$ funkcja sinus
+jest wklęsła, gdyż jej druga pochodna
+wynosi $-\sin u\le0$. Leży zatem nad cięciwą
+łączącą końce wykresu:
+$\sin u\ge 2u/\pi$.
+W konsekwencji
+\[
+ \begin{aligned}
+ 2\int_0^{\pi/2}e^{-tR\sin u}\,\mathrm d\lambda_1(u)
+ &\le2\int_0^{\pi/2}e^{-2tRu/\pi}\,\mathrm d\lambda_1(u)\\
+ &=\frac{\pi}{tR}(1-e^{-tR})
+ \le\frac{\pi}{tR}.
+ \end{aligned}
+\]
+Po uwzględnieniu czynnika $(2\pi i)^{-1}$
+wkład łuku ma moduł nie większy niż
+$Ce^{at}/(2tR)$, więc dąży do zera.
+Dodatnia orientacja konturu i twierdzenie
+o residuach prowadzą do pierwszego wzoru.
+
+Dla $t<0$ domykamy kontur w prawo,
+parametryzując łuk przez malejący kąt
+od $\pi/2$ do $-\pi/2$.
+Po wzięciu modułu całki otrzymujemy
+$Ce^{at}\int_{-\pi/2}^{\pi/2}e^{-|t|R\cos\theta}\,
+\mathrm d\lambda_1(\theta)$.
+Podstawienie $u=\theta+\pi/2$ sprowadza
+to oszacowanie do przypadku wyżej
+z parametrem $|t|$ zamiast $t$.
+Zatem wkład łuku dąży do zera również tutaj.
+Kontur ma orientację ujemną, stąd znak minus
+przed sumą residuów.
+\end{proof}
+
+\begin{stwierdzenie}[Funkcja wymierna z różnicą stopni równą jeden]
+\label{prop:dt-bromwich-rational-simple-decay}
+Niech $F=P/Q$, gdzie $P,Q$ są niezerowymi wielomianami
+zespolonymi bez wspólnych pierwiastków,
+$\deg Q=\deg P+1$. Niech
+\[
+ F(s)=\sum_{j=1}^m\sum_{\ell=1}^{k_j}
+                         \frac{c_{j,\ell}}{(s-z_j)^\ell}
+\]
+będzie rozkładem na ułamki proste, a
+$C$ ilorazem współczynników wiodących $P$ i $Q$.
+Dla $a>\max_j\operatorname{Re}z_j$ zachodzi
+\[
+ B_aF(t)=
+ \begin{cases}
+ \displaystyle\sum_{j=1}^m e^{z_jt}
+   \sum_{\ell=1}^{k_j}
+        c_{j,\ell}\dfrac{t^{\ell-1}}{(\ell-1)!},&t>0,\\
+ C/2,&t=0,\\
+ 0,&t<0.
+ \end{cases}
+\]
+Ponadto całka Bromwicha nie jest bezwzględnie
+zbieżna dla żadnego $t\in\R$.
+\end{stwierdzenie}
+\begin{proof}
+Z oszacowań wielomianów jak w dowodzie
+Stwierdzenia~\ref{prop:dt-bromwich-rational}
+wynika $|F(s)|\le C_0/|s-a|$ dla
+dostatecznie dużego $|s-a|$ i pewnej stałej $C_0$.
+Wzory dla $t>0$ i $t<0$ otrzymujemy więc
+z Twierdzenia~\ref{thm:dt-bromwich-jordan-arc},
+obliczając residua tak samo jak w dowodzie
+Stwierdzenia~\ref{prop:dt-bromwich-rational}.
+Dla $t<0$ suma po prawej stronie prostej
+jest pusta.
+
+Dla $t=0$ wybieramy $p>0$ tak, aby $a+p>0$,
+i rozpatrujemy
+\[
+ G(s)=F(s)-\frac C{s+p}
+     =\frac{(s+p)P(s)-CQ(s)}{(s+p)Q(s)}.
+\]
+Jeżeli $\deg Q=n$, to oba wielomiany w liczniku
+mają stopień $n$ i ten sam współczynnik wiodący,
+więc stopień ich różnicy nie przekracza $n-1$.
+Mianownik ma stopień $n+1$.
+Po ewentualnym skróceniu wspólnych czynników
+funkcja $G$ jest identycznie zerowa albo
+spełnia warunki Stwierdzenia~\ref{prop:dt-bromwich-rational},
+a wszystkie jej bieguny leżą na lewo od prostej
+$a+i\R$. W obu przypadkach $B_aG(0)=0$.
+Z obliczenia w Przykładzie~\ref{ex:dt-bromwich-single-jump}
+mamy
+\[
+ B_{a,R}\left(\frac C{s+p}\right)(0)
+ =\frac C\pi\arctan\frac R{a+p}\longrightarrow\frac C2.
+\]
+Liniowość całek po skończonych odcinkach
+i istnienie obu granic dowodzą wzoru w zerze.
+
+Dzieląc licznik i mianownik $sP(s)/Q(s)$
+przez $s^n$, otrzymujemy iloraz wyrażeń
+dążących odpowiednio do współczynnika
+wiodącego $P$ oraz niezerowego współczynnika
+wiodącego $Q$. Zatem $sF(s)\to C\ne0$
+przy $|s|\to\infty$ i
+dla dostatecznie dużego $|\xi|$ mamy
+$|F(a+i\xi)|\ge |C|/(2|a+i\xi|)$.
+Dla $|\xi|\ge\max(1,|a|)$ zachodzi
+$|a+i\xi|\le\sqrt2|\xi|$.
+Zatem całka z modułu $F(a+i\xi)$
+jest nieskończona przez porównanie
+z całką z $1/|\xi|$ na ogonie.
+Mnożenie przez $e^{(a+i\xi)t}$ zmienia moduł
+wyłącznie o dodatni czynnik $e^{at}$,
+więc nie przywraca bezwzględnej zbieżności.
+
+Z rozkładu na ułamki proste, po pomnożeniu
+przez $s$ i przejściu do granicy $|s|\to\infty$,
+otrzymujemy również $C=\sum_{j=1}^m c_{j,1}$.
+Wartość $C/2$ jest zatem średnią granicy
+lewostronnej $0$ i prawostronnej $C$ funkcji
+opisanej wzorem dla $t\ne0$.
+\end{proof}
+
+\begin{przyklad}[Opóźniona funkcja wykładnicza]
+\label{ex:dt-bromwich-delay}
+Niech $p>0$, $h>0$ i
+$F(s)=e^{-hs}/(s+p)$ dla $\operatorname{Re}s>-p$.
+Jest to transformata funkcji
+$f(t)=e^{-p(t-h)}\chi_{(h,\infty)}(t)$.
+Istotnie, po podstawieniu $u=t-h$ otrzymujemy
+\[
+ \int_h^\infty e^{-st}e^{-p(t-h)}\,\mathrm d\lambda_1(t)
+ =e^{-hs}\int_0^\infty e^{-(s+p)u}\,\mathrm d\lambda_1(u)
+ =\frac{e^{-hs}}{s+p}.
+\]
+Analogiczne podstawienie w całce z modułu
+dla rzeczywistego $a$ daje
+$e^{-ah}\int_0^\infty e^{-(a+p)u}\,\mathrm d\lambda_1(u)$,
+więc $A(f)=(-p,\infty)$.
+
+Ustalmy $a>-p$. Dla każdego $R>0$ mamy dokładną tożsamość
+\[
+ B_{a,R}F(t)=\frac1{2\pi i}
+    \int_{a-iR}^{a+iR}\frac{e^{s(t-h)}}{s+p}\,\mathrm ds.
+\]
+Nie stosujemy oszacowania łuku do samej $F$,
+ponieważ czynnik $e^{-hs}$ może rosnąć
+w lewej półpłaszczyźnie. Zamiast tego
+stosujemy Twierdzenie~\ref{thm:dt-bromwich-jordan-arc}
+do funkcji $(s+p)^{-1}$ z parametrem $t-h$.
+Dla $|s-a|\ge2(a+p)$ nierówność trójkąta daje
+$|s+p|\ge |s-a|-(a+p)\ge|s-a|/2$.
+Hipoteza o zanikaniu jest więc spełniona.
+
+Jeżeli $t>h$, domykamy kontur w lewo;
+jedyny biegun $-p$ ma residuum $e^{-p(t-h)}$.
+Jeżeli $t<h$, domykamy kontur w prawo;
+nie ma tam biegunów, więc granica wynosi zero.
+Dla $t=h$ bezpośrednio otrzymujemy
+$B_{a,R}F(h)=\pi^{-1}\arctan(R/(a+p))$,
+co dąży do $1/2$.
+W rezultacie
+\[
+ B_aF(t)=
+ \begin{cases}
+ 0,&t<h,\\
+ 1/2,&t=h,\\
+ e^{-p(t-h)},&t>h.
+ \end{cases}
+\]
+Wybór półpłaszczyzny zależy tutaj od znaku
+$t-h$, a nie od znaku samego $t$.
+\end{przyklad}
+
+\begin{uwaga}[Wybór sposobu odwracania]
+W praktyce najpierw ustalamy obszar zbieżności
+transformaty i wybieramy prostą w tym obszarze.
+Jeżeli transformata na tej prostej należy do $L^1$,
+stosujemy Twierdzenie~\ref{thm:dt-bromwich-l1}.
+Przy lokalnie ograniczonym wahaniu możemy użyć
+Twierdzenia~\ref{thm:dt-bromwich-jordan}, również
+w punktach skoku. Jeżeli funkcja $e^{-a(\cdot)}f$ należy
+do $L^1\cap L^2$, a transformata nie musi
+być całkowalna na prostej,
+Twierdzenie~\ref{thm:dt-bromwich-l2}
+zapewnia odtworzenie w normie ważonej.
+Metoda residuów wymaga dodatkowo kontroli
+przedłużenia meromorficznego i całek po łukach
+lub bokach poziomych.
+Żaden z tych sposobów nie pozwala zastąpić
+informacji o obszarze zbieżności samym
+wyrażeniem analitycznym transformaty.
+\end{uwaga}

@@ -1,0 +1,433 @@
+\section{Dyskretna transformacja Fouriera}
+\label{sec:ha-discrete-fourier}
+
+Dyskretna transformacja Fouriera (DFT) jest zmianą
+współrzędnych w skończenie wymiarowej przestrzeni
+funkcji na grupie cyklicznej. W odróżnieniu od szeregów
+Fouriera na torusie wszystkie sumy są skończone.
+Ustalamy, że $N\ge1$ jest liczbą całkowitą
+(długością wektora próbek); stwierdzenia dotyczą wszystkich
+takich $N$, o ile nie narzucamy dodatkowych warunków. Przyjmujemy normalizację stosowaną
+w obliczeniach: transformacja prosta nie zawiera czynnika
+normalizującego, a transformacja odwrotna zawiera czynnik $1/N$.
+
+\subsection{Grupa cykliczna i ortogonalność charakterów}
+
+\begin{definicja}[Dyskretna transformacja Fouriera]
+\label{def:ha-dft}
+Dla $N\ge1$ niech $\omega_N=e^{2\pi i/N}\in\C$.
+Utożsamiamy $\C^N$ z przestrzenią funkcji
+$\mathbb Z/N\mathbb Z\to\C$ na addytywnej grupie cyklicznej,
+zapisując dla $x\in\C^N$ wektor $x=(x_0,\ldots,x_{N-1})$.
+Przez $[j]$ oznaczamy klasę reszt liczby całkowitej $j$ modulo $N$,
+reprezentowaną przez dokładnie jeden element $\{0,\ldots,N-1\}$;
+indeksy interpretujemy modulo $N$.
+Dyskretną transformacją Fouriera nazywamy odwzorowanie
+$\mathcal F_N:\C^N\to\C^N$, $x\mapsto X$,
+określone dla każdego $x\in\C^N$ wzorem
+\[
+ X_k=(\mathcal F_N x)_k
+ =\sum_{j=0}^{N-1}x_j\omega_N^{-jk},
+ \qquad k\in\{0,\ldots,N-1\}.
+\]
+Wektor $X$ nazywamy dyskretną transformatą Fouriera wektora $x$.
+\end{definicja}
+
+Dla $k\in\mathbb Z$ funkcję
+$\chi_k:\mathbb Z/N\mathbb Z\to\{z\in\C:|z|=1\}$,
+$\chi_k([j])=\omega_N^{jk}$, nazywamy charakterem
+grupy cyklicznej odpowiadającym indeksowi $k$.
+Wzór jest niezależny od reprezentanta $j$, ponieważ
+$\omega_N^{Nk}=1$, a dla dowolnych $j,\ell\in\mathbb Z$
+mamy $\chi_k([j+\ell])=\chi_k([j])\chi_k([\ell])$,
+więc jest homomorfizmem do grupy multiplikatywnej okręgu.
+
+\begin{lemat}[Ortogonalność charakterów grupy cyklicznej]
+\label{lem:ha-dft-orthogonality}
+Dla wszystkich $k,\ell\in\mathbb Z$ zachodzi
+\[
+ \sum_{j=0}^{N-1}\omega_N^{j(k-\ell)}
+ =
+ \begin{cases}
+ N,&k\equiv\ell\pmod N,\\
+ 0,&k\not\equiv\ell\pmod N.
+ \end{cases}
+\]
+W szczególności wektory
+$u_k=(N^{-1/2}\omega_N^{jk})_{j=0}^{N-1}$,
+$0\le k<N$, tworzą bazę ortonormalną $\C^N$
+względem iloczynu skalarnego
+$\langle x,y\rangle=\sum_{j=0}^{N-1}x_j\overline{y_j}$
+dla $x,y\in\C^N$ (liniowego w pierwszej zmiennej).
+Odpowiadającą mu normę euklidesową oznaczamy przez
+$\|x\|_2=(\sum_{j=0}^{N-1}|x_j|^2)^{1/2}$.
+\end{lemat}
+\begin{proof}
+Jeżeli $k-\ell$ jest podzielne przez $N$, każdy
+składnik sumy jest równy $1$.
+W przeciwnym przypadku $q=\omega_N^{k-\ell}\ne1$,
+ale $q^N=1$. Zatem
+\[
+ (1-q)\sum_{j=0}^{N-1}q^j=1-q^N=0.
+\]
+Dzieląc przez $1-q$, otrzymujemy drugą wartość sumy.
+Dla $N=1$ zachodzi wyłącznie pierwszy przypadek.
+Dla $0\le k,\ell<N$ stosujemy ten wzór do iloczynu skalarnego:
+$\langle u_k,u_\ell\rangle=N^{-1}\sum_{j=0}^{N-1}
+\omega_N^{j(k-\ell)}=\delta_{k\ell}$,
+gdzie $\delta_{k\ell}$ jest symbolem Kroneckera
+(równym $1$ dla $k=\ell$ i $0$ dla $k\ne\ell$).
+Układ ma $N$ elementów i jest liniowo niezależny:
+iloczyn skalarny kombinacji liniowej z $u_\ell$
+wyodrębnia współczynnik tej kombinacji.
+Ponieważ $\dim\C^N=N$, układ jest bazą.
+\end{proof}
+
+\subsection{Odwrotność i tożsamość Parsevala}
+
+\begin{twierdzenie}[Wzór odwrotny DFT]
+\label{thm:ha-dft-inverse}
+Odwzorowanie $\mathcal F_N:\C^N\to\C^N$ jest
+$\C$-liniowym izomorfizmem. Jego odwrotność
+$\mathcal F_N^{-1}:\C^N\to\C^N$, $X\mapsto x$,
+dana jest dla każdego $X\in\C^N$ wzorem
+\[
+ x_j=\frac1N\sum_{k=0}^{N-1}X_k\omega_N^{jk},
+ \qquad 0\le j<N.
+\]
+Jeżeli $M_N=(\omega_N^{-jk})_{k,j=0}^{N-1}\in\C^{N\times N}$
+jest macierzą DFT (w bazie standardowej, z indeksem wiersza $k$
+i kolumny $j$), to $M_N^{-1}=N^{-1}M_N^*$,
+gdzie $M_N^*$ oznacza macierz sprzężoną i transponowaną.
+\end{twierdzenie}
+\begin{proof}
+Liniowość $\mathcal F_N$ wynika z liniowości skończonych
+sum we wszystkich współrzędnych.
+Niech $x\in\C^N$, $X=\mathcal F_Nx$ i $0\le j<N$.
+Podstawiając definicję $X_k$ i zmieniając kolejność
+skończonych sum, otrzymujemy
+\begin{align*}
+ \frac1N\sum_{k=0}^{N-1}X_k\omega_N^{jk}
+ &=\frac1N\sum_{\ell=0}^{N-1}x_\ell
+   \sum_{k=0}^{N-1}\omega_N^{(j-\ell)k}\\
+ &=\frac1N\sum_{\ell=0}^{N-1}x_\ell N\delta_{j\ell}
+ =x_j,
+\end{align*}
+gdzie użyliśmy Lematu~\ref{lem:ha-dft-orthogonality}
+dla $0\le j,\ell<N$.
+Odwzorowanie określone prawą stroną jest więc lewą
+odwrotnością DFT. Stąd DFT jest iniekcją, a jako
+endomorfizm przestrzeni skończenie wymiarowej jest
+również surjekcją. Macierz odwrotności ma elementy
+$N^{-1}\omega_N^{jk}$, czyli jest równa $N^{-1}M_N^*$.
+\end{proof}
+
+\begin{twierdzenie}[Dyskretna tożsamość Parsevala]
+\label{thm:ha-dft-parseval}
+Dla $x,y\in\C^N$ oraz $X=\mathcal F_Nx$, $Y=\mathcal F_Ny$
+zachodzi
+\[
+ \langle x,y\rangle=\frac1N\sum_{k=0}^{N-1}
+ X_k\overline{Y_k},\qquad
+ \|x\|_2^2=\frac1N\|X\|_2^2.
+\]
+W konsekwencji $N^{-1/2}\mathcal F_N:\C^N\to\C^N$ jest
+operatorem unitarnym względem powyższego iloczynu skalarnego.
+Jeśli $m_N$ jest unormowaną miarą Haara na grupie
+$\mathbb Z/N\mathbb Z$, nadającą każdemu elementowi masę $1/N$,
+to współczynniki Fouriera względem charakterów $\chi_k$
+są równe $\int_{\mathbb Z/N\mathbb Z}x\overline{\chi_k}\,\mathrm dm_N=X_k/N$
+dla $0\le k<N$.
+\end{twierdzenie}
+\begin{proof}
+Ponieważ $M_N^*M_N=NI_N$ ($I_N$ jest macierzą jednostkową)
+na mocy
+Twierdzenia~\ref{thm:ha-dft-inverse}, mamy
+\[
+ \langle M_Nx,M_Ny\rangle
+ =\langle x,M_N^*M_Ny\rangle
+ =N\langle x,y\rangle.
+\]
+Po podzieleniu przez $N$ otrzymujemy pierwszą tożsamość.
+Biorąc $y=x$, otrzymujemy drugą. Skalowanie przez
+$N^{-1/2}$ daje izometrię liniową, która jest
+surjekcją na mocy wzoru odwrotnego, a więc operatorem
+unitarnym. Miara $m_N$ jest unormowaną miarą Haara,
+ponieważ translacje permutują elementy o jednakowej masie,
+a masa całej grupy wynosi $N/N=1$.
+Dla każdego $0\le k<N$ mamy
+\[
+ \int_{\mathbb Z/N\mathbb Z}
+ x(j)\omega_N^{-jk}\,\mathrm dm_N(j)
+ =\frac1N\sum_{j=0}^{N-1}x_j\omega_N^{-jk}
+ =X_k/N.
+\]
+\end{proof}
+
+\begin{przyklad}[DFT czterech próbek]
+\label{ex:ha-dft-four-samples}
+Niech $N=4$, $x=(1,2,0,-1)\in\C^4$ i $X=\mathcal F_4x$.
+Wówczas $\omega_4=i$ i z Definicji~\ref{def:ha-dft} otrzymujemy
+\begin{align*}
+ X_0&=1+2+0-1=2,\\
+ X_1&=1-2i+0-i=1-3i,\\
+ X_2&=1-2+0+1=0,\\
+ X_3&=1+2i+0+i=1+3i.
+\end{align*}
+Stosując Twierdzenie~\ref{thm:ha-dft-inverse}, otrzymujemy
+\begin{align*}
+ x_0&=(2+1-3i+1+3i)/4=1,\\
+ x_1&=(2+i(1-3i)-i(1+3i))/4=2,\\
+ x_2&=(2-(1-3i)-(1+3i))/4=0,\\
+ x_3&=(2-i(1-3i)+i(1+3i))/4=-1.
+\end{align*}
+Norma wektora początkowego spełnia
+$\|x\|_2^2=1+4+0+1=6$, podczas gdy
+$\|X\|_2^2=4+10+0+10=24$.
+Zatem współczynnik $1/N=1/4$ w tożsamości Parsevala
+jest niezbędny w przyjętej normalizacji.
+\end{przyklad}
+
+\subsection{Przesunięcia, modulacje i symetria}
+
+\begin{stwierdzenie}[Podstawowe własności DFT]
+\label{prop:ha-dft-symmetries}
+Niech $a,b\in\mathbb Z$. Definiujemy przesunięcie
+$T_a:\C^N\to\C^N$ oraz modulację $\mathcal M_b:\C^N\to\C^N$
+przez $(T_ax)_j=x_{j-a}$ i $(\mathcal M_bx)_j=\omega_N^{bj}x_j$
+dla $x\in\C^N$ i $0\le j<N$.
+Indeks $j-a$ odczytujemy modulo $N$, a modulację oznaczamy
+przez $\mathcal M_b$, aby odróżnić ją od macierzy DFT $M_N$.
+Dla $X=\mathcal F_Nx$, $x\in\C^N$, i $0\le k<N$ zachodzi
+\[
+ (\mathcal F_NT_ax)_k=\omega_N^{-ak}X_k,\qquad
+ (\mathcal F_N\mathcal M_bx)_k=X_{k-b}.
+\]
+Ponadto
+$(\mathcal F_N\overline{x})_k=\overline{X_{-k}}$,
+gdzie $\overline{x}=(\overline{x_j})_{j=0}^{N-1}$.
+W szczególności $x\in\R^N$ wtedy i tylko wtedy,
+gdy $X_{-k}=\overline{X_k}$ dla każdego $0\le k<N$.
+\end{stwierdzenie}
+\begin{proof}
+Zmiana indeksu $\ell=j-a$ jest permutacją zbioru klas
+reszt modulo $N$, więc (sumy po $j,\ell$ biegną od $0$ do $N-1$)
+\[
+ \sum_j x_{j-a}\omega_N^{-jk}
+ =\omega_N^{-ak}\sum_\ell x_\ell\omega_N^{-\ell k}.
+\]
+Wstawiając modulację do definicji, dostajemy
+$\sum_j x_j\omega_N^{-j(k-b)}=X_{k-b}$.
+Sprzężenie definicji daje
+$\overline{X_{-k}}=\sum_j\overline{x_j}\omega_N^{-jk}$.
+Jeżeli $x=\overline{x}$, wynika stąd żądana symetria.
+Odwrotnie, symetria daje
+$\mathcal F_N\overline{x}=\mathcal F_Nx$,
+a iniektywność DFT z Twierdzenia~\ref{thm:ha-dft-inverse}
+pociąga $x=\overline{x}$.
+\end{proof}
+
+\begin{przyklad}[Dyskretna fala harmoniczna]
+\label{ex:ha-dft-harmonic}
+Dla $N=8$ niech $x\in\R^8$ będzie wektorem o współrzędnych
+$x_j=2+3\cos(2\pi j/8)$, $0\le j<8$, i niech $X=\mathcal F_8x$.
+Ze wzoru Eulera mamy
+$x_j=2+\frac32\omega_8^j+\frac32\omega_8^{-j}$.
+Podstawiając rozwinięcie do definicji DFT, dostajemy
+dla każdego $0\le k<8$
+\[
+ X_k=2\sum_{j=0}^7\omega_8^{-jk}
+ +\frac32\sum_{j=0}^7\omega_8^{j(1-k)}
+ +\frac32\sum_{j=0}^7\omega_8^{-j(1+k)}.
+\]
+Na mocy Lematu~\ref{lem:ha-dft-orthogonality}
+pierwsza suma jest równa $8$ tylko dla $k=0$,
+druga tylko dla $k=1$, a trzecia tylko dla $k=7$;
+w pozostałych przypadkach odpowiednie sumy znikają.
+Stąd
+\[
+ X_0=16,\qquad X_1=X_7=12,
+ \qquad X_k=0\quad(k=2,\ldots,6).
+\]
+Przesunięcie $T_2$ o dwie próbki
+(Stwierdzenie~\ref{prop:ha-dft-symmetries}) mnoży współczynnik $X_1$
+przez $\omega_8^{-2}=-i$, a $X_7$ przez
+$\omega_8^{-14}=i$. Pozostają więc współczynniki
+$16,-12i,12i$ odpowiednio przy indeksach $0,1,7$.
+Twierdzenie~\ref{thm:ha-dft-inverse} daje dla $0\le j<8$
+\begin{align*}
+ (T_2x)_j
+ &=\frac18(16-12i\omega_8^j+12i\omega_8^{-j})\\
+ &=2+\frac{3}{2i}(\omega_8^j-\omega_8^{-j})
+ =2+3\sin(2\pi j/8).
+\end{align*}
+Z Twierdzenia~\ref{thm:ha-dft-parseval} mamy
+$\|x\|_2^2=(256+144+144)/8=68$.
+Średnia kwadratów rzeczywistych próbek,
+$8^{-1}\sum_{j=0}^7x_j^2$, wynosi $68/8=17/2$.
+Przesunięcie zachowuje tę wartość, ponieważ permutuje
+próbki; zmienia fazy współczynników o indeksach $1$ i $7$,
+natomiast współczynnik stały pozostaje bez zmian.
+\end{przyklad}
+
+\subsection{Splot cykliczny i liniowy}
+
+\begin{definicja}[Splot cykliczny]
+\label{def:ha-dft-cyclic-convolution}
+Splot cykliczny jest operacją
+$*_N:\C^N\times\C^N\to\C^N$, określoną dla
+$x,y\in\C^N$ wzorem
+\[
+ (x*_Ny)_j=\sum_{\ell=0}^{N-1}x_\ell y_{j-\ell},
+ \qquad 0\le j<N,
+\]
+gdzie indeks $j-\ell$ odczytujemy modulo $N$.
+Nie stosujemy tutaj czynnika $1/N$.
+\end{definicja}
+
+\begin{twierdzenie}[Twierdzenie o splocie dla DFT]
+\label{thm:ha-dft-convolution}
+Dla $x,y\in\C^N$ oraz $X=\mathcal F_Nx$, $Y=\mathcal F_Ny$
+i każdego $0\le k<N$ zachodzi
+\[
+ (\mathcal F_N(x*_Ny))_k=X_kY_k.
+\]
+Ponadto dla iloczynu współrzędnych
+$xy=(x_jy_j)_{j=0}^{N-1}\in\C^N$
+mamy
+\[
+ \mathcal F_N(xy)=\frac1N(X*_NY).
+\]
+\end{twierdzenie}
+\begin{proof}
+Wszystkie sumy są skończone. Zmieniając ich kolejność
+i podstawiając $m=j-\ell$ modulo $N$, dostajemy
+(sumy po $j,\ell,m$ biegną po reprezentantach $0,\ldots,N-1$)
+\begin{align*}
+ (\mathcal F_N(x*_Ny))_k
+ &=\sum_j\sum_\ell x_\ell y_{j-\ell}\omega_N^{-jk}\\
+ &=\sum_\ell x_\ell\omega_N^{-\ell k}
+   \sum_m y_m\omega_N^{-mk}=X_kY_k.
+\end{align*}
+Dla drugiej tożsamości wstawiamy dwukrotnie wzór odwrotny
+z Twierdzenia~\ref{thm:ha-dft-inverse}, dla każdego $0\le j<N$:
+\[
+ x_jy_j=\frac1{N^2}\sum_{\ell,m=0}^{N-1}
+ X_\ell Y_m\omega_N^{j(\ell+m)}.
+\]
+Mnożymy przez $\omega_N^{-jk}$ i sumujemy po $j$.
+Lemat~\ref{lem:ha-dft-orthogonality} pokazuje, że
+suma wewnętrzna jest równa $N$ dokładnie wtedy,
+gdy $\ell+m\equiv k\pmod N$, a w przeciwnym razie zeru.
+Pozostaje więc
+$N^{-1}\sum_\ell X_\ell Y_{k-\ell}$.
+\end{proof}
+
+\begin{stwierdzenie}[Splot liniowy przez dopełnienie zerami]
+\label{prop:ha-dft-zero-padding}
+Niech $m,n\ge1$ będą liczbami całkowitymi i niech
+$a=(a_0,\ldots,a_{m-1})\in\C^m$,
+$b=(b_0,\ldots,b_{n-1})\in\C^n$.
+Rozszerzamy obie rodziny do funkcji $\mathbb Z\to\C$,
+przyjmując wartość zero poza ich zakresami i zachowując oznaczenia $a,b$.
+Ich splot liniowy to ciąg $c:\mathbb Z\to\C$ określony wzorem
+\[
+ c_j=\sum_{\ell\in\mathbb Z}a_\ell b_{j-\ell},
+ \qquad j\in\mathbb Z.
+\]
+Suma ma skończenie wiele niezerowych składników.
+Ciąg $c$ znika poza $\{0,\ldots,m+n-2\}$.
+Dla $N\ge\max(m,n)$ oznaczamy przez
+$a^{[N]}=(a_0,\ldots,a_{N-1})\in\C^N$,
+$b^{[N]}=(b_0,\ldots,b_{N-1})\in\C^N$
+wektory dopełnione zerami do długości $N$.
+Jeżeli dodatkowo $N\ge m+n-1$, to zachodzi
+$a^{[N]}*_N b^{[N]}=(c_0,\ldots,c_{N-1})\in\C^N$.
+\end{stwierdzenie}
+\begin{proof}
+Niezerowy składnik splotu liniowego wymaga
+$0\le\ell<m$ i $0\le j-\ell<n$.
+Stąd $0\le j\le m+n-2$.
+Dla dowolnego całkowitego $N\ge\max(m,n)$ i $0\le j<N$
+splot cykliczny dopełnionych wektorów ma postać
+\[
+ (a^{[N]}*_N b^{[N]})_j
+ =\sum_{\substack{0\le\ell<m,\ 0\le r<n\\
+                  \ell+r\equiv j\pmod N}}a_\ell b_r
+ =\sum_{q\in\mathbb Z}c_{j+qN}.
+\]
+W pierwszej równości każdej klasie $j-\ell$ odpowiada
+dokładnie jeden reprezentant z $\{0,\ldots,N-1\}$,
+a poza zakresem $0\le r<n$ wyraz jest zerowy.
+W drugiej grupujemy pary indeksów według wartości
+$\ell+r=j+qN$; suma jest skończona z ograniczenia nośnika $c$.
+Jeżeli $N\ge m+n-1$, wszystkie niezerowe
+$c_k$ mają indeksy $0\le k<N$.
+W sumie pozostaje więc tylko wyraz $q=0$.
+Twierdzenie~\ref{thm:ha-dft-convolution} pozwala
+obliczyć wynik przez DFT obu dopełnionych wektorów,
+iloczyn współrzędnych i odwrotną DFT.
+\end{proof}
+
+\begin{przyklad}[Splot i zawijanie indeksów]
+\label{ex:ha-dft-padding}
+Niech $a=(1,2)$, $b=(3,4)$ będą wektorami z $\C^2$,
+rozszerzonymi zerami na $\mathbb Z$ zgodnie z poprzednim
+stwierdzeniem.
+Splot liniowy ma współczynniki
+\[
+ c_0=3,\qquad c_1=1\cdot4+2\cdot3=10,
+ \qquad c_2=2\cdot4=8.
+\]
+Dla długości $N=2$ splot cykliczny
+$a*_2 b=(3+8,10)=(11,10)$, ponieważ
+według wzoru z dowodu Stwierdzenia~\ref{prop:ha-dft-zero-padding}
+indeks $2$ wnosi swój wkład do indeksu $0$ modulo $2$.
+Sprawdzimy teraz wynik dla $N=4$.
+Wektory dopełnione zerami to $a^{[4]}=(1,2,0,0)$
+i $b^{[4]}=(3,4,0,0)$.
+Ich transformaty $A=\mathcal F_4a^{[4]}$ i $B=\mathcal F_4b^{[4]}$
+wynoszą
+\[
+ A=(3,1-2i,-1,1+2i),\quad
+ B=(7,3-4i,-1,3+4i).
+\]
+Iloczyn współrzędnych $C=AB\in\C^4$ daje
+\begin{align*}
+ C_0&=3\cdot7=21,\\
+ C_1&=(1-2i)(3-4i)=3-10i-8=-5-10i,\\
+ C_2&=(-1)(-1)=1,\\
+ C_3&=\overline{C_1}=-5+10i.
+\end{align*}
+Zatem $C=(21,-5-10i,1,-5+10i)$.
+Z Twierdzeń~\ref{thm:ha-dft-convolution}
+i~\ref{thm:ha-dft-inverse} otrzymujemy współrzędne
+$\mathcal F_4^{-1}C=(c_0,c_1,c_2,c_3)$:
+\begin{align*}
+ c_0&=(21-5-10i+1-5+10i)/4=3,\\
+ c_1&=(21+i(-5-10i)-1-i(-5+10i))/4=10,\\
+ c_2&=(21-(-5-10i)+1-(-5+10i))/4=8,\\
+ c_3&=(21-i(-5-10i)-1+i(-5+10i))/4=0.
+\end{align*}
+Otrzymaliśmy dokładnie splot liniowy z dodatkowym zerem.
+\end{przyklad}
+
+\subsection{Koszt bezpośredniego obliczenia}
+
+Z definicji DFT wynika algorytm obliczający każdy
+z $N$ współczynników za pomocą $N$ iloczynów i $N-1$
+dodawań, gdy czynniki $\omega_N^{-jk}$ są dostępne.
+Łącznie daje to $N^2$ iloczynów oraz $N(N-1)$ dodawań,
+czyli $O(N^2)$ operacji arytmetycznych w $\C$ przy
+jednostkowym koszcie każdej z nich.
+Liczby te dotyczą bezpośredniej realizacji wzoru (wliczamy
+mnożenie przez $1$), a nie dolnego ograniczenia kosztu każdego
+algorytmu. Odwrotną DFT obliczamy za pomocą analogicznych sum
+z czynnikiem $\omega_N^{jk}$ oraz dodatkowych $N$ mnożeń przez $1/N$,
+więc jej koszt także wynosi $O(N^2)$ w tym modelu.
+W przypadku $N=1$ transformacja jest identycznością.
+W HA-08 (twierdzenie o koszcie FFT dla długości będącej
+potęgą dwójki) wykorzystamy strukturę macierzy DFT,
+aby dla długości $N=2^m$, gdzie $m\ge1$ jest liczbą całkowitą,
+zmniejszyć koszt do $O(N\log N)$ przy dostępnych potęgach
+pierwiastków z jedności.

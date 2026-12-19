@@ -1,0 +1,42 @@
+# DT-23 — drugi czysty odczyt DG-01, 04.12.2026
+
+Źródło: chapters/pl/distribution_theory/23-zbiory-falowe.tex, blob 52ebb4595399912f03b7ca47df1f9b432d143c88. Pełny ponowny przegląd wszystkich siedmiu podsekcji na niezmienionym źródle od pierwszej stabilizacji. Ten sam asystent, odrębny przebieg, nie niezależny recenzent ludzki. Wszystkie 11 udokumentowanych zależności zgodne z pierwszym czystym odczytem.
+
+## Kontrola dowodów i założeń
+- Linie 14–224: przedłużenie zerem wymaga zwartego nośnika w Omega, nie tylko w domknięciu Omega; konstrukcja używa chi z D(Omega). W różniczkowaniu po xi wielomianowe czynniki w x są ograniczone na K, a pochodne jądra różnicowego zawierają dodatnie potęgi h. Lemat odcięcia: parowanie jest dwuliniowe i nie pojawia się sprzężenie; c_d pozostaje po zastosowaniu odwrotnej transformaty. Lemat stożkowy: dla małych przesunięć dolna granica (1-epsilon)|xi|, dla dużych nierówność 1+|xi-zeta| <= (1+|xi|)(1+|zeta|) i wykładnik N+2m+d+1 wystarczają także przy m=0 lub N=0; przypadek pełnej sfery jawnie ujęty.
+- Linie 225–384: odcięcie niezerowe w x0 pozwala dzielić przez chi na otoczeniu bez zer, mniejszy test ma zwarty nośnik w tym otoczeniu. Skończone podpokrycie sfery jest potrzebne, aby wybrać jedno odcięcie i wspólną stałą; obejmuje także d=1. Ciągłość transformaty kontroluje zero. Całkowalność momentów i Fubini dają reprezentację gładką, nie tylko zanik transformaty w wybranych kierunkach. Ograniczenia i sklejanie zachowują lokalne reprezentacje.
+- Linie 385–527: równość dla mnożenia dotyczy tylko otwartego zbioru nieznikania a; suma i pochodne wymagają jedynie inkluzji. Lokalna tożsamość dla pochodnej nie zakłada komutowania odcięcia z pochodną globalnie: wynika z nośnika pochodnej testu psi*phi w obszarze chi=1. Znak i w mnożniku (i xi)^alpha poprawny. Przy sprzężeniu nie zmienia się punkt bazowy, a kierunek zostaje odbity; dwukrotne sprzężenie daje przeciwną inkluzję.
+- Linie 719–1025: dla fazy niestacjonarnej po normalizacji gradientu wszystkie jego pochodne są jednostajnie ograniczone na ustalonym zwartym otoczeniu, mianownik jest odsunięty od zera; formalna transpozycja nie zawiera sprzężenia, a nośnik nie rośnie. Dla dyfeomorfizmu właściwy kierunek to eta=(DF^t)^(-1)xi; odwracalność DF wyklucza znormalizowane pary z gradientem zero, w tym przypadki jednej zerowej składowej. Warunek dolnego oszacowania działa na otoczeniu supp a zawartym w O. Jakobian odwrotny znika przy podstawieniu y=F(x). W obszarze |eta|>b|xi| i eta w Gamma korzystamy z zaniku Uhat, w pozostałym z zaniku jądra; wykładniki dają całkowalną wagę (1+|eta|)^(-d-1). Zastosowanie F^{-1} daje równość WF, a nie samą inkluzję. Reguła łańcuchowa uzasadnia zgodność kowektorów między mapami i lokalną projekcję na nośnik osobliwy.
+- Linie 1112–1271: C jest zwarty, również pusty; maksimum stałych jest zależne od konkretnego testu i N. W lemacie splotowym rozdzielenie A od -B dotyczy niezerowych wektorów, oba stożki zawierają zero. Przy A=B={0} nierówność rozdzielenia jest trywialna. L>max(2,1/c) gwarantuje porównywalność |xi-eta| z |eta| i wyklucza jednoczesne przynależności do A,B. Oszacowanie 2m+d dotyczy całki z modułu, co umożliwia Tonellego w podwójnej całce, a nie jedynie kontrolę wartości splotu.
+- Linie 1272–1494: dla pustego zbioru kierunków można wybrać stożek {0}, drugi dowolny. Lokalizacja daje wspólne V i odcięcia. Ciągły h o wzroście wielomianowym określa temperowaną dystrybucję; parowanie z odwrotną transformatą testu daje argument -eta-zeta. Dla jąder o całce 1, lecz niekoniecznie nieujemnych, właściwa wspólna majoranta zawiera iloczyn norm L¹, bez związku między parametrami. Równość lokalnych regularizacji przy małych epsilon wynika z ustalonej dodatniej odległości nośnika testu od dopełnienia wspólnego otoczenia. Sklejanie i przemienność są uzasadnione. Dla gładkiego czynnika testy check-rho_epsilon*(U_epsilon phi) mają wspólny nośnik i wszystkie pochodne zbiegają jednostajnie; właściwy znak odbicia jądra zachowany.
+- Linie 1495–1692: domkniętość A+B wynika z ograniczenia składowych, nie z samej ciągłości dodawania. Po normalizacji pary R>0 (bo xi!=0), graniczna suma jest niezerowa z rozdzielenia. Co najmniej jedna duża składowa poza własnym stożkiem daje wykładnik N+m+d+1; przy podziale potęg użyto R>=|xi| i R>=|eta|. Malejące poszerzenia stożków mają wspólną stałą rozdzielenia dla dużych indeksów. Argument z nośnikiem testu i zbieżnym podciągiem dowodzi zwartego nośnika Q. Punktowa równość Qhat=h wynika z ciągłości obu funkcji i równości regularnych dystrybucji. Końcowe odcięcie wymaga mniejszego stożka, co dowód zachowuje.
+
+## Przykłady — drugi czysty odczyt po wcześniejszych poprawkach
+- Delta (531): wszystkie niezerowe kierunki nad p przez stały moduł c_d i dowolne odcięcie równe 1 wokół p.
+- Heaviside (556): wyraz brzegowy ma znak dodatni 1/(i xi); odcięta pochodna przedłuża się gładko przez zero, granica |xi|*|Hhat|=c_1 wyklucza oba kierunki.
+- PV (595): parowanie po symetryzacji ma ograniczenie przez 2R sup|phi'|, co daje ciągłość etapową; brak ciągłego reprezentanta w 0 i rzeczywistość dają dokładnie obie półproste.
+- Hiperpłaszczyzna (641): normalizacja c_d/c_(d-1)=c_1, transformata niezależna od tau; argument przez mniejsze nieujemne odcięcie wyklucza przypadkową kompensację przy dowolnym pierwotnym odcięciu.
+- Podrozmaitość (1028): właściwość zanurzenia z domkniętym obrazem, dodatni współczynnik s/h, jawny przekrój V_0; wzór na anihilator przestrzeni stycznej działa również dla kowymiaru większego niż jeden. Dodatni wymiar i kowymiar są założone, nie trzeba rozszerzać przykładu.
+- Osie (1694): marginalne jądra mają całkę 1, brak przeciwnych kierunków; czynniki epsilon^-1 i jakobian epsilon² znoszą się. Skończony rozkład jedności uzasadnia obliczenie dla dowolnego testu. Inkluzja jest ścisła poza początkiem układu.
+- Warunek wystarczający (1783): H²=H przez zbieżność zmajoryzowaną, delta² rozbieżna na teście równym 1 koło zera; wniosek ograniczony do tej regularyzacji.
+- Wartości brzegowe (1832): rozkład na część rzeczywistą i urojoną, znak -i*pi dla u+, całka od -infty do xi po podstawieniu s=xi-t; przy xi->+infty granica -i*sqrt(2*pi), dla u- odbicie kierunku. Nie mylić obu półprostych.
+- Kwadraty (1943): dopuszczalne odcięcia dla u+ z A=B=[0,infty), wspólna majoranta w obszarze |eta|<=2(1+|xi|) oraz na dopełnieniu, odbita majoranta dla u-. Pochodna daje znak minus; mieszany iloczyn rozbiega się z dolnym oszacowaniem 2/epsilon*arctan(r/epsilon). 
+Trzy rysunki: konormalne prostopadłe do nośnika, suma kowektorów, jednostronne promienie nad zerem. Sprawdzone tylko źródła, nie aktualny PDF. Bez nowych przykładów i bez wymaganych zmian.
+
+## Kontrola statyczna
+16 bloków proof, 9 przykładów, 3 diagramy, 29 unikatowych etykiet, 27 odsyłaczy do 14 celów, brak brakujących celów i niezrównoważonych środowisk. Brak poleceń całkowania bez indeksu obszaru. Zachowane rozróżnienie mapy współrzędnych i odwzorowania. Nie uruchomiono pełnego CI ani kontroli wizualnej.
+
+## Zależności
+chapters/pl/distribution_theory/01-przestrzenie-funkcji-gladkich-i-schwartza.tex: 4ffef9134b31be75daf4d26c07d4baf70ab90448
+chapters/pl/distribution_theory/02-funkcje-testowe-i-scisle-granice-induktywne.tex: 641eb73f55994c6fb71fad389a2997d3c8ccc1de
+chapters/pl/distribution_theory/03-przestrzen-dystrybucji-i-topologie.tex: 332c62d9eccd6b590c69242f6033b953fbb997bd
+chapters/pl/distribution_theory/04-lokalnosc-nosniki-i-przedluzanie.tex: 90721ae4092ec7edfd0bc8b90232f71d176464e5
+chapters/pl/distribution_theory/05-pochodne-dystrybucyjne-i-transpozycja-operatorow.tex: c6c6a4acd43aa160438236599faceab0bbe95bad
+chapters/pl/distribution_theory/06-dystrybucje-o-zwartym-nosniku.tex: e3b0e34782710d3ab3c32b024c2680459382dbc4
+chapters/pl/distribution_theory/07-splot-dystrybucji-i-regularyzacja.tex: 3a7c49fb086bc2ff9da2e3e8923991fc1e294087
+chapters/pl/distribution_theory/09-transformacja-fouriera-schwartz-l1.tex: 19604981bfd7bdb9f377169abf13b134244628d9
+chapters/pl/distribution_theory/10-dystrybucje-temperowane-i-fourier.tex: c404a71c4f029968538eab07a92fd5a4ef14516e
+chapters/pl/distribution_theory/16-transformata-dystrybucji-o-zwartym-nosniku.tex: d165f9fbe2b766891a19e01333d1a4c114ea65b1
+chapters/pl/distribution_theory/22-dystrybucje-na-rozmaitosciach.tex: 53b560518e54d33d10a044086330201a76d402e4
+
+**Druga czysta stabilizacja ogólna i przykładów: 2/2 PASS.** Bez zmian źródłowych. E2 pozostaje; wymagane odrębne sceptyczne potwierdzenie, CI i PDF.

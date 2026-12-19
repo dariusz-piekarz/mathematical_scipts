@@ -1,0 +1,960 @@
+% DA-07: Wymierna gałąź algorytmu Kovacica dla q w C(x).
+% Rozdział samodzielnie dowodzi dokładnej i skończonej procedury
+% rozstrzygającej istnienie wymiernego rozwiązania Riccatiego r'+r^2=q.
+% Przypadki Kovacica 2 i 3 pozostają wynikami klasycznymi.
+\chapter{Wymierna gałąź algorytmu Kovacica dla potencjałów wymiernych}
+\chaptermark{Wymierna gałąź Kovacica}
+\label{aa:ch:kovacic-rational-potential}
+
+W całym rozdziale $x$ jest zmienną niezależną,
+$K=\mathbb C(x)$ jest ciałem funkcji wymiernych z derywacją
+$D=\mathrm d/\mathrm dx$ i ciałem stałych $\mathbb C$,
+a $\mathbb C[x]$ jest jego podpierścieniem wielomianów.
+Apostrof oznacza $D$ lub jego przedłużenie do rozważanego
+ciała różniczkowego. W kontekście analitycznym funkcje
+wymierne utożsamiamy z zarodkami meromorficznymi.
+Stopień wielomianu zerowego przyjmujemy równy $-\infty$;
+sumy i iloczyny po zbiorze pustym wynoszą odpowiednio $0$ i $1$.
+W rozdziale~\ref{aa:ch:risch-kovacic} skonstruowaliśmy
+zupełny test wymiernych rozwiązań równania
+$r'+r^2=q$ przy założeniu $q\in\mathbb C[x]$.
+W tym rozdziale, podobnie jak w poprzednim, wnioski
+algorytmiczne zakładają efektywnie zadane współczynniki
+w sensie Definicji~\ref{aa:def:effective-constants}, łącznie
+z testem nieujemnej całkowitości, gdy jest potrzebny.
+Dla $q\in\mathbb C(x)$ występują także bieguny
+w skończonych punktach, a ich części główne
+ograniczają możliwe rozwiązania.
+Pokażemy, że również w tym przypadku
+istnienie \emph{wymiernego rozwiązania}
+można rozstrzygnąć przez skończoną liczbę
+rozgałęzień algebraicznych i układów
+\emph{liniowych}. Wszystkie rozwiązania
+można opisać parametrycznie za pomocą tych układów,
+ale nie muszą tworzyć skończonej listy.
+Zachowujemy rozróżnienie:
+jest to kompletna \emph{pierwsza gałąź}
+algorytmu Kovacica, nie pełny algorytm
+obejmujący algebraiczne rozwiązania
+Riccatiego wyższych stopni.
+
+\section{Konwencja i lokalne dane}
+
+\begin{definicja}[Współczynnik rozwinięcia w nieskończoności]
+\label{aa:def:kov-rational-laurent}
+Dla $f\in\mathbb C(x)$ oraz $j\in\mathbb Z$ przez
+$[x^j]_\infty f$ oznaczamy
+współczynnik przy $x^j$
+w jednoznacznym rozwinięciu
+Laurenta funkcji $f$ w nieskończoności, tj. w szeregu
+$\sum_{j\le N}b_jx^j$ dla dostatecznie dużego $|x|$,
+gdzie $N\in\mathbb Z$ i $b_j\in\mathbb C$.
+Dla $j<0$ jest to współczynnik
+części właściwej przy
+$x^j$, a dla $j\ge0$
+współczynnik części wielomianowej.
+Dla $a\in\mathbb C$ i $j\in\mathbb Z$ przez
+$[(x-a)^j]_a f$ oznaczamy współczynnik przy $(x-a)^j$
+w rozwinięciu Laurenta $f$ w punkcie $a$.
+W szczególności współczynnik z wykładnikiem $-1$ jest
+residuum $f$ w $a$.
+Dla $a\in\mathbb C$ i $f\in\mathbb C(x)$
+przez $\operatorname{pp}_a(f)$
+oznaczamy skończoną sumę wyrazów
+o ujemnych potęgach $x-a$
+w rozwinięciu Laurenta
+w skończonym punkcie $a$ (równą zeru, gdy $f$ jest tam regularna).
+Przez $\operatorname{pp}_\infty(f)\in\mathbb C[x]$
+oznaczamy część wielomianową $f$, tj. sumę wyrazów
+o nieujemnych potęgach $x$ w rozwinięciu w nieskończoności.
+Zapis $O(x^j)$ przy nieskończoności dotyczy $|x|\to\infty$,
+a zapis $O((x-a)^j)$ przy $a$ dotyczy $x\to a$.
+\end{definicja}
+
+\begin{uwaga}[Efektywność obliczeń]
+\label{aa:uw:kov-rational-effective}
+W twierdzeniu o algorytmie przyjmujemy model
+z Definicji~\ref{aa:def:effective-constants},
+łącznie z rozstrzygalnym testem przynależności
+obliczonego elementu efektywnego ciała współczynników
+lub jego efektywnego rozszerzenia do $\mathbb Z_{\ge0}$,
+który w przypadku dodatnim zwraca konkretną
+liczbę całkowitą. Założenia obejmują
+używane efektywne rozszerzenia algebraiczne,
+w szczególności dołączanie pierwiastków
+wielomianów i rozwiązywanie równań kwadratowych.
+Przykładem ciała współczynników jest
+$\overline{\mathbb Q}$.
+Nie utożsamiamy dowolnie
+nazwanych liczb zespolonych
+bez reprezentacji z danymi
+obliczalnymi.
+\end{uwaga}
+
+\section{Analiza biegunów skończonych}
+
+\begin{lemat}[Możliwe rzędy biegunów]
+\label{aa:lem:kov-rational-local-orders}
+Niech $q,r\in\mathbb C(x)$
+spełniają $r'+r^2=q$.
+W każdym skończonym punkcie
+$a\in\mathbb C$ zachodzi:
+\begin{enumerate}
+\item jeśli $r$ ma biegun rzędu
+$m\in\mathbb Z_{\ge2}$, to $q$ ma w $a$
+biegun dokładnie rzędu $2m$,
+a współczynnik $\beta_{-2m}=[(x-a)^{-2m}]_a q$
+jest kwadratem współczynnika $c_{-m}=[(x-a)^{-m}]_a r$;
+\item jeśli $r$ ma biegun prosty
+$r=c_{-1}(x-a)^{-1}+O(1)$ z $c_{-1}\in\mathbb C^\times$,
+to $q$ jest w $a$ regularna albo ma tam biegun rzędu co
+najwyżej $2$, a
+$[ (x-a)^{-2}]_a q
+=c_{-1}(c_{-1}-1)$;
+\item jeżeli $q$ jest regularna w $a$,
+a $r$ ma tam biegun,
+to jest on prosty i ma residuum $1$.
+\end{enumerate}
+W szczególności, jeśli $q$ ma
+w jakimkolwiek skończonym
+punkcie biegun nieparzystego
+rzędu co najmniej $3$,
+równanie nie ma rozwiązania wymiernego.
+\end{lemat}
+\begin{proof}
+Jeśli $r$ jest regularna w $a$, to $r'+r^2$ również
+jest tam regularna. Rozpatrzmy zatem biegun $r$ w $a$
+rzędu $m\in\mathbb Z_{\ge1}$ i lokalną zmienną $z=x-a$.
+Dla $r=c_{-m}z^{-m}+O(z^{-m+1})$ z $c_{-m}\in\mathbb C^\times$,
+przy $m\ge2$, kwadrat $r^2$
+ma niezerowy wyraz
+$c_{-m}^2z^{-2m}$,
+a $r'$ ma biegun rzędu
+$m+1<2m$. Wyraz ten
+nie może się skasować,
+co dowodzi punktu pierwszego.
+Dla $m=1$ wyraz przy
+$z^{-2}$ w $r'+r^2$
+wynosi $-c_{-1}+c_{-1}^2$;
+nie ma wyższych ujemnych potęg,
+co daje punkt drugi.
+Jeżeli $q$ jest regularna,
+pierwszy punkt wyklucza
+$m\ge2$, a przy $m=1$
+otrzymujemy
+$c_{-1}(c_{-1}-1)=0$.
+Ponieważ $c_{-1}\ne0$,
+jest równy $1$.
+Jeśli $q$ ma biegun rzędu
+nieparzystego co najmniej $3$,
+nie może on pochodzić
+ani z pierwszego, ani
+z drugiego przypadku.
+\end{proof}
+
+\begin{lemat}[Skończone listy dopuszczalnych części głównych]
+\label{aa:lem:kov-rational-local-candidates}
+Niech $a\in\mathbb C$ będzie biegunem funkcji
+$q\in\mathbb C(x)$ rzędu $k\in\mathbb Z_{\ge1}$. Oznaczamy
+$\beta_{-k}=[(x-a)^{-k}]_a q\ne0$.
+Dla każdego rozwiązania $r\in\mathbb C(x)$
+równania $r'+r^2=q$ jego część główna
+$\operatorname{pp}_a(r)$ należy do poniższej skończonej listy,
+obliczalnej efektywnie przy założeniach
+Uwagi~\ref{aa:uw:kov-rational-effective}:
+\begin{enumerate}
+\item jeśli $k=1$, lista
+ma jeden element $(x-a)^{-1}$;
+\item jeśli $k=2$ i
+$q=\beta_{-2}(x-a)^{-2}+
+O((x-a)^{-1})$, lista składa
+się z wyrazów $c(x-a)^{-1}$,
+gdzie $c\in\mathbb C$ przebiega pierwiastki
+równania $c(c-1)=\beta_{-2}$;
+\item jeśli $k\ge3$ jest nieparzyste, lista jest pusta;
+\item jeśli $k=2m\ge4$,
+lista liczy co najwyżej
+dwa wielomiany Laurenta
+$\sum_{j=1}^m c_{-j}(x-a)^{-j}$.
+Dla każdego z dwóch znaków
+$c_{-m}=\pm\sqrt{\beta_{-2m}}$ (dla ustalonego
+pierwiastka kwadratowego niezerowej liczby $\beta_{-2m}$)
+pozostałe współczynniki zespolone $c_{-m+1},\ldots,c_{-1}$
+wyznacza jednoznacznie
+porównanie współczynników
+przy potęgach
+$(x-a)^{-2m+1},\ldots,(x-a)^{-m-1}$
+w równaniu
+$r'+r^2=q$.
+\end{enumerate}
+\end{lemat}
+\begin{proof}
+Przyjmijmy $z=x-a$. Jeśli $q$ ma biegun prosty,
+to $r$ nie może być regularna,
+bo $r'+r^2$ byłaby regularna.
+Z Lematu~\ref{aa:lem:kov-rational-local-orders}
+wynika prosty biegun $r$,
+a brak wyrazu $(x-a)^{-2}$
+w $q$ wymusza residuum $1$.
+Jeśli $q$ ma biegun drugiego rzędu,
+$r$ musi mieć biegun prosty,
+którego współczynnik spełnia
+podane równanie kwadratowe.
+
+Dla nieparzystego $k\ge3$ poprzedni lemat
+wyklucza każde rozwiązanie wymierne, stąd lista jest pusta.
+Dla $k=2m\ge4$ biegun $r$ musi mieć rząd $m$.
+Niech $u=\operatorname{pp}_a(r)\in\mathbb C(x)$
+i zapiszmy $r=u+v$ z $v=r-u\in\mathbb C(x)$,
+regularną w $a$.
+Wtedy
+\[
+ r'+r^2=u'+u^2+v'+2uv+v^2.
+\]
+Ponieważ $u$ ma biegun rzędu $m$,
+wyrazy $v'$, $2uv$, $v^2$
+mają bieguny rzędu
+co najwyżej $m$.
+Dlatego współczynniki
+przy $z^{-2m},\ldots,z^{-m-1}$
+w $q$ zależą wyłącznie
+od $u'+u^2$.
+Współczynnik przy $z^{-2m}$
+daje $c_{-m}^2=\beta_{-2m}$.
+Dla $j=1,\ldots,m-1$ w równaniu odpowiadającym
+potędze $z^{-2m+j}$ niewyznaczony dotąd współczynnik
+$c_{-m+j}$ występuje liniowo
+ze współczynnikiem
+$2c_{-m}\ne0$,
+a reszta zależy tylko
+od wcześniej wyznaczonych
+współczynników.
+Tym samym rekurencja
+kończy się po $m-1$
+krokach i nie wprowadza
+dodatkowych wyborów.
+\end{proof}
+
+\begin{przyklad}[Biegun czwartego rzędu]
+\label{aa:prz:kov-rational-high-pole}
+Niech $q=x^{-4}-2x^{-3}\in\mathbb C(x)$.
+W punkcie $0$ rząd bieguna $q$ to $k=4=2m$, czyli $m=2$.
+Oznaczmy kandydata na część główną przez
+$u=c_{-2}x^{-2}+c_{-1}x^{-1}$, gdzie $c_{-2},c_{-1}\in\mathbb C$;
+mamy $c_{-2}=\pm1$.
+Przy wyborze $c_{-2}=1$
+współczynnik przy $x^{-3}$
+w $u'+u^2$ wynosi
+$-2+2c_{-1}$.
+Porównanie z $-2$
+daje $c_{-1}=0$,
+czyli $u=1/x^2$.
+Istotnie,
+\[
+ (1/x^2)' +(1/x^2)^2
+ =-2/x^3+1/x^4=q.
+\]
+Dla drugiego znaku, $c_{-2}=-1$,
+współczynnik przy $x^{-3}$ jest równy
+$2-2c_{-1}=-2$, zatem $c_{-1}=2$
+i drugi kandydat to $-x^{-2}+2x^{-1}$.
+Są to kandydaci na części główne;
+dalsze warunki przy nieskończoności
+rozstrzyga algorytm. Nie należy traktować
+bieguna czwartego rzędu potencjału jako prostego.
+\end{przyklad}
+
+\section{Normalna postać wymiernego rozwiązania}
+
+\begin{lemat}[Wydzielenie biegunów ruchomych]
+\label{aa:lem:kov-rational-normal-form}
+Niech $q,r\in\mathbb C(x)$
+i $r'+r^2=q$.
+Niech $S\subset\mathbb C$
+będzie skończonym zbiorem
+wszystkich skończonych biegunów $q$.
+Dla $a\in S$ połóżmy
+$R_a=\operatorname{pp}_a(r)\in\mathbb C(x)$
+oraz $R=\sum_{a\in S}R_a\in\mathbb C(x)$.
+Wówczas istnieją
+$\omega\in\mathbb C[x]$
+oraz unormowany, niezerowy,
+wielomian $P\in\mathbb C[x]$ bez pierwiastków wielokrotnych
+takie, że
+\begin{equation}\label{aa:eq:kov-rational-normal-r}
+ r=\omega+R+\frac{P'}P,
+ \qquad
+ P(a)\ne0\quad(a\in S).
+\end{equation}
+Pierwiastki $P$ to dokładnie
+bieguny $r$ spoza $S$.
+Jeśli $S=\varnothing$, przyjmujemy $R=0$.
+\end{lemat}
+\begin{proof}
+Po odjęciu $R$ funkcja
+$r-R$ jest regularna
+we wszystkich punktach $S$.
+W pozostałych punktach,
+w których $q$ jest regularna,
+na mocy
+Lematu~\ref{aa:lem:kov-rational-local-orders}
+każdy biegun $r$ jest prosty
+i ma residuum $1$.
+Niech $P$ będzie iloczynem
+$(x-b)$ po wszystkich takich
+pozostałych biegunach $b$;
+jeśli ich nie ma, połóżmy $P=1$.
+Wielomian $P$ jest unormowany,
+bez pierwiastków wielokrotnych,
+a żaden jego pierwiastek
+nie należy do $S$.
+Funkcja $P'/P=\sum_b1/(x-b)$, gdzie suma przebiega
+wszystkie skończone bieguny $b$ funkcji $r$ spoza $S$,
+ma dokładnie części główne
+$r-R$ poza $S$.
+Zatem $r-R-P'/P$
+nie ma skończonych biegunów,
+jest więc wielomianem $\omega$.
+\end{proof}
+
+\begin{stwierdzenie}[Równanie liniowe dla wielomianu]
+\label{aa:st:kov-rational-P-equation}
+Niech $q\in\mathbb C(x)$
+oraz $u\in\mathbb C(x)$.
+Dla każdego niezerowego
+$P\in\mathbb C[x]$
+równoważne są poniższe tożsamości w $\mathbb C(x)$
+\[
+ \left(u+\frac{P'}P\right)'
+ +\left(u+\frac{P'}P\right)^2=q
+\]
+oraz
+\begin{equation}\label{aa:eq:kov-rational-P-ode}
+ P''+2uP'+(u'+u^2-q)P=0.
+\end{equation}
+Jeśli zarówno $u$, jak i $q$
+są regularne w punkcie $b\in\mathbb C$
+i $P$ rozwiązuje drugie
+równanie, to $P$ nie może
+mieć w $b$ pierwiastka
+wielokrotnego.
+\end{stwierdzenie}
+\begin{proof}
+Rozwijamy lewą stronę:
+\[
+ u'+u^2+2u\frac{P'}P+\frac{P''}P;
+\]
+wyrazy $(P'/P)^2$
+z pochodnej ilorazu
+i kwadratu znoszą się.
+Po pomnożeniu przez $P$
+otrzymujemy drugie równanie.
+Jeżeli $P$ ma w $b$ zero
+rzędu $m\in\mathbb Z_{\ge2}$ i $u$ jest
+regularna w $b$, to $P''$
+ma rząd dokładnie $m-2$,
+a pozostałe wyrazy
+$2uP'$ i $(u'+u^2-q)P$
+mają rzędy co najmniej
+$m-1$ i $m$, pod warunkiem,
+że $q$ jest regularna
+w $b$. W zastosowaniach
+poniżej $b$ będzie punktem
+spoza biegunów $q$,
+więc warunek jest spełniony.
+Takie składniki nie mogą się
+skasować.
+\end{proof}
+
+\section{Kontrola w nieskończoności}
+
+Niech $R\in\mathbb C(x)$ będzie wybraną skończoną sumą
+części głównych w skończonych punktach $a\in\mathbb C$
+(to znaczy sumą wielomianów w $(x-a)^{-1}$ bez wyrazu stałego),
+a $\rho=[x^{-1}]_\infty R\in\mathbb C$.
+Wszystkie składniki $R$
+są właściwymi funkcjami
+wymiernymi, zatem
+$R=\rho/x+O(x^{-2})$.
+Dla unormowanego wielomianu $P\in\mathbb C[x]$
+stopnia $n\in\mathbb Z_{\ge0}$ mamy
+\begin{equation}\label{aa:eq:kov-rational-logarithmic-infinity}
+ \frac{P'}P=\frac n x+O(x^{-2}).
+\end{equation}
+
+\begin{lemat}[Skończone możliwości przy nieskończoności]
+\label{aa:lem:kov-rational-infinity}
+Niech $q\in\mathbb C(x)$,
+a $S\subseteq\mathbb C$ będzie zbiorem skończonych
+biegunów $q$. Niech $R\in\mathbb C(x)$ będzie ustaloną sumą
+jednej dopuszczalnej części głównej dla każdego $a\in S$
+z Lematu~\ref{aa:lem:kov-rational-local-candidates}.
+Piszemy $\rho=[x^{-1}]_\infty R$.
+Załóżmy, że
+$r=\omega+R+P'/P$
+spełnia $r'+r^2=q$,
+gdzie $\omega\in\mathbb C[x]$,
+$P\in\mathbb C[x]$ jest unormowany stopnia
+$n\in\mathbb Z_{\ge0}$ i $P(a)\ne0$ dla każdego $a\in S$.
+Wtedy zachodzi dokładnie jeden
+z poniższych przypadków.
+\begin{enumerate}
+\item Jeśli część wielomianowa
+$q$ ma dodatni stopień,
+to jest on parzysty $2d$ dla $d\in\mathbb Z_{\ge1}$,
+a $\deg\omega=d$.
+Istnieją tylko dwa możliwe
+wielomiany $\omega$, wyznaczone
+przez warunek
+$\deg\operatorname{pp}_\infty(q-\omega^2)
+\le d-1$, gdzie
+$\operatorname{pp}_\infty$
+oznacza część wielomianową,
+a ich współczynniki wiodące
+są pierwiastkami kwadratowymi
+wiodącego współczynnika $q$.
+Dla każdego wyboru $\omega$,
+gdy $a_d=[x^d]_\infty\omega\ne0$,
+stopień $P$ jest wymuszony:
+\begin{equation}\label{aa:eq:kov-rational-degree-positive}
+ n=\frac{[x^{d-1}]_\infty
+ \bigl(q-(\omega+R)'-(\omega+R)^2\bigr)}
+ {2a_d}.
+\end{equation}
+\item Jeśli $q=c+O(x^{-1})$
+przy $|x|\to\infty$, $c\in\mathbb C^\times$,
+to $\omega$ jest stała
+i $\omega^2=c$.
+Dla każdej z dwóch możliwości
+$\omega$ koniecznie
+\begin{equation}\label{aa:eq:kov-rational-degree-constant}
+ n=\frac{[x^{-1}]_\infty
+ \bigl(q-(\omega+R)'-(\omega+R)^2\bigr)}
+ {2\omega}.
+\end{equation}
+\item Jeśli $q=O(x^{-1})$,
+to $\omega=0$ i koniecznie
+$q=O(x^{-2})$.
+Przy $\beta=[x^{-2}]_\infty q\in\mathbb C$
+liczba $n$ musi być
+nieujemną liczbą całkowitą
+spełniającą
+\begin{equation}\label{aa:eq:kov-rational-degree-vanishing}
+ (n+\rho)(n+\rho-1)=\beta.
+\end{equation}
+Istnieją co najwyżej
+dwa takie wybory $n$.
+\end{enumerate}
+\end{lemat}
+\begin{proof}
+Z~\eqref{aa:eq:kov-rational-logarithmic-infinity}
+wynika
+$r=\omega+(\rho+n)/x+O(x^{-2})$.
+Jeśli $\deg\omega=d\ge1$,
+najwyższa potęga w
+$r'+r^2$ ma stopień $2d$
+i współczynnik będący
+kwadratem wiodącego
+współczynnika $\omega$.
+Wszystkie potęgi
+$x^{2d},\ldots,x^d$
+pochodzą wyłącznie z
+$\omega^2$; człony
+$\omega'$, $2\omega R$,
+$2\omega P'/P$ mają stopień
+co najwyżej $d-1$.
+Piszemy $\omega=\sum_{j=0}^d a_jx^j$ z $a_j\in\mathbb C$,
+$a_d\ne0$. Dla każdego z dwóch wyborów $a_d$ spełniających
+$a_d^2=[x^{2d}]_\infty q$ porównujemy współczynniki
+przy $x^{2d-1},\ldots,x^d$. Każde kolejne równanie
+wyznacza $a_j$ dla $j=d-1,\ldots,0$, gdyż jego
+współczynnik przy $a_j$ wynosi $2a_d\ne0$.
+Przy potędze $x^{d-1}$
+pozostały wkład od $P'/P$
+wynosi dokładnie $2a_dn$,
+a $(P''/P)=O(x^{-2})$.
+Stąd~\eqref{aa:eq:kov-rational-degree-positive}.
+
+Jeśli $\omega$ jest niezerową
+stałą, to wartość graniczna
+$r'+r^2$ wynosi $\omega^2$
+i musi być równa $c\ne0$.
+Wyraz przy $x^{-1}$ w
+tożsamości $q=r'+r^2$ po odjęciu
+$(\omega+R)'+(\omega+R)^2$
+pochodzi wyłącznie z
+$2\omega P'/P$ i jest
+równy $2\omega n$.
+Daje to drugi wzór.
+
+Jeśli $\omega=0$,
+to $r=(\rho+n)/x+O(x^{-2})$.
+Zatem $r'+r^2=O(x^{-2})$,
+a współczynnik przy $x^{-2}$
+wynosi
+$-(\rho+n)+(\rho+n)^2$.
+To jest dokładnie
+\eqref{aa:eq:kov-rational-degree-vanishing}.
+Równanie kwadratowe
+ma najwyżej dwa rozwiązania.
+Wymienione możliwości
+wyczerpują wszystkie
+stopnie części wielomianowej $r$.
+\end{proof}
+
+\section{Główne twierdzenie algorytmiczne}
+
+\begin{twierdzenie}[Zupełny test wymiernej gałęzi Kovacica]
+\label{aa:tw:kov-rational-complete-algorithm}
+Niech $q\in\mathbb C(x)$,
+a współczynniki będą podane
+efektywnie w sensie
+Uwagi~\ref{aa:uw:kov-rational-effective}.
+Istnieje skończony algorytm
+rozstrzygający, czy
+\begin{equation}\label{aa:eq:kov-rational-main-riccati}
+ r'+r^2=q
+\end{equation}
+ma rozwiązanie $r\in\mathbb C(x)$.
+Jeżeli tak, algorytm
+wyznacza co najmniej jedno
+takie rozwiązanie, a następnie
+lokalne niezerowe rozwiązanie
+$z''=qz$ postaci
+$z=\exp(\int r\,\mathrm dx)$,
+gdzie całka nieoznaczona oznacza
+wybraną holomorficzną funkcję pierwotną $r$
+na dostatecznie małym dysku wokół wspólnego punktu
+regularności $x_0\in\mathbb C$ funkcji $r$ i $q$.
+Równość $z''=qz$ zachodzi na tym dysku, a zarodek $z$
+należy do rozszerzenia liouvillowskiego $\mathbb C(x)$
+bez nowych stałych.
+\end{twierdzenie}
+\begin{proof}
+\emph{Krok 1: bieguny skończone.}
+Zapisujemy $q=A/B$ z $A,B\in\mathbb C[x]$,
+$B\ne0$ i $\gcd(A,B)=1$ (dla $q=0$ przyjmujemy $B=1$).
+Rozkładamy mianownik
+i znajdujemy skończony
+zbiór skończonych biegunów $S\subseteq\mathbb C$
+oraz ich rzędy (krotności pierwiastków $B$).
+Jeśli którykolwiek ma
+nieparzysty rząd co najmniej
+$3$, zgłaszamy
+brak rozwiązania wymiernego,
+zgodnie z
+Lematem~\ref{aa:lem:kov-rational-local-orders}.
+W przeciwnym razie dla
+każdego $a\in S$ wyznaczamy
+jedną lub dwie możliwe
+części główne z
+Lematu~\ref{aa:lem:kov-rational-local-candidates}.
+Wykonujemy wszystkie skończenie
+wiele kombinacji tych wyborów,
+a dla każdej z nich
+definiujemy $R=\sum_{a\in S}R_a\in\mathbb C(x)$,
+gdzie $R_a$ jest wybraną częścią główną w $a$.
+
+\emph{Krok 2: nieskończoność.}
+Dla wybranego $R$
+stosujemy
+Lemat~\ref{aa:lem:kov-rational-infinity}.
+Uzyskujemy skończoną listę
+par $(\omega,n)\in\mathbb C[x]\times\mathbb C$.
+Jeżeli część wielomianowa $q$ ma nieparzysty
+dodatni stopień albo $q=O(x^{-1})$,
+lecz $q\ne O(x^{-2})$, lista jest pusta.
+W pozostałych przypadkach stosujemy test
+z Uwagi~\ref{aa:uw:kov-rational-effective}
+do każdej otrzymanej wartości $n$:
+odrzucamy ją albo otrzymujemy konkretny
+nieujemny całkowity stopień.
+Warunki z lematu są konieczne,
+więc niczego nie tracimy.
+
+\emph{Krok 3: liniowy układ dla $P$.}
+Dla każdej pozostałej pary
+stawiamy $u=\omega+R\in\mathbb C(x)$ i
+$P=x^n+\sum_{j=0}^{n-1}p_jx^j$ z niewiadomymi
+$p_j\in\mathbb C$ dla $0\le j<n$.
+Dla $n=0$ mamy $P=1$ i sprawdzamy tożsamość bez niewiadomych.
+Równanie~\eqref{aa:eq:kov-rational-P-ode},
+po pomnożeniu przez
+niezerowy wspólny mianownik współczynników
+$1,2u,u'+u^2-q$ w $\mathbb C[x]$ i porównaniu
+współczynników wielomianów, daje skończenie wiele równań
+\emph{liniowych} na
+$p_0,\ldots,p_{n-1}$.
+Rozstrzygamy ich zgodność
+dokładną eliminacją liniową.
+Nie wystarcza wybrać
+dowolnego rozwiązania
+układu: dodatkowo żądamy
+$P(a)\ne0$ dla każdego
+$a\in S$.
+
+Warunki te także można sprawdzić efektywnie.
+Niech $F\subseteq\mathbb C$ będzie efektywnym
+ciałem zawierającym wszystkie współczynniki
+układu i punkty $S$. Eliminacja liniowa nad $F$
+daje (jeżeli układ jest zgodny) parametryzację
+wszystkich rozwiązań zespolonych
+\[
+ P=P_0+\sum_{j=1}^k t_j Q_j,\qquad
+ t_1,\ldots,t_k\in\mathbb C,
+\]
+gdzie $k\in\mathbb Z_{\ge0}$, $P_0,Q_1,\ldots,Q_k\in F[x]$,
+$P_0$ jest unormowany stopnia $n$, a $Q_j$ są niezerowe
+i mają stopnie mniejsze od $n$ dla $1\le j\le k$.
+Dla $t=(t_1,\ldots,t_k)\in\mathbb C^k$ i $a\in S$
+wyrażenie $L_a(t)=P_0(a)+\sum_{j=1}^k t_jQ_j(a)$
+jest afiniczną funkcją parametrów z współczynnikami w $F$.
+Jeśli któraś z nich jest identycznie zerowa,
+odrzucamy parę $(\omega,n)$.
+W przeciwnym przypadku
+$H=\prod_{a\in S}L_a\in F[t_1,\ldots,t_k]$ jest niezerowym
+wielomianem stopnia całkowitego co najwyżej $s=|S|$;
+dla $S=\varnothing$ przyjmujemy $H=1$.
+Dla $k\ge1$ istnieje punkt siatki $\{0,1,\ldots,s\}^k\subset F^k$,
+w którym $H$ nie znika. Istotnie, wielomian
+stopnia co najwyżej $s$ w jednej zmiennej
+znikający w $s+1$ różnych punktach jest zerowy.
+W wielu zmiennych stosujemy ten fakt
+kolejno do każdej zmiennej (indukcyjnie do
+współczynników wielomianu w ostatniej zmiennej).
+Dla $k=0$ wystarczy sprawdzić $P_0$.
+Przegląd co najwyżej $(s+1)^k$ punktów siatki
+w $F^k$ daje zatem konkretny dopuszczalny $P$.
+W szczególności nie potrzeba wyznaczać
+dowolnych liczb zespolonych bez reprezentacji.
+Wszystkie pierwiastki $P$
+poza $S$ są automatycznie
+proste: gdyby $b\notin S$
+był pierwiastkiem krotności
+co najmniej $2$,
+w równaniu~\eqref{aa:eq:kov-rational-P-ode}
+człon $P''$ miałby
+niekasowalny wyraz wiodący
+rzędu o dwa mniejszego
+niż rząd zera $P$,
+bo $u$ i $q$ są w $b$
+regularne.
+
+\emph{Poprawność wyniku pozytywnego.}
+Jeśli znaleziono $P$,
+to $r=u+P'/P$ jest
+funkcją wymierną i
+ze Stwierdzenia
+\ref{aa:st:kov-rational-P-equation}
+spełnia dokładnie
+\eqref{aa:eq:kov-rational-main-riccati}.
+Z Lematu~\ref{aa:lem:kovacic-riccati}
+dostajemy lokalne niezerowe
+rozwiązanie $z''=qz$
+po dołączeniu elementu
+$z$ o $z'/z=r$. Ustalmy wspólny punkt regularności
+$x_0\in\mathbb C$ funkcji $r,q$. W ciele zarodków
+meromorficznych w $x_0$ wybieramy zarodek $A$ funkcji
+holomorficznej z $A'=r$ i kładziemy $z=\exp(A)$.
+Ciało $K(z)$ jest podciałem różniczkowym tego ciała
+zarodków, gdyż $z'=rz$. Rozszerzenie $K(z)/K$ nie wprowadza
+nowych stałych i jest liouvillowskie
+w sensie Definicji~\ref{aa:def:pv-liouvillian}.
+
+\emph{Zupełność wyniku negatywnego.}
+Niech $r\in\mathbb C(x)$
+będzie dowolnym rozwiązaniem.
+Na mocy
+Lematów~\ref{aa:lem:kov-rational-local-orders}
+i~\ref{aa:lem:kov-rational-local-candidates}
+jego części główne pojawiają
+się w jednej z badanych
+kombinacji $R$.
+Z Lematu~\ref{aa:lem:kov-rational-normal-form}
+otrzymujemy $r=\omega+R+P'/P$
+z unormowanym $P$
+bez zer na $S$.
+Lemat~\ref{aa:lem:kov-rational-infinity}
+zapewnia, że odpowiednie
+$(\omega,\deg P)$ jest
+na naszej skończonej liście.
+Wreszcie $P$ spełnia
+liniowe równanie
+\eqref{aa:eq:kov-rational-P-ode}
+oraz wszystkie warunki
+$P(a)\ne0$.
+Algorytm zatem znajdzie
+co najmniej jedną
+poprawną parę i nie
+może zakończyć się odpowiedzią
+negatywną.
+Dowiedliśmy obu kierunków
+oraz skończoności całej procedury.
+Jeśli zachowamy parametryzację z kroku~3
+dla wszystkich nieodrzuconych gałęzi,
+to warunki $L_a(t)\ne0$ dla wszystkich $a\in S$
+i parametrów $t\in\mathbb C^k$ w danej gałęzi opisują wszystkie
+dopuszczalne wielomiany $P$, a wzór
+$r=\omega+R+P'/P$ opisuje wszystkie
+wymierne rozwiązania. Nie jest to twierdzenie
+o skończoności zbioru samych rozwiązań.
+\end{proof}
+
+\begin{uwaga}[Zakres wyniku]
+\label{aa:uw:kov-rational-not-all}
+Twierdzenie
+\ref{aa:tw:kov-rational-complete-algorithm}
+rozstrzyga istnienie
+\emph{wymiernej} logarytmicznej
+pochodnej rozwiązania
+$z''=qz$ dla każdego
+$q\in\mathbb C(x)$ z efektywnie zadanymi współczynnikami
+w sensie Uwagi~\ref{aa:uw:kov-rational-effective}.
+Nie rozstrzyga samo
+istnienia rozwiązania
+liouvillowskiego w ogólności:
+gałęzie algorytmu Kovacica,
+w których pochodna
+logarytmiczna jest algebraiczna
+stopnia $2$, $4$, $6$ lub $12$,
+wymagają dalszych procedur.
+Ogólną klasyfikację przytoczono
+w~\ref{aa:tw:kovacic-classification}
+jako twierdzenie klasyczne.
+\end{uwaga}
+
+\section{Przykłady z pełnymi rachunkami}
+
+\begin{przyklad}[Biegun prosty potencjału]
+\label{aa:prz:kov-rational-simple}
+Weźmy
+\[
+ q=x^2+3+\frac2{x-1}.
+\]
+Dla $a=1$ potencjał ma
+biegun prosty, więc
+$R=1/(x-1)$.
+Część wielomianowa potencjału $q$
+ma stopień $2$, zatem
+$\omega=\pm x$.
+Dla $\omega=x$ mamy
+$u=x+1/(x-1)$ oraz
+\[
+ u'+u^2
+ =x^2+3+\frac2{x-1}=q.
+\]
+Lemat o nieskończoności
+daje $n=0$ i $P=1$.
+Zatem $r=x+1/(x-1)$,
+a lokalnym rozwiązaniem
+jest $z=(x-1)e^{x^2/2}$.
+Na obszarze $U\subseteq\mathbb C\setminus\{1\}$ mamy
+$z'/z=x+1/(x-1)=r$,
+a zatem $z''/z=r'+r^2=q$.
+Dla drugiego wyboru $\omega=-x$ otrzymujemy
+$u'+u^2=x^2-3-2/(x-1)$,
+więc wzór na stopień daje $n=6/(-2)=-3$.
+Tę gałąź odrzucamy.
+\end{przyklad}
+
+\begin{przyklad}[Dwa możliwe residua]
+\label{aa:prz:kov-rational-double}
+Niech $q=2/x^2\in\mathbb C(x)$.
+Przy $a=0$ jest biegun
+rzędu $2$ z
+$\beta_{-2}=2$.
+Równanie $c(c-1)=2$ dla $c\in\mathbb C$
+daje $c=2$ albo $c=-1$.
+Dla $R=2/x$ przy
+nieskończoności mamy
+$\rho=2$, $\beta=2$;
+równanie
+$(n+2)(n+1)=2$
+ma dopuszczalne $n=0$.
+Z $P=1$ otrzymujemy
+$r=2/x$.
+Dla drugiego wyboru $R=-1/x$ mamy
+$\rho=-1$ i $(n-1)(n-2)=2$,
+a więc $n=0$ lub $n=3$.
+Przy $n=0$ otrzymujemy $r=-1/x$.
+Dla $r=c/x$ bezpośrednio
+$r'+r^2=c(c-1)/x^2=2/x^2$ przy $c=2,-1$.
+Odpowiadają im rozwiązania
+$z_1=x^2$ oraz $z_2=x^{-1}$ na $\mathbb C\setminus\{0\}$.
+Przy $n=3$ równanie dla $P$ ma postać
+$P''-2P'/x=0$. Podstawienie
+$P=x^3+a x^2+b x+c_0$ z $a,b,c_0\in\mathbb C$ daje
+$-2a-2b/x=0$, czyli $a=b=0$.
+Warunek $P(0)\ne0$ oznacza $c_0\ne0$.
+Otrzymujemy zatem także rodzinę
+\[
+ r=-\frac1x+\frac{3x^2}{x^3+c_0},
+ \qquad c_0\in\mathbb C\setminus\{0\}.
+\]
+Wybór $c_0=0$ nie jest dopuszczalny w tej
+gałęzi, choć dałby $r=2/x$ z pierwszej gałęzi.
+Przykład pokazuje, dlaczego zbiór rozwiązań
+może być nieskończony.
+\end{przyklad}
+
+\begin{przyklad}[Biegun ruchomy i ustalony w jednym równaniu]
+\label{aa:prz:kov-rational-movable}
+Niech
+\[
+ q=x^2-8x+23-\frac{16}{x-1}
+                   +\frac2{(x-1)^2}.
+\]
+Jedynym skończonym biegunem $q$
+jest $a=1$ rzędu $2$,
+zatem dopuszczalne residua
+rozwiązania Riccatiego to $2$
+lub $-1$. Wybierzmy
+$R=2/(x-1)$.
+W nieskończoności jeden z
+dwóch dopuszczalnych
+wielomianów ma postać
+$\omega=x-4$.
+Dla $u=\omega+R$
+obliczamy
+\[
+ q-u'-u^2=2-\frac4{x-1}.
+\]
+Wzór~\eqref{aa:eq:kov-rational-degree-positive}
+daje $n=1$.
+Podstawiamy $P=x+b$ z $b\in\mathbb C$ do równania
+\eqref{aa:eq:kov-rational-P-ode}. Lewa strona jest równa
+\[
+ 2u-\left(2-\frac4{x-1}\right)(x+b)
+ =-4-2b+\frac{4(b+2)}{x-1}.
+\]
+Stąd $b=-2$ i otrzymujemy unormowany
+wielomian $P=x-2$:
+\[
+ P''+2uP'+(u'+u^2-q)P
+ =2u-\left(2-\frac4{x-1}\right)(x-2)=0.
+\]
+Ponieważ $P(1)=-1\ne0$,
+wybór jest dopuszczalny.
+Dostajemy
+\[
+ r=x-4+\frac2{x-1}+\frac1{x-2},
+ \qquad r'+r^2=q.
+\]
+Biegun $r$ w $x=2$ jest
+\emph{ruchomy}: funkcja $q$
+jest w tym punkcie regularna.
+Jego residuum wynosi $1$.
+Przykład pokazuje, że
+nie wolno zakładać
+$P=1$ nawet wtedy, gdy
+$q$ ma bieguny skończone.
+\end{przyklad}
+
+\begin{przyklad}[Brak rozwiązania i przypadek algebraiczny]
+\label{aa:prz:kov-rational-negative}
+Dla $q=1/x^3\in\mathbb C(x)$
+biegun w $0$ ma rząd
+nieparzysty większy od $2$,
+więc żadne rozwiązanie
+Riccatiego nie jest wymierne.
+Nie wynika z tego
+nieistnienie wszystkich
+rozwiązań liouvillowskich.
+
+Dla $q=x+5/(16x^2)$
+pierwsza gałąź również
+jest wykluczona,
+ponieważ część wielomianowa
+$q$ ma nieparzysty
+dodatni stopień.
+Jednocześnie
+$r=t-1/(4x)$, gdzie $t$ jest wybranym pierwiastkiem
+wielomianu $T^2-x\in\mathbb C(x)[T]$ (ze zmienną formalną $T$)
+w algebraicznym domknięciu $\mathbb C(x)$, a
+$\mathbb C(x)(t)/\mathbb C(x)$ wyposażamy w jedyne
+przedłużenie derywacji,
+jest algebraicznym, niewymiernym rozwiązaniem
+Riccatiego i prowadzi
+do liouvillowskiego
+rozwiązania $z$ opisanego
+w Przykładzie
+\ref{aa:prz:kovacic-quadratic-example}.
+Pokazuje to konieczność
+rozróżniania odpowiedzi
+pierwszej gałęzi
+od odpowiedzi całego
+algorytmu Kovacica.
+\end{przyklad}
+
+\begin{przyklad}[Biegun czwartego rzędu i zachowanie w nieskończoności]
+\label{aa:prz:kov-rational-fourth}
+Dla $q=x^{-4}-2x^{-3}\in\mathbb C(x)$
+wybór $R=1/x^2$
+pochodzi z analizy
+bieguna czwartego rzędu.
+Mamy $\rho=0$, a
+$q=O(x^{-3})$, więc
+$\beta=[x^{-2}]_\infty q=0$.
+Równanie
+$n(n-1)=0$ daje
+kandydatów $n=0,1$.
+Przy $n=0$ można
+wybrać $P=1$,
+a wówczas $r=1/x^2$
+jest rozwiązaniem.
+Dla $n=1$ mielibyśmy $P=x+b$ z $b\in\mathbb C$ i
+$P''+2x^{-2}P'=2x^{-2}\ne0$,
+więc nie ma rozwiązania w tej gałęzi.
+Drugi kandydat $R=-x^{-2}+2x^{-1}$
+ma $\rho=2$, stąd $(n+2)(n+1)=0$
+i obie wartości $n$ są ujemne.
+Wystarcza jednak już jeden pozytywny
+kandydat do rozstrzygnięcia istnienia.
+\end{przyklad}
+
+\section{Kontrola połączenia z teorią Galois}
+
+Niech $q\in K=\mathbb C(x)$. Jeżeli algorytm
+zwraca wymierne rozwiązanie $r\in K$ równania $r'+r^2=q$,
+to w rozszerzeniu Picarda--Vessiota $E/K$
+równania $z''=qz$ istnieją dwa liniowo niezależne
+nad $\mathbb C$ rozwiązania $z_1,z_2\in E$,
+a ciało stałych $E$ jest równe $\mathbb C$
+(Twierdzenie~\ref{aa:tw:pv-existence-uniqueness}
+i Lemat~\ref{aa:lem:pv-solutions-constants}).
+Niech $V=\{v\in E:v''=qv\}$ będzie dwuwymiarową
+przestrzenią liniową nad $\mathbb C$ o bazie $(z_1,z_2)$.
+Połóżmy $w_i=z_i'-rz_i\in E$ dla $i\in\{1,2\}$.
+Ponieważ $r'+r^2=q$, mamy $w_i'=-rw_i$.
+Jeżeli któreś $w_i=0$, bierzemy $z=z_i$.
+W przeciwnym przypadku $(w_1/w_2)'=0$,
+więc $c=w_1/w_2\in\mathbb C$ i
+$z=z_1-cz_2$ jest niezerowym rozwiązaniem
+spełniającym $z'=rz$.
+Dla każdego automorfizmu różniczkowego
+$\sigma\in\operatorname{Aut}_D(E/K)$
+mamy $(\sigma z)'=r\sigma z$,
+zatem $(\sigma z/z)'=0$ i
+$\sigma z/z\in\mathbb C^\times$.
+Prosta $\mathbb C z\subset V$ jest więc niezmiennicza
+dla naturalnej reprezentacji $\operatorname{Aut}_D(E/K)$
+na $V$, danej przez $\sigma\mapsto\sigma|_V$.
+Macierze tej reprezentacji w dowolnej bazie $V$
+zaczynającej się od $z$ są górnotrójkątne.
+Jest to kierunek
+\emph{od wymiernego Riccatiego
+do redukowalności reprezentacji}.
+Przejście odwrotne
+w ogólnym języku teorii
+Picarda--Vessiota korzysta
+z klasycznego twierdzenia
+o niezmienniczej prostej
+i nie jest tu nowym
+dowodem strukturalnym
+pełnej teorii Galois.
+
+Dalsze przypadki
+imprymitywne i skończone
+należą do pełnego algorytmu
+Kovacica, a nie do
+niniejszego rozdziału.

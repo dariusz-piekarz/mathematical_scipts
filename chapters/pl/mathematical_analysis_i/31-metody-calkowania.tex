@@ -1,0 +1,638 @@
+\chapter{Metody całkowania}
+\label{ma1:ch:integration-methods}
+
+Znamy już definicję funkcji pierwotnej (rozdział \ref{ma1:ch:primitives}) oraz całki Riemanna (rozdział \ref{ma1:ch:riemann-integral}). W tym rozdziale wyprowadzimy metody obliczeniowe z reguł różniczkowania i wzoru Newtona--Leibniza. W całkach nieoznaczonych pracujemy na ustalonym niepustym otwartym przedziale $I\subseteq\R$ (lub $J\subseteq\R$, gdy zmieniamy zmienną), na którym wszystkie używane funkcje są rzeczywiste i określone. Całka nieoznaczona oznacza rodzinę funkcji pierwotnych; zapis z $C\in\R$ oznacza dowolną stałą całkowania. Na niespójnym zbiorze otwartym stałe wybieramy niezależnie na jego składowych (stwierdzenie \ref{ma1:prop:primitive-components}). Na domkniętym przedziale dodatniej długości klasa $C^r$, $r\in\N_+$, oznacza ciągłość funkcji i jej pochodnych do rzędu $r$, z pochodnymi na końcach rozumianymi jednostronnie od strony wnętrza, zgodnie z rozdziałem \ref{ma1:ch:higher-derivatives}.
+
+\section{Całkowanie przez części}
+\begin{twierdzenie}
+\label{ma1:thm:integration-by-parts}
+Niech $I\subseteq\R$ będzie niepustym otwartym przedziałem, a $u,v:I\to\R$ funkcjami różniczkowalnymi. Jeżeli funkcja $u'v:I\to\R$ ma funkcję pierwotną $H:I\to\R$, to $uv'$ ma funkcję pierwotną $uv-H$. Symbolicznie, jako równość rodzin funkcji pierwotnych,
+\[
+ \int u(x)v'(x)\,\dd x
+ =u(x)v(x)-\int u'(x)v(x)\,\dd x.
+\]
+W wersji oznaczonej niech $a,b\in\R$, $a<b$, a $u,v:[a,b]\to\R$ będą ciągłe na $[a,b]$ i różniczkowalne na $(a,b)$. Załóżmy, że funkcje $u'v,uv':(a,b)\to\R$ mają całkowalne w sensie Riemanna przedłużenia $p,q:[a,b]\to\R$, odpowiednio. W całkach poniżej używamy tych przedłużeń:
+\[
+ \int_a^b q(x)\,\dd x=[uv]_a^b-\int_a^b p(x)\,\dd x,\qquad [uv]_a^b=u(b)v(b)-u(a)v(a).
+\]
+W szczególności wzór zachodzi dla $u,v$ klasy $C^1$ na $[a,b]$.
+\end{twierdzenie}
+\begin{proof}
+Reguła iloczynu \ref{ma1:thm:derivative-algebra} daje $(uv)'=u'v+uv'$. Zatem $(uv-H)'=uv'$ na $I$; wszystkie funkcje pierwotne różnią się o stałą na $I$ (twierdzenie \ref{ma1:thm:primitive-uniqueness}). W wersji oznaczonej suma $p+q$ jest całkowalna z liniowości i pokrywa się z pochodną $uv$ we wnętrzu. Funkcja $uv$ jest ciągła na $[a,b]$, więc wzór Newtona--Leibniza \ref{ma1:thm:newton-leibniz} daje całkę tej sumy równą $u(b)v(b)-u(a)v(a)$. Rozdzielamy sumę na mocy liniowości całki (twierdzenie \ref{ma1:thm:riemann-algebra}). Wybór wartości przedłużeń w punktach $a,b$ nie wpływa na wynik, zgodnie z wnioskiem \ref{ma1:cor:riemann-finite-changes}. Dlatego zapisujemy także tradycyjnie $\int_a^b uv'\,\dd x=[uv]_a^b-\int_a^b u'v\,\dd x$. Dla funkcji klasy $C^1$ pochodne są ciągłe (z jednostronnymi wartościami na końcach), więc obie funkcje podcałkowe są ciągłe i całkowalne.
+\end{proof}
+\begin{przyklad}
+\label{ma1:ex:parts-log}
+Wybieramy funkcje $u,v:(0,+\infty)\to\R$, $u(x)=\log x$ (logarytm naturalny), $v(x)=x$ dla $x>0$. Ponieważ $u'(x)=1/x$, $v'(x)=1$, z twierdzenia \ref{ma1:thm:integration-by-parts} mamy
+\[
+ \int\log x\,\dd x=x\log x-\int1\,\dd x=x\log x-x+C.
+\]
+Pochodna $x\log x-x$ to $\log x+1-1=\log x$ dla $x>0$. Funkcja $\log$ jest ciągła na $[1,e]\subset(0,+\infty)$, więc z Newtona--Leibniza otrzymujemy $\int_1^e\log x\,\dd x=[x\log x-x]_1^e=1$.
+\end{przyklad}
+\begin{przyklad}
+\label{ma1:ex:parts-exp-trig}
+Rozważamy funkcje rzeczywiste $x\mapsto e^x\cos x$ i $x\mapsto e^x\sin x$ na $\R$. Aby ustalić stałe jednoznacznie, definiujemy funkcje $I,J:\R\to\R$ wzorami $I(x)=\int_0^x e^t\cos t\,\dd t$, $J(x)=\int_0^x e^t\sin t\,\dd t$ dla $x\in\R$. Funkcje podcałkowe są ciągłe. Wzór przez części i konwencja orientacji całki dla $x<0$ (dla $x=0$ obie całki są zerowe) dają
+\[
+ I(x)=e^x\cos x-1+J(x),\qquad
+ J(x)=e^x\sin x-I(x).
+\]
+Podstawiając drugą równość do pierwszej, mamy $2I(x)=e^x(\cos x+\sin x)-1$. Stąd
+\[
+ \int e^x\cos x\,\dd x=\tfrac12 e^x(\cos x+\sin x)+C.
+\]
+W drugiej rodzinie funkcji pierwotnych stałą wybieramy niezależnie; z drugiej równości dostajemy
+$\int e^x\sin x\,\dd x=\tfrac12e^x(\sin x-\cos x)+C$.
+Różniczkowanie pierwszego wyrażenia daje $\tfrac12e^x(\cos x+\sin x-\sin x+\cos x)=e^x\cos x$; pochodna drugiego wyrażenia wynosi $\tfrac12e^x(\sin x-\cos x+\cos x+\sin x)=e^x\sin x$.
+\end{przyklad}
+
+\section{Całkowanie przez podstawienie}
+\begin{twierdzenie}
+\label{ma1:thm:integration-substitution}
+Niech $I,J\subseteq\R$ będą niepustymi otwartymi przedziałami, $\varphi:J\to I$ funkcją różniczkowalną, a $F,f:I\to\R$ funkcjami takimi, że $F'=f$ na $I$. Wtedy na $J$
+\[
+ \int f(\varphi(t))\varphi'(t)\,\dd t=F(\varphi(t))+C.
+\]
+W wersji oznaczonej niech $I\subseteq\R$ będzie niepustym otwartym przedziałem, $f:I\to\R$ funkcją ciągłą, $\alpha,\beta\in\R$, $\alpha<\beta$, oraz $\varphi:[\alpha,\beta]\to I$ funkcją klasy $C^1$ (w sensie przyjętym na początku rozdziału). Wtedy
+\[
+ \int_\alpha^\beta f(\varphi(t))\varphi'(t)\,\dd t
+ =\int_{\varphi(\alpha)}^{\varphi(\beta)} f(x)\,\dd x.
+\]
+Nie zakładamy monotoniczności $\varphi$ ani niezerowości $\varphi'$.
+\end{twierdzenie}
+\begin{proof}
+Reguła łańcuchowa \ref{ma1:thm:chain-rule} daje dla każdego $t\in J$ pochodną złożenia $F\circ\varphi:J\to\R$: $(F\circ\varphi)'(t)=f(\varphi(t))\varphi'(t)$. Dowodzi to pierwszej tezy, z uwzględnieniem dowolnej stałej na przedziale $J$ (twierdzenie \ref{ma1:thm:primitive-uniqueness}). Dla drugiej korzystamy z istnienia funkcji pierwotnej $F:I\to\R$ funkcji ciągłej (wniosek \ref{ma1:cor:continuous-primitive-existence}). Złożenie $F\circ\varphi:[\alpha,\beta]\to\R$ jest ciągłe i różniczkowalne we wnętrzu; jego pochodna ma ciągłe przedłużenie $t\mapsto f(\varphi(t))\varphi'(t)$ na przedział domknięty, z jednostronnymi wartościami $\varphi'$ na końcach. Newton--Leibniz daje lewą stronę równą $F(\varphi(\beta))-F(\varphi(\alpha))$. Odcinek o końcach $\varphi(\alpha),\varphi(\beta)$ zawiera się w $I$, więc $f$ jest na nim ciągła i całkowalna. Ten sam wzór wraz z konwencją orientacji daje identyczną wartość po prawej stronie, również gdy końce obrazu są równe.
+\end{proof}
+Zapis $x=\varphi(t)$, $\dd x=\varphi'(t)\dd t$ jest skrótem reguły łańcuchowej, a nie dzieleniem przez nieskończenie małe liczby. Dokładniej, w punkcie wewnętrznym $t$ dziedziny funkcji $\varphi$ jej różniczka jest odwzorowaniem liniowym $\dd\varphi_t:\R\to\R$, $h\mapsto\varphi'(t)h$ dla $h\in\R$. Gdy chcemy po wykonaniu rachunku wrócić do zmiennej $x$, wybieramy niepusty otwarty podprzedział $L$ dziedziny, na którym $\varphi$ jest iniektywna. Odwrotność ograniczenia $\psi:\varphi(L)\to L$ jest wtedy określona na obrazie $\varphi(L)$ i piszemy $t=\psi(x)$ dla $x\in\varphi(L)$. Jeśli dodatkowo potrzebujemy pochodnej odwrotności w $\varphi(t)$ dla $t\in L$, sprawdzamy $\varphi'(t)\ne0$ i ścisłą monotoniczność ograniczenia (twierdzenie \ref{ma1:thm:inverse-derivative}).
+
+\begin{przyklad}
+\label{ma1:ex:substitution-basic}
+Dla funkcji podcałkowej $\R\to\R$, $x\mapsto2x/(1+x^2)$, szukamy funkcji pierwotnych na $\R$:
+\[
+ \int\frac{2x}{1+x^2}\,\dd x=\log(1+x^2)+C.
+\]
+Istotnie, funkcja podstawiająca $\varphi:\R\to(0,+\infty)$, $\varphi(x)=1+x^2$, jest klasy $C^1$, a funkcja zewnętrzna $t\mapsto1/t$ jest ciągła na $(0,+\infty)$. Jej funkcją pierwotną jest logarytm naturalny. Stosujemy twierdzenie \ref{ma1:thm:integration-substitution}, zamieniając nazwy zmiennych względem jego zapisu: $t=1+x^2$. W całce oznaczonej na $[0,1]$ obrazy końców to $1,2$:
+\[
+ \int_0^1\frac{2x}{1+x^2}\,\dd x
+ =\int_1^2\frac{\dd t}{t}=\log2.
+\]
+Natomiast na $[-1,1]$ oba końce mają obraz $2$, więc $\int_{-1}^1 2x/(1+x^2)\,\dd x=\int_2^2\dd t/t=0$ (całka na przedziale jednopunktowym). Podstawienie $t=1+x^2$ nie jest iniektywne na $[-1,1]$, lecz wzór oznaczony nie wymaga iniektywności.
+\end{przyklad}
+
+\section{Wzór Eulera--Maclaurina}
+
+Całka funkcji opisuje w przybliżeniu sumę jej wartości w punktach
+całkowitych. Wzór Eulera--Maclaurina pozwala skorygować to przybliżenie
+za pomocą wartości pochodnych na końcach przedziału. Pozwala również
+obliczać dokładnie sumy wartości wielomianów.
+
+\begin{definicja}[Wielomiany i liczby Bernoulliego]
+\label{ma1:def:bernoulli-polynomials}
+Definiujemy ciąg $(B_j)_{j\in\N_0}$ wielomianów rzeczywistych, traktowanych jako funkcje $B_j:\R\to\R$. Kładziemy $B_0(t)=1$ dla $t\in\R$. Dla każdej liczby $j\in\N_+$
+wielomian Bernoulliego $B_j$ określamy przez warunki
+\[
+ B_j'(t)=jB_{j-1}(t)\quad(t\in\R),\qquad \int_0^1 B_j(t)\,\dd t=0.
+\]
+Liczbą Bernoulliego rzędu $j\in\N_0$ nazywamy $b_j=B_j(0)\in\R$,
+w tym $b_0=1$. Stosujemy oznaczenie $b_j$, aby odróżnić liczbę
+od wielomianu.
+\end{definicja}
+Niech $j\in\N_+$ i załóżmy, że $B_{j-1}$ jest już określonym wielomianem rzeczywistym. Funkcja $P_j:\R\to\R$ dana wzorem
+\[
+ P_j(t)=j\int_0^t B_{j-1}(u)\,\dd u,\qquad t\in\R,
+\]
+jest funkcją wielomianową (wielomian $P_j\in\R[t]$ utożsamiamy z jego funkcją na $\R$) o pochodnej $jB_{j-1}$: całkujemy każdy z jego skończenie wielu jednomianów, stosując wzór Newtona--Leibniza \ref{ma1:thm:newton-leibniz} i orientację całki także dla $t<0$. Każdy wielomian o tej pochodnej
+różni się od $P_j$ o stałą (twierdzenie \ref{ma1:thm:primitive-uniqueness} na $\R$).
+Wybór $B_j(t)=P_j(t)-\int_0^1 P_j(u)\,\dd u$ dla $t\in\R$ daje zerową
+całkę na przedziale długości $1$ i jest jedynym takim wyborem.
+Indukcja uzasadnia istnienie i jednoznaczność wszystkich $B_j$.
+W pierścieniu wielomianów rzeczywistych $B_0$ ma stopień $0$ i współczynnik wiodący $1$. Całkowanie
+$jB_{j-1}$ i odjęcie stałej pokazują indukcyjnie, że $B_j$
+ma stopień $j$ i współczynnik wiodący $1$.
+
+\begin{stwierdzenie}
+\label{ma1:prop:bernoulli-endpoints}
+Dla wielomianów i liczb z definicji \ref{ma1:def:bernoulli-polynomials} mamy $B_1(t)=t-1/2$ dla $t\in\R$. Dla każdego $j\in\N_+$, $j\ge2$, zachodzi
+$B_j(1)=B_j(0)$. Dla każdego $j\in\N_0$ i $t\in\R$ zachodzi
+$B_j(1-t)=(-1)^jB_j(t)$. W konsekwencji $b_{2r+1}=0$
+dla $r\in\N_+$.
+\end{stwierdzenie}
+\begin{proof}
+Z $B_1'=1$ wynika $B_1(t)=t+C$ dla $t\in\R$, gdzie $C\in\R$, a warunek całkowy daje
+$1/2+C=0$. Dla $j\ge2$ wzór Newtona--Leibniza stosowany
+do wielomianu $B_j$ daje
+\[
+ B_j(1)-B_j(0)=j\int_0^1B_{j-1}(t)\,\dd t=0,
+\]
+gdyż $j-1\ge1$.
+Własność symetrii dla $j=0$ wynika z $B_0=1$.
+Niech $j\in\N_+$ i załóżmy ją dla $j-1$. Wielomian $Q:\R\to\R$ dany wzorem
+$Q(t)=(-1)^jB_j(1-t)$ dla $t\in\R$ spełnia
+\[
+ Q'(t)=(-1)^{j+1}jB_{j-1}(1-t)
+      =jB_{j-1}(t).
+\]
+Przez podstawienie $u=1-t$ (twierdzenie \ref{ma1:thm:integration-substitution}, wielomian jest ciągły na $\R$, a funkcja podstawienia klasy $C^1$) otrzymujemy poniższą równość; końce $0,1$ przechodzą w $1,0$, a znak $\dd u=-\dd t$ kompensuje odwrócenie orientacji:
+$\int_0^1 Q(t)\,\dd t=(-1)^j\int_0^1B_j(u)\,\dd u=0$.
+Z jednoznaczności w definicji \ref{ma1:def:bernoulli-polynomials}
+wynika $Q=B_j$. Dla nieparzystego $j\ge3$ równość wartości
+na końcach i symetria dają $b_j=B_j(1)=-b_j$, więc $b_j=0$.
+\end{proof}
+\begin{przyklad}[Pierwsze wielomiany Bernoulliego]
+\label{ma1:ex:bernoulli-polynomials}
+Dla wielomianów $B_2,B_3,B_4:\R\to\R$ z definicji \ref{ma1:def:bernoulli-polynomials} szukamy stałych $C_2,C_3,C_4\in\R$; we wzorach $t\in\R$. Z $B_2'=2t-1$ otrzymujemy $B_2(t)=t^2-t+C_2$.
+Warunek zerowej średniej (całki po przedziale $[0,1]$ długości $1$) daje $\int_0^1 B_2(t)\,\dd t=1/3-1/2+C_2=0$, czyli $C_2=1/6$.
+Następnie $B_3'=3t^2-3t+1/2$, zatem
+$B_3(t)=t^3-3t^2/2+t/2+C_3$.
+Całka $\int_0^1 B_3(t)\,\dd t$ wynosi $1/4-1/2+1/4+C_3=C_3$,
+więc $C_3=0$. Wreszcie
+$B_4'=4t^3-6t^2+2t$, skąd
+$B_4(t)=t^4-2t^3+t^2+C_4$. Warunek $\int_0^1 B_4(t)\,\dd t=0$ daje
+$1/5-1/2+1/3+C_4=0$, czyli $C_4=-1/30$.
+W szczególności $b_1=-1/2$, $b_2=1/6$, $b_3=0$, $b_4=-1/30$.
+\end{przyklad}
+
+Przez $\lfloor\cdot\rfloor:\R\to\Z$ oznaczamy funkcję podłogi: dla $x\in\R$ liczba $\lfloor x\rfloor$ to
+największą liczbę całkowitą nieprzekraczającą $x$.
+Dla każdego $j\in\N_0$ definiujemy funkcję $\widetilde B_j:\R\to\R$ wzorem $\widetilde B_j(x)=B_j(x-\lfloor x\rfloor)$, $x\in\R$, gdzie część ułamkowa $x-\lfloor x\rfloor$ należy do $[0,1)$.
+Funkcja ta jest okresowa o okresie $1$, ponieważ część ułamkowa
+nie zmienia się po dodaniu jedności. Na każdym otwartym
+przedziale $(k,k+1)$ dla $k\in\Z$ jest dana wielomianem
+$B_j(x-k)$. Dla $j\ge2$ jest ciągła również w punktach całkowitych,
+gdyż w każdym $k\in\Z$ wartość wynosi $B_j(0)$, a granice lewa i prawa wynoszą odpowiednio
+$B_j(1)$ i $B_j(0)=B_j(1)$.
+Dla $j=1$ w każdym $k\in\Z$ wartość to $B_1(0)$, a granice jednostronne $B_1(1)$ i $B_1(0)$ są różne. Na każdym przedziale $[c,d]$, gdzie $c,d\in\R$, $c<d$,
+funkcja jest ograniczona i ma co najwyżej skończenie wiele punktów
+nieciągłości. Jest więc całkowalna w sensie Riemanna (kryterium
+całkowalności funkcji ograniczonej z nieciągłościami w skończenie
+wielu punktach, twierdzenie \ref{ma1:thm:riemann-finite-discontinuities}). Dla $j=0$ funkcja jest stała $1$, a dla $j\ge2$ ciągła, więc także całkowalna na $[c,d]$. Iloczyn $\widetilde B_j|_{[c,d]}\,g$ dla dowolnej
+funkcji ciągłej $g:[c,d]\to\R$ jest ograniczony i ciągły poza co najwyżej tym samym skończonym zbiorem, zatem całkowalny na mocy tego kryterium.
+
+\begin{twierdzenie}[Wzór Eulera--Maclaurina]
+\label{ma1:thm:euler-maclaurin}
+Niech $a,b\in\Z$, $a<b$, $m\in\N_+$ oraz
+$f:[a,b]\to\R$ będzie funkcją klasy $C^{2m}([a,b])$, w sensie przyjętej na początku rozdziału konwencji klas
+regularności z rozdziału \ref{ma1:ch:higher-derivatives}. Przez $R_m\in\R$ oznaczamy resztę zależną od $f,a,b,m$, określoną poniżej.
+Wtedy
+\[
+\begin{split}
+ \sum_{k=a}^b f(k)
+ &=\int_a^b f(x)\,\dd x+\frac{f(a)+f(b)}2\\
+ &\quad+\sum_{r=1}^m\frac{b_{2r}}{(2r)!}
+        \bigl(f^{(2r-1)}(b)-f^{(2r-1)}(a)\bigr)+R_m,
+\end{split}
+\]
+przy czym
+\[
+ R_m=-\frac1{(2m)!}\int_a^b
+            \widetilde B_{2m}(x) f^{(2m)}(x)\,\dd x.
+\]
+Jeżeli $M_{2m}=\max_{t\in[0,1]}|B_{2m}(t)|\in[0,+\infty)$, to
+\[
+ |R_m|\le\frac{M_{2m}}{(2m)!}\int_a^b|f^{(2m)}(x)|\,\dd x
+ \le\frac{(b-a)M_{2m}}{(2m)!}
+      \max_{x\in[a,b]}|f^{(2m)}(x)|.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla każdego $k\in\{a,\ldots,b-1\}$ stosujemy całkowanie przez
+części (twierdzenie \ref{ma1:thm:integration-by-parts})
+do funkcji $x\mapsto B_1(x-k)=x-k-1/2$ i ograniczenia $f$ na $[k,k+1]$.
+Obie funkcje są klasy $C^1$ na tym przedziale.
+Otrzymujemy
+\[
+ \int_k^{k+1} B_1(x-k)f'(x)\,\dd x
+ =\frac{f(k+1)+f(k)}2-\int_k^{k+1}f(x)\,\dd x.
+\]
+Zastąpienie $B_1(x-k)$ przez $\widetilde B_1(x)$ zmienia
+co najwyżej wartość w prawym końcu i nie zmienia całki
+(wniosek \ref{ma1:cor:riemann-finite-changes}).
+Dla $j\in\{1,\ldots,2m\}$ funkcja $f^{(j)}:[a,b]\to\R$ jest ciągła (wartości na końcach zgodnie z klasą regularności), więc iloczyn z $\widetilde B_j|_{[a,b]}$ jest całkowalny na mocy wcześniejszego argumentu o przedłużeniach okresowych. Oznaczmy przez $I_j\in\R$ całkę tego iloczynu podzieloną przez $j!$. Sumując po $k=a,\ldots,b-1$, otrzymujemy
+\[
+ \begin{aligned}
+ \sum_{k=a}^b f(k)&=\int_a^b f(x)\,\dd x+
+ \frac{f(a)+f(b)}2+I_1,\\
+ I_j&=\frac1{j!}\int_a^b\widetilde B_j(x)f^{(j)}(x)\,\dd x
+ \quad(j\in\{1,\ldots,2m\},\ I_j\in\R).
+ \end{aligned}
+\]
+Istotnie, w sumie trapezów każda wartość wewnętrzna występuje
+dwa razy z wagą $1/2$, natomiast wartości końcowe tylko raz.
+
+Dla $j\in\{1,\ldots,2m-1\}$ całkujemy przez części na każdym $[k,k+1]$, $k\in\{a,\ldots,b-1\}$,
+używając wielomianu $B_{j+1}(x-k)/(j+1)!$ jako funkcji
+pierwotnej $B_j(x-k)/j!$. Funkcja $f^{(j)}$ jest klasy $C^1$
+na tym przedziale, a użyte wielomiany są gładkie. Zatem
+\[
+\begin{split}
+ \frac1{j!}\int_k^{k+1} B_j(x-k)f^{(j)}(x)\,\dd x
+ &=\frac{B_{j+1}(1)f^{(j)}(k+1)
+             -B_{j+1}(0)f^{(j)}(k)}{(j+1)!}\\
+ &\quad-\frac1{(j+1)!}\int_k^{k+1}
+                  B_{j+1}(x-k)f^{(j+1)}(x)\,\dd x.
+\end{split}
+\]
+Ponieważ $j+1\ge2$, oba współczynniki brzegowe są równe
+$b_{j+1}$ na mocy stwierdzenia \ref{ma1:prop:bernoulli-endpoints}.
+Po zsumowaniu przyrosty teleskopują, a wartości na końcach
+podprzedziałów nie zmieniają całek. Dostajemy rekurencję
+\[
+ I_j=\frac{b_{j+1}}{(j+1)!}
+       \bigl(f^{(j)}(b)-f^{(j)}(a)\bigr)-I_{j+1}.
+\]
+Podstawiając tę równość kolejno dla $j=1,\ldots,2m-1$,
+otrzymujemy
+\[
+ I_1=\sum_{\ell=2}^{2m}(-1)^\ell\frac{b_\ell}{\ell!}
+        \bigl(f^{(\ell-1)}(b)-f^{(\ell-1)}(a)\bigr)-I_{2m}.
+\]
+Znaki wynikają z tego, że każde kolejne podstawienie zmienia
+znak pozostałego $I_j$; końcowy znak jest $(-1)^{2m-1}=-1$.
+Wszystkie nieparzyste $b_\ell$ w tej sumie znikają na mocy
+stwierdzenia \ref{ma1:prop:bernoulli-endpoints}, a dla parzystych
+$(-1)^\ell=1$. Wstawiając do wyrażenia na sumę, otrzymujemy
+wzór i podaną resztę. Wielomian $B_{2m}$ jest ciągły na $[0,1]$,
+więc $M_{2m}$ istnieje i jest skończone. Z definicji przedłużenia
+okresowego $|\widetilde B_{2m}(x)|\le M_{2m}$ dla każdego $x\in[a,b]$.
+Nierówność dla modułu całki i porównanie całek dają pierwsze
+oszacowanie reszty. Ciągłość $f^{(2m)}$ na $[a,b]$ zapewnia
+istnienie jej maksimum modułu, a całka stałej jest równa
+długości przedziału razy ta stała, co daje drugie oszacowanie.
+\end{proof}
+
+Dla $m=1$ mamy $B_2(t)=(t-1/2)^2-1/12$, więc dla
+$t\in[0,1]$ wartości należą do $[-1/12,1/6]$ i górna
+wartość jest osiągana w $t=0,1$. Stąd $M_2=1/6$ oraz
+\[
+ |R_1|\le \frac1{12}\int_a^b|f''(x)|\,\dd x.
+\]
+Jeżeli $a=b\in\Z$, $m\in\N_+$, a $f$ jest funkcją rzeczywistą klasy $C^{2m}$ na otwartym otoczeniu $a$, wzór rozszerzamy przez
+przyjęcie zerowych całek na przedziale zdegenerowanym:
+suma i wyraz końcowy są równe $f(a)$, a wszystkie różnice
+pochodnych oraz reszta znikają.
+
+\begin{przyklad}[Dokładna suma czwartych potęg]
+\label{ma1:ex:euler-maclaurin-fourth-powers}
+Niech $N\in\N_+$ oraz $f:[0,N]\to\R$, $f(x)=x^4$ dla $x\in[0,N]$.
+Funkcja jest wielomianowa i klasy $C^4$, więc stosujemy
+twierdzenie \ref{ma1:thm:euler-maclaurin} z $m=2$, $a=0$, $b=N$.
+Mamy $f'(x)=4x^3$, $f'''(x)=24x$, $f^{(4)}(x)=24$,
+$f(0)=0$ oraz $\int_0^N x^4\,\dd x=N^5/5$.
+Z definicji $B_4$ całka na $[0,1]$ znika, a dla $k\in\{0,\ldots,N-1\}$ podstawienie
+$t=x-k\in[0,1]$ na $[k,k+1]$ jest dopuszczalne w twierdzeniu \ref{ma1:thm:integration-substitution} (afiniczna zmiana zmiennej i ciągły wielomian) i pokazuje, że
+$\int_k^{k+1}\widetilde B_4(x)\,\dd x=0$.
+Zatem, ponieważ $f^{(4)}=24=4!$, mamy $R_2=-\int_0^N\widetilde B_4(x)\,\dd x=0$.
+Wstawiając $b_2=1/6$, $b_4=-1/30$, otrzymujemy
+\[
+ \sum_{k=1}^N k^4
+ =\frac{N^5}{5}+\frac{N^4}{2}
+   +\frac{4N^3}{12}-\frac{24N}{720}
+ =\frac{N^5}{5}+\frac{N^4}{2}+\frac{N^3}{3}-\frac{N}{30}.
+\]
+Wyraz $k=0$ można pominąć, ponieważ jest zerowy.
+Dla $N=1$ prawa strona wynosi
+$(6+15+10-1)/30=1$, zgodnie z sumą.
+Tożsamość dla sumy rozszerza się także na $N=0$: obie strony wynoszą zero (suma pusta).
+Zniknięcie reszty wynika tutaj z zerowej średniej $B_4$,
+a nie z zerowania czwartej pochodnej.
+\end{przyklad}
+
+\begin{przyklad}[Oszacowanie sumy harmonicznej]
+\label{ma1:ex:euler-maclaurin-harmonic}
+Niech $N\in\N_+$, $N\ge2$, oraz $H_N=\sum_{k=1}^N1/k\in\R$ (suma harmoniczna); $\log$ oznacza logarytm naturalny.
+Dla funkcji $f:[1,N]\to\R$, $f(x)=1/x$ dla $x\in[1,N]$, mamy $f\in C^2([1,N])$,
+$f'(x)=-1/x^2$, $f''(x)=2/x^3>0$. Stosujemy twierdzenie
+\ref{ma1:thm:euler-maclaurin} dla $m=1$, $a=1$, $b=N$.
+Ponieważ $\int_1^N\dd x/x=\log N$ (twierdzenie \ref{ma1:thm:log-arctan-integral}, $N>0$), otrzymujemy
+\[
+ H_N=\log N+\frac{1+1/N}{2}
+             +\frac{1-1/N^2}{12}+R_1.
+\]
+Dla reszty $R_1\in\R$ zależnej od $N$ oszacowanie przy $m=1$ daje (ponieważ $f''>0$)
+\[
+ |R_1|\le\frac1{12}\int_1^N\frac2{x^3}\,\dd x
+          =\frac{1-1/N^2}{12}.
+\]
+W szczególności
+\[
+ \log N+\frac{1+1/N}{2}\le H_N
+ \le \log N+\frac{1+1/N}{2}+\frac{1-1/N^2}{6}.
+\]
+Przy $N=1$ funkcja $x\mapsto1/x$ jest gładka na otwartym otoczeniu $1$, zatem wzór w wersji zdegenerowanej i nierówności także zachodzą: całka i
+różnice pochodnych znikają, zaś $H_1=1$.
+Jest to oszacowanie z kontrolowanym błędem dla każdego
+$N\ge1$, bez zakładania zbieżności różnicy $H_N-\log N$.
+\end{przyklad}
+
+\section{Funkcje wymierne i ułamki proste}
+\begin{twierdzenie}[Rozkład na ułamki proste]
+\label{ma1:thm:partial-fractions}
+Niech $P,Q\in\R[X]$ będą wielomianami rzeczywistymi, $Q\ne0$, i niech $D=\{x\in\R:Q(x)\ne0\}$ będzie dziedziną rozważanej funkcji $D\to\R$, $x\mapsto P(x)/Q(x)$. Po dzieleniu wielomianów zapisujemy w ciele funkcji wymiernych $\R(X)$ równość $P/Q=W+R/Q$, gdzie $W,R\in\R[X]$ oraz $\deg R<\deg Q$ lub $R=0$. Rozkładamy mianownik nad $\R$ na czynniki liniowe i nierozkładalne kwadratowe, traktując wielomiany również jako funkcje zmiennej rzeczywistej $x$:
+\[
+ Q(x)=c\prod_{i=1}^{l}(x-a_i)^{m_i}\prod_{j=1}^{s}q_j(x)^{n_j},
+ \qquad q_j(x)=x^2+b_jx+c_j,\quad b_j^2-4c_j<0,
+\]
+gdzie $l,s\in\N_0$, $c\in\R\setminus\{0\}$, $a_i\in\R$, $m_i\in\N_+$ dla $1\le i\le l$, oraz $b_j,c_j\in\R$, $n_j\in\N_+$ dla $1\le j\le s$. Wszystkie wymienione czynniki (bez potęg) są parami względnie pierwsze. Pusty iloczyn oznacza $1$, a pusta suma $0$. Wówczas istnieje dokładnie jeden rozkład w $\R(X)$ (punktowo na $D$) o współczynnikach $A_{ik}\in\R$ dla $1\le i\le l$, $1\le k\le m_i$, i $B_{jk},C_{jk}\in\R$ dla $1\le j\le s$, $1\le k\le n_j$:
+\[
+ \frac{R}{Q}
+ =\sum_{i=1}^{l}\sum_{k=1}^{m_i}\frac{A_{ik}}{(x-a_i)^k}
+ +\sum_{j=1}^{s}\sum_{k=1}^{n_j}\frac{B_{jk}x+C_{jk}}{q_j(x)^k}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Korzystamy z twierdzenia podstawowego algebry (każdy wielomian zespolony dodatniego stopnia ma pierwiastek) jako znanego wyniku algebry, którego dowód nie należy do tego tomu. Dla wielomianu rzeczywistego pierwiastki nierzeczywiste występują w parach sprzężonych z równymi krotnościami: wynika to ze sprzężenia tożsamości rozkładu na czynniki liniowe nad $\C$. Dla każdego takiego pierwiastka $z\in\C\setminus\R$ iloczyn $(X-z)(X-\overline z)$ ma współczynniki rzeczywiste i wyróżnik $-4(\operatorname{Im}z)^2<0$. Otrzymujemy wskazany rozkład.
+
+Jeżeli $Q$ jest stały, część właściwa znika i obie sumy są puste. W przeciwnym przypadku niech $N=\deg Q\in\N_+$. Po pomnożeniu prawej strony rozkładu przez $Q$ otrzymujemy kombinację liniową rodziny $N=\sum_{i=1}^{l}m_i+2\sum_{j=1}^{s}n_j$ wielomianów (dla czynnika liniowego $m_i$, dla kwadratowego $2n_j$), każdego stopnia mniejszego od $N$. Istotnie, dla nierozkładalnego czynnika $p\in\R[X]$ o krotności $m\in\N_+$ składnik $Q/p^k$, $1\le k\le m$, pomnożony przez jednomian $X^h$, $h\in\N_0$, $h<\deg p$, ma stopień $N-k\deg p+h<N$. Wykażemy ich liniową niezależność nad $\R$. Ustalmy taki czynnik $p$ i zgrupujmy składniki z mianownikami $p^k$ w postaci
+\[
+ \frac{D_1}{p}+\cdots+\frac{D_m}{p^m},
+ \qquad D_k\in\R[X],\quad D_k=0\ \text{lub}\ \deg D_k<\deg p\quad(1\le k\le m),
+\]
+Wszystkie kongruencje, podzielność i tożsamości Bézouta rozpatrujemy w dziedzinie euklidesowej $\R[X]$. Jeżeli kombinacja liniowa wszystkich składników po pomnożeniu przez $Q$ jest wielomianem zerowym, to modulo $p$ wszystkie składniki z wyjątkiem $(Q/p^m)D_m$ znikają. Ponieważ $p$ i $Q/p^m$ są względnie pierwsze, tożsamość Bézouta dla wielomianów daje wielomiany $u,v\in\R[X]$ takie, że $up+v(Q/p^m)=1$, zatem $p\mid D_m$. Warunek na stopień wymusza $D_m=0$. Dla kroku indukcji zstępującej ustalmy $r\in\{1,\ldots,m\}$ i załóżmy, że $D_k=0$ dla $r<k\le m$ (warunek pusty dla $r=m$). W tożsamości po pomnożeniu przez $Q$ składniki związane z $p$ mają postać
+\[
+ (Q/p^m)\sum_{k=1}^{r}p^{m-k}D_k,
+\]
+a wszystkie składniki związane z innymi czynnikami są podzielne przez $p^m$. Wszystkie składniki tożsamości są podzielne przez niezerowy wielomian $p^{m-r}$, więc dzielimy w $\R[X]$ i redukujemy modulo $p$. Zostaje $(Q/p^m)D_r\equiv0\pmod p$, gdyż dla $k<r$ pozostaje czynnik $p^{r-k}$, a dla pozostałych mianowników czynnik $p^r$. Z tożsamości Bézouta wynika $p\mid D_r$, więc $D_r=0$. Indukcja zstępująca dla $r=m,\ldots,1$ daje $D_k=0$ dla wszystkich $1\le k\le m$, także gdy $m=1$. Argument działa osobno dla każdego czynnika $p$. To dowodzi niezależności.
+
+Rzeczywista przestrzeń wektorowa $V_N=\{H\in\R[X]:H=0\ \text{lub}\ \deg H<N\}$ ma wymiar $N$, gdyż $1,X,\ldots,X^{N-1}$ stanowią bazę. Zatem otrzymane $N$ niezależnych wielomianów także stanowi bazę $V_N$. Wielomian $R\in V_N$ ma w niej dokładnie jedno przedstawienie; dzieląc przez $Q\ne0$ w ciele $\R(X)$, otrzymujemy tezę, a po obliczeniu wartości dla $x\in D$ także równość punktową.
+\end{proof}
+W praktyce mnożymy rozkład przez mianownik i porównujemy współczynniki. Dowody dzielenia z resztą i tożsamości Bézouta dla wielomianów znajdują się odpowiednio w rozdziałach 11 (pierścienie wielomianów) i 10 (dziedziny euklidesowe i ideały główne) skryptu \emph{Algebra abstrakcyjna}.
+
+\begin{przyklad}
+\label{ma1:ex:partial-fractions}
+Na otwartym zbiorze $D=\R\setminus\{-1,1\}$ szukamy rozkładu funkcji wymiernej dla $x\in D$, o współczynnikach $A,B,C\in\R$:
+\[
+ \frac{2x+3}{(x-1)^2(x+1)}
+ =\frac A{x-1}+\frac B{(x-1)^2}+\frac C{x+1}.
+\]
+Po pomnożeniu przez mianownik w rozkładzie z twierdzenia \ref{ma1:thm:partial-fractions} otrzymujemy tożsamość wielomianową, obowiązującą zatem dla każdego $x\in\R$:
+$2x+3=A(x^2-1)+B(x+1)+C(x-1)^2$.
+Dla $x=1$ mamy $5=2B$, a dla $x=-1$ mamy $1=4C$; porównanie współczynników przy $x^2$ daje $A+C=0$. Zatem $B=5/2$, $C=1/4$, $A=-1/4$. Współczynnik przy $x$ wynosi $B-2C=2$, a wyraz stały $-A+B+C=3$, więc tożsamość jest sprawdzona. Całkując,
+\[
+ \int\frac{2x+3}{(x-1)^2(x+1)}\,\dd x
+ =-\tfrac14\log|x-1|-\frac{5}{2(x-1)}
+   +\tfrac14\log|x+1|+C_0.
+\]
+Każdy składnik różniczkuje się do odpowiedniego ułamka dla $x\in D$; $\log$ oznacza logarytm naturalny. Stałą $C_0\in\R$ wybieramy niezależnie na każdym z trzech otwartych przedziałów $(-\infty,-1)$, $(-1,1)$, $(1,+\infty)$, będących składowymi $D$.
+\end{przyklad}
+
+Dla czynników liniowych stosujemy wzory z tablicy \ref{ma1:prop:primitive-table}. Niech $b,c,B,C\in\R$, $b^2-4c<0$, $k\in\N_+$, a $q\in\R[X]$ będzie wielomianem $q(X)=X^2+bX+c$. Dla $x\in\R$ piszemy (litera $C$ jest tu współczynnikiem licznika, nie stałą całkowania)
+\[
+ q(x)=t^2+d^2,\quad t=x+b/2,\quad d=\sqrt{c-b^2/4}>0,
+ \qquad Bx+C=\tfrac B2 q'(x)+(C-Bb/2).
+\]
+Ponieważ dla każdego $x\in\R$ mamy $q(x)=t^2+d^2>0$, gdzie $t=x+b/2\in\R$, $d>0$, pierwsza część licznika w funkcji $(Bx+C)/q(x)^k$ daje przez podstawienie $s=q(x)\in(0,+\infty)$ (bez konieczności odwracania $q$) funkcję pierwotną $\tfrac B2\log q(x)$ dla $k=1$ i $\tfrac B{2(1-k)}q(x)^{1-k}$ dla $k\ge2$. Po wyłączeniu stałego czynnika $C-Bb/2$ i podstawieniu $t=x+b/2$ pozostała część prowadzi do konstrukcji ciągu funkcji pierwotnych $I_k:\R\to\R$, $k\in\N_+$, spełniających
+\[
+ I_k'(t)=\frac{1}{(t^2+d^2)^k},\qquad t\in\R,\ k\in\N_+.
+\]
+Wybieramy $I_1(t)=d^{-1}\arctan(t/d)$ dla $t\in\R$; jego pochodna wynosi $d^{-2}/(1+t^2/d^2)=(t^2+d^2)^{-1}$. Dla ustalonego $k\in\N_+$, $k\ge2$, różniczkujemy względem $t\in\R$:
+\[
+ \left(\frac{t}{(t^2+d^2)^{k-1}}\right)'
+ =\frac{(3-2k)t^2+d^2}{(t^2+d^2)^k}
+ =\frac{3-2k}{(t^2+d^2)^{k-1}}
+  +\frac{2(k-1)d^2}{(t^2+d^2)^k}.
+\]
+Przenosząc pierwszy składnik i dzieląc przez $2(k-1)d^2>0$, otrzymujemy rekurencyjny wybór funkcji $I_k$ na podstawie już wybranej $I_{k-1}$:
+\begin{equation}
+ \label{ma1:eq:quadratic-reduction}
+ I_k(t)=\frac{t}{2(k-1)d^2(t^2+d^2)^{k-1}}
+ +\frac{2k-3}{2(k-1)d^2}I_{k-1}(t).
+\end{equation}
+Wzór określa konkretne funkcje $I_k$ rekurencyjnie od $I_1$; nie jest to równość dla dowolnych niezależnie dobranych funkcji pierwotnych. Aby otrzymać wszystkie funkcje pierwotne, na końcu dodajemy jedną dowolną stałą rzeczywistą. W połączeniu z rozkładem na ułamki proste dowodzi to, że każda rzeczywista funkcja wymierna ma elementarną funkcję pierwotną na każdym niepustym otwartym przedziale zawartym w jej dziedzinie.
+
+\begin{przyklad}
+\label{ma1:ex:quadratic-reduction}
+Dla $k=2$, $d=1$ wzór \ref{ma1:eq:quadratic-reduction} określa funkcję $I_2:\R\to\R$, $I_2(x)=x/(2(1+x^2))+\tfrac12\arctan x$. Rodzina funkcji pierwotnych funkcji $x\mapsto1/(1+x^2)^2$ na $\R$ ma więc postać, dla $C\in\R$:
+\[
+ \int\frac{\dd x}{(1+x^2)^2}
+ =\frac{x}{2(1+x^2)}+\frac12\arctan x+C.
+\]
+Sprawdzenie: pochodna prawej strony bez stałej to
+$(1-x^2)/(2(1+x^2)^2)+1/(2(1+x^2))=1/(1+x^2)^2$.
+\end{przyklad}
+
+\section{Całki trygonometryczne}
+\begin{przyklad}
+\label{ma1:ex:trigonometric-powers}
+Rozważamy funkcje $\R\to\R$, $x\mapsto\sin^m x\cos^n x$, gdzie $m,n\in\N_0$, $x\in\R$ (potęga o wykładniku zero oznacza funkcję stałą $1$, także w zerach sinusa lub cosinusa). Jeżeli wykładnik sinusa jest nieparzysty, wydzielamy jeden czynnik $\sin x$ i zastępujemy pozostałą parzystą potęgę przez potęgę $1-\cos^2x$. Na przykład, dla $t=\cos x\in[-1,1]$ i zewnętrznego wielomianu określonego na całej $\R$,
+\[
+ \int\sin^3x\cos^2x\,\dd x
+ =-\int(1-t^2)t^2\,\dd t
+ =-\frac{\cos^3x}{3}+\frac{\cos^5x}{5}+C,
+ \quad t=\cos x.
+\]
+Reguła łańcuchowa uzasadnia to podstawienie na całej $\R$ bez odwracania cosinusa: pochodna wyniku to $\sin x(\cos^2x-\cos^4x)=\sin^3x\cos^2x$. Gdy wykładnik cosinusa jest nieparzysty, wydzielamy $\cos x$ i podstawiamy $t=\sin x\in[-1,1]$, również z wielomianem określonym na $\R$. Jeśli oba wykładniki są nieparzyste, możemy wybrać dowolną z tych metod. Gdy oba wykładniki są parzyste, używamy wzorów $\sin^2x=(1-\cos2x)/2$, $\cos^2x=(1+\cos2x)/2$, wynikających ze wzorów dodawania \ref{ma1:thm:trig-addition}. Przykładowo
+$\int\sin^2x\,\dd x=x/2-\sin(2x)/4+C$.
+\end{przyklad}
+
+\begin{twierdzenie}[Podstawienie uniwersalne]
+\label{ma1:thm:weierstrass-substitution}
+Dla $k\in\Z$ niech $J_k=((2k-1)\pi,(2k+1)\pi)$ będzie otwartym przedziałem. Podstawienie $\varphi_k:J_k\to\R$, $\varphi_k(x)=\tan(x/2)$, jest bijekcją klasy $C^1$ o odwrotności $\psi_k:\R\to J_k$, $\psi_k(t)=2\arctan t+2k\pi$. Dla $x\in J_k$ i $t=\varphi_k(x)\in\R$ zachodzą
+\[
+ \sin x=\frac{2t}{1+t^2},\qquad
+ \cos x=\frac{1-t^2}{1+t^2},\qquad
+ \dd x=\frac{2}{1+t^2}\,\dd t.
+\]
+Niech $P,Q\in\R[U,V]$, $Q\ne0$, oraz $R=P/Q\in\R(U,V)$. Rozważamy funkcję $x\mapsto R(\sin x,\cos x)$ na otwartym zbiorze $D=\{x\in\R:Q(\sin x,\cos x)\ne0\}$. Na każdym niepustym otwartym przedziale $L\subseteq D\cap J_k$ całka nieoznaczona ograniczenia tej funkcji do $L$ sprowadza się do całki funkcji wymiernej zmiennej $t$ na $\varphi_k(L)$, czyli na otwartym przedziale zawartym w zbiorze $\{t\in\R:Q(2t/(1+t^2),(1-t^2)/(1+t^2))\ne0\}$. Jeżeli $D$ jest pusty, nie ma przedziału zastosowania.
+\end{twierdzenie}
+\begin{proof}
+Dla $x\in J_k$ mamy $\cos(x/2)\ne0$ i $1+\tan^2(x/2)=1/\cos^2(x/2)$. Ze wzorów na podwojony argument otrzymujemy $\sin x=2\sin(x/2)\cos(x/2)=2t/(1+t^2)$ oraz $\cos x=\cos^2(x/2)-\sin^2(x/2)=(1-t^2)/(1+t^2)$. Pochodna $\varphi_k$ wynosi $(1+t^2)/2>0$ i jest ciągła. Na $J_k$ zachodzi $x/2-k\pi\in(-\pi/2,\pi/2)$. Z okresowości tangensa i jego odwracalności na tym przedziale (twierdzenie \ref{ma1:thm:tan-inverse}) wynika, że $\varphi_k$ przyjmuje wszystkie wartości rzeczywiste dokładnie raz; odwrotność ma podaną postać. Różniczkując ją, otrzymujemy trzeci wzór. Ustalmy niepusty otwarty przedział $L\subseteq D\cap J_k$. Ponieważ $\psi_k$ jest ciągła, $\varphi_k(L)=\psi_k^{-1}(L)$ jest otwartym przedziałem (monotoniczność i ciągłość $\varphi_k$ zapewniają, że jest przedziałem). Dla $t\in\varphi_k(L)$ mamy $x=\psi_k(t)\in L\subseteq D$, więc $Q(2t/(1+t^2),(1-t^2)/(1+t^2))\ne0$. Wstawiając te ilorazy do $P,Q$ i mnożąc iloraz przez $2/(1+t^2)$, dostajemy funkcję wymierną $t$ określoną na $\varphi_k(L)$; mianownik po usunięciu potęg $1+t^2$ nie jest tam zerowy ani identycznie zerowy jako wielomian. Wersja nieoznaczona podstawienia daje żądane sprowadzenie.
+\end{proof}
+Punkty $x=(2k+1)\pi$, $k\in\Z$, nie należą do dziedziny podstawienia, nawet gdy funkcja podcałkowa jest w nich określona. Nie są automatycznie osobliwościami tej funkcji. Przy całce oznaczonej funkcji ciągłej na domkniętym ograniczonym przedziale można rozdzielić przedział w takich punktach i skorzystać z jednostronnych granic wartości funkcji pierwotnej lub wybrać inne podstawienie; nie traktujemy całki po nieograniczonym przedziale w zmiennej $t$ jako zwykłej całki Riemanna. Nie wolno traktować skoku gałęzi $\arctan$ jako skoku funkcji pierwotnej ciągłej funkcji podcałkowej.
+
+\begin{przyklad}
+\label{ma1:ex:weierstrass}
+Funkcja podcałkowa $g:\R\to\R$, $g(x)=1/(2+\cos x)$, jest ciągła, gdyż $2+\cos x\ge1$. Najpierw dla $x\in(-\pi,\pi)$ i $t=\tan(x/2)\in\R$ obliczamy
+\[
+ \int\frac{\dd x}{2+\cos x}
+ =\int\frac{2\,\dd t}{3+t^2}
+ =\frac{2}{\sqrt3}\arctan\frac{\tan(x/2)}{\sqrt3}+C.
+\]
+Istotnie, $2+\cos x=(3+t^2)/(1+t^2)$, a pochodna $2\arctan(t/\sqrt3)/\sqrt3$ względem $t$ wynosi $2/(3+t^2)$. Całka $\int_0^{\pi/2}g(x)\,\dd x$ wynosi $2\arctan(1/\sqrt3)/\sqrt3$. Na całej $\R$ funkcja podcałkowa jest ciągła, lecz powyższy zapis wymaga zmiany stałej przy przejściu do kolejnej gałęzi. Dla $k\in\Z$ na przedziale $J_k=((2k-1)\pi,(2k+1)\pi)$ część bez stałej ma granice $-\pi/\sqrt3$ na lewym końcu i $\pi/\sqrt3$ na prawym końcu. Aby wartości sąsiednich gałęzi zgadzały się, stałe $C_k\in\R$ muszą spełniać $C_{k+1}=C_k+2\pi/\sqrt3$ dla wszystkich $k\in\Z$. Wybieramy $C_k=2k\pi/\sqrt3$ i określamy $F:\R\to\R$ wzorem $F(x)=2\arctan(\tan(x/2)/\sqrt3)/\sqrt3+C_k$ dla $x\in J_k$ oraz $F((2k+1)\pi)=(2k+1)\pi/\sqrt3$ dla $k\in\Z$. Obie granice jednostronne w punktach sklejenia są równe wskazanej wartości, więc $F$ jest ciągła. Jej pochodna poza nimi jest równa $g(x)$. Dla ustalonego punktu sklejenia $c=(2k+1)\pi$ i $h\in\R$, $0<|h|<2\pi$, funkcja $F$ jest ciągła na domkniętym odcinku o końcach $c,c+h$ i różniczkowalna we wnętrzu, gdzie nie ma innego punktu sklejenia. Z twierdzenia Lagrange'a \ref{ma1:thm:lagrange} iloraz różnicowy jest równy $1/(2+\cos \xi_h)$ dla pewnego $\xi_h$ ściśle między końcami. Ponieważ $|\xi_h-c|<|h|$, mamy $\xi_h\to c$ przy $h\to0$, a iloraz dąży do $1/(2+\cos c)=1=g(c)$. Otrzymujemy funkcję pierwotną $F$ na całej $\R$.
+\end{przyklad}
+
+\section{Podstawienia trygonometryczne i hiperboliczne}
+Dla $a>0$ pierwiastki kwadratowe upraszczamy, korzystając z tożsamości $\sin^2t+\cos^2t=1$ oraz $\cosh^2t-\sinh^2t=1$ (rozdział \ref{ma1:ch:elementary-functions}). Wybór zakresu parametru jest częścią podstawienia.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+ \coordinate (O) at (0,0); \coordinate (A) at (3,0); \coordinate (B) at (3,1.8);
+ \draw[thick] (O)--(A)--(B)--cycle;
+ \draw (2.75,0)--(2.75,.25)--(3,.25);
+ \draw[blue!65!black] (.65,0) arc[start angle=0,end angle=30.9638,radius=.65];
+ \node at (.96,.26) {$t$};
+ \node[below] at (1.5,0) {$\sqrt{a^2-x^2}$};
+ \node[right] at (3,.9) {$x$};
+ \node[above left] at (1.5,.9) {$a$};
+ \node[align=center] at (1.5,-.8) {$x=a\sin t$};
+\end{tikzpicture}
+
+\small Rysunek: dla $0<x<a$ trójkąt ilustruje podstawienie $x=a\sin t$. Dla ujemnych $x$ korzystamy z tego samego wzoru algebraicznego na $-\pi/2<t<0$; długości boków trójkąta nie są wtedy ujemne.
+\end{center}
+\begin{przyklad}
+\label{ma1:ex:trig-root-substitution}
+Niech $a\in(0,+\infty)$. Dla funkcji $[-a,a]\to\R$, $x\mapsto\sqrt{a^2-x^2}$, na wnętrzu dziedziny stosujemy bijekcję klasy $C^1$ $\varphi:(-\pi/2,\pi/2)\to(-a,a)$, $\varphi(t)=a\sin t$, o odwrotności $t=\arcsin(x/a)$ dla $x\in(-a,a)$. Dla $t\in(-\pi/2,\pi/2)$ mamy $\dd x=a\cos t\,\dd t$ i $\sqrt{a^2-x^2}=a|\cos t|=a\cos t$, bo $a>0$, $\cos t>0$. Zatem
+\[
+ \int\sqrt{a^2-x^2}\,\dd x
+ =a^2\int\cos^2t\,\dd t
+ =\frac{a^2}{2}t+\frac{a^2}{4}\sin2t+C.
+\]
+Ponieważ dla $x\in(-a,a)$ mamy $t=\arcsin(x/a)$, $\sin2t=2(x/a)\sqrt{a^2-x^2}/a$, otrzymujemy rodzinę funkcji pierwotnych na $(-a,a)$ (dla $C\in\R$):
+\[
+ \frac{x}{2}\sqrt{a^2-x^2}+\frac{a^2}{2}\arcsin(x/a)+C.
+\]
+Dla $x\in(-a,a)$ pochodna pierwszego składnika to $\tfrac12\sqrt{a^2-x^2}-x^2/(2\sqrt{a^2-x^2})$, a drugiego $a^2/(2\sqrt{a^2-x^2})$. Ich suma wynosi $\sqrt{a^2-x^2}$. Podany wzór przedłuża funkcję pierwotną ciągle na $[-a,a]$, a funkcja podcałkowa jest tam ciągła. Newton--Leibniz (bez wymagania pochodnych w końcach przedziału) daje $\int_{-a}^a\sqrt{a^2-x^2}\,\dd x=\pi a^2/2$.
+\end{przyklad}
+\begin{przyklad}
+\label{ma1:ex:hyperbolic-root-substitution}
+Niech $a\in(0,+\infty)$. Dla funkcji $\R\to\R$, $x\mapsto1/\sqrt{a^2+x^2}$, stosujemy bijekcję klasy $C^1$ $\varphi:\R\to\R$, $\varphi(t)=a\sinh t$, o odwrotności $t=\operatorname{arsinh}(x/a)$ dla $x\in\R$. Dla $t\in\R$ mamy $\dd x=a\cosh t\,\dd t$, $\sqrt{a^2+x^2}=a\cosh t$, ponieważ $\cosh t>0$. Stąd
+\[
+ \int\frac{\dd x}{\sqrt{a^2+x^2}}
+ =\int\dd t=\operatorname{arsinh}(x/a)+C.
+\]
+Pochodna prawej strony to $(1/a)/\sqrt{1+(x/a)^2}=1/\sqrt{a^2+x^2}$.
+Dla funkcji $x\mapsto1/\sqrt{x^2-a^2}$ na otwartym zbiorze $D=(-\infty,-a)\cup(a,+\infty)$ punkty $\pm a$ są wyłączone. Na $(a,+\infty)$ wybieramy bijekcję klasy $C^1$ $\varphi_+:(0,+\infty)\to(a,+\infty)$, $\varphi_+(t)=a\cosh t$, o odwrotności $t=\operatorname{arcosh}(x/a)$. Dla $t>0$ mamy $\dd x=a\sinh t\,\dd t$ i $\sqrt{x^2-a^2}=a\sinh t>0$. Dostajemy
+\[
+ \int\frac{\dd x}{\sqrt{x^2-a^2}}
+ =\operatorname{arcosh}(x/a)+C,\qquad x>a.
+\]
+Na $(-\infty,-a)$ wybieramy bijekcję klasy $C^1$ $\varphi_-:(0,+\infty)\to(-\infty,-a)$, $\varphi_-(t)=-a\cosh t$, o odwrotności $t=\operatorname{arcosh}(-x/a)$. Dla $t>0$ mamy $\dd x=-a\sinh t\,\dd t$, a pierwiastek nadal wynosi $a\sinh t$. Wynikiem jest $-\operatorname{arcosh}(-x/a)+C$ dla $x<-a$. Stałą $C\in\R$ wybieramy niezależnie na obu składowych $D$. Różniczkując obie gałęzie za pomocą wzorów \ref{ma1:thm:hyperbolic-derivatives}, otrzymujemy $1/\sqrt{x^2-a^2}$ na $D$.
+\end{przyklad}
+
+\section{Wzory rekurencyjne i wybór metody}
+\begin{twierdzenie}
+\label{ma1:thm:sine-reduction}
+Dla każdego $n\in\N_0$ wybieramy funkcję pierwotną $S_n:\R\to\R$ funkcji $x\mapsto\sin^n x$, czyli $S_n'(x)=\sin^n x$ dla wszystkich $x\in\R$, przy konwencji $\sin^0 x=1$. Funkcje te można dobrać rekurencyjnie: $S_0(x)=x$, $S_1(x)=-\cos x$, a dla $n\ge2$ i $x\in\R$
+\[
+ S_n(x)=-\frac{\sin^{n-1}x\cos x}{n}+\frac{n-1}{n}S_{n-2}(x).
+\]
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $n\in\N_+$, $n\ge2$, i różniczkujmy względem $x\in\R$ (wykładnik $n-2\ge0$). Z reguły iloczynu i $\cos^2x=1-\sin^2x$ mamy
+\[
+ \begin{split}
+ (\sin^{n-1}x\cos x)'
+ &=(n-1)\sin^{n-2}x\cos^2x-\sin^nx\\
+ &=(n-1)\sin^{n-2}x-n\sin^nx.
+ \end{split}
+\]
+Rozwiązując tę równość względem $\sin^nx$, dostajemy pochodną wyrażenia z tezy, gdy $S_{n-2}'=\sin^{n-2}x$. Przypadki bazowe wynikają z tablicy funkcji pierwotnych. Rekurencja zmniejsza wykładnik o dwa, więc kończy się na jednym z nich i określa konkretne funkcje, nie dowolne niezależne stałe całkowania.
+\end{proof}
+Dla $n=4$ i $x\in\R$ otrzymujemy
+\[
+ S_4(x)=-\tfrac14\sin^3x\cos x-\tfrac38\sin x\cos x+\tfrac38 x.
+\]
+Funkcja $x\mapsto\sin^4x$ jest ciągła i całkowalna na $[0,\pi/2]$. Z Newtona--Leibniza mamy $\int_0^{\pi/2}\sin^4x\,\dd x=3\pi/16$, ponieważ oba składniki zawierające $\sin x\cos x$ znikają na obu końcach.
+
+Przy wyborze metody warto najpierw sprawdzić dziedzinę i uprościć funkcję podcałkową. Jeżeli rozpoznajemy pochodną złożenia, stosujemy podstawienie; jeżeli różniczkowanie jednego czynnika upraszcza iloczyn, rozważamy całkowanie przez części. Dla funkcji wymiernej używamy dzielenia wielomianów i ułamków prostych, a dla odpowiednich pierwiastków podstawień z poprzedniej sekcji. Wynik nieoznaczony weryfikujemy przez różniczkowanie na całym wybranym przedziale. W całce oznaczonej sprawdzamy dodatkowo hipotezy całkowalności, granice i orientację. Nie zastępujemy całki niewłaściwej zwykłym podstawieniem do wzoru Newtona--Leibniza; przypadki nieograniczone wymagają osobnej definicji.
+
+\section{Niewymierność liczby $\pi$}
+\begin{twierdzenie}[Niewymierność liczby $\pi$ (metoda Nivena)]
+\label{ma1:thm:pi-irrational}
+Liczba $\pi\in(0,+\infty)$ określona w twierdzeniu \ref{ma1:thm:pi-construction} jest niewymierna, czyli $\pi\notin\Q$.
+\end{twierdzenie}
+\begin{proof}
+Przypuśćmy, że $\pi\in\Q$. Wobec $\pi>0$ istnieją $a,b\in\N_+$ takie, że $\pi=a/b$; ustalamy je niezależnie od dalszych indeksów. Dla każdego
+$n\in\N_+$ definiujemy wielomian rzeczywisty, traktowany jako funkcja $f_n:\R\to\R$:
+\[
+ f_n(t)=\frac{t^n(a-bt)^n}{n!},\qquad t\in\R.
+\]
+Wykażemy, że dla każdego $n\in\N_+$ całka Riemanna (funkcja podcałkowa jest ciągła na $[0,\pi]$)
+\[
+ I_n=\int_0^\pi f_n(t)\sin t\,\dd t\in\R
+\]
+jest dodatnią liczbą całkowitą, ale dla dostatecznie dużego $n$ jest
+mniejsza od $1$.
+
+\emph{Wartości pochodnych na końcach przedziału.}
+Ustalmy $n\in\N_+$. Dla każdego $t\in\R$, rozwijając skończony iloczyn $(a-bt)^n$, otrzymujemy
+\[
+ f_n(t)=\frac1{n!}\sum_{k=0}^n c_{n,k} t^{n+k},
+ \qquad c_{n,k}=\binom nk a^{n-k}(-b)^k\in\Z\quad(k=0,\ldots,n).
+\]
+Dla $k\in\{0,\ldots,n\}$ współczynnik $\binom nk$ jest liczbą całkowitą, ponieważ liczy wybory
+$k$ spośród $n$ czynników, z których pobieramy składnik $-bt$.
+Z liniowości pochodnych wyższych
+\ref{ma1:thm:higher-linearity} i wzoru na pochodne potęg
+\ref{ma1:prop:higher-elementary} wynika dla każdego $j\in\N_0$ (przy $f_n^{(0)}=f_n$)
+\[
+ f_n^{(j)}(0)=
+ \begin{cases}
+ \dfrac{(n+k)!}{n!}c_{n,k},& n\le j\le 2n,\quad k=j-n,\\
+ 0,&j<n\ \text{lub}\ j>2n.
+ \end{cases}
+\]
+Istotnie, po $j$ różniczkowaniach wyraz stopnia mniejszego od $j$
+znika, wyraz stopnia większego od $j$ zeruje się w $0$, a wyraz
+stopnia $j$ daje $j!$ razy swój współczynnik.
+Dla $k\in\{0,\ldots,n\}$ iloraz $(n+k)!/n!$ jest iloczynem kolejnych liczb całkowitych od
+$n+1$ do $n+k$ (dla $k=0$ jest pustym iloczynem równym $1$). Zatem $f_n^{(j)}(0)\in\Z$ dla każdego $j\in\N_0$.
+
+Z założenia $b\pi=a$ mamy dla każdego $t\in\R$
+\[
+ f_n(\pi-t)=\frac{(\pi-t)^n(bt)^n}{n!}
+ =\frac{t^n(a-bt)^n}{n!}=f_n(t).
+\]
+Dla każdego $j\in\N_0$, różniczkując tę równość $j$ razy na $\R$, dostajemy
+$(-1)^j f_n^{(j)}(\pi-t)=f_n^{(j)}(t)$:
+każde kolejne różniczkowanie lewej strony wnosi czynnik $-1$
+na mocy reguły łańcuchowej \ref{ma1:thm:chain-rule}.
+Dla $t=0$ wynika stąd $f_n^{(j)}(\pi)=(-1)^j f_n^{(j)}(0)\in\Z$ dla każdego $j\in\N_0$.
+
+\emph{Całkowitość całki.}
+Nadal dla ustalonego $n\in\N_+$, dla $j\in\{0,\ldots,n+1\}$ oznaczmy przez $J_j\in\R$ całkę
+\[
+ J_j=\int_0^\pi f_n^{(2j)}(t)\sin t\,\dd t.
+\]
+Wielomian $f_n$ oraz sinus i cosinus są gładkie na $\R$
+(\ref{ma1:prop:higher-elementary}, \ref{ma1:thm:trig-derivatives}),
+więc wszystkie funkcje podcałkowe i iloczyny występujące poniżej
+są ciągłe na $[0,\pi]$ i całkowalne
+w sensie Riemanna (twierdzenie \ref{ma1:thm:riemann-continuous}).
+Dla każdego $j\in\{0,\ldots,n\}$ dwukrotnie stosujemy całkowanie przez części
+\ref{ma1:thm:integration-by-parts} na $[0,\pi]$ do funkcji $g:\R\to\R$, $g=f_n^{(2j)}$:
+\begin{align*}
+ \int_0^\pi g(t)\sin t\,\dd t
+ &=[-g(t)\cos t]_0^\pi+\int_0^\pi g'(t)\cos t\,\dd t,\\
+ \int_0^\pi g'(t)\cos t\,\dd t
+ &=[g'(t)\sin t]_0^\pi-\int_0^\pi g''(t)\sin t\,\dd t.
+\end{align*}
+Dla każdego $j\in\{0,\ldots,n\}$, ponieważ $\sin0=\sin\pi=0$, $\cos0=1$, $\cos\pi=-1$
+(twierdzenie \ref{ma1:thm:pi-construction} i definicja
+\ref{ma1:def:trig-series}), otrzymujemy
+\[
+ J_j=f_n^{(2j)}(\pi)+f_n^{(2j)}(0)-J_{j+1}.
+\]
+Wielomian $f_n$ ma stopień $2n$, więc $f_n^{(2n+2)}$ jest funkcją zerową na $\R$ i $J_{n+1}=0$.
+Wstawiając kolejne równości od $j=0$ do $j=n$, dostajemy
+\[
+ I_n=J_0=\sum_{j=0}^n(-1)^j
+ \bigl(f_n^{(2j)}(0)+f_n^{(2j)}(\pi)\bigr)\in\Z.
+\]
+Wszystkie składniki są całkowite na mocy pierwszej części dowodu. Ponieważ $n\in\N_+$ było dowolne, wykazaliśmy $I_n\in\Z$ dla każdego takiego $n$.
+
+\emph{Oszacowanie całki.}
+Dla dowolnego $n\in\N_+$ i $t\in(0,\pi)$ mamy $t>0$ oraz $a-bt=b(\pi-t)>0$, więc $f_n(t)>0$.
+Ponadto $\sin t>0$ na $(0,\pi)$, jak wykazano w dowodzie
+\ref{ma1:thm:trig-monotonicity}. Funkcja $h_n:[0,\pi]\to\R$, $h_n(t)=f_n(t)\sin t$, jest nieujemna
+na $[0,\pi]$ i $h_n(\pi/2)>0$. Dla ustalonego $n$ z ciągłości istnieje
+$\delta\in(0,\pi/2)$ (zależne od $n$) takie, że dla każdego $t\in[\pi/2-\delta,\pi/2+\delta]$
+mamy $h_n(t)\ge h_n(\pi/2)/2$. Addytywność i monotoniczność całki
+(\ref{ma1:thm:riemann-additivity}, \ref{ma1:thm:riemann-order}) dają
+$I_n\ge\delta h_n(\pi/2)>0$.
+Z drugiej strony, dla każdego $t\in[0,\pi]$ mamy $0\le t\le\pi$ oraz
+$0\le a-bt\le a$. Z dodatniości sinusa we wnętrzu przedziału,
+jego wartości na końcach i tożsamości \ref{ma1:thm:trig-addition}
+wynika $0\le\sin t\le1$. Stąd
+\[
+ 0<I_n\le\pi\frac{(a\pi)^n}{n!}.
+\]
+Niech $K=a\pi\in(0,+\infty)$ (liczba niezależna od $n$). Z własności Archimedesa
+(twierdzenie \ref{ma1:thm:archimedean-equivalences}) wybieramy $M\in\N_+$
+takie, że $M>2K$. Dla każdego $n\in\N_+$, $n\ge M$, i $j\in\{M+1,\ldots,n\}$ zachodzi $K/j<1/2$, zatem
+\[
+ \frac{K^n}{n!}=\frac{K^M}{M!}\prod_{j=M+1}^n\frac{K}{j}
+ \le\frac{K^M}{M!}\left(\frac12\right)^{n-M},
+\]
+przy czym dla $n=M$ iloczyn jest pusty i wynosi $1$.
+Prawa strona dąży do zera przy $n\to\infty$ w $\N_+$ na mocy zbieżności ciągu geometrycznego (przykład \ref{ma1:ex:geometric-sequence}).
+Z oszacowania całki istnieje więc $n\in\N_+$ takie, że $0<I_n<1$,
+co jest sprzeczne z $I_n\in\Z$. Założenie $\pi\in\Q$ było fałszywe.
+\end{proof}

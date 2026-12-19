@@ -1,0 +1,10 @@
+# ALG-18 — lokalne potwierdzenie sceptyczne i merytoryczny odbiór E3/DG-01
+
+Data 2026-12-05. Aktualny blob e49feb3d9db6f111ce15db6dc76d3ebc7a49fcd1; zależność ALG-12 af684ec0835a528e895e07805d4a25257a7bdb53. Dwa odrębne czyste odczyty lokalne zgodne z tymi blobami: 2026-12-05-ALG-18-conic-stabilization-01.md i 2026-12-05-ALG-18-conic-stabilization-02.md. Zakres ponownej kontroli: ga:ex:family-projective-conic.
+
+Próby podważenia: w charakterystyce 2 pochodna po Z może zanikać identycznie, lecz na niezerowym włóknie równoczesne znikanie X,Y wymusza Z=0, co nie jest punktem rzutowym. Argument z dwiema mapami afinicznymi jest niezależny od separowalności ciała i pozostaje prawdziwy po zmianie ciała reszt. Na włóknie specjalnym punkt [0:0:1] istnieje nad każdym ciałem; lokalny pierścień węzła jest nieregularny także po rozszerzeniu do domknięcia algebraicznego, z wymiarami 1 i 2. Zatem odsyłacz do ALG-12 wystarcza do wykluczenia gładkości. Rachunek wielomianu Hilberta nie zakłada gładkości ani nierozkładalności wielomianu: wystarcza jego niezerowość w pierścieniu wielomianowym nad ciałem. Oba sposoby rachunku są zgodne również dla zdegenerowanego włókna. Nie wykryto koniecznych poprawek.
+
+Dodatkowa niezależna enumeracja znormalizowanych punktów rzutowych i gradientów nad F_p dla p=2,3,5,7,11 i wszystkich parametrów t: 28 włókien, w tym 5 specjalnych i 23 niezerowych. W każdym specjalnym 2p+1 punktów i dokładnie jeden punkt o zerowym gradiencie; w każdym niezerowym p+1 punktów i brak punktów o zerowym gradiencie. Kontrola ilustruje rachunek ogólny, nie zastępuje dowodu geometrycznego.
+
+Integralność: 66 unikatowych etykiet, 33 lokalnych odsyłaczy, 22 różnych celów kwalifikowanych, bez zmiany źródła. Lokalna procedura 2+1 zakończona PASS. W połączeniu z raportem odbioru E3/DG-01 i zachowanymi dowodami 2+1 pozostałego zakresu: merytoryczne E3 13/13, DG-01 34/34 dowodów i wszystkie argumenty pomocnicze. Nie przyznano formalnych statusów przed integracją, CI i odbiorem PDF. Nie ponawiano zaliczonych zakresów ani globalnego audytu spójności.
+

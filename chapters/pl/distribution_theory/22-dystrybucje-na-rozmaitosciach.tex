@@ -1,0 +1,1275 @@
+% DT-22: aktywacja po audycie i kompilacji samodzielnej.
+\section{Dystrybucje na rozmaitościach i operacje geometryczne}
+\label{sec:dt-manifold-distributions}
+
+W całym rozdziale rozmaitości są gładkie, Hausdorffa,
+spełniają drugi aksjomat przeliczalności i nie mają brzegu.
+Rozmaitości mają dodatni, skończony wymiar, stały na całej
+rozmaitości; w operacjach między rozmaitościami wymiary
+mogą być różne.
+Rozpatrujemy dystrybucje skalarne; na rozmaitości bez
+wyróżnionej miary naturalnymi testami są gęstości, a nie funkcje.
+
+\subsection{Gęstości i całkowanie niezależne od mapy}
+
+\begin{definicja}[Gładka gęstość]
+\label{def:dt-manifold-density}
+Niech $M$ będzie rozmaitością wymiaru $d$.
+Gładka gęstość $\omega$ na $M$ jest opisana w każdej mapie
+$x:U\to V\subseteq\R^d$ przez funkcję
+$h_x\in C^\infty(V;\K)$, zapisywaną jako
+$\omega|_U=h_x(x)|\mathrm dx_1\cdots\mathrm dx_d|$.
+Na przecięciu dziedzin dwóch map $x,y$ obowiązuje reguła
+\[
+ h_x(z)=h_y(F(z))|\det DF(z)|,\qquad
+ F=y\circ x^{-1}.
+\]
+Wzór rozumiemy na $x(U\cap U_y)$, gdzie $U_y$ jest
+dziedziną mapy $y$. Przestrzeń gładkich gęstości
+oznaczamy przez $\mathcal A(M)$, a gęstości o zwartym
+nośniku przez $\mathcal A_c(M)$.
+Nośnik gęstości jest domknięciem zbioru punktów,
+w których jej lokalny współczynnik jest niezerowy.
+\end{definicja}
+
+\begin{uwaga}
+Reguła przejścia wykorzystuje moduł wyznacznika.
+Dzięki regule łańcuchowej i multiplikatywności
+wyznacznika jest zgodna z potrójnymi zmianami map.
+Nie wymaga orientowalności rozmaitości, w odróżnieniu
+od całkowania form różniczkowych najwyższego stopnia.
+Dla gęstości rzeczywistych nieujemność i dodatniość
+są niezależne od wyboru mapy.
+\end{uwaga}
+
+\begin{stwierdzenie}[Całkowanie gęstości]
+\label{prop:dt-density-integration}
+Istnieje jednoznaczny liniowy funkcjonał całkowania
+na $\mathcal A_c(M)$, który dla gęstości
+$\omega$ o nośniku zwartym zawartym w dziedzinie mapy $x$
+spełnia
+\[
+ \int_M\omega=\int_{x(U)}h_x(z)\,\mathrm d\lambda_d(z).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Wybierzmy lokalnie skończoną gładką partycję jedności
+$(\rho_i)$ podporządkowaną pokryciu dziedzinami map
+$x_i:U_i\to V_i$. Istnienie takiej partycji wynika
+z twierdzenia o gładkich partycjach jedności na rozmaitościach.
+Ponieważ nośnik $\omega$ jest zwarty, tylko skończenie wiele
+gęstości $\rho_i\omega$ jest niezerowych, a każda z nich
+ma zwarty nośnik zawarty w $U_i$.
+Definiujemy całkę jako sumę całek współczynników
+tych gęstości w mapach $x_i$.
+
+Jeżeli $(\sigma_j)$ jest drugą taką partycją, to
+$\rho_i\omega=\sum_j\rho_i\sigma_j\omega$.
+Każdy niezerowy składnik ma zwarty nośnik zawarty
+w przecięciu odpowiednich dziedzin map.
+Twierdzenie o zamianie zmiennych i reguła przejścia
+dla gęstości dają tę samą całkę w obu mapach.
+Sumując skończoną liczbę niezerowych składników,
+otrzymujemy równość wartości obu konstrukcji.
+Z tego samego argumentu wynika zgodność z lokalnym
+wzorem, gdy cały nośnik zawiera się w jednej mapie.
+Liniowość wynika z liniowości całek lokalnych.
+Jednoznaczność jest konsekwencją rozkładu
+$\omega=\sum_i\rho_i\omega$.
+\end{proof}
+
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+ \draw[fill=blue!5,draw=blue!60!black] (0,0) ellipse (1.45 and 0.95);
+ \draw[fill=orange!12,draw=orange!75!black] (1,0) ellipse (1.25 and 0.85);
+ \node at (-0.75,0.3) {$U$};
+ \node at (1.65,0.25) {$V$};
+ \fill (0.55,0) circle (1.5pt) node[below] {$p$};
+ \draw[->,thick] (-0.75,-1.05) -- (-2.05,-2.0) node[midway,left] {$x$};
+ \draw[->,thick] (1.65,-0.95) -- (3,-2.0) node[midway,right] {$y$};
+ \draw[fill=blue!5,rounded corners] (-3.35,-3.15) rectangle (-0.85,-2.1);
+ \draw[fill=orange!12,rounded corners] (1.75,-3.15) rectangle (4.25,-2.1);
+ \node at (-2.75,-2.4) {$x(U)$};
+ \node at (3.65,-2.4) {$y(V)$};
+ \fill (-1.5,-2.85) circle (1.5pt) node[above] {$x(p)$};
+ \fill (2.4,-2.85) circle (1.5pt) node[above] {$y(p)$};
+ \draw[->,thick] (-1.38,-2.85) -- (2.28,-2.85)
+ node[midway,above] {$y\circ x^{-1}$};
+\end{tikzpicture}
+
+\small Schemat dwóch map i przejścia współrzędnościowego
+na obrazie ich przecięcia. Współczynnik gęstości
+zmienia się z modułem wyznacznika jakobianu.
+\end{center}
+
+\subsection{Przestrzeń testowa i dystrybucje skalarne}
+
+\begin{definicja}[Topologia przestrzeni gęstości testowych]
+\label{def:dt-density-test-topology}
+Dla zwartego $K\subseteq M$ niech $\mathcal A_K(M)$
+oznacza przestrzeń gładkich gęstości o nośniku zawartym
+w $K$. Wyposażamy ją w topologię generowaną przez
+seminormy
+\[
+ p_{x,L,m}(\omega)=
+ \max_{|\alpha|\le m}\sup_{z\in L}|\partial^\alpha h_x(z)|,
+ \qquad L\Subset x(U),\quad m\in\N_0,
+\]
+gdzie $x:U\to x(U)$ przebiega mapy, a $L$ zbiory zwarte.
+Na $\mathcal A_c(M)$ przyjmujemy lokalnie wypukłą
+topologię granicy induktywnej przestrzeni
+$\mathcal A_K(M)$. Można użyć przeliczalnego wyczerpania
+zwartego $K_j\subseteq\operatorname{int}K_{j+1}$,
+$\bigcup_jK_j=M$.
+\end{definicja}
+
+\begin{stwierdzenie}[Niezależność od atlasu i testy lokalne]
+\label{prop:dt-manifold-test-charts}
+Do zdefiniowania topologii każdego etapu wystarcza
+dowolny atlas pokrywający $M$.
+Dla mapy $x:U\to V$ przyporządkowanie
+\[
+ J_x:\mathcal D(V)\longrightarrow\mathcal A_c(U),
+ \qquad \varphi\longmapsto
+ \varphi(x)|\mathrm dx_1\cdots\mathrm dx_d|
+\]
+jest izomorfizmem liniowo-topologicznym.
+Przedłużanie gęstości testowych zerem z otwartego
+$U\subseteq M$ do $M$ jest ciągłe.
+\end{stwierdzenie}
+\begin{proof}
+Dla zwartego $L$ w obrazie dowolnej mapy pokrywamy
+odpowiadający mu zbiór zwarty skończoną liczbą
+otwartych podzbiorów o domknięciach zwartych
+w przecięciach dziedzin z mapami danego atlasu.
+Na każdym takim domknięciu reguła przejścia
+$h_x=(h_y\circ F)|\det DF|$ pozwala oszacować
+pochodne $h_x$ do rzędu $m$ przez stałą razy
+maksimum modułów pochodnych $h_y$ do rzędu $m$
+na obrazie tego domknięcia.
+Istotnie, iterowana reguła łańcuchowa i reguła
+Leibniza wyrażają każdą taką pochodną jako
+skończoną sumę iloczynów pochodnych $h_y\circ F$
+w sensie składników $(\partial^\beta h_y)\circ F$
+oraz gładkich współczynników zależnych od $F$.
+Współczynniki są ograniczone na rozpatrywanym
+zbiorze zwartym. Biorąc maksimum skończonej liczby
+oszacowań, otrzymujemy ciągłość dowolnej seminormy
+w topologii zadanej przez wybrany atlas.
+
+Dla rozmaitości $U$ pokrytej jedną mapą $x$,
+współczynniki $h_x$ wyznaczają gęstość jednoznacznie.
+Na etapach o ustalonym zwartym nośniku odpowiadają
+seminormom przestrzeni $\mathcal D_{x(K)}(V)$:
+pochodne znikają poza $x(K)$, więc wystarcza
+supremum na $x(K)$. Własność uniwersalna granicy
+induktywnej daje ciągłość $J_x$ i jego odwrotności.
+
+Jeżeli $K\Subset U$, przedłużenie zerem gęstości
+z $\mathcal A_K(U)$ jest gładkie, ponieważ lokalnie
+w otoczeniu każdego punktu spoza $U$ jest zerowe.
+W mapach $M$ seminormy obrazu kontrolujemy przez
+skończenie wiele seminorm na zwartych podzbiorach
+$U$, pokrywających $K$ w dziedzinach odpowiednich map;
+poza $K$ współczynnik i jego pochodne znikają.
+Zatem przedłużenie jest ciągłe na każdym etapie,
+a następnie na granicy induktywnej.
+\end{proof}
+
+\begin{definicja}[Dystrybucja na rozmaitości]
+\label{def:dt-manifold-distribution}
+Dystrybucją skalarną na $M$ nazywamy ciągły
+funkcjonał liniowy $T:\mathcal A_c(M)\to\K$.
+Przestrzeń tych funkcjonałów oznaczamy przez
+$\mathcal D'(M)$. Parowanie $\langle T,\omega\rangle$
+jest liniowe względem testu, także nad $\C$.
+\end{definicja}
+
+\begin{stwierdzenie}[Dystrybucje regularne]
+\label{prop:dt-manifold-regular}
+Jeżeli $f:M\to\K$ jest lokalnie całkowalna
+w każdej mapie względem miary Lebesgue'a, to wzór
+\[
+ \langle T_f,\omega\rangle=\int_M f\omega
+\]
+określa dystrybucję skalarną.
+Odwzorowanie $f\mapsto T_f$ jest różnowartościowe
+na klasach funkcji równych lokalnie prawie wszędzie.
+\end{stwierdzenie}
+\begin{proof}
+Lokalna całkowalność i relacja równości prawie wszędzie
+nie zależą od mapy: wyznacznik jakobianu przejścia
+i jego odwrotność są ograniczone na zbiorach zwartych,
+a twierdzenie o zamianie zmiennych przenosi zbiory
+miary zero na zbiory miary zero.
+Całkę definiujemy za pomocą partycji jedności
+jak w Stwierdzeniu~\ref{prop:dt-density-integration};
+ten sam argument z rozkładem podwójnym zapewnia
+niezależność od partycji.
+Na etapie $\mathcal A_K(M)$ tylko skończenie wiele
+składników ma znaczenie. W mapie $x_i$ każdy jest
+ograniczony przez
+\[
+ \int_{L_i}|f\circ x_i^{-1}(z)|\,\mathrm d\lambda_d(z)
+ \ \sup_{z\in L_i}|\rho_i(x_i^{-1}(z))h_{x_i}(z)|,
+\]
+gdzie $L_i=x_i(K\cap\supp\rho_i)$ jest zwarty w $V_i$.
+Daje to ciągłość na każdym etapie i na przestrzeni
+gęstości testowych. Jeżeli $T_f=0$, testując gęstościami
+w jednej mapie, otrzymujemy zerową euklidesową
+dystrybucję regularną funkcji $f\circ x_i^{-1}$.
+Z różnowartościowości euklidesowego przyporządkowania
+funkcji lokalnie całkowalnej odpowiadającej jej
+dystrybucji wynika lokalna równość prawie wszędzie.
+\end{proof}
+
+\subsection{Ograniczenia, zmiany map i sklejanie}
+
+\begin{definicja}[Ograniczenie i reprezentacja w mapie]
+\label{def:dt-manifold-restriction}
+Dla otwartego $U\subseteq M$ definiujemy $T|_U$
+przez działanie $T$ na przedłużeniu testu zerem.
+Dla mapy $x:U\to V$ definiujemy euklidesową
+reprezentację $T_x\in\mathcal D'(V)$ wzorem
+\[
+ \langle T_x,\varphi\rangle=\langle T|_U,J_x\varphi\rangle.
+\]
+\end{definicja}
+
+\begin{twierdzenie}[Reguła przejścia i sklejanie]
+\label{thm:dt-manifold-gluing}
+Na przecięciu map $x,y$, dla $F=y\circ x^{-1}$,
+reprezentacje dystrybucji spełniają
+\[
+ \langle T_y,\psi\rangle=
+ \langle T_x,(\psi\circ F)|\det DF|\rangle,
+\]
+gdzie test i obie reprezentacje ograniczamy do
+odpowiednich obrazów przecięcia.
+Jeżeli $(U_i)$ jest otwartym pokryciem $M$ i
+$T_i\in\mathcal D'(U_i)$ mają zgodne ograniczenia
+do $U_i\cap U_j$, to istnieje dokładnie jedna
+$T\in\mathcal D'(M)$ taka, że $T|_{U_i}=T_i$.
+W szczególności zgodne reprezentacje euklidesowe
+w atlasie wyznaczają dystrybucję globalną.
+\end{twierdzenie}
+\begin{proof}
+Niech $W=U_x\cap U_y$ będzie przecięciem
+dziedzin obu map. Dla $\psi\in\mathcal D(y(W))$
+gęstość $J_y\psi$ na $W$ ma w mapie $x$ współczynnik
+\[
+ z\longmapsto\psi(F(z))|\det DF(z)|,\qquad z\in x(W).
+\]
+Jest on gładki, ponieważ $F$ jest dyfeomorfizmem,
+a jego nośnik jest zawarty w zwartym zbiorze
+$F^{-1}(\supp\psi)\subseteq x(W)$.
+W szczególności jest to dopuszczalny test w mapie $x$.
+Stosując definicję reprezentacji do tej samej
+gęstości testowej, otrzymujemy
+\[
+ \langle T_y,\psi\rangle
+ =\langle T|_W,J_y\psi\rangle
+ =\langle T|_W,J_x((\psi\circ F)|\det DF|)\rangle
+ =\langle T_x,(\psi\circ F)|\det DF|\rangle,
+\]
+gdzie reprezentacje oraz odwzorowania $J_x,J_y$
+ograniczono do obrazów $W$.
+Ciągłość ograniczeń i reprezentacji wynika ze
+Stwierdzenia~\ref{prop:dt-manifold-test-charts}.
+
+Wybieramy lokalnie skończoną gładką partycję jedności
+$(\rho_j)$ z $\supp\rho_j\subseteq U_{i(j)}$.
+Definiujemy
+\[
+ \langle T,\omega\rangle
+ =\sum_j\langle T_{i(j)},(\rho_j\omega)|_{U_{i(j)}}\rangle .
+\]
+Suma jest skończona dla ustalonego zwartego nośnika.
+Mnożenie testów przez $\rho_j$ i ograniczenie tych
+iloczynów do $U_{i(j)}$ są ciągłe na każdym etapie:
+nośniki są zawarte w zwartych zbiorach
+$K\cap\supp\rho_j\subseteq U_{i(j)}$, a reguła
+Leibniza kontroluje seminormy współczynników.
+Suma jest więc ciągła na każdym etapie i na
+granicy induktywnej.
+Dla testu o zwartym nośniku w $U_i$ każdy
+składnik można obliczyć za pomocą $T_i$, gdyż jego
+nośnik leży w $U_i\cap U_{i(j)}$. Otrzymujemy
+$\langle T_i,\sum_j\rho_j\omega\rangle
+=\langle T_i,\omega\rangle$.
+To dowodzi własności ograniczenia.
+Każda dystrybucja o zadanych ograniczeniach musi
+spełniać wzór definiujący $T$ dzięki partycji jedności,
+co daje jednoznaczność i niezależność od partycji.
+Zgodne reprezentacje w mapach dają lokalne dystrybucje
+przez izomorfizm $J_x$; reguła przejścia oznacza
+zgodność ich ograniczeń, więc stosujemy sklejanie.
+\end{proof}
+
+\begin{definicja}[Nośnik i nośnik osobliwy]
+\label{def:dt-manifold-support}
+Nośnikiem $\supp T$ jest dopełnienie sumy zbiorów
+otwartych, na których $T$ znika.
+Nośnikiem osobliwym $\operatorname{sing\,supp}T$
+jest dopełnienie sumy zbiorów otwartych, na których
+$T$ jest reprezentowana przez funkcję gładką.
+\end{definicja}
+
+\begin{stwierdzenie}[Lokalność nośników]
+\label{prop:dt-manifold-support-charts}
+Dla mapy $x:U\to V$ zachodzą równości
+\[
+ x(U\cap\supp T)=\supp T_x,\qquad
+ x(U\cap\operatorname{sing\,supp}T)
+ =\operatorname{sing\,supp}T_x .
+\]
+Ponadto $T$ znika na $M\setminus\supp T$ i jest
+reprezentowana przez funkcję gładką na dopełnieniu
+nośnika osobliwego.
+\end{stwierdzenie}
+\begin{proof}
+Znikanie na podzbiorze otwartym dziedziny mapy
+jest równoważne znikaniu reprezentacji na jego obrazie,
+ponieważ $J_x$ jest izomorfizmem testów.
+Reprezentacja $T_f$ w mapie jest dystrybucją regularną
+funkcji $f\circ x^{-1}$, co wynika z lokalnego wzoru
+na całkowanie. Gładkość funkcji jest własnością
+niezależną od mapy. Odwrotnie, gładka lokalna
+reprezentacja wyznacza gładką funkcję na dziedzinie
+mapy przez złożenie z $x$.
+Te dwie równoważności dają równości nośników.
+Znikanie na sumie zbiorów otwartych wynika ze
+sklejania. W przypadku gładkich reprezentantów
+funkcje zgadzają się na przecięciach, ponieważ
+reprezentacja regularna jest różnowartościowa,
+a funkcje ciągłe równe prawie wszędzie są równe
+punktowo. Sklejają się zatem do jednej funkcji
+gładkiej; twierdzenie o sklejaniu dystrybucji
+daje żądane przedstawienie.
+\end{proof}
+
+\subsection{Transport przez dyfeomorfizmy i mnożenie}
+
+\begin{twierdzenie}[Cofnięcie przez dyfeomorfizm]
+\label{thm:dt-manifold-diffeomorphism}
+Niech $F:M\to N$ będzie dyfeomorfizmem.
+Dla $T\in\mathcal D'(N)$ definiujemy
+\[
+ \langle F^*T,\omega\rangle
+ =\langle T,(F^{-1})^*\omega\rangle,
+ \qquad \omega\in\mathcal A_c(M),
+\]
+gdzie cofnięcie gęstości przez dyfeomorfizm
+$G$ ma lokalny współczynnik
+$(h\circ G)|\det DG|$ w odpowiednich mapach.
+Wówczas $F^*$ jest liniowym izomorfizmem
+przestrzeni dystrybucji, z odwrotnością $(F^{-1})^*$.
+Ponadto
+\[
+ F^*T_f=T_{f\circ F},\qquad
+ \supp F^*T=F^{-1}(\supp T),\qquad
+ \operatorname{sing\,supp}F^*T
+ =F^{-1}(\operatorname{sing\,supp}T).
+\]
+Dla dyfeomorfizmu $G:N\to P$ zachodzi
+$(G\circ F)^*=F^*G^*$.
+\end{twierdzenie}
+\begin{proof}
+Cofnięcie gęstości jest dobrze określone dzięki
+regule łańcuchowej i regule przejścia gęstości.
+Przenosi nośnik przez obraz odwrotny dyfeomorfizmu,
+a więc zachowuje zwartość nośnika.
+Ciągłość na każdym etapie wynika z oszacowań
+pochodnych z dowodu
+Stwierdzenia~\ref{prop:dt-manifold-test-charts},
+zastosowanych do lokalnych reprezentacji dyfeomorfizmu
+na skończonym pokryciu zbioru zwartego.
+Ciągłość na granicy induktywnej daje ciągłość
+funkcjonału definiującego $F^*T$.
+Z reguły łańcuchowej dla gęstości wynika
+$(G\circ F)^*\omega=F^*(G^*\omega)$; stosując
+ją do odwrotności dyfeomorfizmów w parowaniu,
+otrzymujemy wzór na złożenie dla dystrybucji.
+Podstawiając dyfeomorfizm odwrotny, otrzymujemy
+wzajemną odwrotność operatorów.
+
+Dla dystrybucji regularnej zamiana zmiennych,
+lokalnie i po zsumowaniu przez partycję jedności, daje
+\[
+ \langle T_f,(F^{-1})^*\omega\rangle
+ =\int_N f(F^{-1})^*\omega
+ =\int_M(f\circ F)\omega .
+\]
+Na dowolnym otwartym $U\subseteq M$ transport testów
+jest bijekcją między testami na $U$ i $F(U)$
+oraz komutuje z przedłużeniem zerem.
+Zatem $F^*T$ znika na $U$ wtedy i tylko wtedy,
+gdy $T$ znika na $F(U)$.
+Analogicznie regularność gładka przenosi się w obie
+strony dzięki wzorowi dla dystrybucji regularnych
+oraz zastosowaniu odwrotnego dyfeomorfizmu.
+Daje to obie równości nośników.
+\end{proof}
+
+\begin{stwierdzenie}[Mnożenie przez funkcję gładką]
+\label{prop:dt-manifold-multiplication}
+Dla $g\in C^\infty(M;\K)$ i $T\in\mathcal D'(M)$
+wzór $\langle gT,\omega\rangle=\langle T,g\omega\rangle$
+definiuje dystrybucję. Zachodzi
+\[
+ (gT)_x=(g\circ x^{-1})T_x,\qquad
+ \supp(gT)\subseteq\supp g\cap\supp T,\qquad
+ F^*(gT)=(g\circ F)F^*T
+\]
+w ostatnim wzorze dla dyfeomorfizmu $F:N\to M$.
+\end{stwierdzenie}
+\begin{proof}
+Mnożenie przez $g$ nie powiększa nośnika testu.
+W mapach jest mnożeniem przez gładką funkcję,
+więc reguła Leibniza daje ciągłość na każdym etapie,
+a własność granicy induktywnej daje ciągłość na
+$\mathcal A_c(M)$.
+Dla $\varphi\in\mathcal D(V)$ mamy
+$gJ_x\varphi=J_x((g\circ x^{-1})\varphi)$,
+gdyż obie gęstości mają ten sam współczynnik
+w mapie $x$. Zatem
+\[
+ \begin{aligned}
+ \langle(gT)_x,\varphi\rangle
+ &=\langle T|_U,gJ_x\varphi\rangle\\
+ &=\langle T_x,(g\circ x^{-1})\varphi\rangle\\
+ &=\langle(g\circ x^{-1})T_x,\varphi\rangle .
+ \end{aligned}
+\]
+Równość dla wszystkich testów daje wzór na reprezentację.
+Jeżeli punkt nie należy do jednego z nośników
+po prawej stronie inkluzji, na pewnym jego otoczeniu
+zeruje się $g$ lub $T$, więc zeruje się $gT$.
+Ostatnia równość wynika z tożsamości dla gęstości
+$(F^{-1})^*((g\circ F)\omega)=g(F^{-1})^*\omega$
+wstawionej do parowania.
+\end{proof}
+
+\begin{przyklad}[Delta Diraca a wybór gęstości]
+\label{ex:dt-manifold-delta-density}
+Dla punktu $p\in M$ i dodatniej gładkiej gęstości
+$\mu$ definiujemy
+\[
+ \langle\delta_p^\mu,\omega\rangle=(\omega/\mu)(p).
+\]
+Iloraz jest gładką funkcją, ponieważ współczynniki
+obu gęstości zmieniają się z tym samym czynnikiem.
+Funkcjonał jest ciągły: w mapie zawierającej $p$
+jest ograniczony przez seminormę rzędu zero na
+jednopunktowym zbiorze, pomnożoną przez odwrotność
+współczynnika $\mu$ w $p$.
+Jego nośnik jest równy $\{p\}$, gdyż testy
+znikające w otoczeniu $p$ dają zero, a w każdym
+otoczeniu $p$ istnieje test o niezerowej wartości w $p$.
+Dla dodatniej funkcji gładkiej $a$ mamy
+$\delta_p^{a\mu}=a(p)^{-1}\delta_p^\mu$.
+
+Jeżeli $\mu=h_x(x)|\mathrm dx_1\cdots\mathrm dx_d|$,
+to $(\delta_p^\mu)_x=h_x(x(p))^{-1}\delta_{x(p)}$.
+Brak kanonicznej normalizacji można zobaczyć już
+na $\R$ w punkcie $0$. Dla dyfeomorfizmu
+$F_a(x)=ax$, gdzie $a>0$, wzór na cofnięcie daje
+\[
+ \langle F_a^*\delta_0,\varphi\rangle
+ =a^{-1}\varphi(0),\qquad
+ F_a^*\delta_0=a^{-1}\delta_0,
+\]
+przy utożsamieniu testowych gęstości z ich
+współczynnikami względem $|\mathrm dx|$.
+Dyfeomorfizm $F_a$ zachowuje punkt $0$, ale dla
+$a\ne1$ nie zachowuje żadnej niezerowej wielokrotności
+skalarnej delty. Normalizacja zależna jedynie od
+punktu i niezmiennicza względem wszystkich
+dyfeomorfizmów nie może zatem istnieć.
+Natomiast miara punktowa jako funkcjonał na
+funkcjach testowych ma kanoniczną postać $f\mapsto f(p)$.
+\end{przyklad}
+
+\subsection{Pochodne Liego i różniczkowanie skalarne}
+
+\begin{definicja}[Pochodna Liego gęstości]
+\label{def:dt-manifold-lie-density}
+Niech $X$ będzie gładkim rzeczywistym polem wektorowym
+na $M$, a $\Phi_t$ jego lokalnym potokiem.
+Pochodną Liego gęstości $\omega$ definiujemy punktowo
+przez
+\[
+ \mathcal L_X\omega
+ =\left.\frac{\mathrm d}{\mathrm dt}\Phi_t^*\omega
+ \right|_{t=0}.
+\]
+Potok wystarczy rozpatrywać lokalnie w otoczeniu
+każdego punktu; zupełność pola nie jest wymagana.
+\end{definicja}
+
+\begin{stwierdzenie}[Wzór lokalny i całka pochodnej Liego]
+\label{prop:dt-manifold-lie-density}
+W mapie $x:U\to V$, dla pola
+$X=\sum_{j=1}^d b_j\partial_{x_j}$ oraz
+$\omega=h|\mathrm dx_1\cdots\mathrm dx_d|$, zachodzi
+\[
+ \mathcal L_X\omega
+ =\sum_{j=1}^d\partial_{x_j}(b_jh)
+ |\mathrm dx_1\cdots\mathrm dx_d|.
+\]
+Operator $\mathcal L_X$ jest ciągły na $\mathcal A_c(M)$,
+nie powiększa nośnika, a dla każdej gęstości testowej
+$\omega$ mamy $\int_M\mathcal L_X\omega=0$.
+Dla gładkiej funkcji $g$ zachodzi
+$\mathcal L_X(g\omega)=(Xg)\omega+g\mathcal L_X\omega$.
+\end{stwierdzenie}
+\begin{proof}
+W lokalnych współrzędnych oznaczmy potok przez $F_t$.
+Współczynnik cofniętej gęstości wynosi
+$(h\circ F_t)|\det DF_t|$. Ponieważ $F_0$ jest
+identycznością, wyznacznik jest dodatni dla $t$
+dostatecznie bliskich zeru w otoczeniu ustalonego punktu.
+Równanie potoku daje
+$\left.\partial_t F_t\right|_{t=0}=b$
+i $\left.\partial_t DF_t\right|_{t=0}=Db$.
+Aby obliczyć pochodną wyznacznika, zapiszmy
+$j$-tą kolumnę macierzy $DF_t$ jako
+$e_j+t a_j+o(t)$, gdzie $a_j$ jest $j$-tą
+kolumną macierzy $A=Db$ w ustalonym punkcie.
+Z wieloliniowości wyznacznika otrzymujemy
+\[
+ \det DF_t=1+t\sum_{j=1}^d
+ \det(e_1,\ldots,e_{j-1},a_j,e_{j+1},\ldots,e_d)
+ +o(t).
+\]
+Składniki zawierające co najmniej dwie kolumny
+rzędu $O(t)$ są rzędu $O(t^2)$.
+Po rozłożeniu $a_j=\sum_i A_{ij}e_i$
+tylko składnik z $i=j$ ma niezerowy wyznacznik:
+pozostałe mają dwie jednakowe kolumny.
+Suma wyznaczników jest więc równa
+$\sum_j A_{jj}=\operatorname{tr}A$.
+Różniczkując iloczyn w zerze, dostajemy
+\[
+ \sum_j b_j\partial_{x_j}h+h\sum_j\partial_{x_j}b_j
+ =\sum_j\partial_{x_j}(b_jh).
+\]
+Wzór lokalny daje gładkość i lokalność operatora.
+Reguła Leibniza ogranicza każdą seminormę rzędu $m$
+obrazu przez stałą razy seminormę rzędu $m+1$
+testu na tym samym zbiorze zwartym.
+Stąd operator jest ciągły na każdym etapie,
+a następnie na granicy induktywnej.
+Wstawiając współczynnik $gh$ do wzoru lokalnego,
+otrzymujemy podaną regułę iloczynu.
+
+Gdy $\omega$ ma zwarty nośnik w jednej mapie,
+każda funkcja $b_jh$ ma tam zwarty nośnik.
+Jej przedłużenie zerem do $\R^d$ jest gładkie,
+więc całka z $\partial_{x_j}(b_jh)$ jest zerowa
+na mocy twierdzenia Fubiniego i jednowymiarowego
+podstawowego twierdzenia rachunku całkowego.
+W ogólnym przypadku rozkładamy $\omega=\sum_i\rho_i\omega$
+za pomocą lokalnie skończonej partycji jedności
+podporządkowanej mapom.
+Dla ustalonej $\omega$ suma jest skończona.
+Liniowość $\mathcal L_X$ i całkowania sprowadza
+tezę do przypadku jednej mapy.
+\end{proof}
+
+\begin{definicja}[Pochodna dystrybucji wzdłuż pola]
+\label{def:dt-manifold-vector-derivative}
+Dla rzeczywistego gładkiego pola $X$ i
+$T\in\mathcal D'(M)$ definiujemy
+\[
+ \langle XT,\omega\rangle
+ =-\langle T,\mathcal L_X\omega\rangle.
+\]
+Jest to dystrybucja, gdyż $\mathcal L_X$
+jest ciągła na przestrzeni testowej.
+Nad $\C$ rozszerzamy działanie zespolonoliniowo
+względem pola.
+\end{definicja}
+
+\begin{twierdzenie}[Własności pochodnej wzdłuż pola]
+\label{thm:dt-manifold-vector-derivative}
+Dla pól $X,Y$, funkcji gładkiej $g$ i dystrybucji $T$
+zachodzą
+\[
+ X(gT)=(Xg)T+gXT,\qquad
+ (gX)T=g(XT),\qquad
+ (XY-YX)T=[X,Y]T .
+\]
+Jeżeli $X=\sum_j b_j\partial_{x_j}$ w mapie $x$,
+to $(XT)_x=\sum_j b_j\partial_{x_j}T_x$.
+Ponadto $XT_f=T_{Xf}$ dla funkcji gładkiej $f$,
+$\supp XT\subseteq\supp T$ i
+$\operatorname{sing\,supp}XT
+ \subseteq\operatorname{sing\,supp}T$.
+\end{twierdzenie}
+\begin{proof}
+Dla testu w mapie $x$ ze współczynnikiem $\varphi$
+wzór lokalny na pochodną Liego daje
+\[
+ \langle (XT)_x,\varphi\rangle
+ =-\sum_j\langle T_x,\partial_{x_j}(b_j\varphi)\rangle
+ =\sum_j\langle b_j\partial_{x_j}T_x,\varphi\rangle.
+\]
+W szczególności nie występuje tutaj dodatkowy składnik
+$(\sum_j\partial_{x_j}b_j)T_x$.
+Współczynniki stoją po lewej stronie pochodnych.
+
+Reguła Leibniza dla pochodnych euklidesowych dystrybucji
+daje w każdej mapie
+\[
+ \sum_j b_j\partial_{x_j}(gT_x)
+ =\sum_j b_j(\partial_{x_j}g)T_x
+ +g\sum_j b_j\partial_{x_j}T_x,
+\]
+gdzie dla zwięzłości $g$ oznacza lokalną reprezentację
+funkcji. Wzór dla $gX$ wynika z przemnożenia wszystkich
+współczynników $b_j$ przez $g$.
+Jeżeli $Y=\sum_k c_k\partial_{x_k}$, to
+\[
+ (XYT)_x
+ =\sum_{j,k}b_j(\partial_{x_j}c_k)\partial_{x_k}T_x
+  +\sum_{j,k}b_jc_k\partial_{x_j}\partial_{x_k}T_x.
+\]
+Po odjęciu analogicznego wzoru dla $YXT$
+składniki drugiego rzędu znoszą się dzięki przemienności
+pochodnych dystrybucyjnych.
+Po zamianie indeksów $j,k$ w sumie pochodzącej
+z $YXT$ otrzymujemy
+\[
+ ((XY-YX)T)_x
+ =\sum_{k=1}^d\left(
+ \sum_{j=1}^d(b_j\partial_{x_j}c_k
+ -c_j\partial_{x_j}b_k)\right)\partial_{x_k}T_x.
+\]
+Współczynnik przy $\partial_{x_k}$ jest równy
+$Xc_k-Yb_k$, czyli $[X,Y]x_k$. Ponieważ pole
+wektorowe w mapie jest wyznaczone przez działanie
+na funkcjach współrzędnościowych, otrzymaliśmy
+lokalny wzór na $[X,Y]T$.
+Wszystkie równości lokalne dają równości globalne
+na mocy Twierdzenia~\ref{thm:dt-manifold-gluing}.
+
+Dla gładkiego $f$ gęstość $f\omega$ jest testowa,
+więc z poprzedniego stwierdzenia otrzymujemy
+\[
+ 0=\int_M\mathcal L_X(f\omega)
+ =\int_M(Xf)\omega+\int_M f\mathcal L_X\omega .
+\]
+To jest żądana zgodność z klasyczną pochodną.
+Wzór w mapie pokazuje, że na otwartym zbiorze,
+na którym $T$ znika, $XT$ również znika.
+Tam, gdzie $T$ jest gładka, zgodność z klasyczną
+pochodną daje gładkość $XT$.
+Stąd wynikają obie inkluzje nośników.
+\end{proof}
+
+\begin{przyklad}[Współrzędne na prostej i dystrybucja punktowa]
+\label{ex:dt-manifold-vector-delta}
+Na $\R$ z gęstością $\mu=|\mathrm dx|$ niech
+$X=x\partial_x$. Wtedy $X\delta_0=x\delta_0'=-\delta_0$,
+ponieważ dla testu $\varphi|\mathrm dx|$
+\[
+ \langle X\delta_0,\varphi|\mathrm dx|\rangle
+ =-(x\varphi)'(0)=-\varphi(0).
+\]
+Inaczej zachowuje się pochodna funkcjonału punktowego
+na funkcjach, zdefiniowana przez
+$\langle S,\varphi\rangle=-\langle\delta_0,X\varphi\rangle$.
+Mamy $\langle S,\varphi\rangle=0$, ponieważ
+$(X\varphi)(0)=0$.
+Rozbieżność wynika z odmiennych przestrzeni testowych.
+\end{przyklad}
+
+\subsection{Formalna transpozycja operatorów różniczkowych}
+
+\begin{twierdzenie}[Operator formalnie transponowany]
+\label{thm:dt-manifold-formal-transpose}
+Niech $P:C^\infty(M;\K)\to C^\infty(M;\K)$
+będzie skalarnym liniowym operatorem różniczkowym
+rzędu nie większego niż $m$ o gładkich współczynnikach.
+Istnieje jednoznaczny operator różniczkowy
+$P^{\mathrm t}$ na gęstościach, rzędu nie większego
+niż $m$, taki że dla każdej funkcji gładkiej $f$
+i gęstości testowej $\omega$ zachodzi
+\[
+ \int_M (Pf)\omega=\int_M fP^{\mathrm t}\omega .
+\]
+Jeżeli w mapie $P=\sum_{|\alpha|\le m}a_\alpha\partial^\alpha$,
+to
+\[
+ P^{\mathrm t}(h|\mathrm dx_1\cdots\mathrm dx_d|)
+ =\left(\sum_{|\alpha|\le m}(-1)^{|\alpha|}
+ \partial^\alpha(a_\alpha h)\right)
+ |\mathrm dx_1\cdots\mathrm dx_d|.
+\]
+Operator $P^{\mathrm t}$ jest ciągły na przestrzeni testowej
+i nie powiększa nośników.
+\end{twierdzenie}
+\begin{proof}
+Dla testu o zwartym nośniku w jednej mapie
+oznaczmy $f\circ x^{-1}$ przez $u$.
+Dla każdego wielowskaźnika $\alpha$ funkcja
+$v_\alpha=a_\alpha h$ ma zwarty nośnik
+w dziedzinie współrzędnych. Wybierzmy funkcję
+odcięcia równą $1$ w otoczeniu tego nośnika.
+Po przemnożeniu $u$ przez odcięcie obie funkcje
+można przedłużyć zerem do $\R^d$; nie zmienia to
+całek poniżej, ponieważ także pochodne $v_\alpha$
+mają nośnik zawarty w $\supp v_\alpha$.
+Dla funkcji o tak przygotowanym nośniku
+jednokrotne całkowanie przez części daje
+\[
+ \int_{\R^d}(\partial_{x_j}u)v\,\mathrm d\lambda_d(x)
+ =-\int_{\R^d}u\partial_{x_j}v\,\mathrm d\lambda_d(x).
+\]
+Wynika to z twierdzenia Fubiniego i jednowymiarowego
+całkowania przez części bez wyrazów brzegowych.
+Stosując tę równość kolejno $\alpha_j$ razy
+w każdej współrzędnej $j$, otrzymujemy
+\[
+ \int_{\R^d}(\partial^\alpha u)v_\alpha\,\mathrm d\lambda_d(x)
+ =(-1)^{|\alpha|}\int_{\R^d}
+ u\partial^\alpha v_\alpha\,\mathrm d\lambda_d(x).
+\]
+Po powrocie do dziedziny mapy i zsumowaniu
+po $|\alpha|\le m$ dostajemy podany wzór lokalny.
+Na przecięciu dwóch map lokalnie określone gęstości
+spełniają tę samą tożsamość całkową dla dowolnej
+funkcji gładkiej o zwartym nośniku w tym przecięciu.
+Ich różnica jest gładką gęstością o zerowym parowaniu
+ze wszystkimi takimi funkcjami.
+W jednej mapie jej współczynnik wyznacza więc
+zerową dystrybucję regularną, a przez ciągłość
+współczynnik jest punktowo zerowy.
+Argument można stosować do testów wspartych
+w dowolnie małych otoczeniach punktów przecięcia;
+lokalność wzorów daje zgodność dla dowolnej
+gładkiej gęstości.
+Otrzymujemy zatem globalny operator na gęstościach.
+
+Rozkładając test $\omega$ partycją jedności i stosując
+lokalne tożsamości całkowe, otrzymujemy tożsamość globalną.
+Dla dwóch operatorów spełniających tożsamość
+całkową ich różnica zastosowana do dowolnej
+gęstości testowej paruje się do zera ze wszystkimi
+funkcjami testowymi, a więc jest zerową gęstością.
+Aby uzyskać jednoznaczność na całej przestrzeni
+gładkich gęstości, dla dowolnego punktu i dowolnej
+gęstości wybieramy odcięcie równe $1$ w otoczeniu
+tego punktu. Z lokalności operatorów różniczkowych
+ich wartości w tym punkcie są takie same jak
+wartości na gęstości pomnożonej przez odcięcie,
+która ma zwarty nośnik. To daje jednoznaczność
+również dla gęstości bez zwartego nośnika.
+Lokalna postać operatora nie powiększa nośnika.
+Reguła Leibniza pozwala oszacować każdą seminormę
+rzędu $k$ obrazu przez stałą razy seminormę rzędu $k+m$
+na danym zbiorze zwartym.
+To dowodzi ciągłości na etapach i na granicy induktywnej.
+\end{proof}
+
+\begin{wniosek}[Działanie operatorów na dystrybucjach]
+\label{cor:dt-manifold-differential-operators}
+Wzór $\langle PT,\omega\rangle=\langle T,P^{\mathrm t}\omega\rangle$
+określa dystrybucję skalarną i przedłuża działanie $P$
+na funkcjach gładkich. Zachodzą
+\[
+ (PT)_x=\sum_{|\alpha|\le m}a_\alpha\partial^\alpha T_x,
+ \qquad (PQ)T=P(QT)
+\]
+dla dowolnego drugiego operatora różniczkowego $Q$.
+Ponadto $\supp PT\subseteq\supp T$ oraz
+$\operatorname{sing\,supp}PT
+ \subseteq\operatorname{sing\,supp}T$.
+\end{wniosek}
+\begin{proof}
+Ciągłość funkcjonału jest konsekwencją ciągłości
+$P^{\mathrm t}$. Dla gładkiego $f$ tożsamość całkowa
+daje $PT_f=T_{Pf}$.
+Lokalny wzór wynika z definicji pochodnej i mnożenia
+dystrybucji przez funkcję gładką.
+Dla testu $\omega$ i funkcji gładkiej $f$ mamy
+\[
+ \int_M(PQf)\omega
+ =\int_M(Qf)P^{\mathrm t}\omega
+ =\int_M fQ^{\mathrm t}P^{\mathrm t}\omega .
+\]
+Jednoznaczność transpozycji daje
+$(PQ)^{\mathrm t}=Q^{\mathrm t}P^{\mathrm t}$.
+Wstawienie tej równości do parowania daje wzór na złożenie.
+Inkluzje nośników wynikają z lokalności operatora
+i jego zgodności z klasycznym działaniem na funkcjach
+gładkich.
+\end{proof}
+
+\begin{uwaga}[Transpozycja a sprzężenie]
+Powyższe parowanie jest dwuliniowe, dlatego formalna
+transpozycja nie zawiera sprzężenia współczynników
+zespolonych. Jeżeli wybierzemy dodatnią gładką gęstość
+$\mu$, możemy zdefiniować formalny operator sprzężony
+w parowaniu półtoraliniowym
+$\int_M f\overline g\,\mu$.
+Dla gładkiej funkcji $g$ o zwartym nośniku
+podstawienie $\omega=\overline g\,\mu$ do tożsamości
+definiującej transpozycję daje
+\[
+ \int_M(Pf)\overline g\,\mu
+ =\int_M f P^{\mathrm t}(\overline g\,\mu)
+ =\int_M f\overline{P^\dagger g}\,\mu,
+ \qquad
+ P^\dagger g=\overline{P^{\mathrm t}(\overline g\,\mu)/\mu}.
+\]
+Iloraz przez $\mu$ jest gładką funkcją,
+a wzór lokalny operatora transponowanego określa
+$P^\dagger$ również dla dowolnej gładkiej funkcji $g$.
+Nie należy utożsamiać tych dwóch operacji.
+\end{uwaga}
+
+\subsection{Cofanie dystrybucji przez submersje}
+
+W tym podrozdziale dopuszczamy rozmaitości różnych
+wymiarów. Niech $F:M^n\to N^d$ będzie gładką
+submersją, gdzie $n\ge d\ge1$ i $r=n-d$.
+
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+ \draw[rounded corners,fill=blue!5] (-2.65,0) rectangle (2.65,2.1);
+ \node[above] at (0,2.1) {$A\times B$};
+ \foreach \z in {-2,-1,0,1,2}{
+  \draw[blue!50] (\z,0.15) -- (\z,1.95);
+ }
+ \draw[very thick,orange!85!black] (1,0.15) -- (1,1.95);
+ \node[right] at (1,1.55) {$\{z_0\}\times B$};
+ \draw[->,thick] (0,-0.12) -- (0,-1.13) node[midway,left] {$F$};
+ \draw[thick] (-2.65,-1.45) -- (2.65,-1.45);
+ \fill[orange!85!black] (1,-1.45) circle (2pt) node[below] {$z_0$};
+ \node[below] at (-2.3,-1.45) {$A$};
+\end{tikzpicture}
+
+\small Lokalny model submersji: rzut $(z,w)\mapsto z$.
+Całkowanie gęstości odbywa się wzdłuż zaznaczonego włókna.
+\end{center}
+
+\begin{twierdzenie}[Całkowanie gęstości wzdłuż włókien submersji]
+\label{thm:dt-manifold-fiber-integration}
+Istnieje jednoznaczny ciągły operator liniowy
+$F_!:\mathcal A_c(M)\to\mathcal A_c(N)$
+o następującej własności lokalnej. Jeżeli w mapach
+$x$ i $y$ submersja ma postać rzutu
+$(z,w)\mapsto z$, a gęstość $\omega$ ma zwarty nośnik
+w dziedzinie takiej mapy $x$, to
+\[
+ F_!\omega=
+ \left(\int_{\R^r}h(z,w)\,\mathrm d\lambda_r(w)\right)
+ |\mathrm dz_1\cdots\mathrm dz_d|,
+ \qquad
+ \omega=h(z,w)|\mathrm dz\,\mathrm dw|.
+\]
+Współczynnik $h$ przedłużamy zerem poza obraz mapy,
+a otrzymaną gęstość przedłużamy zerem poza mapę $y$.
+Gdy $r=0$, całkowanie względem $w$ pomijamy.
+Zachodzą
+\[
+ \supp F_!\omega\subseteq F(\supp\omega),\qquad
+ F_!((g\circ F)\omega)=g F_!\omega
+\]
+dla $g\in C^\infty(N;\K)$.
+\end{twierdzenie}
+\begin{proof}
+Twierdzenie o submersji zapewnia mapy, w których
+$F$ jest rzutem. Przy zwartym nośniku lokalnego testu
+przedłużenie zerem współczynnika $h$ jest gładkie
+i ma zwarty nośnik w $\R^n$. Wszystkie całki względem
+$w$ można ograniczyć do jednego zwartego prostokąta.
+Dla każdego wielowskaźnika $\alpha$ różniczkowanie
+pod całką daje
+\[
+ \partial_z^\alpha\int_{\R^r}h(z,w)\,\mathrm d\lambda_r(w)
+ =\int_{\R^r}\partial_z^\alpha h(z,w)\,
+       \mathrm d\lambda_r(w).
+\]
+Uzasadnia je ciągłość pochodnych i ich ograniczenie
+na wspólnym zwartym zbiorze, przez twierdzenie
+o zbieżności zmajoryzowanej zastosowane do ilorazów
+różnicowych. Moduł prawej strony jest ograniczony
+przez objętość tego prostokąta razy supremum
+modułu pochodnej. W przypadku $r=0$ stałą tę
+zastępujemy przez $1$.
+Otrzymujemy zatem gładką gęstość o nośniku
+zawartym w obrazie zwartego nośnika testu przez $F$.
+
+Niezależność od map wykażemy za pomocą tożsamości
+\[
+ \int_N g F_!\omega=\int_M(g\circ F)\omega
+ \qquad(g\in C^\infty(N;\K)).
+\]
+Dla testu w jednej mapie wynika ona z twierdzenia
+Fubiniego. Obie strony są niezależne od map dzięki
+Stwierdzeniu~\ref{prop:dt-density-integration}.
+Dwie gładkie gęstości o zwartym nośniku spełniające
+tę tożsamość dla wszystkich $g$ muszą być równe:
+w każdej mapie ich różnicę testujemy funkcjami
+gładkimi o zwartym nośniku, a następnie korzystamy
+z różnowartościowości reprezentacji regularnej.
+Stąd lokalne konstrukcje są zgodne dla testów,
+których nośniki zawierają się w dwóch mapach
+dostosowanych do submersji.
+
+Wybieramy lokalnie skończoną partycję jedności
+$(\rho_i)$ podporządkowaną dziedzinom map dostosowanych
+do $F$ i sumujemy wyniki lokalnego całkowania dla
+$\rho_i\omega$. Suma jest skończona dla ustalonego
+zwartego nośnika. Spełnia powyższą tożsamość całkową,
+co dowodzi niezależności od partycji i jednoznaczności.
+Każdy składnik ma nośnik zawarty w $F(\supp\omega)$.
+Na etapie $\mathcal A_K(M)$ mamy skończenie wiele
+składników, wszystkie z nośnikami zawartymi w
+zwartym zbiorze $F(K)$. Oszacowania pochodnych
+w mapach, reguła Leibniza dla $\rho_i\omega$
+oraz Stwierdzenie~\ref{prop:dt-manifold-test-charts}
+dają ciągłość na tym etapie. Własność uniwersalna
+granicy induktywnej daje ciągłość $F_!$.
+Wzór z funkcją $g$ wynika z lokalnego wyciągnięcia
+czynnika $g(z)$ przed całkę względem $w$ i z liniowości.
+\end{proof}
+
+\begin{twierdzenie}[Cofnięcie przez submersję]
+\label{thm:dt-manifold-submersion-pullback}
+Dla $T\in\mathcal D'(N)$ wzór
+\[
+ \langle F^*T,\omega\rangle=\langle T,F_!\omega\rangle
+\]
+określa dystrybucję na $M$. Jest zgodny z cofnięciem
+przez dyfeomorfizm oraz z klasycznym wzorem
+$F^*T_f=T_{f\circ F}$ dla $f\in L^1_{\mathrm{loc}}(N)$.
+Ponadto
+\[
+ \supp F^*T=F^{-1}(\supp T),\qquad
+ \operatorname{sing\,supp}F^*T
+ =F^{-1}(\operatorname{sing\,supp}T).
+\]
+Dla submersji $G:N\to P$ zachodzi
+$(G\circ F)^*=F^*G^*$.
+\end{twierdzenie}
+\begin{proof}
+Ciągłość i liniowość wynikają z poprzedniego twierdzenia.
+Dla dyfeomorfizmu tożsamość całkowa i zamiana zmiennych
+dają $F_!\omega=(F^{-1})^*\omega$.
+W mapach dostosowanych do submersji funkcja $f\circ F$
+jest lokalnie całkowalna, ponieważ na zwartych
+prostokątach jej całka modułu jest iloczynem całki
+modułu $f$ i objętości prostokąta we włóknie.
+Cofnięcie klasy funkcji lokalnie całkowalnych jest
+dobrze określone: jeżeli dwa reprezentanty różnią się
+na zbiorze miary zero, to w mapie dostosowanej do
+submersji ich cofnięcia różnią się tylko na iloczynie
+tego zbioru z przestrzenią współrzędnych włókna.
+Przecięcie takiego iloczynu z każdym ograniczonym
+prostokątem ma miarę zero na mocy twierdzenia
+Fubiniego. Przeliczalne pokrycie prostokątami,
+a następnie przeliczalny atlas rozmaitości $M$,
+dają lokalną równość prawie wszędzie.
+Twierdzenie Fubiniego w tych mapach, a następnie
+partycja jedności, dają wzór dla dystrybucji regularnej.
+
+W otoczeniu dowolnego punktu $p\in M$ możemy zawęzić
+mapy dostosowane do submersji tak, aby obraz dziedziny
+mapy w $M$ był prostokątem $A\times B$,
+a obraz mapy w $N$ zawierał $A$.
+Jeżeli $T$ znika lub jest gładka w otoczeniu $F(p)$,
+to z definicji oraz wzoru dla dystrybucji regularnej
+to samo zachodzi dla $F^*T$ w otoczeniu $p$.
+Daje to inkluzje nośników w obrazy odwrotne.
+
+Dla odwrotnych inkluzji wybierzmy
+$\eta\in\mathcal D(B)$ o całce $1$.
+Dla $r=0$ pomijamy czynnik $\eta$.
+Dla każdego $\varphi\in\mathcal D(A)$ test
+$\varphi(z)\eta(w)|\mathrm dz\,\mathrm dw|$
+po całkowaniu wzdłuż włókien daje
+$\varphi(z)|\mathrm dz|$.
+Zatem gdy $F^*T$ znika na $A\times B$, to $T$
+znika na $A$. Jeżeli natomiast $F^*T$ ma tam
+gładką reprezentację $u(z,w)$, to $T$ jest na $A$
+reprezentowana przez funkcję
+\[
+ z\longmapsto\int_B u(z,w)\eta(w)\,\mathrm d\lambda_r(w).
+\]
+Jest ona gładka dzięki różniczkowaniu pod całką
+na zwartym nośniku $\eta$ (lokalnie jednostajne
+ograniczenia pochodnych na zwartych prostokątach).
+Dowodzi to drugiej odwrotnej inkluzji.
+
+Dla złożenia submersji obie gęstości
+$(G\circ F)_!\omega$ i $G_!F_!\omega$ mają tę samą
+całkę po pomnożeniu przez dowolną gładką funkcję
+na $P$, na mocy tożsamości całkowej z dowodu
+Twierdzenia~\ref{thm:dt-manifold-fiber-integration}.
+Z jego argumentu jednoznaczności są równe.
+Transponując tę tożsamość, otrzymujemy wzór na
+cofnięcie przez złożenie.
+\end{proof}
+
+\begin{uwaga}[Dlaczego nie dowolna mapa?]
+\label{rem:dt-manifold-pullback-obstruction}
+Nie istnieje ciągłe liniowe cofnięcie wszystkich
+dystrybucji przez dowolną gładką mapę, zgodne
+z klasycznym cofaniem funkcji gładkich.
+Rozważmy stałą mapę $F:\R\to\R$, $F(x)=0$.
+Wybierzmy $\chi\in\mathcal D(\R)$ z $\chi(0)=1$
+i połóżmy $f_j(x)=\chi(jx)$.
+Dystrybucje $T_{f_j}$ dążą do zera nawet w silnej
+topologii $\mathcal D'(\R)$: dla każdego testu
+\[
+ |\langle T_{f_j},\varphi\rangle|
+ \le j^{-1}\|\chi\|_{L^1}\sup_x|\varphi(x)|,
+\]
+a ostatnie supremum jest jednostajnie ograniczone
+na każdym ograniczonym zbiorze testów.
+Jednocześnie $f_j\circ F=1$ dla każdego $j$,
+więc dystrybucje po cofnięciu nie dążą do zera
+nawet słabo-*.
+Dodatkowe warunki pozwalające cofać pewne dystrybucje
+przez mapy niebędące submersjami należą do analizy
+mikrolokalnej.
+\end{uwaga}
+
+\subsection{Transport właściwy i dystrybucje związane z podrozmaitościami}
+
+\begin{definicja}[Gęstość dystrybucyjna]
+\label{def:dt-manifold-distributional-density}
+Gęstością dystrybucyjną na $M$ nazywamy ciągły
+funkcjonał liniowy na przestrzeni $C_c^\infty(M;\K)$
+funkcji testowych, wyposażonej w topologię granicy
+induktywnej etapów o zwartym nośniku, z seminormami
+pochodnych w mapach. Przestrzeń tę oznaczamy
+w niniejszym rozdziale przez $\mathcal A'(M)$.
+Po wyborze dodatniej gładkiej gęstości $\mu$ skalarna
+dystrybucja $T$ wyznacza gęstość dystrybucyjną
+$T\mu$ przez
+\[
+ \langle T\mu,\varphi\rangle=\langle T,\varphi\mu\rangle.
+\]
+Odwrotna identyfikacja jest dana przez dzielenie
+testowej gęstości przez $\mu$.
+\end{definicja}
+
+\begin{uwaga}
+Dodatnia gładka gęstość zawsze istnieje: lokalne
+gęstości współrzędnościowe sumujemy z nieujemnymi
+współczynnikami gładkiej partycji jedności.
+W każdym punkcie co najmniej jeden współczynnik
+jest dodatni, a wszystkie lokalne gęstości są dodatnie.
+Mnożenie przez $\mu$ i dzielenie przez $\mu$
+są izomorfizmami liniowo-topologicznymi odpowiednich
+przestrzeni testowych: w mapach są to mnożenia
+przez gładkie niezerowe współczynniki i ich odwrotności,
+których pochodne są ograniczone na zbiorach zwartych.
+Zatem identyfikacja dystrybucji nie zmienia nośnika.
+Nośnik gęstości dystrybucyjnej definiujemy przez
+znikanie na testach lokalnych, tak samo jak dla
+dystrybucji skalarnych.
+\end{uwaga}
+
+\begin{twierdzenie}[Transport gęstości dystrybucyjnej przy właściwym nośniku]
+\label{thm:dt-manifold-proper-pushforward}
+Niech $F:M\to N$ będzie gładką mapą, $S\in\mathcal A'(M)$
+i $A=\supp S$. Załóżmy, że $F|_A:A\to N$ jest
+właściwa, tj. $A\cap F^{-1}(K)$ jest zwarty dla
+każdego zwartego $K\subseteq N$.
+Wówczas istnieje gęstość dystrybucyjna $F_*S$ na $N$
+określona dla $\varphi\in C_c^\infty(N;\K)$ przez
+\[
+ \langle F_*S,\varphi\rangle
+ =\langle S,\chi(\varphi\circ F)\rangle ,
+\]
+gdzie $\chi\in C_c^\infty(M)$ jest równa $1$
+w otoczeniu $A\cap F^{-1}(\supp\varphi)$.
+Zachodzi $\supp F_*S\subseteq F(A)$.
+Jeżeli $G:N\to P$ jest gładka i $G|_{F(A)}$ jest
+właściwa, to $(G\circ F)_*S=G_*F_*S$.
+\end{twierdzenie}
+\begin{proof}
+Z założenia zbiór, na którego otoczeniu $\chi=1$,
+jest zwarty; istnienie odcięcia wynika z gładkich
+partycji jedności.
+Jeżeli $\chi_1,\chi_2$ są dwoma takimi odcięciami,
+test $(\chi_1-\chi_2)(\varphi\circ F)$ znika
+w otoczeniu każdego punktu $A$: dla punktów
+nad $\supp\varphi$ dzięki odcięciom, a dla pozostałych
+dzięki znikaniu $\varphi\circ F$ na ich otoczeniu.
+Test ma więc nośnik rozłączny z $A$.
+Dystrybucja $S$ na nim znika, co wynika z definicji
+nośnika i partycji jedności (lub z identyfikacji
+przez dodatnią gęstość i sklejania dystrybucji).
+Definicja nie zależy od odcięcia.
+Dla skończonej liczby testów wybieramy wspólne
+odcięcie dla sumy ich nośników, co daje liniowość.
+
+Dla ustalonego zwartego $K\subseteq N$ wybieramy
+jedno $\chi$ równe $1$ w otoczeniu $A\cap F^{-1}(K)$.
+Wszystkie obrazy testów o nośniku w $K$ mają wtedy
+nośnik w $\supp\chi$. Reguła łańcuchowa i reguła
+Leibniza w mapach na skończonych pokryciach tych
+zbiorów zwartych dają oszacowania seminorm
+$\chi(\varphi\circ F)$ przez skończone sumy
+seminorm $\varphi$. W konsekwencji funkcjonał jest
+ciągły na etapie testów o nośniku w $K$, a więc
+na całej przestrzeni testowej.
+
+Zbiór $F(A)$ jest domknięty. Istotnie, jeśli
+$y_j\in F(A)$ i $y_j\to y$, to zbiór
+$K=\{y\}\cup\{y_j:j\ge1\}$ jest zwarty.
+Wybierając $x_j\in A$ z $F(x_j)=y_j$, otrzymujemy
+ciąg w zwartym zbiorze $A\cap F^{-1}(K)$,
+który ma zbieżny podciąg o granicy $x\in A$.
+Rozmaitości są metryzowalne, więc argument ciągowy
+wystarcza do domkniętości.
+Z ciągłości $F$ mamy $F(x)=y$.
+Jeżeli test ma nośnik rozłączny z $F(A)$,
+jego cofnięcie znika w otoczeniu $A$, a zatem
+parowanie jest zerowe. Otrzymujemy inkluzję nośników.
+
+Dla $G:N\to P$ załóżmy, że $G|_{F(A)}$ jest właściwa.
+Wtedy $(G\circ F)|_A$ jest właściwa: przeciwobraz
+zwartego zbioru w $F(A)$ przez $G$ jest zwarty,
+a jego przeciwobraz w $A$ przez $F$ jest zwarty.
+Dla testu $\psi$ na $P$ wybieramy odcięcie $\eta$
+równe $1$ w otoczeniu $F(A)\cap G^{-1}(\supp\psi)$,
+a następnie odcięcie $\chi$ na $M$ dla zwartego
+zbioru $A\cap F^{-1}(\supp\eta\cup F(A)\cap
+G^{-1}(\supp\psi))$.
+Wzór dla kolejnych transportów daje parowanie $S$
+z $\chi(\eta\circ F)(\psi\circ G\circ F)$.
+Iloczyn odcięć jest równy $1$ w otoczeniu
+$A\cap(G\circ F)^{-1}(\supp\psi)$, więc jest
+dopuszczalnym odcięciem dla transportu złożonego.
+Stąd $(G\circ F)_*S=G_*F_*S$.
+\end{proof}
+
+\begin{uwaga}
+Jeżeli $F$ jest właściwa na $\supp S$, a $G$ tylko
+na $\supp F_*S$, oba kolejne transporty są określone,
+ale transport złożony nie musi być określony.
+Rozważmy $M=N=P=\R$, $F(x)=x^2$
+oraz stałą mapę $G:N\to P$, $G(y)=0$. Niech $S$ będzie
+gęstością dystrybucyjną zadaną przez gładką
+gęstość $x|\mathrm dx|$, czyli
+\[
+ \langle S,\varphi\rangle
+ =\int_{\R}x\varphi(x)\,\mathrm d\lambda_1(x).
+\]
+Jej nośnikiem jest cała $\R$: w każdym niepustym
+otwartym przedziale istnieje mniejszy przedział,
+na którym $x$ ma stały niezerowy znak, oraz
+nieujemna, niezerowa funkcja testowa o nośniku
+w tym mniejszym przedziale. Parowanie z takim
+testem jest niezerowe.
+Mapa $F$ jest właściwa, gdyż przeciwobraz
+zwartego zbioru przez $F$ jest domknięty i ograniczony.
+Dla testu $\varphi$ na $N$ funkcja
+$x\mapsto x\varphi(x^2)$ jest nieparzysta
+i ma zwarty nośnik, zatem
+\[
+ \langle F_*S,\varphi\rangle
+ =\int_{\R}x\varphi(x^2)\,\mathrm d\lambda_1(x)=0.
+\]
+Mamy więc $\supp F_*S=\varnothing$, a $G$ jest
+właściwa na tym nośniku i $G_*F_*S=0$.
+Jednak przeciwobraz zwartego zbioru $\{0\}$
+przez $G\circ F$ na $\supp S=\R$ jest całą
+$\R$, która nie jest zwarta. Transport złożony
+nie jest zatem objęty definicją transportu
+przy właściwym nośniku.
+W ostatnim zdaniu poprzedniego twierdzenia
+właściwość drugiej mapy na $F(\supp S)$ jest
+warunkiem wystarczającym dla wszystkich trzech
+transportów.
+Dla dystrybucji skalarnych po wyborze dodatnich
+gęstości $\mu$ na $M$ i $\nu$ na $N$ transport
+można zapisać jako $F_*(T\mu)/\nu$.
+Bez tych wyborów naturalny transport dotyczy
+gęstości dystrybucyjnych, a nie dystrybucji skalarnych.
+\end{uwaga}
+
+\begin{przyklad}[Gęstość skupiona na podrozmaitości]
+\label{ex:dt-manifold-submanifold-delta}
+Niech $i:L\hookrightarrow M$ będzie zanurzeniem,
+które jest homeomorfizmem na domknięty obraz,
+a $\sigma$ dodatnią gładką gęstością na $L$.
+Określamy gęstość dystrybucyjną na $L$ przez
+$\langle S_\sigma,\varphi\rangle=\int_L\varphi\sigma$.
+Ciągłość wynika z oszacowania na każdym etapie
+o zwartym nośniku przez supremum testu razy
+skończoną miarę tego zbioru.
+Takie zanurzenie jest właściwe, gdyż dla
+zwartego $K\subseteq M$ zbiór $K\cap i(L)$
+jest zwarty i $i$ jest homeomorfizmem na obraz.
+Stąd
+\[
+ \langle i_*S_\sigma,\varphi\rangle
+ =\int_L(\varphi\circ i)\sigma.
+\]
+Nośnik tej gęstości dystrybucyjnej jest równy $i(L)$:
+inkluzja wynika z twierdzenia o transporcie,
+a dla punktu $i(p)$ każdy jego otwarty obszar
+zawiera nośnik nieujemnej funkcji testowej dodatniej
+w $i(p)$. Jej ograniczenie do $L$ ma dodatnią
+całkę dzięki dodatniości $\sigma$.
+Dla $L=\R^{d-1}\times\{0\}\subseteq\R^d$ z
+gęstościami współrzędnościowymi otrzymujemy
+skalarną dystrybucję
+\[
+ \langle T,\varphi\rangle
+ =\int_{\R^{d-1}}\varphi(z,0)\,\mathrm d\lambda_{d-1}(z),
+ \qquad d\ge2.
+\]
+Jest ona równa $1\otimes\delta_0$ w rozumieniu
+iloczynu tensorowego dystrybucji.
+Po wyborze dodatniej gęstości na $M$ identyfikujemy
+$i_*S_\sigma$ z dystrybucją skalarną.
+Dla podrozmaitości dodatniego kowymiaru jej nośnik
+osobliwy jest równy nośnikowi: podrozmaitość ma
+puste wnętrze, więc gładka funkcja z nośnikiem
+w niej musi być zerowa przez ciągłość.
+Dokładniej, przypuśćmy, że w otwartym otoczeniu
+$U$ punktu $q\in i(L)$ dystrybucja ma gładką
+reprezentację $u$. Ponieważ dystrybucja znika
+na $U\setminus i(L)$, różnowartościowość
+reprezentacji regularnej daje $u=0$ na tym
+zbiorze. Zbiór $U\setminus i(L)$ jest gęsty
+w $U$, gdyż podrozmaitość dodatniego kowymiaru
+ma w lokalnych mapach postać podzbioru
+właściwej podprzestrzeni współrzędnościowej.
+Z ciągłości $u$ otrzymujemy $u=0$ na całym $U$.
+Dystrybucja znikałaby więc na $U$, sprzecznie
+z tym, że $q$ należy do jej nośnika.
+Odwrotna inkluzja nośnika osobliwego w nośnik
+wynika stąd, że poza nośnikiem dystrybucję
+reprezentuje gładka funkcja zerowa.
+\end{przyklad}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+ \draw[rounded corners,fill=blue!4] (-3,-1.25) rectangle (3,1.7);
+ \node at (-2.65,1.4) {$M$};
+ \draw[very thick,blue!70!black] (-2.7,-0.3)
+ .. controls (-1.25,1.25) and (-0.45,-1.15) .. (0.65,-0.2)
+ .. controls (1.3,0.35) and (1.9,1.15) .. (2.7,0.6);
+ \node[blue!70!black] at (2.15,1.3) {$i(L)$};
+ \draw[orange!85!black,fill=orange!12,fill opacity=.4] (0.65,-0.2)
+ circle (0.55);
+ \fill (0.65,-0.2) circle (1.5pt) node[below right] {$i(p)$};
+ \node at (0,-1.0) {$\supp(i_*S_\sigma)=i(L)$};
+\end{tikzpicture}
+
+\small Gęstość dystrybucyjna skupiona na podrozmaitości.
+Test o nośniku poza niebieską krzywą daje wartość zero.
+\end{center}

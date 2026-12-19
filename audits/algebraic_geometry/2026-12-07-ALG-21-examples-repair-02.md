@@ -1,0 +1,13 @@
+# ALG-21 — audyt naprawczy przykładów, partia 02 i zamknięcie (07.12.2026)
+
+Zakres §22,25,27; źródło drafts/pl/algebraic_geometry/21-geometria-toryczna-stozki-wachlarze-wielosciany.tex, blob wejściowy c74d4509a6076ab3fb9797d6cba80ea3b4cb3a28, wynikowy f72b5b4b710c19458404288206dccb6f979d2a20, commit 3a65bca4c03d99be7af1418c11e5cb4de6a0d83d.
+
+- §22: sprawdzono cztery wyznaczniki i nierówności, przecięcia, regularność, generatory monoidów, sklejanie powierzchni Hirzebrucha w konwencji jednowymiarowych ilorazów, macierz charakterów i wolność ilorazu. Rozpisano współczynniki stożków, wszystkie przecięcia, przejścia na bazie i włóknach, lokalne rozwiązania równań Cartiera oraz identyfikację grupy Picarda z ilorazem. Znak przejścia x^n zgodny z konwencją ALG-06; n=0 objęte rachunkiem.
+- §25: sprawdzono równania Z_0/Z_i, krotność jeden i generatory dla d całkowitego; uzupełniono uzasadnienie Cartiera oraz pełnowymiarowość dla d>0. Liczba sekcji (d+1)(d+2)/2, brak sekcji dla d<0, punkt dla d=0; wszystkie trzy stożki normalne zgodne.
+- §27: sprawdzono afiniczną niezależność wierzchołków, całkowitość i pełny wymiar, ścisłą wklęsłość względem wachlarza, wykluczenie dodatkowych punktów kratowych, wykładnik (1,1,1) w stożku i brak jego generowania (trzecia współrzędna wielokrotnością r). Uzupełniono warunki dualności podwójnej i identyfikację A_C0 w kryterium bardzo obfitej wiązki.
+
+11 lokalnych uzupełnień, 2 czysto językowe zamiany terminu tensorowanie na iloczyn tensorowy w §20, 97 dodatkowych wierszy. Porównanie po usunięciu bloków przyklad i odwróceniu tych dwóch zamian daje dokładnie wejściowy tekst teorii; pierwszych pięć przykładów zachowano znak po znaku. 124 etykiety, 67 dowodów, 8 przykładów, stos środowisk, cele lokalne i brak odsyłaczy lokalnych do przodu — kontrola strukturalna PASS.
+
+Ponownie potwierdzono bloby 12 zależności zgodne z raportem naprawczym 01 i 57 różnych kwalifikowanych celów. Odczytano definicję i konwencję powierzchni Hirzebrucha w ALG-06 (4e0abcf9bc487a7950e2aba5bd21159e9efaa84e) oraz definicję skręcenia i lokalne generatory w ALG-16 (be2c6dc74a77c5958f813b2b8f46c142f45676f7). Nie dodano nowych kwalifikowanych celów. Sprawdzono drzewo gałęzi pod kątem archiwalnych ścieżek z algebraic_geometry; pełne przeszukanie treści archiwalnych nie zostało wykonane.
+
+Razem z repair-01: audyt naprawczy 8/8 przykładów; 25 lokalnych uzupełnień i 2 korekty językowe. Stabilizacja teorii 2+1 zachowana z uwagi na niezmienność treści matematycznej i zależności. Nowe przykłady przed pierwszym czystym odczytem. Następnie pierwsza stabilizacja §6,7,10,14,17, następnie §22,25,27. Bez CI, PDF, integracji i formalnych E3/DG-01. Rysunki odroczone.

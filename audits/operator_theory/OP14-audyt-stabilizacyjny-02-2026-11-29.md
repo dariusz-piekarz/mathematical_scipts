@@ -1,0 +1,5 @@
+# OP14 — stabilizacja 02 i aktywacja, 29.11.2026
+
+Migawka 0be52043eaa54e10fb6dcf1ef09139d15d871d60, kandydat 9eabc7b157004dbe4f66fa63ebc5a461fb3b55dc. Doprecyzowano jednoznaczność modelu cyklicznego, konstrukcję operatorów na nieprzeliczalnej sumie ortogonalnej, addytywność silną, jednoznaczność miary spektralnej przez miary dodatnie i polaryzację, nośnik, zbieżność zmajoryzowaną, monotoniczność i przykład mnożenia. Poprawiono język. Statycznie sprawdzono 13 etykiet, 24 wystąpień lokalnych odsyłaczy i 3 między skryptami; bilans środowisk poprawny. Aktywowano źródło w masterze i katalogu, dodano regresję parsera. Kandydat zachowany jako migawka. Nie uruchomiono lokalnej kompilacji ani testu; CI/PDF do sprawdzenia, 0 czystych stabilizacji. AF32 bez zmian, migracja historycznych etykiet otwarta.
+
+OP13: CI książki 46279759189 i terminologia 46279759078 PASS. Atlas 46279759166 failure, job 141399239144: regresja OP13 ok, jedyna porażka test_every_indexed_subject_has_generator_preamble (prefix HA). Błąd globalny poza OP; nie zmieniano konfiguracji HA w tej partii. PDF 72 strony pobrany w poprzednim kroku, częściowa kontrola miniatur i logu, pełna wizualna otwarta.

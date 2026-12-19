@@ -1,0 +1,17 @@
+# AP-10 — nieaktywny szkic, partia 02 (13.12.2026)
+
+AP-owner; gałąź ap-10-inactive-preflight-2026-12-13, baza 25bb9d14fcd57847962ab353b0ddb6250dc0123a. Szkic drafts/pl/commutative_algebra/10-rozklad-pierwotny-idealy-stowarzyszone-i-nosnik.tex, commit 12a98a89e757c0397ecb95e1c726cf58aef28a79, blob 7b0785e21670e685a1cbe65ccc663626b59317d5.
+
+## Zakres
+506 wierszy (licznik split newline), 16 unikatowych etykiet (15 historycznych + etykieta rozdziału), 10 proof, 2 historyczne przykłady. Zagnieżdżenie środowisk i lokalne ref bez braków w kontroli statycznej. Bez nowego przykładu. Zachowano oba rachunki dotyczące (x²,xy); geometryczny przykład punktu pogrubionego pozostaje w ALG-04, a historyczna etykieta sekcji ALG-17 do rozliczenia podczas migracji. Pełne twierdzenie Laskera–Noether pozostaje propozycją rozszerzenia, nie dodano go bez odrębnej decyzji.
+
+## Historyczne odbiory
+Rejestry M/E odczytane: global_detail_audit 3d1a733, example_detail_audit 4a1069e, audit_registry d15d6de. W każdym źródle E2 na kandydacie z zachowaniem historii; nie dziedziczyć automatycznie nowego formalnego statusu.
+- AA-13 aktualny d86a7a1278197474403dc79d4083d72d23e65387, historyczny M/E b3c5c6be9e6a7e8d25566ecc672e19a8c4dace76. Bezpośrednie porównanie czterech środowisk: sformułowanie lematu identyczne; definicja, dowód i przykład różne. Rozliczyć historyczne naprawy R3/S3 i zależności na poziomie jednostek, nie uznać samej różnicy za brak wcześniejszego odbioru.
+- ALG-04 aktualny f651403adf7059bb40803f0e6dae53b39d872faf, historyczny M/E ae439f8c70f08db07b339bf94118b71202a7ca52. Blok tw:primary-kx wraz z dowodem przed adaptacją identyczny znakowo z historycznym blobem.
+- ALG-17 aktualny afa5955de3ffc871b0740060cc713cf8ed5d3ac1, historyczny M/E 6def4b4e114f9f66318fe819943bca4063ad07af. Oba przenoszone bloki (minimalne pierwsze i unikanie, cała sekcja Ass/nośnik przed sekcją głębokości) przed adaptacją identyczne znakowo. Odbiory historycznych dowodów i przykładu zachować po sprawdzeniu zależności; brak historycznego R3/S3 ALG oznacza konieczność pełnego pokrycia obu osi na rzeczywistym AP-10.
+
+## Adaptacja i otwarte kontrole
+Wprowadzono kontekst pierścieni przemiennych z jedynką i modułów unitarnych, jawne indeksy w rozkładzie w k[x], przypadek r=0 w tezie, hipotezy i przypadki brzegowe minimalnych pierwszych i unikania, typ ciągu dokładnego, zakres indeksów filtracji, ciało i zmienne w przykładzie, terminologię iniekcji oraz bezpośredni atlasref do AP-09. Ujednolicono prymarny/pierwotny według AA, zachowując klucze etykiet. Nie jest to czysty odczyt ani pełne pokrycie DK-01. Do kontroli m.in. jawne odsyłacze do definicji lokalizacji, noetherowskości, CRT i wymiaru topologicznego, dowód przy pustym iloczynie, przypadek 0 w S, definicja i typ V, lokalizacja nośnika, słownictwo i wszystkie kwantyfikatory. Cztery wystąpienia atlasref, trzy różne cele; pełna walidacja zależności otwarta. Bez ponawiania rachunków historycznych.
+
+AP-09 PR #34 podczas końcowego odczytu mergeable=false, 0/7 zatwierdzeń provenance w ITER6. Nie edytowano jego gałęzi ani aktywnych źródeł AA/ALG, katalogu, manifestów, rejestrów i aliasów. Następnie AP-10 — audyt naprawczy R3/S3 całego szkicu, uzgodnienie dowodów i archiwów AA-13 oraz rzeczywistych zależności ALG, jeden lokalny odczyt napraw kompletności wcześniej odebranych jednostek, odpowiednie odczyty tylko nowego/istotnie zmienionego zakresu. Nie nadano PASS DK-01/E3/DG-01, nie uruchamiano CI.

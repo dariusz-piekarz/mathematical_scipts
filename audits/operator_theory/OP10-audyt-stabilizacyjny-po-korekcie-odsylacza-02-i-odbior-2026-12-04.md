@@ -1,0 +1,13 @@
+# OP10 — druga stabilizacja aktualnego bloba i odbiór, 04.12.2026
+
+Blob 9544b6be77b65cd4072dd9bb5d57aca3f82c59bd niezmieniony od 8e0f2c7315e0dc9dff1b96c78f355a0b706027a5 i pierwszej stabilizacji 06d242b. Ponowny odczyt przed zapisem raportu potwierdza identyczność.
+
+Druga kontrola matematyczna: przy rozłącznej definicji widm rozkład jest poprawny z twierdzenia o odwzorowaniu otwartym. Funkcjonał na Y+Cu ma ograniczenie przez odwrotność dodatniej odległości od Y, co uzasadnia przedłużenie. Minimalny moduł jest 1-lipschitzowski, a argument rezolwentowy daje ciąg jednostkowy z resztą co najwyżej 3|lambda_n-lambda|. Równość B*B=BB* dla B=T-lambda I daje równe jądra i brak widma resztowego operatora normalnego. Iloraz przez właściwy domknięty ideał operatorów zwartych ma jednostkę normy jeden; Atkinson i OP09 uzasadniają widmo istotne. W kryterium Weyla sprawdzono przypadek skończenie wymiarowego jądra, zbieżność rzutów z Bessela, przypadek nieskończonego jądra oraz sprzeczność z niedomkniętym obrazem przy dolnym oszacowaniu na dopełnieniu skończenie wymiarowej przestrzeni. Dla przesunięcia w prawo zweryfikowano sprzężone wartości własne, kowymiar jeden i indeks -1 w dysku, normę kwadratową reszty 2/n na okręgu oraz odwracalność poza dyskiem z lematu Neumanna. Dla mnożenia przez t sprawdzono punkty końcowe i brak wartości własnych; dla diagonalnego Te_n=e_n/n dokładny obraz e_k^perp, dodatniość delta_k, indeks zero i ortonormalny ciąg Weyla dla zera. Brak nowych usterek matematycznych.
+
+Kontrola strukturalna i migracyjna z pierwszej stabilizacji dotyczy identycznego bloba: 12 etykiet, 16 wystąpień ref, alias AF31 zachowany.
+
+CI dokładnie na 8e0f2c7: OP 46369646943 success, migracja AF31 46369647028 success, terminologia 46369646940 success, aplikacja 46369646976 success. AM1/AM2 pominięte. Nie jest to deklaracja stanu globalnej aplikacji na nowszych commitach.
+
+Pobrano artefakt 15353533440 (PDF i log). PDF ma 186 stron. Wyrenderowano i obejrzano wszystkie pięć stron OP10 (PDF 66–70, numeracja drukowana 60–64); brak widocznych kolizji, uciętych wzorów i nierozwiązanych numerów odsyłaczy; przywrócony odsyłacz do lematu 9.1 widoczny na stronie drukowanej 63. Ostatnia strona częściowo zapełniona, bez błędu składu. Log bez dopasowań Overfull, Undefined control sequence, undefined references, multiply-defined labels, Missing character oraz linii zaczynających się od !. Nie uruchamiano nowej kompilacji.
+
+Status: 2/2 czystych stabilizacji na aktualnym blobie, odbiór matematyczny, techniczny i migracyjny w zakresie OP10 zakończony. OP01–10 odebrane według dotychczasowych raportów. Pośrednia zależność CA przez OP09 pozostaje w planie 30f67f9; pełny odbiór AF31 wymaga OP12/13. Następny OP11. Odbiór wewnętrzny, nie recenzja zewnętrzna.

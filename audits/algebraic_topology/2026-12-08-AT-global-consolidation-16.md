@@ -1,0 +1,11 @@
+# AT — konsolidacja, etap 16: uzgodnienie gałęzi na kandydacie integracyjnym
+2026-12-08. AT eef0f77b8b324e33ef2fadd2ee60b56bd2dc71d4; główna gałąź b70f849af7eb0b30b0c70c9a0d7b19b287e430a6; wspólny przodek 817bbe478531304b75158c873ba11d7b6de2e711.
+
+## Uzgodnienie
+- 54 commity AT i 129 głównej od wspólnej bazy. 102 zmienione ścieżki AT, 76 głównej; 9 wspólnie modyfikowanych. Zbudowano drzewo na podstawie głównej gałęzi i naniesiono zmiany AT; wspólne ścieżki rozstrzygnięto jawnie. Obaj rodzice zachowani w historii kandydata. Głównej gałęzi nie aktualizowano.
+- ALG-05/06/07/08/09/10: odpowiednio 1/2/1/1/3/7 odsyłaczy (15 łącznie). Każdy cel sprawdzony bezpośrednio w pliku właściciela AT-24/26/29; dwa dodatkowe odsyłacze ALG-10 do lem:xvii-sl2 i thm:xvii-decomposition również przeniesione na TOP-29. Odwrócenie wyłącznie zmiany numerów odtwarza bajt w bajt aktualne źródło ALG z głównej gałęzi. Zachowano wszystkie poprawki matematyczne, etykiety, przykłady i dowody ALG. ALG-14 (nie był konfliktem): jeden odsyłacz TOP-23→24, odwracalny identycznie.
+- Przed zmianami potwierdzono sumy SHA-256 źródeł z manifestów. Zaktualizowano dokładne SHA-256 i rozmiary siedmiu źródeł w manifestach ALG tomu I i II; tom III bez zmian. W teście grafu ALG aktualizacja siedmiu oczekiwań wyłącznie numerów TOP-23/28→24/29; nie usuwano testów.
+- Trzy rejestry: podstawą bieżące wersje głównej gałęzi. Wstawiono pełne 32 wpisy AT z rewalidacją etapów 11–14, zachowano historyczne reviewed_blob. Do siedmiu wpisów ALG dodano osobne pole at_renumbering_reconciliation (w inwentaryzacji source_blob). Nie nadpisano dotychczasowych raportów odbioru ALG ani wcześniejszej consolidation_revalidation; nie oznaczono nowych blobów jako technicznie odebranych. Każdy z 31 pozostałych bloków książek poza AT i ALG zachowany identycznie strukturalnie, w tym DA-04–08. Zachowano drafts głównej gałęzi. Katalog E3 odnosi się do aktualnego blobu books.json.
+
+## Bramka odbioru
+Kandydat na gałęzi at-17-renumbering-staging, nie na głównej. Wymaga porównania drzewa obu rodziców, nowych CI i resolvera, odbioru wizualnego PDF AT, kontroli skutków dla ALG i uzgodnienia ewentualnych kolejnych równoległych commitów. E3/DG-01 historyczne zachowane; nie przeprowadzano ponownego pełnego audytu. C15 nie jest formalnie zamknięte. Nie deklarujemy PASS testów, których jeszcze nie wykonano.

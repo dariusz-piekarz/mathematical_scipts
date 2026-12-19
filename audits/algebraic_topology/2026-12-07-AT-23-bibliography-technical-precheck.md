@@ -1,0 +1,18 @@
+# AT-23 — uzupełniająca kontrola bibliografii i bramek (2026-12-07)
+
+## Zakres i zgodność źródeł
+Punkt wyjścia 3b5825a460af1a4d89c0393ba34bef6dfb7e1cfe. Odczytano AGENTS.md i aktualne standardy, plan globalny, rejestry oraz raporty skeptical-01-part-01–04. Źródło AT-23 nadal ma blob 63f35a68d5bbd235459468681fcf6717a49a98c1. Bezpośrednio pobrano aktualne SHA wszystkich 12 zależności wskazanych w skeptical-01-part-04 (AT-04,08,09,11,12,22,27, CAT-24,25,29, DG-03, ALG-14): wszystkie 12/12 zgodne. Nie ponawiano zaliczonych odczytów matematycznych; zachowano udokumentowane wewnętrzne pokrycie 2+1, 12/12 sekcji.
+
+## Bibliografia
+- B. Iversen, Cohomology of Sheaves (1986): wydawca potwierdza rozdział III, Cohomology with Compact Support, s. 146–201, DOI https://doi.org/10.1007/978-3-642-82783-9_3; rozdział IV, Cohomology and Analysis, s. 202–253, DOI https://doi.org/10.1007/978-3-642-82783-9_4. Spis treści indeksowany przez https://www.car.chula.ac.th/display7.php?bib=2096754 umieszcza De Rham theorem w IV §7. Warto rozróżnić odsyłacz do III dotyczący nośników od odsyłacza do IV dotyczącego twierdzenia de Rhama; nie potwierdzono dokładnej wersji zgodności porównania z całkowaniem. Pełny tekst III i IV jest niedostępny w uzyskanym podglądzie wydawcy; ponowne otwarcie skanu z Edinburgh nie powiodło się. Nie należy deklarować weryfikacji twierdzenia na podstawie samego spisu treści.
+- M. Kashiwara, P. Schapira, Sheaves on Manifolds: podgląd https://unina2.on-line.it/sebina/repository/catalogazione/documenti/Kashiwara%2C%20Schapira%20-%20Sheaves%20on%20Manifolds.pdf zawiera tylko 9 stron początkowych. Obejrzano obraz strony o indeksie 6: §3.1 Poincaré–Verdier duality, s. 140; §3.3 Orientation and duality, s. 151. Nie obejrzano treści tych twierdzeń. Zachowano potwierdzenia merytoryczne w Holstein, Sheaves in Topology, i Stacks Project z wcześniejszych raportów.
+- O. Forster, Lectures on Riemann Surfaces: potwierdzono dane wydawnicze https://doi.org/10.1007/978-1-4612-5961-9; próba otwarcia pełnego PDF zakończyła się błędem dostępu. Nie przypisano konkretnej strony Forstera do twierdzenia Oki ani Cartana B. Zachowano wcześniejszą weryfikację tych twierdzeń w Encyclopedia of Mathematics.
+- A. Borel i in., Intersection Cohomology: https://doi.org/10.1007/978-0-8176-4765-0 potwierdza monografię i rozdział V dotyczący teorii snopów. Nie uzyskano bezpośredniej weryfikacji §6. Własności c-soft zostały wcześniej potwierdzone w źródle alternatywnym.
+
+## Bramki techniczne
+- Commit 3b5825a: przebieg Mathematical notation and terminology gate 47796801009 success; Algebra books validation 47796800895 success, lecz nie jest CI AT-23.
+- Stan gałęzi odczytany jako 79370049886f053fd4fe44a447b05d12ba04bd19: bramka notacji i terminologii 47798169788 success; przebieg Algebra books validation 47798169749 w chwili odczytu in_progress. Nie zidentyfikowano właściwego końcowego przebiegu AT-23 ani artefaktu PDF. Historyczny odbiór AT-22 dotyczy innego zakresu i wcześniejszego blobu AT-23, nie przenosi się na AT-23.
+- Dostępne operacje nie pozwalają uruchomić nowego workflow przez workflow_dispatch. Nie modyfikowano konfiguracji CI ani progów. Nie wykonano nowej kompilacji i oględzin końcowego PDF.
+
+## Decyzja
+E2 i DG-01 in_progress bez zmian; formalne E3/DG-01 wymagają domknięcia dokładnych źródeł zewnętrznych oraz właściwego CI i PDF. Nie zmieniano TeX, przykładów ani rysunków. Rejestry zachowują dotychczasowe statusy. AT-24 (homologia przecięć, snopy perwersyjne i twierdzenie o rozkładzie) ma 13 sekcji; zaplanowana pierwsza partia audytu naprawczego 1–5 po odbiorze AT-23, nie rozpoczęto audytu AT-24.

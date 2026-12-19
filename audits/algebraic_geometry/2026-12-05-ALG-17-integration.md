@@ -1,0 +1,7 @@
+# ALG-17 — integracja po odbiorze merytorycznym
+
+05.12.2026. Commit aktywacji a1b5a3a633c64494754311b570d75e35af1f463d. Aktywny rozdział chapters/pl/algebraic_geometry/17-geometria-lokalna-regularnosc-normalnosc-cohen-macaulay-gorenstein.tex ma identyczny blob 99497485480622f6a5ba2af3eb9146d916bb6eb6 jak zatwierdzony szkic. 17 sekcji, 70 dowodów, 16 bloków przykładowych, 121 etykiet, 117 lokalnych odsyłaczy, 29 kwalifikowanych wystąpień / 27 różnych celów w 10 rozdziałach. Merytoryczny odbiór E3/DG-01 PASS, procedura 2+1: audits/algebraic_geometry/2026-12-05-ALG-17-e3-dg01-skeptical-confirmation.md. Dodano do tomu II i katalogu książek, test regresji grafu rozszerzono o 27 celów i dwa powtórzenia. Szkic zachowany do odbioru technicznego. Tom I nie zmieniony w źródłach kanonicznych.
+
+Dedykowany CI ALG-17: 47508476978, w kolejce przy pierwszej kontroli. Test aplikacyjny 47508477036 w kolejce. Globalna bramka ALG 47508477095, job 145638071635, wykazała jedną usterkę synchronizacji historycznego monolitu ALG-04 (189 testów, 1 FAIL), niezwiązaną z treścią ALG-17. Porównanie całego rozdziału wykazało jedną różnicę w sformułowaniu o zanurzeniu snopów. Uzgodniono monolit z aktualnym źródłem kanonicznym bez zmiany tego ostatniego: f8bcdb5b968e022d30d80c2efdd9d659fe08af6c. Ponowny wynik globalny oczekuje.
+
+Formalne E3/DG-01, graf aplikacji, CI i wizualny odbiór PDF pozostają otwarte. Globalny audyt spójności ALG po ukończeniu wszystkich rozdziałów jest odrębnym etapem.

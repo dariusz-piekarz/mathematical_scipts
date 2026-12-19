@@ -1,0 +1,2250 @@
+\chapter{Rozkłady macierzy}
+\label{ch:lin15-rozklady-macierzy}
+
+\providecommand{\atlasref}[2]{#2}
+\index{rozkład LU@Rozkład LU}
+\index{rozkład Choleskiego@Rozkład Choleskiego}
+\index{rozkład QR@Rozkład QR}
+\index{rozkład według wartości osobliwych@Rozkład według wartości osobliwych}
+\index{rozkład biegunowy@Rozkład biegunowy}
+
+\noindent\textbf{Cel rozdziału.}
+W rozdziałach~\ref{ch:lin13-ortogonalnosc-rzuty}
+i~\ref{ch:lin14-spektralne} otrzymaliśmy operatory
+sprzężone, rzuty ortogonalne oraz twierdzenie
+spektralne. Teraz wykorzystamy te wyniki do
+rozkładów macierzy stosowanych w rozwiązywaniu
+układów liniowych, aproksymacji i teorii operatorów.
+Każdy rozkład zostanie odróżniony od innych
+przez jawne założenia i zakres jednoznaczności.
+Część poświęcona eliminacji Gaussa działa nad
+dowolnym ciałem, natomiast rozkłady Choleskiego,
+QR, według wartości osobliwych oraz biegunowy
+wymagają rzeczywistego lub zespolonego
+iloczynu skalarnego.
+
+Przez \(K\) oznaczamy dowolne ciało do chwili,
+gdy jawnie ograniczymy je do
+\(\mathbb R\) lub \(\mathbb C\).
+Macierze mogą mieć rozmiar zerowy; dla
+pustych macierzy przyjmujemy standardowe
+umowy dotyczące wyznacznika i identyczności.
+Dla \(K\in\{\mathbb R,\mathbb C\}\), \(m,n\in\mathbb N_0\) i
+\(A\in\operatorname{Mat}_{m\times n}(K)\) symbol \(A^*\in
+\operatorname{Mat}_{n\times m}(K)\) oznacza transpozycję ze sprzężeniem.
+Na \(K^n\) używamy standardowego iloczynu skalarnego, liniowego
+w drugim argumencie, oraz indukowanej przez niego normy.
+
+\section{Rozkłady trójkątne i eliminacja Gaussa}
+\label{sec:lin15-lu}
+
+\begin{definicja}[Rozkłady LU i PLU]
+\label{def:lin15-lu}
+Niech \(n\in\mathbb N_0\), \(A\in\operatorname{Mat}_{n\times n}(K)\).
+W obu rozkładach czynniki \(L,U\) (oraz \(P\) w PLU) należą
+do \(\operatorname{Mat}_{n\times n}(K)\).
+\emph{Rozkładem LU} macierzy \(A\) nazywamy
+równość
+\[
+ A=LU,
+\]
+gdzie \(L\) jest macierzą dolnotrójkątną
+o elementach \(1_K\) na przekątnej, a \(U\) jest
+macierzą górnotrójkątną.
+\emph{Rozkładem PLU} nazywamy równość
+\[
+ PA=LU,
+\]
+gdzie \(P\) jest macierzą permutacji zbioru \(\{1,\ldots,n\}\),
+a \(L,U\) spełniają te same warunki.
+Jedynki na przekątnej \(L\) służą
+ustaleniu normalizacji czynników.
+\end{definicja}
+
+\begin{twierdzenie}[Rozkład LU bez zamian wierszy]
+\label{thm:lin15-lu}
+Niech \(n\in\mathbb N_0\), \(A\in\operatorname{Mat}_{n\times n}(K)\).
+Dla \(k=1,\ldots,n\) oznaczmy przez
+\(\Delta_k\) wyznacznik podmacierzy
+\(A\) złożonej z pierwszych \(k\)
+wierszy i pierwszych \(k\) kolumn;
+połóżmy \(\Delta_0=1_K\).
+Jeżeli
+\[
+ \Delta_k\ne0_K\qquad(1\le k\le n),
+\]
+to istnieje dokładnie jeden rozkład
+\(A=LU\) z dolnotrójkątną macierzą
+\(L\) o jedynkach na przekątnej
+i górnotrójkątną macierzą \(U\).
+Ponadto
+\[
+ U_{kk}=\frac{\Delta_k}{\Delta_{k-1}}
+ \qquad(1\le k\le n).
+\]
+Przy \(n=0\) obie macierze są puste,
+a teza pozostaje prawdziwa.
+\end{twierdzenie}
+\begin{proof}
+Prowadzimy indukcję względem \(n\in\mathbb N_0\).
+Dla \(n=0\) jedyna para pustych macierzy spełnia tezę.
+Dla \(n=1\) jedynym rozkładem
+jest \(L=(1)\), \(U=A\);
+założenie mówi, że
+jedyny element \(A\) jest niezerowy.
+
+Niech \(n\ge2\) i załóżmy tezę dla wymiaru \(n-1\). Zapiszmy
+\[
+ A=\begin{pmatrix}a&b\\c&C\end{pmatrix},
+\]
+gdzie \(a\in K\), \(b\in\operatorname{Mat}_{1\times(n-1)}(K)\),
+\(c\in\operatorname{Mat}_{(n-1)\times1}(K)\),
+\(C\in\operatorname{Mat}_{(n-1)\times(n-1)}(K)\).
+Z założenia
+\(a=\Delta_1\ne0\).
+Definiujemy dopełnienie Schura \(S\in\operatorname{Mat}_{(n-1)\times(n-1)}(K)\):
+\[
+ S=C-ca^{-1}b.
+\]
+Bezpośrednie mnożenie bloków daje
+\[
+ A=
+ \begin{pmatrix}1&0\\ca^{-1}&I_{n-1}\end{pmatrix}
+ \begin{pmatrix}a&b\\0&S\end{pmatrix}.
+\]
+Dla \(1\le j\le n-1\) taki sam
+rozkład blokowy można zastosować
+do pierwszych \(j+1\) wierszy
+i kolumn \(A\). Własności
+wyznacznika macierzy blokowo
+trójkątnej dają
+\[
+ \Delta_{j+1}
+ =a\det S_{[1:j,\,1:j]},
+\]
+gdzie \(S_{[1:j,\,1:j]}\)
+jest wiodącą podmacierzą \(S\)
+stopnia \(j\). Wobec niezerowości
+\(a\) i \(\Delta_{j+1}\)
+wszystkie wiodące wyznaczniki
+\(S\) są niezerowe.
+Z założenia indukcyjnego istnieje rozkład \(S=L_SU_S\),
+gdzie \(L_S,U_S\in\operatorname{Mat}_{(n-1)\times(n-1)}(K)\)
+spełniają warunki LU.
+Wówczas
+\[
+ L=\begin{pmatrix}1&0\\ca^{-1}&L_S\end{pmatrix},
+ \qquad
+ U=\begin{pmatrix}a&b\\0&U_S\end{pmatrix}
+\]
+spełniają żądane warunki
+i \(LU=A\).
+
+Pokażemy jednoznaczność.
+W każdym takim rozkładzie
+pierwszy wiersz \(U\) jest
+pierwszym wierszem \(A\),
+ponieważ pierwszy wiersz \(L\)
+to \((1,0,\ldots,0)\).
+W szczególności \(U_{11}=a\).
+Pierwsza kolumna \(L\)
+jest wówczas jednoznacznie
+wyznaczona przez pierwszą
+kolumnę \(A\):
+\(L_{i1}=A_{i1}a^{-1}\) dla \(2\leq i\leq n\).
+Pozostałe bloki \(L_S,U_S\)
+muszą spełniać \(S=L_SU_S\)
+i są jednoznaczne przez indukcję.
+
+Wreszcie dla \(1\leq k\leq n\) wiodąca podmacierz
+\(A\) rozmiaru \(k\times k\) jest iloczynem wiodących
+podmacierzy \(L,U\) tego rozmiaru.
+Ponieważ pierwsza ma
+wyznacznik równy \(1_K\),
+otrzymujemy
+\(\Delta_k=\prod_{j=1}^{k}U_{jj}\).
+Dzieląc tę równość przez
+analogiczną dla \(k-1\),
+uzyskujemy wzór z tezy.
+\end{proof}
+
+\begin{wniosek}[Rozkład LDU]
+\label{cor:lin15-ldu}
+Jeśli \(A\in\operatorname{Mat}_{n\times n}(K)\)
+spełnia założenia
+Twierdzenia~\ref{thm:lin15-lu},
+to istnieją jednoznaczne macierze
+\(L,D,R\in\operatorname{Mat}_{n\times n}(K)\) takie, że
+\[
+ A=LDR,
+\]
+gdzie \(L\) jest dolnotrójkątna
+z jedynkami na przekątnej,
+\(D\) diagonalna i odwracalna,
+a \(R\) górnotrójkątna
+z jedynkami na przekątnej.
+Elementy diagonalne \(D\)
+są równe
+\(D_{kk}=\Delta_k/\Delta_{k-1}\) dla \(1\leq k\leq n\),
+gdzie \(\Delta_k\) pochodzą z Twierdzenia~\ref{thm:lin15-lu}.
+\end{wniosek}
+\begin{proof}
+Niech \(A=LU\) będzie jedynym
+rozkładem z poprzedniego twierdzenia.
+Wszystkie \(U_{kk}\) są niezerowe.
+Kładziemy
+\(D=\operatorname{diag}(U_{11},\ldots,U_{nn})\)
+oraz \(R=D^{-1}U\). Odwracalność \(D\) zachodzi także
+dla \(n=0\), gdy \(D\) jest pustą macierzą jednostkową.
+Wówczas \(R\) jest górnotrójkątna
+i ma jedynki na przekątnej,
+a \(LDR=LU=A\).
+Jeśli \(A=L'D'R'\) jest innym
+takim rozkładem, to
+\(A=L'(D'R')\) jest rozkładem LU
+z tą samą normalizacją.
+Jednoznaczność LU daje
+\(L'=L\) oraz \(D'R'=U\).
+Porównanie przekątnych
+wyznacza \(D'=D\), a potem
+\(R'=D^{-1}U=R\).
+\end{proof}
+
+\begin{przyklad}[Eliminacja bez zamiany wierszy]
+\label{prz:lin15-lu}
+Pracujemy nad \(\mathbb R\). Macierze \(A,L,U\) mają rozmiar \(2\times2\).
+Dla macierzy
+\[
+ A=\begin{pmatrix}2&1\\4&3\end{pmatrix}
+\]
+wyznaczniki wiodących podmacierzy rozmiaru \(1\times1\) i \(2\times2\)
+wynoszą odpowiednio \(\Delta_1=2\), \(\Delta_2=2\); \(\Delta_0=1\).
+Wobec tego rozkład LU
+istnieje i jest jednoznaczny:
+\[
+ L=\begin{pmatrix}1&0\\2&1\end{pmatrix},
+ \qquad
+ U=\begin{pmatrix}2&1\\0&1\end{pmatrix}.
+\]
+Mnożenie daje
+\[
+ LU=\begin{pmatrix}2&1\\2\cdot2&2\cdot1+1\end{pmatrix}
+ =A.
+\]
+Elementy diagonalne \(U\)
+są dokładnie ilorazami
+\(\Delta_1/\Delta_0=2\)
+i \(\Delta_2/\Delta_1=1\).
+\end{przyklad}
+
+\begin{twierdzenie}[Istnienie rozkładu PLU]
+\label{thm:lin15-plu}
+Dla każdej macierzy kwadratowej \(A\in\operatorname{Mat}_{n\times n}(K)\),
+\(n\in\mathbb N_0\), nad dowolnym ciałem \(K\), również osobliwej,
+istnieją \(P,L,U\in\operatorname{Mat}_{n\times n}(K)\) spełniające
+warunki rozkładu PLU z Definicji~\ref{def:lin15-lu}, takie, że \(PA=LU\).
+Nie twierdzimy, że taki
+rozkład jest jednoznaczny.
+\end{twierdzenie}
+\begin{proof}
+Prowadzimy indukcję względem \(n\).
+Dla \(n=0\) stosujemy macierze puste.
+Niech \(n\ge1\).
+Jeżeli pierwsza kolumna \(A\)
+jest zerowa, zapiszmy
+\[
+ A=\begin{pmatrix}0&b\\0&C\end{pmatrix}.
+\]
+Tu \(b\in\operatorname{Mat}_{1\times(n-1)}(K)\),
+\(C\in\operatorname{Mat}_{(n-1)\times(n-1)}(K)\).
+Z indukcji istnieją \(P',L',U'\) rozmiaru \((n-1)\times(n-1)\)
+spełniające \(P'C=L'U'\). Przy \(n=1\) te bloki są puste.
+Połóżmy
+\[
+ P=\begin{pmatrix}1&0\\0&P'\end{pmatrix},
+ \quad
+ L=\begin{pmatrix}1&0\\0&L'\end{pmatrix},
+ \quad
+ U=\begin{pmatrix}0&b\\0&U'\end{pmatrix}.
+\]
+Mnożąc bloki, otrzymujemy
+\[
+ LU=\begin{pmatrix}0&b\\0&L'U'\end{pmatrix}
+ =\begin{pmatrix}0&b\\0&P'C\end{pmatrix}=PA.
+\]
+Macierz \(P\) jest macierzą permutacji,
+a \(L,U\) mają wymagane
+kształty.
+
+Jeśli pierwsza kolumna
+nie jest zerowa, wybierzmy
+macierz permutacji wierszy \(P_0\in\operatorname{Mat}_{n\times n}(K)\),
+która przenosi niezerowy
+element tej kolumny
+na pierwszą pozycję.
+Zapiszmy
+\[
+ P_0A=\begin{pmatrix}a&b\\c&C\end{pmatrix},
+ \qquad a\ne0.
+\]
+Tu \(b,C\) mają takie rozmiary jak w pierwszym przypadku,
+a \(c\in\operatorname{Mat}_{(n-1)\times1}(K)\).
+Niech \(S=C-ca^{-1}b\in\operatorname{Mat}_{(n-1)\times(n-1)}(K)\).
+Z założenia indukcyjnego istnieją \(P',L',U'\) rozmiaru
+\((n-1)\times(n-1)\) spełniające \(P'S=L'U'\).
+Definiujemy
+\[
+ \begin{split}
+ P&=\begin{pmatrix}1&0\\0&P'\end{pmatrix}P_0,\\
+ L&=\begin{pmatrix}1&0\\P'ca^{-1}&L'\end{pmatrix},
+ \qquad
+ U=\begin{pmatrix}a&b\\0&U'\end{pmatrix}.
+ \end{split}
+\]
+Macierz \(P\) jest permutacją,
+\(L\) jest dolnotrójkątna
+z jedynkami na przekątnej,
+a \(U\) jest górnotrójkątna.
+Bezpośrednie mnożenie daje
+\[
+ LU=
+ \begin{pmatrix}
+ a&b\\P'c&P'ca^{-1}b+L'U'
+ \end{pmatrix}
+ =
+ \begin{pmatrix}
+ a&b\\P'c&P'C
+ \end{pmatrix}
+ =PA,
+\]
+ponieważ
+\(L'U'=P'S=P'C-P'ca^{-1}b\).
+W obu przypadkach indukcja
+jest zamknięta.
+\end{proof}
+
+\begin{przyklad}[Konieczność zamiany wierszy]
+\label{prz:lin15-pivot}
+Nad dowolnym ciałem \(K\) rozważmy \(A\in\operatorname{Mat}_{2\times2}(K)\)
+(zapisane liczby całkowite oznaczają ich obrazy w \(K\)).
+Niech \(P,L,U\) oznaczają czynniki rozmiaru \(2\times2\).
+\[
+ A=\begin{pmatrix}0&2\\1&3\end{pmatrix}.
+\]
+Nie istnieje jej rozkład LU
+z jedynkami na przekątnej \(L\).
+Istotnie, z pierwszego wiersza
+otrzymalibyśmy
+\(U_{11}=0\), \(U_{12}=2\),
+a pierwszy element drugiego
+wiersza iloczynu \(LU\)
+wynosiłby \(L_{21}U_{11}=0\),
+chociaż \(A_{21}=1\).
+Po zamianie wierszy
+\[
+ P=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+ \qquad
+ PA=\begin{pmatrix}1&3\\0&2\end{pmatrix}
+ =I_2\begin{pmatrix}1&3\\0&2\end{pmatrix}.
+\]
+To poprawny rozkład PLU.
+\end{przyklad}
+
+\begin{uwaga}[Rozwiązywanie układów trójkątnych]
+\label{rem:lin15-triangular}
+Dla \(A\in\operatorname{GL}_n(K)\), \(n\in\mathbb N_0\), i \(b\in K^n\)
+ustalmy rozkład \(PA=LU\) z Twierdzenia~\ref{thm:lin15-plu}.
+Szukamy \(x\in K^n\).
+Układ \(Ax=b\) jest równoważny
+\(LUx=Pb\), gdyż \(P\) jest odwracalna.
+Wprowadzając \(y=Ux\in K^n\), otrzymujemy dwa układy
+\(Ly=Pb\) i \(Ux=y\).
+Oba mają jednoznaczne rozwiązania: \(L\) jest
+odwracalna, a \(U=L^{-1}PA\) również jest odwracalna.
+Pierwszy rozwiązujemy
+przez podstawianie w przód,
+drugi przez podstawianie wstecz.
+Nie jest do tego potrzebne
+obliczanie macierzy \(A^{-1}\).
+Dla \(K\in\{\mathbb R,\mathbb C\}\) w rachunku numerycznym o skończonej
+precyzji wybór elementu głównego
+ma dodatkowo znaczenie dla stabilności
+obliczeń; algebraiczne twierdzenie
+o istnieniu PLU samo nie daje
+oszacowania błędu zaokrągleń.
+\end{uwaga}
+
+\section{Rozkład Choleskiego}
+\label{sec:lin15-cholesky}
+
+\begin{twierdzenie}[Rozkład Choleskiego]
+\label{thm:lin15-cholesky}
+Niech \(K=\mathbb R\) lub \(\mathbb C\),
+\(n\in\mathbb N_0\), a \(H\in\operatorname{Mat}_{n\times n}(K)\)
+będzie macierzą hermitowską
+i dodatnio określoną:
+\(H^*=H\) oraz
+\(x^*Hx>0\) dla każdego \(x\in K^n\setminus\{0\}\).
+Istnieje dokładnie jedna
+macierz dolnotrójkątna
+\(L\in\operatorname{Mat}_{n\times n}(K)\)
+o dodatnich rzeczywistych
+elementach diagonalnych taka, że
+\[
+ H=LL^*.
+\]
+Dla \(n=0\) jest to równość
+macierzy pustych.
+\end{twierdzenie}
+\begin{proof}
+Stosujemy indukcję względem \(n\).
+Dla \(n=0\) jedynym możliwym czynnikiem
+jest macierz pusta, która spełnia \(H=LL^*\);
+warunek dodatniej przekątnej jest pusty.
+Dla \(n\ge1\) zapiszmy
+\[
+ H=\begin{pmatrix}a&b^*\\b&C\end{pmatrix},
+\]
+gdzie \(a\in\mathbb R\),
+\(b\in K^{n-1}\),
+a \(C=C^*\in\operatorname{Mat}_{(n-1)\times(n-1)}(K)\).
+Dodatnia określoność zastosowana
+do pierwszego wektora bazowego
+daje \(a>0\).
+Tworzymy dopełnienie Schura \(S\in\operatorname{Mat}_{(n-1)\times(n-1)}(K)\):
+\[
+ S=C-\frac1a bb^*.
+\]
+Pokażemy, że \(S\)
+jest hermitowska i dodatnio określona.
+Hermitowskość wynika z
+\(C^*=C\) i \((bb^*)^*=bb^*\).
+Dla \(z\in K^{n-1}\setminus\{0\}\)
+weźmy
+\(x=\binom{-a^{-1}b^*z}{z}\in K^n\).
+Wektor \(x\) jest niezerowy,
+a mnożenie blokowe daje
+\[
+ Hx=\begin{pmatrix}0\\(C-a^{-1}bb^*)z\end{pmatrix}
+ =\begin{pmatrix}0\\Sz\end{pmatrix},
+ \qquad x^*Hx=z^*Sz.
+\]
+Lewa strona jest dodatnia;
+zatem \(z^*Sz>0\).
+Na mocy założenia indukcyjnego
+istnieje jedyna dolnotrójkątna
+macierz \(L_S\in\operatorname{Mat}_{(n-1)\times(n-1)}(K)\) o dodatniej
+przekątnej taka, że
+\(S=L_SL_S^*\).
+Definiujemy
+\[
+ L=\begin{pmatrix}
+ \sqrt a&0\\
+ b/\sqrt a&L_S
+ \end{pmatrix}.
+\]
+Wtedy
+\[
+ LL^*=
+ \begin{pmatrix}
+ a&b^*\\b&bb^*/a+L_SL_S^*
+ \end{pmatrix}
+ =H,
+\]
+a elementy diagonalne \(L\)
+są dodatnie.
+
+Dla jednoznaczności rozważmy
+dowolną macierz dolnotrójkątną
+\(\widetilde L\in\operatorname{Mat}_{n\times n}(K)\) z dodatnią
+rzeczywistą przekątną
+spełniającą
+\(H=\widetilde L\widetilde L^*\).
+Jej pierwszy element diagonalny
+spełnia \(\widetilde L_{11}^2=a\),
+więc \(\widetilde L_{11}=\sqrt a\).
+Porównanie pierwszej kolumny
+poza przekątną daje dokładnie
+\(b/\sqrt a\). Pozostały dolny prawy blok
+\(\widetilde L_S\in\operatorname{Mat}_{(n-1)\times(n-1)}(K)\)
+musi zatem spełniać \(S=\widetilde L_S\widetilde L_S^*\).
+Jednoznaczność indukcyjna
+daje \(\widetilde L_S=L_S\).
+\end{proof}
+
+\begin{przyklad}[Rozkład Choleskiego nad \(\mathbb C\)]
+\label{prz:lin15-cholesky}
+Ustalmy \(K=\mathbb C\). Niech \(H,L\) będą macierzami
+rozmiaru \(2\times2\); rozważmy
+\[
+ H=\begin{pmatrix}4&2i\\-2i&5\end{pmatrix}.
+\]
+Wtedy \(H^*=H\), a
+\[
+ z^*Hz=
+ 4\left|z_1+\frac i2z_2\right|^2
+ +4|z_2|^2>0
+ \qquad(z=(z_1,z_2)^{\mathsf T}\in\mathbb C^2\setminus\{0\}).
+\]
+Macierz
+\[
+ L=\begin{pmatrix}2&0\\-i&2\end{pmatrix}
+\]
+ma dodatnią przekątną i
+\[
+ LL^*=
+ \begin{pmatrix}2&0\\-i&2\end{pmatrix}
+ \begin{pmatrix}2&i\\0&2\end{pmatrix}
+ =\begin{pmatrix}4&2i\\-2i&5\end{pmatrix}=H.
+\]
+Zastosowanie zwykłej transpozycji
+zamiast sprzężonej dałoby
+w przypadku zespolonym
+niepoprawny rozkład.
+\end{przyklad}
+
+\begin{uwaga}[Znaczenie dodatniej określoności]
+\label{rem:lin15-cholesky-psd}
+Dodatnia półokreśloność nie wystarcza
+do twierdzenia o jedynym czynniku
+trójkątnym z \emph{dodatnią}
+przekątną. Na przykład
+macierz \(H=\operatorname{diag}(1,0)\in\operatorname{Mat}_{2\times2}(K)\),
+\(K\in\{\mathbb R,\mathbb C\}\),
+jest dodatnio półokreślona,
+ale w każdym takim rozkładzie z dolnotrójkątną
+macierzą \(L\in\operatorname{Mat}_{2\times2}(K)\) drugi wiersz \(L\)
+musi być zerowy, gdyż \((LL^*)_{22}=\sum_{j=1}^2|L_{2j}|^2=0\).
+W szczególności \(L_{22}=0\), a nie \(L_{22}>0\).
+Ogólne rozkłady dla macierzy
+półokreślonych wymagają odrębnego
+sformułowania i nie są
+używane bez założeń.
+\end{uwaga}
+
+
+\section{Rozkład QR i ortogonalizacja}
+\label{sec:lin15-qr}
+
+\begin{definicja}[Rozkład QR]
+\label{def:lin15-qr}
+Niech \(K=\mathbb R\) lub \(\mathbb C\),
+\(m,n\in\mathbb N_0\), \(m\ge n\),
+a \(A\in\operatorname{Mat}_{m\times n}(K)\).
+\emph{Zredukowanym rozkładem QR}
+nazywamy równość
+\[
+ A=QR,
+\]
+gdzie
+\(Q\in\operatorname{Mat}_{m\times n}(K)\)
+spełnia \(Q^*Q=I_n\), gdzie \(I_n\) jest macierzą jednostkową,
+a \(R\in\operatorname{Mat}_{n\times n}(K)\)
+jest górnotrójkątna.
+\emph{Pełnym rozkładem QR}
+nazywamy równość \(A=\widehat Q\widehat R\),
+gdzie \(\widehat Q\in\operatorname{Mat}_{m\times m}(K)\) jest
+unitarna nad \(\mathbb C\) (ortogonalna nad \(\mathbb R\)),
+a \(\widehat R\in\operatorname{Mat}_{m\times n}(K)\) spełnia
+\(\widehat R_{ij}=0_K\) dla \(1\leq i\leq m,\ 1\leq j\leq n,\ i>j\).
+W pierwszym przypadku
+kolumny \(Q\) są ortonormalne w standardowym iloczynie skalarnym \(K^m\);
+nie zakładamy, że \(Q\)
+jest macierzą kwadratową.
+\end{definicja}
+
+\begin{twierdzenie}[Rozkład QR i jego jednoznaczność]
+\label{thm:lin15-qr}
+Niech \(K=\mathbb R\) lub \(\mathbb C\),
+\(m,n\in\mathbb N_0\), \(m\ge n\), a
+\(A\in\operatorname{Mat}_{m\times n}(K)\).
+Istnieje zredukowany rozkład
+\(A=QR\), w którym wszystkie
+elementy diagonalne \(R\)
+są rzeczywiste i nieujemne.
+Można go uzupełnić do pełnego
+rozkładu QR.
+
+Jeśli kolumny \(A\) są liniowo
+niezależne, to elementy
+diagonalne \(R\) są dodatnie
+i tak znormalizowany
+\emph{zredukowany} rozkład
+jest jednoznaczny.
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy kolumny \(A\) przez \(a_1,\ldots,a_n\in K^m\).
+Niech \(h\) będzie standardowym iloczynem skalarnym na \(K^m\).
+Skonstruujemy indukcyjnie
+ortonormalne wektory
+\(q_1,\ldots,q_n\in K^m\)
+takie, że
+\[
+ a_j\in\operatorname{span}
+       \{q_1,\ldots,q_j\}
+ \qquad(1\le j\le n).
+\]
+Przy kroku \(j\in\{1,\ldots,n\}\) załóżmy,
+że wektory \(q_1,\ldots,q_{j-1}\)
+już skonstruowano.
+Tworzymy \(w_j\in K^m\):
+\[
+ w_j=a_j-\sum_{i=1}^{j-1}h(q_i,a_j)q_i.
+\]
+Dla \(1\leq i<j\leq n\) z ortonormalności otrzymujemy
+\[
+ h(q_i,w_j)=h(q_i,a_j)-
+ \sum_{\ell=1}^{j-1}h(q_\ell,a_j)h(q_i,q_\ell)=0.
+\]
+Zatem \(w_j\perp q_i\) dla \(1\leq i<j\).
+Jeśli \(w_j\ne0\), kładziemy
+\(q_j=w_j/\|w_j\|\).
+Jeśli \(w_j=0\), wybieramy
+\emph{dowolny} wektor jednostkowy
+prostopadły do poprzednich \(q_i\).
+Taki wybór jest możliwy,
+ponieważ \(j\le n\le m\),
+więc dopełnienie ortogonalne
+rozpiętości \(j-1\) wektorów
+ma dodatni wymiar.
+W obu przypadkach
+rodzina pozostaje ortonormalna
+i zachowuje wskazaną własność
+rozpiętości.
+
+Niech \(Q=(q_1\ \cdots\ q_n)\in\operatorname{Mat}_{m\times n}(K)\)
+i \(R=Q^*A\in\operatorname{Mat}_{n\times n}(K)\).
+Macierz \(R\) jest górnotrójkątna,
+gdyż dla \(1\leq j<i\leq n\)
+wektor \(a_j\) należy do
+rozpiętości \(q_1,\ldots,q_j\),
+więc \(h(q_i,a_j)=0\).
+Ponadto dla \(1\leq j\leq n\) mamy \(R_{jj}=\|w_j\|>0\),
+gdy \(w_j\ne0\), i \(R_{jj}=0\)
+w przeciwnym razie:
+wtedy \(a_j\) należy
+do rozpiętości poprzednich \(q_i\),
+a \(h(q_j,a_j)=0\).
+Ponieważ \(Q^*Q=I_n\), macierz \(QQ^*\) reprezentuje rzut
+ortogonalny na \(\operatorname{im}Q\): jest samosprzężona i idempotentna,
+o obrazie \(\operatorname{im}Q\).
+Wszystkie kolumny \(A\) należą do tego obrazu, więc
+\(QQ^*a_j=a_j\) dla \(1\leq j\leq n\).
+Stąd
+\(QR=QQ^*A=A\).
+Uzupełniamy ortonormalną rodzinę \(q_1,\ldots,q_n\) do bazy
+ortonormalnej \(K^m\) przez wybranie bazy dopełnienia ortogonalnego
+i zastosowanie procesu Grama--Schmidta w tym dopełnieniu.
+Odpowiadająca jej macierz \(\widehat Q\) jest unitarna nad \(\mathbb C\)
+(ortogonalna nad \(\mathbb R\)); dopełniając \(R\) od dołu
+\(m-n\) zerowymi wierszami, otrzymujemy \(\widehat R\)
+spełniającą \(A=\widehat Q\widehat R\).
+Przy \(n=0\) wybieramy
+dowolną bazę ortonormalną
+\(K^m\), a zredukowany
+rozkład jest pusty.
+
+Załóżmy teraz niezależność
+kolumn \(A\). W procesie
+każdy \(w_j\) jest niezerowy:
+gdyby \(w_j=0\), to \(a_j\)
+należałby do rozpiętości
+wcześniejszych kolumn, ponieważ
+te rozpiętości są takie same
+jak dla wcześniejszych \(q_i\): przy każdym niezerowym
+kroku \(q_i=w_i/\|w_i\|\) należy do rozpiętości
+pierwszych \(i\) kolumn, a każda z tych kolumn
+należy do rozpiętości \(q_1,\ldots,q_i\).
+Indukcja rozpoczyna się od pustych rodzin.
+Zatem przekątna \(R\)
+jest dodatnia i \(R\)
+jest odwracalna.
+
+Rozważmy dwa takie rozkłady
+\(A=Q_1R_1=Q_2R_2\),
+z dodatnią przekątną obu \(R_i\).
+Ponieważ \(R_i\) są odwracalne,
+\(\operatorname{im}Q_1=
+\operatorname{im}A=\operatorname{im}Q_2\).
+Stąd \(W=Q_2^*Q_1\in\operatorname{Mat}_{n\times n}(K)\)
+jest macierzą unitarną nad \(\mathbb C\) (ortogonalną nad \(\mathbb R\)):
+\[
+ W^*W=Q_1^*Q_2Q_2^*Q_1
+     =Q_1^*Q_1=I_n,
+\]
+gdyż \(Q_2Q_2^*\)
+jest rzutem na wspólny obraz.
+Jednocześnie
+\(W=R_2R_1^{-1}\)
+jest górnotrójkątna,
+a jej przekątna jest dodatnia.
+Górnotrójkątna macierz unitarna (ortogonalna w przypadku rzeczywistym)
+jest diagonalna:
+z ortogonalności pierwszej kolumny
+do pozostałych wynika zerowość
+pierwszego wiersza poza przekątną,
+a następnie indukujemy na
+dolnym bloku. Wszystkie jej
+elementy diagonalne mają moduł \(1\),
+więc przy dodatniej rzeczywistej
+przekątnej \(W=I_n\).
+Z \(W=R_2R_1^{-1}=I_n\) wynika \(R_1=R_2\).
+Ponieważ \(Q_i=AR_i^{-1}\), dostajemy również
+\(Q_1=Q_2\).
+\end{proof}
+
+\begin{przyklad}[Rzeczywisty rozkład QR]
+\label{prz:lin15-qr}
+Ustalmy \(K=\mathbb R\) i standardowy iloczyn skalarny \(h\) na \(\mathbb R^3\).
+Niech \(A\in\operatorname{Mat}_{3\times2}(\mathbb R)\) będzie dana przez
+\[
+ A=\begin{pmatrix}
+ 1&1\\1&0\\0&1
+ \end{pmatrix}.
+\]
+Oznaczmy jej kolumny przez \(a_1,a_2\in\mathbb R^3\).
+Pierwszy wektor z procesu Grama--Schmidta to
+\(q_1=(1,1,0)^{\mathsf T}/\sqrt2\).
+Dla drugiej kolumny obliczamy \(r_{12}\in\mathbb R\)
+i \(w_2\in\mathbb R^3\):
+\[
+ r_{12}=h(q_1,a_2)=\frac1{\sqrt2},
+ \qquad
+ w_2=a_2-r_{12}q_1
+   =\begin{pmatrix}1/2\\-1/2\\1\end{pmatrix}.
+\]
+Ponieważ \(\|w_2\|=\sqrt{3/2}\),
+mamy \(Q\in\operatorname{Mat}_{3\times2}(\mathbb R)\) i
+\(R\in\operatorname{Mat}_{2\times2}(\mathbb R)\) dane przez
+\[
+ Q=\begin{pmatrix}
+  1/\sqrt2&1/\sqrt6\\
+  1/\sqrt2&-1/\sqrt6\\
+  0&2/\sqrt6
+ \end{pmatrix},
+ \qquad
+ R=\begin{pmatrix}
+ \sqrt2&1/\sqrt2\\
+ 0&\sqrt{3/2}
+ \end{pmatrix}.
+\]
+Sprawdzamy
+\[
+ Q^*Q=\begin{pmatrix}
+ (1+1)/2&(1-1)/\sqrt{12}\\
+ (1-1)/\sqrt{12}&(1+1+4)/6
+ \end{pmatrix}=I_2.
+\]
+Ponieważ \(\sqrt{3/2}/\sqrt6=1/2\), otrzymujemy
+\[
+ QR=\begin{pmatrix}
+ 1&1/2+1/2\\1&1/2-1/2\\0&2\cdot1/2
+ \end{pmatrix}=A.
+\]
+Macierz \(R\) jest górnotrójkątna z dodatnią przekątną, zatem
+odwracalna. Ponieważ \(Q^*Q=I_2\), kolumny \(A=QR\) są liniowo
+niezależne. Z Twierdzenia~\ref{thm:lin15-qr} ten zredukowany
+rozkład jest jednoznaczny.
+\end{przyklad}
+
+\paragraph{Geometria rozkładu QR.}
+Niech \(Q\) będzie macierzą obrotu w \(\mathbb R^2\)
+o kącie \(\alpha\in\mathbb R\) w radianach, tj. macierzą o kolumnach
+\((\cos\alpha,\sin\alpha)^{\mathsf T}\), \((-\sin\alpha,\cos\alpha)^{\mathsf T}\).
+Macierze \(Q,R,A\) mają rozmiar \(2\times2\) nad \(\mathbb R\);
+\(b,c\in\mathbb R\), \(c\geq0\). Niech
+\[
+ R=\begin{pmatrix}3/2&b\\0&c\end{pmatrix},\qquad c\ge0.
+\]
+Kolumny macierzy $A=QR$ spełniają
+$a_1=(3/2)q_1$ oraz $a_2=bq_1+cq_2$,
+gdzie \(q_1,q_2\in\mathbb R^2\) są ortonormalnymi kolumnami \(Q\),
+a \(a_1,a_2\in\mathbb R^2\) kolumnami \(A\).
+Ponieważ $Q$ jest odwracalna, rząd $A$ jest równy
+rzędowi $R$. Dla $c>0$ mamy $\det R=3c/2>0$,
+natomiast przy $c=0$ druga kolumna jest wielokrotnością
+pierwszej, która jest niezerowa. Wówczas rząd wynosi
+jeden, a wśród macierzy ortogonalnych można zastąpić
+$q_2$ przez $-q_2$ bez zmiany $A$.
+W wizualizacji ustalono $\alpha=30^\circ$,
+$b\in[-2,2]$ oraz $c\in[0,2]$. Kod przyjmuje kąt w stopniach
+i przelicza go na radiany.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+def geometry(angle,b,c):
+    a = np.deg2rad(angle)
+    q = np.array([np.cos(a),np.sin(a)])
+    w = np.array([-q[1],q[0]])
+    o = np.zeros(2)
+    return [(o,1.5*q),(o,b*q+c*w),(o,q),(o,w),
+            (o,b*q),(b*q,b*q+c*w)]
+
+fig = go.Figure()
+for (p,q),name in zip(geometry(30,1,1),
+        ["a1","a2","q1","q2","r12 q1","r22 q2"]):
+    fig.add_scatter(x=[p[0],q[0]],y=[p[1],q[1]],
+        mode="lines+markers",name=name)
+steps = []
+for b in np.linspace(-2,2,41):
+    for c in np.linspace(0,2,21):
+        P = geometry(30,b,c)
+        steps.append(dict(label=f"{b:.1f}, {c:.1f}",
+            method="restyle",args=[dict(
+                x=[[p[0],q[0]] for p,q in P],
+                y=[[p[1],q[1]] for p,q in P])]))
+fig.update_layout(xaxis=dict(range=[-3,3]),
+    yaxis=dict(range=[-3,3],scaleanchor="x"),
+    sliders=[dict(active=30*21+10,steps=steps)])
+fig.write_html("alg_15_qr.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
+\begin{stwierdzenie}[Odbicie Householdera]
+\label{prop:lin15-householder}
+Niech \(K\in\{\mathbb R,\mathbb C\}\), \(m\) będzie dodatnią liczbą
+całkowitą, a \(v\in K^m\setminus\{0\}\).
+Niech \(I=I_m\), a \(e_1\) będzie pierwszym standardowym wektorem \(K^m\).
+Macierz \(H_v\in\operatorname{Mat}_{m\times m}(K)\)
+\[
+ H_v=I_m-2\,\frac{vv^*}{v^*v}
+\]
+jest hermitowska i unitarna
+(ortogonalna przy \(K=\mathbb R\));
+ponadto \(H_v^2=I_m\).
+Dla każdego \(x\in K^m\setminus\{0\}\)
+istnieją \(w\in K^m\setminus\{0\}\) oraz \(\alpha\in K\)
+z \(|\alpha|=\|x\|\) takie, że \(H_wx=\alpha e_1\).
+\end{stwierdzenie}
+\begin{proof}
+Niech \(P=vv^*/(v^*v)\in\operatorname{Mat}_{m\times m}(K)\).
+Jest to rzut ortogonalny
+na prostą rozpiętą przez \(v\)
+na mocy
+Twierdzenia~\ref{thm:lin13-projection-gram}.
+Stąd \(P=P^*\), \(P^2=P\).
+Zatem
+\[
+ H_v^*=I-2P=H_v,\qquad
+ H_v^2=I-4P+4P^2=I.
+\]
+W konsekwencji
+\(H_v^*H_v=I\), co dowodzi
+unitarności.
+
+Dla niezerowej kolumny \(x=(x_1,\ldots,x_m)^{\mathsf T}\in K^m\)
+skonstruujemy wektor \(w\) z drugiej tezy. Wybierzmy
+\[
+ \alpha=
+ \begin{cases}
+ -\|x\|\,x_1/|x_1|,&x_1\ne0,\\
+ -\|x\|,&x_1=0.
+ \end{cases}
+ \qquad w=x-\alpha e_1.
+\]
+Mamy \(|\alpha|=\|x\|\),
+a \(\overline\alpha x_1\)
+jest rzeczywiste i niedodatnie
+(równe \(0\) przy \(x_1=0\)).
+Ponieważ \(\overline\alpha x_1\le0\), równość
+\(x=\alpha e_1\) prowadziłaby do
+\(\overline\alpha x_1=|\alpha|^2=\|x\|^2>0\).
+Zatem \(w\ne0\).
+Gdy \(x\) jest wielokrotnością \(e_1\), wybrany znak
+\(\alpha\) daje \(w=2x\).
+Ponieważ \(\overline\alpha x_1\) jest rzeczywiste,
+mamy \(\alpha\overline{x_1}=\overline\alpha x_1\).
+Stąd
+\[
+ w^*w
+ =\|x\|^2-\alpha\overline{x_1}-\overline\alpha x_1
+   +|\alpha|^2
+ =2(\|x\|^2-\overline\alpha x_1),
+ \qquad
+ w^*x=\|x\|^2-\overline\alpha x_1,
+\]
+więc \(2w^*x/(w^*w)=1\).
+Wobec tego \(H_wx=x-w=\alpha e_1\).
+\end{proof}
+
+\begin{uwaga}[Dwie realizacje QR]
+\label{rem:lin15-qr-algorithms}
+Dla \(K\in\{\mathbb R,\mathbb C\}\), \(A\in\operatorname{Mat}_{m\times n}(K)\),
+\(m,n\in\mathbb N_0\), \(m\geq n\), rozkład QR można konstruować
+procesem Grama--Schmidta lub przez kolejne odbicia Householdera,
+które zerują składowe kolumn poniżej przekątnej.
+W dokładnej arytmetyce otrzymujemy rozkład QR; aby uzyskać
+nieujemną rzeczywistą przekątną \(R\), można dodatkowo skorygować
+znaki lub fazy odpowiednich kolumn \(Q\) i wierszy \(R\).
+W obliczeniach zmiennoprzecinkowych
+istotny jest jednak sposób
+realizacji algorytmu: klasyczna
+ortogonalizacja może tracić
+ortogonalność przy kolumnach
+prawie liniowo zależnych,
+podczas gdy odbicia Householdera
+zwykle lepiej ją zachowują.
+To porównanie nie zastępuje
+ilościowej analizy błędu.
+\end{uwaga}
+
+\section{Wartości osobliwe i rozkład SVD}
+\label{sec:lin15-svd}
+
+\begin{definicja}[Wartości osobliwe]
+\label{def:lin15-singular-values}
+Niech \(K\in\{\mathbb R,\mathbb C\}\), \(m,n\in\mathbb N_0\).
+Macierz \(A\in\operatorname{Mat}_{m\times n}(K)\)
+traktujemy jako odwzorowanie \(K^n\to K^m\) ze standardowymi
+iloczynami skalarnymi i normami; \(p=\min(m,n)\).
+Macierz \(A^*A\) jest hermitowska
+i dodatnio półokreślona, ponieważ
+\(x^*A^*Ax=\|Ax\|^2\ge0\) dla każdego \(x\in K^n\).
+Z rzeczywistego lub zespolonego twierdzenia
+spektralnego oraz Wniosku~\ref{cor:lin14-definiteness}
+wynika, że wszystkie jej wartości własne
+są rzeczywiste i nieujemne.
+\emph{Wartościami osobliwymi}
+\(A\) nazywamy liczby
+\[
+ \sigma_1(A)\ge\cdots\ge\sigma_p(A)\ge0,
+\]
+będące pierwiastkami
+nieujemnymi z największych \(p\)
+wartości własnych \(A^*A\),
+z uwzględnieniem krotności algebraicznych; indeksy spełniają \(1\leq i\leq p\).
+Jeśli \(p=0\), lista jest pusta.
+\end{definicja}
+
+\begin{twierdzenie}[Rozkład według wartości osobliwych]
+\label{thm:lin15-svd}
+Niech \(K=\mathbb R\) lub \(\mathbb C\),
+\(A\in\operatorname{Mat}_{m\times n}(K)\),
+\(m,n\in\mathbb N_0\) i \(p=\min(m,n)\).
+Istnieją macierze
+\(U\in\operatorname{Mat}_{m\times m}(K)\)
+oraz
+\(V\in\operatorname{Mat}_{n\times n}(K)\),
+unitarne nad \(\mathbb C\)
+(ortogonalne nad \(\mathbb R\)),
+i macierz
+\(\Sigma\in\operatorname{Mat}_{m\times n}(K)\)
+takie, że
+\[
+ A=U\Sigma V^*,\qquad
+ \Sigma_{ij}=
+ \begin{cases}
+ \sigma_i(A),&i=j\le p,\\
+ 0,&\text{w pozostałych przypadkach}.
+ \end{cases}\qquad(1\leq i\leq m,\ 1\leq j\leq n).
+\]
+Wartości \(\sigma_i(A)\) są
+jednoznacznie wyznaczone przez \(A\);
+same macierze \(U,V\)
+nie muszą być jednoznaczne.
+Jeśli \(r=\operatorname{rk}A\leq p\), to \(\sigma_i(A)>0\)
+dla \(1\leq i\leq r\) oraz \(\sigma_i(A)=0\) dla \(r<i\leq p\).
+Dla \(1\leq i\leq r\) kolumny \(v_i\in K^n\) macierzy \(V\)
+i \(u_i\in K^m\) macierzy \(U\) spełniają
+\(Av_i=\sigma_i u_i\) i \(A^*u_i=\sigma_i v_i\), gdzie
+\(\sigma_i=\sigma_i(A)\).
+\end{twierdzenie}
+\begin{proof}
+Niech \(h_n,h_m\) będą standardowymi iloczynami skalarnymi
+odpowiednio w \(K^n,K^m\).
+Macierz \(B=A^*A\in\operatorname{Mat}_{n\times n}(K)\)
+jest hermitowska i dodatnio półokreślona.
+Na mocy zespolonego
+Wniosku~\ref{cor:lin14-hermitian-unitary}
+lub rzeczywistego
+Twierdzenia~\ref{thm:lin14-real-spectral}
+istnieje ortonormalna baza
+\(v_1,\ldots,v_n\) przestrzeni \(K^n\),
+złożona z wektorów własnych \(B\).
+Uporządkujmy ją tak, że
+\[
+ Bv_i=\lambda_i v_i\quad(1\leq i\leq n),\qquad
+ \lambda_1\ge\cdots\ge\lambda_n\ge0.
+\]
+Równość \(Bv_i=\lambda_i v_i\)
+daje
+\[
+ \|Av_i\|^2=v_i^*Bv_i=\lambda_i.
+\]
+Zatem \(\lambda_i=0\)
+dokładnie wtedy, gdy \(Av_i=0\).
+Liczba niezerowych \(\lambda_i\)
+wynosi więc
+\(r=\operatorname{rk}A\)
+na mocy równości jąder
+z
+Twierdzenia~\ref{thm:lin13-kernel-image}.
+Ponadto \(r\le p\).
+Dla \(1\leq i\leq r\) połóżmy
+\(\sigma_i=\sqrt{\lambda_i}>0\)
+oraz \(u_i=Av_i/\sigma_i\).
+Wtedy dla \(1\leq i,j\leq r\)
+\[
+ h_m(u_i,u_j)
+ =\frac{h_m(Av_i,Av_j)}{\sigma_i\sigma_j}
+ =\frac{h_n(v_i,Bv_j)}{\sigma_i\sigma_j}
+ =\frac{\lambda_j\delta_{ij}}
+        {\sigma_i\sigma_j}
+ =\delta_{ij}.
+\]
+Wektory \(u_1,\ldots,u_r\)
+tworzą więc rodzinę ortonormalną
+w \(K^m\). Uzupełniamy ją
+do ortonormalnej bazy
+\(u_1,\ldots,u_m\) przestrzeni \(K^m\).
+Niech \(U\) i \(V\)
+mają odpowiednio kolumny
+\(u_i\) i \(v_j\).
+Są unitarne lub ortogonalne.
+Z konstrukcji
+\(Av_i=\sigma_i u_i\) dla \(1\leq i\leq r\),
+a \(Av_i=0\) dla \(r<i\leq n\).
+Zapisując te równości
+jednocześnie, otrzymujemy
+\(AV=U\Sigma\), stąd
+\(A=U\Sigma V^*\).
+
+Dla \(1\leq i\leq r\) mamy ponadto
+\[
+ A^*u_i
+ =\frac{A^*Av_i}{\sigma_i}
+ =\frac{\sigma_i^2 v_i}{\sigma_i}
+ =\sigma_i v_i.
+\]
+Macierz \(A^*A\) zależy
+tylko od \(A\).
+Jej wartości własne wraz
+z krotnościami są wyznaczone
+przez wielomian charakterystyczny,
+a więc ich nieujemne pierwiastki,
+czyli wartości osobliwe,
+są jednoznaczne.
+Ortonormalne bazy wewnątrz
+wielowymiarowych przestrzeni
+własnych można natomiast zmieniać,
+dlatego \(U,V\) nie są
+na ogół jednoznaczne.
+Przy \(m=0\) lub \(n=0\)
+wszystkie równości dotyczą
+macierzy o pustych wymiarach,
+a \(r=0\); konstrukcja
+nadal ma sens.
+\end{proof}
+
+\paragraph{Geometria rozkładu SVD.}
+Niech \(K=\mathbb R\), a \(U,V\in\operatorname{Mat}_{2\times2}(\mathbb R)\)
+będą macierzami obrotów płaszczyzny.
+Niech \(\Sigma=\operatorname{diag}(2,s)\), \(s\in[0,2]\).
+Przekształcenie $A=U\Sigma V^T$ działa kolejno przez
+obrót $V^T$, skalowanie $\Sigma$ i obrót $U$.
+Obrót $V^{\mathsf T}$ zachowuje okrąg jednostkowy,
+więc dla $s>0$ po skalowaniu otrzymujemy punkty
+\((2\cos t,s\sin t)\) dla \(t\in[0,2\pi]\), spełniające równanie
+\(x^2/4+y^2/s^2=1\) w standardowych współrzędnych \(x,y\)
+przed końcowym obrotem. Obrót \(U\) zachowuje długości półosi.
+Dla \(s=0\) otrzymujemy odcinek \(\{2aUe_1:a\in[-1,1]\}\),
+gdzie \(e_1=(1,0)^{\mathsf T}\).
+W czterech etapach wizualizacji (indeksy \(0,1,2,3\))
+kolorowe wektory przedstawiają obrazy kolumn \(V\) przez
+\(I_2\), \(V^{\mathsf T}\), \(\Sigma V^{\mathsf T}\)
+oraz \(U\Sigma V^{\mathsf T}\). Ustalono kąty obrotów \(U,V\)
+odpowiednio na \(35^\circ\) i \(25^\circ\); kod przelicza stopnie na radiany.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+def rot(a):
+    a = np.deg2rad(a)
+    c,s = np.cos(a),np.sin(a)
+    return np.array([[c,-s],[s,c]])
+
+U,V = rot(35),rot(25)
+t = np.linspace(0,2*np.pi,121)
+C = np.array([np.cos(t),np.sin(t)])
+def geometry(s,k):
+    S = np.diag([2,s])
+    M = [np.eye(2),V.T,S@V.T,U@S@V.T][k]
+    E = M@V
+    return [M@C,np.column_stack([np.zeros(2),E[:,0]]),
+            np.column_stack([np.zeros(2),E[:,1]])]
+
+fig = go.Figure(go.Scatter(x=C[0],y=C[1],
+    mode="lines",name="Unit circle"))
+for P,name in zip(geometry(1,3),["Image","v1","v2"]):
+    fig.add_scatter(x=P[0],y=P[1],mode="lines",name=name)
+steps = []
+for s in np.linspace(0,2,21):
+    for k in range(4):
+        P = geometry(s,k)
+        steps.append(dict(label=f"{s:.1f}, {k}",
+            method="restyle",args=[dict(
+                x=[p[0] for p in P],
+                y=[p[1] for p in P]),[1,2,3]]))
+fig.update_layout(xaxis=dict(range=[-2.5,2.5]),
+    yaxis=dict(range=[-2.5,2.5],scaleanchor="x"),
+    sliders=[dict(active=43,steps=steps)])
+fig.write_html("alg_15_svd.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
+\begin{stwierdzenie}[Obraz, jądro i normy w rozkładzie SVD]
+\label{prop:lin15-svd-rank}
+Niech \(A=U\Sigma V^*\)
+będzie rozkładem SVD
+z
+Twierdzenia~\ref{thm:lin15-svd}
+i \(r=\operatorname{rk}A\), gdzie \(m,n,p\) są jak w tym twierdzeniu.
+Kolumny \(U\) oznaczamy \(u_i\in K^m\), \(1\leq i\leq m\),
+a kolumny \(V\) przez \(v_j\in K^n\), \(1\leq j\leq n\).
+Dopełnienie jądra bierzemy w \(K^n\); normy wektorów w \(K^m,K^n\)
+są standardowe.
+Wówczas
+\[
+ \begin{aligned}
+ \operatorname{im}A
+   &=\operatorname{span}\{u_1,\ldots,u_r\},\\
+ \ker A
+   &=\operatorname{span}\{v_{r+1},\ldots,v_n\},\\
+ (\ker A)^\perp
+   &=\operatorname{span}\{v_1,\ldots,v_r\}.
+ \end{aligned}
+\]
+Ponadto dla niezerowego
+przekształcenia \(A\) norma
+operatorowa wynosi
+\[
+ \|A\|_{\mathrm{op}}
+ :=\sup_{x\in K^n\setminus\{0\}}\frac{\|Ax\|}{\|x\|}
+ =\sigma_1(A).
+\]
+Jeżeli \(A=0\) i \(n>0\), ta sama definicja przez supremum
+daje \(\|A\|_{\mathrm{op}}=0\).
+Przy \(n=0\) przyjmujemy \(\|A\|_{\mathrm{op}}=0\).
+Dla normy Frobeniusa na \(\operatorname{Mat}_{m\times n}(K)\)
+\(\|A\|_F^2:=\sum_{i=1}^m\sum_{j=1}^n|A_{ij}|^2\)
+zachodzi
+\[
+ \|A\|_F^2
+ =\sum_{i=1}^p\sigma_i(A)^2.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla \(x=\sum_{i=1}^n c_iv_i\in K^n\), \(c_i\in K\), mamy
+\(Ax=\sum_{i=1}^r c_i\sigma_i u_i\).
+Zatem obraz zawiera się w rozpiętości pierwszych
+\(r\) wektorów \(u_i\), a każdy taki \(u_i\) należy
+do obrazu, gdyż \(A(v_i/\sigma_i)=u_i\).
+Niezależność wektorów \(u_i\) i dodatniość \(\sigma_i\)
+pokazują, że \(Ax=0\) dokładnie wtedy,
+gdy \(c_1=\cdots=c_r=0\).
+Ostatni wzór wynika z ortonormalności bazy \((v_i)\).
+Dla \(r=0\) pierwsza rozpiętość jest zerowa,
+a jądrem jest całe \(K^n\).
+Jeśli \(x=\sum_{j=1}^n c_jv_j\in K^n\), \(c_j\in K\),
+to
+\[
+ \|Ax\|^2
+ =\sum_{j=1}^{r}\sigma_j^2|c_j|^2
+ \le\sigma_1^2\sum_{j=1}^{n}|c_j|^2
+ =\sigma_1^2\|x\|^2
+\]
+przy \(r\ge1\).
+Dla \(x=v_1\) mamy równość,
+więc \(\|A\|_{\mathrm{op}}=\sigma_1\).
+Jeżeli \(A=0\), wynik
+jest natychmiastowy.
+
+Norma Frobeniusa spełnia
+\[
+ \|A\|_F^2
+ =\operatorname{tr}(A^*A),
+\]
+ponieważ dla \(1\leq j\leq n\) element \(j\)-ty przekątnej \(A^*A\)
+jest równy \(\sum_{i=1}^m|A_{ij}|^2\).
+Z diagonalizacji \(A^*A=V(\Sigma^*\Sigma)V^*\)
+i niezmienniczości śladu przy podobieństwie
+otrzymujemy
+\[
+ \operatorname{tr}(A^*A)
+ =\operatorname{tr}(\Sigma^*\Sigma)
+ =\sum_{j=1}^{p}\sigma_j^2.
+\]
+Ostatnie równości zachodzą
+także dla macierzy pustych.
+\end{proof}
+
+\begin{przyklad}[SVD macierzy prostokątnej]
+\label{prz:lin15-svd}
+Niech
+\[
+ A=\begin{pmatrix}3&0&0\\0&2&0\end{pmatrix}
+ \in\operatorname{Mat}_{2\times3}(\mathbb R).
+\]
+Traktujemy \(A\) jako odwzorowanie \(\mathbb R^3\to\mathbb R^2\)
+ze standardowymi iloczynami skalarnymi i normami.
+Macierz \(A^*A\) jest równa
+\(\operatorname{diag}(9,4,0)\).
+Jej wartości własne to \(9,4,0\),
+więc \(p=\min(2,3)=2\),
+\(\sigma_1=3\), \(\sigma_2=2\)
+i \(\operatorname{rk}A=2\).
+Wystarczy wybrać
+\(U=I_2\), \(V=I_3\)
+oraz \(\Sigma=A\in\operatorname{Mat}_{2\times3}(\mathbb R)\).
+Niech \(e_3\) będzie trzecim standardowym wektorem \(\mathbb R^3\).
+Dostajemy
+\[
+ \|A\|_{\mathrm{op}}=3,\qquad
+ \|A\|_F=\sqrt{3^2+2^2}=\sqrt{13},
+ \qquad
+ \ker A=\operatorname{span}\{e_3\}.
+\]
+Wartości osobliwe nie są
+wartościami własnymi samej \(A\),
+ponieważ \(A\) nie jest
+nawet macierzą kwadratową.
+\end{przyklad}
+
+
+\section{Iloczyn skalarny tensorów i rozkład Schmidta}
+\label{sec:lin15-schmidt}
+
+\begin{stwierdzenie}[Iloczyn skalarny na iloczynie tensorowym]
+\label{prop:lin15-tensor-iloczyn-skalarny}
+Niech \(E,F\) będą skończenie wymiarowymi przestrzeniami
+euklidesowymi lub unitarnymi nad tym samym ciałem
+\(K=\mathbb R\) albo \(K=\mathbb C\).
+Oznaczmy ich iloczyny skalarne przez \(h_E,h_F\).
+Na \(G=E\otimes_K F\) istnieje dokładnie jeden
+iloczyn skalarny \(h\colon G\times G\to K\) spełniający
+\[
+ h(x\otimes y,x'\otimes y')
+ =h_E(x,x')h_F(y,y')\qquad(x,x'\in E,\ y,y'\in F).
+\]
+Iloczyn tensorowy dwóch baz ortonormalnych
+jest bazą ortonormalną względem \(h\).
+\end{stwierdzenie}
+\begin{proof}
+Niech \(m=\dim_K E\), \(n=\dim_K F\).
+Wybierzmy bazy ortonormalne \((e_i)_{i=1}^m\), \((f_j)_{j=1}^n\). Na mocy
+Twierdzenia~\ref{thm:lin10-baza}
+tensory \(e_i\otimes f_j\) dla \(1\leq i\leq m,\ 1\leq j\leq n\)
+stanowią bazę. W tej części sumy po \(i,j\) przebiegają te zakresy.
+Dla \(z=\sum_{i,j}c_{ij}e_i\otimes f_j\in G\)
+oraz \(t=\sum_{i,j}d_{ij}e_i\otimes f_j\in G\),
+\(c_{ij},d_{ij}\in K\), określamy
+\[
+ h(z,t)=\sum_{i,j}\overline{c_{ij}}d_{ij},
+\]
+Nad \(\R\) sprzężenie nie zmienia skalarów.
+Forma jest półtoraliniowa, liniowa w drugim argumencie,
+i hermitowska w sensie Definicji~\ref{def:lin12-hermitowska}.
+Ponadto \(h(z,z)=\sum_{i,j}|c_{ij}|^2\ge0\),
+przy czym równość zachodzi tylko dla tensora zerowego.
+Dla tensorów prostych współczynniki mają postać
+\(c_{ij}=x_i y_j\), \(d_{ij}=x'_i y'_j\), gdzie
+\(x_i,x'_i\) oraz \(y_j,y'_j\) są współrzędnymi
+odpowiednich wektorów w wybranych bazach.
+Wówczas
+\[
+ \sum_{i,j}\overline{x_i y_j}x'_iy'_j
+ =\Big(\sum_i\overline{x_i}x'_i\Big)
+  \Big(\sum_j\overline{y_j}y'_j\Big),
+\]
+czyli otrzymujemy iloczyn z tezy.
+Jednoznaczność wynika z półtoraliniowości i rozpiętości
+przez tensory proste; dlatego konstrukcja nie zależy
+od wybranych baz. W szczególności każda baza tensorowa
+utworzona z baz ortonormalnych jest ortonormalna.
+Przy zerowym wymiarze warunek dodatniej określoności
+jest pusty, a suma wynosi zero.
+\end{proof}
+
+\begin{twierdzenie}[Rozkład Schmidta]
+\label{thm:lin15-schmidt}
+Niech \(E,F\) będą skończenie wymiarowymi
+przestrzeniami euklidesowymi lub unitarnymi nad
+tym samym ciałem \(K\in\{\mathbb R,\mathbb C\}\).
+Na \(E\otimes_K F\) przyjmujemy normę z poprzedniego stwierdzenia.
+Każdy tensor \(z\in E\otimes_K F\) ma przedstawienie dla pewnego
+\(r\in\mathbb N_0\):
+\[
+ z=\sum_{i=1}^{r}s_i u_i\otimes w_i,
+ \qquad s_i>0\ (1\leq i\leq r),\quad s_i\geq s_{i+1}\ (1\leq i<r),
+\]
+gdzie \((u_i)_{i=1}^{r}\) i \((w_i)_{i=1}^{r}\)
+są rodzinami ortonormalnymi odpowiednio w \(E,F\).
+Liczba \(r\) jest rzędem tensora w sensie
+Twierdzenia~\ref{thm:lin10-rzad}, a lista dodatnich
+współczynników \(s_i\) jest jednoznaczna.
+Ponadto \(\|z\|^2=\sum_{i=1}^{r}s_i^2\).
+Dla \(z=0\) przyjmujemy \(r=0\) i sumę pustą.
+\end{twierdzenie}
+\begin{proof}
+Niech \(m=\dim_K E\), \(n=\dim_K F\).
+Wybierzmy bazy ortonormalne \((e_a)_{a=1}^m\), \((f_b)_{b=1}^n\)
+i zapiszmy \(z=\sum_{a=1}^m\sum_{b=1}^n c_{ab}e_a\otimes f_b\),
+gdzie \(C=(c_{ab})\in\operatorname{Mat}_{m\times n}(K)\).
+Macierz \(C\) ma rozkład \(C=U\Sigma V^*\) z Twierdzenia~\ref{thm:lin15-svd},
+gdzie \(U,V\) są kwadratowe odpowiednio rozmiarów \(m,n\),
+a \(\Sigma\) ma rozmiar \(m\times n\).
+Niech \(r=\operatorname{rk}C\), \(s_i=\sigma_i(C)>0\) dla \(1\leq i\leq r\).
+Dla tych indeksów definiujemy
+\[
+ u_i=\sum_{a=1}^m U_{ai}e_a,\qquad
+ w_i=\sum_{b=1}^n\overline{V_{bi}}f_b.
+\]
+Rodziny są ortonormalne: kolumny \(U\) oraz
+\(\overline V\) tworzą bazy ortonormalne, gdyż
+\[
+ (\overline V)^*\overline V
+ =\overline{V^*V}=I_n.
+\]
+Ponieważ \(c_{ab}=\sum_{i=1}^r s_i U_{ai}\overline{V_{bi}}\)
+dla \(1\leq a\leq m,\ 1\leq b\leq n\),
+tensor po prawej stronie ma te same współczynniki
+co \(z\). Liczba \(r\) jest rzędem tensora na mocy
+Twierdzenia~\ref{thm:lin10-rzad}.
+
+Aby wykazać jednoznaczność dodatnich współczynników,
+rozważmy dowolny rozkład o wymaganej postaci.
+Uzupełnijmy obie rodziny do baz ortonormalnych
+i oznaczmy ich macierze współrzędnych w ustalonych
+bazach przez \(P\in\operatorname{Mat}_{m\times m}(K)\),
+\(Q\in\operatorname{Mat}_{n\times n}(K)\). Macierze te są unitarne
+(lub ortogonalne). Wówczas \(C=P D Q^{\mathsf T}\), gdzie
+\(D\in\operatorname{Mat}_{m\times n}(K)\) jest prostokątną
+macierzą diagonalną z dodatnimi współczynnikami rozkładu
+i zerami na pozostałych miejscach.
+Ponieważ \(\overline Q\) jest unitarna
+(lub ortogonalna) oraz
+\(Q^{\mathsf T}=(\overline Q)^*\), a dodatnie elementy
+przekątnej \(D\) są uporządkowane malejąco,
+jest to rozkład SVD. Jednoznaczność wartości osobliwych
+daje jednoznaczność uporządkowanej listy \(s_i\).
+Wreszcie tensory \(u_i\otimes w_i\) są ortonormalne
+na mocy Stwierdzenia~\ref{prop:lin15-tensor-iloczyn-skalarny};
+stąd wzór na normę. Gdy \(z=0\), macierz \(C\)
+ma rząd zero, a powyższe rozumowanie daje pustą listę
+dodatnich współczynników, także przy pustej bazie
+któregokolwiek czynnika.
+\end{proof}
+
+\begin{uwaga}
+W przypadku zespolonym nie wolno w dowodzie
+zastąpić \(\overline{V_{bi}}\) przez \(V_{bi}\), gdzie \(V\) jest
+macierzą z SVD macierzy współczynników \(C\),
+a sprzężenie dotyczy współczynników w ustalonych bazach ortonormalnych:
+iloczyn tensorowy jest dwuliniowy, a rozkład SVD
+zawiera sprzężoną transpozycję \(V^*\).
+Jednoznaczność współczynników nie oznacza
+jednoznaczności obu rodzin wektorów.
+\end{uwaga}
+
+\section{Wartości osobliwe iloczynu Kroneckera}
+\label{sec:lin15-kronecker-svd}
+
+\begin{twierdzenie}[Wartości osobliwe iloczynu Kroneckera]
+\label{thm:lin15-kronecker-svd}
+Niech \(A\in\operatorname{Mat}_{m\times n}(K)\),
+\(B\in\operatorname{Mat}_{p\times q}(K)\), gdzie
+\(m,n,p,q\in\mathbb N_0\) oraz \(K\in\{\mathbb R,\mathbb C\}\).
+Iloczyn Kroneckera ma rozmiar \(mp\times nq\).
+Dodatnie wartości osobliwe \(A\otimes B\)
+są, z uwzględnieniem krotności, wszystkimi iloczynami
+\[
+ \sigma_i(A)\sigma_j(B),
+ \quad 1\le i\le\operatorname{rk}A,\quad
+ 1\le j\le\operatorname{rk}B.
+\]
+Pełną listę otrzymujemy przez uporządkowanie
+tych iloczynów malejąco i dopełnienie zerami
+do długości \(\min(mp,nq)\).
+\end{twierdzenie}
+\begin{proof}
+Ze wzoru na elementy iloczynu Kroneckera
+(Definicja~\ref{def:lin10-kronecker}) wynika
+\((A\otimes B)^*=A^*\otimes B^*\).
+Korzystając z Twierdzenia~\ref{thm:lin10-macierz-kronecker},
+dostajemy
+\[
+ (A\otimes B)^*(A\otimes B)
+ =(A^*A)\otimes(B^*B).
+\]
+Niech \((v_i)_{i=1}^{n}\) i \((w_j)_{j=1}^{q}\)
+będą ortonormalnymi bazami odpowiednio \(K^n,K^q\) w standardowych
+iloczynach skalarnych, złożonymi z wektorów własnych \(A^*A\) i \(B^*B\),
+o wartościach własnych \(\lambda_i\ge0\) (\(1\leq i\leq n\))
+i \(\mu_j\ge0\) (\(1\leq j\leq q\)).
+Istnienie baz wynika z dowodu
+Twierdzenia~\ref{thm:lin15-svd}.
+Izomorfizm \(K^n\otimes_K K^q\to K^{nq}\) wysyła
+tensory standardowych wektorów bazowych na standardową bazę
+w porządku leksykograficznym z Twierdzenia~\ref{thm:lin10-baza}.
+W tej identyfikacji macierz Kroneckera reprezentuje iloczyn tensorowy
+operatorów. Tensory \(v_i\otimes w_j\) tworzą bazę i spełniają
+dla \(1\leq i\leq n,\ 1\leq j\leq q\)
+\[
+ ((A^*A)\otimes(B^*B))(v_i\otimes w_j)
+ =\lambda_i\mu_j(v_i\otimes w_j).
+\]
+Zatem ta lista wartości własnych obejmuje
+wszystkie krotności, również gdy iloczyny się powtarzają.
+Dodatnie pierwiastki tych iloczynów są dokładnie
+podanymi w tezie iloczynami wartości osobliwych.
+Ich liczba wynosi \((\operatorname{rk}A)(\operatorname{rk}B)\).
+Nie przekracza ona ani \(mp\), ani \(nq\),
+ponieważ rzędy czynników nie przekraczają żadnego
+z ich wymiarów.
+Definicja~\ref{def:lin15-singular-values} daje pozostałe
+wartości równe zeru. Gdy jeden z wymiarów jest zerowy,
+iloczyn ma pusty rozmiar i lista jest pusta,
+zgodnie z tezą.
+\end{proof}
+
+\begin{wniosek}[Normy iloczynu Kroneckera]
+\label{cor:lin15-kronecker-normy}
+Przy założeniach poprzedniego twierdzenia, dla norm operatorowych
+i Frobeniusa na odpowiednich przestrzeniach macierzy, zachodzą
+\[
+ \|A\otimes B\|_{\mathrm{op}}
+ =\|A\|_{\mathrm{op}}\|B\|_{\mathrm{op}},
+ \qquad
+ \|A\otimes B\|_F=\|A\|_F\|B\|_F.
+\]
+\end{wniosek}
+\begin{proof}
+Dla dwóch macierzy niezerowych pierwsza równość
+wynika ze wzoru na największą wartość osobliwą,
+a druga z sumy kwadratów wartości osobliwych:
+\[
+ \begin{aligned}
+ \|A\otimes B\|_F^2
+ &=\sum_{i=1}^{\min(m,n)}\sum_{j=1}^{\min(p,q)}\sigma_i(A)^2\sigma_j(B)^2\\
+ &=\Big(\sum_{i=1}^{\min(m,n)}\sigma_i(A)^2\Big)
+   \Big(\sum_{j=1}^{\min(p,q)}\sigma_j(B)^2\Big).
+ \end{aligned}
+\]
+Sumy przebiegają wszystkie wartości osobliwe
+odpowiednich czynników; dołączenie zer nie zmienia sum.
+Stosujemy Stwierdzenie~\ref{prop:lin15-svd-rank}
+i bierzemy nieujemne pierwiastki.
+Jeśli jeden czynnik jest zerowy (także przy pustym
+rozmiarze), obie normy iloczynu są zerowe.
+\end{proof}
+
+\begin{uwaga}
+Dla macierzy prostokątnych liczba wszystkich par
+wartości osobliwych czynników, wraz z zerowymi, wynosi
+\(\min(m,n)\min(p,q)\) i może być mniejsza niż \(\min(mp,nq)\).
+Dlatego twierdzenie formułujemy dla dodatnich
+wartości i osobno dopełniamy listę zerami.
+\end{uwaga}
+
+\section{Najlepsze przybliżenie macierzy małego rzędu}
+\label{sec:lin15-eckart-young}
+
+\begin{twierdzenie}[Twierdzenie Eckarta--Younga]
+\label{thm:lin15-eckart-young}
+Niech \(K=\mathbb R\) lub \(\mathbb C\),
+\(m,n\in\mathbb N_0\), \(A\in\operatorname{Mat}_{m\times n}(K)\),
+\(p=\min(m,n)\) i \(r=\operatorname{rk}A\).
+Niech
+\(A=U\Sigma V^*\)
+będzie rozkładem SVD, z kolumnami \(u_j\in K^m\) macierzy \(U\)
+i \(v_j\in K^n\) macierzy \(V\) w odpowiednich zakresach indeksów.
+Niech \(\sigma_j=\sigma_j(A)>0\) dla \(1\leq j\leq r\).
+Normy operatorowe i Frobeniusa dotyczą \(\operatorname{Mat}_{m\times n}(K)\).
+Dla \(r<j\le p\) przyjmijmy \(\sigma_j=0\),
+aby wzory obejmowały także \(r=0\)
+i \(k\ge r\).
+Dla \(k\in\{0,\ldots,p\}\)
+określmy
+\[
+ A_k=\sum_{j=1}^{\min(k,r)}
+                   \sigma_j u_jv_j^*.
+\]
+Wtedy \(A_k\in\operatorname{Mat}_{m\times n}(K)\),
+\(\operatorname{rk}A_k=\min(k,r)\)
+i dla każdej macierzy
+\(B\in\operatorname{Mat}_{m\times n}(K)\)
+o \(\operatorname{rk}B\le k\)
+zachodzą nierówności
+\[
+ \begin{aligned}
+ \|A-B\|_{\mathrm{op}}
+    &\ge\|A-A_k\|_{\mathrm{op}},\\
+ \|A-B\|_F
+    &\ge\|A-A_k\|_F.
+ \end{aligned}
+\]
+Dokładne wartości minimów wynoszą
+\[
+ \begin{aligned}
+ \min_{\operatorname{rk}B\le k}
+               \|A-B\|_{\mathrm{op}}
+ &=
+ \begin{cases}
+ \sigma_{k+1},&k<r,\\
+ 0,&k\ge r,
+ \end{cases}\\
+ \min_{\operatorname{rk}B\le k}
+               \|A-B\|_F
+ &=\left(\sum_{j=k+1}^{p}\sigma_j^2\right)^{1/2}.
+ \end{aligned}
+\]
+Przy \(k\ge r\) obie wartości
+są równe zero.
+Nie twierdzimy, że najlepsza
+macierz \(B\) jest zawsze jednoznaczna.
+\end{twierdzenie}
+\begin{proof}
+Każdy operator
+\(u_jv_j^*\) wysyła
+\(x\in K^n\) na
+\(h(v_j,x)u_j\), gdzie \(h\) jest standardowym iloczynem skalarnym \(K^n\).
+Jego obraz leży
+w prostej rozpiętej przez \(u_j\).
+Ponieważ wektory \(u_1,\ldots,u_r\)
+oraz \(v_1,\ldots,v_r\)
+są ortonormalne,
+\(A_kv_j=\sigma_j u_j\)
+dla \(1\leq j\leq\min(k,r)\),
+a \(A_kv_j=0\) dla \(\min(k,r)<j\leq n\).
+Stąd
+\(\operatorname{rk}A_k=\min(k,r)\).
+Dla różnicy
+\[
+ A-A_k=\sum_{j=k+1}^{r}\sigma_j u_jv_j^*
+\]
+rozkład SVD otrzymujemy przez zastąpienie pierwszych
+\(\min(k,r)\) elementów diagonalnych \(\Sigma\) zerami
+oraz wspólną permutację odpowiednich kolumn \(U,V\),
+tak aby dodatnie wartości \(\sigma_{k+1},\ldots,\sigma_r\)
+znalazły się na początku przekątnej.
+Stwierdzenie~\ref{prop:lin15-svd-rank} daje
+\(\|A-A_k\|_{\mathrm{op}}=\sigma_{k+1}\)
+dla \(k<r\), a dla \(k\ge r\)
+różnica jest zerowa.
+Analogicznie
+\(\|A-A_k\|_F^2=
+\sum_{j=k+1}^p\sigma_j^2\).
+
+Niech teraz \(\operatorname{rk}B\le k\).
+Jeśli \(k\ge r\), obie tezy
+wynikają z nieujemności norm,
+a \(B=A\) osiąga zero.
+Niech zatem \(k<r\).
+Rozważmy podprzestrzeń
+\[
+ E=\operatorname{span}\{v_1,\ldots,v_{k+1}\}
+ \subseteq K^n.
+\]
+Ma wymiar \(k+1\).
+Z twierdzenia o wymiarach
+\(\dim\ker B\ge n-k\).
+Dlatego
+\[
+ \dim(E\cap\ker B)
+ \ge (k+1)+(n-k)-n=1.
+\]
+Istnieje więc niezerowy
+\(x\in E\cap\ker B\),
+który normalizujemy do \(\|x\|=1\).
+Wtedy \(Bx=0\),
+a zapis \(x=\sum_{j=1}^{k+1}c_jv_j\), \(c_j\in K\),
+i ortonormalność \(u_j\) dają
+\[
+ \begin{aligned}
+ \|(A-B)x\|^2
+ &=\|Ax\|^2
+ =\sum_{j=1}^{k+1}\sigma_j^2|c_j|^2\\
+ &\ge\sigma_{k+1}^2\sum_{j=1}^{k+1}|c_j|^2
+ =\sigma_{k+1}^2.
+ \end{aligned}
+\]
+Zatem
+\(\|A-B\|_{\mathrm{op}}\ge\sigma_{k+1}\).
+
+Dla normy Frobeniusa
+niech \(W=\operatorname{im}B\subseteq K^m\),
+a \(P_W\colon K^m\to K^m\) będzie rzutem ortogonalnym na \(W\).
+W rachunkach \(P_W\) oznacza również jego standardową macierz,
+a \(I=I_m\). Dla \(1\leq j\leq n\)
+wektor \(Bv_j\) należy do \(W\);
+z twierdzenia o najlepszym
+przybliżeniu otrzymujemy
+\[
+ \|(A-B)v_j\|^2
+ \ge\|(I-P_W)Av_j\|^2.
+\]
+Dla dowolnej macierzy \(C\in\operatorname{Mat}_{d\times n}(K)\),
+\(d\in\mathbb N_0\), suma \(\sum_{j=1}^n\|Cv_j\|^2\) jest równa
+\(\operatorname{tr}(V^*C^*CV)=\operatorname{tr}(C^*C)
+=\|C\|_F^2\), ponieważ \(V\) jest unitarną
+(odpowiednio ortogonalną) macierzą o kolumnach \(v_j\).
+Stosujemy tę równość do \(C=A-B\).
+Stąd
+\[
+ \begin{aligned}
+ \|A-B\|_F^2
+ &\ge\sum_{j=1}^n\|(I-P_W)Av_j\|^2\\
+ &=\sum_{j=1}^r
+    \sigma_j^2\|(I-P_W)u_j\|^2\\
+ &=\sum_{j=1}^r\sigma_j^2(1-a_j),
+ \end{aligned}
+\]
+gdzie
+\(a_j:=\|P_Wu_j\|^2\in[0,1]\) dla \(1\leq j\leq r\).
+Ponadto
+\(\sum_{j=1}^r a_j\le\dim W\le k\):
+wybierając ortonormalną bazę
+\((w_1,\ldots,w_s)\) przestrzeni \(W\), \(s=\dim_K W\),
+i oznaczając przez \(h_m\) standardowy iloczyn skalarny \(K^m\), otrzymujemy
+\[
+ \sum_{j=1}^r a_j
+ =\sum_{\ell=1}^s\sum_{j=1}^r
+        |h_m(w_\ell,u_j)|^2
+ \le\sum_{\ell=1}^s\|w_\ell\|^2=s.
+\]
+Ostatnia nierówność jest nierównością Bessela dla \(w_\ell\)
+względem ortonormalnej rodziny \((u_j)_{j=1}^r\),
+bo \(|h_m(w_\ell,u_j)|=|h_m(u_j,w_\ell)|\).
+
+Jeśli \(k=0\), to \(B=0\)
+i teza jest natychmiastowa.
+Jeśli \(1\le k<r\),
+monotoniczność \(\sigma_j\)
+oraz \(\sum_{j=1}^r a_j\le k\)
+dają
+\[
+ \begin{aligned}
+ \sum_{j=1}^r\sigma_j^2 a_j
+ &\le\sum_{j=1}^k\sigma_j^2a_j+
+       \sigma_k^2\sum_{j=k+1}^ra_j\\
+ &\le\sum_{j=1}^k
+       \bigl(\sigma_j^2a_j+
+             \sigma_k^2(1-a_j)\bigr)\\
+ &\le\sum_{j=1}^k\sigma_j^2,
+ \end{aligned}
+\]
+bo \(0\le a_j\le1\)
+i \(\sigma_j^2\ge\sigma_k^2\).
+Dlatego
+\[
+ \|A-B\|_F^2
+ \ge\sum_{j=1}^r\sigma_j^2-
+      \sum_{j=1}^k\sigma_j^2
+ =\sum_{j=k+1}^p\sigma_j^2.
+\]
+Obie dolne granice
+są osiągane przez \(A_k\),
+co kończy dowód.
+\end{proof}
+
+\begin{przyklad}[Aproksymacja macierzy rzędu jeden]
+\label{prz:lin15-rank-one}
+Niech \(K\in\{\mathbb R,\mathbb C\}\), \(k=1\). Dla norm
+operatorowej i Frobeniusa na \(\operatorname{Mat}_{2\times2}(K)\)
+rozważmy macierz
+\[
+ A=\begin{pmatrix}3&0\\0&2\end{pmatrix}.
+\]
+Jej wartości osobliwe wynoszą
+\(\sigma_1=3\), \(\sigma_2=2\).
+Najlepsza w normie
+Frobeniusa aproksymacja
+rzędu co najwyżej jeden
+może być wybrana jako
+\[
+ A_1=\begin{pmatrix}3&0\\0&0\end{pmatrix}.
+\]
+Mamy
+\(\|A-A_1\|_{\mathrm{op}}=2\)
+i \(\|A-A_1\|_F=2\).
+Twierdzenie
+\ref{thm:lin15-eckart-young}
+pokazuje, że żadna inna
+macierz rzędu co najwyżej jeden
+nie daje mniejszego błędu
+w żadnej z tych dwóch norm.
+\end{przyklad}
+
+\section{Pseudoodwrotność Moore'a--Penrose'a}
+\label{sec:lin15-pseudoinverse}
+
+\begin{definicja}[Pseudoodwrotność]
+\label{def:lin15-pseudoinverse}
+Niech \(K=\mathbb R\) lub \(\mathbb C\)
+oraz \(m,n\in\mathbb N_0\), \(A\in\operatorname{Mat}_{m\times n}(K)\).
+Niech \(p=\min(m,n)\) i \(r=\operatorname{rk}A\).
+Dla rozkładu SVD \(A=U\Sigma V^*\), z wartościami osobliwymi
+\(\sigma_i=\sigma_i(A)\) dla \(1\leq i\leq p\), definiujemy
+\[
+ A^+:=V\Sigma^+U^*
+ \in\operatorname{Mat}_{n\times m}(K),
+\]
+gdzie
+\(\Sigma^+\in\operatorname{Mat}_{n\times m}(K)\)
+ma na przekątnej elementy
+\[
+ (\Sigma^+)_{ii}=
+ \begin{cases}
+ 1/\sigma_i,&1\le i\le r,\\
+ 0_K,&r<i\leq p,
+ \end{cases}
+ \qquad(1\leq i\leq p),
+\]
+a wszystkie pozostałe elementy
+są równe \(0_K\). Niezależność konstrukcji od wyboru SVD
+wykażemy w Twierdzeniu~\ref{thm:lin15-pseudoinverse}.
+Macierz \(A^+\) nazywamy
+\emph{pseudoodwrotnością
+Moore'a--Penrose'a}.
+\end{definicja}
+
+\begin{twierdzenie}[Pseudoodwrotność i najmniejsze kwadraty]
+\label{thm:lin15-pseudoinverse}
+Niech \(m,n\in\mathbb N_0\), \(K\in\{\mathbb R,\mathbb C\}\),
+\(A\in\operatorname{Mat}_{m\times n}(K)\). Macierze \(A,A^+\) traktujemy
+jako odwzorowania odpowiednio \(K^n\to K^m\), \(K^m\to K^n\)
+ze standardowymi iloczynami skalarnymi i normami.
+Wówczas macierz \(A^+\)
+jest niezależna od wyboru
+rozkładu SVD i spełnia
+cztery tożsamości
+\[
+ \begin{gathered}
+ AA^+A=A,\qquad A^+AA^+=A^+,\\
+ (AA^+)^*=AA^+,\qquad
+ (A^+A)^*=A^+A.
+ \end{gathered}
+\]
+Co więcej, te cztery
+tożsamości jednoznacznie
+charakteryzują \(A^+\).
+Mamy
+\[
+ AA^+=P_{\operatorname{im}A},
+ \qquad
+ A^+A=P_{(\ker A)^\perp}.
+\]
+Rzuty zapisujemy jako macierze w standardowych bazach \(K^m,K^n\);
+dopełnienie \((\ker A)^\perp\) bierzemy w \(K^n\).
+Dla każdego \(y\in K^m\)
+wektor \(x_{\min}=A^+y\)
+jest jedynym rozwiązaniem
+zadania najmniejszych kwadratów
+o najmniejszej normie.
+Wszystkie rozwiązania
+najmniejszych kwadratów to
+\[
+ A^+y+\ker A.
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech \(A=U\Sigma V^*\) będzie
+rozkładem SVD z rzędem \(r\).
+Mnożenie macierzy diagonalnych
+o odpowiednich wymiarach daje
+\[
+ \begin{aligned}
+ AA^+&=U(\Sigma\Sigma^+)U^*
+       =\sum_{i=1}^r u_i u_i^*,\\
+ A^+A&=V(\Sigma^+\Sigma)V^*
+       =\sum_{i=1}^r v_i v_i^*.
+ \end{aligned}
+\]
+Z
+Stwierdzenia~\ref{prop:lin15-svd-rank}
+wynika, że pierwsza
+macierz jest rzutem ortogonalnym
+na \(\operatorname{im}A\),
+a druga na \((\ker A)^\perp\).
+Stąd obie są samosprzężone;
+ponadto
+\[
+ AA^+A=A,\qquad
+ A^+AA^+=A^+
+\]
+wynika z równości
+\(\Sigma\Sigma^+\Sigma=\Sigma\)
+oraz
+\(\Sigma^+\Sigma\Sigma^+=\Sigma^+\).
+
+Pokażemy jednoznaczność
+macierzy \(X\in\operatorname{Mat}_{n\times m}(K)\)
+spełniającej te cztery tożsamości
+z \(X\) w miejsce \(A^+\).
+Z \(AXA=A\) i \((AX)^*=AX\)
+wynika, że \(AX\) jest
+samosprzężoną idempotencją:
+\[
+ (AX)^2=AXAX=AX,
+\]
+ponieważ \(AXA=A\).
+Jej obraz to \(\operatorname{im}A\):
+z jednej strony obraz \(AX\)
+jest podprzestrzenią
+\(\operatorname{im}A\),
+a z drugiej dla \(v\in K^n\)
+mamy \(AX(Av)=Av\).
+Z
+Twierdzenia~\ref{thm:lin13-projection-characterization}
+dostajemy
+\(AX=P_{\operatorname{im}A}\).
+Podobnie z \(XAX=X\)
+i \((XA)^*=XA\)
+wynika, że \(XA\)
+jest rzutem ortogonalnym
+na swój obraz. Z
+\(AXA=A\) wynika
+\(\ker(XA)=\ker A\):
+dla \(v\in K^n\), gdy \(XA v=0\), mamy
+\(Av=AXAv=0\), a odwrotnie, jeśli \(Av=0\),
+to również \(XAv=0\).
+Dlatego
+\(\operatorname{im}(XA)
+=(\ker XA)^\perp=(\ker A)^\perp\)
+i
+\(XA=P_{(\ker A)^\perp}\).
+
+Dla danego \(y\in K^m\)
+z tożsamości \(XAX=X\)
+otrzymujemy
+\(Xy=XAXy\), więc
+\(Xy\in\operatorname{im}(XA)
+=(\ker A)^\perp\).
+Jednocześnie
+\(AXy=P_{\operatorname{im}A}y\).
+Na mocy
+Twierdzenia~\ref{thm:lin13-ls-minnorm}
+istnieje dokładnie jeden
+wektor w \((\ker A)^\perp\)
+o takim obrazie,
+będący rozwiązaniem
+najmniejszych kwadratów
+o najmniejszej normie.
+Wektor \(A^+y\) spełnia tę samą charakterystykę:
+\(AA^+y=P_{\operatorname{im}A}y\) i
+\(A^+y=(A^+A)A^+y\in(\ker A)^\perp\), na mocy wcześniej
+udowodnionych tożsamości. Zatem \(Xy=A^+y\) dla każdego \(y\in K^m\),
+co daje \(X=A^+\).
+W szczególności
+definicja przez SVD
+nie zależy od wyboru
+baz ortonormalnych.
+Ostatnie dwie tezy
+wynikają z
+Twierdzenia~\ref{thm:lin13-normal-equations}
+oraz
+Twierdzenia~\ref{thm:lin13-ls-minnorm}.
+\end{proof}
+
+\begin{przyklad}[Pseudoodwrotność macierzy osobliwej]
+\label{prz:lin15-pseudoinverse}
+Ustalmy \(K=\mathbb R\) i standardowy iloczyn skalarny na \(\mathbb R^2\).
+Dla macierzy \(A\in\operatorname{Mat}_{2\times2}(\mathbb R)\)
+\[
+ A=\begin{pmatrix}1&1\\2&2\end{pmatrix}
+\]
+mamy \(r=1\) oraz
+\[
+ A^+=\frac1{10}
+ \begin{pmatrix}1&2\\1&2\end{pmatrix}.
+\]
+Istotnie \(A=ab^{\mathsf T}\)
+dla \(a=(1,2)^{\mathsf T}\in\mathbb R^2\)
+i \(b=(1,1)^{\mathsf T}\in\mathbb R^2\).
+Wektory \(u_1=a/\sqrt5\), \(v_1=b/\sqrt2\) należą do \(\mathbb R^2\),
+mają normę \(1\), a
+\[
+ A=\sqrt{10}\,u_1v_1^{\mathsf T}.
+\]
+Uzupełniając oba wektory do baz ortonormalnych,
+otrzymujemy rozkład SVD z jedyną dodatnią
+wartością osobliwą \(\sqrt{10}\).
+Z definicji pseudoodwrotności
+\[
+ A^+=\frac1{\sqrt{10}}v_1u_1^{\mathsf T}
+ =\frac{ba^{\mathsf T}}{10}.
+\]
+Dla \(y=(1,0)^{\mathsf T}\in\mathbb R^2\)
+dostajemy
+\[
+ x_{\min}=A^+y=(1/10,1/10)^{\mathsf T},
+\]
+czyli dokładnie rozwiązanie
+o najmniejszej normie
+wyznaczone w
+Przykładzie~\ref{prz:lin13-rank-deficient}.
+\end{przyklad}
+
+\section{Rozkład biegunowy}
+\label{sec:lin15-polar}
+
+\begin{definicja}[Dodatni pierwiastek macierzy]
+\label{def:lin15-positive-square-root}
+Niech \(K=\mathbb R\) lub \(\mathbb C\),
+\(n\in\mathbb N_0\), a \(H\in\operatorname{Mat}_{n\times n}(K)\)
+będzie hermitowska
+i dodatnio półokreślona.
+Z rzeczywistego lub zespolonego twierdzenia
+spektralnego oraz Wniosku~\ref{cor:lin14-definiteness}
+otrzymujemy rozkład
+\(H=V\operatorname{diag}(\lambda_1,\ldots,
+\lambda_n)V^*\), gdzie \(\lambda_i\in[0,\infty)\) dla \(1\leq i\leq n\),
+a \(V\in\operatorname{Mat}_{n\times n}(K)\) jest macierzą unitarną
+nad \(\mathbb C\) lub ortogonalną nad \(\mathbb R\).
+Dla takiego rozkładu definiujemy \(H^{1/2}\in\operatorname{Mat}_{n\times n}(K)\):
+\[
+ H^{1/2}
+ :=V\operatorname{diag}(\sqrt{\lambda_1},
+ \ldots,\sqrt{\lambda_n})V^*.
+\]
+Ponieważ \(V^*V=I_n\) i pierwiastki
+\(\sqrt{\lambda_i}\) są rzeczywiste i nieujemne,
+macierz \(H^{1/2}\) jest hermitowska,
+a dla \(x\in K^n\) i \(y=V^*x\in K^n\) mamy
+\[
+ x^*H^{1/2}x=\sum_{i=1}^n\sqrt{\lambda_i}|y_i|^2\ge0.
+\]
+Mnożenie z użyciem \(V^*V=I_n\) daje
+\[
+ (H^{1/2})^2
+ =V\operatorname{diag}(\lambda_1,\ldots,\lambda_n)V^*
+ =H.
+\]
+Niezależność od wyboru rozkładu wynika
+z jednoznaczności wykazanej poniżej.
+\end{definicja}
+
+\begin{stwierdzenie}[Jednoznaczność dodatniego pierwiastka]
+\label{prop:lin15-positive-root}
+Niech \(K\in\{\mathbb R,\mathbb C\}\), \(n\in\mathbb N_0\).
+Dla każdej hermitowskiej dodatnio półokreślonej macierzy
+\(H\in\operatorname{Mat}_{n\times n}(K)\) istnieje dokładnie jedna
+hermitowska dodatnio półokreślona macierz
+\(S\in\operatorname{Mat}_{n\times n}(K)\) spełniająca \(S^2=H\).
+Jest nią \(H^{1/2}\)
+z
+Definicji~\ref{def:lin15-positive-square-root}.
+\end{stwierdzenie}
+\begin{proof}
+Istnienie wynika wprost
+z rzeczywistego lub zespolonego
+twierdzenia spektralnego
+i definicji.
+Dla jednoznaczności niech
+\(S=S^*\) będzie dodatnio
+półokreślona i \(S^2=H\).
+Operator \(S\) przemienia się z \(H\),
+ponieważ \(SH=S^3=HS\).
+Obie macierze są samosprzężone,
+więc na mocy
+Twierdzenia~\ref{thm:lin14-simultaneous}
+mają wspólną ortonormalną bazę własną.
+Na wektorze tej bazy
+o wartości własnej
+\(s\in[0,\infty)\) dla \(S\)
+macierz \(H=S^2\)
+ma wartość własną \(s^2\).
+Dla każdej \(\lambda\in\sigma_K(H)\)
+wektory wspólnej bazy odpowiadające \(\lambda\)
+tworzą bazę przestrzeni \(E_\lambda(H)\):
+porównanie współrzędnych w równaniu \(Hx=\lambda x\), \(x\in K^n\),
+wymusza zerowanie współrzędnych przy innych
+wartościach własnych.
+Na każdym z tych wektorów \(S\) działa
+przez mnożenie przez \(s=\sqrt{\lambda}\),
+gdyż \(s^2=\lambda\) i \(s\ge0\).
+Z liniowości wynika, że
+ograniczenie \(S\) do \(E_\lambda(H)\), z przeciwdziedziną
+\(E_\lambda(H)\), jest równe
+\(\sqrt{\lambda}\,\operatorname{id}_{E_\lambda(H)}\).
+Ponieważ przestrzeń \(K^n\) jest sumą prostą
+przestrzeni własnych \(H\), te ograniczenia
+jednoznacznie wyznaczają \(S\), niezależnie od
+wyboru wspólnej bazy.
+Każdy kandydat na dodatni pierwiastek ma więc
+takie samo działanie, w szczególności macierz
+skonstruowana w Definicji~\ref{def:lin15-positive-square-root}.
+To dowodzi jednoznaczności oraz niezależności
+tej konstrukcji od wyboru diagonalizacji \(H\).
+Dla \(n=0\) jedynym kandydatem jest macierz pusta.
+\end{proof}
+
+Wersję rozkładu biegunowego dla ograniczonego operatora działającego w zespolonej przestrzeni Hilberta podano w \atlasref{OP-03::thm:op03-polar}{OP-03: rozkład operatora z częściową izometrią}. W wymiarze nieskończonym przestrzenią końcową częściowej izometrii jest domknięcie obrazu operatora.
+
+\begin{twierdzenie}[Kanoniczny rozkład biegunowy]
+\label{thm:lin15-polar}
+Niech \(K=\mathbb R\) lub \(\mathbb C\),
+\(m,n\in\mathbb N_0\), a \(A\in\operatorname{Mat}_{m\times n}(K)\).
+Na \(K^n,K^m\) przyjmujemy standardowe iloczyny skalarne i normy.
+Niech
+\[
+ |A|:=(A^*A)^{1/2}
+ \in\operatorname{Mat}_{n\times n}(K).
+\]
+Istnieje dokładnie jedna macierz
+\(W\in\operatorname{Mat}_{m\times n}(K)\)
+taka, że
+\[
+ A=W|A|,\qquad
+ \ker W=\ker A,\qquad
+ W^*W=P_{(\ker A)^\perp}.
+\]
+Ponadto
+\[
+ WW^*=P_{\operatorname{im}A}.
+\]
+Rzuty są brane odpowiednio w \(K^n\) (na \((\ker A)^\perp\))
+i \(K^m\) (na \(\operatorname{im}A\)) oraz zapisane jako macierze
+w bazach standardowych.
+Macierz \(W\) jest
+\emph{izometrią częściową}:
+zachowuje normy wektorów
+z \((\ker A)^\perp\)
+i zeruje \(\ker A\).
+Dla macierzy kwadratowej
+i odwracalnej \(A\)
+macierz \(W\) jest unitarna
+(ortogonalna nad \(\mathbb R\)).
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy SVD
+\(A=U\Sigma V^*\)
+o rzędzie \(r=\operatorname{rk}A\).
+Z definicji dodatniego
+pierwiastka
+\[
+ |A|=V(\Sigma^*\Sigma)^{1/2}V^*
+ =V\operatorname{diag}
+  (\sigma_1,\ldots,\sigma_r,0,\ldots,0)V^*.
+\]
+Przekątna w ostatnim wzorze ma \(n\) elementów.
+Niech \(E\in\operatorname{Mat}_{m\times n}(K)\)
+będzie macierzą o elementach \(E_{ij}=1_K\)
+dla \(i=j\le r\) oraz \(E_{ij}=0_K\)
+dla pozostałych par \((i,j)\), \(1\leq i\leq m,\ 1\leq j\leq n\).
+Kładziemy
+\[
+ W=UEV^*.
+\]
+Wówczas
+\[
+ W|A|
+ =UEV^*V(\Sigma^*\Sigma)^{1/2}V^*
+ =U\Sigma V^*=A.
+\]
+Macierz \(W\) działa
+na ortonormalnych wektorach
+\(v_i\in K^n\) (kolumnach \(V\)) następująco:
+\(Wv_i=u_i\in K^m\) dla \(1\leq i\leq r\)
+oraz \(Wv_i=0\) dla \(r<i\leq n\).
+Stąd
+\(\ker W=\operatorname{span}\{v_{r+1},\ldots,v_n\}
+=\ker A\).
+Dalej
+\[
+ W^*W
+ =V(E^*E)V^*
+ =\sum_{i=1}^r v_iv_i^*
+ =P_{(\ker A)^\perp}
+\]
+oraz analogicznie
+\[
+ WW^*=U(EE^*)U^*
+ =\sum_{i=1}^r u_iu_i^*
+ =P_{\operatorname{im}A}.
+\]
+Jeśli \(v\in(\ker A)^\perp\),
+to
+\(\|Wv\|_{K^m}^2=h_{K^n}(v,W^*Wv)=\|v\|_{K^n}^2\),
+gdzie \(h_{K^n}\) jest standardowym iloczynem skalarnym \(K^n\),
+a indeksy norm wskazują przestrzenie.
+
+Pokażemy jednoznaczność.
+Niech \(X\in\operatorname{Mat}_{m\times n}(K)\) będzie inną
+macierzą z własnościami
+\(A=X|A|\) i
+\(\ker X=\ker A\).
+Ponieważ
+\(\operatorname{im}|A|
+=(\ker A)^\perp\),
+co wynika wprost z
+diagonalizacji \(|A|\)
+w bazie \(v_i\), dla
+każdego \(z\in(\ker A)^\perp\)
+istnieje \(y\in K^n\) takie, że
+\(z=|A|y\).
+Wtedy
+\[
+ Xz=X|A|y=Ay=W|A|y=Wz.
+\]
+Na \(\ker A\) obie macierze
+zerują wektory.
+Z rozkładu ortogonalnego
+\(K^n=(\ker A)^\perp\oplus\ker A\)
+wynika \(X=W\).
+Jeśli \(A\) jest kwadratowa
+i odwracalna, ma \(r=n=m\);
+wtedy \(W^*W=WW^*=I_n\),
+czyli \(W\) jest unitarna nad \(\mathbb C\) (ortogonalna nad \(\mathbb R\)).
+\end{proof}
+
+\begin{uwaga}[Odwracalność i niejednoznaczność innych wersji]
+\label{rem:lin15-polar-unitary}
+Niech \(K\in\{\mathbb R,\mathbb C\}\),
+\(A\in\operatorname{Mat}_{n\times n}(K)\), \(n\in\mathbb N_0\),
+\(r=\operatorname{rk}A\) i \(|A|\) jak w Twierdzeniu~\ref{thm:lin15-polar}.
+Dla odwracalnej \(A\) wszystkie wartości osobliwe są dodatnie,
+więc \(|A|\) jest odwracalna.
+Mnożąc \(A=W|A|\) z prawej strony przez \(|A|^{-1}\),
+otrzymujemy \(W=A(A^*A)^{-1/2}\), gdzie
+\((A^*A)^{-1/2}:=|A|^{-1}\).
+Jeżeli natomiast \(A\)
+jest kwadratowa i osobliwa,
+częściową izometrię \(W\)
+można rozszerzyć do macierzy
+unitarnej (ortogonalnej nad \(\mathbb R\))
+\(Q\in\operatorname{Mat}_{n\times n}(K)\):
+na \((\ker A)^\perp\) zachowujemy \(W\), a na
+\(\ker A\subseteq K^n\) wybieramy liniową izometrię na
+\((\operatorname{im}A)^\perp\subseteq K^n\) ze standardowymi normami.
+Taki wybór jest możliwy, gdyż obie ostatnie
+przestrzenie mają wymiar \(n-r\).
+Ponieważ \(|A|\) ma obraz \((\ker A)^\perp\),
+otrzymujemy \(Q|A|=W|A|=A\).
+Takie rozszerzenie
+nie musi być jednoznaczne,
+ponieważ na \(\ker A\)
+można wybrać różne izometrie
+na \((\operatorname{im}A)^\perp\).
+Warunek \(\ker W=\ker A\)
+wyróżnia kanoniczną
+częściową izometrię.
+\end{uwaga}
+
+\section{Porównanie rozkładów i dobór założeń}
+\label{sec:lin15-porownanie}
+
+\begin{stwierdzenie}[Rząd i odwracalność w różnych rozkładach]
+\label{prop:lin15-summary}
+Niech \(n\in\mathbb N_0\), \(A\in\operatorname{Mat}_{n\times n}(K)\).
+W poniższych rozkładach czynniki \(P,L,U\) są macierzami tego samego rozmiaru.
+\begin{enumerate}[label=(\roman*)]
+\item Dla dowolnego ciała \(K\)
+      istnieje rozkład PLU;
+      jeśli \(A\) jest odwracalna,
+      czynniki \(L,U\) są odwracalne.
+\item Jeśli \(K=\mathbb R\) lub \(\mathbb C\)
+      i \(A\) jest hermitowska,
+      dodatnio określona, to
+      istnieje jednoznaczny
+      rozkład \(A=LL^*\)
+      z dolnotrójkątną \(L\) o dodatniej rzeczywistej przekątnej.
+\item Jeśli \(K=\mathbb R\) lub \(\mathbb C\),
+      to istnieje rozkład SVD,
+      również przy \(A\) osobliwej.
+      Macierz \(A\) jest odwracalna
+      dokładnie wtedy, gdy wszystkie
+      jej \(n\) wartości osobliwych
+      są dodatnie.
+\end{enumerate}
+\end{stwierdzenie}
+\begin{proof}
+Pierwsza teza o istnieniu
+wynika z
+Twierdzenia~\ref{thm:lin15-plu}.
+Jeśli \(A\) jest odwracalna,
+to \(U=L^{-1}PA\)
+jest iloczynem macierzy
+odwracalnych, ponieważ
+\(L\) ma jedynki na przekątnej,
+a \(P\) jest permutacją.
+Druga teza jest
+Twierdzeniem~\ref{thm:lin15-cholesky}.
+Trzecia wynika z
+Twierdzenia~\ref{thm:lin15-svd}:
+\(\operatorname{rk}A\)
+jest dokładnie liczbą dodatnich
+wartości osobliwych.
+Dla macierzy kwadratowej
+rząd \(n\) jest równoważny
+odwracalności.
+\end{proof}
+
+\begin{uwaga}[Wybór rozkładu w praktyce]
+\label{rem:lin15-which}
+Rozkład PLU nadaje się
+do rozwiązywania układów
+z odwracalną macierzą kwadratową.
+Przy dodatnio określonej
+macierzy hermitowskiej
+rozkład Choleskiego wykorzystuje
+jej szczególną strukturę.
+Dla \(A\in\operatorname{Mat}_{m\times n}(K)\),
+\(K\in\{\mathbb R,\mathbb C\}\), \(m,n\in\mathbb N_0\), \(m\geq n\),
+omawiany rozkład QR pozwala rozwiązywać zadania najmniejszych kwadratów
+bez formowania macierzy \(A^*A\), która może pogarszać uwarunkowanie numeryczne.
+Przy liniowo niezależnych kolumnach \(A=QR\) daje odwracalną \(R\)
+i równanie \(Rx=Q^*y\) dla danych \(y\in K^m\).
+Przy niepełnym rzędzie pozostaje zadanie najmniejszych kwadratów
+dla osobliwej \(R\), bez zakładania jej odwracalności. Rozkład SVD
+uwidacznia rząd, jądro,
+wartości osobliwe oraz
+najlepszą aproksymację
+małego rzędu;
+pseudoodwrotność daje
+jednoznaczne rozwiązanie
+najmniejszych kwadratów
+o najmniejszej normie.
+Rozkład biegunowy oddziela
+dodatnio półokreśloną część
+\(|A|\) od częściowej izometrii.
+Stwierdzenia te dotyczą
+zastosowań matematycznych;
+pełne porównanie kosztów
+i stabilności algorytmów
+wymaga oddzielnej analizy
+numerycznej.
+\end{uwaga}
+
+\section{Podsumowanie}
+\label{sec:lin15-podsumowanie}
+
+Dla macierzy kwadratowej nad dowolnym ciałem rozkład PLU
+istnieje zawsze, a przy niezerowych wszystkich wiodących minorach
+istnieje jednoznaczny rozkład LU z ustaloną normalizacją.
+W dalszych wynikach przyjmujemy \(K\in\{\mathbb R,\mathbb C\}\).
+Macierz hermitowska dodatnio określona ma jednoznaczny rozkład
+Choleskiego \(H=LL^*\) z dolnotrójkątną \(L\) o dodatniej rzeczywistej przekątnej.
+Dla \(A\in\operatorname{Mat}_{m\times n}(K)\), \(m,n\in\mathbb N_0\),
+\(m\geq n\), istnieje zredukowany rozkład QR z ortonormalnymi
+kolumnami \(Q\) i nieujemną rzeczywistą przekątną \(R\).
+Przy niezależnych kolumnach i dodatniej przekątnej \(R\) zredukowany
+rozkład jest jednoznaczny; nie dotyczy to na ogół uzupełnienia do pełnego QR.
+
+Dla dowolnych \(m,n\in\mathbb N_0\) i dowolnego rzędu macierzy
+nad \(K\) istnieje rozkład według wartości osobliwych \(A=U\Sigma V^*\).
+Wartości osobliwe wyznaczają rząd, normę operatorową (dla standardowych
+norm wektorów) i normę Frobeniusa, a obcięcie SVD daje najlepsze
+przybliżenie macierzą rzędu co najwyżej \(k\) dla \(0\leq k\leq\min(m,n)\),
+\(k\in\mathbb N_0\).
+Rozkład Schmidta przenosi SVD na iloczyn tensorowy dwóch skończenie
+wymiarowych przestrzeni z iloczynem skalarnym nad tym samym \(K\).
+Dodatnie wartości osobliwe iloczynu Kroneckera są iloczynami par
+dodatnich wartości osobliwych czynników (z krotnościami), a pełną listę
+uzupełniamy zerami. Pseudoodwrotność Moore'a--Penrose'a daje rozwiązanie
+najmniejszych kwadratów o najmniejszej normie.
+Rozkład biegunowy \(A=W|A|\) oddziela dodatni pierwiastek \(A^*A\)
+od kanonicznej częściowej izometrii.
+Wszystkie wymienione wyniki obowiązują przy wskazanych założeniach
+dotyczących wymiaru, rzędu, ciała i określoności.

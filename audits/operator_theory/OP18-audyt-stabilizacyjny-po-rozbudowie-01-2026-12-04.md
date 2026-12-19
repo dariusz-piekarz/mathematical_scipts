@@ -1,0 +1,7 @@
+# OP18 — pierwsza pełna stabilizacja po rozbudowie, 04.12.2026
+
+Źródło 34ad26a8de48a45c90d2da28494e1fe3b71c5dd7, blob 0d6ef5371ec0f486b105d09d45fcb6abc9809bb4 niezmieniony od kontroli matematycznej f0d45d6. Ponownie sprawdzono 14 etykiet i 15 odsyłaczy oraz trzy przykłady. Nie stwierdzono nowej usterki matematycznej. W szczególności kompresja wszystkich potęg w modelu nilpotentnym zachodzi także dla n=0 i n=1, a minimalność obu modeli wynika z wyczerpania bazy przez orbitę e1. W modelu skalarnym d>0 zapewnia generowanie kolejnych wektorów bazowych.
+
+CI dla 34ad26a: książka OP 47320251009 success; terminologia 47320250921 success; bramka standardów 47320250955 success; aplikacja 47320250918 cancelled; AM1/AM2 skipped. Pobrano artefakt 15833915569. PDF 191 stron; końcowy log bez dopasowań Overfull, Undefined control sequence, undefined references, multiply-defined labels, Missing character, Reference/Citation undefined i linii zaczynających się od !. Wyrenderowano pdftoppm 120 dpi i obejrzano sześć stron OP18 (PDF 114–119, druk 108–113). Nie widać kolizji, obciętych wzorów ani błędnych numerów odsyłaczy. Przykład 18.11 przechodzi między stronami 112 i 113; przykłady 18.12 i 18.13 na stronie 113.
+
+Status: 1/2 pełnych czystych stabilizacji; wcześniejszy odczyt matematyczny bez zakończonego CI nie był zaliczony jako pełna stabilizacja. Następny krok: druga stabilizacja i odbiór OP18. Globalny odbiór aplikacji pozostaje otwarty. Nie przeprowadzono kompilacji lokalnej, wykorzystano artefakt CI właściwej rewizji.

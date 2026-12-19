@@ -1,0 +1,11 @@
+# RTPC-22 — naprawa techniczna i przekazanie centralne (14.12.2026)
+
+Kontynuacja raportu 2026-12-14-RTPC-22-skeptical-and-technical.md (commit 1d7b74ed0c8db1e1322950a1ee76efdb58858278). AGENTS odczytany. Źródło RTPC-22 nadal abae741bd98819c52b65116c024aacadcc3ec179; zachowane odbiory teorii 21/21 (2+1), dowodów 12/12, przykładów 2/2 (1+1), DK-01 23/23, bez ponawiania matematyki.
+
+- b0f07c0bb0fb7f53690ea63e76b18a0ff8e9850f: trzy kontrakty w tools/tests/test_functional_analysis_ch15b.py, blob 8319920e2527aa8c22df11d300de11ae5cb4d74e. Zbieżność punktowa i normowa, pierwszy lemat Borela–Cantellego z sumowalnością błędów i limsup, oba przekroje produktowo mierzalnego zbioru zerowego oraz zupełność miar czynników. Zachowano dotychczasowe testy numeryczne i negatywne. Sprawdzono 13 nowych literałów na aktualnym źródle. Rzeczywisty CI AF-15B 49237079957 zakończony success.
+- 3a04514e662f1098490c5578c868913c2abcc38f: pojedyncze rozstrzygnięcie REVIEW 8e6c26c300f13d90ecf7289759b1f3a9745b39cf3b5db729c0725fad257eab0f w catalog/math_standards_reviews.json (blob 17ff43dcf4fa26870b31e3dd0c9b8056f8f29786). RTPC-20:146 to jawnie opisana całka nieoznaczona; zmienna t podana, granice celowo nie występują. Źródło a714c6d9618d9ee7cbe2677e0b4502c53abd27f0 zgodne z przebiegiem 49170112769. Pozostałe wpisy rejestru zachowane.
+- Regresje migracyjne 49170112841 i produkcyjny indeks 49170112783 PASS na wcześniejszym wejściu matematycznym; nie uruchamiano ich ręcznie ponownie.
+- Na moment odczytu CI 49237079943 RTPC/FSG in_progress, 49237079961 FA full book in_progress, 49237128908 bramka notacji queued. Nie nadawano im PASS. Router z wcześniejszego runu 49170112779 zgłaszał niezarejestrowany complex_analysis_i; infrastruktura centralna, nie zmieniano jej.
+- PDF i formalne DG-01/E3 wymagają potwierdzenia aktualnych wejść i odbioru artefaktu. Rejestry formalne pozostają nieawansowane.
+
+Stan procesu: merytorycznie zakończony, przekazany do centralnego odbioru produkcyjnego zgodnie z AGENTS §2.1; zwolniono lokalny przydział merytoryczny RTPC-DK01-22-2026-12-13. Centralny zakres: odebrać istniejące przebiegi i PDF, rozliczyć router i rejestry na zgodnych wejściach. Nie uruchamiać nowych globalnych kontroli tylko ze względu na inny HEAD. Następny zakres RTPC-23, po rozliczeniu wcześniejszego in_progress i przydziału. Bez otwierania matematyki RTPC-22.

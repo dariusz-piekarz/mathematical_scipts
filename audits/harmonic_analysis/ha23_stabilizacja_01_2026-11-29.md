@@ -1,0 +1,5 @@
+# HA-23 — pierwsza stabilizacja i kontrola wizualna
+
+CI 46297567468, job 141454893890, wszystkie etapy success. Audytowany blob 7bbe45e35a023a3d28a349f5d7ca487e00d56b6d, 1882 wiersze, 21 etykiet. Preflight PASS, 33 importowane odsyłacze DT zweryfikowane, walidator migracji PASS, 8 testów regresji PASS. Rzeczywisty indeks tymczasowo aktywowanego Atlasu: 671 rozdziałów, 24 działy, 1074 odsyłacze czytelnicze, 0 błędnych. Kompilacja AF, DT, HA PASS; TOC i końcowy log bez błędów, przepełnień hbox/vbox, brakujących znaków, niezdefiniowanych odsyłaczy i wielokrotnych etykiet.
+
+Artefakt 15324143739: PDF 204 strony, 1596074 bajty. HA23 zaczyna się na s. 159, HA25 na s. 177. Pobrano artefakt i obejrzano renderowane strony 159–177 (19 stron, w tym obie strony graniczne). Nie stwierdzono widocznych kolizji, obciętych wzorów ani problemów na granicach rozdziałów. Kontrola wizualna dotyczy HA23, nie całej książki. Nie wprowadzano zmian w źródle. Pozostały drugi czysty przebieg na tym samym blobie, audyt kontrolny, aktywacja i regresje po aktywacji.

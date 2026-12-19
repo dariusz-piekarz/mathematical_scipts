@@ -1,0 +1,429 @@
+\section{Algorytmy szybkiej transformacji Fouriera}
+\label{sec:ha-fft}
+
+W HA-07 wprowadziliśmy dyskretną transformację Fouriera
+(DFT). Szybka transformacja Fouriera (FFT) nie jest inną
+transformatą: jest rodziną algorytmów obliczających DFT.
+Zachowujemy normalizację HA-07, w której transformata
+odwrotna zawiera czynnik $1/N$.
+
+\subsection{Rozkład Cooleya--Tukeya}
+
+\begin{twierdzenie}[Rozkład DFT dla parzystej długości]
+\label{thm:ha-fft-radix-two}
+Niech $N=2M$ i $\omega_N=e^{2\pi i/N}$.
+Niech $E$ i $O$ będą transformatami DFT długości $M$
+odpowiednio ciągów $(x_{2j})_{j=0}^{M-1}$
+i $(x_{2j+1})_{j=0}^{M-1}$. Wówczas dla $0\le k<M$
+zachodzi
+\[
+ X_k=E_k+\omega_N^{-k}O_k,\qquad
+ X_{k+M}=E_k-\omega_N^{-k}O_k.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dzielimy sumę definiującą DFT na indeksy parzyste
+i nieparzyste:
+\begin{align*}
+ X_k&=\sum_{j=0}^{M-1}x_{2j}\omega_N^{-2jk}
+ +\sum_{j=0}^{M-1}x_{2j+1}\omega_N^{-(2j+1)k}\\
+ &=\sum_{j=0}^{M-1}x_{2j}\omega_M^{-jk}
+ +\omega_N^{-k}\sum_{j=0}^{M-1}x_{2j+1}\omega_M^{-jk}.
+\end{align*}
+W drugiej równości wykorzystaliśmy $\omega_N^2=\omega_M$.
+Dla $0\le k<M$ otrzymujemy pierwszy wzór.
+Dla indeksu $k+M$ sumy definiujące $E$ i $O$
+przyjmują te same wartości, ponieważ
+$\omega_M^{-jM}=1$. Natomiast
+$\omega_N^{-(k+M)}=-\omega_N^{-k}$.
+Otrzymujemy zatem drugi wzór.
+\end{proof}
+
+Pary operacji $(a,b)\mapsto(a+wb,a-wb)$,
+gdzie $w=\omega_N^{-k}$, nazywa się operacjami
+motylkowymi. Jeden iloczyn $wb$ wystarcza do wyznaczenia
+obu współrzędnych.
+
+\begin{stwierdzenie}[Rozkład długości złożonej]
+\label{prop:ha-fft-composite}
+Niech $N=ab$, $a,b\ge1$. Dla $0\le r<a$ i $0\le s<b$
+połóżmy
+\[
+ Y_{r,s}=\sum_{q=0}^{b-1}x_{r+aq}\omega_b^{-qs}.
+\]
+Wówczas dla $0\le t<a$ zachodzi
+\[
+ X_{s+bt}=\sum_{r=0}^{a-1}
+ \omega_N^{-rs}Y_{r,s}\omega_a^{-rt}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Każdy indeks wejściowy ma jednoznacznie postać
+$j=r+aq$, a każdy indeks wyjściowy $k=s+bt$.
+Mamy
+\[
+ \frac{jk}{N}=\frac{rs}{ab}+\frac{rt}{a}
+             +\frac{qs}{b}+qt.
+\]
+Czynnik $e^{-2\pi iqt}$ jest równy $1$.
+Podstawiając rozkłady indeksów do definicji DFT
+i porządkując skończone sumy, otrzymujemy
+\[
+ X_{s+bt}=\sum_{r=0}^{a-1}
+ \omega_N^{-rs}\omega_a^{-rt}
+ \sum_{q=0}^{b-1}x_{r+aq}\omega_b^{-qs}.
+\]
+Wewnętrzna suma jest z definicji równa $Y_{r,s}$.
+\end{proof}
+
+Najpierw wykonujemy więc $a$ transformat długości $b$,
+mnożymy współczynniki przez odpowiednie pierwiastki
+z jedności, a następnie wykonujemy $b$ transformat
+długości $a$. Powtarzanie rozkładu dla kolejnych
+czynników długości prowadzi do algorytmów mieszanych.
+Dla długości pierwszej rozkład ten nie daje nietrywialnej
+faktoryzacji.
+
+\subsection{Złożoność algorytmu o podstawie dwa}
+
+\begin{twierdzenie}[Koszt FFT dla długości będącej potęgą dwójki]
+\label{thm:ha-fft-complexity}
+Niech $N=2^m$, $m\in\N_0$. Jeżeli czynniki
+$\omega_{2^j}^{-k}$ są dostępne, rekurencyjna FFT
+oparta na Twierdzeniu~\ref{thm:ha-fft-radix-two}
+wykonuje $Nm$ dodawań lub odejmowań i $Nm/2$
+mnożeń zespolonych w modelu, w którym liczymy
+również mnożenie przez $1$. Jej koszt wynosi
+$O(N\log N)$ dla $N\ge2$.
+\end{twierdzenie}
+\begin{proof}
+Dla $N=1$ transformata jest identycznością,
+więc liczby operacji są zerowe.
+Dla $N=2M$ wykonujemy dwie transformaty długości $M$,
+a następnie $M$ operacji motylkowych.
+Każda z nich wymaga jednego mnożenia oraz
+jednego dodawania i jednego odejmowania.
+Jeżeli $A(N)$ i $B(N)$ oznaczają odpowiednie liczby
+operacji, mamy
+\[
+ A(N)=2A(N/2)+N,\qquad
+ B(N)=2B(N/2)+N/2.
+\]
+Indukcyjnie, dla $N=2^m$, otrzymujemy
+\begin{align*}
+ A(N)&=2(N/2)(m-1)+N=Nm,\\
+ B(N)&=2(N/2)(m-1)/2+N/2=Nm/2.
+\end{align*}
+Ponieważ $m=\log_2N$, obie liczby są rzędu
+$N\log N$. W porównaniu z $N^2$ iloczynów
+bezpośredniej DFT oszczędność wynika z wielokrotnego
+używania tych samych wyników krótszych transformat.
+\end{proof}
+
+\begin{przyklad}[FFT czterech próbek]
+\label{ex:ha-fft-four}
+Dla $x=(1,2,0,-1)$ najpierw tworzymy
+$x_{\mathrm{parz}}=(1,0)$ i $x_{\mathrm{nieparz}}=(2,-1)$.
+DFT długości $2$ ma postać $(a,b)\mapsto(a+b,a-b)$,
+zatem $E=(1,1)$, $O=(1,3)$.
+Dla $k=0$ czynnik $\omega_4^{-k}$ wynosi $1$,
+a dla $k=1$ wynosi $-i$. Wobec tego
+\begin{align*}
+ X_0&=E_0+O_0=2,& X_2&=E_0-O_0=0,\\
+ X_1&=E_1-iO_1=1-3i,& X_3&=E_1+iO_1=1+3i.
+\end{align*}
+Wynik jest zgodny z bezpośrednim rachunkiem HA-07.
+W rozpatrywanym modelu wykonano $8$ dodawań
+lub odejmowań i $4$ mnożenia. Bezpośrednia DFT
+długości $4$ wymagałaby $16$ mnożeń i $12$ dodawań.
+\end{przyklad}
+
+\subsection{Transformata odwrotna i implementacja}
+
+\begin{stwierdzenie}[Odwrotna FFT przez sprzężenie]
+\label{prop:ha-fft-inverse}
+Dla każdego $X\in\C^N$ zachodzi
+\[
+ \mathcal F_N^{-1}X=N^{-1}\overline{
+ \mathcal F_N(\overline X)}.
+\]
+Zatem odwrotną DFT można obliczać tym samym algorytmem
+FFT, wykonując dodatkowo sprzężenia oraz skalowanie.
+\end{stwierdzenie}
+\begin{proof}
+Współrzędna o indeksie $j$ prawej strony jest równa
+\[
+ \frac1N\overline{\sum_{k=0}^{N-1}
+ \overline{X_k}\omega_N^{-kj}}
+ =\frac1N\sum_{k=0}^{N-1}X_k\omega_N^{kj}.
+\]
+Jest to dokładnie wzór odwrotny DFT z HA-07.
+Sprzężenia i skalowanie wymagają $O(N)$ operacji,
+więc dla $N=2^m$, $m\ge1$, odwrotna FFT ma również
+koszt $O(N\log N)$.
+\end{proof}
+
+Poniższy kod w Pythonie realizuje rozkład parzystych
+i nieparzystych indeksów. Dopuszcza wyłącznie dodatnie
+długości będące potęgami dwójki. Jest to implementacja
+dydaktyczna; w obliczeniach numerycznych stosuje się
+zwykle zoptymalizowane biblioteki.
+
+\begin{lstlisting}[style=python,caption={Rekurencyjna FFT i transformata odwrotna.}]
+import cmath
+import math
+
+def fft(x):
+    n = len(x)
+    if n == 0 or n & (n - 1):
+        raise ValueError("Length must be a power of two")
+    if n == 1:
+        return [complex(x[0])]
+    even = fft(x[::2])
+    odd = fft(x[1::2])
+    m = n // 2
+    out = [0j] * n
+    for k in range(m):
+        w = cmath.exp(-2j * math.pi * k / n)
+        z = w * odd[k]
+        out[k] = even[k] + z
+        out[k + m] = even[k] - z
+    return out
+
+def ifft(x):
+    y = fft([complex(z).conjugate() for z in x])
+    return [z.conjugate() / len(y) for z in y]
+
+def dft(x):
+    n = len(x)
+    return [sum(x[j] * cmath.exp(-2j * math.pi * j*k/n)
+                for j in range(n)) for k in range(n)]
+
+for x in ([1, 2, 0, -1], [1j, 2, 3j, 4, 5, 6, 7, 8]):
+    y = fft(x)
+    assert max(abs(a-b) for a,b in zip(y, dft(x))) < 1e-10
+    assert max(abs(a-b) for a,b in zip(ifft(y), x)) < 1e-10
+\end{lstlisting}
+
+Poprawność funkcji \texttt{fft} wynika z indukcji
+względem długości: przypadek $N=1$ jest definicją,
+a krok indukcyjny stanowi
+Twierdzenie~\ref{thm:ha-fft-radix-two}.
+Poprawność \texttt{ifft} wynika ze
+Stwierdzenia~\ref{prop:ha-fft-inverse}.
+Porównanie numeryczne dopuszcza tolerancję, ponieważ
+arytmetyka zmiennoprzecinkowa nie jest arytmetyką dokładną.
+
+\subsection{Próbkowanie i aliasing}
+
+\begin{stwierdzenie}[Aliasing częstotliwości]
+\label{prop:ha-fft-aliasing}
+Niech $h>0$ oznacza krok próbkowania.
+Dwie funkcje $e^{2\pi i f t}$ oraz $e^{2\pi i g t}$
+mają identyczne próbki dla wszystkich $t=jh$,
+$j\in\mathbb Z$, wtedy i tylko wtedy, gdy
+$(f-g)h\in\mathbb Z$.
+\end{stwierdzenie}
+\begin{proof}
+Równość próbek dla $j=1$ jest równoważna
+$e^{2\pi i(f-g)h}=1$, czyli $(f-g)h\in\mathbb Z$.
+Odwrotnie, jeśli $(f-g)h$ jest liczbą całkowitą,
+to $j(f-g)h$ jest liczbą całkowitą dla każdego $j$,
+więc iloraz obu próbek jest równy $1$.
+\end{proof}
+
+Częstotliwość próbkowania wynosi $f_s=1/h$.
+Przy reprezentacji w przedziale
+$[-f_s/2,f_s/2)$ każdy ciąg próbek pojedynczej
+harmonicznej wyznacza dokładnie jednego przedstawiciela
+klasy częstotliwości modulo $f_s$.
+
+\begin{przyklad}[Nierozróżnialne częstotliwości]
+\label{ex:ha-fft-aliasing}
+Przy częstotliwości próbkowania $f_s=8$ i $h=1/8$
+częstotliwości $3$ oraz $11$ mają identyczne próbki:
+\[
+ e^{2\pi i\,11j/8}=e^{2\pi i\,3j/8}e^{2\pi ij}
+ =e^{2\pi i\,3j/8}.
+\]
+Dla $N=8$ wspólny wektor próbek ma DFT równą $8$
+przy $k=3$ i zerową przy pozostałych indeksach,
+co wynika z ortogonalności charakterów HA-07.
+Dla rzeczywistych cosinusów dodatkowo
+$\cos(2\pi\,5j/8)=\cos(2\pi\,3j/8)$, ponieważ
+$5\equiv-3\pmod8$ i cosinus jest parzysty.
+Ich DFT ma wartość $4$ przy $k=3,5$ oraz zero poza
+tymi indeksami. Nie można z samych próbek rozstrzygnąć,
+która z tych częstotliwości występowała przed próbkowaniem.
+\end{przyklad}
+
+\subsection{Twierdzenie o próbkowaniu Shannona}
+
+\begin{twierdzenie}[Rekonstrukcja funkcji o ograniczonym widmie]
+\label{thm:ha-fft-shannon}
+Niech $B>0$, $F\in L^2([-B,B])$ i
+\[
+ f(t)=\int_{-B}^B F(\xi)e^{2\pi i t\xi}
+ \,\mathrm d\lambda_1(\xi).
+\]
+Przyjmijmy $\operatorname{sinc}(u)=\sin(\pi u)/(\pi u)$
+dla $u\ne0$ i $\operatorname{sinc}(0)=1$.
+Wówczas
+\[
+ f(t)=\sum_{n\in\mathbb Z}f\left(\frac{n}{2B}\right)
+ \operatorname{sinc}(2Bt-n).
+\]
+Szereg jest bezwzględnie zbieżny dla każdego $t$,
+a sumy po skończonych zbiorach indeksów zbiegają
+jednostajnie na $\R$, niezależnie od kolejności.
+\end{twierdzenie}
+\begin{proof}
+Ponieważ przedział $[-B,B]$ ma skończoną miarę,
+nierówność Cauchy'ego--Schwarza daje $F\in L^1$;
+całka definiująca $f$ istnieje dla każdego $t$.
+W przestrzeni $L^2([-B,B])$ układ
+\[
+ e_n(\xi)=(2B)^{-1/2}e^{-2\pi i n\xi/(2B)}
+ \qquad(n\in\mathbb Z)
+\]
+jest bazą ortonormalną: otrzymujemy ją z bazy
+trygonometrycznej na torusie przez liniową zmianę
+zmiennej $\theta=\pi\xi/B$ i zmianę znaku indeksu.
+Współczynniki $F$ w tej bazie wynoszą
+\[
+ \langle F,e_n\rangle
+ =(2B)^{-1/2}f(n/(2B)).
+\]
+Niech $A\subset\mathbb Z$ będzie skończony
+i niech $F_A=\sum_{n\in A}\langle F,e_n\rangle e_n$.
+Z zupełności bazy $F_A\to F$ w $L^2$
+po skończonych zbiorach skierowanych przez inkluzję.
+Dla każdego $t$ mamy
+\[
+ \left|\int_{-B}^B(F-F_A)(\xi)e^{2\pi it\xi}
+ \,\mathrm d\lambda_1(\xi)\right|
+ \le\sqrt{2B}\,\|F-F_A\|_2.
+\]
+Prawa strona jest niezależna od $t$, więc
+zbieżność rekonstruowanych sum jest jednostajna.
+Dla pojedynczego wyrazu
+\begin{align*}
+ \int_{-B}^B e_n(\xi)e^{2\pi it\xi}
+ \,\mathrm d\lambda_1(\xi)
+ &=\sqrt{2B}\,\operatorname{sinc}(2Bt-n).
+\end{align*}
+Równość wynika z całkowania wykładnika;
+dla $t=n/(2B)$ całka przed skalowaniem wynosi $2B$.
+Wstawiając współczynniki, otrzymujemy żądany szereg.
+Ponadto Parseval dla $F$ daje
+$\sum_n|f(n/(2B))|^2=2B\|F\|_2^2$.
+Parseval zastosowany do funkcji
+$g_t(\xi)=e^{-2\pi it\xi}$ daje
+\[
+ 2B=\|g_t\|_2^2
+ =\sum_{n\in\mathbb Z}|\langle g_t,e_n\rangle|^2
+ =2B\sum_{n\in\mathbb Z}|\operatorname{sinc}(2Bt-n)|^2.
+\]
+W ostatniej równości wykorzystaliśmy obliczoną wyżej
+całkę, biorąc jej sprzężenie zespolone.
+Dla każdego skończonego $A\subset\mathbb Z$
+nierówność Cauchy'ego--Schwarza daje
+\[
+ \sup_{t\in\R}
+ \sum_{n\notin A}|f(n/(2B))\operatorname{sinc}(2Bt-n)|
+ \le
+ \left(\sum_{n\notin A}|f(n/(2B))|^2\right)^{1/2}.
+\]
+Prawa strona dąży do zera, gdy $A$ rośnie do $\mathbb Z$.
+W szczególności szereg jest bezwzględnie zbieżny
+w każdym punkcie, a jego ogony bezwzględne
+dążą jednostajnie do zera.
+\end{proof}
+
+\begin{przyklad}[Rekonstrukcja z pojedynczej niezerowej próbki]
+\label{ex:ha-fft-shannon-sinc}
+Niech $F(\xi)=1/(2B)$ na $[-B,B]$. Bezpośrednio
+\[
+ f(t)=\frac1{2B}\int_{-B}^B e^{2\pi it\xi}
+ \,\mathrm d\lambda_1(\xi)=\operatorname{sinc}(2Bt).
+\]
+Dla $t=0$ całka wynosi $1$, a dla $t\ne0$ obliczenie
+wykładnika daje $\sin(2\pi Bt)/(2\pi Bt)$.
+Zatem $f(n/(2B))=0$ dla $n\ne0$ i $f(0)=1$.
+We wzorze Shannona pozostaje dokładnie wyraz
+$\operatorname{sinc}(2Bt)$. Warunek o ograniczonym
+widmie jest istotny: bez niego przykład aliasingu
+pokazuje brak jednoznaczności rekonstrukcji.
+\end{przyklad}
+
+\subsection{Skończone okna i przeciek widma}
+
+DFT skończonego fragmentu próbek odpowiada analizie
+jego okresowego przedłużenia. Jeżeli obserwowana
+częstotliwość nie należy do siatki $k f_s/N$, energia
+może być rozłożona między wieloma współczynnikami.
+Zjawisko to nazywamy przeciekiem widma.
+
+\begin{stwierdzenie}[DFT harmonicznej spoza siatki]
+\label{prop:ha-fft-leakage}
+Niech $x_j=e^{2\pi i\alpha j/N}$, $0\le j<N$,
+gdzie $\alpha\in\R$. Dla $k=0,\ldots,N-1$ mamy
+\[
+ X_k=\begin{cases}
+ N,&\alpha-k\in N\mathbb Z,\\
+ \dfrac{1-e^{2\pi i\alpha}}{1-e^{2\pi i(\alpha-k)/N}},
+   &\alpha-k\notin N\mathbb Z.
+ \end{cases}
+\]
+Jeżeli $\alpha\notin\mathbb Z$, to wszystkie współczynniki
+są niezerowe i
+\[
+ |X_k|=\frac{|\sin(\pi(\alpha-k))|}
+ {|\sin(\pi(\alpha-k)/N)|}.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Po podstawieniu do definicji DFT otrzymujemy sumę
+geometryczną z ilorazem
+$q=e^{2\pi i(\alpha-k)/N}$.
+Dla $q=1$ każdy składnik jest równy $1$.
+W pozostałym przypadku suma wynosi $(1-q^N)/(1-q)$.
+Ponieważ $k$ jest całkowite, $q^N=e^{2\pi i\alpha}$.
+To daje pierwszy wzór.
+Dla $\alpha\notin\mathbb Z$ licznik i mianownik
+są niezerowe. Stosujemy tożsamość
+$|1-e^{i\theta}|=2|\sin(\theta/2)|$,
+wynikającą z wyłączenia czynnika $e^{i\theta/2}$.
+\end{proof}
+
+\begin{przyklad}[Okno okresowe Hanna]
+\label{ex:ha-fft-hann}
+Dla $N\ge4$ niech
+$w_j=\frac12-\frac12\cos(2\pi j/N)$.
+Po rozwinięciu cosinusa dostajemy
+\[
+ w_j=\tfrac12-\tfrac14\omega_N^j-\tfrac14\omega_N^{-j}.
+\]
+Po podstawieniu do definicji DFT mamy
+\[
+ W_k=\frac12\sum_{j=0}^{N-1}\omega_N^{-jk}
+ -\frac14\sum_{j=0}^{N-1}\omega_N^{j(1-k)}
+ -\frac14\sum_{j=0}^{N-1}\omega_N^{-j(1+k)}.
+\]
+Ortogonalność charakterów daje
+$W_0=N/2$, $W_1=W_{N-1}=-N/4$, a pozostałe
+współczynniki są zerowe, ponieważ każda suma jest
+równa $N$ tylko dla odpowiednio $k=0,1,N-1$.
+Jeżeli $x_j=\omega_N^{\ell j}$, to
+$(\mathcal F_N(wx))_k=W_{k-\ell}$.
+Wynika to z własności modulacji lub z twierdzenia
+o splocie dla DFT iloczynu współrzędnych.
+Dla $N=8$, $\ell=3$ otrzymujemy wartości
+$4$ przy $k=3$, $-2$ przy $k=2,4$, i zero poza nimi.
+Dla okna prostokątnego $w_j=1$ mielibyśmy tylko
+wartość $8$ przy $k=3$.
+Okno zmienia więc amplitudę i szerokość głównego
+maksimum. W praktyce dobór okna oznacza kompromis
+między rozdzielczością a tłumieniem bocznych maksimów;
+nie usuwa on aliasingu spowodowanego próbkowaniem.
+\end{przyklad}

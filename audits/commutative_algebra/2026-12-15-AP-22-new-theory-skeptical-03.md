@@ -1,0 +1,30 @@
+# AP-22 — sceptyczny odbiór nowej teorii (3. przejście)
+
+Data: 2026-12-15. Gałąź: ap-22-inactive-draft-2026-12-15.
+Źródło: drafts/pl/commutative_algebra/22-rozniczki-kahlera-gladkosc-formalna-i-etale.tex, blob 9056bcfa587175f75a1a0d3e67db81a580462ee6. Obie stabilizacje dotyczyły identycznego blobu; ostatni raport 8d47bca914196757819f51f7fc8d1ac76ffb9c99.
+Zakres: 18 nowych jednostek (12 środowisk proof, 2 przykłady, dodatkowy argument jednoznaczności). Historyczne st:kahler, ga:st:jacobian-lifting i konstrukcja KAT-09 nie otrzymują ponownego odbioru dowodu. Testy poniżej są ręcznymi próbami matematycznymi, nie uruchomieniami CI.
+
+| Jednostka | Próba obalenia / granica | Wynik |
+|---|---|---|
+| ap:def:relative-derivation | R=Z, A=F_p: nieinjektywna mapa strukturalna jest dopuszczona, wszystkie derywacje względne zerowe. Nie ma ukrytego założenia charakterystyki zero. | PASS |
+| ap:def:kahler-universal | Dodanie dowolnego niezerowego summandu do modułu reprezentującego z niezmienioną derywacją łamałoby jednoznaczność faktoryzacji (projekcja na dodatkowy summand), więc własność istotnie eliminuje nadmiar. Konstrukcja i naturalność pozostają zależnością KAT-09; bez nowego odbioru tej zależności. | PASS |
+| ap:st:kahler-polynomial | P=F_p[x_1,x_2,...], dowolna rodzina wartości D(x_i)=1: nadal istnieje derywacja, gdyż każdy wielomian ma skończone wsparcie zmiennych; d(x_i^p)=0 nie wymusza dx_i=0. Suma prosta, nie produkt. | PASS |
+| ap:tw:kahler-localization | A=k[x,y]/(xy), S={1,x,x²,...}: obraz y znika, a relacja y dx+x dy=0 po odwróceniu x wymusza dy=0. Lokalizacja daje k[x,x^{-1}] dx; konstrukcja przez rozszerzenie rozszczepione nie wymaga injektywności. | PASS |
+| ap:tw:kahler-base-change | R=Z, A=Z[x], R'=F_p, niepłaska zmiana bazy: obie strony F_p[x] dx. Bardziej skrajnie A=Z/2, R'=Z/3: B=0, obie strony zerowe. Bilans nie wymaga płaskości ani zachowania injekcji. | PASS |
+| ap:tw:kahler-conormal | I=P oraz I=0: odpowiednio ciąg zerowy i izomorfizm. Przy P=k[x], I=(x²), char k≠2, niezerowa klasa x w A≅I/I² leży w jądrze mnożenia przez 2x; pokazuje to, że nawet regularny generator nie zapewnia injektywności. Teza ograniczona do prawostronnej dokładności. | PASS |
+| ap:ex:kahler-conormal-not-injective | Dla k=F_2, I=(x²) klasa x² w I/I² nie znika, ale d(x²)=0; cel jest niezerowy i pierwsza strzałka rzeczywiście zerowa. | PASS |
+| ap:def:standard-smooth | R=k, F=xy−1, minor y odwracalny dopiero w ilorazie, co wystarcza. Przykład nie utożsamia gładkości lokalnej ze standardową prezentacją globalną. | PASS |
+| ap:st:standard-smooth-finite-presentation | Lokalizacja k[x,y]/(xy) względem x (minor ∂(xy)/∂y=x jest odwracalny po lokalizacji): dołączenie t z xt=1 eliminuje y także przy dzielniku zera. Mechanizm skończonej prezentacji nie wymaga noetherowskości. | PASS |
+| ap:tw:standard-smooth-differentials | A=k[x,y]/(xy−1), minor y: dy=−(y/x)dx lub dx=−(x/y)dy, zależnie od wybranej kolumny. Wybierając kolumnę odpowiadającą zmiennej x (wpis y), otrzymujemy bazę dy; test potwierdza kierunek transpozycji i znak eliminacji. Dla r=n baza pusta. | PASS |
+| ap:st:standard-smooth-base-change | A=Z[x,1/2], R'=F_2: A'=0, prezentacja lokalizuje 0, formalnie zgodna z przyjętą konwencją unitalnego pierścienia zerowego. A=Z[x], R'=F_p: standardowa prezentacja zachowana mimo niepłaskiej bazy. | PASS |
+| ap:st:standard-smooth-composition | B=k[x]_x, A=B[y]/(y−x^{-1}): po usunięciu mianownika równanie xy−1; minor względem y to x, odwracalny w złożonej prezentacji. Sprawdza czynnik g^{d_i}, bez różniczkowania odwrotności po zmiennej y. Ogólny blok dolny lewy nie ma wpływu na wyznacznik. | PASS |
+| ap:def:formal-smooth-etale | Rozdzielono istnienie od jedyności. Algebra k[x] nad k dopuszcza wiele podniesień do k[epsilon]/(epsilon²); nie jest więc formalnie étale mimo standardowej gładkości. | PASS |
+| ap:st:formal-square-zero-test | C=k[t]/(t³), J=(t): J²≠0, lecz oba kolejne jądra J/J² i J²/J³ mają kwadrat zerowy. Indukcja jest skończona i nie dotyczy dowolnego ideału nil (bez wspólnego wykładnika). | PASS |
+| ap:cor:standard-formal-smooth | Z twierdzenia historycznego wynika istnienie dla każdej standardowej prezentacji i jedyność tylko po wyborze prezentacji kwadratowej r=n; redukcja do kwadratu zerowego zachowuje oba warunki. Nie stosowano odwrotności twierdzenia. | PASS |
+| ap:st:formal-lift-difference | A=k[x], C=k[epsilon]/(epsilon²), J=(epsilon), x↦0 mod J: podniesienia x↦c epsilon są parametryzowane przez Hom_A(A dx,J)≅J. Działanie na J nie zależy od wybranego podniesienia. Bez założenia istnienia bijekcja może być fałszywa; tekst wyraźnie je zawiera. | PASS |
+| ap:tw:formal-unramified-differentials | A=k[x]/(x^p), char k=p: Omega≅A dx≠0, więc dwa różne podniesienia do A⊕Omega rzeczywiście wykrywają niejednoznaczność. Z kolei iloraz R→R/I ma Omega=0, choć podniesień może w ogóle nie być. Teza nie utożsamia nierozgałęzioności z étale. | PASS |
+| ap:ex:zero-differentials-not-formally-smooth | R=k[t], A=k, C=k[t]/(t²): abstrakcyjny homomorfizm k→C istnieje, lecz nie jako homomorfizm R-algebr zgodny ze strukturą R→C. To dokładnie przeszkoda wymagana przez definicję. | PASS |
+
+Granice zakresu: nie dowodzi się tu płaskości standardowo gładkich algebr, pełnej charakteryzacji gładkości przez skończoną prezentację i formalną gładkość, ani globalnej standardowej prezentacji dla każdej gładkiej algebry. Nie wprowadzano tych twierdzeń jako wniosków. Termin „standardowo étale” oznacza w tym rozdziale jawnie zdefiniowaną kwadratową prezentację Jacobiego.
+
+Wynik: PASS 18/18 jednostek, 12/12 nowych dowodów w rozumieniu sceptycznego sprawdzenia tez i ich granic na podstawie dwóch stabilizacji tego samego źródła, 2/2 przykłady. Nie znaleziono kontrprzykładu do sformułowanych tez ani koniecznej poprawki źródła. Nie wykonano nowego pełnego odbioru historycznych dowodów. Nie uruchomiono resolvera, kompilacji, E3/DG-01 ani aktywacji; statusy zewnętrznych zależności pozostają nienadane. Następny etap: przygotowanie mapy migracyjnej i odbiór E3/DG-01 według rzeczywistych rejestrów i wcześniejszych świadectw, następnie integracja centralna.

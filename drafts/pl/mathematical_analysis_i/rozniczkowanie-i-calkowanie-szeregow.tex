@@ -1,0 +1,396 @@
+% Projekt roboczy — nie jest wejściem aktywnego tomu.
+% AM1-22: po twierdzeniu Lagrange'a i dotychczasowych zastosowaniach.
+% AM1-30: po wzorze Newtona--Leibniza, przed reprezentacjami całkowymi logarytmu i arcusa tangensa.
+% Przykłady korzystają z tego wzoru, więc nie wolno wstawić całego bloku wcześniej.
+% Najpierw przenieść z AM1-33 istniejące twierdzenie
+% ma1:thm:riemann-uniform-limit wraz z dowodem, bez zmiany etykiety.
+% Przenieść także przykład ma1:ex:parameter-moving-spike z rysunkiem.
+% W AM1-33 zachować wniosek ma1:cor:parameter-uniform-limit.
+% Stan: projekt przed pełną stabilizacją 2+1.
+
+\section{Różniczkowanie ciągów i szeregów funkcyjnych}
+Zbieżność jednostajna pozwala zachować ciągłość (twierdzenie
+\ref{ma1:thm:uniform-continuity-limit}), lecz sama nie zapewnia
+różniczkowalności granicy. Potrzebna jest kontrola pochodnych.
+Na przedziale domkniętym pochodne na końcach rozumiemy jednostronnie.
+
+\begin{twierdzenie}[Granica ciągu funkcji różniczkowalnych]
+\label{ma1:thm:uniform-derivative-limit}
+Niech $a<b$, $I=[a,b]$ i $f_n:I\to\R$ będą różniczkowalne.
+Załóżmy, że dla pewnego $p\in I$ ciąg $(f_n(p))$ jest zbieżny,
+a ciąg $(f_n')$ dąży jednostajnie na $I$ do funkcji $g:I\to\R$.
+Wtedy $(f_n)$ dąży jednostajnie na $I$ do różniczkowalnej
+funkcji $f$, przy czym $f'=g$ na $I$. Jeżeli wszystkie $f_n'$
+są ciągłe, to także $f'$ jest ciągła.
+\end{twierdzenie}
+\begin{proof}
+Dla dostatecznie dużych $m,n$ supremum różnicy pochodnych jest skończone z jednostajnej zbieżności względem $g$.
+Dla takich $m,n$ i $x\ne p$ stosujemy twierdzenie Lagrange'a
+\ref{ma1:thm:lagrange} do $f_m-f_n$ na przedziale o końcach
+$p,x$. Funkcja jest ciągła na tym przedziale i różniczkowalna
+w jego wnętrzu. Otrzymujemy
+\[
+ |f_m(x)-f_n(x)|\le |f_m(p)-f_n(p)|
+ +|x-p|\sup_{t\in I}|f_m'(t)-f_n'(t)|.
+\]
+Dla $x=p$ nierówność zachodzi bez stosowania twierdzenia.
+Dla ustalonego $\varepsilon>0$ wybieramy $N$ tak, by dla
+$m,n\ge N$ pierwszy składnik był mniejszy niż $\varepsilon/2$,
+a supremum w drugim mniejsze niż $\varepsilon/(2(b-a))$.
+Istnienie $N$ wynika z kryterium Cauchy'ego dla wartości w $p$
+oraz z jednostajnej zbieżności pochodnych, przez nierówność
+trójkąta względem $g$. Kryterium
+\ref{ma1:thm:uniform-cauchy} daje jednostajną zbieżność do $f$.
+
+Ustalmy $y\in I$ i $\varepsilon>0$. Wybieramy $n$ tak duże,
+aby dla każdego $m\ge n$ zachodziły
+\[
+ \sup_{t\in I}|f_m'(t)-f_n'(t)|\le\varepsilon,
+ \qquad |f_n'(y)-g(y)|\le\varepsilon.
+\]
+Dla dowolnego $x\ne y$ z $I$ twierdzenie Lagrange'a dla
+$f_m-f_n$ na odcinku o końcach $x,y$ daje
+\[
+ \left|\frac{f_m(x)-f_m(y)}{x-y}
+ -\frac{f_n(x)-f_n(y)}{x-y}\right|\le\varepsilon .
+\]
+Przechodząc do granicy $m\to\infty$ przy ustalonych $x,y$,
+otrzymujemy tę samą nierówność z $f$ zamiast $f_m$.
+Dla ustalonego $n$ z różniczkowalności $f_n$ w $y$ istnieje
+$\delta>0$ takie, że dla $x\in I$, $0<|x-y|<\delta$,
+\[
+ \left|\frac{f_n(x)-f_n(y)}{x-y}-f_n'(y)\right|<\varepsilon.
+\]
+Sumując trzy oszacowania, dostajemy
+\[
+ \left|\frac{f(x)-f(y)}{x-y}-g(y)\right|\le3\varepsilon.
+\]
+Dowolność $\varepsilon$ daje $f'(y)=g(y)$, na końcach
+jednostronnie. Jeżeli pochodne są ciągłe, ich granica
+jednostajna jest ciągła na mocy
+\ref{ma1:thm:uniform-continuity-limit}.
+\end{proof}
+
+\begin{przyklad}[Zbieżność wartości i pochodnych]
+\label{ma1:ex:uniform-derivative-positive}
+Na $[-1,1]$ niech $f_n(x)=x^2+x/n$. Mamy $f_n(0)=0$,
+a $f_n'(x)=2x+1/n$. Supremum modułu różnicy pochodnych
+od $g(x)=2x$ wynosi $1/n$, zatem twierdzenie
+\ref{ma1:thm:uniform-derivative-limit} daje różniczkowalną
+granicę z pochodną $2x$. Ponieważ
+$|f_n(x)-x^2|\le1/n$, granicą jest $f(x)=x^2$.
+\end{przyklad}
+
+\begin{przyklad}[Rola obu założeń]
+\label{ma1:ex:uniform-derivative-hypotheses}
+Na $[-1,1]$ ciąg $f_n(x)=n$ ma pochodne identycznie zerowe,
+ale w żadnym punkcie nie ma skończonej granicy wartości.
+Nie można zatem opuścić warunku w punkcie bazowym.
+
+Sama jednostajna zbieżność funkcji również nie wystarcza.
+Niech $h_n(x)=\sqrt{x^2+1/n^2}$. Każda $h_n$ jest
+różniczkowalna, ponieważ argument pierwiastka jest dodatni.
+Z nierówności
+$|x|\le\sqrt{x^2+1/n^2}\le |x|+1/n$ wynika jednostajna
+zbieżność do $|x|$. Druga nierówność wynika z podniesienia
+obu nieujemnych stron do kwadratu.
+Granica nie jest różniczkowalna w zerze, bo jej iloraz
+różnicowy jest równy $1$ dla $x>0$ i $-1$ dla $x<0$.
+Pochodne $h_n'(x)=x/\sqrt{x^2+1/n^2}$ mają granicę
+punktową równą $1$ dla $x>0$, $-1$ dla $x<0$ i $0$ w zerze.
+Ta granica nie jest ciągła w zerze, więc z twierdzenia
+\ref{ma1:thm:uniform-continuity-limit} zbieżność ciągłych
+pochodnych nie jest jednostajna.
+\end{przyklad}
+
+\begin{wniosek}[Różniczkowanie szeregu funkcyjnego]
+\label{ma1:cor:termwise-differentiation}
+Niech $u_n:[a,b]\to\R$, $n\ge0$, będą różniczkowalne,
+$a<b$. Jeżeli $\sum_{n=0}^\infty u_n(p)$ jest zbieżny
+dla pewnego $p\in[a,b]$ oraz $\sum_{n=0}^\infty u_n'$
+jest jednostajnie zbieżny na $[a,b]$, to szereg $\sum u_n$
+jest jednostajnie zbieżny, jego suma $S$ jest różniczkowalna i
+\[
+ S'(x)=\sum_{n=0}^\infty u_n'(x),\qquad x\in[a,b].
+\]
+Na przedziale otwartym $J\subset\R$ wystarczy jednostajna
+zbieżność szeregu pochodnych na każdym domkniętym ograniczonym
+podprzedziale $J$ oraz zbieżność szeregu w jednym punkcie $p\in J$.
+Wtedy szereg funkcji jest jednostajnie zbieżny na każdym
+takim podprzedziale, a wzór na pochodną zachodzi na $J$.
+\end{wniosek}
+\begin{proof}
+Dla sum częściowych $S_N=\sum_{n=0}^N u_n$ liniowość
+pochodnej daje $S_N'=\sum_{n=0}^N u_n'$. Założenia
+wniosku są dokładnie założeniami twierdzenia
+\ref{ma1:thm:uniform-derivative-limit} dla $(S_N)$.
+W przypadku przedziału otwartego, dla dowolnego
+domkniętego ograniczonego podprzedziału $K=[c,d]\subset J$
+stosujemy wynik na $[\min(c,p),\max(d,p)]\subset J$.
+Jeżeli ten przedział jest jednopunktowy, powiększamy go
+do niezdegenerowanego domkniętego podprzedziału $J$.
+Ograniczenie zbieżności jednostajnej do $K$ daje tezę o zbieżności.
+Każdy punkt $J$ należy do wnętrza pewnego takiego przedziału,
+więc wzór na pochodną zachodzi w każdym punkcie $J$.
+\end{proof}
+
+\begin{przyklad}[Szereg o zbieżnych pochodnych]
+\label{ma1:ex:termwise-differentiation}
+Na $\R$ niech $u_n(x)=\sin(nx)/n^3$ dla $n\ge1$.
+Mamy $u_n(0)=0$ oraz $u_n'(x)=\cos(nx)/n^2$.
+Ponieważ $|u_n'(x)|\le1/n^2$ i szereg majorant jest
+zbieżny, kryterium Weierstrassa \ref{ma1:thm:weierstrass-test}
+zapewnia jednostajną zbieżność szeregu pochodnych na $\R$.
+Przyjmując dodatkowo $u_0=0$, spełniamy konwencję indeksowania wniosku.
+Wniosek \ref{ma1:cor:termwise-differentiation} daje
+\[
+ \left(\sum_{n=1}^\infty\frac{\sin(nx)}{n^3}\right)'
+ =\sum_{n=1}^\infty\frac{\cos(nx)}{n^2}.
+\]
+W szczególności pochodna sumy w zerze wynosi
+$\sum_{n=1}^\infty 1/n^2$; nie potrzebujemy tu znajomości
+wartości tej liczby.
+\end{przyklad}
+
+\begin{twierdzenie}[Różniczkowanie szeregu potęgowego]
+\label{ma1:thm:power-series-differentiation}
+Niech $\sum_{n=0}^\infty a_n(x-x_0)^n$ będzie rzeczywistym
+szeregiem potęgowym o promieniu zbieżności $R>0$ (dopuszczamy
+$R=+\infty$). Jego suma $S$ na $|x-x_0|<R$ jest dowolnie
+wiele razy różniczkowalna, a
+\[
+ S'(x)=\sum_{n=1}^\infty n a_n(x-x_0)^{n-1}.
+\]
+Szereg pochodnych ma ten sam promień zbieżności $R$.
+\end{twierdzenie}
+\begin{proof}
+Wybierzmy $0<r<\rho<R$, gdzie $r,\rho$ są skończone.
+Z twierdzenia \ref{ma1:thm:cauchy-hadamard} szereg
+$\sum |a_n|\rho^n$ jest zbieżny. Jego wyrazy są ograniczone
+przez pewną stałą $M>0$. Dla $|x-x_0|\le r$ i $n\ge1$ mamy
+\[
+ |n a_n(x-x_0)^{n-1}|
+ \le \frac{M}{\rho} n(r/\rho)^{n-1}.
+\]
+Szereg majorant jest zbieżny, gdyż iloraz kolejnych wyrazów
+dąży do $r/\rho<1$. Z kryterium
+\ref{ma1:thm:weierstrass-test} szereg pochodnych jest
+jednostajnie zbieżny na każdym takim przedziale.
+Szereg pierwotny w $x_0$ ma sumę $a_0$. Każdy domknięty
+ograniczony podprzedział obszaru zbieżności zawiera się w pewnym
+$[x_0-r,x_0+r]$ dla $0<r<R$. Wniosek
+\ref{ma1:cor:termwise-differentiation} daje wzór na $S'$.
+
+Niech $R_1$ oznacza promień szeregu pochodnych.
+Wykazana zbieżność dla każdego $0<r<R$ daje $R_1\ge R$.
+Jeżeli $R<+\infty$ i $R_1>R$, wybieramy $R<s<t<R_1$
+skończone. Z bezwzględnej zbieżności szeregu pochodnych
+w $x_0+t$ wynika zbieżność $\sum_{n\ge1}n|a_n|t^{n-1}$.
+Dla $n\ge1$ mamy
+\[
+ |a_n|s^n
+ =n|a_n|t^{n-1}\frac{t}{n}(s/t)^n
+ \le t\, n|a_n|t^{n-1}.
+\]
+Szereg pierwotny byłby więc bezwzględnie zbieżny w $x_0+s$,
+wbrew $s>R$. Dla $R=+\infty$ nierówność $R_1\ge R$
+już daje równość. Ponownie stosując wykazany wynik do
+szeregu pochodnych o tym samym dodatnim promieniu,
+otrzymujemy indukcyjnie pochodne wszystkich rzędów.
+\end{proof}
+
+\begin{przyklad}[Szereg geometryczny]
+\label{ma1:ex:power-series-differentiation}
+Na $(-1,1)$ suma szeregu $\sum_{n=0}^\infty x^n$ wynosi
+$1/(1-x)$, co wynika z granicy skończonych sum geometrycznych.
+Promień wynosi $1$, gdyż współczynniki są równe $1$.
+Twierdzenie \ref{ma1:thm:power-series-differentiation} i reguła
+różniczkowania ilorazu dają
+\[
+ \sum_{n=1}^\infty n x^{n-1}=\frac1{(1-x)^2},
+ \qquad |x|<1.
+\]
+Po pomnożeniu przez $x$ otrzymujemy
+$\sum_{n=1}^\infty nx^n=x/(1-x)^2$, również dla $x=0$.
+Nie twierdzimy, że wzór na sumę szeregu obowiązuje w punktach
+brzegowych: dla $x=1$ i $x=-1$ wyrazy $nx^{n-1}$ nie dążą do zera.
+\end{przyklad}
+
+% KONIEC BLOKU AM1-22.
+% POCZĄTEK BLOKU AM1-30.
+% W tym miejscu wstawić przeniesione twierdzenie
+% ma1:thm:riemann-uniform-limit oraz kontrprzykład z AM1-33,
+% przed poniższymi wnioskami.
+
+\section{Całkowanie ciągów i szeregów funkcyjnych}
+\begin{twierdzenie}
+\label{ma1:thm:riemann-uniform-limit}
+Niech $a<b$ i niech $f_n:[a,b]\to\R$ będą całkowalne w sensie Riemanna. Jeżeli $f_n$ dążą jednostajnie do $f$, to $f$ jest całkowalna oraz
+\[
+ \lim_{n\to\infty}\int_a^b f_n(x)\,\dd x
+ =\int_a^b f(x)\,\dd x.
+\]
+\end{twierdzenie}
+\begin{proof}
+Wybierając $n$ tak, by $|f_n-f|\le1$ na $[a,b]$, widzimy, że $f$ jest ograniczona, gdyż $f_n$ jest ograniczona. Ustalmy $\varepsilon>0$. Wybierzmy $n$ tak, by $\sup_{[a,b]}|f_n-f|<\varepsilon/(4(b-a))=:\eta$. Dla każdego podprzedziału $J$ mamy $\sup_J f\le\sup_J f_n+\eta$ i $\inf_J f\ge\inf_J f_n-\eta$. Zatem dla dowolnego podziału $P$
+\[
+ U(f,P)-L(f,P)\le U(f_n,P)-L(f_n,P)+2\eta(b-a).
+\]
+Z całkowalności $f_n$ wybieramy $P$ z różnicą sum mniejszą od $\varepsilon/2$. Wtedy różnica sum dla $f$ jest mniejsza od $\varepsilon$. Kryterium Darboux \ref{ma1:thm:darboux-criterion} daje całkowalność $f$. Z liniowości i oszacowania całki mamy
+\[
+ \left|\int_a^b f_n(x)\,\dd x-\int_a^b f(x)\,\dd x\right|
+ \le (b-a)\sup_{[a,b]}|f_n-f|\longrightarrow0.
+\]
+\end{proof}
+
+\begin{przyklad}
+\label{ma1:ex:parameter-moving-spike}
+Sama zbieżność punktowa nie wystarcza. Dla $n\ge2$ na $[0,1]$ definiujemy
+\[
+ f_n(x)=
+ \begin{cases}
+ n^2x,&0\le x\le1/n,\\
+ 2n-n^2x,&1/n\le x\le2/n,\\
+ 0,&2/n\le x\le1.
+ \end{cases}
+\]
+Wartości na wspólnych końcach zgadzają się, więc $f_n$ jest ciągła. Dla $x=0$ każda wartość jest zerowa, a dla $x>0$ mamy $f_n(x)=0$ od chwili, gdy $n>2/x$. Zatem $f_n\to0$ punktowo. Jednak
+\[
+ \int_0^1 f_n(x)\,\dd x
+ =\left[\frac{n^2x^2}{2}\right]_0^{1/n}
+ +\left[2nx-\frac{n^2x^2}{2}\right]_{1/n}^{2/n}
+ =\frac12+\frac12=1.
+\]
+Maksimum wynosi $n$, więc zbieżność nie jest jednostajna. Granica całek jest różna od całki granicy.
+\end{przyklad}
+\begin{center}
+\begin{tikzpicture}[x=6.5cm,y=.67cm,>=Stealth]
+ \draw[->] (-.03,0)--(1.08,0) node[right] {$x$};
+ \draw[->] (0,-.15)--(0,6.6) node[above] {$y$};
+ \draw[blue!70!black,thick] (0,0)--(.5,2)--(1,0);
+ \draw[teal!70!black,thick] (0,0)--(.25,4)--(.5,0);
+ \draw[orange!85!black,thick] (0,0)--({1/6},6)--({1/3},0);
+ \node[blue!70!black,right] at (.5,2) {$n=2$};
+ \node[teal!70!black,right] at (.25,4) {$n=4$};
+ \node[orange!85!black,right] at ({1/6},6) {$n=6$};
+ \node[below] at (0,0) {$0$};
+ \node[below] at (1,0) {$1$};
+\end{tikzpicture}
+
+\small Rysunek: trójkątne wykresy $f_n$ zwężają się, a ich wysokości rosną. Pole każdego trójkąta wynosi $1$. Dla każdego ustalonego $x$ wartość funkcji ostatecznie znika.
+\end{center}
+
+\begin{wniosek}[Całkowanie szeregu w sensie Riemanna]
+\label{ma1:cor:riemann-termwise-integration}
+Niech $a<b$ i niech $u_n:[a,b]\to\R$, $n\ge0$, będą
+całkowalne w sensie Riemanna. Jeżeli szereg $\sum u_n$
+jest jednostajnie zbieżny na $[a,b]$ do $S$, to $S$
+jest całkowalna w sensie Riemanna i
+\[
+ \int_a^b S(x)\,\dd x
+ =\sum_{n=0}^\infty \int_a^b u_n(x)\,\dd x.
+\]
+Ponadto szereg funkcji $x\mapsto\int_a^x u_n(t)\,\dd t$
+jest jednostajnie zbieżny na $[a,b]$ i
+\[
+ \int_a^x S(t)\,\dd t
+ =\sum_{n=0}^\infty\int_a^x u_n(t)\,\dd t,\qquad x\in[a,b].
+\]
+\end{wniosek}
+\begin{proof}
+Sumy częściowe $S_N=\sum_{n=0}^N u_n$ są całkowalne
+z liniowości \ref{ma1:thm:riemann-algebra}.
+Z jednostajnej zbieżności i twierdzenia
+\ref{ma1:thm:riemann-uniform-limit} wynika całkowalność
+$S$ oraz zbieżność całek sum częściowych do całki $S$.
+Liniowość pozwala zapisać każdą taką całkę jako skończoną
+sumę całek, co dowodzi pierwszej równości.
+Ograniczenia funkcji całkowalnych do $[a,x]$ są całkowalne
+z twierdzenia \ref{ma1:thm:riemann-additivity}; dla $x=a$
+całka jest zerowa. Dla $x>a$ z liniowości i oszacowania
+\ref{ma1:thm:riemann-order} mamy
+\[
+ \left|\int_a^x S(t)\,\dd t
+ -\sum_{n=0}^N\int_a^x u_n(t)\,\dd t\right|
+ \le(b-a)\sup_{t\in[a,b]}|S(t)-S_N(t)|.
+\]
+Prawa strona dąży do zera niezależnie od $x$, co daje
+drugą równość i jednostajną zbieżność.
+\end{proof}
+
+\begin{przyklad}[Całkowanie szeregu geometrycznego]
+\label{ma1:ex:riemann-termwise-integration}
+Na $[0,1/2]$ mamy $|x^n|\le2^{-n}$ dla $n\ge0$.
+Kryterium Weierstrassa \ref{ma1:thm:weierstrass-test} daje jednostajną zbieżność, a wzór na skończoną sumę geometryczną daje sumę $1/(1-x)$. Wyrazy są ciągłe, a więc całkowalne w sensie
+Riemanna na mocy twierdzenia \ref{ma1:thm:riemann-continuous}. Z wniosku \ref{ma1:cor:riemann-termwise-integration}
+i wzoru Newtona--Leibniza \ref{ma1:thm:newton-leibniz}
+wynika
+\[
+ \log 2=\int_0^{1/2}\frac{\dd x}{1-x}
+ =\sum_{n=0}^\infty \frac{1}{(n+1)2^{n+1}}.
+\]
+Pierwszą całkę obliczamy za pomocą funkcji pierwotnej
+$-\log(1-x)$, drugie całki za pomocą $x^{n+1}/(n+1)$.
+\end{przyklad}
+
+\begin{twierdzenie}[Całkowanie szeregu potęgowego]
+\label{ma1:thm:power-series-integration}
+Niech $S(x)=\sum_{n=0}^\infty a_n(x-x_0)^n$ dla
+$|x-x_0|<R$, gdzie rzeczywisty szereg potęgowy ma
+promień $R>0$. Wtedy
+\[
+ \int_{x_0}^x S(t)\,\dd t
+ =\sum_{n=0}^\infty\frac{a_n}{n+1}(x-x_0)^{n+1}
+ \qquad (|x-x_0|<R).
+\]
+Szereg po prawej stronie ma promień zbieżności $R$.
+\end{twierdzenie}
+\begin{proof}
+Dla ustalonego $x\ne x_0$ wybieramy skończone $r$ takie,
+że $|x-x_0|<r<R$. Z twierdzenia
+\ref{ma1:thm:cauchy-hadamard} szereg jest jednostajnie
+zbieżny na $[x_0-r,x_0+r]$. Wszystkie wyrazy są ciągłe,
+więc całkowalne na tym przedziale na mocy twierdzenia
+\ref{ma1:thm:riemann-continuous}. Wniosek
+\ref{ma1:cor:riemann-termwise-integration} stosujemy na
+przedziale o końcach $x_0,x$; dla $x<x_0$ zmieniamy znak
+zgodnie z konwencją orientacji całki. Wzór Newtona--Leibniza \ref{ma1:thm:newton-leibniz}
+dla funkcji pierwotnej $a_n(t-x_0)^{n+1}/(n+1)$ daje
+każdy wyraz żądanego szeregu. Dla $x=x_0$ obie strony są zerowe.
+
+Wykazana zbieżność w całym $|x-x_0|<R$ daje promień
+$R_2\ge R$ dla szeregu scałkowanego. Jeżeli $R_2>R$,
+wybieramy skończone $R<s<t<R_2$. Z twierdzenia
+\ref{ma1:thm:cauchy-hadamard} szereg
+$\sum_{n\ge0}|a_n|t^{n+1}/(n+1)$ jest zbieżny.
+Mamy
+\[
+ |a_n|s^n=\frac{|a_n|t^{n+1}}{n+1}
+ \frac{n+1}{t}(s/t)^n.
+\]
+Ciąg $(n+1)(s/t)^n/t$ jest ograniczony, ponieważ iloraz
+kolejnych wyrazów dąży do $s/t<1$, więc od pewnego indeksu
+wyrazy maleją. Z porównania szereg $\sum |a_n|s^n$ byłby
+zbieżny, wbrew $s>R$. Dla $R=+\infty$ już $R_2\ge R$
+rozstrzyga tezę.
+\end{proof}
+
+\begin{przyklad}[Rozwinięcie logarytmu]
+\label{ma1:ex:power-series-integration}
+Dla $|x|<1$ stosujemy twierdzenie
+\ref{ma1:thm:power-series-integration} do szeregu
+$\sum_{n=0}^\infty t^n=1/(1-t)$ o promieniu $1$.
+Funkcja pierwotna $-\log(1-t)$ daje
+\[
+ -\log(1-x)=\int_0^x\frac{\dd t}{1-t}
+ =\sum_{n=0}^\infty\frac{x^{n+1}}{n+1}.
+\]
+Wzór obowiązuje również dla $-1<x<0$, gdyż całka ma
+odwróconą orientację, oraz dla $x=0$, gdy obie strony są zerowe.
+Na brzegu nie można powołać się na samo twierdzenie o szeregu
+potęgowym; przy $x=1$ szereg jest harmoniczny i rozbieżny,
+a przy $x=-1$ szereg $\sum_{n\ge0}(-1)^{n+1}/(n+1)$ jest
+zbieżny z kryterium Leibniza. Identyfikacja jego sumy wymaga
+odrębnego argumentu, np. twierdzenia o granicy radialnej
+\ref{ma1:thm:power-abel-boundary}.
+\end{przyklad}

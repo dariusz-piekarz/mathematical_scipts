@@ -1,0 +1,9 @@
+# ALG-21 — sceptyczny odbiór przykładów, partia 02 i zamknięcie (07.12.2026)
+
+Blob a0556f5ae3927c22fcba22ce0d280fba5a3a9bf5, pełne odczyty §22,25,27. Bez zmian TeX.
+
+- §22: cztery wyznaczniki 1, nierówności i przecięcia wachlarza również dla n=0. Sprawdzono cztery monoidy i przejścia x, x^{-1}, y, z=x^n y; generator O(n) na drugiej mapie to x^n razy pierwszy, więc konwencja ilorazowa daje dokładnie [s:t] -> [s:x^n t]. Homomorfizm klas ma jednoznacznego reprezentanta (0,0,c,d) po odjęciu obrazu pierwszych dwóch współrzędnych. Bez torsji. Cztery rozwiązania Cartiera i znak funkcji podporowej sprawdzono na każdej parze promieni, w tym a5=a1. PASS.
+- §25: lokalne równania (Z0/Zi)^d i odwrotne generatory snopa są poprawne także dla ujemnych d; mnożenie przez wymierną sekcję Z0^d daje Zi^d. Dla d<0 brak punktów, d=0 jedyny punkt, d>0 barycentryczne współczynniki sumują się do 1. Liczba sekcji (d+1)(d+2)/2 dla d>=0; porównanie 0,dc,de daje wszystkie stożki normalne wraz z przypadkami remisów. PASS.
+- §27: determinant r, cztery wierzchołki kratowe, zupełny wachlarz i ścisła wklęsłość względem niego. Przy 0<z<r mamy x,y>=1, lecz x+y<=1+z/r<2; pozostałe wysokości dają tylko wierzchołki. Dla r=2 oraz wszystkich r>2 h=(1,1,1) należy do stożka dualnego C0, bo współczynniki 1-1/r,1-1/r,1/r są nieujemne, lecz nie należy do monoidu wierzchołków (trzecia współrzędna wielokrotność r). W wierzchołku 0 przesunięcie jest zerowe. Kryterium monoidowe wyklucza bardzo obfitą wiązkę, kryterium ścisłej wklęsłości daje obfitość. PASS.
+
+Zamknięto 2+1: wszystkie 8 przykładów, wcześniejsze 27 sekcji i 67 dowodów zachowane; 12 aktualnych blobów zależności zgodnych. Zachowano wcześniejszy dowód kontroli 57 różnych kwalifikowanych celów na niezmienionych źródłach ich właścicieli; 124 unikatowe etykiety, bilans środowisk i lokalne cele PASS. Brak nowych rysunków. Integracja, formalne E3/DG-01, techniczne CI/PDF/graf oraz pełna kontrola archiwów otwarte.

@@ -1,0 +1,2683 @@
+\chapter{Ogólne twierdzenie Stokesa}
+\label{ma2:ch:stokes}
+
+W rozdziale \ref{ma2:ch:differential-forms}
+zdefiniowaliśmy pochodną zewnętrzną oraz całkę
+formy po zorientowanej podrozmaitości. W rozdziale
+\ref{ma2:ch:oriented-integrals} otrzymaliśmy
+z tej konstrukcji całkę pracy i strumień pola.
+Teraz połączymy całkowanie z różniczkowaniem:
+pochodna zewnętrzna pozwoli wyrazić wkład wnętrza
+za pomocą całki po odpowiednio zorientowanym brzegu.
+Ogólne twierdzenie Stokesa mówi, że całka
+z pochodnej zewnętrznej po podrozmaitości
+jest równa całce z pierwotnej formy po jej brzegu.
+Twierdzenia Newtona--Leibniza, klasyczne twierdzenie Stokesa,
+twierdzenie Gaussa--Ostrogradskiego i twierdzenie Greena
+dla pola wektorowego okażą się jego przypadkami.
+
+\section{Intuicja: znoszenie się wkładów wewnętrznych}
+
+Niech $D_1,D_2\subseteq\R^2$ będą domkniętymi
+prostokątami o dodatnich długościach boków,
+o wspólnym pełnym boku i rozłącznych wnętrzach,
+których suma $D_1\cup D_2$ jest prostokątem.
+Niech $\eta$ będzie formą stopnia pierwszego klasy $C^1$
+na otwartym otoczeniu tej sumy. Jeżeli zorientujemy
+oba prostokąty standardową orientacją płaszczyzny,
+to wspólny bok otrzymuje dwie przeciwne orientacje.
+W sumie całek z $\eta$ po kawałkami gładkich,
+dodatnio zorientowanych brzegach obu prostokątów wkłady
+wspólnego boku się znoszą. Pozostaje całka
+po zewnętrznym brzegu całego prostokąta.
+Zjawisko to ilustruje mechanizm twierdzenia Stokesa.
+Nie jest jednak jego ogólnym dowodem: dla dowolnej
+podrozmaitości użyjemy parametryzacji i gładkich
+funkcji o małych nośnikach.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=1.1]
+\fill[blue!12] (0,0) rectangle (2.5,2);
+\fill[orange!15] (2.5,0) rectangle (5,2);
+\draw[thick] (0,0) rectangle (5,2);
+\draw[gray,dashed] (2.5,0)--(2.5,2);
+\foreach \x in {0,2.5}{
+ \draw[->,very thick,blue!70!black] (\x+.35,0)--(\x+2.15,0);
+ \draw[->,very thick,blue!70!black] (\x+2.15,2)--(\x+.35,2);
+}
+\draw[->,very thick,blue!70!black] (0,1.65)--(0,.35);
+\draw[->,very thick,blue!70!black] (5,.35)--(5,1.65);
+\draw[->,very thick,red!75!black] (2.38,.35)--(2.38,1.65);
+\draw[->,very thick,red!75!black] (2.62,1.65)--(2.62,.35);
+\node at (1.25,1) {$D_1$};
+\node at (3.75,1) {$D_2$};
+\node[red!70!black,below] at (2.5,-.35) {przeciwne wkłady};
+\end{tikzpicture}
+\caption{Prostokąty $D_1,D_2$ ze standardową orientacją
+płaszczyzny. Orientacje wspólnej krawędzi są przeciwne.
+W sumie całek brzegowych z tej samej formy $\eta$
+pozostaje zewnętrzny brzeg.}
+\label{ma2:fig:stokes-cancellation}
+\end{figure}
+
+\section{Wzór lokalny w przestrzeni euklidesowej}
+
+Dla każdej liczby całkowitej $k\ge1$ przyjmujemy
+standardową orientację $\R^k$, a na półprzestrzeni
+$H^k=\{u=(u_1,\ldots,u_k)\in\R^k:u_k\ge0\}$
+orientację indukowaną przez $\R^k$.
+Symbol $H^k$ oznacza model półprzestrzeni,
+w odróżnieniu od miary Hausdorffa $\mathcal H^k$.
+Przez $\partial X$ rozumiemy brzeg rozmaitości $X$:
+$\partial\R^k=\varnothing$ oraz
+$\partial H^k=\{u\in\R^k:u_k=0\}$.
+Na brzegu półprzestrzeni stosujemy regułę
+z \ref{ma2:prop:boundary-orientation}.
+Dla $k=1$ całka po brzegu półprostej oznacza
+wartość funkcji w zerze ze znakiem $-1$.
+
+\begin{lemat}[Twierdzenie Stokesa w modelach lokalnych]
+\label{ma2:lem:stokes-local}
+Niech $k\ge1$ będzie liczbą całkowitą i
+$X\in\{\R^k,H^k\}$ ze standardową orientacją,
+a $\partial X$ z orientacją indukowaną.
+Jeżeli $\eta$ jest formą stopnia $k-1$ klasy $C^1$
+na $X$, której nośnik $\operatorname{supp}_X\eta$
+jest zwarty w $X$, to obie poniższe całki są skończone i
+\[
+ \int_X\mathrm d\eta=\int_{\partial X}j^*\eta,
+\]
+gdzie $j:\partial X\to X$ jest zanurzeniem kanonicznym, a całka po zbiorze pustym wynosi zero.
+\end{lemat}
+\begin{proof}
+Na mocy twierdzenia \ref{ma2:thm:forms-basis}
+piszemy jednoznacznie formę $\eta$ w punkcie
+$u=(u_1,\ldots,u_k)\in X$ za pomocą współczynników
+$a_i:X\to\R$ klasy $C^1$, $1\le i\le k$:
+\[
+ \eta=\sum_{i=1}^k(-1)^{i-1}a_i(u)
+ \,\mathrm du_1\wedge\cdots\wedge
+ \widehat{\mathrm du_i}\wedge\cdots\wedge\mathrm du_k.
+\]
+Daszek nad czynnikiem oznacza jego pominięcie.
+Dla $k=1$ pusty iloczyn zewnętrzny oznacza $1$.
+Z definicji pochodnej zewnętrznej
+\ref{ma2:def:exterior-derivative}
+wynika
+\[
+ \mathrm d\eta=\left(\sum_{i=1}^k\partial_i a_i\right)
+ \mathrm du_1\wedge\cdots\wedge\mathrm du_k.
+\]
+Otrzymana forma $\mathrm d\eta$ ma stopień $k$.
+Istotnie, dla $1\le i,j\le k$ pochodne względem
+$u_j$ przy $j\ne i$
+dają powtórzony czynnik $\mathrm du_j$ i znikają.
+Przeniesienie $\mathrm du_i$ na $i$-tą pozycję
+daje znak $(-1)^{i-1}$, który znosi znak
+w definicji składnika $\eta$.
+
+Współczynniki $a_i$ i ich pierwsze pochodne
+$\partial_j a_i$, $1\le i,j\le k$, mają nośniki
+w $X$ zawarte w zwartym nośniku $\eta$, ponieważ
+znikają lokalnie poza nim. Są więc całkowalne
+względem $\lambda_k$ na $X$.
+Cofnięcie $j^*\eta$ ma również zwarty nośnik,
+zawarty w $\partial X\cap\operatorname{supp}_X\eta$,
+bo $\partial X$ jest domknięty w $X$.
+W standardowej orientacji całka formy
+najwyższego stopnia jest całką z jej współczynnika
+względem $\lambda_k$, na mocy
+\ref{ma2:thm:integral-top-form-chart}.
+
+Dla $X=\R^k$ stosujemy twierdzenie Fubiniego
+i twierdzenie Newtona--Leibniza w każdej zmiennej
+$u_i$, $1\le i\le k$. Fubini stosuje się dzięki
+całkowalności $\partial_i a_i$ na $X$.
+Przy ustalonych pozostałych współrzędnych
+funkcja jednej zmiennej $u_i\mapsto a_i(u)$
+znika dla dostatecznie dużego
+$|u_i|$, więc całka z $\partial_i a_i$
+po całej prostej wynosi zero.
+Stąd $\int_X\mathrm d\eta=0$.
+
+Dla $X=H^k$ i $1\le i<k$ przekroje w zmiennej
+$u_i$ są całymi prostymi, więc ich całki również
+wynoszą zero z tego samego argumentu.
+Dla $k\ge2$ ustalmy $u'\in\R^{k-1}$ i zapiszmy
+$u=(u',t)$, $t\ge0$. W ostatniej zmiennej otrzymujemy
+\[
+ \int_0^\infty \partial_k a_k(u',t)
+ \,\mathrm d\lambda_1(t)=-a_k(u',0),
+ \qquad u'=(u_1,\ldots,u_{k-1}),
+\]
+ponieważ $a_k$ znika dla dużych $t$.
+Dla $k\ge2$ wynika stąd
+\[
+ \int_{H^k}\mathrm d\eta
+ =-\int_{\R^{k-1}}a_k(u',0)\,\mathrm d\lambda_{k-1}(u').
+\]
+Na brzegu $\partial H^k=\R^{k-1}\times\{0\}$
+cofnięcie $\mathrm du_k$ jest zerowe,
+więc pozostaje jedynie składnik
+$(-1)^{k-1}a_k(u',0)\,
+\mathrm du_1\wedge\cdots\wedge\mathrm du_{k-1}$.
+Znak orientacji brzegu w tych parametrach
+jest równy $(-1)^k$ według
+\ref{ma2:prop:boundary-orientation}.
+Iloczyn obu znaków wynosi $-1$, co daje
+dokładnie tę samą całkę.
+Dla $k=1$ twierdzenie Newtona--Leibniza na
+$[0,\infty)$ i zwarty nośnik dają całkę
+$\int_0^\infty a_1'(t)\,\mathrm d\lambda_1(t)=-a_1(0)$.
+Brzeg półprostej składa się z punktu $0$ ze znakiem
+$-1$, więc prawa strona ma tę samą wartość.
+\end{proof}
+
+\section{Lokalizacja na podrozmaitości}
+
+Do przejścia od modeli lokalnych do ogólnej
+podrozmaitości wystarczy skończona lokalizacja
+w otoczeniu zwartego nośnika formy.
+Nie potrzebujemy tutaj pełnego twierdzenia
+o rozkładzie jedności dla dowolnego pokrycia.
+
+\begin{lemat}[Gładka lokalizacja przy zwartym zbiorze]
+\label{ma2:lem:stokes-localization}
+Niech $0\le k\le n$ będą liczbami całkowitymi,
+$M\subseteq\R^n$ gładką podrozmaitością wymiaru $k$
+z brzegiem lub bez brzegu, a $K\subseteq M$ zbiorem zwartym.
+Niech $(V_\alpha)_{\alpha\in A}$ będzie pokryciem $K$
+przez względnie otwarte obrazy lokalnych parametryzacji
+$M$, indeksowane zbiorem $A$.
+Istnieją $N\ge0$, $\alpha_1,\ldots,\alpha_N\in A$
+i funkcje gładkie $\rho_i:M\to[0,1]$, $1\le i\le N$,
+takie że $\operatorname{supp}_M\rho_i$ jest zwarty
+i zawarty w $V_{\alpha_i}$ oraz
+$\sum_{i=1}^N\rho_i=1$ na pewnym względnie
+otwartym otoczeniu $K$ w $M$. Dla $K=\varnothing$
+dopuszczamy $N=0$ i puste otoczenie.
+\end{lemat}
+\begin{proof}
+Dla $K=\varnothing$ bierzemy pustą rodzinę.
+W przeciwnym razie dla każdego $p\in K$
+wybieramy fragment $V_{\alpha(p)}$ zawierający $p$.
+Niech $\sigma_p:U_p\to V_{\alpha(p)}$ będzie
+odpowiadającą mu gładką parametryzacją.
+Dziedzina $U_p$ jest względnie otwarta w modelu
+$X_p=\R^k$ albo $H^k$ (dla $k=0$ tylko $\R^0$).
+Wybieramy względnie otwarte otoczenie
+$O_p$ punktu $\sigma_p^{-1}(p)$ w $X_p$,
+o zwartym domknięciu w $X_p$ zawartym w $U_p$;
+istnieje ono przez lokalną zwartość modelu.
+Jego obraz $W_p=\sigma_p(O_p)$ jest względnie otwarty w $M$,
+a jego domknięcie w $M$ jest zwarte i zawarte
+w $V_{\alpha(p)}$: obraz zwartego domknięcia
+w parametrach jest zwarty, a więc domknięty w $M$.
+
+Istnieje $r_p>0$ takie, że
+$M\cap B(p,2r_p)\subseteq W_p$, ponieważ
+$W_p$ jest względnie otwartym otoczeniem $p$.
+Wybieramy gładką funkcję $\psi_p:\R^n\to[0,1]$
+równą $1$ na $B(p,r_p)$ i znikającą
+poza domkniętą kulą $\overline{B(p,2r_p)}$.
+Dla jawnej konstrukcji określmy $b:\R\to\R$
+i $q:\R\to[0,1]$ dla $t\in\R$ wzorami
+\[
+ b(t)=
+ \begin{cases}\exp(-1/t),&t>0,\\0,&t\le0,\end{cases}
+ \qquad
+ q(t)=\frac{b(t)}{b(t)+b(1-t)}.
+\]
+Funkcja $b$ jest gładka: każda pochodna
+dla $t>0$ jest iloczynem $\exp(-1/t)$
+i wielomianu w $1/t$ (indukcja po rzędzie),
+więc dąży do zera przy $t\to0^+$.
+Różniczkowanie w punkcie zero daje kolejno
+pochodne równe zero, gdyż wykładniczy czynnik
+maleje szybciej od dowolnej potęgi $t$.
+Mianownik funkcji $q$ jest dodatni dla każdego
+$t\in\R$, ponieważ co najmniej jedna z liczb $t,1-t$
+jest dodatnia,
+a $q$ jest równa $0$ dla $t\le0$
+i $1$ dla $t\ge1$.
+Możemy zatem przyjąć
+\[
+ \psi_p(x)=q\left(\frac{4r_p^2-\|x-p\|^2}{3r_p^2}\right).
+\]
+Dla $x\in\R^n$ powyższy wzór daje funkcję gładką,
+równą $1$ przy $\|x-p\|\le r_p$ i zerową
+przy $\|x-p\|\ge2r_p$.
+Zbiór punktów $x\in M$ z $\psi_p(x)\ne0$
+jest zatem zawarty w $M\cap B(p,2r_p)\subseteq W_p$.
+Jego domknięcie w $M$, czyli nośnik $\psi_p|_M$,
+jest zawarte w zwartym domknięciu $W_p$,
+a więc jest zwarte i zawarte w $V_{\alpha(p)}$.
+
+Zwartość niepustego $K$ daje skończone podpokrycie
+kulami $B(p_i,r_{p_i})$ dla $p_i\in K$, $1\le i\le N$,
+gdzie $N\ge1$. Niech $S:M\to[0,\infty)$,
+$S=\sum_{i=1}^N\psi_{p_i}|_M$.
+Na $K$ mamy $S\ge1$.
+Definiujemy funkcję $g:\R\to\R$ dla $t\in\R$ przez
+\[
+ g(t)=
+ \begin{cases}q(4t-1)/t,&t>0,\\0,&t\le0.\end{cases}
+\]
+Jest gładka, gdyż licznik znika dla $t\le1/4$.
+Dla $t\ge1/2$ mamy $g(t)=1/t$.
+Kładziemy $\rho_i:M\to[0,1]$,
+$\rho_i(x)=\psi_{p_i}(x)g(S(x))$ dla $x\in M$
+i $1\le i\le N$. Funkcje te są gładkie.
+Nośnik $\rho_i$ zawiera się w nośniku
+$\psi_{p_i}|_M$, a wartości należą do $[0,1]$,
+bo dla $S>0$ mamy $0\le Sg(S)=q(4S-1)\le1$
+i $0\le\psi_{p_i}|_M\le S$, a dla $S=0$
+wszystkie $\rho_i$ są zerowe.
+Na względnie otwartym zbiorze $\{S>1/2\}$,
+zawierającym $K$, suma $\rho_i$ jest równa $1$.
+\end{proof}
+
+\section{Sformułowanie i dowód twierdzenia Stokesa}
+
+\begin{twierdzenie}[Ogólne twierdzenie Stokesa]
+\label{ma2:thm:general-stokes}
+Niech $1\le k\le n$ będą liczbami całkowitymi,
+$M\subseteq\R^n$ zorientowaną gładką podrozmaitością
+wymiaru $k$ z brzegiem lub bez brzegu, a $\omega$
+formą stopnia $k-1$ klasy $C^1$ na $M$
+o zwartym nośniku $\operatorname{supp}_M\omega$.
+Wówczas $\mathrm d\omega$ jest ciągłą formą stopnia $k$
+na $M$.
+Brzeg $\partial M$ wyposażamy w orientację
+indukowaną przez $M$.
+Wtedy
+\[
+ \boxed{\displaystyle
+ \int_M\mathrm d\omega=\int_{\partial M}j^*\omega,}
+\]
+gdzie $j:\partial M\to M$, $j(p)=p$, jest
+zanurzeniem kanonicznym, a $j^*\omega$ jest formą
+stopnia $k-1$ na $\partial M$.
+Dla $k=1$ całka po brzegu jest sumą wartości
+funkcji ze znakami orientacji punktów; dla pustego
+brzegu wynosi zero. W szczególności gdy $M$ jest zwarta,
+nie trzeba osobno zakładać zwartości nośnika.
+\end{twierdzenie}
+\begin{proof}
+Niech $K=\operatorname{supp}_M\omega$.
+Lokalność pochodnej zewnętrznej daje
+$\operatorname{supp}_M\mathrm d\omega\subseteq K$.
+Brzeg $\partial M$ jest domknięty w $M$, ponieważ
+wnętrze podrozmaitości jest względnie otwarte.
+Nośnik $\operatorname{supp}_{\partial M}(j^*\omega)$
+zawiera się w $K\cap\partial M$,
+który jest zwarty. Obie całki istnieją zatem
+na mocy definicji \ref{ma2:def:integral-top-form}
+i jej zerowymiarowego odpowiednika.
+
+Jeśli $K=\varnothing$, forma jest zerowa i teza
+jest natychmiastowa. W pozostałym przypadku
+pokrywamy $K$ fragmentami parametryzowanymi
+o spójnych dziedzinach względnie otwartych
+w modelach $\R^k$ lub $H^k$; wystarczą
+odpowiednio małe kule lub półkule.
+Z lematu \ref{ma2:lem:stokes-localization}
+otrzymujemy funkcje $\rho_i:M\to[0,1]$,
+$1\le i\le N$, dla pewnego $N\ge1$.
+Dla każdej wybieramy przyporządkowany przez
+lemat fragment $V_i$ i jego gładką parametryzację
+$\sigma_i:U_i\to V_i$, gdzie $U_i$ jest spójnym,
+względnie otwartym podzbiorem modelu
+$X_i\in\{\R^k,H^k\}$.
+Ta sama mapa może występować wielokrotnie.
+Suma $\rho_i$ wynosi $1$ na otoczeniu $K$,
+a ich nośniki są zwarte i zawarte w odpowiednich
+$V_i$. Niech $s_i\in\{-1,1\}$ będzie stałym
+znakiem orientacji parametryzacji $\sigma_i$.
+Mamy na całym $M$
+\[
+ \omega=\sum_i\rho_i\omega,\qquad
+ \mathrm d\omega=\sum_i\mathrm d(\rho_i\omega),
+ \qquad j^*\omega=\sum_i j^*(\rho_i\omega).
+\]
+Pierwsza równość zachodzi na $K$ dzięki sumie
+funkcji, a poza $K$ obie strony są zerowe.
+Pozostałe wynikają z liniowości pochodnej
+zewnętrznej i cofnięcia.
+
+Ustalmy $i\in\{1,\ldots,N\}$ i połóżmy
+$\widetilde\eta_i=\sigma_i^*(\rho_i\omega)$ na $U_i$.
+Jest to forma stopnia $k-1$ klasy $C^1$
+o zwartym nośniku zawartym w $U_i$: przeciwobraz
+zwartego nośnika $\rho_i\omega$ przez homeomorfizm
+$\sigma_i$ jest zwarty. Niech $\eta_i$ będzie
+przedłużeniem $\widetilde\eta_i$ przez zero na $X_i$.
+Otrzymujemy formę klasy $C^1$, ponieważ
+poza jej zwartym nośnikiem jest ona lokalnie
+zerowa również przy względnym brzegu $U_i$ w $X_i$.
+Forma $\mathrm d\eta_i$ stopnia $k$ jest
+przedłużeniem $\mathrm d\widetilde\eta_i$ przez zero.
+
+Z przemienności pochodnej zewnętrznej z cofnięciem
+(\ref{ma2:thm:exterior-derivative}) i wzoru
+na całkowanie w parametrach
+(\ref{ma2:thm:integral-top-form-chart}) wynika
+\[
+ \int_M\mathrm d(\rho_i\omega)
+ =s_i\int_{X_i}\mathrm d\eta_i.
+\]
+Jeżeli $X_i=\R^k$, fragment $V_i$ nie przecina
+brzegu $M$, więc wkład $\int_{\partial M}
+j^*(\rho_i\omega)$ jest zerowy, podobnie jak
+prawa strona z lematu lokalnego.
+
+Jeżeli $X_i=H^k$, niech $j_i:\partial X_i\to X_i$
+będzie zanurzeniem kanonicznym.
+Ograniczenie $\sigma_i|_{U_i\cap\partial X_i}$
+parametryzuje $V_i\cap\partial M$.
+Względem orientacji brzegu modelu ta parametryzacja
+ma znak $s_i$, gdyż znak obu orientacji
+w standardowych parametrach brzegu wynosi
+odpowiednio $(-1)^k$ i $s_i(-1)^k$
+(\ref{ma2:prop:boundary-orientation}).
+Z własności składania cofnięć
+\ref{ma2:prop:form-pullback} i wzoru na całkę
+w parametrach dostajemy
+\[
+ \int_{\partial M}j^*(\rho_i\omega)
+ =s_i\int_{\partial X_i}j_i^*\eta_i,
+\]
+przy czym poza tym fragmentem wkład jest zerowy.
+W wymiarze $k=1$ ta sama równość wynika
+bezpośrednio z porównania znaków punktu brzegu.
+Lemat \ref{ma2:lem:stokes-local} daje
+równość obu wkładów w każdym przypadku.
+Sumowanie po $i=1,\ldots,N$ i użycie rozkładu
+$\omega=\sum_{i=1}^N\rho_i\omega$ kończy dowód.
+\end{proof}
+
+Ogólna wersja na abstrakcyjnych rozmaitościach
+dla form gładkich znajduje się w
+\atlasref{DG-10::thm:stokes-formy}{DG-10}
+oraz w \atlasref{TOP-09::thm:stokes-formy}{AT-09}.
+Tutaj dowód dotyczy podrozmaitości przestrzeni
+euklidesowej i form klasy $C^1$; wystarcza
+skończona lokalizacja przy zwartym nośniku.
+
+\begin{wniosek}
+\label{ma2:cor:stokes-no-boundary}
+Jeżeli $\partial M=\varnothing$ i $\omega$
+spełnia założenia twierdzenia
+\ref{ma2:thm:general-stokes}, to
+$\int_M\mathrm d\omega=0$.
+\end{wniosek}
+\begin{proof}
+Całka po pustym brzegu jest zerowa.
+\end{proof}
+
+\begin{przyklad}[Znaczenie zwartego nośnika na podrozmaitości niezwartej]
+\label{ma2:ex:stokes-noncompact-support}
+Nie można zastąpić założenia o zwartym nośniku
+w twierdzeniu \ref{ma2:thm:general-stokes}
+samą całkowalnością pochodnej zewnętrznej
+oraz cofnięcia formy na brzeg.
+Istotnie, niech $M=\R$ ze standardową orientacją
+rosnącej współrzędnej $x$ i niech $\omega:M\to\R$,
+$\omega(x)=\arctan x$ dla $x\in M$, będzie
+gładką formą stopnia zero. Niech
+$j:\partial M\to M$ będzie zanurzeniem kanonicznym.
+Mamy $\partial M=\varnothing$, lecz
+\[
+ \mathrm d\omega=\frac{1}{1+x^2}\,\mathrm dx,\qquad
+ \int_M\mathrm d\omega
+ =\int_{\R}\frac{1}{1+x^2}\,\mathrm d\lambda_1(x)
+ =\lim_{r\to+\infty}2\arctan r=\pi.
+\]
+Dla $r>0$ całkę na $[-r,r]$ obliczamy
+z twierdzenia Newtona--Leibniza. Przejście
+do granicy $r\to+\infty$ wynika z twierdzenia
+o zbieżności monotonicznej (np. dla $r=1,2,\ldots$,
+a następnie z monotoniczności całek względem $r$).
+Współczynnik $\mathrm d\omega$ jest nieujemny,
+więc skończona wartość $\pi$ dowodzi jego
+bezwzględnej całkowalności. Natomiast
+$\int_{\partial M}j^*\omega=0$.
+Forma $\omega$ nie ma zwartego nośnika,
+gdyż $\operatorname{supp}_M\omega=\R$:
+funkcja znika tylko w punkcie $0$.
+
+Dla każdego $r>0$ przedział $M_r=[-r,r]$
+jest zwartą zorientowaną podrozmaitością z brzegiem,
+z orientacją rosnącej współrzędnej. Ograniczenie
+$\omega|_{M_r}$ jest formą gładką o zwartym nośniku.
+Twierdzenie Stokesa daje
+\[
+ \int_{M_r}\mathrm d(\omega|_{M_r})
+ =\omega(r)-\omega(-r)=2\arctan r.
+\]
+Brzegi przedziałów wyczerpujących $M$
+wnoszą zatem wkład, który nie znika w granicy.
+Sam fakt, że $M$ nie ma brzegu, nie pozwala
+pominąć takiego wkładu w nieskończoności.
+\end{przyklad}
+
+\begin{przyklad}[Twierdzenie Newtona--Leibniza]
+\label{ma2:ex:stokes-fundamental}
+Niech $a,b\in\R$, $a<b$, a $M=[a,b]$
+ma orientację rosnącej współrzędnej $t$.
+Niech $f:M\to\R$ będzie funkcją klasy $C^1$
+(w końcach pochodne jednostronne, ciągłe wraz
+z pochodną we wnętrzu). Traktujemy $f$ jako formę
+stopnia zero o zwartym nośniku na zwartym $M$.
+Mamy $\mathrm df=f'(t)\,\mathrm dt$ dla $t\in[a,b]$,
+natomiast brzeg składa się z punktu $a$
+ze znakiem $-1$ i punktu $b$ ze znakiem $+1$.
+Twierdzenie \ref{ma2:thm:general-stokes}
+przyjmuje postać
+\[
+ \int_a^b f'(t)\,\mathrm d\lambda_1(t)=f(b)-f(a).
+\]
+Nie jest to nowy niezależny dowód twierdzenia
+Newtona--Leibniza: użyliśmy go już w dowodzie
+lematu \ref{ma2:lem:stokes-local}. Równość pokazuje
+natomiast, że ogólna formuła odtwarza podstawową
+zasadę rachunku całkowego w wymiarze pierwszym.
+\end{przyklad}
+
+\section{Klasyczne twierdzenie Stokesa w \texorpdfstring{$\R^3$}{R3}}
+
+Niech $U\subseteq\R^3$ będzie zbiorem otwartym,
+a $F=(P,Q,R):U\to\R^3$ polem klasy $C^1$,
+gdzie $P,Q,R:U\to\R$ są jego składowymi
+w standardowych współrzędnych $(x,y,z)$.
+Przypomnijmy wzór na rotację pola z rozdziału
+\ref{ma2:ch:oriented-integrals}.
+Operator $\operatorname{rot}:C^1(U,\R^3)\to
+C^0(U,\R^3)$ jest dany wzorem
+\[
+ \operatorname{rot}F=
+ (\partial_y R-\partial_z Q,\,
+  \partial_z P-\partial_x R,\,
+  \partial_x Q-\partial_y P).
+\]
+Rotacja jest również oznaczana przez
+$\operatorname{curl}F$.
+
+\begin{twierdzenie}[Klasyczne twierdzenie Stokesa]
+\label{ma2:thm:classical-stokes}
+Niech $M\subseteq\R^3$ będzie zwartą zorientowaną
+gładką podrozmaitością wymiaru $2$ z brzegiem
+(lub z pustym brzegiem). Niech $U\subseteq\R^3$
+będzie otwartym otoczeniem $M$, a $F:U\to\R^3$
+polem klasy $C^1$. Niech $a:M\to\R^3$ będzie
+polem jednostkowych wektorów normalnych zgodnych
+z orientacją $M$, a $T:\partial M\to\R^3$
+polem jednostkowych wektorów stycznych dodatnich
+w orientacji indukowanej na $\partial M$.
+Wtedy
+\[
+ \boxed{\displaystyle
+ \int_M\langle\operatorname{rot}F,a\rangle
+ \,\mathrm d\mathcal H^2
+ =\int_{\partial M}\langle F,T\rangle
+ \,\mathrm d\mathcal H^1.}
+\]
+\end{twierdzenie}
+\begin{proof}
+Rozważmy na $U$ formę stopnia pierwszego
+$\alpha_F=P\,\mathrm dx+Q\,\mathrm dy+R\,\mathrm dz$,
+gdzie $F=(P,Q,R)$ jak wyżej.
+Rozwijając pochodną zewnętrzną i porządkując
+czynniki, otrzymujemy
+\[
+ \begin{aligned}
+ \mathrm d\alpha_F
+ &=(\partial_y R-\partial_z Q)\,\mathrm dy\wedge\mathrm dz\\
+ &\quad+(\partial_z P-\partial_x R)\,\mathrm dz\wedge\mathrm dx\\
+ &\quad+(\partial_x Q-\partial_y P)\,\mathrm dx\wedge\mathrm dy
+ =\beta_{\operatorname{rot}F}.
+ \end{aligned}
+\]
+Jest to ciągła forma stopnia drugiego na $U$,
+forma strumienia pola $\operatorname{rot}F$ z
+\ref{ma2:thm:flux-form}.
+Niech $\iota:M\to U$ i $j:\partial M\to M$
+będą zanurzeniami kanonicznymi.
+Forma $\iota^*\alpha_F$ jest klasy $C^1$
+i ma zwarty nośnik, ponieważ $M$ jest zwarta.
+Z przemienności cofnięcia z pochodną zewnętrzną
+(\ref{ma2:thm:exterior-derivative}) mamy
+$\mathrm d(\iota^*\alpha_F)=\iota^*\beta_{\operatorname{rot}F}$.
+Stosujemy ogólne twierdzenie Stokesa
+\ref{ma2:thm:general-stokes}:
+\[
+ \int_M\iota^*\beta_{\operatorname{rot}F}
+ =\int_{\partial M}j^*(\iota^*\alpha_F).
+\]
+Lewa strona jest strumieniem ciągłego pola rotacji
+według \ref{ma2:thm:flux-form}.
+Dla $p\in\partial M$ wartość formy
+$j^*(\iota^*\alpha_F)$ na dodatnim jednostkowym
+wektorze stycznym $T(p)$ wynosi
+$\langle F(p),T(p)\rangle$, ponieważ zanurzenia
+kanoniczne zachowują ten wektor. Definicja całki formy
+\ref{ma2:def:integral-top-form} daje prawą stronę
+tezy; gdy brzeg jest pusty, ta całka jest zerowa.
+\end{proof}
+
+Przy założeniach poprzedniego twierdzenia
+ustalmy $p\in\partial M$. Niech
+$w\in T_pM\cap(T_p\partial M)^\perp$ będzie
+wektorem jednostkowym skierowanym na zewnątrz $M$. Wektor taki istnieje i jest
+jednoznaczny: w przestrzeni $T_pM$ dopełnienie
+ortogonalne $T_p\partial M$ ma wymiar jeden.
+Jeśli $v\in T_pM$ jest dowolnym wektorem skierowanym
+na zewnątrz, to odjęcie jego rzutu ortogonalnego
+na $T_p\partial M$ nie zmienia znaku jego
+współrzędnej poprzecznej w mapie brzegowej.
+Otrzymujemy zatem niezerowy wektor w tym
+dopełnieniu, a po unormowaniu właśnie $w$.
+Reguła z
+\ref{ma2:def:boundary-orientation} mówi,
+że $(w,T(p))$ jest dodatnią bazą $T_pM$.
+Stąd $\det(a(p),w,T(p))=1$, a ponieważ układ
+jest ortonormalny, $T(p)=a(p)\times w$,
+gdzie $\times$ oznacza standardowy iloczyn wektorowy
+w zorientowanej przestrzeni $\R^3$.
+Jest to precyzyjna postać reguły prawej dłoni
+dla orientacji brzegu.
+
+\begin{wniosek}[Lokalna interpretacja rotacji]
+\label{ma2:cor:curl-local-circulation}
+Niech $p\in U\subseteq\R^3$, gdzie $U$ jest otwarty,
+$F:U\to\R^3$ polem klasy $C^1$, a $a\in\R^3$
+wektorem jednostkowym.
+Dla dostatecznie małego $\varepsilon>0$ niech
+\[
+ D_\varepsilon=\{p+v:v\in a^\perp,\ \|v\|_2\le\varepsilon\}
+ \subseteq U,
+ \qquad a^\perp=\{v\in\R^3:\langle v,a\rangle=0\}.
+\]
+Jest to domknięte koło o środku $p$ w płaszczyźnie
+$p+a^\perp$, zorientowane przez stałe pole wektorów
+normalnych równe $a$. Niech
+$T_\varepsilon:\partial D_\varepsilon\to\R^3$
+będzie polem dodatnich jednostkowych wektorów stycznych
+do jego brzegu z orientacją indukowaną. Wtedy
+\[
+ \langle\operatorname{rot}F(p),a\rangle
+ =\lim_{\varepsilon\to0^+}
+ \frac{1}{\pi\varepsilon^2}
+ \int_{\partial D_\varepsilon}
+ \langle F,T_\varepsilon\rangle\,
+ \mathrm d\mathcal H^1.
+\]
+\end{wniosek}
+\begin{proof}
+Dla dostatecznie małego $\varepsilon>0$
+zbiór $D_\varepsilon$ jest zwartą gładką
+dwuwymiarową podrozmaitością z brzegiem w $U$.
+Stosujemy \ref{ma2:thm:classical-stokes}.
+Stałe pole wektorów normalnych równe $a$ daje
+\[
+ \frac{1}{\pi\varepsilon^2}
+ \int_{\partial D_\varepsilon}\langle F,T_\varepsilon\rangle
+ \,\mathrm d\mathcal H^1
+ =
+ \frac{1}{\pi\varepsilon^2}
+ \int_{D_\varepsilon}\langle\operatorname{rot}F(x),a\rangle
+ \,\mathrm d\mathcal H^2(x).
+\]
+Prawa strona jest średnią funkcji
+$x\mapsto\langle\operatorname{rot}F(x),a\rangle$,
+$x\in D_\varepsilon$, gdyż
+$\mathcal H^2(D_\varepsilon)=\pi\varepsilon^2$:
+koło jest izometrycznym obrazem koła w $\R^2$,
+a miara Hausdorffa jest niezmiennicza względem
+izometrii i w $\R^2$ pokrywa się z $\lambda_2$.
+Wartość bezwzględna różnicy średniej i
+$\langle\operatorname{rot}F(p),a\rangle$
+jest ograniczona przez
+\[
+ \sup_{x\in D_\varepsilon}
+ \|\operatorname{rot}F(x)-\operatorname{rot}F(p)\|_2.
+\]
+Oszacowanie wynika z nierówności
+Cauchy'ego--Schwarza i $\|a\|_2=1$.
+Prawa strona dąży do zera przez ciągłość
+$\operatorname{rot}F:U\to\R^3$ w $p$:
+dla każdego $\delta>0$ istnieje $r>0$ takie, że
+dla $x\in U$, $\|x-p\|_2<r$,
+różnica rotacji ma normę mniejszą niż $\delta$.
+Jeżeli $0<\varepsilon<r$, supremum nie przekracza
+$\delta$, co dowodzi żądanej granicy.
+\end{proof}
+
+Składowa rotacji w kierunku $a$ jest lokalną
+gęstością cyrkulacji względem pola powierzchni
+koła leżącego w płaszczyźnie prostopadłej do $a$.
+Trzy składowe $\operatorname{rot}F(p)$ otrzymujemy,
+wybierając kolejno $a=e_1,e_2,e_3$, gdzie
+$(e_1,e_2,e_3)$ jest standardową bazą $\R^3$.
+
+\begin{przyklad}[Półsfera i jej brzeg]
+\label{ma2:ex:stokes-hemisphere}
+Niech $R>0$ i
+$M=\{(x,y,z)\in\R^3:x^2+y^2+z^2=R^2,\ z\ge0\}$.
+Orientujemy półsferę polem jednostkowych wektorów
+normalnych $a:M\to\R^3$, $a(p)=p/R$.
+Dla pola $F:\R^3\to\R^3$,
+$F(x,y,z)=(-y/2,x/2,0)$, otrzymujemy
+$\operatorname{rot}F=(0,0,1)$.
+W każdym punkcie $p\in\partial M$ (na równiku)
+jednostkowy wektor $w(p)\in T_pM$, prostopadły
+do $T_p\partial M$ i skierowany na zewnątrz
+półsfery, jest równy $(0,0,-1)$.
+Zatem dodatni jednostkowy wektor styczny
+$T(p)=a(p)\times w(p)$ jest skierowany przeciwnie
+do ruchu wskazówek zegara, patrząc z dodatniej
+półosi $z$. Droga
+$\gamma:[0,2\pi]\to\partial M$,
+$\gamma(t)=(R\cos t,R\sin t,0)$,
+obiega brzeg jednokrotnie w dodatnim kierunku
+(poza identyfikacją końców). Istotnie,
+$\gamma'(t)=R\,T(\gamma(t))$.
+Całka po brzegu wynosi
+\[
+ \int_0^{2\pi}\langle F(\gamma(t)),\gamma'(t)\rangle
+ \,\mathrm d\lambda_1(t)=\pi R^2.
+\]
+Niezależna kontrola całki po półsferze:
+współrzędne sferyczne z
+\ref{ma2:ex:surface-sphere} dają
+$a_3=\cos\theta$ i czynnik pola $R^2\sin\theta$
+dla kąta biegunowego $\theta\in[0,\pi/2]$
+i kąta azymutalnego $\phi\in[0,2\pi]$;
+pominięte brzegi dziedziny parametrów mają obrazy
+o zerowej mierze $\mathcal H^2$.
+Zatem strumień rotacji wynosi
+\[
+ 2\pi R^2\int_0^{\pi/2}\cos\theta\sin\theta\,
+ \mathrm d\lambda_1(\theta)=\pi R^2.
+\]
+Taki sam wynik otrzymujemy dla koła
+$K=\{(x,y,0)\in\R^3:x^2+y^2\le R^2\}$
+z jednostkowym wektorem normalnym $(0,0,1)$.
+Orientacja jego brzegu jest taka sama jak dla $M$,
+a iloczyn skalarny rotacji z tym wektorem jest równy
+$1$, więc strumień wynosi $\mathcal H^2(K)=\pi R^2$.
+\end{przyklad}
+
+\paragraph{Wizualizacja interaktywna.}
+Niech $n=(1/2,0,\sqrt3/2)\in\R^3$ będzie
+wektorem jednostkowym, a
+$S=\{p\in\R^3:\|p\|_2=1,\ \langle p,n\rangle\ge\cos(\pi/4)\}$
+czaszą na górnej półsferze jednostkowej, z polem
+jednostkowych wektorów normalnych $a(p)=p$.
+Dla parametru $\alpha\in\R$ obracamy wektor
+$c_\alpha=(\sin\alpha,0,\cos\alpha)\in\R^3$.
+Dla pola $F_\alpha:\R^3\to\R^3$,
+$F_\alpha(p)=\tfrac12 c_\alpha\times p$,
+mamy $\operatorname{rot}F_\alpha=c_\alpha$.
+Strumień przez $S$ i całka po dodatnio
+zorientowanym brzegu $\partial S$ są równe
+$\tfrac{\pi}{2}\langle c_\alpha,n\rangle$.
+Istotnie, w sferycznych współrzędnych o osi $n$
+składowe prostopadłe do $n$ znoszą się po całkowaniu
+w kącie azymutalnym, a składowa osiowa daje
+$2\pi\int_0^{\pi/4}\cos\theta\sin\theta\,
+\mathrm d\lambda_1(\theta)=\pi/2$.
+Równość całki brzegowej wynika ze Stokesa.
+Czasza i jej brzeg pozostają nieruchome.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+c,d = np.cos(np.pi/6),np.sin(np.pi/6)
+rho = np.pi/4
+def rotate(x,y,z):
+    return c*x+d*z,y,c*z-d*x
+t,r = np.meshgrid(np.linspace(0,2*np.pi,81),
+                  np.linspace(0,rho,41))
+X,Y,Z = rotate(np.sin(r)*np.cos(t),
+               np.sin(r)*np.sin(t),np.cos(r))
+a = np.linspace(0,2*np.pi,81)
+bx,by,bz = rotate(np.sin(rho)*np.cos(a),
+                  np.sin(rho)*np.sin(a),0*a+np.cos(rho))
+v,q = np.meshgrid([.2,.45,.7],np.arange(8)*np.pi/4)
+x,y,z = rotate(np.sin(v)*np.cos(q),
+               np.sin(v)*np.sin(q),np.cos(v))
+x,y,z = x.ravel(),y.ravel(),z.ravel()
+fig = go.Figure([
+    go.Surface(x=X,y=Y,z=Z,opacity=.55,showscale=False),
+    go.Scatter3d(x=bx,y=by,z=bz,mode="lines",name="Brzeg"),
+    go.Cone(x=x,y=y,z=z,u=x,v=y,w=z,name="Normalna",
+            showscale=False,sizemode="absolute",sizeref=.22),
+    go.Cone(x=x,y=y,z=z,u=0*x,v=0*x,w=0*x+1,
+            name="rot F",showscale=False,
+            sizemode="absolute",sizeref=.22)])
+steps = []
+for angle in range(0,361,5):
+    a = np.deg2rad(angle)
+    steps.append(dict(label=str(angle),method="update",
+        args=[dict(u=[0*x+np.sin(a)],v=[0*x],
+                   w=[0*x+np.cos(a)]),
+              {"title.text":f"Obie calki = {np.pi/2*(d*np.sin(a)+c*np.cos(a)):.5f}"},
+              [3]]))
+h,k = np.meshgrid(np.linspace(0,2*np.pi,81),
+                  np.linspace(0,np.pi/2,41))
+fig.add_trace(go.Surface(x=np.sin(k)*np.cos(h),
+    y=np.sin(k)*np.sin(h),z=np.cos(k),opacity=.16,
+    colorscale="Greys",showscale=False))
+fig.update_layout(title=steps[0]["args"][1]["title.text"],
+    scene=dict(aspectmode="cube"),
+    sliders=[dict(active=0,steps=steps)])
+fig.write_html("am2_40_stokes.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
+
+\begin{wniosek}[Niezależność strumienia rotacji od powierzchni]
+\label{ma2:cor:stokes-surface-independence}
+Niech $M_1,M_2\subseteq\R^3$ będą zwartymi
+zorientowanymi gładkimi podrozmaitościami wymiaru $2$
+z brzegiem, o wspólnym brzegu
+$\partial M_1=\partial M_2=C$ i jednakowych
+orientacjach indukowanych na $C$.
+Niech $U\subseteq\R^3$ będzie otwartym otoczeniem
+$M_1\cup M_2$, a $F:U\to\R^3$ polem klasy $C^1$.
+Wtedy strumienie $\operatorname{rot}F$ przez
+$M_1$ i $M_2$, z ich zadanymi orientacjami, są równe.
+\end{wniosek}
+\begin{proof}
+Na mocy \ref{ma2:thm:classical-stokes} oba
+strumienie są równe tej samej całce krzywoliniowej
+po wspólnym zorientowanym brzegu.
+Nie musimy zakładać, że powierzchnie ograniczają
+wspólnie bryłę.
+\end{proof}
+
+\section{Twierdzenie Gaussa--Ostrogradskiego}
+
+\begin{twierdzenie}[Twierdzenie Gaussa--Ostrogradskiego]
+\label{ma2:thm:gauss-divergence}
+Niech $n\ge2$ będzie liczbą całkowitą,
+a $D\subseteq\R^n$ niepustym ograniczonym
+otwartym zbiorem spójnym, którego domknięcie
+$M=\overline D$ jest gładką $n$-wymiarową
+podrozmaitością z brzegiem i wnętrzem $D$.
+Niech $U\subseteq\R^n$ będzie otwartym otoczeniem
+$M$, a $F=(F_1,\ldots,F_n):U\to\R^n$ polem
+klasy $C^1$. Niech $a:\partial M\to\R^n$
+będzie polem jednostkowych wektorów normalnych
+skierowanych na zewnątrz $M$. Operator
+$\operatorname{div}:C^1(U,\R^n)\to C^0(U,\R)$
+określamy wzorem $\operatorname{div}F=
+\sum_{i=1}^n\partial_i F_i$.
+Wtedy
+\[
+ \boxed{\displaystyle
+ \int_D\operatorname{div}F(x)\,\mathrm d\lambda_n(x)
+ =\int_{\partial M}\langle F(p),a(p)\rangle\,
+ \mathrm d\mathcal H^{n-1}(p).}
+\]
+\end{twierdzenie}
+\begin{proof}
+Zbiór $M$ jest zwarty, jako domknięty i ograniczony
+podzbiór $\R^n$. Orientujemy go standardowo, a jego
+brzeg orientacją indukowaną, której normalna jest
+zewnętrzna na mocy
+\ref{ma2:def:boundary-orientation}.
+Niech $\iota:M\to U$ i $j:\partial M\to M$
+będą zanurzeniami kanonicznymi.
+Rozważamy formę strumienia $\beta_F$ stopnia $n-1$
+klasy $C^1$ na $U$ z \ref{ma2:thm:flux-form}:
+\[
+ \beta_F=\sum_{i=1}^n(-1)^{i-1}F_i\,
+ \mathrm dx_1\wedge\cdots\wedge
+ \widehat{\mathrm dx_i}\wedge\cdots\wedge\mathrm dx_n.
+\]
+Z rachunku przeprowadzonego w dowodzie
+\ref{ma2:lem:stokes-local} wynika
+\[
+ \mathrm d\beta_F=(\operatorname{div}F)\,
+ \mathrm dx_1\wedge\cdots\wedge\mathrm dx_n.
+\]
+Forma $\iota^*\beta_F$ jest klasy $C^1$
+i ma zwarty nośnik, ponieważ $M$ jest zwarta.
+Twierdzenie \ref{ma2:thm:general-stokes}
+oraz przemienność pochodnej zewnętrznej z cofnięciem
+dają
+\[
+ \int_M\iota^*(\mathrm d\beta_F)
+ =\int_{\partial M}j^*(\iota^*\beta_F).
+\]
+Pierwsza całka jest całką z dywergencji
+względem $\lambda_n$ na $M$ ze standardową
+orientacją. Ponieważ $\lambda_n(\partial M)=0$
+według \ref{ma2:cor:surface-boundary},
+można ją zastąpić całką po $D=M\setminus\partial M$.
+Druga jest strumieniem przez $\partial M$,
+z miarą $\mathcal H^{n-1}$ i polem wektorów
+normalnych $a$, na mocy \ref{ma2:thm:flux-form}.
+\end{proof}
+
+Dywergencja mierzy lokalną gęstość strumienia
+wychodzącego z obszaru. Można to wyrazić
+bezpośrednio za pomocą małych kul.
+
+\begin{wniosek}[Lokalna interpretacja dywergencji]
+\label{ma2:cor:divergence-local-flux}
+Niech $n\ge2$ będzie liczbą całkowitą,
+$U\subseteq\R^n$ zbiorem otwartym, $p\in U$
+i $F:U\to\R^n$ polem klasy $C^1$.
+Dla dostatecznie małego $\varepsilon>0$ kula otwarta
+$B(p,\varepsilon)=\{x\in\R^n:\|x-p\|_2<\varepsilon\}$
+ma domknięcie zawarte w $U$.
+Na jej sferze brzegowej $\partial B(p,\varepsilon)$
+zewnętrzny jednostkowy wektor normalny w $x$
+jest równy $(x-p)/\varepsilon$.
+Zachodzi
+\[
+ \operatorname{div}F(p)=
+ \lim_{\varepsilon\to0^+}
+ \frac{1}{\lambda_n(B(p,\varepsilon))}
+ \int_{\partial B(p,\varepsilon)}
+ \left\langle F(x),\frac{x-p}{\varepsilon}\right\rangle
+ \,\mathrm d\mathcal H^{n-1}(x).
+\]
+\end{wniosek}
+\begin{proof}
+Dla dostatecznie małego $\varepsilon>0$
+domknięcie kuli jest zwartą gładką podrozmaitością
+wymiaru $n$ z brzegiem, zawartą w $U$.
+Stosujemy \ref{ma2:thm:gauss-divergence}.
+Ponieważ $0<\lambda_n(B(p,\varepsilon))<\infty$,
+iloraz jest średnią
+\[
+ \frac{1}{\lambda_n(B(p,\varepsilon))}
+ \int_{B(p,\varepsilon)}\operatorname{div}F(x)
+ \,\mathrm d\lambda_n(x).
+\]
+Moduł różnicy między tą średnią
+a $\operatorname{div}F(p)$ nie przekracza
+$\sup_{x\in B(p,\varepsilon)}
+|\operatorname{div}F(x)-\operatorname{div}F(p)|$:
+wynika to z nierówności trójkąta dla całki i
+oszacowania całkowanej różnicy przez supremum.
+Dla każdego $\delta>0$ ciągłość dywergencji
+w $p$ daje $r>0$ takie, że przy $\|x-p\|_2<r$
+i $x\in U$ różnica jest mniejsza niż $\delta$.
+Dla $0<\varepsilon<r$ supremum nie przekracza
+$\delta$, co dowodzi granicy.
+\end{proof}
+
+\begin{przyklad}[Pole radialne i pole hipersfery]
+\label{ma2:ex:gauss-radial}
+Niech $n\ge2$ będzie liczbą całkowitą, a
+$F:\R^n\to\R^n$ polem identycznościowym, $F(x)=x$.
+Mamy $\operatorname{div}F=n$. Dla $R>0$
+na sferze $S_R^{n-1}=\{x\in\R^n:\|x\|_2=R\}$
+zewnętrzne pole jednostkowych wektorów normalnych
+$a:S_R^{n-1}\to\R^n$, $a(x)=x/R$, daje
+$\langle F(x),a(x)\rangle=R$.
+Oznaczmy $v_n=\lambda_n(B(0,1))$.
+Z twierdzenia Gaussa wynika
+\[
+ R\mathcal H^{n-1}(S_R^{n-1})
+ =n\lambda_n(B(0,R))=nv_nR^n.
+\]
+Odzyskujemy wynik
+\ref{ma2:cor:surface-hypersphere},
+który wcześniej udowodniliśmy niezależnie
+za pomocą całkowania radialnego.
+\end{przyklad}
+
+\paragraph{Wizualizacja interaktywna.}
+Na domknięciu nieruchomej kuli jednostkowej
+$B(0,1)\subseteq\R^3$ rozważamy ograniczenie pola
+$F:\R^3\to\R^3$, $F(p)=p$.
+Z twierdzenia Gaussa otrzymujemy
+\[
+ \int_{B(0,1)}3\,\mathrm d\lambda_3
+ =\int_{S_1^2}1\,\mathrm d\mathcal H^2=4\pi.
+\]
+Dla kierunków $u\in S_1^2$ przesuwamy strzałki
+o stałej długości od środka wzdłuż promieni:
+ich punkty zaczepienia to $su$, a kierunki to $u$,
+gdzie parametr wizualizacji $s\in[0,1.4]$.
+Strzałki nie przedstawiają wartości $F(su)=su$
+dla zmiennego $s$, lecz stałe wektory kierunkowe.
+Parametr $s$ zmienia jedynie położenie symboli graficznych,
+nie wartości pola $F$ ani promień kuli.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+t,p = np.meshgrid(np.linspace(0,np.pi,41),
+                  np.linspace(0,2*np.pi,81))
+X,Y,Z = np.sin(t)*np.cos(p),np.sin(t)*np.sin(p),np.cos(t)
+
+a,b = np.meshgrid(np.arange(1,6)*np.pi/6,
+                  np.arange(8)*np.pi/4)
+boundary = np.column_stack([(np.sin(a)*np.cos(b)).ravel(),
+    (np.sin(a)*np.sin(b)).ravel(),np.cos(a).ravel()])
+def cone(P,name):
+    x,y,z = P.T
+    return go.Cone(x=0*x,y=0*y,z=0*z,u=x,v=y,w=z,
+        anchor="tail",sizemode="absolute",sizeref=.25,
+        showscale=False,name=name)
+fig = go.Figure([go.Surface(x=X,y=Y,z=Z,opacity=.27,
+    showscale=False),cone(boundary,"Wektory promieniowe")])
+steps = []
+for s in np.linspace(0,1.4,29):
+    steps.append(dict(label=f"{s:.2f}",method="restyle",
+        args=[dict(x=[s*boundary[:,0]],y=[s*boundary[:,1]],
+                   z=[s*boundary[:,2]]),[1]]))
+fig.update_layout(title="Obie calki = 12.56637",
+    scene=dict(aspectmode="cube",
+        xaxis=dict(range=[-1.8,1.8]),
+        yaxis=dict(range=[-1.8,1.8]),
+        zaxis=dict(range=[-1.8,1.8])),
+    sliders=[dict(active=0,steps=steps)])
+fig.write_html("am2_40_gauss.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
+
+\begin{przyklad}[Pole z osobliwością w początku układu]
+\label{ma2:ex:gauss-singular}
+Niech $n\ge2$ będzie liczbą całkowitą,
+$U=\R^n\setminus\{0\}$, a $F:U\to\R^n$
+polem danym wzorem $F(x)=x/\|x\|_2^n$.
+Dla $x\in U$ i $i=1,\ldots,n$ mamy
+$\partial_i F_i(x)=\|x\|_2^{-n}
+-n x_i^2\|x\|_2^{-n-2}$, więc
+\[
+ \operatorname{div}F(x)
+ =n\|x\|^{-n}-n\|x\|^{-n-2}
+   \sum_{i=1}^n x_i^2=0.
+\]
+Na sferze $S_R^{n-1}$ o promieniu $R>0$,
+z jednostkowym polem wektorów normalnych
+$a(x)=x/R$, mamy $\langle F(x),a(x)\rangle=R^{1-n}$.
+Z \ref{ma2:cor:surface-hypersphere}
+wynika, że strumień wynosi $nv_n$,
+niezależnie od $R$.
+Nie przeczy to twierdzeniu Gaussa:
+pole nie jest określone w początku układu.
+Dla $0<r<R$ niech
+$D=\{x\in\R^n:r<\|x\|_2<R\}$ i
+$M=\overline D$; jest to zwarta gładka
+podrozmaitość z brzegiem zawarta w $U$,
+a $D$ jest spójny dla $n\ge2$.
+Twierdzenie Gaussa obowiązuje na $D$.
+Pole zewnętrznych jednostkowych wektorów normalnych
+ma postać $a(x)=x/R$ na $S_R^{n-1}$
+i $a(x)=-x/r$ na $S_r^{n-1}$.
+Strumienie przez te składowe brzegu wynoszą
+odpowiednio $nv_n$ i $-nv_n$, gdzie
+$v_n=\lambda_n(B(0,1))$, więc całkowity strumień
+wynosi zero, zgodnie z zerową dywergencją.
+\end{przyklad}
+
+
+Dla porównania, dywergencja jest lokalną gęstością strumienia
+względem objętości (\ref{ma2:cor:divergence-local-flux}),
+a składowa rotacji jest lokalną gęstością cyrkulacji
+względem pola koła (\ref{ma2:cor:curl-local-circulation}).
+
+\section{Twierdzenie o transporcie Reynoldsa}
+
+W rozdziale \ref{ma2:ch:parameter-integrals}
+udowodniliśmy wzór na pochodną całki po
+deformowanej dziedzinie. Twierdzenie Gaussa
+pozwala teraz zastąpić składnik objętościowy
+opisujący deformację przez strumień przez brzeg.
+
+\begin{twierdzenie}[Twierdzenie o transporcie Reynoldsa]
+\label{ma2:thm:reynolds-transport}
+Niech $n\ge2$ będzie liczbą całkowitą,
+$I\subseteq\R$ niepustym otwartym przedziałem,
+a $D\subseteq\R^n$ niepustym ograniczonym
+otwartym zbiorem spójnym, którego domknięcie
+$M=\overline D$ jest gładką $n$-wymiarową
+podrozmaitością z brzegiem i wnętrzem $D$.
+Niech $U\subseteq\R^n$ będzie otwartym
+otoczeniem $M$, a $\Phi:I\times U\to\R^n$
+odwzorowaniem klasy $C^2$ względem obu zmiennych.
+Zakładamy, że dla każdego $t\in I$ odwzorowanie
+$\Phi_t=\Phi(t,\cdot):U\to\Phi_t(U)$ jest
+dyfeomorfizmem klasy $C^\infty$ na swój otwarty
+obraz (gładkość w zmiennej przestrzennej).
+Dla $t\in I$ połóżmy $D_t=\Phi_t(D)$,
+$M_t=\Phi_t(M)$ oraz niech
+$a_t:\partial M_t\to\R^n$ będzie polem
+zewnętrznych jednostkowych wektorów normalnych.
+Na zbiorze
+$\Omega=\{(t,x)\in I\times\R^n:x\in\Phi_t(U)\}$
+określamy pole prędkości deformacji
+$V:\Omega\to\R^n$ przez
+\[
+ V(t,x)=\partial_t\Phi(t,\Phi_t^{-1}(x)),
+ \qquad x\in\Phi_t(U).
+\]
+Jeżeli $f:I\times\R^n\to\R$ jest klasy $C^1$, to
+funkcja $G:I\to\R$ dana wzorem
+$G(t)=\int_{D_t}f(t,x)\,\mathrm d\lambda_n(x)$
+jest klasy $C^1$ i dla każdego $t\in I$ zachodzi
+\[
+ \begin{aligned}
+ G'(t)={}&\int_{D_t}\partial_t f(t,x)\,
+ \mathrm d\lambda_n(x)\\
+ &+\int_{\partial M_t}f(t,x)\langle V(t,x),a_t(x)\rangle
+ \,\mathrm d\mathcal H^{n-1}(x).
+ \end{aligned}
+\]
+\end{twierdzenie}
+\begin{proof}
+Stosujemy twierdzenie
+\ref{ma2:thm:parameter-transport-volume} do $A=D$.
+Zbiór $D$ jest mierzalny jako otwarty, a
+$\overline D=M$ jest zwartym podzbiorem $U$.
+Pozostałe założenia regularności wynikają
+z hipotez. Otrzymujemy $G\in C^1(I,\R)$
+oraz dla każdego $t\in I$
+\[
+ G'(t)=\int_{D_t}\bigl(\partial_t f(t,x)+
+ \langle\nabla_x f(t,x),V(t,x)\rangle+
+ f(t,x)\operatorname{div}_x V(t,x)\bigr)
+ \,\mathrm d\lambda_n(x).
+\]
+Przez $\nabla_x$ i $\operatorname{div}_x$ rozumiemy
+gradient i dywergencję względem zmiennej przestrzennej.
+Dla ustalonego $t\in I$ pole
+$V(t,\cdot):\Phi_t(U)\to\R^n$ jest klasy $C^1$:
+jest złożeniem $\partial_t\Phi(t,\cdot)$ klasy $C^1$
+i gładkiego odwzorowania $\Phi_t^{-1}$.
+Zatem pole $f(t,\cdot)V(t,\cdot)$ jest klasy
+$C^1$ na otwartym otoczeniu $\Phi_t(U)$ zbioru $M_t$,
+a reguła iloczynu daje
+\[
+ \operatorname{div}_x(fV)
+ =\langle\nabla_x f,V\rangle+f\operatorname{div}_x V.
+\]
+Zbiór $D_t$ jest otwarty i spójny dzięki temu,
+że $\Phi_t$ jest dyfeomorfizmem na otwarty obraz.
+Zbiór $M_t$ jest zwarty, jako ciągły obraz $M$,
+i zawiera $D_t$, zatem $\overline{D_t}\subseteq M_t$.
+Każdy punkt $M_t$ jest granicą punktów $D_t$,
+ponieważ $M=\overline D$ i $\Phi_t$ jest ciągłe.
+Stąd $\overline{D_t}=M_t$. Obraz $M$ przez
+gładki dyfeomorfizm jest gładką podrozmaitością
+z brzegiem i wnętrzem $D_t$; na brzegu wybieramy
+zewnętrzną jednostkową normalną $a_t$.
+Spełnione są zatem hipotezy twierdzenia
+\ref{ma2:thm:gauss-divergence} dla pola $fV$.
+Jego zastosowanie daje żądany wzór.
+\end{proof}
+
+Przy hipotezach twierdzenia tylko składowa
+normalna prędkości brzegu wpływa na składnik
+brzegowy. W szczególności dla funkcji stałej
+$f:I\times\R^n\to\R$, $f=1$, pochodna objętości
+w dowolnym $t\in I$ jest strumieniem prędkości:
+\[
+ \frac{\mathrm d}{\mathrm dt}\lambda_n(D_t)
+ =\int_{\partial M_t}\langle V(t,x),a_t(x)\rangle
+ \,\mathrm d\mathcal H^{n-1}(x).
+\]
+Dla kuli $D_t=B(0,\rho(t))$ o promieniu
+$\rho:I\to(0,\infty)$ klasy $C^2$ oraz funkcji
+radialnej $f(t,x)=h(t,\|x\|_2)$ klasy $C^1$
+na $I\times\R^n$ stosujemy deformację
+$\Phi(t,u)=\rho(t)u$ kuli jednostkowej.
+Odzyskujemy wówczas wzór z przykładu
+\ref{ma2:ex:parameter-radial-leibniz}:
+$V(t,x)=(\rho'(t)/\rho(t))x$, więc składowa
+normalna na brzegu wynosi $\rho'(t)$,
+a całka brzegowa jest równa
+$nv_n\rho(t)^{n-1}h(t,\rho(t))\rho'(t)$,
+gdzie $v_n=\lambda_n(B(0,1))$.
+
+\begin{przyklad}[Pierwszy moment kuli o zmiennym środku i promieniu]
+\label{ma2:ex:reynolds-ball-moment}
+Niech $n\ge2$ będzie liczbą całkowitą,
+$I\subseteq\R$ niepustym otwartym przedziałem,
+$c:I\to\R^n$ i $r:I\to(0,\infty)$ odwzorowaniami
+klasy $C^2$, a $D_t=B(c(t),r(t))\subseteq\R^n$
+dla $t\in I$. Rozpatrzmy pierwszy moment
+$G:I\to\R$ (dla $f(t,x)=x_1$):
+\[
+ G(t)=\int_{D_t}x_1\,\mathrm d\lambda_n(x).
+\]
+Dla $D=B(0,1)$, $U=\R^n$ i deformacji
+$\Phi:I\times U\to\R^n$, $\Phi(t,u)=c(t)+r(t)u$,
+hipotezy Reynoldsa są spełnione: $\Phi$ jest
+klasy $C^2$, a dla każdego $t\in I$ jest afiniczna
+w $u$, z gładką odwrotnością
+$x\mapsto(x-c(t))/r(t)$. Pole prędkości na
+$I\times\R^n$ jest równe
+$V(t,x)=c'(t)+(r'(t)/r(t))(x-c(t))$.
+Na brzegu piszemy $x=c(t)+r(t)\omega$,
+gdzie $\omega\in S_1^{n-1}=\{\omega\in\R^n:
+\|\omega\|_2=1\}$ i $a_t(x)=\omega$.
+Wówczas $\langle V,a_t\rangle=
+\langle c',\omega\rangle+r'$.
+Przy ustalonym $t$, pomijając argument $t$
+w oznaczeniach $c,r$, dostajemy
+\[
+ G'(t)=r^{n-1}\int_{S_1^{n-1}}
+ (c_1+r\omega_1)(\langle c',\omega\rangle+r')
+ \,\mathrm d\mathcal H^{n-1}(\omega).
+\]
+Z wniosku \ref{ma2:cor:surface-hypersphere} i
+przykładu \ref{ma2:ex:surface-hypersphere-moments}
+pole sfery jednostkowej wynosi $nv_n$, całki
+z $\omega_i$ są zerowe, a całki z $\omega_i\omega_j$
+wynoszą $\delta_{ij}v_n$ dla $1\le i,j\le n$
+(z deltą Kroneckera $\delta_{ij}$), gdzie
+$v_n=\lambda_n(B(0,1))$. Po rozwinięciu iloczynu
+pozostają więc dwa składniki:
+\[
+ G'(t)=v_nr^n c_1'+nv_nr^{n-1}r'c_1.
+\]
+Bezpośrednio, przez translację i symetrię kuli,
+mamy $G(t)=v_nr(t)^n c_1(t)$.
+Różniczkowanie tego wyrażenia daje ten sam wynik.
+Pierwszy składnik opisuje translację kuli,
+drugi zmianę jej objętości.
+\end{przyklad}
+
+Przy hipotezach twierdzenia
+\ref{ma2:thm:reynolds-transport}, jeżeli funkcja $f$
+spełnia równanie ciągłości
+\[
+ \partial_t f(t,x)+
+ \operatorname{div}_x(fV)(t,x)=0
+ \qquad(t\in I,\ x\in D_t),
+\]
+to z postaci objętościowej wzoru w dowodzie
+i reguły iloczynu wynika $G'(t)=0$ dla każdego
+$t\in I$. Z twierdzenia o wartości średniej
+funkcja $G$ jest stała na przedziale $I$. Jest to matematyczny
+opis zachowania masy w dziedzinie poruszającej się
+razem z polem prędkości.
+
+\section{Twierdzenie Greena}
+
+Niech $D\subseteq\R^2$ będzie niepustym
+ograniczonym otwartym zbiorem spójnym,
+którego domknięcie $M=\overline D$ jest gładką
+dwuwymiarową podrozmaitością z brzegiem
+i wnętrzem równym $D$. Orientujemy $M$ standardowo.
+Orientacja $\partial M$ jest taka, że podczas
+poruszania się w dodatnim kierunku obszar
+znajduje się lokalnie po lewej stronie.
+Istotnie, niech $a:\partial M\to\R^2$
+będzie polem zewnętrznych jednostkowych wektorów
+normalnych, a $T:\partial M\to\R^2$ polem
+dodatnich jednostkowych wektorów stycznych
+w orientacji indukowanej. Dla $p\in\partial M$
+mamy $\det(a(p),T(p))=1$.
+Zatem dla $a(p)=(a_1(p),a_2(p))$ mamy
+$T(p)=(-a_2(p),a_1(p))$, a wektor otrzymany z $T$
+przez obrót o kąt $\pi/2$ jest równy $-a$,
+czyli jest skierowany do wnętrza.
+
+\begin{twierdzenie}[Twierdzenie Greena w postaci cyrkulacyjnej]
+\label{ma2:thm:green-circulation}
+Przy powyższych założeniach na $D,M$ i ich
+orientacje niech $U\subseteq\R^2$ będzie otwartym
+otoczeniem $M$, a $P,Q:U\to\R$ funkcjami klasy $C^1$.
+Całka formy po $\partial M$ oznacza całkę
+jej cofnięcia przez zanurzenie kanoniczne
+$\partial M\to U$. Wówczas
+\[
+ \int_{\partial M}(P\,\mathrm dx+Q\,\mathrm dy)
+ =\int_D\left(\frac{\partial Q}{\partial x}
+             -\frac{\partial P}{\partial y}\right)
+ \,\mathrm d\lambda_2(x,y).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla formy stopnia pierwszego
+$\omega=P\,\mathrm dx+Q\,\mathrm dy$ na $U$
+z definicji pochodnej zewnętrznej otrzymujemy
+formę stopnia drugiego na $U$:
+\[
+ \mathrm d\omega=
+ (\partial_x Q-\partial_y P)\,\mathrm dx\wedge\mathrm dy.
+\]
+Niech $\iota:M\to U$ i $j:\partial M\to M$
+będą zanurzeniami kanonicznymi.
+Forma $\iota^*\omega$ jest klasy $C^1$ i ma
+zwarty nośnik, ponieważ $M$ jest zwarta.
+Z twierdzenia \ref{ma2:thm:general-stokes}
+i przemienności pochodnej zewnętrznej z cofnięciem
+wynika
+$\int_M\iota^*(\mathrm d\omega)=
+\int_{\partial M}j^*(\iota^*\omega)$.
+Forma $\mathrm dx\wedge\mathrm dy$ jest standardową
+formą objętości na $\R^2$, a $\mathcal H^2$
+pokrywa się z $\lambda_2$.
+Ponadto $\lambda_2(\partial M)=0$
+na mocy \ref{ma2:cor:surface-boundary}.
+Całka po $M$ jest więc równa całce po $D$.
+\end{proof}
+
+\begin{wniosek}[Twierdzenie Greena w postaci strumieniowej]
+\label{ma2:cor:green-flux}
+Przy założeniach twierdzenia \ref{ma2:thm:green-circulation}
+dla pola $F=(P,Q):U\to\R^2$ klasy $C^1$,
+z polem jednostkowych wektorów normalnych
+$a:\partial M\to\R^2$ określonym powyżej, zachodzi
+\[
+ \int_{\partial M}\langle F,a\rangle\,\mathrm d\mathcal H^1
+ =\int_D(\partial_x P+\partial_y Q)
+ \,\mathrm d\lambda_2(x,y).
+\]
+\end{wniosek}
+\begin{proof}
+Stosujemy \ref{ma2:thm:green-circulation}
+do formy $-Q\,\mathrm dx+P\,\mathrm dy$ na $U$.
+Dla $p\in\partial M$ jej cofnięcie na brzeg,
+obliczone na dodatnim jednostkowym wektorze
+stycznym $T(p)=(-a_2(p),a_1(p))$, ma wartość
+$Q(p)a_2(p)+P(p)a_1(p)=\langle F(p),a(p)\rangle$.
+Definicja całki formy na $\partial M$ z miarą
+$\mathcal H^1$ daje lewą stronę, a współczynnik
+pochodnej zewnętrznej $\partial_x P+\partial_y Q$
+całkowany po $D$ względem $\lambda_2$
+daje prawą stronę.
+\end{proof}
+
+\begin{przyklad}[Pole obszaru jako całka po brzegu]
+\label{ma2:ex:green-area}
+Dla $D,M$ jak w twierdzeniu Greena bierzemy
+funkcje $P,Q:\R^2\to\R$, $P(x,y)=-y/2$,
+$Q(x,y)=x/2$. Wtedy
+$\partial_x Q-\partial_y P=1$, a zatem
+\[
+ \lambda_2(D)=\frac12\int_{\partial M}
+ (x\,\mathrm dy-y\,\mathrm dx).
+\]
+Dla półosi $a,b>0$ niech
+$D=\{(x,y)\in\R^2:x^2/a^2+y^2/b^2<1\}$,
+$M=\overline D$. Jest to obszar o gładkim brzegu
+(elipsa jest regularną poziomicą funkcji
+$(x,y)\mapsto x^2/a^2+y^2/b^2$).
+Stosujemy drogę $\gamma:[0,2\pi]\to\partial M$,
+$\gamma(t)=(a\cos t,b\sin t)$ dla $t\in[0,2\pi]$.
+Jest ona dodatnia: zewnętrzny wektor normalny
+(nieznormalizowany) w $\gamma(t)$ to
+$(\cos t/a,\sin t/b)$, a wyznacznik tego
+wektora i wektora prędkości $\gamma'(t)$ jest równy
+$(b/a)\cos^2t+(a/b)\sin^2t>0$.
+Po pominięciu jednego punktu sklejenia parametrów
+(co nie zmienia całki względem $\mathcal H^1$)
+otrzymujemy
+\[
+ \lambda_2(D)=\frac12\int_0^{2\pi}ab\,\mathrm d\lambda_1(t)
+ =\pi ab.
+\]
+\end{przyklad}
+
+\paragraph{Wizualizacja interaktywna.}
+Elipsa o półosiach $a=3/2$, $b=1$ z poprzedniego
+przykładu pozostaje nieruchoma.
+Dla $\alpha\in\R$ niech $R_\alpha:\R^2\to\R^2$
+będzie obrotem płaszczyzny o kąt $\alpha$
+w dodatnim kierunku. Obracamy wartości pola
+$F_\alpha:\R^2\to\R^2$,
+$F_\alpha(x,y)=R_\alpha(-y/2,x/2)$.
+Jeśli $F_\alpha=(P_\alpha,Q_\alpha)$, to
+$\partial_x Q_\alpha-\partial_y P_\alpha
+=\cos\alpha$. Pole wnętrza elipsy wynosi
+$\pi ab=3\pi/2$, więc
+obie całki w twierdzeniu Greena są równe
+$\tfrac32\pi\cos\alpha$.
+Strzałki orientacji brzegu pozostają nieruchome.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+
+t = np.linspace(0,2*np.pi,161)
+def arrows(points,color,name):
+    x,y = [],[]
+    for u,v,p,q in points:
+        h = np.arctan2(q,p)
+        c,d = u+p,v+q
+        x.extend([u,c,None,c-.06*np.cos(h-.5),
+                  c,c-.06*np.cos(h+.5),None])
+        y.extend([v,d,None,d-.06*np.sin(h-.5),
+                  d,d-.06*np.sin(h+.5),None])
+    return go.Scatter(x=x,y=y,mode="lines",
+                      line=dict(color=color),name=name)
+def traces(angle):
+    a,b = 1.5,1
+    c,s = np.cos(angle),np.sin(angle)
+    field = [(x,y,.15*(-c*y-s*x),.15*(-s*y+c*x))
+        for x in np.arange(-4,5)*.4
+        for y in np.arange(-4,5)*.4
+        if (x/a)**2+(y/b)**2<1 and (x or y)]
+    boundary = []
+    for v in np.arange(12)*np.pi/6:
+        u,w = -a*np.sin(v),b*np.cos(v)
+        d = np.hypot(u,w)
+        boundary.append((a*np.cos(v),b*np.sin(v),
+                         .23*u/d,.23*w/d))
+    return [go.Scatter(x=a*np.cos(t),y=b*np.sin(t),
+                mode="lines",fill="toself",name="D"),
+            arrows(field,"royalblue","F"),
+            arrows(boundary,"orange","Orientacja")]
+fig = go.Figure(traces(0))
+steps = []
+for angle in range(0,361,5):
+    h = np.deg2rad(angle)
+    d = traces(h)
+    steps.append(dict(label=str(angle),method="update",
+        args=[dict(x=[v.x for v in d],y=[v.y for v in d]),
+              {"title.text":f"Obie calki = {1.5*np.pi*np.cos(h):.5f}"}]))
+fig.update_layout(title="Obie calki = 4.71239",
+    xaxis=dict(range=[-2.4,2.4]),
+    yaxis=dict(range=[-2.4,2.4],scaleanchor="x"),
+    sliders=[dict(active=0,steps=steps)])
+fig.write_html("am2_40_green.html", include_plotlyjs=True)
+\end{lstlisting}
+
+
+
+\begin{przyklad}[Orientacja brzegu pierścienia]
+\label{ma2:ex:green-annulus}
+Niech $0<r<R$ i
+$D=\{(x,y)\in\R^2:r<\sqrt{x^2+y^2}<R\}$,
+$M=\overline D$. Jest to ograniczony obszar
+o gładkim brzegu, którego składowe są okręgami
+$S_r^1$ i $S_R^1$ o środku w początku układu.
+Zewnętrzny okrąg brzegu jest zorientowany
+przeciwnie do ruchu wskazówek zegara,
+a wewnętrzny zgodnie z nim, ponieważ zewnętrzny
+jednostkowy wektor normalny w punkcie $p\in S_r^1$
+wynosi $-p/r$ i wskazuje środek pierścienia.
+Dla formy stopnia pierwszego na otwartym
+zbiorze $\R^2\setminus\{0\}$
+\[
+ \omega=\frac{-y\,\mathrm dx+x\,\mathrm dy}{x^2+y^2}
+\]
+mamy $\mathrm d\omega=0$ na $\R^2\setminus\{0\}$:
+obie pochodne $\partial_x(x/(x^2+y^2))$
+oraz $\partial_y(-y/(x^2+y^2))$
+są równe $(y^2-x^2)/(x^2+y^2)^2$.
+Dla $\rho\in\{r,R\}$ droga
+$\gamma_\rho:[0,2\pi]\to S_\rho^1$,
+$\gamma_\rho(t)=(\rho\cos t,\rho\sin t)$ dla
+$t\in[0,2\pi]$, obiega okrąg przeciwnie do ruchu
+wskazówek zegara, a $\gamma_\rho^*\omega=\mathrm dt$.
+Orientacja $S_R^1$ jest zgodna z tą drogą,
+natomiast orientacja $S_r^1$ jest przeciwna.
+Całka po zewnętrznym okręgu wynosi $2\pi$,
+a po wewnętrznym $-2\pi$.
+Ich suma jest zerowa, zgodnie z twierdzeniem Greena.
+Nie wolno zastosować tego twierdzenia do całego
+koła zawierającego zero, ponieważ forma
+nie jest w tym punkcie określona.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=1.1]
+\fill[blue!15,even odd rule] (0,0) circle (2) (0,0) circle (.85);
+\draw[thick] (0,0) circle (2);
+\draw[thick] (0,0) circle (.85);
+\draw[->,very thick,blue!75!black] (25:2) arc (25:100:2);
+\draw[->,very thick,blue!75!black] (205:2) arc (205:280:2);
+\draw[->,very thick,orange!85!black] (100:.85) arc (100:25:.85);
+\draw[->,very thick,orange!85!black] (280:.85) arc (280:205:.85);
+\draw[->,thick] (0:2)--(0:2.55) node[right]{$a$};
+\draw[->,thick] (180:.85)--(180:.25) node[above]{$a$};
+\node at (0,1.4) {$D$};
+\end{tikzpicture}
+\caption{Orientacja brzegu pierścienia $D$:
+zewnętrzna składowa $S_R^1$ ma kierunek przeciwny
+do ruchu wskazówek zegara, a wewnętrzna $S_r^1$
+kierunek zgodny z nim. Strzałki $a$ wskazują
+zewnętrzne jednostkowe wektory normalne.}
+\label{ma2:fig:green-annulus}
+\end{figure}
+
+\subsection{Całkowanie przez części i tożsamości Greena}
+
+Twierdzenie Gaussa pozwala przenosić pochodne
+między czynnikami funkcji podcałkowej, tak jak
+jednowymiarowy wzór na całkowanie przez części.
+Pojawia się przy tym składnik brzegowy.
+
+\begin{wniosek}[Całkowanie przez części w wielu wymiarach]
+\label{ma2:cor:gauss-integration-by-parts}
+Niech $n,D,M,a$ będą jak w twierdzeniu
+\ref{ma2:thm:gauss-divergence}, w szczególności
+$a:\partial M\to\R^n$ jest polem zewnętrznych
+jednostkowych wektorów normalnych.
+Niech $U\subseteq\R^n$ będzie otwartym
+otoczeniem $M$, $u:U\to\R$ funkcją i
+$F:U\to\R^n$ polem, obydwoma klasy $C^1$.
+Wówczas
+\[
+ \int_D u\,\operatorname{div}F\,\mathrm d\lambda_n
+ =-\int_D\langle\nabla u,F\rangle\,\mathrm d\lambda_n
+ +\int_{\partial M}u\langle F,a\rangle\,
+       \mathrm d\mathcal H^{n-1}.
+\]
+W szczególności dla funkcji $v:U\to\R$ klasy $C^1$
+i każdego $i\in\{1,\ldots,n\}$, oznaczając
+przez $a_i:\partial M\to\R$ $i$-tą składową $a$,
+otrzymujemy
+\[
+ \int_D u\,\partial_i v\,\mathrm d\lambda_n
+ =-\int_D v\,\partial_i u\,\mathrm d\lambda_n
+ +\int_{\partial M}uv\,a_i\,\mathrm d\mathcal H^{n-1}.
+\]
+\end{wniosek}
+\begin{proof}
+Pole $uF:U\to\R^n$ jest klasy $C^1$.
+Dla $F=(F_1,\ldots,F_n)$ reguła iloczynu
+daje na $U$
+\[
+ \operatorname{div}(uF)
+ =\sum_{i=1}^n((\partial_i u)F_i+u\partial_i F_i)
+ =\langle\nabla u,F\rangle+u\operatorname{div}F.
+\]
+Stosujemy twierdzenie Gaussa do pola $uF$
+i przenosimy całkę z pierwszego składnika
+na drugą stronę równości. Wybór $F=ve_i$,
+gdzie $e_i$ jest $i$-tym wektorem standardowej
+bazy $\R^n$, daje drugi wzór, gdyż
+$\operatorname{div}(ve_i)=\partial_i v$,
+$\langle\nabla u,ve_i\rangle=v\partial_i u$
+oraz $\langle ve_i,a\rangle=va_i$.
+\end{proof}
+
+Przy powyższych założeniach, jeżeli nośnik
+$\operatorname{supp}_U u$ lub $\operatorname{supp}_U F$
+jest zwarty i zawarty w $D$, składnik brzegowy
+znika, ponieważ
+iloczyn $uF$ jest zerowy na brzegu.
+Nie można go natomiast pomijać bez odpowiedniego
+warunku na wartości brzegowe.
+
+Przy tym samym kontekście $n,D,M,a,U$ dla
+funkcji $v:U\to\R$ klasy $C^2$ określamy
+laplasjan $\Delta v:U\to\R$ i pochodną
+w kierunku zewnętrznego wektora normalnego
+$\partial_a v:\partial M\to\R$ odpowiednio przez
+\[
+ \Delta v=\operatorname{div}(\nabla v)
+ =\sum_{i=1}^n\partial_i^2v,\qquad
+ \partial_a v(p)=\langle\nabla v(p),a(p)\rangle,
+ \quad p\in\partial M.
+\]
+
+\begin{wniosek}[Pierwsza i druga tożsamość Greena]
+\label{ma2:cor:green-identities}
+Niech $n,D,M,a$ będą jak w twierdzeniu
+\ref{ma2:thm:gauss-divergence}, $U\subseteq\R^n$
+otwartym otoczeniem $M$, a $u,v:U\to\R$
+funkcjami klasy $C^2$. Wtedy zachodzą równości
+\[
+ \int_D \bigl(\langle\nabla u,\nabla v\rangle
+                 +u\Delta v\bigr)\,\mathrm d\lambda_n
+ =\int_{\partial M}u\,\partial_a v\,
+                  \mathrm d\mathcal H^{n-1}
+\]
+oraz
+\[
+ \int_D (u\Delta v-v\Delta u)\,\mathrm d\lambda_n
+ =\int_{\partial M}(u\partial_a v-v\partial_a u)\,
+                  \mathrm d\mathcal H^{n-1}.
+\]
+W pierwszej równości wystarcza, aby $u$ była
+klasy $C^1$ na $U$, a $v$ klasy $C^2$ na $U$;
+w drugiej obie funkcje zakładamy klasy $C^2$.
+\end{wniosek}
+\begin{proof}
+Pole $F=\nabla v:U\to\R^n$ jest klasy $C^1$,
+więc dla $u$ klasy $C^1$ stosujemy
+\ref{ma2:cor:gauss-integration-by-parts}.
+Ponieważ $\operatorname{div}F=\Delta v$
+na $U$ i $\langle F,a\rangle=\partial_a v$
+na $\partial M$, otrzymujemy pierwszą tożsamość.
+Jeżeli obie funkcje są klasy $C^2$, możemy
+zastosować ją również po zamianie $u$ i $v$.
+Od pierwszej równości odejmujemy tę drugą. Iloczyny skalarne gradientów
+znoszą się, co daje drugą tożsamość.
+\end{proof}
+
+\begin{przyklad}[Jednoznaczność rozwiązania z zadanymi wartościami brzegowymi]
+\label{ma2:ex:green-harmonic-uniqueness}
+Niech $n,D,M,a,U$ będą jak w poprzednim wniosku:
+w szczególności $D$ jest niepustym ograniczonym
+otwartym zbiorem spójnym, $M=\overline D$,
+a $U$ jest otwartym otoczeniem $M$ w $\R^n$.
+Niech $u,v:U\to\R$ będą funkcjami klasy $C^2$
+takimi, że $\Delta u=\Delta v$ na $D$
+oraz $u=v$ na $\partial M$.
+Wówczas $u=v$ na $M$.
+Istotnie, dla $w=u-v:U\to\R$ klasy $C^2$
+mamy $\Delta w=0$ na $D$ i $w=0$ na $\partial M$.
+Z pierwszej tożsamości Greena
+(\ref{ma2:cor:green-identities}) z obydwoma
+argumentami równymi $w$ wynika
+\[
+ \int_D \|\nabla w\|^2\,\mathrm d\lambda_n=0.
+\]
+Ciągła funkcja nieujemna
+$x\mapsto\|\nabla w(x)\|_2^2$ na $D$ musi
+znikać na całym $D$: gdyby jej wartość w pewnym
+$p\in D$ była równa $c>0$, to na dostatecznie
+małej kuli $B(p,r)\subseteq D$, $r>0$,
+byłaby nie mniejsza niż $c/2$.
+Całka po $D$ byłaby wtedy nie mniejsza niż
+$(c/2)\lambda_n(B(p,r))>0$, wbrew powyższej równości.
+Zatem $\nabla w=0$ na $D$. Funkcja $w$
+jest lokalnie stała na $D$ na mocy
+twierdzenia o wartości średniej stosowanego
+na odcinkach w kulach zawartych w $D$.
+Spójność obszaru $D$ daje stałość $w$
+na $D$, a ciągłość rozszerza tę stałość na $M$.
+Brzeg $\partial M=\overline D\setminus D$
+jest niepusty: w przeciwnym razie $D$ byłby
+zarazem otwarty i domknięty w spójnej $\R^n$,
+a będąc niepusty i ograniczony, nie jest całą
+$\R^n$. Warunek $w=0$ na $\partial M$
+wyznacza więc tę stałą jako zero.
+Przykład dowodzi jednoznaczności, nie istnienia
+rozwiązania zagadnienia brzegowego.
+\end{przyklad}
+
+\section{Tożsamości rachunku wektorowego}
+
+\begin{stwierdzenie}
+\label{ma2:prop:vector-identities-d2}
+Niech $U\subseteq\R^3$ będzie zbiorem otwartym,
+$f:U\to\R$ funkcją klasy $C^2$, a $F:U\to\R^3$
+polem klasy $C^2$. Pola $\nabla f$ i
+$\operatorname{rot}F$ są klasy $C^1$ na $U$,
+więc na $U$ określone są i zachodzą tożsamości
+\[
+ \operatorname{rot}(\nabla f)=0,\qquad
+ \operatorname{div}(\operatorname{rot}F)=0.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla pola $G=(G_1,G_2,G_3):U\to\R^3$
+oznaczamy przez $\alpha_G$ formę stopnia pierwszego
+$G_1\,\mathrm dx+G_2\,\mathrm dy+G_3\,\mathrm dz$
+na $U$, a przez $\beta_G$ formę strumienia
+stopnia drugiego na $U$ z \ref{ma2:thm:flux-form}.
+Rachunki z dowodów \ref{ma2:thm:classical-stokes}
+i \ref{ma2:thm:gauss-divergence} dają dla $G$
+klasy $C^1$ tożsamości na $U$:
+$\mathrm d\alpha_G=\beta_{\operatorname{rot}G}$
+oraz $\mathrm d\beta_G=(\operatorname{div}G)\,
+\mathrm dx\wedge\mathrm dy\wedge\mathrm dz$.
+Ponieważ $\alpha_{\nabla f}=\mathrm df$,
+z \ref{ma2:thm:exterior-derivative} dla funkcji
+$f$ klasy $C^2$ otrzymujemy
+$\beta_{\operatorname{rot}(\nabla f)}=\mathrm d^2f=0$.
+Współczynniki formy strumienia jednoznacznie
+określają pole, więc pierwsza tożsamość zachodzi.
+Ponadto $\alpha_F$ jest klasy $C^2$ i
+$\operatorname{rot}F$ klasy $C^1$, zatem
+\[
+ (\operatorname{div}(\operatorname{rot}F))\,
+ \mathrm dx\wedge\mathrm dy\wedge\mathrm dz
+ =\mathrm d\beta_{\operatorname{rot}F}
+ =\mathrm d^2\alpha_F=0.
+\]
+To daje drugą tożsamość.
+\end{proof}
+
+Wszystkie powyższe twierdzenia sformułowaliśmy
+dla gładkiego brzegu. Prostokąty, wielościany
+i powierzchnie z narożami nie spełniają dosłownie
+tych założeń. W ich przypadku potrzebny jest
+osobny argument o całkowaniu po częściach
+i znoszeniu się wkładów na wspólnych ścianach.
+Nie wnioskujemy automatycznie o przypadku
+dowolnego brzegu z wersji gładkiej.
+
+\paragraph{Wizualizacja interaktywna.}
+Dla $a,b\in\R$ rozważmy pole płaskie
+$F_{a,b}:\R^2\to\R^2$,
+$F_{a,b}(x,y)=(ax-by,bx+ay)$.
+Jeżeli $F_{a,b}=(P,Q)$, to dywergencja
+$\partial_x P+\partial_y Q$ wynosi $2a$,
+a skalarna rotacja $\partial_x Q-\partial_y P$
+wynosi $2b$.
+Pole rozkłada się na składową radialną $a(x,y)$
+i prostopadłą składową wirową $b(-y,x)$.
+Dla $a>0$ składowa radialna w każdym punkcie
+$(x,y)\ne(0,0)$ jest skierowana na zewnątrz,
+a dla $b>0$ składowa wirowa jest skierowana
+przeciwnie do ruchu wskazówek zegara.
+Gdy oba parametry są niezerowe, całe pole
+nie jest ani radialne, ani styczne do okręgów.
+Okrąg jednostkowy $S_1^1=\{(x,y)\in\R^2:
+x^2+y^2=1\}$ pozostaje nieruchomy.
+\begin{lstlisting}[language=Python]
+import numpy as np
+import plotly.graph_objects as go
+t = np.linspace(0,2*np.pi,121)
+def arrows(a,b):
+    X,Y = [],[]
+    for x in np.arange(-2,2.1,.5):
+        for y in np.arange(-2,2.1,.5):
+            u,v = .065*(a*x-b*y),.065*(b*x+a*y)
+            if np.hypot(u,v)<1e-10:
+                continue
+            X.extend([x,x+u,None,x+.72*u+.18*v,
+                      x+u,x+.72*u-.18*v,None])
+            Y.extend([y,y+v,None,y+.72*v-.18*u,
+                      y+v,y+.72*v+.18*u,None])
+    return X,Y
+X,Y = arrows(1,0)
+fig = go.Figure(go.Scatter(x=X,y=Y,mode="lines",name="F"))
+fig.add_scatter(x=np.cos(t),y=np.sin(t),mode="lines",
+                name="Okrag jednostkowy")
+steps = []
+for a in np.linspace(-2,2,17):
+    for b in np.linspace(-2,2,17):
+        X,Y = arrows(a,b)
+        steps.append(dict(label=f"{a:g}, {b:g}",
+            method="update",args=[dict(x=[X],y=[Y]),
+            {"title.text":f"div F = {2*a:g}, rot F = {2*b:g}"},[0]]))
+fig.update_layout(title=steps[212]["args"][1]["title.text"],
+    xaxis=dict(range=[-2.6,2.6]),
+    yaxis=dict(range=[-2.6,2.6],scaleanchor="x"),
+    sliders=[dict(active=212,steps=steps)])
+fig.write_html("am2_40_divcurl.html", include_plotlyjs=True)
+\end{lstlisting}
+
+\section{Podrozmaitości z narożami}
+
+Dotychczasowy dowód wykorzystuje półprzestrzeń,
+czyli jeden warunek nierównościowy w lokalnych
+parametrach. Dopuszczenie kilku niezależnych
+warunków nierównościowych pozwala objąć między
+innymi prostokąty, sympleksy i prostopadłościany.
+
+\begin{definicja}[Podrozmaitość z narożami]
+\label{ma2:def:stokes-corners}
+Niech $n,k,q$ będą liczbami całkowitymi
+takimi, że $0\le q\le k\le n$. Oznaczmy
+\[
+ X_{k,q}=[0,\infty)^q\times\R^{k-q}\subseteq\R^k,
+\]
+przyjmując $\R^0=\{0\}$ i pomijając czynniki
+zerowymiarowe w iloczynie.
+Gładką $k$-wymiarową podrozmaitością z narożami
+w $\R^n$ nazywamy podzbiór $M\subseteq\R^n$
+z topologią indukowaną, dla którego każdy punkt
+$p\in M$ należy do względnie otwartego fragmentu
+$V\subseteq M$, będącego obrazem parametryzacji
+$\sigma:U\to V\subseteq\R^n$. Tutaj
+$U\subseteq X_{k,q}$ jest względnie otwarty
+dla pewnego $q\in\{0,\ldots,k\}$,
+$\sigma$ jest homeomorfizmem na $V$ i ma
+przedłużenie klasy $C^\infty$ pełnego rzędu $k$
+na otwarte otoczenie $U$ w $\R^k$.
+Dla dwóch takich parametryzacji
+$\sigma:U\to V$ i $\tau:U'\to V'$
+wymagamy, by przejście
+$\sigma^{-1}\circ\tau:\tau^{-1}(V\cap V')
+\to\sigma^{-1}(V\cap V')$
+i jego odwrotność miały lokalne przedłużenia
+klasy $C^\infty$ na otwarte otoczenia w $\R^k$.
+Głębokością punktu $p=\sigma(u)$ w tych
+parametrach nazywamy liczbę indeksów
+$i\in\{1,\ldots,q\}$, dla których $u_i=0$.
+Jest to liczba z $\{0,\ldots,k\}$;
+jej niezależność od parametryzacji wykażemy poniżej.
+\end{definicja}
+
+Dla $p=\sigma(u)\in M$ przestrzeń styczną
+określamy przez $T_pM=\operatorname{im}D\sigma(u)
+\subseteq\R^n$, gdzie $D\sigma(u):\R^k\to\R^n$
+jest pochodną gładkiego przedłużenia parametryzacji.
+Jest to przestrzeń liniowa wymiaru $k$.
+Nie ograniczamy jej do kierunków prowadzących
+do wnętrza. Każdy względnie otwarty podzbiór
+modelu ma gęste w nim wnętrze w $\R^k$,
+więc pochodna przedłużenia jest jednoznaczna
+przez ciągłość. Jeśli $p=\tau(v)$ i
+$\theta=\sigma^{-1}\circ\tau$ jest przejściem
+na przecięciu fragmentów, to $\theta(v)=u$ i
+$D\tau(v)=D\sigma(u)D\theta(v)$ także w punktach
+narożnych: najpierw stosujemy regułę łańcuchową
+we wnętrzu dziedziny, a następnie ciągłość
+pochodnych. Macierz $D\theta(v)\in\R^{k\times k}$
+jest odwracalna, ponieważ $D\tau(v)$ ma rząd $k$.
+Zatem $D\theta(v)\in GL(k,\R)$, a obrazy
+$D\tau(v)$ i $D\sigma(u)$ są równe.
+Dowodzi to niezależności przestrzeni stycznej
+od mapy (dla $k=0$ jest to przestrzeń zerowa).
+Formą stopnia $r\ge0$ na $M$ nazywamy przypisanie
+$p\mapsto\omega_p\in\Lambda^r(T_pM)^*$.
+Dla całkowitego $m\ge0$ regularność klasy $C^m$
+formy oznacza, że jej współczynniki w lokalnych
+parametryzacjach mają przedłużenia klasy $C^m$
+na otwarte otoczenia w $\R^k$.
+Pochodne do rzędu $m$ tych przedłużeń są
+jednoznaczne przez gęstość wnętrza.
+Gładkie przejścia zapewniają niezależność tej
+regularności od parametryzacji. Konstrukcje
+z rozdziału \ref{ma2:ch:differential-forms},
+w tym pochodna zewnętrzna, cofnięcie i forma
+objętości po wyborze orientacji, działają
+zatem również w tych mapach.
+
+\begin{stwierdzenie}[Niezmienniczość głębokości]
+\label{ma2:prop:corner-depth}
+Niech $M\subseteq\R^n$ będzie gładką
+$k$-wymiarową podrozmaitością z narożami.
+Głębokość każdego $p\in M$ nie zależy
+od parametryzacji. Dla $d\in\{0,\ldots,k\}$
+zbiór $M_d=\{p\in M:\text{głębokość }p=d\}$
+jest pusty lub jest gładką podrozmaitością
+$\R^n$ bez brzegu wymiaru $k-d$,
+z topologią indukowaną z $\R^n$.
+\end{stwierdzenie}
+\begin{proof}
+Ustalmy $u\in X_{k,q}$ i niech
+$I=\{i\in\{1,\ldots,q\}:u_i=0\}$.
+Zbiór wektorów $v=\gamma'(0)\in\R^k$
+dla krzywych $\gamma:[0,\varepsilon)\to X_{k,q}$
+klasy $C^1$ z $\gamma(0)=u$, gdzie $\varepsilon>0$
+i pochodna w zerze jest prawostronna,
+jest równy
+\[
+ C_u=\{v\in\R^k:v_i\ge0\text{ dla }i\in I\}.
+\]
+Konieczność wynika z nieujemności odpowiednich
+współrzędnych: dla $i\in I$ mamy
+$\gamma_i(t)/t\ge0$ przy $t>0$, więc
+$v_i=\gamma_i'(0)\ge0$. Dla $v\in C_u$
+dostateczność daje krzywa $\gamma(t)=u+tv$:
+ograniczone współrzędne nieaktywne w $u$
+pozostają dodatnie dla dostatecznie małego $t\ge0$.
+Jeżeli $u$ należy do względnie otwartego
+podzbioru modelu, krzywa pozostaje w nim
+po ewentualnym skróceniu przedziału.
+Niech $\theta:A\to A'$ będzie przejściem
+parametryzacji, gdzie $A\subseteq X_{k,q}$,
+$A'\subseteq X_{k,q'}$ są względnie otwarte,
+$u\in A$ i $u'=\theta(u)$. Ustalamy odwracalność
+pochodnej $D\theta(u):\R^k\to\R^k$.
+Złożenia lokalnych gładkich przedłużeń
+$\theta$ i $\theta^{-1}$ są określone
+w dostatecznie małych otoczeniach odpowiednich
+punktów i zgadzają się z identycznością na
+względnie otwartych fragmentach modeli.
+Wnętrza tych fragmentów w $\R^k$ są gęste,
+więc pochodne złożeń są identycznościami
+także w punktach narożnych, przez ciągłość.
+Reguła łańcuchowa daje odwracalność $D\theta(u)$.
+Stosując ją do prawostronnych krzywych,
+otrzymujemy $D\theta(u)C_u\subseteq C_{\theta(u)}$;
+dla $\theta^{-1}$ otrzymujemy inkluzję odwrotną.
+Zatem $D\theta(u)C_u=C_{\theta(u)}$.
+Największa podprzestrzeń liniowa zawarta w $C_u$
+to $C_u\cap(-C_u)=\{v:v_i=0\text{ dla }i\in I\}$.
+Jej wymiar jest równy $k-|I|$ i jest zachowany
+przez odwracalną pochodną przejścia.
+Stąd niezmienniczość $|I|$.
+
+W parametryzacji $\sigma:U\to V$ ustalmy
+punkt $p=\sigma(u)$ głębokości $d=|I|$.
+Wybieramy względnie otwarte otoczenie $u$ w $U$,
+w którym wszystkie współrzędne o indeksach
+z $\{1,\ldots,q\}\setminus I$ pozostają dodatnie.
+Punkty głębokości $d$ w tym otoczeniu są
+dokładnie punktami płaszczyzny
+$\{z\in\R^k:z_i=0\text{ dla }i\in I\}$
+należącymi do tego otoczenia, gdyż każde
+dodatkowe wyzerowanie poza $I$ jest wykluczone,
+a utrata zera z $I$ obniżałaby głębokość.
+Ograniczenie parametryzacji do tej płaszczyzny
+ma pełny rząd $k-d$, bo $D\sigma$ jest
+różnowartościowe. Dziedzina tego ograniczenia
+jest otwarta w płaszczyźnie wymiaru $k-d$,
+a ograniczenie homeomorfizmu jest
+homeomorfizmem na względnie otwarty fragment
+$M_d$. Daje to wymagany lokalny opis
+podrozmaitości bez brzegu, także dla $d=k$.
+\end{proof}
+
+Oznaczamy przez $M_0$ wnętrze w sensie
+podrozmaitości z narożami, przez $M_1$
+regularną część brzegu (dla $k=0$ przyjmujemy
+$M_1=\varnothing$), a przez
+$\partial M=M\setminus M_0=\bigcup_{d=1}^k M_d$
+cały brzeg w sensie podrozmaitości.
+Wnętrza $M_0$ nie utożsamiamy z wnętrzem
+topologicznym w $\R^n$, a $\partial M$ nie
+utożsamiamy z brzegiem topologicznym
+$\overline M\setminus\operatorname{int}_{\R^n}M$,
+który dla podrozmaitości dodatniego
+kowymiaru może być całym jej domknięciem.
+
+\begin{lemat}[Zbiory narożne mają mniejszy wymiar]
+\label{ma2:lem:corner-null}
+Niech $M\subseteq\R^n$ będzie gładką
+$k$-wymiarową podrozmaitością z narożami,
+gdzie $1\le k\le n$.
+Dla miar Hausdorffa w $\R^n$ mamy
+$\mathcal H^k(\partial M)=0$.
+Jeśli $k\ge2$, to
+$\mathcal H^{k-1}(\partial M\setminus M_1)=0$.
+Dla każdego zwartego zbioru $K\subseteq M$
+zachodzi ponadto
+$\mathcal H^k(K)<\infty$ oraz
+$\mathcal H^{k-1}(K\cap M_1)<\infty$.
+Dla $k=1$ przez $\mathcal H^0$ rozumiemy
+miarę liczącą.
+\end{lemat}
+\begin{proof}
+Niech $d\in\{1,\ldots,k\}$.
+W dziedzinie $U\subseteq X_{k,q}$ dowolnej
+parametryzacji $\sigma:U\to V\subseteq M$
+punkty o głębokości co najmniej $d$ leżą
+w skończonej sumie płaszczyzn
+$\{u\in\R^k:u_i=0\text{ dla }i\in J\}$,
+gdzie $J\subseteq\{1,\ldots,q\}$ i $|J|=d$.
+Każda ma wymiar $k-d$; jeśli $d>q$,
+takich punktów nie ma.
+Pokrywamy dziedzinę przeliczalnie małymi
+kulami względnymi, których domknięcia
+w modelu leżą w dziedzinie mapy.
+Każdą kulę wybieramy tak, by odpowiadająca
+jej pełna domknięta kula była zawarta
+w otwartym zbiorze, na którym istnieje
+gładkie przedłużenie parametryzacji.
+Na każdej takiej pełnej domkniętej kuli
+pochodna przedłużenia jest ograniczona,
+a wypukłość kuli i twierdzenie o wartości
+średniej dają warunek Lipschitza.
+Przecięcia płaszczyzn wymiaru $k-d$ z pełnymi
+kulami leżą w dziedzinach gładkich ograniczeń
+przedłużenia do tych płaszczyzn.
+Z lematu \ref{ma2:lem:surface-lower-dimension}
+(obierając liniowe współrzędne na płaszczyźnie)
+wynika, że ich obrazy mają zerową miarę
+Hausdorffa każdego całkowitego wymiaru
+większego niż $k-d$ i nie większego niż $n$.
+Przeliczalne pokrycie mapami istnieje dzięki
+drugiemu aksjomatowi przeliczalności $M$,
+odziedziczonemu z $\R^n$.
+Sumowanie zbiorów miary zero daje pierwszą tezę
+dla $d=1$ oraz drugą dla $d=2$, gdy $k\ge2$.
+
+Dla zwartego $K\subseteq M$ wystarcza skończone
+podpokrycie takimi względnie otwartymi małymi
+fragmentami. Każdy obraz ma skończoną miarę
+$\mathcal H^k$: jego dziedzina mieści się
+w ograniczonym sześcianie w $\R^k$,
+a odwzorowanie jest Lipschitzowskie, więc
+miara obrazu nie przekracza miary dziedziny
+pomnożonej przez $k$-tą potęgę stałej Lipschitza.
+Część brzegu w tym fragmencie zawiera się
+w obrazach co najwyżej $q$ ograniczonych
+fragmentów hiperpłaszczyzn. Mają one
+skończoną miarę $\mathcal H^{k-1}$, a więc
+taką własność mają także ich obrazy.
+Dla $k=1$ mamy $q\in\{0,1\}$, a w każdej
+takiej mapie brzeg zawiera co najwyżej jeden
+punkt, którego miara $\mathcal H^0$ wynosi $1$.
+Sumowanie skończonej liczby oszacowań
+daje obie tezy o skończoności.
+\end{proof}
+
+Niech $M\subseteq\R^n$ będzie gładką
+$k$-wymiarową podrozmaitością z narożami,
+$1\le k\le n$. Orientacją $M$ nazywamy
+wybór orientacji przestrzeni $T_pM$ dla $p\in M$,
+taki że znak bazy kolumn $D\sigma(u)$
+jest lokalnie stały w każdej parametryzacji.
+Zakładamy odtąd, że $M$ ma ustaloną orientację.
+Warstwa $M_0$ dziedziczy ją bezpośrednio,
+a na $M_1$ orientację indukowaną określamy
+regułą z \ref{ma2:def:boundary-orientation},
+gdyż w otoczeniu punktu głębokości jeden
+występuje tylko jedna aktywna nierówność.
+Dla $k=1$ oznacza to znaki poszczególnych punktów.
+
+Niech $\iota_0:M_0\to M$ i $\iota_1:M_1\to M$
+będą zanurzeniami kanonicznymi. Dla ciągłej
+formy $\eta$ stopnia $k$ na $M$ definiujemy
+$\int_M\eta=\int_{M_0}\iota_0^*\eta$,
+jeśli moduł jej współczynnika względem formy
+objętości na $M_0$ jest całkowalny.
+Dla ciągłej formy $\omega$ stopnia $k-1$ na $M$
+definiujemy $\int_{\partial M}\omega
+=\int_{M_1}\iota_1^*\omega$ z orientacją indukowaną,
+jeśli analogiczny warunek całkowalności zachodzi
+na $M_1$. Dla $k=1$ chodzi o bezwzględną
+sumowalność wartości funkcji w punktach $M_1$;
+całka uwzględnia znaki orientacji tych punktów.
+Całka po pustej warstwie wynosi zero.
+
+Dla form ciągłych o zwartym nośniku $K\subseteq M$
+warunki te są spełnione na mocy
+\ref{ma2:lem:corner-null}. Istotnie, cofnięcia
+znikają poza $K\cap M_0$ i $K\cap M_1$.
+Zbiór $K\cap M_1$ nie musi być zwarty w $M_1$,
+ale ma skończoną miarę $\mathcal H^{k-1}$.
+Współczynniki cofniętych form względem
+jednostkowych form objętości są ograniczone:
+wybieramy skończone pokrycie $K$ fragmentami
+parametryzacji o zwartych domknięciach dziedzin
+zawartych w pierwotnych dziedzinach map.
+W każdej takiej dziedzinie współczynniki form
+są ograniczone przez ciągłość.
+Jakobiany parametryzacji oraz ich ograniczeń
+do regularnych ścian mają dodatnie ograniczenia
+od dołu na odpowiednich zwartych domknięciach:
+kolumny pochodnej (lub ich odpowiednie podrodziny)
+są liniowo niezależne także na narożach,
+a ciągłe wyznaczniki Grama są dodatnie.
+Współczynnik względem jednostkowej formy
+objętości otrzymujemy przez podzielenie
+współczynnika cofnięcia w parametrach przez
+dodatni jakobian, ze znakiem orientacji.
+Każda mapa ma tylko skończenie wiele ścian,
+więc uzyskujemy wspólne ograniczenie modułu.
+Dla $k=1$ na $M_1$ wystarcza skończoność
+liczby punktów w $K\cap M_1$.
+
+\section{Twierdzenie Stokesa dla naroży}
+
+\begin{lemat}[Wzór lokalny na ortancie]
+\label{ma2:lem:stokes-orthant}
+Niech $k\ge1$ i $0\le q\le k$ będą liczbami
+całkowitymi, a $X_{k,q}\subseteq\R^k$ modelem
+z \ref{ma2:def:stokes-corners}, ze standardową
+orientacją. Niech $\eta$ będzie formą stopnia
+$k-1$ klasy $C^1$ na $X_{k,q}$, której nośnik
+$\operatorname{supp}_{X_{k,q}}\eta$ jest zwarty.
+Dla $i\in\{1,\ldots,q\}$ oznaczmy przez $L_i$
+regularną ścianę opisaną poniżej, z orientacją
+indukowaną. Wówczas obie strony równości są
+skończone i zachodzi
+\[
+ \int_{X_{k,q}}\mathrm d\eta
+ =\sum_{i=1}^q\int_{L_i}j_i^*\eta,
+ \qquad
+ L_i=\{u\in X_{k,q}:u_i=0,\
+                    u_j>0\ (j\le q,\ j\ne i)\},
+\]
+gdzie $j_i:L_i\to X_{k,q}$ jest zanurzeniem
+kanonicznym, a dla $q=0$ sumę po pustej rodzinie
+ścian przyjmujemy równą zero.
+Całka po modelu oznacza całkę po jego wnętrzu
+zgodnie z ustaleniami poprzedniej sekcji.
+\end{lemat}
+\begin{proof}
+Tak jak w \ref{ma2:lem:stokes-local}
+dla $u=(u_1,\ldots,u_k)\in X_{k,q}$ zapisujemy
+formę i jej pochodną zewnętrzną za pomocą
+współczynników $a_i:X_{k,q}\to\R$ klasy $C^1$,
+$i=1,\ldots,k$:
+\[
+ \eta=\sum_{i=1}^k(-1)^{i-1}a_i\,
+ \mathrm du_1\wedge\cdots\wedge
+ \widehat{\mathrm du_i}\wedge\cdots\wedge\mathrm du_k,
+ \quad
+ \mathrm d\eta=\left(\sum_{i=1}^k\partial_i a_i\right)
+ \mathrm du_1\wedge\cdots\wedge\mathrm du_k.
+\]
+Całki po modelu są całkami współczynników
+względem $\lambda_k$, gdyż jego wnętrze
+ma standardową orientację, a brzeg ma miarę
+$\lambda_k$ zero.
+Niech $K=\operatorname{supp}_{X_{k,q}}\eta$.
+Współczynniki $a_i$ i ich pierwsze pochodne
+$\partial_j a_i$, $1\le i,j\le k$, znikają
+poza $K$, ponieważ forma jest tam lokalnie
+zerowa. Są ograniczone przez ciągłość na $K$
+i całkowalne względem $\lambda_k$ na modelu.
+Dla $1\le i\le q$ ograniczenia współczynników
+do $L_i$ są również ograniczone i znikają
+poza $K\cap L_i$. Przecięcie to nie musi
+być zwarte w $L_i$, ale jest ograniczone
+w hiperpłaszczyźnie parametrów ściany,
+ma więc skończoną miarę $\mathcal H^{k-1}$.
+Dla $k=1$ ściana jest pojedynczym punktem.
+Wszystkie użyte całki są zatem bezwzględnie
+zbieżne.
+Dla $k\ge2$ i każdego $i\in\{1,\ldots,k\}$
+ustalamy pozostałe współrzędne, spełniające
+odpowiednie nierówności modelu.
+Całkowalność $\partial_i a_i$ uzasadnia
+zastosowanie twierdzenia Fubiniego.
+Dla $i>q$ całkujemy w zmiennej $u_i$ po całej
+prostej i twierdzenie Newtona--Leibniza daje
+zero, gdyż współczynnik znika dla dużych $|u_i|$.
+Dla $i\le q$ całkujemy w zmiennej $u_i$ po
+$[0,\infty)$ i otrzymujemy
+\[
+ \int_0^\infty \partial_i a_i(u)\,
+ \mathrm d\lambda_1(u_i)
+ =-a_i(u_1,\ldots,u_{i-1},0,u_{i+1},\ldots,u_k).
+\]
+Pozostaje całka tego współczynnika
+względem $\lambda_{k-1}$ po pozostałych
+$k-1$ zmiennych, z nierównościami dla
+wszystkich ograniczonych współrzędnych
+z wyjątkiem $u_i$.
+
+Dla $k\ge2$ i $1\le i\le q$ oznaczmy przez
+$(e_1,\ldots,e_k)$ standardową bazę $\R^k$.
+Na ścianie $L_i$ wektor skierowany na zewnątrz
+to $-e_i$. Baza parametrów ściany
+$(e_1,\ldots,\widehat{e_i},\ldots,e_k)$,
+poprzedzona wektorem $-e_i$, ma wyznacznik
+$(-1)^i$: znak przesunięcia $e_i$ z $i$-tej
+pozycji na pierwszą to $(-1)^{i-1}$,
+a dodatkowy znak pochodzi od $-e_i$.
+Zatem znak orientacji ściany w tych parametrach
+jest równy $(-1)^i$. Cofnięcie $\eta$ pozostawia
+tylko składnik z pominiętym $\mathrm du_i$,
+który ma współczynnik $(-1)^{i-1}a_i$.
+Iloczyn znaków wynosi $-1$.
+Dla $k\ge2$ zbiory, gdzie również inna
+ograniczona współrzędna jest zerowa, mają
+miarę $\lambda_{k-1}$ zero, ponieważ leżą
+w skończonej sumie hiperpłaszczyzn
+w przestrzeni parametrów ściany.
+Ich pominięcie nie zmienia całki.
+Dla $q=0$ nie ma żadnych ścian, a obie strony
+są zerowe (dla $k=1$ wynika to bezpośrednio
+z Newtona--Leibniza na prostej i zwartego nośnika).
+Dla $k=1$, $q=1$ mamy $X_{1,1}=[0,\infty)$
+i $\eta=a_1$; całka z $a_1'$ po półprostej
+wynosi $-a_1(0)$, zaś $L_1=\{0\}$ ma znak
+orientacji $-1$, więc prawa strona ma tę samą
+wartość. Dla $k\ge2$ suma rozliczonych wkładów
+dla $i=1,\ldots,k$ jest prawą stroną tezy.
+\end{proof}
+
+\begin{twierdzenie}[Twierdzenie Stokesa dla podrozmaitości z narożami]
+\label{ma2:thm:stokes-corners}
+Niech $1\le k\le n$ będą liczbami całkowitymi,
+$M\subseteq\R^n$ zorientowaną gładką
+$k$-wymiarową podrozmaitością z narożami,
+a $\omega$ formą stopnia $k-1$ klasy $C^1$
+na $M$ o zwartym nośniku $\operatorname{supp}_M\omega$.
+Warstwę $M_1$ wyposażamy w orientację indukowaną,
+a całkę po $M$ rozumiemy jako całkę po $M_0$.
+Wtedy
+\[
+ \int_M\mathrm d\omega=\int_{M_1}j^*\omega,
+\]
+gdzie $j:M_1\to M$ jest zanurzeniem kanonicznym,
+a $M_1$ ma orientację indukowaną.
+\end{twierdzenie}
+\begin{proof}
+Niech $K=\operatorname{supp}_M\omega$.
+Ciągła forma $\mathrm d\omega$ stopnia $k$
+na $M$ znika poza $K$ dzięki lokalności
+pochodnej zewnętrznej. Cofnięcie $j^*\omega$
+stopnia $k-1$ na $M_1$ znika poza $K\cap M_1$,
+który nie musi być zwarty w tej warstwie.
+Z definicji całek po warstwach oraz oszacowań
+z \ref{ma2:lem:corner-null} i następującego
+po nim uzasadnienia ograniczoności współczynników
+wynika bezwzględna całkowalność obu form.
+Jeśli $K=\varnothing$, teza zachodzi dla formy
+zerowej. Dalej zakładamy $K\ne\varnothing$.
+
+Pokrywamy $K$ obrazami parametryzacji
+o spójnych dziedzinach, które uzyskujemy
+przez ograniczenie do małych względnie otwartych
+kul w modelach (ich przecięcia z ortantem
+są wypukłe).
+Stosujemy konstrukcję z lematu
+\ref{ma2:lem:stokes-localization} do tego pokrycia.
+Jedyne użyte tam własności modelu to lokalna
+zwartość i istnienie względnie otwartych
+otoczeń o zwartych domknięciach wewnątrz
+dziedziny mapy. Zachodzą one dla domkniętych
+modeli $X_{k,q}$. Funkcje odcinające z dowodu
+są ograniczeniami gładkich funkcji z $\R^n$,
+więc także tutaj są gładkie w parametrach
+na narożach. Normalizacja przez funkcję
+sumy z tamtego dowodu pozostaje gładka.
+Otrzymujemy zatem $N\ge1$ funkcji
+$\rho_i:M\to[0,1]$, $1\le i\le N$,
+o zwartych nośnikach zawartych w odpowiednich
+fragmentach map $V_i$, których suma wynosi $1$
+na otoczeniu $K$. Ponieważ $\omega$ znika
+poza $K$, mamy na całym $M$
+$\omega=\sum_{i=1}^N\rho_i\omega$.
+Z liniowości wystarczy dowieść równości
+dla każdego składnika.
+
+Ustalmy $i\in\{1,\ldots,N\}$. Niech
+$\sigma_i:U_i\to V_i$ będzie przyporządkowaną
+parametryzacją, gdzie $U_i$ jest spójnym,
+względnie otwartym podzbiorem modelu
+$X_i=X_{k,q_i}$, $q_i\in\{0,\ldots,k\}$.
+Znak orientacji $s_i\in\{-1,1\}$ mapy jest
+stały przez spójność $U_i$.
+Określmy formę $\widetilde\eta_i
+=\sigma_i^*(\rho_i\omega)$ na $U_i$,
+a przez $\eta_i$ oznaczmy jej przedłużenie
+przez zero na $X_i$.
+Przeciwobraz zwartego nośnika składnika
+$\rho_i\omega$ przez homeomorfizm $\sigma_i$
+jest zwartym podzbiorem $U_i$. Zatem
+$\eta_i$ jest formą stopnia $k-1$ klasy $C^1$
+o zwartym nośniku na $X_i$: w otoczeniu
+względnego brzegu $U_i$ w $X_i$ przedłużenie
+jest lokalnie zerowe, jak w dowodzie
+\ref{ma2:thm:general-stokes}.
+Pochodna zewnętrzna komutuje z cofnięciem
+przez regułę z \ref{ma2:thm:exterior-derivative}
+zastosowaną w parametrach i przez ciągłość
+pochodnych na narożach.
+Forma $\mathrm d\eta_i$ jest przedłużeniem
+$\mathrm d\widetilde\eta_i$ przez zero.
+Na wnętrzu daje on znak zmiany całki.
+Dla $1\le h\le q_i$ niech $L_{i,h}$
+będzie regularną ścianą modelu $X_i$ z lematu
+\ref{ma2:lem:stokes-orthant}, z orientacją
+indukowaną, a $j_{i,h}:L_{i,h}\to X_i$
+zanurzeniem kanonicznym.
+Głębokość jest zachowana przez mapę na mocy
+\ref{ma2:prop:corner-depth}, więc rozłączne
+obrazy $U_i\cap L_{i,h}$ są dokładnie regularną
+częścią brzegu $V_i\cap M_1$.
+Na każdej takiej ścianie ograniczenie
+$\sigma_i|_{U_i\cap L_{i,h}}$ ma względem
+orientacji indukowanych ten sam znak $s_i$:
+w otoczeniu punktu głębokości jeden
+występuje tylko jedna aktywna nierówność.
+Pochodna mapy zachowuje kierunek na zewnątrz
+w sensie reguły orientacji brzegu
+z \ref{ma2:prop:boundary-orientation}.
+W konsekwencji porównanie orientacji baz
+poprzedzonych wektorem skierowanym na zewnątrz
+daje znak $s_i$ również dla baz ściany.
+Dla $k=1$ analogicznie porównujemy znaki punktów. Wzór
+\ref{ma2:thm:integral-top-form-chart}
+na wnętrzu oraz na regularnych ścianach
+(i definicja całki zerowymiarowej dla $k=1$)
+daje
+\[
+ \begin{aligned}
+ \int_M\mathrm d(\rho_i\omega)
+ &=s_i\int_{X_i}\mathrm d\eta_i,\\
+ \int_{M_1}j^*(\rho_i\omega)
+ &=s_i\sum_{h=1}^{q_i}
+       \int_{L_{i,h}}j_{i,h}^*\eta_i .
+ \end{aligned}
+\]
+Nie ma wkładu spoza obrazu mapy dzięki
+warunkowi na nośnik $\rho_i$.
+Lemat \ref{ma2:lem:stokes-orthant}
+utożsamia prawe strony tych równości.
+Sumowanie po $i=1,\ldots,N$ i liniowość
+pochodnej zewnętrznej, cofnięcia oraz całek,
+z użyciem rozkładu $\omega=\sum_{i=1}^N\rho_i\omega$,
+kończą dowód.
+\end{proof}
+
+\section{Obszary wielokątne i składanie powierzchni}
+
+Dla zwartej gładkiej podrozmaitości z narożami
+$M\subseteq\R^2$ wymiaru $2$ ze standardową
+orientacją, otwartego otoczenia $U$ zbioru $M$
+i funkcji $P,Q:U\to\R$ klasy $C^1$ twierdzenie
+Greena przyjmuje postać
+\[
+ \int_{M_1}(P\,\mathrm dx+Q\,\mathrm dy)
+ =\int_{M_0}(\partial_x Q-\partial_y P)\,\mathrm d\lambda_2.
+\]
+Całka po $M_1$ oznacza całkę cofnięcia formy.
+Dla całkowitego $n\ge2$ i zwartej gładkiej
+$n$-wymiarowej podrozmaitości z narożami
+$M\subseteq\R^n$ ze standardową orientacją,
+pola $F:U\to\R^n$ klasy $C^1$ na otwartym
+otoczeniu $U$ zbioru $M$ oraz zewnętrznego
+pola jednostkowych wektorów normalnych
+$a:M_1\to\R^n$ mamy wersję Gaussa:
+\[
+ \int_{M_0}\operatorname{div}F\,\mathrm d\lambda_n
+ =\int_{M_1}\langle F,a\rangle\,\mathrm d\mathcal H^{n-1}.
+\]
+Dla $n=2$ jest to strumieniowa postać Greena.
+Dla zwartej gładkiej zorientowanej podrozmaitości
+z narożami $M\subseteq\R^3$ wymiaru $2$,
+pola $F:U\to\R^3$ klasy $C^1$ na otwartym
+otoczeniu $U$ zbioru $M$, zgodnego z orientacją
+pola jednostkowych wektorów normalnych
+$a:M\to\R^3$ i dodatniego jednostkowego
+pola wektorów stycznych $T:M_1\to\R^3$
+otrzymujemy klasyczny wzór Stokesa:
+\[
+ \int_{M_0}\langle\operatorname{rot}F,a\rangle\,\mathrm d\mathcal H^2
+ =\int_{M_1}\langle F,T\rangle\,\mathrm d\mathcal H^1.
+\]
+Całki są bezwzględnie zbieżne dzięki zwartości
+$M$, regularności pól i oszacowaniom miar z
+\ref{ma2:lem:corner-null}. Warstwy głębokości
+co najmniej dwa mają zerową miarę wymiaru
+brzegowego. Rachunki form z dowodów
+\ref{ma2:thm:green-circulation},
+\ref{ma2:thm:gauss-divergence} oraz
+\ref{ma2:thm:classical-stokes} pozostają
+ważne na otwartym otoczeniu $U$. Cofnięcia
+form na zwarte $M$ mają zwarty nośnik, więc
+stosujemy \ref{ma2:thm:stokes-corners}
+z orientacjami indukowanymi na $M_1$.
+
+Nie każdy obszar wielościenny jest lokalnie
+opisywalny gładką mapą ortantu.
+Na przykład rozważmy ostrosłup
+\[
+ P=\{(x,y,z)\in\R^3:0\le z\le1,\ |x|\le z,\ |y|\le z\}.
+\]
+W wierzchołku $0=(0,0,0)$ stożek prawostronnych
+prędkości $\gamma'(0)$ krzywych
+$\gamma:[0,\varepsilon)\to P$ klasy $C^1$,
+$\varepsilon>0$, $\gamma(0)=0$, wynosi
+\[
+ C=\{v=(v_1,v_2,v_3)\in\R^3:|v_1|\le v_3,\ |v_2|\le v_3\}.
+\]
+Konieczność wynika z nierówności po podzieleniu
+przez dodatni parametr i przejściu do granicy.
+Dla $v\in C$ krzywa $\gamma(t)=tv$ pozostaje
+w $P$ dla dostatecznie małego $t\ge0$, gdyż
+$0\le tv_3\le1$. Zbiór $C$ jest stożkiem wypukłym
+jako przecięcie czterech domkniętych półprzestrzeni
+liniowych.
+Przez promień ekstremalny stożka wypukłego
+$C$ rozumiemy zbiór $\{tv:t\ge0\}$, gdzie
+$v\in C\setminus\{0\}$ i każdy rozkład $v=v'+v''$
+z $v',v''\in C$ wymusza, że oba składniki
+leżą na tym samym promieniu.
+Stożek ten nie zawiera niezerowej podprzestrzeni
+liniowej i ma cztery promienie ekstremalne,
+o kierunkach $(\pm1,\pm1,1)$:
+jego przekrój płaszczyzną $v_3=1$ jest kwadratem.
+Każdy niezerowy wektor stożka ma dodatnią
+trzecią współrzędną. Rozkład na dwa niezerowe
+wektory stożka po normalizacji tej współrzędnej
+odpowiada kombinacji wypukłej punktów kwadratu
+z dodatnimi współczynnikami.
+Promienie ekstremalne odpowiadają zatem
+dokładnie czterem wierzchołkom kwadratu. Gdyby $P$ było podrozmaitością z narożami,
+jej wymiar wynosiłby $3$, ponieważ $P$
+ma niepuste wnętrze w $\R^3$, a model
+niższego wymiaru ma zerową miarę $\lambda_3$
+na mocy \ref{ma2:lem:surface-lower-dimension}
+i przeliczalności pokrycia mapami.
+Niech $\sigma:U\to V\subseteq P$ byłaby
+parametryzacją z $U\subseteq X_{3,q}$,
+$0\le q\le3$, i $\sigma(u)=0$.
+Pochodna $D\sigma(u):\R^3\to\R^3$ jest
+odwracalna przez pełny rząd. Twierdzenie
+o funkcji odwrotnej daje lokalną gładką
+odwrotność przedłużenia $\sigma$.
+Reguła łańcuchowa dla prawostronnych krzywych
+w obie strony daje $D\sigma(u)C_u=C$,
+gdzie $C_u$ jest stożkiem z dowodu
+\ref{ma2:prop:corner-depth}.
+Z braku niezerowej podprzestrzeni liniowej
+w $C$ i wzoru na wymiar $C_u\cap(-C_u)$
+wynika, że model ma trzy aktywne nierówności,
+czyli $q=3$ i $u=0$.
+Jednak trójwymiarowy ortant ma tylko trzy
+promienie ekstremalne, wzdłuż osi współrzędnych.
+Odwracalna mapa liniowa zachowuje promienie
+ekstremalne, ponieważ zachowuje rozkłady
+wektorów na sumy elementów stożka.
+Otrzymujemy sprzeczność.
+Można jednak stosować twierdzenia całkowe
+do skończonego rozkładu na kawałki,
+jeśli ich wspólne ściany są zgodne.
+
+\begin{stwierdzenie}[Sumowanie po fragmentach]
+\label{ma2:prop:stokes-gluing}
+Niech $N\ge1$ i $1\le k\le n$ będą liczbami
+całkowitymi, a $M^{(1)},\ldots,M^{(N)}\subseteq\R^n$
+zwartymi zorientowanymi $k$-wymiarowymi
+podrozmaitościami z narożami.
+Niech $U\subseteq\R^n$ będzie otwartym otoczeniem
+$\bigcup_{\ell=1}^N M^{(\ell)}$, a $\omega$
+formą stopnia $k-1$ klasy $C^1$ na $U$.
+Dla każdego $\ell\in\{1,\ldots,N\}$ rozkładamy
+regularną warstwę brzegu $M^{(\ell)}_1$,
+z pominięciem zbioru miary $\mathcal H^{k-1}$ zero,
+na skończoną lub przeliczalną rodzinę
+parami rozłącznych zbiorów borelowskich tej
+warstwy, z jej orientacją indukowaną.
+Fragmenty traktujemy jako indeksowane kopie:
+ten sam zbiór punktów z różnych kawałków
+może wystąpić więcej niż raz.
+Załóżmy, że część kopii (fragmenty wewnętrzne)
+jest podzielona na rozłączne pary, w których
+zbiory punktów są identyczne modulo zbiory miary
+$\mathcal H^{k-1}$ zero, a w prawie każdym
+wspólnym punkcie przestrzenie styczne warstw
+brzegowych są identyczne i ich orientacje
+przeciwne (dla $k=1$ znaki punktów są przeciwne).
+Pozostałe kopie tworzą skończoną lub przeliczalną
+rodzinę $(B_j)_{j\in J}$ zorientowanych
+fragmentów zewnętrznych, gdzie $J$ może być pusty.
+Całki po kawałkach i fragmentach rozumiemy
+jako całki cofnięć form z $U$ na odpowiednie
+warstwy, z ich orientacjami i ograniczeniami
+do wskazanych zbiorów borelowskich.
+Wtedy
+\[
+ \sum_{\ell=1}^N\int_{M^{(\ell)}}\mathrm d\omega
+ =\sum_{j\in J}\int_{B_j}\omega.
+\]
+W przypadku $k=1$ nie pomijamy punktów
+brzegu, ponieważ $\mathcal H^0$ jest miarą liczącą.
+\end{stwierdzenie}
+\begin{proof}
+Dla $\ell=1,\ldots,N$ niech
+$\iota_\ell:M^{(\ell)}\to U$ i
+$j_\ell:M^{(\ell)}_1\to M^{(\ell)}$
+będą zanurzeniami kanonicznymi.
+Forma $\iota_\ell^*\omega$ jest klasy $C^1$
+i ma zwarty nośnik, bo $M^{(\ell)}$ jest zwarta.
+Cofnięcie komutuje z pochodną zewnętrzną.
+Stosujemy \ref{ma2:thm:stokes-corners}
+osobno do każdego kawałka:
+\[
+ \int_{M^{(\ell)}}\iota_\ell^*(\mathrm d\omega)
+ =\int_{M^{(\ell)}_1}j_\ell^*(\iota_\ell^*\omega).
+\]
+Rozkład całek brzegowych na fragmenty
+jest dopuszczalny z przeliczalnej addytywności
+całki. Suma modułów wszystkich wkładów
+jest ograniczona przez sumę całek z modułów
+współczynników brzegowych na poszczególnych
+kawałkach. Jest ona skończona na mocy
+\ref{ma2:lem:corner-null} i całkowalności
+ciągłych form ograniczonych do ścian
+zwartych kawałków, ustalonej przed
+\ref{ma2:lem:stokes-orthant}.
+Możemy więc grupować wyrazy w pary
+także dla przeliczalnego podziału.
+Na dwóch kopiach sparowanego fragmentu,
+po pominięciu zbiorów miary $\mathcal H^{k-1}$ zero,
+cofnięcia formy otaczającej mają tę samą
+wartość na wspólnej przestrzeni stycznej.
+Miara $\mathcal H^{k-1}$ obu kopii jest ta sama,
+a ich jednostkowe formy objętości mają
+przeciwne znaki. Z definicji całki formy
+ich wkłady są przeciwne. Dla $k=1$ ten
+sam argument oznacza zniesienie dwóch
+wartości funkcji w punkcie o przeciwnych znakach.
+Po ich usunięciu pozostają wyłącznie
+wkłady ścian zewnętrznych.
+\end{proof}
+
+Jeżeli w powyższym stwierdzeniu warstwy
+$M_0^{(\ell)}$, $\ell=1,\ldots,N$, są parami
+rozłączne i przecięcia różnych kawałków
+mają miarę $\mathcal H^k$ zero, lewa strona
+jest całką po ich sumie, rozumianą jako suma
+całek po zorientowanych wnętrzach kawałków.
+Nie zakładamy, że cała suma jest gładką
+podrozmaitością z narożami.
+W szczególności metoda stosuje się do
+skończonych triangulacji obszarów wielościennych
+zgodnych na wspólnych ścianach.
+Niech $1\le k\le n$ i niech
+$S\subseteq\R^n$ będzie niezdegenerowanym
+$k$-sympleksem, czyli otoczką wypukłą
+$k+1$ afinicznie niezależnych punktów.
+W jego $k$-wymiarowej otoczce afinicznej
+współrzędne barycentryczne $b_0,\ldots,b_k$
+mają sumę $1$, a $S$ jest określony
+warunkami $b_i\ge0$ dla $i=0,\ldots,k$.
+W danym punkcie $p\in S$ co najmniej jedna
+współrzędna jest dodatnia; pomijamy ją,
+a pozostałe $k$ stanowią afiniczny układ
+współrzędnych w otoczce afinicznej.
+W małym otoczeniu $p$ nierówności nieaktywne
+pozostają spełnione ściśle. Pozostają warunki
+nieujemności współrzędnych aktywnych, więc
+po ich przestawieniu otrzymujemy model
+$X_{k,q}$, gdzie $q$ jest liczbą zerowych
+współrzędnych. Odwzorowanie odwrotne do tych
+współrzędnych jest afiniczną parametryzacją
+pełnego rzędu w $\R^n$, z gładkimi przejściami.
+Zatem $S$ jest podrozmaitością z narożami.
+Wspólna ściana dwóch pełnowymiarowych
+sympleksów w $\R^n$ leżących po jej przeciwnych
+stronach ma przeciwne zewnętrzne jednostkowe
+wektory normalne,
+więc dla standardowej orientacji obu
+sympleksów orientacje indukowane się znoszą.
+
+\begin{przyklad}[Twierdzenie Gaussa na ostrosłupie niebędącym podrozmaitością z narożami]
+\label{ma2:ex:gauss-pyramid-triangulation}
+Wróćmy do ostrosłupa
+\[
+ P=\{(x,y,z)\in\R^3:0\le z\le1,\ |x|\le z,\ |y|\le z\}.
+\]
+Jak wykazaliśmy powyżej, jego dolny wierzchołek
+nie ma gładkiego modelu ortantowego.
+Niech $F:\R^3\to\R^3$, $F(x,y,z)=(x,y,z)$.
+Rozcinamy $P$ płaszczyzną $x=y$ na dwa
+czworościany: $M^{(1)}=P\cap\{x\le y\}$ oraz
+$M^{(2)}=P\cap\{x\ge y\}$. Istotnie, ich podstawami
+są dwa trójkąty otrzymane przez podział
+kwadratu $[-1,1]^2\times\{1\}$ wzdłuż
+przekątnej, a wspólnym wierzchołkiem
+jest $(0,0,0)$. Oba czworościany są
+niezdegenerowanymi sympleksami, mają rozłączne
+wnętrza i standardową orientację $\R^3$.
+Ich wspólna ściana ma przeciwne orientacje
+indukowane. Stosując twierdzenie Gaussa
+do obu czworościanów oraz
+\ref{ma2:prop:stokes-gluing} do formy strumienia,
+otrzymujemy
+\[
+ \int_P\operatorname{div}F\,\mathrm d\lambda_3
+ =\sum_{S}\int_S\langle F,n_S\rangle\,
+       \mathrm d\mathcal H^2,
+\]
+gdzie $S$ przebiega pięć ścian zewnętrznych
+ostrosłupa, a $n_S:S\to\R^3$ jest stałym
+zewnętrznym jednostkowym wektorem normalnym
+do płaszczyzny danej ściany.
+Wspólny trójkąt wewnętrzny nie wnosi wkładu,
+a podział podstawy na dwa trójkąty
+nie zmienia jej całki. Krawędzie i wierzchołki
+mają miarę $\mathcal H^2$ zero na mocy
+\ref{ma2:lem:surface-lower-dimension}.
+
+Ponieważ $\operatorname{div}F=3$,
+a przekrój na wysokości $z\in(0,1)$ jest
+kwadratem o boku $2z$, z twierdzenia
+Fubiniego otrzymujemy
+\[
+ \lambda_3(P)=\int_0^1 4z^2\,\mathrm d\lambda_1(z)
+ =\frac43,\qquad
+ \int_P\operatorname{div}F\,\mathrm d\lambda_3=4.
+\]
+Dla każdej ściany bocznej $S$ i $p\in S$ wektor $F(p)=p$
+leży w płaszczyźnie tej ściany, gdyż płaszczyzna
+zawiera początek układu współrzędnych.
+Zatem $\langle F,n_S\rangle=0$.
+Na podstawie $S=[-1,1]^2\times\{1\}$ mamy
+$n_S(p)=(0,0,1)$ dla każdego $p\in S$,
+więc $\langle F,n_S\rangle=1$ i całka
+jest równa polu kwadratu, czyli $4$.
+Wynik zgadza się z całką dywergencji.
+Przykład pokazuje, jak stosować twierdzenia
+całkowe mimo braku gładkiego modelu narożnego
+dla całej bryły.
+\end{przyklad}
+
+\begin{przyklad}[Twierdzenie Greena na prostokącie]
+\label{ma2:ex:green-rectangle}
+Niech $a,b>0$, $D=(0,a)\times(0,b)\subseteq\R^2$
+i $M=\overline D=[0,a]\times[0,b]$
+ze standardową orientacją. Regularny brzeg $M_1$
+składa się z czterech otwartych boków
+z orientacją indukowaną. Dla formy stopnia
+pierwszego $\omega=-y\,\mathrm dx+x\,\mathrm dy$ na $\R^2$
+mamy $\mathrm d\omega=2\,\mathrm dx\wedge\mathrm dy$.
+Z wersji narożnej twierdzenia Greena
+całka cofnięcia formy po $M_1$
+wynosi $2ab$. Końce boków mają miarę
+$\mathcal H^1$ zero, więc można je dołączyć
+w rachunku odcinkowym. Bezpośrednio: dolny i lewy bok
+dają zero, prawy bok całkę z $a\,\mathrm dy$
+od $0$ do $b$, a górny bok całkę z
+$-b\,\mathrm dx$ od $a$ do $0$.
+Suma wynosi $ab+ab=2ab$.
+\end{przyklad}
+
+\begin{przyklad}[Strumień przez prostopadłościan]
+\label{ma2:ex:gauss-box}
+Niech $a,b,c>0$,
+$M=[0,a]\times[0,b]\times[0,c]\subseteq\R^3$
+będzie zwartą podrozmaitością z narożami
+ze standardową orientacją, a $F:\R^3\to\R^3$,
+$F(x,y,z)=(x,y,z)$. Regularny brzeg $M_1$
+składa się z wnętrz względnych sześciu ścian,
+z zewnętrznymi jednostkowymi wektorami
+normalnymi $\pm e_1,\pm e_2,\pm e_3$,
+gdzie $(e_1,e_2,e_3)$ to standardowa baza $\R^3$.
+Z wersji narożnej twierdzenia Gaussa
+całkowity strumień wynosi $3abc$,
+ponieważ $\operatorname{div}F=3$.
+Bezpośrednio trzy ściany przy współrzędnych
+zerowych mają strumień zero, a ściany
+$x=a$, $y=b$ i $z=c$ mają odpowiednio
+strumienie $a\,bc$, $b\,ac$, $c\,ab$.
+Krawędzie i wierzchołki nie wnoszą wkładu
+do całki względem $\mathcal H^2$.
+\end{przyklad}
+
+\begin{przyklad}[Składana powierzchnia]
+\label{ma2:ex:stokes-folded}
+Rozważmy dwa kwadraty w $\R^3$,
+\[
+ M^{(1)}=\{(x,y,0):0\le x,y\le1\},\qquad
+ M^{(2)}=\{(x,0,z):0\le x,z\le1\},
+\]
+z orientacjami wyznaczonymi przez jednostkowe
+wektory normalne $a_1=(0,0,1)$ i $a_2=(0,1,0)$.
+W każdym punkcie $p=(x,0,0)$, $0<x<1$,
+wspólnej regularnej krawędzi pierwsza
+powierzchnia ma jednostkowy wektor styczny
+do powierzchni, prostopadły do krawędzi
+i skierowany na zewnątrz
+$w_1=(0,-1,0)$, druga $w_2=(0,0,-1)$.
+Z reguły $T_i=a_i\times w_i$, $i=1,2$, otrzymujemy
+odpowiednio $T_1=(1,0,0)$ i $T_2=(-1,0,0)$.
+Krawędź ma więc przeciwne orientacje.
+Dla pola $F:\R^3\to\R^3$,
+$F(x,y,z)=(-y/2,x/2,0)$, mamy
+$\operatorname{rot}F=(0,0,1)$.
+Strumień rotacji przez pierwszą powierzchnię
+wynosi $1$, przez drugą $0$.
+Z \ref{ma2:prop:stokes-gluing} wynika,
+że cyrkulacja po pozostałych sześciu
+krawędziach z orientacjami indukowanymi
+wynosi $1$ (stosujemy to stwierdzenie do
+formy $\alpha_F$ z dowodu
+\ref{ma2:thm:classical-stokes}).
+Końce krawędzi mają miarę $\mathcal H^1$ zero.
+Nie traktujemy całej złożonej powierzchni
+jako jednej gładkiej podrozmaitości wzdłuż
+wspólnej krawędzi.
+\end{przyklad}
+
+Powyższe rozszerzenie nie obejmuje bez dodatkowych
+założeń dowolnych obszarów mierzalnych ani
+dowolnych powierzchni o brzegu osobliwym.
+Dla takich obiektów potrzebne są inne narzędzia,
+na przykład teoria zbiorów o skończonym obwodzie
+lub teoria prądów.
+
+\section{Podsumowanie rachunku całkowego}
+
+Rachunek całkowy rozwijany w rozdziałach
+\ref{ma2:ch:riemann-integral}--\ref{ma2:ch:stokes}
+można uporządkować według obiektu, względem którego
+całkujemy, oraz informacji geometrycznej, którą
+chcemy zachować.
+
+\begin{enumerate}
+\item Dla całkowitego $n\ge1$ na ograniczonych
+zbiorach Jordana w $\R^n$ całka Riemanna
+ograniczonej funkcji rzeczywistej
+jest określona przez sumy na podziałach; jeżeli
+istnieje, jest zgodna z całką Lebesgue'a.
+\item Całka Lebesgue'a względem $\lambda_n$ obejmuje
+zbiory mierzalne w $\R^n$, funkcje mierzalne
+nieujemne (z dopuszczeniem nieskończonej całki)
+oraz funkcje rzeczywiste bezwzględnie całkowalne,
+także nieograniczone. Całki iterowane,
+zamiana zmiennych i kontrola wyczerpań służą
+jej obliczaniu i badaniu istnienia.
+\item Całka Lebesgue'a względem miary Hausdorffa
+$\mathcal H^k$ w $\R^n$, $0\le k\le n$ całkowite
+(dla $k=0$ jest to miara licząca), opisuje rozmiary i gęstości zbiorów, również
+niższego wymiaru niż przestrzeń otaczająca. Wzór na pole
+przelicza ją na całkę w przestrzeni parametrów
+z jakobianem Grama, uwzględniając krotność
+po stronie obrazu, przy hipotezach wzoru.
+Wzór na koobszar wiąże całki pełnowymiarowe
+z całkami po poziomicach.
+\item Całki pierwszego rodzaju są całkami skalarnymi
+względem odpowiedniej miary geometrycznej
+($\mathcal H^1$ dla krzywych, $\mathcal H^k$
+dla $k$-wymiarowych podrozmaitości); dla dróg lub
+parametryzacji z powtórzeniami należy odróżniać
+całkę z krotnością od całki po samym obrazie.
+\item Całkowanie form najwyższego stopnia na
+zorientowanych podrozmaitościach zachowuje
+informację o orientacji.
+Całka pracy i strumień są jego szczególnymi
+przypadkami. Znak nie pochodzi od ujemnej miary
+Hausdorffa, lecz od współczynnika formy względem
+zorientowanej formy objętości (w wymiarze zero
+od znaków orientacji punktów).
+\item Twierdzenie Stokesa dla zorientowanej gładkiej
+podrozmaitości wymiaru $k\ge1$ z brzegiem lub
+narożami i formy stopnia $k-1$ klasy $C^1$
+o zwartym nośniku wiąże całkę pochodnej
+zewnętrznej z całką cofnięcia formy po brzegu
+(dla naroży po regularnej warstwie). Twierdzenia
+Newtona--Leibniza, klasyczne twierdzenie Stokesa,
+Gaussa--Ostrogradskiego i Greena są jego
+szczególnymi przypadkami. Przy hipotezach
+regularności z \ref{ma2:thm:reynolds-transport},
+w połączeniu z różniczkowaniem całek zależnych od parametru
+twierdzenie Gaussa daje wzór na transport
+przez ruchomy brzeg.
+\end{enumerate}
+
+Przy wyborze wzoru należy najpierw ustalić dziedzinę
+i miarę, następnie sprawdzić całkowalność oraz
+założenia dotyczące parametryzacji. Jeżeli
+całkujemy formę, trzeba ponadto ustalić orientację;
+w twierdzeniach całkowych orientacja brzegu
+musi być indukowana przez orientację wnętrza.
+Nie są to kolejne niezależne konstrukcje całki:
+rachunek skalarny i rachunek form opierają się
+na całce Lebesgue'a względem odpowiedniej miary,
+a wzory obliczeniowe i twierdzenia całkowe
+wyrażają ich geometryczne i różniczkowe związki.

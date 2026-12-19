@@ -1,0 +1,13 @@
+# ALG-21 — drugi odczyt stabilizacyjny przykładów, partia 01 (07.12.2026)
+
+Zakres §6,7,10,14,17, 5/8 przykładów, 476 wierszy. Aktualny blob f72b5b4b710c19458404288206dccb6f979d2a20 identyczny z pierwszym pełnym odczytem. Odczytano przykłady oraz treść 15 przywołanych lokalnych twierdzeń, stwierdzeń, definicji i wniosków (pozostały cel to wcześniejszy przykład).
+
+- §6: hipoteza gp(S)=M wynika z 3-2=1; nasycenie zawiera 1 mimo 1 nie należącego do S, brak ujemnych wykładników. Ciało ułamków k(t), skończoność modułu, obydwa włączenia lokalizacji poprawne. Koakcja t -> z⊗t jest zgodna z mnożeniem na torusie; normalność wynika z twierdzenia o domknięciu całkowitym.
+- §7: stożek współrzędnych wymierny i ściśle wypukły, spełnia hipotezy konstrukcji. Niezależność jednomianów i odtworzenie stożka przez nierówności w bazie dualnej; przypadek n=0 poprawny. Otwarcie D(iloczyn x_i) i działanie na punktach nad dowolną przemienną k-algebrą.
+- §10: przeliczenie parowań z v0=(-1,-1), v1=(1,0), v2=(0,1) oraz rozkładów wykładników; przecięcia ścian i pokrycie płaszczyzny także na granicach nierówności. Zgodność lokalizacji i identyfikacji na przecięciach w jednym pierścieniu Laurenta; hipotezy sklejania spełnione. Dla P1 oba pierścienie lokalizują się do k[t,t^{-1}].
+- §14: odpowiedniość orbit i stożków, zanik charakterów i domknięcia; na trzech mapach mnożniki (lambda,mu), (lambda^{-1},mu/lambda), (mu^{-1},lambda/mu). Równania stabilizatorów obowiązują nad dowolną przemienną k-algebrą, ponieważ użyto wyłącznie jednostek; wymiar zgodny z rangą kraty. Rozróżniono punkty k-wymierne od punktów schematu.
+- §17: wyznacznik 2, pierwotność promieni, dodatniość monoidu i funkcjonału a+b na elementach niezerowych, generowanie przez p,q,r oraz nierozkładalność. Redukcja UW do V² kończy się, a obrazy normalnych postaci są różne. Wymiar styczny n-d+#H(P)=3, niegładkość w punkcie wyróżnionym z kryterium regularności; wachlarz ścian ma tylko jeden nieregularny stożek. Wniosek niezależny od charakterystyki.
+
+Bez koniecznych poprawek. Kontrola strukturalna PASS: 124 unikatowe etykiety, 67 dowodów, 8 przykładów, stos środowisk poprawny, brak brakujących lokalnych celów i odsyłaczy lokalnych do przodu. Wszystkie 57 różnych kwalifikowanych celów w 12 źródłach istnieje; wszystkie 12 blobów zależności zgodne z wykazem stabilization-1-01. Pierwsza pełna stabilizacja 1/2, drugi odczyt czysty 5/8, sceptyczny odbiór 0/1.
+
+Bez zmian TeX, CI, PDF, integracji, rysunków i formalnych E3/DG-01. Pełne przeszukanie treści archiwalnych pozostaje otwarte. Następnie §22,25,27 i domknięcie drugiej stabilizacji.

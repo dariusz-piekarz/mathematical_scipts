@@ -1,0 +1,1595 @@
+\chapter{Całki na zbiorach nieograniczonych i z osobliwościami}
+\label{ma2:ch:improper-euclidean}
+
+W analizie matematycznej I omówiono całki niewłaściwe
+funkcji jednej zmiennej
+(\atlasref{AM1-32::ma1:ch:improper-integrals}{rozdział 32}).
+W całym rozdziale $n\ge1$ jest liczbą całkowitą,
+$\mathcal L_n$ oznacza sigma-ciało zbiorów mierzalnych
+w sensie Lebesgue'a w $\R^n$, a
+$\lambda_n:\mathcal L_n\to[0,\infty]$ zupełną miarę
+Lebesgue'a. Mierzalność i całkowalność funkcji na
+$A\in\mathcal L_n$ odnosimy do ograniczenia tej miary
+do $A$. W przestrzeni $\R^n$ można zbliżać się do nieskończoności
+lub do zbioru osobliwości na wiele sposobów.
+Punktem odniesienia będzie całka Lebesgue'a:
+jeżeli funkcja jest całkowalna, wynik nie zależy od
+sposobu wyczerpania dziedziny.
+W rozdziale \ref{ma2:ch:multiple-integrals}
+omówiliśmy twierdzenie Fubiniego i zamianę zmiennych.
+Podstawowe wyniki o wyczerpaniach wyprowadzimy
+jednak niezależnie od tych metod, korzystając z
+twierdzeń granicznych z rozdziału
+\ref{ma2:ch:lebesgue-euclidean}. Współrzędne
+prostujące i rachunek radialny pozwolą następnie
+rozpoznać, kiedy dana osobliwość jest całkowalna.
+
+\section{Intuicja: odcięcie osobliwości i nieskończoności}
+
+Całkę po nieograniczonym zbiorze wygodnie
+przybliżać całkami po jego ograniczonych
+fragmentach.
+Zaczynamy od części dziedziny, na której
+rachunek jest już dobrze określony, a następnie
+stopniowo odzyskujemy pominięte fragmenty.
+Jeżeli funkcja jest nieujemna, każdy kolejny
+fragment może tylko powiększyć zgromadzony
+wkład. Dla funkcji ze znakiem przyrost może
+mieć dowolny znak.
+
+Przy całkowaniu na $\R^n\setminus\{0\}$, gdzie
+$0\in\R^n$ jest wektorem zerowym, wygodnie jest
+jednocześnie odciąć otoczenie osobliwości i daleką
+część dziedziny. Dla $\varepsilon,R\in\R$,
+$0<\varepsilon<R$, używamy zbioru
+\[
+ K_{\varepsilon,R}=\{x\in\R^n:\varepsilon\le
+ \|x\|_2\le R\},
+\]
+gdzie $\|\cdot\|_2$ oznacza normę euklidesową.
+Jeżeli $f:\R^n\setminus\{0\}\to\R$ jest ciągła,
+to jest ograniczona na tym zwartym zbiorze.
+Zmniejszanie $\varepsilon$ i zwiększanie
+$R$ przywraca kolejno oba pominięte fragmenty.
+Niech teraz $f:\R^n\to\R$ będzie całkowalna
+(w przypadku funkcji całkowalnej na $\R^n\setminus\{0\}$
+przedłużamy ją przez zero w punkcie $0$).
+Dla $0<\varepsilon<R$ błąd takiego odcięcia spełnia
+\[
+ \left|\int_{\R^n}f\,\mathrm d\lambda_n
+ -\int_{K_{\varepsilon,R}}f\,\mathrm d\lambda_n\right|
+ \le
+ \int_{\{x\in\R^n:\|x\|_2<\varepsilon\}}|f|\,\mathrm d\lambda_n
+ +\int_{\{x\in\R^n:\|x\|_2>R\}}|f|\,\mathrm d\lambda_n.
+\]
+Pierwszy składnik dąży do zera przy $\varepsilon\downarrow0$,
+a drugi niezależnie przy $R\to+\infty$:
+pierwszy na mocy
+\ref{ma2:cor:lebesgue-absolute-cont}
+(kula o promieniu $\varepsilon$ zawiera się
+w kostce o objętości $(2\varepsilon)^n$), a drugi
+na mocy twierdzenia o zbieżności
+zmajoryzowanej \ref{ma2:thm:lebesgue-dominated}
+zastosowanego do funkcji
+$x\mapsto |f(x)|\chi_{\{y\in\R^n:\|y\|_2>R\}}(x)$
+na $\R^n$, wzdłuż dowolnego ciągu $R\to+\infty$.
+Nierówność wynika z liniowości
+i oszacowania modułu całki
+\ref{ma2:thm:lebesgue-linearity}.
+Nie ma zatem potrzeby uzgadniania
+tempa obu odcięć, gdy moduł funkcji
+jest całkowalny.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=stealth]
+ \foreach \d/\ri/\ro/\lab in
+ {0/.65/1.05/{1},4.25/.4/1.4/{2},8.5/.2/1.75/{3}}{
+  \begin{scope}[xshift=\d cm]
+   \fill[blue!25,even odd rule] (0,0) circle (\ro)
+     (0,0) circle (\ri);
+   \draw[blue!65!black,thick] (0,0) circle (\ro);
+   \draw[orange!80!black,thick] (0,0) circle (\ri);
+   \draw[->,gray!70] (-1.9,0)--(1.95,0);
+   \draw[->,gray!70] (0,-1.9)--(0,1.95);
+   \fill (0,0) circle (1.2pt);
+   \draw[orange!80!black,->] (0,0)--(40:\ri);
+   \draw[blue!75!black,->] (0,0)--(-35:\ro);
+   \node[below] at (0,-2) {$K_{\lab}$};
+  \end{scope}
+ }
+\end{tikzpicture}
+\caption{Rosnące fragmenty $\R^2\setminus\{0\}$.
+Niebieskie pierścienie $K_j=K_{\varepsilon_j,R_j}$,
+$j=1,2,3$, mają $0<\varepsilon_j<R_j$, malejące
+promienie wewnętrzne $\varepsilon_j$ i rosnące
+promienie zewnętrzne $R_j$. Całkowanie po nich
+omija osobliwość w zerze i nieograniczony ogon.}
+\label{ma2:fig:improper-exhaustion-intuition}
+\end{figure}
+
+\paragraph{Wysokość funkcji a rozmiar obszaru.}
+Nieograniczoność funkcji nie przesądza o
+rozbieżności całki. W pobliżu osobliwości
+duże wartości mogą występować na tak
+małych zbiorach, że ich łączny wkład
+pozostaje skończony. Analogicznie
+w nieskończoności sam zanik funkcji do
+zera nie zapewnia całkowalności: obszar
+dostępny w kolejnych warstwach może
+rosnąć szybciej niż maleje funkcja.
+
+Niech $p\in\R$ i $f:\R^n\setminus\{0\}\to(0,\infty)$,
+$f(x)=\|x\|_2^{-p}$. Dla $r>0$ warstwa
+$S_r=\{x\in\R^n:r\le\|x\|_2\le2r\}$
+ma objętość $\lambda_n(S_r)=r^n\lambda_n(S_1)$,
+gdzie $\lambda_n(S_1)\in(0,\infty)$
+(skalowanie miary,
+\atlasref{ME-04::thm:invariance-lebesgue}{ME 04}), a wartości
+funkcji spełniają
+$\min(1,2^{-p})r^{-p}\le f(x)\le
+\max(1,2^{-p})r^{-p}$ dla $x\in S_r$.
+Zatem $\int_{S_r}f\,\mathrm d\lambda_n$ jest
+ograniczona z dołu i z góry przez dodatnie
+wielokrotności $r^{n-p}$ ze stałymi zależnymi
+tylko od $n,p$. Dokładne oszacowania
+podamy w twierdzeniu
+\ref{ma2:thm:improper-power-test}.
+Dla kolejnych liczb całkowitych $j\ge0$ przy
+$r=2^{-j}$ wkłady mają geometrycznie malejące rzędy
+wtedy, gdy $p<n$. Przy $r=2^j$, $j\ge0$,
+mają geometrycznie malejące rzędy wtedy, gdy $p>n$.
+W przypadku granicznym $p=n$ każda
+warstwa wnosi porównywalną dodatnią
+ilość, więc nieskończenie wiele warstw
+daje nieskończoną całkę.
+Jest to intuicja niezależna od użycia
+współrzędnych biegunowych.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1.5cm,>=stealth]
+ \draw[->] (-.15,0)--(7.6,0) node[right] {$j$};
+ \draw[->] (0,-.08)--(0,1.65) node[above] {wkład};
+ \foreach \j in {0,...,6}{
+  \pgfmathsetmacro{\h}{pow(.5,\j)}
+  \filldraw[fill=blue!35,draw=blue!70!black]
+   ({\j+.08},0) rectangle ({\j+.32},\h);
+  \filldraw[fill=orange!35,draw=orange!85!black]
+   ({\j+.36},0) rectangle ({\j+.60},1);
+  \node[below] at ({\j+.34},0) {$\j$};
+ }
+ \node[blue!75!black,right] at (1.5,1.48)
+ {$p=n-1$: $2^{-j}$};
+ \node[orange!85!black,right] at (1.5,1.22)
+ {$p=n$: $1$};
+\end{tikzpicture}
+\caption{Rzędy wkładów warstw
+$\{x\in\R^n:2^{-j}\le\|x\|_2\le2^{1-j}\}$,
+$j\ge0$, w całce z $\|x\|_2^{-p}$:
+$2^{j(p-n)}$ dla $n\ge1$ i $p\in\R$.
+Dla $p=n-1$ jest to $2^{-j}$, a dla $p=n$ jest to $1$.
+Pominięto dodatnie stałe zależne od wymiaru
+i wykładnika.}
+\label{ma2:fig:improper-shell-contributions}
+\end{figure}
+
+\paragraph{Dlaczego granica całek nie zawsze jest całką?}
+Jeżeli dodatnia i ujemna część funkcji
+mają obie nieskończone całki, ich formalna
+różnica nie jest określona. Symetryczne
+odcięcie może wymusić dokładne znoszenie
+się wkładów, ale odcięcie asymetryczne
+może dać inną granicę. Nie jest to błąd
+rachunkowy, lecz efekt zmiany sposobu
+grupowania wkładów. W przykładzie
+\ref{ma2:ex:improper-asymmetric-cut}
+wykażemy, że można w ten sposób otrzymać
+dowolną zadaną liczbę rzeczywistą.
+
+\section{Wyczerpania zbiorów mierzalnych}
+
+\begin{definicja}
+\label{ma2:def:integral-exhaustion}
+Niech $A\in\mathcal L_n$ (dopuszczamy $A=\varnothing$).
+Wyczerpaniem mierzalnym zbioru $A$ nazywamy
+ciąg $(A_j)_{j\ge1}$ zbiorów $A_j\in\mathcal L_n$,
+dla którego dla każdej liczby całkowitej $j\ge1$
+zachodzą dwie pierwsze relacje, a ponadto trzecia:
+\[
+ A_j\subseteq A_{j+1}\subseteq A,\qquad
+ \lambda_n(A_j)<\infty,\qquad
+ A=\bigcup_{j\ge1}A_j.
+\]
+Mówimy o wyczerpaniu z dokładnością do zbioru zerowego,
+jeżeli zamiast ostatniej równości zachodzi
+$\lambda_n(A\setminus\bigcup_{j\ge1} A_j)=0$.
+\end{definicja}
+
+Każdy $A\in\mathcal L_n$ ma wyczerpanie, na przykład
+$A_j=A\cap[-j,j]^n$, $j\ge1$.
+Jeśli $f:A\to\R$ jest mierzalna, możemy dodatkowo
+wymagać, aby $f$ była ograniczona na każdym $A_j$:
+wystarczy przyjąć
+$A_j=A\cap[-j,j]^n\cap\{x\in A:|f(x)|\le j\}$
+dla $j\ge1$. Każdy punkt $A$ należy do któregoś $A_j$,
+bo $f$ ma skończone wartości.
+Dla mierzalnej $f:A\to[0,\infty]$ analogiczna
+konstrukcja wyczerpuje jedynie zbiór $A\setminus N_\infty$,
+gdzie $N_\infty=\{x\in A:f(x)=+\infty\}\in\mathcal L_n$.
+Jeśli $\lambda_n(N_\infty)=0$, jest to wyczerpanie
+$A$ z dokładnością do zbioru zerowego, a całka
+nie zależy od wartości na $N_\infty$.
+Jeżeli $\lambda_n(N_\infty)>0$, całka z $f$
+na $A$ wynosi $+\infty$, a całki po zmodyfikowanym
+ciągu nie muszą odzwierciedlać tej wartości.
+
+\begin{twierdzenie}[Niezależność od wyczerpania]
+\label{ma2:thm:improper-exhaustion}
+Niech $A\in\mathcal L_n$, a $(A_j)_{j\ge1}$ będzie
+wyczerpaniem mierzalnym $A$ z dokładnością do zbioru
+zerowego w sensie poprzedniej definicji.
+\begin{enumerate}[label=(\roman*)]
+\item Jeżeli $f:A\to[0,\infty]$ jest mierzalna, to
+\[
+ \int_A f(x)\,\mathrm d\lambda_n(x)
+ =\lim_{j\to\infty}\int_{A_j}f(x)\,\mathrm d\lambda_n(x)
+ \quad\text{w }[0,\infty].
+\]
+\item Jeżeli $f:A\to\R$ jest całkowalna, to
+\[
+ \int_A f(x)\,\mathrm d\lambda_n(x)
+ =\lim_{j\to\infty}\int_{A_j}f(x)\,\mathrm d\lambda_n(x).
+\]
+Ponadto
+$\int_{A\setminus A_j}|f(x)|\,\mathrm d\lambda_n(x)\to0$.
+\item Dla mierzalnej $f:A\to\R$ warunek
+\[
+ \sup_{j\ge1}\int_{A_j}|f(x)|\,\mathrm d\lambda_n(x)<\infty
+\]
+jest równoważny całkowalności $f$ na $A$.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Niech $N=A\setminus\bigcup_{j\ge1}A_j$; z założenia
+$N\in\mathcal L_n$ i $\lambda_n(N)=0$.
+Dla $j\ge1$ funkcje charakterystyczne $\chi_{A_j}$
+określamy na $A$. Przedłużenia ograniczeń
+$f|_{A_j}$ przez zero na $A$ oznaczamy przez
+$f\chi_{A_j}$, przy konwencji $0\cdot(+\infty)=0$.
+Są to funkcje mierzalne na $A$, o tej samej
+przeciwdziedzinie co $f$ w danym przypadku.
+W punkcie (i) tworzą one ciąg punktowo niemalejący
+o granicy $f$ na $A\setminus N$ i zero na $N$.
+Twierdzenie o zbieżności monotonicznej
+\ref{ma2:thm:lebesgue-monotone} oraz niezmienniczość
+całki po zmianie na zbiorze zerowym
+(\atlasref{ME-07::thm:ae-integral-invariance}{teoria miary i całki})
+dają punkt (i).
+
+W punkcie (ii) funkcje $f\chi_{A_j}:A\to\R$ są
+zmajoryzowane przez całkowalną funkcję $|f|$
+i zbiegają do $f$ $\lambda_n$-prawie wszędzie na $A$. Stosujemy twierdzenie
+\ref{ma2:thm:lebesgue-dominated}.
+Do funkcji $|f|\chi_{A\setminus A_j}:A\to[0,\infty)$
+stosujemy to samo twierdzenie: zbiegają do zera
+$\lambda_n$-prawie wszędzie na $A$ i mają tę samą
+całkowalną majorantę $|f|$.
+We wszystkich tych zastosowaniach identyfikujemy
+całki przedłużeń przez zero z całkami na odpowiednich
+zbiorach na mocy \ref{ma2:prop:lebesgue-zero-extension}.
+Punkt (iii) wynika z (i) zastosowanego do $|f|$,
+gdyż całki nieujemne na $A_j$ są niemalejące
+(\atlasref{ME-07::thm:nonnegative-first-properties}{monotoniczność całki}),
+a ich granica jest ich supremum.
+\end{proof}
+
+Niech $A\in\mathcal L_n$ i niech $(A_j)_{j\ge1}$
+będzie dowolnym ciągiem zbiorów $A_j\in\mathcal L_n$,
+$A_j\subseteq A$. Funkcje charakterystyczne
+$\chi_{A_j},\chi_A:A\to\{0,1\}$ rozpatrujemy na $A$.
+Jeżeli $\chi_{A_j}\to\chi_A$ $\lambda_n$-prawie wszędzie
+na $A$, to wnioski (i) i (ii) zachodzą także bez
+monotoniczności ciągu zbiorów.
+Dla całkowalnej $f:A\to\R$ wynika to (także
+w odniesieniu do całki modułu na dopełnieniu $A_j$) z
+\ref{ma2:cor:lebesgue-moving-sets}.
+Dla mierzalnej $f:A\to[0,\infty]$ o nieskończonej całce
+lemat Fatou \ref{ma2:thm:lebesgue-fatou} daje wówczas
+$\liminf_j\int_{A_j}f\,\mathrm d\lambda_n=+\infty$,
+gdyż funkcje przedłużone przez zero
+zbiegają prawie wszędzie do $f$.
+Dla skończonej całki nieujemnej stosujemy
+zbieżność zmajoryzowaną po zastąpieniu wartości
+$+\infty$ przez zero na zbiorze zerowym:
+mierzalny zbiór $N_\infty=\{x\in A:f(x)=+\infty\}$
+ma miarę $\lambda_n$ zero,
+gdyż dla każdego $M>0$ mamy
+$\int_A f\,\mathrm d\lambda_n\ge M\lambda_n(N_\infty)$.
+Jeśli $\lambda_n(N_\infty)>0$, to całka
+musiałaby być nieskończona.
+
+\section{Wyczerpania geometryczne obszaru}
+
+Niech $U\subseteq\R^n$ będzie zbiorem otwartym
+(dopuszczamy $U=\varnothing$), a $f:U\to\R$
+funkcją ciągłą. Nawet jeśli $U$ jest
+nieograniczony lub $f$ nie jest ograniczona
+w pobliżu brzegu, na zwartych podzbiorach
+$U$ funkcja $f$ jest ograniczona.
+
+\begin{lemat}[Wyczerpanie kostkami]
+\label{ma2:lem:improper-jordan-exhaustion}
+Każdy otwarty zbiór $U\subseteq\R^n$ ma
+wyczerpanie mierzalne $(K_j)_{j\ge1}$ w sensie
+definicji \ref{ma2:def:integral-exhaustion}, w którym
+każdy $K_j\subseteq U$ jest zwarty i mierzalny w sensie
+Jordana; w szczególności $\bigcup_{j\ge1}K_j=U$.
+Dopuszczamy $U=\varnothing$.
+\end{lemat}
+\begin{proof}
+Dla każdej liczby całkowitej $j\ge1$ rozpatrujemy
+wszystkie domknięte kostki siatki diadycznej
+$2^{-j}(a+[0,1]^n)$, $a\in\mathbb Z^n$,
+zawarte w $U\cap[-j,j]^n$.
+Niech $K_j$ będzie sumą tych kostek. Jest to suma
+skończonej rodziny, gdyż warunek zawierania w
+$[-j,j]^n$ ogranicza każdą całkowitą współrzędną $a$. Przy braku
+takich kostek przyjmujemy $K_j=\varnothing$.
+Każdy $K_j$ jest zwarty, również gdy jest pusty.
+Wszystkie brzegi rozpatrujemy w $\R^n$.
+Brzeg skończonej
+sumy domkniętych kostek zawiera się w sumie
+ich brzegów: poza tą sumą każdy punkt jest
+albo we wnętrzu jednej kostki, albo poza
+wszystkimi kostkami w pewnym otoczeniu.
+Każdy brzeg kostki jest zawarty w skończonej
+sumie hiperpłaszczyzn współrzędnościowych,
+które mają miarę $\lambda_n$ zero
+(\atlasref{ME-04::lem:hyperplane-null}{lemat o hiperpłaszczyznach}).
+Każdy $K_j$ jest zawarty w niedegenerowanym
+domkniętym prostokącie $[-j,j]^n$, ma więc także
+skończoną miarę $\lambda_n$. Z twierdzenia
+\ref{ma2:thm:jordan-criterion}, zastosowanego w tym
+prostokącie, wynika mierzalność $K_j$ w sensie Jordana.
+
+Każda kostka wybrana na etapie $j$ jest sumą
+$2^n$ kostek siatki etapu $j+1$, również
+zawartych w $U\cap[-(j+1),j+1]^n$.
+Zatem $K_j\subseteq K_{j+1}$.
+Dla każdego $x\in U$ istnieje $r>0$
+takie, że otwarta kula euklidesowa
+$B(x,r)=\{y\in\R^n:\|y-x\|_2<r\}$ zawiera się w $U$.
+Dla $x=(x_1,\ldots,x_n)\in\R^n$ oznaczamy
+$\|x\|_\infty=\max_{1\le i\le n}|x_i|$.
+Wybieramy liczbę całkowitą $j\ge1$ tak dużą, by $j>\|x\|_\infty+r$
+oraz $\sqrt n\,2^{-j}<r$.
+Każda kostka tej siatki zawierająca $x$
+ma średnicę $\sqrt n\,2^{-j}$,
+a więc zawiera się w $B(x,r)$
+i w $[-j,j]^n$. Stąd $x\in K_j$.
+Otrzymujemy $\bigcup_{j\ge1}K_j=U$, gdyż każdy
+$K_j\subseteq U$. Gdy $U=\varnothing$, wszystkie
+$K_j$ są puste i ta równość również zachodzi.
+\end{proof}
+
+\begin{wniosek}[Całka przez całki Riemanna na wyczerpaniu]
+\label{ma2:cor:improper-riemann-exhaustion}
+Niech $U\subseteq\R^n$ będzie otwarty,
+$f:U\to\R$ ciągła, a $(K_j)_{j\ge1}$ dowolnym
+wyczerpaniem mierzalnym $U$ w sensie definicji
+\ref{ma2:def:integral-exhaustion}, złożonym ze zwartych
+zbiorów $K_j\subseteq U$ mierzalnych w sensie Jordana.
+Dopuszczamy $U=\varnothing$.
+Jeżeli $f$ jest nieujemna lub całkowalna
+w sensie Lebesgue'a, to
+\[
+ \int_U f(x)\,\mathrm d\lambda_n(x)
+ =\lim_{j\to\infty} I_{K_j}(f|_{K_j}),
+\]
+gdzie dla każdego $j\ge1$ symbol $I_{K_j}$ oznacza
+rzeczywistą całkę Riemanna funkcji całkowalnych na
+$K_j$, zdefiniowaną w sekcji
+\ref{ma2:sec:riemann-jordan-domain}; dla $K_j=\varnothing$
+jej wartość wynosi zero.
+W przypadku $f\ge0$ dopuszczamy wartość $+\infty$.
+Ponadto $f$ jest całkowalna wtedy i tylko wtedy,
+gdy $\sup_{j\ge1} I_{K_j}(|f|\restriction_{K_j})<\infty$.
+\end{wniosek}
+\begin{proof}
+Dla każdego $j\ge1$ funkcje $f|_{K_j}:K_j\to\R$
+i $|f|\restriction_{K_j}:K_j\to\R$ są ciągłe
+i ograniczone dzięki zwartości $K_j$. Twierdzenie
+\ref{ma2:thm:lebesgue-jordan-agreement}
+zapewnia istnienie całek Riemanna i ich
+zgodność z całkami Lebesgue'a. Dla zbioru
+pustego przyjmujemy całkę zero.
+Ponieważ $U$ jest otwarty, należy do $\mathcal L_n$,
+a ciągłe $f$ i $|f|$ są mierzalne na $U$.
+Zastępując całki Lebesgue'a po $K_j$ równymi im
+całkami Riemanna, stosujemy punkt (i) twierdzenia
+\ref{ma2:thm:improper-exhaustion} do nieujemnej $f$,
+punkt (ii) do całkowalnej $f$ oraz punkt (iii) do
+kryterium całkowalności modułu.
+\end{proof}
+
+Wniosek stosujemy np. na $U=\R^n\setminus S$,
+gdzie $S\subseteq\R^n$ jest domkniętym zbiorem
+osobliwości. Jeżeli $\lambda_n(S)=0$, wartości przypisane
+funkcji na $S$ nie wpływają na istnienie ani wartość
+całki Lebesgue'a, o ile rozpatrujemy mierzalne
+przedłużenia $f$ na $\R^n$.
+Nie oznacza to, że osobliwość jest nieszkodliwa:
+o całkowalności decyduje zachowanie funkcji
+w otoczeniu $S$.
+
+\section{Osobliwości punktowe i zachowanie w nieskończoności}
+
+Niech $\rho:\R^n\to[0,\infty)$ będzie normą supremum,
+czyli $\rho(x)=\|x\|_\infty=\max_{1\le i\le n}|x_i|$
+dla $x=(x_1,\ldots,x_n)\in\R^n$.
+Dla $r\in(0,\infty)$ oznaczamy przez
+$C_r=[-r,r]^n\subseteq\R^n$ kostkę o promieniu $r$
+w tej normie.
+
+\begin{twierdzenie}[Kryterium potęgowe]
+\label{ma2:thm:improper-power-test}
+Niech $p\in\R$, a $n\ge1$ będzie liczbą całkowitą.
+Wybierzmy normę $\|\cdot\|$ na $\R^n$: euklidesową
+albo normę supremum. Rozpatrzmy ciągłą funkcję
+$f:\R^n\setminus\{0\}\to(0,\infty)$ daną wzorem
+$f(x)=\|x\|^{-p}$.
+\begin{enumerate}[label=(\roman*)]
+\item Funkcja $f$ jest całkowalna
+na $\{x\in\R^n:0<\|x\|<1\}$ wtedy i tylko wtedy,
+gdy $p<n$.
+\item Funkcja $f$ jest całkowalna
+na $\{x\in\R^n:\|x\|\ge1\}$ wtedy i tylko wtedy,
+gdy $p>n$.
+\end{enumerate}
+Twierdzenie zachodzi dla normy euklidesowej
+i normy supremum.
+\end{twierdzenie}
+\begin{proof}
+Najpierw rozpatrzmy normę supremum.
+Dla każdej liczby całkowitej $j\ge0$ połóżmy
+\[
+ S_j=C_{2^{-j}}\setminus C_{2^{-(j+1)}}.
+\]
+Zbiory $S_j\subseteq\R^n$ są mierzalne i parami
+rozłączne, a ich suma to
+$C_1\setminus\{0\}$. Z addytywności miary i wzoru
+na objętość kostki ich miary wynoszą
+\[
+ \lambda_n(S_j)
+ =2^n(1-2^{-n})\,2^{-jn}.
+\]
+Na $S_j$ mamy $2^{-(j+1)}<\rho(x)\le2^{-j}$.
+Dla dowolnego $p\in\R$, ponieważ
+$1/2<2^j\rho(x)\le1$, mamy
+$2^{-|p|}\le (2^j\rho(x))^{-p}\le2^{|p|}$. Stąd
+\[
+ 2^{-|p|}2^{jp}\le \rho(x)^{-p}
+ \le 2^{|p|}2^{jp}.
+\]
+Zatem, oznaczając $c_n=2^n(1-2^{-n})>0$,
+\[
+ c_n2^{-|p|}2^{j(p-n)}
+ \le\int_{S_j}\rho(x)^{-p}\,\mathrm d\lambda_n(x)
+ \le c_n2^{|p|}2^{j(p-n)}.
+\]
+Rozkład całki nieujemnej na rozłączne
+zbiory (rozdział \ref{ma2:ch:lebesgue-euclidean})
+i kryterium zbieżności szeregu geometrycznego
+dają warunek $p<n$.
+Brzeg $C_1$ ma miarę $\lambda_n$ zero jako podzbiór
+skończonej sumy hiperpłaszczyzn współrzędnościowych.
+Jego pominięcie nie zmienia wyniku.
+
+W nieskończoności używamy parami rozłącznych
+mierzalnych warstw $T_j=C_{2^{j+1}}\setminus C_{2^j}
+\subseteq\R^n$, dla liczb całkowitych $j\ge0$.
+Zachodzi
+$\lambda_n(T_j)=c_n2^{(j+1)n}$, a
+$2^j<\rho(x)\le2^{j+1}$.
+Ponieważ $1<2^{-j}\rho(x)\le2$ na $T_j$,
+dla każdego $p\in\R$ zachodzi
+$2^{-|p|}2^{-jp}\le\rho(x)^{-p}\le2^{|p|}2^{-jp}$.
+Mnożąc przez $\lambda_n(T_j)$, otrzymujemy
+\[
+ c_n2^{n-|p|}2^{j(n-p)}
+ \le\int_{T_j}\rho(x)^{-p}\,\mathrm d\lambda_n(x)
+ \le c_n2^{n+|p|}2^{j(n-p)}.
+\]
+Warstwy $T_j$ pokrywają $\{x\in\R^n:\rho(x)>1\}$.
+Suma całek jest skończona dokładnie wtedy,
+gdy $p>n$. Dołączenie brzegu $C_1$ nie wpływa
+na wynik.
+
+Dla normy euklidesowej i każdego $x\in\R^n$
+zachodzi $\rho(x)\le\|x\|_2\le\sqrt n\,\rho(x)$.
+Dla $x\in\R^n\setminus\{0\}$ iloraz
+$\|x\|_2/\rho(x)$ należy do $[1,\sqrt n]$,
+więc dla każdego $p\in\R$
+\[
+ n^{-|p|/2}\rho(x)^{-p}
+ \le\|x\|_2^{-p}
+ \le n^{|p|/2}\rho(x)^{-p}.
+\]
+Otwarta kula euklidesowa $B(0,1)$ zawiera wnętrze
+$C_{1/\sqrt n}$ i zawiera się w $C_1$.
+Różnica zbiorów $C_1\setminus B(0,1)$ zawiera się
+w $C_1\setminus\operatorname{int} C_{1/\sqrt n}$;
+na tym ograniczonym zbiorze oddalonym od zera
+obie funkcje potęgowe są ograniczone, a zbiór ma
+skończoną miarę $\lambda_n$.
+Podobnie różnica między zewnętrzem kuli
+a zewnętrzem $C_1$ zawiera się w ograniczonym
+obszarze $\rho(x)\ge1/\sqrt n$.
+W obu przypadkach dodatkowe części mają
+skończone całki. Porównanie przenosi więc
+oba kryteria na normę euklidesową.
+\end{proof}
+
+\begin{przyklad}[Osobliwość i zanik w różnych wymiarach]
+\label{ma2:ex:improper-power-dimensions}
+Rozpatrzmy funkcje $x\mapsto\|x\|_2^{-p}$ z
+$\R^3\setminus\{0\}$ w $(0,\infty)$ dla $p=2,3,4$.
+Dla $p=2$ funkcja jest całkowalna w przebitej
+otwartej kuli jednostkowej
+$\{x\in\R^3:0<\|x\|_2<1\}$, ale nie na jej zewnętrzu
+$\{x\in\R^3:\|x\|_2\ge1\}$.
+Funkcja $1/\|x\|_2^4$ ma własności odwrotne.
+Przypadek graniczny $1/\|x\|_2^3$
+nie jest całkowalny ani przy zerze, ani
+w nieskończoności: każda z warstw
+w dowodzie daje wkład ograniczony od dołu
+przez tę samą dodatnią stałą.
+Natomiast funkcja $f:\R^3\setminus\{0\}\to(0,\infty)$,
+\[
+ f(x)=\frac{1}{\|x\|_2^2(1+\|x\|_2)^2},
+ \qquad x\in\R^3\setminus\{0\},
+\]
+jest całkowalna na $\R^3\setminus\{0\}$:
+dla $0<\|x\|_2\le1$ jest nie większa od
+$\|x\|_2^{-2}$, a dla $\|x\|_2\ge1$
+od $\|x\|_2^{-4}$. Obie części są całkowalne
+na mocy twierdzenia \ref{ma2:thm:improper-power-test}.
+\end{przyklad}
+
+\section{Całkowanie funkcji radialnych}
+
+Niech $n\ge1$ będzie liczbą całkowitą. Dla $r>0$
+oznaczamy przez $B(0,r)=\{x\in\R^n:\|x\|_2<r\}$
+otwartą kulę euklidesową, a przez
+$v_n=\lambda_n(B(0,1))$ objętość kuli jednostkowej.
+Mamy $0<v_n<\infty$, gdyż kula zawiera otwartą
+kostkę o boku $2/\sqrt n$ i zawiera się w $[-1,1]^n$.
+Ze skalowania miary Lebesgue'a
+(\atlasref{ME-04::thm:invariance-lebesgue}{twierdzenie o skalowaniu})
+i równości $B(0,r)=rB(0,1)$ wynika
+$\lambda_n(B(0,r))=v_nr^n$ dla każdego $r>0$.
+Sfera $\partial B(0,r)=\{x\in\R^n:\|x\|_2=r\}$
+jest domknięta. Dla każdej $\delta\in(0,r)$
+zawiera się w różnicy
+$B(0,r+\delta)\setminus B(0,r-\delta)$, a zatem
+jej miara $\lambda_n$ jest nie większa niż
+$v_n((r+\delta)^n-(r-\delta)^n)$.
+Oszacowanie dąży do zera przy $\delta\downarrow0$.
+Kula domknięta ma więc tę samą miarę co otwarta.
+Także $\lambda_n(\{0\})=0$, gdyż dla każdego
+$\delta>0$ punkt $0\in\R^n$ należy do kuli
+$B(0,\delta)$ o mierze $v_n\delta^n$.
+
+\begin{twierdzenie}[Wzór radialny bez współrzędnych biegunowych]
+\label{ma2:thm:improper-radial}
+Niech $n\ge1$ będzie liczbą całkowitą,
+$a\in[0,\infty)$, $b\in(0,\infty]$, $a<b$,
+a $h:(0,\infty)\to[0,\infty]$ funkcją borelowską.
+Na borelowskim zbiorze
+$A_{a,b}=\{x\in\R^n:a<\|x\|_2<b\}$ rozpatrujemy
+funkcję $x\mapsto h(\|x\|_2)$. Wtedy
+\[
+ \int_{A_{a,b}}h(\|x\|_2)\,\mathrm d\lambda_n(x)
+ =nv_n\int_{(a,b)}h(r)r^{n-1}\,\mathrm d\lambda_1(r).
+\]
+Całki są nieujemne i mogą mieć wartość $+\infty$.
+Na $(a,b)$ używamy ograniczenia miary Lebesgue'a
+$\lambda_1$. Dopuszczamy $a=0$ i $b=\infty$.
+Jeżeli $h:(0,\infty)\to\R$ jest borelowska i
+$\int_{(a,b)}|h(r)|r^{n-1}\,\mathrm d\lambda_1(r)<\infty$,
+to $x\mapsto h(\|x\|_2)$ jest całkowalna na $A_{a,b}$
+i ten sam wzór zachodzi dla całek rzeczywistych.
+\end{twierdzenie}
+\begin{proof}
+Niech $X=(0,\infty)$, a $\mathcal B(X)$ oznacza
+sigma-ciało borelowskich podzbiorów $X$.
+Dla każdego $E\in\mathcal B(X)$ określamy
+$\nu,\eta:\mathcal B(X)\to[0,\infty]$ wzorami:
+\[
+ \begin{aligned}
+ \nu(E)&=\lambda_n(\{x\in\R^n\setminus\{0\}:\|x\|_2\in E\}),\\
+ \eta(E)&=nv_n\int_E r^{n-1}\,\mathrm d\lambda_1(r).
+ \end{aligned}
+\]
+Odwzorowanie $T:\R^n\setminus\{0\}\to X$,
+$T(x)=\|x\|_2$, jest ciągłe, zatem $T^{-1}(E)$
+jest borelowski w $\R^n\setminus\{0\}$, a więc
+także w $\R^n$. Pierwsza miara jest miarą obrazową
+ograniczenia $\lambda_n$ do $\R^n\setminus\{0\}$ przez $T$:
+przeciwobrazy zachowują zbiór pusty, rozłączność
+i przeliczalne sumy. Dla drugiej wartość na zbiorze
+pustym wynosi zero, a przeliczalna addytywność wynika
+z rozkładu całki nieujemnej na rozłączne zbiory
+(\atlasref{ME-08::cor:integral-countable-partition}{twierdzenie o rozkładzie całki}).
+Dla $R>0$ pierwsza miara jest skończona na $(0,R]$,
+gdyż przeciwobraz zawiera się w domkniętej kuli
+o promieniu $R$. Druga jest skończona na $(0,R]$,
+gdyż funkcja $r\mapsto r^{n-1}$ jest ograniczona na tym
+przedziale o skończonej mierze $\lambda_1$.
+Dla $s,t\in\R$, $0\le s<t<\infty$, mamy
+\[
+ \nu((s,t])=v_n(t^n-s^n)=\eta((s,t]).
+\]
+Pierwsza równość wynika z miary kul i zerowej
+miary sfer oraz punktu $0$; druga z klasycznego
+wzoru Newtona--Leibniza
+(\atlasref{AM1-30::ma1:thm:newton-leibniz}{całka Riemanna})
+i zgodności całek Riemanna i Lebesgue'a
+(twierdzenie \ref{ma2:thm:lebesgue-jordan-agreement}).
+Funkcja $r^{n-1}$ ma ciągłe przedłużenie na $[s,t]$
+również przy $s=0$ (dla $n=1$ jest to funkcja stała $1$);
+końce przedziału mają miarę $\lambda_1$ zero.
+
+Dla ustalonego $R>0$ rodzina $\mathcal P_R$
+przedziałów $(s,t]$, $0\le s<t\le R$, wraz ze zbiorem
+pustym jest układem $\pi$ podzbiorów $(0,R]$:
+przecięcie dwóch jej elementów jest znów takim
+przedziałem lub zbiorem pustym. Generuje borelowskie
+sigma-ciało $\mathcal B((0,R])$, gdyż przedziały otwarte
+względnie są przeliczalnymi sumami takich
+przedziałów i istnieje przeliczalna baza topologii
+względnej. Ograniczenia obu miar do tego sigma-ciała
+mają tę samą skończoną wartość $v_nR^n$ na $(0,R]$.
+Z twierdzenia o jednoznaczności miar skończonych
+(\atlasref{ME-02::thm:uniqueness-finite}{teoria miary i całki})
+otrzymujemy równość na borelowskich podzbiorach
+$(0,R]$. Dla każdego $E\in\mathcal B(X)$ zbiory
+$E\cap(0,j]$, $j\ge1$ całkowite, rosną do $E$,
+więc ciągłość miar z dołu daje $\nu(E)=\eta(E)$.
+
+Dla $E\in\mathcal B(X)$ równość
+\[
+ \int_{\R^n\setminus\{0\}}\chi_E(T(x))\,\mathrm d\lambda_n(x)
+ =\int_X\chi_E(r)\,\mathrm d\nu(r)
+ =nv_n\int_X\chi_E(r)r^{n-1}\,\mathrm d\lambda_1(r)
+\]
+wynika z definicji obu miar i równości $\nu=\eta$.
+Dla nieujemnej borelowskiej funkcji prostej na $X$
+te same równości wynikają z addytywności i jednorodności
+całki. Dla dowolnej borelowskiej $k:X\to[0,\infty]$
+wybieramy ciąg nieujemnych borelowskich funkcji prostych
+$(k_j)_{j\ge1}$ rosnących punktowo do $k$
+(\atlasref{ME-08::cor:simple-approx-integral}{aproksymacja całki}).
+Wówczas $k_j\circ T$ rosną do $k\circ T$, a
+$k_j(r)r^{n-1}$ rosną do $k(r)r^{n-1}$ dla $r>0$.
+Stosując ogólne twierdzenie o zbieżności monotonicznej
+(\atlasref{ME-08::thm:mct}{twierdzenie Beppa Leviego})
+do całek względem $\lambda_n$, $\nu$ oraz $\lambda_1$,
+otrzymujemy
+\[
+ \int_{\R^n\setminus\{0\}}k(T(x))\,\mathrm d\lambda_n(x)
+ =\int_X k(r)\,\mathrm d\nu(r)
+ =nv_n\int_X k(r)r^{n-1}\,\mathrm d\lambda_1(r).
+\]
+Stosując tę równość do $k=h\chi_{(a,b)}$ na $X$
+(z konwencją $0\cdot\infty=0$), dostajemy tezę,
+także dla $b=\infty$.
+Dla rzeczywistej $h$ stosujemy wynik najpierw do $|h|$,
+aby uzyskać całkowalność na $A_{a,b}$, a następnie do
+$h^+=\max(h,0)$ i $h^-=\max(-h,0)$ na $X$.
+Odejmowanie jest dopuszczalne, gdyż obie całki
+części nieujemnych są skończone.
+\end{proof}
+
+Wzór radialny nie wymaga jeszcze ani
+parametryzacji sfery, ani całkowania
+względem miary powierzchniowej. Stała $nv_n$
+pojawi się później jako pole sfery jednostkowej;
+na razie jest wyłącznie współczynnikiem
+pochodzącym z objętości kul.
+
+\begin{przyklad}[Dokładna całka potęgowa]
+\label{ma2:ex:improper-radial-power}
+Niech $n\ge1$ będzie liczbą całkowitą,
+$a,b\in\R$, $0<a<b$, oraz $p\in\R$.
+Poniżej $\log$ oznacza logarytm naturalny.
+Dla funkcji $x\mapsto\|x\|_2^{-p}$ na $\R^n\setminus\{0\}$ mamy
+\[
+ \int_{\{x\in\R^n:a<\|x\|_2<b\}}\frac{1}{\|x\|_2^p}\,
+ \mathrm d\lambda_n(x)
+ =
+ \begin{cases}
+ nv_n\dfrac{b^{n-p}-a^{n-p}}{n-p},&p\ne n,\\[6pt]
+ nv_n\log(b/a),&p=n.
+ \end{cases}
+\]
+Istotnie, z twierdzenia \ref{ma2:thm:improper-radial}
+pozostaje całka funkcji $r\mapsto r^{n-p-1}$ na $(a,b)$.
+Na przedziale $[a,b]$ jest ona ciągła, więc
+stosujemy wzór Newtona--Leibniza do funkcji
+pierwotnej $r^{n-p}/(n-p)$ dla $p\ne n$ albo
+$\log r$ dla $p=n$.
+Przechodząc z $a\downarrow0$ przy ustalonym $b$
+lub $b\uparrow\infty$ przy ustalonym $a$
+na mocy twierdzenia \ref{ma2:thm:improper-exhaustion},
+odzyskujemy kryterium \ref{ma2:thm:improper-power-test}.
+W przypadku $p=n$ rozbieżność jest logarytmiczna.
+
+Dla funkcji z przykładu
+\ref{ma2:ex:improper-power-dimensions} w $\R^3$
+otrzymujemy teraz dokładną wartość, przy czym
+$v_3=\lambda_3(B(0,1))$ dla kuli w $\R^3$:
+\[
+ \begin{aligned}
+ \int_{\R^3\setminus\{0\}}
+ \frac{\mathrm d\lambda_3(x)}
+ {\|x\|_2^2(1+\|x\|_2)^2}
+ &=3v_3\int_{(0,\infty)}
+     \frac{\mathrm d\lambda_1(r)}{(1+r)^2}\\
+ &=3v_3.
+ \end{aligned}
+\]
+Ostatnia równość wynika z funkcji pierwotnej
+$r\mapsto -(1+r)^{-1}$ na $(0,\infty)$ oraz
+przejścia do granic $a\downarrow0$, $b\uparrow\infty$
+w całce po $(a,b)$.
+Ponieważ z przykładu \ref{ma2:ex:multiple-ball-volume}
+wiemy, że $v_3=4\pi/3$, otrzymujemy wynik $4\pi$.
+\end{przyklad}
+
+\begin{przyklad}[Logarytmiczne kryterium w przypadku granicznym]
+\label{ma2:ex:improper-logarithmic-critical}
+Niech $n\ge1$ będzie liczbą całkowitą, $q\in\R$.
+Rozważmy dwie dodatnie funkcje radialne,
+$f_q:\{x\in\R^n:0<\|x\|_2<e^{-1}\}\to(0,\infty)$
+oraz $g_q:\{x\in\R^n:\|x\|_2>e\}\to(0,\infty)$,
+określone odpowiednio wzorami (logarytm naturalny
+w obu mianownikach ma wartość większą od $1$):
+\[
+ f_q(x)=\frac{1}{\|x\|_2^n
+       (\log(1/\|x\|_2))^q},
+ \qquad 0<\|x\|_2<e^{-1},
+\]
+oraz
+\[
+ g_q(x)=\frac{1}{\|x\|_2^n
+       (\log\|x\|_2)^q},
+ \qquad \|x\|_2>e.
+\]
+Każda z nich jest całkowalna na swojej dziedzinie
+wtedy i tylko wtedy, gdy $q>1$.
+Istotnie, na mocy wzoru radialnego
+\ref{ma2:thm:improper-radial}, dla $a\in(0,e^{-1})$,
+\[
+ \int_{\{x\in\R^n:a<\|x\|_2<e^{-1}\}} f_q(x)\,
+ \mathrm d\lambda_n(x)
+ =nv_n\int_a^{e^{-1}}\frac{1}{r(\log(1/r))^q}\,
+ \mathrm d\lambda_1(r).
+\]
+Podstawienie $t=\log(1/r)$ dla $r\in[a,e^{-1}]$
+jest malejące, ma pochodną $-1/r$ i zamienia
+końce na $\log(1/a)$ oraz $1$. Odwrócenie granic
+kompensuje znak minus, więc otrzymujemy
+$nv_n\int_1^{\log(1/a)}t^{-q}\,\mathrm d\lambda_1(t)$.
+Dla $R\in(e,\infty)$ stosujemy rosnące podstawienie
+$t=\log r$ na $[e,R]$, o pochodnej $1/r$ i końcach
+$1,\log R$. Otrzymujemy
+\[
+ \int_{\{x\in\R^n:e<\|x\|_2<R\}} g_q(x)\,
+ \mathrm d\lambda_n(x)
+ =nv_n\int_1^{\log R} t^{-q}\,\mathrm d\lambda_1(t).
+\]
+Oba podstawienia są klasycznymi podstawieniami
+jednowymiarowymi dla funkcji ciągłych
+(\atlasref{AM1-31::ma1:thm:integration-substitution}{twierdzenie o podstawieniu});
+końce przedziałów są zbiorami miary $\lambda_1$ zero.
+Dla $T\in(1,\infty)$ wspólna całka pomocnicza wynosi
+\[
+ \int_1^T t^{-q}\,\mathrm d\lambda_1(t)
+ =
+ \begin{cases}
+ (T^{1-q}-1)/(1-q),&q\ne1,\\
+ \log T,&q=1,
+ \end{cases}
+\]
+co wynika ze wzoru Newtona--Leibniza.
+Przechodząc do granic $a\downarrow0$ i $R\uparrow\infty$,
+a więc $T\uparrow\infty$, na podstawie
+\ref{ma2:thm:improper-exhaustion}, dostajemy
+w obu przypadkach wartość $nv_n/(q-1)$ dla $q>1$
+oraz $+\infty$ dla $q\le1$.
+W szczególności dla $q=1$ rozbieżność jest
+rzędu $\log\log(1/a)$ przy zerze i
+$\log\log R$ w nieskończoności.
+\end{przyklad}
+
+\section{Osobliwości wzdłuż podprzestrzeni}
+
+W przypadku osobliwości wzdłuż zbioru
+dodatniego wymiaru decydujące znaczenie
+może mieć liczba kierunków poprzecznych,
+a nie wymiar całej przestrzeni.
+
+\begin{twierdzenie}[Osobliwość poprzeczna]
+\label{ma2:thm:improper-transverse}
+Niech $n,k$ będą liczbami całkowitymi, $1\le k<n$,
+a $m=n-k$. Identyfikujemy $\R^n$ z $\R^k\times\R^m$
+i zapisujemy $x=(u,v)$, gdzie $u\in\R^k$, $v\in\R^m$.
+Niech $S=\R^k\times\{0\}\subseteq\R^n$, gdzie
+$0\in\R^m$ jest wektorem zerowym, i niech
+$Q=(-1,1)^n\subseteq\R^n$.
+Dla $x\in\R^n$ odległość euklidesową od $S$ określamy
+wzorem $\operatorname{dist}(x,S)=\inf_{y\in S}\|x-y\|_2$.
+Ponieważ $S$ jest niepusty i domknięty, odległość
+jest skończona i dodatnia poza $S$.
+Dla każdego $p\in\R$ funkcja $f:Q\setminus S\to(0,\infty)$
+określona wzorem
+\[
+ f(x)=\operatorname{dist}(x,S)^{-p}
+ \qquad (x\in Q\setminus S)
+\]
+jest całkowalna względem $\lambda_n$ na $Q\setminus S$
+wtedy i tylko wtedy, gdy $p<m$.
+\end{twierdzenie}
+\begin{proof}
+Dla każdego $x=(u,v)\in\R^k\times\R^m$
+i dowolnego $w\in\R^k$ mamy
+$\|(u,v)-(w,0)\|_2^2=\|u-w\|_2^2+\|v\|_2^2$.
+Minimum osiąga się przy $w=u$, zatem
+$\operatorname{dist}(x,S)=\|v\|_2$.
+Zbiór $S$ jest zawarty w hiperpłaszczyźnie
+$\{x\in\R^n:x_n=0\}$, więc $\lambda_n(S)=0$
+(\atlasref{ME-04::lem:hyperplane-null}{lemat o hiperpłaszczyznach}).
+Funkcja $f$ jest ciągła na $Q\setminus S$,
+gdyż tam $\|v\|_2>0$.
+
+Zamiast używać twierdzenia Fubiniego, dla każdej
+liczby całkowitej $j\ge0$ określamy mierzalną warstwę
+$E_j\subseteq\overline Q\setminus S$ w kierunkach
+poprzecznych do $S$:
+\[
+ E_j=[-1,1]^k\times
+ ([-2^{-j},2^{-j}]^m\setminus
+ [-2^{-j-1},2^{-j-1}]^m),\qquad j\ge0.
+\]
+Na potrzeby tego rachunku przedłużamy $f$ na
+$\overline Q\setminus S$ tym samym wzorem, zachowując
+oznaczenie $f$. Warstwy są parami rozłączne, a ich
+suma to $\overline Q\setminus S$. Brzeg $\partial Q$
+w $\R^n$ jest zawarty w skończonej sumie hiperpłaszczyzn
+współrzędnościowych, więc $\lambda_n(\partial Q)=0$.
+Całka funkcji nieujemnej po sumie warstw i po
+$Q\setminus S$ ma zatem tę samą wartość.
+Ich miary liczymy jako różnice objętości
+dwóch prostokątów:
+\[
+ \lambda_n(E_j)=2^n(1-2^{-m})2^{-jm}.
+\]
+Dla $v=(v_1,\ldots,v_m)\in\R^m$ oznaczamy
+$\|v\|_\infty=\max_{1\le i\le m}|v_i|$,
+a $\|v\|_2$ jest normą euklidesową w $\R^m$.
+Dla każdego $(u,v)\in E_j$ zachodzi
+$2^{-j-1}<\|v\|_\infty\le2^{-j}$
+oraz $\|v\|_\infty\le\|v\|_2
+\le\sqrt m\,\|v\|_\infty$.
+Zatem dla każdego $p\in\R$ mamy
+$2^{-|p|}2^{jp}\le\|v\|_\infty^{-p}
+\le2^{|p|}2^{jp}$ oraz
+$m^{-|p|/2}\|v\|_\infty^{-p}\le\|v\|_2^{-p}
+\le m^{|p|/2}\|v\|_\infty^{-p}$.
+Całkując stałe ograniczenia dolne i górne po $E_j$,
+otrzymujemy stałe $c,C\in(0,\infty)$ zależne tylko
+od $n,k,p$, dla których dla każdego $j\ge0$
+\[
+ c2^{j(p-m)}
+ \le\int_{E_j}f(x)\,\mathrm d\lambda_n(x)
+ \le C2^{j(p-m)}.
+\]
+Można przyjąć
+$c=2^n(1-2^{-m})2^{-|p|}m^{-|p|/2}$
+i $C=2^n(1-2^{-m})2^{|p|}m^{|p|/2}$.
+Rozkład całki nieujemnej na rozłączne zbiory
+(\atlasref{ME-08::cor:integral-countable-partition}{rozkład całki})
+i porównanie z szeregiem geometrycznym
+$\sum_{j\ge0}2^{j(p-m)}$ dają zbieżność dokładnie wtedy,
+gdy $p-m<0$. Przy $p=m$ dolne oszacowanie każdej
+całki po warstwie wynosi tę samą dodatnią stałą $c$.
+\end{proof}
+
+\begin{przyklad}
+\label{ma2:ex:improper-transverse}
+W $\R^3$ ustalmy $p\in\R$ i $Q=(-1,1)^3$.
+Dla każdego ze zbiorów
+$S=\{(0,0,z):z\in\R\}$ (oś $z$),
+$S=\{(x,y,0):x,y\in\R\}$ (płaszczyzna $z=0$)
+oraz $S=\{0\}$ (punkt zerowy) rozważmy funkcję
+$f_S:Q\setminus S\to(0,\infty)$ określoną wzorem
+$f_S(x)=\operatorname{dist}(x,S)^{-p}$,
+gdzie odległość od każdego $S$ określamy tak samo jak
+w twierdzeniu \ref{ma2:thm:improper-transverse}.
+Po ewentualnej zamianie kolejności współrzędnych,
+która zachowuje normę euklidesową, kostkę $Q$
+i miarę $\lambda_3$, próg całkowalności z tego
+twierdzenia wynosi $p<2$ dla osi i $p<1$ dla płaszczyzny.
+Dla punktu zerowego próg wynosi $p<3$ na mocy
+twierdzenia \ref{ma2:thm:improper-power-test}:
+$Q$ zawiera kulę jednostkową, a jego część poza
+tą kulą ma skończoną miarę i funkcja jest tam ograniczona.
+Wszystkie trzy kryteria dotyczą całkowania
+na $Q\setminus S$, nie na całym $\R^3\setminus S$.
+W przypadku ogólnego zbioru osobliwości
+nie wolno wnioskować jedynie z jego
+miary zero; potrzebne są oszacowania miar
+otoczeń lub odpowiednie parametryzacje.
+\end{przyklad}
+
+\paragraph{Intuicja kowymiaru.}
+Dla podprzestrzeni wymiaru $k$ w $\R^n$ liczbę
+$m=n-k$ nazywamy jej kowymiarem.
+W sytuacji twierdzenia \ref{ma2:thm:improper-transverse}
+zmniejszamy jedynie $m$ wymiarów poprzecznych,
+pozostawiając ustaloną rozciągłość w $k$ kierunkach
+wzdłuż podprzestrzeni.
+Dla $r>0$ warstwa
+$[-1,1]^k\times([-r,r]^m\setminus[-r/2,r/2]^m)$
+ma miarę $\lambda_n$ równą $2^n(1-2^{-m})r^m$.
+Jest więc rzędu $r^m$, a nie $r^n$ przy $r\downarrow0$.
+Zgodnie z twierdzeniem
+\ref{ma2:thm:improper-transverse}
+próg całkowalności to $p<m$.
+Rysunek \ref{ma2:fig:improper-codimension}
+porównuje trzy przypadki w $\R^3$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x={(1.2cm,-.3cm)},y={(-.8cm,-.45cm)},z={(0cm,1.35cm)},>=stealth]
+ \begin{scope}
+  \filldraw[fill=blue!25,draw=blue!70!black] (-.45,.45,-.45)--(.45,.45,-.45)--(.45,.45,.45)--(-.45,.45,.45)--cycle;
+  \filldraw[fill=blue!40,draw=blue!70!black] (.45,-.45,-.45)--(.45,.45,-.45)--(.45,.45,.45)--(.45,-.45,.45)--cycle;
+  \filldraw[fill=blue!15,draw=blue!70!black] (-.45,-.45,.45)--(.45,-.45,.45)--(.45,.45,.45)--(-.45,.45,.45)--cycle;
+  \fill[orange!90!black] (0,0,0) circle (2pt);
+  \node at (0,0,-1.0) {$m=3$};
+  \node at (0,0,-1.3) {$p<3$};
+ \end{scope}
+ \begin{scope}[xshift=4cm]
+  \filldraw[fill=blue!25,draw=blue!70!black] (-.35,.35,-.8)--(.35,.35,-.8)--(.35,.35,.8)--(-.35,.35,.8)--cycle;
+  \filldraw[fill=blue!40,draw=blue!70!black] (.35,-.35,-.8)--(.35,.35,-.8)--(.35,.35,.8)--(.35,-.35,.8)--cycle;
+  \filldraw[fill=blue!15,draw=blue!70!black] (-.35,-.35,.8)--(.35,-.35,.8)--(.35,.35,.8)--(-.35,.35,.8)--cycle;
+  \draw[orange!90!black,very thick,densely dashed] (0,0,-.8)--(0,0,.8);
+  \draw[orange!90!black,very thick] (0,0,.8)--(0,0,1.12);
+  \node at (0,0,-1.0) {$m=2$};
+  \node at (0,0,-1.3) {$p<2$};
+ \end{scope}
+ \begin{scope}[xshift=8cm]
+  \filldraw[fill=blue!25,draw=blue!70!black] (-.8,.8,-.18)--(.8,.8,-.18)--(.8,.8,.18)--(-.8,.8,.18)--cycle;
+  \filldraw[fill=blue!40,draw=blue!70!black] (.8,-.8,-.18)--(.8,.8,-.18)--(.8,.8,.18)--(.8,-.8,.18)--cycle;
+  \filldraw[fill=blue!15,draw=blue!70!black,fill opacity=.75] (-.8,-.8,.18)--(.8,-.8,.18)--(.8,.8,.18)--(-.8,.8,.18)--cycle;
+  \draw[orange!90!black,thick,densely dashed] (-.8,-.8,0)--(.8,-.8,0)--(.8,.8,0)--(-.8,.8,0)--cycle;
+  \node at (0,0,-1.0) {$m=1$};
+  \node at (0,0,-1.3) {$p<1$};
+ \end{scope}
+\end{tikzpicture}
+\caption{Kostkowe otoczenia w $\R^3$: punktu, odcinka osi
+i fragmentu płaszczyzny (kowymiar odpowiednio $m=3,2,1$).
+Niebieskie bryły ilustrują odcięcia w kierunkach
+poprzecznych; pomarańczowo oznaczono zbiór osobliwości.
+Gdy $r>0$ jest promieniem odcięcia w normie supremum
+w kierunkach poprzecznych, a rozmiary wzdłuż zbioru
+osobliwości są ustalone, miary $\lambda_3$ brył są
+odpowiednio rzędu $r^3$, $r^2$ i $r$ przy $r\downarrow0$.}
+\label{ma2:fig:improper-codimension}
+\end{figure}
+
+\begin{twierdzenie}[Lokalne kryterium przy gładkiej podrozmaitości]
+\label{ma2:thm:improper-submanifold}
+Niech $n,k$ będą liczbami całkowitymi, $1\le k<n$,
+a $M\subseteq\R^n$ będzie $k$-wymiarową podrozmaitością
+przestrzeni euklidesowej klasy $C^1$ bez brzegu,
+w sensie lokalnego opisu z twierdzenia
+\ref{ma2:thm:submanifold-descriptions}. Niech $a\in M$.
+Dla $x\in\R^n$ określamy
+$\operatorname{dist}(x,M)=\inf_{y\in M}\|x-y\|_2$.
+Istnieje ograniczone otwarte otoczenie $W\subseteq\R^n$
+punktu $a$, w którym $W\cap M$ jest względnie domknięty
+i $\operatorname{dist}(x,M)>0$ dla każdego $x\in W\setminus M$.
+Dla każdego $p\in\R$ funkcja $f_p:W\setminus M\to(0,\infty)$,
+\[
+ f_p(x)=\operatorname{dist}(x,M)^{-p},
+ \qquad x\in W\setminus M,
+\]
+jest całkowalna względem $\lambda_n$ na $W\setminus M$
+wtedy i tylko wtedy, gdy $p<n-k$.
+Otoczenie $W$ można wybrać dowolnie małe, niezależnie od $p$.
+W szczególności dla $p\ge n-k$ w każdym otwartym
+otoczeniu punktu $a$ istnieje takie $W$, na którego
+części $W\setminus M$ całka z $f_p$ wynosi $+\infty$.
+\end{twierdzenie}
+\begin{proof}
+Przenosimy $a$ do zera w $\R^n$ za pomocą translacji
+i w razie potrzeby permutujemy współrzędne.
+Zmiany te są izometriami i zachowują miarę Lebesgue'a:
+translacje na mocy
+\atlasref{ME-04::thm:invariance-lebesgue}{niezmienniczości miary},
+a permutacje na mocy zachowania miary Hausdorffa przez
+izometrie i jej kalibracji
+(\atlasref{GMT-03::thm:hausdorff-lipschitz-26}{nierówność Lipschitzowska},
+\atlasref{GMT-03::thm:hausdorff-calibration-26}{kalibracja}).
+Z lokalnego opisu podrozmaitości jako wykresu
+(\ref{ma2:thm:submanifold-descriptions}) wynika, że
+istnieją otwarte otoczenia zera $U_0\subseteq\R^k$
+i $V_0\subseteq\R^{n-k}$ oraz funkcja
+$g:U_0\to V_0$ klasy $C^1$ z $g(0)=0$ takie, że
+\[
+ M\cap(U_0\times V_0)=\{(w,g(w)):w\in U_0\}.
+\]
+Wybieramy domkniętą kostkę $C\subseteq U_0$,
+której wnętrze zawiera $0\in\R^k$.
+Na $C$ funkcja $g$ jest Lipschitzowska
+ze stałą $L\ge0$, ponieważ jej ciągła różniczka
+jest ograniczona na zwartym $C$, a $C$ jest wypukły.
+
+Istnieje $r>0$ takie, że $B(0,2r)$, otwarta kula
+euklidesowa w $\R^n$, zawiera się w
+$(\operatorname{int}C)\times V_0$.
+Każdy punkt $M\cap B(0,2r)$ ma zatem postać
+$(w,g(w))$ z $w\in C$.
+Wybieramy $b>0$ tak małe, by $(-b,b)^k\subseteq C$
+i dla zbioru oraz odwzorowania
+\[
+ D=(-b,b)^k\times(-b,b)^{n-k}\subseteq\R^n,\qquad
+ T:D\to\R^n,\quad T(u,v)=(u,g(u)+v)
+\]
+zachodziło $T(D)\subset B(0,r)$ i $\|v\|_2<r$
+dla wszystkich $(u,v)\in D$.
+Jest to możliwe dzięki ciągłości wzoru na $T$
+w $(0,0)$ oraz oszacowaniu $\|v\|_2\le\sqrt{n-k}\,b$.
+Dla każdego $u\in(-b,b)^k$ punkt $(u,g(u))$
+należy do $M$ na mocy opisu wykresu.
+
+Zbiór $W=T(D)$ jest otwarty, gdyż
+\[
+ W=\{(u,z)\in\R^k\times\R^{n-k}:
+ u\in(-b,b)^k,\ z-g(u)\in(-b,b)^{n-k}\}.
+\]
+Zawiera zero i jest ograniczony, bo $W\subset B(0,r)$.
+Odwzorowanie $T:D\to W$ jest homeomorfizmem
+z odwrotnością $T^{-1}:W\to D$,
+$T^{-1}(u,z)=(u,z-g(u))$.
+Oba odwzorowania są Lipschitzowskie w normach
+euklidesowych ze stałą $1+L$. Dla punktów
+$(u,v),(w,v')\in D$ mamy bowiem
+\[
+ \|T(u,v)-T(w,v')\|_2
+ \le\|(u-w,v-v')\|_2+L\|u-w\|_2
+ \le(1+L)\|(u-w,v-v')\|_2.
+\]
+Dla punktów $(u,z),(w,z')\in W$ analogiczna nierówność
+z $-g$ zamiast $g$ daje
+$\|T^{-1}(u,z)-T^{-1}(w,z')\|_2
+\le(1+L)\|(u-w,z-z')\|_2$.
+
+Dla każdego $(u,v)\in D$ i $x=T(u,v)\in W$ mamy
+$\operatorname{dist}(x,M)\le\|v\|_2$,
+bo $(u,g(u))\in M$.
+Jeżeli $y=(w,g(w))\in M\cap B(0,2r)$,
+to $u,w\in C$ i na mocy nierówności trójkąta
+oraz nierówności Cauchy'ego--Schwarza
+\[
+ \|v\|_2
+ \le \|g(u)+v-g(w)\|_2+L\|u-w\|_2
+ \le\sqrt{1+L^2}\|x-y\|_2.
+\]
+Dla $y\in M\setminus B(0,2r)$
+zachodzi $\|x-y\|_2\ge\|y\|_2-\|x\|_2
+\ge r>\|v\|_2$.
+Biorąc infimum po wszystkich $y\in M$,
+dostajemy
+\[
+ (1+L^2)^{-1/2}\|v\|_2
+ \le\operatorname{dist}(T(u,v),M)
+ \le\|v\|_2.
+\]
+Niech $D_0=D\cap(\R^k\times\{0\})$, gdzie
+$0\in\R^{n-k}$. Dla $(u,0)\in D_0$ mamy
+$T(u,0)\in M$, zaś dla $(u,v)\in D\setminus D_0$
+dolne oszacowanie jest dodatnie.
+Zatem $W\cap M=T(D_0)$ i poza tym zbiorem
+odległość jest dodatnia, nawet jeśli $M$ nie jest
+globalnie domknięta.
+Zbiór $W\cap M$ jest względnie domknięty w $W$,
+ponieważ jest przeciwobrazem $\{0\}\subseteq\R^{n-k}$
+przez ciągłe odwzorowanie $W\to\R^{n-k}$,
+$(u,z)\mapsto z-g(u)$.
+Funkcja $\operatorname{dist}(\,\cdot\,,M):\R^n\to[0,\infty)$
+jest $1$-Lipschitzowska: ponieważ $M$ jest niepusta,
+dla dowolnych $x,y\in\R^n$ z nierówności trójkąta
+i przejścia do infimum wynika
+$\operatorname{dist}(x,M)\le\|x-y\|_2+
+\operatorname{dist}(y,M)$, a zamiana $x,y$
+daje oszacowanie modułu różnicy.
+
+Pozostaje przenieść kryterium całkowalności
+z $D$ na $W$ bez korzystania z ogólnego
+wzoru zamiany zmiennych.
+Ponieważ $T$ i $T^{-1}$ są Lipschitzowskie,
+istnieją $c,C'>0$ takie, że dla każdego
+borelowskiego $B\subseteq D$ mamy
+\[
+ c\lambda_n(B)\le\lambda_n(T(B))
+ \le C'\lambda_n(B).
+\]
+Obrazy zbiorów borelowskich są borelowskie,
+bo $T$ jest homeomorfizmem między zbiorami otwartymi.
+Stosujemy oszacowanie miary Hausdorffa przez
+stałą Lipschitza
+(\atlasref{GMT-03::thm:hausdorff-lipschitz-26}{nierówność Lipschitzowska})
+w obu kierunkach, korzystając z równości
+$\mathcal H^n(E)=\lambda_n(E)$ dla borelowskich
+$E\subseteq\R^n$, gdzie $\mathcal H^n$ jest
+znormalizowaną $n$-wymiarową miarą Hausdorffa
+(\atlasref{GMT-03::thm:hausdorff-calibration-26}{normalizacja miary Hausdorffa}).
+Dla podzbiorów $D$ i $W$ miara Hausdorffa z metryki
+podprzestrzeni jest równa mierze z metryki otoczenia:
+pokrycia w przestrzeni otaczającej można przeciąć
+z podprzestrzenią bez zwiększania średnic, a pokrycia
+w podprzestrzeni są także pokryciami w otoczeniu.
+Własności te zostaną wykorzystane także w rozdziale
+\ref{ma2:ch:hausdorff-integration}.
+Możemy przyjąć $c=(1+L)^{-n}$ i $C'=(1+L)^n$.
+
+Dla dowolnej borelowskiej funkcji $h:W\to[0,\infty]$
+złożenie $h\circ T:D\to[0,\infty]$ jest borelowskie.
+Nierówności miar przenoszą się na całki:
+\[
+ c\int_D h(T(u,v))\,\mathrm d\lambda_n(u,v)
+ \le\int_W h(x)\,\mathrm d\lambda_n(x)
+ \le C'\int_D h(T(u,v))\,\mathrm d\lambda_n(u,v).
+\]
+Dla $h=\chi_E$, gdzie $E\subseteq W$ jest borelowski,
+jest to nierówność miar dla $B=T^{-1}(E)$.
+Dla nieujemnych funkcji prostych wynika z addytywności
+i jednorodności, a dla dowolnej nieujemnej borelowskiej
+$h$ z rosnącej aproksymacji funkcjami prostymi
+i zbieżności monotonicznej
+(\ref{ma2:thm:lebesgue-monotone}) na $W$ i na $D$.
+
+Ustalmy $p\in\R$ i przyjmijmy $h=0$ na $W\cap M$,
+a $h=f_p$ na $W\setminus M$.
+Funkcja $h$ jest borelowska dzięki ciągłości odległości,
+jej dodatniości na $W\setminus M$ i względnej
+domkniętości $W\cap M$. Całka $h$ na $W$
+jest równa całce $f_p$ na $W\setminus M$.
+Na $D_0$ mamy $h\circ T=0$, a na $D\setminus D_0$
+z oszacowania odległości wynika dla każdego $p\in\R$
+\[
+ (1+L^2)^{-|p|/2}\|v\|_2^{-p}
+ \le h(T(u,v))
+ \le (1+L^2)^{|p|/2}\|v\|_2^{-p}.
+\]
+Zatem całkowalność $h$ na $W$ jest równoważna
+całkowalności $(u,v)\mapsto\|v\|_2^{-p}$ na $D\setminus D_0$.
+Niech $Q=(-1,1)^n$ i $S=\R^k\times\{0\}$.
+Podobieństwo $(u',v')\mapsto b(u',v')$ odwzorowuje
+$Q\setminus S$ na $D\setminus D_0$.
+Ze skalowania miary Lebesgue'a (najpierw dla
+wskaźników zbiorów mierzalnych, potem dla prostych
+i przez zbieżność monotoniczną) wynika
+\[
+ \int_{D\setminus D_0}\|v\|_2^{-p}\,\mathrm d\lambda_n(u,v)
+ =b^{n-p}\int_{Q\setminus S}\|v'\|_2^{-p}
+                 \,\mathrm d\lambda_n(u',v').
+\]
+Ponieważ $b^{n-p}>0$ jest skończone, kryterium
+\ref{ma2:thm:improper-transverse} daje warunek $p<n-k$.
+Konstrukcję można przeprowadzić z $r>0$ dowolnie małym,
+niezależnie od $p$. W każdym otwartym otoczeniu $a$
+można więc wybrać takie $W$, a gdy $p\ge n-k$,
+całka na $W\setminus M$ wynosi $+\infty$.
+\end{proof}
+
+Warto porównać powyższy dowód z twierdzeniem
+\ref{ma2:thm:multiple-change} o zamianie zmiennych.
+Zachowujemy oznaczenia $D,W,T,g,b,L,n,k$ z dowodu
+w wybranych tam współrzędnych.
+Odwzorowanie prostujące $T:D\to W$ jest w istocie
+dyfeomorfizmem klasy $C^1$, ponieważ $g$ i jawna
+odwrotność są tej klasy. Dla $(u,v)\in D$ macierz
+pochodnej $DT(u,v)\in\mathbb R^{n\times n}$
+w rozkładzie $\R^k\times\R^{n-k}$ ma postać
+\[
+ DT(u,v)=
+ \begin{pmatrix}
+ I_k&0\\
+ Dg(u)&I_{n-k}
+ \end{pmatrix},
+ \qquad \det DT(u,v)=1,
+\]
+gdzie $I_k,I_{n-k}$ są macierzami jednostkowymi
+w odpowiednich wymiarach, $0$ jest blokiem zerowym
+o rozmiarze $k\times(n-k)$, a $Dg(u)$ w macierzy
+oznacza macierz różniczki $\R^k\to\R^{n-k}$.
+Wyznacznik wynosi $1$, gdyż macierz jest blokowo trójkątna.
+Zatem dla każdej nieujemnej borelowskiej funkcji
+$h:W\to[0,\infty]$ zachodzi dokładna równość
+\[
+ \int_W h(x)\,\mathrm d\lambda_n(x)
+ =\int_D h(u,g(u)+v)\,\mathrm d\lambda_n(u,v).
+\]
+Ten sam wzór można otrzymać z twierdzenia Tonellego
+\ref{ma2:thm:multiple-tonelli}, przedłużając $h$
+zerem na $\R^n\setminus W$ i korzystając w przekrojach
+przy ustalonym $u\in(-b,b)^k$ z niezmienniczości
+miary $\lambda_{n-k}$ względem translacji o $g(u)$.
+Przekrój $W$ nad takim $u$ jest dokładnie
+$g(u)+(-b,b)^{n-k}$, a poza $(-b,b)^k$ przekroje są puste.
+Współrzędne prostujące nie zmieniają więc objętości,
+ale odległość od $M$ jest tylko porównywalna
+z $\|v\|_2$, a nie na ogół jej równa.
+Dla $p>0$, pisząc $m=n-k$, z nierówności
+udowodnionych wyżej otrzymujemy
+\[
+ \begin{aligned}
+ (2b)^k\int_{(-b,b)^m\setminus\{0\}}
+       \|v\|_2^{-p}\,\mathrm d\lambda_m(v)
+ &\le \int_{W\setminus M}
+       \operatorname{dist}(x,M)^{-p}\,
+       \mathrm d\lambda_n(x)\\
+ &\le (1+L^2)^{p/2}(2b)^k
+       \int_{(-b,b)^m\setminus\{0\}}
+       \|v\|_2^{-p}\,\mathrm d\lambda_m(v).
+ \end{aligned}
+\]
+Tutaj $0\in\R^m$, $b>0$, $L\ge0$ oraz
+$\lambda_m$ jest miarą Lebesgue'a w $\R^m$.
+Czynnik $(2b)^k$ jest miarą $\lambda_k((-b,b)^k)$
+i pochodzi z twierdzenia Tonellego zastosowanego
+do funkcji zależnej wyłącznie od $v$.
+Jedyne ograniczenie na wykładnik $p$ pochodzi
+z $m$ wymiarów poprzecznych.
+Dla $p=0$ całka jest objętością
+$W\setminus M$, a dla $p<0$ funkcja jest
+ograniczona, ponieważ $a\in M$ i $W$ jest
+ograniczony: $\operatorname{dist}(x,M)\le\|x-a\|_2$
+dla każdego $x\in W$. W obu przypadkach całka jest
+skończona, gdyż $W\setminus M$ jest mierzalny
+i ma skończoną miarę $\lambda_n$.
+W ten sposób interpretujemy próg $p<n-k$
+jako kryterium zależne od kowymiaru.
+
+Jeśli $M$ jest niepustą zwartą podrozmaitością jak
+w twierdzeniu \ref{ma2:thm:improper-submanifold}, to dla
+$p\in\R$ z $p<n-k$ możemy pokryć ją skończenie wieloma
+ograniczonymi otwartymi otoczeniami $W_1,\ldots,W_N$,
+gdzie $N\ge1$ jest liczbą całkowitą, z powyższego twierdzenia.
+Na $V\setminus M$, gdzie $V=\bigcup_{i=1}^N W_i$,
+odległość od $M$ jest dodatnia. Całka z nieujemnej
+funkcji $x\mapsto\operatorname{dist}(x,M)^{-p}$ na
+$V\setminus M$ jest nie większa od sumy skończenie wielu
+skończonych całek na $W_i\setminus M$.
+Jeżeli $p\ge n-k$, całka jest nieskończona w każdym
+otwartym otoczeniu $M$, z którego usunięto $M$,
+bo takie otoczenie zawiera odpowiednie $W_i$
+lub dowolnie małe otoczenie jednego punktu $M$
+z twierdzenia. Zwartość zapewnia globalną domkniętość
+$M$ i dodatniość odległości poza $M$.
+Nie wynika stąd całkowalność na całej
+$\R^n\setminus M$: zachowanie w nieskończoności
+wymaga odrębnego sprawdzenia.
+
+
+\paragraph{Wizualizacja interaktywna.}
+W kostce $Q_0=[-1,1]^3\subseteq\R^3$
+rozpatrujemy domknięte otoczenia promienia $r\in(0,1]$
+w normie supremum punktu $0\in\R^3$, osi $z$
+oraz płaszczyzny $z=0$, przecięte z $Q_0$.
+Są to odpowiednio prostokąty $[-r,r]^3$,
+$[-r,r]^2\times[-1,1]$ i $[-1,1]^2\times[-r,r]$.
+Ich miary $\lambda_3$ wynoszą $8r^3$, $8r^2$ i $8r$.
+Suwak wybiera wartości $r$ z dyskretnej listy
+w kodzie (od $0{,}025$ do $0{,}8$).
+Są to otoczenia w normie supremum, nie
+otoczenia euklidesowe. Wykładnik potęgi $r$
+jest równy kowymiarowi odpowiedniego zbioru osobliwości.
+\begin{lstlisting}[language=Python]
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+
+fig=make_subplots(rows=1,cols=3,
+    specs=[[{"type":"scene"}]*3],
+    subplot_titles=["Punkt","Os","Plaszczyzna"])
+faces=[(0,2,1),(0,3,2),(4,5,6),(4,6,7),
+       (0,1,5),(0,5,4),(1,2,6),(1,6,5),
+       (2,3,7),(2,7,6),(3,0,4),(3,4,7)]
+i,j,k=zip(*faces)
+fig.add_trace(go.Scatter3d(x=[0],y=[0],z=[0],
+    mode="markers",marker=dict(color="#d97706",size=6)),1,1)
+fig.add_trace(go.Scatter3d(x=[0,0],y=[0,0],
+    z=[-1,1],mode="lines",
+    line=dict(color="#d97706")),1,2)
+fig.add_trace(go.Mesh3d(x=[-1,1,1,-1],
+    y=[-1,-1,1,1],z=[0]*4,i=[0,0],
+    j=[1,2],k=[2,3],color="#d97706",opacity=.8),1,3)
+edges=[(0,1),(1,2),(2,3),(3,0),(4,5),(5,6),
+       (6,7),(7,4),(0,4),(1,5),(2,6),(3,7)]
+rs=[.025,.05,.1,.2,.3,.4,.5,.6,.7,.8]
+for h,r in enumerate(rs):
+    for col,(a,b,d) in enumerate(
+            [(r,r,r),(r,r,1),(1,1,r)],1):
+        v=[(-a,-b,-d),(a,-b,-d),(a,b,-d),
+           (-a,b,-d),(-a,-b,d),(a,-b,d),
+           (a,b,d),(-a,b,d)]
+        x,y,z=zip(*v)
+        fig.add_trace(go.Mesh3d(x=x,y=y,z=z,
+            i=i,j=j,k=k,opacity=.26,
+            color="#397db5",flatshading=True,visible=h==5),1,col)
+        pts=[p for a,b in edges for p in
+             (v[a],v[b],(None,None,None))]
+        x,y,z=zip(*pts)
+        fig.add_trace(go.Scatter3d(x=x,y=y,z=z,mode="lines",
+            line=dict(color="#24517d"),visible=h==5),1,col)
+def heading(r):
+    values=" / ".join(f"{v:.6f}" for v in
+                      (8*r**3,8*r**2,8*r))
+    return f"r = {r:.3f} | V: {values} | V/r^m = 8"
+steps=[dict(label=f"{r:.3f}",method="update",
+    args=[dict(visible=[True]*3+
+         [j==h for j in range(len(rs)) for _ in range(6)]),
+         {"title.text":heading(r)}])
+    for h,r in enumerate(rs)]
+fig.update_scenes(aspectmode="cube",
+    xaxis_range=[-1.1,1.1],yaxis_range=[-1.1,1.1],
+    zaxis_range=[-1.1,1.1])
+fig.update_layout(showlegend=False,
+    sliders=[dict(active=5,steps=steps)],
+    title=heading(.4),uirevision="tubes")
+for annotation,m in zip(fig.layout.annotations,[3,2,1]):
+    annotation.text += f": m={m}"
+fig.write_html("am2_27_tubes.html", include_plotlyjs=True)
+\end{lstlisting}
+
+\section{Zależność granicy od wyczerpania}
+
+Niech $A\in\mathcal L_n$, a $f:A\to\R$ będzie
+mierzalna i niecałkowalna w sensie Lebesgue'a,
+czyli $\int_A |f|\,\mathrm d\lambda_n=+\infty$.
+Dla wyczerpania mierzalnego $(A_j)_{j\ge1}$ zbioru $A$,
+na którym wszystkie ograniczenia $f|_{A_j}$ są
+całkowalne, granica całek po $A_j$ może istnieć,
+lecz nie musi być niezależna od wyczerpania.
+W szczególności skończona granica tych całek
+nie jest całką Lebesgue'a z $f$ na $A$.
+Jeżeli obie części nieujemne $f^+$ i $f^-$ mają
+nieskończone całki, całka z $f$ jest nieokreślona
+także w sensie rozszerzonym.
+
+\begin{przyklad}[Dowolna wartość granicy przy tej samej osobliwości]
+\label{ma2:ex:improper-asymmetric-cut}
+Niech $n\ge1$ będzie liczbą całkowitą,
+$A=B(0,1)\setminus\{0\}\subseteq\R^n$,
+a $\operatorname{sgn}:\R\to\{-1,0,1\}$ będzie funkcją
+równą $-1$ dla argumentów ujemnych, $0$ w zerze
+i $1$ dla argumentów dodatnich.
+Dla $x=(x_1,\ldots,x_n)\in A$ określamy
+mierzalną funkcję $f:A\to\R$ wzorem
+\[
+ f(x)=\frac{\operatorname{sgn}(x_1)}{\|x\|_2^n}.
+\]
+Oznaczmy $c=nv_n/2>0$, gdzie $v_n=\lambda_n(B(0,1))$.
+Dla $0<r<1$ całka z $\|x\|_2^{-n}$
+na każdym z dwóch półpierścieni
+$\{x\in\R^n:r<\|x\|_2<1,\ \pm x_1>0\}$
+wynosi $c\log(1/r)$.
+Istotnie, odwzorowanie $x\mapsto-x$
+zachowuje miarę Lebesgue'a
+(\atlasref{ME-04::thm:invariance-lebesgue}{skalowanie dla $t=-1$})
+i zamienia półpierścienie. Ich całki
+z funkcji radialnej są równe, co wynika
+najpierw dla funkcji prostych, a następnie
+przez zbieżność monotoniczną.
+Hiperpłaszczyzna $\{x\in\R^n:x_1=0\}$ ma miarę
+$\lambda_n$ zero
+(\atlasref{ME-04::lem:hyperplane-null}{lemat o hiperpłaszczyznach}),
+więc każda całka stanowi połowę całki
+z przykładu \ref{ma2:ex:improper-radial-power}.
+
+Dla $f^+=\max(f,0)$ i $f^-=\max(-f,0)$ na $A$
+przejście z $r\downarrow0$ przez zbieżność monotoniczną
+pokazuje, że obie całki na $A$ są nieskończone. Całka Lebesgue'a
+z $f$ nie istnieje, nawet jako całka
+o wartości rozszerzonej.
+Dla każdego $\varepsilon\in(0,1)$ przy symetrycznym
+odcięciu, tj. na $\{x\in A:\|x\|_2\ge\varepsilon\}$,
+obie części są całkowalne i dokładnie się znoszą.
+Zatem granica całek przy $\varepsilon\downarrow0$
+wynosi zero.
+
+Niech jednak $\alpha,\beta\in(0,\infty)$ i
+$\varepsilon\in(0,\min(1/\alpha,1/\beta))$.
+Rozpatrzmy borelowski zbiór $A_\varepsilon\subseteq A$
+\[
+ A_\varepsilon=
+ \{x\in A:x_1\ge0,\ \|x\|_2\ge\alpha\varepsilon\}
+ \cup
+ \{x\in A:x_1\le0,\ \|x\|_2\ge\beta\varepsilon\}.
+\]
+Jeżeli $0<\varepsilon'<\varepsilon$,
+to $A_\varepsilon\subseteq A_{\varepsilon'}$.
+Każdy $A_\varepsilon$ ma skończoną miarę $\lambda_n$,
+a $f$ jest na nim ograniczona, ponieważ
+$\|x\|_2\ge\min(\alpha,\beta)\varepsilon>0$.
+Dla każdego ciągu $(\varepsilon_j)_{j\ge1}$
+malejącego do zera w podanym zakresie mamy
+$\bigcup_{j\ge1} A_{\varepsilon_j}=A$:
+każdy punkt o dodatnim promieniu zostaje
+włączony, gdy obie granice odcięcia są
+mniejsze od jego promienia. Różnice
+między nierównościami ostrymi i nieostrymi
+dotyczą tylko sfer i hiperpłaszczyzny, które mają
+miarę $\lambda_n$ zero.
+Obliczenie daje
+\[
+ \int_{A_\varepsilon} f(x)\,\mathrm d\lambda_n(x)
+ =c\log\frac1{\alpha\varepsilon}
+  -c\log\frac1{\beta\varepsilon}
+ =c\log\frac{\beta}{\alpha}.
+\]
+Dla dowolnej zadanej liczby $L\in\R$ wybieramy
+$\alpha=1$ oraz $\beta=\exp(L/c)>0$; otrzymujemy
+granicę równą $L$.
+Nawet monotoniczne wyczerpanie dziedziny
+nie zapewnia więc niezależności wyniku.
+
+Jeżeli wymagamy zwartych zbiorów Jordana
+zawartych w $A$, ograniczamy
+$\varepsilon$ do przedziału
+$(0,\min(1/(1+\alpha),1/(1+\beta)))$
+i bierzemy $K_\varepsilon\subseteq A$ dane wzorem
+$K_\varepsilon=A_\varepsilon\cap
+\{x\in\R^n:\|x\|_2\le1-\varepsilon\}$.
+Są to zbiory domknięte w $\R^n$ (dolne
+ograniczenie promienia jest dodatnie,
+górne mniejsze od $1$), ograniczone i
+rosnące przy $\varepsilon\downarrow0$.
+Dla każdego ciągu $(\varepsilon_j)_{j\ge1}$
+malejącego do zera w tym zakresie ich suma
+jest równa $A$, ponieważ dolne ograniczenia
+promienia maleją do zera, a górne rośnie do $1$.
+W wybranym zakresie zachodzi zarówno
+$\alpha\varepsilon<1-\varepsilon$,
+jak i $\beta\varepsilon<1-\varepsilon$.
+Oba półpierścienie są więc niepuste,
+a wspólny składnik $c\log(1-\varepsilon)$
+znosi się w różnicy. Zbiory są zwarte,
+ich brzegi zawierają się w skończonej
+sumie sfer i hiperpłaszczyźnie, więc są
+mierzalne w sensie Jordana na mocy
+twierdzenia \ref{ma2:thm:jordan-criterion}.
+Ograniczenie $f|_{K_\varepsilon}:K_\varepsilon\to\R$
+jest ograniczone i ciągłe w topologii podprzestrzeni
+poza hiperpłaszczyzną miary $\lambda_n$ zero.
+Przedłużenie przez zero na domknięty prostokąt
+$[-2,2]^n$ ma zbiór nieciągłości (względem tego
+prostokąta) zawarty w sumie tej hiperpłaszczyzny
+i brzegu $K_\varepsilon$ w $\R^n$.
+Kryterium Lebesgue'a
+(\ref{ma2:thm:riemann-box-lebesgue-criterion})
+i zgodność całek
+(\ref{ma2:thm:riemann-box-lebesgue})
+dają ten sam wynik dla całek Riemanna.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.15]
+\fill[blue!22] (90:1) arc[start angle=90,end angle=-90,radius=1]
+ -- (-90:.25) arc[start angle=-90,end angle=90,radius=.25] -- cycle;
+\fill[orange!28] (90:1) arc[start angle=90,end angle=270,radius=1]
+ -- (270:.52) arc[start angle=270,end angle=90,radius=.52] -- cycle;
+\draw[thick] (0,0) circle (1);
+\draw[blue!65!black,thick] (90:.25) arc[start angle=90,end angle=-90,radius=.25];
+\draw[orange!80!black,thick] (90:.52) arc[start angle=90,end angle=270,radius=.52];
+\draw[->] (-1.20,0)--(1.25,0) node[right] {$x_1$};
+\draw[->] (0,-1.15)--(0,1.22) node[above] {$x_2$};
+\node[blue!65!black] at (.67,.48) {$f>0$};
+\node[orange!80!black] at (-.73,.46) {$f<0$};
+\draw[blue!65!black,<-] (30:.25)--(.39,.92)
+ node[above right,inner sep=1pt] {$\alpha\varepsilon$};
+\draw[orange!80!black,<-] (155:.52)--(-.68,.92)
+ node[above left,inner sep=1pt] {$\beta\varepsilon$};
+\node at (0,-1.38) {$\alpha\varepsilon<\beta\varepsilon$};
+\end{tikzpicture}
+\caption{Asymetryczne odcięcie osobliwości w $\R^2$:
+promienie $\alpha\varepsilon$ i $\beta\varepsilon$
+w półpłaszczyznach $x_1>0$ i $x_1<0$, gdzie
+$\alpha,\beta>0$ oraz $0<\alpha\varepsilon<\beta\varepsilon<1$.
+Zacieniowane półpierścienie przedstawiają
+$A_\varepsilon\subseteq B(0,1)\setminus\{0\}$
+z dokładnością do zbiorów miary $\lambda_2$ zero.}
+\label{ma2:fig:improper-asymmetric-cut}
+\end{figure}
+
+\begin{przyklad}[Zależność granicy od wyczerpania w nieskończoności]
+\label{ma2:ex:improper-asymmetric-infinity}
+Niech $n\ge1$ będzie liczbą całkowitą,
+$A=\{x\in\R^n:\|x\|_2\ge1\}$, a $f:A\to\R$
+funkcją mierzalną daną wzorem
+$f(x)=\operatorname{sgn}(x_1)\|x\|_2^{-n}$
+dla $x=(x_1,\ldots,x_n)\in A$,
+z funkcją znaku jak w poprzednim przykładzie.
+Z rachunku półpierścieni w przykładzie
+\ref{ma2:ex:improper-asymmetric-cut} (teraz
+dla promieni od $1$ do $R$) wynika, że
+obie całki z $f^+$ i $f^-$ na $A$ są nieskończone
+(przez przejście z $R\uparrow\infty$), a dla
+$R\in(1,\infty)$ całka na $A\cap B(0,R)$
+wynosi zero. Każde ograniczenie jest całkowalne,
+bo $|f|\le1$ i obszar ma skończoną miarę.
+Zatem granica całek po tych odcięciach jest równa zero.
+
+Dla $\alpha,\beta\in(0,\infty)$ i
+$R\in(\max(1/\alpha,1/\beta),\infty)$ ograniczmy
+dodatni półpierścień przez $\alpha R$,
+a ujemny przez $\beta R$. Dokładniej
+\[
+ K_R=
+ \{x\in A:x_1\ge0,\ \|x\|_2\le\alpha R\}
+ \cup
+ \{x\in A:x_1\le0,\ \|x\|_2\le\beta R\}.
+\]
+Zbiory $K_R\subseteq A$ są domknięte i ograniczone,
+a więc zwarte. Są mierzalne w sensie Jordana,
+gdyż ich brzegi są zawarte w skończonej sumie sfer
+i hiperpłaszczyźnie miary $\lambda_n$ zero.
+Dla każdego niemalejącego ciągu $(R_j)_{j\ge1}$
+z podanego zakresu, dążącego do $+\infty$,
+tworzą wyczerpanie mierzalne $A$: rosną wraz z $R$
+i każdy punkt $A$ należy do któregoś $K_{R_j}$.
+Pisząc $c=nv_n/2>0$ i pomijając zerowe brzegi,
+otrzymujemy
+\[
+ \int_{K_R}f(x)\,\mathrm d\lambda_n(x)
+ =c\log(\alpha R)-c\log(\beta R)
+ =c\log(\alpha/\beta).
+\]
+Przy dowolnym $L\in\R$ wybór
+$\alpha=\exp(L/c)$ oraz $\beta=1$ daje
+granicę $L$. Zależność od sposobu
+wyczerpania występuje więc także dla
+funkcji ograniczonej, bez osobliwości
+w skończonej części dziedziny.
+\end{przyklad}
+
+\section{Podsumowanie rachunkowe}
+
+Przy całkowaniu na zbiorze nieograniczonym
+lub z osobliwością najpierw ustalamy,
+czy funkcja jest nieujemna, lub badamy
+całkowalność modułu. Dla funkcji nieujemnej
+można stosować rosnące wyczerpania nawet
+przy nieskończonej wartości całki.
+Dla funkcji całkowalnej dowolne wyczerpanie
+z dokładnością do zbioru zerowego daje
+tę samą wartość. Jeżeli obie części
+funkcji ze znakiem mają nieskończone
+całki, nie wolno interpretować granicy
+symetrycznej jako całki Lebesgue'a.
+
+Metody całkowania iterowanego i zamiany zmiennych
+w przestrzeni euklidesowej omówiliśmy w poprzednim rozdziale.
+W kolejnym rozdziale rozważymy zależność całki
+od parametrów rzeczywistych. Kontrola całkowalności
+w pobliżu osobliwości i w nieskończoności stanie się
+wówczas kontrolą lokalnych majorant lub ogonów,
+potrzebną przy przechodzeniu do granicy oraz
+różniczkowaniu pod znakiem całki.

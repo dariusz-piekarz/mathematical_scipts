@@ -1,0 +1,4 @@
+# LIE-08 — częściowy odbiór techniczny (08.12.2026)
+
+Na commicie 82cd01ae37f9f6de6e68150c10a68e89bd9021d7, źródło c99722dfcdc570c0ab5cd510a81f5022ef14cf40, walidacja manifestów algebraicznych 48099862709 PASS, bramka notacyjna 48099862710 PASS, polska terminologia 48099862699 PASS. Workflow 48099862764 FAIL: log zadania 147595906325 zgłasza wyłącznie Stale manifest: control_theory_manifest.json; nie ingerowano w odrębny skrypt TS. Wspólny starszy przebieg kompilacyjny 48093143952 nadal in_progress; head 0d2e6ff0c2477dca55ad932c74bb430d154e5ced, nie jest dowodem odbioru aktualnego LIE-08. Na aktualnym commicie nie potwierdzono kompilacji LIE ani odbioru PDF. Nie zlecono kolejnego przebiegu (brak akcji dispatch w dostępnym interfejsie). Formalne E3/DG-01 pozostają otwarte. Zachowano wszystkie odbiory merytoryczne, bez powtarzania.
+

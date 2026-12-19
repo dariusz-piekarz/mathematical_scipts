@@ -1,0 +1,17 @@
+# RTPC-27 — pierwsza stabilizacja, sekcja 2 (14.12.2026)
+
+Przydział RTPC-DK01-27-2026-12-14; poprzedni raport pierwszej stabilizacji sekcji 1 1aa44d911db474b64e1b8fd468dd7c17eb37a6a3. Odczyt AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, wskazanych standardów, planu, inwentaryzacji, trzech rejestrów i raportu naprawczego sekcji 2. Źródło końcowe 848c0f1d67394550d70a8de917c21c8ff1010b3e na ITER6; sekcja 2 znakowo identyczna ze źródłem po naprawie ce74143483bd7dd66e479ba04c596c125104eb66 (blob 8c0e02b73f187463c4ed2150b0a39d1034094506). Odrębny czysty odczyt, bez ponawiania sekcji 1.
+
+| Jednostka | R3 | S3 | Stabilizacja 1 | Uzasadnienie |
+|---|---|---|---|---|
+| thm:vector-integral-multipliers15b | PASS | PASS | PASS | Ograniczoność obu operatorów skalaryzacji i lokalne półnormy, jednorodność i nierówność trójkąta; mierzalny reprezentant mnożnika i oszacowania na kulach jednostkowych. Dla Pettisa proste mnożniki dają reprezentację na każdym A, aproksymacja w L∞ i zupełność X dają wektor graniczny, którego ewaluacje są właściwymi całkami skalarnymi. Liniowość i niezmienniczość na zbiorach zerowych dzięki zupełności; dla Bochnera zachowanie silnej mierzalności i dominacja normy. Wersja Birkhoffa ma właściwy późniejszy odsyłacz. |
+| prop:vector-integrals-operators15b | PASS | PASS | PASS | Typy T', T'', R' zgodne z dziedzinami i przeciwdziedzinami. Każda skalaryzacja złożenia ma odpowiedni ciągły funkcjonał testujący; mierzalność i całkowalność zachowane. Równości w Z'', Z i W' z reprezentacji na każdym A oraz rozdzielania punktów. |
+| prop:dunford-gelfand-additivity15b | PASS | PASS | PASS | Skalarna przeliczalna addytywność i bezwzględna zbieżność dają zbieżność słabą z gwiazdką. Skończona addytywność w normie, ograniczoność i znikanie na zbiorach zerowych; kontrprzykłady zgodne z przywołanymi źródłami bez ponawiania rachunków. Przy wspólnej mierzalnej majorancie g oszacowanie każdej ewaluacji, DCT dla ogonów i suma po podziałach; nie wymaga mierzalności normy f ani h. Wersja Gelfanda wykorzystuje kanoniczny wynik RTPC-26 o majorancie. |
+
+Tekst wprowadzający i oznaczenia: R3/S3 PASS. Domyślna zupełna dodatnia miara skończona, wspólne ciało, przestrzenie sprzężone, klasy Lp, kontekst całek P_A,D_A,G_A oraz zakres półnorm i topologii poprawne. Terminologia słaba z gwiazdką zachowana.
+
+Zależności: RTPC-22 0fd7a8e40ecd2149f495e405b1580a33b9b29aff (poprzedni blob abae741bd98819c52b65116c024aacadcc3ec179; wykorzystywane thm:bochner-criterion15b wraz z dowodem znakowo identyczne), RTPC-24 46d373f8d6d110f224173456cf8a666173ca177d, RTPC-25 88cbd3ebd86ad248036ba46e53c5c93a6ec53868, RTPC-26 e1ffa1d80de8b2ad35a55ed10821a7b672377bc7, FA-06 4979dd42f42c84bc97491a79baff40933fc080a5, ME-08 f3b6b0a687891c507585dabd9738ef8acad83c7b. Pozostałe bloby zgodne z raportem naprawczym. 10/10 różnych jawnych celów odsyłaczy rozpoznano źródłowo, w tym thm:birkhoff-multipliers15b w dalszej części rozdziału. To nie jest wykonawczy resolver. Brak nowych defektów i zmian źródła, bez CI/PDF i formalizacji E3/DG-01.
+
+Pierwsza stabilizacja teorii: 9/49 jednostek, 7/39 dowodów; stabilizacja przykładów: 2/11. Sekcja 2: 3/3 jednostki i 3/3 dowody. Druga stabilizacja teorii i odbiór sceptyczny pozostają otwarte.
+
+**RTPC-27 — Następnie:** pierwsza stabilizacja sekcji 3, partia 1 — twierdzenie Orlicza–Pettisa i przeliczalna addytywność miary Pettisa (2 jednostki, 2 dowody). Bez ponawiania sekcji 1–2.

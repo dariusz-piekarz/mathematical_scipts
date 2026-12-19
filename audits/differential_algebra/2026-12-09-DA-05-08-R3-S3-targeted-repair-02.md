@@ -1,0 +1,16 @@
+# DA-05–08 — lokalna rewalidacja pierwszej partii i druga naprawa R3/S3
+
+Baza 77fd4ebb85703fea76f3755b5d904bbeb78f4885. Odczyt zmienionych jednostek oraz odpowiadających im dowodów, bez pełnego ponawiania historycznych E3/DG-01. Pierwsza partia 17 zamian: sprawdzono 6 miejsc DA-05, 4 DA-06, 4 DA-07, 3 DA-08. W trakcie kontroli stwierdzono potrzebę dalszych poprawek. Wynik nie jest czystym odbiorem całej partii.
+
+- DA-05: przestrzeń rozwiązań — R3/S3 PASS dla doprecyzowania n, ponieważ D(U^{-1}y)=0 i U jest odwracalna; reprezentacja — macierz M jest jedyna, mnożenie odpowiada złożeniu, wierność wynika z generowania E. Definicje PV i wieży liouvillowskiej zgodne z użyciami. Kryterium wymaga jeszcze jawnych K,D,A,n oraz topologii G^circ; wniosek Riccatiego wymaga wskazania L/K. Uzupełniono także typy w lemacie i dowodzie Airy'ego; ich lokalny odbiór po tej zmianie otwarty.
+- DA-06: warunek efektywności jest adekwatny do dzielenia wielomianów, rozkładu mianownika, rachunków nad skończonym rozszerzeniem i eliminacji liniowej. Rozkład na ułamki proste pozostaje poprawny. S3: prim przed pierwszym użyciem, m>=0, zmienna z=x-a w dowodzie Rischa. R3/S3: definicja redukcji Hermite'a określa wynik R,S i prawidłowo opisuje odejmowanie pochodnych funkcji pierwotnych, nie samych części głównych. Jawne struktury L,M w odwrotnej implikacji lematu Riccatiego. Odczyt po tych poprawkach otwarty.
+- DA-07: notacja Laurenta zgodna z wyprowadzeniem stopni, w szczególności a_d jest współczynnikiem przy x^d; wzory pozostają bez zmian. S3: jawne a,k,beta, typy współczynników i wielomianu P oraz punkt regularności. R3: efektywność list tylko przy odpowiednim modelu obliczeń. Odczyt zmienionych jednostek otwarty.
+- DA-08: doprecyzowanie stopnia 2 zgodne z dowodem niekwadratowości. W lemacie o śladzie ujawniono nieuzasadnione zastosowanie wzoru z poprzedniego lematu, którego hipotezy wymagają pary sprzężonej; tu dopuszczona jest ogólna para rozwiązań. Dodano bezpośrednie wyprowadzenie Delta=(r1-r2)^2 i DDelta=-2phi Delta z sumy i różnicy równań. Określono L/K, wybór pierwiastka w algebraicznym domknięciu oraz typy F,L,z1,z2 w lemacie symetrycznego kwadratu. Lokalny odczyt nowego dowodu otwarty.
+
+Bloby drugiej partii:
+- chapters/pl/differential_algebra/05-rozszerzenia-picarda-vessiota-i-rozniczkowa-teoria-galois.tex: ef706c2d863224b208a8293547c28e3a2dd5dfc7 → 340a92a2a435a12429f7c99b0efae1d1463da4a9 (6 celowanych zamian)
+- chapters/pl/differential_algebra/06-algorytmy-rischa-i-kovacica.tex: 12aa5196140c4a0b2d75ed59d64e10f8c6475819 → 370c17dfea569eca1ad1564742ab0a2f6c7ec451 (6 celowanych zamian)
+- chapters/pl/differential_algebra/07-wymierna-galaz-kovacica-dla-potencjalow-wymiernych.tex: 2f37f4afd5fbe02bc0bfb1515d63191396bfc38d → 71eded71df3e0de8000a67a02ca395196e7b3d13 (5 celowanych zamian)
+- chapters/pl/differential_algebra/08-kwadratowy-przypadek-algorytmu-kovacica.tex: 04eeff77185350bfd3303aa4f9cc7f5361aa9155 → f744452a368ce988263a511c71f1efa47e4b5b73 (5 celowanych zamian)
+
+Kontrola strukturalna: identyczna kolejność etykiet i środowisk LaTeX. Nie zaliczono całego DK-01; tekst ciągły i przykłady w pozostałym zakresie oraz jednorazowy odczyt drugiej partii pozostają otwarte. Manifest i rejestry dopiero po uzgodnieniu pełnej partii; statusy historyczne zachowane. Brak CI dla gałęzi roboczej.

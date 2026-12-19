@@ -1,0 +1,3 @@
+# OP07 — stabilizacja 04, 29.11.2026
+
+Migawka 1da97b466626440c733b0c8ae1aca7cd19fa37b6, blob 1fd9702b170f67ca11e1d58bc0cb92f1c4b4882a identyczny z wersją po stabilizacji 03. Ponownie odczytano końcową część rozdziału (zaburzenia ograniczone, rdzeń, przykład diagonalny i operator niedomykalny), pozostałe dowody sprawdzono w poprzednich turach. Nie znaleziono nowej usterki wymagającej zmiany. Druga czysta stabilizacja na niezmienionym źródle; wcześniejsze CI OP 46266158562, Atlas 46266158572 i 43-stronicowy PDF dotyczą tego samego bloba. Nie uruchomiono ponownie CI. Kontrola matematyczna całego rozdziału i migracja AF33 otwarte.

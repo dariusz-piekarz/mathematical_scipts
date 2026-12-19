@@ -1,0 +1,13 @@
+# AT-15 — pierwszy audyt szczegółowości przykładów
+
+29.11.2026. Blob wejściowy 0ccb9d64de7e086d5f04cd01bef99249b49ec3fb; blob po zmianach 45316853d300378c9398e3aca4c6b730db14e880; commit 7c5a63501ca74dfbc41937e9fbfa663cb93e010f.
+
+Przeczytano wszystkie 7 wydzielonych przykładów; rozszerzono 6. W pozostałym (rachunek relacji Sq²Sq² na potęgach generatora) zmieniono jedynie tytuł, ponieważ argument obejmuje wszystkie stopnie i jest kompletny. Uzupełnienia: jawny kontrprzykład do addytywności kwadratowania na CP²; komórkowa kontrola Bocksteina dla RP² i RP³, z obydwoma podniesieniami klasy stopnia jeden; wyprowadzenie wzoru dwumianowego z niestabilności i Cartana, opis bazy i obcięcia na iloczynach RP; rozwinięcie współczynników relacji Adema; niezerowe obliczenia obu stron relacji; uzasadnienie klasy pierwszej wiązki tautologicznej i jawne mnożenie odwrotności w pierścieniu obciętym, w tym przypadek n=0. Zachowano wszystkie etykiety, liczbę przykładów i poprawne zagnieżdżenie środowisk.
+
+Sprawdzono źródłowo 8 różnych odsyłaczy ref/eqref, w tym 3 międzyrozdziałowe: prz:homologia-rp2 w AT-05, thm:steenrod-basic-v7 i thm:steenrod-cartan-v7 w AT-14. Nie sprawdzono ich wyrenderowania w PDF.
+
+## Faktycznie uruchomione testy
+
+Python: 10/10 PASS. Kontrola liczb całkowitych w kontrprzykładzie; podniesienia Bocksteina; 784 przypadki wzoru dwumianowego porównane z niezależnym mnożeniem wielomianów nad F2 i redukcją modulo obcięcia (a,b od 0 do 6, wszystkie i,j w zakresie); rozwinięcie Sq(uv); cztery relacje Adema (1,1),(2,2),(1,2),(2,3) i niezerowe przykłady; współczynniki na t^m dla 0≤m≤256; odwrotność Whitney'a dla 0≤n≤64. Testy skończone nie zastępują dowodów uniwersalnych.
+
+CI dla commitu źródła: {"workflow_runs":[{"id":46305068723,"name":"Mathematical analysis II validation","status":"completed","conclusion":"skipped","run_number":3605,"jobs_url":"https://api.github.com/repos/dariusz-piekarz/mathematical_scipts/actions/runs/46305068723/jobs","logs_url":"https://api.github.com/repos/dariusz-piekarz/mathematical_scipts/actions/runs/46305068723/logs","workflow_id":430619322},{"id":46305068751,"name":"Mathematical analysis I validation","status":"completed","conclusion":"skipped","run_number":3857,"jobs_url":"https://api.github.com/repos/dariusz-piekarz/mathematical_scipts/actions/runs/46305068751/jobs","logs_url":"https://api.github.com/repos/dariusz-piekarz/mathematical_scipts/actions/runs/46305068751/logs","workflow_id":428924834}]}; statusy: {"statuses":[]}. Brak potwierdzenia pełnej kompilacji, inspekcji PDF i niezależnej akceptacji. Pozostaje kontrola uwag, przykładów w tekście ciągłym, rysunku i drugi przegląd. Status E2; ogólny audyt bez zmian.

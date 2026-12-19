@@ -1,0 +1,7 @@
+# ALG-18 — audyt naprawczy, część 4 (sekcje 10–11)
+
+Źródło przed korektami: e61becac58d66dafd9c1ae693a46ee2102877896, po korektach blob 169ba6ff13258e2fc45d0ec7e466ead348fbfa1f.
+
+Odczytano pozostałe 3 dowody i 2 przykłady. Uściślono zgodność oznaczeń wyższych rzędów, płaskość ograniczenia, warunki małego rozszerzenia, jądro homomorfizmu tensorowego w kryterium płaskości, identyfikację jądra redukcji. W twierdzeniu o hiperpowierzchni doprecyzowano iloraz i indukcję po potęgach parametru oraz zgodność kolejnych podniesień. W przykładzie przeszkody zweryfikowano przemienność i łączność w R_1, skończony typ, dowolność podniesień bazy, rachunek w R_2 oraz sprzeczność niezależną od charakterystyki. Poprawiono tytuł przykładu i podsumowanie, w tym niezależność T^1 od prezentacji udowodnioną w sekcji 9.
+
+Cały szkic: 11/11 sekcji, 34/34 dowodów, 13/13 przykładów odczytanych w czterech partiach audytu naprawczego. Sprawdzono ponownie wszystkie 22 różne kwalifikowane cele w 7 rozdziałach, 66 unikatowych etykiet, 33 lokalne wystąpienia odsyłaczy i zagnieżdżenie środowisk LaTeX. Nie wykonywano kompilacji, CI, formalnego E3/DG-01 ani integracji. Odczyt zawiera poprawki, więc stabilizacja 0/2. Następny etap: pierwszy pełny odczyt stabilizacyjny, drugi pełny odczyt, potwierdzenie sceptyczne, następnie odbiór E3/DG-01 i integracja według procedury. Ogólna teoria przeszkód pozostaje w zakresie późniejszych rozdziałów.

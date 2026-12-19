@@ -1,0 +1,20 @@
+# AZ1-25 — druga stabilizacja, partia 2/3 (sekcja 3)
+
+10.12.2026. Wejście d011ef5cc6d57b5a63881913ca7d55c310bba1fe, AGENTS 618c1b2f9e100ef6d42383c81d6e18c3a866d656. Przydział AZ I, szkic AZ1-25, plan i raporty. Ponownie pobrano dokumenty §1, DK-01, pilotaż, rejestry i raporty poprzednich odczytów. Odrębny drugi odczyt w. 505–918, blob 8e0d4ffef53e6a087cfc66c2c046a9a17f108344 bez zmian, 10 grup i 5 dowodów. Odczytano sformułowania siedmiu bezpośrednich kwalifikowanych celów w AZ1-03/04.
+
+| Wiersze | Jednostka | R3 | S3 | Kontrola w drugim odczycie |
+|---|---|---|---|---|
+| 505–544 | Pas i sektor | PASS | PASS | Parametry rzeczywiste, pas dowolnej dodatniej szerokości, sektor tylko do 2π. Zero wykluczone także przy pełnym rozwarciu. Dla punktu poza półprostą wybór reprezentanta w [a,a+2π) i wykluczenie lewego końca daje przedział otwarty. Brak użycia niezdefiniowanego sektora dla szerokości >2π. |
+| 545–612 | Wykładnicza i logarytm | PASS | PASS | Obie inkluzje obrazu, różnowartościowość również przy równości 2π dzięki otwartym końcom pasa. Otwartość i spójność obrazu wynikają z wniosku sekcji 2, bez zakładania ich wcześniej w dowodzie. L ciągła, exp(L(z))=z, zatem gałąź według AZ1-03. Pochodna odwrotności z niezerowej pochodnej wykładniczej. |
+| 613–627 | Pas podstawowy i logarytm główny | PASS | PASS | θ=(a+b)/2 daje θ±π=a,b, zgodność z pasem i gałęzią AZ1-03. Przeciwdziedzina C, ograniczenie części urojonej Log do (−π,π), brak automatycznego utożsamiania gałęzi. |
+| 628–662 | Próg różnowartościowości | PASS | PASS | Przy szerokości >2π dwa różne punkty z odstępem 2πi leżą ściśle wewnątrz pasa. Wybór k ściśle większego niż (a−t)/(2π) obejmuje także przypadek całkowitej wartości ilorazu; dopuszczalne t+2πk=a+2π przy większej szerokości. Obraz C bez zera. |
+| 663–765 | Potęgi rzeczywiste | PASS | PASS | Wszystkie dziedziny zdefiniowane; λ=0 wykluczone. P'=λP/z z twierdzenia AZ1-03, nigdy zero. Dla λ<0 końce zamienione, mnożenie zespolone przez ujemną liczbę nie jest antyholomorficzne. Mλ i L(a,b) są bijekcjami; redukcja do exp na pasie szerokości |λ|(b−a). Przy ≤2π odwrotność korzysta z dokładnie L(c,d), jej wartości po dzieleniu przez λ trafiają do S(a,b), końcowa exp do Σ(a,b). Przy >2π brak użycia L(c,d). |
+| 766–783 | Zmiana gałęzi | PASS | PASS | Dla całkowitego k i rzeczywistego λ czynnik exp(2πikλ) niezerowy i modułu 1, także gdy jest równy 1. Zgodność z twierdzeniem AZ1-03, zachowanie injektywności i ostrzeżenie o wyborze gałęzi odwrotności. |
+| 784–806 | Półpłaszczyzna i dysk | PASS | PASS | Dodatniość części urojonej odpowiada argumentom (0,π) modulo 2π, H=Σ(0,π). Cayley zgodny z AZ1-04, dziedziny H i D otwarte. |
+| 807–877 | Normalizacja pasów i sektorów | PASS | PASS | μ=π/(b−a)>0, B i odwrotność poprawnie przenoszą pasy i spełniają obie tożsamości. F dla dowolnego a<b, G tylko przy b−a≤2π. Kolejność czynników w F⁻¹ i G⁻¹ poprawna; exp na końcu G⁻¹ nie wymaga dowolnej gałęzi. |
+| 878–910 | Biholomorfizmy na dysk | PASS | PASS | Warunek istnienia G jawnie odziedziczony. F oraz G mają obrazy w H, mianowniki F(w)+i i G(z)+i niezerowe. Złożenie dwóch biholomorfizmów daje bijekcję na cały dysk. |
+| 911–918 | Zakres końcowy | PASS | PASS | Globalna bijektywność wykazana osobno od nieznikania pochodnych. Nie wyprowadza twierdzeń o brzegu ani o dowolnych obszarach. |
+
+Bez nowych defektów R3/S3 lub DG-01; bez zmian TeX. Sprawdzono 15/15 lokalnych i 11/11 kwalifikowanych wystąpień (7 różnych kwalifikowanych celów). Zagnieżdżenie środowisk całego szkicu poprawne, 23 etykiet niezmienionych. Bloby dwóch bezpośrednich zależności zgodne z pierwszą rundą: AZ1-03 6a7235de1819226b60878f91af8cbda40b2aefe2; AZ1-04 059e3ade09bfe6f1c89a98e166491d271a61fd65; lokalne wyniki sekcji 1–2 na tym samym blobie, zgodne z drugą stabilizacją 1/3. Pełne archiwa, produkcyjny resolver, wykonanie testów i CI/PDF otwarte. Bez nowych przykładów, aktywacji, formalnych awansów i zmian ITER6.
+
+Druga stabilizacja narastająco 27/41 grup, 13/15 dowodów, 3/4 sekcji, 918/1304 wierszy. Pełne rundy nadal 1/2. Następnie druga stabilizacja 3/3 — sekcja 4 (14 grup, 2 dowody oraz argument niezależności map).

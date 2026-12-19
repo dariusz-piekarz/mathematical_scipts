@@ -1,0 +1,642 @@
+#!/usr/bin/env python3
+"""Route PR technical checks by actual changes, never by the PR title.
+Known shared inputs require their declared scope. Unknown inputs block routing
+until their ownership/impact is established; they never schedule every book.
+Audit-only paths do not establish audit acceptance.
+"""
+from __future__ import annotations
+import argparse
+from collections import Counter
+import json
+import re
+from pathlib import Path
+import subprocess
+from ci_input_fingerprint import read_tree, fingerprint
+from check_math_standards import context_scan, apply_approval
+from ci_pdf_scope import PDF_WORKFLOW_BOOKS, PDF_AUX_INPUTS, AUX_EXECUTION_BOOKS, AM2_READER_INPUTS, wrapper_only
+
+RTPC_BOOKS = {'mathematical_analysis_i','mathematical_analysis_ii',
+              'functional_analysis','measure_theory','extended_differentiation_integration',
+              'fractional_calculus','function_space_geometry'}
+EVIDENCE_ONLY = {'catalog/math_standards_reviews.json','catalog/audit_registry.json',
+                 'catalog/global_detail_audit.json','catalog/example_detail_audit.json',
+                 'catalog/global_library_inventory.json','catalog/example_detail_queue.json',
+                 'application/data/AUDYT_ROZDZIALOW.csv','AGENTS.md','tools/test_ci_routing.py'}
+# These files implement or test reference/lexical routing; the RTPC compile
+# job does not import them. A change still requires the reference contract.
+REFERENCE_GATE_ONLY = {'tools/check_math_standards.py','tools/scoped_merge_gate.py',
+                       'tools/ci_input_fingerprint.py','tools/ci_scope_router.py',
+                       'tools/test_scoped_merge_evidence.py','catalog/reference_migration_approvals.json',
+                       '.github/workflows/math-standards.yml',
+                       '.github/workflows/scoped-merge-evidence-pilot.yml',
+                       '.github/workflows/ci-scope-contract.yml',
+                       'tools/audit_ci_scope_inventory.py',
+                       'catalog/ci_noncompile_inputs.json',
+                       'tools/ci_pdf_scope.py','tools/test_ci_pdf_scope.py',
+                       'tools/ci_pdf_receipt.py','tools/test_ci_pdf_receipt.py',
+                       'tools/ci_op_shared_pdf.py','tools/test_ci_op_shared_pdf.py',
+                       '.github/workflows/ci-op-shared-pdf.yml',
+                       'tools/ci_me_gmt_shared_pdf.py','tools/test_ci_me_gmt_shared_pdf.py',
+                       '.github/workflows/ci-me-gmt-shared-pdf.yml',
+                       'tools/ci_at_dg_shared_pdf.py','tools/test_ci_at_dg_shared_pdf.py',
+                       '.github/workflows/ci-at-dg-shared-pdf.yml',
+                       '.github/workflows/ci-pdf-scope.yml',
+                       'tools/generate_measure_manifests.py',
+                       'tools/audit_chapter_dependencies.py',
+                       'tools/tests/test_audit_chapter_dependencies.py'}
+# These are explicitly exercised by ci-scope-contract, not inputs of the
+# canonical label parser, terminology validator or reference resolver.
+# A simultaneous source or resolver change still selects its usual gate.
+PDF_CONTRACT_ONLY = {
+    "tools/audit_ci_scope_inventory.py",
+    "tools/ci_pdf_scope.py",
+    "tools/test_ci_pdf_scope.py",
+    "tools/ci_pdf_receipt.py",
+    "tools/test_ci_pdf_receipt.py",
+    "tools/ci_op_shared_pdf.py",
+    "tools/test_ci_op_shared_pdf.py",
+    ".github/workflows/ci-op-shared-pdf.yml",
+    "tools/ci_me_gmt_shared_pdf.py",
+    "tools/test_ci_me_gmt_shared_pdf.py",
+    ".github/workflows/ci-me-gmt-shared-pdf.yml",
+    "tools/ci_at_dg_shared_pdf.py",
+    "tools/test_ci_at_dg_shared_pdf.py",
+    ".github/workflows/ci-at-dg-shared-pdf.yml",
+    ".github/workflows/ci-pdf-scope.yml",
+    ".github/workflows/ci-scope-contract.yml"
+}
+REFERENCE_GATE_ONLY -= PDF_CONTRACT_ONLY
+RTPC_WORKFLOW = '.github/workflows/rtpc-fsg-validation.yml'
+ALIAS_FILE = 'application/config/ALIASY_PO_SCALENIACH.json'
+# Exact executable inputs of the integrated RTPC validation job. Do not infer
+# ownership from a test's name alone; keep this list tied to that job.
+RTPC_TEST_INPUTS = {
+    'tools/am2_ci_cache.py', 'tools/test_am2_ci_cache.py',
+    'tools/tests/test_rtpc_integral_notation.py',
+    'tools/tests/test_measure_theory_book_integrity.py',
+    'tools/tests/test_measure_theory_global.py',
+    'tools/tests/test_measure_theory_ch30.py',
+    'tools/tests/test_measure_theory_it_migrated_ch32_daniell_stone.py',
+    'application/tests/test_latex_parser.py',
+    *{f'tools/tests/test_functional_analysis_ch{n}.py'
+      for n in ('14','15','15a','15b','16')},
+}
+# Explicit shared TeX roots retain conservative validation. Other unregistered
+# paths must be resolved, not treated as shared simply because they are unknown.
+SHARED_TEX_ROOTS = ('latex/pl/', 'shared/pl/')
+# These are test/fixture dependencies, not TeX inputs. Each executable test
+# is independently run by the PR gate when its input changes. Do not infer
+# ownership from arbitrary test filenames.
+MIGRATION_TEST_INPUTS = {
+    'application/tests/test_ap_migration.py': {'test_ap_migration'},
+    'application/tests/test_algebraic_geometry_graph.py': {'test_algebraic_geometry_graph'},
+    'application/tests/canonical_migration_fixture.py': {
+        'test_ap_migration','test_algebraic_geometry_graph'},
+}
+# Exact reports read by the AP regression are executable test inputs,
+# not inert audit metadata.
+MIGRATION_TEST_INPUTS.update({p: {'test_ap_migration'} for p in ["audits/commutative_algebra/2026-12-12-AP-01-04-alias-proposal-11.json","audits/commutative_algebra/2026-12-12-AP-07-alias-proposal-07.json","audits/commutative_algebra/2026-12-13-AP-08-alias-proposal-06.json","audits/commutative_algebra/2026-12-13-AP-09-alias-proposal-05.json","audits/commutative_algebra/2026-12-13-AP-10-alias-and-source-proposal-07.json"]})
+MIGRATION_REFERENCE_BOOKS = {'commutative_algebra','abstract_algebra',
+                             'differential_algebra','galois_theory'}
+ALGEBRA_BOOKS = {'abstract_algebra','commutative_algebra','galois_theory','differential_algebra','representation_theory',
+                 'lie_algebras','category_theory','linear_algebra'}
+# Exact existing per-book reader preambles; unknown names are not silently exempted.
+PREAMBLES = {'AA':'abstract_algebra','AP':'commutative_algebra','TR':'representation_theory','LIE':'lie_algebras','DA':'differential_algebra',
+             'TG':'galois_theory','TOP':'algebraic_topology','KAT':'category_theory','DG':'differential_geometry_and_topology',
+             'DT':'distribution_theory','HA':'harmonic_analysis','FA':'functional_analysis','OP':'operator_theory',
+             'GT':'general_topology','GW':'graph_and_knot_theory','LA':'linear_algebra','TS':'control_theory',
+             'LST':'logic_and_set_theory','MMT':'metamathematics','NCL':'nonclassical_logic','ME':'measure_theory',
+             'GMT':'geometric_measure_theory','MOD':'model_theory','PDE':'partial_differential_equations',
+             'P1':'probability_volume_i','P2':'probability_volume_ii','P3':'probability_volume_iii','P4':'probability_volume_iv',
+             'AM1':'mathematical_analysis_i','AM2':'mathematical_analysis_ii','RTPC':'extended_differentiation_integration',
+             'RU':'fractional_calculus','FSG':'function_space_geometry','AZ1':'complex_analysis_i'}
+
+def catalog(root):
+    data=json.loads((root/'catalog/books.json').read_text(encoding='utf-8'))
+    books={}
+    for b in data['books']:
+        if b.get('language')!='pl':
+            continue
+        if b['id'] in books:
+            raise ValueError('Duplicate book id: '+b['id'])
+        books[b['id']]=b
+    return data,books
+
+def book_paths(b):
+    return {b['entrypoint'],*b['chapters'],*b.get('supplements',[])}
+
+def qualified_alias_delta(before, after):
+    """Classify a validated change of qualified alias mappings, not arbitrary JSON."""
+    if not isinstance(before,dict) or not isinstance(after,dict):
+        return None
+    if {k:v for k,v in before.items() if k!='qualified_label_aliases'} != {
+            k:v for k,v in after.items() if k!='qualified_label_aliases'}:
+        return None
+    def parse(obj):
+        rows=obj.get('qualified_label_aliases')
+        if not isinstance(rows,list):
+            raise ValueError('Missing qualified alias list')
+        result={}
+        for row in rows:
+            if (not isinstance(row,dict) or set(row)!={'old_document','old_label',
+                    'target_document','target_label'} or
+                    not all(isinstance(v,str) and v for v in row.values())):
+                raise ValueError('Unknown qualified alias schema')
+            old=row['old_document']+'::'+row['old_label']
+            new=row['target_document']+'::'+row['target_label']
+            if (not all(re.fullmatch(r'[A-Z][A-Z0-9]*-[0-9]{2,}[A-Z]?::[^:]+.*', x)
+                        for x in (old,new)) or old==new or old in result):
+                raise ValueError('Invalid or duplicate qualified alias')
+            result[old]=[row['target_document'],row['target_label']]
+        return result
+    try:
+        old,new=parse(before),parse(after)
+    except ValueError:
+        return None
+    return [{'key':k,'before':old.get(k),'after':new.get(k)}
+            for k in sorted(old.keys()|new.keys()) if old.get(k)!=new.get(k)]
+
+
+def alias_reference_scope(base,candidate,delta):
+    """Include actual old/new alias endpoints and importers, not every book."""
+    ids=set()
+    keys={row['key'] for row in delta}
+    all_docs=base.docs.keys()|candidate.docs.keys()
+    for row in delta:
+        ids.add(row['key'].split('::',1)[0])
+        for endpoint in (row['before'],row['after']):
+            if endpoint:
+                ids.add(endpoint[0])
+        if row['after'] and candidate.labels[tuple(row['after'])]!=1:
+            raise ValueError('Missing or ambiguous changed alias target: '+row['key'])
+    for snap in (base,candidate):
+        ids.update(src for src,cmd,label,status,dst in snap.refs if label in keys)
+    return ids & all_docs
+
+
+NONCOMPILE_REGISTRY = 'catalog/ci_noncompile_inputs.json'
+
+
+def reviewed_noncompile_rows(registry):
+    if not isinstance(registry,dict) or registry.get('schema_version')!=1:
+        raise ValueError('Unknown noncompile registry schema')
+    if not isinstance(registry.get('entries'),list):
+        raise ValueError('Missing noncompile registry entries')
+    rows={}
+    allowed_tests=set().union(*MIGRATION_TEST_INPUTS.values())
+    for row in registry['entries']:
+        if (not isinstance(row,dict) or set(row)!={'path','blob','kind','tests','allowed_consumers'}
+                or not isinstance(row['path'],str) or not row['path']
+                or Path(row['path']).is_absolute() or '..' in Path(row['path']).parts
+                or not isinstance(row['blob'],str) or not re.fullmatch(r'[0-9a-f]{40}',row['blob'])
+                or row['kind'] not in ('evidence','test')
+                or not isinstance(row['tests'],list)
+                or not set(row['tests']) <= allowed_tests
+                or (row['kind']=='test') != bool(row['tests'])
+                or not isinstance(row['allowed_consumers'],list)
+                or not all(isinstance(p,str) and p for p in row['allowed_consumers'])
+                or row['path'] in rows):
+            raise ValueError('Invalid reviewed noncompile entry')
+        rows[row['path']]=row
+    return rows
+
+
+def classify_reviewed_noncompile(rows,changed,before_entries,after_entries,consumers):
+    """Exact, centrally reviewed blobs only; any new consumer invalidates."""
+    result={}
+    for path in changed & rows.keys():
+        row=rows[path]
+        entries=[tree[path] for tree in (before_entries,after_entries) if path in tree]
+        if (not entries or any(mode!='100644' or kind!='blob' or oid!=row['blob']
+                               for mode,kind,oid in entries)):
+            continue
+        if not set(consumers(path)) <= set(row['allowed_consumers']):
+            continue
+        result[path]=row
+    return result
+
+
+def reviewed_noncompile_inputs(base_root,candidate_root,base_sha,candidate_sha,changed,registry_path):
+    if not registry_path.is_file():
+        return {}
+    rows=reviewed_noncompile_rows(json.loads(registry_path.read_text(encoding='utf-8')))
+    if not changed & rows.keys():
+        return {}
+    _,b=read_tree(base_root,base_sha)
+    _,c=read_tree(candidate_root,candidate_sha)
+    def consumers(path):
+        result=set()
+        parent=str(Path(path).parent)
+        for root,sha in ((base_root,base_sha),(candidate_root,candidate_sha)):
+            cmd=['git','-C',str(root),'grep','-I','-l','-F','-e',parent,'-e',path,
+                 sha,'--','books','chapters','latex','shared','application','tools','.github','catalog']
+            p=subprocess.run(cmd,capture_output=True,text=True)
+            if p.returncode not in (0,1):
+                raise RuntimeError(p.stderr)
+            result.update(line.split(':',1)[1] for line in p.stdout.splitlines())
+        # Registry declarations and the read-only inventory tool are not
+        # executable consumers of the registered artifacts.
+        return result-{NONCOMPILE_REGISTRY,'tools/audit_ci_scope_inventory.py'}
+    return classify_reviewed_noncompile(rows,changed,b,c,consumers)
+
+
+def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=None,
+          reviewed_noncompile=None,pdf_wrapper_only=()):
+    bdata,bbooks=before
+    cdata,cbooks=after
+    paths={}
+    for books in (bbooks,cbooks):
+        for book,b in books.items():
+            for path in book_paths(b):
+                paths.setdefault(path,set()).add(book)
+    all_books=bbooks.keys()|cbooks.keys()
+    for name in all_books:
+        paths.setdefault('catalog/'+name+'_manifest.json',set()).add(name)
+    for code,name in PREAMBLES.items():
+        if name in all_books:
+            paths.setdefault('application/config/preambles/'+code+'.tex',set()).add(name)
+    alg={b for b in all_books if b.startswith('algebraic_geometry')}
+    if alg:
+        paths['application/config/preambles/ALG.tex']=alg
+    for workflow,names in PDF_WORKFLOW_BOOKS.items():
+        owners=all_books & set(AUX_EXECUTION_BOOKS.get(workflow,names))
+        if owners:
+            paths['.github/workflows/'+workflow+'.yml']=owners
+    if 'general_topology' in all_books:
+        for i in range(1,27):
+            paths[f'books/pl/general_topology_ch{i:02d}.tex']={'general_topology'}
+    for p,names in PDF_AUX_INPUTS.items():
+        if all_books & names:
+            paths[p]=all_books & names
+    algebra=all_books & ALGEBRA_BOOKS
+    if algebra:
+        paths['.github/workflows/aa-tg-validation.yml']=algebra
+    # AZ I owns its standalone validation workflow; RTPC does not execute
+    # these chapter-specific regression tests or this workflow.
+    az1='complex_analysis_i'
+    if az1 in all_books:
+        paths['.github/workflows/complex-analysis-i-ch01.yml']={az1}
+        # Exact final-scope regression executed by the standalone AZ I job.
+        paths['tools/tests/test_complex_analysis_i_final_scope.py']={az1}
+        for path in changed:
+            if re.fullmatch(r'tools/tests/test_complex_analysis_i_ch[0-9]{2}\.py', path):
+                paths[path]={az1}
+    selected=set()
+    full=False
+    rtpc_full=False
+    compile_full=False
+    unresolved=set()
+    independent_tests=set()
+    reference_test_books=set()
+    reviewed_noncompile=reviewed_noncompile or {}
+    reasons={}
+    for p in changed:
+        if p=='catalog/books.json':
+            if {k:v for k,v in bdata.items() if k!='books'} != {k:v for k,v in cdata.items() if k!='books'}:
+                full=rtpc_full=compile_full=True
+            # Non-Polish entries and ordering can affect the shared catalogue.
+            if [x for x in bdata['books'] if x.get('language')!='pl'] != [x for x in cdata['books'] if x.get('language')!='pl']:
+                full=rtpc_full=compile_full=True
+            selected |= {k for k in bbooks.keys()|cbooks.keys() if bbooks.get(k)!=cbooks.get(k)}
+            # Reordering existing book entries is a shared catalogue change.
+            common=bbooks.keys()&cbooks.keys()
+            if [k for k in bbooks if k in common] != [k for k in cbooks if k in common]:
+                full=rtpc_full=compile_full=True
+        elif p in pdf_wrapper_only:
+            reasons[p]='pdf_routing_wrapper_only'
+        elif p in paths:
+            selected |= paths[p]
+        elif p.startswith('drafts/pl/') and len(p.split('/'))>3 and p.split('/')[2] in all_books:
+            selected.add(p.split('/')[2])
+        elif p==ALIAS_FILE and alias_delta is not None:
+            reasons[p]='qualified_alias_reference_delta'
+        elif p in {'tools/ci_listing_preview.py', '.github/workflows/global-code-listings.yml',
+                   'tools/tests/fixtures/code_listings_preview.tex'}:
+            reasons[p]='independent_listing_preview_input'
+        elif p in {'tools/ci_alg_legacy_scope.py', '.github/workflows/algebraic-geometry-global-audit.yml'}:
+            reasons[p]='independent_alg_legacy_pdf_contract'
+        elif p in {'tools/ci_atlas_scope.py', '.github/workflows/mathematical-library-app.yml'}:
+            reasons[p]='independent_atlas_scope_contract'
+        elif p in PDF_CONTRACT_ONLY:
+            reasons[p]='independent_pdf_contract_input'
+        elif p in REFERENCE_GATE_ONLY:
+            full=True
+        elif p==RTPC_WORKFLOW:
+            if not rtpc_validation_unchanged:
+                selected |= all_books & RTPC_BOOKS
+                rtpc_full=True
+            reasons[p]='rtpc_workflow'
+        elif p in reviewed_noncompile:
+            independent_tests |= set(reviewed_noncompile[p]['tests'])
+            if reviewed_noncompile[p]['tests']:
+                reference_test_books |= all_books & MIGRATION_REFERENCE_BOOKS
+                reference_test_books |= alg
+            reasons[p]='reviewed_noncompile_'+reviewed_noncompile[p]['kind']
+        elif p in {'catalog/distribution_harmonic_split_plan.json',
+                   'catalog/operator_theory_migration.json',
+                   'catalog/operator_theory_af30_preflight.json',
+                   'catalog/operator_theory_af31_preflight.json',
+                   'catalog/operator_theory_af32_af33_preflight.json'}:
+            selected |= all_books & ({'functional_analysis','distribution_theory','harmonic_analysis'}
+                if p=='catalog/distribution_harmonic_split_plan.json' else {'functional_analysis'})
+            reasons[p]='pdf_toc_validation_input'
+        elif (p in AM2_READER_INPUTS or
+              p.startswith(('tests/mathematical/mathematical_analysis_i/',
+                            'tests/mathematical/mathematical_analysis_ii/')) or
+              p in {'tools/tests/test_operator_theory_ch28.py',
+                    'tools/audit_distribution_harmonic_split.py',
+                    'tools/prepare_distribution_harmonic_split.py',
+                    'tools/prepare_functional_analysis_context.py',
+                    'tools/tests/distribution_migration_sources.py',
+                    'tools/tests/test_distribution_theory_foundations.py',
+                    'tools/tests/test_distribution_theory_restructure.py',
+                    'catalog/distribution_theory_structure_plan.json',
+                    'catalog/distribution_harmonic_split_plan.json',
+                    'catalog/distribution_theory_migration.json',
+                    'catalog/operator_theory_migration.json',
+                    'catalog/operator_theory_af30_preflight.json',
+                    'catalog/operator_theory_af31_preflight.json',
+                    'catalog/operator_theory_af32_af33_preflight.json',
+                    'application/tests/test_operator_theory_migration.py',
+                    'application/tests/test_operator_theory_af30_migration.py',
+                    'application/tests/test_operator_theory_af31_migration.py',
+                    'application/tests/test_operator_theory_af32_af33_migration.py'} or
+              re.fullmatch(r'tools/tests/test_functional_analysis_(?:ch29|ch30|ch31|ch32|ch33)\.py',p) or
+              p in {'tools/tests/test_measure_theory_ch15_li_gate.py',
+                    'tools/tests/test_measure_theory_migrated_ch30.py'} or
+              re.fullmatch(r'tools/tests/test_measure_theory_ch(?:24|25|26|27|28|29)\.py',p) or
+              p in {'tools/tests/test_nonclassical_logic.py','tools/tests/logic_model_sources.py',
+                    'tools/tests/test_metamathematics_integration.py','tools/tests/test_logic_model_split.py',
+                    'catalog/logic_model_migration.json'} or
+              re.fullmatch(r'tools/tests/test_(?:graph_and_knot|general_topology|logic_and_set_theory)_[^/]+\.py',p) or
+              re.fullmatch(r'tools/test_linear_algebra_[^/]+\.py',p) or
+              re.fullmatch(r'tools/validate_general_topology_ch[0-9]{2}\.sh',p) or
+              p=='tools/sync_code_listings.py' or
+              p=='catalog/differential_algebra_renumbering_preflight.json' or
+              p=='catalog/algebraic_topology_renumbering_preflight.json' or
+              p=='tools/audit_algebraic_topology_global.py' or
+              p=='application/scripts/audit_cross_volume_geometry_topology.py' or
+              p=='application/tests/test_cross_volume_geometry_topology.py' or
+              re.fullmatch(r'application/tests/test_at_dg_pairwise_(?:03_06_09_10|04_07_05_08|06_09|11_17|18_18|17_19|21_17)\.py',p) or
+              re.fullmatch(r'application/config/KANDYDACI_SCALEN_AT_DG_ETAP_0[2-8]\.json',p) or
+              re.fullmatch(r'application/tests/test_topology[^/]*\.py',p) or
+              re.fullmatch(r'tools/tests/test_abstract_algebra[^/]*\.(?:py|js)',p) or
+              re.fullmatch(r'tools/tests/test_category_theory_ch[^/]*\.py',p)):
+            # These inputs are executed by their original regression/structural
+            # jobs before TeX; changing them is not itself a PDF dependency.
+            full=True
+            reasons[p]='registered_source_regression_input'
+        elif p in MIGRATION_TEST_INPUTS:
+            independent_tests |= MIGRATION_TEST_INPUTS[p]
+            reference_test_books |= all_books & MIGRATION_REFERENCE_BOOKS
+            reference_test_books |= alg
+            reasons[p]='registered_migration_test_input'
+        elif p in RTPC_TEST_INPUTS:
+            selected |= all_books & RTPC_BOOKS
+            rtpc_full=True
+            reasons[p]='rtpc_executable_input'
+        elif p.startswith(SHARED_TEX_ROOTS):
+            full=rtpc_full=compile_full=True
+            reasons[p]='declared_shared_tex_root'
+        elif p in EVIDENCE_ONLY or p.startswith(('audits/','docs/','application/docs/')) or p in {'README.md','CHANGELOG.md','manual.md'}:
+            continue
+        else:
+            # Unknown is a separate blocking state, not evidence that every
+            # book depends on this path. Never silently accept or auto-expand.
+            unresolved.add(p)
+            reasons[p]='unresolved_ownership_or_impact'
+    compile_books=all_books if compile_full else set(selected)
+    rtpc_required=rtpc_full or bool(selected&RTPC_BOOKS)
+    selected |= reference_test_books
+    if full:
+        selected |= all_books
+    return {'full':full,'books':sorted(selected),'compile_books':sorted(compile_books),
+            'independent_tests':sorted(independent_tests),
+            'reference_required':bool(selected or full or (ALIAS_FILE in changed and alias_delta)),
+            'alias_delta':alias_delta if ALIAS_FILE in changed else None,
+            'rtpc_required':rtpc_required,'changed_paths':sorted(changed),
+            'scope_resolved':not unresolved,'unclassified_paths':sorted(unresolved),
+            'classification_reasons':reasons}
+
+def git(root,*args):
+    return subprocess.check_output(['git','-C',str(root),*args])
+
+def read_findings(root):
+    registry=root/'catalog/math_standards_reviews.json'
+    if not registry.is_file():
+        raise ValueError('Missing terminology registry')
+    approvals=json.loads(registry.read_text(encoding='utf-8'))
+    findings=[]
+    for folder in ('chapters/pl','books/pl'):
+        for file in sorted((root/folder).rglob('*.tex')):
+            findings.extend(apply_approval(f,approvals) for f in
+                            context_scan(file.read_text(encoding='utf-8'),file.relative_to(root).as_posix()))
+    return findings
+
+def term_key(f):
+    return (f.get('context_id') or f['id'],f['status'])
+
+def terminology(before,after,paths,full=False):
+    pending=Counter(term_key(f) for f in before if f['status']!='PASS')
+    blocked,unrelated=[],[]
+    for f in after:
+        if f['status']=='PASS':
+            continue
+        k=term_key(f)
+        old=pending[k]>0
+        if old:
+            pending[k]-=1
+        if full or f['path'] in paths or not old:
+            blocked.append(f)
+        else:
+            unrelated.append(f)
+    return {'passed':not blocked,'blocking':blocked,'unrelated_existing':unrelated,
+            'global_pending':len(blocked)+len(unrelated),'candidate_findings':len(after)}
+
+
+
+def rtpc_execution_body(source):
+    """Normalize only the known scope wrapper, preserving all execution inputs.
+
+    This is deliberately not a generic YAML parser. Any unexpected structure
+    returns None and therefore forces validation. Scope job is separately tested.
+    """
+    prefix,sep,jobs=source.partition('\njobs:\n')
+    if not sep or jobs.count('\n  validation:\n')>1:
+        return None
+    if jobs.startswith('  validation:\n'):
+        validation=jobs
+    elif jobs.startswith('  scope:\n') and '\n  validation:\n' in jobs:
+        wrapper,sep,tail=jobs.partition('\n  validation:\n')
+        if any(not line.startswith('    ') for line in wrapper.splitlines()[1:] if line.strip()):
+            return None
+        validation='  validation:\n'+tail
+        expected="  validation:\n    needs: scope\n    if: needs.scope.outputs.required == 'true'\n"
+        if not validation.startswith(expected):
+            return None
+        validation='  validation:\n'+validation[len(expected):]
+    else:
+        return None
+    if any(re.match(r'^\S|^  \S',line) for line in validation.splitlines()[1:] if line.strip()):
+        return None
+    return prefix+'\njobs:\n'+validation
+
+def same_rtpc_execution(base_root,candidate_root):
+    old=rtpc_execution_body((base_root/RTPC_WORKFLOW).read_text(encoding='utf-8'))
+    new=rtpc_execution_body((candidate_root/RTPC_WORKFLOW).read_text(encoding='utf-8'))
+    return old is not None and old==new
+
+
+def index_identity(root, revision):
+    # Resolver reads every canonical TeX source, literal imported TeX anywhere
+    # in the tree, alias configuration and its Python implementation. Include
+    # symlink entries and the whole backend conservatively. Never reuse based
+    # solely on a branch name or an incomplete declared dependency list.
+    _,entries=read_tree(root,revision)
+    paths=[p for p,v in entries.items() if p.endswith('.tex') or v[0]=='120000']
+    paths.append('application/config/ALIASY_PO_SCALENIACH.json')
+    return fingerprint(entries,paths,['application/backend'],
+                       ['application/backend/latex_parser.py',
+                        'application/backend/label_registry.py',
+                        'application/backend/included_labels.py'],
+                       'canonical-index-v1; python3.13; recursive')['fingerprint']
+
+def catalog_scope(books, names, root):
+    chapters,supplements=set(),set()
+    for name in names:
+        if name not in books:
+            continue
+        b=books[name]
+        chapters.update(b['chapters'])
+        supplements.update(b.get('supplements',[]))
+    for p in chapters|supplements:
+        if not (root/p).is_file():
+            raise ValueError('Missing declared source: '+p)
+    return chapters,supplements
+
+def require_index_coverage(chapters,indexed):
+    missing=chapters-indexed
+    if missing:
+        raise ValueError('Catalog chapters missing from indices: '+str(sorted(missing)))
+
+
+def migration_inputs(base_root,candidate_root):
+    # Only the already accepted base may authorize semantic migrations.
+    # An approval added in the PR itself cannot waive its own findings.
+    registry=base_root/'catalog/reference_migration_approvals.json'
+    if not registry.is_file():
+        return [], []
+    data=json.loads(registry.read_text(encoding='utf-8'))
+    if data['schema_version'] != 1 or not isinstance(data['approvals'],list):
+        raise ValueError('Invalid migration approval registry')
+    aliases=json.loads((candidate_root/'application/config/ALIASY_PO_SCALENIACH.json').read_text(encoding='utf-8'))
+    return data['approvals'], aliases['qualified_label_aliases']
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--base-root',type=Path,required=True)
+    p.add_argument('--candidate-root',type=Path,required=True)
+    p.add_argument('--base-sha',required=True)
+    p.add_argument('--candidate-sha',required=True)
+    p.add_argument('--report',type=Path,required=True)
+    p.add_argument('--route-only',action='store_true')
+    p.add_argument('--base-db',type=Path)
+    p.add_argument('--candidate-db',type=Path)
+    p.add_argument('--historical-registry',type=Path,
+                   help='Explicit registry for historical route-only reproduction; not acceptance')
+    a=p.parse_args()
+    if a.historical_registry and not a.route_only:
+        p.error('Historical registry is route-only')
+    for root,sha in ((a.base_root,a.base_sha),(a.candidate_root,a.candidate_sha)):
+        if git(root,'rev-parse','HEAD').decode().strip()!=sha:
+            raise ValueError('Checkout identity mismatch')
+    changed=set(git(a.candidate_root,'diff','--name-only','--no-renames','-z',a.base_sha,a.candidate_sha).decode().split('\0'))-{''}
+    before,after=catalog(a.base_root),catalog(a.candidate_root)
+    alias_delta=None
+    if ALIAS_FILE in changed:
+        try:
+            alias_delta=qualified_alias_delta(
+                json.loads((a.base_root/ALIAS_FILE).read_text(encoding='utf-8-sig')),
+                json.loads((a.candidate_root/ALIAS_FILE).read_text(encoding='utf-8-sig')))
+        except (OSError,ValueError):
+            pass  # Unknown schema or missing input blocks routing.
+    noncompile=reviewed_noncompile_inputs(a.base_root,a.candidate_root,a.base_sha,a.candidate_sha,
+                changed,a.historical_registry or a.base_root/NONCOMPILE_REGISTRY)
+    pdf_wrappers=set()
+    for workflow in PDF_WORKFLOW_BOOKS:
+        path='.github/workflows/'+workflow+'.yml'
+        if path in changed and (a.base_root/path).is_file() and (a.candidate_root/path).is_file():
+            if wrapper_only((a.base_root/path).read_text(encoding='utf-8'),
+                            (a.candidate_root/path).read_text(encoding='utf-8'),workflow):
+                pdf_wrappers.add(path)
+    report=route(before,after,changed,rtpc_validation_unchanged=same_rtpc_execution(a.base_root,a.candidate_root) if RTPC_WORKFLOW in changed else False,
+                 alias_delta=alias_delta,reviewed_noncompile=noncompile,pdf_wrapper_only=pdf_wrappers)
+    report['reviewed_noncompile_paths']=sorted(noncompile)
+    report['historical_registry_only']=bool(a.historical_registry)
+    report.update(base_sha=a.base_sha,candidate_sha=a.candidate_sha)
+    if not report['scope_resolved']:
+        report['passed']=False
+        a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        print('Scoped CI BLOCKED: unresolved input ownership/impact: '
+              + ', '.join(report['unclassified_paths']))
+        return 2
+    if report['reference_required']:
+        first=index_identity(a.base_root,a.base_sha)
+        second=index_identity(a.candidate_root,a.candidate_sha)
+        report['index_inputs']={'base':first,'candidate':second,'identical':first==second}
+    if a.route_only:
+        a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+        return 0
+    scoped_paths=set()
+    for books in (before[1],after[1]):
+        for name in report['books']:
+            if name in books:
+                scoped_paths |= book_paths(books[name])
+    if report['reference_required']:
+        from scoped_merge_gate import load_db,gate
+        if a.base_db is None or a.candidate_db is None:
+            raise ValueError('Reference indices required by route')
+        b,c=load_db(a.base_db),load_db(a.candidate_db)
+        def canon(path):
+            return path if path.startswith('chapters/') else 'chapters/'+path
+        ids={d for s in (b,c) for d,(path,_) in s.docs.items() if canon(path) in scoped_paths}
+        # The canonical parser explicitly excludes supplements; validate their
+        # physical existence and disclose this scope rather than demanding
+        # nonexistent document IDs or silently accepting missing chapters.
+        bc,bs=catalog_scope(before[1],report['books'],a.base_root)
+        cc,cs=catalog_scope(after[1],report['books'],a.candidate_root)
+        require_index_coverage(bc,{canon(path) for path,_ in b.docs.values()})
+        require_index_coverage(cc,{canon(path) for path,_ in c.docs.values()})
+        report['unindexed_supplements']=sorted(bs|cs)
+        if report['full']:
+            ids |= b.docs.keys()|c.docs.keys()
+        if report['alias_delta']:
+            ids |= alias_reference_scope(b,c,report['alias_delta'])
+        approvals,aliases=migration_inputs(a.base_root,a.candidate_root)
+        refs=gate(b,c,ids,approvals=approvals,aliases=aliases)
+        report['references']=refs
+        if report['unindexed_supplements']:
+            report['limitations_supplements']='Declared supplements require separate compilation/asset evidence; not canonical index documents.'
+        for s in (b,c):
+            for d in refs['reference_scope']:
+                if d in s.docs:
+                    scoped_paths.add(canon(s.docs[d][0]))
+        # Include the entrypoint of each explicitly reached book.
+        for books in (before[1],after[1]):
+            for book in books.values():
+                if scoped_paths & set(book['chapters']+book.get('supplements',[])):
+                    scoped_paths.add(book['entrypoint'])
+    else:
+        report['references']={'required':False,'reason':'No changed reference inputs under conservative routing'}
+    report['terminology']=terminology(read_findings(a.base_root),read_findings(a.candidate_root),scoped_paths,report['full'])
+    report['passed']=report['terminology']['passed'] and report['references'].get('passed',True)
+    report['limitations']=['Explicit references and lexical standards only; required compilation, implicit dependencies, E3/DG-01 and PDF evidence are separate.']
+    a.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(f"Scoped PR: {'PASS' if report['passed'] else 'FAIL'}, books={len(report['books'])}, full={report['full']}, "
+          f"terminology blockers={len(report['terminology']['blocking'])}, "
+          f"unrelated existing terminology={len(report['terminology']['unrelated_existing'])}")
+    return int(not report['passed'])
+
+if __name__=='__main__':
+    raise SystemExit(main())

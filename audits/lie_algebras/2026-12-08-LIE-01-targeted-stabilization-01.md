@@ -1,0 +1,24 @@
+# LIE-01 — pierwszy odczyt przyrostowy po audycie naprawczym (08.12.2026)
+
+Wejście: `chapters/pl/lie_algebras/01-macierze-cartana-uklady-korzeni-i-grupy-weyla.tex`, blob f94f29b0d39dfb9645ab2faa7dcc05474d907318. Raport poprzedni: `audits/lie_algebras/2026-12-08-LIE-01-repair-and-historical-coverage.md` (blob aec25223101a6d41ca289c9d546d9cc8d5b1fe76). Zależność RT-05 bez zmian: `chapters/pl/representation_theory/05-grafy-mckaya-i-afiniczne-diagramy-dynkina.tex`, blob e3f113a5d0ef9a5d2a89f0abbb43b3b19964292a. Porównanie 10 bloków proof ze źródłem przed pierwszą korektą potwierdza 8 identycznych bloków; zachowujemy wcześniejsze dowody, nie wykonujemy pełnego ponownego audytu.
+
+## Zmienione jednostki teorii
+
+- Wstęp: czysty odczyt. Wskazany właściciel definicji macierzy McKaya, określono A i I w jednym zdaniu. Definicja z RT-05 dotyczy dokładnie tego obiektu. Pierwsze potwierdzenie 1/2.
+- aa:tw:finite-dynkin: ponownie przeczytano cały dowód. Wyraźne oznaczenie C, przeniesione kryterium dopełnienia Schura nie wymaga dodatkowego założenia poza symetrią i dodatnią określonością bloku H. Uzupełnienie kwadratu zachowuje znak w obu kierunkach, oba zastosowania mają dodatnio określone bloki T_m. W dalszym kryterium rzędu jeden wykryto niedokładne określenie operacji jako sprzężenia, mimo że chodzi o kongruencję, i niejawny zakres T,e. Naprawiono: T rzeczywista symetryczna dodatnio określona, e niezerowy wektor kolumnowy, jawne mnożenie z obu stron przez T^{-1/2}, uzasadnienie zachowania dodatniej określoności przez bijekcję, działanie na v^perp i Rv, tożsamość normy. Pozostałe warunki i klasyfikacja bez zmian, historyczne wyliczenia zachowane. Nie zalicza się tego dowodu jako czystego odczytu po nowej korekcie: 0/2.
+- aa:cor:mckay-finite-dynkin: czysty odczyt. Zakresy C_m i Dic_n oraz nazwy grup wyjątkowych zgodne z RT-05; w typie D4 liść, dla n≥3 odpowiedni koniec ścieżki, dla E6/E7/E8 odpowiednio skrócone ramiona długości 2/3/5. Nietrywialność spełnia hipotezę stwierdzenia o dodatniej określoności; aktualna klasyfikacja grafów przywołana przed zastosowaniem. Pierwsze potwierdzenie 1/2.
+
+## Przykłady (czysty odczyt bez ponownego przeliczania historycznych enumeracji)
+
+| Jednostka | Ocena |
+|---|---|
+| aa:prz:classical-roots | PASS 1/1. Uzupełnione dziedziny indeksów obejmują A1, B2, C2, D4. Różnice tworzą bazę hiperpłaszczyzny sumy zerowej, ostatni wektor w B,C,D jest poza nią. Nowa tabela parowań odpowiada konwencji c_ij=2(alpha_i,alpha_j)/(alpha_i,alpha_i); w D ostatni korzeń jest ortogonalny do alpha_{n-1}, stąd właściwe rozgałęzienie. Zachowano wszystkie historyczne rachunki. |
+| aa:prz:f4-roots | PASS 1/1. Przypadki odbić obejmują korzenie jednostkowe, długie i połówkowe, przejście przez znaki zachowuje zbiór. Dopisane różnice kolejnych e_i są całkowitymi kombinacjami nieujemnymi; postać połówkowa o dodatnim pierwszym znaku pozostaje zgodna z wybraną bazą. Jawna macierz zgodna z raportem II AA-56. |
+| aa:prz:g2-roots | Korekta; 0/1 po poprawce. Odczyt wykazał zbyt szeroki kwantyfikator: dowolny wektor z płaszczyzny nie musi mieć całkowitej współrzędnej. Wprowadzono nazwę zbioru Phi i ograniczono beta do korzeni z tego zbioru; z sumy współrzędnych zero wyjaśniono (beta,alpha)=3 beta_i i całkowitość parowania. Uzasadnienie niezależności nowej bazy poprawne, lista korzeni i macierz bez zmian; nie powtarzać historycznej enumeracji. |
+| Grupy Weyla typów klasycznych (bez etykiety, czwarty przykład) | PASS 1/1. Wierność A_n obejmuje n=1. Sprzężenie przez P_sigma daje przestawienie znaków z sigma^{-1}(i), zatem normalność N i N0. Rozkład na diagonalną zmianę znaków i permutację jest jednoznaczny przez obrazy wektorów bazowych. Ostatni znak w D_n jest iloczynem pozostałych; zachowanie iloczynu przez permutacje uzasadnia działanie. Historyczne rzędy grup i enumeracje zachowane. |
+
+## Zapis naprawy i stan
+
+Commit 0f6db90c4bdfa4c3a71d4a518af59c25f818dee7; nowy blob b7c0d58b4fd43c8f4153a76b6f66a038e907389a. Zmieniono wyłącznie dowód aa:tw:finite-dynkin i przykład aa:prz:g2-roots względem poprzedniego bloba. Pozostałych 9 bloków proof jest identycznych znak w znak; z czterech przykładów trzy niezmienione względem wejścia. Nie zmieniono twierdzeń ani konkluzji. Nowe uzupełnienia sprawdzono statycznie: 967 wierszy, 10 dowodów, 4 przykłady, 18 etykiet w identycznej kolejności, 17/17 różnych celów odsyłaczy obecnych w źródłach lokalnym i RT-05, środowiska zrównoważone. Brak nowego CI/PDF.
+
+Pierwsza stabilizacja zmienionych jednostek teorii: 2/3 (wstęp i wniosek), klasyfikacja oczekuje. Czysty odczyt przykładów 3/4, G2 oczekuje. Nie nadawano formalnych statusów. Następnie pierwszy czysty odczyt dwóch poprawionych jednostek i drugi odczyt wstępu oraz wniosku; sceptyczny odbiór trzech niezmienionych przykładów można wykonać w tej samej kolejnej partii. Uzupełnić brakujące pokrycie DG-01 w oparciu o historyczne dowody, bez powtarzania ich mechanicznie.

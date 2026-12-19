@@ -1,0 +1,38 @@
+# DA-18 — sceptyczny odbiór i rozliczenie pokrycia DK-01/DG-01/E3
+
+10.12.2026, DA-owner. Rewizja odczytu `619d59de99a21575e813271edaf6730a8b968408`, źródło `6e124365dc4f0917d23cbe658505fd36fd2f3c58`. Zapis na podstawie `6c3c99f1bd124a422901bb4c6cecc875a0e29491`. Źródło niezmienione od obu czystych odczytów. Odrębny sceptyczny odczyt sekcji 1–4, bez ponawiania czterech dowodów sekcji 5–6.
+
+## Sceptyczny odczyt (R3, S3 i DG-01)
+
+| Jednostka (wiersze aktualnego źródła) | R3 | S3 | Próba podważenia i wynik |
+|---|---|---|---|
+| Kontekst i definicja (1–49) | PASS | PASS | Własność jest względna do rozszerzeń różniczkowych tej samej charakterystyki i jednej derywacji; nie do dowolnych rozszerzeń pierścienia. m≥1, s,t≥0 i obie puste rodziny. |
+| da:st:dcf-equations-only (51–80) | PASS | PASS | Nawet dla t=0 równanie z=1 ma świadka; dla t>0 niezerowość iloczynu w ciele jest równoważna niezerowości wszystkich czynników. Nie użyto domknięcia w kierunku, który dopiero się dowodzi. |
+| Język DF₀ (82–92) | PASS | PASS | Inkluzja modeli jest inkluzją ciał, nie tylko pierścieni; odwrotności istnieją w każdym modelu, mimo braku symbolu odwrotności. |
+| da:st:dcf-ec-equivalence (94–169) | PASS | PASS | Wolne wystąpienia zastąpiono stałymi, więc nie przechwytuje się zmiennych; m=0 nie korzysta z pierścienia wielomianów w zerowej liczbie zmiennych. Przypadek pustej koniunkcji i prawdziwość alternatywy rozliczone. D w termie działa również na współczynniki, zgodnie z DA-02. |
+| Rząd i da:def:dcf-blum (171–196) | PASS | PASS | Porządek jednej zmiennej zgodny z DA-10, niezerowe stałe mają rząd −1; P nie może być stałe przy ścisłej nierówności rzędów. |
+| da:lem:dcf-blum-extension (197–339) | PASS | PASS | F może mieć wielokrotne czynniki: wybrany nierozkładalny m w char. 0 jest rozdzielczy. Derywacja d:A→L jest względna, nie zakłada d(A)⊆A. Wzór na iloraz niezależny od reprezentacji; e(m)=0 i e(mJ)=0 zapewniają zejście na iloraz. Q nie zawiera y^(n), więc niezerowość wynika z algebraicznej niezależności t_i. n=0 i n=1 nie stanowią wyjątków pominiętych w konstrukcji. |
+| da:cor:dcf-ec-implies-blum (341–353) | PASS | PASS | Świadek z lematu nie musi leżeć w K; definicja domknięcia przenosi go dopiero po uzyskaniu rozszerzenia. |
+| da:def:dcf-blum-schema (356–407) | PASS | PASS | Formalny rząd nie jest rozpoznawany poprzez wartości funkcji w modelu. Skończone indeksowanie, odrębne zmienne, n=0 i puste iloczyny; każdy aksjomat jest zdaniem. |
+| da:st:dcf-schema-equivalence (409–453) i tekst 455–463 | PASS | PASS | Obie implikacje wynikają z jednoznaczności współczynników formalnych; wybór d,e nie wymaga ograniczenia rzędów całej teorii. Nie wykorzystano jeszcze charakterystyki domknięcia przez Blum. |
+| da:thm:dcf-extension-existence (465–603) | PASS | PASS | Próba podważenia przez niezgodność dwóch rozszerzeń nie działa: układ ma być realizowalny nad końcowym F⁺, więc nad każdym wcześniejszym Fξ. Nośniki są podzbiorami U, moc κ także dla osobliwej κ; nie trzeba wybierać ze klasy właściwej. Skończone dane nad L pojawiają się w jednym K_r. Nie założono amalgamacji ani QE. |
+| da:cor:dcf-model-extension (605–621) i tekst 623–628 | PASS | PASS | Wyłącznie wcześniejsze twierdzenie o istnieniu i kierunek domknięcie⇒Blum. Nie utożsamia się dowolnego rozszerzenia domkniętego z domknięciem o własności uniwersalnej. |
+| da:lem:dcf-one-variable-transfer (631–771) | PASS | PASS | Nie zakłada się domknięcia F ani M. W przypadku przestępnym Q≠0; przy minimalnej randze ewaluacja na B jest różnowartościowa, więc mianowniki nie znikają. Nierozkładalność A w U[T] wynika z minimalnego stopnia po usunięciu mianownika. Separant jest niezerowy w char. 0 i ma niższą rangę. DA-10 stosuje się do singletonu. W Bézout użyto względnej pierwszości z wyświetlonymi czynnikami S,R_Qj, nie ograniczenia stopnia całego W. Gdy d=1, czynniki te są niezerowymi elementami U. Gdy n=0, Ig jest niezerową stałą. Ewaluacja tożsamości zapewnia S(b)≠0, nawet jeśli Blum sam nie kontroluje separantu tej samej rangi. |
+| Typ i da:thm:dcf-qe (773–900) | PASS | PASS | Nie zakłada się nasycenia M ani izomorfizmu całych modeli. Typy bez kwantyfikatorów identyfikują pierścienie termów i ich ciała ułamków. Każdy skończony fragment Π jest realizowalny przez lemat, także zdania i puste fragmenty. Rozszerzenie elementarne realizuje cały typ; negacje zapewniają równoważność, nie tylko jedną implikację. Kryterium MOD-32 stosuje się do teorii spełnialnej, także pustych krotek. |
+| da:cor:dcf-completeness (902–932) | PASS | PASS | Modelowa zupełność sama nie wystarcza do zupełności; osobno wykazano zgodność zdań bez kwantyfikatorów poprzez wspólne podciało Q i zerową derywację. |
+| da:thm:dcf-blum-equivalence (934–968) | PASS | PASS | E nie musi być modelem DCF₀; rozszerzenie M/E istnieje niezależnie od QE. Elementarność dotyczy K⊆M i wystarcza do przeniesienia świadka. Brak cyklu w lokalnym łańcuchu dowodowym. |
+
+11/11 dowodów sekcji 1–4, brak nowych defektów R3/S3 i luk DG-01. Wszystkie 15 dowodów mają udokumentowane 2+1 na zgodnych źródłach.
+
+## Uzgodnienie zakresu całego rozdziału
+
+- Wiersze 1–969: pełne pokrycie tabelą powyżej oraz raportami naprawczym i dwoma stabilizacjami. Wiersze 970–1228: zachowany raport [sekcji 5–6](2026-12-10-DA-18-sections-5-6-local-stabilization.md) obejmuje wszystkie cztery dowody i tekst ciągły. Przesunięcie numeracji nie oznacza zmiany jednostek. Wiersze 1229–1230: odstęp i komentarz statusowy, nie jednostki matematyczne.
+- DK-01: 4 etykietowane definicje, 15 etykietowanych wyników z dowodami, wprowadzenia oznaczeń oraz tekst argumentacyjny. R3 i S3 merytorycznie pokryte osobno, bez nieprzejrzanych jednostek matematycznych w udokumentowanym zakresie. Nie nadawano formalnego statusu rejestrowego.
+- DG-01: pokrycie 15/15 dowodów i argumentacji poza blokami proof przez odczyty 2+1; zewnętrzne twierdzenie o modelach pierwszych jawnie przytoczone z literatury, z odróżnieniem zakresu MOD-34. Nie traktować tego jako lokalnego dowodu tego twierdzenia. Odbiór merytoryczny zakończony, odbiór techniczny i formalny wpis pozostają otwarte.
+- E3: skan nie wykazał bloków przykładów lub kontrprzykładów; semantyczny odczyt wierszy 1–1228 nie wykazał samodzielnych zadań przykładowych. Wiersze 618–620 zawierają krótkie konkretne zastosowanie do (Q,0): Q jest ciałem char. 0, odwzorowanie zerowe spełnia addytywność i Leibniza, wcześniejszy wniosek daje rozszerzenie do modelu, nie stwierdza się, że samo (Q,0) jest modelem. Zastosowanie pokryte audytami dowodu i sceptycznym odczytem; nie dodano przykładów. Rachunki ilorazowe oraz szczególne przypadki n=0,m=0 są elementami dowodów, a nie odrębnymi przykładami. Struktura zaawansowanego rozdziału jest teoretyczna, przedstawia konstrukcje i pełne dowody wyników, nie wymaga sztucznego dopisywania jednostek przykładowych. Formalny E3 otwarty do CI/PDF; nie nadano statusu na podstawie samego braku przykładów.
+
+## Zależności
+
+10/10 blobów DA-01/02/10/11/12/16 i MOD-30/32/34/35 zgodne z raportem stabilizacji 02. 35/35 różnych celów ref/atlasref odnalezionych jednoznacznie w 11 odczytanych źródłach. 20 etykiet (w tym etykieta rozdziału), 15 dowodów, stos środowisk poprawny. Kontrola celowana, nie produkcyjny resolver. Nie stwierdzono lokalnego cyklu dowodowego; globalny graf i pełny przegląd archiwów pozostają otwarte. Odczytano AGENTS, standardy, plan, katalog, manifest i rejestry. Bez zmian źródła, aktywacji, nowych przykładów i formalnych statusów.
+
+Następnie: preflight integracyjny DA-18, ustalenie importów i właścicieli, pełne wyszukanie archiwów w miarę dostępu, a następnie aktywacja i techniczny odbiór rzeczywistego zakresu. DA-19 pozostaje do realizacji.

@@ -1,0 +1,11 @@
+# AM1 — globalny audyt spójności, etap 3
+
+05.12.2026. Pełny skan wszystkich 37 źródeł na ec06c0a0bbba422e2e8742aa93113d62226c1928, przed naprawą. Dane zbiorcze: audits/mathematical_analysis_i/2026-12-05-AM1-globalna-spojnosc-skan.json. 800 deklaracji i 800 unikatowych etykiet; 959 wywołań odsyłaczy, 453 środowiska proof, 0 brakujących celów wewnętrznych (cztery jawnie importowane etykiety RTPC wyłączone z tej kategorii), 16 różnych kwalifikowanych celów zewnętrznych. Graf 564 różnych jawnych krawędzi w proof, brak wykrytego cyklu. Przypisanie dowodu przez najbliższe poprzednie etykietowane twierdzenie/przykład, odsyłacze wewnątrz tego samego dowodu wyłączone; nie jest to formalny graf zależności niejawnych. Trzy wystąpienia wyprzedzające: dwa odsyłacze AM1-23 do AM1-30 (jedna zależność matematyczna) i zapowiedź identyfikacji stałej Ci w AM1-35. W tym ostatnim dowodzie oszacowanie jest zakończone przed zapowiedzią.
+
+## Duplikat Thomae'a
+
+Porównanie skrótów bloków (64-bitowy FNV-1a, normalizacja białych znaków i usunięcie etykiet) nie wskazało równych bloków twierdzeń; wskazało jeden identyczny dowód i dwa powtórzone akapity (w tym podpis wykresu) AM1-20/30. Potwierdzono bezpośrednim odczytem źródeł. Kanoniczny AM1-20 pozostaje niezmieniony. AM1-30: usunięto powtórzoną definicję, dowód granicy przekłutej i identyczny TikZ; etykieta ma1:ex:thomae-riemann pozostaje na przykładzie całkowalności, a odsyłacz ma1:ex:thomae prowadzi do definicji i dowodu. Nie usunięto oszacowania sum Darboux: zbiór E_N skończony dzięki ograniczonym mianownikom, co najwyżej 2k złych przedziałów, U-L <= 2k|P|+1/N < epsilon. Dolne sumy są zerowe dzięki gęstości niewymiernych, zatem całka wynosi 0. Zmieniono test własności etykiet i zapobiegania powtórzeniu. Pozostałe źródło AM1-30 niezmienione; 9 zamiast 10 jawnych przykładów, 21 zamiast 22 środowisk proof. E3/DG-01 poprzedniego bloba zachowane w historii; tylko AM1-30 wymaga celowanego ponownego odbioru, nie pełnych audytów. Nowy CI/PDF oczekuje. Nie zmieniano AM2, RTPC, ME ani aplikacji.
+
+## Pozostałe
+
+Weryfikacja semantycznych powtórzeń (w szczególności specjalizacji teorii miary), zależności niejawnych oraz odbiór techniczny zmiany. Nie deklaruje się pełnego PASS globalnego S. Dane skanu dotyczą stanu przed naprawą; nie są wynikiem ponownego pełnego skanu nowej wersji.

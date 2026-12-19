@@ -1,0 +1,256 @@
+name: Algebraic topology chapters 22-23 TeX audit
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - '.github/workflows/algebraic-topology-audit-ch21-22.yml'
+      - '.github/ci-requests/algebraic-topology-audit-ch21-22.json'
+      - 'application/tests/test_topology_chapters_21_22.py'
+  workflow_dispatch:
+
+jobs:
+  compile-reviewed-pair-with-prerequisite-chapters:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow algebraic-topology-audit-ch21-22 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - name: Install LaTeX and PDF inspection utilities
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-pictures texlive-lang-polish texlive-fonts-recommended lmodern poppler-utils
+      - name: Assemble 24-chapter dependency-complete audit
+        working-directory: books/pl
+        run: |
+          sed '/^\\begin{document}/,$d' algebraic_topology.tex > audit_at_21_22.tex
+          cat >> audit_at_21_22.tex <<'TEX'
+          \begin{document}
+          \tableofcontents
+          \input{../../chapters/pl/algebraic_topology/01-jezyk-i-podstawowe-konstrukcje-topologiczne.tex}
+          \input{../../chapters/pl/algebraic_topology/02-podstawy-algebry-abstrakcyjnej-grupy-pierscienie-i-moduly.tex}
+          \input{../../chapters/pl/algebraic_topology/03-algebra-homologiczna-moduly-kompleksy-i-ko-homologie.tex}
+          \input{../../chapters/pl/algebraic_topology/04-homotopia-nakrycia-i-komorkowe-modele-przestrzeni.tex}
+          \input{../../chapters/pl/algebraic_topology/05-homologia-przestrzeni.tex}
+          \input{../../chapters/pl/algebraic_topology/06-wyzsze-grupy-homotopii-i-zwiazek-z-homologia.tex}
+          \input{../../chapters/pl/algebraic_topology/07-fibracje-i-dlugi-ciag-homotopii.tex}
+          \input{../../chapters/pl/algebraic_topology/08-kohomologia-singularna-i-iloczyn-kubkowy.tex}
+          \input{../../chapters/pl/algebraic_topology/09-formy-rozniczkowe-orientacja-i-kohomologia-de-rhama.tex}
+          \input{../../chapters/pl/algebraic_topology/10-homologia-i-kohomologia-c-echa-od-pokryc-do-granic-przestrzeni.tex}
+          \input{../../chapters/pl/algebraic_topology/11-przeciecia-dualnosc-i-klasy-charakterystyczne.tex}
+          \input{../../chapters/pl/algebraic_topology/12-ciagi-spektralne-od-filtracji-do-fibracji-serre-a.tex}
+          \input{../../chapters/pl/algebraic_topology/13-przestrzenie-klasyfikujace-i-teoria-przeszkod.tex}
+          \input{../../chapters/pl/algebraic_topology/14-wieze-postnikowa-iloczyny-whiteheada-i-operacje-steenroda.tex}
+          \input{../../chapters/pl/algebraic_topology/15-operacje-kohomologiczne-naturalnosc-iloczyny-i-relacje.tex}
+          \input{../../chapters/pl/algebraic_topology/16-zawieszenie-twierdzenie-freudenthala-i-homotopia-stabilna.tex}
+          \input{../../chapters/pl/algebraic_topology/17-widma-i-uogolnione-teorie-kohomologii.tex}
+          \input{../../chapters/pl/algebraic_topology/18-konstrukcja-pontriagina-thoma-i-podstawy-teorii-kobordyzmow.tex}
+          \input{../../chapters/pl/algebraic_topology/19-homologia-morse-a-od-punktow-krytycznych-do-homologii-singular.tex}
+          \input{../../chapters/pl/algebraic_topology/20-stopien-indeks-punktu-stalego-i-twierdzenie-lefschetza.tex}
+          \input{../../chapters/pl/algebraic_topology/21-zwartosc-i-sklejanie-trajektorii-morse-a-podstawy-analityczne.tex}
+          \input{../../chapters/pl/algebraic_topology/22-indeks-pol-wektorowych-i-twierdzenie-poincarego-hopfa-z-brzegi.tex}
+          \input{../../chapters/pl/algebraic_topology/23-kohomologia-z-nosnikami-zwartymi-i-homologia-borel-moore-a.tex}
+          % AT-24 is included only to resolve AT-23's ORIGINAL forward reference
+          % ch:snopy-verdier-v12; AT-24 is not mathematically audited in this run.
+          \input{../../chapters/pl/algebraic_topology/24-kohomologia-snopow-z-nosnikami-i-podstawy-dualnosci-verdiera.tex}
+          \end{document}
+          TEX
+      - name: Triple-compile LaTeX and require stable references and no overfull boxes
+        working-directory: books/pl
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error -file-line-error audit_at_21_22.tex > audit_at_21_22_pass1.log
+          pdflatex -interaction=nonstopmode -halt-on-error -file-line-error audit_at_21_22.tex > audit_at_21_22_pass2.log
+          pdflatex -interaction=nonstopmode -halt-on-error -file-line-error audit_at_21_22.tex > audit_at_21_22_pass3.log
+          test -s audit_at_21_22.pdf
+          if grep -Eq 'There were undefined references|LaTeX Warning: Reference .* undefined|undefined citations' audit_at_21_22_pass3.log; then
+            echo "Unresolved reference or citation"; exit 1
+          fi
+          if grep -E 'Overfull \\hbox' audit_at_21_22_pass3.log; then
+            echo "Overfull horizontal TeX box found"; exit 1
+          fi
+          if grep -Eq 'LaTeX Warning: Label\(s\) may have changed|Rerun to get cross-references right' audit_at_21_22_pass3.log; then
+            echo "Cross-references still unstable after pass 3"; exit 1
+          fi
+          pdfinfo audit_at_21_22.pdf | grep -E '^Pages:'
+      - name: Upload PDF and compilation logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: algebraic-topology-audit-ch21-22-pdf
+          path: |
+            books/pl/audit_at_21_22.pdf
+            books/pl/audit_at_21_22.log
+            books/pl/audit_at_21_22_pass1.log
+            books/pl/audit_at_21_22_pass2.log
+            books/pl/audit_at_21_22_pass3.log
+          if-no-files-found: warn
+
+  validate-regressions-and-at21-listing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow algebraic-topology-audit-ch21-22 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check shared listing style and focused regressions
+        run: |
+          python tools/sync_code_listings.py --check
+          python -m unittest discover -s application/tests -p 'test_topology_chapters_21_22.py' -v
+      - name: Install listing dependencies
+        run: python -m pip install numpy scipy matplotlib ipywidgets
+      - name: Execute canonical AT-22 listing and exercise real widget
+        env:
+          MPLBACKEND: Agg
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          from unittest.mock import patch
+          import numpy as np
+          import matplotlib.pyplot as plt
+          from matplotlib.quiver import Quiver
+          from ipywidgets import FloatSlider
+
+          source, = Path("chapters/pl/algebraic_topology").glob("22-*.tex")
+          listing, = re.findall(r"\\begin\{lstlisting\}\[language=Python\]\s*\n(.*?)\\end\{lstlisting\}",
+                                source.read_text(encoding="utf-8-sig"), re.S)
+          frames = []
+          def capture():
+              fig = plt.gcf()
+              ax, = fig.axes
+              field, inner, outer = [c for c in ax.collections if isinstance(c, Quiver)]
+              x, y = field.X, field.Y
+              r = np.hypot(x, y)
+              frames.append((r, x/r, y/r, field.U.copy(), field.V.copy(),
+                             inner.U.copy(), inner.V.copy(), inner.X.copy(), inner.Y.copy(),
+                             outer.U.copy(), outer.V.copy(), outer.X.copy(), outer.Y.copy(),
+                             len(ax.lines), field.scale))
+              plt.close(fig)
+
+          namespace = {}
+          with patch.object(plt, "show", side_effect=capture):
+              exec(compile(listing, str(source), "exec"), namespace)
+              widget = namespace["show"].widget
+              slider, = [c for c in widget.children if isinstance(c, FloatSlider)]
+              assert (slider.min, slider.max, slider.step) == (-1.5, 1.5, .1)
+              # Ensure that each actual slider change invokes the real decorated function.
+              slider.value = 1.5
+              for i in range(-15, 16):
+                  lam = i / 10
+                  before = len(frames)
+                  slider.value = lam
+                  assert len(frames) == before + 1, (lam, "no rendered frame")
+                  r, c, s, u, v, ui, vi, xi, yi, uo, vo, xo, yo, lines, scale = frames[-1]
+                  np.testing.assert_allclose(u, (r-1.5)*c-lam*s, atol=1e-12)
+                  np.testing.assert_allclose(v, (r-1.5)*s+lam*c, atol=1e-12)
+                  np.testing.assert_allclose(ui, -xi, atol=1e-12)
+                  np.testing.assert_allclose(vi, -yi, atol=1e-12)
+                  np.testing.assert_allclose(uo, xo/2, atol=1e-12)
+                  np.testing.assert_allclose(vo, yo/2, atol=1e-12)
+                  assert lines == (3 if i == 0 else 2), (lam, lines)
+                  assert np.isclose(scale, 1/.22)
+              widget.close()
+          print("AT-22: actual ipywidgets slider and 31 Matplotlib frames PASS")
+          PY
+      - name: Execute both canonical AT-23 listings and verify their mathematics
+        env:
+          MPLBACKEND: Agg
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          from unittest.mock import patch
+          import numpy as np
+          import matplotlib.pyplot as plt
+          from matplotlib.colors import to_rgba
+          from ipywidgets import FloatSlider, IntSlider
+
+          source, = Path("chapters/pl/algebraic_topology").glob("23-*.tex")
+          listings = re.findall(r"\\begin\{lstlisting\}\[language=Python\]\s*\n(.*?)\\end\{lstlisting\}",
+                                source.read_text(encoding="utf-8-sig"), re.S)
+          assert len(listings) == 2, "Unexpected number of AT-23 Python listings"
+          primitive, = [code for code in listings if "cumulative_trapezoid" in code]
+          boundary, = [code for code in listings if "edges = Counter()" in code]
+
+          primitive_frames = []
+          def capture_primitive():
+              fig = plt.gcf()
+              top, bottom = fig.axes
+              f, = top.lines
+              F, plateau = bottom.lines
+              primitive_frames.append((f.get_xdata().copy(), f.get_ydata().copy(),
+                                       F.get_ydata().copy(), plateau.get_ydata().copy()))
+              plt.close(fig)
+
+          namespace = {}
+          with patch.object(plt, "show", side_effect=capture_primitive):
+              exec(compile(primitive, str(source), "exec"), namespace)
+              widget = namespace["show"].widget
+              slider, = [c for c in widget.children if isinstance(c, FloatSlider)]
+              assert (slider.min, slider.max, slider.step) == (0, 2, .05)
+              slider.value = 2
+              for i in range(41):
+                  lam = i / 20
+                  before = len(primitive_frames)
+                  slider.value = lam
+                  assert len(primitive_frames) == before + 1, (lam, "no rendered frame")
+                  x, f, F, plateau = primitive_frames[-1]
+                  left = (x > -1.8) & (x < -.2)
+                  right = (x > .2) & (x < 1.8)
+                  np.testing.assert_allclose(f[~(left | right)], 0, atol=1e-12)
+                  assert np.all(f[left] >= 0) and np.all(f[right] <= 0)
+                  np.testing.assert_allclose(F[x < -1.8], 0, atol=1e-12)
+                  np.testing.assert_allclose(F[np.abs(x) < .1], 1, atol=1e-10)
+                  np.testing.assert_allclose(F[x > 1.8], 1-lam, atol=1e-10)
+                  np.testing.assert_allclose(plateau, 1-lam, atol=1e-12)
+                  np.testing.assert_allclose(np.trapezoid(f, x), 1-lam, atol=1e-10)
+              widget.close()
+          print("AT-23: actual FloatSlider and 41 compact-support primitive frames PASS")
+
+          frames = []
+          def capture_boundary():
+              fig = plt.gcf()
+              ax, = fig.axes
+              edges = {}
+              for artist in ax.texts:
+                  p, q = tuple(artist.xyann), tuple(artist.xy)
+                  assert (p, q) not in edges
+                  edges[(p, q)] = artist.arrow_patch.get_edgecolor()
+              frames.append((edges, len(ax.lines)))
+              plt.close(fig)
+
+          namespace = {}
+          with patch.object(plt, "show", side_effect=capture_boundary):
+              exec(compile(boundary, str(source), "exec"), namespace)
+              widget = namespace["show"].widget
+              slider, = [c for c in widget.children if isinstance(c, IntSlider)]
+              assert (slider.min, slider.max, slider.step) == (1, 8, 1)
+              slider.value = 8
+              for n in range(1, 9):
+                  before = len(frames)
+                  slider.value = n
+                  assert len(frames) == before + 1
+                  expected = {((i, 0), (i+1, 0)) for i in range(-n, n)}
+                  expected |= {((n, j), (n, j+1)) for j in range(n)}
+                  expected |= {((i+1, n), (i, n)) for i in range(-n, n)}
+                  expected |= {((-n, j+1), (-n, j)) for j in range(n)}
+                  edges, interior = frames[-1]
+                  assert set(edges) == expected, n
+                  # 4*n^2 triangular faces, 6*n boundary edges.
+                  assert interior == (12*n*n-6*n)//2, n
+                  for (p, q), color in edges.items():
+                      np.testing.assert_allclose(color, to_rgba(
+                          "red" if p[1] == q[1] == 0 else "orange"))
+              widget.close()
+          print("AT-23: actual IntSlider and eight oriented boundary frames PASS")
+          PY

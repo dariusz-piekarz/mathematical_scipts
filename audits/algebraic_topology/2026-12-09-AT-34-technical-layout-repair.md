@@ -1,0 +1,3 @@
+# AT-34 — lokalna korekta składu
+
+CI 48183472402: audyt strukturalny, audytor zależności i regresje PASS. Potrójna kompilacja zakończona, bramka FAIL: Overfull hbox 3.28508 pt, linie 2088–2097. Artefakt nieodebrany 16227708969. Przeniesiono listę danych twierdzenia thm:at-group-local-complex do wzoru wydzielonego; kolejność i wartości symboli niezmienione, odsyłacz identyczny. Odwrócenie tej zamiany daje tekst identyczny z odebranym blobem 1d1f9137c90ff56b7367cac10fa179a5dbe9f5da. Nowy blob c40d47af6909530992eb90251f72a8f6949217b8. Rejestry pozostają na poprzednim odebranym blobie do potwierdzenia CI i uzgodnienia technicznego; nie powtarzać audytów matematycznych. ITER6 nietknięty.

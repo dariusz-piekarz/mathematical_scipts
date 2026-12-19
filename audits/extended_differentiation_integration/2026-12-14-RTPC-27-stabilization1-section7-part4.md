@@ -1,0 +1,16 @@
+# RTPC-27 — pierwsza stabilizacja sekcji 7, partia 4 (14.12.2026)
+
+Przydział RTPC-DK01-27-2026-12-14, zgodny z raportem zakresu oraz poprzednim punktem wznowienia w stabilization1-section7-part3.md. Podstawa ITER6 7284c39f7b4fa66874330f2c8014a406356bcfb7; AGENTS 763afaeca98643e8f8aed77158cfb218cd010b2c, odczyt wskazanych standardów i planu globalnego. Źródło 848c0f1d67394550d70a8de917c21c8ff1010b3e, wiersze 3207–3331 znakowo identyczne z bezpośrednio pobranym blobem naprawy 9dad3ce707d92362e33568aee64b30777e1111ed. Nie zmieniono źródła.
+
+| Jednostka | R3 | S3 | Stabilizacja 1 |
+|---|---|---|---|
+| thm:birkhoff-vector-measure15b | PASS | PASS | PASS |
+| Tekst ciągły o nieskończonej wariacji (bez dodatkowej jednostki licznikowej) | PASS | PASS | PASS |
+
+Odczyt dowodu: ograniczenie do dowolnego zbioru mierzalnego jest całkowalne w sensie Birkhoffa według RTPC-23, także dla zbioru pustego. Hipotezy zupełnej przestrzeni z dodatnią miarą skończoną i Banacha nad tym samym ciałem odpowiadają twierdzeniu o hierarchii całek. Równość z całką Pettisa na każdym zbiorze daje tożsamość miar, zerowanie na zbiorze pustym i przeliczalną addytywność w normie; nie wymaga dodatkowego założenia o silnej mierzalności. Półwariacje identyczne z definicji, a wzór i jednostajna bezwzględna ciągłość wynikają z twierdzenia o półwariacji miary Pettisa. q_f określono dla funkcji całkowalnych w sensie Dunforda, co wynika z hierarchii. Rozkład na rozłączne różnice zbiorów i część wspólną, skalaryzacja całki, nierówność trójkąta i supremum po kuli jednostkowej przestrzeni sprzężonej dają oszacowanie normy przez q_f różnicy symetrycznej również dla ciała zespolonego i przestrzeni zerowej. Dobór delta z jednostajnego oszacowania działa dla dwóch dowolnych ciągów zbiorów, a nie jedynie przy ustalonym zbiorze. Typy, dziedziny, kwantyfikatory i oznaczenia są jawne. W uwadze atomowej zgodność danych oraz wartości całek po wszystkich zbiorach z RTPC-23 identyfikuje miarę z wcześniejszym przykładem w l2; skończony mierzalny podział przez singletony i resztę uzasadnia dolne oszacowanie wariacji, zaś skończoność półwariacji wynika z twierdzenia. Nie ponawiano rachunków historycznych.
+
+12/12 różnych celów odsyłaczy rozpoznano źródłowo: RTPC-23 39db9c77e4311609e37f6a24a9940400621965af (def:birkhoff15b, thm:birkhoff-basic15b, ex:birkhoff-not-bochner15b); FA-06 4979dd42f42c84bc97491a79baff40933fc080a5 (cor:norming); osiem celów lokalnych (def:vector-measure15b, def:vector-semivariation15b, thm:vector-integral-multipliers15b, thm:birkhoff-hierarchy15b, thm:pettis-vector-measure15b, thm:pettis-semivariation15b, def:vector-variation15b, rtpc:ex:ell2-exact-semivariation). Stos środowisk zbilansowany; jedna etykieta, jeden dowód. Bez nowego resolvera wykonawczego, CI/PDF i formalizacji E3/DG-01. Rejestry niezmienione; sprawdzono ich identyfikatory blobów w drzewie, nie przeprowadzono ponownego pełnego audytu rejestrów.
+
+Sekcja 7: 8/15 jednostek, 4/8 dowodów. Pierwsza stabilizacja: 32/49 teorii, 25/39 dowodów, 8/11 formalnych przykładów, 40/60 wszystkich jednostek. Sekcje 1–6 zakończone w pierwszym odczycie.
+
+**RTPC-27 — Następnie:** pierwsza stabilizacja sekcji 7, partia 5 — półnorma całkowalności skalarnej, iloraz normowany i operator całkowania; istniejąca uwaga. Bez ponawiania historycznych rachunków.

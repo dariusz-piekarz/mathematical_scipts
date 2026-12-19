@@ -1,0 +1,9 @@
+# OP14 — rozbudowa przykładów i cross-check AF32, 04.12.2026
+
+Commit źródłowy 703364c6224cb743fbd910149e70e201e7beeb39, blob 74d3701503c238394121572c240ce714b62f8dad.
+
+Porównano archiwum AF32 a58dbeb8cadcb280b14414c6e6d7fcd35a175baa: definicja miary spektralnej, model cykliczny wraz z jednoznacznością, całka funkcji prostych i ograniczonych borelowskich, twierdzenie spektralne z nieprzeliczalnymi sumami ortogonalnymi, nośnik i wartości własne, norma istotna i silna zbieżność, klasy operatorów, przykłady mnożenia i nieośrodkowości, rodzina spektralna, polarny rachunek dla normalnych i zwarty przypadek dyskretny zachowane i rozwinięte. Ogólny rozkład polarny i archiwalny przykład macierzy znajdują się w OP03, dodano oba odsyłacze. Definicje klas operatorów w OP02, ciągły rachunek w OP13. Wszystkie 12 aliasów AF32 do OP14 zachowane. Pełny odbiór AF32 wymaga jeszcze kontroli przekrojowej wszystkich celów i konsumentów.
+
+Nowy przykład E3 kontynuuje OP13: T=M_t ⊕ 2, K=[0,1]∪{2}. Jawna miara projekcyjna jest sumą prostą mnożenia przez charakterystyki i atomu w 2. Zweryfikowano aksjomaty i reprezentację T, wyznaczono miarę skalarną dla dowolnego wektora oraz dystrybuantę dla x=(1,1)/sqrt(2): połowa ciągła, połowa atomowa, skok rodziny operatorowej rzędu jeden. Dla g=chi_[0,1/2] ciągłe g_n z liniowym zejściem po prawej stronie dają g_n(T)→g(T) silnie, lecz norma różnicy stale jeden (przedział dodatniej miary, na którym różnica dowolnie bliska jedności). Przykład ilustruje oba główne twierdzenia bez rozszerzania zakresu. Zaktualizowano komentarz o aliasach.
+
+Kontrola statyczna: 790 wierszy, 14 unikalnych etykiet, 30 ref i 3 atlasref, brakujące cele: 0, bilans środowisk poprawny. Potwierdzono istnienie celów ME21 oraz LA14 i OP03/10/11/13. Nie uruchomiono lokalnej kompilacji, nie odebrano CI/PDF tej rewizji. Licznik czystych stabilizacji 0/2. 

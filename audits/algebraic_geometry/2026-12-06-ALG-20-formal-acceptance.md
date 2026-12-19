@@ -1,0 +1,9 @@
+# ALG-20 — formalny odbiór lokalny E3 i DG-01
+
+06.12.2026. Aktualny stan gałęzi przed zapisem: `23bd1b76f82950aa1b323b4052b200603ae7ce59`. Kanoniczny blob `858838fd5b94ac132e5f94320e3febdce69ae0d0` oraz osiem blobów zależności porównano z dowodami 2+1; wszystkie zgodne. Wejścia kompilacji ALG nie zmieniły się od integracji `9e4129f128fc5e9b095d897b80e115082a7a3963`. Nie powtarzano zaliczonych odczytów ani kompilacji. Odbiór merytoryczny: [raport](2026-12-06-ALG-20-skeptical-material-review.md), 36/36 sekcji, 221 jednostek, 141 dowodów, 40 oznaczonych przykładów i przykłady w tekście. Odbiór techniczny: [raport](2026-12-06-ALG-20-technical-review.md); dedykowane CI 47689655102, globalne ALG 47689654511, graf ALG w 47689865529/job 146209843944, manifesty 47690287999 oraz bramki notacji/terminologii/listingów PASS. PDF artefakt 16004483035, kontrola 111 stron rozdziału.
+
+## Rozdzielenie zakresów CI
+
+AGENTS.md §6 wymaga odpowiedniego pełnego CI dla końcowych źródeł i zależności kompilacji; stosujemy odbiór lokalny zgodnie z precedensem ALG-13 (2026-12-04-ALG-13-technical-acceptance.md). Właściwe pełne CI ALG oraz celowany test grafu zaliczone. W pełnym CI aplikacji 47689865529 było 41 niepowodzeń/12 pominięć, dotyczących innych zakresów; log indeksu wykazuje jedyny nierozwiązany odsyłacz AA-07 → AT-04, brak kolizji wewnątrz skryptu i brak nierozwiązanych odsyłaczy ALG-20. Test metryki nakładania się treści dotyczy AT–DG, a test przekrojowy odsyłacza TOP-13 → LA-22. Nie osłabiono bramek i nie oznaczono pełnego CI aplikacji jako PASS. Pozostają zadaniami odrębnych właścicieli i globalnego odbioru Biblioteki. Nie wymagamy ich naprawy przez sesję ALG do lokalnego nadania standardów.
+
+E3: E3; DG-01: verified. Zwolniono przydział ALG-20. Historyczne dowody zachowano. Następny uzgodniony rozdział: ALG-21, geometria toryczna. Globalny audyt ALG po zakończeniu uzgodnionej rozbudowy.

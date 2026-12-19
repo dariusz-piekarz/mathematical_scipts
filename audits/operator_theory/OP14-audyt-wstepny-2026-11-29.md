@@ -1,0 +1,5 @@
+# OP14 — audyt wstępny, 29.11.2026
+
+Migawka 5a5fb247e0601fa041e145bfdcb8e0bdff0ccd6d. Źródło AF32 42164826cae471ebcdbb01f9d76cf23a2be479c9; historyczne etykiety zachowane. Przeniesiono miary spektralne, model cykliczny, całkowanie, twierdzenie spektralne dla operatorów normalnych (także nieośrodkowe H), rachunek borelowski, nośnik, wartości własne, rodzinę spektralną i przypadek zwarty. Usunięto powtórzenie ogólnego rozkładu polarnego (OP03), zachowując identyfikację jego czynników przez rachunek borelowski. W przykładzie mnożenia odwołano się do OP10; w przypadku zwartym wykorzystano OP11 dla wszystkich wymiarów. Dopisano ograniczoność funkcjonału modelu cyklicznego i jawne konstrukcje funkcji ciągłych. Sprawdzono 13 etykiet, 21 wystąpień lokalnych odsyłaczy i 3 między skryptami; bilans środowisk poprawny. Kandydat nieaktywny, bez kompilacji, CI, PDF i pełnej kontroli archiwalnej.
+
+OP13: Polish mathematical terminology 46279759078: success; Mathematical library application checks 46279759166: in_progress; Operator theory book 46279759189: success dla aktywacji 4400e2a7750881ce59dfc1e99cabec721c0ffb82; kontrola wizualna otwarta.

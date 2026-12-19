@@ -1,0 +1,84 @@
+name: Algebraic geometry ALG-11 and volume II audit
+
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - '.github/workflows/algebraic-geometry-ch11-draft.yml'
+      - '.github/ci-requests/algebraic-geometry-ch11-draft.json'
+      - 'tools/tests/test_algebraic_geometry_monolith_sync.py'
+  workflow_dispatch:
+
+jobs:
+  audit-alg11-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow algebraic-geometry-ch11-draft --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - name: Validate source and volume registration
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          path = Path("chapters/pl/algebraic_geometry/11-schematy-sklejanie-i-wlasnosci-lokalne.tex")
+          s = path.read_text(encoding="utf-8")
+          labels = re.findall(r'\\label\{([^}]+)\}', s)
+          refs = re.findall(r'\\(?:ref|eqref|pageref)\{([^}]+)\}', s)
+          assert len(labels) == len(set(labels)), "Duplicate draft labels"
+          assert not set(refs) - set(labels), "Unresolved internal references"
+          assert s.count(r'\chapter{') == 1
+          assert s.count(r'\begin{proof}') >= 10
+          stack = []
+          for m in re.finditer(r'\\(begin|end)\{([^}]+)\}', s):
+              kind, env = m.groups()
+              if kind == 'begin':
+                  stack.append(env)
+              else:
+                  assert stack and stack.pop() == env, env
+          assert not stack, stack
+          driver = Path("books/pl/algebraic_geometry_volume_ii.tex")
+          assert driver.is_file()
+          assert str(path) in driver.read_text(encoding="utf-8")
+          print(f"Draft: {len(labels)} labels, {len(refs)} references; structural check PASS")
+          PY
+      - name: Validate volume I and II integration
+        run: python3 -m unittest discover -s tools/tests -p test_algebraic_geometry_monolith_sync.py
+      - name: Compile the canonical volume II
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: algebraic_geometry_volume_ii.tex
+          working_directory: books/pl
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+      - name: Validate PDF and final LaTeX log
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          p = Path("books/pl/algebraic_geometry_volume_ii")
+          assert p.with_suffix(".pdf").stat().st_size > 10000
+          s = p.with_suffix(".log").read_text(encoding="utf-8", errors="replace")
+          for pattern in (
+              r'LaTeX Warning: Reference .* undefined',
+              r'LaTeX Warning: Citation .* undefined',
+              r'There were undefined references',
+              r'Rerun to get cross-references right',
+              r'Label\(s\) may have changed',
+              r'(?m)^! ',
+          ):
+              assert not re.search(pattern, s), pattern
+          print("PDF and final reference check PASS")
+          PY
+      - name: Archive draft PDF and log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: algebraic-geometry-volume-ii-audit
+          path: |
+            books/pl/algebraic_geometry_volume_ii.pdf
+            books/pl/algebraic_geometry_volume_ii.log
+          if-no-files-found: warn

@@ -1,0 +1,160 @@
+name: Algebraic topology chapters 24-25 TeX audit
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - '.github/workflows/algebraic-topology-audit-ch23-24.yml'
+      - '.github/ci-requests/algebraic-topology-audit-ch23-24.json'
+      - 'application/tests/test_topology_chapters_23_24.py'
+  workflow_dispatch:
+
+jobs:
+  compile-reviewed-pair-with-prerequisite-chapters:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow algebraic-topology-audit-ch23-24 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - name: Install LaTeX and PDF inspection utilities
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-pictures texlive-lang-polish texlive-fonts-recommended lmodern poppler-utils
+      - name: Assemble 25-chapter dependency-complete audit
+        working-directory: books/pl
+        run: |
+          sed '/^\\begin{document}/,$d' algebraic_topology.tex > audit_at_23_24.tex
+          cat >> audit_at_23_24.tex <<'TEX'
+          \begin{document}
+          \tableofcontents
+          \input{../../chapters/pl/algebraic_topology/01-jezyk-i-podstawowe-konstrukcje-topologiczne.tex}
+          \input{../../chapters/pl/algebraic_topology/02-podstawy-algebry-abstrakcyjnej-grupy-pierscienie-i-moduly.tex}
+          \input{../../chapters/pl/algebraic_topology/03-algebra-homologiczna-moduly-kompleksy-i-ko-homologie.tex}
+          \input{../../chapters/pl/algebraic_topology/04-homotopia-nakrycia-i-komorkowe-modele-przestrzeni.tex}
+          \input{../../chapters/pl/algebraic_topology/05-homologia-przestrzeni.tex}
+          \input{../../chapters/pl/algebraic_topology/06-wyzsze-grupy-homotopii-i-zwiazek-z-homologia.tex}
+          \input{../../chapters/pl/algebraic_topology/07-fibracje-i-dlugi-ciag-homotopii.tex}
+          \input{../../chapters/pl/algebraic_topology/08-kohomologia-singularna-i-iloczyn-kubkowy.tex}
+          \input{../../chapters/pl/algebraic_topology/09-formy-rozniczkowe-orientacja-i-kohomologia-de-rhama.tex}
+          \input{../../chapters/pl/algebraic_topology/10-homologia-i-kohomologia-c-echa-od-pokryc-do-granic-przestrzeni.tex}
+          \input{../../chapters/pl/algebraic_topology/11-przeciecia-dualnosc-i-klasy-charakterystyczne.tex}
+          \input{../../chapters/pl/algebraic_topology/12-ciagi-spektralne-od-filtracji-do-fibracji-serre-a.tex}
+          \input{../../chapters/pl/algebraic_topology/13-przestrzenie-klasyfikujace-i-teoria-przeszkod.tex}
+          \input{../../chapters/pl/algebraic_topology/14-wieze-postnikowa-iloczyny-whiteheada-i-operacje-steenroda.tex}
+          \input{../../chapters/pl/algebraic_topology/15-operacje-kohomologiczne-naturalnosc-iloczyny-i-relacje.tex}
+          \input{../../chapters/pl/algebraic_topology/16-zawieszenie-twierdzenie-freudenthala-i-homotopia-stabilna.tex}
+          \input{../../chapters/pl/algebraic_topology/17-widma-i-uogolnione-teorie-kohomologii.tex}
+          \input{../../chapters/pl/algebraic_topology/18-konstrukcja-pontriagina-thoma-i-podstawy-teorii-kobordyzmow.tex}
+          \input{../../chapters/pl/algebraic_topology/19-homologia-morse-a-od-punktow-krytycznych-do-homologii-singular.tex}
+          \input{../../chapters/pl/algebraic_topology/20-stopien-indeks-punktu-stalego-i-twierdzenie-lefschetza.tex}
+          \input{../../chapters/pl/algebraic_topology/21-zwartosc-i-sklejanie-trajektorii-morse-a-podstawy-analityczne.tex}
+          \input{../../chapters/pl/algebraic_topology/22-indeks-pol-wektorowych-i-twierdzenie-poincarego-hopfa-z-brzegi.tex}
+          \input{../../chapters/pl/algebraic_topology/23-kohomologia-z-nosnikami-zwartymi-i-homologia-borel-moore-a.tex}
+          \input{../../chapters/pl/algebraic_topology/24-kohomologia-snopow-z-nosnikami-i-podstawy-dualnosci-verdiera.tex}
+          \input{../../chapters/pl/algebraic_topology/25-homologia-przeciec-snopy-perwersyjne-i-twierdzenie-o-rozkladzi.tex}
+          \end{document}
+          TEX
+      - name: Compile LaTeX until labels and auxiliary files stabilize
+        working-directory: books/pl
+        run: |
+          set -euo pipefail
+          aux_state() {
+            for suffix in aux toc out; do
+              if [ -f "audit_at_23_24.$suffix" ]; then
+                sha256sum "audit_at_23_24.$suffix"
+              fi
+            done
+          }
+          previous=""
+          stable=0
+          for pass in 1 2 3 4 5 6; do
+            log="audit_at_23_24_pass$pass.log"
+            pdflatex -interaction=nonstopmode -halt-on-error -file-line-error audit_at_23_24.tex > "$log"
+            current="$(aux_state)"
+            if [ "$pass" -ge 2 ] && [ -n "$current" ] && [ "$current" = "$previous" ] &&
+               ! grep -Eq 'Label\(s\) may have changed|Rerun to get cross-references right|Rerun to get outlines right|There were undefined references|LaTeX Warning: Reference .* undefined|undefined citations' "$log"; then
+              stable=1
+              break
+            fi
+            previous="$current"
+          done
+          cp "$log" audit_at_23_24_final.log
+          if [ "$stable" -ne 1 ]; then
+            echo "LaTeX labels or auxiliary files did not stabilize within six passes"; exit 1
+          fi
+          test -s audit_at_23_24.pdf
+          if grep -Eq 'There were undefined references|LaTeX Warning: Reference .* undefined|undefined citations' "$log"; then
+            echo "Unresolved reference or citation"; exit 1
+          fi
+          if grep -E 'Overfull \\hbox' "$log"; then
+            echo "Overfull horizontal TeX box found"; exit 1
+          fi
+          pdfinfo audit_at_23_24.pdf | grep -E '^Pages:'
+      - name: Upload PDF and compilation logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: algebraic-topology-audit-ch23-24-pdf
+          path: |
+            books/pl/audit_at_23_24.pdf
+            books/pl/audit_at_23_24.log
+            books/pl/audit_at_23_24_pass*.log
+            books/pl/audit_at_23_24_final.log
+          if-no-files-found: warn
+
+  regression-and-python-listing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate explicit CI request and exact checkout
+        if: github.event_name == 'push'
+        env:
+          CI_BEFORE: ${{ github.event.before }}
+        run: python3 tools/validate_ci_request.py --workflow algebraic-topology-audit-ch23-24 --before "$CI_BEFORE" --head "$GITHUB_SHA" --fetch-missing
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install listing runtime
+        run: python -m pip install numpy matplotlib ipywidgets
+      - name: Verify canonical listing style
+        run: python tools/sync_code_listings.py --check
+      - name: Run AT-24/24 regression tests
+        run: python -m unittest discover -s application/tests -p test_topology_chapters_23_24.py -v
+      - name: Execute AT-25 listing and test both slider values
+        env:
+          MPLBACKEND: Agg
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          import matplotlib.pyplot as plt
+          from ipywidgets import IntSlider
+          source, = Path("chapters/pl/algebraic_topology").glob("25-*.tex")
+          listings = re.findall(r"\\begin\{lstlisting\}\[language=Python\]\s*\n(.*?)\\end\{lstlisting\}", source.read_text(encoding="utf-8"), re.S)
+          assert len(listings) == 1, "Review listing coverage when adding a listing"
+          rendered = []
+          def capture():
+              fig = plt.gcf()
+              fig.canvas.draw()
+              rendered.append((fig.axes[0].get_title(), len(fig.axes[0].collections)))
+              plt.close(fig)
+          plt.show = capture
+          namespace = {}
+          exec(compile(listings[0], str(source), "exec"), namespace)
+          show = namespace["show"]
+          slider, = [w for w in show.widget.children if isinstance(w, IntSlider)]
+          assert (slider.min, slider.max, slider.step, slider.value) == (0, 1, 1, 0)
+          assert rendered and rendered[-1] == ("p(3) = 0", 3), rendered
+          rendered.clear()
+          slider.value = 1
+          assert rendered == [("p(3) = 1", 3)], rendered
+          rendered.clear()
+          slider.value = 0
+          assert rendered == [("p(3) = 0", 3)], rendered
+          print("AT-25 listing: real slider callbacks and both figures PASS")
+          PY

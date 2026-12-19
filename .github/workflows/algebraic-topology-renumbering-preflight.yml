@@ -1,0 +1,39 @@
+name: AT chapter renumbering preflight (read-only)
+
+on:
+  push:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+      - at-34-integration-staging
+      - at-rational-homotopy-integration-staging
+    paths:
+      - 'catalog/algebraic_topology_renumbering_preflight.json'
+      - 'tools/audit_algebraic_topology_renumbering.py'
+      - 'tools/audit_algebraic_topology_global.py'
+      - 'tools/tests/test_at_catalogue_scope.py'
+      - '.github/workflows/algebraic-topology-renumbering-preflight.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Regression tests for expandable AT catalogue
+        run: python -m unittest discover -s tools/tests -p 'test_at_catalogue_scope.py' -v
+      - name: Inventory sources without changing checkout
+        run: |
+          python tools/audit_algebraic_topology_renumbering.py
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: at-renumbering-preflight
+          path: at-renumbering-preflight.json
+          if-no-files-found: error

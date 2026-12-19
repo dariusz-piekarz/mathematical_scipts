@@ -1,0 +1,29 @@
+# LIE-02 — pierwsza stabilizacja przyrostowa i uzgodnienie pokrycia (08.12.2026)
+
+Źródło: `chapters/pl/lie_algebras/02-algebry-liego-twierdzenia-engela-i-liego.tex`, blob fcf00aa41c4eb011088e651b45d6ccfa54215125. Raport naprawczy: `audits/lie_algebras/2026-12-08-LIE-02-repair-and-historical-coverage.md`. Ponownie porównano bloki ze źródłem historycznym 5f1fe64e17ffb3133857890d8552cdf840ac6ff4: 13/13 dowodów identycznych, przykłady 3–5 identyczne, przykłady 1–2 doprecyzowane. Odczytano raporty AA-57 I–VIII; nie powtarzano historycznych enumeracji ani kompilacji.
+
+## Pierwszy czysty odczyt zmienionej teorii — 3/3 PASS
+- Własność ideału (wiersze 136–148): ślad komutatora dowolnej pary macierzy znika przez zamianę indeksów sumy. W szczególności [gl_n,sl_n] zawiera się w sl_n; jest to podprzestrzeń, więc spełnia podaną definicję ideału. Przypadek n=1 (ideał zerowy) jest objęty. Nazwa występuje po definicji, bez odwróconej zależności.
+- aa:prop:exp-derivation (271–319): D^0=I, t rzeczywiste, skończony wymiar nad R lub C zapewnia zupełność operatorów; majoranta skalarna exp(|t| ||D||), iloczyn Cauchy'ego z exp(-tD) daje I, uogólniona reguła Leibniza i bezwzględna zbieżność szeregu podwójnego uzasadniają zachowanie nawiasu. Sformułowanie nie wychodzi poza zakres dowodu, także dla algebry zerowej.
+- Definicja operatora nilpotentnego (506–531): m jest dodatnią liczbą całkowitą; definicja niezależna od wymiaru, nie myli nilpotentności operatora z dolnym szeregiem centralnym. Lemat używa dokładnie X^m=0; dla 2m-1 każdy składnik zawiera potęgę co najmniej m, również dla m=1. Brak nowych założeń w dalszym zastosowaniu.
+
+## Czysty odczyt zmienionych przykładów — 2/2 PASS
+- aa:prz:associative-lie: zakres i,j od 1 do n, analogicznie k,l dla jednostek tego samego stopnia. E_kl e_s=delta_ls e_k, a E_ij E_kl e_s=delta_ls delta_jk e_i; drugi iloczyn daje delta_li E_kj. Rozwinięcia Jacobiego znoszą się parami także w charakterystyce dwa. Doprecyzowanie nie zmienia historycznych rachunków.
+- aa:prz:classical-lie: ślad XY=ślad YX, z X^T B=-BX i Y^T B=-BY wynika [X,Y]^T B=BYX-BXY. Dla B=I lub J otrzymujemy właściwe warunki. W postaci blokowej R-R^T, P^T+S, -S^T-P, Q^T-Q mają poprawne znaki; S=-P^T, Q,R symetryczne dają n²+n(n+1)=n(2n+1). Ślad E_11=1; przekątna skośnie symetrycznej macierzy znika w charakterystyce zero. Dla n=1 sl_1=so_1=0 oraz sp_2=sl_2. Usunięcie terminu ideał przed definicją nie usuwa własności ani uzasadnienia. Rachunki historyczne zachowane.
+
+## Uzgodnienie historyczne DG-01 i E3
+AA-57 II, IV, V dokumentują szczegółowo oba centralne twierdzenia (Engel i Lie), flagę Engela i kontrolę hipotez, III i IV eksponentę. Nie ponawia się ich pełnego audytu. W raportach nie wszystkie pozostałe dowody mają równie szczegółowy indywidualny wielokrotny odczyt. Wykonano odczyt uzupełniający następujących ośmiu niezmienionych bloków:
+- aa:tw:lie-quotient: zmiana reprezentantów daje trzy składniki w ideale; liniowość i Jacobi przechodzą przez rzut; jądro homomorfizmu jest ideałem, obraz podalgebrą; indukowana mapa ma zerowe jądro i jest na obraz.
+- aa:prop:adjoint-lie: Jacobi daje [ad_x,ad_y](z)=ad_[x,y](z), liniowość wynika z dwuliniowości, jądro jest centrum; także w charakterystyce dwa.
+- aa:prop:lie-derivations: przy odejmowaniu DE i ED dwa mieszane składniki się znoszą; Jacobi daje derywacje wewnętrzne, a [D,ad_x](y)=[Dx,y] daje ideał.
+- aa:lem:lie-series: Jacobi dowodzi własności ideału nawiasu dwóch ideałów, inkluzja w przecięcie daje malejący charakter; indukcja po i dla wszystkich j wykorzystuje pary (i,j) i (i,j+1); wykładnik 2^k w szeregu pochodnym wynika z sumowania indeksów.
+- aa:prop:lie-series-images: monotoniczność nawiasu daje inkluzje dla podalgebr; liniowość i zachowanie nawiasu dają f([U,W])=[f(U),f(W)], surjektywność zapewnia równość początkowych wyrazów.
+- aa:lem:engel-ad: L_X i R_X komutują na mocy łączności; we wzorze dwumianowym dla 2m-1 jedna potęga X jest zerowa; brak założenia charakterystyki zero.
+- aa:cor:lie-flag: dla V=0 baza pusta; dla dodatniego wymiaru niezmiennicza prosta i reprezentacja ilorazowa dają flagę przez przeciwobrazy. Komutator górnotrójkątnych ma zerową przekątną, a kombinacja liniowa zachowuje tę własność.
+- aa:cor:lie-derived-nilpotent: reprezentacja ad spełnia hipotezy Liego; dla x z ideału pochodnego ad_x jest ściśle górnotrójkątny, d-ta potęga zerowa; ograniczenie do ideału to jego własny operator dołączony, więc stosuje się Engel. Przypadek zerowy obsłużony.
+Odczyt bez korekt. Wraz z odczytem naprawczym stanowi dwa bieżące czyste odczyty w tym zakresie; odrębne sceptyczne potwierdzenie tych ośmiu pozostaje otwarte (nie przypisuje się historycznemu statusowi STABILNY automatycznego 2+1).
+
+Trzy identyczne przykłady: macierze trójkątne (AA-57 III: 437 wyrazów szeregów, 65780 konstrukcji; zakres n=1 i n>=2 potwierdzony), Heisenberg i sl2 (AA-57 IV–V: centrum, pochodna i reprezentacje; uzupełniający odczyt: [x,y]=z, [u,x]=-bz, [u,y]=az, centrum Kz, drugi wyraz centralny Kz, trzeci zero; [h,e]=2e, [h,f]=-2f, [e,f]=h, w charakterystyce zero 2 jest odwracalne, więc pochodna to całe sl2), hipotezy Liego (AA-57 II: 11 charakterystyk; nad R t²+1 bez pierwiastka, w K[t]/(t^p) różniczkowanie zachowuje ideał, [Y,X]=I, pochodna KI, wspólny wektor własny prowadzi do sprzeczności). Rachunki zachowane; uzupełniono czysty odczyt Heisenberga/sl2, jego odrębne sceptyczne potwierdzenie pozostaje otwarte. Nie powtarzać enumeracji pozostałych przykładów.
+
+## Stan
+TeX niezmieniony. Trzy zmienione jednostki teorii 1/2+1, dwa zmienione przykłady 1/1+1. Formalne E3/DG-01, manifest, aktualny CI i PDF nadal otwarte. Następnie druga stabilizacja trzech jednostek, sceptyczny odbiór dwóch zmienionych przykładów i uzupełniający sceptyczny odbiór Heisenberga/sl2; osobno sceptyczny odbiór zmienionej teorii i ośmiu wskazanych dowodów. Nie uruchomiono dodatkowego CI.

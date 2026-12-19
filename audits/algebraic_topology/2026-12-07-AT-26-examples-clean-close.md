@@ -1,0 +1,7 @@
+# AT-26 — domknięcie czystego audytu przykładów (1+1)
+
+2026-12-07. Źródło: chapters/pl/algebraic_topology/26-wariacje-struktur-hodge-a-koneksja-gaussa-manina-i-degeneracje.tex, blob 821ef7a76bac1bb4b8fbd6e857bfed3747ef4c79; HEAD fe159519589381e2e1eb25a5cd89e229a1409af0. AT-11 i AT-25 zgodne z raportem theory-close-examples-clean-01. Odczyt AGENTS, standardów, planu globalnego, inwentaryzacji i rejestrów; wcześniejsze cztery czyste odczyty udokumentowano w 2026-12-07-AT-26-theory-close-examples-clean-01.md. Odrębny plan lokalny nie został odnaleziony w dotychczasowym przeglądzie.
+
+Piąty przykład (ex:xv-central-limit): porównano jego aktualną hipotezę z ex:nodal-mhs-xiv w AT-25. Nieredukowalność, rzutowość, wymierność i dokładnie jeden zwyczajny węzeł są jawne po ostatniej korekcie. W AT-25 normalizacja P¹ i dwa przeciwobrazy węzła prowadzą do jednowymiarowego kojądra wagi 0 w dokładnym ciągu mieszanych struktur Hodge'a. Zastosowanie wyniku jest poprawne bez dodatkowego założenia o gładkości całkowitej przestrzeni. Dla gładkiego włókna rodzina jest algebraiczna i rzutowa nad przebitym dyskiem, monodromia nieidentycznościowa i unipotentna; użycie LMHS w wadze 1 i lematu rzędu dwa jest uzasadnione. Rachunki wag oraz wymiarów zachowano z repair-02, nie powtarzano ich od podstaw. Jasno odróżniono H¹ włókna centralnego od granicznej struktury na H¹ gładkiego włókna. PASS bez zmian źródła.
+
+Czysty audyt 5/5, w tym 4/5 na tym samym blobie z poprzedniego raportu. Sceptyczny odczyt odrębny. Formalne E3, DG-01 i odbiór techniczny jeszcze otwarte.

@@ -1,0 +1,13 @@
+# AL-01 — drugi odczyt stabilizacyjny, 06.12.2026
+
+Blob 4b7321ad2b793b54e511bf42e7a52bebe1c10f03. Kontynuacja odczytu linii 1–350 udokumentowanego w 2026-12-06-AL-02-cardinal-and-quotient-repair.md; w bieżącej iteracji odczytano linie 350–1779 z nakładkami. Bez zmian źródła, wynik 2/2. To drugi odczyt, nie odrębny odbiór sceptyczny.
+
+Kontrolowano: domknięcie i niepustość przecięć i sum skierowanych; minimalne pokrycie skończone i kontrprzykład nad F2; rozróżnienie sumy algebraicznej i mnogościowej; minimalność span oraz rozdzielenie składników; skończony nośnik, różne indeksy i kryteria niezależności; dołączanie wektorów i powtórzenia; Steinitz (indukcja po pozycjach, r>m, puste rodziny); równość mocy baz skończonych; uzupełnianie i wymiar podprzestrzeni; wszystkie rachunki współrzędnych; nieskończone bazy, łańcuchy puste i niepuste, dwa zastosowania Zorna, niezależność obu baz wielomianowych, izomorfizm współrzędnych Hamela oraz przypadek I pustego; kryteria bazy i rekurencja Fibonacciego. Odczytano źródła rysunków, nie render. Pierwsze sekcje sprawdzono w poprzednim etapie tego samego odczytu. Nie stwierdzono konieczności zmian. AA-16 c0ccd6903a604d28fa98c2e536dae5643c2561ef i LST-26 a67f45006dcf0a40cdb5d8b7b6f7b7d2947fa4d2 bez zmian względem wcześniejszej kontroli celów odsyłaczy.
+
+## AL-02 — początek pierwszego odczytu
+Blob 1c73ece0e8677c04b029b49effb15c2ee9608454. Odczyt linii 1–240: definicje sum i mocy, lemat nośników, iniekcja przez najmniejszy indeks i numer elementu, argument najmniejszego kontrprzykładu dla iloczynu z omega. Sprawdzono dobry porządek leksykograficzny, odcinek poprzedników zawarty w (beta+1)×omega, bijekcję dla nieskończonego ordynału następnika, przypadek przeliczalny i minimalność kontrprzykładu, dwa zawierania kardynalne, równoliczność baz i przykład ciągów. Argument poprawny. LST-26, LST-27 6e84cc1c9e350373c0b075616688e892433ae3d4 i LST-28 5df4256e45e73006a5e9f47b78e6a26138d1ad79 bez zmian. Pełny odczyt pozostaje otwarty (0/2). Kwestia kanonicznego właściciela argumentu kardynalnego nadal otwarta.
+
+## AL-03 — rozpoczęty odczyt
+Blob 738c2db95e6006ea7e1007e46ef70e70fc141298. Linie 1–330: liniowość, kryterium jednej kombinacji, zerowy wektor, indukcja dla sum skończonych, przykłady współrzędnych i nieliniowości, przedłużanie z bazy i zgodność na generatorach (pusta baza/zbiór), przesunięcia wielomianów, jądro, obraz, obrazy rozpiętości i przeciwobrazy. Bez koniecznych zmian w odczytanej części; odbiór pozostałych sekcji otwarty. AL-04 bez zmian.
+
+Brak nowego CI, kompilacji, kontroli wizualnej PDF. Brak formalnego E3/DG-01. Nie zmieniano źródeł matematycznych.

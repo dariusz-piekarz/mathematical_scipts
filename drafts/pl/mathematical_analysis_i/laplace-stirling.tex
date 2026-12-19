@@ -1,0 +1,206 @@
+% Projekt AM1-35. Docelowo po sekcji o całce Gaussa i funkcji błędu,
+% przed sekcją o całkach Fresnela. Odbiór przed integracją.
+\section{Metoda Laplace'a i wzór Stirlinga}
+
+W całce funkcji postaci $g(t)e^{\lambda\varphi(t)}$ dla dużych dodatnich
+$\lambda$ szczególne znaczenie mają punkty, w których $\varphi$ osiąga
+największą wartość. Jeżeli maksimum jest jedyne i druga pochodna
+w tym punkcie jest ujemna, przybliżenie kwadratowe prowadzi do całki
+Gaussa. Wykażemy dokładną zależność asymptotyczną, a następnie
+wykorzystamy ją do oszacowania funkcji Gamma i silni.
+
+\begin{twierdzenie}[Metoda Laplace'a na przedziale zwartym]
+\label{ma1:thm:laplace-asymptotic-compact}
+Niech $a<b$, $\varphi\colon[a,b]\to\R$ będzie ciągła, a
+$g\colon[a,b]\to\R$ będzie ciągła. Załóżmy, że $\varphi$ osiąga swoje
+jedyne maksimum w punkcie $c\in(a,b)$, jest klasy $C^2$ w otoczeniu
+$c$ i $\varphi''(c)<0$. Dla $\lambda\to+\infty$ zachodzi
+\[
+ \sqrt{\lambda}\,e^{-\lambda\varphi(c)}
+ \int_a^b g(t)e^{\lambda\varphi(t)}\,\dd t
+ \longrightarrow
+ g(c)\sqrt{\frac{2\pi}{-\varphi''(c)}}.
+\]
+Jeżeli ponadto $g(c)\ne0$, to
+\[
+ \int_a^b g(t)e^{\lambda\varphi(t)}\,\dd t
+ \sim g(c)e^{\lambda\varphi(c)}
+       \sqrt{\frac{2\pi}{-\lambda\varphi''(c)}}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Oznaczmy $A=-\varphi''(c)>0$ i
+$h(t)=\varphi(t)-\varphi(c)$. Ponieważ maksimum jest wewnętrzne, a $\varphi$ jest różniczkowalna w $c$, twierdzenie Fermata \ref{ma1:thm:fermat} daje
+$\varphi'(c)=0$. Wzór Taylora z resztą Peana \ref{ma1:thm:taylor-peano} dla $n=2$ (pochodne istnieją w otoczeniu $c$) daje dla $v\to0$
+\[
+ h(c+v)=-\frac A2 v^2+v^2 r(v),\qquad r(v)\longrightarrow0,
+\]
+gdzie przyjmujemy $r(0)=0$. Wybieramy $\delta>0$ tak, aby
+$[c-\delta,c+\delta]\subset(a,b)$ leżał w otoczeniu klasy $C^2$
+oraz $|r(v)|\le A/4$ dla $|v|\le\delta$. Wtedy
+$h(c+v)\le-Av^2/4$.
+
+Zbiór $K=[a,c-\delta]\cup[c+\delta,b]$ jest zwarty i nie zawiera
+$c$. Ciągła funkcja $h$ osiąga na nim maksimum $-\eta<0$, gdyż
+$c$ jest jedynym punktem maksymalnym $\varphi$.
+Niech $M=\max_{t\in[a,b]}|g(t)|$. Moduł wkładu obu przedziałów
+zewnętrznych do znormalizowanej całki nie przekracza
+\[
+ M(b-a)\sqrt{\lambda}\,e^{-\lambda\eta}
+ \longrightarrow0.
+\]
+Granica wynika z przewagi wzrostu funkcji wykładniczej nad potęgą (twierdzenie \ref{ma1:thm:elementary-growth-limits}, $p=1/2$ i wykładnik $\eta>0$).
+
+Na pozostałym przedziale podstawiamy $u=\sqrt{\lambda}(t-c)$.
+Dla $\lambda>0$ otrzymujemy
+\[
+ \sqrt{\lambda}\int_{c-\delta}^{c+\delta}g(t)e^{\lambda h(t)}\,\dd t
+ =\int_{-\delta\sqrt{\lambda}}^{\delta\sqrt{\lambda}}
+   g(c+u/\sqrt{\lambda})
+   \exp\bigl(-Au^2/2+u^2r(u/\sqrt{\lambda})\bigr)\,\dd u.
+\]
+Na przedziale całkowania moduł funkcji podcałkowej jest ograniczony
+przez $Me^{-Au^2/4}$. Dla ustalonego $R>0$ i
+$\lambda>(R/\delta)^2$ przedział $[-R,R]$ mieści się w przedziale
+całkowania. Na $[-R,R]$ argument $c+u/\sqrt{\lambda}$ dąży
+jednostajnie do $c$, a składnik $u^2r(u/\sqrt{\lambda})$ dąży
+jednostajnie do zera: jego moduł nie przekracza
+$R^2\sup_{|v|\le R/\sqrt{\lambda}}|r(v)|$, które dąży do zera.
+Ciągłość $g$ w $c$ i ciągłość jednostajna funkcji wykładniczej
+na ograniczonym przedziale argumentów dają jednostajną zbieżność
+funkcji podcałkowej do $g(c)e^{-Au^2/2}$ na $[-R,R]$.
+Twierdzenie \ref{ma1:thm:riemann-uniform-limit} stosujemy tam
+do funkcji ciągłych (lub do dowolnego ciągu parametrów
+$\lambda\to+\infty$).
+
+Oba ogony całki po podstawieniu, poza $[-R,R]$, mają łączny
+moduł nie większy niż
+\[
+ 2M\int_R^\infty e^{-Au^2/4}\,\dd u.
+\]
+Tym samym wyrażeniem ograniczamy moduł obu ogonów całki granicznej,
+ponieważ $|g(c)|\le M$ i $e^{-Au^2/2}\le e^{-Au^2/4}$.
+Całka majoranty jest zbieżna na mocy twierdzenia
+\ref{ma1:thm:gaussian-integral} ($A/4>0$). Dla danego
+$\varepsilon>0$ najpierw wybieramy $R$ tak duże, by każde z tych
+dwóch oszacowań było mniejsze od $\varepsilon/3$, a potem wybieramy
+$\lambda$ tak duże, by różnica całek na $[-R,R]$ miała moduł
+mniejszy od $\varepsilon/3$. Z nierówności trójkąta wynika
+zbieżność całki po podstawieniu do
+\[
+ g(c)\int_{-\infty}^{\infty} e^{-Au^2/2}\,\dd u
+ =g(c)\sqrt{2\pi/A}.
+\]
+Wraz z zanikiem wkładu przedziałów zewnętrznych daje to pierwszą
+tezę. Jeśli $g(c)\ne0$, granica jest niezerowa; podzielenie
+przez tę granicę daje równoważność asymptotyczną.
+\end{proof}
+
+\begin{przyklad}[Maksimum kwadratowe i znikający czynnik]
+\label{ma1:ex:laplace-quadratic}
+Niech $\varphi(t)=1-t^2$ na $[-1,1]$.
+Funkcja jest klasy $C^2$, ma jedyne maksimum w $c=0$,
+a $\varphi''(0)=-2$. Dla $g(t)=1$ wszystkie założenia
+twierdzenia \ref{ma1:thm:laplace-asymptotic-compact} zachodzą
+i $g(0)=1$. Otrzymujemy
+\[
+ \int_{-1}^1 e^{\lambda(1-t^2)}\,\dd t
+ \sim e^\lambda\sqrt{\pi/\lambda}
+ \qquad(\lambda\to+\infty).
+\]
+Można to sprawdzić bezpośrednio: podstawienie $u=\sqrt{\lambda}t$
+daje po pomnożeniu przez $\sqrt{\lambda}e^{-\lambda}$
+całkę $\int_{-\sqrt{\lambda}}^{\sqrt{\lambda}}e^{-u^2}\,\dd u$,
+która dąży do $\sqrt{\pi}$ z twierdzenia
+\ref{ma1:thm:gaussian-integral}.
+Jeżeli zamiast tego wybierzemy $g(t)=t$, to $g$ jest ciągła,
+lecz $g(0)=0$. Funkcja podcałkowa jest nieparzysta, więc całka
+na $[-1,1]$ wynosi zero dla każdego $\lambda>0$
+(podstawienie $t=-u$ na $[-1,0]$ znosi całkę na $[0,1]$).
+Pierwsza teza twierdzenia nadal zachodzi, ale nie można zapisać
+równoważności asymptotycznej z prawą stroną równą zeru,
+ponieważ wymaga ona ilorazu o niezerowym mianowniku.
+\end{przyklad}
+
+\begin{twierdzenie}[Wzór Stirlinga]
+\label{ma1:thm:stirling-gamma}
+Dla rzeczywistego $s\to+\infty$ zachodzi
+\[
+ \Gamma(s+1)\sim\sqrt{2\pi s}\,(s/e)^s.
+\]
+W szczególności dla dodatnich liczb całkowitych $n\to\infty$
+\[
+ n!\sim\sqrt{2\pi n}\,(n/e)^n.
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla $s>0$ podstawienie $x=st$ na obciętych przedziałach
+definicji Gamma i przejście do obu granic niewłaściwych
+dają (całka jest zbieżna na mocy twierdzenia
+\ref{ma1:thm:gamma-properties})
+\[
+ \Gamma(s+1)=s^{s+1}e^{-s}\int_0^\infty e^{s\psi(t)}\,\dd t,
+ \qquad \psi(t)=\log t-t+1\quad(t>0).
+\]
+Istotnie $(st)^se^{-st}s=s^{s+1}e^{-s}e^{s\psi(t)}$.
+Mamy $\psi(1)=0$, $\psi'(t)=1/t-1$, $\psi''(t)=-1/t^2$.
+Pochodna jest dodatnia dla $0<t<1$, zerowa w $1$ i ujemna
+dla $t>1$. Z twierdzenia \ref{ma1:thm:derivative-monotonicity} o znaku pochodnej (stosowanego na zwartych podprzedziałach $(0,1]$ i $[1,\infty)$) wynika, że
+$\psi$ ma jedyne maksimum w $1$. Ponadto $\psi''(1)=-1$.
+Na $[1/2,3/2]$ stosujemy twierdzenie
+\ref{ma1:thm:laplace-asymptotic-compact} do funkcji $\psi$
+i $g(t)=1$: obie są ciągłe, $\psi$ jest klasy $C^2$,
+maksimum jest wewnętrzne, a $g(1)=1$. Stąd
+\[
+ \sqrt{s}\int_{1/2}^{3/2} e^{s\psi(t)}\,\dd t
+ \longrightarrow\sqrt{2\pi}.
+\]
+Nie stosujemy twierdzenia bezpośrednio na $(0,\infty)$:
+trzeba jeszcze oszacować oba ogony. Na $(0,1/2]$ mamy
+$\psi(t)\le\psi(1/2)<0$ przez monotoniczność. Z porównania
+całek niewłaściwych
+\[
+ 0\le \int_0^{1/2} e^{s\psi(t)}\,\dd t
+ \le \frac12 e^{s\psi(1/2)}.
+\]
+Na $[3/2,\infty)$ mamy $\psi'(t)\le-1/3$. Twierdzenie
+Lagrange'a \ref{ma1:thm:lagrange} stosujemy na $[3/2,t]$ dla $t>3/2$, ponieważ $\psi$ jest tam ciągła i różniczkowalna we wnętrzu. Otrzymujemy
+$\psi(t)\le\psi(3/2)-(t-3/2)/3$; dla $t=3/2$ zachodzi
+równość. Zatem przez porównanie i całkowanie wykładniczej
+\[
+ 0\le\int_{3/2}^{\infty}e^{s\psi(t)}\,\dd t
+ \le e^{s\psi(3/2)}\int_{3/2}^{\infty}e^{-s(t-3/2)/3}\,\dd t
+ =\frac3s e^{s\psi(3/2)}.
+\]
+Ponieważ $\psi(1/2)<0$ i $\psi(3/2)<0$, oba oszacowania po
+pomnożeniu przez $\sqrt{s}$ dążą do zera. Z addytywności
+całek wynika
+\[
+ \sqrt{s}\int_0^\infty e^{s\psi(t)}\,\dd t\longrightarrow\sqrt{2\pi}.
+\]
+Po wstawieniu do wzoru na Gamma otrzymujemy
+$\Gamma(s+1)/[\sqrt{2\pi s}(s/e)^s]\to1$.
+Dla $s=n$ tożsamość $\Gamma(n+1)=n!$ z twierdzenia
+\ref{ma1:thm:gamma-properties} daje drugą tezę.
+\end{proof}
+
+\begin{przyklad}[Centralny współczynnik dwumianowy]
+\label{ma1:ex:stirling-central-binomial}
+Dla liczby całkowitej $n\ge1$ niech
+$b_n=\binom{2n}{n}=(2n)!/(n!)^2$. Wzór Stirlinga stosujemy
+do $2n$ i do $n$; obie zmienne dążą do nieskończoności.
+Zapiszmy $q_m=m!/[\sqrt{2\pi m}(m/e)^m]$ dla $m\ge1$.
+Mamy $q_m>0$ i $q_m\to1$. Wówczas
+\[
+ b_n
+ =\frac{q_{2n}}{q_n^2}
+   \frac{\sqrt{4\pi n}\,(2n/e)^{2n}}
+        {2\pi n\,(n/e)^{2n}}
+ =\frac{q_{2n}}{q_n^2}\,\frac{4^n}{\sqrt{\pi n}}.
+\]
+Iloraz $q_{2n}/q_n^2$ dąży do $1$, ponieważ mianownik
+dąży do $1\ne0$. Stąd
+$\binom{2n}{n}\sim4^n/\sqrt{\pi n}$.
+W szczególności $b_n/4^n\to0$, ponieważ $1/\sqrt{\pi n}\to0$, a $q_{2n}/q_n^2\to1$. Dla $n=0$ współczynnik wynosi $1$,
+ale równoważność asymptotyczna dotyczy jedynie $n\to\infty$.
+\end{przyklad}

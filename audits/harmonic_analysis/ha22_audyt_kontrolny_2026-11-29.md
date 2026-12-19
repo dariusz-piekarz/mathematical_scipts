@@ -1,0 +1,7 @@
+# HA-22 — kontrola końcowa i aktywacja
+
+CI 46291415255 oraz 46291779761 zakończone success. W drugim przebiegu (job 141436775333) potwierdzono identyczny blob 96fc007259a2694208fc013abbc38f50285320e0, 8 testów, 666 rozdziałów globalnego indeksu i 1073 poprawne odsyłacze czytelnicze, 0 błędnych. Zmiana liczby rozdziałów i odsyłaczy względem pierwszej próby dotyczy globalnego stanu równoległych prac, nie źródła HA22. Kompilacja AF, DT, HA, TOC i końcowy log PASS. Pierwszą kontrolę wizualną odnotowano w raporcie stabilizacji.
+
+Kontrola matematyczna: porównano całe źródło z wersją po trzech audytach (3f5ebed); jedyna różnica to wydzielenie wzoru całki dla wag potęgowych, bez zmiany matematycznej. Ponownie przejrzano krytyczne przejścia: faktoryzację względem w i sigma oraz wykładnik p-1 w dowodzie maksymalnym; zagnieżdżenie rozkładów i zbieżność szeregu w odwrotnej nierówności Höldera; skończoność I(R), absorpcję i granicę Feffermana–Steina; wybór q,s z p>sq i kontrolę ogona bez zakładania ważonej ograniczoności CZ. Nie stwierdzono potrzeby zmian źródła. Kontrola jest ponownym przeglądem przez tego samego asystenta, nie recenzją niezależnego eksperta.
+
+Aktywacja przenosi dokładny blob do chapters/pl/harmonic_analysis/22-wagi-muckenhoupta.tex, zachowuje 23 etykiety, aktualizuje katalog, manifest, master i plany, usuwa roboczy plik i tymczasowy workflow. Bez modyfikacji historycznego snapshotu. Regresje po aktywacji oczekują.
