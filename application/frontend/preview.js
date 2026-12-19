@@ -671,7 +671,7 @@ const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
   "LA-14": {"alg_14_eigenvectors.html":"def:lin14-wlasne"},
   "LA-15": {"alg_13_gram_schmidt.html":"thm:lin15-qr","alg_15_qr.html":"prz:lin15-qr","alg_15_svd.html":"prz:lin15-svd"},
   "LA-20": {"alg_17_jordan.html":"def:lin17-jordan-chain"},
-  "LA-25": {"alg_22_grassmann.html":"fig:lin29-grass-wykres"},
+  "LA-25": {"alg_22_grassmann.html":"fig:lin29-grass-normalne"},
   "LA-09": {"al_09_quadratic_forms.html":"prz:lin9-elipsa-metryka"},
   "LA-17": {"al_17_gershgorin.html":"ex:lin-spectral-gershgorin"},
   "HA-02": {"ha_dirichlet.html":"prop:dt-series-dirichlet","ha_gibbs.html":"ex:dt-fourier-jump-values"},
