@@ -313,6 +313,8 @@ function buildProsePreview(container, source, moduleId) {
 // Only explicitly registered repository figures can be opened.
 // TeX listings are inspected for a literal identifier, never evaluated.
 const ATLAS_AM2_PLOTS=Object.freeze({
+  "ME-06":["me_06_quadratic_simple_archive.html"],
+  "ME-17":["me_17_lebesgue_decomposition_archive.html"],
   "TG-03":["tg_03_biquadratic_lattice_archive.html"],
   "TG-09":["tg_09_cyclotomic_eight_archive.html"],
   "TG-10":["tg_10_frobenius_f8_archive.html"],
@@ -382,7 +384,7 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'AF-07':["af_07_polar.html","af_07_separation.html"],
   'AF-09':["af_09_krein_milman.html"],
   'AA-25':["aa_25_cube.html","aa_25_diagonals.html"],
-  'AA-26':["aa_26_quaternions.html","aa_26_cover.html","aa_26_binary.html"],
+  'AA-26':["aa_26_quaternions.html","aa_26_cover.html"],
   'AA-06':["aa_06_semidirect.html"],
   'AA-07':["aa_07_cayley.html","aa_07_decomposition.html"],
   'AA-02':'aa_02_cosets.html',
@@ -496,6 +498,8 @@ const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
   'P1-14':'ch:martyngaly'
 });
 const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
+  "me_06_quadratic_simple_archive.html":"Aproksymacja x² przez kwantyzację wartości funkcji",
+  "me_17_lebesgue_decomposition_archive.html":"Rozkład Lebesgue’a: przykład z jednym atomem",
   "tg_03_biquadratic_lattice_archive.html":"Odpowiedniość Galois: kraty podgrup i ciał pośrednich",
   "tg_09_cyclotomic_eight_archive.html":"Automorfizmy ciała ósmych pierwiastków z jedynki",
   "tg_10_frobenius_f8_archive.html":"Orbity automorfizmu Frobeniusa w ciele ośmioelementowym",
@@ -612,14 +616,13 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   'af_07_polar.html':'Kula i jej zbiór polarny',
   'af_07_separation.html':'Oddzielanie zbiorów wypukłych',
   'af_09_krein_milman.html':'Punkty ekstremalne i otoczka wypukła',
-  'aa_25_cube.html':'Iloczyn półprosty',
-  'aa_25_diagonals.html':'Graf Cayleya grupy wolnej',
-  'aa_26_quaternions.html':'Rozkład paradoksalny grupy wolnej',
-  'aa_26_cover.html':'Obroty sześcianu',
-  'aa_26_binary.html':'Działanie na przekątnych sześcianu',
-  'aa_06_semidirect.html':'Kwaterniony i obroty',
-  'aa_07_cayley.html':'Nakrycie SU(2) → SO(3)',
-  'aa_07_decomposition.html':'Binarna grupa tetraedralna',
+  'aa_25_cube.html':'Obroty sześcianu',
+  'aa_25_diagonals.html':'Działanie obrotów na przekątnych sześcianu',
+  'aa_26_quaternions.html':'Kwaterniony i obroty',
+  'aa_26_cover.html':'Nakrycie SU(2) → SO(3)',
+  'aa_06_semidirect.html':'Iloczyn półprosty',
+  'aa_07_cayley.html':'Graf Cayleya grupy wolnej',
+  'aa_07_decomposition.html':'Rozkład paradoksalny grupy wolnej',
   'aa_02_cosets.html':'Warstwy w grupie Z₁₂',
   'aa_03_dihedral.html':'Działanie grupy dihedralnej',
   'az1_47_domain.html':'Gamma, beta i poligamma',
@@ -694,6 +697,8 @@ function atlasPlotModuleId(moduleId){
   return typeof moduleId==='string'?moduleId.replace(/^TOP-/, 'AT-'):'';
 }
 const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
+  "ME-06":{"me_06_quadratic_simple_archive.html":"thm:simple-up"},
+  "ME-17":{"me_17_lebesgue_decomposition_archive.html":{"environmentLine":"\\begin{przyklad}[Rozkład dyskretno-ciągły]"}},
   "TG-03":{"tg_03_biquadratic_lattice_archive.html":"aa:prz:biquadratic-galois-lattice"},
   "TG-09":{"tg_09_cyclotomic_eight_archive.html":"aa:prz:cyclotomic-eight"},
   "TG-10":{"tg_10_frobenius_f8_archive.html":"aa:prz:finite-cubics"},
@@ -780,8 +785,7 @@ const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
   },
   "AA-26": {
     "aa_26_quaternions.html": "aa:st:binary-quaternions",
-    "aa_26_cover.html": "aa:tw:binary-unitary",
-    "aa_26_binary.html": "aa:def:binary-exceptional"
+    "aa_26_cover.html": "aa:tw:binary-unitary"
   },
   "AF-06": {
     "af_06_hahn_banach.html": "thm:hb-normed"
@@ -908,7 +912,7 @@ function addAtlasPlotHost(parent,id,moduleId,origin){
   const is2D=['at_22_compact_support.html','at_22_borel_moore.html','at_21_annulus_field.html','at_19_fixed_index.html','at_11_intersection.html','at_08_cup.html','at_05_homology.html','at_04_covering.html','at_04_homotopy.html','alg_17_jordan.html','alg_15_qr.html','alg_15_svd.html','alg_14_eigenvectors.html','am2_26_lagrange.html','am2_40_divcurl.html','am2_29_oscillations.html','am2_29_cantor.html','am2_30_jacobian.html','am2_39_circulation.html','am2_40_green.html'].includes(id);
   const plotKind=origin==='atlas'||id.startsWith('rp2_')?'wykres':is2D?'wykres 2D':'wykres 3D';
   const caption=ATLAS_CHAPTER_PLOT_TITLES[id]||title;
-  const standalone=["tg_03_biquadratic_lattice_archive.html","tg_09_cyclotomic_eight_archive.html","tg_10_frobenius_f8_archive.html","tg_11_pentagon_construction_archive.html","tg_12_cubic_discriminant_archive.html","pde_24_burgers_riemann_archive.html","pde_25_blowup_archive.html","pde_27_fisher_wave_archive.html","pde_29_obstacle_archive.html","pde_30_homogenization_archive.html","pde_03_disk_dirichlet_archive.html","pde_04_heat_modes_archive.html","pde_05_wave_modes_archive.html","pde_18_square_membrane_archive.html","alg_21_toric_singularities_archive.html","alg_04_elliptic_group_archive.html","alg_12_double_fiber_archive.html","alg_19_torsion_archive.html","alg_21_lattice_points_archive.html","alg_24_torus_orbits_archive.html","alg_16_segre_chart_archive.html","am1_03_nested_intervals_archive.html","am1_08_tail_bounds_archive.html","am1_15_continuity_archive.html","am1_16_uniform_continuity_archive.html","am1_15_square_inverse_archive.html","am1_18_function_powers_archive.html","am1_21_secant_archive.html","am1_22_mean_value_archive.html","am1_23_higher_derivatives_archive.html","am1_24_taylor_exp_archive.html","am1_25_cubic_extrema_archive.html","am1_21_discontinuous_derivative_archive.html","am1_30_riemann_darboux_archive.html","am1_34_integral_applications_archive.html","am1_36_lebesgue_concentration_archive.html","am2_38_oriented_form_archive.html","am2_39_two_paths_archive.html","gmt_03_cantor_iterations_archive.html","am1_05_complex_product_archive.html","am1_06_sequence_archive.html","am1_10_rearrangements_archive.html","am1_26_jensen_archive.html","alg_18_saddle_section_archive.html","am1_37_quadrature_archive.html","am2_12_bernstein_archive.html","am2_12_runge_archive.html","al_09_quadratic_forms.html","al_17_gershgorin.html","rtpc_bochner.html","rtpc_lebesgue_stieltjes.html","rtpc_kh.html","it_riemann_stieltjes.html","kat_nerw.html","kat_yoneda.html","kat_inverse.html","kat_direct.html","kat_pullback.html","kat_pushout.html","kat_equalizer.html","kat_adjunction.html","kat_lokalizacja.html","kat_kan.html","kat_15_monada.html","ha_dirichlet.html","ha_gibbs.html","ha_fourier_fejer.html","dt_15_radial_disk_static.html","dt_16_paley_wiener_static.html","dt_convolution.html","dt_regularization.html","dt_surface_jump.html","ag_surface_degeneration.html","d4_e8.html","lie_sl2_weights.html","dt_dirac_comb.html","dt_heaviside.html","dt_modulation.html","dt_wavefront.html","at_10_hawaiian_earring.html","at_10_solenoid.html","at_torus_retraction.html","at_10_nerve.html","aa_02_cosets.html","aa_03_dihedral.html","aa_25_cube.html","aa_25_diagonals.html","aa_26_quaternions.html","aa_26_cover.html","aa_26_binary.html","aa_06_semidirect.html","aa_07_cayley.html","aa_07_decomposition.html","af_12_norms.html","af_13_projection.html","af_26_convexity.html","af_26_smoothness.html","af_06_hahn_banach.html","af_07_polar.html","af_07_separation.html","af_09_krein_milman.html","ag_02_domkniecie.html","ag_03_bezout.html","ag_01_stozek_styczny.html","ag_02_normalizacja.html","ag_01_rozdmuchanie.html","ag_02_wezel.html","ag_03_ostrze.html","ag_03_powierzchnia_osobliwa.html","ag_01_przeciecia.html"].includes(id);
+  const standalone=["me_06_quadratic_simple_archive.html","me_17_lebesgue_decomposition_archive.html","tg_03_biquadratic_lattice_archive.html","tg_09_cyclotomic_eight_archive.html","tg_10_frobenius_f8_archive.html","tg_11_pentagon_construction_archive.html","tg_12_cubic_discriminant_archive.html","pde_24_burgers_riemann_archive.html","pde_25_blowup_archive.html","pde_27_fisher_wave_archive.html","pde_29_obstacle_archive.html","pde_30_homogenization_archive.html","pde_03_disk_dirichlet_archive.html","pde_04_heat_modes_archive.html","pde_05_wave_modes_archive.html","pde_18_square_membrane_archive.html","alg_21_toric_singularities_archive.html","alg_04_elliptic_group_archive.html","alg_12_double_fiber_archive.html","alg_19_torsion_archive.html","alg_21_lattice_points_archive.html","alg_24_torus_orbits_archive.html","alg_16_segre_chart_archive.html","am1_03_nested_intervals_archive.html","am1_08_tail_bounds_archive.html","am1_15_continuity_archive.html","am1_16_uniform_continuity_archive.html","am1_15_square_inverse_archive.html","am1_18_function_powers_archive.html","am1_21_secant_archive.html","am1_22_mean_value_archive.html","am1_23_higher_derivatives_archive.html","am1_24_taylor_exp_archive.html","am1_25_cubic_extrema_archive.html","am1_21_discontinuous_derivative_archive.html","am1_30_riemann_darboux_archive.html","am1_34_integral_applications_archive.html","am1_36_lebesgue_concentration_archive.html","am2_38_oriented_form_archive.html","am2_39_two_paths_archive.html","gmt_03_cantor_iterations_archive.html","am1_05_complex_product_archive.html","am1_06_sequence_archive.html","am1_10_rearrangements_archive.html","am1_26_jensen_archive.html","alg_18_saddle_section_archive.html","am1_37_quadrature_archive.html","am2_12_bernstein_archive.html","am2_12_runge_archive.html","al_09_quadratic_forms.html","al_17_gershgorin.html","rtpc_bochner.html","rtpc_lebesgue_stieltjes.html","rtpc_kh.html","it_riemann_stieltjes.html","kat_nerw.html","kat_yoneda.html","kat_inverse.html","kat_direct.html","kat_pullback.html","kat_pushout.html","kat_equalizer.html","kat_adjunction.html","kat_lokalizacja.html","kat_kan.html","kat_15_monada.html","ha_dirichlet.html","ha_gibbs.html","ha_fourier_fejer.html","dt_15_radial_disk_static.html","dt_16_paley_wiener_static.html","dt_convolution.html","dt_regularization.html","dt_surface_jump.html","ag_surface_degeneration.html","d4_e8.html","lie_sl2_weights.html","dt_dirac_comb.html","dt_heaviside.html","dt_modulation.html","dt_wavefront.html","at_10_hawaiian_earring.html","at_10_solenoid.html","at_torus_retraction.html","at_10_nerve.html","aa_02_cosets.html","aa_03_dihedral.html","aa_25_cube.html","aa_25_diagonals.html","aa_26_quaternions.html","aa_26_cover.html","aa_06_semidirect.html","aa_07_cayley.html","aa_07_decomposition.html","af_12_norms.html","af_13_projection.html","af_26_convexity.html","af_26_smoothness.html","af_06_hahn_banach.html","af_07_polar.html","af_07_separation.html","af_09_krein_milman.html","ag_02_domkniecie.html","ag_03_bezout.html","ag_01_stozek_styczny.html","ag_02_normalizacja.html","ag_01_rozdmuchanie.html","ag_02_wezel.html","ag_03_ostrze.html","ag_03_powierzchnia_osobliwa.html","ag_01_przeciecia.html"].includes(id);
   const openLabel='Otwórz '+plotKind+(standalone?'':' (Plotly)')+(caption?' — '+caption:'');
   const host=document.createElement('div'),button=document.createElement('button');
   host.className='atlas-plot-host';host.dataset.plotId=id;host.dataset.plotOrigin=origin;button.className='ghost-btn';
