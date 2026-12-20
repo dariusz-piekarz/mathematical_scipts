@@ -3305,3 +3305,10 @@ Właściciel roboczy AZ I, przydział wyłącznie do `drafts/pl/complex_analysis
 Raport `audits/complex_analysis_i/2026-12-20-AZ1-43-repair.md`. Baza i rodzic `81d50b753ee329eb266a53aa68d9fed42582ede2`; szkic `b8c4c8b1c8fe2811bfec3a77525394aa3c3bbd1f` → `73423ff422ba72a82e13c5bdbc5cb988b0a689d8`. Odczyt wszystkich 15 jednostek, 12 dowodów, wprowadzenia i 4 sekcji tekstu ciągłego. Doprecyzowano normy na poddyskach i usuwanie zer, przekątną w reprezentacji miarowej, oszacowania łuków, mierzalność granic i jednostajną całkowalność w kryterium Smirnowa. Główne tezy i etykiety zachowane. 18 właścicieli zgodnych z bazą, 45/45 kwalifikowanych i 8/8 lokalnych odsyłaczy, 20 etykiet, skaner 0 kandydatów i self-test PASS. Nie aktywowano, nie formalizowano, nie kompilowano. 46/50 aktywnych.
 
 **AZ1-43 — Następnie:** wspólny E3/DG-01, potem wspólny S3/R3. Bez ponawiania zakończonych audytów na niezmienionych wejściach.
+
+
+### 20.12.2026 — AZ1-43: wspólny E3/DG-01
+
+Raport `audits/complex_analysis_i/2026-12-20-AZ1-43-e3-dg01.md`. Baza `c5224c3bbab03be66e8c6f032269be5b17f558a7`, rodzic `f14ec886351bb66f50891def8fd65b35f1790816`; szkic `73423ff422ba72a82e13c5bdbc5cb988b0a689d8` → `34b73213f8a172b667a6913dcabdc2bb4c6a1892`. DG-01 merytorycznie 15/15 jednostek i 12/12 dowodów, tekst ciągły 4/4; E3 direct_e3_review 1/1 istniejącej konstrukcji (0 samodzielnych przykładów). Doprecyzowano warunki zbieżności iloczynu, przedłużenie ilorazu, rzeczywistość rozkładu Lebesgue'a/RN oraz dane istniejącego kontrprzykładu N+⊊N. Bez zmiany tez i etykiet. 18/18 właścicieli zgodnych, 49/49 kwalifikowanych do 40 celów i 8/8 lokalnych odsyłaczy; 20 etykiet, 0 kandydatów skanera, self-test PASS. Szkic nieaktywny, 46/50 aktywnych; formalne E3/DG-01 otwarte do DK-01 i odbioru technicznego; nie uruchomiono CI/PDF.
+
+**AZ1-43 — Następnie:** wspólny S3/R3 (DK-01), następnie aktywacja i zakresowy odbiór techniczny. Bez ponawiania E3/DG-01 ani audytu naprawczego na niezmienionych wejściach.
