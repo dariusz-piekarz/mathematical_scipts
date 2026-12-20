@@ -3389,3 +3389,10 @@ Właściciel AZ I: przydział wyłącznie do `drafts/pl/complex_analysis_i/45-in
 Raport `audits/complex_analysis_i/2026-12-20-AZ1-45-preparation-part2.md`. Baza `854656ec0561b7d332e78bc057c697efa9d850fb`, rodzic `b4d06aaff5e00bad486609c3634e54970b6e4632`; niezwiązane zmiany RP4 i HA zachowane, wpisy 11/11 właścicieli bez zmian. Szkic `4041571be27b74f7450abcdb16bd63904724d08c` → `bf31cab9aecf763b05dee4d2865be21c09615ffe`. Sekcja 3 zawiera analityczny dowód twierdzenia Nevanlinny–Picka przez redukcję Schura, parametryzację, jednoznaczność i stopień w przypadku osobliwym, minimum normy oraz ekstremalność. Łącznie 12 jednostek, 9 dowodów, 16 etykiet; 22/22 kwalifikowane (19 celów) oraz 19/19 lokalnych odsyłaczy, skaner 0 kandydatów, self-test PASS. Bez aktywacji i CI/PDF; 48/50 aktywnych.
 
 **AZ1-45 — Następnie:** §4 — wielokrotne węzły, interpolacja Carathéodory’ego–Fejéra, następnie §5 — wersja macierzowa. Jeden audyt naprawczy dopiero po kompletnym przygotowaniu.
+
+
+### 21.12.2026 — AZ1-45: przygotowanie, partia 3
+
+Raport `audits/complex_analysis_i/2026-12-21-AZ1-45-preparation-part3.md`. Baza `d2c311996de9c660f191797fad28f94f1f089667`, rodzic `f990c874f53dd66cfab30e4acf4a005a67f0033f`; 11 równoległych commitów zachowanych, 11/11 właścicieli bez zmian. Szkic `bf31cab9aecf763b05dee4d2865be21c09615ffe` → `53f75984cbddbb4a9d2b2d3255d813f9496ec531`. Sekcja 4: uogólniona macierz Picka dla krotności, redukcja jednego warunku i spadek rzędu, kryterium i parametryzacja, Carathéodory–Fejér (macierz Toeplitza, minimalna norma), przykład dla dwóch współczynników. Łącznie 18 jednostek (1 przykład), 13 dowodów, 23 etykiety, 23/23 kwalifikowane (19 celów) i 28/28 lokalne odsyłacze. Skaner 0 kandydatów; self-test PASS. Bez aktywacji i CI/PDF; 48/50 aktywnych.
+
+**AZ1-45 — Następnie:** §5 — wersja macierzowa twierdzenia Picka, właściciele OP-25/27; następnie audyty skróconą procedurą.
