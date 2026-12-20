@@ -114,6 +114,30 @@ class BrowserSmokeContractTests(unittest.TestCase):
                 exports = re.findall(r'fig\.write_html\("([^"]+)"', listing.group(1))
                 self.assertEqual(exports, [identifier])
 
+    def test_recovered_alg_figures_use_canonical_reader_anchors(self):
+        repository = ROOT.parents[1]
+        preview = (repository / 'application/frontend/preview.js').read_text(encoding='utf-8')
+        local = preview.split('const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({', 1)[1]
+        local = local.split('\n});', 1)[0]
+        chapters = repository / 'chapters/pl/algebraic_geometry'
+        names = {
+            'ALG-01': ['ag_01_przeciecia.html'],
+            'ALG-02': ['ag_02_domkniecie.html', 'ag_03_bezout.html'],
+            'ALG-03': ['ag_01_stozek_styczny.html', 'ag_02_normalizacja.html'],
+            'ALG-04': ['ag_surface_degeneration.html'],
+            'ALG-05': ['ag_01_rozdmuchanie.html', 'ag_02_wezel.html',
+                       'ag_03_ostrze.html', 'ag_03_powierzchnia_osobliwa.html'],
+        }
+        for owner, figures in names.items():
+            chapter = next(chapters.glob(owner[-2:] + '-*.tex')).read_text(encoding='utf-8')
+            registrations = next(line for line in local.splitlines() if f'"{owner}":' in line)
+            for figure in figures:
+                with self.subTest(owner=owner, figure=figure):
+                    label = re.search(rf'"{re.escape(figure)}"\s*:\s*"([^"]+)"', registrations)
+                    self.assertIsNotNone(label)
+                    self.assertEqual(chapter.count(r'\label{' + label[1] + '}'), 1)
+        self.assertNotRegex(local, r'"AG-0[1-5]"\s*:')
+
     def test_module_count_is_dynamic(self):
         source = (ROOT / 'browser_e2e.py').read_text(encoding='utf-8')
         ast.parse(source)

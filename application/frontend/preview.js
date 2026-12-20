@@ -372,11 +372,10 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'ALG-18':['alg_18_saddle_section_archive.html'],
   'AM1-37':['am1_37_quadrature_archive.html'],
   'AM2-12':['am2_12_bernstein_archive.html','am2_12_runge_archive.html'],
-  'AG-01':['ag_01_przeciecia.html'],
-"AG-02":["ag_02_domkniecie.html","ag_03_bezout.html"],
-"AG-03":["ag_01_stozek_styczny.html","ag_02_normalizacja.html"],
-"AG-04":["ag_surface_degeneration.html"],
-"AG-05":["ag_01_rozdmuchanie.html","ag_02_wezel.html","ag_03_ostrze.html","ag_03_powierzchnia_osobliwa.html"],
+  'ALG-01':['ag_01_przeciecia.html'],
+"ALG-02":["ag_02_domkniecie.html","ag_03_bezout.html"],
+"ALG-03":["ag_01_stozek_styczny.html","ag_02_normalizacja.html"],
+"ALG-05":["ag_01_rozdmuchanie.html","ag_02_wezel.html","ag_03_ostrze.html","ag_03_powierzchnia_osobliwa.html"],
   'LIE-05':['lie_sl2_weights.html'],
   'LA-09':['al_09_quadratic_forms.html'],
   'LA-17':['al_17_gershgorin.html'],
@@ -731,7 +730,10 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   'rp2_14_compensation.html':'Kompensacja procesu Poissona'
 });
 function atlasPlotModuleId(moduleId){
-  return typeof moduleId==='string'?moduleId.replace(/^TOP-/, 'AT-'):'';
+  if(typeof moduleId!=='string')return '';
+  // Normalize only the historical Reader plot keys, not chapter identities.
+  if(moduleId==='FA-07')return 'AF-07';
+  return moduleId.replace(/^TOP-/, 'AT-').replace(/^AG-(0[1-5])$/, 'ALG-$1');
 }
 const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
   "KAT-03":{"kat_iloraz.html":{"environmentLine":"\\begin{przyklad}[Funktory między kategoriami z jednym obiektem]"}},
@@ -810,14 +812,14 @@ const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
   "KAT-26": {"kat_kan.html":"cat:thm:pointwise-lan"},
   "KAT-15": {"kat_15_monada.html":"przyklad:list-monad"},
   "AT-04": {"at_04_homotopy.html": "def:homotopia-topologiczna", "at_04_covering.html": "prz:exp-nakrycie", "at_torus_retraction.html": "def:retrakt-deformacyjny", "at_annulus_retraction.html": "prz:retrakcja-pierscien", "at_circle_cover_helix.html": "fig:nakrycie-okragu"},
-  "AG-01":{"ag_01_przeciecia.html":"st:V-ideal"},
+  "ALG-01":{"ag_01_przeciecia.html":"st:V-ideal"},
   "AZ1-47": {"az1_47_gamma.html":"az1:thm:gamma-meromorphic-extension","az1_47_beta.html":"az1:thm:complex-beta-gamma","az1_47_reciprocal_gamma.html":"az1:thm:gamma-reciprocal-product","az1_47_digamma.html":"az1:thm:gamma-reciprocal-product","az1_47_polygamma.html":"az1:thm:gamma-reciprocal-product"},
   "AZ1-48": {"az1_48_zeta.html":"az1:thm:zeta-meromorphic-continuation","az1_48_hurwitz.html":"az1:thm:zeta-meromorphic-continuation","az1_48_eta.html":"az1:thm:zeta-meromorphic-continuation","az1_48_xi.html":"az1:thm:zeta-completed-continuation"},
   "AZ1-49": {"az1_49_theta1.html":"az1:def:elliptic-theta","az1_49_theta2.html":"az1:def:elliptic-theta","az1_49_theta3.html":"az1:def:elliptic-theta","az1_49_theta4.html":"az1:def:elliptic-theta","az1_49_wp.html":"az1:thm:elliptic-wp","az1_49_sn.html":"az1:thm:elliptic-jacobi","az1_49_cn.html":"az1:thm:elliptic-jacobi","az1_49_dn.html":"az1:thm:elliptic-jacobi"},
   "AZ1-50": {"az1_50_lambert0.html":"az1:thm:complex-lambert-main","az1_50_lambertm1.html":"az1:thm:complex-lambert-main","az1_50_airy_ai.html":"az1:thm:complex-airy","az1_50_airy_bi.html":"az1:thm:complex-airy","az1_50_bessel.html":"az1:def:complex-bessel","az1_50_polylog.html":"az1:def:complex-polylog","az1_50_gauss.html":"az1:def:complex-hypergeometric","az1_50_kummer.html":"az1:def:complex-hypergeometric"},
-"AG-02":{"ag_02_domkniecie.html":"tw:projective-closure","ag_03_bezout.html":"tw:bezout-general"},
-"AG-03":{"ag_01_stozek_styczny.html":"pr:ag3-tangent-cones","ag_02_normalizacja.html":"pr:node-normalization"},
-"AG-05":{"ag_01_rozdmuchanie.html":"tw:ga5-plane-charts","ag_02_wezel.html":"prz:ga5-node","ag_03_ostrze.html":"prz:ga5-cusp","ag_03_powierzchnia_osobliwa.html":"prz:ga5-cone"},
+"ALG-02":{"ag_02_domkniecie.html":"tw:projective-closure","ag_03_bezout.html":"tw:bezout-general"},
+"ALG-03":{"ag_01_stozek_styczny.html":"pr:ag3-tangent-cones","ag_02_normalizacja.html":"pr:node-normalization"},
+"ALG-05":{"ag_01_rozdmuchanie.html":"tw:ga5-plane-charts","ag_02_wezel.html":"prz:ga5-node","ag_03_ostrze.html":"prz:ga5-cusp","ag_03_powierzchnia_osobliwa.html":"prz:ga5-cone"},
   "AA-02": {
     "aa_02_cosets.html": "aa:prz:z12-subgroups"
   },
@@ -855,7 +857,6 @@ const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
   "AF-13": {
     "af_13_projection.html": "thm:projection-convex13"
   },
-  "AG-04": {"ag_surface_degeneration.html": "rem:ag-flat-xy-degeneration"},
   "LIE-05": {"lie_sl2_weights.html": "aa:tw:sl2-simple-modules"},
   "LA-13": {"alg_13_projection.html":"fig:lin13-rzut-geometryczny","alg_13_gram_schmidt.html":"fig:lin13-gram-schmidt"},
   "LA-14": {"alg_14_eigenvectors.html":"def:lin14-wlasne"},
