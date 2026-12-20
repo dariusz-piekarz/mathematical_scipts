@@ -332,3 +332,6 @@ Wskazówki źródłowe, nie odbiory twierdzeń: [Larson, surgery on tori](https:
 
 ### Etap 40 — TD4-19: przygotowanie części 2
 [Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/TD4-19-przygotowanie-02.md): 1475 wierszy, 25 jednostek, 14 dowodów, 6 sekcji; delta 698 wierszy i 13 jednostek, część 1 bez zmian. Ruchy Kirby’ego dla zamkniętych 4D i brzegów 3D rozdzielone, geometryczne znoszenie 1/2 i 2/3, wejście Cerfa, bryły 3D, układy dysków i diagram Heegaarda, trisekcje i wzór Eulera. 36/36 lokalnych i 18/18 kwalifikowanych odsyłaczy źródłowo; 13 zależności zgodnych. Bez audytów, aktywacji i CI/PDF. Następnie część 3: diagramy trisekcji, związek z uchwytami, istnienie i stabilizacje, modele S⁴, CP², S²×S².
+
+### Etap 41 — TD4-19: przygotowanie części 3 i zakończenie szkicu
+[Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/TD4-19-przygotowanie-03.md): 2022 wiersze, 37 jednostek, 18 dowodów, 4 przykłady i 10 sekcji. Diagramy i odtwarzanie szkieletu, zgodne uchwyty, istnienie i stabilna jednoznaczność, ruchy diagramów, przykłady S⁴, CP² i S²×S². 50/50 lokalnych i 18/18 kwalifikowanych odsyłaczy źródłowo; 13 zależności zgodnych. Uzgodniono nieaktualne pole listy P0 dla TD4-17 z wcześniej zapisanym odbiorem. Bez audytów, aktywacji i CI/PDF. Następnie jeden audyt naprawczy TD4-19.
