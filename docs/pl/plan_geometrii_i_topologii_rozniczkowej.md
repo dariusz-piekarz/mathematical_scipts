@@ -335,3 +335,6 @@ Wskazówki źródłowe, nie odbiory twierdzeń: [Larson, surgery on tori](https:
 
 ### Etap 41 — TD4-19: przygotowanie części 3 i zakończenie szkicu
 [Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/TD4-19-przygotowanie-03.md): 2022 wiersze, 37 jednostek, 18 dowodów, 4 przykłady i 10 sekcji. Diagramy i odtwarzanie szkieletu, zgodne uchwyty, istnienie i stabilna jednoznaczność, ruchy diagramów, przykłady S⁴, CP² i S²×S². 50/50 lokalnych i 18/18 kwalifikowanych odsyłaczy źródłowo; 13 zależności zgodnych. Uzgodniono nieaktualne pole listy P0 dla TD4-17 z wcześniej zapisanym odbiorem. Bez audytów, aktywacji i CI/PDF. Następnie jeden audyt naprawczy TD4-19.
+
+### Etap 42 — TD4-19: audyt naprawczy, część 1
+[Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/TD4-19-audyt-naprawczy-01.md): sekcje 1–6, 25/37 jednostek, 14 dowodów, jeden przykład; doprecyzowano m.in. argument CW z brzegiem, lokalny model dołączenia 2-uchwytu, przeniesienie splotu i orientacje Heegaarda. Całość 2072 wierszy; 48/48 etykiet, 50/50 lokalnych i 18/18 kwalifikowanych odsyłaczy źródłowo; 13/13 zależności zgodnych. Sekcje 7–10 niezmienione i oczekują na drugą partię tego samego audytu. Bez formalizacji, aktywacji i CI/PDF.
