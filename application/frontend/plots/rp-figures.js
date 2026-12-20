@@ -677,6 +677,93 @@ globalThis.atlasRPFigures={
     const initial=compute([1,1]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Wartość Wₜ",range:[-12,12]},yaxis:{title:"Gęstość rozkładu",rangemode:"tozero"}},controls:[{label:"Parametr zmiany miary c",min:-2,max:2,step:.1,value:1},{label:"Czas t",min:.25,max:3,step:.25,value:1}],compute};
   },
+  "rp4_11_binomial_coverage.html":()=>{
+    const alpha=.05,z=1.959963984540054,colors=["#a44e13","#245ca6","#156b47"];
+    const names=["Wald","Wilson","Clopper–Pearson"],cache=new Map();
+    const clip=x=>Math.max(0,Math.min(1,x));
+
+    // Start near the mode so the tails are computed without underflow
+    // of the initial mass at k=0 when p is near 1.
+    const binomial=(n,p)=>{
+      const weights=new Float64Array(n+1);
+      if(p===0){weights[0]=1;return weights;}
+      if(p===1){weights[n]=1;return weights;}
+      const mode=Math.min(n,Math.floor((n+1)*p)), odds=p/(1-p);
+      weights[mode]=1;
+      for(let k=mode;k>0;k--)weights[k-1]=weights[k]*k/((n-k+1)*odds);
+      for(let k=mode;k<n;k++)weights[k+1]=weights[k]*(n-k)*odds/(k+1);
+      const total=weights.reduce((sum,v)=>sum+v,0);
+      return weights.map(v=>v/total);
+    };
+    const lowerExact=(n,k)=>{
+      if(k===0)return 0;
+      let l=0,r=1;
+      for(let i=0;i<50;i++){
+        const mid=(l+r)/2,weights=binomial(n,mid);
+        let tail=0;
+        for(let j=k;j<=n;j++)tail+=weights[j];
+        if(tail<alpha/2)l=mid;else r=mid;
+      }
+      return (l+r)/2;
+    };
+    const covers=([l,r],p)=>l<=p+1e-14&&p<=r+1e-14;
+    const intervals=n=>{
+      const wald=[],wilson=[],exact=[];
+      const lowers=Array.from({length:n+1},(_,k)=>lowerExact(n,k));
+      for(let k=0;k<=n;k++){
+        const p=k/n, v=p*(1-p)/n, hw=z*Math.sqrt(v), d=1+z*z/n;
+        const c=(p+z*z/(2*n))/d, hs=z*Math.sqrt(v+z*z/(4*n*n))/d;
+        wald.push([clip(p-hw),clip(p+hw)]);
+        wilson.push([k===0?0:clip(c-hs),k===n?1:clip(c+hs)]);
+        exact.push([lowers[k],1-lowers[n-k]]);
+      }
+      return [wald,wilson,exact];
+    };
+    const mass=(w,accepted)=>clip(accepted.reduce((s,k)=>s+w[k],0));
+    const curve=(n,is)=>{
+      const bounds=[...new Set([0,1,...is.flat()])].sort((a,b)=>a-b);
+      const x=[],y=[];
+      // No line across a jump. Segment endpoints are one-sided limits.
+      for(let j=1;j<bounds.length;j++){
+        const l=bounds[j-1],r=bounds[j];
+        if(r-l<=1e-14)continue;
+        const mid=(l+r)/2,accept=is.flatMap((b,k)=>b[0]<mid&&mid<b[1]?[k]:[]);
+        const m=Math.max(2,Math.ceil(450*(r-l)));
+        for(let i=0;i<=m;i++){
+          const p=i===0?l:i===m?r:l+(r-l)*i/m;
+          x.push(p);y.push(mass(binomial(n,p),accept));
+        }
+        x.push(null);y.push(null);
+      }
+      return {x,y};
+    };
+    const compute=([n,p])=>{
+      if(!cache.has(n)){
+        const is=intervals(n);
+        cache.set(n,{is,curves:is.map(a=>curve(n,a))});
+      }
+      const {is,curves}=cache.get(n),weights=binomial(n,p);
+      const values=is.map(row=>mass(weights,row.flatMap((b,k)=>covers(b,p)?[k]:[])));
+      return {title:"Pokrycie przedziałów dla proporcji<br><sup>Wald "+(100*values[0]).toFixed(1)+"% · Wilson "+(100*values[1]).toFixed(1)+"% · C–P "+(100*values[2]).toFixed(1)+"%</sup>",
+        data:[
+          ...curves.map((c,i)=>({type:"scatter",mode:"lines",...c,name:names[i],legendgroup:names[i],hoverinfo:"skip",line:{color:colors[i],width:2},connectgaps:false})),
+          {type:"scatter",mode:"lines",x:[0,1],y:[.95,.95],name:"Nominalne 95%",hoverinfo:"skip",line:{color:"#687889",dash:"dash"}},
+          ...values.map((y,i)=>({type:"scatter",mode:"markers",x:[p],y:[y],name:names[i],legendgroup:names[i],showlegend:false,cliponaxis:false,marker:{color:colors[i],size:8,symbol:["square","circle","diamond-open"][i]},hovertemplate:"p = %{x:.3f}<br>Pokrycie: %{y:.2%}<extra>%{fullData.name}</extra>"}))
+        ],layoutPatch:{shapes:[{type:"line",xref:"x",yref:"paper",x0:p,x1:p,y0:0,y1:1,layer:"below",line:{color:"#687889",dash:"dot",width:1}}]}};
+    };
+    const initial=compute([10,.05]);
+    return {data:initial.data,layout:{
+      title:{text:initial.title,font:{size:18}},
+      xaxis:{range:[0,1],title:{text:"Prawdziwa proporcja p",standoff:7},automargin:true},
+      yaxis:{range:[0,1.02],tickformat:".0%",title:{text:"Prawdopodobieństwo pokrycia",standoff:7},automargin:true},
+      legend:{orientation:"h",y:-.22},margin:{l:65,r:18,t:65,b:105},
+      annotations:[{xref:"paper",yref:"paper",x:0,y:1.04,xanchor:"left",showarrow:false,
+        text:"Znaczniki: pokrycie dla wybranego p.",font:{size:11}}]
+    },controls:[
+      {label:"Liczebność próby n",options:[5,10,20,30,50,100].map(value=>({value,label:String(value)})),value:10},
+      {label:"Prawdziwa proporcja p",min:0,max:1,step:.005,value:.05}
+    ],compute};
+  },
   "rp3_euler_maruyama.html":()=>{
     const N=4096,w=[0];let seed=12345;
     const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
