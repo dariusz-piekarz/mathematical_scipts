@@ -295,6 +295,42 @@ globalThis.atlasRPFigures={
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",title:"t"},yaxis:{domain:[.58,1],title:"Wₜ"},xaxis2:{anchor:"y2",title:"u ∈ [0,1]"},yaxis2:{domain:[0,.4],title:"(Wₛ₊ₕᵤ − Wₛ)/√h"}},controls:[{label:"Skala dyadyczna",options:Array.from({length:6},(_,i)=>({value:i,label:"h = 1/"+2**i})),min:0,max:5,step:1,value:2},{label:"Położenie przedziału",min:0,max:1,step:.05,value:.4},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
   },
 
+  "rp2_07_wiener_reflection.html":()=>{
+    const N=4096,T=2,t=Array.from({length:N+1},(_,i)=>T*i/N),w=[0];
+    let seed=8834;
+    const uniform=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed+.5)/4294967296;};
+    for(let i=1;i<=N;i++)w.push(w[i-1]+Math.sqrt(-2*Math.log(uniform())*T/N)*Math.cos(2*Math.PI*uniform()));
+
+    const compute=([a])=>{
+      const first=w.findIndex(y=>y>=a);
+      let reflectedX=[],reflectedY=[],hitX=[],hitY=[],endsX=[],endsY=[];
+      let subtitle="Brak trafienia do T = 2";
+      if(first>0){
+        const tau=t[first-1]+(t[first]-t[first-1])*(a-w[first-1])/(w[first]-w[first-1]);
+        const start=tau===t[first]?first+1:first;
+        reflectedX=[tau,...t.slice(start)];
+        reflectedY=[a,...w.slice(start).map(y=>2*a-y)];
+        hitX=[tau];hitY=[a];endsX=[T,T];endsY=[w[N],2*a-w[N]];
+        subtitle="τ ≈ "+tau.toFixed(3)+";   W₂ = "+w[N].toFixed(2)+";   W̃₂ = "+endsY[1].toFixed(2);
+      }
+      return {title:"Zasada odbicia<br><sup>"+subtitle+"</sup>",data:[
+        {type:"scatter",mode:"lines",x:t,y:w,name:"Wₜ (oryginał)",line:{color:"#245ca6",width:2}},
+        {type:"scatter",mode:"lines",x:[0,T],y:[a,a],name:"Bariera a",line:{color:"#657284",dash:"dash"}},
+        {type:"scatter",mode:"lines",x:reflectedX,y:reflectedY,name:"2a − Wₜ po pierwszym trafieniu",line:{color:"#a44e13",width:2.5}},
+        {type:"scatter",mode:"markers",x:hitX,y:hitY,name:"Pierwsze trafienie",showlegend:false,marker:{color:"#202d42",size:9}},
+        {type:"scatter",mode:"markers",x:endsX,y:endsY,name:"Punkty końcowe",showlegend:false,cliponaxis:false,marker:{color:["#245ca6","#a44e13"],size:8}}
+      ]};
+    };
+    const initial=compute([.6]);
+    return {data:initial.data,layout:{
+      title:{text:initial.title,font:{size:18}},
+      xaxis:{range:[0,T],title:{text:"Czas t",standoff:7},automargin:true},
+      yaxis:{title:{text:"Położenie",standoff:7},automargin:true},
+      legend:{orientation:"h",y:-.22},margin:{l:60,r:18,t:65,b:105},
+      annotations:[{xref:"paper",yref:"paper",x:0,y:1.04,xanchor:"left",showarrow:false,
+        text:"Pierwsze trafienie wyznaczone na łamanej.",font:{size:11}}]
+    },controls:[{label:"Bariera a",min:.2,max:2,step:.1,value:.6}],compute};
+  },
   "rp2_08_brownian.html":()=>{
     const compute=([d,T,j])=>{
       let seed=12345+7919*(j-1);

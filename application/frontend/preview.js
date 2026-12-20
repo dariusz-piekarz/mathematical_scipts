@@ -807,6 +807,7 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   'rp2_05_markov.html':'Łańcuch Markowa w czasie ciągłym',
   'rp2_06_gaussian.html':'Procesy gaussowskie i ich kowariancje',
   'rp2_07_wiener.html':'Skalowanie procesu Wienera',
+  "rp2_07_wiener_reflection.html":"Zasada odbicia ruchu Browna",
   'rp2_08_brownian.html':'Wielowymiarowy ruch Browna',
   'rp2_10_branching.html':'Proces Galtona–Watsona',
   "rp2_12_brownian_exit.html":"Zatrzymanie ruchu Browna na dwóch barierach",
@@ -820,6 +821,7 @@ function atlasPlotModuleId(moduleId){
     .replace(/^AF-(06|07|09|12|13|26)$/, 'FA-$1');
 }
 const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
+  "P2-07":{"rp2_07_wiener_reflection.html":"thm:wiener-reflection"},
   "P2-12":{"rp2_12_brownian_exit.html":{"environmentLine":"\\begin{zadanie}[Ruina z dwiema granicami w czasie ciągłym]"}},
   "P3-02":{"rp3_02_ito_left_sums.html":"lem:step-approx-ito"},
   "P3-03":{"rp3_03_ito_quadratic_variation.html":"lem:ito-qv"},
