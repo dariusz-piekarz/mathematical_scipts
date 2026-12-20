@@ -3361,3 +3361,10 @@ Raport `audits/complex_analysis_i/2026-12-20-AZ1-44-E3-DG01.md`. Baza `31731256f
 Raport `audits/complex_analysis_i/2026-12-20-AZ1-44-S3-R3.md`. Baza `db5e13e9e8c1115fdbb06150542d2f01fa9a29df`, rodzic `9ecf0acb50be15f2f779ff741a57155b1b9f16e8` (niezwiązana delta TD4-19); szkic `5031eb1337f9efe4fdab0a04550957392aee7a94` → `1912d1f1ed4128e910540541580b5a645e62a554`. R3 i S3 osobno PASS: 12/12 jednostek, 9/9 dowodów, wprowadzenie i tekst ciągły 4/4. Doprecyzowano typy L^p(X,μ), H^p/ślad, normy A^p, kwantyfikatory ewaluacji i zupełności, Q_n, I, P, T, W_{Φ⁻¹}, S_D, H_U, Q_U, J_Φ i jego odwrotność. Lokalny odczyt delty czysty; dotychczasowe merytoryczne E3/DG-01 zachowane. 14/14 właścicieli zgodnych, 37/37 kwalifikowanych do 31 celów i 12/12 lokalnych, 17 etykiet; parser/resolver lokalny PASS, skaner 0 kandydatów i self-test PASS. 47/50 aktywnych; formalizacja E3/DG-01, CI/PDF otwarte.
 
 **AZ1-44 — Następnie:** atomowa aktywacja na ITER6, master, katalog, manifest, cztery rejestry i regresja zakresowa; następnie odbiór techniczny i formalizacja. Bez ponawiania matematyki, E3/DG-01 i DK-01.
+
+
+### 20.12.2026 — AZ1-44: aktywacja
+
+Raport `audits/complex_analysis_i/2026-12-20-AZ1-44-activation.md`. Baza i rodzic `839e17fbe5a6b2f82dbae90d09032ac4a0b668f6`; niezwiązana delta 28 commitów zachowana. Szkic `1912d1f1ed4128e910540541580b5a645e62a554` → aktywny blob `5e64d88f902c9bd5b13d2cebc3d66b8cf47e1865`; tylko komentarz pierwszego wiersza zmieniony. 14/14 właścicieli zgodnych z DK-01, 48/50 aktywnych. Master, katalog, manifest i cztery rejestry uzgodnione; regresja 3/3 PASS, manifest 48/48 PASS, 37/37 kwalifikowanych i 12/12 lokalnych odsyłaczy, 17 etykiet. Granice niestyczne — 0 trafień nietangenc/tangencjal. E0/in_progress, DK-01 PASS; formalne E3/DG-01, produkcyjny CI/PDF, resolver i S otwarte. Szkic zachowany do formalizacji.
+
+**AZ1-44 — Następnie:** odbiór CI/PDF, resolvera oraz formalizacja; bez ponawiania matematyki.
