@@ -722,6 +722,43 @@ globalThis.atlasRPFigures={
       {label:"Poziom α",options:[.01,.05,.1].map(value=>({value,label:String(value*100)+"%"})),value:.05}
     ],compute};
   },
+  "rp4_26_kde_bandwidth.html":()=>{
+    const n=64, mu=1.6, sigma=.52, invSqrt2Pi=1/Math.sqrt(2*Math.PI);
+    const normal=(x,m,s)=>invSqrt2Pi*Math.exp(-.5*((x-m)/s)**2)/s;
+    // One fixed simulated sample from the equal mixture N(-mu,sigma²), N(mu,sigma²).
+    let seed=2026;
+    const uniform=()=>{
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      return (seed+.5)/4294967296;
+    };
+    const sample=Array.from({length:n},()=>{
+      const center=uniform()<.5?-mu:mu;
+      return center+sigma*Math.sqrt(-2*Math.log(uniform()))*Math.cos(2*Math.PI*uniform());
+    }).sort((a,b)=>a-b);
+    const x=Array.from({length:661},(_,i)=>(i-330)/50);
+    const truth=x.map(t=>(normal(t,-mu,sigma)+normal(t,mu,sigma))/2);
+    const ticks=sample.map(()=>-.035);
+    const format=h=>h.toFixed(2).replace(".",",");
+    const compute=([h])=>{
+      const y=x.map(t=>sample.reduce((s,v)=>s+normal(t,v,h),0)/n);
+      return {
+        title:"Szerokość pasma w KDE<br><sup>h = "+format(h)+" · stała próba (n = "+n+")<br>Jądro Gaussa</sup>",
+        data:[
+          {type:"scatter",mode:"lines",x,y:truth,name:"Gęstość modelu",line:{color:"#5a6475",dash:"dash",width:2},hovertemplate:"x = %{x:.2f}<br>f(x) = %{y:.4f}<extra>Gęstość modelu</extra>"},
+          {type:"scatter",mode:"lines",x,y,name:"Estymata KDE",line:{color:"#245ca6",width:2.8},hovertemplate:"x = %{x:.2f}<br>KDE = %{y:.4f}<extra>Estymata KDE</extra>"},
+          {type:"scatter",mode:"markers",x:sample,y:ticks,name:"Obserwacje",marker:{symbol:"line-ns-open",color:"#a64917",size:9,line:{width:1.6}},hovertemplate:"Obserwacja: %{x:.3f}<extra></extra>"}
+        ],
+        layoutPatch:{meta:{h,n,mu,sigma}}
+      };
+    };
+    return {layout:{
+      title:{y:.92,yref:"container",yanchor:"top"},
+      xaxis:{range:[-6.6,6.6],title:{text:"x",standoff:6}},
+      yaxis:{range:[-.06,.75],tickvals:[0,.15,.3,.45,.6,.75],title:{text:"Gęstość",standoff:6}},
+      legend:{orientation:"h",x:0,y:-.18},margin:{l:55,r:18,t:105,b:95},
+      uirevision:"rp4-26"
+    },controls:[{label:"Szerokość pasma h",min:.1,max:2.5,step:.05,value:.45,format}],compute};
+  },
   "rp4_25_bootstrap_zero.html":()=>{
     const alpha=.05,cache=new Map();
     const compute=([n,s])=>{
