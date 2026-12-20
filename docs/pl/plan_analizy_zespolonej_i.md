@@ -3298,3 +3298,10 @@ Raport `audits/complex_analysis_i/2026-12-19-AZ1-42-final-scope.md`. Kandydat `c
 Właściciel roboczy AZ I, przydział wyłącznie do `drafts/pl/complex_analysis_i/43-faktoryzacja-hardyego.tex`, lokalnego planu i raportów AZ1-43. Baza `132c444ea3f2f9099055e6c43c199ce735885470`, rodzic `7680df341437d16c38e1b259e83930aca02234f6`; szkic `b8c4c8b1c8fe2811bfec3a77525394aa3c3bbd1f`. Raport `audits/complex_analysis_i/2026-12-19-AZ1-43-preparation.md`. Kwerenda aktywnych i dostępnych archiwalnych materiałów; AZ1-30 właściciel skończonych iloczynów, AZ1-36 zbieżności, AZ1-38 Jensena, AZ1-42 Fatou, HA-03 Poissona/Fejéra, ME-16–18 i ME-21 reprezentacji i rozkładów miar. 4 sekcje, 15 jednostek i 12 dowodów: warunek Blaschkego, usuwanie zer, reprezentacja harmoniczna miarowa z granicami niestycznymi, czynniki wewnętrzne/zewnętrzne/osobliwe, faktoryzacja N, N+ i H^p z kryterium brzegowym. 18 właścicieli, 45/45 kwalifikowanych, 8/8 lokalnych odsyłaczy, 20 etykiet, lokalny parser/resolver PASS, skaner 0 kandydatów. Bez awansu właścicieli, aktywacji, audytów formalnych i kompilacji, 46/50 aktywnych.
 
 **AZ1-43 — Następnie:** jeden audyt naprawczy 15 jednostek, 12 dowodów oraz wprowadzenia i 4 sekcji tekstu ciągłego, potem wspólny E3/DG-01 i wspólny S3/R3. Bez ponawiania AZ1-42.
+
+
+### 20.12.2026 — AZ1-43: audyt naprawczy
+
+Raport `audits/complex_analysis_i/2026-12-20-AZ1-43-repair.md`. Baza i rodzic `81d50b753ee329eb266a53aa68d9fed42582ede2`; szkic `b8c4c8b1c8fe2811bfec3a77525394aa3c3bbd1f` → `73423ff422ba72a82e13c5bdbc5cb988b0a689d8`. Odczyt wszystkich 15 jednostek, 12 dowodów, wprowadzenia i 4 sekcji tekstu ciągłego. Doprecyzowano normy na poddyskach i usuwanie zer, przekątną w reprezentacji miarowej, oszacowania łuków, mierzalność granic i jednostajną całkowalność w kryterium Smirnowa. Główne tezy i etykiety zachowane. 18 właścicieli zgodnych z bazą, 45/45 kwalifikowanych i 8/8 lokalnych odsyłaczy, 20 etykiet, skaner 0 kandydatów i self-test PASS. Nie aktywowano, nie formalizowano, nie kompilowano. 46/50 aktywnych.
+
+**AZ1-43 — Następnie:** wspólny E3/DG-01, potem wspólny S3/R3. Bez ponawiania zakończonych audytów na niezmienionych wejściach.
