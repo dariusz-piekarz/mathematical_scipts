@@ -882,6 +882,51 @@ globalThis.atlasRPFigures={
       {label:"Prior",options:priors.map(([a,b],value)=>({value,label:"Beta("+a+", "+b+")"})),value:0}
     ],compute};
   },
+  "rp4_13_regression_influence.html":()=>{
+    // The eight observations are from the RP4-13 laboratory.
+    const tx=[1,2,3,4,5,6,7,8], y=[4.8,5.1,6.0,6.1,7.2,7.4,8.1,8.9];
+    const fit=(xs,ys)=>{
+      const n=xs.length, mx=xs.reduce((s,x)=>s+x,0)/n, my=ys.reduce((s,v)=>s+v,0)/n;
+      const sxx=xs.reduce((s,x)=>s+(x-mx)**2,0);
+      const slope=xs.reduce((s,x,i)=>s+(x-mx)*(ys[i]-my),0)/sxx;
+      return {mx,sxx,slope,predict:x=>my+slope*(x-mx)};
+    };
+    const baseline=fit(tx,y), span=[0,16], range=[-.5,16.5], yrange=[-1,19], end=span.map(baseline.predict);
+    const fixed=(x,d=3)=>(Math.abs(x)<.5*10**(-d)?0:x).toFixed(d).replace(".",",");
+    const compute=([t0,e0])=>{
+      const yPred=baseline.predict(t0), y0=yPred+e0;
+      const revised=fit([...tx,t0],[...y,y0]);
+      const h=1/(tx.length+1)+(t0-revised.mx)**2/revised.sxx;
+      const pred=revised.predict(t0), e1=y0-pred, delta=revised.slope-baseline.slope;
+      const moveAtMean=revised.predict(baseline.mx)-baseline.predict(baseline.mx);
+      return {
+        title:"Wpływ jednej obserwacji<br><sup>Dźwignia po dodaniu h = "+fixed(h)+
+          "<br>Reszta przed: "+fixed(e0)+" · po: "+fixed(e1)+
+          "<br>Zmiana nachylenia Δβ₁ = "+fixed(delta)+"</sup>",
+        data:[
+          {type:"scatter",mode:"lines",x:span,y:end,name:"Przed dodaniem",line:{color:"#245ca6",width:3,dash:"dash"},hoverinfo:"skip"},
+          {type:"scatter",mode:"lines",x:span,y:span.map(revised.predict),name:"Po dodaniu",line:{color:"#aa471c",width:2.4},hoverinfo:"skip"},
+          {type:"scatter",mode:"markers",x:tx,y,name:"Dane z rozdziału",marker:{color:"#245ca6",size:7},hovertemplate:"t = %{x}<br>y = %{y:.2f}<extra>Dane z rozdziału</extra>"},
+          {type:"scatter",mode:"lines",x:[t0,t0],y:[yPred,y0],name:"Reszta przed dodaniem",showlegend:false,line:{color:"#725598",dash:"dot",width:2},hoverinfo:"skip"},
+          {type:"scatter",mode:"markers",x:[t0],y:[y0],name:"Nowy punkt",
+            marker:{color:"#725598",symbol:"diamond-open",size:12,line:{width:2}},
+            customdata:[[h,e0,e1,delta,moveAtMean]],
+            hovertemplate:"t = %{x:.2f}<br>y = %{y:.3f}<br>Dźwignia h = %{customdata[0]:.3f}<br>Reszta przed: %{customdata[1]:.3f}<br>Reszta po: %{customdata[2]:.3f}<br>Δβ₁ = %{customdata[3]:.3f}<br>Zmiana prognozy w t = 4,5: %{customdata[4]:.3f}<extra>Nowy punkt</extra>"}
+        ],
+        layoutPatch:{meta:{t0,y0,e0,e1,h,delta,moveAtMean,slopeBefore:baseline.slope,slopeAfter:revised.slope}}
+      };
+    };
+    const controls=[
+      {label:"Czas t nowego punktu",min:0,max:16,step:.5,value:4.5},
+      {label:"Odchylenie od starej prostej",min:-4,max:4,step:.25,value:4,format:v=>fixed(v,2)}
+    ];
+    const initial=compute(controls.map(c=>c.value));
+    return {data:initial.data,layout:{
+      title:{text:initial.title,y:.96,yref:"container",yanchor:"top",pad:{t:5}},
+      xaxis:{title:{text:"Czas t",standoff:6},range},yaxis:{title:{text:"Wynik y",standoff:6},range:yrange},
+      legend:{orientation:"h",x:0,y:-.18},margin:{l:50,r:18,t:108,b:100},uirevision:"rp4-13"
+    },controls,compute};
+  },
   "rp4_12_multiple_testing.html":()=>{
     const examples=[[3,18,41,200],[4,29,35,200]],rank=[1,2,3,4],m=rank.length;
     const methods=["Bonferroni","Holm","BH"];
