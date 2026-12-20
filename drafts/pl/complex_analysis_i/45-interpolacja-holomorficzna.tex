@@ -1,0 +1,342 @@
+% AZ1-45 — szkic nieaktywny; przygotowanie, sekcje 1–2, przed audytami.
+\chapter{Interpolacja holomorficzna}
+\label{az1:ch:holomorphic-interpolation}
+
+\noindent\textbf{Cel rozdziału.}
+Najpierw pokażemy, jak realizować lokalnie skończone dane wartości
+i pochodnych przez funkcje holomorficzne bez ograniczenia normy.
+Następnie na dysku przejdziemy do funkcji o normie supremum
+co najwyżej jeden. Rekurencja Schura pozwoli połączyć rozwiązanie
+problemu interpolacyjnego z dodatnią półokreślonością macierzy
+Picka, opisać wszystkie rozwiązania i wyróżnić problemy ekstremalne.
+Uogólnimy problem na dane zawierające pochodne, w tym
+interpolację Carathéodory'ego--Fejéra, oraz rozpatrzymy
+wersję macierzową.
+
+W całym rozdziale $U\subseteq\C$ oznacza obszar (niepusty,
+otwarty, spójny podzbiór płaszczyzny), $\mathcal O(U)$ zbiór
+funkcji holomorficznych $U\to\C$, z działaniami punktowymi,
+$\mathbb D=\{z\in\C:|z|<1\}$,
+$\mathbb T=\{z\in\C:|z|=1\}$,
+$\mathbb N_+=\{1,2,\ldots\}$ i
+$\mathbb N_0=\{0,1,2,\ldots\}$.
+Przez $H^\infty(\mathbb D)$ rozumiemy przestrzeń ograniczonych
+funkcji holomorficznych na dysku, z normą
+$\|f\|_\infty=\sup_{z\in\mathbb D}|f(z)|$, zgodnie z
+\atlasref{AZ1-42::az1:def:hardy-space}{AZ1-42}.
+Pochodną rzędu $0$ funkcji $f$ utożsamiamy z samą funkcją $f$.
+Dla $a\in\mathbb D$ zachowujemy oznaczenie
+\[
+ \varphi_a:\mathbb D\longrightarrow\mathbb D,
+ \qquad \varphi_a(z)=\frac{z-a}{1-\overline a z},
+\]
+z \atlasref{AZ1-26::az1:thm:disk-automorphism-classification}{AZ1-26}.
+Jest to automorfizm holomorficzny dysku, a z rozwiązania równania
+$u=(z-a)/(1-\overline a z)$ otrzymujemy
+\[
+ \varphi_a^{-1}(u)=\frac{a+u}{1+\overline a u}
+ \qquad(u\in\mathbb D).
+\]
+Mianowniki nie znikają na $\overline{\mathbb D}$, bo dla
+$|u|\le1$ mamy $|\overline a u|\le |a|<1$.
+Oba wzory mają zatem sens także na domkniętym dysku,
+choć jako automorfizmy rozważamy ich ograniczenia do $\mathbb D$.
+Teoria operatorowa interpolacji należy do
+\atlasref{OP-21::thm:op21-pick}{OP-21}, ogólna interpolacja
+minimalnej normy w przestrzeniach Hilberta z jądrem reprodukującym
+do \atlasref{OP-25::thm:op25-minimal-interpolation}{OP-25}.
+Rozwiniemy odrębne podejście analityczne, nie powtarzając
+dowodu z wykorzystaniem podnoszenia komutantu.
+
+\section{Interpolacja bez ograniczeń normy}
+\label{az1:sec:unrestricted-interpolation}
+
+\begin{definicja}[Dane interpolacyjne z krotnościami]
+\label{az1:def:holomorphic-interpolation-data}
+Niech $A\subseteq U$ będzie zbiorem lokalnie skończonym w $U$,
+to znaczy $A\cap K$ jest skończony dla każdego zwartego
+$K\subseteq U$. Dla każdego $a\in A$ niech $m_a\in\mathbb N_+$
+oraz $c_{a,j}\in\C$ dla $j\in\{0,\ldots,m_a-1\}$.
+Realizacją danych $(A,(m_a)_{a\in A},(c_{a,j})_{a\in A,\,0\le j<m_a})$
+nazywamy funkcję $f\in\mathcal O(U)$ spełniającą
+\[
+ \frac{f^{(j)}(a)}{j!}=c_{a,j}
+ \qquad(a\in A,\ 0\le j<m_a).
+\]
+Dla $m_a=1$ w każdym punkcie jest to interpolacja samych wartości.
+Dla $A=\varnothing$ warunki interpolacyjne są puste.
+\end{definicja}
+
+Danym w punkcie $a\in A$ przyporządkowujemy wielomian
+$p_a\in\mathcal O(\C)$,
+\[
+ p_a(z)=\sum_{j=0}^{m_a-1} c_{a,j}(z-a)^j
+ \qquad (z\in\C).
+\]
+Z rozwinięcia Taylora
+(\atlasref{AZ1-09::az1:thm:taylor-disk}{AZ1-09})
+wynika, że warunki z definicji są równoważne temu, że
+$f-p_a$ jest lokalnie w punkcie $a$ podzielna przez
+$(z-a)^{m_a}$ w pierścieniu funkcji holomorficznych.
+Dokładniej, istnieje otoczenie $V\subseteq U$ punktu $a$
+i $g\in\mathcal O(V)$ takie, że
+$f(z)-p_a(z)=(z-a)^{m_a}g(z)$ na $V$;
+równoważność wynika z porównania współczynników
+Taylora do stopnia $m_a-1$. Nie wykluczamy, że
+$f-p_a$ znika identycznie na $V$.
+
+\begin{twierdzenie}[Interpolacja lokalnie skończonych danych]
+\label{az1:thm:unrestricted-holomorphic-interpolation}
+Dla dowolnych danych z Definicji~\ref{az1:def:holomorphic-interpolation-data}
+istnieje ich realizacja $f_0\in\mathcal O(U)$.
+Niech $W\in\mathcal O(U)$ będzie nieidentycznie zerową
+funkcją o zerach dokładnie w $A$, z krotnościami $m_a$ dla
+$a\in A$ (dla $A=\varnothing$ możemy przyjąć $W=1$).
+Wtedy zbiór wszystkich realizacji ma postać
+\[
+ \{f_0+Wh:h\in\mathcal O(U)\}.
+\]
+Parametr $h\in\mathcal O(U)$ jest jednoznaczny dla każdej
+realizacji $f$.
+\end{twierdzenie}
+\begin{proof}
+Istnienie takiej funkcji $W$ wynika z twierdzenia Weierstrassa
+\atlasref{AZ1-36::az1:thm:weierstrass-domain}{AZ1-36}:
+funkcja przypisująca punktom $a\in A$ wartość $m_a$,
+a pozostałym punktom $U$ wartość $0$, jest efektywnym
+dzielnikiem zer, ponieważ jej nośnik $A$ jest lokalnie
+skończony. Jeśli $A$ jest puste, ustalamy $W=1$.
+
+Dla każdego $a\in A$ wybieramy dysk $V_a$ o środku $a$
+zawarty w $U$, w którym $W$ nie ma innego zera
+(dozwolone jest zmniejszenie promienia, ponieważ $A$
+jest lokalnie skończony). Z krotności zera
+\atlasref{AZ1-09::az1:thm:local-zero-factorization}{AZ1-09}
+mamy na odpowiednio małym takim dysku
+\[
+ W(z)=(z-a)^{m_a}u_a(z),\qquad
+ u_a\in\mathcal O(V_a),\quad u_a(z)\ne0\quad (z\in V_a).
+\]
+Iloraz $p_a/W$ jest meromorficzny na $V_a$,
+z biegunem w $a$ rzędu co najwyżej $m_a$ lub z osobliwością
+usuwalną. Niech $P_a$ będzie jego częścią główną w punkcie $a$,
+w znaczeniu \atlasref{AZ1-37::az1:def:principal-part}{AZ1-37};
+przy osobliwości usuwalnej przyjmujemy $P_a=0$.
+Dla $a\in U\setminus A$ kładziemy $P_a=0$. Nośnik
+rodziny $(P_a)_{a\in U}$ jest podzbiorem lokalnie
+skończonego $A$, więc rodzina stanowi dane części głównych
+w sensie \atlasref{AZ1-37::az1:def:principal-part-data}{AZ1-37}.
+Twierdzenie Mittag-Lefflera
+\atlasref{AZ1-37::az1:thm:mittag-leffler-domain}{AZ1-37}
+dostarcza funkcję meromorficzną $G$ na $U$ z tymi częściami
+głównymi. Funkcja $G$ jest holomorficzna poza $A$,
+a dla każdego $a\in A$ różnica $G-p_a/W$ ma w $a$
+usuwalną osobliwość, gdyż obie funkcje mają tam tę samą
+część główną. Oznaczmy jej holomorficzne
+przedłużenie na $V_a$ przez $G_a$.
+
+Na $U\setminus A$ definiujemy $f_0=WG$.
+Na $V_a\setminus\{a\}$ mamy
+\[
+ WG=p_a+W G_a=p_a+(z-a)^{m_a}u_aG_a.
+\]
+Prawa strona jest holomorficzna na $V_a$ i wyznacza
+przedłużenie $f_0$ w punkcie $a$. Przedłużenia są zgodne
+na częściach wspólnych, ponieważ poza $A$ zgadzają się
+z $WG$, a zbiór $U\setminus A$ jest gęsty w $U$:
+każdy punkt $A$ jest izolowany. Dostajemy zatem
+$f_0\in\mathcal O(U)$. Różnica $f_0-p_a$ jest lokalnie
+podzielna przez $(z-a)^{m_a}$, więc $f_0$ realizuje
+wszystkie dane. Gdy $A=\varnothing$, możemy przyjąć $G=0$.
+
+Jeśli $h\in\mathcal O(U)$, to $Wh$ w każdym $a\in A$
+jest lokalnie podzielna przez $(z-a)^{m_a}$; stąd
+$f_0+Wh$ także realizuje dane. Odwrotnie, dla dowolnej
+realizacji $f$ iloraz $(f-f_0)/W$ jest holomorficzny
+na $U\setminus A$. W punkcie $a\in A$ licznik ma
+czynnik $(z-a)^{m_a}$, a mianownik ma dokładnie taki
+czynnik i niezerową funkcję $u_a$. Iloraz przedłuża się
+więc holomorficznie w $a$. Otrzymujemy jedyne
+$h\in\mathcal O(U)$ spełniające $f=f_0+Wh$:
+każde takie $h$ musi być równe ilorazowi poza $A$,
+a przez ciągłość także na $A$.
+\end{proof}
+
+\begin{wniosek}[Skończone dane i wielomian interpolujący]
+\label{az1:cor:finite-hermite-interpolation}
+Załóżmy, że $A\subseteq\C$ jest skończony, a dane
+są jak w Definicji~\ref{az1:def:holomorphic-interpolation-data}
+dla $U=\C$. Niech $N=\sum_{a\in A}m_a$.
+Jeżeli $N>0$, istnieje dokładnie jeden wielomian
+$Q\in\C[z]$ stopnia mniejszego od $N$ (dopuszczamy
+wielomian zerowy), który realizuje dane. Jeżeli $A=\varnothing$,
+wyróżniamy wielomian $Q=0$.
+\end{wniosek}
+\begin{proof}
+Niech $N>0$ i
+$W(z)=\prod_{a\in A}(z-a)^{m_a}$.
+Jest to wielomian stopnia $N$. W dowodzie
+Twierdzenia~\ref{az1:thm:unrestricted-holomorphic-interpolation}
+możemy przyjąć $G=\sum_{a\in A}P_a$:
+jest to skończona suma funkcji wymiernych, z których
+każda ma jedyny możliwy biegun w swoim punkcie $a$,
+więc w $a$ część główna sumy jest równa $P_a$.
+Każdy składnik $P_a$ jest kombinacją
+$(z-a)^{-k}$ dla $1\le k\le m_a$.
+Iloczyn $W(z)(z-a)^{-k}$ po skróceniu jest wielomianem
+stopnia $N-k\le N-1$. Zatem $Q=WG$ jest wielomianem
+stopnia co najwyżej $N-1$ lub wielomianem zerowym.
+Dowód przytoczonego twierdzenia pokazuje, że realizuje dane.
+
+Gdyby $Q_1,Q_2$ były dwiema takimi realizacjami,
+różnica $Q_1-Q_2$ byłaby podzielna przez każde
+$(z-a)^{m_a}$. Dzieląc kolejno różnicę przez czynniki $(z-a)^{m_a}$,
+nie zmieniamy wymaganej krotności zera w żadnym
+z pozostałych punktów, gdyż dzielony czynnik jest tam
+niezerowy. Po przejściu wszystkich punktów otrzymujemy
+wielomian, czyli $W$ dzieli różnicę. Różnica ma stopień mniejszy
+od $N$ lub jest zerowa. Niezerowy wielomian podzielny przez
+$W$ ma stopień co najmniej $N$, stąd $Q_1=Q_2$.
+Dla pustych danych wybór $Q=0$ oczywiście spełnia warunki.
+\end{proof}
+
+\section{Klasa Schura i redukcja jednego warunku}
+\label{az1:sec:schur-reduction}
+
+\begin{definicja}[Klasa Schura na dysku]
+\label{az1:def:schur-class}
+Klasą Schura na $\mathbb D$ nazywamy zbiór
+\[
+ \mathcal S=\{f\in H^\infty(\mathbb D):\|f\|_\infty\le1\}.
+\]
+W szczególności funkcje stałe o wartości z
+$\overline{\mathbb D}$ należą do $\mathcal S$.
+Dla $a\in\mathbb D$ i $b\in\C$ zapis
+$\mathcal S(a,b)=\{f\in\mathcal S:f(a)=b\}$
+oznacza zbiór funkcji z jednym zadanym warunkiem wartości.
+\end{definicja}
+
+Jeśli $|b|>1$, to $\mathcal S(a,b)=\varnothing$ z definicji.
+Jeżeli $|b|=1$, to zasada maksimum modułu
+(\atlasref{AZ1-10::az1:thm:maximum-modulus}{AZ1-10})
+pokazuje, że $\mathcal S(a,b)$ składa się dokładnie
+z funkcji stałej o wartości $b$. W szczególności
+każda funkcja $f\in\mathcal S$ niestała lub stała
+o wartości modułu mniejszego od $1$ spełnia
+$f(\mathbb D)\subseteq\mathbb D$.
+W przypadku danych w wielu punktach choćby jedna wartość
+modułu $1$ wymusza sprawdzenie zgodności wszystkich
+pozostałych wartości z tą samą stałą.
+
+\begin{twierdzenie}[Redukcja Schura]
+\label{az1:thm:schur-reduction}
+Niech $a,b\in\mathbb D$. Dla $f\in\mathcal S(a,b)$
+określamy odwzorowanie $R_{a,b}f:\mathbb D\to\C$
+wzorem
+\[
+ (R_{a,b}f)(z)=
+ \begin{cases}
+ \displaystyle \frac{\varphi_b(f(z))}{\varphi_a(z)},&z\ne a,\\[4pt]
+ \displaystyle \frac{1-|a|^2}{1-|b|^2}f'(a),&z=a.
+ \end{cases}
+\]
+Wtedy $R_{a,b}:\mathcal S(a,b)\to\mathcal S$
+jest bijekcją, której odwrotnością jest
+$L_{a,b}:\mathcal S\to\mathcal S(a,b)$ dana wzorem
+\[
+ (L_{a,b}g)(z)=\varphi_b^{-1}(\varphi_a(z)g(z))
+ =\frac{b+\varphi_a(z)g(z)}
+        {1+\overline b\varphi_a(z)g(z)}
+ \qquad(g\in\mathcal S,\ z\in\mathbb D).
+\]
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $f\in\mathcal S(a,b)$. Ponieważ $|b|<1$,
+z poprzedniego akapitu wynika, że $f$ odwzorowuje
+$\mathbb D$ do $\mathbb D$. Funkcja
+$h=\varphi_b\circ f\circ\varphi_a^{-1}$ jest holomorficznym
+odwzorowaniem dysku w dysk i $h(0)=0$.
+Lemat Schwarza
+\atlasref{AZ1-26::az1:lem:schwarz}{AZ1-26}
+daje $|h(u)|\le|u|$ dla $u\in\mathbb D$.
+Ponieważ $h(0)=0$, funkcja $u\mapsto h(u)/u$
+na $\mathbb D\setminus\{0\}$ przedłuża się
+holomorficznie w $0$ z wartością $h'(0)$
+na mocy rozwinięcia Taylora; przez ciągłość ma
+moduł co najwyżej $1$ także w $0$. Po złożeniu
+tego przedłużenia z $\varphi_a$ otrzymujemy
+funkcję należącą do $\mathcal S$. Dla $z\ne a$
+jest ona równa $\varphi_b(f(z))/\varphi_a(z)$.
+Ze wzorów na automorfizmy obliczamy
+\[
+ \varphi_b'(b)=\frac{1}{1-|b|^2},\qquad
+ (\varphi_a^{-1})'(0)=1-|a|^2.
+\]
+Reguła łańcuchowa daje
+$h'(0)=(1-|a|^2)f'(a)/(1-|b|^2)$,
+zgodnie z podanym wzorem. Zatem $R_{a,b}$ ma
+wartości w $\mathcal S$.
+
+Odwrotnie, niech $g\in\mathcal S$. Funkcja
+$k(z)=\varphi_a(z)g(z)$ jest holomorficzna na dysku,
+a $|k(z)|\le |\varphi_a(z)|<1$ dla każdego $z\in\mathbb D$.
+Funkcja $f=\varphi_b^{-1}\circ k$ jest zatem dobrze
+określona, holomorficzna, przyjmuje wartości w dysku,
+a $f(a)=\varphi_b^{-1}(0)=b$.
+W szczególności $f\in\mathcal S(a,b)$.
+Dla $z\ne a$ otrzymujemy
+\[
+ (R_{a,b}f)(z)=\frac{\varphi_b(f(z))}{\varphi_a(z)}
+ =\frac{k(z)}{\varphi_a(z)}=g(z).
+\]
+Równość zachodzi także w punkcie $a$ przez ciągłość.
+W drugim kierunku, gdy $f\in\mathcal S(a,b)$,
+to $\varphi_a(z)(R_{a,b}f)(z)=\varphi_b(f(z))$
+dla $z\ne a$, a w $a$ obie strony są zerowe.
+Po zastosowaniu $\varphi_b^{-1}$ dostajemy
+$L_{a,b}(R_{a,b}f)=f$. Oba złożenia są identycznościami
+na odpowiednich zbiorach.
+\end{proof}
+
+\begin{wniosek}[Redukcja skończonych danych wartości]
+\label{az1:cor:schur-finite-values}
+Niech $n\in\mathbb N_+$, $z_1,\ldots,z_n\in\mathbb D$
+będą parami różne, $w_1,\ldots,w_n\in\C$ oraz $|w_1|<1$.
+Jeżeli którakolwiek z pozostałych wartości $w_j$
+nie należy do $\mathbb D$, to problem
+$f\in\mathcal S$, $f(z_j)=w_j$ dla $1\le j\le n$
+nie ma rozwiązania.
+Jeżeli wszystkie $w_j$ należą do $\mathbb D$, to
+dla $2\le j\le n$ połóżmy
+\[
+ v_j=\frac{\varphi_{w_1}(w_j)}{\varphi_{z_1}(z_j)}.
+\]
+Odwzorowanie $R_{z_1,w_1}$ z
+Twierdzenia~\ref{az1:thm:schur-reduction}
+ogranicza się do bijekcji między zbiorem
+rozwiązań początkowych danych a zbiorem
+$\{g\in\mathcal S:g(z_j)=v_j\ (2\le j\le n)\}$.
+Dla $n=1$ zredukowane dane są puste, więc
+drugim zbiorem jest cała klasa $\mathcal S$.
+\end{wniosek}
+\begin{proof}
+Jeśli rozwiązanie $f$ przyjmuje w $z_1$ wartość
+$w_1\in\mathbb D$, to przyjmuje wszystkie wartości
+w dysku; dotyczy to także funkcji stałych z tą wartością.
+Dane z wartością poza dyskiem są zatem sprzeczne.
+Przy pozostałych danych $\varphi_{z_1}(z_j)\ne0$
+dla $j\ge2$, ponieważ $z_j\ne z_1$. Dla rozwiązania
+$f$ wzór definiujący redukcję daje
+$(R_{z_1,w_1}f)(z_j)=v_j$.
+Odwrotnie, jeśli $g\in\mathcal S$ realizuje dane
+zredukowane, to funkcja $f=L_{z_1,w_1}g$ spełnia
+$f(z_1)=w_1$, a dla $j\ge2$
+\[
+ f(z_j)=\varphi_{w_1}^{-1}
+            (\varphi_{z_1}(z_j)v_j)
+       =\varphi_{w_1}^{-1}(\varphi_{w_1}(w_j))=w_j.
+\]
+Z twierdzenia wynika, że ograniczenia obu
+odwzorowań są wzajemnie odwrotne. Przy $n=1$
+brak dodatkowych warunków nie zmienia tej bijekcji.
+\end{proof}
