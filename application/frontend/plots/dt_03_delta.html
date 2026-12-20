@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aproksymacja delty Diraca</title>
+<style>
+body{font:15px/1.45 system-ui,sans-serif;max-width:780px;margin:12px auto;padding:0 12px;color:#17233b;background:#fff}
+h2{font-size:1.16rem;margin:0 0 .4rem}p{margin:.35rem 0}.test{color:#41526c;font-size:.88rem}
+label{display:flex;gap:.65rem;align-items:center;margin:.6rem 0;flex-wrap:wrap}
+input{width:min(48vw,23rem);accent-color:#1d59b5}output{font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;height:auto;border:1px solid #d5dfeb;border-radius:6px}
+.axis{stroke:#74839a;stroke-width:1}.grid{stroke:#e0e7ef;stroke-width:1}.blue,.orange{fill:none;stroke-width:2.4}
+.blue{stroke:#1757ad}.orange{stroke:#b24c13}svg text{font:14px system-ui;fill:#253855}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(134px,1fr));gap:7px;margin:.45rem 0}
+dl div{padding:4px 8px;background:#edf3f9;border-radius:4px}dt{font-size:.85rem}dd{margin:0;font:600 .94rem ui-monospace,monospace}
+</style>
+<h2>Aproksymacja delty Diraca</h2>
+<p>δₑ(x) = exp(−(x/ε)²)/(ε√π). Jądro gaussowskie ma masę 1 na ℝ, ale nie ma zwartego nośnika, w odróżnieniu od jąder w twierdzeniu w DT-03.</p>
+<p class="test">Funkcja testowa: φ(x) = (1 + x/4)b(x), gdzie b(x) = exp(1 − 1/(1 − x²/4)) dla |x| &lt; 2 i b(x) = 0 poza tym przedziałem.</p>
+<label for="parameter">Szerokość ε <input id="parameter" type="range" min="0" max="100" step="1" value="52"> <output id="parameter-value" for="parameter"></output></label>
+<svg id="chart" viewBox="0 0 640 215" role="img" aria-label="Aproksymacja delty Diraca"></svg>
+<p class="test">Niebieski: δₑ. Pomarańczowy: φ. Skala pionowa dostosowuje się do wysokości jądra.</p>
+<dl id="values"></dl>
+<script>
+'use strict';
+const parameter = document.getElementById('parameter');
+const fmt = x => (Math.abs(x)<0.0000005 ? 0 : x).toFixed(6);
+const bump = x => Math.abs(x)<2 ? Math.exp(1-1/(1-x*x/4)) : 0;
+const phi = x => (1+x/4)*bump(x);
+function simpson(fn,a,b){
+  const n=2048,h=(b-a)/n;
+  let s=fn(a)+fn(b);
+  for(let i=1;i<n;i++) s+=(i%2 ? 4 : 2)*fn(a+i*h);
+  return h*s/3;
+}
+function controlValue(value){
+  document.getElementById('parameter-value').textContent=value;
+  parameter.setAttribute('aria-valuetext',value);
+}
+function show(rows){
+  const cards=rows.map(([label,value])=>{
+    const card=document.createElement('div'), term=document.createElement('dt'), data=document.createElement('dd');
+    term.textContent=label; data.textContent=fmt(value);
+    card.append(term,data);
+    return card;
+  });
+  document.getElementById('values').replaceChildren(...cards);
+}
+function chart([a,b],[lo,hi], series, gap){
+  const X=x=>59+(x-a)/(b-a)*560, Y=y=>15+(hi-y)/(hi-lo)*167;
+  function line(x1,y1,x2,y2,cls){
+    return '<line class="'+cls+'" x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'"/>';
+  }
+  let html=gap ? '<rect x="'+X(gap[0])+'" width="'+(X(gap[1])-X(gap[0]))+'" y="15" height="167" fill="#dbe4f0"/>' : '';
+  for(let i=0;i<=4;i++){
+    const x=a+(b-a)*i/4;
+    html+=line(X(x),15,X(x),182,x===0 ? 'axis' : 'grid');
+    html+='<text x="'+X(x)+'" y="201" text-anchor="middle">'+x+'</text>';
+  }
+  for(const y of [...new Set([lo,0,hi])]){
+    html+=line(59,Y(y),619,Y(y),y===0 ? 'axis' : 'grid');
+    html+='<text x="54" y="'+(Y(y)+4)+'" text-anchor="end">'+Number(y.toPrecision(3))+'</text>';
+  }
+  for(const [fn,start,end,color] of series){
+    let d='';
+    for(let i=0;i<=960;i++){
+      const x=start+(end-start)*i/960;
+      d+=(i?'L':'M')+X(x).toFixed(2)+' '+Y(fn(x)).toFixed(2);
+    }
+    html+='<path class="'+color+'" d="'+d+'"/>';
+  }
+  document.getElementById('chart').innerHTML=html+'<text x="630" y="202">x</text>';
+}
+function draw(){
+  const raw = Number(parameter.value);
+
+const eps = 0.04 * 30 ** (raw / 100);
+const density = x => Math.exp(-((x/eps)**2)) / (eps*Math.sqrt(Math.PI));
+controlValue(eps.toFixed(3));
+chart([-2, 2], [0, density(0)*1.12], [[density,-2,2,'blue'],[phi,-2,2,'orange']]);
+const integral = simpson(x => density(x)*phi(x), -2, 2);
+show([['∫ δₑ(x) φ(x) dx',integral],['φ(0)',1]]);
+
+}
+parameter.addEventListener('input',draw);
+draw();
+</script>
+</html>
