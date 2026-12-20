@@ -722,6 +722,41 @@ globalThis.atlasRPFigures={
       {label:"Poziom α",options:[.01,.05,.1].map(value=>({value,label:String(value*100)+"%"})),value:.05}
     ],compute};
   },
+  "rp4_18_beta_binomial.html":()=>{
+    const priors=[[1,1],[2,8],[20,80]],m=10,logFactorial=[0];
+    for(let i=1;i<=320;i++)logFactorial.push(logFactorial[i-1]+Math.log(i));
+    const logBeta=(a,b)=>logFactorial[a-1]+logFactorial[b-1]-logFactorial[a+b-1];
+    const density=(a,b)=>{
+      const normalization=logBeta(a,b);
+      return p=>p===0?(a===1?b:0):p===1?(b===1?a:0):
+        Math.exp((a-1)*Math.log(p)+(b-1)*Math.log1p(-p)-normalization);
+    };
+    const x=Array.from({length:1201},(_,i)=>i/1200),counts=Array.from({length:m+1},(_,i)=>i);
+    const compute=([s,f,preset])=>{
+      const [a,b]=priors[preset],aPost=a+s,bPost=b+f,mean=aPost/(aPost+bPost);
+      const pmf=counts.map(j=>Math.exp(logFactorial[m]-logFactorial[j]-logFactorial[m-j]
+        +logBeta(aPost+j,bPost+m-j)-logBeta(aPost,bPost)));
+      return {title:"Aktualizacja beta–dwumianowa<br><sup>Prawdopodobieństwo wady następnej sztuki: "+(100*mean).toFixed(2)+"%</sup>",
+        data:[
+          {type:"scatter",mode:"lines",x,y:x.map(density(a,b)),name:"Prior: Beta("+a+", "+b+")",line:{color:"#687889",dash:"dash",width:2.5}},
+          {type:"scatter",mode:"lines",x,y:x.map(density(aPost,bPost)),name:"Posterior: Beta("+aPost+", "+bPost+")",line:{color:"#245ca6",width:2.5}},
+          {type:"bar",x:counts,y:pmf,xaxis:"x2",yaxis:"y2",name:"Prognoza dla 10 sztuk",marker:{color:"#156b47"},hovertemplate:"Wadliwe sztuki: %{x}<br>Prawdopodobieństwo: %{y:.2%}<extra></extra>"}
+        ],layoutPatch:{meta:{a,b,aPost,bPost,mean}}};
+    };
+    const initial=compute([7,93,0]);
+    return {data:initial.data,layout:{
+      title:{text:initial.title,font:{size:18}},
+      xaxis:{range:[0,1],title:{text:"Odsetek wad p",standoff:7},anchor:"y",automargin:true},
+      yaxis:{domain:[.59,1],title:{text:"Gęstość",standoff:7},rangemode:"tozero",automargin:true},
+      xaxis2:{range:[-.6,m+.6],dtick:1,title:{text:"Liczba wad w następnych 10 sztukach",standoff:7},anchor:"y2",automargin:true},
+      yaxis2:{domain:[0,.36],tickformat:".0%",title:{text:"Prawdopodobieństwo",standoff:7},rangemode:"tozero",automargin:true},
+      legend:{orientation:"h",y:-.22},margin:{l:65,r:18,t:65,b:105}
+    },controls:[
+      {label:"Sztuki wadliwe s",min:0,max:100,step:1,value:7},
+      {label:"Sztuki bez wady f",min:0,max:100,step:1,value:93},
+      {label:"Prior",options:priors.map(([a,b],value)=>({value,label:"Beta("+a+", "+b+")"})),value:0}
+    ],compute};
+  },
   "rp4_12_multiple_testing.html":()=>{
     const examples=[[3,18,41,200],[4,29,35,200]],rank=[1,2,3,4],m=rank.length;
     const methods=["Bonferroni","Holm","BH"];
