@@ -870,7 +870,7 @@ const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
   "DT-05": {"dt_heaviside.html": "ex:heaviside20"},
   "DT-07": {"dt_convolution.html":"ex:dt-convolution-interval","dt_regularization.html":"ex:dt-mollification-Lp-jump"},
   "DT-08": {"dt_surface_jump.html":"ex:dt-ball-boundary"},
-  "DT-10": {"dt_modulation.html": "prop:dt-tempered-fourier-shift-modulation"},
+  "DT-10": {"dt_modulation.html":{"environmentLine":"\\begin{przyklad}[Fale płaskie]"}},
   "DT-15": {"dt_15_radial_disk_static.html":"ex:dt-fourier-ball"},
   "DT-16": {"dt_16_paley_wiener_static.html":"ex:dt-pws-examples"},
   "DT-23": {"dt_wavefront.html": "ex:dt-wf-transverse-product"},
