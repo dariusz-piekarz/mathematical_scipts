@@ -51,10 +51,18 @@ globalThis.atlasALGFigures={
       const circle=Array.from({length:121},(_,i)=>[Math.cos(i*Math.PI/60),Math.sin(i*Math.PI/60)]);
       const curve=(p,name,color)=>({type:"scatter",mode:"lines",x:p.map(v=>v[0]),y:p.map(v=>v[1]),line:{color,width:3},name});
       const arrow=(v,name,color)=>({type:"scatter",mode:"lines+markers",x:[0,v[0]],y:[0,v[1]],line:{color,width:4},marker:{size:[0,10],symbol:["circle","arrow"],angleref:"previous",color},name});
-      return {data:[curve(circle,"Okrąg jednostkowy","#94a3b8"),curve(circle.map(v=>transform(...v)),"Obraz","#2563eb"),arrow(transform(Math.cos(b),Math.sin(b)),"Pierwszy kierunek singularny","#059669"),arrow(transform(-Math.sin(b),Math.cos(b)),"Drugi kierunek singularny","#d97706")],title:["Wejście","Vᵀ: obrót","Σ: skalowanie","U: obrót końcowy"][stage]+" | σ₁ = 2 | σ₂ = "+sigma.toFixed(2)};
+      const v1=[Math.cos(b),Math.sin(b)],v2=[-Math.sin(b),Math.cos(b)];
+      const inputAxis=(v,name,color)=>{const a=arrow(v,name,color);return {...a,line:{...a.line,width:2,dash:"dot"},visible:stage>=1,showlegend:false,opacity:.65};};
+      return {data:[
+        curve(circle,"Okrąg jednostkowy","#94a3b8"),{...curve(circle.map(v=>transform(...v)),"Obraz","#2563eb"),visible:stage>=1},
+        arrow(transform(...v1),stage===0?"Wejściowy v₁":"Obraz v₁","#059669"),arrow(transform(...v2),stage===0?"Wejściowy v₂":"Obraz v₂","#d97706"),
+        inputAxis(v1,"Wejściowy v₁","#059669"),inputAxis(v2,"Wejściowy v₂","#d97706")
+      ],layoutPatch:{annotations:stage===0?[]:[{xref:"paper",yref:"paper",x:0,y:1.04,xanchor:"left",showarrow:false,
+        text:"Kropkowane: kierunki wejściowe v₁ i v₂.",font:{size:10}}]},title:["Wejście","Vᵀ: obrót","Σ: skalowanie","U: obrót końcowy"][stage]+
+        (stage>=2?"<br><sup>σ₁ = 2 · σ₂ = "+sigma.toFixed(2)+"</sup>":"")};
     };
     const initial=compute([35,25,1,3]);
-    return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},xaxis:{range:[-2.5,2.5],title:"x"},yaxis:{range:[-2.5,2.5],title:"y",scaleanchor:"x"},margin:{l:45,r:20,b:55,t:55},legend:{orientation:"h",y:-.15},uirevision:"svd"},controls:[{label:"Kąt U (°)",min:-180,max:180,step:5,value:35},{label:"Kąt V (°)",min:-180,max:180,step:5,value:25},{label:"Druga wartość singularna",min:0,max:2,step:.1,value:1},{label:"Etap",options:[{"value":0,"label":"0"},{"value":1,"label":"1"},{"value":2,"label":"2"},{"value":3,"label":"3"}],min:0,max:3,step:1,value:3}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:15}},xaxis:{range:[-2.5,2.5],title:"x"},yaxis:{range:[-2.5,2.5],title:"y",scaleanchor:"x"},margin:{l:45,r:20,b:85,t:66},legend:{orientation:"h",y:-.17},uirevision:"svd"},controls:[{label:"Kąt U (°)",min:-180,max:180,step:5,value:35,enabledWhen:values=>values[3]>=3},{label:"Kąt V (°)",min:-180,max:180,step:5,value:25},{label:"Druga wartość singularna",min:0,max:2,step:.1,value:1,enabledWhen:values=>values[3]>=2},{label:"Etap",options:[{"value":0,"label":"Wejście"},{"value":1,"label":"Vᵀ: obrót"},{"value":2,"label":"Σ: skalowanie"},{"value":3,"label":"U: obrót końcowy"}],min:0,max:3,step:1,value:3}],compute};
   },
   "alg_15_qr.html":()=>{
     const compute=([angle,shear,height])=>{

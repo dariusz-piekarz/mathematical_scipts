@@ -94,9 +94,15 @@ globalThis.atlasATFigures={
     const surface={type:"surface",x:grid.map(r=>r.map(p=>p[0])),y:grid.map(r=>r.map(p=>p[1])),z:grid.map(r=>r.map(p=>p[2])),opacity:.25,showscale:false,colorscale:[[0,"#94a3b8"],[1,"#94a3b8"]],showlegend:false};
     const ts=lin(361);
     const curve=(m,n,name,color)=>{const pts=ts.map(t=>point(m*t,n*t));return {type:"scatter3d",mode:"lines",x:pts.map(p=>p[0]),y:pts.map(p=>p[1]),z:pts.map(p=>p[2]),line:{color,width:5},name};};
-    const compute=([a,b,m,n])=>({data:[surface,curve(1,0,"γ₁","#2563eb"),curve(0,1,"γ₂","#059669"),curve(m,n,"γ(m,n)","#d97706")],title:"Okresy: "+(2*Math.PI*a).toFixed(2)+", "+(2*Math.PI*b).toFixed(2)+" | ∫γ ω = "+(2*Math.PI*(a*m+b*n)).toFixed(2)});
+    const compute=([a,b,m,n])=>{
+      const A=2*Math.PI*a*m,B=2*Math.PI*b*n,total=2*Math.PI*(a*m+b*n);
+      return {data:[surface,curve(1,0,"γ₁","#2563eb"),curve(0,1,"γ₂","#059669"),curve(m,n,"γ(m,n)","#d97706"),
+        {type:"bar",x:["2πam","2πbn","Suma"],y:[A,B,total],marker:{color:["#2563eb","#059669","#d97706"]},showlegend:false,
+         hovertemplate:"%{x}: %{y:.3f}<extra></extra>"}
+      ],title:"Okresy na torusie · ∫γ ω = "+total.toFixed(2)};
+    };
     const initial=compute([1,1,2,1]);
-    return {data:initial.data,layout:{title:{text:initial.title,font:{size:14}},scene:{aspectmode:"data",camera:{eye:{x:1.5,y:1.5,z:1.4}},uirevision:"periods"},margin:{l:0,r:0,b:0,t:55}},controls:[{label:"Współczynnik a",min:-2,max:2,step:.25,value:1},{label:"Współczynnik b",min:-2,max:2,step:.25,value:1},{label:"Nawinięcia m",min:-3,max:3,step:1,value:2},{label:"Nawinięcia n",min:-3,max:3,step:1,value:1}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title,font:{size:14}},xaxis:{anchor:"y",automargin:true},yaxis:{domain:[0,.27],rangemode:"tozero",zeroline:true,title:{text:"Wkład do całki",standoff:6},automargin:true},scene:{domain:{x:[0,1],y:[.33,1]},aspectmode:"data",xaxis:{visible:false},yaxis:{visible:false},zaxis:{visible:false},camera:{eye:{x:1.5,y:1.5,z:1.4}},uirevision:"periods"},legend:{orientation:"h",y:-.12},margin:{l:54,r:18,b:70,t:55}},controls:[{label:"Współczynnik a",min:-2,max:2,step:.25,value:1},{label:"Współczynnik b",min:-2,max:2,step:.25,value:1},{label:"Nawinięcia m",min:-3,max:3,step:1,value:2},{label:"Nawinięcia n",min:-3,max:3,step:1,value:1}],compute};
   },
   "at_11_intersection.html":()=>{
     const compute=([p,q])=>{
