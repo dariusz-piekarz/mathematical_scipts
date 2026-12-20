@@ -350,6 +350,20 @@ with sync_playwright() as pw:
     render(hopf_heading + '\n\\begin{lstlisting}\nfig.write_html("at_21_annulus_field.html", include_plotlyjs=True)\n\\end{lstlisting}', 'TOP-22')
     assert box.locator('.atlas-plot-host').count() == 1
     assert box.locator('[data-plot-origin="atlas"]').count() == 0
+
+    # A local anchor takes precedence over a later code listing without
+    # duplicating the plot. A preview containing only the listing still works.
+    eigenvectors = 'alg_14_eigenvectors.html'
+    anchor = '\\begin{definicja}\n\\label{def:lin14-wlasne}\nPojęcia własne.\n\\end{definicja}\n'
+    listing = '\\begin{lstlisting}\nfig.write_html("alg_14_eigenvectors.html", include_plotlyjs=True)\n\\end{lstlisting}'
+    for source, expected_line in ((anchor + listing, '1'), (listing, None)):
+        render(source, 'LA-14')
+        host = box.locator(f'[data-plot-id="{eigenvectors}"]')
+        assert host.count() == 1
+        assert host.get_attribute('data-plot-origin') == 'listing'
+        assert box.locator('.preview-code-details').count() == 1
+        assert host.evaluate('el => el.parentElement.previousElementSibling?.dataset.sourceLine ?? null') == expected_line
+
     assert not errors, errors
     browser.close()
     print('Chapter plot bindings: Atlas illustrations, RP II controls, factory listing, provenance, isolation and duplicate prevention: OK', flush=True)

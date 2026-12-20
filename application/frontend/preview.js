@@ -890,10 +890,16 @@ function appendAtlasChapterPlots(container,source,moduleId){
   if(Object.hasOwn(ATLAS_LOCAL_PLOT_ANCHORS,owner)){
     const lines=source.replace(/\r\n/g,'\n').split('\n');
     const blocks=[...container.querySelectorAll('.preview-block[data-source-line]')];
-    const present=new Set([...container.querySelectorAll('.atlas-plot-host')].map(el=>el.dataset.plotId));
+    const present=new Map();
+    for(const el of container.querySelectorAll('.atlas-plot-host')){
+      const id=el.dataset.plotId;
+      if(!present.has(id))present.set(id,[]);
+      present.get(id).push(el);
+    }
     const tails=new Map();
     for(const [id,label] of Object.entries(ATLAS_LOCAL_PLOT_ANCHORS[owner])){
-      if(present.has(id))continue;
+      const existing=present.get(id)||[];
+      if(existing.length>1||(existing.length===1&&existing[0].dataset.plotOrigin!=='listing'))continue;
       // An exact titled environment can anchor an archived figure without editing TeX.
       const byEnvironment=typeof label==='object';
       const token=byEnvironment?label.environmentLine:'\\label{'+label+'}';
@@ -909,7 +915,10 @@ function appendAtlasChapterPlots(container,source,moduleId){
       const candidates=blocks.filter(el=>Number(el.dataset.sourceLine)===start);
       if(candidates.length!==1)continue;
       const anchor=candidates[0], host=document.createElement('div');
-      addAtlasPlotHost(host,id,moduleId,'atlas');
+      // Move a listing's existing card to the explicit local anchor. Keep the
+      // listing in place and keep its card there if the anchor is not usable.
+      if(existing.length)host.append(existing[0]);
+      else addAtlasPlotHost(host,id,moduleId,'atlas');
       if(!host.firstChild)continue;
       (tails.get(anchor)||anchor).after(host);
       tails.set(anchor,host);
