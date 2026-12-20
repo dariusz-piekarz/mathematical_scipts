@@ -13,7 +13,55 @@ const entries=[
 
 function theta(z,a,j){let v=c(0);for(let n=-24;n<=24;n++){let t=n+(j<=2?.5:0),w=exp(add(mul(c(0,2*t),z),c(-Math.PI*a*t*t)));if(j===1||j===4)w=scale(w,(-1)**n);v=add(v,w);}return j===1?mul(c(0,-1),v):v;}
 function wp(z,a){z=c(z[0]-Math.round(z[0]),z[1]-a*Math.round(z[1]/a));const cs=w=>{let u=sin(scale(w,Math.PI));return div(c(Math.PI**2),mul(u,u));};let v=sub(cs(z),c(Math.PI**2/3));for(let n=1;n<=12;n++)for(let k of [-n,n])v=add(v,sub(cs(add(z,c(0,k*a))),cs(c(0,k*a))));return v;}
-function lambert(z,k){if(abs(z)===0)return k===0?c(0):c(NaN,NaN);let w=k===0&&abs(z)<.8?z:add(log(z),c(0,2*Math.PI*k));if(k!==0||abs(z)>=.8)w=sub(w,log(w));for(let i=0;i<60;i++){let e=exp(w),d=div(sub(mul(w,e),z),mul(e,add(w,c(1))));w=sub(w,d);if(abs(d)<1e-12*(1+abs(w)))return w;}return c(NaN,NaN);}
+// Invert w exp(w) on the principal domain from AZ1-50. The monotone
+// coordinate along each ray selects the branch, not just a small residual.
+function lambertPrincipal(z){
+  const [x,y]=z;
+  if(y===0){
+    if(x<=-1/Math.E)return c(NaN,NaN);
+    if(x===0)return c(0);
+    let lo=x<0?-1:0,hi=x<0?0:Math.log1p(x);
+    for(let i=0;i<80;i++){
+      const w=(lo+hi)/2;
+      if(w===lo||w===hi)break;
+      if(w*Math.exp(w)<x)lo=w;
+      else hi=w;
+    }
+    return c((lo+hi)/2);
+  }
+  const r=abs(z),lr=Math.log(r),theta=Math.atan2(Math.abs(y),x);
+  const sx=Math.abs(y)/r,cx=x/r;
+  // beta=theta-v. Form sin(beta) and cos(beta) by angle subtraction
+  // to avoid losing the distance to the negative real ray in theta.
+  const at=v=>{
+    const sv=Math.sin(v),cv=Math.cos(v);
+    const sb=sx*cv-cx*sv,cb=cx*cv+sx*sv;
+    if(sb<=0)return [Infinity,Infinity];
+    const u=v*cb/sb;
+    return [u,Math.log(v)-Math.log(sb)+u];
+  };
+  let lo=0,hi=theta;
+  for(let i=0;i<96;i++){
+    const v=(lo+hi)/2;
+    if(v===lo||v===hi)break;
+    if(at(v)[1]<lr)lo=v;
+    else hi=v;
+  }
+  const v=(lo+hi)/2,u=at(v)[0];
+  return c(u,y<0?-v:v);
+}
+function lambert(z,k){
+  if(k===0)return lambertPrincipal(z);
+  if(abs(z)===0)return c(NaN,NaN);
+  let w=add(log(z),c(0,2*Math.PI*k));
+  w=sub(w,log(w));
+  for(let i=0;i<60;i++){
+    const e=exp(w),d=div(sub(mul(w,e),z),mul(e,add(w,c(1))));
+    w=sub(w,d);
+    if(abs(d)<1e-12*(1+abs(w)))return w;
+  }
+  return c(NaN,NaN);
+}
 function airy(z,b){let u=b?1/(3**(1/6)*gamma(c(2/3))[0]):1/(3**(2/3)*gamma(c(2/3))[0]),v=b?3**(1/6)/gamma(c(1/3))[0]:-1/(3**(1/3)*gamma(c(1/3))[0]);let coeff=[u,v,0],sum=c(u),p=c(1);for(let n=1;n<100;n++){if(n>=3)coeff[n]=coeff[n-3]/(n*(n-1));p=mul(p,z);sum=add(sum,scale(p,coeff[n]));}return sum;}
 function bessel(z,a){let t=c(1);for(let k=1;k<=a;k++)t=scale(mul(t,z),.5/k);let v=t;for(let n=1;n<80;n++){t=scale(mul(t,mul(z,z)),-1/(4*n*(n+a)));v=add(v,t);}return v;}
 function polylog(z,a){if(abs(z)>=1)return c(NaN,NaN);let p=c(1),v=c(0);for(let n=1;n<=300;n++){p=mul(p,z);v=add(v,scale(p,n**(-a)));}return v;}
@@ -21,9 +69,34 @@ entries.push(...[1,2,3,4].map(j=>["θ"+j+"(z | ia)",(z,a)=>theta(z,a,j)]),["℘(
 
 
 function jacobi(z,a,j){let t=c(0),q=theta(t,a,3),b=theta(t,a,2),d=theta(t,a,4),w=div(z,mul(q,q)),den=theta(w,a,4);if(j===0)return mul(div(q,b),div(theta(w,a,1),den));if(j===1)return mul(div(d,b),div(theta(w,a,2),den));return mul(div(d,q),div(theta(w,a,3),den));}
-function hyper(z,a,gauss){if(gauss&&abs(z)>=1)return c(NaN,NaN);let t=c(1),v=t;for(let n=1;n<=200;n++){t=scale(mul(t,z),(a+n-1)*(gauss?n:1)/(n*(n+1)));v=add(v,t);if(abs(t)<1e-14*Math.max(1,abs(v)))break;}return v;}
+function gaussHyper(z,a){
+  const r=abs(z);
+  if(r>=1)return c(NaN,NaN);
+  // For the positive integer orders in the selector, integrate
+  // (1-t*z)^(-a) over 0<=t<=1. For a>1 use the finite geometric
+  // sum in b=1/(1-z), avoiding cancellation and division by z.
+  if(a>1){
+    const b=div(c(1),sub(c(1),z));
+    let term=b,sum=b;
+    for(let k=2;k<a;k++){
+      term=mul(term,b);
+      sum=add(sum,term);
+    }
+    return scale(sum,1/(a-1));
+  }
+  if(r>.25)return div(scale(log(sub(c(1),z)),-1),z);
+  // a=1: -Log(1-z)/z with a removable singularity at zero.
+  // At r<=1/4 the degree-27 series tail is below double precision.
+  let term=c(1),sum=term;
+  for(let k=1;k<=27;k++){
+    term=mul(term,z);
+    sum=add(sum,scale(term,1/(k+1)));
+  }
+  return sum;
+}
+function kummerHyper(z,a){let t=c(1),v=t;for(let n=1;n<=200;n++){t=scale(mul(t,z),(a+n-1)/(n*(n+1)));v=add(v,t);if(abs(t)<1e-14*Math.max(1,abs(v)))break;}return v;}
 function xi(z){if(z[0]<.5)z=sub(c(1),z);if(abs(sub(z,c(1)))===0)return c(.5);return scale(mul(mul(mul(z,sub(z,c(1))),pow(c(Math.PI),scale(z,-.5))),mul(gamma(scale(z,.5)),zeta(z))),.5);}
-entries.push(["1/Γ(z)",z=>z[1]===0&&z[0]<=0&&Number.isInteger(z[0])?c(0):div(c(1),gamma(z))],["ξ(z)",xi],["sn(z | ia)",(z,a)=>jacobi(z,a,0)],["cn(z | ia)",(z,a)=>jacobi(z,a,1)],["dn(z | ia)",(z,a)=>jacobi(z,a,2)],["₂F₁(a,1;2;z), |z|<1",(z,a)=>hyper(z,a,true)],["₁F₁(a;2;z)",(z,a)=>hyper(z,a,false)]);
+entries.push(["1/Γ(z)",z=>z[1]===0&&z[0]<=0&&Number.isInteger(z[0])?c(0):div(c(1),gamma(z))],["ξ(z)",xi],["sn(z | ia)",(z,a)=>jacobi(z,a,0)],["cn(z | ia)",(z,a)=>jacobi(z,a,1)],["dn(z | ia)",(z,a)=>jacobi(z,a,2)],["₂F₁(a,1;2;z), |z|<1",gaussHyper],["₁F₁(a;2;z)",kummerHyper]);
 
 function rgb(w){let r=abs(w);if(!Number.isFinite(r))return [150,150,150,255];let h=(Math.atan2(w[1],w[0])/(2*Math.PI)+1)%1, l=r/(1+r), sat=1-Math.abs(2*l-1), k=n=>(n+h*12)%12, f=n=>255*(l-sat*Math.max(-1,Math.min(k(n)-3,9-k(n),1))/2);return [Math.round(f(0)),Math.round(f(8)),Math.round(f(4)),255];}
 const unavailable=()=>c(NaN,NaN);
@@ -106,8 +179,9 @@ function figure(indices,{elementaryGroup=false,view=0}={}){
     const bounds=elementaryGroup?defaultWindow:specialWindows[i]??defaultWindow;
     if(!cache||cache.i!==i||cache.a!==a)cache={i,a,...sample(fn,cut,a,bounds)};
     const {x,y,dx,dy,values:grid}=cache;
-    const parameter=paramIndices.includes(i)?" · "+parameterLabels[i]+" = "+a:"";
-    const sourceNote=elementaryGroup?"":" · aproksymacja numeryczna";
+    const parameter=paramIndices.includes(i)?(" · "+(i===3?"m":"a")+" = "+a):"";
+    const title=(mode,note="")=>label.replaceAll("<","&lt;")+"<br><sup>"+mode+parameter+
+      (elementaryGroup?"":"<br>Aproksymacja numeryczna")+(note?"<br>"+note:"")+"</sup>";
     if(mode===1){
       const mods=grid.map(row=>row.map(w=>w===null?null:abs(w)));
       const p=quantile(mods.flat().filter(Number.isFinite),.98);
@@ -115,10 +189,10 @@ function figure(indices,{elementaryGroup=false,view=0}={}){
       // Do not flatten poles or force a logarithmic height. Omit only extreme tails.
       const limit=maximum>5*p?5*p:Infinity;
       const z=mods.map(row=>row.map(r=>r!==null&&r<=limit?r:null));
-      const note=Number.isFinite(limit)?" · pominięto |f| > "+limit.toPrecision(3):"";
+      const note=Number.isFinite(limit)?"Pominięto |f| &gt; "+limit.toPrecision(3):"";
       return {data:[{type:"surface",x,y,z,connectgaps:false,colorscale:"Viridis",
         colorbar:{title:{text:"|f(z)|"},len:.72},hovertemplate:"Re z=%{x:.4g}<br>Im z=%{y:.4g}<br>|f(z)|=%{z:.5g}<extra></extra>"}],
-        title:label+" — moduł |f(z)|"+parameter+sourceNote+note,layoutPatch:{
+        title:title("Moduł |f(z)|",note),layoutPatch:{
           xaxis:{visible:false},yaxis:{visible:false},scene:{
             xaxis:{title:"Re z"},yaxis:{title:"Im z"},zaxis:{title:"|f(z)|",rangemode:"tozero"},
             aspectmode:"manual",aspectratio:{x:1,y:(bounds[3]-bounds[2])/(bounds[1]-bounds[0]),z:.75},uirevision:"az1-modulus"
@@ -128,10 +202,10 @@ function figure(indices,{elementaryGroup=false,view=0}={}){
     const customdata=grid.slice().reverse().map(row=>row.map(w=>w?.map(t=>t.toPrecision(5)).join(", ")??"nieokreślona / poza zakresem"));
     return {data:[{type:"image",z:rgba,colormodel:"rgba256",x0:x[0],y0:y.at(-1),dx,dy:-dy,customdata,
       hovertemplate:"Re z=%{x}<br>Im z=%{y}<br>f=(%{customdata})<extra></extra>"}],
-      title:label+" — kolorowanie dziedziny"+parameter+sourceNote,layoutPatch:{
+      title:title("Kolorowanie dziedziny"),layoutPatch:{
         xaxis:{title:"Re z",visible:true,autorange:true},yaxis:{title:"Im z",visible:true,autorange:true,scaleanchor:"x"}}};
   };
-  return {layout:{margin:{l:50,r:24,b:45,t:62}},controls,compute};
+  return {layout:{title:{y:.99,yref:"container",yanchor:"top",pad:{t:6}},margin:{l:50,r:24,b:45,t:89}},controls,compute};
 }
 Object.assign(globalThis.atlasAZ1Figures??={},{
   "az1_03_exp_modulus.html":()=>figure([0],{elementaryGroup:true,view:1}),
