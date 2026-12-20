@@ -809,6 +809,7 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   'rp2_07_wiener.html':'Skalowanie procesu Wienera',
   'rp2_08_brownian.html':'Wielowymiarowy ruch Browna',
   'rp2_10_branching.html':'Proces Galtona–Watsona',
+  "rp2_12_brownian_exit.html":"Zatrzymanie ruchu Browna na dwóch barierach",
   'rp2_13_covariation.html':'Wariacja kwadratowa i kowariacja',
   'rp2_14_compensation.html':'Kompensacja procesu Poissona'
 });
@@ -819,6 +820,7 @@ function atlasPlotModuleId(moduleId){
     .replace(/^AF-(06|07|09|12|13|26)$/, 'FA-$1');
 }
 const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
+  "P2-12":{"rp2_12_brownian_exit.html":{"environmentLine":"\\begin{zadanie}[Ruina z dwiema granicami w czasie ciągłym]"}},
   "P3-02":{"rp3_02_ito_left_sums.html":"lem:step-approx-ito"},
   "P3-03":{"rp3_03_ito_quadratic_variation.html":"lem:ito-qv"},
   "KAT-03":{"kat_iloraz.html":{"environmentLine":"\\begin{przyklad}[Funktory między kategoriami z jednym obiektem]"}},
@@ -1030,7 +1032,7 @@ function appendAtlasChapterPlots(container,source,moduleId){
       if(hits.length!==1)continue;
       const line=hits[0];
       let start=line;
-      while(!paragraphLine&&start>0&&!/\\begin\{(?:definicja|twierdzenie|stwierdzenie|lemat|przyklad|wniosek|uwaga|figure)\}/.test(lines[start-1]))start--;
+      while(!paragraphLine&&start>0&&!/\\begin\{(?:definicja|twierdzenie|stwierdzenie|lemat|przyklad|zadanie|wniosek|uwaga|figure)\}/.test(lines[start-1]))start--;
       if(!start)continue;
       const candidates=(paragraphLine?[...container.querySelectorAll('p[data-source-line]')]:blocks).filter(el=>Number(el.dataset.sourceLine)===start);
       if(candidates.length!==1)continue;

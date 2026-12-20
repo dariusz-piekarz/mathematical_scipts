@@ -361,6 +361,45 @@ globalThis.atlasRPFigures={
     const initial=compute([1,1]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Czas t",range:[0,10]},yaxis:{title:"Wartość procesu"}},controls:[{label:"Intensywność λ",min:.25,max:4,step:.25,value:1},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
   },
+  "rp2_12_brownian_exit.html":()=>{
+    const N=4096,T=2,t=Array.from({length:N+1},(_,i)=>T*i/N),w=[0];
+    let seed=8834;
+    const uniform=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed+.5)/4294967296;};
+    for(let i=1;i<=N;i++)w.push(w[i-1]+Math.sqrt(-2*Math.log(uniform())*T/N)*Math.cos(2*Math.PI*uniform()));
+
+    const compute=([a,b])=>{
+      const first=w.findIndex(y=>y<=-a||y>=b);
+      let stopX=t,stopY=w,hitX=[],hitY=[],subtitle="Brak trafienia do T = 2";
+      if(first>0){
+        const upper=w[first]>=b, level=upper?b:-a;
+        const tau=t[first-1]+(t[first]-t[first-1])*(level-w[first-1])/(w[first]-w[first-1]);
+        stopX=[...t.slice(0,first),tau];
+        stopY=[...w.slice(0,first),level];
+        if(tau<T){stopX.push(T);stopY.push(level);}
+        hitX=[tau];hitY=[level];
+        subtitle=(upper?"Wyjście górą":"Wyjście dołem")+": τ ≈ "+tau.toFixed(3);
+      }
+      return {title:"Zatrzymanie na dwóch barierach<br><sup>"+subtitle+"</sup>",data:[
+        {type:"scatter",mode:"lines",x:t,y:w,name:"Wₜ (bez zatrzymania)",line:{color:"#687889",width:1.5}},
+        {type:"scatter",mode:"lines",x:[0,T],y:[-a,-a],name:"Dolna granica −a",line:{color:"#ac5430",dash:"dash"}},
+        {type:"scatter",mode:"lines",x:[0,T],y:[b,b],name:"Górna granica b",line:{color:"#166b42",dash:"dash"}},
+        {type:"scatter",mode:"lines",x:stopX,y:stopY,name:"Wₜ∧τ (zatrzymany)",line:{color:"#245ca6",width:3}},
+        {type:"scatter",mode:"markers",x:hitX,y:hitY,name:"Pierwsze trafienie",showlegend:false,marker:{color:"#245ca6",size:9}}
+      ]};
+    };
+    const initial=compute([1,.6]);
+    return {data:initial.data,layout:{
+      title:{text:initial.title,font:{size:18}},
+      xaxis:{range:[0,T],title:{text:"Czas t",standoff:7},automargin:true},
+      yaxis:{title:{text:"Położenie",standoff:7},automargin:true},
+      legend:{orientation:"h",y:-.22},margin:{l:60,r:18,t:65,b:105},
+      annotations:[{xref:"paper",yref:"paper",x:0,y:1.04,xanchor:"left",showarrow:false,
+        text:"Czas trafienia przybliżony z łamanej.",font:{size:11}}]
+    },controls:[
+      {label:"Dolna granica: a",min:.2,max:2,step:.1,value:1},
+      {label:"Górna granica: b",min:.2,max:2,step:.1,value:.6}
+    ],compute};
+  },
   "rp3_02_ito_left_sums.html":()=>{
     const N=4096,t=Array.from({length:N+1},(_,i)=>i/N),w=[0],area=[0];
     let seed=12345;
