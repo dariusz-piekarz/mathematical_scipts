@@ -722,6 +722,57 @@ globalThis.atlasRPFigures={
       {label:"Poziom α",options:[.01,.05,.1].map(value=>({value,label:String(value*100)+"%"})),value:.05}
     ],compute};
   },
+  "rp4_12_multiple_testing.html":()=>{
+    const examples=[[3,18,41,200],[4,29,35,200]],rank=[1,2,3,4],m=rank.length;
+    const methods=["Bonferroni","Holm","BH"];
+    const compute=([level,scenario])=>{
+      // Data and choices of the common numeric level are in thousandths;
+      // compare integer cross-products so equality at a threshold is included.
+      const k=Math.round(level*1000),raw=examples[scenario],p=raw.map(x=>x/1000);
+      const bonf=raw.map(v=>m*v<=k),holm=[],bh=[];
+      let reached=true,R=0;
+      for(let j=0;j<m;j++){
+        reached=reached&&(m-j)*raw[j]<=k;
+        holm.push(reached);
+        if(m*raw[j]<=k*(j+1))R=j+1;
+      }
+      for(let j=0;j<m;j++)bh.push(j<R);
+      const decisions=[bonf,holm,bh], counts=decisions.map(d=>d.filter(Boolean).length);
+      const cut=(y,name,color,dash)=>({type:"scatter",mode:"lines+markers",x:rank,y,name,line:{color,dash,width:2},marker:{size:5}});
+      const yesX=[],yesY=[],noX=[],noY=[];
+      for(let i=0;i<methods.length;i++)for(let j=0;j<m;j++){
+        const ok=decisions[i][j];
+        (ok?yesX:noX).push(rank[j]);
+        (ok?yesY:noY).push(2-i);
+      }
+      const decisionTrace=(x,y,name,color,symbol)=>({type:"scatter",mode:"markers",x,y,xaxis:"x2",yaxis:"y2",
+        name,marker:{color,symbol,size:11},hovertemplate:"Pozycja %{x}<extra>%{fullData.name}</extra>",showlegend:false});
+      return {title:"Wielokrotne testowanie<br><sup>Odrzucone: Bonferroni "+counts[0]+" · Holm "+counts[1]+" · BH "+counts[2]+"</sup>",
+        data:[
+          {type:"scatter",mode:"markers",x:rank,y:p,name:"Uporządkowane wartości p",marker:{color:"#172f47",size:9}},
+          cut(rank.map(()=>level/m),"Bonferroni","#245ca6","dot"),
+          cut(rank.map(j=>level/(m-j+1)),"Holm","#a44e13","dash"),
+          cut(rank.map(j=>j*level/m),"Benjamini–Hochberg","#156b47","solid"),
+          decisionTrace(yesX,yesY,"Odrzucona","#156b47","circle"),
+          decisionTrace(noX,noY,"Nieodrzucona","#677483","x")
+        ],layoutPatch:{meta:{decisions,counts}}};
+    };
+    const initial=compute([.05,0]);
+    const rankAxis={range:[.6,4.4],tickmode:"array",tickvals:rank};
+    return {data:initial.data,layout:{
+      title:{text:initial.title,font:{size:18}},
+      xaxis:{...rankAxis,anchor:"y",showticklabels:false},
+      yaxis:{domain:[.44,1],type:"log",range:[-3.1,-.56],title:{text:"Wartość p (skala log)",standoff:7},tickvals:[.001,.003,.01,.03,.1,.2],automargin:true},
+      xaxis2:{...rankAxis,anchor:"y2",title:{text:"Pozycja po posortowaniu p",standoff:7},automargin:true},
+      yaxis2:{domain:[0,.30],range:[-.55,2.55],tickvals:[0,1,2],ticktext:["BH","Holm","Bonf."],automargin:true,zeroline:false},
+      legend:{orientation:"h",y:-.22},margin:{l:65,r:18,t:65,b:105},
+      annotations:[{xref:"paper",yref:"paper",x:0,y:.37,xanchor:"left",showarrow:false,
+        text:"● odrzucona; × nieodrzucona",font:{size:11}}]
+    },controls:[
+      {label:"Poziom liczbowy α = q",min:.005,max:.2,step:.005,value:.05,format:x=>(100*x).toFixed(1)+"%"},
+      {label:"Przykład",options:[{value:0,label:"Cztery testy z rozdziału"},{value:1,label:"BH mimo niespełnionego progu"}],value:0}
+    ],compute};
+  },
   "rp4_11_binomial_coverage.html":()=>{
     const alpha=.05,z=1.959963984540054,colors=["#a44e13","#245ca6","#156b47"];
     const names=["Wald","Wilson","Clopper–Pearson"],cache=new Map();
