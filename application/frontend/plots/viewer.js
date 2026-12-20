@@ -10,7 +10,16 @@
     const plot=document.getElementById("plot");
     const values=controls?.map(c=>c.value);
     const initial=compute?compute(values):{data};
-    if(initial.title)layout.title={...layout.title,text:initial.title};
+    // The viewer's flex layout reserves exactly the space used by the
+    // controls. Size to the remaining frame instead of to a factory's old
+    // desktop height (which could leave half the chart below the fold).
+    const fittedLayout=(state)=>{
+      const result={...layout,...state.layoutPatch,autosize:true};
+      if(state.title)result.title={...layout.title,...state.layoutPatch?.title,text:state.title};
+      delete result.height;delete result.width;
+      return result;
+    };
+    const options={responsive:true,displaylogo:false};
     let previous=initial, pending=false, busy=false, dirty=false;
     const render=async()=>{
       pending=false;
@@ -22,16 +31,15 @@
           const indices=next.data.map((trace,i)=>trace===previous.data[i]?-1:i).filter(i=>i>=0);
           if(indices.length)await Plotly.restyle(plot,{x:indices.map(i=>next.data[i].x),y:indices.map(i=>next.data[i].y),z:indices.map(i=>next.data[i].z)},indices);
           if(next.title!==previous.title)await Plotly.relayout(plot,{"title.text":next.title});
-        }else await Plotly.react(plot,next.data,{...layout,...next.layoutPatch,title:{...layout.title,text:next.title}},{responsive:true,displaylogo:false});
+        }else await Plotly.react(plot,next.data,fittedLayout(next),options);
         previous=next;
       }catch(error){status.hidden=false;status.textContent=error.message;}
       finally{busy=false;if(dirty&&!pending){pending=true;requestAnimationFrame(render);}}
     };
     if(controls&&compute){
       const panel=document.createElement("div");
-      panel.style.cssText="padding:8px;display:flex;flex-wrap:wrap;gap:12px";
+      panel.className="plot-controls";
       plot.before(panel);
-      plot.style.height="calc(100% - 85px)";
       const syncControls=[];
       controls.forEach((c,i)=>{
         const label=document.createElement("label"), discrete=Array.isArray(c.options);
@@ -64,7 +72,7 @@
       syncControls.forEach(sync=>sync());
     }
     status.hidden=true;
-    await Plotly.newPlot(document.getElementById("plot"),initial.data,{...layout,...initial.layoutPatch},{responsive:true,displaylogo:false});
+    await Plotly.newPlot(plot,initial.data,fittedLayout(initial),options);
     document.getElementById("plot").dataset.ready="true";
   }catch(error){status.hidden=false;status.textContent=error.message;}
 })();

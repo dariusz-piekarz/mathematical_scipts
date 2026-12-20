@@ -52,9 +52,9 @@ with sync_playwright() as pw:
         return images.length === 2 && images.every(img => img.complete && img.naturalWidth > 0);
     }""", timeout=180000)
     for host in am28.locator('.atlas-plot-host').all():
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
         host.frame_locator('iframe').locator('#plot[data-ready=true]').wait_for(timeout=60000)
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
     print('AM2-28 indexed reader: both static and interactive figures OK', flush=True)
     # AM2-29 has a second figure near the end of its full source.
     # Request the full indexed route directly, as for DA-03/04 above,
@@ -77,7 +77,7 @@ with sync_playwright() as pw:
         'am2_26_layers.html', 'am2_29_lebesgue.html'
     ], 'AM2-29 interactive hosts'
     host29 = am29.locator('[data-plot-id="am2_29_lebesgue.html"]')
-    host29.locator('button').click()
+    host29.locator('.atlas-plot-toggle').click()
     plot29 = host29.frame_locator('iframe').locator('#plot[data-ready=true]')
     plot29.wait_for(timeout=60000)
     check29 = plot29.evaluate("""el => {
@@ -90,7 +90,7 @@ with sync_playwright() as pw:
     }""")
     assert check29['count'] == 4 and abs(check29['area']-1)<1e-12, check29
     assert abs(check29['integral']-7/12)<1e-12, check29
-    host29.locator('button').click()
+    host29.locator('.atlas-plot-toggle').click()
     print('AM2-29 indexed reader: Lebesgue prisms OK', flush=True)
     page.evaluate("() => openModule('ME-07')")
     me07 = page.locator('#simplified')
@@ -286,13 +286,13 @@ with sync_playwright() as pw:
     host = box.locator('.atlas-plot-host')
     assert host.count() == 1
     assert host.locator('iframe').count() == 0
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     iframe = host.locator('iframe')
     assert iframe.get_attribute('sandbox') == 'allow-scripts'
     frame = host.frame_locator('iframe')
     frame.locator('#plot[data-ready=true]').wait_for(timeout=60000)
     assert frame.locator('#plot .gl-container').count() > 0
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     assert iframe.count() == 0
     page.evaluate("latex => renderSimplified(latex, 'AM2-17')", inverse_chapter)
     assert box.locator('.atlas-plot-host').count() == 0
@@ -306,7 +306,7 @@ with sync_playwright() as pw:
         }""", timeout=180000)
     host = box.locator('.atlas-plot-host')
     assert host.count() == 1
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -317,7 +317,7 @@ with sync_playwright() as pw:
     }""")
     assert geometry == {'types': ['mesh3d', 'scatter3d', 'surface', 'mesh3d', 'scatter3d'],
                         'edges': [12, 12], 'triangles': [8, 12]}, geometry
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     assert host.locator('iframe').count() == 0
     # Static TikZ and interactive Plotly coexist in chapters 19–24.
     for module, filename in [
@@ -356,7 +356,7 @@ with sync_playwright() as pw:
             for i, identifier in enumerate(('am2_28_darboux.html', 'am2_28_riemann.html')):
                 host = hosts.nth(i)
                 assert host.locator('iframe').count() == 0
-                host.locator('button').click()
+                host.locator('.atlas-plot-toggle').click()
                 iframe = host.locator('iframe')
                 assert iframe.get_attribute('sandbox') == 'allow-scripts'
                 assert iframe.get_attribute('src').endswith(identifier)
@@ -381,12 +381,12 @@ with sync_playwright() as pw:
                 else:
                     assert len(check['marks']) == 4, check
                     assert abs(sum(check['marks'])/4-2/3) < 1e-12, check
-                host.locator('button').click()
+                host.locator('.atlas-plot-toggle').click()
                 assert iframe.count() == 0
             continue
         host = box.locator(f'[data-plot-id="{interactive_ids[0]}"]')
         assert host.locator('iframe').count() == 0
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
         assert host.locator('iframe').get_attribute('sandbox') == 'allow-scripts'
         frame = host.frame_locator('iframe')
         frame.locator('#plot[data-ready=true]').wait_for(timeout=60000)
@@ -404,21 +404,21 @@ with sync_playwright() as pw:
             }""")
             assert check['types'] == ['surface', 'scatter3d', 'scatter3d', 'scatter3d', 'scatter3d']
             assert max(check['error'], abs(check['dot']), check['sum']) < 1e-12
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
         assert host.locator('iframe').count() == 0
         # New local-sphere and Lagrange figures coexist with the original
         # examples; static figure counts do not determine interactive counts.
         for identifier in interactive_ids[1:]:
             extra = box.locator(f'[data-plot-id="{identifier}"]')
             assert extra.locator('iframe').count() == 0
-            extra.locator('button').click()
+            extra.locator('.atlas-plot-toggle').click()
             iframe = extra.locator('iframe')
             assert iframe.get_attribute('sandbox') == 'allow-scripts'
             assert iframe.get_attribute('src').endswith(identifier)
             plot = extra.frame_locator('iframe').locator('#plot[data-ready=true]')
             plot.wait_for(timeout=60000)
             assert plot.evaluate('el => el.data.length > 0 && !!el._fullLayout')
-            extra.locator('button').click()
+            extra.locator('.atlas-plot-toggle').click()
             assert iframe.count() == 0
     # AM II 29/34: horizontal sections now belong to Lebesgue integration;
     # the Gram area multiplier remains in Hausdorff integration.
@@ -434,7 +434,7 @@ with sync_playwright() as pw:
         assert sorted(hosts.evaluate_all("els => els.map(el => el.dataset.plotId)")) == expected_ids, module
         host = box.locator(f'[data-plot-id="{identifier}"]')
         assert host.locator('iframe').count() == 0
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
         iframe = host.locator('iframe')
         assert iframe.get_attribute('sandbox') == 'allow-scripts'
         assert iframe.get_attribute('src').endswith(identifier)
@@ -462,14 +462,14 @@ with sync_playwright() as pw:
             }""")
             assert abs(check['area']-3**.5/16) < 1e-12, check
             assert abs(check['projected']-1/16) < 1e-12, check
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
         assert iframe.count() == 0
     # AM II 31: transverse tube volumes for all slider positions.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/31-calki-na-zbiorach-nieograniczonych-i-z-osobliwosciami.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-31')", source)
     host = box.locator('.atlas-plot-host')
     assert host.count() == 1
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     iframe = host.locator('iframe')
     assert iframe.get_attribute('sandbox') == 'allow-scripts'
     assert iframe.get_attribute('src').endswith('am2_27_tubes.html')
@@ -492,7 +492,7 @@ with sync_playwright() as pw:
     }""")
     assert check['error'] < 1e-12 and check['steps'] == 10, check
     assert check['active'] == 5 and check['visible'] == 6, check
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     assert iframe.count() == 0
     # AM II 35: two parametrizations of the same helix.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/35-krzywe-dlugosc-i-prostowalnosc.tex').read_text(encoding='utf-8')
@@ -500,7 +500,7 @@ with sync_playwright() as pw:
     hosts = box.locator('.atlas-plot-host')
     assert hosts.count() == 3
     host = hosts.nth(0)
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     iframe = host.locator('iframe')
     assert iframe.get_attribute('sandbox') == 'allow-scripts'
     assert iframe.get_attribute('src').endswith('am2_29_arclength.html')
@@ -520,11 +520,11 @@ with sync_playwright() as pw:
         return {error,steps:s.steps.length,active:s.active};
     }""")
     assert check['error'] < 1e-12 and check['steps'] == 21 and check['active'] == 10, check
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     assert iframe.count() == 0
     for i, identifier in enumerate(('am2_29_oscillations.html', 'am2_29_cantor.html'),1):
         host = hosts.nth(i)
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
         iframe = host.locator('iframe')
         assert iframe.get_attribute('sandbox') == 'allow-scripts'
         assert iframe.get_attribute('src').endswith(identifier)
@@ -556,7 +556,7 @@ with sync_playwright() as pw:
                 return {error,steps:el.layout.sliders[0].steps.length};
             }""")
             assert check['error'] < 1e-12 and check['steps'] == 9, check
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
         assert iframe.count() == 0
     # AM II 30: exact section areas and local nonlinear area ratios.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/30-calki-wielokrotne-i-zamiana-zmiennych.tex').read_text(encoding='utf-8')
@@ -565,7 +565,7 @@ with sync_playwright() as pw:
     assert hosts.count() == 3
     for i, identifier in enumerate(('am2_30_sections.html', 'am2_30_jacobian.html')):
         host = hosts.nth(i)
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
         iframe = host.locator('iframe')
         assert iframe.get_attribute('sandbox') == 'allow-scripts'
         assert iframe.get_attribute('src').endswith(identifier)
@@ -593,10 +593,10 @@ with sync_playwright() as pw:
             }""")
             assert check['error'] < 1e-10 and check['count'] == 40, check
             assert abs(check['u']-1.5)<1e-12, check
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
         assert iframe.count() == 0
     host = hosts.nth(2)
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     iframe = host.locator('iframe')
     assert iframe.get_attribute('sandbox') == 'allow-scripts'
     assert iframe.get_attribute('src').endswith('am2_30_curvilinear_cells.html')
@@ -625,7 +625,7 @@ with sync_playwright() as pw:
         return {error,edges,steps:el.layout.sliders[0].steps.length};
     }""")
     assert check['error'] < .003 and check['edges'] and check['steps'] == 7, check
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     assert iframe.count() == 0
     # AM II 37: projection control, canonical spherical cap and torus figures.
     # AM II 36: area of the vertical curtain.
@@ -633,7 +633,7 @@ with sync_playwright() as pw:
     page.evaluate("latex => renderSimplified(latex, 'AM2-36')", source36)
     host36 = box.locator('.atlas-plot-host')
     assert host36.count() == 1
-    host36.locator('button').click()
+    host36.locator('.atlas-plot-toggle').click()
     frame36 = host36.frame_locator('iframe')
     plot36 = frame36.locator('#plot[data-ready=true]')
     plot36.wait_for(timeout=60000)
@@ -657,13 +657,13 @@ with sync_playwright() as pw:
         assert check36['error']<1e-12 and abs(check36['area']-expected)<1e-12, check36
         errors36.append(abs(expected-math.pi-.8))
     assert all(a>b for a,b in zip(errors36,errors36[1:])), errors36
-    host36.locator('button').click()
+    host36.locator('.atlas-plot-toggle').click()
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/37-calki-powierzchniowe-i-miara-hausdorffa.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-37')", source)
     hosts = box.locator('.atlas-plot-host')
     assert hosts.count() == 4
     host = box.locator('[data-plot-id="am2_37_surface_projection.html"]')
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     iframe = host.locator('iframe')
     assert iframe.get_attribute('sandbox') == 'allow-scripts'
     assert iframe.get_attribute('src').endswith('am2_37_surface_projection.html')
@@ -696,11 +696,11 @@ with sync_playwright() as pw:
         }""",[slope,n])
         assert check['count']==4*n*n and check['faces']==2*n*n, check
         assert check['error']<1e-12 and abs(check['area']-expected)<1e-12, check
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     assert iframe.count() == 0
     for i, identifier in enumerate(('am2_33_spherical_cap.html', 'am2_33_torus.html')):
         host = box.locator(f'[data-plot-id="{identifier}"]')
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
         iframe = host.locator('iframe')
         assert iframe.get_attribute('sandbox') == 'allow-scripts'
         assert iframe.get_attribute('src').endswith(identifier)
@@ -720,11 +720,11 @@ with sync_playwright() as pw:
         assert check['type'] == 'surface' and check['error'] < 1e-12, check
         if i == 0:
             assert abs(check['minZ']-.5) < 1e-12 and abs(check['maxZ']-1) < 1e-12, check
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
         assert iframe.count() == 0
     # Weighted surface: verify the actual mesh and midpoint densities.
     host = box.locator('[data-plot-id="am2_37_density.html"]')
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -744,7 +744,7 @@ with sync_playwright() as pw:
             return {mass,error,count:m.x.length};
         }""")
         assert check['count']==4*n*n and check['error']<1e-12 and abs(check['mass']-expected)<1e-12, check
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     # AM II 39: orientation reverses scalar circulation and flux.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/39-calki-skierowane-i-zorientowane.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-39')", source)
@@ -756,12 +756,12 @@ with sync_playwright() as pw:
     label39 = r'\label{ma2:ex:line-two-paths}'
     anchor_line39 = source[:source.rfind(r'\begin{przyklad}', 0, source.index(label39))].count('\n') + 1
     assert archived.evaluate("el => Number(el.parentElement.previousElementSibling.dataset.sourceLine)") == anchor_line39
-    archived.locator('button').click()
+    archived.locator('.atlas-plot-toggle').click()
     archived.frame_locator('iframe').locator('.js-plotly-plot .main-svg').first.wait_for(timeout=60000)
-    archived.locator('button').click()
+    archived.locator('.atlas-plot-toggle').click()
     assert archived.locator('iframe').count() == 0
     host = box.locator('[data-plot-id="am2_39_circulation.html"]')
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -779,9 +779,9 @@ with sync_playwright() as pw:
             return error;
         }""",sign)
         assert check<1e-12, check
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     host = box.locator('[data-plot-id="am2_39_flux.html"]')
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -805,13 +805,13 @@ with sync_playwright() as pw:
             return error;
         }""",[angle,sign])
         assert check<1e-12, check
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     # ALG 13: orthogonal decomposition and endpoint degeneracies.
     source = (ROOT.parent / 'chapters/pl/linear_algebra/13-ortogonalnosc-i-rzuty.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'LA-13')", source)
     host = box.locator('[data-plot-id="alg_13_projection.html"]')
     assert host.count()==1
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -829,11 +829,11 @@ with sync_playwright() as pw:
             return Math.max(...w.map((x,i)=>Math.abs(x-v[i])),Math.abs(p[2]),Math.abs(p[0]-w[0]),Math.abs(p[1]-w[1]),...r.map((x,i)=>Math.abs(x-w[i])),Math.abs(Math.hypot(...w)-1),Math.abs(Math.hypot(...p)**2+w[2]**2-1),Number(d[4].visible!==(Math.hypot(v[0],v[1])>1e-12)),Number(d[6].visible!==(Math.abs(v[2])>1e-12)));
         }""",expected)
         assert check<1e-10,(azimuth,elevation,check)
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     # ALG 13: Gram-Schmidt, including both dependent input directions.
     host = box.locator('[data-plot-id="alg_13_gram_schmidt.html"]')
     assert host.count()==1
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -853,14 +853,14 @@ with sync_playwright() as pw:
             return Math.max(...w.map((x,i)=>Math.abs(x-v[i])),...w.map((x,i)=>Math.abs(x-p[i]-u[i])),Math.abs(u[0]),Math.abs(Math.hypot(...u)-n),Math.abs(Math.hypot(...e)-(active?1:0)),...u.map((x,i)=>Math.abs(x-n*e[i])),Number(d[10].visible!==active),Number(d[11].visible!==active));
         }""",expected)
         assert error<1e-10,(azimuth,elevation,error)
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
 
     # ALG 14: eigenvectors and matrix action.
     source = (ROOT.parent / 'chapters/pl/linear_algebra/14-wartosci-wlasne-diagonalizacja-i-twierdzenie-spektralne.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'LA-14')", source)
     host = box.locator('[data-plot-id="alg_14_eigenvectors.html"]')
     assert host.count()==1
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -878,7 +878,7 @@ with sync_playwright() as pw:
             return Math.max(Math.hypot(v[0]-x,v[1]-y),Math.hypot(w[0]-2*x-t*y,w[1]-t*x-y),Math.abs(e[0]*f[0]+e[1]*f[1]),residual(e,1.5+Math.hypot(.5,t)),residual(f,1.5-Math.hypot(.5,t)));
         }""",[t,math.cos(a),math.sin(a)])
         assert error<1e-10,(t,angle,error)
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
 
     # ALG 15: staged SVD and QR, including rank-one cases.
     source = (ROOT.parent / 'chapters/pl/linear_algebra/15-rozklady-macierzy.tex').read_text(encoding='utf-8')
@@ -889,7 +889,7 @@ with sync_playwright() as pw:
     ):
         host = box.locator(f'[data-plot-id="alg_15_{identifier}.html"]')
         assert host.count()==1
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
         frame = host.frame_locator('iframe')
         plot = frame.locator('#plot[data-ready=true]')
         plot.wait_for(timeout=60000)
@@ -910,7 +910,7 @@ with sync_playwright() as pw:
                 return Math.max(norm(q[0]-Math.cos(angle),q[1]-Math.sin(angle)),Math.abs(q[0]*w[0]+q[1]*w[1]),Math.abs(norm(...q)-1),Math.abs(norm(...w)-1),norm(x[0]-1.5*q[0],x[1]-1.5*q[1]),norm(y[0]-b*q[0]-c*w[0],y[1]-b*q[1]-c*w[1]),Number(d[5].visible!==(c>0)));
             }""",[identifier,*values])
             assert error<1e-10,(identifier,values,error)
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
 
     # ALG 17: Jordan shear, powers and eigenspace dimension.
     source = (ROOT.parent / 'chapters/pl/linear_algebra/20-postac-jordana.tex').read_text(encoding='utf-8')
@@ -922,7 +922,7 @@ with sync_playwright() as pw:
     page.evaluate("latex => renderSimplified(latex, 'LA-20')", source)
     host = box.locator('[data-plot-id="alg_17_jordan.html"]')
     assert host.count()==1
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -938,7 +938,7 @@ with sync_playwright() as pw:
             return Math.max(...d[0].x.map((x,i)=>Math.abs(d[1].x[i]-x-k*d[0].y[i])),...d[0].y.map((y,i)=>Math.abs(d[1].y[i]-y)),Math.abs(d[4].x[1]-k),Math.abs(d[4].y[1]-1),Number(d[2].visible!==(t!==0)));
         }""",[t,n])
         assert error<1e-10,(t,n,error)
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
 
     # ALG 22: orthonormal frames and antipodal normals.
     source = (ROOT.parent / 'chapters/pl/linear_algebra/25-grassmanniany.tex').read_text(encoding='utf-8')
@@ -948,7 +948,7 @@ with sync_playwright() as pw:
     page.evaluate("latex => renderSimplified(latex, 'LA-25')", source)
     host = box.locator('[data-plot-id="alg_22_grassmann.html"]')
     assert host.count()==1
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -969,7 +969,7 @@ with sync_playwright() as pw:
             return Math.max(...errors);
         }""",[azimuth,polar,basis])
         assert error<1e-10,(azimuth,polar,basis,error)
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
 
     # AT 04: homotopy relative to endpoints and circle covering.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/04-homotopia-nakrycia-i-komorkowe-modele-przestrzeni.tex').read_text(encoding='utf-8')
@@ -980,7 +980,7 @@ with sync_playwright() as pw:
     ):
         host = box.locator(f'[data-plot-id="at_04_{identifier}.html"]')
         assert host.count()==1
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
         frame = host.frame_locator('iframe')
         plot = frame.locator('#plot[data-ready=true]')
         plot.wait_for(timeout=60000)
@@ -998,14 +998,14 @@ with sync_playwright() as pw:
                 return Math.max(Math.abs(d[3].x[0]-s),Math.abs(d[4].x[0]-Math.cos(2*Math.PI*s)),Math.abs(d[4].y[0]-1.5-Math.sin(2*Math.PI*s)));
             }""",[identifier,*values])
             assert error<1e-10,(identifier,values,error)
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
 
     # AT 05: adding an edge creates a cycle; filling kills its class.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/05-homologia-przestrzeni.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'TOP-05')", source)
     host = box.locator('[data-plot-id="at_05_homology.html"]')
     assert host.count()==1
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -1018,14 +1018,14 @@ with sync_playwright() as pw:
             const d=el.data;
             return d[0].visible===(k===2)&&d[3].visible===(k>=1)&&d[1].visible!==false&&d[2].visible!==false;
         }""",stage)
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
 
     # AT 06: sphere map degree, orientation and poles.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/06-wyzsze-grupy-homotopii-i-zwiazek-z-homologia.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'TOP-06')", source)
     host = box.locator('[data-plot-id="at_06_degree.html"]')
     assert host.count()==1
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -1047,14 +1047,14 @@ with sync_playwright() as pw:
         }""",list(values))
         assert error<1e-10,(values,error)
         frame.locator('#plot .gtitle').filter(has_text=f'stopień fₖ = {values[0]}').wait_for(timeout=15000)
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
 
     # AT 07: stereographic Hopf fibers and inverse projection.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/07-fibracje-i-dlugi-ciag-homotopii.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'TOP-07')", source)
     host = box.locator('[data-plot-id="at_07_hopf.html"]')
     assert host.count()==1
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -1083,14 +1083,14 @@ with sync_playwright() as pw:
             }
             return true;
         }""",list(values)),values
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
 
     # AT 08: ordered simplex values and fundamental chain evaluation.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/08-kohomologia-singularna-i-iloczyn-kubkowy.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'TOP-08')", source)
     host = box.locator('[data-plot-id="at_08_cup.html"]')
     assert host.count()==1
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -1101,14 +1101,14 @@ with sync_playwright() as pw:
         name = ('α ∪ β','β ∪ α','α ∪ α','β ∪ β')[stage]
         frame.locator('#plot .gtitle').filter(has_text=f'{name} | wartość na klasie fundamentalnej: {u-v}').wait_for(timeout=15000)
         assert plot.evaluate("(el,p)=>el.data[5].text.map(Number).every((v,i)=>v===p[i])",[u,v])
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
 
     # AT 09: periods and winding numbers on the torus.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/09-formy-rozniczkowe-orientacja-i-kohomologia-de-rhama.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'TOP-09')", source)
     host = box.locator('[data-plot-id="at_09_periods.html"]')
     assert host.count()==1
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -1126,14 +1126,14 @@ with sync_playwright() as pw:
                 return Math.max(Math.abs(x-r*Math.cos(m*t)),Math.abs(f.y[i]-r*Math.sin(m*t)),Math.abs(f.z[i]-.7*Math.sin(n*t)))<1e-10;
             });
         }""",list(values)),values
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
 
     # AT 11: signed intersections, including repeated traversals.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/11-przeciecia-dualnosc-i-klasy-charakterystyczne.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'TOP-11')", source)
     host = box.locator('[data-plot-id="at_11_intersection.html"]')
     assert host.count()==1
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -1154,14 +1154,14 @@ with sync_playwright() as pw:
             }
             return f.x.every((x,i)=>Math.abs(x-expected[i])<1e-10)&&el.layout.title.text.endsWith('= '+q);
         }""",[p,q]),(p,q)
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
 
     # AT 13: Mobius section gluing and unavoidable zero.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/13-przestrzenie-klasyfikujace-i-teoria-przeszkod.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'TOP-13')", source)
     host = box.locator('[data-plot-id="at_13_mobius.html"]')
     assert host.count()==1
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -1184,14 +1184,14 @@ with sync_playwright() as pw:
             const t=((2*a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
             return z.x.length===1&&close(z.x[0],2*Math.cos(t))&&close(z.y[0],2*Math.sin(t))&&close(z.z[0],0)&&close(Math.cos(t/2-a),0);
         }""",[phase,amplitude]),(phase,amplitude)
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
 
     # AT 18: collapse map on a framed normal disk.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/18-konstrukcja-pontriagina-thoma-i-podstawy-teorii-kobordyzmow.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'TOP-18')", source)
     host = box.locator('[data-plot-id="at_17_pontryagin_thom.html"]')
     assert host.count()==1
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -1209,14 +1209,14 @@ with sync_playwright() as pw:
                 &&near(y.x[0],Math.sin(a)*Math.cos(b))&&near(y.y[0],Math.sin(a)*Math.sin(b))&&near(y.z[0],Math.cos(a))
                 &&near(y.x[0]**2+y.y[0]**2+y.z[0]**2,1);
         }""",list(values)),values
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
 
     # AT 19: Morse sublevels and critical heights.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/19-homologia-morse-a-od-punktow-krytycznych-do-homologii-singular.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'TOP-19')", source)
     host = box.locator('[data-plot-id="at_18_morse.html"]')
     assert host.count()==1
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -1235,14 +1235,14 @@ with sync_playwright() as pw:
             }
             return k.x.length===4&&el.layout.title.text.includes(h.toFixed(1));
         }""",h),h
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
 
     # AT 20: normalized displacement and signed winding.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/20-stopien-indeks-punktu-stalego-i-twierdzenie-lefschetza.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'TOP-20')", source)
     host = box.locator('[data-plot-id="at_19_fixed_index.html"]')
     assert host.count()==1
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -1262,14 +1262,14 @@ with sync_playwright() as pw:
             }
             return Math.abs(winding/(2*Math.PI)-k)<1e-9&&el.layout.title.text.endsWith('= '+k);
         }""",[k,phase]),(k,phase)
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
 
     # AT 21: negative gradient flow on the embedded torus.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/21-zwartosc-i-sklejanie-trajektorii-morse-a-podstawy-analityczne.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'TOP-21')", source)
     host = box.locator('[data-plot-id="at_20_morse_flow.html"]')
     assert host.count()==1
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -1295,14 +1295,14 @@ with sync_playwright() as pw:
             }
             return Math.hypot(end.x[0]-tr.x[n-1],end.y[0]-tr.y[n-1],end.z[0]-tr.z[n-1])<1e-9;
         }""",[u,v,t]),(u,v,t)
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
 
     # AT 22: annulus field, outward normals and nonisolated zeros.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/22-indeks-pol-wektorowych-i-twierdzenie-poincarego-hopfa-z-brzegi.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'TOP-22')", source)
     host = box.locator('[data-plot-id="at_21_annulus_field.html"]')
     assert host.count()==1
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -1327,7 +1327,7 @@ with sync_playwright() as pw:
             }
             return lam===0?z.x.length===241&&z.x.every((x,i)=>Math.abs(Math.hypot(x,z.y[i])-1.5)<1e-8):z.x.length===0;
         }""",lam),lam
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
 
     # AT 23: compact support and locally finite boundary.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/23-kohomologia-z-nosnikami-zwartymi-i-homologia-borel-moore-a.tex').read_text(encoding='utf-8')
@@ -1335,7 +1335,7 @@ with sync_playwright() as pw:
     for identifier,values in (('compact_support',[0,.35,1,2]),('borel_moore',[1,3,8])):
         host=box.locator(f'[data-plot-id="at_22_{identifier}.html"]')
         assert host.count()==1
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
         frame=host.frame_locator('iframe')
         plot=frame.locator('#plot[data-ready=true]')
         plot.wait_for(timeout=60000)
@@ -1363,14 +1363,14 @@ with sync_playwright() as pw:
                 }
                 return true;
             }""",[identifier,value]),(identifier,value)
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
 
     # AT 25: projected cone geometry and perversity.
     source = (ROOT.parent / 'chapters/pl/algebraic_topology/25-homologia-przeciec-snopy-perwersyjne-i-twierdzenie-o-rozkladzi.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'TOP-25')", source)
     host=box.locator('[data-plot-id="at_24_cone_perversity.html"]')
     assert host.count()==1
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame=host.frame_locator('iframe')
     plot=frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -1394,7 +1394,7 @@ with sync_playwright() as pw:
             geometry=current
         else:
             assert current==geometry
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
 
     # AM II 40: verify the three integral theorems under parameter changes.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/40-twierdzenie-stokesa-i-twierdzenia-calkowe.tex').read_text(encoding='utf-8')
@@ -1417,7 +1417,7 @@ with sync_playwright() as pw:
         ('green',[(0,),(90,),(180,),(270,)]),
     ):
         host=box.locator(f'[data-plot-id="am2_40_{identifier}.html"]')
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
         frame=host.frame_locator('iframe')
         plot=frame.locator('#plot[data-ready=true]')
         plot.wait_for(timeout=60000)
@@ -1455,7 +1455,7 @@ with sync_playwright() as pw:
                 return error;
             }""",[identifier,list(values)])
             assert check<1e-7,(identifier,values,check)
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
     # Real graph chapters: every figure must decode, not merely insert a placeholder.
     for module, filename, expected in (
         ('GW-01', '01-podstawy-teorii-grafow.tex', 7),

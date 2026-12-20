@@ -1126,13 +1126,44 @@ function addAtlasPlotHost(parent,id,moduleId,origin){
   const standalone=["am1_20_takagi.html","gmt_03_koch.html","gmt_03_sierpinski.html","alg_04_whitney_umbrella.html","alg_06_cayley_cubic.html","alg_05_exceptional_curve_chain.html","dg_13_revolution_torus_geodesics.html","dg_14_catenoid_helicoid.html","dg_01_torus_tangent.html","dg_11_minkowski_boost.html","dg_14_geodesic_ball_areas.html","dg_19_klein_models.html","dg_19_birth_death.html","dg_18_morse_coordinates.html","dg_18_morse_sublevels.html","dg_18_reeb_torus.html","dg_18_saddle_flow.html","dg_18_morse_circle_complex.html","dg_17_zero_index.html","dg_17_sphere_fields.html","dg_15_sard_map.html","dg_15_transverse_parabola.html","dg_15_boundary_transversality.html","dg_15_morse_perturbation.html","dg_16_tubular_circle.html","dg_14_principal_curvatures.html","dg_14_surface_curvatures.html","dg_14_jacobi_fields.html","dg_14_sphere_holonomy.html","dg_14_geodesic_triangles.html","dg_14_gauss_bonnet_polygons.html","dg_11_flrw_expansion.html","dg_14_flrw_friedmann.html","dg_14_flrw_conformal_light.html","dg_11_flamm_paraboloid.html","dg_13_schwarzschild_orbits.html","dg_13_schwarzschild_light.html","dg_13_sphere_exponential.html","dg_13_sphere_geodesics.html","dg_13_poincare_geodesics.html","dg_13_hyperbolic_models.html","dg_10_angle_form_period.html","dg_10_annulus_boundary_orientation.html","dg_01_mobius_normal.html","dg_01_stereographic.html","dg_01_line_bundles.html","dg_12_parallel_transport.html","at_04_cw_sphere.html","at_05_barycentric_subdivision.html","at_05_prism_operator.html","at_05_local_homology_star.html","at_06_mapping_cylinder.html","at_14_whitehead_half.html","at_12_spectral_pages.html","at_35_one_point_compactification.html","at_26_elliptic_degeneration.html","at_07_local_trivialization.html","at_04_cover_monodromy.html","at_01_circle_cone.html","al_27_spin2_cover.html","al_27_two_reflections.html","al_21_matrix_exp.html","al_06_determinant.html","al_04_change_basis.html","al_03_kernel_image.html","al_02_quotient.html","ha_24_regularities.html","ha_23_littlewood_paley.html","ha_20_poisson_extension.html","ha_18_uncertainty.html","ha_16_heat_multiplier.html","ha_14_calderon_zygmund.html","ha_12_hilbert.html","ha_09_maximal.html","ha_07_dft.html","ha_06_rectangular_fourier.html","ha_03_three_methods.html","ha_03_kernels.html","dt_03_delta.html","dt_03_oscillations.html","dt_03_cauchy_pv.html","kat_iloraz.html","gw_19_tait_duality_archive.html","gw_23_plumbing_chain_archive.html","gw_25_kirby_basis_archive.html","gw_02_fundamental_cycles_archive.html","gw_09_planar_faces_archive.html","gw_18_torus_knots_links_archive.html","gw_37_bfs_dfs_archive.html","gw_39_kruskal_archive.html","lie_01_dynkin_archive.html","lie_10_sl3_symmetric_weights_archive.html","lie_01_rank_two_roots_archive.html","lie_01_weyl_reflections_archive.html","op_09_resolvent_norm_archive.html","op_09_spectral_power_norms_archive.html","op_12_dunford_contours_static.html","op_21_nevanlinna_pick_archive.html","me_06_quadratic_simple_archive.html","me_17_lebesgue_decomposition_archive.html","tg_03_biquadratic_lattice_archive.html","tg_09_cyclotomic_eight_archive.html","tg_10_frobenius_f8_archive.html","tg_11_pentagon_construction_archive.html","tg_12_cubic_discriminant_archive.html","pde_24_burgers_riemann_archive.html","pde_25_blowup_archive.html","pde_27_fisher_wave_archive.html","pde_29_obstacle_archive.html","pde_30_homogenization_archive.html","pde_03_disk_dirichlet_archive.html","pde_04_heat_modes_archive.html","pde_05_wave_modes_archive.html","pde_18_square_membrane_archive.html","alg_21_toric_singularities_archive.html","alg_04_elliptic_group_archive.html","alg_12_double_fiber_archive.html","alg_19_torsion_archive.html","alg_21_lattice_points_archive.html","alg_24_torus_orbits_archive.html","alg_16_segre_chart_archive.html","am1_03_nested_intervals_archive.html","am1_08_tail_bounds_archive.html","am1_15_continuity_archive.html","am1_16_uniform_continuity_archive.html","am1_15_square_inverse_archive.html","am1_18_function_powers_archive.html","am1_21_secant_archive.html","am1_22_mean_value_archive.html","am1_23_higher_derivatives_archive.html","am1_24_taylor_exp_archive.html","am1_25_cubic_extrema_archive.html","am1_21_discontinuous_derivative_archive.html","am1_30_riemann_darboux_archive.html","am1_34_integral_applications_archive.html","am1_36_lebesgue_concentration_archive.html","am2_38_oriented_form_archive.html","am2_39_two_paths_archive.html","gmt_03_cantor_iterations_archive.html","am1_05_complex_product_archive.html","am1_06_sequence_archive.html","am1_10_rearrangements_archive.html","am1_26_jensen_archive.html","alg_18_saddle_section_archive.html","am1_37_quadrature_archive.html","am2_12_bernstein_archive.html","am2_12_runge_archive.html","al_09_quadratic_forms.html","al_17_gershgorin.html","rtpc_bochner.html","rtpc_lebesgue_stieltjes.html","rtpc_kh.html","it_riemann_stieltjes.html","kat_nerw.html","kat_yoneda.html","kat_inverse.html","kat_direct.html","kat_pullback.html","kat_pushout.html","kat_equalizer.html","kat_adjunction.html","kat_lokalizacja.html","kat_kan.html","kat_15_monada.html","ha_dirichlet.html","ha_gibbs.html","ha_fourier_fejer.html","dt_15_radial_disk_static.html","dt_16_paley_wiener_static.html","dt_convolution.html","dt_regularization.html","dt_surface_jump.html","ag_surface_degeneration.html","d4_e8.html","lie_sl2_weights.html","dt_dirac_comb.html","dt_heaviside.html","dt_modulation.html","dt_wavefront.html","at_10_hawaiian_earring.html","at_10_solenoid.html","at_torus_retraction.html","at_10_nerve.html","aa_02_cosets.html","aa_03_dihedral.html","aa_25_cube.html","aa_25_diagonals.html","aa_26_quaternions.html","aa_26_cover.html","aa_06_semidirect.html","aa_07_cayley.html","aa_07_decomposition.html","af_12_norms.html","af_13_projection.html","af_26_convexity.html","af_26_smoothness.html","af_06_hahn_banach.html","af_07_polar.html","af_07_separation.html","af_09_krein_milman.html","ag_02_domkniecie.html","ag_03_bezout.html","ag_01_stozek_styczny.html","ag_02_normalizacja.html","ag_01_rozdmuchanie.html","ag_02_wezel.html","ag_03_ostrze.html","ag_03_powierzchnia_osobliwa.html","ag_01_przeciecia.html"].includes(id);
   const openLabel='Otwórz '+plotKind+(standalone?'':' (Plotly)')+(caption?' — '+caption:'');
   const host=document.createElement('div'),button=document.createElement('button');
-  host.className='atlas-plot-host';host.dataset.plotId=id;host.dataset.plotOrigin=origin;button.className='ghost-btn';
-  button.type='button';button.textContent=openLabel;
+  host.className='atlas-plot-host';host.dataset.plotId=id;host.dataset.plotOrigin=origin;
+  button.className='ghost-btn atlas-plot-toggle';button.type='button';button.textContent=openLabel;
   button.setAttribute('aria-expanded','false');
+  const stage=document.createElement('div'),tools=document.createElement('div');
+  const resize=document.createElement('button'),stageTitle=document.createElement('span');
+  stage.className='atlas-plot-stage';stage.hidden=true;
+  tools.className='atlas-plot-tools';resize.className='ghost-btn atlas-plot-size';
+  stageTitle.className='atlas-plot-stage-title';stageTitle.textContent=caption||moduleId;
+  stage.setAttribute('role','region');stage.setAttribute('aria-label',caption||('Wykres '+moduleId));
+  resize.type='button';resize.textContent='Powiększ wykres';
+  tools.append(resize,stageTitle);stage.append(tools);
+  const expanded=()=>stage.classList.contains('atlas-plot-expanded');
+  function setExpanded(open,focus=true){
+    if(open===expanded())return;
+    stage.classList.toggle('atlas-plot-expanded',open);
+    resize.textContent=open?'Wróć do tekstu':'Powiększ wykres';
+    // Keep the frame connected in both modes: moving it or assigning a
+    // different source would reset the sliders, plot camera and animation.
+    if(open&&typeof stage.showPopover==='function'){
+      stage.setAttribute('popover','auto');
+      try{stage.showPopover();}catch{stage.removeAttribute('popover');}
+    }else if(!open&&stage.hasAttribute('popover')){
+      if(stage.matches(':popover-open'))stage.hidePopover();
+      stage.removeAttribute('popover');
+    }
+    if(focus)resize.focus({preventScroll:true});
+  }
+  resize.addEventListener('click',()=>setExpanded(!expanded()));
+  stage.addEventListener('toggle',event=>{
+    if(event.target===stage&&event.newState==='closed'&&expanded()&&!stage.matches(':popover-open'))setExpanded(false);
+  });
+  stage.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&expanded()){event.preventDefault();setExpanded(false);}
+  });
   let frame=null;
   button.addEventListener('click',()=>{
     if(frame){
-      frame.remove();frame=null;button.textContent=openLabel;
+      setExpanded(false,false);frame.remove();frame=null;stage.hidden=true;button.textContent=openLabel;
       button.setAttribute('aria-expanded','false');return;
     }
     frame=document.createElement('iframe');
@@ -1146,10 +1177,10 @@ function addAtlasPlotHost(parent,id,moduleId,origin){
       target.srcdoc='<p>Wczytywanie ilustracji…</p>';
       Promise.all(Array.from({length:recoveredParts},(_,i)=>fetch('/assets/plots/'+id.replace(/\.html$/,'.part'+i+'.txt')).then(r=>{if(!r.ok)throw Error(r.status);return r.text()}))).then(parts=>{if(frame===target)target.srcdoc=parts.join('')}).catch(()=>{if(frame===target)target.srcdoc='<p>Nie udało się wczytać ilustracji.</p>'});
     }else frame.src=standalone?'/assets/plots/'+encodeURIComponent(id):'/assets/plots/viewer.html?id='+encodeURIComponent(id);
-    host.append(frame);button.textContent='Zamknij '+plotKind+(caption?' — '+caption:'');
+    stage.append(frame);stage.hidden=false;button.textContent='Zamknij '+plotKind+(caption?' — '+caption:'');
     button.setAttribute('aria-expanded','true');
   });
-  host.append(button);parent.append(host);
+  host.append(button,stage);parent.append(host);
 }
 
 // Limit expensive dynamic figure requests, independently of static SVGs.

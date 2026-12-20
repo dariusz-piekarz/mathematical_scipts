@@ -46,20 +46,37 @@ with sync_playwright() as pw:
         host = box.locator(f'[data-plot-id="{identifier}"]')
         assert host.count() == 1, identifier
         assert host.get_attribute('data-plot-origin') == origin
-        assert host.locator('button').get_attribute('aria-expanded') == 'false'
+        assert host.locator('.atlas-plot-toggle').get_attribute('aria-expanded') == 'false'
         if origin == 'atlas':
-            assert ' — ' in host.locator('button').inner_text(), identifier
-        host.locator('button').click()
-        assert host.locator('button').get_attribute('aria-expanded') == 'true'
+            assert ' — ' in host.locator('.atlas-plot-toggle').inner_text(), identifier
+        host.locator('.atlas-plot-toggle').click()
+        assert host.locator('.atlas-plot-toggle').get_attribute('aria-expanded') == 'true'
         iframe = host.locator('iframe')
         assert iframe.get_attribute('sandbox') == 'allow-scripts'
         assert iframe.get_attribute('src').endswith(identifier)
         plot = host.frame_locator('iframe').locator('#plot[data-ready=true]')
         plot.wait_for(timeout=60000)
         assert plot.evaluate('el => el.data.length > 0 && !!el._fullLayout'), identifier
-        host.locator('button').click()
+        if identifier == 'rp2_08_brownian.html':
+            # Toggle the larger view on the same live frame, not a second viewer.
+            frame = host.frame_locator('iframe')
+            mode = frame.locator('select').first
+            mode.select_option('1')
+            frame.locator('.gtitle').filter(has_text='widok 1D').wait_for()
+            plot.evaluate("el => el.dataset.samePlot = 'yes'")
+            stage = host.locator('.atlas-plot-stage')
+            size = host.locator('.atlas-plot-size')
+            size.click()
+            assert size.inner_text() == 'Wróć do tekstu'
+            assert stage.evaluate('el => el.matches(":popover-open")')
+            assert stage.bounding_box()['width'] >= page.viewport_size['width'] - 2
+            assert mode.input_value() == '1'
+            page.keyboard.press('Escape')
+            assert size.inner_text() == 'Powiększ wykres'
+            assert plot.get_attribute('data-same-plot') == 'yes'
+        host.locator('.atlas-plot-toggle').click()
         assert iframe.count() == 0
-        assert host.locator('button').get_attribute('aria-expanded') == 'false'
+        assert host.locator('.atlas-plot-toggle').get_attribute('aria-expanded') == 'false'
 
     for number, identifiers in CASES.items():
         render(heading(chapter(number)), f'TOP-{number:02d}')
@@ -114,9 +131,9 @@ with sync_playwright() as pw:
         render(listing, f'P2-{number:02d}')
         inspect(identifier, 'listing')
         host = box.locator(f'[data-plot-id="{identifier}"]')
-        assert ' — ' in host.locator('button').inner_text()
-        assert 'wykres 3D' not in host.locator('button').inner_text()
-        host.locator('button').click()
+        assert ' — ' in host.locator('.atlas-plot-toggle').inner_text()
+        assert 'wykres 3D' not in host.locator('.atlas-plot-toggle').inner_text()
+        host.locator('.atlas-plot-toggle').click()
         frame = host.frame_locator('iframe')
         plot = frame.locator('#plot[data-ready=true]')
         plot.wait_for(timeout=60000)
@@ -149,7 +166,7 @@ with sync_playwright() as pw:
                     ['x','y','z'].every(key => !trace[key] || trace[key].every(Number.isFinite)))'''), identifier
                 assert frame.locator('#status').is_hidden(), (identifier, value)
         assert plot.evaluate('el => JSON.stringify(el.data)') != baseline, identifier
-        host.locator('button').click()
+        host.locator('.atlas-plot-toggle').click()
         render(listing, 'P2-03')
         assert box.locator('.atlas-plot-host').count() == 0
         for invalid in (f'fig.write_html(filename)', f'# fig.write_html("{identifier}")',
@@ -290,7 +307,7 @@ with sync_playwright() as pw:
     host = box.locator(f'[data-plot-id="{identifier}"]')
     assert host.evaluate("""el => el.previousElementSibling?.querySelector('.atlas-tikz-preview') !== null &&
         el.previousElementSibling?.textContent.includes('Rysunek:')""")
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     frame = host.frame_locator('iframe')
     plot = frame.locator('#plot[data-ready=true]')
     plot.wait_for(timeout=60000)
@@ -310,7 +327,7 @@ with sync_playwright() as pw:
             };
             check();
         })""", [u,q])
-    host.locator('button').click()
+    host.locator('.atlas-plot-toggle').click()
     render(anchor, 'AM1-18')
     assert box.locator(f'[data-plot-id="{identifier}"]').count() == 0
     render(source[:32000], 'AM1-19')
