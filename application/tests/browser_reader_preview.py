@@ -748,7 +748,18 @@ with sync_playwright() as pw:
     # AM II 39: orientation reverses scalar circulation and flux.
     source = (ROOT.parent / 'chapters/pl/mathematical_analysis_ii/39-calki-skierowane-i-zorientowane.tex').read_text(encoding='utf-8')
     page.evaluate("latex => renderSimplified(latex, 'AM2-39')", source)
-    assert box.locator('.atlas-plot-host').count() == 2
+    hosts39 = box.locator('.atlas-plot-host')
+    assert sorted(hosts39.evaluate_all("els => els.map(el => el.dataset.plotId)")) == [
+        'am2_39_circulation.html', 'am2_39_flux.html', 'am2_39_two_paths_archive.html',
+    ]
+    archived = box.locator('[data-plot-id="am2_39_two_paths_archive.html"]')
+    label39 = r'\label{ma2:ex:line-two-paths}'
+    anchor_line39 = source[:source.rfind(r'\begin{przyklad}', 0, source.index(label39))].count('\n') + 1
+    assert archived.evaluate("el => Number(el.parentElement.previousElementSibling.dataset.sourceLine)") == anchor_line39
+    archived.locator('button').click()
+    archived.frame_locator('iframe').locator('.js-plotly-plot .main-svg').first.wait_for(timeout=60000)
+    archived.locator('button').click()
+    assert archived.locator('iframe').count() == 0
     host = box.locator('[data-plot-id="am2_39_circulation.html"]')
     host.locator('button').click()
     frame = host.frame_locator('iframe')

@@ -49,16 +49,37 @@ class BrowserSmokeContractTests(unittest.TestCase):
         block = source.split('const ATLAS_AM2_PLOTS=Object.freeze({', 1)[1].split('\n});', 1)[0]
         actual = {}
         for owner, single, group in re.findall(
-                r"'(AM2-\d{2})':(?:'([^']+)'|Object\.freeze\(\[([^]]+)\]\))", block):
+                r"""['"](AM2-\d{2})['"]\s*:\s*(?:['"]([^'"]+)['"]|(?:Object\.freeze\()?\[([^]]+)\]\)?)""",
+                block):
             self.assertNotIn(owner, actual)
-            actual[owner] = [single] if single else re.findall(r"'([^']+)'", group)
+            actual[owner] = [single] if single else re.findall(r"""['"]([^'"]+)['"]""", group)
         expected = {}
+        # Archive figures have no write_html listing. Check their real source
+        # anchors and asset files separately, without relaxing exact membership.
+        archives = {
+            'AM2-12': (
+                ('am2_12_bernstein_archive.html', 'ma2:ex:approx-bernstein-surface'),
+                ('am2_12_runge_archive.html', 'ma2:ex:approx-runge-table'),
+            ),
+            'AM2-38': (('am2_38_oriented_form_archive.html', 'ma2:fig:form-oriented-area'),),
+            'AM2-39': (('am2_39_two_paths_archive.html', 'ma2:ex:line-two-paths'),),
+        }
+        local = source.split('const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({', 1)[1].split('\n});', 1)[0]
         for chapter in (repository / 'chapters/pl/mathematical_analysis_ii').glob('*.tex'):
+            latex = chapter.read_text(encoding='utf-8')
+            owner = 'AM2-' + chapter.name[:2]
             identifiers = re.findall(
                 r'^\s*fig\.write_html\("([a-z0-9_]+\.html)",\s*include_plotlyjs=True(?:,\s*post_script=script)?\s*\)\s*$',
-                chapter.read_text(encoding='utf-8'), re.M)
+                latex, re.M)
+            for identifier, label in archives.get(owner, ()):
+                with self.subTest(owner=owner, identifier=identifier):
+                    self.assertEqual(latex.count(r'\label{' + label + '}'), 1)
+                    self.assertRegex(
+                        local, rf"""['"]{owner}['"]\s*:\s*\{{[^}}]*['"]{re.escape(identifier)}['"]\s*:\s*['"]{re.escape(label)}['"]""")
+                    self.assertTrue((repository / 'application/frontend/plots' / identifier).is_file())
+                identifiers.append(identifier)
             if identifiers:
-                expected['AM2-' + chapter.name[:2]] = identifiers
+                expected[owner] = identifiers
         self.assertTrue(expected)
         # The registry is an allowlist; source order controls display order.
         # Keep exact owners, filenames and multiplicities in this comparison.
