@@ -763,6 +763,7 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   'at_29_suspension.html':'Zawieszenie',
   'at_30_tubular_neighborhood.html':'Otoczenie tubularne',
   'at_30_transversality.html':'Transwersalność',
+  "rp4_09_normal_test_power.html":"Moc jednostronnego testu normalnego",
   "rp4_11_binomial_coverage.html":"Pokrycie przedziałów: Wald, Wilson, Clopper–Pearson",
   'rp1_06_bernoulli.html':'Rozkład Bernoulliego',
   'rp1_06_binomial.html':'Rozkład dwumianowy',
@@ -822,6 +823,7 @@ function atlasPlotModuleId(moduleId){
     .replace(/^AF-(06|07|09|12|13|26)$/, 'FA-$1');
 }
 const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
+  "P4-09":{"rp4_09_normal_test_power.html":"thm:normal-power"},
   "P4-11":{"rp4_11_binomial_coverage.html":"thm:clopper-pearson"},
   "P2-07":{"rp2_07_wiener_reflection.html":"thm:wiener-reflection"},
   "P2-12":{"rp2_12_brownian_exit.html":{"environmentLine":"\\begin{zadanie}[Ruina z dwiema granicami w czasie ciągłym]"}},

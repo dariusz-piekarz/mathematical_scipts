@@ -677,6 +677,51 @@ globalThis.atlasRPFigures={
     const initial=compute([1,1]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Wartość Wₜ",range:[-12,12]},yaxis:{title:"Gęstość rozkładu",rangemode:"tozero"}},controls:[{label:"Parametr zmiany miary c",min:-2,max:2,step:.1,value:1},{label:"Czas t",min:.25,max:3,step:.25,value:1}],compute};
   },
+  "rp4_09_normal_test_power.html":()=>{
+    const critical={0.01:2.3263478740408408,0.05:1.6448536269514722,0.1:1.2815515655446004};
+    const phi=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+    const grid=(a,b,n)=>Array.from({length:n+1},(_,i)=>i===n?b:a+(b-a)*i/n);
+    // Stable normal tail for x>=0: integrate directly up to 12, where the omitted mass is negligible.
+    const positiveTail=x=>{
+      if(x===0)return .5;
+      if(x>=12)return 0;
+      const n=1024,h=(12-x)/n;
+      let y=phi(x)+phi(12);
+      for(let j=1;j<n;j++)y+=(j%2?4:2)*phi(x+j*h);
+      return y*h/3;
+    };
+    const compute=([effect,n,alpha])=>{
+      const threshold=critical[alpha],mean=Math.sqrt(n)*effect,z=threshold-mean;
+      // In RP4-09 beta(mu) denotes power, not the type-II error.
+      const small=effect===0?alpha:positiveTail(Math.abs(z));
+      const power=z>=0?small:1-small, miss=z>=0?1-small:small;
+      const left=-4,right=Math.max(4,mean+4);
+      const full=grid(left,right,420),alphaX=grid(threshold,right,160),missX=grid(left,threshold,160);
+      const pct=p=>(100*p).toFixed(2)+"%";
+      return {title:"Moc jednostronnego testu normalnego<br><sup>α = "+pct(alpha)+" · moc = "+pct(power)+" · błąd II = "+pct(miss)+"</sup>",
+        data:[
+          {type:"scatter",mode:"lines",x:alphaX,y:alphaX.map(phi),name:"Błąd I przy μ₀: α",fill:"tozeroy",fillcolor:"rgba(36,92,166,.26)",line:{width:0},hoverinfo:"skip"},
+          {type:"scatter",mode:"lines",x:missX,y:missX.map(q=>phi(q-mean)),name:"Błąd II przy μ: 1 − β(μ)",fill:"tozeroy",fillcolor:"rgba(185,91,36,.28)",line:{width:0},hoverinfo:"skip"},
+          {type:"scatter",mode:"lines",x:full,y:full.map(phi),name:"Granica H₀: N(0,1)",line:{color:"#245ca6",width:2.5}},
+          {type:"scatter",mode:"lines",x:full,y:full.map(q=>phi(q-mean)),name:"Wybrana μ: N(√n δ/σ,1)",line:{color:"#a44e13",width:2.5,dash:"dash"}}
+        ],layoutPatch:{
+          meta:{alpha,power,miss},
+          xaxis:{range:[left,right],title:{text:"Z = √n (X̄ − μ₀)/σ",standoff:7},automargin:true},
+          shapes:[{type:"line",xref:"x",yref:"paper",x0:threshold,x1:threshold,y0:0,y1:1,line:{color:"#495582",dash:"dot",width:1.5}}],
+          annotations:[{xref:"x",yref:"paper",x:threshold,y:1.04,showarrow:false,text:"próg odrzucenia",font:{size:11}}]
+        }};
+    };
+    const initial=compute([.3,25,.05]);
+    return {data:initial.data,layout:{
+      title:{text:initial.title,font:{size:18}},
+      yaxis:{range:[0,.425],title:{text:"Gęstość statystyki",standoff:7},automargin:true},
+      legend:{orientation:"h",y:-.22},margin:{l:65,r:18,t:65,b:105}
+    },controls:[
+      {label:"Efekt δ/σ",min:0,max:1,step:.05,value:.3},
+      {label:"Liczebność próby n",options:[10,25,50,68,69,100,200].map(value=>({value,label:String(value)})),value:25},
+      {label:"Poziom α",options:[.01,.05,.1].map(value=>({value,label:String(value*100)+"%"})),value:.05}
+    ],compute};
+  },
   "rp4_11_binomial_coverage.html":()=>{
     const alpha=.05,z=1.959963984540054,colors=["#a44e13","#245ca6","#156b47"];
     const names=["Wald","Wilson","Clopper–Pearson"],cache=new Map();
