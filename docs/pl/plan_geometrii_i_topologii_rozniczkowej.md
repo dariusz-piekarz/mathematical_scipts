@@ -341,3 +341,6 @@ Wskazówki źródłowe, nie odbiory twierdzeń: [Larson, surgery on tori](https:
 
 ### Etap 43 — TD4-19: zakończenie jednego audytu naprawczego
 [Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/TD4-19-audyt-naprawczy-02.md): sekcje 7–10, 12/12 jednostek, 4 dowody i 3 przykłady. Doprecyzowano orientacje diagramu, pogrubienie szkieletu, model stabilizacji, uchwyty i przykłady CP²/S²×S². Łącznie 37/37 jednostek, 18/18 dowodów, 4/4 przykłady, 10/10 sekcji, 2184 wiersze; 48/48 etykiet, 51/51 lokalnych i 18/18 kwalifikowanych odsyłaczy źródłowo, 13/13 zależności zgodnych. Sekcje 1–6 niezmienione. Bez formalizacji, aktywacji i CI/PDF. Następnie jeden E3/DG-01.
+
+### Etap 44 — TD4-19: wspólny E3/DG-01
+[Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/TD4-19-E3-DG01.md): lokalnie E3 4/4, DG-01 37/37, 18 dowodów i tekst ciągły 10/10 sekcji. Uzupełniono modele radialne i model przecięcia pary kropka–meridian, konwencje nachyleń i orientację diagramu oraz uzasadnienia CW; poprawiono dwa zapisy przecięcia zbiorów. 2253 wiersze, 48/48 etykiet, 53/53 lokalnych i 19/19 kwalifikowanych wystąpień źródłowo, 13/13 zależności zgodnych. Blob `36e8e3f19a54682eb61fdff9f8d40b351bdca407`. Bez ponawiania rundy naprawczej, bez formalnych statusów, aktywacji i CI/PDF. Następnie jeden S3/R3.
