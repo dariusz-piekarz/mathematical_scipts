@@ -31,6 +31,33 @@ class TestReaderPlotAssets(unittest.TestCase):
                 pool = json.loads(gzip.decompress(base64.b64decode("".join(encoded), validate=True)))
                 self.assertEqual(len(pool), traces)
 
+    def test_archived_fractal_payloads_have_all_plot_states(self):
+        plots = FRONTEND / "plots"
+        for slug, traces in (
+            ("am1_20_takagi", 1),
+            ("gmt_03_koch", 7),
+            ("gmt_03_sierpinski", 7),
+        ):
+            with self.subTest(plot=slug):
+                html = (plots / f"{slug}.html").read_text(encoding="utf-8")
+                self.assertIn(f'<script src="{slug}_data.js"></script>', html)
+                wrapper = (plots / f"{slug}_data.js").read_text(encoding="ascii")
+                match = re.fullmatch(r'window\.atlasFractalPlot = "([A-Za-z0-9+/=]+)";\n', wrapper)
+                self.assertIsNotNone(match)
+                element, data, layout, config = json.loads(
+                    gzip.decompress(base64.b64decode(match[1], validate=True))
+                )
+                self.assertIn(f'id="{element}"', html)
+                self.assertTrue(config["responsive"])
+                self.assertEqual(len(data), traces)
+                if traces > 1:
+                    steps = layout["updatemenus"][0]["buttons"]
+                    self.assertEqual([step["label"] for step in steps], list("0123456"))
+                    for idx, step in enumerate(steps):
+                        self.assertEqual(
+                            step["args"][0]["visible"], [i == idx for i in range(traces)]
+                        )
+
     @unittest.skipUnless(shutil.which("node"), "Node.js unavailable")
     def test_registered_plots_are_resolvable(self):
         script = r"""
@@ -51,6 +78,10 @@ const chapter = literal(/const ATLAS_AM2_PLOTS=(Object\.freeze\(\{[\s\S]*?\n\}\)
 const local = literal(/const ATLAS_LOCAL_PLOT_ANCHORS=(Object\.freeze\(\{[\s\S]*?\n\}\));/);
 const standalone = literal(/const standalone=(\[[^\n]+?\])\.includes\(id\)/);
 const parts = literal(/const recoveredParts=(\{[^}]+\})\[id\]/);
+assert.equal(local["AM1-20"]["am1_20_takagi.html"], "prz:am1-20-takagi");
+assert.equal(local["GMT-03"]["gmt_03_cantor_iterations_archive.html"], "thm:cantor-dimension-26");
+for (const id of ["gmt_03_koch.html", "gmt_03_sierpinski.html"])
+    assert.equal(local["GMT-03"][id], "prz:gmt-03-koch-sierpinski");
 const ids = new Map();
 function add(id,owner) {
     assert.match(id,/^[a-z0-9_]+\.html$/);
