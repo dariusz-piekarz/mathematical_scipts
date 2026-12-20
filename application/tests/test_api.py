@@ -67,6 +67,7 @@ class APITests(unittest.TestCase):
     def test_repository_plotly_assets(self):
         for path in ('/assets/plots/viewer.html',
                      '/assets/plots/am2-figures.js',
+                     '/assets/plots/ts-figures.js',
                      '/assets/plots/viewer.js',
                      '/api/plotly/bundle.js'):
             response = self.client.get(path)
