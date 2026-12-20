@@ -332,18 +332,55 @@ globalThis.atlasRPFigures={
     },controls:[{label:"Bariera a",min:.2,max:2,step:.1,value:.6}],compute};
   },
   "rp2_08_brownian.html":()=>{
-    const compute=([d,T,j])=>{
+    const stepsPerUnit=200,maxT=10,paths=new Map();
+    const trajectory=j=>{
+      if(paths.has(j))return paths.get(j);
       let seed=12345+7919*(j-1);
       const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
       const normal=()=>Math.sqrt(-2*Math.log(uniform()))*Math.cos(2*Math.PI*uniform());
-      const x=[0],y=[0],z=[0],n=Math.round(200*T);
-      for(let i=1;i<=n;i++){x.push(x[i-1]+normal()/Math.sqrt(200));y.push(y[i-1]+normal()/Math.sqrt(200));z.push(z[i-1]+normal()/Math.sqrt(200));}
-      const trace=d===3?{type:"scatter3d",x,y,z}:{type:"scatter",x,y};
-      const end=d===3?{type:"scatter3d",x:[x[n]],y:[y[n]],z:[z[n]]}:{type:"scatter",x:[x[n]],y:[y[n]]};
-      return {data:[{...trace,mode:"lines",line:{width:3},name:"Trajektoria"},{...end,mode:"markers",marker:{size:6},name:"Bₜ"}],title:"Ruch Browna — d = "+d+", t = "+T.toFixed(2)};
+      const x=[0],y=[0],z=[0];
+      // Preserve the order of the three increments used by the existing 2D/3D views.
+      for(let i=1;i<=stepsPerUnit*maxT;i++){
+        x.push(x[i-1]+normal()/Math.sqrt(stepsPerUnit));
+        y.push(y[i-1]+normal()/Math.sqrt(stepsPerUnit));
+        z.push(z[i-1]+normal()/Math.sqrt(stepsPerUnit));
+      }
+      const lo=Math.min(...x),hi=Math.max(...x),pad=Math.max(.15,.06*(hi-lo));
+      const path={x,y,z,verticalRange:[lo-pad,hi+pad]};
+      paths.set(j,path);return path;
     };
-    const initial=compute([3,5,1]);
-    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"B¹",scaleanchor:"y"},yaxis:{title:"B²"},scene:{aspectmode:"data",xaxis:{title:"B¹"},yaxis:{title:"B²"},zaxis:{title:"B³"}}},controls:[{label:"Wymiar",options:[{value:2,label:"2D"},{value:3,label:"3D"}],min:2,max:3,step:1,value:3},{label:"Czas t",min:.1,max:10,step:.1,value:5},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+    const compute=([d,T,j])=>{
+      const path=trajectory(j),n=Math.round(stepsPerUnit*T);
+      const x=path.x.slice(0,n+1),y=path.y.slice(0,n+1),z=path.z.slice(0,n+1);
+      let line,end,title,xaxis,yaxis;
+      if(d===1){
+        const time=x.map((_,i)=>i/stepsPerUnit);
+        line={type:"scatter",x:time,y:x,hovertemplate:"t = %{x:.3f}<br>B¹(t) = %{y:.4f}<extra></extra>"};
+        end={type:"scatter",x:[time[n]],y:[x[n]]};
+        title="Ruch Browna: widok 1D<br><sup>Pierwsza współrzędna · t = "+T.toFixed(2).replace(".",",")+"</sup>";
+        xaxis={visible:true,range:[0,maxT],title:{text:"Czas t",standoff:6}};
+        yaxis={visible:true,range:path.verticalRange,title:{text:"B¹(t)",standoff:6}};
+      }else{
+        line=d===3?{type:"scatter3d",x,y,z}:{type:"scatter",x,y};
+        end=d===3?{type:"scatter3d",x:[x[n]],y:[y[n]],z:[z[n]]}:{type:"scatter",x:[x[n]],y:[y[n]]};
+        title="Ruch Browna — d = "+d+", t = "+T.toFixed(2);
+        xaxis=d===3?{visible:false}:{visible:true,scaleanchor:"y",title:{text:"B¹"}};
+        yaxis=d===3?{visible:false}:{visible:true,title:{text:"B²"}};
+      }
+      return {
+        data:[{...line,mode:"lines",line:{width:3},name:"Trajektoria"},{...end,mode:"markers",marker:{size:6},name:d===1?"B¹(t)":"Bₜ"}],
+        title,layoutPatch:{xaxis,yaxis,meta:{dimension:d,index:n,realization:j}}
+      };
+    };
+    return {layout:{
+      title:{y:.91,yref:"container",yanchor:"top"},
+      scene:{aspectmode:"data",xaxis:{title:"B¹"},yaxis:{title:"B²"},zaxis:{title:"B³"}},
+      legend:{orientation:"h",x:0,y:-.18},margin:{l:55,r:20,t:88,b:92}
+    },controls:[
+      {label:"Widok",options:[{value:1,label:"1D: czas i B¹(t)"},{value:2,label:"2D"},{value:3,label:"3D"}],value:3},
+      {label:"Czas t",min:.1,max:10,step:.1,value:5},
+      {label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),value:1}
+    ],compute};
   },
 
   "rp2_10_branching.html":()=>{
