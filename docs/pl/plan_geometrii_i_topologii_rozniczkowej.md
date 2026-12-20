@@ -338,3 +338,6 @@ Wskazówki źródłowe, nie odbiory twierdzeń: [Larson, surgery on tori](https:
 
 ### Etap 42 — TD4-19: audyt naprawczy, część 1
 [Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/TD4-19-audyt-naprawczy-01.md): sekcje 1–6, 25/37 jednostek, 14 dowodów, jeden przykład; doprecyzowano m.in. argument CW z brzegiem, lokalny model dołączenia 2-uchwytu, przeniesienie splotu i orientacje Heegaarda. Całość 2072 wierszy; 48/48 etykiet, 50/50 lokalnych i 18/18 kwalifikowanych odsyłaczy źródłowo; 13/13 zależności zgodnych. Sekcje 7–10 niezmienione i oczekują na drugą partię tego samego audytu. Bez formalizacji, aktywacji i CI/PDF.
+
+### Etap 43 — TD4-19: zakończenie jednego audytu naprawczego
+[Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/TD4-19-audyt-naprawczy-02.md): sekcje 7–10, 12/12 jednostek, 4 dowody i 3 przykłady. Doprecyzowano orientacje diagramu, pogrubienie szkieletu, model stabilizacji, uchwyty i przykłady CP²/S²×S². Łącznie 37/37 jednostek, 18/18 dowodów, 4/4 przykłady, 10/10 sekcji, 2184 wiersze; 48/48 etykiet, 51/51 lokalnych i 18/18 kwalifikowanych odsyłaczy źródłowo, 13/13 zależności zgodnych. Sekcje 1–6 niezmienione. Bez formalizacji, aktywacji i CI/PDF. Następnie jeden E3/DG-01.
