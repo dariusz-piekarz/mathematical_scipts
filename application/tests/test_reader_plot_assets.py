@@ -1,5 +1,9 @@
 """Reader plot registrations must resolve to a local asset or viewer factory."""
+import base64
+import gzip
+import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import unittest
@@ -8,6 +12,25 @@ FRONTEND = Path(__file__).resolve().parents[1] / "frontend"
 
 
 class TestReaderPlotAssets(unittest.TestCase):
+    def test_archived_alg_data_chunks_are_present_and_decodable(self):
+        plots = FRONTEND / "plots"
+        for slug, count, traces in (
+            ("alg_04_whitney_umbrella", 1, 19),
+            ("alg_06_cayley_cubic", 8, 10),
+        ):
+            with self.subTest(plot=slug):
+                html = (plots / f"{slug}.html").read_text(encoding="utf-8")
+                filenames = re.findall(rf'<script src="({slug}_data_[0-9]+\.js)"></script>', html)
+                self.assertEqual(filenames, [f"{slug}_data_{i}.js" for i in range(1, count + 1)])
+                encoded = []
+                for filename in filenames:
+                    wrapper = (plots / filename).read_text(encoding="ascii")
+                    match = re.fullmatch(r'window\.atlasArchivedPlotParts\.push\("([A-Za-z0-9+/=]+)"\);\n', wrapper)
+                    self.assertIsNotNone(match, filename)
+                    encoded.append(match[1])
+                pool = json.loads(gzip.decompress(base64.b64decode("".join(encoded), validate=True)))
+                self.assertEqual(len(pool), traces)
+
     @unittest.skipUnless(shutil.which("node"), "Node.js unavailable")
     def test_registered_plots_are_resolvable(self):
         script = r"""
