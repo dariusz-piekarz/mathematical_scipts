@@ -23,3 +23,11 @@ Chromium: osadzenie przy właściwych etykietach, trzy szerokości
 (320, 412, 1024 px), wszystkie cztery modele w wąskim trybie, zachowanie
 punktów i odległości przy zmianie modelu i szerokości. Bez kompilacji
 PDF i bez zmiany statusów audytu rozdziałów.
+
+Doprecyzowanie po odbiorze: zastąpiono dwa azymuty jednym kątem między
+promieniami (0°–180°). Wspólny obrót nie zmienia odległości, a zmiana kąta
+względnego przy ustalonych dodatnich promieniach ją zmienia. Suwak jest
+nieaktywny, jeśli jeden punkt jest środkiem dysku; zachowuje ostatnią wartość
+po odsunięciu punktu od środka. Testy: niezmienniczość przy wspólnym obrocie,
+porządek odległości dla 0°/90°/180°, dokładne końce średnicy oraz zachowanie
+punktów i kąta przy zmianie modelu w czytniku.

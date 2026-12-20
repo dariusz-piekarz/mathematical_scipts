@@ -38,6 +38,13 @@ const pi=Math.PI,sin=Math.sin,cos=Math.cos;
 const seq=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
 const close=(a,b)=>Math.abs(a-b)<1e-10;
 const form=(a,b)=>a[2]*b[2]-a[0]*b[0]-a[1]*b[1];
+assert.deepEqual(diskPoints(.4,.6,0),[[.4,0],[.6,0]]);
+assert.deepEqual(diskPoints(.4,.6,180),[[.4,0],[-.6,0]]);
+const reference = degrees => geodesic(...diskPoints(.4,.6,degrees)).distance;
+assert(reference(0)<reference(90) && reference(90)<reference(180));
+const rotated = (p,a)=>[p[0]*cos(a)-p[1]*sin(a),p[0]*sin(a)+p[1]*cos(a)];
+const endpoints=diskPoints(.4,.6,110);
+assert(close(reference(110),geodesic(...endpoints.map(p=>rotated(p,1))).distance));
 const points=[[0,0],[.85,0],[-.85,0],[0,.85],[0,-.85],[.31,.41],[.310001,.409999]];
 for(const u of points) for(const v of points) {
   const {p,q,path,distance}=geodesic(u,v);
