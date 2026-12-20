@@ -3319,3 +3319,10 @@ Raport `audits/complex_analysis_i/2026-12-20-AZ1-43-e3-dg01.md`. Baza `c5224c3bb
 Raport `audits/complex_analysis_i/2026-12-20-AZ1-43-s3-r3.md`. Baza i rodzic `a516680ec9cdb075b7eddd7aaca7f4d6ce65b2ed`; szkic `34b73213f8a172b667a6913dcabdc2bb4c6a1892` → `262b06aeb16f7a7ec212ffa0b54981eaceec78ac`. R3 15/15 PASS, S3 15/15 PASS osobno, wprowadzenie i tekst ciągły 4/4. Doprecyzowano typy L, K, przekrojów radialnych, L^p(T;R), Γ_A, relację osobliwości i ograniczenie miar, zakresy J, n, k, B_n, d_n, funkcjonał T, miary ν_s, σ, τ i quasi-normy. Odczyt delty czysty; główne tezy, etykiety, wcześniejsze merytoryczne E3/DG-01 zachowane. 18/18 właścicieli zgodnych, 51/51 kwalifikowanych do 42 celów i 8/8 lokalnych odsyłaczy, 20 etykiet; skaner 0 kandydatów i self-test PASS. Szkic nieaktywny, 46/50 aktywnych, brak formalnego odbioru E3/DG-01 i CI/PDF do aktywacji i technicznego odbioru.
 
 **AZ1-43 — Następnie:** atomowa aktywacja na aktualnym ITER6, master, katalog, manifest, cztery rejestry, regresja zakresowa i workflow AZ I; następnie odbiór techniczny i formalizacja. Bez ponawiania E3/DG-01, DK-01 ani audytu naprawczego.
+
+
+### 20.12.2026 — AZ1-43: aktywacja
+
+Raport `audits/complex_analysis_i/2026-12-20-AZ1-43-activation.md`. Baza i rodzic `9de99385ba1dd09c3143f7259a39c4ec4835a164`; szkic `262b06aeb16f7a7ec212ffa0b54981eaceec78ac` → aktywny blob `53b676f0db93df56b9e1a286131d7201f0709a43` (tylko komentarz). 47/50 aktywnych, master i katalog zgodne, pozycje PDF AZ1-47–50: 44–47. 18/18 właścicieli zgodnych; 20 etykiet, 51/51 kwalifikowanych do 42 celów i 8/8 lokalnych odsyłaczy. Regresja 3/3 PASS, manifest 47/47 PASS, 0 trafień niepożądanej terminologii. E0/in_progress, DK-01 PASS, formalne E3/DG-01 oraz R/CI/PDF/S otwarte; szkic zachowany do formalizacji. Bez ponawiania matematyki.
+
+**AZ1-43 — Następnie:** odbiór zakresowego CI/PDF, resolvera i formalizacja; potem wycofanie nieaktywnej kopii szkicu.
