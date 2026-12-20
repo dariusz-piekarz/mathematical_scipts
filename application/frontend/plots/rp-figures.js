@@ -361,6 +361,47 @@ globalThis.atlasRPFigures={
     const initial=compute([1,1]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Czas t",range:[0,10]},yaxis:{title:"Wartość procesu"}},controls:[{label:"Intensywność λ",min:.25,max:4,step:.25,value:1},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
   },
+  "rp3_03_ito_quadratic_variation.html":()=>{
+    const N=4096,t=Array.from({length:N+1},(_,i)=>i/N),w=[0];
+    let seed=12345;
+    const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+    for(let i=1;i<=N;i++)w.push(w[i-1]+Math.sqrt(-2*Math.log(uniform())/N)*Math.cos(2*Math.PI*uniform()));
+
+    const compute=([mu,sigma,n])=>{
+      const x=t.map((v,i)=>mu*v+sigma*w[i]);
+      const grid=Array.from({length:n+1},(_,i)=>i/n);
+      const stride=N/n, qv=[0], zeroDrift=[0];
+      for(let j=1;j<=n;j++){
+        const dW=w[j*stride]-w[(j-1)*stride], dM=sigma*dW, dX=mu/n+dM;
+        qv.push(qv[j-1]+dX*dX);
+        zeroDrift.push(zeroDrift[j-1]+dM*dM);
+      }
+      const limit=sigma*sigma;
+      const title="Wariacja kwadratowa procesu Itô<br><sup>W chwili t = 1: suma = "+qv[n].toFixed(4)+", granica = "+limit.toFixed(4)+"</sup>";
+      const axes={xaxis:"x2",yaxis:"y2"};
+      return {title,data:[
+        {type:"scatter",mode:"lines",x:t,y:x,name:"Xₜ = μt + σWₜ",line:{color:"#245ca6"}},
+        {type:"scatter",mode:"lines",x:grid,y:qv,...axes,name:"Suma dla X",line:{color:"#245ca6",shape:"hv",width:3}},
+        {type:"scatter",mode:"lines",x:grid,y:zeroDrift,...axes,name:"Ta sama realizacja, μ = 0",visible:mu!==0,line:{color:"#a44e13",shape:"hv",dash:"dot"}},
+        {type:"scatter",mode:"lines",x:[0,1],y:[0,limit],...axes,name:"Granica σ²t",line:{color:"#166b42",dash:"dash"}}
+      ]};
+    };
+    const initial=compute([1,1,16]);
+    return {data:initial.data,layout:{
+      title:{text:initial.title,font:{size:18}},
+      xaxis:{anchor:"y",range:[0,1],showticklabels:false},
+      yaxis:{domain:[.57,1],title:{text:"Xₜ",standoff:7},automargin:true},
+      xaxis2:{anchor:"y2",range:[0,1],title:{text:"Czas t",standoff:7},automargin:true},
+      yaxis2:{domain:[0,.44],title:{text:"Σ (ΔX)²",standoff:7},rangemode:"tozero",automargin:true},
+      legend:{orientation:"h",y:-.26},margin:{l:65,r:18,t:65,b:105},
+      annotations:[{xref:"paper",yref:"paper",x:0,y:.50,xanchor:"left",showarrow:false,
+        text:"Ta sama realizacja procesu Wienera.",font:{size:11}}]
+    },controls:[
+      {label:"Dryf μ",min:-2,max:2,step:.25,value:1},
+      {label:"Dyfuzja σ",min:0,max:2,step:.25,value:1},
+      {label:"Podział dyadyczny",options:Array.from({length:11},(_,i)=>({value:2**(i+2),label:String(2**(i+2))+" przedziałów"})),value:16}
+    ],compute};
+  },
   "rp3_ito_stratonovich.html":()=>{
     const N=4096,w=[0];
     let seed=12345;
