@@ -28,9 +28,10 @@
         }
         data.push(surface(t,t,grid(t,t,f),{colorscale:[[0,"#16834b"],[1,"#16834b"]],opacity:.48,name:"Wykres funkcji",showlegend:true}));
         if(riemann)data.push({type:"scatter3d",mode:"markers",x:marks[0],y:marks[1],z:marks[2],marker:{color:"#b91c1c",size:4},name:"Punkty pośrednie"});
-        return {data,title:"n = "+n+(riemann?" | suma Riemanna = "+S.toFixed(4):" | dolna = "+L.toFixed(4)+" | górna = "+U.toFixed(4))+" | całka = 0.6667"};
+        return {data,title:(riemann?"Suma Riemanna":"Sumy Darboux")+" · n = "+n+"<br><sup>"+(riemann?"Suma = "+S.toFixed(4):"Dolna = "+L.toFixed(4)+" · górna = "+U.toFixed(4))+"<br>Całka = 0.6667</sup>"};
       };
       const result=base(compute([2,.5]).data,compute([2,.5]).title,{scene:{...scene("x","y","z"),aspectmode:"data",uirevision:"sums",xaxis:{...axis("x"),range:[0,1]},yaxis:{...axis("y"),range:[0,1]},zaxis:{...axis("z"),range:[0,1.05]}}});
+      result.layout.title={...result.layout.title,y:.99,yanchor:"top"};result.layout.margin={...result.layout.margin,t:85};
       result.controls=[{label:"Liczba podziałów n",min:2,max:5,step:1,value:2}];if(riemann)result.controls.push({label:"Położenie punktu pośredniego",min:0,max:1,step:.05,value:.5});result.compute=compute;return result;
     };
     const figures={
@@ -57,9 +58,10 @@
           data.push({type:"mesh3d",x:v.map(a=>a[0]),y:v.map(a=>a[1]),z:v.map(a=>a[2]),i:faces.map(a=>a[0]),j:faces.map(a=>a[1]),k:faces.map(a=>a[2]),color:palette[j%palette.length],opacity:.78,flatshading:true,name:"Poziom "+(j+1),hovertemplate:"Wysokość "+h.toFixed(4)+"<br>Pole "+area.toFixed(4)+"<extra></extra>"});
         }
         data.push(surface(t,t,grid(t,t,f),{colorscale:[[0,"#374151"],[1,"#374151"]],opacity:.35,name:"Wykres funkcji",showlegend:true}));
-        return {data,title:"Przedziały: "+n+" | całka funkcji prostej = "+sum.toFixed(4)+" | całka = 0.6667"};
+        return {data,title:"Przedziały: "+n+"<br><sup>Całka funkcji prostej = "+sum.toFixed(4)+"<br>Całka = 0.6667</sup>"};
       };
       const initial=compute([2]),result=base(initial.data,initial.title,{scene:{...scene(),aspectmode:"data",uirevision:"lebesgue",zaxis:{...axis("z"),range:[0,1.05]}}});
+      result.layout.title={...result.layout.title,y:.99,yanchor:"top"};result.layout.margin={...result.layout.margin,t:85};
       result.controls=[{label:"Zagęszczenie podziału (2^m)",min:1,max:4,step:1,value:2}];result.compute=compute;return result;
     },
 

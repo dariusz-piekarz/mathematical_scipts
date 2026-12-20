@@ -11,6 +11,23 @@
   delete window.atlasFractalPlot;
   const decoded = new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'));
   const [id, data, layout, config] = await new Response(decoded).json();
+
+  Object.assign(layout.title, {text: "Trójkąt Sierpińskiego<br><sup>Skończone etapy konstrukcji</sup>", y: .95, yref: "container", yanchor: "top"});
+  // Wrap only the displayed labels; the archived payload stays byte-identical.
+  function wrap(annotations) {
+    for (const a of annotations || []) {
+      const fields=a.text.split(" | ");
+      if(fields.length===4) {
+        const [stage,count,measure,dimension]=fields;
+        a.text=stage+" · liczba trójkątów: "+count.split(" ")[0]+"<br>"+
+          measure[0].toUpperCase()+measure.slice(1)+"<br>"+
+          dimension.replace("wymiar zbioru granicznego","Wymiar granicy");
+      }
+    }
+  }
+  wrap(layout.annotations);
+  for (const menu of layout.updatemenus || [])
+    for (const button of menu.buttons || []) wrap(button.args[1]?.annotations);
   await Plotly.newPlot(id, data, layout, config);
   
 })().catch(error => {

@@ -358,10 +358,10 @@ globalThis.atlasRPFigures={
         data.push({type:"scatter",mode:"lines+markers",x,y,name:"Realizacja "+(k+1),marker:{size:4}});
       }
       data.push({type:"scatter",mode:"lines",x,y:x.map(i=>m**i),line:{dash:"dash",width:3},name:"E Zₙ"});
-      return {data,title:"Średnia potomstwa = "+m.toFixed(2)+"; prawdopodobieństwo wymarcia = "+q.toFixed(3)};
+      return {data,title:"Proces rozgałęziający<br><sup>Średnia potomstwa = "+m.toFixed(2)+"<br>Prawdopodobieństwo wymarcia = "+q.toFixed(3)+"</sup>"};
     };
     const initial=compute([.6,1]);
-    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Pokolenie n",dtick:1},yaxis:{title:"Liczebność Zₙ",rangemode:"tozero"}},controls:[{label:"Prawdopodobieństwo dwojga potomków p",min:.1,max:.8,step:.05,value:.6},{label:"Zestaw realizacji",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Zestaw "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title,y:.99,yanchor:"top"},xaxis:{title:"Pokolenie n",dtick:1},yaxis:{title:"Liczebność Zₙ",rangemode:"tozero"}},controls:[{label:"Prawdopodobieństwo dwojga potomków p",min:.1,max:.8,step:.05,value:.6},{label:"Zestaw realizacji",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Zestaw "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
   },
 
   "rp2_13_covariation.html":()=>{
@@ -540,10 +540,10 @@ globalThis.atlasRPFigures={
         {type:"scatter",mode:"lines",x,y:w.map(v=>v*v/2),xaxis:"x2",yaxis:"y2",name:"Całka Stratonovicha",line:{dash:"dash"}},
         {type:"scatter",mode:"lines",x:t,y:q,xaxis:"x3",yaxis:"y3",name:"Różnica sum",line:{shape:"hv"}},
         {type:"scatter",mode:"lines",x:[0,1],y:[0,.5],xaxis:"x3",yaxis:"y3",name:"t/2",line:{dash:"dash"}}
-      ],title:"Itô i Stratonovich — "+m+" przedziałów; różnica sum w t=1: "+q[m].toFixed(4)};
+      ],title:"Itô i Stratonovich<br><sup>Przedziały: "+m+" · różnica sum w t = 1: "+q[m].toFixed(4)+"</sup>"};
     };
     const initial=compute([6]);
-    return {data:initial.data,layout:{title:{text:initial.title},height:720,xaxis:{anchor:"y",range:[0,1]},yaxis:{domain:[.74,1],title:"Wₜ"},xaxis2:{anchor:"y2",range:[0,1]},yaxis2:{domain:[.35,.66],title:"Całki"},xaxis3:{anchor:"y3",range:[0,1],title:"Czas t"},yaxis3:{domain:[0,.26],title:"Różnica"},legend:{orientation:"h"},margin:{l:65,r:20,t:65,b:100}},controls:[{label:"Podział dyadyczny",options:Array.from({length:11},(_,i)=>({value:i+2,label:String(2**(i+2))+" przedziałów"})),min:2,max:12,step:1,value:6}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title,y:.99,yanchor:"top"},height:720,xaxis:{anchor:"y",range:[0,1]},yaxis:{domain:[.74,1],title:"Wₜ"},xaxis2:{anchor:"y2",range:[0,1]},yaxis2:{domain:[.35,.66],title:"Całki"},xaxis3:{anchor:"y3",range:[0,1],title:"Czas t"},yaxis3:{domain:[0,.26],title:"Różnica"},legend:{orientation:"h"},margin:{l:65,r:20,t:65,b:100}},controls:[{label:"Podział dyadyczny",options:Array.from({length:11},(_,i)=>({value:i+2,label:String(2**(i+2))+" przedziałów"})),min:2,max:12,step:1,value:6}],compute};
   },
   "rp3_05_geometric_brownian.html":()=>{
     const N=1024,x=Array.from({length:N+1},(_,i)=>i/N);
@@ -609,10 +609,10 @@ globalThis.atlasRPFigures={
       let seed=Number(seedValue)>>>0;const u=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
       const w=[0],m=[0],a=[0],l=[0];for(let i=1;i<=N;i++){const p=w[i-1],q=p+Math.sqrt(-2*Math.log(u())/N)*Math.cos(2*Math.PI*u());w.push(q);m.push(Math.max(m[i-1],q));a.push(a[i-1]+(p+q)/(2*N));const fraction=p>=0&&q>=0?1:p<=0&&q<=0?0:p>0?p/(p-q):q/(q-p);l.push(l[i-1]+fraction/N);}
       const k=Number(kind),values=[m,a,l][k],names=["Maksimum bieżące","Całka po trajektorii","Czas przebywania powyżej zera"];
-      return {data:[{type:"scatter",mode:"lines",x:t,y:w,name:"Wₜ"},{type:"scatter",mode:"lines",x:t,y:values,name:names[k],xaxis:"x2",yaxis:"y2"}],title:names[k]+" — wartość końcowa (przybliżona): "+values[N].toFixed(4)};
+      return {data:[{type:"scatter",mode:"lines",x:t,y:w,name:"Wₜ"},{type:"scatter",mode:"lines",x:t,y:values,name:names[k],xaxis:"x2",yaxis:"y2"}],title:(k===2?"Czas powyżej zera":names[k])+"<br><sup>Wartość końcowa ≈ "+values[N].toFixed(4)+"</sup>"};
     };
     const initial=compute([1,0]);
-    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y"},yaxis:{domain:[.5,1],title:"Wₜ"},xaxis2:{anchor:"y2",title:"Czas t"},yaxis2:{domain:[0,.34],title:"Funkcjonał"}},controls:[{label:"Realizacja",min:1,max:10,step:1,value:1,options:Array.from({length:10},(_,i)=>({value:i+1,label:String(i+1)}))},{label:"Funkcjonał",min:0,max:2,step:1,value:0,options:[{value:0,label:"Maksimum"},{value:1,label:"Całka"},{value:2,label:"Czas przebywania"}]}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title,y:.99,yanchor:"top"},xaxis:{anchor:"y"},yaxis:{domain:[.5,1],title:"Wₜ"},xaxis2:{anchor:"y2",title:"Czas t"},yaxis2:{domain:[0,.34],title:"Funkcjonał"}},controls:[{label:"Realizacja",min:1,max:10,step:1,value:1,options:Array.from({length:10},(_,i)=>({value:i+1,label:String(i+1)}))},{label:"Funkcjonał",min:0,max:2,step:1,value:0,options:[{value:0,label:"Maksimum"},{value:1,label:"Całka"},{value:2,label:"Czas przebywania"}]}],compute};
   },
   "rp3_13_jump_ou.html":()=>{
     const T=8,N=800,t=Array.from({length:N+1},(_,i)=>T*i/N);
@@ -622,10 +622,10 @@ globalThis.atlasRPFigures={
       const x=[0],y=[1];let last=0,v=1,j=0;
       for(let i=1;i<=N;i++){while(j<events.length&&events[j][0]<=t[i]){const [q,z]=events[j++];v*=Math.exp(-a*(q-last));x.push(q,q);y.push(v,v+z);v+=z;last=q;}v*=Math.exp(-a*(t[i]-last));last=t[i];x.push(last);y.push(v);}
       const limit=lambda*b*b/(2*a);
-      return {data:[{type:"scatter",mode:"lines",x,y,name:"Xₜ"},{type:"scatter",mode:"lines",x:t,y:t.map(q=>Math.exp(-a*q)),name:"Średnia",line:{dash:"dash"}},{type:"scatter",mode:"lines",x:t,y:t.map(q=>limit*(-Math.expm1(-2*a*q))),xaxis:"x2",yaxis:"y2",name:"Wariancja teoretyczna"},{type:"scatter",mode:"lines",x:t,y:t.map(()=>limit),xaxis:"x2",yaxis:"y2",name:"Granica wariancji",line:{dash:"dash"}}],title:"Skokowy proces Ornsteina–Uhlenbecka — granica wariancji: "+limit.toFixed(3)};
+      return {data:[{type:"scatter",mode:"lines",x,y,name:"Xₜ"},{type:"scatter",mode:"lines",x:t,y:t.map(q=>Math.exp(-a*q)),name:"Średnia",line:{dash:"dash"}},{type:"scatter",mode:"lines",x:t,y:t.map(q=>limit*(-Math.expm1(-2*a*q))),xaxis:"x2",yaxis:"y2",name:"Wariancja teoretyczna"},{type:"scatter",mode:"lines",x:t,y:t.map(()=>limit),xaxis:"x2",yaxis:"y2",name:"Granica wariancji",line:{dash:"dash"}}],title:"Skokowy proces OU<br><sup>Granica wariancji: "+limit.toFixed(3)+"</sup>"};
     };
     const initial=compute([1,3,1]);
-    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,T]},yaxis:{domain:[.5,1],title:"Xₜ"},xaxis2:{anchor:"y2",range:[0,T],title:"Czas t"},yaxis2:{domain:[0,.34],title:"Wariancja",rangemode:"tozero"}},controls:[{label:"Powrót do średniej a",min:.25,max:3,step:.25,value:1},{label:"Intensywność λ",min:1,max:10,step:1,value:3},{label:"Wielkość skoku b",min:.25,max:2,step:.25,value:1}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title,y:.99,yanchor:"top"},xaxis:{anchor:"y",range:[0,T]},yaxis:{domain:[.5,1],title:"Xₜ"},xaxis2:{anchor:"y2",range:[0,T],title:"Czas t"},yaxis2:{domain:[0,.34],title:"Wariancja",rangemode:"tozero"}},controls:[{label:"Powrót do średniej a",min:.25,max:3,step:.25,value:1},{label:"Intensywność λ",min:1,max:10,step:1,value:3},{label:"Wielkość skoku b",min:.25,max:2,step:.25,value:1}],compute};
   },
   "rp3_12_jump_ito.html":()=>{
     const grid=Array.from({length:401},(_,i)=>-4+8*i/400);
@@ -659,10 +659,10 @@ globalThis.atlasRPFigures={
       if(k===1){let s=0;while((s+=-Math.log(u())/intensity)<1){x.push(s);y.push(y[y.length-1]-scale*Math.log(u()));jumps++;}x.push(1);y.push(y[y.length-1]);}
       else for(let i=1;i<=N;i++)y.push(y[i-1]+(k===0?scale*normal()/Math.sqrt(N):scale*gamma(intensity/N)));
       const names=["Ruch Browna (interpolacja)","Złożony proces Poissona","Proces gamma (obserwacje na siatce)"];
-      return {layoutPatch:{yaxis:{title:"Xₜ",...(k===0?{range:[-7,7],autorange:false}:{autorange:true,rangemode:"tozero"})}},data:[{type:"scatter",mode:"lines",x,y,name:names[k],line:{shape:k===0?"linear":"hv"}}],title:names[k]+(k===0?" — σ = "+scale.toFixed(2)+" (intensywność nie dotyczy)":k===1?" — liczba skoków: "+jumps:"")};
+      return {layoutPatch:{yaxis:{title:"Xₜ",...(k===0?{range:[-7,7],autorange:false}:{autorange:true,rangemode:"tozero"})}},data:[{type:"scatter",mode:"lines",x,y,name:names[k],line:{shape:k===0?"linear":"hv"}}],title:(k===2?"Proces gamma":names[k])+(k===0?"<br><sup>σ = "+scale.toFixed(2)+" · bez intensywności</sup>":k===1?"<br><sup>Liczba skoków: "+jumps+"</sup>":"<br><sup>Obserwacje na siatce</sup>")};
     };
     const initial=compute([0,4,1,1]);
-    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Czas t",range:[0,1]},yaxis:{title:"Xₜ",rangemode:"tozero"}},controls:[{label:"Proces",options:[{value:0,label:"Ruch Browna"},{value:1,label:"Złożony proces Poissona"},{value:2,label:"Proces gamma"}],min:0,max:2,step:1,value:0},{label:"Intensywność / parametr kształtu na jednostkę czasu (procesy skokowe)",enabledWhen:values=>values[0]!==0,min:1,max:12,step:1,value:4},{label:"Skala",min:.25,max:2,step:.25,value:1},{label:"Realizacja",options:Array.from({length:10},(_,i)=>({value:i+1,label:String(i+1)})),value:1}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title,y:.99,yanchor:"top"},xaxis:{title:"Czas t",range:[0,1]},yaxis:{title:"Xₜ",rangemode:"tozero"}},controls:[{label:"Proces",options:[{value:0,label:"Ruch Browna"},{value:1,label:"Złożony proces Poissona"},{value:2,label:"Proces gamma"}],min:0,max:2,step:1,value:0},{label:"Intensywność / parametr kształtu na jednostkę czasu (procesy skokowe)",enabledWhen:values=>values[0]!==0,min:1,max:12,step:1,value:4},{label:"Skala",min:.25,max:2,step:.25,value:1},{label:"Realizacja",options:Array.from({length:10},(_,i)=>({value:i+1,label:String(i+1)})),value:1}],compute};
   },
   "rp3_08_girsanov.html":()=>{
     const x=Array.from({length:801},(_,i)=>-12+24*i/800);
@@ -672,10 +672,10 @@ globalThis.atlasRPFigures={
       return {data:[
         {type:"scatter",mode:"lines",x,y:p,name:"P: N(0,t)",line:{width:3}},
         {type:"scatter",mode:"lines",x,y:q,name:"Q: N(−ct,t)",line:{width:3,dash:"dash"}}
-      ],title:"Ten sam Wₜ pod dwiema miarami — E_Q Wₜ = "+(-c*t).toFixed(2)+"; wariancja = "+t.toFixed(2)};
+      ],title:"Wₜ pod dwiema miarami<br><sup>E_Q Wₜ = "+(-c*t).toFixed(2)+" · wariancja = "+t.toFixed(2)+"</sup>"};
     };
     const initial=compute([1,1]);
-    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Wartość Wₜ",range:[-12,12]},yaxis:{title:"Gęstość rozkładu",rangemode:"tozero"}},controls:[{label:"Parametr zmiany miary c",min:-2,max:2,step:.1,value:1},{label:"Czas t",min:.25,max:3,step:.25,value:1}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title,y:.99,yanchor:"top"},xaxis:{title:"Wartość Wₜ",range:[-12,12]},yaxis:{title:"Gęstość rozkładu",rangemode:"tozero"}},controls:[{label:"Parametr zmiany miary c",min:-2,max:2,step:.1,value:1},{label:"Czas t",min:.25,max:3,step:.25,value:1}],compute};
   },
   "rp4_09_normal_test_power.html":()=>{
     const critical={0.01:2.3263478740408408,0.05:1.6448536269514722,0.1:1.2815515655446004};
