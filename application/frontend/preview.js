@@ -313,6 +313,7 @@ function buildProsePreview(container, source, moduleId) {
 // Only explicitly registered repository figures can be opened.
 // TeX listings are inspected for a literal identifier, never evaluated.
 const ATLAS_AM2_PLOTS=Object.freeze({
+  "AZ1-03":["az1_03_exp_modulus.html","az1_03_trig_modulus.html","az1_03_log_modulus.html","az1_03_power_modulus.html","az1_03_inverse_modulus.html","az1_03_arcosh_modulus.html"],
   "ME-06":["me_06_quadratic_simple_archive.html"],
   "ME-17":["me_17_lebesgue_decomposition_archive.html"],
   "TG-03":["tg_03_biquadratic_lattice_archive.html"],
@@ -498,6 +499,12 @@ const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
   'P1-14':'ch:martyngaly'
 });
 const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
+  "az1_03_exp_modulus.html":"Wykładnicza: moduł |exp(z)|",
+  "az1_03_trig_modulus.html":"Moduły funkcji trygonometrycznych i hiperbolicznych",
+  "az1_03_log_modulus.html":"Logarytm główny: moduł |Log(z)|",
+  "az1_03_power_modulus.html":"Moduły potęg, pierwiastka głównego i odwrotności",
+  "az1_03_inverse_modulus.html":"Moduły głównych gałęzi funkcji odwrotnych",
+  "az1_03_arcosh_modulus.html":"Główna gałąź arcosh: moduł |arcosh(z)|",
   "me_06_quadratic_simple_archive.html":"Aproksymacja x² przez kwantyzację wartości funkcji",
   "me_17_lebesgue_decomposition_archive.html":"Rozkład Lebesgue’a: przykład z jednym atomem",
   "tg_03_biquadratic_lattice_archive.html":"Odpowiedniość Galois: kraty podgrup i ciał pośrednich",
@@ -697,6 +704,7 @@ function atlasPlotModuleId(moduleId){
   return typeof moduleId==='string'?moduleId.replace(/^TOP-/, 'AT-'):'';
 }
 const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
+  "AZ1-03":{"az1_03_exp_modulus.html":"az1:cor:exp-geometry","az1_03_trig_modulus.html":"ma2:def:complex-trig","az1_03_log_modulus.html":"ma2:thm:principal-log","az1_03_power_modulus.html":"ma2:def:complex-power","az1_03_inverse_modulus.html":"ma2:thm:standard-inverse-branches","az1_03_arcosh_modulus.html":"ma2:thm:principal-arcosh"},
   "ME-06":{"me_06_quadratic_simple_archive.html":"thm:simple-up"},
   "ME-17":{"me_17_lebesgue_decomposition_archive.html":{"environmentLine":"\\begin{przyklad}[Rozkład dyskretno-ciągły]"}},
   "TG-03":{"tg_03_biquadratic_lattice_archive.html":"aa:prz:biquadratic-galois-lattice"},
