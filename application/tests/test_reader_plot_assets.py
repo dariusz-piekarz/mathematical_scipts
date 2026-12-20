@@ -1,0 +1,76 @@
+"""Reader plot registrations must resolve to a local asset or viewer factory."""
+from pathlib import Path
+import shutil
+import subprocess
+import unittest
+
+FRONTEND = Path(__file__).resolve().parents[1] / "frontend"
+
+
+class TestReaderPlotAssets(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "Node.js unavailable")
+    def test_registered_plots_are_resolvable(self):
+        script = r"""
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const root = process.argv[1];
+const plots = path.join(root,"plots");
+const source = fs.readFileSync(path.join(root,"preview.js"),"utf8");
+
+function literal(pattern) {
+    const match = source.match(pattern);
+    assert(match, "Reader registration syntax no longer matches "+pattern);
+    return vm.runInNewContext("("+match[1]+")",{}, {timeout:300});
+}
+const chapter = literal(/const ATLAS_AM2_PLOTS=(Object\.freeze\(\{[\s\S]*?\n\}\));/);
+const local = literal(/const ATLAS_LOCAL_PLOT_ANCHORS=(Object\.freeze\(\{[\s\S]*?\n\}\));/);
+const standalone = literal(/const standalone=(\[[^\n]+?\])\.includes\(id\)/);
+const parts = literal(/const recoveredParts=(\{[^}]+\})\[id\]/);
+const ids = new Map();
+function add(id,owner) {
+    assert.match(id,/^[a-z0-9_]+\.html$/);
+    if (!ids.has(id)) ids.set(id,new Set());
+    ids.get(id).add(owner);
+}
+for (const [owner,value] of Object.entries(chapter))
+    for (const id of [].concat(value)) add(id,owner);
+for (const [owner,value] of Object.entries(local))
+    for (const id of Object.keys(value)) add(id,owner);
+assert(ids.size>0);
+
+const html = fs.readFileSync(path.join(plots,"viewer.html"),"utf8");
+const viewer = fs.readFileSync(path.join(plots,"viewer.js"),"utf8");
+const context = vm.createContext({});
+const scripts = [...html.matchAll(/src="\/assets\/plots\/([a-z0-9-]+-figures\.js)"/g)];
+assert(scripts.length>0);
+for (const [,file] of scripts) {
+    vm.runInContext(fs.readFileSync(path.join(plots,file),"utf8"),context,{
+        timeout:1000,filename:file
+    });
+}
+const viewerGlobals = [...viewer.matchAll(/\.\.\.globalThis\.(atlas\w+Figures)/g)].map(m=>m[1]);
+assert(viewerGlobals.length>0);
+const factories = Object.assign({}, ...viewerGlobals.map(key=>context[key]));
+
+function requireFile(file,location) {
+    const full = path.join(plots,file);
+    assert(fs.existsSync(full) && fs.statSync(full).isFile() && fs.statSync(full).size>0,
+        location+": brak pliku "+file);
+}
+for (const [id,owners] of ids) {
+    const location = [...owners].join(", ")+" ("+id+")";
+    if (Object.hasOwn(parts,id)) {
+        const count = parts[id];
+        assert(Number.isInteger(count) && count>0,location+": zły licznik części");
+        for (let i=0;i<count;i++) requireFile(id.replace(/\.html$/,".part"+i+".txt"),location);
+    } else if (standalone.includes(id)) {
+        requireFile(id,location);
+    } else {
+        assert(Object.hasOwn(factories,id) && typeof factories[id]==="function",
+            location+": brak fabryki w viewer.js");
+    }
+}
+"""
+        subprocess.run(["node", "-e", script, str(FRONTEND)], check=True)
