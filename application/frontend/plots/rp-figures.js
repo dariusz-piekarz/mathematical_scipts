@@ -722,6 +722,75 @@ globalThis.atlasRPFigures={
       {label:"Poziom α",options:[.01,.05,.1].map(value=>({value,label:String(value*100)+"%"})),value:.05}
     ],compute};
   },
+  "rp4_25_bootstrap_zero.html":()=>{
+    const alpha=.05,cache=new Map();
+    const compute=([n,s])=>{
+      const key=n+":"+s;
+      if(cache.has(key))return cache.get(key);
+      const phat=s/n, logChoose=[0];
+      for(let k=1;k<=n;k++)logChoose.push(logChoose[k-1]+Math.log((n-k+1)/k));
+      const pmf=p=>{
+        if(p===0||p===1)return logChoose.map((_,k)=>Number(k===n*p));
+        const l=Math.log(p),r=Math.log1p(-p);
+        const w=logChoose.map((c,k)=>Math.exp(c+k*l+(n-k)*r));
+        const total=w.reduce((a,b)=>a+b,0);
+        return w.map(v=>v/total);
+      };
+      const lowerCP=k=>{
+        if(k===0)return 0;
+        let l=0,r=1;
+        for(let i=0;i<50;i++){
+          const mid=(l+r)/2;
+          const tail=pmf(mid).slice(k).reduce((a,b)=>a+b,0);
+          if(tail<alpha/2)l=mid;else r=mid;
+        }
+        return (l+r)/2;
+      };
+      const probability=pmf(phat), quantile=q=>{
+        let cumulative=0;
+        for(let k=0;k<=n;k++){
+          cumulative+=probability[k];
+          if(cumulative>=q)return k/n;
+        }
+        return 1;
+      };
+      const percent=[quantile(alpha/2),quantile(1-alpha/2)];
+      const basic=[2*phat-percent[1],2*phat-percent[0]];
+      const exact=[lowerCP(s),1-lowerCP(n-s)];
+      const left=Math.min(-.016,basic[0]-.02);
+      const right=Math.min(1.02,Math.max(.115,exact[1]+.025,
+        percent[1]+.04,phat+6*Math.sqrt(phat*(1-phat)/n)));
+      const names=["Percentylowy","Podstawowy","Clopper–Pearson"], colors=["#245ca6","#a44e13","#156b47"];
+      const intervals=[percent,basic,exact].map((ends,i)=>({type:"scatter",mode:"lines+markers",
+        x:ends[0]===ends[1]?[ends[0]]:ends,y:ends[0]===ends[1]?[2-i]:[2-i,2-i],xaxis:"x2",yaxis:"y2",
+        name:names[i],line:{color:colors[i],width:4},marker:{size:9,color:colors[i]},
+        showlegend:false,hovertemplate:"Koniec przedziału: %{x:.2%}<extra>%{fullData.name}</extra>"}));
+      const out={title:"Bootstrap odsetka wad<br><sup>"+(s===0?"Oba przedziały bootstrapowe: [0, 0]":"Zaobserwowany odsetek wad: "+(100*phat).toFixed(2)+"%")+"</sup>",
+        data:[
+          {type:"bar",x:logChoose.map((_,k)=>k/n),y:probability,width:.72/n,name:"Rozkład bootstrapowy",marker:{color:"#245ca6"},
+            hovertemplate:"Odsetek w próbie bootstrapowej: %{x:.2%}<br>Masa: %{y:.2%}<extra></extra>"},
+          ...intervals
+        ],layoutPatch:{
+          xaxis:{anchor:"y",range:[left,right],tickformat:".0%",showticklabels:false},
+          xaxis2:{anchor:"y2",range:[left,right],tickformat:".0%",title:{text:"Odsetek wad",standoff:7},automargin:true},
+          meta:{n,s,percent,basic,exact}
+        }};
+      cache.set(key,out);
+      return out;
+    };
+    const first=compute([40,0]);
+    return {data:first.data,layout:{
+      title:{text:first.title,font:{size:18}},
+      yaxis:{domain:[.52,1],title:{text:"Masa bootstrapowa",standoff:7},rangemode:"tozero",tickformat:".0%",automargin:true},
+      yaxis2:{domain:[0,.31],range:[-.5,2.5],tickvals:[0,1,2],ticktext:["Clopper–Pearson","Podstawowy","Percentylowy"],automargin:true,zeroline:false},
+      showlegend:false,margin:{l:110,r:18,t:65,b:70},
+      annotations:[{xref:"paper",yref:"paper",x:0,y:.41,xanchor:"left",showarrow:false,
+        text:"Przedziały nominalnie 95%",font:{size:11}}]
+    },controls:[
+      {label:"Liczebność próby n",options:[20,40,80,120].map(value=>({value,label:String(value)})),value:40},
+      {label:"Zaobserwowane wady s",min:0,max:10,step:1,value:0}
+    ],compute};
+  },
   "rp4_24_metropolis_step.html":()=>{
     const N=2048,maxLag=60,scales=[.05,.1,.25,.5,1,1.5,2.4,4,8,12],cache=new Map();
     const steps=Array.from({length:N+1},(_,i)=>i),lags=Array.from({length:maxLag+1},(_,i)=>i);
