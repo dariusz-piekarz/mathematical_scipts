@@ -3354,3 +3354,10 @@ Raport `audits/complex_analysis_i/2026-12-20-AZ1-44-repair.md`. Baza `a6a7d75665
 Raport `audits/complex_analysis_i/2026-12-20-AZ1-44-E3-DG01.md`. Baza `31731256f742c8abf9898a32b62148986721ddb6`, rodzic `dd6fd0ebeb245365f0e1f930c21fa81d4d9561f7` (niezwiązana delta HA-18); szkic `886e67174208596e73435781ddc21c49f604edd4` → `5031eb1337f9efe4fdab0a04550957392aee7a94`. 12/12 jednostek, 9/9 dowodów, tekst ciągły 4/4 i wprowadzenie, 5 wskazanych fragmentów rachunkowych/porównawczych (bez nowych przykładów). Osobne wyniki merytoryczne E3 (direct_e3_review) i DG-01 PASS; lokalne uzupełnienia promienia, gęstości, nierówności ważonej, identyczności rzutu na A^p, zbioru zerowego przy zamianie zmiennych, reprezentanta Szegő, izometrii i odsyłaczy. Po delcie tylko lokalny odczyt. 14/14 właścicieli zgodnych, 36/36 kwalifikowanych do 30 celów, 12/12 lokalnych, 17 etykiet, parser/resolver lokalny PASS, skaner 0 kandydatów i self-test PASS. 47/50 aktywnych; formalne E3/DG-01, DK-01 i CI/PDF otwarte.
 
 **AZ1-44 — Następnie:** jeden wspólny S3/R3, bez ponawiania E3/DG-01 ani audytu naprawczego.
+
+
+### 20.12.2026 — AZ1-44: wspólny S3/R3 (DK-01)
+
+Raport `audits/complex_analysis_i/2026-12-20-AZ1-44-S3-R3.md`. Baza `db5e13e9e8c1115fdbb06150542d2f01fa9a29df`, rodzic `9ecf0acb50be15f2f779ff741a57155b1b9f16e8` (niezwiązana delta TD4-19); szkic `5031eb1337f9efe4fdab0a04550957392aee7a94` → `1912d1f1ed4128e910540541580b5a645e62a554`. R3 i S3 osobno PASS: 12/12 jednostek, 9/9 dowodów, wprowadzenie i tekst ciągły 4/4. Doprecyzowano typy L^p(X,μ), H^p/ślad, normy A^p, kwantyfikatory ewaluacji i zupełności, Q_n, I, P, T, W_{Φ⁻¹}, S_D, H_U, Q_U, J_Φ i jego odwrotność. Lokalny odczyt delty czysty; dotychczasowe merytoryczne E3/DG-01 zachowane. 14/14 właścicieli zgodnych, 37/37 kwalifikowanych do 31 celów i 12/12 lokalnych, 17 etykiet; parser/resolver lokalny PASS, skaner 0 kandydatów i self-test PASS. 47/50 aktywnych; formalizacja E3/DG-01, CI/PDF otwarte.
+
+**AZ1-44 — Następnie:** atomowa aktywacja na ITER6, master, katalog, manifest, cztery rejestry i regresja zakresowa; następnie odbiór techniczny i formalizacja. Bez ponawiania matematyki, E3/DG-01 i DK-01.
