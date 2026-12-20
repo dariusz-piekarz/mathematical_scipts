@@ -3347,3 +3347,10 @@ Właściciel roboczy AZ I, przydział wyłącznie do `drafts/pl/complex_analysis
 Raport `audits/complex_analysis_i/2026-12-20-AZ1-44-repair.md`. Baza `a6a7d756654034b7d8ad503a1fd318736db628b1`, rodzic `3df5dd00690433123877bafc86bb6eda61738fdd`; szkic `7322e8a7b35f3abcbf342555bce8bc2871394145` → `886e67174208596e73435781ddc21c49f604edd4`. 12/12 jednostek, 9/9 dowodów, wprowadzenie i tekst ciągły 4/4; doprecyzowano quasi-normy, aproksymację, ekstremum, jednostajną zbieżność rozwinięcia jądra, oszacowanie ważone i Tonellego, unitarność oraz niezależność konstrukcji Szegő od parametryzacji. Główne tezy i etykiety zachowane. 14/14 właścicieli zgodnych, 33/33 kwalifikowanych do 30 celów, 12/12 lokalnych, 17 etykiet, parser/resolver PASS, skaner 0 kandydatów, self-test PASS. Szkic nieaktywny, 47/50 aktywnych; bez CI/PDF, formalizacji E3/DG-01 i DK-01.
 
 **AZ1-44 — Następnie:** wspólny E3/DG-01, następnie S3/R3, bez ponawiania audytu naprawczego.
+
+
+### 20.12.2026 — AZ1-44: wspólny E3/DG-01 (merytoryczny)
+
+Raport `audits/complex_analysis_i/2026-12-20-AZ1-44-E3-DG01.md`. Baza `31731256f742c8abf9898a32b62148986721ddb6`, rodzic `dd6fd0ebeb245365f0e1f930c21fa81d4d9561f7` (niezwiązana delta HA-18); szkic `886e67174208596e73435781ddc21c49f604edd4` → `5031eb1337f9efe4fdab0a04550957392aee7a94`. 12/12 jednostek, 9/9 dowodów, tekst ciągły 4/4 i wprowadzenie, 5 wskazanych fragmentów rachunkowych/porównawczych (bez nowych przykładów). Osobne wyniki merytoryczne E3 (direct_e3_review) i DG-01 PASS; lokalne uzupełnienia promienia, gęstości, nierówności ważonej, identyczności rzutu na A^p, zbioru zerowego przy zamianie zmiennych, reprezentanta Szegő, izometrii i odsyłaczy. Po delcie tylko lokalny odczyt. 14/14 właścicieli zgodnych, 36/36 kwalifikowanych do 30 celów, 12/12 lokalnych, 17 etykiet, parser/resolver lokalny PASS, skaner 0 kandydatów i self-test PASS. 47/50 aktywnych; formalne E3/DG-01, DK-01 i CI/PDF otwarte.
+
+**AZ1-44 — Następnie:** jeden wspólny S3/R3, bez ponawiania E3/DG-01 ani audytu naprawczego.
