@@ -362,3 +362,7 @@ Wskazówki źródłowe, nie odbiory twierdzeń: [Larson, surgery on tori](https:
 
 ### Etap 50 — DG4-13: wspólny E3/DG-01 (merytoryczny)
 [Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/DG4-13-E3-DG01.md): lokalnie direct E3 5/5 zastosowań i DG-01 17/17 jednostek, 8/8 dowodów, tekst ciągły 6/6 sekcji. 14 lokalnych grup uzupełnień, w tym jawny odsyłacz do Bézouta (ALG-02); 10 dotychczasowych zależności zgodnych i 1 nowa jawna. 926 wierszy, 18 etykiet, 15/15 lokalnych i 24/24 kwalifikowanych wystąpień odsyłaczy źródłowo. Blob `73d57b9396cba7a6b226de94e4903cc902bdb272`. Bez ponawiania audytu naprawczego, bez formalizacji, aktywacji i CI/PDF. Następnie wspólny S3/R3 (DK-01).
+
+### Etap 51 — DG4-13: wspólny S3/R3 (DK-01)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/DG4-13-DK01.md): R3 17/17, S3 17/17, tekst ciągły 6/6 sekcji, konteksty 8/8 dowodów. Doprecyzowano typy, kwantyfikatory i oznaczenia (PD, J, c₁, Spinᶜ, dane komory, klasy powierzchni i modele); lokalna rewalidacja delty E3/DG-01 PASS, 11/11 zależności niezmienionych. 1002 wierszy, 18 etykiet, 15/15 lokalnych i 24 kwalifikowane wystąpienia odsyłaczy źródłowo. Blob `685e70d3edf35c972a129a31fbe4c4a5295bf888`. Bez ponawiania matematyki, formalizacji, aktywacji ani CI/PDF. Następnie izolowany odbiór techniczny DG4-13; DG4-15 potem.
