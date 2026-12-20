@@ -390,12 +390,12 @@ const ATLAS_AM2_PLOTS=Object.freeze({
   'DT-16':['dt_16_paley_wiener_static.html'],
   'DT-23':['dt_wavefront.html'],
   'AT-10':["at_10_nerve.html","at_10_hawaiian_earring.html","at_10_solenoid.html"],
-  'AF-12':["af_12_norms.html"],
-  'AF-13':["af_13_projection.html"],
-  'AF-26':["af_26_convexity.html","af_26_smoothness.html"],
-  'AF-06':["af_06_hahn_banach.html"],
-  'AF-07':["af_07_polar.html","af_07_separation.html"],
-  'AF-09':["af_09_krein_milman.html"],
+  'FA-12':["af_12_norms.html"],
+  'FA-13':["af_13_projection.html"],
+  'FA-26':["af_26_convexity.html","af_26_smoothness.html"],
+  'FA-06':["af_06_hahn_banach.html"],
+  'FA-07':["af_07_polar.html","af_07_separation.html"],
+  'FA-09':["af_09_krein_milman.html"],
   'AA-25':["aa_25_cube.html","aa_25_diagonals.html"],
   'AA-26':["aa_26_quaternions.html","aa_26_cover.html"],
   'AA-06':["aa_06_semidirect.html"],
@@ -480,12 +480,12 @@ const ATLAS_AM2_PLOTS=Object.freeze({
 // These existing Atlas illustrations supplement the reader, rather than a
 // listing in the manuscript. Require both the chapter ID and its source label.
 const ATLAS_CHAPTER_PLOT_ANCHORS=Object.freeze({
-  'AF-12':'sec:klasyczne-banach12',
-  'AF-13':'sec:hilbert13',
-  'AF-26':'sec:geometria26',
-  'AF-06':'sec:hahn-banach',
-  'AF-07':'sec:separacja-bipolarne',
-  'AF-09':'sec:alaoglu-mackey',
+  'FA-12':'sec:klasyczne-banach12',
+  'FA-13':'sec:hilbert13',
+  'FA-26':'sec:geometria26',
+  'FA-06':'sec:hahn-banach',
+  'FA-07':'sec:separacja-bipolarne',
+  'FA-09':'sec:alaoglu-mackey',
   'AA-25':'aa:ch:finite-pgl2',
   'AA-26':'aa:ch:binary-polyhedral',
   'AA-06':'aa:ch:konstrukcje-grup',
@@ -735,8 +735,8 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
 function atlasPlotModuleId(moduleId){
   if(typeof moduleId!=='string')return '';
   // Normalize only the historical Reader plot keys, not chapter identities.
-  if(moduleId==='FA-07')return 'AF-07';
-  return moduleId.replace(/^TOP-/, 'AT-').replace(/^AG-(0[1-5])$/, 'ALG-$1');
+  return moduleId.replace(/^TOP-/, 'AT-').replace(/^AG-(0[1-5])$/, 'ALG-$1')
+    .replace(/^AF-(06|07|09|12|13|26)$/, 'FA-$1');
 }
 const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
   "KAT-03":{"kat_iloraz.html":{"environmentLine":"\\begin{przyklad}[Funktory między kategoriami z jednym obiektem]"}},
@@ -844,20 +844,20 @@ const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
     "aa_26_quaternions.html": "aa:st:binary-quaternions",
     "aa_26_cover.html": "aa:tw:binary-unitary"
   },
-  "AF-06": {
+  "FA-06": {
     "af_06_hahn_banach.html": "thm:hb-normed"
   },
-  "AF-07": {
+  "FA-07": {
     "af_07_polar.html": "ex:polar-balls",
     "af_07_separation.html": "thm:strong-separation"
   },
-  "AF-09": {
+  "FA-09": {
     "af_09_krein_milman.html": "thm:krein-milman"
   },
-  "AF-12": {
+  "FA-12": {
     "af_12_norms.html": "def:sequence-spaces12"
   },
-  "AF-13": {
+  "FA-13": {
     "af_13_projection.html": "thm:projection-convex13"
   },
   "LIE-05": {"lie_sl2_weights.html": "aa:tw:sl2-simple-modules"},
@@ -880,7 +880,7 @@ const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
   "DT-16": {"dt_16_paley_wiener_static.html":"ex:dt-pws-examples"},
   "DT-23": {"dt_wavefront.html": "ex:dt-wf-transverse-product"},
   "AT-10": {"at_10_nerve.html": "ex:cech-nerve-circle10", "at_10_hawaiian_earring.html": "def:cech-hawaiian-earring10", "at_10_solenoid.html": "def:cech-solenoid10"},
-  "AF-26": {
+  "FA-26": {
     "af_26_convexity.html": "ex:modulus-hilbert26",
     "af_26_smoothness.html": "ex:smoothness-hilbert26"
   }
