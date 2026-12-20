@@ -759,6 +759,61 @@ globalThis.atlasRPFigures={
       {label:"Poziom α",options:[.01,.05,.1].map(value=>({value,label:String(value*100)+"%"})),value:.05}
     ],compute};
   },
+  "rp4_31_ab_peeking.html":()=>{
+    const n=32768, batches=16, alpha=.05, critical=1.959963984540054;
+    const schedules=[1,2,4,8,16], counts=Array(schedules.length).fill(0);
+    const draws=new Float64Array(batches), criticalSum=Array.from({length:batches},(_,k)=>critical*Math.sqrt(k+1));
+    let state=2026;
+    const uniform=()=>{
+      state^=state<<13;state^=state>>>17;state^=state<<5;
+      return ((state>>>0)+.5)/4294967296;
+    };
+    for(let i=0;i<n;i++){
+      let total=0;
+      // Under H₀ each standardized batch difference is independently N(0,1).
+      // Cumulating the same increments makes consecutive looks correlated.
+      for(let j=0;j<batches;j+=2){
+        const r=Math.sqrt(-2*Math.log(uniform())), a=2*Math.PI*uniform();
+        total+=r*Math.cos(a);draws[j]=total;
+        total+=r*Math.sin(a);draws[j+1]=total;
+      }
+      for(let j=0;j<schedules.length;j++){
+        const step=batches/schedules[j];
+        for(let k=step-1;k<batches;k+=step){
+          if(Math.abs(draws[k])>criticalSum[k]){counts[j]++;break;}
+        }
+      }
+    }
+    const format=v=>(100*v).toFixed(1).replace(".",",")+"%";
+    const x=[0,1], label=["Tylko na końcu","Podgląd i stop"];
+    const compute=([looks])=>{
+      const end=counts[0], peek=counts[schedules.indexOf(looks)], excess=peek-end;
+      return {
+        title:"Fałszywe alarmy w teście A/B<br><sup>Brak efektu · 32 768 symulacji"+
+          "<br>Na końcu: "+format(end/n)+" · z podglądem: "+format(peek/n)+
+          "<br>Różnica: "+(100*excess/n).toFixed(1).replace(".",",")+" p.p.</sup>",
+        data:[
+          {type:"bar",x,y:[end/n,end/n],customdata:[end,end],name:"Odrzucone także na końcu",
+           marker:{color:"#245ca6"},hovertemplate:"%{customdata} z 32 768<br>%{y:.2%}<extra>Odrzucone także na końcu</extra>"},
+          {type:"bar",x,y:[0,excess/n],customdata:[0,excess],name:"Dodatkowe przez podgląd",
+           marker:{color:"#ac4f1d"},hovertemplate:"%{customdata} z 32 768<br>%{y:.2%}<extra>Dodatkowe przez podgląd</extra>"}
+        ],
+        layoutPatch:{
+          meta:{n,batches,looks,alpha,end,peek,excess},
+          shapes:[{type:"line",xref:"paper",yref:"y",x0:0,x1:1,y0:alpha,y1:alpha,line:{color:"#354458",dash:"dash",width:1.6}}],
+          annotations:[{xref:"paper",yref:"y",x:1,y:alpha,xanchor:"right",yanchor:"bottom",showarrow:false,text:"Nominalne 5%",font:{size:11},bgcolor:"rgba(255,255,255,.85)"}]
+        }
+      };
+    };
+    return {layout:{
+      title:{y:.91,yref:"container",yanchor:"top"},
+      barmode:"stack",bargap:.55,
+      xaxis:{range:[-.5,1.5],tickvals:x,ticktext:label},
+      yaxis:{range:[0,.28],dtick:.05,tickformat:".0%",title:{text:"Odsetek fałszywych alarmów",standoff:6}},
+      legend:{orientation:"h",x:0,y:-.18},margin:{l:65,r:18,t:121,b:95},
+      uirevision:"rp4-31"
+    },controls:[{label:"Liczba odczytów, w tym końcowy",value:8,options:schedules.map(v=>({label:String(v),value:v}))}],compute};
+  },
   "rp4_26_kde_bandwidth.html":()=>{
     const n=64, mu=1.6, sigma=.52, invSqrt2Pi=1/Math.sqrt(2*Math.PI);
     const normal=(x,m,s)=>invSqrt2Pi*Math.exp(-.5*((x-m)/s)**2)/s;
