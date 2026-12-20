@@ -1,1 +1,166 @@
-<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>:root{color-scheme:light}body{background:#fff;color:#111827;font:16px system-ui;max-width:1200px;margin:20px auto;padding:0 16px}h1{font-size:24px}label{display:inline-flex;align-items:center;gap:8px;margin:8px 24px 8px 0}input,select{color:#111827;background:#fff}#info{font-weight:600;min-height:28px}#plot{width:100%}</style><h1>DG-13 — cztery modele geometrii hiperbolicznej</h1><p>Te same dwa punkty i łączący je odcinek geodezyjny w czterech izometrycznych modelach krzywizny −1. Punkty wybieramy w dysku Poincarégo za pomocą współrzędnych biegunowych. Przerywany odcinek w dysku Poincarégo to prosta euklidesowa łącząca te same punkty.</p><label>Promień P<input type="range" id="r" min="0" max="0.85" step="0.01" value="0.35"></label><label>Azymut P (°)<input type="range" id="a" min="0" max="360" step="1" value="25"></label><label>Promień Q<input type="range" id="s" min="0" max="0.85" step="0.01" value="0.65"></label><label>Azymut Q (°)<input type="range" id="b" min="0" max="360" step="1" value="135"></label><p id="info"></p><div id="plot"></div><script src="plotly-3.3.1.min.js"></script><script>const pi=Math.PI, sin=Math.sin,cos=Math.cos; const seq=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));const val=id=>+document.getElementById(id).value;const blue='#1459b8',red='#b42318',green='#08764b';const line=(p,name,color)=>({type:'scatter3d',mode:'lines',x:p.map(q=>q[0]),y:p.map(q=>q[1]),z:p.map(q=>q[2]),name,line:{color,width:7}});const dot=(p,name,color)=>({...line([p],name,color),mode:'markers',marker:{size:6,color}});const surf=(u,v,f,name,color)=>{let p=v.map(b=>u.map(a=>f(a,b)));return {type:'surface',x:p.map(r=>r.map(q=>q[0])),y:p.map(r=>r.map(q=>q[1])),z:p.map(r=>r.map(q=>q[2])),name,colorscale:[[0,color],[1,color]],showscale:false,opacity:.65,hoverinfo:'skip'};};function plot(data,extra={}){Plotly.react('plot',data,{paper_bgcolor:'#fff',plot_bgcolor:'#fff',font:{color:'#111827',size:15},height:650,margin:{l:65,r:35,t:35,b:125},legend:{orientation:'h',x:.5,xanchor:'center',y:-.18,yanchor:'top',bgcolor:'#fff',font:{color:'#111827'}},uirevision:'fixed',...extra},{responsive:true,displaylogo:false});}const scene=(r)=>({aspectmode:'cube',xaxis:{range:[-r,r],title:'x'},yaxis:{range:[-r,r],title:'y'},zaxis:{range:[-r,r],title:'z'}});const info=s=>document.getElementById('info').textContent=s;const add=(a,b,s=1)=>a.map((x,i)=>x+s*b[i]);const arrow=(p,v,name,c,sceneId='scene')=>{let q=add(p,v);return [{...line([p,q],name,c),scene:sceneId},{type:'cone',scene:sceneId,x:[q[0]],y:[q[1]],z:[q[2]],u:[v[0]],v:[v[1]],w:[v[2]],anchor:'tip',sizemode:'absolute',sizeref:.18,colorscale:[[0,c],[1,c]],showscale:false,hoverinfo:'skip'}]};function draw(){let r=val('r'),s=val('s'),a=val('a')*pi/180,b=val('b')*pi/180,H=(r,a)=>[2*r*cos(a)/(1-r*r),2*r*sin(a)/(1-r*r),(1+r*r)/(1-r*r)],p=H(r,a),q=H(s,b),D=Math.acosh(Math.max(1,p[2]*q[2]-p[0]*q[0]-p[1]*q[1])),g=seq(0,1,120).map(t=>D<1e-7?p:p.map((x,i)=>(Math.sinh((1-t)*D)*x+Math.sinh(t*D)*q[i])/Math.sinh(D))),P=([x,y,z])=>[x/(z+1),y/(z+1)],K=([x,y,z])=>[x/z,y/z],U=h=>{let [x,y]=P(h),d=x*x+(1-y)**2;return [2*x/d,(1-x*x-y*y)/d]},data=[],ang=seq(0,2*pi,181);for(let i=0;i<3;i++){let ax=i?'x'+(i+1):'x',ay=i?'y'+(i+1):'y',f=[P,K,U][i],w=g.map(f);if(i<2)data.push({type:'scatter',xaxis:ax,yaxis:ay,x:ang.map(cos),y:ang.map(sin),mode:'lines',line:{color:'#64748b'},fill:'toself',fillcolor:'#f0f6fb',showlegend:false});if(i===0){const u=P(p),v=P(q);data.push({type:"scatter",x:[u[0],v[0]],y:[u[1],v[1]],mode:"lines",line:{color:"#b42318",dash:"dot",width:2},name:"Odcinek euklidesowy",showlegend:false});}data.push({type:'scatter',xaxis:ax,yaxis:ay,x:w.map(z=>z[0]),y:w.map(z=>z[1]),mode:'lines',line:{color:blue,width:4},showlegend:false},{type:'scatter',xaxis:ax,yaxis:ay,x:[f(p)[0],f(q)[0]],y:[f(p)[1],f(q)[1]],mode:'markers+text',text:['P','Q'],textposition:'top center',marker:{color:[green,red],size:9},showlegend:false});}let max=Math.max(2,...g.map(h=>Math.hypot(h[0],h[1])))*1.12;data.push(surf(seq(0,2*pi,70),seq(0,max,45),(u,v)=>[v*cos(u),v*sin(u),Math.sqrt(1+v*v)],'Hiperboloida','#b9d8ec'),line(g,'Geodezyjna',blue),dot(p,'P',green),dot(q,'Q',red));let u=g.map(U),m=Math.max(1,...u.map(w=>Math.max(Math.abs(w[0]),w[1])))*1.15;info(`Odległość hiperboliczna: ${D.toFixed(4)} (identyczna we wszystkich modelach).`);plot(data,{height:850,showlegend:false,xaxis:{domain:[0,.45],range:[-1.1,1.1],scaleanchor:'y'},yaxis:{domain:[.56,1],range:[-1.1,1.1]},xaxis2:{domain:[.55,1],range:[-1.1,1.1],scaleanchor:'y2',anchor:'y2'},yaxis2:{domain:[.56,1],range:[-1.1,1.1],anchor:'x2'},xaxis3:{domain:[0,.45],range:[-m,m],scaleanchor:'y3',anchor:'y3'},yaxis3:{domain:[0,.43],range:[0,m],anchor:'x3'},scene:{domain:{x:[.55,1],y:[0,.43]},aspectmode:'data',xaxis:{range:[-max,max]},yaxis:{range:[-max,max]},zaxis:{range:[0,Math.sqrt(1+max*max)]}},annotations:[[.225,1.04,'Dysk Poincarégo'],[.775,1.04,'Dysk Beltramiego–Kleina'],[.225,.48,'Półpłaszczyzna'],[.775,.48,'Hiperboloida']].map(([x,y,text])=>({xref:'paper',yref:'paper',x,y,text,showarrow:false}))});}document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',draw));draw();</script></html>
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DG-13: cztery modele geometrii hiperbolicznej</title>
+<style>
+  :root { color-scheme: light; color: #172437; background: white; font: 16px system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { max-width: 75rem; height: 100dvh; margin: auto; padding: .65rem .75rem; display: flex; flex-direction: column; }
+  h1 { font-size: 1.17rem; margin: 0 0 .4rem; }
+  p { line-height: 1.3; margin: .35rem 0; }
+  .controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .2rem .65rem; }
+  .controls label { font-size: .85rem; display: flex; flex-direction: column; }
+  input { width: 100%; margin: 0; accent-color: #1459b8; }
+  select { font: inherit; max-width: 100%; }
+  #model-picker { display: none; margin: .45rem 0 .15rem; align-items: center; gap: .4rem; }
+  #info { font-weight: 600; font-variant-numeric: tabular-nums; }
+  #note { font-size: .84rem; }
+  #plot { width: 100%; min-width: 0; overflow: hidden; flex: 1 0 0; min-height: 410px; }
+  @media (max-width: 679px) {
+    .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #model-picker { display: flex; }
+    #plot { min-height: 220px; }
+  }
+</style>
+</head>
+<body>
+<h1>Cztery modele geometrii hiperbolicznej</h1>
+<p>Ustaw punkty P i Q w dysku Poincarégo. Każdy model pokazuje tę samą geodezyjną przy krzywiźnie −1.</p>
+<div class="controls">
+  <label>Promień P <input id="r" type="range" min="0" max="0.85" step="0.01" value="0.35"></label>
+  <label>Azymut P (°) <input id="a" type="range" min="0" max="360" step="1" value="25"></label>
+  <label>Promień Q <input id="s" type="range" min="0" max="0.85" step="0.01" value="0.65"></label>
+  <label>Azymut Q (°) <input id="b" type="range" min="0" max="360" step="1" value="135"></label>
+</div>
+<label id="model-picker" for="model">Model
+  <select id="model">
+    <option value="0">Dysk Poincarégo</option>
+    <option value="1">Dysk Beltramiego–Kleina</option>
+    <option value="2">Półpłaszczyzna</option>
+    <option value="3">Hiperboloida</option>
+  </select>
+</label>
+<p id="info"></p>
+<p id="note">Przerywany odcinek w dysku Poincarégo to odcinek euklidesowy.</p>
+<div id="plot" aria-label="Modele geometrii hiperbolicznej"></div>
+<script src="plotly-3.3.1.min.js"></script>
+<script>
+  const byId = id => document.getElementById(id);
+  const pi = Math.PI, sin = Math.sin, cos = Math.cos;
+  const seq = (a,b,n) => Array.from({length:n}, (_,i) => a+(b-a)*i/(n-1));
+  const value = id => byId(id).valueAsNumber;
+  const blue = '#1459b8', red = '#b42318', green = '#08764b';
+  const narrow = matchMedia('(max-width: 679px)');
+  const model = byId('model'), plot = byId('plot');
+  const names = Array.from(model.options, option => option.textContent);
+  const fmt = new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 4 });
+
+  const stereo = ([x,y,z]) => [x/(z+1), y/(z+1)];
+  const klein = ([x,y,z]) => [x/z, y/z];
+  const upper = h => {
+    const [x,y] = stereo(h), d = x*x+(1-y)**2;
+    return [2*x/d, (1-x*x-y*y)/d];
+  };
+  const polar = (r,a) => [r*cos(a), r*sin(a)];
+  const lift = ([x,y]) => {
+    const z = x*x+y*y, d = 1-z;
+    return [2*x/d, 2*y/d, (1+z)/d];
+  };
+  function geodesic(u,v) {
+    const denominator = Math.sqrt((1-u[0]**2-u[1]**2)*(1-v[0]**2-v[1]**2));
+    const distance = 2*Math.asinh(Math.hypot(u[0]-v[0],u[1]-v[1])/denominator);
+    const p = lift(u), q = lift(v), divisor = Math.sinh(distance);
+    const path = seq(0,1,120).map(t => distance === 0 ? p :
+      p.map((c,i) => (Math.sinh((1-t)*distance)*c+Math.sinh(t*distance)*q[i])/divisor));
+    return {p,q,path,distance};
+  }
+  const scatter = (points, options) => ({
+    type:'scatter', x:points.map(p=>p[0]), y:points.map(p=>p[1]), showlegend:false, ...options
+  });
+  const scatter3 = (points, options) => ({
+    type:'scatter3d', x:points.map(p=>p[0]), y:points.map(p=>p[1]), z:points.map(p=>p[2]),
+    showlegend:false, ...options
+  });
+  const circle = seq(0,2*pi,181).map(a => polar(1,a));
+  function planar(i, path, p, q) {
+    const project = [stereo,klein,upper][i], ends = [project(p),project(q)];
+    const traces = i < 2 ? [scatter(circle, { mode:'lines', line:{color:'#64748b'},
+      fill:'toself', fillcolor:'#f0f6fb', hoverinfo:'skip' })] : [];
+    if(i===0) traces.push(scatter(ends,{mode:'lines',name:'Odcinek euklidesowy',
+      line:{color:red,dash:'dot',width:2},hoverinfo:'skip'}));
+    traces.push(scatter(path.map(project),{mode:'lines',name:'Geodezyjna',line:{color:blue,width:4}}));
+    const same = ends[0][0] === ends[1][0] && ends[0][1] === ends[1][1];
+    traces.push(scatter(same?[ends[0]]:ends,{mode:'markers+text',text:same?['P = Q']:['P','Q'],
+      textposition:'top center',marker:{color:same?[green]:[green,red],size:9}}));
+    return traces;
+  }
+  function spatial(path,p,q,max) {
+    const mesh = seq(0,max,45).map(r => seq(0,2*pi,69).map(a => [r*cos(a),r*sin(a),Math.hypot(1,r)]));
+    const [x,y,z] = [0,1,2].map(i => mesh.map(row => row.map(pt => pt[i])));
+    return [{type:'surface',x,y,z,colorscale:[[0,'#b9d8ec'],[1,'#b9d8ec']],
+      showscale:false,opacity:.65,hoverinfo:'skip'},
+      scatter3(path,{mode:'lines',name:'Geodezyjna',line:{color:blue,width:7}}),
+      scatter3([p,q],{mode:'markers',name:'P, Q',marker:{size:6,color:[green,red]}})];
+  }
+
+  function draw() {
+    const i = Number(model.value), mobile = narrow.matches;
+    const u = polar(value('r'),(value('a')%360)*pi/180), v = polar(value('s'),(value('b')%360)*pi/180);
+    const {p,q,path,distance} = geodesic(u,v);
+    byId('a').disabled = value('r') === 0;
+    byId('b').disabled = value('s') === 0;
+    byId('info').textContent = 'Odległość hiperboliczna: '+fmt.format(distance)+'.';
+    byId('note').hidden = mobile && i !== 0;
+    const max = Math.max(2,...path.map(h=>Math.hypot(h[0],h[1])))*1.12;
+    const m = Math.max(1,...path.map(upper).map(([x,y])=>Math.max(Math.abs(x),y)))*1.15;
+    const scene = {aspectmode:'data', xaxis:{range:[-max,max]},yaxis:{range:[-max,max]},
+      zaxis:{range:[0,Math.hypot(1,max)]}};
+    const layout = {paper_bgcolor:'#fff',plot_bgcolor:'#fff', font:{color:'#172437',size:mobile?12:14},
+      width:plot.clientWidth,height:Math.max(mobile?220:410,plot.clientHeight), margin:mobile?{l:36,r:16,t:8,b:30}:{l:44,r:28,t:29,b:34},
+      showlegend:false, uirevision:mobile?'model-'+i:'comparison',
+      meta:{model:mobile?names[i]:'all',distance}};
+    const axisOptions = j => ({
+      x:{range:j===2?[-m,m]:[-1.12,1.12], constrain:'domain', zeroline:false},
+      y:{range:j===2?[0,m]:[-1.12,1.12], constrain:'domain', zeroline:false}
+    });
+    let data;
+    if(mobile) {
+      if(i===3) {
+        data = spatial(path,p,q,max);
+        layout.scene = scene;
+      } else {
+        const {x,y} = axisOptions(i);
+        layout.xaxis = {...x,scaleanchor:'y'};
+        layout.yaxis = y;
+        data = planar(i,path,p,q);
+      }
+    } else {
+      data = [];
+      const domains = [[[0,.46],[.55,.98]],[[.55,1],[.55,.98]],[[0,.46],[0,.43]]];
+      for(let j=0;j<3;j++) {
+        const suffix = j?String(j+1):'', {x,y} = axisOptions(j);
+        layout['xaxis'+suffix] = {...x,domain:domains[j][0],anchor:'y'+suffix,scaleanchor:'y'+suffix};
+        layout['yaxis'+suffix] = {...y,domain:domains[j][1],anchor:'x'+suffix};
+        data.push(...planar(j,path,p,q).map(t=>({...t,xaxis:'x'+suffix,yaxis:'y'+suffix})));
+      }
+      data.push(...spatial(path,p,q,max));
+      layout.scene = {...scene,domain:{x:[.55,1],y:[0,.43]}};
+      layout.annotations = [[.23,1.07],[.78,1.07],[.23,.52],[.78,.52]].map(([x,y],j) => ({
+        xref:'paper',yref:'paper',xanchor:'center',x,y,text:names[j],showarrow:false
+      }));
+    }
+    Plotly.react(plot,data,layout,{responsive:true,displaylogo:false});
+  }
+  for(const slider of document.querySelectorAll('input')) slider.addEventListener('input',draw);
+  model.addEventListener('change',draw);
+  let pending;
+  window.addEventListener('resize',()=>{
+    cancelAnimationFrame(pending);
+    pending = requestAnimationFrame(draw);
+  });
+  draw();
+</script>
+</body>
+</html>
