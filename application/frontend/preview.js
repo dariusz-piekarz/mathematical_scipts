@@ -789,6 +789,7 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   'rp1_12_markov.html':'Dwustanowy łańcuch Markowa',
   'rp1_13_stopping_time.html':'Czas zatrzymania błądzenia losowego',
   'rp1_14_martingale_transform.html':'Transformacja martyngałowa',
+  "rp3_02_ito_left_sums.html":"Lewostronne sumy Itô dla funkcji Wₜ²",
   "rp3_03_ito_quadratic_variation.html":"Wariacja kwadratowa procesu Itô",
   'rp3_08_girsanov.html':'Zmiana rozkładu przy zmianie miary — twierdzenie Girsanowa',
   'rp3_09_cameron_martin.html':'Przesunięcia Camerona–Martina i energia dyadyczna',
@@ -818,6 +819,7 @@ function atlasPlotModuleId(moduleId){
     .replace(/^AF-(06|07|09|12|13|26)$/, 'FA-$1');
 }
 const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
+  "P3-02":{"rp3_02_ito_left_sums.html":"lem:step-approx-ito"},
   "P3-03":{"rp3_03_ito_quadratic_variation.html":"lem:ito-qv"},
   "KAT-03":{"kat_iloraz.html":{"environmentLine":"\\begin{przyklad}[Funktory między kategoriami z jednym obiektem]"}},
   "GW-19":{"gw_19_tait_duality_archive.html":{"environmentLine":"\\begin{stwierdzenie}[Dualność grafów Taita]"}},

@@ -361,6 +361,49 @@ globalThis.atlasRPFigures={
     const initial=compute([1,1]);
     return {data:initial.data,layout:{title:{text:initial.title},xaxis:{title:"Czas t",range:[0,10]},yaxis:{title:"Wartość procesu"}},controls:[{label:"Intensywność λ",min:.25,max:4,step:.25,value:1},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
   },
+  "rp3_02_ito_left_sums.html":()=>{
+    const N=4096,t=Array.from({length:N+1},(_,i)=>i/N),w=[0],area=[0];
+    let seed=12345;
+    const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
+    for(let i=1;i<=N;i++){
+      w.push(w[i-1]+Math.sqrt(-2*Math.log(uniform())/N)*Math.cos(2*Math.PI*uniform()));
+      area.push(area[i-1]+(w[i-1]+w[i])/(2*N));
+    }
+    const h=w.map(x=>x*x);
+    const reference=w.map((x,i)=>x*x*x/3-area[i]);
+    const compute=([n])=>{
+      const stride=N/n, grid=Array.from({length:n+1},(_,k)=>k/n);
+      const left=grid.map((_,k)=>h[Math.min(k,n-1)*stride]);
+      const sum=[0];
+      let finished=0;
+      for(let i=1;i<=N;i++){
+        const start=Math.floor((i-1)/stride)*stride;
+        sum.push(finished+h[start]*(w[i]-w[start]));
+        if(i%stride===0)finished=sum[i];
+      }
+      const error=Math.abs(sum[N]-reference[N]);
+      const axes={xaxis:"x2",yaxis:"y2"};
+      return {title:"Lewostronne sumy Itô<br><sup>t = 1: |suma − odniesienie| = "+error.toPrecision(3)+"</sup>",data:[
+        {type:"scatter",mode:"lines",x:t,y:h,name:"Wₜ²",line:{color:"#687889",width:1.5}},
+        {type:"scatter",mode:"lines",x:grid,y:left,name:"Lewy koniec: Wₜₖ²",line:{color:"#a44e13",shape:"hv",width:2.5}},
+        {type:"scatter",mode:"lines",x:t,y:sum,...axes,name:"Suma Itô dla podziału",line:{color:"#245ca6",width:2.5}},
+        {type:"scatter",mode:"lines",x:t,y:reference,...axes,name:"Odniesienie: Wₜ³/3 − ∫₀ᵗ Wₛ ds",line:{color:"#166b42",dash:"dash"}}
+      ]};
+    };
+    const initial=compute([16]);
+    return {data:initial.data,layout:{
+      title:{text:initial.title,font:{size:18}},
+      xaxis:{anchor:"y",range:[0,1],showticklabels:false},
+      yaxis:{domain:[.57,1],title:{text:"Funkcja podcałkowa",standoff:7},automargin:true},
+      xaxis2:{anchor:"y2",range:[0,1],title:{text:"Czas t",standoff:7},automargin:true},
+      yaxis2:{domain:[0,.44],title:{text:"Całka Itô",standoff:7},automargin:true},
+      legend:{orientation:"h",y:-.26},margin:{l:65,r:18,t:65,b:105},
+      annotations:[{xref:"paper",yref:"paper",x:0,y:.50,xanchor:"left",showarrow:false,
+        text:"Odniesienie liczone numerycznie.",font:{size:11}}]
+    },controls:[
+      {label:"Podział dyadyczny",options:Array.from({length:11},(_,i)=>({value:2**(i+2),label:String(2**(i+2))+" przedziałów"})),value:16}
+    ],compute};
+  },
   "rp3_03_ito_quadratic_variation.html":()=>{
     const N=4096,t=Array.from({length:N+1},(_,i)=>i/N),w=[0];
     let seed=12345;
