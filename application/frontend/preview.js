@@ -767,6 +767,7 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   "rp4_11_binomial_coverage.html":"Pokrycie przedziałów: Wald, Wilson, Clopper–Pearson",
   "rp4_12_multiple_testing.html":"Bonferroni, Holm i Benjamini–Hochberg",
   "rp4_18_beta_binomial.html":"Aktualizacja beta–dwumianowa i prognoza",
+  "rp4_24_metropolis_step.html":"Skala kroku Metropolisa i autokorelacja",
   'rp1_06_bernoulli.html':'Rozkład Bernoulliego',
   'rp1_06_binomial.html':'Rozkład dwumianowy',
   'rp1_06_geometric.html':'Rozkład geometryczny',
@@ -827,6 +828,7 @@ function atlasPlotModuleId(moduleId){
 const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
   "P4-09":{"rp4_09_normal_test_power.html":"thm:normal-power"},
   "P4-11":{"rp4_11_binomial_coverage.html":"thm:clopper-pearson"},
+  "P4-24":{"rp4_24_metropolis_step.html":{"environmentLine":"\\begin{przyklad}[Dwie propozycje i ich konsekwencje]"}},
   "P4-18":{"rp4_18_beta_binomial.html":{"environmentLine":"\\begin{przyklad}[Kontrola jakości: 7 wad na 100 sztuk]"}},
   "P4-12":{"rp4_12_multiple_testing.html":{"environmentLine":"\\begin{przyklad}[Te same cztery testy, inny cel]"}},
   "P2-07":{"rp2_07_wiener_reflection.html":"thm:wiener-reflection"},

@@ -722,6 +722,62 @@ globalThis.atlasRPFigures={
       {label:"Poziom α",options:[.01,.05,.1].map(value=>({value,label:String(value*100)+"%"})),value:.05}
     ],compute};
   },
+  "rp4_24_metropolis_step.html":()=>{
+    const N=2048,maxLag=60,scales=[.05,.1,.25,.5,1,1.5,2.4,4,8,12],cache=new Map();
+    const steps=Array.from({length:N+1},(_,i)=>i),lags=Array.from({length:maxLag+1},(_,i)=>i);
+    let seed=246813579;
+    const uniform=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed+.5)/4294967296;};
+    const normal=()=>Math.sqrt(-2*Math.log(uniform()))*Math.cos(2*Math.PI*uniform());
+    const initial=normal();
+    const draws=Array.from({length:N},()=>[normal(),Math.log(uniform())]);
+
+    const compute=([i])=>{
+      if(!cache.has(i)){
+        const scale=scales[i],path=[initial];
+        let count=0,current=initial;
+        for(const [z,logU] of draws){
+          const proposal=current+scale*z;
+          if(logU<=Math.min(0,(current*current-proposal*proposal)/2)){
+            current=proposal;
+            count++;
+          }
+          path.push(current);
+        }
+        // Empirical ACF of X, with a single sample mean and one denominator at all lags.
+        const mean=path.reduce((sum,v)=>sum+v,0)/path.length;
+        const centered=path.map(v=>v-mean);
+        const denom=centered.reduce((sum,v)=>sum+v*v,0);
+        const acf=lags.map(h=>{
+          if(denom===0)return null;
+          let numerator=0;
+          for(let j=0;j+h<centered.length;j++)numerator+=centered[j]*centered[j+h];
+          return numerator/denom;
+        });
+        const acceptance=count/N;
+        cache.set(i,{
+          title:"Krok Metropolisa dla N(0,1)<br><sup>Akceptacja: "+(100*acceptance).toFixed(1)+"%</sup>",
+          data:[
+            {type:"scatter",mode:"lines",x:steps,y:path,name:"Łańcuch Xₖ",line:{color:"#245ca6",width:2,shape:"hv"}},
+            {type:"bar",x:lags,y:acf,xaxis:"x2",yaxis:"y2",name:"Autokorelacja z próby",marker:{color:"#156b47"}}
+          ],layoutPatch:{meta:{scale,count,acceptance,N}}
+        });
+      }
+      return cache.get(i);
+    };
+    const j0=6,first=compute([j0]);
+    return {data:first.data,layout:{
+      title:{text:first.title,font:{size:18}},
+      xaxis:{range:[0,320],title:{text:"Krok łańcucha (początek)",standoff:7},anchor:"y",automargin:true},
+      yaxis:{domain:[.59,1],title:{text:"Stan Xₖ",standoff:7},automargin:true},
+      xaxis2:{range:[-.5,maxLag+.5],title:{text:"Opóźnienie (kroki)",standoff:7},anchor:"y2",automargin:true},
+      yaxis2:{domain:[0,.35],range:[-.25,1.05],title:{text:"Autokorelacja",standoff:7},automargin:true},
+      legend:{orientation:"h",y:-.22},margin:{l:65,r:18,t:65,b:105},
+      annotations:[{xref:"paper",yref:"paper",x:0,y:.46,xanchor:"left",showarrow:false,
+        text:"Autokorelacja z całej symulacji: 2048 kroków.",font:{size:11}}]
+    },controls:[
+      {label:"Skala propozycji s",min:0,max:scales.length-1,step:1,value:j0,format:i=>scales[i].toLocaleString("pl-PL")}
+    ],compute};
+  },
   "rp4_18_beta_binomial.html":()=>{
     const priors=[[1,1],[2,8],[20,80]],m=10,logFactorial=[0];
     for(let i=1;i<=320;i++)logFactorial.push(logFactorial[i-1]+Math.log(i));
