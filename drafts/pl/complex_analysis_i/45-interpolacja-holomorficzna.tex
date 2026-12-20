@@ -1,4 +1,4 @@
-% AZ1-45 — szkic nieaktywny; przygotowanie, sekcje 1–4, przed audytami.
+% AZ1-45 — szkic nieaktywny; kompletne przygotowanie, sekcje 1–5, przed audytami.
 \chapter{Interpolacja holomorficzna}
 \label{az1:ch:holomorphic-interpolation}
 
@@ -1424,3 +1424,373 @@ Dla $h=0$ otrzymamy $g=1/3$, a dla $h=1$
 otrzymamy $g(z)=(1/3+z)/(1+z/3)$, więc są to
 różne rozwiązania (redukcja $R_{0,1/2}$ je rozróżnia).
 \end{przyklad}
+
+\section{Macierzowa interpolacja Nevanlinny--Picka}
+\label{az1:sec:matrix-pick}
+
+W tej sekcji $p,q\in\mathbb N_+$ oznaczają wymiary
+przestrzeni euklidesowych $\C^p,\C^q$ (nie wykładniki
+przestrzeni Hardy'ego). Identyfikujemy macierze
+$\C^{p\times q}$ z odwzorowaniami liniowymi $\C^q\to\C^p$.
+Normę operatorową macierzy $W\in\C^{p\times q}$
+oznaczamy przez $\|W\|_{2\to2}=\sup_{\|u\|_2=1}\|Wu\|_2$,
+gdzie $\|\cdot\|_2$ jest normą euklidesową w odpowiedniej
+przestrzeni. Macierz $W^*\in\C^{q\times p}$ oznacza
+sprzężenie hermitowskie, a $I_s$ macierz jednostkową
+wymiaru $s$.
+
+\begin{definicja}[Macierzowa klasa Schura i blokowa macierz Picka]
+\label{az1:def:matrix-schur-pick}
+Funkcję $F:\mathbb D\to\C^{p\times q}$ nazywamy
+holomorficzną, jeżeli każda z jej współrzędnych jest
+holomorficzna. Dla takiej funkcji oznaczamy
+\[
+ \|F\|_\infty=\sup_{z\in\mathbb D}\|F(z)\|_{2\to2}
+ \quad\text{oraz}\quad
+ \mathcal S_{p,q}=\{F:\mathbb D\to\C^{p\times q}:
+       F\ \text{holomorficzna},\ \|F\|_\infty\le1\}.
+\]
+Niech $n\in\mathbb N_+$, $z_1,\ldots,z_n\in\mathbb D$
+będą parami różne oraz $W_1,\ldots,W_n\in\C^{p\times q}$.
+Blokową macierzą Picka tych danych jest
+\[
+ P=\left[\frac{I_p-W_iW_j^*}{1-z_i\overline{z_j}}\right]_{i,j=1}^n
+ \in\C^{np\times np}.
+\]
+Macierz działa na $(\C^p)^n$ przez mnożenie blokowe.
+Warunek $P\ge0$ oznacza, zgodnie z konwencją
+Definicji~\ref{az1:def:pick-matrix}, że
+\[
+ \sum_{i,j=1}^n u_i^*
+   \frac{I_p-W_iW_j^*}{1-z_i\overline{z_j}}u_j\ge0
+ \qquad(u_i\in\C^p,\ 1\le i\le n).
+\]
+\end{definicja}
+
+Macierz $P$ jest hermitowska, bo blok o indeksach
+$(i,j)$ jest sprzężeniem hermitowskim bloku $(j,i)$.
+Dla $p=q=1$ odzyskujemy macierz skalarną.
+Kolejność czynników w liczniku ma znaczenie:
+$W_iW_j^*$ działa na $\C^p$, niezależnie od tego,
+czy $p=q$.
+
+Dokładniejsza teoria operatorowa należy do rozdziałów
+\atlasref{OP-25::thm:op25-matrix-multiplier}{OP-25}
+oraz \atlasref{OP-27::thm:op27-matrix-interpolation}{OP-27}.
+Użyjemy ich do uzyskania kryterium na dysku bez
+powtarzania konstrukcji operatorowych dla polidysku.
+
+\begin{twierdzenie}[Macierzowe twierdzenie Nevanlinny--Picka na dysku]
+\label{az1:thm:matrix-nevanlinna-pick}
+Dla danych z Definicji~\ref{az1:def:matrix-schur-pick}
+istnieje funkcja $F\in\mathcal S_{p,q}$ taka, że
+$F(z_i)=W_i$ dla $1\le i\le n$, wtedy i tylko wtedy,
+gdy $P\ge0$.
+Co więcej, jeżeli dane można zrealizować, istnieje
+taki interpolant o współrzędnych wymiernych bez
+biegunów w $\mathbb D$.
+\end{twierdzenie}
+\begin{proof}
+Dla konieczności przyjmijmy, że $F\in\mathcal S_{p,q}$
+realizuje dane. Rozpatrzmy jądro Hardy'ego
+$K(z,w)=1/(1-z\overline w)$ i odpowiadającą mu przestrzeń
+Hilberta $H^2(\mathbb D)$ z jądrem reprodukującym
+(\atlasref{OP-25::ex:op25-hardy}{OP-25}).
+Dla $s\in\mathbb N_+$ niech $H^2(\mathbb D;\C^s)$
+oznacza sumę ortogonalną $s$ kopii tej przestrzeni:
+jej elementy to holomorficzne funkcje wektorowe
+$f=(f_1,\ldots,f_s)^{\mathsf T}$ z $f_k\in H^2(\mathbb D)$,
+a $\|f\|_{H^2(\C^s)}^2=\sum_{k=1}^s\|f_k\|_{H^2}^2$.
+Jest to przestrzeń o jądrze $K I_s$.
+W istocie reprodukcja każdej współrzędnej przez $K$
+daje reprodukcję iloczynu skalarnego $u^*f(w)$
+dla $u\in\C^s$ i $w\in\mathbb D$.
+
+Przez $\mathrm dm$ oznaczamy znormalizowaną miarę
+długości na okręgu jednostkowym. Z definicji
+normy $H^2$ i monotoniczności średnich kwadratowych
+(\atlasref{AZ1-42::az1:prop:hardy-means}{AZ1-42})
+wynika
+\[
+ \|f\|_{H^2(\C^s)}^2
+   =\sup_{0<r<1}\int_{\mathbb T}\|f(r\zeta)\|_2^2\,
+                          \mathrm dm(\zeta).
+\]
+Rzeczywiście, całka po prawej stronie jest sumą
+skończonej liczby niemalejących średnich kwadratowych
+współrzędnych. Jej granica przy $r\uparrow1$ jest
+sumą ich granic, czyli lewą stroną.
+Ta równość zachodzi także dla holomorficznej funkcji
+wektorowej przed sprawdzeniem jej przynależności
+do $H^2$, z dopuszczeniem wartości $+\infty$.
+
+Jeżeli $f\in H^2(\mathbb D;\C^q)$, to $Ff$ jest
+holomorficzna i punktowo
+$\|(Ff)(z)\|_2\le\|f(z)\|_2$, ponieważ
+$\|F(z)\|_{2\to2}\le1$.
+Całkując kwadraty i biorąc supremum po $r$,
+otrzymujemy $Ff\in H^2(\mathbb D;\C^p)$ oraz
+$\|Ff\|_{H^2(\C^p)}\le\|f\|_{H^2(\C^q)}$.
+Mnożenie punktowe jest więc kontrakcją
+\[
+ M_F:H^2(\mathbb D;\C^q)\to H^2(\mathbb D;\C^p).
+\]
+Macierzowe kryterium mnożnika z
+\atlasref{OP-25::thm:op25-matrix-multiplier}{OP-25},
+z obydwoma jądrami skalarnymi równymi $K$ i stałą
+$C=1$, mówi, że jądro operatorowe
+\[
+ (z,w)\longmapsto
+       \frac{I_p-F(z)F(w)^*}{1-z\overline w}
+\]
+jest dodatnie. Oznacza to dodatnią półokreśloność
+każdej skończonej macierzy bloków tego jądra.
+Wybierając dokładnie węzły $z_1,\ldots,z_n$
+i wykorzystując $F(z_i)=W_i$, otrzymujemy $P\ge0$.
+
+Dla wystarczalności przyjmijmy $P\ge0$. Stosujemy
+macierzowe twierdzenie interpolacyjne Aglera
+\atlasref{OP-27::thm:op27-matrix-interpolation}{OP-27}
+w wymiarze $d=1$, czyli dla polidysku składającego się
+z jednej współrzędnej. Wymaga ono jednej dodatnio
+półokreślonej macierzy blokowej
+$\Gamma=[\Gamma_{ij}]_{i,j=1}^n$ na $(\C^p)^n$
+takiej, że
+\[
+ I_p-W_iW_j^*=(1-z_i\overline{z_j})\Gamma_{ij}
+ \qquad(1\le i,j\le n).
+\]
+Wybieramy $\Gamma=P$; tożsamość jest wówczas
+definicją bloków macierzy Picka.
+Twierdzenie daje holomorficzną funkcję macierzową
+$F:\mathbb D\to\C^{p\times q}$ z klasy Schura--Aglera
+realizującą dane. Z definicji tej klasy, stosując
+jej warunek do ścisłej kontrakcji $T=zI$ na
+jednowymiarowej przestrzeni Hilberta $\C$,
+otrzymujemy $\|F(z)\|_{2\to2}\le1$ dla każdego
+$z\in\mathbb D$: macierz rachunku funkcyjnego
+dla $T$ to dokładnie $F(z)$.
+Zatem $F\in\mathcal S_{p,q}$.
+
+Możemy wybrać konkretną funkcję z konstrukcji
+w dowodzie przywołanego twierdzenia Aglera.
+W przypadku jednej zmiennej przestrzeń stanu ma
+postać $E=(\C^p)^n$, a konstrukcja daje kontrakcję
+\[
+ V=
+ \begin{bmatrix}A&B\\ C&D\end{bmatrix}:
+       \C^p\oplus E\longrightarrow\C^q\oplus E.
+\]
+Tutaj $A:\C^p\to\C^q$, $B:E\to\C^q$,
+$C:\C^p\to E$, $D:E\to E$ są blokami liniowymi,
+a odpowiadający im interpolant z tego dowodu ma wzór
+\[
+ F(z)=A^*+z C^*(I_E-zD^*)^{-1}B^*.
+\]
+Operator $I_E$ to identyczność na $E$.
+Typy czynników zapewniają, że drugi składnik działa
+z $\C^q$ do $\C^p$, tak jak $A^*$.
+Ponieważ $D$ jest blokiem kontrakcji, $\|D^*\|\le1$,
+zatem dla $|z|<1$ odwrotność
+$(I_E-zD^*)^{-1}$ istnieje przez szereg Neumanna.
+Po wybraniu bazy w skończenie wymiarowej przestrzeni
+$E$ jej wpisy są ilorazami wielomianów w $z$,
+z mianownikiem $\det(I_E-zD^*)$, niezerowym na dysku
+(wzór na macierz odwrotną przez dopełnienia algebraiczne).
+Współrzędne $F$ są więc wymierne i nie mają biegunów
+w $\mathbb D$, co dowodzi ostatniej tezy.
+\end{proof}
+
+\begin{twierdzenie}[Minimalna norma interpolantu macierzowego]
+\label{az1:thm:matrix-pick-minimal-norm}
+Zachowajmy dane z Definicji~\ref{az1:def:matrix-schur-pick}.
+Niech $G=[(1-z_i\overline{z_j})^{-1}]_{i,j=1}^n$
+oraz dla $s\in\mathbb N_+$ niech
+$G_s=[G_{ij}I_s]_{i,j=1}^n$.
+Oznaczmy przez $D_W:(\C^q)^n\to(\C^p)^n$
+odwzorowanie blokowo diagonalne
+$D_W(v_1,\ldots,v_n)=(W_1v_1,\ldots,W_nv_n)$.
+Niech $\mu$ będzie infimum norm $\|F\|_\infty$
+holomorficznych ograniczonych interpolantów
+$F:\mathbb D\to\C^{p\times q}$ zadanych danych.
+Wtedy
+\[
+ \mu^2=\max_{0\ne u\in(\C^p)^n}
+             \frac{u^*D_W G_q D_W^*u}{u^*G_pu},
+\]
+a infimum jest osiągane (można wybrać funkcję wymierną).
+Jeżeli przynajmniej jedna z macierzy danych jest niezerowa,
+to $\mu>0$, a macierz
+$P_\mu=\mu^2G_p-D_W G_qD_W^*$ jest dodatnio
+półokreślona i osobliwa.
+Dla każdego $t>\mu$ istnieje nieskończenie wiele
+interpolantów o normie co najwyżej $t$.
+\end{twierdzenie}
+\begin{proof}
+Interpolacja wielomianowa każdej współrzędnej osobno
+(Wniosek~\ref{az1:cor:finite-hermite-interpolation})
+daje macierzowy wielomian realizujący dane, ograniczony
+na dysku ze względu na ciągłość na jego domknięciu.
+Zbiór w definicji $\mu$ jest niepusty.
+
+Z dowodu Twierdzenia~\ref{az1:thm:pick-minimal-supremum-norm}
+wiemy, że $G>0$ dla parami różnych węzłów.
+Dla $u=(u_1,\ldots,u_n)$, gdzie $u_i\in\C^s$,
+oznaczmy $u^{(\ell)}=((u_i)_\ell)_{i=1}^n\in\C^n$
+dla $\ell=1,\ldots,s$. Wtedy
+\[
+ u^*G_su=\sum_{\ell=1}^s (u^{(\ell)})^*G u^{(\ell)}.
+\]
+Jeżeli $u\ne0$, to przynajmniej jeden z tych wektorów
+jest niezerowy, a wszystkie składniki są nieujemne
+i przynajmniej jeden dodatni. Zatem $G_s>0$,
+w szczególności $G_p>0$ i $G_q>0$.
+Macierz $D_W G_q D_W^*$ jest dodatnio półokreślona,
+gdyż jej forma kwadratowa na $u$ jest formą $G_q$
+na wektorze $D_W^*u$.
+
+Dla $t>0$ poszukujemy interpolanta $F$ o normie
+co najwyżej $t$, czyli $F/t\in\mathcal S_{p,q}$
+interpolującego $W_i/t$. Macierz Picka przeskalowanych
+danych pomnożona przez $t^2$ ma postać
+\[
+ P_t=\left[\frac{t^2 I_p-W_iW_j^*}{1-z_i\overline{z_j}}\right]_{i,j=1}^n
+       =t^2G_p-D_WG_qD_W^*.
+\]
+Druga równość wynika z blokowego mnożenia:
+blok $(i,j)$ iloczynu $D_WG_qD_W^*$ jest równy
+$W_i G_{ij} I_q W_j^*$.
+Z poprzedniego twierdzenia istnienie interpolanta
+o normie co najwyżej $t$ jest równoważne $P_t\ge0$,
+czyli warunkowi
+\[
+ t^2\ge\frac{u^*D_WG_qD_W^*u}{u^*G_pu}
+ \qquad(0\ne u\in(\C^p)^n).
+\]
+Iloraz jest nieujemny, jednorodny stopnia zero
+i ciągły na zwartej sferze jednostkowej w $(\C^p)^n$,
+bo mianownik jest dodatni. Osiąga zatem maksimum
+$M\ge0$ i warunek ma postać $t^2\ge M$.
+
+Jeśli wszystkie $W_i=0$, to $M=0=\mu^2$,
+a minimum osiąga funkcja zerowa.
+Jeśli nie wszystkie $W_i$ są zerowe, to wybieramy
+$i$ i $u_i\in\C^p$ takie, że $W_i^*u_i\ne0$.
+Dla wektora $u$ o składowej $u_i$ w $i$-tej pozycji
+i zerowych pozostałych składowych iloraz wynosi
+$\|W_i^*u_i\|_2^2/\|u_i\|_2^2>0$. Stąd $M>0$.
+Dopuszczalne dodatnie ograniczenia normy to
+dokładnie $t\ge\sqrt M$. Dla $t=\sqrt M>0$
+twierdzenie macierzowe daje wymierny interpolant
+o normie co najwyżej $t$, a mniejsza norma jest niemożliwa,
+więc $\mu=\sqrt M$ i minimum jest osiągane.
+Mamy $P_\mu\ge0$. Jeżeli $u_0$ jest jednostkowym
+wektorem maksymalizującym iloraz, to
+$u_0^*P_\mu u_0=0$. Dla dodatnio półokreślonej
+macierzy hermitowskiej ta równość wymusza
+$P_\mu u_0=0$ (rozumowanie z formą kwadratową
+z dowodu Twierdzenia~\ref{az1:thm:pick-minimal-supremum-norm}).
+Ponieważ $u_0\ne0$, macierz ta jest osobliwa.
+
+Dla $t>\mu$ wybieramy interpolant $F_0$ normy $\mu$
+i niezerową macierz $J\in\C^{p\times q}$.
+Niech $Q(z)=\prod_{i=1}^n(z-z_i)$. Jest to
+niezerowy wielomian, równy zero we wszystkich węzłach.
+Funkcja $QJ:z\mapsto Q(z)J$ jest ograniczona na dysku
+i $M_0=\|QJ\|_\infty$ spełnia $0<M_0<\infty$.
+Dla $\lambda\in\C$ o module
+$|\lambda|\le(t-\mu)/M_0$ funkcja
+$F_\lambda=F_0+\lambda QJ$ realizuje dane oraz
+\[
+ \|F_\lambda\|_\infty
+      \le\mu+|\lambda|M_0\le t.
+\]
+Jeśli $\lambda_1\ne\lambda_2$, to
+$F_{\lambda_1}-F_{\lambda_2}=(\lambda_1-\lambda_2)QJ$
+nie jest funkcją zerową. Promień dopuszczalnego
+dysku parametrów jest dodatni, co daje nieskończenie
+wiele interpolantów.
+\end{proof}
+
+Jeżeli $P=P_1\ge0$, z ostatniego twierdzenia wynika
+$\mu\le1$ i (kładąc $P_\mu=0$ przy zerowych danych)
+$P_1=P_\mu+(1-\mu^2)G_p$. Jeśli $\mu<1$, drugi
+składnik jest dodatnio określony, więc $P_1>0$.
+Jeśli $\mu=1$, dane nie są zerowe i $P_1=P_\mu$
+jest osobliwa. Zatem osobliwość macierzy dalej
+charakteryzuje ekstremalność problemu, ale sama
+ekstremalność nie wymusza jednoznaczności rozwiązania.
+
+\begin{przyklad}[Osobliwa macierz Picka bez jednoznaczności]
+\label{az1:ex:matrix-pick-singular-nonunique}
+Ustalmy $p=q=2$, $n=2$ i rozważmy dane
+\[
+ z_1=0,\qquad z_2=\tfrac12,\qquad
+ W_1=0_{2\times2},\qquad
+ W_2=\begin{bmatrix}1/2&0\\0&0\end{bmatrix}.
+\]
+Blokowa macierz Picka jest równa
+\[
+ P=\begin{bmatrix}
+ I_2&I_2\\
+ I_2&\operatorname{diag}(1,4/3)
+ \end{bmatrix}.
+\]
+Istotnie, pierwszy blok diagonalny oraz oba bloki
+pozadiagonalne dają $I_2$, ponieważ $z_1=0$ i $W_1=0$.
+W ostatnim bloku licznik to $\operatorname{diag}(3/4,1)$,
+a mianownik $1-1/4=3/4$.
+Dopełnienie Schura względem pierwszego bloku $I_2$
+jest równe
+\[
+ \operatorname{diag}(1,4/3)-I_2
+    =\operatorname{diag}(0,1/3).
+\]
+Na mocy kryterium dopełnienia Schura
+\atlasref{LA-16::thm:lin-positive-block-definite}{LA-16}
+macierz $P$ jest dodatnio półokreślona. Eliminacja blokowa
+(\atlasref{LA-16::thm:lin-positive-block-factor}{LA-16})
+daje jej rząd równy
+$2+1=3$. Jest zatem osobliwa, więc problem jest
+ekstremalny, z minimalną normą $\mu=1$.
+
+Dwa jawne interpolujące elementy $\mathcal S_{2,2}$ to
+\[
+ F_0(z)=\begin{bmatrix}z&0\\0&0\end{bmatrix},
+ \qquad
+ F_1(z)=\begin{bmatrix}z&0\\0&z\varphi_{1/2}(z)\end{bmatrix}.
+\]
+W $z=0$ obydwie macierze są zerowe, a w $z=1/2$
+obydwie są równe $W_2$, gdyż $\varphi_{1/2}(1/2)=0$.
+Dla diagonalnej macierzy zespolonej normą operatorową
+jest maksimum modułów elementów diagonalnych,
+co wynika z kwadratu normy obrazu dowolnego wektora
+jednostkowego i testu na wektorach standardowych.
+Zatem dla $z\in\mathbb D$ obie normy punktowe wynoszą
+$|z|$, ponieważ $|\varphi_{1/2}(z)|<1$.
+Supremum jest równe $1$, czyli oba interpolanty
+osiągają minimalną normę. Są różne, gdyż druga
+współrzędna diagonalna $F_1$ nie jest identycznie
+zerowa (na przykład w $z=1/4$ iloczyn
+$z\varphi_{1/2}(z)$ nie jest zerowy).
+W rzeczywistości dla dowolnego $h\in\mathcal S$
+funkcja $\operatorname{diag}(z,z\varphi_{1/2}(z)h(z))$
+również realizuje dane z normą $1$.
+Przy różnych funkcjach stałych $h$ o wartościach w $\mathbb D$ są to różne
+interpolanty. Osobliwość blokowej macierzy Picka
+nie pozwala więc przenieść skalarnej tezy o
+jednoznaczności ani o postaci jedynego rozwiązania.
+\end{przyklad}
+
+Wyniki rozdziału rozdzielają trzy rodzaje zagadnień:
+interpolację lokalnie skończonych danych bez ograniczenia
+normy, skończoną interpolację kontrakcyjną na dysku
+(wartości i dane pochodnych) i interpolację macierzową.
+W przypadku skalarnym rekurencja Schura opisuje
+zbiór rozwiązań i rozstrzyga jednoznaczność minimum;
+w przypadku macierzowym kryterium dodatniości
+zapewnia istnienie i pozwala określić minimum normy,
+lecz nie rozstrzyga samo o jednoznaczności przy osobliwości.
+Wielowymiarowe kryterium Schura--Aglera oraz realizacje
+transferowe w ogólnym przypadku pozostają w
+\atlasref{OP-27::thm:op27-matrix-interpolation}{OP-27}.

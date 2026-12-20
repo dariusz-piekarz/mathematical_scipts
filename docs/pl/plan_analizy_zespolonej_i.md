@@ -3396,3 +3396,10 @@ Raport `audits/complex_analysis_i/2026-12-20-AZ1-45-preparation-part2.md`. Baza 
 Raport `audits/complex_analysis_i/2026-12-21-AZ1-45-preparation-part3.md`. Baza `d2c311996de9c660f191797fad28f94f1f089667`, rodzic `f990c874f53dd66cfab30e4acf4a005a67f0033f`; 11 równoległych commitów zachowanych, 11/11 właścicieli bez zmian. Szkic `bf31cab9aecf763b05dee4d2865be21c09615ffe` → `53f75984cbddbb4a9d2b2d3255d813f9496ec531`. Sekcja 4: uogólniona macierz Picka dla krotności, redukcja jednego warunku i spadek rzędu, kryterium i parametryzacja, Carathéodory–Fejér (macierz Toeplitza, minimalna norma), przykład dla dwóch współczynników. Łącznie 18 jednostek (1 przykład), 13 dowodów, 23 etykiety, 23/23 kwalifikowane (19 celów) i 28/28 lokalne odsyłacze. Skaner 0 kandydatów; self-test PASS. Bez aktywacji i CI/PDF; 48/50 aktywnych.
 
 **AZ1-45 — Następnie:** §5 — wersja macierzowa twierdzenia Picka, właściciele OP-25/27; następnie audyty skróconą procedurą.
+
+
+### 21.12.2026 — AZ1-45: przygotowanie, partia 4 (kompletne)
+
+Raport `audits/complex_analysis_i/2026-12-21-AZ1-45-preparation-part4.md`. Baza `bb7c96ef7b377874657ac8848c78ca90a86ebaf5`, rodzic `9a8809cf45caa82243dfcaa91cca892da2d63ba7`; niezwiązane zmiany HA-21/DG4-13 zachowane. Szkic `53f75984cbddbb4a9d2b2d3255d813f9496ec531` → `37d7ea3e4d4efb43d0ec37882e82eb9e8101d204`. Sekcja 5: macierzowa klasa Schura, blokowy Pick (OP-25/27), wymierny interpolant, minimum normy, kontrprzykład jednoznaczności przy osobliwej macierzy. §1–5 kompletne: 22 jednostki (2 przykłady), 15 dowodów, 28 etykiet, 32/32 kwalifikowane do 23 celów i 34/34 lokalne odsyłacze. Skaner 0 kandydatów, self-test PASS. 12/12 wpisów właścicieli bez zmian; LA-16 — historyczny blob w rejestrach różni się od aktualnego, konkretne twierdzenia sprawdzone na aktualnym, rozliczenie zakresowe w audycie. Bez aktywacji/CI/PDF, 48/50 aktywnych.
+
+**AZ1-45 — Następnie:** jeden audyt naprawczy całego szkicu, następnie jeden E3/DG-01 i jeden R3/S3; dopiero potem aktywacja i odbiór techniczny.
