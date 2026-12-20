@@ -800,7 +800,7 @@ const ATLAS_CHAPTER_PLOT_TITLES=Object.freeze({
   'rp3_15_wiener_functionals.html':'Funkcjonały trajektorii Wienera',
   'rp3_16_wick_rotation.html':'Obrót Wicka dla modu własnego',
   'rp3_07_feynman_kac.html':'Formuła Feynmana–Kaca dla równania ciepła',
-  'rp3_euler_maruyama.html':'Metoda Eulera–Maruyamy',
+  'rp3_euler_maruyama.html':'Euler–Maruyama i Milstein',
   'rp3_05_geometric_brownian.html':'Geometryczny ruch Browna',
   'rp3_ito_stratonovich.html':'Całki Itô i Stratonovicha',
   'rp2_04_poisson.html':'Proces Poissona',

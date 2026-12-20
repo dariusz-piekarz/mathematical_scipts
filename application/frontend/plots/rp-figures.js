@@ -681,13 +681,43 @@ globalThis.atlasRPFigures={
     const N=4096,w=[0];let seed=12345;
     const uniform=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+.5)/4294967296;};
     for(let i=1;i<=N;i++)w.push(w[i-1]+Math.sqrt(-2*Math.log(uniform())/N)*Math.cos(2*Math.PI*uniform()));
+    const x=Array.from({length:N+1},(_,i)=>i/N);
     const compute=([mu,sigma,level])=>{
-      const m=2**level,k=N/m,h=1/m,t=[0],y=[1],err=[0];
-      const x=Array.from({length:N+1},(_,i)=>i/N),exact=x.map((v,i)=>Math.exp((mu-sigma*sigma/2)*v+sigma*w[i]));
-      for(let i=1;i<=m;i++){t.push(i*h);y.push(y[i-1]*(1+mu*h+sigma*(w[i*k]-w[(i-1)*k])));err.push(Math.abs(y[i]-exact[i*k]));}
-      return {data:[{type:"scatter",mode:"lines",x,y:exact,name:"Rozwiązanie dokładne"},{type:"scatter",mode:"lines+markers",x:t,y,name:"Euler–Maruyama",marker:{size:4}},{type:"scatter",mode:"lines",x:t,y:err,xaxis:"x2",yaxis:"y2",name:"Błąd bezwzględny"}],title:"Euler–Maruyama: "+m+" przedziałów; błąd w t=1: "+err[m].toFixed(5)};
+      const m=2**level,k=N/m,h=1/m,t=[0],euler=[1],milstein=[1],errEuler=[0],errMilstein=[0];
+      const exact=x.map((v,i)=>Math.exp((mu-sigma*sigma/2)*v+sigma*w[i]));
+      for(let i=1;i<=m;i++){
+        const dW=w[i*k]-w[(i-1)*k], factor=1+mu*h+sigma*dW;
+        t.push(i*h);
+        euler.push(euler[i-1]*factor);
+        // For g(X)=sigma*X, the scalar Milstein coefficient g*g' is sigma^2*X.
+        milstein.push(milstein[i-1]*(factor+sigma*sigma*(dW*dW-h)/2));
+        errEuler.push(Math.abs(euler[i]-exact[i*k]));
+        errMilstein.push(Math.abs(milstein[i]-exact[i*k]));
+      }
+      const axes={xaxis:"x2",yaxis:"y2"}, methodMode=m<=128?"lines+markers":"lines";
+      const blue={color:"#245ca6",width:2}, orange={color:"#a44e13",width:2,dash:"dash"};
+      return {data:[
+        {type:"scatter",mode:"lines",x,y:exact,name:"Rozwiązanie dokładne",line:{color:"#687889",width:3}},
+        {type:"scatter",mode:methodMode,x:t,y:euler,name:"Euler–Maruyama",legendgroup:"euler",line:blue,marker:{size:4}},
+        {type:"scatter",mode:"lines",x:t,y:errEuler,...axes,name:"Błąd Eulera–Maruyamy",legendgroup:"euler",showlegend:false,line:blue},
+        {type:"scatter",mode:methodMode,x:t,y:milstein,name:"Milstein",legendgroup:"milstein",line:orange,marker:{size:4,symbol:"diamond-open"}},
+        {type:"scatter",mode:"lines",x:t,y:errMilstein,...axes,name:"Błąd Milsteina",legendgroup:"milstein",showlegend:false,line:orange}
+      ],title:"Euler–Maruyama i Milstein<br><sup>Błędy w t = 1: EM "+errEuler[m].toPrecision(3)+", Milstein "+errMilstein[m].toPrecision(3)+"</sup>"};
     };
     const initial=compute([.5,.8,5]);
-    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",range:[0,1]},yaxis:{domain:[.48,1],title:"Xₜ"},xaxis2:{anchor:"y2",range:[0,1],title:"Czas t"},yaxis2:{domain:[0,.32],title:"Błąd bezwzględny"}},controls:[{label:"Dryf μ",min:-1,max:1,step:.1,value:.5},{label:"Dyfuzja σ",min:0,max:1.5,step:.1,value:.8},{label:"Podział dyadyczny",options:Array.from({length:11},(_,i)=>({value:i+2,label:String(2**(i+2))+" przedziałów"})),min:2,max:12,step:1,value:5}],compute};
+    return {data:initial.data,layout:{
+      title:{text:initial.title,font:{size:18}},
+      xaxis:{anchor:"y",range:[0,1],showticklabels:false},
+      yaxis:{domain:[.57,1],title:{text:"Xₜ",standoff:7},automargin:true},
+      xaxis2:{anchor:"y2",range:[0,1],title:{text:"Czas t",standoff:7},automargin:true},
+      yaxis2:{domain:[0,.44],title:{text:"Błąd bezwzględny",standoff:7},rangemode:"tozero",automargin:true},
+      legend:{orientation:"h",y:-.23},margin:{l:65,r:18,t:65,b:105},
+      annotations:[{xref:"paper",yref:"paper",x:0,y:.50,xanchor:"left",showarrow:false,
+        text:"Ten sam szum; błędy w węzłach siatki.",font:{size:11}}]
+    },controls:[
+      {label:"Dryf μ",min:-1,max:1,step:.1,value:.5},
+      {label:"Dyfuzja σ",min:0,max:1.5,step:.1,value:.8},
+      {label:"Podział dyadyczny",options:Array.from({length:11},(_,i)=>({value:i+2,label:String(2**(i+2))+" przedziałów"})),value:5}
+    ],compute};
   }
 };
