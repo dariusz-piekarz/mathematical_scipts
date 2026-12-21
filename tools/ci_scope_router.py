@@ -421,6 +421,11 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
         elif p=='application/backend/generator.py' and 'topological_groups' in all_books:
             reference_test_books |= all_books & HAAR_VALIDATION_BOOKS
             reasons[p]='haar_project_export_and_shared_app_validation'
+        elif p == 'sources/pl/algebraic_topology_candidate/35-ekwiwariantna-topologia-algebraiczna.tex' and 'algebraic_topology' in all_books:
+            # The equivariant-topology candidate is not an input of the active PDF.
+            # Still validate the published AT reference scope for its source changes.
+            reference_test_books.add('algebraic_topology')
+            reasons[p] = 'registered_at_candidate_source'
         elif p in MIGRATION_TEST_INPUTS:
             independent_tests |= MIGRATION_TEST_INPUTS[p]
             reference_test_books |= all_books & MIGRATION_REFERENCE_BOOKS
