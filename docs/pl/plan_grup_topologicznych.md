@@ -24,12 +24,12 @@ Do czasu decyzji o aktywacji skrypt nie jest wpisany do katalogu produkcyjnego.
 | 03 | Przestrzeń warstw, topologia ilorazowa, grupa ilorazowa, działania ciągłe. Otwarta projekcja, Hausdorffowość, przejście od orbit do przestrzeni jednorodnych. | [Szkic](../../drafts/pl/topological_groups/03-przestrzenie-warstw-i-ilorazy.tex) na podstawie GT‑24, sekcja 4. Przykłady rozdzielają normalność od domkniętości oraz topologię warstw od topologii orbity. |
 | 04 | Zwartość, zwartość lokalna i spójność. Podgrupy domknięte, iloczyny i przestrzenie warstw; składowa jedynki i całkowicie niespójny iloraz. | [Szkic](../../drafts/pl/topological_groups/04-zwartosc-i-spojnosc.tex): zwartość w obie strony dla warstw, kryterium dla dowolnych produktów, składowa jedynki i własność jej ilorazu. |
 | 05 | Lewa, prawa i dwustronna struktura jednostajna; metryzowalność Birkhoffa–Kakutaniego; zupełność i uzupełnienie Raikova. | [Szkic](../../drafts/pl/topological_groups/05-struktury-jednostajne-i-zupelnosc.tex): pełny dowód metryzowalności, rozróżnienie zupełności i konstrukcja uzupełnienia dwustronnego. |
-| 06 | Struktura grup lokalnie zwartych: własność Baire’a i twierdzenie o otwartym homomorfizmie; małe zwarte podgrupy otwarte w przypadku całkowicie niespójnym; grupy proskończone. | Ująć twierdzenie van Dantziga i opisać grupy zwarte całkowicie niespójne jako granice odwrotne grup skończonych; przykłady \(\mathbb Z_p\) i produktów grup skończonych. Przy przejściu od otwartej podgrupy grupy zwartej do otwartej normalnej użyć rdzenia z 01 i skończoności ilorazu dyskretnego z 03. Bez wchodzenia w klasyfikację grup Liego. |
+| 06 | Struktura grup lokalnie zwartych: własność Baire’a i twierdzenie o otwartym homomorfizmie; twierdzenie van Dantziga; grupy proskończone. | [Szkic](../../drafts/pl/topological_groups/06-grupy-lokalnie-zwarte-i-proskonczone.tex): normalny rdzeń z 01 i skończone ilorazy dyskretne z 03 wykorzystano w opisie zwartej grupy całkowicie niespójnej. |
 | 07 | Miara Haara jako własność grup lokalnie zwartych: istnienie i jednoznaczność z dokładnością do skali, miara lewa i prawa, funkcja modularna, przypadek zwarty i dyskretny. | Zbudować samodzielną prezentację podstaw, z pełnym dowodem twierdzenia Haara w rozdziale lub dodatku. ME‑23 jako rozwinięcie teorii miary, HA‑25 i TR jako dalsze zastosowania. |
 
 Grupy Liego, analiza harmoniczna i reprezentacje są dalszymi
 zastosowaniami, a nie kryterium doboru treści. Po 07 wystarczą krótkie
-odesłania. Rozdziały 06–07 są planowane, nie są jeszcze napisane.
+odesłania. Rozdział 07 jest planowany, nie jest jeszcze napisany.
 
 Materiały porównawcze do 06: [L. Kramer, *Topological Groups*, sekcja o grupach lokalnie zwartych](https://www.uni-muenster.de/AGKramer/content/ch1.pdf)
 oraz [G. Willis, wykłady o twierdzeniu van Dantziga](https://www.fields.utoronto.ca/programs/scientific/13-14/harmonicanalysis/slides/Lec1.pdf#page=4).
@@ -145,3 +145,17 @@ Po audycie 05 doprecyzowano typ pseudometryki i wybór ogniwa,
 rozpisano niezależność odległości od reprezentantów oraz
 dowód aksjomatów grupy po przedłużeniu działań. W przykładzie
 wymiernym jawnie wskazano bazę relacji bliskości.
+
+## Rozdział 06 — zakres szkicu
+
+Własność Baire’a grup lokalnie zwartych i twierdzenie o otwartym
+homomorfizmie (dziedzina lokalnie zwarta i σ-zwarta, przeciwdziedzina
+Baire’a). Dowód van Dantziga obejmuje lemat o otwarto-domkniętych
+otoczeniach i konstrukcję stabilizatora zwartego otwartego zbioru.
+W przypadku zwartym normalny rdzeń daje bazę otwartych podgrup
+normalnych, a argument ze skończonymi przecięciami prowadzi do granicy
+odwrotnej. Przykłady: produkt grup Kleina, addytywne liczby całkowite
+p-adyczne oraz lokalnie zwarta, całkowicie niespójna grupa niezwarta.
+Materiał porównawczy do otwartych homomorfizmów:
+[D. Dikranjan, *Introduction to Topological Groups*, §7](https://users.dimi.uniud.it/~dikran.dikranjan/ITG.pdf#page=54).
+Rozdziały 01–05 bez zmian; 06 pozostaje szkicem recenzenckim.
