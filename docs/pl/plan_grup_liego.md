@@ -204,3 +204,17 @@ Podstawa: `c3ce213b6eab53d48872a7642324d03a8a89597c`. Lokalna kontrola terminolo
 - **Odbiór techniczny lokalny:** Reader 10/10 odsyłaczy, terminologia 0 naruszeń, 51 stron tomu, GLR-12 na stronach 48–51 pliku, bez ostrzeżeń składu. Brak deklaracji formalnego CI produkcyjnego.
 
 **Następnie:** GLR-13, grupy strukturalne w wymiarach trzy i cztery. Nie scalano do ITER6.
+
+## GLR-13 — Grupy strukturalne w wymiarach 3 i 4
+
+**Zakres i źródła:** jawne nakrycie kwaternionowe w wymiarze cztery, zgodność ze `Spin(4)`, działanie na częściach samodualnej i antysamodualnej oraz `Spin^c(4)` z charakterem wyznacznikowym. Wymiar trzy wykorzystuje stabilizator wektora i wcześniej dowiedzione nakrycie w GLR-06 (blob `47856b8dfc9a29062eaf70e9ed28cac47c49310c`). Konstrukcja Clifforda i ogólne grupy Pin/Spin zostają w AL-27 (blob `a9707a48758aed713e8fb96018e9d0701cd6ee62`). Podnoszenie przez nakrycie i jednospójność sfery przywołano dokładnie z AT-04. Struktury spinowe na rozmaitościach, przeszkody topologiczne i teoria wiązek w geometrii czterowymiarowej pozostają poza rozdziałem.
+
+**Źródło:** `drafts/pl/lie_groups/13-grupy-strukturalne-w-wymiarach-3-i-4.tex`, blob `32994a9ae1a4277e0556465337785e7994e9667e`, na podstawie `c5392cdeac73d14ad59dd2d6cac30debaef02972`.
+
+- **Audyt naprawczy 1:** grupa obrotów i surjektywność, pochodna kwaternionowego działania i przejście od topologicznej do gładkiej struktury. Rozpisano spójność dziedziny zdefiniowanej przez słowa parzyste w algebrze Clifforda, aby zastosowanie jednoznaczności nakryć nie pomijało założenia.
+- **Audyt naprawczy 2:** niezależnie sprawdzono orientację bazy Hodge'a, kolejność prawego mnożenia oraz trzy różne jądra związane ze `Spin^c(4)`. Po zmianie orientacji nazwy obu przestrzeni własnych zamieniają się; tekst ustala orientację przed rachunkiem.
+- **E3 / DG-01, odczyt lokalny:** rachunek na wszystkich parach bazowych i 17 496 dokładnych sprawdzeń kwaternionowych zgodnych z oboma wzorami na działanie. Wyprowadzono wszystkie znaki w tabeli, a nie tylko pierwszy wiersz.
+- **R3/S3, odczyt lokalny:** sprawdzono dziedziny, przeciwdziedziny, identyfikacje metryczne i orientacje obu przestrzeni form, a także dobrze określone projekcje i wyznaczniki reprezentacji.
+- **Odbiór techniczny lokalny:** 11/11 odsyłaczy w próbnym Readerze, 0 naruszeń terminologii i próbny tom GLR-01–13 ma 55 stron. Brak deklaracji CI produkcyjnego.
+
+**Następnie:** wspólny odbiór skryptu GLR-01–13. Niczego nie scalano do ITER6.
