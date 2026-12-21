@@ -1,6 +1,6 @@
 # Grupy Liego — plan prowadzony rozdział po rozdziale
 
-Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotowujemy GLR-05. Gałąź robocza, bez aktywacji w katalogu i bez zmian właścicieli źródeł. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
+Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotowujemy GLR-06. Gałąź robocza, bez aktywacji w katalogu i bez zmian właścicieli źródeł. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
 
 ## GLR-01 — Grupy Liego i podstawowe grupy macierzowe
 
@@ -79,4 +79,16 @@ Od GLR-05 w tym skrypcie po szkicu wykonujemy dwa odczyty naprawcze: pierwszy ca
 | Konstrukcja gładkiego G/H (w R29a przytoczona z zewnątrz) | Archiwum R29a, `thm:klein-iloraz-liego` | Dopisano dowód z przekrojami wykładniczymi, atlasem ilorazu, jednoznacznością i trywializacją wiązki głównej. |
 | Właściwość, orbity i iloraz | GRTOP-09 daje tło topologiczne na ITER6 | Rozdzielono immersję orbity, osadzenie przy działaniu właściwym i gładki iloraz całej przestrzeni przy działaniu wolnym i właściwym. Nie powtarzano topologicznego rozdziału GRTOP. |
 
-**Stan:** szkic `drafts/pl/lie_groups/05-dzialania-gladkie-i-przestrzenie-jednorodne.tex` zapisany. Następnie dwa odczyty naprawcze z osobnym zakresem drugiego. Nakrycia grupowe pozostają w GLR-06.
+**Stan:** szkic `drafts/pl/lie_groups/05-dzialania-gladkie-i-przestrzenie-jednorodne.tex` zapisany. Oba odczyty naprawcze, E3/DG-01 i R3/S3 zapisane; odbiór techniczny osobno. Nakrycia grupowe pozostają w GLR-06.
+
+## GLR-06 — Nakrycia grupowe i ilorazy centralne
+
+| Materiał | Zweryfikowany właściciel | Decyzja dla GLR-06 |
+|---|---|---|
+| Nakrycia, podnoszenie, nakrycie uniwersalne i grupy podstawowe okręgu oraz sfery | AT-04, blob `2f9c415001ae94d1a5b61d542f3aa7733f178f40` | Odsyłacze, nie powtarzamy topologicznych dowodów. |
+| Nakrycie SU(2) → SO(3) | R29, blob `a543a0765ade880b52162f396701e2021580529a`, w. 941 i nast.; gładkie SU(2) z GLR-01 | Zachowano model kwaternionowy, porządek dowodu i jawne sprawdzenie lokalnego dyfeomorfizmu. Nie przenosimy ogólnej teorii grup spinowych z AL-27. |
+| Iloraz przez podgrupę centralną | GLR-05, blob `8e6901b6b9feb09131328409a342fd839875b139` | Użyto atlasu gładkiego ilorazu i lokalnych przekrojów. |
+| Struktura grupy na nakryciu uniwersalnym i nakrycia pośrednie | W R29 istnieją uwagi o przykładach, brak pełnego dowodu tego ciągu w wykorzystanym bloku | Dopisano konstrukcję działań przez podnoszenie, własność środka, identyfikację jądra z grupą podstawową i klasyfikację nakryć pośrednich. |
+| SL(2,ℝ) i PSL(2,ℝ) | Wykorzystano ogólną teorię powyżej, bez przejmowania wykładu geometrii trójwymiarowej | Wyprowadzono jawne współrzędne QR, grupy podstawowe i indeks jąder; związek z modelami geometrycznymi pozostaje w osobnym skrypcie. |
+
+**Stan:** szkic `drafts/pl/lie_groups/06-nakrycia-grupowe-i-ilorazy-centralne.tex` zapisany. Następnie dwa audyty naprawcze, wspólny E3/DG-01 i wspólny R3/S3.
