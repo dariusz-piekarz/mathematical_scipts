@@ -22,14 +22,14 @@ Do czasu decyzji o aktywacji skrypt nie jest wpisany do katalogu produkcyjnego.
 | 01 | Algebra potrzebna dalej: podgrupy i translacje, warstwy i normalność, rozkład homomorfizmu przez jądro, orbity i stabilizatory. | [Szkic](../../drafts/pl/topological_groups/01-algebra-potrzebna-w-teorii-grup-topologicznych.tex) na podstawie AA‑01/02/03/06; do recenzji Sol. |
 | 02 | Topologia przy jedynce: mnożenie, odwracanie, translacje, sprzężenia, warunki lokalne i ciągłość homomorfizmów. Domknięcia podgrup oraz podgrupy otwarte. | [Szkic](../../drafts/pl/topological_groups/02-topologia-grup-przy-jedynce.tex) na podstawie GT‑24, sekcje 1–3; zależności GT‑03/04/05, bez części jednostajnej. |
 | 03 | Przestrzeń warstw, topologia ilorazowa, grupa ilorazowa, działania ciągłe. Otwarta projekcja, Hausdorffowość, przejście od orbit do przestrzeni jednorodnych. | [Szkic](../../drafts/pl/topological_groups/03-przestrzenie-warstw-i-ilorazy.tex) na podstawie GT‑24, sekcja 4. Przykłady rozdzielają normalność od domkniętości oraz topologię warstw od topologii orbity. |
-| 04 | Zwartość, zwartość lokalna i spójność. Podgrupy domknięte, iloczyny i przestrzenie warstw; składowa jedynki i całkowicie niespójny iloraz. | GT‑24, końcówka sekcji 4 i sekcja 5; GT‑07/08/14. Dla iloczynów lokalnie zwartych jawnie rozróżnić przypadek skończony od nieskończonego. |
+| 04 | Zwartość, zwartość lokalna i spójność. Podgrupy domknięte, iloczyny i przestrzenie warstw; składowa jedynki i całkowicie niespójny iloraz. | [Szkic](../../drafts/pl/topological_groups/04-zwartosc-i-spojnosc.tex): zwartość w obie strony dla warstw, kryterium dla dowolnych produktów, składowa jedynki i własność jej ilorazu. |
 | 05 | Lewa, prawa i dwustronna struktura jednostajna; metryzowalność Birkhoffa–Kakutaniego; zupełność i uzupełnienie Raikova. | GT‑24, sekcje 6–7; GT‑12/13. Rozróżnić zupełność lewej i dwustronnej struktury jednostajnej. Wyjaśnić, jak działania grupowe przedłużają się do uzupełnienia dwustronnego. |
 | 06 | Struktura grup lokalnie zwartych: własność Baire’a i twierdzenie o otwartym homomorfizmie; małe zwarte podgrupy otwarte w przypadku całkowicie niespójnym; grupy proskończone. | Ująć twierdzenie van Dantziga i opisać grupy zwarte całkowicie niespójne jako granice odwrotne grup skończonych; przykłady \(\mathbb Z_p\) i produktów grup skończonych. Bez wchodzenia w klasyfikację grup Liego. |
 | 07 | Miara Haara jako własność grup lokalnie zwartych: istnienie i jednoznaczność z dokładnością do skali, miara lewa i prawa, funkcja modularna, przypadek zwarty i dyskretny. | Zbudować samodzielną prezentację podstaw, z pełnym dowodem twierdzenia Haara w rozdziale lub dodatku. ME‑23 jako rozwinięcie teorii miary, HA‑25 i TR jako dalsze zastosowania. |
 
 Grupy Liego, analiza harmoniczna i reprezentacje są dalszymi
 zastosowaniami, a nie kryterium doboru treści. Po 07 wystarczą krótkie
-odesłania. Rozdziały 04–07 są planowane, nie są jeszcze napisane.
+odesłania. Rozdziały 05–07 są planowane, nie są jeszcze napisane.
 
 Materiały porównawcze do 06: [L. Kramer, *Topological Groups*, sekcja o grupach lokalnie zwartych](https://www.uni-muenster.de/AGKramer/content/ch1.pdf)
 oraz [G. Willis, wykłady o twierdzeniu van Dantziga](https://www.fields.utoronto.ca/programs/scientific/13-14/harmonicanalysis/slides/Lec1.pdf#page=4).
@@ -100,3 +100,14 @@ zbiorów, identyczność i transpozycje oraz podstawowy język topologii.
 Rozpisano krok potęgowania małych otoczeń, także dla jednego
 kroku iteracji, a przed użyciem zwartości zebrano potrzebne fakty.
 W przykładzie okręgu jawnie sprawdzono ciągłość działań.
+
+## Rozdział 04 — zakres szkicu
+
+Materiał oparto na GT‑24 (koniec sekcji o ilorazach i sekcja
+o składowych). Uzupełniono go o dowód zwartości grupy przy
+zwartej podgrupie i zwartej przestrzeni warstw, kryterium zwartości
+lokalnej dowolnego produktu wraz z potrzebnym dowodem Tichonowa
+oraz dowód całkowitej niespójności ilorazu przez składową jedynki
+i jego własność uniwersalną. Kluczowe kontrprzykłady to
+\(\mathbb R^{\mathbb N}\) i \(V_4^{\mathbb N}\).
+Rozdziały 01–03 bez zmian; 04 pozostaje szkicem recenzenckim.
