@@ -131,6 +131,13 @@ S₃ na wszystkich permutacjach. Dwa lokalne przebiegi pdfLaTeX
 (5 stron A4, polskie wzorce dzielenia); przegląd układu wszystkich stron.
 Gałąź recenzencka, bez wpisu do katalogu i bez deklaracji formalnych odbiorów.
 
+### GRTOP-01 — odczyt i naprawa DG-01
+
+Domknięto uwagi do bijekcji warstw i do kryterium podgrupy
+dla jądra oraz obrazu. Zakres kontroli i dokładne bloby zapisano
+w [raporcie E3/DG-01](../../audits/topological_groups/2026-12-21-GRTOP-01-E3-DG01.md).
+Wspólny S3/R3 i formalny odbiór produkcyjny pozostają osobne.
+
 ## Rozdział 02 — lokalna kontrola szkicu
 
 Materiał wyprowadzono z sekcji 1–3 GT‑24. Dodano jawny opis
