@@ -288,3 +288,7 @@ całkowitych p-adycznych dają wskazane skończone ilorazy topologiczne.
 ### GRTOP-06: S3/R3 i odczyt poprawek
 
 [Raport](../../audits/topological_groups/2026-12-21-GRTOP-06-S3-R3.md) zamyka lokalne doprecyzowania zakresu twierdzeń, topologii i oznaczeń. W szczególności twierdzenie charakteryzacyjne definiuje układ skończonych ilorazów wraz z mapami przejścia przed podaniem izomorfizmu. Oba manifesty zgodne, 30 testów zaliczonych, lokalny PDF ma 60 stron. Następnie GRTOP-07, wspólny E3/DG-01. Formalny odbiór i scalenie pozostają otwarte.
+
+### GRTOP-07: wspólny E3/DG-01 i odczyt poprawek
+
+[Raport](../../audits/topological_groups/2026-12-21-GRTOP-07-E3-DG01.md) obejmuje dowody, przykłady i lokalną kontrolę czterech poprawek: konwencja regularności i pokrycia, doprecyzowanie dowodu jednoznaczności, hipotezy o topologii w przykładach oraz obliczenia trygonometryczne i radialne. Oba manifesty zgodne, 30 testów zaliczonych; lokalny PDF ma 60 stron. Następnie wspólny S3/R3 (DK-01). Bez formalnego odbioru i scalenia.
