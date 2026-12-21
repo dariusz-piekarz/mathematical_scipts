@@ -386,3 +386,7 @@ Wskazówki źródłowe, nie odbiory twierdzeń: [Larson, surgery on tori](https:
 ### Etap 56 — DG4-15: wspólny E3/DG-01 (merytoryczny)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/DG4-15-E3-DG01.md): E3 6/6 zastosowań, DG-01 17/17 jednostek, 11/11 dowodów, tekst ciągły 6/6 sekcji. 10 lokalnych grup uzupełnień (lokalny znak, hipotezy sumy, przypadki Ushera i E(n)); 1075 wierszy, 18/18 etykiet, 15/15 lokalnych i 30/30 kwalifikowanych wystąpień odsyłaczy źródłowo; 8/8 przypiętych zależności niezmienionych. Blob `095d2747efa2dc7ad599d84aab7f5e650edd8bf6`. Bez ponawiania audytu naprawczego, bez formalizacji, aktywacji i CI/PDF. Następnie wspólny S3/R3 (DK-01).
+
+### Etap 57 — DG4-15: wspólny S3/R3 (DK-01)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/DG4-15-DK01.md): R3 17/17, S3 17/17, tekst ciągły 6/6 i konteksty 11/11 dowodów. 53 lokalnych grup doprecyzowań (hipotezy, typy, orientacje, kwantyfikatory, dane sumy, rozwłóknienia i klasy E(n)). Jednorazowa lokalna rewalidacja delty E3/DG-01 PASS. 1165 wierszy, 18/18 etykiet, 15/15 lokalnych i 30/30 kwalifikowanych odsyłaczy źródłowo; 8/8 zależności zgodnych. Blob `2ec3033a1a1b354fd6527549a392b4351e7e6489`. Bez ponawiania matematyki, formalizacji, aktywacji i CI/PDF. Następnie izolowany odbiór techniczny DG4-15.
