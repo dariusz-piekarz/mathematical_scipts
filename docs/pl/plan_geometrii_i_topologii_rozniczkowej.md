@@ -382,3 +382,7 @@ Wskazówki źródłowe, nie odbiory twierdzeń: [Larson, surgery on tori](https:
 ### Etap 55 — DG4-15: audyt naprawczy zakończony
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/DG4-15-audyt-naprawczy.md): odczyt 17/17 jednostek, 11/11 dowodów i tekst ciągły 6/6 sekcji. 21 lokalnych grup napraw: stopień lokalny przecięcia, orientacje i parowania, klasy kanoniczne i ograniczenia, relatywna minimalność, argument Ushera i identyfikacja włókien E(n). 1027 wierszy, 18/18 etykiet, 15/15 lokalnych i 29/29 kwalifikowanych odsyłaczy źródłowo; 8/8 zależności niezmienionych. Blob `b69dbf79f0574bfb0a8a58661e01499ae22a0481`. Bez ponawiania historycznych audytów, formalizacji, aktywacji i CI/PDF. Następnie jeden wspólny E3/DG-01.
+
+### Etap 56 — DG4-15: wspólny E3/DG-01 (merytoryczny)
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/DG4-15-E3-DG01.md): E3 6/6 zastosowań, DG-01 17/17 jednostek, 11/11 dowodów, tekst ciągły 6/6 sekcji. 10 lokalnych grup uzupełnień (lokalny znak, hipotezy sumy, przypadki Ushera i E(n)); 1075 wierszy, 18/18 etykiet, 15/15 lokalnych i 30/30 kwalifikowanych wystąpień odsyłaczy źródłowo; 8/8 przypiętych zależności niezmienionych. Blob `095d2747efa2dc7ad599d84aab7f5e650edd8bf6`. Bez ponawiania audytu naprawczego, bez formalizacji, aktywacji i CI/PDF. Następnie wspólny S3/R3 (DK-01).
