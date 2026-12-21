@@ -308,3 +308,26 @@ Odczyt nowych bloków po prośbie autora: klasyfikacja i grupa podstawowa, globa
 - GLR-11: `26cd371d6a9e73293d6ddc7d0c9de5971c01ed3f`
 
 Sprawdzono osobno dowody i warunki ich zastosowania. Nie zmieniano tez. GLR-09: jawne wspólne przestrzenie własne, zespolenie i sprzężenie, normowanie, dziedziny izomorfizmów grupy podstawowej i centrum, parowanie danych oraz torus w nakryciu. GLR-10: zakres założeń w blokach KAK i KAN, zerowa przestrzeń wagowa, dziedziny funkcjonałów i baza wektorów własnych algebry. GLR-11: typy działania, automorfizmu, symetrii i przyspieszenia kowariantnego. Przypadki zerowego rzędu i pustych zbiorów pierwiastków pozostają jawne. Lokalnie 71 stron bez ostrzeżeń i 157/157 odsyłaczy (101 wewnętrznych, 56 zewnętrznych), bez scalenia. Kontrola pozostałych rozdziałów jest osobnym zakresem.
+
+
+### GLR-01–13 — kontrola pełnego skryptu pod kątem hipotez, typów i pierwszych użyć
+
+- GLR-01: `1080ae267054ed059fd9353fa54e99a4f0fbe67b`
+- GLR-02: `c91820801ff64bdadbde562bc3f93a3a194f60f5`
+- GLR-03: `fe4fa119017350601aff06195cd2c962f0bc281d`
+- GLR-04: `e3089f7c2f3cc7ab2d5531c5df5c3aeef5dfddd0`
+- GLR-05: `3a81963ab3565c1ec5e514938699f3a317307362`
+- GLR-06: `f3f9e72edaacffdb92eb0055ef8e792b3b139cd3`
+- GLR-07: `7db4f60225e2960d9dafbba6b72dd4ff318c72ea`
+- GLR-08: `b2fb4220bd0f07e77389f01aaaaafa5c87799339`
+- GLR-12: `b185729fdb20e8ae4ab0d394fdd9274b03e09b5d`
+- GLR-13: `551efef1ece9669d5541feede21dcae8e59048cf`
+
+Rozszerzono wcześniej wykonaną kontrolę GLR-09–11 na GLR-01–08 i GLR-12–13. W całym tomie zachowano 70 bloków dowodowych, 119 etykiet, nie zmieniono zakresu twierdzeń. Przejrzano treść twierdzeń, używane w nich hipotezy, dziedziny i przeciwdziedziny oraz uzasadnienia i przykłady poza blokami formalnymi. Wyniki zapożyczone pozostawiono pod istniejącymi odsyłaczami.
+
+- GLR-01–02: grupy będące dziedziną i przeciwdziedziną homomorfizmu, różniczka jako odwzorowanie przestrzeni stycznych, przestrzeń macierzy hermitowskich, jawny typ mnożenia przy formie Maurera–Cartana.
+- GLR-03–04: dziedziny dwóch współczynników formy, zupełność kuli funkcji użytej w argumentacji BCH, norma i podprzestrzeń w lemacie o granicach kierunków.
+- GLR-05–06: podgrupa i topologia przestrzeni warstw, źródło lokalnego dopełnienia, jedynka grupy strukturalnej oraz jawne nakrycie uniwersalne w twierdzeniu o nakryciach pośrednich.
+- GLR-07–08: typy różniczek i realizacji jednospójnej, dziedzina przeniesionego mnożenia BCH, dane działania w Sol i wskazanie, że centralne jądro przy rozkładzie Leviego jest jądrem konkretnego nakrycia uniwersalnego.
+- GLR-12–13: topologia ilorazu, translacje, konwencja miary Radona, działanie na formach zadane przed twierdzeniem, orientacje i dziedziny oraz przeciwdziedziny obu odwzorowań Spin^c. W GLR-12 przestrzeń ilorazowa nadal jest przestrzenią nakrytą.
+- Odbiór lokalny: 71 stron, skład bez ostrzeżeń, wszystkie 159 odsyłaczy (103 wewnętrzne, 56 zewnętrznych) mają rozstrzygnięte cele, bez duplikatów etykiet i zależności wprzód. Bez produkcyjnego CI i bez scalenia do ITER6.
