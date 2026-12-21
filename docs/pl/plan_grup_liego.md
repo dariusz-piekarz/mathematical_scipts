@@ -168,3 +168,5 @@ Nowy zewnętrzny odsyłacz w GLR-09 wskazuje istniejący dowód w AT-02 (`def:at
 - **R3/S3, odczyt lokalny:** sprawdzono typy (q,J,F_g,\rho), obie topologie użyte w dowodach i przypadek zerowej przestrzeni stycznej. Metryka i dopełnienie reduktywne mają różne założenia; dopełnienie nie musi być podalgebrą.
 
 **Następnie:** GLR-12, podgrupy dyskretne i kraty. Bez integracji produkcyjnej.
+
+**Korekta językowa GLR-01 (2026-12-21).** W dowodzie otwartości \(\mathrm{GL}(n,\mathbb K)\) zastąpiono niejasny skrót zdaniem: „Wyznacznik jest ciągły, więc zbiór macierzy o niezerowym wyznaczniku jest otwarty”. Bez zmiany znaczenia, hipotez i etykiet. Aktualny blob po korekcie: `f64a47fba7365bd8ed41c34ae53a3f69da087414`; tabela rewizji dowodowej wyżej opisuje wcześniejszą migawkę.
