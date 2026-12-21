@@ -3431,3 +3431,10 @@ Raport `audits/complex_analysis_i/2026-12-21-AZ1-45-S3-R3.md`. Baza `cb5e5f0e33b
 Raport `audits/complex_analysis_i/2026-12-21-AZ1-45-activation.md`. Baza/rodzic `01c86e6f01ef09cacadee5f45b6909f7f58f9c41`, zachowana niezwiązana delta DG4-15. Szkic `f0ebe50490f944fd1eea6a2eff41479be45e8640` → rozdział `81f566bd2e34cd502b2d4226056d9bfb9c802933`, wyłącznie komentarz pierwszego wiersza; 12/12 właścicieli zgodnych, bez ponawiania matematyki. Master/katalog/manifest/cztery rejestry oraz regresje zakresu uzgodnione; **49/50 aktywnych**. AZ1-45 pozycja 45, AZ1-47–50 pozycje 46–49; lokalny test 3/3 PASS, manifest AZ1 PASS; 28 etykiet, 36/36 kwalifikowanych do 24 celów, 36/36 lokalnych. DK-01 PASS na zgodnym źródle, M in_progress i E0 do formalizacji. Szkic zachowany; CI/PDF/resolver produkcyjny i formalny odbiór otwarte. LA-16 — formalne uzgodnienie historycznego bloba przez LA/centralę, użyte twierdzenia rozliczone.
 
 **AZ1-45 — Następnie:** odbiór automatycznych bramek i PDF oraz formalizacja; następnie AZ1-46.
+
+
+### 21.12.2026 — AZ1-45: korekta techniczna
+
+Raport `audits/complex_analysis_i/2026-12-21-AZ1-45-layout-repair.md`. CI 50750414384 PASS, manifest 50750414234 PASS, routing 3/3, resolver 0 nierozwiązanych (globalny workflow FAIL na znanym archiwalnym DG/TD). PDF 655 stron, artefakt 17416870000; wykryto dwa overfull 36.48323pt i 3.41722pt w definicjach 45.4.1 i 45.5.1. Akt. blob `81f566bd2e34cd502b2d4226056d9bfb9c802933` → `d54d87f30457db5167f630e0f0b9bee11414b60a`, wyłącznie złamanie dwóch wzorów; szkic zgodny, bez zmian matematyki. Regresja zakresu 3/3 i manifest lokalny PASS; lokalny TeX nie posiada pdflatex.fmt. 12/12 właścicieli zgodnych, niezwiązane delty HA-23 (partie 1 i 2) i DG4-15 zachowane. Formalne E3/DG-01 i odbiór PDF nadal otwarte; jeden ponowny zakresowy CI/PDF po zmianie źródła.
+
+**AZ1-45 — Następnie:** odbiór poprawionego PDF, resolver i formalizacja, potem AZ1-46.
