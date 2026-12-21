@@ -328,3 +328,26 @@ Szkic daje otwartość projekcji orbit, kryterium Hausdorffa przez domkniętoś�
 [Odczyt E3/DG-01 i poprawki](../../audits/topological_groups/2026-12-21-GRTOP-09-E3-DG01.md): doprecyzowano ciągłość, kryterium właściwości i miejsce użycia lokalnej zwartości w twierdzeniu o orbitach. Obie zmiany sprawdzone lokalnie. Następnie: wspólny S3/R3, bez formalnego odbioru.
 
 [Odczyt S3/R3 i sprawdzenie poprawek](../../audits/topological_groups/2026-12-21-GRTOP-09-S3-R3.md): doprecyzowano wnętrze otoczenia, zwarte zbiory reprezentantów oraz kwantyfikację w przykładzie obrotu. Następnie: odbiór techniczny GRTOP-09, bez zmian PR #83 i aktywnego spisu.
+
+
+## Decyzja o kolejności integracji i początek GRTOP-10
+
+Najpierw kończymy cały skrypt, według roboczego planu 01–12.
+Nie scalamy osobno GRTOP-01–07, 08 ani 09 i nie rozszerzamy otwartego
+PR #83 w trakcie pisania. Na końcu przygotujemy jednego kandydata
+względem aktualnego ITER6 i rozliczymy wspólne bramki wyłącznie
+na rzeczywistych wejściach. Zależne szkice przygotowujemy na
+osobnych gałęziach, bez zmian produkcyjnych.
+
+[Szkic GRTOP-10](../../drafts/pl/topological_groups/10-charaktery-i-dualnosc-grup-abelowych.tex) na gałęzi draft/grtop-10-dualnosc-abelowa,
+opartej na `ed1dee8060c5819fc5586f6a8e7314704bfec08b`; przydział Cody. Pierwsza część definiuje
+charaktery i topologię dualu oraz wyprowadza duale liczb całkowitych,
+okręgu i prostej. Topologia zwarto-otwarta pozostaje materiałem
+ogólnym GT-18 (blob `763d3fc7d3cd54aebbed88657e7de20f9310ee48`); potrzebny tu przypadek
+okręgu otrzymał własny krótki dowód w samodzielnym skrypcie.
+Materiał porównawczy: [notatki MIT o dualności](https://math.mit.edu/classes/18.785/2019fa/LectureNotes18.pdf#page=13).
+Następnie: przypadek dyskretny i zwarty, ciągłość map dualnych,
+anihilatory, a potem pełne twierdzenie o bidualu i jego dowód
+albo jawnie rozpisany rozkład na potrzebne lematy.
+Na tym etapie nie przypisuje się rozdziałowi pełnej dualności,
+formalnego odbioru ani aktywacji. Rozdziały 11–12 pozostają w planie.
