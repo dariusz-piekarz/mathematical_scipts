@@ -42,6 +42,7 @@ REFERENCE_GATE_ONLY = {'tools/check_math_standards.py','tools/scoped_merge_gate.
                        '.github/workflows/ci-at-dg-shared-pdf.yml',
                        '.github/workflows/ci-pdf-scope.yml',
                        'tools/generate_measure_manifests.py',
+                       'tools/classify_ci_structure.py',
                        'tools/audit_chapter_dependencies.py',
                        'tools/tests/test_audit_chapter_dependencies.py'}
 # These are explicitly exercised by ci-scope-contract, not inputs of the
@@ -123,7 +124,7 @@ PREAMBLES = {'AA':'abstract_algebra','AP':'commutative_algebra','TR':'representa
              'TG':'galois_theory','TOP':'algebraic_topology','KAT':'category_theory','DG':'differential_geometry_and_topology',
              'DT':'distribution_theory','HA':'harmonic_analysis','FA':'functional_analysis','OP':'operator_theory',
              'GT':'general_topology','GW':'graph_and_knot_theory','LA':'linear_algebra','TS':'control_theory',
-             'LST':'logic_and_set_theory','MMT':'metamathematics','NCL':'nonclassical_logic','ME':'measure_theory','GRTOP':'topological_groups',
+             'LST':'logic_and_set_theory','MMT':'metamathematics','NCL':'nonclassical_logic','ME':'measure_theory','GRTOP':'topological_groups','GLR':'lie_groups',
              'GMT':'geometric_measure_theory','MOD':'model_theory','PDE':'partial_differential_equations',
              'P1':'probability_volume_i','P2':'probability_volume_ii','P3':'probability_volume_iii','P4':'probability_volume_iv',
              'AM1':'mathematical_analysis_i','AM2':'mathematical_analysis_ii','RTPC':'extended_differentiation_integration',
@@ -280,6 +281,8 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
         owners=all_books & set(AUX_EXECUTION_BOOKS.get(workflow,names))
         if owners:
             paths['.github/workflows/'+workflow+'.yml']=owners
+    if 'lie_groups' in all_books:
+        paths['.github/workflows/lie-groups-validation.yml']={'lie_groups'}
     if 'topological_groups' in all_books:
         paths['books/pl/topological_groups_draft.tex']={'topological_groups'}
     for path in HAAR_BOOK_INPUTS:
