@@ -102,6 +102,7 @@ HAAR_VALIDATION_BOOKS = {'topological_groups', 'measure_theory'}
 HAAR_BOOK_INPUTS = {
     '.github/workflows/measure-theory-ch23.yml',
     'tools/tests/test_measure_theory_ch20.py',
+    'tools/tests/test_measure_theory_ch21.py',
     'tools/tests/test_measure_theory_ch23.py',
 }
 HAAR_READER_TESTS = {
