@@ -53,7 +53,7 @@ Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotow
 | Forma Maurera–Cartana i ad | GLR-02, blob `48bc62dbac7917abcaa22a635ed661f04adc4924` | Bez powtarzania ich teorii. Wyprowadzono różniczkę eksponenty i lokalny, zbieżny BCH. |
 | Automatyczna gładkość ciągłych homomorfizmów | Brak tego dowodu w wykorzystanym bloku R29 | Dopisano argument dyadyczny dla prostej i współrzędne wykładnicze dla ogólnej grupy Liego. |
 
-**Stan:** szkic `drafts/pl/lie_groups/03-podgrupy-jednoparametrowe-i-odwzorowanie-wykladnicze.tex` zapisany. Audyty matematyczne, E3/DG-01 i R3/S3 zapisane. Izolowany Reader: wszystkie cztery cele rozpoznane; skład PDF odroczony z powodu niedostępnego pakietu polskiego LaTeX-a. Twierdzenie o podgrupie domkniętej pozostaje w GLR-04.
+**Stan:** szkic `drafts/pl/lie_groups/03-podgrupy-jednoparametrowe-i-odwzorowanie-wykladnicze.tex` zapisany. Audyty matematyczne, E3/DG-01 i R3/S3 zapisane. Izolowany Reader: wszystkie cztery cele rozpoznane; skład i ogląd PDF zakończono, po odzyskaniu pakietu polskiego LaTeX-a. Twierdzenie o podgrupie domkniętej pozostaje w GLR-04.
 
 ## Rytm dalszych prac
 
@@ -113,4 +113,4 @@ Od GLR-05 w tym skrypcie po szkicu wykonujemy dwa odczyty naprawcze: pierwszy ca
 | Grupa Heisenberga i Sol | Archiwum R29 i materiał 3D dotyczący modeli | Tylko prawo działania, algebra i szeregi grup Nil i Sol; bez powtarzania ich geometrii. |
 | Przykład U(2) | Klasyczne grupy macierzowe z GLR-01 | Pokazano wspólny element centralny czynników mimo rozłączności algebr; bez klasyfikacji grup zwartych. |
 
-**Stan:** szkic `drafts/pl/lie_groups/08-grupy-nilpotentne-rozwiazalne-i-rozklad-leviego.tex` zapisany. Następnie dwa audyty naprawcze; rozdział o grupach zwartych pozostaje GLR-09.
+**Stan:** szkic `drafts/pl/lie_groups/08-grupy-nilpotentne-rozwiazalne-i-rozklad-leviego.tex` zapisany. Dwa audyty naprawcze, E3/DG-01, R3/S3 i lokalny odbiór techniczny są zapisane. Zgodnie z decyzją autora najpierw wracamy do GLR-02, dopiero potem GLR-09.
