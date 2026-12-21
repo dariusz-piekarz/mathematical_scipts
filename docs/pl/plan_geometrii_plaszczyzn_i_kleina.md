@@ -19,7 +19,7 @@ Proponuję **43 krótkie rozdziały, nie 43 obszerne wykłady**. Plan zastępuje
 
 **5. Punkty i okręgi związane z trójkątem.** Okręgi wpisany, opisany i dopisane. Korzystamy z twierdzeń GMK-03 o punktach szczególnych, bez powtarzania ich dowodów. Osobne rysunki pokazują położenie środków i ortocentrum w trójkącie ostrym, prostokątnym i rozwartym.
 
-**6. Podobieństwo, proporcje i Pitagoras.** Twierdzenie Talesa, cechy podobieństwa, podział odcinka w zadanym stosunku, zastosowania proporcji dla dwusiecznej wewnętrznej i zewnętrznej z GMK-03. Dalej: twierdzenie Pitagorasa i jego odwrotność, kąty wpisane oraz potęga punktu; wyraźnie wskazujemy w każdym dowodzie użyte pary trójkątów.
+**6. Podobieństwo, proporcje i Pitagoras.** Twierdzenie Talesa, cechy podobieństwa, podział odcinka w zadanym stosunku, syntetyczny dowód i zastosowania twierdzenia o podziale boku przez dwusieczną wewnętrzną i zewnętrzną (dowód analityczny jest w GMK-03). Dalej: twierdzenie Pitagorasa i jego odwrotność, kąty wpisane oraz potęga punktu; wyraźnie wskazujemy w każdym dowodzie użyte pary trójkątów.
 
 **7. Pola i zależności metryczne.** Od addytywności pola przez wzory z podstawą i wysokością do wzoru z sinusem kąta i wzoru Herona. Pokazujemy, skąd bierze się kwadrat skali w polu figur podobnych. Dowodzimy praw sinusów i cosinusów w trójkącie euklidesowym i rozwiązujemy przykłady, w których trzeba najpierw dobrać metodę.
 
