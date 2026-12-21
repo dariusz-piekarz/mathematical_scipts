@@ -1,6 +1,6 @@
 # Grupy Liego — plan prowadzony rozdział po rozdziale
 
-Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotowujemy GLR-06. Gałąź robocza, bez aktywacji w katalogu i bez zmian właścicieli źródeł. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
+Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotowujemy GLR-07. Gałąź robocza, bez aktywacji w katalogu i bez zmian właścicieli źródeł. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
 
 ## GLR-01 — Grupy Liego i podstawowe grupy macierzowe
 
@@ -91,4 +91,15 @@ Od GLR-05 w tym skrypcie po szkicu wykonujemy dwa odczyty naprawcze: pierwszy ca
 | Struktura grupy na nakryciu uniwersalnym i nakrycia pośrednie | W R29 istnieją uwagi o przykładach, brak pełnego dowodu tego ciągu w wykorzystanym bloku | Dopisano konstrukcję działań przez podnoszenie, własność środka, identyfikację jądra z grupą podstawową i klasyfikację nakryć pośrednich. |
 | SL(2,ℝ) i PSL(2,ℝ) | Wykorzystano ogólną teorię powyżej, bez przejmowania wykładu geometrii trójwymiarowej | Wyprowadzono jawne współrzędne QR, grupy podstawowe i indeks jąder; związek z modelami geometrycznymi pozostaje w osobnym skrypcie. |
 
-**Stan:** szkic `drafts/pl/lie_groups/06-nakrycia-grupowe-i-ilorazy-centralne.tex` zapisany. Następnie dwa audyty naprawcze, wspólny E3/DG-01 i wspólny R3/S3.
+**Stan:** szkic `drafts/pl/lie_groups/06-nakrycia-grupowe-i-ilorazy-centralne.tex` zapisany. Zapisano oba audyty naprawcze, E3/DG-01 i R3/S3; odbiór techniczny osobno.
+
+## GLR-07 — Całkowanie homomorfizmów i algebr Liego
+
+| Materiał | Zweryfikowany właściciel | Decyzja dla GLR-07 |
+|---|---|---|
+| Różniczka homomorfizmu i naturalność eksponenty | GLR-02 i GLR-03 | Wykorzystano do jednoznaczności na grupach spójnych i do kontroli rachunku na okręgu. |
+| Podgrupa immersyjna związana z podalgebrą | GLR-04 | Zastosowano do wykresu homomorfizmu algebr; dopisano pełne przejście od wykresu do homomorfizmu grup Liego. |
+| Kryterium podnoszenia i nakrycia grupowe | AT-04, blob `2f9c415001ae94d1a5b61d542f3aa7733f178f40`, i GLR-06, blob `bd7ac359de3381b2fe02a3423acd77ad61d6e086` | Bez powtarzania topologii. Dopisano dokładne kryterium zejścia homomorfizmu z nakrycia. |
+| Twierdzenie Ado | LIE-21, blob `30750381649f75e60a4021df88bd50b8494d25b1`, cel `lie:thm:ado` | Jeden konkretny odsyłacz; bez przenoszenia dowodu. Dopisano zastosowanie do istnienia i jednoznaczności grupy jednospójnej oraz do jej centralnych ilorazów. |
+
+**Stan:** szkic `drafts/pl/lie_groups/07-calkowanie-homomorfizmow-i-algebr-liego.tex` zapisany. Następnie dwa audyty naprawcze. GLR-08 pozostaje rozdziałem o grupach nilpotentnych i rozwiązalnych.
