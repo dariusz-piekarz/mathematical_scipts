@@ -27,9 +27,16 @@ Wpis katalogowy wprowadzono na gałęzi recenzenckiej w ramach migracji Haara; n
 | 06 | Struktura grup lokalnie zwartych: własność Baire’a i twierdzenie o otwartym homomorfizmie; twierdzenie van Dantziga; grupy proskończone. | [Szkic](../../chapters/pl/topological_groups/06-grupy-lokalnie-zwarte-i-proskonczone.tex): normalny rdzeń z 01 i skończone ilorazy dyskretne z 03 wykorzystano w opisie zwartej grupy całkowicie niespójnej. |
 | 07 | Miara Haara i funkcja modularna. | [Rozdział przeniesiony z ME-23](../../chapters/pl/topological_groups/07-miara-haara-na-grupach-lokalnie-zwartych.tex); źródło i etykiety mają jednego właściciela. |
 
-Grupy Liego, analiza harmoniczna i reprezentacje są dalszymi
-zastosowaniami, a nie kryterium doboru treści. Rdzeń skryptu obejmuje
-rozdziały 01–07.
+| 08 | Rozszerzenia grup topologicznych, sekcje i iloczyny półproste. | Włączony do tomu na gałęzi kandydata GRTOP-08, bez scalenia z ITER6. |
+| 09 | Działania właściwe, topologia przestrzeni orbit i właściwość działania na przestrzeni warstw. | [Szkic](../../drafts/pl/topological_groups/09-dzialania-wlasciwe-i-przestrzenie-orbit.tex) na osobnej gałęzi, bez włączenia do tomu. |
+| 10 | Grupy lokalnie zwarte abelowe: grupa charakterów z topologią zwarto-otwartą, duale grup standardowych, dualność Pontriagina. | Propozycja zakresu. Zacząć od przykładów i twierdzeń dowodzonych wewnątrz tomu, następnie rozliczyć zależności pełnej dualności. |
+| 11 | Grupy zwarte widziane przez reprezentacje: rozdzielanie punktów oraz konsekwencje twierdzenia Petera–Weyla dla samej grupy. | Propozycja zakresu. Wprowadzić potrzebne minimum reprezentacji; nie powielać osobnego kursu ani całej analizy harmonicznej. |
+| 12 | Struktura grup lokalnie zwartych: generowanie zwarte, część spójna i iloraz całkowicie niespójny, przykłady i granice twierdzeń strukturalnych. | Propozycja domknięcia tomu. Wykorzystać van Dantziga z 06 bez ponownego dowodu; związek z grupami Liego jako dalszy kierunek, nie założenie rdzenia. |
+
+Rdzeń 01–07 jest samodzielny; rozdziały 08–09 go rozwijają.
+Rozdziały 10–12 to robocza propozycja domknięcia teorii.
+Grupy Liego, analiza harmoniczna i reprezentacje nie zastępują
+głównego toku topologicznego.
 
 ## Rozdział 07: migracja miary Haara
 
@@ -310,3 +317,10 @@ Kompilacja próbna wspólnego składu 01–08: 64 strony, bez brakujących odsy�
 [Odczyt S3/R3 i sprawdzenie poprawek](../../audits/topological_groups/2026-12-21-GRTOP-08-S3-R3.md): jawne topologie i warunki rozszerzenia w obu przykładach. Sprawdzono tylko zmienione miejsca; lokalna kontrola kompletności domknięta. Następnie: oddzielny odbiór techniczny GRTOP-08, z kompilacją i weryfikacją odsyłaczy na aktualnym blobie. PR #83 bez zmian.
 
 [Kandydat włączenia](../../audits/topological_groups/2026-12-21-GRTOP-08-kandydat-wlaczenia.md): kanoniczne źródło bez zmian, spis główny i katalog zgodne, lokalne testy zakresowe zaliczone. Nie scalono z ITER6. PR #83 pozostaje oddzielny.
+
+
+## GRTOP-09 — działania właściwe i przestrzenie orbit
+
+Przydział Cody. [Szkic rozdziału](../../drafts/pl/topological_groups/09-dzialania-wlasciwe-i-przestrzenie-orbit.tex) na odrębnej gałęzi, oparty na kandydacie 08 `fae1baed48b6b59428c64c1aed68c88d11b869a4`; nie zmienia PR #83, gałęzi 08, mastera ani manifestów. W GRTOP-03 pozostają definicja działania i podstawowe porównanie topologii orbity z przestrzenią warstw (blob `249306a5db8fd10e5b9928f0481bc92c5e200ddf`). Kanoniczny GT-24 nie ma tu zastępować rozwiniętej teorii działań właściwych. Za materiał porównawczy posłużył [L. Kramer, *Locally Compact Groups and Lie Groups*, rozdział 2](https://www.uni-muenster.de/AGKramer/content/ch2.pdf#page=12).
+
+Szkic daje otwartość projekcji orbit, kryterium Hausdorffa przez domkniętość relacji orbit, kryterium właściwości dla par zwartych zbiorów, konsekwencje przy zwartości lokalnej przestrzeni działania oraz równoważność właściwości działania na przestrzeni warstw ze zwartością stabilizatora. Przykłady: translacje całkowite, obroty płaszczyzny i działanie przez niewymierny obrót okręgu. Lokalna próba parsera Reader: 6/6 odsyłaczy rozpoznano. Bez kompilacji, formalnych statusów ani aktywacji. Następnie: audyt naprawczy GRTOP-09.
