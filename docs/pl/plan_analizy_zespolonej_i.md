@@ -3438,3 +3438,10 @@ Raport `audits/complex_analysis_i/2026-12-21-AZ1-45-activation.md`. Baza/rodzic 
 Raport `audits/complex_analysis_i/2026-12-21-AZ1-45-layout-repair.md`. CI 50750414384 PASS, manifest 50750414234 PASS, routing 3/3, resolver 0 nierozwiązanych (globalny workflow FAIL na znanym archiwalnym DG/TD). PDF 655 stron, artefakt 17416870000; wykryto dwa overfull 36.48323pt i 3.41722pt w definicjach 45.4.1 i 45.5.1. Akt. blob `81f566bd2e34cd502b2d4226056d9bfb9c802933` → `d54d87f30457db5167f630e0f0b9bee11414b60a`, wyłącznie złamanie dwóch wzorów; szkic zgodny, bez zmian matematyki. Regresja zakresu 3/3 i manifest lokalny PASS; lokalny TeX nie posiada pdflatex.fmt. 12/12 właścicieli zgodnych, niezwiązane delty HA-23 (partie 1 i 2) i DG4-15 zachowane. Formalne E3/DG-01 i odbiór PDF nadal otwarte; jeden ponowny zakresowy CI/PDF po zmianie źródła.
 
 **AZ1-45 — Następnie:** odbiór poprawionego PDF, resolver i formalizacja, potem AZ1-46.
+
+
+### 21.12.2026 — AZ1-45: odbiór techniczny i formalizacja
+
+Raport `audits/complex_analysis_i/2026-12-21-AZ1-45-final-scope.md`. Kandydat `acacc14ad3a00d688f30d7a0dc061e4a27f3a8ea`, rodzic `76f30a61ad9dc96ee6bb3a4dd25b8d109948e3cc`, aktywny blob `d54d87f30457db5167f630e0f0b9bee11414b60a`. 12/12 właścicieli i wpisów M/E zgodnych; zachowano niezwiązane delty HA-23 i DG4-15. DG-01 verified (22/22, 15/15, tekst), E3 (2/2 i rachunki w tekście), DK-01 (R3/S3 22/22, tekst 6/6), R/CI/PDF PASS w zakresie AZ I. CI 50806104750 90/90, manifest 50806105046 PASS, resolver 50806104751 0 nierozwiązanych, globalna bramka terminologii archiwalnego DG/TD FAIL. PDF 17440228211, 655 stron; wygląd 20/20 stron 45 + 2 sąsiednie, brak overfull, stabilne AUX/TOC. Wycofano zgodny nieaktywny szkic, regresja 3/3 PASS. Globalne S nadal otwarte; AZ1-40 ma odrębną otwartą formalizację. 49/50 aktywnych; bez ponawiania matematyki ani kompilacji.
+
+**AZ1-46 — Następnie:** rozpoznanie i przygotowanie teorii H-infinity (miary/zanurzenie Carlesona, interpolacja nieskończona, korona), rozliczenie właścicieli i AZ1-42–45.
