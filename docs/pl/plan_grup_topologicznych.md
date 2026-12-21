@@ -51,8 +51,13 @@ Uzgodniono modele torusa oraz współrzędne grupy afinicznej z 05.
 Części o grupach Liego oznaczono jako uzupełnienia. Wszystkie
 40 etykiet i aliasy po migracji zachowano.
 
-Blob źródła: `5e9c350bc507ee687a09d73a3b88047f6fb53fbe` (poprzednio
-`a2073bc7de778ca6a58696f8b70e3e9afe53728f`).
+Po ponownym odczycie przeniesiono definicję miary Radona przed
+definicję Haara, objaśniono części dodatnią i ujemną funkcji,
+rozpisano oszacowania dla obu kolejności całkowania oraz wskazano
+normalizację miary na grupie macierzy odwracalnych.
+
+Blob źródła: `57bb647d7e381948f4a801d4154a152a594f2e6e` (poprzednio
+`5e9c350bc507ee687a09d73a3b88047f6fb53fbe`).
 Odświeżono manifest GRTOP, nie zmieniono źródeł ani manifestu ME.
 To naprawa na gałęzi recenzenckiej, bez formalnego odbioru
 E3/DG-01/S3/R3 i bez scalenia z ITER6.
