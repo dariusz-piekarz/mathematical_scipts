@@ -1,6 +1,6 @@
 # Geometrie płaszczyzn i program Kleina
 
-**Plan zatwierdzony.** Praca etapami: tylko pojedynczy rozdział po odczytach naprawczych, E3/DG-01, R3/S3 i kontroli technicznej. GMK-01 opracowane na gałęzi roboczej; bez aktywowania tomu w ITER6. Następny zakres: GMK-02, prostopadłość, równoległość i odległość od prostej.
+**Plan zatwierdzony.** Praca etapami: tylko pojedynczy rozdział po odczytach naprawczych, E3/DG-01, R3/S3 i kontroli technicznej. GMK-01 opracowane na gałęzi roboczej; bez aktywowania tomu w ITER6. GMK-01 otwiera wstęp historyczny z postulatami Euklidesa, następnie ujęcie syntetyczne przed modelem współrzędnościowym. Następny zakres: GMK-02, prostopadłość, równoległość i odległość od prostej.
 
 # Geometrie płaszczyzn i program Kleina — plan pełny
 **Część 1 z 4: geometria euklidesowa i sferyczna**
@@ -23,7 +23,7 @@ Proponuję **43 krótkie rozdziały, nie 43 obszerne wykłady**. Plan zastępuje
 
 **7. Pola i zależności metryczne.** Od addytywności pola przez wzory z podstawą i wysokością do wzoru z sinusem kąta i wzoru Herona. Pokazujemy, skąd bierze się kwadrat skali w polu figur podobnych. Dowodzimy praw sinusów i cosinusów w trójkącie euklidesowym i rozwiązujemy przykłady, w których trzeba najpierw dobrać metodę.
 
-**8. Ceva, Menelaos i układy prostych.** Dowody obu twierdzeń, najpierw w prostych konfiguracjach, potem z odcinkami skierowanymi. Rozróżniamy współpękowość i współliniowość oraz przypadek prostych równoległych. Wracamy do dwusiecznych i środkowych z nową metodą; prosta Eulera i okrąg dziewięciu punktów dają zadania łączące kilka wcześniejszych faktów.
+**8. Ceva, Menelaos i układy prostych.** Dowody obu twierdzeń, najpierw w prostych konfiguracjach, potem z odcinkami skierowanymi. Rozróżniamy współpękowość i współliniowość oraz przypadek prostych równoległych. Wracamy do dwusiecznych i środkowych z nową metodą; prosta Eulera i okrąg dziewięciu punktów dają przykłady łączące kilka wcześniejszych faktów.
 
 ## II. Geometria sferyczna · 8 rozdziałów
 
@@ -56,7 +56,7 @@ Proponuję **43 krótkie rozdziały, nie 43 obszerne wykłady**. Plan zastępuje
 
 **20. Hiperboloid jako narzędzie do dowodów.** Wprowadzamy potrzebne minimum geometrii Minkowskiego i wyjaśniamy, co jest dodatnią normą wektora stycznego, a czym jest forma w przestrzeni otaczającej. Pokazujemy związek z modelem Poincarégo, wzór na odległość oraz opis geodezyjnych. Czytelnik otrzymuje wszystkie rachunki potrzebne do następnych rozdziałów, nie osobny wykład o formach dwuliniowych.
 
-**21. Trójkąty, przystawanie i trygonometria hiperboliczna.** Wyprowadzamy prawa cosinusów i sinusów i sprawdzamy przypadek trójkąta prostokątnego. Dowodzimy odpowiednich cech przystawania i pokazujemy, dlaczego trzy kąty wyznaczają także długości boków przy ustalonej krzywiźnie. Rozwiązujemy ten sam typ zadania, który pojawił się w części euklidesowej i sferycznej.
+**21. Trójkąty, przystawanie i trygonometria hiperboliczna.** Wyprowadzamy prawa cosinusów i sinusów i sprawdzamy przypadek trójkąta prostokątnego. Dowodzimy odpowiednich cech przystawania i pokazujemy, dlaczego trzy kąty wyznaczają także długości boków przy ustalonej krzywiźnie. Rozpatrujemy taki sam przykład jak w części euklidesowej i sferycznej.
 
 **22. Dwusieczne, symetralne i okręgi trójkąta.** Dowodzimy własności miejsc geometrycznych, współpękowości dwusiecznych wewnętrznych oraz istnienia okręgu wpisanego. Wyprowadzamy odpowiednik twierdzenia o dwusiecznej. W przypadku środka okręgu opisanego osobno dowodzimy kryterium istnienia i pokazujemy konfigurację, w której trzy wierzchołki leżą na horocyklu, ale nie na zwykłym okręgu hiperbolicznym.
 
@@ -122,6 +122,6 @@ Proponuję **43 krótkie rozdziały, nie 43 obszerne wykłady**. Plan zastępuje
 2. **Definicje przed użyciem** oraz jawny wybór modelu, zakresu i przypadków wyjątkowych.
 3. **Konstrukcja i dowód**, krok po kroku. Jeśli wynik już jest w Atlasie, podajemy dokładny odsyłacz, przypominamy treść i sprawdzamy hipotezy w nowym zastosowaniu. Nowe twierdzenia dowodzimy w skrypcie.
 4. **Przykłady i kontrprzykład** tam, gdzie naturalna intuicja jest zawodna. Rysunek nie zastępuje dowodu; ma pokazać, który krok dowodu wykonujemy i w jakiej konfiguracji.
-5. **Krótki zestaw zadań**, od samodzielnego odtworzenia konstrukcji po zadanie wymagające wyboru metody i jedno zadanie porównawcze między modelami, gdy czytelnik zna już oba.
+5. **Omówione przykłady, bez zadań do samodzielnego rozwiązania.** Jeśli to pomaga, zestawiamy po jednym przykładzie w różnych modelach.
 
 **Kolejność pracy:** na razie zatwierdzamy zakres. Pierwszą próbkę redakcyjną zrobiłbym w rozdziale 4, na konstrukcji symetralnej i dwusiecznej. Drugą w rozdziale 13, na sferycznym odpowiedniku tych pojęć. Dopiero takie dwie próbki pokażą, czy utrzymujemy ten sam poziom szczegółowości, gdy dowody stają się trudniejsze.
