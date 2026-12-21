@@ -374,3 +374,5 @@ W całym GRTOP zwykłą funkcję między przestrzeniami nazywamy odwzorowaniem, 
 [Audyt bloku strukturalnego i poprawki](../../audits/topological_groups/2026-12-21-GRTOP-10-audyt-bloku-strukturalnego.md): zakończono lokalne poprawki w całym GRTOP-10, w tym w przejściu od rozszczepienia algebraicznego do topologicznego. HA-25 pozostaje równoległym dowodem analitycznym, nie zależnością. Następnie: wspólny E3/DG-01.
 
 [Audyt E3/DG-01 i odczyt poprawek GRTOP-10](../../audits/topological_groups/2026-12-21-GRTOP-10-E3-DG01.md): zapisano rachunek samosprzężoności operatora i rozpisano niezależność od mianownika w globalnym podniesieniu. Następnie wspólny S3/R3.
+
+[Audyt S3/R3 i sprawdzenie poprawek GRTOP-10](../../audits/topological_groups/2026-12-21-GRTOP-10-S3-R3.md): poprawiono zapis części rzeczywistej, kontekst topologiczny restrykcji i typ odwzorowania przy rozszczepieniu. Następnie odbiór techniczny w próbnym składzie 01–10; bez scalenia do ITER6.
