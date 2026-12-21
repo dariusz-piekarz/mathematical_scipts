@@ -1,6 +1,6 @@
 # Grupy Liego — plan prowadzony rozdział po rozdziale
 
-Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotowujemy GLR-04. Gałąź robocza, bez aktywacji w katalogu i bez zmian właścicieli źródeł. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
+Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotowujemy GLR-05. Gałąź robocza, bez aktywacji w katalogu i bez zmian właścicieli źródeł. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
 
 ## GLR-01 — Grupy Liego i podstawowe grupy macierzowe
 
@@ -57,7 +57,7 @@ Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotow
 
 ## Rytm dalszych prac
 
-Po szkicu każdego rozdziału wykonujemy jeden audyt naprawczy, jeden wspólny E3/DG-01 i jeden wspólny R3/S3 z kontrolą DK-01. Po domknięciu matematyki przechodzimy do następnego rozdziału; skład próbny i kontrola Readera mogą być domykane osobno i nadal są wymagane przed formalnym odbiorem. GLR-02 rozpoczęto i przejrzano wcześniej; pozostaje tam R3/S3. Nic nie aktywowano w produkcji.
+Od GLR-05 w tym skrypcie po szkicu wykonujemy dwa odczyty naprawcze: pierwszy całościowy, drugi sceptyczny, nastawiony na kontrprzykłady i ukryte założenia. Potem wykonujemy jeden wspólny E3/DG-01 i jeden wspólny R3/S3 z kontrolą DK-01. Nie otwieramy ponownie wcześniejszych audytów wyłącznie ze względu na tę decyzję. Po domknięciu matematyki przechodzimy do następnego rozdziału; skład próbny i kontrola Readera mogą być domykane osobno i nadal są wymagane przed formalnym odbiorem. GLR-02 rozpoczęto i przejrzano wcześniej; pozostaje tam R3/S3. Nic nie aktywowano w produkcji.
 
 ## GLR-04 — Podgrupy domknięte i podgrupy immersyjne
 
@@ -67,4 +67,16 @@ Po szkicu każdego rozdziału wykonujemy jeden audyt naprawczy, jeden wspólny E
 | Eksponenta, zbieżny BCH, przykład torusa | GLR-03, blob `4c86e2021a1c4d884a479b5ab8a53ec7c0247993` | Wykorzystano wyniki bez powtarzania ich dowodów; torus służy wyłącznie do odróżnienia immersji od osadzenia. |
 | Dowód twierdzenia Cartana i całkowanie podalgebry w obrębie grupy | Brak dowodów w wykorzystanym R29 i R29a | Napisano dowody: kierunki podgrupy, przekrój wykładniczy Cartana i atlas spójnej podgrupy immersyjnej. |
 
-**Stan:** szkic `drafts/pl/lie_groups/04-podgrupy-domkniete-i-immersyjne.tex` zapisany. Następnie audyt naprawczy, potem E3/DG-01 i R3/S3. Gładkość ilorazu i działania są przedmiotem GLR-05.
+**Stan:** szkic `drafts/pl/lie_groups/04-podgrupy-domkniete-i-immersyjne.tex` zapisany. Zapisano audyt naprawczy, E3/DG-01 i R3/S3. Odbiór techniczny pozostaje osobno. Gładkość ilorazu i działania są przedmiotem GLR-05.
+
+## GLR-05 — Działania gładkie i przestrzenie jednorodne
+
+| Materiał | Zweryfikowany właściciel | Decyzja dla GLR-05 |
+|---|---|---|
+| Rząd odwzorowania orbity i identyfikacja ze zbiorem orbit | Archiwum R29a, blob `bc49c861916db340f107af7e156b3bb0fda19f2e`, `lem:klein-rzad-orbity`, `thm:klein-orbita-iloraz` | Wykorzystano ogólne narzędzia; geometria Kleina i późniejsze modele pozostają odrębne. |
+| Stały rząd i lokalna postać submersji | DG-01, blob `8a02c2470918ae2e6b8ed3adda11e00c2428d0bf` | Dwa dokładne odsyłacze, bez kopiowania dowodów analizy różniczkowej. |
+| Twierdzenie o domkniętej podgrupie | GLR-04, blob `8f16fb9ae26466c8e07a1e11c68b2e55d34db0e4` | Zastosowano do stabilizatorów. Rozdzielono osadzoną podgrupę H od rozmaitości warstw G/H. |
+| Konstrukcja gładkiego G/H (w R29a przytoczona z zewnątrz) | Archiwum R29a, `thm:klein-iloraz-liego` | Dopisano dowód z przekrojami wykładniczymi, atlasem ilorazu, jednoznacznością i trywializacją wiązki głównej. |
+| Właściwość, orbity i iloraz | GRTOP-09 daje tło topologiczne na ITER6 | Rozdzielono immersję orbity, osadzenie przy działaniu właściwym i gładki iloraz całej przestrzeni przy działaniu wolnym i właściwym. Nie powtarzano topologicznego rozdziału GRTOP. |
+
+**Stan:** szkic `drafts/pl/lie_groups/05-dzialania-gladkie-i-przestrzenie-jednorodne.tex` zapisany. Następnie dwa odczyty naprawcze z osobnym zakresem drugiego. Nakrycia grupowe pozostają w GLR-06.
