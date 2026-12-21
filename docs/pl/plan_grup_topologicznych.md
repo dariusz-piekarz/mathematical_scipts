@@ -264,3 +264,5 @@ całkowitych p-adycznych dają wskazane skończone ilorazy topologiczne.
 ### GRTOP-03: wspólny E3/DG-01 i odczyt poprawek
 
 [Raport](../../audits/topological_groups/2026-12-21-GRTOP-03-E3-DG01.md) dokumentuje odczyt rozdziału i trzy lokalne poprawki: zmianę reprezentanta w przykładzie S3, opis okręgu jako ilorazu oraz aksjomaty działania na warstwach. Bez zmiany twierdzeń. Następnie jeden wspólny S3/R3 (DK-01). Bez formalnego odbioru i scalenia.
+
+[Odczyt S3/R3](../../audits/topological_groups/2026-12-21-GRTOP-03-S3-R3.md) i lokalna kontrola czterech zakresów zakończone. Doprecyzowano typy map ilorazowych i działań, przeciwdziedzinę homomorfizmu na obraz oraz topologię orbity. Następnie GRTOP-04, wspólny E3/DG-01. Odbiór techniczny i formalne statusy po integracji pozostają otwarte.
