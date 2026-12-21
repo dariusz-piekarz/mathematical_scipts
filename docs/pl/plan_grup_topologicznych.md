@@ -347,10 +347,10 @@ ogólnym GT-18 (blob `763d3fc7d3cd54aebbed88657e7de20f9310ee48`); potrzebny tu p
 okręgu otrzymał własny krótki dowód w samodzielnym skrypcie.
 Materiał porównawczy: [notatki MIT o dualności](https://math.mit.edu/classes/18.785/2019fa/LectureNotes18.pdf#page=13).
 Druga część dowodzi, że grupa dualna grupy dyskretnej jest zwarta,
-a grupa dualna grupy zwartej jest dyskretna; wprowadza mapy dualne
-oraz dowodzi ciągłości kanonicznej mapy do podwójnej grupy dualnej.
+a grupa dualna grupy zwartej jest dyskretna; wprowadza odwzorowania dualne
+oraz dowodzi ciągłości kanonicznego odwzorowania do podwójnej grupy dualnej.
 Następnie: lokalna zwartość grupy dualnej, anihilatory i rozdzielanie
 punktów, potem pełne twierdzenie Pontriagina. Nie traktujemy
-ciągłości mapy ewaluacji jako dowodu jej bijektywności.
+ciągłości odwzorowania ewaluacyjnego jako dowodu jego bijektywności.
 Na tym etapie nie przypisuje się rozdziałowi pełnej dualności,
 formalnego odbioru ani aktywacji. Rozdziały 11–12 pozostają w planie.
