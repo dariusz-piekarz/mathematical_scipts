@@ -159,3 +159,8 @@ p-adyczne oraz lokalnie zwarta, całkowicie niespójna grupa niezwarta.
 Materiał porównawczy do otwartych homomorfizmów:
 [D. Dikranjan, *Introduction to Topological Groups*, §7](https://users.dimi.uniud.it/~dikran.dikranjan/ITG.pdf#page=54).
 Rozdziały 01–05 bez zmian; 06 pozostaje szkicem recenzenckim.
+
+Po audycie 06 odróżniono własność Baire’a od używanej w dowodzie
+konsekwencji o pokryciu całej przestrzeni. Rozpisano ciągłość mapy
+do granicy odwrotnej i wykazano, że rzuty grupy addytywnej liczb
+całkowitych p-adycznych dają wskazane skończone ilorazy topologiczne.
