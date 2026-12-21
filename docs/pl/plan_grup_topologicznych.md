@@ -354,3 +354,7 @@ punktów, potem pełne twierdzenie Pontriagina. Nie traktujemy
 ciągłości odwzorowania ewaluacyjnego jako dowodu jego bijektywności.
 Na tym etapie nie przypisuje się rozdziałowi pełnej dualności,
 formalnego odbioru ani aktywacji. Rozdziały 11–12 pozostają w planie.
+
+## Konwencja terminologiczna tomu
+
+W całym GRTOP zwykłą funkcję między przestrzeniami nazywamy odwzorowaniem, np. odwzorowaniem ilorazowym, właściwym lub dualnym. Terminu „mapa” używamy wyłącznie w sensie mapy rozmaitości. Na roboczej gałęzi całego tomu poprawiono 62 użycia w rozdziałach 03–09, zachowując 14 użyć dotyczących lokalnych map rozmaitości w rozdziale 07. Rozdział 10 poprawiono osobno. Zachowano wszystkie etykiety, odsyłacze, środowiska i wzory; sprawdzono manifest GRTOP wygenerowany z aktualnych źródeł. Bez ponawiania dowodów, zmiany PR #83 i scalenia do ITER6.
