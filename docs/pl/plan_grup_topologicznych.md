@@ -305,4 +305,6 @@ całkowitych p-adycznych dają wskazane skończone ilorazy topologiczne.
 
 Kompilacja próbna wspólnego składu 01–08: 64 strony, bez brakujących odsyłaczy i przepełnień. Blob szkicu: `f7fc9ce1f60d0ab6e3768b92abc22de8a7837820`; baza rozdziałów 01–07: `5b33c655e5046f76eb1853d6c8f3f6c1d702c99c`. Użyte 6 lokalnych celów i kwalifikowany cel AA-06 sprawdzono przed zapisem.
 
-[Wspólny E3/DG-01 i odczyt dwóch poprawek](../../audits/topological_groups/2026-12-21-GRTOP-08-E3-DG01.md): rozwinięto uzasadnienie ciągłości obu operacji i podano właściwy odsyłacz dla otwartości projekcji. Odczyt zmienionych miejsc zakończony. Próbna kompilacja: 65 stron. Następnie: wspólny S3/R3 (DK-01). Bez formalnego odbioru.
+[Wspólny E3/DG-01 i odczyt dwóch poprawek](../../audits/topological_groups/2026-12-21-GRTOP-08-E3-DG01.md): rozwinięto uzasadnienie ciągłości obu operacji i podano właściwy odsyłacz dla otwartości projekcji. Odczyt zmienionych miejsc zakończony. Próbna kompilacja: 65 stron. Bez formalnego odbioru.
+
+[Odczyt S3/R3 i sprawdzenie poprawek](../../audits/topological_groups/2026-12-21-GRTOP-08-S3-R3.md): jawne topologie i warunki rozszerzenia w obu przykładach. Sprawdzono tylko zmienione miejsca; lokalna kontrola kompletności domknięta. Następnie: oddzielny odbiór techniczny GRTOP-08, z kompilacją i weryfikacją odsyłaczy na aktualnym blobie. PR #83 bez zmian.
