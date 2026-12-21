@@ -1,6 +1,6 @@
 # Grupy Liego — plan prowadzony rozdział po rozdziale
 
-Na razie uzgodniony i szkicowany jest tylko GLR-01. Gałąź robocza, bez aktywacji w katalogu i bez zmian właścicieli źródeł. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
+Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotowujemy GLR-02. Gałąź robocza, bez aktywacji w katalogu i bez zmian właścicieli źródeł. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
 
 ## GLR-01 — Grupy Liego i podstawowe grupy macierzowe
 
@@ -26,4 +26,20 @@ Na razie uzgodniony i szkicowany jest tylko GLR-01. Gałąź robocza, bez aktywa
 
 **Nie przenosić do rozdziału 01:** nawiasu, pól niezmienniczych ani Ad/ad (GLR-02), odwzorowania wykładniczego i BCH (GLR-03), twierdzenia o podgrupie domkniętej (GLR-04), gładkich grup rzutowych i ilorazów (GLR-05/06) ani nakrycia SU(2)→SO(3) (GLR-06). Nie zakładać żadnego z tych wyników w dowodach pierwszych przykładów.
 
-**Stan:** pierwszy szkic `drafts/pl/lie_groups/01-grupy-liego-i-podstawowe-grupy-macierzowe.tex` zapisany. Następnie audyt naprawczy GLR-01 (hipotezy, pierwsze użycia symboli, dokładny typ przeciwdziedzin w dowodach regularności, rachunki wymiarów i zgodność odsyłaczy). Dopiero po odbiorze przejść do GLR-02. Nie przenoszono ani nie usuwano żadnego istniejącego źródła.
+**Stan:** GLR-01 przeszedł lokalny odbiór PDF i odsyłaczy (`aebe388e5a7a1e3557152dee1df01c1e3228e00e`); brak aktywacji produkcyjnej.
+
+## GLR-02 — Pola lewoniezmiennicze i algebra Liego grupy
+
+**Cel czytelnika.** Skonstruować nawias przy jedynce, wyprowadzić funktorialność i obliczyć działanie adjungowane oraz formę Maurera–Cartana przy ustalonej konwencji znaków.
+
+| Materiał | Zweryfikowany właściciel | Decyzja dla GLR-02 |
+|---|---|---|
+| Identyfikacja z polami niezmienniczymi oraz komutator macierzy | Archiwum R29, blob `a543a0765ade880b52162f396701e2021580529a`, w. 166–396 | Wykorzystano dowód i rachunek macierzowy; rozbudowaną geometrię Nil zostawiono w jej właścicielu, samą grupę zaplanowano dla GLR-08. |
+| Sprzężenie i różniczka homomorfizmu | To samo R29, w. 762–940 | Ujęto bez eksponenty: powiązanie pól nie wymaga dyfeomorfizmu, a przejście Ad → ad opiera się na lokalnym przepływie. |
+| Nawias pól, przepływ, pochodna Liego | DG-02, blob `022574d4c9f8e5d5a2f8aa8f3a4bc0212d1f76b3` | Odsyłacze do istniejących definicji i twierdzeń; nie przedrukowujemy ich dowodów. |
+| Formy różniczkowe i różniczka zewnętrzna | DG-10, blob `fd6563b1969cfbedf9fd9d0635786e2fec6c9661` | Odsyłacze; dopisano formę Maurera–Cartana i wyprowadzono równanie składowo. |
+| Klasyfikacja i teoria abstrakcyjnych algebr Liego | Osobny skrypt LIE, np. LIE-01 `67d72215e00f3b20eb84e56bc9b530651f6e9a57` | Nie przenosimy klasyfikacji, teorii strukturalnej ani reprezentacji. |
+
+**Kolejność:** pola lewoniezmiennicze → nawias i różniczka homomorfizmu → działanie adjungowane → forma Maurera–Cartana. Podgrupy jednoparametrowe, eksponenta i BCH pozostają w GLR-03.
+
+**Stan:** zapisano szkic `drafts/pl/lie_groups/02-pola-lewoniezmiennicze-i-algebra-liego-grupy.tex`; cele pięciu odsyłaczy zewnętrznych i dwóch wewnętrznych sprawdzono w źródłach. Następnie pojedynczy audyt naprawczy GLR-02, bez rozpoczynania GLR-03. Archiwum pozostało bez zmian.
