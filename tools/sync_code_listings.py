@@ -7,8 +7,22 @@ ROOT = Path(__file__).resolve().parents[1]
 BEGIN = "% BEGIN GLOBAL CODE LISTINGS (generated from latex/pl/code-listings.tex)"
 END = "% END GLOBAL CODE LISTINGS"
 BLOCK = re.compile(r"(?ms)^" + re.escape(BEGIN) + r"\n.*?^" + re.escape(END) + r"\n?")
+def book_redirect(path):
+    """A sole local input inherits its target's preamble without duplicating it."""
+    visible = re.sub(r"(?m)^[ \t]*%[^\n]*", "", path.read_text(encoding="utf-8")).strip()
+    match = re.fullmatch(r"\\input\{([A-Za-z0-9_-]+\.tex)\}", visible)
+    if not match:
+        return False
+    target = path.with_name(match[1])
+    if not target.is_file() or target.resolve().parent != path.parent.resolve():
+        return False
+    target_text = target.read_text(encoding="utf-8")
+    return bool(re.search(r"(?m)^\s*\\documentclass(?:\[[^\]\n]*\])?\{", target_text)
+                and re.search(r"(?m)^\s*\\begin\{document\}", target_text))
+
 def targets():
-    yield from sorted((ROOT / "books/pl").glob("*.tex"))
+    yield from (path for path in sorted((ROOT / "books/pl").glob("*.tex"))
+                if not book_redirect(path))
     yield from sorted((ROOT / "application/config/preambles").glob("*.tex"))
 
 def synchronize(source, canonical):

@@ -441,6 +441,35 @@ class IndependentCompileScopeTests(unittest.TestCase):
         books={n:{'id':n,'language':'pl','entrypoint':f'books/pl/{n}.tex',
                   'chapters':[f'chapters/pl/{n}/01.tex']} for n in names}
         return {'schema_version':1,'books':list(books.values())},books
+    def test_haar_workflow_and_reader_paths_have_explicit_scope(self):
+        names=('topological_groups','measure_theory','general_topology','lie_algebras')
+        books={n:{'id':n,'language':'pl','entrypoint':f'books/pl/{n}.tex',
+                  'chapters':[f'chapters/pl/{n}/01.tex']} for n in names}
+        c={'schema_version':1,'books':list(books.values())},books
+        for p in ('.github/workflows/measure-theory-ch23.yml',
+                  'tools/tests/test_measure_theory_ch20.py',
+                  'tools/tests/test_measure_theory_ch21.py',
+                  'tools/tests/test_measure_theory_ch23.py'):
+            r=route(c,c,{p})
+            self.assertTrue(r['scope_resolved'],p)
+            self.assertEqual(r['compile_books'],['measure_theory','topological_groups'],p)
+        self.assertEqual(route(c,c,{'books/pl/topological_groups_draft.tex'})['compile_books'],
+                         ['topological_groups'])
+        for p in ('application/backend/generator.py',
+                  'application/tests/test_general_topology_cross_volume_links.py',
+                  'application/tests/test_measure_cross_volume_links.py',
+                  'application/tests/test_measure_integration_graph.py'):
+            r=route(c,c,{p})
+            self.assertTrue(r['scope_resolved'],p)
+            self.assertTrue(r['reference_required'],p)
+            self.assertEqual(r['compile_books'],[],p)
+            self.assertNotIn('lie_algebras',r['books'],p)
+        parser=route(c,c,{'application/backend/latex_parser.py'})
+        self.assertTrue(parser['scope_resolved'])
+        self.assertTrue(parser['full'])
+        self.assertEqual(parser['compile_books'],[])
+        self.assertFalse(route(c,c,{'application/backend/unknown.py'})['scope_resolved'])
+
     def test_reference_infrastructure_does_not_repeat_unrelated_compile(self):
         c=self.cat()
         r=route(c,c,{'tools/ci_scope_router.py','tools/check_math_standards.py'})

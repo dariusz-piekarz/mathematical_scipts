@@ -75,7 +75,7 @@ Poniższa lista pochodzi z `catalog/books.json`. Liczba rozdziałów oznacza poz
 
 Książki w `books/pl/` zawierają preambuły, kolejność i `\input`; rozdziały są w `chapters/pl/<subject>/`. Suplementy wymieniane są osobno w katalogu.
 
-**Teoria całki:** samodzielny skrypt wycofano z katalogu. Materiał skalarnego rachunku całkowego znajduje się w analizie matematycznej I, teoria miar (w tym całki Daniella–Stone'a, Radona i miara Haara) w teorii miary, a całki wektorowe w analizie funkcjonalnej (15A–15B). Całka Mawhina pozostaje wstrzymana do odrębnej decyzji; całkę Pfeffera przewidziano w planie analizy matematycznej II.
+**Teoria całki:** samodzielny skrypt wycofano z katalogu. Materiał skalarnego rachunku całkowego znajduje się w analizie matematycznej I, teoria miar (w tym całki Daniella–Stone'a i Radona) w teorii miary, miara Haara w Grupach topologicznych (GRTOP-07), a całki wektorowe w analizie funkcjonalnej (15A–15B). Całka Mawhina pozostaje wstrzymana do odrębnej decyzji; całkę Pfeffera przewidziano w planie analizy matematycznej II.
 
 **Restrukturyzacja logiki i teorii modeli (28.11.2026):** nowa teoria modeli zawiera składnię, semantykę, dedukcję naturalną, poprawność, pełność Gödla, zwartość, elementarność i oba twierdzenia Löwenheima–Skolema. Pierwotne źródła starej książki zachowano w `sources/pl/legacy_model_theory_2026_11_28/` do audytu pełnego pokrycia. W przypadku ręcznej kompilacji obu książek uruchom `latexmk -pdf` dla LST, MOD, a następnie ponownie LST, aby rozstrzygnąć odsyłacze między książkami.
 

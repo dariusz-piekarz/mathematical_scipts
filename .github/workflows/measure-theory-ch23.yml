@@ -1,4 +1,4 @@
-name: Measure theory chapter 23 stabilization
+name: Haar measure migration (GRTOP-07; historical ME-23 gate)
 
 on:
   push:
@@ -9,6 +9,26 @@ on:
       - '.github/ci-requests/measure-theory-ch23.json'
       - 'tools/tests/test_measure_theory_ch23.py'
       - 'tools/tests/test_measure_theory_book_integrity.py'
+  pull_request:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - '.github/workflows/measure-theory-ch23.yml'
+      - 'application/backend/generator.py'
+      - 'application/backend/latex_parser.py'
+      - 'application/config/preambles/GRTOP.tex'
+      - 'application/tests/test_general_topology_cross_volume_links.py'
+      - 'application/tests/test_measure_cross_volume_links.py'
+      - 'application/tests/test_measure_integration_graph.py'
+      - 'books/pl/topological_groups*.tex'
+      - 'books/pl/measure_theory.tex'
+      - 'catalog/topological_groups_manifest.json'
+      - 'catalog/measure_theory_manifest.json'
+      - 'chapters/pl/topological_groups/**'
+      - 'tools/tests/test_measure_theory_book_integrity.py'
+      - 'tools/tests/test_measure_theory_ch20.py'
+      - 'tools/tests/test_measure_theory_ch21.py'
+      - 'tools/tests/test_measure_theory_ch23.py'
   workflow_dispatch:
 
 permissions:
@@ -36,11 +56,22 @@ jobs:
         run: python -m py_compile tools/tests/test_measure_theory_ch23.py
       - name: Run chapter 23 finite model and source regressions
         run: python -m unittest discover -s tools/tests -p 'test_measure_theory_ch23.py' -v
-      - name: Audit cross-file labels, references and 31-chapter structure
+      - name: Audit cross-file labels, references and 22-chapter measure theory structure
         run: python -m unittest discover -s tools/tests -p 'test_measure_theory_book_integrity.py' -v
+      - name: Run Haar dependencies and Reader regressions
+        run: |
+          python -m unittest -v tools.tests.test_measure_theory_ch20
+          python -m unittest -v tools.tests.test_measure_theory_ch21
+          python -m pip install -r application/requirements.txt
+          cd application
+          python -m unittest -v tests.test_measure_integration_graph tests.test_measure_cross_volume_links tests.test_general_topology_cross_volume_links
+      - name: Verify the two book manifests from checked-out sources
+        run: |
+          python tools/generate_measure_manifests.py --check --book ME
+          python tools/generate_measure_manifests.py --check --book GRTOP
 
   pdf:
-    name: Chapter 23 and complete measure theory PDF
+    name: Haar chapter and both complete books
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -55,39 +86,40 @@ jobs:
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
             latexmk lmodern texlive-latex-base texlive-latex-recommended \
             texlive-latex-extra texlive-fonts-recommended texlive-lang-polish poppler-utils
-      - name: Compile complete 31-chapter book with cross-references
+      - name: Compile both complete books with cross-references
         run: |
           cd books/pl
-          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error measure_theory.tex
+          latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error measure_theory.tex topological_groups.tex
       - name: Verify book log and output PDF
         run: |
           python - <<'PY'
           from pathlib import Path
-          pdf = Path('books/pl/measure_theory.pdf')
-          log = Path('books/pl/measure_theory.log')
-          assert pdf.is_file() and pdf.stat().st_size > 10000, 'Missing or empty book PDF'
-          content = log.read_text(encoding='utf-8', errors='replace')
-          for phrase in ('There were undefined references', 'There were undefined citations', 'Rerun to get cross-references right'):
-              assert phrase not in content, f'Unresolved full-book cross-reference: {phrase}'
-          print('Full book PDF:', pdf.stat().st_size, 'bytes, no unresolved references')
+          for book in ('measure_theory', 'topological_groups'):
+              pdf = Path(f'books/pl/{book}.pdf')
+              log = Path(f'books/pl/{book}.log')
+              assert pdf.is_file() and pdf.stat().st_size > 10000, f'Missing or empty PDF: {book}'
+              content = log.read_text(encoding='utf-8', errors='replace')
+              for phrase in ('There were undefined references', 'There were undefined citations', 'Rerun to get cross-references right'):
+                  assert phrase not in content, f'Unresolved full-book cross-reference in {book}: {phrase}'
+              print(book, pdf.stat().st_size, 'bytes, no unresolved references')
           PY
-      - name: Generate isolated chapter 23 with verified external cross-references
+      - name: Generate isolated GRTOP-07 with verified external cross-references
         run: |
           python - <<'PY'
           import re
           from pathlib import Path
 
           root = Path('books/pl')
-          source_path = Path('chapters/pl/measure_theory/23-miara-haara-na-grupach-lokalnie-zwartych.tex')
+          source_path = Path('chapters/pl/topological_groups/07-miara-haara-na-grupach-lokalnie-zwartych.tex')
           chapter = source_path.read_text(encoding='utf-8')
           own = set(re.findall(r'\\label\{([^}]+)\}', chapter))
           referenced = set(re.findall(r'\\(?:ref|eqref|pageref|autoref|nameref)\{([^}]+)\}', chapter))
           needed = referenced - own
           assert own and needed, 'Missing local labels or expected cross-chapter references'
 
-          # The full book is compiled first; import only chapter 23's
+          # The topological groups book is compiled first; import only GRTOP-07's
           # external references from the full book.
-          aux = (root / 'measure_theory.aux').read_text(encoding='utf-8')
+          aux = (root / 'topological_groups.aux').read_text(encoding='utf-8')
           selected = []
           found = set()
           for line in aux.splitlines():
@@ -102,21 +134,20 @@ jobs:
               r'\relax' + '\n' + '\n'.join(selected) + '\n', encoding='utf-8'
           )
 
-          master = (root / 'measure_theory.tex').read_text(encoding='utf-8')
+          master = (root / 'topological_groups.tex').read_text(encoding='utf-8')
           marker = r'\begin{document}'
           assert marker in master
           header = master.split(marker, 1)[0]
-          external = r'\usepackage{xr-hyper}' + '\n' + \
-              r'\externaldocument{measure_theory_ch23_external}[measure_theory.pdf]'
-          chapter_input = r'\input{../../chapters/pl/measure_theory/23-miara-haara-na-grupach-lokalnie-zwartych.tex}'
+          external = r'\externaldocument{measure_theory_ch23_external}[topological_groups.pdf]'
+          chapter_input = r'\input{../../chapters/pl/topological_groups/07-miara-haara-na-grupach-lokalnie-zwartych.tex}'
           (root / 'measure_theory_ch23.tex').write_text(
-              header + external + '\n' + marker + '\n' + r'\mainmatter' + '\n' +
-              r'\setcounter{chapter}{22}' + '\n' + chapter_input + '\n' +
+              header + external + '\n' + marker + '\n' +
+              r'\setcounter{chapter}{6}' + '\n' + chapter_input + '\n' +
               r'\end{document}' + '\n', encoding='utf-8'
           )
           print(f'Imported {len(selected)} external chapter 23 labels; retained {len(own)} local labels')
           PY
-      - name: Compile isolated chapter 23 PDF and verify cross-references
+      - name: Compile isolated GRTOP-07 PDF and verify cross-references
         run: |
           cd books/pl
           latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error measure_theory_ch23.tex
@@ -166,13 +197,15 @@ jobs:
           path: |
             books/pl/measure_theory.pdf
             books/pl/measure_theory.log
+            books/pl/topological_groups.pdf
+            books/pl/topological_groups.log
             books/pl/measure_theory_ch23.pdf
             books/pl/measure_theory_ch23.log
             books/pl/ch23_previews/*.png
 
   report-statuses:
     name: Publish tests and PDF results as readable commit statuses
-    if: ${{ always() }}
+    if: ${{ always() && github.event_name != 'pull_request' }}
     needs: [tests, pdf]
     runs-on: ubuntu-latest
     permissions:

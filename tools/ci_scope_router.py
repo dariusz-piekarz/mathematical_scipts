@@ -96,6 +96,24 @@ MIGRATION_TEST_INPUTS = {
 # Exact reports read by the AP regression are executable test inputs,
 # not inert audit metadata.
 MIGRATION_TEST_INPUTS.update({p: {'test_ap_migration'} for p in ["audits/commutative_algebra/2026-12-12-AP-01-04-alias-proposal-11.json","audits/commutative_algebra/2026-12-12-AP-07-alias-proposal-07.json","audits/commutative_algebra/2026-12-13-AP-08-alias-proposal-06.json","audits/commutative_algebra/2026-12-13-AP-09-alias-proposal-05.json","audits/commutative_algebra/2026-12-13-AP-10-alias-and-source-proposal-07.json"]})
+# Exact inputs of the Haar migration workflow, which exercises the book,
+# the Reader graph and project export independently of the global index.
+HAAR_VALIDATION_BOOKS = {'topological_groups', 'measure_theory'}
+HAAR_BOOK_INPUTS = {
+    '.github/workflows/measure-theory-ch23.yml',
+    'tools/tests/test_measure_theory_ch20.py',
+    'tools/tests/test_measure_theory_ch21.py',
+    'tools/tests/test_measure_theory_ch23.py',
+}
+HAAR_READER_TESTS = {
+    'application/tests/test_general_topology_cross_volume_links.py':
+        {'general_topology', 'topological_groups'},
+    'application/tests/test_measure_cross_volume_links.py':
+        {'measure_theory', 'geometric_measure_theory', 'harmonic_analysis', 'topological_groups'},
+    'application/tests/test_measure_integration_graph.py':
+        {'measure_theory', 'extended_differentiation_integration', 'topological_groups',
+         'geometric_measure_theory', 'general_topology', 'mathematical_analysis_i'},
+}
 MIGRATION_REFERENCE_BOOKS = {'commutative_algebra','abstract_algebra',
                              'differential_algebra','galois_theory'}
 ALGEBRA_BOOKS = {'abstract_algebra','commutative_algebra','galois_theory','differential_algebra','representation_theory',
@@ -105,7 +123,7 @@ PREAMBLES = {'AA':'abstract_algebra','AP':'commutative_algebra','TR':'representa
              'TG':'galois_theory','TOP':'algebraic_topology','KAT':'category_theory','DG':'differential_geometry_and_topology',
              'DT':'distribution_theory','HA':'harmonic_analysis','FA':'functional_analysis','OP':'operator_theory',
              'GT':'general_topology','GW':'graph_and_knot_theory','LA':'linear_algebra','TS':'control_theory',
-             'LST':'logic_and_set_theory','MMT':'metamathematics','NCL':'nonclassical_logic','ME':'measure_theory',
+             'LST':'logic_and_set_theory','MMT':'metamathematics','NCL':'nonclassical_logic','ME':'measure_theory','GRTOP':'topological_groups',
              'GMT':'geometric_measure_theory','MOD':'model_theory','PDE':'partial_differential_equations',
              'P1':'probability_volume_i','P2':'probability_volume_ii','P3':'probability_volume_iii','P4':'probability_volume_iv',
              'AM1':'mathematical_analysis_i','AM2':'mathematical_analysis_ii','RTPC':'extended_differentiation_integration',
@@ -262,6 +280,11 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
         owners=all_books & set(AUX_EXECUTION_BOOKS.get(workflow,names))
         if owners:
             paths['.github/workflows/'+workflow+'.yml']=owners
+    if 'topological_groups' in all_books:
+        paths['books/pl/topological_groups_draft.tex']={'topological_groups'}
+    for path in HAAR_BOOK_INPUTS:
+        if all_books & HAAR_VALIDATION_BOOKS:
+            paths[path]=all_books & HAAR_VALIDATION_BOOKS
     if 'general_topology' in all_books:
         for i in range(1,27):
             paths[f'books/pl/general_topology_ch{i:02d}.tex']={'general_topology'}
@@ -386,6 +409,18 @@ def route(before,after,changed,*,rtpc_validation_unchanged=False,alias_delta=Non
             # jobs before TeX; changing them is not itself a PDF dependency.
             full=True
             reasons[p]='registered_source_regression_input'
+        elif p in HAAR_READER_TESTS:
+            reference_test_books |= all_books & HAAR_READER_TESTS[p]
+            reasons[p]='registered_haar_reader_regression'
+        elif p=='application/backend/latex_parser.py':
+            # Parser changes can alter the identity and resolution of every
+            # document. Keep both indices and all reference checks; this is
+            # not itself a TeX input.
+            full=True
+            reasons[p]='shared_reference_index_implementation'
+        elif p=='application/backend/generator.py' and 'topological_groups' in all_books:
+            reference_test_books |= all_books & HAAR_VALIDATION_BOOKS
+            reasons[p]='haar_project_export_and_shared_app_validation'
         elif p in MIGRATION_TEST_INPUTS:
             independent_tests |= MIGRATION_TEST_INPUTS[p]
             reference_test_books |= all_books & MIGRATION_REFERENCE_BOOKS
