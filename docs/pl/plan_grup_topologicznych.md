@@ -351,8 +351,12 @@ a grupa dualna grupy zwartej jest dyskretna; wprowadza odwzorowania dualne
 oraz dowodzi ciągłości kanonicznego odwzorowania do podwójnej grupy dualnej.
 Trzecia część dowodzi lokalnej zwartości grupy dualnej metodą
 produktową i identyfikuje grupę dualną ilorazu z anihilatorem.
-Następnie: rozdzielanie punktów przez charaktery, surjektywność
-odwzorowania kanonicznego i ciągłość jego odwrotności. Nie traktujemy
+Czwarta część dowodzi rozdzielania punktów dla grup dyskretnych
+(przedłużanie charakteru z podgrupy) i zwartych (miara Haara,
+zwarty operator splotowy i twierdzenie spektralne).
+Następnie: rozdzielanie dla dowolnej grupy lokalnie zwartej
+abelowej, surjektywność odwzorowania kanonicznego i ciągłość
+jego odwrotności. Nie traktujemy
 ciągłości odwzorowania ewaluacyjnego jako dowodu jego bijektywności.
 Na tym etapie nie przypisuje się rozdziałowi pełnej dualności,
 formalnego odbioru ani aktywacji. Rozdziały 11–12 pozostają w planie.
