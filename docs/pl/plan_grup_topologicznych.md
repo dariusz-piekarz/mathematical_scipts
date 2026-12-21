@@ -1,0 +1,39 @@
+# Grupy topologiczne — plan skryptu i szkic do recenzji
+
+Cel: samodzielny rdzeń teorii grup topologicznych. Miara Haara,
+reprezentacje i struktura grup Liego nie należą do rdzenia.
+
+[Skład szkicu](../../books/pl/topological_groups_draft.tex) używa
+szkieletu składu samodzielnego rozdziału [GT-24](../../books/pl/general_topology_ch24.tex).
+Treściowym szkieletem dalszych rozdziałów jest
+[kanoniczny GT-24](../../chapters/pl/general_topology/24-grupy-topologiczne-i-przestrzenie-jednorodne.tex).
+Nie wycinamy go z Topologii ogólnej i nie zmieniamy jego etykiet.
+Do czasu decyzji o aktywacji skrypt nie jest wpisany do katalogu produkcyjnego.
+
+| Nr roboczy | Zakres | Źródło i dalsza praca |
+|---|---|---|
+| 01 | Algebra potrzebna dalej: podgrupy i translacje, warstwy i normalność, rozkład homomorfizmu przez jądro, orbity i stabilizatory. | [Szkic](../../drafts/pl/topological_groups/01-algebra-potrzebna-w-teorii-grup-topologicznych.tex) na podstawie AA‑01/02/03/06; do recenzji Sol. |
+| 02 | Topologia przy jedynce: mnożenie, odwracanie, translacje, sprzężenia, warunki lokalne i ciągłość homomorfizmów. Domknięcia podgrup oraz podgrupy otwarte. | GT‑24, sekcje 1–3. Sprawdzić zależności od topologii ogólnej; nie powtarzać całego kursu. |
+| 03 | Przestrzeń warstw, topologia ilorazowa, grupa ilorazowa, działania ciągłe. Otwarta projekcja, Hausdorffowość, przejście od orbit do przestrzeni jednorodnych. | GT‑24, sekcja 4; rozdzielić warunek normalności od warunku domkniętości oraz izomorfizm algebraiczny od topologicznego. |
+| 04 | Zwartość, zwartość lokalna i spójność. Podgrupy domknięte, iloczyny i przestrzenie warstw; składowa jedynki i całkowicie niespójny iloraz. | GT‑24, końcówka sekcji 4 i sekcja 5; GT‑07/08/14. Dla iloczynów lokalnie zwartych jawnie rozróżnić przypadek skończony od nieskończonego. |
+| 05 | Lewa i prawa struktura jednostajna, metryzowalność Birkhoffa–Kakutaniego i zupełność lokalnie zwartych grup Hausdorffa. | GT‑24, sekcje 6–7; GT‑12/13. Uzupełnić krótki dowód przez ogon sieci Cauchy'ego w przesuniętym zwartym otoczeniu. Bez konstrukcji ogólnych uzupełnień. |
+
+Po rdzeniu: odesłania do ME‑23 (Haar), HA‑25 (splot i reprezentacja
+regularna) oraz TR (reprezentacje grup zwartych). Nie kopiować dowodów tych
+wyników do rdzenia. Kolejne numery oznaczają plan, nie napisane rozdziały.
+
+## Przekazanie do recenzji Sol
+
+Zakres recenzji: tylko rozdział 01. Zweryfikować cztery rozróżnienia:
+niepusty podzbiór a podgrupa; warstwy a grupa ilorazowa; normalność a
+późniejsza domkniętość; bijekcja orbity a przyszły homeomorfizm.
+Sprawdzić, czy skróty z AA nie wprowadzają materiału zbędnego dla
+rozdziałów 02–05. Dalsza praca przed aktywacją: odbiór zgodnie z
+AGENTS.md i decyzja o routingu. Obecny szkic nie nadaje E3/DG‑01 ani S3/R3.
+
+Kontrola techniczna szkicu: osiem odsyłaczy AA prowadzi do istniejących
+i jednoznacznych etykiet w źródłach AA‑01/02/03/06; odsyłacze wewnętrzne
+i składnia środowisk są spójne. Niezależnie sprawdzono przykład działania
+S₃ na wszystkich permutacjach. Dwa lokalne przebiegi pdfLaTeX
+(5 stron A4, polskie wzorce dzielenia); przegląd układu wszystkich stron.
+Gałąź recenzencka, bez wpisu do katalogu i bez deklaracji formalnych odbiorów.
