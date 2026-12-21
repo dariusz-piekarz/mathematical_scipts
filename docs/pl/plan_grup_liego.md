@@ -1,6 +1,6 @@
 # Grupy Liego — plan prowadzony rozdział po rozdziale
 
-Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotowujemy GLR-02. Gałąź robocza, bez aktywacji w katalogu i bez zmian właścicieli źródeł. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
+Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotowujemy GLR-03. Gałąź robocza, bez aktywacji w katalogu i bez zmian właścicieli źródeł. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
 
 ## GLR-01 — Grupy Liego i podstawowe grupy macierzowe
 
@@ -42,4 +42,15 @@ Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotow
 
 **Kolejność:** pola lewoniezmiennicze → nawias i różniczka homomorfizmu → działanie adjungowane → forma Maurera–Cartana. Podgrupy jednoparametrowe, eksponenta i BCH pozostają w GLR-03.
 
-**Stan:** zapisano szkic `drafts/pl/lie_groups/02-pola-lewoniezmiennicze-i-algebra-liego-grupy.tex`; cele pięciu odsyłaczy zewnętrznych i dwóch wewnętrznych sprawdzono w źródłach. Następnie pojedynczy audyt naprawczy GLR-02, bez rozpoczynania GLR-03. Archiwum pozostało bez zmian.
+**Stan:** zapisano szkic `drafts/pl/lie_groups/02-pola-lewoniezmiennicze-i-algebra-liego-grupy.tex`; cele pięciu odsyłaczy zewnętrznych i dwóch wewnętrznych sprawdzono w źródłach. Audyt naprawczy i odczyt E3/DG-01 są zapisane; pozostały S3/R3 z DK-01 oraz odbiór techniczny. Zgodnie z decyzją autora GLR-03 zaczęto przed tym odbiorem. Archiwum pozostało bez zmian.
+
+## GLR-03 — Podgrupy jednoparametrowe i odwzorowanie wykładnicze
+
+| Materiał | Zweryfikowany właściciel | Decyzja dla GLR-03 |
+|---|---|---|
+| Podgrupy jednoparametrowe, zupełność, eksponenta, przykłady macierzowe i torus | R29, blob `a543a0765ade880b52162f396701e2021580529a`, w. 397–761 | Wykorzystano argument z jednolitego czasu istnienia i zestawiono obrazy domknięty oraz gęsty. Archiwum pozostaje bez zmian. |
+| Istnienie, jednoznaczność i gładkość przepływu | DG-02, blob `022574d4c9f8e5d5a2f8aa8f3a4bc0212d1f76b3`, `thm:przeplyw` | Odsyłacz; gładkość eksponenty uzasadniono przepływem gładkiego pola na produkcie z przestrzenią parametrów. |
+| Forma Maurera–Cartana i ad | GLR-02, blob `48bc62dbac7917abcaa22a635ed661f04adc4924` | Bez powtarzania ich teorii. Wyprowadzono różniczkę eksponenty i lokalny, zbieżny BCH. |
+| Automatyczna gładkość ciągłych homomorfizmów | Brak tego dowodu w wykorzystanym bloku R29 | Dopisano argument dyadyczny dla prostej i współrzędne wykładnicze dla ogólnej grupy Liego. |
+
+**Stan:** szkic `drafts/pl/lie_groups/03-podgrupy-jednoparametrowe-i-odwzorowanie-wykladnicze.tex` zapisany. Następnie audyt naprawczy GLR-03. Twierdzenie o podgrupie domkniętej pozostaje w GLR-04.
