@@ -19,3 +19,6 @@ Wejście `0b211e9eded515d97479509c791457f56d225cf1`, blob `1109b5e753f866a92eed6
 Kontrole sceptyczne: przeciwobrazy zwartych zbiorów przy ograniczeniu do otwartej podgrupy nie są uznane za zwarte tylko z powodu zwartości jądra; w tekście jest osobny dowód właściwości z kompaktowości wiązki ograniczeń. Obraz E_G nie jest uznany za otwarty bez dowodu; użyto otwartej podgrupy anihilatora i homeomorfizmu na niej. Rozdzielanie dla grup zwartych nie zakłada dyskretnej dualności, a w dyskretnym przypadku skończony układ współrzędnych nie wymaga metryzowalności produktu.
 
 **Następnie:** najpierw naprawić D1–D6 i rozliczyć D0 jako osobny blok przed głównym twierdzeniem; kolejny wspólny E3/DG-01 powinien objąć także to wejście, nie traktując obecnego odczytu jako formalnej akceptacji. Nie kompilowano, nie zmieniano treści, manifestów ani PR #83; bez scalenia.
+
+
+[Odczyt poprawek D0–D6](2026-12-21-GRTOP-10-audyt-bloku-strukturalnego.md) sprawdzono na blobie `70ebb5d017ede8857ae548b9803ea8a0262d7972`. Raport powyżej odnosi się do pierwotnego wejścia; nowy dowód strukturalny ma osobny odczyt.

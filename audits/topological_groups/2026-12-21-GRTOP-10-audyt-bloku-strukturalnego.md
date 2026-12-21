@@ -15,3 +15,12 @@ Wejście `bf521835394b65aba37bf17e40fe11375c091b93`, blob `413ea1131dc831f21909c
 **Zależność D0 z poprzedniego audytu:** blok o otwartej podgrupie postaci R^n×C istnieje już przed twierdzeniem ogólnym. Graf dowodu prowadzi od wypisanych lematów, wcześniejszego rozdzielania punktów zwartej grupy i wcześniej udowodnionej dualności zwarte–dyskretne do wyniku strukturalnego, a dopiero potem do ogólnej dualności. Nie ma odwołania wstecz do pełnego twierdzenia Pontriagina. HA-25 (dawny DT-57, etykieta thm:dt-haar-pontryagin) dowodzi tej samej tezy drogą analityczną; nie jest tu potrzebna żadna jego jednostka. Można wskazać go przy twierdzeniu wyłącznie jako alternatywny dowód.
 
 **Następnie:** doprecyzować A–E i nierozliczone D1–D6 wcześniejszego odczytu, przy D0 nie wprowadzać ponownie czarnej skrzynki. Lokalny odczyt zmienionych miejsc, potem jeden wspólny E3/DG-01. Bez zmian treści w tym przebiegu, bez kompilacji, bez formalnych statusów ani scalenia.
+
+
+## Poprawki i odczyt zmienionych miejsc
+
+Blob po poprawkach: `70ebb5d017ede8857ae548b9803ea8a0262d7972`. W bloku strukturalnym (A–E) doprecyzowano skończone przesunięcia, topologię obrazu podgrupy w ilorazie, przypadek iloczynu bez czynników, otwartą faktoryzację i jądro oraz przejście od bazy całkowitej do niezależności rzeczywistej. W rozszczepieniu oddzielono retrakcję algebraiczną, jednoznaczne podniesienie charakteru do dopełnienia, ciągłość ewaluacyjnej retrakcji na zwarte jądro i otwartość ograniczenia projekcji. Odczyt delty nie wykazał nowych hipotez ani cyklu zależności.
+
+Z wcześniejszego audytu: D1–D6 rozliczono przez jawne oszacowania, dopisanie odsyłaczy i rozpisanie dowodów ze skończoną kontrolą współrzędnych, ilorazem, przedłużaniem charakterów oraz zależnościami analitycznymi. Stone–Weierstrassa jest użyty w postaci zespolonej, z podanymi własnościami algebr i probabilistyczną miarą Haara; operator spektralny odsyła do OP‑14. D0 nie jest już zewnętrznym twierdzeniem: blok poprzedza użycie w dowodzie i korzysta wyłącznie z wcześniejszej dualności zwarte–dyskretne. HA‑25 zawiera alternatywny dowód, nie jest używany jako przesłanka.
+
+Kontrola zmienionych miejsc: 56 zwykłych użyć odsyłaczy oraz kwalifikowany cel OP‑14::thm:op14-compact-normal istnieją; wszystkie dotychczasowe etykiety, środowiska i tezy zachowane. Bez kompilacji, formalnego statusu, zmian w manifestach lub scalenia. Następnie jeden wspólny E3/DG-01 na aktualnym szkicu.
