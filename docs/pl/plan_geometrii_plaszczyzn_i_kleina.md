@@ -13,13 +13,13 @@ Proponuję **43 krótkie rozdziały, nie 43 obszerne wykłady**. Plan zastępuje
 
 **2. Prostopadłość, równoległość i odległość od prostej.** Dowodzimy kryteriów równoległości przy przecięciu przez sieczną. Wyjaśniamy, gdzie używa się postulatu równoległych. Pokazujemy, że rzut prostopadły daje najkrótszy odcinek do prostej, a zbiór punktów w danej dodatniej odległości od prostej składa się z dwóch prostych równoległych.
 
-**3. Trójkąty i przystawanie.** Cechy przystawania wraz z warunkami ich stosowania; trójkąty równoramienne i równoboczne, nierówność trójkąta, suma kątów oraz kąt zewnętrzny. Rysunki obejmują przypadek niejednoznaczny, gdy znamy dwa boki i kąt nie między nimi.
+**3. Trójkąty i przystawanie.** Cechy przystawania, trójkąty równoramienne i równoboczne, kąt zewnętrzny oraz ścisły warunek istnienia trójkąta z trzech boków. Definiujemy i rozrysowujemy dwusieczne, symetralne, środkowe i wysokości, dowodzimy równoodległości i współpękowości, podziału środkowej 2:1 oraz podziału boku przez dwusieczne. Odsyłamy wprost do dowodu sumy kątów w GMK-02.
 
-**4. Konstrukcje cyrklem i linijką: symetralne, dwusieczne i styczne.** Konstrukcje środka odcinka, prostopadłej, dwusiecznej wewnętrznej i zewnętrznej oraz stycznej do okręgu. Każda konstrukcja ma kroki, dowód poprawności i warunek wykonalności. Dowodzimy opisów symetralnej i dwusiecznych jako miejsc geometrycznych punktów równoodległych.
+**4. Konstrukcje cyrklem i linijką.** Trójkąt z trzech boków, środek odcinka, prostopadła, dwusieczne wewnętrzna i zewnętrzna oraz styczna do okręgu. Każda konstrukcja ma kroki, dowód poprawności i warunek wykonalności; teorię prostych szczególnych przywołujemy z GMK-03.
 
-**5. Punkty i okręgi związane z trójkątem.** Okręgi wpisany, opisany i dopisane; środkowe i środek ciężkości; wysokości i ortocentrum. Dowodzimy współpękowości odpowiednich prostych i stosunku 2:1 dla środkowych. Osobne rysunki pokazują położenie środków i ortocentrum w trójkącie ostrym, prostokątnym i rozwartym.
+**5. Punkty i okręgi związane z trójkątem.** Okręgi wpisany, opisany i dopisane. Korzystamy z twierdzeń GMK-03 o punktach szczególnych, bez powtarzania ich dowodów. Osobne rysunki pokazują położenie środków i ortocentrum w trójkącie ostrym, prostokątnym i rozwartym.
 
-**6. Podobieństwo, proporcje i Pitagoras.** Twierdzenie Talesa, cechy podobieństwa, podział odcinka w zadanym stosunku, twierdzenie o dwusiecznej wewnętrznej i zewnętrznej. Omawiamy przypadek, w którym dwusieczna zewnętrzna nie przecina prostej przeciwległego boku. Dalej: twierdzenie Pitagorasa i jego odwrotność, kąty wpisane oraz potęga punktu; wyraźnie wskazujemy w każdym dowodzie użyte pary trójkątów.
+**6. Podobieństwo, proporcje i Pitagoras.** Twierdzenie Talesa, cechy podobieństwa, podział odcinka w zadanym stosunku, zastosowania proporcji dla dwusiecznej wewnętrznej i zewnętrznej z GMK-03. Dalej: twierdzenie Pitagorasa i jego odwrotność, kąty wpisane oraz potęga punktu; wyraźnie wskazujemy w każdym dowodzie użyte pary trójkątów.
 
 **7. Pola i zależności metryczne.** Od addytywności pola przez wzory z podstawą i wysokością do wzoru z sinusem kąta i wzoru Herona. Pokazujemy, skąd bierze się kwadrat skali w polu figur podobnych. Dowodzimy praw sinusów i cosinusów w trójkącie euklidesowym i rozwiązujemy przykłady, w których trzeba najpierw dobrać metodę.
 
