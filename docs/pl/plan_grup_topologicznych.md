@@ -140,3 +140,8 @@ Raikova oddzielono przedłużenie działań od identyfikacji
 struktury uzupełnienia z dwustronną strukturą grupową.
 Źródło porównawcze: [E. C. Nummela, *The completion of a topological group*](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5191CBEAAF93CB66E4B3639AD7B31DCA/S0004972700006250a.pdf).
 Rozdziały 01–04 bez zmian; 05 pozostaje szkicem recenzenckim.
+
+Po audycie 05 doprecyzowano typ pseudometryki i wybór ogniwa,
+rozpisano niezależność odległości od reprezentantów oraz
+dowód aksjomatów grupy po przedłużeniu działań. W przykładzie
+wymiernym jawnie wskazano bazę relacji bliskości.
