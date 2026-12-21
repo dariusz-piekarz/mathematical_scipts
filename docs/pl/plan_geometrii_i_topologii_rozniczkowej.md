@@ -390,3 +390,7 @@ Wskazówki źródłowe, nie odbiory twierdzeń: [Larson, surgery on tori](https:
 ### Etap 57 — DG4-15: wspólny S3/R3 (DK-01)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/DG4-15-DK01.md): R3 17/17, S3 17/17, tekst ciągły 6/6 i konteksty 11/11 dowodów. 53 lokalnych grup doprecyzowań (hipotezy, typy, orientacje, kwantyfikatory, dane sumy, rozwłóknienia i klasy E(n)). Jednorazowa lokalna rewalidacja delty E3/DG-01 PASS. 1165 wierszy, 18/18 etykiet, 15/15 lokalnych i 30/30 kwalifikowanych odsyłaczy źródłowo; 8/8 zależności zgodnych. Blob `2ec3033a1a1b354fd6527549a392b4351e7e6489`. Bez ponawiania matematyki, formalizacji, aktywacji i CI/PDF. Następnie izolowany odbiór techniczny DG4-15.
+
+### Etap 58 — DG4-15: izolowany odbiór techniczny
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/DG4-15-odbior-techniczny.md): latexmk PASS, 12 stron A4 przejrzanych po renderowaniu, 18/18 AUX, 15/15 lokalnych oraz 30/30 kwalifikowanych wystąpień odsyłaczy źródłowo (7 katalogowych i 23 robocze DG4/TD4), 8/8 zgodnych zależności. Blob `2ec3033a1a1b354fd6527549a392b4351e7e6489` bez zmian. Jeden nieblokujący Underfull hbox, sprawdzony wizualnie. Zakończono lokalny przydział DG4-15. DG4-13/15 i TD4-15–19 gotowe do uzgodnienia wspólnej aktywacji P0. Bez ponawiania matematyki, bez produkcyjnego CI/resolvera i formalizacji na tym etapie.
