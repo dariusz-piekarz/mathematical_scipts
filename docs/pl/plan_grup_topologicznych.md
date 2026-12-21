@@ -136,7 +136,9 @@ Gałąź recenzencka, bez wpisu do katalogu i bez deklaracji formalnych odbioró
 Domknięto uwagi do bijekcji warstw i do kryterium podgrupy
 dla jądra oraz obrazu. Zakres kontroli i dokładne bloby zapisano
 w [raporcie E3/DG-01](../../audits/topological_groups/2026-12-21-GRTOP-01-E3-DG01.md).
-Wspólny S3/R3 i formalny odbiór produkcyjny pozostają osobne.
+[Wspólny S3/R3](../../audits/topological_groups/2026-12-21-GRTOP-01-S3-R3.md)
+zakończono lokalnie: związano parametry obu wzorów i rozpisano
+aksjomaty działania w przykładzie S₃. Odbiór produkcyjny pozostaje osobny.
 
 ## Rozdział 02 — lokalna kontrola szkicu
 
