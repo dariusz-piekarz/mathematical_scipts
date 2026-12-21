@@ -366,3 +366,7 @@ Wskazówki źródłowe, nie odbiory twierdzeń: [Larson, surgery on tori](https:
 ### Etap 51 — DG4-13: wspólny S3/R3 (DK-01)
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/DG4-13-DK01.md): R3 17/17, S3 17/17, tekst ciągły 6/6 sekcji, konteksty 8/8 dowodów. Doprecyzowano typy, kwantyfikatory i oznaczenia (PD, J, c₁, Spinᶜ, dane komory, klasy powierzchni i modele); lokalna rewalidacja delty E3/DG-01 PASS, 11/11 zależności niezmienionych. 1002 wierszy, 18 etykiet, 15/15 lokalnych i 24 kwalifikowane wystąpienia odsyłaczy źródłowo. Blob `685e70d3edf35c972a129a31fbe4c4a5295bf888`. Bez ponawiania matematyki, formalizacji, aktywacji ani CI/PDF. Następnie izolowany odbiór techniczny DG4-13; DG4-15 potem.
+
+### Etap 52 — DG4-13: izolowany odbiór techniczny
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/DG4-13-odbior-techniczny.md): latexmk PASS, 10 stron A4 przejrzanych po renderowaniu; 18/18 AUX, 15/15 lokalnych i 24/24 kwalifikowane odsyłacze źródłowo (20 katalogowych i 4 robocze TD4-17), 11/11 zależności zgodnych. Blob `685e70d3edf35c972a129a31fbe4c4a5295bf888` bez zmian. Usunięto wyłącznie lokalny problem konfiguracji TeX/fontów. Merytoryczny przydział DG4-13 zakończony. Rozdział nieaktywny do wspólnej aktywacji i produkcyjnego CI/resolvera/formalizacji; wcześniej przygotowanie DG4-15. Bez ponawiania historycznych audytów.
