@@ -354,9 +354,16 @@ produktową i identyfikuje grupę dualną ilorazu z anihilatorem.
 Czwarta część dowodzi rozdzielania punktów dla grup dyskretnych
 (przedłużanie charakteru z podgrupy) i zwartych (miara Haara,
 zwarty operator splotowy i twierdzenie spektralne).
-Następnie: rozdzielanie dla dowolnej grupy lokalnie zwartej
-abelowej, surjektywność odwzorowania kanonicznego i ciągłość
-jego odwrotności. Nie traktujemy
+Piąta część domyka dowód dualności Pontriagina: dowodzi dualności
+w przypadkach zwartego i dyskretnego, następnie właściwości i
+otwartości ograniczenia charakterów do podgrupy otwartej i składa
+iniektywność, surjektywność oraz otwartość odwzorowania kanonicznego.
+Dowód używa zasady strukturalnej: otwarta podgrupa izomorficzna z
+iloczynem przestrzeni euklidesowej i grupy zwartej. Wynik przywołano
+jako niezależną zależność; por. [Clausen i Scholze, wykład IV](https://people.mpim-bonn.mpg.de/scholze/Condensed.pdf#page=24).
+Do domknięcia samodzielności skryptu pozostaje jej niezależny dowód
+w części strukturalnej albo w dodatku, bez odwołania do dualności.
+Następnie: audyt naprawczy GRTOP-10. Nie traktujemy
 ciągłości odwzorowania ewaluacyjnego jako dowodu jego bijektywności.
 Na tym etapie nie przypisuje się rozdziałowi pełnej dualności,
 formalnego odbioru ani aktywacji. Rozdziały 11–12 pozostają w planie.
