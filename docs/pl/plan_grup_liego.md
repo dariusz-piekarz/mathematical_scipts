@@ -1,6 +1,6 @@
 # Grupy Liego — plan prowadzony rozdział po rozdziale
 
-Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotowujemy GLR-09. Gałąź robocza, bez aktywacji w katalogu i bez zmian właścicieli źródeł. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
+Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotowujemy GLR-10. Gałąź robocza, bez aktywacji w katalogu i bez zmian właścicieli źródeł. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
 
 ## GLR-01 — Grupy Liego i podstawowe grupy macierzowe
 
@@ -124,4 +124,15 @@ Od GLR-05 w tym skrypcie po szkicu wykonujemy dwa odczyty naprawcze: pierwszy ca
 | Układy pierwiastków i grupy Weyla | LIE-01, blob `67d72215e00f3b20eb84e56bc9b530651f6e9a57` | Wyłącznie odsyłacz do algebrowej teorii; tu normalizator torusa, sprzężoność w grupie i krata okresów. |
 | Nakrycia centralne, Lie III | GLR-06/07 | Rozwinięto globalną postać `(torus × zwarta grupa półprosta)/F` i dwie kraty wynikające z jądra nakrycia. |
 
-**Stan:** szkic `drafts/pl/lie_groups/09-zwarte-grupy-liego-maksymalne-torusy-i-grupa-weyla.tex` zapisany. Następnie dwa audyty naprawcze. Zaległy techniczny ogląd GLR-04–07 nie wstrzymuje szkicu.
+**Stan:** szkic `drafts/pl/lie_groups/09-zwarte-grupy-liego-maksymalne-torusy-i-grupa-weyla.tex` zapisany. Dwa audyty naprawcze, E3/DG-01 i R3/S3 zapisane. Odbiór techniczny pozostaje osobno.
+
+## GLR-10 — Rozkłady polarne, Cartana i Iwasawy
+
+| Materiał | Zweryfikowany właściciel | Decyzja dla GLR-10 |
+|---|---|---|
+| Rozkład polarny, QR i wartości osobliwe | AL-15, blob `ebba5da8f3de2f328104ad2d69475c065b7b9af1`, trzy odsyłacze do istniejących twierdzeń | Nie kopiujemy ogólnych dowodów algebry liniowej. Wykorzystano je, aby wykazać gładkość i rozróżnić rozkłady grupowe. |
+| Grupy macierzowe i twierdzenie Cartana o podgrupie domkniętej | GLR-01/04 | Wykorzystano do osadzenia grup zachowujących formę nieokreśloną i powiązania rozkładu z inwolucją. |
+| (KAK), (KAN) i rozkład polarny w zastosowaniach | GLR-09 dostarcza kontekstu grup zwartych (blob `68e6c28b4f6927823e957526cad066adf6ca2290`) | Dopisano dowody dla SL(n,ℝ), O(p,q) i U(p,q), z jawnym rozróżnieniem jednoznacznego środkowego parametru KAK od jednoznacznego rozkładu KAN. |
+| Blok hiperboliczny i dwuwymiarowy rachunek | Przykłady macierzowe dla późniejszej geometrii | Bez wykładu geometrii modelowej i rzutowej; ogólny rozkład Iwasawy grup półprostych zostaje poza tym rozdziałem. |
+
+**Stan:** szkic `drafts/pl/lie_groups/10-rozklady-polarne-cartana-i-iwasawy.tex` zapisany. Następnie dwa audyty naprawcze. Rozdział GLR-11 zostaje właścicielem izotropii, metryk niezmienniczych i dalszych narzędzi na G/H.
