@@ -12,10 +12,12 @@
 \begin{definicja}[Grupa topologiczna]
 \label{def:topological-group-23}
 Grupę $G$, wyposażoną w topologię Hausdorffa, nazywamy
-\emph{grupą topologiczną}, gdy odwzorowania $(x,y)\mapsto xy$
-oraz $x\mapsto x^{-1}$ są ciągłe. Element neutralny oznaczamy $e$.
-Grupa jest \emph{lokalnie zwarta}, gdy każdy punkt ma otoczenie
-o zwartym domknięciu. Dla $x\in G$ oraz $A,B\subseteq G$ piszemy
+\emph{grupą topologiczną}, gdy mnożenie
+$G\times G\to G$, $(x,y)\mapsto xy$, oraz inwersja
+$G\to G$, $x\mapsto x^{-1}$, są ciągłe. Na $G\times G$
+bierzemy topologię produktową. Element neutralny oznaczamy $e$.
+Grupa jest \emph{lokalnie zwarta}, gdy każdy punkt ma otoczenie,
+którego domknięcie w $G$ jest zwarte. Dla $x\in G$ oraz $A,B\subseteq G$ piszemy
 $xA=\{xa:a\in A\}$, $Ax=\{ax:a\in A\}$,
 $A^{-1}=\{a^{-1}:a\in A\}$ i $AB=\{ab:a\in A,\ b\in B\}$.
 \end{definicja}
@@ -57,7 +59,8 @@ jest $\sigma$-zwarta, ponieważ zbiory zwarte są
 borelowskie.
 
 Lokalnie zwarta przestrzeń Hausdorffa spełniająca
-drugi aksjomat przeliczalności jest $\sigma$-zwarta.
+drugi aksjomat przeliczalności, czyli mająca przeliczalną
+bazę topologii, jest $\sigma$-zwarta.
 Otwarte otoczenia o zwartych domknięciach pokrywają
 przestrzeń; z przeliczalnej bazy wybieramy wszystkie
 elementy zawarte w pewnym elemencie tego pokrycia.
@@ -86,11 +89,11 @@ Niech $X$ będzie lokalnie zwartą przestrzenią Hausdorffa.
 Nieujemną miarę $\mu$ na $\mathcal B(X)$ nazywamy
 \emph{miarą Radona}, jeśli spełnia trzy warunki:
 \begin{enumerate}[label=(\roman*)]
-\item $\mu(K)<\infty$ dla każdego zbioru zwartego $K$;
-\item $\mu(E)=\inf\{\mu(U):E\subseteq U,\ U\text{ otwarty}\}$
-      dla każdego zbioru borelowskiego $E$;
-\item $\mu(U)=\sup\{\mu(K):K\subseteq U,\ K\text{ zwarty}\}$
-      dla każdego zbioru otwartego $U$.
+\item $\mu(K)<\infty$ dla każdego zwartego $K\subseteq X$;
+\item $\mu(E)=\inf\{\mu(U):E\subseteq U\subseteq X,\ U\text{ otwarty w }X\}$
+      dla każdego $E\in\mathcal B(X)$;
+\item $\mu(U)=\sup\{\mu(K):K\subseteq U,\ K\text{ zwarty w }X\}$
+      dla każdego otwartego $U\subseteq X$.
 \end{enumerate}
 Tej konwencji używamy w całym rozdziale; por.\
 \atlasref{ME-20::def:radon-measure-20}{ME-20: definicja miary Radona}.
@@ -146,14 +149,14 @@ Niech $G$ będzie lokalnie zwartą grupą Hausdorffa.
 \item Dla każdego zbioru zwartego $K\subseteq G$ i otwartego otoczenia
   $V$ punktu $e$ istnieje skończone pokrycie $K$
   przez lewe przesunięcia $V$.
-\item Jeśli $K,L$ są rozłącznymi zbiorami zwartymi, to istnieje otoczenie
-  $V$ punktu $e$ takie, że żaden zbiór $xV$, $x\in G$,
-  nie przecina jednocześnie $K$ i $L$.
-\item W dowolnej lokalnie zwartej przestrzeni Hausdorffa
-  $X$ (niekoniecznie grupie), jeśli
-  $K\subseteq\bigcup_{j=1}^r O_j$ jest zwarty,
-  gdzie $O_j$ są otwarte w $X$, to istnieją zbiory zwarte
-  $K_j\subseteq O_j$ spełniające $K=\bigcup_{j=1}^rK_j$.
+\item Jeśli $K,L\subseteq G$ są rozłącznymi zbiorami zwartymi,
+  to istnieje otoczenie $V$ punktu $e$ takie, że żaden zbiór
+  $xV$, $x\in G$, nie przecina jednocześnie $K$ i $L$.
+\item Niech $X$ będzie dowolną lokalnie zwartą przestrzenią
+  Hausdorffa, $r$ dodatnią liczbą całkowitą i $O_1,\ldots,O_r$
+  zbiorami otwartymi w $X$. Jeśli $K\subseteq\bigcup_{j=1}^r O_j$
+  jest zwarty, to istnieją zbiory zwarte $K_j\subseteq K\cap O_j$
+  dla $1\le j\le r$, których suma jest równa $K$.
 \end{enumerate}
 \end{lemat}
 \begin{proof}
@@ -265,7 +268,8 @@ oraz otwarte otoczenie $V_0$ elementu $e$,
 spełniające $V_0\subseteq K_0$. Przez $\mathcal N$
 oznaczamy rodzinę wszystkich relatywnie zwartych otwartych
 otoczeń $e$; jest ona skierowana przez odwrotną inkluzję.
-Niech $\mathbb N_0=\{0,1,2,\ldots\}$. Dla zwartego $K\subseteq G$
+Niech $\mathcal K$ oznacza rodzinę wszystkich zwartych podzbiorów
+$G$, a $\mathbb N_0=\{0,1,2,\ldots\}$. Dla $K\in\mathcal K$
 i $V\in\mathcal N$ definiujemy liczbę pokrycia. Dopuszczamy puste
 pokrycie: dla $r=0$ suma zbiorów poniżej jest pusta.
 \begin{equation}\label{eq:haar-cover-number-23}
@@ -276,17 +280,21 @@ pokrycie: dla $r=0$ suma zbiorów poniżej jest pusta.
 W szczególności $N(\varnothing,V)=0$, a dla
 $K\ne\varnothing$ zachodzi $1\le N(K,V)<\infty$.
 
+Dla $K\in\mathcal K$ kładziemy $C_K=N(K,V_0)$.
+Dla każdego $V\in\mathcal N$ określamy funkcję
+$q_V:\mathcal K\to[0,\infty)$ wzorem
+$q_V(K)=N(K,V)/N(K_0,V)$; mianownik jest dodatni,
+bo $e\in K_0$.
+
 \begin{lemat}[Jednolite oszacowania ilorazów]
 \label{lem:haar-ratio-23}
-Niech $C_K=N(K,V_0)$. Dla każdego $V\in\mathcal N$ mamy
-\[
- 0\le q_V(K):=\frac{N(K,V)}{N(K_0,V)}\le C_K,
- \qquad q_V(K_0)=1.
-\]
-Ponadto $q_V(gK)=q_V(K)$, funkcje $q_V$ są monotoniczne
-i podaddytywne dla sum zwartych, zaś dla rozłącznych
-zbiorów zwartych $K,L$ istnieje $W\in\mathcal N$ takie, że
-$q_V(K\cup L)=q_V(K)+q_V(L)$ dla każdego $V\subseteq W$.
+Dla wszystkich $K\in\mathcal K$ oraz $V\in\mathcal N$ mamy
+$0\le q_V(K)\le C_K$ i $q_V(K_0)=1$. Ponadto
+$q_V(gK)=q_V(K)$ dla $g\in G$, a funkcje $q_V$ są
+monotoniczne i podaddytywne dla sum zbiorów zwartych.
+Dla rozłącznych $K,L\in\mathcal K$ istnieje $W\in\mathcal N$
+takie, że $q_V(K\cup L)=q_V(K)+q_V(L)$ dla każdego
+$V\in\mathcal N$ spełniającego $V\subseteq W$.
 \end{lemat}
 \begin{proof}
 Zbiory $K$ można pokryć przez $C_K$ przesunięć $V_0$,
@@ -319,8 +327,8 @@ Nierówność odwrotna wynika z łączenia pokryć.
 
 \begin{lemat}[Zawartość niezmiennicza na zbiorach zwartych]
 \label{lem:haar-content-23}
-Istnieje skończona funkcja nieujemna $q$ na rodzinie
-wszystkich zbiorów zwartych $K\subseteq G$, taka że
+Istnieje funkcja $q:\mathcal K\to[0,\infty)$ spełniająca
+poniższe warunki dla wszystkich $g\in G$ oraz $K,L\in\mathcal K$.
 \begin{enumerate}[label=(\roman*)]
 \item $q(\varnothing)=0$, $q(K_0)=1$ oraz $q(gK)=q(K)$;
 \item $K\subseteq L$ implikuje $q(K)\le q(L)$;
@@ -330,12 +338,12 @@ wszystkich zbiorów zwartych $K\subseteq G$, taka że
 \end{enumerate}
 \end{lemat}
 \begin{proof}
-Niech $\mathcal K$ będzie zbiorem wszystkich zwartych
-podzbiorów $G$. Na mocy
-lematu~\ref{lem:haar-product-compact-23} produkt
+Na mocy lematu~\ref{lem:haar-product-compact-23} produkt
 $P=\prod_{K\in\mathcal K}[0,C_K]$ jest zwarty,
 bez względu na moc $\mathcal K$.
-Każde $q_V=(q_V(K))_{K\in\mathcal K}$ należy do $P$.
+Utożsamiamy funkcję $q_V$ z punktem $(q_V(K))_{K\in\mathcal K}$
+iloczynu $P$, korzystając z oszacowania $0\le q_V(K)\le C_K$
+dla każdej współrzędnej.
 Dla $W\in\mathcal N$ połóżmy
 $F_W=\overline{\{q_V:V\in\mathcal N,\ V\subseteq W\}}$.
 Domknięcie bierzemy w $P$. Jest to niepusty zbiór
@@ -372,8 +380,11 @@ a $q:\mathcal K(X)\to[0,\infty)$ funkcją, gdzie
 $\mathcal K(X)$ jest rodziną wszystkich zwartych podzbiorów $X$.
 Załóżmy, że $q(\varnothing)=0$, $q$ jest monotoniczna,
 $q(K\cup L)\le q(K)+q(L)$ dla wszystkich $K,L\in\mathcal K(X)$
-oraz $q(K\cup L)=q(K)+q(L)$, gdy $K\cap L=\varnothing$. Dla otwartego $U$
-i dowolnego $A\subseteq X$ definiujemy
+oraz $q(K\cup L)=q(K)+q(L)$, gdy $K\cap L=\varnothing$.
+Niech $\mathcal O(X)$ oznacza rodzinę otwartych podzbiorów $X$,
+a $\mathcal P(X)$ rodzinę wszystkich podzbiorów $X$. Definiujemy
+$t:\mathcal O(X)\to[0,\infty]$ i $m^*:\mathcal P(X)\to[0,\infty]$
+przez następujące wzory dla $U\in\mathcal O(X)$ i $A\subseteq X$:
 \begin{equation}\label{eq:haar-from-content-23}
  t(U)=\sup_{K\subseteq U,\ K\ \mathrm{zwarty}}q(K),
  \qquad
@@ -383,10 +394,10 @@ Wówczas $m^*$ jest miarą zewnętrzną,
 wszystkie zbiory borelowskie są mierzalne w sensie
 Carathéodory'ego, a $\mu=m^*|_{\mathcal B(X)}$
 spełnia warunki (i)--(iii) regularności podane
-na początku rozdziału. Ponadto $\mu(K)\ge q(K)$.
-Jeśli homeomorfizm $T:X\to X$ zachowuje $q$ na
-zbiorach zwartych, to $\mu(TA)=\mu(A)$ dla każdego
-zbioru borelowskiego $A$.
+na początku rozdziału. Ponadto $\mu(K)\ge q(K)$ dla $K\in\mathcal K(X)$.
+Jeśli homeomorfizm $T:X\to X$ spełnia $q(TK)=q(K)$
+dla wszystkich $K\in\mathcal K(X)$, to $\mu(TA)=\mu(A)$
+dla każdego $A\in\mathcal B(X)$.
 \end{lemat}
 \begin{proof}
 Funkcja $t$ jest monotoniczna, gdyż dla $U\subseteq V$
@@ -518,12 +529,11 @@ na lokalnie zwartej grupie Hausdorffa $G$, to
 $\mu(U)>0$ dla każdego niepustego otwartego $U\subseteq G$.
 \end{wniosek}
 \begin{proof}
-Jeśli $\mu(U)=0$ dla pewnego niepustego $U$, wybierzmy
-$a\in U$. Dla każdego zbioru zwartego $K\subseteq G$ skończenie
-wiele zbiorów $xa^{-1}U$ pokrywa $K$, ponieważ każdy
-z nich jest przesunięciem otwartego otoczenia $e$.
-Każdy zbiór $xa^{-1}U$ zawiera $x$ i jest otwarty,
-więc rzeczywiście otrzymujemy pokrycie. Z niezmienniczości
+Jeśli $\mu(U)=0$ dla pewnego niepustego otwartego
+$U\subseteq G$, wybierzmy $a\in U$. Dla zwartego $K\subseteq G$
+rodzina $\{xa^{-1}U:x\in K\}$ jest pokryciem otwartym,
+bo zbiór $xa^{-1}U$ zawiera $x$. Zwartość daje skończone
+podpokrycie. Z niezmienniczości
 każdy zbiór w skończonym pokryciu ma miarę zero, zatem z monotoniczności
 i skończonej podaddytywności $\mu(K)=0$.
 Regularność wewnętrzna na otwartych daje teraz
@@ -654,10 +664,10 @@ Zatem również $f(uz)=0$.
 \begin{lemat}[Fubini dla ciągłych jąder o zwartym nośniku]
 \label{lem:haar-fubini-compact-23}
 Niech $X,Y$ będą lokalnie zwartymi przestrzeniami Hausdorffa,
-a $\alpha,\beta$ nieujemnymi miarami borelowskimi
-skończonymi na zbiorach zwartych. Jeśli
-$H\in C_c(X\times Y;\mathbb K)$, gdzie
-$\mathbb K=\mathbb R$ lub $\mathbb C$, to obie całki iterowane
+a $\alpha$ i $\beta$ nieujemnymi miarami odpowiednio na $\mathcal B(X)$
+i $\mathcal B(Y)$, skończonymi na zbiorach zwartych. Wyposażmy
+$X\times Y$ w topologię produktową. Jeśli $H\in C_c(X\times Y;\mathbb K)$,
+gdzie $\mathbb K=\mathbb R$ lub $\mathbb C$, to obie całki iterowane
 \[
  \int_X\!\left(\int_Y H(x,y)\,\mathrm d\beta(y)\right)
  \mathrm d\alpha(x),\qquad
@@ -670,6 +680,8 @@ nie są $\sigma$-skończone. Funkcje otrzymane przez
 całkowanie wewnętrzne należą odpowiednio do
 $C_c(X;\mathbb K)$ i $C_c(Y;\mathbb K)$.
 \end{lemat}
+W przypadku zespolonym całkujemy oddzielnie część rzeczywistą
+i urojoną, przy całkowalności modułu.
 \begin{proof}
 Dla $H=0$ obie całki wynoszą zero. W przeciwnym
 razie rzuty zwartego nośnika $H$ są niepustymi
@@ -710,15 +722,15 @@ Analogicznie dla drugiej całki wewnętrznej.
 Są więc borelowskie, a zewnętrzne całki są skończone,
 gdyż funkcje są ograniczone i znikają poza $K$ lub $L$.
 
-\noindent\emph{Równość całek iterowanych.}
-Na iloczynie tych zwartych przestrzeni każdą funkcję
-ciągłą przybliża się jednostajnie przez sumy
-$\sum_{j=1}^Nc_j a_j(x)b_j(y)$, gdzie
-$c_j\in\mathbb K$, $a_j\in C(K;\mathbb R)$,
-$b_j\in C(L;\mathbb R)$. Dla takich funkcji zapis
-$a_i\otimes b_j$ oznacza funkcję $(x,y)\mapsto a_i(x)b_j(y)$
-na $K\times L$. Oto bezpośrednie
-uzasadnienie tej aproksymacji. Dla danego $\varepsilon>0$
+Na zwartym produkcie $K\times L$ przybliżamy $H|_{K\times L}$
+jednostajnie przez skończone sumy funkcji postaci
+$(x,y)\mapsto c\,a(x)b(y)$, gdzie $c\in\mathbb K$,
+$a\in C(K;\mathbb R)$, $b\in C(L;\mathbb R)$.
+Poniżej indeksy $i$ i $j$ oznaczają elementy dwóch skończonych
+pokryć, odpowiednio $K$ i $L$. Zapis $a_i\otimes b_j$
+oznacza funkcję $(x,y)\mapsto a_i(x)b_j(y)$ na $K\times L$.
+Oto bezpośrednie uzasadnienie tej aproksymacji.
+Dla danego $\varepsilon>0$
 z ciągłości $H$ i zwartości iloczynu można wybrać
 skończone otwarte pokrycia $(U_i)$ zbioru $K$ oraz
 $(V_j)$ zbioru $L$ takie, że oscylacja $H$ na każdym
@@ -815,12 +827,13 @@ $\operatorname{supp}f\times
 (\operatorname{supp}f)(\operatorname{supp}\varphi)^{-1}$.
 Stosujemy zatem lemat~\ref{lem:haar-fubini-compact-23},
 który nie wymaga $\sigma$-skończoności miary na $G$.
-Otrzymujemy
+Oznaczmy
+$c_\varphi=\int_G\varphi(z^{-1})\,\mathrm d\nu(z)$.
+Pierwszą całkę iterowaną oznaczamy przez $I$. Mamy
 \begin{align*}
  I&=\int_G\!\int_G f(x)\varphi(y^{-1}x)
        \,\mathrm d\nu(y)\,\mathrm d\mu(x)\\
-  &=c_\varphi\int_Gf(x)\,\mathrm d\mu(x),\qquad
- c_\varphi:=\int_G\varphi(z^{-1})\,\mathrm d\nu(z),
+  &=c_\varphi\int_G f(x)\,\mathrm d\mu(x),
 \end{align*}
 bo po podstawieniu $y=xz$ mamy
 $y^{-1}x=z^{-1}$ i wewnętrzna całka nie zależy
@@ -838,8 +851,9 @@ $x=yz$ (lewostronna niezmienniczość $\mu$), dostajemy
        \,\mathrm d\mu(z)\,\mathrm d\nu(y).
 \end{equation}
 Ustalmy symetryczne relatywnie zwarte otwarte otoczenie $C$
-elementu $e$. Rodzina otwartych otoczeń $V\subseteq C$
-elementu $e$ jest skierowana przez odwrotną inkluzję.
+elementu $e$. Sieć będzie indeksowana otwartymi zbiorami $V$
+takimi, że $e\in V\subseteq C$, uporządkowanymi przez odwrotne
+zawieranie: $V\preceq W$ wtedy i tylko wtedy, gdy $W\subseteq V$.
 Dla każdego $V$ z lematu~\ref{lem:haar-cutoff-23}
 wybieramy nieujemną funkcję odcinającą $\psi_V\in C_c(G)$,
 równą $1$ w $e$ i o nośniku zawartym w $V$.
@@ -901,15 +915,16 @@ dowód jednoznaczności w twierdzeniu~\ref{thm:haar-main-23}.
 \label{ex:haar-non-sigma-compact-23}
 Niech $D$ będzie nieprzeliczalną grupą dyskretną,
 a $G=\mathbb R\times D$ grupą z topologią produktową.
+Niech $\mu$ będzie lewostronną miarą Haara na $G$, a $e_D$ jedynką $D$.
 Rozważmy domknięty zbiór $Y=\{0\}\times D$.
 Każdy zbiór zwarty $K\subseteq Y$ jest skończony, ponieważ
 rzutowanie $K$ na dyskretną przestrzeń $D$ daje zbiór
 zwarty, a więc skończony. Punkty mają miarę Haara zero: wszystkie jednopunktowe
-zbiory mają tę samą miarę $a=\mu(\{(0,e)\})$
+zbiory mają tę samą miarę $a=\mu(\{(0,e_D)\})$
 na mocy niezmienniczości lewostronnej.
-W zwartym zbiorze $[0,1]\times\{e\}$ można wybrać
+W zwartym zbiorze $[0,1]\times\{e_D\}$ można wybrać
 dowolnie wiele różnych punktów, więc dla każdego
-$n\ge1$ mamy $na\le\mu([0,1]\times\{e\})<\infty$.
+$n\ge1$ mamy $na\le\mu([0,1]\times\{e_D\})<\infty$.
 Stąd $a=0$.
 Wobec tego $\mu(K)=0$ dla każdego zbioru zwartego $K\subseteq Y$.
 
@@ -940,17 +955,29 @@ $\mu$ oznacza lewostronną miarę Haara na lokalnie zwartej grupie
 Hausdorffa $G$.
 
 \begin{definicja}[Całka względem miary Haara]\label{def:haar-integral-23}
-Dla nieujemnej funkcji borelowskiej $f:G\to[0,\infty]$
-definiujemy $\int_G f\,\mathrm d\mu$ jako supremum całek
-nieujemnych borelowskich funkcji prostych $s:G\to[0,\infty)$
-spełniających $s\le f$. Dla funkcji borelowskiej $f:G\to\mathbb R$
-oznaczamy przez $f^+(x)=\max\{f(x),0\}$ i
-$f^-(x)=\max\{-f(x),0\}$ jej część dodatnią i ujemną ($x\in G$).
-Jej całka jest skończona wtedy i tylko wtedy, gdy
-$\int_G|f|\,\mathrm d\mu<\infty$; wówczas
+Dla nieujemnej borelowskiej funkcji prostej
+$s=\sum_{j=1}^r a_j\chi_{E_j}$, gdzie $r$ jest skończoną
+liczbą składników, $a_j\in[0,\infty)$, a zbiory $E_j\in\mathcal B(G)$
+są parami rozłączne, kładziemy
+$\int_G s\,\mathrm d\mu=\sum_{j=1}^r a_j\mu(E_j)$
+z konwencją $0\cdot\infty=0$.
+Dla nieujemnej borelowskiej $f:G\to[0,\infty]$
+całka $\int_G f\,\mathrm d\mu$ to supremum tych całek po
+wszystkich takich $s$ z $s\le f$.
+Dla borelowskiej $f:G\to\mathbb R$ oznaczamy
+$f^+(x)=\max\{f(x),0\}$ i $f^-(x)=\max\{-f(x),0\}$ dla $x\in G$.
+Jeżeli co najmniej jedna z całek $\int_G f^+\,\mathrm d\mu$,
+$\int_G f^-\,\mathrm d\mu$ jest skończona, definiujemy
 \[
- \int_G f\,\mathrm d\mu=\int_G f^+\,\mathrm d\mu-\int_G f^-\,\mathrm d\mu.
+ \int_G f\,\mathrm d\mu=\int_G f^+\,\mathrm d\mu-\int_G f^-\,\mathrm d\mu .
 \]
+Wynik może być równy $+\infty$ lub $-\infty$. Gdy obie
+całki są nieskończone, całka z $f$ nie jest określona.
+Jest ona skończona dokładnie wtedy, gdy
+$\int_G|f|\,\mathrm d\mu<\infty$, bo $|f|=f^++f^-$.
+Dla borelowskiej $f:G\to\mathbb C$ z
+$\int_G|f|\,\mathrm d\mu<\infty$ definiujemy całkę jako
+$\int_G\operatorname{Re} f\,\mathrm d\mu+i\int_G\operatorname{Im} f\,\mathrm d\mu$.
 To całka Lebesgue'a na przestrzeni z miarą $(G,\mathcal B(G),\mu)$.
 \end{definicja}
 
@@ -958,8 +985,9 @@ Dla $\mathbb K\in\{\mathbb R,\mathbb C\}$
 przez $L^1(G,\mu;\mathbb K)$ rozumiemy przestrzeń klas borelowskich
 funkcji $f:G\to\mathbb K$ o $\int_G|f|\,\mathrm d\mu<\infty$,
 utożsamianych, gdy są równe poza zbiorem borelowskim miary zero.
-Norma to $\|f\|_1=\int_G|f|\,\mathrm d\mu$; stosujemy ten zapis także
-do reprezentanta funkcji. Jeśli wybór ciała nie ma znaczenia,
+Norma klasy to $\|f\|_1=\int_G|f|\,\mathrm d\mu$,
+gdzie po prawej używamy dowolnego reprezentanta; ten sam
+zapis stosujemy do samej funkcji. Jeśli wybór ciała nie ma znaczenia,
 piszemy $L^1(G,\mu)$.
 
 Z lewostronnej niezmienniczości oraz twierdzenia
@@ -979,8 +1007,9 @@ daną wzorem $T_\#\mu(E)=\mu(T^{-1}(E))$ dla $E\in\mathcal B(G)$.
 \begin{twierdzenie}[Prawa miara Haara i modularność]
 \label{thm:haar-modular-23}
 Niech $\mu$ będzie lewostronną miarą Haara.
-Wówczas $\mu_R(E):=\mu(E^{-1})$ jest prawostronną
-miarą Haara. Istnieje dokładnie jeden ciągły
+Wówczas miara $\mu_R$ zdefiniowana przez
+$\mu_R(E)=\mu(E^{-1})$ dla $E\in\mathcal B(G)$
+jest prawostronną miarą Haara. Istnieje dokładnie jeden ciągły
 homomorfizm $c$ z $G$ do grupy multiplikatywnej $(0,\infty)$
 z topologią euklidesową taki, że
 \begin{equation}\label{eq:haar-modular-23}
@@ -993,19 +1022,20 @@ Inwersja jest homeomorfizmem, toteż $\mu_R$ jest
 miarą Radona. Ponadto
 $\mu_R(Eg)=\mu((Eg)^{-1})=\mu(g^{-1}E^{-1})
 =\mu(E^{-1})=\mu_R(E)$.
-Dla ustalonego $g$ miara $\mu_g(E)=\mu(Eg)$
+Dla ustalonego $g\in G$ miara $\mu_g(E)=\mu(Eg)$
+dla $E\in\mathcal B(G)$
 jest obrazem $\mu$ przez homeomorfizm $R_{g^{-1}}$.
 Jest niezerową miarą Radona: homeomorfizm zachowuje
 zbiory zwarte i otwarte oraz ich inkluzje, więc
 zachowuje oba warunki regularności. Ponadto
-$\mu_g(aE)=\mu(aEg)=\mu(Eg)=\mu_g(E)$.
+$\mu_g(aE)=\mu(aEg)=\mu(Eg)=\mu_g(E)$ dla $a\in G$ i $E\in\mathcal B(G)$.
 Na mocy twierdzenia~\ref{thm:haar-unique-23} istnieje
 dokładnie jedna stała $c(g)>0$ taka, że
 $\mu_g=c(g)\mu$.
 Wybieramy zwarty zbiór $K$ o $0<\mu(K)<\infty$,
 na przykład domknięcie relatywnie zwartego otwartego
 otoczenia $e$ (wniosek \ref{cor:haar-open-positive-23}).
-Wówczas
+Dla $g,h\in G$ mamy
 \[
  c(gh)\mu(K)=\mu(Kgh)=c(h)\mu(Kg)
  =c(h)c(g)\mu(K).
@@ -1069,13 +1099,14 @@ warunkiem jest $\int_G |f(x)|\Delta(x)^{-1}
 $f$ do $L^1(G,\mu)$.
 \end{wniosek}
 \begin{proof}
-Dla $f=\chi_E$ lewa strona \eqref{eq:modularna}
+Ustalmy $a\in G$. Dla $E\in\mathcal B(G)$ oraz $f=\chi_E$
+lewa strona \eqref{eq:modularna}
 jest równa $\mu(Ea^{-1})=\Delta(a)^{-1}\mu(E)$.
 Liniowość dla nieujemnych funkcji prostych oraz
 twierdzenie \atlasref{ME-08::thm:mct}{ME-08: zbieżność monotoniczna} dają wzór dla każdej
 nieujemnej borelowskiej $f$.
-W szczególności dla nieujemnej borelowskiej $h$
-i borelowskiego $A$ zachodzi
+W szczególności dla borelowskiej $h:G\to[0,\infty]$
+i $A\in\mathcal B(G)$ zachodzi
 \[
  \int_{Aa} h(y)\,\mathrm d\mu(y)
  =\Delta(a)\int_A h(xa)\,\mathrm d\mu(x),
@@ -1086,8 +1117,8 @@ Niech $w:G\to(0,\infty)$ będzie dana wzorem $w(x)=1/\Delta(x)$
 dla $x\in G$. Dla $A\in\mathcal B(G)$ kładziemy
 $\rho(A)=\int_A w\,\mathrm d\mu$.
 Z lematu \atlasref{ME-18::lem:integration-density-18}{ME-18: całkowanie względem miary o zadanej gęstości} wynika, że
-$\rho$ jest miarą borelowską i dla każdej nieujemnej
-borelowskiej $F$ zachodzi
+$\rho$ jest miarą borelowską i dla każdej borelowskiej
+$F:G\to[0,\infty]$ zachodzi
 $\int_G F\,\mathrm d\rho=\int_G Fw\,\mathrm d\mu$.
 Nie wymaga to $\sigma$-skończoności miary $\mu$.
 Ponieważ $w(xa)=w(x)w(a)$, dostajemy
@@ -1105,15 +1136,15 @@ $\sigma$-skończoności.
 \emph{Stała normalizacyjna.}
 Jednoznaczność prawej miary Haara daje
 $\mu_R=k\rho$ dla pewnego $k>0$. Zatem dla każdej
-nieujemnej borelowskiej $F$ wzór na całkę względem
+borelowskiej $F:G\to[0,\infty]$ wzór na całkę względem
 miary obrazowej (twierdzenie
 \atlasref{ME-13::thm:pushforward-integral-13}{ME-13: całka względem miary obrazowej}) daje
 \[
  \int_G F(x^{-1})\,\mathrm d\mu(x)
  = k\int_G F(x)w(x)\,\mathrm d\mu(x).
 \]
-Stosując go najpierw do $F(x)=h(x^{-1})$,
-a następnie do $F(y)=h(y)w(y^{-1})$, otrzymujemy
+Dla borelowskiej $h:G\to[0,\infty]$ stosujemy go najpierw
+do $F(x)=h(x^{-1})$, a następnie do $F(y)=h(y)w(y^{-1})$. Otrzymujemy
 \[
  \int_G h\,\mathrm d\mu
  =k\int_G h(x^{-1})w(x)\,\mathrm d\mu(x)
@@ -1166,18 +1197,22 @@ Nie są potrzebne do dalszych przykładów ani do teorii splotu.
 
 \begin{lemat}[Miara Haara z lewostronnie niezmienniczej formy]
 \label{it:lem:haar-lie-volume}
-Niech $G$ będzie $n$-wymiarową grupą Liego
-(w standardowej konwencji rozmaitości Hausdorffa
-o przeliczalnej bazie). Wybór niezerowej formy
-$\omega_e\in\bigwedge^n(T_eG)^*$ wyznacza
-gładką, nigdzie nieznikającą, lewostronnie
-niezmienniczą formę $\omega$ na $G$.
+Niech $G$ będzie grupą Liego wymiaru $n$ (w standardowej
+konwencji rozmaitości Hausdorffa o przeliczalnej bazie).
+Przez $T_xG$ oznaczamy przestrzeń styczną w $x\in G$.
+Wybór niezerowej alternującej $n$-formy
+$\omega_e\in\bigwedge^n(T_eG)^*$ na $T_eG$ wyznacza
+gładką, nigdzie nieznikającą, lewostronnie niezmienniczą
+$n$-formę $\omega$ na $G$; dla $n=0$ jest to funkcja.
 Miara objętości wyznaczona przez gęstość $|\omega|$
+(czyli moduł współczynnika formy w lokalnej mapie)
 jest lewostronną miarą Haara.
 W szczególności każda grupa Liego jest orientowalna.
 \end{lemat}
 \begin{proof}
-Definiujemy dla $v_1,\ldots,v_n\in T_xG$
+Dla $x\in G$ różniczka lewej translacji przez $x^{-1}$ ma typ
+$\mathrm d(L_{x^{-1}})_x:T_xG\to T_eG$.
+Dla $v_1,\ldots,v_n\in T_xG$ definiujemy
 \[
  \omega_x(v_1,\ldots,v_n)=
  \omega_e\bigl(\mathrm d(L_{x^{-1}})_xv_1,\ldots,
@@ -1288,9 +1323,9 @@ a twierdzenie \ref{thm:haar-unique-23} pokazuje,
 \begin{wniosek}[Modularność grupy Liego]
 \label{cor:haar-adjoint-23}
 Niech $G$ będzie skończenie wymiarową grupą Liego,
-$\mathfrak g=T_eG$ jej algebrą Liego i
-$\operatorname{Ad}_g:\mathfrak g\to\mathfrak g$
-różniczką w $e$ sprzężenia $x\mapsto gxg^{-1}$.
+a $\mathfrak g=T_eG$ jej algebrą Liego. Dla $g\in G$
+niech izomorfizm liniowy $\operatorname{Ad}_g:\mathfrak g\to\mathfrak g$
+będzie różniczką w $e$ sprzężenia $G\to G$, $x\mapsto gxg^{-1}$.
 Dla konwencji modularnej z~\eqref{eq:haar-modular-23}
 zachodzi
 \[
@@ -1302,7 +1337,8 @@ i tylko wtedy, gdy $|\det\operatorname{Ad}_g|=1$
 dla każdego $g\in G$.
 \end{wniosek}
 \begin{proof}
-Niech $R_g(x)=xg$, $L_x(y)=xy$.
+Dla $g,x\in G$ niech $R_g:G\to G$, $R_g(y)=yg$,
+oraz $L_x:G\to G$, $L_x(y)=xy$, będą odpowiednimi translacjami.
 Przez lewą translację identyfikujemy $T_xG$ i
 $T_{xg}G$ z $\mathfrak g$. W tych identyfikacjach
 różniczka $R_g$ ma postać
@@ -1311,8 +1347,8 @@ różniczka $R_g$ ma postać
  \mathrm d(R_g)_x\circ\mathrm d(L_x)_e
  =\operatorname{Ad}_{g^{-1}},
 \]
-co sprawdzamy, podstawiając krzywą $h(t)$ wychodzącą
-z $e$: $(xg)^{-1}(xh(t)g)=g^{-1}h(t)g$.
+co sprawdzamy, podstawiając gładką krzywą $h$
+o wartościach w $G$ z $h(0)=e$: $(xg)^{-1}(xh(t)g)=g^{-1}h(t)g$.
 Różniczkowanie w $t=0$ daje wskazane odwzorowanie
 na dowolnym wektorze $h'(0)\in\mathfrak g$.
 Jeśli $\dim G=0$, grupa jest dyskretna i jej miara
@@ -1323,7 +1359,8 @@ $\dim G\ge1$.
 Z lematu \ref{it:lem:haar-lie-volume} możemy
 obliczyć czynnik modularny dla miary $\mu_\omega$
 indukowanej przez lewą formę $\omega$.
-Dla $v_i=\mathrm d(L_x)_e u_i$ otrzymujemy
+Dla $u_1,\ldots,u_n\in T_eG$, gdzie $n=\dim G$, kładziemy
+$v_i=\mathrm d(L_x)_e u_i\in T_xG$ i otrzymujemy
 \[
  (R_g^*\omega)_x(v_1,\ldots,v_n)
  =\omega_e(\operatorname{Ad}_{g^{-1}}u_1,\ldots,
@@ -1375,8 +1412,9 @@ podzielenie miary liczącej przez $|G|$.
 
 \begin{przyklad}[$\mathbb R^d$, torus i grupy macierzowe]
 \label{ex:haar-standard-23}
-Na $(\mathbb R^d,+)$ lewostronną i prawostronną miarą
-Haara jest ograniczenie miary Lebesgue'a $\lambda_d$
+Niech $d\ge1$ będzie liczbą całkowitą, a $\lambda_d$ miarą
+Lebesgue'a na $\mathbb R^d$. Na $(\mathbb R^d,+)$ lewostronną
+i prawostronną miarą Haara jest ograniczenie $\lambda_d$
 do zbiorów borelowskich: jest lokalnie skończona,
 więc Radona z twierdzenia
 \atlasref{ME-20::thm:lch-secondcountable-radon-20}{ME-20: miary Radona w przestrzeniach lokalnie zwartych z przeliczalną bazą}, a translacje
@@ -1425,8 +1463,10 @@ grupę macierzy odwracalnych z mnożeniem macierzowym i topologią
 podprzestrzeni. Mnożenie jest ciągłe, bo jego współrzędne
 są wielomianami. Współczynniki macierzy odwrotnej są ilorazami
 wielomianów przez $\det A\ne0$, więc odwracanie też jest ciągłe.
-Na tej grupie rozważmy miarę $\mu_0$ o gęstości
-$|\det A|^{-d}$ względem miary Lebesgue'a $\lambda_{d^2}$.
+Na $\mathcal B(\operatorname{GL}_d(\mathbb R))$ rozważmy
+miarę $\mu_0$ o gęstości $A\mapsto|\det A|^{-d}$ dla
+$A\in\operatorname{GL}_d(\mathbb R)$ względem miary
+Lebesgue'a $\lambda_{d^2}$ na przestrzeni macierzy.
 Zbiór $\operatorname{GL}_d(\mathbb R)$ jest niepusty i otwarty
 w przestrzeni macierzy, więc dodatnia gęstość daje miarę niezerową.
 Jako otwarty podzbiór przestrzeni euklidesowej grupa jest
@@ -1473,7 +1513,7 @@ $\mathrm d\mu_R(b,a)=a^{-1}\mathrm d\lambda_2(b,a)$.
 Obie gęstości są dodatnie i ciągłe na otwartej
 półpłaszczyźnie, więc odpowiadające miary są
 niezerowe, lokalnie skończone i Radona.
-Dla lewego i prawego przesunięcia mamy
+Niech $E\in\mathcal B(G)$. Dla lewego i prawego przesunięcia mamy
 \[
  L_{(c,t)}(b,a)=(c+tb,ta),\qquad
  R_{(c,t)}(b,a)=(b+ac,at).
@@ -1526,7 +1566,11 @@ $L^1(G,\mu)$.
 
 \section{Dodatkowe przykłady całkowania}
 \begin{przyklad}[Grupa dyskretna: całka jest sumą]
-Na dowolnej grupie dyskretnej zbiory zwarte są dokładnie zbiorami skończonymi, a wszystkie podzbiory są borelowskie. Miarą Haara jest miara licząca $\mu(A)=\#A$ dla skończonego $A$, a $+\infty$ dla nieskończonego. Dla $f\ge0$ mamy $\int_Gf\,\mathrm d\mu=\sum_{x\in G}f(x)$, rozumianą jako supremum skończonych sum; $f\in L^1(G,\mu)$ wtedy i tylko wtedy, gdy $\sum_{x\in G}|f(x)|<\infty$. Równość całki i sumy wynika z definicji całki:
+Na dowolnej grupie dyskretnej zbiory zwarte są dokładnie zbiorami skończonymi, a wszystkie podzbiory są borelowskie. Miarą Haara jest miara licząca $\mu(A)=\#A$ dla skończonego $A$, a $+\infty$ dla nieskończonego. Dla $f:G\to[0,\infty]$ mamy
+$\int_Gf\,\mathrm d\mu=\sum_{x\in G}f(x)$, gdzie suma jest
+supremum skończonych sum. Funkcja $f:G\to\mathbb R$
+lub $f:G\to\mathbb C$ reprezentuje element $L^1(G,\mu)$
+dokładnie wtedy, gdy $\sum_{x\in G}|f(x)|<\infty$. Równość całki i sumy wynika z definicji całki:
 dla każdego skończonego $F\subseteq G$ całka
 $f\chi_F$ jest sumą po $F$ (również dla wartości
 nieskończonych), co daje dolne oszacowanie.
@@ -1543,8 +1587,8 @@ $\sigma$-skończona, ponieważ zbiory skończonej miary
 są skończone, a ich przeliczalna suma jest przeliczalna. Dla grupy skończonej normalizacja $\mu(G)=1$ daje średnią $|G|^{-1}\sum_{x\in G}f(x)$.
 \end{przyklad}
 \begin{przyklad}[Mnożenie liczb dodatnich]
-Grupa $G=((0,\infty),\cdot)$ jest przez logarytm izomorficzna topologicznie z $(\mathbb{R},+)$. Obraz miary Lebesgue'a przez $\exp$ jest miarą
-Haara: izomorfizm topologiczny zachowuje regularność
+Grupa $G=((0,\infty),\cdot)$ jest przez logarytm izomorficzna topologicznie z $(\mathbb{R},+)$. Miara $\mu=\exp_\#\lambda_1$ na borelowskich podzbiorach
+$(0,\infty)$ jest miarą Haara: izomorfizm topologiczny zachowuje regularność
 i przenosi translacje na mnożenia. Z twierdzenia
 \atlasref{ME-13::thm:change-variables-13}{ME-13: zamiana zmiennych} dla logarytmu wynika
 $\mathrm d\mu(x)=x^{-1}\,\mathrm d\lambda_1(x)$,
@@ -1576,7 +1620,10 @@ dla $k\in\mathbb Z\setminus\{0\}$: funkcja pierwotna
 $\sin(kt)/k$ przyjmuje tę samą wartość na obu końcach okresu.
 Z tożsamości $\cos^2t=(1+\cos(2t))/2$ wynika, że średnia
 $\cos^2t$ jest równa $1/2$. Na torusie kątowym
-$\mathbb T_{\mathrm{k}}^d$ skalujemy każdą z $d$ współrzędnych:
+$\mathbb T_{\mathrm{k}}^d$ skalujemy każdą z $d$ współrzędnych.
+Dla borelowskiej funkcji $f$ na $\mathbb T_{\mathrm{k}}^d$,
+nieujemnej lub bezwzględnie całkowalnej względem jego
+znormalizowanej miary Haara $\mu_d$, dostajemy
 \[
  \int_{\mathbb T_{\mathrm{k}}^d} f\,\mathrm d\mu_d
  =(2\pi)^{-d}\int_{[0,2\pi)^d}f([t]_{2\pi})\,\mathrm d\lambda_d(t).
@@ -1589,8 +1636,10 @@ i zastosowanie wzoru na całkę względem miary obrazowej
 \atlasref{ME-13::thm:pushforward-integral-13}{ME-13: całka względem miary obrazowej}.
 \end{przyklad}
 \begin{przyklad}[Kanoniczny rozkład losowego obrotu]
-Grupa $\mathrm{SO}(n)=\{R\in\mathbb{R}^{n\times n}:R^{\mathsf T}R=I,\ \det R=1\}$ jest domknięta jako przeciwobraz warunków
-$R^{\mathsf T}R=I$ i $\det R=1$ przez odwzorowania
+Niech $n\ge1$ będzie liczbą całkowitą, a $I_n$ macierzą
+jednostkową rozmiaru $n$. Grupa
+$\mathrm{SO}(n)=\{R\in\mathbb{R}^{n\times n}:R^{\mathsf T}R=I_n,\ \det R=1\}$ jest domknięta jako przeciwobraz warunków
+$R^{\mathsf T}R=I_n$ i $\det R=1$ przez odwzorowania
 ciągłe oraz ograniczona, ponieważ każda kolumna
 ma normę $1$. Jest więc zwarta. Mnożenie i inwersja
 ($R^{-1}=R^{\mathsf T}$) są ciągłe. Ma więc jedyną miarę Haara o masie $1$, niezmienniczą z obu stron. Dla $n\ge2$ i $v\in\mathbb{R}^n$ zachodzi $\int_{\mathrm{SO}(n)}Rv\,\mathrm d\mu(R)=0$, gdzie całkujemy współrzędnie. Jeśli $m=\int_{\mathrm{SO}(n)} Rv\,\mathrm d\mu(R)$, to dla
@@ -1648,10 +1697,13 @@ W całej sekcji $G$ jest lokalnie zwartą grupą Hausdorffa,
 $\mu$ jej ustaloną lewostronną miarą Haara, a
 $\mathbb K\in\{\mathbb R,\mathbb C\}$. Normy $\|\cdot\|_1$
 i $\|\cdot\|_\infty$ mają znaczenie ustalone wyżej.
+Funkcja modularna $\Delta$ ma konwencję
+$\mu(Eg)=\Delta(g)\mu(E)$ dla $E\in\mathcal B(G)$ i $g\in G$.
 
 \begin{definicja}[Splot na grupie]
 \label{it:def:haar-convolution}
-Dla $f,g\in C_c(G;\mathbb K)$ i $x\in G$ definiujemy
+Dla $f,g\in C_c(G;\mathbb K)$ definiujemy funkcję
+$f*g:G\to\mathbb K$ wzorem dla $x\in G$
 \[
  (f*g)(x)=\int_G f(y)g(y^{-1}x)\,\mathrm d\mu(y).
 \]
@@ -1671,8 +1723,8 @@ całki względem miary.
 
 \begin{twierdzenie}[Podstawowe własności splotu]
 \label{it:prop:haar-convolution}
-Dla $f,g,h\in C_c(G;\mathbb K)$ splot jest
-dwuliniowy, $f*g\in C_c(G;\mathbb K)$ oraz
+Splot jest dwuliniowy względem pary $(f,g)$.
+Dla $f,g\in C_c(G;\mathbb K)$ mamy $f*g\in C_c(G;\mathbb K)$ oraz
 $\operatorname{supp}(f*g)\subseteq
 (\operatorname{supp}f)(\operatorname{supp}g)$.
 Ponadto
@@ -1684,9 +1736,10 @@ Ponadto
  \|f*g\|_1\le\|f\|_1\|g\|_1,
 \]
 \[
- \|f*g\|_\infty\le\|f\|_1\|g\|_\infty,\qquad
- (f*g)*h=f*(g*h).
+ \|f*g\|_\infty\le\|f\|_1\|g\|_\infty.
 \]
+Dla $f,g,h\in C_c(G;\mathbb K)$ zachodzi ponadto
+$(f*g)*h=f*(g*h)$.
 \end{twierdzenie}
 \begin{proof}
 Dwuliniowość wynika z liniowości całki.
@@ -1765,7 +1818,7 @@ $xz^{-1}=z^{-1}x$, co daje przemienność splotu.
 
 \begin{przyklad}[Splot nieprzemienny]
 Na skończonej nieprzemiennej grupie $G$ z miarą
-liczącą wybierzmy $a,b$ takie, że $ab\ne ba$.
+liczącą wybierzmy $a,b\in G$ takie, że $ab\ne ba$.
 Wówczas $\chi_{\{a\}}*\chi_{\{b\}}=\chi_{\{ab\}}$,
 ponieważ jedyny niezerowy składnik sumy odpowiada
 $y=a$ i warunkowi $a^{-1}x=b$.
@@ -1796,8 +1849,9 @@ to dla każdego $\varepsilon>0$ otwarty zbiór
 $\{|f|>\varepsilon\}$ ma miarę zero, a z wniosku
 \ref{cor:haar-open-positive-23} musi być pusty.
 
-Wybieramy ciągi $f_n,g_n\in C_c(G;\mathbb K)$
-zbieżne w $L^1$ odpowiednio do $f,g$.
+Ustalmy klasy $f,g,h\in L^1(G,\mu;\mathbb K)$.
+Wybieramy ciągi $f_n,g_n\in C_c(G;\mathbb K)$,
+których klasy zbiegają w $L^1$ odpowiednio do $f,g$.
 Z twierdzenia \ref{it:prop:haar-convolution}
 mamy
 \[
@@ -1849,11 +1903,16 @@ użycie globalnego twierdzenia Fubiniego.
 \section{Dlaczego sama grupa topologiczna nie wystarcza?}
 \begin{przyklad}[Brak lokalnie skończonej miary niezmienniczej w $\ell^2$]
 \label{it:ex:haar-ell2}
-Przestrzeń Hilberta $\ell^2$ nad $\mathbb R$, z dodawaniem
+Przestrzeń Hilberta $\ell^2$ rzeczywistych ciągów
+$x=(x_j)_{j\ge1}$ o $\sum_{j\ge1}|x_j|^2<\infty$,
+z normą $\|x\|=(\sum_{j\ge1}|x_j|^2)^{1/2}$ i z dodawaniem
 i topologią normy, jest grupą topologiczną Hausdorffa,
 ale nie jest lokalnie zwarta. Nie istnieje na niej
 niezerowa nieujemna miara borelowska niezmiennicza
-względem wszystkich przesunięć i lokalnie skończona.
+względem wszystkich przesunięć i lokalnie skończona, czyli
+taka, że każdy punkt ma otwarte otoczenie o skończonej mierze.
+Przez $B(z,r)$ dla $z\in\ell^2$ i $r>0$ oznaczamy kulę otwartą
+$\{x\in\ell^2:\|x-z\|<r\}$.
 
 Istotnie, dodawanie i branie elementu przeciwnego są
 ciągłe, ponieważ
@@ -1933,13 +1992,13 @@ Istnieje jednoznaczna liczba $c_T>0$ taka, że
  \mu(T(A))=c_T\mu(A),\qquad A\in\mathcal B(G).
 \]
 Liczba $c_T$ nie zależy od normalizacji $\mu$.
-Dla dowolnych automorfizmów topologicznych $S,T$
+Dla dowolnych automorfizmów topologicznych $S,T:G\to G$
 zachodzą równości
 \[
  c_{T\circ S}=c_Tc_S,\qquad c_{\operatorname{id}_G}=1,
  \qquad c_{T^{-1}}=c_T^{-1}.
 \]
-Ponadto dla nieujemnej funkcji borelowskiej $f$
+Ponadto dla borelowskiej $f:G\to[0,\infty]$
 \begin{equation}\label{it:eq:haar-automorphism-integral}
  \int_G f(T(x))\,\mathrm d\mu(x)
  =c_T^{-1}\int_G f(y)\,\mathrm d\mu(y).
@@ -2005,8 +2064,8 @@ Ponadto dla każdego automorfizmu topologicznego $T$
 mamy $\Delta(T(g))=\Delta(g)$.
 \end{wniosek}
 \begin{proof}
-Z lewostronnej niezmienniczości i definicji
-$\Delta$ otrzymujemy
+Dla $A\in\mathcal B(G)$, z lewostronnej niezmienniczości
+i przyjętej konwencji modularnej, otrzymujemy
 $\mu(I_g(A))=\mu(Ag^{-1})=\Delta(g)^{-1}\mu(A)$,
 co daje pierwszy wzór.
 Dla zwartego $K$ o dodatniej skończonej mierze
@@ -2029,8 +2088,8 @@ można obliczyć bezpośrednio przez liniową zamianę zmiennych.
 \begin{wniosek}[Moduł gładkiego automorfizmu grupy Liego]
 \label{it:cor:haar-lie-automorphism}
 Jeżeli $G$ jest skończenie wymiarową grupą Liego,
-a $T$ jej gładkim automorfizmem z gładką odwrotnością,
-to
+a $T:G\to G$ jej gładkim automorfizmem z gładką odwrotnością,
+to dla różniczki $\mathrm dT_e:T_eG\to T_eG$ zachodzi
 \[
  c_T=|\det(\mathrm dT_e)|.
 \]
@@ -2067,7 +2126,9 @@ Dla grupy $(\mathbb R^d,+)$ i odwracalnej macierzy
 $A\in\mathbb R^{d\times d}$ automorfizm $T_A(x)=Ax$
 spełnia $c_{T_A}=|\det A|$ na mocy twierdzenia
 \atlasref{ME-13::thm:linear-change-13}{ME-13: liniowa zamiana zmiennych} (lub wniosku
-\ref{it:cor:haar-lie-automorphism}). Zatem
+\ref{it:cor:haar-lie-automorphism}). Zatem dla nieujemnej
+borelowskiej $f:\mathbb R^d\to[0,\infty]$ lub bezwzględnie
+całkowalnej $f:\mathbb R^d\to\mathbb K$ względem $\lambda_d$
 \[
  \int_{\mathbb R^d} f(Ax)\,\mathrm d\lambda_d(x)
  =|\det A|^{-1}\int_{\mathbb R^d} f(y)\,\mathrm d\lambda_d(y).

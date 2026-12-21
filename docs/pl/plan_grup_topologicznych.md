@@ -292,3 +292,7 @@ całkowitych p-adycznych dają wskazane skończone ilorazy topologiczne.
 ### GRTOP-07: wspólny E3/DG-01 i odczyt poprawek
 
 [Raport](../../audits/topological_groups/2026-12-21-GRTOP-07-E3-DG01.md) obejmuje dowody, przykłady i lokalną kontrolę czterech poprawek: konwencja regularności i pokrycia, doprecyzowanie dowodu jednoznaczności, hipotezy o topologii w przykładach oraz obliczenia trygonometryczne i radialne. Oba manifesty zgodne, 30 testów zaliczonych; lokalny PDF ma 60 stron. Następnie wspólny S3/R3 (DK-01). Bez formalnego odbioru i scalenia.
+
+### GRTOP-07: S3/R3 i odczyt poprawek
+
+[Raport](../../audits/topological_groups/2026-12-21-GRTOP-07-S3-R3.md) zamyka lokalne poprawki definicji, dziedzin, warunków całkowalności oraz kontekstu wzorów i przykładów. Oba manifesty zgodne, 30 testów zaliczonych; lokalny PDF ma 61 stron. Następnie odbiór techniczny GRTOP i migracji dawnego ME-23 względem ITER6, z odsyłaczami, manifestami i artefaktami. Bez ponawiania matematyki niezmienionych jednostek i bez scalenia przed przejściem bramek.
