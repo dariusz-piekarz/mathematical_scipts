@@ -381,6 +381,22 @@ class RoutingTests(unittest.TestCase):
                 self.assertEqual(len(callers), 1)
                 self.assertIn("      statuses: write", callers[0], target)
         for group, ids in GROUPS.items():
+            if group in {"glr", "grtop"}:
+                book, workflow = {
+                    "glr": ("lie_groups", "lie-groups-validation.yml"),
+                    "grtop": ("topological_groups", "measure-theory-ch23.yml"),
+                }[group]
+                self.assertEqual(ids, (book,))
+                source = (WORKFLOWS / workflow).read_text(encoding="utf-8")
+                block = re.search(r"^  pull_request:\n((?:    [^\n]*\n)+)", source, re.M)
+                self.assertIsNotNone(block, workflow)
+                for path in (f"'chapters/pl/{book}/**'", f"'catalog/{book}_manifest.json'"):
+                    self.assertIn(path, block[1], workflow)
+                self.assertIn("biblioteka-matematyczna-iteracja-6", block[1])
+                self.assertIn("latexmk -pdf", source)
+                self.assertIn(f"{book}.tex", source)
+                self.assertNotIn(f"./.github/workflows/{workflow}", router)
+                continue
             if group == "az1":
                 # AZ I retains its dedicated full validation on ordinary and
                 # structural changes; a reusable router call would duplicate it.
