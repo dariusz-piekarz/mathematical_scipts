@@ -270,3 +270,5 @@ całkowitych p-adycznych dają wskazane skończone ilorazy topologiczne.
 ### GRTOP-04: wspólny E3/DG-01 i odczyt poprawek
 
 [Raport](../../audits/topological_groups/2026-12-21-GRTOP-04-E3-DG01.md) dokumentuje odczyt rozdziału i trzy lokalne poprawki: jawne użycie wyboru w dowodzie Tichonowa, status topologiczny ilorazu przez składową jedynki i przykład okręgu pomnożonego przez grupę Kleina. Bez zmiany twierdzeń. Następnie jeden wspólny S3/R3 (DK-01). Bez formalnego odbioru i scalenia.
+
+[Odczyt S3/R3](../../audits/topological_groups/2026-12-21-GRTOP-04-S3-R3.md) i lokalna kontrola czterech zakresów zakończone. Doprecyzowano topologie na przestrzeniach warstw, oznaczenia i bazę produktu, rodzinę zbiorów domkniętych i definicję ultrafiltru oraz topologie przy spójnych przeciwobrazach. Następnie GRTOP-05, wspólny E3/DG-01. Odbiór techniczny i formalne statusy po integracji pozostają otwarte.
