@@ -125,3 +125,6 @@ ultrafiltrów na czynnikach, doprecyzowano włókna ograniczonej
 projekcji oraz zapis uniwersalnego rozkładu przez składową jedynki.
 W przykładach wyjaśniono niezwartość prostej i wskazano wcześniejszą
 definicję dyskretnej grupy Kleina.
+
+Po powtórnej recenzji 02–04 doprecyzowano pierwsze użycia domknięcia,
+warunku T1 i odwzorowania otwartego oraz konwencję oznaczeń w 04.
