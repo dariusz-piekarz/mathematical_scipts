@@ -65,7 +65,7 @@ Poniższa tabela rozdziela kolejność czytania i tworzenia od stabilnego identy
 | 39 | AZ1-39 | Rozkład wartości | Schottky, Picard mały i wielki, Montel z wartościami pomijanymi, Phragmén–Lindelöf; 14,27,38 |
 | 40 | AZ1-40 | Teoria Nevanlinny | Charakterystyka, pierwsze i drugie twierdzenie główne, lemat logarytmicznej pochodnej, relacja defektów; 15,38–39 |
 | 41 | AZ1-41 | Przestrzeń funkcji holomorficznych | O(Ω), topologia zbieżności na zwartych, Fréchet, operatory; TO-18, AF,11,27 |
-| 42 | AZ1-42 | Przestrzenie Hardy'ego | H^p na dysku, granice radialne i nietangencjalne, Fatou, Hardy–Littlewood, F. i M. Riesz, Privalov; ME,HA,20,41 |
+| 42 | AZ1-42 | Przestrzenie Hardy'ego | H^p na dysku, granice radialne i niestyczne, Fatou, Hardy–Littlewood, F. i M. Riesz, Privalov; ME,HA,20,41 |
 | 43 | AZ1-43 | Faktoryzacja Hardy'ego | Warunek Blaschkego, funkcje wewnętrzne i zewnętrzne, czynnik osobliwy, klasy Nevanlinny i Smirnowa; 38,42 |
 | 44 | AZ1-44 | Przestrzenie Bergmana i jądra | A^p, ewaluacja, jądra Bergmana/Szegő, wzory transformacji, rzuty; OP-25,42 |
 | 45 | AZ1-45 | Interpolacja holomorficzna | Interpolacja bez ograniczeń (Weierstrass/Mittag-Leffler), klasa Schura, rekurencja Schura, twierdzenie Nevanlinny–Picka, rozwiązania ekstremalne i jednoznaczność, parametryzacja, wielokrotności, Carathéodory–Fejér, wersja macierzowa; OP-21/25 (rozliczyć właściciela),26,36–37,42–44 |
@@ -3445,3 +3445,10 @@ Raport `audits/complex_analysis_i/2026-12-21-AZ1-45-layout-repair.md`. CI 507504
 Raport `audits/complex_analysis_i/2026-12-21-AZ1-45-final-scope.md`. Kandydat `acacc14ad3a00d688f30d7a0dc061e4a27f3a8ea`, rodzic `76f30a61ad9dc96ee6bb3a4dd25b8d109948e3cc`, aktywny blob `d54d87f30457db5167f630e0f0b9bee11414b60a`. 12/12 właścicieli i wpisów M/E zgodnych; zachowano niezwiązane delty HA-23 i DG4-15. DG-01 verified (22/22, 15/15, tekst), E3 (2/2 i rachunki w tekście), DK-01 (R3/S3 22/22, tekst 6/6), R/CI/PDF PASS w zakresie AZ I. CI 50806104750 90/90, manifest 50806105046 PASS, resolver 50806104751 0 nierozwiązanych, globalna bramka terminologii archiwalnego DG/TD FAIL. PDF 17440228211, 655 stron; wygląd 20/20 stron 45 + 2 sąsiednie, brak overfull, stabilne AUX/TOC. Wycofano zgodny nieaktywny szkic, regresja 3/3 PASS. Globalne S nadal otwarte; AZ1-40 ma odrębną otwartą formalizację. 49/50 aktywnych; bez ponawiania matematyki ani kompilacji.
 
 **AZ1-46 — Następnie:** rozpoznanie i przygotowanie teorii H-infinity (miary/zanurzenie Carlesona, interpolacja nieskończona, korona), rozliczenie właścicieli i AZ1-42–45.
+
+
+### 21.12.2026 — AZ1-46: rozpoznanie i przygotowanie, partia 1
+
+Właściciel: czat AZ I, wyłącznie `drafts/pl/complex_analysis_i/46-zaawansowana-teoria-h-infinity.tex`, lokalny plan i raporty AZ1-46. Raport `audits/complex_analysis_i/2026-12-21-AZ1-46-preparation-part1.md`. Baza `2b27aff13801c5737b9b28a6705e92f7af2ce15d`, rodzic `4bd7adb2f5b11b41d978c04bd88fe3f0f7c73640`, szkic `a0e8932731d425518c40b297a62c97e6c0005a91` (276 wierszy). Przygotowano wprowadzenie oraz §1: okna i miary Carlesona, pełne kryterium zanurzenia H^p dla 0<p<infinity oraz równoważny warunek testowy jądra, z dowodem. 50/50 lokalnych źródeł zgodnych z bazą, 4 etykiety, 5/5 kwalifikowanych, skaner 0 kandydatów, self-test PASS. Dwa niezwiązane commity HA-23 i DG4-15 zachowane; bez zmiany M/E (ponowny odczyt pełnych rejestrów na rodzicu nie zakończył się). 49/50 aktywnych; szkic nieaktywny, bez CI/PDF i statusów. Uzgodniono również bieżącą tabelę terminologiczną (granice niestyczne w AZ1-42). 
+
+**AZ1-46 — Następnie:** §2 — interpolacja nieskończona: Pick/Montel, jednostajna separacja iloczynowa, miara dyskretna Carlesona i jądra Szegő; potem §3 — pełny dowód twierdzenia o koronie z potrzebnymi oszacowaniami.
