@@ -136,3 +136,22 @@ Od GLR-05 w tym skrypcie po szkicu wykonujemy dwa odczyty naprawcze: pierwszy ca
 | Blok hiperboliczny i dwuwymiarowy rachunek | Przykłady macierzowe dla późniejszej geometrii | Bez wykładu geometrii modelowej i rzutowej; ogólny rozkład Iwasawy grup półprostych zostaje poza tym rozdziałem. |
 
 **Stan:** szkic `drafts/pl/lie_groups/10-rozklady-polarne-cartana-i-iwasawy.tex` zapisany. Następnie dwa audyty naprawcze. Rozdział GLR-11 zostaje właścicielem izotropii, metryk niezmienniczych i dalszych narzędzi na G/H.
+
+## GLR-01–10 — celowana rewizja przejść dowodowych (2026-12-21)
+
+Podstawa odczytu: `50a6ed53d84fb65edb391bff673fd816f7f13318`. Na życzenie autora przejrzano wszystkie 43 wyodrębnione dowody, uzasadnienia w tekście i przykłady. Nowe wyniki w GLR mają mieć uzasadnione przejścia; wcześniejsze wyniki mają dokładny odsyłacz i jawne zastosowanie, bez kopiowania ich dowodów. Zmieniono tylko wskazane miejsca; etykiet, twierdzeń i zakresu nie zmieniano. Nie nadawano certyfikatów produkcyjnych.
+
+| Rozdział | Dowody | Wynik odczytu | Blob po rewizji |
+| --- | ---: | --- | --- |
+| GLR-01 | 4 | Regularność przeciwobrazu, grupy specjalne i przypadek symplektyczny; dokładny cel DG-01. | `5a7d58e22175d8d8148e8591726937882c61d3d3` |
+| GLR-02 | 4 | Pola, nawias, różniczka homomorfizmu, Ad–ad i Maurer–Cartan; bez zmiany. | `8929d832d2faaaada4c07be93761fcd6bc169010` |
+| GLR-03 | 4 | BCH: stopnie parametru, skąd biorą się nawiasy i dlaczego indukcja się zamyka. | `4a79646186bc04fb09af2f9825e991483badcbe2` |
+| GLR-04 | 5 | Podgrupa immersyjna: wyprowadzenie zmiany współrzędnych zamiast samego wzoru. | `7b7f22349c918b3f0c714ae50b03a3b94288b4a8` |
+| GLR-05 | 5 | Iloraz: kierunki porównania dwóch struktur i rachunek zgodności trywializacji z działaniem. | `388d6dd138febda4ef71ad73894f8cf6f39f8353` |
+| GLR-06 | 4 | Nakrycia pośrednie: porównanie dwóch podniesień mnożenia; jądro sprzężenia kwaternionowego. | `ca7a60d339ce5f0d5e67bdac2bb27e277df1f288` |
+| GLR-07 | 4 | Lie III: różniczka immersji, następnie różniczka nakrycia; dokładne odsyłacze do użytych twierdzeń. | `cc7faec1016b64cd7727f2c828775b3270afbb38` |
+| GLR-08 | 3 | Indukcje w obu szeregach, lokalne tożsamości wielomianowe i mnożenie w rozkładzie Leviego; rachunek w Nil. | `376d424aa896f55cd092e5d2fabd2f4f15bc5a12` |
+| GLR-09 | 5 | Koszul: trzy składniki, znak i przejście do koneksji; dokładny odsyłacz do wolności podgrupy i argument w przykładzie Weyla. | `6a76accc0449f0b0d688768f3064eae2a8cc55c5` |
+| GLR-10 | 5 | Całka skalarna dla logarytmu, pochodna rezolwenty i jawna odwrotność rozkładu Cartana. | `f4455d6641c94d5a7750cd3206939407dccc0326` |
+
+Nowy zewnętrzny odsyłacz w GLR-09 wskazuje istniejący dowód w AT-02 (`def:at-wolna-prezentacja`). W GLR-01 ponowiono istniejący cel DG-01, a nowe cele wewnętrzne w GLR-07 i GLR-10 już istnieją w tomie. Lokalna kontrola powtórzona dla zmienionych miejsc; zgłoszenie do produkcyjnego Readera i CI nie jest częścią tej rewizji. Podgląd 41-stronicowy wysłany przed rewizją pozostaje osobną migawką.
