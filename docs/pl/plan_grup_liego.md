@@ -1,6 +1,6 @@
 # Grupy Liego — plan prowadzony rozdział po rozdziale
 
-Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotowujemy GLR-08. Gałąź robocza, bez aktywacji w katalogu i bez zmian właścicieli źródeł. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
+Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotowujemy GLR-09. Gałąź robocza, bez aktywacji w katalogu i bez zmian właścicieli źródeł. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
 
 ## GLR-01 — Grupy Liego i podstawowe grupy macierzowe
 
@@ -114,3 +114,14 @@ Od GLR-05 w tym skrypcie po szkicu wykonujemy dwa odczyty naprawcze: pierwszy ca
 | Przykład U(2) | Klasyczne grupy macierzowe z GLR-01 | Pokazano wspólny element centralny czynników mimo rozłączności algebr; bez klasyfikacji grup zwartych. |
 
 **Stan:** szkic `drafts/pl/lie_groups/08-grupy-nilpotentne-rozwiazalne-i-rozklad-leviego.tex` zapisany. Dwa audyty naprawcze, E3/DG-01, R3/S3 i lokalny odbiór techniczny są zapisane. Zgodnie z decyzją autora powrót do GLR-02 wykonano po lokalnym odbiorze ósemki. Następny rozdział: GLR-09.
+
+## GLR-09 — Zwarte grupy Liego, maksymalne torusy i grupa Weyla
+
+| Materiał | Zweryfikowany właściciel | Decyzja dla GLR-09 |
+|---|---|---|
+| Unormowana miara Haara i uśrednianie | GRTOP-07 na aktualnym ITER6, blob `fc8b306d0c970d7c572534cb7703c98de491eb0a`; GRTOP-11 ma analogiczne uśrednianie dla reprezentacji | Odsyłacz do jednoznaczności miary i krótki rachunek dla Ad; nie powtarzamy teorii Haara ani Petera–Weyla. Przy izolowanym odbiorze na starszej bazie źródło GRTOP-07 trzeba pobrać z ITER6 po PR #84. |
+| Koszul, Hopf–Rinow i Bonnet–Myers | DG-12 `f48e3bf423b972633da5ea1c541e955cacf11a0c`, DG-13 `f5709468c5d9b0cf15dd436f8feacd606f147a33`, DG-14 `9c37b778ec2f2723b6fee36def1ee5a7afc9af15` | Użyto do wzoru na geodezyjne metryki obustronnie niezmienniczej i zwartości jednospójnej realizacji półprostej. |
+| Układy pierwiastków i grupy Weyla | LIE-01, blob `67d72215e00f3b20eb84e56bc9b530651f6e9a57` | Wyłącznie odsyłacz do algebrowej teorii; tu normalizator torusa, sprzężoność w grupie i krata okresów. |
+| Nakrycia centralne, Lie III | GLR-06/07 | Rozwinięto globalną postać `(torus × zwarta grupa półprosta)/F` i dwie kraty wynikające z jądra nakrycia. |
+
+**Stan:** szkic `drafts/pl/lie_groups/09-zwarte-grupy-liego-maksymalne-torusy-i-grupa-weyla.tex` zapisany. Następnie dwa audyty naprawcze. Zaległy techniczny ogląd GLR-04–07 nie wstrzymuje szkicu.
