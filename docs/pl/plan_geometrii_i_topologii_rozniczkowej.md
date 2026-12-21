@@ -378,3 +378,7 @@ Wskazówki źródłowe, nie odbiory twierdzeń: [Larson, surgery on tori](https:
 ### Etap 54 — DG4-15: przygotowanie zakończone
 
 [Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/DG4-15-przygotowanie-02.md): wzór liczbowy K² przy sumie symplektycznej i zależność pełnej klasy od danych sklejenia (ograniczenia na składniki i dokładność Mayera–Vietorisa), trzy przypadki twierdzenia Ushera, relatywna minimalność rozwłóknień i modele E(n). 938 wierszy, 17 jednostek, 11 dowodów, 6 sekcji, 18 etykiet, 15/15 lokalnych i 29/29 kwalifikowanych odsyłaczy źródłowo; 8 bezpośrednich zależności. Blob `33bf361adf57454bdf30c5abae2daae7abab66d5`. Bez ponawiania historycznych audytów, formalizacji, aktywacji i CI/PDF. Następnie jeden audyt naprawczy DG4-15, E3/DG-01, S3/R3, izolowany odbiór techniczny.
+
+### Etap 55 — DG4-15: audyt naprawczy zakończony
+
+[Raport](../../sources/pl/dg_td_split_2026_12_16/expansion_4d_surgery/DG4-15-audyt-naprawczy.md): odczyt 17/17 jednostek, 11/11 dowodów i tekst ciągły 6/6 sekcji. 21 lokalnych grup napraw: stopień lokalny przecięcia, orientacje i parowania, klasy kanoniczne i ograniczenia, relatywna minimalność, argument Ushera i identyfikacja włókien E(n). 1027 wierszy, 18/18 etykiet, 15/15 lokalnych i 29/29 kwalifikowanych odsyłaczy źródłowo; 8/8 zależności niezmienionych. Blob `b69dbf79f0574bfb0a8a58661e01499ae22a0481`. Bez ponawiania historycznych audytów, formalizacji, aktywacji i CI/PDF. Następnie jeden wspólny E3/DG-01.
