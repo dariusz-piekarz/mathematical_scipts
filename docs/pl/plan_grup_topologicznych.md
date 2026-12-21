@@ -260,3 +260,7 @@ całkowitych p-adycznych dają wskazane skończone ilorazy topologiczne.
 [Raport](../../audits/topological_groups/2026-12-21-GRTOP-02-E3-DG01.md) dokumentuje sprawdzenie rozdziału i trzy lokalne poprawki: bazę Sorgenfreya, miejsce przekątnej w dowodzie o centralizatorach oraz kontekst sekcji o podgrupach. Nie zmieniono twierdzeń ani odsyłaczy. Następnie jeden wspólny S3/R3 (DK-01). Bez formalnego odbioru i scalenia.
 
 [Odczyt S3/R3](../../audits/topological_groups/2026-12-21-GRTOP-02-S3-R3.md) i lokalna kontrola pięciu poprawek zakończone. Definicje otoczenia, bazy i regularności są jawne; kontekst i kwantyfikatory doprecyzowano bez zmiany twierdzeń. Następnie GRTOP-03, wspólny E3/DG-01. Odbiór techniczny i formalne statusy po integracji pozostają otwarte.
+
+### GRTOP-03: wspólny E3/DG-01 i odczyt poprawek
+
+[Raport](../../audits/topological_groups/2026-12-21-GRTOP-03-E3-DG01.md) dokumentuje odczyt rozdziału i trzy lokalne poprawki: zmianę reprezentanta w przykładzie S3, opis okręgu jako ilorazu oraz aksjomaty działania na warstwach. Bez zmiany twierdzeń. Następnie jeden wspólny S3/R3 (DK-01). Bez formalnego odbioru i scalenia.
