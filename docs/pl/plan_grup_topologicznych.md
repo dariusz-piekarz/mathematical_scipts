@@ -376,3 +376,25 @@ W całym GRTOP zwykłą funkcję między przestrzeniami nazywamy odwzorowaniem, 
 [Audyt E3/DG-01 i odczyt poprawek GRTOP-10](../../audits/topological_groups/2026-12-21-GRTOP-10-E3-DG01.md): zapisano rachunek samosprzężoności operatora i rozpisano niezależność od mianownika w globalnym podniesieniu. Następnie wspólny S3/R3.
 
 [Audyt S3/R3 i sprawdzenie poprawek GRTOP-10](../../audits/topological_groups/2026-12-21-GRTOP-10-S3-R3.md): poprawiono zapis części rzeczywistej, kontekst topologiczny restrykcji i typ odwzorowania przy rozszczepieniu. Następnie odbiór techniczny w próbnym składzie 01–10; bez scalenia do ITER6.
+
+
+## GRTOP-11 — reprezentacje grup zwartych
+
+[Szkic](../../drafts/pl/topological_groups/11-reprezentacje-grup-zwartych.tex) na gałęzi draft/grtop-11-reprezentacje-zwartych, przydział Cody.
+Baza źródeł: `b586f843804df1c399e354896b571b0a4a2d0870`; późniejszy lokalny raport techniczny GRTOP-10
+nie zmienia źródeł. Rozdział nie jest włączony do mastera i nie
+zmienia manifestów. Własności miary Haara pozostają w GRTOP-07.
+TR-01 i TR-02 są właścicielami klasycznej teorii reprezentacji
+skończonych; tu uogólniamy uśrednianie na zwarte grupy topologiczne
+i określamy konsekwencje dla topologii grupy. GRTOP-10 pozostaje
+właścicielem charakterów i dualności abelowej. Materiał porównawczy:
+[P. Etingof, Representations of Compact Topological Groups](https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/resources/mit18_755_s24_lec11_pdf/).
+
+Części rozdziału: reprezentacje ciągłe, unitarność z uśredniania
+miarą Haara, pełna redukowalność, lemat Schura i ortogonalność
+współczynników; przykład O(2); rozdzielanie punktów przez reprezentacje,
+twierdzenie Petera–Weyla w postaci współczynnikowej oraz odzyskanie
+topologii zwartej grupy z reprezentacji. W kroku spektralnym
+uwzględnia się nieprzemienność, nie przenosi jednoczesnej
+diagonalizacji z GRTOP-10. Następnie audyt naprawczy GRTOP-11.
+Bez scalenia do ITER6.
