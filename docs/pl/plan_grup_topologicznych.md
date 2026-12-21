@@ -1,7 +1,14 @@
 # Grupy topologiczne — plan skryptu i szkic do recenzji
 
-Cel: samodzielny rdzeń teorii grup topologicznych. Miara Haara,
-reprezentacje i struktura grup Liego nie należą do rdzenia.
+Cel: samodzielny skrypt z teorii grup topologicznych, nie kurs
+przygotowawczy do grup Liego ani teorii reprezentacji. Własności
+topologiczne badamy razem z ich konsekwencjami algebraicznymi.
+Definicje, potrzebne fakty pomocnicze, dowody głównych wyników
+oraz przykłady i kontrprzykłady umieszczamy w skrypcie; odsyłacze
+do AA i GT prowadzą do szerszego omówienia, a nie zastępują
+argumentów potrzebnych w głównym toku. W rozdziałach 01–02
+podajemy wymagane minimum algebry i topologii ogólnej przy
+pierwszym użyciu; dłuższe fakty ogólne można zebrać w dodatku.
 
 [Skład szkicu](../../books/pl/topological_groups_draft.tex) używa
 szkieletu składu samodzielnego rozdziału [GT-24](../../books/pl/general_topology_ch24.tex).
@@ -16,11 +23,16 @@ Do czasu decyzji o aktywacji skrypt nie jest wpisany do katalogu produkcyjnego.
 | 02 | Topologia przy jedynce: mnożenie, odwracanie, translacje, sprzężenia, warunki lokalne i ciągłość homomorfizmów. Domknięcia podgrup oraz podgrupy otwarte. | [Szkic](../../drafts/pl/topological_groups/02-topologia-grup-przy-jedynce.tex) na podstawie GT‑24, sekcje 1–3; zależności GT‑03/04/05, bez części jednostajnej. |
 | 03 | Przestrzeń warstw, topologia ilorazowa, grupa ilorazowa, działania ciągłe. Otwarta projekcja, Hausdorffowość, przejście od orbit do przestrzeni jednorodnych. | [Szkic](../../drafts/pl/topological_groups/03-przestrzenie-warstw-i-ilorazy.tex) na podstawie GT‑24, sekcja 4. Przykłady rozdzielają normalność od domkniętości oraz topologię warstw od topologii orbity. |
 | 04 | Zwartość, zwartość lokalna i spójność. Podgrupy domknięte, iloczyny i przestrzenie warstw; składowa jedynki i całkowicie niespójny iloraz. | GT‑24, końcówka sekcji 4 i sekcja 5; GT‑07/08/14. Dla iloczynów lokalnie zwartych jawnie rozróżnić przypadek skończony od nieskończonego. |
-| 05 | Lewa i prawa struktura jednostajna, metryzowalność Birkhoffa–Kakutaniego i zupełność lokalnie zwartych grup Hausdorffa. | GT‑24, sekcje 6–7; GT‑12/13. Uzupełnić krótki dowód przez ogon sieci Cauchy'ego w przesuniętym zwartym otoczeniu. Bez konstrukcji ogólnych uzupełnień. |
+| 05 | Lewa, prawa i dwustronna struktura jednostajna; metryzowalność Birkhoffa–Kakutaniego; zupełność i uzupełnienie Raikova. | GT‑24, sekcje 6–7; GT‑12/13. Rozróżnić zupełność lewej i dwustronnej struktury jednostajnej. Wyjaśnić, jak działania grupowe przedłużają się do uzupełnienia dwustronnego. |
+| 06 | Struktura grup lokalnie zwartych: własność Baire’a i twierdzenie o otwartym homomorfizmie; małe zwarte podgrupy otwarte w przypadku całkowicie niespójnym; grupy profinitywne. | Ująć twierdzenie van Dantziga i opisać grupy zwarte całkowicie niespójne jako granice odwrotne grup skończonych; przykłady \(\mathbb Z_p\) i produktów grup skończonych. Bez wchodzenia w klasyfikację grup Liego. |
+| 07 | Miara Haara jako własność grup lokalnie zwartych: istnienie i jednoznaczność z dokładnością do skali, miara lewa i prawa, funkcja modularna, przypadek zwarty i dyskretny. | Zbudować samodzielną prezentację podstaw, z pełnym dowodem twierdzenia Haara w rozdziale lub dodatku. ME‑23 jako rozwinięcie teorii miary, HA‑25 i TR jako dalsze zastosowania. |
 
-Po rdzeniu: odesłania do ME‑23 (Haar), HA‑25 (splot i reprezentacja
-regularna) oraz TR (reprezentacje grup zwartych). Nie kopiować dowodów tych
-wyników do rdzenia. Kolejne numery oznaczają plan, nie napisane rozdziały.
+Grupy Liego, analiza harmoniczna i reprezentacje są dalszymi
+zastosowaniami, a nie kryterium doboru treści. Po 07 wystarczą krótkie
+odesłania. Rozdziały 04–07 są planowane, nie są jeszcze napisane.
+
+Materiały porównawcze do 06: [L. Kramer, *Topological Groups*, sekcja o grupach lokalnie zwartych](https://www.uni-muenster.de/AGKramer/content/ch1.pdf)
+oraz [G. Willis, wykłady o twierdzeniu van Dantziga](https://www.fields.utoronto.ca/programs/scientific/13-14/harmonicanalysis/slides/Lec1.pdf#page=4).
 
 ## Przekazanie do recenzji Sol
 
@@ -76,3 +88,7 @@ ciągłe i warunki identyfikacji topologii orbity. Przykłady:
 od topologii warstw. Ogólne wyniki o zachowaniu zwartości i zwartości
 lokalnej przez przestrzenie warstw należą do 04. Rozdziały 01–02 bez
 zmian; 03 pozostaje szkicem recenzenckim, bez formalnych odbiorów.
+
+Po recenzji 03 dodano uniwersalny iloraz Hausdorffa
+\(G/\overline N\) wraz z zastosowaniem do \(\mathbb R/\mathbb Q\)
+oraz kryteria otwartości i domkniętości podgrup ilorazu.
