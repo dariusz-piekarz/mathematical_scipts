@@ -104,6 +104,14 @@ nowych formalnych statusów.
 | `02-topologia-grup-przy-jedynce.tex` | `bd0ebd2b7771453cb0a814d7790d76f1ef7750a4` | `0cbc1cd074d81c17b8a3f4178b9b44e8f9efd09c` |
 | `05-struktury-jednostajne-i-zupelnosc.tex` | `4e0fd7ff98522d890e9c309110223b87a19ef242` | `e331ee04e3d61e5cd421e642bc731f4c004d5225` |
 
+Po korekcie terminologii lokalny odczyt na połączonym drzewie
+(`e6f487c9e49f0e9cea126e59acbe6fb92cdf3fc5`) przeszedł
+routing, pełną bramkę odsyłaczy i terminologię (zero blokad).
+Skład HA ujawnił trzy wcześniejsze brakujące importy AUX z DT.
+Uzupełniono listę importów w masterze HA. Nie zmieniono etykiet
+ani tekstu rozdziałów w tej poprawce technicznej. Odbiór
+produkcyjny i statusy formalne pozostają odrębne.
+
 Materiały porównawcze do 06: [L. Kramer, *Topological Groups*, sekcja o grupach lokalnie zwartych](https://www.uni-muenster.de/AGKramer/content/ch1.pdf)
 oraz [G. Willis, wykłady o twierdzeniu van Dantziga](https://www.fields.utoronto.ca/programs/scientific/13-14/harmonicanalysis/slides/Lec1.pdf#page=4).
 
