@@ -42,7 +42,7 @@ Etap 1 pozostaje celowo poza katalogiem aktywnych książek Atlasu. Nie jest to 
 - RRC i AF pozostają nietknięte. Kompilacja i przełączenie katalogu nadal do wykonania.
 
 ## Etap 4 — teoria miary i dystrybucje
-- Rozdział 33: splot na grupach lokalnie zwartych z ME-23, algebra L1, modularność, nierówność Younga L1 × Lp i dowód przedłużenia bez założenia sigma-skończoności. Konstrukcja miary Haara i jej własności pozostają w ME.
+- Rozdział 33: splot na grupach lokalnie zwartych z GRTOP-07, algebra L1, modularność, nierówność Younga L1 × Lp i dowód przedłużenia bez założenia sigma-skończoności. Konstrukcja miary Haara i jej własności pozostają w ME.
 - Rozdział 34: wzór skoku przez hiperpowierzchnię, skok strumienia, przeszkoda Schwartza i rozbieżność kwadratów aproksymacji delty z RRC-07. Nie przenoszono zastosowań do praw zachowania. Zachowano wszystkie etykiety źródłowe w ME/RRC; nowe mają prefiks dt.
 - Do dalszej kontroli: lokalna aproksymacja w Lp, słabe pochodne, lemat Weyla jako zastosowanie PDE, porównanie szczegółów Fourier i zależności katalogowe. Kompilacja wciąż do potwierdzenia.
 

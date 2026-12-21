@@ -105,7 +105,7 @@ PREAMBLES = {'AA':'abstract_algebra','AP':'commutative_algebra','TR':'representa
              'TG':'galois_theory','TOP':'algebraic_topology','KAT':'category_theory','DG':'differential_geometry_and_topology',
              'DT':'distribution_theory','HA':'harmonic_analysis','FA':'functional_analysis','OP':'operator_theory',
              'GT':'general_topology','GW':'graph_and_knot_theory','LA':'linear_algebra','TS':'control_theory',
-             'LST':'logic_and_set_theory','MMT':'metamathematics','NCL':'nonclassical_logic','ME':'measure_theory',
+             'LST':'logic_and_set_theory','MMT':'metamathematics','NCL':'nonclassical_logic','ME':'measure_theory','GRTOP':'topological_groups',
              'GMT':'geometric_measure_theory','MOD':'model_theory','PDE':'partial_differential_equations',
              'P1':'probability_volume_i','P2':'probability_volume_ii','P3':'probability_volume_iii','P4':'probability_volume_iv',
              'AM1':'mathematical_analysis_i','AM2':'mathematical_analysis_ii','RTPC':'extended_differentiation_integration',

@@ -20,7 +20,7 @@ EXPECTED = {
               "GT-14::def:topog-baire-lokalna-zwartosc"},
     "ME-21": {"FA-12::thm:riesz-markov12"},
     "ME-22": {"FA-08::def:slaba-gwiazdka", "GT-19::def:topog-polskie"},
-    "ME-23": {"GT-24::def:topog24-group", "GT-14::def:topog-baire-lokalna-zwartosc"},
+    "GRTOP-07": {"GT-24::def:topog24-group", "GT-14::def:topog-baire-lokalna-zwartosc"},
     # Vector measure material is consolidated in RTPC, not a second ME volume.
     "RTPC-27": {"ME-08::thm:vitali-l1", "ME-12::thm:fubini-12"},
     "RTPC-28": {"GMT-02::thm:lebesgue-diff-25"},

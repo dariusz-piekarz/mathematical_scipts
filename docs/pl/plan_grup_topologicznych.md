@@ -10,37 +10,36 @@ argumentów potrzebnych w głównym toku. W rozdziałach 01–02
 podajemy wymagane minimum algebry i topologii ogólnej przy
 pierwszym użyciu; dłuższe fakty ogólne można zebrać w dodatku.
 
-[Skład szkicu](../../books/pl/topological_groups_draft.tex) używa
+[Skład szkicu](../../books/pl/topological_groups.tex) używa
 szkieletu składu samodzielnego rozdziału [GT-24](../../books/pl/general_topology_ch24.tex).
 Treściowym szkieletem dalszych rozdziałów jest
 [kanoniczny GT-24](../../chapters/pl/general_topology/24-grupy-topologiczne-i-przestrzenie-jednorodne.tex).
 Nie wycinamy go z Topologii ogólnej i nie zmieniamy jego etykiet.
-Do czasu decyzji o aktywacji skrypt nie jest wpisany do katalogu produkcyjnego.
+Wpis katalogowy wprowadzono na gałęzi recenzenckiej w ramach migracji Haara; nie oznacza to odbioru produkcyjnego ani E3/DG-01.
 
 | Nr roboczy | Zakres | Źródło i dalsza praca |
 |---|---|---|
-| 01 | Algebra potrzebna dalej: podgrupy i translacje, warstwy, normalność i podgrupy charakterystyczne, normalny rdzeń, rozkład homomorfizmu przez jądro, orbity i stabilizatory. | [Szkic](../../drafts/pl/topological_groups/01-algebra-potrzebna-w-teorii-grup-topologicznych.tex) na podstawie AA‑01/02/03/06; do recenzji Sol. |
-| 02 | Topologia przy jedynce: mnożenie, odwracanie, translacje, sprzężenia, warunki lokalne i ciągłość homomorfizmów. Domknięcia podgrup oraz podgrupy otwarte. | [Szkic](../../drafts/pl/topological_groups/02-topologia-grup-przy-jedynce.tex) na podstawie GT‑24, sekcje 1–3; zależności GT‑03/04/05, bez części jednostajnej. |
-| 03 | Przestrzeń warstw, topologia ilorazowa, grupa ilorazowa, działania ciągłe. Otwarta projekcja, Hausdorffowość, przejście od orbit do przestrzeni jednorodnych. | [Szkic](../../drafts/pl/topological_groups/03-przestrzenie-warstw-i-ilorazy.tex) na podstawie GT‑24, sekcja 4. Przykłady rozdzielają normalność od domkniętości oraz topologię warstw od topologii orbity. |
-| 04 | Zwartość, zwartość lokalna i spójność. Podgrupy domknięte, iloczyny i przestrzenie warstw; składowa jedynki i całkowicie niespójny iloraz. | [Szkic](../../drafts/pl/topological_groups/04-zwartosc-i-spojnosc.tex): zwartość w obie strony dla warstw, kryterium dla dowolnych produktów, składowa jedynki i własność jej ilorazu. |
-| 05 | Lewa, prawa i dwustronna struktura jednostajna; metryzowalność Birkhoffa–Kakutaniego; zupełność i uzupełnienie Raikova. | [Szkic](../../drafts/pl/topological_groups/05-struktury-jednostajne-i-zupelnosc.tex): pełny dowód metryzowalności, rozróżnienie zupełności i konstrukcja uzupełnienia dwustronnego. |
-| 06 | Struktura grup lokalnie zwartych: własność Baire’a i twierdzenie o otwartym homomorfizmie; twierdzenie van Dantziga; grupy proskończone. | [Szkic](../../drafts/pl/topological_groups/06-grupy-lokalnie-zwarte-i-proskonczone.tex): normalny rdzeń z 01 i skończone ilorazy dyskretne z 03 wykorzystano w opisie zwartej grupy całkowicie niespójnej. |
+| 01 | Algebra potrzebna dalej: podgrupy i translacje, warstwy, normalność i podgrupy charakterystyczne, normalny rdzeń, rozkład homomorfizmu przez jądro, orbity i stabilizatory. | [Szkic](../../chapters/pl/topological_groups/01-algebra-potrzebna-w-teorii-grup-topologicznych.tex) na podstawie AA‑01/02/03/06; do recenzji Sol. |
+| 02 | Topologia przy jedynce: mnożenie, odwracanie, translacje, sprzężenia, warunki lokalne i ciągłość homomorfizmów. Domknięcia podgrup oraz podgrupy otwarte. | [Szkic](../../chapters/pl/topological_groups/02-topologia-grup-przy-jedynce.tex) na podstawie GT‑24, sekcje 1–3; zależności GT‑03/04/05, bez części jednostajnej. |
+| 03 | Przestrzeń warstw, topologia ilorazowa, grupa ilorazowa, działania ciągłe. Otwarta projekcja, Hausdorffowość, przejście od orbit do przestrzeni jednorodnych. | [Szkic](../../chapters/pl/topological_groups/03-przestrzenie-warstw-i-ilorazy.tex) na podstawie GT‑24, sekcja 4. Przykłady rozdzielają normalność od domkniętości oraz topologię warstw od topologii orbity. |
+| 04 | Zwartość, zwartość lokalna i spójność. Podgrupy domknięte, iloczyny i przestrzenie warstw; składowa jedynki i całkowicie niespójny iloraz. | [Szkic](../../chapters/pl/topological_groups/04-zwartosc-i-spojnosc.tex): zwartość w obie strony dla warstw, kryterium dla dowolnych produktów, składowa jedynki i własność jej ilorazu. |
+| 05 | Lewa, prawa i dwustronna struktura jednostajna; metryzowalność Birkhoffa–Kakutaniego; zupełność i uzupełnienie Raikova. | [Szkic](../../chapters/pl/topological_groups/05-struktury-jednostajne-i-zupelnosc.tex): pełny dowód metryzowalności, rozróżnienie zupełności i konstrukcja uzupełnienia dwustronnego. |
+| 06 | Struktura grup lokalnie zwartych: własność Baire’a i twierdzenie o otwartym homomorfizmie; twierdzenie van Dantziga; grupy proskończone. | [Szkic](../../chapters/pl/topological_groups/06-grupy-lokalnie-zwarte-i-proskonczone.tex): normalny rdzeń z 01 i skończone ilorazy dyskretne z 03 wykorzystano w opisie zwartej grupy całkowicie niespójnej. |
+| 07 | Miara Haara i funkcja modularna. | [Rozdział przeniesiony z ME-23](../../chapters/pl/topological_groups/07-miara-haara-na-grupach-lokalnie-zwartych.tex); źródło i etykiety mają jednego właściciela. |
 
 Grupy Liego, analiza harmoniczna i reprezentacje są dalszymi
 zastosowaniami, a nie kryterium doboru treści. Rdzeń skryptu obejmuje
-rozdziały 01–06.
+rozdziały 01–07.
 
-## Dalsza lektura po 06
+## Rozdział 07: migracja miary Haara
 
-Miary Haara nie powielamy w osobnym rozdziale. Jej kanonicznym
-miejscem pozostaje [ME-23: Miara Haara na grupach lokalnie zwartych](../../chapters/pl/measure_theory/23-miara-haara-na-grupach-lokalnie-zwartych.tex).
-Rozdział zawiera definicje miar lewo- i prawostronnych, dowody
-istnienia i jednoznaczności bez dodatkowych założeń przeliczalności,
-funkcję modularną i unimodularność oraz przypadki grup zwartych
-i dyskretnych. Przydatne etykiety: `def:haar-23`,
-`thm:haar-main-23`, `thm:haar-modular-23` i
-`ex:haar-compact-discrete-23`. Dalsze zastosowania: HA‑25 (splot)
-i TR (reprezentacje).
+Zgodnie z decyzją autora całość dawnego ME-23 przenosimy
+do Grup topologicznych jako **GRTOP-07**. Zachowujemy istniejące
+etykiety (także końcówkę -23) oraz treść i dowody. Odwołania
+do wcześniejszych rozdziałów ME są teraz kwalifikowane.
+Teoria miary kończy się na ME-22, bez renumeracji 01–22.
+Rozdział ma jedno kanoniczne źródło, a dotychczasowe kwalifikowane
+odsyłacze obsługują aliasy. Odbiór produkcyjny pozostaje odrębny.
 
 Materiały porównawcze do 06: [L. Kramer, *Topological Groups*, sekcja o grupach lokalnie zwartych](https://www.uni-muenster.de/AGKramer/content/ch1.pdf)
 oraz [G. Willis, wykłady o twierdzeniu van Dantziga](https://www.fields.utoronto.ca/programs/scientific/13-14/harmonicanalysis/slides/Lec1.pdf#page=4).

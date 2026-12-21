@@ -34,9 +34,9 @@ class MeasureIntegrationGraphTest(unittest.TestCase):
             ("RTPC-13", "ch:daniell-stone-32"),
             ("RTPC-13", "it:thm:daniell-stone"),
             ("ME-07", "ch:calkowanie-lebesgue"),
-            ("ME-23", "thm:haar-main-23"),
-            ("ME-23", "ch:haar-23"),
-            ("ME-23", "cor:haar-finiteness-23"),
+            ("GRTOP-07", "thm:haar-main-23"),
+            ("GRTOP-07", "ch:haar-23"),
+            ("GRTOP-07", "cor:haar-finiteness-23"),
         )
         expected = (
             ("ME-07", "RTPC-05", "it:thm:mcshane-lebesgue"),
@@ -47,12 +47,18 @@ class MeasureIntegrationGraphTest(unittest.TestCase):
             ("ME-21", "RTPC-13", "it:ex:daniell-cc"),
             ("ME-21", "RTPC-13", "it:thm:daniell-radon-comparison"),
             ("RTPC-13", "ME-03", "thm:caratheodory"),
-            ("ME-23", "GT-24", "def:topog24-group"),
-            ("ME-23", "GT-14", "def:topog-baire-lokalna-zwartosc"),
+            ("GRTOP-07", "GT-24", "def:topog24-group"),
+            ("GRTOP-07", "GT-14", "def:topog-baire-lokalna-zwartosc"),
+            ("GRTOP-07", "ME-08", "thm:mct"),
+            ("GRTOP-07", "ME-12", "thm:tonelli-12"),
+            ("GRTOP-07", "ME-18", "lem:integration-density-18"),
+            ("GRTOP-07", "ME-20", "def:radon-measure-20"),
+            ("GRTOP-07", "ME-21", "thm:riesz-positive-21"),
         )
         needed = {doc for source, target, _ in expected for doc in (source, target)}
         needed.update(doc for doc, _ in migrated_targets)
-        needed.update("ME-%02d" % n for n in range(1, 24))
+        needed.update("ME-%02d" % n for n in range(1, 23))
+        needed.update(("GRTOP-02", "GRTOP-04"))
         needed.update("GMT-%02d" % n for n in range(1, 8))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}

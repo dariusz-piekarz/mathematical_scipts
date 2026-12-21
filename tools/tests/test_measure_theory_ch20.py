@@ -13,7 +13,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CHAPTER = ROOT / "chapters/pl/measure_theory/20-miary-borelowskie-regularnosc-i-miary-radona.tex"
 CH17 = ROOT / "chapters/pl/measure_theory/17-bezwzgledna-ciaglosc-osobliwosc-i-rozklad-lebesguea-miar.tex"
-CH23 = ROOT / "chapters/pl/measure_theory/23-miara-haara-na-grupach-lokalnie-zwartych.tex"
 
 
 def finite_subsets(n):
@@ -186,11 +185,13 @@ class TestMeasureTheoryChapter20(unittest.TestCase):
             "GT-09": "09-*.tex",
             "GT-14": "14-*.tex",
             "GT-19": "19-*.tex",
+            "GRTOP-07": "07-*.tex",
         }
         for code, label in re.findall(r"\\atlasref\{([^{}:]+)::([^{}]+)\}", src):
             with self.subTest(code=code, label=label):
                 self.assertIn(code, atlas_targets)
-                targets = list((ROOT / "chapters/pl/general_topology").glob(atlas_targets[code]))
+                folder = "topological_groups" if code.startswith("GRTOP-") else "general_topology"
+                targets = list((ROOT / "chapters/pl" / folder).glob(atlas_targets[code]))
                 self.assertEqual(len(targets), 1)
                 self.assertIn(r"\label{" + label + "}", targets[0].read_text(encoding="utf-8"))
 
