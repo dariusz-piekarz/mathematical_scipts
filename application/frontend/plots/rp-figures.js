@@ -292,7 +292,7 @@ globalThis.atlasRPFigures={
       return {data:[{type:"scatter",mode:"lines",x,y:full,name:"Wₜ"},{type:"scatter",mode:"lines",x:[start/N,(start+m)/N],y:[w[start],w[start+m]],line:{width:5,color:"#dc2626"},name:"Wybrany przedział"},{type:"scatter",mode:"lines",x,y:local,xaxis:"x2",yaxis:"y2",name:"Przeskalowany przyrost"}],title:"Długość przedziału h = "+h.toFixed(5)};
     };
     const initial=compute([2,.4,1]);
-    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",title:"t"},yaxis:{domain:[.58,1],title:"Wₜ"},xaxis2:{anchor:"y2",title:"u ∈ [0,1]"},yaxis2:{domain:[0,.4],title:"(Wₛ₊ₕᵤ − Wₛ)/√h"}},controls:[{label:"Skala dyadyczna",options:Array.from({length:6},(_,i)=>({value:i,label:"h = 1/"+2**i})),min:0,max:5,step:1,value:2},{label:"Położenie przedziału",min:0,max:1,step:.05,value:.4},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y",title:"t"},yaxis:{domain:[.58,1],title:"Wₜ"},xaxis2:{anchor:"y2",title:"u ∈ [0,1]"},yaxis2:{domain:[0,.4],title:"(Wₛ₊ₕᵤ − Wₛ)/√h"}},controls:[{label:"Skala dyadyczna",options:Array.from({length:6},(_,i)=>({value:i,label:"h = 1/"+2**i})),min:0,max:5,step:1,value:2},{label:"Położenie przedziału",min:0,max:1,step:.05,value:.4,enabledWhen:values=>values[0]!==0},{label:"Realizacja",options:Array.from({length:6},(_,i)=>({value:i+1,label:"Realizacja "+(i+1)})),min:1,max:6,step:1,value:1}],compute};
   },
 
   "rp2_07_wiener_reflection.html":()=>{
@@ -612,7 +612,7 @@ globalThis.atlasRPFigures={
       return {data:[{type:"scatter",mode:"lines",x,y:exact,name:"Rozwiązanie dokładne"},{type:"scatter",mode:"lines",x,y:mc,name:"Monte Carlo",line:{dash:"dash"}},{type:"scatter",mode:"lines",x,y:mc.map((v,i)=>Math.abs(v-exact[i])),xaxis:"x2",yaxis:"y2",name:"Błąd bezwzględny"}],title:"Feynman–Kac — maksymalny błąd: "+Math.hypot(a-Math.exp(-h/2),b).toFixed(5)};
     };
     const initial=compute([1,128]);
-    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y"},yaxis:{domain:[.48,1],title:"u(t,x)"},xaxis2:{anchor:"y2",title:"x"},yaxis2:{domain:[0,.32],title:"Błąd bezwzględny",rangemode:"tozero"}},controls:[{label:"Czas T−t",min:0,max:4,step:.1,value:1},{label:"Liczba prób",options:[16,32,64,128,256,512,1024,2048,4096].map(value=>({value,label:String(value)})),value:128}],compute};
+    return {data:initial.data,layout:{title:{text:initial.title},xaxis:{anchor:"y"},yaxis:{domain:[.48,1],title:"u(t,x)"},xaxis2:{anchor:"y2",title:"x"},yaxis2:{domain:[0,.32],title:"Błąd bezwzględny",rangemode:"tozero"}},controls:[{label:"Czas T−t",min:0,max:4,step:.1,value:1},{label:"Liczba prób",options:[16,32,64,128,256,512,1024,2048,4096].map(value=>({value,label:String(value)})),value:128,enabledWhen:values=>values[0]>0}],compute};
   },
   "rp3_09_cameron_martin.html":()=>{
     const N=4096,t=Array.from({length:N+1},(_,i)=>i/N),w=[0];let seed=12345;
