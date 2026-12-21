@@ -49,3 +49,13 @@ Rozdział 01 zachowano bajtowo bez zmian; jego recenzja pozostaje
 odrębnym etapem. Sprawdzono skład dwukrotnym pdfLaTeX,
 odsyłacze AA/GT i wewnętrzne, oraz układ wspólnego PDF 01–02.
 Nie zmieniono GT‑24 ani katalogu.
+
+Uzupełnienia 02 po przeglądzie: GT‑24 opisuje odzyskanie otwartych
+zbiorów z otoczeń w już danej grupie topologicznej; GT‑06/09 rozwijają
+ogólny język baz i filtrów. W sprawdzonym materiale ITER6 nie znaleziono
+dowodu odwrotnej konstrukcji dla abstrakcyjnej grupy. Dodano go w 02
+jako krótki wariant dla symetrycznej bazy wraz z kryterium Hausdorffa;
+por. [K. Bruña Iturbe, *Topological groups*, rozdz. 2, Prop. 2.2–2.3](https://addi.ehu.es/bitstream/handle/10810/18039/Topological%20Groups.pdf?sequence=2#page=11).
+Dodano również kontrprzykład \(\mathbb R\) z dwiema topologiami
+oraz jawne uzasadnienia ograniczenia działań do podgrupy i
+przenoszenia domknięcia przez sprzężenie.
