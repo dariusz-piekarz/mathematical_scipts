@@ -1,6 +1,6 @@
 # Grupy Liego — plan prowadzony rozdział po rozdziale
 
-Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotowujemy GLR-03. Gałąź robocza, bez aktywacji w katalogu i bez zmian właścicieli źródeł. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
+Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotowujemy GLR-04. Gałąź robocza, bez aktywacji w katalogu i bez zmian właścicieli źródeł. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
 
 ## GLR-01 — Grupy Liego i podstawowe grupy macierzowe
 
@@ -53,4 +53,18 @@ Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotow
 | Forma Maurera–Cartana i ad | GLR-02, blob `48bc62dbac7917abcaa22a635ed661f04adc4924` | Bez powtarzania ich teorii. Wyprowadzono różniczkę eksponenty i lokalny, zbieżny BCH. |
 | Automatyczna gładkość ciągłych homomorfizmów | Brak tego dowodu w wykorzystanym bloku R29 | Dopisano argument dyadyczny dla prostej i współrzędne wykładnicze dla ogólnej grupy Liego. |
 
-**Stan:** szkic `drafts/pl/lie_groups/03-podgrupy-jednoparametrowe-i-odwzorowanie-wykladnicze.tex` zapisany. Następnie audyt naprawczy GLR-03. Twierdzenie o podgrupie domkniętej pozostaje w GLR-04.
+**Stan:** szkic `drafts/pl/lie_groups/03-podgrupy-jednoparametrowe-i-odwzorowanie-wykladnicze.tex` zapisany. Audyty matematyczne, E3/DG-01 i R3/S3 zapisane. Izolowany Reader: wszystkie cztery cele rozpoznane; skład PDF odroczony z powodu niedostępnego pakietu polskiego LaTeX-a. Twierdzenie o podgrupie domkniętej pozostaje w GLR-04.
+
+## Rytm dalszych prac
+
+Po szkicu każdego rozdziału wykonujemy jeden audyt naprawczy, jeden wspólny E3/DG-01 i jeden wspólny R3/S3 z kontrolą DK-01. Po domknięciu matematyki przechodzimy do następnego rozdziału; skład próbny i kontrola Readera mogą być domykane osobno i nadal są wymagane przed formalnym odbiorem. GLR-02 rozpoczęto i przejrzano wcześniej; pozostaje tam R3/S3. Nic nie aktywowano w produkcji.
+
+## GLR-04 — Podgrupy domknięte i podgrupy immersyjne
+
+| Materiał | Zweryfikowany właściciel | Decyzja dla GLR-04 |
+|---|---|---|
+| Wzmianka o twierdzeniu Cartana, zastosowanie do (G/H) | Archiwum geometrii Kleina R29a, blob `bc49c861916db340f107af7e156b3bb0fda19f2e`, `thm:klein-iloraz-liego` | Wynik użyty z zewnątrz; nie przenosimy geometrii Kleina ani teorii ilorazu. |
+| Eksponenta, zbieżny BCH, przykład torusa | GLR-03, blob `4c86e2021a1c4d884a479b5ab8a53ec7c0247993` | Wykorzystano wyniki bez powtarzania ich dowodów; torus służy wyłącznie do odróżnienia immersji od osadzenia. |
+| Dowód twierdzenia Cartana i całkowanie podalgebry w obrębie grupy | Brak dowodów w wykorzystanym R29 i R29a | Napisano dowody: kierunki podgrupy, przekrój wykładniczy Cartana i atlas spójnej podgrupy immersyjnej. |
+
+**Stan:** szkic `drafts/pl/lie_groups/04-podgrupy-domkniete-i-immersyjne.tex` zapisany. Następnie audyt naprawczy, potem E3/DG-01 i R3/S3. Gładkość ilorazu i działania są przedmiotem GLR-05.
