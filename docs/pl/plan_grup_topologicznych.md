@@ -94,3 +94,9 @@ Po recenzji 03 dodano uniwersalny iloraz Hausdorffa
 oraz kryteria otwartości i domkniętości podgrup ilorazu. Na potrzeby
 rozdziału 06 dodano wniosek: iloraz przez podgrupę normalną otwartą
 jest dyskretny, a w przypadku grupy zwartej także skończony.
+
+Po przeglądzie oznaczeń w 01–03 objaśniono wcześniej translacje
+zbiorów, identyczność i transpozycje oraz podstawowy język topologii.
+Rozpisano krok potęgowania małych otoczeń, także dla jednego
+kroku iteracji, a przed użyciem zwartości zebrano potrzebne fakty.
+W przykładzie okręgu jawnie sprawdzono ciągłość działań.
