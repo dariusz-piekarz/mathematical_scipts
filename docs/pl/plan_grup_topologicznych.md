@@ -41,6 +41,22 @@ Teoria miary kończy się na ME-22, bez renumeracji 01–22.
 Rozdział ma jedno kanoniczne źródło, a dotychczasowe kwalifikowane
 odsyłacze obsługują aliasy. Odbiór produkcyjny pozostaje odrębny.
 
+### Naprawy po audytach GRTOP-07
+
+Poprawiono pierwsze użycia symboli i zakres hipotez, podano lokalne
+dowody istnienia funkcji odcinającej i końcowego kroku jednoznaczności,
+rozdzielono ciągłość od zamiany kolejności całkowania w lokalnym
+lemacie Fubiniego i wskazano dowód zwartości produktu w 04.
+Uzgodniono modele torusa oraz współrzędne grupy afinicznej z 05.
+Części o grupach Liego oznaczono jako uzupełnienia. Wszystkie
+40 etykiet i aliasy po migracji zachowano.
+
+Blob źródła: `5e9c350bc507ee687a09d73a3b88047f6fb53fbe` (poprzednio
+`a2073bc7de778ca6a58696f8b70e3e9afe53728f`).
+Odświeżono manifest GRTOP, nie zmieniono źródeł ani manifestu ME.
+To naprawa na gałęzi recenzenckiej, bez formalnego odbioru
+E3/DG-01/S3/R3 i bez scalenia z ITER6.
+
 Materiały porównawcze do 06: [L. Kramer, *Topological Groups*, sekcja o grupach lokalnie zwartych](https://www.uni-muenster.de/AGKramer/content/ch1.pdf)
 oraz [G. Willis, wykłady o twierdzeniu van Dantziga](https://www.fields.utoronto.ca/programs/scientific/13-14/harmonicanalysis/slides/Lec1.pdf#page=4).
 
