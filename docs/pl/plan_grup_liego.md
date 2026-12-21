@@ -299,3 +299,12 @@ Odczyt nowych bloków po prośbie autora: klasyfikacja i grupa podstawowa, globa
 - GLR-10: dopisano dodatniość średniej Haara i podstawienie w całce; rozwinięto różniczkę mnożenia przy jedynce i przeniesienie jej przez translacje. Nie znaleziono potrzeby dodania etapów w dowodach polarnego rozkładu Cartana ani jednoznaczności na ścianach.
 - GLR-11: osobno obliczono odbicie geodezyjnej i przyspieszenie krzywej po zmianie parametru; porównanie obu daje zerowanie przyspieszenia.
 - Odbiór lokalny: PDF 71 stron, 154/154 odsyłacze (98 wewnętrznych, 56 zewnętrznych), bez ostrzeżeń, bez odsyłaczy wprzód. Sprawdzono też rachunek normalizacji na dwudziestu skalowaniach trójki \(\mathfrak{sl}_2\). Tytuł GLR-12 pozostał bez zmian: iloraz jest przestrzenią nakrytą. Produkcyjne CI i ITER6 nietknięte.
+
+
+### GLR-09–11 — drugi odczyt hipotez i oznaczeń
+
+- GLR-09: `1abdad193153baac5077444f2bddd896b944a63e`
+- GLR-10: `b8471da924bf5dc5d53974c6ff67afb45145b67a`
+- GLR-11: `26cd371d6a9e73293d6ddc7d0c9de5971c01ed3f`
+
+Sprawdzono osobno dowody i warunki ich zastosowania. Nie zmieniano tez. GLR-09: jawne wspólne przestrzenie własne, zespolenie i sprzężenie, normowanie, dziedziny izomorfizmów grupy podstawowej i centrum, parowanie danych oraz torus w nakryciu. GLR-10: zakres założeń w blokach KAK i KAN, zerowa przestrzeń wagowa, dziedziny funkcjonałów i baza wektorów własnych algebry. GLR-11: typy działania, automorfizmu, symetrii i przyspieszenia kowariantnego. Przypadki zerowego rzędu i pustych zbiorów pierwiastków pozostają jawne. Lokalnie 71 stron bez ostrzeżeń i 157/157 odsyłaczy (101 wewnętrznych, 56 zewnętrznych), bez scalenia. Kontrola pozostałych rozdziałów jest osobnym zakresem.
