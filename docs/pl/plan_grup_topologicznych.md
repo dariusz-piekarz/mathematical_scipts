@@ -349,8 +349,10 @@ Materiał porównawczy: [notatki MIT o dualności](https://math.mit.edu/classes/
 Druga część dowodzi, że grupa dualna grupy dyskretnej jest zwarta,
 a grupa dualna grupy zwartej jest dyskretna; wprowadza odwzorowania dualne
 oraz dowodzi ciągłości kanonicznego odwzorowania do podwójnej grupy dualnej.
-Następnie: lokalna zwartość grupy dualnej, anihilatory i rozdzielanie
-punktów, potem pełne twierdzenie Pontriagina. Nie traktujemy
+Trzecia część dowodzi lokalnej zwartości grupy dualnej metodą
+produktową i identyfikuje grupę dualną ilorazu z anihilatorem.
+Następnie: rozdzielanie punktów przez charaktery, surjektywność
+odwzorowania kanonicznego i ciągłość jego odwrotności. Nie traktujemy
 ciągłości odwzorowania ewaluacyjnego jako dowodu jego bijektywności.
 Na tym etapie nie przypisuje się rozdziałowi pełnej dualności,
 formalnego odbioru ani aktywacji. Rozdziały 11–12 pozostają w planie.
