@@ -21,3 +21,10 @@ Próby brzegowe: N lub Q trywialna nie psuje dowodów; brak homomorficzności s 
 Nie stwierdzono fałszywych twierdzeń ani błędnych rachunków. W przykładzie R/Z tekst dowodzi braku globalnej sekcji homomorficznej, nawet nieciągłej. Nie dowodzi braku globalnej sekcji jedynie ciągłej; nie należy przypisywać mu tej silniejszej tezy. Opcjonalne pogłębienie, poza poprawkami: krótki argument ze spójności R oraz niespójności Z×(R/Z) po stwierdzeniu o współrzędnych. Dopisanie silniejszej tezy nie jest warunkiem naprawy.
 
 Sprawdzono sześć lokalnych użyć odsyłaczy i jeden kwalifikowany cel AA-06 na przypiętych źródłach. Nie zmieniano TeX, aktywnego spisu, manifestów ani PR #83; próbny PDF 64 strony z etapu szkicu nie był ponawiany. Następnie: naprawić wskazane miejsca bez rozszerzania zakresu, potem wspólny E3/DG-01.
+
+
+## Poprawki i odczyt zmienionych fragmentów
+
+Blob po poprawkach: `53a50b92adbf4cb36ef50e3f0965e144b9a9208d`. Wprowadzono definicję sprzężenia, uporządkowano globalną i lokalną sekcję, zapisano typy map i rolę skrajnych strzałek. W konstrukcji iloczynu półprostego uzupełniono dwustronną jedynkę, homomorficzność włączenia i sekcji oraz ciągłość map strukturalnych. W twierdzeniu o rozszczepieniu sprawdzono typ i dobre określenie działania, a w przykładach doprecyzowano grupy, topologie, zera i zawężenie przeciwdziedziny projekcji. W przykładzie R/Z nie rozszerzono tezy o brak dowolnej sekcji ciągłej.
+
+Jednorazowy odczyt zmienionych miejsc potwierdził usunięcie luk z tabeli. Nie ponawiano rachunków przykładów na niezmienionych danych. Zachowano wszystkie etykiety, odsyłacze i środowiska. Próbny skład 01–08 (tymczasowy plik główny, bez zmian w spisie i manifestach): 65 stron, po ustabilizowaniu odsyłaczy bez ostrzeżeń o nierozwiązanych lub wielokrotnie zdefiniowanych etykietach i bez przepełnień. Następnie: wspólny E3/DG-01. Bez formalnego odbioru lub scalenia.
