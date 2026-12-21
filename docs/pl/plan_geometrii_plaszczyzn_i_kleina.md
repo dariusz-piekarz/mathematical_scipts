@@ -13,7 +13,7 @@ Proponuję **43 krótkie rozdziały, nie 43 obszerne wykłady**. Plan zastępuje
 
 **2. Prostopadłość, równoległość i odległość od prostej.** Dowodzimy kryteriów równoległości przy przecięciu przez sieczną. Wyjaśniamy, gdzie używa się postulatu równoległych. Pokazujemy, że rzut prostopadły daje najkrótszy odcinek do prostej, a zbiór punktów w danej dodatniej odległości od prostej składa się z dwóch prostych równoległych.
 
-**3. Trójkąty i przystawanie.** Cechy przystawania, trójkąty równoramienne i równoboczne, kąt zewnętrzny oraz ścisły warunek istnienia trójkąta z trzech boków. Definiujemy i rozrysowujemy dwusieczne, symetralne, środkowe i wysokości, dowodzimy równoodległości i współpękowości, podziału środkowej 2:1 oraz podziału boku przez dwusieczne. Wprowadzamy symedianę jako odbicie prostej środkowej i pokazujemy ją na osobnym schemacie. Odsyłamy wprost do dowodu sumy kątów w GMK-02.
+**3. Trójkąty i przystawanie.** Cechy przystawania, trójkąty równoramienne i równoboczne, kąt zewnętrzny oraz ścisły warunek istnienia trójkąta z trzech boków. Definiujemy i rozrysowujemy dwusieczne, symetralne, środkowe i wysokości, dowodzimy równoodległości i współpękowości, podziału środkowej 2:1 (syntetycznie przez przystawanie i odcinek łączący środki boków, następnie we współrzędnych) oraz podziału boku przez dwusieczne. Wprowadzamy symedianę jako odbicie prostej środkowej i pokazujemy ją na osobnym schemacie. Odsyłamy wprost do dowodu sumy kątów w GMK-02.
 
 **4. Konstrukcje cyrklem i linijką.** Trójkąt z trzech boków, środek odcinka, prostopadła, dwusieczne wewnętrzna i zewnętrzna oraz styczna do okręgu. Każda konstrukcja ma kroki, dowód poprawności i warunek wykonalności; teorię prostych szczególnych przywołujemy z GMK-03.
 
