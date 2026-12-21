@@ -190,3 +190,17 @@ Na życzenie autora odczytano rozdziały od początku do końca, łącznie z def
 | GLR-11 | 8 | `9f2319439aa28ae164f0adc7e654b6a92c36482c` |
 
 Podstawa: `c3ce213b6eab53d48872a7642324d03a8a89597c`. Lokalna kontrola terminologii: 11 plików, 0 naruszeń. Izolowany Reader: 78/78 odsyłaczy, w tym 45 wewnętrznych i 33 zewnętrzne. Następnie powrót do GLR-12.
+
+## GLR-12 — Podgrupy dyskretne i kraty
+
+**Cel i właściciel:** GLR-12 dowodzi domkniętości, właściwości i nakrycia dla działania podgrupy dyskretnej oraz opisuje istnienie i jednoznaczność miary na lewym ilorazie. Z GLR-05 bierzemy gładki iloraz działania wolnego i właściwego, z GLR-06 podnoszenie i nakrycia, z GLR-08 prawo grupowe Nil; wynik Haara zostaje w GRTOP-07. W rozdziale nie klasyfikujemy krat ani modeli Thurstona.
+
+**Źródło:** `drafts/pl/lie_groups/12-podgrupy-dyskretne-i-kraty.tex`, blob `10bd109fe433ac2915d0db4f05d0c08847c04c60`, na podstawie `ee0e59818ef16bff586ae754be6f87cf54e00d56`. Wejścia: GLR-05 `6432448eef14be27ef6b7b78a3d23b21d45a6467`, GLR-06 `47856b8dfc9a29062eaf70e9ed28cac47c49310c` i GLR-08 `ed2aa0950350595357035008a7a8e915d010781f`.
+
+- **Audyt naprawczy 1:** osobno wykazano domkniętość i właściwość; nakrycie sprawdzono przez rozłączne lewe przesunięcia dziedziny. Podniesienie miary zdefiniowano przez zliczanie punktów włókna na rozłącznym podziale borelowskim.
+- **Audyt naprawczy 2:** sprawdzono strony translacji, kolejność mnożenia końców podniesień dla nieabelowej Γ oraz przypadki grupy dyskretnej, trywialnego jądra i kraty nienormalnej. Wniosek o unimodularności rozdzielono dla miary skończonej i dla zwartego ilorazu, bez zakładania niezmienniczości lewej gęstości względem prawej translacji.
+- **E3 / DG-01, odczyt lokalny:** obliczono półotwartą dziedzinę fundamentalną Nil, jednoznaczność na brzegu, oba jakobiany i komutator poza kratą. Kontrola na liczbach wymiernych: 64 000 sprawdzeń reprezentantów. Zwartości nie użyto w definicji kraty.
+- **R3 / S3, odczyt lokalny:** sprawdzono domkniętość, działanie, miary i oznaczenia. Znaki w definicji funkcji modularnej związane jawnie z wyborem lewej gęstości. 
+- **Odbiór techniczny lokalny:** Reader 10/10 odsyłaczy, terminologia 0 naruszeń, 51 stron tomu, GLR-12 na stronach 48–51 pliku, bez ostrzeżeń składu. Brak deklaracji formalnego CI produkcyjnego.
+
+**Następnie:** GLR-13, grupy strukturalne w wymiarach trzy i cztery. Nie scalano do ITER6.
