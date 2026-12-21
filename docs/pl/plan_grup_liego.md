@@ -1,6 +1,6 @@
 # Grupy Liego — plan prowadzony rozdział po rozdziale
 
-Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotowujemy GLR-07. Gałąź robocza, bez aktywacji w katalogu i bez zmian właścicieli źródeł. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
+Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotowujemy GLR-08. Gałąź robocza, bez aktywacji w katalogu i bez zmian właścicieli źródeł. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
 
 ## GLR-01 — Grupy Liego i podstawowe grupy macierzowe
 
@@ -102,4 +102,15 @@ Od GLR-05 w tym skrypcie po szkicu wykonujemy dwa odczyty naprawcze: pierwszy ca
 | Kryterium podnoszenia i nakrycia grupowe | AT-04, blob `2f9c415001ae94d1a5b61d542f3aa7733f178f40`, i GLR-06, blob `bd7ac359de3381b2fe02a3423acd77ad61d6e086` | Bez powtarzania topologii. Dopisano dokładne kryterium zejścia homomorfizmu z nakrycia. |
 | Twierdzenie Ado | LIE-21, blob `30750381649f75e60a4021df88bd50b8494d25b1`, cel `lie:thm:ado` | Jeden konkretny odsyłacz; bez przenoszenia dowodu. Dopisano zastosowanie do istnienia i jednoznaczności grupy jednospójnej oraz do jej centralnych ilorazów. |
 
-**Stan:** szkic `drafts/pl/lie_groups/07-calkowanie-homomorfizmow-i-algebr-liego.tex` zapisany. Następnie dwa audyty naprawcze. GLR-08 pozostaje rozdziałem o grupach nilpotentnych i rozwiązalnych.
+**Stan:** szkic `drafts/pl/lie_groups/07-calkowanie-homomorfizmow-i-algebr-liego.tex` zapisany. Dwa audyty naprawcze, E3/DG-01 i R3/S3 zapisane; odbiór techniczny osobno. GLR-08 pozostaje rozdziałem o grupach nilpotentnych i rozwiązalnych.
+
+## GLR-08 — Grupy nilpotentne, rozwiązalne i rozkład Leviego
+
+| Materiał | Zweryfikowany właściciel | Decyzja dla GLR-08 |
+|---|---|---|
+| Algebraiczne szeregi i rozkład Leviego | LIE-02; LIE-20, blob `874dc9a53b47c5ff7da00e20798862e61823222a`, `lie:thm:levi-decomposition` | Nie przenosimy dowodu algebraicznego. Opisujemy przejście od algebr do spójnych grup i rolę domknięć szeregów. |
+| BCH, podgrupy domknięte, nakrycia i całkowanie | GLR-03/04/06/07, ostatni blob GLR-07 `2c3f050bb80e45f4fb05f011055b2147161a7f2a` | Dopisano globalną eksponentę dla jednospójnej grupy nilpotentnej oraz globalny rozkład Leviego z przejściem przez iloraz centralny. |
+| Grupa Heisenberga i Sol | Archiwum R29 i materiał 3D dotyczący modeli | Tylko prawo działania, algebra i szeregi grup Nil i Sol; bez powtarzania ich geometrii. |
+| Przykład U(2) | Klasyczne grupy macierzowe z GLR-01 | Pokazano wspólny element centralny czynników mimo rozłączności algebr; bez klasyfikacji grup zwartych. |
+
+**Stan:** szkic `drafts/pl/lie_groups/08-grupy-nilpotentne-rozwiazalne-i-rozklad-leviego.tex` zapisany. Następnie dwa audyty naprawcze; rozdział o grupach zwartych pozostaje GLR-09.
