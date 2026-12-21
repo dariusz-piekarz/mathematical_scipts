@@ -66,6 +66,23 @@ Odświeżono manifest GRTOP, nie zmieniono źródeł ani manifestu ME.
 To naprawa na gałęzi recenzenckiej, bez formalnego odbioru
 E3/DG-01/S3/R3 i bez scalenia z ITER6.
 
+### Przygotowanie techniczne do ITER6
+
+Próbne scalenie źródeł GRTOP-01–07 z ITER6
+(`3f807857e3b1cf26e440d290dbc02a59acaceea5`) nie wykazało
+konfliktów tekstowych. Zachowano równoległą zmianę AZ1 w katalogu
+i strukturę ME-01–22. Na połączonej wersji oba manifesty były
+zgodne i przeszło 30 testów źródeł oraz regresji.
+
+Przypisano dziewięć dotąd nierozpoznanych wejść do kontroli
+Haara, Readera lub globalnego indeksu. Zmiana wspólnego parsera
+nadal wymaga pełnej kontroli odsyłaczy i nie jest sama w sobie
+wejściem kompilacji TeX. Próba routingu nie zgłosiła już
+nieprzypisanych ścieżek (74 testy routera i trzy regresje Readera,
+w tym eksport GRTOP-07). Regresje, manifesty i PDF dla migracji
+uruchamiają się również na PR do ITER6. Nie nadano formalnego
+statusu odebrania ani nie scalono zmian.
+
 Materiały porównawcze do 06: [L. Kramer, *Topological Groups*, sekcja o grupach lokalnie zwartych](https://www.uni-muenster.de/AGKramer/content/ch1.pdf)
 oraz [G. Willis, wykłady o twierdzeniu van Dantziga](https://www.fields.utoronto.ca/programs/scientific/13-14/harmonicanalysis/slides/Lec1.pdf#page=4).
 

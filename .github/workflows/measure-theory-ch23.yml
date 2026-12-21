@@ -9,6 +9,25 @@ on:
       - '.github/ci-requests/measure-theory-ch23.json'
       - 'tools/tests/test_measure_theory_ch23.py'
       - 'tools/tests/test_measure_theory_book_integrity.py'
+  pull_request:
+    branches:
+      - biblioteka-matematyczna-iteracja-6
+    paths:
+      - '.github/workflows/measure-theory-ch23.yml'
+      - 'application/backend/generator.py'
+      - 'application/backend/latex_parser.py'
+      - 'application/config/preambles/GRTOP.tex'
+      - 'application/tests/test_general_topology_cross_volume_links.py'
+      - 'application/tests/test_measure_cross_volume_links.py'
+      - 'application/tests/test_measure_integration_graph.py'
+      - 'books/pl/topological_groups*.tex'
+      - 'books/pl/measure_theory.tex'
+      - 'catalog/topological_groups_manifest.json'
+      - 'catalog/measure_theory_manifest.json'
+      - 'chapters/pl/topological_groups/**'
+      - 'tools/tests/test_measure_theory_book_integrity.py'
+      - 'tools/tests/test_measure_theory_ch20.py'
+      - 'tools/tests/test_measure_theory_ch23.py'
   workflow_dispatch:
 
 permissions:
@@ -38,6 +57,12 @@ jobs:
         run: python -m unittest discover -s tools/tests -p 'test_measure_theory_ch23.py' -v
       - name: Audit cross-file labels, references and 22-chapter measure theory structure
         run: python -m unittest discover -s tools/tests -p 'test_measure_theory_book_integrity.py' -v
+      - name: Run Haar dependencies and Reader regressions
+        run: |
+          python -m unittest -v tools.tests.test_measure_theory_ch20
+          python -m pip install -r application/requirements.txt
+          cd application
+          python -m unittest -v tests.test_measure_integration_graph tests.test_measure_cross_volume_links tests.test_general_topology_cross_volume_links
       - name: Verify the two book manifests from checked-out sources
         run: |
           python tools/generate_measure_manifests.py --check --book ME
@@ -178,7 +203,7 @@ jobs:
 
   report-statuses:
     name: Publish tests and PDF results as readable commit statuses
-    if: ${{ always() }}
+    if: ${{ always() && github.event_name != 'pull_request' }}
     needs: [tests, pdf]
     runs-on: ubuntu-latest
     permissions:

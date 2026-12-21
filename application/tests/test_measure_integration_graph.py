@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 from tests.canonical_migration_fixture import ALIASES
+from backend.generator import project_files
 from backend.graph_coverage import graph_coverage
 from backend.latex_parser import build_database, masked_source, module_id
 
@@ -58,7 +59,7 @@ class MeasureIntegrationGraphTest(unittest.TestCase):
         needed = {doc for source, target, _ in expected for doc in (source, target)}
         needed.update(doc for doc, _ in migrated_targets)
         needed.update("ME-%02d" % n for n in range(1, 23))
-        needed.update(("GRTOP-02", "GRTOP-04"))
+        needed.update(("GRTOP-02", "GRTOP-04", "GRTOP-05"))
         needed.update("GMT-%02d" % n for n in range(1, 8))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
@@ -80,6 +81,12 @@ class MeasureIntegrationGraphTest(unittest.TestCase):
             db = Path(tmp) / "index.db"
             build_database(root, db, recursive=True, alias_file=ALIASES)
             with closing(sqlite3.connect(db)) as con, con:
+                con.row_factory = sqlite3.Row
+                project, manifest = project_files(con, ["GRTOP-07"], [], "Miara Haara")
+                self.assertEqual(manifest["preamble"], "GRTOP")
+                self.assertIn("rozdzialy/GRTOP-07.tex", project)
+                self.assertIn(r"\label{thm:haar-main-23}", project["rozdzialy/GRTOP-07.tex"].decode("utf-8"))
+                con.row_factory = None
                 for owner, label in migrated_targets:
                     with self.subTest(migrated_owner=owner, label=label):
                         rows = con.execute(
