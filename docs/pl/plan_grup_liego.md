@@ -155,3 +155,16 @@ Podstawa odczytu: `50a6ed53d84fb65edb391bff673fd816f7f13318`. Na życzenie autor
 | GLR-10 | 5 | Całka skalarna dla logarytmu, pochodna rezolwenty i jawna odwrotność rozkładu Cartana. | `f4455d6641c94d5a7750cd3206939407dccc0326` |
 
 Nowy zewnętrzny odsyłacz w GLR-09 wskazuje istniejący dowód w AT-02 (`def:at-wolna-prezentacja`). W GLR-01 ponowiono istniejący cel DG-01, a nowe cele wewnętrzne w GLR-07 i GLR-10 już istnieją w tomie. Lokalna kontrola powtórzona dla zmienionych miejsc; zgłoszenie do produkcyjnego Readera i CI nie jest częścią tej rewizji. Podgląd 41-stronicowy wysłany przed rewizją pozostaje osobną migawką.
+
+## GLR-11 — Izotropia i metryki niezmiennicze
+
+**Cel:** uzyskać opis przestrzeni stycznej do (G/H), reprezentację izotropii, jądro działania oraz klasyfikację metryk (G)-niezmienniczych przez dane w punkcie bazowym. Przestrzenie jednorodne jako rozmaitości i wiązka główna pozostają w GLR-05; miary nie dowodzimy ponownie (GRTOP-07). Geometrie Kleina, geometrię rzutową i modele Thurstona pozostawiamy w odrębnych częściach.
+
+**Źródło:** `drafts/pl/lie_groups/11-izotropia-i-metryki-niezmiennicze.tex`, blob `877b1a07116b912e67c3ab636b5cf66c98af3401`. Zależności: GLR-05 `388d6dd138febda4ef71ad73894f8cf6f39f8353` (gładki iloraz, przekroje, przykład sfery), GLR-02 `8929d832d2faaaada4c07be93761fcd6bc169010` (Ad–ad), GLR-01 `5a7d58e22175d8d8148e8591726937882c61d3d3` (zwartość grupy ortogonalnej); odsyłacze zewnętrzne do DG-01 i GRTOP-07.
+
+- **Odczyt naprawczy 1:** obliczono różniczkę i jej przejście na iloraz; wyprowadzono (F_{gh}=F_g\rho(h)) i (F_{ag}=(d\lambda_a)F_g) bez utożsamiania przestrzeni stycznych; sprawdzono gładkość przez lokalny przekrój.
+- **Odczyt naprawczy 2:** sprawdzono (H=G), (H=\{e\}) i niespójny stabilizator. Domknięcie obrazu bierzemy w (\mathrm{GL}(V)); zwartość samego (H) jest wystarczająca, ale nie jest warunkiem koniecznym. Nie zastępujemy niezmienniczości względem całego (H) niezmienniczością względem jego algebry. Dodatniość całki wynika z dodatniego minimum oraz z odwracalności wszystkich elementów zwartej grupy.
+- **E3 / DG-01, odczyt lokalny:** przypadek sfery kontynuuje przykład GLR-05, z osobnym wymiarem jeden. Rachunek izotropii na (T_oS^n), polaryzacja i jednoznaczność metryki są jawne. Próbny Reader rozwiązał 10/10 odsyłaczy. Nie nadajemy formalnej bramki produkcyjnej.
+- **R3/S3, odczyt lokalny:** sprawdzono typy (q,J,F_g,\rho), obie topologie użyte w dowodach i przypadek zerowej przestrzeni stycznej. Metryka i dopełnienie reduktywne mają różne założenia; dopełnienie nie musi być podalgebrą.
+
+**Następnie:** GLR-12, podgrupy dyskretne i kraty. Bez integracji produkcyjnej.
