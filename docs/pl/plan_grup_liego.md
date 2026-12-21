@@ -285,3 +285,17 @@ Podstawa LIE-23: `cd8d99494c6eecad8f8e88a55a109be8aa9a9549`; LIE-20: `874dc9a53b
 - **Audyt naprawczy:** sprawdzono czynnik (2\pi), znak w odpowiednio znormalizowanej trójce \(\mathfrak{sl}_2\), całkowanie reprezentacji w obu kierunkach identyfikacji kraty, surjekcję na jądro nakrycia i dyskretność obrazu kraty w przypadku mieszanego centrum. W ostatnim dowodzie sprawdzono przenoszenie generatorów Serre'a i obu sprzężeń zwartych.
 - **E3 i DG-01, R3/S3 (lokalnie, tylko nowe jednostki):** odróżniono kratę torusa od potencjalnie niedyskretnego (P^\vee), podano przypadek bez pierwiastków i rozpisano przykłady SU(3), PSU(3) i U(2). Test całkowitoliczbowy: 625 rozkładów klas w typie A2, postać Smitha dla A2 i U(2). 
 - **Odbiór techniczny lokalny:** PDF 69 stron bez ostrzeżeń, obejrzano zmienione strony 41–44 pliku i następny początek rozdziału. Wszystkie 153 odsyłacze rozpoznane (98 wewnątrz tomu, 55 zewnętrznych), 119 unikatowych etykiet; bez odsyłaczy wprzód. Nie uruchamiano produkcyjnego CI ani nie scalano do ITER6.
+
+
+### GLR-09–11 — kontrola szczegółowości nowych dowodów
+
+- GLR-09: `5cafd447f4d9969563f7c88fe5d32ad3732777ae`
+- GLR-10: `f8b9d0518b3f0e094c181ecde2696e715e200702`
+- GLR-11: `c991d9c78b1229ae46852a65dfd2722476cdb419`
+
+Odczyt nowych bloków po prośbie autora: klasyfikacja i grupa podstawowa, globalne rozkłady Cartana i Iwasawy, sprzężenie zwartych podgrup, domknięta komora Weyla oraz geometria przestrzeni jednorodnej. Bez rozszerzania twierdzeń i bez przepisywania dowodów LIE, GRTOP ani DG.
+
+- GLR-09: rachunek normalizacji trójki, zastosowanie twierdzenia o wagach najwyższych, przeciwobraz jądra nakrycia i podniesienie pętli, skończony indeks z racjonalnej macierzy, dyskretność centralnego jądra oraz odtworzenie izomorfizmu przez generatory i sprzężenia. Przypadek bez pierwiastków jawnie wyłączono z kroku z generatorami.
+- GLR-10: dopisano dodatniość średniej Haara i podstawienie w całce; rozwinięto różniczkę mnożenia przy jedynce i przeniesienie jej przez translacje. Nie znaleziono potrzeby dodania etapów w dowodach polarnego rozkładu Cartana ani jednoznaczności na ścianach.
+- GLR-11: osobno obliczono odbicie geodezyjnej i przyspieszenie krzywej po zmianie parametru; porównanie obu daje zerowanie przyspieszenia.
+- Odbiór lokalny: PDF 71 stron, 154/154 odsyłacze (98 wewnętrznych, 56 zewnętrznych), bez ostrzeżeń, bez odsyłaczy wprzód. Sprawdzono też rachunek normalizacji na dwudziestu skalowaniach trójki \(\mathfrak{sl}_2\). Tytuł GLR-12 pozostał bez zmian: iloraz jest przestrzenią nakrytą. Produkcyjne CI i ITER6 nietknięte.
