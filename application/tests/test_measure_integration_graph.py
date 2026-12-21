@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 from tests.canonical_migration_fixture import ALIASES
+from backend.generator import project_files
 from backend.graph_coverage import graph_coverage
 from backend.latex_parser import build_database, masked_source, module_id
 
@@ -34,9 +35,9 @@ class MeasureIntegrationGraphTest(unittest.TestCase):
             ("RTPC-13", "ch:daniell-stone-32"),
             ("RTPC-13", "it:thm:daniell-stone"),
             ("ME-07", "ch:calkowanie-lebesgue"),
-            ("ME-23", "thm:haar-main-23"),
-            ("ME-23", "ch:haar-23"),
-            ("ME-23", "cor:haar-finiteness-23"),
+            ("GRTOP-07", "thm:haar-main-23"),
+            ("GRTOP-07", "ch:haar-23"),
+            ("GRTOP-07", "cor:haar-finiteness-23"),
         )
         expected = (
             ("ME-07", "RTPC-05", "it:thm:mcshane-lebesgue"),
@@ -47,12 +48,18 @@ class MeasureIntegrationGraphTest(unittest.TestCase):
             ("ME-21", "RTPC-13", "it:ex:daniell-cc"),
             ("ME-21", "RTPC-13", "it:thm:daniell-radon-comparison"),
             ("RTPC-13", "ME-03", "thm:caratheodory"),
-            ("ME-23", "GT-24", "def:topog24-group"),
-            ("ME-23", "GT-14", "def:topog-baire-lokalna-zwartosc"),
+            ("GRTOP-07", "GT-24", "def:topog24-group"),
+            ("GRTOP-07", "GT-14", "def:topog-baire-lokalna-zwartosc"),
+            ("GRTOP-07", "ME-08", "thm:mct"),
+            ("GRTOP-07", "ME-12", "thm:tonelli-12"),
+            ("GRTOP-07", "ME-18", "lem:integration-density-18"),
+            ("GRTOP-07", "ME-20", "def:radon-measure-20"),
+            ("GRTOP-07", "ME-21", "thm:riesz-positive-21"),
         )
         needed = {doc for source, target, _ in expected for doc in (source, target)}
         needed.update(doc for doc, _ in migrated_targets)
-        needed.update("ME-%02d" % n for n in range(1, 24))
+        needed.update("ME-%02d" % n for n in range(1, 23))
+        needed.update(("GRTOP-02", "GRTOP-03", "GRTOP-04", "GRTOP-05"))
         needed.update("GMT-%02d" % n for n in range(1, 8))
         catalog = json.loads((repository / "catalog" / "books.json").read_text(encoding="utf-8"))
         sources = {}
@@ -74,6 +81,15 @@ class MeasureIntegrationGraphTest(unittest.TestCase):
             db = Path(tmp) / "index.db"
             build_database(root, db, recursive=True, alias_file=ALIASES)
             with closing(sqlite3.connect(db)) as con, con:
+                con.row_factory = sqlite3.Row
+                project, manifest = project_files(con, ["GRTOP-07"], [], "Miara Haara")
+                self.assertEqual(manifest["preamble"], "GRTOP")
+                self.assertIn("rozdzialy/GRTOP-07.tex", project)
+                self.assertIn(r"\label{thm:haar-main-23}", project["rozdzialy/GRTOP-07.tex"].decode("utf-8"))
+                self.assertIn("grtop:ex:ilorazy-r", manifest["external_targets"]["GRTOP-03"])
+                self.assertIn(r"\ref{ext-GRTOP-03-grtop:ex:ilorazy-r}",
+                              project["rozdzialy/GRTOP-07.tex"].decode("utf-8"))
+                con.row_factory = None
                 for owner, label in migrated_targets:
                     with self.subTest(migrated_owner=owner, label=label):
                         rows = con.execute(

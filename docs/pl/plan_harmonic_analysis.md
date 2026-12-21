@@ -164,7 +164,7 @@ Niejednorodne przestrzenie Besowa i Triebel–Lizorkina, niezależność rozkła
 
 **ISTNIEJE — rozwinięty, kontrola do potwierdzenia.** Dawny DT-57. [Źródło](../../chapters/pl/harmonic_analysis/25-splot-na-grupach.tex).
 
-Kontrola istniejącej analizy na grupach lokalnie zwartych: Haar (ME), splot, reprezentacja regularna, Fourier na grupach abelowych, Bochner, Plancherel, Pontriagin; bez osobnego kursu reprezentacji.
+Kontrola istniejącej analizy na grupach lokalnie zwartych: Haar (GRTOP-07), splot, reprezentacja regularna, Fourier na grupach abelowych, Bochner, Plancherel, Pontriagin; bez osobnego kursu reprezentacji.
 
 ## Kolejność
 
@@ -177,7 +177,7 @@ Kontrola istniejącej analizy na grupach lokalnie zwartych: Haar (ME), splot, re
 
 ## Uzgodnione ograniczenia
 
-Dawny DT32 w HA07; DT33–34 w HA08; DT58 w HA05 (Carleson–Hunt bez pełnego dowodu, M. Riesz w HA15). Transformacja Z (dawny DT40) odłożona. Bez samodzielnego kursu przetwarzania sygnałów i teorii reprezentacji. Miara Haara pozostaje w ME.
+Dawny DT32 w HA07; DT33–34 w HA08; DT58 w HA05 (Carleson–Hunt bez pełnego dowodu, M. Riesz w HA15). Transformacja Z (dawny DT40) odłożona. Bez samodzielnego kursu przetwarzania sygnałów i teorii reprezentacji. Miara Haara jest w Grupach topologicznych (GRTOP-07).
 
 
 ## Kampania E3 i DK-01 (17.12.2026)

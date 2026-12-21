@@ -1,4 +1,4 @@
-"""Finite models and source regressions for Haar measure, chapter 23.
+"""Finite models and source regressions for Haar measure, chapter 07 of Topological Groups (formerly ME-23).
 
 These tests do not establish the theorem on arbitrary locally compact groups.
 """
@@ -9,7 +9,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / "chapters/pl/measure_theory/23-miara-haara-na-grupach-lokalnie-zwartych.tex"
+SOURCE = ROOT / "chapters/pl/topological_groups/07-miara-haara-na-grupach-lokalnie-zwartych.tex"
 S3 = list(permutations(range(3)))
 E = (0, 1, 2)
 IDX = {g: i for i, g in enumerate(S3)}
@@ -37,7 +37,7 @@ def covering_numbers(v):
     return result
 
 
-class TestHaarChapter23(unittest.TestCase):
+class TestHaarChapter07(unittest.TestCase):
     def test_covering_numbers_noncommutative_group(self):
         for v in range(64):
             if not v & (1 << IDX[E]):
@@ -242,16 +242,34 @@ class TestHaarChapter23(unittest.TestCase):
             self.assertFalse(refs & legacy, path.name)
             for chapter, label in re.findall(r"\\atlasref\{([^}:]+)::([^}]+)\}", content):
                 if label in legacy:
-                    self.assertEqual(chapter, "ME-23", path.name)
+                    self.assertEqual(chapter, "GRTOP-07", path.name)
 
-    def test_cal14_canonical_catalog_entry(self):
+    def test_haar_canonical_catalog_entry(self):
         import json
         catalog = json.loads((ROOT / "catalog/books.json").read_text(encoding="utf-8"))
-        book = next(b for b in catalog["books"] if b["id"] == "measure_theory")
+        book = next(b for b in catalog["books"] if b["id"] == "topological_groups")
         self.assertEqual(book["chapters"].count(SOURCE.relative_to(ROOT).as_posix()), 1)
         entry = ROOT / book["entrypoint"]
         includes = re.findall(r"\\input\{([^}]+)\}", entry.read_text(encoding="utf-8"))
         self.assertEqual([(entry.parent / name).resolve() for name in includes].count(SOURCE.resolve()), 1)
+
+        me = next(b for b in catalog["books"] if b["id"] == "measure_theory")
+        self.assertNotIn(SOURCE.relative_to(ROOT).as_posix(), me["chapters"])
+        self.assertEqual([Path(ch).name[:2] for ch in me["chapters"]], [f"{i:02}" for i in range(1, 23)])
+        labels = set(re.findall(r"\\label\{([^}]+)\}", SOURCE.read_text(encoding="utf-8")))
+        me_index = ROOT / "chapters/pl/measure_theory/supplements/indeks_definicji_i_twierdzen.tex"
+        index_refs = set(re.findall(r"\\hyperref\[([^\]]+)\]", me_index.read_text(encoding="utf-8")))
+        self.assertFalse(labels & index_refs)
+        new_index = ROOT / book["supplements"][0]
+        self.assertIn(r"\hyperref[thm:haar-main-23]", new_index.read_text(encoding="utf-8"))
+        aliases = json.loads((ROOT / "application/config/ALIASY_PO_SCALENIACH.json").read_text(encoding="utf-8"))
+        moved = {
+            (row["old_label"], row["target_label"])
+            for row in aliases["qualified_label_aliases"]
+            if row["old_document"] == "ME-23" and row["target_document"] == "GRTOP-07"
+        }
+        self.assertEqual(moved, {(label, label) for label in labels})
+
 
     def test_source_guards(self):
         s = SOURCE.read_text(encoding="utf-8")
@@ -266,7 +284,7 @@ class TestHaarChapter23(unittest.TestCase):
         self.assertIn(r"\widetilde\mu=c\mu", s)
         self.assertIn(r"$\nu(f)=c\mu(f)$", s)
         self.assertIn(r"$\nu=\widetilde\mu=c\mu$", s)
-        self.assertIn(r"\ref{thm:uniqueness-cc-20}", s)
+        self.assertIn(r"\atlasref{ME-20::thm:uniqueness-cc-20}", s)
         self.assertIn(r"\mu(E(c,t))=\int_E\frac{t}{(at)^2}", s)
         self.assertIn(r"=t^{-1}\mu(E)", s)
         self.assertIn("odwrotną inkluzję", s)
