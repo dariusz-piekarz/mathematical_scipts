@@ -24,7 +24,7 @@ Do czasu decyzji o aktywacji skrypt nie jest wpisany do katalogu produkcyjnego.
 | 03 | Przestrzeń warstw, topologia ilorazowa, grupa ilorazowa, działania ciągłe. Otwarta projekcja, Hausdorffowość, przejście od orbit do przestrzeni jednorodnych. | [Szkic](../../drafts/pl/topological_groups/03-przestrzenie-warstw-i-ilorazy.tex) na podstawie GT‑24, sekcja 4. Przykłady rozdzielają normalność od domkniętości oraz topologię warstw od topologii orbity. |
 | 04 | Zwartość, zwartość lokalna i spójność. Podgrupy domknięte, iloczyny i przestrzenie warstw; składowa jedynki i całkowicie niespójny iloraz. | GT‑24, końcówka sekcji 4 i sekcja 5; GT‑07/08/14. Dla iloczynów lokalnie zwartych jawnie rozróżnić przypadek skończony od nieskończonego. |
 | 05 | Lewa, prawa i dwustronna struktura jednostajna; metryzowalność Birkhoffa–Kakutaniego; zupełność i uzupełnienie Raikova. | GT‑24, sekcje 6–7; GT‑12/13. Rozróżnić zupełność lewej i dwustronnej struktury jednostajnej. Wyjaśnić, jak działania grupowe przedłużają się do uzupełnienia dwustronnego. |
-| 06 | Struktura grup lokalnie zwartych: własność Baire’a i twierdzenie o otwartym homomorfizmie; małe zwarte podgrupy otwarte w przypadku całkowicie niespójnym; grupy profinitywne. | Ująć twierdzenie van Dantziga i opisać grupy zwarte całkowicie niespójne jako granice odwrotne grup skończonych; przykłady \(\mathbb Z_p\) i produktów grup skończonych. Bez wchodzenia w klasyfikację grup Liego. |
+| 06 | Struktura grup lokalnie zwartych: własność Baire’a i twierdzenie o otwartym homomorfizmie; małe zwarte podgrupy otwarte w przypadku całkowicie niespójnym; grupy proskończone. | Ująć twierdzenie van Dantziga i opisać grupy zwarte całkowicie niespójne jako granice odwrotne grup skończonych; przykłady \(\mathbb Z_p\) i produktów grup skończonych. Bez wchodzenia w klasyfikację grup Liego. |
 | 07 | Miara Haara jako własność grup lokalnie zwartych: istnienie i jednoznaczność z dokładnością do skali, miara lewa i prawa, funkcja modularna, przypadek zwarty i dyskretny. | Zbudować samodzielną prezentację podstaw, z pełnym dowodem twierdzenia Haara w rozdziale lub dodatku. ME‑23 jako rozwinięcie teorii miary, HA‑25 i TR jako dalsze zastosowania. |
 
 Grupy Liego, analiza harmoniczna i reprezentacje są dalszymi
@@ -91,4 +91,6 @@ zmian; 03 pozostaje szkicem recenzenckim, bez formalnych odbiorów.
 
 Po recenzji 03 dodano uniwersalny iloraz Hausdorffa
 \(G/\overline N\) wraz z zastosowaniem do \(\mathbb R/\mathbb Q\)
-oraz kryteria otwartości i domkniętości podgrup ilorazu.
+oraz kryteria otwartości i domkniętości podgrup ilorazu. Na potrzeby
+rozdziału 06 dodano wniosek: iloraz przez podgrupę normalną otwartą
+jest dyskretny, a w przypadku grupy zwartej także skończony.
