@@ -1,6 +1,6 @@
 # Geometrie płaszczyzn i program Kleina
 
-**Plan zatwierdzony.** Praca etapami: tylko pojedynczy rozdział po odczytach naprawczych, E3/DG-01, R3/S3 i kontroli technicznej. GMK-01 opracowane na gałęzi roboczej; bez aktywowania tomu w ITER6. GMK-01 otwiera wstęp historyczny z postulatami Euklidesa, następnie ujęcie syntetyczne przed modelem współrzędnościowym. GMK-02: ukończone ujęcia syntetyczne i analityczne, wraz z dowodem równoważności postulatów. GMK-03: ukończone cechy przystawania, kąty i nierówność trójkąta. Następny zakres: GMK-04, symetralne, dwusieczne i konstrukcje.
+**Plan zatwierdzony.** Praca etapami: każdy nowy rozdział osobno przechodzi odczyt naprawczy, E3/DG-01, R3/S3 i kontrolę techniczną, po czym aktualizujemy jeden narastający PDF ze spisem treści. GMK-01 opracowane na gałęzi roboczej; bez aktywowania tomu w ITER6. GMK-01 otwiera wstęp historyczny z postulatami Euklidesa, następnie ujęcie syntetyczne przed modelem współrzędnościowym. GMK-02: ukończone ujęcia syntetyczne i analityczne, wraz z dowodem równoważności postulatów. GMK-03: ukończone cechy przystawania, kąty i nierówność trójkąta. GMK-04 obejmuje konstrukcje symetralnych, dwusiecznych i stycznych. Złożono pierwszy tom narastający 01–04. Następny zakres: GMK-05, punkty i okręgi związane z trójkątem.
 
 # Geometrie płaszczyzn i program Kleina — plan pełny
 **Część 1 z 4: geometria euklidesowa i sferyczna**
