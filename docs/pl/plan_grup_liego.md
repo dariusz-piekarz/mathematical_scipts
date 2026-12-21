@@ -343,3 +343,12 @@ Autor wybrał pełny wariant wraz z dowodami. Źródło: `drafts/pl/lie_groups/1
 - Odczyt naprawczy i kontrola sceptyczna: odróżniono domkniętą komorę i ściany od jej wnętrza; uwzględniono reprezentantów niespójnych stabilizatorów, zerową rangę i wielokrotne pierwiastki. Rozpisano normalizator algebry, użycie ciągów korzeniowych i odtworzenie składowych pełnej grupy oraz warunki pozostawania trajektorii w dziedzinie współrzędnych.
 - E3/DG-01, R3/S3: typy wprowadzono przed użyciem, wskazano domeny odwzorowań i lokalizację użytych twierdzeń. Testy pomocnicze SL(3,R): sześć klas, 162 sprawdzenia rang, 54 sprawdzenia wag, 125 parametryzacji otwartej komórki; sprawdzono też rzeczywiste krotności 2 i 1 dla SU(2,1). Testy nie zastępują dowodów.
 - Odbiór lokalny: rozdział ma 9 stron, cały PDF 80 stron, skład bez ostrzeżeń. Sprawdzono układ stron 72–80 pliku. Reader 182/182 (120 wewnętrznych i 62 zewnętrznych), 23 odsyłacze w GLR-14, 134 unikatowe etykiety, bez zależności wprzód. Bez produkcyjnego CI i bez scalenia do ITER6.
+
+
+### GLR-14 — ponowny odczyt przejść i pierwszych użyć
+
+Źródło po doprecyzowaniu: `290fd8aa00d1730085a2a8564986f75e718db412`. Sprawdzono wszystkie jednostki nowego rozdziału; nie zmieniano tez ani konwencji podgrupy parabolicznej.
+- Doprecyzowano przed użyciem działanie Ad i ad, przestrzenie wagowe, rzut na przestrzeń flagową, operator rzeczywistego sprzężenia i związek między podwójną warstwą a orbitą.
+- W dowodzie komórek rozpisano stabilizator w N w obie strony, gładkość odwrotnego odwzorowania ilorazu oraz otoczenie, na którym osadzenie rzutowe daje topologię komórki. Uzupełniono też krok o normalizowaniu przestrzeni wagowych, przejście do iloczynu półprostego i identyfikację czynników macierzowych w przykładach macierzowych.
+- Test dodatkowy: 124 granice prostych i 750 porównań stabilizatora pełnej flagi w SL(3,R) z opisem za pomocą skończonego logarytmu.
+- Odbiór lokalny: PDF 81 stron bez ostrzeżeń, Reader 184/184 (122 wewnętrzne, 62 zewnętrzne); 25 odsyłaczy w GLR-14. Ostatnie 10 stron to rozdział 14. Wcześniejsze rozdziały i etykiety bez zmian.
