@@ -170,3 +170,23 @@ Nowy zewnętrzny odsyłacz w GLR-09 wskazuje istniejący dowód w AT-02 (`def:at
 **Następnie:** GLR-12, podgrupy dyskretne i kraty. Bez integracji produkcyjnej.
 
 **Korekta językowa GLR-01 (2026-12-21).** W dowodzie otwartości \(\mathrm{GL}(n,\mathbb K)\) zastąpiono niejasny skrót zdaniem: „Wyznacznik jest ciągły, więc zbiór macierzy o niezerowym wyznaczniku jest otwarty”. Bez zmiany znaczenia, hipotez i etykiet. Aktualny blob po korekcie: `f64a47fba7365bd8ed41c34ae53a3f69da087414`; tabela rewizji dowodowej wyżej opisuje wcześniejszą migawkę.
+
+## GLR-01–11 — pełny przegląd językowy (2026-12-21)
+
+Na życzenie autora odczytano rozdziały od początku do końca, łącznie z definicjami, twierdzeniami, dowodami i przykładami. Wyszukiwanie zwrotów służyło kontroli powtórzeń, nie zastępowało lektury. Poprawiono 96 miejsc: kalki, sztuczne skróty, zdania bez wyraźnego podmiotu oraz niejasne opisy kroków. Występujące w starszej migawce „niezerowość ciągłego wyznacznika jest warunkiem otwartym” poprawiono osobno przed tą rundą. Nie zmieniono tez, zestawu jednostek, etykiet ani celów odsyłaczy. Nie aktywowano żadnego rozdziału produkcyjnie.
+
+| Rozdział | Poprawione miejsca | Blob po odczycie |
+| --- | ---: | --- |
+| GLR-01 | 10 | `24697547984b31f8c57c03cd5b16fa3584fc66d5` |
+| GLR-02 | 5 | `8b9f98e276e7aef59fe8e8ccc00998165bf55ed4` |
+| GLR-03 | 11 | `03e36f8238eab00d64c5dbcf4309ccbcaa6cba0a` |
+| GLR-04 | 9 | `1a02a53f186ffd09d56733974963a4e357116b25` |
+| GLR-05 | 7 | `6432448eef14be27ef6b7b78a3d23b21d45a6467` |
+| GLR-06 | 8 | `47856b8dfc9a29062eaf70e9ed28cac47c49310c` |
+| GLR-07 | 4 | `b052c653cf538c211b85ff16e63a112e433e1f69` |
+| GLR-08 | 11 | `ed2aa0950350595357035008a7a8e915d010781f` |
+| GLR-09 | 14 | `5f7ff3c04190092febf0d266b93f78f8d621f8dd` |
+| GLR-10 | 9 | `3f518e050c2ece7e27d6aa293053f6197d662b79` |
+| GLR-11 | 8 | `9f2319439aa28ae164f0adc7e654b6a92c36482c` |
+
+Podstawa: `c3ce213b6eab53d48872a7642324d03a8a89597c`. Lokalna kontrola terminologii: 11 plików, 0 naruszeń. Izolowany Reader: 78/78 odsyłaczy, w tym 45 wewnętrznych i 33 zewnętrzne. Następnie powrót do GLR-12.
