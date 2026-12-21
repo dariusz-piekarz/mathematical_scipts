@@ -56,8 +56,12 @@ definicję Haara, objaśniono części dodatnią i ujemną funkcji,
 rozpisano oszacowania dla obu kolejności całkowania oraz wskazano
 normalizację miary na grupie macierzy odwracalnych.
 
-Blob źródła: `57bb647d7e381948f4a801d4154a152a594f2e6e` (poprzednio
-`5e9c350bc507ee687a09d73a3b88047f6fb53fbe`).
+Doprecyzowano, że normalizacja przez całkę z funkcji wyznacza
+jedyną lewostronną miarę Haara, oraz zapisano wagę inwersji
+jawnie jako odwrotność wartości funkcji modularnej.
+
+Blob źródła: `5d42007401a9858ca0df57b5495945613e932105` (poprzednio
+`57bb647d7e381948f4a801d4154a152a594f2e6e`).
 Odświeżono manifest GRTOP, nie zmieniono źródeł ani manifestu ME.
 To naprawa na gałęzi recenzenckiej, bez formalnego odbioru
 E3/DG-01/S3/R3 i bez scalenia z ITER6.
