@@ -18,3 +18,10 @@
 | Niewymierny obrót, 217–228 | Defekt szczegółowości C | Defekt C | Przypomnieć topologię T, związać n,u i podać wykładnicze prawo składania obrotów. Niewymierność rzeczywiście wymusza n=0; cały transporter jest nieskończoną grupą dyskretną, a niezwartość wynika z pokrycia singletonami. Nie potrzeba twierdzenia o gęstości orbit. |
 
 Sprawdzono cztery zewnętrzne użycia odsyłaczy do GRTOP-03 i dwa wewnętrzne; istnieją na wskazanych źródłach. Próby brzegowe: pusta przestrzeń lub pusty zbiór zwarty nie psują kryterium; działanie zwartej grupy działa także bez lokalnej zwartości X. W twierdzeniu o domkniętości oraz tam, gdzie jest stosowane do Φ, nie pomijamy założenia lokalnej zwartości. Nie stwierdzono błędnych twierdzeń ani rachunków. Nie zmieniano szkicu, składu, PR #83 ani manifestów; nie ponawiano testu Reader na niezmienionym wejściu. Następnie: naprawić A–C, potem wspólny E3/DG-01.
+
+
+## Poprawki A–C — odczyt zmienionych miejsc
+
+Blob po poprawkach: `dd362a5718eb5de9fc8c1a9b84259abb492fa4cd`. A: zasięg konwencji obejmuje cały rozdział, odróżniono orbitę jako punkt ilorazu od podprzestrzeni, określono notację g·A i topologie orbity oraz stabilizatora. B: doprecyzowano działanie na lewych warstwach, jego mapę właściwości i stabilizator warstwy jedynki; podano dokładny odsyłacz dla otwartości projekcji oraz jawnie uzasadniono domkniętość właściwego przeciwobrazu w zwartym iloczynie. C: rozpisano zgodność topologii ilorazowych dla translacji, zwartość okręgu i ciągłość mnożenia oraz prawa działania i niezwartość transportera dla obrotu niewymiernego.
+
+Sprawdzono tylko zmienione dowody i kontekst: poprawna kolejność współrzędnych Φ, znaczenie H jako warstwy, domkniętość K w Hausdorffa, reguła działań i topologie we wszystkich trzech przykładach. Kontrola statyczna: nie zmieniono etykiet ani środowisk; sześć wcześniejszych użyć odsyłaczy i nowy odsyłacz do otwartości projekcji mają cele na aktualnych źródłach. Bez powtórzenia rachunków, kompilacji, zmian mastera, manifestów lub PR #83. Następnie: wspólny E3/DG-01.
