@@ -19,12 +19,12 @@ Do czasu decyzji o aktywacji skrypt nie jest wpisany do katalogu produkcyjnego.
 
 | Nr roboczy | Zakres | Źródło i dalsza praca |
 |---|---|---|
-| 01 | Algebra potrzebna dalej: podgrupy i translacje, warstwy i normalność, rozkład homomorfizmu przez jądro, orbity i stabilizatory. | [Szkic](../../drafts/pl/topological_groups/01-algebra-potrzebna-w-teorii-grup-topologicznych.tex) na podstawie AA‑01/02/03/06; do recenzji Sol. |
+| 01 | Algebra potrzebna dalej: podgrupy i translacje, warstwy, normalność i podgrupy charakterystyczne, normalny rdzeń, rozkład homomorfizmu przez jądro, orbity i stabilizatory. | [Szkic](../../drafts/pl/topological_groups/01-algebra-potrzebna-w-teorii-grup-topologicznych.tex) na podstawie AA‑01/02/03/06; do recenzji Sol. |
 | 02 | Topologia przy jedynce: mnożenie, odwracanie, translacje, sprzężenia, warunki lokalne i ciągłość homomorfizmów. Domknięcia podgrup oraz podgrupy otwarte. | [Szkic](../../drafts/pl/topological_groups/02-topologia-grup-przy-jedynce.tex) na podstawie GT‑24, sekcje 1–3; zależności GT‑03/04/05, bez części jednostajnej. |
 | 03 | Przestrzeń warstw, topologia ilorazowa, grupa ilorazowa, działania ciągłe. Otwarta projekcja, Hausdorffowość, przejście od orbit do przestrzeni jednorodnych. | [Szkic](../../drafts/pl/topological_groups/03-przestrzenie-warstw-i-ilorazy.tex) na podstawie GT‑24, sekcja 4. Przykłady rozdzielają normalność od domkniętości oraz topologię warstw od topologii orbity. |
 | 04 | Zwartość, zwartość lokalna i spójność. Podgrupy domknięte, iloczyny i przestrzenie warstw; składowa jedynki i całkowicie niespójny iloraz. | [Szkic](../../drafts/pl/topological_groups/04-zwartosc-i-spojnosc.tex): zwartość w obie strony dla warstw, kryterium dla dowolnych produktów, składowa jedynki i własność jej ilorazu. |
 | 05 | Lewa, prawa i dwustronna struktura jednostajna; metryzowalność Birkhoffa–Kakutaniego; zupełność i uzupełnienie Raikova. | GT‑24, sekcje 6–7; GT‑12/13. Rozróżnić zupełność lewej i dwustronnej struktury jednostajnej. Wyjaśnić, jak działania grupowe przedłużają się do uzupełnienia dwustronnego. |
-| 06 | Struktura grup lokalnie zwartych: własność Baire’a i twierdzenie o otwartym homomorfizmie; małe zwarte podgrupy otwarte w przypadku całkowicie niespójnym; grupy proskończone. | Ująć twierdzenie van Dantziga i opisać grupy zwarte całkowicie niespójne jako granice odwrotne grup skończonych; przykłady \(\mathbb Z_p\) i produktów grup skończonych. Bez wchodzenia w klasyfikację grup Liego. |
+| 06 | Struktura grup lokalnie zwartych: własność Baire’a i twierdzenie o otwartym homomorfizmie; małe zwarte podgrupy otwarte w przypadku całkowicie niespójnym; grupy proskończone. | Ująć twierdzenie van Dantziga i opisać grupy zwarte całkowicie niespójne jako granice odwrotne grup skończonych; przykłady \(\mathbb Z_p\) i produktów grup skończonych. Przy przejściu od otwartej podgrupy grupy zwartej do otwartej normalnej użyć rdzenia z 01 i skończoności ilorazu dyskretnego z 03. Bez wchodzenia w klasyfikację grup Liego. |
 | 07 | Miara Haara jako własność grup lokalnie zwartych: istnienie i jednoznaczność z dokładnością do skali, miara lewa i prawa, funkcja modularna, przypadek zwarty i dyskretny. | Zbudować samodzielną prezentację podstaw, z pełnym dowodem twierdzenia Haara w rozdziale lub dodatku. ME‑23 jako rozwinięcie teorii miary, HA‑25 i TR jako dalsze zastosowania. |
 
 Grupy Liego, analiza harmoniczna i reprezentacje są dalszymi
@@ -111,3 +111,11 @@ oraz dowód całkowitej niespójności ilorazu przez składową jedynki
 i jego własność uniwersalną. Kluczowe kontrprzykłady to
 \(\mathbb R^{\mathbb N}\) i \(V_4^{\mathbb N}\).
 Rozdziały 01–03 bez zmian; 04 pozostaje szkicem recenzenckim.
+
+## Uzupełnienie rozdziału 01 — normalność
+
+Dodano definicję podgrupy charakterystycznej, kontrprzykład w grupie
+Kleina oraz normalny rdzeń z dowodem zachowania skończonego indeksu. W przykładzie
+stabilizatora w \(S_3\) obliczono rdzeń. W 06 skończone przecięcie
+sprzężeń posłuży do znalezienia otwartej podgrupy normalnej w zadanej
+otwartej podgrupie grupy zwartej.
