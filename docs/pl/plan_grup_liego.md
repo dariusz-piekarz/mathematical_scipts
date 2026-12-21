@@ -1,6 +1,6 @@
 # Grupy Liego — plan prowadzony rozdział po rozdziale
 
-Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotowujemy GLR-10. Gałąź robocza, bez aktywacji w katalogu i bez zmian właścicieli źródeł. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
+GLR-01–13 są napisane i odebrane wspólnie na gałęzi roboczej. Skrypt nie jest aktywny w produkcyjnym katalogu ani Readerze; właścicieli źródeł nie zmieniano. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
 
 ## GLR-01 — Grupy Liego i podstawowe grupy macierzowe
 
@@ -218,3 +218,7 @@ Podstawa: `c3ce213b6eab53d48872a7642324d03a8a89597c`. Lokalna kontrola terminolo
 - **Odbiór techniczny lokalny:** 11/11 odsyłaczy w próbnym Readerze, 0 naruszeń terminologii i próbny tom GLR-01–13 ma 55 stron. Brak deklaracji CI produkcyjnego.
 
 **Następnie:** wspólny odbiór skryptu GLR-01–13. Niczego nie scalano do ITER6.
+
+## GLR-01–13 — wspólny odbiór lokalny
+
+[Raport odbioru całego tomu](../../audits/lie_groups/2026-12-21-GLR-globalny-odbior-lokalny.md) zbiera zgodność zależności i oznaczeń oraz wyniki: 100/100 odsyłaczy, 55 stron i 13 rozdziałów. Następnie osobny odbiór produkcyjny; bez scalenia do ITER6.
