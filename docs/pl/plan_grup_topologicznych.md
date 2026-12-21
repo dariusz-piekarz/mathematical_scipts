@@ -361,8 +361,7 @@ iniektywność, surjektywność oraz otwartość odwzorowania kanonicznego.
 Dowód używa zasady strukturalnej: otwarta podgrupa izomorficzna z
 iloczynem przestrzeni euklidesowej i grupy zwartej. Wynik przywołano
 jako niezależną zależność; por. [Clausen i Scholze, wykład IV](https://people.mpim-bonn.mpg.de/scholze/Condensed.pdf#page=24).
-Do domknięcia samodzielności skryptu pozostaje jej niezależny dowód
-w części strukturalnej albo w dodatku, bez odwołania do dualności.
+Po audycie naprawczym dodano przed twierdzeniem osobny blok strukturalny: domknięcie podgrupy cyklicznej, dyskretna podgrupa ze zwartym ilorazem, rozdzielanie punktów w przypadku ogólnym, a następnie wydzielenie części euklidesowej i rozszczepienie zwartego jądra. Dowód używa jedynie wcześniej udowodnionej dualności zwarte–dyskretne, nie ogólnej dualności Pontriagina. Por. [Dikranjan, Introduction to Topological Groups, §9.2 i §11.3](https://users.dimi.uniud.it/~dikran.dikranjan/ITG.pdf#page=79). Nowy blok wymaga własnego odczytu naprawczego przed wspólnym E3/DG-01; bez scalenia.
 Następnie: audyt naprawczy GRTOP-10. Nie traktujemy
 ciągłości odwzorowania ewaluacyjnego jako dowodu jego bijektywności.
 Na tym etapie nie przypisuje się rozdziałowi pełnej dualności,
