@@ -14,7 +14,7 @@ Do czasu decyzji o aktywacji skrypt nie jest wpisany do katalogu produkcyjnego.
 |---|---|---|
 | 01 | Algebra potrzebna dalej: podgrupy i translacje, warstwy i normalność, rozkład homomorfizmu przez jądro, orbity i stabilizatory. | [Szkic](../../drafts/pl/topological_groups/01-algebra-potrzebna-w-teorii-grup-topologicznych.tex) na podstawie AA‑01/02/03/06; do recenzji Sol. |
 | 02 | Topologia przy jedynce: mnożenie, odwracanie, translacje, sprzężenia, warunki lokalne i ciągłość homomorfizmów. Domknięcia podgrup oraz podgrupy otwarte. | [Szkic](../../drafts/pl/topological_groups/02-topologia-grup-przy-jedynce.tex) na podstawie GT‑24, sekcje 1–3; zależności GT‑03/04/05, bez części jednostajnej. |
-| 03 | Przestrzeń warstw, topologia ilorazowa, grupa ilorazowa, działania ciągłe. Otwarta projekcja, Hausdorffowość, przejście od orbit do przestrzeni jednorodnych. | GT‑24, sekcja 4; rozdzielić warunek normalności od warunku domkniętości oraz izomorfizm algebraiczny od topologicznego. |
+| 03 | Przestrzeń warstw, topologia ilorazowa, grupa ilorazowa, działania ciągłe. Otwarta projekcja, Hausdorffowość, przejście od orbit do przestrzeni jednorodnych. | [Szkic](../../drafts/pl/topological_groups/03-przestrzenie-warstw-i-ilorazy.tex) na podstawie GT‑24, sekcja 4. Przykłady rozdzielają normalność od domkniętości oraz topologię warstw od topologii orbity. |
 | 04 | Zwartość, zwartość lokalna i spójność. Podgrupy domknięte, iloczyny i przestrzenie warstw; składowa jedynki i całkowicie niespójny iloraz. | GT‑24, końcówka sekcji 4 i sekcja 5; GT‑07/08/14. Dla iloczynów lokalnie zwartych jawnie rozróżnić przypadek skończony od nieskończonego. |
 | 05 | Lewa i prawa struktura jednostajna, metryzowalność Birkhoffa–Kakutaniego i zupełność lokalnie zwartych grup Hausdorffa. | GT‑24, sekcje 6–7; GT‑12/13. Uzupełnić krótki dowód przez ogon sieci Cauchy'ego w przesuniętym zwartym otoczeniu. Bez konstrukcji ogólnych uzupełnień. |
 
@@ -64,3 +64,15 @@ Po krytycznej recenzji 02 doprecyzowano definicję grupy paratopologicznej.
 Dodano topologię Sorgenfreya jako kontrprzykład dla ciągłości odwracania
 oraz grupę Kleina z topologią dyskretną, jedyną topologią Hausdorffa
 na jej zbiorze. Rozdział 01 bez zmian.
+
+## Rozdział 03 — zakres szkicu
+
+Otwarta projekcja na przestrzeń warstw i kryterium Hausdorffa dla
+dowolnej podgrupy; ciągłość działań na ilorazie normalnym; pierwsze
+twierdzenie o izomorfizmie z warunkiem otwartości na obraz; działania
+ciągłe i warunki identyfikacji topologii orbity. Przykłady:
+\(S_3/\{\mathrm{id},(12)\}\), \(\mathbb R/\mathbb Z\),
+\(\mathbb R/\mathbb Q\) oraz orbita z topologią ściśle słabszą
+od topologii warstw. Ogólne wyniki o zachowaniu zwartości i zwartości
+lokalnej przez przestrzenie warstw należą do 04. Rozdziały 01–02 bez
+zmian; 03 pozostaje szkicem recenzenckim, bez formalnych odbiorów.
