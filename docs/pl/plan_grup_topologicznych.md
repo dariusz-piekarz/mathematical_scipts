@@ -299,7 +299,7 @@ całkowitych p-adycznych dają wskazane skończone ilorazy topologiczne.
 
 ## GRTOP-08 — rozszerzenie skryptu po rdzeniu 01–07
 
-[Szkic: Rozszerzenia grup topologicznych i iloczyny półproste](../../drafts/pl/topological_groups/08-rozszerzenia-i-iloczyny-polproste.tex). Przydział: Cody, na osobnej gałęzi rozdziału 08. Bez zmian w PR #83, aktywnym spisie rozdziałów ani w manifestach. Punkt wyjścia: iloraz i otwartość projekcji z GRTOP-03, algebraiczne rozszczepienie z AA-06 i model afiniczny z GRTOP-07. Rozdział rozdziela ciągłą sekcję, która daje współrzędne przestrzeni, od ciągłego homomorfizmu-sekcji, który wyznacza mnożenie półproste. Przypadek bez rozszczepienia korzysta z istniejącego ilorazu liczb rzeczywistych przez całkowite. Por. też [A. Iozzi, wykład ETH o iloczynach półprostych](https://metaphor.ethz.ch/x/2025/fs/401-3225-00L/sc/lecture-20.02.pdf#page=4).
+[Rozszerzenia grup topologicznych i iloczyny półproste](../../chapters/pl/topological_groups/08-rozszerzenia-i-iloczyny-polproste.tex). Przydział: Cody, na osobnej gałęzi rozdziału 08. Bez zmian w PR #83, aktywnym spisie rozdziałów ani w manifestach. Punkt wyjścia: iloraz i otwartość projekcji z GRTOP-03, algebraiczne rozszczepienie z AA-06 i model afiniczny z GRTOP-07. Rozdział rozdziela ciągłą sekcję, która daje współrzędne przestrzeni, od ciągłego homomorfizmu-sekcji, który wyznacza mnożenie półproste. Przypadek bez rozszczepienia korzysta z istniejącego ilorazu liczb rzeczywistych przez całkowite. Por. też [A. Iozzi, wykład ETH o iloczynach półprostych](https://metaphor.ethz.ch/x/2025/fs/401-3225-00L/sc/lecture-20.02.pdf#page=4).
 
 [Audyt naprawczy i odczyt poprawek](../../audits/topological_groups/2026-12-21-GRTOP-08-audyt-naprawczy.md): rozdzielono rodzaje sekcji, dopisano kroki konstrukcji iloczynu półprostego i doprecyzowano zapis obu przykładów. Próbna kompilacja poprawionego składu 01–08: 65 stron. Nie nadawano formalnych statusów.
 
@@ -308,3 +308,5 @@ Kompilacja próbna wspólnego składu 01–08: 64 strony, bez brakujących odsy�
 [Wspólny E3/DG-01 i odczyt dwóch poprawek](../../audits/topological_groups/2026-12-21-GRTOP-08-E3-DG01.md): rozwinięto uzasadnienie ciągłości obu operacji i podano właściwy odsyłacz dla otwartości projekcji. Odczyt zmienionych miejsc zakończony. Próbna kompilacja: 65 stron. Bez formalnego odbioru.
 
 [Odczyt S3/R3 i sprawdzenie poprawek](../../audits/topological_groups/2026-12-21-GRTOP-08-S3-R3.md): jawne topologie i warunki rozszerzenia w obu przykładach. Sprawdzono tylko zmienione miejsca; lokalna kontrola kompletności domknięta. Następnie: oddzielny odbiór techniczny GRTOP-08, z kompilacją i weryfikacją odsyłaczy na aktualnym blobie. PR #83 bez zmian.
+
+[Kandydat włączenia](../../audits/topological_groups/2026-12-21-GRTOP-08-kandydat-wlaczenia.md): kanoniczne źródło bez zmian, spis główny i katalog zgodne, lokalne testy zakresowe zaliczone. Nie scalono z ITER6. PR #83 pozostaje oddzielny.
