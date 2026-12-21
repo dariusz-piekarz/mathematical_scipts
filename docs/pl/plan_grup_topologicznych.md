@@ -119,3 +119,9 @@ Kleina oraz normalny rdzeń z dowodem zachowania skończonego indeksu. W przykł
 stabilizatora w \(S_3\) obliczono rdzeń. W 06 skończone przecięcie
 sprzężeń posłuży do znalezienia otwartej podgrupy normalnej w zadanej
 otwartej podgrupie grupy zwartej.
+
+Po recenzji 04 rozpisano zastosowanie lematu Zorna i konstrukcję
+ultrafiltrów na czynnikach, doprecyzowano włókna ograniczonej
+projekcji oraz zapis uniwersalnego rozkładu przez składową jedynki.
+W przykładach wyjaśniono niezwartość prostej i wskazano wcześniejszą
+definicję dyskretnej grupy Kleina.
