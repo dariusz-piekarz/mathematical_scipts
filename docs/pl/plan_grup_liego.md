@@ -42,7 +42,7 @@ Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotow
 
 **Kolejność:** pola lewoniezmiennicze → nawias i różniczka homomorfizmu → działanie adjungowane → forma Maurera–Cartana. Podgrupy jednoparametrowe, eksponenta i BCH pozostają w GLR-03.
 
-**Stan:** zapisano szkic `drafts/pl/lie_groups/02-pola-lewoniezmiennicze-i-algebra-liego-grupy.tex`; cele pięciu odsyłaczy zewnętrznych i dwóch wewnętrznych sprawdzono w źródłach. Audyt naprawczy i odczyt E3/DG-01 są zapisane; pozostały S3/R3 z DK-01 oraz odbiór techniczny. Zgodnie z decyzją autora GLR-03 zaczęto przed tym odbiorem. Archiwum pozostało bez zmian.
+**Stan:** zapisano szkic `drafts/pl/lie_groups/02-pola-lewoniezmiennicze-i-algebra-liego-grupy.tex`; cele pięciu odsyłaczy zewnętrznych i dwóch wewnętrznych sprawdzono w źródłach. Audyt naprawczy, E3/DG-01, S3/R3 z DK-01 i lokalny odbiór techniczny są zapisane. Zgodnie z decyzją autora GLR-03 zaczęto przed tym odbiorem. Archiwum pozostało bez zmian.
 
 ## GLR-03 — Podgrupy jednoparametrowe i odwzorowanie wykładnicze
 
@@ -57,7 +57,7 @@ Prace prowadzimy kolejno: GLR-01 przeszedł lokalny odbiór; aktualnie przygotow
 
 ## Rytm dalszych prac
 
-Od GLR-05 w tym skrypcie po szkicu wykonujemy dwa odczyty naprawcze: pierwszy całościowy, drugi sceptyczny, nastawiony na kontrprzykłady i ukryte założenia. Potem wykonujemy jeden wspólny E3/DG-01 i jeden wspólny R3/S3 z kontrolą DK-01. Nie otwieramy ponownie wcześniejszych audytów wyłącznie ze względu na tę decyzję. Po domknięciu matematyki przechodzimy do następnego rozdziału; skład próbny i kontrola Readera mogą być domykane osobno i nadal są wymagane przed formalnym odbiorem. GLR-02 rozpoczęto i przejrzano wcześniej; pozostaje tam R3/S3. Nic nie aktywowano w produkcji.
+Od GLR-05 w tym skrypcie po szkicu wykonujemy dwa odczyty naprawcze: pierwszy całościowy, drugi sceptyczny, nastawiony na kontrprzykłady i ukryte założenia. Potem wykonujemy jeden wspólny E3/DG-01 i jeden wspólny R3/S3 z kontrolą DK-01. Nie otwieramy ponownie wcześniejszych audytów wyłącznie ze względu na tę decyzję. Po domknięciu matematyki przechodzimy do następnego rozdziału; skład próbny i kontrola Readera mogą być domykane osobno i nadal są wymagane przed formalnym odbiorem. Zaległe R3/S3 i lokalny odbiór GLR-02 zostały domknięte po ósemce. Nic nie aktywowano w produkcji.
 
 ## GLR-04 — Podgrupy domknięte i podgrupy immersyjne
 
@@ -113,4 +113,4 @@ Od GLR-05 w tym skrypcie po szkicu wykonujemy dwa odczyty naprawcze: pierwszy ca
 | Grupa Heisenberga i Sol | Archiwum R29 i materiał 3D dotyczący modeli | Tylko prawo działania, algebra i szeregi grup Nil i Sol; bez powtarzania ich geometrii. |
 | Przykład U(2) | Klasyczne grupy macierzowe z GLR-01 | Pokazano wspólny element centralny czynników mimo rozłączności algebr; bez klasyfikacji grup zwartych. |
 
-**Stan:** szkic `drafts/pl/lie_groups/08-grupy-nilpotentne-rozwiazalne-i-rozklad-leviego.tex` zapisany. Dwa audyty naprawcze, E3/DG-01, R3/S3 i lokalny odbiór techniczny są zapisane. Zgodnie z decyzją autora najpierw wracamy do GLR-02, dopiero potem GLR-09.
+**Stan:** szkic `drafts/pl/lie_groups/08-grupy-nilpotentne-rozwiazalne-i-rozklad-leviego.tex` zapisany. Dwa audyty naprawcze, E3/DG-01, R3/S3 i lokalny odbiór techniczny są zapisane. Zgodnie z decyzją autora powrót do GLR-02 wykonano po lokalnym odbiorze ósemki. Następny rozdział: GLR-09.
