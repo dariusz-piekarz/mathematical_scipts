@@ -59,3 +59,8 @@ por. [K. Bruña Iturbe, *Topological groups*, rozdz. 2, Prop. 2.2–2.3](https:/
 Dodano również kontrprzykład \(\mathbb R\) z dwiema topologiami
 oraz jawne uzasadnienia ograniczenia działań do podgrupy i
 przenoszenia domknięcia przez sprzężenie.
+
+Po krytycznej recenzji 02 doprecyzowano definicję grupy paratopologicznej.
+Dodano topologię Sorgenfreya jako kontrprzykład dla ciągłości odwracania
+oraz grupę Kleina z topologią dyskretną, jedyną topologią Hausdorffa
+na jej zbiorze. Rozdział 01 bez zmian.
