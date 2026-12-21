@@ -29,7 +29,7 @@ PROJECT_TEMPLATE_KEYS = {
     'KAT': 'KAT', 'MOD': 'MOD', 'CAL': 'CAL', 'NCL': 'NCL', 'MMT': 'MMT',
     'P1': 'P1', 'P2': 'P2', 'P3': 'P3', 'P4': 'P4',
     'AP': 'AP', 'AA': 'AA', 'DG': 'DG', 'FA': 'FA', 'OP': 'OP', 'DT': 'DT', 'HA': 'HA', 'ME': 'ME',
-    'PDE': 'PDE', 'LA': 'LA', 'LST': 'LST', 'GT': 'GT', 'GRTOP': 'GRTOP',
+    'PDE': 'PDE', 'LA': 'LA', 'LST': 'LST', 'GT': 'GT', 'GRTOP': 'GRTOP', 'GLR': 'GLR',
     'RTPC': 'RTPC', 'FSG': 'FSG', 'RU': 'RU', 'GMT': 'GMT',
     'DA': 'DA', 'LIE': 'LIE', 'TR': 'TR', 'TG': 'TG', 'TS': 'TS',
 }

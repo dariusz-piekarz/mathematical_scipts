@@ -21,6 +21,8 @@ GROUPS = {
     "tg": ("galois_theory",),
     "tr": ("representation_theory",),
     "lie": ("lie_algebras",),
+    "glr": ("lie_groups",),
+    "grtop": ("topological_groups",),
     "da": ("differential_algebra",),
     "am1": ("mathematical_analysis_i",),
     "am2": ("mathematical_analysis_ii",),
