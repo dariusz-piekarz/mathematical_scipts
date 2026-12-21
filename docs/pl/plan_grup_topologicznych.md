@@ -303,4 +303,4 @@ całkowitych p-adycznych dają wskazane skończone ilorazy topologiczne.
 
 Następnie: audyt naprawczy GRTOP-08. Nie nadawano formalnych statusów.
 
-Kompilacja próbna wspólnego składu 01–08: 64 strony, bez brakujących odsyłaczy i przepełnień. Blob szkicu: `f7fc9ce1f60d0ab6e3768b92abc22de8a7837820`; baza rozdziałów 01–07: `5b33c655e5046f76eb1853d6c8f3f6c1d702c99c`. Użyte cztery lokalne cele i kwalifikowany cel AA-06 sprawdzono przed zapisem.
+Kompilacja próbna wspólnego składu 01–08: 64 strony, bez brakujących odsyłaczy i przepełnień. Blob szkicu: `f7fc9ce1f60d0ab6e3768b92abc22de8a7837820`; baza rozdziałów 01–07: `5b33c655e5046f76eb1853d6c8f3f6c1d702c99c`. Użyte 6 lokalnych celów i kwalifikowany cel AA-06 sprawdzono przed zapisem.
