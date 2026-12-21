@@ -13,7 +13,7 @@ Do czasu decyzji o aktywacji skrypt nie jest wpisany do katalogu produkcyjnego.
 | Nr roboczy | Zakres | Źródło i dalsza praca |
 |---|---|---|
 | 01 | Algebra potrzebna dalej: podgrupy i translacje, warstwy i normalność, rozkład homomorfizmu przez jądro, orbity i stabilizatory. | [Szkic](../../drafts/pl/topological_groups/01-algebra-potrzebna-w-teorii-grup-topologicznych.tex) na podstawie AA‑01/02/03/06; do recenzji Sol. |
-| 02 | Topologia przy jedynce: mnożenie, odwracanie, translacje, sprzężenia, warunki lokalne i ciągłość homomorfizmów. Domknięcia podgrup oraz podgrupy otwarte. | GT‑24, sekcje 1–3. Sprawdzić zależności od topologii ogólnej; nie powtarzać całego kursu. |
+| 02 | Topologia przy jedynce: mnożenie, odwracanie, translacje, sprzężenia, warunki lokalne i ciągłość homomorfizmów. Domknięcia podgrup oraz podgrupy otwarte. | [Szkic](../../drafts/pl/topological_groups/02-topologia-grup-przy-jedynce.tex) na podstawie GT‑24, sekcje 1–3; zależności GT‑03/04/05, bez części jednostajnej. |
 | 03 | Przestrzeń warstw, topologia ilorazowa, grupa ilorazowa, działania ciągłe. Otwarta projekcja, Hausdorffowość, przejście od orbit do przestrzeni jednorodnych. | GT‑24, sekcja 4; rozdzielić warunek normalności od warunku domkniętości oraz izomorfizm algebraiczny od topologicznego. |
 | 04 | Zwartość, zwartość lokalna i spójność. Podgrupy domknięte, iloczyny i przestrzenie warstw; składowa jedynki i całkowicie niespójny iloraz. | GT‑24, końcówka sekcji 4 i sekcja 5; GT‑07/08/14. Dla iloczynów lokalnie zwartych jawnie rozróżnić przypadek skończony od nieskończonego. |
 | 05 | Lewa i prawa struktura jednostajna, metryzowalność Birkhoffa–Kakutaniego i zupełność lokalnie zwartych grup Hausdorffa. | GT‑24, sekcje 6–7; GT‑12/13. Uzupełnić krótki dowód przez ogon sieci Cauchy'ego w przesuniętym zwartym otoczeniu. Bez konstrukcji ogólnych uzupełnień. |
@@ -37,3 +37,15 @@ i składnia środowisk są spójne. Niezależnie sprawdzono przykład działania
 S₃ na wszystkich permutacjach. Dwa lokalne przebiegi pdfLaTeX
 (5 stron A4, polskie wzorce dzielenia); przegląd układu wszystkich stron.
 Gałąź recenzencka, bez wpisu do katalogu i bez deklaracji formalnych odbiorów.
+
+## Rozdział 02 — lokalna kontrola szkicu
+
+Materiał wyprowadzono z sekcji 1–3 GT‑24. Dodano jawny opis
+zbiorów otwartych przez otoczenia jedynki, rozpisano iterację
+warunku małego iloczynu i sprawdzono przejście od małych
+domkniętych otoczeń do regularności. Fragment o strukturach
+jednostajnych pozostaje w planowanym rozdziale 05.
+Rozdział 01 zachowano bajtowo bez zmian; jego recenzja pozostaje
+odrębnym etapem. Sprawdzono skład dwukrotnym pdfLaTeX,
+odsyłacze AA/GT i wewnętrzne, oraz układ wspólnego PDF 01–02.
+Nie zmieniono GT‑24 ani katalogu.
