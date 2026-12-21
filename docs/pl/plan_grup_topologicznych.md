@@ -25,11 +25,22 @@ Do czasu decyzji o aktywacji skrypt nie jest wpisany do katalogu produkcyjnego.
 | 04 | Zwartość, zwartość lokalna i spójność. Podgrupy domknięte, iloczyny i przestrzenie warstw; składowa jedynki i całkowicie niespójny iloraz. | [Szkic](../../drafts/pl/topological_groups/04-zwartosc-i-spojnosc.tex): zwartość w obie strony dla warstw, kryterium dla dowolnych produktów, składowa jedynki i własność jej ilorazu. |
 | 05 | Lewa, prawa i dwustronna struktura jednostajna; metryzowalność Birkhoffa–Kakutaniego; zupełność i uzupełnienie Raikova. | [Szkic](../../drafts/pl/topological_groups/05-struktury-jednostajne-i-zupelnosc.tex): pełny dowód metryzowalności, rozróżnienie zupełności i konstrukcja uzupełnienia dwustronnego. |
 | 06 | Struktura grup lokalnie zwartych: własność Baire’a i twierdzenie o otwartym homomorfizmie; twierdzenie van Dantziga; grupy proskończone. | [Szkic](../../drafts/pl/topological_groups/06-grupy-lokalnie-zwarte-i-proskonczone.tex): normalny rdzeń z 01 i skończone ilorazy dyskretne z 03 wykorzystano w opisie zwartej grupy całkowicie niespójnej. |
-| 07 | Miara Haara jako własność grup lokalnie zwartych: istnienie i jednoznaczność z dokładnością do skali, miara lewa i prawa, funkcja modularna, przypadek zwarty i dyskretny. | Zbudować samodzielną prezentację podstaw, z pełnym dowodem twierdzenia Haara w rozdziale lub dodatku. ME‑23 jako rozwinięcie teorii miary, HA‑25 i TR jako dalsze zastosowania. |
 
 Grupy Liego, analiza harmoniczna i reprezentacje są dalszymi
-zastosowaniami, a nie kryterium doboru treści. Po 07 wystarczą krótkie
-odesłania. Rozdział 07 jest planowany, nie jest jeszcze napisany.
+zastosowaniami, a nie kryterium doboru treści. Rdzeń skryptu obejmuje
+rozdziały 01–06.
+
+## Dalsza lektura po 06
+
+Miary Haara nie powielamy w osobnym rozdziale. Jej kanonicznym
+miejscem pozostaje [ME-23: Miara Haara na grupach lokalnie zwartych](../../chapters/pl/measure_theory/23-miara-haara-na-grupach-lokalnie-zwartych.tex).
+Rozdział zawiera definicje miar lewo- i prawostronnych, dowody
+istnienia i jednoznaczności bez dodatkowych założeń przeliczalności,
+funkcję modularną i unimodularność oraz przypadki grup zwartych
+i dyskretnych. Przydatne etykiety: `def:haar-23`,
+`thm:haar-main-23`, `thm:haar-modular-23` i
+`ex:haar-compact-discrete-23`. Dalsze zastosowania: HA‑25 (splot)
+i TR (reprezentacje).
 
 Materiały porównawcze do 06: [L. Kramer, *Topological Groups*, sekcja o grupach lokalnie zwartych](https://www.uni-muenster.de/AGKramer/content/ch1.pdf)
 oraz [G. Willis, wykłady o twierdzeniu van Dantziga](https://www.fields.utoronto.ca/programs/scientific/13-14/harmonicanalysis/slides/Lec1.pdf#page=4).
