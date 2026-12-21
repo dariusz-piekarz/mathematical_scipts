@@ -276,3 +276,7 @@ całkowitych p-adycznych dają wskazane skończone ilorazy topologiczne.
 ### GRTOP-05: wspólny E3/DG-01 i odczyt poprawek
 
 [Raport](../../audits/topological_groups/2026-12-21-GRTOP-05-E3-DG01.md) dokumentuje odczyt rozdziału i trzy lokalne poprawki: domknięcie sekcji relacji, zagnieżdżenie relacji w pseudometryce łańcuchowej oraz oszacowanie całego ogona sieci przy przejściu od metrycznej zupełności dla ciągów do zupełności dla sieci. Bez zmiany twierdzeń. Następnie jeden wspólny S3/R3 (DK-01). Bez formalnego odbioru i scalenia.
+
+### GRTOP-05: S3/R3 i odczyt poprawek
+
+[Raport](../../audits/topological_groups/2026-12-21-GRTOP-05-S3-R3.md) zamyka lokalny odczyt czterech zakresów: relacje i topologie domknięć, sieci Cauchy'ego, konstrukcja uzupełnienia oraz porównanie dwóch jednostajności w dowodzie Raikova. Oba manifesty zgodne, 30 testów zaliczonych, lokalny PDF ma 59 stron. Następnie GRTOP-06, wspólny E3/DG-01. Bez formalnego odbioru i scalenia.
