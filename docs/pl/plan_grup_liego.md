@@ -1,6 +1,6 @@
 # Grupy Liego — plan prowadzony rozdział po rozdziale
 
-GLR-01–13 są napisane i odebrane wspólnie na gałęzi roboczej. Skrypt nie jest aktywny w produkcyjnym katalogu ani Readerze; właścicieli źródeł nie zmieniano. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
+GLR-01–14 są napisane i odebrane wspólnie na gałęzi roboczej. Skrypt nie jest aktywny w produkcyjnym katalogu ani Readerze; właścicieli źródeł nie zmieniano. Baza odczytu `cd55787f1c2c73c91b8135a7aaaf4a2d67949356`. Materiał algebraiczny zostaje w LIE, różniczkowy w DG; geometrie Kleina, rzutowe i Thurstona są poza tomem. Dalsza numeracja według osobno ustalonego planu; jej treści nie przesuwamy automatycznie do 01.
 
 ## GLR-01 — Grupy Liego i podstawowe grupy macierzowe
 
@@ -331,3 +331,15 @@ Rozszerzono wcześniej wykonaną kontrolę GLR-09–11 na GLR-01–08 i GLR-12�
 - GLR-07–08: typy różniczek i realizacji jednospójnej, dziedzina przeniesionego mnożenia BCH, dane działania w Sol i wskazanie, że centralne jądro przy rozkładzie Leviego jest jądrem konkretnego nakrycia uniwersalnego.
 - GLR-12–13: topologia ilorazu, translacje, konwencja miary Radona, działanie na formach zadane przed twierdzeniem, orientacje i dziedziny oraz przeciwdziedziny obu odwzorowań Spin^c. W GLR-12 przestrzeń ilorazowa nadal jest przestrzenią nakrytą.
 - Odbiór lokalny: 71 stron, skład bez ostrzeżeń, wszystkie 159 odsyłaczy (103 wewnętrzne, 56 zewnętrznych) mają rozstrzygnięte cele, bez duplikatów etykiet i zależności wprzód. Bez produkcyjnego CI i bez scalenia do ITER6.
+
+
+### GLR-14 — podgrupy paraboliczne, flagi i rozkład Bruhata
+
+Autor wybrał pełny wariant wraz z dowodami. Źródło: `drafts/pl/lie_groups/14-podgrupy-paraboliczne-flagi-i-rozklad-bruhata.tex`, blob `ac58a72d70ab7ef5eaa26561d714ed03512b8b30`. Zakres: spójne rzeczywiste grupy półproste o skończonym centrum; również przypadek rangi zero. Nie przenoszono geometrii Kleina ani ogólnej teorii rzutowej.
+
+- Konstrukcja grup z domkniętej komory i identyfikacja ilorazu z jednorodną przestrzenią grupy zwartej. Klasyfikacja domkniętych nadgrup minimalnej parabolicznej: od pierwiastków zespolonych do rzeczywistej podalgebry oraz osobno od algebry do wszystkich składowych pełnej grupy. Równoważność z alternatywną konwencją zespolenia wskazano jako wynik źródłowy, bez wykorzystywania jej w dowodzie klasyfikacji nadgrup.
+- Rozkład podgrupy przez centralizator i czynnik nilpotentny. Punkty stałe, istnienie granicy w osadzeniu Plückera, identyfikacja zbioru danej granicy z orbitą N oraz dowód gładkości i osadzenia komórki z jej wymiarem. Przykłady: proste, płaszczyzny i pełne flagi w SL(3,R), oraz ranga jeden z podwojonym pierwiastkiem w SU(2,1).
+- Zależności sprawdzone lokalnie: LIE-04 `60631c157127233a44827c472ed5f17fa94b1344`, LIE-05 `b5b68e3ded6467214fa4012decc77bc2fb960f02`; ponadto LIE-01, LIE-22 i wcześniejsze GLR. Własności układu pierwiastków ograniczonych są jawnie przywołane za Knappem, §4, s. 22. Nie przywołano gotowego rozkładu Bruhata.
+- Odczyt naprawczy i kontrola sceptyczna: odróżniono domkniętą komorę i ściany od jej wnętrza; uwzględniono reprezentantów niespójnych stabilizatorów, zerową rangę i wielokrotne pierwiastki. Rozpisano normalizator algebry, użycie ciągów korzeniowych i odtworzenie składowych pełnej grupy oraz warunki pozostawania trajektorii w dziedzinie współrzędnych.
+- E3/DG-01, R3/S3: typy wprowadzono przed użyciem, wskazano domeny odwzorowań i lokalizację użytych twierdzeń. Testy pomocnicze SL(3,R): sześć klas, 162 sprawdzenia rang, 54 sprawdzenia wag, 125 parametryzacji otwartej komórki; sprawdzono też rzeczywiste krotności 2 i 1 dla SU(2,1). Testy nie zastępują dowodów.
+- Odbiór lokalny: rozdział ma 9 stron, cały PDF 80 stron, skład bez ostrzeżeń. Sprawdzono układ stron 72–80 pliku. Reader 182/182 (120 wewnętrznych i 62 zewnętrznych), 23 odsyłacze w GLR-14, 134 unikatowe etykiety, bez zależności wprzód. Bez produkcyjnego CI i bez scalenia do ITER6.
