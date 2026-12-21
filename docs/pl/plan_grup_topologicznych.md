@@ -296,3 +296,11 @@ całkowitych p-adycznych dają wskazane skończone ilorazy topologiczne.
 ### GRTOP-07: S3/R3 i odczyt poprawek
 
 [Raport](../../audits/topological_groups/2026-12-21-GRTOP-07-S3-R3.md) zamyka lokalne poprawki definicji, dziedzin, warunków całkowalności oraz kontekstu wzorów i przykładów. Oba manifesty zgodne, 30 testów zaliczonych; lokalny PDF ma 61 stron. Następnie odbiór techniczny GRTOP i migracji dawnego ME-23 względem ITER6, z odsyłaczami, manifestami i artefaktami. Bez ponawiania matematyki niezmienionych jednostek i bez scalenia przed przejściem bramek.
+
+## GRTOP-08 — rozszerzenie skryptu po rdzeniu 01–07
+
+[Szkic: Rozszerzenia grup topologicznych i iloczyny półproste](../../drafts/pl/topological_groups/08-rozszerzenia-i-iloczyny-polproste.tex). Przydział: Cody, na osobnej gałęzi rozdziału 08. Bez zmian w PR #83, aktywnym spisie rozdziałów ani w manifestach. Punkt wyjścia: iloraz i otwartość projekcji z GRTOP-03, algebraiczne rozszczepienie z AA-06 i model afiniczny z GRTOP-07. Rozdział rozdziela ciągłą sekcję, która daje współrzędne przestrzeni, od ciągłego homomorfizmu-sekcji, który wyznacza mnożenie półproste. Przypadek bez rozszczepienia korzysta z istniejącego ilorazu liczb rzeczywistych przez całkowite. Por. też [A. Iozzi, wykład ETH o iloczynach półprostych](https://metaphor.ethz.ch/x/2025/fs/401-3225-00L/sc/lecture-20.02.pdf#page=4).
+
+Następnie: audyt naprawczy GRTOP-08. Nie nadawano formalnych statusów.
+
+Kompilacja próbna wspólnego składu 01–08: 64 strony, bez brakujących odsyłaczy i przepełnień. Blob szkicu: `f7fc9ce1f60d0ab6e3768b92abc22de8a7837820`; baza rozdziałów 01–07: `5b33c655e5046f76eb1853d6c8f3f6c1d702c99c`. Użyte cztery lokalne cele i kwalifikowany cel AA-06 sprawdzono przed zapisem.
