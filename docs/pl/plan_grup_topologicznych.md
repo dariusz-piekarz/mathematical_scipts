@@ -83,6 +83,27 @@ w tym eksport GRTOP-07). Regresje, manifesty i PDF dla migracji
 uruchamiają się również na PR do ITER6. Nie nadano formalnego
 statusu odebrania ani nie scalono zmian.
 
+### Korekta terminologii na potrzeby odbioru
+
+W GRTOP-02 i 05 doprecyzowano odpowiednio topologię podprzestrzeni
+oraz odwzorowanie z liczb wymiernych w rzeczywiste. W HA-02, 09,
+18–21 rozliczono 12 zgłoszeń: 8 precyzyjniej opisanych relacji lub
+sformułowań i 4 jawne dziedziny całkowania. Zweryfikowano równoważność
+zmienionych zdań oraz zachowano etykiety, odsyłacze i historyczne
+świadectwa audytu. Bez ponawiania dowodów GRTOP-07 i bez nadawania
+nowych formalnych statusów.
+
+| Rozdział | Blob przed korektą | Blob po korekcie |
+|---|---|---|
+| `02-jadro-dirichleta-i-zbieznosc-punktowa.tex` | `d0f3cb2e53911529135109194540d3de30f644d0` | `d0a2ba6a40e9ff33c64211748a21e45bd8732d9c` |
+| `09-operator-maksymalny.tex` | `3a512c37ff793c7773f9a18733521964ec11a80c` | `071b2dfc846354d1cd5675363f63e7813e63cf0f` |
+| `18-potencjaly-bessela-sobolew-i-nieoznaczonosc.tex` | `dcafa8e332c40318c60bfdd3c256f1d92c549043` | `1c8207cc9a1089b2665bde6e3e60bb2934c64084` |
+| `19-przestrzenie-lorentza-i-interpolacyjne.tex` | `f053958a5358b7a6cb548c6b2d3b34a9da0493ed` | `4e3628a9627a81a0fb48a0ad02ebb8e64722849f` |
+| `20-przestrzenie-hardyego.tex` | `24d1f6ac1e2288b1a3fcb3c7505369ed71cbc816` | `f423edc06ac094a4ca56131885f96f527031658c` |
+| `21-bmo-i-dualnosc.tex` | `672a4fa3198e0dc025978f5b5cf942660f8edd7e` | `77eeb272579a7c18d59e7a44e08909e27f395a5d` |
+| `02-topologia-grup-przy-jedynce.tex` | `bd0ebd2b7771453cb0a814d7790d76f1ef7750a4` | `0cbc1cd074d81c17b8a3f4178b9b44e8f9efd09c` |
+| `05-struktury-jednostajne-i-zupelnosc.tex` | `4e0fd7ff98522d890e9c309110223b87a19ef242` | `e331ee04e3d61e5cd421e642bc731f4c004d5225` |
+
 Materiały porównawcze do 06: [L. Kramer, *Topological Groups*, sekcja o grupach lokalnie zwartych](https://www.uni-muenster.de/AGKramer/content/ch1.pdf)
 oraz [G. Willis, wykłady o twierdzeniu van Dantziga](https://www.fields.utoronto.ca/programs/scientific/13-14/harmonicanalysis/slides/Lec1.pdf#page=4).
 
