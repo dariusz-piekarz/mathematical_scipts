@@ -23,13 +23,13 @@ Do czasu decyzji o aktywacji skrypt nie jest wpisany do katalogu produkcyjnego.
 | 02 | Topologia przy jedynce: mnożenie, odwracanie, translacje, sprzężenia, warunki lokalne i ciągłość homomorfizmów. Domknięcia podgrup oraz podgrupy otwarte. | [Szkic](../../drafts/pl/topological_groups/02-topologia-grup-przy-jedynce.tex) na podstawie GT‑24, sekcje 1–3; zależności GT‑03/04/05, bez części jednostajnej. |
 | 03 | Przestrzeń warstw, topologia ilorazowa, grupa ilorazowa, działania ciągłe. Otwarta projekcja, Hausdorffowość, przejście od orbit do przestrzeni jednorodnych. | [Szkic](../../drafts/pl/topological_groups/03-przestrzenie-warstw-i-ilorazy.tex) na podstawie GT‑24, sekcja 4. Przykłady rozdzielają normalność od domkniętości oraz topologię warstw od topologii orbity. |
 | 04 | Zwartość, zwartość lokalna i spójność. Podgrupy domknięte, iloczyny i przestrzenie warstw; składowa jedynki i całkowicie niespójny iloraz. | [Szkic](../../drafts/pl/topological_groups/04-zwartosc-i-spojnosc.tex): zwartość w obie strony dla warstw, kryterium dla dowolnych produktów, składowa jedynki i własność jej ilorazu. |
-| 05 | Lewa, prawa i dwustronna struktura jednostajna; metryzowalność Birkhoffa–Kakutaniego; zupełność i uzupełnienie Raikova. | GT‑24, sekcje 6–7; GT‑12/13. Rozróżnić zupełność lewej i dwustronnej struktury jednostajnej. Wyjaśnić, jak działania grupowe przedłużają się do uzupełnienia dwustronnego. |
+| 05 | Lewa, prawa i dwustronna struktura jednostajna; metryzowalność Birkhoffa–Kakutaniego; zupełność i uzupełnienie Raikova. | [Szkic](../../drafts/pl/topological_groups/05-struktury-jednostajne-i-zupelnosc.tex): pełny dowód metryzowalności, rozróżnienie zupełności i konstrukcja uzupełnienia dwustronnego. |
 | 06 | Struktura grup lokalnie zwartych: własność Baire’a i twierdzenie o otwartym homomorfizmie; małe zwarte podgrupy otwarte w przypadku całkowicie niespójnym; grupy proskończone. | Ująć twierdzenie van Dantziga i opisać grupy zwarte całkowicie niespójne jako granice odwrotne grup skończonych; przykłady \(\mathbb Z_p\) i produktów grup skończonych. Przy przejściu od otwartej podgrupy grupy zwartej do otwartej normalnej użyć rdzenia z 01 i skończoności ilorazu dyskretnego z 03. Bez wchodzenia w klasyfikację grup Liego. |
 | 07 | Miara Haara jako własność grup lokalnie zwartych: istnienie i jednoznaczność z dokładnością do skali, miara lewa i prawa, funkcja modularna, przypadek zwarty i dyskretny. | Zbudować samodzielną prezentację podstaw, z pełnym dowodem twierdzenia Haara w rozdziale lub dodatku. ME‑23 jako rozwinięcie teorii miary, HA‑25 i TR jako dalsze zastosowania. |
 
 Grupy Liego, analiza harmoniczna i reprezentacje są dalszymi
 zastosowaniami, a nie kryterium doboru treści. Po 07 wystarczą krótkie
-odesłania. Rozdziały 05–07 są planowane, nie są jeszcze napisane.
+odesłania. Rozdziały 06–07 są planowane, nie są jeszcze napisane.
 
 Materiały porównawcze do 06: [L. Kramer, *Topological Groups*, sekcja o grupach lokalnie zwartych](https://www.uni-muenster.de/AGKramer/content/ch1.pdf)
 oraz [G. Willis, wykłady o twierdzeniu van Dantziga](https://www.fields.utoronto.ca/programs/scientific/13-14/harmonicanalysis/slides/Lec1.pdf#page=4).
@@ -128,3 +128,15 @@ definicję dyskretnej grupy Kleina.
 
 Po powtórnej recenzji 02–04 doprecyzowano pierwsze użycia domknięcia,
 warunku T1 i odwzorowania otwartego oraz konwencję oznaczeń w 04.
+
+## Rozdział 05 — zakres szkicu
+
+Trzy struktury jednostajne i ich wspólna topologia; dowód
+Birkhoffa–Kakutaniego przez metrykę łańcuchową; zupełność
+lokalnie zwartych grup i przykład rozróżniający lewą zupełność
+od dwustronnej. Uzupełnienie jednostajne skonstruowano jako
+domknięcie w iloczynie uzupełnień metrycznych. W dowodzie
+Raikova oddzielono przedłużenie działań od identyfikacji
+struktury uzupełnienia z dwustronną strukturą grupową.
+Źródło porównawcze: [E. C. Nummela, *The completion of a topological group*](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/5191CBEAAF93CB66E4B3639AD7B31DCA/S0004972700006250a.pdf).
+Rozdziały 01–04 bez zmian; 05 pozostaje szkicem recenzenckim.
