@@ -97,7 +97,7 @@ Układ celowo odpowiada GMK-01–10. Konwencja terminologiczna użytkownika: pro
 
 **35. Przestrzeń rzutowa i hiperpłaszczyzna w nieskończoności.** Konstrukcja rzeczywistej przestrzeni rzutowej dowolnego wymiaru przez proste przechodzące przez początek, współrzędne jednorodne, mapy afiniczne i ich przejścia, topologia ilorazowa sfery. Podprzestrzenie, wzór wymiarowy i incydencje w wymiarach 2 oraz 3. Dopełnienie afiniczne, kierunki idealne i zależność pojęcia nieskończoności od wyboru mapy. Rysunki dla płaszczyzny i przestrzeni.
 
-**36. Perspektywa i dualność punkt–prosta.** Wprowadzamy współrzędne prostej, pęk prostych i rzutowanie z centrum. Wyjaśniamy, kiedy rzut jest określony i odwracalny; następnie wyprowadzamy dualność. Każde twierdzenie przedstawiamy z rysunkiem konfiguracji i jej postaci dualnej.
+**36. Perspektywa i dualność rzutowa.** Hiperpłaszczyzny i ich współrzędne, rzutowanie z centrum punktowego i podprzestrzennego w RPⁿ, warunki istnienia i odwracalności oraz przykłady w RP² i RP³. Anihilatory, przestrzeń dualna, odwrócenie incydencji, pęki hiperpłaszczyzn i dualność perspektywy w płaszczyźnie. Rozróżnienie dualności od metrycznej biegunowości (rozdział 40).
 
 **37. Desargues i Pappus.** Pełne twierdzenia i dwa odrębne dowody, z jawnym wskazaniem, które punkty i proste mogą się pokryć, a które muszą być różne. Najpierw klasyczna figura, potem rachunek we współrzędnych. Dopowiadamy, co dokładnie dowód wykorzystuje w płaszczyźnie rzeczywistej.
 
