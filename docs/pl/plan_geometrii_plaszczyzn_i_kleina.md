@@ -103,7 +103,7 @@ Układ celowo odpowiada GMK-01–10. Konwencja terminologiczna użytkownika: pro
 
 **38. Dwustosunek i czwórka harmoniczna.** Definicja ze znakami i wyznacznikowa w dowolnej prostej rzutowej, punkty idealne, kompletność niezmiennika, sześć wartości przy permutacjach, niezmienniczość perspektywy, pęki prostych i separacja par. Czwórka harmoniczna: istnienie i jednoznaczność czwartego punktu, sprzężenie harmoniczne, konstrukcja z czworokąta zupełnego i przypadki graniczne. Pięć ilustracji.
 
-**39. Przekształcenia rzutowe i układy odniesienia.** Macierze odwracalne do niezerowego czynnika skalarnego, wyznaczanie przekształcenia przez odpowiedni układ punktów, punkty i proste stałe. Dowodzimy również, że grupa zachowująca wybraną prostą w nieskończoności działa afinicznie na jej dopełnieniu.
+**39. Przekształcenia rzutowe i układy odniesienia.** Grupa PGL, macierze do niezerowego czynnika skalarnego, ramy rzutowe w RPⁿ, fundament geometrii rzutowej nad R (wymiar co najmniej dwa), stabilizator hiperpłaszczyzny idealnej i grupa afiniczna, lokalna postać ułamkowo-liniowa, punkty i podprzestrzenie niezmiennicze, kolineacje centralne (homologie i elacje) oraz przypadek prostej rzutowej. Pięć ilustracji.
 
 **40. Stożkowe, styczne, biegun i biegunowa.** Opis kwadratowy, zachowanie stożkowych przez przekształcenia rzutowe, konstrukcja stycznej i wzajemność biegunowa. Na konkretnych konfiguracjach pokazujemy, jak od wyboru prostej w nieskończoności zależy widok elipsy, paraboli i hiperboli.
 
