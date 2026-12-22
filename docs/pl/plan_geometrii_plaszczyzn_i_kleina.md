@@ -78,7 +78,7 @@ Układ celowo odpowiada GMK-01–10. Konwencja terminologiczna użytkownika: pro
 
 ## IV. Porównanie trzech modeli
 
-**30. Te same pytania, trzy odpowiedzi.** To nie tabela do zapamiętania, tylko rozdział porównawczy z dowodami lub dokładnymi odsyłaczami: jedna prosta i równoległość; przystawanie i podobieństwo; dwusieczne, symetralne, środkowe i wysokości; punkty przecięcia; pole i suma kątów. Na planszach zestawiamy te same konfiguracje w trzech geometriach i pokazujemy kontrprzykłady. Zaznaczamy, które twierdzenia łączą modele, a które naprawdę zależą od krzywizny lub postulatu równoległych.
+**30. Geometrie metryczne: trzy znaki krzywizny i cztery modele globalne.** To nie tabela do zapamiętania, tylko rozdział porównawczy z dowodami lub dokładnymi odsyłaczami: jedna prosta i równoległość; przystawanie i podobieństwo; dwusieczne, symetralne, środkowe i wysokości; punkty przecięcia; pole i suma kątów. Na planszach zestawiamy te same konfiguracje w trzech geometriach i pokazujemy kontrprzykłady. Zaznaczamy, które twierdzenia łączą modele, a które naprawdę zależą od krzywizny lub postulatu równoległych.
 
 ---
 
