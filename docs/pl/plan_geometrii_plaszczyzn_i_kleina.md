@@ -101,7 +101,7 @@ Układ celowo odpowiada GMK-01–10. Konwencja terminologiczna użytkownika: pro
 
 **37. Twierdzenia Desargues’a i Pappusa.** Dla twierdzenia Desargues’a dowód geometryczny w przestrzeni i przez podniesienie konfiguracji płaskiej, niezależny dowód współrzędny oraz twierdzenie odwrotne w płaszczyźnie i przestrzeni. Dla twierdzenia Pappusa dowód geometryczno-afiniczny przez zmianę prostej idealnej, niezależny rachunek jednorodny i wersja dualna. Jawne warunki niedegeneracji, punkty idealne i cztery rysunki.
 
-**38. Dwustosunek i czwórka harmoniczna.** Definicja ze znakami, przestawianie oznaczeń, punkt w nieskończoności, konstrukcja czwórki harmonicznej. Dowodzimy zachowania dwustosunku przez rzutowanie. Przykład ma pokazać, czemu zwykły stosunek odcinków po rzucie się zmienia, a dwustosunek pozostaje.
+**38. Dwustosunek i czwórka harmoniczna.** Definicja ze znakami i wyznacznikowa w dowolnej prostej rzutowej, punkty idealne, kompletność niezmiennika, sześć wartości przy permutacjach, niezmienniczość perspektywy, pęki prostych i separacja par. Czwórka harmoniczna: istnienie i jednoznaczność czwartego punktu, sprzężenie harmoniczne, konstrukcja z czworokąta zupełnego i przypadki graniczne. Pięć ilustracji.
 
 **39. Przekształcenia rzutowe i układy odniesienia.** Macierze odwracalne do niezerowego czynnika skalarnego, wyznaczanie przekształcenia przez odpowiedni układ punktów, punkty i proste stałe. Dowodzimy również, że grupa zachowująca wybraną prostą w nieskończoności działa afinicznie na jej dopełnieniu.
 
