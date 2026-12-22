@@ -5,7 +5,7 @@
 # Geometrie płaszczyzn i program Kleina — plan pełny
 **Część 1 z 4: geometria euklidesowa i sferyczna**
 
-Proponuję **47 rozdziałów o szczegółowości dostosowanej do materiału**. Plan zastępuje wcześniejszą, 21-rozdziałową wersję. Zachowujemy układ mieszany: każda geometria ma własny ciąg dowodów, a porównania wracają w tych samych punktach programu. Nie wyrównuję liczby rozdziałów mechanicznie: sfera ma własne trudności z antypodami, wyborem łuku i trójkątami polarnymi, a geometria hiperboliczna potrzebuje dodatkowo dwóch modeli i brzegu idealnego.
+Pierwotnie zatwierdzono **47 rozdziałów o szczegółowości dostosowanej do materiału**. Po decyzji z 22.12.2026 plan docelowy obejmuje także 10 rozdziałów eliptycznych oraz jeden inwersyjny/Möbiusa, łącznie 58 rozdziałów i końcowy nienumerowany atlas (szczegóły rozszerzenia poniżej). Plan zastępuje wcześniejszą, 21-rozdziałową wersję. Zachowujemy układ mieszany: każda geometria ma własny ciąg dowodów, a porównania wracają w tych samych punktach programu. Nie wyrównuję liczby rozdziałów mechanicznie: sfera ma własne trudności z antypodami, wyborem łuku i trójkątami polarnymi, a geometria hiperboliczna potrzebuje dodatkowo dwóch modeli i brzegu idealnego.
 
 ## I. Geometria euklidesowa płaska · 10 rozdziałów
 
@@ -116,7 +116,7 @@ Układ celowo odpowiada GMK-01–10. Konwencja terminologiczna użytkownika: pro
 
 **42. Program erlangeński: przestrzeń, grupa, niezmienniki.** Geneza historyczna (Łobaczewski, Bolyai, Riemann, Cayley, Beltrami, Klein i Lie), źródła pierwotne i związek z pozostałymi geometriami. Działania grup, orbity, stabilizatory, przestrzeń jednorodna, niezmienniki i grupy symetrii. Porównanie na jednej figurze izometrii, podobieństw, przekształceń afinicznych i rzutowych; powiązanie ze sferą i hiperboloidą; zakres programu Kleina i ograniczenia.
 
-**43. Modelowe przestrzenie jako przykłady programu.** Ustalamy przestrzenie, grupy i stabilizatory w geometrii euklidesowej, sferycznej, hiperbolicznej i rzutowej. Dowodzimy przechodniości tam, gdzie jej używamy. Porównujemy sferę z płaszczyzną rzutową otrzymaną przez utożsamienie antypodów; wskazujemy, czemu to nie są te same przestrzenie, choć są związane. Narzędzia z gotowego tomu grup Liego przywołujemy tylko wtedy, gdy rzeczywiście skracają wykład bez ukrywania ważnego kroku.
+**43. Modelowe przestrzenie jako przykłady programu.** Euklidesowa, afiniczna, podobieństw, sferyczna, eliptyczna, hiperboliczna i rzutowa jako przestrzenie jednorodne; jawne grupy i stabilizatory w Rⁿ oraz pełność grup metrycznych. Iloraz antypodalny i metryka eliptyczna, różnica względem zwykłej geometrii rzutowej; izotropia i brak metryki Riemanna niezmienniczej względem pełnych grup afinicznej, podobieństw i rzutowej. Część eliptyczna GMK-EL01–10 będzie rozbudowana osobno po zakończeniu bieżącego bloku.
 
 **44. Klasyfikacja izometrii euklidesowych.** Dowodzimy, że lista obejmuje wszystkie przypadki: tożsamość, przesunięcia, obroty, odbicia i symetrie z poślizgiem. Dla każdej postaci podajemy cechy pozwalające ją rozpoznać, zbiór punktów stałych i rozkład na odbicia, wraz z przykładami składania. Rozszerzenie na Rⁿ: postać A x+b z A∈O(n), rozkład ortogonalny na bloki, rozkład na odbicia (twierdzenie Cartana–Dieudonnégo w euklidesowym przypadku liniowym i rozszerzenie afiniczne), parzystość liczby odbić i znak wyznacznika, homomorfizm orientacji, przykłady składania.
 
@@ -126,7 +126,37 @@ Układ celowo odpowiada GMK-01–10. Konwencja terminologiczna użytkownika: pro
 
 **47. Od pojedynczych symetrii do grup symetrii figur.** Najpierw rozpoznajemy przekształcenia rzutowe po reprezentującej je macierzy i konfiguracji punktów oraz prostych stałych. Następnie wyznaczamy stabilizatory konkretnych figur: foremnego wielokąta, podziału sfery, flagi i stożkowej. Na tym etapie wyraźnie odróżniamy pełną klasyfikację izometrii od klasyfikacji grup dyskretnych; tę ostatnią traktujemy jako możliwe późniejsze rozszerzenie, nie dopisujemy jej pod pozorem jednego krótkiego rozdziału.
 
-**Dodatek po rozdziale 47: Atlas powiązań między geometriami (na życzenie autora).** Główną formą są kolorowe diagramy Venna i Eulera (obszary, zawieranie, przecięcia), z odrębnymi legendami dla relacji ścisłych i pokrewieństwa: (1) program Kleina i grupy; (2) modele stałej krzywizny i równoważne realizacje, geometria eliptyczna a rzutowa; (3) rozmaitości i dodatkowe struktury, m.in. różniczkowa, Riemannowska, pseudoriemannowska, Finslera, subriemannowska, zespolona, hermitowska, Kählerowska, symplektyczna, kontaktowa, konforemna, afiniczna z koneksją; (4) geometrie algebraiczna, analityczna, arytmetyczna, tropikalna, metryczna, wypukła, dyskretna, incydencji, geometryczna teoria grup, geometria liczb, całkowa, obliczeniowa, nieprzemienna, topologia geometryczna i dalsze. Odróżnić metodę syntetyczną i analityczną od rodzaju obiektów. Diagramy zbiorów są główną częścią atlasu; dodatkowo tabele porównawcze: przedmiot geometrii, język i narzędzia, mocne strony oraz ograniczenia. Dodatek umieścić na samym końcu całego skryptu, po części Kleina i rozdziale 47, bez nowego numeru rozdziału. Uwzględnić osiem geometrii Thurstona i odróżnić je od modeli stałej krzywizny. Nie sugerować, że istnieje jedno drzewo wszystkich geometrii; pokazać zapominanie i dodawanie struktury, specjalizacje, modele/izometrie oraz związki metodologiczne.
+**Tryb kontroli od GMK-44 (decyzja autora 22.12.2026):** dwa niezależne audyty pozostają; dodatkowe próby numeryczne ograniczamy do 6000 konfiguracji na rozdział. Nie traktujemy testów numerycznych jako zastępstwa dowodów; nie ponawiamy sprawdzeń bez zmian.
+
+## Rozszerzenie zatwierdzone 22.12.2026 po rozpoczęciu GMK-43
+
+Najpierw zakończyć obecny blok Kleina GMK-43–47 bez zmiany jego roboczych identyfikatorów. Potem opracować nową pełną część **geometrii eliptycznej** (docelowo bezpośrednio po sferycznej) i osobny rozdział **geometrii inwersyjnej i Möbiusa** (po hiperbolicznej, przed częścią rzutową). Dopiero przy wspólnym odbiorze ujednolicić numerację, spis treści i wszystkie odsyłacze; etykiety źródłowe istniejących twierdzeń zachować. Robocze identyfikatory dodatkowych jednostek są niezależne od końcowej numeracji stron/rozdziałów.
+
+**GMK-EL01.** Iloraz antypodalny sfery, punkty i model półsfery z identyfikacją brzegu, metryka, zupełność, niejednoznaczność drogi przy odległości maksymalnej; geometria eliptyczna a sferyczna i rzutowa.
+
+**GMK-EL02.** Proste eliptyczne, dwa punkty i jedna prosta, brak równoległych, prostopadłość, bieguny, rzut na prostą, przecięcie prostych i geodezyjne zamknięte.
+
+**GMK-EL03.** Trójkąty eliptyczne, dobór reprezentantów, krótsze łuki i przypadki graniczne, warunki istnienia, niejednoznaczność, kątowe długości boków i przystawanie; odróżnienie wielokątnych pętli ściągalnych od nieściągalnych.
+
+**GMK-EL04.** Konstrukcje eliptyczne: środki, symetralne, dwusieczne, prostopadłe, odbicia; rozróżnienie rozwiązań globalnych i lokalnych na sferycznym nakryciu.
+
+**GMK-EL05.** Środki i okręgi związane z trójkątem, warunki istnienia/jednoznaczności środków, środkowe i wysokości, szczególne konfiguracje; ostrożnie z przenoszeniem sferycznych konstrukcji.
+
+**GMK-EL06.** Trygonometria eliptyczna, zależność od znaków liftów, twierdzenia sinusów i cosinusów w zakresie, w jakim obowiązują, trójkąty prostokątne i polarność. Nie powtarzać dowodów sferycznych bez potrzeby, lecz wyraźnie wskazać warunki przeniesienia.
+
+**GMK-EL07.** Miara pola, pole całej płaszczyzny eliptycznej, trójkąty i nadmiar kątowy w odpowiednio wybranym obszarze; zależności długościowe i promienie.
+
+**GMK-EL08.** Cevy, Menelaosa i symediany w ujęciu eliptycznym; punkty przecięcia, orientacja i znaki, związek z wynikami sferycznymi. Warunki, kontrprzykłady i ilustracje.
+
+**GMK-EL09.** Wielokąty i czworokąty eliptyczne, triangulacja obszarów zawartych w mapie, konfiguracje globalne i topologia obszarów; wielokąty foremne i podziały.
+
+**GMK-EL10.** Okręgi, koła, wzajemne położenie, styczne i pola; zależności metryczne, porównanie ze sferą. Izometrie i grupowy obraz omawiamy w części Kleina (GMK-43 i kolejne).
+
+**GMK-INV01.** Geometria inwersyjna i Möbiusa: inwersja względem okręgu, obrazy uogólnionych okręgów (proste i okręgi), styczność i kąty, sfera Riemanna i rzut stereograficzny, odwzorowania Möbiusa i anty-Möbiusa, dwustosunek zespolony; związek z izometriami dysku i półpłaszczyzny Poincarégo. Rozdzielić zachowanie kąta od zachowania długości. Przykłady i pełne dowody.
+
+Geometria Hilberta i pseudoeuklidesowa pozostają wyłącznie w końcowym atlasie, bez osobnych nowych rozdziałów. W atlasie wyjaśnić nazwę paraboliczna (klasyczny przypadek euklidesowy w klasyfikacji Cayleya–Kleina; nie utożsamiać ze współczesnymi geometriami parabolicznymi Cartana).
+
+**Dodatek na samym końcu (po GMK-47 i po włączeniu rozszerzeń): Atlas powiązań między geometriami (na życzenie autora).** Główną formą są kolorowe diagramy Venna i Eulera (obszary, zawieranie, przecięcia), z odrębnymi legendami dla relacji ścisłych i pokrewieństwa: (1) program Kleina i grupy; (2) modele stałej krzywizny i równoważne realizacje, geometria eliptyczna a rzutowa; (3) rozmaitości i dodatkowe struktury, m.in. różniczkowa, Riemannowska, pseudoriemannowska, Finslera, subriemannowska, zespolona, hermitowska, Kählerowska, symplektyczna, kontaktowa, konforemna, afiniczna z koneksją; (4) geometrie algebraiczna, analityczna, arytmetyczna, tropikalna, metryczna, wypukła, dyskretna, incydencji, geometryczna teoria grup, geometria liczb, całkowa, obliczeniowa, nieprzemienna, topologia geometryczna i dalsze. Odróżnić metodę syntetyczną i analityczną od rodzaju obiektów. Diagramy zbiorów są główną częścią atlasu; dodatkowo tabele porównawcze: przedmiot geometrii, język i narzędzia, mocne strony oraz ograniczenia. Dodatek umieścić na samym końcu całego skryptu po części Kleina, po włączeniu wszystkich nowych rozdziałów, bez nowego numeru rozdziału. Uwzględnić osiem geometrii Thurstona i odróżnić je od modeli stałej krzywizny. Nie sugerować, że istnieje jedno drzewo wszystkich geometrii; pokazać zapominanie i dodawanie struktury, specjalizacje, modele/izometrie oraz związki metodologiczne.
 
 ## Jak będzie wyglądał rozdział
 
