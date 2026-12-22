@@ -107,7 +107,7 @@ Układ celowo odpowiada GMK-01–10. Konwencja terminologiczna użytkownika: pro
 
 **40. Stożkowe, kwadryki i biegunowość.** Równania jednorodne, klasyfikacja rzutowa w RPⁿ przez sygnaturę i rząd, przypadki osobliwe i puste, szczególnie stożkowe w RP² i kwadryki RP³. Zmiana prostej idealnej, styczna i biegunowa, wzajemność, liczba stycznych, harmoniczny podział siecznej, konstrukcja biegunowej, twierdzenia Pascala i Brianchona. Rysunki dla obu konstrukcji i dwóch rodzin prostych kwadryki rozszczepionej.
 
-**41. Dysk Beltramiego–Kleina.** Przeprowadzamy czytelnika z modelu Poincarégo do modelu o prostoliniowych cięciwach, wyprowadzając wzór na zmianę współrzędnych. Wyjaśniamy rolę brzegowej stożkowej i dwustosunku w pomiarze odległości. Rysujemy ten sam trójkąt w obu dyskach i pokazujemy, czemu proste w modelu Kleina nie oznaczają euklidesowych kątów.
+**41. Dysk Beltramiego–Kleina.** Przejście z dysku Poincarégo i hiperboloidy do modelu o prostoliniowych cięciwach, odległość Cayleya–Kleina z dwustosunku i jej zgodność z metryką hiperboliczną, kąty, biegunowe i prostopadłość, odbicia, stabilizator stożkowej brzegowej i pełna grupa izometrii. Rysunki obu modeli, równych odległości, biegunowości i izometrii rzutowej; przejście do programu Kleina.
 
 ---
 
