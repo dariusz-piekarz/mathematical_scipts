@@ -76,7 +76,7 @@ Układ celowo odpowiada GMK-01–10. Konwencja terminologiczna użytkownika: pro
 
 **29. Trójkąty idealne, wielokąty i podziały płaszczyzny.** Ustalamy, co oznacza wierzchołek idealny; uzasadniamy przejście graniczne w polu trójkąta i wyprowadzamy wzór dla wielokątów w przyjętym zakresie. Pokazujemy konkretne konstrukcje z odbiciami i przykładowy podział płaszczyzny, odróżniając zgodność kątów przy jednym wierzchołku od dowodu globalnego parkietażu.
 
-## IV. Porównanie trzech modeli
+## IV. Porównanie geometrii metrycznych (trzy znaki krzywizny, cztery modele)
 
 **30. Geometrie metryczne: trzy znaki krzywizny i cztery modele globalne.** To nie tabela do zapamiętania, tylko rozdział porównawczy z dowodami lub dokładnymi odsyłaczami: jedna prosta i równoległość; przystawanie i podobieństwo; dwusieczne, symetralne, środkowe i wysokości; punkty przecięcia; pole i suma kątów. Na planszach zestawiamy te same konfiguracje w trzech geometriach i pokazujemy kontrprzykłady. Zaznaczamy, które twierdzenia łączą modele, a które naprawdę zależą od krzywizny lub postulatu równoległych.
 
@@ -190,9 +190,4 @@ Geometria Hilberta i pseudoeuklidesowa pozostają wyłącznie w końcowym atlasi
 4. **Przykłady i kontrprzykład** tam, gdzie naturalna intuicja jest zawodna. Rysunek nie zastępuje dowodu; ma pokazać, który krok dowodu wykonujemy i w jakiej konfiguracji.
 5. **Omówione przykłady, bez zadań do samodzielnego rozwiązania.** Jeśli to pomaga, zestawiamy po jednym przykładzie w różnych modelach.
 
-**Kolejność pracy:** część euklidesowa 01–10 i sferyczna 11–20 opracowane lokalnie. Rozdział 21 opracowany lokalnie, otwiera część hiperboliczną w trzech modelach; rozdział 22 poświęcony prostym i równoległości jest opracowany; rozdział 23 o krzywych szczególnych opracowany; następny 24, hiperboloid jako narzędzie do dowodów. Każdy kolejny rozdział przechodzi wymagane audyty przed aktualizacją wspólnego PDF-u; bez zadań.
-
-
-
-
-
+**Kolejność pracy (stan 22.12.2026):** GMK-01–47, GMK-INV01 oraz GMK-EL01–10 opracowane lokalnie i po wymaganych audytach. Część eliptyczna umieszczona po sferycznej; rozdział inwersyjny po porównaniu geometrii metrycznych. Następnie GMK-48 (stabilizatory figur i przekształcenia rzutowe), później GMK-49–57, a na końcu atlas geometrii. Każdy kolejny rozdział przechodzi wymagane audyty przed aktualizacją wspólnego PDF-u; bez zadań.
