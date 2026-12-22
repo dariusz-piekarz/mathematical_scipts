@@ -32,9 +32,10 @@ Wielokąt jest \emph{wypukły}, jeśli dla każdych
 dwóch jego punktów cały odcinek łączący te punkty
 należy do wielokąta. Kąt wewnętrzny przy wierzchołku
 to kąt sektora zajętego przez wielokąt w dostatecznie
-małym otoczeniu tego wierzchołka. Może być większy niż
-\(180^\circ\); gdy dwa kolejne boki leżą na tej samej
-prostej, ma \(180^\circ\).
+małym otoczeniu tego wierzchołka. Gdy sektor jest większy niż półpłaszczyzna, jego miarę
+definiujemy jako \(360^\circ\) minus miara mniejszego
+kąta między ramionami. Gdy dwa kolejne boki leżą na tej
+samej prostej, miara wynosi \(180^\circ\).
 \end{definicja}
 
 Przyjmujemy naturalną konwencję \(A_{n+1}=A_1\).
@@ -629,6 +630,69 @@ dla trójkąta.}
 \label{gmk:fig:boki-nie-wyznaczaja-pola}
 \end{figure}
 
+\begin{twierdzenie}[Twierdzenie Varignona]
+\label{gmk:thm:varignon}
+Niech \(ABCD\) będzie ściśle wypukłym czworokątem,
+a \(E,F,G,H\) środkami kolejno boków
+\([AB],[BC],[CD],[DA]\). Czworokąt \(EFGH\) jest
+równoległobokiem i zachodzi
+\[
+ P(EFGH)=\tfrac12 P(ABCD).
+\]
+\end{twierdzenie}
+\begin{proof}
+W trójkącie \(ABC\) odcinek \([EF]\) łączy środki
+dwóch boków, więc jest równoległy do \(AC\) i ma
+połowę jego długości (stwierdzenie~\ref{gmk:prop:odcinek-srodkowy}).
+W trójkącie \(CDA\) ta sama własność daje
+\(GH\parallel AC\) i \(|GH|=|AC|/2\).
+W trójkątach \(BCD\) i \(DAB\) dostajemy podobnie
+\(FG\parallel BD\), \(HE\parallel BD\), a długość każdej
+z tych dwóch stron wynosi \(|BD|/2\).
+Przekątne czworokąta \(ABCD\) przecinają się, więc
+ich proste nie są równoległe; kolejne boki \(EFGH\)
+również nie są równoległe. Zatem \(EFGH\) jest
+niewyrodzonym równoległobokiem.
+
+Niech \(\phi\in(0^\circ,180^\circ)\) będzie kątem
+między skierowanymi wektorami przekątnych \(AC,BD\).
+Kąt między sąsiednimi bokami \(EF,FG\) ma miarę
+\(\phi\) albo \(180^\circ-\phi\), więc jego sinus
+to \(\sin\phi\). Pole równoległoboku wynosi
+iloczyn długości boków i sinusa zawartego między
+nimi kąta (dzielimy równoległobok przekątną na dwa
+przystające trójkąty i stosujemy wzór z sinusem).
+Wobec tego
+\[
+ P(EFGH)=\frac{|AC|\,|BD|}{4}\sin\phi.
+\]
+Pole początkowego czworokąta jest równe
+\(|AC|\,|BD|\sin\phi/2\)
+na mocy twierdzenia~\ref{gmk:thm:pole-czworokat-przekatne}.
+Porównanie daje żądaną proporcję.
+\end{proof}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\coordinate (A) at (0,0);\coordinate (B) at (4.8,.4);
+\coordinate (C) at (4.0,2.75);\coordinate (D) at (.7,2.2);
+\coordinate (E) at ($(A)!.5!(B)$);\coordinate (F) at ($(B)!.5!(C)$);
+\coordinate (G) at ($(C)!.5!(D)$);\coordinate (H) at ($(D)!.5!(A)$);
+\fill[blue!11] (A)--(B)--(C)--(D)--cycle;
+\fill[orange!28] (E)--(F)--(G)--(H)--cycle;
+\draw[thick] (A)--(B)--(C)--(D)--cycle;
+\draw[gray,dashed] (A)--(C) (B)--(D);
+\draw[orange!85!black,thick] (E)--(F)--(G)--(H)--cycle;
+\foreach \p/\pos in {A/below left,B/below right,C/above right,D/above left,E/below,F/right,G/above,H/left}
+\fill (\p) circle(1.3pt) node[\pos] {$\p$};
+\end{tikzpicture}
+\caption{Środki boków czworokąta wyznaczają równoległobok.
+Jego boki są równoległe do przekątnych czworokąta,
+a jego pole jest równe połowie pola pierwotnego.}
+\label{gmk:fig:varignon}
+\end{figure}
+\FloatBarrier
+
 \section{Wielokąty foremne}
 
 \begin{definicja}
@@ -698,7 +762,7 @@ od \(O\). Spodek prostopadłej z \(O\) na bok
 jest jego środkiem, bo oba końce boku leżą na
 okręgu o środku \(O\). Okrąg o środku \(O\) i
 promieniu \(r\) jest styczny do wszystkich boków
-w ich środkach, a cały jego koło leży wewnątrz
+w ich środkach, a całe jego koło leży wewnątrz
 wielokąta razem z brzegiem: wypukły wielokąt
 jest przecięciem półpłaszczyzn wyznaczonych
 przez boki i zawierających jego wnętrze
@@ -707,6 +771,7 @@ leży w każdej z nich z definicji odległości
 od prostej. Otrzymaliśmy okrąg wpisany.
 \end{proof}
 
+\Needspace{6\baselineskip}
 \begin{stwierdzenie}[Wymiary i pole wielokąta foremnego]
 \label{gmk:wniosek:pole-foremnego}
 Niech \(a\) będzie długością boku, \(R\) promieniem
@@ -718,8 +783,7 @@ w foremny \(n\)-kąt \(W\). Wtedy
  P(W)=\frac{nar}{2}
      =\frac{na^2}{4\tan(180^\circ/n)} .
 \]
-Tutaj dla kąta ostrego \(\theta\) definiujemy
-\(\tan\theta=\sin\theta/\cos\theta\).
+Tangens kąta ostrego zdefiniowaliśmy w rozdziale 7.
 \end{stwierdzenie}
 \begin{proof}
 W trójkącie o wierzchołkach \(O,A_1,A_2\)

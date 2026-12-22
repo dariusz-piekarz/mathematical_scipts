@@ -9,8 +9,9 @@ Niech \(ABC\) będzie niewspółliniowym trójkątem.
 Piszemy \(a=|BC|,\ b=|CA|,\ c=|AB|\), a jego kąty
 oznaczamy przez \(\alpha=\angle BAC\),
 \(\beta=\angle ABC\) i \(\gamma=\angle BCA\).
-Jeżeli sinus lub cosinus ma jako argument kąt, chodzi
-o sinus lub cosinus jego miary. Pole trójkąta oznaczamy przez \(P(\triangle ABC)\),
+W rachunkach symbol kąta oznacza jego miarę; sinus,
+cosinus i tangens kąta rozumiemy jako wartości funkcji
+trygonometrycznych dla tej miary. Pole trójkąta oznaczamy przez \(P(\triangle ABC)\),
 a półobwód przez \(s=(a+b+c)/2\).
 Zapis \(\triangle XYZ\) oznacza tu domknięty obszar
 trójkąta o wierzchołkach \(X,Y,Z\), a \(P(\triangle XYZ)\)
@@ -29,8 +30,9 @@ a nie miarą samego brzegu. Zbiór ten jest borelowski, bo jest domknięty.
 
 Z podstawowych własności miary Lebesgue'a (skrypt
 \emph{Teoria miary}, ME-04, twierdzenie o istnieniu i
-podstawowych własnościach) wynika, że pole prostokąta o
-bokach długości \(u,v>0\) wynosi \(uv\).
+podstawowych własnościach) wynika, że pole prostokąta (obszaru ograniczonego
+dwiema parami równoległych prostych, przecinających się
+pod kątem prostym) o bokach długości \(u,v>0\) wynosi \(uv\).
 Liniowy wzór na objętość z ME-13 pokazuje, że translacje
 i odwzorowania ortogonalne zachowują pole, gdyż moduł
 wyznacznika macierzy ortogonalnej wynosi \(1\).
@@ -55,7 +57,8 @@ Jeżeli \(D\) jest rzutem \(A\) na prostą zawierającą
 Najpierw rozważmy trójkąt prostokątny o przyprostokątnych
 długości \(u\) i \(v\). Uzupełniamy go do prostokąta
 o bokach długości \(u,v\). Przeciwprostokątna jest
-przekątną prostokąta i dzieli go na dwa przystające
+przekątną prostokąta (odcinkiem łączącym przeciwległe
+wierzchołki) i dzieli go na dwa przystające
 trójkąty. Mają równe pola, których suma wynosi \(uv\),
 więc pole każdego to \(uv/2\).
 
@@ -117,6 +120,9 @@ Dla kąta ostrego \(\theta\) bierzemy trójkąt prostokątny
 z tym kątem. Stosunek przyprostokątnej naprzeciw
 \(\theta\) do przeciwprostokątnej to \(\sin\theta\);
 dla cosinusa bierzemy przyprostokątną przyległą.
+Tangensem kąta ostrego nazywamy stosunek sinusa do cosinusa,
+czyli długości przeciwległej przyprostokątnej do długości
+przyległej: \(\tan\theta=\sin\theta/\cos\theta\).
 Stosunki nie zależą od trójkąta, ponieważ takie
 trójkąty są podobne na mocy
 twierdzenia~\ref{gmk:thm:cechy-podobienstwa}.
@@ -178,6 +184,89 @@ Wstawienie \(x=b\cos\alpha\) kończy dowód.
 Dla kąta prostego człon z cosinusem znika i zostaje
 twierdzenie Pitagorasa.
 \end{proof}
+
+\subsection{Długość odcinka od wierzchołka do przeciwległego boku}
+\begin{twierdzenie}[Twierdzenie Stewarta]
+\label{gmk:thm:stewart}
+Niech \(D\) należy do wnętrza boku \([BC]\).
+Oznaczmy \(m=|BD|\), \(n=|DC|\), \(t=|AD|\),
+tak że \(m+n=a\). Wówczas
+\[
+ b^2m+c^2n=a(t^2+mn).
+\]
+\end{twierdzenie}
+\begin{proof}
+Niech \(\eta=\angle ADB\). Kąt \(ADC\) ma miarę
+\(180^\circ-\eta\), gdyż \(DB,DC\) są przeciwnymi
+półprostymi. Stosujemy twierdzenie cosinusów w obu
+trójkątach, \(ABD\) i \(ACD\):
+\[
+ \begin{aligned}
+ c^2&=t^2+m^2-2tm\cos\eta,\\
+ b^2&=t^2+n^2+2tn\cos\eta.
+ \end{aligned}
+\]
+Pierwszą równość mnożymy przez \(n\), drugą przez \(m\).
+Po dodaniu wyrazy zawierające cosinus redukują się:
+\[
+ nc^2+mb^2=(m+n)t^2+nm^2+mn^2
+ =(m+n)(t^2+mn).
+\]
+Ponieważ \(m+n=a\), otrzymujemy tezę.
+\end{proof}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.1]
+\coordinate(B) at (0,0);\coordinate(C) at (4.7,0);
+\coordinate(A) at (1.45,2.2);\coordinate(D) at (2.9,0);
+\draw[thick] (B)--(A)--(C)--cycle;
+\draw[blue!70!black,thick] (A)--(D) node[midway,right]{$t$};
+\node[above left] at ($(A)!.5!(B)$) {$c$};
+\node[above right] at ($(A)!.5!(C)$) {$b$};
+\node[below] at ($(B)!.5!(D)$){$m$};
+\node[below] at ($(D)!.5!(C)$){$n$};
+\pic[draw,angle radius=.45cm,orange!85!black] {angle=A--D--B};
+\node at ($(D)+(-.48,.29)$){$\eta$};
+\foreach \p/\pos in {A/above,B/below left,C/below right,D/below}
+\fill(\p)circle(1.3pt)node[\pos]{$\p$};
+\end{tikzpicture}
+\caption{Twierdzenie Stewarta łączy długość \(AD\)
+z bokami trójkąta i częściami odcinka \(BC\).}
+\label{gmk:fig:stewart}
+\end{figure}
+
+\begin{stwierdzenie}
+\label{gmk:prop:dlugosci-srodkowej-dwusiecznej}
+Jeżeli \(M\) jest środkiem boku \([BC]\), a \(D\)
+przecięciem wewnętrznej dwusiecznej kąta przy \(A\)
+z bokiem \([BC]\), to
+\[
+ |AM|^2=\frac{b^2+c^2}{2}-\frac{a^2}{4},
+ \qquad
+ |AD|^2=bc\left(1-\frac{a^2}{(b+c)^2}\right).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla środkowej mamy \(m=n=a/2\), więc twierdzenie
+Stewarta daje
+\((a/2)(b^2+c^2)=a(|AM|^2+a^2/4)\).
+Dzielimy przez \(a>0\) i przenosimy \(a^2/4\).
+
+Dla dwusiecznej twierdzenie o podziale boku
+z rozdziału~\ref{gmk:ch:podobienstwo} daje
+\(m/n=c/b\). Ponieważ \(m+n=a\), mamy
+\[
+ m=\frac{ac}{b+c},\qquad n=\frac{ab}{b+c}.
+\]
+Podstawiamy do lewej strony twierdzenia Stewarta:
+\[
+ b^2m+c^2n=\frac{ab^2c+abc^2}{b+c}=abc.
+\]
+Po podzieleniu przez \(a\) otrzymujemy
+\(|AD|^2=bc-mn=bc-a^2bc/(b+c)^2\).
+\end{proof}
+\FloatBarrier
+
 
 \subsection{Wzór Herona}
 \begin{twierdzenie}
