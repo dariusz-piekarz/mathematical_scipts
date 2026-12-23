@@ -27,7 +27,7 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 | RRZ-13 | Układy zmienne, macierz fundamentalna, wzór Abela–Liouville’a, szereg Peana–Bakera | odbiór matematyczny i standardy zakończone |
 | RRZ-14 | Układy niejednorodne, wariacja stałych, operator przejścia, transformata Laplace’a | odbiór matematyczny i standardy zakończone |
 | RRZ-15 | Liniowe równania wyższych rzędów, wrońskian, redukcja rzędu, równania Eulera–Cauchy’ego | odbiór matematyczny i standardy zakończone |
-| RRZ-16 | Szeregi, punkty regularne i osobliwe, metoda Frobeniusa, równania Bessela, Legendre’a i Airy’ego | plan |
+| RRZ-16 | Szeregi, punkty regularne i osobliwe, metoda Frobeniusa, równania Bessela, Legendre’a i Airy’ego | odbiór matematyczny i standardy zakończone |
 | RRZ-17 | Teoria Floqueta, monodromia i stabilność układów nieautonomicznych | plan |
 | RRZ-18 | Liniowe zagadnienia brzegowe, funkcja Greena i alternatywa Fredholma | plan |
 | RRZ-19 | Zagadnienie Sturma–Liouville’a, widmo, ortogonalność, kompletność i oscylacje | plan |
