@@ -12,7 +12,7 @@ Zachować kolejność i identyfikatory Reader RU (historyczne etykiety rtpc:*). 
 | RU-06 | Transformata Laplace'a i równania Abela–Volterry | odbiór matematyczny i standardy zakończone |
 | RU-07 | Funkcje Mittag-Lefflera: asymptotyka, monotoniczność, stabilność | odbiór matematyczny i standardy zakończone |
 | RU-08 | Ułamkowe przestrzenie Sobolewa, ślady, przedłużenia | odbiór matematyczny i standardy zakończone |
-| RU-09 | Ułamkowe potęgi operatorów, półgrupy i subordynacja | nowy |
+| RU-09 | Ułamkowe potęgi operatorów, półgrupy i subordynacja | odbiór matematyczny i standardy zakończone |
 | RU-10 | Ułamkowy laplasjan na obszarach ograniczonych | nowy |
 | RU-11 | Ułamkowe PDE: dyfuzja i zagadnienia wariacyjne | nowy |
 | RU-12 | Metody numeryczne: L1, kwadratury splotowe, stabilność i zbieżność | nowy |
