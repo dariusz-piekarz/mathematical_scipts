@@ -381,10 +381,11 @@ class RoutingTests(unittest.TestCase):
                 self.assertEqual(len(callers), 1)
                 self.assertIn("      statuses: write", callers[0], target)
         for group, ids in GROUPS.items():
-            if group in {"glr", "grtop"}:
+            if group in {"glr", "grtop", "gmk"}:
                 book, workflow = {
                     "glr": ("lie_groups", "lie-groups-validation.yml"),
                     "grtop": ("topological_groups", "measure-theory-ch23.yml"),
+                    "gmk": ("model_geometries", "model-geometries-validation.yml"),
                 }[group]
                 self.assertEqual(ids, (book,))
                 source = (WORKFLOWS / workflow).read_text(encoding="utf-8")

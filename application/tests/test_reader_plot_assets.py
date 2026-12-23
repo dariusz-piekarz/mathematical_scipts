@@ -82,6 +82,24 @@ assert.equal(local["AM1-20"]["am1_20_takagi.html"], "prz:am1-20-takagi");
 assert.equal(local["GMT-03"]["gmt_03_cantor_iterations_archive.html"], "thm:cantor-dimension-26");
 for (const id of ["gmt_03_koch.html", "gmt_03_sierpinski.html"])
     assert.equal(local["GMT-03"][id], "prz:gmt-03-koch-sierpinski");
+const gmk = {
+  "GMK-21": ["gmk_21_antipodal_quotient.html", "gmk:fig:klein-eliptyczna-iloraz"],
+  "GMK-31": ["dg_13_hyperbolic_models.html", "gmk:fig:hip-modele"],
+  "GMK-33": ["gmk_33_horocycle_limit.html", "gmk:fig:hip-granica"],
+  "GMK-40": ["dg_14_geodesic_triangles.html", "gmk:fig:porownanie-right"],
+  "GMK-44": ["gmk_44_cone_sections.html", "gmk:fig:afin-quadric-cone-sections"],
+  "GMK-51": ["gmk_51_conic_charts.html", "gmk:fig:rzutowa-trzy-mapy-stozkowej"],
+  "GMK-55": ["al_27_two_reflections.html", "gmk:fig:klein-dwa-odbicia"]
+};
+const gmkSources = path.join(root,"..","..","chapters","pl","model_geometries");
+for (const [module,[id,label]] of Object.entries(gmk)) {
+    assert.equal(local[module][id],label);
+    assert(standalone.includes(id),"GMK standalone missing: "+id);
+    const files=fs.readdirSync(gmkSources).filter(f=>f.startsWith(module.slice(4)+"-"));
+    assert.equal(files.length,1,module);
+    const tex=fs.readFileSync(path.join(gmkSources,files[0]),"utf8");
+    assert.equal(tex.split("\\label{"+label+"}").length-1,1,module+" anchor");
+}
 const ids = new Map();
 function add(id,owner) {
     assert.match(id,/^[a-z0-9_]+\.html$/);

@@ -48,3 +48,21 @@ for(const m of [-3,0,2])for(const n of [-2,0,3]){
 }
 """
         subprocess.run(["node", "-e", script, str(PLOTS)], check=True)
+
+    def test_model_geometries_interactive_formulas(self):
+        script = r"""
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const root=process.argv[1];
+function load(name,defaults){
+ let ids=new Map(Object.entries(defaults).map(([k,v])=>[k,{value:String(v),clientHeight:320,addEventListener(){}}]));
+ const ctx=vm.createContext({document:{getElementById(id){if(!ids.has(id))ids.set(id,{clientHeight:320,addEventListener(){}});return ids.get(id)},querySelectorAll(){return[]}},Plotly:{react(){}}});
+ let code=fs.readFileSync(root+'/'+name,'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];vm.runInContext(code,ctx);return expr=>vm.runInContext(expr,ctx);
+}
+let n=0,max=0;function close(a,b,t=1e-10){n++;let e=Math.abs(a-b)/Math.max(1,Math.abs(a),Math.abs(b));max=Math.max(e,max);assert(e<t,[a,b,e].join(','))}
+let run=load('gmk_21_antipodal_quotient.html',{theta:48});for(let t=0;t<=360;t++){const s=run('state('+t+')');close(Math.hypot(...s.p),1);close(Math.hypot(...s.q),1);assert(s.rep[2]>=-1e-10);const q=run('state('+(t+180)+')');close(s.d,q.d,1e-8);if(t===90||t===270)assert(s.edge)}
+run=load('gmk_33_horocycle_limit.html',{r:.8});for(let i=4;i<=100;i++){let r=i/20,s=run('circleState('+r+')');close(s.cy-s.R,1);close(2*Math.atanh(s.p),r);close(2*Math.atanh(2*s.c),2*r);assert(2*s.c<1)}
+run=load('gmk_51_conic_charts.html',{a:.7});for(let i=0;i<=180;i++)for(let j=0;j<10;j++){let a=i/100,[x,y,d]=run('projected('+a+','+(j*.6283185307179586)+')');if(Math.abs(d)<1e-4)continue;close(x*x+y*y,(1+a*x)**2,1e-9)}
+run=load('gmk_44_cone_sections.html',{k:.65});for(let i=0;i<=36;i++)for(let e of [-1,1]){let k=i/20,s=run('section('+k+','+e+')');for(let j=0;j<=1200;j+=120){if(s.x[j]===null)continue;let x=s.x[j],y=s.y[j],z=s.z[j];close(x*x+y*y,z*z);close(z,1+k*x);assert(Math.hypot(x,y)<=3+1e-12)}}
+assert(n<=6000);console.log('PASS',n,'scalar checks, maximum relative residual',max)
+"""
+        subprocess.run(["node", "-e", script, str(PLOTS)], check=True)
