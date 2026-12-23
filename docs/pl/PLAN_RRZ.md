@@ -16,7 +16,7 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 | RRZ-02 | Równania o zmiennych rozdzielonych i autonomiczne skalarne | odbiór matematyczny i standardy zakończone |
 | RRZ-03 | Liniowe I rzędu, czynnik całkujący, Bernoulli i Riccati | odbiór matematyczny i standardy zakończone |
 | RRZ-04 | Równania zupełne, czynniki całkujące i jednorodne | odbiór matematyczny i standardy zakończone |
-| RRZ-05 | Clairaut i Lagrange, rozwiązania osobliwe, redukcja rzędu | plan |
+| RRZ-05 | Clairaut i Lagrange, rozwiązania osobliwe, redukcja rzędu | odbiór matematyczny i standardy zakończone |
 | RRZ-06 | Równanie całkowe, Picard–Lindelöf i iteracje Picarda | plan |
 | RRZ-07 | Peano, Carathéodory, Osgood i niejednoznaczność | plan |
 | RRZ-08 | Przedłużanie, rozwiązania maksymalne, eksplozja | plan |
@@ -26,7 +26,7 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 | RRZ-12 | Układy liniowe stałe, eksponenta macierzowa i Jordan | plan |
 | RRZ-13 | Układy zmienne, macierz fundamentalna, Abel–Liouville, Peano–Baker | plan |
 | RRZ-14 | Układy niejednorodne, wariacja stałych, operator przejścia, Laplace | plan |
-| RRZ-15 | Liniowe równania wyższych rzędów, wrońskian, redukcja rzędu | plan |
+| RRZ-15 | Liniowe równania wyższych rzędów, wrońskian, redukcja rzędu, równania Eulera–Cauchy’ego | plan |
 | RRZ-16 | Szeregi, punkty regularne i osobliwe, Frobenius, Bessel, Legendre i Airy | plan |
 | RRZ-17 | Floquet, monodromia i stabilność układów nieautonomicznych | plan |
 | RRZ-18 | Liniowe zagadnienia brzegowe, Green i alternatywa Fredholma | plan |
