@@ -1,0 +1,927 @@
+\chapter{Metody numeryczne w rachunku ułamkowym}
+\label{rtpc:ch:fractional-numerics}
+
+Ułamkowa pochodna czasowa zależy od całej
+dotychczasowej historii rozwiązania. Dlatego
+typowy schemat różnicowy wymaga ważonej sumy
+poprzednich wartości, a nie tylko kilku ostatnich.
+Przedstawimy dwie podstawowe metody: schemat L1,
+oparty na interpolacji liniowej, oraz kwadratury
+splotowe, otrzymywane z symbolu metody
+wielokrokowej. Dla obu wykażemy stabilność i
+oszacowania błędu, rozróżniając gładkie rozwiązania
+od osobliwości w chwili początkowej.
+
+\section{Siatka czasowa i schemat L1}
+Niech $0<\alpha<1$, $T>0$, $N\in\mathbb N$, $N\ge1$.
+Rozpatrujemy siatkę $0=t_0<t_1<\cdots<t_N=T$,
+$h_j=t_j-t_{j-1}>0$. Niech $H$ będzie
+zespoloną przestrzenią Hilberta (iloczyn skalarny
+liniowy w drugim argumencie); dla skalarów
+przyjmujemy $H=\C$. Miara $\lambda_1$ to miara
+Lebesgue'a na $\R$. Dla absolutnie ciągłego
+reprezentanta $u$ z $W^{1,1}((0,T);H)$, gdy istnieje
+całka Bochnera, pochodna Caputo jest równa
+\[
+ D_{\mathrm C,0+}^\alpha u(t)=
+ \frac1{\Gamma(1-\alpha)}
+ \int_0^t (t-r)^{-\alpha}u'(r)\,\mathrm d\lambda_1(r).
+\]
+Jeżeli $u\in C^1([0,T];H)$, całka istnieje dla
+każdego $t\in(0,T]$, ponieważ $u'$ jest ograniczona
+i jądro jest całkowalne.
+Oznaczmy przez $U^j\in H$ wartość dyskretną
+w chwili $t_j$ (indeks górny nie oznacza potęgi).
+
+\begin{definicja}[Schemat L1]
+\label{rtpc:def:L1}
+Dla ciągu $U=(U^0,\ldots,U^N)$ definiujemy
+pochodną dyskretną dla $1\le n\le N$ przez
+\[
+ \begin{aligned}
+ (\delta_\tau^\alpha U)^n
+ &=\sum_{j=1}^n b_{n,j}(U^j-U^{j-1}),\\
+ b_{n,j}
+ &=\frac1{\Gamma(1-\alpha)h_j}
+       \int_{t_{j-1}}^{t_j}(t_n-r)^{-\alpha}\,\mathrm d\lambda_1(r)\\
+ &=\frac{(t_n-t_{j-1})^{1-\alpha}-(t_n-t_j)^{1-\alpha}}
+ {\Gamma(2-\alpha)h_j}.
+ \end{aligned}
+\]
+Symbol $\tau$ w $\delta_\tau^\alpha$ oznacza siatkę;
+dla siatki równomiernej również jej krok.
+\end{definicja}
+Wzór powstaje przez zastąpienie $u$ interpolantem
+liniowym z wartościami $U^j$ i obliczenie pochodnej
+Caputo tego interpolantu w $t_n$.
+Na $(t_{j-1},t_j)$ jego pochodna jest stała,
+równa $(U^j-U^{j-1})/h_j$. Węzły nie wpływają
+na całkę Lebesgue'a. Wagi są dodatnie,
+a dla ustalonego $n$ ściśle rosną względem $j$:
+$b_{n,j}$ to średnia (z dodatnim stałym czynnikiem)
+rosnącej funkcji $r\mapsto(t_n-r)^{-\alpha}$ na
+kolejnych przedziałach. Otrzymujemy zatem
+\[
+ \begin{aligned}
+ (\delta_\tau^\alpha U)^n
+ &= b_{n,n}U^n-b_{n,1}U^0
+       -\sum_{j=1}^{n-1}(b_{n,j+1}-b_{n,j})U^j,\\
+ b_{n,n}&=h_n^{-\alpha}/\Gamma(2-\alpha).
+ \end{aligned}
+\]
+Suma dodatnich współczynników przy wcześniejszych
+wartościach wynosi
+$b_{n,1}+\sum_{j=1}^{n-1}(b_{n,j+1}-b_{n,j})=b_{n,n}$.
+Na siatce równomiernej $h_j=\tau=T/N$, $t_j=j\tau$,
+mamy $b_{n,j}=\tau^{-\alpha}a_{n-j}/\Gamma(2-\alpha)$,
+gdzie $a_k=(k+1)^{1-\alpha}-k^{1-\alpha}$ dla $k\ge0$.
+Wtedy $a_0=1$, $a_k>0$ i $a_k$ maleje z $k$,
+z wklęsłości funkcji $x^{1-\alpha}$.
+
+\begin{twierdzenie}[Stabilność i dyskretna zasada porównania]
+\label{rtpc:thm:L1-stability}
+Niech $A$ będzie nieujemnym operatorem samosprzężonym
+w $H$, $F^n\in H$ dla $1\le n\le N$, $U^0=u_0\in H$.
+Zagadnienie
+\[
+ (\delta_\tau^\alpha U)^n+AU^n=F^n,qquad 1\le n\le N,
+\]
+ma dokładnie jedno rozwiązanie z $U^n\in\mathcal D(A)$
+dla $n\ge1$. Ponadto
+\[
+ \|U^n\|_H\le\|u_0\|_H+
+     \Gamma(1-\alpha)t_n^\alpha
+     \max_{1\le j\le n}\|F^j\|_H .
+\]
+Jeżeli $H=\C$, $A=\eta\mathrm{id}$, $\eta\ge0$, i dane
+$u_0,F^n$ są rzeczywiste nieujemne, to $U^n\ge0$.
+\end{twierdzenie}
+\begin{proof}
+Przenosimy wcześniejsze wartości na prawą stronę:
+\[
+ (b_{n,n}\mathrm{id}+A)U^n=
+ F^n+b_{n,1}U^0+\sum_{j=1}^{n-1}(b_{n,j+1}-b_{n,j})U^j.
+\]
+Operator po lewej ma ograniczoną odwrotność
+na $H$ z obrazem w $\mathcal D(A)$ i normą
+co najwyżej $b_{n,n}^{-1}$: z rachunku spektralnego
+jego odwrotność ma mnożnik $(b_{n,n}+\eta)^{-1}$
+dla $\eta\ge0$, a mnożnik
+$\eta/(b_{n,n}+\eta)$ jest ograniczony przez $1$.
+Stąd wzór rekurencyjny jest jednoznaczny.
+Przyjmując $v^j=\|U^j\|_H$, oszacowanie normy
+prawej strony daje
+$(\delta_\tau^\alpha v)^n\le\|F^n\|_H$.
+Dla rzeczywistego ciągu $w$ nierówności
+$w^0\ge0$, $(\delta_\tau^\alpha w)^k\ge0$
+dla $1\le k\le n$ zapewniają $w^k\ge0$
+dla wszystkich $k\le n$: wynika to
+indukcyjnie z dodatnich współczynników
+przy wcześniejszych wartościach oraz
+$b_{k,k}>0$. To jest dyskretna zasada porównania.
+
+Dla ciągu $g^j=t_j^\alpha$ mamy
+\[
+ (\delta_\tau^\alpha g)^k
+ \ge\frac{t_k^{-\alpha}}{\Gamma(1-\alpha)}
+       \sum_{j=1}^k(t_j^\alpha-t_{j-1}^\alpha)
+ =\frac1{\Gamma(1-\alpha)},
+\]
+bo w całce definiującej każdą wagę
+$(t_k-r)^{-\alpha}\ge t_k^{-\alpha}$
+dla $0<r<t_k$.
+Ustalmy $n$ i $M=\max_{1\le j\le n}\|F^j\|_H$.
+Ciąg $w^j=\|u_0\|_H+\Gamma(1-\alpha)Mg^j-v^j$
+dla $0\le j\le n$ spełnia założenia porównania,
+ponieważ dyskretna pochodna stałej jest zerowa.
+Stąd $w^n\ge0$, czyli oszacowanie.
+W przypadku skalarnym rekurencja z dzieleniem
+przez $b_{n,n}+\eta>0$ zachowuje nieujemność
+wyraz po wyrazie.
+\end{proof}
+
+Niezależnie od danych możemy porównać również z ciągiem
+$e^0=0$, $e^j=1$ dla $j\ge1$. Mamy
+$(\delta_\tau^\alpha e)^n=b_{n,1}\ge
+t_n^{-\alpha}/\Gamma(1-\alpha)$.
+Ta bariera lepiej uchwyci błąd w pobliżu zera.
+
+\begin{wniosek}[Oszacowanie błędu ważonym residuum]
+\label{rtpc:cor:L1-residual}
+Jeśli $E^0=0$, $E^n\in\mathcal D(A)$, $R^n\in H$ dla $1\le n\le N$, i $(\delta_\tau^\alpha E)^n+AE^n=R^n$
+z założeniami o $A$ jak wyżej, to
+\[
+ \max_{1\le n\le N}\|E^n\|_H
+ \le\Gamma(1-\alpha)\max_{1\le k\le N}t_k^\alpha\|R^k\|_H .
+\]
+\end{wniosek}
+\begin{proof}
+Oznaczamy maksimum po prawej bez czynnika gamma przez
+$M$. Jak w poprzednim dowodzie norma błędu ma
+pochodną dyskretną co najwyżej $Mt_n^{-\alpha}$.
+Porównujemy ją z $\Gamma(1-\alpha)Me^n$;
+ich różnica w chwili zero wynosi zero i ma
+nieujemną pochodną dyskretną. Zasada porównania
+daje oszacowanie.
+\end{proof}
+
+
+\begin{przyklad}[Dwa nierówne kroki]
+Niech $H=\C$ (z danymi rzeczywistymi),
+$\alpha=1/2$ i
+$t_0=0$, $t_1=1/4$, $t_2=1$.
+Z definicji wag dla $n=2$ otrzymujemy
+\[
+ b_{2,1}=\frac{4(1-\sqrt3/2)}{\Gamma(3/2)},
+ \qquad b_{2,2}=\frac{2}{\sqrt3\Gamma(3/2)}.
+\]
+Druga waga jest większa od pierwszej,
+co można też odczytać z rosnącego jądra.
+Dla $u(t)=t$, $U^j=t_j$, mamy
+\[
+ (\delta_\tau^{1/2}U)^2
+ =\tfrac14 b_{2,1}+\tfrac34 b_{2,2}
+ =\frac1{\Gamma(3/2)}.
+\]
+Jest to dokładna pochodna Caputo w chwili $1$.
+Metoda odtwarza wszystkie funkcje afiniczne,
+bo ich interpolant liniowy jest dokładny
+niezależnie od rozstawienia węzłów.
+\end{przyklad}
+
+\section{Zgodność L1 i rozwiązania o osobliwości początkowej}
+Niech $u_h=(u(t_0),\ldots,u(t_N))$ oznacza wartości
+dokładnego rozwiązania. Dla $t_n>0$ definiujemy
+residuum pochodnej
+\[
+ R^n=(\delta_\tau^\alpha u_h)^n
+    -D_{\mathrm C,0+}^\alpha u(t_n).
+\]
+
+\begin{twierdzenie}[Zgodność L1 dla funkcji gładkiej]
+\label{rtpc:thm:L1-consistency}
+Jeżeli $u\in C^2([0,T];H)$ i $h=\max_{1\le j\le N}h_j$,
+to na dowolnej siatce
+\[
+ \|R^n\|_H\le
+ \frac{\|u''\|_\infty}{\Gamma(1-\alpha)}
+ \left(h^2 h_n^{-\alpha}
+      +\frac{h_n^{2-\alpha}}{1-\alpha}\right).
+\]
+W szczególności na siatce równomiernej
+$\max_n\|R^n\|_H\le C_\alpha\tau^{2-\alpha}\|u''\|_\infty$.
+\end{twierdzenie}
+\begin{proof}
+Na $[t_{j-1},t_j]$ kładziemy
+$q_j=(u(t_j)-u(t_{j-1}))/h_j$, $d_j(r)=q_j-u'(r)$.
+Z twierdzenia Newtona--Leibniza mamy
+$\int_{t_{j-1}}^{t_j}d_j(r)\,\mathrm d\lambda_1(r)=0$.
+Oznaczmy $M=\sup_{r\in[0,T]}\|u''(r)\|_H$.
+Dla $r$ w tym przedziale
+\[
+ \|d_j(r)\|_H\le h_j^{-1}
+ \int_{t_{j-1}}^{t_j}M|v-r|\,\mathrm d\lambda_1(v)
+ \le Mh_j .
+\]
+Niech $k_n(r)=(t_n-r)^{-\alpha}$ dla $r<t_n$.
+Dla $j<n$ odejmujemy stałą $k_n(t_{j-1})$
+pod całką, korzystając z zerowej całki $d_j$.
+Stąd
+\[
+ \begin{aligned}
+ \left\|\int_{t_{j-1}}^{t_j}
+     k_n(r)d_j(r)\,\mathrm d\lambda_1(r)\right\|_H
+ &\le Mh_j^2(k_n(t_j)-k_n(t_{j-1})).
+ \end{aligned}
+\]
+Sumując od $1$ do $n-1$, zastępujemy $h_j^2$
+przez $h^2$, a suma różnic jest teleskopowa:
+nie przekracza $k_n(t_{n-1})=h_n^{-\alpha}$.
+W ostatnim przedziale nie odejmujemy wartości
+jądra na prawym końcu, która jest nieskończona.
+Bezpośrednio
+\[
+ \left\|\int_{t_{n-1}}^{t_n} k_n(r)d_n(r)
+            \,\mathrm d\lambda_1(r)\right\|_H
+ \le Mh_n\frac{h_n^{1-\alpha}}{1-\alpha}.
+\]
+Dzielimy sumę oszacowań przez $\Gamma(1-\alpha)$.
+Gdy $n=1$, pierwsza suma jest pusta i
+otrzymane oszacowanie nadal zachodzi.
+W przypadku równomiernym $h=h_n=\tau$,
+co daje podany rząd.
+\end{proof}
+
+\begin{wniosek}[Zbieżność dla gładkiego rozwiązania]
+\label{rtpc:cor:L1-smooth-error}
+Niech $A$ będzie nieujemnym operatorem samosprzężonym w $H$, $f:(0,T]\to H$, $u\in C^2([0,T];H)$, $u(t)\in\mathcal D(A)$
+dla $t>0$, i niech
+$D_{\mathrm C,0+}^\alpha u(t)+Au(t)=f(t)$
+dla $0<t\le T$. Rozwiązanie L1 z
+$U^0=u(0)$, $F^n=f(t_n)$ na siatce równomiernej
+spełnia
+\[
+ \max_{1\le n\le N}\|U^n-u(t_n)\|_H
+ \le C_{\alpha,T}\tau^{2-\alpha}\|u''\|_\infty .
+\]
+\end{wniosek}
+\begin{proof}
+Odejmując równanie dla wartości dokładnych
+od schematu, dla $E^n=U^n-u(t_n)$ uzyskujemy równanie błędu z danymi
+$-R^n\in H$ i $E^0=0$. Stosujemy
+\ref{rtpc:thm:L1-stability} i
+\ref{rtpc:thm:L1-consistency}.
+\end{proof}
+
+W rozwiązaniach z rozdziału
+\ref{rtpc:ch:fractional-pde} gładkość w zerze
+nie jest automatyczna. Na przykład rozwiązanie
+jednorodne skalarne dla $\eta>0$, $u_0=1$ ma
+rozwinięcie
+$u(t)=1-\eta t^\alpha/\Gamma(1+\alpha)+O(t^{2\alpha})$.
+Z lematu \ref{rtpc:lem:time-fractional-kernels} mamy $u'(t)=-\eta t^{\alpha-1}E_{\alpha,\alpha}(-\eta t^\alpha)$, a więc $u'(t)=-\eta t^{\alpha-1}/\Gamma(\alpha)+O(t^{2\alpha-1})$. Pierwsza pochodna jest zatem nieograniczona w zerze.
+Poniższy wynik uwzględnia taki typ osobliwości.
+
+\begin{twierdzenie}[Zbieżność L1 przy słabej osobliwości]
+\label{rtpc:thm:L1-singular-error}
+Niech $u$ będzie absolutnie ciągłym reprezentantem
+funkcji z $W^{1,1}((0,T);H)$ oraz
+$u\in C^2((0,T];H)$. Załóżmy, że dla pewnego $M>0$
+i wszystkich $0<t\le T$
+\[
+ \|u'(t)\|_H\le Mt^{\alpha-1},
+ \qquad \|u''(t)\|_H\le Mt^{\alpha-2}.
+\]
+Niech ponadto $A$ będzie nieujemny i samosprzężony w $H$, $u(t)\in\mathcal D(A)$ dla $0<t\le T$ i niech $u$ spełnia równanie z \ref{rtpc:cor:L1-smooth-error} w każdym dodatnim czasie, z $f:(0,T]\to H$.
+Na siatce równomiernej rozwiązanie L1 z $U^0=u(0)$ i $F^n=f(t_n)$ spełnia
+\[
+ \max_{1\le n\le N}\|U^n-u(t_n)\|_H
+ \le C_\alpha M\tau^\alpha,
+\]
+gdzie stała zależy wyłącznie od $\alpha$.
+\end{twierdzenie}
+\begin{proof}
+Zachowujemy definicje $q_j$, $d_j$ i $k_n$
+z dowodu \ref{rtpc:thm:L1-consistency}.
+Na pierwszym przedziale mamy
+\[
+ \int_0^\tau\|d_1(r)\|_H\,\mathrm d\lambda_1(r)
+ \le2\int_0^\tau\|u'(r)\|_H\,\mathrm d\lambda_1(r)
+ \le 2M\tau^\alpha/\alpha.
+\]
+Dla $n=1$ bezpośrednio
+$\|q_1\|_H\le M\tau^{\alpha-1}/\alpha$,
+oraz
+\[
+ \begin{aligned}
+ \int_0^\tau k_1(r)\|d_1(r)\|_H\,\mathrm d\lambda_1(r)
+ &\le\frac M{\alpha(1-\alpha)}
+       +M\int_0^\tau(\tau-r)^{-\alpha}
+                       r^{\alpha-1}\,\mathrm d\lambda_1(r)\\
+ &=\frac M{\alpha(1-\alpha)}+M\mathrm B(\alpha,1-\alpha),
+ \end{aligned}
+\]
+gdzie $\mathrm B$ jest funkcją beta; ostatnia
+równość po podstawieniu $r=\tau y$.
+Zatem $t_1^\alpha\|R^1\|_H\le C_\alpha M\tau^\alpha$.
+
+Dla $n\ge2$ i $j=1$ wykorzystujemy zerową
+całkę $d_1$ i odejmujemy $k_n(0)$.
+Ponieważ $t_n-\tau\ge t_n/2$, z twierdzenia
+o wartości średniej
+$k_n(\tau)-k_n(0)\le C_\alpha\tau t_n^{-1-\alpha}$.
+Pierwszy wkład do $\Gamma(1-\alpha)\|R^n\|_H$
+nie przekracza $C_\alpha M\tau^{1+\alpha}t_n^{-1-\alpha}$.
+
+Dla $2\le j\le n$ poprzednie oszacowanie punktowe
+daje $\|d_j(r)\|_H\le M\tau t_{j-1}^{\alpha-2}$.
+Podzielmy przedziały z $2\le j<n$ na dwie
+grupy: $j\le\lfloor n/2\rfloor$ oraz
+$j>\lfloor n/2\rfloor$ (puste grupy pomijamy).
+W pierwszej grupie $t_n-t_j\ge t_n/2$,
+więc
+$k_n(t_j)-k_n(t_{j-1})\le C_\alpha\tau t_n^{-1-\alpha}$.
+Wkład sumy jest ograniczony przez
+\[
+ C_\alpha M\tau^3 t_n^{-1-\alpha}
+ \sum_{j=2}^{\lfloor n/2\rfloor}t_{j-1}^{\alpha-2}
+ \le C_\alpha M\tau^{1+\alpha}t_n^{-1-\alpha}.
+\]
+Użyliśmy $t_{j-1}=(j-1)\tau$ i zbieżności
+szeregu $\sum_{k\ge1} k^{\alpha-2}$, gdyż
+$\alpha-2<-1$.
+W drugiej grupie $t_{j-1}\ge t_n/3$ dla $n\ge2$,
+bo $\lfloor n/2\rfloor\ge n/3$.
+Stąd $t_{j-1}^{\alpha-2}\le C_\alpha t_n^{\alpha-2}$.
+Po odjęciu $k_n(t_{j-1})$ w całkach oraz
+sumowaniu różnic jak w poprzednim twierdzeniu
+wkład tych przedziałów jest nie większy od
+$C_\alpha M\tau^2t_n^{\alpha-2}\tau^{-\alpha}$.
+Ostatni przedział ($j=n$) ma $t_{n-1}\ge t_n/2$,
+a wkład jego całki oszacowany bezpośrednio jest
+co najwyżej $C_\alpha M\tau^{2-\alpha}t_n^{\alpha-2}$.
+
+Po zebraniu składników dla $n\ge2$ uzyskujemy
+\[
+ t_n^\alpha\|R^n\|_H\le C_\alpha M
+ \left(\tau^{1+\alpha}t_n^{-1}
+      +\tau^{2-\alpha}t_n^{2\alpha-2}\right)
+ \le C_\alpha M\tau^\alpha,
+\]
+bo $t_n\ge\tau$ oraz $2\alpha-2<0$.
+Wraz z oszacowaniem w $n=1$ i
+\ref{rtpc:cor:L1-residual} daje to żądany błąd.
+\end{proof}
+
+\begin{przyklad}[Dokładna pochodna potęgi i pierwszy krok]
+W $H=\C$, dla skalarnego $u(t)=t^\alpha$ mamy
+$D_{\mathrm C,0+}^\alpha u(t)=\Gamma(1+\alpha)$
+dla $t>0$: podstawienie $r=ty$ w definicji
+Caputo daje $\alpha\mathrm B(\alpha,1-\alpha)/
+\Gamma(1-\alpha)=\Gamma(1+\alpha)$.
+Na siatce równomiernej dla $A=\eta\mathrm{id}_H=0$ i dokładnego wymuszenia
+$F^n=\Gamma(1+\alpha)$, $U^0=0$, pierwszy krok
+L1 ma wartość
+\[
+ U^1=\Gamma(2-\alpha)\Gamma(1+\alpha)\tau^\alpha.
+\]
+Przy $\alpha=1/2$ współczynnik wynosi
+$\Gamma(3/2)^2=\pi/4$. Moduł błędu w $t_1=\tau$
+wynosi więc $(1-\pi/4)\sqrt\tau$.
+Oszacowanie rzędu $\tau^{2-\alpha}$ dla tego
+rozwiązania nie może być prawdziwe jednostajnie
+po wszystkich węzłach. Dobór siatki zagęszczonej
+przy zerze (np. $t_j=T(j/N)^q$, $q>1$)
+zmniejsza pierwszy krok; jednak sam dobór
+siatki nie dowodzi jeszcze wyższego rzędu
+globalnej zbieżności.
+\end{przyklad}
+
+\section{Kwadratura splotowa Eulera wstecznego}
+Zamiast interpolować funkcję pod całką, możemy
+zastąpić symbol mnożnika z transformaty Laplace'a symbolem
+metody wielokrokowej. Na siatce równomiernej
+Euler wsteczny ma symbol $(1-z)/\tau$.
+Dla $0<\alpha<1$ potęga tego symbolu, rozwinięta
+w dysku $|z|<1$ (gałąź z wartością $1$ w zerze
+dla $(1-z)^\alpha$), daje wagi
+\[
+ (1-z)^\alpha=\sum_{k\ge0}\omega_k z^k,
+ \qquad
+ \omega_k=(-1)^k\binom\alpha k .
+\]
+Przyjmujemy $\binom\alpha0=1$,
+$\binom\alpha k=\alpha(\alpha-1)\cdots(\alpha-k+1)/k!$
+dla $k\ge1$. Stąd $\omega_0=1$, $\omega_1=-\alpha$,
+$\omega_k=(1-(1+\alpha)/k)\omega_{k-1}$
+dla $k\ge2$; wszystkie $\omega_k$, $k\ge1$, są ujemne. Są to te same wagi dwumianowe, które występują w konstrukcji Grünwalda--Letnikova z rozdziału \ref{rtpc:ch:grunwald-letnikov}. Tutaj obcięcie historii odpowiada przedłużeniu zerowemu ciągu $U^j-U^0$ przed chwilą zero, a odjęcie wartości początkowej nadaje schematowi sens Caputo.
+
+\begin{definicja}[Kwadratura splotowa dla Caputo]
+\label{rtpc:def:CQ}
+Dla siatki $t_n=n\tau$, $0\le n\le N$, oraz ciągu
+$U^0,\ldots,U^N\in H$ definiujemy
+\[
+ (\mathcal D_\tau^\alpha U)^n
+ =\tau^{-\alpha}\sum_{k=0}^n\omega_k(U^{n-k}-U^0),
+ \qquad 1\le n\le N.
+\]
+\end{definicja}
+Odjęcie $U^0$ jest istotne: pochodna Caputo
+stałej ma zniknąć, podczas gdy pochodna RL
+stałej na dodatniej półosi nie znika.
+Definicja daje bezpośrednio $\mathcal D_\tau^\alpha U=0$
+dla stałego ciągu $U$.
+
+\begin{lemat}[Dodatnie wagi odwrotne i sumy częściowe]
+\label{rtpc:lem:CQ-weights}
+Dla $\gamma>0$ niech
+\[
+ c_k^{(\gamma)}=\frac{\Gamma(k+\gamma)}
+                       {\Gamma(\gamma)\Gamma(k+1)}
+ \qquad (k\ge0).
+\]
+Są to dodatnie współczynniki szeregu
+$(1-z)^{-\gamma}$. Dla $m\ge1$ zachodzi
+\[
+ B_m^{(\gamma)}:=\sum_{k=0}^{m-1}c_k^{(\gamma)}
+   =\frac{\Gamma(m+\gamma)}{\Gamma(1+\gamma)\Gamma(m)}.
+\]
+Oznaczając $\sigma_n=\sum_{k=0}^{n-1}\omega_k$ dla $n\ge1$,
+mamy
+\[
+ \sigma_n=c_{n-1}^{(1-\alpha)}>0,qquad
+ \sigma_n\ge\frac{n^{-\alpha}}{\Gamma(1-\alpha)}.
+\]
+Ponadto dla $0<\gamma<1$,
+\[
+ 0\le m^\gamma-\Gamma(m+\gamma)/\Gamma(m)
+ \le \gamma(1-\gamma)m^{\gamma-1}.
+\]
+\end{lemat}
+\begin{proof}
+Rozwinięcie dwumianowe $(1-z)^{-\gamma}$
+daje współczynniki $c_k^{(\gamma)}$, bo
+$\Gamma(k+\gamma)/\Gamma(\gamma)$ jest iloczynem
+$\gamma(\gamma+1)\cdots(\gamma+k-1)$.
+Mnożąc szereg przez $(1-z)^{-1}$ widzimy,
+że suma do $m-1$ jest współczynnikiem
+przy $z^{m-1}$ w $(1-z)^{-(\gamma+1)}$.
+To daje wzór na $B_m^{(\gamma)}$.
+Analogicznie sumy $\omega_0+\cdots+\omega_{n-1}$
+są współczynnikami szeregu $(1-z)^{\alpha-1}$,
+więc wynoszą $c_{n-1}^{(1-\alpha)}$.
+
+Dla $a>0$ rozważmy miarę prawdopodobieństwa
+$\mu_a(\mathrm dr)=r^{a-1}e^{-r}\,\mathrm d\lambda_1(r)/\Gamma(a)$
+na $(0,\infty)$ (normalizacja z całki gamma).
+Jej pierwszy moment wynosi $\int_{(0,\infty)}r\,\mathrm d\mu_a(r)=\Gamma(a+1)/\Gamma(a)=a$. Dla $0<\theta<1$
+nierówność Jensena dla wklęsłej funkcji $r^\theta$ daje
+\[
+ \frac{\Gamma(a+\theta)}{\Gamma(a)}
+ =\int_{(0,\infty)} r^\theta\,\mathrm d\mu_a(r)
+ \le a^\theta .
+\]
+Podstawiając $a=n-\alpha$, $\theta=\alpha$ otrzymujemy
+$\Gamma(n)/\Gamma(n-\alpha)\le(n-\alpha)^\alpha\le n^\alpha$,
+co daje dolną granicę dla $\sigma_n$.
+Z $a=m$, $\theta=\gamma$ dostajemy górną granicę
+ilorazu $\Gamma(m+\gamma)/\Gamma(m)$.
+Dla dolnej granicy stosujemy tę samą
+nierówność z $a=m+\gamma$, $\theta=1-\gamma$:
+$\Gamma(m+1)/\Gamma(m+\gamma)\le(m+\gamma)^{1-\gamma}$.
+Używając $\Gamma(m+1)=m\Gamma(m)$ dostajemy
+\[
+ \frac{\Gamma(m+\gamma)}{\Gamma(m)}
+ \ge m^\gamma(1+\gamma/m)^{\gamma-1}.
+\]
+Ponieważ $1-(1+x)^{\gamma-1}\le(1-\gamma)x$
+dla $x\ge0$ (z twierdzenia o wartości średniej),
+różnica w tezie ma żądane oszacowanie.
+\end{proof}
+
+\begin{twierdzenie}[Stabilność kwadratury splotowej]
+\label{rtpc:thm:CQ-stability}
+Niech $A,u_0,F^n$ spełniają założenia
+\ref{rtpc:thm:L1-stability}. Wówczas
+$(\mathcal D_\tau^\alpha U)^n+AU^n=F^n$,
+$U^0=u_0$, ma dokładnie jedno rozwiązanie
+z $U^n\in\mathcal D(A)$ dla $n\ge1$, spełniające
+\[
+ \|U^n\|_H\le\|u_0\|_H+
+   \tau^\alpha B_n^{(\alpha)}\max_{1\le k\le n}\|F^k\|_H
+ \le\|u_0\|_H+
+   \frac{t_n^\alpha}{\Gamma(1+\alpha)}
+        \max_{1\le k\le n}\|F^k\|_H .
+\]
+Dla błędu $E^0=0$, $E^n\in\mathcal D(A)$, $R^n\in H$, $(\mathcal D_\tau^\alpha E)^n+AE^n=R^n$ ($1\le n\le N$) zachodzi także
+\[
+ \max_{1\le n\le N}\|E^n\|_H
+ \le\Gamma(1-\alpha)
+       \max_{1\le n\le N}t_n^\alpha\|R^n\|_H .
+\]
+\end{twierdzenie}
+\begin{proof}
+Po rozwinięciu definicji schemat ma postać
+\[
+ (\tau^{-\alpha}\mathrm{id}+A)U^n
+ =F^n+\tau^{-\alpha}
+    \left(\sigma_n U^0+\sum_{k=1}^{n-1}(-\omega_k)U^{n-k}\right).
+\]
+Suma współczynników w nawiasie to $1$, a każdy
+jest dodatni przez lemat
+\ref{rtpc:lem:CQ-weights}. Jak w przypadku L1
+odwrotność operatora istnieje i ma normę
+co najwyżej $\tau^\alpha$. Rekurencja określa
+jednoznacznie rozwiązanie, a ciąg $v^n=\|U^n\|_H$
+spełnia $(\mathcal D_\tau^\alpha v)^n\le\|F^n\|_H$.
+Dla rzeczywistego ciągu $w$, $w^0\ge0$ i
+$(\mathcal D_\tau^\alpha w)^n\ge0$ implikują
+$w^n\ge0$ indukcyjnie dzięki powyższej postaci.
+
+Niech $g^0=0$, dla $n\ge1$ przyjmijmy
+$g^n=\tau^\alpha B_n^{(\alpha)}$.
+Rozszerzamy wzór na $g^n$ do wszystkich $n\ge1$. Szereg tworzący $\sum_{n\ge1}g^n z^n$
+jest równy $\tau^\alpha z(1-z)^{-1-\alpha}$.
+Po przemnożeniu przez $\tau^{-\alpha}(1-z)^\alpha$
+otrzymujemy $z/(1-z)$, więc współczynnik przy $z^n$ dla $n\ge1$ wynosi $1$. Jest to dokładnie
+$(\mathcal D_\tau^\alpha g)^n=1$, bo $g^0=0$.
+Przy ustalonym $n$ porównujemy $v^j$ z
+$\|u_0\|_H+g^j\max_{1\le k\le n}\|F^k\|_H$
+dla $0\le j\le n$; zasada porównania daje pierwszą
+nierówność, a lemat o wagach, z $m=n$,
+$\gamma=\alpha$, daje drugą.
+
+Dla $e^0=0$, $e^n=1$ dla $n\ge1$, wprost
+$(\mathcal D_\tau^\alpha e)^n=\tau^{-\alpha}\sigma_n
+\ge t_n^{-\alpha}/\Gamma(1-\alpha)$.
+Porównanie normy błędu z
+$\Gamma(1-\alpha)e^n\max_{1\le k\le N}t_k^\alpha\|R^k\|_H$
+daje ostatnie oszacowanie tak jak w
+\ref{rtpc:cor:L1-residual}.
+\end{proof}
+
+
+\begin{przyklad}[Wagi dla rzędu $1/2$]
+Dla $\alpha=1/2$ rekurencja dwumianowa daje
+$\omega_0=1$, $\omega_1=-1/2$, $\omega_2=-1/8$,
+$\omega_3=-1/16$, a więc
+$\sigma_1=1$, $\sigma_2=1/2$, $\sigma_3=3/8$.
+W trzecim kroku skalarnym dla $A=\eta\mathrm{id}$,
+$\eta\ge0$, mamy
+\[
+ (1+\tau^{1/2}\eta)U^3
+ =\tau^{1/2}F^3+\tfrac38 U^0
+                 +\tfrac18 U^1+\tfrac12 U^2.
+\]
+Wagi przy wcześniejszych wartościach sumują się
+do $1$. Jeżeli $F^3=0$, $\eta=0$ i
+$U^0=U^1=U^2=c$, dostajemy $U^3=c$,
+zgodnie z zerową pochodną Caputo stałej.
+Dodatniość tych współczynników nie jest przypadkowa:
+z dowodu \ref{rtpc:thm:CQ-stability} dla
+dowolnego $0<\alpha<1$ rekurencja skalarna
+zachowuje nieujemność rzeczywistych danych
+przez indukcję, gdyż mianownik jest dodatni.
+\end{przyklad}
+
+\section{Zgodność kwadratury splotowej i obliczenia}
+Zapiszmy $\gamma=1-\alpha$.
+Dla $u\in C^2([0,T];H)$ niech $q_j$
+oznacza średnią pochodną na $[t_{j-1},t_j]$,
+jak w dowodzie \ref{rtpc:thm:L1-consistency}.
+Z identyczności symboli
+$(1-z)^\alpha=(1-z)^{-\gamma}(1-z)$,
+przy odjęciu $u(0)$, wynika
+\[
+ (\mathcal D_\tau^\alpha u_h)^n
+ =\tau^\gamma\sum_{k=0}^{n-1}c_k^{(\gamma)}q_{n-k}.
+\]
+Istotnie współczynniki szeregu
+$(1-z)\sum_{n\ge0}(u(t_n)-u(0))z^n$
+do rzędu $N$ to $0$ przy $z^0$ i
+$u(t_j)-u(t_{j-1})=\tau q_j$ przy $z^j$.
+Do tej identyczności wystarczają wielomiany
+ucięte do stopnia $N$, więc nie potrzebujemy
+definiować $u$ poza $[0,T]$.
+Schemat L1 ma natomiast postać
+\[
+ (\delta_\tau^\alpha u_h)^n
+ =\tau^\gamma\sum_{k=0}^{n-1}d_k q_{n-k},
+ \qquad d_k=\frac{(k+1)^\gamma-k^\gamma}{\Gamma(1+\gamma)} .
+\]
+Suma $d_k$ dla $0\le k<m$ wynosi
+$m^\gamma/\Gamma(1+\gamma)$.
+Oznaczmy $D_m=\sum_{k=0}^{m-1}(c_k^{(\gamma)}-d_k)$.
+Z \ref{rtpc:lem:CQ-weights} wynika
+$|D_m|\le C_\gamma m^{\gamma-1}$, $m\ge1$.
+
+\begin{twierdzenie}[Zbieżność pierwszego rzędu CQ]
+\label{rtpc:thm:CQ-convergence}
+Dla $u$ spełniającego założenia
+\ref{rtpc:cor:L1-smooth-error}, na siatce
+równomiernej kwadratura splotowa Eulera wstecznego
+z $U^0=u(0)$ i $F^n=f(t_n)$ spełnia
+\[
+ \max_{1\le n\le N}\|U^n-u(t_n)\|_H
+ \le C_\alpha\tau(\|u'\|_\infty+T\|u''\|_\infty).
+\]
+\end{twierdzenie}
+\begin{proof}
+W różnicy operatorów dyskretnych korzystamy
+z sumowania przez części (dla $D_0=0$):
+\[
+ \begin{aligned}
+ \sum_{k=0}^{n-1}(c_k^{(\gamma)}-d_k)q_{n-k}
+ &=D_nq_1+\sum_{m=1}^{n-1}D_m(q_{n-m+1}-q_{n-m}).
+ \end{aligned}
+\]
+Wystarczy rozwinąć $c_k^{(\gamma)}-d_k=D_{k+1}-D_k$
+i przesunąć indeks w pierwszej sumie,
+a wspólne składniki odejmą się.
+Mamy $\|q_1\|_H\le\|u'\|_\infty$ i
+$\|q_{j+1}-q_j\|_H\le\tau\|u''\|_\infty$:
+druga nierówność wynika po przesunięciu przedziału całkowania średniej o $\tau$: dla $1\le j<n$,
+\[q_{j+1}-q_j=\frac1{\tau}\int_{t_{j-1}}^{t_j}(u'(r+\tau)-u'(r))\,\mathrm d\lambda_1(r).\]
+Ponieważ $0<\gamma<1$,
+$\sum_{m=1}^{n-1}m^{\gamma-1}\le1+\int_1^{n-1}x^{\gamma-1}\,\mathrm d\lambda_1(x)\le n^\gamma/\gamma$ dla $n\ge2$ przez porównanie z całką funkcji malejącej; dla $n=1$ suma jest pusta.
+Po przemnożeniu przez $\tau^\gamma$
+dostajemy
+\[
+ \begin{aligned}
+ \|((\mathcal D_\tau^\alpha-\delta_\tau^\alpha)u_h)^n\|_H
+ &\le C_\alpha\tau^\gamma
+  (n^{\gamma-1}\|u'\|_\infty+
+    \tau n^\gamma\|u''\|_\infty)\\
+ &=C_\alpha\tau
+ (t_n^{-\alpha}\|u'\|_\infty+
+       t_n^{1-\alpha}\|u''\|_\infty).
+ \end{aligned}
+\]
+Z \ref{rtpc:thm:L1-consistency}
+residuum L1 jest ograniczone przez
+$C_\alpha\tau^{2-\alpha}\|u''\|_\infty$,
+co przy $\tau\le t_n$ nie przekracza
+$C_\alpha\tau t_n^{1-\alpha}\|u''\|_\infty$.
+Dla residuum kwadratury splotowej $R_{\mathrm{CQ}}^n=(\mathcal D_\tau^\alpha u_h)^n-D_{\mathrm C,0+}^\alpha u(t_n)$, z nierówności
+trójkąta i dwóch ostatnich oszacowań, otrzymujemy
+\[
+ t_n^\alpha\|R_{\mathrm{CQ}}^n\|_H\le C_\alpha\tau
+    (\|u'\|_\infty+t_n\|u''\|_\infty).
+\]
+Równanie błędu ma prawą stronę $-R_{\mathrm{CQ}}^n$.
+Druga nierówność z \ref{rtpc:thm:CQ-stability}
+daje wynik po wzięciu maksimum i $t_n\le T$.
+\end{proof}
+
+
+\begin{twierdzenie}[Kwadratura splotowa przy słabej osobliwości]
+\label{rtpc:thm:CQ-singular-error}
+Przy założeniach \ref{rtpc:thm:L1-singular-error}
+kwadratura splotowa Eulera wstecznego z dokładnymi
+danymi spełnia
+\[
+ \max_{1\le n\le N}\|U^n-u(t_n)\|_H\le C_\alpha M\tau^\alpha .
+\]
+\end{twierdzenie}
+\begin{proof}
+Używamy porównania CQ z L1 z dowodu
+\ref{rtpc:thm:CQ-convergence}, które jest
+identycznością skończonych sum i nie wymaga
+gładkości w zerze. Średnie $q_j$ nadal istnieją
+przez całkowalność $u'$. Z założenia o $u'$
+wynika $\|q_1\|_H\le M\tau^{\alpha-1}/\alpha$.
+Dla $j=2$ mamy $\|q_2\|_H\le M\tau^{\alpha-1}$,
+zatem $\|q_2-q_1\|_H\le C_\alpha M\tau^{\alpha-1}$.
+Dla $j\ge2$, $j<n$, przesuwając przedział
+całkowania średniej o $\tau$ i stosując
+oszacowanie $u''$, otrzymujemy
+\[
+ \|q_{j+1}-q_j\|_H
+ \le M\tau t_{j-1}^{\alpha-2}
+ =M\tau^{\alpha-1}(j-1)^{\alpha-2}.
+\]
+Różnica pochodnych dyskretnych podzielona
+przez $\tau^\gamma$ (gdzie $\gamma=1-\alpha$)
+jest równa $D_nq_1+\sum_{j=1}^{n-1}D_{n-j}(q_{j+1}-q_j)$
+przez sumowanie przez części.
+Norma składnika $D_nq_1$ nie przekracza
+$C_\alpha M n^{-\alpha}\tau^{\alpha-1}$.
+Dla $1\le j\le\lfloor n/2\rfloor$ mamy
+$|D_{n-j}|\le C_\alpha n^{-\alpha}$.
+Suma norm różnic $q_{j+1}-q_j$ w tej grupie
+nie przekracza
+$C_\alpha M\tau^{\alpha-1}
+(1+\sum_{j\ge1}j^{\alpha-2})$;
+dlatego jej wkład jest ograniczony przez
+$C_\alpha M n^{-\alpha}\tau^{\alpha-1}$.
+W drugiej grupie $\lfloor n/2\rfloor<j<n$
+mamy $t_{j-1}\ge t_n/3$ dla $n\ge2$,
+a więc $\|q_{j+1}-q_j\|_H\le C_\alpha M\tau t_n^{\alpha-2}$.
+Sumujemy $|D_{n-j}|\le C_\alpha(n-j)^{-\alpha}$
+w tej grupie, używając
+$\sum_{k=1}^n k^{-\alpha}\le n^{1-\alpha}/(1-\alpha)$.
+Wkład drugiej grupy jest ograniczony przez
+$C_\alpha M\tau t_n^{\alpha-2}n^{1-\alpha}$.
+Gdy $n=1$, obie sumy są puste.
+Po przemnożeniu oszacowań przez $\tau^\gamma t_n^\alpha$
+i zapisaniu $t_n=n\tau$, pierwsze dwa wyrazy
+są rzędu $M\tau^\alpha$, a ostatni jest rzędu
+$M\tau t_n^{\alpha-1}\le M\tau^\alpha$.
+Ważone residuum L1 jest ograniczone przez
+$C_\alpha M\tau^\alpha$ na mocy dowodu
+\ref{rtpc:thm:L1-singular-error}. Zatem ważone
+residuum CQ także ma takie oszacowanie, a
+\ref{rtpc:thm:CQ-stability} daje żądany błąd.
+\end{proof}
+
+\begin{przyklad}[Porównanie pierwszych kroków obu schematów]
+Niech $\alpha=1/2$, $A=\mathrm{id}_\C$, $F^n=0$,
+$U^0=1$, krok $\tau=1/4$. Dokładne rozwiązanie
+to $E_{1/2}(-\sqrt t)$ (przykład
+\ref{rtpc:ex:mittag-pollard-half}).
+Dla L1 mamy $a_1=\sqrt2-1$ i
+$\tau^{-1/2}/\Gamma(3/2)=4/\sqrt\pi=:b$.
+Rekurencja w pierwszych dwóch węzłach daje
+\[
+ U^1=\frac b{b+1},\qquad
+ U^2=\frac b{b+1}(a_1+(1-a_1)U^1).
+\]
+Dla kwadratury splotowej $\omega_1=-1/2$,
+$\sigma_2=1/2$, zatem
+\[
+ U^1=\frac23,\qquad
+ U^2=\frac23\left(\frac12+\frac12\cdot\frac23\right)
+      =\frac59 .
+\]
+Wartości dokładne wynoszą
+$e^{1/4}\operatorname{erfc}(1/2)\approx0{,}615690$
+i $e^{1/2}\operatorname{erfc}(1/\sqrt2)\approx0{,}523157$.
+Wartości L1 to odpowiednio około $0{,}692946$
+i $0{,}568307$, wartości CQ około $0{,}666667$
+i $0{,}555556$. Oba schematy zachowują
+nieujemność i są stabilne, lecz porównanie
+dwóch węzłów nie stanowi dowodu, że któraś
+metoda jest zawsze dokładniejsza. Rozwiązanie
+nie jest klasy $C^2$ w zerze, więc
+\ref{rtpc:cor:L1-smooth-error} i
+\ref{rtpc:thm:CQ-convergence} w tym przykładzie
+nie mogą zostać zastosowane z powodu niespełnienia ich hipotez. Natomiast $u'(t)=-t^{\alpha-1}E_{\alpha,\alpha}(-t^\alpha)$ (lemat \ref{rtpc:lem:time-fractional-kernels} z $\eta=1$), a po różniczkowaniu $u''(t)=-(\alpha-1)t^{\alpha-2}E_{\alpha,\alpha}(-t^\alpha)+\alpha t^{2\alpha-2}E'_{\alpha,\alpha}(-t^\alpha)$. Funkcja całkowita i jej pochodna są ograniczone na $[-T^\alpha,0]$, oraz $t^{2\alpha-2}\le T^\alpha t^{\alpha-2}$, zatem spełnione są oba oszacowania pochodnych z \ref{rtpc:thm:L1-singular-error}. Absolutna ciągłość wynika z całkowalności $u'$ i ciągłości w zerze. Stosują się więc twierdzenia \ref{rtpc:thm:L1-singular-error} i \ref{rtpc:thm:CQ-singular-error}.
+\end{przyklad}
+
+
+\begin{przyklad}[Obserwowane rzędy zbieżności]
+Bierzemy $T=1$, $\alpha=1/2$, $A=\mathrm{id}_\C$
+oraz dla $\beta=2$ i $\beta=1/2$ rozwiązania
+$u(t)=t^\beta$, $u(0)=0$. Wymuszenie obliczamy
+z definicji Caputo przez podstawienie $r=ty$:
+\[
+ f(t)=\frac{\Gamma(1+\beta)}{\Gamma(1+\beta-\alpha)}
+              t^{\beta-\alpha}+t^\beta,\qquad t>0 .
+\]
+Dla każdego $N$ i $\tau=1/N$ podstawiamy $F^n=f(n\tau)$
+do podanych rekurencji, następnie obliczamy
+$\max_{0\le n\le N}|U^n-(n\tau)^\beta|$.
+Tabela podaje wartości zaokrąglone.
+\[
+ \begin{array}{c|cc|cc}
+ N & \multicolumn{2}{c|}{\beta=2}&
+        \multicolumn{2}{c}{\beta=1/2}\\
+  &\mathrm{L1}&\mathrm{CQ}&\mathrm{L1}&\mathrm{CQ}\\\hline
+ 16 & 0{,}003902 &0{,}017271&0{,}043920&0{,}022755\\
+ 32 & 0{,}001411 &0{,}008661&0{,}032798&0{,}017091\\
+ 64 & 0{,}000507 &0{,}004337&0{,}024150&0{,}012641\\
+ 128& 0{,}000181 &0{,}002170&0{,}017590&0{,}009240
+ \end{array}
+\]
+Dla $\beta=2$ stosunek błędów przy $64$ i $128$
+jest bliski $2^{3/2}$ dla L1 i $2$ dla CQ,
+zgodnie z teoretycznymi rzędami $3/2$ i $1$.
+Dla $\beta=1/2$ stosunki zbliżają się do
+$2^{1/2}$, zgodnie z oszacowaniami dla słabej
+osobliwości. Nie jest to dowód rzędu
+zbieżności (ten daliśmy wyżej), ale ilustracja,
+że gładkość rozwiązania ma znaczenie w obu metodach.
+\end{przyklad}
+
+\section{Schemat przestrzenno-czasowy i koszt pamięci}
+W problemie dyfuzji na obszarze ograniczonym
+możemy najpierw użyć rozkładu spektralnego
+operatora $A$, jak w \ref{rtpc:thm:fractional-mild}.
+Niech $A$ będzie nieujemny i samosprzężony w $H$, a $(\phi_j)_{j\ge1}$ będzie bazą ortonormalną jego
+wektorów własnych w $H$, $A\phi_j=\eta_j\phi_j$,
+$\eta_j\ge0$. Dla $m\ge1$ przez $P_m$ oznaczamy
+rzut ortogonalny na $H_m=\operatorname{span}\{\phi_1,\ldots,\phi_m\}$,
+a $A_m=A|_{H_m}$. L1 lub CQ na $H_m$ z
+$U^0=P_m u_0$, $F^n=P_m f(t_n)$ wyznacza $U_m^n\in H_m$ i sprowadza się
+do $m$ niezależnych rekurencji skalarnych;
+dla L1 mianownik w $j$-tej rekurencji jest
+$b_{n,n}+\eta_j$, dla CQ $\tau^{-\alpha}+\eta_j$.
+
+\begin{stwierdzenie}[Rozdzielenie błędu czasowego i przestrzennego]
+\label{rtpc:prop:fractional-space-time-error}
+Niech $u$ będzie rozwiązaniem łagodnym z
+\ref{rtpc:thm:fractional-mild} dla ciągłego
+wymuszenia, a dodatkowo $u\in C^2([0,T];H)$,
+$u(t)\in\mathcal D(A)$ dla $t>0$ i równanie
+operatorowe zachodzi w każdym dodatnim czasie.
+Na siatce równomiernej
+\[
+ \max_{0\le n\le N}\|U_m^n-u(t_n)\|_H
+ \le\max_{0\le n\le N}\|(\mathrm{id}-P_m)u(t_n)\|_H
+     +C(u,\alpha,T)\tau^p ,
+\]
+gdzie $p=2-\alpha$ dla L1 i $p=1$ dla CQ,
+a stała $C$ jest niezależna od $m$ i $\tau$.
+Ponadto pierwszy składnik dąży do zera
+przy $m\to\infty$, jednostajnie także względem siatki.
+\end{stwierdzenie}
+\begin{proof}
+Z ograniczoności $P_m$ i jego komutacji z $A$
+na $\mathcal D(A)$, $P_mu$ spełnia równanie
+z $A_m$ i danymi $P_mu_0,P_mf$.
+Pochodna Caputo komutuje z $P_m$ przez
+liniowość i ciągłość pod całką Bochnera.
+Normy pochodnych $P_m u$ nie przekraczają
+odpowiednich norm pochodnych $u$.
+Wyniki \ref{rtpc:cor:L1-smooth-error} i
+\ref{rtpc:thm:CQ-convergence} dają
+oszacowania czasowe niezależne od $m$.
+Nierówność trójkąta po dodaniu błędu
+$P_mu(t_n)-u(t_n)$ daje tezę.
+Ponieważ obraz $u([0,T])$ jest zwarty w $H$,
+silna zbieżność $P_m\to\mathrm{id}$ jest jednostajna
+na tym obrazie: dla $\varepsilon>0$ wybieramy
+skończoną $\varepsilon$-sieć z obrazu;
+na jej punktach zbieżność jest jednostajna,
+a normy $\mathrm{id}-P_m$ są co najwyżej $1$,
+więc błąd w dowolnym punkcie obrazu jest
+co najwyżej $2\varepsilon$ od dostatecznie dużego $m$.
+\end{proof}
+
+
+\begin{przyklad}[Obcięcie bazy spektralnej]
+Dla $0<s<1$ i $A=A_D^s$ na odcinku $(0,\pi)$ jak w przykładzie
+z \ref{rtpc:thm:fractional-mild}, niech
+$u(t)=t^2\phi_1+t^3\phi_3$ (baza ortonormalna),
+$u_0=0$. Zapis $D_{\mathrm C,0+}^\alpha t^k
+=\Gamma(k+1)t^{k-\alpha}/\Gamma(k+1-\alpha)$
+dla $k=2,3$ wynika z całki beta po podstawieniu
+$r=ty$; wymuszenie to zatem
+\[
+ \begin{aligned}
+ f(t)={}&\left(\frac{2t^{2-\alpha}}{\Gamma(3-\alpha)}
+              +t^2\right)\phi_1\\
+ &+\left(\frac{6t^{3-\alpha}}{\Gamma(4-\alpha)}
+             +3^{2s}t^3\right)\phi_3 .
+ \end{aligned}
+\]
+Dla $m=1$ lub $m=2$ błąd samego obcięcia
+wynosi dokładnie $\|t^3\phi_3\|_H=t^3$,
+a w chwili $T$ wynosi $T^3$. Dla każdego $m\ge3$
+znika on identycznie i pozostaje wyłącznie
+błąd czasowy. Zagęszczanie siatki przy ustalonym
+$m=1$ nie może więc usunąć całego błędu:
+$U_1^n$ leży w $H_1$, ortogonalnie do
+$\phi_3$, więc
+$\|U_1^n-u(t_n)\|_H\ge t_n^3$.
+\end{przyklad}
+
+\begin{uwaga}[Koszt obliczeniowy]
+Bez dodatkowych przybliżeń bezpośrednia
+rekurencja na $N$ węzłach używa w kroku $n$
+rzędu $n$ poprzednich wartości. Suma
+$\sum_{n=1}^N n=N(N+1)/2$ oznacza koszt
+$O(N^2)$ operacji skalarnych na składową i
+$O(N)$ przechowywanych wartości na składową.
+Na siatce równomiernej wagi obu schematów
+są splotowe; można wykorzystywać szybką transformatę Fouriera (\atlasref{HA-08::thm:ha-fft-complexity}{złożoność FFT}) i algorytmy blokowe,
+ale nie wolno po prostu pomijać dawnych wag
+bez oszacowania dodatkowego błędu.
+Dla $m$ niezależnych składowych spektralnych
+bezpośredni koszt to $O(mN^2)$.
+Przy ogólnym dyskretnym operatorze przestrzennym
+do kosztu historii dochodzi koszt rozwiązywania
+układów liniowych. W algorytmie L1 na siatce
+nierównomiernej wagi zależą od obu indeksów
+osobno; prosty splot nie jest już dostępny.
+\end{uwaga}
+
+Zasadnicze rozróżnienie między obiema metodami
+jest następujące: L1 korzysta z interpolacji
+liniowej i jawnej całki jądra na podprzedziałach,
+a CQ stosuje potęgę symbolu metody
+wielokrokowej. Obie wymagają kontroli
+warunku początkowego i stabilności. Wyższe
+rzędy metod wielokrokowych oraz poprawki
+startowe dla osobliwych rozwiązań stanowią
+naturalne dalsze kierunki, ale wymagają
+odrębnych oszacowań, a nie tylko zmiany
+symbolu w powyższych twierdzeniach.
+
+Literatura uzupełniająca: C.~Lubich,
+\emph{Discretized fractional calculus},
+SIAM Journal on Mathematical Analysis 17 (1986), 704--719;
+M.~Stynes, E.~O'Riordan, J.~L.~Gracia,
+\emph{Error analysis of a finite difference method on graded meshes
+for a time-fractional diffusion equation},
+SIAM Journal on Numerical Analysis 55 (2017), 1057--1079.
