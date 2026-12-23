@@ -9,7 +9,7 @@ Kolejność wykładu (numer wyświetlany → stabilny właściciel):
 | 2 | TR-02 | Lemat Schura, charaktery i ortogonalność | audyty merytoryczne zakończone |
 | 3 | TR-06 | Sumy, tensory, Hom, dualne, potęgi symetryczne i zewnętrzne | napisany i odebrany merytorycznie |
 | 4 | TR-07 | Algebra grupowa, Wedderburn, nieabelowa macierzowa transformata Fouriera | napisany i odebrany merytorycznie |
-| 5 | TR-08 | Tablice charakterów i zastosowania, D_n, Q_8, A_4, S_4 | nowy |
+| 5 | TR-08 | Tablice charakterów i zastosowania, D_{2n}, Q_8, A_4, S_4 | napisany i odebrany merytorycznie |
 | 6 | TR-09 | Ograniczanie, indukowanie, wzajemność Frobeniusa | nowy |
 | 7 | TR-10 | Twierdzenie Mackeya i elementarna teoria Clifforda | nowy |
 | 8 | TR-11 | Reprezentacje rzeczywiste, zespolone, kwaternionowe, Frobenius–Schur | nowy |
