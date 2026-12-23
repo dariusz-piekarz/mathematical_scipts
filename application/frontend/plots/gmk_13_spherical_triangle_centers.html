@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trójkąt sferyczny — proste szczególne i ich przecięcia</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:10px;max-width:1000px;background:#fff;color:#172437;font:15px system-ui}h1{font-size:1.28rem;margin:0 0 .4rem}p{line-height:1.4;margin:.35rem 0}fieldset{border:1px solid #c7d4e2;border-radius:8px;margin:.45rem 0;padding:8px}legend{font-weight:600}button,select{font:inherit;color:#172437;padding:6px;border:1px solid #9aacc0;border-radius:6px;background:#f8fafc}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2563eb}.row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.vertex{background:#f1f5f9;border-radius:6px;padding:6px}.vertex strong{display:block}.vertex label{display:block;margin:4px 0}.vertex input{width:100%;margin:0;accent-color:#2563eb}.row label{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--ink,#172437)}.key{width:10px;height:10px;border-radius:100%;background:var(--ink)}#plot{width:100%;height:520px}#summary{font-weight:600}#status{background:#f3f6fa;padding:7px;border-radius:5px;line-height:1.45}#status.warning{background:#fff0d6;color:#78350f}#table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:4px 6px;border-bottom:1px solid #e0e9f1}th{font-size:.86rem}details{margin-top:5px}summary{cursor:pointer}@media(max-width:620px){body{padding:6px}#plot{height:400px}.row{gap:5px 8px}.vertex{padding:5px}th,td{font-size:.82rem}}
+</style></head>
+<body><h1>Trójkąt sferyczny — proste szczególne i ich przecięcia</h1>
+<p>Obracaj sferę i przesuwaj wierzchołki. Boki trójkąta są krótszymi łukami wielkich okręgów (promień sfery: 1).</p>
+<fieldset><legend>Konfiguracja trójkąta</legend>
+<div class="row"><label for="preset">Przykład:</label><select id="preset">
+<option value="acute">Ostrokątny (nierównoboczny)</option><option value="right">Jeden kąt prosty</option><option value="obtuse">Rozwartokątny</option><option value="octant">Oktant: trzy kąty proste</option><option value="polar">Przypadek biegunowy jednej wysokości</option><option value="wide">Równoramienny: spodek w antypodzie środka</option><option value="custom">Własna konfiguracja</option></select><button id="reset" type="button">Przywróć ustawienia</button></div>
+<div class="controls" id="sliders"></div></fieldset>
+<fieldset><legend>Elementy konstrukcji</legend><div class="row">
+<label style="--ink:#2563eb"><input type="checkbox" id="med" checked><span class="key"></span>Środkowe</label>
+<label style="--ink:#087c80"><input type="checkbox" id="perp"><span class="key"></span>Symetralne</label>
+<label style="--ink:#b05309"><input type="checkbox" id="bis"><span class="key"></span>Dwusieczne wewnętrzne</label>
+<label style="--ink:#90521e"><input type="checkbox" id="ext"><span class="key"></span>Dwusieczne zewnętrzne</label>
+<label style="--ink:#ac2375"><input type="checkbox" id="sym"><span class="key"></span>Symediany</label>
+<label style="--ink:#7044b5"><input type="checkbox" id="alt"><span class="key"></span>Wysokości</label></div>
+<div class="row"><label><input type="checkbox" id="full">Pełne wielkie okręgi</label><label><input type="checkbox" id="centers" checked>Punkty przecięcia</label><label><input type="checkbox" id="labels">Etykiety punktów pomocniczych</label><label><input type="checkbox" id="fill" checked>Wnętrze trójkąta</label><label style="--ink:#087c80"><input type="checkbox" id="circ"><span class="key"></span>Okrąg opisany i mniejsze koło</label><button id="all" type="button">Wszystkie konstrukcje</button><button id="clear" type="button">Tylko trójkąt</button></div></fieldset>
+<p id="summary" aria-live="polite"></p><div id="plot" aria-label="Interaktywny trójkąt sferyczny w trzech wymiarach"></div>
+<div id="status" aria-live="polite"></div><details><summary>Długości i kąty — dane liczbowe</summary><table id="table"></table></details>
+<details><summary>Jak odczytać konstrukcje?</summary><p>Środek M dzieli krótszy bok na połowy. Symetralna jest pełnym wielkim okręgiem. D oznacza punkt, w którym dwusieczna wewnętrzna przecina bok, a S — odpowiedni punkt symediany, czyli odbicia środkowej względem dwusiecznej wewnętrznej.</p>
+<p>G jest punktem przecięcia środkowych, I — środkiem koła wpisanego, K — punktem przecięcia symedian, U i U* — antypodalnymi środkami okręgu opisanego (U odpowiada mniejszemu promieniowi). F oznacza najbliższy spodek wysokości na prostym wielkim okręgu przeciwległego boku. Może wypaść poza krótszym bokiem; wówczas zaznaczamy jego wielki okrąg kreskami. H,H* to para przecięć pełnych prostych wysokości, gdy jest jednoznaczna; nie muszą leżeć we wnętrzu ani na krótszych wysokościach.</p>
+<p>W przypadku biegunowym wyświetlamy trzy przykładowe wysokości (do końców i środka przeciwległego boku): nie ma jednego spodka, każdy punkt tego wielkiego okręgu jest jednakowo bliski. Wewnętrzne kąty, a nie długości boków, decydują o określeniu ostrokątny/prostokątny/rozwartokątny.</p></details>
+<script src="plotly-3.3.1.min.js"></script>
+<script id="math-core">
+"use strict";
+const pi=Math.PI,EPS=1e-9,DEG=180/pi;
+const clamp=x=>Math.max(-1,Math.min(1,x)),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),mul=(a,k)=>a.map(x=>x*k),add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>Math.hypot(...a),unit=a=>mul(a,1/norm(a)),dist=(a,b)=>Math.atan2(norm(cross(a,b)),clamp(dot(a,b))),sum=V=>V.reduce(add,[0,0,0]),seq=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1)),spherePt=(lat,lon)=>{let l=lat/DEG,t=lon/DEG;return unit([Math.cos(l)*Math.cos(t),Math.cos(l)*Math.sin(t),Math.sin(l)])},tangent=(a,b)=>unit(sub(b,mul(a,dot(a,b))));
+const presets={acute:[[60,0],[54,120],[49,-120]],right:[[90,0],[45,0],[35,90]],obtuse:[[90,0],[45,0],[35,135]],octant:[[90,0],[0,0],[0,90]],polar:[[90,0],[0,0],[0,65]],wide:[[60,180],[0,30],[0,-30]]};
+function onArc(p,a,b){return Math.abs(dist(a,p)+dist(p,b)-dist(a,b))<1e-7}
+function arc(a,b,n=65){let l=dist(a,b);if(l<EPS)return [a,b];if(pi-l<EPS)throw Error("Antypodalne końce łuku");let t=tangent(a,b);return seq(0,l,n).map(s=>unit(add(mul(a,Math.cos(s)),mul(t,Math.sin(s)))))}
+function circle(normal,n=145){let q=unit(normal),e=unit(cross(q,Math.abs(q[2])<.9?[0,0,1]:[1,0,0])),f=cross(q,e);return seq(0,2*pi,n).map(t=>add(mul(e,Math.cos(t)),mul(f,Math.sin(t))))}
+function smallCircle(center,h,n=145){let e=unit(cross(center,Math.abs(center[2])<.9?[0,0,1]:[1,0,0])),f=cross(center,e),r=Math.sqrt(Math.max(0,1-h*h));return seq(0,2*pi,n).map(t=>add(mul(center,h),add(mul(e,r*Math.cos(t)),mul(f,r*Math.sin(t)))))}
+function geometry(V){
+ const det=dot(V[0],cross(V[1],V[2]));
+ const lengths=V.map((_,i)=>dist(V[(i+1)%3],V[(i+2)%3]));
+ if(Math.abs(det)<.001 || lengths.some(a=>a<pi/180 || a>pi-pi/180))return null;
+ const sins=lengths.map(Math.sin);
+ const legs=V.map((a,i)=>{
+  const j=(i+1)%3,k=(i+2)%3,b=V[j],c=V[k],u=tangent(a,b),v=tangent(a,c);
+  let side=unit(cross(b,c));if(dot(side,a)<0)side=mul(side,-1);
+  const mid=unit(add(b,c));
+  const bis=unit(add(mul(b,1/sins[k]),mul(c,1/sins[j])));
+  const sym=unit(add(mul(b,sins[j]**2),mul(c,sins[k]**2)));
+  const projection=sub(a,mul(side,dot(a,side))),pole=norm(projection)<EPS;
+  const foot=pole?null:unit(projection);
+  return {a,b,c,mid,bis,sym,foot,pole,side,inside:foot?onArc(foot,b,c):null,angle:dist(u,v),
+   normal:{med:unit(cross(a,mid)),perp:unit(sub(b,c)),bis:unit(cross(a,bis)),ext:unit(cross(a,sub(u,v))),sym:unit(cross(a,sym)),alt:pole?null:unit(cross(a,side))}};
+ });
+ const G=unit(sum(V)),I=unit(sum(V.map((a,i)=>mul(a,sins[i])))),K=unit(sum(V.map((a,i)=>mul(a,sins[i]**2))));
+ let U=unit(cross(sub(V[0],V[1]),sub(V[0],V[2])));if(dot(U,V[0])<0)U=mul(U,-1);
+ let H=null,best=[0,0,0];
+ if(legs.every(l=>!l.pole)){for(let i=0;i<3;i++){let p=cross(legs[i].normal.alt,legs[(i+1)%3].normal.alt);if(norm(p)>norm(best))best=p}if(norm(best)>EPS){H=unit(best);if(dot(H,G)<0)H=mul(H,-1)}}
+ return {V,lengths,sins,legs,G,I,K,U,H};
+}
+if(typeof module!=="undefined")module.exports={geometry,presets,spherePt,arc,circle,smallCircle,dot,cross,sub,add,mul,norm,unit,dist,tangent,onArc};
+</script>
+<script>
+"use strict";
+const colors={med:"#2563eb",perp:"#087c80",bis:"#b05309",ext:"#90521e",sym:"#ac2375",alt:"#7044b5"};
+const ids=Object.keys(colors),vertexNames=["A","B","C"],subNames=["a","b","c"];
+const $=id=>document.getElementById(id);
+function makeControls(){for(let i=0;i<3;i++){$("sliders").insertAdjacentHTML("beforeend",`<div class="vertex"><strong>${vertexNames[i]}</strong><label>Szer. <output id="lat${i}o"></output><input id="lat${i}" aria-label="Szerokość wierzchołka ${vertexNames[i]}" type="range" min="-90" max="90" value="0" step="1"></label><label>Dł. <output id="lon${i}o"></output><input id="lon${i}" aria-label="Długość wierzchołka ${vertexNames[i]}" type="range" min="-180" max="180" value="0" step="1"></label></div>`);for(const q of ["lat","lon"])$(q+i).addEventListener("input",()=>{$("preset").value="custom";queue()})}}
+function load(p){if(!presets[p])return;presets[p].forEach(([lat,lon],i)=>{$("lat"+i).value=lat;$("lon"+i).value=lon});queue()}
+function line(P,color,width,name,dash="solid"){return {type:"scatter3d",mode:"lines",x:P.map(p=>p[0]),y:P.map(p=>p[1]),z:P.map(p=>p[2]),line:{color,width,dash},name,showlegend:false,hoverinfo:"name"}}
+function points(P,names,color,showText=false,size=4,symbol="circle"){return {type:"scatter3d",mode:showText?"markers+text":"markers",x:P.map(p=>p[0]),y:P.map(p=>p[1]),z:P.map(p=>p[2]),text:names,textposition:"top center",textfont:{size:12,color},marker:{size,color,symbol,line:{color:"#fff",width:1}},name:"Punkty",showlegend:false,hoverinfo:"text"}}
+const sp=seq(0,pi,39).map(u=>seq(0,2*pi,75).map(v=>[Math.sin(u)*Math.cos(v),Math.sin(u)*Math.sin(v),Math.cos(u)]));
+const sphere={type:"surface",x:sp.map(r=>r.map(p=>p[0])),y:sp.map(r=>r.map(p=>p[1])),z:sp.map(r=>r.map(p=>p[2])),colorscale:[[0,"#accbe2"],[1,"#accbe2"]],opacity:.18,showscale:false,hoverinfo:"skip",name:"Sfera jednostkowa"};
+function fillMesh(V){const N=24,P=[],idx=[],ii=[],jj=[],kk=[];for(let i=0;i<=N;i++){idx[i]=[];for(let j=0;j<=N-i;j++){idx[i][j]=P.length;P.push(unit(sum([mul(V[0],i/N),mul(V[1],j/N),mul(V[2],1-(i+j)/N)])))}}for(let i=0;i<N;i++)for(let j=0;j<N-i;j++){ii.push(idx[i][j]);jj.push(idx[i+1][j]);kk.push(idx[i][j+1]);if(i+j<N-1){ii.push(idx[i+1][j]);jj.push(idx[i+1][j+1]);kk.push(idx[i][j+1])}}return {type:"mesh3d",x:P.map(p=>p[0]),y:P.map(p=>p[1]),z:P.map(p=>p[2]),i:ii,j:jj,k:kk,color:"#a6cef2",opacity:.54,name:"Wnętrze",hoverinfo:"skip",showlegend:false}}
+function cap(center,r){const K=seq(0,r,18).map(t=>smallCircle(center,Math.cos(t),73));return {type:"surface",x:K.map(row=>row.map(p=>p[0])),y:K.map(row=>row.map(p=>p[1])),z:K.map(row=>row.map(p=>p[2])),colorscale:[[0,"#36aa9b"],[1,"#36aa9b"]],showscale:false,opacity:.27,name:"Mniejsze koło opisane",hoverinfo:"skip"}}
+const chosen=id=>$(id).checked,fmt=r=>(r*DEG).toFixed(1)+"°",AX={visible:false,showspikes:false,range:[-1.08,1.08]},layout={paper_bgcolor:"#fff",margin:{l:0,r:0,b:0,t:0},scene:{aspectmode:"cube",xaxis:AX,yaxis:AX,zaxis:AX,camera:{eye:{x:1.5,y:1.35,z:1.25}},uirevision:"spherical-center-camera"},uirevision:"spherical-center"};
+let rq=0;function queue(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render()})}
+function render(){
+ const V=vertexNames.map((_,i)=>{let lat=Number($("lat"+i).value),lon=Number($("lon"+i).value);$("lat"+i+"o").textContent=lat+"°";$("lon"+i+"o").textContent=lon+"°";return spherePt(lat,lon)});
+ const g=geometry(V), data=[sphere],notes=[];
+ $("status").classList.toggle("warning",!g);
+ if(!g){$("summary").textContent="Konfiguracja zdegenerowana lub zbyt bliska degeneracji."; $("status").textContent="Wybierz trzy różne i nieantypodalne wierzchołki, nieleżące na jednym wielkim okręgu (odstęp co najmniej 1°, |wyznacznik| ≥ 0,001).";$("table").innerHTML="";data.push(points(V,vertexNames,"#182c42",true,6));Plotly.react("plot",data,layout,{responsive:true,displaylogo:false,scrollZoom:true});return}
+ if(chosen("circ")){let h=clamp(dot(g.U,V[0])),r=Math.acos(h);data.push(cap(g.U,r),line(smallCircle(g.U,h),colors.perp,7,"Okrąg opisany"));notes.push("Okrąg opisany jest jeden. Środek mniejszego koła U: promień "+fmt(r)+"; jego antypod U*: promień do tego samego okręgu "+fmt(pi-r)+".")}
+ if(chosen("fill"))data.push(fillMesh(V));
+ const full=chosen("full"), lab=chosen("labels"),mark=(p,n,c,s="circle")=>data.push(points([p],[n],c,lab,4,s));
+ if(full)g.legs.forEach((l,i)=>data.push(line(circle(l.side),"#8c9eb2",2,"Wielki okrąg boku "+subNames[i],"dot")));
+ for(let i=0;i<3;i++){let l=g.legs[i],s=subNames[i],A=vertexNames[i];
+   data.push(line(arc(l.b,l.c),"#182c42",6,vertexNames[(i+1)%3]+vertexNames[(i+2)%3]));
+   for(const [id,p,name] of [["med",l.mid,"M"],["bis",l.bis,"D"],["sym",l.sym,"S"]]){
+     if(!chosen(id))continue;
+     if(full)data.push(line(circle(l.normal[id]),colors[id],2,A+" – "+name+s+" (pełny okrąg)","dot"));
+     data.push(line(arc(l.a,p),colors[id],5,A+" – "+name+s));mark(p,name+"_"+s,colors[id]);
+   }
+   if(chosen("perp")){data.push(line(circle(l.normal.perp),colors.perp,4,"Symetralna "+s));mark(l.mid,"M_"+s,colors.perp)}
+   if(chosen("ext"))data.push(line(circle(l.normal.ext),colors.ext,3,"Dwusieczna zewnętrzna przy "+A,"dash"));
+   if(chosen("alt")){
+    if(l.pole){notes.push(A+" jest biegunem przeciwległego boku: nieskończenie wiele wysokości (długość 90°); trzy pokazane są przykładami.");
+     for(const F of [l.b,l.mid,l.c]){if(full)data.push(line(circle(cross(l.a,F)),colors.alt,2,"Przykładowa pełna wysokość z "+A,"dot"));data.push(line(arc(l.a,F),colors.alt,4,"Przykładowa wysokość z "+A,"dash"))}if(!full)data.push(line(circle(l.side),"#8c9eb2",2,"Wielki okrąg możliwych spodków","dot"));
+    }else{
+     if(full)data.push(line(circle(l.normal.alt),colors.alt,2,"Pełny okrąg wysokości "+A,"dot"));
+     if(!l.inside&&!full)data.push(line(circle(l.side),"#8c9eb2",2,"Przedłużenie przeciwległego boku "+A,"dot"));
+     data.push(line(arc(l.a,l.foot),colors.alt,5,"Wysokość z "+A));mark(l.foot,"F_"+s+(l.inside?"":" (poza bokiem)"),colors.alt,l.inside?"circle":"diamond");
+     if(!l.inside)notes.push("Spodek F_"+s+" wypada poza krótszym bokiem.");
+    }
+   }
+ }
+ const any=ids.some(chosen);
+ if(chosen("centers")&&any){
+  if(chosen("med")) data.push(points([g.G],["G"],colors.med,true,7,"diamond"));
+  if(chosen("bis")) data.push(points([g.I],["I"],colors.bis,true,7,"diamond"));
+  if(chosen("sym")) data.push(points([g.K],["K"],colors.sym,true,7,"diamond"));
+  if(chosen("perp")&&!chosen("circ"))data.push(points([g.U,mul(g.U,-1)],["U","U*"],colors.perp,true,7,"diamond"));
+  if(chosen("alt")&&g.H)data.push(points([g.H,mul(g.H,-1)],["H","H*"],colors.alt,true,7,"diamond"));
+  if(chosen("alt")&&!g.H)notes.push("Nie ma jednoznacznie wyznaczonej pary H,H*: zależy od wyboru wysokości biegunowych, które mogą nie być współpękowe.");
+ }
+ if(chosen("circ"))data.push(points([g.U,mul(g.U,-1)],["U","U*"],colors.perp,true,7,"diamond"));
+ data.push(points(V,vertexNames,"#182c42",true,6));
+ let angles=g.legs.map(l=>l.angle), right=angles.filter(x=>Math.abs(x-pi/2)<1e-7).length,obtuse=angles.filter(x=>x>pi/2+1e-7).length;
+ let type=obtuse?"rozwartokątny ("+obtuse+" "+(obtuse===1?"kąt rozwarty":"kąty rozwarte")+")":right?"z "+right+" "+(right===1?"kątem prostym":"kątami prostymi"):"ostrokątny";
+ $("summary").textContent="Trójkąt "+type+". Kąty: "+angles.map((x,i)=>vertexNames[i]+" = "+fmt(x)).join(", ")+".";
+ $("status").textContent=notes.length?notes.join(" ") : "Łuki i punkty leżą na sferze. Włącz wybrane konstrukcje; najczytelniej oglądać je pojedynczo.";
+ $("table").innerHTML="<thead><tr><th>Wierzchołek</th><th>Bok przeciwny</th><th>Kąt wewn.</th><th>Wysokość</th></tr></thead><tbody>"+g.legs.map((l,i)=>"<tr><td>"+vertexNames[i]+"</td><td>"+fmt(g.lengths[i])+"</td><td>"+fmt(l.angle)+"</td><td>"+(l.pole?"90° (biegun)":fmt(dist(l.a,l.foot))+(l.inside?"":"; poza bokiem"))+"</td></tr>").join("")+"</tbody>";
+ Plotly.react("plot",data,layout,{responsive:true,displaylogo:false,scrollZoom:true});
+}
+makeControls();$("preset").addEventListener("change",()=>load($("preset").value));$("reset").onclick=()=>{$("preset").value="acute";load("acute")};[...ids,"full","centers","labels","fill","circ"].forEach(id=>$(id).addEventListener("change",queue));$("all").onclick=()=>{ids.forEach(id=>$(id).checked=true);$("circ").checked=true;queue()};$("clear").onclick=()=>{ids.forEach(id=>$(id).checked=false);$("circ").checked=false;queue()};load("acute");
+</script></body></html>
