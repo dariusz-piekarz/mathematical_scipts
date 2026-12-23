@@ -1,0 +1,49 @@
+name: Fractional calculus book
+on:
+  push:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/fractional_calculus/**'
+      - 'books/pl/fractional_calculus.tex'
+      - 'catalog/fractional_calculus_manifest.json'
+      - '.github/workflows/fractional-calculus-validation.yml'
+      - 'tools/tests/test_fractional_calculus_integral_notation.py'
+  pull_request:
+    branches: [biblioteka-matematyczna-iteracja-6]
+    paths:
+      - 'chapters/pl/fractional_calculus/**'
+      - 'books/pl/fractional_calculus.tex'
+      - 'catalog/fractional_calculus_manifest.json'
+      - '.github/workflows/fractional-calculus-validation.yml'
+      - 'tools/tests/test_fractional_calculus_integral_notation.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ru-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate RU source manifest
+        run: python3 tools/generate_measure_manifests.py --book RU --check
+      - name: Check explicit integral notation for RU
+        run: python3 tools/tests/test_fractional_calculus_integral_notation.py
+      - name: Install TeX packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk lmodern texlive-latex-extra texlive-lang-polish texlive-fonts-recommended
+      - name: Compile and check RU
+        working-directory: books/pl
+        run: |
+          out="$RUNNER_TEMP/ru"
+          mkdir -p "$out"
+          latexmk -pdf -interaction=nonstopmode -halt-on-error "-outdir=$out" fractional_calculus.tex
+          test "$(grep -F -c '\contentsline {chapter}' "$out/fractional_calculus.toc")" -eq 12
+          if grep -E 'undefined references|multiply defined|destination with the same identifier|Overfull \\[hv]box' "$out/fractional_calculus.log"; then
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: RU-PDF
+          path: ${{ runner.temp }}/ru/fractional_calculus.*

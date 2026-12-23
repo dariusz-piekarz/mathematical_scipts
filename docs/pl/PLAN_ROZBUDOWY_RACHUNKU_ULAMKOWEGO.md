@@ -21,3 +21,5 @@ Dwa niezależne audyty matematyczne, dwa pełne DG-01, E3, R3, S3 oraz rewalidac
 
 ### Jawne oznaczenia całkowania (R3/S3)
 Każda całka, również w zapisach skrótowych i dowodach, ma jawny obszar lub obie granice, zmienną całkowania oraz miarę/różniczkę; całka konturowa jawny kontur i różniczkę. Kontrola obowiązkowa w R3/S3, także w nowych rozdziałach i audycie globalnym. RU-01–10: dwa niezależne odczyty 334 zapisów; korekty i odbiór delty udokumentowano w `audits/fractional_calculus/2026-12-23-RU01-10-ponowny-audyt-calkowania-R3-S3.md`.
+
+Audyt globalny merytoryczny, notacji i języka 12/12 zakończony z korektami i niezależną rewalidacją delty. 382 jawne całki, manifest i zakresowy workflow RU. Odbiór techniczny i formalne rejestry po CI. Raport: `audits/fractional_calculus/2026-12-23-RU-audyty-globalne.md`.
