@@ -19,7 +19,7 @@ Kolejność wykładu (numer wyświetlany → stabilny właściciel):
 | 12 | TR-15 | Podstawy reprezentacji modularnych | napisany i odebrany merytorycznie |
 | 13 | TR-16 | Grupy zwarte i analiza harmoniczna, Peter–Weyl (odsyłacz do dowodu w GRTOP-11) | napisany i odebrany merytorycznie |
 | 14 | TR-17 | Zwarte grupy Liego, torusy, wagi, wzór całkowy Weyla | napisany i odebrany merytorycznie |
-| 15 | TR-18 | Reprezentacje U(n), SU(n), SO(n), Sp(n) | nowy |
+| 15 | TR-18 | Reprezentacje U(n), SU(n), SO(n), Sp(n) | napisany i odebrany merytorycznie |
 | 16 | TR-19 | Reprezentacje unitarne grup lokalnie zwartych, regularne i cykliczne | nowy |
 | 17 | TR-20 | Reprezentacje unitarne grup abelowych, rozkład spektralny, Fourier | nowy |
 | 18 | TR-03 | Pierścienie niezmienników grup skończonych | audyty merytoryczne zakończone |
