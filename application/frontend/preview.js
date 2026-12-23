@@ -316,6 +316,10 @@ function buildProsePreview(container, source, moduleId) {
 // Only explicitly registered repository figures can be opened.
 // TeX listings are inspected for a literal identifier, never evaluated.
 const ATLAS_AM2_PLOTS=Object.freeze({
+  "GLR-06":["aa_26_cover.html","at_circle_cover_helix.html"],
+  "GLR-09":["lie_01_weyl_reflections_archive.html"],
+  "TR-17":["lie_sl2_weights.html"],
+  "TR-18":["lie_10_sl3_symmetric_weights_archive.html"],
   "GW-08":["gw_08_kirchhoff.html"],
   "KAT-03":["kat_iloraz.html"],
   "GW-38":["gw_dijkstra.html","gw_astar.html","gw_38_bellman_ford.html"],
@@ -901,6 +905,10 @@ function atlasPlotModuleId(moduleId){
     .replace(/^AF-(06|07|09|12|13|26)$/, 'FA-$1');
 }
 const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
+  "GLR-06":{"aa_26_cover.html":"glr:ex:nakrycie-su2","at_circle_cover_helix.html":"glr:ex:nakrycie-okregu"},
+  "GLR-09":{"lie_01_weyl_reflections_archive.html":"glr:ex:weyl-u"},
+  "TR-17":{"lie_sl2_weights.html":"tr:prz:weyl-su2"},
+  "TR-18":{"lie_10_sl3_symmetric_weights_archive.html":{"environmentLine":"\\begin{przyklad}[Potęgi symetryczne i wyznacznik]"}},
   "GW-08":{"gw_08_kirchhoff.html":"thm:tg-kirchhoff"},
   "GMK-28":{"gmk_28_elliptic_ceva_menelaus.html":"gmk:fig:el-ceva-menelaos"},
   "GMK-56":{"gmk_56_spherical_isometries.html":"gmk:fig:klein-sfera-typy"},
