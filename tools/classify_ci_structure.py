@@ -22,6 +22,7 @@ GROUPS = {
     "tr": ("representation_theory",),
     "lie": ("lie_algebras",),
     "glr": ("lie_groups",),
+    "gmk": ("model_geometries",),
     "grtop": ("topological_groups",),
     "da": ("differential_algebra",),
     "am1": ("mathematical_analysis_i",),
