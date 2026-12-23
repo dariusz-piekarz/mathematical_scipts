@@ -18,3 +18,6 @@ Zachować kolejność i identyfikatory Reader RU (historyczne etykiety rtpc:*). 
 | RU-12 | Metody numeryczne: L1, kwadratury splotowe, stabilność i zbieżność | nowy |
 
 Dwa niezależne audyty matematyczne, dwa pełne DG-01, E3, R3, S3 oraz rewalidacja delty dla każdego rozdziału. Bez czekania na zgodę między rozdziałami. Nie powtarzać materiału HA-17/18/24, DT-24–26, PDE-09/10; stosować precyzyjne, zweryfikowane odsyłacze do istniejących wyników. Po 12 rozdziałach audyty globalne: spójność merytoryczna, notacja, polski język; rewalidacja, finalny PDF, formalne rejestry i integracja ITER6.
+
+### Jawne oznaczenia całkowania (R3/S3)
+Każda całka, również w zapisach skrótowych i dowodach, ma jawny obszar lub obie granice, zmienną całkowania oraz miarę/różniczkę; całka konturowa jawny kontur i różniczkę. Kontrola obowiązkowa w R3/S3, także w nowych rozdziałach i audycie globalnym. RU-01–10: dwa niezależne odczyty 334 zapisów; korekty i odbiór delty udokumentowano w `audits/fractional_calculus/2026-12-23-RU01-10-ponowny-audyt-calkowania-R3-S3.md`.
