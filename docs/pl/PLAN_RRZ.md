@@ -20,7 +20,7 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 | RRZ-06 | Równanie całkowe, twierdzenie Picarda–Lindelöfa i iteracje Picarda | odbiór matematyczny i standardy zakończone |
 | RRZ-07 | Twierdzenia Peana i Carathéodory’ego, kryterium Osgooda i niejednoznaczność | odbiór matematyczny i standardy zakończone |
 | RRZ-08 | Przedłużanie, rozwiązania maksymalne, eksplozja | odbiór matematyczny i standardy zakończone |
-| RRZ-09 | Nierówność Gronwalla, porównanie i zależność ciągła od danych | odbiór matematyczny i standardy zakończone |
+| RRZ-09 | Nierówności całkowe i różniczkowe, nierówności Gronwalla i Bihariego–LaSalle’a, pochodne Diniego, zasada porównania, ciągła zależność, czas eksplozji | odbiór matematyczny i standardy zakończone; rozszerzenie zatwierdzone 24 XII 00:18 CET |
 | RRZ-10 | Różniczkowalna zależność od danych, równania wariacyjne | odbiór matematyczny i standardy zakończone |
 | RRZ-11 | Równania w przestrzeniach Banacha, całka Bochnera i granice teorii | odbiór matematyczny i standardy zakończone |
 | RRZ-12 | Układy liniowe stałe, wykładnicza macierzowa i postać Jordana | odbiór matematyczny i standardy zakończone |

@@ -1,4 +1,4 @@
-\chapter{Nierówności Gronwalla, porównanie i zależność ciągła od danych}
+\chapter{Nierówności różniczkowe i całkowe, zasada porównania i ciągła zależność}
 \label{rrz:ch:gronwall}
 
 W poprzednim rozdziale oszacowania wzrostu
@@ -9,7 +9,10 @@ ilościowe oszacowanie różnicy dwóch
 rozwiązań, a następnie dowód ich ciągłej
 zależności od danych początkowych i od
 prawej strony równania na całym zwartym
-podprzedziale istnienia.
+podprzedziale istnienia. W dalszej części rozdziału
+omówimy liniowe nierówności różniczkowe, pochodne
+Diniego, nieliniową nierówność Bihariego oraz
+porównanie czasów eksplozji.
 
 \section{Nierówność Gronwalla w postaci całkowej}
 
@@ -965,6 +968,631 @@ punktu stałego z rozdziału
 \ref{rrz:ch:picard}, nierówność
 Gronwalla nadal działa, gdy $Lh$
 jest większe od jedności.
+
+\section{Liniowe nierówności różniczkowe}
+
+Dotychczasowe oszacowania całkowe kontrolują
+normę błędu i pozwalają porównywać rozwiązania.
+Gdy dysponujemy bezpośrednio nierównością dla pochodnej,
+możemy otrzymać mocniejszy wynik: współczynnik przy
+niewiadomej nie musi być nieujemny.
+
+\begin{twierdzenie}[Czynnik całkujący dla nierówności liniowej]
+\label{rrz:thm:linear-differential-inequality}
+Niech $a,b\in\R$, $a<b$, $p,q:[a,b]\to\R$ będą ciągłe,
+a $u:[a,b]\to\R$ ciągła i klasy $C^1$ na $(a,b)$.
+Jeśli dla każdego $t\in(a,b)$
+\[
+ u'(t)\le p(t)u(t)+q(t),
+\]
+to dla $a\le t\le b$ zachodzi
+\begin{equation}
+ u(t)\le u(a)\exp\left(\int_a^t p(r)\,\mathrm dr\right)
+ +\int_a^t q(s)
+   \exp\left(\int_s^t p(r)\,\mathrm dr\right)\,\mathrm ds .
+ \label{rrz:eq:linear-differential-inequality}
+\end{equation}
+Dla nierówności z odwróconym zwrotem ($\ge$ zamiast $\le$)
+otrzymujemy odwrócony zwrot nierówności w
+\eqref{rrz:eq:linear-differential-inequality}.
+Oba wyniki zachodzą także dla $p,q\in\mathcal L^1([a,b],\lambda_1)$
+i funkcji $u$ bezwzględnie ciągłej, jeżeli nierówność różniczkowa
+zachodzi prawie wszędzie; w przypadku górnej
+nierówności zachodzi dla $t\in[a,b]$
+\[
+ u(t)\le u(a)\exp\left(\int_a^t p(r)\,\mathrm d\lambda_1(r)\right)
+ +\int_a^t q(s)
+   \exp\left(\int_s^t p(r)\,\mathrm d\lambda_1(r)\right)
+               \,\mathrm d\lambda_1(s).
+\]
+Dla dolnej nierówności otrzymujemy zwrot $\ge$.
+\end{twierdzenie}
+\begin{proof}
+Dla współczynników ciągłych definiujemy $P,v:[a,b]\to\R$:
+$P(t)=\int_a^t p(s)\,\mathrm ds$
+i $v(t)=e^{-P(t)}u(t)$, $t\in[a,b]$.
+We wnętrzu odcinka reguła iloczynu daje
+$v'=e^{-P}(u'-pu)\le e^{-P}q$.
+Wobec tego funkcja $H:[a,b]\to\R$ dana przez
+\[
+ H(t)=v(t)-\int_a^t e^{-P(s)}q(s)\,\mathrm ds
+\]
+jest ciągła na $[a,b]$ i ma pochodną niedodatnią
+na $(a,b)$. Z twierdzenia o wartości średniej
+wynika $H(t)\le H(a)=u(a)$.
+Po pomnożeniu przez $e^{P(t)}>0$ oraz użyciu równości
+$P(t)-P(s)=\int_s^t p(r)\,\mathrm dr$
+otrzymujemy żądane oszacowanie.
+Dla dolnej nierówności stosujemy wynik do $-u$ i $-q$.
+
+W przypadku współczynników całkowalnych
+wybieramy $P(t)=\int_a^t p(s)\,\mathrm d\lambda_1(s)$.
+Funkcja $P$ jest bezwzględnie ciągła z pochodną $p$
+prawie wszędzie. Funkcja $e^{-P}$ jest bezwzględnie
+ciągła, gdyż wykładnicza jest lipschitzowska
+na zwartym przedziale wartości $-P$.
+Wobec tego iloczyn $e^{-P}u$ jest bezwzględnie
+ciągły, a prawie wszędzie ma pochodną
+$e^{-P}(u'-pu)$.
+Funkcja $e^{-P}q$ jest całkowalna, ponieważ
+pierwszy czynnik jest ograniczony.
+Z charakterystyki funkcji bezwzględnie ciągłych
+(\atlasref{RTPC-03::rtpc:thm:ac-lebesgue}{całka pochodnej})
+dostajemy
+\[
+ e^{-P(t)}u(t)-u(a)\le
+ \int_a^t e^{-P(s)}q(s)\,\mathrm d\lambda_1(s).
+\]
+Mnożenie przez $e^{P(t)}$ i użycie równości
+$P(t)-P(s)=\int_s^t p(r)\,\mathrm d\lambda_1(r)$
+dają podane oszacowanie z całkami Lebesgue'a. Przypadek dolny otrzymujemy
+przez zmianę znaku $u$ i $q$.
+\end{proof}
+
+\begin{przyklad}[Tłumienie zaburzeń]
+\label{rrz:ex:differential-decay}
+Niech $\gamma,\varepsilon,T\in\R$,
+$\gamma>0$, $\varepsilon\ge0$, $T>0$.
+Załóżmy, że $u:[0,T]\to[0,\infty)$ jest ciągła,
+klasy $C^1$ we wnętrzu i spełnia
+$u'(t)\le-\gamma u(t)+\varepsilon$ dla $t\in(0,T)$.
+Z poprzedniego twierdzenia dla $t\in[0,T]$
+\[
+ u(t)\le u(0)e^{-\gamma t}
+ +\varepsilon\int_0^t e^{-\gamma(t-s)}\,\mathrm ds
+ =u(0)e^{-\gamma t}+\frac{\varepsilon}{\gamma}
+ (1-e^{-\gamma t}).
+\]
+W drugim kroku podstawiliśmy $r=t-s$,
+a następnie użyliśmy funkcji pierwotnej
+$-e^{-\gamma r}/\gamma$, co daje
+$\int_0^t e^{-\gamma r}\,\mathrm dr=(1-e^{-\gamma t})/\gamma$.
+Zatem dla $\varepsilon=0$ otrzymujemy wykładnicze
+zanikanie, a dla $\varepsilon>0$ otrzymujemy ograniczenie granicy
+górnej (jeżeli nierówność zachodzi na każdym
+$[0,T]$ dla jednej funkcji $u:[0,\infty)\to[0,\infty)$):
+$\limsup_{t\to\infty}u(t)\le \varepsilon/\gamma$.
+Zastąpienie współczynnika $-\gamma$ przez jego moduł
+w nierówności Gronwalla dałoby jedynie oszacowanie
+rosnące, nie odzwierciedlające tłumienia.
+\end{przyklad}
+
+\section{Pochodne Diniego i oszacowania normy}
+
+Norma różnicy rozwiązań może nie mieć zwykłej pochodnej
+w punktach, w których różnica znika. W takich punktach
+potrzebujemy jednostronnego pojęcia pochodnej, które
+nadal prowadzi do poprawnych nierówności.
+
+\begin{definicja}[Górna prawa pochodna Diniego]
+\label{rrz:def:dini-upper-right}
+Dla $a,b\in\R$, $a<b$, ciągłej funkcji $u:[a,b]\to\R$
+i $t\in[a,b)$ definiujemy
+\[
+ D^+u(t)=\limsup_{h\downarrow0}
+ \frac{u(t+h)-u(t)}{h}\in[-\infty,\infty],
+\]
+gdzie ograniczamy się do $h>0$ z $t+h\le b$.
+Jeżeli istnieje skończona prawa pochodna, to $D^+u(t)$
+jest jej równa. Jest to górna prawa pochodna z
+\atlasref{RTPC-01::rtpc:def:dini}{definicji pochodnych Diniego},
+oznaczona tam przez $\overline D_+$; tutaj stosujemy $D^+$.
+\end{definicja}
+
+\begin{lemat}[Monotoniczność przy nierówności dla pochodnej Diniego]
+\label{rrz:lem:dini-monotone}
+Niech $u:[a,b]\to\R$ będzie ciągła i niech
+$D^+u(t)\le0$ dla każdego $t\in[a,b)$.
+Wtedy $u$ jest nierosnąca.
+\end{lemat}
+\begin{proof}
+Ustalmy $a\le s<t\le b$. Dla $\delta>0$
+funkcja $g:[a,b]\to\R$, $g(r)=u(r)-\delta r$ na $[a,b]$
+spełnia $D^+g(r)=D^+u(r)-\delta\le-\delta$
+dla $r<b$.
+Gdyby $g(t)>g(s)$, funkcja $g$ osiągałaby
+minimum na zwartym odcinku $[s,t]$ w pewnym punkcie
+$r_*<t$, gdyż $g(s)<g(t)$.
+Dla dostatecznie małych $h>0$ z $r_*+h\le t$
+mielibyśmy $g(r_*+h)\ge g(r_*)$,
+a więc $D^+g(r_*)\ge0$, sprzecznie z poprzednią
+nierównością. Zatem $g(t)\le g(s)$, czyli
+$u(t)-u(s)\le\delta(t-s)$.
+Przechodząc do granicy $\delta\downarrow0$,
+dostajemy $u(t)\le u(s)$.
+\end{proof}
+
+\begin{twierdzenie}[Liniowa nierówność dla pochodnej Diniego]
+\label{rrz:thm:dini-linear}
+Niech $u,p,q:[a,b]\to\R$ będą ciągłe, $a<b$,
+oraz $D^+u(t)\le p(t)u(t)+q(t)$
+dla każdego $t\in[a,b)$.
+Wtedy zachodzi oszacowanie
+\eqref{rrz:eq:linear-differential-inequality}
+dla $t\in[a,b]$.
+\end{twierdzenie}
+\begin{proof}
+Jak w dowodzie twierdzenia
+\ref{rrz:thm:linear-differential-inequality}
+definiujemy funkcje $P,g:[a,b]\to\R$ przez
+$P(t)=\int_a^t p(r)\,\mathrm dr$,
+$g(t)=e^{-P(t)}>0$.
+Dla $t<b$ i $h>0$ z $t+h\le b$ mamy dokładnie
+\[
+ \frac{g(t+h)u(t+h)-g(t)u(t)}{h}
+ =g(t)\frac{u(t+h)-u(t)}h
+  +u(t+h)\frac{g(t+h)-g(t)}h.
+\]
+Drugi składnik dąży do $-p(t)g(t)u(t)$,
+ponieważ $g$ ma pochodną prawą równą $-pg$,
+a $u$ jest ciągła. Ponieważ $g(t)>0$,
+po przejściu do granicy górnej otrzymujemy
+$D^+(gu)(t)=g(t)(D^+u(t)-p(t)u(t))\le g(t)q(t)$.
+Dla funkcji $H(t)=g(t)u(t)-\int_a^t g(s)q(s)\,\mathrm ds$
+iloraz różnicowy całki dąży do $g(t)q(t)$,
+więc $D^+H(t)=D^+(gu)(t)-g(t)q(t)\le0$.
+Także przy $D^+(gu)(t)=-\infty$ odejmowany składnik
+ma skończoną granicę, zatem równość pozostaje prawdziwa.
+Lemat \ref{rrz:lem:dini-monotone} pokazuje jej
+monotoniczność; dalsze mnożenie przez $e^{P(t)}$
+daje podane oszacowanie.
+\end{proof}
+
+\begin{stwierdzenie}[Nierówność dla odległości rozwiązań]
+\label{rrz:prop:dini-distance}
+Niech $n\in\N$, $n\ge1$, $a,b\in\R$, $a<b$,
+$U\subset\R\times\R^n$ będzie niepustym otwartym zbiorem,
+$f:U\to\R^n$ funkcją ciągłą, a
+$x,y:[a,b]\to\R^n$ funkcjami klasy $C^1$
+(z jednostronnymi pochodnymi na końcach)
+o wykresach w $U$.
+Niech $h:[a,b]\to\R^n$ będzie ciągła i załóżmy
+$x'=f(t,x)$, $y'=f(t,y)+h(t)$ we wnętrzu odcinka.
+Jeśli istnieje ciągła funkcja $p:[a,b]\to\R$ taka, że
+dla każdego $t\in[a,b]$
+\[
+ \langle y(t)-x(t), f(t,y(t))-f(t,x(t))\rangle
+ \le p(t)\|y(t)-x(t)\|^2
+\]
+w rzeczywistym euklidesowym iloczynie skalarnym,
+to dla $d:[a,b]\to[0,\infty)$, $d(t)=\|y(t)-x(t)\|$, mamy
+$D^+d(t)\le p(t)d(t)+\|h(t)\|$ dla $t\in[a,b)$.
+W szczególności
+\[
+ d(t)\le d(a)\exp\left(\int_a^t p(r)\,\mathrm dr\right)
+ +\int_a^t\|h(s)\|
+     \exp\left(\int_s^t p(r)\,\mathrm dr\right)\,\mathrm ds .
+\]
+\end{stwierdzenie}
+\begin{proof}
+Równania spełnione są również poprzez ciągłość
+w prawym sensie w $a$.
+Niech $w:[a,b]\to\R^n$, $w=y-x$.
+Jeżeli $w(t)\ne0$, pochodna normy (prawa na końcu $a$)
+wynosi
+\[
+ D^+d(t)=\frac{\langle w(t),w'(t)\rangle}{\|w(t)\|}
+ \le p(t)d(t)+\|h(t)\|,
+\]
+gdzie użyliśmy założenia i nierówności
+Cauchy'ego--Schwarza.
+Jeżeli $w(t)=0$, to $w'(t)=h(t)$, bo $x(t)=y(t)$.
+Z różniczkowalności w prawo $w(t+\eta)=\eta h(t)+o(\eta)$
+dla $\eta\downarrow0$, z resztą w normie euklidesowej.
+Wówczas $d(t)=0$ i
+$d(t+\eta)/\eta\to\|h(t)\|$,
+więc $D^+d(t)=\|h(t)\|$.
+Zastosowanie twierdzenia \ref{rrz:thm:dini-linear}
+dla $u=d$ i $q=\|h\|$ daje wniosek.
+\end{proof}
+
+\begin{przyklad}[Dwa rozwiązania z tłumieniem i obrotem]
+\label{rrz:ex:dini-damped-rotation}
+Dla $\gamma>0$, $\omega\in\R$ rozpatrzmy rzeczywistą macierz rozmiaru dwa
+\[
+ A=\begin{pmatrix}-\gamma&-\omega\\
+ \omega&-\gamma\end{pmatrix},
+\]
+i pole $f(t,z)=Az$ na $\R\times\R^2$.
+Dla $w=(w_1,w_2)^T\in\R^2$ mamy
+\[
+ \langle w,Aw\rangle
+ =-\gamma w_1^2-\omega w_1w_2+
+   \omega w_1w_2-\gamma w_2^2=-\gamma\|w\|^2.
+\]
+Jeśli $x,y:[0,T]\to\R^2$ są rozwiązaniami klasy $C^1$
+(w dotychczasowym sensie) odpowiednio
+$x'=Ax$ i $y'=Ay+h(t)$, gdzie $T>0$, $\varepsilon\ge0$,
+i ciągła funkcja $h:[0,T]\to\R^2$ spełnia
+$\|h(t)\|\le\varepsilon$ dla $t\in[0,T]$,
+to stwierdzenie \ref{rrz:prop:dini-distance}
+z $p=-\gamma$ daje
+\[
+ \|y(t)-x(t)\|
+ \le e^{-\gamma t}\|y(0)-x(0)\|
+ +\frac{\varepsilon}{\gamma}(1-e^{-\gamma t}).
+\]
+Widzimy, że parametr obrotu $\omega$ nie pogarsza
+oszacowania odległości. W zwykłym obustronnym
+warunku Lipschitza norma $A$ wynosi
+$\sqrt{\gamma^2+\omega^2}$, ponieważ
+$A^TA=(\gamma^2+\omega^2)I_2$. Oszacowanie wykorzystujące
+tylko tę normę byłoby znacznie słabsze.
+\end{przyklad}
+
+\section{Nieliniowa nierówność Bihariego}
+
+Nierówność Gronwalla odpowiada liniowemu wzrostowi
+funkcji po prawej stronie nierówności całkowej.
+Gdy wzrost jest nieliniowy, rozdzielenie zmiennych
+prowadzi do nieliniowej nierówności Bihariego
+(zwanej też nierównością Bihariego–LaSalle'a).
+Ważną rolę odgrywa zakres wartości funkcji pierwotnej
+odwrotności zadanej funkcji wzrostu; od niego zależy
+dziedzina funkcji odwrotnej.
+
+\begin{twierdzenie}[Nierówność Bihariego–LaSalle'a]
+\label{rrz:thm:bihari}
+Niech $a,b,c\in\R$, $a<b$, $c>0$, $u,\beta:[a,b]\to[0,\infty)$
+będą ciągłe, a $\omega:[0,\infty)\to[0,\infty)$
+ciągła, niemalejąca i dodatnia na $(0,\infty)$.
+Załóżmy, że dla każdego $t\in[a,b]$
+\[
+ u(t)\le c+\int_a^t\beta(s)\omega(u(s))\,\mathrm ds .
+\]
+Zdefiniujmy
+\[
+ G(r)=\int_c^r\frac{\mathrm d\xi}{\omega(\xi)}
+ \quad(r\ge c),\qquad
+ L=\lim_{R\to\infty}\int_c^R\frac{\mathrm d\xi}{\omega(\xi)}
+ \in(0,\infty].
+\]
+Funkcja $G:[c,\infty)\to[0,L)$ jest ściśle rosnąca
+i bijektywna, z odwrotnością $G^{-1}:[0,L)\to[c,\infty)$.
+Dla każdej chwili $t\in[a,b]$ takiej, że
+$\int_a^t\beta(s)\,\mathrm ds<L$, zachodzi
+\begin{equation}
+ u(t)\le G^{-1}\left(\int_a^t\beta(s)\,\mathrm ds\right).
+ \label{rrz:eq:bihari}
+\end{equation}
+\end{twierdzenie}
+\begin{proof}
+Niech $H:[a,b]\to[c,\infty)$,
+$H(t)=c+\int_a^t\beta(s)\omega(u(s))\,\mathrm ds$.
+Wówczas $H(t)\ge c>0$ oraz $u(t)\le H(t)$.
+Przez niemalejący charakter $\omega$ i $\beta\ge0$
+mamy
+$H'(t)=\beta(t)\omega(u(t))\le\beta(t)\omega(H(t))$
+we wnętrzu odcinka.
+Dla $r\ge c$ funkcja $G$ jest ciągła,
+a dla $r>c$ ma pochodną $1/\omega(r)>0$.
+Jest ściśle rosnąca, z $G(c)=0$, a jej
+obraz to $[0,L)$ na mocy ciągłości i definicji granicy
+(wartość $L<\infty$ nie jest osiągana).
+Zależność
+\[
+ \frac{\mathrm d}{\mathrm dt}G(H(t))
+ =\frac{H'(t)}{\omega(H(t))}\le\beta(t)
+\]
+wynika z reguły łańcuchowej; jeśli $H(t)=c$,
+stosujemy tożsamy wzór dla przedłużenia
+$\widetilde G(r)=\int_c^r (1/\omega(\xi))\,\mathrm d\xi$
+dla $r>0$ z całką Riemanna o zorientowanych granicach.
+Całkując i uwzględniając $H(a)=c$, otrzymujemy
+$G(H(t))\le\int_a^t\beta(s)\,\mathrm ds$.
+Jeżeli prawa strona należy do $[0,L)$,
+z monotoniczności funkcji odwrotnej dostajemy
+$H(t)\le G^{-1}(\int_a^t\beta(s)\,\mathrm ds)$,
+a $u(t)\le H(t)$ kończy dowód.
+\end{proof}
+
+Ten sam dowód daje wersję dla
+$\beta\in\mathcal L^1([a,b],\lambda_1)$
+nieujemnej prawie wszędzie i ciągłej nieujemnej funkcji $u$.
+W założeniu nierówności całkowej i w argumencie
+$G^{-1}$ używamy wtedy całek Lebesgue'a:
+jeśli dla każdego $t\in[a,b]$ zachodzi
+$u(t)\le c+\int_a^t\beta(s)\omega(u(s))\,\mathrm d\lambda_1(s)$,
+to dla $t\in[a,b]$ z $\int_a^t\beta(s)\,\mathrm d\lambda_1(s)<L$
+dostajemy
+\[
+ u(t)\le G^{-1}\left(\int_a^t\beta(s)\,\mathrm d\lambda_1(s)\right).
+\]
+Istotnie $H(t)=c+\int_a^t\beta(s)\omega(u(s))\,\mathrm d\lambda_1(s)$
+jest bezwzględnie ciągła i ma pochodną
+$\beta\omega(u)$ prawie wszędzie; $\omega(u)$
+jest ograniczona. Ponieważ $H\ge c$, jego zwarty zakres
+zawiera się w $(0,\infty)$, gdzie
+$\widetilde G$ ma ciągłą pochodną, ograniczoną
+na tym zakresie i na przedziale łączącym jego punkty.
+Zatem $\widetilde G\circ H$ jest bezwzględnie
+ciągła i reguła łańcuchowa zachodzi prawie wszędzie.
+Po scałkowaniu nierówności
+$(\widetilde G\circ H)'\le\beta$ względem $\lambda_1$
+otrzymujemy wynik analogicznie.
+
+W szczególności oba warianty stosujemy do
+nierówności różniczkowej $u'\le\beta\omega(u)$
+z $u(a)\le c$: przy $u$ klasy $C^1$ i ciągłej $\beta$
+wystarczy całkowanie Riemanna, a przy $u$
+bezwzględnie ciągłej i $\beta$ całkowalnej, gdy
+nierówność różniczkowa zachodzi prawie wszędzie, korzystamy z charakterystyki funkcji bezwzględnie ciągłych.
+
+Dla $\omega(r)=r$ mamy $G(r)=\log(r/c)$ oraz $L=\infty$.
+Wtedy oszacowanie daje $u(t)\le c\exp(\int_a^t
+\beta(s)\,\mathrm ds)$, czyli jednorodną wersję
+nierówności Gronwalla.
+W przypadku $c=0$ można najpierw zastąpić zero
+przez $\delta>0$, zastosować twierdzenie i badać granicę
+przy $\delta\downarrow0$.
+To jest mechanizm warunku Osgooda: jeżeli
+$\omega$ spełnia dodatkowo $\omega(0)=0$ i dla
+każdego $r>0$ całka niewłaściwa
+$\int_0^r(1/\omega(\xi))\,\mathrm d\xi
+=\lim_{\delta\downarrow0}\int_\delta^r(1/\omega(\xi))\,\mathrm d\xi
+=\infty$ (w sensie niewłaściwej całki Riemanna),
+to nierówność z $c=0$ zmusza $u$ do zerowania.
+Istotnie, gdyby $u(t)=r>0$, to dla
+$0<\delta<r$ funkcja
+$H_\delta:[a,b]\to[\delta,\infty)$,
+$H_\delta(t)=\delta+\int_a^t\beta(s)\omega(u(s))\,\mathrm ds$
+spełniałaby $H_\delta(t)\ge r$. Z dowodu
+\[
+ \int_\delta^r\frac{\mathrm d\xi}{\omega(\xi)}
+ \le \int_\delta^{H_\delta(t)}
+              \frac{\mathrm d\xi}{\omega(\xi)}
+ \le \int_a^t\beta(s)\,\mathrm ds.
+\]
+Lewa strona rośnie do nieskończoności
+przy $\delta\downarrow0$, sprzecznie ze skończoną
+prawą stroną. Związek z jednoznacznością
+omówiliśmy wcześniej w twierdzeniu
+\ref{rrz:thm:osgood}.
+
+\begin{przyklad}[Potęgowa funkcja wzrostu]
+\label{rrz:ex:bihari-power}
+Dla $c>0$, $p>0$, $p\ne1$, przyjmijmy
+$\omega(r)=r^p$ dla $r\ge0$.
+Wówczas
+\[
+ G(r)=\frac{r^{1-p}-c^{1-p}}{1-p}\quad(r\ge c),
+ \qquad
+ G^{-1}(z)=\big(c^{1-p}+(1-p)z\big)^{1/(1-p)}\quad(0\le z<L).
+\]
+Dla $0<p<1$ mamy $L=\infty$ i wzór obowiązuje
+dla wszystkich $z\ge0$.
+Dla $p>1$ mamy $L=c^{1-p}/(p-1)$ i
+dziedziną odwrotności jest $0\le z<L$;
+w tym zakresie wyrażenie pod potęgą jest dodatnie.
+Jeśli $u$ spełnia nierówność z twierdzenia
+\ref{rrz:thm:bihari}, oznaczmy
+$B(t)=\int_a^t\beta(s)\,\mathrm ds$.
+Otrzymujemy
+\[
+ u(t)\le\big(c^{1-p}+(1-p)B(t)\big)^{1/(1-p)},
+ \qquad B(t)<L .
+\]
+Dla $p=2$, $a=0$, $\beta\equiv1$ i $c=1$ oszacowanie
+jest równe $u(t)\le(1-t)^{-1}$ dla $0\le t<1$,
+o ile $t$ należy do przedziału rozważania.
+Nie wolno używać tego oszacowania dla $t\ge1$:
+odwrotność $G$ nie jest tam zdefiniowana.
+Dla rozwiązania równania $u'=u^2$, $u(0)=1$,
+na $[0,1)$ jest to równość.
+\end{przyklad}
+
+\begin{przyklad}[Logarytmiczny moduł ciągłości]
+\label{rrz:ex:bihari-log}
+Niech $0<c<1$ i zdefiniujmy ciągłą funkcję
+$\omega:[0,\infty)\to[0,\infty)$ przez
+$\omega(0)=0$,
+$\omega(r)=r\log(e/r)$ dla $0<r\le1$ i
+$\omega(r)=1$ dla $r>1$.
+Jest dodatnia dla $r>0$ i niemalejąca:
+dla $0<r<1$ mamy $\omega'(r)=\log(1/r)>0$,
+a w $r=1$ wartość wynosi $1$.
+Ponieważ $r\log(e/r)\to0$ przy $r\downarrow0$,
+funkcja jest ciągła również w zerze.
+Dla $c\le r\le1$ całkowanie daje
+\[
+ G(r)=\int_c^r\frac{\mathrm d\xi}{\xi\log(e/\xi)}
+ =\log\log(e/c)-\log\log(e/r),
+\]
+gdzie podstawiliśmy $s=\log(e/\xi)$,
+$\mathrm ds=-\mathrm d\xi/\xi$.
+Jeżeli $0\le z\le G(1)=\log\log(e/c)$,
+to $G^{-1}(z)$ leży w $[c,1]$. Rozwiązując
+równanie $z=G(r)$,
+otrzymujemy kolejno
+$\log\log(e/r)=\log\log(e/c)-z$,
+$\log(e/r)=\log(e/c)e^{-z}$ i
+\[
+ G^{-1}(z)=\exp\big(1-\log(e/c)e^{-z}\big).
+\]
+Jeśli $u$ i $\beta$ spełniają założenia twierdzenia
+\ref{rrz:thm:bihari} z tą funkcją wzrostu,
+to dla $B(t)=\int_a^t\beta(s)\,\mathrm ds\le G(1)$
+mamy $u(t)\le\exp(1-\log(e/c)e^{-B(t)})$.
+Dla ustalonego skończonego $B(t)$ warunek
+$B(t)\le G(1)$ zachodzi dla dostatecznie małego $c>0$,
+gdyż $\log\log(e/c)\to\infty$. Prawa strona
+oszacowania dąży wówczas do zera przy $c\downarrow0$.
+Jest to ilościowe wzmocnienie argumentu opartego
+na warunku Osgooda: dla tej funkcji wzrostu
+małe odchylenie początkowe daje małe odchylenie
+na ustalonym przedziale czasu, mimo braku
+liniowego oszacowania wzrostu przy zerze.
+\end{przyklad}
+
+\section{Nierówności różniczkowe i czasy eksplozji}
+
+Nierówność różniczkowa pozwala niekiedy ograniczyć
+czas istnienia bez rozwiązania równania.
+Należy rozróżniać oszacowanie z góry czasu istnienia
+od oszacowania gwarantującego istnienie do określonej
+chwili. W obu przypadkach istotne jest kryterium
+przedłużania z rozdziału \ref{rrz:ch:continuation}.
+
+\begin{twierdzenie}[Porównanie czasu eksplozji]
+\label{rrz:thm:blowup-inequality}
+Niech $a\in\R$, $m>0$,
+$g:(0,\infty)\to(0,\infty)$ będzie ciągła i
+\[
+ T_g=\int_m^\infty\frac{\mathrm dr}{g(r)}
+ =\lim_{R\to\infty}\int_m^R\frac{\mathrm dr}{g(r)}
+ \in(0,\infty]
+\]
+oznacza niewłaściwą całkę Riemanna.
+Niech $f:\R\times(0,\infty)\to\R$ będzie ciągła
+i lokalnie lipschitzowska względem drugiej zmiennej,
+jednostajnie lokalnie względem czasu.
+Rozpatrzmy maksymalne rozwiązanie
+$x:(\alpha,b)\to(0,\infty)$ klasy $C^1$ zagadnienia
+$x'=f(t,x)$, $x(a)=m$, gdzie $-\infty\le\alpha<a<b\le\infty$.
+Załóżmy, że $x(t)\ge m$ dla wszystkich $t\in[a,b)$.
+Wówczas:
+\begin{enumerate}
+ \item jeśli $x'(t)\ge g(x(t))$ dla $t\in[a,b)$
+ i $T_g<\infty$, to $b-a\le T_g$;
+ ponadto $x(t)\to\infty$ dla $t\uparrow b$;
+ \item jeśli $x'(t)\le g(x(t))$ dla $t\in[a,b)$,
+ to $b-a\ge T_g$; w szczególności $b=\infty$,
+ gdy $T_g=\infty$.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Definiujemy $G:(0,\infty)\to\R$ przez
+$G(r)=\int_m^r (1/g(s))\,\mathrm ds$
+(z orientacją granic dla $r<m$).
+Z ciągłości i dodatniości $g$ wynika, że $G$
+jest klasy $C^1$ i ściśle rosnąca.
+Dla $r\ge m$ zachodzi $0\le G(r)< T_g$,
+a $G(r)\to T_g$ przy $r\to\infty$.
+
+W pierwszym przypadku
+$(G(x(t)))'=x'(t)/g(x(t))\ge1$; po scałkowaniu
+od $a$ do $t<b$ otrzymujemy $G(x(t))\ge t-a$
+(z $G(x(a))=0$).
+Ponieważ $G(x(t))<T_g$, musi zachodzić
+$t<a+T_g$. Zatem $b\le a+T_g$.
+Ponadto $x'$ jest dodatnia, więc $x$ rośnie.
+Gdyby $x$ miała skończoną granicę w $b$,
+byłaby ona co najmniej $m>0$. Twierdzenie
+o przedłużaniu przy istniejącej granicy
+(\ref{rrz:thm:continuation-limit}) pozwoliłoby
+przedłużyć rozwiązanie poza $b$, sprzecznie
+z maksymalnością. Monotoniczność implikuje zatem
+$x(t)\to\infty$ przy $t\uparrow b$.
+
+W drugim przypadku $(G(x(t)))'\le1$, więc
+$G(x(t))\le t-a$ dla $a\le t<b$.
+Przypuśćmy, że $b-a<T_g$. Wtedy $b<\infty$
+i istnieje $R>m$ takie, że $G(R)>b-a$,
+z definicji granicy $T_g$. Dla każdego $t\in[a,b)$
+mamy $G(x(t))<G(R)$, czyli $m\le x(t)<R$.
+Wykres rozwiązania dla $a\le t<b$ leży więc
+w zwartym zbiorze $[a,b]\times[m,R]$
+zawartym w dziedzinie $f$. Kryterium opuszczania
+zbiorów zwartych (twierdzenie
+\ref{rrz:thm:escape-compact}) wyklucza skończony
+prawy koniec maksymalnego przedziału w tej sytuacji.
+Sprzeczność dowodzi $b-a\ge T_g$.
+\end{proof}
+
+Założenie $x(t)\ge m$ wyklucza dotarcie
+do brzegu dziedziny w zerze, co w drugim
+przypadku byłoby innym mechanizmem utraty
+przedłużalności. W pierwszym przypadku można
+je pominąć, jeśli nierówność $x'\ge g(x)>0$
+zachodzi na całym rozważanym przedziale.
+
+\begin{przyklad}[Dwustronne oszacowanie czasu eksplozji]
+\label{rrz:ex:blowup-time-brackets}
+Niech $x_0>0$ i rozpatrzmy
+$x'=(2+\sin t)x^2$, $x(0)=x_0$,
+na $\R\times(0,\infty)$.
+Prawa strona jest ciągła, z ciągłą pochodną po $x$,
+więc spełnia lokalny warunek Lipschitza.
+Rozwiązanie jest rosnące w dodatnim czasie,
+gdyż $2+\sin t\ge1$, i spełnia
+$x^2\le x'\le 3x^2$. Dla funkcji $g_1,g_2:(0,\infty)\to(0,\infty)$,
+$g_1(r)=r^2$ oraz $g_2(r)=3r^2$, mamy
+\[
+ \begin{aligned}
+ \int_{x_0}^{\infty}\frac{\mathrm dr}{g_1(r)}
+ &=\lim_{R\to\infty}(1/x_0-1/R)=\frac1{x_0},\\
+ \int_{x_0}^{\infty}\frac{\mathrm dr}{g_2(r)}
+ &=\lim_{R\to\infty}(1/(3x_0)-1/(3R))=\frac1{3x_0}.
+ \end{aligned}
+\]
+Z twierdzenia \ref{rrz:thm:blowup-inequality}
+prawy koniec $b$ spełnia
+$1/(3x_0)\le b\le 1/x_0$.
+W tym przykładzie można jeszcze sprawdzić wprost
+wynik: $(1/x)'=-(2+\sin t)$, więc
+$1/x(t)=1/x_0-2t-1+\cos t$ dla $0\le t<b$.
+Maksymalny prawy koniec jest jedynym dodatnim
+zerem funkcji $H:[0,\infty)\to\R$,
+$H(t)=1/x_0-2t-1+\cos t$, która zaczyna się
+od $1/x_0>0$, jest ściśle malejąca (pochodna
+$-2-\sin t\le-1$) i dąży do $-\infty$.
+Przed tym zerem funkcja $1/H$
+jest dodatnia, różniczkowalna i spełnia równanie
+z daną początkową, a przy zerze dąży do nieskończoności.
+Z nierówności $1\le2+\sin t\le3$
+wynika $b\le\int_0^b(2+\sin t)\,\mathrm dt
+=1/x_0\le 3b$, co potwierdza uzyskane ograniczenia.
+\end{przyklad}
+
+\begin{przyklad}[Nierozdzielone równanie z wymuszeniem]
+\label{rrz:ex:blowup-nonseparable}
+Niech $m>0$ i rozpatrzmy równanie
+$x'=x^2+\sin^2 t$ z $x(0)=m$
+na $\R\times(0,\infty)$.
+Pochodna prawej strony po $x$ wynosi $2x$,
+więc istnieje jedyne maksymalne rozwiązanie.
+W dodatnim czasie jest rosnące i spełnia
+$x^2\le x'\le x^2+1$.
+Jeżeli $b$ jest prawym końcem maksymalnego przedziału,
+twierdzenie \ref{rrz:thm:blowup-inequality}
+z funkcjami wzrostu $g_1(r)=r^2$, $g_2(r)=r^2+1$
+dla $r>0$ daje
+\[
+ \int_m^\infty\frac{\mathrm dr}{1+r^2}
+ \le b\le\int_m^\infty\frac{\mathrm dr}{r^2}.
+\]
+Ponieważ funkcje pierwotne to odpowiednio
+$\arctan r$ i $-1/r$, z granic przy $r\to\infty$
+otrzymujemy
+\[
+ \frac\pi2-\arctan m\le b\le\frac1m.
+\]
+W przeciwieństwie do poprzedniego przykładu
+nie korzystaliśmy z rozdzielenia zmiennych
+w samym równaniu. Z dolnego ograniczenia
+$x'\ge x^2$ wynika ponadto, że rozwiązanie
+dąży do nieskończoności przy $t\uparrow b$.
+\end{przyklad}
 
 W następnym rozdziale pokażemy,
 że przy różniczkowalności prawej
