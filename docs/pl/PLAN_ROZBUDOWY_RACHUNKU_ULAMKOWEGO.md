@@ -14,7 +14,7 @@ Zachować kolejność i identyfikatory Reader RU (historyczne etykiety rtpc:*). 
 | RU-08 | Ułamkowe przestrzenie Sobolewa, ślady, przedłużenia | odbiór matematyczny i standardy zakończone |
 | RU-09 | Ułamkowe potęgi operatorów, półgrupy i subordynacja | odbiór matematyczny i standardy zakończone |
 | RU-10 | Ułamkowy laplasjan na obszarach ograniczonych | odbiór matematyczny i standardy zakończone |
-| RU-11 | Ułamkowe PDE: dyfuzja i zagadnienia wariacyjne | nowy |
+| RU-11 | Ułamkowe PDE: dyfuzja i zagadnienia wariacyjne | odbiór matematyczny i standardy zakończone |
 | RU-12 | Metody numeryczne: L1, kwadratury splotowe, stabilność i zbieżność | nowy |
 
 Dwa niezależne audyty matematyczne, dwa pełne DG-01, E3, R3, S3 oraz rewalidacja delty dla każdego rozdziału. Bez czekania na zgodę między rozdziałami. Nie powtarzać materiału HA-17/18/24, DT-24–26, PDE-09/10; stosować precyzyjne, zweryfikowane odsyłacze do istniejących wyników. Po 12 rozdziałach audyty globalne: spójność merytoryczna, notacja, polski język; rewalidacja, finalny PDF, formalne rejestry i integracja ITER6.
