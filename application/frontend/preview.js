@@ -871,6 +871,7 @@ function atlasPlotModuleId(moduleId){
 }
 const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
   "GMK-28":{"gmk_28_elliptic_ceva_menelaus.html":"gmk:fig:el-ceva-menelaos"},
+  "GMK-39":{"gmk_39_farey_models.html":"gmk:fig:hip-poly-farey","gmk_39_regular_tilings.html":"gmk:fig:hip-poly-tiling","gmk_39_saccheri.html":"gmk:fig:hip-poly-saccheri"},
   "GMK-18":{"gmk_18_spherical_ceva_menelaus.html":"gmk:fig:sfera-ceva-menelaos","gmk_18_spherical_euler.html":"gmk:fig:sfera-ceva-euler-counter"},
   "GMK-37":{"gmk_35_hyperbolic_triangle_centers.html":"gmk:fig:hip-centers-altitudes","gmk_37_hyperbolic_ceva_menelaus.html":"gmk:fig:hip-centers-menelaus"},
   "GMK-25":{"gmk_23_elliptic_triangle_centers.html":"gmk:fig:el-srodkowe-znak"},
