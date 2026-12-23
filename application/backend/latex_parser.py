@@ -271,6 +271,7 @@ REPOSITORY_CATEGORIES = {
     "differential_geometry_and_topology": "DG",
     "functional_analysis": "FA",
     "fractional_calculus": "RU",
+    "ordinary_differential_equations": "RRZ",
     "extended_differentiation_integration": "RTPC",
     "function_space_geometry": "FSG",
     "operator_theory": "OP",
