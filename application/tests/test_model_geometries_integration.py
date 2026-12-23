@@ -1,5 +1,6 @@
 """Model geometries: canonical modules, external reading links and appendix."""
 import json
+from contextlib import closing
 from pathlib import Path
 import tempfile
 import sqlite3
@@ -37,7 +38,7 @@ class ModelGeometriesIntegration(unittest.TestCase):
                 shutil.copyfile(ROOT / p, dest)
             db = base / 'reader.sqlite'
             build_database(base / 'chapters/pl', db, recursive=True)
-            with sqlite3.connect(db) as con:
+            with closing(sqlite3.connect(db)) as con:
                 con.row_factory = sqlite3.Row
                 statuses = dict(con.execute("select status,count(*) from references_tex where source_document like 'GMK-%' group by status"))
                 self.assertEqual(set(statuses), {"resolved", "external_resolved"})
