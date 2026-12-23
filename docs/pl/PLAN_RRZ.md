@@ -14,7 +14,7 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 |---|---|---|
 | RRZ-01 | Pojęcia, zagadnienie Cauchy'ego i redukcja rzędu | odbiór matematyczny i standardy zakończone |
 | RRZ-02 | Równania o zmiennych rozdzielonych i autonomiczne skalarne | odbiór matematyczny i standardy zakończone |
-| RRZ-03 | Liniowe I rzędu, czynnik całkujący, Bernoulli i Riccati | plan |
+| RRZ-03 | Liniowe I rzędu, czynnik całkujący, Bernoulli i Riccati | odbiór matematyczny i standardy zakończone |
 | RRZ-04 | Równania zupełne, czynniki całkujące i jednorodne | plan |
 | RRZ-05 | Clairaut i Lagrange, rozwiązania osobliwe, redukcja rzędu | plan |
 | RRZ-06 | Równanie całkowe, Picard–Lindelöf i iteracje Picarda | plan |
@@ -50,5 +50,5 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 Części I (01–05), II (06–11), III (12–17), IV (18–20), V (21–29), VI (30–34). Interaktywne ilustracje szczególnie 02, 08, 21–29, 30–34. Pełne teorie równań ułamkowych, stochastycznych, opóźnionych, PDE, sterowania pozostają osobno. Bez niepotrzebnych specjalizacji.
  
 ## Procedura
-Dwa niezależne audyty matematyczne (trzeci dla cięższych twierdzeń w razie potrzeby), dwa pełne DG-01, E3, R3, S3, naprawy i osobna rewalidacja delty; maksymalnie około 6000 sensownych prób per audyt. Bez automatycznego powtarzania audytów niezmienionych danych. Każda całka także inline ma jawny obszar lub obie granice oraz zmienną i miarę/różniczkę. Kontrola typów, hipotez, kwantyfikatorów, oznaczeń; wyraźnie rozwinięte dowody i złożone przykłady, bez pozostawiania zadań do rozwiązania. Po każdym odbiorze przejść do następnego rozdziału i meldować potwierdzony wynik, z jednym aktualizowanym PDF-em.
+Dwa niezależne audyty matematyczne (trzeci dla cięższych twierdzeń w razie potrzeby), dwa pełne DG-01, E3, R3, S3, naprawy i osobna rewalidacja delty; maksymalnie około 6000 sensownych prób per audyt. Bez automatycznego powtarzania audytów niezmienionych danych. Każda całka także inline ma jawny obszar lub obie granice oraz zmienną i miarę/różniczkę. **Konwencja całkowa zatwierdzona 23 XII, 22:51 CET:** w klasycznej RRZ całki właściwe i niewłaściwe Riemanna z różniczkami dt, dx, dy itd.; zawsze jawne granice/obszar. Jawna miara w całkach Lebesgue’a i Bochnera, gdy ich użycie jest uzasadnione (np. Carathéodory i rozwiązania bezwzględnie ciągłe). Kontrola typów, hipotez, kwantyfikatorów, oznaczeń; wyraźnie rozwinięte dowody i złożone przykłady, bez pozostawiania zadań do rozwiązania. Po każdym odbiorze przejść do następnego rozdziału i meldować potwierdzony wynik, z jednym aktualizowanym PDF-em.
 Po 34 rozdziałach trzy niezależne audyty globalne: spójność merytoryczna, notacja, język polski; poprawki, rewalidacja, manifest, zakresowy CI/PDF, resolver/Reader, formalne rejestry i integracja ITER6.
