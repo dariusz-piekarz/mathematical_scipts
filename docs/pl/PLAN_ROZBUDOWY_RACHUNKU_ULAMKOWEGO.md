@@ -9,7 +9,7 @@ Zachować kolejność i identyfikatory Reader RU (historyczne etykiety rtpc:*). 
 | RU-03 | Grünwald–Letnikov i całkowanie przez części | odbiór matematyczny i standardy zakończone |
 | RU-04 | Marchaud, Riesz, transformata Fouriera | odbiór matematyczny i standardy zakończone |
 | RU-05 | Równania różniczkowe ułamkowe | odbiór matematyczny i standardy zakończone |
-| RU-06 | Transformata Laplace'a i równania Abela–Volterry | nowy |
+| RU-06 | Transformata Laplace'a i równania Abela–Volterry | odbiór matematyczny i standardy zakończone |
 | RU-07 | Funkcje Mittag-Lefflera: asymptotyka, monotoniczność, stabilność | nowy |
 | RU-08 | Ułamkowe przestrzenie Sobolewa, ślady, przedłużenia | nowy |
 | RU-09 | Ułamkowe potęgi operatorów, półgrupy i subordynacja | nowy |
