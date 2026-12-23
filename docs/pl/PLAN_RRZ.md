@@ -17,7 +17,7 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 | RRZ-03 | Liniowe I rzędu, czynnik całkujący, Bernoulli i Riccati | odbiór matematyczny i standardy zakończone |
 | RRZ-04 | Równania zupełne, czynniki całkujące i jednorodne | odbiór matematyczny i standardy zakończone |
 | RRZ-05 | Clairaut i Lagrange, rozwiązania osobliwe, redukcja rzędu | odbiór matematyczny i standardy zakończone |
-| RRZ-06 | Równanie całkowe, Picard–Lindelöf i iteracje Picarda | plan |
+| RRZ-06 | Równanie całkowe, Picard–Lindelöf i iteracje Picarda | odbiór matematyczny i standardy zakończone |
 | RRZ-07 | Peano, Carathéodory, Osgood i niejednoznaczność | plan |
 | RRZ-08 | Przedłużanie, rozwiązania maksymalne, eksplozja | plan |
 | RRZ-09 | Gronwall, porównanie i zależność ciągła od danych | plan |

@@ -1,0 +1,875 @@
+\chapter{Równanie całkowe, twierdzenie Picarda--Lindelöfa i iteracje Picarda}
+\label{rrz:ch:picard}
+
+Dotychczas rozwiązywaliśmy konkretne klasy równań.
+Teraz naszym celem jest odpowiedź na pytanie,
+czy rozwiązanie istnieje i jest jednoznaczne,
+także wtedy, gdy nie można znaleźć wzoru jawnego.
+Dowód będzie jednocześnie konstrukcją kolejnych
+przybliżeń oraz źródłem oszacowań ich błędu.
+W geometrii różniczkowej metoda ta została
+zastosowana do krzywych całkowych gładkich pól
+wektorowych
+(\atlasref{DG-02::thm:ode}{istnienie i jednoznaczność krzywych całkowych}).
+Tutaj ujmiemy zagadnienie nieautonomiczne
+dla ciągłych pól spełniających warunek
+Lipschitza względem niewiadomej, bez wymagania
+różniczkowalności pola.
+
+\section{Lokalny warunek Lipschitza względem niewiadomej}
+
+Niech $n\in\mathbb N$, $n\ge1$,
+$U\subset\R\times\R^n$ będzie niepustym
+otwartym zbiorem i $f:U\to\R^n$
+funkcją ciągłą. Rozważamy zagadnienie
+\begin{equation}
+ y'(t)=f(t,y(t)),\qquad y(t_0)=y_0,
+ \quad (t_0,y_0)\in U .
+ \label{rrz:eq:picard-ivp}
+\end{equation}
+W $\R^n$ ustalamy normę euklidesową $\|\cdot\|$.
+Zapis $\overline B_r(y_0)$ oznacza
+domkniętą kulę o środku $y_0$ i promieniu $r>0$.
+W dalszych oszacowaniach można użyć dowolnej
+ustalonej normy na $\R^n$; stałe mogą
+wtedy zależeć od jej wyboru.
+
+\begin{definicja}[Warunek Lipschitza względem $y$, lokalnie jednostajny w $t$]
+\label{rrz:def:local-lip-y}
+Mówimy, że $f$ jest lokalnie lipschitzowska
+względem niewiadomej $y$, jednostajnie lokalnie
+w zmiennej $t$, jeżeli dla każdego punktu
+$(s,z)\in U$ istnieją $a,b>0$, $L\ge0$
+takie, że cylinder
+\[
+ Q=[s-a,s+a]\times\overline B_b(z)
+ \subset U
+\]
+i dla wszystkich $t\in[s-a,s+a]$,
+$u,v\in\overline B_b(z)$ zachodzi
+\begin{equation}
+ \|f(t,u)-f(t,v)\|\le L\|u-v\|.
+ \label{rrz:eq:local-lip-y}
+\end{equation}
+\end{definicja}
+Stała $L$ może zależeć od cylindra, ale nie
+od konkretnego $t$ w jego przekroju czasowym.
+Nie wymagamy warunku Lipschitza względem czasu.
+
+\begin{stwierdzenie}[Wystarczający warunek różniczkowy]
+\label{rrz:prop:derivative-local-lip}
+Jeżeli dla ciągłej funkcji $f:U\to\R^n$
+pochodna cząstkowa $D_yf:U\to\mathcal L(\R^n,\R^n)$
+istnieje i jest ciągła, to $f$ spełnia
+definicję \ref{rrz:def:local-lip-y}.
+\end{stwierdzenie}
+\begin{proof}
+Dla ustalonego $(s,z)\in U$ wybieramy taki
+cylinder $Q=[s-a,s+a]\times\overline B_b(z)$,
+$a,b>0$, zawarty w $U$ (istnienie wynika
+z otwartości $U$). Jest on ograniczony
+i domknięty w $\R^{1+n}$, więc zwarty
+z twierdzenia Heinego--Borela. Zatem
+ciągła funkcja $(t,u)\mapsto\|D_yf(t,u)\|$
+(w normie operatorowej) ma na nim
+skończone maksimum $L$.
+Dla $t$ w przekroju czasowym cylindra
+i $u,v\in\overline B_b(z)$ odcinek
+$u+\theta(v-u)$, $0\le\theta\le1$,
+leży w tej kuli. Z reguły łańcuchowej
+i twierdzenia Newtona--Leibniza stosowanego
+współrzędna po współrzędnej mamy
+\[
+ f(t,v)-f(t,u)=\int_0^1
+ D_yf(t,u+\theta(v-u))(v-u)\,\mathrm d\theta.
+\]
+Jest to całka Riemanna funkcji ciągłej
+o wartościach w $\R^n$.
+Biorąc normę i wykorzystując nierówność
+dla normy całki (wynikającą z nierówności
+trójkąta dla sum Riemanna), otrzymujemy
+\[
+ \|f(t,v)-f(t,u)\|
+ \le\int_0^1 L\|v-u\|\,\mathrm d\theta
+ =L\|v-u\|.
+\]
+\end{proof}
+
+\begin{przyklad}[Brak pochodnej nie wyklucza warunku Lipschitza]
+Dla $f(t,y)=|t|^{1/2}+|y|$ na $\R^2$
+mamy
+$|f(t,u)-f(t,v)|=\big||u|-|v|\big|
+\le |u-v|$.
+Stała $L=1$ działa niezależnie od $t$,
+mimo że funkcja nie jest różniczkowalna
+względem $y$ w zerze, a względem $t$
+nie jest lokalnie lipschitzowska w zerze.
+Poniższe twierdzenie obejmie więc także
+takie równanie.
+\end{przyklad}
+
+\begin{przyklad}[Dlaczego jednostajność jest istotna]
+\label{rrz:ex:lip-nonuniform}
+Niech $c:\R\to\R$ będzie funkcją
+$c(v)=\max\{-1,\min\{v,1\}\}$.
+Jest ona lipschitzowska ze stałą $1$
+i spełnia $c(v)=v$ dla $|v|\le1$.
+Rozpatrzmy ciągłą funkcję
+\[
+ f(t,y)=
+ \begin{cases}
+ 2t\,c(y/t^2),& t\ne0,\\
+ 0,&t=0
+ \end{cases}
+ \qquad ((t,y)\in\R^2).
+\]
+Ciągłość przy $t=0$ wynika z oszacowania
+$|f(t,y)|\le2|t|$, jednostajnego względem $y$.
+Dla ustalonego $t\ne0$ funkcja $f(t,\cdot)$
+jest lipschitzowska ze stałą $2/|t|$;
+dla $t=0$ jest identycznie zerowa.
+Nie istnieje jednak wspólna stała na
+cylindrze wokół $(0,0)$: dla dostatecznie
+małego $t\ne0$ punkty $0$ i $t^2/2$
+należą do przekroju cylindra, a
+\[
+ \frac{|f(t,t^2/2)-f(t,0)|}{|t^2/2|}
+ =\frac{|t|}{t^2/2}=\frac2{|t|}.
+\]
+Co więcej, dla każdego $k\in[-1,1]$
+funkcja $y_k(t)=kt^2$ spełnia $y_k(0)=0$
+oraz $y_k'=2kt=f(t,y_k(t))$ dla $t\ne0$,
+a w $0$ obie strony równania wynoszą zero.
+Zagadnienie początkowe nie jest jednoznaczne.
+Sam warunek Lipschitza dla osobnych wartości
+czasu nie daje zatem ogólnego twierdzenia
+o jednoznaczności.
+\end{przyklad}
+
+\section{Operator Picarda na przestrzeni funkcji ciągłych}
+
+Ustalmy cylinder
+$Q=[t_0-a,t_0+a]\times\overline B_b(y_0)
+\subset U$, $a,b>0$, na którym zachodzi
+\eqref{rrz:eq:local-lip-y}, ze stałą $L$.
+Wprowadźmy
+\[
+ M=\max_{(t,z)\in Q}\|f(t,z)\|.
+\]
+Istnieje on i jest skończony z ciągłości $f$
+i zwartości cylindra.
+Wybieramy $h>0$ tak, aby
+\begin{equation}
+ h\le a,\qquad Mh\le b.
+ \label{rrz:eq:picard-invariance}
+\end{equation}
+Jeżeli $M=0$, drugi warunek jest automatyczny;
+jeżeli $M>0$, wystarczy $h\le b/M$.
+Niech $K=[t_0-h,t_0+h]$ oraz
+\[
+ \mathcal X=\{u\in C(K;\R^n):
+              \|u(t)-y_0\|\le b\text{ dla wszystkich }t\in K\}.
+\]
+Jest to niepusta przestrzeń metryczna
+z metryką
+$d(u,v)=\|u-v\|_\infty
+=\max_{t\in K}\|u(t)-v(t)\|$.
+Jest zupełna: ciąg Cauchy'ego w normie
+supremum jest punktowo ciągiem Cauchy'ego
+w $\R^n$, więc ma punktową granicę.
+Dla $\varepsilon>0$ wybieramy $N$ tak,
+aby $\|u_j-u_k\|_\infty\le\varepsilon$
+dla $j,k\ge N$. Przy ustalonych $j\ge N$
+i $t\in K$ przechodzimy z $k$ do
+nieskończoności; dla granicy punktowej $u$
+otrzymujemy $\|u_j(t)-u(t)\|\le\varepsilon$.
+Biorąc supremum po $t$, dostajemy
+zbieżność jednostajną. Granica jest ciągła
+i przyjmuje wartości w domkniętej kuli,
+czyli należy do $\mathcal X$.
+
+Definiujemy operator Picarda $T:\mathcal X\to C(K;\R^n)$
+\begin{equation}
+ (Tu)(t)=y_0+\int_{t_0}^t f(s,u(s))\,\mathrm ds,
+ \qquad u\in\mathcal X,\ t\in K.
+ \label{rrz:eq:picard-operator}
+\end{equation}
+Całkę Riemanna rozumiemy współrzędna
+po współrzędnej, z orientacją granic
+jak w rozdziale \ref{rrz:ch:foundations}.
+Dla $t<t_0$ oznacza ona przeciwieństwo
+całki po przedziale $[t,t_0]$.
+Funkcja podcałkowa jest ciągła;
+$(s,u(s))\in Q$ dla każdego $s\in K$.
+Dla funkcji ciągłych zgodność z całką
+Lebesgue'a opisaną w rozdziale
+\ref{rrz:ch:foundations} zapewnia
+\atlasref{ME-08::thm:riemann-to-lebesgue}{twierdzenie o zgodności całek}.
+
+\begin{stwierdzenie}[Zachowanie cylindra i oszacowanie Picarda]
+\label{rrz:prop:picard-operator}
+Operator $T$ odwzorowuje $\mathcal X$
+w $\mathcal X$ i dla $u,v\in\mathcal X$
+spełnia
+$\|Tu-Tv\|_\infty\le Lh\|u-v\|_\infty$.
+Jego punkty stałe są dokładnie rozwiązaniami
+równania całkowego \eqref{rrz:eq:picard-operator}
+z $Tu=u$ na $K$ i są w bijekcji (przez ograniczenie
+oraz jedyne ciągłe przedłużenie)
+z rozwiązaniami zagadnienia \eqref{rrz:eq:picard-ivp}
+na wnętrzu $K$, mającymi ciągłe przedłużenia do jego końców
+i przyjmującymi wartości w kuli.
+\end{stwierdzenie}
+\begin{proof}
+Z twierdzenia Newtona--Leibniza $Tu$
+jest ciągła na $K$ i klasy $C^1$ w jego
+wnętrzu. Dla $t\in K$ mamy
+\[
+ \|(Tu)(t)-y_0\|
+ \le \int_{\min(t,t_0)}^{\max(t,t_0)}
+       \|f(s,u(s))\|\,\mathrm ds
+ \le M|t-t_0|\le Mh\le b.
+\]
+Stąd $Tu\in\mathcal X$.
+Dla $u,v\in\mathcal X$ i $t\in K$,
+korzystając z warunku Lipschitza, mamy
+\[
+ \begin{aligned}
+ \|(Tu)(t)-(Tv)(t)\|
+ &\le\int_{\min(t,t_0)}^{\max(t,t_0)}
+        \|f(s,u(s))-f(s,v(s))\|\,\mathrm ds\\
+ &\le L|t-t_0|\|u-v\|_\infty.
+ \end{aligned}
+\]
+Bierzemy maksimum po $t\in K$.
+Równoważność z zagadnieniem różniczkowym
+wynika z twierdzenia
+\ref{rrz:thm:integral-equivalence}:
+na wnętrzu $K$ różniczkujemy równanie
+całkowe i podstawiamy $t=t_0$.
+Odwrotnie całkujemy po odcinku od $t_0$
+do $t$ we wnętrzu $K$; równości na
+końcach $K$ otrzymujemy przez ciągłość
+całki i rozwiązania. 
+\end{proof}
+
+\section{Twierdzenie Picarda--Lindelöfa}
+
+\begin{twierdzenie}[Istnienie i jednoznaczność na małym przedziale]
+\label{rrz:thm:picard-local}
+Niech $f:U\to\R^n$ będzie ciągła.
+Jeżeli na cylindrze $Q$ wokół $(t_0,y_0)$
+spełnia \eqref{rrz:eq:local-lip-y} ze stałą
+$L$, to dla każdego $h>0$ spełniającego
+\eqref{rrz:eq:picard-invariance} oraz
+$q:=Lh<1$, przy oznaczeniach
+$M,K,\mathcal X,T$ z poprzedniej sekcji,
+istnieje dokładnie jeden
+punkt stały $y\in\mathcal X$ operatora $T$.
+W szczególności istnieje rozwiązanie
+klasy $C^1$ zagadnienia
+\eqref{rrz:eq:picard-ivp}
+na przedziale $(t_0-h,t_0+h)$.
+Każde inne rozwiązanie przez te same dane
+jest z nim identyczne na pewnym wspólnym
+otoczeniu $t_0$.
+\end{twierdzenie}
+\begin{proof}
+Z poprzedniego stwierdzenia $T$ jest
+kontrakcją zupełnej przestrzeni metrycznej
+$\mathcal X$ ze stałą $q<1$.
+Wyjaśnimy bezpośrednio zastosowanie twierdzenia
+Banacha o punkcie stałym, ponieważ otrzymamy
+przy tym iteracje aproksymujące rozwiązanie.
+Wybieramy $u_0\in\mathcal X$ i dla
+$k\ge0$ definiujemy $u_{k+1}=Tu_k$.
+Indukcja daje
+\[
+ \|u_{k+1}-u_k\|_\infty
+ \le q^k\|u_1-u_0\|_\infty .
+\]
+Dla $m>k$ sumujemy nierówności:
+\[
+ \|u_m-u_k\|_\infty
+ \le\sum_{j=k}^{m-1}q^j\|u_1-u_0\|_\infty
+ \le\frac{q^k}{1-q}\|u_1-u_0\|_\infty.
+\]
+Dla $q=0$ interpretujemy $q^0=1$
+i $q^k=0$ przy $k\ge1$.
+Zatem $(u_k)$ jest ciągiem Cauchy'ego.
+Zupełność daje granicę $y\in\mathcal X$.
+Z nierówności Lipschitza dla $T$ wynika
+$Tu_k\to Ty$ jednostajnie, ale
+$Tu_k=u_{k+1}\to y$; stąd $Ty=y$.
+Jeżeli $z$ jest innym punktem stałym,
+to
+$\|z-y\|_\infty\le q\|z-y\|_\infty$,
+więc $z=y$.
+Równoważność całkowa zapewnia rozwiązanie
+klasy $C^1$ we wnętrzu $K$.
+
+Niech teraz $z$ będzie dowolnym rozwiązaniem
+przez $(t_0,y_0)$, określonym na otwartym
+przedziale zawierającym $t_0$, bez
+założenia, że cały wykres $z$ leży w $Q$.
+Z ciągłości $z$ wybieramy $0<\delta\le h$
+tak, aby $[t_0-\delta,t_0+\delta]$
+leżał w przedziale rozwiązania $z$
+oraz $\|z(t)-y_0\|\le b$ na tym
+odcinku. Ograniczenia $z,y$ są
+punktami stałymi operatora Picarda
+dla krótszego odcinka, który również
+jest kontrakcją ($L\delta\le q$).
+Z jednoznaczności punktu stałego wynika
+$z=y$ na tym odcinku.
+\end{proof}
+
+Dla każdego punktu $(t_0,y_0)\in U$
+warunek lokalny z definicji
+\ref{rrz:def:local-lip-y} zapewnia
+cylinder i dodatnie $h$ spełniające
+wszystkie trzy nierówności.
+Jeżeli $L=0$, warunek $Lh<1$ jest
+automatyczny. Przy $L>0$ można przykładowo
+wziąć $h\le 1/(2L)$ oprócz pozostałych
+ograniczeń.
+Twierdzenie ma charakter lokalny: nie mówi,
+że dowolne rozwiązanie da się przedłużyć
+na całą oś czasu.
+
+\begin{wniosek}[Jednoznaczność na wspólnym przedziale]
+\label{rrz:cor:picard-uniqueness}
+Jeżeli $f$ jest ciągła i lokalnie
+lipschitzowska względem $y$ jednostajnie
+lokalnie w $t$ na $U$, to dowolne dwa
+rozwiązania zagadnienia
+\eqref{rrz:eq:picard-ivp}, określone na
+otwartych przedziałach $I_1,I_2$ zawierających
+$t_0$, odpowiednio $y_i:I_i\to\R^n$, $i=1,2$, są identyczne na $I_1\cap I_2$.
+\end{wniosek}
+\begin{proof}
+Powtarzamy argument z lematu
+\ref{rrz:lem:uniqueness-gluing}.
+Przedział $J=I_1\cap I_2$ jest spójny
+i zawiera $t_0$.
+Niech $A=\{t\in J:y_1(t)=y_2(t)\}$.
+Z ciągłości rozwiązań zbiór $A$ jest
+względnie domknięty w $J$ i niepusty.
+Dla każdego $s\in A$ punkt
+$(s,y_1(s))=(s,y_2(s))$ należy do $U$.
+Stosując lokalną jednoznaczność w tym
+punkcie, widzimy, że oba rozwiązania
+są równe na wspólnym otoczeniu $s$,
+więc $A$ jest też względnie otwarty.
+Spójność $J$ daje $A=J$.
+\end{proof}
+W połączeniu z konstrukcją unii
+z rozdziału \ref{rrz:ch:foundations}
+zapewnia to jednoznaczne rozwiązanie
+maksymalne (twierdzenie
+\ref{rrz:prop:maximal-from-local}).
+Dokładne kryteria jego przedłużania
+omówimy osobno.
+
+\section{Oszacowania błędu iteracji}
+
+W tej sekcji oznaczmy $q=Lh<1$.
+Indeksy iteracji i szeregów $j,k,r$
+należą do $\mathbb N_0=\{0,1,2,\ldots\}$.
+Dla startu $u_0\in\mathcal X$ i
+$u_{k+1}=Tu_k$ mamy bez dalszych
+założeń następujące oszacowania.
+
+\begin{twierdzenie}[Błędy a priori, a posteriori i reszta]
+\label{rrz:thm:picard-error}
+W założeniach twierdzenia
+\ref{rrz:thm:picard-local} niech $y$
+będzie rozwiązaniem całkowym na $K$.
+Dla $k\ge0$ zachodzi oszacowanie a priori
+\[
+ \|y-u_k\|_\infty\le
+ \frac{q^k}{1-q}\|u_1-u_0\|_\infty.
+\]
+Dla $k\ge1$ mamy oszacowanie a posteriori
+\[
+ \|y-u_k\|_\infty\le
+ \frac q{1-q}\|u_k-u_{k-1}\|_\infty .
+\]
+Dla dowolnego przybliżenia $u\in\mathcal X$,
+niekoniecznie będącego iteracją, zachodzi
+\[
+ \|y-u\|_\infty\le
+ \frac{\|Tu-u\|_\infty}{1-q}.
+\]
+\end{twierdzenie}
+\begin{proof}
+Pierwsza nierówność wynika z oszacowania
+$\|u_m-u_k\|_\infty$ w dowodzie
+twierdzenia, po przejściu z $m$ do
+nieskończoności.
+Dla każdego $j\ge k$ indukcja
+względem $j$ daje
+$\|u_{j+1}-u_j\|_\infty\le
+q^{j-k+1}\|u_k-u_{k-1}\|_\infty$.
+Sumowanie szeregu geometrycznego daje
+drugą nierówność.
+Dla $u\in\mathcal X$
+\[
+ \|y-u\|_\infty
+ =\|Ty-u\|_\infty
+ \le q\|y-u\|_\infty+\|Tu-u\|_\infty,
+\]
+skąd po przeniesieniu i podzieleniu
+przez $1-q>0$ dostajemy ostatni wzór.
+\end{proof}
+
+Jeżeli $u\in C^1(K;\R^n)$, czyli funkcja
+jest ciągła na $K$, klasy $C^1$ we wnętrzu,
+a pochodna przedłuża się ciągle na końce
+(z twierdzenia o wartości średniej są to
+pochodne jednostronne),
+i $u\in\mathcal X$, możemy oszacować
+resztę za pomocą defektu różniczkowego
+$r:K\to\R^n$, $r(t)=u'(t)-f(t,u(t))$. Rachunek
+Newtona--Leibniza daje
+\[
+ (Tu)(t)-u(t)=y_0-u(t_0)
+             -\int_{t_0}^t r(s)\,\mathrm ds.
+\]
+W rezultacie
+\[
+ \|y-u\|_\infty\le
+ \frac{\|u(t_0)-y_0\|+h\|r\|_\infty}{1-q}.
+\]
+To oszacowanie pozwala kontrolować błąd
+przybliżenia także bez znajomości
+dokładnego rozwiązania,
+pod warunkiem zweryfikowania, że
+cały wykres przybliżenia leży w
+rozpatrywanym cylindrze.
+
+\section{Zbieżność z oszacowaniem silniowym}
+
+Warunek $Lh<1$ był użyteczny, ponieważ
+operator $T$ stawał się kontrakcją.
+Można jednak wzmocnić metodę iteracyjną:
+zachowamy warunek $Mh\le b$, lecz
+nie będziemy ograniczać $Lh$.
+Kluczowe jest wykorzystanie zagnieżdżonej
+struktury całek w kolejnych iteracjach.
+
+\begin{twierdzenie}[Zbieżność iteracji Picarda bez warunku $Lh<1$]
+\label{rrz:thm:picard-factorial}
+Niech zachodzą założenia sekcji drugiej,
+w tym \eqref{rrz:eq:picard-invariance},
+ale bez założenia $Lh<1$.
+Zaczynając od stałej funkcji
+$u_0(t)=y_0$, definiujemy $u_{k+1}=Tu_k$.
+Dla $k\ge0$ i $t\in K$ zachodzi
+\begin{equation}
+ \|u_{k+1}(t)-u_k(t)\|
+ \le \frac{ML^k|t-t_0|^{k+1}}{(k+1)!}.
+ \label{rrz:eq:picard-factorial}
+\end{equation}
+Iteracje zbiegają jednostajnie na $K$
+do jedynego punktu stałego $y\in\mathcal X$.
+Dla każdego $k\ge0$
+\[
+ \|y-u_k\|_\infty
+ \le Mh\sum_{j=k}^{\infty}\frac{(Lh)^j}{(j+1)!}
+ \le Mh\frac{(Lh)^k}{(k+1)!}e^{Lh}.
+\]
+Przy $Lh=0$ zachowujemy konwencję
+$0^0=1$ w tych szeregach.
+\end{twierdzenie}
+\begin{proof}
+Odwzorowanie $T$ zachowuje $\mathcal X$
+bez użycia warunku $Lh<1$.
+Dla $k=0$ mamy bezpośrednio
+$\|u_1(t)-u_0(t)\|\le M|t-t_0|$.
+Załóżmy, że oszacowanie
+\eqref{rrz:eq:picard-factorial} zachodzi dla $k$.
+Z równania iteracyjnego i warunku Lipschitza
+otrzymujemy
+\[
+ \begin{aligned}
+ \|u_{k+2}(t)-u_{k+1}(t)\|
+ &\le L\int_{\min(t,t_0)}^{\max(t,t_0)}
+        \|u_{k+1}(s)-u_k(s)\|\,\mathrm ds\\
+ &\le \frac{ML^{k+1}}{(k+1)!}
+       \int_0^{|t-t_0|} r^{k+1}\,\mathrm dr\\
+ &=\frac{ML^{k+1}|t-t_0|^{k+2}}{(k+2)!}.
+ \end{aligned}
+\]
+W drugiej nierówności dokonaliśmy
+podstawienia $r=|s-t_0|$ i
+uwzględniliśmy orientację przedziału.
+To kończy indukcję.
+
+Szereg liczbowy
+$\sum_{j=0}^{\infty}Mh(Lh)^j/(j+1)!$
+jest zbieżny dla każdego skończonego $Lh$.
+Dzięki oszacowaniu
+\eqref{rrz:eq:picard-factorial} dla
+$m>k$ mamy
+\[
+ \|u_m-u_k\|_\infty
+ \le Mh\sum_{j=k}^{m-1}\frac{(Lh)^j}{(j+1)!}.
+\]
+Ogony szeregu dążą do zera, więc
+zupełność $\mathcal X$ daje jednostajną
+granicę $y\in\mathcal X$. Ciągłość
+$T$ wynika z nierówności
+$\|Tu-Tv\|_\infty\le Lh\|u-v\|_\infty$
+także dla $Lh\ge1$. Jak poprzednio
+$Ty=y$. Przechodząc w ostatniej
+nierówności z $m$ do nieskończoności,
+otrzymujemy pierwsze oszacowanie błędu.
+Drugie wynika z faktu, że
+$(k+1+r)!\ge(k+1)!r!$ dla $r\ge0$,
+bo $\prod_{i=1}^r(k+1+i)\ge\prod_{i=1}^r i=r!$
+(dla $r=0$ oba iloczyny są puste i równe $1$).
+Stosujemy tę nierówność po podstawieniu $j=k+r$.
+
+Dla jednoznaczności niech $y,z\in\mathcal X$
+będą punktami stałymi i $D=\|y-z\|_\infty$.
+Twierdzimy, że dla każdego $k\ge0$
+\[
+ \|y(t)-z(t)\|\le
+ D\frac{(L|t-t_0|)^k}{k!}.
+\]
+Dla $k=0$ wynika to z definicji $D$.
+Przejście od $k$ do $k+1$ otrzymujemy
+przez ten sam rachunek całkowy:
+\[
+ \|y(t)-z(t)\|
+ \le L\int_{\min(t,t_0)}^{\max(t,t_0)}
+       D\frac{(L|s-t_0|)^k}{k!}\,\mathrm ds
+ =D\frac{(L|t-t_0|)^{k+1}}{(k+1)!}.
+\]
+W granicy $k\to\infty$ prawa strona
+dąży do zera, więc $y=z$.
+\end{proof}
+
+\section{Przykłady obliczania przybliżeń i błędów}
+
+\begin{przyklad}[Równanie liniowe]
+\label{rrz:ex:picard-exponential}
+Rozważmy $y'=y$, $y(0)=1$ na $\R^2$.
+Dla dowolnego $h>0$ określamy operator
+Picarda $T:C([-h,h];\R)\to C([-h,h];\R)$
+wzorem $(Tu)(t)=1+\int_0^t u(s)\,\mathrm ds$.
+Nie ograniczamy tu funkcji do jednej kuli.
+Dla $u_0(t)=1$ otrzymujemy
+\[
+ u_1(t)=1+t,\qquad u_2(t)=1+t+\tfrac12t^2.
+\]
+Indukcyjnie
+$u_k(t)=\sum_{j=0}^k t^j/j!$:
+jeśli wzór zachodzi dla $k$, to
+\[
+ u_{k+1}(t)
+ =1+\sum_{j=0}^k\int_0^t\frac{s^j}{j!}\,\mathrm ds
+ =1+\sum_{j=0}^k\frac{t^{j+1}}{(j+1)!}.
+\]
+Dla każdego ustalonego $h>0$ szereg
+eksponencjalny zbiega jednostajnie na
+$[-h,h]$ przez oszacowanie $|t|^j/j!\le h^j/j!$.
+Granicą jest $e^t$. Bezpośrednio
+$y=e^t$ spełnia równanie i dane.
+Oszacowanie ogona szeregu przez
+$\sum_{r=0}^\infty h^{k+1+r}/(k+1+r)!$
+oraz $(k+1+r)!\ge(k+1)!r!$ daje
+\[
+ |e^t-u_k(t)|\le
+ \frac{h^{k+1}}{(k+1)!}e^h,
+ \qquad |t|\le h.
+\]
+Dla $h=1/2$, $k=5$ prawa strona
+wynosi $e^{1/2}/46080<0{,}000036$.
+Jest to gwarancja dla całego przedziału,
+nie tylko dla wybranych punktów.
+\end{przyklad}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=3cm,y=1.6cm,>=Stealth]
+\draw[->,gray] (-1.12,0)--(1.13,0) node[below]{$t$};
+\draw[->,gray] (0,-.08)--(0,2.95) node[right]{$y$};
+\draw[orange!80!black,densely dashed,domain=-1:1] plot(\x,{1+\x});
+\draw[teal!80!black,dashed,domain=-1:1,samples=60] plot(\x,{1+\x+(\x)^2/2});
+\draw[blue!75!black,very thick,domain=-1:1,samples=70] plot(\x,{exp(\x)});
+\fill (0,1) circle (1.3pt);
+\node[blue!75!black,right] at (1,2.72) {$e^t$};
+\node[teal!80!black,right] at (1,2.5) {$u_2$};
+\node[orange!80!black,right] at (1,2) {$u_1$};
+\end{tikzpicture}
+\caption{Pierwsze dwa przybliżenia Picarda
+rozwiązania $y'=y$, $y(0)=1$.}
+\label{rrz:fig:picard-approximations}
+\end{figure}
+
+\begin{przyklad}[Riccati i wybór przedziału gwarantowanego]
+\label{rrz:ex:picard-quadratic}
+Rozważmy $y'=y^2$, $y(0)=1$,
+z prawą stroną $f:\R^2\to\R$, $f(t,y)=y^2$.
+Na cylindrze $[-1,1]\times[0,2]$
+mamy $M=4$ i możemy wybrać $L=4$,
+bo dla $u,v\in[0,2]$ zachodzi
+$|u^2-v^2|=|u-v||u+v|\le4|u-v|$.
+Dla $h=1/8$, $b=1$ mamy $Mh=1/2<b$
+i $q=Lh=1/2$. Twierdzenie kontrakcyjne
+gwarantuje zatem rozwiązanie na
+$K=[-1/8,1/8]$ w sensie całkowym.
+Poniższe normy supremum bierzemy po $K$.
+Wersja silniowa daje istnienie także
+dla $h=1/4$, gdy $Mh=b$ oraz $Lh=1$,
+choć oszacowanie kontrakcyjne nie wystarcza.
+Pierwsze iteracje to
+\[
+ \begin{aligned}
+ u_0(t)&=1,\\
+ u_1(t)&=1+\int_0^t 1\,\mathrm ds=1+t,\\
+ u_2(t)&=1+\int_0^t(1+s)^2\,\mathrm ds
+ =1+t+t^2+\tfrac13t^3.
+ \end{aligned}
+\]
+Zatem
+$\|u_2-u_1\|_\infty
+=1/64+1/1536=25/1536$:
+na obu półodcinkach
+$|t^2+t^3/3|\le h^2+h^3/3$
+i równość zachodzi w $t=h$.
+Oszacowanie a posteriori dla $q=1/2$
+daje $\|y-u_2\|_\infty\le25/1536$.
+Oszacowanie silniowe dla $k=2$
+daje $\|y-u_2\|_\infty\le e^{1/2}/48$.
+Tu dokładna funkcja z poprzednich metod
+to $y(t)=1/(1-t)$ na $(-\infty,1)$.
+Możemy więc porównać gwarancje z
+rzeczywistym błędem.
+Z rozwinięcia geometrycznego dla $|t|<1$
+mamy
+\[
+ y(t)-u_2(t)=\frac23t^3+\frac{t^4}{1-t}.
+\]
+Stąd na $[-1/8,1/8]$ maksymalna
+wartość modułu wynosi
+$\tfrac23h^3+h^4/(1-h)=1/768+1/3584$
+(ograniczenie wynika z nierówności
+trójkąta, a równość zachodzi przy $t=h$).
+Gwarantowany przez kontrakcję przedział
+jest znacznie krótszy od maksymalnego.
+Nie oznacza to braku przedłużenia rozwiązania,
+lecz ograniczenie wybranego oszacowania.
+\end{przyklad}
+
+\begin{przyklad}[Iteracje zbieżne mimo braku kontrakcji]
+\label{rrz:ex:picard-sine}
+Rozważmy $y'=\sin y$, $y(0)=1$, z prawą stroną $f:\R^2\to\R$.
+Na cylindrze $Q=[-2,2]\times[-1,3]$
+możemy przyjąć $M=1$, $L=1$, $h=b=2$,
+bo $|\sin y|\le1$, a twierdzenie o
+wartości średniej daje
+$|\sin u-\sin v|\le|u-v|$.
+Zatem $Mh=b$, ale $Lh=2>1$.
+W istocie $T$ nie jest kontrakcją w normie
+supremum: dla stałych funkcji $u=0$,
+$v=\varepsilon$ z $0<\varepsilon<1$,
+obie należą do $\mathcal X$ i
+$(Tv)(t)-(Tu)(t)=t\sin\varepsilon$.
+Stąd
+\[
+ \frac{\|Tv-Tu\|_\infty}{\|v-u\|_\infty}
+ =\frac{2\sin\varepsilon}{\varepsilon}
+ \longrightarrow 2\qquad(\varepsilon\downarrow0).
+\]
+Mimo to twierdzenie \ref{rrz:thm:picard-factorial}
+gwarantuje zbieżność iteracji na $[-2,2]$.
+Dla $u_0=1$ pierwsze dwie iteracje to
+\[
+ \begin{aligned}
+ u_1(t)&=1+t\sin1,\\
+ u_2(t)&=1+\int_0^t\sin(1+s\sin1)\,\mathrm ds
+ =1+\frac{\cos1-\cos(1+t\sin1)}{\sin1}.
+ \end{aligned}
+\]
+Po dziesięciu iteracjach oszacowanie
+silniowe daje na całym odcinku
+\[
+ \|y-u_{10}\|_\infty\le
+ \frac{2\cdot2^{10}e^2}{11!}<0{,}0004.
+\]
+Ilustruje to różnicę między warunkiem
+kontrakcji operatora a rzeczywistą
+zbieżnością jego iteracji.
+\end{przyklad}
+
+\section{Globalny warunek Lipschitza na pasie czasowym}
+
+W twierdzeniu lokalnym warunek $Mh\le b$
+zapewniał niezmienniczość kuli, lecz nie
+jest konieczny, gdy funkcja $f$ jest
+określona dla wszystkich wartości
+niewiadomej i globalnie lipschitzowska
+względem niej.
+
+\begin{twierdzenie}[Istnienie na całym zwartym przedziale czasu]
+\label{rrz:thm:picard-global-strip}
+Niech $a<b$, $t_0\in(a,b)$,
+$y_0\in\R^n$ i niech
+$f:[a,b]\times\R^n\to\R^n$
+będzie ciągła. Załóżmy, że istnieje
+$L\ge0$ takie, że
+\[
+ \|f(t,u)-f(t,v)\|\le L\|u-v\|
+ \quad(t\in[a,b],\ u,v\in\R^n).
+\]
+Wtedy zagadnienie $y'=f(t,y)$,
+$y(t_0)=y_0$ ma dokładnie jedno
+rozwiązanie klasy $C^1$ na $(a,b)$,
+które przedłuża się ciągle na $[a,b]$,
+a jego pochodna ma ciągłe jednostronne
+przedłużenia do końców.
+Iteracje Picarda od stałej funkcji
+$u_0(t)=y_0$ zbiegają jednostajnie
+na całym $[a,b]$.
+\end{twierdzenie}
+\begin{proof}
+Na zupełnej przestrzeni
+$C([a,b];\R^n)$ z normą supremum
+operator dany wzorem
+\eqref{rrz:eq:picard-operator} jest
+dobrze określony bez ograniczenia
+do kuli: dla każdego ciągłego $u$
+podcałkowa funkcja jest ciągła na
+zwartym odcinku, a $Tu$ jest ciągła.
+Połóżmy
+$h=\max\{t_0-a,b-t_0\}$ i
+$M_0=\max_{t\in[a,b]}\|f(t,y_0)\|$.
+Pierwsze przybliżenie spełnia
+$\|u_1(t)-u_0(t)\|\le M_0|t-t_0|$.
+Każdy następny krok dowodu
+\ref{rrz:thm:picard-factorial} używa
+już wyłącznie warunku Lipschitza,
+który teraz jest globalny. Otrzymujemy
+dla $t\in[a,b]$ nierówność
+$\|u_{k+1}(t)-u_k(t)\|\le
+ M_0L^k|t-t_0|^{k+1}/(k+1)!$
+oraz zbieżność jednostajną do punktu stałego.
+Jednoznaczność w przestrzeni funkcji
+ciągłych wynika z oszacowania różnicy
+punktów stałych w tamtym dowodzie
+(z tym samym $h$).
+Z twierdzenia Newtona--Leibniza granica
+jest klasy $C^1$ we wnętrzu i spełnia
+dane początkowe, a ciągłość
+$t\mapsto f(t,y(t))$ na $[a,b]$
+zapewnia ciągłość jednostronnych
+pochodnych na końcach. Ściślej, z równania
+całkowego iloraz różnicowy od prawej
+w $a$ jest średnią funkcji
+$s\mapsto f(s,y(s))$ na $[a,a+\varepsilon]$,
+więc dąży do $f(a,y(a))$ dla
+$\varepsilon\downarrow0$; analogicznie
+pochodna jednostronna w $b$ wynosi
+$f(b,y(b))$.
+
+Aby nie zakładać z góry przedłużalności
+innych rozwiązań do końców, weźmy
+dowolne rozwiązanie na $(a,b)$ z tymi
+danymi. Na każdym zwartym podprzedziale
+zawierającym $t_0$ i dowolny wybrany
+$t\in(a,b)$ oba rozwiązania są punktami
+stałymi lokalnego operatora całkowego
+na przestrzeni funkcji ciągłych.
+Oszacowanie silniowe różnicy daje ich
+równość na takim podprzedziale.
+Stąd są identyczne na $(a,b)$.
+\end{proof}
+
+\begin{wniosek}[Globalne rozwiązanie przy warunku na każdym pasie]
+\label{rrz:cor:picard-global}
+Niech $f:\R\times\R^n\to\R^n$ będzie
+ciągła i dla każdego zwartego
+przedziału $K\subset\R$ ma wspólną
+stałą Lipschitza $L_K\ge0$ dla wszystkich
+$t\in K$ oraz $u,v\in\R^n$.
+Dla dowolnych danych $(t_0,y_0)\in\R\times\R^n$
+istnieje dokładnie jedno rozwiązanie
+klasy $C^1$ na całej $\R$.
+\end{wniosek}
+\begin{proof}
+Dla każdego $m\in\mathbb N$, $m\ge1$,
+poprzednie twierdzenie daje rozwiązanie
+na $I_m=(t_0-m,t_0+m)$.
+Wspólny warunek Lipschitza na każdym
+zwartym pasie implikuje lokalną
+jednoznaczność, więc z wniosku
+\ref{rrz:cor:picard-uniqueness}
+rozwiązania są zgodne na częściach
+wspólnych. Ich unia jest funkcją
+klasy $C^1$ na $\bigcup_{m\ge1}I_m=\R$,
+spełniającą równanie i dane, bo
+każdy punkt ma otoczenie zawarte
+w pewnym $I_m$. Jednoznaczność tej
+unii wynika z tej samej lokalnej
+jednoznaczności.
+\end{proof}
+
+Dla układu liniowego $y'=A(t)y+b(t)$
+na $\R$, gdzie
+$A:\R\to\R^{n\times n}$ i
+$b:\R\to\R^n$ są ciągłe, wniosek
+ma zastosowanie z
+$L_K=\max_{t\in K}\|A(t)\|$ w normie
+operatorowej. Nie wymaga, aby $A(t)$
+była ograniczona na całej $\R$.
+Dotychczas rozwinęliśmy teorię liniowych
+równań skalarnych; przypadek układów
+i macierze fundamentalne omówimy
+w dalszej części skryptu.
+
+\begin{przyklad}[Nieograniczony współczynnik i globalna rozwiązywalność]
+Rozważmy równanie $y'=ty+1$, $y(0)=0$
+z prawą stroną $f:\R^2\to\R$.
+Na każdym pasie $[-h,h]\times\R$,
+$h>0$, stałą Lipschitza jest $L=h$, mimo
+że nie ma wspólnej stałej dla całej osi:
+$|f(t,u)-f(t,v)|=|t||u-v|$.
+Zatem wniosek \ref{rrz:cor:picard-global}
+gwarantuje istnienie i jednoznaczność
+na $\R$. Sprawdźmy to także bezpośrednio
+za pomocą wzoru z twierdzenia
+\ref{rrz:thm:scalar-variation}.
+Funkcja pierwotna współczynnika $t$
+znormalizowana w zerze to $t^2/2$.
+Wzór wariacji stałej daje
+\[
+ y(t)=e^{t^2/2}\int_0^t e^{-s^2/2}\,\mathrm ds,
+ \qquad t\in\R.
+\]
+Całka Riemanna istnieje dla każdego skończonego
+$t$, ponieważ funkcja podcałkowa jest
+ciągła na całej osi. Różniczkując wzór,
+otrzymujemy
+\[
+ y'(t)=t e^{t^2/2}\int_0^t e^{-s^2/2}\,\mathrm ds
+       +e^{t^2/2} e^{-t^2/2}
+       =ty(t)+1 .
+\]
+Ponadto $y(0)=0$. Zatem rozwiązanie jest
+globalne, choć może wzrastać bardzo szybko
+i współczynnik liniowy jest nieograniczony.
+W kontraście do tego równanie $y'=y^2$
+z danymi $y(0)=1$ jest lokalnie, ale nie
+globalnie lipschitzowskie względem $y$;
+jego rozwiązanie eksploduje w czasie $t=1$
+(przykład \ref{rrz:ex:picard-quadratic}).
+\end{przyklad}
+
+W następnym rozdziale zajmiemy się
+istnieniem rozwiązań przy osłabionych
+założeniach (Peano i Carathéodory)
+oraz kryteriami jednoznaczności, które
+nie wymagają warunku Lipschitza.
