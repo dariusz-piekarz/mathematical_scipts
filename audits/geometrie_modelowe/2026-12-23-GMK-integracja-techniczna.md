@@ -12,3 +12,8 @@ Data: 23.12.2026. Baza ITER6: ce712c781eb2fbaa6767ad84ed76c9d7d1a1fe69. Końcowe
 Nie zmieniono istniejących statusów pozostałych tomów. W zastanej bazie istnieją wcześniejsze braki rejestrów GLR względem katalogu, niezwiązane z GMK; brak automatycznego awansu lub odnowienia audytów GLR.
 
 - Bramka zakresowa na przypiętej lokalnej migawce eb5fbd3fd5443c794fc2a93b916e5961abf5a695: PASS; 40 tomów w zakresie referencyjnym wspólnego parsera, tylko model_geometries w zakresie kompilacji, RTPC false. 0 blokad terminologicznych, 0 regresji referencji. Raport 2026-12-23-GMK-scope-final.json. Dodanie samego raportu do commitu nie zmienia wejść walidacji.
+
+## Hostowany odbiór po integracji
+- Na opublikowanym commicie 0f8bd1d99125a060c2335bc1c675e6e730a89abb dedykowane CI Model geometries book 51224354785, job 158221867335: SUCCESS; test Reader, manifest i PDF. Artefakt GMK-PDF 17617807788, ZIP SHA256 9589d59abbaa66fddd26d4fa87fa671d9421e9f903cbab11777289832e52d4d8.
+- Canonical content index 51224353261: budowa indeksu, kontrola referencji/provenance i odrzucenie nowych błędów PASS. Bramka chart globalnie FAIL wyłącznie w 4 starych liniach dwóch archiwalnych plików Donaldsona, poza GMK.
+- Po uzupełnieniu testu dedykowanej grupy GMK oraz dodaniu 7 ilustracji commit 60b795504de0995e0fa4e9a2ba55a7e420ef9f76: CI scope contract 51225986264 SUCCESS, Scoped CI request contract 51225986270 SUCCESS. Treść TeX, PDF 713 stron i wszystkie bloby rejestrów pozostają takie same. Ilustracje: 4 nowe, 3 ponownie wykorzystane, 7/7 Reader w rzeczywistym Chromium, 3861 prób numerycznych; pełny raport 2026-12-23-GMK-interaktywne-rysunki-i-CI.md.
