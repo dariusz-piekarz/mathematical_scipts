@@ -92,7 +92,8 @@ const gmk = {
   "GMK-55": ["al_27_two_reflections.html", "gmk:fig:klein-dwa-odbicia"]
 };
 const gmkSources = path.join(root,"..","..","chapters","pl","model_geometries");
-for (const [module,[id,label]] of Object.entries(gmk)) {
+const gmkAdditional = [["GMK-44", ["gmk_44_quadrics_central.html", "gmk:fig:afin-quadric-quadrics-central"]], ["GMK-44", ["gmk_44_quadrics_parabolic.html", "gmk:fig:afin-quadric-quadrics-parabolic"]], ["GMK-44", ["gmk_44_quadrics_cylinders.html", "gmk:fig:afin-quadric-quadrics-cylinders"]], ["GMK-51", ["gmk_51_quadric_rulings.html", "gmk:fig:rzutowa-kwadryka-rodziny"]], ["GMK-45", ["gmk_45_simplex_barycenter.html", "gmk:fig:afin-figury-simplex"]], ["GMK-48", ["gmk_48_desargues_space.html", "gmk:fig:rzutowa-desargues-przestrzenny"]]];
+for (const [module,[id,label]] of [...Object.entries(gmk),...gmkAdditional]) {
     assert.equal(local[module][id],label);
     assert(standalone.includes(id),"GMK standalone missing: "+id);
     const files=fs.readdirSync(gmkSources).filter(f=>f.startsWith(module.slice(4)+"-"));
