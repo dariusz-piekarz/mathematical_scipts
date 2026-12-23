@@ -15,7 +15,7 @@ Kolejność wykładu (numer wyświetlany → stabilny właściciel):
 | 8 | TR-11 | Reprezentacje rzeczywiste, zespolone, kwaternionowe, Frobenius–Schur | napisany i odebrany merytorycznie |
 | 9 | TR-12 | Grupy symetryczne, diagramy Younga i moduły Spechta | napisany i odebrany merytorycznie |
 | 10 | TR-13 | Reguła rozgałęziania, wzór hakowy, obliczanie charakterów | napisany i odebrany merytorycznie |
-| 11 | TR-14 | Dualność Schura–Weyla i reprezentacje grup liniowych | nowy |
+| 11 | TR-14 | Dualność Schura–Weyla i reprezentacje grup liniowych | napisany i odebrany merytorycznie |
 | 12 | TR-15 | Podstawy reprezentacji modularnych | nowy |
 | 13 | TR-16 | Grupy zwarte i analiza harmoniczna, Peter–Weyl | nowy |
 | 14 | TR-17 | Zwarte grupy Liego, torusy, wagi, wzór całkowy Weyla | nowy |
