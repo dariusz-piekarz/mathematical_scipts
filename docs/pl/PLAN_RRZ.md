@@ -25,7 +25,7 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 | RRZ-11 | Równania w przestrzeniach Banacha, całka Bochnera i granice teorii | odbiór matematyczny i standardy zakończone |
 | RRZ-12 | Układy liniowe stałe, wykładnicza macierzowa i postać Jordana | odbiór matematyczny i standardy zakończone |
 | RRZ-13 | Układy zmienne, macierz fundamentalna, wzór Abela–Liouville’a, szereg Peana–Bakera | odbiór matematyczny i standardy zakończone |
-| RRZ-14 | Układy niejednorodne, wariacja stałych, operator przejścia, transformata Laplace’a | plan |
+| RRZ-14 | Układy niejednorodne, wariacja stałych, operator przejścia, transformata Laplace’a | odbiór matematyczny i standardy zakończone |
 | RRZ-15 | Liniowe równania wyższych rzędów, wrońskian, redukcja rzędu, równania Eulera–Cauchy’ego | plan |
 | RRZ-16 | Szeregi, punkty regularne i osobliwe, metoda Frobeniusa, równania Bessela, Legendre’a i Airy’ego | plan |
 | RRZ-17 | Teoria Floqueta, monodromia i stabilność układów nieautonomicznych | plan |

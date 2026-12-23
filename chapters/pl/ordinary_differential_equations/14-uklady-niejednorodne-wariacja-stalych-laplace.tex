@@ -1,0 +1,690 @@
+\chapter{Układy niejednorodne i wariacja stałych}
+\label{rrz:ch:inhomogeneous-linear}
+
+Macierz przejścia opisuje, jak zmienia się stan
+układu jednorodnego. Gdy układ jest wymuszany,
+na stan w chwili końcowej składają się skutki
+warunku początkowego i wymuszeń z wcześniejszych chwil.
+Wyprowadzimy ogólny wzór, a dla stałych współczynników
+powiążemy go ze splotem i transformatą Laplace'a.
+W teorii sterowania postać dla układu
+$x'=Ax+Bu$ była już omówiona w
+\atlasref{TS-05::thm:lin28-variation}{twierdzeniu o wariacji stałych};
+tutaj zajmujemy się ogólnym zagadnieniem różniczkowym,
+także dla zmiennych współczynników.
+
+\section{Wzór wariacji stałych}
+
+Niech $n\in\N$, $n\ge1$, $\mathbb K\in\{\R,\C\}$,
+$I\subset\R$ będzie niepustym otwartym przedziałem,
+$A:I\to M_n(\mathbb K)$ i $b:I\to\mathbb K^n$
+będą ciągłe. Używamy normy euklidesowej i
+odpowiadającej jej normy operatorowej.
+Rozpatrujemy układ
+\begin{equation}
+ x'(t)=A(t)x(t)+b(t),\qquad t\in I.
+ \label{rrz:eq:inhomogeneous-linear}
+\end{equation}
+Niech $X:I\to GL_n(\mathbb K)$ klasy $C^1$ będzie dowolną
+macierzą fundamentalną układu jednorodnego
+$x'=A(t)x$, a $\Phi(t,s)=X(t)X(s)^{-1}$
+jego macierzą przejścia (rozdział
+\ref{rrz:ch:variable-linear}).
+
+\begin{twierdzenie}[Wzór wariacji stałych dla układu]
+\label{rrz:thm:inhomogeneous-variation}
+Dla każdej danej $(s,v)\in I\times\mathbb K^n$
+istnieje jedyne rozwiązanie klasy $C^1$
+układu \eqref{rrz:eq:inhomogeneous-linear}
+na $I$ z $x(s)=v$. Jest ono dane wzorem
+\begin{equation}
+ x(t)=\Phi(t,s)v+\int_s^t\Phi(t,r)b(r)\,\mathrm dr,
+ \qquad t\in I.
+ \label{rrz:eq:variation-constant}
+\end{equation}
+Równoważna postać to
+\[
+ x(t)=X(t)\left(X(s)^{-1}v+
+                    \int_s^tX(r)^{-1}b(r)\,\mathrm dr\right).
+\]
+\end{twierdzenie}
+\begin{proof}
+Rozpoczynamy od dowolnego rozwiązania $x:J\to\mathbb K^n$ klasy $C^1$ na
+otwartym przedziale $J\subset I$ zawierającym $s$.
+Definiujemy $c:J\to\mathbb K^n$, $c(t)=X(t)^{-1}x(t)$.
+Funkcja $c$ jest klasy $C^1$, a stwierdzenie
+\ref{rrz:prop:transition-derivatives} daje
+$(X^{-1})'=-X^{-1}A$.
+Zatem
+\[
+ c'=-X^{-1}Ax+X^{-1}(Ax+b)=X^{-1}b.
+\]
+Po scałkowaniu od $s$ do $t$ dostajemy
+$c(t)=X(s)^{-1}v+\int_s^t X(r)^{-1}b(r)\,\mathrm dr$.
+Mnożąc z lewej przez $X(t)$ i wnosząc
+tę macierz pod całkę, otrzymujemy wzór
+\eqref{rrz:eq:variation-constant}.
+Całkowanie z odwróconymi granicami dla $t<s$
+prowadzi do tego samego wzoru.
+
+Odwrotnie, prawa strona wzoru z $X(t)$
+jest określona na całym $I$, gdyż funkcja
+$r\mapsto X(r)^{-1}b(r)$ jest ciągła.
+Oznaczmy przez $c:I\to\mathbb K^n$ funkcję daną
+wyrażeniem w nawiasie.
+Z twierdzenia podstawowego rachunku całkowego
+$c'(t)=X(t)^{-1}b(t)$, a więc
+\[
+ (X(t)c(t))'=A(t)X(t)c(t)+X(t)X(t)^{-1}b(t)
+ =A(t)x(t)+b(t).
+\]
+Ponadto $c(s)=X(s)^{-1}v$, więc $x(s)=v$.
+Jest to rozwiązanie na $I$, jedyne przez
+pierwszą część dowodu. Każde rozwiązanie
+lokalne stanowi jego ograniczenie.
+\end{proof}
+
+Nazwa metody wynika z porównania z postacią
+rozwiązania jednorodnego $x=Xc$ ze stałym wektorem $c$.
+Tutaj pozwalamy, aby ten wektor zależał od czasu.
+Nie ma potrzeby osobno rozwiązywać $n$ równań
+dla nowych współczynników: wektor $c'$
+jest dany przez $X^{-1}b$.
+
+\begin{wniosek}[Struktura zbioru rozwiązań]
+\label{rrz:cor:affine-solution-space}
+Jeżeli $x_p:I\to\mathbb K^n$ jest jednym rozwiązaniem
+układu \eqref{rrz:eq:inhomogeneous-linear}, to wszystkie
+rozwiązania mają postać $x=x_p+Xc$, $c\in\mathbb K^n$.
+Ich zbiór jest przestrzenią afiniczną z przestrzenią
+przesunięć $\mathcal S_A$ wymiaru $n$.
+\end{wniosek}
+\begin{proof}
+Dla dwóch rozwiązań różnica spełnia
+$(x-x_p)'=A(x-x_p)$, więc należy do $\mathcal S_A$.
+Odwrotnie dodanie do $x_p$ dowolnego rozwiązania
+jednorodnego daje rozwiązanie niejednorodne przez
+liniowość różniczkowania i mnożenia przez $A$.
+Kolumny macierzy fundamentalnej stanowią bazę
+$\mathcal S_A$, co daje jednoznaczność parametru $c$.
+\end{proof}
+
+\begin{przyklad}[Wymuszenie w układzie o zmiennych współczynnikach]
+\label{rrz:ex:variation-variable}
+Na $I=\R$ rozpatrzmy układ
+\[
+ x'=\begin{pmatrix}0&t\\0&0\end{pmatrix}x+
+      \begin{pmatrix}0\\t\end{pmatrix},
+ \qquad x(0)=\begin{pmatrix}a\\d\end{pmatrix},
+ \quad a,d\in\R.
+\]
+Dla układu jednorodnego druga współrzędna jest stała,
+a pierwsza spełnia $x_1'=t x_2$. Stąd
+\[
+ \Phi(t,r)=\begin{pmatrix}
+ 1&(t^2-r^2)/2\\0&1
+ \end{pmatrix}.
+\]
+Rzeczywiście $\Phi(r,r)=I_2$, a pochodna po $t$
+ma jedyny niezerowy wyraz $t$ w miejscu $(1,2)$,
+tak jak iloczyn $A(t)\Phi(t,r)$.
+Wzór wariacji stałych daje
+\[
+ x(t)=\begin{pmatrix}a+dt^2/2\\d\end{pmatrix}
+       +\int_0^t
+         \begin{pmatrix}(t^2-r^2)r/2\\r\end{pmatrix}
+                            \,\mathrm dr.
+\]
+Pierwsza składowa całki wynosi
+$(t^2/2)(t^2/2)-(1/2)(t^4/4)=t^4/8$,
+a druga $t^2/2$. Zatem
+$x_1(t)=a+dt^2/2+t^4/8$, $x_2(t)=d+t^2/2$.
+Sprawdzamy $x_2'=t$ i
+$x_1'=dt+t^3/2=t x_2$ oraz dane w zerze.
+\end{przyklad}
+
+\section{Operator rozwiązania i oszacowania wymuszenia}
+
+Dla ustalonego $s\in I$ definiujemy liniowe
+odwzorowanie
+\[
+ \mathcal V_s:C(I;\mathbb K^n)\to C^1(I;\mathbb K^n),
+ \qquad (\mathcal V_sb)(t)=\int_s^t\Phi(t,r)b(r)\,\mathrm dr .
+\]
+Wynikiem jest rozwiązanie układu z zerową daną
+początkową, więc liniowość wynika także z
+jednoznaczności i liniowej zależności prawej strony
+od wymuszenia. Jądrem całkowym tego operatora jest macierz
+$\Phi(t,r)$ na odcinku między $s$ i $t$. Jeśli całkę zapisujemy
+ze zwykłą rosnącą orientacją granic, dla $t<s$ jądrem
+na $[t,s]$ jest $-\Phi(t,r)$. Dla $t\ge s$ nie występują wartości wymuszenia
+z czasów późniejszych niż $t$.
+
+\begin{stwierdzenie}[Oszacowanie rozwiązania wymuszonego]
+\label{rrz:prop:inhomogeneous-bound}
+Niech $K=[a,d]\subset I$, $a<d$, $s\in K$.
+Załóżmy, że $M\ge0$ oraz $\|A(t)\|\le M$ na $K$.
+Niech $x$ rozwiązuje zagadnienie z daną $x(s)=v$.
+Dla $s\le t\le d$
+\[
+ \|x(t)\|\le e^{M(t-s)}\|v\|+
+                \int_s^t e^{M(t-r)}\|b(r)\|\,\mathrm dr.
+\]
+Dla $a\le t\le s$
+\[
+ \|x(t)\|\le e^{M(s-t)}\|v\|+
+                \int_t^s e^{M(r-t)}\|b(r)\|\,\mathrm dr.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Z oszacowania wyrazów szeregu Peana--Bakera
+w twierdzeniu \ref{rrz:thm:peano-baker}
+wynika (z konwencją $0^0=1$ w wyrazie $k=0$)
+$\|\Phi(t,r)\|\le\sum_{k=0}^\infty
+(M|t-r|)^k/k!=e^{M|t-r|}$ dla $t,r\in K$.
+Stosujemy nierówność trójkąta do wzoru
+\eqref{rrz:eq:variation-constant}, następnie
+$\|\Phi(t,r)b(r)\|\le\|\Phi(t,r)\|\|b(r)\|$.
+Dla $t\ge s$ otrzymujemy pierwsze oszacowanie;
+dla $t<s$ norma całki o odwróconych granicach
+jest ograniczona całką normy po $[t,s]$,
+co daje drugie.
+\end{proof}
+
+Na przykład dla $\|b(t)\|\le B$ na $K$, gdzie
+$B\ge0$, z powyższych nierówności otrzymujemy dla $t\in K$
+(z całki $B\int_0^{|t-s|}e^{Mr}\,\mathrm dr$)
+\[
+ \|x(t)\|\le e^{M|t-s|}\|v\|+
+ \begin{cases}
+ \dfrac{B}{M}(e^{M|t-s|}-1),&M>0,\\[3pt]
+ B|t-s|,&M=0.
+ \end{cases}
+\]
+Jeśli $x,y$ rozwiązują ten sam układ macierzowy
+z różnymi wymuszeniami $b$ i $\widetilde b$,
+to $x-y:I\to\mathbb K^n$ spełnia $(x-y)'=A(x-y)+(b-\widetilde b)$.
+Możemy więc bezpośrednio zastosować stwierdzenie
+do różnicy, otrzymując kontrolę błędu względem
+warunku początkowego i wymuszenia.
+
+Gdy znane jest mocniejsze oszacowanie
+$\|\Phi(t,r)\|\le C e^{-\gamma(t-r)}$
+dla $t\ge r$ w $[s,\infty)\subset I$, gdzie
+$C\ge1$, $\gamma>0$, a $\|b(t)\|\le B$ tamże, $B\ge0$,
+analogiczny rachunek (całka $CB\int_s^t e^{-\gamma(t-r)}\,\mathrm dr$) daje dla $t\ge s$
+\[
+ \|x(t)\|\le C e^{-\gamma(t-s)}\|v\|
+ +\frac{CB}{\gamma}(1-e^{-\gamma(t-s)}).
+\]
+To pokazuje, dlaczego samo oszacowanie
+wzrostu normy macierzy $A$ może być zbyt słabe:
+w problemie tłumionym wykorzystujemy rzeczywiste
+zanikanie propagacji zaburzeń.
+
+\section{Wymuszenia i współczynniki całkowalne}
+
+\begin{twierdzenie}[Wariacja stałych w klasie funkcji bezwzględnie ciągłych]
+\label{rrz:thm:variation-ac}
+Niech $n\in\N$, $n\ge1$, $\mathbb K\in\{\R,\C\}$,
+$I\subset\R$ będzie niepustym otwartym
+przedziałem, $A:I\to M_n(\mathbb K)$ i $b:I\to\mathbb K^n$
+będą mierzalne współrzędnie z lokalnie całkowalnymi normami
+względem miary Lebesgue'a $\lambda_1$.
+Niech $\Phi$ będzie macierzą przejścia układu
+jednorodnego skonstruowaną w twierdzeniu
+\ref{rrz:thm:integrable-transition}.
+Dla każdej danej $(s,v)\in I\times\mathbb K^n$
+istnieje jedyne lokalnie bezwzględnie ciągłe
+$x:I\to\mathbb K^n$ z $x(s)=v$,
+spełniające $x'=Ax+b$ prawie wszędzie.
+Jest ono dane wzorem
+\[
+ x(t)=\Phi(t,s)v+
+              \int_s^t\Phi(t,r)b(r)\,\mathrm d\lambda_1(r),
+ \qquad t\in I.
+\]
+Całkę Lebesgue'a liczymy współrzędnie
+(z orientacją granic dla $t<s$).
+\end{twierdzenie}
+\begin{proof}
+Ustalmy $r_0\in I$ i $X:I\to GL_n(\mathbb K)$,
+$X(t)=\Phi(t,r_0)$.
+Funkcja $X$ jest lokalnie bezwzględnie ciągła
+i przyjmuje wyłącznie odwracalne macierze.
+Na każdym zwartym odcinku $K\subset I$
+jej wyznacznik jest bezwzględnie ciągły
+jako skończona suma iloczynów takich funkcji.
+Ponadto jest oddzielony co do modułu od zera,
+bo jest funkcją ciągłą i niezerującą się na $K$.
+Funkcja odwrotności skalarnej jest lipschitzowska
+na zbiorze $\{z\in\mathbb K:|z|\ge\delta\}$ dla $\delta>0$:
+istotnie $|1/z-1/w|=|z-w|/(|z||w|)\le|z-w|/\delta^2$.
+Wyrazy macierzy dołączonej są wielomianami w wyrazach $X$,
+więc są bezwzględnie ciągłe na $K$. Wzór na macierz
+odwrotną przez macierz dołączoną i wyznacznik pokazuje zatem, że $X^{-1}$ jest
+lokalnie bezwzględnie ciągła.
+Różniczkując prawie wszędzie równość
+$X^{-1}X=I_n$, otrzymujemy
+$(X^{-1})'=-X^{-1}X'X^{-1}=-X^{-1}A$.
+Iloczyn z dowolnym lokalnie bezwzględnie ciągłym
+rozwiązaniem $x$ spełnia więc prawie wszędzie
+\[
+ (X^{-1}x)'=-X^{-1}Ax+X^{-1}(Ax+b)=X^{-1}b.
+\]
+Na każdym zwartym odcinku $X^{-1}$ jest ograniczona,
+a $b$ ma całkowalną normę, więc $X^{-1}b$
+jest mierzalna i całkowalna współrzędnie.
+Z twierdzenia o całce pochodnej funkcji
+bezwzględnie ciągłej
+(\atlasref{RTPC-03::rtpc:thm:ac-lebesgue}{charakterystyka funkcji bezwzględnie ciągłych})
+dostajemy
+\[
+ X(t)^{-1}x(t)=X(s)^{-1}v+
+             \int_s^tX(r)^{-1}b(r)\,\mathrm d\lambda_1(r).
+\]
+Mnożenie przez $X(t)$ daje żądany wzór, ponieważ
+własności składania i odwrotności z twierdzenia
+\ref{rrz:thm:integrable-transition} dają
+$X(t)X(r)^{-1}=\Phi(t,r)$.
+W odwrotnym kierunku całka w ostatniej równości
+jest lokalnie bezwzględnie ciągła, a prawie wszędzie
+jej pochodna wynosi $X^{-1}b$.
+Po pomnożeniu przez $X(t)$ otrzymujemy
+lokalnie bezwzględnie ciągłe rozwiązanie
+na $I$ przez regułę iloczynu prawie wszędzie,
+spełniające warunek w $s$.
+Pierwsza część dowodu wykazuje jednoznaczność.
+\end{proof}
+
+Przy zmianie wartości $A$ lub $b$ na zbiorze
+miary zero całka oraz równanie spełnione
+prawie wszędzie nie ulegają zmianie. Rozwiązanie
+jest więc to samo w każdym punkcie, nie tylko
+prawie wszędzie, ponieważ ma ciągłego przedstawiciela
+i ustaloną daną początkową.
+
+\begin{przyklad}[Skokowe wymuszenie]
+\label{rrz:ex:step-forcing}
+Niech $\gamma>0$, $c\in\R$ i
+$b(t)=c\chi_{[1,\infty)}(t)$ dla $t\in\R$,
+gdzie $\chi$ oznacza funkcję charakterystyczną zbioru.
+Dla $x'=-\gamma x+b$, $x(0)=0$,
+wzór z całkami Lebesgue'a daje
+\[
+ x(t)=\int_0^t e^{-\gamma(t-r)}b(r)\,\mathrm d\lambda_1(r).
+\]
+Dla $t\le1$ jest to zero: wymuszenie znika między
+$t$ a $0$ poza ewentualnie końcem odcinka, punktem $1$
+miary zero.
+Dla $t>1$ całkujemy po $[1,t]$:
+\[
+ x(t)=c\int_1^t e^{-\gamma(t-r)}\,\mathrm d\lambda_1(r)
+     =\frac c\gamma(1-e^{-\gamma(t-1)}).
+\]
+Funkcja jest ciągła w $1$ i bezwzględnie ciągła
+na zwartych przedziałach. Jeżeli $c\ne0$,
+pochodna lewa w $1$ wynosi $0$, a prawa $c$,
+więc rozwiązanie nie jest tam klasy $C^1$.
+Równanie jednak zachodzi prawie wszędzie.
+Zmiana wartości $b(1)$ nie wpływa na odpowiedź.
+Dla $t\to\infty$ rozwiązanie dąży do $c/\gamma$,
+czyli do punktu równowagi po włączeniu stałego wymuszenia.
+\end{przyklad}
+
+\section{Stałe współczynniki, splot i rezonans}
+
+Dla stałej macierzy $A\in M_n(\mathbb K)$
+macierz przejścia wynosi $\Phi(t,r)=e^{(t-r)A}$.
+Przy danej $x(0)=v$ i ciągłym wymuszeniu na
+przedziale zawierającym $0$ wzór przyjmuje postać
+\begin{equation}
+ x(t)=e^{tA}v+\int_0^t e^{(t-r)A}b(r)\,\mathrm dr .
+ \label{rrz:eq:constant-forced}
+\end{equation}
+Dla $t\ge0$ z przedziału rozważania drugi składnik
+ma formę splotu
+macierzowej funkcji $t\mapsto e^{tA}$ i wektorowego
+wymuszenia na dodatniej półosi, przy przedłużeniu
+obu funkcji przez zero na czasy ujemne (jeśli
+przedział wymuszenia nie zawiera całej dodatniej półosi,
+możemy je przedłużyć zerem także poza nim).
+Teoria splotu i odpowiedzi impulsowej w układach
+wejście--wyjście jest opisana szerzej w
+\atlasref{TS-05::thm:lin28-convolution}{twierdzeniu o splocie odpowiedzi};
+tutaj interesuje nas kształt samego stanu.
+
+\begin{stwierdzenie}[Wymuszenie wykładnicze]
+\label{rrz:prop:exponential-forcing}
+Niech $A\in M_n(\C)$, $\zeta\in\C$ i $w\in\C^n$.
+Rozpatrzmy układ $x'=Ax+e^{\zeta t}w$
+na $\R$. Jeżeli $\zeta\notin\sigma(A)$,
+to funkcja
+\[
+ x_p(t)=e^{\zeta t}(\zeta I_n-A)^{-1}w
+\]
+jest rozwiązaniem szczególnym. Dla dowolnego
+$\zeta\in\C$, jeśli $Aw=\zeta w$, to funkcja
+$x_p(t)=te^{\zeta t}w$ jest rozwiązaniem szczególnym.
+\end{stwierdzenie}
+\begin{proof}
+Jeżeli $\zeta\notin\sigma(A)$, macierz
+$\zeta I_n-A$ jest odwracalna. Dla
+$z=(\zeta I_n-A)^{-1}w$ mamy $\zeta z=Az+w$,
+a więc $(e^{\zeta t}z)'=Ae^{\zeta t}z+e^{\zeta t}w$.
+Jeżeli natomiast $Aw=\zeta w$, to
+\[
+ (te^{\zeta t}w)'=e^{\zeta t}w+t\zeta e^{\zeta t}w
+ =e^{\zeta t}w+A(te^{\zeta t}w).
+\]
+Obie funkcje rzeczywiście spełniają równanie.
+\end{proof}
+
+Warunek $\zeta\in\sigma(A)$ sam w sobie nie wystarcza
+do stwierdzenia pojawienia się czynnika $t$
+w rozwiązaniu szczególnym: zależy to od kierunku $w$.
+Jeżeli $\zeta I_n-A$ jest nieodwracalna, ale
+$w$ należy do jej obrazu, to istnieje $z$
+spełniający $(\zeta I_n-A)z=w$, więc nadal
+$e^{\zeta t}z$ jest rozwiązaniem.
+Gdy $w$ jest wektorem własnym, powyższy wzór z $t$
+obrazuje jeden z przypadków rezonansu.
+Dla macierzy niediagonalizowalnej mogą pojawić
+się czynniki wielomianowe wyższego stopnia.
+Przykładowo dla bloku $A=\begin{pmatrix}\zeta&1\\0&\zeta\end{pmatrix}$
+i $w=(1,0)^T$ wektor $w$ jest wektorem własnym,
+lecz $z=(0,-1)^T$ spełnia $(\zeta I_2-A)z=w$.
+Rozwiązanie szczególne $e^{\zeta t}z$ nie zawiera więc $t$,
+choć rozwiązanie z zerową daną początkową to $te^{\zeta t}w$.
+
+\begin{stwierdzenie}[Wymuszenie w uogólnionej przestrzeni własnej]
+\label{rrz:prop:generalized-resonance}
+Niech $A\in M_n(\C)$, $\zeta\in\sigma(A)$,
+$G_\zeta=\ker((A-\zeta I_n)^n)$ i niech
+$N:G_\zeta\to G_\zeta$, $N=(A-\zeta I_n)|_{G_\zeta}$.
+Jeżeli $w\in G_\zeta$ oraz $N^kw=0$ dla pewnego
+$k\in\N$, $k\ge1$, to rozwiązanie zagadnienia
+$x'=Ax+e^{\zeta t}w$, $x(0)=0$ na $\R$
+jest dane wzorem
+\[
+ x(t)=e^{\zeta t}\sum_{j=0}^{k-1}\frac{t^{j+1}}{(j+1)!}N^jw .
+\]
+\end{stwierdzenie}
+\begin{proof}
+Na przestrzeni $G_\zeta$ działa $A=\zeta\mathrm{id}+N$.
+Rozwijając szereg wykładniczy na wektorze $w$
+lub stosując wzór z rozdziału \ref{rrz:ch:constant-linear},
+otrzymujemy dla $t,r\in\R$
+$e^{(t-r)A}w=e^{(t-r)\zeta}
+\sum_{j=0}^{k-1}(t-r)^jN^jw/j!$.
+Potęgi $N$ o wykładnikach co najmniej $k$ zerują $w$,
+więc suma jest skończona.
+Z wzoru \eqref{rrz:eq:constant-forced}
+i liniowości całki mamy
+\[
+ x(t)=e^{\zeta t}\sum_{j=0}^{k-1}
+       \frac{N^jw}{j!}\int_0^t(t-r)^j\,\mathrm dr .
+\]
+Całka wynosi $t^{j+1}/(j+1)$, przez
+podstawienie $u=t-r$ także dla $t<0$.
+Stąd wzór.
+\end{proof}
+
+\begin{przyklad}[Wymuszenie końca łańcucha Jordana]
+\label{rrz:ex:jordan-forcing}
+Niech
+$A=\begin{pmatrix}-1&1\\0&-1\end{pmatrix}$,
+$b(t)=e^{-t}(0,1)^T$ na $\R$, $x(0)=0$.
+Z rozdziału \ref{rrz:ch:constant-linear}
+mamy
+$e^{(t-r)A}=e^{-(t-r)}\begin{pmatrix}1&t-r\\0&1\end{pmatrix}$.
+Wobec tego
+\[
+ \begin{aligned}
+ x(t)&=\int_0^t e^{-(t-r)}e^{-r}
+          \begin{pmatrix}t-r\\1\end{pmatrix}\,\mathrm dr\\
+ &=e^{-t}\begin{pmatrix}t^2/2\\t\end{pmatrix}.
+ \end{aligned}
+\]
+Możemy to sprawdzić bezpośrednio:
+$x_2'=e^{-t}(1-t)=-x_2+e^{-t}$,
+a $x_1'=e^{-t}(t-t^2/2)=-x_1+x_2$.
+Współrzędna pierwsza uzyskała czynnik $t^2$,
+bo wymuszenie działa na drugi wektor łańcucha
+Jordana. Sama macierz wykładnicza zawiera
+czynnik liniowy, a jego całkowanie zwiększa stopień.
+\end{przyklad}
+
+\begin{przyklad}[Rezonans rzeczywistego oscylatora]
+\label{rrz:ex:resonant-oscillator}
+Niech $\omega>0$. Rozważmy równanie
+$y''+\omega^2 y=\cos(\omega t)$,
+$y(0)=y'(0)=0$ na $\R$.
+Zapisując $x=(y,y')^T$, otrzymujemy
+$A=\begin{pmatrix}0&1\\-\omega^2&0\end{pmatrix}$ oraz
+$b(t)=(0,\cos(\omega t))^T$.
+Ponieważ $A^2=-\omega^2I_2$, wykładnicza macierzowa
+ma postać (na mocy szeregu wykładniczego)
+\[
+ e^{tA}=\begin{pmatrix}
+ \cos(\omega t)&\sin(\omega t)/\omega\\
+ -\omega\sin(\omega t)&\cos(\omega t)
+ \end{pmatrix}.
+\]
+Pierwsza współrzędna wzoru wariacji stałych to
+\[
+ y(t)=\frac1\omega\int_0^t\sin(\omega(t-r))\cos(\omega r)\,\mathrm dr.
+\]
+Korzystając z identyczności
+$2\sin u\cos v=\sin(u+v)+\sin(u-v)$,
+otrzymujemy
+\[
+ y(t)=\frac{t\sin(\omega t)}{2\omega}
+      +\frac1{2\omega}\int_0^t\sin(\omega(t-2r))\,\mathrm dr .
+\]
+Druga całka znika: po podstawieniu $z=t-2r$
+wynosi $(1/2)\int_{-t}^{t}\sin(\omega z)\,\mathrm dz=0$
+z nieparzystości funkcji sinus, także dla $t<0$.
+Zatem $y(t)=t\sin(\omega t)/(2\omega)$.
+Pochodna wynosi
+$y'(t)=\sin(\omega t)/(2\omega)+t\cos(\omega t)/2$,
+a druga pochodna
+$y''(t)=\cos(\omega t)-\omega t\sin(\omega t)/2$.
+Wstawienie do równania daje $\cos(\omega t)$
+i obie dane w zerze są spełnione.
+Na ciągu $t_k=(\pi/2+2\pi k)/\omega$, $k\in\mathbb N$,
+wartość $y(t_k)=t_k/(2\omega)$ dąży do nieskończoności.
+Nieograniczona amplituda ma postać liniowego czynnika $t$, mimo że rozwiązania jednorodne
+są ograniczone.
+\end{przyklad}
+
+\section{Transformata Laplace'a dla układu liniowego}
+
+Pełna teoria transformaty Laplace'a, jej obszaru
+zbieżności, jednoznaczności i odwracania znajduje się
+w rozdziałach DT-24 i DT-25. Wykorzystamy dokładnie
+te wyniki, bez powtarzania ich dowodów.
+Dla ciągłej funkcji $b:[0,\infty)\to\mathbb C^n$
+zakładamy tu istnienie $C_b\ge0$ i $\beta\in\R$,
+takich że $\|b(t)\|\le C_b e^{\beta t}$
+dla $t\ge0$. Definiujemy jednostronną transformatę
+współrzędnie, zgodnie z
+\atlasref{DT-24::def:dt-laplace-one}{definicją transformaty Laplace'a}:
+\[
+ \widehat b(z)=\mathcal L_+b(z)=
+         \int_0^\infty e^{-zt}b(t)\,\mathrm d\lambda_1(t),
+ \qquad \Re z>\beta .
+\]
+Nierówność normy funkcji podcałkowej
+$\|e^{-zt}b(t)\|\le C_b e^{-(\Re z-\beta)t}$
+zapewnia bezwzględną całkowalność.
+Używamy symbolu $z\in\C$ dla parametru transformaty,
+aby nie utożsamiać go z rzeczywistym czasem początkowym.
+
+\begin{twierdzenie}[Równanie algebraiczne dla transformaty rozwiązania]
+\label{rrz:thm:laplace-system}
+Niech $A\in M_n(\C)$, $v\in\C^n$,
+oraz $b:[0,\infty)\to\mathbb C^n$ będzie ciągła
+z powyższym oszacowaniem wzrostu.
+Niech $x:[0,\infty)\to\C^n$ będzie rozwiązaniem
+$x'=Ax+b$, $x(0)=v$, klasy $C^1$ z prawą
+pochodną w zerze. Dla
+$\Re z>\max(\|A\|,\beta)$ zachodzi
+\begin{equation}
+ \widehat x(z)=(zI_n-A)^{-1}\big(v+\widehat b(z)\big).
+ \label{rrz:eq:laplace-resolvent}
+\end{equation}
+\end{twierdzenie}
+\begin{proof}
+Z szeregu wykładniczego $\|e^{tA}\|\le e^{t\|A\|}$
+dla $t\ge0$.
+Funkcja $x$ jest dana wzorem
+\eqref{rrz:eq:constant-forced}; gdy $b$ jest
+określona tylko dla $t\ge0$, można przedłużyć ją
+ciągle na czasy ujemne przez $b(0)$,
+a następnie ograniczyć rozwiązanie.
+Dla $t\ge0$ dostajemy
+\[
+ \|x(t)\|\le e^{t\|A\|}\|v\|+
+    C_b\int_0^t e^{(t-r)\|A\|+\beta r}\,\mathrm dr
+ \le(\|v\|+C_b t)e^{m t},
+ \qquad m=\max(\|A\|,\beta).
+\]
+Stąd $\|x'(t)\|\le\|A\|\|x(t)\|+\|b(t)\|$
+ma podobne ograniczenie przez wielomian co najwyżej
+pierwszego stopnia razy $e^{mt}$. Dla każdego
+$\delta>0$ iloczyn $te^{-\delta t}$ jest ograniczony
+na półosi dodatniej, więc $x$ i $x'$ mają rząd
+wykładniczy nie większy niż $m+\delta$.
+Jeżeli $\Re z>m$, zarówno $e^{-zt}x(t)$ jak
+i $e^{-zt}x'(t)$ mają całkowalną normę
+na $[0,\infty)$.
+Na mocy \atlasref{DT-24::thm:dt-laplace-derivative}{wzoru
+na transformatę pochodnej}, stosowanego do każdej
+współrzędnej $x$, mamy
+$\mathcal L_+(x')(z)=z\widehat x(z)-v$.
+Po zastosowaniu transformaty do równania:
+$z\widehat x(z)-v=A\widehat x(z)+\widehat b(z)$.
+Macierz $zI_n-A$ jest odwracalna, ponieważ
+$|z|\ge\Re z>\|A\|$: każda wartość własna $\lambda$
+ma moduł nie większy niż $\|A\|$
+(zastosujmy $A$ do jednostkowego wektora własnego).
+Rozwiązanie równania algebraicznego daje
+\eqref{rrz:eq:laplace-resolvent}.
+\end{proof}
+Otrzymana półpłaszczyzna jest obszarem wystarczającym,
+nie musi być maksymalnym obszarem zbieżności.
+
+Macierz $R_A(z)=(zI_n-A)^{-1}$ nazywamy rezolwentą
+macierzy $A$ w punkcie $z\notin\sigma(A)$.
+Odwzorowanie $R_A:\C\setminus\sigma(A)\to GL_n(\C)$
+jest więc zdefiniowane na dopełnieniu widma.
+Dla $\Re z>\|A\|$ zachodzi
+\[
+ \mathcal L_+(e^{(\cdot)A})(z)=(zI_n-A)^{-1}.
+\]
+Istotnie stosujemy twierdzenie
+\ref{rrz:thm:laplace-system} do każdej kolumny
+macierzy wykładniczej jako rozwiązania jednorodnego
+przez odpowiedni wektor bazy kanonicznej.
+Wzór jest zgodny z regułą transformaty splotu
+(\atlasref{DT-24::cor:dt-laplace-causal-convolution}{transformata
+splotu na półosi}); regułę tę stosujemy współrzędnie
+do skończonych sum splotów wyrazów macierzy
+i współrzędnych wymuszenia. Na prostej $\Re z=a>\max(\|A\|,\beta)$
+funkcje po przemnożeniu przez $e^{-at}$ są bezwzględnie
+całkowalne na półosi, odpowiednio z oszacowań
+$e^{(\|A\|-a)t}$ oraz $C_b e^{(\beta-a)t}$, więc
+założenia twierdzenia o splocie są spełnione.
+
+\begin{przyklad}[Rozwiązanie układu za pomocą ułamków prostych]
+\label{rrz:ex:laplace-matrix}
+Rozwiążmy na $[0,\infty)$ zagadnienie
+\[
+ x'=\begin{pmatrix}-1&1\\0&-1\end{pmatrix}x+
+      \begin{pmatrix}0\\1\end{pmatrix},
+ \qquad x(0)=\begin{pmatrix}0\\0\end{pmatrix}.
+\]
+Wymuszenie jest stałe, więc
+$\widehat b(z)=(0,1/z)^T$ dla $\Re z>0$
+(z całki wykładniczej na półosi).
+Macierz $zI_2-A=\begin{pmatrix}z+1&-1\\0&z+1\end{pmatrix}$
+ma odwrotność
+$\begin{pmatrix}(z+1)^{-1}&(z+1)^{-2}\\0&(z+1)^{-1}\end{pmatrix}$.
+Zatem dla $\Re z>2$ (wystarcza, bo $\|A\|\le2$
+z rozkładu $A=-I_2+N$, $\|N\|=1$)
+\[
+ \widehat x_1(z)=\frac1{z(z+1)^2},
+ \qquad \widehat x_2(z)=\frac1{z(z+1)}.
+\]
+Rozkłady na ułamki proste to
+\[
+ \frac1{z(z+1)}=\frac1z-\frac1{z+1},\qquad
+ \frac1{z(z+1)^2}=\frac1z-\frac1{z+1}-\frac1{(z+1)^2}.
+\]
+Weryfikujemy je przez sprowadzenie do wspólnego
+mianownika. Korzystamy z trzech bezpośrednich
+transformat:
+\[
+ \int_0^\infty e^{-zt}\,\mathrm d\lambda_1(t)=\frac1z,
+ \quad
+ \int_0^\infty e^{-(z+1)t}\,\mathrm d\lambda_1(t)=\frac1{z+1},
+ \quad
+ \int_0^\infty te^{-(z+1)t}\,\mathrm d\lambda_1(t)
+ =\frac1{(z+1)^2}
+\]
+dla $\Re z>0$. Ostatnia równość wynika z całkowania przez części
+na odcinku $[0,R]$, $R>0$ (całki Riemanna i Lebesgue'a
+zgadzają się na odcinku dla funkcji ciągłych):
+\[
+ \int_0^R te^{-(z+1)t}\,\mathrm dt
+ =-\frac{R e^{-(z+1)R}}{z+1}
+  +\frac1{z+1}\int_0^R e^{-(z+1)t}\,\mathrm dt.
+\]
+Wyraz brzegowy dąży do zera przy $R\to\infty$,
+a druga całka dąży do $1/(z+1)$.
+Otrzymujemy kandydatów
+\[
+ x_1(t)=1-e^{-t}-te^{-t},\qquad x_2(t)=1-e^{-t}.
+\]
+Wybieramy $a>2$. Transformaty obu kandydatów
+i rozwiązania istnieją na całej prostej $a+i\R$,
+na której otrzymaliśmy ich równość.
+Z \atlasref{DT-24::cor:dt-laplace-injective}{jednoznaczności
+transformaty Laplace'a} otrzymujemy równość
+z rozwiązaniem prawie wszędzie, a z ciągłości
+obu funkcji równość w każdym punkcie $[0,\infty)$.
+Niezależna kontrola: $x_2'=e^{-t}=-x_2+1$,
+$x_1'=te^{-t}=-x_1+x_2$, i obie wartości początkowe
+są zerowe.
+\end{przyklad}
+
+W złożonych przypadkach odwracanie transformaty
+można przeprowadzić przez całkę Bromwicha;
+warunki jej zbieżności i metody obliczania przez
+residua zostały omówione w
+\atlasref{DT-25::thm:dt-bromwich-l1}{twierdzeniu o odwracaniu
+przy całkowalnej transformacie}
+oraz dalszych twierdzeniach DT-25. Wyniki te dotyczą
+transformaty dwustronnej; w ujęciu jednostronnym
+przedłużamy funkcję przez zero na czasy ujemne.
+Wzór odwracania daje wartość w punktach ciągłości
+(w szczególności dla $t>0$); hipotezę całkowalności
+funkcji $\xi\mapsto\widehat x(a+i\xi)$ trzeba
+sprawdzić osobno, nie wynika ona z samego istnienia
+transformaty (zwłaszcza przy niezerowej danej w zerze).
+W szczególności nie należy wnioskować o istnieniu
+rozwiązania z formalnej manipulacji transformatami
+bez sprawdzenia obszaru zbieżności i tego,
+że odwrotna transformata ma właściwą regularność.
+
+\paragraph{Podsumowanie.}
+Macierz przejścia zamienia układ niejednorodny
+w jawne równanie całkowe dla wymuszenia.
+Współczynniki i wymuszenia całkowalne prowadzą
+do lokalnej bezwzględnej ciągłości rozwiązań.
+Przy stałych współczynnikach splot i rezolwenta
+opisują tę samą zależność w dziedzinie czasu
+i w dziedzinie transformaty Laplace'a.
+W następnym rozdziale zastosujemy te narzędzia
+do równań liniowych wyższych rzędów.
