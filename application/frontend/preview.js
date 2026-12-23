@@ -135,7 +135,7 @@ function buildProsePreview(container, source, moduleId) {
         continue;
       }
       const match=at(/[a-zA-Z]+\*?/y,text,i);
-      if(!match){const symbol=text[i++];append(symbol==='\\'?' ':symbol==='%'?'%':symbol==='&'?'&':symbol==='$'?'$':symbol||'');continue;}
+      if(!match){const symbol=text[i++];append(symbol==='\\'?' ':symbol==='%'?'%':symbol==='&'?'&':symbol==='$'?'$':symbol==='-'?'\u00ad':symbol||'');continue;}
       const command=match[0].replace(/\*$/,'');i+=match[0].length;
       if(['newcommand','renewcommand','providecommand','DeclareMathOperator'].includes(command)) {group();while(true){whitespace();if(text[i]!=='[')break;group('[',']');}group();continue;}
       if(['label','index','bibliographystyle','bibliography'].includes(command)){group();continue;}
@@ -153,9 +153,10 @@ function buildProsePreview(container, source, moduleId) {
       if(command==='phantomsection'||command==='FloatBarrier')continue;
       // Print-only page-space reservations (needspace package) have one length argument.
       if(command==='Needspace'||command==='needspace'){group();continue;}
-      if(['setcounter','addtocounter'].includes(command)){group();group();continue;}
+      // Print-only length assignments (e.g. tabcolsep in comparison tables).
+      if(['setcounter','addtocounter','setlength','addtolength'].includes(command)){group();group();continue;}
       if(['stepcounter','refstepcounter'].includes(command)){group();continue;}
-      if(['noindent','indent','smallskip','medskip','bigskip','newpage','clearpage','centering','begingroup','endgroup'].includes(command))continue;
+      if(['noindent','indent','smallskip','medskip','bigskip','newpage','clearpage','centering','raggedright','raggedleft','begingroup','endgroup'].includes(command))continue;
       if(command==='texorpdfstring') {
         const visible=group()||'';group();
         parse(visible,target(),true);continue;

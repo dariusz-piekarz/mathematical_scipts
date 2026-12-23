@@ -1477,6 +1477,21 @@ with sync_playwright() as pw:
                     (f.querySelector('img')?.complete && f.querySelector('img').naturalWidth > 0));
             }""", timeout=180000)
         assert box.locator('.atlas-tikz-preview button').count() == 0, (module, box.locator('.atlas-tikz-preview').all_inner_texts())
+    # Real GMK atlas comparison tables: preserve mathematical cells while hiding print layout.
+    import re
+    atlas_source = (ROOT.parent / 'chapters/pl/model_geometries/63-atlas-powiazan-miedzy-geometriami.tex').read_text(encoding='utf-8')
+    table_blocks = [block for block in re.findall(r'\\begin\{center\}.*?\\end\{center\}', atlas_source, re.S)
+                    if r'\begin{tabular}' in block]
+    assert len(table_blocks) == 8
+    page.evaluate("latex => renderSimplified(latex, 'GMK-63')", '\n'.join(table_blocks))
+    tables = box.locator('.preview-table')
+    assert tables.count() == 8
+    assert [table.locator('tr').count() for table in tables.all()] == [8, 6, 5, 9, 6, 4, 7, 8]
+    assert not any(token in box.inner_text() for token in ('raggedright', 'tabcolsep', 'setlength', 'arraystretch'))
+    assert tables.filter(has_text='Finslera').count() == 1
+    assert tables.filter(has_text='Kontaktowa').count() == 1
+    assert tables.locator('.katex').count() >= 15
+    assert tables.locator('.katex-error').count() == 0
     assert not errors, errors
     browser.close()
     print('Reader prose, math, references, safe content, responsive layout and persistent themes, rendered TikZ and interactive Plotly figures: OK')
