@@ -938,7 +938,7 @@ const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
   "GW-25":{"gw_25_kirby_basis_archive.html":"prop:tg-kirby-congruence"},
   "GW-05":{"gw_05_hamilton.html":"sec:tg-hamilton","gw_05_dirac.html":"thm:tg-dirac"},
   "GW-03":{"gw_03_euler_hamilton.html":"sec:tg-euler-def","gw_03_hierholzer.html":"ex:tg-hierholzer-multigraf"},
-  "GW-02":{"gw_02_prufer.html":"sec:tg-def-drzewo","gw_bst.html":"sec:tg-bst","gw_02_trees_forests.html":"sec:tg-def-drzewo","gw_02_rooted_tree.html":"sec:tg-ukorzenione","gw_02_bridges.html":"sec:tg-mosty","gw_02_fundamental_cycles_archive.html":{"environmentLine":"\\begin{definicja}[Cykl fundamentalny]"}},
+  "GW-02":{"gw_02_prufer.html":"sec:tg-prufer","gw_bst.html":"sec:tg-bst","gw_02_trees_forests.html":"sec:tg-def-drzewo","gw_02_rooted_tree.html":"sec:tg-ukorzenione","gw_02_bridges.html":"sec:tg-mosty","gw_02_fundamental_cycles_archive.html":{"environmentLine":"\\begin{definicja}[Cykl fundamentalny]"}},
   "GW-09":{"gw_09_planar_faces_archive.html":"thm:tg-euler-plane"},
   "GW-18":{"gw_02_reidemeister.html":"sec:kt-diagramy","gw_04_seifert.html":"sec:kt-seifert","gw_18_torus_knots_links_archive.html":{"environmentLine":"\\begin{przyklad}[Węzły torusowe]"}},
   "GW-37":{"gw_37_bfs_dfs_archive.html":"def:tg-algo-bfs"},
