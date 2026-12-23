@@ -1,0 +1,20 @@
+# Plan rozbudowy rachunku ułamkowego — zatwierdzony 23 XII 2026
+
+Zachować kolejność i identyfikatory Reader RU (historyczne etykiety rtpc:*). Najpierw niezależny pełny odbiór pięciu istniejących rozdziałów, potem nowe według planu.
+
+| Numer | Temat | Stan |
+|---|---|---|
+| RU-01 | Całki Riemanna–Liouville'a | odbiór matematyczny i standardy zakończone |
+| RU-02 | Pochodne Riemanna–Liouville'a i Caputo | istniejący, do audytu |
+| RU-03 | Grünwald–Letnikov i całkowanie przez części | istniejący, do audytu |
+| RU-04 | Marchaud, Riesz, transformata Fouriera | istniejący, do audytu |
+| RU-05 | Równania różniczkowe ułamkowe | istniejący, do audytu |
+| RU-06 | Transformata Laplace'a i równania Abela–Volterry | nowy |
+| RU-07 | Funkcje Mittag-Lefflera: asymptotyka, monotoniczność, stabilność | nowy |
+| RU-08 | Ułamkowe przestrzenie Sobolewa, ślady, przedłużenia | nowy |
+| RU-09 | Ułamkowe potęgi operatorów, półgrupy i subordynacja | nowy |
+| RU-10 | Ułamkowy laplasjan na obszarach ograniczonych | nowy |
+| RU-11 | Ułamkowe PDE: dyfuzja i zagadnienia wariacyjne | nowy |
+| RU-12 | Metody numeryczne: L1, kwadratury splotowe, stabilność i zbieżność | nowy |
+
+Dwa niezależne audyty matematyczne, dwa pełne DG-01, E3, R3, S3 oraz rewalidacja delty dla każdego rozdziału. Bez czekania na zgodę między rozdziałami. Nie powtarzać materiału HA-17/18/24, DT-24–26, PDE-09/10; stosować precyzyjne, zweryfikowane odsyłacze do istniejących wyników. Po 12 rozdziałach audyty globalne: spójność merytoryczna, notacja, polski język; rewalidacja, finalny PDF, formalne rejestry i integracja ITER6.
