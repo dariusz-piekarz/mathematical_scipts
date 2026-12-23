@@ -5,9 +5,26 @@
 
 \markboth{Reprezentacje i twierdzenie Maschkego}{Reprezentacje i twierdzenie Maschkego}
 \label{aa:ch:representations}
+
+Celem teorii reprezentacji jest badanie grup za pomocą działań
+liniowych: zamiast operować wyłącznie elementami abstrakcyjnej grupy,
+badamy odpowiadające im operatory, ich niezmiennicze podprzestrzenie
+i rozkłady. Nie utożsamiamy grupy z jej obrazem w grupie operatorów,
+gdyż nie każdy taki homomorfizm jest różnowartościowy.
+W wymiarze skończonym wybór bazy pozwala zapisywać operatory
+jako macierze. Zmiana bazy jednocześnie sprzęga wszystkie te macierze,
+lecz nie zmienia samej reprezentacji.
+
+Zaczniemy od grup skończonych nad dowolnym ciałem. Określimy,
+kiedy można rozkładać reprezentacje na nieprzywiedlne składniki.
+Następnie przejdziemy do charakterów nad \(\mathbb C\), konstrukcji
+nowych reprezentacji i metod ich klasyfikowania. Dalsze części
+będą dotyczyły reprezentacji ciągłych i unitarnych, a niezmienniki
+wielomianowe staną się jednym z zastosowań teorii.
+
 \section{Od działań grup do operatorów liniowych}
 
-\noindent\emph{Powiązania tematyczne w Bibliotece matematycznej:} \atlasref{LA-19::def:lin16-invariant}{LA-18: podprzestrzenie niezmiennicze operatorów}.
+\noindent\emph{Powiązania tematyczne w Bibliotece matematycznej:} \atlasref{LA-19::def:lin16-invariant}{LA-19: podprzestrzenie niezmiennicze operatorów}.
 
 Działanie grupy na zbiorze zachowuje jedynie strukturę zbiorową.
 Gdy elementy zbioru tworzą przestrzeń wektorową, możemy wymagać,
@@ -23,28 +40,107 @@ $\rho(g)w\in W$ dla wszystkich $g\in G$ i $w\in W$.
 Reprezentacja jest nieprzywiedlna, gdy $V\ne0$ i jedynymi
 podprzestrzeniami niezmienniczymi są $0$ oraz $V$.
 \end{definicja}
-Warunek homomorfizmu oznacza jawnie $\rho(gh)=\rho(g)\rho(h)$
+Oznaczmy przez \(e\) element neutralny \(G\), a przez \(1_K\)
+jedynkę ciała \(K\). Warunek homomorfizmu oznacza jawnie $\rho(gh)=\rho(g)\rho(h)$
 oraz $\rho(e)=\operatorname{id}_V$. Ponieważ $g^{-1}\in G$,
-$\rho(g)^{-1}=\rho(g^{-1})$; zatem $\rho(g)W\subseteq W$
-implikuje również $\rho(g)W=W$.
+\(\rho(g)^{-1}=\rho(g^{-1})\). Jeśli \(W\) jest niezmiennicza,
+to dla wszystkich \(g\in G\) mamy \(\rho(g)W\subseteq W\) oraz
+\(\rho(g^{-1})W\subseteq W\). Stąd
+\(W=\rho(g)\rho(g^{-1})W\subseteq\rho(g)W\), czyli \(\rho(g)W=W\).
+
+\begin{definicja}[Podreprezentacja, iloraz i suma prosta]
+\label{tr:def:sub-quotient-direct-sum}
+Niech \(V\) będzie reprezentacją grupy \(G\) nad \(K\), a \(W\subseteq V\)
+podprzestrzenią \(G\)-niezmienniczą. Podreprezentacją na \(W\)
+jest homomorfizm \(\rho_W:G\to\operatorname{GL}_K(W)\),
+\(\rho_W(g)=\rho(g)|_W\). Reprezentacją ilorazową na przestrzeni
+\(V/W=\{v+W:v\in V\}\) nazywamy działanie
+\[
+  \rho_{V/W}(g)(v+W)=\rho(g)v+W.
+\]
+Jeżeli \(V_1,\ldots,V_r\) są reprezentacjami \(G\) nad tym samym
+ciałem \(K\), o działaniach odpowiednio \(\rho_1,\ldots,\rho_r\),
+to ich suma prosta ma przestrzeń \(\bigoplus_{j=1}^r V_j\)
+i działanie \(\rho(g)(v_1,\ldots,v_r)=(\rho_1(g)v_1,\ldots,\rho_r(g)v_r)\).
+\end{definicja}
+Ograniczenie \(\rho_W(g)\) jest automorfizmem \(W\), ponieważ
+\(\rho(g)W=W\), a jego odwrotnością jest ograniczenie \(\rho(g^{-1})\).
+Działanie ilorazowe jest dobrze określone: gdy \(v+W=v'+W\),
+to \(v-v'\in W\), więc \(\rho(g)(v-v')\in W\) i otrzymujemy tę samą
+klasę. Jest liniowe, a dla \(g,h\in G\)
+\[
+ \rho_{V/W}(g)\rho_{V/W}(h)(v+W)
+ =\rho(g)\rho(h)v+W=\rho_{V/W}(gh)(v+W).
+\]
+Element \(e\) działa jak identyczność, stąd \(\rho_{V/W}(g^{-1})\)
+jest odwrotnością \(\rho_{V/W}(g)\). W szczególności naturalne
+odwzorowanie ilorazowe \(q:V\to V/W,\ q(v)=v+W\), spełnia
+\(q(\rho(g)v)=\rho_{V/W}(g)q(v)\). Własności sumy prostej wynikają
+składowo z odpowiednich własności każdego z homomorfizmów \(\rho_j\).
+
+\begin{definicja}[Operatory przeplatające i wierność]
+\label{tr:def:intertwining-faithful}
+Dla reprezentacji \(\rho:G\to\operatorname{GL}_K(V)\)
+i \(\sigma:G\to\operatorname{GL}_K(U)\) operator \(K\)-liniowy
+\(T:V\to U\) nazywamy przeplatającym, jeśli
+\(T\rho(g)=\sigma(g)T\) dla każdego \(g\in G\).
+Izomorfizm reprezentacji to odwracalny operator przeplatający.
+Reprezentację nazywamy wierną, gdy \(\ker\rho=\{e\}\), czyli gdy
+tylko \(e\) działa jak identyczność na całej przestrzeni.
+Reprezentacja trywialna ma natomiast działanie
+\(\rho(g)=\operatorname{id}_V\) dla wszystkich \(g\in G\).
+\end{definicja}
+Odwracalny operator przeplatający \(T\) daje
+\(\sigma(g)=T\rho(g)T^{-1}\), więc równoważne reprezentacje
+różnią się jedynie identyfikacją przestrzeni. Rozwiniemy tę
+obserwację w Rozdziale~\ref{aa:ch:schur-characters}.
+Wierność i nieprzywiedlność są różnymi cechami: pierwsza opisuje
+jądro homomorfizmu, druga niezmiennicze podprzestrzenie.
+
+\begin{definicja}[Reprezentacja permutacyjna i regularna]
+\label{tr:def:permutation-regular}
+Niech \(K\) będzie ciałem, a grupa \(G\) niech działa z lewej
+strony na skończonym zbiorze \(X\).
+Na przestrzeni funkcji \(K^X=\{f:X\to K\}\) z działaniami
+punktowymi i z bazą
+\(\{e_x:x\in X\}\), gdzie \(e_x(y)=1_K\) dla \(y=x\) i \(0\)
+dla \(y\ne x\),
+definiujemy \(\rho(g)e_x=e_{gx}\), przedłużając liniowo.
+Jest to reprezentacja permutacyjna; dla skończonej grupy \(G\)
+i \(X=G\) z działaniem
+\(g\cdot h=gh\) otrzymujemy lewą reprezentację regularną.
+\end{definicja}
+Ponieważ \(g(hx)=(gh)x\), mamy \(\rho(g)\rho(h)e_x=\rho(gh)e_x\);
+ponadto \(\rho(e)e_x=e_x\), a \(\rho(g^{-1})\) jest odwrotnością
+\(\rho(g)\). Równości zachodzą na bazie, zatem na całej przestrzeni.
+Nie jest potrzebne założenie o charakterystyce ciała.
 \begin{przyklad}[Reprezentacja znaku]\label{aa:prz:sign-rep}
-Niech $G=S_3$, $K=\mathbb Q$, $V=\mathbb Q$.
+Niech \(G=S_3\) będzie grupą permutacji zbioru \(\{1,2,3\}\),
+\(K=\mathbb Q\), \(V=\mathbb Q\).
 Definiujemy $\rho(\sigma)(v)=\operatorname{sgn}(\sigma)v$.
 Ponieważ znak iloczynu permutacji jest iloczynem znaków,
 $\rho$ jest homomorfizmem. Każda podprzestrzeń jednowymiarowego
 $V$ jest zerowa albo równa $V$, zatem reprezentacja jest
 nieprzywiedlna. Nie jest trywialna: transpozycja działa jako $-1$.
+Nie jest jednak wierna: \(\rho(\sigma)=\operatorname{id}_V\)
+dokładnie wtedy, gdy \(\operatorname{sgn}(\sigma)=1\), zatem jej
+jądrem jest grupa permutacji parzystych \(A_3\) zawierająca trzy elementy.
 \end{przyklad}
 \begin{przyklad}[Reprezentacja permutacyjna i rozkład]\label{aa:prz:permutation-rep}
 Niech $S_3$ permutuje bazę $e_1,e_2,e_3$ przestrzeni $\mathbb Q^3$.
 Wówczas $L=\mathbb Q(e_1+e_2+e_3)$ jest niezmiennicza.
 Także $W=\{(x_1,x_2,x_3):x_1+x_2+x_3=0\}$ jest niezmiennicza,
 gdyż permutacja nie zmienia sumy współrzędnych.
-Jest ona dwuwymiarowa: wektory $a=e_1-e_2$ i
-$b=e_2-e_3$ leżą w $W$ i tworzą jej bazę, ponieważ
-$(u,v,w)=(u)a+(-w)b$ dla każdego $(u,v,w)\in W$.
-Każdy $v=(x_1,x_2,x_3)$ zapisujemy jako
-$v=\frac{x_1+x_2+x_3}{3}(1,1,1)+w$, gdzie $w\in W$.
+Wektory \(a=e_1-e_2\) i \(b=e_2-e_3\) leżą w \(W\).
+Jeśli \((u_1,u_2,u_3)\in W\), to \(u_2=-u_1-u_3\),
+a więc \((u_1,u_2,u_3)=u_1a-u_3b\). Ponadto z
+\(\lambda a+\mu b=(\lambda,-\lambda+\mu,-\mu)=0\)
+pierwsza i trzecia współrzędna dają \(\lambda=\mu=0\).
+Zatem \((a,b)\) jest bazą \(W\), a \(\dim_{\mathbb Q}W=2\).
+Dla dowolnego \(v=(x_1,x_2,x_3)\) kładziemy
+\(m=(x_1+x_2+x_3)/3\) i \(w=v-m(1,1,1)\).
+Suma współrzędnych \(w\) jest równa \(x_1+x_2+x_3-3m=0\),
+czyli \(w\in W\), oraz \(v=m(1,1,1)+w\).
 Ponadto $L\cap W=0$: jeżeli $t(1,1,1)\in W$, to
 $3t=0$ w $\mathbb Q$, a więc $t=0$.
 Stąd $\mathbb Q^3=L\oplus W$.
@@ -52,10 +148,12 @@ Pokażemy też, że podreprezentacja na $W$ jest
 nieprzywiedlna nad $\mathbb Q$. Trójcykl
 $g=(1\;2\;3)$ przekształca $a$ w $b$, a $b$ w
 $-a-b$. Macierz $\rho(g)|_W$ w bazie $(a,b)$ ma więc
-postać
+postać podaną poniżej. W zapisie \(I_2\) oznacza macierz
+jednostkową rozmiaru dwa, \(t\) zmienną wielomianu, a
+\([\rho(g)|_W]_{(a,b)}\) macierz ograniczenia w bazie \((a,b)\).
 \[
 \begin{pmatrix}0&-1\\1&-1\end{pmatrix},
-\qquad \det(TI-\rho(g)|_W)=T^2+T+1.
+\qquad \det(tI_2-[\rho(g)|_W]_{(a,b)})=t^2+t+1.
 \]
 Ten wielomian nie ma pierwiastka wymiernego: jego
 wyróżnik jest równy $-3$, a kwadrat liczby wymiernej
@@ -70,14 +168,14 @@ a nie tylko dwa abstrakcyjne składniki.
 \end{przyklad}
 \section{Uśrednianie projekcji}
 
-\noindent\emph{Powiązania tematyczne w Bibliotece matematycznej:} \atlasref{LA-19::prz:lin16-no-invariant-complement}{LA-18: przykład braku niezmienniczego dopełnienia pojedynczego operatora (dla porównania z twierdzeniem Maschkego)}.
+\noindent\emph{Powiązania tematyczne w Bibliotece matematycznej:} \atlasref{LA-19::prz:lin16-no-invariant-complement}{LA-19: przykład braku niezmienniczego dopełnienia pojedynczego operatora (dla porównania z twierdzeniem Maschkego)}.
 
 Jeżeli $W$ jest niezmiennicza, dowolne liniowe dopełnienie
 $U$ nie musi być niezmiennicze. Dla grupy skończonej
 można poprawić rzut na $W$, uśredniając jego sprzężenia.
 \begin{twierdzenie}[Maschke]\label{aa:tw:maschke}
 Niech $G$ będzie grupą skończoną, $K$ ciałem takim, że
-$\operatorname{char}K$ nie dzieli $|G|$, a $\rho:G\to
+\(|G|\cdot 1_K\ne0\), a $\rho:G\to
 \operatorname{GL}_K(V)$ reprezentacją na skończenie wymiarowej
 przestrzeni $V$. Dla każdej podprzestrzeni $G$-niezmienniczej
 $W\subseteq V$ istnieje podprzestrzeń $G$-niezmiennicza $U$
@@ -86,7 +184,7 @@ jest sumą prostą reprezentacji nieprzywiedlnych.
 \end{twierdzenie}
 \begin{proof}
 Wybierzmy bazę $W$ i uzupełnijmy ją do bazy $V$.
-Rzut liniowy $p:V\to W$ określony przez $p(w)=w$ dla $w\in W$
+Rzut liniowy \(p:V\to V\) o obrazie \(W\), określony przez $p(w)=w$ dla $w\in W$
 oraz $p(u)=0$ na pozostałych wektorach bazy istnieje i spełnia
 $p|_W=\operatorname{id}_W$.
 Ponieważ $|G|\cdot1_K\ne0$, element $|G|\cdot1_K$ ma
@@ -100,7 +198,9 @@ $K$-liniowa, ponieważ każdy operator
 $\rho(g)p\rho(g)^{-1}$ jest $K$-liniowy.
 Jeśli $w\in W$, to $\rho(g)^{-1}w\in W$, więc
 $\rho(g)p\rho(g)^{-1}w=w$. Sumując $|G|$ równych składników,
-dostajemy $P(w)=w$. W szczególności $P^2=P$.
+dostajemy \(P(w)=w\). W połączeniu z \(P(V)\subseteq W\)
+daje to \(P(V)=W\). Dla każdego \(v\in V\) mamy wtedy
+\(P(P(v))=P(v)\), czyli \(P^2=P\).
 Dla $h\in G$ przekształcamy sumę przez podstawienie $k=hg$:
 \[
 \rho(h)P\rho(h)^{-1}=
@@ -123,12 +223,17 @@ $\dim V$, więc stosujemy do nich założenie indukcyjne.
 \end{proof}
 \begin{przyklad}[Dlaczego założenie o charakterystyce jest konieczne]
 \label{aa:prz:maschke-counter}
-Niech $K=\mathbb F_2$, $G=C_2=\{e,s\}$ i $V=K^2$.
+Niech \(K=\mathbb F_2\), \(G=C_2=\{e,s\}\) będzie grupą
+cykliczną rzędu dwa (ogólnie \(C_n\) oznacza grupę cykliczną
+rzędu \(n\ge1\)), a \(V=K^2\).
 Definiujemy $\rho(s)=\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
 W charakterystyce $2$ kwadrat tej macierzy jest jednostkowy,
 więc otrzymujemy reprezentację $C_2$. Prosta $W=Ke_1$
 jest niezmiennicza. Gdyby istniało niezmiennicze dopełnienie,
-musiałoby być prostą $K(e_2+ae_1)$ dla pewnego $a\in K$.
+musiałoby być prostą różną od \(Ke_1\). Wektor ją rozpinający
+ma niezerową współrzędną przy \(e_2\), dlatego po przeskalowaniu
+do współczynnika \(1_K\) otrzymujemy prostą \(K(e_2+ae_1)\)
+dla pewnego \(a\in K\).
 Jednak $\rho(s)(e_2+ae_1)=e_2+(a+1)e_1$ nie należy do tej
 samej prostej: współczynnik przy $e_2$ wymusza skalar $1$,
 a wtedy $a+1\ne a$. Dopełnienie nie istnieje.
@@ -144,12 +249,15 @@ Podprzestrzenie
 L=K(1,1,1),\qquad
 W=\{(a,b,c)\in K^3:a+b+c=0\}
 \]
-są $G$-niezmiennicze. Mają wymiary odpowiednio $1$ i $2$.
+są \(G\)-niezmiennicze. Wektor \((1,1,1)\) jest niezerowy,
+więc \(\dim_K L=1\). Z kolei \(W\) jest jądrem niezerowego
+funkcjonału \((a,b,c)\mapsto a+b+c\), stąd \(\dim_K W=2\).
 Jeżeli $t(1,1,1)\in W$, to $3t=t=0$ w $K$,
-więc $L\cap W=0$ i $V=L\oplus W$.
+więc \(L\cap W=0\). Suma tych podprzestrzeni ma wymiar \(1+2=3\),
+czyli \(V=L\oplus W\).
 Zdefiniujmy średnią operatorów działania
 $R_G=\frac1{|G|}\sum_{h\in G}\rho(h)$. Ponieważ
-$1/3=1$ w $\mathbb F_2$, mamy
+\(1/3=(3\cdot1_K)^{-1}=1_K\) w \(\mathbb F_2\), mamy
 \[
 R_G(a,b,c)=(a,b,c)+(c,a,b)+(b,c,a)
 =(a+b+c)(1,1,1).
@@ -157,15 +265,18 @@ R_G(a,b,c)=(a,b,c)+(c,a,b)+(b,c,a)
 Jest to rzut na $L$ wzdłuż $W$.
 
 Pokażmy ponadto, że $W$ jest nieprzywiedlna. Wektory
-$a=e_1+e_2$ i $b=e_2+e_3$ tworzą bazę $W$.
-Ponieważ $g a=b$ i $g b=e_3+e_1=a+b$, macierz
-$g|_W$ w bazie $(a,b)$ wynosi
+\(u=e_1+e_2\) i \(v=e_2+e_3\) leżą w \(W\).
+Są liniowo niezależne, bo z \(\lambda u+\mu v=0\) pierwsza
+i trzecia współrzędna dają \(\lambda=\mu=0\). Tworzą więc bazę
+dwuwymiarowej przestrzeni \(W\).
+Ponieważ \(\rho(g)u=v\) i \(\rho(g)v=e_3+e_1=u+v\), macierz
+\(\rho(g)|_W\) w bazie \((u,v)\) wynosi
 \[
 \begin{pmatrix}0&1\\1&1\end{pmatrix},
-\qquad \det(TI-g|_W)=T^2+T+1.
+\qquad \det(tI_2-[\rho(g)|_W]_{(u,v)})=t^2+t+1.
 \]
-Wielomian $T^2+T+1$ nie ma pierwiastka w $\mathbb F_2$,
-bo przy $T=0$ i $T=1$ przyjmuje wartość $1$.
+Wielomian \(t^2+t+1\) nie ma pierwiastka w \(\mathbb F_2\),
+bo przy \(t=0\) i \(t=1\) przyjmuje wartość \(1\).
 Gdyby $W$ zawierała niezerową właściwą podprzestrzeń
 $G$-niezmienniczą, byłaby nią prosta stabilna względem $g$,
 a więc istniałaby wartość własna w $K$; sprzeczność.
@@ -177,7 +288,8 @@ w charakterystyce $2$, która nie dzieli rzędu grupy $C_3$.
 \label{aa:prop:involution-projectors}
 Niech $K$ będzie ciałem, w którym $2\cdot1_K\ne0$, niech
 $V$ będzie skończenie wymiarową przestrzenią wektorową nad $K$,
-a $T\in\operatorname{GL}_K(V)$ operatorem spełniającym $T^2=I$.
+a \(T\in\operatorname{GL}_K(V)\) operatorem spełniającym
+\(T^2=I\), gdzie \(I=\operatorname{id}_V\).
 Wtedy operatory $P_+=(I+T)/2$ i $P_-=(I-T)/2$ są rzutami,
 a przestrzeń $V$ jest sumą prostą przestrzeni
 $V_+=\ker(T-I)$ oraz $V_-=\ker(T+I)$.
@@ -193,8 +305,14 @@ Ponieważ $2$ ma odwrotność w $K$, wynika stąd
 $P_+^2=P_+$ oraz $P_-^2=P_-$.
 Ponadto $P_++P_-=I$ i
 $P_+P_-=(I-T^2)/4=0$.
-Dla każdego $v$ mamy $T(P_+v)=P_+v$ i
-$T(P_-v)=-P_-v$, gdyż $T$ komutuje z wielomianami od $T$.
+Ponadto
+\[
+TP_+=\tfrac12(T+T^2)=\tfrac12(I+T)=P_+,
+\qquad
+TP_-=\tfrac12(T-T^2)=\tfrac12(T-I)=-P_-.
+\]
+Zatem dla każdego \(v\in V\) mamy \(T(P_+v)=P_+v\)
+i \(T(P_-v)=-P_-v\).
 Stąd $\operatorname{im}P_+\subseteq V_+$ i
 $\operatorname{im}P_-\subseteq V_-$.
 Jeżeli $w\in V_+$, to $P_+w=(w+w)/2=w$;
@@ -216,7 +334,8 @@ $((x+y)/2,(x+y)/2)$, a drugi na
 $((x-y)/2,(y-x)/2)$.
 Ich obrazy to odpowiednio $\mathbb Q(1,1)$ i
 $\mathbb Q(1,-1)$; otrzymujemy w sposób wykonawczy
-rozkład z Przykładu~\ref{aa:prz:maschke-explicit}.
+rozkład, który poniżej wyprowadzimy niezależnie w
+Przykładzie~\ref{aa:prz:maschke-explicit}.
 W charakterystyce dwa operatory $P_\pm$ nie są
 zdefiniowane: nie istnieje element $1/2$ w ciele.
 \end{przyklad}
@@ -226,22 +345,39 @@ zdefiniowane: nie istnieje element $1/2$ w ciele.
 Dla grupy skończonej $G$ i ciała $K$ algebra $K[G]$ jest
 $K$-przestrzenią wektorową z bazą formalnych symboli $[g]$,
 $g\in G$, z mnożeniem określonym przez $[g][h]=[gh]$
-i przedłużonym dwuliniowo. Elementem jednostkowym jest $[e]$.
+i przedłużonym dwuliniowo. Elementem jednostkowym jest \( [e]\).
+Dla \(g,h,k\in G\) mamy \(([g][h])[k]=[(gh)k]=[g(hk)]=[g]([h][k])\),
+a przez trójliniowość jest to równość dla dowolnych trzech
+elementów algebry. Jest więc to algebra łączna z jedynką.
+Skalary osadzamy centralnie przez \(a\mapsto a[e]\), ponieważ
+dla \(a\in K\), \(g\in G\) mamy
+\((a[e])[g]=a[g]=[g](a[e])\), a następnie stosujemy liniowość.
 \end{definicja}
 \begin{stwierdzenie}[Reprezentacje jako moduły]\label{aa:prop:rep-modules}
-Dla ustalonych $G,K$ struktury reprezentacji $G$ na
-$K$-przestrzeni $V$ są we wzajemnie jednoznacznej odpowiedniości
-ze strukturami lewego $K[G]$-modułu na $V$, których działanie
+Niech \(G\) będzie grupą skończoną, \(K\) ciałem, a \(V\)
+przestrzenią wektorową nad \(K\). Struktury reprezentacji \(G\) na \(V\) są we wzajemnie jednoznacznej odpowiedniości
+ze strukturami unitalnego lewego \(K[G]\)-modułu na \(V\), których działanie
 $K$ jest zwykłym mnożeniem przez skalary.
 \end{stwierdzenie}
 \begin{proof}
 Dla reprezentacji $\rho$ określamy
 $(\sum_g a_g[g])v=\sum_g a_g\rho(g)v$.
 Jest to dobrze określone, ponieważ każdy element $K[G]$
-ma jednoznaczne współczynniki. Rozdzielność wynika z liniowości,
-a łączność z równości $\rho(g)\rho(h)=\rho(gh)$;
-$[e]$ działa identycznościowo. Odwrotnie, z działania
-$K[G]$ bierzemy $\rho(g)v=[g]v$. Ponieważ $[g][g^{-1}]=[e]$,
+ma jednoznaczne współczynniki. Rozdzielność względem obu zmiennych
+wynika z liniowości operatorów i sum. Jeśli
+\(a=\sum_g a_g[g]\), \(b=\sum_h b_h[h]\), to dla \(v\in V\)
+\[
+ \begin{aligned}
+ a(bv)&=\sum_{g,h}a_gb_h\rho(g)\rho(h)v\\
+ &=\sum_{g,h}a_gb_h\rho(gh)v=(ab)v.
+ \end{aligned}
+\]
+Jedynka \([e]\) działa jak identyczność, zaś \(c[e]\) działa
+przez mnożenie przez \(c\in K\). Odwrotnie, z działania
+\(K[G]\) bierzemy \(\rho(g)v=[g]v\). Liniowość względem dodawania
+jest własnością działania modułu, a dla \(c\in K\)
+\([g](cv)=[g]((c[e])v)=(c[e])([g]v)=c([g]v)\),
+gdyż \(c[e]\) jest centralny. Ponieważ \([g][g^{-1}]=[e]\),
 operator $\rho(g)$ jest odwracalny, a reguła mnożenia daje
 homomorfizm grup. Obie konstrukcje są wzajemnie odwrotne.
 \end{proof}
@@ -258,10 +394,9 @@ z^2=[s]^2-2[s][e]+[e]^2=[e]+[e]=0,
 gdyż $s^2=e$ i $2=0$ w $\mathbb F_2$.
 Jednocześnie $z\ne0$, ponieważ $[s]$ i $[e]$
 są odrębnymi wektorami bazy $K[G]$.
-Niezerowy element nilpotentny nie świadczy sam w sobie
-o braku półprostoty dowolnego pierścienia nieprzemiennego.
-W naszym konkretnym przypadku możemy jednak wykazać
-brak niezmienniczego dopełnienia bez takiego wnioskowania.
+Sam niezerowy element nilpotentny nie wystarcza do wykazania
+braku niezmienniczego dopełnienia. Uzasadnimy to bezpośrednio
+dla naszego konkretnego przykładu.
 Lewy moduł regularny $K[G]$ jest dwuwymiarowy, a mnożenie
 przez $[s]$ zamienia wektory bazy $[e]$ i $[s]$.
 Prosta $W=K([e]+[s])$ jest niezmiennicza, ponieważ
@@ -301,20 +436,31 @@ sumą prostą reprezentacji nieprzywiedlnych, jest ponownie
 sumą takich reprezentacji. Istotnie, jeśli
 $V=S_1\oplus\cdots\oplus S_r$ z $S_i$ nieprzywiedlnymi,
 a $q:V\to V/W$ jest homomorfizmem ilorazowym, to
-obrazy $q(S_i)$ są zerowe albo nieprzywiedlne.
-Z nich wybieramy maksymalną rodzinę, której suma jest
-prosta. Jeżeli obraz $q(S_i)$ nie został wybrany i nie
+każde ograniczenie \(q|_{S_i}:S_i\to q(S_i)\) jest
+operatorem przeplatającym. Jego jądro jest niezmiennicze
+w \(S_i\), więc jeśli \(q(S_i)\ne0\), to jądro jest zerowe
+i ograniczenie jest izomorfizmem na obraz. Niezerowa właściwa
+podprzestrzeń niezmiennicza w obrazie miałaby przez ten izomorfizm
+niezerowy właściwy niezmienniczy przeciwobraz, co jest sprzeczne
+z nieprzywiedlnością \(S_i\). Obrazy są więc zerowe albo nieprzywiedlne.
+Spośród niezerowych obrazów wybieramy maksymalną rodzinę,
+której suma jest prosta (istnieje, bo rodzina jest skończona). Jeżeli niezerowy obraz $q(S_i)$ nie został wybrany i nie
 można go do tej rodziny dołączyć, przecina on niezerowo
 sumę wybranych obrazów. Nieprzywiedlność $q(S_i)$
 sprawia, że cały ten obraz należy już do owej sumy.
 Maksymalna suma zawiera więc wszystkie obrazy $q(S_i)$,
 a zatem jest równa $V/W$, gdyż te obrazy generują iloraz.
-Każdy niezerowy $q(S_i)$ jest obrazem
-$S_i$ przez izomorfizm (jądro ograniczenia jest
-podreprezentacją nieprzywiedlnej reprezentacji $S_i$).
-Wybór odpowiednich $S_i$ daje więc podprzestrzeń
-$U\subseteq V$ taką, że $q|_U:U\to V/W$ jest
-izomorfizmem reprezentacji. Wtedy $V=W\oplus U$.
+Niech \(J\subseteq\{1,\ldots,r\}\) będzie zbiorem indeksów
+niezerowych obrazów wybranej rodziny. Określamy
+\(U=\bigoplus_{j\in J}S_j\). Jest to podprzestrzeń niezmiennicza.
+Dla \(u=\sum_{j\in J}u_j\in U\) z \(q(u)=0\) mamy
+\(\sum_{j\in J}q(u_j)=0\); ponieważ suma obrazów jest prosta,
+każdy \(q(u_j)=0\). Ograniczenia \(q|_{S_j}\) są różnowartościowe,
+więc każdy \(u_j=0\). Zatem \(q|_U\) jest różnowartościowe,
+a surjektywne jest dlatego, że wybrane obrazy generują \(V/W\).
+Dla dowolnego \(v\in V\) wybieramy \(u\in U\) o \(q(u)=q(v)\),
+wtedy \(v-u\in\ker q=W\). Stąd \(V=W+U\), zaś z różnowartościowości
+\(q|_U\) wynika \(W\cap U=0\). Otrzymujemy \(V=W\oplus U\).
 
 
 Dla implikacji $3\Rightarrow1$ wygodniejsza jest
@@ -328,31 +474,28 @@ $\rho(h)u=u$, bo mnożenie z lewej permutuje elementy $G$.
 Zatem $W=Ku$ jest jednowymiarową podreprezentacją.
 
 Gdyby $W$ miała niezmiennicze dopełnienie $U$,
-rzut $P:V=W\oplus U\to W$ wzdłuż $U$ byłby
-$G$-równoważny: dla $w\in W$ i $v\in U$
-mamy $P(\rho(h)(w+v))=\rho(h)w=\rho(h)P(w+v)$.
+rzut \(P:V\to W\) wzdłuż \(U\) byłby
+operatorem przeplatającym: dla $w\in W$ i $v\in U$
+mamy \(P(\rho(h)(w+v))=\rho_W(h)w=\rho_W(h)P(w+v)\).
 Ponieważ $[g]=\rho(g)[e]$ i działanie $G$ na $W$
 jest trywialne, istnieje $a\in K$ takie, że
-$P([g])=\rho(g)P([e])=au$ dla wszystkich $g\in G$.
+\(P([g])=\rho_W(g)P([e])=au\) dla wszystkich $g\in G$.
 Wobec tego
 $P(u)=\sum_gP([g])=(|G|\cdot1_K)au=0$.
 Ale $P|_W=\operatorname{id}_W$, więc $P(u)=u\ne0$:
 sprzeczność.
 
-Gdyby zachodził warunek 3, to reprezentacja regularna
-byłaby sumą nieprzywiedlnych reprezentacji. W takim
-rozkładzie każda podreprezentacja ma niezmiennicze
-dopełnienie, co wynika ze struktury modułu półprostego.
-Ponieważ dla konkretnej podreprezentacji $W$ wykazaliśmy
-brak dopełnienia, warunek 3 również nie może zachodzić,
-na mocy wykazanej już implikacji $3\Rightarrow2$.
+Wykazaliśmy zatem, że przy \(|G|\cdot 1_K=0\) warunek 2
+nie zachodzi dla reprezentacji regularnej i jej podreprezentacji \(W\).
+Na mocy wykazanej już implikacji \(3\Rightarrow2\)
+nie może zachodzić także warunek 3.
 Stąd $3\Rightarrow1$, co kończy dowód.
 \end{proof}
 
 \section{Dodatkowa kontrola założeń i przykład rozkładu}
 \begin{uwaga}[Znaczenie charakterystyki]\label{aa:rem:maschke-char}
-Zapis $\operatorname{char}K\nmid |G|$ w Twierdzeniu~\ref{aa:tw:maschke}
-oznacza, że $|G|\cdot1_K\ne0$. Dla charakterystyki zero
+Warunek \(|G|\cdot 1_K\ne0\) w Twierdzeniu~\ref{aa:tw:maschke}
+określa, że liczba elementów grupy ma odwracalny obraz w ciele. Dla charakterystyki zero
 warunek jest spełniony automatycznie; dla charakterystyki
 pierwszej $p$ oznacza $p\nmid|G|$. Bez tego warunku
 nie wolno dzielić przez $|G|$ w definicji operatora $P$.
@@ -363,8 +506,9 @@ nie jest wyłącznie techniczny: teza o dopełnieniu może zawieść.
 \label{aa:prz:maschke-explicit}
 Niech $G=C_2=\{e,s\}$, $K=\mathbb Q$ i niech
 $\rho(s)(x,y)=(y,x)$ na $V=\mathbb Q^2$.
-Wektory $u=(1,1)$ i $v=(1,-1)$ są liniowo niezależne,
-a $\rho(s)u=u$, $\rho(s)v=-v$. Dlatego
+Wektory \(u=(1,1)\) i \(v=(1,-1)\) są liniowo niezależne,
+bo wyznacznik macierzy o tych kolumnach wynosi \(-2\ne0\) w \(\mathbb Q\).
+Ponadto $\rho(s)u=u$, $\rho(s)v=-v$. Dlatego
 $V=\mathbb Qu\oplus\mathbb Qv$ jest sumą dwóch
 nieprzywiedlnych reprezentacji jednowymiarowych.
 Dla dowolnego $(x,y)$ współczynniki tego rozkładu wynoszą
@@ -393,7 +537,7 @@ $|G|\cdot1_K\ne0$, oraz $\rho:G\to\operatorname{GL}_K(V)$
 reprezentacją na przestrzeni wektorowej $V$ nad $K$ (niekoniecznie
 skończenie wymiarowej). Niech
 $V^G=\{v\in V:\rho(g)v=v\ \text{dla każdego }g\in G\}$.
-Wówczas operator
+Wówczas operator \(R_G:V\to V\)
 \[
 R_G(v)=\frac1{|G|}\sum_{g\in G}\rho(g)v
 \]
@@ -418,7 +562,7 @@ i $R_G^2=R_G$. Każdy $v\in V$ rozkłada się na
 $R_G(v)+(v-R_G(v))$, przy czym drugi składnik należy
 do jądra, ponieważ $R_G(v-R_G(v))=0$.
 Przecięcie obrazu i jądra jest zerowe, ponieważ $R_G$
-działa na swoim obrazie identycznościowo.
+działa na swoim obrazie jak identyczność.
 Wreszcie $R_G\rho(h)=R_G$ (podstawienie $k=gh$),
 więc jądro jest niezmiennicze; obraz składa się z wektorów
 stałych, a zatem również jest niezmienniczy.
@@ -426,13 +570,15 @@ stałych, a zatem również jest niezmienniczy.
 
 \begin{wniosek}[Dokładność brania wektorów niezmienniczych]
 \label{aa:cor:invariants-exact}
-Niech $G$ będzie grupą skończoną, $K$ ciałem takim, że
-$|G|\cdot1_K\ne0$, a
+Niech \(G\) będzie grupą skończoną, \(K\) ciałem takim, że
+\(|G|\cdot1_K\ne0\), a \(U,V,W\) reprezentacjami \(G\) nad \(K\)
+o działaniach odpowiednio \(\rho_U,\rho_V,\rho_W\).
+Niech
 \[
 0\longrightarrow U\xrightarrow{\,i\,}V
  \xrightarrow{\,q\,}W\longrightarrow0
 \]
-krótkim ciągiem dokładnym reprezentacji $G$ nad $K$:
+będzie krótkim ciągiem dokładnym reprezentacji \(G\) nad \(K\):
 $i$ jest różnowartościowym operatorem przeplatającym,
 $q$ jest surjektywnym operatorem przeplatającym oraz
 $\operatorname{im}i=\ker q$. Wtedy ciąg
@@ -455,8 +601,9 @@ Stąd $\ker(q|_{V^G})=i(U^G)$.
 
 Pozostaje surjektywność ostatniej strzałki. Niech $w\in W^G$.
 Surjektywność $q$ pozwala wybrać $v\in V$ z $q(v)=w$.
-Uśredniając według Stwierdzenia~\ref{aa:prop:reynolds-vectors},
-otrzymujemy $R_G^V(v)\in V^G$. Ponieważ $q$ przeplata
+Oznaczmy przez \(R_G^V\) operator uśredniania w reprezentacji
+\(V\), zdefiniowany w Stwierdzeniu~\ref{aa:prop:reynolds-vectors}.
+Mamy \(R_G^V(v)\in V^G\). Ponieważ $q$ przeplata
 działania, suma skończona spełnia
 \[
 q(R_G^V(v))=\frac1{|G|}\sum_{g\in G}q(\rho_V(g)v)
@@ -473,12 +620,17 @@ Rozważmy reprezentację regularną $K[G]$ z
 Przykładu~\ref{aa:prz:group-algebra-modular} oraz homomorfizm
 $G$-modułów $\varepsilon:K[G]\to K$ określony wzorem
 $\varepsilon(a[e]+b[s])=a+b$, gdzie $G$ działa na $K$
-trywialnie. Mapa $\varepsilon$ jest surjektywna, gdyż
-$\varepsilon([e])=1$. Wektor $a[e]+b[s]$ jest niezmienniczy
+trywialnie. Odwzorowanie \(\varepsilon\) jest liniowe.
+Dla \(h,g\in G\) mamy
+\(\varepsilon(\rho(h)[g])=\varepsilon([hg])=1=\varepsilon([g])\),
+więc przez liniowość przeplata działanie regularne z trywialnym.
+Jego jądro jest zatem podprzestrzenią niezmienniczą:
+dla \(v\in\ker\varepsilon\) mamy \(\varepsilon(\rho(h)v)=\varepsilon(v)=0\).
+Odwzorowanie jest surjektywne, gdyż \(\varepsilon([e])=1\). Wektor $a[e]+b[s]$ jest niezmienniczy
 wtedy i tylko wtedy, gdy $a=b$, zatem
 $K[G]^G=K([e]+[s])$. Jednak
 $\varepsilon([e]+[s])=1+1=0$ w $\mathbb F_2$, więc
-$\varepsilon:K[G]^G\to K^G=K$ jest mapą zerową,
+$\varepsilon:K[G]^G\to K^G=K$ jest odwzorowaniem zerowym,
 a nie surjekcją. Mimo dokładności ciągu
 $0\to\ker\varepsilon\to K[G]\xrightarrow{\varepsilon}K\to0$
 ciąg jego niezmienników nie jest dokładny na końcu.
@@ -487,9 +639,12 @@ ciąg jego niezmienników nie jest dokładny na końcu.
 \begin{przyklad}[Średnia współrzędnych w reprezentacji permutacyjnej]
 \label{aa:prz:reynolds-permutation}
 Niech $G=S_3$ działa na $V=\mathbb Q^3$ przez permutowanie
-współrzędnych. Dla $v=(a,b,c)$ każda z liczb $a,b,c$
-występuje dokładnie dwa razy na każdej pozycji w sześciu
-wektorach $\rho(g)v$. Dlatego
+współrzędnych. Dla \(v=(a,b,c)\) ustalmy współrzędną wejściową
+oraz pozycję wyjściową. Istnieją dokładnie \(2!=2\) permutacje
+przenoszące wybraną współrzędną na tę pozycję, gdyż dowolnie
+permutują dwie pozostałe współrzędne. Liczymy według indeksów,
+także jeśli wartości \(a,b,c\) się powtarzają.
+Dlatego
 \[
 R_G(a,b,c)=\left(\frac{a+b+c}{3},\frac{a+b+c}{3},
 \frac{a+b+c}{3}\right).
@@ -502,3 +657,4 @@ przykład nad $\mathbb F_2$ z
 \ref{aa:prz:maschke-counter} pokazuje, że nawet istnienie
 niezmienniczego dopełnienia może wtedy zawieść.
 \end{przyklad}
+
