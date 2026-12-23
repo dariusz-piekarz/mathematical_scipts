@@ -65,3 +65,9 @@ rozdziału.
 
 - Termin *fibration* zapisujemy jako **rozwłóknienie**, zamiast „włóknienie”, we wszystkich formach odmiany (rozwłóknienia, rozwłóknieniu, rozwłóknieniem, rozwłóknień, rozwłóknieniom, rozwłóknieniami, rozwłóknieniach).
 - Reguła obowiązuje globalnie w aktualnej treści, nagłówkach, indeksach i opisach. Zachowujemy stabilne identyfikatory, etykiety i historyczne raporty. Nie zmieniamy odrębnych pojęć włókna i wiązki włóknistej.
+
+## Nazwiska i nazwy obiektów matematycznych
+
+- Zgodnie z decyzją użytkownika z 24.12.2026 samo nazwisko stosujemy wyłącznie w odniesieniu do osoby fizycznej. Nie zastępuje ono nazwy obiektu, twierdzenia, metody, konstrukcji ani teorii matematycznej.
+- Piszemy np. „w przestrzeni Banacha”, „twierdzenie Banacha o punkcie stałym”, „nierówność Gronwalla”, „równanie Bernoulliego”, „postać Jordana”, a nie „w Banachu”, „z Gronwalla”, „Bernoulli” lub „Jordan” użytych zamiast nazw matematycznych.
+- Zasada obowiązuje wszystkie skrypty, rozdziały, tytuły, podpisy, plany, przykłady, dowody, audyty i meldunki. Korekty wykonujemy kontekstowo, zachowując znaczenie, stabilne etykiety, ścieżki i historyczne raporty; sprawdzamy ją przy redakcji i kolejnych audytach językowych.

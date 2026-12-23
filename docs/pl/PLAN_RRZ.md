@@ -4,9 +4,9 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 
 ## Materiał już obecny w Atlasie
 - DG-02: krzywe całkowe, przepływy lokalne/maksymalne, prostowanie, pola zależne od czasu. DG-12/13/18: transport równoległy, geodezyjne, przepływ gradientowy i rozmaitości trajektorii.
-- TS-01/02/03/04/05/06/07: macierzowa stabilność Lapunowa, Stein, sterowalność/obserwowalność, Gramiany, wymuszenie i wariacja stałych, Riccati; RRZ stosuje te narzędzia, nie powiela pełnej teorii sterowania.
-- LA-20/21: Jordan i funkcje macierzy. AZ1-33: holomorficzne RRZ, zależność od danych, monodromia i Frobenius. DA-05: Picard–Vessiot i teoria Galois.
-- RTPC-03/17/18/22/28: ciągłość bezwzględna, różniczkowanie Banacha, twierdzenia lokalne, Bochner, wektorowe Sobolewa. FSG-04: funkcjonały wypukłe i rachunek wariacyjny. PDE-02/23/25: charakterystyki, Hamilton–Jacobi i eksplozja. DT-24/25: transformata Laplace'a i jej odwrócenie.
+- TS-01/02/03/04/05/06/07: macierzowa stabilność Lapunowa, równania Steina, sterowalność/obserwowalność, Gramiany, wymuszenie i wariacja stałych, równania Riccatiego; RRZ stosuje te narzędzia, nie powiela pełnej teorii sterowania.
+- LA-20/21: postać Jordana i funkcje macierzy. AZ1-33: holomorficzne RRZ, zależność od danych, monodromia i metoda Frobeniusa. DA-05: teoria Picarda–Vessiota i teoria Galois.
+- RTPC-03/17/18/22/28: ciągłość bezwzględna, różniczkowanie w przestrzeniach Banacha, twierdzenia lokalne, całka Bochnera, przestrzenie Sobolewa funkcji o wartościach wektorowych. FSG-04: funkcjonały wypukłe i rachunek wariacyjny. PDE-02/23/25: charakterystyki, równania Hamiltona–Jacobiego i eksplozja. DT-24/25: transformata Laplace'a i jej odwrócenie.
 - Brak odrębnego aktywnego tomu RRZ. Zasadniczy wykład zachowuje ciągłość logiczną przez precyzyjne odwołania do tych narzędzi; nie powtarza całych teorii.
 
 ## Zatwierdzony układ
@@ -14,35 +14,35 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 |---|---|---|
 | RRZ-01 | Pojęcia, zagadnienie Cauchy'ego i redukcja rzędu | odbiór matematyczny i standardy zakończone |
 | RRZ-02 | Równania o zmiennych rozdzielonych i autonomiczne skalarne | odbiór matematyczny i standardy zakończone |
-| RRZ-03 | Liniowe I rzędu, czynnik całkujący, Bernoulli i Riccati | odbiór matematyczny i standardy zakończone |
+| RRZ-03 | Liniowe równania I rzędu, czynnik całkujący, równania Bernoulliego i Riccatiego | odbiór matematyczny i standardy zakończone |
 | RRZ-04 | Równania zupełne, czynniki całkujące i jednorodne | odbiór matematyczny i standardy zakończone |
-| RRZ-05 | Clairaut i Lagrange, rozwiązania osobliwe, redukcja rzędu | odbiór matematyczny i standardy zakończone |
-| RRZ-06 | Równanie całkowe, Picard–Lindelöf i iteracje Picarda | odbiór matematyczny i standardy zakończone |
-| RRZ-07 | Peano, Carathéodory, Osgood i niejednoznaczność | odbiór matematyczny i standardy zakończone |
+| RRZ-05 | Równania Clairauta i Lagrange’a, rozwiązania osobliwe, redukcja rzędu | odbiór matematyczny i standardy zakończone |
+| RRZ-06 | Równanie całkowe, twierdzenie Picarda–Lindelöfa i iteracje Picarda | odbiór matematyczny i standardy zakończone |
+| RRZ-07 | Twierdzenia Peana i Carathéodory’ego, kryterium Osgooda i niejednoznaczność | odbiór matematyczny i standardy zakończone |
 | RRZ-08 | Przedłużanie, rozwiązania maksymalne, eksplozja | odbiór matematyczny i standardy zakończone |
-| RRZ-09 | Gronwall, porównanie i zależność ciągła od danych | odbiór matematyczny i standardy zakończone |
+| RRZ-09 | Nierówność Gronwalla, porównanie i zależność ciągła od danych | odbiór matematyczny i standardy zakończone |
 | RRZ-10 | Różniczkowalna zależność od danych, równania wariacyjne | odbiór matematyczny i standardy zakończone |
-| RRZ-11 | Równania w Banachu, całka Bochnera i granice teorii | odbiór matematyczny i standardy zakończone |
-| RRZ-12 | Układy liniowe stałe, eksponenta macierzowa i Jordan | plan |
-| RRZ-13 | Układy zmienne, macierz fundamentalna, Abel–Liouville, Peano–Baker | plan |
-| RRZ-14 | Układy niejednorodne, wariacja stałych, operator przejścia, Laplace | plan |
+| RRZ-11 | Równania w przestrzeniach Banacha, całka Bochnera i granice teorii | odbiór matematyczny i standardy zakończone |
+| RRZ-12 | Układy liniowe stałe, wykładnicza macierzowa i postać Jordana | plan |
+| RRZ-13 | Układy zmienne, macierz fundamentalna, wzór Abela–Liouville’a, szereg Peana–Bakera | plan |
+| RRZ-14 | Układy niejednorodne, wariacja stałych, operator przejścia, transformata Laplace’a | plan |
 | RRZ-15 | Liniowe równania wyższych rzędów, wrońskian, redukcja rzędu, równania Eulera–Cauchy’ego | plan |
-| RRZ-16 | Szeregi, punkty regularne i osobliwe, Frobenius, Bessel, Legendre i Airy | plan |
-| RRZ-17 | Floquet, monodromia i stabilność układów nieautonomicznych | plan |
-| RRZ-18 | Liniowe zagadnienia brzegowe, Green i alternatywa Fredholma | plan |
-| RRZ-19 | Sturm–Liouville, widmo, ortogonalność, kompletność i oscylacje | plan |
+| RRZ-16 | Szeregi, punkty regularne i osobliwe, metoda Frobeniusa, równania Bessela, Legendre’a i Airy’ego | plan |
+| RRZ-17 | Teoria Floqueta, monodromia i stabilność układów nieautonomicznych | plan |
+| RRZ-18 | Liniowe zagadnienia brzegowe, funkcja Greena i alternatywa Fredholma | plan |
+| RRZ-19 | Zagadnienie Sturma–Liouville’a, widmo, ortogonalność, kompletność i oscylacje | plan |
 | RRZ-20 | Nieliniowe zagadnienia brzegowe, strzelanie i podstawy metod wariacyjnych | plan |
 | RRZ-21 | Przepływy, portrety fazowe, zbiory niezmiennicze i graniczne | plan |
 | RRZ-22 | Równowagi, linearyzacja i klasyfikacja osobliwości | plan |
 | RRZ-23 | Stabilność Lapunowa i zasada LaSalle'a | plan |
-| RRZ-24 | Rozmaitości stabilne/niestabilne, Hartman–Grobman | plan |
+| RRZ-24 | Rozmaitości stabilne/niestabilne, twierdzenie Hartmana–Grobmana | plan |
 | RRZ-25 | Rozmaitość centralna i redukcja w pobliżu niehiperbolicznej równowagi | plan |
-| RRZ-26 | Układy płaskie, indeks, Poincaré–Bendixson, Bendixson–Dulac | plan |
+| RRZ-26 | Układy płaskie, indeks, twierdzenie Poincarégo–Bendixsona, kryterium Bendixsona–Dulaca | plan |
 | RRZ-27 | Orbity okresowe, odwzorowanie Poincarégo, stabilność cykli | plan |
 | RRZ-28 | Bifurkacje siodło–węzeł, transkrytyczna, widłowa i Hopfa | plan |
-| RRZ-29 | Układy zachowawcze i rozpraszające, Lagrange/Hamilton, całki pierwsze, separatrysy | plan |
-| RRZ-30 | Euler jawny i niejawny: zgodność, stabilność, zbieżność, błąd globalny | plan |
-| RRZ-31 | Runge–Kutta, rząd, estymacja błędu i adaptacja kroku | plan |
+| RRZ-29 | Układy zachowawcze i rozpraszające, równania Lagrange’a i Hamiltona, całki pierwsze, separatrysy | plan |
+| RRZ-30 | Jawna i niejawna metoda Eulera: zgodność, stabilność, zbieżność, błąd globalny | plan |
+| RRZ-31 | Metody Rungego–Kutty, rząd, estymacja błędu i adaptacja kroku | plan |
 | RRZ-32 | Metody Adamsa i BDF, warunki Dahlquista | plan |
 | RRZ-33 | Sztywność, A-stabilność, L-stabilność, metody symplektyczne | plan |
 | RRZ-34 | Numeryczne zagadnienia brzegowe i praktyczne porównanie metod | plan |
@@ -50,5 +50,6 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 Części I (01–05), II (06–11), III (12–17), IV (18–20), V (21–29), VI (30–34). Interaktywne ilustracje szczególnie 02, 08, 21–29, 30–34. Pełne teorie równań ułamkowych, stochastycznych, opóźnionych, PDE, sterowania pozostają osobno. Bez niepotrzebnych specjalizacji.
  
 ## Procedura
-Dwa niezależne audyty matematyczne (trzeci dla cięższych twierdzeń w razie potrzeby), dwa pełne DG-01, E3, R3, S3, naprawy i osobna rewalidacja delty; maksymalnie około 6000 sensownych prób per audyt. Bez automatycznego powtarzania audytów niezmienionych danych. Każda całka także inline ma jawny obszar lub obie granice oraz zmienną i miarę/różniczkę. **Konwencja całkowa zatwierdzona 23 XII, 22:51 CET:** w klasycznej RRZ całki właściwe i niewłaściwe Riemanna z różniczkami dt, dx, dy itd.; zawsze jawne granice/obszar. Jawna miara w całkach Lebesgue’a i Bochnera, gdy ich użycie jest uzasadnione (np. Carathéodory i rozwiązania bezwzględnie ciągłe). Kontrola typów, hipotez, kwantyfikatorów, oznaczeń; wyraźnie rozwinięte dowody i złożone przykłady, bez pozostawiania zadań do rozwiązania. Po każdym odbiorze przejść do następnego rozdziału i meldować potwierdzony wynik, z jednym aktualizowanym PDF-em.
+Uniwersalna zasada językowa Biblioteki: samo nazwisko oznacza osobę fizyczną; dla obiektów matematycznych, metod i wyników stosujemy pełną nazwę (np. przestrzeń Banacha, twierdzenie Banacha o punkcie stałym). Zasada dotyczy wszystkich skryptów, nagłówków, przykładów, planów i meldunków.
+Dwa niezależne audyty matematyczne (trzeci dla cięższych twierdzeń w razie potrzeby), dwa pełne DG-01, E3, R3, S3, naprawy i osobna rewalidacja delty; maksymalnie około 6000 sensownych prób per audyt. Bez automatycznego powtarzania audytów niezmienionych danych. Każda całka także inline ma jawny obszar lub obie granice oraz zmienną i miarę/różniczkę. **Konwencja całkowa zatwierdzona 23 XII, 22:51 CET:** w klasycznej RRZ całki właściwe i niewłaściwe Riemanna z różniczkami dt, dx, dy itd.; zawsze jawne granice/obszar. Jawna miara w całkach Lebesgue’a i Bochnera, gdy ich użycie jest uzasadnione (np. rozwiązania Carathéodory’ego i rozwiązania bezwzględnie ciągłe). Kontrola typów, hipotez, kwantyfikatorów, oznaczeń; wyraźnie rozwinięte dowody i złożone przykłady, bez pozostawiania zadań do rozwiązania. Po każdym odbiorze przejść do następnego rozdziału i meldować potwierdzony wynik, z jednym aktualizowanym PDF-em.
 Po 34 rozdziałach trzy niezależne audyty globalne: spójność merytoryczna, notacja, język polski; poprawki, rewalidacja, manifest, zakresowy CI/PDF, resolver/Reader, formalne rejestry i integracja ITER6.

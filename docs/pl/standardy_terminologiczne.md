@@ -118,3 +118,9 @@ W każdym audycie sprawdzamy konsekwentnie te terminy w treści, twierdzeniach, 
 
 - Zgodnie z decyzją użytkownika z 14.12.2026 angielskie *weak-star* (`weak-*`) oddajemy jako **„słaby z gwiazdką”** albo **„*-słaby”**, z odpowiednią odmianą, np. „topologia słaba z gwiazdką”, „w topologii *-słabej”, „zbieżność słaba z gwiazdką”, „ciągłość *-słaba”, „mierzalność *-słaba” oraz „*-słabo mierzalna”. Nie stosujemy form „słaby gwiazdkowy”, „słabo gwiazdkowo” ani ich odmian.
 - Reguła obowiązuje globalnie, również w tytułach, podpisach i kolejnych audytach. Zachowujemy rozróżnienie między topologią słabą i słabą z gwiazdką, stabilne etykiety, odsyłacze oraz historyczne raporty. W LaTeX zapis wariantu symbolicznego: `$*$-słaba`.
+
+## Nazwiska i nazwy obiektów matematycznych
+
+- Zgodnie z decyzją użytkownika z 24.12.2026 samo nazwisko stosujemy wyłącznie w odniesieniu do osoby fizycznej. Nie zastępuje ono nazwy obiektu, twierdzenia, metody, konstrukcji ani teorii matematycznej.
+- Piszemy np. „w przestrzeni Banacha”, „twierdzenie Banacha o punkcie stałym”, „nierówność Gronwalla”, „równanie Bernoulliego”, „postać Jordana”, a nie „w Banachu”, „z Gronwalla”, „Bernoulli” lub „Jordan” użytych zamiast nazw matematycznych.
+- Zasada obowiązuje wszystkie skrypty, rozdziały, tytuły, podpisy, plany, przykłady, dowody, audyty i meldunki. Korekty wykonujemy kontekstowo, zachowując znaczenie, stabilne etykiety, ścieżki i historyczne raporty; sprawdzamy ją przy redakcji i kolejnych audytach językowych.
