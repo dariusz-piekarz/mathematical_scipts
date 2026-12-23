@@ -17,7 +17,7 @@ Kolejność wykładu (numer wyświetlany → stabilny właściciel):
 | 10 | TR-13 | Reguła rozgałęziania, wzór hakowy, obliczanie charakterów | napisany i odebrany merytorycznie |
 | 11 | TR-14 | Dualność Schura–Weyla i reprezentacje grup liniowych | napisany i odebrany merytorycznie |
 | 12 | TR-15 | Podstawy reprezentacji modularnych | napisany i odebrany merytorycznie |
-| 13 | TR-16 | Grupy zwarte i analiza harmoniczna, Peter–Weyl | nowy |
+| 13 | TR-16 | Grupy zwarte i analiza harmoniczna, Peter–Weyl (odsyłacz do dowodu w GRTOP-11) | napisany i odebrany merytorycznie |
 | 14 | TR-17 | Zwarte grupy Liego, torusy, wagi, wzór całkowy Weyla | nowy |
 | 15 | TR-18 | Reprezentacje U(n), SU(n), SO(n), Sp(n) | nowy |
 | 16 | TR-19 | Reprezentacje unitarne grup lokalnie zwartych, regularne i cykliczne | nowy |
