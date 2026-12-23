@@ -13,7 +13,7 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 | Numer | Treść | Stan |
 |---|---|---|
 | RRZ-01 | Pojęcia, zagadnienie Cauchy'ego i redukcja rzędu | odbiór matematyczny i standardy zakończone |
-| RRZ-02 | Równania o zmiennych rozdzielonych i autonomiczne skalarne | plan |
+| RRZ-02 | Równania o zmiennych rozdzielonych i autonomiczne skalarne | odbiór matematyczny i standardy zakończone |
 | RRZ-03 | Liniowe I rzędu, czynnik całkujący, Bernoulli i Riccati | plan |
 | RRZ-04 | Równania zupełne, czynniki całkujące i jednorodne | plan |
 | RRZ-05 | Clairaut i Lagrange, rozwiązania osobliwe, redukcja rzędu | plan |
