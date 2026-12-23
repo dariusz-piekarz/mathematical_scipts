@@ -878,7 +878,7 @@ const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
   "GMK-03":{"gmk_03_euclidean_triangle_centers.html":"gmk:fig:cztery-obiekty"},
   "GMK-42":{"gmk_42_affine_shear.html":"gmk:fig:afiniczna-shear"},
   "GMK-32":{"gmk_32_hyperbolic_parallel.html":"gmk:fig:hip-rownoleglosc"},
-  "GMK-41":{"gmk_41_inversion_point.html":"gmk:fig:inv-konstrukcja"},
+  "GMK-41":{"gmk_41_mobius.html":"gmk:fig:inv-postacie-normalne","gmk_41_inversion_point.html":"gmk:fig:inv-konstrukcja"},
   "GMK-08":{"gmk_08_euler_ninepoints.html":"gmk:fig:dziewiec-punktow","gmk_08_ceva_concurrence.html":"gmk:fig:ceva"},
   "GMK-34":{"gmk_34_hyperboloid_geodesic.html":"gmk:fig:hip-lorentz-geodesic","gmk_34_hyperboloid_projections.html":"gmk:fig:hip-lorentz-projections"},
   "GMK-19":{"gmk_19_sphere_regular_tiles.html":"gmk:fig:sfera-wielokaty-podzial"},
