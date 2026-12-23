@@ -226,6 +226,16 @@ def modules(domain: str | None = None, q: str = "", limit: Annotated[int,Query(g
                         item["display_order"] = supplements[item["id"]]
                         item["display_id"] = "Atlas"
                         item["display_group"] = "GMK"
+            tr = next((b for b in catalog["books"] if b["id"] == "representation_theory"
+                       and b["language"] == "pl"), None)
+            if tr:
+                order = {module_id(Path(p)): i for i, p in enumerate(tr["chapters"], 1)}
+                for item in items:
+                    if item["id"] in order:
+                        i = order[item["id"]]
+                        item["display_order"] = i
+                        item["display_id"] = f"TR-{i:02d}"
+                        item["display_group"] = "TR"
         return {"total":count,"items":items}
 
 

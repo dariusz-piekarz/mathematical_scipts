@@ -5,9 +5,9 @@ Zakres klasyczny, bez niszowego rozwijania teorii bloków, reprezentacji grup al
 Kolejność wykładu (numer wyświetlany → stabilny właściciel):
 | Nr | ID | Temat | Stan |
 |---:|---|---|---|
-| 1 | TR-01 | Reprezentacje grup i twierdzenie Maschkego | istniejący |
-| 2 | TR-02 | Lemat Schura, charaktery i ortogonalność | istniejący |
-| 3 | TR-06 | Sumy, tensory, Hom, dualne, potęgi symetryczne i zewnętrzne | nowy |
+| 1 | TR-01 | Reprezentacje grup i twierdzenie Maschkego | audyty merytoryczne zakończone |
+| 2 | TR-02 | Lemat Schura, charaktery i ortogonalność | audyty merytoryczne zakończone |
+| 3 | TR-06 | Sumy, tensory, Hom, dualne, potęgi symetryczne i zewnętrzne | napisany i odebrany merytorycznie |
 | 4 | TR-07 | Algebra grupowa, Wedderburn, nieabelowa macierzowa transformata Fouriera | nowy |
 | 5 | TR-08 | Tablice charakterów i zastosowania, D_n, Q_8, A_4, S_4 | nowy |
 | 6 | TR-09 | Ograniczanie, indukowanie, wzajemność Frobeniusa | nowy |
@@ -22,9 +22,9 @@ Kolejność wykładu (numer wyświetlany → stabilny właściciel):
 | 15 | TR-18 | Reprezentacje U(n), SU(n), SO(n), Sp(n) | nowy |
 | 16 | TR-19 | Reprezentacje unitarne grup lokalnie zwartych, regularne i cykliczne | nowy |
 | 17 | TR-20 | Reprezentacje unitarne grup abelowych, rozkład spektralny, Fourier | nowy |
-| 18 | TR-03 | Pierścienie niezmienników grup skończonych | istniejący |
-| 19 | TR-04 | Niezmienniki binarnych grup wielościennych | istniejący |
-| 20 | TR-05 | Grafy McKaya i afiniczne diagramy Dynkina | istniejący |
+| 18 | TR-03 | Pierścienie niezmienników grup skończonych | audyty merytoryczne zakończone |
+| 19 | TR-04 | Niezmienniki binarnych grup wielościennych | audyty merytoryczne zakończone |
+| 20 | TR-05 | Grafy McKaya i afiniczne diagramy Dynkina | audyty merytoryczne zakończone |
 
 Najpierw dwa pełne niezależne audyty matematyczne istniejących TR-01–05, uzupełnić brakujące wstępy i przejścia, następnie dwa DG-01 oraz E3, R3, S3. Każdy nowy rozdział analogicznie dwa lub trzy audyty matematyczne, dwa DG-01, E3, R3, S3. Nie ograniczać audytu do selektywnych fragmentów; w dowodach rozwinąć większe przeskoki i sprawdzić pełne warunki, przy przykładach złożonych rozwinąć rachunki. Proste przykłady mogą być zwięzłe. Bez zadań do rozwiązania. Rejestry aktualizować na podstawie rzeczywistego odbioru.
 

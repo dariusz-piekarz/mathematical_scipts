@@ -124,6 +124,23 @@ class APITests(unittest.TestCase):
             self.assertEqual(m["display_id"], f"TOP-{i:02d}")
         self.assertEqual(self.client.get("/api/modules/TOP-31").json()["module"]["id"], "TOP-31")
 
+    def test_representation_theory_display_order(self):
+        import json
+        from backend import api
+        from backend.latex_parser import module_id
+        catalog = json.loads((api.ROOT.parent / "catalog" / "books.json").read_text(encoding="utf-8"))
+        tr = next(b for b in catalog["books"] if b["id"] == "representation_theory" and b["language"] == "pl")
+        expected = [module_id(Path(p)) for p in tr["chapters"]]
+        response = self.client.get("/api/modules", params={"q": "TR-", "limit": 500})
+        self.assertEqual(response.status_code, 200)
+        items = [m for m in response.json()["items"] if m["id"] in expected]
+        items.sort(key=lambda m: m["display_order"])
+        self.assertEqual([m["id"] for m in items], expected)
+        self.assertEqual([m["display_id"] for m in items], [f"TR-{i:02d}" for i in range(1, len(expected)+1)])
+        self.assertTrue(all(m["display_group"] == "TR" for m in items))
+        self.assertEqual(expected[:3], ["TR-01", "TR-02", "TR-06"])
+        self.assertEqual(self.client.get("/api/modules/TR-06").json()["module"]["id"], "TR-06")
+
     def test_search_modules_by_id(self):
         res=self.client.get("/api/modules?q=ALG-09")
         self.assertEqual(res.json()["total"],1)
