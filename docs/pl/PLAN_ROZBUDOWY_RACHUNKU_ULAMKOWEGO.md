@@ -10,7 +10,7 @@ Zachować kolejność i identyfikatory Reader RU (historyczne etykiety rtpc:*). 
 | RU-04 | Marchaud, Riesz, transformata Fouriera | odbiór matematyczny i standardy zakończone |
 | RU-05 | Równania różniczkowe ułamkowe | odbiór matematyczny i standardy zakończone |
 | RU-06 | Transformata Laplace'a i równania Abela–Volterry | odbiór matematyczny i standardy zakończone |
-| RU-07 | Funkcje Mittag-Lefflera: asymptotyka, monotoniczność, stabilność | nowy |
+| RU-07 | Funkcje Mittag-Lefflera: asymptotyka, monotoniczność, stabilność | odbiór matematyczny i standardy zakończone |
 | RU-08 | Ułamkowe przestrzenie Sobolewa, ślady, przedłużenia | nowy |
 | RU-09 | Ułamkowe potęgi operatorów, półgrupy i subordynacja | nowy |
 | RU-10 | Ułamkowy laplasjan na obszarach ograniczonych | nowy |
