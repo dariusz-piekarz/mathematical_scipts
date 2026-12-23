@@ -12,7 +12,7 @@ Kolejność wykładu (numer wyświetlany → stabilny właściciel):
 | 5 | TR-08 | Tablice charakterów i zastosowania, D_{2n}, Q_8, A_4, S_4 | napisany i odebrany merytorycznie |
 | 6 | TR-09 | Ograniczanie, indukowanie, wzajemność Frobeniusa | napisany i odebrany merytorycznie |
 | 7 | TR-10 | Twierdzenie Mackeya i elementarna teoria Clifforda | napisany i odebrany merytorycznie |
-| 8 | TR-11 | Reprezentacje rzeczywiste, zespolone, kwaternionowe, Frobenius–Schur | nowy |
+| 8 | TR-11 | Reprezentacje rzeczywiste, zespolone, kwaternionowe, Frobenius–Schur | napisany i odebrany merytorycznie |
 | 9 | TR-12 | Grupy symetryczne, diagramy Younga i moduły Spechta | nowy |
 | 10 | TR-13 | Reguła rozgałęziania, wzór hakowy, obliczanie charakterów | nowy |
 | 11 | TR-14 | Dualność Schura–Weyla i reprezentacje grup liniowych | nowy |
