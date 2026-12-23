@@ -22,7 +22,7 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 | RRZ-08 | Przedłużanie, rozwiązania maksymalne, eksplozja | odbiór matematyczny i standardy zakończone |
 | RRZ-09 | Gronwall, porównanie i zależność ciągła od danych | odbiór matematyczny i standardy zakończone |
 | RRZ-10 | Różniczkowalna zależność od danych, równania wariacyjne | odbiór matematyczny i standardy zakończone |
-| RRZ-11 | Równania w Banachu, całka Bochnera i granice teorii | plan |
+| RRZ-11 | Równania w Banachu, całka Bochnera i granice teorii | odbiór matematyczny i standardy zakończone |
 | RRZ-12 | Układy liniowe stałe, eksponenta macierzowa i Jordan | plan |
 | RRZ-13 | Układy zmienne, macierz fundamentalna, Abel–Liouville, Peano–Baker | plan |
 | RRZ-14 | Układy niejednorodne, wariacja stałych, operator przejścia, Laplace | plan |
