@@ -151,6 +151,8 @@ function buildProsePreview(container, source, moduleId) {
         if(bookkeeping){i+=bookkeeping[0].length;continue;}
       }
       if(command==='phantomsection'||command==='FloatBarrier')continue;
+      // Print-only page-space reservations (needspace package) have one length argument.
+      if(command==='Needspace'||command==='needspace'){group();continue;}
       if(['setcounter','addtocounter'].includes(command)){group();group();continue;}
       if(['stepcounter','refstepcounter'].includes(command)){group();continue;}
       if(['noindent','indent','smallskip','medskip','bigskip','newpage','clearpage','centering','begingroup','endgroup'].includes(command))continue;
