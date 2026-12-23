@@ -11,7 +11,7 @@ Zachować kolejność i identyfikatory Reader RU (historyczne etykiety rtpc:*). 
 | RU-05 | Równania różniczkowe ułamkowe | odbiór matematyczny i standardy zakończone |
 | RU-06 | Transformata Laplace'a i równania Abela–Volterry | odbiór matematyczny i standardy zakończone |
 | RU-07 | Funkcje Mittag-Lefflera: asymptotyka, monotoniczność, stabilność | odbiór matematyczny i standardy zakończone |
-| RU-08 | Ułamkowe przestrzenie Sobolewa, ślady, przedłużenia | nowy |
+| RU-08 | Ułamkowe przestrzenie Sobolewa, ślady, przedłużenia | odbiór matematyczny i standardy zakończone |
 | RU-09 | Ułamkowe potęgi operatorów, półgrupy i subordynacja | nowy |
 | RU-10 | Ułamkowy laplasjan na obszarach ograniczonych | nowy |
 | RU-11 | Ułamkowe PDE: dyfuzja i zagadnienia wariacyjne | nowy |
