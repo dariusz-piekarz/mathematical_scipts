@@ -1,0 +1,772 @@
+\chapter{Liniowe równania wyższych rzędów}
+\label{rrz:ch:higher-linear}
+
+Równanie liniowe rzędu $n$ można traktować jako
+układ liniowy pierwszego rzędu, lecz jego skalarna
+postać pozwala stosować dodatkowe narzędzia:
+wrońskian, redukcję rzędu, wielomian charakterystyczny
+i metodę współczynników nieoznaczonych.
+Szczególnym przykładem równań o zmiennych współczynnikach
+będą równania Eulera--Cauchy'ego; po odpowiedniej
+zmianie zmiennej sprowadzają się do równań
+o stałych współczynnikach.
+
+\section{Postać normalna i układ towarzyszący}
+
+Niech $n\in\N$, $n\ge1$, $\mathbb K\in\{\R,\C\}$,
+$I\subset\R$ będzie niepustym otwartym przedziałem.
+Niech $a_0,\ldots,a_{n-1},f:I\to\mathbb K$
+będą funkcjami ciągłymi. Rozważamy równanie
+\begin{equation}
+ y^{(n)}(t)+\sum_{j=0}^{n-1}a_j(t)y^{(j)}(t)=f(t),
+ \qquad t\in I,
+ \label{rrz:eq:higher-normal}
+\end{equation}
+gdzie $y^{(0)}=y$. Rozwiązanie klasyczne
+to funkcja $y:I\to\mathbb K$ klasy $C^n$,
+dla której podana równość zachodzi w każdym punkcie.
+Jeżeli współczynnik przy najwyższej pochodnej
+nie jest równy $1$, ale jest ciągły i nigdzie
+nie znika na $I$, po podzieleniu równania przez
+ten współczynnik otrzymujemy postać
+\eqref{rrz:eq:higher-normal}. Gdy współczynnik
+zeruje się w pewnym punkcie, tego przekształcenia
+nie wolno wykonywać w tym punkcie.
+
+\begin{twierdzenie}[Zagadnienie początkowe wyższego rzędu]
+\label{rrz:thm:higher-existence}
+Dla dowolnej chwili $s\in I$ i liczb
+$v_0,\ldots,v_{n-1}\in\mathbb K$
+istnieje jedyne rozwiązanie równania
+\eqref{rrz:eq:higher-normal} na $I$
+z warunkami $y^{(j)}(s)=v_j$, $0\le j\le n-1$.
+\end{twierdzenie}
+\begin{proof}
+Dla $n=1$ jest to twierdzenie
+\ref{rrz:thm:inhomogeneous-variation} w przypadku
+jednowymiarowym. Załóżmy $n\ge2$.
+Zgodnie z redukcją rzędu z rozdziału
+\ref{rrz:ch:foundations} wprowadzamy
+$x(t)=(y(t),y'(t),\ldots,y^{(n-1)}(t))^T$.
+Wtedy
+\[
+ x'=A(t)x+b(t),\qquad
+ A(t)=\begin{pmatrix}
+ 0&1&0&\cdots&0\\
+ 0&0&1&\cdots&0\\
+ \vdots&\vdots&\vdots&\ddots&\vdots\\
+ 0&0&0&\cdots&1\\
+ -a_0(t)&-a_1(t)&-a_2(t)&\cdots&-a_{n-1}(t)
+ \end{pmatrix},
+ \quad b(t)=\begin{pmatrix}0\\\vdots\\0\\f(t)\end{pmatrix}.
+\]
+Dla $n=2$ macierz $A$ ma postać
+$\begin{pmatrix}0&1\\-a_0(t)&-a_1(t)\end{pmatrix}$.
+Ogólnie jej wyrazy w wierszach $i<n$ wynoszą $1$
+w kolumnie $i+1$ i $0$ w pozostałych kolumnach.
+Macierz i wymuszenie są ciągłe na $I$, ponieważ
+ich wyrazy są współczynnikami równania
+lub stałymi.
+Z twierdzenia \ref{rrz:thm:inhomogeneous-variation}
+istnieje jedyne $x:I\to\mathbb K^n$ klasy $C^1$
+przez daną $x(s)=(v_0,\ldots,v_{n-1})^T$.
+Dla $j=1,\ldots,n-1$ z równania
+$x_j'=x_{j+1}$ indukcyjnie wynika, że
+$x_j=x_1^{(j-1)}$. Ponieważ $x_n$ jest klasy $C^1$,
+funkcja $y=x_1$ jest klasy $C^n$.
+Ostatnia współrzędna układu daje dokładnie
+\eqref{rrz:eq:higher-normal}. Dane początkowe
+wynikają z identyczności współrzędnych.
+Odwrotnie każde rozwiązanie skalarne daje
+rozwiązanie układu przez tę samą daną, więc
+jednoznaczność układu zapewnia jednoznaczność
+rozwiązania skalarnego.
+\end{proof}
+
+Dla równania jednorodnego ($f=0$) oznaczmy
+przez $\mathcal S$ przestrzeń wektorową rozwiązań
+na $I$ nad $\mathbb K$. Odwzorowanie
+\[
+ E_s:\mathcal S\to\mathbb K^n,qquad
+ E_s(y)=(y(s),y'(s),\ldots,y^{(n-1)}(s))^T
+\]
+jest liniowe i, na mocy twierdzenia, bijektywne.
+Zatem $\dim_{\mathbb K}\mathcal S=n$.
+Dla równania niejednorodnego odejmowanie
+dwóch rozwiązań daje równanie jednorodne,
+a dodanie rozwiązania jednorodnego do
+szczególnego daje znowu rozwiązanie niejednorodne.
+Zbiór rozwiązań niejednorodnych jest więc
+przestrzenią afiniczną z przestrzenią przesunięć
+$\mathcal S$.
+
+\section{Wrońskian i kryterium bazy rozwiązań}
+
+\begin{definicja}[Wrońskian]
+\label{rrz:def:wronskian}
+Dla funkcji $y_1,\ldots,y_n:I\to\mathbb K$
+klasy $C^{n-1}$ określamy wrońskian
+$W:I\to\mathbb K$ wzorem
+\[
+ W(t)=W(y_1,\ldots,y_n)(t)=
+ \det\begin{pmatrix}
+ y_1(t)&\cdots&y_n(t)\\
+ y_1'(t)&\cdots&y_n'(t)\\
+ \vdots&\ddots&\vdots\\
+ y_1^{(n-1)}(t)&\cdots&y_n^{(n-1)}(t)
+ \end{pmatrix}.
+\]
+Dla $n=1$ wrońskian to po prostu $W(t)=y_1(t)$.
+\end{definicja}
+
+\begin{twierdzenie}[Wzór Abela dla wrońskianu]
+\label{rrz:thm:wronskian-abel}
+Jeżeli $y_1,\ldots,y_n$ są rozwiązaniami
+równania jednorodnego
+\eqref{rrz:eq:higher-normal} z $f=0$, to
+dla $s,t\in I$
+\[
+ W(t)=W(s)\exp\left(-\int_s^t a_{n-1}(r)\,\mathrm dr\right).
+\]
+Następujące warunki są równoważne:
+\begin{enumerate}
+ \item funkcje $y_1,\ldots,y_n$ są liniowo niezależne;
+ \item $W(s)\ne0$ dla pewnego $s\in I$;
+ \item $W(t)\ne0$ dla każdego $t\in I$.
+\end{enumerate}
+\end{twierdzenie}
+\begin{proof}
+Macierz w definicji wrońskianu otrzymujemy przez
+wzięcie jako kolumn wektorów stanów
+$E_t(y_j)$ dla $1\le j\le n$.
+Stwierdzenie \ref{rrz:prop:fundamental-characterization}
+pokazuje, że macierz rozwiązań jest fundamentalna
+wtedy i tylko wtedy, gdy jest odwracalna
+w jednej, równoważnie każdej, chwili.
+W tym przypadku ślad macierzy współczynników
+towarzyszącego układu wynosi $-a_{n-1}(t)$,
+więc twierdzenie \ref{rrz:thm:abel-liouville}
+daje wzór na wyznacznik.
+Jeżeli natomiast nie jest fundamentalna, każda
+z jej wartości jest osobliwa, więc $W(t)=0$
+dla wszystkich $t\in I$, i wzór również zachodzi.
+Ponieważ $E_s$ jest izomorfizmem, liniowa
+niezależność funkcji jest równoważna liniowej
+niezależności ich wektorów stanów w chwili $s$,
+co daje wymienione warunki.
+\end{proof}
+
+Warunek niezerowania wrońskianu w jednym punkcie
+wystarcza dla dowolnych funkcji klasy $C^{n-1}$,
+by stwierdzić ich liniową niezależność.
+Gdyby dla pewnych $c_1,\ldots,c_n\in\mathbb K$
+zachodziło $\sum_{j=1}^n c_jy_j(t)=0$ dla każdego
+$t\in I$, to po kolejnych różniczkowaniach do
+rzędu $n-1$ mielibyśmy
+$\sum_{j=1}^n c_jy_j^{(k)}(s)=0$
+dla $0\le k\le n-1$. Przy $W(s)\ne0$
+dostajemy $c_1=\cdots=c_n=0$.
+Przeciwne wynikanie bez założenia wspólnego
+równania nie jest prawdziwe.
+
+\begin{przyklad}[Liniowa niezależność bez niezerowego wrońskianu]
+Niech $n=2$, $I=(-1,1)$, $y_1(t)=t^3$,
+$y_2(t)=|t|^3$.
+Obie funkcje są klasy $C^2$, a dla $t>0$
+mamy $y_2=y_1$, dla $t<0$ mamy $y_2=-y_1$.
+W obu półprzedziałach $W(y_1,y_2)=0$,
+a w zerze wszystkie wartości i pierwsze pochodne
+wynoszą zero, więc wrońskian jest identycznie zerowy.
+Mimo tego, jeśli $c_1y_1+c_2y_2=0$ na $I$,
+to dla dodatnich $t$ dostajemy $c_1+c_2=0$,
+a dla ujemnych $c_1-c_2=0$; stąd $c_1=c_2=0$.
+Funkcje są liniowo niezależne. Nie są jednak
+rozwiązaniami jednego regularnego równania
+liniowego drugiego rzędu na $I$: obie mają tę samą
+zerową daną $y(0)=y'(0)=0$, a nie są identyczne,
+co przeczyłoby jednoznaczności.
+\end{przyklad}
+\section{Redukcja rzędu dla równania drugiego rzędu}
+
+W rozdziale \ref{rrz:ch:foundations} sprowadzaliśmy
+równanie skalarne do układu pierwszego rzędu.
+Teraz wykorzystamy znane rozwiązanie jednorodne,
+aby obliczyć drugie niezależne rozwiązanie
+równania drugiego rzędu.
+
+\begin{twierdzenie}[Redukcja rzędu z jednym znanym rozwiązaniem]
+\label{rrz:thm:reduction-known-solution}
+Niech $I\subset\R$ będzie niepustym otwartym
+przedziałem, $p,q:I\to\mathbb K$ ciągłe i
+$y_1:I\to\mathbb K$ klasy $C^2$ będzie
+rozwiązaniem równania $y''+py'+qy=0$,
+które nigdzie nie znika na $I$.
+Ustalmy $s\in I$. Funkcja
+\begin{equation}
+ y_2(t)=y_1(t)\int_s^t
+ \frac{\exp(-\int_s^r p(u)\,\mathrm du)}{y_1(r)^2}\,\mathrm dr
+ \label{rrz:eq:reduction-known}
+\end{equation}
+jest rozwiązaniem jednorodnym liniowo niezależnym
+od $y_1$. Wszystkie rozwiązania mają postać
+$c_1y_1+c_2y_2$ dla $c_1,c_2\in\mathbb K$.
+\end{twierdzenie}
+\begin{proof}
+Szukamy $y=y_1v$, gdzie $v:I\to\mathbb K$ jest klasy $C^2$.
+Mamy $y'=y_1'v+y_1v'$ oraz
+$y''=y_1''v+2y_1'v'+y_1v''$.
+Po podstawieniu do równania wyrazy zawierające
+$v$ znikają, ponieważ $y_1$ spełnia równanie.
+Pozostaje
+$y_1v''+(2y_1'+py_1)v'=0$.
+Możemy podzielić przez $y_1$, gdyż nigdzie
+nie znika. Po oznaczeniu $w=v'$ otrzymujemy
+\[
+ w'+(2y_1'/y_1+p)w=0.
+\]
+Wybieramy $w(t)=\exp(-\int_s^t p(u)\,\mathrm du)/y_1(t)^2$.
+Funkcja jest klasy $C^1$, a różniczkowanie
+iloczynu oraz odwrotności skalarnej daje
+$w'=-pw-2(y_1'/y_1)w$.
+Ten rachunek obowiązuje także nad $\C$
+bez wyboru gałęzi logarytmu $y_1$.
+Całka $v(t)=\int_s^t w(r)\,\mathrm dr$
+jest klasy $C^2$. W szczególności
+$y_2=y_1v$ spełnia równanie jednorodne.
+Wrońskian wynosi
+\[
+ W(y_1,y_2)=y_1(y_1'v+y_1v')-y_1'y_1v
+ =y_1^2v'=\exp\left(-\int_s^t p(u)\,\mathrm du\right),
+\]
+więc jest niezerowy dla każdego $t\in I$.
+Z twierdzenia \ref{rrz:thm:wronskian-abel}
+funkcje są liniowo niezależne. Przestrzeń
+rozwiązań jest dwuwymiarowa, więc tworzą bazę.
+\end{proof}
+
+Jeśli znane rozwiązanie ma zera, stosujemy wzór
+na składowych spójnych otwartego zbioru
+$\{t\in I:y_1(t)\ne0\}$.
+Nie oznacza to, że samo równanie ma osobliwość w tych
+zerach: dzielenie przez $y_1$ jest ograniczeniem metody.
+
+\begin{przyklad}[Redukcja rzędu na półosi]
+Rozważmy $y''-2y/x^2=0$ dla $x>0$.
+Funkcja $y_1(x)=x^2$ spełnia równanie, bo
+$y_1''=2$ i $2y_1/x^2=2$. Jest niezerowa na półosi
+dodatniej. Przyjmując $s=1$ w twierdzeniu
+\ref{rrz:thm:reduction-known-solution}, dostajemy
+\[
+ y_2(x)=x^2\int_1^x r^{-4}\,\mathrm dr
+       =\frac{x^2-x^{-1}}3.
+\]
+Wrońskian tej pary jest równy $1$ z dowodu
+twierdzenia \ref{rrz:thm:reduction-known-solution},
+ponieważ $p=0$.
+Zastępując $y_2$ liniową kombinacją
+$y_1-3y_2=x^{-1}$, otrzymujemy równoważną bazę
+$x^2,x^{-1}$. Możemy sprawdzić wprost:
+$(x^{-1})''=2x^{-3}=2x^{-1}/x^2$.
+Pełne rozwiązanie na $(0,\infty)$ to
+$c_1x^2+c_2x^{-1}$.
+\end{przyklad}
+\begin{przyklad}[Zero znanego rozwiązania nie jest osobliwością równania]
+Dla $y''+y=0$ rozwiązanie $y_1(t)=\cos t$
+nie znika na $(-\pi/2,\pi/2)$. Przy $s=0$
+ze wzoru \eqref{rrz:eq:reduction-known} otrzymujemy
+na tym przedziale
+\[
+ y_2(t)=\cos t\int_0^t \frac{\mathrm dr}{\cos^2r}
+ =\cos t\tan t=\sin t.
+\]
+Całka nie może przechodzić przez punkt $\pi/2$,
+w którym funkcja podcałkowa jest nieokreślona.
+Tymczasem $\sin t$ spełnia równanie na całej $\R$
+i przedłuża rozwiązanie z badanego przedziału.
+Osobliwość metody nie jest osobliwością samego
+regularnego równania.
+\end{przyklad}
+
+\section{Równania jednorodne o stałych współczynnikach}
+
+Niech $p(z)=\sum_{j=0}^n a_jz^j$ będzie wielomianem
+z $a_n=1$, $a_j\in\mathbb K$, i niech
+$D=\mathrm d/\mathrm dt$ oznacza różniczkowanie.
+Równanie liniowe jednorodne o stałych współczynnikach
+zapisujemy $p(D)y=0$, gdzie $p(D)y=\sum_{j=0}^n
+a_j y^{(j)}$. Wielomian $p$ nazywamy wielomianem
+charakterystycznym tego równania.
+
+\begin{twierdzenie}[Baza rozwiązań z wielomianu charakterystycznego]
+\label{rrz:thm:higher-characteristic}
+Niech $\mathbb K=\C$ i
+$p(z)=\prod_{i=1}^{\ell}(z-\lambda_i)^{m_i}$,
+gdzie $\ell\in\N$, $\ell\ge1$,
+$\lambda_i\in\C$ są parami różne,
+$m_i\in\N$, $m_i\ge1$ i $\sum_{i=1}^{\ell}m_i=n$.
+Wtedy funkcje
+\[
+ t\longmapsto t^j e^{\lambda_i t},
+ \qquad 1\le i\le\ell,\quad 0\le j<m_i,
+\]
+stanowią bazę przestrzeni rozwiązań
+$p(D)y=0$ na dowolnym niepustym otwartym
+przedziale $I\subset\R$.
+\end{twierdzenie}
+\begin{proof}
+Dla gładkiej funkcji $v:I\to\C$ mamy
+$(D-\lambda)(e^{\lambda t}v(t))=e^{\lambda t}v'(t)$
+dla każdej $\lambda\in\C$. Indukcja daje
+$(D-\lambda)^k(e^{\lambda t}v(t))
+=e^{\lambda t}v^{(k)}(t)$ dla $k\in\mathbb N_0$.
+Stąd $(D-\lambda_i)^{m_i}(t^j e^{\lambda_i t})=0$
+dla $j<m_i$. Ponieważ operatory wielomianowe
+w $D$ komutują na funkcjach gładkich,
+każda z podanych funkcji spełnia $p(D)y=0$.
+
+Pozostaje dowód niezależności. Załóżmy, że
+$\sum_{i=1}^{\ell}e^{\lambda_i t}P_i(t)=0$
+dla $t\in I$, gdzie $P_i$ jest wielomianem
+stopnia mniejszego niż $m_i$ lub zerowym.
+Ustalmy $i_0\in\{1,\ldots,\ell\}$ i zastosujmy operator
+$Q(D)$, gdzie
+$Q(z)=\prod_{i\ne i_0}(z-\lambda_i)^{m_i}$.
+Jeżeli $\ell=1$, pusty iloczyn $Q$ oznacza $1$.
+Wszystkie składniki poza $i=i_0$ znikają.
+Z zależności
+$D(e^{\lambda t}v)=e^{\lambda t}(D+\lambda)v$
+otrzymujemy przez indukcję
+$Q(D)(e^{\lambda_{i_0}t}P_{i_0})=
+e^{\lambda_{i_0}t}Q(D+\lambda_{i_0})P_{i_0}$.
+Zatem $Q(D+\lambda_{i_0})P_{i_0}=0$ na $I$.
+Jeżeli $P_{i_0}\ne0$ ma stopień $d$ i współczynnik
+wiodący $c\ne0$, to składnik stopnia $d$
+w $Q(D+\lambda_{i_0})P_{i_0}$ ma współczynnik
+$Q(\lambda_{i_0})c\ne0$, gdyż wszystkie składniki
+zawierające pochodne obniżają stopień wielomianu.
+Otrzymalibyśmy niezerowy wielomian zerujący się
+na otwartym przedziale, sprzeczność.
+Stąd wszystkie $P_i$ są zerowe.
+Mamy $n$ funkcji niezależnych w przestrzeni
+wymiaru $n$ na mocy
+twierdzenia \ref{rrz:thm:higher-existence},
+więc tworzą bazę.
+\end{proof}
+
+Dla $p$ o współczynnikach rzeczywistych pierwiastki
+nierzeczywiste występują w parach sprzężonych
+z tą samą krotnością. Dla pary
+$\alpha\pm i\beta$, gdzie $\beta>0$,
+o krotności $m$ zastępujemy pary funkcji
+$t^je^{(\alpha+i\beta)t}$,
+$t^je^{(\alpha-i\beta)t}$ ich częścią rzeczywistą
+i urojoną, czyli funkcjami
+$t^je^{\alpha t}\cos(\beta t)$,
+$t^je^{\alpha t}\sin(\beta t)$ dla $0\le j<m$.
+Jest to odwracalna zmiana bazy nad $\C$,
+a otrzymane $n$ funkcji są rzeczywiste i liniowo
+niezależne nad $\R$. Ponieważ rzeczywista przestrzeń
+rozwiązań jest $n$-wymiarowa, jest to jej baza.
+Funkcji odpowiadających pierwiastkom rzeczywistym
+nie trzeba zmieniać.
+
+Jest to skalarne ujęcie rozkładu z rozdziału
+\ref{rrz:ch:constant-linear}. Macierz $A$ układu
+towarzyszącego jest transpozycją macierzy
+stowarzyszonej $C(p)$ z
+\atlasref{LA-22::def:lin19-companion}{definicji macierzy stowarzyszonej wielomianu}:
+w $C(p)$ jedynki stoją pod przekątną, a ostatnia
+kolumna zawiera $-a_0,\ldots,-a_{n-1}$;
+transpozycja daje właśnie macierz $A$.
+Ze \atlasref{LA-22::prop:lin19-companion-module}{stwierdzenia
+o macierzy stowarzyszonej} wiemy, że
+$\det(zI_n-C(p))=p(z)$, a wyznacznik nie zmienia się
+przy transpozycji
+(\atlasref{LA-06::prop:lin6-transpozycja}{własność wyznacznika}).
+Zatem $\det(zI_n-A)=p(z)$.
+
+Jeżeli $\lambda$ jest pierwiastkiem $p$, pierwsze
+$n-1$ równań układu $(A-\lambda I_n)v=0$
+dają $v_{j+1}=\lambda v_j$ dla $j<n$.
+Ostatnie jest automatycznie spełnione, gdyż po
+podstawieniu jego lewa strona wynosi $-p(\lambda)v_1=0$.
+Zatem przestrzeń własna jest jednowymiarowa
+(wektor własny jest wielokrotnością
+$(1,\lambda,\ldots,\lambda^{n-1})^T$).
+Z postaci Jordana omawianej w rozdziale
+\ref{rrz:ch:constant-linear} wynika, że każdej
+wartości własnej odpowiada dokładnie jeden blok,
+o rozmiarze równym jej krotności algebraicznej.
+Współczynniki wielomianowe przy wykładniczych
+odpowiadają tym blokom.
+
+\begin{przyklad}[Pierwiastki rzeczywiste i zespolone]
+Dla równania $y^{(4)}-2y^{(3)}+2y''-2y'+y=0$
+mamy $p(z)=z^4-2z^3+2z^2-2z+1=(z-1)^2(z^2+1)$.
+Liczba $1$ jest pierwiastkiem podwójnym,
+a $i$ i $-i$ są jednokrotne.
+Wszystkie rozwiązania rzeczywiste mają postać
+\[
+ y(t)=(c_0+c_1t)e^t+c_2\cos t+c_3\sin t,
+ \qquad c_0,c_1,c_2,c_3\in\R.
+\]
+Dla danych $y(0)=1$, $y'(0)=0$, $y''(0)=0$,
+$y^{(3)}(0)=0$ otrzymujemy układ
+$c_0+c_2=1$, $c_0+c_1+c_3=0$,
+$c_0+2c_1-c_2=0$, $c_0+3c_1-c_3=0$.
+Sumując drugie i czwarte równanie mamy
+$2c_0+4c_1=0$, czyli $c_0=-2c_1$.
+Z trzeciego wynika $c_2=0$, więc $c_0=1$,
+$c_1=-1/2$, a $c_3=-1/2$. Zatem
+$y(t)=(1-t/2)e^t-\sin(t)/2$.
+\end{przyklad}
+\section{Równania niejednorodne i dobór postaci rozwiązania}
+
+Ogólny problem niejednorodny rozwiązuje
+wzór wariacji stałych dla układu
+towarzyszącego. Dla równania drugiego rzędu
+można go zapisać tylko za pomocą dwóch
+rozwiązań jednorodnych i wrońskianu.
+
+\begin{stwierdzenie}[Wariacja stałych w drugim rzędzie]
+\label{rrz:prop:second-order-variation-of-constants}
+Niech $I\subset\R$ będzie niepustym otwartym
+przedziałem, $\mathbb K\in\{\R,\C\}$, $p,q,f:I\to\mathbb K$
+będą ciągłe i $y_1,y_2\in C^2(I;\mathbb K)$ bazą rozwiązań równania
+$y''+py'+qy=0$ na $I$. Niech $W:I\to\mathbb K$ będzie dane wzorem
+$W=y_1y_2'-y_1'y_2$, a $s\in I$.
+Wtedy rozwiązanie równania
+$y''+py'+qy=f$ z danymi $y(s)=y'(s)=0$
+jest dane wzorem
+\[
+ y_p(t)=\int_s^t
+ \frac{y_2(t)y_1(r)-y_1(t)y_2(r)}{W(r)}f(r)\,\mathrm dr,
+ \qquad t\in I.
+\]
+\end{stwierdzenie}
+\begin{proof}
+Macierz fundamentalna układu towarzyszącego to
+$X(t)=\begin{pmatrix}y_1(t)&y_2(t)\\
+y_1'(t)&y_2'(t)\end{pmatrix}$.
+Wrońskian nie znika na $I$. Mamy
+\[
+ X(r)^{-1}\begin{pmatrix}0\\f(r)\end{pmatrix}
+ =\frac{f(r)}{W(r)}
+       \begin{pmatrix}-y_2(r)\\y_1(r)\end{pmatrix}.
+\]
+Wynika to z jawnego wzoru na odwrotność
+macierzy rozmiaru dwa. Z twierdzenia
+\ref{rrz:thm:inhomogeneous-variation} wektor
+stanu dla danych zerowych jest równy
+$X(t)\int_s^t X(r)^{-1}(0,f(r))^T\,\mathrm dr$.
+Odczytując pierwszą współrzędną, otrzymujemy
+żądaną całkę. Wzór działa dla $t<s$ dzięki
+orientacji granic całkowania.
+\end{proof}
+
+\begin{przyklad}[Wymuszenie w równaniu ze zmiennymi współczynnikami]
+Rozpatrzmy $y''-2y/t^2=t^2$ na $(0,\infty)$
+i dane zerowe w $s=1$. Z poprzedniej sekcji baza
+jednorodna to $y_1(t)=t^2$, $y_2(t)=t^{-1}$.
+Wrońskian wynosi
+$W(t)=t^2(-t^{-2})-2t\cdot t^{-1}=-3$.
+Stosujemy stwierdzenie \ref{rrz:prop:second-order-variation-of-constants}:
+\[
+ \begin{aligned}
+ y_p(t)&=\frac13\int_1^t (t^2r-t^{-1}r^4)\,\mathrm dr\\
+ &=\frac{t^4}{10}-\frac{t^2}{6}+\frac{1}{15t}.
+ \end{aligned}
+\]
+Rachunek nie wymaga $t\ge1$, ponieważ całka
+z odwróconymi granicami jest zorientowana.
+W $t=1$ wartości $y_p$ i $y_p'$ wynoszą zero.
+Dwa ostatnie składniki spełniają równanie
+jednorodne, a dla pierwszego
+$(t^4/10)''-(2/t^2)(t^4/10)=t^2$.
+To potwierdza równanie i obie dane.
+\end{przyklad}
+
+Dla stałych współczynników i wymuszenia
+wykładniczo-wielomianowego istnieje metoda
+wyznaczająca rozwiązanie szczególne bez
+całkowania jawnego wzoru macierzy fundamentalnej.
+Jest to metoda współczynników nieoznaczonych.
+
+\begin{twierdzenie}[Wymuszenie wykładniczo-wielomianowe]
+\label{rrz:thm:undetermined-coefficients}
+Niech $p\in\C[z]$ będzie wielomianem monicznym
+stopnia $n\ge1$, $\lambda\in\C$ i $P\in\C[t]$
+wielomianem zerowym lub stopnia nie większego niż $d$,
+$d\in\mathbb N_0$. Oznaczmy przez $m$ krotność
+pierwiastka $\lambda$ w $p$, przy czym $m=0$,
+jeśli $p(\lambda)\ne0$.
+Istnieje dokładnie jeden wielomian $Q\in\C[t]$
+zerowy lub stopnia nie większego niż $d$, dla którego
+funkcja $y_p(t)=e^{\lambda t}t^m Q(t)$
+spełnia $p(D)y_p=e^{\lambda t}P(t)$ na $\R$.
+\end{twierdzenie}
+\begin{proof}
+Z reguły iloczynu i indukcji po stopniu wielomianu
+$p$ wynika identyczność
+\[
+ p(D)(e^{\lambda t}v(t))=e^{\lambda t}p(D+\lambda)v(t)
+\]
+dla każdej gładkiej funkcji $v$.
+Rozłóżmy $p(\lambda+z)=z^m r(z)$, gdzie
+$r\in\C[z]$, $r(0)\ne0$.
+Wobec komutowania operatorów pochodnych
+należy rozwiązać $r(D)D^m(t^mQ)=P$.
+W przestrzeni $\mathcal P_d$ wielomianów stopnia
+nie większego niż $d$ wraz z wielomianem zerowym
+operator $r(D):\mathcal P_d\to\mathcal P_d$
+jest bijektywny: jeśli $R$ ma stopień $k\le d$
+i współczynnik wiodący $c\ne0$, to współczynnik
+przy $t^k$ w $r(D)R$ to $r(0)c\ne0$.
+Zatem operator jest różnowartościowy, a ponieważ
+$\dim_{\C}\mathcal P_d=d+1$, jest także surjektywny.
+Istnieje dokładnie jeden $R\in\mathcal P_d$ z
+$r(D)R=P$.
+Operator $D^m$ odwzorowuje $t^m\mathcal P_d$
+bijektywnie na $\mathcal P_d$, bo
+$D^m(t^{m+j})=(m+j)!t^j/j!$ dla $0\le j\le d$.
+Współczynniki $(m+j)!/j!$ nie są zerowe.
+Istnieje zatem dokładnie jeden $Q\in\mathcal P_d$
+z $D^m(t^mQ)=R$. Otrzymujemy tezę.
+\end{proof}
+
+Dla współczynników rzeczywistych stosujemy
+twierdzenie także do wymuszenia
+\[
+ e^{\alpha t}(P_1(t)\cos(\beta t)+P_2(t)\sin(\beta t)),
+\]
+gdzie $P_1,P_2$ są wielomianami rzeczywistymi,
+$\alpha,\beta\in\R$.
+Jest ono częścią rzeczywistą funkcji
+$e^{(\alpha+i\beta)t}(P_1(t)-iP_2(t))$.
+Rozwiązawszy zagadnienie z tym zespolonym
+wymuszeniem, bierzemy część rzeczywistą
+rozwiązania szczególnego. Jeżeli wymuszenie
+jest sumą takich funkcji, sumujemy rozwiązania
+szczególne na mocy liniowości równania.
+
+\begin{przyklad}[Rezonans przy podwójnym pierwiastku]
+Równanie $y''-2y'+y=te^t$ ma operator
+$(D-1)^2$. Ponieważ $1$ jest pierwiastkiem
+podwójnym, szukamy rozwiązania
+$y_p(t)=t^2e^t(At+B)$, gdzie $A,B\in\R$.
+Kładąc $v=t^2(At+B)$, mamy
+$(D-1)^2(e^tv)=e^tv''=e^t(6At+2B)$.
+Wymuszenie wymaga $A=1/6$ i $B=0$.
+Zatem $y_p(t)=t^3e^t/6$ i pełne rozwiązanie to
+\[
+ y(t)=e^t(c_0+c_1t+t^3/6),\qquad c_0,c_1\in\R.
+\]
+\end{przyklad}
+
+\begin{przyklad}[Rezonans przy pierwiastku zespolonym]
+Rozważmy na $\R$ równanie $y''+y=t\cos t$. Wielomian
+$p(z)=z^2+1$ ma pierwiastek $i$ o krotności
+jeden. Dla zespolonego wymuszenia $te^{it}$
+piszemy $y_p^{\C}=e^{it}(At^2+Bt)$,
+gdzie $A,B\in\C$. Wówczas
+\[
+ (D^2+1)(e^{it}v)=e^{it}(v''+2iv')
+ =e^{it}\big(4iAt+2A+2iB\big).
+\]
+Porównanie współczynników z $te^{it}$ daje
+$4iA=1$ i $2A+2iB=0$, czyli $A=-i/4$,
+$B=1/4$. Część rzeczywista rozwiązania
+$e^{it}(-it^2/4+t/4)$ wynosi
+$y_p(t)=t^2\sin t/4+t\cos t/4$.
+Weryfikacja: $(D^2+1)(t^2\sin t)=2\sin t+4t\cos t$
+oraz $(D^2+1)(t\cos t)=-2\sin t$.
+Po zsumowaniu z czynnikiem $1/4$ otrzymujemy
+$t\cos t$.
+Pełne rozwiązanie rzeczywiste powstaje
+przez dodanie $c_1\cos t+c_2\sin t$, $c_1,c_2\in\R$.
+\end{przyklad}
+\section{Równania Eulera--Cauchy'ego}
+\label{rrz:sec:euler-cauchy}
+
+Niech $n\in\N$, $n\ge1$, $\mathbb K\in\{\R,\C\}$,
+$a_0,\ldots,a_{n-1}\in\mathbb K$ będą stałymi, $a_n=1$, a $f:J\to\mathbb K$
+będzie ciągła na niepustym otwartym przedziale $J$ zawartym
+w $(0,\infty)$ lub $(-\infty,0)$.
+Równanie Eulera--Cauchy'ego w postaci
+\begin{equation}
+ \sum_{k=0}^n a_k x^k y^{(k)}(x)=f(x),\qquad x\in J,
+ \label{rrz:eq:euler-cauchy}
+\end{equation}
+jest równaniem liniowym o zmiennych współczynnikach.
+Najwyższy współczynnik $x^n$ jest niezerowy
+na $J$. Wprowadźmy $\varepsilon=1$ dla dodatniej
+półosi i $\varepsilon=-1$ dla ujemnej półosi,
+$t=\log|x|$, czyli $x=\varepsilon e^t$.
+Przedział $L=\{\log|x|:x\in J\}$ jest otwartym
+przedziałem, a odwzorowanie $t\mapsto\varepsilon e^t$
+jest dyfeomorfizmem z $L$ na $J$. Połóżmy
+$u:L\to\mathbb K$, $u(t)=y(\varepsilon e^t)$ dla $t\in L$ i
+oznaczmy $D_t=\mathrm d/\mathrm dt$.
+
+\begin{stwierdzenie}[Redukcja do równania o stałych współczynnikach]
+\label{rrz:prop:euler-cauchy-reduction}
+Dla $y\in C^n(J;\mathbb K)$, $x\in J$ i $0\le k\le n$
+mamy
+\[
+ x^k y^{(k)}(x)=
+ (D_t(D_t-1)\cdots(D_t-k+1)u)(t),\qquad
+ t=\log|x|,
+\]
+gdzie dla $k=0$ iloczyn pusty jest operatorem
+identyczności. Równanie \eqref{rrz:eq:euler-cauchy}
+jest zatem równoważne równaniu
+\[
+ p(D_t)u(t)=f(\varepsilon e^t),\qquad
+ p(z)=\sum_{k=0}^n a_k\prod_{j=0}^{k-1}(z-j).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Dla $k=0$ wynika to z definicji $u$.
+Niech $F_k:J\to\mathbb K$, $F_k(x)=x^k y^{(k)}(x)$.
+Dla $k<n$ pochodna funkcji
+$t\mapsto F_k(\varepsilon e^t)$ jest równa
+$x F_k'(x)$ ze względu na $\mathrm dx/\mathrm dt=x$,
+także dla $x<0$. Z reguły iloczynu
+\[
+ x F_k'(x)=k x^k y^{(k)}(x)+x^{k+1}y^{(k+1)}(x)
+ =kF_k(x)+F_{k+1}(x).
+\]
+Zatem $F_{k+1}(\varepsilon e^t)
+=(D_t-k)F_k(\varepsilon e^t)$.
+Indukcja i komutowanie wielomianów w $D_t$
+dają wzór dla każdego $k$. Podstawienie do
+\eqref{rrz:eq:euler-cauchy} daje równanie
+o stałych współczynnikach. Odwrotna zmiana
+zmiennej $y(x)=u(\log|x|)$ dla $u\in C^n(L;\mathbb K)$
+jest klasy $C^n$ na $J$,
+więc przekształcenie jest równoważne.
+\end{proof}
+
+Wielomian $p$ jest moniczny stopnia $n$, gdyż
+tylko składnik z $k=n$ ma stopień $n$.
+Dla równania jednorodnego stosujemy metodę
+wielomianu charakterystycznego do $p(D_t)u=0$.
+Jeżeli $\lambda\in\C$ jest pierwiastkiem $p$
+o krotności $m$, odpowiadają mu funkcje
+\[
+ |x|^\lambda(\log|x|)^j,qquad
+ 0\le j<m,
+ \quad |x|^\lambda:=\exp(\lambda\log|x|).
+\]
+Dla rzeczywistych współczynników i pary sprzężonej
+$\lambda=\alpha+i\beta$, $\bar\lambda=\alpha-i\beta$,
+$\beta>0$, para rzeczywistych rozwiązań dla każdego
+$j$ to
+\[
+ |x|^\alpha(\log|x|)^j\cos(\beta\log|x|),
+ \qquad
+ |x|^\alpha(\log|x|)^j\sin(\beta\log|x|).
+\]
+Każda baza rozwiązań przenosi się przez odwrotną
+zmianę zmiennej z $L$ na $J$; niezależność liniowa
+jest zachowana przez złożenie z bijekcją.
+W przypadku rozwiązania na całym $\R\setminus\{0\}$
+stałe na dodatniej i ujemnej półosi są niezależne, ponieważ $0$ jest punktem osobliwym
+równania, a półosie nie są połączone w zbiorze
+regularnym $\R\setminus\{0\}$.
+
+\begin{przyklad}[Podwójny pierwiastek i rezonans]
+\label{rrz:ex:euler-cauchy-resonance}
+Rozważmy na dowolnej z dwóch półosi
+$x^2y''-3xy'+4y=x^2$.
+Wielomian charakterystyczny równania przekształconego
+to $p(z)=z(z-1)-3z+4=(z-2)^2$.
+Dla $t=\log|x|$ mamy $x^2=e^{2t}$,
+więc $(D_t-2)^2u=e^{2t}$.
+Pisząc $u=e^{2t}v$, dostajemy
+$(D_t-2)(e^{2t}v)=e^{2t}v'$ i
+$(D_t-2)^2(e^{2t}v)=e^{2t}v''$.
+Zatem $v''=1$, skąd $v(t)=c_0+c_1t+t^2/2$.
+W zmiennej $x$ mamy pełne rozwiązanie
+\[
+ y(x)=x^2\left(c_0+c_1\log|x|+
+                    \frac12(\log|x|)^2\right),
+ \qquad x\ne0
+\]
+na każdej półosi oddzielnie, gdzie $c_0,c_1\in\mathbb K$.
+Aby sprawdzić
+rozwiązanie szczególne, niech $\ell(x)=\log|x|$, więc $\ell'(x)=1/x$
+dla $x\ne0$. Dla $y_p=x^2\ell^2/2$
+dostajemy $y_p'=x(\ell^2+\ell)$ oraz
+$y_p''=\ell^2+3\ell+1$. Lewa strona jest równa
+$x^2[(\ell^2+3\ell+1)-3(\ell^2+\ell)+2\ell^2]=x^2$.
+\end{przyklad}
+
+\begin{przyklad}[Para zespolonych pierwiastków]
+\label{rrz:ex:euler-cauchy-oscillation}
+Dla $x^2y''+xy'+y=0$ wielomian to
+$z(z-1)+z+1=z^2+1$.
+Rozwiązaniami na każdej półosi są więc
+$y=c_0\cos(\log|x|)+c_1\sin(\log|x|)$,
+$c_0,c_1\in\mathbb K$.
+Dla $y=\cos(\log|x|)$ pochodna wynosi
+$-\sin(\log|x|)/x$, a druga pochodna
+$(\sin(\log|x|)-\cos(\log|x|))/x^2$,
+co daje zero po podstawieniu.
+Weryfikacja drugiej funkcji jest analogiczna:
+$y'=\cos(\log|x|)/x$,
+$y''=-(\sin(\log|x|)+\cos(\log|x|))/x^2$.
+W szczególności niezerowe rozwiązania oscylacyjne
+nie mają skończonej granicy przy $x\to0$.
+Dla współczynników rzeczywistych niezerową kombinację
+można bowiem zapisać jako $R\cos(\log|x|-\varphi)$
+z $R>0$, $\varphi\in\R$; dla $k\in\N$,
+$t_k=\varphi-2k\pi$ i
+$s_k=\varphi-(2k+1)\pi$ obie sekwencje
+$\varepsilon e^{t_k}$, $\varepsilon e^{s_k}$ dążą do $0$,
+a wartości funkcji wynoszą odpowiednio $R$ i $-R$.
+Dla zespolonych współczynników $c_0,c_1$
+niezerowa jest co najmniej jedna z części
+rzeczywistej i urojonej rozwiązania; zastosowanie
+powyższego argumentu do tej części wyklucza
+istnienie skończonej granicy.
+Nie można zatem w ogólności oczekiwać przedłużenia
+przez osobliwy punkt $0$.
+\end{przyklad}
+
+\begin{przyklad}[Sklejanie rozwiązań przez punkt osobliwy]
+Rozważmy $x^2y''-3xy'+3y=0$ na $\R$.
+Wielomian równania po przekształceniu to
+$z(z-1)-3z+3=(z-1)(z-3)$.
+Na każdej półosi wszystkie rozwiązania są więc
+postaci $y(x)=a_\pm x+b_\pm x^3$, ze stałymi
+$a_\pm,b_\pm\in\mathbb K$.
+Ustalmy $a\in\mathbb K$, weźmy $a_+=a_-=a$,
+niech $b_+,b_-$ będą dowolne, i przyjmijmy $y(0)=0$.
+Iloraz różnicowy $y(x)/x=a+b_\pm x^2$
+dąży do $a$ przy $x\to0$, a dla $x\ne0$ mamy
+$y'(x)=a+3b_\pm x^2$, $y''(x)=6b_\pm x$.
+Stąd $y'$ jest ciągła w zerze, a dla $h\ne0$
+iloraz $(y'(h)-y'(0))/h=3b_\pm h$ dąży do $0$.
+Druga pochodna w zerze istnieje i jest równa $0$,
+a $y''$ jest ciągła. Funkcja jest więc klasy $C^2$ na $\R$.
+Równanie w zerze redukuje się do $3y(0)=0$,
+które również zachodzi. Widzimy, że możliwe jest
+w tym przykładzie przedłużenie przez zero,
+lecz dane $y(0)=0$, $y'(0)=a$ nie wyznaczają
+jednego rozwiązania: parametry $b_+,b_-$
+pozostają dowolne.
+\end{przyklad}
+
+\paragraph{Podsumowanie.}
+Redukcja do układu towarzyszącego daje globalne
+istnienie rozwiązań regularnych liniowych równań
+wyższych rzędów. Wrońskian sprawdza niezależność
+rozwiązań jednorodnych, a redukcja rzędu i metoda
+współczynników nieoznaczonych pozwalają
+konstruować rozwiązania w szczególnych przypadkach.
+Równania Eulera--Cauchy'ego na każdej półosi
+sprowadzamy do stałych współczynników;
+w zerze mogą występować istotne osobliwości.
+W następnym rozdziale omówimy rozwiązania
+szeregowe i punkty osobliwe regularne.
