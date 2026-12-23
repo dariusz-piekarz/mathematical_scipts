@@ -9,11 +9,14 @@
 \section{Dlaczego same rozkłady reprezentacji nie wystarczą?}
 Twierdzenie Maschkego z Rozdziału~\ref{aa:ch:representations}
 zapewnia rozkład każdej skończenie wymiarowej reprezentacji
-grupy skończonej na składniki nieprzywiedlne, ale samo nie daje
+grupy skończonej na składniki nieprzywiedlne pod warunkiem
+\(|G|\cdot1_K\ne0\) (w szczególności nad \(\mathbb C\)),
+ale samo nie daje
 sposobu obliczenia ich krotności ani rozpoznawania izomorfizmów.
 Narzędziami służącymi do tego celu są operatory przeplatające,
 lemat Schura i charaktery. Przy badaniu relacji ortogonalności
-będziemy pracować nad ciałem \(\mathbb C\); warunek ten
+będziemy pracować od Sekcji~\ref{tr:sec:unitarization} nad ciałem
+\(\mathbb C\); warunek ten
 jest istotny i nie może zostać bez komentarza przeniesiony
 na dowolne ciało.
 
@@ -23,14 +26,27 @@ Niech \(G\) będzie grupą, \(K\) ciałem, a
 \(\rho:G\to\operatorname{GL}_K(V)\) oraz
 \(\sigma:G\to\operatorname{GL}_K(W)\) reprezentacjami
 na przestrzeniach wektorowych \(V,W\) nad \(K\).
-Operatorem przeplatającym te reprezentacje nazywamy
-odwzorowanie \(K\)-liniowe \(T:V\to W\), dla którego
-\(T\rho(g)=\sigma(g)T\) dla każdego \(g\in G\).
-Przestrzeń wszystkich takich operatorów oznaczamy przez
-\(\operatorname{Hom}_G(V,W)\).
-Reprezentacje są równoważne, gdy istnieje
-odwracalny operator z \(\operatorname{Hom}_G(V,W)\).
+Niech \(\operatorname{Hom}_K(V,W)\) oznacza przestrzeń
+wszystkich odwzorowań \(K\)-liniowych \(V\to W\).
+Zgodnie z Definicją~\ref{tr:def:intertwining-faithful}
+wprowadzamy przestrzeń operatorów przeplatających
+\[
+\operatorname{Hom}_G(V,W)=
+\{T\in\operatorname{Hom}_K(V,W):T\rho(g)=\sigma(g)T
+\text{ dla każdego }g\in G\},
+\]
+Reprezentacje są równoważne,
+gdy istnieje odwracalny operator z \(\operatorname{Hom}_G(V,W)\).
 \end{definicja}
+Jest to podprzestrzeń liniowa: odwzorowanie zerowe spełnia warunek,
+a dla \(S,T\in\operatorname{Hom}_G(V,W)\), \(a,b\in K\),
+mamy \((aS+bT)\rho(g)=\sigma(g)(aS+bT)\).
+Jeśli \(T\) jest odwracalnym operatorem przeplatającym, to
+\(T\rho(g)=\sigma(g)T\) pociąga
+\(\rho(g)T^{-1}=T^{-1}\sigma(g)\); zatem jego odwrotność
+również przeplata działania. Identyczność i złożenia operatorów
+przeplatających przeplatają odpowiednie działania. Relacja
+równoważności jest więc zwrotna, symetryczna i przechodnia.
 
 \begin{lemat}[Pierwszy lemat Schura]\label{aa:lem:schur-first}
 Niech \(G\) będzie grupą i \(K\) ciałem.
@@ -41,7 +57,8 @@ W szczególności, jeżeli \(V\) i \(W\) nie są równoważne,
 to \(\operatorname{Hom}_G(V,W)=\{0\}\).
 \end{lemat}
 \begin{proof}
-Jeżeli \(v\in\ker T\), to
+Oznaczmy działania na \(V,W\) przez \(\rho,\sigma\).
+Dla każdego \(g\in G\), jeżeli \(v\in\ker T\), to
 \(T\rho(g)v=\sigma(g)Tv=0\), więc jądro jest
 podprzestrzenią \(G\)-niezmienniczą przestrzeni \(V\).
 Analogicznie \(\sigma(g)T(V)=T\rho(g)(V)\subseteq T(V)\),
@@ -49,7 +66,9 @@ zatem obraz jest \(G\)-niezmienniczy w \(W\).
 Nieprzywiedlność daje \(\ker T=0\) albo \(\ker T=V\),
 oraz \(T(V)=0\) albo \(T(V)=W\).
 Dla \(T\ne0\) zachodzą odpowiednio \(\ker T=0\)
-i \(T(V)=W\), co oznacza, że \(T\) jest izomorfizmem.
+i \(T(V)=W\), co oznacza, że \(T\) jest bijektywny.
+Jego odwrotność jest liniowa i przeplata działania zgodnie
+z własnością wykazaną powyżej, więc \(T\) jest izomorfizmem reprezentacji.
 \end{proof}
 
 \begin{twierdzenie}[Lemat Schura nad \(\mathbb C\)]
@@ -59,13 +78,15 @@ wymiarową, nieprzywiedlną reprezentacją \(G\)
 nad \(\mathbb C\). Wówczas każdy operator
 \(T\in\operatorname{Hom}_G(V,V)\) jest postaci
 \(T=\lambda I_V\) dla pewnej liczby
-\(\lambda\in\mathbb C\).
+\(\lambda\in\mathbb C\), gdzie \(I_V=\operatorname{id}_V\).
 \end{twierdzenie}
 \begin{proof}
 Wielomian charakterystyczny operatora \(T\)
 ma dodatni stopień, więc na mocy zasadniczego
 twierdzenia algebry posiada pierwiastek
-\(\lambda\in\mathbb C\).
+\(\lambda\in\mathbb C\). Zatem \(\det(\lambda I_V-T)=0\);
+w skończonym wymiarze oznacza to niezerowe jądro
+\(T-\lambda I_V\).
 Operator \(T-\lambda I_V\) przeplata działanie \(G\)
 i nie jest odwracalny, gdyż ma niezerowe jądro.
 Z pierwszego lematu Schura wynika, że gdyby był
@@ -84,19 +105,47 @@ na \(\mathbb R^2\) przez obrót o \(2\pi/3\):
 \frac{\sqrt3}{2}&-\frac12
 \end{pmatrix}.
 \]
-Macierz ma wielomian charakterystyczny \(T^2+T+1\),
-bez pierwiastków rzeczywistych. Nie istnieje więc
+Oznaczmy przez \(I_2\) macierz jednostkową rozmiaru dwa.
+Trzecia potęga tej macierzy jest obrotem o \(2\pi\), czyli
+\(I_2\). Określa ona więc reprezentację \(C_3\) przez potęgi
+\(\rho(g^k)=\rho(g)^k\). Dla zmiennej \(t\) jej wielomian
+charakterystyczny to
+\[
+\det(tI_2-\rho(g))=(t+\tfrac12)^2+\tfrac34=t^2+t+1,
+\]
+Wyróżnik \(-3<0\) daje brak pierwiastków rzeczywistych. Nie istnieje więc
 prosta niezmiennicza, a reprezentacja jest nieprzywiedlna
 nad \(\mathbb R\). Operator
 \(J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\)
-komutuje z \(\rho(g)\), lecz nie jest wielokrotnością
-\(I\). Zatem końcowa teza lematu Schura nad \(\mathbb C\)
+komutuje z \(\rho(g)=-\tfrac12 I_2+\tfrac{\sqrt3}{2}J\),
+a więc z każdą potęgą generatora. Nie jest wielokrotnością
+\(I_2\), ponieważ ma niezerowe wpisy poza przekątną. Zatem końcowa teza lematu Schura nad \(\mathbb C\)
 nie zachodzi w tej postaci nad \(\mathbb R\).
 \end{przyklad}
 
 \section{Uśrednianie iloczynu hermitowskiego}
+\label{tr:sec:unitarization}
 
 \noindent\emph{Powiązania tematyczne w Bibliotece matematycznej:} \atlasref{LA-12::def:lin12-hermitowska}{LA-12: formy hermitowskie}.
+
+Zgodnie z konwencją LA-12 przyjmujemy iloczyn hermitowski
+antyliniowy w pierwszej i liniowy w drugiej zmiennej.
+Niech \(V\) będzie skończenie wymiarową przestrzenią zespoloną
+z dodatnio określonym iloczynem hermitowskim. Dla operatora
+\(\mathbb C\)-liniowego \(A:V\to V\) operator sprzężony
+hermitowsko \(A^*:V\to V\) spełnia
+\(\langle Av,w\rangle=\langle v,A^*w\rangle\) dla wszystkich
+\(v,w\in V\). W bazie ortonormalnej jego macierz musi być
+sprzężeniem transponowanej macierzy \(A\); taka macierz
+spełnia żądaną równość, co dowodzi istnienia i jedyności.
+Przez \(U(V)\) oznaczamy grupę operatorów unitarnych, czyli
+odwracalnych operatorów \(\mathbb C\)-liniowych \(A:V\to V\)
+spełniających \(\langle Av,Aw\rangle=\langle v,w\rangle\)
+dla wszystkich \(v,w\in V\). Wówczas
+\(\langle v,A^*Aw-w\rangle=0\) dla wszystkich \(v,w\in V\);
+wybierając \(v=A^*Aw-w\), z dodatniej określoności
+dostajemy \(A^*A=\operatorname{id}_V\). Ponieważ \(A\)
+jest odwracalny, \(A^*=A^{-1}\).
 
 \begin{stwierdzenie}[Unitarność reprezentacji grupy skończonej]
 \label{aa:prop:unitarization}
@@ -108,8 +157,9 @@ iloczyn hermitowski na \(V\), względem którego
 wszystkie \(\rho(g)\) są unitarne.
 \end{stwierdzenie}
 \begin{proof}
-Wybierzmy dowolny dodatnio określony iloczyn hermitowski
-\(\langle\cdot,\cdot\rangle_0\) na \(V\) i połóżmy
+Wybierzmy bazę \(V\) i w jej współrzędnych standardowy dodatnio
+określony iloczyn hermitowski \(\langle\cdot,\cdot\rangle_0\).
+Połóżmy
 \[
 \langle v,w\rangle_G
 =\frac1{|G|}\sum_{g\in G}
@@ -121,9 +171,16 @@ Dla \(v\ne0\) każdy składnik
 \(\langle\rho(g)v,\rho(g)v\rangle_0\) jest dodatni,
 bo \(\rho(g)\) jest odwracalne. Iloczyn jest zatem
 dodatnio określony. Dla \(h\in G\) podstawienie
-\(k=gh\) daje
-\(\langle\rho(h)v,\rho(h)w\rangle_G
-=\langle v,w\rangle_G\).
+\(k=gh\) permutuje elementy \(G\) i daje
+\[
+\begin{aligned}
+\langle\rho(h)v,\rho(h)w\rangle_G
+ &=\frac1{|G|}\sum_{g\in G}
+ \langle\rho(gh)v,\rho(gh)w\rangle_0\\
+ &=\frac1{|G|}\sum_{k\in G}
+ \langle\rho(k)v,\rho(k)w\rangle_0=\langle v,w\rangle_G.
+\end{aligned}
+\]
 Z definicji oznacza to unitarność każdego \(\rho(h)\).
 \end{proof}
 
@@ -135,6 +192,9 @@ reprezentacją na skończenie wymiarowej przestrzeni
 zespolonej \(V\). Jej charakterem nazywamy funkcję
 \(\chi_\rho:G\to\mathbb C\) określoną wzorem
 \(\chi_\rho(g)=\operatorname{tr}(\rho(g))\).
+Ślad jest niezależny od bazy, gdyż zmiana bazy sprzęga macierze,
+a ślad iloczynu dwóch macierzy kwadratowych jest niezmienny
+przy zamianie kolejności czynników.
 Charakter reprezentacji nieprzywiedlnej nazywamy
 charakterem nieprzywiedlnym.
 Funkcję \(f:G\to\mathbb C\) nazywamy funkcją klasową,
@@ -150,8 +210,9 @@ o charakterze \(\chi_\rho\). Wtedy
 \(\chi_\rho(e)=\dim_{\mathbb C}V\),
 \(\chi_\rho(hgh^{-1})=\chi_\rho(g)\) oraz
 \(\chi_\rho(g^{-1})=\overline{\chi_\rho(g)}\).
-Ponadto dla reprezentacji \(\rho_1,\rho_2\)
-zachodzi \(\chi_{\rho_1\oplus\rho_2}
+W tych równościach \(g,h\in G\) są dowolne.
+Ponadto dla skończenie wymiarowych reprezentacji zespolonych
+\(\rho_1,\rho_2\) tej samej grupy \(G\) zachodzi \(\chi_{\rho_1\oplus\rho_2}
 =\chi_{\rho_1}+\chi_{\rho_2}\).
 \end{stwierdzenie}
 \begin{proof}
@@ -177,22 +238,30 @@ Niech \(G\) będzie grupą skończoną.
 Dla funkcji \(f,h:G\to\mathbb C\) określamy
 \[
 \langle f,h\rangle_G
-=\frac1{|G|}\sum_{g\in G}f(g)\overline{h(g)}.
+=\frac1{|G|}\sum_{g\in G}\overline{f(g)}h(g).
 \]
 Jest to dodatnio określony iloczyn hermitowski
-na zespolonej przestrzeni wszystkich funkcji \(G\to\mathbb C\).
-Ogranicza się on do przestrzeni funkcji klasowych.
+na zespolonej przestrzeni wszystkich funkcji \(G\to\mathbb C\):
+półtoraliniowość i symetria hermitowska wynikają z własności
+każdego składnika sumy, a
+\(\langle f,f\rangle_G=|G|^{-1}\sum_g|f(g)|^2>0\)
+dla \(f\ne0\). Ogranicza się on do podprzestrzeni funkcji
+klasowych, która jest liniowa, bo warunek stałości na każdej
+klasie zachowują sumy i wielokrotności skalarne.
 \end{definicja}
 
 \begin{twierdzenie}[Ortogonalność współczynników macierzowych]
 \label{aa:tw:matrix-orthogonality}
 Niech \(G\) będzie grupą skończoną oraz
-\(\rho_i:G\to U(V_i)\), \(1\le i\le r\),
-skończenie wymiarowymi nieprzywiedlnymi reprezentacjami
-zespolonymi, parami nierównoważnymi.
-Niech \(d_i=\dim_{\mathbb C}V_i\) i wybierzmy
-bazę ortonormalną każdej \(V_i\). Dla współczynników
-macierzy \(\rho_i(g)\) zachodzi
+\(\rho_i:G\to U(V_i)\), \(1\le i\le r\), skończenie
+wymiarowymi nieprzywiedlnymi reprezentacjami zespolonymi
+parami nierównoważnymi, gdzie każda \(V_i\) ma dodatnio
+określony iloczyn hermitowski. Niech
+\(d_i=\dim_{\mathbb C}V_i\ge1\) i wybierzmy bazę ortonormalną
+każdej \(V_i\). Symbol \(\delta_{uv}\) oznacza deltę Kroneckera,
+równą jeden dla \(u=v\) i zero w przeciwnym razie.
+Dla \(1\le i,j\le r\) i współczynników macierzy \(\rho_i(g)\)
+zachodzi
 \[
 \frac1{|G|}\sum_{g\in G}
 (\rho_i(g))_{ab}\overline{(\rho_j(g))_{cd}}
@@ -209,9 +278,15 @@ Dla liniowego \(A:V_j\to V_i\) rozważmy operator
 \mathcal P_{ij}(A)=\frac1{|G|}\sum_{g\in G}
 \rho_i(g)A\rho_j(g)^{-1}.
 \]
-Podstawienie \(k=hg\) pokazuje, że
-\(\rho_i(h)\mathcal P_{ij}(A)
-=\mathcal P_{ij}(A)\rho_j(h)\) dla każdego \(h\in G\).
+Dla \(h\in G\) mamy
+\[
+\rho_i(h)\mathcal P_{ij}(A)\rho_j(h)^{-1}
+=\tfrac1{|G|}\sum_{g\in G}\rho_i(hg)A\rho_j(hg)^{-1}
+=\mathcal P_{ij}(A),
+\]
+ponieważ podstawienie \(k=hg\) jest bijekcją \(G\).
+Mnożąc z prawej przez \(\rho_j(h)\), dostajemy warunek
+przeplatania.
 Gdy \(i\ne j\), pierwszy lemat Schura daje
 \(\mathcal P_{ij}(A)=0\). Gdy \(i=j\), zespolony
 lemat Schura zapewnia \(\mathcal P_{ii}(A)=\lambda I\).
@@ -221,7 +296,11 @@ Z niezmienniczości śladu przy sprzężeniu otrzymujemy
 
 Niech teraz \(A\) wysyła \(d\)-ty wektor bazy \(V_j\)
 na \(b\)-ty wektor bazy \(V_i\), a pozostałe
-wektory bazowe na zero. Wówczas współczynnik
+wektory bazowe na zero. Macierz prostokątna \(A\) ma wpisy
+\(A_{pq}=\delta_{pb}\delta_{qd}\), dla \(1\le p\le d_i\),
+\(1\le q\le d_j\). Współczynnik \((a,c)\) iloczynu jest
+sumą po \(p,q\), w której jedynym niezerowym wpisem \(A_{pq}\)
+jest \(A_{bd}=1\). Wówczas współczynnik
 \((a,c)\) operatora \(\mathcal P_{ij}(A)\) wynosi
 \[
 \frac1{|G|}\sum_{g\in G}
@@ -245,18 +324,26 @@ nieprzywiedlnych reprezentacji zespolonych \(G\).
 Wtedy \(\langle\chi_i,\chi_j\rangle_G=\delta_{ij}\).
 \end{wniosek}
 \begin{proof}
-Dzięki unitarności możemy zastosować
-Twierdzenie~\ref{aa:tw:matrix-orthogonality}.
+Niech \(\rho_i\) będzie reprezentacją o charakterze \(\chi_i\)
+na przestrzeni \(V_i\), \(d_i=\dim_{\mathbb C}V_i\).
+Uśredniając iloczyny hermitowskie zgodnie ze
+Stwierdzeniem~\ref{aa:prop:unitarization}, wybieramy dla każdej
+reprezentacji unitarne działanie i bazę ortonormalną.
+Możemy więc zastosować Twierdzenie~\ref{aa:tw:matrix-orthogonality}.
 Wyrażamy oba ślady jako sumy elementów diagonalnych:
 \[
 \langle\chi_i,\chi_j\rangle_G
 =\sum_{a=1}^{d_i}\sum_{c=1}^{d_j}
 \frac1{|G|}\sum_{g\in G}
-(\rho_i(g))_{aa}\overline{(\rho_j(g))_{cc}}.
+\overline{(\rho_i(g))_{aa}}(\rho_j(g))_{cc}.
 \]
+Z twierdzenia o ortogonalności współczynników po sprzężeniu
+obu stron dostajemy to samo, rzeczywiste prawe wyrażenie.
 Dla \(i\ne j\) każdy składnik jest zerowy.
 Dla \(i=j\) wewnętrzna suma wynosi
-\(\delta_{ac}/d_i\); suma po \(a,c\) jest równa \(1\).
+\(\delta_{ac}^2/d_i=\delta_{ac}/d_i\).
+W podwójnej sumie dokładnie \(d_i\) par ma \(a=c\),
+więc otrzymujemy \(d_i/d_i=1\).
 \end{proof}
 
 \section{Krotności składników i reprezentacja regularna}
@@ -270,41 +357,62 @@ W szczególności istnieje tylko skończenie wiele klas
 równoważności takich reprezentacji.
 \end{stwierdzenie}
 \begin{proof}
+Niech \(\rho\) oznacza działanie na \(V\), a
+\(\rho_{\mathrm{reg}}\) lewe działanie na \(\mathbb C[G]\),
+określone na bazie przez \(\rho_{\mathrm{reg}}(h)[g]=[hg]\)
+dla \(g,h\in G\).
 Wybierzmy \(0\ne v\in V\) i określmy
-\(G\)-równoważne odwzorowanie
+odwzorowanie przeplatające
 \(\Phi:\mathbb C[G]\to V\) przez
 \(\Phi([g])=\rho(g)v\), przedłużając liniowo.
-Jego obraz jest niezerową podprzestrzenią niezmienniczą,
-a więc dzięki nieprzywiedlności jest równy \(V\).
-Twierdzenie Maschkego zapewnia niezmiennicze dopełnienie
-\(\ker\Phi\) w \(\mathbb C[G]\); ograniczenie \(\Phi\)
-do tego dopełnienia daje izomorfizm z \(V\).
-Ponadto rozkład skończenie wymiarowej reprezentacji
-regularnej na nieprzywiedlne składniki ma skończenie
-wiele wyrazów. Każda klasa nieprzywiedlna pojawia
-się w tym rozkładzie: w istocie izomorficzny z \(V\)
-podmoduł, który przed chwilą skonstruowaliśmy,
-ma charakter zawarty w rozkładzie regularnym.
-Ściślej, jeśli \(\mathbb C[G]=\bigoplus_j S_j\),
-to rzut na \(V\) złożony z zanurzeniami \(S_j\)
-musi być niezerowy dla pewnego \(j\). Pierwszy
-lemat Schura daje wtedy \(S_j\simeq V\).
-Liczba różnych klas jest więc skończona.
+Dla \(h,g\in G\) mamy
+\(\Phi([hg])=\rho(hg)v=\rho(h)\Phi([g])\). Przez liniowość
+jest to warunek przeplatania na całej algebrze.
+Ponieważ \(\Phi([e])=v\ne0\), obraz jest niezerowy.
+Jeżeli \(w=\Phi(x)\), to \(\rho(h)w=\Phi(\rho_{\mathrm{reg}}(h)x)\),
+więc obraz jest niezmienniczy i dzięki nieprzywiedlności
+równy \(V\). Podobnie dla \(x\in\ker\Phi\) mamy
+\(\Phi(\rho_{\mathrm{reg}}(h)x)=\rho(h)\Phi(x)=0\).
+Ponieważ \(\mathbb C[G]\) ma skończony wymiar \(|G|\), a
+\(|G|\cdot1_{\mathbb C}\ne0\), twierdzenie Maschkego zapewnia niezmiennicze dopełnienie
+\(\ker\Phi\) w \(\mathbb C[G]\); oznaczmy je przez \(U\).
+Dla każdego \(w\in V\) wybieramy \(x\in\mathbb C[G]\)
+z \(\Phi(x)=w\). Rozkładając \(x=x_0+u\) z \(x_0\in\ker\Phi\),
+\(u\in U\), mamy \(\Phi(u)=w\), czyli \(\Phi|_U\) jest
+surjektywne. Jego jądro \(U\cap\ker\Phi\) jest zerowe,
+więc ograniczenie \(\Phi|_U\) daje izomorfizm reprezentacji.
+Ustalmy jeden rozkład \(\mathbb C[G]=\bigoplus_{j=1}^s S_j\)
+na nieprzywiedlne składniki, istniejący na mocy Maschkego.
+Gdyby dla każdego \(j\) ograniczenie \(\Phi|_{S_j}\) było
+zerowe, to z liniowości byłoby \(\Phi=0\), sprzecznie
+z \(\Phi([e])=v\ne0\).
+Dla pewnego \(j\) istnieje więc niezerowy operator
+przeplatający \(\Phi|_{S_j}:S_j\to V\). Pierwszy lemat Schura
+daje wtedy \(S_j\simeq V\). Ponieważ liczba \(s\) jest skończona,
+liczba różnych klas jest również skończona.
 \end{proof}
+W istocie dla dowolnego ciała \(K\) każda nieprzywiedlna
+reprezentacja grupy skończonej \(G\) na przestrzeni \(V\)
+o działaniu \(\rho:G\to\operatorname{GL}_K(V)\), nawet
+początkowo nieskończenie wymiarowej, jest skończenie wymiarowa. Wybieramy niezerowy wektor
+\(v\in V\). Rozpiętość \(\{\rho(g)v:g\in G\}\) jest niezerowa
+(zawiera \(v\)) i niezmiennicza, ponieważ
+\(\rho(h)\rho(g)v=\rho(hg)v\). Z nieprzywiedlności jest całym
+\(V\), więc \(\dim_K V\le|G|\).
 
 \begin{twierdzenie}[Krotności z iloczynów skalarnych]
 \label{aa:tw:multiplicities}
 Niech \(G\) będzie grupą skończoną.
 Niech \(V_1,\ldots,V_r\) będą przedstawicielami
 wszystkich klas równoważności nieprzywiedlnych
-reprezentacji zespolonych \(G\), z charakterami
-\(\chi_1,\ldots,\chi_r\). Jeżeli \(V\) jest dowolną
+skończenie wymiarowych reprezentacji zespolonych \(G\),
+z charakterami \(\chi_1,\ldots,\chi_r\). Jeżeli \(V\) jest dowolną
 skończenie wymiarową reprezentacją zespoloną
 o charakterze \(\chi_V\), to istnieją jednoznaczne
 liczby całkowite \(m_i\ge0\) takie, że
 \[
 V\simeq\bigoplus_{i=1}^r V_i^{\oplus m_i},
-\qquad m_i=\langle\chi_V,\chi_i\rangle_G.
+\qquad m_i=\langle\chi_i,\chi_V\rangle_G.
 \]
 W konsekwencji dwie skończenie wymiarowe reprezentacje
 zespolone grupy \(G\) są równoważne wtedy i tylko
@@ -314,11 +422,14 @@ wtedy, gdy mają te same charaktery.
 Istnienie rozkładu wynika z twierdzenia Maschkego,
 a kompletność listy \(V_i\) ze
 Stwierdzenia~\ref{aa:prop:regular-contains-all}.
+Niech \(m_i\) oznacza liczbę składników równoważnych \(V_i\)
+w wybranym rozkładzie; przyjmujemy \(V_i^{\oplus0}=0\).
+Suma ta jest skończona.
 Addytywność śladu daje
 \(\chi_V=\sum_i m_i\chi_i\).
-Iloczyn skalarny z \(\chi_j\) i ortogonalność
+Iloczyn skalarny o pierwszym argumencie \(\chi_j\) i ortogonalność
 charakterów prowadzą do
-\(\langle\chi_V,\chi_j\rangle_G=m_j\).
+\(\langle\chi_j,\chi_V\rangle_G=m_j\).
 Stąd krotności są wyznaczone jednoznacznie.
 Jeśli charaktery dwóch reprezentacji są równe,
 ich krotności wszystkich składników są jednakowe,
@@ -337,7 +448,7 @@ regularną na \(\mathbb C[G]\). Jej charakter spełnia
 \begin{cases}|G|,&g=e,\\0,&g\ne e.\end{cases}
 \]
 Jeżeli \(d_i=\dim_{\mathbb C}V_i=\chi_i(e)\)
-dla pełnej rodziny \(V_1,\ldots,V_r\) jak wyżej,
+dla pełnej rodziny \(V_1,\ldots,V_r\) z Twierdzenia~\ref{aa:tw:multiplicities},
 to \(\mathbb C[G]\simeq\bigoplus_{i=1}^r
 V_i^{\oplus d_i}\) oraz
 \(\sum_{i=1}^r d_i^2=|G|\).
@@ -353,8 +464,8 @@ dla \(g=e\) wynosi \(|G|\).
 Z Twierdzenia~\ref{aa:tw:multiplicities} krotność
 \(V_i\) w reprezentacji regularnej to
 \[
-\langle\chi_{\mathrm{reg}},\chi_i\rangle_G
-=\frac1{|G|}|G|\overline{\chi_i(e)}=d_i.
+\langle\chi_i,\chi_{\mathrm{reg}}\rangle_G
+=\frac1{|G|}\overline{\chi_i(e)}|G|=d_i.
 \]
 Porównując wymiary obu stron otrzymanego rozkładu,
 dostajemy \(|G|=\sum_i d_i^2\).
@@ -364,32 +475,42 @@ dostajemy \(|G|=\sum_i d_i^2\).
 \label{aa:prop:isotypic-projector}
 Niech \(G\) będzie grupą skończoną, a
 \(V\) skończenie wymiarową reprezentacją zespoloną
-o działaniu \(\rho\). Dla każdego charakteru
-nieprzywiedlnego \(\chi_i\), którego wymiar
-wynosi \(d_i=\chi_i(e)\), określmy
+o działaniu \(\rho\). Niech \(V_1,\ldots,V_r\)
+będą pełną rodziną reprezentantów klas równoważności
+nieprzywiedlnych reprezentacji zespolonych \(G\);
+\(\chi_i\) oznacza charakter \(V_i\), a
+\(d_i=\dim_{\mathbb C}V_i=\chi_i(e)\). Dla \(1\le i\le r\)
+określmy operator \(P_i:V\to V\)
 \[
 P_i=\frac{d_i}{|G|}\sum_{g\in G}
 \overline{\chi_i(g)}\,\rho(g).
 \]
-Wtedy \(P_i\) jest \(G\)-równoważnym rzutem
+Wtedy \(P_i\) jest przeplatającym działanie \(G\) rzutem
 na sumę wszystkich składników \(V\) równoważnych
 \(V_i\) w dowolnym rozkładzie na składniki
 nieprzywiedlne. Ponadto \(P_iP_j=0\) dla \(i\ne j\)
-oraz \(\sum_{i=1}^rP_i=I_V\), gdy \(\chi_1,\ldots,\chi_r\)
-stanowią pełną rodzinę.
+oraz \(\sum_{i=1}^rP_i=I_V\). Przestrzeń \(\operatorname{im}P_i\)
+nazywamy składnikiem izotypicznym typu \(V_i\); nie zależy ona
+od wyboru rozkładu reprezentacji.
 \end{stwierdzenie}
 \begin{proof}
-Charakter \(\chi_i\) jest funkcją klasową, zatem
-sprzężenie sumy definiującej \(P_i\) przez
-\(\rho(h)\) jedynie permutuje jej składniki.
-Wobec tego \(P_i\) przeplata działanie \(G\).
+Dla \(h\in G\), podstawiając \(k=hgh^{-1}\), otrzymujemy
+\[
+\begin{aligned}
+\rho(h)P_i\rho(h)^{-1}
+ &=\tfrac{d_i}{|G|}\sum_{g\in G}\overline{\chi_i(g)}\rho(hgh^{-1})\\
+ &=\tfrac{d_i}{|G|}\sum_{k\in G}\overline{\chi_i(k)}\rho(k)=P_i.
+\end{aligned}
+\]
+Użyliśmy faktu, że \(\chi_i\) jest funkcją klasową. Zatem
+\(P_i\) przeplata działanie \(G\).
 Z twierdzenia Maschkego weźmy rozkład
 \(V=\bigoplus_\alpha W_\alpha\) na nieprzywiedlne
 podreprezentacje. Każda z nich jest zachowana przez
 \(P_i\), ponieważ sumujemy operatory \(\rho(g)\),
 które osobno zachowują \(W_\alpha\).
 Gdy \(W_\alpha\simeq V_j\), zespolony lemat Schura
-daje \(P_i|_{W_\alpha}=\lambda I\). Obliczając ślad,
+daje \(P_i|_{W_\alpha}=\lambda I_{W_\alpha}\). Obliczając ślad,
 otrzymujemy
 \[
 d_j\lambda
@@ -398,9 +519,13 @@ d_j\lambda
 =d_i\delta_{ij}.
 \]
 Jeżeli \(j=i\), to \(\lambda=1\); w przeciwnym
-przypadku \(\lambda=0\). To ustala działanie
-operatorów \(P_i\) na każdym składniku rozkładu
-i dowodzi wszystkich wskazanych własności.
+przypadku \(\lambda=0\). Stąd na każdym składniku \(W_\alpha\) operator \(P_i\) jest
+identycznością dokładnie dla typu \(i\), a zerem dla pozostałych.
+Na każdym składniku zachodzą więc \(P_i^2=P_i\), \(P_iP_j=0\)
+dla \(i\ne j\) oraz \(\sum_iP_i=I_V\); z liniowości i sumy
+prostej zachodzą na całym \(V\).
+Obraz \(P_i\) to suma składników danego typu, a sam operator
+jest określony bez użycia rozkładu, więc obraz też od niego nie zależy.
 \end{proof}
 
 \section{Funkcje klasowe i ortogonalność kolumn}
@@ -421,25 +546,39 @@ Charaktery są funkcjami klasowymi i są ortonormalne
 na mocy Wniosku~\ref{aa:cor:character-orthogonality}.
 Aby wykazać zupełność, załóżmy, że funkcja klasowa
 \(f:G\to\mathbb C\) jest prostopadła do każdego
-\(\chi_i\). Dla dowolnej reprezentacji \(\rho\)
-grupy \(G\) rozważmy operator
+\(\chi_i\). Dla dowolnej skończenie wymiarowej reprezentacji
+zespolonej \(\rho:G\to\operatorname{GL}_{\mathbb C}(V)\)
+rozważmy operator \(T_f^\rho:V\to V\)
 \[
 T_f^\rho=\sum_{g\in G}f(g)\rho(g^{-1}).
 \]
-Ponieważ \(f\) jest stała na klasach sprzężoności,
-operator ten przeplata działanie \(G\).
-Na nieprzywiedlnej reprezentacji \(V_i\)
-lemat Schura daje \(T_f^{\rho_i}=\lambda_iI\).
+Dla \(h\in G\) po zmianie zmiennej \(k=hgh^{-1}\)
+otrzymujemy
+\[
+\rho(h)T_f^\rho\rho(h)^{-1}
+=\sum_{g\in G}f(g)\rho(hg^{-1}h^{-1})
+=\sum_{k\in G}f(k)\rho(k^{-1})=T_f^\rho,
+\]
+ponieważ \(f\) jest stała na klasach sprzężoności.
+Zatem operator przeplata działanie \(G\).
+Niech \(\rho_i\) oznacza działanie na reprezentacji \(V_i\)
+o charakterze \(\chi_i\), a \(d_i=\dim_{\mathbb C}V_i\ge1\).
+Lemat Schura daje \(T_f^{\rho_i}=\lambda_i I_{V_i}\).
 Biorąc ślad i korzystając z równości
 \(\chi_i(g^{-1})=\overline{\chi_i(g)}\), mamy
 \[
 d_i\lambda_i=\sum_{g\in G}
 f(g)\overline{\chi_i(g)}
-=|G|\langle f,\chi_i\rangle_G=0.
+=|G|\langle\chi_i,f\rangle_G=0.
 \]
 Zatem \(T_f^{\rho_i}=0\) dla wszystkich \(i\).
-Reprezentacja regularna jest sumą takich składników,
-więc \(T_f^{\mathrm{reg}}=0\). Jednak
+Reprezentacja regularna rozkłada się na nieprzywiedlne
+składniki. Na dowolnym składniku \(W\simeq V_i\), jeśli
+\(S:V_i\to W\) jest izomorfizmem reprezentacji, to
+\(T_f^{\mathrm{reg}}|_W=S T_f^{\rho_i}S^{-1}=0\), ponieważ
+\(S\rho_i(g^{-1})=\rho_{\mathrm{reg}}(g^{-1})S\) dla wszystkich
+\(g\in G\). Z liniowości i rozkładu dostajemy
+\(T_f^{\mathrm{reg}}=0\). Jednak
 \(T_f^{\mathrm{reg}}([e])
 =\sum_{g\in G}f(g)[g^{-1}]\).
 Liniowa niezależność formalnej bazy \(([g])\)
@@ -450,9 +589,16 @@ ortonormalnych charakterów oznacza, że rozpinają
 całą przestrzeń funkcji klasowych.
 Jej wymiar jest liczbą klas sprzężoności, ponieważ
 funkcja klasowa jest jednoznacznie wyznaczona przez
-jedną wartość na każdej klasie. Stąd \(r\) jest równy
+jedną wartość na każdej klasie, a dowolny wybór tych wartości
+daje funkcję klasową. Stąd \(r\) jest równy
 tej liczbie.
 \end{proof}
+
+Tablicą charakterów grupy skończonej nazywamy macierz, której
+wiersze odpowiadają charakterom nieprzywiedlnym, a kolumny
+klasom sprzężoności; wpisem w kolumnie klasy \(C_k\) jest
+\(\chi_i(g_k)\) dla reprezentanta \(g_k\in C_k\).
+Wartość nie zależy od reprezentanta, bo charakter jest funkcją klasową.
 
 \begin{wniosek}[Ortogonalność kolumn tablicy charakterów]
 \label{aa:cor:column-orthogonality}
@@ -460,7 +606,8 @@ Niech \(G\) będzie grupą skończoną,
 \(C_1,\ldots,C_r\) jej wszystkimi klasami sprzężoności
 i \(g_k\in C_k\) ustalonymi reprezentantami.
 Jeżeli \(\chi_1,\ldots,\chi_r\) są wszystkimi
-charakterami nieprzywiedlnymi zespolonymi, to
+charakterami nieprzywiedlnymi zespolonymi, to dla
+\(1\le k,\ell\le r\)
 \[
 \sum_{i=1}^r\chi_i(g_k)\overline{\chi_i(g_\ell)}
 =\begin{cases}
@@ -474,16 +621,25 @@ W przestrzeni funkcji klasowych iloczyn skalarny ma
 postać
 \[
 \langle f,h\rangle_G
-=\sum_{k=1}^r\frac{|C_k|}{|G|}f(g_k)\overline{h(g_k)}.
+=\sum_{k=1}^r\frac{|C_k|}{|G|}\overline{f(g_k)}h(g_k).
 \]
 Z Twierdzenia~\ref{aa:tw:characters-basis}
-macierz kwadratowa
+macierz kwadratowa \(A\) o wpisach
 \(A_{ik}=\sqrt{|C_k|/|G|}\,\chi_i(g_k)\)
-ma ortonormalne wiersze. Jest więc unitarna,
-a jej kolumny także są ortonormalne.
-Równości \((A^*A)_{k\ell}=\delta_{k\ell}\)
-dają tezę po usunięciu dodatnich czynników
-\(\sqrt{|C_k||C_\ell|}/|G|\).
+ma ortonormalne wiersze. Oznaczamy
+\(A^*=\overline A^{\,\mathsf T}\), zaś przez \(I_r\) macierz
+jednostkową rozmiaru \(r\). Wprost
+\((AA^*)_{ij}=\overline{\langle\chi_i,\chi_j\rangle_G}=\delta_{ij}\),
+więc \(AA^*=I_r\). Ponieważ \(A\) jest kwadratowa,
+jest odwracalna, \(A^{-1}=A^*\), stąd \(A^*A=I_r\).
+Zatem
+\[
+\delta_{k\ell}=(A^*A)_{k\ell}
+=\frac{\sqrt{|C_k||C_\ell|}}{|G|}
+  \sum_{i=1}^r\overline{\chi_i(g_k)}\chi_i(g_\ell).
+\]
+Po sprzężeniu obu stron, przy rzeczywistym dodatnim czynniku,
+i podzieleniu przez ten czynnik otrzymujemy tezę.
 \end{proof}
 
 \begin{wniosek}[Rozwinięcie funkcji klasowej]
@@ -493,30 +649,42 @@ Niech \(G\) będzie grupą skończoną, a
 Dla pełnej rodziny charakterów
 nieprzywiedlnych \(\chi_1,\ldots,\chi_r\) zachodzi
 \[
-f=\sum_{i=1}^r\langle f,\chi_i\rangle_G\,\chi_i.
+f=\sum_{i=1}^r\langle\chi_i,f\rangle_G\,\chi_i.
 \]
 Współczynniki są wyznaczone jednoznacznie.
 \end{wniosek}
 \begin{proof}
 Twierdzenie~\ref{aa:tw:characters-basis} zapewnia
-rozwinięcie w bazie ortonormalnej. Biorąc iloczyn
-skalarny obu stron z \(\chi_j\), dostajemy
-jednoznacznie współczynnik przy \(\chi_j\).
+rozwinięcie w bazie ortonormalnej, \(f=\sum_i a_i\chi_i\).
+Ponieważ przyjęty iloczyn jest liniowy w drugim argumencie,
+\(\langle\chi_j,f\rangle_G
+=\sum_i a_i\langle\chi_j,\chi_i\rangle_G=a_j\).
+To daje wzór i jednoznaczność.
 \end{proof}
 
 \section{Dwie tablice charakterów}
-\begin{przyklad}[Wszystkie charaktery grupy \(C_3\)]
+
+\begin{przyklad}[Wszystkie charaktery nieprzywiedlne grupy \(C_3\)]
 \label{aa:prz:character-c3}
 Niech \(C_3=\langle g:g^3=e\rangle\) oraz
-\(\zeta=\exp(2\pi i/3)\). Trzy reprezentacje
+\(\zeta=\exp(2\pi i/3)\). Wtedy \(|\zeta|=1\),
+\(\zeta^3=1\), lecz \(\zeta,\zeta^2\ne1\); jest to
+pierwotny pierwiastek stopnia trzy z jedności. Trzy reprezentacje
 jednowymiarowe określone wzorami
-\(\rho_j(g)=\zeta^j\), \(j=0,1,2\), mają charaktery
-\(\chi_j(g^k)=\zeta^{jk}\).
-Są nierównoważne, gdyż mają różne wartości na \(g\).
-Równość
-\(\sum_{k=0}^2\zeta^{(j-\ell)k}
-=3\delta_{j\ell}\) dowodzi bezpośrednio ich
-ortogonalności. Wzór na sumę kwadratów wymiarów
+\(\rho_j(g^k)z=\zeta^{jk}z\) dla \(z\in\mathbb C\),
+dla \(k\in\mathbb Z\) oraz \(j=0,1,2\), mają charaktery \(\chi_j(g^k)=\zeta^{jk}\).
+Ponieważ \(\zeta^3=1\), działanie nie zależy od wyboru
+wykładnika modulo 3 i zachowuje mnożenie. Każda
+z tych reprezentacji jest nieprzywiedlna jako jednowymiarowa.
+Są parami nierównoważne, bo ich charaktery na \(g\) przyjmują
+trzy różne wartości \(1,\zeta,\zeta^2\), a równoważne
+reprezentacje mają identyczne ślady na każdym elemencie grupy.
+Gdy \(j=\ell\), suma \(\sum_{k=0}^2\zeta^{(\ell-j)k}\)
+jest równa 3. Gdy \(j\ne\ell\), liczba
+\(u=\zeta^{\ell-j}\) spełnia \(u\ne1\) i \(u^3=1\);
+zatem \(1+u+u^2=(1-u^3)/(1-u)=0\).
+Dzielenie przez 3 daje
+\(\langle\chi_j,\chi_\ell\rangle_{C_3}=\delta_{j\ell}\). Wzór na sumę kwadratów wymiarów
 daje \(1^2+1^2+1^2=3\), a zatem nie występują
 żadne inne klasy reprezentacji nieprzywiedlnych.
 Tablica charakterów ma postać
@@ -530,42 +698,68 @@ Tablica charakterów ma postać
 \]
 Ponieważ \(C_3\) jest abelowa, każda klasa
 sprzężoności jest jednoelementowa. Ortogonalność
-kolumn wynika stąd również przez bezpośrednie
-obliczenie iloczynów kolumn tej tablicy.
+kolumn widać bezpośrednio: ich iloczyny to
+\(\sum_{j=0}^2\zeta^{j(\ell-k)}=3\delta_{k\ell}\) dla
+\(k,\ell\in\{0,1,2\}\), z tego samego rachunku sumy geometrycznej.
 \end{przyklad}
 
 \begin{przyklad}[Pełna tablica charakterów \(S_3\)]
 \label{aa:prz:character-s3}
-Grupa \(S_3\) ma trzy klasy sprzężoności:
-jednostkę \(e\), trzy transpozycje \(t\) i dwa
-trójcykle \(c\). Reprezentacja trywialna ma charakter
-\((1,1,1)\), a reprezentacja znaku \((1,-1,1)\).
+Grupa \(S_3\) ma trzy klasy sprzężoności, wyznaczone przez
+typ cyklowy: \([e]=\{e\}\), klasę trzech transpozycji
+z reprezentantem \(t=(1\;2)\) i klasę dwóch trójcykli
+z reprezentantem \(c=(1\;2\;3)\). Istotnie sprzężenie
+przez permutację zmienia jedynie nazwy elementów cykli;
+wszystkie transpozycje można tak przenieść na siebie,
+podobnie oba trójcykle. Wielkości klas to \(1,3,2\). Jednowymiarowa reprezentacja trywialna ma charakter
+\(\chi_{\mathrm{triv}}=(1,1,1)\), a reprezentacja znaku
+\(\chi_{\mathrm{sgn}}=(1,-1,1)\). Obie są nieprzywiedlne.
 Dla permutacyjnej reprezentacji \(\mathbb C^3\)
 ślad permutacji jest liczbą nieruchomych wektorów
 bazy. Jej charakter przyjmuje więc wartości
-\((3,1,0)\). Odejmując charakter składnika
-trywialnego, otrzymujemy charakter
+\((3,1,0)\). Analogicznie do Przykładu~\ref{aa:prz:permutation-rep},
+lecz teraz nad \(\mathbb C\), rozkładamy
+\(\mathbb C^3=\mathbb C(1,1,1)\oplus W\), gdzie
+\(W=\{(x_1,x_2,x_3)\in\mathbb C^3:x_1+x_2+x_3=0\}\).
+Oba składniki są niezmiennicze: wektor \((1,1,1)\) jest
+stały względem permutacji, a suma współrzędnych jest zachowywana.
+Istotnie odejmując od wektora jego średnią współrzędnych
+razy \((1,1,1)\) otrzymujemy element \(W\), a przecięcie
+jest zerowe, bo \(3\ne0\) w \(\mathbb C\).
+Ponieważ \(W\) jest jądrem niezerowego funkcjonału na
+\(\mathbb C^3\), ma wymiar dwa nad \(\mathbb C\).
+Odejmując charakter składnika trywialnego, otrzymujemy charakter
 \(\chi_{\mathrm{std}}=(2,0,-1)\) reprezentacji
 na płaszczyźnie \(x_1+x_2+x_3=0\).
 
 W tej sytuacji dla funkcji klasowych
 \(\langle f,h\rangle_{S_3}
-=(f(e)\overline{h(e)}
-+3f(t)\overline{h(t)}
-+2f(c)\overline{h(c)})/6\).
+=(\overline{f(e)}h(e)
++3\overline{f(t)}h(t)
++2\overline{f(c)}h(c))/6\).
 Stąd
 \(\langle\chi_{\mathrm{std}},
 \chi_{\mathrm{std}}\rangle_{S_3}
 =(4+2)/6=1\),
 więc reprezentacja standardowa jest nieprzywiedlna:
-gdyby była sumą co najmniej dwóch nieprzywiedlnych,
-jej iloczyn skalarny z samą sobą byłby sumą
-kwadratów dodatnich całkowitych krotności,
-a więc wynosiłby co najmniej \(2\).
-Iloczyny mieszane trzech charakterów są zerowe,
-co można sprawdzić na przykładzie
-\((2+2(-1))/6=0\) dla charakteru trywialnego
-i standardowego.
+z twierdzenia Maschkego istnieje rozkład na reprezentacje
+nieprzywiedlne, a z ortogonalności i wzoru na krotności
+z Twierdzenia~\ref{aa:tw:multiplicities} jej iloczyn skalarny
+z samą sobą jest sumą
+kwadratów dodatnich całkowitych krotności. Gdyby rozkład
+miał co najmniej dwa składniki (licząc z krotnościami),
+suma wynosiłaby co najmniej \(2\), co jest sprzecznością.
+Pozostałe dwa charaktery mają kwadrat normy równy jeden, gdyż
+\((1+3+2)/6=1\). Iloczyny mieszane trzech charakterów wynoszą
+\[
+\begin{aligned}
+\langle\chi_{\mathrm{triv}},\chi_{\mathrm{sgn}}\rangle&=(1-3+2)/6=0,\\
+\langle\chi_{\mathrm{triv}},\chi_{\mathrm{std}}\rangle&=(2-2)/6=0,\\
+\langle\chi_{\mathrm{sgn}},\chi_{\mathrm{std}}\rangle&=(2-2)/6=0.
+\end{aligned}
+\]
+Wszystkie iloczyny są tu względem \(S_3\), a odwrócenie
+kolejności argumentów sprzęga uzyskane rzeczywiste wartości.
 
 Pełna tablica jest następująca:
 \[
@@ -578,11 +772,13 @@ Pełna tablica jest następująca:
 \]
 Liczby w nawiasach to rozmiary klas. Ponieważ
 \(1^2+1^2+2^2=6=|S_3|\), tablica obejmuje
-wszystkie reprezentacje nieprzywiedlne.
-W pierwszej kolumnie suma kwadratów to \(6\),
+wszystkie klasy równoważności reprezentacji nieprzywiedlnych.
+W pierwszej kolumnie suma kwadratów modułów to \(6\),
 a w kolumnach transpozycji i trójcykli
 wynosi odpowiednio \(2=6/3\) i \(3=6/2\),
-zgodnie z ortogonalnością kolumn.
+zgodnie z ortogonalnością kolumn. Mieszane iloczyny kolumn
+dla par \((e,t)\), \((e,c)\), \((t,c)\) wynoszą
+odpowiednio \(1-1+0=0\), \(1+1-2=0\), \(1-1+0=0\).
 \end{przyklad}
 
 \begin{uwaga}[Granice stosowalności]
@@ -595,11 +791,17 @@ Nie wolno ich bezpośrednio stosować w
 charakterystyce dzielącej rząd grupy:
 wtedy twierdzenie Maschkego może zawieść,
 a różne nierównoważne reprezentacje mogą mieć
-ten sam charakter śladowy. Przykładowo nad
+ten sam charakter śladowy (funkcję śladu o wartościach w danym
+ciele, niekoniecznie w \(\mathbb C\)). Przykładowo nad
 \(\mathbb F_2\) trywialna reprezentacja \(C_2\)
 w wymiarze \(2\) i nietrywialne działanie
 \(s\mapsto\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\)
-mają ślad \(0\) dla obu elementów \(C_2\),
-chociaż reprezentacje nie są równoważne:
-pierwsza ma działanie trywialne, druga nie.
+mają ślad \(0\) dla obu elementów \(C_2\): przy \(e\)
+obie działają macierzą \(I_2\) o śladzie \(2=0\) w
+\(\mathbb F_2\), a przy \(s\) obie macierze również mają dwa
+wpisy 1 na przekątnej. Druga macierz ma kwadrat \(I_2\),
+jak w Przykładzie~\ref{aa:prz:maschke-counter}, ale nie jest
+identycznością. Macierzy identyczności nie można sprzęgnąć
+z nieidentyczną, więc reprezentacje nie są równoważne.
 \end{uwaga}
+
