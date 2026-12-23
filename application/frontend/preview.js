@@ -886,7 +886,7 @@ const ATLAS_LOCAL_PLOT_ANCHORS=Object.freeze({
   "GMK-15":{"gmk_15_spherical_incircle.html":"gmk:fig:sfera-centra-incircle","gmk_15_spherical_circumcircle.html":"gmk:fig:sfera-centra-circum"},
   "GMK-13":{"gmk_13_spherical_triangle.html":"gmk:fig:trojkat-sferyczny","gmk_13_spherical_triangle_centers.html":"gmk:fig:sfera-srodkowa-dwusieczna-symediana"},
   "GMK-11":{"gmk_11_sphere_arc_chord.html":"gmk:fig:sfera-cieciwa-luk"},
-  "GMK-48":{"gmk_48_desargues_space.html":"gmk:fig:rzutowa-desargues-przestrzenny"},
+  "GMK-48":{"gmk_48_pappus.html":"gmk:fig:rzutowa-pappus","gmk_48_desargues_space.html":"gmk:fig:rzutowa-desargues-przestrzenny"},
   "GMK-45":{"gmk_45_simplex_barycenter.html":"gmk:fig:afin-figury-simplex"},
   "GMK-21":{"gmk_21_antipodal_quotient.html":"gmk:fig:klein-eliptyczna-iloraz"},
   "GMK-31":{"dg_13_hyperbolic_models.html":"gmk:fig:hip-modele"},
