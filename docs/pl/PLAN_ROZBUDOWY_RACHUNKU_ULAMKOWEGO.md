@@ -6,7 +6,7 @@ Zachować kolejność i identyfikatory Reader RU (historyczne etykiety rtpc:*). 
 |---|---|---|
 | RU-01 | Całki Riemanna–Liouville'a | odbiór matematyczny i standardy zakończone |
 | RU-02 | Pochodne Riemanna–Liouville'a i Caputo | odbiór matematyczny i standardy zakończone |
-| RU-03 | Grünwald–Letnikov i całkowanie przez części | istniejący, do audytu |
+| RU-03 | Grünwald–Letnikov i całkowanie przez części | odbiór matematyczny i standardy zakończone |
 | RU-04 | Marchaud, Riesz, transformata Fouriera | istniejący, do audytu |
 | RU-05 | Równania różniczkowe ułamkowe | istniejący, do audytu |
 | RU-06 | Transformata Laplace'a i równania Abela–Volterry | nowy |
