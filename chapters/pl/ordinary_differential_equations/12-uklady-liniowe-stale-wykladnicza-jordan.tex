@@ -1,0 +1,800 @@
+\chapter{Układy liniowe o stałych współczynnikach i wykładnicza macierzowa}
+\label{rrz:ch:constant-linear}
+
+Dotychczasowe twierdzenia zapewniały istnienie i jednoznaczność
+rozwiązań pod odpowiednimi założeniami o polu wektorowym.
+W przypadku układu liniowego o stałych współczynnikach
+potrafimy nie tylko dowieść istnienia rozwiązania,
+lecz także podać jego wzór na całej osi rzeczywistej.
+Wykorzystamy algebrę liniową do zrozumienia zależności
+między postacią macierzy a kształtem trajektorii.
+Szczególnie istotne jest odróżnienie macierzy diagonalizowalnej
+od macierzy, dla której przy wyznaczaniu bazy konieczne
+są łańcuchy wektorów uogólnionych.
+
+\section{Macierz układu i wykładnicza macierzowa}
+
+Niech $n\in\N$, $n\ge1$, $\mathbb K\in\{\R,\C\}$,
+a $M_n(\mathbb K)$ oznacza przestrzeń macierzy
+kwadratowych rozmiaru $n$ o wyrazach z $\mathbb K$.
+Ustalmy $A=(a_{ij})_{1\le i,j\le n}\in M_n(\mathbb K)$,
+$t_0\in\R$ i $x_0\in\mathbb K^n$.
+Rozpatrujemy zagadnienie
+\begin{equation}
+ x'(t)=Ax(t),\qquad x(t_0)=x_0.
+ \label{rrz:eq:constant-linear}
+\end{equation}
+Rozwiązania rozumiemy jako funkcje $x:I\to\mathbb K^n$
+klasy $C^1$, gdzie $I\subset\R$ jest otwartym
+przedziałem, $t_0\in I$. Ich współrzędne $x_i$
+spełniają równania $x_i'(t)=\sum_{j=1}^n a_{ij}x_j(t)$
+dla $i=1,\ldots,n$ i $t\in I$ oraz podany
+warunek początkowy.
+Przyjmujemy normę euklidesową na $\mathbb K^n$
+i odpowiadającą jej normę operatorową macierzy.
+Oznaczmy przez $I_n$ macierz identyczności.
+
+\begin{definicja}[Wykładnicza macierzowa]
+\label{rrz:def:matrix-exp-ode}
+Dla $B\in M_n(\mathbb K)$ definiujemy
+\[
+ e^B=\sum_{k=0}^{\infty}\frac{B^k}{k!},
+ \qquad B^0=I_n.
+\]
+\end{definicja}
+Zbieżność szeregu w normie operatorowej wynika
+z podmultiplikatywności normy:
+$\|B^k/k!\|\le\|B\|^k/k!$, a szereg skalarny po prawej
+jest zbieżny. Przestrzeń macierzy jest zupełna.
+Podstawowe własności wykładniczej operatora zespolonego
+wykazano w
+\atlasref{LA-21::thm:lin18-exponential}{twierdzeniu o wykładniczej operatorowej}.
+Każda macierz $A$ wyznacza funkcję
+$E_A:\R\to M_n(\mathbb K)$ daną wzorem $E_A(t)=e^{tA}$.
+Jeśli $A$ jest rzeczywista, każdy wyraz szeregu
+definiującego $e^{tA}$ ma rzeczywiste współczynniki.
+Własności wynikające z przytoczonego twierdzenia
+stosujemy wtedy do działania tej samej macierzy
+w $\C^n$ i ograniczamy do $\R^n$: suma szeregu
+dla $t\in\R$ zachowuje tę podprzestrzeń.
+
+\begin{stwierdzenie}[Różniczkowanie wykładniczej macierzowej]
+\label{rrz:prop:matrix-exp-differentiation}
+Funkcja $E_A$ jest klasy $C^\infty$ na $\R$ i dla każdego $t\in\R$
+\[
+ E_A(0)=I_n,\qquad E_A'(t)=AE_A(t)=E_A(t)A.
+\]
+Ponadto dla $s,t\in\R$
+\[
+ E_A(t+s)=E_A(t)E_A(s),\qquad E_A(t)^{-1}=E_A(-t).
+\]
+\end{stwierdzenie}
+\begin{proof}
+Równości dotyczące wartości w zerze, składania
+i odwrotności wynikają z własności wykładniczej
+macierzowej z przytoczonego twierdzenia.
+Każdy wyraz szeregu komutuje z $A$,
+więc przez ciągłość mnożenia także jego suma
+komutuje z $A$.
+Dla $|h|\le1$ używamy nierówności $|h|^k\le |h|^2$
+($k\ge2$) oraz $\|A^k\|\le\|A\|^k$:
+\[
+ \|E_A(h)-I_n-hA\|
+ \le \sum_{k=2}^\infty
+ \frac{|h|^k\|A\|^k}{k!}
+ \le |h|^2 e^{\|A\|}.
+\]
+Stąd $(E_A(h)-I_n)/h\to A$ w normie
+operatorowej przy $h\to0$, $h\ne0$.
+Własność składania daje
+\[
+ \frac{E_A(t+h)-E_A(t)}{h}
+ =E_A(t)\frac{E_A(h)-I_n}{h}
+ \longrightarrow E_A(t)A.
+\]
+Pochodna jest ciągła, ponieważ istnienie pochodnej
+$E_A$ w każdym punkcie implikuje ciągłość $E_A$.
+Kolejne różniczkowania iloczynu macierzy stałej
+i funkcji różniczkowalnej dają indukcyjnie
+$E_A^{(r)}(t)=A^rE_A(t)$ dla $r\in\N$.
+Istotnie po zróżniczkowaniu prawej strony otrzymujemy
+$A^rE_A'(t)=A^{r+1}E_A(t)$, co dowodzi kroku indukcyjnego.
+\end{proof}
+
+\begin{twierdzenie}[Rozwiązanie globalne układu jednorodnego]
+\label{rrz:thm:constant-linear-solution}
+Zagadnienie \eqref{rrz:eq:constant-linear} ma dokładnie
+jedno rozwiązanie maksymalne. Jego przedziałem jest $\R$,
+a wzorem
+\begin{equation}
+ x(t)=e^{(t-t_0)A}x_0,\qquad t\in\R.
+ \label{rrz:eq:constant-linear-solution}
+\end{equation}
+\end{twierdzenie}
+\begin{proof}
+Na mocy stwierdzenia
+\ref{rrz:prop:matrix-exp-differentiation}
+funkcja podana we wzorze jest klasy $C^1$,
+ma wartość $x_0$ w chwili $t_0$, a jej
+pochodna wynosi $Ae^{(t-t_0)A}x_0=Ax(t)$.
+Jeśli $y:J\to\mathbb K^n$ jest dowolnym rozwiązaniem
+tego zagadnienia na otwartym przedziale $J$ zawierającym $t_0$,
+to reguła różniczkowania iloczynu i komutowanie $A$
+z $e^{-(t-t_0)A}$ dają
+\[
+ \frac{\mathrm d}{\mathrm dt}
+ \big(e^{-(t-t_0)A}y(t)\big)
+ =-Ae^{-(t-t_0)A}y(t)+e^{-(t-t_0)A}Ay(t)=0.
+\]
+Funkcja wektorowa o zerowej pochodnej na przedziale
+jest stała, co wynika z odpowiedniej własności
+jej rzeczywistych współrzędnych (lub ich części
+rzeczywistych i urojonych).
+Jej wartość w $t_0$ to $x_0$. Mnożąc
+przez $e^{(t-t_0)A}$, otrzymujemy
+$y(t)=e^{(t-t_0)A}x_0$ dla $t\in J$.
+Każde rozwiązanie jest więc ograniczeniem rozwiązania
+na $\R$, które jest maksymalne.
+\end{proof}
+
+Macierz przejścia dla stałego układu jest dana przez
+$\Phi:\R^2\to GL_n(\mathbb K)$, $\Phi(t,s)=e^{(t-s)A}$,
+gdzie $GL_n(\mathbb K)$ to grupa odwracalnych macierzy
+kwadratowych rozmiaru $n$ o współczynnikach w $\mathbb K$.
+Jeśli stan w chwili $s$ wynosi $x_s\in\mathbb K^n$,
+stan w chwili $t$ wynosi $\Phi(t,s)x_s$.
+Mamy $\Phi(s,s)=I_n$ i, dla $r,s,t\in\R$,
+\[
+ \Phi(t,s)\Phi(s,r)=
+ e^{(t-s)A}e^{(s-r)A}=\Phi(t,r).
+\]
+W szczególności $\Phi(t,s)^{-1}=\Phi(s,t)$.
+Własności te będą punktem wyjścia do definicji
+macierzy przejścia układu o zmiennych współczynnikach.
+
+\begin{uwaga}
+Własność $e^{sA+tA}=e^{sA}e^{tA}$ nie pozwala
+zastąpić wykładniczej sumy dowolnych macierzy
+iloczynem wykładniczych. Dla
+\[
+ B=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
+ C=\begin{pmatrix}0&0\\1&0\end{pmatrix}
+\]
+mamy $B^2=C^2=0$, a więc
+\[
+ e^Be^C=(I_2+B)(I_2+C)=
+ \begin{pmatrix}2&1\\1&1\end{pmatrix}.
+\]
+Macierz $B+C$ jest symetryczna i spełnia $(B+C)^2=I_2$,
+więc z podziału szeregu na wyrazy parzyste i nieparzyste
+wynika $e^{B+C}=\cosh(1)I_2+\sinh(1)(B+C)$.
+Jej wyrazy diagonalne są równe, zatem macierze
+$e^{B+C}$ i $e^Be^C$ są różne.
+To rozróżnienie ma znaczenie zwłaszcza dla
+układów liniowych o zmiennych współczynnikach.
+\end{uwaga}
+
+\section{Macierze diagonalizowalne}
+
+\begin{stwierdzenie}[Zmiana bazy]
+\label{rrz:prop:matrix-exp-similarity}
+Niech $P\in GL_n(\mathbb K)$ oraz $D=P^{-1}AP\in M_n(\mathbb K)$.
+Wtedy
+\[
+ e^{tA}=Pe^{tD}P^{-1},\qquad t\in\R.
+\]
+Jeśli $x$ jest rozwiązaniem $x'=Ax$ na przedziale $I$,
+to $y=P^{-1}x$ spełnia $y'=Dy$ na tym samym przedziale,
+i odwrotnie.
+\end{stwierdzenie}
+\begin{proof}
+Indukcyjnie $A^k=PD^kP^{-1}$ dla $k\in\mathbb N_0$.
+Istotnie dla $k=0$ obie strony są macierzą identyczności;
+krok indukcyjny wynika z $P^{-1}P=I_n$.
+Wstawiając te potęgi do skończonych sum szeregu
+definiującego $e^{tA}$ i przechodząc do granicy,
+otrzymujemy pierwszą równość.
+Z drugiej strony $y'=P^{-1}x'=P^{-1}APy=Dy$,
+a dla rozwiązania $y$ funkcja $x=Py$ spełnia
+$x'=PDy=Ax$.
+\end{proof}
+
+\begin{wniosek}[Rozwiązania z wektorów własnych]
+\label{rrz:cor:eigenbasis-solutions}
+Jeśli $v_1,\ldots,v_n$ stanowią bazę $\mathbb K^n$
+złożoną z wektorów własnych $A$, a
+$Av_j=\lambda_jv_j$, $\lambda_j\in\mathbb K$
+dla $1\le j\le n$, to każde globalne rozwiązanie
+$x'=Ax$ ma dla $t\in\R$ postać
+\[
+ x(t)=\sum_{j=1}^n c_j e^{\lambda_j(t-t_0)}v_j,
+ \qquad c_j\in\mathbb K.
+\]
+Współczynniki wyznacza jednoznacznie równość
+$x(t_0)=\sum_{j=1}^n c_jv_j$.
+\end{wniosek}
+\begin{proof}
+Dla $P=[v_1\ \cdots\ v_n]$ macierz $P^{-1}AP$
+jest diagonalna, z wyrazami $\lambda_j$.
+Wykładnicza macierzy diagonalnej jest diagonalna
+z wyrazami $e^{t\lambda_j}$, co wynika ze wzoru
+na potęgi macierzy diagonalnej i szeregu wykładniczego.
+W nowej bazie $P^{-1}x(t_0)=(c_1,\ldots,c_n)^T$.
+Stosujemy teraz stwierdzenie
+\ref{rrz:prop:matrix-exp-similarity} i twierdzenie
+\ref{rrz:thm:constant-linear-solution}.
+\end{proof}
+
+\begin{przyklad}[Dwa różne kierunki własne]
+\label{rrz:ex:two-real-eigenvalues}
+Rozwiążmy zagadnienie dla
+\[
+ A=\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad
+ x(0)=\begin{pmatrix}3\\1\end{pmatrix}.
+\]
+Wielomian charakterystyczny to
+$(2-\lambda)^2-1=(\lambda-3)(\lambda-1)$.
+Możemy wybrać $v_1=(1,1)^T$, $v_2=(1,-1)^T$;
+bezpośrednie mnożenie daje $Av_1=3v_1$ i $Av_2=v_2$.
+Współczynniki w warunku początkowym spełniają
+$c_1+c_2=3$ i $c_1-c_2=1$, stąd $c_1=2$, $c_2=1$.
+Zatem
+\[
+ x(t)=\begin{pmatrix}2e^{3t}+e^t\\2e^{3t}-e^t\end{pmatrix}.
+\]
+Możemy też obliczyć całą macierz wykładniczą:
+\[
+ P=\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+ \quad P^{-1}=\tfrac12P,\quad
+ e^{tA}=\tfrac12
+ \begin{pmatrix}
+ e^{3t}+e^t&e^{3t}-e^t\\
+ e^{3t}-e^t&e^{3t}+e^t
+ \end{pmatrix}.
+\]
+Mnożenie ostatniej macierzy przez $x(0)$ daje
+ponownie otrzymany wzór.
+\end{przyklad}
+
+\section{Bloki Jordana i wektory uogólnione}
+
+Nie każda macierz posiada bazę wektorów własnych.
+Nad $\C$ istnieje jednak odwracalna macierz $P$
+taka, że $P^{-1}AP$ jest macierzą blokowo diagonalną
+z blokami Jordana, zgodnie z
+\atlasref{LA-20::thm:lin17-jordan}{twierdzeniem o postaci Jordana}.
+Wykorzystujemy standardowy blok $J_m(\lambda)=\lambda I_m+N_m$,
+gdzie $m\in\N$, $m\ge1$, $\lambda\in\C$,
+a macierz $N_m\in M_m(\C)$ ma jedynki
+bezpośrednio nad przekątną i zera w pozostałych miejscach.
+Macierz $N_m$ przesuwa wektory $e_j\in\C^m$ bazy kanonicznej:
+$N_me_1=0$, $N_me_j=e_{j-1}$ dla $2\le j\le m$.
+W szczególności $N_m^m=0$.
+
+\begin{stwierdzenie}[Wykładnicza bloku Jordana]
+\label{rrz:prop:jordan-exp}
+Dla $\tau\in\R$ zachodzi
+\[
+ e^{\tau J_m(\lambda)}
+ =e^{\tau\lambda}\sum_{k=0}^{m-1}\frac{\tau^k}{k!}N_m^k.
+\]
+Dla $1\le i,j\le m$ wyraz w wierszu $i$ i kolumnie $j$ jest równy
+$e^{\tau\lambda}\tau^{j-i}/(j-i)!$ dla $i\le j$,
+a zeru dla $i>j$.
+\end{stwierdzenie}
+\begin{proof}
+Rozważmy prawą stronę, oznaczając sumę skończoną
+przez $Q(\tau)$.
+Mamy $Q(0)=I_m$ i
+\[
+ Q'(\tau)=\sum_{k=1}^{m-1}
+ \frac{\tau^{k-1}}{(k-1)!}N_m^k=N_m Q(\tau),
+\]
+gdyż ostatni składnik po pomnożeniu $Q(\tau)$ przez
+$N_m$ zawiera $N_m^m=0$.
+Zatem pochodna $e^{\tau\lambda}Q(\tau)$ jest równa
+$J_m(\lambda)e^{\tau\lambda}Q(\tau)$.
+Każda kolumna rozwiązuje zagadnienie początkowe
+z odpowiednią kolumną $I_m$; twierdzenie
+\ref{rrz:thm:constant-linear-solution} daje żądaną równość.
+Powtarzając $k$ razy przesunięcie wektora
+bazowego, otrzymujemy dla $k\in\mathbb N_0$
+i $1\le j\le m$ równość $N_m^ke_j=e_{j-k}$
+dla $j>k$, a $N_m^ke_j=0$ dla $j\le k$.
+Dlatego w miejscu $(i,j)$ jedyny możliwy
+niezerowy wyraz sumy pochodzi od $k=j-i$.
+\end{proof}
+
+Pracujemy nad $\C$. Niech $\lambda\in\C$ będzie
+wartością własną $A$, a
+$G_\lambda=\ker(A-\lambda I_n)^n\subset\C^n$
+jej uogólnioną przestrzenią własną.
+Na tej przestrzeni operator $N=(A-\lambda I_n)|_{G_\lambda}$
+jest nilpotentny. Niech $v_1,\ldots,v_m\in G_\lambda$
+($m\ge1$) będzie jego łańcuchem Jordana
+(zob. \atlasref{LA-20::def:lin17-jordan-chain}{definicję łańcucha Jordana}),
+czyli $v_1\ne0$, $Nv_1=0$ oraz $Nv_j=v_{j-1}$
+dla $2\le j\le m$. Wektory są liniowo niezależne:
+gdyby w niezerowej kombinacji dającej zero ostatni
+niezerowy współczynnik był przy $v_k$, zastosowanie
+$N^{k-1}$ dałoby niezerową wielokrotność $v_1$ równą zeru.
+Równości $Av_1=\lambda v_1$ i $Av_j=\lambda v_j+v_{j-1}$
+pokazują niezmienniczość podprzestrzeni rozpiętej
+przez łańcuch. Macierz ograniczenia w tej bazie to
+$J_m(\lambda)$. Ustalamy $\tau=t-t_0$. Z poprzedniego stwierdzenia otrzymujemy
+\begin{equation}
+ e^{\tau A}v_j=e^{\tau\lambda}
+ \sum_{k=0}^{j-1}\frac{\tau^k}{k!}v_{j-k},
+ \qquad 1\le j\le m.
+ \label{rrz:eq:jordan-chain-solutions}
+\end{equation}
+Wartość funkcji $t\mapsto e^{(t-t_0)A}v_j$
+w chwili $t_0$ to $v_j$.
+Po zebraniu wszystkich łańcuchów z twierdzenia
+o postaci Jordana dysponujemy bazą przestrzeni $\C^n$.
+Odwzorowanie ewaluacji w $t_0$ z przestrzeni wektorowej
+globalnych rozwiązań układu do $\C^n$ jest liniowe
+i bijektywne na mocy twierdzenia
+\ref{rrz:thm:constant-linear-solution}.
+Dlatego funkcje $t\mapsto e^{(t-t_0)A}v_j$ odpowiadające
+wszystkim wektorom tej bazy stanowią bazę rozwiązań.
+Każde rozwiązanie ma jednoznaczny rozkład na ich
+kombinację liniową o stałych współczynnikach.
+
+\begin{przyklad}[Podwójna wartość własna i brak diagonalizacji]
+\label{rrz:ex:defective-matrix}
+Rozpatrzmy macierz
+\[
+ A=\begin{pmatrix}1&1\\-1&3\end{pmatrix}.
+\]
+Wielomian charakterystyczny wynosi
+$(1-\lambda)(3-\lambda)+1=(\lambda-2)^2$.
+Oznaczmy $N=A-2I_2$; wtedy
+\[
+ N=\begin{pmatrix}-1&1\\-1&1\end{pmatrix},
+ \qquad N^2=0,\qquad N\ne0.
+\]
+Jądro $N$ składa się z wektorów $(a,a)^T$,
+$a\in\R$, więc jest jednowymiarowe.
+Macierz $A$ nie jest diagonalizowalna.
+Dla $v=(1,1)^T$ i $w=(0,1)^T$
+mamy $Nv=0$ i $Nw=v$; wektory są liniowo niezależne.
+Na mocy wzoru \eqref{rrz:eq:jordan-chain-solutions}
+\[
+ e^{tA}v=e^{2t}v,\qquad
+ e^{tA}w=e^{2t}(w+tv).
+\]
+Dla $x(0)=(a,b)^T\in\R^2$ rozkład $x(0)=av+(b-a)w$
+daje
+\[
+ x(t)=e^{2t}
+ \begin{pmatrix}
+ a+(b-a)t\\ b+(b-a)t
+ \end{pmatrix}.
+\]
+Sprawdźmy niezależnie macierz wykładniczą:
+$e^{tA}=e^{2t}(I_2+tN)$, ponieważ jej pochodna
+wynosi $e^{2t}(2I_2+2tN+N)$, a pomnożenie przez
+$A=2I_2+N$ daje ten sam wynik z uwagi na $N^2=0$.
+Dla $t=0$ macierz ta jest równa macierzy identyczności $I_2$,
+a więc jednoznaczność rozwiązania zagadnień dla jej kolumn
+uzasadnia wzór.
+Wyraz $te^{2t}$ w rozwiązaniach jest skutkiem
+niezerowej części nilpotentnej, a nie dodatkowej
+wartości własnej.
+\end{przyklad}
+
+\begin{przyklad}[Łańcuch długości trzy]
+\label{rrz:ex:jordan-three}
+Dla
+\[
+ A=\begin{pmatrix}-1&1&0\\0&-1&1\\0&0&-1\end{pmatrix}
+\]
+mamy $A=-I_3+N_3$, $N_3^3=0$, a
+$N_3^2$ ma jedyny niezerowy wyraz równy $1$
+w miejscu $(1,3)$. Stąd
+\[
+ e^{tA}=e^{-t}
+ \begin{pmatrix}
+ 1&t&t^2/2\\0&1&t\\0&0&1
+ \end{pmatrix}.
+\]
+Dla stanu początkowego $(a,b,c)^T\in\R^3$ dostajemy
+\[
+ x(t)=e^{-t}\begin{pmatrix}
+ a+bt+ct^2/2\\ b+ct\\ c
+ \end{pmatrix}.
+\]
+Można to również uzyskać kolejno z równań
+$x_3'=-x_3$, $x_2'=-x_2+x_3$ i $x_1'=-x_1+x_2$.
+Najpierw $x_3=ce^{-t}$, następnie
+$(e^t x_2)'=c$, więc $e^tx_2=b+ct$.
+Ostatecznie $(e^t x_1)'=b+ct$,
+czyli $e^tx_1=a+bt+ct^2/2$.
+\end{przyklad}
+
+\section{Rzeczywiste rozwiązania dla zespolonych wartości własnych}
+
+Jeśli $A$ jest rzeczywista, to jej działanie można
+rozszerzyć do $\C^n$ przez mnożenie tą samą macierzą.
+Dla zespolonego rozwiązania $z:\R\to\C^n$ układu $z'=Az$
+jego części rzeczywista i urojona są rozwiązaniami
+rzeczywistego układu, ponieważ
+$(\Re z)'=\Re(Az)=A\Re z$ i analogicznie dla $\Im z$.
+
+\begin{stwierdzenie}[Para sprzężonych wartości własnych]
+\label{rrz:prop:complex-eigen-pair}
+Niech $A\in M_n(\R)$, $\lambda=a+ib$,
+gdzie $a,b\in\R$ i $b\ne0$.
+Jeśli $v=p+iq\ne0$, $p,q\in\R^n$, jest wektorem własnym
+dla $\lambda$, to $p,q$ są liniowo niezależne nad $\R$.
+Para funkcji $u,w:\R\to\R^n$, dla $\tau\in\R$,
+\begin{align*}
+ u(\tau)&=e^{a\tau}
+           \big(p\cos(b\tau)-q\sin(b\tau)\big),\\
+ w(\tau)&=e^{a\tau}
+           \big(p\sin(b\tau)+q\cos(b\tau)\big)
+\end{align*}
+składa się z rzeczywistych rozwiązań układu
+i jest liniowo niezależna w przestrzeni rozwiązań.
+\end{stwierdzenie}
+\begin{proof}
+Równość $Av=\lambda v$ po porównaniu części
+rzeczywistej i urojonej daje
+$Ap=ap-bq$ i $Aq=bp+aq$.
+Jeśli $p,q$ byłyby liniowo zależne, to istniałby
+niezerowy rzeczywisty wektor $r$ i niezerowy skalar
+zespolony $d$ taki, że $v=dr$.
+Istotnie, gdy $p\ne0$, mamy $q=cp$ z $c\in\R$,
+więc wystarczy $r=p$ i $d=1+ic$;
+gdy $p=0$, wybieramy $r=q\ne0$, $d=i$.
+Wówczas $Ar=\lambda r$. Lewa strona jest rzeczywista,
+natomiast część urojona prawej to $br\ne0$,
+co jest sprzecznością.
+Rozwiązaniem zespolonym jest $z(\tau)=e^{\lambda\tau}v$.
+Jego część rzeczywista i urojona mają podane
+wzory, a ich wartości w zerze to odpowiednio $p,q$.
+Liniowa niezależność tych wartości implikuje
+liniową niezależność funkcji.
+\end{proof}
+
+Jeśli wartość własna jest wielokrotna, stosujemy
+wzór \eqref{rrz:eq:jordan-chain-solutions} do
+łańcucha $v_1,\ldots,v_m$ dla $\lambda$.
+Sprzężenie współrzędnych daje łańcuch
+$\overline v_1,\ldots,\overline v_m$ dla $\bar\lambda$,
+ponieważ $A$ jest rzeczywista.
+Wybieramy bazy łańcuchów dla wszystkich wartości
+własnych z dodatnią częścią urojoną; ich sprzężenia
+dają bazy dla sprzężonych wartości własnych.
+Z twierdzenia o postaci Jordana suma uogólnionych
+przestrzeni własnych jest prosta.
+W każdej parze $v_j,\bar v_j$ przyjmujemy zamiast
+nich rzeczywiste wektory
+$p_j=(v_j+\bar v_j)/2$ i
+$q_j=(v_j-\bar v_j)/(2i)$.
+Zmiana bazy jest odwracalna nad $\C$,
+bo $v_j=p_j+iq_j$, $\bar v_j=p_j-iq_j$.
+
+Dla wartości własnej $\lambda\in\R$ oznaczmy
+$G_{\R}=\ker_{\R}(A-\lambda I_n)^n$, gdzie jądro
+bierzemy w $\R^n$, a $G_{\C}$ niech oznacza
+odpowiednie jądro w $\C^n$. Ponieważ macierz
+$(A-\lambda I_n)^n$ jest rzeczywista,
+jej iloczyn z $p+iq$ znika wtedy i tylko wtedy,
+gdy znikają iloczyny z $p$ i z $q$.
+Dlatego $G_{\C}=G_{\R}+iG_{\R}$.
+Operator $(A-\lambda I_n)|_{G_{\R}}$ jest
+nilpotentny, więc konstrukcja jego łańcuchów Jordana
+przebiega nad $\R$. Rzeczywista baza $G_{\R}$
+jest po zespoleniu bazą $G_{\C}$: rozpiętość
+wynika z podanej równości jąder, a niezależność
+nad $\C$ z porównania części rzeczywistych i urojonych.
+Łącznie otrzymaliśmy $n$ rzeczywistych wektorów
+liniowo niezależnych nad $\C$, tym bardziej niezależnych
+nad $\R$, a zatem bazę $\R^n$.
+
+Dokładny wzór na rozwiązania z zespolonego łańcucha
+dla $\lambda=a+ib$ otrzymujemy, oznaczając
+dla $1\le j\le m$ oraz $\tau=t-t_0$
+\[
+ P_j(\tau)=\sum_{k=0}^{j-1}\frac{\tau^k}{k!}p_{j-k},
+ \qquad Q_j(\tau)=\sum_{k=0}^{j-1}\frac{\tau^k}{k!}q_{j-k}.
+\]
+Równość \eqref{rrz:eq:jordan-chain-solutions}
+ma prawą stronę
+$e^{a\tau}(\cos(b\tau)+i\sin(b\tau))(P_j(\tau)+iQ_j(\tau))$.
+Po wymnożeniu dostajemy
+\begin{align*}
+ \Re(e^{\tau A}v_j)&=e^{a\tau}
+ (P_j(\tau)\cos(b\tau)-Q_j(\tau)\sin(b\tau)),\\
+ \Im(e^{\tau A}v_j)&=e^{a\tau}
+ (P_j(\tau)\sin(b\tau)+Q_j(\tau)\cos(b\tau)).
+\end{align*}
+W chwili $t_0$ wartości to $p_j,q_j$.
+Z bijektywności ewaluacji w $t_0$ wynika więc,
+że te rozwiązania dla wszystkich par sprzężonych
+wraz z rozwiązaniami odpowiadającymi rzeczywistym
+łańcuchom stanowią rzeczywistą bazę rozwiązań.
+
+\begin{przyklad}[Rzeczywisty układ z oscylacjami]
+\label{rrz:ex:real-oscillation}
+Niech
+\[
+ A=\begin{pmatrix}1&-2\\1&1\end{pmatrix}.
+\]
+Wielomian charakterystyczny to
+$(1-\lambda)^2+2$, więc wartości własne to
+$1\pm i\sqrt2$.
+Dla $\lambda=1+i\sqrt2$ wektor
+$v=(\sqrt2,-i)^T$ spełnia $Av=\lambda v$:
+pierwsza współrzędna obu stron to $\sqrt2+2i$,
+druga to $\sqrt2-i$.
+Mamy $p=(\sqrt2,0)^T$ i $q=(0,-1)^T$.
+Zatem dla $x(0)=(a,b)^T$ współczynniki względem
+bazy $p,q$ wynoszą $a/\sqrt2$ i $-b$.
+Po podstawieniu do wzorów dostajemy
+\[
+ x(t)=e^t\begin{pmatrix}
+ a\cos(\sqrt2t)-\sqrt2 b\sin(\sqrt2t)\\
+ a\sin(\sqrt2t)/\sqrt2+b\cos(\sqrt2t)
+ \end{pmatrix}.
+\]
+Po przeskalowaniu drugiej współrzędnej
+przez $\sqrt2$ wektor
+$(x_1(t),\sqrt2 x_2(t))^T$ jest równy
+$e^t$ razy obrotowi wektora $(a,\sqrt2 b)^T$
+o kąt $\sqrt2t$. Kwadrat normy ważonej $\|x\|_w^2=x_1^2+2x_2^2$
+po usunięciu czynnika wzrostu jest więc stały:
+$x_1(t)^2+2x_2(t)^2=e^{2t}(a^2+2b^2)$.
+\end{przyklad}
+
+\begin{przyklad}[Oscylacje z czynnikiem wielomianowym]
+\label{rrz:ex:complex-jordan-real}
+Niech $a,b\in\R$, $b>0$, i niech
+\[
+ D=\begin{pmatrix}a&-b\\b&a\end{pmatrix},\qquad
+ A=\begin{pmatrix}D&I_2\\0&D\end{pmatrix}\in M_4(\R).
+\]
+Wielomian charakterystyczny macierzy $A$ wynosi
+$\det(\lambda I_4-A)=\det(\lambda I_2-D)^2
+=((\lambda-a)^2+b^2)^2$ z blokowej trójkątności.
+Wartości własne to $a\pm ib$, obie o krotności dwa.
+Układ rozbijamy na dwie funkcje $u,v:\R\to\R^2$:
+$u'=Du+v$, $v'=Dv$. Przy danych
+$u(0)=u_0\in\R^2$, $v(0)=v_0\in\R^2$
+mamy $v(t)=e^{tD}v_0$.
+Ponieważ $D=aI_2+bJ$, gdzie
+$J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$
+i $J^2=-I_2$, funkcja
+\[
+ M(t)=e^{at}\begin{pmatrix}\cos(bt)&-\sin(bt)\\
+ \sin(bt)&\cos(bt)\end{pmatrix}
+\]
+spełnia $M'=DM$ oraz $M(0)=I_2$, co weryfikujemy
+przez zróżniczkowanie czterech wyrazów macierzy.
+Stąd $M(t)=e^{tD}$.
+Z równania dla $u$ otrzymujemy
+$(M(-t)u(t))'=M(-t)v(t)=v_0$,
+gdyż $M(-t)D=DM(-t)$ i $M(-t)M(t)=I_2$.
+Zatem $M(-t)u(t)=u_0+tv_0$, czyli
+\[
+ u(t)=M(t)(u_0+tv_0),\qquad v(t)=M(t)v_0.
+\]
+Powyższe wzory wyznaczają macierz wykładniczą
+$e^{tA}=\begin{pmatrix}M(t)&tM(t)\\0&M(t)\end{pmatrix}$.
+Dla $a=0$, $b=1$, $u_0=0$ i $v_0=(1,0)^T$
+otrzymujemy rozwiązanie
+$(t\cos t,t\sin t,\cos t,\sin t)^T$.
+Widzimy, że oscylacje mogą mieć nieograniczoną
+amplitudę pomimo zerowych części rzeczywistych
+wartości własnych. Wynika to ze sprzężenia
+obu par współrzędnych.
+\end{przyklad}
+
+\section{Jawny wzór dla macierzy rzeczywistej rozmiaru dwa}
+
+Dla macierzy rozmiaru $2$ można obliczać wykładniczą
+bez wyznaczania wektorów własnych.
+Niech $A=\begin{pmatrix}p&q\\r&s\end{pmatrix}\in M_2(\R)$.
+Zapiszmy
+\[
+ \mu=\tfrac12(p+s),\quad B=A-\mu I_2,\quad
+ \Delta=\mu^2-\det A.
+\]
+Macierz $B$ ma postać
+$\begin{pmatrix}d&q\\r&-d\end{pmatrix}$,
+gdzie $d=(p-s)/2$.
+Bezpośrednie mnożenie daje
+$B^2=(d^2+qr)I_2=\Delta I_2$, ponieważ
+$(p+s)^2/4-(ps-qr)=(p-s)^2/4+qr$.
+
+\begin{twierdzenie}[Trzy przypadki obliczania wykładniczej]
+\label{rrz:thm:two-by-two-exp}
+Dla $\tau\in\R$ mamy
+\[
+ e^{\tau A}=e^{\mu\tau}
+ \begin{cases}
+ \displaystyle \cosh(\eta\tau)I_2+
+       \frac{\sinh(\eta\tau)}{\eta}B,
+       &\Delta>0,\quad \eta=\sqrt\Delta,\\[4pt]
+ I_2+\tau B,&\Delta=0,\\[4pt]
+ \displaystyle \cos(\nu\tau)I_2+
+       \frac{\sin(\nu\tau)}{\nu}B,
+       &\Delta<0,\quad \nu=\sqrt{-\Delta}.
+ \end{cases}
+\]
+\end{twierdzenie}
+\begin{proof}
+Ponieważ $B^2=\Delta I_2$, dla $k\in\mathbb N_0$
+mamy $B^{2k}=\Delta^k I_2$ oraz $B^{2k+1}=\Delta^k B$,
+z konwencją $\Delta^0=1$ także przy $\Delta=0$.
+Funkcja macierzowa $F:\R\to M_2(\R)$,
+$F(\tau)=e^{\mu\tau}e^{\tau B}$,
+spełnia $F(0)=I_2$ oraz, na mocy stwierdzenia
+\ref{rrz:prop:matrix-exp-differentiation},
+$F'(\tau)=\mu F(\tau)+BF(\tau)=AF(\tau)$.
+Jednoznaczność zagadnienia początkowego
+dla każdej kolumny daje
+$e^{\tau A}=e^{\mu\tau}e^{\tau B}$.
+Z absolutnej zbieżności szeregu w normie operatorowej
+możemy rozdzielić wyrazy parzyste i nieparzyste:
+\[
+ e^{\tau B}
+ =\left(\sum_{k=0}^\infty\frac{\tau^{2k}\Delta^k}{(2k)!}\right)I_2
+ +\left(\sum_{k=0}^\infty\frac{\tau^{2k+1}\Delta^k}{(2k+1)!}\right)B.
+\]
+Dla $\Delta=\eta^2>0$ rozpoznajemy szeregi
+funkcji $\cosh$ i $\sinh$, a dla
+$\Delta=-\nu^2<0$ szeregi funkcji $\cos$ i $\sin$.
+Jeśli $\Delta=0$, pozostają jedynie wyrazy dla $k=0$.
+\end{proof}
+
+Wielomian charakterystyczny jest równy
+$\det((\lambda-\mu)I_2-B)=(\lambda-\mu)^2-d^2-qr
+=(\lambda-\mu)^2-\Delta$.
+W pierwszym przypadku ma dwa różne rzeczywiste
+pierwiastki, więc macierz jest diagonalizowalna nad $\R$.
+W drugim ma podwójny pierwiastek $\mu$:
+macierz jest diagonalizowalna wtedy i tylko wtedy,
+gdy $B=0$. Gdyby bowiem była diagonalizowalna,
+jej macierz diagonalna musiałaby być równa $\mu I_2$,
+co daje $A=\mu I_2$ po powrocie do pierwotnej bazy.
+Odwrotnie, jeśli $B=0$, macierz $A=\mu I_2$ już jest diagonalna.
+W trzecim przypadku pierwiastki są zespolone
+sprzężone $\mu\pm i\nu$.
+Wzory obejmują zatem wszystkie rzeczywiste macierze
+rozmiaru dwa, także macierz skalarną i macierz
+niediagonalizowalną.
+
+\begin{przyklad}[Obliczenie bez szukania bazy własnej]
+\label{rrz:ex:two-by-two-computation}
+Niech $A=\begin{pmatrix}2&3\\1&0\end{pmatrix}$
+i $x(0)=(0,2)^T$.
+Mamy $\mu=1$, $\det A=-3$, $\Delta=4$,
+a $B=\begin{pmatrix}1&3\\1&-1\end{pmatrix}$.
+Zatem
+\[
+ e^{tA}=e^t\begin{pmatrix}
+ \cosh(2t)+\tfrac12\sinh(2t)&\tfrac32\sinh(2t)\\
+ \tfrac12\sinh(2t)&\cosh(2t)-\tfrac12\sinh(2t)
+ \end{pmatrix}.
+\]
+Otrzymujemy
+$x_1(t)=3e^t\sinh(2t)$ oraz
+$x_2(t)=e^t(2\cosh(2t)-\sinh(2t))$.
+Istotnie $x_1'=3e^t(\sinh(2t)+2\cosh(2t))
+=2x_1+3x_2$, a $x_2'=3e^t\sinh(2t)=x_1$,
+zaś $x_1(0)=0$ i $x_2(0)=2$.
+\end{przyklad}
+
+\section{Wielkość rozwiązań i rola części nilpotentnej}
+
+Niech $\sigma(A)\subset\C$ oznacza zbiór wartości
+własnych macierzy $A$ nad $\C$ (także dla macierzy
+rzeczywistej). Definiujemy liczbę
+$\alpha=\max_{\lambda\in\sigma(A)}\Re\lambda$,
+nazywaną odciętą widmową macierzy $A$. Maksimum istnieje, ponieważ $n\ge1$ i zbiór
+wartości własnych jest skończony i niepusty.
+Niech $m\in\{1,\ldots,n\}$ oznacza maksymalny rozmiar bloków Jordana
+macierzy $A$ nad $\C$.
+
+\begin{stwierdzenie}[Oszacowanie wzrostu wykładniczej macierzowej]
+\label{rrz:prop:matrix-exp-growth}
+Istnieje stała $C_A>0$ zależna jedynie od $A$,
+taka że dla $t\ge0$
+\[
+ e^{\alpha t}\le\|e^{tA}\|\le
+ C_A(1+t^{m-1})e^{\alpha t}.
+\]
+Dla macierzy rzeczywistej norma po lewej i po prawej
+jest rzeczywistą normą operatorową.
+\end{stwierdzenie}
+\begin{proof}
+Pracujemy najpierw nad $\C$.
+Z twierdzenia o postaci Jordana mamy
+$A=PJP^{-1}$, gdzie $J$ jest sumą blokową
+$J_{m_j}(\lambda_j)$.
+Dla każdego bloku $\|N_{m_j}^k\|\le1$,
+ponieważ $N_{m_j}^k$ przesuwa część współrzędnych,
+a pozostałe zastępuje zerami.
+Dla $t\ge0$ otrzymujemy
+\[
+ \|e^{tJ_{m_j}(\lambda_j)}\|
+ \le e^{t\Re\lambda_j}
+ \sum_{k=0}^{m_j-1}\frac{t^k}{k!}
+ \le e^{\alpha t}\,m(1+t^{m-1}).
+\]
+Ostatnia nierówność wynika z $t^k\le1$ dla
+$0\le t\le1$, oraz $t^k\le t^{m-1}$ dla $t\ge1$
+i $k\le m-1$ (przy $k=0$ przyjmujemy $t^0=1$).
+Norma operatorowa macierzy blokowo diagonalnej
+w normie euklidesowej jest maksimum norm bloków.
+Dla macierzy $D=\operatorname{diag}(D_1,\ldots,D_l)$
+z $l\ge1$ blokami oraz wektora $z=(z_1,\ldots,z_l)$,
+rozbitego na składowe odpowiadające blokom,
+\[
+ \|Dz\|^2=\sum_{j=1}^l\|D_jz_j\|^2
+ \le\left(\max_{1\le j\le l}\|D_j\|^2\right)
+ \sum_{j=1}^l\|z_j\|^2.
+\]
+Nierówność odwrotna dla norm wynika z rozważenia
+jedynie wektorów podpartych na pojedynczym bloku.
+Po zastosowaniu nierówności
+$\|Pe^{tJ}P^{-1}\|\le\|P\|\|P^{-1}\|\|e^{tJ}\|$
+dostajemy górne oszacowanie ze stałą
+$C_A=m\|P\|\|P^{-1}\|$.
+
+Dla wartości własnej $\lambda$ o części rzeczywistej
+$\alpha$ wybieramy jednostkowy wektor własny $v$.
+Szereg wykładniczy daje $e^{tA}v=e^{t\lambda}v$,
+więc $\|e^{tA}v\|=e^{\alpha t}$.
+Z definicji normy operatorowej dostajemy
+dolne oszacowanie.
+
+Jeśli $A$ jest rzeczywista, to dla dowolnej rzeczywistej
+macierzy $D$ jej zespolona norma operatorowa jest
+równa rzeczywistej: dla $z=u+iv$, $u,v\in\R^n$,
+\[
+ \|Dz\|^2=\|Du\|^2+\|Dv\|^2
+ \le\|D\|_{\R}^2(\|u\|^2+\|v\|^2)=\|D\|_{\R}^2\|z\|^2.
+\]
+Nierówność odwrotna wynika z dopuszczenia
+wektorów rzeczywistych w supremum zespolonym.
+Stosujemy to do rzeczywistej macierzy $e^{tA}$.
+\end{proof}
+
+Gdy $\alpha<0$, każdy wielomian pomnożony przez
+$e^{\alpha t}$ dąży do zera dla $t\to+\infty$.
+Na przykład dla $\beta=-\alpha>0$ i $k\in\mathbb N_0$
+z szeregu wykładniczego
+$e^{\beta t}\ge (\beta t)^{k+1}/(k+1)!$ dla $t>0$
+wynika $t^k e^{-\beta t}\le(k+1)!/(\beta^{k+1}t)$.
+Stosując otrzymane oszacowanie dla $t-t_0\ge0$
+w nierówności $\|x(t)\|\le\|e^{(t-t_0)A}\|\|x_0\|$,
+wnioskujemy, że każde rozwiązanie $x'=Ax$ dąży do zera,
+gdy $\alpha<0$.
+Jeżeli $\alpha=0$, nie możemy wnioskować o
+ograniczoności z samych części rzeczywistych wartości
+własnych: macierz
+$A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$
+ma jedynie wartość własną $0$, ale rozwiązanie
+$x(0)=(0,1)^T$ jest równe $(t,1)^T$ i jest nieograniczone.
+Dla macierzy zerowej o tym samym zbiorze wartości
+własnych wszystkie rozwiązania są stałe.
+Te przykłady pokazują, dlaczego w teorii stabilności
+będzie ważny nie tylko zbiór wartości własnych,
+lecz także rozmiar bloków Jordana przyporządkowanych
+wartościom własnym o zerowej części rzeczywistej.
+
+\paragraph{Podsumowanie.}
+Wykładnicza macierzowa daje globalne rozwiązanie
+liniowego układu jednorodnego o stałych współczynnikach
+dla dowolnego warunku początkowego. Postać Jordana tłumaczy
+pojawianie się czynników wielomianowych, a zespolone
+wartości własne tłumaczą oscylacje w rzeczywistych
+rozwiązaniach. Dla macierzy rozmiaru dwa mamy
+pełny wzór w zależności od znaku $\Delta$.
+W następnym rozdziale przejdziemy do układów
+o współczynnikach zależnych od czasu, gdzie
+wykładnicza macierzowa stałej macierzy nie wystarcza.

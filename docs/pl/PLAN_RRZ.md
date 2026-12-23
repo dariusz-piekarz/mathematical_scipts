@@ -23,7 +23,7 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 | RRZ-09 | Nierówność Gronwalla, porównanie i zależność ciągła od danych | odbiór matematyczny i standardy zakończone |
 | RRZ-10 | Różniczkowalna zależność od danych, równania wariacyjne | odbiór matematyczny i standardy zakończone |
 | RRZ-11 | Równania w przestrzeniach Banacha, całka Bochnera i granice teorii | odbiór matematyczny i standardy zakończone |
-| RRZ-12 | Układy liniowe stałe, wykładnicza macierzowa i postać Jordana | plan |
+| RRZ-12 | Układy liniowe stałe, wykładnicza macierzowa i postać Jordana | odbiór matematyczny i standardy zakończone |
 | RRZ-13 | Układy zmienne, macierz fundamentalna, wzór Abela–Liouville’a, szereg Peana–Bakera | plan |
 | RRZ-14 | Układy niejednorodne, wariacja stałych, operator przejścia, transformata Laplace’a | plan |
 | RRZ-15 | Liniowe równania wyższych rzędów, wrońskian, redukcja rzędu, równania Eulera–Cauchy’ego | plan |
