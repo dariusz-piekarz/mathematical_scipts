@@ -19,7 +19,7 @@ Decyzja Dariusza: osobny, porządny wykład, bez dublowania rozwiniętej teorii 
 | RRZ-05 | Clairaut i Lagrange, rozwiązania osobliwe, redukcja rzędu | odbiór matematyczny i standardy zakończone |
 | RRZ-06 | Równanie całkowe, Picard–Lindelöf i iteracje Picarda | odbiór matematyczny i standardy zakończone |
 | RRZ-07 | Peano, Carathéodory, Osgood i niejednoznaczność | odbiór matematyczny i standardy zakończone |
-| RRZ-08 | Przedłużanie, rozwiązania maksymalne, eksplozja | plan |
+| RRZ-08 | Przedłużanie, rozwiązania maksymalne, eksplozja | odbiór matematyczny i standardy zakończone |
 | RRZ-09 | Gronwall, porównanie i zależność ciągła od danych | plan |
 | RRZ-10 | Różniczkowalna zależność od danych, równania wariacyjne | plan |
 | RRZ-11 | Równania w Banachu, całka Bochnera i granice teorii | plan |
