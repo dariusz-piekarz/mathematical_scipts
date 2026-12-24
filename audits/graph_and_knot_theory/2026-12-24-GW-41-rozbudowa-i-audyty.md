@@ -23,3 +23,6 @@ E3: K4,4 ma 16 krawędzi, T3(10) ma 33, K3⊔K5 daje równość pierwszego Caro�
 Niezależne modele: 34497 grafów (33867 do 6 wierzchołków z n≥1 + 630 dalszych), 87986 par zakazów K_{s,t}, bezpośrednia enumeracja wspólnych sąsiadów i liczenie dwumianów stopni. 4 pola o q=2,4,8,16, grafy (8,8), (32,64), (128,512), (512,4096) wierzchołki/krawędzie, żadna para punktów nie ma dwóch wspólnych prostych. 1206 przypadków supersaturacji, enumeracja wszystkich próbek i klik, 390 pełnych iloczynów i podwójne liczenie włókien. PASS. Historyczne: 33868 grafów Mantel/Turán, 10650 symetryzacji niekrawędzi, 7912 klas, Caro–Wei 1099 grafów i 124469 permutacji, 33792 dwukolorowania, dokładne przykłady PASS.
 
 Reader: 48 źródeł, 1042 etykiety, 843/843 odsyłaczy, zero błędów; strict i context_scan PASS. Lokalny skład 520 stron, 3642253 B, zero ostrzeżeń/overfull/underfull; wizualnie fizyczne 190–200, w tym rysunek incydencji na 198. Dedykowany CI do odnotowania po commicie.
+
+## Odbiór techniczny na ITER6
+Źródło aab11d22cc072d666bf1aa0843a98f2fafe95af1, blob 10d8740de439ada605ec2df0ce15fbd84c52f304. Dedicated GW41 51645397479 job 159637968265 (nowe i dotychczasowe modele, strict) PASS. Canonical 51645397431, language 51645397485, notation 51645397547, scope 51645397545, routers 51645397866/51645397774 PASS.
