@@ -275,7 +275,10 @@ def audit_outerplanar_minors():
 def source_integration():
     cat=json.loads((ROOT/"catalog/books.json").read_text(encoding="utf-8"))
     book=next(b for b in cat["books"] if b["id"]=="graph_and_knot_theory")
-    assert len(book["chapters"])==42
+    import re
+    inputs=re.findall(r"\\input\{\.\./\.\./(chapters/pl/graph_and_knot_theory/[^}]+)\}", (ROOT/book["entrypoint"]).read_text(encoding="utf-8"))
+    assert inputs==book["chapters"] and len(inputs)==len(set(inputs))
+    assert all((ROOT/path).is_file() for path in inputs)
     source=(ROOT/next(p for p in book["chapters"] if
                  p.endswith("10-kryteria-planarnosci-podzialy-krawedzi-i-kolorowanie.tex")))
     txt=source.read_text(encoding="utf-8")

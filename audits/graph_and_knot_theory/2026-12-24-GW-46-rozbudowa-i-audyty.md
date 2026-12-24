@@ -250,3 +250,21 @@ Wizualny odbiór fizycznych 103–115 PASS;
 diagramy blisko tekstu, wyraźne, bez kolizji.
 Interaktywny rysunek przy sec:gw-blossom-contraction,
 desktop/mobile zdalnie w dedykowanym workflow.
+
+Odbiór zdalny 83eb6419cc4e0ad6fa8a6b45170326c887a27d3e:
+dedykowany GW46 51633022484 PASS (models 159596771061,
+browser 159596770481, rzeczywiste kroki desktop/mobile),
+GW05 51633022453 PASS, canonical 51633022533 PASS,
+notation 51633022596, language 51633022518,
+scope contract 51633022439 PASS.
+Router 3/3 51633022896: scope PASS, full-book-pdf job
+success; structural-audit zatrzymał się na przestarzałej
+asercji len(bk["chapters"])==42 w historical advanced
+foundations. Przejrzano wszystkie 27 plików testów
+globalnego workflow, znaleziono cztery takie asercje
+w rozdziałach 04–06, 07–09, 10–12 i Kuratowskiego.
+Zastąpiono je dokładnym porównaniem aktualnej listy
+katalogu i master, unikalnością i istnieniem źródeł.
+Cztery funkcje integracji PASS przy 45 rozdziałach.
+Pozostałe modele i ich asercje matematyczne bez zmian.
+Automatyczny odbiór historyczny korekty w toku.

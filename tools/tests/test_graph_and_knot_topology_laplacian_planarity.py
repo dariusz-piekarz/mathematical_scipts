@@ -906,7 +906,10 @@ def audit_nested_faces():
 def source_integration():
     c=json.loads((ROOT/"catalog/books.json").read_text(encoding="utf-8"))
     book=next(x for x in c["books"] if x["id"]=="graph_and_knot_theory")
-    assert len(book["chapters"])==42
+    import re
+    inputs=re.findall(r"\\input\{\.\./\.\./(chapters/pl/graph_and_knot_theory/[^}]+)\}", (ROOT/book["entrypoint"]).read_text(encoding="utf-8"))
+    assert inputs==book["chapters"] and len(inputs)==len(set(inputs))
+    assert all((ROOT/path).is_file() for path in inputs)
     source={
         i:(ROOT/next(p for p in book["chapters"] if Path(p).name.startswith(i+"-")))
         .read_text(encoding="utf-8")

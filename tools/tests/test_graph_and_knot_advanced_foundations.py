@@ -352,7 +352,10 @@ def test_bipartite():
 def test_integrity():
     cat=json.loads((ROOT/"catalog/books.json").read_text(encoding="utf-8"))
     bk=next(x for x in cat["books"] if x["id"]=="graph_and_knot_theory")
-    assert len(bk["chapters"])==42
+    import re
+    inputs=re.findall(r"\\input\{\.\./\.\./(chapters/pl/graph_and_knot_theory/[^}]+)\}", (ROOT/bk["entrypoint"]).read_text(encoding="utf-8"))
+    assert inputs==bk["chapters"] and len(inputs)==len(set(inputs))
+    assert all((ROOT/path).is_file() for path in inputs)
     targets=("04-spojnosc-przekroje-i-twierdzenie-mengera.tex",
              "05-skojarzenia-systemy-reprezentantow-i-cykle-hamiltona.tex",
              "06-macierze-incydencji-cykle-i-przekroje.tex")
