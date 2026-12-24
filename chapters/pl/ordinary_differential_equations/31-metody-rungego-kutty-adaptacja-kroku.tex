@@ -1,0 +1,430 @@
+\chapter{Metody Rungego--Kutty i dobór kroku}
+\label{rrz:ch:runge-kutta}
+
+W równaniu schematu metod Eulera występuje jedna
+wartość pola wektorowego na krok (w metodzie niejawnej
+jej znalezienie może wymagać wielu ewaluacji). Metody Rungego--Kutty łączą wartości
+pola w kilku punktach pośrednich, uzyskując większy
+rząd bez obliczania wysokich pochodnych rozwiązania.
+Rozpatrzymy jawne metody, kryterium drugiego rzędu,
+klasyczną metodę czteroetapową i podstawy
+adaptacyjnego wyboru kroku.
+
+\section{Postać jednokrokowa i tablica współczynników}
+
+Niech $a<b$ będą rzeczywiste, $n\in\mathbb N$, $n\ge1$,
+i $f:[a,b]\times\R^n\to\R^n$ będzie ciągła,
+lokalnie (jednostajnie w czasie na zwartych zbiorach) lub globalnie lipschitzowska względem stanu,
+i niech $y$ rozwiązuje $y'=f(t,y)$ na $[a,b]$.
+W kroku z $t$ do $t+h$, $a\le t<t+h\le b$, $h>0$, metoda jawna
+o $s\in\mathbb N$, $s\ge1$, etapach ma postać
+\begin{align}
+ k_i&=f\left(t+c_i h,Y+h\sum_{j=1}^{i-1}a_{ij}k_j\right),
+       &&i=1,\ldots,s,\label{rrz:eq:rk-stages}\\
+ Y_+&=Y+h\sum_{i=1}^s b_i k_i .
+ \label{rrz:eq:rk-step}
+\end{align}
+Współczynniki $a_{ij},b_i,c_i\in\R$ są stałe,
+$a_{ij}=0$ dla $j\ge i$, i przyjmujemy standardowy
+warunek $c_i=\sum_{j<i}a_{ij}$ oraz $0\le c_i\le1$,
+by etapy czasowe należały do przedziału kroku.
+Tablica Butchera zapisuje te współczynniki:
+\[
+ \begin{array}{c|ccccc}
+ c_1&0&0&\cdots&0&0\\
+ c_2&a_{21}&0&\cdots&0&0\\
+ \vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\
+ c_s&a_{s1}&a_{s2}&\cdots&a_{s,s-1}&0\\\hline
+ &b_1&b_2&\cdots&b_{s-1}&b_s
+ \end{array}.
+\]
+Dla $s=1$, $b_1=1$ odzyskujemy jawny schemat Eulera.
+Niech $\mathcal R_h:[a,b-h]\times\R^n\to\R^n$,
+$\mathcal R_h(t,Y)$, oznacza wynik jednego
+kroku \eqref{rrz:eq:rk-step} z danej $(t,Y)$.
+
+\begin{definicja}[Rząd lokalny i globalny]
+Dla $p\in\mathbb N$, $p\ge1$, metoda jednokrokowa ma rząd
+lokalny co najmniej $p$,
+jeśli dla dokładnej danej $y(t)$ zachodzi
+$\|y(t+h)-\mathcal R_h(t,y(t))\|\le C h^{p+1}$
+jednostajnie dla kroków na rozpatrywanym zwartym
+przedziale. Rząd globalny co najmniej $p$ oznacza
+$\max_j\|Y_j-y(t_j)\|=O(h^p)$ dla dokładnej
+danej początkowej na równomiernej siatce o kroku $h$.
+Różnica potęg jest następstwem narastania błędów
+w kolejnych krokach, a nie odmienną konwencją
+defektu lokalnego.
+\end{definicja}
+
+\begin{twierdzenie}[Przejście od błędu lokalnego do globalnego]
+\label{rrz:thm:rk-convergence}
+Załóżmy globalny warunek Lipschitza $f$ względem
+stanu ze stałą $L$. Dla stałych współczynników
+metody jawnej i $0<h\le h_0$ istnieje $C_0\ge0$
+takie, że
+\[
+ \|\mathcal R_h(t,Y)-\mathcal R_h(t,Z)\|
+        \le(1+C_0h)\|Y-Z\|.
+\]
+Jeśli ponadto defekt dokładnej danej jest jednostajnie
+ograniczony przez $C_1h^{p+1}$, to
+\[
+ \max_j\|Y_j-y(t_j)\|
+ \le e^{C_0(b-a)}
+       (\|Y_0-y(a)\|+C_1(b-a)h^p).
+\]
+\end{twierdzenie}
+\begin{proof}
+Dla dwóch danych $Y,Z$ oznaczmy różnice etapów
+przez $\Delta_i=k_i(Y)-k_i(Z)$. Z Lipschitzowskości
+\[
+ \|\Delta_i\|\le L\|Y-Z\|+
+        Lh\sum_{j<i}|a_{ij}|\|\Delta_j\|.
+\]
+Definiujemy rekurencyjnie liczby
+$M_i=L+Lh_0\sum_{j<i}|a_{ij}|M_j$.
+Dla $i=1$ pusta suma daje $M_1=L$. Zakładając nierówność
+dla $j<i$, podstawiamy ją do oszacowania $\Delta_i$;
+z $h\le h_0$ otrzymujemy właśnie $M_i\|Y-Z\|$.
+Zatem dla $C_0=\sum_i|b_i|M_i$
+otrzymujemy żądane ograniczenie kroku.
+Oznaczając $e_j=Y_j-y(t_j)$, dodajemy i odejmujemy
+$\mathcal R_h(t_j,y(t_j))$ w błędzie następnego kroku.
+Dostajemy
+$\|e_{j+1}\|\le(1+C_0h)\|e_j\|+C_1h^{p+1}$.
+Lemat \ref{rrz:lem:discrete-gronwall} z
+$a_0=C_0$, $b_0=C_1h^p$ i $u_j=\|e_j\|$ daje oszacowanie globalne.
+\end{proof}
+
+W założeniach lokalnych ograniczamy ten argument do
+zwartej rury o promieniu $2r$ wokół wykresu rozwiązania
+(por. lemat \ref{rrz:lem:solution-tube}), na której pole
+jest ograniczone przez $M$ i ma jednostajną stałą Lipschitza.
+Dla danej $Y$ w odległości od $y(t)$ mniejszej niż $r/2$,
+etapy pozostają w rurze większej, gdy $h$ jest tak małe, by
+$hM\max_i\sum_{j<i}|a_{ij}|+h\max_{[a,b]}\|y'\|<r/2$: wynika
+to indukcyjnie z wzoru na etapy. Analogicznie dla dokładnej
+danej, więc oszacowanie błędu można stosować do chwili
+pierwszego wyjścia stanu z mniejszej rury. Przy $e_0\to0$
+i jednostajnym defekcie rzędu $p+1$ górne ograniczenie
+błędu jest mniejsze od $r/2$ dla małego $h$, co wyklucza
+takie wyjście. W dalszych dowodach
+dla zwięzłości stosujemy globalną Lipschitzowskość
+i jednostajne oszacowania pochodnych na potrzebnym
+zbiorze stanów.
+
+\begin{wniosek}[Zbieżność dla zmiennej siatki]
+Jeśli założenia twierdzenia \ref{rrz:thm:rk-convergence}
+zachodzą jednostajnie, to dla dowolnego podziału
+$a=t_0<\cdots<t_N=b$, z $h_j=t_{j+1}-t_j>0$
+oraz $h_*=\max_j h_j\le h_0$,
+\[
+ \max_j\|Y_j-y(t_j)\|
+ \le e^{C_0(b-a)}(\|Y_0-y(a)\|+C_1(b-a)h_*^p).
+\]
+\end{wniosek}
+\begin{proof}
+Dla $u_j=\|Y_j-y(t_j)\|$ ten sam argument daje
+$u_{j+1}\le(1+C_0h_j)u_j+C_1h_j^{p+1}$.
+Iterując rekurencję, otrzymujemy iloczyn
+$\prod_{k<j}(1+C_0h_k)$ przy $u_0$ i odpowiednie
+iloczyny pozostałych czynników przy każdym defekcie.
+Każdy z tych iloczynów nie przekracza
+$\exp(C_0\sum_k h_k)=e^{C_0(b-a)}$.
+Ponadto $\sum_{k<j}h_k^{p+1}\le h_*^p\sum_{k<j}h_k
+\le h_*^p(b-a)$. Stąd wniosek. Nie wymagamy
+ograniczenia stosunku sąsiednich kroków dla
+tych metod jednokrokowych.
+\end{proof}
+
+\section{Metody rzędu dwa}
+
+Dla układu autonomicznego $y'=f(y)$
+piszemy $Df(Y)$ na rzeczywistą pochodną pola
+w $Y$. Dla równania nieautonomicznego możemy
+dołączyć zmienną czasu: $(t,y)'=(1,f(t,y))$.
+W układzie o wymiarze $n+1$ pierwsza współrzędna pola
+wynosi $1$. Warunek $c_i=\sum_{j<i}a_{ij}$ zapewnia
+zatem dokładnie te same czasy etapów, a po całym kroku
+czas zmienia się o $h\sum_i b_i$, czyli jest równy $t+h$
+w przypadku zgodnego schematu $\sum_i b_i=1$.
+
+\begin{twierdzenie}[Warunki rzędu pierwszego i drugiego]
+\label{rrz:thm:rk-order-two}
+Dla jawnego schematu Rungego--Kutty
+warunek rzędu lokalnego co najmniej jeden dla wszystkich
+dostatecznie gładkich pól to $\sum_i b_i=1$.
+Warunki rzędu lokalnego co najmniej dwa to
+\[
+ \sum_i b_i=1,\qquad \sum_i b_i c_i=\tfrac12.
+\]
+\end{twierdzenie}
+\begin{proof}
+Pracujemy z autonomicznym polem klasy $C^2$,
+ewentualnie po dołączeniu czasu. Przy ustalonej
+danej $Y$ etapy spełniają $k_i=f(Y)+O(h)$,
+z indukcji po $i$. Rozwijając $f$ w otoczeniu $Y$,
+otrzymujemy
+\[
+ k_i=f(Y)+h\left(\sum_{j<i}a_{ij}\right)Df(Y)f(Y)+O(h^2)
+      =f(Y)+hc_i Df(Y)f(Y)+O(h^2).
+\]
+Jednostajność reszt wynika z Taylora na zwartej rurze,
+na której leżą etapy i odcinki między danymi. Wynik kroku to
+\[
+ \mathcal R_h(Y)=Y+h\left(\sum_i b_i\right)f(Y)
+                  +h^2\left(\sum_i b_i c_i\right)Df(Y)f(Y)
+                  +O(h^3).
+\]
+Dokładne rozwiązanie spełnia $y''=Df(y)f(y)$,
+więc jego rozwinięcie ma postać
+$Y+hf(Y)+h^2Df(Y)f(Y)/2+O(h^3)$.
+Porównanie daje wystarczalność.
+Konieczność pierwszego warunku otrzymujemy dla
+stałego niezerowego pola, konieczność drugiego
+(po spełnieniu pierwszego) dla równania
+$y'=y$ z daną $Y=1$, gdzie $Df(Y)f(Y)=1$.
+\end{proof}
+
+\begin{przyklad}[Metoda punktu środkowego i metoda Heuna]
+Jawna metoda punktu środkowego:
+\[
+ k_1=f(t,Y),\qquad k_2=f(t+h/2,Y+(h/2)k_1),\qquad
+ Y_+=Y+hk_2
+\]
+ma $b_1=0,b_2=1,c_1=0,c_2=1/2$ i spełnia
+oba warunki rzędu.
+Metoda Heuna (jawna metoda trapezów):
+\[
+ k_1=f(t,Y),\quad k_2=f(t+h,Y+hk_1),\quad
+ Y_+=Y+\tfrac h2(k_1+k_2)
+\]
+ma $b_1=b_2=1/2$, $c_1=0$, $c_2=1$;
+także jest rzędu dwa.
+Dla $y'=\lambda y$ obie dają tę samą
+funkcję stabilności $R(z)=1+z+z^2/2$,
+$z=h\lambda$. Nie są jednak ogólnie tym samym
+schematem przy polu nieliniowym. Dla $y'=y^2$, $Y=1$,
+$h=0{,}1$ metoda punktu środkowego daje $1+h+h^2+h^3/4=1{,}11025$,
+a metoda Heuna $1+h+h^2+h^3/2=1{,}1105$. Dokładna wartość
+to $1/(1-h)=1{,}11111\ldots$. Różnica metod wynosi $h^3/4$;
+do tego jednego kroku wystarcza lokalna gładkość pola.
+\end{przyklad}
+
+\section{Klasyczna metoda czwartego rzędu}
+
+Czteroetapowy jawny schemat klasyczny ma postać
+\begin{align*}
+ k_1&=f(t,Y),&
+ k_2&=f(t+h/2,Y+hk_1/2),\\
+ k_3&=f(t+h/2,Y+hk_2/2),&
+ k_4&=f(t+h,Y+hk_3),\\
+ Y_+&=Y+\tfrac h6(k_1+2k_2+2k_3+k_4).
+\end{align*}
+
+\begin{twierdzenie}[Rząd klasycznej metody Rungego--Kutty]
+\label{rrz:thm:rk4-order}
+Jeżeli pole jest klasy $C^4$ na otoczeniu
+rozpatrywanych fragmentów rozwiązania i etapów,
+klasyczny schemat ma defekt $O(h^5)$, jednostajny
+na zwartym przedziale istnienia.
+Przy założeniach twierdzenia \ref{rrz:thm:rk-convergence}
+ma rząd globalny co najmniej cztery.
+\end{twierdzenie}
+\begin{proof}
+Dołączając czas, wystarczy pole autonomiczne.
+Dla ustalonej danej $Y$ oznaczamy
+$F=f(Y)$, $A=Df(Y)$, $B=D^2 f(Y)$ oraz $C=D^3 f(Y)$.
+Operatory $B,C$ są odpowiednio symetrycznie dwu-
+i trójliniowe. Wzór Taylora
+\[
+ f(Y+v)=F+Av+\tfrac12B(v,v)
+               +\tfrac16 C(v,v,v)+O(\|v\|^4)
+\]
+stosujemy kolejno w etapach.
+Najpierw $k_1=F$ i
+\[
+ k_2=F+\tfrac h2AF+\tfrac{h^2}{8}B(F,F)
+              +\tfrac{h^3}{48}C(F,F,F)+O(h^4).
+\]
+W etapie trzecim wstawiamy
+$v=hk_2/2=hF/2+h^2AF/4+h^3B(F,F)/16+O(h^4)$.
+Dostajemy
+\[
+ \begin{aligned}
+ k_3=F+\tfrac h2AF
+ &+h^2\left(\tfrac14 A^2F+\tfrac18B(F,F)\right)\\
+ &+h^3\left(\tfrac1{16}AB(F,F)+\tfrac18B(F,AF)
+                  +\tfrac1{48} C(F,F,F)\right)+O(h^4).
+ \end{aligned}
+\]
+W etapie czwartym bierzemy
+$v=hk_3=hF+h^2AF/2+h^3(A^2F/4+B(F,F)/8)+O(h^4)$.
+Zatem
+\[
+ \begin{aligned}
+ k_4=F+hAF
+ &+h^2\left(\tfrac12 A^2F+\tfrac12 B(F,F)\right)\\
+ &+h^3\left(\tfrac14 A^3F+\tfrac18AB(F,F)+\tfrac12B(F,AF)
+                +\tfrac16 C(F,F,F)\right)+O(h^4).
+ \end{aligned}
+\]
+Biorąc kombinację z wagami $(1,2,2,1)/6$ i
+mnożąc przez $h$, otrzymujemy
+\[
+ \begin{aligned}
+ Y_+=Y+hF+\tfrac{h^2}2AF
+ &+\tfrac{h^3}6(A^2F+B(F,F))\\
+ &+\tfrac{h^4}{24}
+    (A^3F+AB(F,F)+3B(F,AF)+C(F,F,F))+O(h^5).
+ \end{aligned}
+\]
+Porównajmy z rozwiązaniem. Różniczkując
+$y'=f(y)$, w chwili początkowej mamy
+$y'=F$, $y''=AF$, $y'''=A^2F+B(F,F)$.
+Kolejna pochodna to suma: z różniczkowania
+$Df(y)^2f(y)$ otrzymujemy
+$B(F,AF)+AB(F,F)+A^3F$, a z
+$D^2f(y)(f(y),f(y))$ otrzymujemy
+$C(F,F,F)+2B(F,AF)$. Zatem $y^{(4)}$
+jest dokładnie sumą występującą w wyrazie rzędu
+czwartego. Ponieważ $f\in C^4$, rozwiązanie jest
+$C^5$ i reszta Taylora jest $O(h^5)$.
+Na zwartym zbiorze odpowiednie pochodne są
+ograniczone, więc oszacowania są jednostajne.
+Porównanie z $Y_+$ daje defekt, a twierdzenie
+\ref{rrz:thm:rk-convergence} daje rząd globalny.
+\end{proof}
+
+Dla równania testowego $y'=\lambda y$ obliczenie
+etapów daje
+$R_4(z)=1+z+z^2/2+z^3/6+z^4/24$. Istotnie po podstawieniu
+$hk_1=zY$, $hk_2=z(1+z/2)Y$,
+$hk_3=z(1+z/2+z^2/4)Y$ i
+$hk_4=z(1+z+z^2/2+z^3/4)Y$, kombinacja ważona
+daje ten wielomian.
+Jest to wielomian Taylora wykładnika do czwartego
+stopnia. Dla $y'=y$ i $Y=1$ defekt wynosi
+$e^h-R_4(h)=h^5/120+O(h^6)$, więc ogólnie rząd nie
+jest wyższy. Obszar $|R_4(z)|<1$ jest ograniczony,
+ponieważ $|R_4(z)|/|z|^4\to1/24$ przy $|z|\to\infty$.
+W szczególności duży ujemny rzeczywisty $z$
+nie zapewnia stabilności jawnego RK4.
+
+\section{Estymacja błędu i zmienny krok}
+
+W adaptacyjnych metodach wybieramy krok na podstawie
+estymaty błędu lokalnego, nie bezpośrednio błędu
+globalnego. Prosty przykład pary metod wbudowanych
+otrzymujemy z metody Eulera i metody Heuna:
+korzystając ze wspólnych etapów $k_1,k_2$, przybliżenia
+wynoszą
+$Y_E=Y+hk_1$ oraz $Y_H=Y+h(k_1+k_2)/2$.
+Ich różnica to $\Delta=Y_H-Y_E=h(k_2-k_1)/2$. Dla
+defektów metod $d_E,d_H$ z dokładnej danej mamy
+$\Delta=d_E-d_H$, a $d_H=O(h^3)$.
+Przy dostatecznej gładkości jest $O(h^2)$
+i przybliża wiodący błąd metody pierwszego rzędu,
+nie metody drugiego rzędu.
+
+\begin{stwierdzenie}[Estymator przez podwojenie kroków]
+\label{rrz:prop:step-doubling}
+Niech metoda jednokrokowa ma rozwinięcie defektu lokalnego z danej $Y$ w chwili $t$:
+\[
+ \varphi_h(t,Y)-\mathcal R_h(t,Y)=h^{p+1}D(t,Y)+O(h^{p+2})
+\]
+jednostajnie w pewnym zwartym otoczeniu zawartym
+w otwartej dziedzinie z marginesem na oba półkroki,
+z $p\in\mathbb N$, $p\ge1$
+i funkcją $D$ klasy $C^1$. Tutaj $\varphi_h(t,Y)$
+jest dokładnym stanem w $t+h$ z danej $Y$ w $t$.
+Załóżmy, że pole jest klasy $C^1$ z ograniczoną
+pochodną po stanie w tym otoczeniu, obejmującym zarówno
+obie dane półkroku, jak i odcinek między nimi i ich
+dokładne trajektorie.
+Niech $Y_h=\mathcal R_h(t,Y)$ i
+$Y_{h/2,h/2}=\mathcal R_{h/2}(t+h/2,\mathcal R_{h/2}(t,Y))$.
+Wtedy
+\[
+ \varphi_h(t,Y)-Y_{h/2,h/2}
+  =\frac{Y_{h/2,h/2}-Y_h}{2^p-1}+O(h^{p+2}).
+\]
+\end{stwierdzenie}
+\begin{proof}
+W pierwszym półkroku defekt jest
+$(h/2)^{p+1}D(t,Y)+O(h^{p+2})$.
+Niech $y_*=\varphi_{h/2}(t,Y)$ i
+$Z=\mathcal R_{h/2}(t,Y)$.
+Różnica dokładnych drugich półkroków z danych
+$y_*,Z$ wynosi
+$(I+O(h))(y_*-Z)$: pochodna dokładnego
+przepływu względem danych jest $I+O(h)$
+jednostajnie przez twierdzenie \ref{rrz:thm:variational-initial}:
+macierz wariacyjna $W(s)$ spełnia
+$W'(s)=D_y f(t_0+s,\varphi_s(t_0,Y_0))W(s)$, $W(0)=I_n$,
+wzdłuż dokładnego rozwiązania z danych $(t_0,Y_0)$, a ograniczona pochodna pola i Gronwall
+dają ograniczenie $W$ i z całkowej postaci równania
+$W-I=O(h)$. W konsekwencji dla dwóch danych
+różnica dokładnych półprzepływów wynosi
+$\int_0^1 D_Y\varphi_{h/2}(t+h/2,Z+s(y_*-Z))(y_*-Z)\,\mathrm ds$,
+co daje oszacowanie $(I+O(h))(y_*-Z)$. Zatem pierwsza połowa
+wnosi do końcowego defektu
+$(h/2)^{p+1}D(t,Y)+O(h^{p+2})$.
+Drugi półkrok z danej $Z$ wnosi
+$(h/2)^{p+1}D(t+h/2,Z)+O(h^{p+2})$.
+Ponieważ $Z=Y+O(h)$, mamy
+$D(t+h/2,Z)=D(t,Y)+O(h)$.
+Zsumowanie daje
+$\varphi_h(t,Y)-Y_{h/2,h/2}=2(h/2)^{p+1}D(t,Y)+O(h^{p+2})
+=2^{-p}h^{p+1}D(t,Y)+O(h^{p+2})$.
+Odejmując od defektu pełnego kroku, dostajemy
+$Y_{h/2,h/2}-Y_h=(1-2^{-p})h^{p+1}D(t,Y)+O(h^{p+2})$,
+co daje wzór po podzieleniu przez $2^p-1$. W szczególności
+ekstrapolowany stan
+$Y_{h/2,h/2}+(Y_{h/2,h/2}-Y_h)/(2^p-1)$
+usuwa składnik prowadzący defektu w tym rozwinięciu,
+zostawiając $O(h^{p+2})$. Gdy $D(t,Y)=0$, estymator
+może nie być względnie wiarygodny; wzór pozostaje
+asymptotycznym oszacowaniem bezwzględnym.
+\end{proof}
+
+Dla estymaty lokalnego błędu $e_{\mathrm{est}}>0$,
+tolerancji $\mathrm{tol}>0$ i $0<\sigma<1$ typowa
+propozycja nowego kroku to
+\[
+ h_{\mathrm{new}}=h\sigma(\mathrm{tol}/e_{\mathrm{est}})^{1/(p+1)},
+\]
+gdyż model $e_{\mathrm{est}}\approx Ch^{p+1}$ prowadzi do
+$Ch_{\mathrm{new}}^{p+1}\approx\mathrm{tol}$. Mnożnik można
+ograniczyć do $[0{,}2,2]$. Gdy $e_{\mathrm{est}}>\mathrm{tol}$,
+odrzucamy krok; gdy $e_{\mathrm{est}}=0$, stosujemy górną
+granicę wzrostu zamiast dzielenia przez zero.
+Praktycznie normę błędu skaluje się tolerancjami współrzędnych,
+np. $\max_i |\Delta_i|/(\mathrm{atol}_i+
+\mathrm{rtol}_i\max(|Y_i|,|Y_{+,i}|))$ przy
+$\mathrm{atol}_i>0$, $\mathrm{rtol}_i\ge0$ i progu 1.
+Ostatni krok skraca się do końca przedziału.
+Dla pary Eulera--Heuna stosujemy wykładnik $1/2$,
+gdyż szacujemy defekt metody Eulera, również przy akceptacji
+stanu uzyskanego metodą Heuna; dla podwojenia kroku RK4
+stosujemy $1/5$. Te heurystyki nie gwarantują błędu globalnego:
+trzeba kontrolować akumulację błędów i ograniczenia stabilności.
+
+\begin{przyklad}[Odrzucenie i ponowne wykonanie kroku]
+Dla $y'=y$, $Y=1$, jawna metoda Eulera z krokiem
+$h=0{,}2$ daje $Y_h=1{,}2$, a dwa półkroki
+$Y_{h/2,h/2}=1{,}1^2=1{,}21$.
+Estymator defektu dwóch półkroków ma moduł
+$|1{,}21-1{,}2|/(2^1-1)=0{,}01$.
+Dla $\mathrm{tol}=0{,}002$ i $\sigma=0{,}9$ odrzucamy
+krok i proponujemy
+$h_{\mathrm{new}}=0{,}2\cdot0{,}9\sqrt{0{,}002/0{,}01}
+\approx0{,}08050$. Dla tej wielkości kroku estymator wynosi
+$h_{\mathrm{new}}^2/4=0{,}00162<\mathrm{tol}$,
+więc akceptujemy stan po dwóch półkrokach.
+Dokładna różnica $e^{h_{\mathrm{new}}}-(1+h_{\mathrm{new}}/2)^2$
+wynosi około $0{,}00171$. W tym przykładzie
+oszacowanie daje użyteczną kontrolę lokalną,
+ale nie jest identyczne z rzeczywistym błędem.
+\end{przyklad}
