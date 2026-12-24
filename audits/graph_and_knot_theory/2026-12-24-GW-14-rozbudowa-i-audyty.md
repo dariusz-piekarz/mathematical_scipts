@@ -22,3 +22,6 @@ DG-01 dwa pełne przebiegi: dziedziny i przeciwdziedziny f, q, przepływu, H1, m
 Nowe modele PASS: 40 grafów rodzaj/siodła, 6106 porównań par punktów po podziałach krawędzi (enumeracja prostych dróg vs Dijkstra i niezależna metoda spójności ograniczonej przedziałem wysokości), 1560 nierówności trójkąta dla metryki osc, 2200 niezależnych próbek poziomic torusa z nieprostą funkcją Morse’a i 3 możliwe sparowania końców włókna krytycznego. Historyczne tożsamości stopień/charakterystyka Eulera Reeba 20 PASS. Testy liczbowe nie zastępują dowodów topologicznych.
 
 5 sekcji, 10 dowodów, 6 przykładów, 3 ilustracje. Reader 53 dokumenty, 1249 etykiet, 1023/1023 odsyłaczy i brak ostrzeżeń/duplikatów/błędów, strict/context_scan PASS. Końcowy skład 600 stron, 4119968 B, zero ostrzeżeń/overfull/underfull; wizualnie 12/12 fizycznych stron GW14 376–387, w tym 380, 384, 385 z rysunkami. Dedykowane CI do odbioru z dokładnego źródłowego SHA.
+
+## Odbiór formalny
+Źródło `6715000359096e87766d9259b7a7dbc26f371dae`, blob `357c331cd72d82ca421a5a6d7af425cacee478d4`. Dedykowany GW14 51665815716 job 159705902228 (nowe modele, historyczne 20, strict PASS), canonical 51665815683, notacja 51665815711, język 51665815686, mapa 51665815691, routery 51665815817/51665815883 oraz kontrakt zakresu 51665815687 PASS.
