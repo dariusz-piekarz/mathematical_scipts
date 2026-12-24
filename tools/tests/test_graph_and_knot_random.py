@@ -298,7 +298,11 @@ def test_integrity():
         (ROOT/book["entrypoint"]).read_text(encoding="utf-8")
     )
     assert includes == book["chapters"]
-    assert len(includes) == 42 and includes[11] == CHAPTER
+    assert CHAPTER in includes and len(includes) == len(set(includes))
+    ids = [Path(p).name.split("-", 1)[0] for p in includes]
+    algorithm_order = ["05", "37", "38", "39", "40", "41", "42", "43", "06"]
+    positions = [ids.index(k) for k in algorithm_order]
+    assert positions == sorted(positions) and len(ids) == len(set(ids))
     assert all((ROOT/path).is_file() for path in includes)
     s = (ROOT/CHAPTER).read_text(encoding="utf-8")
     labels = re.findall(r"\\label\{([^}]+)\}",s)

@@ -318,9 +318,11 @@ def test_integrity():
     included = re.findall(r"\\input\{../../(chapters/pl/graph_and_knot_theory/[^}]+)\}",
                           content)
     assert book["chapters"] == included, (len(book["chapters"]), len(included))
-    assert len(included) == 42
-    assert included[6].endswith("37-algorytmiczne-przeszukiwanie-grafow-bfs-dfs.tex")
-    assert included[7] == CHAPTER
+    assert CHAPTER in included and len(included) == len(set(included))
+    ids = [Path(p).name.split("-", 1)[0] for p in included]
+    algorithm_order = ["05", "37", "38", "39", "40", "41", "42", "43", "06"]
+    positions = [ids.index(k) for k in algorithm_order]
+    assert positions == sorted(positions) and len(ids) == len(set(ids))
     assert all((ROOT / path).is_file() for path in included)
     source = (ROOT / CHAPTER).read_text(encoding="utf-8")
     assert r"\label{ch:tg-shortest-paths}" in source

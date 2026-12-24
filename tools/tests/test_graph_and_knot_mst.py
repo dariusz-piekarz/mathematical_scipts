@@ -367,10 +367,12 @@ def check_integration():
         r"\\input\{../../(chapters/pl/graph_and_knot_theory/[^}]+)\}",
         (ROOT / book["entrypoint"]).read_text(encoding="utf-8"),
     )
-    assert included == book["chapters"] and len(included) == 42
-    assert included[6].endswith("37-algorytmiczne-przeszukiwanie-grafow-bfs-dfs.tex")
-    assert included[7].endswith("38-najkrotsze-drogi-wazone-i-algorytmy-wyszukiwania-tras.tex")
-    assert included[8] == CHAPTER
+    assert included == book["chapters"]
+    assert CHAPTER in included and len(included) == len(set(included))
+    ids = [Path(p).name.split("-", 1)[0] for p in included]
+    algorithm_order = ["05", "37", "38", "39", "40", "41", "42", "43", "06"]
+    positions = [ids.index(k) for k in algorithm_order]
+    assert positions == sorted(positions) and len(ids) == len(set(ids))
     assert all((ROOT / path).is_file() for path in included)
     content = (ROOT / CHAPTER).read_text(encoding="utf-8")
     for env in ("twierdzenie", "stwierdzenie", "wniosek", "definicja",

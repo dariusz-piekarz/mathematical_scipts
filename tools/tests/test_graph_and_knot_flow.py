@@ -437,8 +437,11 @@ def test_integration():
     includes = re.findall(r"\\input\{../../(chapters/pl/graph_and_knot_theory/[^}]+)\}",
                           (ROOT / book["entrypoint"]).read_text(encoding="utf-8"))
     assert book["chapters"] == includes, (len(book["chapters"]), len(includes))
-    assert len(includes) == 42
-    assert includes[9] == CHAPTER
+    assert CHAPTER in includes and len(includes) == len(set(includes))
+    ids = [Path(p).name.split("-", 1)[0] for p in includes]
+    algorithm_order = ["05", "37", "38", "39", "40", "41", "42", "43", "06"]
+    positions = [ids.index(k) for k in algorithm_order]
+    assert positions == sorted(positions) and len(ids) == len(set(ids))
     assert all((ROOT / path).is_file() for path in includes)
     source = (ROOT / CHAPTER).read_text(encoding="utf-8")
     for env in ("twierdzenie", "lemat", "stwierdzenie", "definicja",

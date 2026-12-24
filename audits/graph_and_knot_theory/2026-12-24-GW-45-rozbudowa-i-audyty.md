@@ -149,3 +149,23 @@ po korekcie szerokości wzoru U,W zero ostrzeżeń
 i przepełnień. Odbiór wizualny fizycznych stron 72–81:
 rysunki i wzory czytelne. GW03 link rewalidowany
 bez powtarzania jego niezmienionych dowodów.
+
+Odbiór zdalny 149619341464ba8cf22a97db1bd75d5f8eacb84f:
+dedykowany GW45 51628233152 PASS (159580783544 models,
+159580782926 browser z 18 konfiguracjami desktop/mobile),
+GW03 51628233217 PASS, canonical 51628233190 PASS,
+notation 51628233095 PASS, język 51628233740 PASS,
+scope contract 51628233008 PASS. Historyczna bramka
+algorytmiczna 51628232914: scope i chapter-pdf PASS,
+finite-models zatrzymał się na przestarzałej asercji
+inputs[6] == REL i len(inputs)==42 (159581120848).
+Zidentyfikowano ten sam kontrakt stale w 7 historycznych
+testach integracji GW-37–43; zastąpiono indeksy i liczbę
+źródeł przez zachowaną zgodność katalog/master, unikalność
+ID, obecność konkretnego rozdziału i kolejność względną
+05,37,38,39,40,41,42,43,06. Wszystkie 7 funkcji integracji
+na 44 źródłach PASS lokalnie. Modele matematyczne
+niezmienione; ponowienie CI automatyczne.
+PDF kontrolny po pięciu opracowanych rozdziałach wysłany
+24 XII 17:50 CET: 458 stron, wersja Library 1;
+lokalny SHA256 45725e4c3427e395818a2012375578b04f842fbbb95e7aa92357fb167050dbe4.

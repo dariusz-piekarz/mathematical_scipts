@@ -262,7 +262,11 @@ def check_integration():
                         (ROOT / book["entrypoint"]).read_text(encoding="utf-8"))
     assert book["chapters"] == inputs, (len(book["chapters"]), len(inputs))
     assert all((ROOT / path).exists() for path in inputs)
-    assert inputs[6] == REL and len(inputs) == 42
+    assert REL in inputs and len(inputs) == len(set(inputs))
+    ids = [Path(p).name.split("-", 1)[0] for p in inputs]
+    algorithm_order = ["05", "37", "38", "39", "40", "41", "42", "43", "06"]
+    positions = [ids.index(k) for k in algorithm_order]
+    assert positions == sorted(positions) and len(ids) == len(set(ids))
     src = (ROOT / REL).read_text(encoding="utf-8")
     for env in ["proof", "twierdzenie", "lemat", "stwierdzenie",
                 "definicja", "przyklad", "tikzpicture", "figure"]:
